@@ -1442,7 +1442,7 @@
         center('This is to certify that', 545, 'italic 32px Georgia, serif', '#3A4B63');
         center(c.name, 640, 'italic 700 96px Georgia, serif', BLUE);
         g.strokeStyle = GOLD; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 420, 668); g.lineTo(W / 2 + 420, 668); g.stroke();
-        center(`has completed the Camday course for Cambridge ${Core.stageLabel()}:`, 718, '30px Figtree, Arial', NAVY); center(`all ${Core.unitCount()} units, every Unit Test and an end-of-year exam.`, 756, '30px Figtree, Arial', NAVY);
+        center(`has completed the Camday course for Cambridge ${Core.stageLabel()}:`, 718, '30px Figtree, Arial', NAVY); center(`all ${Core.unitCount()} units and every Unit Test.`, 756, '30px Figtree, Arial', NAVY);
         // achievements row
         const stats = [[c.units || `${Core.unitCount()} / ${Core.unitCount()}`, 'units passed'], [c.avg || '—', 'Unit Test average'], [c.final || '—', 'end-of-year exam'], [c.hours || '—', 'hours of study'], [c.level || '—', 'level reached']];
         const bw = 250, gap = 22, x0 = W / 2 - (stats.length * bw + (stats.length - 1) * gap) / 2;
@@ -1473,10 +1473,9 @@
     let cert = null; try { cert = await Core.certificate(st); } catch (e) { cert = null; }
     const passedU = Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length;
     if (!cert) {
-      const items = [], needU = Math.ceil(Core.unitCount() * Core.MOVE_ON / 100), pr = await Core.courseProgress(Core.STAGE, st).catch(() => ({ lessons: 0 }));
-      if (passedU < needU) items.push({ what: `pass ${needU} of the ${Core.unitCount()} Unit Tests (${Core.MOVE_ON}%) – ${passedU} so far`, route: 'tests' });
-      if (pr.lessons < Core.MOVE_ON) items.push({ what: `finish ${Core.MOVE_ON}% of the lessons – ${pr.lessons}% so far`, route: 'u-' + Core.UNO });
-      m.append(lockScreen(`Your Cambridge ${Core.stageName(Core.STAGE)} certificate`, `The certificate is awarded when you have finished ${Core.MOVE_ON}% of the lessons and passed ${Core.MOVE_ON}% of the Unit Tests. It also opens the next stage. Here is how it will look:`, items));
+      const items = [], needU = Core.unitCount();
+      if (passedU < needU) items.push({ what: `pass every Unit Test (${needU}) – ${passedU} so far`, route: 'tests' });
+      m.append(lockScreen(`Your Cambridge ${Core.stageLabel()} certificate`, `Each subject has its own certificate for each stage. It is awarded when you have passed every Unit Test of Cambridge ${Core.stageLabel()}. Here is what is left:`, items));
       const img = el('img', { class: 'certimg', alt: `Preview of the Cambridge ${Core.stageName(Core.STAGE)} certificate` }); m.append(el('section', { class: 'card certwrap' }, img));
       drawCert({ name: st.name, code: `AE-${Core.IS_ESL ? 'E' + Core.stageNo(Core.STAGE) : Core.IS_MATHS ? 'M' + Core.stageNo(Core.STAGE) : 'S' + Core.STAGE}-XXXX-XXXXXXXX`, date: '—', ...certStats() }, true).then(cv => { img.src = cv.toDataURL('image/png'); });
       return;
@@ -1629,7 +1628,7 @@
   function musicOnTap() { if (!musicPref() || Islands.music.on) return; const go1 = () => { if (musicPref() && !Islands.music.on) Islands.music.start(); }; document.addEventListener('pointerdown', go1, { once: true }); document.addEventListener('keydown', go1, { once: true }); }
   async function viewIslands(m) {
     const W = Islands.world(Core.STAGE); const { units, here } = await islandData(W);
-    const all = units.flatMap(u => u.lessons), got = all.reduce((a, l) => a + l.stars, 0), last = units[units.length - 1], treasure = { claimed: !!(last && last.testDone) };
+    const all = units.flatMap(u => u.lessons), got = all.reduce((a, l) => a + l.stars, 0), last = units[units.length - 1], treasure = { claimed: units.every(u => u.testDone) };   // the treasure (and the certificate) need every Unit Test
     const I = L => Islands.info(W, L);
     st.last = { route: 'stage-' + Core.STAGE }; Core.persist(); musicOnTap();
     const narrow = window.innerWidth < 700;   // two-column zigzag on phones, wider wave on tablets and computers
@@ -1660,8 +1659,8 @@
     const onKey = (g, fn) => { g.addEventListener('click', fn); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); };
     sea.querySelectorAll('.isle-pic').forEach(g => onKey(g, () => sail(all.find(l => l.id === g.dataset.sid))));
     sea.querySelectorAll('.isle-peek').forEach(g => onKey(g, () => peek(all.find(l => l.id === g.dataset.peek))));
-    sea.querySelectorAll('[data-test]').forEach(g => onKey(g, () => { Core.switchUnit(+g.dataset.test).then(() => go('test')); }));
-    sea.querySelectorAll('[data-treasure]').forEach(g => onKey(g, openTreasure));
+    sea.querySelectorAll('[data-test]').forEach(g => onKey(g, () => { const n = +g.dataset.test; if (n === last.n && !treasure.claimed) finale(); else Core.switchUnit(n).then(() => go('test')); }));
+    sea.querySelectorAll('[data-treasure]').forEach(g => onKey(g, () => treasure.claimed ? celebrate() : openTreasure()));
     sea.querySelectorAll('.clu').forEach(g => onKey(g, () => report(units.find(u => u.n === +g.dataset.unit))));
     requestAnimationFrame(() => { if (treasure.claimed) centre('#treasure', 'auto'); else if (here && got) centre('#isle-' + here.id.replace('.', '-'), 'auto'); });
     m.append(el('details', { class: 'card isle-list' }, el('summary', {}, 'Course details: every unit, time and Unit Test result'), await stageTable()));
@@ -1679,23 +1678,44 @@
       modal(`${L.id} ${L.title}`, body, [{ t: 'Close' }, { t: L.stars >= 3 ? 'Revisit island' : L.stars || (L.g && L.g.step) ? 'Continue exploring' : 'Set sail', cls: 'gold', on: () => sail(L) }]);
     }
     // Captain Shelly the reporter: a big turtle with a microphone reads the unit's introduction aloud (child's voice), words light up as she speaks
-    function report(u) {
-      const text = Islands.talk(W, u), words = text.split(/\s+/), audio = new Audio(Islands.voice(W, 'talk', units.indexOf(u) + 1));
+    // Captain Shelly the reporter: a big turtle with a microphone reads aloud (child's voice), words light up as she speaks
+    function announce(title, text, src, buttons, extra) {
+      const words = text.split(/\s+/), audio = new Audio(src);
       const line = el('p', { class: 'rptext' }, ...words.map(w => el('span', {}, w + ' ')));
       const close = () => { audio.pause(); Islands.music.duck(false); ov.remove(); };
       const replay = () => { audio.currentTime = 0; audio.play().catch(() => { }); };
-      const ov = el('div', { class: 'storyov rpov', role: 'dialog', 'aria-modal': 'true', 'aria-label': `Captain Shelly introduces Unit ${u.n}` },
+      const ov = el('div', { class: 'storyov rpov', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
         el('div', { class: 'rpbox' }, el('div', { class: 'rpstage', html: Islands.reporter() }),
-          el('div', { class: 'rpnews' }, el('span', { class: 'rplive' }, '● LIVE'), el('b', {}, `Captain Shelly reports · Unit ${u.n}: ${u.title}`)),
-          line, el('div', { class: 'mrow', style: 'justify-content:space-between' }, el('button', { type: 'button', class: 'btn small', onclick: close }, 'Close'),
+          el('div', { class: 'rpnews' }, el('span', { class: 'rplive' }, '● LIVE'), el('b', {}, title)), line, extra || null,
+          el('div', { class: 'mrow', style: 'justify-content:space-between' }, el('button', { type: 'button', class: 'btn small', onclick: close }, 'Close'),
             el('button', { type: 'button', class: 'btn small', onclick: replay }, '↺ Listen again'),
-            el('button', { type: 'button', class: 'btn gold', onclick: () => { close(); const L = u.lessons.find(l => l.stars < 3) || u.lessons[0]; sail(L); } }, `Start Unit ${u.n}`))));
+            ...buttons.map(b => el('button', { type: 'button', class: 'btn ' + (b.cls || 'gold'), onclick: () => { close(); b.on(); } }, b.t)))));
       const spans = [...line.children];
       audio.addEventListener('timeupdate', () => { const k = audio.duration ? Math.floor(audio.currentTime / audio.duration * spans.length) : 0; spans.forEach((sp, i) => sp.classList.toggle('on', i <= k)); });
       audio.addEventListener('play', () => { Islands.music.duck(true); ov.classList.add('talking'); });
       audio.addEventListener('ended', () => { Islands.music.duck(false); ov.classList.remove('talking'); spans.forEach(sp => sp.classList.add('on')); });
       ov.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); ov.addEventListener('click', e => { if (e.target === ov) close(); });
-      document.body.append(ov); ov.querySelector('.btn.gold').focus(); replay();
+      document.body.append(ov); const f = ov.querySelector('.btn.gold') || ov.querySelector('.btn'); f && f.focus(); replay();
+    }
+    function report(u) {
+      announce(`Captain Shelly reports · Unit ${u.n}: ${u.title}`, Islands.talk(W, u), Islands.voice(W, 'talk', units.indexOf(u) + 1),
+        [{ t: `Start Unit ${u.n}`, on: () => sail(u.lessons.find(l => l.stars < 3) || u.lessons[0]) }]);
+    }
+    // the last expedition: Captain Shelly sends the learner off to bring the treasure home (every Unit Test is needed)
+    function finale() {
+      const left = units.filter(u => !u.testDone);
+      announce('Captain Shelly reports · The last expedition', 'This is the last expedition, explorer! Pass every Unit Test, and let\'s get the treasure together and bring it home!', Islands.voice(W, 'finale', 1),
+        [{ t: last.testDone ? 'See the Unit Tests' : `Start the Unit ${last.n} expedition`, on: () => last.testDone ? go('tests') : Core.switchUnit(last.n).then(() => go('test')) }],
+        el('div', { class: 'rpleft' }, el('b', {}, left.length ? `Unit Tests still to pass (${left.length} of ${units.length}):` : 'Every Unit Test is passed!'),
+          ...left.map(u => el('button', { type: 'button', class: 'chip', onclick: () => { document.querySelector('.rpov').remove(); Islands.music.duck(false); Core.switchUnit(u.n).then(() => go('test')); } }, `Unit ${u.n} · ${u.title}`))));
+    }
+    // the treasure is found: it goes into the profile with the certificate, and the next stage is the next voyage
+    function celebrate() {
+      const k = Core.stageNo(Core.STAGE), next = k < 9 ? Core.STAGE + 1 : null;
+      try { localStorage.setItem(`camday.isleWin.${Core.STAGE}.${st.id}`, '1'); } catch (e) { }
+      announce(`Treasure found · ${W.title.replace('Science Explorers: ', '')}`, `Hooray! You found Professor Lumen's treasure! I've put it in your profile, next to your certificate. Next stop: Stage ${k + 1}!`, Islands.voice(W, 'win', 1),
+        [{ t: '🎓 My certificate', cls: 'primary', on: () => go('cert') }, { t: '🗺 My treasures', cls: '', on: () => go('profile') }].concat(next ? [{ t: `⛵ Sail to Stage ${k + 1}`, on: () => go('stage-' + next) }] : []),
+        el('div', { class: 'rpleft', html: `<svg viewBox="-160 -120 320 220" width="220" aria-hidden="true">${Islands.treasure(true)}</svg>` }));
     }
     function openNotebook() {
       const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, 'Every island you explore adds the rule you discovered. Read them before a Unit Test!'),
@@ -1735,12 +1755,14 @@
     }
     let seen = '1'; try { seen = localStorage.getItem(`camday.isleStory.${Core.STAGE}.${st.id}`); } catch (e) { }
     if (!seen) setTimeout(playStory, 300);   // the first visit to each world opens with its story
+    let cheered = null; try { cheered = localStorage.getItem(`camday.isleWin.${Core.STAGE}.${st.id}`); } catch (e) { }
+    if (seen && treasure.claimed && !cheered) setTimeout(celebrate, 500);   // the moment the last Unit Test is passed
     function openTreasure() {
       const done = units.filter(u => u.testDone).length;
-      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-q' }, treasure.claimed ? `You sailed through every group and finished the Unit ${last.n} expedition. Professor Lumen's treasure is yours!` : `The treasure is waiting at the end of the journey. Finish the Unit ${last.n} expedition (its Unit Test) to open the chest.`),
+      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-q' }, treasure.claimed ? `You sailed through every group and finished the Unit ${last.n} expedition. Professor Lumen's treasure is yours!` : `The treasure is waiting at the end of the journey. Pass every Unit Test (all ${units.length} expeditions) to open the chest and earn your certificate.`),
         el('ul', { class: 'isle-tasks' }, ...units.map(u => el('li', { class: u.testDone ? 'ok' : '' }, el('span', { class: 'isle-st', 'aria-hidden': 'true' }, u.testDone ? '★' : '☆'), el('span', {}, el('b', {}, `Unit ${u.n} expedition`), el('br'), el('small', {}, u.testDone ? `Done – ${Math.round(u.testPct)}%` : 'Not done yet'))))),
         el('p', { class: 'muted', style: 'margin:0' }, `${done} of ${units.length} expeditions done.`));
-      modal(treasure.claimed ? '💰 Treasure found!' : '💰 Professor Lumen\'s treasure', body, !treasure.claimed ? [{ t: 'Close' }, { t: `Start the Unit ${last.n} expedition`, cls: 'gold', on: () => { Core.switchUnit(last.n).then(() => go('test')); } }] : [{ t: 'Close' }]);
+      modal(treasure.claimed ? '💰 Treasure found!' : '💰 Professor Lumen\'s treasure', body, !treasure.claimed ? [{ t: 'Close' }, { t: '⛵ The last expedition', cls: 'gold', on: () => { finale(); } }] : [{ t: 'Close' }]);
     }
   }
   async function stageTable() {
@@ -2119,10 +2141,10 @@
         el('span', { class: 'tmeta' }, el('b', {}, `${TestRules.UNIT_MINUTES} min`), el('small', { class: 'muted' }, '30 marks · pass above 70%')), el('span', {}, status),
         el('button', { class: 'btn small ' + (res ? '' : ready ? 'primary' : ''), type: 'button', 'data-unit': u.n, onclick: () => Core.switchUnit(u.n).then(() => go(res ? 'result' : 'test')) }, res ? 'Results' : ready ? 'Start' : 'Preview', el('span', { class: 'arr' }, ' →')));
     });
-    const passedN = Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length, need = Math.ceil(Core.unitCount() * Core.MOVE_ON / 100);
+    const passedN = Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length, need = Core.unitCount();
     m.append(el('section', { class: 'card tsum', id: 'testsSummary' },
       el('div', {}, el('span', { class: 'hl' }, 'How Unit Tests work'), el('h2', {}, 'Finish the Core questions, then sit the test')),
-      el('ol', { class: 'tsteps' }, el('li', {}, el('b', {}, 'Get ready'), el('span', {}, 'Finish every lesson and Core question of the unit.')), el('li', {}, el('b', {}, 'Sit the test'), el('span', {}, `${TestRules.UNIT_MINUTES} minutes in the exam room. The clock keeps running.`)), el('li', {}, el('b', {}, 'Pass above 70%'), el('span', {}, `Pass ${need} of ${Core.unitCount()} tests for your certificate – you have ${passedN}.`)))));
+      el('ol', { class: 'tsteps' }, el('li', {}, el('b', {}, 'Get ready'), el('span', {}, 'Finish every lesson and Core question of the unit.')), el('li', {}, el('b', {}, 'Sit the test'), el('span', {}, `${TestRules.UNIT_MINUTES} minutes in the exam room. The clock keeps running.`)), el('li', {}, el('b', {}, 'Pass above 70%'), el('span', {}, `Pass all ${need} tests for your ${Core.stageLabel()} certificate – you have ${passedN}.`)))));
     m.append(el('section', { class: 'card lbtable', id: 'testsTable' }, el('div', { class: 'lbrow h trow' }, el('span', {}, ''), el('span', {}, 'UNIT TEST'), el('span', {}, 'TIME'), el('span', {}, 'READINESS'), el('span', {}, '')), ...rows));
     if (F) m.append(finalCard(F, li));
     const P = await Core.loadCp(); if (P) { await Core.refreshCp().catch(() => { }); m.append(checkpointCard(P)); }
@@ -2610,11 +2632,21 @@
       tile('🧩', 'Revise by topic', `${Object.keys(C.objectives).length} learning objectives`, () => go('topic'), 'tileTopic'),
       tile('📄', 'Worksheets opened', st.ws.length ? st.ws.map(x => 'Section ' + x).join(', ') : 'none opened yet', () => go(st.ws.length ? 'ws-' + R(st.ws[st.ws.length - 1]) : 'ws-3-1'), 'tileWs')));
     if (st.ws.length) m.append(el('div', { class: 'btnrow' }, ...st.ws.map(x => el('a', { class: 'chip', href: '#ws-' + R(x) }, '📄 Worksheet ' + x))));
-    // certificate progress for the whole stage (80 % of lessons and 80 % of Unit Tests)
+    // the certificate of this subject and stage (every Unit Test), and the treasures won on the island maps – the same data as the game
     const certBox = el('section', { class: 'card pcert', id: 'certProgress' }); m.append(certBox);
-    if (!isGuest()) Core.levelProgress().then(p => { const row = (label, v) => el('div', { class: 'pc-row' }, el('span', {}, label), el('div', { class: 'pbar goal' + (v >= Core.MOVE_ON ? ' ok' : '') }, el('i', { style: `width:${Math.min(100, v)}%` }), el('em', { style: `left:${Core.MOVE_ON}%`, 'aria-hidden': 'true' })), el('b', {}, `${v}%`));
-      certBox.append(el('div', { class: 'pc-head' }, el('div', {}, el('span', { class: 'hl' }, `Stage ${Core.learnerStage()} certificate`), el('h2', {}, p.ready ? 'You have earned your certificate' : `Reach ${Core.MOVE_ON}% in both to earn your certificate`)), el('a', { class: 'btn small', href: '#cert' }, p.ready ? 'Open my certificate' : 'About the certificate', el('span', { class: 'arr' }, ' →'))),
-        row('Lessons finished', p.lessons), row('Unit Tests passed', p.tests)); }).catch(() => certBox.remove()); else certBox.remove();
+    if (!isGuest()) Core.courseProgress(Core.STAGE).then(p => { const done = p.passed >= p.units && p.units > 0;
+      certBox.append(el('div', { class: 'pc-head' }, el('div', {}, el('span', { class: 'hl' }, `Cambridge ${Core.stageLabel()} certificate`), el('h2', {}, done ? 'You have earned this certificate' : 'Pass every Unit Test to earn this certificate')),
+          el('a', { class: 'btn small ' + (done ? 'gold' : ''), href: '#cert' }, done ? '🎓 Open my certificate' : 'See the certificate')),
+        el('div', { class: 'pc-row' }, el('span', {}, `Unit Tests passed: ${p.passed} of ${p.units}`), el('div', { class: 'pbar' + (done ? ' ok' : '') }, el('i', { style: `width:${p.units ? Math.round(p.passed / p.units * 100) : 0}%` }))));  }).catch(() => certBox.remove()); else certBox.remove();
+    if (!isGuest() && window.Islands) {
+      const keys = [1, 2, 3, 4, 5, 6].filter(k => Islands.world(k) && Core.STAGES.includes(k) && (k === Core.STAGE || Core.enrolled(k)));
+      if (keys.length) { const box = el('section', { class: 'card ptreas', id: 'myTreasures' }, el('div', { class: 'pc-head' }, el('div', {}, el('span', { class: 'hl' }, 'Captain Shelly\'s treasure chest'), el('h2', {}, 'My treasures'))));
+        const grid = el('div', { class: 'trgrid' }); box.append(grid); m.append(box);
+        keys.forEach(async k => { const p = await Core.courseProgress(k).catch(() => ({ passed: 0, units: 6 })), won = p.units && p.passed >= p.units, W = Islands.world(k);
+          grid.append(el('a', { class: 'trcard' + (won ? ' won' : ''), href: '#stage-' + k }, el('span', { class: 'trpic', html: `<svg viewBox="-160 -120 320 220" width="120" aria-hidden="true">${Islands.treasure(won)}</svg>` }),
+            el('span', {}, el('b', {}, W.title.replace('Science Explorers: ', '')), el('br'), el('small', {}, `Science Stage ${k}`), el('br'),
+              el('small', { class: won ? 'trok' : 'muted' }, won ? '💰 Treasure found · certificate earned' : `${p.passed} of ${p.units} expeditions – pass every Unit Test`)))); }); }
+    }
     const cell = (done, total) => el('span', { class: 'pt-cell' }, el('b', {}, `${done}/${total}`), el('span', { class: 'pbar mini' + (total && done >= total ? ' ok' : '') }, el('i', { style: `width:${total ? Math.round(done / total * 100) : 0}%` })));
     const rowsP = C.sections.map(s => { const vd = Core.videoDone(st, s), core = 8 - Core.reqLeft(st, s).length, pr = s.prac.filter(q => (st.items[q.id] || {}).done).length, ad = s.adv.filter(q => (st.items[q.id] || {}).done).length, done = Core.secDone(st, s), started = vd || core || pr || ad;
       return el('a', { class: 'pt-row', href: '#v-' + R(s.id) }, el('span', { class: 'pt-topic' }, el('span', { class: 'pt-num' }, s.id), el('b', {}, s.title)),

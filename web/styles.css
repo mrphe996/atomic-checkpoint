@@ -2272,3 +2272,7 @@ body:has(.isle-sea){overflow-x:hidden}
 @keyframes rpTalk{to{transform:translateY(-4px) rotate(-1deg)}}
 @media (prefers-reduced-motion:reduce){.rpov.talking .rp-mic,.rpov.talking .rp-bob{animation:none}}
 @media (max-width:640px){.rptext{font-size:18px}}
+.rpleft{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:0 18px}
+.ptreas .trgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
+.trcard{display:flex;gap:12px;align-items:center;padding:10px;border:2px solid #CACACA;border-radius:12px;text-decoration:none;color:#222;background:#fff}
+.trcard.won{border-color:#222;background:#FFF7CC;box-shadow:4px 4px 0 #FFE555}.trpic{flex:none;background:#8ED8EC;border-radius:10px}.trok{color:#1E6B2A;font-weight:700}

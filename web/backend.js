@@ -191,7 +191,7 @@
       async unitResults(lid) { mine(lid); return Object.fromEntries(Object.entries(D.results[lid] || {}).filter(([k]) => !k.includes(':'))); },
       async issueCertificate(lid, stageUnits, stage = 7) {
         const l = mine(lid); const key = stage === 7 ? lid : `${lid}:s${stage}`; if (D.certs[key]) return D.certs[key];
-        const have = Object.keys(D.results[lid] || {}).filter(k => !k.includes(':') && k.startsWith(`stage${stage}-unit`)).length; if (have < Math.ceil(stageUnits * 0.8)) throw err('stage_incomplete', { have, need: Math.ceil(stageUnits * 0.8) });   // 80 % of the Unit Tests (same rule as issue_certificate)
+        const have = Object.keys(D.results[lid] || {}).filter(k => !k.includes(':') && k.startsWith(`stage${stage}-unit`)).length; if (have < stageUnits) throw err('stage_incomplete', { have, need: stageUnits });   // every Unit Test of the Unit Tests (same rule as issue_certificate)
         const hex = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
         D.certs[key] = { code: `AE-${stage >= 20 ? 'E' + (stage - 20) : stage >= 10 ? 'M' + (stage - 10) : 'S' + stage}-${new Date().getFullYear()}-${hex}`, name: l.certificate_name || l.nickname, date: new Date().toISOString().slice(0, 10), stage }; save(); return D.certs[key];
       },

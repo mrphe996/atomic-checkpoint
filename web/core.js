@@ -358,9 +358,9 @@
     if (!list.length) return null;
     return { score: list.reduce((a, b) => a + b, 0) / list.length, units: list.length };
   }
-  // certificate: MOVE_ON % of the Unit Tests passed (the server checks) and MOVE_ON % of the lessons finished
-  const stageComplete = st => Object.keys(st.results || {}).filter(k => k.startsWith(`stage${STAGE}-unit`)).length >= Math.ceil(unitCount() * MOVE_ON / 100);
-  async function certificate(st) { if (S.guest) return null; if (st.cert) return st.cert; if (!stageComplete(st)) return null; if ((await courseProgress(STAGE, st)).lessons < MOVE_ON) return null; st.cert = await Backend.issueCertificate(st.id, unitCount(), STAGE); return st.cert; }
+  // certificate (one per subject and stage): every Unit Test of the stage passed – the server checks the same rule
+  const stageComplete = st => Object.keys(st.results || {}).filter(k => k.startsWith(`stage${STAGE}-unit`)).length >= unitCount();
+  async function certificate(st) { if (S.guest) return null; if (st.cert) return st.cert; if (!stageComplete(st)) return null; st.cert = await Backend.issueCertificate(st.id, unitCount(), STAGE); return st.cert; }
   function competitionRank(rows) {
     rows.sort((a, b) => b.score - a.score);
     let prev = null, rank = 0; rows.forEach((r, i) => { const k = Math.round(r.score * 100); if (k !== prev) { rank = i + 1; prev = k; } r.rank = rank; });
