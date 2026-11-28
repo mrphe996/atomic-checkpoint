@@ -2233,3 +2233,13 @@ a.stm-pill:hover{box-shadow:inset 0 0 0 2px #222;background-color:inherit}
 @media (max-width:900px){.isle-page{grid-template-columns:1fr}.isle-side .card{position:static}}
 @media (max-width:640px){.mtray,.mslots{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mhead h1{font-size:28px}}
 body:has(.isle-sea){overflow-x:hidden}
+.isle-voyage{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.vcard{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;padding:14px;background:#fff;border:2px solid #CACACA;border-radius:14px}
+.vcard.cur{border-color:#222;box-shadow:5px 5px 0 #FFE555}.vcard.done{background:#FFF7CC}
+.vpic{border:0;background:#8ED8EC;border-radius:12px;padding:6px 0 0;cursor:pointer;display:grid;place-items:center}
+.vpic:hover{background:#7FD0E6}.vpic svg{width:100%;height:auto}
+.vtxt{display:grid;gap:6px;align-content:start}.vtxt h3{margin:0;font-size:17px}.vtxt p{margin:0;font-size:14px;line-height:1.45}
+.vmeta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted)}.vtxt .btn{justify-self:start}
+.nb{max-width:560px;max-height:60vh;overflow:auto}.nblist{list-style:none;margin:0;padding:0;display:grid;gap:6px}.nblist li{font-size:15px;padding:6px 10px;border-radius:8px;background:#F2F2F2}.nblist li.ok{background:#E8F9E8}
+.mrule{margin:0;padding:10px 12px;background:#fff;border:2px solid #222;border-radius:8px}
+@media (max-width:640px){.vcard{grid-template-columns:90px 1fr}}

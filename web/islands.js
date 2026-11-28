@@ -63,6 +63,58 @@ window.Islands = (function () {
     '6.2': ['Water and electricity', 'Water Tower Isle', 'Why must you never touch a switch with wet hands?'], '6.3': ['Insulators', 'Cable Cay', 'Why is a wire covered in plastic?'],
     '6.4': ['Switches', 'Switch Isle', 'How does a switch turn a lamp off without unplugging it?'], '6.5': ['More components', 'Fairy-light Isle', 'What happens to the lamps when you add more of them?'],
   };
+  /* what each island teaches, in one sentence the learner keeps in the Explorer's notebook */
+  const RULE = {
+    '1.1': 'Bones join together to make a skeleton.', '1.2': 'A skeleton holds the body up, protects organs and helps us move.', '1.3': 'Muscles pull on bones to move them; muscles work in pairs.',
+    '1.4': 'Some animals have a skeleton inside, some have a hard skeleton outside, some have none.', '1.5': 'Germs can make us ill; medicines help some illnesses but must be used safely.',
+    '2.1': 'Energy is all around us: in light, heat, sound, movement and food.', '2.2': 'Energy moves from one place to another – heat moves from hot things to colder things.',
+    '2.3': 'Energy changes from one type to another, like stored energy in a battery into light.', '2.4': 'Living things get their energy from food; plants get theirs from sunlight.',
+    '3.1': 'Everything is made of tiny particles.', '3.2': 'Solids keep their shape; liquids flow and take the shape of their container.',
+    '3.3': 'Heating melts a solid into a liquid; cooling turns it back into a solid.', '3.4': 'Some changes make new materials and cannot be undone, like burning or baking.',
+    '4.1': 'The Earth has layers: crust, mantle, outer core and inner core.', '4.2': 'Volcanoes form where hot melted rock from inside the Earth comes up through the crust.',
+    '4.3': 'Earthquakes happen when big pieces of the Earth\'s crust move suddenly.', '4.4': 'Each habitat gives its animals and plants what they need to live.',
+    '5.1': 'We see things when light from them goes into our eyes.', '5.2': 'Light travels in straight lines, so it cannot bend round corners.',
+    '5.3': 'Light bounces (reflects) off surfaces; shiny, smooth surfaces reflect the most.', '5.4': 'The Sun makes light; the Moon and planets only reflect sunlight.',
+    '5.5': 'The Earth spins, so the side facing the Sun has day and the other side has night.', '5.6': 'A shadow forms where light is blocked; a high Sun makes a short shadow.',
+    '6.1': 'Metals let electricity flow through them – they are conductors.', '6.2': 'Water can conduct electricity, so wet hands and electricity are dangerous.',
+    '6.3': 'Insulators like plastic stop electricity; they keep wires safe to touch.', '6.4': 'A switch opens or closes the gap in a circuit to turn it off or on.',
+    '6.5': 'Adding more lamps to a circuit makes each one dimmer; adding cells makes them brighter.',
+  };
+  // the wrong-but-tempting rules a learner might write instead (only for mission islands)
+  const NOT_RULE = { '5.2': ['Light can bend round a wall if it is bright enough.', 'Light only travels in straight lines when you use a torch.'],
+    '5.3': ['Only mirrors can reflect light.', 'Dark, dull things reflect the most light.'], '5.6': ['Shadows are longest at midday.', 'Shadows come from the object giving out dark light.'] };
+  const UNIT_INFO = {
+    1: ['1.1', 'Dig up skeletons, find out how muscles pull bones, and meet animals with skeletons on the outside.'],
+    2: ['2.1', 'Spin wind turbines, follow heat from a campfire and see how a battery\'s energy becomes light.'],
+    3: ['3.3', 'Shrink down to see particles, watch ice melt and mix things that change for ever.'],
+    4: ['4.2', 'Travel to the centre of the Earth, climb a volcano and explore wild habitats.'],
+    5: ['5.2', 'Light up a beacon, steer light with a mirror and fix a sundial with shadows.'],
+    6: ['6.4', 'Build circuits, test which materials conduct and flick the giant switch.'],
+  };
+  const thumb = (id, w = 120) => { const [b, art] = ART[id] || ['round', '']; return `<svg viewBox="-110 -110 220 160" width="${w}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${BASE[b]}${art}</svg>`; };
+  /* gentle sea music made in the browser (no audio files): soft waves plus a slow pentatonic marimba. Off until the learner turns it on. */
+  const Music = (function () {
+    let ctx = null, master = null, timer = null, on = false;
+    const NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5], BASS = [130.81, 174.61, 196, 146.83];
+    function waves() { const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0); let last = 0;
+      for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700;
+      const g = ctx.createGain(); g.gain.value = 0.18; const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.12; lg.gain.value = 0.12; lfo.connect(lg); lg.connect(g.gain); lfo.start();
+      src.connect(f); f.connect(g); g.connect(master); src.start(); }
+    function pluck(freq, t, vol = 0.08, dur = 1.4) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05); }
+    let bar = 0;
+    function tick() { const t0 = ctx.currentTime + 0.05, beat = 0.42;
+      pluck(BASS[bar % 4], t0, 0.06, 3);
+      for (let i = 0; i < 8; i++) if (Math.random() < 0.55) pluck(NOTES[Math.floor(Math.random() * NOTES.length)] * (Math.random() < .2 ? .5 : 1), t0 + i * beat, 0.05);
+      bar++; }
+    function start() { if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination); waves(); }
+      ctx.resume(); tick(); timer = setInterval(tick, 3360); on = true; return true; }
+    function stop() { clearInterval(timer); timer = null; if (ctx) ctx.suspend(); on = false; }
+    document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
+    window.addEventListener('hashchange', () => { if (on && !/^#(stage-4|isle-)/.test(location.hash)) stop(); });
+    return { start, stop, get on() { return on; } };
+  })();
   const CLUSTER = { 1: 'Living Things', 2: 'Energy', 3: 'Materials', 4: 'Earth and Its Habitats', 5: 'Light', 6: 'Electricity' };
   const WORLDS = { 4: { title: 'Science Explorers: The Discovery Islands', cluster: CLUSTER, missions: ['5.2', '5.3', '5.6'] } };
   const STAR_NAMES = ['Discover', 'Investigate', 'Apply'];
@@ -101,7 +153,7 @@ window.Islands = (function () {
     s += `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>`;
     G.isl.forEach(p => { const [base, art] = ART[p.id] || ['round', '']; const m = META[p.id] || [p.title, p.title];
       s += `<g class="isle${p.open ? '' : ' locked'}${p.stars >= 3 ? ' won' : ''}${p.mission && p.done ? ' on' : ''}" id="isle-${p.id.replace('.', '-')}" data-sid="${p.id}" tabindex="0" role="button"
-        aria-label="Lesson ${p.id} ${esc(p.title)}, ${p.stars} of 3 stars${p.open ? '' : ', locked'}" transform="translate(${p.x} ${p.y})">
+        aria-label="Lesson ${p.id} ${esc(p.title)}, ${p.stars} of 3 stars${p.open ? '' : ', locked'}" transform="translate(${p.x} ${p.y})"><title>${esc(p.id + ' ' + p.title + ' – ' + (m[2] || ''))}</title>
         <g class="isle-body">${BASE[base]}${art}${p.stars >= 3 && !p.mission ? `<g transform="translate(70 -8)"><path ${I} fill="none" d="M0 10V-36"/><path ${I} fill="#FFE555" d="M0-36l22 7-22 7z"/></g>` : ''}</g>
         ${p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">Mission</text></g>` : ''}
         ${star(-26, p.stars > 0)}${star(0, p.stars > 1)}${star(26, p.stars > 2)}
@@ -305,6 +357,14 @@ window.Islands = (function () {
       win: 'The sundial works again and the flag flies on Sundial Shore. Check the map!',
     },
   };
+  // after the third star: the learner says in one sentence what the island taught them; it goes into the Explorer's notebook
+  function notebookStep(sid, g, save) {
+    if (g.note) return h('p', { class: 'mrule' }, h('b', {}, '📓 In your notebook: '), RULE[sid]);
+    const opts = [RULE[sid], ...(NOT_RULE[sid] || [])].map((t, i) => ({ t, i })).sort((a, b) => ((a.t.length * 7 + a.i) % 5) - ((b.t.length * 7 + b.i) % 5));
+    const box = h('div', { class: 'mq' }); box.append(choose('📓 What did you discover on this island? Choose the rule to write in your Explorer\'s notebook.', opts.map(o => ({ t: o.t, ok: o.i === 0,
+      fb: o.i === 0 ? 'Written in your notebook!' : 'Think about what happened in your investigation. Does that match this sentence?' })), () => { g.note = 1; save(); }));
+    return box;
+  }
   // runs a mission in host; g = saved game state {s:[0,0,0], step, d:{}}; save() persists it
   function mission(sid, host, g, save, onExit) {
     const M = MISSIONS[sid]; if (!M) return false;
@@ -315,12 +375,12 @@ window.Islands = (function () {
       const body = h('div', { class: 'mbody' });
       const ok = () => { if (!g.s[g.step]) { g.s[g.step] = 1; save(); } const n = g.s.filter(Boolean).length;
         const next = g.s.indexOf(0); body.append(h('div', { class: 'mwin' }, h('b', {}, `★ ${STAR_NAMES[g.step]} star earned! You have ${n} of 3.`),
-          n === 3 ? h('p', {}, M.win) : null,
+          n === 3 ? h('p', {}, M.win) : null, n === 3 ? notebookStep(sid, g, save) : null,
           h('div', { class: 'mrow' }, next >= 0 ? h('button', { type: 'button', class: 'btn gold', onclick: () => { g.step = next; save(); draw(); } }, `Go for the ${STAR_NAMES[next]} star`) : null,
             h('button', { type: 'button', class: next >= 0 ? 'btn' : 'btn gold', onclick: onExit }, 'Back to the map')))); };
       body.append(M.steps[g.step](g, ok));
       host.append(track, h('p', { class: 'mintro' }, M.intro), body); };
     draw(); return true;
   }
-  return { world: k => WORLDS[k] || null, map, mission, meta: sid => META[sid] || null, STAR_NAMES };
+  return { world: k => WORLDS[k] || null, map, mission, meta: sid => META[sid] || null, rule: sid => RULE[sid] || '', unitInfo: n => UNIT_INFO[n] || null, thumb, music: Music, STAR_NAMES };
 })();
