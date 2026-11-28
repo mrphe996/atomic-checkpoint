@@ -83,15 +83,6 @@ window.Islands = (function () {
   // the wrong-but-tempting rules a learner might write instead (only for mission islands)
   const NOT_RULE = { '5.2': ['Light can bend round a wall if it is bright enough.', 'Light only travels in straight lines when you use a torch.'],
     '5.3': ['Only mirrors can reflect light.', 'Dark, dull things reflect the most light.'], '5.6': ['Shadows are longest at midday.', 'Shadows come from the object giving out dark light.'] };
-  const UNIT_INFO = {
-    1: ['1.1', 'Dig up skeletons, find out how muscles pull bones, and meet animals with skeletons on the outside.'],
-    2: ['2.1', 'Spin wind turbines, follow heat from a campfire and see how a battery\'s energy becomes light.'],
-    3: ['3.3', 'Shrink down to see particles, watch ice melt and mix things that change for ever.'],
-    4: ['4.2', 'Travel to the centre of the Earth, climb a volcano and explore wild habitats.'],
-    5: ['5.2', 'Light up a beacon, steer light with a mirror and fix a sundial with shadows.'],
-    6: ['6.4', 'Build circuits, test which materials conduct and flick the giant switch.'],
-  };
-  const thumb = (id, w = 120) => { const [b, art] = ART[id] || ['round', '']; return `<svg viewBox="-110 -110 220 160" width="${w}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${BASE[b]}${art}</svg>`; };
   /* gentle sea music made in the browser (no audio files): soft waves plus a slow pentatonic marimba. Off until the learner turns it on. */
   const Music = (function () {
     let ctx = null, master = null, timer = null, on = false;
@@ -113,8 +104,9 @@ window.Islands = (function () {
       ctx.resume(); tick(); timer = setInterval(tick, beat * 8000); on = true; return true; }
     function stop() { clearInterval(timer); timer = null; if (ctx) ctx.suspend(); on = false; }
     document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
-    window.addEventListener('hashchange', () => { if (on && !/^#(stage-4|isle-)/.test(location.hash)) stop(); });
-    return { start, stop, get on() { return on; } };
+    window.addEventListener('hashchange', () => { if (on && !/^#(stage-\d+|isle-)/.test(location.hash)) stop(); });
+    const duck = d => { if (master && ctx) master.gain.setTargetAtTime(d ? 0.18 : 0.7, ctx.currentTime, 0.2); };   // quieter while Captain Shelly speaks
+    return { start, stop, duck, get on() { return on; } };
   })();
   /* a specimen for the display cabinet, won with the island's 3rd star */
   const SPECIMEN = { '1.1': ['🦴', 'Fossil bone'], '1.2': ['⛺', 'Tent pole'], '1.3': ['💪', 'Muscle model'], '1.4': ['🐚', 'Sea shell'], '1.5': ['🧼', 'Soap bar'],
@@ -149,30 +141,65 @@ window.Islands = (function () {
     <path ${I} fill="#7ED957" d="M-30 0c-8-4-14 0-14 6M30 0c8-4 14 0 14 6M-20 10l-10 10M20 10l10 10"/><ellipse ${I} fill="#3FA34D" cx="0" cy="-6" rx="30" ry="20"/>
     <path ${I2} fill="none" d="M-14-20l6 14-6 12M14-20l-6 14 6 12M-8-6h16"/><circle ${I} fill="#7ED957" cx="36" cy="-16" r="13"/><circle cx="40" cy="-19" r="3" fill="#222"/><path ${I2} fill="none" d="M34-10c3 2 6 2 9 0"/>
     <path ${I} fill="#E5484D" d="M24-28l18-8 2 6-18 6z"/><path ${I} fill="#FFFFFF" d="M28-30h14v-6h-14z"/></g>`;
-  const STORY = [
-    ['sea', 'Hello, explorer! I\'m Captain Shelly, the sea turtle. Welcome to the Discovery Islands!'],
-    ['map', 'Long ago, a scientist called Professor Lumen hid the Discovery Treasure at the very end of these islands.'],
-    ['groups', 'To reach it, we sail through six groups of islands: Living Things, Energy, Materials, Earth and Its Habitats, Light and Electricity.'],
-    ['stars', 'You can visit any island you like. On each one, answer a science question and win up to 3 stars: Discover, Investigate and Apply.'],
-    ['notebook', 'Every island teaches a rule. Write it in your Explorer\'s notebook, collect a specimen for your cabinet, and try a challenge at home!'],
-    ['chest', 'At the end of each group, an expedition (the Unit Test) is waiting. Finish the Unit 6 expedition and the treasure is yours. Let\'s set sail!'],
+  const reporter = () => `<svg viewBox="-130 -118 290 178" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="rp-bob">${turtle(2.6)}</g>
+    <g class="rp-mic" transform="translate(92 -20) rotate(20)"><rect ${I} fill="#222" x="-6" y="0" width="12" height="46" rx="4"/><circle ${I} fill="#7C8796" cx="0" cy="-8" r="14"/><rect ${I} fill="#E5484D" x="-12" y="14" width="24" height="16" rx="3"/></g></svg>`;
+  const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
+  const story = (world, units) => [
+    ['sea', `Hello, explorer! I'm Captain Shelly, the sea turtle. Welcome to ${world.title.replace('Science Explorers: ', '')}!`],
+    ['map', 'Long ago, a scientist called Professor Lumen hid a treasure at the very end of these islands.'],
+    ['groups', `To reach it, we sail through ${units.length} groups of islands: ${units.map(u => u.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`],
+    ['stars', 'You can visit any island you like. Tap an island\'s name to peek inside, or its picture to start. Each island has up to 3 stars: Discover, Investigate and Apply.'],
+    ['notebook', 'Every island teaches a rule. Write it in your Explorer\'s notebook and collect a specimen for your cabinet!'],
+    ['chest', `At the end of each group, an expedition (the Unit Test) is waiting. Finish the Unit ${units[units.length - 1].n} expedition and the treasure is yours. Let's set sail!`],
   ];
-  function storyScene(k) {
+  function storyScene(k, world, units) {
     const bg = `<rect width="600" height="300" fill="#8ED8EC"/>${[60, 130, 200, 270].map(y => `<path class="is-wave" d="M-90 ${y}${' q15 -7 30 0 t30 0'.repeat(24)}" fill="none" stroke="#B9E9F4" stroke-width="3"/>`).join('')}`;
     const S = {
       sea: `<circle class="is-glow" cx="500" cy="70" r="36" fill="#FFE555" ${I}/><g class="st-swim" transform="translate(300 190)">${turtle(2.2)}</g>`,
       map: `<g transform="translate(300 150) rotate(-4)"><rect ${I} fill="#F6E7C1" x="-170" y="-100" width="340" height="200" rx="10"/><path ${I2} fill="none" stroke-dasharray="6 8" d="M-130 60C-80 0-40 70 0 20S80-50 120-40"/><path ${I} fill="#E5484D" d="M110-52l20 20M130-52l-20 20"/>
         ${[[-130, 60], [-60, 36], [0, 20], [60, -20]].map(([x, y]) => `<ellipse ${I2} fill="#8CCB5E" cx="${x}" cy="${y}" rx="18" ry="8"/>`).join('')}</g><g transform="translate(110 250)">${turtle(1.2)}</g>`,
-      groups: `${['1.1', '2.1', '3.3', '4.2', '5.2', '6.4'].map((id, i) => `<g class="st-pop d${i % 3}" transform="translate(${70 + i * 92} ${i % 2 ? 190 : 130}) scale(.42)">${BASE[(ART[id] || ['round'])[0]]}${(ART[id] || ['', ''])[1]}</g>`).join('')}`,
-      stars: `<g transform="translate(300 170) scale(1.1)">${BASE.round}${ART['5.3'][1]}</g>${[-60, 0, 60].map((x, i) => `<g class="st-pop d${i}" transform="translate(${300 + x} 70) scale(2.2)"><path d="M0-12l3.5 7.3 8 1.1-5.8 5.6 1.4 8L0 6.1l-7.1 3.9 1.4-8-5.8-5.6 8-1.1z" fill="#FFE555" ${I2}/></g>`).join('')}`,
+      groups: `${units.slice(0, 6).map((u, i) => { const a = info(world, u.lessons[0]).art; return `<g transform="translate(${70 + i * 92} ${i % 2 ? 190 : 130}) scale(.42)"><g class="st-pop d${i % 3}">${BASE[a[0]]}${a[1]}</g></g>`; }).join('')}`,
+      stars: `<g transform="translate(300 170) scale(1.1)">${BASE.round}${info(world, units[0].lessons[0]).art[1]}</g>${[-60, 0, 60].map((x, i) => `<g class="st-pop d${i}" transform="translate(${300 + x} 70) scale(2.2)"><path d="M0-12l3.5 7.3 8 1.1-5.8 5.6 1.4 8L0 6.1l-7.1 3.9 1.4-8-5.8-5.6 8-1.1z" fill="#FFE555" ${I2}/></g>`).join('')}`,
       notebook: `<g transform="translate(200 160)"><rect ${I} fill="#FFFFFF" x="-80" y="-90" width="160" height="180" rx="8"/><path ${I2} d="M-60-50h120M-60-20h120M-60 10h90M-60 40h110"/><rect ${I} fill="#5B8DEF" x="-90" y="-90" width="20" height="180"/></g>
         <g class="st-pop" transform="translate(420 140)"><rect ${I} fill="#C99A5A" x="-80" y="-70" width="160" height="140" rx="8"/><text x="-40" y="-14" font-size="40">🦴</text><text x="10" y="-14" font-size="40">🔮</text><text x="-40" y="48" font-size="40">🪞</text><text x="10" y="48" font-size="40">💡</text></g>`,
       chest: `<g transform="translate(160 200)">${ship}</g><g class="st-pop" transform="translate(420 190) scale(.9)">${treasureArt(true)}</g>`,
     };
     return `<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Story picture">${bg}${S[k] || ''}${k !== 'sea' && k !== 'map' ? `<g transform="translate(70 262)">${turtle(.9)}</g>` : ''}</svg>`;
   }
-  const CLUSTER = { 1: 'Living Things', 2: 'Energy', 3: 'Materials', 4: 'Earth and Its Habitats', 5: 'Light', 6: 'Electricity' };
-  const WORLDS = { 4: { title: 'Science Explorers: The Discovery Islands', cluster: CLUSTER, missions: ['5.2', '5.3', '5.6'] } };
+  /* other Primary stages: the picture comes from what the lesson title is about */
+  const MOTIF = [[/magnet/i, 'magnet'], [/sound|loud|quiet|volume|pitch/i, 'sound'], [/electric|circuit|conductor/i, 'electric'], [/shadow|light|transparent|opaque|translucent|reflect|refract|dark/i, 'light'],
+    [/moon|sun|earth, the|solar|satellite|day and night|planet|earth moving/i, 'space'], [/weather|season/i, 'weather'], [/rock|soil|fossil|igneous|sediment|metamorph/i, 'rocks'],
+    [/food chain|food web|animal groups and food/i, 'food'], [/push|pull|force|faster|gravity|friction|mass|weight|float|sink|upthrust/i, 'forces'],
+    [/solid|liquid|gas|water|evapor|condens|dissolv|solution|mixture|filter|separat/i, 'water'], [/chemical|reversible|changing shape|change/i, 'change'],
+    [/material|made of|sorting|substance|properties/i, 'materials'], [/body|sense|organ|heart|circulat|respirat|digest|healthy|disease|growing|young|reproduct|diet/i, 'body'],
+    [/habitat|adapt|predator|prey|animal|alive|living|life cycle/i, 'animal'], [/plant|seed|flower|germinat|pollinat/i, 'plant']];
+  const MOTIF_ART = {
+    plant: ['round', `<path ${I} fill="none" d="M0 6V-50"/><path ${I} fill="#7ED957" d="M0-24c-20-2-30-14-26-28c16 2 26 12 26 28zM0-34c18-4 26-18 22-30c-16 4-24 16-22 30z"/><g class="is-glow"><circle ${I} fill="#F3A6C8" cx="0" cy="-62" r="14"/><circle ${I} fill="#FFE555" cx="0" cy="-62" r="6"/></g>${tree(-64, .6)}`],
+    animal: ['long', ART['4.4'][1]], body: ['round', ART['1.3'][1]], materials: ['rock', ART['3.1'][1]], water: ['rock', ART['3.2'][1]], change: ['round', ART['3.4'][1]],
+    forces: ['long', `<rect ${I} fill="#E5484D" x="-34" y="-30" width="56" height="26" rx="4"/><circle ${I} fill="#222" cx="-20" cy="0" r="7"/><circle ${I} fill="#222" cx="10" cy="0" r="7"/><g class="is-bob"><path ${I} fill="#FFE555" d="M30-24h28v-10l18 18-18 18v-10H30z"/></g><path ${I} fill="none" d="M-34-26c-10-10-26-6-30 4"/>`],
+    magnet: ['round', `<path ${I} fill="#E5484D" d="M-30-70v40a30 30 0 0 0 60 0v-40h-18v40a12 12 0 0 1-24 0v-40z"/><path fill="#C9D1DC" d="M-30-70h18v14h-18zM12-70h18v14H12z"/><path ${I} fill="none" d="M-30-70v40a30 30 0 0 0 60 0v-40h-18v40a12 12 0 0 1-24 0v-40z"/>${[-40, 0, 40].map((x, i) => `<g class="is-jiggle d${i}"><path ${I2} fill="#C9D1DC" d="M${x - 6} -4h12v6h-12z"/></g>`).join('')}`],
+    sound: ['twin', `<g transform="translate(-36 -10)"><ellipse ${I} fill="#F4A259" cx="0" cy="-10" rx="26" ry="10"/><path ${I} fill="#F4A259" d="M-26-10v20a26 10 0 0 0 52 0v-20"/><path ${I} fill="none" d="M-16-34l12 16M18-36l-10 18"/></g><g class="is-glow"><path ${I} fill="none" d="M20-40c10 8 10 22 0 30M32-50c16 14 16 36 0 50M44-60c22 20 22 50 0 70"/></g>`],
+    light: ['rock', ART['5.6'][1]], electric: ['round', ART['6.4'][1]], space: ['round', ART['5.4'][1]], rocks: ['rock', ART['4.1'][1]], food: ['round', ART['2.4'][1]],
+    weather: ['long', `<g class="is-bob"><path ${I} fill="#FFFFFF" d="M-46-56C-58-56-64-66-58-76C-54-86-40-86-36-80C-32-94-8-98 2-86C14-94 34-86 32-72C44-72 48-56 36-56z"/></g><path ${I} fill="none" stroke="#5B8DEF" d="M-30-46l-6 12M-10-46l-6 12M10-46l-6 12"/><path fill="none" stroke-width="6" stroke="#E5484D" d="M40 0a40 40 0 0 1 80 0" transform="translate(-60 0)"/><path fill="none" stroke-width="6" stroke="#FFE555" d="M48 0a32 32 0 0 1 64 0" transform="translate(-60 0)"/><path fill="none" stroke-width="6" stroke="#5B8DEF" d="M56 0a24 24 0 0 1 48 0" transform="translate(-60 0)"/>`],
+  };
+  const MOTIF_NAME = { plant: ['Sprout', '🌱', 'Seed packet'], animal: ['Critter', '🐾', 'Footprint cast'], body: ['Heartbeat', '❤️', 'Body model'], materials: ['Toolbox', '🧰', 'Material sample'],
+    water: ['Splash', '💧', 'Water drop'], change: ['Fizz', '🧪', 'Test tube'], forces: ['Push-Pull', '🛒', 'Toy cart'], magnet: ['Magnet', '🧲', 'Horseshoe magnet'], sound: ['Echo', '🥁', 'Little drum'],
+    light: ['Shadow', '🔦', 'Torch'], electric: ['Spark', '💡', 'Light bulb'], space: ['Moonbeam', '🌙', 'Moon rock'], rocks: ['Pebble', '🪨', 'Crystal rock'], food: ['Munch', '🍎', 'Apple'], weather: ['Rainbow', '🌈', 'Rain gauge'] };
+  const motifOf = t => (MOTIF.find(([re]) => re.test(t)) || [0, 'plant'])[1];
+  const shortT = t => { const x = String(t).replace(/\?$/, ''); const c = x.split(/,| and (?=[a-z])/)[0]; return c.length > 22 ? c.slice(0, 21) + '…' : c; };
+  // everything the map and the island pages show about one lesson, for any world
+  function info(world, L) {
+    if (world.key === 4) { const m = META[L.id] || [L.title, L.title, L.q || ''];
+      return { art: ART[L.id] || ['round', ''], label: m[0], name: m[1], q: m[2], rule: RULE[L.id] || L.obj || '', specimen: SPECIMEN[L.id] || ['❔', L.title], home: HOME[L.id] || '' }; }
+    const k = motifOf(L.title), nm = MOTIF_NAME[k], bases = ['round', 'long', 'rock', 'twin'], [b, art] = MOTIF_ART[k];
+    return { art: [L.idx % 3 ? bases[(L.idx + bases.indexOf(b)) % 4] : b, art], label: shortT(L.title), name: `${nm[0]} ${['Isle', 'Island', 'Cove', 'Key', 'Bay', 'Point'][L.idx % 6]}`,
+      q: L.q || `What will you find out about ${L.title.toLowerCase()}?`, rule: L.obj || '', specimen: [nm[1], nm[2]], home: '' };
+  }
+  const TITLES = { 1: 'Science Explorers: The Tiny Treasure Islands', 2: 'Science Explorers: The Rainbow Islands', 3: 'Science Explorers: The Magnet Islands', 5: 'Science Explorers: The Seed and Star Islands', 6: 'Science Explorers: The Rock and Rocket Islands' };
+  const SEAS = { 1: '#9FE3E0', 2: '#8ED8EC', 3: '#86CDEB', 4: '#8ED8EC', 5: '#7FD6D0', 6: '#7EC3E6' };
+  const talkOf = (world, u) => world.key === 4 ? TALK[u.n] : `Ahoy! Welcome to ${u.title}. ${u.blurb || ''}`;
+  const WORLDS = { 4: { key: 4, title: 'Science Explorers: The Discovery Islands', missions: ['5.2', '5.3', '5.6'] } };
+  const world = k => WORLDS[k] || (TITLES[k] ? { key: k, auto: true, title: TITLES[k], missions: [] } : null);
   const STAR_NAMES = ['Discover', 'Investigate', 'Apply'];
   const star = (x, on) => `<path transform="translate(${x} 58)" d="M0-12l3.5 7.3 8 1.1-5.8 5.6 1.4 8L0 6.1l-7.1 3.9 1.4-8-5.8-5.6 8-1.1z" fill="${on ? '#FFE555' : '#FFFFFF'}" ${I2}/>`;
   const boat = `<g class="is-boat"><path ${I} fill="#E5484D" d="M-22 0H22L14 14H-14z"/><path ${I} fill="none" d="M0 0V-36"/><path ${I} fill="#FFFFFF" d="M2-34L24-6H2z"/></g>`;
@@ -186,42 +213,48 @@ window.Islands = (function () {
       ${claimed ? `<path ${I} fill="#D99A3D" d="M-46-56L-40-100H40L46-56z"/>${[[-26, -62], [-6, -70], [16, -64], [30, -58], [-14, -58]].map(([x, y]) => `<circle ${I2} fill="#FFE555" cx="${x}" cy="${y}" r="9"/>`).join('')}<path ${I2} fill="#7FD0F0" d="M2-80l8 10-8 10-8-10z"/><path ${I2} fill="#E5484D" d="M-30-78l6 8-6 8-6-8z"/>`
         : `<path ${I} fill="#D99A3D" d="M-46-56C-46-90 46-90 46-56z"/><rect ${I} fill="#FFE555" x="-10" y="-48" width="20" height="20" rx="3"/>`}</g>
     ${spark(-60, -86)}${spark(66, -96, 'd2')}`;
-  /* the map runs top to bottom: a cluster banner, its islands in a zigzag, the expedition ship, then the next cluster; the treasure waits after Unit 6 */
-  function geometry(units, narrow) {
+  const wrap = (t, n) => { const out = []; let line = ''; String(t).split(/\s+/).forEach(w => { if ((line + ' ' + w).trim().length > n) { out.push(line.trim()); line = w; } else line += ' ' + w; }); if (line.trim()) out.push(line.trim()); return out; };
+  /* the map runs top to bottom: each group opens with Captain Shelly's introduction, then its islands in a zigzag, then the expedition ship; the treasure waits at the end */
+  function geometry(units, narrow, intro) {
     const W = narrow ? 460 : 900, X = narrow ? [120, 340] : [190, 450, 710, 450], STEP = narrow ? 190 : 170;
-    let y = 60, k = 0; const isl = [], exp = [], clusters = [];
-    units.forEach(u => { const y0 = y; y += 90;
+    let y = 40, k = 0; const isl = [], exp = [], clusters = [];
+    units.forEach(u => { const y0 = y, lines = intro(u).length; y += 142 + lines * 22;
       u.lessons.forEach(l => { isl.push({ ...l, unit: u.n, x: X[k % X.length], y }); y += STEP; k++; });
       exp.push({ unit: u.n, x: W / 2, y: y + 40 }); y += 180; clusters.push({ n: u.n, y0, y1: y - 30 }); y += 30; });
     return { W, isl, exp, clusters, tr: { x: W / 2, y: y + 90 }, H: y + 270 };
   }
-  // units: [{n, title, lessons:[{id, stars, open, mission, done, here}], testOpen, testDone}]; treasure: {claimed}
+  // units: [{n, title, blurb, lessons:[{id, title, idx, stars, mission, done, here, q, obj}], testDone}]; treasure: {claimed}
   function map(world, units, narrow, treasure = {}) {
-    const G = geometry(units, narrow), W = G.W, H = G.H;
+    const chars = narrow ? 34 : 62, intro = u => wrap(talkOf(world, u), chars);
+    const G = geometry(units, narrow, intro), W = G.W, H = G.H, sea = SEAS[world.key] || '#8ED8EC';
     let s = `<svg class="isle-map" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">
-      <rect width="${W}" height="${H}" fill="#8ED8EC"/>`;
-    for (let y = 30; y < H; y += 64) s += `<path class="is-wave" d="M${(y * 7) % 90 - 90} ${y}${' q15 -7 30 0 t30 0'.repeat(Math.ceil(W / 60) + 3)}" fill="none" stroke="#B9E9F4" stroke-width="3" stroke-linecap="round"/>`;
-    G.clusters.forEach((c, i) => { s += `<rect x="16" y="${c.y0}" width="${W - 32}" height="${c.y1 - c.y0}" rx="40" fill="${i % 2 ? '#A6E2F0' : '#9BDDEE'}" opacity=".6"/>
-      <g id="clu-${c.n}" transform="translate(${W / 2} ${c.y0 + 36})"><rect x="${narrow ? -180 : -170}" y="-22" width="${narrow ? 360 : 340}" height="42" rx="21" fill="#FFFFFF" ${I2}/><text class="isle-clu" text-anchor="middle" y="6">Unit ${c.n} · ${esc(world.cluster[c.n] || '')}</text></g>
-      ${narrow ? '' : `<g transform="translate(${W - 120} ${c.y0 + 70})" aria-hidden="true"><g class="is-bob">${turtle(1)}</g></g>`}`; });
+      <rect width="${W}" height="${H}" fill="${sea}"/>`;
+    for (let y = 30; y < H; y += 64) s += `<path class="is-wave" d="M${(y * 7) % 90 - 90} ${y}${' q15 -7 30 0 t30 0'.repeat(Math.ceil(W / 60) + 3)}" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>`;
+    G.clusters.forEach((c, i) => { const u = units.find(x => x.n === c.n), lines = intro(u), got = u.lessons.reduce((a, l) => a + l.stars, 0), bw = W - 80, bh = 78 + lines.length * 22;
+      s += `<rect x="16" y="${c.y0}" width="${W - 32}" height="${c.y1 - c.y0}" rx="40" fill="#FFFFFF" opacity="${i % 2 ? .14 : .22}"/>
+      <g id="clu-${c.n}" class="clu" data-unit="${c.n}" tabindex="0" role="button" aria-label="Hear Captain Shelly introduce Unit ${c.n} ${esc(u.title)}" transform="translate(40 ${c.y0 + 18})"><rect width="${bw}" height="${bh}" rx="18" fill="#FFFFFF" ${I2}/><text class="isle-sub" x="${bw - 18}" y="${bh - 14}" text-anchor="end">🔊 Tap to listen</text>
+        <text class="isle-clu" x="${narrow ? 18 : 120}" y="32">Unit ${c.n} · ${esc(u.title)}</text><text class="isle-sub" x="${bw - 18}" y="32" text-anchor="end">★ ${got}/${u.lessons.length * 3}</text>
+        ${lines.map((t, k) => `<text class="isle-talk" x="${narrow ? 18 : 120}" y="${58 + k * 22}">${k === 0 ? '“' : ''}${esc(t)}${k === lines.length - 1 ? '”' : ''}</text>`).join('')}
+        ${narrow ? '' : `<g transform="translate(58 ${bh / 2 + 6})"><g class="is-bob">${turtle(1)}</g></g>`}</g>`; });
     const pts = []; G.isl.forEach(p => { pts.push([p.x, p.y + 34]); const last = G.isl.filter(q => q.unit === p.unit).slice(-1)[0] === p; if (last) { const e = G.exp.find(x => x.unit === p.unit); pts.push([e.x, e.y + 30]); } });
     pts.push([G.tr.x, G.tr.y]);
     let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` C${x0} ${(y0 + y1) / 2} ${x1} ${(y0 + y1) / 2} ${x1} ${y1}`; }
     s += `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>`;
-    G.isl.forEach(p => { const [base, art] = ART[p.id] || ['round', '']; const m = META[p.id] || [p.title, p.title];
-      s += `<g class="isle${p.open ? '' : ' locked'}${p.stars >= 3 ? ' won' : ''}${p.mission && p.done ? ' on' : ''}" id="isle-${p.id.replace('.', '-')}" data-sid="${p.id}" tabindex="0" role="button"
-        aria-label="Lesson ${p.id} ${esc(p.title)}, ${p.stars} of 3 stars${p.open ? '' : ', locked'}" transform="translate(${p.x} ${p.y})"><title>${esc(p.id + ' ' + p.title + ' – ' + (m[2] || ''))}</title>
+    G.isl.forEach(p => { const f = info(world, p), [base, art] = f.art;
+      s += `<g class="isle${p.stars >= 3 ? ' won' : ''}${p.mission && p.done ? ' on' : ''}" id="isle-${p.id.replace('.', '-')}" transform="translate(${p.x} ${p.y})">
+        <g class="isle-pic" data-sid="${p.id}" tabindex="0" role="button" aria-label="Start lesson ${p.id} ${esc(p.title)}, ${p.stars} of 3 stars"><title>${esc(p.id + ' ' + p.title + ' – ' + f.q)}</title>
         <g class="isle-body">${BASE[base]}${art}${p.stars >= 3 && !p.mission ? `<g transform="translate(70 -8)"><path ${I} fill="none" d="M0 10V-36"/><path ${I} fill="#FFE555" d="M0-36l22 7-22 7z"/></g>` : ''}</g>
         ${p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">Mission</text></g>` : ''}
-        ${star(-26, p.stars > 0)}${star(0, p.stars > 1)}${star(26, p.stars > 2)}
-        <rect x="-90" y="76" width="180" height="30" rx="8" fill="#FFFFFF" ${I2}/><text x="0" y="96" text-anchor="middle" class="isle-name">${p.id} ${esc(m[0])}</text>
-        ${p.open ? '' : fog}${p.here ? `<g transform="translate(${p.x < W / 2 ? 104 : -104} 26)">${boat}</g>` : ''}</g>`; });
+        ${star(-26, p.stars > 0)}${star(0, p.stars > 1)}${star(26, p.stars > 2)}</g>
+        <g class="isle-peek" data-peek="${p.id}" tabindex="0" role="button" aria-label="Peek inside lesson ${p.id}: summary and words"><rect x="-96" y="76" width="192" height="30" rx="8" fill="#FFFFFF" ${I2}/>
+          <text x="-8" y="96" text-anchor="middle" class="isle-name">${p.id} ${esc(f.label)}</text><circle cx="80" cy="91" r="10" fill="#FFE555" ${I2}/><text x="80" y="96" text-anchor="middle" class="isle-i">i</text></g>
+        ${p.here ? `<g transform="translate(${p.x < W / 2 ? 104 : -104} 26)">${boat}</g>` : ''}</g>`; });
     G.exp.forEach(e => { const u = units.find(x => x.n === e.unit);
-      s += `<g class="isle exp${u.testOpen ? '' : ' locked'}" id="exp-${e.unit}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : u.testOpen ? '' : ', locked'}" transform="translate(${e.x} ${e.y})">${ship}
+      s += `<g class="isle exp" id="exp-${e.unit}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : ''}" transform="translate(${e.x} ${e.y})">${ship}
         <rect x="-128" y="38" width="256" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}Unit ${e.unit} expedition · Unit Test</text></g>`; });
     const got = units.filter(u => u.testDone).length;
-    s += `<g class="isle treasure${treasure.claimed ? ' claimed' : ''}" id="treasure" data-treasure="1" tabindex="0" role="button" aria-label="The treasure: ${treasure.claimed ? 'claimed' : 'finish the Unit ' + units.length + ' Unit Test to claim it'}" transform="translate(${G.tr.x} ${G.tr.y})">${treasureArt(treasure.claimed)}
-      <rect x="-150" y="70" width="300" height="56" rx="12" fill="#FFE555" ${I2}/><text x="0" y="94" text-anchor="middle" class="isle-name">${treasure.claimed ? 'Treasure found!' : 'The Discovery Treasure'}</text>
+    s += `<g class="isle treasure${treasure.claimed ? ' claimed' : ''}" id="treasure" data-treasure="1" tabindex="0" role="button" aria-label="The treasure: ${treasure.claimed ? 'claimed' : 'finish the Unit ' + units[units.length - 1].n + ' Unit Test to claim it'}" transform="translate(${G.tr.x} ${G.tr.y})">${treasureArt(treasure.claimed)}
+      <rect x="-150" y="70" width="300" height="56" rx="12" fill="#FFE555" ${I2}/><text x="0" y="94" text-anchor="middle" class="isle-name">${treasure.claimed ? 'Treasure found!' : 'Professor Lumen\'s Treasure'}</text>
       <text x="0" y="116" text-anchor="middle" class="isle-sub">${got} of ${units.length} expeditions done</text></g>`;
     return s + '</svg>';
   }
@@ -439,5 +472,5 @@ window.Islands = (function () {
       host.append(track, h('p', { class: 'mintro' }, M.intro), body); };
     draw(); return true;
   }
-  return { world: k => WORLDS[k] || null, map, mission, meta: sid => META[sid] || null, rule: sid => RULE[sid] || '', specimen: sid => SPECIMEN[sid] || null, home: sid => HOME[sid] || '', talk: n => TALK[n] || '', story: STORY, storyScene, turtle, unitInfo: n => UNIT_INFO[n] || null, thumb, music: Music, STAR_NAMES };
+  return { world, map, mission, reporter, voice, info, talk: talkOf, story, storyScene, turtle, music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${BASE[a[0]]}${a[1]}</svg>`; } };
 })();

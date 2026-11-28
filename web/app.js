@@ -1608,111 +1608,139 @@
   }
   async function islandData(W) {
     const packs = await Promise.all(Core.INDEX.units.filter(u => u.ready).map(async u => ({ u, pack: u.n === Core.UNO ? C : await Core.peekUnit(u.n) })));
-    const units = []; let here = null;
+    const units = []; let here = null, idx = 0;
     packs.forEach(({ u, pack }) => { const us = unitState(u.n), lessons = [];
-      (pack.sections || []).forEach(s => { const r = lessonStars(W, s, us), stars = r.v.filter(Boolean).length, open = true;   // learners choose any island
-        const L = { id: s.id, title: s.title, unit: u.n, stars, v: r.v, open, mission: r.mission, done: r.mission && stars >= 3, g: r.g, sec: s, home: !!((us.video || {})[s.id] || {}).home };
-        if (open && stars < 2 && !here && u.n === Core.UNO) here = L; lessons.push(L); });   // the boat waits in the unit being studied
+      (pack.sections || []).forEach(s => { const r = lessonStars(W, s, us), stars = r.v.filter(Boolean).length;
+        const objs = (s.objs || []).map(o => ((pack.objectives || {})[o] || {}).t).filter(Boolean);
+        const L = { id: s.id, title: s.title, unit: u.n, idx: idx++, stars, v: r.v, open: true, mission: r.mission, done: r.mission && stars >= 3, g: r.g,
+          home: !!((us.video || {})[s.id] || {}).home, q: (((s.stops || [])[0] || {}).q || {}).prompt || '', obj: objs[0] || '', objs, vocab: s.vocab || [] };
+        if (stars < 2 && !here && u.n === Core.UNO) here = L;   // the boat waits in the unit being studied
+        lessons.push(L); });
       const res = (st.results || {})[isleKey(u.n)];
-      units.push({ n: u.n, title: u.t, lessons, testOpen: true, testDone: !!res, testPct: res ? res.pct : null }); });   // the Unit Test page applies its own rules
-    if (!here) { const all = units.flatMap(u => u.lessons); here = all.find(l => l.open && l.stars < 2) || all.find(l => l.stars < 3) || all[all.length - 1]; }
+      units.push({ n: u.n, title: u.t, blurb: (pack.unit || {}).blurb || '', lessons, testDone: !!res, testPct: res ? res.pct : null }); });
+    if (!here) { const all = units.flatMap(u => u.lessons); here = all.find(l => l.stars < 2) || all.find(l => l.stars < 3) || all[all.length - 1]; }
     if (here) here.here = true;
     return { units, here };
   }
   const goLesson = (n, route) => { if (n === Core.UNO) return go(route); Core.switchUnit(n).then(() => go(route)); };
+  // the sea music keeps playing across the story, the map and the missions; browsers need one tap before sound can start
+  const musicPref = () => { try { return localStorage.getItem('camday.seaMusic') === '1'; } catch (e) { return false; } };
+  const setMusicPref = on => { try { localStorage.setItem('camday.seaMusic', on ? '1' : '0'); } catch (e) { } };
+  function musicOnTap() { if (!musicPref() || Islands.music.on) return; const go1 = () => { if (musicPref() && !Islands.music.on) Islands.music.start(); }; document.addEventListener('pointerdown', go1, { once: true }); document.addEventListener('keydown', go1, { once: true }); }
   async function viewIslands(m) {
     const W = Islands.world(Core.STAGE); const { units, here } = await islandData(W);
     const all = units.flatMap(u => u.lessons), got = all.reduce((a, l) => a + l.stars, 0), last = units[units.length - 1], treasure = { claimed: !!(last && last.testDone) };
-    st.last = { route: 'stage-' + Core.STAGE }; Core.persist();
+    const I = L => Islands.info(W, L);
+    st.last = { route: 'stage-' + Core.STAGE }; Core.persist(); musicOnTap();
     const narrow = window.innerWidth < 700;   // two-column zigzag on phones, wider wave on tablets and computers
     const sea = el('section', { class: 'isle-sea', id: 'isleMap', 'aria-label': 'Island map. Scroll down to sail through the islands.' }); sea.innerHTML = Islands.map(W, units, narrow, treasure);
     const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     const centre = (sel, how) => { const g = sea.querySelector(sel); if (g) g.scrollIntoView({ block: 'center', behavior: how || smooth() }); };
+    const notes = all.filter(l => l.mission ? l.g && l.g.note : l.stars >= 1), won = all.filter(l => l.stars >= 3), homes = all.filter(l => l.home), hasHome = all.some(l => I(l).home);
+    const musicBtn = el('button', { type: 'button', class: 'btn small', id: 'isleMusic', onclick: () => { if (Islands.music.on) Islands.music.stop(); else Islands.music.start(); setMusicPref(Islands.music.on); drawMusic(); } });
+    const drawMusic = () => { musicBtn.textContent = Islands.music.on ? '🔊 Music on' : '🔈 Music off'; musicBtn.setAttribute('aria-pressed', String(Islands.music.on)); }; drawMusic();
     const head = el('section', { class: 'isle-head' }, el('div', {},
         el('p', { class: 'isle-crumb' }, el('a', { href: '#courses-science' }, 'Science'), ' › ', `Cambridge Primary Stage ${Core.stageNo(Core.STAGE)}`),
-        el('h1', {}, W.title), el('p', { class: 'muted', style: 'margin:0;font-size:15px' }, `Sail down through ${units.length} clusters of islands. Choose any island: each one is a lesson with 3 stars to win. Finish the Unit ${last.n} expedition to claim the treasure.`)),
+        el('h1', {}, W.title), el('p', { class: 'muted', style: 'margin:0;font-size:15px' }, `Sail down through ${units.length} groups of islands. Tap an island's name to peek inside, or its picture to start learning. Finish the Unit ${last.n} expedition to claim the treasure.`)),
       el('div', { class: 'isle-stats' }, el('span', { class: 'isle-tot' }, el('b', {}, `★ ${got}`), ` of ${all.length * 3} stars`),
-        here && !treasure.claimed ? el('button', { class: 'btn gold', type: 'button', id: 'isleContinue', onclick: () => sail(here) }, `${here.stars ? 'Continue' : 'Start'}: ${here.id} ${(Islands.meta(here.id) || [here.title])[0]}`) : null));
-    const notes = all.filter(l => l.mission ? l.g && l.g.note : l.stars >= 1);
-    const musicBtn = el('button', { type: 'button', class: 'btn small', id: 'isleMusic', 'aria-pressed': String(Islands.music.on), onclick: () => { if (Islands.music.on) Islands.music.stop(); else Islands.music.start(); drawMusic(); try { localStorage.setItem('camday.seaMusic', Islands.music.on ? '1' : '0'); } catch (e) { } } });
-    const drawMusic = () => { musicBtn.textContent = Islands.music.on ? '🔊 Sea music on' : '🔈 Sea music off'; musicBtn.setAttribute('aria-pressed', String(Islands.music.on)); }; drawMusic();
-    const won = all.filter(l => l.stars >= 3), homes = all.filter(l => l.home);
-    head.querySelector('.isle-stats').append(el('button', { type: 'button', class: 'btn small', id: 'isleNotebook', onclick: openNotebook }, `📓 Notebook · ${notes.length}/${all.length}`),
-      el('button', { type: 'button', class: 'btn small', id: 'isleCabinet', onclick: openCabinet }, `🗄 Specimens · ${won.length}/${all.length}`),
-      el('button', { type: 'button', class: 'btn small', id: 'isleHome', onclick: openHome }, `🏠 Home challenges · ${homes.length}/${all.length}`),
-      el('button', { type: 'button', class: 'btn small', id: 'isleStory', onclick: () => playStory() }, '▶ The story'), musicBtn);
+        here && !treasure.claimed ? el('button', { class: 'btn gold', type: 'button', id: 'isleContinue', onclick: () => sail(here) }, `${here.stars ? 'Continue' : 'Start'}: ${here.id} ${I(here).label}`) : null,
+        el('button', { type: 'button', class: 'btn small', id: 'isleNotebook', onclick: openNotebook }, `📓 Notebook · ${notes.length}/${all.length}`),
+        el('button', { type: 'button', class: 'btn small', id: 'isleCabinet', onclick: openCabinet }, `🗄 Specimens · ${won.length}/${all.length}`),
+        hasHome ? el('button', { type: 'button', class: 'btn small', id: 'isleHome', onclick: openHome }, `🏠 Home challenges · ${homes.length}/${all.length}`) : null,
+        el('button', { type: 'button', class: 'btn small', id: 'isleStory', onclick: () => playStory() }, '▶ The story'), musicBtn));
     // Captain Shelly: praise for new stars since the last visit, otherwise a suggestion for where to sail next
-    const skey = `camday.isleStars.${st.id}`; let before = null; try { before = JSON.parse(localStorage.getItem(skey) || 'null'); localStorage.setItem(skey, String(got)); } catch (e) { }
-    const tip = here ? `${here.id} ${(Islands.meta(here.id) || [here.title])[0]}: ${(Islands.meta(here.id) || ['', '', ''])[2]}` : '';
+    const skey = `camday.isleStars.${Core.STAGE}.${st.id}`; let before = null; try { before = JSON.parse(localStorage.getItem(skey) || 'null'); localStorage.setItem(skey, String(got)); } catch (e) { }
+    const tip = here ? `${here.id} ${I(here).label}: ${I(here).q}` : '';
     const say = before != null && got > before ? `Brilliant, explorer! You won ${got - before} new star${got - before > 1 ? 's' : ''}. ${here ? 'Next, why not try ' + tip : 'Head for the treasure!'}`
-      : !got ? 'Ahoy! Pick any island you like – tap its picture to start. Not sure? Try the one with my little boat next to it!' : here ? `Where to next? I suggest ${tip}` : 'You explored every island. Go and open the treasure!';
+      : !got ? 'Ahoy! Pick any island you like. Tap its name to peek inside, or its picture to start. Not sure? Try the one with my little boat!' : here ? `Where to next? I suggest ${tip}` : 'You explored every island. Go and open the treasure!';
     const guide = el('section', { class: 'isle-guide', 'aria-live': 'polite' }, el('span', { class: 'gturtle', html: `<svg viewBox="-50 -45 100 70" width="86" aria-hidden="true">${Islands.turtle(1)}</svg>` }), el('p', {}, el('b', {}, 'Captain Shelly: '), say));
-    // the whole Stage 4 voyage at a glance: one card per unit, tap to sail straight to its next island
-    const voyage = el('section', { class: 'isle-voyage', 'aria-label': `Stage ${Core.stageNo(Core.STAGE)} units` }, ...units.map(u => { const inf = Islands.unitInfo(u.n) || [u.lessons[0].id, ''], s3 = u.lessons.reduce((a, l) => a + l.stars, 0);
-      const next = u.lessons.find(l => l.open && l.stars < 2) || u.lessons.find(l => l.open && l.stars < 3) || u.lessons[0];
-      return el('article', { class: 'vcard' + (here && here.unit === u.n ? ' cur' : '') + (u.testDone ? ' done' : '') },
-        el('button', { type: 'button', class: 'vpic', 'aria-label': `Sail to ${next.id} ${next.title}`, onclick: () => sail(next), html: Islands.thumb(inf[0], 140) }),
-        el('div', { class: 'vtxt' }, el('h3', {}, `Unit ${u.n} · ${u.title}`), el('p', {}, inf[1]), el('p', { class: 'vtalk' }, '🐢 “' + Islands.talk(u.n) + '”'),
-          el('p', { class: 'vmeta' }, el('span', {}, `🏝 ${u.lessons.length} islands`), el('span', {}, `★ ${s3}/${u.lessons.length * 3}`), el('span', {}, u.testDone ? '🏆 Expedition done' : '⛵ Unit Test at the end')),
-          el('button', { type: 'button', class: 'btn small ' + (here && here.unit === u.n ? 'gold' : ''), onclick: () => sail(next) }, here && here.unit === u.n ? `Continue: ${next.id}` : next.stars ? `Continue: ${next.id}` : `Start: ${next.id}`))); }));
-    const chips = el('nav', { class: 'isle-chips', 'aria-label': 'Island clusters' }, ...units.map(u => el('button', { type: 'button', class: 'chip' + (here && here.unit === u.n ? ' on' : ''), onclick: () => centre('#clu-' + u.n) }, `Unit ${u.n} · ${u.title}`)),
+    const chips = el('nav', { class: 'isle-chips', 'aria-label': 'Island groups' }, ...units.map(u => el('button', { type: 'button', class: 'chip' + (here && here.unit === u.n ? ' on' : ''), onclick: () => { centre('#clu-' + u.n); report(u); } }, `🔊 Unit ${u.n} · ${u.title}`)),
       el('button', { type: 'button', class: 'chip', onclick: () => centre('#treasure') }, '💰 Treasure'));
-    m.append(head, guide, voyage, chips, sea);
-    const pick = gEl => { if (gEl.dataset.sid) sail(all.find(l => l.id === gEl.dataset.sid)); else if (gEl.dataset.test) openExpedition(units.find(u => u.n === +gEl.dataset.test)); else if (gEl.dataset.treasure) openTreasure(); };
-    sea.querySelectorAll('.isle').forEach(gEl => { gEl.addEventListener('click', () => pick(gEl)); gEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(gEl); } }); });
-    requestAnimationFrame(() => { if (treasure.claimed) centre('#treasure', 'auto'); else if (here && (here.stars || all.some(l => l.stars))) centre('#isle-' + here.id.replace('.', '-'), 'auto'); });
+    m.append(head, guide, chips, sea);
+    const onKey = (g, fn) => { g.addEventListener('click', fn); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); };
+    sea.querySelectorAll('.isle-pic').forEach(g => onKey(g, () => sail(all.find(l => l.id === g.dataset.sid))));
+    sea.querySelectorAll('.isle-peek').forEach(g => onKey(g, () => peek(all.find(l => l.id === g.dataset.peek))));
+    sea.querySelectorAll('[data-test]').forEach(g => onKey(g, () => { Core.switchUnit(+g.dataset.test).then(() => go('test')); }));
+    sea.querySelectorAll('[data-treasure]').forEach(g => onKey(g, openTreasure));
+    sea.querySelectorAll('.clu').forEach(g => onKey(g, () => report(units.find(u => u.n === +g.dataset.unit))));
+    requestAnimationFrame(() => { if (treasure.claimed) centre('#treasure', 'auto'); else if (here && got) centre('#isle-' + here.id.replace('.', '-'), 'auto'); });
     m.append(el('details', { class: 'card isle-list' }, el('summary', {}, 'Course details: every unit, time and Unit Test result'), await stageTable()));
     Core.loadFinal().then(F => { if (F) m.append(finalCard(F, Core.levelInfo())); });
     // tap a picture = start learning: a mission island opens its mission, any other island opens the lesson (or its practice once the lesson is done)
-    function sail(L) {
-      if (!L.open) { const prev = all[all.indexOf(L) - 1]; toast(`🔒 Get 2 stars on ${prev.id} ${(Islands.meta(prev.id) || [prev.title])[0]} first`); centre('#isle-' + prev.id.replace('.', '-')); return; }
-      const k = L.id.split('.')[1], target = L.mission ? `isle-${L.unit}-${k}` : !L.v[0] ? `v-${L.unit}-${k}` : !L.v[1] ? `ex-${L.unit}-${k}` : `ex-${L.unit}-${k}`;
-      goLesson(L.unit, target);
+    function sail(L) { const k = L.id.split('.')[1]; goLesson(L.unit, L.mission ? `isle-${L.unit}-${k}` : !L.v[0] ? `v-${L.unit}-${k}` : `ex-${L.unit}-${k}`); }
+    // tap a name = peek inside: what the lesson is about, its words, its stars; then start from there
+    function peek(L) {
+      const f = I(L), body = el('div', { class: 'isle-card' }, el('div', { class: 'pkhead' }, el('span', { class: 'pkpic', html: Islands.thumb(W, L, 120) }), el('div', {}, el('p', { class: 'isle-name2' }, `🏝 ${f.name}${L.mission ? ' · Mission island' : ''}`), el('p', { class: 'isle-q' }, f.q))),
+        el('section', {}, el('h4', { class: 'pkh' }, '📖 In this lesson'), el('ul', { class: 'pklist' }, ...(L.objs.length ? L.objs : [f.rule]).map(t => el('li', {}, t)))),
+        L.vocab.length ? el('section', {}, el('h4', { class: 'pkh' }, '🔤 Words to learn'), el('div', { class: 'pkwords' }, ...L.vocab.slice(0, 8).map(v => el('button', { type: 'button', class: 'pkword', title: v.def,
+          onclick: () => { try { if (v.audio) { new Audio(v.audio).play(); } else { const u = new SpeechSynthesisUtterance(v.w); u.lang = 'en-GB'; speechSynthesis.speak(u); } } catch (e) { } } },
+          el('span', { 'aria-hidden': 'true' }, v.emoji || '🔤'), el('b', {}, v.w), el('small', {}, v.def))))) : null,
+        el('p', { class: 'pkstars' }, ...Islands.STAR_NAMES.map((n, i) => el('span', { class: L.v[i] ? 'ok' : '' }, (L.v[i] ? '★ ' : '☆ ') + n))));
+      modal(`${L.id} ${L.title}`, body, [{ t: 'Close' }, { t: L.stars >= 3 ? 'Revisit island' : L.stars || (L.g && L.g.step) ? 'Continue exploring' : 'Set sail', cls: 'gold', on: () => sail(L) }]);
+    }
+    // Captain Shelly the reporter: a big turtle with a microphone reads the unit's introduction aloud (child's voice), words light up as she speaks
+    function report(u) {
+      const text = Islands.talk(W, u), words = text.split(/\s+/), audio = new Audio(Islands.voice(W, 'talk', units.indexOf(u) + 1));
+      const line = el('p', { class: 'rptext' }, ...words.map(w => el('span', {}, w + ' ')));
+      const close = () => { audio.pause(); Islands.music.duck(false); ov.remove(); };
+      const replay = () => { audio.currentTime = 0; audio.play().catch(() => { }); };
+      const ov = el('div', { class: 'storyov rpov', role: 'dialog', 'aria-modal': 'true', 'aria-label': `Captain Shelly introduces Unit ${u.n}` },
+        el('div', { class: 'rpbox' }, el('div', { class: 'rpstage', html: Islands.reporter() }),
+          el('div', { class: 'rpnews' }, el('span', { class: 'rplive' }, '● LIVE'), el('b', {}, `Captain Shelly reports · Unit ${u.n}: ${u.title}`)),
+          line, el('div', { class: 'mrow', style: 'justify-content:space-between' }, el('button', { type: 'button', class: 'btn small', onclick: close }, 'Close'),
+            el('button', { type: 'button', class: 'btn small', onclick: replay }, '↺ Listen again'),
+            el('button', { type: 'button', class: 'btn gold', onclick: () => { close(); const L = u.lessons.find(l => l.stars < 3) || u.lessons[0]; sail(L); } }, `Start Unit ${u.n}`))));
+      const spans = [...line.children];
+      audio.addEventListener('timeupdate', () => { const k = audio.duration ? Math.floor(audio.currentTime / audio.duration * spans.length) : 0; spans.forEach((sp, i) => sp.classList.toggle('on', i <= k)); });
+      audio.addEventListener('play', () => { Islands.music.duck(true); ov.classList.add('talking'); });
+      audio.addEventListener('ended', () => { Islands.music.duck(false); ov.classList.remove('talking'); spans.forEach(sp => sp.classList.add('on')); });
+      ov.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); ov.addEventListener('click', e => { if (e.target === ov) close(); });
+      document.body.append(ov); ov.querySelector('.btn.gold').focus(); replay();
     }
     function openNotebook() {
       const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, 'Every island you explore adds the rule you discovered. Read them before a Unit Test!'),
-        ...units.map(u => el('section', {}, el('h4', { style: 'margin:8px 0 4px' }, `Unit ${u.n} · ${u.title}`), el('ul', { class: 'nblist' }, ...u.lessons.map(l => { const got = l.mission ? l.g && l.g.note : l.stars >= 1;
-          return el('li', { class: got ? 'ok' : '' }, el('b', {}, l.id + ' '), got ? Islands.rule(l.id) : el('span', { class: 'muted' }, l.mission ? 'Win all 3 stars and write your rule here.' : 'Explore this island to find the rule.')); })))));
+        ...units.map(u => el('section', {}, el('h4', { style: 'margin:8px 0 4px' }, `Unit ${u.n} · ${u.title}`), el('ul', { class: 'nblist' }, ...u.lessons.map(l => { const ok = l.mission ? l.g && l.g.note : l.stars >= 1;
+          return el('li', { class: ok ? 'ok' : '' }, el('b', {}, l.id + ' '), ok ? I(l).rule : el('span', { class: 'muted' }, l.mission ? 'Win all 3 stars and write your rule here.' : 'Explore this island to find the rule.')); })))));
       modal(`📓 Explorer's notebook · ${notes.length} of ${all.length} rules`, body, [{ t: 'Close' }]);
     }
     function openCabinet() {
       const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, 'Win all 3 stars on an island to bring its specimen home.'),
-        el('div', { class: 'cab' }, ...all.map(l => { const sp = Islands.specimen(l.id) || ['❔', l.title], ok = l.stars >= 3;
+        el('div', { class: 'cab' }, ...all.map(l => { const sp = I(l).specimen, ok = l.stars >= 3;
           return el('div', { class: 'cabslot' + (ok ? ' ok' : ''), title: ok ? sp[1] : `${l.id}: win 3 stars` }, el('span', { class: 'cabic', 'aria-hidden': 'true' }, ok ? sp[0] : '?'), el('small', {}, ok ? sp[1] : l.id)); })));
       modal(`🗄 Specimen cabinet · ${won.length} of ${all.length}`, body, [{ t: 'Close' }]);
     }
     function openHome() {
       const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, 'Five-minute experiments with things at home. Tick the ones you have tried.'),
-        ...units.map(u => el('section', {}, el('h4', { style: 'margin:8px 0 4px' }, `Unit ${u.n} · ${u.title}`), el('ul', { class: 'nblist' }, ...u.lessons.map(l => el('li', { class: l.home ? 'ok' : '' },
-          el('label', { class: 'homechk' }, el('input', { type: 'checkbox', checked: l.home, onchange: ev => markHome(l, ev.target.checked) }), el('span', {}, el('b', {}, l.id + ' '), Islands.home(l.id)))))))));
+        ...units.map(u => el('section', {}, el('h4', { style: 'margin:8px 0 4px' }, `Unit ${u.n} · ${u.title}`), el('ul', { class: 'nblist' }, ...u.lessons.filter(l => I(l).home).map(l => el('li', { class: l.home ? 'ok' : '' },
+          el('label', { class: 'homechk' }, el('input', { type: 'checkbox', checked: l.home, onchange: ev => markHome(l, ev.target.checked) }), el('span', {}, el('b', {}, l.id + ' '), I(l).home))))))));
       modal(`🏠 Home challenges · ${homes.length} of ${all.length}`, body, [{ t: 'Close' }]);
     }
     async function markHome(L, on) { if (L.unit !== Core.UNO) { await Core.switchUnit(L.unit); C = Core.C; st = Core.cur(); } const vs = Core.vstate(st, L.id); vs.home = on || undefined; Core.persist(); L.home = on; if (on) toast('🏅 Home scientist! Great experimenting.'); }
+    // the story: a tap starts it (so the music can play), the music carries on into the map afterwards
     function playStory() {
-      const S = Islands.story; let i = 0, speak = false; const wasOn = Islands.music.on; Islands.music.start('happy');
+      const S = Islands.story(W, units); let i = -1, speak = true;
       const pic = el('div', { class: 'stpic' }), txt = el('p', { class: 'sttxt', 'aria-live': 'polite' }), dots = el('div', { class: 'stdots', 'aria-hidden': 'true' });
-      const say = t => { try { const ss = window.speechSynthesis; if (!ss || !speak) return; ss.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .9; ss.speak(u); } catch (e) { } };
-      const next = el('button', { type: 'button', class: 'btn gold', id: 'storyNext', onclick: () => { if (i < S.length - 1) { i++; draw(); } else close(); } });
-      const read = el('button', { type: 'button', class: 'btn small', 'aria-pressed': 'false', onclick: () => { speak = !speak; read.setAttribute('aria-pressed', String(speak)); read.textContent = speak ? '🔊 Reading aloud' : '🔈 Read to me'; if (speak) say(S[i][1]); else try { speechSynthesis.cancel(); } catch (e) { } } }, '🔈 Read to me');
-      const ov = el('div', { class: 'storyov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'The story of the Discovery Islands' },
+      speak = true; const voice = new Audio(); voice.addEventListener('play', () => Islands.music.duck(true)); voice.addEventListener('ended', () => Islands.music.duck(false)); voice.addEventListener('pause', () => Islands.music.duck(false));
+      const say = () => { voice.pause(); if (!speak || i < 0) return; voice.src = Islands.voice(W, 'story', i + 1); voice.play().catch(() => { }); };
+      voice.addEventListener('ended', () => { const at = i; setTimeout(() => { if (ov.isConnected && i === at && i < S.length - 1) { i++; draw(); } }, 1200); });   // plays on like a short film; Next still skips ahead
+      const next = el('button', { type: 'button', class: 'btn gold', id: 'storyNext', onclick: () => { if (i < 0) { Islands.music.start('happy'); setMusicPref(true); drawMusic(); } if (i < S.length - 1) { i++; draw(); } else close(); } });
+      const read = el('button', { type: 'button', class: 'btn small', 'aria-pressed': 'true', onclick: () => { speak = !speak; read.setAttribute('aria-pressed', String(speak)); read.textContent = speak ? '🔊 Voice on' : '🔇 Voice off'; say(); } }, '🔊 Voice on');
+      const ov = el('div', { class: 'storyov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'The story of the islands' },
         el('div', { class: 'storybox' }, pic, txt, dots, el('div', { class: 'mrow', style: 'justify-content:space-between' }, el('button', { type: 'button', class: 'btn small', id: 'storySkip', onclick: () => close() }, 'Skip'), read, next)));
-      function draw() { pic.innerHTML = Islands.storyScene(S[i][0]); txt.textContent = S[i][1]; dots.innerHTML = S.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join(''); next.textContent = i < S.length - 1 ? 'Next ›' : "Let's set sail!"; say(S[i][1]); next.focus(); }
-      function close() { try { speechSynthesis.cancel(); } catch (e) { } ov.remove(); if (!wasOn) Islands.music.stop(); else Islands.music.start(); try { localStorage.setItem(`camday.isleStory.${st.id}`, '1'); } catch (e) { } }
+      function draw() {
+        if (i < 0) { pic.innerHTML = Islands.storyScene('sea', W, units); txt.textContent = `${W.title}. Tap “Start the adventure” – turn your sound on!`; dots.innerHTML = ''; next.textContent = '▶ Start the adventure'; next.focus(); return; }
+        pic.innerHTML = Islands.storyScene(S[i][0], W, units); txt.textContent = S[i][1]; dots.innerHTML = S.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join(''); next.textContent = i < S.length - 1 ? 'Next ›' : "Let's set sail!"; say(); next.focus(); }
+      function close() { voice.pause(); Islands.music.duck(false); ov.remove(); if (Islands.music.on) Islands.music.start(); try { localStorage.setItem(`camday.isleStory.${Core.STAGE}.${st.id}`, '1'); } catch (e) { } }
       ov.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); document.body.append(ov); draw();
     }
-    let seen = '1'; try { seen = localStorage.getItem(`camday.isleStory.${st.id}`); } catch (e) { }
-    if (!seen) setTimeout(playStory, 300);   // the first visit opens with the story
+    let seen = '1'; try { seen = localStorage.getItem(`camday.isleStory.${Core.STAGE}.${st.id}`); } catch (e) { }
+    if (!seen) setTimeout(playStory, 300);   // the first visit to each world opens with its story
     function openTreasure() {
       const done = units.filter(u => u.testDone).length;
-      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-q' }, treasure.claimed ? `You sailed through every cluster and finished the Unit ${last.n} expedition. The Discovery Treasure is yours!` : `The treasure is waiting at the end of the journey. Finish the Unit ${last.n} expedition (its Unit Test) to open the chest.`),
-        el('ul', { class: 'isle-tasks' }, ...units.map(u => el('li', { class: u.testDone ? 'ok' : '' }, el('span', { class: 'isle-st', 'aria-hidden': 'true' }, u.testDone ? '★' : '☆'), el('span', {}, el('b', {}, `Unit ${u.n} expedition`), el('br'), el('small', {}, u.testDone ? `Done – ${Math.round(u.testPct)}%` : u.testOpen ? 'Ready to start' : 'Get 2 stars on every island first'))))),
+      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-q' }, treasure.claimed ? `You sailed through every group and finished the Unit ${last.n} expedition. Professor Lumen's treasure is yours!` : `The treasure is waiting at the end of the journey. Finish the Unit ${last.n} expedition (its Unit Test) to open the chest.`),
+        el('ul', { class: 'isle-tasks' }, ...units.map(u => el('li', { class: u.testDone ? 'ok' : '' }, el('span', { class: 'isle-st', 'aria-hidden': 'true' }, u.testDone ? '★' : '☆'), el('span', {}, el('b', {}, `Unit ${u.n} expedition`), el('br'), el('small', {}, u.testDone ? `Done – ${Math.round(u.testPct)}%` : 'Not done yet'))))),
         el('p', { class: 'muted', style: 'margin:0' }, `${done} of ${units.length} expeditions done.`));
-      modal(treasure.claimed ? '💰 Treasure found!' : '💰 The Discovery Treasure', body, last.testOpen && !treasure.claimed ? [{ t: 'Close' }, { t: `Start the Unit ${last.n} expedition`, cls: 'gold', on: () => { Core.switchUnit(last.n).then(() => go('test')); } }] : [{ t: 'Close' }]);
-    }
-    function openExpedition(u) {
-      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-q' }, `The expedition at the end of Unit ${u.n} · ${u.title} is the Unit Test: questions from every island in this cluster.`),
-        u.testDone ? el('p', {}, `✓ Done – your best score is ${Math.round(u.testPct)}%.`) : u.testOpen ? el('p', {}, 'Every island here has at least 2 stars. You are ready!') : el('p', { class: 'isle-lock' }, '🔒 Get at least 2 stars on every island of this cluster first.'));
-      modal(`Unit ${u.n} expedition`, body, u.testOpen || u.testDone ? [{ t: 'Close' }, { t: u.testDone ? 'See the Unit Test' : 'Start the expedition', cls: 'gold', on: () => { Core.switchUnit(u.n).then(() => go('test')); } }] : [{ t: 'Close' }]);
+      modal(treasure.claimed ? '💰 Treasure found!' : '💰 Professor Lumen\'s treasure', body, !treasure.claimed ? [{ t: 'Close' }, { t: `Start the Unit ${last.n} expedition`, cls: 'gold', on: () => { Core.switchUnit(last.n).then(() => go('test')); } }] : [{ t: 'Close' }]);
     }
   }
   async function stageTable() {
@@ -1728,14 +1756,14 @@
     if (!W || !s || !W.missions.includes(sid)) return go('stage-' + Core.STAGE);
     const { units } = await islandData(W); const L = units.flatMap(u => u.lessons).find(l => l.id === sid);
     if (!L || !L.open) return go('stage-' + Core.STAGE);
-    const meta = Islands.meta(sid), vs = Core.vstate(st, sid); vs.game = vs.game || {}; st.last = { route: 'isle-' + R(sid) }; Core.persist();
+    const f = Islands.info(W, L), meta = [f.label, f.name, f.q], vs = Core.vstate(st, sid); musicOnTap(); vs.game = vs.game || {}; st.last = { route: 'isle-' + R(sid) }; Core.persist();
     subbar('', el('a', { class: 'back', href: '#stage-' + Core.STAGE }, '← Back to the map'), el('span', { class: 'sep' }), el('span', { class: 'ttl' }, `${meta[1]} · ${sid} ${s.title}`));
     const host = el('section', { class: 'card mission', id: 'mission' });
     m.append(el('div', { class: 'isle-page' }, el('div', { class: 'isle-main' }, el('header', { class: 'mhead' }, el('p', { class: 'eyebrow', style: 'margin:0' }, `Lesson ${sid} · ${s.title}`), el('h1', {}, meta[1]), el('p', { class: 'isle-q' }, meta[2])), host),
       el('aside', { class: 'isle-side' }, el('section', { class: 'card' }, el('h2', { style: 'margin:0 0 8px;font-size:18px' }, 'Island library'), el('p', { class: 'muted', style: 'margin:0 0 10px' }, 'Your mission waits here while you look.'),
         el('div', { class: 'isle-lib' }, el('a', { class: 'btn small', href: '#v-' + R(sid) }, '▶ Watch the lesson'), s.lab ? el('a', { class: 'btn small', href: '#lab-' + R(sid) }, '🧪 Lab') : null,
           el('a', { class: 'btn small', href: '#ex-' + R(sid) }, '✏️ Practice questions'), (s.pdf || []).length ? el('a', { class: 'btn small', href: '#v-' + R(sid) }, '📄 Lesson document') : null, el('a', { class: 'btn small', href: '#ws-' + R(sid) }, '📄 Worksheet'))),
-      el('section', { class: 'card', style: 'margin-top:14px' }, el('h2', { style: 'margin:0 0 6px;font-size:18px' }, '🏠 Try it at home'), el('p', { style: 'margin:0 0 10px' }, Islands.home(sid)),
+      el('section', { class: 'card', style: 'margin-top:14px' }, el('h2', { style: 'margin:0 0 6px;font-size:18px' }, '🏠 Try it at home'), el('p', { style: 'margin:0 0 10px' }, f.home),
         el('label', { class: 'homechk' }, el('input', { type: 'checkbox', checked: !!vs.home, onchange: ev => { vs.home = ev.target.checked || undefined; Core.persist(); if (ev.target.checked) toast('🏅 Home scientist! Great experimenting.'); } }), el('span', {}, 'We did it!'))))));
     Islands.mission(sid, host, vs.game, () => { Core.persist(); xpTick && xpTick(); }, () => go('stage-' + Core.STAGE));
   }
