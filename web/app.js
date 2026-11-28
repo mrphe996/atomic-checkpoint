@@ -1529,18 +1529,29 @@
       return el('li', { class: 'lstep' + (mine ? ' mine' : '') + (now ? ' now' : '') }, el('button', { type: 'button', 'aria-label': `Stage ${g}${now ? ', studying now' : mine ? ', in your plan' : ''}`,
         onclick: () => { const t = document.getElementById('stageCard' + c.stage); if (t) { t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); } } }, g), now ? el('small', {}, 'You') : null); };
     const w = document.getElementById('wrap'); w.classList.add('landing');
+    const art = (cls, html) => el('div', { class: cls, html });
+    const codes = LV.map(L => { const cs = list.filter(c => c.level === L.id); return cs.length ? `${L.name} (${[...new Set(cs.map(c => c.code))].join(', ')})` : null; }).filter(Boolean);
     w.before(el('section', { class: 'chero', style: `--sc:${S0.color}` }, el('div', { class: 'chero-in' },
-      el('nav', { class: 'subjtabs', role: 'tablist', 'aria-label': 'Subjects' }, ...K.subjects.map(x => el('a', { role: 'tab', class: 'subjtab' + (x.id === S0.id ? ' on' : ''), 'aria-selected': String(x.id === S0.id), href: '#courses-' + x.id, style: `--sc:${x.color}` }, el('i', { 'aria-hidden': 'true' }), x.name))),
-      el('h1', {}, `Cambridge ${name}`),
-      el('p', { class: 'chero-sub' }, `Stages ${lo} to ${hi}, for ages ${lo + 4} to ${hi + 5}. Each stage is one school year of lessons, practice and tests. You pay once per stage and study one stage at a time.`),
+      el('div', { class: 'chero-txt' },
+        el('nav', { class: 'subjtabs', role: 'tablist', 'aria-label': 'Subjects' }, ...K.subjects.map(x => el('a', { role: 'tab', class: 'subjtab' + (x.id === S0.id ? ' on' : ''), 'aria-selected': String(x.id === S0.id), href: '#courses-' + x.id, style: `--sc:${x.color}` }, el('i', { 'aria-hidden': 'true' }), x.name))),
+        el('h1', {}, `Cambridge ${name}`),
+        el('p', { class: 'cfit' }, el('span', { class: 'cfit-ic', 'aria-hidden': 'true' }, '✓'), el('span', {}, el('b', {}, 'Supports the Cambridge curriculum your school teaches. '), `Every unit follows the ${codes.join(' and ')} curriculum framework, stage by stage, so it fits alongside lessons at school.`)),
+        el('p', { class: 'chero-sub' }, `Stages ${lo} to ${hi}, for ages ${lo + 4} to ${hi + 5}. Each stage is one school year. You pay once per stage and study one stage at a time.`)),
+      art('chero-art', CourseArt.hero(S0.id)),
       el('div', { class: 'ladder' },
         el('div', { class: 'lgrp' }, el('ol', {}, ...[1, 2, 3, 4, 5, 6].map(step)), el('span', { class: 'lname' }, 'Cambridge Primary')),
         el('div', { class: 'lgrp' }, el('ol', {}, ...[7, 8, 9].map(step)), el('span', { class: 'lname' }, 'Lower Secondary')),
         el('span', { class: 'lflag' }, 'Checkpoint tests')))));
+    // what every unit of a stage has, in the order the learner meets it
+    const STEPS = [['learn', 'Learn', 'A short lesson with pictures that stops to ask you questions.'], ['practise', 'Practise', 'Questions for every topic, marked straight away with hints.'],
+      ['worksheet', 'Print a worksheet', 'Practice on paper, the way school tests are written.'], ['test', 'Take the Unit Test', 'A timed test in the exam room, then a certificate for the stage.']];
+    m.append(el('section', { class: 'csteps', style: `--sc:${S0.color}` }, el('h2', {}, 'How each unit works'),
+      el('ol', {}, ...STEPS.map(([k, t, d]) => el('li', {}, art('cstep-art', CourseArt.step(k)), el('b', {}, t), el('span', {}, d))))));
     LV.forEach(L => {
       const cs = list.filter(c => c.level === L.id); if (!cs.length) return;
-      const codes = [...new Set(cs.map(c => c.code))].join(', ');
-      m.append(el('section', { class: 'lvlgroup' }, el('header', { class: 'lvlhead' }, el('h2', {}, L.name), el('p', {}, `${L.ages.replace(/^a/, 'A')}, syllabus ${codes}`)),
+      const lc = [...new Set(cs.map(c => c.code))].join(', ');
+      m.append(el('section', { class: 'lvlgroup', style: `--sc:${S0.color}` }, el('header', { class: 'lvlhead' }, art('lvl-art', CourseArt.level(S0.id, L.id)),
+        el('div', {}, el('h2', {}, L.name), el('p', {}, `${L.ages.replace(/^a/, 'A')}, Cambridge syllabus ${lc}`))),
         el('div', { class: 'ccgrid' }, ...cs.map(c => courseCard(c, S0)))));
     });
   }
