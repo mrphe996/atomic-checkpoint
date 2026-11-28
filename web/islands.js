@@ -104,17 +104,73 @@ window.Islands = (function () {
     function pluck(freq, t, vol = 0.08, dur = 1.4) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = freq;
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05); }
     let bar = 0;
-    function tick() { const t0 = ctx.currentTime + 0.05, beat = 0.42;
+    let beat = 0.42;
+    function tick() { const t0 = ctx.currentTime + 0.05;
       pluck(BASS[bar % 4], t0, 0.06, 3);
       for (let i = 0; i < 8; i++) if (Math.random() < 0.55) pluck(NOTES[Math.floor(Math.random() * NOTES.length)] * (Math.random() < .2 ? .5 : 1), t0 + i * beat, 0.05);
       bar++; }
-    function start() { if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination); waves(); }
-      ctx.resume(); tick(); timer = setInterval(tick, 3360); on = true; return true; }
+    function start(mode) { beat = mode === 'happy' ? 0.28 : 0.42; clearInterval(timer); if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination); waves(); }
+      ctx.resume(); tick(); timer = setInterval(tick, beat * 8000); on = true; return true; }
     function stop() { clearInterval(timer); timer = null; if (ctx) ctx.suspend(); on = false; }
     document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
     window.addEventListener('hashchange', () => { if (on && !/^#(stage-4|isle-)/.test(location.hash)) stop(); });
     return { start, stop, get on() { return on; } };
   })();
+  /* a specimen for the display cabinet, won with the island's 3rd star */
+  const SPECIMEN = { '1.1': ['🦴', 'Fossil bone'], '1.2': ['⛺', 'Tent pole'], '1.3': ['💪', 'Muscle model'], '1.4': ['🐚', 'Sea shell'], '1.5': ['🧼', 'Soap bar'],
+    '2.1': ['🌬️', 'Wind vane'], '2.2': ['🫖', 'Copper kettle'], '2.3': ['🔋', 'Old battery'], '2.4': ['🍎', 'Golden apple'],
+    '3.1': ['🔮', 'Particle bead'], '3.2': ['💧', 'Waterfall drop'], '3.3': ['🧊', 'Ice crystal'], '3.4': ['🧪', 'Fizz bottle'],
+    '4.1': ['🌍', 'Layer globe'], '4.2': ['🌋', 'Lava rock'], '4.3': ['📈', 'Quake chart'], '4.4': ['🐸', 'Frog statue'],
+    '5.1': ['👁️', 'Eye lens'], '5.2': ['🔦', 'Beacon lamp'], '5.3': ['🪞', 'Pocket mirror'], '5.4': ['🌙', 'Moon stone'], '5.5': ['🌗', 'Day-night globe'], '5.6': ['🕰️', 'Mini sundial'],
+    '6.1': ['🔩', 'Copper bolt'], '6.2': ['🚰', 'Water tap'], '6.3': ['🧵', 'Cable reel'], '6.4': ['🎚️', 'Golden switch'], '6.5': ['💡', 'Fairy light'] };
+  /* five minutes at home with things every family has (always safe; an adult helps where it says so) */
+  const HOME = {
+    '1.1': 'Gently feel the bones in your hand. How many can you count?', '1.2': 'Build a tent from a blanket and two chairs. What happens if you take a chair away?',
+    '1.3': 'Bend and straighten your arm with your other hand on the top of it. Which muscle gets fat and hard?', '1.4': 'Find a picture of a snail, a crab and a fish. Which ones have a skeleton outside?',
+    '1.5': 'Wash your hands for 20 seconds while singing Happy Birthday twice.', '2.1': 'Walk round your home and list 5 things that use energy.',
+    '2.2': 'With an adult, hold a metal spoon and a wooden spoon in a cup of warm water. Which one gets warm first?', '2.3': 'Find 3 things at home that use batteries. What does each one turn the energy into?',
+    '2.4': 'Write down what you ate today. Where did each food get its energy from?', '3.1': 'Put a drop of food colouring in a glass of water and watch the particles spread.',
+    '3.2': 'Pour water and then rice into a cup. Which one takes the shape of the cup?', '3.3': 'Put an ice cube on a plate in the sun and one in the shade. Which melts first?',
+    '3.4': 'With an adult, mix a spoon of baking soda with a little vinegar. What new thing appears?', '4.1': 'Cut a peach or an egg in half (ask an adult). How is it like the layers of the Earth?',
+    '4.2': 'Draw a volcano and label the crater, the lava and the magma inside.', '4.3': 'Shake a table gently with blocks on top. Which tower falls first: tall or wide?',
+    '4.4': 'Look out of a window or in a park. Name one animal and say what it needs from its habitat.', '5.1': 'Sit in a dark room for one minute. What can you see? Then open the curtain a little.',
+    '5.2': 'Shine a torch through a straight drinking straw, then through a bent one. Which lets the light through?', '5.3': 'Shine a torch on foil, paper and a jumper. Which looks brightest?',
+    '5.4': 'Look at the Moon tonight (never at the Sun). Draw its shape and look again next week.', '5.5': 'With an adult, shine a torch on a ball and turn it slowly. Where is day and where is night?',
+    '5.6': 'Stand a pen in play dough by a window. Mark its shadow in the morning and at lunchtime.', '6.1': 'Find 5 metal things and 5 plastic things at home. Which group would let electricity through?',
+    '6.2': 'Make a poster: “Dry hands only!” for the light switch in your bathroom.', '6.3': 'Look at a phone charger cable (unplugged). What covers the metal wires, and why?',
+    '6.4': 'Count the switches in one room. What does each one turn on?', '6.5': 'Look at a string of fairy lights (with an adult). What happens if one bulb is loose?',
+  };
+  /* Captain Shelly the sea turtle: tells the story and introduces each island group */
+  const TALK = { 1: 'Ahoy! These islands are full of bones and muscles. Let\'s find out what holds your body up!',
+    2: 'Feel that breeze? Energy is everywhere here. Follow it from the Sun to your lunch!', 3: 'Everything here is made of tiny particles. Some melt, some flow, some change for ever!',
+    4: 'Hold on tight – the ground rumbles here! Let\'s dig to the centre of the Earth.', 5: 'It\'s getting dark… We need light! Help me light the beacon and fix the sundial.',
+    6: 'Zap! The last group. Switch on the circuits, and the treasure is just ahead!' };
+  const turtle = (s = 1) => `<g transform="scale(${s})"><ellipse cx="0" cy="6" rx="34" ry="8" fill="#5FB6CE" opacity=".6"/>
+    <path ${I} fill="#7ED957" d="M-30 0c-8-4-14 0-14 6M30 0c8-4 14 0 14 6M-20 10l-10 10M20 10l10 10"/><ellipse ${I} fill="#3FA34D" cx="0" cy="-6" rx="30" ry="20"/>
+    <path ${I2} fill="none" d="M-14-20l6 14-6 12M14-20l-6 14 6 12M-8-6h16"/><circle ${I} fill="#7ED957" cx="36" cy="-16" r="13"/><circle cx="40" cy="-19" r="3" fill="#222"/><path ${I2} fill="none" d="M34-10c3 2 6 2 9 0"/>
+    <path ${I} fill="#E5484D" d="M24-28l18-8 2 6-18 6z"/><path ${I} fill="#FFFFFF" d="M28-30h14v-6h-14z"/></g>`;
+  const STORY = [
+    ['sea', 'Hello, explorer! I\'m Captain Shelly, the sea turtle. Welcome to the Discovery Islands!'],
+    ['map', 'Long ago, a scientist called Professor Lumen hid the Discovery Treasure at the very end of these islands.'],
+    ['groups', 'To reach it, we sail through six groups of islands: Living Things, Energy, Materials, Earth and Its Habitats, Light and Electricity.'],
+    ['stars', 'You can visit any island you like. On each one, answer a science question and win up to 3 stars: Discover, Investigate and Apply.'],
+    ['notebook', 'Every island teaches a rule. Write it in your Explorer\'s notebook, collect a specimen for your cabinet, and try a challenge at home!'],
+    ['chest', 'At the end of each group, an expedition (the Unit Test) is waiting. Finish the Unit 6 expedition and the treasure is yours. Let\'s set sail!'],
+  ];
+  function storyScene(k) {
+    const bg = `<rect width="600" height="300" fill="#8ED8EC"/>${[60, 130, 200, 270].map(y => `<path class="is-wave" d="M-90 ${y}${' q15 -7 30 0 t30 0'.repeat(24)}" fill="none" stroke="#B9E9F4" stroke-width="3"/>`).join('')}`;
+    const S = {
+      sea: `<circle class="is-glow" cx="500" cy="70" r="36" fill="#FFE555" ${I}/><g class="st-swim" transform="translate(300 190)">${turtle(2.2)}</g>`,
+      map: `<g transform="translate(300 150) rotate(-4)"><rect ${I} fill="#F6E7C1" x="-170" y="-100" width="340" height="200" rx="10"/><path ${I2} fill="none" stroke-dasharray="6 8" d="M-130 60C-80 0-40 70 0 20S80-50 120-40"/><path ${I} fill="#E5484D" d="M110-52l20 20M130-52l-20 20"/>
+        ${[[-130, 60], [-60, 36], [0, 20], [60, -20]].map(([x, y]) => `<ellipse ${I2} fill="#8CCB5E" cx="${x}" cy="${y}" rx="18" ry="8"/>`).join('')}</g><g transform="translate(110 250)">${turtle(1.2)}</g>`,
+      groups: `${['1.1', '2.1', '3.3', '4.2', '5.2', '6.4'].map((id, i) => `<g class="st-pop d${i % 3}" transform="translate(${70 + i * 92} ${i % 2 ? 190 : 130}) scale(.42)">${BASE[(ART[id] || ['round'])[0]]}${(ART[id] || ['', ''])[1]}</g>`).join('')}`,
+      stars: `<g transform="translate(300 170) scale(1.1)">${BASE.round}${ART['5.3'][1]}</g>${[-60, 0, 60].map((x, i) => `<g class="st-pop d${i}" transform="translate(${300 + x} 70) scale(2.2)"><path d="M0-12l3.5 7.3 8 1.1-5.8 5.6 1.4 8L0 6.1l-7.1 3.9 1.4-8-5.8-5.6 8-1.1z" fill="#FFE555" ${I2}/></g>`).join('')}`,
+      notebook: `<g transform="translate(200 160)"><rect ${I} fill="#FFFFFF" x="-80" y="-90" width="160" height="180" rx="8"/><path ${I2} d="M-60-50h120M-60-20h120M-60 10h90M-60 40h110"/><rect ${I} fill="#5B8DEF" x="-90" y="-90" width="20" height="180"/></g>
+        <g class="st-pop" transform="translate(420 140)"><rect ${I} fill="#C99A5A" x="-80" y="-70" width="160" height="140" rx="8"/><text x="-40" y="-14" font-size="40">🦴</text><text x="10" y="-14" font-size="40">🔮</text><text x="-40" y="48" font-size="40">🪞</text><text x="10" y="48" font-size="40">💡</text></g>`,
+      chest: `<g transform="translate(160 200)">${ship}</g><g class="st-pop" transform="translate(420 190) scale(.9)">${treasureArt(true)}</g>`,
+    };
+    return `<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Story picture">${bg}${S[k] || ''}${k !== 'sea' && k !== 'map' ? `<g transform="translate(70 262)">${turtle(.9)}</g>` : ''}</svg>`;
+  }
   const CLUSTER = { 1: 'Living Things', 2: 'Energy', 3: 'Materials', 4: 'Earth and Its Habitats', 5: 'Light', 6: 'Electricity' };
   const WORLDS = { 4: { title: 'Science Explorers: The Discovery Islands', cluster: CLUSTER, missions: ['5.2', '5.3', '5.6'] } };
   const STAR_NAMES = ['Discover', 'Investigate', 'Apply'];
@@ -146,7 +202,8 @@ window.Islands = (function () {
       <rect width="${W}" height="${H}" fill="#8ED8EC"/>`;
     for (let y = 30; y < H; y += 64) s += `<path class="is-wave" d="M${(y * 7) % 90 - 90} ${y}${' q15 -7 30 0 t30 0'.repeat(Math.ceil(W / 60) + 3)}" fill="none" stroke="#B9E9F4" stroke-width="3" stroke-linecap="round"/>`;
     G.clusters.forEach((c, i) => { s += `<rect x="16" y="${c.y0}" width="${W - 32}" height="${c.y1 - c.y0}" rx="40" fill="${i % 2 ? '#A6E2F0' : '#9BDDEE'}" opacity=".6"/>
-      <g id="clu-${c.n}" transform="translate(${W / 2} ${c.y0 + 36})"><rect x="${narrow ? -180 : -170}" y="-22" width="${narrow ? 360 : 340}" height="42" rx="21" fill="#FFFFFF" ${I2}/><text class="isle-clu" text-anchor="middle" y="6">Unit ${c.n} · ${esc(world.cluster[c.n] || '')}</text></g>`; });
+      <g id="clu-${c.n}" transform="translate(${W / 2} ${c.y0 + 36})"><rect x="${narrow ? -180 : -170}" y="-22" width="${narrow ? 360 : 340}" height="42" rx="21" fill="#FFFFFF" ${I2}/><text class="isle-clu" text-anchor="middle" y="6">Unit ${c.n} · ${esc(world.cluster[c.n] || '')}</text></g>
+      ${narrow ? '' : `<g transform="translate(${W - 120} ${c.y0 + 70})" aria-hidden="true"><g class="is-bob">${turtle(1)}</g></g>`}`; });
     const pts = []; G.isl.forEach(p => { pts.push([p.x, p.y + 34]); const last = G.isl.filter(q => q.unit === p.unit).slice(-1)[0] === p; if (last) { const e = G.exp.find(x => x.unit === p.unit); pts.push([e.x, e.y + 30]); } });
     pts.push([G.tr.x, G.tr.y]);
     let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` C${x0} ${(y0 + y1) / 2} ${x1} ${(y0 + y1) / 2} ${x1} ${y1}`; }
@@ -382,5 +439,5 @@ window.Islands = (function () {
       host.append(track, h('p', { class: 'mintro' }, M.intro), body); };
     draw(); return true;
   }
-  return { world: k => WORLDS[k] || null, map, mission, meta: sid => META[sid] || null, rule: sid => RULE[sid] || '', unitInfo: n => UNIT_INFO[n] || null, thumb, music: Music, STAR_NAMES };
+  return { world: k => WORLDS[k] || null, map, mission, meta: sid => META[sid] || null, rule: sid => RULE[sid] || '', specimen: sid => SPECIMEN[sid] || null, home: sid => HOME[sid] || '', talk: n => TALK[n] || '', story: STORY, storyScene, turtle, unitInfo: n => UNIT_INFO[n] || null, thumb, music: Music, STAR_NAMES };
 })();
