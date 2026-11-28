@@ -1573,7 +1573,7 @@
   async function viewStage(g) {
     const m = $main();
     if (g !== Core.STAGE && Core.stageLocked(g)) { stageSoon(g); return; }
-    if (g !== Core.STAGE && Core.enrolled(g)) {   // an enrolled stage: open it (its units, tests and certificate)
+    if (g !== Core.STAGE && (Core.enrolled(g) || Core.S.tester)) {   // an enrolled stage (or any stage for a tester account): open it
       try { const r = await fetch(`content/stage${g}.json`); if (r.ok && (await r.json()).units.some(u => u.ready)) { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); return render(); } } catch (e) { }
     }
     if (g !== Core.STAGE) {
