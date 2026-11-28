@@ -267,6 +267,13 @@
     }
     return { lessons: secs ? Math.round(done / secs * 100) : 0, tests: units.length ? Math.round(passed / units.length * 100) : 0, units: units.length, passed, secs, done };
   }
+  // island stars (game map, Primary): 1 = every lesson of the unit finished, 2 = its Unit Test done, 3 = Unit Test 80 % or more
+  function unitStars(n, st0) {
+    const st = st0 || cur(), key = unitId(n), u = ((INDEX && INDEX.units) || []).find(x => x.n === n) || {};
+    const sv = (n === UNO ? st.video : ((S.states[key] || {}).video)) || {}, r = (st.results || {})[key];
+    const lessons = (u.sections || []).length && u.sections.every(s => (sv[s.id] || {}).completed);
+    return { stars: (lessons ? 1 : 0) + (r ? 1 : 0) + (r && r.pct >= 80 ? 1 : 0), lessons: !!lessons, test: r ? r.pct : null, done: (u.sections || []).filter(s => (sv[s.id] || {}).completed).map(s => s.id) };
+  }
   async function levelProgress(lv) {
     lv = lv || learnerStage(); const keys = myCourses().filter(k => levelOf(k) === lv); if (!keys.length) return { lessons: 0, tests: 0, ready: false, keys };
     let secs = 0, done = 0, units = 0, passed = 0;
@@ -434,7 +441,7 @@
   window.Core = {
     get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, STAGES, switchStage, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
-    xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, freeMode, FREE_UNIT, expiredCourses, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
+    xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, freeMode, FREE_UNIT, expiredCourses, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, secDone, secLock, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,

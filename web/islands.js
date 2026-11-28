@@ -1,0 +1,311 @@
+/* Camday — "Science Explorers: The Discovery Islands" (experiment, Science Stage 4 only).
+   Stage = a world of islands, Unit = a cluster, Lesson = an island with up to 3 stars, Unit Test = the expedition at the end of a cluster.
+   Islands with a mission (5.2, 5.3, 5.6) earn stars by Discover / Investigate / Apply tasks; the other islands earn them from the lesson that already exists
+   (lesson + its questions, Core practice, challenge questions). Pictures are drawn around (0,0); motion is CSS (.is-*) and stops under prefers-reduced-motion. */
+window.Islands = (function () {
+  const I = 'stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"', I2 = 'stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  /* ---------- island shapes: four bases so islands differ in outline, not only in what stands on them ---------- */
+  const BASE = {
+    round: `<ellipse cx="0" cy="30" rx="100" ry="24" fill="#BDEBF5"/><path ${I} fill="#F6DFA6" d="M-86 28C-82 2-44-10 0-10C46-10 84 2 88 28C60 44-60 44-86 28z"/><path ${I} fill="#8CCB5E" d="M-66 12C-58-4-30-12 0-12C30-12 60-4 68 12C40 22-40 22-66 12z"/>`,
+    long: `<ellipse cx="0" cy="30" rx="108" ry="20" fill="#BDEBF5"/><path ${I} fill="#F6DFA6" d="M-98 26C-90 8-50 0 0 0C50 0 92 8 98 26C66 38-66 38-98 26z"/><path ${I} fill="#8CCB5E" d="M-74 14C-60 4-30 0 0 0C34 0 62 4 76 14C44 22-44 22-74 14z"/>`,
+    rock: `<ellipse cx="0" cy="30" rx="96" ry="24" fill="#BDEBF5"/><path ${I} fill="#B9B2A6" d="M-84 30L-70-6L-36-18L10-14L52-24L82 2L86 30C50 42-50 42-84 30z"/><path ${I} fill="#8CCB5E" d="M-60 4L-34-10L8-8L50-16L66 0C30 10-30 12-60 4z"/>`,
+    twin: `<ellipse cx="0" cy="30" rx="108" ry="24" fill="#BDEBF5"/><path ${I} fill="#F6DFA6" d="M-98 28C-96 6-74-4-50-4C-30-4-18 6-12 16C-4 4 14-4 40-4C70-4 96 8 98 28C60 42-60 42-98 28z"/><path ${I} fill="#8CCB5E" d="M-82 16C-76 4-62-2-50-2C-34-2-24 6-20 14C-40 20-64 20-82 16zM-2 14C6 4 22-2 40-2C62-2 78 6 84 16C56 22 20 22-2 14z"/>`,
+  };
+  const palm = (x, s = 1) => `<g transform="translate(${x} 0) scale(${s})"><path ${I} fill="none" d="M0 6C-2-20 4-44 12-62"/><path ${I} fill="#3FA34D" d="M12-62C-4-72-24-66-30-54C-14-60 0-58 12-62zM12-62C24-76 44-74 52-62C36-64 24-62 12-62zM12-62C8-80 18-94 30-96C24-84 18-74 12-62z"/></g>`;
+  const tree = (x, s = 1) => `<g transform="translate(${x} 0) scale(${s})"><path ${I} fill="#8A5A3B" d="M-4 4v-30h8v30z"/><circle ${I} fill="#3FA34D" cx="0" cy="-42" r="22"/></g>`;
+  const spark = (x, y, cls = '') => `<g class="is-twinkle ${cls}"><path fill="#FFE555" ${I2} d="M${x} ${y - 9}l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></g>`;
+  /* ---------- one scene per lesson (what the lesson is about, visible from the map) ---------- */
+  const ART = {
+    '1.1': ['rock', `<g transform="translate(-6 -10)"><path ${I} fill="#FFFBEF" d="M-50 0C-48-32-22-54 12-54C38-54 52-40 56-26"/><path ${I} fill="none" d="M-32-8C-32-28-24-38-14-42M-12-4C-12-28-4-40 6-46M8-2C8-26 16-38 24-44M28-4C28-22 34-32 42-36"/><path ${I} fill="#FFFBEF" d="M50-34C60-48 80-48 86-36C90-26 82-16 70-18L56-20z"/><circle cx="74" cy="-34" r="3" fill="#222"/></g><path ${I} fill="#C99A5A" d="M-78 4l10-18h8l4 18z"/>`],
+    '1.2': ['round', `<path ${I} fill="#E5484D" d="M-44 6L0-62L44 6z"/><path ${I} fill="none" d="M0-62V6M-44 6L0-62L44 6"/><path ${I} fill="#FFE555" d="M-10 6L0-20L10 6z"/>${palm(66, .55)}`],
+    '1.3': ['long', `<g transform="translate(-4 -6)"><path ${I} fill="#F2C3A0" d="M-60-4C-60-20-46-30-30-30H6L12-62C14-72 30-72 30-62L26-24C24-10 14-4 0-4z"/><path ${I} fill="#E5484D" class="is-pulse-o" style="transform-origin:-12px -22px" d="M-36-30C-30-44 0-46 4-30z"/><circle ${I} fill="#F2C3A0" cx="22" cy="-70" r="10"/></g>`],
+    '1.4': ['round', `<g transform="translate(-30 -6)"><path ${I} fill="#F4A259" d="M-26 0C-30-30 10-38 16-14C20 0 6 4-4 0z"/><path ${I} fill="none" d="M-14-8C-16-20-4-24 2-16"/><path ${I} fill="none" d="M16-4C22-8 26-18 22-26M14-12C18-22 14-30 10-32"/></g><g transform="translate(36 -4)"><ellipse ${I} fill="#E5484D" cx="0" cy="-10" rx="22" ry="14"/><path ${I} fill="none" d="M-20-4l-10 8M-16 0l-6 10M20-4l10 8M16 0l6 10M-12-22l-8-12M12-22l8-12"/><circle cx="-6" cy="-14" r="2.5" fill="#222"/><circle cx="6" cy="-14" r="2.5" fill="#222"/></g>`],
+    '1.5': ['long', `<path ${I} fill="#FFFFFF" d="M-44 4V-40H44V4z"/><path ${I} fill="#5B8DEF" d="M-52-40L0-72L52-40z"/><path fill="#E5484D" d="M-8-30h16v10h10v16H8V6H-8V-4h-10v-16h10z" transform="translate(0 4) scale(.8)"/><path ${I} fill="none" d="M-8-26h16v10h10v16H8v10H-8V0h-10v-16h10z" transform="translate(0 3) scale(.8)"/>`],
+    '2.1': ['round', `<circle class="is-glow" cx="-56" cy="-72" r="18" fill="#FFE555" ${I}/><path ${I} fill="#FFFFFF" d="M8 6L14-78h10l6 84z"/><g transform="translate(19 -80)"><g class="is-spin"><path ${I} fill="#FFFFFF" d="M0 0L-6-46L6-46z"/><path ${I} fill="#FFFFFF" d="M0 0L-6-46L6-46z" transform="rotate(120)"/><path ${I} fill="#FFFFFF" d="M0 0L-6-46L6-46z" transform="rotate(240)"/></g><circle r="6" fill="#FFE555" ${I}/></g>`],
+    '2.2': ['round', `<path ${I} fill="#8A5A3B" d="M-34 4l34-10 34 10M-30-6l30 12 30-12"/><path class="is-flicker" ${I} fill="#F4A259" d="M-18-4C-24-24-6-30-4-46C6-34 22-26 14-4z"/><path ${I} fill="#FFE555" d="M-8-6C-10-16 0-20 0-28C6-20 10-14 6-6z"/><path ${I} fill="#7C8796" d="M-30-56h60v-6h-60zM-26-62C-26-82 26-82 26-62"/><g class="is-smoke"><circle cx="0" cy="-94" r="7" fill="#E6E6E6" ${I2}/></g>`],
+    '2.3': ['twin', `<g transform="translate(-48 -8)"><rect ${I} fill="#5B8DEF" x="-14" y="-40" width="28" height="44" rx="4"/><rect ${I} fill="#FFE555" x="-6" y="-48" width="12" height="8"/><path ${I} fill="none" d="M14-20C40-20 40-52 64-52"/></g><g transform="translate(40 -14)"><circle class="is-glow" ${I} fill="#FFF3A6" cx="0" cy="-48" r="18"/><path ${I} fill="none" d="M-6-30v14h12v-14M-5-44l5 6 5-6"/><path ${I} fill="none" d="M0-16v30"/></g>`],
+    '2.4': ['round', `${tree(-40, 1.1)}<circle ${I} fill="#E5484D" cx="-50" cy="-44" r="5"/><circle ${I} fill="#E5484D" cx="-30" cy="-52" r="5"/><g transform="translate(36 -4)" class="is-hop"><ellipse ${I} fill="#FFFFFF" cx="0" cy="-12" rx="18" ry="13"/><circle ${I} fill="#FFFFFF" cx="16" cy="-26" r="9"/><path ${I} fill="#FFFFFF" d="M14-34l-2-16 6 2 2 14M22-32l4-14 4 4-4 12"/><circle cx="19" cy="-27" r="2" fill="#222"/></g>`],
+    '3.1': ['rock', `<g transform="translate(0 -44)">${[[-30, -16], [0, -16], [30, -16], [-30, 14], [0, 14], [30, 14]].map(([x, y], k) => `<circle class="is-jiggle d${k % 3}" ${I} fill="${k % 2 ? '#5B8DEF' : '#B7A6F0'}" cx="${x}" cy="${y}" r="13"/>`).join('')}</g><path ${I} fill="none" d="M-52-8h104"/>`],
+    '3.2': ['rock', `<path ${I} fill="#9C9488" d="M-70 6V-60L-30-66V6z"/><path class="is-fall" fill="#7FD0F0" ${I} d="M-30-62C-14-60-10-40-10-20V6H-28z"/><ellipse ${I} fill="#7FD0F0" cx="20" cy="2" rx="40" ry="10"/><path ${I} fill="#C9D1DC" d="M30-30l14-22 14 22z"/>`],
+    '3.3': ['round', `<g transform="translate(-34 -6)"><path ${I} fill="#BFE8FF" d="M-24 2V-38H24V2z"/><path fill="#fff" d="M-16-32h8v18h-8z" opacity=".7"/><path class="is-drip" ${I} fill="#7FD0F0" d="M20 2c4 6 8 8 4 12c-4 2-8-2-4-12z"/></g><circle class="is-glow" cx="48" cy="-70" r="18" fill="#FFE555" ${I}/><path ${I} fill="#E5A86B" d="M30 4L44-30L58 4z"/><path ${I} fill="#F3A6C8" d="M34-30C30-44 58-44 54-30z"/>`],
+    '3.4': ['round', `<path ${I} fill="#5B4A3A" d="M-36-30H36L28 4H-28z"/><path ${I} fill="#7ED957" d="M-36-30C-30-36 30-36 36-30C30-24-30-24-36-30z"/><g class="is-bubbles"><circle cx="-12" cy="-44" r="6" fill="#7ED957" ${I2}/><circle cx="10" cy="-54" r="8" fill="#7ED957" ${I2}/><circle cx="-2" cy="-70" r="5" fill="#7ED957" ${I2}/></g>${spark(-56, -50)}${spark(58, -40, 'd2')}`],
+    '4.1': ['rock', `<path ${I} fill="#5B8DEF" d="M-54 4A54 54 0 0 1 54 4z"/><path ${I} fill="#A0714F" d="M-42 4A42 42 0 0 1 42 4z"/><path ${I} fill="#F4A259" d="M-28 4A28 28 0 0 1 28 4z"/><path ${I} fill="#E5484D" d="M-14 4A14 14 0 0 1 14 4z"/>`],
+    '4.2': ['rock', `<path ${I} fill="#A0714F" d="M-62 8L-18-70H16L60 8z"/><path ${I} fill="#E8590C" d="M-18-70H16L8-56L0-64L-8-54z"/><path fill="#E8590C" ${I} d="M-6-60C-12-38-2-28-12-12C-2-20 4-34 2-48z"/><g class="is-smoke"><circle cx="-2" cy="-88" r="11" fill="#E6E6E6" ${I}/></g><g class="is-smoke d2"><circle cx="10" cy="-96" r="8" fill="#E6E6E6" ${I}/></g>`],
+    '4.3': ['twin', `<path ${I} fill="none" d="M-14-4L-4-14L-10-24L2-34"/><g class="is-shake"><path ${I} fill="#FFFFFF" d="M20-4V-46H74V-4z"/><path ${I} fill="#E5484D" d="M14-46L47-70L80-46z"/><rect ${I} fill="#7FD0F0" x="30" y="-36" width="14" height="14"/><rect ${I} fill="#7FD0F0" x="52" y="-36" width="14" height="14"/></g><path ${I} fill="none" d="M-80-40h14l6-16 8 30 8-40 8 34 6-8h14"/>`],
+    '4.4': ['long', `<ellipse ${I} fill="#7FD0F0" cx="-10" cy="4" rx="46" ry="12"/><path ${I} fill="none" d="M44 4V-40M54 4V-32M62 4V-44"/><path ${I} fill="#8A5A3B" d="M42-48h4v10h-4zM60-52h4v10h-4z"/><g class="is-hop"><ellipse ${I} fill="#7ED957" cx="-14" cy="-6" rx="14" ry="9"/><circle ${I} fill="#7ED957" cx="-20" cy="-14" r="5"/><circle ${I} fill="#7ED957" cx="-8" cy="-14" r="5"/><circle cx="-20" cy="-14" r="2" fill="#222"/><circle cx="-8" cy="-14" r="2" fill="#222"/></g><path ${I} fill="#3FA34D" d="M-72 0c-4-20 6-30 10-40c2 14-4 28-10 40z"/>`],
+    '5.1': ['round', `<path ${I} fill="#FFFFFF" d="M-40 6V-40H40V6z"/><path ${I} fill="#5B8DEF" d="M-46-40A46 34 0 0 1 46-40z"/><g transform="rotate(-24 0 -58)"><rect ${I} fill="#FFE555" x="-6" y="-84" width="36" height="14" rx="3"/></g><path ${I} fill="#FFFFFF" d="M-20-16C-10-28 10-28 20-16C10-4-10-4-20-16z"/><circle ${I} fill="#5B8DEF" cx="0" cy="-16" r="6"/>${spark(58, -78)}`],
+    '5.2': ['rock', `<path ${I} fill="#FFFFFF" d="M-56 4V-56H-36V4z"/><path ${I} fill="#E5484D" d="M-62-56L-46-74L-30-56z"/><rect ${I} fill="#FFE555" x="-52" y="-52" width="12" height="10"/><g class="isd-cards">${[-6, 18, 42].map(x => `<rect ${I} fill="#F6F0E2" x="${x}" y="-46" width="8" height="46"/><rect x="${x}" y="-30" width="8" height="8" fill="#222"/>`).join('')}</g><g class="isd-on"><path class="is-beam-h" d="M-40-26H90" stroke="#FFE555" stroke-width="7" stroke-linecap="round" opacity=".9"/></g>`],
+    '5.3': ['twin', `<path ${I} fill="#6E6A63" d="M20 4C16-30 40-56 64-50C84-46 90-20 86 4z"/><path ${I} fill="#222" d="M42 4C42-16 52-28 62-28C72-28 76-14 76 4z"/><g class="isd-on"><circle class="is-glow" cx="60" cy="-12" r="10" fill="#FFE555" ${I2}/></g><g transform="translate(-42 -24) rotate(-30)"><rect ${I} fill="#C9E8FF" x="-24" y="-6" width="48" height="12" rx="3"/><path fill="none" stroke="#fff" stroke-width="3" d="M-14-2h10"/></g><path ${I} fill="none" d="M-42-24V4"/>`],
+    '5.4': ['round', `<circle class="is-glow" ${I} fill="#FFE555" cx="-42" cy="-48" r="22"/><g class="is-orbit" style="transform-origin:-42px -48px"><circle ${I} fill="#5B8DEF" cx="22" cy="-48" r="12"/></g><path ${I} fill="none" stroke-dasharray="4 8" d="M22-48A64 22 0 1 1-106-48"/><circle ${I} fill="#D6D6D6" cx="54" cy="-74" r="7"/>`],
+    '5.5': ['round', `<path ${I} fill="#2C3E72" d="M0-90A44 44 0 0 1 0-2z"/><path ${I} fill="#7FD0F0" d="M0-90A44 44 0 0 0 0-2z"/><circle ${I} fill="none" cx="0" cy="-46" r="44"/><path ${I} fill="#8CCB5E" d="M-30-60c10-6 22 2 22 10s-12 10-18 18c-8-6-12-20-4-28zM8-26c6-8 20-6 22 4c-6 8-16 10-22-4z"/><circle fill="#FFFFFF" cx="26" cy="-70" r="2"/><circle fill="#FFFFFF" cx="34" cy="-50" r="2"/>`],
+    '5.6': ['long', `<circle class="is-glow" cx="66" cy="-78" r="16" fill="#FFE555" ${I}/><ellipse ${I} fill="#E6DCC6" cx="-10" cy="-4" rx="40" ry="12"/><path ${I} fill="#7C8796" d="M-10-4L-10-40L4-4z"/><path class="isd-shadow" fill="#3C3C3C" opacity=".5" d="M-12-2L-48-2L-40 2z"/><g class="isd-on"><path ${I} fill="none" d="M-70 4V-60"/><path ${I} fill="#FFE555" d="M-70-60l26 8-26 8z"/></g>`],
+    '6.1': ['rock', `<g transform="translate(-30 -8)"><path ${I} fill="#C9D1DC" d="M-14 6L0-60L14 6z"/><path ${I} fill="none" d="M-10-10h20M-6-30h12M-20-48h40"/></g><g transform="translate(40 -4)"><rect ${I} fill="#F4A259" x="-16" y="-24" width="12" height="28"/><rect ${I} fill="#C9D1DC" x="4" y="-24" width="12" height="28"/></g><path class="is-flash" ${I} fill="#FFE555" d="M50-78l-12 22h10l-8 18 20-26H50l8-14z"/>`],
+    '6.2': ['round', `<path ${I} fill="#7FD0F0" d="M-30 4V-40H30V4z"/><path ${I} fill="#C9D1DC" d="M-36-40h72v-10h-72z"/><path ${I} fill="none" d="M-30-50L-30-70M30-50L30-70M-30-70H30"/><path ${I} fill="#FFE555" d="M4-30L-8-10H2L-6 2L12-18H2l8-12z"/><g class="is-drip"><path ${I} fill="#7FD0F0" d="M44-10c4 6 8 8 4 12c-4 2-8-2-4-12z"/></g>`],
+    '6.3': ['long', `<circle ${I} fill="#E5484D" cx="-34" cy="-24" r="26"/><circle ${I} fill="#222" cx="-34" cy="-24" r="8"/><path ${I} fill="none" d="M-34-50C0-50 10-20 40-20H70"/><path ${I} fill="none" stroke-width="7" d="M40-20H70"/><path stroke="#E08A3C" stroke-width="3" d="M70-20h14"/>`],
+    '6.4': ['round', `<rect ${I} fill="#C9D1DC" x="-46" y="-30" width="52" height="30" rx="4"/><g class="is-lever" style="transform-origin:-20px -30px"><path ${I} fill="none" stroke-width="5" d="M-20-30L4-62"/><circle ${I} fill="#E5484D" cx="4" cy="-62" r="7"/></g><g transform="translate(46 -30)"><circle class="isd-bulb" ${I} fill="#FFF3A6" r="18"/><path ${I} fill="none" d="M-6 18v10h12v-10M-5 4l5 6 5-6"/></g>`],
+    '6.5': ['long', `<path ${I} fill="none" d="M-80-60C-40-30 0-30 40-60S80-80 90-60"/>${[[-60, -46], [-30, -38], [0, -40], [30, -50], [62, -64]].map(([x, y], k) => `<circle class="is-glow d${k % 3}" ${I2} fill="${['#FFE555', '#F3A6C8', '#7FD0F0', '#7ED957', '#F4A259'][k]}" cx="${x}" cy="${y + 12}" r="8"/>`).join('')}<path ${I} fill="none" d="M-80-60V4M90-60V4"/>`],
+  };
+  /* short label on the map, the island's own name, and a question to wonder about (official lesson titles come from the course) */
+  const META = {
+    '1.1': ['Skeletons', 'Fossil Bay', 'What would you look like without any bones?'], '1.2': ['Why skeletons', 'Tent Peak', 'Why does a tent fall down when you take the poles out?'],
+    '1.3': ['Muscles', 'Strongarm Isle', 'Bones cannot move on their own – so what pulls them?'], '1.4': ['Kinds of skeletons', 'Shell Shore', 'Where is a crab\'s skeleton – inside or outside?'],
+    '1.5': ['Medicines', 'Clinic Cay', 'How can tiny germs make a big person ill?'], '2.1': ['Energy around us', 'Windmill Isle', 'Where does the energy in the wind come from?'],
+    '2.2': ['Energy transfers', 'Campfire Key', 'How does the heat get from the fire into the pot?'], '2.3': ['Energy changes', 'Battery Bluff', 'What does a battery turn into when a lamp lights up?'],
+    '2.4': ['Energy for life', 'Orchard Isle', 'Where does a rabbit get its energy from?'], '3.1': ['Particles', 'Bead Rock', 'What is everything made of, if you look really closely?'],
+    '3.2': ['Solids and liquids', 'Waterfall Rock', 'Why can water flow but a rock cannot?'], '3.3': ['Melting', 'Thaw Island', 'Why does an ice lolly drip on a hot day?'],
+    '3.4': ['Reactions', 'Fizz Cove', 'Can you ever un-bake a cake?'], '4.1': ['Inside the Earth', 'Layer Dome', 'What would you find if you dug to the centre of the Earth?'],
+    '4.2': ['Volcanoes', 'Volcano Peak', 'Where does the red-hot lava come from?'], '4.3': ['Earthquakes', 'Rumble Isle', 'Why does the ground suddenly shake?'],
+    '4.4': ['Habitats', 'Marsh Isle', 'Why can a frog live here but a camel cannot?'], '5.1': ['How we see', 'Eye Observatory', 'Can you see anything in a room with no light at all?'],
+    '5.2': ['Straight lines', 'Beacon Rock', 'Can light bend round a corner to reach a boat?'], '5.3': ['Reflection', 'Mirror Cove', 'How can you send light into a cave that the Sun never reaches?'],
+    '5.4': ['Solar system', 'Orbit Isle', 'Why does the Moon shine if it makes no light?'], '5.5': ['Day and night', 'Twilight Isle', 'Where does the Sun go at night?'],
+    '5.6': ['Shadows', 'Sundial Shore', 'Why is your shadow long in the morning but short at midday?'], '6.1': ['Conductors', 'Pylon Point', 'Which things let electricity flow through them?'],
+    '6.2': ['Water and electricity', 'Water Tower Isle', 'Why must you never touch a switch with wet hands?'], '6.3': ['Insulators', 'Cable Cay', 'Why is a wire covered in plastic?'],
+    '6.4': ['Switches', 'Switch Isle', 'How does a switch turn a lamp off without unplugging it?'], '6.5': ['More components', 'Fairy-light Isle', 'What happens to the lamps when you add more of them?'],
+  };
+  const CLUSTER = { 1: 'Living Things', 2: 'Energy', 3: 'Materials', 4: 'Earth and Its Habitats', 5: 'Light', 6: 'Electricity' };
+  const WORLDS = { 4: { title: 'Science Explorers: The Discovery Islands', cluster: CLUSTER, missions: ['5.2', '5.3', '5.6'] } };
+  const STAR_NAMES = ['Discover', 'Investigate', 'Apply'];
+  const star = (x, on) => `<path transform="translate(${x} 58)" d="M0-12l3.5 7.3 8 1.1-5.8 5.6 1.4 8L0 6.1l-7.1 3.9 1.4-8-5.8-5.6 8-1.1z" fill="${on ? '#FFE555' : '#FFFFFF'}" ${I2}/>`;
+  const boat = `<g class="is-boat"><path ${I} fill="#E5484D" d="M-22 0H22L14 14H-14z"/><path ${I} fill="none" d="M0 0V-36"/><path ${I} fill="#FFFFFF" d="M2-34L24-6H2z"/></g>`;
+  const ship = `<g class="is-bob"><path ${I} fill="#8A5A3B" d="M-46 0H46L32 24H-32z"/><path ${I} fill="none" d="M-10 0V-70M20 0V-56"/><path ${I} fill="#FFFFFF" d="M-8-68C14-60 14-30-8-22z"/><path ${I} fill="#FFFFFF" d="M22-54C38-48 38-26 22-20z"/><path ${I} fill="#E5484D" d="M-10-70l-18 6 18 6z"/></g>`;
+  const fog = `<g class="is-fog" opacity=".8"><ellipse cx="0" cy="-20" rx="92" ry="48" fill="#EAF6FA"/><circle cx="-40" cy="-46" r="26" fill="#EAF6FA"/><circle cx="20" cy="-56" r="32" fill="#EAF6FA"/><path ${I} fill="#FFFFFF" d="M-12-20v-8a12 12 0 0 1 24 0v8"/><rect ${I} fill="#FFE555" x="-18" y="-20" width="36" height="26" rx="4"/></g>`;
+  /* ---------- the map: clusters left to right, islands in a zigzag, the expedition ship after each cluster ---------- */
+  const GAP = 210, H = 560;
+  function geometry(units) {
+    let x = 140; const isl = [], exp = [], clusters = [];
+    units.forEach(u => { const x0 = x - 110; u.lessons.forEach((l, i) => { isl.push({ ...l, unit: u.n, x, y: i % 2 ? 330 : 220 }); x += GAP; });
+      exp.push({ unit: u.n, x: x - 20, y: 300 }); clusters.push({ n: u.n, x0, x1: x + 70 }); x += 230; });
+    return { isl, exp, clusters, w: x - 60 };
+  }
+  // units: [{n, title, lessons:[{id, stars, open, mission, done, here}], testOpen, testDone}]
+  function map(world, units) {
+    const G = geometry(units);
+    let s = `<svg class="isle-map" viewBox="0 0 ${G.w} ${H}" width="${G.w}" height="${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">
+      <rect width="${G.w}" height="${H}" fill="#8ED8EC"/>`;
+    for (let y = 30; y < H; y += 64) s += `<path class="is-wave" d="M${(y * 7) % 90 - 90} ${y}${' q15 -7 30 0 t30 0'.repeat(Math.ceil(G.w / 60) + 3)}" fill="none" stroke="#B9E9F4" stroke-width="3" stroke-linecap="round"/>`;
+    G.clusters.forEach(c => { s += `<rect x="${c.x0}" y="70" width="${c.x1 - c.x0}" height="${H - 90}" rx="40" fill="#A6E2F0" opacity=".55"/>
+      <g transform="translate(${(c.x0 + c.x1) / 2} 44)"><rect x="-150" y="-22" width="300" height="40" rx="20" fill="#FFFFFF" ${I2}/><text class="isle-clu" text-anchor="middle" y="5">Unit ${c.n} · ${esc(world.cluster[c.n] || '')}</text></g>`; });
+    let d = ''; G.isl.forEach((p, i) => { d += (i ? ` L${p.x} ${p.y + 34}` : `M${p.x} ${p.y + 34}`); const e = G.exp.find(x => x.unit === p.unit && G.isl.filter(q => q.unit === p.unit).slice(-1)[0] === p); if (e) d += ` L${e.x} ${e.y + 30}`; });
+    s += `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>`;
+    G.isl.forEach(p => { const [base, art] = ART[p.id] || ['round', '']; const m = META[p.id] || [p.title, p.title];
+      s += `<g class="isle${p.open ? '' : ' locked'}${p.stars >= 3 ? ' won' : ''}${p.mission && p.done ? ' on' : ''}" id="isle-${p.id.replace('.', '-')}" data-sid="${p.id}" tabindex="0" role="button"
+        aria-label="Lesson ${p.id} ${esc(p.title)}, ${p.stars} of 3 stars${p.open ? '' : ', locked'}" transform="translate(${p.x} ${p.y})">
+        <g class="isle-body">${BASE[base]}${art}${p.stars >= 3 && !p.mission ? `<g transform="translate(70 -8)"><path ${I} fill="none" d="M0 10V-36"/><path ${I} fill="#FFE555" d="M0-36l22 7-22 7z"/></g>` : ''}</g>
+        ${p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">Mission</text></g>` : ''}
+        ${star(-26, p.stars > 0)}${star(0, p.stars > 1)}${star(26, p.stars > 2)}
+        <rect x="-90" y="76" width="180" height="30" rx="8" fill="#FFFFFF" ${I2}/><text x="0" y="96" text-anchor="middle" class="isle-name">${p.id} ${esc(m[0])}</text>
+        ${p.open ? '' : fog}${p.here ? `<g transform="translate(-104 26)">${boat}</g>` : ''}</g>`; });
+    G.exp.forEach(e => { const u = units.find(x => x.n === e.unit);
+      s += `<g class="isle exp${u.testOpen ? '' : ' locked'}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : u.testOpen ? '' : ', locked'}" transform="translate(${e.x} ${e.y})">${ship}
+        <rect x="-100" y="38" width="200" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}Expedition · Unit Test</text></g>`; });
+    return s + '</svg>';
+  }
+  /* ---------- missions ---------- */
+  const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v === true ? '' : v); }
+    kids.flat().forEach(k => { if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(k)); }); return e; };
+  const svgEl = (vb, inner, label) => h('div', { class: 'msvg', html: `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(label)}">${inner}</svg>` });
+  // a choice that explains what to look at again when it is wrong; nothing is lost, the learner just tries again
+  function choose(prompt, opts, onRight, opts2 = {}) {
+    const fb = h('p', { class: 'mfb', 'aria-live': 'polite' }), box = h('div', { class: 'mq' }, h('p', { class: 'mprompt' }, prompt));
+    const row = h('div', { class: 'mopts' + (opts2.cols ? ' cols' : '') }); let picked = null;
+    opts.forEach(o => row.append(h('button', { type: 'button', class: 'mopt', onclick: ev => { row.querySelectorAll('.mopt').forEach(b => b.classList.remove('sel', 'bad')); picked = o; ev.currentTarget.classList.add('sel');
+      if (!opts2.check) answer(ev.currentTarget); } }, o.t)));
+    const answer = btn => { if (picked.ok) { btn.classList.add('good'); fb.className = 'mfb ok'; fb.textContent = picked.fb || 'Yes! ' ; row.querySelectorAll('.mopt').forEach(b => { b.disabled = true; }); onRight && onRight(); }
+      else { btn.classList.add('bad'); fb.className = 'mfb no'; fb.textContent = picked.fb; } };
+    box.append(row, fb); return box;
+  }
+  const tasks = h;   // alias for readability below
+  // pick one item from each column (conclusion + evidence), then check together
+  function pairs(prompt, cols, isRight, hint, onRight) {
+    const sel = cols.map(() => null), fb = h('p', { class: 'mfb', 'aria-live': 'polite' }), box = h('div', { class: 'mq' }, h('p', { class: 'mprompt' }, prompt));
+    const grid = h('div', { class: 'mpairs' });
+    cols.forEach((c, ci) => { const col = h('div', { class: 'mcol' }, h('b', {}, c.title)); c.opts.forEach((t, oi) => col.append(h('button', { type: 'button', class: 'mopt', 'aria-pressed': 'false', onclick: ev => { col.querySelectorAll('.mopt').forEach(b => { b.classList.remove('sel'); b.setAttribute('aria-pressed', 'false'); }); ev.currentTarget.classList.add('sel'); ev.currentTarget.setAttribute('aria-pressed', 'true'); sel[ci] = oi; } }, t))); grid.append(col); });
+    const go = h('button', { type: 'button', class: 'btn primary small', onclick: () => { if (sel.some(v => v == null)) { fb.className = 'mfb no'; fb.textContent = 'Choose one from each list first.'; return; }
+      const r = isRight(sel); if (r === true) { fb.className = 'mfb ok'; fb.textContent = 'That matches the evidence. Well reasoned!'; go.disabled = true; onRight(); } else { fb.className = 'mfb no'; fb.textContent = r || hint; } } }, 'Check my answer');
+    box.append(grid, go, fb); return box;
+  }
+  const done = (txt) => h('p', { class: 'mfb ok' }, txt);
+  const MISSIONS = {
+    /* 5.2 Light travels in straight lines — Beacon Rock: get the beacon's light through three cards to the boat */
+    '5.2': {
+      intro: 'The lighthouse keeper needs to signal a boat. Her light must pass through the holes in three cards.',
+      steps: [
+        (g, ok) => { // Discover: watch the beam, then explain why it stopped
+          let moved = false; const draw = () => { const hy = [130, moved ? 80 : 130, 130]; let end = 560;
+            for (let i = 0; i < 3; i++) if (hy[i] !== 130) { end = [180, 300, 420][i]; break; }
+            return `<rect width="600" height="260" fill="#14284B"/><path ${I} fill="#C9D1DC" d="M20 112h34v36H20z"/><path fill="#FFE555" d="M54 116l14-8v44l-14-8z"/>
+              <path class="m-beam" d="M70 130H${end}" stroke="#FFE555" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+              ${[180, 300, 420].map((x, i) => `<g class="m-card"${i === 1 ? ' style="transition:transform .8s"' : ''} transform="translate(0 ${hy[i] - 130})"><rect ${I2} fill="#F6F0E2" x="${x - 7}" y="30" width="14" height="200"/><rect x="${x - 7}" y="123" width="14" height="14" fill="#14284B"/></g>`).join('')}
+              <g transform="translate(560 130)"><path ${I} fill="#E5484D" d="M-24 6H24L16 20H-16z"/><path ${I} fill="none" d="M0 6V-30"/><path ${I} fill="${end === 560 ? '#FFE555' : '#FFFFFF'}" d="M2-28L22-2H2z"/></g>`; };
+          const pic = svgEl('0 0 600 260', draw(), 'A torch shining through three cards with holes towards a boat');
+          const btn = h('button', { type: 'button', class: 'btn small', onclick: () => { moved = !moved; pic.querySelector('svg').innerHTML = draw(); btn.textContent = moved ? '↺ Put the card back' : 'Move the middle card'; if (moved && !q.isConnected) wrap.append(q); } }, 'Move the middle card');
+          const q = choose('Why can\'t the light reach the boat now?', [
+            { t: 'Light travels in straight lines, so the card is in the way.', ok: true, fb: 'Yes! The beam goes straight and stops at the card.' },
+            { t: 'The light bends round the card but gets too tired.', fb: 'Watch the beam again. Does it go round the card, or stop at it?' },
+            { t: 'The torch switched itself off.', fb: 'Look at the torch – it is still shining. Where does the beam end?' }], ok);
+          const wrap = h('div', {}, pic, h('div', { class: 'mrow' }, btn, h('span', { class: 'muted' }, 'Watch where the beam stops.'))); return wrap; },
+        (g, ok) => { // Investigate: line the holes up yourself
+          const hy = g.d.cards || [70, 190, 110]; let shone = false;   // each card is a whole number of 20-px steps from the beam (y = 130)
+          const draw = () => { let end = 560, block = -1; if (shone) for (let i = 0; i < 3; i++) if (hy[i] !== 130) { end = [180, 300, 420][i]; block = i; break; }
+            return `<rect width="600" height="260" fill="#14284B"/><path ${I} fill="#C9D1DC" d="M20 112h34v36H20z"/><path fill="#FFE555" d="M54 116l14-8v44l-14-8z"/>
+              ${shone ? `<path d="M70 130H${end}" stroke="#FFE555" stroke-width="10" stroke-linecap="round" opacity=".9"/>` : ''}
+              ${[180, 300, 420].map((x, i) => `<g transform="translate(0 ${hy[i] - 130})"><rect ${I2} fill="${block === i ? '#FDE3E3' : '#F6F0E2'}" x="${x - 7}" y="30" width="14" height="200"/><rect x="${x - 7}" y="123" width="14" height="14" fill="#14284B"/></g><text x="${x}" y="252" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Card ${i + 1}</text>`).join('')}
+              <g transform="translate(560 130)"><path ${I} fill="#E5484D" d="M-24 6H24L16 20H-16z"/><path ${I} fill="none" d="M0 6V-30"/><path ${I} fill="${shone && end === 560 ? '#FFE555' : '#FFFFFF'}" d="M2-28L22-2H2z"/></g>`; };
+          const pic = svgEl('0 0 600 260', draw(), 'Three cards you can move up and down between a torch and a boat');
+          const redraw = () => { pic.querySelector('svg').innerHTML = draw(); };
+          const fb = h('p', { class: 'mfb', 'aria-live': 'polite' });
+          const ctl = h('div', { class: 'mcards' }, ...[0, 1, 2].map(i => h('div', { class: 'mcardctl' }, h('b', {}, `Card ${i + 1}`),
+            h('button', { type: 'button', class: 'btn small', 'aria-label': `Move card ${i + 1} up`, onclick: () => { hy[i] = Math.max(70, hy[i] - 20); shone = false; g.d.cards = hy; redraw(); } }, '▲'),
+            h('button', { type: 'button', class: 'btn small', 'aria-label': `Move card ${i + 1} down`, onclick: () => { hy[i] = Math.min(190, hy[i] + 20); shone = false; g.d.cards = hy; redraw(); } }, '▼'))));
+          const q = choose('What did you have to do to get the light through?', [
+            { t: 'Put all the holes in one straight line with the torch.', ok: true, fb: 'Exactly – light only travels in straight lines.' },
+            { t: 'Make the holes bigger.', fb: 'You did not change the size of the holes. What did you change about where they are?' },
+            { t: 'Move the torch closer to the boat.', fb: 'The torch stayed still. Which things did you move, and where did they end up?' }], ok);
+          const shine = h('button', { type: 'button', class: 'btn primary small', onclick: () => { shone = true; redraw(); const b = hy.findIndex(v => v !== 130);
+            if (b < 0) { fb.className = 'mfb ok'; fb.textContent = 'The light reached the boat!'; if (!q.isConnected) wrap.append(q); }
+            else { fb.className = 'mfb no'; fb.textContent = `Look at card ${b + 1}. Is its hole in line with the torch?`; } } }, '🔦 Shine the torch');
+          const wrap = h('div', {}, pic, ctl, h('div', { class: 'mrow' }, shine), fb); return wrap; },
+        (g, ok) => { // Apply: who can the lantern light reach?
+          const kids = { A: [190, 150], B: [440, 160], C: [430, 40] }, picked = new Set(g.d.kids || []); let lines = false;
+          const draw = () => `<rect width="600" height="240" fill="#1E2F55"/><circle cx="50" cy="150" r="18" fill="#FFE555" ${I}/><path ${I} fill="none" d="M50 132v-14"/>
+            <rect ${I} fill="#A0714F" x="300" y="90" width="26" height="140"/><text x="313" y="84" text-anchor="middle" fill="#fff" font-size="14">wall</text>
+            ${lines ? Object.values(kids).map(([x, y]) => `<path d="M50 150L${x} ${y}" stroke="#FFE555" stroke-width="2" stroke-dasharray="6 6"/>`).join('') : ''}
+            ${Object.entries(kids).map(([k, [x, y]]) => `<g class="m-kid${picked.has(k) ? ' sel' : ''}" transform="translate(${x} ${y})"><circle r="22" fill="${picked.has(k) ? '#FFE555' : '#FFFFFF'}" ${I}/><text y="7" text-anchor="middle" font-size="20" font-weight="800">${k}</text></g>`).join('')}`;
+          const pic = svgEl('0 0 600 240', draw(), 'A lantern, a wall and three children A, B and C');
+          const redraw = () => { pic.querySelector('svg').innerHTML = draw(); };
+          const fb = h('p', { class: 'mfb', 'aria-live': 'polite' });
+          const kidBtns = h('div', { class: 'mrow' }, ...Object.keys(kids).map(k => h('button', { type: 'button', class: 'mopt' + (picked.has(k) ? ' sel' : ''), 'aria-pressed': String(picked.has(k)), onclick: ev => { picked.has(k) ? picked.delete(k) : picked.add(k); g.d.kids = [...picked]; ev.currentTarget.classList.toggle('sel'); ev.currentTarget.setAttribute('aria-pressed', String(picked.has(k))); redraw(); } }, `Child ${k}`)));
+          const sentence = pairs('Finish the sentence: B stays in the dark because light travels in ___ lines and cannot ___ round the wall.', [{ title: 'Light travels in…', opts: ['curved lines', 'straight lines', 'zig-zag lines'] }, { title: 'It cannot…', opts: ['bend', 'shine', 'stop'] }],
+            s => s[0] === 1 && s[1] === 0 ? true : s[0] !== 1 ? 'Think back to the cards: what shape is the path of light?' : 'The light is shining – what is it unable to do at the edge of the wall?', '', ok);
+          const check = h('button', { type: 'button', class: 'btn primary small', onclick: () => { const want = ['A', 'C'];
+            if (picked.has('B')) { fb.className = 'mfb no'; fb.textContent = 'Imagine a straight line from the lantern to B. Does it hit the wall? Tap “Show straight lines” to check.'; }
+            else if (want.some(k => !picked.has(k))) { fb.className = 'mfb no'; fb.textContent = `Try a straight line from the lantern to ${want.find(k => !picked.has(k))}. Is anything in the way?`; }
+            else { fb.className = 'mfb ok'; fb.textContent = 'Right: A and C are in a straight, clear line from the lantern.'; if (!sentence.isConnected) wrap.append(sentence); } } }, 'Check');
+          const wrap = h('div', {}, h('p', { class: 'mprompt' }, 'Tap every child the lantern\'s light can reach.'), pic, kidBtns,
+            h('div', { class: 'mrow' }, check, h('button', { type: 'button', class: 'btn small', onclick: () => { lines = !lines; redraw(); } }, 'Show straight lines')), fb); return wrap; },
+      ],
+      win: 'The beacon shines straight out to sea. Look at Beacon Rock on the map!',
+    },
+    /* 5.3 Light reflects off surfaces — Mirror Cove: send light into a dark cave */
+    '5.3': {
+      intro: 'A cave on Mirror Cove is too dark to explore. You can only use a torch and the things on the beach.',
+      steps: [
+        (g, ok) => { // Discover: shine test
+          const S = [['foil', 9, '#D9DEE5'], ['white paper', 6, '#FFFFFF'], ['black wool', 1, '#333333']], seen = new Set(g.d.seen || []);
+          const draw = () => `<rect width="600" height="230" fill="#1E2F55"/>${S.map(([n, v, c], i) => { const x = 110 + i * 190, on = seen.has(i);
+            return `<g transform="translate(${x} 0)"><rect ${I} fill="${c}" x="-40" y="40" width="80" height="80" rx="6"/>${on ? `<circle class="is-glow" cx="0" cy="80" r="${v * 4}" fill="#FFE555" opacity="${.1 + v * .07}"/>` : ''}
+              <rect x="-14" y="${210 - (on ? v * 8 : 0)}" width="28" height="${on ? v * 8 : 0}" fill="#FFE555" ${I2}/><path d="M-30 210h60" stroke="#fff" stroke-width="2"/><text y="140" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${n}</text></g>`; }).join('')}`;
+          const pic = svgEl('0 0 600 230', draw(), 'Foil, white paper and black wool with brightness bars');
+          const q = choose('Which surface reflected the most light?', [
+            { t: 'Foil', ok: true, fb: 'Yes – shiny, smooth surfaces reflect the most light.' },
+            { t: 'White paper', fb: 'Compare the bars. Is the paper\'s bar the tallest?' },
+            { t: 'Black wool', fb: 'Look at the wool\'s bar – it is the shortest. Dull, rough things reflect little light.' }], ok);
+          const btns = h('div', { class: 'mrow' }, ...S.map(([n], i) => h('button', { type: 'button', class: 'btn small', onclick: () => { seen.add(i); g.d.seen = [...seen]; pic.querySelector('svg').innerHTML = draw(); if (seen.size === 3 && !q.isConnected) wrap.append(q); } }, `🔦 Shine on ${n}`)));
+          const wrap = h('div', {}, h('p', { class: 'mprompt' }, 'Shine the torch on each material and watch the brightness bar.'), pic, btns); if (seen.size === 3) wrap.append(q); return wrap; },
+        (g, ok) => { // Investigate: turn the mirror until the light goes into the cave
+          let a = g.d.angle == null ? 0 : g.d.angle; const M = [300, 190], T = [300, 40];
+          const ray = () => { const r = a * Math.PI / 180, m = [Math.cos(r), -Math.sin(r)], dm = m[0]; const out = [2 * dm * m[0] - 1, 2 * dm * m[1]];
+            const len = 400, end = [M[0] + out[0] * len, M[1] + out[1] * len]; const hit = Math.abs(out[0]) < 0.08 && out[1] < 0; return { end, hit }; };
+          const draw = () => { const { end, hit } = ray(), r = a * Math.PI / 180, dx = Math.cos(r) * 46, dy = -Math.sin(r) * 46;
+            return `<rect width="600" height="260" fill="#1E2F55"/><path ${I} fill="#6E6A63" d="M230 70C230 20 370 20 370 70z"/><path fill="#111" d="M262 70C262 44 338 44 338 70z"/>
+              <circle cx="${T[0]}" cy="${T[1] + 18}" r="12" fill="${hit ? '#FFE555' : '#555'}" ${I2}/>${hit ? `<circle class="is-glow" cx="${T[0]}" cy="${T[1] + 18}" r="28" fill="#FFE555" opacity=".35"/>` : ''}
+              <path ${I} fill="#C9D1DC" d="M10 172h40v36H10z"/><path fill="#FFE555" d="M50 176l14-8v44l-14-8z"/><path d="M66 190H${M[0]}" stroke="#FFE555" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+              <path d="M${M[0]} ${M[1]}L${end[0].toFixed(1)} ${end[1].toFixed(1)}" stroke="#FFE555" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+              <path d="M${M[0] - dx} ${M[1] - dy}L${M[0] + dx} ${M[1] + dy}" stroke="#C9E8FF" stroke-width="10" stroke-linecap="round"/><path d="M${M[0] - dx} ${M[1] - dy}L${M[0] + dx} ${M[1] + dy}" stroke="#222" stroke-width="2" fill="none"/>
+              <text x="300" y="250" text-anchor="middle" fill="#fff" font-size="14">mirror</text><text x="300" y="98" text-anchor="middle" fill="#fff" font-size="14">cave</text>`; };
+          const pic = svgEl('0 0 600 260', draw(), 'A torch, a mirror you can turn and a dark cave');
+          const fb = h('p', { class: 'mfb', 'aria-live': 'polite' });
+          const q = choose('What happened to the light when it reached the mirror?', [
+            { t: 'It bounced off the mirror – it was reflected.', ok: true, fb: 'Yes! The mirror reflected the light into the cave.' },
+            { t: 'It went through the mirror.', fb: 'Look behind the mirror. Is there any light there?' },
+            { t: 'The mirror soaked it up.', fb: 'If the mirror soaked up the light, would the cave light up?' }], ok);
+          const turn = d => { a = (a + d + 180) % 180; g.d.angle = a; pic.querySelector('svg').innerHTML = draw(); const { hit } = ray();
+            if (hit) { fb.className = 'mfb ok'; fb.textContent = 'The cave is lit!'; if (!q.isConnected) wrap.append(q); } else { fb.className = 'mfb'; fb.textContent = 'Follow the light from the torch to the mirror. Which way does it go next?'; } };
+          const wrap = h('div', {}, h('p', { class: 'mprompt' }, 'Turn the mirror until the torch light goes into the cave.'), pic,
+            h('div', { class: 'mrow' }, h('button', { type: 'button', class: 'btn small', onclick: () => turn(15) }, '⟲ Turn left'), h('button', { type: 'button', class: 'btn small', onclick: () => turn(-15) }, '⟳ Turn right')), fb);
+          if (ray().hit) wrap.append(q); return wrap; },
+        (g, ok) => pairs('Dev rides home from Mirror Cove at night. Car lights shine on the road. Which jacket keeps Dev safest, and why?', [
+          { title: 'Jacket', opts: ['a black woolly jacket', 'a jacket with shiny reflective strips', 'a dark green raincoat'] },
+          { title: 'Because…', opts: ['shiny strips make their own light', 'shiny strips reflect the car\'s light back to the driver', 'dark colours keep you warm'] }],
+          s => s[0] === 1 && s[1] === 1 ? true : s[0] !== 1 ? 'Remember your shine test: which surface looked brightest when the torch shone on it?' : s[1] === 0 ? 'Would the strips glow in a dark room with no car? They are not light sources – think about what they do with light.' : 'Being warm does not help the driver see Dev. What does the driver need?', '', ok),
+      ],
+      win: 'The cave lamp now glows on Mirror Cove. Go and look at the map!',
+    },
+    /* 5.6 Investigating shadows — Sundial Shore */
+    '5.6': {
+      intro: 'The sundial on Sundial Shore has stopped working. To fix it, find out how shadows are made and how they change during the day.',
+      steps: [
+        (g, ok) => { // Discover: make a shadow
+          let toy = !!g.d.toy; const draw = () => `<rect width="600" height="230" fill="#F2E9D8"/><rect ${I} fill="#FFFFFF" x="500" y="20" width="30" height="190"/>
+            <path ${I} fill="#C9D1DC" d="M20 100h40v36H20z"/><path fill="#FFE555" d="M60 104l14-8v44l-14-8z"/><path d="M76 118L500 40V200z" fill="#FFE555" opacity=".35"/>
+            ${toy ? `<g transform="translate(280 130)"><ellipse ${I} fill="#FFFFFF" cx="0" cy="0" rx="22" ry="16"/><circle ${I} fill="#FFFFFF" cx="16" cy="-16" r="10"/><path ${I} fill="#FFFFFF" d="M12-24l-2-18 6 2 2 16M20-22l6-14 4 4-4 12"/></g>
+              <path d="M300 116L500 76V172L300 146z" fill="#F2E9D8"/><g transform="translate(515 120) scale(1.4)"><ellipse fill="#3C3C3C" cx="0" cy="0" rx="10" ry="12" opacity=".75"/></g>` : ''}`;
+          const pic = svgEl('0 0 600 230', draw(), 'A torch shining on a wall, with a toy rabbit you can put in the light');
+          const q = choose('How is the shadow made?', [
+            { t: 'The rabbit blocks the light, so a dark patch forms behind it.', ok: true, fb: 'Yes! A shadow is where light cannot reach.' },
+            { t: 'The rabbit gives out dark light.', fb: 'Look between the rabbit and the wall. Is light getting there?' },
+            { t: 'The wall makes a shadow by itself.', fb: 'Take the rabbit away. Is the shadow still there?' }], ok);
+          const btn = h('button', { type: 'button', class: 'btn small', onclick: () => { toy = !toy; g.d.toy = toy; pic.querySelector('svg').innerHTML = draw(); btn.textContent = toy ? 'Take the rabbit away' : 'Put the rabbit in the light'; if (toy && !q.isConnected) wrap.append(q); } }, toy ? 'Take the rabbit away' : 'Put the rabbit in the light');
+          const wrap = h('div', {}, pic, h('div', { class: 'mrow' }, btn)); if (toy) wrap.append(q); return wrap; },
+        (g, ok) => { // Investigate: measure a stick's shadow at 9, 12 and 3 o'clock
+          let t = g.d.t || 9; const rec = g.d.rec || {};
+          const elev = tt => 15 + 55 * Math.sin(Math.PI * (tt - 6) / 12), len = tt => Math.round(20 / Math.tan(elev(tt) * Math.PI / 180));
+          const label = tt => tt === 12 ? '12 o\'clock' : tt < 12 ? `${tt} o'clock` : `${tt - 12} o'clock`;
+          const draw = () => { const e = elev(t) * Math.PI / 180, sx = 300 + (t < 12 ? 1 : -1) * Math.cos(e) * 200 * (t === 12 ? 0 : 1), sy = 200 - Math.sin(e) * 170, L = len(t) * 6, dir = t < 12 ? -1 : 1;
+            return `<rect width="600" height="240" fill="#BFE8FF"/><rect y="200" width="600" height="40" fill="#E6DCC6"/><circle class="is-glow" cx="${t === 12 ? 300 : sx}" cy="${sy}" r="20" fill="#FFE555" ${I}/>
+              <path d="M300 200H${300 + dir * L}" stroke="#3C3C3C" stroke-width="10" opacity=".55"/><path ${I} fill="none" stroke-width="5" d="M300 200V80"/>
+              ${[0, 5, 10, 15, 20].map(cm => `<path d="M${300 + dir * cm * 6} 212v8" stroke="#222" stroke-width="2"/><text x="${300 + dir * cm * 6}" y="234" text-anchor="middle" font-size="12">${cm}</text>`).join('')}
+              <text x="20" y="28" font-size="17" font-weight="800">${label(t)}</text>`; };
+          const pic = svgEl('0 0 600 240', draw(), 'A stick and its shadow; the Sun moves across the sky');
+          const table = h('table', { class: 'mtable' }); const drawT = () => { table.innerHTML = '<tr><th>Time</th><th>Shadow length</th></tr>' + [9, 12, 15].map(tt => `<tr><td>${label(tt)}</td><td>${rec[tt] != null ? rec[tt] + ' cm' : '—'}</td></tr>`).join(''); }; drawT();
+          const fb = h('p', { class: 'mfb', 'aria-live': 'polite' });
+          const slider = h('input', { type: 'range', min: '8', max: '16', step: '1', value: String(t), 'aria-label': 'Time of day', class: 'mrange', oninput: ev => { t = +ev.target.value; g.d.t = t; pic.querySelector('svg').innerHTML = draw(); } });
+          const q = choose('When was the shadow shortest, and why?', [
+            { t: '12 o\'clock – the Sun was highest in the sky.', ok: true, fb: 'Yes! A high Sun makes a short shadow.' },
+            { t: '9 o\'clock – the Sun was low in the sky.', fb: 'Check your table. Which length is the smallest number?' },
+            { t: '3 o\'clock – the Sun was hottest.', fb: 'Look at your table, then at how high the Sun is at that time.' }], ok);
+          const recBtn = h('button', { type: 'button', class: 'btn primary small', onclick: () => { if (![9, 12, 15].includes(t)) { fb.className = 'mfb no'; fb.textContent = 'Move the slider to 9, 12 or 3 o\'clock, then record.'; return; }
+            rec[t] = len(t); g.d.rec = rec; drawT(); const left = [9, 12, 15].filter(tt => rec[tt] == null);
+            fb.className = 'mfb'; fb.textContent = left.length ? `Recorded ${rec[t]} cm. Now measure at ${left.map(label).join(' and ')}.` : 'Table complete!'; if (!left.length && !q.isConnected) wrap.append(q); } }, '📏 Measure and record');
+          const wrap = h('div', {}, h('p', { class: 'mprompt' }, 'Move the Sun with the slider. Measure the shadow at 9, 12 and 3 o\'clock.'), pic, h('div', { class: 'mrow' }, h('span', {}, 'Time:'), slider, recBtn), table, fb);
+          if ([9, 12, 15].every(tt => rec[tt] != null)) wrap.append(q); return wrap; },
+        (g, ok) => { // Apply: put three photos of the flagpole in order
+          const P = { a: -1.6, b: 0.4, c: 1.3 }, slots = g.d.slots || {}; let pick = null;   // a: long, pointing west (morning); b: short (midday); c: long, pointing east (afternoon)
+          const photo = k => `<svg viewBox="0 0 160 100" role="img" aria-label="Photo ${k.toUpperCase()}"><rect width="160" height="100" fill="#BFE8FF"/><rect y="80" width="160" height="20" fill="#E6DCC6"/><path d="M80 80H${80 + P[k] * 40}" stroke="#3C3C3C" stroke-width="7" opacity=".6"/><path d="M80 80V22" stroke="#222" stroke-width="4"/><path d="M80 22l20 6-20 6z" fill="#E5484D"/><text x="8" y="18" font-size="13" font-weight="800">${k.toUpperCase()}</text><text x="152" y="18" font-size="10" text-anchor="end">east →</text></svg>`;
+          const fb = h('p', { class: 'mfb', 'aria-live': 'polite' }), board = h('div', { class: 'mslots' }), tray = h('div', { class: 'mtray' });
+          const sentence = pairs('Finish the sentence: the midday shadow is the shortest because the Sun is ___ in the sky.', [{ title: 'The Sun is…', opts: ['low', 'high', 'behind a cloud'] }],
+            s => s[0] === 1 ? true : 'Look at photo for midday and think back to your shadow table: where was the Sun when the shadow was short?', '', ok);
+          const drawAll = () => { tray.innerHTML = ''; board.innerHTML = '';
+            Object.keys(P).filter(k => !Object.values(slots).includes(k)).forEach(k => tray.append(h('button', { type: 'button', class: 'mphoto' + (pick === k ? ' sel' : ''), 'aria-pressed': String(pick === k), onclick: () => { pick = k; drawAll(); }, html: photo(k) })));
+            [['m', 'Morning'], ['d', 'Midday'], ['e', 'Afternoon']].forEach(([s, t]) => board.append(h('button', { type: 'button', class: 'mslot', onclick: () => { if (pick) { slots[s] = pick; pick = null; } else if (slots[s]) delete slots[s]; g.d.slots = slots; drawAll(); } },
+              h('b', {}, t), slots[s] ? h('span', { html: photo(slots[s]) }) : h('span', { class: 'muted' }, pick ? 'Tap to place here' : 'Choose a photo first')))); };
+          drawAll();
+          const check = h('button', { type: 'button', class: 'btn primary small', onclick: () => { if (Object.keys(slots).length < 3) { fb.className = 'mfb no'; fb.textContent = 'Place all three photos first.'; return; }
+            if (slots.d !== 'b') { fb.className = 'mfb no'; fb.textContent = 'At midday the Sun is highest. Which photo has the shortest shadow?'; return; }
+            if (slots.m !== 'a') { fb.className = 'mfb no'; fb.textContent = 'In the morning the Sun is in the east. A shadow points away from the Sun – which way would it point?'; return; }
+            fb.className = 'mfb ok'; fb.textContent = 'The photos are in the right order.'; if (!sentence.isConnected) wrap.append(sentence); } }, 'Check the order');
+          const wrap = h('div', {}, h('p', { class: 'mprompt' }, 'These photos of the flagpole were taken at different times. Tap a photo, then tap the time it belongs to.'), tray, board, h('div', { class: 'mrow' }, check), fb); return wrap; },
+      ],
+      win: 'The sundial works again and the flag flies on Sundial Shore. Check the map!',
+    },
+  };
+  // runs a mission in host; g = saved game state {s:[0,0,0], step, d:{}}; save() persists it
+  function mission(sid, host, g, save, onExit) {
+    const M = MISSIONS[sid]; if (!M) return false;
+    g.s = g.s || [0, 0, 0]; g.d = g.d || {}; if (g.step == null) g.step = g.s.indexOf(0) < 0 ? 0 : g.s.indexOf(0);
+    const draw = () => { host.innerHTML = '';
+      const track = h('ol', { class: 'mtrack' }, ...STAR_NAMES.map((n, i) => h('li', { class: (g.s[i] ? 'got' : '') + (g.step === i ? ' cur' : '') },
+        h('button', { type: 'button', disabled: i > 0 && !g.s[i - 1] && !g.s[i], 'aria-current': g.step === i ? 'step' : null, onclick: () => { g.step = i; save(); draw(); } }, h('span', { class: 'mstar', 'aria-hidden': 'true' }, g.s[i] ? '★' : '☆'), ` ${n}`))));
+      const body = h('div', { class: 'mbody' });
+      const ok = () => { if (!g.s[g.step]) { g.s[g.step] = 1; save(); } const n = g.s.filter(Boolean).length;
+        const next = g.s.indexOf(0); body.append(h('div', { class: 'mwin' }, h('b', {}, `★ ${STAR_NAMES[g.step]} star earned! You have ${n} of 3.`),
+          n === 3 ? h('p', {}, M.win) : null,
+          h('div', { class: 'mrow' }, next >= 0 ? h('button', { type: 'button', class: 'btn gold', onclick: () => { g.step = next; save(); draw(); } }, `Go for the ${STAR_NAMES[next]} star`) : null,
+            h('button', { type: 'button', class: next >= 0 ? 'btn' : 'btn gold', onclick: onExit }, 'Back to the map')))); };
+      body.append(M.steps[g.step](g, ok));
+      host.append(track, h('p', { class: 'mintro' }, M.intro), body); };
+    draw(); return true;
+  }
+  return { world: k => WORLDS[k] || null, map, mission, meta: sid => META[sid] || null, STAR_NAMES };
+})();

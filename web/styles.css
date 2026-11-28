@@ -2139,3 +2139,97 @@ a.stm-pill:hover{box-shadow:inset 0 0 0 2px #222;background-color:inherit}
 
 .bkimg{display:block;margin:0 auto;max-width:none}
 .lvideo{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;padding:14px}.lvideo b{display:block;font-size:18px}.lvideo small{color:#556}.lvthumb{position:relative;flex:none;width:200px;aspect-ratio:16/9;border-radius:10px;background-size:cover;display:flex;align-items:center;justify-content:center}
+
+/* ---------- Science Explorers island map (experiment: Science Stage 4) ---------- */
+.isle-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.isle-head h1{margin:2px 0 4px;font:700 clamp(26px,3.4vw,38px)/1.1 Outfit,sans-serif;letter-spacing:-.02em}
+.isle-crumb{margin:0;font-size:14px}.isle-crumb a{font-weight:600}
+.isle-stats{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.isle-tot{font-size:15px}.isle-tot b{font:700 22px Outfit,sans-serif}
+.isle-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.isle-arrows{margin-left:auto;display:flex;gap:6px}
+.isle-scroll{overflow-x:auto;overflow-y:hidden;border:3px solid #222;border-radius:14px;background:#8ED8EC;cursor:grab;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.isle-scroll:active{cursor:grabbing}
+.isle-map{display:block;height:min(560px,72vh);width:auto;user-select:none;-webkit-user-select:none}
+.isle{cursor:pointer;outline:none}
+.isle .isle-body{transition:transform .25s}
+.isle:hover .isle-body,.isle:focus-visible .isle-body{transform:translateY(-6px)}
+.isle:focus-visible rect{stroke:#0149AF;stroke-width:4}
+.isle.locked .isle-body{filter:grayscale(.6)}
+.isle-name{font:700 16px Outfit,Lexend,sans-serif;fill:#222}
+.isle-clu{font:700 18px Outfit,Lexend,sans-serif;fill:#222}
+.isle-tag{font:700 12px Lexend,sans-serif;fill:#FFE555}
+.isle .isd-on{display:none}.isle.on .isd-on{display:inline}.isle.on .isd-shadow{opacity:.15}
+.isle-card{display:grid;gap:10px;max-width:440px}
+.isle-name2{margin:0;font-weight:700}
+.isle-q{margin:0;font-size:17px;font-style:normal;line-height:1.45;padding:10px 14px;background:#FFF7CC;border-left:5px solid #222;border-radius:4px}
+.isle-tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.isle-tasks li{display:flex;gap:10px;align-items:flex-start}.isle-tasks small{color:var(--muted)}
+.isle-st{font-size:22px;line-height:1;color:#B5B5B5}.isle-tasks li.ok .isle-st{color:#E0B400}
+.isle-lock{margin:0;font-weight:600}
+.isle-list summary{cursor:pointer;font-weight:700}
+.isle-page{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.isle-main{display:grid;gap:14px;min-width:0}
+.mhead h1{margin:2px 0 8px;font:700 34px/1.1 Outfit,sans-serif}
+.isle-side .card{position:sticky;top:90px}
+.isle-lib{display:grid;gap:8px}.isle-lib .btn{justify-content:flex-start}
+.mission{display:grid;gap:14px}
+.mtrack{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mtrack button{width:100%;min-height:48px;border:2px solid #CACACA;border-radius:10px;background:#fff;font:700 16px Outfit,Lexend,sans-serif;color:#222;cursor:pointer}
+.mtrack li.cur button{border-color:#222;box-shadow:inset 0 -4px 0 #FFE555}
+.mtrack li.got button{background:#FFF7CC}
+.mtrack button:disabled{opacity:.5;cursor:not-allowed}
+.mstar{color:#E0B400;font-size:20px}
+.mintro{margin:0;font-size:16px}
+.mbody{display:grid;gap:12px}
+.msvg svg{width:100%;height:auto;display:block;border-radius:10px;border:2px solid #222}
+.mprompt{margin:0;font-weight:700;font-size:17px}
+.mrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mq{display:grid;gap:10px;padding:14px;border:2px dashed #CACACA;border-radius:10px}
+.mopts{display:grid;gap:8px}
+.mopt{text-align:left;min-height:46px;padding:10px 14px;border:2px solid #BDBDB8;border-radius:10px;background:#fff;font:500 16px Lexend,sans-serif;color:#222;cursor:pointer}
+.mopt:hover{border-color:#222}.mopt.sel{border-color:#0149AF;background:#E3E9FB}.mopt.good{border-color:#287C34;background:#E8F9E8}.mopt.bad{border-color:#C0392B;background:#FDE3E3}
+.mfb{margin:0;font-size:15.5px;min-height:1px}.mfb.ok{color:#1E6B2A;font-weight:700}.mfb.no{color:#9B2C20;font-weight:600}
+.mfb.no::before{content:"Look again: "}
+.mpairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.mcol{display:grid;gap:8px;align-content:start}
+.mcards{display:flex;gap:16px;flex-wrap:wrap}.mcardctl{display:flex;gap:6px;align-items:center}
+.mrange{flex:1 1 220px;accent-color:#222;min-height:32px}
+.mtable{border-collapse:collapse;font-size:15px;min-width:260px}.mtable th,.mtable td{border:1.5px solid #CACACA;padding:6px 12px;text-align:left}.mtable th{background:#F2F2F2}
+.mtray,.mslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mphoto,.mslot{border:2px solid #BDBDB8;border-radius:10px;background:#fff;padding:6px;cursor:pointer;display:grid;gap:6px;text-align:center;min-height:90px;align-content:start}
+.mphoto svg,.mslot svg{width:100%;height:auto;display:block}
+.mphoto.sel{border-color:#0149AF;box-shadow:0 0 0 3px #A0B6F2}.mslot{border-style:dashed}
+.mwin{padding:14px 16px;background:#FFF7CC;border:2px solid #222;border-radius:10px;display:grid;gap:8px}.mwin p{margin:0}
+.m-kid{cursor:default}
+@keyframes isSpin{to{transform:rotate(360deg)}}
+.is-spin{animation:isSpin 6s linear infinite}
+.is-glow{animation:isGlow 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes isGlow{50%{transform:scale(1.1);opacity:.85}}
+.is-bob,.is-boat{animation:isBob 3s ease-in-out infinite alternate}
+@keyframes isBob{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+.is-smoke{animation:isSmoke 3.6s ease-out infinite;opacity:0}.is-smoke.d2{animation-delay:1.2s}
+@keyframes isSmoke{0%{transform:translateY(10px);opacity:0}30%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+.is-twinkle{animation:isTw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.is-twinkle.d2{animation-delay:1.2s}
+@keyframes isTw{50%{transform:scale(.6) rotate(20deg);opacity:.6}}
+.is-flash{animation:isFlash 2.8s steps(1) infinite}
+@keyframes isFlash{0%,70%{opacity:0}72%,80%{opacity:1}82%{opacity:0}86%,92%{opacity:1}94%{opacity:0}}
+.is-hop{animation:isHop 2.2s ease-in-out infinite}
+@keyframes isHop{0%,60%,100%{transform:none}30%{transform:translateY(-8px)}}
+.is-jiggle{animation:isJig .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.is-jiggle.d1{animation-delay:.3s}.is-jiggle.d2{animation-delay:.6s}
+@keyframes isJig{to{transform:translate(2px,-2px)}}
+.is-drip{animation:isDrip 2.4s ease-in infinite}
+@keyframes isDrip{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+.is-shake{animation:isShake 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes isShake{0%,80%,100%{transform:none}84%{transform:rotate(-3deg)}88%{transform:rotate(3deg)}92%{transform:rotate(-2deg)}}
+.is-flicker{animation:isGlow 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+.is-orbit{animation:isSpin 12s linear infinite}
+.is-lever{animation:isLever 4s ease-in-out infinite}
+@keyframes isLever{0%,40%{transform:none}50%,90%{transform:rotate(-50deg)}}
+.is-pulse-o{animation:isGlow 2s ease-in-out infinite}
+.is-bubbles{animation:isSmoke 2.6s ease-out infinite}
+.is-fall{animation:isGlow 1.6s ease-in-out infinite}
+.is-wave{animation:isWave 6s linear infinite}
+@keyframes isWave{to{transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){[class*="is-"]{animation:none!important;opacity:1!important}.is-smoke,.is-bubbles,.is-drip{opacity:1!important}}
+@media (max-width:900px){.isle-page{grid-template-columns:1fr}.isle-side .card{position:static}}
+@media (max-width:640px){.isle-map{height:min(460px,64vh)}.mtray,.mslots{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mhead h1{font-size:28px}}

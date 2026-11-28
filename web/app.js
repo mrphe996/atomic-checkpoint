@@ -1583,6 +1583,7 @@
       m.append(el('section', { class: 'card done' }, el('h2', {}, `✓ Enrolled in Cambridge ${Core.stageName(g)}`), el('p', {}, `The Cambridge ${Core.stageName(g)} units open here as soon as they have been reviewed. You will get a notification.`), el('a', { class: 'btn small', href: `#stage-${Core.STAGE}` }, `Back to Cambridge ${Core.stageName(Core.STAGE)}`)));
       return;
     }
+    if (window.Islands && Islands.world(Core.STAGE)) return viewIslands(m);   // experiment: the island game map (Science Stage 4)
     const tot = Core.totalSeconds(), passedN = Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length;
     pageHero(Core.IS_ESL ? (Core.STAGE <= 26 ? 'CAMBRIDGE PRIMARY ESL' : 'CAMBRIDGE LOWER SECONDARY ESL') : Core.IS_MATHS ? (Core.STAGE <= 16 ? 'CAMBRIDGE PRIMARY MATHEMATICS' : 'CAMBRIDGE LOWER SECONDARY MATHEMATICS') : Core.IS_PRIMARY ? 'CAMBRIDGE PRIMARY SCIENCE' : 'CAMBRIDGE LOWER SECONDARY SCIENCE', `Cambridge ${Core.stageLabel()}`, 'Open any unit at any time – you do not have to finish one before starting another.',
       [statCard(el('span', { class: 'ti big' }, '⏱'), `≈ ${estH(Core.INDEX.est || 0)}`, 'whole course'), statCard(el('span', { class: 'ti big' }, '📚'), hrs(tot), 'you have studied'), statCard(ringIcon(Math.round(passedN / Core.unitCount() * 100)), `${passedN} / ${Core.unitCount()}`, 'units completed')]);
@@ -1594,6 +1595,96 @@
     m.append(el('section', { class: 'card lbtable', id: 'stageUnits' }, el('div', { class: 'lbrow h srow2' }, el('span', {}, ''), el('span', {}, 'UNIT'), el('span', {}, 'ESTIMATED'), el('span', {}, 'YOUR TIME'), el('span', {}, 'STATUS')), ...rows,
       el('div', { class: 'lbrow srow2 tot' }, el('span', {}, ''), el('b', {}, 'Whole course (with 2 end-of-year papers)'), el('b', {}, estH(Core.INDEX.est || 0)), el('b', {}, hrs(tot)), el('span', {}))));
     Core.loadFinal().then(F => { if (F) m.append(finalCard(F, Core.levelInfo())); });
+  }
+  /* ---------- Science Explorers: the island game map (experiment, Science Stage 4) ----------
+     Lesson = island with up to 3 stars; every cluster (unit) is open, and inside a cluster the next island opens at 2 stars; the Unit Test is the expedition after each cluster.
+     Mission islands keep their stars in the lesson's own saved state (video[sid].game), so they follow the learner like any other progress. */
+  const isleKey = n => Core.unitId(n);
+  const unitState = n => n === Core.UNO ? st : Object.assign({ video: {}, items: {}, stopsWrong: {} }, (Core.S.states || {})[isleKey(n)] || {});
+  function lessonStars(W, s, us) {
+    if (W.missions.includes(s.id)) { const g = ((us.video || {})[s.id] || {}).game || {}; const v = (g.s || [0, 0, 0]).map(Boolean); return { v, mission: true, g }; }
+    const v = [Core.videoDone(us, s), !Core.reqLeft(us, s).length, (s.adv || []).length ? s.adv.every(q => ((us.items || {})[q.id] || {}).done) : !(s.prac || []).some(q => !((us.items || {})[q.id] || {}).done)];
+    return { v: [v[0], v[0] && v[1], v[0] && v[1] && v[2]], mission: false };
+  }
+  async function islandData(W) {
+    const packs = await Promise.all(Core.INDEX.units.filter(u => u.ready).map(async u => ({ u, pack: u.n === Core.UNO ? C : await Core.peekUnit(u.n) })));
+    const units = []; let prevOk = true, here = null;
+    packs.forEach(({ u, pack }) => { const us = unitState(u.n), lessons = []; prevOk = true;   // every cluster is open (like every unit); inside it, 2 stars open the next island
+      (pack.sections || []).forEach(s => { const r = lessonStars(W, s, us), stars = r.v.filter(Boolean).length, open = prevOk;
+        const L = { id: s.id, title: s.title, unit: u.n, stars, v: r.v, open, mission: r.mission, done: r.mission && stars >= 3, g: r.g, sec: s };
+        if (open && stars < 2 && !here && u.n === Core.UNO) here = L; prevOk = open && stars >= 2; lessons.push(L); });   // the boat waits in the unit being studied
+      const res = (st.results || {})[isleKey(u.n)];
+      units.push({ n: u.n, title: u.t, lessons, testOpen: lessons.every(l => l.stars >= 2), testDone: !!res, testPct: res ? res.pct : null }); });
+    if (!here) { const all = units.flatMap(u => u.lessons); here = all.find(l => l.open && l.stars < 2) || all.find(l => l.stars < 3) || all[all.length - 1]; }
+    if (here) here.here = true;
+    return { units, here };
+  }
+  const goLesson = (n, route) => { if (n === Core.UNO) return go(route); Core.switchUnit(n).then(() => go(route)); };
+  async function viewIslands(m) {
+    const W = Islands.world(Core.STAGE); const { units, here } = await islandData(W);
+    const all = units.flatMap(u => u.lessons), got = all.reduce((a, l) => a + l.stars, 0);
+    st.last = { route: 'stage-' + Core.STAGE }; Core.persist();
+    const scroller = el('div', { class: 'isle-scroll', id: 'isleMap', tabindex: '0', 'aria-label': 'Island map. Scroll sideways to see more islands.' });
+    scroller.innerHTML = Islands.map(W, units);
+    const jump = x => scroller.scrollTo({ left: Math.max(0, x - scroller.clientWidth / 2), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const centre = id => { const g = scroller.querySelector('#isle-' + id.replace('.', '-')); if (g) { const t = g.transform.baseVal.consolidate(); jump(t ? t.matrix.e : 0); } };
+    const head = el('section', { class: 'isle-head' }, el('div', {},
+        el('p', { class: 'isle-crumb' }, el('a', { href: '#courses-science' }, 'Science'), ' › ', `Cambridge Primary Stage ${Core.stageNo(Core.STAGE)}`),
+        el('h1', {}, W.title), el('p', { class: 'muted', style: 'margin:0;font-size:15px' }, 'Each island is a lesson. Earn up to 3 stars: Discover, Investigate, Apply. Reach 2 stars to sail on to the next island.')),
+      el('div', { class: 'isle-stats' }, el('span', { class: 'isle-tot' }, el('b', {}, `★ ${got}`), ` of ${all.length * 3} stars`),
+        here ? el('button', { class: 'btn gold', type: 'button', id: 'isleContinue', onclick: () => openIsle(here) }, `${here.stars ? 'Continue' : 'Start'}: ${here.id} ${(Islands.meta(here.id) || [here.title])[0]}`) : null));
+    const chips = el('nav', { class: 'isle-chips', 'aria-label': 'Island clusters' }, ...units.map(u => el('button', { type: 'button', class: 'chip' + (here && here.unit === u.n ? ' on' : ''), onclick: () => centre(u.lessons[0].id) }, `Unit ${u.n} · ${u.title}`)),
+      el('span', { class: 'isle-arrows' }, el('button', { type: 'button', class: 'btn small', 'aria-label': 'Scroll the map left', onclick: () => scroller.scrollBy({ left: -scroller.clientWidth * .7, behavior: 'smooth' }) }, '◀'),
+        el('button', { type: 'button', class: 'btn small', 'aria-label': 'Scroll the map right', onclick: () => scroller.scrollBy({ left: scroller.clientWidth * .7, behavior: 'smooth' }) }, '▶')));
+    m.append(head, chips, scroller);
+    const pick = gEl => { if (gEl.dataset.sid) openIsle(all.find(l => l.id === gEl.dataset.sid)); else if (gEl.dataset.test) openExpedition(units.find(u => u.n === +gEl.dataset.test)); };
+    scroller.querySelectorAll('.isle').forEach(gEl => { gEl.addEventListener('click', () => pick(gEl)); gEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(gEl); } }); });
+    // drag to pan with a mouse (touch scrolls natively)
+    let dx = null; scroller.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') dx = [e.clientX, scroller.scrollLeft, false]; });
+    window.addEventListener('pointermove', e => { if (dx) { if (Math.abs(e.clientX - dx[0]) > 6) dx[2] = true; if (dx[2]) scroller.scrollLeft = dx[1] - (e.clientX - dx[0]); } });
+    window.addEventListener('pointerup', () => { if (dx && dx[2]) { const sup = ev => { ev.stopPropagation(); ev.preventDefault(); }; scroller.addEventListener('click', sup, { capture: true, once: true }); } dx = null; });
+    requestAnimationFrame(() => { if (here) { const g = scroller.querySelector('#isle-' + here.id.replace('.', '-')); if (g) { const t = g.transform.baseVal.consolidate(); scroller.scrollLeft = Math.max(0, (t ? t.matrix.e : 0) - scroller.clientWidth / 2); } } });
+    m.append(el('details', { class: 'card isle-list' }, el('summary', {}, 'Course details: every unit, time and Unit Test result'), await stageTable()));
+    Core.loadFinal().then(F => { if (F) m.append(finalCard(F, Core.levelInfo())); });
+    function openIsle(L) {
+      const meta = Islands.meta(L.id) || [L.title, L.title, ''], prev = all[all.indexOf(L) - 1];
+      const tasks = L.mission ? Islands.STAR_NAMES.map((n, i) => [n, L.v[i], ['Watch it happen, then explain what you saw.', 'Run the investigation and find the pattern.', 'Use what you found in a new problem.'][i]])
+        : [['Discover', L.v[0], 'Watch the lesson and answer its pause questions.'], ['Investigate', L.v[1], 'Finish the Core practice questions.'], ['Apply', L.v[2], 'Solve the challenge questions.']];
+      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-name2' }, `🏝 ${meta[1]}${L.mission ? ' · Mission island' : ''}`),
+        el('p', { class: 'isle-q' }, meta[2]),
+        el('ul', { class: 'isle-tasks' }, ...tasks.map(([n, ok, d]) => el('li', { class: ok ? 'ok' : '' }, el('span', { class: 'isle-st', 'aria-hidden': 'true' }, ok ? '★' : '☆'), el('span', {}, el('b', {}, n + (ok ? ' – done' : '')), el('br'), el('small', {}, d))))),
+        L.open ? null : el('p', { class: 'isle-lock' }, `🔒 Get 2 stars on ${prev.id} ${(Islands.meta(prev.id) || [prev.title])[0]} to sail here.`));
+      const label = L.stars >= 3 ? 'Revisit island' : L.stars || (L.g && L.g.step) ? 'Continue exploring' : 'Set sail';
+      const target = L.mission ? `isle-${L.unit}-${L.id.split('.')[1]}` : !L.v[0] ? `v-${L.unit}-${L.id.split('.')[1]}` : `ex-${L.unit}-${L.id.split('.')[1]}`;
+      modal(`${L.id} ${L.title}`, body, L.open ? [{ t: 'Close' }, { t: label, cls: 'gold', on: () => goLesson(L.unit, target) }] : [{ t: 'Close' }, { t: 'Show me that island', cls: 'primary', on: () => centre(prev.id) }]);
+    }
+    function openExpedition(u) {
+      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-q' }, `The expedition at the end of Unit ${u.n} · ${u.title} is the Unit Test: questions from every island in this cluster.`),
+        u.testDone ? el('p', {}, `✓ Done – your best score is ${Math.round(u.testPct)}%.`) : u.testOpen ? el('p', {}, 'Every island here has at least 2 stars. You are ready!') : el('p', { class: 'isle-lock' }, '🔒 Get at least 2 stars on every island of this cluster first.'));
+      modal(`Unit ${u.n} expedition`, body, u.testOpen || u.testDone ? [{ t: 'Close' }, { t: u.testDone ? 'See the Unit Test' : 'Start the expedition', cls: 'gold', on: () => { Core.switchUnit(u.n).then(() => go('test')); } }] : [{ t: 'Close' }]);
+    }
+  }
+  async function stageTable() {
+    const tot = Core.totalSeconds();
+    const rows = Core.INDEX.units.map(u => { const res = (st.results || {})[u.id], sec = Core.unitSeconds(u.n);
+      return el('a', { class: 'lbrow srow2', href: '#u-' + u.n, 'data-unit': u.n }, el('span', {}, unitIcon(u.n)), el('span', {}, el('b', {}, `Unit ${u.n} · ${u.t}`), el('br'), el('small', { class: 'muted' }, `${(u.sections || []).length} lessons`)),
+        el('span', {}, el('small', { class: 'muted' }, 'Estimated'), el('br'), el('b', {}, estH(u.est || 0))), el('span', {}, el('small', { class: 'muted' }, 'Studied'), el('br'), el('b', {}, hrs(sec))),
+        el('span', {}, res ? el('span', { class: 'status done' }, `✓ ${res.pct.toFixed(0)}%`) : sec ? el('span', { class: 'status cur' }, 'In progress') : el('span', { class: 'status todo' }, 'Not started'))); });
+    return el('div', { class: 'lbtable', id: 'stageUnits' }, ...rows, el('div', { class: 'lbrow srow2 tot' }, el('span', {}, ''), el('b', {}, 'Whole course'), el('b', {}, estH(Core.INDEX.est || 0)), el('b', {}, hrs(tot)), el('span', {})));
+  }
+  async function viewIsle(sid) {
+    const W = window.Islands && Islands.world(Core.STAGE), s = Core.sec(sid), m = $main();
+    if (!W || !s || !W.missions.includes(sid)) return go('stage-' + Core.STAGE);
+    const { units } = await islandData(W); const L = units.flatMap(u => u.lessons).find(l => l.id === sid);
+    if (!L || !L.open) return go('stage-' + Core.STAGE);
+    const meta = Islands.meta(sid), vs = Core.vstate(st, sid); vs.game = vs.game || {}; st.last = { route: 'isle-' + R(sid) }; Core.persist();
+    subbar('', el('a', { class: 'back', href: '#stage-' + Core.STAGE }, '← Back to the map'), el('span', { class: 'sep' }), el('span', { class: 'ttl' }, `${meta[1]} · ${sid} ${s.title}`));
+    const host = el('section', { class: 'card mission', id: 'mission' });
+    m.append(el('div', { class: 'isle-page' }, el('div', { class: 'isle-main' }, el('header', { class: 'mhead' }, el('p', { class: 'eyebrow', style: 'margin:0' }, `Lesson ${sid} · ${s.title}`), el('h1', {}, meta[1]), el('p', { class: 'isle-q' }, meta[2])), host),
+      el('aside', { class: 'isle-side' }, el('section', { class: 'card' }, el('h2', { style: 'margin:0 0 8px;font-size:18px' }, 'Island library'), el('p', { class: 'muted', style: 'margin:0 0 10px' }, 'Your mission waits here while you look.'),
+        el('div', { class: 'isle-lib' }, el('a', { class: 'btn small', href: '#v-' + R(sid) }, '▶ Watch the lesson'), s.lab ? el('a', { class: 'btn small', href: '#lab-' + R(sid) }, '🧪 Lab') : null,
+          el('a', { class: 'btn small', href: '#ex-' + R(sid) }, '✏️ Practice questions'), (s.pdf || []).length ? el('a', { class: 'btn small', href: '#v-' + R(sid) }, '📄 Lesson document') : null, el('a', { class: 'btn small', href: '#ws-' + R(sid) }, '📄 Worksheet'))))));
+    Islands.mission(sid, host, vs.game, () => { Core.persist(); xpTick && xpTick(); }, () => go('stage-' + Core.STAGE));
   }
   // one stage per learner: a course of the learner's own stage can be added; another stage opens after 80 % of the current one
   async function buyOrLockCard(g) {
@@ -3000,7 +3091,7 @@
     remindUnfinished(r);
     if (r === 'unit3') { location.replace('#u-3'); return; }
     // the unit is part of the address: u-4, v-4-1, ex-4-2, ws-4-3
-    const um = r.match(/^u-(\d+)$/) || r.match(/^(?:v|ex|ws|lab|gm)-(\d+)-\d+$/);
+    const um = r.match(/^u-(\d+)$/) || r.match(/^(?:v|ex|ws|lab|gm|isle)-(\d+)-\d+$/);
     if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { location.replace('#home'); return; } if (seq !== renderSeq) return; }
     C = Core.C; st = Core.cur(); if (/^u-\d+$/.test(r)) r = 'unit';
     document.body.classList.toggle('young', !!(C && C.unit && C.unit.young));
@@ -3021,13 +3112,14 @@
     const plainStudent = me && st && !isGuest() && !['marker', 'admin'].includes(me.profile.role) && !Core.S.tester;
     if (plainStudent && !Core.myCourses().length && Core.levelOf(Core.STAGE) !== Core.learnerStage()) { await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); }   // free plan: the learner's own stage
     if (plainStudent && Core.myCourses().length && !Core.enrolled(Core.STAGE)) { await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); }
+    document.querySelectorAll('.modal-bg').forEach(x => x.remove());   // a dialog never outlives its page
     shell({ toc: TOC_ROUTES(r) }); const m = $main();
     // a placeholder in the shape of the page if it takes a moment (removed as soon as real content arrives)
     let skel = null; const skT = setTimeout(() => { if (seq !== renderSeq || m.children.length) return; skel = Loading.skeleton(/^stage-|^(bank|board|tests|checkpoint|final|profile)$/.test(r) ? 'rows' : 'cards'); m.append(skel); }, 140);
     const mo = new MutationObserver(recs => { if (skel && recs.some(x => [...x.addedNodes].some(n => n !== skel))) { skel.remove(); skel = null; mo.disconnect(); } }); mo.observe(m, { childList: true });
     try {
       const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const cpm = r.match(/^(cpx|cpr)-([A-Z]{1,2}\d)$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
-      if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('ws-')) viewWorksheet(secFromRoute(r)); else if (r.startsWith('lab-')) viewLab(secFromRoute(r));
+      if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('ws-')) viewWorksheet(secFromRoute(r)); else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);
       else if (/^course-[a-z0-9-]+$/.test(r)) await viewCourse(r.slice(7));
       else if (cpm && st) { if (cpm[1] === 'cpx') await viewCpExam(cpm[2]); else await viewCpResult(cpm[2]); }
