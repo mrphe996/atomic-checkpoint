@@ -71,22 +71,33 @@ window.Islands = (function () {
   const ship = `<g class="is-bob"><path ${I} fill="#8A5A3B" d="M-46 0H46L32 24H-32z"/><path ${I} fill="none" d="M-10 0V-70M20 0V-56"/><path ${I} fill="#FFFFFF" d="M-8-68C14-60 14-30-8-22z"/><path ${I} fill="#FFFFFF" d="M22-54C38-48 38-26 22-20z"/><path ${I} fill="#E5484D" d="M-10-70l-18 6 18 6z"/></g>`;
   const fog = `<g class="is-fog" opacity=".8"><ellipse cx="0" cy="-20" rx="92" ry="48" fill="#EAF6FA"/><circle cx="-40" cy="-46" r="26" fill="#EAF6FA"/><circle cx="20" cy="-56" r="32" fill="#EAF6FA"/><path ${I} fill="#FFFFFF" d="M-12-20v-8a12 12 0 0 1 24 0v8"/><rect ${I} fill="#FFE555" x="-18" y="-20" width="36" height="26" rx="4"/></g>`;
   /* ---------- the map: clusters left to right, islands in a zigzag, the expedition ship after each cluster ---------- */
-  const GAP = 210, H = 560;
-  function geometry(units) {
-    let x = 140; const isl = [], exp = [], clusters = [];
-    units.forEach(u => { const x0 = x - 110; u.lessons.forEach((l, i) => { isl.push({ ...l, unit: u.n, x, y: i % 2 ? 330 : 220 }); x += GAP; });
-      exp.push({ unit: u.n, x: x - 20, y: 300 }); clusters.push({ n: u.n, x0, x1: x + 70 }); x += 230; });
-    return { isl, exp, clusters, w: x - 60 };
+  const treasureArt = claimed => `<ellipse cx="0" cy="34" rx="150" ry="34" fill="#BDEBF5"/><path ${I} fill="#F6DFA6" d="M-130 32C-124-4-70-22 0-22C70-22 124-4 130 32C90 52-90 52-130 32z"/>
+    ${palm(-96, .9)}${palm(100, .75)}<path ${I} fill="#8CCB5E" d="M-90 10C-70-6-36-14 0-14C38-14 70-6 92 10C50 20-50 20-90 10z"/>
+    ${claimed ? `<g class="is-glow"><circle cx="0" cy="-46" r="70" fill="#FFE555" opacity=".35"/></g>` : ''}
+    <g transform="translate(0 -8)"><rect ${I} fill="#B8742A" x="-46" y="-56" width="92" height="56" rx="6"/>
+      ${claimed ? `<path ${I} fill="#D99A3D" d="M-46-56L-40-100H40L46-56z"/>${[[-26, -62], [-6, -70], [16, -64], [30, -58], [-14, -58]].map(([x, y]) => `<circle ${I2} fill="#FFE555" cx="${x}" cy="${y}" r="9"/>`).join('')}<path ${I2} fill="#7FD0F0" d="M2-80l8 10-8 10-8-10z"/><path ${I2} fill="#E5484D" d="M-30-78l6 8-6 8-6-8z"/>`
+        : `<path ${I} fill="#D99A3D" d="M-46-56C-46-90 46-90 46-56z"/><rect ${I} fill="#FFE555" x="-10" y="-48" width="20" height="20" rx="3"/>`}</g>
+    ${spark(-60, -86)}${spark(66, -96, 'd2')}`;
+  /* the map runs top to bottom: a cluster banner, its islands in a zigzag, the expedition ship, then the next cluster; the treasure waits after Unit 6 */
+  function geometry(units, narrow) {
+    const W = narrow ? 460 : 900, X = narrow ? [120, 340] : [190, 450, 710, 450], STEP = narrow ? 190 : 170;
+    let y = 60, k = 0; const isl = [], exp = [], clusters = [];
+    units.forEach(u => { const y0 = y; y += 90;
+      u.lessons.forEach(l => { isl.push({ ...l, unit: u.n, x: X[k % X.length], y }); y += STEP; k++; });
+      exp.push({ unit: u.n, x: W / 2, y: y + 40 }); y += 180; clusters.push({ n: u.n, y0, y1: y - 30 }); y += 30; });
+    return { W, isl, exp, clusters, tr: { x: W / 2, y: y + 90 }, H: y + 270 };
   }
-  // units: [{n, title, lessons:[{id, stars, open, mission, done, here}], testOpen, testDone}]
-  function map(world, units) {
-    const G = geometry(units);
-    let s = `<svg class="isle-map" viewBox="0 0 ${G.w} ${H}" width="${G.w}" height="${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">
-      <rect width="${G.w}" height="${H}" fill="#8ED8EC"/>`;
-    for (let y = 30; y < H; y += 64) s += `<path class="is-wave" d="M${(y * 7) % 90 - 90} ${y}${' q15 -7 30 0 t30 0'.repeat(Math.ceil(G.w / 60) + 3)}" fill="none" stroke="#B9E9F4" stroke-width="3" stroke-linecap="round"/>`;
-    G.clusters.forEach(c => { s += `<rect x="${c.x0}" y="70" width="${c.x1 - c.x0}" height="${H - 90}" rx="40" fill="#A6E2F0" opacity=".55"/>
-      <g transform="translate(${(c.x0 + c.x1) / 2} 44)"><rect x="-150" y="-22" width="300" height="40" rx="20" fill="#FFFFFF" ${I2}/><text class="isle-clu" text-anchor="middle" y="5">Unit ${c.n} · ${esc(world.cluster[c.n] || '')}</text></g>`; });
-    let d = ''; G.isl.forEach((p, i) => { d += (i ? ` L${p.x} ${p.y + 34}` : `M${p.x} ${p.y + 34}`); const e = G.exp.find(x => x.unit === p.unit && G.isl.filter(q => q.unit === p.unit).slice(-1)[0] === p); if (e) d += ` L${e.x} ${e.y + 30}`; });
+  // units: [{n, title, lessons:[{id, stars, open, mission, done, here}], testOpen, testDone}]; treasure: {claimed}
+  function map(world, units, narrow, treasure = {}) {
+    const G = geometry(units, narrow), W = G.W, H = G.H;
+    let s = `<svg class="isle-map" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">
+      <rect width="${W}" height="${H}" fill="#8ED8EC"/>`;
+    for (let y = 30; y < H; y += 64) s += `<path class="is-wave" d="M${(y * 7) % 90 - 90} ${y}${' q15 -7 30 0 t30 0'.repeat(Math.ceil(W / 60) + 3)}" fill="none" stroke="#B9E9F4" stroke-width="3" stroke-linecap="round"/>`;
+    G.clusters.forEach((c, i) => { s += `<rect x="16" y="${c.y0}" width="${W - 32}" height="${c.y1 - c.y0}" rx="40" fill="${i % 2 ? '#A6E2F0' : '#9BDDEE'}" opacity=".6"/>
+      <g id="clu-${c.n}" transform="translate(${W / 2} ${c.y0 + 36})"><rect x="${narrow ? -180 : -170}" y="-22" width="${narrow ? 360 : 340}" height="42" rx="21" fill="#FFFFFF" ${I2}/><text class="isle-clu" text-anchor="middle" y="6">Unit ${c.n} · ${esc(world.cluster[c.n] || '')}</text></g>`; });
+    const pts = []; G.isl.forEach(p => { pts.push([p.x, p.y + 34]); const last = G.isl.filter(q => q.unit === p.unit).slice(-1)[0] === p; if (last) { const e = G.exp.find(x => x.unit === p.unit); pts.push([e.x, e.y + 30]); } });
+    pts.push([G.tr.x, G.tr.y]);
+    let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` C${x0} ${(y0 + y1) / 2} ${x1} ${(y0 + y1) / 2} ${x1} ${y1}`; }
     s += `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>`;
     G.isl.forEach(p => { const [base, art] = ART[p.id] || ['round', '']; const m = META[p.id] || [p.title, p.title];
       s += `<g class="isle${p.open ? '' : ' locked'}${p.stars >= 3 ? ' won' : ''}${p.mission && p.done ? ' on' : ''}" id="isle-${p.id.replace('.', '-')}" data-sid="${p.id}" tabindex="0" role="button"
@@ -95,10 +106,14 @@ window.Islands = (function () {
         ${p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">Mission</text></g>` : ''}
         ${star(-26, p.stars > 0)}${star(0, p.stars > 1)}${star(26, p.stars > 2)}
         <rect x="-90" y="76" width="180" height="30" rx="8" fill="#FFFFFF" ${I2}/><text x="0" y="96" text-anchor="middle" class="isle-name">${p.id} ${esc(m[0])}</text>
-        ${p.open ? '' : fog}${p.here ? `<g transform="translate(-104 26)">${boat}</g>` : ''}</g>`; });
+        ${p.open ? '' : fog}${p.here ? `<g transform="translate(${p.x < W / 2 ? 104 : -104} 26)">${boat}</g>` : ''}</g>`; });
     G.exp.forEach(e => { const u = units.find(x => x.n === e.unit);
-      s += `<g class="isle exp${u.testOpen ? '' : ' locked'}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : u.testOpen ? '' : ', locked'}" transform="translate(${e.x} ${e.y})">${ship}
-        <rect x="-100" y="38" width="200" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}Expedition · Unit Test</text></g>`; });
+      s += `<g class="isle exp${u.testOpen ? '' : ' locked'}" id="exp-${e.unit}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : u.testOpen ? '' : ', locked'}" transform="translate(${e.x} ${e.y})">${ship}
+        <rect x="-128" y="38" width="256" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}Unit ${e.unit} expedition · Unit Test</text></g>`; });
+    const got = units.filter(u => u.testDone).length;
+    s += `<g class="isle treasure${treasure.claimed ? ' claimed' : ''}" id="treasure" data-treasure="1" tabindex="0" role="button" aria-label="The treasure: ${treasure.claimed ? 'claimed' : 'finish the Unit ' + units.length + ' Unit Test to claim it'}" transform="translate(${G.tr.x} ${G.tr.y})">${treasureArt(treasure.claimed)}
+      <rect x="-150" y="70" width="300" height="56" rx="12" fill="#FFE555" ${I2}/><text x="0" y="94" text-anchor="middle" class="isle-name">${treasure.claimed ? 'Treasure found!' : 'The Discovery Treasure'}</text>
+      <text x="0" y="116" text-anchor="middle" class="isle-sub">${got} of ${units.length} expeditions done</text></g>`;
     return s + '</svg>';
   }
   /* ---------- missions ---------- */

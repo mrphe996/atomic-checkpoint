@@ -1622,30 +1622,32 @@
   const goLesson = (n, route) => { if (n === Core.UNO) return go(route); Core.switchUnit(n).then(() => go(route)); };
   async function viewIslands(m) {
     const W = Islands.world(Core.STAGE); const { units, here } = await islandData(W);
-    const all = units.flatMap(u => u.lessons), got = all.reduce((a, l) => a + l.stars, 0);
+    const all = units.flatMap(u => u.lessons), got = all.reduce((a, l) => a + l.stars, 0), last = units[units.length - 1], treasure = { claimed: !!(last && last.testDone) };
     st.last = { route: 'stage-' + Core.STAGE }; Core.persist();
-    const scroller = el('div', { class: 'isle-scroll', id: 'isleMap', tabindex: '0', 'aria-label': 'Island map. Scroll sideways to see more islands.' });
-    scroller.innerHTML = Islands.map(W, units);
-    const jump = x => scroller.scrollTo({ left: Math.max(0, x - scroller.clientWidth / 2), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    const centre = id => { const g = scroller.querySelector('#isle-' + id.replace('.', '-')); if (g) { const t = g.transform.baseVal.consolidate(); jump(t ? t.matrix.e : 0); } };
+    const narrow = window.innerWidth < 700;   // two-column zigzag on phones, wider wave on tablets and computers
+    const sea = el('section', { class: 'isle-sea', id: 'isleMap', 'aria-label': 'Island map. Scroll down to sail through the islands.' }); sea.innerHTML = Islands.map(W, units, narrow, treasure);
+    const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const centre = (sel, how) => { const g = sea.querySelector(sel); if (g) g.scrollIntoView({ block: 'center', behavior: how || smooth() }); };
     const head = el('section', { class: 'isle-head' }, el('div', {},
         el('p', { class: 'isle-crumb' }, el('a', { href: '#courses-science' }, 'Science'), ' › ', `Cambridge Primary Stage ${Core.stageNo(Core.STAGE)}`),
-        el('h1', {}, W.title), el('p', { class: 'muted', style: 'margin:0;font-size:15px' }, 'Each island is a lesson. Earn up to 3 stars: Discover, Investigate, Apply. Reach 2 stars to sail on to the next island.')),
+        el('h1', {}, W.title), el('p', { class: 'muted', style: 'margin:0;font-size:15px' }, `Sail down through ${units.length} clusters of islands. Each island is a lesson with 3 stars to win; 2 stars open the next island. Finish the Unit ${last.n} expedition to claim the treasure.`)),
       el('div', { class: 'isle-stats' }, el('span', { class: 'isle-tot' }, el('b', {}, `★ ${got}`), ` of ${all.length * 3} stars`),
-        here ? el('button', { class: 'btn gold', type: 'button', id: 'isleContinue', onclick: () => openIsle(here) }, `${here.stars ? 'Continue' : 'Start'}: ${here.id} ${(Islands.meta(here.id) || [here.title])[0]}`) : null));
-    const chips = el('nav', { class: 'isle-chips', 'aria-label': 'Island clusters' }, ...units.map(u => el('button', { type: 'button', class: 'chip' + (here && here.unit === u.n ? ' on' : ''), onclick: () => centre(u.lessons[0].id) }, `Unit ${u.n} · ${u.title}`)),
-      el('span', { class: 'isle-arrows' }, el('button', { type: 'button', class: 'btn small', 'aria-label': 'Scroll the map left', onclick: () => scroller.scrollBy({ left: -scroller.clientWidth * .7, behavior: 'smooth' }) }, '◀'),
-        el('button', { type: 'button', class: 'btn small', 'aria-label': 'Scroll the map right', onclick: () => scroller.scrollBy({ left: scroller.clientWidth * .7, behavior: 'smooth' }) }, '▶')));
-    m.append(head, chips, scroller);
-    const pick = gEl => { if (gEl.dataset.sid) openIsle(all.find(l => l.id === gEl.dataset.sid)); else if (gEl.dataset.test) openExpedition(units.find(u => u.n === +gEl.dataset.test)); };
-    scroller.querySelectorAll('.isle').forEach(gEl => { gEl.addEventListener('click', () => pick(gEl)); gEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(gEl); } }); });
-    // drag to pan with a mouse (touch scrolls natively)
-    let dx = null; scroller.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') dx = [e.clientX, scroller.scrollLeft, false]; });
-    window.addEventListener('pointermove', e => { if (dx) { if (Math.abs(e.clientX - dx[0]) > 6) dx[2] = true; if (dx[2]) scroller.scrollLeft = dx[1] - (e.clientX - dx[0]); } });
-    window.addEventListener('pointerup', () => { if (dx && dx[2]) { const sup = ev => { ev.stopPropagation(); ev.preventDefault(); }; scroller.addEventListener('click', sup, { capture: true, once: true }); } dx = null; });
-    requestAnimationFrame(() => { if (here) { const g = scroller.querySelector('#isle-' + here.id.replace('.', '-')); if (g) { const t = g.transform.baseVal.consolidate(); scroller.scrollLeft = Math.max(0, (t ? t.matrix.e : 0) - scroller.clientWidth / 2); } } });
+        here && !treasure.claimed ? el('button', { class: 'btn gold', type: 'button', id: 'isleContinue', onclick: () => openIsle(here) }, `${here.stars ? 'Continue' : 'Start'}: ${here.id} ${(Islands.meta(here.id) || [here.title])[0]}`) : null));
+    const chips = el('nav', { class: 'isle-chips', 'aria-label': 'Island clusters' }, ...units.map(u => el('button', { type: 'button', class: 'chip' + (here && here.unit === u.n ? ' on' : ''), onclick: () => centre('#clu-' + u.n) }, `Unit ${u.n} · ${u.title}`)),
+      el('button', { type: 'button', class: 'chip', onclick: () => centre('#treasure') }, '💰 Treasure'));
+    m.append(head, chips, sea);
+    const pick = gEl => { if (gEl.dataset.sid) openIsle(all.find(l => l.id === gEl.dataset.sid)); else if (gEl.dataset.test) openExpedition(units.find(u => u.n === +gEl.dataset.test)); else if (gEl.dataset.treasure) openTreasure(); };
+    sea.querySelectorAll('.isle').forEach(gEl => { gEl.addEventListener('click', () => pick(gEl)); gEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(gEl); } }); });
+    requestAnimationFrame(() => { if (treasure.claimed) centre('#treasure', 'auto'); else if (here && (here.stars || all.some(l => l.stars))) centre('#isle-' + here.id.replace('.', '-'), 'auto'); });
     m.append(el('details', { class: 'card isle-list' }, el('summary', {}, 'Course details: every unit, time and Unit Test result'), await stageTable()));
     Core.loadFinal().then(F => { if (F) m.append(finalCard(F, Core.levelInfo())); });
+    function openTreasure() {
+      const done = units.filter(u => u.testDone).length;
+      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-q' }, treasure.claimed ? `You sailed through every cluster and finished the Unit ${last.n} expedition. The Discovery Treasure is yours!` : `The treasure is waiting at the end of the journey. Finish the Unit ${last.n} expedition (its Unit Test) to open the chest.`),
+        el('ul', { class: 'isle-tasks' }, ...units.map(u => el('li', { class: u.testDone ? 'ok' : '' }, el('span', { class: 'isle-st', 'aria-hidden': 'true' }, u.testDone ? '★' : '☆'), el('span', {}, el('b', {}, `Unit ${u.n} expedition`), el('br'), el('small', {}, u.testDone ? `Done – ${Math.round(u.testPct)}%` : u.testOpen ? 'Ready to start' : 'Get 2 stars on every island first'))))),
+        el('p', { class: 'muted', style: 'margin:0' }, `${done} of ${units.length} expeditions done.`));
+      modal(treasure.claimed ? '💰 Treasure found!' : '💰 The Discovery Treasure', body, last.testOpen && !treasure.claimed ? [{ t: 'Close' }, { t: `Start the Unit ${last.n} expedition`, cls: 'gold', on: () => { Core.switchUnit(last.n).then(() => go('test')); } }] : [{ t: 'Close' }]);
+    }
     function openIsle(L) {
       const meta = Islands.meta(L.id) || [L.title, L.title, ''], prev = all[all.indexOf(L) - 1];
       const tasks = L.mission ? Islands.STAR_NAMES.map((n, i) => [n, L.v[i], ['Watch it happen, then explain what you saw.', 'Run the investigation and find the pattern.', 'Use what you found in a new problem.'][i]])
