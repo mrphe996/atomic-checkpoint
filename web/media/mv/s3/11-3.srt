@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:02,330
+You are a shining star!
+
+2
+00:00:02,380 --> 00:00:03,260
+I'm Waddles.
+
+3
+00:00:03,310 --> 00:00:04,350
+Stage 3 Maths.
+
+4
+00:00:04,400 --> 00:00:08,250
+Lesson 11.3: Calculating with fractions.
+
+5
+00:00:08,300 --> 00:00:09,860
+Leo is painting a wall.
+
+6
+00:00:09,910 --> 00:00:12,940
+On Monday, he paints 2 fifths of it.
+
+7
+00:00:12,990 --> 00:00:15,850
+On Tuesday, he paints 1 more fifth.
+
+8
+00:00:15,900 --> 00:00:18,340
+How much of the wall has Leo painted?
+
+9
+00:00:18,390 --> 00:00:21,900
+Pause the video and work it out.
+
+10
+00:00:21,950 --> 00:00:22,900
+Let's remember.
+
+11
+00:00:22,950 --> 00:00:27,690
+When a whole is cut into 5 equal parts, each part is one fifth.
+
+12
+00:00:27,740 --> 00:00:28,740
+Quick question.
+
+13
+00:00:28,790 --> 00:00:35,320
+How many fifths make a whole?
+
+14
+00:00:35,370 --> 00:00:35,510
+5!
+
+15
+00:00:35,560 --> 00:00:38,120
+5 fifths make 1 whole.
+
+16
+00:00:38,170 --> 00:00:42,150
+When the bottom numbers are the same, we add the top numbers.
+
+17
+00:00:42,200 --> 00:00:44,880
+The bottom number stays the same.
+
+18
+00:00:44,930 --> 00:00:47,480
+2 fifths plus 1 fifth is 3 fifths.
+
+19
+00:00:47,530 --> 00:00:51,090
+So Leo has painted 3 fifths of the wall.
+
+20
+00:00:51,140 --> 00:00:52,350
+How much is left?
+
+21
+00:00:52,400 --> 00:00:54,350
+The whole wall is 5 fifths.
+
+22
+00:00:54,400 --> 00:00:56,980
+5 fifths take away 3 fifths.
+
+23
+00:00:57,030 --> 00:00:57,640
+Your turn.
+
+24
+00:00:57,690 --> 00:01:00,190
+How much of the wall is left to paint?
+
+25
+00:01:00,240 --> 00:01:03,400
+Pause the video and answer.
+
+26
+00:01:03,450 --> 00:01:05,400
+2 fifths!
+
+27
+00:01:05,450 --> 00:01:06,150
+Watch me.
+
+28
+00:01:06,200 --> 00:01:08,410
+2 sevenths plus 3 sevenths.
+
+29
+00:01:08,460 --> 00:01:09,580
+2 plus 3 is 5.
+
+30
+00:01:09,630 --> 00:01:11,720
+So it's 5 sevenths.
+
+31
+00:01:11,770 --> 00:01:14,040
+7 tenths take away 4 tenths.
+
+32
+00:01:14,090 --> 00:01:15,620
+7 take away 4 is 3.
+
+33
+00:01:15,670 --> 00:01:17,580
+So it's 3 tenths.
+
+34
+00:01:17,630 --> 00:01:21,100
+Let's do 3 quarters plus 1 quarter together.
+
+35
+00:01:21,150 --> 00:01:22,220
+3 plus 1 is 4.
+
+36
+00:01:22,270 --> 00:01:24,290
+So it's 4 quarters.
+
+37
+00:01:24,340 --> 00:01:26,400
+4 quarters is the same as what?
+
+38
+00:01:26,450 --> 00:01:31,900
+Think with me.
+
+39
+00:01:31,950 --> 00:01:33,740
+1 whole!
+
+40
+00:01:33,790 --> 00:01:34,480
+Your turn.
+
+41
+00:01:34,530 --> 00:01:36,990
+What is 3 quarters plus 1 quarter?
+
+42
+00:01:37,040 --> 00:01:40,380
+Pause the video and answer.
+
+43
+00:01:40,430 --> 00:01:42,200
+1 whole!
+
+44
+00:01:42,250 --> 00:01:42,840
+One more.
+
+45
+00:01:42,890 --> 00:01:45,540
+What is 5 eighths take away 2 eighths?
+
+46
+00:01:45,590 --> 00:01:58,440
+Pause here if you need more time.
+
+47
+00:01:58,490 --> 00:02:00,160
+3 eighths!
+
+48
+00:02:00,210 --> 00:02:02,420
+Kiko added 2 fifths and 1 fifth.
+
+49
+00:02:02,470 --> 00:02:06,100
+He added the tops and the bottoms, and got 3 tenths.
+
+50
+00:02:06,150 --> 00:02:12,410
+Can you spot the mistake?
+
+51
+00:02:12,460 --> 00:02:13,750
+Fifths stay fifths!
+
+52
+00:02:13,800 --> 00:02:15,500
+Only add the top numbers.
+
+53
+00:02:15,550 --> 00:02:17,670
+The answer is 3 fifths.
+
+54
+00:02:17,720 --> 00:02:21,130
+Remember: the bottom number stays the same.
+
+55
+00:02:21,180 --> 00:02:22,010
+Quick check.
+
+56
+00:02:22,060 --> 00:02:24,230
+What is 2 fifths plus 1 fifth?
+
+57
+00:02:24,280 --> 00:02:27,620
+Pause the video and answer.
+
+58
+00:02:27,670 --> 00:02:29,580
+3 fifths!
+
+59
+00:02:29,630 --> 00:02:31,180
+A pizza has 8 slices.
+
+60
+00:02:31,230 --> 00:02:34,220
+You eat 2 slices and your friend eats 1.
+
+61
+00:02:34,270 --> 00:02:36,900
+Together, you ate 3 eighths!
+
+62
+00:02:36,950 --> 00:02:40,880
+A recipe needs 1 quarter cup of milk, then 2 quarters more.
+
+63
+00:02:40,930 --> 00:02:43,250
+That's 3 quarters of a cup.
+
+64
+00:02:43,300 --> 00:02:48,340
+So Leo has painted 3 fifths of the wall, and 2 fifths are left.
+
+65
+00:02:48,390 --> 00:02:50,940
+One more day of painting, Leo!
+
+66
+00:02:50,990 --> 00:02:51,910
+Let's remember.
+
+67
+00:02:51,960 --> 00:02:57,080
+When the bottom numbers are the same, add or take away the top numbers.
+
+68
+00:02:57,130 --> 00:02:59,880
+The bottom number stays the same.
+
+69
+00:02:59,930 --> 00:03:02,580
+And 5 fifths make 1 whole.
+
+70
+00:03:02,630 --> 00:03:08,870
+Well done, shining star! Now practise lesson 11.3 on Camday.

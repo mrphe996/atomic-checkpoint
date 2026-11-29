@@ -1,0 +1,275 @@
+1
+00:00:00,600 --> 00:00:02,320
+You are a shining star!
+
+2
+00:00:02,370 --> 00:00:03,240
+I'm Waddles.
+
+3
+00:00:03,290 --> 00:00:04,310
+Stage 3 Maths.
+
+4
+00:00:04,360 --> 00:00:06,800
+Lesson 5.2: Perimeter.
+
+5
+00:00:06,850 --> 00:00:10,200
+An ant walks all the way round the edge of a card.
+
+6
+00:00:10,250 --> 00:00:14,420
+The card is 8 centimetres long and 5 centimetres wide.
+
+7
+00:00:14,470 --> 00:00:16,150
+How far does the ant walk?
+
+8
+00:00:16,200 --> 00:00:19,670
+Pause the video and work it out.
+
+9
+00:00:19,720 --> 00:00:21,070
+Let's remember.
+
+10
+00:00:21,120 --> 00:00:23,020
+8 plus 5 is 13.
+
+11
+00:00:23,070 --> 00:00:24,240
+Quick question.
+
+12
+00:00:24,290 --> 00:00:31,460
+What is 8 plus 5, plus 8, plus 5?
+
+13
+00:00:31,510 --> 00:00:33,300
+26!
+
+14
+00:00:33,350 --> 00:00:37,930
+The perimeter is the distance all the way round the outside of a shape.
+
+15
+00:00:37,980 --> 00:00:40,830
+We add the lengths of all the sides.
+
+16
+00:00:40,880 --> 00:00:44,180
+The ant walks 8, plus 5, plus 8, plus 5.
+
+17
+00:00:44,230 --> 00:00:46,570
+That's 26 centimetres!
+
+18
+00:00:46,620 --> 00:00:48,330
+A triangle has 3 sides.
+
+19
+00:00:48,380 --> 00:00:49,090
+Add all 3.
+
+20
+00:00:49,140 --> 00:00:54,140
+For sides of 3, 4 and 5 centimetres, what is the perimeter?
+
+21
+00:00:54,190 --> 00:00:57,420
+Pause the video and answer.
+
+22
+00:00:57,470 --> 00:00:58,920
+12 centimetres.
+
+23
+00:00:58,970 --> 00:01:01,070
+3 plus 4 plus 5.
+
+24
+00:01:01,120 --> 00:01:08,130
+Watch me find the perimeter of a rectangle 10 centimetres long and 3 centimetres wide.
+
+25
+00:01:08,180 --> 00:01:12,110
+A rectangle has 2 long sides and 2 short sides.
+
+26
+00:01:12,160 --> 00:01:16,650
+10, plus 3, plus 10, plus 3, is 26 centimetres.
+
+27
+00:01:16,700 --> 00:01:18,530
+Let's do a square together.
+
+28
+00:01:18,580 --> 00:01:20,420
+Each side is 5 centimetres.
+
+29
+00:01:20,470 --> 00:01:22,860
+A square has 4 equal sides.
+
+30
+00:01:22,910 --> 00:01:23,970
+5, 5, 5 and 5.
+
+31
+00:01:24,020 --> 00:01:25,720
+What is the perimeter?
+
+32
+00:01:25,770 --> 00:01:31,390
+Think with me.
+
+33
+00:01:31,440 --> 00:01:33,610
+20 centimetres!
+
+34
+00:01:33,660 --> 00:01:34,340
+Your turn.
+
+35
+00:01:34,390 --> 00:01:39,420
+What is the perimeter of a rectangle 10 centimetres by 3 centimetres?
+
+36
+00:01:39,470 --> 00:01:42,800
+Pause the video and answer.
+
+37
+00:01:42,850 --> 00:01:45,140
+26 centimetres.
+
+38
+00:01:45,190 --> 00:01:45,780
+One more.
+
+39
+00:01:45,830 --> 00:01:48,290
+A rectangle is 9 metres by 1 metre.
+
+40
+00:01:48,340 --> 00:01:49,870
+What is its perimeter?
+
+41
+00:01:49,920 --> 00:02:02,790
+Pause here if you need more time.
+
+42
+00:02:02,840 --> 00:02:03,810
+20 metres!
+
+43
+00:02:03,860 --> 00:02:06,690
+9 plus 1 plus 9 plus 1.
+
+44
+00:02:06,740 --> 00:02:09,890
+Kiko found the perimeter of the ant's card.
+
+45
+00:02:09,940 --> 00:02:12,500
+He said 8 plus 5 is 13 centimetres.
+
+46
+00:02:12,550 --> 00:02:18,910
+Can you spot the mistake?
+
+47
+00:02:18,960 --> 00:02:20,920
+Kiko only added 2 sides!
+
+48
+00:02:20,970 --> 00:02:22,940
+A rectangle has 4 sides.
+
+49
+00:02:22,990 --> 00:02:25,930
+8 plus 5 plus 8 plus 5 is 26.
+
+50
+00:02:25,980 --> 00:02:28,280
+Remember: add every side.
+
+51
+00:02:28,330 --> 00:02:29,150
+Quick check.
+
+52
+00:02:29,200 --> 00:02:33,400
+A rectangle on a grid is 4 squares long and 2 squares wide.
+
+53
+00:02:33,450 --> 00:02:35,410
+Each square is 1 centimetre.
+
+54
+00:02:35,460 --> 00:02:37,000
+What is the perimeter?
+
+55
+00:02:37,050 --> 00:02:40,340
+Pause the video and answer.
+
+56
+00:02:40,390 --> 00:02:41,820
+12 centimetres.
+
+57
+00:02:41,870 --> 00:02:44,650
+4 plus 2 plus 4 plus 2.
+
+58
+00:02:44,700 --> 00:02:46,950
+A farmer wants a fence round a field.
+
+59
+00:02:47,000 --> 00:02:50,360
+The perimeter tells her how much fence to buy!
+
+60
+00:02:50,410 --> 00:02:53,570
+A picture frame goes round the edge of a picture.
+
+61
+00:02:53,620 --> 00:02:55,630
+That's a perimeter too.
+
+62
+00:02:55,680 --> 00:02:59,200
+So the ant walks 8, plus 5, plus 8, plus 5.
+
+63
+00:02:59,250 --> 00:03:01,580
+That's 26 centimetres!
+
+64
+00:03:01,630 --> 00:03:04,360
+What a long walk for a little ant!
+
+65
+00:03:04,410 --> 00:03:05,380
+Let's remember.
+
+66
+00:03:05,430 --> 00:03:09,210
+The perimeter is the distance all the way round.
+
+67
+00:03:09,260 --> 00:03:11,760
+Add the lengths of every side.
+
+68
+00:03:11,810 --> 00:03:15,530
+Rectangles have 2 long sides and 2 short sides.
+
+69
+00:03:15,580 --> 00:03:21,550
+Well done, shining star! Now practise lesson 5.2 on Camday.

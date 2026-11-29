@@ -1,0 +1,267 @@
+1
+00:00:00,600 --> 00:00:02,330
+You are a shining star!
+
+2
+00:00:02,380 --> 00:00:03,260
+I'm Waddles.
+
+3
+00:00:03,310 --> 00:00:04,340
+Stage 3 Maths.
+
+4
+00:00:04,390 --> 00:00:08,690
+Lesson 11.2: Ordering and comparing fractions.
+
+5
+00:00:08,740 --> 00:00:11,250
+Two cakes are exactly the same size.
+
+6
+00:00:11,300 --> 00:00:13,800
+One cake is cut into 3 equal slices.
+
+7
+00:00:13,850 --> 00:00:16,060
+The other is cut into 8.
+
+8
+00:00:16,110 --> 00:00:19,790
+Would you rather have one third, or one eighth of a cake?
+
+9
+00:00:19,840 --> 00:00:21,230
+Which slice is bigger?
+
+10
+00:00:21,280 --> 00:00:24,400
+Pause the video and choose.
+
+11
+00:00:24,450 --> 00:00:25,460
+Let's remember.
+
+12
+00:00:25,510 --> 00:00:28,410
+One third is one of 3 equal parts.
+
+13
+00:00:28,460 --> 00:00:29,480
+Quick question.
+
+14
+00:00:29,530 --> 00:00:36,160
+How many eighths make a whole?
+
+15
+00:00:36,210 --> 00:00:37,660
+8!
+
+16
+00:00:37,710 --> 00:00:41,240
+The more equal parts we cut, the smaller each part is.
+
+17
+00:00:41,290 --> 00:00:43,040
+Look at these bars.
+
+18
+00:00:43,090 --> 00:00:44,680
+One half is the biggest.
+
+19
+00:00:44,730 --> 00:00:47,010
+One tenth is the smallest.
+
+20
+00:00:47,060 --> 00:00:47,680
+Your turn.
+
+21
+00:00:47,730 --> 00:00:50,330
+Which is bigger, one half or one tenth?
+
+22
+00:00:50,380 --> 00:00:53,560
+Pause the video and choose.
+
+23
+00:00:53,610 --> 00:00:55,280
+One half!
+
+24
+00:00:55,330 --> 00:00:59,590
+When the bottom numbers are the same, compare the top numbers.
+
+25
+00:00:59,640 --> 00:01:02,300
+2 fifths is less than 4 fifths.
+
+26
+00:01:02,350 --> 00:01:06,810
+Watch me order one third, one tenth and one quarter, from smallest.
+
+27
+00:01:06,860 --> 00:01:09,980
+The most parts make the smallest parts.
+
+28
+00:01:10,030 --> 00:01:11,830
+10 parts is the smallest.
+
+29
+00:01:11,880 --> 00:01:13,840
+Then 4 parts, then 3 parts.
+
+30
+00:01:13,890 --> 00:01:17,500
+So it's one tenth, one quarter, one third.
+
+31
+00:01:17,550 --> 00:01:20,890
+Let's compare 3 eighths and 5 eighths together.
+
+32
+00:01:20,940 --> 00:01:23,200
+The bottom numbers are the same.
+
+33
+00:01:23,250 --> 00:01:26,010
+So we look at the top numbers: 3 and 5.
+
+34
+00:01:26,060 --> 00:01:27,170
+Which is bigger?
+
+35
+00:01:27,220 --> 00:01:32,730
+Think with me.
+
+36
+00:01:32,780 --> 00:01:32,900
+5!
+
+37
+00:01:32,950 --> 00:01:35,380
+So 5 eighths is bigger.
+
+38
+00:01:35,430 --> 00:01:36,100
+Your turn.
+
+39
+00:01:36,150 --> 00:01:38,970
+Which is bigger, 3 eighths or 5 eighths?
+
+40
+00:01:39,020 --> 00:01:42,310
+Pause the video and choose.
+
+41
+00:01:42,360 --> 00:01:44,080
+5 eighths.
+
+42
+00:01:44,130 --> 00:01:44,690
+One more.
+
+43
+00:01:44,740 --> 00:01:47,520
+Which is bigger, one quarter or one sixth?
+
+44
+00:01:47,570 --> 00:02:00,300
+Pause here if you need more time.
+
+45
+00:02:00,350 --> 00:02:01,150
+One quarter!
+
+46
+00:02:01,200 --> 00:02:04,470
+Quarters are bigger pieces than sixths.
+
+47
+00:02:04,520 --> 00:02:09,670
+Kiko said one eighth is bigger than one third, because 8 is bigger than 3.
+
+48
+00:02:09,720 --> 00:02:15,980
+Can you spot the mistake?
+
+49
+00:02:16,030 --> 00:02:18,280
+More slices means smaller slices!
+
+50
+00:02:18,330 --> 00:02:20,230
+One third is bigger.
+
+51
+00:02:20,280 --> 00:02:24,520
+Remember: a bigger bottom number means smaller parts.
+
+52
+00:02:24,570 --> 00:02:25,310
+Quick check.
+
+53
+00:02:25,360 --> 00:02:28,040
+Which is bigger, one third or one eighth?
+
+54
+00:02:28,090 --> 00:02:31,230
+Pause the video and choose.
+
+55
+00:02:31,280 --> 00:02:33,140
+One third!
+
+56
+00:02:33,190 --> 00:02:36,520
+A pizza is shared by 2 friends or by 6 friends.
+
+57
+00:02:36,570 --> 00:02:40,520
+You get a bigger slice when only 2 people share!
+
+58
+00:02:40,570 --> 00:02:44,520
+And half a glass of juice is more than a quarter of a glass.
+
+59
+00:02:44,570 --> 00:02:46,770
+So which slice should you choose?
+
+60
+00:02:46,820 --> 00:02:47,450
+One third!
+
+61
+00:02:47,500 --> 00:02:49,900
+It's bigger than one eighth.
+
+62
+00:02:49,950 --> 00:02:52,080
+More cake for you!
+
+63
+00:02:52,130 --> 00:02:53,110
+Let's remember.
+
+64
+00:02:53,160 --> 00:02:58,580
+With unit fractions, the bigger the bottom number, the smaller the part.
+
+65
+00:02:58,630 --> 00:03:03,350
+When the bottom numbers are the same, compare the top numbers.
+
+66
+00:03:03,400 --> 00:03:06,170
+One half is bigger than one tenth.
+
+67
+00:03:06,220 --> 00:03:12,430
+Well done, shining star! Now practise lesson 11.2 on Camday.

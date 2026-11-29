@@ -1,0 +1,291 @@
+1
+00:00:00,600 --> 00:00:02,310
+You are a shining star!
+
+2
+00:00:02,360 --> 00:00:03,230
+I'm Waddles.
+
+3
+00:00:03,280 --> 00:00:04,300
+Stage 3 Maths.
+
+4
+00:00:04,350 --> 00:00:09,240
+Lesson 10.2: Playing with multiplication and division.
+
+5
+00:00:09,290 --> 00:00:11,990
+Our class lines up in pairs for a dance.
+
+6
+00:00:12,040 --> 00:00:15,360
+With 24 children, everyone has a partner.
+
+7
+00:00:15,410 --> 00:00:19,460
+But with 25 children, one child has no partner!
+
+8
+00:00:19,510 --> 00:00:24,210
+Which numbers can always be put in pairs: even numbers, or odd numbers?
+
+9
+00:00:24,260 --> 00:00:27,420
+Pause the video and choose.
+
+10
+00:00:27,470 --> 00:00:28,630
+Let's remember.
+
+11
+00:00:28,680 --> 00:00:32,100
+Even numbers end in 0, 2, 4, 6 or 8.
+
+12
+00:00:32,150 --> 00:00:33,290
+Quick question.
+
+13
+00:00:33,340 --> 00:00:39,270
+Is 25 odd or even?
+
+14
+00:00:39,320 --> 00:00:39,660
+Odd!
+
+15
+00:00:39,710 --> 00:00:41,470
+It ends in 5.
+
+16
+00:00:41,520 --> 00:00:43,950
+Even numbers can be split into pairs.
+
+17
+00:00:44,000 --> 00:00:47,040
+Odd numbers always have one left over.
+
+18
+00:00:47,090 --> 00:00:49,260
+Just look at the last digit.
+
+19
+00:00:49,310 --> 00:00:51,480
+130 ends in 0, so it's even.
+
+20
+00:00:51,530 --> 00:00:52,590
+347 ends in 7.
+
+21
+00:00:52,640 --> 00:00:54,020
+Is it odd or even?
+
+22
+00:00:54,070 --> 00:00:57,560
+Pause the video and choose.
+
+23
+00:00:57,610 --> 00:00:57,880
+Odd!
+
+24
+00:00:57,930 --> 00:00:59,870
+7 is an odd digit.
+
+25
+00:00:59,920 --> 00:01:02,160
+Multiples have patterns too.
+
+26
+00:01:02,210 --> 00:01:05,810
+Multiples of 2 end in 0, 2, 4, 6 or 8.
+
+27
+00:01:05,860 --> 00:01:08,220
+Multiples of 5 end in 0 or 5.
+
+28
+00:01:08,270 --> 00:01:11,770
+And multiples of 10 always end in 0.
+
+29
+00:01:11,820 --> 00:01:12,500
+Watch me.
+
+30
+00:01:12,550 --> 00:01:13,480
+Is 476 even?
+
+31
+00:01:13,530 --> 00:01:14,540
+It ends in 6.
+
+32
+00:01:14,590 --> 00:01:16,550
+So yes, it's even.
+
+33
+00:01:16,600 --> 00:01:18,700
+Is 235 a multiple of 10?
+
+34
+00:01:18,750 --> 00:01:20,480
+It ends in 5, not 0.
+
+35
+00:01:20,530 --> 00:01:21,570
+So no!
+
+36
+00:01:21,620 --> 00:01:25,560
+Let's continue this pattern together: 4, 8, 12, 16.
+
+37
+00:01:25,610 --> 00:01:28,070
+What do we add each time?
+
+38
+00:01:28,120 --> 00:01:28,700
+We add 4.
+
+39
+00:01:28,750 --> 00:01:30,050
+So what comes next?
+
+40
+00:01:30,100 --> 00:01:35,590
+Think with me.
+
+41
+00:01:35,640 --> 00:01:37,920
+20, then 24!
+
+42
+00:01:37,970 --> 00:01:38,690
+Your turn.
+
+43
+00:01:38,740 --> 00:01:40,470
+Is 235 a multiple of 5?
+
+44
+00:01:40,520 --> 00:01:44,810
+Pause the video and choose: yes or no.
+
+45
+00:01:44,860 --> 00:01:45,210
+Yes!
+
+46
+00:01:45,260 --> 00:01:47,070
+It ends in 5.
+
+47
+00:01:47,120 --> 00:01:47,760
+One more.
+
+48
+00:01:47,810 --> 00:01:49,230
+Is 138 odd or even?
+
+49
+00:01:49,280 --> 00:02:02,320
+Pause here if you need more time.
+
+50
+00:02:02,370 --> 00:02:02,800
+Even!
+
+51
+00:02:02,850 --> 00:02:04,590
+It ends in 8.
+
+52
+00:02:04,640 --> 00:02:08,180
+Kiko said 41 is even, because it starts with a 4.
+
+53
+00:02:08,230 --> 00:02:14,560
+Can you spot the mistake?
+
+54
+00:02:14,610 --> 00:02:17,540
+We look at the last digit, not the first!
+
+55
+00:02:17,590 --> 00:02:19,970
+41 ends in 1, so it's odd.
+
+56
+00:02:20,020 --> 00:02:22,840
+Remember: look at the last digit.
+
+57
+00:02:22,890 --> 00:02:23,720
+Quick check.
+
+58
+00:02:23,770 --> 00:02:25,040
+Is 41 odd or even?
+
+59
+00:02:25,090 --> 00:02:28,430
+Pause the video and choose.
+
+60
+00:02:28,480 --> 00:02:29,940
+Odd!
+
+61
+00:02:29,990 --> 00:02:36,170
+On many streets, odd house numbers are on one side, and even numbers are on the other.
+
+62
+00:02:36,220 --> 00:02:36,990
+And coins!
+
+63
+00:02:37,040 --> 00:02:42,060
+You can always pay 5, 10 or 15 cents with 5 cent coins.
+
+64
+00:02:42,110 --> 00:02:45,100
+So even numbers can always be put in pairs.
+
+65
+00:02:45,150 --> 00:02:48,330
+24 is even, so everyone has a partner!
+
+66
+00:02:48,380 --> 00:02:50,430
+Time to dance!
+
+67
+00:02:50,480 --> 00:02:51,590
+Let's remember.
+
+68
+00:02:51,640 --> 00:02:54,390
+Even numbers end in 0, 2, 4, 6 or 8.
+
+69
+00:02:54,440 --> 00:02:57,340
+Odd numbers have one left over.
+
+70
+00:02:57,390 --> 00:02:59,880
+Multiples of 5 end in 0 or 5.
+
+71
+00:02:59,930 --> 00:03:02,610
+Multiples of 10 end in 0.
+
+72
+00:03:02,660 --> 00:03:05,120
+Always look at the last digit.
+
+73
+00:03:05,170 --> 00:03:11,350
+Well done, shining star! Now practise lesson 10.2 on Camday.

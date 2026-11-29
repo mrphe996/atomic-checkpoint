@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:02,250
+You are a shining star!
+
+2
+00:00:02,300 --> 00:00:03,140
+I'm Waddles.
+
+3
+00:00:03,190 --> 00:00:04,170
+Stage 3 Maths.
+
+4
+00:00:04,220 --> 00:00:07,780
+Lesson 4.2: Faces, edges and vertices.
+
+5
+00:00:07,830 --> 00:00:10,730
+Sam is building a cube with straws and clay.
+
+6
+00:00:10,780 --> 00:00:12,470
+The straws make the edges.
+
+7
+00:00:12,520 --> 00:00:15,170
+The clay balls make the corners.
+
+8
+00:00:15,220 --> 00:00:17,850
+How many straws does Sam need for a cube?
+
+9
+00:00:17,900 --> 00:00:21,340
+Pause the video and work it out.
+
+10
+00:00:21,390 --> 00:00:22,450
+Let's remember.
+
+11
+00:00:22,500 --> 00:00:24,690
+A square has 4 corners.
+
+12
+00:00:24,740 --> 00:00:25,750
+Quick question.
+
+13
+00:00:25,800 --> 00:00:32,960
+How many corners does a triangle have?
+
+14
+00:00:33,010 --> 00:00:34,570
+3!
+
+15
+00:00:34,620 --> 00:00:36,870
+A face is a flat or curved surface.
+
+16
+00:00:36,920 --> 00:00:38,960
+An edge is where two faces meet.
+
+17
+00:00:39,010 --> 00:00:40,890
+A vertex is a corner.
+
+18
+00:00:40,940 --> 00:00:44,480
+A cube has 6 faces, 12 edges and 8 vertices.
+
+19
+00:00:44,530 --> 00:00:46,910
+So Sam needs 12 straws.
+
+20
+00:00:46,960 --> 00:00:47,600
+Your turn.
+
+21
+00:00:47,650 --> 00:00:49,940
+How many clay balls does Sam need?
+
+22
+00:00:49,990 --> 00:00:52,000
+That's the number of vertices.
+
+23
+00:00:52,050 --> 00:00:55,260
+Pause the video and answer.
+
+24
+00:00:55,310 --> 00:00:55,420
+8!
+
+25
+00:00:55,470 --> 00:00:57,660
+One for every corner.
+
+26
+00:00:57,710 --> 00:01:01,130
+Watch me count the faces on a square-based pyramid.
+
+27
+00:01:01,180 --> 00:01:03,860
+There is 1 square at the bottom.
+
+28
+00:01:03,910 --> 00:01:06,380
+And 4 triangles round the sides.
+
+29
+00:01:06,430 --> 00:01:08,500
+1 plus 4 is 5 faces.
+
+30
+00:01:08,550 --> 00:01:11,930
+Edges: 4 round the bottom, and 4 up to the top.
+
+31
+00:01:11,980 --> 00:01:13,580
+That's 8 edges.
+
+32
+00:01:13,630 --> 00:01:17,510
+Let's count the vertices on a triangular prism together.
+
+33
+00:01:17,560 --> 00:01:20,310
+Each triangle end has 3 corners.
+
+34
+00:01:20,360 --> 00:01:21,510
+There are 2 ends.
+
+35
+00:01:21,560 --> 00:01:23,770
+So how many vertices altogether?
+
+36
+00:01:23,820 --> 00:01:29,310
+Think with me.
+
+37
+00:01:29,360 --> 00:01:29,550
+6!
+
+38
+00:01:29,600 --> 00:01:31,770
+3 plus 3 is 6.
+
+39
+00:01:31,820 --> 00:01:32,470
+Your turn.
+
+40
+00:01:32,520 --> 00:01:35,740
+How many vertices does a triangular prism have?
+
+41
+00:01:35,790 --> 00:01:39,020
+Pause the video and answer.
+
+42
+00:01:39,070 --> 00:01:41,130
+6 vertices.
+
+43
+00:01:41,180 --> 00:01:41,730
+One more.
+
+44
+00:01:41,780 --> 00:01:44,140
+How many faces does a cylinder have?
+
+45
+00:01:44,190 --> 00:01:46,350
+Remember, curved faces count too.
+
+46
+00:01:46,400 --> 00:01:59,100
+Pause here if you need more time.
+
+47
+00:01:59,150 --> 00:01:59,280
+3!
+
+48
+00:01:59,330 --> 00:02:02,310
+2 circles and 1 curved face.
+
+49
+00:02:02,360 --> 00:02:04,710
+Kiko looked at a picture of a cube.
+
+50
+00:02:04,760 --> 00:02:07,790
+He said it has 3 faces, because he can see 3.
+
+51
+00:02:07,840 --> 00:02:14,050
+Can you spot the mistake?
+
+52
+00:02:14,100 --> 00:02:16,460
+Some faces are hidden at the back!
+
+53
+00:02:16,510 --> 00:02:18,360
+A cube has 6 faces.
+
+54
+00:02:18,410 --> 00:02:21,450
+Remember: count the hidden faces too.
+
+55
+00:02:21,500 --> 00:02:22,280
+Quick check.
+
+56
+00:02:22,330 --> 00:02:24,510
+How many faces does a cube have?
+
+57
+00:02:24,560 --> 00:02:27,790
+Pause the video and answer.
+
+58
+00:02:27,840 --> 00:02:27,980
+6.
+
+59
+00:02:28,030 --> 00:02:31,440
+Like a dice: 1, 2, 3, 4, 5, 6!
+
+60
+00:02:31,490 --> 00:02:35,410
+Toy makers count edges and faces to plan what they need.
+
+61
+00:02:35,460 --> 00:02:38,940
+A cube kite needs 12 sticks for its edges.
+
+62
+00:02:38,990 --> 00:02:42,730
+And a gift box has 6 faces to cover with paper.
+
+63
+00:02:42,780 --> 00:02:48,520
+So Sam needs 12 straws for the edges, and 8 clay balls for the corners.
+
+64
+00:02:48,570 --> 00:02:50,890
+His straw cube is finished!
+
+65
+00:02:50,940 --> 00:02:51,940
+Let's remember.
+
+66
+00:02:51,990 --> 00:02:53,820
+Faces are surfaces.
+
+67
+00:02:53,870 --> 00:02:55,690
+Edges are where faces meet.
+
+68
+00:02:55,740 --> 00:02:57,700
+Vertices are corners.
+
+69
+00:02:57,750 --> 00:03:01,780
+A cube has 6 faces, 12 edges and 8 vertices.
+
+70
+00:03:01,830 --> 00:03:07,790
+Well done, shining star! Now practise lesson 4.2 on Camday.

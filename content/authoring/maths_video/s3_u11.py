@@ -74,7 +74,7 @@ VIDEOS["11.2"] = [
        S("Your turn. Which is bigger, 3 eighths or 5 eighths? Pause the video and choose.", pause="11.2-k3", do=[PAUSE("Which is bigger: 3/8 or 5/8?")]),
        S("5 eighths.", MATH(D(5, 8), x=80, y=180, color=GREEN)),
        S("One more. Which is bigger, one quarter or one sixth? Pause here if you need more time.", MATH(f"{F(1, 4)} or {F(1, 6)}?", x=80, y=320, id="q"), wait=10),
-       S("One quarter! 4 parts are bigger than 6 parts.", TICK("q"), MATH(D(1, 4), x=480, y=300, color=GREEN))),
+       S("One quarter! Quarters are bigger pieces than sixths.", TICK("q"), MATH(D(1, 4), x=480, y=300, color=GREEN))),
     SC("error", "Spot the mistake",
        S("Kiko said one eighth is bigger than one third, because 8 is bigger than 3. Can you spot the mistake?", MATH(f"8 > 3, so {F(1, 8)} > {F(1, 3)}", x=80, y=190, id="bad"), wait=4),
        S("More slices means smaller slices! One third is bigger.", CROSS("bad"), BAR(3, 1, 270, shade=0.4), BAR(8, 1, 350, shade=0.8), MATH(f"{F(1, 3)} > {F(1, 8)}", x=80, y=450, color=GREEN)),

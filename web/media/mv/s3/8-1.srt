@@ -1,0 +1,323 @@
+1
+00:00:00,600 --> 00:00:02,270
+You are a shining star!
+
+2
+00:00:02,320 --> 00:00:03,170
+I'm Waddles.
+
+3
+00:00:03,220 --> 00:00:04,220
+Stage 3 Maths.
+
+4
+00:00:04,270 --> 00:00:07,190
+Lesson 8.1: Telling the time.
+
+5
+00:00:07,240 --> 00:00:07,970
+Ring, ring!
+
+6
+00:00:08,020 --> 00:00:09,520
+The school bell rings.
+
+7
+00:00:09,570 --> 00:00:14,450
+The minute hand points to 5, and the hour hand is just past 9.
+
+8
+00:00:14,500 --> 00:00:15,520
+What time is it?
+
+9
+00:00:15,570 --> 00:00:19,060
+Pause the video and work it out.
+
+10
+00:00:19,110 --> 00:00:20,400
+Let's remember.
+
+11
+00:00:20,450 --> 00:00:22,730
+Half past 3 is 3:30.
+
+12
+00:00:22,780 --> 00:00:23,770
+Quick question.
+
+13
+00:00:23,820 --> 00:00:30,890
+How many minutes are in half an hour?
+
+14
+00:00:30,940 --> 00:00:32,760
+30 minutes!
+
+15
+00:00:32,810 --> 00:00:35,050
+The long hand is the minute hand.
+
+16
+00:00:35,100 --> 00:00:36,360
+It counts in fives.
+
+17
+00:00:36,410 --> 00:00:38,990
+Each number is 5 more minutes.
+
+18
+00:00:39,040 --> 00:00:41,030
+The minute hand is on 5.
+
+19
+00:00:41,080 --> 00:00:42,210
+5 fives is 25.
+
+20
+00:00:42,260 --> 00:00:44,800
+So it's 25 minutes past.
+
+21
+00:00:44,850 --> 00:00:47,220
+The short hand is the hour hand.
+
+22
+00:00:47,270 --> 00:00:48,500
+It's just past 9.
+
+23
+00:00:48,550 --> 00:00:50,020
+So the time is 9:25.
+
+24
+00:00:50,070 --> 00:00:52,230
+Twenty-five past nine!
+
+25
+00:00:52,280 --> 00:00:54,580
+a.m. means from midnight to midday.
+
+26
+00:00:54,630 --> 00:00:56,410
+That's the morning.
+
+27
+00:00:56,460 --> 00:00:58,810
+p.m. means from midday to midnight.
+
+28
+00:00:58,860 --> 00:01:01,610
+That's the afternoon and evening.
+
+29
+00:01:01,660 --> 00:01:02,340
+Your turn.
+
+30
+00:01:02,390 --> 00:01:05,030
+School starts at 9:25 in the morning.
+
+31
+00:01:05,080 --> 00:01:06,560
+Is that a.m. or p.m.?
+
+32
+00:01:06,610 --> 00:01:09,920
+Pause the video and choose.
+
+33
+00:01:09,970 --> 00:01:10,280
+a.m.!
+
+34
+00:01:10,330 --> 00:01:12,280
+It's in the morning.
+
+35
+00:01:12,330 --> 00:01:14,190
+Watch me read this clock.
+
+36
+00:01:14,240 --> 00:01:16,030
+The minute hand is on 9.
+
+37
+00:01:16,080 --> 00:01:18,270
+9 fives is 45 minutes.
+
+38
+00:01:18,320 --> 00:01:21,870
+The hour hand is nearly at 4, but not there yet.
+
+39
+00:01:21,920 --> 00:01:22,850
+So it's 3:45.
+
+40
+00:01:22,900 --> 00:01:25,570
+We can also say quarter to 4.
+
+41
+00:01:25,620 --> 00:01:27,850
+Let's write twenty to six together.
+
+42
+00:01:27,900 --> 00:01:30,480
+Twenty minutes before 6 o'clock.
+
+43
+00:01:30,530 --> 00:01:32,460
+An hour has 60 minutes.
+
+44
+00:01:32,510 --> 00:01:34,360
+60 take away 20 is 40.
+
+45
+00:01:34,410 --> 00:01:36,610
+So it's 40 minutes past 5.
+
+46
+00:01:36,660 --> 00:01:38,420
+How do we write that?
+
+47
+00:01:38,470 --> 00:01:44,180
+Think with me.
+
+48
+00:01:44,230 --> 00:01:46,030
+5:40!
+
+49
+00:01:46,080 --> 00:01:46,720
+Your turn.
+
+50
+00:01:46,770 --> 00:01:48,780
+Write twenty to six as a time.
+
+51
+00:01:48,830 --> 00:01:52,030
+Pause the video and answer.
+
+52
+00:01:52,080 --> 00:01:53,500
+5:40.
+
+53
+00:01:53,550 --> 00:01:54,120
+One more.
+
+54
+00:01:54,170 --> 00:01:55,630
+Write ten past eleven.
+
+55
+00:01:55,680 --> 00:02:08,440
+Pause here if you need more time.
+
+56
+00:02:08,490 --> 00:02:10,490
+11:10!
+
+57
+00:02:10,540 --> 00:02:14,950
+The minute hand is on 2 and the hour hand is just past 10.
+
+58
+00:02:15,000 --> 00:02:16,480
+Kiko said it's 2:50.
+
+59
+00:02:16,530 --> 00:02:22,950
+Can you spot the mistake?
+
+60
+00:02:23,000 --> 00:02:24,920
+Kiko mixed up the hands!
+
+61
+00:02:24,970 --> 00:02:27,700
+The short hand shows the hour: 10.
+
+62
+00:02:27,750 --> 00:02:30,650
+The long hand on 2 means 10 minutes.
+
+63
+00:02:30,700 --> 00:02:32,350
+So it's 10:10.
+
+64
+00:02:32,400 --> 00:02:36,420
+Remember: short hand for hours, long hand for minutes.
+
+65
+00:02:36,470 --> 00:02:37,300
+Quick check.
+
+66
+00:02:37,350 --> 00:02:40,300
+Minute hand on 2, hour hand just past 10.
+
+67
+00:02:40,350 --> 00:02:41,470
+What time is it?
+
+68
+00:02:41,520 --> 00:02:44,840
+Pause the video and answer.
+
+69
+00:02:44,890 --> 00:02:45,580
+10:10.
+
+70
+00:02:45,630 --> 00:02:47,370
+Well done!
+
+71
+00:02:47,420 --> 00:02:50,190
+The bus comes at 8:15 every morning.
+
+72
+00:02:50,240 --> 00:02:51,840
+Don't miss it!
+
+73
+00:02:51,890 --> 00:02:57,900
+Your favourite TV show starts at 5:30 p.m. And bedtime might be 8 p.m.
+
+74
+00:02:57,950 --> 00:03:02,090
+So when the bell rang, it was 9:25 in the morning.
+
+75
+00:03:02,140 --> 00:03:03,470
+9:25 a.m.!
+
+76
+00:03:03,520 --> 00:03:05,490
+Time for class!
+
+77
+00:03:05,540 --> 00:03:06,430
+Let's remember.
+
+78
+00:03:06,480 --> 00:03:09,910
+The long hand shows minutes, counting in fives.
+
+79
+00:03:09,960 --> 00:03:12,430
+The short hand shows the hour.
+
+80
+00:03:12,480 --> 00:03:16,210
+a.m. is morning, and p.m. is afternoon and evening.
+
+81
+00:03:16,260 --> 00:03:22,230
+Well done, shining star! Now practise lesson 8.1 on Camday.

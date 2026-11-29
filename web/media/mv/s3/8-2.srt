@@ -1,0 +1,287 @@
+1
+00:00:00,600 --> 00:00:02,210
+You are a shining star!
+
+2
+00:00:02,260 --> 00:00:03,080
+I'm Waddles.
+
+3
+00:00:03,130 --> 00:00:04,100
+Stage 3 Maths.
+
+4
+00:00:04,150 --> 00:00:07,930
+Lesson 8.2: Days, weeks, months and years.
+
+5
+00:00:07,980 --> 00:00:09,760
+Today is the 3rd of May.
+
+6
+00:00:09,810 --> 00:00:13,120
+Leo's birthday is on the 17th of May!
+
+7
+00:00:13,170 --> 00:00:15,500
+How many days until Leo's birthday?
+
+8
+00:00:15,550 --> 00:00:19,070
+Pause the video and work it out.
+
+9
+00:00:19,120 --> 00:00:21,430
+Let's remember the days of the week.
+
+10
+00:00:21,480 --> 00:00:26,110
+Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
+
+11
+00:00:26,160 --> 00:00:27,150
+Quick question.
+
+12
+00:00:27,200 --> 00:00:33,640
+How many days are in a week?
+
+13
+00:00:33,690 --> 00:00:35,270
+7!
+
+14
+00:00:35,320 --> 00:00:37,220
+Time has lots of units.
+
+15
+00:00:37,270 --> 00:00:39,340
+60 seconds make 1 minute.
+
+16
+00:00:39,390 --> 00:00:41,830
+60 minutes make 1 hour.
+
+17
+00:00:41,880 --> 00:00:43,430
+A day has 24 hours.
+
+18
+00:00:43,480 --> 00:00:44,940
+A week has 7 days.
+
+19
+00:00:44,990 --> 00:00:48,670
+And a year has 12 months, or 365 days.
+
+20
+00:00:48,720 --> 00:00:49,350
+Your turn.
+
+21
+00:00:49,400 --> 00:00:51,240
+How many hours are in a day?
+
+22
+00:00:51,290 --> 00:00:54,460
+Pause the video and answer.
+
+23
+00:00:54,510 --> 00:00:56,480
+24 hours!
+
+24
+00:00:56,530 --> 00:00:58,480
+We count on in a calendar.
+
+25
+00:00:58,530 --> 00:01:02,870
+From the 3rd of May to the 17th of May is 14 days.
+
+26
+00:01:02,920 --> 00:01:04,480
+14 days is 2 weeks!
+
+27
+00:01:04,530 --> 00:01:06,680
+Months have 28 to 31 days.
+
+28
+00:01:06,730 --> 00:01:10,950
+April, June, September and November have 30.
+
+29
+00:01:11,000 --> 00:01:13,650
+Watch me change 28 days into weeks.
+
+30
+00:01:13,700 --> 00:01:15,820
+Each week has 7 days.
+
+31
+00:01:15,870 --> 00:01:17,300
+7, 14, 21, 28.
+
+32
+00:01:17,350 --> 00:01:18,980
+That's 4 sevens.
+
+33
+00:01:19,030 --> 00:01:21,840
+So 28 days is 4 weeks.
+
+34
+00:01:21,890 --> 00:01:23,950
+Let's work this out together.
+
+35
+00:01:24,000 --> 00:01:25,190
+Today is Tuesday.
+
+36
+00:01:25,240 --> 00:01:27,080
+What day is it in 10 days?
+
+37
+00:01:27,130 --> 00:01:30,040
+7 days takes us to Tuesday again.
+
+38
+00:01:30,090 --> 00:01:31,240
+Then 3 more days.
+
+39
+00:01:31,290 --> 00:01:33,420
+Wednesday, Thursday… which day?
+
+40
+00:01:33,470 --> 00:01:38,960
+Think with me.
+
+41
+00:01:39,010 --> 00:01:40,680
+Friday!
+
+42
+00:01:40,730 --> 00:01:41,420
+Your turn.
+
+43
+00:01:41,470 --> 00:01:43,340
+How many weeks is 28 days?
+
+44
+00:01:43,390 --> 00:01:46,740
+Pause the video and answer.
+
+45
+00:01:46,790 --> 00:01:48,510
+4 weeks.
+
+46
+00:01:48,560 --> 00:01:49,130
+One more.
+
+47
+00:01:49,180 --> 00:01:51,160
+How many days are in 3 weeks?
+
+48
+00:01:51,210 --> 00:02:04,010
+Pause here if you need more time.
+
+49
+00:02:04,060 --> 00:02:04,920
+21 days!
+
+50
+00:02:04,970 --> 00:02:06,600
+3 times 7.
+
+51
+00:02:06,650 --> 00:02:08,880
+Kiko said January has 30 days.
+
+52
+00:02:08,930 --> 00:02:15,330
+Can you spot the mistake?
+
+53
+00:02:15,380 --> 00:02:16,930
+January has 31 days!
+
+54
+00:02:16,980 --> 00:02:18,770
+Not every month has 30.
+
+55
+00:02:18,820 --> 00:02:23,400
+Use your knuckles: every knuckle month has 31 days.
+
+56
+00:02:23,450 --> 00:02:27,110
+Remember: months have 28 to 31 days.
+
+57
+00:02:27,160 --> 00:02:27,940
+Quick check.
+
+58
+00:02:27,990 --> 00:02:29,950
+How many days are in January?
+
+59
+00:02:30,000 --> 00:02:33,230
+Pause the video and answer.
+
+60
+00:02:33,280 --> 00:02:35,220
+31 days.
+
+61
+00:02:35,270 --> 00:02:37,950
+The summer holiday is 6 weeks long.
+
+62
+00:02:38,000 --> 00:02:40,220
+That's 42 days of fun!
+
+63
+00:02:40,270 --> 00:02:42,470
+A school term might be 12 weeks.
+
+64
+00:02:42,520 --> 00:02:46,390
+And we use a calendar to plan trips and parties.
+
+65
+00:02:46,440 --> 00:02:50,750
+So, from the 3rd of May to the 17th of May is 14 days.
+
+66
+00:02:50,800 --> 00:02:52,520
+That's 2 weeks!
+
+67
+00:02:52,570 --> 00:02:54,810
+Happy birthday, Leo!
+
+68
+00:02:54,860 --> 00:02:56,020
+Let's remember.
+
+69
+00:02:56,070 --> 00:02:59,890
+60 minutes in an hour, 24 hours in a day.
+
+70
+00:02:59,940 --> 00:03:03,410
+7 days in a week, 12 months in a year.
+
+71
+00:03:03,460 --> 00:03:06,460
+Months have 28 to 31 days.
+
+72
+00:03:06,510 --> 00:03:12,510
+Well done, shining star! Now practise lesson 8.2 on Camday.

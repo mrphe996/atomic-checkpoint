@@ -1,0 +1,267 @@
+1
+00:00:00,600 --> 00:00:02,300
+You are a shining star!
+
+2
+00:00:02,350 --> 00:00:03,210
+I'm Waddles.
+
+3
+00:00:03,260 --> 00:00:04,270
+Stage 3 Maths.
+
+4
+00:00:04,320 --> 00:00:07,280
+Lesson 7.2: Frequency tables.
+
+5
+00:00:07,330 --> 00:00:10,140
+Class 3 voted for their favourite fruit.
+
+6
+00:00:10,190 --> 00:00:13,270
+Apples, bananas, mangoes and grapes!
+
+7
+00:00:13,320 --> 00:00:15,760
+The teacher put the votes in a table.
+
+8
+00:00:15,810 --> 00:00:17,710
+What does a table help us do?
+
+9
+00:00:17,760 --> 00:00:20,270
+Read totals quickly, or draw pictures?
+
+10
+00:00:20,320 --> 00:00:23,490
+Pause the video and choose.
+
+11
+00:00:23,540 --> 00:00:24,670
+Let's remember.
+
+12
+00:00:24,720 --> 00:00:27,020
+This tally shows 5 and 3 more.
+
+13
+00:00:27,070 --> 00:00:28,280
+That's 8.
+
+14
+00:00:28,330 --> 00:00:29,300
+Quick question.
+
+15
+00:00:29,350 --> 00:00:35,890
+How many does this tally show?
+
+16
+00:00:35,940 --> 00:00:37,600
+12!
+
+17
+00:00:37,650 --> 00:00:41,740
+A frequency table shows how many times each thing happened.
+
+18
+00:00:41,790 --> 00:00:44,050
+Frequency means how many.
+
+19
+00:00:44,100 --> 00:00:45,870
+We can read it in a second.
+
+20
+00:00:45,920 --> 00:00:47,890
+How many children chose mango?
+
+21
+00:00:47,940 --> 00:00:51,120
+Pause the video and answer.
+
+22
+00:00:51,170 --> 00:00:51,360
+11!
+
+23
+00:00:51,410 --> 00:00:54,520
+Mango is the most popular fruit.
+
+24
+00:00:54,570 --> 00:00:55,230
+Watch me.
+
+25
+00:00:55,280 --> 00:00:58,230
+How many more chose mango than grapes?
+
+26
+00:00:58,280 --> 00:01:00,370
+11 take away 2 is 9.
+
+27
+00:01:00,420 --> 00:01:02,160
+And the total votes?
+
+28
+00:01:02,210 --> 00:01:04,670
+7, plus 10, plus 11, plus 2.
+
+29
+00:01:04,720 --> 00:01:06,930
+That's 30 children.
+
+30
+00:01:06,980 --> 00:01:11,300
+Let's work out how many chose apples and bananas together.
+
+31
+00:01:11,350 --> 00:01:12,050
+Apples: 7.
+
+32
+00:01:12,100 --> 00:01:13,510
+Bananas: 10.
+
+33
+00:01:13,560 --> 00:01:15,000
+What is 7 plus 10?
+
+34
+00:01:15,050 --> 00:01:20,710
+Think with me.
+
+35
+00:01:20,760 --> 00:01:22,570
+17!
+
+36
+00:01:22,620 --> 00:01:23,250
+Your turn.
+
+37
+00:01:23,300 --> 00:01:26,170
+How many chose apples and bananas together?
+
+38
+00:01:26,220 --> 00:01:29,400
+Pause the video and answer.
+
+39
+00:01:29,450 --> 00:01:31,220
+17.
+
+40
+00:01:31,270 --> 00:01:31,870
+One more.
+
+41
+00:01:31,920 --> 00:01:34,750
+A tally shows 3 groups of 5, and 1 more.
+
+42
+00:01:34,800 --> 00:01:36,340
+What is the frequency?
+
+43
+00:01:36,390 --> 00:01:49,270
+Pause here if you need more time.
+
+44
+00:01:49,320 --> 00:01:49,650
+16!
+
+45
+00:01:49,700 --> 00:01:51,970
+15 and 1 more.
+
+46
+00:01:52,020 --> 00:01:53,780
+Kiko looked at this tally.
+
+47
+00:01:53,830 --> 00:01:57,470
+He said the frequency is 3, because there are 3 bits.
+
+48
+00:01:57,520 --> 00:02:03,770
+Can you spot the mistake?
+
+49
+00:02:03,820 --> 00:02:05,780
+Each crossed group is 5!
+
+50
+00:02:05,830 --> 00:02:07,960
+So it's 5, plus 5, plus 1.
+
+51
+00:02:08,010 --> 00:02:09,350
+That's 11.
+
+52
+00:02:09,400 --> 00:02:12,520
+Remember: every crossed group is 5.
+
+53
+00:02:12,570 --> 00:02:13,350
+Quick check.
+
+54
+00:02:13,400 --> 00:02:15,440
+How many does this tally show?
+
+55
+00:02:15,490 --> 00:02:18,730
+Pause the video and answer.
+
+56
+00:02:18,780 --> 00:02:19,120
+11.
+
+57
+00:02:19,170 --> 00:02:20,980
+Well done!
+
+58
+00:02:21,030 --> 00:02:26,770
+A shop counts which ice-cream flavours sell most, so they know what to buy more of.
+
+59
+00:02:26,820 --> 00:02:32,380
+And a sports club counts how many children come each day, to plan the coaches.
+
+60
+00:02:32,430 --> 00:02:35,990
+So Class 3 loves mangoes most, with 11 votes.
+
+61
+00:02:36,040 --> 00:02:37,980
+Grapes got only 2.
+
+62
+00:02:38,030 --> 00:02:41,570
+The table helped us find the answers quickly!
+
+63
+00:02:41,620 --> 00:02:42,640
+Let's remember.
+
+64
+00:02:42,690 --> 00:02:44,970
+Frequency means how many.
+
+65
+00:02:45,020 --> 00:02:48,540
+A frequency table shows how many of each thing.
+
+66
+00:02:48,590 --> 00:02:52,310
+Use it to find the most, the least and the total.
+
+67
+00:02:52,360 --> 00:02:58,270
+Well done, shining star! Now practise lesson 7.2 on Camday.

@@ -1,0 +1,259 @@
+1
+00:00:00,600 --> 00:00:02,270
+You are a shining star!
+
+2
+00:00:02,320 --> 00:00:03,170
+I'm Waddles.
+
+3
+00:00:03,220 --> 00:00:04,210
+Stage 3 Maths.
+
+4
+00:00:04,260 --> 00:00:06,880
+Lesson 7.1: Tally charts.
+
+5
+00:00:06,930 --> 00:00:09,990
+Ana is watching the bird feeder in her garden.
+
+6
+00:00:10,040 --> 00:00:14,060
+Sparrows, pigeons and robins keep flying in and out!
+
+7
+00:00:14,110 --> 00:00:16,160
+How can she keep count quickly?
+
+8
+00:00:16,210 --> 00:00:19,090
+With tally marks, or by writing every word?
+
+9
+00:00:19,140 --> 00:00:22,320
+Pause the video and choose.
+
+10
+00:00:22,370 --> 00:00:25,370
+Let's remember counting in fives.
+
+11
+00:00:25,420 --> 00:00:27,210
+5, 10, 15, 20.
+
+12
+00:00:27,260 --> 00:00:28,480
+Quick question.
+
+13
+00:00:28,530 --> 00:00:28,990
+5, 10.
+
+14
+00:00:29,040 --> 00:00:34,900
+What comes next?
+
+15
+00:00:34,950 --> 00:00:36,420
+15!
+
+16
+00:00:36,470 --> 00:00:39,850
+A tally mark is a quick line for each thing we count.
+
+17
+00:00:39,900 --> 00:00:41,630
+One bird, one line.
+
+18
+00:00:41,680 --> 00:00:44,540
+The fifth mark goes across the other four.
+
+19
+00:00:44,590 --> 00:00:46,750
+That makes a group of 5!
+
+20
+00:00:46,800 --> 00:00:48,350
+Here is Ana's tally.
+
+21
+00:00:48,400 --> 00:00:51,460
+For sparrows: 5, 10, and 3 more.
+
+22
+00:00:51,510 --> 00:00:53,500
+How many sparrows did Ana see?
+
+23
+00:00:53,550 --> 00:00:56,730
+Pause the video and answer.
+
+24
+00:00:56,780 --> 00:00:58,170
+13 sparrows!
+
+25
+00:00:58,220 --> 00:01:01,480
+5, 10, then 11, 12, 13.
+
+26
+00:01:01,530 --> 00:01:03,260
+Watch me count these.
+
+27
+00:01:03,310 --> 00:01:07,460
+I count the groups in fives: 5, 10, 15, 20.
+
+28
+00:01:07,510 --> 00:01:10,570
+Then the single lines: 21, 22, 23.
+
+29
+00:01:10,620 --> 00:01:12,850
+So the total is 23.
+
+30
+00:01:12,900 --> 00:01:15,590
+Let's show 9 with tally marks together.
+
+31
+00:01:15,640 --> 00:01:17,840
+How many groups of 5 do we need?
+
+32
+00:01:17,890 --> 00:01:23,370
+Think with me.
+
+33
+00:01:23,420 --> 00:01:26,390
+One group of 5, and 4 more lines.
+
+34
+00:01:26,440 --> 00:01:27,600
+5 plus 4 is 9.
+
+35
+00:01:27,650 --> 00:01:29,270
+Easy to read!
+
+36
+00:01:29,320 --> 00:01:29,960
+Your turn.
+
+37
+00:01:30,010 --> 00:01:31,620
+How many are shown here?
+
+38
+00:01:31,670 --> 00:01:34,890
+Pause the video and answer.
+
+39
+00:01:34,940 --> 00:01:35,170
+23.
+
+40
+00:01:35,220 --> 00:01:38,690
+Four fives make 20, and 3 more.
+
+41
+00:01:38,740 --> 00:01:39,320
+One more.
+
+42
+00:01:39,370 --> 00:01:40,920
+Write 7 in tally marks.
+
+43
+00:01:40,970 --> 00:01:53,770
+Pause here if you need more time.
+
+44
+00:01:53,820 --> 00:01:56,840
+One group of 5, and 2 more lines!
+
+45
+00:01:56,890 --> 00:02:00,720
+Kiko wrote 6 in tally marks like this: 6 lines in a row.
+
+46
+00:02:00,770 --> 00:02:07,010
+Can you spot the mistake?
+
+47
+00:02:07,060 --> 00:02:09,530
+Kiko forgot to cross the fifth line!
+
+48
+00:02:09,580 --> 00:02:12,730
+It should be a group of 5, and 1 more.
+
+49
+00:02:12,780 --> 00:02:15,900
+Remember: the fifth mark goes across.
+
+50
+00:02:15,950 --> 00:02:16,740
+Quick check.
+
+51
+00:02:16,790 --> 00:02:18,420
+How many does this show?
+
+52
+00:02:18,470 --> 00:02:21,700
+Pause the video and answer.
+
+53
+00:02:21,750 --> 00:02:21,950
+6!
+
+54
+00:02:22,000 --> 00:02:24,090
+5 and 1 more.
+
+55
+00:02:24,140 --> 00:02:28,420
+Football fans use tallies to count goals and corner kicks.
+
+56
+00:02:28,470 --> 00:02:33,000
+And people who count cars on a busy road use tally marks too!
+
+57
+00:02:33,050 --> 00:02:34,880
+So Ana used tally marks.
+
+58
+00:02:34,930 --> 00:02:38,870
+She saw 13 sparrows, 6 pigeons and 4 robins.
+
+59
+00:02:38,920 --> 00:02:41,490
+Sparrows were the most common bird.
+
+60
+00:02:41,540 --> 00:02:44,130
+Altogether she saw 23 birds!
+
+61
+00:02:44,180 --> 00:02:45,170
+Let's remember.
+
+62
+00:02:45,220 --> 00:02:48,410
+One tally mark for each thing we count.
+
+63
+00:02:48,460 --> 00:02:51,980
+The fifth mark goes across the four before it.
+
+64
+00:02:52,030 --> 00:02:55,660
+Count the groups in fives, then the single lines.
+
+65
+00:02:55,710 --> 00:03:01,590
+Well done, shining star! Now practise lesson 7.1 on Camday.

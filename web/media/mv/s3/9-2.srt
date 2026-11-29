@@ -1,0 +1,339 @@
+1
+00:00:00,600 --> 00:00:02,310
+You are a shining star!
+
+2
+00:00:02,360 --> 00:00:03,220
+I'm Waddles.
+
+3
+00:00:03,270 --> 00:00:04,290
+Stage 3 Maths.
+
+4
+00:00:04,340 --> 00:00:06,930
+Lesson 9.2: Subtraction.
+
+5
+00:00:06,980 --> 00:00:08,670
+Mia wants a new bike.
+
+6
+00:00:08,720 --> 00:00:10,960
+It costs 432 dollars.
+
+7
+00:00:11,010 --> 00:00:13,930
+She has saved 178 dollars.
+
+8
+00:00:13,980 --> 00:00:16,170
+How much more money does Mia need?
+
+9
+00:00:16,220 --> 00:00:19,680
+Pause the video and work it out.
+
+10
+00:00:19,730 --> 00:00:20,820
+Let's remember.
+
+11
+00:00:20,870 --> 00:00:23,570
+1 ten is the same as 10 ones.
+
+12
+00:00:23,620 --> 00:00:24,640
+Quick question.
+
+13
+00:00:24,690 --> 00:00:31,180
+How many ones are in 3 tens?
+
+14
+00:00:31,230 --> 00:00:32,950
+30!
+
+15
+00:00:33,000 --> 00:00:36,230
+Let's do 432 take away 178 in columns.
+
+16
+00:00:36,280 --> 00:00:37,950
+Ones: 2 take away 8.
+
+17
+00:00:38,000 --> 00:00:38,730
+We can't!
+
+18
+00:00:38,780 --> 00:00:41,570
+So we exchange 1 ten for 10 ones.
+
+19
+00:00:41,620 --> 00:00:45,230
+Now it's 12 take away 8, which is 4.
+
+20
+00:00:45,280 --> 00:00:47,430
+Tens: now there are 2 tens.
+
+21
+00:00:47,480 --> 00:00:48,580
+2 take away 7?
+
+22
+00:00:48,630 --> 00:00:52,310
+We exchange again: 12 take away 7 is 5.
+
+23
+00:00:52,360 --> 00:00:54,880
+Hundreds: 3 take away 1 is 2.
+
+24
+00:00:54,930 --> 00:00:56,730
+So the answer is 254.
+
+25
+00:00:56,780 --> 00:00:59,660
+Mia needs 254 dollars more.
+
+26
+00:00:59,710 --> 00:01:02,470
+We can check by adding back.
+
+27
+00:01:02,520 --> 00:01:05,720
+254 plus 178 should be 432.
+
+28
+00:01:05,770 --> 00:01:06,610
+Your turn.
+
+29
+00:01:06,660 --> 00:01:08,500
+What is 254 plus 178?
+
+30
+00:01:08,550 --> 00:01:12,320
+Pause the video and answer.
+
+31
+00:01:12,370 --> 00:01:12,690
+432!
+
+32
+00:01:12,740 --> 00:01:15,090
+Our answer is right.
+
+33
+00:01:15,140 --> 00:01:17,970
+Watch me do 629 take away 354.
+
+34
+00:01:18,020 --> 00:01:20,910
+Ones: 9 take away 4 is 5.
+
+35
+00:01:20,960 --> 00:01:22,640
+Tens: 2 take away 5.
+
+36
+00:01:22,690 --> 00:01:25,500
+I exchange 1 hundred for 10 tens.
+
+37
+00:01:25,550 --> 00:01:27,230
+12 take away 5 is 7.
+
+38
+00:01:27,280 --> 00:01:30,290
+Hundreds: 5 take away 3 is 2.
+
+39
+00:01:30,340 --> 00:01:32,860
+So the answer is 275.
+
+40
+00:01:32,910 --> 00:01:36,930
+Let's do a tricky one together: 403 take away 156.
+
+41
+00:01:36,980 --> 00:01:39,370
+There are no tens to exchange!
+
+42
+00:01:39,420 --> 00:01:43,910
+So we exchange 1 hundred into 9 tens and 10 ones.
+
+43
+00:01:43,960 --> 00:01:45,620
+13 take away 6 is 7.
+
+44
+00:01:45,670 --> 00:01:47,250
+9 take away 5 is 4.
+
+45
+00:01:47,300 --> 00:01:48,870
+3 take away 1 is 2.
+
+46
+00:01:48,920 --> 00:01:50,410
+What's the answer?
+
+47
+00:01:50,460 --> 00:01:56,160
+Think with me.
+
+48
+00:01:56,210 --> 00:01:58,170
+247!
+
+49
+00:01:58,220 --> 00:01:59,040
+Your turn.
+
+50
+00:01:59,090 --> 00:02:01,300
+What is 629 take away 354?
+
+51
+00:02:01,350 --> 00:02:05,050
+Pause the video and answer.
+
+52
+00:02:05,100 --> 00:02:07,120
+275.
+
+53
+00:02:07,170 --> 00:02:07,870
+One more.
+
+54
+00:02:07,920 --> 00:02:10,040
+What is 300 take away 125?
+
+55
+00:02:10,090 --> 00:02:23,350
+Pause here if you need more time.
+
+56
+00:02:23,400 --> 00:02:23,930
+175!
+
+57
+00:02:23,980 --> 00:02:28,410
+Check: 175 plus 125 is 300.
+
+58
+00:02:28,460 --> 00:02:30,740
+Kiko did 432 take away 178.
+
+59
+00:02:30,790 --> 00:02:34,710
+In the ones, he did 8 take away 2, which is 6.
+
+60
+00:02:34,760 --> 00:02:35,660
+He got 346.
+
+61
+00:02:35,710 --> 00:02:42,370
+Can you spot the mistake?
+
+62
+00:02:42,420 --> 00:02:46,070
+Always take the bottom number from the top number!
+
+63
+00:02:46,120 --> 00:02:48,580
+When the top is smaller, exchange.
+
+64
+00:02:48,630 --> 00:02:50,460
+The answer is 254.
+
+65
+00:02:50,510 --> 00:02:52,600
+Remember: top take away bottom.
+
+66
+00:02:52,650 --> 00:02:54,940
+Exchange when you need to.
+
+67
+00:02:54,990 --> 00:02:55,980
+Quick check.
+
+68
+00:02:56,030 --> 00:02:58,230
+What is 432 take away 178?
+
+69
+00:02:58,280 --> 00:03:01,980
+Pause the video and answer.
+
+70
+00:03:02,030 --> 00:03:02,510
+254.
+
+71
+00:03:02,560 --> 00:03:04,410
+Brilliant!
+
+72
+00:03:04,460 --> 00:03:07,050
+A car trip is 350 kilometres.
+
+73
+00:03:07,100 --> 00:03:08,690
+You've driven 175.
+
+74
+00:03:08,740 --> 00:03:11,970
+There are 175 kilometres left!
+
+75
+00:03:12,020 --> 00:03:15,190
+Your team needs 500 points to win.
+
+76
+00:03:15,240 --> 00:03:16,430
+You have 362.
+
+77
+00:03:16,480 --> 00:03:18,690
+You need 138 more!
+
+78
+00:03:18,740 --> 00:03:21,970
+So Mia needs 254 dollars more for her bike.
+
+79
+00:03:22,020 --> 00:03:24,420
+She'd better keep saving!
+
+80
+00:03:24,470 --> 00:03:26,490
+Keep going, Mia!
+
+81
+00:03:26,540 --> 00:03:27,510
+Let's remember.
+
+82
+00:03:27,560 --> 00:03:29,420
+Start with the ones.
+
+83
+00:03:29,470 --> 00:03:36,330
+If the top digit is smaller, exchange 1 ten for 10 ones, or 1 hundred for 10 tens.
+
+84
+00:03:36,380 --> 00:03:38,620
+Then check by adding.
+
+85
+00:03:38,670 --> 00:03:44,590
+Well done, shining star! Now practise lesson 9.2 on Camday.

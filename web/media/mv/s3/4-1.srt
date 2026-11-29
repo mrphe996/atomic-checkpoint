@@ -1,0 +1,299 @@
+1
+00:00:00,600 --> 00:00:02,330
+You are a shining star!
+
+2
+00:00:02,380 --> 00:00:03,260
+I'm Waddles.
+
+3
+00:00:03,310 --> 00:00:04,350
+Stage 3 Maths.
+
+4
+00:00:04,400 --> 00:00:07,390
+Lesson 4.1: Naming 3D shapes.
+
+5
+00:00:07,440 --> 00:00:08,970
+Let's look in my toy box!
+
+6
+00:00:09,020 --> 00:00:13,320
+There's a ball, a dice, a party hat, a tin and a cereal box.
+
+7
+00:00:13,370 --> 00:00:14,670
+These are 3D shapes.
+
+8
+00:00:14,720 --> 00:00:16,680
+Do you know their maths names?
+
+9
+00:00:16,730 --> 00:00:18,430
+Let's start with the ball.
+
+10
+00:00:18,480 --> 00:00:20,580
+Is a ball a sphere, or a circle?
+
+11
+00:00:20,630 --> 00:00:23,790
+Pause the video and choose.
+
+12
+00:00:23,840 --> 00:00:24,840
+Let's remember.
+
+13
+00:00:24,890 --> 00:00:28,480
+Circles, squares, triangles and rectangles are flat.
+
+14
+00:00:28,530 --> 00:00:30,360
+They are 2D shapes.
+
+15
+00:00:30,410 --> 00:00:31,430
+Quick question.
+
+16
+00:00:31,480 --> 00:00:38,960
+What do we call a flat shape with 3 sides?
+
+17
+00:00:39,010 --> 00:00:40,950
+A triangle!
+
+18
+00:00:41,000 --> 00:00:42,320
+3D shapes are solid.
+
+19
+00:00:42,370 --> 00:00:43,550
+You can hold them!
+
+20
+00:00:43,600 --> 00:00:44,840
+A ball is a sphere.
+
+21
+00:00:44,890 --> 00:00:48,740
+A circle is flat, but a sphere is round all over.
+
+22
+00:00:48,790 --> 00:00:49,850
+A dice is a cube.
+
+23
+00:00:49,900 --> 00:00:51,470
+A cereal box is a cuboid.
+
+24
+00:00:51,520 --> 00:00:55,980
+A cube has all square faces, but a cuboid has rectangles too.
+
+25
+00:00:56,030 --> 00:00:56,650
+Your turn.
+
+26
+00:00:56,700 --> 00:00:59,080
+Is a cereal box a cuboid, or a cube?
+
+27
+00:00:59,130 --> 00:01:02,300
+Pause the video and choose.
+
+28
+00:01:02,350 --> 00:01:02,910
+A cuboid!
+
+29
+00:01:02,960 --> 00:01:05,170
+Its faces are rectangles.
+
+30
+00:01:05,220 --> 00:01:06,460
+A tin is a cylinder.
+
+31
+00:01:06,510 --> 00:01:11,900
+A party hat is a cone: it has a circle at the bottom and a point at the top.
+
+32
+00:01:11,950 --> 00:01:13,820
+A tent is a triangular prism.
+
+33
+00:01:13,870 --> 00:01:17,760
+It has the same triangle shape all the way through.
+
+34
+00:01:17,810 --> 00:01:18,370
+Watch me.
+
+35
+00:01:18,420 --> 00:01:20,330
+A football is round all over.
+
+36
+00:01:20,380 --> 00:01:22,100
+So it is a sphere.
+
+37
+00:01:22,150 --> 00:01:24,440
+A shoe box has 6 rectangle faces.
+
+38
+00:01:24,490 --> 00:01:26,280
+So it is a cuboid.
+
+39
+00:01:26,330 --> 00:01:28,170
+Let's name this one together.
+
+40
+00:01:28,220 --> 00:01:32,680
+An ice-cream cone has a circle at the top, and a point at the bottom.
+
+41
+00:01:32,730 --> 00:01:34,440
+Is it a cone, or a pyramid?
+
+42
+00:01:34,490 --> 00:01:39,910
+Think with me.
+
+43
+00:01:39,960 --> 00:01:40,370
+A cone!
+
+44
+00:01:40,420 --> 00:01:45,160
+A pyramid has flat triangle faces, but a cone has a curved face.
+
+45
+00:01:45,210 --> 00:01:45,830
+Your turn.
+
+46
+00:01:45,880 --> 00:01:48,640
+Is an ice-cream cone a cone, or a pyramid?
+
+47
+00:01:48,690 --> 00:01:51,840
+Pause the video and choose.
+
+48
+00:01:51,890 --> 00:01:52,600
+A cone.
+
+49
+00:01:52,650 --> 00:01:53,800
+Yummy!
+
+50
+00:01:53,850 --> 00:01:54,410
+One more.
+
+51
+00:01:54,460 --> 00:01:56,100
+A tent has triangle ends.
+
+52
+00:01:56,150 --> 00:01:57,250
+What shape is it?
+
+53
+00:01:57,300 --> 00:02:10,030
+Pause here if you need more time.
+
+54
+00:02:10,080 --> 00:02:12,280
+A triangular prism!
+
+55
+00:02:12,330 --> 00:02:14,230
+Kiko said a dice is a square.
+
+56
+00:02:14,280 --> 00:02:20,470
+Can you spot the mistake?
+
+57
+00:02:20,520 --> 00:02:21,560
+A square is flat!
+
+58
+00:02:21,610 --> 00:02:24,240
+A dice is solid, so it is a cube.
+
+59
+00:02:24,290 --> 00:02:27,730
+Remember: 3D shapes are solid, not flat.
+
+60
+00:02:27,780 --> 00:02:28,540
+Quick check.
+
+61
+00:02:28,590 --> 00:02:30,540
+Is a dice a cube, or a square?
+
+62
+00:02:30,590 --> 00:02:33,750
+Pause the video and choose.
+
+63
+00:02:33,800 --> 00:02:34,430
+A cube!
+
+64
+00:02:34,480 --> 00:02:35,950
+Well done.
+
+65
+00:02:36,000 --> 00:02:40,470
+Shops use cuboid boxes because they stack nicely on shelves.
+
+66
+00:02:40,520 --> 00:02:43,410
+Tins are cylinders because they are strong.
+
+67
+00:02:43,460 --> 00:02:47,260
+And balls are spheres so they can roll anywhere!
+
+68
+00:02:47,310 --> 00:02:52,940
+So, in my toy box: the ball is a sphere, the dice is a cube, and the hat is a cone.
+
+69
+00:02:52,990 --> 00:02:56,520
+The tin is a cylinder, and the cereal box is a cuboid.
+
+70
+00:02:56,570 --> 00:02:57,930
+Tidy-up time!
+
+71
+00:02:57,980 --> 00:02:59,080
+Let's remember.
+
+72
+00:02:59,130 --> 00:03:01,160
+3D shapes are solid.
+
+73
+00:03:01,210 --> 00:03:05,450
+Sphere, cube, cuboid, cylinder, cone, pyramid and prism.
+
+74
+00:03:05,500 --> 00:03:08,980
+A prism has the same shape all the way through.
+
+75
+00:03:09,030 --> 00:03:14,950
+Well done, shining star! Now practise lesson 4.1 on Camday.

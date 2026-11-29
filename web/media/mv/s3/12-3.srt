@@ -1,0 +1,275 @@
+1
+00:00:00,600 --> 00:00:02,340
+You are a shining star!
+
+2
+00:00:02,390 --> 00:00:03,270
+I'm Waddles.
+
+3
+00:00:03,320 --> 00:00:04,360
+Stage 3 Maths.
+
+4
+00:00:04,410 --> 00:00:07,110
+Lesson 12.3: Temperature.
+
+5
+00:00:07,160 --> 00:00:11,620
+On a sunny beach in summer, the thermometer shows 30 degrees.
+
+6
+00:00:11,670 --> 00:00:14,840
+On a winter morning, it shows only 5 degrees.
+
+7
+00:00:14,890 --> 00:00:15,740
+Brrr!
+
+8
+00:00:15,790 --> 00:00:19,550
+How many degrees warmer is 30 degrees than 5 degrees?
+
+9
+00:00:19,600 --> 00:00:23,240
+Pause the video and work it out.
+
+10
+00:00:23,290 --> 00:00:24,620
+Let's remember.
+
+11
+00:00:24,670 --> 00:00:26,350
+From 5 to 30 is 25.
+
+12
+00:00:26,400 --> 00:00:30,470
+We can count on: 5 to 10, then 20 more.
+
+13
+00:00:30,520 --> 00:00:31,740
+Quick question.
+
+14
+00:00:31,790 --> 00:00:38,220
+What is 30 take away 5?
+
+15
+00:00:38,270 --> 00:00:40,100
+25!
+
+16
+00:00:40,150 --> 00:00:43,520
+Temperature tells us how hot or cold something is.
+
+17
+00:00:43,570 --> 00:00:47,680
+We measure it in degrees Celsius, with a thermometer.
+
+18
+00:00:47,730 --> 00:00:49,990
+A cold day is about 5 degrees.
+
+19
+00:00:50,040 --> 00:00:51,750
+A warm day is about 25.
+
+20
+00:00:51,800 --> 00:00:54,910
+And your body is about 37 degrees.
+
+21
+00:00:54,960 --> 00:00:55,610
+Your turn.
+
+22
+00:00:55,660 --> 00:00:58,260
+At what temperature does water freeze?
+
+23
+00:00:58,310 --> 00:01:01,550
+Pause the video and answer.
+
+24
+00:01:01,600 --> 00:01:02,330
+0 degrees!
+
+25
+00:01:02,380 --> 00:01:04,380
+Water turns to ice.
+
+26
+00:01:04,430 --> 00:01:06,700
+Watch me read this thermometer.
+
+27
+00:01:06,750 --> 00:01:08,280
+The marks go up in 5.
+
+28
+00:01:08,330 --> 00:01:11,540
+The red line stops 2 marks above 30.
+
+29
+00:01:11,590 --> 00:01:12,760
+30, 35, 40.
+
+30
+00:01:12,810 --> 00:01:15,430
+So it's 40 degrees.
+
+31
+00:01:15,480 --> 00:01:17,600
+Let's work this out together.
+
+32
+00:01:17,650 --> 00:01:21,590
+It's 25 degrees, and it gets 8 degrees colder.
+
+33
+00:01:21,640 --> 00:01:24,050
+Colder means the line goes down.
+
+34
+00:01:24,100 --> 00:01:25,440
+25 take away 8 is?
+
+35
+00:01:25,490 --> 00:01:31,070
+Think with me.
+
+36
+00:01:31,120 --> 00:01:33,130
+17 degrees!
+
+37
+00:01:33,180 --> 00:01:33,870
+Your turn.
+
+38
+00:01:33,920 --> 00:01:37,240
+It's 25 degrees, and it gets 8 degrees colder.
+
+39
+00:01:37,290 --> 00:01:39,290
+What is the temperature now?
+
+40
+00:01:39,340 --> 00:01:42,670
+Pause the video and answer.
+
+41
+00:01:42,720 --> 00:01:44,810
+17 degrees.
+
+42
+00:01:44,860 --> 00:01:45,470
+One more.
+
+43
+00:01:45,520 --> 00:01:49,110
+The temperature goes from 9 degrees to 15 degrees.
+
+44
+00:01:49,160 --> 00:01:51,230
+How many degrees did it rise?
+
+45
+00:01:51,280 --> 00:02:04,180
+Pause here if you need more time.
+
+46
+00:02:04,230 --> 00:02:05,170
+6 degrees!
+
+47
+00:02:05,220 --> 00:02:07,710
+15 take away 9 is 6.
+
+48
+00:02:07,760 --> 00:02:10,760
+The red line on a thermometer stops at 22.
+
+49
+00:02:10,810 --> 00:02:14,760
+Kiko said it's 0 degrees, because the line starts at 0.
+
+50
+00:02:14,810 --> 00:02:21,130
+Can you spot the mistake?
+
+51
+00:02:21,180 --> 00:02:23,260
+We read the top of the line!
+
+52
+00:02:23,310 --> 00:02:26,480
+It stops at 22, so it's 22 degrees.
+
+53
+00:02:26,530 --> 00:02:29,530
+Remember: read where the line stops.
+
+54
+00:02:29,580 --> 00:02:30,400
+Quick check.
+
+55
+00:02:30,450 --> 00:02:31,940
+The line stops at 22.
+
+56
+00:02:31,990 --> 00:02:33,700
+What is the temperature?
+
+57
+00:02:33,750 --> 00:02:37,080
+Pause the video and answer.
+
+58
+00:02:37,130 --> 00:02:39,260
+22 degrees!
+
+59
+00:02:39,310 --> 00:02:44,310
+The weather report tells us the temperature, so we know what to wear.
+
+60
+00:02:44,360 --> 00:02:47,250
+A fridge keeps food at about 4 degrees.
+
+61
+00:02:47,300 --> 00:02:50,800
+And an oven bakes a cake at 180 degrees!
+
+62
+00:02:50,850 --> 00:02:57,800
+So the beach at 30 degrees is 25 degrees warmer than the winter morning at 5 degrees.
+
+63
+00:02:57,850 --> 00:02:59,990
+Time for ice cream!
+
+64
+00:03:00,040 --> 00:03:01,010
+Let's remember.
+
+65
+00:03:01,060 --> 00:03:04,580
+Temperature is how hot or cold something is.
+
+66
+00:03:04,630 --> 00:03:08,660
+We measure it in degrees Celsius, with a thermometer.
+
+67
+00:03:08,710 --> 00:03:10,400
+Read the top of the line.
+
+68
+00:03:10,450 --> 00:03:12,830
+Water freezes at 0 degrees.
+
+69
+00:03:12,880 --> 00:03:19,110
+Well done, shining star! Now practise lesson 12.3 on Camday.

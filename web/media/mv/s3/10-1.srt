@@ -1,0 +1,275 @@
+1
+00:00:00,600 --> 00:00:02,320
+You are a shining star!
+
+2
+00:00:02,370 --> 00:00:03,250
+I'm Waddles.
+
+3
+00:00:03,300 --> 00:00:04,330
+Stage 3 Maths.
+
+4
+00:00:04,380 --> 00:00:09,140
+Lesson 10.1: Revisiting multiplication and division.
+
+5
+00:00:09,190 --> 00:00:12,730
+In a class game, Ana says: 7 times 5 is 35.
+
+6
+00:00:12,780 --> 00:00:15,710
+So 35 divided by 5 must be 7!
+
+7
+00:00:15,760 --> 00:00:16,560
+Is Ana right?
+
+8
+00:00:16,610 --> 00:00:20,460
+Pause the video and choose: yes or no.
+
+9
+00:00:20,510 --> 00:00:23,800
+Let's remember counting in fives.
+
+10
+00:00:23,850 --> 00:00:26,970
+5, 10, 15, 20, 25, 30, 35.
+
+11
+00:00:27,020 --> 00:00:28,180
+Quick question.
+
+12
+00:00:28,230 --> 00:00:34,170
+What is 7 times 5?
+
+13
+00:00:34,220 --> 00:00:34,460
+35!
+
+14
+00:00:34,510 --> 00:00:36,990
+That's 7 jumps of 5.
+
+15
+00:00:37,040 --> 00:00:39,560
+One fact gives us four facts!
+
+16
+00:00:39,610 --> 00:00:40,980
+7 times 5 is 35.
+
+17
+00:00:41,030 --> 00:00:43,310
+And 5 times 7 is 35.
+
+18
+00:00:43,360 --> 00:00:45,910
+Division undoes multiplication.
+
+19
+00:00:45,960 --> 00:00:50,100
+So 35 divided by 5 is 7, and 35 divided by 7 is 5.
+
+20
+00:00:50,150 --> 00:00:51,740
+Ana is right!
+
+21
+00:00:51,790 --> 00:00:52,570
+Your turn.
+
+22
+00:00:52,620 --> 00:00:53,910
+4 times 9 is 36.
+
+23
+00:00:53,960 --> 00:00:56,170
+So what is 36 divided by 4?
+
+24
+00:00:56,220 --> 00:00:59,840
+Pause the video and answer.
+
+25
+00:00:59,890 --> 00:01:00,050
+9!
+
+26
+00:01:00,100 --> 00:01:03,110
+Because 4 times 9 is 36.
+
+27
+00:01:03,160 --> 00:01:05,340
+Watch me find 9 times 9.
+
+28
+00:01:05,390 --> 00:01:08,130
+I know 9 times 10 is 90.
+
+29
+00:01:08,180 --> 00:01:10,500
+9 times 9 is one 9 less.
+
+30
+00:01:10,550 --> 00:01:13,120
+90 take away 9 is 81.
+
+31
+00:01:13,170 --> 00:01:15,870
+Let's do 54 divided by 6 together.
+
+32
+00:01:15,920 --> 00:01:18,300
+We ask: 6 times what makes 54?
+
+33
+00:01:18,350 --> 00:01:23,980
+Think with me.
+
+34
+00:01:24,030 --> 00:01:25,630
+6 times 9 is 54.
+
+35
+00:01:25,680 --> 00:01:28,660
+So 54 divided by 6 is 9.
+
+36
+00:01:28,710 --> 00:01:29,410
+Your turn.
+
+37
+00:01:29,460 --> 00:01:30,770
+What is 9 times 9?
+
+38
+00:01:30,820 --> 00:01:34,200
+Pause the video and answer.
+
+39
+00:01:34,250 --> 00:01:36,120
+81.
+
+40
+00:01:36,170 --> 00:01:36,770
+One more.
+
+41
+00:01:36,820 --> 00:01:39,120
+32 children get into teams of 4.
+
+42
+00:01:39,170 --> 00:01:40,950
+How many teams are there?
+
+43
+00:01:41,000 --> 00:01:53,910
+Pause here if you need more time.
+
+44
+00:01:53,960 --> 00:01:54,710
+8 teams!
+
+45
+00:01:54,760 --> 00:01:57,640
+Because 4 times 8 is 32.
+
+46
+00:01:57,690 --> 00:01:59,860
+Kiko knows 6 times 4 is 24.
+
+47
+00:01:59,910 --> 00:02:03,150
+He said that means 24 divided by 6 is 3.
+
+48
+00:02:03,200 --> 00:02:09,760
+Can you spot the mistake?
+
+49
+00:02:09,810 --> 00:02:14,410
+The fact family uses the same three numbers: 6, 4 and 24.
+
+50
+00:02:14,460 --> 00:02:16,920
+So 24 divided by 6 is 4.
+
+51
+00:02:16,970 --> 00:02:20,960
+Remember: a fact family uses the same three numbers.
+
+52
+00:02:21,010 --> 00:02:21,890
+Quick check.
+
+53
+00:02:21,940 --> 00:02:23,760
+What is 24 divided by 6?
+
+54
+00:02:23,810 --> 00:02:27,260
+Pause the video and answer.
+
+55
+00:02:27,310 --> 00:02:27,590
+4!
+
+56
+00:02:27,640 --> 00:02:29,140
+Great.
+
+57
+00:02:29,190 --> 00:02:31,610
+45 pencils go into boxes of 5.
+
+58
+00:02:31,660 --> 00:02:33,730
+That fills 9 boxes.
+
+59
+00:02:33,780 --> 00:02:35,680
+You save 10 cents a day.
+
+60
+00:02:35,730 --> 00:02:38,830
+After 8 days, you have 80 cents!
+
+61
+00:02:38,880 --> 00:02:40,350
+So was Ana right?
+
+62
+00:02:40,400 --> 00:02:40,700
+Yes!
+
+63
+00:02:40,750 --> 00:02:44,910
+7 times 5 is 35, so 35 divided by 5 is 7.
+
+64
+00:02:44,960 --> 00:02:47,570
+Ana wins the times-table race!
+
+65
+00:02:47,620 --> 00:02:48,590
+Let's remember.
+
+66
+00:02:48,640 --> 00:02:51,110
+One fact gives us four facts.
+
+67
+00:02:51,160 --> 00:02:54,000
+Division undoes multiplication.
+
+68
+00:02:54,050 --> 00:02:57,280
+Use facts you know to find ones you don't.
+
+69
+00:02:57,330 --> 00:03:03,470
+Well done, shining star! Now practise lesson 10.1 on Camday.

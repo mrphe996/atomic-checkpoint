@@ -1,0 +1,255 @@
+1
+00:00:00,600 --> 00:00:02,360
+You are a shining star!
+
+2
+00:00:02,410 --> 00:00:03,300
+I'm Waddles.
+
+3
+00:00:03,350 --> 00:00:04,400
+Stage 3 Maths.
+
+4
+00:00:04,450 --> 00:00:07,090
+Lesson 13.2: Timetables.
+
+5
+00:00:07,140 --> 00:00:10,270
+The leisure centre has lots of swimming lessons.
+
+6
+00:00:10,320 --> 00:00:13,930
+My friend wants to know when her lesson starts.
+
+7
+00:00:13,980 --> 00:00:15,730
+They look at the timetable.
+
+8
+00:00:15,780 --> 00:00:20,720
+What does a timetable show: what happens and when, or how heavy things are?
+
+9
+00:00:20,770 --> 00:00:23,920
+Pause the video and choose.
+
+10
+00:00:23,970 --> 00:00:25,220
+Let's remember.
+
+11
+00:00:25,270 --> 00:00:29,000
+From 4 o'clock to 4:45 is 45 minutes.
+
+12
+00:00:29,050 --> 00:00:30,320
+Quick question.
+
+13
+00:00:30,370 --> 00:00:38,480
+How many minutes is it from 5:15 to 5:45?
+
+14
+00:00:38,530 --> 00:00:40,390
+30 minutes!
+
+15
+00:00:40,440 --> 00:00:43,120
+A timetable shows what happens, and when.
+
+16
+00:00:43,170 --> 00:00:47,460
+Find the row for your activity, then the column you need.
+
+17
+00:00:47,510 --> 00:00:52,310
+Improvers swim starts at 4:30, and ends at 5:15.
+
+18
+00:00:52,360 --> 00:00:53,000
+Your turn.
+
+19
+00:00:53,050 --> 00:00:56,410
+How long is the Improvers swim lesson, in minutes?
+
+20
+00:00:56,460 --> 00:00:59,660
+Pause the video and answer.
+
+21
+00:00:59,710 --> 00:01:00,710
+45 minutes!
+
+22
+00:01:00,760 --> 00:01:04,810
+30 minutes to 5 o'clock, and 15 more.
+
+23
+00:01:04,860 --> 00:01:05,470
+Watch me.
+
+24
+00:01:05,520 --> 00:01:09,350
+Water polo starts at 6 o'clock and ends at 7 o'clock.
+
+25
+00:01:09,400 --> 00:01:10,920
+That's 1 hour.
+
+26
+00:01:10,970 --> 00:01:14,140
+Beginners swim is 4 o'clock to 4:30.
+
+27
+00:01:14,190 --> 00:01:16,300
+That's 30 minutes.
+
+28
+00:01:16,350 --> 00:01:18,820
+Let's use the timetable together.
+
+29
+00:01:18,870 --> 00:01:21,360
+What is happening at 5:30?
+
+30
+00:01:21,410 --> 00:01:24,350
+5:30 is between 5:15 and 6 o'clock.
+
+31
+00:01:24,400 --> 00:01:25,900
+Which row is that?
+
+32
+00:01:25,950 --> 00:01:31,650
+Think with me.
+
+33
+00:01:31,700 --> 00:01:33,420
+Diving!
+
+34
+00:01:33,470 --> 00:01:34,170
+Your turn.
+
+35
+00:01:34,220 --> 00:01:36,260
+What activity is on at 5:30?
+
+36
+00:01:36,310 --> 00:01:37,890
+Diving, or water polo?
+
+37
+00:01:37,940 --> 00:01:41,310
+Pause the video and choose.
+
+38
+00:01:41,360 --> 00:01:42,960
+Diving.
+
+39
+00:01:43,010 --> 00:01:43,560
+One more.
+
+40
+00:01:43,610 --> 00:01:46,360
+How long is the diving lesson, in minutes?
+
+41
+00:01:46,410 --> 00:01:59,100
+Pause here if you need more time.
+
+42
+00:01:59,150 --> 00:02:01,220
+45 minutes!
+
+43
+00:02:01,270 --> 00:02:04,150
+Kiko said Improvers swim ends at 4:30.
+
+44
+00:02:04,200 --> 00:02:10,640
+Can you spot the mistake?
+
+45
+00:02:10,690 --> 00:02:13,070
+4:30 is in the Start column!
+
+46
+00:02:13,120 --> 00:02:16,060
+Improvers swim ends at 5:15.
+
+47
+00:02:16,110 --> 00:02:19,240
+Remember: check the row and the column.
+
+48
+00:02:19,290 --> 00:02:20,050
+Quick check.
+
+49
+00:02:20,100 --> 00:02:22,000
+When does Improvers swim end?
+
+50
+00:02:22,050 --> 00:02:25,210
+Pause the video and choose.
+
+51
+00:02:25,260 --> 00:02:27,220
+5:15!
+
+52
+00:02:27,270 --> 00:02:31,020
+School timetables tell us when maths and PE are.
+
+53
+00:02:31,070 --> 00:02:34,650
+Train timetables tell us when to catch the train.
+
+54
+00:02:34,700 --> 00:02:38,470
+If it leaves at 9:05, be there by 9 o'clock!
+
+55
+00:02:38,520 --> 00:02:42,290
+So my friend found her lesson on the timetable.
+
+56
+00:02:42,340 --> 00:02:45,050
+Improvers swim, from 4:30 to 5:15.
+
+57
+00:02:45,100 --> 00:02:48,030
+That's 45 minutes of swimming!
+
+58
+00:02:48,080 --> 00:02:50,720
+Timetables show what happens and when.
+
+59
+00:02:50,770 --> 00:02:51,760
+Splash!
+
+60
+00:02:51,810 --> 00:02:52,780
+Let's remember.
+
+61
+00:02:52,830 --> 00:02:56,060
+A timetable shows what happens and when.
+
+62
+00:02:56,110 --> 00:02:59,310
+Find the right row, then the right column.
+
+63
+00:02:59,360 --> 00:03:02,570
+Count on to find how long something lasts.
+
+64
+00:03:02,620 --> 00:03:08,750
+Well done, shining star! Now practise lesson 13.2 on Camday.
