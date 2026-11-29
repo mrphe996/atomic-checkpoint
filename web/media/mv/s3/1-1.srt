@@ -1,0 +1,307 @@
+1
+00:00:00,600 --> 00:00:02,230
+You are a shining star!
+
+2
+00:00:02,280 --> 00:00:03,100
+I'm Waddles.
+
+3
+00:00:03,150 --> 00:00:04,120
+Stage 3 Maths.
+
+4
+00:00:04,170 --> 00:00:07,550
+Lesson 1.1: Hundreds, tens and ones.
+
+5
+00:00:07,600 --> 00:00:09,780
+My friend Mia loves stickers!
+
+6
+00:00:09,830 --> 00:00:13,940
+She has 3 big sheets with 100 stickers on each.
+
+7
+00:00:13,990 --> 00:00:19,900
+She also has 4 strips with 10 stickers on each, and 6 loose stickers.
+
+8
+00:00:19,950 --> 00:00:22,010
+How many stickers does Mia have?
+
+9
+00:00:22,060 --> 00:00:25,520
+Pause the video and work it out.
+
+10
+00:00:25,570 --> 00:00:27,340
+First, let's remember.
+
+11
+00:00:27,390 --> 00:00:29,880
+46 is 4 tens and 6 ones.
+
+12
+00:00:29,930 --> 00:00:31,020
+Quick question.
+
+13
+00:00:31,070 --> 00:00:37,840
+How many tens are there in 70?
+
+14
+00:00:37,890 --> 00:00:38,100
+7!
+
+15
+00:00:38,150 --> 00:00:40,330
+70 is 7 tens.
+
+16
+00:00:40,380 --> 00:00:42,400
+Now big numbers have 3 digits.
+
+17
+00:00:42,450 --> 00:00:46,270
+Each digit has a value: hundreds, tens and ones.
+
+18
+00:00:46,320 --> 00:00:49,710
+Mia has 3 hundreds, 4 tens and 6 ones.
+
+19
+00:00:49,760 --> 00:00:52,880
+That is 300, plus 40, plus 6.
+
+20
+00:00:52,930 --> 00:00:54,740
+So Mia has 346 stickers!
+
+21
+00:00:54,790 --> 00:00:58,080
+We say: three hundred and forty-six.
+
+22
+00:00:58,130 --> 00:00:58,860
+Your turn.
+
+23
+00:00:58,910 --> 00:01:01,510
+What is the value of the 3 in 346?
+
+24
+00:01:01,560 --> 00:01:05,020
+Pause the video and answer.
+
+25
+00:01:05,070 --> 00:01:09,450
+It is 300, because the 3 is in the hundreds place.
+
+26
+00:01:09,500 --> 00:01:10,330
+Look at 508.
+
+27
+00:01:10,380 --> 00:01:14,980
+There are no tens, so we write a zero in the tens place.
+
+28
+00:01:15,030 --> 00:01:16,560
+508 is 500 plus 8.
+
+29
+00:01:16,610 --> 00:01:19,440
+Without the zero, it would be 58.
+
+30
+00:01:19,490 --> 00:01:22,790
+That is a very different number!
+
+31
+00:01:22,840 --> 00:01:23,960
+Watch me first.
+
+32
+00:01:24,010 --> 00:01:27,720
+I split 628 into hundreds, tens and ones.
+
+33
+00:01:27,770 --> 00:01:29,650
+6 hundreds is 600.
+
+34
+00:01:29,700 --> 00:01:31,040
+2 tens is 20.
+
+35
+00:01:31,090 --> 00:01:32,880
+8 ones is 8.
+
+36
+00:01:32,930 --> 00:01:37,090
+So 628 is 600 plus 20 plus 8.
+
+37
+00:01:37,140 --> 00:01:39,280
+Now let's do one together.
+
+38
+00:01:39,330 --> 00:01:41,940
+What is 10 more than 290?
+
+39
+00:01:41,990 --> 00:01:43,050
+We add 1 ten.
+
+40
+00:01:43,100 --> 00:01:46,040
+9 tens and 1 more ten make 10 tens.
+
+41
+00:01:46,090 --> 00:01:48,720
+And 10 tens is 1 hundred!
+
+42
+00:01:48,770 --> 00:01:52,570
+So 10 more than 290 is 300.
+
+43
+00:01:52,620 --> 00:01:53,240
+Your turn.
+
+44
+00:01:53,290 --> 00:01:55,990
+Write seven hundred and nine as a number.
+
+45
+00:01:56,040 --> 00:01:59,200
+Pause the video and answer.
+
+46
+00:01:59,250 --> 00:02:01,740
+7 hundreds, no tens, and 9 ones.
+
+47
+00:02:01,790 --> 00:02:05,300
+We need a zero in the tens place: 709.
+
+48
+00:02:05,350 --> 00:02:06,040
+One more.
+
+49
+00:02:06,090 --> 00:02:08,440
+What is 200, plus 30, plus 5?
+
+50
+00:02:08,490 --> 00:02:21,720
+Pause here if you need more time.
+
+51
+00:02:21,770 --> 00:02:22,120
+235!
+
+52
+00:02:22,170 --> 00:02:25,680
+2 hundreds, 3 tens and 5 ones.
+
+53
+00:02:25,730 --> 00:02:29,700
+My friend Kiko wrote six hundred and four like this: 64.
+
+54
+00:02:29,750 --> 00:02:36,050
+Can you spot the mistake?
+
+55
+00:02:36,100 --> 00:02:37,740
+64 is only sixty-four!
+
+56
+00:02:37,790 --> 00:02:39,820
+Six hundred needs 3 digits.
+
+57
+00:02:39,870 --> 00:02:43,990
+There are no tens, so we put a zero there: 604.
+
+58
+00:02:44,040 --> 00:02:48,420
+Remember: every place needs a digit, even when it is zero.
+
+59
+00:02:48,470 --> 00:02:49,430
+Quick check.
+
+60
+00:02:49,480 --> 00:02:51,550
+What is 10 more than 395?
+
+61
+00:02:51,600 --> 00:02:55,230
+Pause the video and answer.
+
+62
+00:02:55,280 --> 00:02:55,640
+405.
+
+63
+00:02:55,690 --> 00:03:02,050
+9 tens and 1 more ten make 1 hundred, so 395 becomes 405.
+
+64
+00:03:02,100 --> 00:03:04,820
+Three-digit numbers are all around us.
+
+65
+00:03:04,870 --> 00:03:08,510
+A house can be number 125 on a long street.
+
+66
+00:03:08,560 --> 00:03:11,760
+A storybook can have 248 pages.
+
+67
+00:03:11,810 --> 00:03:15,720
+And at the cinema, there might be 306 seats.
+
+68
+00:03:15,770 --> 00:03:18,610
+So how many stickers does Mia have?
+
+69
+00:03:18,660 --> 00:03:21,080
+3 hundreds, 4 tens and 6 ones.
+
+70
+00:03:21,130 --> 00:03:22,700
+346 stickers!
+
+71
+00:03:22,750 --> 00:03:26,290
+Then Grandma gives her one more strip of 10.
+
+72
+00:03:26,340 --> 00:03:28,140
+Now she has 356!
+
+73
+00:03:28,190 --> 00:03:29,220
+Let's remember.
+
+74
+00:03:29,270 --> 00:03:32,990
+A 3-digit number has hundreds, tens and ones.
+
+75
+00:03:33,040 --> 00:03:37,050
+346 is 300, plus 40, plus 6.
+
+76
+00:03:37,100 --> 00:03:41,080
+And a zero holds an empty place, like in 508.
+
+77
+00:03:41,130 --> 00:03:46,950
+Well done, shining star! Now practise lesson 1.1 on Camday.

@@ -9,7 +9,58 @@ MATH = lambda html, **k: dict(a="math", html=html, **k)
 F = lambda a, b: f"$$\\tfrac{{{a}}}{{{b}}}$$"
 BAR = lambda n, k, y, **o: dict(a="bar", n=n, k=k, x=o.pop("x", 300), y=y, w=o.pop("w", 600), h=o.pop("h", 66), **o)
 
+from maths_video.prim import EMO, PAUSE, TICK, CROSS, S, SC, TABLE, ROW, GREEN, RED
+
+D = lambda a, b: f"$$\\dfrac{{{a}}}{{{b}}}$$"   # a fraction on its own, full size
+
 VIDEOS = {}
+
+VIDEOS["6.1"] = [
+    SC("story", "Sharing a sandwich",
+       S("Two friends share a sandwich. One of them cuts it into a big piece and a small piece.", EMO("🥪", 100, 180, 90), BAR(1, 0, 200, x=320, w=500), dict(a="line", x1=700, y1=180, y2=290, color=RED, at=2.4), T("big", x=480, y=300, at=2.6), T("small", x=730, y=300, at=2.6)),
+       S("Is each piece a half? Pause the video and choose.", pause="6.1-k1", do=[PAUSE("A big piece and a small piece. Is each piece a half? Yes or no?")])),
+    SC("recall", "Halves",
+       S("Let's remember. A half is one of 2 equal parts.", BAR(2, 1, 190, shade=1.4), MATH(D(1, 2), x=180, y=196, at=1.6)),
+       S("Quick question. How many halves make a whole?", T("How many halves make a whole?", x=80, y=320, id="q"), wait=4),
+       S("2! Two halves make a whole.", TICK("q"), B("2", x=620, y=312, color=GREEN))),
+    SC("idea", "Equal parts",
+       S("A fraction is part of a whole that is split into equal parts. This bar has 4 equal parts.", BAR(4, 0, 190)),
+       S("3 parts are shaded. We write 3 over 4. We say three quarters.", BAR(4, 3, 190, shade=0.4), MATH(D(3, 4), x=180, y=196, at=2.0)),
+       S("The bottom number tells us how many equal parts there are. The top number tells us how many are shaded.", T("bottom: **equal parts** · top: **shaded parts**", x=80, y=320)),
+       S("Your turn. This bar has 4 equal parts, and 3 are shaded. What fraction is shaded? Pause the video and answer.", pause="6.1-k2", do=[PAUSE("4 equal parts, 3 shaded. What fraction is shaded?")]),
+       S("Three quarters!", MATH(D(3, 4), x=80, y=410, color=GREEN))),
+    SC("idea", "Fraction names",
+       S("When the top number is 1, we call it a unit fraction. One half, one third, one quarter, one fifth.", TABLE(["Equal parts", "One part", "Name"], [["2", "1/2", "half"], ["3", "1/3", "third"], ["4", "1/4", "quarter"], ["5", "1/5", "fifth"]], "t", x=80, y=170), ROW("t", 0, at=2.4), ROW("t", 1, at=3.0), ROW("t", 2, at=3.6), ROW("t", 3, at=4.2)),
+       S("Two thirds, three quarters and four fifths have more than 1 on top. They are non-unit fractions.", MATH(f"{D(2, 3)}   {D(3, 4)}   {D(4, 5)}", x=600, y=240))),
+    SC("ido", "Watch me: tenths",
+       S("Watch me. This bar has 10 equal parts. 7 are shaded.", BAR(10, 7, 190, w=640, shade=1.0)),
+       S("10 equal parts, so the bottom number is 10. 7 shaded, so the top number is 7. Seven tenths!", MATH(D(7, 10), x=80, y=320, color=GREEN))),
+    SC("wedo", "Together: not shaded",
+       S("Let's do one together. A bar has 4 equal parts, and 1 is shaded. What fraction is not shaded?", BAR(4, 1, 190, shade=1.4)),
+       S("4 parts take away 1 shaded part leaves how many? Think with me.", MATH("4 − 1 = ?", x=80, y=320), wait=4),
+       S("3! So three quarters is not shaded.", MATH(D(3, 4), x=80, y=400, color=GREEN))),
+    SC("youtry", "Your turn",
+       S("Your turn. A bar has 10 equal parts, and 7 are shaded. What fraction is shaded? Pause the video and answer.", pause="6.1-k3", do=[PAUSE("10 equal parts, 7 shaded. What fraction?")]),
+       S("Seven tenths.", MATH(D(7, 10), x=80, y=180, color=GREEN)),
+       S("One more. 5 equal parts, and 1 is shaded. What fraction is not shaded? Pause here if you need more time.", BAR(5, 1, 280, shade=0.6), T("not shaded?", x=80, y=380, id="q"), wait=10),
+       S("Four fifths! 5 take away 1 is 4.", TICK("q"), MATH(D(4, 5), x=360, y=370, color=GREEN))),
+    SC("error", "Spot the mistake",
+       S("Kiko cut the sandwich into a big piece and a small piece. He said: 2 pieces, so each piece is a half. Can you spot the mistake?", BAR(1, 0, 190, x=320, w=500), dict(a="line", x1=700, y1=170, y2=280, color=RED), T("2 pieces, so each is a half", x=80, y=300, id="bad"), wait=4),
+       S("The pieces are not equal! Halves must be the same size.", CROSS("bad"), BAR(2, 0, 380, x=320, w=500), T("equal halves", x=420, y=470, color=GREEN)),
+       S("Remember: fractions need equal parts.", B("Fractions need equal parts.", x=80, y=530, color=RED)),
+       S("Quick check. 4 equal parts, and 1 is shaded. What fraction is not shaded? Pause the video and answer.", pause="6.1-k4", do=[PAUSE("Quick check: 4 equal parts, 1 shaded. What fraction is NOT shaded?")]),
+       S("Three quarters.", MATH(D(3, 4), x=860, y=300, color=GREEN))),
+    SC("life", "In real life",
+       S("A pizza cut into 8 equal slices. You eat 3. You ate three eighths of the pizza!", EMO("🍕", 100, 180, 90), MATH(D(3, 8), x=240, y=200)),
+       S("A chocolate bar has 6 equal pieces. You share 1 piece with a friend. That's one sixth!", EMO("🍫", 100, 310, 90), MATH(D(1, 6), x=240, y=330))),
+    SC("story", "Back to the sandwich",
+       S("So, were the big and small pieces halves? No! Halves must be equal.", BAR(1, 0, 190, x=320, w=500), dict(a="line", x1=700, y1=170, y2=280, color=RED)),
+       S("Cut the sandwich down the middle, and each friend gets a fair half.", BAR(2, 1, 330, x=320, w=500, color="#F2B880", shade=0.6), MATH(D(1, 2), x=200, y=336, color=GREEN))),
+    SC("summary", "Remember",
+       S("Let's remember. A fraction is part of a whole split into equal parts.", T("Fractions need **equal parts**.", x=80, y=180)),
+       S("The bottom number is the number of equal parts. The top number is how many we take.", T("bottom: **parts** · top: **taken**", x=80, y=250)),
+       S("Unit fractions have 1 on top.", T("**Unit fractions**: 1 on top.", x=80, y=320))),
+]
 
 VIDEOS["6.2"] = [
     dict(kind="story", title="Two chocolate bars", steps=[

@@ -1,0 +1,315 @@
+1
+00:00:00,600 --> 00:00:02,280
+You are a shining star!
+
+2
+00:00:02,330 --> 00:00:03,190
+I'm Waddles.
+
+3
+00:00:03,240 --> 00:00:04,240
+Stage 3 Maths.
+
+4
+00:00:04,290 --> 00:00:06,850
+Lesson 2.2: Subtraction.
+
+5
+00:00:06,900 --> 00:00:09,780
+Our library has 365 books.
+
+6
+00:00:09,830 --> 00:00:13,030
+Today, 142 books are borrowed.
+
+7
+00:00:13,080 --> 00:00:15,620
+How many books are left on the shelves?
+
+8
+00:00:15,670 --> 00:00:19,150
+Pause the video and work it out.
+
+9
+00:00:19,200 --> 00:00:20,590
+Let's remember.
+
+10
+00:00:20,640 --> 00:00:23,270
+60 take away 20 is 40.
+
+11
+00:00:23,320 --> 00:00:24,590
+Quick question.
+
+12
+00:00:24,640 --> 00:00:31,250
+What is 58 take away 23?
+
+13
+00:00:31,300 --> 00:00:33,020
+35!
+
+14
+00:00:33,070 --> 00:00:40,260
+To work out 365 take away 142, take away the hundreds, then the tens, then the ones.
+
+15
+00:00:40,310 --> 00:00:43,120
+365 take away 100 is 265.
+
+16
+00:00:43,170 --> 00:00:45,760
+Then take away 40: 225.
+
+17
+00:00:45,810 --> 00:00:48,830
+Then take away 2: 223.
+
+18
+00:00:48,880 --> 00:00:51,500
+So 223 books are left.
+
+19
+00:00:51,550 --> 00:00:53,890
+Adding undoes taking away.
+
+20
+00:00:53,940 --> 00:00:58,660
+So we can check: 223 plus 142 should give 365.
+
+21
+00:00:58,710 --> 00:00:59,540
+Your turn.
+
+22
+00:00:59,590 --> 00:01:01,380
+What is 223 plus 142?
+
+23
+00:01:01,430 --> 00:01:05,160
+Pause the video and answer.
+
+24
+00:01:05,210 --> 00:01:05,460
+365!
+
+25
+00:01:05,510 --> 00:01:10,430
+That's the number we started with, so our answer is right.
+
+26
+00:01:10,480 --> 00:01:14,170
+Watch me do 61 take away 47 by counting on.
+
+27
+00:01:14,220 --> 00:01:15,940
+I start at 47.
+
+28
+00:01:15,990 --> 00:01:17,830
+47 to 50 is 3.
+
+29
+00:01:17,880 --> 00:01:20,390
+50 to 61 is 11.
+
+30
+00:01:20,440 --> 00:01:22,250
+3 plus 11 is 14.
+
+31
+00:01:22,300 --> 00:01:25,710
+So 61 take away 47 is 14.
+
+32
+00:01:25,760 --> 00:01:28,880
+Let's do 83 take away 29 together.
+
+33
+00:01:28,930 --> 00:01:30,190
+29 is near 30.
+
+34
+00:01:30,240 --> 00:01:33,080
+So first we take away 30.
+
+35
+00:01:33,130 --> 00:01:35,060
+But we took away 1 too many.
+
+36
+00:01:35,110 --> 00:01:37,610
+So do we add 1 back, or take 1 more?
+
+37
+00:01:37,660 --> 00:01:43,150
+Think with me.
+
+38
+00:01:43,200 --> 00:01:44,630
+We add 1 back!
+
+39
+00:01:44,680 --> 00:01:46,860
+53 plus 1 is 54.
+
+40
+00:01:46,910 --> 00:01:47,660
+Your turn.
+
+41
+00:01:47,710 --> 00:01:49,570
+What is 61 take away 47?
+
+42
+00:01:49,620 --> 00:01:53,120
+Pause the video and answer.
+
+43
+00:01:53,170 --> 00:01:53,420
+14.
+
+44
+00:01:53,470 --> 00:01:58,620
+Count on from 47: 3 to get to 50, then 11 more.
+
+45
+00:01:58,670 --> 00:01:59,280
+One more.
+
+46
+00:01:59,330 --> 00:02:01,050
+What is 72 take away 68?
+
+47
+00:02:01,100 --> 00:02:04,070
+Hint: the numbers are close, so count on.
+
+48
+00:02:04,120 --> 00:02:17,050
+Pause here if you need more time.
+
+49
+00:02:17,100 --> 00:02:17,290
+4!
+
+50
+00:02:17,340 --> 00:02:20,890
+From 68, count 69, 70, 71, 72.
+
+51
+00:02:20,940 --> 00:02:22,520
+That's 4.
+
+52
+00:02:22,570 --> 00:02:24,540
+Kiko did 52 take away 18.
+
+53
+00:02:24,590 --> 00:02:27,350
+For the ones, he did 8 take away 2.
+
+54
+00:02:27,400 --> 00:02:28,160
+He got 46.
+
+55
+00:02:28,210 --> 00:02:34,720
+Can you spot the mistake?
+
+56
+00:02:34,770 --> 00:02:37,630
+We can't swap the numbers round!
+
+57
+00:02:37,680 --> 00:02:42,370
+Count on instead: 18 to 20 is 2, and 20 to 52 is 32.
+
+58
+00:02:42,420 --> 00:02:43,830
+That's 34.
+
+59
+00:02:43,880 --> 00:02:47,830
+Remember: you can't swap the numbers in a take-away.
+
+60
+00:02:47,880 --> 00:02:48,810
+Quick check.
+
+61
+00:02:48,860 --> 00:02:50,770
+What is 52 take away 18?
+
+62
+00:02:50,820 --> 00:02:54,360
+Pause the video and answer.
+
+63
+00:02:54,410 --> 00:02:54,760
+34.
+
+64
+00:02:54,810 --> 00:02:56,630
+Well done!
+
+65
+00:02:56,680 --> 00:03:00,280
+You have 50 dollars saved, and a toy costs 35.
+
+66
+00:03:00,330 --> 00:03:03,300
+You still have 15 dollars left!
+
+67
+00:03:03,350 --> 00:03:04,920
+A bus has 40 seats.
+
+68
+00:03:04,970 --> 00:03:06,370
+26 people get on.
+
+69
+00:03:06,420 --> 00:03:08,510
+How many seats are empty?
+
+70
+00:03:08,560 --> 00:03:09,310
+14!
+
+71
+00:03:09,360 --> 00:03:12,870
+So how many books are on the shelves?
+
+72
+00:03:12,920 --> 00:03:15,830
+365 take away 142 is 223.
+
+73
+00:03:15,880 --> 00:03:19,810
+And we checked it: 223 plus 142 is 365.
+
+74
+00:03:19,860 --> 00:03:21,180
+Perfect!
+
+75
+00:03:21,230 --> 00:03:22,190
+Let's remember.
+
+76
+00:03:22,240 --> 00:03:25,920
+Take away hundreds, tens and ones, or count on.
+
+77
+00:03:25,970 --> 00:03:29,770
+When a number is near a ten, use the ten and fix it.
+
+78
+00:03:29,820 --> 00:03:31,980
+And check by adding!
+
+79
+00:03:32,030 --> 00:03:38,030
+Well done, shining star! Now practise lesson 2.2 on Camday.

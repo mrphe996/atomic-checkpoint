@@ -37,11 +37,11 @@
     const svg = svgEl('svg', { width: W, height: H, class: 'layer' }); scene.box.append(svg);
     const line = svgEl('line', { x1: x0 - 20, y1: y, x2: x1 + 20, y2: y, stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' }); svg.append(line);
     const len = x1 - x0 + 40; line.style.strokeDasharray = len; anim(line, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], t, 0.8);
-    for (let v = mn; v <= mx; v++) {
+    for (let v = mn; v <= mx; v += a.step || 1) {
       const g = svgEl('g', {}); svg.append(g);
       g.append(svgEl('line', { x1: sx(v), y1: y - 10, x2: sx(v), y2: y + 10, stroke: v === 0 ? INK : GREY, 'stroke-width': v === 0 ? 4 : 2 }));
-      if (!a.every || v % a.every === 0) { const tx = svgEl('text', { x: sx(v), y: y + 40, 'text-anchor': 'middle', class: 'nlt' + (v === 0 ? ' zero' : '') }); tx.textContent = v < 0 ? '−' + (-v) : v; g.append(tx); }
-      appear(g, t + 0.3 + (v - mn) * 0.03, 0.3, 'translateY(6px)');
+      if (!a.every || v % a.every === 0) { const tx = svgEl('text', { x: sx(v), y: y + 40, 'text-anchor': 'middle', class: 'nlt' + (v === 0 ? ' zero' : '') }); tx.textContent = a.hour != null ? (a.hour + Math.floor(v / 60)) + ':' + String(v % 60).padStart(2, '0') : v < 0 ? '−' + (-v) : v; g.append(tx); }   // a.hour: minutes after that hour, shown as clock times
+      appear(g, t + 0.3 + (v - mn) / (a.step || 1) * 0.03, 0.3, 'translateY(6px)');
     }
     scene.nl[a.id] = { svg, sx, y };
   }
@@ -105,6 +105,22 @@
     for (let i = 0; i < n; i++) g.append(svgEl('rect', { x: x + i * w / n, y, width: w / n, height: h, fill: 'none', stroke: INK, 'stroke-width': 4 }));
     if (a.out) hide(g, t + a.out);
   }
+  function grid(scene, a, t) {
+    // squares of a.size px at (a.x, a.y): every cell of a.cols × a.rows, or only a.cells [[col, row], …]; they pop in row by row
+    const svg = svgEl('svg', { width: W, height: H, class: 'layer' }), z = a.size || 50; scene.box.append(svg);
+    const cells = a.cells || [...Array(a.rows)].flatMap((_, r) => [...Array(a.cols)].map((_, c) => [c, r]));
+    cells.forEach(([c, r]) => { const q = svgEl('rect', { x: a.x + c * z, y: a.y + r * z, width: z, height: z, fill: a.color || '#DCE8FB', stroke: INK, 'stroke-width': 3 }); svg.append(q); appear(q, t + r * 0.12, 0.3, 'scale(.6)'); if (a.out) hide(q, t + a.out); });
+  }
+  function venn(scene, a, t) {
+    // two overlapping circles labelled a.left / a.right inside a box (outside = neither rule)
+    const x = a.x || 360, y = a.y || 150, svg = svgEl('svg', { width: W, height: H, class: 'layer' }); scene.box.append(svg);
+    const g = svgEl('g', {}); svg.append(g); appear(g, t, 0.5, 'scale(.9)');
+    g.append(svgEl('rect', { x, y, width: 600, height: 380, rx: 18, fill: '#fff', stroke: INK, 'stroke-width': 3 }));
+    [[x + 220, a.left, '#F2B880'], [x + 380, a.right, '#9EC1F2']].forEach(([cx, lab, c]) => {
+      g.append(svgEl('circle', { cx, cy: y + 200, r: 150, fill: c, 'fill-opacity': 0.45, stroke: INK, 'stroke-width': 3 }));
+      const tx = svgEl('text', { x: cx + (cx < x + 300 ? -60 : 60), y: y + 36, 'text-anchor': 'middle', class: 'nll', fill: INK }); tx.textContent = lab; g.append(tx);
+    });
+  }
   function line(scene, a, t) {
     const svg = svgEl('svg', { width: W, height: H, class: 'layer' }); scene.box.append(svg);
     const l = svgEl('line', { x1: a.x1, y1: a.y1, x2: a.x2 != null ? a.x2 : a.x1, y2: a.y2, stroke: a.color || RED, 'stroke-width': 5, 'stroke-dasharray': '12 10' }); svg.append(l);
@@ -159,6 +175,8 @@
       else if (a.a === 'fig') fig(S, a, t);
       else if (a.a === 'bar') bar(S, a, t);
       else if (a.a === 'line') line(S, a, t);
+      else if (a.a === 'grid') grid(S, a, t);
+      else if (a.a === 'venn') venn(S, a, t);
       else if (a.a === 'pausecard') { const bd = div('backdrop'); box.append(bd); anim(bd, [{ opacity: 0 }, { opacity: 1 }], t, 0.4); const n = div('pausecard', `<div class="pc-ic">⏸</div><div><b>Your turn</b><p>${tex(a.html)}</p><small>The video stops so you can answer.</small></div>`); box.append(n); appear(n, t, 0.6, 'scale(.85)'); if (st.next) { hide(n, st.next - 0.3); hide(bd, st.next - 0.3); } }
       else if (a.a === 'emoji') { const n = div('emoji', a.html, { left: a.x + 'px', top: a.y + 'px', fontSize: (a.size || 90) + 'px' }); box.append(n); anim(n, [{ opacity: 0, transform: 'scale(.3) rotate(-20deg)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: 1, transform: 'scale(1)' }], t, 0.7); if (a.out) hide(n, t + a.out); }
     }));

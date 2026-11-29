@@ -58462,6 +58462,2010 @@
    },
    "up": false,
    "burned": true
+  },
+  "1.1": {
+   "src": "media/mv/s3/1-1.mp4",
+   "poster": "media/mv/s3/1-1_poster.jpg",
+   "srt": "media/mv/s3/1-1.srt",
+   "dur": 227.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.28,
+     "I'm Waddles."
+    ],
+    [
+     3.15,
+     "Stage 3 Maths."
+    ],
+    [
+     4.17,
+     "Lesson 1.1: Hundreds, tens and ones."
+    ],
+    [
+     7.6,
+     "My friend Mia loves stickers!"
+    ],
+    [
+     9.83,
+     "She has 3 big sheets with 100 stickers on each."
+    ],
+    [
+     13.99,
+     "She also has 4 strips with 10 stickers on each, and 6 loose stickers."
+    ],
+    [
+     19.95,
+     "How many stickers does Mia have?"
+    ],
+    [
+     22.06,
+     "Pause the video and work it out."
+    ],
+    [
+     25.57,
+     "First, let's remember."
+    ],
+    [
+     27.39,
+     "46 is 4 tens and 6 ones."
+    ],
+    [
+     29.93,
+     "Quick question."
+    ],
+    [
+     31.07,
+     "How many tens are there in 70?"
+    ],
+    [
+     37.89,
+     "7!"
+    ],
+    [
+     38.15,
+     "70 is 7 tens."
+    ],
+    [
+     40.38,
+     "Now big numbers have 3 digits."
+    ],
+    [
+     42.45,
+     "Each digit has a value: hundreds, tens and ones."
+    ],
+    [
+     46.32,
+     "Mia has 3 hundreds, 4 tens and 6 ones."
+    ],
+    [
+     49.76,
+     "That is 300, plus 40, plus 6."
+    ],
+    [
+     52.93,
+     "So Mia has 346 stickers!"
+    ],
+    [
+     54.79,
+     "We say: three hundred and forty-six."
+    ],
+    [
+     58.13,
+     "Your turn."
+    ],
+    [
+     58.91,
+     "What is the value of the 3 in 346?"
+    ],
+    [
+     61.56,
+     "Pause the video and answer."
+    ],
+    [
+     65.07,
+     "It is 300, because the 3 is in the hundreds place."
+    ],
+    [
+     69.5,
+     "Look at 508."
+    ],
+    [
+     70.38,
+     "There are no tens, so we write a zero in the tens place."
+    ],
+    [
+     75.03,
+     "508 is 500 plus 8."
+    ],
+    [
+     76.61,
+     "Without the zero, it would be 58."
+    ],
+    [
+     79.49,
+     "That is a very different number!"
+    ],
+    [
+     82.84,
+     "Watch me first."
+    ],
+    [
+     84.01,
+     "I split 628 into hundreds, tens and ones."
+    ],
+    [
+     87.77,
+     "6 hundreds is 600."
+    ],
+    [
+     89.7,
+     "2 tens is 20."
+    ],
+    [
+     91.09,
+     "8 ones is 8."
+    ],
+    [
+     92.93,
+     "So 628 is 600 plus 20 plus 8."
+    ],
+    [
+     97.14,
+     "Now let's do one together."
+    ],
+    [
+     99.33,
+     "What is 10 more than 290?"
+    ],
+    [
+     101.99,
+     "We add 1 ten."
+    ],
+    [
+     103.1,
+     "9 tens and 1 more ten make 10 tens."
+    ],
+    [
+     106.09,
+     "And 10 tens is 1 hundred!"
+    ],
+    [
+     108.77,
+     "So 10 more than 290 is 300."
+    ],
+    [
+     112.62,
+     "Your turn."
+    ],
+    [
+     113.29,
+     "Write seven hundred and nine as a number."
+    ],
+    [
+     116.04,
+     "Pause the video and answer."
+    ],
+    [
+     119.25,
+     "7 hundreds, no tens, and 9 ones."
+    ],
+    [
+     121.79,
+     "We need a zero in the tens place: 709."
+    ],
+    [
+     125.35,
+     "One more."
+    ],
+    [
+     126.09,
+     "What is 200, plus 30, plus 5?"
+    ],
+    [
+     128.49,
+     "Pause here if you need more time."
+    ],
+    [
+     141.77,
+     "235!"
+    ],
+    [
+     142.17,
+     "2 hundreds, 3 tens and 5 ones."
+    ],
+    [
+     145.73,
+     "My friend Kiko wrote six hundred and four like this: 64."
+    ],
+    [
+     149.75,
+     "Can you spot the mistake?"
+    ],
+    [
+     156.1,
+     "64 is only sixty-four!"
+    ],
+    [
+     157.79,
+     "Six hundred needs 3 digits."
+    ],
+    [
+     159.87,
+     "There are no tens, so we put a zero there: 604."
+    ],
+    [
+     164.04,
+     "Remember: every place needs a digit, even when it is zero."
+    ],
+    [
+     168.47,
+     "Quick check."
+    ],
+    [
+     169.48,
+     "What is 10 more than 395?"
+    ],
+    [
+     171.6,
+     "Pause the video and answer."
+    ],
+    [
+     175.28,
+     "405."
+    ],
+    [
+     175.69,
+     "9 tens and 1 more ten make 1 hundred, so 395 becomes 405."
+    ],
+    [
+     182.1,
+     "Three-digit numbers are all around us."
+    ],
+    [
+     184.87,
+     "A house can be number 125 on a long street."
+    ],
+    [
+     188.56,
+     "A storybook can have 248 pages."
+    ],
+    [
+     191.81,
+     "And at the cinema, there might be 306 seats."
+    ],
+    [
+     195.77,
+     "So how many stickers does Mia have?"
+    ],
+    [
+     198.66,
+     "3 hundreds, 4 tens and 6 ones."
+    ],
+    [
+     201.13,
+     "346 stickers!"
+    ],
+    [
+     202.75,
+     "Then Grandma gives her one more strip of 10."
+    ],
+    [
+     206.34,
+     "Now she has 356!"
+    ],
+    [
+     208.19,
+     "Let's remember."
+    ],
+    [
+     209.27,
+     "A 3-digit number has hundreds, tens and ones."
+    ],
+    [
+     213.04,
+     "346 is 300, plus 40, plus 6."
+    ],
+    [
+     217.1,
+     "And a zero holds an empty place, like in 508."
+    ],
+    [
+     221.13,
+     "Well done, shining star! Now practise lesson 1.1 on Camday."
+    ]
+   ],
+   "times": {
+    "1.1-k1": 24.52,
+    "1.1-k2": 64.02,
+    "1.1-k3": 118.2,
+    "1.1-k4": 174.23
+   },
+   "up": false,
+   "burned": true
+  },
+  "1.3": {
+   "src": "media/mv/s3/1-3.mp4",
+   "poster": "media/mv/s3/1-3_poster.jpg",
+   "srt": "media/mv/s3/1-3.srt",
+   "dur": 224.88,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.32,
+     "I'm Waddles."
+    ],
+    [
+     3.21,
+     "Stage 3 Maths."
+    ],
+    [
+     4.25,
+     "Lesson 1.3: Estimating and rounding."
+    ],
+    [
+     7.74,
+     "Look at this jar."
+    ],
+    [
+     9.15,
+     "It has 287 marbles inside!"
+    ],
+    [
+     11.87,
+     "My friend guesses there are about 300."
+    ],
+    [
+     15.36,
+     "Is that a good guess?"
+    ],
+    [
+     17.29,
+     "Is 287 closer to 200 or to 300?"
+    ],
+    [
+     20.69,
+     "Pause the video and choose."
+    ],
+    [
+     23.97,
+     "Let's remember how to count in tens."
+    ],
+    [
+     27.56,
+     "280, 290, 300."
+    ],
+    [
+     29.51,
+     "Quick question."
+    ],
+    [
+     30.68,
+     "What comes after 290 when we count in tens?"
+    ],
+    [
+     38.58,
+     "300!"
+    ],
+    [
+     40.57,
+     "Rounding means finding the nearest ten."
+    ],
+    [
+     44.3,
+     "287 is between 280 and 290."
+    ],
+    [
+     47.43,
+     "Look at the ones digit."
+    ],
+    [
+     49.05,
+     "5 or more, we round up."
+    ],
+    [
+     50.67,
+     "4 or less, we round down."
+    ],
+    [
+     52.98,
+     "287 has 7 ones."
+    ],
+    [
+     54.43,
+     "7 is 5 or more, so we round up to 290."
+    ],
+    [
+     58.66,
+     "Your turn."
+    ],
+    [
+     59.48,
+     "What is 287 to the nearest 10?"
+    ],
+    [
+     61.94,
+     "Pause the video and answer."
+    ],
+    [
+     65.55,
+     "To round to the nearest hundred, look at the tens digit."
+    ],
+    [
+     69.91,
+     "287 has 8 tens."
+    ],
+    [
+     71.07,
+     "That is 5 or more, so we round up to 300."
+    ],
+    [
+     74.81,
+     "So about 300 was a good guess!"
+    ],
+    [
+     77.91,
+     "Watch me round 463 to the nearest 10."
+    ],
+    [
+     81.62,
+     "It is between 460 and 470."
+    ],
+    [
+     84.78,
+     "The ones digit is 3."
+    ],
+    [
+     86.43,
+     "3 is 4 or less, so I round down to 460."
+    ],
+    [
+     90.19,
+     "Let's round 751 to the nearest hundred together."
+    ],
+    [
+     93.85,
+     "Which two hundreds is it between?"
+    ],
+    [
+     99.92,
+     "700 and 800."
+    ],
+    [
+     100.94,
+     "Now look at the tens digit."
+    ],
+    [
+     103.23,
+     "It is 5."
+    ],
+    [
+     103.91,
+     "Up or down?"
+    ],
+    [
+     104.85,
+     "Think with me."
+    ],
+    [
+     110.59,
+     "5 or more goes up."
+    ],
+    [
+     112.34,
+     "So 751 rounds up to 800."
+    ],
+    [
+     115.22,
+     "Your turn."
+    ],
+    [
+     116.06,
+     "What is 751 to the nearest 100?"
+    ],
+    [
+     118.68,
+     "Pause the video and answer."
+    ],
+    [
+     122.36,
+     "800!"
+    ],
+    [
+     122.75,
+     "Did you get it?"
+    ],
+    [
+     124.79,
+     "One more."
+    ],
+    [
+     125.48,
+     "Round 349 to the nearest hundred."
+    ],
+    [
+     128.01,
+     "Pause here if you need more time."
+    ],
+    [
+     141.09,
+     "300."
+    ],
+    [
+     141.5,
+     "349 has 4 tens, so we round down."
+    ],
+    [
+     145.44,
+     "Kiko rounded 145 to the nearest 10."
+    ],
+    [
+     148.36,
+     "He said 5 rounds down, so the answer is 140."
+    ],
+    [
+     152.02,
+     "Can you spot the mistake?"
+    ],
+    [
+     158.65,
+     "5 always rounds up!"
+    ],
+    [
+     160.53,
+     "So 145 rounds up to 150."
+    ],
+    [
+     163.46,
+     "Remember: 5 or more goes up."
+    ],
+    [
+     166.09,
+     "Quick check."
+    ],
+    [
+     167.09,
+     "What is 145 to the nearest 10?"
+    ],
+    [
+     169.59,
+     "Pause the video and answer."
+    ],
+    [
+     173.24,
+     "150."
+    ],
+    [
+     173.76,
+     "Well done!"
+    ],
+    [
+     175.63,
+     "We round when we don't need an exact number."
+    ],
+    [
+     179.04,
+     "198 people came to the school show."
+    ],
+    [
+     181.75,
+     "We can say about 200 people."
+    ],
+    [
+     184.47,
+     "At the shop, a toy costs 198 dollars and a game costs 304."
+    ],
+    [
+     189.72,
+     "Together, that's about 200 plus 300, so about 500 dollars."
+    ],
+    [
+     195.52,
+     "So, was about 300 a good guess for 287 marbles?"
+    ],
+    [
+     200.21,
+     "Yes!"
+    ],
+    [
+     200.61,
+     "287 rounds to 300."
+    ],
+    [
+     202.96,
+     "It is much closer to 300 than to 200."
+    ],
+    [
+     206.31,
+     "Great guess!"
+    ],
+    [
+     207.95,
+     "Let's remember."
+    ],
+    [
+     208.99,
+     "To round to the nearest 10, look at the ones."
+    ],
+    [
+     212.67,
+     "To round to the nearest 100, look at the tens."
+    ],
+    [
+     216.71,
+     "And 5 or more goes up!"
+    ],
+    [
+     218.87,
+     "Well done, shining star! Now practise lesson 1.3 on Camday."
+    ]
+   ],
+   "times": {
+    "1.3-k1": 22.92,
+    "1.3-k2": 64.5,
+    "1.3-k3": 121.31,
+    "1.3-k4": 172.19
+   },
+   "up": false,
+   "burned": true
+  },
+  "1.2": {
+   "src": "media/mv/s3/1-2.mp4",
+   "poster": "media/mv/s3/1-2_poster.jpg",
+   "srt": "media/mv/s3/1-2.srt",
+   "dur": 250.4,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.34,
+     "I'm Waddles."
+    ],
+    [
+     3.25,
+     "Stage 3 Maths."
+    ],
+    [
+     4.31,
+     "Lesson 1.2: Comparing and ordering."
+    ],
+    [
+     7.75,
+     "Two classes are growing beans."
+    ],
+    [
+     10.16,
+     "Class A grew 428 beans."
+    ],
+    [
+     12.56,
+     "Class B grew 482 beans."
+    ],
+    [
+     15.24,
+     "Which class grew more beans?"
+    ],
+    [
+     17.19,
+     "Pause the video and choose."
+    ],
+    [
+     20.47,
+     "Let's remember."
+    ],
+    [
+     21.68,
+     "70 is bigger than 40, because 7 tens is more than 4 tens."
+    ],
+    [
+     26.83,
+     "Quick question."
+    ],
+    [
+     28.16,
+     "Which is bigger, 59 or 61?"
+    ],
+    [
+     35.03,
+     "61!"
+    ],
+    [
+     35.31,
+     "6 tens is more than 5 tens."
+    ],
+    [
+     38.38,
+     "To compare big numbers, start with the hundreds."
+    ],
+    [
+     42.43,
+     "428 and 482 both have 4 hundreds."
+    ],
+    [
+     45.76,
+     "The hundreds are the same, so we look at the tens."
+    ],
+    [
+     49.14,
+     "2 tens is less than 8 tens."
+    ],
+    [
+     51.51,
+     "So 428 is less than 482."
+    ],
+    [
+     53.72,
+     "Class B grew more beans!"
+    ],
+    [
+     56.48,
+     "We use signs to compare."
+    ],
+    [
+     58.14,
+     "This sign means less than."
+    ],
+    [
+     60.49,
+     "This sign means greater than."
+    ],
+    [
+     63.06,
+     "And this sign means equal to."
+    ],
+    [
+     65.02,
+     "The open side always faces the bigger number, like a hungry mouth!"
+    ],
+    [
+     70.03,
+     "Your turn."
+    ],
+    [
+     70.83,
+     "Is 615 less than, greater than, or equal to 561?"
+    ],
+    [
+     74.69,
+     "Pause the video and choose."
+    ],
+    [
+     78.26,
+     "615 is greater than 561, because 6 hundreds is more than 5 hundreds."
+    ],
+    [
+     84.87,
+     "Watch me order these numbers from smallest to biggest: 251, 215 and 521."
+    ],
+    [
+     92.04,
+     "First the hundreds: 2, 2 and 5."
+    ],
+    [
+     94.76,
+     "521 is the biggest."
+    ],
+    [
+     96.97,
+     "251 and 215 both have 2 hundreds, so I look at the tens."
+    ],
+    [
+     101.72,
+     "1 ten is less than 5 tens."
+    ],
+    [
+     104.48,
+     "So the order is 215, 251, 521."
+    ],
+    [
+     108.63,
+     "Let's do one together."
+    ],
+    [
+     110.74,
+     "Compare 706 and 760."
+    ],
+    [
+     113.21,
+     "Hundreds: 7 and 7."
+    ],
+    [
+     114.57,
+     "The same!"
+    ],
+    [
+     115.25,
+     "Now the tens: 0 and 6."
+    ],
+    [
+     116.92,
+     "Which is smaller?"
+    ],
+    [
+     118.21,
+     "Think with me."
+    ],
+    [
+     123.82,
+     "0 is smaller."
+    ],
+    [
+     125.15,
+     "So 706 is less than 760."
+    ],
+    [
+     128.15,
+     "Your turn."
+    ],
+    [
+     128.96,
+     "Is 706 less than, greater than, or equal to 760?"
+    ],
+    [
+     132.85,
+     "Pause the video and choose."
+    ],
+    [
+     136.45,
+     "Less than!"
+    ],
+    [
+     137.53,
+     "706 is less than 760."
+    ],
+    [
+     140.34,
+     "One more."
+    ],
+    [
+     141.13,
+     "Order 340, 304 and 430 from smallest to biggest."
+    ],
+    [
+     145.31,
+     "Pause here if you need more time."
+    ],
+    [
+     158.74,
+     "304, then 340, then 430."
+    ],
+    [
+     161.33,
+     "Did you get it?"
+    ],
+    [
+     163.51,
+     "Kiko compared 289 and 312."
+    ],
+    [
+     165.81,
+     "He said 9 is bigger than 2, so 289 is bigger."
+    ],
+    [
+     169.79,
+     "Can you spot the mistake?"
+    ],
+    [
+     176.56,
+     "Kiko started with the ones!"
+    ],
+    [
+     178.5,
+     "We must start with the hundreds."
+    ],
+    [
+     180.81,
+     "2 hundreds is less than 3 hundreds."
+    ],
+    [
+     183.88,
+     "Remember: always start with the biggest place."
+    ],
+    [
+     187.57,
+     "Quick check."
+    ],
+    [
+     188.52,
+     "Is 289 less than, greater than, or equal to 312?"
+    ],
+    [
+     192.28,
+     "Pause the video and choose."
+    ],
+    [
+     195.8,
+     "Less than."
+    ],
+    [
+     196.88,
+     "289 is less than 312."
+    ],
+    [
+     199.7,
+     "We compare numbers all the time."
+    ],
+    [
+     202.21,
+     "At the shop, a bike costs 215 dollars and another costs 251."
+    ],
+    [
+     206.92,
+     "Which is cheaper?"
+    ],
+    [
+     211.8,
+     "215 is less, so the first bike is cheaper!"
+    ],
+    [
+     215.7,
+     "And in a game, a score of 640 beats a score of 604."
+    ],
+    [
+     220.64,
+     "So which class grew more beans?"
+    ],
+    [
+     223.49,
+     "Class B, with 482."
+    ],
+    [
+     225.14,
+     "482 is greater than 428!"
+    ],
+    [
+     227.9,
+     "Same hundreds, but more tens."
+    ],
+    [
+     229.79,
+     "Well done, Class B!"
+    ],
+    [
+     231.58,
+     "Let's remember."
+    ],
+    [
+     232.58,
+     "Compare the hundreds first, then the tens, then the ones."
+    ],
+    [
+     236.93,
+     "Less than, greater than, and equal to."
+    ],
+    [
+     240.01,
+     "To order numbers, find the smallest first, then the next."
+    ],
+    [
+     244.4,
+     "Well done, shining star! Now practise lesson 1.2 on Camday."
+    ]
+   ],
+   "times": {
+    "1.2-k1": 19.42,
+    "1.2-k2": 77.21,
+    "1.2-k3": 135.4,
+    "1.2-k4": 194.75
+   },
+   "up": false,
+   "burned": true
+  },
+  "2.1": {
+   "src": "media/mv/s3/2-1.mp4",
+   "poster": "media/mv/s3/2-1_poster.jpg",
+   "srt": "media/mv/s3/2-1.srt",
+   "dur": 238.72,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.34,
+     "I'm Waddles."
+    ],
+    [
+     3.25,
+     "Stage 3 Maths."
+    ],
+    [
+     4.31,
+     "Lesson 2.1: Addition."
+    ],
+    [
+     6.7,
+     "Our school had a fair!"
+    ],
+    [
+     8.39,
+     "On Saturday, 146 people came."
+    ],
+    [
+     11.17,
+     "On Sunday, 228 people came."
+    ],
+    [
+     14.17,
+     "How many people came altogether?"
+    ],
+    [
+     16.36,
+     "Pause the video and work it out."
+    ],
+    [
+     19.95,
+     "Let's remember."
+    ],
+    [
+     21.49,
+     "40 plus 20 is 60."
+    ],
+    [
+     23.24,
+     "And 6 plus 8 is 14."
+    ],
+    [
+     25.74,
+     "Quick question."
+    ],
+    [
+     27.14,
+     "What is 35 plus 24?"
+    ],
+    [
+     33.46,
+     "59!"
+    ],
+    [
+     33.81,
+     "30 plus 20 is 50, and 5 plus 4 is 9."
+    ],
+    [
+     38.52,
+     "To add big numbers, split them into hundreds, tens and ones."
+    ],
+    [
+     43.06,
+     "Add each part."
+    ],
+    [
+     44.75,
+     "100 plus 200 is 300."
+    ],
+    [
+     47.16,
+     "40 plus 20 is 60."
+    ],
+    [
+     49.21,
+     "6 plus 8 is 14."
+    ],
+    [
+     51.56,
+     "Now put them together."
+    ],
+    [
+     53.8,
+     "300, plus 60, plus 14, makes 374."
+    ],
+    [
+     57.15,
+     "So 374 people came!"
+    ],
+    [
+     59.64,
+     "Here is a trick for 57 plus 36."
+    ],
+    [
+     62.49,
+     "Add the tens first: 57 plus 30 is 87."
+    ],
+    [
+     65.9,
+     "Then add the 6: 93."
+    ],
+    [
+     68.21,
+     "Your turn."
+    ],
+    [
+     69.03,
+     "What is 57 plus 36?"
+    ],
+    [
+     70.58,
+     "Pause the video and answer."
+    ],
+    [
+     74.2,
+     "93!"
+    ],
+    [
+     74.43,
+     "Did you get it?"
+    ],
+    [
+     75.61,
+     "Another trick: when a number is near a ten, like 49, add 50 and take away 1."
+    ],
+    [
+     82.15,
+     "Watch me add 235 and 152."
+    ],
+    [
+     84.74,
+     "First, I estimate: about 200 plus 150, so about 350."
+    ],
+    [
+     90.67,
+     "Hundreds: 200 plus 100 is 300."
+    ],
+    [
+     94.05,
+     "Tens: 30 plus 50 is 80."
+    ],
+    [
+     96.65,
+     "Ones: 5 plus 2 is 7."
+    ],
+    [
+     99.45,
+     "So the answer is 387."
+    ],
+    [
+     101.12,
+     "That is close to my estimate."
+    ],
+    [
+     103.42,
+     "Good!"
+    ],
+    [
+     104.37,
+     "Let's do one together."
+    ],
+    [
+     106.31,
+     "47 plus 8."
+    ],
+    [
+     107.2,
+     "47 needs 3 more to make 50."
+    ],
+    [
+     109.59,
+     "So we split 8 into 3 and 5."
+    ],
+    [
+     112.53,
+     "Now 50 plus 5."
+    ],
+    [
+     113.66,
+     "What do we get?"
+    ],
+    [
+     114.87,
+     "Think with me."
+    ],
+    [
+     120.55,
+     "55!"
+    ],
+    [
+     120.79,
+     "Making a ten is a great trick."
+    ],
+    [
+     123.7,
+     "Your turn."
+    ],
+    [
+     124.57,
+     "What is 235 plus 152?"
+    ],
+    [
+     126.42,
+     "Pause the video and answer."
+    ],
+    [
+     130.2,
+     "387."
+    ],
+    [
+     130.55,
+     "Hundreds, then tens, then ones."
+    ],
+    [
+     133.8,
+     "One more."
+    ],
+    [
+     134.57,
+     "What is 39 plus 27?"
+    ],
+    [
+     136.2,
+     "Hint: 39 is near 40."
+    ],
+    [
+     137.92,
+     "Pause here if you need more time."
+    ],
+    [
+     151.31,
+     "66!"
+    ],
+    [
+     151.64,
+     "40 plus 27 is 67, then take away 1."
+    ],
+    [
+     156.13,
+     "Kiko added 146 and 228."
+    ],
+    [
+     158.35,
+     "He wrote 3, then 6, then 14, and got 3614!"
+    ],
+    [
+     162.4,
+     "Can you spot the mistake?"
+    ],
+    [
+     169.36,
+     "14 ones is 1 ten and 4 ones."
+    ],
+    [
+     171.97,
+     "We must put it back together: 300, plus 60, plus 14, is 374."
+    ],
+    [
+     178.11,
+     "Remember: always check with your estimate."
+    ],
+    [
+     182.27,
+     "About 150 plus 230 is about 380, not 3000!"
+    ],
+    [
+     186.97,
+     "Quick check."
+    ],
+    [
+     187.95,
+     "What is 29 plus 46?"
+    ],
+    [
+     189.51,
+     "Pause the video and answer."
+    ],
+    [
+     193.12,
+     "75."
+    ],
+    [
+     193.45,
+     "30 plus 46 is 76, then take away 1."
+    ],
+    [
+     197.91,
+     "We add all the time."
+    ],
+    [
+     199.61,
+     "In a game, you score 125 points, then 64 more."
+    ],
+    [
+     203.5,
+     "That's 189 points!"
+    ],
+    [
+     205.57,
+     "A book has 124 pages, and another has 63."
+    ],
+    [
+     209.09,
+     "That's 187 pages to read on holiday!"
+    ],
+    [
+     212.73,
+     "So how many people came to the fair?"
+    ],
+    [
+     216.17,
+     "146 plus 228 is 374 people!"
+    ],
+    [
+     219.3,
+     "That's a lot of happy visitors!"
+    ],
+    [
+     221.97,
+     "Let's remember."
+    ],
+    [
+     223.07,
+     "Estimate first."
+    ],
+    [
+     224.72,
+     "Split into hundreds, tens and ones, and add each part."
+    ],
+    [
+     228.79,
+     "Then put them together and check with your estimate."
+    ],
+    [
+     232.79,
+     "Well done, shining star! Now practise lesson 2.1 on Camday."
+    ]
+   ],
+   "times": {
+    "2.1-k1": 18.9,
+    "2.1-k2": 73.15,
+    "2.1-k3": 129.15,
+    "2.1-k4": 192.07
+   },
+   "up": false,
+   "burned": true
+  },
+  "2.2": {
+   "src": "media/mv/s3/2-2.mp4",
+   "poster": "media/mv/s3/2-2_poster.jpg",
+   "srt": "media/mv/s3/2-2.srt",
+   "dur": 218.08,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.33,
+     "I'm Waddles."
+    ],
+    [
+     3.24,
+     "Stage 3 Maths."
+    ],
+    [
+     4.29,
+     "Lesson 2.2: Subtraction."
+    ],
+    [
+     6.9,
+     "Our library has 365 books."
+    ],
+    [
+     9.83,
+     "Today, 142 books are borrowed."
+    ],
+    [
+     13.08,
+     "How many books are left on the shelves?"
+    ],
+    [
+     15.67,
+     "Pause the video and work it out."
+    ],
+    [
+     19.2,
+     "Let's remember."
+    ],
+    [
+     20.64,
+     "60 take away 20 is 40."
+    ],
+    [
+     23.32,
+     "Quick question."
+    ],
+    [
+     24.64,
+     "What is 58 take away 23?"
+    ],
+    [
+     31.3,
+     "35!"
+    ],
+    [
+     33.07,
+     "To work out 365 take away 142, take away the hundreds, then the tens, then the ones."
+    ],
+    [
+     40.31,
+     "365 take away 100 is 265."
+    ],
+    [
+     43.17,
+     "Then take away 40: 225."
+    ],
+    [
+     45.81,
+     "Then take away 2: 223."
+    ],
+    [
+     48.88,
+     "So 223 books are left."
+    ],
+    [
+     51.55,
+     "Adding undoes taking away."
+    ],
+    [
+     53.94,
+     "So we can check: 223 plus 142 should give 365."
+    ],
+    [
+     58.71,
+     "Your turn."
+    ],
+    [
+     59.59,
+     "What is 223 plus 142?"
+    ],
+    [
+     61.43,
+     "Pause the video and answer."
+    ],
+    [
+     65.21,
+     "365!"
+    ],
+    [
+     65.51,
+     "That's the number we started with, so our answer is right."
+    ],
+    [
+     70.48,
+     "Watch me do 61 take away 47 by counting on."
+    ],
+    [
+     74.22,
+     "I start at 47."
+    ],
+    [
+     75.99,
+     "47 to 50 is 3."
+    ],
+    [
+     77.88,
+     "50 to 61 is 11."
+    ],
+    [
+     80.44,
+     "3 plus 11 is 14."
+    ],
+    [
+     82.3,
+     "So 61 take away 47 is 14."
+    ],
+    [
+     85.76,
+     "Let's do 83 take away 29 together."
+    ],
+    [
+     88.93,
+     "29 is near 30."
+    ],
+    [
+     90.24,
+     "So first we take away 30."
+    ],
+    [
+     93.13,
+     "But we took away 1 too many."
+    ],
+    [
+     95.11,
+     "So do we add 1 back, or take 1 more?"
+    ],
+    [
+     97.66,
+     "Think with me."
+    ],
+    [
+     103.2,
+     "We add 1 back!"
+    ],
+    [
+     104.68,
+     "53 plus 1 is 54."
+    ],
+    [
+     106.91,
+     "Your turn."
+    ],
+    [
+     107.71,
+     "What is 61 take away 47?"
+    ],
+    [
+     109.62,
+     "Pause the video and answer."
+    ],
+    [
+     113.17,
+     "14."
+    ],
+    [
+     113.47,
+     "Count on from 47: 3 to get to 50, then 11 more."
+    ],
+    [
+     118.67,
+     "One more."
+    ],
+    [
+     119.33,
+     "What is 72 take away 68?"
+    ],
+    [
+     121.1,
+     "Hint: the numbers are close, so count on."
+    ],
+    [
+     124.12,
+     "Pause here if you need more time."
+    ],
+    [
+     137.1,
+     "4!"
+    ],
+    [
+     137.34,
+     "From 68, count 69, 70, 71, 72."
+    ],
+    [
+     140.94,
+     "That's 4."
+    ],
+    [
+     142.57,
+     "Kiko did 52 take away 18."
+    ],
+    [
+     144.59,
+     "For the ones, he did 8 take away 2."
+    ],
+    [
+     147.4,
+     "He got 46."
+    ],
+    [
+     148.21,
+     "Can you spot the mistake?"
+    ],
+    [
+     154.77,
+     "We can't swap the numbers round!"
+    ],
+    [
+     157.68,
+     "Count on instead: 18 to 20 is 2, and 20 to 52 is 32."
+    ],
+    [
+     162.42,
+     "That's 34."
+    ],
+    [
+     163.88,
+     "Remember: you can't swap the numbers in a take-away."
+    ],
+    [
+     167.88,
+     "Quick check."
+    ],
+    [
+     168.86,
+     "What is 52 take away 18?"
+    ],
+    [
+     170.82,
+     "Pause the video and answer."
+    ],
+    [
+     174.41,
+     "34."
+    ],
+    [
+     174.81,
+     "Well done!"
+    ],
+    [
+     176.68,
+     "You have 50 dollars saved, and a toy costs 35."
+    ],
+    [
+     180.33,
+     "You still have 15 dollars left!"
+    ],
+    [
+     183.35,
+     "A bus has 40 seats."
+    ],
+    [
+     184.97,
+     "26 people get on."
+    ],
+    [
+     186.42,
+     "How many seats are empty?"
+    ],
+    [
+     188.56,
+     "14!"
+    ],
+    [
+     189.36,
+     "So how many books are on the shelves?"
+    ],
+    [
+     192.92,
+     "365 take away 142 is 223."
+    ],
+    [
+     195.88,
+     "And we checked it: 223 plus 142 is 365."
+    ],
+    [
+     199.86,
+     "Perfect!"
+    ],
+    [
+     201.23,
+     "Let's remember."
+    ],
+    [
+     202.24,
+     "Take away hundreds, tens and ones, or count on."
+    ],
+    [
+     205.97,
+     "When a number is near a ten, use the ten and fix it."
+    ],
+    [
+     209.82,
+     "And check by adding!"
+    ],
+    [
+     212.03,
+     "Well done, shining star! Now practise lesson 2.2 on Camday."
+    ]
+   ],
+   "times": {
+    "2.2-k1": 18.15,
+    "2.2-k2": 64.16,
+    "2.2-k3": 112.12,
+    "2.2-k4": 173.36
+   },
+   "up": false,
+   "burned": true
+  },
+  "2.3": {
+   "src": "media/mv/s3/2-3.mp4",
+   "poster": "media/mv/s3/2-3_poster.jpg",
+   "srt": "media/mv/s3/2-3.srt",
+   "dur": 234.88,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.35,
+     "I'm Waddles."
+    ],
+    [
+     3.26,
+     "Stage 3 Maths."
+    ],
+    [
+     4.33,
+     "Lesson 2.3: Money."
+    ],
+    [
+     6.5,
+     "Leo is at the snack shop."
+    ],
+    [
+     8.46,
+     "A sandwich costs 2 dollars 50."
+    ],
+    [
+     11.36,
+     "A juice costs 1 dollar 25."
+    ],
+    [
+     13.38,
+     "Leo pays with a 5 dollar note."
+    ],
+    [
+     16.27,
+     "How much does Leo spend?"
+    ],
+    [
+     17.89,
+     "Pause the video and work it out."
+    ],
+    [
+     21.46,
+     "Let's remember."
+    ],
+    [
+     22.81,
+     "100 cents make 1 dollar."
+    ],
+    [
+     25.52,
+     "Quick question."
+    ],
+    [
+     26.6,
+     "How many cents are in 2 dollars?"
+    ],
+    [
+     33.45,
+     "200 cents!"
+    ],
+    [
+     35.53,
+     "We write money with a point."
+    ],
+    [
+     37.88,
+     "2 dollars 50 means 2 dollars and 50 cents."
+    ],
+    [
+     41.95,
+     "75 cents is written zero point 75."
+    ],
+    [
+     45.24,
+     "And 3 dollars 20 is 320 cents."
+    ],
+    [
+     48.69,
+     "To add money, add the dollars, then the cents."
+    ],
+    [
+     52.48,
+     "2 dollars 50, plus 1 dollar 25, is 3 dollars 75."
+    ],
+    [
+     56.99,
+     "To find the change, count on from the cost to the money you paid."
+    ],
+    [
+     61.87,
+     "From 3 dollars 75 to 4 dollars is 25 cents."
+    ],
+    [
+     65.65,
+     "Then from 4 dollars to 5 dollars is 1 dollar."
+    ],
+    [
+     69.15,
+     "1 dollar plus 25 cents."
+    ],
+    [
+     70.94,
+     "How much change does Leo get?"
+    ],
+    [
+     73.74,
+     "Pause the video and answer."
+    ],
+    [
+     77.05,
+     "1 dollar 25."
+    ],
+    [
+     78.08,
+     "That's Leo's change."
+    ],
+    [
+     80.34,
+     "Watch me add 3 dollars 40 and 1 dollar 80."
+    ],
+    [
+     83.95,
+     "Dollars first: 3 plus 1 is 4 dollars."
+    ],
+    [
+     87.67,
+     "Cents: 40 plus 80 is 120 cents."
+    ],
+    [
+     91.12,
+     "120 cents is 1 dollar 20."
+    ],
+    [
+     94.44,
+     "4 dollars plus 1 dollar 20 is 5 dollars 20."
+    ],
+    [
+     99.13,
+     "Let's find the change together."
+    ],
+    [
+     101.51,
+     "Something costs 6 dollars 70, and we pay with 10 dollars."
+    ],
+    [
+     106.42,
+     "6 dollars 70 up to 7 dollars is 30 cents."
+    ],
+    [
+     109.92,
+     "7 dollars up to 10 dollars is?"
+    ],
+    [
+     112.48,
+     "Think with me."
+    ],
+    [
+     118.23,
+     "3 dollars!"
+    ],
+    [
+     119.1,
+     "So the change is 3 dollars 30."
+    ],
+    [
+     122.28,
+     "Your turn."
+    ],
+    [
+     123.11,
+     "What is 3 dollars 40 plus 1 dollar 80?"
+    ],
+    [
+     126.29,
+     "Pause the video and answer."
+    ],
+    [
+     129.94,
+     "5 dollars 20."
+    ],
+    [
+     131.25,
+     "Remember, 120 cents is 1 dollar 20."
+    ],
+    [
+     135.34,
+     "One more."
+    ],
+    [
+     136.02,
+     "What is the change from 5 dollars for 3 dollars 50?"
+    ],
+    [
+     139.88,
+     "Pause here if you need more time."
+    ],
+    [
+     152.92,
+     "1 dollar 50!"
+    ],
+    [
+     153.96,
+     "50 cents to get to 4 dollars, then 1 more dollar."
+    ],
+    [
+     158.76,
+     "Kiko added 2 dollars 50 and 1 dollar 75."
+    ],
+    [
+     162.13,
+     "He wrote 3 dollars and 125 cents, like this."
+    ],
+    [
+     165.85,
+     "Can you spot the mistake?"
+    ],
+    [
+     172.51,
+     "125 cents is more than a dollar!"
+    ],
+    [
+     175.34,
+     "It is 1 dollar 25."
+    ],
+    [
+     176.93,
+     "So the total is 4 dollars 25."
+    ],
+    [
+     180.05,
+     "Remember: 100 cents make a dollar."
+    ],
+    [
+     183.52,
+     "Quick check."
+    ],
+    [
+     184.47,
+     "What is the change from 10 dollars for 6 dollars 70?"
+    ],
+    [
+     188.56,
+     "Pause the video and answer."
+    ],
+    [
+     192.09,
+     "3 dollars 30."
+    ],
+    [
+     193.33,
+     "Great work!"
+    ],
+    [
+     194.92,
+     "You get 2 dollars pocket money every week."
+    ],
+    [
+     198.05,
+     "After 4 weeks, you have 8 dollars!"
+    ],
+    [
+     201.14,
+     "A comic costs 3 dollars 50."
+    ],
+    [
+     203.41,
+     "You pay with 5 dollars and get 1 dollar 50 change."
+    ],
+    [
+     208.16,
+     "So, Leo spends 3 dollars 75 on his sandwich and juice."
+    ],
+    [
+     212.85,
+     "He pays 5 dollars and gets 1 dollar 25 change."
+    ],
+    [
+     216.44,
+     "Enjoy your lunch, Leo!"
+    ],
+    [
+     218.71,
+     "Let's remember."
+    ],
+    [
+     220.06,
+     "100 cents make 1 dollar."
+    ],
+    [
+     222.76,
+     "Add the dollars, then the cents."
+    ],
+    [
+     225.34,
+     "And find change by counting on from the cost."
+    ],
+    [
+     228.82,
+     "Well done, shining star! Now practise lesson 2.3 on Camday."
+    ]
+   ],
+   "times": {
+    "2.3-k1": 20.41,
+    "2.3-k2": 76.0,
+    "2.3-k3": 128.89,
+    "2.3-k4": 191.04
+   },
+   "up": false,
+   "burned": true
   }
  }
 }

@@ -1,0 +1,299 @@
+1
+00:00:00,600 --> 00:00:02,300
+You are a shining star!
+
+2
+00:00:02,350 --> 00:00:03,210
+I'm Waddles.
+
+3
+00:00:03,260 --> 00:00:04,280
+Stage 3 Maths.
+
+4
+00:00:04,330 --> 00:00:06,450
+Lesson 2.3: Money.
+
+5
+00:00:06,500 --> 00:00:08,410
+Leo is at the snack shop.
+
+6
+00:00:08,460 --> 00:00:11,310
+A sandwich costs 2 dollars 50.
+
+7
+00:00:11,360 --> 00:00:13,330
+A juice costs 1 dollar 25.
+
+8
+00:00:13,380 --> 00:00:16,220
+Leo pays with a 5 dollar note.
+
+9
+00:00:16,270 --> 00:00:17,840
+How much does Leo spend?
+
+10
+00:00:17,890 --> 00:00:21,410
+Pause the video and work it out.
+
+11
+00:00:21,460 --> 00:00:22,760
+Let's remember.
+
+12
+00:00:22,810 --> 00:00:25,470
+100 cents make 1 dollar.
+
+13
+00:00:25,520 --> 00:00:26,550
+Quick question.
+
+14
+00:00:26,600 --> 00:00:33,400
+How many cents are in 2 dollars?
+
+15
+00:00:33,450 --> 00:00:35,480
+200 cents!
+
+16
+00:00:35,530 --> 00:00:37,830
+We write money with a point.
+
+17
+00:00:37,880 --> 00:00:41,900
+2 dollars 50 means 2 dollars and 50 cents.
+
+18
+00:00:41,950 --> 00:00:45,190
+75 cents is written zero point 75.
+
+19
+00:00:45,240 --> 00:00:48,640
+And 3 dollars 20 is 320 cents.
+
+20
+00:00:48,690 --> 00:00:52,430
+To add money, add the dollars, then the cents.
+
+21
+00:00:52,480 --> 00:00:56,940
+2 dollars 50, plus 1 dollar 25, is 3 dollars 75.
+
+22
+00:00:56,990 --> 00:01:01,820
+To find the change, count on from the cost to the money you paid.
+
+23
+00:01:01,870 --> 00:01:05,600
+From 3 dollars 75 to 4 dollars is 25 cents.
+
+24
+00:01:05,650 --> 00:01:09,100
+Then from 4 dollars to 5 dollars is 1 dollar.
+
+25
+00:01:09,150 --> 00:01:10,890
+1 dollar plus 25 cents.
+
+26
+00:01:10,940 --> 00:01:13,690
+How much change does Leo get?
+
+27
+00:01:13,740 --> 00:01:17,000
+Pause the video and answer.
+
+28
+00:01:17,050 --> 00:01:18,030
+1 dollar 25.
+
+29
+00:01:18,080 --> 00:01:20,290
+That's Leo's change.
+
+30
+00:01:20,340 --> 00:01:23,900
+Watch me add 3 dollars 40 and 1 dollar 80.
+
+31
+00:01:23,950 --> 00:01:27,620
+Dollars first: 3 plus 1 is 4 dollars.
+
+32
+00:01:27,670 --> 00:01:31,070
+Cents: 40 plus 80 is 120 cents.
+
+33
+00:01:31,120 --> 00:01:34,390
+120 cents is 1 dollar 20.
+
+34
+00:01:34,440 --> 00:01:39,080
+4 dollars plus 1 dollar 20 is 5 dollars 20.
+
+35
+00:01:39,130 --> 00:01:41,460
+Let's find the change together.
+
+36
+00:01:41,510 --> 00:01:46,370
+Something costs 6 dollars 70, and we pay with 10 dollars.
+
+37
+00:01:46,420 --> 00:01:49,870
+6 dollars 70 up to 7 dollars is 30 cents.
+
+38
+00:01:49,920 --> 00:01:52,430
+7 dollars up to 10 dollars is?
+
+39
+00:01:52,480 --> 00:01:58,180
+Think with me.
+
+40
+00:01:58,230 --> 00:01:59,050
+3 dollars!
+
+41
+00:01:59,100 --> 00:02:02,230
+So the change is 3 dollars 30.
+
+42
+00:02:02,280 --> 00:02:03,060
+Your turn.
+
+43
+00:02:03,110 --> 00:02:06,240
+What is 3 dollars 40 plus 1 dollar 80?
+
+44
+00:02:06,290 --> 00:02:09,890
+Pause the video and answer.
+
+45
+00:02:09,940 --> 00:02:11,200
+5 dollars 20.
+
+46
+00:02:11,250 --> 00:02:15,290
+Remember, 120 cents is 1 dollar 20.
+
+47
+00:02:15,340 --> 00:02:15,970
+One more.
+
+48
+00:02:16,020 --> 00:02:19,830
+What is the change from 5 dollars for 3 dollars 50?
+
+49
+00:02:19,880 --> 00:02:32,870
+Pause here if you need more time.
+
+50
+00:02:32,920 --> 00:02:33,910
+1 dollar 50!
+
+51
+00:02:33,960 --> 00:02:38,710
+50 cents to get to 4 dollars, then 1 more dollar.
+
+52
+00:02:38,760 --> 00:02:42,080
+Kiko added 2 dollars 50 and 1 dollar 75.
+
+53
+00:02:42,130 --> 00:02:45,800
+He wrote 3 dollars and 125 cents, like this.
+
+54
+00:02:45,850 --> 00:02:52,460
+Can you spot the mistake?
+
+55
+00:02:52,510 --> 00:02:55,290
+125 cents is more than a dollar!
+
+56
+00:02:55,340 --> 00:02:56,880
+It is 1 dollar 25.
+
+57
+00:02:56,930 --> 00:03:00,000
+So the total is 4 dollars 25.
+
+58
+00:03:00,050 --> 00:03:03,470
+Remember: 100 cents make a dollar.
+
+59
+00:03:03,520 --> 00:03:04,420
+Quick check.
+
+60
+00:03:04,470 --> 00:03:08,510
+What is the change from 10 dollars for 6 dollars 70?
+
+61
+00:03:08,560 --> 00:03:12,040
+Pause the video and answer.
+
+62
+00:03:12,090 --> 00:03:13,280
+3 dollars 30.
+
+63
+00:03:13,330 --> 00:03:14,870
+Great work!
+
+64
+00:03:14,920 --> 00:03:18,000
+You get 2 dollars pocket money every week.
+
+65
+00:03:18,050 --> 00:03:21,090
+After 4 weeks, you have 8 dollars!
+
+66
+00:03:21,140 --> 00:03:23,360
+A comic costs 3 dollars 50.
+
+67
+00:03:23,410 --> 00:03:28,110
+You pay with 5 dollars and get 1 dollar 50 change.
+
+68
+00:03:28,160 --> 00:03:32,800
+So, Leo spends 3 dollars 75 on his sandwich and juice.
+
+69
+00:03:32,850 --> 00:03:36,390
+He pays 5 dollars and gets 1 dollar 25 change.
+
+70
+00:03:36,440 --> 00:03:38,660
+Enjoy your lunch, Leo!
+
+71
+00:03:38,710 --> 00:03:40,010
+Let's remember.
+
+72
+00:03:40,060 --> 00:03:42,710
+100 cents make 1 dollar.
+
+73
+00:03:42,760 --> 00:03:45,290
+Add the dollars, then the cents.
+
+74
+00:03:45,340 --> 00:03:48,770
+And find change by counting on from the cost.
+
+75
+00:03:48,820 --> 00:03:54,830
+Well done, shining star! Now practise lesson 2.3 on Camday.

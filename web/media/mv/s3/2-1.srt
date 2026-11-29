@@ -1,0 +1,343 @@
+1
+00:00:00,600 --> 00:00:02,290
+You are a shining star!
+
+2
+00:00:02,340 --> 00:00:03,200
+I'm Waddles.
+
+3
+00:00:03,250 --> 00:00:04,260
+Stage 3 Maths.
+
+4
+00:00:04,310 --> 00:00:06,650
+Lesson 2.1: Addition.
+
+5
+00:00:06,700 --> 00:00:08,340
+Our school had a fair!
+
+6
+00:00:08,390 --> 00:00:11,120
+On Saturday, 146 people came.
+
+7
+00:00:11,170 --> 00:00:14,120
+On Sunday, 228 people came.
+
+8
+00:00:14,170 --> 00:00:16,310
+How many people came altogether?
+
+9
+00:00:16,360 --> 00:00:19,900
+Pause the video and work it out.
+
+10
+00:00:19,950 --> 00:00:21,440
+Let's remember.
+
+11
+00:00:21,490 --> 00:00:23,190
+40 plus 20 is 60.
+
+12
+00:00:23,240 --> 00:00:25,690
+And 6 plus 8 is 14.
+
+13
+00:00:25,740 --> 00:00:27,090
+Quick question.
+
+14
+00:00:27,140 --> 00:00:33,410
+What is 35 plus 24?
+
+15
+00:00:33,460 --> 00:00:33,760
+59!
+
+16
+00:00:33,810 --> 00:00:38,470
+30 plus 20 is 50, and 5 plus 4 is 9.
+
+17
+00:00:38,520 --> 00:00:43,010
+To add big numbers, split them into hundreds, tens and ones.
+
+18
+00:00:43,060 --> 00:00:44,700
+Add each part.
+
+19
+00:00:44,750 --> 00:00:47,110
+100 plus 200 is 300.
+
+20
+00:00:47,160 --> 00:00:49,160
+40 plus 20 is 60.
+
+21
+00:00:49,210 --> 00:00:51,510
+6 plus 8 is 14.
+
+22
+00:00:51,560 --> 00:00:53,750
+Now put them together.
+
+23
+00:00:53,800 --> 00:00:57,100
+300, plus 60, plus 14, makes 374.
+
+24
+00:00:57,150 --> 00:00:59,590
+So 374 people came!
+
+25
+00:00:59,640 --> 00:01:02,440
+Here is a trick for 57 plus 36.
+
+26
+00:01:02,490 --> 00:01:05,850
+Add the tens first: 57 plus 30 is 87.
+
+27
+00:01:05,900 --> 00:01:08,160
+Then add the 6: 93.
+
+28
+00:01:08,210 --> 00:01:08,980
+Your turn.
+
+29
+00:01:09,030 --> 00:01:10,530
+What is 57 plus 36?
+
+30
+00:01:10,580 --> 00:01:14,150
+Pause the video and answer.
+
+31
+00:01:14,200 --> 00:01:14,380
+93!
+
+32
+00:01:14,430 --> 00:01:15,560
+Did you get it?
+
+33
+00:01:15,610 --> 00:01:22,100
+Another trick: when a number is near a ten, like 49, add 50 and take away 1.
+
+34
+00:01:22,150 --> 00:01:24,690
+Watch me add 235 and 152.
+
+35
+00:01:24,740 --> 00:01:30,620
+First, I estimate: about 200 plus 150, so about 350.
+
+36
+00:01:30,670 --> 00:01:34,000
+Hundreds: 200 plus 100 is 300.
+
+37
+00:01:34,050 --> 00:01:36,600
+Tens: 30 plus 50 is 80.
+
+38
+00:01:36,650 --> 00:01:39,400
+Ones: 5 plus 2 is 7.
+
+39
+00:01:39,450 --> 00:01:41,070
+So the answer is 387.
+
+40
+00:01:41,120 --> 00:01:43,370
+That is close to my estimate.
+
+41
+00:01:43,420 --> 00:01:44,320
+Good!
+
+42
+00:01:44,370 --> 00:01:46,260
+Let's do one together.
+
+43
+00:01:46,310 --> 00:01:47,150
+47 plus 8.
+
+44
+00:01:47,200 --> 00:01:49,540
+47 needs 3 more to make 50.
+
+45
+00:01:49,590 --> 00:01:52,480
+So we split 8 into 3 and 5.
+
+46
+00:01:52,530 --> 00:01:53,610
+Now 50 plus 5.
+
+47
+00:01:53,660 --> 00:01:54,820
+What do we get?
+
+48
+00:01:54,870 --> 00:02:00,500
+Think with me.
+
+49
+00:02:00,550 --> 00:02:00,740
+55!
+
+50
+00:02:00,790 --> 00:02:03,650
+Making a ten is a great trick.
+
+51
+00:02:03,700 --> 00:02:04,520
+Your turn.
+
+52
+00:02:04,570 --> 00:02:06,370
+What is 235 plus 152?
+
+53
+00:02:06,420 --> 00:02:10,150
+Pause the video and answer.
+
+54
+00:02:10,200 --> 00:02:10,500
+387.
+
+55
+00:02:10,550 --> 00:02:13,750
+Hundreds, then tens, then ones.
+
+56
+00:02:13,800 --> 00:02:14,520
+One more.
+
+57
+00:02:14,570 --> 00:02:16,150
+What is 39 plus 27?
+
+58
+00:02:16,200 --> 00:02:17,870
+Hint: 39 is near 40.
+
+59
+00:02:17,920 --> 00:02:31,260
+Pause here if you need more time.
+
+60
+00:02:31,310 --> 00:02:31,590
+66!
+
+61
+00:02:31,640 --> 00:02:36,080
+40 plus 27 is 67, then take away 1.
+
+62
+00:02:36,130 --> 00:02:38,300
+Kiko added 146 and 228.
+
+63
+00:02:38,350 --> 00:02:42,350
+He wrote 3, then 6, then 14, and got 3614!
+
+64
+00:02:42,400 --> 00:02:49,310
+Can you spot the mistake?
+
+65
+00:02:49,360 --> 00:02:51,920
+14 ones is 1 ten and 4 ones.
+
+66
+00:02:51,970 --> 00:02:58,060
+We must put it back together: 300, plus 60, plus 14, is 374.
+
+67
+00:02:58,110 --> 00:03:02,220
+Remember: always check with your estimate.
+
+68
+00:03:02,270 --> 00:03:06,920
+About 150 plus 230 is about 380, not 3000!
+
+69
+00:03:06,970 --> 00:03:07,900
+Quick check.
+
+70
+00:03:07,950 --> 00:03:09,460
+What is 29 plus 46?
+
+71
+00:03:09,510 --> 00:03:13,070
+Pause the video and answer.
+
+72
+00:03:13,120 --> 00:03:13,400
+75.
+
+73
+00:03:13,450 --> 00:03:17,860
+30 plus 46 is 76, then take away 1.
+
+74
+00:03:17,910 --> 00:03:19,560
+We add all the time.
+
+75
+00:03:19,610 --> 00:03:23,450
+In a game, you score 125 points, then 64 more.
+
+76
+00:03:23,500 --> 00:03:25,520
+That's 189 points!
+
+77
+00:03:25,570 --> 00:03:29,040
+A book has 124 pages, and another has 63.
+
+78
+00:03:29,090 --> 00:03:32,680
+That's 187 pages to read on holiday!
+
+79
+00:03:32,730 --> 00:03:36,120
+So how many people came to the fair?
+
+80
+00:03:36,170 --> 00:03:39,250
+146 plus 228 is 374 people!
+
+81
+00:03:39,300 --> 00:03:41,920
+That's a lot of happy visitors!
+
+82
+00:03:41,970 --> 00:03:43,020
+Let's remember.
+
+83
+00:03:43,070 --> 00:03:44,670
+Estimate first.
+
+84
+00:03:44,720 --> 00:03:48,740
+Split into hundreds, tens and ones, and add each part.
+
+85
+00:03:48,790 --> 00:03:52,740
+Then put them together and check with your estimate.
+
+86
+00:03:52,790 --> 00:03:58,670
+Well done, shining star! Now practise lesson 2.1 on Camday.

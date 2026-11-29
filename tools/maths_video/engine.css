@@ -29,3 +29,5 @@
 .guide{position:absolute;right:8px;bottom:14px;width:270px;z-index:7} .guide svg{width:100%;height:auto;display:block}
 .ihello{font-size:44px;font-weight:900;color:#E0A100;margin-bottom:18px}
 .capbar{position:absolute;left:24px;right:300px;bottom:26px;text-align:center;font-size:30px;font-weight:700;line-height:1.3;color:#fff;background:rgba(27,36,51,.86);border-radius:14px;padding:10px 20px;z-index:8;opacity:0}
+.tg{position:relative;display:inline-block;letter-spacing:5px;margin-right:14px;font-weight:400}.tg::after{content:'';position:absolute;left:-6px;right:-2px;top:48%;height:4px;background:currentColor;transform:rotate(-24deg)}
+.fr{font-size:1.35em;display:inline-block;vertical-align:middle;line-height:1}

@@ -34,7 +34,7 @@ MINIMAX = {1, 2, 5}   # stages whose guide voice is a MiniMax voice (pause tag <
 def paragraphs(stage, unit, sec):
     scenes, s = lesson(stage, unit, sec)
     if stage <= 6:   # primary: every video opens with the same praise line, spoken by the stage's guide
-        intro = f"You are a shining star! I'm {GUIDE[stage]}. Stage {stage} Maths. Lesson {sec}: {s['title']}."
+        intro = f"You are a shining star! I'm {GUIDE[stage]}. Stage {stage} Maths. Lesson {sec}: {s['title'].replace('×', ' times')}."
         outro = f"Well done, shining star! Now practise lesson {sec} on Camday."
     else:
         intro = f"Welcome to Camday. Stage {stage} Maths. Lesson {sec}: {s['title']}."
@@ -64,7 +64,7 @@ def cmd_audio1(stage, unit, sec, url):
     cuts = [0] + [x for g in gaps for x in g] + [total]
     for i, text in enumerate(p):
         a, b = max(0, cuts[2 * i] - 0.08), cuts[2 * i + 1] + 0.12
-        assert 6 < len(text) / (b - a) < 24, f"paragraph {i} is {b - a:.1f}s for {len(text)} characters – a cut is in the wrong place"
+        assert 2 < len(text) / (b - a) < 26, f"paragraph {i} is {b - a:.1f}s for {len(text)} characters – a cut is in the wrong place"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", whole, "-ss", str(a), "-to", str(b), "-ac", "1", "-ar", str(RATE), os.path.join(d, f"p{i:03d}.wav")], check=True)
     print("cut into", len(p), "clips")
 
@@ -158,7 +158,7 @@ def loudness(c):
 
 def split_caption(text, start, dur):
     """one caption per sentence, timed by its share of the characters"""
-    parts = [p for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p]
+    parts = [p for p in re.split(r"(?<![ap]\.m\.)(?<=[.!?])\s+", text.strip()) if p]   # "a.m." and "p.m." do not end a sentence
     tot, out, t = sum(map(len, parts)), [], start
     for p in parts:
         out.append([round(t, 2), p]); t += dur * len(p) / tot

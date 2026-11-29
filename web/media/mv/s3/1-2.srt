@@ -1,0 +1,327 @@
+1
+00:00:00,600 --> 00:00:02,290
+You are a shining star!
+
+2
+00:00:02,340 --> 00:00:03,200
+I'm Waddles.
+
+3
+00:00:03,250 --> 00:00:04,260
+Stage 3 Maths.
+
+4
+00:00:04,310 --> 00:00:07,700
+Lesson 1.2: Comparing and ordering.
+
+5
+00:00:07,750 --> 00:00:10,110
+Two classes are growing beans.
+
+6
+00:00:10,160 --> 00:00:12,510
+Class A grew 428 beans.
+
+7
+00:00:12,560 --> 00:00:15,190
+Class B grew 482 beans.
+
+8
+00:00:15,240 --> 00:00:17,140
+Which class grew more beans?
+
+9
+00:00:17,190 --> 00:00:20,420
+Pause the video and choose.
+
+10
+00:00:20,470 --> 00:00:21,630
+Let's remember.
+
+11
+00:00:21,680 --> 00:00:26,780
+70 is bigger than 40, because 7 tens is more than 4 tens.
+
+12
+00:00:26,830 --> 00:00:28,110
+Quick question.
+
+13
+00:00:28,160 --> 00:00:34,980
+Which is bigger, 59 or 61?
+
+14
+00:00:35,030 --> 00:00:35,260
+61!
+
+15
+00:00:35,310 --> 00:00:38,330
+6 tens is more than 5 tens.
+
+16
+00:00:38,380 --> 00:00:42,380
+To compare big numbers, start with the hundreds.
+
+17
+00:00:42,430 --> 00:00:45,710
+428 and 482 both have 4 hundreds.
+
+18
+00:00:45,760 --> 00:00:49,090
+The hundreds are the same, so we look at the tens.
+
+19
+00:00:49,140 --> 00:00:51,460
+2 tens is less than 8 tens.
+
+20
+00:00:51,510 --> 00:00:53,670
+So 428 is less than 482.
+
+21
+00:00:53,720 --> 00:00:56,430
+Class B grew more beans!
+
+22
+00:00:56,480 --> 00:00:58,090
+We use signs to compare.
+
+23
+00:00:58,140 --> 00:01:00,440
+This sign means less than.
+
+24
+00:01:00,490 --> 00:01:03,010
+This sign means greater than.
+
+25
+00:01:03,060 --> 00:01:04,970
+And this sign means equal to.
+
+26
+00:01:05,020 --> 00:01:09,980
+The open side always faces the bigger number, like a hungry mouth!
+
+27
+00:01:10,030 --> 00:01:10,780
+Your turn.
+
+28
+00:01:10,830 --> 00:01:14,640
+Is 615 less than, greater than, or equal to 561?
+
+29
+00:01:14,690 --> 00:01:18,210
+Pause the video and choose.
+
+30
+00:01:18,260 --> 00:01:24,820
+615 is greater than 561, because 6 hundreds is more than 5 hundreds.
+
+31
+00:01:24,870 --> 00:01:31,990
+Watch me order these numbers from smallest to biggest: 251, 215 and 521.
+
+32
+00:01:32,040 --> 00:01:34,710
+First the hundreds: 2, 2 and 5.
+
+33
+00:01:34,760 --> 00:01:36,920
+521 is the biggest.
+
+34
+00:01:36,970 --> 00:01:41,670
+251 and 215 both have 2 hundreds, so I look at the tens.
+
+35
+00:01:41,720 --> 00:01:44,430
+1 ten is less than 5 tens.
+
+36
+00:01:44,480 --> 00:01:48,580
+So the order is 215, 251, 521.
+
+37
+00:01:48,630 --> 00:01:50,690
+Let's do one together.
+
+38
+00:01:50,740 --> 00:01:53,160
+Compare 706 and 760.
+
+39
+00:01:53,210 --> 00:01:54,520
+Hundreds: 7 and 7.
+
+40
+00:01:54,570 --> 00:01:55,200
+The same!
+
+41
+00:01:55,250 --> 00:01:56,870
+Now the tens: 0 and 6.
+
+42
+00:01:56,920 --> 00:01:58,160
+Which is smaller?
+
+43
+00:01:58,210 --> 00:02:03,770
+Think with me.
+
+44
+00:02:03,820 --> 00:02:05,100
+0 is smaller.
+
+45
+00:02:05,150 --> 00:02:08,100
+So 706 is less than 760.
+
+46
+00:02:08,150 --> 00:02:08,910
+Your turn.
+
+47
+00:02:08,960 --> 00:02:12,800
+Is 706 less than, greater than, or equal to 760?
+
+48
+00:02:12,850 --> 00:02:16,400
+Pause the video and choose.
+
+49
+00:02:16,450 --> 00:02:17,480
+Less than!
+
+50
+00:02:17,530 --> 00:02:20,290
+706 is less than 760.
+
+51
+00:02:20,340 --> 00:02:21,080
+One more.
+
+52
+00:02:21,130 --> 00:02:25,260
+Order 340, 304 and 430 from smallest to biggest.
+
+53
+00:02:25,310 --> 00:02:38,690
+Pause here if you need more time.
+
+54
+00:02:38,740 --> 00:02:41,280
+304, then 340, then 430.
+
+55
+00:02:41,330 --> 00:02:43,460
+Did you get it?
+
+56
+00:02:43,510 --> 00:02:45,760
+Kiko compared 289 and 312.
+
+57
+00:02:45,810 --> 00:02:49,740
+He said 9 is bigger than 2, so 289 is bigger.
+
+58
+00:02:49,790 --> 00:02:56,510
+Can you spot the mistake?
+
+59
+00:02:56,560 --> 00:02:58,450
+Kiko started with the ones!
+
+60
+00:02:58,500 --> 00:03:00,760
+We must start with the hundreds.
+
+61
+00:03:00,810 --> 00:03:03,830
+2 hundreds is less than 3 hundreds.
+
+62
+00:03:03,880 --> 00:03:07,520
+Remember: always start with the biggest place.
+
+63
+00:03:07,570 --> 00:03:08,470
+Quick check.
+
+64
+00:03:08,520 --> 00:03:12,230
+Is 289 less than, greater than, or equal to 312?
+
+65
+00:03:12,280 --> 00:03:15,750
+Pause the video and choose.
+
+66
+00:03:15,800 --> 00:03:16,830
+Less than.
+
+67
+00:03:16,880 --> 00:03:19,650
+289 is less than 312.
+
+68
+00:03:19,700 --> 00:03:22,160
+We compare numbers all the time.
+
+69
+00:03:22,210 --> 00:03:26,870
+At the shop, a bike costs 215 dollars and another costs 251.
+
+70
+00:03:26,920 --> 00:03:31,750
+Which is cheaper?
+
+71
+00:03:31,800 --> 00:03:35,650
+215 is less, so the first bike is cheaper!
+
+72
+00:03:35,700 --> 00:03:40,590
+And in a game, a score of 640 beats a score of 604.
+
+73
+00:03:40,640 --> 00:03:43,440
+So which class grew more beans?
+
+74
+00:03:43,490 --> 00:03:45,090
+Class B, with 482.
+
+75
+00:03:45,140 --> 00:03:47,850
+482 is greater than 428!
+
+76
+00:03:47,900 --> 00:03:49,740
+Same hundreds, but more tens.
+
+77
+00:03:49,790 --> 00:03:51,530
+Well done, Class B!
+
+78
+00:03:51,580 --> 00:03:52,530
+Let's remember.
+
+79
+00:03:52,580 --> 00:03:56,880
+Compare the hundreds first, then the tens, then the ones.
+
+80
+00:03:56,930 --> 00:03:59,960
+Less than, greater than, and equal to.
+
+81
+00:04:00,010 --> 00:04:04,350
+To order numbers, find the smallest first, then the next.
+
+82
+00:04:04,400 --> 00:04:10,350
+Well done, shining star! Now practise lesson 1.2 on Camday.
