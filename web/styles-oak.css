@@ -2316,6 +2316,7 @@ body:has(.isle-sea){overflow-x:hidden}
 @keyframes gBreathe{50%{transform:scale(1.04,.97)}}
 @media (prefers-reduced-motion:reduce){.g-breathe,.isle-badge{animation:none}}
 .ujourney small{display:block}
+.bd3{grid-template-columns:repeat(3,1fr)}.bd3 figure svg{width:120px}.bd3 figure.mine figcaption b{color:var(--t-222222,#222222)}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}

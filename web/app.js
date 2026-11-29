@@ -1653,7 +1653,7 @@
         el('button', { type: 'button', class: 'btn small', id: 'isleNotebook', onclick: openNotebook }, `📓 Notebook · ${notes.length}/${all.length}`),
         el('button', { type: 'button', class: 'btn small', id: 'isleCabinet', onclick: openCabinet }, `🗄 Specimens · ${won.length}/${all.length}`),
         hasHome ? el('button', { type: 'button', class: 'btn small', id: 'isleHome', onclick: openHome }, `🏠 Home challenges · ${homes.length}/${all.length}`) : null,
-        el('button', { type: 'button', class: 'btn small', id: 'isleBadges', onclick: openBadges }, `🏅 Badges · ${units.filter(u => u.testDone).length}/${units.length}`),
+        el('button', { type: 'button', class: 'btn small', id: 'isleBadges', onclick: openBadges }, '🏅 Stage badges'),
         el('button', { type: 'button', class: 'btn small', id: 'isleStory', onclick: () => playStory() }, '▶ The story'), musicBtn));
     // Captain Shelly: praise for new stars since the last visit, otherwise a suggestion for where to sail next
     const skey = `camday.isleStars.${Core.STAGE}.${st.id}`; let before = null; try { before = JSON.parse(localStorage.getItem(skey) || 'null'); localStorage.setItem(skey, String(got)); } catch (e) { }
@@ -1721,11 +1721,13 @@
     }
     // the treasure is found: it goes into the profile with the certificate, and the next stage is the next voyage
     function openBadges() {
-      const done = units.filter(u => u.testDone).length, all3 = done === units.length;
-      const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, `Every expedition (Unit Test) you pass gives you its own badge. Pass all ${units.length} to win the journey badge.`),
-        el('div', { class: 'bdgrid' }, el('figure', { class: 'bdj' + (all3 ? ' won' : '') }, el('span', { html: Islands.journeyBadge(W, all3) }), el('figcaption', {}, el('b', {}, 'Journey badge'), el('br'), all3 ? 'Earned!' : `${done} of ${units.length} expeditions`)),
-          ...units.map((u, i) => el('figure', { class: u.testDone ? 'won' : '' }, el('span', { html: Islands.badge(W, u, i, u.testDone) }), el('figcaption', {}, el('b', {}, `Unit ${u.n}`), el('br'), u.title)))));
-      modal(`🏅 Badges · ${W.title.replace(/^\w+ Explorers: /, '')}`, body, [{ t: 'Close' }]);
+      const lv = Core.stageNo(Core.STAGE), keys = [lv, 10 + lv, 20 + lv].filter(k => Islands.world(k) && Core.STAGES.includes(k));
+      const grid = el('div', { class: 'bdgrid bd3' });
+      keys.forEach(async k => { const fig = el('figure', {}); grid.append(fig);   // Science, Maths, English in this order
+        const Wk = Islands.world(k), mine = k === Core.STAGE, p = mine ? { passed: units.filter(u => u.testDone).length, units: units.length } : await Core.courseProgress(k).catch(() => ({ passed: 0, units: 0 })), won = p.units > 0 && p.passed >= p.units;
+        fig.className = (won ? 'won' : '') + (mine ? ' mine' : '');
+        fig.append(el('span', { html: Islands.journeyBadge(Wk, won) }), el('figcaption', {}, el('b', {}, `${Islands.subjName(Wk)} · Stage ${lv}`), el('br'), won ? 'Earned!' : `${p.passed} of ${p.units} Unit Tests`)); });
+      modal(`🏅 Stage ${lv} badges`, el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, `One badge for each subject of Stage ${lv}. Pass every Unit Test of a subject to win its badge.`), grid), [{ t: 'Close' }]);
     }
     function celebrate() {
       const k = Core.stageNo(Core.STAGE), next = k < 9 ? Core.STAGE + 1 : null;
@@ -2508,14 +2510,10 @@
   function journeyResult(m) {
     const W = window.Islands && Islands.world(Core.STAGE); if (!W) return;
     const us = Core.INDEX.units.filter(u => u.ready), i = us.findIndex(u => u.n === Core.UNO), all = us.every(u => (st.results || {})[Core.unitId(u.n)]);
-    const u = { n: Core.UNO, title: C.unit.title, lessons: (C.sections || []).map((x, k) => ({ id: x.id, title: x.title, idx: k, vocab: x.vocab || [] })) };
-    m.append(el('section', { class: 'card bdnew', id: 'newBadge' }, el('span', { html: Islands.badge(W, u, Math.max(0, i), true) }),
-      el('div', {}, el('span', { class: 'eyebrow' }, 'NEW BADGE'), el('h2', { style: 'margin:2px 0 6px' }, `Unit ${Core.UNO} expedition: ${C.unit.title}`), el('p', { class: 'muted', style: 'margin:0 0 10px' }, all ? 'That was the last expedition!' : `${us.filter(x => (st.results || {})[Core.unitId(x.n)]).length} of ${us.length} expeditions done.`),
-        el('a', { class: 'btn small', href: '#stage-' + Core.STAGE }, '🗺 Back to the map'))));
     if (!all) return;
     let seen = false; try { seen = localStorage.getItem(`camday.isleWin.${Core.STAGE}.${st.id}`) === '1'; } catch (e) { }
     m.append(el('section', { class: 'card done bdnew', id: 'journeyEnd' }, el('span', { html: Islands.journeyBadge(W, true) }),
-      el('div', {}, el('span', { class: 'eyebrow' }, 'JOURNEY COMPLETE'), el('h2', { style: 'margin:2px 0 6px' }, W.title.replace(/^\w+ Explorers: /, '')), el('p', { style: 'margin:0 0 10px' }, seen ? 'You finished every expedition and found the treasure.' : 'You finished every expedition! Your guide is waiting at the treasure…'),
+      el('div', {}, el('span', { class: 'eyebrow' }, `JOURNEY COMPLETE · ${Islands.subjName(W).toUpperCase()} STAGE ${Core.stageNo(Core.STAGE)} BADGE`), el('h2', { style: 'margin:2px 0 6px' }, W.title.replace(/^\w+ Explorers: /, '')), el('p', { style: 'margin:0 0 10px' }, seen ? 'You finished every expedition and found the treasure.' : 'You finished every expedition! Your guide is waiting at the treasure…'),
         el('a', { class: 'btn gold', href: '#stage-' + Core.STAGE, id: 'endJourney' }, '🏆 Finish the journey'))));
     if (!seen) setTimeout(() => { if (location.hash === '#result') go('stage-' + Core.STAGE); }, 4000);   // the journey ends with the guide's celebration
   }
@@ -2678,8 +2676,8 @@
         keys.forEach(async k => { const p = await Core.courseProgress(k).catch(() => ({ passed: 0, units: 6 })), won = p.units && p.passed >= p.units, W = Islands.world(k);
           grid.append(el('a', { class: 'trcard' + (won ? ' won' : ''), href: '#stage-' + k }, el('span', { class: 'trpic', style: 'background:' + Islands.theme(W).bg, html: `<svg viewBox="-160 -120 320 220" width="120" aria-hidden="true">${Islands.treasure(won, k)}</svg>` }),
             el('span', {}, el('b', {}, W.title.replace(/^\w+ Explorers: /, '')), el('br'), el('small', {}, `${W.subject === 'maths' ? 'Maths' : W.subject === 'esl' ? 'English' : 'Science'} Stage ${k % 10} · ${Islands.theme(W).guide}`), el('br'),
-              el('small', {}, `🏅 ${p.passed} of ${p.units} expedition badges`), el('br'),
-              el('small', { class: won ? 'trok' : 'muted' }, won ? '💰 Treasure and journey badge · certificate earned' : 'Pass every Unit Test for the treasure')),
+              el('small', {}, `🏅 ${p.passed} of ${p.units} Unit Tests for the stage badge`), el('br'),
+              el('small', { class: won ? 'trok' : 'muted' }, won ? '💰 Treasure and stage badge · certificate earned' : 'Pass every Unit Test for the treasure')),
             el('span', { class: 'trbadge', html: Islands.journeyBadge(W, won) }))); }); }
     }
     const cell = (done, total) => el('span', { class: 'pt-cell' }, el('b', {}, `${done}/${total}`), el('span', { class: 'pbar mini' + (total && done >= total ? ' ok' : '') }, el('i', { style: `width:${total ? Math.round(done / total * 100) : 0}%` })));

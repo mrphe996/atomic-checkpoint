@@ -260,6 +260,7 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
   // the professor who hid the treasure, and what the notebook collects, differ by subject so every journey has its own words
   const PROF = { science: ['a scientist called Professor Lumen', 'Professor Lumen', 'teaches a rule', 'a specimen'], maths: ['a mathematician called Professor Abacus', 'Professor Abacus', 'teaches a maths trick', 'a number gem'], esl: ['a storyteller called Professor Quill', 'Professor Quill', 'teaches new words', 'a word gem'] };
   const profOf = w => PROF[(w && w.subject) || 'science'];
+  const subjName = w => (w.subject === 'maths' ? 'Maths' : w.subject === 'esl' ? 'English' : 'Science');
   const placeName = w => w.title.replace(/^\w+ Explorers: /, '');
   const story = (world, units) => { const T = themeOf(world), P = T.place, pr = profOf(world), sub = world.subject;
     return [
@@ -268,10 +269,10 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
     ['groups', `To reach it, we ${T.go} through ${units.length} ${T.groups}: ${units.length > 8 ? `starting with ${units[0].title} and ending with ${units[units.length - 1].title}` : units.map(u => u.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`],
     ['stars', `${sub ? T.hi + ' ' : ''}You can visit any ${P} you like. Tap ${T.a} ${P}'s name and I will tell you all about it, or tap its picture to start. Each ${P} has up to 3 stars: Discover, Investigate and Apply.`],
     ['notebook', `Every ${P} ${pr[2]}. Write ${sub === 'esl' ? 'them' : 'it'} in your Explorer's notebook and collect ${pr[3]} for your cabinet!`],
-    ['chest', `At the end of each group, an expedition (the Unit Test) is waiting, and every expedition gives you a badge. Finish the Unit ${units[units.length - 1].n} expedition and ${pr[1]}'s treasure is yours. Let's ${T.letsGo}!`],
+    ['chest', `At the end of each group, an expedition (the Unit Test) is waiting. Finish all ${units.length} expeditions to win the ${subjName(world)} Stage ${world.level || world.key} badge and ${pr[1]}'s treasure. Let's ${T.letsGo}!`],
   ]; };
   const finaleText = world => `This is the last expedition of ${placeName(world)}, explorer! Pass every Unit Test, and let's get ${profOf(world)[1]}'s treasure together and bring it home!`;
-  const winText = world => `Hooray! You found ${profOf(world)[1]}'s treasure in ${placeName(world)}! I've put it in your profile, with your journey badge and your certificate. Next stop: Stage ${(world.level || world.key) + 1}!`;
+  const winText = world => `Hooray! You found ${profOf(world)[1]}'s treasure in ${placeName(world)}! I've put it in your profile, with your ${subjName(world)} Stage ${world.level || world.key} badge and your certificate. Next stop: Stage ${(world.level || world.key) + 1}!`;
   // the guide's short review of one lesson (1.1, 1.2 …): what it is about, the rule to remember and the words to listen for
   const lc = t => t ? t.charAt(0).toLowerCase() + t.slice(1) : '';
   function review(world, L, rule) {
@@ -500,36 +501,22 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
     G.exp.forEach(e => { const u = units.find(x => x.n === e.unit);
       s += `<g class="isle exp" id="exp-${e.unit}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : ''}" transform="translate(${e.x} ${e.y})">${vehicle(T)}
         <rect x="-128" y="38" width="256" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}Unit ${e.unit} expedition · Unit Test</text>
-        ${u.testDone ? badge(world, u, units.indexOf(u), true).replace('<svg ', '<svg x="88" y="-74" width="66" height="72" class="isle-badge" ') : ''}</g>`; });
+</g>`; });
     const got = units.filter(u => u.testDone).length;
     s += `<g class="isle treasure${treasure.claimed ? ' claimed' : ''}" id="treasure" data-treasure="1" tabindex="0" role="button" aria-label="The treasure: ${treasure.claimed ? 'found' : 'pass every Unit Test to claim it'}" transform="translate(${G.tr.x} ${G.tr.y})">${treasureArt(treasure.claimed, T)}
       <rect x="-150" y="70" width="300" height="56" rx="12" fill="#FFE555" ${I2}/><text x="0" y="94" text-anchor="middle" class="isle-name">${treasure.claimed ? 'Treasure found!' : 'Professor Lumen\'s Treasure'}</text>
       <text x="0" y="116" text-anchor="middle" class="isle-sub">${got} of ${units.length} expeditions done</text></g>`;
     return s + '</svg>';
   }
-  /* ---------- badges: one for every expedition (Unit Test) and one for the whole journey ---------- */
-  const BADGE_COL = ['#5B8DEF', '#E5484D', '#3FA34D', '#F4A259', '#9C8FD0', '#2FB5A8', '#E87BB0', '#D9A21B', '#4FA3E0', '#B86BD6'];
+  /* ---------- the stage badge: one per subject and stage, won with every Unit Test of the journey ---------- */
   const burst = (r, n, k) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n - Math.PI / 2, rr = i % 2 ? r * k : r; d += (i ? 'L' : 'M') + (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr).toFixed(1); } return d + 'Z'; };
-  const BADGE_SHAPE = [r => `<circle cx="0" cy="0" r="${r}"/>`, r => `<path d="M0 ${-r}L${r} ${-r * .6}V${r * .2}C${r} ${r * .75} 0 ${r * 1.05} 0 ${r * 1.05}C0 ${r * 1.05} ${-r} ${r * .75} ${-r} ${r * .2}V${-r * .6}Z"/>`,
-    r => `<path d="${burst(r * 1.1, 12, .82)}"/>`, r => `<path d="M${-r} 0L${-r / 2} ${-r * .87}H${r / 2}L${r} 0L${r / 2} ${r * .87}H${-r / 2}Z"/>`,
-    r => `<path d="${[...Array(10)].map((_, i) => { const a = Math.PI * i / 5; return `M${(Math.cos(a) * r * .78).toFixed(1)} ${(Math.sin(a) * r * .78).toFixed(1)}m-${r * .3} 0a${r * .3} ${r * .3} 0 1 0 ${r * .6} 0a${r * .3} ${r * .3} 0 1 0 -${r * .6} 0`; }).join('')}"/><circle cx="0" cy="0" r="${r * .8}"/>`,
-    r => `<path d="M0 ${-r * 1.1}L${r * 1.05} 0L0 ${r * 1.1}L${-r * 1.05} 0Z"/>`];
-  function badge(w, u, i, earned) {
-    const c = earned ? BADGE_COL[(i * 3 + (w.key || 0)) % BADGE_COL.length] : '#D5DAE1', c2 = earned ? BADGE_COL[(i * 3 + (w.key || 0) + 5) % BADGE_COL.length] : '#E6E9EE';
-    const em = info(w, u.lessons[0] || { id: '0', title: u.title, idx: i }).specimen[0] || '⭐';
-    return rgb(`<svg viewBox="-60 -58 120 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(`Unit ${u.n} badge${earned ? '' : ' (not earned yet)'}`)}">
-      <path ${I2} fill="${c2}" d="M-24 18l-12 44 14-8 9 12 8-42z"/><path ${I2} fill="${c2}" d="M24 18l12 44-14-8-9 12-8-42z"/>
-      <g fill="${c}" ${I}>${BADGE_SHAPE[i % BADGE_SHAPE.length](40)}</g><circle cx="0" cy="-4" r="26" fill="#FFFFFF" ${I2}/>
-      <text x="0" y="6" text-anchor="middle" font-size="28" opacity="${earned ? 1 : .35}">${em}</text>
-      <rect x="-30" y="24" width="60" height="18" rx="5" fill="${earned ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="#222" font-family="Outfit,sans-serif">UNIT ${u.n}</text></svg>`);
-  }
   function journeyBadge(w, earned) {
-    const T = themeOf(w);
-    return rgb(`<svg viewBox="-80 -80 160 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(`${placeName(w)} journey badge${earned ? '' : ' (not earned yet)'}`)}">
+    const T = themeOf(w), col = { science: '#3FA34D', maths: '#7A4BD1', esl: '#E5484D' }[w.subject || 'science'];
+    return rgb(`<svg viewBox="-80 -80 160 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(`${subjName(w)} Stage ${w.level || w.key} badge${earned ? '' : ' (not earned yet)'}`)}">
       <path ${I2} fill="${earned ? '#E5484D' : '#E6E9EE'}" d="M-34 30l-16 58 18-10 12 16 10-56z"/><path ${I2} fill="${earned ? '#5B8DEF' : '#E6E9EE'}" d="M34 30l16 58-18-10-12 16-10-56z"/>
-      <path ${I} fill="${earned ? '#FFE555' : '#D5DAE1'}" d="${burst(66, 16, .86)}"/><circle cx="0" cy="-4" r="46" fill="${earned ? T.bg : '#F2F4F7'}" ${I}/>
+      <path ${I} fill="${earned ? '#FFE555' : '#D5DAE1'}" d="${burst(66, 16, .86)}"/><circle cx="0" cy="-4" r="52" fill="${earned ? col : '#E6E9EE'}"/><circle cx="0" cy="-4" r="46" fill="${earned ? T.bg : '#F2F4F7'}" ${I}/>
       <g transform="translate(0 14)" opacity="${earned ? 1 : .35}">${guide(T, 1)}</g>
-      <rect x="-66" y="40" width="132" height="22" rx="6" fill="#FFFFFF" ${I2}/><text x="0" y="55" text-anchor="middle" font-size="10.5" font-weight="800" fill="#222" font-family="Outfit,sans-serif">${esc(placeName(w).replace(/^The /, '').toUpperCase())}</text></svg>`);
+      <rect x="-66" y="40" width="132" height="22" rx="6" fill="#FFFFFF" ${I2}/><text x="0" y="55" text-anchor="middle" font-size="10.5" font-weight="800" fill="#222" font-family="Outfit,sans-serif">${esc(`${subjName(w)} · Stage ${w.level || w.key}`.toUpperCase())}</text></svg>`);
   }
   /* ---------- missions ---------- */
   const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v === true ? '' : v); }
@@ -745,5 +732,5 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
       host.append(track, h('p', { class: 'mintro' }, M.intro), body); };
     draw(); return true;
   }
-  return { world, map, mission, reporter, voice, badge, journeyBadge, review, finaleText, winText, placeName, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
+  return { world, map, mission, reporter, voice, journeyBadge, subjName, review, finaleText, winText, placeName, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
 })();
