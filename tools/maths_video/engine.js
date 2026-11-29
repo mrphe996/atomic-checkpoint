@@ -169,7 +169,16 @@
     const t = div('ititle', (spec.bye || 'Great work!') + '<br><span style="font-size:30px;font-weight:500">Now practise Lesson ' + spec.lessonId + ' on Camday.</span>'); box.append(t); appear(t, spec.outroStart + 0.6, 0.6);
   }
 
-  window.buildVideo = spec => { intro(spec); spec.scenes.forEach(sc => scene(spec, sc)); header(spec); outro(spec); guide(spec); window.seek(0); return anims.length; };
+  function captions(spec) {
+    // primary videos carry their subtitles in the picture: one line at a time, beside the guide
+    spec.caps.forEach((c, i) => {
+      const n = div('capbar', c[1]); stage.append(n);
+      anim(n, [{ opacity: 0 }, { opacity: 1 }], c[0], 0.15);
+      hide(n, (spec.caps[i + 1] || [spec.total])[0] - 0.05, 0.1);
+    });
+  }
+
+  window.buildVideo = spec => { intro(spec); spec.scenes.forEach(sc => scene(spec, sc)); header(spec); outro(spec); guide(spec); captions(spec); window.seek(0); return anims.length; };
   // is anything moving at time t? (the progress bar is the only long animation; shortcut: it then advances in half-second steps, fine at 4 px/s)
   window.busy = t => anims.some(a => { const e = a.effect.getTiming(); return e.duration < 30000 && t * 1000 >= e.delay - 80 && t * 1000 <= e.delay + e.duration + 80; });
   const on = (a, t) => { const e = a.effect.getTiming(); return t * 1000 >= e.delay - 80 && t * 1000 <= e.delay + e.duration + 80; };

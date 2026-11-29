@@ -67,26 +67,6 @@ def cmd_audio1(stage, unit, sec, url):
         assert 6 < len(text) / (b - a) < 24, f"paragraph {i} is {b - a:.1f}s for {len(text)} characters – a cut is in the wrong place"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", whole, "-ss", str(a), "-to", str(b), "-ac", "1", "-ar", str(RATE), os.path.join(d, f"p{i:03d}.wav")], check=True)
     print("cut into", len(p), "clips")
-    if stage <= 6: slow(stage, p, d)
-
-
-WPM = {1: 90, 2: 95, 3: 100, 4: 105, 5: 110, 6: 112}   # middle of each primary stage's target pace (words per minute)
-
-
-def slow(stage, p, d):
-    """primary pace: a longer rest between sentences, then stretch (pitch kept) until the lesson runs at WPM[stage]"""
-    files = [os.path.join(d, f"p{i:03d}.wav") for i in range(len(p))]
-    for f in files:
-        log = subprocess.run(["ffmpeg", "-i", f, "-af", "silencedetect=noise=-38dB:d=0.22", "-f", "null", "-"], capture_output=True, text=True).stderr
-        c = pcm(f); n = len(c) // 2 / RATE; out = bytearray(); last = 0
-        for e in map(float, re.findall(r"silence_end: ([\d.]+)", log)):
-            if 0.3 < e < n - 0.2: o = int(e * RATE) * 2 - 2400; out += c[last:o] + bytes(int(0.4 * RATE) * 2); last = o   # 0.4 s more before the next sentence
-        with wave.open(f, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(bytes(out + c[last:]))
-    secs = sum(len(pcm(f)) / 2 / RATE for f in files); now = sum(len(t.split()) for t in p) / secs * 60
-    k = min(1, max(0.75, WPM[stage] / now))   # shortcut: atempo below 0.75 starts to sound robotic, re-record with more breaks if a lesson needs more
-    if k < 0.99:
-        for f in files: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-af", f"atempo={k:.3f}", f + ".tmp.wav"], check=True); os.replace(f + ".tmp.wav", f)
-    print(f"pace {now:.0f} → {now * k:.0f} wpm (target {WPM[stage]})")
 
 
 def pcm(path):
@@ -111,8 +91,8 @@ def timeline(stage, unit, sec):
     def put(i, gap):
         nonlocal t
         pieces.append((t, clips[i])); start = t; t += dur[i] + gap; return start
-    put(0, 0.2); intro_end = max(4.2, t + 0.3); t = intro_end + 0.3
-    k, caps, stops, out = 1, [], {}, []
+    put(0, 0.2); caps = split_caption(paragraphs(stage, unit, sec)[0], 0.6, dur[0]) if stage <= 6 else []; intro_end = max(4.2, t + 0.3); t = intro_end + 0.3
+    k, stops, out = 1, {}, []
     for sc in scenes:
         steps = []
         for st in sc["steps"]:
@@ -132,8 +112,39 @@ def timeline(stage, unit, sec):
     caps.append([round(outro_start, 2), paragraphs(stage, unit, sec)[-1]])
     spec = dict(stageLabel=f"Stage {stage} Mathematics", lessonId=sec, lessonTitle=s["title"], introEnd=intro_end, outroStart=outro_start - 0.3,
                 total=total, scenes=out, guide=10 + stage if stage <= 6 else None, talk=[[round(t0, 3), loudness(c)] for t0, c in pieces] if stage <= 6 else [],
-                hello="You are a shining star! ⭐" if stage <= 6 else None, bye="Well done, shining star!" if stage <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
+                hello="You are a shining star! ⭐" if stage <= 6 else None, caps=caps if stage <= 6 else [], bye="Well done, shining star!" if stage <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
     return spec, pieces, caps, stops, s
+
+
+def music(level, secs):
+    """the world's background music (web/islands.js Music, the same tune the learner hears on the map), rendered offline as PCM at RATE"""
+    from playwright.sync_api import sync_playwright
+    import base64
+    f = f"/tmp/mv/music_{level}_{int(secs)}.pcm"
+    if os.path.exists(f): return open(f, "rb").read()
+    hp = "/tmp/mv/music.html"
+    open(hp, "w").write(f"<script>window.__t=0;window.setInterval=(f,ms)=>{{window.__ms=ms;return 0}};class Fake extends OfflineAudioContext{{constructor(){{super(1,{RATE}*{int(secs)},{RATE});window.__oac=this}}resume(){{}}suspend(){{}}get currentTime(){{return window.__t}}}};window.AudioContext=Fake;window.Core={{IS_MATHS:true}};</script><script src='file://{os.path.join(WEB, 'islands.js')}'></script>")
+    with sync_playwright() as p:
+        br = p.chromium.launch(); pg = br.new_page(); pg.goto("file://" + hp)
+        b64 = pg.evaluate(f"""(async () => {{ const M = Islands.music; M.use({level}); M.start(); const step = window.__ms / 1000;
+            for (let t = step; t < {secs}; t += step) {{ window.__t = t; M.start(); }}
+            const d = (await window.__oac.startRendering()).getChannelData(0), o = new Int16Array(d.length);
+            for (let i = 0; i < d.length; i++) o[i] = Math.max(-1, Math.min(1, d[i])) * 32767;
+            let s = ''; const u = new Uint8Array(o.buffer); for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }})()""")
+        br.close()
+    raw = base64.b64decode(b64); open(f, "wb").write(raw); return raw
+
+
+def mix_music(voice, level):
+    """music under the voice: about −30 dB, ducked to a third while the guide speaks, faded in and out"""
+    import numpy as np
+    v = np.frombuffer(bytes(voice), np.int16).astype(np.float32); n = len(v)
+    m = np.frombuffer(music(level, n / RATE + 1), np.int16).astype(np.float32)[:n]
+    m *= 0.03 * 32767 / max(1, np.sqrt(np.mean(m ** 2)))
+    hop = RATE // 10; talk = np.array([np.abs(v[i:i + hop]).max() > 800 for i in range(0, n, hop)], np.float32)
+    talk = np.convolve(talk, np.ones(8) / 8, "same").clip(0, 1)   # hold the duck a little before and after each sentence
+    g = 1 - 0.65 * np.repeat(talk, hop)[:n]; fade = np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / (2 * RATE))
+    return np.clip(v + m * g * fade, -32767, 32767).astype(np.int16).tobytes()
 
 
 def loudness(c):
@@ -174,6 +185,7 @@ def cmd_render(stage, unit, sec, preview=None):
     n = int(spec["total"] * RATE); buf = bytearray(n * 2)
     for t, c in pieces:
         o = int(t * RATE) * 2; buf[o:o + len(c)] = c[:len(buf) - o]
+    if stage <= 6: buf = mix_music(buf, stage)
     with wave.open(os.path.join(d, "audio.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(bytes(buf))
     hp = os.path.join(d, "page.html"); open(hp, "w").write(page(spec))
@@ -213,7 +225,7 @@ def cmd_render(stage, unit, sec, preview=None):
     with open("/tmp/mv/index.lock", "w") as lk:   # two renders may finish at the same moment
         fcntl.flock(lk, fcntl.LOCK_EX); idx = json.load(open(idx_p)) if os.path.exists(idx_p) else {}
         idx.setdefault(str(stage), {})[sec] = {"src": f"media/mv/s{stage}/{base}.mp4", "poster": f"media/mv/s{stage}/{base}_poster.jpg", "srt": f"media/mv/s{stage}/{base}.srt",
-                                             "dur": round(real, 2), "captions": caps, "times": stops, "up": False}   # set "up": true once the mp4 is in the video storage
+                                             "dur": round(real, 2), "captions": caps, "times": stops, "up": False, **({"burned": True} if stage <= 6 else {})}   # set "up": true once the mp4 is in the video storage
         json.dump(idx, open(idx_p, "w"), ensure_ascii=False, indent=1)
     print(f"{mp4}: {real:.1f}s, {len(caps)} captions, pauses {stops}")
 

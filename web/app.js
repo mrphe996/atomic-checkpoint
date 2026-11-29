@@ -615,9 +615,10 @@
     const time = el('span', { class: 'time' }, `0:00 / ${fmt(s.video.dur)}`);
     const spd = el('button', { class: 'chip', type: 'button', 'aria-label': 'Playback speed' }, UI.speed + '×');
     const cc = el('button', { class: 'chip' + (UI.cc ? ' on' : ''), type: 'button', 'aria-pressed': String(UI.cc) }, 'CC');
+    if (s.video.burned) cc.hidden = true;   // primary maths videos show their subtitles in the picture
     const fs = el('button', { class: 'chip', type: 'button', 'aria-label': 'Full screen' }, svgI(I.full, 16));
     const ctrl = el('div', { class: 'card ctrl' }, ppBtn, track, time, spd, cc, fs);
-    const capP = el('p', { class: 'cap', hidden: !UI.cc }); const capT = el('span'); capP.append(el('b', {}, 'Narrator: '), capT);
+    const capP = el('p', { class: 'cap', hidden: !UI.cc || !!s.video.burned }); const capT = el('span'); capP.append(el('b', {}, 'Narrator: '), capT);
     let openStop = null, lastSave = 0, segEnd = null;
     player.append(qlayer);
     const wrap = el('div', { class: 'pwrap' }, player, ctrl);

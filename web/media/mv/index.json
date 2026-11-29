@@ -58071,380 +58071,397 @@
    "src": "media/mv/s3/6-2.mp4",
    "poster": "media/mv/s3/6-2_poster.jpg",
    "srt": "media/mv/s3/6-2.srt",
-   "dur": 421.4,
+   "dur": 251.52,
    "captions": [
     [
-     13.73,
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.32,
+     "I'm Waddles."
+    ],
+    [
+     3.22,
+     "Stage 3 Maths."
+    ],
+    [
+     4.27,
+     "Lesson 6.2: Equivalent fractions of shapes."
+    ],
+    [
+     8.29,
      "I have two chocolate bars."
     ],
     [
-     16.67,
+     10.0,
      "They are exactly the same size."
     ],
     [
-     20.73,
+     12.59,
      "I cut bar A into 2 equal pieces."
     ],
     [
-     25.07,
+     14.9,
      "I eat 1 piece."
     ],
     [
-     27.53,
+     16.46,
      "I cut bar B into 4 equal pieces."
     ],
     [
-     31.73,
+     18.75,
      "I eat 2 pieces."
     ],
     [
-     34.25,
+     20.37,
      "Did I eat more of bar A, or more of bar B?"
     ],
     [
-     39.42,
+     22.83,
      "Pause the video and think."
     ],
     [
-     44.02,
+     25.75,
      "First, let's remember."
     ],
     [
-     46.96,
+     27.2,
      "When we cut a whole into 2 equal parts, each part is one half."
     ],
     [
-     55.78,
+     31.83,
      "When we cut a whole into 4 equal parts, each part is one quarter."
     ],
     [
-     64.43,
+     36.73,
      "Look."
     ],
     [
-     65.11,
+     37.08,
      "If I cut one half into 2 equal parts, I get 2 quarters."
     ],
     [
-     72.63,
+     40.84,
      "A quarter is half of a half."
     ],
     [
-     77.02,
+     43.31,
      "Quick question."
     ],
     [
-     78.99,
+     44.35,
      "How many quarters make one half?"
     ],
     [
-     87.74,
+     51.13,
      "Two!"
     ],
     [
-     88.28,
+     51.42,
      "Two quarters make one half."
     ],
     [
-     92.49,
+     53.9,
      "Now back to my chocolate."
     ],
     [
-     95.41,
+     55.54,
      "Let's put bar A on top of bar B."
     ],
     [
-     99.7,
+     58.18,
      "Look at the parts I ate."
     ],
     [
-     102.63,
+     59.76,
      "They stop at exactly the same place."
     ],
     [
-     107.02,
+     62.13,
      "I ate the same amount of each bar!"
     ],
     [
-     111.72,
+     64.92,
      "One half and two quarters are the same amount."
     ],
     [
-     116.94,
+     68.05,
      "We call them equivalent fractions."
     ],
     [
-     121.35,
+     70.91,
      "Equivalent fractions look different, but they are the same amount."
     ],
     [
-     129.5,
+     75.86,
      "Your turn."
     ],
     [
-     130.78,
+     76.55,
      "Two quarters is the same as which fraction?"
     ],
     [
-     136.28,
+     79.5,
      "Pause the video and choose."
     ],
     [
-     141.14,
+     82.76,
      "Watch me first."
     ],
     [
-     142.97,
+     83.78,
      "One quarter is the same as how many eighths?"
     ],
     [
-     148.9,
+     87.33,
      "I draw two bars the same size."
     ],
     [
-     152.39,
+     89.27,
      "I shade one quarter of the top bar."
     ],
     [
-     157.02,
+     92.09,
      "I cut the bottom bar into 8 equal parts."
     ],
     [
-     161.84,
+     94.74,
      "I shade the same amount as the top bar."
     ],
     [
-     167.09,
+     97.87,
      "I shaded 2 parts."
     ],
     [
-     169.17,
+     99.06,
      "So one quarter is the same as two eighths."
     ],
     [
-     174.85,
+     102.53,
      "There is a quick way, too."
     ],
     [
-     178.46,
+     104.44,
      "8 is double 4."
     ],
     [
-     180.41,
+     105.47,
      "So I double the top as well."
     ],
     [
-     184.3,
+     107.52,
      "1 doubled is 2."
     ],
     [
-     186.94,
+     109.18,
      "Now let's do one together."
     ],
     [
-     190.03,
+     110.95,
      "Three quarters is the same as how many eighths?"
     ],
     [
-     196.18,
+     114.72,
      "First, we shade three quarters of the top bar."
     ],
     [
-     202.29,
+     118.39,
      "Next, we cut the bottom bar into 8 equal parts."
     ],
     [
-     208.39,
+     121.61,
      "How many parts must we shade to match?"
     ],
     [
-     213.33,
+     124.22,
      "Think with me."
     ],
     [
-     219.69,
+     129.73,
      "Six parts!"
     ],
     [
-     220.92,
+     130.43,
      "Three quarters is the same as six eighths."
     ],
     [
-     226.64,
+     133.92,
      "Check it the quick way."
     ],
     [
-     229.96,
+     135.66,
      "Double the top, and double the bottom."
     ],
     [
-     235.46,
+     138.54,
      "3 doubled is 6."
     ],
     [
-     237.63,
+     139.67,
      "4 doubled is 8."
     ],
     [
-     240.34,
+     141.36,
      "Your turn."
     ],
     [
-     241.64,
+     142.03,
      "One half is the same as how many sixths?"
     ],
     [
-     246.8,
+     144.74,
      "Pause the video and answer."
     ],
     [
-     251.69,
+     147.96,
      "Let's check."
     ],
     [
-     253.25,
+     148.79,
      "Shade one half of the top bar."
     ],
     [
-     257.16,
+     150.85,
      "Cut the bottom bar into 6 parts, and shade to the same place."
     ],
     [
-     265.1,
+     155.03,
      "That is 3 parts."
     ],
     [
-     267.74,
+     156.68,
      "So one half is the same as three sixths."
     ],
     [
-     272.73,
+     159.9,
      "One more."
     ],
     [
-     273.87,
+     160.5,
      "One half is the same as how many tenths?"
     ],
     [
-     278.93,
+     163.16,
      "Pause here if you need more time."
     ],
     [
-     293.66,
+     175.9,
      "Five tenths!"
     ],
     [
-     295.35,
+     176.77,
      "Half of 10 is 5."
     ],
     [
-     297.6,
+     177.93,
      "So one half is the same as five tenths."
     ],
     [
-     303.65,
+     181.3,
      "My friend Kiko wrote this."
     ],
     [
-     306.88,
+     183.05,
      "One half is the same as one quarter."
     ],
     [
-     311.36,
+     185.47,
      "Can you spot the mistake?"
     ],
     [
-     319.02,
+     191.7,
      "Kiko only changed the bottom number."
     ],
     [
-     323.34,
+     194.14,
      "Look at the bars."
     ],
     [
-     325.38,
+     195.3,
      "One quarter is smaller than one half!"
     ],
     [
-     330.38,
+     198.36,
      "Remember: do the same to the top and the bottom."
     ],
     [
-     336.68,
+     202.11,
      "Quick check."
     ],
     [
-     338.22,
+     202.93,
      "One half is the same as how many quarters?"
     ],
     [
-     343.62,
+     205.82,
      "Pause the video and answer."
     ],
     [
-     348.49,
+     209.08,
      "Two quarters."
     ],
     [
-     350.08,
+     209.97,
      "One half is the same as two quarters."
     ],
     [
-     355.15,
+     213.06,
      "So, did I eat more of bar A or bar B?"
     ],
     [
-     359.67,
+     215.48,
      "Neither!"
     ],
     [
-     360.65,
+     216.0,
      "I ate exactly the same amount of each bar."
     ],
     [
-     366.33,
+     219.3,
      "One half is the same as two quarters."
     ],
     [
-     370.64,
+     221.74,
      "It does not matter how the bar is cut."
     ],
     [
-     375.62,
+     224.78,
      "Let's remember."
     ],
     [
-     377.54,
+     225.81,
      "Equivalent fractions are the same amount."
     ],
     [
-     383.34,
+     229.16,
      "One half is the same as two quarters, three sixths, four eighths and five tenths."
     ],
     [
-     393.96,
+     235.09,
      "To find one, do the same to the top and the bottom."
     ],
     [
-     400.49,
+     238.86,
      "Next time you share a pizza, look!"
     ],
     [
-     404.52,
+     241.07,
      "Half a pizza is the same as two quarters, however you cut it."
     ],
     [
-     412.29,
+     245.57,
      "Well done, shining star! Now practise lesson 6.2 on Camday."
     ]
    ],
    "times": {
-    "6.2-k1": 42.97,
-    "6.2-k2": 140.09,
-    "6.2-k3": 250.64,
-    "6.2-k4": 347.44
+    "6.2-k1": 24.7,
+    "6.2-k2": 81.71,
+    "6.2-k3": 146.91,
+    "6.2-k4": 208.03
    },
-   "up": false
+   "up": false,
+   "burned": true
   }
  }
 }

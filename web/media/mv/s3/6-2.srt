@@ -1,363 +1,379 @@
 1
-00:00:13,730 --> 00:00:16,620
-I have two chocolate bars.
+00:00:00,600 --> 00:00:02,270
+You are a shining star!
 
 2
-00:00:16,670 --> 00:00:20,680
-They are exactly the same size.
+00:00:02,320 --> 00:00:03,170
+I'm Waddles.
 
 3
-00:00:20,730 --> 00:00:25,020
-I cut bar A into 2 equal pieces.
+00:00:03,220 --> 00:00:04,220
+Stage 3 Maths.
 
 4
-00:00:25,070 --> 00:00:27,480
-I eat 1 piece.
+00:00:04,270 --> 00:00:08,240
+Lesson 6.2: Equivalent fractions of shapes.
 
 5
-00:00:27,530 --> 00:00:31,680
-I cut bar B into 4 equal pieces.
+00:00:08,290 --> 00:00:09,950
+I have two chocolate bars.
 
 6
-00:00:31,730 --> 00:00:34,200
-I eat 2 pieces.
+00:00:10,000 --> 00:00:12,540
+They are exactly the same size.
 
 7
-00:00:34,250 --> 00:00:39,370
-Did I eat more of bar A, or more of bar B?
+00:00:12,590 --> 00:00:14,850
+I cut bar A into 2 equal pieces.
 
 8
-00:00:39,420 --> 00:00:43,970
-Pause the video and think.
+00:00:14,900 --> 00:00:16,410
+I eat 1 piece.
 
 9
-00:00:44,020 --> 00:00:46,910
-First, let's remember.
+00:00:16,460 --> 00:00:18,700
+I cut bar B into 4 equal pieces.
 
 10
-00:00:46,960 --> 00:00:55,730
-When we cut a whole into 2 equal parts, each part is one half.
+00:00:18,750 --> 00:00:20,320
+I eat 2 pieces.
 
 11
-00:00:55,780 --> 00:01:04,380
-When we cut a whole into 4 equal parts, each part is one quarter.
+00:00:20,370 --> 00:00:22,780
+Did I eat more of bar A, or more of bar B?
 
 12
-00:01:04,430 --> 00:01:05,060
-Look.
+00:00:22,830 --> 00:00:25,700
+Pause the video and think.
 
 13
-00:01:05,110 --> 00:01:12,580
-If I cut one half into 2 equal parts, I get 2 quarters.
+00:00:25,750 --> 00:00:27,150
+First, let's remember.
 
 14
-00:01:12,630 --> 00:01:16,970
-A quarter is half of a half.
+00:00:27,200 --> 00:00:31,780
+When we cut a whole into 2 equal parts, each part is one half.
 
 15
-00:01:17,020 --> 00:01:18,940
-Quick question.
+00:00:31,830 --> 00:00:36,680
+When we cut a whole into 4 equal parts, each part is one quarter.
 
 16
-00:01:18,990 --> 00:01:27,690
-How many quarters make one half?
+00:00:36,730 --> 00:00:37,030
+Look.
 
 17
-00:01:27,740 --> 00:01:28,230
-Two!
+00:00:37,080 --> 00:00:40,790
+If I cut one half into 2 equal parts, I get 2 quarters.
 
 18
-00:01:28,280 --> 00:01:32,440
-Two quarters make one half.
+00:00:40,840 --> 00:00:43,260
+A quarter is half of a half.
 
 19
-00:01:32,490 --> 00:01:35,360
-Now back to my chocolate.
+00:00:43,310 --> 00:00:44,300
+Quick question.
 
 20
-00:01:35,410 --> 00:01:39,650
-Let's put bar A on top of bar B.
+00:00:44,350 --> 00:00:51,080
+How many quarters make one half?
 
 21
-00:01:39,700 --> 00:01:42,580
-Look at the parts I ate.
+00:00:51,130 --> 00:00:51,370
+Two!
 
 22
-00:01:42,630 --> 00:01:46,970
-They stop at exactly the same place.
+00:00:51,420 --> 00:00:53,850
+Two quarters make one half.
 
 23
-00:01:47,020 --> 00:01:51,670
-I ate the same amount of each bar!
+00:00:53,900 --> 00:00:55,490
+Now back to my chocolate.
 
 24
-00:01:51,720 --> 00:01:56,890
-One half and two quarters are the same amount.
+00:00:55,540 --> 00:00:58,130
+Let's put bar A on top of bar B.
 
 25
-00:01:56,940 --> 00:02:01,300
-We call them equivalent fractions.
+00:00:58,180 --> 00:00:59,710
+Look at the parts I ate.
 
 26
-00:02:01,350 --> 00:02:09,450
-Equivalent fractions look different, but they are the same amount.
+00:00:59,760 --> 00:01:02,080
+They stop at exactly the same place.
 
 27
-00:02:09,500 --> 00:02:10,730
-Your turn.
+00:01:02,130 --> 00:01:04,870
+I ate the same amount of each bar!
 
 28
-00:02:10,780 --> 00:02:16,230
-Two quarters is the same as which fraction?
+00:01:04,920 --> 00:01:08,000
+One half and two quarters are the same amount.
 
 29
-00:02:16,280 --> 00:02:21,090
-Pause the video and choose.
+00:01:08,050 --> 00:01:10,860
+We call them equivalent fractions.
 
 30
-00:02:21,140 --> 00:02:22,920
-Watch me first.
+00:01:10,910 --> 00:01:15,810
+Equivalent fractions look different, but they are the same amount.
 
 31
-00:02:22,970 --> 00:02:28,850
-One quarter is the same as how many eighths?
-
-32
-00:02:28,900 --> 00:02:32,340
-I draw two bars the same size.
-
-33
-00:02:32,390 --> 00:02:36,970
-I shade one quarter of the top bar.
-
-34
-00:02:37,020 --> 00:02:41,790
-I cut the bottom bar into 8 equal parts.
-
-35
-00:02:41,840 --> 00:02:47,040
-I shade the same amount as the top bar.
-
-36
-00:02:47,090 --> 00:02:49,120
-I shaded 2 parts.
-
-37
-00:02:49,170 --> 00:02:54,800
-So one quarter is the same as two eighths.
-
-38
-00:02:54,850 --> 00:02:58,410
-There is a quick way, too.
-
-39
-00:02:58,460 --> 00:03:00,360
-8 is double 4.
-
-40
-00:03:00,410 --> 00:03:04,250
-So I double the top as well.
-
-41
-00:03:04,300 --> 00:03:06,890
-1 doubled is 2.
-
-42
-00:03:06,940 --> 00:03:09,980
-Now let's do one together.
-
-43
-00:03:10,030 --> 00:03:16,130
-Three quarters is the same as how many eighths?
-
-44
-00:03:16,180 --> 00:03:22,240
-First, we shade three quarters of the top bar.
-
-45
-00:03:22,290 --> 00:03:28,340
-Next, we cut the bottom bar into 8 equal parts.
-
-46
-00:03:28,390 --> 00:03:33,280
-How many parts must we shade to match?
-
-47
-00:03:33,330 --> 00:03:39,640
-Think with me.
-
-48
-00:03:39,690 --> 00:03:40,870
-Six parts!
-
-49
-00:03:40,920 --> 00:03:46,590
-Three quarters is the same as six eighths.
-
-50
-00:03:46,640 --> 00:03:49,910
-Check it the quick way.
-
-51
-00:03:49,960 --> 00:03:55,410
-Double the top, and double the bottom.
-
-52
-00:03:55,460 --> 00:03:57,580
-3 doubled is 6.
-
-53
-00:03:57,630 --> 00:04:00,290
-4 doubled is 8.
-
-54
-00:04:00,340 --> 00:04:01,590
+00:01:15,860 --> 00:01:16,500
 Your turn.
 
+32
+00:01:16,550 --> 00:01:19,450
+Two quarters is the same as which fraction?
+
+33
+00:01:19,500 --> 00:01:22,710
+Pause the video and choose.
+
+34
+00:01:22,760 --> 00:01:23,730
+Watch me first.
+
+35
+00:01:23,780 --> 00:01:27,280
+One quarter is the same as how many eighths?
+
+36
+00:01:27,330 --> 00:01:29,220
+I draw two bars the same size.
+
+37
+00:01:29,270 --> 00:01:32,040
+I shade one quarter of the top bar.
+
+38
+00:01:32,090 --> 00:01:34,690
+I cut the bottom bar into 8 equal parts.
+
+39
+00:01:34,740 --> 00:01:37,820
+I shade the same amount as the top bar.
+
+40
+00:01:37,870 --> 00:01:39,010
+I shaded 2 parts.
+
+41
+00:01:39,060 --> 00:01:42,480
+So one quarter is the same as two eighths.
+
+42
+00:01:42,530 --> 00:01:44,390
+There is a quick way, too.
+
+43
+00:01:44,440 --> 00:01:45,420
+8 is double 4.
+
+44
+00:01:45,470 --> 00:01:47,470
+So I double the top as well.
+
+45
+00:01:47,520 --> 00:01:49,130
+1 doubled is 2.
+
+46
+00:01:49,180 --> 00:01:50,900
+Now let's do one together.
+
+47
+00:01:50,950 --> 00:01:54,670
+Three quarters is the same as how many eighths?
+
+48
+00:01:54,720 --> 00:01:58,340
+First, we shade three quarters of the top bar.
+
+49
+00:01:58,390 --> 00:02:01,560
+Next, we cut the bottom bar into 8 equal parts.
+
+50
+00:02:01,610 --> 00:02:04,170
+How many parts must we shade to match?
+
+51
+00:02:04,220 --> 00:02:09,680
+Think with me.
+
+52
+00:02:09,730 --> 00:02:10,380
+Six parts!
+
+53
+00:02:10,430 --> 00:02:13,870
+Three quarters is the same as six eighths.
+
+54
+00:02:13,920 --> 00:02:15,610
+Check it the quick way.
+
 55
-00:04:01,640 --> 00:04:06,750
-One half is the same as how many sixths?
+00:02:15,660 --> 00:02:18,490
+Double the top, and double the bottom.
 
 56
-00:04:06,800 --> 00:04:11,640
-Pause the video and answer.
+00:02:18,540 --> 00:02:19,620
+3 doubled is 6.
 
 57
-00:04:11,690 --> 00:04:13,200
-Let's check.
+00:02:19,670 --> 00:02:21,310
+4 doubled is 8.
 
 58
-00:04:13,250 --> 00:04:17,110
-Shade one half of the top bar.
+00:02:21,360 --> 00:02:21,980
+Your turn.
 
 59
-00:04:17,160 --> 00:04:25,050
-Cut the bottom bar into 6 parts, and shade to the same place.
+00:02:22,030 --> 00:02:24,690
+One half is the same as how many sixths?
 
 60
-00:04:25,100 --> 00:04:27,690
-That is 3 parts.
-
-61
-00:04:27,740 --> 00:04:32,680
-So one half is the same as three sixths.
-
-62
-00:04:32,730 --> 00:04:33,820
-One more.
-
-63
-00:04:33,870 --> 00:04:38,880
-One half is the same as how many tenths?
-
-64
-00:04:38,930 --> 00:04:53,610
-Pause here if you need more time.
-
-65
-00:04:53,660 --> 00:04:55,300
-Five tenths!
-
-66
-00:04:55,350 --> 00:04:57,550
-Half of 10 is 5.
-
-67
-00:04:57,600 --> 00:05:03,600
-So one half is the same as five tenths.
-
-68
-00:05:03,650 --> 00:05:06,830
-My friend Kiko wrote this.
-
-69
-00:05:06,880 --> 00:05:11,310
-One half is the same as one quarter.
-
-70
-00:05:11,360 --> 00:05:18,970
-Can you spot the mistake?
-
-71
-00:05:19,020 --> 00:05:23,290
-Kiko only changed the bottom number.
-
-72
-00:05:23,340 --> 00:05:25,330
-Look at the bars.
-
-73
-00:05:25,380 --> 00:05:30,330
-One quarter is smaller than one half!
-
-74
-00:05:30,380 --> 00:05:36,630
-Remember: do the same to the top and the bottom.
-
-75
-00:05:36,680 --> 00:05:38,170
-Quick check.
-
-76
-00:05:38,220 --> 00:05:43,570
-One half is the same as how many quarters?
-
-77
-00:05:43,620 --> 00:05:48,440
+00:02:24,740 --> 00:02:27,910
 Pause the video and answer.
 
+61
+00:02:27,960 --> 00:02:28,740
+Let's check.
+
+62
+00:02:28,790 --> 00:02:30,800
+Shade one half of the top bar.
+
+63
+00:02:30,850 --> 00:02:34,980
+Cut the bottom bar into 6 parts, and shade to the same place.
+
+64
+00:02:35,030 --> 00:02:36,630
+That is 3 parts.
+
+65
+00:02:36,680 --> 00:02:39,850
+So one half is the same as three sixths.
+
+66
+00:02:39,900 --> 00:02:40,450
+One more.
+
+67
+00:02:40,500 --> 00:02:43,110
+One half is the same as how many tenths?
+
+68
+00:02:43,160 --> 00:02:55,850
+Pause here if you need more time.
+
+69
+00:02:55,900 --> 00:02:56,720
+Five tenths!
+
+70
+00:02:56,770 --> 00:02:57,880
+Half of 10 is 5.
+
+71
+00:02:57,930 --> 00:03:01,250
+So one half is the same as five tenths.
+
+72
+00:03:01,300 --> 00:03:03,000
+My friend Kiko wrote this.
+
+73
+00:03:03,050 --> 00:03:05,420
+One half is the same as one quarter.
+
+74
+00:03:05,470 --> 00:03:11,650
+Can you spot the mistake?
+
+75
+00:03:11,700 --> 00:03:14,090
+Kiko only changed the bottom number.
+
+76
+00:03:14,140 --> 00:03:15,250
+Look at the bars.
+
+77
+00:03:15,300 --> 00:03:18,310
+One quarter is smaller than one half!
+
 78
-00:05:48,490 --> 00:05:50,030
-Two quarters.
+00:03:18,360 --> 00:03:22,060
+Remember: do the same to the top and the bottom.
 
 79
-00:05:50,080 --> 00:05:55,100
-One half is the same as two quarters.
+00:03:22,110 --> 00:03:22,880
+Quick check.
 
 80
-00:05:55,150 --> 00:05:59,620
-So, did I eat more of bar A or bar B?
+00:03:22,930 --> 00:03:25,770
+One half is the same as how many quarters?
 
 81
-00:05:59,670 --> 00:06:00,600
-Neither!
+00:03:25,820 --> 00:03:29,030
+Pause the video and answer.
 
 82
-00:06:00,650 --> 00:06:06,280
-I ate exactly the same amount of each bar.
+00:03:29,080 --> 00:03:29,920
+Two quarters.
 
 83
-00:06:06,330 --> 00:06:10,590
+00:03:29,970 --> 00:03:33,010
 One half is the same as two quarters.
 
 84
-00:06:10,640 --> 00:06:15,570
-It does not matter how the bar is cut.
+00:03:33,060 --> 00:03:35,430
+So, did I eat more of bar A or bar B?
 
 85
-00:06:15,620 --> 00:06:17,490
-Let's remember.
+00:03:35,480 --> 00:03:35,950
+Neither!
 
 86
-00:06:17,540 --> 00:06:23,290
-Equivalent fractions are the same amount.
+00:03:36,000 --> 00:03:39,250
+I ate exactly the same amount of each bar.
 
 87
-00:06:23,340 --> 00:06:33,910
-One half is the same as two quarters, three sixths, four eighths and five tenths.
+00:03:39,300 --> 00:03:41,690
+One half is the same as two quarters.
 
 88
-00:06:33,960 --> 00:06:40,440
-To find one, do the same to the top and the bottom.
+00:03:41,740 --> 00:03:44,730
+It does not matter how the bar is cut.
 
 89
-00:06:40,490 --> 00:06:44,470
-Next time you share a pizza, look!
+00:03:44,780 --> 00:03:45,760
+Let's remember.
 
 90
-00:06:44,520 --> 00:06:52,240
-Half a pizza is the same as two quarters, however you cut it.
+00:03:45,810 --> 00:03:49,110
+Equivalent fractions are the same amount.
 
 91
-00:06:52,290 --> 00:07:01,350
+00:03:49,160 --> 00:03:55,040
+One half is the same as two quarters, three sixths, four eighths and five tenths.
+
+92
+00:03:55,090 --> 00:03:58,810
+To find one, do the same to the top and the bottom.
+
+93
+00:03:58,860 --> 00:04:01,020
+Next time you share a pizza, look!
+
+94
+00:04:01,070 --> 00:04:05,520
+Half a pizza is the same as two quarters, however you cut it.
+
+95
+00:04:05,570 --> 00:04:11,470
 Well done, shining star! Now practise lesson 6.2 on Camday.
