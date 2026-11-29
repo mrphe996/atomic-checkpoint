@@ -1740,7 +1740,7 @@
     function playStory() {
       const S = Islands.story(W, units); let i = -1, speak = true;
       const pic = el('div', { class: 'stpic' }), txt = el('p', { class: 'sttxt', 'aria-live': 'polite' }), dots = el('div', { class: 'stdots', 'aria-hidden': 'true' });
-      speak = true; const voice = new Audio(); voice.addEventListener('play', () => Islands.music.duck(true)); voice.addEventListener('ended', () => Islands.music.duck(false)); voice.addEventListener('pause', () => Islands.music.duck(false));
+      speak = true; const voice = new Audio(); voice.addEventListener('play', () => { Islands.music.duck(true); ov.classList.add('talking'); }); voice.addEventListener('ended', () => { Islands.music.duck(false); ov.classList.remove('talking'); }); voice.addEventListener('pause', () => { Islands.music.duck(false); ov.classList.remove('talking'); });
       const say = () => { voice.pause(); if (!speak || i < 0) return; voice.src = Islands.voice(W, 'story', i + 1); voice.play().catch(() => { }); };
       voice.addEventListener('ended', () => { const at = i; setTimeout(() => { if (ov.isConnected && i === at && i < S.length - 1) { i++; draw(); } }, 1200); });   // plays on like a short film; Next still skips ahead
       const next = el('button', { type: 'button', class: 'btn gold', id: 'storyNext', onclick: () => { if (i < 0) { Islands.music.start('happy'); setMusicPref(true); drawMusic(); } if (i < S.length - 1) { i++; draw(); } else close(); } });

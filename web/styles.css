@@ -2268,11 +2268,34 @@ body:has(.isle-sea){overflow-x:hidden}
 .rpnews{display:flex;gap:10px;align-items:center;background:#222;color:#fff;padding:10px 16px;font-size:16px}.rplive{background:#E5484D;color:#fff;border-radius:4px;padding:2px 8px;font-weight:800;font-size:13px}
 .rptext{margin:0;padding:16px 18px 6px;font:600 22px/1.5 Lexend,sans-serif;color:#9AA3AE}.rptext span.on{color:#222}
 .rpbox>.mrow{padding:10px 16px 16px}
-.rpov.talking .rp-mic{animation:isGlow .5s ease-in-out infinite}.rpov.talking .rp-bob{animation:rpTalk .35s ease-in-out infinite alternate}
+.rpov.talking .rp-bob{animation:rpTalk .35s ease-in-out infinite alternate}
 @keyframes rpTalk{to{transform:translateY(-4px) rotate(-1deg)}}
-@media (prefers-reduced-motion:reduce){.rpov.talking .rp-mic,.rpov.talking .rp-bob{animation:none}}
+@media (prefers-reduced-motion:reduce){.rpov.talking .rp-bob{animation:none}}
 @media (max-width:640px){.rptext{font-size:18px}}
 .rpleft{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:0 18px}
 .ptreas .trgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
 .trcard{display:flex;gap:12px;align-items:center;padding:10px;border:2px solid #CACACA;border-radius:12px;text-decoration:none;color:#222;background:#fff}
 .trcard.won{border-color:#222;background:#FFF7CC;box-shadow:4px 4px 0 #FFE555}.trpic{flex:none;background:#8ED8EC;border-radius:10px}.trok{color:#1E6B2A;font-weight:700}
+
+/* guides: blink, small idle moves, and a mouth that opens and closes while the voice plays (.talking on the overlay) */
+.g-eye,.g-mouth,.g-flap,.g-wag,.g-wave,.g-wiggle,.g-nod{transform-box:fill-box}
+.g-eye{transform-origin:center;animation:gBlink 4.2s infinite}
+@keyframes gBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.g-mouth{transform-origin:center top;transform:scaleY(.22)}
+.talking .g-mouth{animation:gTalk .18s ease-in-out infinite alternate}
+@keyframes gTalk{from{transform:scaleY(.22)}to{transform:scaleY(1.15)}}
+.g-flap{transform-origin:top right;animation:gFlap 1.8s ease-in-out infinite}.g-flap.r{transform-origin:top left;animation-delay:.9s}
+@keyframes gFlap{50%{transform:rotate(-14deg)}}
+.g-wag{transform-origin:right bottom;animation:gWag 1.2s ease-in-out infinite}
+@keyframes gWag{50%{transform:rotate(12deg)}}
+.g-wave{transform-origin:left bottom;animation:gWave 1s ease-in-out infinite}
+@keyframes gWave{50%{transform:rotate(-28deg)}}
+.g-wiggle{transform-origin:top center;animation:gWiggle 1.6s ease-in-out infinite}.g-wiggle.r{animation-delay:.8s}
+@keyframes gWiggle{50%{transform:skewX(10deg)}}
+.g-nod{transform-origin:left bottom;animation:gNod 2.4s ease-in-out infinite}
+@keyframes gNod{50%{transform:rotate(-5deg)}}
+.g-blink{animation:isGlow 1s ease-in-out infinite}
+.talking .g-flap,.talking .g-wag,.talking .g-wave,.talking .g-wiggle{animation-duration:.6s}
+.rp-bob{animation:rpIdle 2.4s ease-in-out infinite}
+@keyframes rpIdle{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.g-eye,.g-flap,.g-wag,.g-wave,.g-wiggle,.g-nod,.g-blink,.rp-bob{animation:none}.talking .g-mouth{animation:none;transform:scaleY(.7)}}
