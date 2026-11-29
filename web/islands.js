@@ -84,29 +84,63 @@ window.Islands = (function () {
   const NOT_RULE = { '5.2': ['Light can bend round a wall if it is bright enough.', 'Light only travels in straight lines when you use a torch.'],
     '5.3': ['Only mirrors can reflect light.', 'Dark, dull things reflect the most light.'], '5.6': ['Shadows are longest at midday.', 'Shadows come from the object giving out dark light.'] };
   /* gentle sea music made in the browser (no audio files): soft waves plus a slow pentatonic marimba. Off until the learner turns it on. */
+  /* generated music, one style per world: the instrument, scale, speed and background sound change with the place */
   const Music = (function () {
-    let ctx = null, master = null, timer = null, on = false;
-    const NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5], BASS = [130.81, 174.61, 196, 146.83];
-    function waves() { const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0); let last = 0;
-      for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
-      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700;
-      const g = ctx.createGain(); g.gain.value = 0.18; const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.12; lg.gain.value = 0.12; lfo.connect(lg); lg.connect(g.gain); lfo.start();
-      src.connect(f); f.connect(g); g.connect(master); src.start(); }
-    function pluck(freq, t, vol = 0.08, dur = 1.4) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05); }
-    let bar = 0;
-    let beat = 0.42;
-    function tick() { const t0 = ctx.currentTime + 0.05;
-      pluck(BASS[bar % 4], t0, 0.06, 3);
-      for (let i = 0; i < 8; i++) if (Math.random() < 0.55) pluck(NOTES[Math.floor(Math.random() * NOTES.length)] * (Math.random() < .2 ? .5 : 1), t0 + i * beat, 0.05);
+    let ctx = null, master = null, timer = null, on = false, key = 4, built = 0, amb = [], bar = 0, beat = 0.42, delay = null;
+    const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+    const STYLE = {
+      1: { beat: 0.46, wave: 'triangle', vib: 5, notes: [67, 69, 71, 74, 76, 79], bass: [43, 48, 50, 45], amb: 'rustle', extra: 'bird', dens: 0.5, vol: 0.09 },   // forest: flute and birdsong
+      2: { beat: 0.56, wave: 'sine', notes: [62, 64, 65, 69, 71, 74], bass: [38, 41, 43, 36], amb: 'deep', extra: 'bubble', dens: 0.4, dur: 2.4, echo: 0.42 },   // reef: slow, echoing, bubbles
+      3: { beat: 0.34, wave: 'triangle', notes: [69, 72, 74, 76, 79, 81], bass: [45, 45, 43, 40], amb: 'wind', drone: 52, dens: 0.6, dur: 0.6 },   // mountains: plucked folk tune over a drone, wind
+      4: { beat: 0.42, wave: 'sine', notes: [72, 74, 76, 79, 81, 84], bass: [48, 53, 55, 50], amb: 'waves', dens: 0.55 },   // islands: the sea music as before
+      5: { beat: 0.3, wave: 'square', notes: [72, 74, 76, 78, 80, 84], bass: [36, 38, 36, 34], amb: 'pad', extra: 'blip', dens: 0.7, vol: 0.025, echo: 0.36, arp: 1 },   // galaxy: soft synth arpeggio, space pad
+      6: { beat: 0.26, wave: 'square', notes: [60, 64, 67, 69, 72, 76], bass: [36, 41, 43, 38], amb: null, extra: 'drums', dens: 0.6, vol: 0.04, dur: 0.3 },   // city: bouncy synth with a beat
+    };
+    const st = () => STYLE[key] || STYLE[4];
+    function noise(sec) { const len = ctx.sampleRate * sec, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0); let last = 0;
+      for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; } return buf; }
+    function whiteBuf(sec) { const len = ctx.sampleRate * sec, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; return buf; }
+    // the background sound of the world: sea waves, leaves, deep water, wind or a space pad
+    function ambience(kind) { amb.forEach(n => { try { n.stop(); } catch (e) { } }); amb = []; if (!kind) return;
+      const g = ctx.createGain(); g.connect(master);
+      if (kind === 'pad') { g.gain.value = 0.05; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 600; f.connect(g);
+        [48, 55, 60.1, 63.9].forEach(m => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.connect(f); o.start(); amb.push(o); }); return; }
+      const src = ctx.createBufferSource(); src.buffer = kind === 'rustle' ? whiteBuf(3) : noise(4); src.loop = true; const f = ctx.createBiquadFilter();
+      const set = { waves: ['lowpass', 700, 0.18], rustle: ['highpass', 3000, 0.012], deep: ['lowpass', 260, 0.16], wind: ['bandpass', 500, 0.35] }[kind];
+      f.type = set[0]; f.frequency.value = set[1]; g.gain.value = set[2];
+      const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = kind === 'wind' ? 0.08 : 0.12;
+      if (kind === 'wind') { lg.gain.value = 350; lfo.connect(lg); lg.connect(f.frequency); } else { lg.gain.value = set[2] * 0.65; lfo.connect(lg); lg.connect(g.gain); }
+      lfo.start(); src.connect(f); f.connect(g); src.start(); amb.push(src, lfo); }
+    function out() { return delay || master; }
+    function note(freq, t, vol, dur, wave, vib) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = wave; o.frequency.value = freq;
+      if (vib) { const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = vib; lg.gain.value = freq * 0.012; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur + 0.05); }
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(out()); o.start(t); o.stop(t + dur + 0.05); }
+    function sweep(f0, f1, t, dur, vol, wave = 'sine') { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = wave; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02); }
+    function hat(t) { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = whiteBuf(0.05); f.type = 'highpass'; f.frequency.value = 7000; g.gain.value = 0.05; s.connect(f); f.connect(g); g.connect(master); s.start(t); }
+    function build() { const S = st(); ambience(S.amb); if (delay) { delay.disconnect(); delay = null; }
+      if (S.echo) { delay = ctx.createGain(); const d = ctx.createDelay(1), fb = ctx.createGain(); d.delayTime.value = S.echo; fb.gain.value = 0.35; delay.connect(master); delay.connect(d); d.connect(fb); fb.connect(d); d.connect(master); }
+      built = key; }
+    function tick() { const S = st(), t0 = ctx.currentTime + 0.05, vol = S.vol || 0.05;
+      note(hz(S.bass[bar % 4]), t0, S.wave === 'square' ? 0.04 : 0.06, beat * 7, S.wave === 'square' ? 'triangle' : 'sine');
+      if (S.drone) note(hz(S.drone), t0, 0.025, beat * 8, 'sawtooth');
+      for (let i = 0; i < 8; i++) { const t = t0 + i * beat;
+        if (S.arp) note(hz(S.notes[(i * 2 + bar) % S.notes.length]), t, vol, beat * 1.6, S.wave);
+        else if (Math.random() < S.dens) note(hz(S.notes[Math.floor(Math.random() * S.notes.length)]) * (Math.random() < .2 ? .5 : 1), t, vol, S.dur || 1.4, S.wave, S.vib);
+        if (S.extra === 'drums') { if (i % 4 === 0) sweep(140, 45, t, 0.25, 0.35); if (i % 2) hat(t); if (i % 4 === 2) sweep(220, 120, t, 0.12, 0.12, 'triangle'); } }
+      if (S.extra === 'bird' && Math.random() < 0.6) { const t = t0 + Math.random() * beat * 6; for (let j = 0; j < 3; j++) sweep(2400 + Math.random() * 900, 3600, t + j * 0.09, 0.07, 0.03); }
+      if (S.extra === 'bubble') for (let j = 0; j < 3; j++) if (Math.random() < 0.6) sweep(300 + Math.random() * 300, 1200, t0 + Math.random() * beat * 7, 0.12, 0.05);
+      if (S.extra === 'blip' && Math.random() < 0.7) note(hz(96 + Math.floor(Math.random() * 3) * 2), t0 + Math.random() * beat * 7, 0.02, 0.3, 'sine');
       bar++; }
-    function start(mode) { beat = mode === 'happy' ? 0.28 : 0.42; clearInterval(timer); if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination); waves(); }
-      ctx.resume(); tick(); timer = setInterval(tick, beat * 8000); on = true; return true; }
+    function start(mode) { beat = st().beat * (mode === 'happy' ? 0.7 : 1); clearInterval(timer); if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination); }
+      if (built !== key) build(); ctx.resume(); tick(); timer = setInterval(tick, beat * 8000); on = true; return true; }
     function stop() { clearInterval(timer); timer = null; if (ctx) ctx.suspend(); on = false; }
+    // switch to another world's music; restarts at once if music is playing
+    function use(k) { if (!STYLE[k] || k === key) return; key = k; if (on) start(); }
     document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
     window.addEventListener('hashchange', () => { if (on && !/^#(stage-\d+|isle-)/.test(location.hash)) stop(); });
-    const duck = d => { if (master && ctx) master.gain.setTargetAtTime(d ? 0.18 : 0.7, ctx.currentTime, 0.2); };   // quieter while Captain Shelly speaks
-    return { start, stop, duck, get on() { return on; } };
+    const duck = d => { if (master && ctx) master.gain.setTargetAtTime(d ? 0.18 : 0.7, ctx.currentTime, 0.2); };   // quieter while the guide speaks
+    return { start, stop, duck, use, get on() { return on; }, get key() { return key; } };
   })();
   /* a specimen for the display cabinet, won with the island's 3rd star */
   const SPECIMEN = { '1.1': ['🦴', 'Fossil bone'], '1.2': ['⛺', 'Tent pole'], '1.3': ['💪', 'Muscle model'], '1.4': ['🐚', 'Sea shell'], '1.5': ['🧼', 'Soap bar'],
@@ -183,7 +217,7 @@ window.Islands = (function () {
     ['chest', `At the end of each group, an expedition (the Unit Test) is waiting. Finish the Unit ${units[units.length - 1].n} expedition and the treasure is yours. Let's ${T.letsGo}!`],
   ]; };
   function storyScene(k, world, units) {
-    const T = themeOf(world), turtle = s => guide(T, s), bg = backdrop(T, 600, 300);
+    const T = themeOf(world), turtle = s => guide(T, s), bg = backdrop(T, 600, 300); Music.use(world.key);
     const S = {
       sea: `<circle class="is-glow" cx="500" cy="70" r="36" fill="#FFE555" ${I}/><g class="st-swim" transform="translate(300 190)">${turtle(2.2)}</g>`,
       map: `<g transform="translate(300 150) rotate(-4)"><rect ${I} fill="#F6E7C1" x="-170" y="-100" width="340" height="200" rx="10"/><path ${I2} fill="none" stroke-dasharray="6 8" d="M-130 60C-80 0-40 70 0 20S80-50 120-40"/><path ${I} fill="#E5484D" d="M110-52l20 20M130-52l-20 20"/>
@@ -315,7 +349,7 @@ window.Islands = (function () {
   // units: [{n, title, blurb, lessons:[{id, title, idx, stars, mission, done, here, q, obj}], testDone}]; treasure: {claimed}
   function map(world, units, narrow, treasure = {}) {
     const chars = narrow ? 34 : 62, intro = u => wrap(talkOf(world, u), chars);
-    const G = geometry(units, narrow, intro), W = G.W, H = G.H, T = themeOf(world);
+    const G = geometry(units, narrow, intro), W = G.W, H = G.H, T = themeOf(world); Music.use(world.key);
     let s = `<svg class="isle-map" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">${backdrop(T, W, H)}`;
     G.clusters.forEach((c, i) => { const u = units.find(x => x.n === c.n), lines = intro(u), got = u.lessons.reduce((a, l) => a + l.stars, 0), bw = W - 80, bh = 78 + lines.length * 22;
       s += `<rect x="16" y="${c.y0}" width="${W - 32}" height="${c.y1 - c.y0}" rx="40" fill="#FFFFFF" opacity="${i % 2 ? .14 : .22}"/>
