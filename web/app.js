@@ -2639,7 +2639,7 @@
           el('a', { class: 'btn small ' + (done ? 'gold' : ''), href: '#cert' }, done ? '🎓 Open my certificate' : 'See the certificate')),
         el('div', { class: 'pc-row' }, el('span', {}, `Unit Tests passed: ${p.passed} of ${p.units}`), el('div', { class: 'pbar' + (done ? ' ok' : '') }, el('i', { style: `width:${p.units ? Math.round(p.passed / p.units * 100) : 0}%` }))));  }).catch(() => certBox.remove()); else certBox.remove();
     if (!isGuest() && window.Islands) {
-      const keys = [1, 2, 3, 4, 5, 6].filter(k => Islands.world(k) && Core.STAGES.includes(k) && (k === Core.STAGE || Core.enrolled(k)));
+      const keys = [1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 22, 23, 24, 25, 26].filter(k => Islands.world(k) && Core.STAGES.includes(k) && (k === Core.STAGE || Core.enrolled(k)));
       if (keys.length) { const box = el('section', { class: 'card ptreas', id: 'myTreasures' }, el('div', { class: 'pc-head' }, el('div', {}, el('span', { class: 'hl' }, 'Explorer\'s treasure chest'), el('h2', {}, 'My treasures'))));
         const grid = el('div', { class: 'trgrid' }); box.append(grid); m.append(box);
         keys.forEach(async k => { const p = await Core.courseProgress(k).catch(() => ({ passed: 0, units: 6 })), won = p.units && p.passed >= p.units, W = Islands.world(k);

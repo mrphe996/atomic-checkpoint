@@ -210,17 +210,18 @@ window.Islands = (function () {
   const marker = T => VEHICLES[T.pat] ? rgb(`<g class="is-boat"><g transform="scale(.48)">${VEHICLES[T.pat]}</g></g>`) : boat;
   const reporter = (w) => `<svg viewBox="-130 -118 290 178" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="rp-bob">${guide(themeOf(w), 2.6)}</g>
     </svg>`;
-  const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
+  // lines that are the same in every subject of a stage (welcome, the professor, how stars work, the finale, the win) are recorded once, in the Science folder
+const voice = (world, kind, i) => `media/isles/s${kind === 'finale' || kind === 'win' || (kind === 'story' && ![3, 6].includes(i)) ? world.level || world.key : world.key}/${kind}-${i}.mp3`;
   const story = (world, units) => { const T = themeOf(world), P = T.place; return [
     ['sea', `Hello, explorer! I'm ${T.guide}, the ${T.kind}. Welcome to ${world.title.replace('Science Explorers: ', '')}!`],
     ['map', `Long ago, a scientist called Professor Lumen hid a treasure at the very end of ${T.end}.`],
-    ['groups', `To reach it, we ${T.go} through ${units.length} ${T.groups}: ${units.map(u => u.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`],
+    ['groups', `To reach it, we ${T.go} through ${units.length} ${T.groups}: ${units.length > 8 ? `starting with ${units[0].title} and ending with ${units[units.length - 1].title}` : units.map(u => u.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`],
     ['stars', `You can visit any ${P} you like. Tap ${T.a} ${P}'s name to peek inside, or its picture to start. Each ${P} has up to 3 stars: Discover, Investigate and Apply.`],
     ['notebook', `Every ${P} teaches a rule. Write it in your Explorer's notebook and collect a specimen for your cabinet!`],
     ['chest', `At the end of each group, an expedition (the Unit Test) is waiting. Finish the Unit ${units[units.length - 1].n} expedition and the treasure is yours. Let's ${T.letsGo}!`],
   ]; };
   function storyScene(k, world, units) {
-    const T = themeOf(world), turtle = s => guide(T, s), bg = backdrop(T, 600, 300); Music.use(world.key);
+    const T = themeOf(world), turtle = s => guide(T, s), bg = backdrop(T, 600, 300); Music.use(world.level || world.key);
     const S = {
       sea: `<circle class="is-glow" cx="500" cy="70" r="36" fill="#FFE555" ${I}/><g class="st-swim" transform="translate(300 190)">${turtle(2.2)}</g>`,
       map: `<g transform="translate(300 150) rotate(-4)"><rect ${I} fill="#F6E7C1" x="-170" y="-100" width="340" height="200" rx="10"/><path ${I2} fill="none" stroke-dasharray="6 8" d="M-130 60C-80 0-40 70 0 20S80-50 120-40"/><path ${I} fill="#E5484D" d="M110-52l20 20M130-52l-20 20"/>
@@ -271,19 +272,74 @@ window.Islands = (function () {
   const MOTIF_NAME = { states: ['Three States', '🎈', 'Balloon'], sieve: ['Sieve', '🥣', 'Sieve'], dissolve: ['Sugar', '🍬', 'Sugar cube'], filter: ['Filter', '☕', 'Filter paper'], window: ['Window', '🪟', 'Window glass'], gravity: ['Apple Drop', '🍎', 'Golden apple'], friction: ['Slide', '🛝', 'Slide'], fossil: ['Fossil', '🦕', 'Fossil'], moonphase: ['Phase', '🌓', 'Moon chart'], lifecycle: ['Hatchling', '🐣', 'Egg'], boat: ['Boat Yard', '⛵', 'Toy boat'], heart: ['Heartbeat', '❤️', 'Heart model'], lungs: ['Breeze', '🫁', 'Lung model'], digest: ['Munchy', '🦷', 'Tooth model'], health: ['Clinic', '🧼', 'Soap bar'], growing: ['Growing', '📏', 'Height chart'], senses: ['Lookout', '👀', 'Magnifying glass'], plant: ['Sprout', '🌱', 'Seed packet'], animal: ['Critter', '🐾', 'Footprint cast'], body: ['Heartbeat', '❤️', 'Body model'], materials: ['Toolbox', '🧰', 'Material sample'],
     water: ['Splash', '💧', 'Water drop'], change: ['Fizz', '🧪', 'Test tube'], forces: ['Push-Pull', '🛒', 'Toy cart'], magnet: ['Magnet', '🧲', 'Horseshoe magnet'], sound: ['Echo', '🥁', 'Little drum'],
     light: ['Shadow', '🔦', 'Torch'], electric: ['Spark', '💡', 'Light bulb'], space: ['Moonbeam', '🌙', 'Moon rock'], rocks: ['Pebble', '🪨', 'Crystal rock'], food: ['Munch', '🍎', 'Apple'], weather: ['Rainbow', '🌈', 'Rain gauge'] };
+  /* Maths and English worlds: the same six worlds as Science (one per stage level); pictures, names, specimens and home tasks come from what the lesson is about */
+  const SUBJ = {
+    maths: [[/fraction|halves|percent|decimal|ratio|proportion|equivalen/i, 'frac'], [/divi|sharing|grouping/i, 'div'], [/multipl|equal groups|tables|multiples|factors|connecting|×/i, 'mult'],
+      [/subtract|taking away/i, 'sub'], [/add|bonds|doubles|complements|how many more/i, 'add'], [/money/i, 'money'], [/o'clock|time|days|months|timetable|quarter past/i, 'time'],
+      [/likelihood|chance|probab|experiment/i, 'chance'], [/angle|turns|acute/i, 'angle'], [/symmetr|reflect|pattern/i, 'sym'], [/coordinat|position|direction|movement|translation|rotation/i, 'grid'],
+      [/3d|nets|faces|cube/i, 'shape3d'], [/2d|shape|triangle|quadrilateral|circle|rectangle|tessellat/i, 'shape2d'],
+      [/long|tall|short|centimetre|measur|mass|capacity|heavy|volume|temperature|perimeter|area/i, 'measure'],
+      [/pictogram|tall(y|ies)|chart|graph|data|sorting|venn|mode|median|mean|average|frequency|dot plot/i, 'data'], [/symbol|missing|letters|order of operations|laws|odd and even/i, 'algebra'], [/./, 'count']],
+    esl: [[/family|rooms|home/i, 'home'], [/classroom|school/i, 'school'], [/healthy|how often/i, 'health'], [/feel|friend/i, 'friends'], [/town|get there|city/i, 'town'],
+      [/pets|animal|bigger|goat/i, 'animal'], [/food|market|fruit|taste/i, 'food'], [/weather|wearing/i, 'weather'], [/toys|game|play!/i, 'play'],
+      [/play script|feeling/i, 'stage'], [/news|headline|read all about|questions|fact or opinion/i, 'news'], [/rhyme|sound|poem|haiku|bright as|hungry dog/i, 'poem'],
+      [/solar|mars|extreme|volcano|2150/i, 'planet'], [/park|plastic/i, 'eco'], [/invent|how does it work|made and used|science/i, 'invent'], [/letter|persuade|should/i, 'letter'], [/./, 'story']],
+  };
+  const t = (x, y, s, c = '#222') => `<text x="${x}" y="${y}" font-size="${s}" font-weight="800" text-anchor="middle" fill="${c}" font-family="Outfit,sans-serif">`;
+  // [base, picture, name word, specimen emoji, specimen, home task]
+  const SUBJ_ART = {
+    count: ['round', `${[-56, -40, -24].map(x => `<rect ${I2} fill="#5B8DEF" x="${x}" y="-72" width="12" height="70" rx="2"/>`).join('')}${[0, 14].map(x => `<rect ${I2} fill="#FFE555" x="${x}" y="-14" width="12" height="12" rx="2"/>`).join('')}<g class="is-bob">${t(44, -40, 30)}123</text></g>`, 'Number', '🔢', 'Number cards', 'Find five numbers around your home (on a clock, a door, a packet). Read them aloud and put them in order.'],
+    add: ['long', `<rect ${I} fill="#7ED957" x="-62" y="-48" width="32" height="32" rx="5"/><g class="is-glow"><path ${I} fill="#FFE555" d="M-8-46h12v12h12v12h-12v12h-12v-12h-12v-12h12z"/></g><rect ${I} fill="#F3A6C8" x="30" y="-48" width="32" height="32" rx="5"/>`, 'Plus', '➕', 'Counting beans', 'Put two small groups of spoons or socks on a table. Count them, push them together and count again.'],
+    sub: ['rock', `<rect ${I} fill="#7ED957" x="-62" y="-48" width="32" height="32" rx="5"/><path ${I} fill="#FFE555" d="M-16-38h32v12h-32z"/><g class="is-hop"><rect ${I} fill="#F3A6C8" x="30" y="-62" width="32" height="32" rx="5"/></g>`, 'Take-Away', '➖', 'Cookie jar', 'Put 10 grapes or raisins on a plate, eat some, and work out how many are left before you count.'],
+    mult: ['twin', `${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<circle ${I2} fill="#E5484D" cx="${-62 + c * 16}" cy="${-62 + r * 16}" r="6"/>`).join('')).join('')}<g class="is-glow"><path ${I} fill="none" d="M24-58l26 26M50-58l-26 26"/></g>`, 'Times', '✖️', 'Egg box', 'Look at an egg box or a muffin tray: how many rows and how many in each row? Write the multiplication.'],
+    div: ['round', `<circle ${I} fill="#F4A259" cx="-14" cy="-40" r="32"/><path ${I} fill="none" d="M-14-72v64M-46-40h64"/>${[[-28, -54], [0, -54], [-28, -26], [0, -26]].map(([x, y]) => `<circle fill="#E5484D" cx="${x}" cy="${y}" r="5"/>`).join('')}<g class="is-bob"><path ${I} fill="#F4A259" d="M36-40v-30a30 30 0 0 1 30 30z"/></g>`, 'Share', '🍕', 'Pizza slice', 'Share 12 pieces of pasta fairly between 2, then 3, then 4 toys. Is anything left over?'],
+    frac: ['long', `<circle ${I} fill="#FFFFFF" cx="-26" cy="-40" r="28"/><path ${I} fill="#5B8DEF" d="M-26-40v-28a28 28 0 1 1 -28 28z"/><g class="is-bob">${t(36, -28, 40)}¾</text></g>`, 'Fraction', '🥧', 'Fraction pie', 'Fold a piece of paper into halves, then quarters. Colour three quarters.'],
+    shape2d: ['rock', `<path ${I} fill="#FFE555" d="M-66-6l24-46l24 46z"/><rect ${I} fill="#5B8DEF" x="-10" y="-50" width="40" height="40" rx="2"/><g class="is-bob"><circle ${I} fill="#E5484D" cx="56" cy="-30" r="20"/></g>`, 'Shape', '🔷', 'Shape tiles', 'Go on a shape hunt at home: find a circle, a square, a triangle and a rectangle.'],
+    shape3d: ['round', `<path ${I} fill="#7FD0F0" d="M-62-50l20-12h36l-20 12z"/><rect ${I} fill="#5B8DEF" x="-62" y="-50" width="36" height="40"/><path ${I} fill="#3B6FD0" d="M-26-50l20-12v40l-20 12z"/><path ${I} fill="#F4A259" d="M20-6l22-60l22 60z"/><ellipse ${I} fill="#F4A259" cx="42" cy="-6" rx="22" ry="7"/>`, 'Solid', '🧊', 'Cube', 'Find a cube, a cylinder and a sphere in your kitchen. Count the faces of the cube.'],
+    sym: ['twin', `<g class="is-glow"><path ${I} fill="#F3A6C8" d="M0-40C-20-80-60-70-50-40C-60-10-20-10 0-30z"/><path ${I} fill="#F3A6C8" d="M0-40C20-80 60-70 50-40C60-10 20-10 0-30z"/></g><path ${I2} fill="none" stroke-dasharray="5 5" d="M0-86V0"/>`, 'Mirror', '🦋', 'Paper butterfly', 'Fold a paper in half, put paint on one side, press, and open: is your picture symmetrical?'],
+    grid: ['long', `${[0, 1, 2, 3].map(i => `<path ${I2} fill="none" d="M${-60 + i * 30}-72v66M-60 ${-72 + i * 22}h90"/>`).join('')}<g class="is-bob"><circle ${I} fill="#E5484D" cx="0" cy="-50" r="7"/></g><path ${I} fill="#FFE555" d="M40-40h20v-8l14 14-14 14v-8h-20z"/>`, 'Compass', '🧭', 'Treasure map', 'Draw a grid map of your room and give someone directions: 2 steps forward, turn right…'],
+    measure: ['rock', `<rect ${I} fill="#FFE555" x="-70" y="-26" width="80" height="18" rx="2"/><path ${I2} fill="none" d="M-60-26v8M-50-26v5M-40-26v8M-30-26v5M-20-26v8M-10-26v5M0-26v8"/><path ${I} fill="none" d="M40-6v-60M20-66h40"/><g class="is-bob"><path ${I} fill="#C9D1DC" d="M14-66l-6 16h24z"/><path ${I} fill="#C9D1DC" d="M54-66l-6 16h24z"/></g>`, 'Measure', '📏', 'Ruler', 'Measure your shoe, a spoon and a book with a ruler. Which is longest?'],
+    time: ['round', `<circle ${I} fill="#FFFFFF" cx="0" cy="-44" r="34"/>${[0, 90, 180, 270].map(a => `<path ${I2} fill="none" transform="rotate(${a} 0 -44)" d="M0-74v6"/>`).join('')}<path ${I} fill="none" d="M0-44v-22"/><g class="is-spin"><path ${I} fill="none" d="M0-44h16"/></g><circle fill="#222" cx="0" cy="-44" r="3"/>`, 'Clock', '⏰', 'Pocket watch', 'Read the clock at home three times today and write the times down.'],
+    money: ['long', `${[0, 1, 2].map(i => `<ellipse ${I2} fill="#FFE555" cx="-30" cy="${-14 - i * 10}" rx="22" ry="7"/>`).join('')}<g class="is-glow"><circle ${I} fill="#FFE555" cx="30" cy="-40" r="20"/>${t(30, -32, 20)}$</text></g>`, 'Coin', '🪙', 'Gold coin', 'Play shop: price five toys and pay for two of them with coins. How much change?'],
+    data: ['rock', `<path ${I} fill="none" d="M-66-80V-6h120"/>${[[-54, 30, '#5B8DEF'], [-30, 52, '#E5484D'], [-6, 20, '#7ED957'], [18, 62, '#FFE555']].map(([x, h, c]) => `<rect ${I2} fill="${c}" x="${x}" y="${-6 - h}" width="18" height="${h}"/>`).join('')}`, 'Chart', '📊', 'Bar chart', 'Ask your family their favourite fruit and make a tally chart.'],
+    chance: ['twin', `<g class="is-hop"><rect ${I} fill="#FFFFFF" x="-60" y="-54" width="40" height="40" rx="8"/>${[[-50, -44], [-30, -24], [-40, -34]].map(([x, y]) => `<circle fill="#222" cx="${x}" cy="${y}" r="4"/>`).join('')}</g><rect ${I} fill="#E5484D" x="8" y="-46" width="40" height="40" rx="8" transform="rotate(14 28 -26)"/><circle fill="#FFFFFF" cx="22" cy="-32" r="4"/><circle fill="#FFFFFF" cx="34" cy="-20" r="4"/>`, 'Lucky', '🎲', 'Dice', 'Flip a coin 20 times. Do you get about the same number of heads and tails?'],
+    angle: ['long', `<path ${I} fill="none" d="M-60-6h110M-60-6l80-60"/><path ${I} fill="none" stroke-dasharray="4 4" d="M-20-6a40 40 0 0 0 -8 -24"/><g class="is-glow">${t(-2, -16, 18)}45°</text></g>`, 'Angle', '📐', 'Protractor', 'Open a door a little, then more: find a right angle, an acute angle and an obtuse angle at home.'],
+    algebra: ['round', `<rect ${I} fill="#FFFFFF" x="-62" y="-56" width="40" height="40" rx="4"/>${t(-42, -26, 28, '#E5484D')}?</text>${t(4, -28, 26)}+3=</text><g class="is-bob">${t(52, -28, 26)}7</text></g>`, 'Puzzle', '🧩', 'Puzzle box', 'Make up a missing-number puzzle (… + 4 = 9) for someone at home to solve.'],
+    home: ['round', `<path ${I} fill="#E5484D" d="M-40-46l40-30l40 30z"/><rect ${I} fill="#FFE555" x="-32" y="-46" width="64" height="40"/><rect ${I} fill="#8A5A3B" x="-8" y="-30" width="16" height="24"/><rect ${I2} fill="#BFE8FF" x="-26" y="-40" width="12" height="10"/><rect ${I2} fill="#BFE8FF" x="14" y="-40" width="12" height="10"/>`, 'Home', '🏠', 'Toy house', 'Walk round your home and name every room in English.'],
+    school: ['long', `<rect ${I} fill="#2F6B4F" x="-56" y="-66" width="90" height="54" rx="4"/>${t(-11, -32, 22, '#FFFFFF')}ABC</text><path ${I} fill="none" d="M-46-12v12M24-12v12"/><g class="is-bob"><path ${I} fill="#FFE555" d="M48-60l20 6-14 30z"/></g>`, 'School', '✏️', 'Pencil', 'Tell someone at home about your school day in five English sentences.'],
+    friends: ['round', `<circle ${I} fill="#FFE555" cx="-24" cy="-40" r="22"/><circle ${I} fill="#F3A6C8" cx="24" cy="-40" r="22"/>${[-32, -16, 16, 32].map(x => `<circle fill="#222" cx="${x}" cy="-46" r="3"/>`).join('')}<path ${I2} fill="none" d="M-34-32c6 6 14 6 20 0M14-32c6 6 14 6 20 0"/><g class="is-glow"><path ${I2} fill="#E5484D" d="M0-78c-4-6-12-2-8 4l8 8l8-8c4-6-4-10-8-4z"/></g>`, 'Friendly', '😊', 'Feelings card', 'Ask three people at home "How do you feel today?" in English.'],
+    town: ['rock', `<rect ${I} fill="#C9D1DC" x="-64" y="-70" width="34" height="64"/><rect ${I} fill="#F4A259" x="-24" y="-50" width="30" height="44"/>${[-58, -44].map(x => `<rect fill="#BFE8FF" x="${x}" y="-60" width="8" height="8"/>`).join('')}<path ${I} fill="none" d="M40-6v-56"/><path ${I} fill="#FFFFFF" d="M20-62h44l8 8-8 8h-44z"/>`, 'Town', '🏙️', 'Bus ticket', 'Draw a map of your street and label three places in English.'],
+    play: ['long', `<g class="is-hop"><circle ${I} fill="#E5484D" cx="-34" cy="-28" r="20"/><path ${I2} fill="none" d="M-54-28h40M-34-48v40"/></g><rect ${I} fill="#5B8DEF" x="10" y="-30" width="24" height="24"/><rect ${I} fill="#FFE555" x="34" y="-30" width="24" height="24"/><rect ${I} fill="#7ED957" x="22" y="-54" width="24" height="24"/>`, 'Playground', '🧸', 'Teddy bear', 'Teach someone at home a game and explain the rules in English.'],
+    story: ['round', `<path ${I} fill="#FFFFFF" d="M-60-60c20-8 40-8 60 4c20-12 40-12 60-4v54c-20-8-40-8-60 4c-20-12-40-12-60-4z"/><path ${I} fill="none" d="M0-56v54"/><path ${I2} fill="none" d="M-48-44h36M-48-34h36M-48-24h28M12-44h36M12-34h36"/><g class="is-glow">${spark(40, -76)}</g>`, 'Story', '📖', 'Story book', 'Read a short story with someone at home and retell it in five sentences.'],
+    poem: ['twin', `<path ${I} fill="#FFFFFF" d="M-56-70h60v64h-60z"/><path ${I2} fill="none" d="M-46-56h40M-46-44h32M-46-32h40M-46-20h24"/><g class="is-bob"><path ${I} fill="#7FD0F0" d="M30-80c20 10 26 40 6 60l-6-4c10-20 8-40 0-56z"/></g><g class="is-glow">${t(56, -40, 24)}♪</text></g>`, 'Rhyme', '🪶', 'Feather pen', 'Find three pairs of rhyming words at home (cat – hat…) and make a little poem.'],
+    news: ['long', `<rect ${I} fill="#FFFFFF" x="-62" y="-70" width="100" height="64" rx="3"/>${t(-12, -52, 14)}NEWS</text><rect fill="#C9D1DC" x="-54" y="-44" width="36" height="28"/><path ${I2} fill="none" d="M-10-40h40M-10-30h40M-10-20h30"/><g class="is-bob"><path ${I} fill="#222" d="M50-30v-22l10 6z"/></g>`, 'Headline', '📰', 'Newspaper', 'Write a headline about something that happened at home today.'],
+    stage: ['round', `<path ${I} fill="#FFE555" d="M-56-66h40v24c0 16-40 16-40 0z"/><path ${I2} fill="none" d="M-48-40c6 6 18 6 24 0"/><path ${I} fill="#7FD0F0" d="M10-58h40v24c0 16-40 16-40 0z"/><path ${I2} fill="none" d="M18-28c6-6 18-6 24 0"/><path ${I} fill="#E5484D" d="M-70-80h140v8h-140z"/>`, 'Stage', '🎭', 'Theatre mask', 'Act out a short scene with someone at home – say one line happily, then sadly.'],
+    planet: ['rock', `<g class="is-glow"><circle ${I} fill="#F4A259" cx="0" cy="-42" r="26"/></g><ellipse ${I} fill="none" cx="0" cy="-42" rx="44" ry="10"/><path ${I} fill="#8A5A3B" d="M40-6l14-30l14 30z"/><path ${I2} fill="#E5484D" d="M50-30l4-6l4 6z"/>`, 'Explorer', '🪐', 'Star chart', 'Look at the sky tonight and tell someone in English what you can see.'],
+    eco: ['round', `${tree(-30, 1)}<g class="is-spin"><path ${I} fill="none" stroke-width="4" d="M24-56a20 20 0 1 1 -2 2"/></g><path ${I2} fill="#7ED957" d="M20-62l8 2-6 6z"/>`, 'Green', '♻️', 'Recycling bin', 'Sort your rubbish today: paper, plastic and food. Say each word in English.'],
+    invent: ['long', `<g class="is-glow"><circle ${I} fill="#FFE555" cx="-20" cy="-50" r="22"/></g><rect ${I} fill="#C9D1DC" x="-30" y="-30" width="20" height="16"/><g class="is-spin"><circle ${I} fill="#C9D1DC" cx="40" cy="-34" r="18"/><circle ${I} fill="#FFFFFF" cx="40" cy="-34" r="6"/></g>`, 'Invention', '💡', 'Light bulb', 'Choose one machine at home and explain in English how it helps you.'],
+    letter: ['rock', `<rect ${I} fill="#FFFFFF" x="-50" y="-62" width="90" height="56" rx="4"/><path ${I} fill="none" d="M-50-62l45 32l45-32"/><g class="is-bob"><circle ${I} fill="#E5484D" cx="-5" cy="-24" r="8"/></g>`, 'Letter', '✉️', 'Envelope', 'Write a short letter to someone in your family asking them for something – give two reasons.'],
+  };
+  const SUBJ_HOME = { animal: 'Choose an animal and tell someone at home three facts about it in English.', food: 'Help in the kitchen and name every food you touch in English.', weather: 'Look outside: say what the weather is like and what you should wear.', health: 'Keep a healthy-habit chart for three days: sleep, water, fruit and exercise.' };
+  const subjOf = w => w && w.subject;
+  function subjInfo(world, L) {
+    const kind = (SUBJ[world.subject].find(([re]) => re.test(L.title)) || [0, 'count'])[1];
+    const a = SUBJ_ART[kind] || [MOTIF_ART[kind][0], MOTIF_ART[kind][1], MOTIF_NAME[kind][0], MOTIF_NAME[kind][1], MOTIF_NAME[kind][2], SUBJ_HOME[kind] || ''];
+    return { kind, art: [a[0], a[1]], word: a[2], specimen: [a[3], a[4]], home: a[5] };
+  }
   const motifOf = t => (MOTIF.find(([re]) => re.test(t)) || [0, 'plant'])[1];
   const shortT = t => { let x = String(t).replace(/\?$/, '').replace(/^(the|parts of the)\s+/i, ''); x = x.charAt(0).toUpperCase() + x.slice(1); const c = x.split(/,| and (?=[a-z])/)[0]; return c.length > 19 ? c.slice(0, 18).trim() + '…' : c; };
   // everything the map and the island pages show about one lesson, for any world
+  const ADJ = ['Sunny', 'Hidden', 'Golden', 'Tiny', 'Giant', 'Secret', 'Lucky', 'Misty', 'Happy', 'Silver'];
   function info(world, L) {
     if (world.key === 4) { const m = META[L.id] || [L.title, L.title, L.q || ''];
       return { art: ART[L.id] || ['round', ''], label: m[0], name: m[1], q: m[2], rule: RULE[L.id] || L.obj || '', specimen: SPECIMEN[L.id] || ['❔', L.title], home: HOME[L.id] || '' }; }
-    const k = motifOf(L.title), nm = MOTIF_NAME[k], bases = ['round', 'long', 'rock', 'twin'], [b, art] = MOTIF_ART[k], d = ((window.IslandData || {})[world.key] || {})[L.id];
+    const sj = subjOf(world) && subjInfo(world, L), k = sj ? sj.kind : motifOf(L.title), nm = sj ? [sj.word, ...sj.specimen] : MOTIF_NAME[k], bases = ['round', 'long', 'rock', 'twin'], [b, art] = sj ? sj.art : MOTIF_ART[k], d = sj ? null : ((window.IslandData || {})[world.key] || {})[L.id];
     // the lesson's own picture word stands on a signpost, so two islands about the same topic still look different
-    const em = (L.vocab || []).map(v => v.emoji).find(Boolean) || (d && d[2]) || '';
+    const em = (L.vocab || []).map(v => v.emoji).find(Boolean) || (d && d[2]) || (sj && sj.specimen[0]) || '';
     const sign = em ? `<g transform="translate(-74 -6)"><path ${I2} fill="none" d="M0 8V-34"/><rect ${I2} fill="#FFFFFF" x="-20" y="-66" width="40" height="34" rx="6"/><text x="0" y="-41" text-anchor="middle" font-size="22">${em}</text></g>` : '';
     const T = themeOf(world), props = [prop(T, 74, .5), T.pat === 'waves' ? tree(76, .55) : prop(T, 76, .4), `<path ${I2} fill="#9C9488" d="M60 6l8-14 10 4 6 10z"/><path ${I2} fill="#B9B2A6" d="M78 6l6-8 8 8z"/>`, `<g transform="translate(70 0)"><path ${I2} fill="none" d="M0 4v-14M8 4v-10"/><circle ${I2} fill="#F3A6C8" cx="0" cy="-14" r="5"/><circle ${I2} fill="#FFE555" cx="8" cy="-12" r="4"/></g>`, ''];
-    return { art: [L.idx % 3 ? bases[(L.idx + bases.indexOf(b)) % 4] : b, art + props[L.idx % 5] + sign], label: shortT(L.title), name: d ? d[0].replace(/ (Isle|Island|Bay|Key|Cove|Point|Shore|Atoll|Lagoon|Cay|Harbour|Heights|Falls|Cliffs)$/, ' ' + T.sfx[L.idx % 6]) : `${nm[0]} ${T.sfx[L.idx % 6]}`,
-      q: L.q || `What will you find out about ${L.title.toLowerCase()}?`, rule: d ? d[1] : L.obj || '', specimen: d ? [d[2], d[3]] : [nm[1], nm[2]], home: d ? d[4] : '' };
+    return { art: [L.idx % 3 ? bases[(L.idx + bases.indexOf(b)) % 4] : b, art + props[L.idx % 5] + sign], label: shortT(L.title), name: d ? d[0].replace(/ (Isle|Island|Bay|Key|Cove|Point|Shore|Atoll|Lagoon|Cay|Harbour|Heights|Falls|Cliffs)$/, ' ' + T.sfx[L.idx % 6]) : `${sj ? ADJ[L.idx % ADJ.length] + ' ' : ''}${nm[0]} ${T.sfx[L.idx % 6]}`,
+      q: L.q || `What will you find out about ${L.title.toLowerCase()}?`, rule: d ? d[1] : L.obj || '', specimen: d ? [d[2], d[3]] : [nm[1], nm[2]], home: d ? d[4] : sj ? sj.home : '' };
   }
   /* ---------- one world per stage: words, colours, guide, vehicle ---------- */
   const THEMES = {
@@ -300,7 +356,7 @@ window.Islands = (function () {
     6: { title: 'Science Explorers: The Future City', place: 'zone', places: 'zones', a: 'a', go: 'zoom', letsGo: 'zoom away', groups: 'city districts', end: 'this city', hi: 'Zoom zoom!',
       guide: 'Pip', kind: 'city fox', placeEm: '🏙', vehEm: '🚝', bg: '#CFE9F2', pat: 'city', ground: ['#A9C3D1', '#C9D1DC', '#8CCB5E', '#AEB7C2'], sfx: ['Lab', 'Tower', 'Plaza', 'Dome', 'Hub', 'Park'] },
   };
-  const themeOf = w => THEMES[(w && w.key) || 4] || THEMES[4];
+  const themeOf = w => THEMES[(w && (w.level || w.key)) || 4] || THEMES[4];
   // island bases recoloured into forest floor, sea bed, rock and snow, planet or pavement
   const recolor = (T, s) => !T.ground ? s : s.replace(/#BDEBF5/g, T.ground[0]).replace(/#F6DFA6/g, T.ground[1]).replace(/#8CCB5E/g, T.ground[2]).replace(/#B9B2A6/g, T.ground[3]);
   const base = (T, b) => recolor(T, BASE[b]);
@@ -325,7 +381,11 @@ window.Islands = (function () {
   const TITLES = Object.fromEntries([1, 2, 3, 5, 6].map(k => [k, THEMES[k].title]));
   const talkOf = (world, u) => world.key === 4 ? TALK[u.n] : `${themeOf(world).hi} Welcome to ${u.title}. ${u.blurb || ''}`;
   const WORLDS = { 4: { key: 4, title: THEMES[4].title, missions: ['5.2', '5.3', '5.6'] } };
-  const world = k => { const w = WORLDS[k] || (TITLES[k] ? { key: k, auto: true, title: TITLES[k], missions: [] } : null); if (w) w.theme = THEMES[k]; return w; };
+  // Maths 11–16 and English 22–26 use the world of their stage level (Stage 3 Maths = the Crystal Mountains), with their own title, treasure and voice clips
+  const SUBJECT_OF = k => (k >= 11 && k <= 16 ? 'maths' : k >= 22 && k <= 26 ? 'esl' : null);
+  const world = k => { const sb = SUBJECT_OF(k), lv = sb ? k % 10 : k;
+    const w = sb ? { key: k, level: lv, subject: sb, auto: true, title: THEMES[lv].title.replace('Science', sb === 'maths' ? 'Maths' : 'English'), missions: [] } : WORLDS[k] || (TITLES[k] ? { key: k, level: k, auto: true, title: TITLES[k], missions: [] } : null);
+    if (w) w.theme = THEMES[lv]; return w; };
   const STAR_NAMES = ['Discover', 'Investigate', 'Apply'];
   const star = (x, on) => `<path transform="translate(${x} 58)" d="M0-12l3.5 7.3 8 1.1-5.8 5.6 1.4 8L0 6.1l-7.1 3.9 1.4-8-5.8-5.6 8-1.1z" fill="${on ? '#FFE555' : '#FFFFFF'}" ${I2}/>`;
   const boat = `<g class="is-boat"><path ${I} fill="#E5484D" d="M-22 0H22L14 14H-14z"/><path ${I} fill="none" d="M0 0V-36"/><path ${I} fill="#FFFFFF" d="M2-34L24-6H2z"/></g>`;
@@ -352,7 +412,7 @@ window.Islands = (function () {
   // units: [{n, title, blurb, lessons:[{id, title, idx, stars, mission, done, here, q, obj}], testDone}]; treasure: {claimed}
   function map(world, units, narrow, treasure = {}) {
     const chars = narrow ? 34 : 62, intro = u => wrap(talkOf(world, u), chars);
-    const G = geometry(units, narrow, intro), W = G.W, H = G.H, T = themeOf(world); Music.use(world.key);
+    const G = geometry(units, narrow, intro), W = G.W, H = G.H, T = themeOf(world); Music.use(world.level || world.key);
     let s = `<svg class="isle-map" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">${backdrop(T, W, H)}`;
     G.clusters.forEach((c, i) => { const u = units.find(x => x.n === c.n), lines = intro(u), got = u.lessons.reduce((a, l) => a + l.stars, 0), bw = W - 80, bh = 78 + lines.length * 22;
       s += `<rect x="16" y="${c.y0}" width="${W - 32}" height="${c.y1 - c.y0}" rx="40" fill="#FFFFFF" opacity="${i % 2 ? .14 : .22}"/>
@@ -596,5 +656,5 @@ window.Islands = (function () {
       host.append(track, h('p', { class: 'mintro' }, M.intro), body); };
     draw(); return true;
   }
-  return { world, map, mission, reporter, voice, treasure: (claimed, k) => treasureArt(claimed, THEMES[k] || THEMES[4]), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
+  return { world, map, mission, reporter, voice, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
 })();
