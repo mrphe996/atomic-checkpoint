@@ -93,7 +93,7 @@ window.Islands = (function () {
       2: { beat: 0.56, wave: 'sine', notes: [62, 64, 65, 69, 71, 74], bass: [38, 41, 43, 36], amb: 'deep', extra: 'bubble', dens: 0.4, dur: 2.4, echo: 0.42 },   // reef: slow, echoing, bubbles
       3: { beat: 0.34, wave: 'triangle', notes: [69, 72, 74, 76, 79, 81], bass: [45, 45, 43, 40], amb: 'wind', drone: 52, dens: 0.6, dur: 0.6 },   // mountains: plucked folk tune over a drone, wind
       4: { beat: 0.42, wave: 'sine', notes: [72, 74, 76, 79, 81, 84], bass: [48, 53, 55, 50], amb: 'waves', dens: 0.55 },   // islands: the sea music as before
-      5: { beat: 0.3, wave: 'square', notes: [72, 74, 76, 78, 80, 84], bass: [36, 38, 36, 34], amb: 'pad', extra: 'blip', dens: 0.7, vol: 0.025, echo: 0.36, arp: 1 },   // galaxy: soft synth arpeggio, space pad
+      5: { beat: 0.44, wave: 'sine', notes: [72, 74, 76, 79, 81, 84], bass: [48, 45, 41, 43], amb: 'pad', extra: 'blip', dens: 0.45, vol: 0.05, dur: 2.2, echo: 0.44 },   // galaxy: a calm music box among the stars (major pentatonic, soft pad)
       6: { beat: 0.26, wave: 'square', notes: [60, 64, 67, 69, 72, 76], bass: [36, 41, 43, 38], amb: null, extra: 'drums', dens: 0.6, vol: 0.04, dur: 0.3 },   // city: bouncy synth with a beat
     };
     const st = () => STYLE[key] || STYLE[4];
@@ -103,8 +103,8 @@ window.Islands = (function () {
     // the background sound of the world: sea waves, leaves, deep water, wind or a space pad
     function ambience(kind) { amb.forEach(n => { try { n.stop(); } catch (e) { } }); amb = []; if (!kind) return;
       const g = ctx.createGain(); g.connect(master);
-      if (kind === 'pad') { g.gain.value = 0.05; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 600; f.connect(g);
-        [48, 55, 60.1, 63.9].forEach(m => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.connect(f); o.start(); amb.push(o); }); return; }
+      if (kind === 'pad') { g.gain.value = 0.035; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500; f.connect(g);
+        [48, 55, 64].forEach(m => { const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = hz(m); o.connect(f); o.start(); amb.push(o); }); return; }
       const src = ctx.createBufferSource(); src.buffer = kind === 'rustle' ? whiteBuf(3) : noise(4); src.loop = true; const f = ctx.createBiquadFilter();
       const set = { waves: ['lowpass', 700, 0.18], rustle: ['highpass', 3000, 0.012], deep: ['lowpass', 260, 0.16], wind: ['bandpass', 500, 0.35] }[kind];
       f.type = set[0]; f.frequency.value = set[1]; g.gain.value = set[2];
@@ -130,7 +130,7 @@ window.Islands = (function () {
         if (S.extra === 'drums') { if (i % 4 === 0) sweep(140, 45, t, 0.25, 0.35); if (i % 2) hat(t); if (i % 4 === 2) sweep(220, 120, t, 0.12, 0.12, 'triangle'); } }
       if (S.extra === 'bird' && Math.random() < 0.6) { const t = t0 + Math.random() * beat * 6; for (let j = 0; j < 3; j++) sweep(2400 + Math.random() * 900, 3600, t + j * 0.09, 0.07, 0.03); }
       if (S.extra === 'bubble') for (let j = 0; j < 3; j++) if (Math.random() < 0.6) sweep(300 + Math.random() * 300, 1200, t0 + Math.random() * beat * 7, 0.12, 0.05);
-      if (S.extra === 'blip' && Math.random() < 0.7) note(hz(96 + Math.floor(Math.random() * 3) * 2), t0 + Math.random() * beat * 7, 0.02, 0.3, 'sine');
+      if (S.extra === 'blip' && Math.random() < 0.5) note(hz([88, 91, 96][Math.floor(Math.random() * 3)]), t0 + Math.random() * beat * 7, 0.012, 0.6, 'sine');   // a faint twinkle
       bar++; }
     function start(mode) { beat = st().beat * (mode === 'happy' ? 0.7 : 1); clearInterval(timer); if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination); }
       if (built !== key) build(); ctx.resume(); tick(); timer = setInterval(tick, beat * 8000); on = true; return true; }
