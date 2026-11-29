@@ -1627,12 +1627,12 @@
   const setMusicPref = on => { try { localStorage.setItem('camday.seaMusic', on ? '1' : '0'); } catch (e) { } };
   function musicOnTap() { if (!musicPref() || Islands.music.on) return; const go1 = () => { if (musicPref() && !Islands.music.on) Islands.music.start(); }; document.addEventListener('pointerdown', go1, { once: true }); document.addEventListener('keydown', go1, { once: true }); }
   async function viewIslands(m) {
-    const W = Islands.world(Core.STAGE); const { units, here } = await islandData(W);
+    const W = Islands.world(Core.STAGE), T = Islands.theme(W); const { units, here } = await islandData(W); document.documentElement.style.setProperty('--isle-bg', T.bg);
     const all = units.flatMap(u => u.lessons), got = all.reduce((a, l) => a + l.stars, 0), last = units[units.length - 1], treasure = { claimed: units.every(u => u.testDone) };   // the treasure (and the certificate) need every Unit Test
     const I = L => Islands.info(W, L);
     st.last = { route: 'stage-' + Core.STAGE }; Core.persist(); musicOnTap();
     const narrow = window.innerWidth < 700;   // two-column zigzag on phones, wider wave on tablets and computers
-    const sea = el('section', { class: 'isle-sea', id: 'isleMap', 'aria-label': 'Island map. Scroll down to sail through the islands.' }); sea.innerHTML = Islands.map(W, units, narrow, treasure);
+    const sea = el('section', { class: 'isle-sea', id: 'isleMap', 'aria-label': `Map of ${W.title}. Scroll down to ${T.go} through the ${T.places}.` }); sea.innerHTML = Islands.map(W, units, narrow, treasure);
     const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     const centre = (sel, how) => { const g = sea.querySelector(sel); if (g) g.scrollIntoView({ block: 'center', behavior: how || smooth() }); };
     const notes = all.filter(l => l.mission ? l.g && l.g.note : l.stars >= 1), won = all.filter(l => l.stars >= 3), homes = all.filter(l => l.home), hasHome = all.some(l => I(l).home);
@@ -1640,7 +1640,7 @@
     const drawMusic = () => { musicBtn.textContent = Islands.music.on ? '🔊 Music on' : '🔈 Music off'; musicBtn.setAttribute('aria-pressed', String(Islands.music.on)); }; drawMusic();
     const head = el('section', { class: 'isle-head' }, el('div', {},
         el('p', { class: 'isle-crumb' }, el('a', { href: '#courses-science' }, 'Science'), ' › ', `Cambridge Primary Stage ${Core.stageNo(Core.STAGE)}`),
-        el('h1', {}, W.title), el('p', { class: 'muted', style: 'margin:0;font-size:15px' }, `Sail down through ${units.length} groups of islands. Tap an island's name to peek inside, or its picture to start learning. Finish the Unit ${last.n} expedition to claim the treasure.`)),
+        el('h1', {}, W.title), el('p', { class: 'muted', style: 'margin:0;font-size:15px' }, `${T.go[0].toUpperCase() + T.go.slice(1)} through ${units.length} ${T.groups}. Tap ${T.a} ${T.place}'s name to peek inside, or its picture to start learning. Finish the Unit ${last.n} expedition to claim the treasure.`)),
       el('div', { class: 'isle-stats' }, el('span', { class: 'isle-tot' }, el('b', {}, `★ ${got}`), ` of ${all.length * 3} stars`),
         here && !treasure.claimed ? el('button', { class: 'btn gold', type: 'button', id: 'isleContinue', onclick: () => sail(here) }, `${here.stars ? 'Continue' : 'Start'}: ${here.id} ${I(here).label}`) : null,
         el('button', { type: 'button', class: 'btn small', id: 'isleNotebook', onclick: openNotebook }, `📓 Notebook · ${notes.length}/${all.length}`),
@@ -1651,9 +1651,9 @@
     const skey = `camday.isleStars.${Core.STAGE}.${st.id}`; let before = null; try { before = JSON.parse(localStorage.getItem(skey) || 'null'); localStorage.setItem(skey, String(got)); } catch (e) { }
     const tip = here ? `${here.id} ${I(here).label}: ${I(here).q}` : '';
     const say = before != null && got > before ? `Brilliant, explorer! You won ${got - before} new star${got - before > 1 ? 's' : ''}. ${here ? 'Next, why not try ' + tip : 'Head for the treasure!'}`
-      : !got ? 'Ahoy! Pick any island you like. Tap its name to peek inside, or its picture to start. Not sure? Try the one with my little boat!' : here ? `Where to next? I suggest ${tip}` : 'You explored every island. Go and open the treasure!';
-    const guide = el('section', { class: 'isle-guide', 'aria-live': 'polite' }, el('span', { class: 'gturtle', html: `<svg viewBox="-50 -45 100 70" width="86" aria-hidden="true">${Islands.turtle(1)}</svg>` }), el('p', {}, el('b', {}, 'Captain Shelly: '), say));
-    const chips = el('nav', { class: 'isle-chips', 'aria-label': 'Island groups' }, ...units.map(u => el('button', { type: 'button', class: 'chip' + (here && here.unit === u.n ? ' on' : ''), onclick: () => { centre('#clu-' + u.n); report(u); } }, `🔊 Unit ${u.n} · ${u.title}`)),
+      : !got ? `${T.hi} Pick any ${T.place} you like. Tap its name to peek inside, or its picture to start. Not sure? Try the one with my little ${T.vehEm}!` : here ? `Where to next? I suggest ${tip}` : `You explored every ${T.place}. Go and open the treasure!`;
+    const guide = el('section', { class: 'isle-guide', 'aria-live': 'polite' }, el('span', { class: 'gturtle', html: `<svg viewBox="-50 -45 100 70" width="86" aria-hidden="true">${Islands.turtle(1, W)}</svg>` }), el('p', {}, el('b', {}, T.guide + ': '), say));
+    const chips = el('nav', { class: 'isle-chips', 'aria-label': 'Unit groups' }, ...units.map(u => el('button', { type: 'button', class: 'chip' + (here && here.unit === u.n ? ' on' : ''), onclick: () => { centre('#clu-' + u.n); report(u); } }, `🔊 Unit ${u.n} · ${u.title}`)),
       el('button', { type: 'button', class: 'chip', onclick: () => centre('#treasure') }, '💰 Treasure'));
     m.append(head, guide, chips, sea);
     const onKey = (g, fn) => { g.addEventListener('click', fn); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); };
@@ -1669,13 +1669,13 @@
     function sail(L) { const k = L.id.split('.')[1]; goLesson(L.unit, L.mission ? `isle-${L.unit}-${k}` : !L.v[0] ? `v-${L.unit}-${k}` : `ex-${L.unit}-${k}`); }
     // tap a name = peek inside: what the lesson is about, its words, its stars; then start from there
     function peek(L) {
-      const f = I(L), body = el('div', { class: 'isle-card' }, el('div', { class: 'pkhead' }, el('span', { class: 'pkpic', html: Islands.thumb(W, L, 120) }), el('div', {}, el('p', { class: 'isle-name2' }, `🏝 ${f.name}${L.mission ? ' · Mission island' : ''}`), el('p', { class: 'isle-q' }, f.q))),
+      const f = I(L), body = el('div', { class: 'isle-card' }, el('div', { class: 'pkhead' }, el('span', { class: 'pkpic', html: Islands.thumb(W, L, 120) }), el('div', {}, el('p', { class: 'isle-name2' }, `${T.placeEm} ${f.name}${L.mission ? ' · Mission ' + T.place : ''}`), el('p', { class: 'isle-q' }, f.q))),
         el('section', {}, el('h4', { class: 'pkh' }, '📖 In this lesson'), el('ul', { class: 'pklist' }, ...(L.objs.length ? L.objs : [f.rule]).map(t => el('li', {}, t)))),
         L.vocab.length ? el('section', {}, el('h4', { class: 'pkh' }, '🔤 Words to learn'), el('div', { class: 'pkwords' }, ...L.vocab.slice(0, 8).map(v => el('button', { type: 'button', class: 'pkword', title: v.def,
           onclick: () => { try { if (v.audio) { new Audio(v.audio).play(); } else { const u = new SpeechSynthesisUtterance(v.w); u.lang = 'en-GB'; speechSynthesis.speak(u); } } catch (e) { } } },
           el('span', { 'aria-hidden': 'true' }, v.emoji || '🔤'), el('b', {}, v.w), el('small', {}, v.def))))) : null,
         el('p', { class: 'pkstars' }, ...Islands.STAR_NAMES.map((n, i) => el('span', { class: L.v[i] ? 'ok' : '' }, (L.v[i] ? '★ ' : '☆ ') + n))));
-      modal(`${L.id} ${L.title}`, body, [{ t: 'Close' }, { t: L.stars >= 3 ? 'Revisit island' : L.stars || (L.g && L.g.step) ? 'Continue exploring' : 'Set sail', cls: 'gold', on: () => sail(L) }]);
+      modal(`${L.id} ${L.title}`, body, [{ t: 'Close' }, { t: L.stars >= 3 ? 'Revisit ' + T.place : L.stars || (L.g && L.g.step) ? 'Continue exploring' : `Let's ${T.go}`, cls: 'gold', on: () => sail(L) }]);
     }
     // Captain Shelly the reporter: a big turtle with a microphone reads the unit's introduction aloud (child's voice), words light up as she speaks
     // Captain Shelly the reporter: a big turtle with a microphone reads aloud (child's voice), words light up as she speaks
@@ -1685,7 +1685,7 @@
       const close = () => { audio.pause(); Islands.music.duck(false); ov.remove(); };
       const replay = () => { audio.currentTime = 0; audio.play().catch(() => { }); };
       const ov = el('div', { class: 'storyov rpov', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
-        el('div', { class: 'rpbox' }, el('div', { class: 'rpstage', html: Islands.reporter() }),
+        el('div', { class: 'rpbox' }, el('div', { class: 'rpstage', html: Islands.reporter(W) }),
           el('div', { class: 'rpnews' }, el('span', { class: 'rplive' }, '● LIVE'), el('b', {}, title)), line, extra || null,
           el('div', { class: 'mrow', style: 'justify-content:space-between' }, el('button', { type: 'button', class: 'btn small', onclick: close }, 'Close'),
             el('button', { type: 'button', class: 'btn small', onclick: replay }, '↺ Listen again'),
@@ -1698,13 +1698,13 @@
       document.body.append(ov); const f = ov.querySelector('.btn.gold') || ov.querySelector('.btn'); f && f.focus(); replay();
     }
     function report(u) {
-      announce(`Captain Shelly reports · Unit ${u.n}: ${u.title}`, Islands.talk(W, u), Islands.voice(W, 'talk', units.indexOf(u) + 1),
+      announce(`${T.guide} reports · Unit ${u.n}: ${u.title}`, Islands.talk(W, u), Islands.voice(W, 'talk', units.indexOf(u) + 1),
         [{ t: `Start Unit ${u.n}`, on: () => sail(u.lessons.find(l => l.stars < 3) || u.lessons[0]) }]);
     }
     // the last expedition: Captain Shelly sends the learner off to bring the treasure home (every Unit Test is needed)
     function finale() {
       const left = units.filter(u => !u.testDone);
-      announce('Captain Shelly reports · The last expedition', 'This is the last expedition, explorer! Pass every Unit Test, and let\'s get the treasure together and bring it home!', Islands.voice(W, 'finale', 1),
+      announce(`${T.guide} reports · The last expedition`, 'This is the last expedition, explorer! Pass every Unit Test, and let\'s get the treasure together and bring it home!', Islands.voice(W, 'finale', 1),
         [{ t: last.testDone ? 'See the Unit Tests' : `Start the Unit ${last.n} expedition`, on: () => last.testDone ? go('tests') : Core.switchUnit(last.n).then(() => go('test')) }],
         el('div', { class: 'rpleft' }, el('b', {}, left.length ? `Unit Tests still to pass (${left.length} of ${units.length}):` : 'Every Unit Test is passed!'),
           ...left.map(u => el('button', { type: 'button', class: 'chip', onclick: () => { document.querySelector('.rpov').remove(); Islands.music.duck(false); Core.switchUnit(u.n).then(() => go('test')); } }, `Unit ${u.n} · ${u.title}`))));
@@ -1714,17 +1714,17 @@
       const k = Core.stageNo(Core.STAGE), next = k < 9 ? Core.STAGE + 1 : null;
       try { localStorage.setItem(`camday.isleWin.${Core.STAGE}.${st.id}`, '1'); } catch (e) { }
       announce(`Treasure found · ${W.title.replace('Science Explorers: ', '')}`, `Hooray! You found Professor Lumen's treasure! I've put it in your profile, next to your certificate. Next stop: Stage ${k + 1}!`, Islands.voice(W, 'win', 1),
-        [{ t: '🎓 My certificate', cls: 'primary', on: () => go('cert') }, { t: '🗺 My treasures', cls: '', on: () => go('profile') }].concat(next ? [{ t: `⛵ Sail to Stage ${k + 1}`, on: () => go('stage-' + next) }] : []),
-        el('div', { class: 'rpleft', html: `<svg viewBox="-160 -120 320 220" width="220" aria-hidden="true">${Islands.treasure(true)}</svg>` }));
+        [{ t: '🎓 My certificate', cls: 'primary', on: () => go('cert') }, { t: '🗺 My treasures', cls: '', on: () => go('profile') }].concat(next ? [{ t: `${T.vehEm} Go to Stage ${k + 1}`, on: () => go('stage-' + next) }] : []),
+        el('div', { class: 'rpleft', html: `<svg viewBox="-160 -120 320 220" width="220" aria-hidden="true">${Islands.treasure(true, Core.STAGE)}</svg>` }));
     }
     function openNotebook() {
-      const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, 'Every island you explore adds the rule you discovered. Read them before a Unit Test!'),
+      const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, `Every ${T.place} you explore adds the rule you discovered. Read them before a Unit Test!`),
         ...units.map(u => el('section', {}, el('h4', { style: 'margin:8px 0 4px' }, `Unit ${u.n} · ${u.title}`), el('ul', { class: 'nblist' }, ...u.lessons.map(l => { const ok = l.mission ? l.g && l.g.note : l.stars >= 1;
-          return el('li', { class: ok ? 'ok' : '' }, el('b', {}, l.id + ' '), ok ? I(l).rule : el('span', { class: 'muted' }, l.mission ? 'Win all 3 stars and write your rule here.' : 'Explore this island to find the rule.')); })))));
+          return el('li', { class: ok ? 'ok' : '' }, el('b', {}, l.id + ' '), ok ? I(l).rule : el('span', { class: 'muted' }, l.mission ? 'Win all 3 stars and write your rule here.' : `Explore this ${T.place} to find the rule.`)); })))));
       modal(`📓 Explorer's notebook · ${notes.length} of ${all.length} rules`, body, [{ t: 'Close' }]);
     }
     function openCabinet() {
-      const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, 'Win all 3 stars on an island to bring its specimen home.'),
+      const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, `Win all 3 stars on ${T.a} ${T.place} to bring its specimen home.`),
         el('div', { class: 'cab' }, ...all.map(l => { const sp = I(l).specimen, ok = l.stars >= 3;
           return el('div', { class: 'cabslot' + (ok ? ' ok' : ''), title: ok ? sp[1] : `${l.id}: win 3 stars` }, el('span', { class: 'cabic', 'aria-hidden': 'true' }, ok ? sp[0] : '?'), el('small', {}, ok ? sp[1] : l.id)); })));
       modal(`🗄 Specimen cabinet · ${won.length} of ${all.length}`, body, [{ t: 'Close' }]);
@@ -1745,11 +1745,11 @@
       voice.addEventListener('ended', () => { const at = i; setTimeout(() => { if (ov.isConnected && i === at && i < S.length - 1) { i++; draw(); } }, 1200); });   // plays on like a short film; Next still skips ahead
       const next = el('button', { type: 'button', class: 'btn gold', id: 'storyNext', onclick: () => { if (i < 0) { Islands.music.start('happy'); setMusicPref(true); drawMusic(); } if (i < S.length - 1) { i++; draw(); } else close(); } });
       const read = el('button', { type: 'button', class: 'btn small', 'aria-pressed': 'true', onclick: () => { speak = !speak; read.setAttribute('aria-pressed', String(speak)); read.textContent = speak ? '🔊 Voice on' : '🔇 Voice off'; say(); } }, '🔊 Voice on');
-      const ov = el('div', { class: 'storyov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'The story of the islands' },
+      const ov = el('div', { class: 'storyov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'The story of ' + W.title },
         el('div', { class: 'storybox' }, pic, txt, dots, el('div', { class: 'mrow', style: 'justify-content:space-between' }, el('button', { type: 'button', class: 'btn small', id: 'storySkip', onclick: () => close() }, 'Skip'), read, next)));
       function draw() {
         if (i < 0) { pic.innerHTML = Islands.storyScene('sea', W, units); txt.textContent = `${W.title}. Tap “Start the adventure” – turn your sound on!`; dots.innerHTML = ''; next.textContent = '▶ Start the adventure'; next.focus(); return; }
-        pic.innerHTML = Islands.storyScene(S[i][0], W, units); txt.textContent = S[i][1]; dots.innerHTML = S.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join(''); next.textContent = i < S.length - 1 ? 'Next ›' : "Let's set sail!"; say(); next.focus(); }
+        pic.innerHTML = Islands.storyScene(S[i][0], W, units); txt.textContent = S[i][1]; dots.innerHTML = S.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join(''); next.textContent = i < S.length - 1 ? 'Next ›' : `Let's ${T.letsGo}!`; say(); next.focus(); }
       function close() { voice.pause(); Islands.music.duck(false); ov.remove(); if (Islands.music.on) Islands.music.start(); try { localStorage.setItem(`camday.isleStory.${Core.STAGE}.${st.id}`, '1'); } catch (e) { } }
       ov.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); document.body.append(ov); draw();
     }
@@ -1759,10 +1759,10 @@
     if (seen && treasure.claimed && !cheered) setTimeout(celebrate, 500);   // the moment the last Unit Test is passed
     function openTreasure() {
       const done = units.filter(u => u.testDone).length;
-      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-q' }, treasure.claimed ? `You sailed through every group and finished the Unit ${last.n} expedition. Professor Lumen's treasure is yours!` : `The treasure is waiting at the end of the journey. Pass every Unit Test (all ${units.length} expeditions) to open the chest and earn your certificate.`),
+      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-q' }, treasure.claimed ? `You went through every group and finished the Unit ${last.n} expedition. Professor Lumen's treasure is yours!` : `The treasure is waiting at the end of the journey. Pass every Unit Test (all ${units.length} expeditions) to open the chest and earn your certificate.`),
         el('ul', { class: 'isle-tasks' }, ...units.map(u => el('li', { class: u.testDone ? 'ok' : '' }, el('span', { class: 'isle-st', 'aria-hidden': 'true' }, u.testDone ? '★' : '☆'), el('span', {}, el('b', {}, `Unit ${u.n} expedition`), el('br'), el('small', {}, u.testDone ? `Done – ${Math.round(u.testPct)}%` : 'Not done yet'))))),
         el('p', { class: 'muted', style: 'margin:0' }, `${done} of ${units.length} expeditions done.`));
-      modal(treasure.claimed ? '💰 Treasure found!' : '💰 Professor Lumen\'s treasure', body, !treasure.claimed ? [{ t: 'Close' }, { t: '⛵ The last expedition', cls: 'gold', on: () => { finale(); } }] : [{ t: 'Close' }]);
+      modal(treasure.claimed ? '💰 Treasure found!' : '💰 Professor Lumen\'s treasure', body, !treasure.claimed ? [{ t: 'Close' }, { t: `${T.vehEm} The last expedition`, cls: 'gold', on: () => { finale(); } }] : [{ t: 'Close' }]);
     }
   }
   async function stageTable() {
@@ -2640,10 +2640,10 @@
         el('div', { class: 'pc-row' }, el('span', {}, `Unit Tests passed: ${p.passed} of ${p.units}`), el('div', { class: 'pbar' + (done ? ' ok' : '') }, el('i', { style: `width:${p.units ? Math.round(p.passed / p.units * 100) : 0}%` }))));  }).catch(() => certBox.remove()); else certBox.remove();
     if (!isGuest() && window.Islands) {
       const keys = [1, 2, 3, 4, 5, 6].filter(k => Islands.world(k) && Core.STAGES.includes(k) && (k === Core.STAGE || Core.enrolled(k)));
-      if (keys.length) { const box = el('section', { class: 'card ptreas', id: 'myTreasures' }, el('div', { class: 'pc-head' }, el('div', {}, el('span', { class: 'hl' }, 'Captain Shelly\'s treasure chest'), el('h2', {}, 'My treasures'))));
+      if (keys.length) { const box = el('section', { class: 'card ptreas', id: 'myTreasures' }, el('div', { class: 'pc-head' }, el('div', {}, el('span', { class: 'hl' }, 'Explorer\'s treasure chest'), el('h2', {}, 'My treasures'))));
         const grid = el('div', { class: 'trgrid' }); box.append(grid); m.append(box);
         keys.forEach(async k => { const p = await Core.courseProgress(k).catch(() => ({ passed: 0, units: 6 })), won = p.units && p.passed >= p.units, W = Islands.world(k);
-          grid.append(el('a', { class: 'trcard' + (won ? ' won' : ''), href: '#stage-' + k }, el('span', { class: 'trpic', html: `<svg viewBox="-160 -120 320 220" width="120" aria-hidden="true">${Islands.treasure(won)}</svg>` }),
+          grid.append(el('a', { class: 'trcard' + (won ? ' won' : ''), href: '#stage-' + k }, el('span', { class: 'trpic', style: 'background:' + Islands.theme(W).bg, html: `<svg viewBox="-160 -120 320 220" width="120" aria-hidden="true">${Islands.treasure(won, k)}</svg>` }),
             el('span', {}, el('b', {}, W.title.replace('Science Explorers: ', '')), el('br'), el('small', {}, `Science Stage ${k}`), el('br'),
               el('small', { class: won ? 'trok' : 'muted' }, won ? '💰 Treasure found · certificate earned' : `${p.passed} of ${p.units} expeditions – pass every Unit Test`)))); }); }
     }
