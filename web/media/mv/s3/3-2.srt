@@ -1,0 +1,291 @@
+1
+00:00:00,600 --> 00:00:02,320
+You are a shining star!
+
+2
+00:00:02,370 --> 00:00:03,240
+I'm Waddles.
+
+3
+00:00:03,290 --> 00:00:04,320
+Stage 3 Maths.
+
+4
+00:00:04,370 --> 00:00:09,130
+Lesson 3.2: Connecting 2 times, 4 times and 8 times.
+
+5
+00:00:09,180 --> 00:00:10,560
+A bike has 2 wheels.
+
+6
+00:00:10,610 --> 00:00:11,920
+A car has 4 wheels.
+
+7
+00:00:11,970 --> 00:00:15,120
+And a big lorry trailer has 8 wheels!
+
+8
+00:00:15,170 --> 00:00:16,800
+3 bikes have 6 wheels.
+
+9
+00:00:16,850 --> 00:00:19,480
+How many wheels do 3 trailers have?
+
+10
+00:00:19,530 --> 00:00:20,860
+What is 3 times 8?
+
+11
+00:00:20,910 --> 00:00:24,250
+Pause the video and think.
+
+12
+00:00:24,300 --> 00:00:26,310
+Let's remember doubling.
+
+13
+00:00:26,360 --> 00:00:28,150
+Double 6 is 12.
+
+14
+00:00:28,200 --> 00:00:29,320
+Quick question.
+
+15
+00:00:29,370 --> 00:00:35,190
+What is double 7?
+
+16
+00:00:35,240 --> 00:00:37,000
+14!
+
+17
+00:00:37,050 --> 00:00:38,140
+Here's a secret.
+
+18
+00:00:38,190 --> 00:00:41,950
+The 4 times table is double the 2 times table.
+
+19
+00:00:42,000 --> 00:00:46,100
+And the 8 times table is double the 4 times table!
+
+20
+00:00:46,150 --> 00:00:47,340
+3 times 2 is 6.
+
+21
+00:00:47,390 --> 00:00:48,500
+Double it: 12.
+
+22
+00:00:48,550 --> 00:00:50,460
+Double again: 24.
+
+23
+00:00:50,510 --> 00:00:56,710
+So 7 times 2 is 14, 7 times 4 is 28, and 7 times 8 is 56.
+
+24
+00:00:56,760 --> 00:00:57,460
+Your turn.
+
+25
+00:00:57,510 --> 00:00:58,810
+What is 7 times 8?
+
+26
+00:00:58,860 --> 00:01:02,250
+Pause the video and answer.
+
+27
+00:01:02,300 --> 00:01:02,670
+56!
+
+28
+00:01:02,720 --> 00:01:04,620
+Double 28.
+
+29
+00:01:04,670 --> 00:01:06,610
+Watch me do 8 times 4.
+
+30
+00:01:06,660 --> 00:01:09,240
+I know 8 times 2 is 16.
+
+31
+00:01:09,290 --> 00:01:12,360
+4 is double 2, so I double 16.
+
+32
+00:01:12,410 --> 00:01:14,680
+16 plus 16 is 32.
+
+33
+00:01:14,730 --> 00:01:17,120
+Let's do 6 times 8 together.
+
+34
+00:01:17,170 --> 00:01:19,770
+We know 6 times 4 is 24.
+
+35
+00:01:19,820 --> 00:01:22,720
+8 is double 4, so what do we do to 24?
+
+36
+00:01:22,770 --> 00:01:28,350
+Think with me.
+
+37
+00:01:28,400 --> 00:01:29,740
+We double it!
+
+38
+00:01:29,790 --> 00:01:32,100
+24 plus 24 is 48.
+
+39
+00:01:32,150 --> 00:01:32,850
+Your turn.
+
+40
+00:01:32,900 --> 00:01:34,210
+What is 6 times 8?
+
+41
+00:01:34,260 --> 00:01:37,640
+Pause the video and answer.
+
+42
+00:01:37,690 --> 00:01:37,960
+48.
+
+43
+00:01:38,010 --> 00:01:40,330
+Double 6 times 4.
+
+44
+00:01:40,380 --> 00:01:41,060
+One more.
+
+45
+00:01:41,110 --> 00:01:42,360
+40 divided by 8.
+
+46
+00:01:42,410 --> 00:01:44,800
+Which number times 8 makes 40?
+
+47
+00:01:44,850 --> 00:01:58,020
+Pause here if you need more time.
+
+48
+00:01:58,070 --> 00:01:58,230
+5!
+
+49
+00:01:58,280 --> 00:02:01,190
+Because 8 times 5 is 40.
+
+50
+00:02:01,240 --> 00:02:03,450
+Kiko knows 7 times 2 is 14.
+
+51
+00:02:03,500 --> 00:02:06,890
+To find 7 times 4, he added 2 and got 16.
+
+52
+00:02:06,940 --> 00:02:13,530
+Can you spot the mistake?
+
+53
+00:02:13,580 --> 00:02:15,660
+We double, not add 2!
+
+54
+00:02:15,710 --> 00:02:17,930
+14 plus 14 is 28.
+
+55
+00:02:17,980 --> 00:02:21,940
+Remember: to go from 2 times to 4 times, double!
+
+56
+00:02:21,990 --> 00:02:22,860
+Quick check.
+
+57
+00:02:22,910 --> 00:02:24,230
+What is 7 times 4?
+
+58
+00:02:24,280 --> 00:02:27,700
+Pause the video and answer.
+
+59
+00:02:27,750 --> 00:02:28,000
+28.
+
+60
+00:02:28,050 --> 00:02:30,030
+Great doubling!
+
+61
+00:02:30,080 --> 00:02:31,720
+A spider has 8 legs.
+
+62
+00:02:31,770 --> 00:02:33,670
+3 spiders have 24 legs.
+
+63
+00:02:33,720 --> 00:02:34,720
+Yikes!
+
+64
+00:02:34,770 --> 00:02:36,370
+Socks come in pairs.
+
+65
+00:02:36,420 --> 00:02:38,570
+6 pairs is 12 socks.
+
+66
+00:02:38,620 --> 00:02:41,470
+So 3 trailers have how many wheels?
+
+67
+00:02:41,520 --> 00:02:46,410
+3 times 2 is 6, double is 12, and double again is 24!
+
+68
+00:02:46,460 --> 00:02:49,620
+24 wheels rolling down the road!
+
+69
+00:02:49,670 --> 00:02:50,710
+Let's remember.
+
+70
+00:02:50,760 --> 00:02:54,590
+The 4 times table is double the 2 times table.
+
+71
+00:02:54,640 --> 00:02:58,520
+The 8 times table is double the 4 times table.
+
+72
+00:02:58,570 --> 00:03:00,730
+And to go back, halve!
+
+73
+00:03:00,780 --> 00:03:06,750
+Well done, shining star! Now practise lesson 3.2 on Camday.

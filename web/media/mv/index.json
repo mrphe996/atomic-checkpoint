@@ -58460,7 +58460,7 @@
     "6.2-k3": 146.91,
     "6.2-k4": 208.03
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "1.1": {
@@ -58784,7 +58784,7 @@
     "1.1-k3": 118.2,
     "1.1-k4": 174.23
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "1.3": {
@@ -59112,7 +59112,7 @@
     "1.3-k3": 121.31,
     "1.3-k4": 172.19
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "1.2": {
@@ -59456,7 +59456,7 @@
     "1.2-k3": 135.4,
     "1.2-k4": 194.75
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "2.1": {
@@ -59816,7 +59816,7 @@
     "2.1-k3": 129.15,
     "2.1-k4": 192.07
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "2.2": {
@@ -60148,7 +60148,7 @@
     "2.2-k3": 112.12,
     "2.2-k4": 173.36
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "2.3": {
@@ -60464,7 +60464,635 @@
     "2.3-k3": 128.89,
     "2.3-k4": 191.04
    },
-   "up": false,
+   "up": true,
+   "burned": true
+  },
+  "3.1": {
+   "src": "media/mv/s3/3-1.mp4",
+   "poster": "media/mv/s3/3-1_poster.jpg",
+   "srt": "media/mv/s3/3-1.srt",
+   "dur": 200.52,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.33,
+     "I'm Waddles."
+    ],
+    [
+     3.23,
+     "Stage 3 Maths."
+    ],
+    [
+     4.28,
+     "Lesson 3.1: Exploring multiplication and division."
+    ],
+    [
+     8.84,
+     "Look at this egg box."
+    ],
+    [
+     10.33,
+     "It has 2 rows, with 6 eggs in each row."
+    ],
+    [
+     13.65,
+     "How many eggs are in the box?"
+    ],
+    [
+     15.55,
+     "Pause the video and work it out."
+    ],
+    [
+     19.05,
+     "Let's remember counting in steps."
+    ],
+    [
+     21.77,
+     "In sixes: 6, 12, 18."
+    ],
+    [
+     23.96,
+     "Quick question."
+    ],
+    [
+     25.23,
+     "Count in fives: 5, 10, 15."
+    ],
+    [
+     27.43,
+     "What comes next?"
+    ],
+    [
+     33.33,
+     "20!"
+    ],
+    [
+     35.04,
+     "Multiplication is adding equal groups."
+    ],
+    [
+     37.58,
+     "We can show it as an array, in rows and columns."
+    ],
+    [
+     41.35,
+     "2 rows of 6 is 2 times 6."
+    ],
+    [
+     43.72,
+     "That's 12 eggs."
+    ],
+    [
+     45.69,
+     "If we turn the box round, it's 6 rows of 2."
+    ],
+    [
+     48.63,
+     "The order doesn't change the answer!"
+    ],
+    [
+     51.64,
+     "Your turn."
+    ],
+    [
+     52.39,
+     "What is 6 times 2?"
+    ],
+    [
+     53.75,
+     "Pause the video and answer."
+    ],
+    [
+     57.18,
+     "12!"
+    ],
+    [
+     57.47,
+     "The same as 2 times 6."
+    ],
+    [
+     60.12,
+     "Division is sharing."
+    ],
+    [
+     61.73,
+     "12 eggs shared between 3 friends."
+    ],
+    [
+     64.39,
+     "Each friend gets 4."
+    ],
+    [
+     66.47,
+     "Multiplication and division are opposites."
+    ],
+    [
+     70.07,
+     "3 times 4 is 12, so 12 divided by 3 is 4."
+    ],
+    [
+     74.13,
+     "Watch me."
+    ],
+    [
+     74.79,
+     "There are 4 bags, with 5 apples in each bag."
+    ],
+    [
+     78.6,
+     "4 groups of 5 is 4 times 5."
+    ],
+    [
+     80.99,
+     "That is 20 apples."
+    ],
+    [
+     83.14,
+     "Let's do one together."
+    ],
+    [
+     84.78,
+     "18 sweets are shared between 2 children."
+    ],
+    [
+     87.74,
+     "How many does each child get?"
+    ],
+    [
+     89.89,
+     "Think with me."
+    ],
+    [
+     95.48,
+     "9 each!"
+    ],
+    [
+     96.17,
+     "18 divided by 2 is 9."
+    ],
+    [
+     98.8,
+     "Your turn."
+    ],
+    [
+     99.58,
+     "What is 18 divided by 2?"
+    ],
+    [
+     101.44,
+     "Pause the video and answer."
+    ],
+    [
+     104.94,
+     "9."
+    ],
+    [
+     105.16,
+     "Half of 18 is 9."
+    ],
+    [
+     107.47,
+     "One more."
+    ],
+    [
+     108.14,
+     "24 stickers are shared between 4 friends."
+    ],
+    [
+     111.18,
+     "How many each?"
+    ],
+    [
+     112.22,
+     "Pause here if you need more time."
+    ],
+    [
+     125.23,
+     "6 each!"
+    ],
+    [
+     125.88,
+     "Because 4 times 6 is 24."
+    ],
+    [
+     128.69,
+     "There are 3 bags with 4 oranges in each."
+    ],
+    [
+     131.75,
+     "Kiko said 3 plus 4 is 7 oranges."
+    ],
+    [
+     134.19,
+     "Can you spot the mistake?"
+    ],
+    [
+     140.65,
+     "Kiko added!"
+    ],
+    [
+     141.55,
+     "But there are 3 groups of 4."
+    ],
+    [
+     143.85,
+     "That's 3 times 4, which is 12."
+    ],
+    [
+     146.85,
+     "Remember: equal groups means multiply."
+    ],
+    [
+     150.13,
+     "Quick check."
+    ],
+    [
+     151.01,
+     "How many oranges in 3 bags of 4?"
+    ],
+    [
+     153.35,
+     "Pause the video and answer."
+    ],
+    [
+     156.72,
+     "12 oranges!"
+    ],
+    [
+     158.81,
+     "Arrays are everywhere!"
+    ],
+    [
+     160.52,
+     "A chocolate bar has 3 rows of 4 squares."
+    ],
+    [
+     163.64,
+     "That's 12 squares."
+    ],
+    [
+     165.59,
+     "At the cinema, there are 5 rows with 10 seats in each."
+    ],
+    [
+     169.86,
+     "That's 50 seats."
+    ],
+    [
+     171.67,
+     "So how many eggs are in the box?"
+    ],
+    [
+     174.18,
+     "2 rows of 6 is 12 eggs."
+    ],
+    [
+     176.54,
+     "And if 3 friends share them, each gets 4 eggs."
+    ],
+    [
+     179.82,
+     "Pancakes for everyone!"
+    ],
+    [
+     181.95,
+     "Let's remember."
+    ],
+    [
+     182.97,
+     "Multiplication is adding equal groups."
+    ],
+    [
+     186.1,
+     "Division is sharing, or making groups."
+    ],
+    [
+     189.22,
+     "And 3 times 4 is 12 tells us 12 divided by 3 is 4."
+    ],
+    [
+     194.49,
+     "Well done, shining star! Now practise lesson 3.1 on Camday."
+    ]
+   ],
+   "times": {
+    "3.1-k1": 18.0,
+    "3.1-k2": 56.13,
+    "3.1-k3": 103.89,
+    "3.1-k4": 155.67
+   },
+   "up": true,
+   "burned": true
+  },
+  "3.2": {
+   "src": "media/mv/s3/3-2.mp4",
+   "poster": "media/mv/s3/3-2_poster.jpg",
+   "srt": "media/mv/s3/3-2.srt",
+   "dur": 186.8,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.37,
+     "I'm Waddles."
+    ],
+    [
+     3.29,
+     "Stage 3 Maths."
+    ],
+    [
+     4.37,
+     "Lesson 3.2: Connecting 2 times, 4 times and 8 times."
+    ],
+    [
+     9.18,
+     "A bike has 2 wheels."
+    ],
+    [
+     10.61,
+     "A car has 4 wheels."
+    ],
+    [
+     11.97,
+     "And a big lorry trailer has 8 wheels!"
+    ],
+    [
+     15.17,
+     "3 bikes have 6 wheels."
+    ],
+    [
+     16.85,
+     "How many wheels do 3 trailers have?"
+    ],
+    [
+     19.53,
+     "What is 3 times 8?"
+    ],
+    [
+     20.91,
+     "Pause the video and think."
+    ],
+    [
+     24.3,
+     "Let's remember doubling."
+    ],
+    [
+     26.36,
+     "Double 6 is 12."
+    ],
+    [
+     28.2,
+     "Quick question."
+    ],
+    [
+     29.37,
+     "What is double 7?"
+    ],
+    [
+     35.24,
+     "14!"
+    ],
+    [
+     37.05,
+     "Here's a secret."
+    ],
+    [
+     38.19,
+     "The 4 times table is double the 2 times table."
+    ],
+    [
+     42.0,
+     "And the 8 times table is double the 4 times table!"
+    ],
+    [
+     46.15,
+     "3 times 2 is 6."
+    ],
+    [
+     47.39,
+     "Double it: 12."
+    ],
+    [
+     48.55,
+     "Double again: 24."
+    ],
+    [
+     50.51,
+     "So 7 times 2 is 14, 7 times 4 is 28, and 7 times 8 is 56."
+    ],
+    [
+     56.76,
+     "Your turn."
+    ],
+    [
+     57.51,
+     "What is 7 times 8?"
+    ],
+    [
+     58.86,
+     "Pause the video and answer."
+    ],
+    [
+     62.3,
+     "56!"
+    ],
+    [
+     62.72,
+     "Double 28."
+    ],
+    [
+     64.67,
+     "Watch me do 8 times 4."
+    ],
+    [
+     66.66,
+     "I know 8 times 2 is 16."
+    ],
+    [
+     69.29,
+     "4 is double 2, so I double 16."
+    ],
+    [
+     72.41,
+     "16 plus 16 is 32."
+    ],
+    [
+     74.73,
+     "Let's do 6 times 8 together."
+    ],
+    [
+     77.17,
+     "We know 6 times 4 is 24."
+    ],
+    [
+     79.82,
+     "8 is double 4, so what do we do to 24?"
+    ],
+    [
+     82.77,
+     "Think with me."
+    ],
+    [
+     88.4,
+     "We double it!"
+    ],
+    [
+     89.79,
+     "24 plus 24 is 48."
+    ],
+    [
+     92.15,
+     "Your turn."
+    ],
+    [
+     92.9,
+     "What is 6 times 8?"
+    ],
+    [
+     94.26,
+     "Pause the video and answer."
+    ],
+    [
+     97.69,
+     "48."
+    ],
+    [
+     98.01,
+     "Double 6 times 4."
+    ],
+    [
+     100.38,
+     "One more."
+    ],
+    [
+     101.11,
+     "40 divided by 8."
+    ],
+    [
+     102.41,
+     "Which number times 8 makes 40?"
+    ],
+    [
+     104.85,
+     "Pause here if you need more time."
+    ],
+    [
+     118.07,
+     "5!"
+    ],
+    [
+     118.28,
+     "Because 8 times 5 is 40."
+    ],
+    [
+     121.24,
+     "Kiko knows 7 times 2 is 14."
+    ],
+    [
+     123.5,
+     "To find 7 times 4, he added 2 and got 16."
+    ],
+    [
+     126.94,
+     "Can you spot the mistake?"
+    ],
+    [
+     133.58,
+     "We double, not add 2!"
+    ],
+    [
+     135.71,
+     "14 plus 14 is 28."
+    ],
+    [
+     137.98,
+     "Remember: to go from 2 times to 4 times, double!"
+    ],
+    [
+     141.99,
+     "Quick check."
+    ],
+    [
+     142.91,
+     "What is 7 times 4?"
+    ],
+    [
+     144.28,
+     "Pause the video and answer."
+    ],
+    [
+     147.75,
+     "28."
+    ],
+    [
+     148.05,
+     "Great doubling!"
+    ],
+    [
+     150.08,
+     "A spider has 8 legs."
+    ],
+    [
+     151.77,
+     "3 spiders have 24 legs."
+    ],
+    [
+     153.72,
+     "Yikes!"
+    ],
+    [
+     154.77,
+     "Socks come in pairs."
+    ],
+    [
+     156.42,
+     "6 pairs is 12 socks."
+    ],
+    [
+     158.62,
+     "So 3 trailers have how many wheels?"
+    ],
+    [
+     161.52,
+     "3 times 2 is 6, double is 12, and double again is 24!"
+    ],
+    [
+     166.46,
+     "24 wheels rolling down the road!"
+    ],
+    [
+     169.67,
+     "Let's remember."
+    ],
+    [
+     170.76,
+     "The 4 times table is double the 2 times table."
+    ],
+    [
+     174.64,
+     "The 8 times table is double the 4 times table."
+    ],
+    [
+     178.57,
+     "And to go back, halve!"
+    ],
+    [
+     180.78,
+     "Well done, shining star! Now practise lesson 3.2 on Camday."
+    ]
+   ],
+   "times": {
+    "3.2-k1": 23.25,
+    "3.2-k2": 61.25,
+    "3.2-k3": 96.64,
+    "3.2-k4": 146.7
+   },
+   "up": true,
    "burned": true
   }
  }
