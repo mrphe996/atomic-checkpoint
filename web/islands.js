@@ -138,7 +138,8 @@ window.Islands = (function () {
     // switch to another world's music; restarts at once if music is playing
     function use(k) { if (!STYLE[k] || k === key) return; key = k; if (on) start(); }
     document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
-    window.addEventListener('hashchange', () => { if (on && !/^#(stage-\d+|isle-)/.test(location.hash)) stop(); });
+    // music only on a world map, its story and its mission pages: a stage without a world (Stage 7–9, IGCSE …) is silent
+    window.addEventListener('hashchange', () => { const m = location.hash.match(/^#stage-(\d+)/); if (on && !(location.hash.startsWith('#isle-') || (m && world(+m[1])))) stop(); });
     const duck = d => { if (master && ctx) master.gain.setTargetAtTime(d ? 0.18 : 0.7, ctx.currentTime, 0.2); };   // quieter while the guide speaks
     return { start, stop, duck, use, get on() { return on; }, get key() { return key; } };
   })();
@@ -193,8 +194,52 @@ window.Islands = (function () {
     fox: `<ellipse cx="0" cy="12" rx="30" ry="5" fill="#000" opacity=".12"/><g class="g-wag"><path ${I} fill="#F4A259" d="M-12 2C-40 4-46-22-32-30C-32-18-24-8-10-8z"/><path ${I2} fill="#FFFFFF" d="M-38-24c-4-4-2-8 6-6c-2 4-3 5-6 6z"/></g><path ${I2} fill="none" d="M-6 6v6M6 6v6"/>
       <ellipse ${I} fill="#F4A259" cx="0" cy="-4" rx="15" ry="12"/><ellipse fill="#FFFFFF" cx="2" cy="-1" rx="7" ry="7"/><path ${I} fill="#F4A259" d="M-12-32l-4-12 12 7zM12-32l4-12-12 7z"/><path ${I} fill="#F4A259" d="M-14-20C-16-32-8-38 0-38C8-38 16-32 14-20C10-12-10-12-14-20z"/>
       <g class="g-eye"><circle fill="#222" cx="-6" cy="-26" r="2.5"/><circle fill="#222" cx="6" cy="-26" r="2.5"/></g><circle fill="#222" cx="0" cy="-21" r="2.5"/><ellipse class="g-mouth" cx="0" cy="-15" rx="3.5" ry="3" fill="#7A2E2E"/><path fill="none" stroke="#5B8DEF" stroke-width="4" stroke-linecap="round" d="M-15-26C-15-44 15-44 15-26"/><rect ${I2} fill="#5B8DEF" x="-19" y="-30" width="7" height="10" rx="3"/><rect ${I2} fill="#5B8DEF" x="12" y="-30" width="7" height="10" rx="3"/>`,
+    hedgehog: `<ellipse cx="2" cy="10" rx="30" ry="5" fill="#000" opacity=".12"/><path ${I2} fill="none" d="M-16 2v8M-4 4v7M8 4v7"/>
+      <g class="g-breathe"><path ${I} fill="#8A5A3B" d="M-34 4L-42-6L-34-10L-42-22L-30-24L-32-38L-20-34L-14-46L-4-36L6-44L10-30L20-26L20 4Z"/></g>
+      <g class="g-nod"><ellipse ${I} fill="#F2C3A0" cx="22" cy="-10" rx="16" ry="13"/><circle fill="#222" cx="37" cy="-12" r="3.5"/><g class="g-eye"><circle fill="#222" cx="24" cy="-15" r="3"/></g><ellipse class="g-mouth" cx="29" cy="-3" rx="4" ry="3" fill="#7A2E2E"/><circle fill="#F3A6C8" cx="16" cy="-6" r="3"/></g>`,
+    crab: `<ellipse cx="0" cy="12" rx="34" ry="5" fill="#000" opacity=".12"/><path ${I} fill="none" d="M-22 0l-12 10M-16 4l-8 10M22 0l12 10M16 4l8 10M-8-24v-10M8-24v-10"/>
+      <g class="g-wave l"><path ${I} fill="none" d="M-24-16l-12-12"/><circle ${I} fill="#E5484D" cx="-40" cy="-34" r="9"/><path ${I2} fill="#FFFFFF" d="M-46-40l8 5 1-9z"/></g>
+      <g class="g-wave"><path ${I} fill="none" d="M24-16l12-12"/><circle ${I} fill="#E5484D" cx="40" cy="-34" r="9"/><path ${I2} fill="#FFFFFF" d="M46-40l-8 5-1-9z"/></g>
+      <ellipse ${I} fill="#E5484D" cx="0" cy="-10" rx="28" ry="16"/><circle ${I2} fill="#FFFFFF" cx="-8" cy="-36" r="6"/><circle ${I2} fill="#FFFFFF" cx="8" cy="-36" r="6"/><g class="g-eye"><circle fill="#222" cx="-7" cy="-36" r="3"/><circle fill="#222" cx="9" cy="-36" r="3"/></g>
+      <ellipse class="g-mouth" cx="0" cy="-6" rx="6" ry="4" fill="#7A2E2E"/>`,
+    penguin: `<ellipse cx="0" cy="12" rx="26" ry="5" fill="#000" opacity=".12"/><path ${I2} fill="#F4A259" d="M-12 10h10l-5-5zM2 10h10l-5-5z"/>
+      <path ${I} fill="#2C3E50" class="g-flap" d="M-20-24c-12 6-14 18-9 22c4-6 9-12 9-22z"/><path ${I} fill="#2C3E50" class="g-flap r" d="M20-24c12 6 14 18 9 22c-4-6-9-12-9-22z"/>
+      <ellipse ${I} fill="#2C3E50" cx="0" cy="-16" rx="21" ry="27"/><ellipse fill="#FFFFFF" cx="0" cy="-8" rx="14" ry="18"/><circle fill="#FFFFFF" cx="-7" cy="-30" r="5"/><circle fill="#FFFFFF" cx="7" cy="-30" r="5"/>
+      <g class="g-eye"><circle fill="#222" cx="-6" cy="-30" r="2.5"/><circle fill="#222" cx="8" cy="-30" r="2.5"/></g><ellipse class="g-mouth" cx="0" cy="-19" rx="4" ry="3" fill="#E5484D"/><path ${I2} fill="#F4A259" d="M-5-25h10l-5 5z"/>
+      <path ${I2} fill="#E5484D" d="M-14-14h28v5h-28z"/>`,
+    parrot: `<ellipse cx="0" cy="14" rx="24" ry="5" fill="#000" opacity=".12"/><path ${I} fill="#5B8DEF" class="g-wag" d="M-6 12l-10 16 8-2 4 6z"/><path ${I2} fill="none" d="M-6 14v-2M6 14v-2"/>
+      <ellipse ${I} fill="#3FA34D" cx="0" cy="-6" rx="17" ry="22"/><path ${I} fill="#5B8DEF" class="g-flap r" d="M-6-18c-14 4-18 22-10 30c4-10 10-18 10-30z"/>
+      <circle ${I} fill="#E5484D" cx="4" cy="-30" r="14"/><circle ${I2} fill="#FFFFFF" cx="7" cy="-34" r="5"/><g class="g-eye"><circle fill="#222" cx="8" cy="-34" r="2.5"/></g>
+      <ellipse class="g-mouth" cx="16" cy="-22" rx="3.5" ry="3" fill="#7A2E2E"/><path ${I} fill="#FFE555" d="M15-34c10 0 12 9 4 13c0-6-2-9-4-9z"/><path ${I2} fill="#FFE555" d="M-2-44l4-8 4 8z"/>`,
+    alien: `<ellipse cx="0" cy="12" rx="28" ry="5" fill="#000" opacity=".12"/><g class="g-wiggle"><path ${I} fill="none" d="M-8-40l-8-10M8-40l8-10"/><circle ${I2} fill="#FFE555" cx="-17" cy="-51" r="4"/><circle ${I2} fill="#FFE555" cx="17" cy="-51" r="4"/></g>
+      <path ${I} fill="none" d="M-22-8l-12 8"/><path ${I} fill="none" class="g-wave" d="M22-8l12-12"/><path ${I2} fill="none" d="M-10 8v6M10 8v6"/>
+      <path ${I} fill="#7ED957" d="M-24 8C-30-18-18-42 0-42C18-42 30-18 24 8z"/><circle fill="#5FB84A" cx="-14" cy="-4" r="3"/><circle fill="#5FB84A" cx="16" cy="-10" r="2.5"/>
+      <circle ${I} fill="#FFFFFF" cx="0" cy="-22" r="10"/><g class="g-eye"><circle fill="#2C3E72" cx="0" cy="-22" r="5"/></g><ellipse class="g-mouth" ${I2} cx="0" cy="-4" rx="8" ry="5" fill="#7A2E2E"/>`,
+    cat: `<ellipse cx="0" cy="12" rx="28" ry="5" fill="#000" opacity=".12"/><path ${I} fill="none" class="g-wag" d="M-16 2c-16-2-20-16-12-26"/><path ${I2} fill="none" d="M-6 8v4M6 8v4"/>
+      <ellipse ${I} fill="#9C8FD0" cx="0" cy="-2" rx="16" ry="12"/><path ${I} fill="#9C8FD0" d="M-13-34l-3-14 11 8zM13-34l3-14-11 8z"/><circle ${I} fill="#9C8FD0" cx="0" cy="-24" r="15"/>
+      <circle ${I2} fill="#FFE555" cx="-6" cy="-36" r="4"/><circle ${I2} fill="#FFE555" cx="6" cy="-36" r="4"/><g class="g-eye"><circle fill="#2F7D4A" cx="-6" cy="-25" r="3"/><circle fill="#2F7D4A" cx="6" cy="-25" r="3"/></g>
+      <path fill="#F3A6C8" d="M-3-20h6l-3 3z"/><ellipse class="g-mouth" cx="0" cy="-14" rx="3.5" ry="3" fill="#7A2E2E"/><path ${I2} fill="none" d="M-8-18h-12M8-18h12M-8-15l-11 3M8-15l11 3"/>`,
+    whale: `<ellipse cx="0" cy="14" rx="36" ry="5" fill="#000" opacity=".12"/><g class="g-blink"><path ${I2} fill="none" d="M2-34c-4-8 4-8 0-14M2-34c6-6 10-2 12-8M2-34c-6-6-10-2-12-8"/></g>
+      <path ${I} fill="#5B8DEF" class="g-wag" d="M-36-10l-12-14 3 12-8 8 14-2z"/><path ${I} fill="#5B8DEF" d="M-38-8C-38-32 30-36 36-10C40 6 20 10 0 10C-20 10-38 6-38-8z"/>
+      <path fill="#BFE8FF" d="M-30 2C-10 10 20 10 32-2C20 6-10 8-30 2z"/><path ${I} fill="#3B6FD0" class="g-flap" d="M-4 2c-4 8-12 10-16 8c4-2 8-6 10-10z"/>
+      <circle fill="#FFFFFF" cx="16" cy="-14" r="5"/><g class="g-eye"><circle fill="#222" cx="17" cy="-14" r="2.5"/></g><ellipse class="g-mouth" cx="28" cy="-1" rx="5" ry="3" fill="#7A2E2E"/>`,
+    rabbit: `<ellipse cx="0" cy="12" rx="26" ry="5" fill="#000" opacity=".12"/><g class="g-nod"><path ${I} fill="#FFFFFF" d="M-6-34c-6-10-5-18 0-20c4 2 4 12 2 20z"/><path fill="#F3A6C8" d="M-4-36c-3-6-2-12 0-14c2 2 2 8 1 14z"/></g>
+      <g class="g-flap r"><path ${I} fill="#FFFFFF" d="M8-34c4-10 10-16 14-14c0 4-4 12-10 16z"/></g><path ${I2} fill="none" d="M-6 8v4M6 8v4"/><circle ${I} fill="#FFFFFF" class="g-wag" cx="-16" cy="2" r="5"/>
+      <ellipse ${I} fill="#FFFFFF" cx="0" cy="-2" rx="15" ry="12"/><circle ${I} fill="#FFFFFF" cx="2" cy="-22" r="13"/><g class="g-eye"><circle fill="#222" cx="-3" cy="-24" r="2.5"/><circle fill="#222" cx="8" cy="-24" r="2.5"/></g>
+      <path fill="#F3A6C8" d="M0-19h5l-2.5 3z"/><ellipse class="g-mouth" cx="2.5" cy="-13" rx="3.5" ry="3" fill="#7A2E2E"/><circle fill="#F3A6C8" cx="-6" cy="-17" r="2.5"/><circle fill="#F3A6C8" cx="12" cy="-17" r="2.5"/>`,
+    monkey: `<ellipse cx="0" cy="12" rx="28" ry="5" fill="#000" opacity=".12"/><path ${I} fill="none" class="g-wag" d="M10 4c14 0 18-14 8-18c-6-2-8 4-4 6"/><path ${I2} fill="none" d="M-6 8v4M6 8v4"/>
+      <ellipse ${I} fill="#8A5A3B" cx="0" cy="-2" rx="13" ry="11"/><path ${I} fill="none" class="g-wave" d="M12-6l12-14"/><path ${I} fill="#FFE555" class="g-wave" d="M22-22c4-6 10-6 12-2c-4 0-8 2-10 6z"/>
+      <circle ${I} fill="#8A5A3B" cx="-16" cy="-24" r="6"/><circle ${I} fill="#8A5A3B" cx="16" cy="-24" r="6"/><circle ${I} fill="#8A5A3B" cx="0" cy="-24" r="15"/><ellipse fill="#F2C3A0" cx="0" cy="-20" rx="11" ry="10"/>
+      <g class="g-eye"><circle fill="#222" cx="-5" cy="-26" r="2.5"/><circle fill="#222" cx="5" cy="-26" r="2.5"/></g><ellipse class="g-mouth" cx="0" cy="-15" rx="4" ry="3" fill="#7A2E2E"/>`,
+    star: `<ellipse cx="0" cy="12" rx="24" ry="5" fill="#000" opacity=".12"/><g class="g-blink"><path fill="#FFE555" d="M-34-40l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM34-6l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
+      <g class="g-breathe"><path ${I} fill="#FFE555" d="M0-44l10 20 22 3-16 15 4 22-20-11-20 11 4-22-16-15 22-3z"/></g>
+      <g class="g-eye"><circle fill="#222" cx="-6" cy="-18" r="2.5"/><circle fill="#222" cx="6" cy="-18" r="2.5"/></g><circle fill="#F3A6C8" cx="-11" cy="-11" r="3"/><circle fill="#F3A6C8" cx="11" cy="-11" r="3"/><ellipse class="g-mouth" cx="0" cy="-9" rx="4" ry="3" fill="#7A2E2E"/>`,
+    panda: `<ellipse cx="0" cy="12" rx="28" ry="5" fill="#000" opacity=".12"/><path ${I2} fill="#222" d="M-10 6h7v6h-7zM3 6h7v6h-7z"/><path ${I} fill="#222" d="M-16-8c-8 2-10 10-6 14l6-4z"/><path ${I} fill="#222" class="g-wave" d="M16-8l14-12"/>
+      <ellipse ${I} fill="#FFFFFF" cx="0" cy="-2" rx="17" ry="13"/><circle fill="#222" cx="-12" cy="-38" r="6"/><circle fill="#222" cx="12" cy="-38" r="6"/><circle ${I} fill="#FFFFFF" cx="0" cy="-25" r="15"/>
+      <ellipse fill="#222" cx="-6" cy="-27" rx="4.5" ry="5.5" transform="rotate(-20 -6 -27)"/><ellipse fill="#222" cx="6" cy="-27" rx="4.5" ry="5.5" transform="rotate(20 6 -27)"/>
+      <g class="g-eye"><circle fill="#FFFFFF" cx="-6" cy="-27" r="1.8"/><circle fill="#FFFFFF" cx="6" cy="-27" r="1.8"/></g><ellipse fill="#222" cx="0" cy="-20" rx="3" ry="2"/><ellipse class="g-mouth" cx="0" cy="-14" rx="3.5" ry="3" fill="#7A2E2E"/>`,
   };
-  const GUIDE_OF = { owl: 'owl', octopus: 'octopus', 'mountain goat': 'goat', 'robot astronaut': 'robot', 'city fox': 'fox' };
+  const GUIDE_OF = { owl: 'owl', octopus: 'octopus', 'mountain goat': 'goat', 'robot astronaut': 'robot', 'city fox': 'fox', hedgehog: 'hedgehog', 'hermit crab': 'crab', penguin: 'penguin', parrot: 'parrot', 'space alien': 'alien', 'city cat': 'cat', whale: 'whale', rabbit: 'rabbit', monkey: 'monkey', 'shooting star': 'star', panda: 'panda' };
   // colours as rgb(): the site theme turns #hex orange into lemon and blue into grey, and the guides must keep theirs (as in figures6.js)
   const rgb = t => t.replace(/#([0-9a-fA-F]{6})\b/g, (m, h) => `rgb(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4), 16)})`);
   const guide = (T, s = 1) => GUIDE_OF[T.kind] ? rgb(`<g transform="scale(${s})"><g transform="translate(0 4) scale(.88)">${GUIDES[GUIDE_OF[T.kind]]}</g></g>`) : turtle(s);
@@ -210,16 +255,29 @@ window.Islands = (function () {
   const marker = T => VEHICLES[T.pat] ? rgb(`<g class="is-boat"><g transform="scale(.48)">${VEHICLES[T.pat]}</g></g>`) : boat;
   const reporter = (w) => `<svg viewBox="-130 -118 290 178" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="rp-bob">${guide(themeOf(w), 2.6)}</g>
     </svg>`;
-  // lines that are the same in every subject of a stage (welcome, the professor, how stars work, the finale, the win) are recorded once, in the Science folder
-const voice = (world, kind, i) => `media/isles/s${kind === 'finale' || kind === 'win' || (kind === 'story' && ![3, 6].includes(i)) ? world.level || world.key : world.key}/${kind}-${i}.mp3`;
-  const story = (world, units) => { const T = themeOf(world), P = T.place; return [
-    ['sea', `Hello, explorer! I'm ${T.guide}, the ${T.kind}. Welcome to ${world.title.replace('Science Explorers: ', '')}!`],
-    ['map', `Long ago, a scientist called Professor Lumen hid a treasure at the very end of ${T.end}.`],
+  // every subject and stage has its own guide and its own recording of every line
+const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
+  // the professor who hid the treasure, and what the notebook collects, differ by subject so every journey has its own words
+  const PROF = { science: ['a scientist called Professor Lumen', 'Professor Lumen', 'teaches a rule', 'a specimen'], maths: ['a mathematician called Professor Abacus', 'Professor Abacus', 'teaches a maths trick', 'a number gem'], esl: ['a storyteller called Professor Quill', 'Professor Quill', 'teaches new words', 'a word gem'] };
+  const profOf = w => PROF[(w && w.subject) || 'science'];
+  const placeName = w => w.title.replace(/^\w+ Explorers: /, '');
+  const story = (world, units) => { const T = themeOf(world), P = T.place, pr = profOf(world), sub = world.subject;
+    return [
+    ['sea', sub ? `Hello, explorer! I'm ${T.guide}, the ${T.kind}. Welcome to the ${sub === 'maths' ? 'maths' : 'English'} journey through ${placeName(world)}!` : `Hello, explorer! I'm ${T.guide}, the ${T.kind}. Welcome to ${placeName(world)}!`],
+    ['map', `Long ago, ${pr[0]} hid a treasure at the very end of ${T.end}.`],
     ['groups', `To reach it, we ${T.go} through ${units.length} ${T.groups}: ${units.length > 8 ? `starting with ${units[0].title} and ending with ${units[units.length - 1].title}` : units.map(u => u.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`],
-    ['stars', `You can visit any ${P} you like. Tap ${T.a} ${P}'s name to peek inside, or its picture to start. Each ${P} has up to 3 stars: Discover, Investigate and Apply.`],
-    ['notebook', `Every ${P} teaches a rule. Write it in your Explorer's notebook and collect a specimen for your cabinet!`],
-    ['chest', `At the end of each group, an expedition (the Unit Test) is waiting. Finish the Unit ${units[units.length - 1].n} expedition and the treasure is yours. Let's ${T.letsGo}!`],
+    ['stars', `${sub ? T.hi + ' ' : ''}You can visit any ${P} you like. Tap ${T.a} ${P}'s name and I will tell you all about it, or tap its picture to start. Each ${P} has up to 3 stars: Discover, Investigate and Apply.`],
+    ['notebook', `Every ${P} ${pr[2]}. Write ${sub === 'esl' ? 'them' : 'it'} in your Explorer's notebook and collect ${pr[3]} for your cabinet!`],
+    ['chest', `At the end of each group, an expedition (the Unit Test) is waiting, and every expedition gives you a badge. Finish the Unit ${units[units.length - 1].n} expedition and ${pr[1]}'s treasure is yours. Let's ${T.letsGo}!`],
   ]; };
+  const finaleText = world => `This is the last expedition of ${placeName(world)}, explorer! Pass every Unit Test, and let's get ${profOf(world)[1]}'s treasure together and bring it home!`;
+  const winText = world => `Hooray! You found ${profOf(world)[1]}'s treasure in ${placeName(world)}! I've put it in your profile, with your journey badge and your certificate. Next stop: Stage ${(world.level || world.key) + 1}!`;
+  // the guide's short review of one lesson (1.1, 1.2 …): what it is about, the rule to remember and the words to listen for
+  const lc = t => t ? t.charAt(0).toLowerCase() + t.slice(1) : '';
+  function review(world, L, rule) {
+    const obj = (L.objs && L.objs[0]) || L.obj || '', words = (L.vocab || []).map(v => v.w).filter(Boolean).slice(0, 3);
+    return `Lesson ${L.id}: ${L.title}${/[.!?]$/.test(L.title) ? '' : '.'} ${obj ? 'In this lesson you will ' + lc(obj).replace(/\.?$/, '.') : ''}${rule && rule !== obj ? ' Remember: ' + rule.replace(/\.?$/, '.') : ''}${words.length ? ' Listen for the words ' + words.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : ''}`.replace(/\s+/g, ' ').trim();
+  }
   function storyScene(k, world, units) {
     const T = themeOf(world), turtle = s => guide(T, s), bg = backdrop(T, 600, 300); Music.use(world.level || world.key);
     const S = {
@@ -356,7 +414,7 @@ const voice = (world, kind, i) => `media/isles/s${kind === 'finale' || kind === 
     6: { title: 'Science Explorers: The Future City', place: 'zone', places: 'zones', a: 'a', go: 'zoom', letsGo: 'zoom away', groups: 'city districts', end: 'this city', hi: 'Zoom zoom!',
       guide: 'Pip', kind: 'city fox', placeEm: '🏙', vehEm: '🚝', bg: '#CFE9F2', pat: 'city', ground: ['#A9C3D1', '#C9D1DC', '#8CCB5E', '#AEB7C2'], sfx: ['Lab', 'Tower', 'Plaza', 'Dome', 'Hub', 'Park'] },
   };
-  const themeOf = w => THEMES[(w && (w.level || w.key)) || 4] || THEMES[4];
+  const themeOf = w => (w && w.theme) || THEMES[(w && (w.level || w.key)) || 4] || THEMES[4];
   // island bases recoloured into forest floor, sea bed, rock and snow, planet or pavement
   const recolor = (T, s) => !T.ground ? s : s.replace(/#BDEBF5/g, T.ground[0]).replace(/#F6DFA6/g, T.ground[1]).replace(/#8CCB5E/g, T.ground[2]).replace(/#B9B2A6/g, T.ground[3]);
   const base = (T, b) => recolor(T, BASE[b]);
@@ -382,10 +440,16 @@ const voice = (world, kind, i) => `media/isles/s${kind === 'finale' || kind === 
   const talkOf = (world, u) => world.key === 4 ? TALK[u.n] : `${themeOf(world).hi} Welcome to ${u.title}. ${u.blurb || ''}`;
   const WORLDS = { 4: { key: 4, title: THEMES[4].title, missions: ['5.2', '5.3', '5.6'] } };
   // Maths 11–16 and English 22–26 use the world of their stage level (Stage 3 Maths = the Crystal Mountains), with their own title, treasure and voice clips
+  // Maths and English have their own guides (Science keeps the owl, octopus, goat, turtle, robot and fox)
+  const GUIDE_FOR = {
+    11: { guide: 'Spike', kind: 'hedgehog', hi: 'Sniff sniff!' }, 12: { guide: 'Clawdia', kind: 'hermit crab', hi: 'Click click!' }, 13: { guide: 'Waddles', kind: 'penguin', hi: 'Brrr, hello!' },
+    14: { guide: 'Polly', kind: 'parrot', hi: 'Squawk, hello!' }, 15: { guide: 'Zib', kind: 'space alien', hi: 'Zib zab!' }, 16: { guide: 'Turbo', kind: 'city cat', hi: 'Purr-fect!' },
+    22: { guide: 'Wally', kind: 'whale', hi: 'Hello from the deep!' }, 23: { guide: 'Hop', kind: 'rabbit', hi: 'Hop hop!' }, 24: { guide: 'Mango', kind: 'monkey', hi: 'Ooh ooh!' },
+    25: { guide: 'Comet', kind: 'shooting star', hi: 'Twinkle twinkle!' }, 26: { guide: 'Bao', kind: 'panda', hi: 'Hi there, friend!' } };
   const SUBJECT_OF = k => (k >= 11 && k <= 16 ? 'maths' : k >= 22 && k <= 26 ? 'esl' : null);
   const world = k => { const sb = SUBJECT_OF(k), lv = sb ? k % 10 : k;
     const w = sb ? { key: k, level: lv, subject: sb, auto: true, title: THEMES[lv].title.replace('Science', sb === 'maths' ? 'Maths' : 'English'), missions: [] } : WORLDS[k] || (TITLES[k] ? { key: k, level: k, auto: true, title: TITLES[k], missions: [] } : null);
-    if (w) w.theme = THEMES[lv]; return w; };
+    if (w) w.theme = Object.assign({}, THEMES[lv], GUIDE_FOR[k] || {}); return w; };
   const STAR_NAMES = ['Discover', 'Investigate', 'Apply'];
   const star = (x, on) => `<path transform="translate(${x} 58)" d="M0-12l3.5 7.3 8 1.1-5.8 5.6 1.4 8L0 6.1l-7.1 3.9 1.4-8-5.8-5.6 8-1.1z" fill="${on ? '#FFE555' : '#FFFFFF'}" ${I2}/>`;
   const boat = `<g class="is-boat"><path ${I} fill="#E5484D" d="M-22 0H22L14 14H-14z"/><path ${I} fill="none" d="M0 0V-36"/><path ${I} fill="#FFFFFF" d="M2-34L24-6H2z"/></g>`;
@@ -435,12 +499,37 @@ const voice = (world, kind, i) => `media/isles/s${kind === 'finale' || kind === 
         ${p.here ? `<g transform="translate(${p.x < W / 2 ? 104 : -104} 26)">${marker(T)}</g>` : ''}</g>`; });
     G.exp.forEach(e => { const u = units.find(x => x.n === e.unit);
       s += `<g class="isle exp" id="exp-${e.unit}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : ''}" transform="translate(${e.x} ${e.y})">${vehicle(T)}
-        <rect x="-128" y="38" width="256" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}Unit ${e.unit} expedition · Unit Test</text></g>`; });
+        <rect x="-128" y="38" width="256" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}Unit ${e.unit} expedition · Unit Test</text>
+        ${u.testDone ? badge(world, u, units.indexOf(u), true).replace('<svg ', '<svg x="88" y="-74" width="66" height="72" class="isle-badge" ') : ''}</g>`; });
     const got = units.filter(u => u.testDone).length;
     s += `<g class="isle treasure${treasure.claimed ? ' claimed' : ''}" id="treasure" data-treasure="1" tabindex="0" role="button" aria-label="The treasure: ${treasure.claimed ? 'found' : 'pass every Unit Test to claim it'}" transform="translate(${G.tr.x} ${G.tr.y})">${treasureArt(treasure.claimed, T)}
       <rect x="-150" y="70" width="300" height="56" rx="12" fill="#FFE555" ${I2}/><text x="0" y="94" text-anchor="middle" class="isle-name">${treasure.claimed ? 'Treasure found!' : 'Professor Lumen\'s Treasure'}</text>
       <text x="0" y="116" text-anchor="middle" class="isle-sub">${got} of ${units.length} expeditions done</text></g>`;
     return s + '</svg>';
+  }
+  /* ---------- badges: one for every expedition (Unit Test) and one for the whole journey ---------- */
+  const BADGE_COL = ['#5B8DEF', '#E5484D', '#3FA34D', '#F4A259', '#9C8FD0', '#2FB5A8', '#E87BB0', '#D9A21B', '#4FA3E0', '#B86BD6'];
+  const burst = (r, n, k) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n - Math.PI / 2, rr = i % 2 ? r * k : r; d += (i ? 'L' : 'M') + (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr).toFixed(1); } return d + 'Z'; };
+  const BADGE_SHAPE = [r => `<circle cx="0" cy="0" r="${r}"/>`, r => `<path d="M0 ${-r}L${r} ${-r * .6}V${r * .2}C${r} ${r * .75} 0 ${r * 1.05} 0 ${r * 1.05}C0 ${r * 1.05} ${-r} ${r * .75} ${-r} ${r * .2}V${-r * .6}Z"/>`,
+    r => `<path d="${burst(r * 1.1, 12, .82)}"/>`, r => `<path d="M${-r} 0L${-r / 2} ${-r * .87}H${r / 2}L${r} 0L${r / 2} ${r * .87}H${-r / 2}Z"/>`,
+    r => `<path d="${[...Array(10)].map((_, i) => { const a = Math.PI * i / 5; return `M${(Math.cos(a) * r * .78).toFixed(1)} ${(Math.sin(a) * r * .78).toFixed(1)}m-${r * .3} 0a${r * .3} ${r * .3} 0 1 0 ${r * .6} 0a${r * .3} ${r * .3} 0 1 0 -${r * .6} 0`; }).join('')}"/><circle cx="0" cy="0" r="${r * .8}"/>`,
+    r => `<path d="M0 ${-r * 1.1}L${r * 1.05} 0L0 ${r * 1.1}L${-r * 1.05} 0Z"/>`];
+  function badge(w, u, i, earned) {
+    const c = earned ? BADGE_COL[(i * 3 + (w.key || 0)) % BADGE_COL.length] : '#D5DAE1', c2 = earned ? BADGE_COL[(i * 3 + (w.key || 0) + 5) % BADGE_COL.length] : '#E6E9EE';
+    const em = info(w, u.lessons[0] || { id: '0', title: u.title, idx: i }).specimen[0] || '⭐';
+    return rgb(`<svg viewBox="-60 -58 120 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(`Unit ${u.n} badge${earned ? '' : ' (not earned yet)'}`)}">
+      <path ${I2} fill="${c2}" d="M-24 18l-12 44 14-8 9 12 8-42z"/><path ${I2} fill="${c2}" d="M24 18l12 44-14-8-9 12-8-42z"/>
+      <g fill="${c}" ${I}>${BADGE_SHAPE[i % BADGE_SHAPE.length](40)}</g><circle cx="0" cy="-4" r="26" fill="#FFFFFF" ${I2}/>
+      <text x="0" y="6" text-anchor="middle" font-size="28" opacity="${earned ? 1 : .35}">${em}</text>
+      <rect x="-30" y="24" width="60" height="18" rx="5" fill="${earned ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="#222" font-family="Outfit,sans-serif">UNIT ${u.n}</text></svg>`);
+  }
+  function journeyBadge(w, earned) {
+    const T = themeOf(w);
+    return rgb(`<svg viewBox="-80 -80 160 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(`${placeName(w)} journey badge${earned ? '' : ' (not earned yet)'}`)}">
+      <path ${I2} fill="${earned ? '#E5484D' : '#E6E9EE'}" d="M-34 30l-16 58 18-10 12 16 10-56z"/><path ${I2} fill="${earned ? '#5B8DEF' : '#E6E9EE'}" d="M34 30l16 58-18-10-12 16-10-56z"/>
+      <path ${I} fill="${earned ? '#FFE555' : '#D5DAE1'}" d="${burst(66, 16, .86)}"/><circle cx="0" cy="-4" r="46" fill="${earned ? T.bg : '#F2F4F7'}" ${I}/>
+      <g transform="translate(0 14)" opacity="${earned ? 1 : .35}">${guide(T, 1)}</g>
+      <rect x="-66" y="40" width="132" height="22" rx="6" fill="#FFFFFF" ${I2}/><text x="0" y="55" text-anchor="middle" font-size="10.5" font-weight="800" fill="#222" font-family="Outfit,sans-serif">${esc(placeName(w).replace(/^The /, '').toUpperCase())}</text></svg>`);
   }
   /* ---------- missions ---------- */
   const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v === true ? '' : v); }
@@ -656,5 +745,5 @@ const voice = (world, kind, i) => `media/isles/s${kind === 'finale' || kind === 
       host.append(track, h('p', { class: 'mintro' }, M.intro), body); };
     draw(); return true;
   }
-  return { world, map, mission, reporter, voice, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
+  return { world, map, mission, reporter, voice, badge, journeyBadge, review, finaleText, winText, placeName, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
 })();

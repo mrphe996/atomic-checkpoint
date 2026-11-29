@@ -124,7 +124,7 @@
         document.addEventListener('click', () => { menu.hidden = true; }, { once: true });
         right.append(s, lv, bell(), el('span', { class: 'userwrap' }, av, menu));
       }
-      nav = [navLink('home', 'Dashboard', area === 'home'), navLink('u-' + Core.UNO, 'Course', area === 'course'), navLink('bank', 'Question Bank', area === 'bank'), navLink('tests', 'Tests & exams', area === 'test'), LEADERBOARD ? navLink('board', 'Leaderboard', area === 'board') : null].filter(Boolean);
+      nav = [navLink('home', 'Dashboard', area === 'home'), navLink(window.Islands && Islands.world(Core.STAGE) ? 'stage-' + Core.STAGE : 'u-' + Core.UNO, 'Course', area === 'course'), navLink('bank', 'Question Bank', area === 'bank'), navLink('tests', 'Tests & exams', area === 'test'), LEADERBOARD ? navLink('board', 'Leaderboard', area === 'board') : null].filter(Boolean);
       if (Core.IS_PRIMARY) { nav.splice(2, 0, navLink('words', '📒 My words', area === 'words')); nav[3].textContent = 'Questions'; nav[4].textContent = 'Tests'; }
     } else if (me) {
       right.append(modeBtn(), bell(), el('button', { class: 'btn small', type: 'button', id: 'signOut', onclick: async () => { await Backend.signOut(); await Core.boot(C); go('home'); } }, 'Sign out'));
@@ -252,6 +252,9 @@
     const cbtn = el('button', { type: 'button', class: 'tcourse', id: 'tocCourse', 'aria-expanded': 'false', onclick: () => { cmenu.hidden = !cmenu.hidden; cbtn.setAttribute('aria-expanded', String(!cmenu.hidden)); } },
       el('span', {}, el('small', {}, 'YOUR COURSE'), el('b', {}, el('span', { class: 'cam' }, 'Cambridge'), ' ' + Core.stageLabel())), el('span', { class: 'tpct' }, stagePct(g0) + '%'), el('span', { class: 'chev', 'aria-hidden': 'true' }, '▾'));
     wrap.append(el('div', { class: 'card lvl tcoursebox' }, cbtn, cmenu));
+    const JW = window.Islands && Islands.world(g0);   // the whole journey is always the first item of the course
+    if (JW) wrap.append(el('a', { class: 'card tjourney', href: '#stage-' + g0, id: 'tocJourney' }, el('span', { class: 'tjic', html: `<svg viewBox="-50 -45 100 70" width="44" aria-hidden="true">${Islands.turtle(1, JW)}</svg>` }),
+      el('span', {}, el('small', {}, 'THE WHOLE JOURNEY'), el('b', {}, JW.title.replace(/^\w+ Explorers: /, ''))), el('span', { class: 'arr' }, '→')));
     // the unit being studied
     const u = Core.INDEX.units.find(x => x.n === Core.UNO) || Core.INDEX.units[0];
     const umenu = el('div', { class: 'tmenu tunits', hidden: true }, el('span', { class: 'h' }, 'CHOOSE A UNIT'),
@@ -568,6 +571,9 @@
       el('div', { class: 'u4art', 'aria-hidden': 'true' }, el('div', { class: 'lens2', html: `<svg viewBox="0 0 380 380">${art.svg}</svg>` }), el('span', { class: 'tag' }, art.tag),
         el('div', { class: 'float' }, el('i', {}, Core.passed(st) ? '🏆' : '▶'), el('div', {}, el('b', {}, Core.passed(st) ? 'Unit passed' : 'Next up'), nx.label)))));
     document.getElementById('wrap').before(heroS);
+    const UW = window.Islands && Islands.world(Core.STAGE);
+    if (UW) m.append(el('a', { class: 'card ujourney', href: '#stage-' + Core.STAGE, id: 'unitJourney' }, el('span', { class: 'tjic', html: `<svg viewBox="-50 -45 100 70" width="64" aria-hidden="true">${Islands.turtle(1, UW)}</svg>` }),
+      el('span', {}, el('small', { class: 'eyebrow' }, 'Your journey'), el('b', {}, UW.title), el('span', { class: 'muted' }, ` · Unit ${Core.UNO} is one stop on the map`)), el('span', { class: 'btn small gold' }, '🗺 Open the map')));
     m.append(...[tocBtn(), el('div', { class: 'u4head' }, el('div', {}, el('p', { class: 'eyebrow', style: 'margin:0' }, `Cambridge ${Core.stageName(Core.STAGE)} · Unit ${Core.UNO}`), el('h2', {}, 'Your learning path')),
       el('div', { class: 'u4steps' }, ...(C.unit.tiny ? ['1 Read the lesson', '2 Practise', '3 Word games', '4 Unit Test'] : Core.IS_PRIMARY ? (Core.stageNo(Core.STAGE) <= 5 ? ['1 Watch', C.unit.young ? '2 Listen & practise' : '2 Listen & say', '3 Experiment', '4 Word games', '5 Unit Test'] : ['1 Watch', '2 Listen & say', '3 Experiment', '4 Unit Test']) : [C.unit.read ? '0 Read first' : null, Core.isRead(C.sections[0] || {}) ? '1 Read the lesson' : '1 Watch', '2 Practise', '3 Worksheet', '4 Unit Test'].filter(Boolean)).map(t => el('span', {}, t)))),
       C.unit.read ? el('section', { class: 'card readfirst', id: 'readFirst' }, el('div', { class: 'rfico', 'aria-hidden': 'true' }, '📘'),
@@ -1582,7 +1588,8 @@
       m.append(el('section', { class: 'card done' }, el('h2', {}, `✓ Enrolled in Cambridge ${Core.stageName(g)}`), el('p', {}, `The Cambridge ${Core.stageName(g)} units open here as soon as they have been reviewed. You will get a notification.`), el('a', { class: 'btn small', href: `#stage-${Core.STAGE}` }, `Back to Cambridge ${Core.stageName(Core.STAGE)}`)));
       return;
     }
-    if (window.Islands && Islands.world(Core.STAGE)) return viewIslands(m);   // experiment: the island game map (Science Stage 4)
+    if (window.Islands && Islands.world(Core.STAGE)) return viewIslands(m);   // the world map of Science 1–6, Maths 1–6 and English 2–6
+    if (window.Islands && Islands.music.on) Islands.music.stop();   // no world here: the map music must not follow the learner
     const tot = Core.totalSeconds(), passedN = Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length;
     pageHero(Core.IS_ESL ? (Core.STAGE <= 26 ? 'CAMBRIDGE PRIMARY ESL' : 'CAMBRIDGE LOWER SECONDARY ESL') : Core.IS_MATHS ? (Core.STAGE <= 16 ? 'CAMBRIDGE PRIMARY MATHEMATICS' : 'CAMBRIDGE LOWER SECONDARY MATHEMATICS') : Core.IS_PRIMARY ? 'CAMBRIDGE PRIMARY SCIENCE' : 'CAMBRIDGE LOWER SECONDARY SCIENCE', `Cambridge ${Core.stageLabel()}`, 'Open any unit at any time – you do not have to finish one before starting another.',
       [statCard(el('span', { class: 'ti big' }, '⏱'), `≈ ${estH(Core.INDEX.est || 0)}`, 'whole course'), statCard(el('span', { class: 'ti big' }, '📚'), hrs(tot), 'you have studied'), statCard(ringIcon(Math.round(passedN / Core.unitCount() * 100)), `${passedN} / ${Core.unitCount()}`, 'units completed')]);
@@ -1639,13 +1646,14 @@
     const musicBtn = el('button', { type: 'button', class: 'btn small', id: 'isleMusic', onclick: () => { if (Islands.music.on) Islands.music.stop(); else Islands.music.start(); setMusicPref(Islands.music.on); drawMusic(); } });
     const drawMusic = () => { musicBtn.textContent = Islands.music.on ? '🔊 Music on' : '🔈 Music off'; musicBtn.setAttribute('aria-pressed', String(Islands.music.on)); }; drawMusic();
     const head = el('section', { class: 'isle-head' }, el('div', {},
-        el('p', { class: 'isle-crumb' }, el('a', { href: '#courses-science' }, 'Science'), ' › ', `Cambridge Primary Stage ${Core.stageNo(Core.STAGE)}`),
+        el('p', { class: 'isle-crumb' }, el('a', { href: '#courses-' + (W.subject || 'science') }, W.subject === 'maths' ? 'Mathematics' : W.subject === 'esl' ? 'English (ESL)' : 'Science'), ' › ', `Cambridge Primary Stage ${Core.stageNo(Core.STAGE)}`),
         el('h1', {}, W.title), el('p', { class: 'muted', style: 'margin:0;font-size:15px' }, `${T.go[0].toUpperCase() + T.go.slice(1)} through ${units.length} ${T.groups}. Tap ${T.a} ${T.place}'s name to peek inside, or its picture to start learning. Finish the Unit ${last.n} expedition to claim the treasure.`)),
       el('div', { class: 'isle-stats' }, el('span', { class: 'isle-tot' }, el('b', {}, `★ ${got}`), ` of ${all.length * 3} stars`),
         here && !treasure.claimed ? el('button', { class: 'btn gold', type: 'button', id: 'isleContinue', onclick: () => sail(here) }, `${here.stars ? 'Continue' : 'Start'}: ${here.id} ${I(here).label}`) : null,
         el('button', { type: 'button', class: 'btn small', id: 'isleNotebook', onclick: openNotebook }, `📓 Notebook · ${notes.length}/${all.length}`),
         el('button', { type: 'button', class: 'btn small', id: 'isleCabinet', onclick: openCabinet }, `🗄 Specimens · ${won.length}/${all.length}`),
         hasHome ? el('button', { type: 'button', class: 'btn small', id: 'isleHome', onclick: openHome }, `🏠 Home challenges · ${homes.length}/${all.length}`) : null,
+        el('button', { type: 'button', class: 'btn small', id: 'isleBadges', onclick: openBadges }, `🏅 Badges · ${units.filter(u => u.testDone).length}/${units.length}`),
         el('button', { type: 'button', class: 'btn small', id: 'isleStory', onclick: () => playStory() }, '▶ The story'), musicBtn));
     // Captain Shelly: praise for new stars since the last visit, otherwise a suggestion for where to sail next
     const skey = `camday.isleStars.${Core.STAGE}.${st.id}`; let before = null; try { before = JSON.parse(localStorage.getItem(skey) || 'null'); localStorage.setItem(skey, String(got)); } catch (e) { }
@@ -1675,7 +1683,9 @@
           onclick: () => { try { if (v.audio) { new Audio(v.audio).play(); } else { const u = new SpeechSynthesisUtterance(v.w); u.lang = 'en-GB'; speechSynthesis.speak(u); } } catch (e) { } } },
           el('span', { 'aria-hidden': 'true' }, v.emoji || '🔤'), el('b', {}, v.w), el('small', {}, v.def))))) : null,
         el('p', { class: 'pkstars' }, ...Islands.STAR_NAMES.map((n, i) => el('span', { class: L.v[i] ? 'ok' : '' }, (L.v[i] ? '★ ' : '☆ ') + n))));
-      modal(`${L.id} ${L.title}`, body, [{ t: 'Close' }, { t: L.stars >= 3 ? 'Revisit ' + T.place : L.stars || (L.g && L.g.step) ? 'Continue exploring' : `Let's ${T.go}`, cls: 'gold', on: () => sail(L) }]);
+      // the guide reviews the lesson aloud; the summary, words and stars stay underneath
+      announce(`${T.guide} reviews · ${L.id} ${L.title}`, Islands.review(W, L, f.rule), Islands.voice(W, 'review', L.id.replace('.', '-')),
+        [{ t: L.stars >= 3 ? 'Revisit ' + T.place : L.stars || (L.g && L.g.step) ? 'Continue exploring' : `Let's ${T.go}`, on: () => sail(L) }], body);
     }
     // Captain Shelly the reporter: a big turtle with a microphone reads the unit's introduction aloud (child's voice), words light up as she speaks
     // Captain Shelly the reporter: a big turtle with a microphone reads aloud (child's voice), words light up as she speaks
@@ -1704,18 +1714,25 @@
     // the last expedition: Captain Shelly sends the learner off to bring the treasure home (every Unit Test is needed)
     function finale() {
       const left = units.filter(u => !u.testDone);
-      announce(`${T.guide} reports · The last expedition`, 'This is the last expedition, explorer! Pass every Unit Test, and let\'s get the treasure together and bring it home!', Islands.voice(W, 'finale', 1),
+      announce(`${T.guide} reports · The last expedition`, Islands.finaleText(W), Islands.voice(W, 'finale', 1),
         [{ t: last.testDone ? 'See the Unit Tests' : `Start the Unit ${last.n} expedition`, on: () => last.testDone ? go('tests') : Core.switchUnit(last.n).then(() => go('test')) }],
         el('div', { class: 'rpleft' }, el('b', {}, left.length ? `Unit Tests still to pass (${left.length} of ${units.length}):` : 'Every Unit Test is passed!'),
           ...left.map(u => el('button', { type: 'button', class: 'chip', onclick: () => { document.querySelector('.rpov').remove(); Islands.music.duck(false); Core.switchUnit(u.n).then(() => go('test')); } }, `Unit ${u.n} · ${u.title}`))));
     }
     // the treasure is found: it goes into the profile with the certificate, and the next stage is the next voyage
+    function openBadges() {
+      const done = units.filter(u => u.testDone).length, all3 = done === units.length;
+      const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, `Every expedition (Unit Test) you pass gives you its own badge. Pass all ${units.length} to win the journey badge.`),
+        el('div', { class: 'bdgrid' }, el('figure', { class: 'bdj' + (all3 ? ' won' : '') }, el('span', { html: Islands.journeyBadge(W, all3) }), el('figcaption', {}, el('b', {}, 'Journey badge'), el('br'), all3 ? 'Earned!' : `${done} of ${units.length} expeditions`)),
+          ...units.map((u, i) => el('figure', { class: u.testDone ? 'won' : '' }, el('span', { html: Islands.badge(W, u, i, u.testDone) }), el('figcaption', {}, el('b', {}, `Unit ${u.n}`), el('br'), u.title)))));
+      modal(`🏅 Badges · ${W.title.replace(/^\w+ Explorers: /, '')}`, body, [{ t: 'Close' }]);
+    }
     function celebrate() {
       const k = Core.stageNo(Core.STAGE), next = k < 9 ? Core.STAGE + 1 : null;
       try { localStorage.setItem(`camday.isleWin.${Core.STAGE}.${st.id}`, '1'); } catch (e) { }
-      announce(`Treasure found · ${W.title.replace('Science Explorers: ', '')}`, `Hooray! You found Professor Lumen's treasure! I've put it in your profile, next to your certificate. Next stop: Stage ${k + 1}!`, Islands.voice(W, 'win', 1),
+      announce(`Treasure found · ${W.title.replace('Science Explorers: ', '')}`, Islands.winText(W), Islands.voice(W, 'win', 1),
         [{ t: '🎓 My certificate', cls: 'primary', on: () => go('cert') }, { t: '🗺 My treasures', cls: '', on: () => go('profile') }].concat(next ? [{ t: `${T.vehEm} Go to Stage ${k + 1}`, on: () => go('stage-' + next) }] : []),
-        el('div', { class: 'rpleft', html: `<svg viewBox="-160 -120 320 220" width="220" aria-hidden="true">${Islands.treasure(true, Core.STAGE)}</svg>` }));
+        el('div', { class: 'rpleft rpwin' }, el('span', { html: `<svg viewBox="-160 -120 320 220" width="200" aria-hidden="true">${Islands.treasure(true, Core.STAGE)}</svg>` }), el('span', { class: 'jbadge', html: Islands.journeyBadge(W, true) })));
     }
     function openNotebook() {
       const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, `Every ${T.place} you explore adds the rule you discovered. Read them before a Unit Test!`),
@@ -2487,6 +2504,21 @@
 
   function attemptRow(a) { return el('tr', {}, el('td', {}, a.n), el('td', {}, a.form), el('td', {}, new Date(a.ts).toLocaleString('en-GB')), el('td', {}, a.status === 'final' ? `${+a.score.toFixed(2)}/30` : `${a.auto} + ?`), el('td', {}, a.status === 'final' ? a.pct.toFixed(1) + '%' : '—'), el('td', {}, a.status === 'pending' ? el('span', { class: 'status cur' }, '⏳ Awaiting marking') : a.passed ? el('span', { class: 'status done' }, '✓ Passed') : el('span', { class: 'tag d-VH' }, '✗ Not passed'))); }
   function ring(pct, ok) { const r = 46, c = 2 * Math.PI * r; const s = document.createElement('span'); s.className = 'ring'; s.innerHTML = `<svg viewBox="0 0 110 110" width="110" height="110"><circle cx="55" cy="55" r="${r}" fill="none" stroke="#DCE8FA" stroke-width="12"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="${ok ? '#1E8E4E' : '#C93A3A'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * pct / 100} ${c}" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="22" fill="#1C2A3A">${Math.round(pct)}%</text></svg>`; return s; }
+  // a passed Unit Test on a world map: the expedition badge; the last one ends the journey (the guide's celebration on the map)
+  function journeyResult(m) {
+    const W = window.Islands && Islands.world(Core.STAGE); if (!W) return;
+    const us = Core.INDEX.units.filter(u => u.ready), i = us.findIndex(u => u.n === Core.UNO), all = us.every(u => (st.results || {})[Core.unitId(u.n)]);
+    const u = { n: Core.UNO, title: C.unit.title, lessons: (C.sections || []).map((x, k) => ({ id: x.id, title: x.title, idx: k, vocab: x.vocab || [] })) };
+    m.append(el('section', { class: 'card bdnew', id: 'newBadge' }, el('span', { html: Islands.badge(W, u, Math.max(0, i), true) }),
+      el('div', {}, el('span', { class: 'eyebrow' }, 'NEW BADGE'), el('h2', { style: 'margin:2px 0 6px' }, `Unit ${Core.UNO} expedition: ${C.unit.title}`), el('p', { class: 'muted', style: 'margin:0 0 10px' }, all ? 'That was the last expedition!' : `${us.filter(x => (st.results || {})[Core.unitId(x.n)]).length} of ${us.length} expeditions done.`),
+        el('a', { class: 'btn small', href: '#stage-' + Core.STAGE }, '🗺 Back to the map'))));
+    if (!all) return;
+    let seen = false; try { seen = localStorage.getItem(`camday.isleWin.${Core.STAGE}.${st.id}`) === '1'; } catch (e) { }
+    m.append(el('section', { class: 'card done bdnew', id: 'journeyEnd' }, el('span', { html: Islands.journeyBadge(W, true) }),
+      el('div', {}, el('span', { class: 'eyebrow' }, 'JOURNEY COMPLETE'), el('h2', { style: 'margin:2px 0 6px' }, W.title.replace(/^\w+ Explorers: /, '')), el('p', { style: 'margin:0 0 10px' }, seen ? 'You finished every expedition and found the treasure.' : 'You finished every expedition! Your guide is waiting at the treasure…'),
+        el('a', { class: 'btn gold', href: '#stage-' + Core.STAGE, id: 'endJourney' }, '🏆 Finish the journey'))));
+    if (!seen) setTimeout(() => { if (location.hash === '#result') go('stage-' + Core.STAGE); }, 4000);   // the journey ends with the guide's celebration
+  }
   function viewResult() {
     const m = $main(); m.append(bar(`Unit ${Core.UNO} › Results & history`));
     const before = JSON.stringify(Core.attempts(st).map(a => a.status));
@@ -2498,6 +2530,7 @@
     if (a.status === 'pending') m.append(el('section', { class: 'card' }, el('h2', {}, '⏳ Awaiting marking'), el('p', {}, 'Your written answer is waiting for an Camday marker. Pass/not passed is decided only when the final mark is in – you will get a notification.')));
     else if (a.passed) m.append(el('section', { class: 'card done' }, el('div', { class: 'resultbig' }, ring(a.pct, true), el('div', {}, el('span', { class: 'eyebrow' }, 'PASSED'), el('h2', { style: 'margin:0' }, `${+a.score.toFixed(2)}/30 (${a.pct.toFixed(1)}%)`), el('p', { style: 'margin:4px 0' }, `Unit ${Core.UNO} complete in ${hrs(Core.unitSeconds(Core.UNO))} of study. Your ranking score for this unit = your first-pass %: ` + ((st.results || {})[Core.UNIT] ? st.results[Core.UNIT].pct.toFixed(1) : a.pct.toFixed(1)) + '%.' + (a.duration != null ? ` Time in the exam room: ${Math.floor(a.duration / 60)} min.` : '')))),
       el('div', { class: 'btnrow' }, LEADERBOARD ? el('a', { class: 'btn primary small', href: '#board' }, '🏆 Leaderboard') : null, el('a', { class: 'btn small', href: '#cert' }, '🎓 Certificate'))));
+    if (a.passed && a.status !== 'pending') journeyResult(m);
     else {
       const left = Core.remLeft(st, a);
       m.append(el('section', { class: 'card bad' }, el('div', { class: 'resultbig' }, ring(a.pct, false), el('div', {}, el('span', { class: 'eyebrow', style: 'color:#B42318' }, 'NOT PASSED · YOU NEED ABOVE 70%'), el('h2', { style: 'margin:0' }, `${+a.score.toFixed(2)}/30 (${a.pct.toFixed(1)}%)`), el('p', { style: 'margin:4px 0' }, 'Here is where you went wrong and what to do next:'))),
@@ -2640,12 +2673,14 @@
         el('div', { class: 'pc-row' }, el('span', {}, `Unit Tests passed: ${p.passed} of ${p.units}`), el('div', { class: 'pbar' + (done ? ' ok' : '') }, el('i', { style: `width:${p.units ? Math.round(p.passed / p.units * 100) : 0}%` }))));  }).catch(() => certBox.remove()); else certBox.remove();
     if (!isGuest() && window.Islands) {
       const keys = [1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 22, 23, 24, 25, 26].filter(k => Islands.world(k) && Core.STAGES.includes(k) && (k === Core.STAGE || Core.enrolled(k)));
-      if (keys.length) { const box = el('section', { class: 'card ptreas', id: 'myTreasures' }, el('div', { class: 'pc-head' }, el('div', {}, el('span', { class: 'hl' }, 'Explorer\'s treasure chest'), el('h2', {}, 'My treasures'))));
+      if (keys.length) { const box = el('section', { class: 'card ptreas', id: 'myTreasures' }, el('div', { class: 'pc-head' }, el('div', {}, el('span', { class: 'hl' }, 'Explorer\'s treasure chest'), el('h2', {}, 'My treasures and badges'))));
         const grid = el('div', { class: 'trgrid' }); box.append(grid); m.append(box);
         keys.forEach(async k => { const p = await Core.courseProgress(k).catch(() => ({ passed: 0, units: 6 })), won = p.units && p.passed >= p.units, W = Islands.world(k);
           grid.append(el('a', { class: 'trcard' + (won ? ' won' : ''), href: '#stage-' + k }, el('span', { class: 'trpic', style: 'background:' + Islands.theme(W).bg, html: `<svg viewBox="-160 -120 320 220" width="120" aria-hidden="true">${Islands.treasure(won, k)}</svg>` }),
-            el('span', {}, el('b', {}, W.title.replace('Science Explorers: ', '')), el('br'), el('small', {}, `Science Stage ${k}`), el('br'),
-              el('small', { class: won ? 'trok' : 'muted' }, won ? '💰 Treasure found · certificate earned' : `${p.passed} of ${p.units} expeditions – pass every Unit Test`)))); }); }
+            el('span', {}, el('b', {}, W.title.replace(/^\w+ Explorers: /, '')), el('br'), el('small', {}, `${W.subject === 'maths' ? 'Maths' : W.subject === 'esl' ? 'English' : 'Science'} Stage ${k % 10} · ${Islands.theme(W).guide}`), el('br'),
+              el('small', {}, `🏅 ${p.passed} of ${p.units} expedition badges`), el('br'),
+              el('small', { class: won ? 'trok' : 'muted' }, won ? '💰 Treasure and journey badge · certificate earned' : 'Pass every Unit Test for the treasure')),
+            el('span', { class: 'trbadge', html: Islands.journeyBadge(W, won) }))); }); }
     }
     const cell = (done, total) => el('span', { class: 'pt-cell' }, el('b', {}, `${done}/${total}`), el('span', { class: 'pbar mini' + (total && done >= total ? ' ok' : '') }, el('i', { style: `width:${total ? Math.round(done / total * 100) : 0}%` })));
     const rowsP = C.sections.map(s => { const vd = Core.videoDone(st, s), core = 8 - Core.reqLeft(st, s).length, pr = s.prac.filter(q => (st.items[q.id] || {}).done).length, ad = s.adv.filter(q => (st.items[q.id] || {}).done).length, done = Core.secDone(st, s), started = vd || core || pr || ad;
