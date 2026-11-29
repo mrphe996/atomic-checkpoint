@@ -27,17 +27,25 @@ def lesson(stage, unit, sec):
     return m.VIDEOS[sec], s
 
 
+GUIDE = {1: "Spike", 2: "Clawdia", 3: "Waddles", 4: "Polly", 5: "Zib", 6: "Turbo"}   # the Maths guide of each primary stage (web/islands.js GUIDE_FOR, world key 10 + stage)
+MINIMAX = {1, 2, 5}   # stages whose guide voice is a MiniMax voice (pause tag <#s#>), the rest are ElevenLabs
+
+
 def paragraphs(stage, unit, sec):
     scenes, s = lesson(stage, unit, sec)
-    intro = f"Welcome to Camday. Stage {stage} Maths. Lesson {sec}: {s['title']}."
-    outro = f"Great work! Now practise lesson {sec} on Camday."
+    if stage <= 6:   # primary: every video opens with the same praise line, spoken by the stage's guide
+        intro = f"You are a shining star! I'm {GUIDE[stage]}. Stage {stage} Maths. Lesson {sec}: {s['title']}."
+        outro = f"Well done, shining star! Now practise lesson {sec} on Camday."
+    else:
+        intro = f"Welcome to Camday. Stage {stage} Maths. Lesson {sec}: {s['title']}."
+        outro = f"Great work! Now practise lesson {sec} on Camday."
     return [intro] + [st["say"] for sc in scenes for st in sc["steps"]] + [outro]
 
 
 def cmd_text(stage, unit, sec):
     p = paragraphs(stage, unit, sec); d = work(stage, sec)
     open(os.path.join(d, "narration.txt"), "w").write("\n\n".join(p))
-    open(os.path.join(d, "narration1.txt"), "w").write(BREAK.join(p))   # one recording: `audio1` cuts it at the breaks
+    open(os.path.join(d, "narration1.txt"), "w").write(("\n\n<#1.5#>\n\n" if stage in MINIMAX else BREAK).join(p))   # one recording: `audio1` cuts it at the breaks
     print(f"{len(p)} paragraphs, {sum(map(len, p))} characters → {d}/narration.txt")
 
 
@@ -59,6 +67,26 @@ def cmd_audio1(stage, unit, sec, url):
         assert 6 < len(text) / (b - a) < 24, f"paragraph {i} is {b - a:.1f}s for {len(text)} characters – a cut is in the wrong place"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", whole, "-ss", str(a), "-to", str(b), "-ac", "1", "-ar", str(RATE), os.path.join(d, f"p{i:03d}.wav")], check=True)
     print("cut into", len(p), "clips")
+    if stage <= 6: slow(stage, p, d)
+
+
+WPM = {1: 90, 2: 95, 3: 100, 4: 105, 5: 110, 6: 112}   # middle of each primary stage's target pace (words per minute)
+
+
+def slow(stage, p, d):
+    """primary pace: a longer rest between sentences, then stretch (pitch kept) until the lesson runs at WPM[stage]"""
+    files = [os.path.join(d, f"p{i:03d}.wav") for i in range(len(p))]
+    for f in files:
+        log = subprocess.run(["ffmpeg", "-i", f, "-af", "silencedetect=noise=-38dB:d=0.22", "-f", "null", "-"], capture_output=True, text=True).stderr
+        c = pcm(f); n = len(c) // 2 / RATE; out = bytearray(); last = 0
+        for e in map(float, re.findall(r"silence_end: ([\d.]+)", log)):
+            if 0.3 < e < n - 0.2: o = int(e * RATE) * 2 - 2400; out += c[last:o] + bytes(int(0.4 * RATE) * 2); last = o   # 0.4 s more before the next sentence
+        with wave.open(f, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(bytes(out + c[last:]))
+    secs = sum(len(pcm(f)) / 2 / RATE for f in files); now = sum(len(t.split()) for t in p) / secs * 60
+    k = min(1, max(0.75, WPM[stage] / now))   # shortcut: atempo below 0.75 starts to sound robotic, re-record with more breaks if a lesson needs more
+    if k < 0.99:
+        for f in files: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-af", f"atempo={k:.3f}", f + ".tmp.wav"], check=True); os.replace(f + ".tmp.wav", f)
+    print(f"pace {now:.0f} → {now * k:.0f} wpm (target {WPM[stage]})")
 
 
 def pcm(path):
@@ -88,7 +116,7 @@ def timeline(stage, unit, sec):
     for sc in scenes:
         steps = []
         for st in sc["steps"]:
-            start = put(k, PAUSE_GAP if st.get("pause") else GAP)
+            start = put(k, (PAUSE_GAP if st.get("pause") else GAP) + st.get("wait", 0))   # wait: thinking time after a question
             caps += split_caption(st["say"], start, dur[k])
             if st.get("pause"): stops[st["pause"]] = round(start + dur[k] + 0.35, 2)
             steps.append(dict(st, start=round(start, 3), dur=dur[k])); k += 1
@@ -103,8 +131,18 @@ def timeline(stage, unit, sec):
     outro_start = t; put(k, 0.4); total = round(t + 1.2, 2)
     caps.append([round(outro_start, 2), paragraphs(stage, unit, sec)[-1]])
     spec = dict(stageLabel=f"Stage {stage} Mathematics", lessonId=sec, lessonTitle=s["title"], introEnd=intro_end, outroStart=outro_start - 0.3,
-                total=total, scenes=out, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
+                total=total, scenes=out, guide=10 + stage if stage <= 6 else None, talk=[[round(t0, 3), loudness(c)] for t0, c in pieces] if stage <= 6 else [],
+                hello="You are a shining star! ⭐" if stage <= 6 else None, bye="Well done, shining star!" if stage <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
     return spec, pieces, caps, stops, s
+
+
+def loudness(c):
+    """mouth opening per video frame (0–1) from the voice's loudness"""
+    import array, math
+    a = array.array("h", c); n = RATE // FPS
+    v = [math.sqrt(sum(x * x for x in a[i:i + n]) / n) for i in range(0, len(a) - n + 1, n)] or [0]
+    top = sorted(v)[int(len(v) * 0.95)] or 1
+    return [round(min(1, max(0, (x / top - 0.08) / 0.92)) ** 0.6, 2) for x in v]
 
 
 def split_caption(text, start, dur):
@@ -122,6 +160,7 @@ def page(spec):
             f"<link rel='stylesheet' href='file://{here}/engine.css'></head><body><div id='stage'></div>"
             f"<script>window.AtomicTheme=null;window.Core={{IS_MATHS:true}};</script>"
             + "".join(f"<script src='file://{os.path.join(WEB, f)}'></script>" for f in FIGS)
+            + (f"<script src='file://{os.path.join(WEB, 'islands.js')}'></script>" if spec.get("guide") else "")
             + f"<script src='file://{kx}/katex.min.js'></script><script src='file://{here}/engine.js'></script>"
             f"<script>window.N=buildVideo({json.dumps(spec)});</script></body></html>")
 
@@ -150,10 +189,16 @@ def cmd_render(stage, unit, sec, preview=None):
                                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
                                "-shortest", "-movflags", "+faststart", mp4], stdin=subprocess.PIPE)
         stage_el = pg.query_selector("#stage")
-        shot = None; fresh = 0
+        shot = None; fresh = 0; gb = pg.evaluate("(g => g && (r => [r.x, r.y, r.width, r.height])(g.getBoundingClientRect()))(document.querySelector('.guide'))")
         for i in range(frames):   # a still picture is photographed twice a second, not 25 times: ~3× faster renders
             if shot is None or i % 12 == 0 or os.environ.get("EVERY_FRAME") or pg.evaluate(f"busy({i / FPS})"):
-                pg.evaluate(f"seek({i / FPS})"); shot = stage_el.screenshot(type="jpeg", quality=97); fresh += 1
+                pg.evaluate(f"seek({i / FPS})"); shot = stage_el.screenshot(type="jpeg", quality=97); fresh += 1; full = None
+            elif gb and pg.evaluate(f"gbusy({i / FPS})"):   # only the talking guide moves: photograph its corner and paste it on the last frame
+                from PIL import Image; import io
+                pg.evaluate(f"seek({i / FPS})"); full = full or Image.open(io.BytesIO(shot)).convert("RGB")
+                part = Image.open(io.BytesIO(pg.screenshot(type="png", clip=dict(x=gb[0], y=gb[1], width=gb[2], height=gb[3]))))
+                frame = full.copy(); frame.paste(part.convert("RGB"), (round(gb[0] * 1.5), round(gb[1] * 1.5))); b = io.BytesIO(); frame.save(b, "JPEG", quality=95)
+                ff.stdin.write(b.getvalue()); continue
             ff.stdin.write(shot)
         print(f"{fresh} of {frames} frames photographed")
         pg.evaluate(f"seek({spec['introEnd'] + 6})"); poster = os.path.join(out_dir, base + "_poster.jpg")

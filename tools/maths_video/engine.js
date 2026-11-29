@@ -25,6 +25,7 @@
     const logo = div('ilogo', `<img src="${spec.logo}">`); box.append(logo);
     anim(logo, [{ opacity: 0, transform: 'scale(.6) rotate(-6deg)' }, { opacity: 1, transform: 'scale(1.08)' }, { opacity: 1, transform: 'scale(1)' }], 0.2, 1.1);
     const band = div('iband'); box.append(band); anim(band, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 0.9, 0.7);
+    if (spec.hello) { const hi = div('ihello', spec.hello); box.append(hi); appear(hi, 0.4, 0.6, 'scale(.7)'); }
     const st = div('istage', spec.stageLabel); box.append(st); appear(st, 1.2);
     const tt = div('ititle', `Lesson ${spec.lessonId}<br>${spec.lessonTitle}`); box.append(tt); appear(tt, 1.5, 0.7);
     hide(box, spec.introEnd - 0.4, 0.4);
@@ -96,9 +97,42 @@
     const d = div('figbox' + (a.big ? ' big' : ''), g.svg, { left: (a.x || 700) + 'px', top: (a.y || 160) + 'px', width: (a.w || 500) + 'px' }); scene.box.append(d); appear(d, t, 0.6, 'scale(.92)');
   }
 
+  function bar(scene, a, t) {
+    // a bar cut into a.n equal parts; the first a.k parts are shaded one by one from t + a.shade
+    const x = a.x || 80, y = a.y || 200, w = a.w || 640, h = a.h || 70, n = a.n, svg = svgEl('svg', { width: W, height: H, class: 'layer' }); scene.box.append(svg);
+    const g = svgEl('g', {}); svg.append(g); appear(g, t, 0.5, 'translateX(-30px)');
+    for (let i = 0; i < (a.k || 0); i++) { const r = svgEl('rect', { x: x + i * w / n, y, width: w / n, height: h, fill: a.color || '#9EC1F2' }); svg.insertBefore(r, g); anim(r, [{ opacity: 0 }, { opacity: 1 }], t + (a.shade != null ? a.shade : 0.6) + i * 0.35, 0.3); if (a.out) hide(r, t + a.out); }
+    for (let i = 0; i < n; i++) g.append(svgEl('rect', { x: x + i * w / n, y, width: w / n, height: h, fill: 'none', stroke: INK, 'stroke-width': 4 }));
+    if (a.out) hide(g, t + a.out);
+  }
+  function line(scene, a, t) {
+    const svg = svgEl('svg', { width: W, height: H, class: 'layer' }); scene.box.append(svg);
+    const l = svgEl('line', { x1: a.x1, y1: a.y1, x2: a.x2 != null ? a.x2 : a.x1, y2: a.y2, stroke: a.color || RED, 'stroke-width': 5, 'stroke-dasharray': '12 10' }); svg.append(l);
+    anim(l, [{ opacity: 0 }, { opacity: 1 }], t, 0.5); if (a.out) hide(l, t + a.out);
+  }
+  const ganims = [];   // the guide's own moves: the renderer re-photographs only its corner while nothing else moves
+  function guide(spec) {
+    const n0 = anims.length;
+    // the stage's guide in the corner; its mouth opens with the loudness of the voice (spec.talk: [start, levels at 25 fps]) and its wings/arms move while it talks
+    if (!spec.guide) return;
+    const g = div('guide', Islands.reporter(Islands.world(spec.guide))); stage.append(g); appear(g, 0.1, 0.6, 'translateY(60px)');
+    const mouth = g.querySelector('.g-mouth'), eyes = g.querySelectorAll('.g-eye'), moves = g.querySelectorAll('.g-flap,.g-wag,.g-wave,.g-wiggle,.g-nod');
+    [mouth, ...eyes, ...moves].forEach(e => e && (e.style.transformBox = 'fill-box'));
+    if (mouth) { mouth.style.transformOrigin = 'center top'; mouth.style.transform = 'scaleY(.22)'; }
+    eyes.forEach(e => { e.style.transformOrigin = 'center'; for (let t = 2.5; t < spec.total; t += 4.3) anim(e, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)' }, { transform: 'scaleY(1)' }], t, 0.24, { fill: 'none' }); });
+    moves.forEach(e => { e.style.transformOrigin = e.classList.contains('r') ? 'top left' : e.classList.contains('g-nod') ? 'left bottom' : 'top right'; });
+    spec.talk.forEach(([t0, lv]) => {
+      const d = lv.length / 25;
+      if (mouth) anim(mouth, lv.map(v => ({ transform: `scaleY(${(0.22 + v).toFixed(2)})` })), t0, d, { easing: 'linear', fill: 'none' });
+      const kf = []; for (let i = 0; i <= Math.max(2, Math.round(d / 0.35)); i++) kf.push({ transform: `rotate(${i % 2 ? -10 : 0}deg)` });
+      moves.forEach(e => anim(e, kf, t0, d, { easing: 'ease-in-out', fill: 'none' }));
+    });
+    ganims.push(...anims.splice(n0 + 1));   // keep the entrance with the scene animations
+  }
+
   // ---------- scenes ----------
   const CHIP = { hook: ['Start here', '#DDEEFF'], recall: ['Remember', '#EDEDED'], idea: ['Key idea', '#FFF1B8'], method: ['Method', '#F1E6F7'], example: ['Worked example', '#FFF1B8'],
-    error: ['Spot the mistake', '#DFF4EA'], mistake: ['Common mistake', '#FDE2E2'], life: ['Real life', '#E4F6E4'], summary: ['Key points', '#FFD84D'], pause: ['Pause question', '#FFD84D'] };
+    error: ['Spot the mistake', '#DFF4EA'], story: ['Story', '#E4F6E4'], ido: ['I do', '#FFF1B8'], wedo: ['We do', '#DDEEFF'], youtry: ['You try', '#FFD84D'], mistake: ['Common mistake', '#FDE2E2'], life: ['Real life', '#E4F6E4'], summary: ['Key points', '#FFD84D'], pause: ['Pause question', '#FFD84D'] };
   function scene(spec, sc) {
     const box = div('scene'); stage.append(box); const S = { box, nl: {}, rows: {}, items: {}, y: 150 };
     anim(box, [{ opacity: 0 }, { opacity: 1 }], sc.start, 0.35); if (sc.end < spec.total - 0.5) hide(box, sc.end - 0.35);
@@ -123,6 +157,8 @@
       else if (a.a === 'table') table(S, a, t);
       else if (a.a === 'row') appear(S.rows[a.id][a.i], t, 0.45, 'translateX(-24px)');
       else if (a.a === 'fig') fig(S, a, t);
+      else if (a.a === 'bar') bar(S, a, t);
+      else if (a.a === 'line') line(S, a, t);
       else if (a.a === 'pausecard') { const bd = div('backdrop'); box.append(bd); anim(bd, [{ opacity: 0 }, { opacity: 1 }], t, 0.4); const n = div('pausecard', `<div class="pc-ic">⏸</div><div><b>Your turn</b><p>${tex(a.html)}</p><small>The video stops so you can answer.</small></div>`); box.append(n); appear(n, t, 0.6, 'scale(.85)'); if (st.next) { hide(n, st.next - 0.3); hide(bd, st.next - 0.3); } }
       else if (a.a === 'emoji') { const n = div('emoji', a.html, { left: a.x + 'px', top: a.y + 'px', fontSize: (a.size || 90) + 'px' }); box.append(n); anim(n, [{ opacity: 0, transform: 'scale(.3) rotate(-20deg)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: 1, transform: 'scale(1)' }], t, 0.7); if (a.out) hide(n, t + a.out); }
     }));
@@ -130,11 +166,13 @@
   function outro(spec) {
     const box = div('intro'); stage.append(box); anim(box, [{ opacity: 0 }, { opacity: 1 }], spec.outroStart, 0.5);
     const logo = div('ilogo', `<img src="${spec.logo}">`); box.append(logo); appear(logo, spec.outroStart + 0.2, 0.6, 'scale(.8)');
-    const t = div('ititle', 'Great work!<br><span style="font-size:30px;font-weight:500">Now practise Lesson ' + spec.lessonId + ' on Camday.</span>'); box.append(t); appear(t, spec.outroStart + 0.6, 0.6);
+    const t = div('ititle', (spec.bye || 'Great work!') + '<br><span style="font-size:30px;font-weight:500">Now practise Lesson ' + spec.lessonId + ' on Camday.</span>'); box.append(t); appear(t, spec.outroStart + 0.6, 0.6);
   }
 
-  window.buildVideo = spec => { intro(spec); spec.scenes.forEach(sc => scene(spec, sc)); header(spec); outro(spec); window.seek(0); return anims.length; };
+  window.buildVideo = spec => { intro(spec); spec.scenes.forEach(sc => scene(spec, sc)); header(spec); outro(spec); guide(spec); window.seek(0); return anims.length; };
   // is anything moving at time t? (the progress bar is the only long animation; shortcut: it then advances in half-second steps, fine at 4 px/s)
   window.busy = t => anims.some(a => { const e = a.effect.getTiming(); return e.duration < 30000 && t * 1000 >= e.delay - 80 && t * 1000 <= e.delay + e.duration + 80; });
-  window.seek = t => { for (const a of anims) a.currentTime = t * 1000; };
+  const on = (a, t) => { const e = a.effect.getTiming(); return t * 1000 >= e.delay - 80 && t * 1000 <= e.delay + e.duration + 80; };
+  window.gbusy = t => ganims.some(a => on(a, t));
+  window.seek = t => { for (const a of anims.concat(ganims)) a.currentTime = t * 1000; };
 })();

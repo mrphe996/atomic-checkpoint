@@ -26,3 +26,5 @@
 .pausecard b{font-size:26px;text-transform:uppercase;letter-spacing:.08em} .pausecard p{font-size:36px;font-weight:700;margin:8px 0} .pausecard small{font-size:20px;color:#556}
 .emoji{position:absolute;line-height:1}
 .backdrop{position:absolute;inset:56px 0 0 0;background:rgba(255,253,246,.86)}
+.guide{position:absolute;right:8px;bottom:14px;width:270px;z-index:7} .guide svg{width:100%;height:auto;display:block}
+.ihello{font-size:44px;font-weight:900;color:#E0A100;margin-bottom:18px}
