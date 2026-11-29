@@ -1,0 +1,295 @@
+1
+00:00:00,600 --> 00:00:02,320
+You are a shining star!
+
+2
+00:00:02,370 --> 00:00:03,240
+I'm Waddles.
+
+3
+00:00:03,290 --> 00:00:04,310
+Stage 3 Maths.
+
+4
+00:00:04,360 --> 00:00:08,110
+Lesson 15.1: Pictograms and bar charts.
+
+5
+00:00:08,160 --> 00:00:11,090
+Class 3 voted for their favourite pet.
+
+6
+00:00:11,140 --> 00:00:15,250
+Dog got 10 votes, cat 8, fish 4, and rabbit 6.
+
+7
+00:00:15,300 --> 00:00:19,250
+How can we show this so everyone sees the winner at a glance?
+
+8
+00:00:19,300 --> 00:00:21,410
+First, which pet won: dog or cat?
+
+9
+00:00:21,460 --> 00:00:24,580
+Pause the video and choose.
+
+10
+00:00:24,630 --> 00:00:27,370
+Let's remember counting in twos.
+
+11
+00:00:27,420 --> 00:00:29,230
+2, 4, 6, 8, 10.
+
+12
+00:00:29,280 --> 00:00:30,460
+Quick question.
+
+13
+00:00:30,510 --> 00:00:30,870
+6, 8.
+
+14
+00:00:30,920 --> 00:00:36,740
+What comes next?
+
+15
+00:00:36,790 --> 00:00:38,330
+10!
+
+16
+00:00:38,380 --> 00:00:42,330
+In a pictogram, each picture stands for a number of things.
+
+17
+00:00:42,380 --> 00:00:43,680
+Always read the key!
+
+18
+00:00:43,730 --> 00:00:46,600
+Here, each paw print means 2 votes.
+
+19
+00:00:46,650 --> 00:00:48,310
+Rabbit has 3 paw prints.
+
+20
+00:00:48,360 --> 00:00:49,950
+How many votes is that?
+
+21
+00:00:50,000 --> 00:00:53,270
+Pause the video and answer.
+
+22
+00:00:53,320 --> 00:00:54,050
+6 votes!
+
+23
+00:00:54,100 --> 00:00:55,770
+3 lots of 2.
+
+24
+00:00:55,820 --> 00:00:57,190
+A bar chart uses bars.
+
+25
+00:00:57,240 --> 00:01:00,690
+We read the end of each bar against the scale.
+
+26
+00:01:00,740 --> 00:01:02,980
+The longest bar shows the winner.
+
+27
+00:01:03,030 --> 00:01:04,150
+It's dog!
+
+28
+00:01:04,200 --> 00:01:04,810
+Watch me.
+
+29
+00:01:04,860 --> 00:01:07,500
+In this pictogram, each star means 5.
+
+30
+00:01:07,550 --> 00:01:09,500
+The row has 3 stars.
+
+31
+00:01:09,550 --> 00:01:11,990
+3 lots of 5 is 15.
+
+32
+00:01:12,040 --> 00:01:13,600
+Let's do one together.
+
+33
+00:01:13,650 --> 00:01:15,000
+Each star means 10.
+
+34
+00:01:15,050 --> 00:01:18,190
+The row has 2 stars and half a star.
+
+35
+00:01:18,240 --> 00:01:19,310
+2 stars is 20.
+
+36
+00:01:19,360 --> 00:01:21,390
+Half a star is half of 10.
+
+37
+00:01:21,440 --> 00:01:22,750
+What's the total?
+
+38
+00:01:22,800 --> 00:01:28,420
+Think with me.
+
+39
+00:01:28,470 --> 00:01:29,970
+Half of 10 is 5.
+
+40
+00:01:30,020 --> 00:01:31,580
+So it's 25!
+
+41
+00:01:31,630 --> 00:01:32,320
+Your turn.
+
+42
+00:01:32,370 --> 00:01:33,720
+Each star means 10.
+
+43
+00:01:33,770 --> 00:01:36,440
+What do 2 stars and half a star show?
+
+44
+00:01:36,490 --> 00:01:39,830
+Pause the video and answer.
+
+45
+00:01:39,880 --> 00:01:41,730
+25.
+
+46
+00:01:41,780 --> 00:01:42,380
+One more.
+
+47
+00:01:42,430 --> 00:01:43,690
+Each star means 5.
+
+48
+00:01:43,740 --> 00:01:45,220
+What do 4 stars show?
+
+49
+00:01:45,270 --> 00:01:58,160
+Pause here if you need more time.
+
+50
+00:01:58,210 --> 00:01:58,540
+20!
+
+51
+00:01:58,590 --> 00:02:00,570
+4 lots of 5.
+
+52
+00:02:00,620 --> 00:02:02,680
+Each paw print means 2 votes.
+
+53
+00:02:02,730 --> 00:02:04,430
+Rabbit has 3 paw prints.
+
+54
+00:02:04,480 --> 00:02:06,540
+Kiko said rabbit got 3 votes.
+
+55
+00:02:06,590 --> 00:02:12,910
+Can you spot the mistake?
+
+56
+00:02:12,960 --> 00:02:15,920
+Kiko counted the pictures, not the votes!
+
+57
+00:02:15,970 --> 00:02:18,350
+Each paw is 2, so it's 3 times 2.
+
+58
+00:02:18,400 --> 00:02:20,000
+That's 6 votes.
+
+59
+00:02:20,050 --> 00:02:22,630
+Remember: always read the key.
+
+60
+00:02:22,680 --> 00:02:23,510
+Quick check.
+
+61
+00:02:23,560 --> 00:02:24,750
+Each paw means 2.
+
+62
+00:02:24,800 --> 00:02:26,510
+How many do 3 paws show?
+
+63
+00:02:26,560 --> 00:02:29,890
+Pause the video and answer.
+
+64
+00:02:29,940 --> 00:02:31,300
+6!
+
+65
+00:02:31,350 --> 00:02:37,260
+Newspapers use bar charts to show sports results, like goals scored by each team.
+
+66
+00:02:37,310 --> 00:02:43,610
+And a school might use a pictogram to show how children travel to school: walk, bus or car.
+
+67
+00:02:43,660 --> 00:02:46,360
+So the bar chart shows it at a glance.
+
+68
+00:02:46,410 --> 00:02:48,490
+Dog won with 10 votes!
+
+69
+00:02:48,540 --> 00:02:50,210
+Woof woof!
+
+70
+00:02:50,260 --> 00:02:51,210
+Let's remember.
+
+71
+00:02:51,260 --> 00:02:55,040
+In a pictogram, each picture stands for a number.
+
+72
+00:02:55,090 --> 00:02:57,230
+Always read the key.
+
+73
+00:02:57,280 --> 00:03:01,620
+In a bar chart, read the end of each bar against the scale.
+
+74
+00:03:01,670 --> 00:03:07,830
+Well done, shining star! Now practise lesson 15.1 on Camday.

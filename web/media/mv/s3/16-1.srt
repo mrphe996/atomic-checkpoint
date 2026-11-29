@@ -1,0 +1,315 @@
+1
+00:00:00,600 --> 00:00:02,320
+You are a shining star!
+
+2
+00:00:02,370 --> 00:00:03,250
+I'm Waddles.
+
+3
+00:00:03,300 --> 00:00:04,330
+Stage 3 Maths.
+
+4
+00:00:04,380 --> 00:00:07,520
+Lesson 16.1: Describing chance.
+
+5
+00:00:07,570 --> 00:00:09,010
+Will it rain tomorrow?
+
+6
+00:00:09,060 --> 00:00:10,840
+Will the sun rise tomorrow?
+
+7
+00:00:10,890 --> 00:00:13,900
+Will a dinosaur walk past our school?
+
+8
+00:00:13,950 --> 00:00:15,570
+Let's start with the sun.
+
+9
+00:00:15,620 --> 00:00:17,040
+Will it rise tomorrow?
+
+10
+00:00:17,090 --> 00:00:20,110
+Will happen, might happen, or will not happen?
+
+11
+00:00:20,160 --> 00:00:23,320
+Pause the video and choose.
+
+12
+00:00:23,370 --> 00:00:24,390
+Let's remember.
+
+13
+00:00:24,440 --> 00:00:26,860
+After Monday comes Tuesday.
+
+14
+00:00:26,910 --> 00:00:27,910
+Quick question.
+
+15
+00:00:27,960 --> 00:00:34,420
+What day comes after Friday?
+
+16
+00:00:34,470 --> 00:00:35,340
+Saturday!
+
+17
+00:00:35,390 --> 00:00:36,700
+Weekend!
+
+18
+00:00:36,750 --> 00:00:39,390
+Something that must happen will happen.
+
+19
+00:00:39,440 --> 00:00:40,840
+We say it is certain.
+
+20
+00:00:40,890 --> 00:00:43,250
+The sun will rise tomorrow.
+
+21
+00:00:43,300 --> 00:00:46,720
+Something that may or may not happen might happen.
+
+22
+00:00:46,770 --> 00:00:48,870
+It might rain tomorrow.
+
+23
+00:00:48,920 --> 00:00:52,100
+And something that can't happen will not happen.
+
+24
+00:00:52,150 --> 00:00:53,800
+It is impossible.
+
+25
+00:00:53,850 --> 00:00:54,480
+Your turn.
+
+26
+00:00:54,530 --> 00:00:56,720
+A dinosaur walks past our school.
+
+27
+00:00:56,770 --> 00:00:59,850
+Will happen, might happen, or will not happen?
+
+28
+00:00:59,900 --> 00:01:03,080
+Pause the video and choose.
+
+29
+00:01:03,130 --> 00:01:04,210
+Will not happen!
+
+30
+00:01:04,260 --> 00:01:06,930
+Dinosaurs lived long, long ago.
+
+31
+00:01:06,980 --> 00:01:07,540
+Watch me.
+
+32
+00:01:07,590 --> 00:01:09,220
+A bag has only red balls.
+
+33
+00:01:09,270 --> 00:01:11,850
+If I pick one, picking red will happen.
+
+34
+00:01:11,900 --> 00:01:14,350
+Picking blue will not happen.
+
+35
+00:01:14,400 --> 00:01:16,500
+Now a bag has red and blue balls.
+
+36
+00:01:16,550 --> 00:01:18,680
+Picking red might happen.
+
+37
+00:01:18,730 --> 00:01:20,200
+Let's think together.
+
+38
+00:01:20,250 --> 00:01:22,650
+We roll a normal dice with 1 to 6.
+
+39
+00:01:22,700 --> 00:01:23,880
+Will we roll a 9?
+
+40
+00:01:23,930 --> 00:01:29,440
+Think with me.
+
+41
+00:01:29,490 --> 00:01:31,140
+There's no 9 on the dice!
+
+42
+00:01:31,190 --> 00:01:33,190
+So it will not happen.
+
+43
+00:01:33,240 --> 00:01:33,870
+Your turn.
+
+44
+00:01:33,920 --> 00:01:34,960
+You flip a coin.
+
+45
+00:01:35,010 --> 00:01:35,990
+It lands heads.
+
+46
+00:01:36,040 --> 00:01:39,130
+Will happen, might happen, or will not happen?
+
+47
+00:01:39,180 --> 00:01:42,370
+Pause the video and choose.
+
+48
+00:01:42,420 --> 00:01:43,260
+Might happen!
+
+49
+00:01:43,310 --> 00:01:45,670
+It could be heads or tails.
+
+50
+00:01:45,720 --> 00:01:46,260
+One more.
+
+51
+00:01:46,310 --> 00:01:49,710
+You pick a yellow ball from a bag of only blue balls.
+
+52
+00:01:49,760 --> 00:02:02,410
+Pause here if you need more time.
+
+53
+00:02:02,460 --> 00:02:03,490
+Will not happen!
+
+54
+00:02:03,540 --> 00:02:05,780
+There are no yellow balls.
+
+55
+00:02:05,830 --> 00:02:08,440
+A bag has 9 red balls and 1 blue ball.
+
+56
+00:02:08,490 --> 00:02:10,820
+Kiko said picking red will happen.
+
+57
+00:02:10,870 --> 00:02:17,120
+Can you spot the mistake?
+
+58
+00:02:17,170 --> 00:02:18,540
+Blue is possible too!
+
+59
+00:02:18,590 --> 00:02:19,900
+So red might happen.
+
+60
+00:02:19,950 --> 00:02:22,750
+It's very likely, but not certain.
+
+61
+00:02:22,800 --> 00:02:26,840
+Remember: if something else could happen, use might.
+
+62
+00:02:26,890 --> 00:02:27,690
+Quick check.
+
+63
+00:02:27,740 --> 00:02:28,890
+9 red and 1 blue.
+
+64
+00:02:28,940 --> 00:02:33,060
+Picking red: will happen, might happen, or will not happen?
+
+65
+00:02:33,110 --> 00:02:36,370
+Pause the video and choose.
+
+66
+00:02:36,420 --> 00:02:38,310
+Might happen!
+
+67
+00:02:38,360 --> 00:02:42,010
+The weather report says it might rain this afternoon.
+
+68
+00:02:42,060 --> 00:02:43,750
+Take an umbrella!
+
+69
+00:02:43,800 --> 00:02:46,220
+In a board game, you might roll a 6.
+
+70
+00:02:46,270 --> 00:02:48,560
+But you will not roll a 7!
+
+71
+00:02:48,610 --> 00:02:50,640
+So, the sun will rise tomorrow.
+
+72
+00:02:50,690 --> 00:02:51,580
+It might rain.
+
+73
+00:02:51,630 --> 00:02:55,150
+And a dinosaur will not walk past our school!
+
+74
+00:02:55,200 --> 00:02:56,670
+Phew!
+
+75
+00:02:56,720 --> 00:02:57,700
+Let's remember.
+
+76
+00:02:57,750 --> 00:03:00,380
+Will happen means it's certain.
+
+77
+00:03:00,430 --> 00:03:03,250
+Might happen means it's possible.
+
+78
+00:03:03,300 --> 00:03:06,460
+Will not happen means it's impossible.
+
+79
+00:03:06,510 --> 00:03:12,750
+Well done, shining star! Now practise lesson 16.1 on Camday.

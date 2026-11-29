@@ -68976,7 +68976,1295 @@
     "14.1-k3": 108.94,
     "14.1-k4": 158.15
    },
-   "up": false,
+   "up": true,
+   "burned": true
+  },
+  "14.2": {
+   "src": "media/mv/s3/14-2.mp4",
+   "poster": "media/mv/s3/14-2_poster.jpg",
+   "srt": "media/mv/s3/14-2.srt",
+   "dur": 192.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.33,
+     "I'm Waddles."
+    ],
+    [
+     3.24,
+     "Stage 3 Maths."
+    ],
+    [
+     4.29,
+     "Lesson 14.2: Direction, position and movement."
+    ],
+    [
+     8.56,
+     "Ahoy!"
+    ],
+    [
+     8.89,
+     "Here's a treasure map."
+    ],
+    [
+     10.37,
+     "A pirate starts at the palm tree."
+    ],
+    [
+     13.13,
+     "He walks 3 squares east, then 2 squares north."
+    ],
+    [
+     17.13,
+     "Is the pirate further east than the palm tree now?"
+    ],
+    [
+     20.48,
+     "Pause the video and choose: yes or no."
+    ],
+    [
+     24.42,
+     "Let's remember."
+    ],
+    [
+     25.43,
+     "Left and right are opposites."
+    ],
+    [
+     27.37,
+     "Up and down are opposites."
+    ],
+    [
+     29.67,
+     "Quick question."
+    ],
+    [
+     30.69,
+     "What is the opposite of north?"
+    ],
+    [
+     37.28,
+     "South!"
+    ],
+    [
+     38.79,
+     "On a map, north is up and south is down."
+    ],
+    [
+     41.36,
+     "East is right, and west is left."
+    ],
+    [
+     43.97,
+     "To remember the order, say: Never Eat Soggy Waffles!"
+    ],
+    [
+     47.48,
+     "North, east, south, west, going clockwise."
+    ],
+    [
+     50.87,
+     "Your turn."
+    ],
+    [
+     51.55,
+     "Which direction is down the map?"
+    ],
+    [
+     53.74,
+     "Pause the video and choose."
+    ],
+    [
+     56.99,
+     "South!"
+    ],
+    [
+     58.42,
+     "We describe a position by counting across, then up."
+    ],
+    [
+     62.02,
+     "The palm tree is at 1, 1."
+    ],
+    [
+     64.33,
+     "The pirate went 3 east and 2 north."
+    ],
+    [
+     67.09,
+     "So he's at 4, 3."
+    ],
+    [
+     68.9,
+     "Watch me."
+    ],
+    [
+     69.58,
+     "I start at 5, 4."
+    ],
+    [
+     70.8,
+     "I move 2 squares west."
+    ],
+    [
+     72.47,
+     "West is left."
+    ],
+    [
+     74.01,
+     "5 take away 2 is 3."
+    ],
+    [
+     75.65,
+     "So I'm at 3, 4."
+    ],
+    [
+     77.49,
+     "Let's do one together."
+    ],
+    [
+     79.15,
+     "Start at 2, 2."
+    ],
+    [
+     80.22,
+     "Move 3 squares north."
+    ],
+    [
+     81.81,
+     "North is up."
+    ],
+    [
+     83.27,
+     "Across stays the same."
+    ],
+    [
+     84.86,
+     "Up goes from 2 to 5."
+    ],
+    [
+     86.32,
+     "Where are we?"
+    ],
+    [
+     87.26,
+     "Think with me."
+    ],
+    [
+     92.82,
+     "At 2, 5!"
+    ],
+    [
+     94.83,
+     "Your turn."
+    ],
+    [
+     95.61,
+     "From 2, 2, go 3 north."
+    ],
+    [
+     97.34,
+     "Where are you: 2, 5 or 5, 2?"
+    ],
+    [
+     99.54,
+     "Pause the video and choose."
+    ],
+    [
+     103.05,
+     "2, 5."
+    ],
+    [
+     104.9,
+     "One more."
+    ],
+    [
+     105.51,
+     "You face east and make a quarter turn clockwise."
+    ],
+    [
+     108.75,
+     "Which way do you face now?"
+    ],
+    [
+     110.51,
+     "Pause here if you need more time."
+    ],
+    [
+     123.29,
+     "South!"
+    ],
+    [
+     123.7,
+     "North, east, south, west goes clockwise."
+    ],
+    [
+     126.94,
+     "Kiko moved 2 squares to the right on the map."
+    ],
+    [
+     130.04,
+     "He said he went 2 squares west."
+    ],
+    [
+     132.18,
+     "Can you spot the mistake?"
+    ],
+    [
+     138.45,
+     "Right is east!"
+    ],
+    [
+     139.48,
+     "He went 2 squares east."
+    ],
+    [
+     141.73,
+     "Remember: east is right, west is left."
+    ],
+    [
+     144.85,
+     "Quick check."
+    ],
+    [
+     145.67,
+     "Right on the map is which direction?"
+    ],
+    [
+     148.14,
+     "Pause the video and choose."
+    ],
+    [
+     151.38,
+     "East!"
+    ],
+    [
+     152.94,
+     "People use maps and compasses to find their way when they go hiking."
+    ],
+    [
+     158.06,
+     "And in video games, you move your character up, down, left and right."
+    ],
+    [
+     162.64,
+     "A robot toy can follow directions too!"
+    ],
+    [
+     165.71,
+     "So the pirate went 3 east and 2 north, to 4, 3."
+    ],
+    [
+     169.25,
+     "Yes, he's further east!"
+    ],
+    [
+     171.53,
+     "And there's the treasure!"
+    ],
+    [
+     173.29,
+     "Hooray!"
+    ],
+    [
+     174.33,
+     "Let's remember."
+    ],
+    [
+     175.32,
+     "North is up, south is down, east is right, west is left."
+    ],
+    [
+     179.59,
+     "Never Eat Soggy Waffles goes clockwise."
+    ],
+    [
+     182.84,
+     "To find a position, count across, then up."
+    ],
+    [
+     186.04,
+     "Well done, shining star! Now practise lesson 14.2 on Camday."
+    ]
+   ],
+   "times": {
+    "14.2-k1": 23.37,
+    "14.2-k2": 55.94,
+    "14.2-k3": 102.0,
+    "14.2-k4": 150.33
+   },
+   "up": true,
+   "burned": true
+  },
+  "15.1": {
+   "src": "media/mv/s3/15-1.mp4",
+   "poster": "media/mv/s3/15-1_poster.jpg",
+   "srt": "media/mv/s3/15-1.srt",
+   "dur": 187.88,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.37,
+     "I'm Waddles."
+    ],
+    [
+     3.29,
+     "Stage 3 Maths."
+    ],
+    [
+     4.36,
+     "Lesson 15.1: Pictograms and bar charts."
+    ],
+    [
+     8.16,
+     "Class 3 voted for their favourite pet."
+    ],
+    [
+     11.14,
+     "Dog got 10 votes, cat 8, fish 4, and rabbit 6."
+    ],
+    [
+     15.3,
+     "How can we show this so everyone sees the winner at a glance?"
+    ],
+    [
+     19.3,
+     "First, which pet won: dog or cat?"
+    ],
+    [
+     21.46,
+     "Pause the video and choose."
+    ],
+    [
+     24.63,
+     "Let's remember counting in twos."
+    ],
+    [
+     27.42,
+     "2, 4, 6, 8, 10."
+    ],
+    [
+     29.28,
+     "Quick question."
+    ],
+    [
+     30.51,
+     "6, 8."
+    ],
+    [
+     30.92,
+     "What comes next?"
+    ],
+    [
+     36.79,
+     "10!"
+    ],
+    [
+     38.38,
+     "In a pictogram, each picture stands for a number of things."
+    ],
+    [
+     42.38,
+     "Always read the key!"
+    ],
+    [
+     43.73,
+     "Here, each paw print means 2 votes."
+    ],
+    [
+     46.65,
+     "Rabbit has 3 paw prints."
+    ],
+    [
+     48.36,
+     "How many votes is that?"
+    ],
+    [
+     50.0,
+     "Pause the video and answer."
+    ],
+    [
+     53.32,
+     "6 votes!"
+    ],
+    [
+     54.1,
+     "3 lots of 2."
+    ],
+    [
+     55.82,
+     "A bar chart uses bars."
+    ],
+    [
+     57.24,
+     "We read the end of each bar against the scale."
+    ],
+    [
+     60.74,
+     "The longest bar shows the winner."
+    ],
+    [
+     63.03,
+     "It's dog!"
+    ],
+    [
+     64.2,
+     "Watch me."
+    ],
+    [
+     64.86,
+     "In this pictogram, each star means 5."
+    ],
+    [
+     67.55,
+     "The row has 3 stars."
+    ],
+    [
+     69.55,
+     "3 lots of 5 is 15."
+    ],
+    [
+     72.04,
+     "Let's do one together."
+    ],
+    [
+     73.65,
+     "Each star means 10."
+    ],
+    [
+     75.05,
+     "The row has 2 stars and half a star."
+    ],
+    [
+     78.24,
+     "2 stars is 20."
+    ],
+    [
+     79.36,
+     "Half a star is half of 10."
+    ],
+    [
+     81.44,
+     "What's the total?"
+    ],
+    [
+     82.8,
+     "Think with me."
+    ],
+    [
+     88.47,
+     "Half of 10 is 5."
+    ],
+    [
+     90.02,
+     "So it's 25!"
+    ],
+    [
+     91.63,
+     "Your turn."
+    ],
+    [
+     92.37,
+     "Each star means 10."
+    ],
+    [
+     93.77,
+     "What do 2 stars and half a star show?"
+    ],
+    [
+     96.49,
+     "Pause the video and answer."
+    ],
+    [
+     99.88,
+     "25."
+    ],
+    [
+     101.78,
+     "One more."
+    ],
+    [
+     102.43,
+     "Each star means 5."
+    ],
+    [
+     103.74,
+     "What do 4 stars show?"
+    ],
+    [
+     105.27,
+     "Pause here if you need more time."
+    ],
+    [
+     118.21,
+     "20!"
+    ],
+    [
+     118.59,
+     "4 lots of 5."
+    ],
+    [
+     120.62,
+     "Each paw print means 2 votes."
+    ],
+    [
+     122.73,
+     "Rabbit has 3 paw prints."
+    ],
+    [
+     124.48,
+     "Kiko said rabbit got 3 votes."
+    ],
+    [
+     126.59,
+     "Can you spot the mistake?"
+    ],
+    [
+     132.96,
+     "Kiko counted the pictures, not the votes!"
+    ],
+    [
+     135.97,
+     "Each paw is 2, so it's 3 times 2."
+    ],
+    [
+     138.4,
+     "That's 6 votes."
+    ],
+    [
+     140.05,
+     "Remember: always read the key."
+    ],
+    [
+     142.68,
+     "Quick check."
+    ],
+    [
+     143.56,
+     "Each paw means 2."
+    ],
+    [
+     144.8,
+     "How many do 3 paws show?"
+    ],
+    [
+     146.56,
+     "Pause the video and answer."
+    ],
+    [
+     149.94,
+     "6!"
+    ],
+    [
+     151.35,
+     "Newspapers use bar charts to show sports results, like goals scored by each team."
+    ],
+    [
+     157.31,
+     "And a school might use a pictogram to show how children travel to school: walk, bus or car."
+    ],
+    [
+     163.66,
+     "So the bar chart shows it at a glance."
+    ],
+    [
+     166.41,
+     "Dog won with 10 votes!"
+    ],
+    [
+     168.54,
+     "Woof woof!"
+    ],
+    [
+     170.26,
+     "Let's remember."
+    ],
+    [
+     171.26,
+     "In a pictogram, each picture stands for a number."
+    ],
+    [
+     175.09,
+     "Always read the key."
+    ],
+    [
+     177.28,
+     "In a bar chart, read the end of each bar against the scale."
+    ],
+    [
+     181.67,
+     "Well done, shining star! Now practise lesson 15.1 on Camday."
+    ]
+   ],
+   "times": {
+    "15.1-k1": 23.58,
+    "15.1-k2": 52.27,
+    "15.1-k3": 98.83,
+    "15.1-k4": 148.89
+   },
+   "up": true,
+   "burned": true
+  },
+  "15.2": {
+   "src": "media/mv/s3/15-2.mp4",
+   "poster": "media/mv/s3/15-2_poster.jpg",
+   "srt": "media/mv/s3/15-2.srt",
+   "dur": 198.36,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.33,
+     "I'm Waddles."
+    ],
+    [
+     3.23,
+     "Stage 3 Maths."
+    ],
+    [
+     4.28,
+     "Lesson 15.2: Venn and Carroll diagrams."
+    ],
+    [
+     8.01,
+     "I have a box of shapes."
+    ],
+    [
+     9.44,
+     "Red squares, blue squares, red circles and blue circles!"
+    ],
+    [
+     13.48,
+     "How could we sort them into groups?"
+    ],
+    [
+     15.75,
+     "By colour and shape, or by smell?"
+    ],
+    [
+     17.9,
+     "Pause the video and choose."
+    ],
+    [
+     21.06,
+     "Let's remember."
+    ],
+    [
+     22.06,
+     "We can sort things by colour, or by shape."
+    ],
+    [
+     25.4,
+     "Quick question."
+    ],
+    [
+     26.39,
+     "A red square is red, and it's a…?"
+    ],
+    [
+     33.12,
+     "Square!"
+    ],
+    [
+     33.62,
+     "It's red and a square."
+    ],
+    [
+     35.73,
+     "A Venn diagram uses circles."
+    ],
+    [
+     37.64,
+     "This circle is for red things."
+    ],
+    [
+     39.7,
+     "This one is for squares."
+    ],
+    [
+     41.89,
+     "A red circle goes in red only."
+    ],
+    [
+     43.9,
+     "A blue square goes in square only."
+    ],
+    [
+     46.73,
+     "Things that fit both rules go in the middle, where the circles overlap."
+    ],
+    [
+     51.47,
+     "A red square goes in the overlap!"
+    ],
+    [
+     54.23,
+     "Your turn."
+    ],
+    [
+     54.89,
+     "Where does a blue circle go?"
+    ],
+    [
+     56.75,
+     "It's not red, and not a square."
+    ],
+    [
+     58.8,
+     "Pause the video and choose."
+    ],
+    [
+     61.99,
+     "Outside the circles!"
+    ],
+    [
+     64.18,
+     "A Carroll diagram uses a grid."
+    ],
+    [
+     66.2,
+     "Each rule has a not side."
+    ],
+    [
+     68.42,
+     "A blue circle is not red, and not a square."
+    ],
+    [
+     71.14,
+     "So it goes here."
+    ],
+    [
+     72.71,
+     "Watch me sort numbers."
+    ],
+    [
+     74.23,
+     "One circle is for even numbers."
+    ],
+    [
+     76.37,
+     "The other is for numbers more than 10."
+    ],
+    [
+     79.54,
+     "7 is not even, and not more than 10."
+    ],
+    [
+     82.44,
+     "It goes outside."
+    ],
+    [
+     83.73,
+     "15 is more than 10, but odd."
+    ],
+    [
+     85.98,
+     "It goes in more than 10 only."
+    ],
+    [
+     88.87,
+     "Let's sort 12 together."
+    ],
+    [
+     90.67,
+     "Is 12 even?"
+    ],
+    [
+     91.53,
+     "Yes!"
+    ],
+    [
+     91.84,
+     "Is it more than 10?"
+    ],
+    [
+     93.33,
+     "Yes!"
+    ],
+    [
+     93.64,
+     "So where does it go?"
+    ],
+    [
+     95.21,
+     "Think with me."
+    ],
+    [
+     100.85,
+     "In the overlap!"
+    ],
+    [
+     101.91,
+     "It fits both rules."
+    ],
+    [
+     103.81,
+     "Your turn."
+    ],
+    [
+     104.54,
+     "Even, and more than 10."
+    ],
+    [
+     106.23,
+     "Where does 12 go: the overlap, or outside?"
+    ],
+    [
+     109.31,
+     "Pause the video and choose."
+    ],
+    [
+     112.69,
+     "The overlap."
+    ],
+    [
+     114.7,
+     "One more."
+    ],
+    [
+     115.33,
+     "Where does 6 go?"
+    ],
+    [
+     116.47,
+     "Pause here if you need more time."
+    ],
+    [
+     129.36,
+     "Even only!"
+    ],
+    [
+     130.17,
+     "6 is even, but not more than 10."
+    ],
+    [
+     133.31,
+     "Kiko put a red square in the red circle only."
+    ],
+    [
+     136.19,
+     "Can you spot the mistake?"
+    ],
+    [
+     142.34,
+     "It's red, but it's also a square!"
+    ],
+    [
+     144.48,
+     "So it goes in the overlap."
+    ],
+    [
+     146.71,
+     "Remember: check both rules."
+    ],
+    [
+     149.13,
+     "Quick check."
+    ],
+    [
+     149.94,
+     "Where does a red square go: the overlap, or red only?"
+    ],
+    [
+     153.49,
+     "Pause the video and choose."
+    ],
+    [
+     156.7,
+     "The overlap!"
+    ],
+    [
+     158.62,
+     "We sort laundry into colours and whites before washing."
+    ],
+    [
+     162.96,
+     "And a library sorts books into stories and facts, so we can find them easily!"
+    ],
+    [
+     168.45,
+     "So we sorted the shapes by colour and shape."
+    ],
+    [
+     171.37,
+     "Red squares go in the overlap, and blue circles go outside."
+    ],
+    [
+     175.84,
+     "Every shape has its place!"
+    ],
+    [
+     178.23,
+     "Let's remember."
+    ],
+    [
+     179.25,
+     "A Venn diagram uses circles."
+    ],
+    [
+     181.17,
+     "Things that fit both rules go in the overlap."
+    ],
+    [
+     184.81,
+     "Things that fit neither rule go outside."
+    ],
+    [
+     188.14,
+     "A Carroll diagram uses a grid with a rule and its not."
+    ],
+    [
+     192.12,
+     "Well done, shining star! Now practise lesson 15.2 on Camday."
+    ]
+   ],
+   "times": {
+    "15.2-k1": 20.01,
+    "15.2-k2": 60.94,
+    "15.2-k3": 111.64,
+    "15.2-k4": 155.65
+   },
+   "up": true,
+   "burned": true
+  },
+  "16.1": {
+   "src": "media/mv/s3/16-1.mp4",
+   "poster": "media/mv/s3/16-1_poster.jpg",
+   "srt": "media/mv/s3/16-1.srt",
+   "dur": 192.8,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.37,
+     "I'm Waddles."
+    ],
+    [
+     3.3,
+     "Stage 3 Maths."
+    ],
+    [
+     4.38,
+     "Lesson 16.1: Describing chance."
+    ],
+    [
+     7.57,
+     "Will it rain tomorrow?"
+    ],
+    [
+     9.06,
+     "Will the sun rise tomorrow?"
+    ],
+    [
+     10.89,
+     "Will a dinosaur walk past our school?"
+    ],
+    [
+     13.95,
+     "Let's start with the sun."
+    ],
+    [
+     15.62,
+     "Will it rise tomorrow?"
+    ],
+    [
+     17.09,
+     "Will happen, might happen, or will not happen?"
+    ],
+    [
+     20.16,
+     "Pause the video and choose."
+    ],
+    [
+     23.37,
+     "Let's remember."
+    ],
+    [
+     24.44,
+     "After Monday comes Tuesday."
+    ],
+    [
+     26.91,
+     "Quick question."
+    ],
+    [
+     27.96,
+     "What day comes after Friday?"
+    ],
+    [
+     34.47,
+     "Saturday!"
+    ],
+    [
+     35.39,
+     "Weekend!"
+    ],
+    [
+     36.75,
+     "Something that must happen will happen."
+    ],
+    [
+     39.44,
+     "We say it is certain."
+    ],
+    [
+     40.89,
+     "The sun will rise tomorrow."
+    ],
+    [
+     43.3,
+     "Something that may or may not happen might happen."
+    ],
+    [
+     46.77,
+     "It might rain tomorrow."
+    ],
+    [
+     48.92,
+     "And something that can't happen will not happen."
+    ],
+    [
+     52.15,
+     "It is impossible."
+    ],
+    [
+     53.85,
+     "Your turn."
+    ],
+    [
+     54.53,
+     "A dinosaur walks past our school."
+    ],
+    [
+     56.77,
+     "Will happen, might happen, or will not happen?"
+    ],
+    [
+     59.9,
+     "Pause the video and choose."
+    ],
+    [
+     63.13,
+     "Will not happen!"
+    ],
+    [
+     64.26,
+     "Dinosaurs lived long, long ago."
+    ],
+    [
+     66.98,
+     "Watch me."
+    ],
+    [
+     67.59,
+     "A bag has only red balls."
+    ],
+    [
+     69.27,
+     "If I pick one, picking red will happen."
+    ],
+    [
+     71.9,
+     "Picking blue will not happen."
+    ],
+    [
+     74.4,
+     "Now a bag has red and blue balls."
+    ],
+    [
+     76.55,
+     "Picking red might happen."
+    ],
+    [
+     78.73,
+     "Let's think together."
+    ],
+    [
+     80.25,
+     "We roll a normal dice with 1 to 6."
+    ],
+    [
+     82.7,
+     "Will we roll a 9?"
+    ],
+    [
+     83.93,
+     "Think with me."
+    ],
+    [
+     89.49,
+     "There's no 9 on the dice!"
+    ],
+    [
+     91.19,
+     "So it will not happen."
+    ],
+    [
+     93.24,
+     "Your turn."
+    ],
+    [
+     93.92,
+     "You flip a coin."
+    ],
+    [
+     95.01,
+     "It lands heads."
+    ],
+    [
+     96.04,
+     "Will happen, might happen, or will not happen?"
+    ],
+    [
+     99.18,
+     "Pause the video and choose."
+    ],
+    [
+     102.42,
+     "Might happen!"
+    ],
+    [
+     103.31,
+     "It could be heads or tails."
+    ],
+    [
+     105.72,
+     "One more."
+    ],
+    [
+     106.31,
+     "You pick a yellow ball from a bag of only blue balls."
+    ],
+    [
+     109.76,
+     "Pause here if you need more time."
+    ],
+    [
+     122.46,
+     "Will not happen!"
+    ],
+    [
+     123.54,
+     "There are no yellow balls."
+    ],
+    [
+     125.83,
+     "A bag has 9 red balls and 1 blue ball."
+    ],
+    [
+     128.49,
+     "Kiko said picking red will happen."
+    ],
+    [
+     130.87,
+     "Can you spot the mistake?"
+    ],
+    [
+     137.17,
+     "Blue is possible too!"
+    ],
+    [
+     138.59,
+     "So red might happen."
+    ],
+    [
+     139.95,
+     "It's very likely, but not certain."
+    ],
+    [
+     142.8,
+     "Remember: if something else could happen, use might."
+    ],
+    [
+     146.89,
+     "Quick check."
+    ],
+    [
+     147.74,
+     "9 red and 1 blue."
+    ],
+    [
+     148.94,
+     "Picking red: will happen, might happen, or will not happen?"
+    ],
+    [
+     153.11,
+     "Pause the video and choose."
+    ],
+    [
+     156.42,
+     "Might happen!"
+    ],
+    [
+     158.36,
+     "The weather report says it might rain this afternoon."
+    ],
+    [
+     162.06,
+     "Take an umbrella!"
+    ],
+    [
+     163.8,
+     "In a board game, you might roll a 6."
+    ],
+    [
+     166.27,
+     "But you will not roll a 7!"
+    ],
+    [
+     168.61,
+     "So, the sun will rise tomorrow."
+    ],
+    [
+     170.69,
+     "It might rain."
+    ],
+    [
+     171.63,
+     "And a dinosaur will not walk past our school!"
+    ],
+    [
+     175.2,
+     "Phew!"
+    ],
+    [
+     176.72,
+     "Let's remember."
+    ],
+    [
+     177.75,
+     "Will happen means it's certain."
+    ],
+    [
+     180.43,
+     "Might happen means it's possible."
+    ],
+    [
+     183.3,
+     "Will not happen means it's impossible."
+    ],
+    [
+     186.51,
+     "Well done, shining star! Now practise lesson 16.1 on Camday."
+    ]
+   ],
+   "times": {
+    "16.1-k1": 22.32,
+    "16.1-k2": 62.08,
+    "16.1-k3": 101.37,
+    "16.1-k4": 155.37
+   },
+   "up": true,
    "burned": true
   }
  }
