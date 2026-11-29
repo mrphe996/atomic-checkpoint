@@ -1,0 +1,299 @@
+1
+00:00:00,600 --> 00:00:02,310
+You are a shining star!
+
+2
+00:00:02,360 --> 00:00:03,230
+I'm Waddles.
+
+3
+00:00:03,280 --> 00:00:04,300
+Stage 3 Maths.
+
+4
+00:00:04,350 --> 00:00:07,540
+Lesson 17.1: Shape and symmetry.
+
+5
+00:00:07,590 --> 00:00:09,500
+Let's make a paper butterfly!
+
+6
+00:00:09,550 --> 00:00:10,980
+Fold a piece of paper.
+
+7
+00:00:11,030 --> 00:00:13,410
+Cut half a butterfly along the fold.
+
+8
+00:00:13,460 --> 00:00:15,030
+Then open it up.
+
+9
+00:00:15,080 --> 00:00:16,720
+Both wings match exactly!
+
+10
+00:00:16,770 --> 00:00:16,990
+Why?
+
+11
+00:00:17,040 --> 00:00:21,970
+Is it because the fold is a line of symmetry, or because the paper is red?
+
+12
+00:00:22,020 --> 00:00:25,190
+Pause the video and choose.
+
+13
+00:00:25,240 --> 00:00:26,270
+Let's remember.
+
+14
+00:00:26,320 --> 00:00:29,930
+A rectangle has 4 sides and 4 right angles.
+
+15
+00:00:29,980 --> 00:00:30,970
+Quick question.
+
+16
+00:00:31,020 --> 00:00:38,020
+How many sides does a pentagon have?
+
+17
+00:00:38,070 --> 00:00:39,380
+5!
+
+18
+00:00:39,430 --> 00:00:40,740
+Let's count sides.
+
+19
+00:00:40,790 --> 00:00:42,030
+A triangle has 3.
+
+20
+00:00:42,080 --> 00:00:44,310
+Squares and rectangles have 4.
+
+21
+00:00:44,360 --> 00:00:46,140
+A pentagon has 5.
+
+22
+00:00:46,190 --> 00:00:48,580
+An octagon has 8, like a stop sign!
+
+23
+00:00:48,630 --> 00:00:51,710
+And a hexagon, like a honeycomb cell…
+
+24
+00:00:51,760 --> 00:00:52,400
+Your turn.
+
+25
+00:00:52,450 --> 00:00:54,800
+How many sides does a hexagon have?
+
+26
+00:00:54,850 --> 00:00:58,050
+Pause the video and answer.
+
+27
+00:00:58,100 --> 00:01:00,030
+6 sides!
+
+28
+00:01:00,080 --> 00:01:06,370
+A line of symmetry is a fold line where the two halves match exactly, like the butterfly.
+
+29
+00:01:06,420 --> 00:01:10,920
+A square has 4 lines of symmetry: up, across, and two diagonals.
+
+30
+00:01:10,970 --> 00:01:13,110
+A rectangle has only 2.
+
+31
+00:01:13,160 --> 00:01:15,000
+Watch me check the letter A.
+
+32
+00:01:15,050 --> 00:01:18,450
+If I fold it down the middle, the two halves match.
+
+33
+00:01:18,500 --> 00:01:20,900
+So A has 1 line of symmetry.
+
+34
+00:01:20,950 --> 00:01:21,810
+The letter F?
+
+35
+00:01:21,860 --> 00:01:23,970
+No fold makes the halves match.
+
+36
+00:01:24,020 --> 00:01:26,550
+So F has 0 lines of symmetry.
+
+37
+00:01:26,600 --> 00:01:28,820
+Let's check the letter H together.
+
+38
+00:01:28,870 --> 00:01:31,370
+Fold it up and down… the halves match!
+
+39
+00:01:31,420 --> 00:01:33,710
+Now fold it across… they match too!
+
+40
+00:01:33,760 --> 00:01:34,710
+How many lines?
+
+41
+00:01:34,760 --> 00:01:40,200
+Think with me.
+
+42
+00:01:40,250 --> 00:01:42,540
+2 lines of symmetry!
+
+43
+00:01:42,590 --> 00:01:43,220
+Your turn.
+
+44
+00:01:43,270 --> 00:01:46,600
+How many lines of symmetry does the letter A have?
+
+45
+00:01:46,650 --> 00:01:49,820
+Pause the video and answer.
+
+46
+00:01:49,870 --> 00:01:50,360
+1 line.
+
+47
+00:01:50,410 --> 00:01:52,810
+Straight down the middle.
+
+48
+00:01:52,860 --> 00:01:53,410
+One more.
+
+49
+00:01:53,460 --> 00:01:56,330
+Half a heart is drawn next to a mirror line.
+
+50
+00:01:56,380 --> 00:01:59,320
+What do you get when you draw the other half?
+
+51
+00:01:59,370 --> 00:02:12,070
+Pause here if you need more time.
+
+52
+00:02:12,120 --> 00:02:14,140
+A whole heart!
+
+53
+00:02:14,190 --> 00:02:18,700
+Kiko said a rectangle has 4 lines of symmetry, just like a square.
+
+54
+00:02:18,750 --> 00:02:24,970
+Can you spot the mistake?
+
+55
+00:02:25,020 --> 00:02:29,240
+If we fold a rectangle on the diagonal, the halves don't match!
+
+56
+00:02:29,290 --> 00:02:32,760
+A rectangle has only 2 lines: up and across.
+
+57
+00:02:32,810 --> 00:02:34,470
+Remember: test each fold.
+
+58
+00:02:34,520 --> 00:02:36,390
+Do the halves match?
+
+59
+00:02:36,440 --> 00:02:37,210
+Quick check.
+
+60
+00:02:37,260 --> 00:02:40,550
+How many lines of symmetry does a rectangle have?
+
+61
+00:02:40,600 --> 00:02:43,800
+Pause the video and answer.
+
+62
+00:02:43,850 --> 00:02:45,240
+2!
+
+63
+00:02:45,290 --> 00:02:47,040
+Symmetry is all around us.
+
+64
+00:02:47,090 --> 00:02:50,780
+Butterflies, leaves and faces are symmetrical.
+
+65
+00:02:50,830 --> 00:02:54,030
+Lots of buildings and logos are symmetrical too.
+
+66
+00:02:54,080 --> 00:02:56,960
+Look for symmetry on your way home!
+
+67
+00:02:57,010 --> 00:02:58,750
+So, why do the wings match?
+
+68
+00:02:58,800 --> 00:03:01,880
+Because the fold is a line of symmetry!
+
+69
+00:03:01,930 --> 00:03:04,090
+Now make your own!
+
+70
+00:03:04,140 --> 00:03:05,060
+Let's remember.
+
+71
+00:03:05,110 --> 00:03:09,770
+A line of symmetry is a fold where the two halves match exactly.
+
+72
+00:03:09,820 --> 00:03:11,370
+A square has 4 lines.
+
+73
+00:03:11,420 --> 00:03:13,280
+A rectangle has 2.
+
+74
+00:03:13,330 --> 00:03:16,000
+Some shapes and letters have none.
+
+75
+00:03:16,050 --> 00:03:22,270
+Well done, shining star! Now practise lesson 17.1 on Camday.

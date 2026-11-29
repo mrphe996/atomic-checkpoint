@@ -1,0 +1,295 @@
+1
+00:00:00,600 --> 00:00:02,330
+You are a shining star!
+
+2
+00:00:02,380 --> 00:00:03,270
+I'm Waddles.
+
+3
+00:00:03,320 --> 00:00:04,350
+Stage 3 Maths.
+
+4
+00:00:04,400 --> 00:00:07,790
+Lesson 17.2: Pattern and symmetry.
+
+5
+00:00:07,840 --> 00:00:09,420
+Mia is making a necklace.
+
+6
+00:00:09,470 --> 00:00:10,470
+Red, blue, blue.
+
+7
+00:00:10,520 --> 00:00:12,060
+Red, blue, blue.
+
+8
+00:00:12,110 --> 00:00:14,530
+What colour will the 10th bead be?
+
+9
+00:00:14,580 --> 00:00:18,830
+Pause the video and choose: red or blue.
+
+10
+00:00:18,880 --> 00:00:21,750
+Let's remember counting in threes.
+
+11
+00:00:21,800 --> 00:00:23,330
+3, 6, 9, 12.
+
+12
+00:00:23,380 --> 00:00:24,580
+Quick question.
+
+13
+00:00:24,630 --> 00:00:25,240
+3, 6, 9.
+
+14
+00:00:25,290 --> 00:00:31,120
+What comes next?
+
+15
+00:00:31,170 --> 00:00:32,790
+12!
+
+16
+00:00:32,840 --> 00:00:35,700
+A repeating pattern has a part that repeats.
+
+17
+00:00:35,750 --> 00:00:37,690
+We call it the repeating unit.
+
+18
+00:00:37,740 --> 00:00:39,960
+Here it's red, blue, blue.
+
+19
+00:00:40,010 --> 00:00:40,650
+Your turn.
+
+20
+00:00:40,700 --> 00:00:43,490
+How many beads are in the repeating unit?
+
+21
+00:00:43,540 --> 00:00:46,760
+Pause the video and answer.
+
+22
+00:00:46,810 --> 00:00:47,370
+3 beads!
+
+23
+00:00:47,420 --> 00:00:51,500
+So beads 3, 6 and 9 are blue, at the end of each unit.
+
+24
+00:00:51,550 --> 00:00:53,490
+Bead 10 starts a new unit.
+
+25
+00:00:53,540 --> 00:00:54,730
+It's red!
+
+26
+00:00:54,780 --> 00:00:56,970
+A pattern can also be symmetrical.
+
+27
+00:00:57,020 --> 00:00:59,930
+It's the same on both sides of a mirror line.
+
+28
+00:00:59,980 --> 00:01:02,520
+Red, yellow, blue, yellow, red.
+
+29
+00:01:02,570 --> 00:01:05,870
+Read it from either end, and it's the same!
+
+30
+00:01:05,920 --> 00:01:08,110
+Watch me find the 12th bead.
+
+31
+00:01:08,160 --> 00:01:09,790
+The unit has 3 beads.
+
+32
+00:01:09,840 --> 00:01:12,510
+12 is in the 3 times table.
+
+33
+00:01:12,560 --> 00:01:15,480
+So the 12th bead is at the end of a unit.
+
+34
+00:01:15,530 --> 00:01:16,750
+It's blue!
+
+35
+00:01:16,800 --> 00:01:20,540
+Let's finish this pattern together, so it's symmetrical.
+
+36
+00:01:20,590 --> 00:01:22,710
+Red, yellow, blue, and two more.
+
+37
+00:01:22,760 --> 00:01:24,550
+Blue is the middle.
+
+38
+00:01:24,600 --> 00:01:26,880
+What goes on the other side of blue?
+
+39
+00:01:26,930 --> 00:01:32,340
+Think with me.
+
+40
+00:01:32,390 --> 00:01:33,450
+Yellow, then red!
+
+41
+00:01:33,500 --> 00:01:36,030
+Red, yellow, blue, yellow, red.
+
+42
+00:01:36,080 --> 00:01:36,750
+Your turn.
+
+43
+00:01:36,800 --> 00:01:38,670
+Red, blue, blue, repeating.
+
+44
+00:01:38,720 --> 00:01:40,730
+What colour is the 12th bead?
+
+45
+00:01:40,780 --> 00:01:44,060
+Pause the video and choose.
+
+46
+00:01:44,110 --> 00:01:45,600
+Blue.
+
+47
+00:01:45,650 --> 00:01:46,220
+One more.
+
+48
+00:01:46,270 --> 00:01:48,690
+The pattern is red, blue, red, blue.
+
+49
+00:01:48,740 --> 00:01:50,620
+What colour is the 7th bead?
+
+50
+00:01:50,670 --> 00:02:03,440
+Pause here if you need more time.
+
+51
+00:02:03,490 --> 00:02:03,770
+Red!
+
+52
+00:02:03,820 --> 00:02:07,120
+The odd beads are red: 1, 3, 5, 7.
+
+53
+00:02:07,170 --> 00:02:11,470
+Here's a pattern: circle, circle, square, circle, circle, square.
+
+54
+00:02:11,520 --> 00:02:14,620
+Kiko said the repeating unit is circle, square.
+
+55
+00:02:14,670 --> 00:02:20,840
+Can you spot the mistake?
+
+56
+00:02:20,890 --> 00:02:23,420
+The unit is circle, circle, square.
+
+57
+00:02:23,470 --> 00:02:25,660
+That's 3 shapes, not 2!
+
+58
+00:02:25,710 --> 00:02:29,160
+Remember: find the part that repeats exactly.
+
+59
+00:02:29,210 --> 00:02:29,960
+Quick check.
+
+60
+00:02:30,010 --> 00:02:35,150
+What is the repeating unit of circle, circle, square, circle, circle, square?
+
+61
+00:02:35,200 --> 00:02:38,370
+Pause the video and choose.
+
+62
+00:02:38,420 --> 00:02:40,520
+Circle, circle, square!
+
+63
+00:02:40,570 --> 00:02:44,970
+Wallpaper, fabric and floor tiles use repeating patterns.
+
+64
+00:02:45,020 --> 00:02:46,790
+And music has patterns too!
+
+65
+00:02:46,840 --> 00:02:48,000
+Clap, clap, stamp.
+
+66
+00:02:48,050 --> 00:02:49,770
+Clap, clap, stamp!
+
+67
+00:02:49,820 --> 00:02:51,660
+So Mia's 10th bead is red.
+
+68
+00:02:51,710 --> 00:02:56,050
+It starts a new unit after 3 lots of red, blue, blue.
+
+69
+00:02:56,100 --> 00:02:58,410
+What a lovely necklace!
+
+70
+00:02:58,460 --> 00:02:59,380
+Let's remember.
+
+71
+00:02:59,430 --> 00:03:02,770
+A repeating pattern has a unit that repeats.
+
+72
+00:03:02,820 --> 00:03:06,350
+Use the length of the unit to find later items.
+
+73
+00:03:06,400 --> 00:03:10,230
+A symmetrical pattern is the same from either end.
+
+74
+00:03:10,280 --> 00:03:16,470
+Well done, shining star! Now practise lesson 17.2 on Camday.

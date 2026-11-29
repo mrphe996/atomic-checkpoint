@@ -70266,6 +70266,926 @@
    },
    "up": true,
    "burned": true
+  },
+  "16.2": {
+   "src": "media/mv/s3/16-2.mp4",
+   "poster": "media/mv/s3/16-2_poster.jpg",
+   "srt": "media/mv/s3/16-2.srt",
+   "dur": 191.56,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.42,
+     "I'm Waddles."
+    ],
+    [
+     3.36,
+     "Stage 3 Maths."
+    ],
+    [
+     4.47,
+     "Lesson 16.2: Chance experiments."
+    ],
+    [
+     7.79,
+     "Ben says: if I flip a coin 10 times, I'll get exactly 5 heads!"
+    ],
+    [
+     12.88,
+     "Is Ben sure to get 5 heads?"
+    ],
+    [
+     14.75,
+     "Pause the video and choose: yes or no."
+    ],
+    [
+     18.78,
+     "Let's remember."
+    ],
+    [
+     19.79,
+     "A crossed group of tally marks is 5."
+    ],
+    [
+     22.74,
+     "Quick question."
+    ],
+    [
+     23.75,
+     "How many does this tally show?"
+    ],
+    [
+     30.33,
+     "8!"
+    ],
+    [
+     31.65,
+     "In a chance experiment, we try something lots of times, and record each result with a tally."
+    ],
+    [
+     38.1,
+     "Ben flipped his coin 10 times."
+    ],
+    [
+     40.76,
+     "Your turn."
+    ],
+    [
+     41.44,
+     "How many heads did Ben get?"
+    ],
+    [
+     43.27,
+     "Pause the video and answer."
+    ],
+    [
+     46.49,
+     "6 heads!"
+    ],
+    [
+     47.4,
+     "Not 5."
+    ],
+    [
+     48.64,
+     "If Ben flips again, he might get 4 heads, or 7 heads."
+    ],
+    [
+     52.42,
+     "Results change each time!"
+    ],
+    [
+     54.75,
+     "But with lots more flips, heads and tails usually get closer to half each."
+    ],
+    [
+     60.25,
+     "Watch me."
+    ],
+    [
+     60.93,
+     "A spinner landed on red 15 times, and blue only 5 times."
+    ],
+    [
+     65.72,
+     "Red came up much more."
+    ],
+    [
+     67.21,
+     "So the red part of the spinner is probably bigger."
+    ],
+    [
+     71.16,
+     "Let's predict together."
+    ],
+    [
+     72.79,
+     "We flip a coin 20 times."
+    ],
+    [
+     74.5,
+     "About how many heads will we get?"
+    ],
+    [
+     76.85,
+     "Think with me."
+    ],
+    [
+     82.39,
+     "About half."
+    ],
+    [
+     83.25,
+     "So about 10 heads!"
+    ],
+    [
+     84.66,
+     "It might be 9 or 11, and that's OK."
+    ],
+    [
+     87.94,
+     "Your turn."
+    ],
+    [
+     88.67,
+     "A spinner landed on red 15 times and blue 5 times."
+    ],
+    [
+     92.31,
+     "Which part is probably bigger?"
+    ],
+    [
+     94.5,
+     "Pause the video and choose."
+    ],
+    [
+     97.87,
+     "Red!"
+    ],
+    [
+     99.36,
+     "One more."
+    ],
+    [
+     100.01,
+     "You flip a coin 40 times."
+    ],
+    [
+     101.82,
+     "About how many heads?"
+    ],
+    [
+     103.33,
+     "Pause here if you need more time."
+    ],
+    [
+     116.26,
+     "About 20!"
+    ],
+    [
+     117.24,
+     "Half of 40."
+    ],
+    [
+     118.98,
+     "Kiko flipped a coin 10 times and got 7 heads."
+    ],
+    [
+     122.26,
+     "He said: something is wrong, it should be 5!"
+    ],
+    [
+     125.47,
+     "Can you spot the mistake?"
+    ],
+    [
+     131.84,
+     "Nothing is wrong!"
+    ],
+    [
+     133.09,
+     "Results change every time."
+    ],
+    [
+     135.0,
+     "7 heads is quite normal."
+    ],
+    [
+     137.31,
+     "Remember: chance experiments don't give exact results."
+    ],
+    [
+     141.54,
+     "Quick check."
+    ],
+    [
+     142.43,
+     "7 heads in 10 flips: is it normal, or impossible?"
+    ],
+    [
+     146.04,
+     "Pause the video and choose."
+    ],
+    [
+     149.43,
+     "Normal!"
+    ],
+    [
+     151.12,
+     "Game makers test their dice and spinners lots of times, to make sure the games are fair."
+    ],
+    [
+     157.55,
+     "And at a football match, the referee flips a coin to choose who starts."
+    ],
+    [
+     162.31,
+     "It's fair because each side might win!"
+    ],
+    [
+     165.4,
+     "So was Ben sure to get 5 heads?"
+    ],
+    [
+     167.72,
+     "No!"
+    ],
+    [
+     167.95,
+     "He got 6."
+    ],
+    [
+     168.62,
+     "Next time he might get 4, or 7."
+    ],
+    [
+     171.49,
+     "That's chance."
+    ],
+    [
+     172.59,
+     "Exciting!"
+    ],
+    [
+     173.84,
+     "Let's remember."
+    ],
+    [
+     174.85,
+     "In a chance experiment, try lots of times and record with tallies."
+    ],
+    [
+     179.83,
+     "Results change every time."
+    ],
+    [
+     182.25,
+     "A coin lands heads about half the time."
+    ],
+    [
+     185.36,
+     "Well done, shining star! Now practise lesson 16.2 on Camday."
+    ]
+   ],
+   "times": {
+    "16.2-k1": 17.73,
+    "16.2-k2": 45.44,
+    "16.2-k3": 96.82,
+    "16.2-k4": 148.38
+   },
+   "up": true,
+   "burned": true
+  },
+  "17.1": {
+   "src": "media/mv/s3/17-1.mp4",
+   "poster": "media/mv/s3/17-1_poster.jpg",
+   "srt": "media/mv/s3/17-1.srt",
+   "dur": 202.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.36,
+     "I'm Waddles."
+    ],
+    [
+     3.28,
+     "Stage 3 Maths."
+    ],
+    [
+     4.35,
+     "Lesson 17.1: Shape and symmetry."
+    ],
+    [
+     7.59,
+     "Let's make a paper butterfly!"
+    ],
+    [
+     9.55,
+     "Fold a piece of paper."
+    ],
+    [
+     11.03,
+     "Cut half a butterfly along the fold."
+    ],
+    [
+     13.46,
+     "Then open it up."
+    ],
+    [
+     15.08,
+     "Both wings match exactly!"
+    ],
+    [
+     16.77,
+     "Why?"
+    ],
+    [
+     17.04,
+     "Is it because the fold is a line of symmetry, or because the paper is red?"
+    ],
+    [
+     22.02,
+     "Pause the video and choose."
+    ],
+    [
+     25.24,
+     "Let's remember."
+    ],
+    [
+     26.32,
+     "A rectangle has 4 sides and 4 right angles."
+    ],
+    [
+     29.98,
+     "Quick question."
+    ],
+    [
+     31.02,
+     "How many sides does a pentagon have?"
+    ],
+    [
+     38.07,
+     "5!"
+    ],
+    [
+     39.43,
+     "Let's count sides."
+    ],
+    [
+     40.79,
+     "A triangle has 3."
+    ],
+    [
+     42.08,
+     "Squares and rectangles have 4."
+    ],
+    [
+     44.36,
+     "A pentagon has 5."
+    ],
+    [
+     46.19,
+     "An octagon has 8, like a stop sign!"
+    ],
+    [
+     48.63,
+     "And a hexagon, like a honeycomb cell…"
+    ],
+    [
+     51.76,
+     "Your turn."
+    ],
+    [
+     52.45,
+     "How many sides does a hexagon have?"
+    ],
+    [
+     54.85,
+     "Pause the video and answer."
+    ],
+    [
+     58.1,
+     "6 sides!"
+    ],
+    [
+     60.08,
+     "A line of symmetry is a fold line where the two halves match exactly, like the butterfly."
+    ],
+    [
+     66.42,
+     "A square has 4 lines of symmetry: up, across, and two diagonals."
+    ],
+    [
+     70.97,
+     "A rectangle has only 2."
+    ],
+    [
+     73.16,
+     "Watch me check the letter A."
+    ],
+    [
+     75.05,
+     "If I fold it down the middle, the two halves match."
+    ],
+    [
+     78.5,
+     "So A has 1 line of symmetry."
+    ],
+    [
+     80.95,
+     "The letter F?"
+    ],
+    [
+     81.86,
+     "No fold makes the halves match."
+    ],
+    [
+     84.02,
+     "So F has 0 lines of symmetry."
+    ],
+    [
+     86.6,
+     "Let's check the letter H together."
+    ],
+    [
+     88.87,
+     "Fold it up and down… the halves match!"
+    ],
+    [
+     91.42,
+     "Now fold it across… they match too!"
+    ],
+    [
+     93.76,
+     "How many lines?"
+    ],
+    [
+     94.76,
+     "Think with me."
+    ],
+    [
+     100.25,
+     "2 lines of symmetry!"
+    ],
+    [
+     102.59,
+     "Your turn."
+    ],
+    [
+     103.27,
+     "How many lines of symmetry does the letter A have?"
+    ],
+    [
+     106.65,
+     "Pause the video and answer."
+    ],
+    [
+     109.87,
+     "1 line."
+    ],
+    [
+     110.41,
+     "Straight down the middle."
+    ],
+    [
+     112.86,
+     "One more."
+    ],
+    [
+     113.46,
+     "Half a heart is drawn next to a mirror line."
+    ],
+    [
+     116.38,
+     "What do you get when you draw the other half?"
+    ],
+    [
+     119.37,
+     "Pause here if you need more time."
+    ],
+    [
+     132.12,
+     "A whole heart!"
+    ],
+    [
+     134.19,
+     "Kiko said a rectangle has 4 lines of symmetry, just like a square."
+    ],
+    [
+     138.75,
+     "Can you spot the mistake?"
+    ],
+    [
+     145.02,
+     "If we fold a rectangle on the diagonal, the halves don't match!"
+    ],
+    [
+     149.29,
+     "A rectangle has only 2 lines: up and across."
+    ],
+    [
+     152.81,
+     "Remember: test each fold."
+    ],
+    [
+     154.52,
+     "Do the halves match?"
+    ],
+    [
+     156.44,
+     "Quick check."
+    ],
+    [
+     157.26,
+     "How many lines of symmetry does a rectangle have?"
+    ],
+    [
+     160.6,
+     "Pause the video and answer."
+    ],
+    [
+     163.85,
+     "2!"
+    ],
+    [
+     165.29,
+     "Symmetry is all around us."
+    ],
+    [
+     167.09,
+     "Butterflies, leaves and faces are symmetrical."
+    ],
+    [
+     170.83,
+     "Lots of buildings and logos are symmetrical too."
+    ],
+    [
+     174.08,
+     "Look for symmetry on your way home!"
+    ],
+    [
+     177.01,
+     "So, why do the wings match?"
+    ],
+    [
+     178.8,
+     "Because the fold is a line of symmetry!"
+    ],
+    [
+     181.93,
+     "Now make your own!"
+    ],
+    [
+     184.14,
+     "Let's remember."
+    ],
+    [
+     185.11,
+     "A line of symmetry is a fold where the two halves match exactly."
+    ],
+    [
+     189.82,
+     "A square has 4 lines."
+    ],
+    [
+     191.42,
+     "A rectangle has 2."
+    ],
+    [
+     193.33,
+     "Some shapes and letters have none."
+    ],
+    [
+     196.05,
+     "Well done, shining star! Now practise lesson 17.1 on Camday."
+    ]
+   ],
+   "times": {
+    "17.1-k1": 24.19,
+    "17.1-k2": 57.05,
+    "17.1-k3": 108.82,
+    "17.1-k4": 162.8
+   },
+   "up": true,
+   "burned": true
+  },
+  "17.2": {
+   "src": "media/mv/s3/17-2.mp4",
+   "poster": "media/mv/s3/17-2_poster.jpg",
+   "srt": "media/mv/s3/17-2.srt",
+   "dur": 196.52,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.38,
+     "I'm Waddles."
+    ],
+    [
+     3.32,
+     "Stage 3 Maths."
+    ],
+    [
+     4.4,
+     "Lesson 17.2: Pattern and symmetry."
+    ],
+    [
+     7.84,
+     "Mia is making a necklace."
+    ],
+    [
+     9.47,
+     "Red, blue, blue."
+    ],
+    [
+     10.52,
+     "Red, blue, blue."
+    ],
+    [
+     12.11,
+     "What colour will the 10th bead be?"
+    ],
+    [
+     14.58,
+     "Pause the video and choose: red or blue."
+    ],
+    [
+     18.88,
+     "Let's remember counting in threes."
+    ],
+    [
+     21.8,
+     "3, 6, 9, 12."
+    ],
+    [
+     23.38,
+     "Quick question."
+    ],
+    [
+     24.63,
+     "3, 6, 9."
+    ],
+    [
+     25.29,
+     "What comes next?"
+    ],
+    [
+     31.17,
+     "12!"
+    ],
+    [
+     32.84,
+     "A repeating pattern has a part that repeats."
+    ],
+    [
+     35.75,
+     "We call it the repeating unit."
+    ],
+    [
+     37.74,
+     "Here it's red, blue, blue."
+    ],
+    [
+     40.01,
+     "Your turn."
+    ],
+    [
+     40.7,
+     "How many beads are in the repeating unit?"
+    ],
+    [
+     43.54,
+     "Pause the video and answer."
+    ],
+    [
+     46.81,
+     "3 beads!"
+    ],
+    [
+     47.42,
+     "So beads 3, 6 and 9 are blue, at the end of each unit."
+    ],
+    [
+     51.55,
+     "Bead 10 starts a new unit."
+    ],
+    [
+     53.54,
+     "It's red!"
+    ],
+    [
+     54.78,
+     "A pattern can also be symmetrical."
+    ],
+    [
+     57.02,
+     "It's the same on both sides of a mirror line."
+    ],
+    [
+     59.98,
+     "Red, yellow, blue, yellow, red."
+    ],
+    [
+     62.57,
+     "Read it from either end, and it's the same!"
+    ],
+    [
+     65.92,
+     "Watch me find the 12th bead."
+    ],
+    [
+     68.16,
+     "The unit has 3 beads."
+    ],
+    [
+     69.84,
+     "12 is in the 3 times table."
+    ],
+    [
+     72.56,
+     "So the 12th bead is at the end of a unit."
+    ],
+    [
+     75.53,
+     "It's blue!"
+    ],
+    [
+     76.8,
+     "Let's finish this pattern together, so it's symmetrical."
+    ],
+    [
+     80.59,
+     "Red, yellow, blue, and two more."
+    ],
+    [
+     82.76,
+     "Blue is the middle."
+    ],
+    [
+     84.6,
+     "What goes on the other side of blue?"
+    ],
+    [
+     86.93,
+     "Think with me."
+    ],
+    [
+     92.39,
+     "Yellow, then red!"
+    ],
+    [
+     93.5,
+     "Red, yellow, blue, yellow, red."
+    ],
+    [
+     96.08,
+     "Your turn."
+    ],
+    [
+     96.8,
+     "Red, blue, blue, repeating."
+    ],
+    [
+     98.72,
+     "What colour is the 12th bead?"
+    ],
+    [
+     100.78,
+     "Pause the video and choose."
+    ],
+    [
+     104.11,
+     "Blue."
+    ],
+    [
+     105.65,
+     "One more."
+    ],
+    [
+     106.27,
+     "The pattern is red, blue, red, blue."
+    ],
+    [
+     108.74,
+     "What colour is the 7th bead?"
+    ],
+    [
+     110.67,
+     "Pause here if you need more time."
+    ],
+    [
+     123.49,
+     "Red!"
+    ],
+    [
+     123.82,
+     "The odd beads are red: 1, 3, 5, 7."
+    ],
+    [
+     127.17,
+     "Here's a pattern: circle, circle, square, circle, circle, square."
+    ],
+    [
+     131.52,
+     "Kiko said the repeating unit is circle, square."
+    ],
+    [
+     134.67,
+     "Can you spot the mistake?"
+    ],
+    [
+     140.89,
+     "The unit is circle, circle, square."
+    ],
+    [
+     143.47,
+     "That's 3 shapes, not 2!"
+    ],
+    [
+     145.71,
+     "Remember: find the part that repeats exactly."
+    ],
+    [
+     149.21,
+     "Quick check."
+    ],
+    [
+     150.01,
+     "What is the repeating unit of circle, circle, square, circle, circle, square?"
+    ],
+    [
+     155.2,
+     "Pause the video and choose."
+    ],
+    [
+     158.42,
+     "Circle, circle, square!"
+    ],
+    [
+     160.57,
+     "Wallpaper, fabric and floor tiles use repeating patterns."
+    ],
+    [
+     165.02,
+     "And music has patterns too!"
+    ],
+    [
+     166.84,
+     "Clap, clap, stamp."
+    ],
+    [
+     168.05,
+     "Clap, clap, stamp!"
+    ],
+    [
+     169.82,
+     "So Mia's 10th bead is red."
+    ],
+    [
+     171.71,
+     "It starts a new unit after 3 lots of red, blue, blue."
+    ],
+    [
+     176.1,
+     "What a lovely necklace!"
+    ],
+    [
+     178.46,
+     "Let's remember."
+    ],
+    [
+     179.43,
+     "A repeating pattern has a unit that repeats."
+    ],
+    [
+     182.82,
+     "Use the length of the unit to find later items."
+    ],
+    [
+     186.4,
+     "A symmetrical pattern is the same from either end."
+    ],
+    [
+     190.28,
+     "Well done, shining star! Now practise lesson 17.2 on Camday."
+    ]
+   ],
+   "times": {
+    "17.2-k1": 17.83,
+    "17.2-k2": 45.76,
+    "17.2-k3": 103.06,
+    "17.2-k4": 157.37
+   },
+   "up": true,
+   "burned": true
   }
  }
 }

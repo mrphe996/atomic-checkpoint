@@ -1,0 +1,275 @@
+1
+00:00:00,600 --> 00:00:02,370
+You are a shining star!
+
+2
+00:00:02,420 --> 00:00:03,310
+I'm Waddles.
+
+3
+00:00:03,360 --> 00:00:04,420
+Stage 3 Maths.
+
+4
+00:00:04,470 --> 00:00:07,740
+Lesson 16.2: Chance experiments.
+
+5
+00:00:07,790 --> 00:00:12,830
+Ben says: if I flip a coin 10 times, I'll get exactly 5 heads!
+
+6
+00:00:12,880 --> 00:00:14,700
+Is Ben sure to get 5 heads?
+
+7
+00:00:14,750 --> 00:00:18,730
+Pause the video and choose: yes or no.
+
+8
+00:00:18,780 --> 00:00:19,740
+Let's remember.
+
+9
+00:00:19,790 --> 00:00:22,690
+A crossed group of tally marks is 5.
+
+10
+00:00:22,740 --> 00:00:23,700
+Quick question.
+
+11
+00:00:23,750 --> 00:00:30,280
+How many does this tally show?
+
+12
+00:00:30,330 --> 00:00:31,600
+8!
+
+13
+00:00:31,650 --> 00:00:38,050
+In a chance experiment, we try something lots of times, and record each result with a tally.
+
+14
+00:00:38,100 --> 00:00:40,710
+Ben flipped his coin 10 times.
+
+15
+00:00:40,760 --> 00:00:41,390
+Your turn.
+
+16
+00:00:41,440 --> 00:00:43,220
+How many heads did Ben get?
+
+17
+00:00:43,270 --> 00:00:46,440
+Pause the video and answer.
+
+18
+00:00:46,490 --> 00:00:47,350
+6 heads!
+
+19
+00:00:47,400 --> 00:00:48,590
+Not 5.
+
+20
+00:00:48,640 --> 00:00:52,370
+If Ben flips again, he might get 4 heads, or 7 heads.
+
+21
+00:00:52,420 --> 00:00:54,700
+Results change each time!
+
+22
+00:00:54,750 --> 00:01:00,200
+But with lots more flips, heads and tails usually get closer to half each.
+
+23
+00:01:00,250 --> 00:01:00,880
+Watch me.
+
+24
+00:01:00,930 --> 00:01:05,670
+A spinner landed on red 15 times, and blue only 5 times.
+
+25
+00:01:05,720 --> 00:01:07,160
+Red came up much more.
+
+26
+00:01:07,210 --> 00:01:11,110
+So the red part of the spinner is probably bigger.
+
+27
+00:01:11,160 --> 00:01:12,740
+Let's predict together.
+
+28
+00:01:12,790 --> 00:01:14,450
+We flip a coin 20 times.
+
+29
+00:01:14,500 --> 00:01:16,800
+About how many heads will we get?
+
+30
+00:01:16,850 --> 00:01:22,340
+Think with me.
+
+31
+00:01:22,390 --> 00:01:23,200
+About half.
+
+32
+00:01:23,250 --> 00:01:24,610
+So about 10 heads!
+
+33
+00:01:24,660 --> 00:01:27,890
+It might be 9 or 11, and that's OK.
+
+34
+00:01:27,940 --> 00:01:28,620
+Your turn.
+
+35
+00:01:28,670 --> 00:01:32,260
+A spinner landed on red 15 times and blue 5 times.
+
+36
+00:01:32,310 --> 00:01:34,450
+Which part is probably bigger?
+
+37
+00:01:34,500 --> 00:01:37,820
+Pause the video and choose.
+
+38
+00:01:37,870 --> 00:01:39,310
+Red!
+
+39
+00:01:39,360 --> 00:01:39,960
+One more.
+
+40
+00:01:40,010 --> 00:01:41,770
+You flip a coin 40 times.
+
+41
+00:01:41,820 --> 00:01:43,280
+About how many heads?
+
+42
+00:01:43,330 --> 00:01:56,210
+Pause here if you need more time.
+
+43
+00:01:56,260 --> 00:01:57,190
+About 20!
+
+44
+00:01:57,240 --> 00:01:58,930
+Half of 40.
+
+45
+00:01:58,980 --> 00:02:02,210
+Kiko flipped a coin 10 times and got 7 heads.
+
+46
+00:02:02,260 --> 00:02:05,420
+He said: something is wrong, it should be 5!
+
+47
+00:02:05,470 --> 00:02:11,790
+Can you spot the mistake?
+
+48
+00:02:11,840 --> 00:02:13,040
+Nothing is wrong!
+
+49
+00:02:13,090 --> 00:02:14,950
+Results change every time.
+
+50
+00:02:15,000 --> 00:02:17,260
+7 heads is quite normal.
+
+51
+00:02:17,310 --> 00:02:21,490
+Remember: chance experiments don't give exact results.
+
+52
+00:02:21,540 --> 00:02:22,380
+Quick check.
+
+53
+00:02:22,430 --> 00:02:25,990
+7 heads in 10 flips: is it normal, or impossible?
+
+54
+00:02:26,040 --> 00:02:29,380
+Pause the video and choose.
+
+55
+00:02:29,430 --> 00:02:31,070
+Normal!
+
+56
+00:02:31,120 --> 00:02:37,500
+Game makers test their dice and spinners lots of times, to make sure the games are fair.
+
+57
+00:02:37,550 --> 00:02:42,260
+And at a football match, the referee flips a coin to choose who starts.
+
+58
+00:02:42,310 --> 00:02:45,350
+It's fair because each side might win!
+
+59
+00:02:45,400 --> 00:02:47,670
+So was Ben sure to get 5 heads?
+
+60
+00:02:47,720 --> 00:02:47,900
+No!
+
+61
+00:02:47,950 --> 00:02:48,570
+He got 6.
+
+62
+00:02:48,620 --> 00:02:51,440
+Next time he might get 4, or 7.
+
+63
+00:02:51,490 --> 00:02:52,540
+That's chance.
+
+64
+00:02:52,590 --> 00:02:53,790
+Exciting!
+
+65
+00:02:53,840 --> 00:02:54,800
+Let's remember.
+
+66
+00:02:54,850 --> 00:02:59,780
+In a chance experiment, try lots of times and record with tallies.
+
+67
+00:02:59,830 --> 00:03:02,200
+Results change every time.
+
+68
+00:03:02,250 --> 00:03:05,310
+A coin lands heads about half the time.
+
+69
+00:03:05,360 --> 00:03:11,510
+Well done, shining star! Now practise lesson 16.2 on Camday.
