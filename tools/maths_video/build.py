@@ -99,6 +99,12 @@ def timeline(stage, unit, sec):
             start = put(k, (PAUSE_GAP if st.get("pause") else GAP) + st.get("wait", 0))   # wait: thinking time after a question
             caps += split_caption(st["say"], start, dur[k])
             if st.get("pause"): stops[st["pause"]] = round(start + dur[k] + 0.35, 2)
+            vis = [a for a in st.get("do", []) if a.get("a") in ("text", "big", "math", "emoji", "fig", "table", "tf", "clk", "pie", "poly", "bal")]
+            for a in st.get("do", []):
+                if stage <= 2 and len(vis) > 1 and a in vis and "at" not in a and "on" not in a and a.get("html"):   # several things on one line: each comes in with its words
+                    w = next((w for w in re.findall(r"[A-Za-z']{4,}|\d+", re.sub(r"<[^>]+>|\*\*", "", a["html"])) if re.search(r"\b" + re.escape(w.lower()) + r"\b", st["say"].lower())), None)
+                    if w: a["on"] = w
+                sync(a, st["say"], dur[k])
             steps.append(dict(st, start=round(start, 3), dur=dur[k])); k += 1
         for a, b in zip(steps, steps[1:]): a["next"] = b["start"]
         out.append(dict(sc, steps=steps, start=steps[0]["start"] - 0.25, end=steps[-1]["start"] + steps[-1]["dur"] + GAP))
@@ -111,9 +117,24 @@ def timeline(stage, unit, sec):
     outro_start = t; put(k, 0.4); total = round(t + 1.2, 2)
     caps.append([round(outro_start, 2), paragraphs(stage, unit, sec)[-1]])
     spec = dict(stageLabel=f"Stage {stage} Mathematics", lessonId=sec, lessonTitle=s["title"], introEnd=intro_end, outroStart=outro_start - 0.3,
-                total=total, scenes=out, guide=10 + stage if stage <= 6 else None, talk=[[round(t0, 3), loudness(c)] for t0, c in pieces] if stage <= 6 else [],
+                total=total, scenes=out, guide=10 + stage if stage <= 6 else None, pointer=stage <= 2, talk=[[round(t0, 3), loudness(c)] for t0, c in pieces] if stage <= 6 else [],
                 hello="You are a shining star! ⭐" if stage <= 6 else None, caps=caps if stage <= 6 else [], bye="Well done, shining star!" if stage <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
     return spec, pieces, caps, stops, s
+
+
+def sync(a, say, dur):
+    """on="word": the action starts when that word is said; each=[words]: one item per word (counting); times are
+    estimated from the word's place in the sentence (the voice reads at an even pace)"""
+    low, frac = say.lower(), lambda i: round(dur * i / len(say), 2)
+    def find(w, i=0):
+        m = re.compile(r"(?<![\w])" + re.escape(w.lower()) + r"(?![\w])").search(low, i)
+        assert m, (w, say); return m.start()
+    if "on" in a: a["at"] = max(0.15, frac(find(a["on"])) - 0.1)
+    if "each" in a:
+        i, seq = find(a["on"]) if "on" in a else 0, []
+        for w in a["each"]:
+            i = find(w, i); seq.append(max(0, round(frac(i) - a.get("at", 0.15), 2))); i += len(w)
+        a["seq"] = seq
 
 
 def music(level, secs):

@@ -1,0 +1,195 @@
+1
+00:00:00,600 --> 00:00:02,970
+You are a shining star!
+
+2
+00:00:03,020 --> 00:00:04,020
+I'm Spike.
+
+3
+00:00:04,070 --> 00:00:05,490
+Stage 1 Maths.
+
+4
+00:00:05,540 --> 00:00:09,020
+Lesson 3.1: Adding groups.
+
+5
+00:00:09,070 --> 00:00:10,810
+Sam has 3 toy cars.
+
+6
+00:00:10,860 --> 00:00:13,710
+His friend brings 2 more.
+
+7
+00:00:13,760 --> 00:00:16,440
+How many cars are there altogether?
+
+8
+00:00:16,490 --> 00:00:18,530
+Adding puts groups together.
+
+9
+00:00:18,580 --> 00:00:21,170
+We find how many altogether.
+
+10
+00:00:21,220 --> 00:00:24,650
+3 apples and 2 apples make 5 apples.
+
+11
+00:00:24,700 --> 00:00:27,820
+We write 3 plus 2 equals 5.
+
+12
+00:00:27,870 --> 00:00:28,730
+Your turn.
+
+13
+00:00:28,780 --> 00:00:30,280
+What is 4 plus 2?
+
+14
+00:00:30,330 --> 00:00:34,140
+Pause the video and choose.
+
+15
+00:00:34,190 --> 00:00:34,400
+6!
+
+16
+00:00:34,450 --> 00:00:39,240
+4 stars and 2 stars make 6 stars.
+
+17
+00:00:39,290 --> 00:00:40,520
+Here is a quick way.
+
+18
+00:00:40,570 --> 00:00:43,620
+Start at the bigger number and count on.
+
+19
+00:00:43,670 --> 00:00:46,630
+For 6 plus 3, say 6.
+
+20
+00:00:46,680 --> 00:00:50,050
+Then count 7, 8, 9.
+
+21
+00:00:50,100 --> 00:00:53,240
+So 6 plus 3 is 9.
+
+22
+00:00:53,290 --> 00:00:56,210
+Let's do one together.
+
+23
+00:00:56,260 --> 00:00:57,420
+5 plus 2.
+
+24
+00:00:57,470 --> 00:00:58,900
+Start at 5.
+
+25
+00:00:58,950 --> 00:01:04,740
+Count on with me.
+
+26
+00:01:04,790 --> 00:01:05,660
+6, 7.
+
+27
+00:01:05,710 --> 00:01:09,350
+So 5 plus 2 is 7!
+
+28
+00:01:09,400 --> 00:01:10,200
+Your turn.
+
+29
+00:01:10,250 --> 00:01:12,430
+Start at 7 and count on 2.
+
+30
+00:01:12,480 --> 00:01:13,970
+Where do you land?
+
+31
+00:01:14,020 --> 00:01:17,690
+Pause the video and choose.
+
+32
+00:01:17,740 --> 00:01:18,190
+9!
+
+33
+00:01:18,240 --> 00:01:22,020
+7, then 8, 9.
+
+34
+00:01:22,070 --> 00:01:24,770
+Kiko worked out 4 plus 3.
+
+35
+00:01:24,820 --> 00:01:28,740
+He said 4, 5, 6, so the answer is 6.
+
+36
+00:01:28,790 --> 00:01:35,040
+Can you spot the mistake?
+
+37
+00:01:35,090 --> 00:01:37,960
+Kiko counted the 4 again!
+
+38
+00:01:38,010 --> 00:01:42,280
+Start at 4, then count on 3: 5, 6, 7.
+
+39
+00:01:42,330 --> 00:01:44,700
+The answer is 7.
+
+40
+00:01:44,750 --> 00:01:46,260
+We add every day.
+
+41
+00:01:46,310 --> 00:01:51,490
+2 red balloons and 3 blue balloons make 5 balloons.
+
+42
+00:01:51,540 --> 00:01:55,710
+And 1 cat and 1 more cat make 2 cats!
+
+43
+00:01:55,760 --> 00:01:59,710
+So how many cars has Sam got now?
+
+44
+00:01:59,760 --> 00:02:01,280
+3 and 2 more.
+
+45
+00:02:01,330 --> 00:02:02,680
+5 cars!
+
+46
+00:02:02,730 --> 00:02:04,020
+Let's remember.
+
+47
+00:02:04,070 --> 00:02:07,060
+Adding puts groups together.
+
+48
+00:02:07,110 --> 00:02:09,970
+Start at the bigger number and count on.
+
+49
+00:02:10,020 --> 00:02:17,630
+Well done, shining star! Now practise lesson 3.1 on Camday.

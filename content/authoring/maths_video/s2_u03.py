@@ -1,0 +1,65 @@
+# -*- coding: utf-8 -*-
+"""Stage 2 · Unit 3 lesson videos (Camday's own script, spoken by Clawdia). Helpers and layout rules: prim.py.
+Emoji layout: one emoji is about 1.25 × its size wide."""
+from maths_video.prim import *
+
+VIDEOS = {}
+
+VIDEOS["3.1"] = [
+    SC("story", "Party bags",
+       S("Mia makes 3 party bags. She puts 5 sweets in each bag.", EMO("🛍️", 100, 180, 80, on="3 party"), EMO("🛍️", 360, 180, 80, on="3 party"), EMO("🛍️", 620, 180, 80, on="3 party"), EMO("🍬🍬🍬🍬🍬", 80, 280, 36, on="5 sweets", seq=0.1), EMO("🍬🍬🍬🍬🍬", 340, 280, 36, on="each bag", seq=0.1), EMO("🍬🍬🍬🍬🍬", 600, 280, 36, on="each bag", seq=0.1)),
+       S("How many sweets is that altogether?", T("How many sweets?", x=100, y=380))),
+    SC("idea", "Groups of the same size",
+       S("3 groups of 5 is 5 plus 5 plus 5. That is 15.", EMO("🍬🍬🍬🍬🍬", 100, 180, 44, id="g1", on="3 groups"), EMO("🍬🍬🍬🍬🍬", 100, 250, 44, id="g2", on="3 groups"), EMO("🍬🍬🍬🍬🍬", 100, 320, 44, id="g3", on="3 groups"), RING("g1", on="5 plus", out=0.9), RING("g2", on="plus 5 plus", out=0.9), RING("g3", on="plus 5.", out=0.9), MATH("5 + 5 + 5 = 15", x=480, y=200, on="5 plus")),
+       S("We write 3 times 5 equals 15. The groups must be equal.", MATH("3 × 5 = 15", x=480, y=290, color=GREEN, on="We write"), T("groups must be **equal**", x=480, y=370, on="equal")),
+       S("Your turn. 4 groups of 2 is… Pause the video and choose.", pause="3.1-k1", do=[PAUSE("4 groups of 2 is…")]),
+       S("8! 2, 4, 6, 8.", EMO("🧦🧦", 100, 440, 44, on="2,"), EMO("🧦🧦", 240, 440, 44, on="4,"), EMO("🧦🧦", 380, 440, 44, on="6,"), EMO("🧦🧦", 520, 440, 44, on="8."), MATH("4 × 2 = 8", x=720, y=440, color=GREEN, on="8."))),
+    SC("idea", "Count in steps",
+       S("To find 6 times 5, count in 5s six times: 5, 10, 15, 20, 25, 30.", NL("n", 0, 30, every=5), *[JUMP("n", v - 5, v, on=f"{v}{',' if v < 30 else '.'}") for v in (5, 10, 15, 20, 25, 30)], EMO("🖐️🖐️🖐️🖐️🖐️🖐️", 100, 190, 52, each=["5,", "10,", "15,", "20,", "25,", "30."], count=True)),
+       S("So 6 times 5 is 30.", MATH("6 × 5 = 30", x=560, y=200, color=GREEN))),
+    SC("wedo", "Together",
+       S("Let's do one together. 7 times 10. Count in 10s with me.", MATH("7 × 10", x=100, y=190), wait=2),
+       S("10, 20, 30, 40, 50, 60, 70. So 7 times 10 is 70!", EMO("🔟🔟🔟🔟🔟🔟🔟", 100, 270, 52, each=["10,", "20,", "30,", "40,", "50,", "60,", "70."], count=True), MATH("7 × 10 = 70", x=100, y=390, color=GREEN, on="So 7"))),
+    SC("youtry", "Your turn",
+       S("Your turn. What is 7 times 10? Pause the video and choose.", pause="3.1-k2", do=[PAUSE("7 × 10 = ?")]),
+       S("70! 7 tens make 70.", EMO("🔟🔟🔟🔟🔟🔟🔟", 100, 200, 52, seq=0.15), B("70", x=600, y=200, color=GREEN, on="make 70"))),
+    SC("error", "Spot the mistake",
+       S("Kiko says these are 3 groups of 4. Can you spot the mistake?", EMO("🍎🍎🍎🍎", 100, 180, 44, on="3 groups"), EMO("🍎🍎", 100, 250, 44, on="3 groups"), EMO("🍎🍎🍎🍎🍎", 100, 320, 44, id="u", on="3 groups"), T("Kiko: 3 groups of 4", x=480, y=240, id="bad", on="Kiko"), wait=3),
+       S("The groups are not equal! Groups must be the same size to multiply.", CROSS("bad"), RING("u", on="not equal", color=RED), T("Groups must be **equal**.", x=480, y=330, color=RED, on="same size"))),
+    SC("life", "In real life",
+       S("Equal groups are everywhere. A pack has 4 yoghurts. 2 packs have 8 yoghurts.", EMO("🥛🥛🥛🥛", 100, 190, 52, on="4 yoghurts", seq=0.12), EMO("🥛🥛🥛🥛", 100, 260, 52, on="2 packs", seq=0.12), MATH("2 × 4 = 8", x=480, y=220, on="have 8")),
+       S("And every week has 7 days!", T("1 week = **7** days", x=100, y=370, on="7 days"))),
+    SC("story", "Back to the party",
+       S("So how many sweets did Mia use? 3 groups of 5. 15 sweets!", EMO("🍬🍬🍬🍬🍬", 100, 190, 44, id="a"), EMO("🍬🍬🍬🍬🍬", 100, 250, 44, id="b"), EMO("🍬🍬🍬🍬🍬", 100, 310, 44, id="c"), RING("a", on="3 groups", out=1), RING("b", on="of 5", out=1), RING("c", on="15", color=GREEN), MATH("3 × 5 = 15", x=480, y=240, color=GREEN, on="15"))),
+    SC("summary", "Remember",
+       S("Let's remember. Equal groups can be multiplied.", T("**Equal groups**: 3 groups of 5 = 3 × 5", x=100, y=190)),
+       S("Count in steps to find the answer.", T("5, 10, 15 → 3 × 5 = 15", x=100, y=270))),
+]
+
+VIDEOS["3.2"] = [
+    SC("story", "Sharing cookies",
+       S("Two friends have 10 cookies. They want to share them fairly.", EMO("🧒", 100, 190, 72, on="Two friends"), EMO("👧", 700, 190, 72, on="Two friends"), EMO("🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪", 160, 320, 44, on="10 cookies", seq=0.08)),
+       S("How many cookies does each friend get?", T("How many each?", x=100, y=420))),
+    SC("idea", "Sharing equally",
+       S("Division shares things equally. Let's share 12 sweets between 2 children.", EMO("🧒", 100, 190, 72), EMO("👧", 640, 190, 72), *[EMO("🍬", 300 + (i % 6) * 50, 300 + (i // 6) * 50, 40, id=f"s{i}") for i in range(12)]),
+       S("One for you, one for me… Each gets 6. We write 12 divided by 2 equals 6.", *[MOVE(f"s{i}", (100 if i % 2 == 0 else 640) + (i // 2 % 3) * 50 - (300 + (i % 6) * 50), 290 + (i // 2 // 3) * 50 - (300 + (i // 6) * 50), on=("One for you" if i < 2 else "Each gets"), dur=0.5) for i in range(12)], MATH("12 ÷ 2 = 6", x=100, y=440, color=GREEN, on="We write")),
+       S("Your turn. Share 10 cookies between 2 plates. How many on each plate? Pause the video and choose.", pause="3.2-k1", do=[PAUSE("Share 10 cookies equally between 2 plates. How many on each plate?")]),
+       S("5! 5 and 5 make 10.", EMO("🍪🍪🍪🍪🍪", 100, 500, 40, on="5!", seq=0.1), EMO("🍪🍪🍪🍪🍪", 420, 500, 40, on="and 5", seq=0.1), MATH("10 ÷ 2 = 5", x=740, y=490, color=GREEN))),
+    SC("idea", "Odd and even",
+       S("Even numbers can be shared into 2 equal groups. 6 is even: 3 and 3.", EMO("⚫⚫⚫", 100, 190, 48, on="6 is", seq=0.15), EMO("⚫⚫⚫", 100, 250, 48, on="3 and 3", seq=0.15), T("**even**: 2, 4, 6, 8, 10", x=480, y=210, on="Even")),
+       S("Odd numbers have one left over. 7 is odd: 3 and 3, and 1 left over.", EMO("⚫⚫⚫", 100, 330, 48, on="7 is", seq=0.15), EMO("⚫⚫⚫", 100, 390, 48, on="3 and 3", seq=0.15), EMO("🔴", 300, 360, 48, id="r", on="1 left"), RING("r", on="left over", color=RED), T("**odd**: 1, 3, 5, 7, 9", x=480, y=350, on="Odd"))),
+    SC("youtry", "Your turn",
+       S("Your turn. Is 7 odd or even? Pause the video and choose.", pause="3.2-k2", do=[PAUSE("Is 7 odd or even?")]),
+       S("Odd! One is left over.", EMO("⚫⚫⚫", 100, 200, 48), EMO("⚫⚫⚫", 100, 260, 48), EMO("🔴", 300, 230, 48, id="r"), RING("r", on="One", color=RED), B("odd", x=480, y=210, color=GREEN))),
+    SC("error", "Spot the mistake",
+       S("Kiko says 15 is even, because it has a 1 in it. Can you spot the mistake?", B("15", x=100, y=190, id="n"), T("Kiko: even", x=300, y=200, id="bad", on="Kiko"), wait=3),
+       S("Look at the ones digit! It is 5. Numbers ending in 5 are odd.", CROSS("bad"), RING(x=128, y=186, w=34, h=60, on="ones digit", pad=8), T("ends in **1, 3, 5, 7, 9** → odd", x=100, y=320, on="Numbers ending"))),
+    SC("life", "In real life",
+       S("We share every day. 8 slices of pizza for 4 friends is 2 slices each.", EMO("🍕🍕🍕🍕🍕🍕🍕🍕", 100, 190, 44, on="8 slices", seq=0.08), EMO("🧒👧👦🧒", 100, 270, 56, on="4 friends", seq=0.15), MATH("8 ÷ 4 = 2", x=560, y=220, on="2 slices")),
+       S("And odd socks have no partner!", EMO("🧦🧦", 100, 370, 56, on="socks"), EMO("🧦", 260, 370, 56, id="o", on="odd"), RING("o", on="no partner", color=RED))),
+    SC("story", "Back to the cookies",
+       S("So how many cookies does each friend get? 10 divided by 2 is 5. 5 cookies each!", EMO("🧒", 100, 190, 72), EMO("👧", 560, 190, 72), EMO("🍪🍪🍪🍪🍪", 100, 300, 44, on="10 divided", seq=0.1), EMO("🍪🍪🍪🍪🍪", 520, 300, 44, on="by 2", seq=0.1), MATH("10 ÷ 2 = 5", x=100, y=420, color=GREEN, on="5 cookies"))),
+    SC("summary", "Remember",
+       S("Let's remember. Division shares things equally.", T("**Division** shares equally: 12 ÷ 2 = 6", x=100, y=190)),
+       S("Even numbers share into 2 equal groups. Odd numbers have 1 left over.", T("**even**: 2, 4, 6…", x=100, y=270, on="Even"), T("**odd**: 1, 3, 5…", x=420, y=270, on="Odd"))),
+]

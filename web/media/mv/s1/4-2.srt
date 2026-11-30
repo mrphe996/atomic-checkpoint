@@ -1,0 +1,171 @@
+1
+00:00:00,600 --> 00:00:02,960
+You are a shining star!
+
+2
+00:00:03,010 --> 00:00:04,010
+I'm Spike.
+
+3
+00:00:04,060 --> 00:00:05,470
+Stage 1 Maths.
+
+4
+00:00:05,520 --> 00:00:09,100
+Lesson 4.2: How many more?.
+
+5
+00:00:09,150 --> 00:00:11,780
+Tom has a tank with 3 fish.
+
+6
+00:00:11,830 --> 00:00:15,010
+Ana has a tank with 7 fish.
+
+7
+00:00:15,060 --> 00:00:17,660
+How many more fish does Ana have?
+
+8
+00:00:17,710 --> 00:00:21,320
+To find how many more, line up the two groups.
+
+9
+00:00:21,370 --> 00:00:26,230
+Count the fish with no partner: 1, 2, 3, 4.
+
+10
+00:00:26,280 --> 00:00:27,940
+Ana has 4 more.
+
+11
+00:00:27,990 --> 00:00:31,120
+That is the difference.
+
+12
+00:00:31,170 --> 00:00:32,110
+Your turn.
+
+13
+00:00:32,160 --> 00:00:33,890
+3 fish and 7 fish.
+
+14
+00:00:33,940 --> 00:00:37,250
+How many more in the second group?
+
+15
+00:00:37,300 --> 00:00:41,320
+Pause the video and choose.
+
+16
+00:00:41,370 --> 00:00:42,500
+4 more.
+
+17
+00:00:42,550 --> 00:00:46,240
+7 take away 3 is 4.
+
+18
+00:00:46,290 --> 00:00:49,980
+Adding and taking away are partners.
+
+19
+00:00:50,030 --> 00:00:52,300
+If 4 plus 3 is 7…
+
+20
+00:00:52,350 --> 00:00:58,000
+then 7 take away 3 is 4, and 7 take away 4 is 3.
+
+21
+00:00:58,050 --> 00:01:00,080
+Let's do one together.
+
+22
+00:01:00,130 --> 00:01:01,400
+5 plus 1 is 6.
+
+23
+00:01:01,450 --> 00:01:08,260
+So 6 take away 1 is… Think with me.
+
+24
+00:01:08,310 --> 00:01:08,490
+5!
+
+25
+00:01:08,540 --> 00:01:12,000
+The partner fact helps us.
+
+26
+00:01:12,050 --> 00:01:12,940
+Your turn.
+
+27
+00:01:12,990 --> 00:01:14,250
+4 plus 3 is 7.
+
+28
+00:01:14,300 --> 00:01:17,150
+Which subtraction is also true?
+
+29
+00:01:17,200 --> 00:01:21,080
+Pause the video and choose.
+
+30
+00:01:21,130 --> 00:01:23,310
+7 take away 3 is 4.
+
+31
+00:01:23,360 --> 00:01:27,740
+Start with the biggest number, 7.
+
+32
+00:01:27,790 --> 00:01:30,640
+Kiko wrote 3 take away 7 is 4.
+
+33
+00:01:30,690 --> 00:01:36,610
+Can you spot the mistake?
+
+34
+00:01:36,660 --> 00:01:38,570
+We cannot take 7 from 3!
+
+35
+00:01:38,620 --> 00:01:43,270
+The biggest number comes first: 7 take away 3 is 4.
+
+36
+00:01:43,320 --> 00:01:46,480
+We find the difference when we play.
+
+37
+00:01:46,530 --> 00:01:48,170
+You scored 5 goals.
+
+38
+00:01:48,220 --> 00:01:50,590
+Your friend scored 3.
+
+39
+00:01:50,640 --> 00:01:52,850
+You scored 2 more goals!
+
+40
+00:01:52,900 --> 00:01:53,870
+Let's remember.
+
+41
+00:01:53,920 --> 00:01:58,090
+Line up the groups and count the ones with no partner.
+
+42
+00:01:58,140 --> 00:02:01,760
+Adding and taking away are partners.
+
+43
+00:02:01,810 --> 00:02:08,950
+Well done, shining star! Now practise lesson 4.2 on Camday.

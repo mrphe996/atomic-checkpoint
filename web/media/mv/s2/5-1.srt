@@ -1,0 +1,155 @@
+1
+00:00:00,600 --> 00:00:03,250
+You are a shining star!
+
+2
+00:00:03,300 --> 00:00:04,670
+I'm Clawdia.
+
+3
+00:00:04,720 --> 00:00:06,310
+Stage 2 Maths.
+
+4
+00:00:06,360 --> 00:00:09,700
+Lesson 5.1: 2D shapes.
+
+5
+00:00:09,750 --> 00:00:13,210
+On the way to school, Ben sees road signs.
+
+6
+00:00:13,260 --> 00:00:15,760
+A stop sign has 8 sides!
+
+7
+00:00:15,810 --> 00:00:18,750
+Let's learn about sides and vertices.
+
+8
+00:00:18,800 --> 00:00:20,490
+A side is a straight line.
+
+9
+00:00:20,540 --> 00:00:23,860
+A vertex is a corner where two sides meet.
+
+10
+00:00:23,910 --> 00:00:27,990
+A pentagon has 5 sides and 5 vertices.
+
+11
+00:00:28,040 --> 00:00:30,440
+A hexagon has 6 sides.
+
+12
+00:00:30,490 --> 00:00:33,540
+An octagon has 8 sides.
+
+13
+00:00:33,590 --> 00:00:34,300
+Your turn.
+
+14
+00:00:34,350 --> 00:00:37,030
+How many sides does this shape have?
+
+15
+00:00:37,080 --> 00:00:40,480
+Pause the video and choose.
+
+16
+00:00:40,530 --> 00:00:41,380
+6 sides!
+
+17
+00:00:41,430 --> 00:00:43,730
+It is a hexagon.
+
+18
+00:00:43,780 --> 00:00:47,590
+Watch me count the sides of a hexagon.
+
+19
+00:00:47,640 --> 00:00:53,920
+I mark where I start, then count round: 1, 2, 3, 4, 5, 6.
+
+20
+00:00:53,970 --> 00:00:55,680
+Back at the start.
+
+21
+00:00:55,730 --> 00:00:57,010
+6 sides!
+
+22
+00:00:57,060 --> 00:00:57,800
+Your turn.
+
+23
+00:00:57,850 --> 00:00:59,290
+What is this shape?
+
+24
+00:00:59,340 --> 00:01:02,800
+Pause the video and choose.
+
+25
+00:01:02,850 --> 00:01:03,870
+A pentagon!
+
+26
+00:01:03,920 --> 00:01:05,870
+It has 5 sides.
+
+27
+00:01:05,920 --> 00:01:09,280
+Kiko counted the sides of a pentagon and got 6.
+
+28
+00:01:09,330 --> 00:01:14,640
+Can you spot the mistake?
+
+29
+00:01:14,690 --> 00:01:16,640
+Kiko counted one side twice!
+
+30
+00:01:16,690 --> 00:01:20,470
+Mark where you start so you know when to stop.
+
+31
+00:01:20,520 --> 00:01:22,360
+Shapes are all around us.
+
+32
+00:01:22,410 --> 00:01:25,340
+A honeycomb is made of hexagons.
+
+33
+00:01:25,390 --> 00:01:28,290
+And a stop sign is an octagon!
+
+34
+00:01:28,340 --> 00:01:29,390
+Let's remember.
+
+35
+00:01:29,440 --> 00:01:33,020
+A vertex is a corner where two sides meet.
+
+36
+00:01:33,070 --> 00:01:35,440
+Pentagon: 5 sides.
+
+37
+00:01:35,490 --> 00:01:37,730
+Hexagon: 6 sides.
+
+38
+00:01:37,780 --> 00:01:40,570
+Octagon: 8 sides.
+
+39
+00:01:40,620 --> 00:01:47,430
+Well done, shining star! Now practise lesson 5.1 on Camday.

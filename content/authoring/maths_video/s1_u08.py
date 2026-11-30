@@ -1,0 +1,66 @@
+# -*- coding: utf-8 -*-
+"""Stage 1 · Unit 8 lesson videos (Camday's own script, spoken by Spike). Helpers and layout rules: prim.py.
+Emoji layout: one emoji is about 1.25 × its size wide."""
+from maths_video.prim import *
+
+VIDEOS = {}
+
+VIDEOS["8.1"] = [
+    SC("story", "Sharing a pizza",
+       S("Two friends want to share one pizza fairly. How can they cut it?", EMO("🧒", 100, 200, 80, on="Two friends"), EMO("👧", 760, 200, 80, on="Two friends"), PIE("p", 330, 150, (1,), r=120, base="#F7C873", on="one pizza")),
+       S("Let's learn about halves.", T("Share it fairly", x=100, y=440))),
+    SC("idea", "A half",
+       S("A half is one of two equal parts. Cut the pizza into two parts the same size.", PIE("p", 100, 150, (1, 1), r=130, base="#F7C873"), SPLIT("p", 30, on="Cut"), SHADE("p", 0, on="one of")),
+       S("Each part is a half. Each friend gets half!", T("one of **2 equal** parts = a **half**", x=480, y=220, color=GREEN, on="Each part"), EMO("🧒", 480, 320, 70, on="Each friend"), EMO("👧", 620, 320, 70, on="gets half"))),
+    SC("youtry", "Your turn",
+       S("Your turn. Does the shaded part show a half? Pause the video and choose.", pause="8.1-k1", do=[PAUSE("Does the shaded part show a half?")]),
+       S("Yes! The two parts are the same size.", PIE("p", 100, 150, (1, 1), r=130, shade=(0,)), SPLIT("p", 30, on="two parts"), T("Yes – 2 equal parts", x=480, y=220, color=GREEN, on="same size"))),
+    SC("ido", "Watch me: half of 6",
+       S("Watch me find half of 6 apples. I share them into 2 equal groups.", EMO("🍎", 300, 190, 72, id="a1"), EMO("🍎", 390, 190, 72, id="a2"), EMO("🍎", 480, 190, 72, id="a3"), EMO("🍎", 570, 190, 72, id="a4"), EMO("🍎", 660, 190, 72, id="a5"), EMO("🍎", 750, 190, 72, id="a6"),
+         MOVE("a1", -200, 130, on="share", dur=0.6), MOVE("a2", 270, 130, on="share", dur=0.6), MOVE("a3", -290, 130, on="2 equal", dur=0.6), MOVE("a4", 180, 130, on="2 equal", dur=0.6), MOVE("a5", -380, 130, on="groups", dur=0.6), MOVE("a6", 90, 130, on="groups", dur=0.6)),
+       S("3 in each group. Half of 6 is 3.", RING(x=90, y=310, w=290, h=90, on="3 in", color=BLUE), RING(x=650, y=310, w=290, h=90, on="each group", color=BLUE), B("half of 6 = 3", x=100, y=440, color=GREEN, on="Half of"))),
+    SC("error", "Spot the mistake",
+       S("Kiko cut a cake into a big piece and a small piece. He says they are halves. Is he right?", PIE("p", 100, 150, (3, 1), r=130, base="#F5D0E0"), SPLIT("p", 30, on="cut"), SHADE("p", 0, on="big piece"), SHADE("p", 1, on="small piece"), T("Kiko: halves", x=480, y=220, id="bad", on="He says"), wait=3),
+       S("No! Halves must be equal. These parts are not the same size.", CROSS("bad"), T("Halves must be **equal**.", x=480, y=310, color=RED, on="Halves"))),
+    SC("idea", "Repeating patterns",
+       S("A pattern repeats. Red, blue, red, blue, red.", EMO("🔴🔵🔴🔵🔴", 100, 200, 72, each=["Red", "blue", "red", "blue", "red."])),
+       S("Find the part that repeats: red, blue. Then say what comes next.", RING(x=92, y=192, w=184, h=92, on="repeats:", color=GREEN), RING(x=272, y=192, w=184, h=92, on="red, blue.", color=GREEN), T("next?", x=560, y=220, on="what comes"))),
+    SC("youtry", "Your turn",
+       S("Your turn. What comes next? Pause the video and choose.", pause="8.1-k2", do=[PAUSE("What comes next? 🔴 🔵 🔴 🔵 🔴 ?")]),
+       S("Blue! Red, blue, red, blue, red, blue.", EMO("🔴🔵🔴🔵🔴🔵", 100, 200, 72, each=["Red,", "blue,", "red,", "blue,", "red,", "blue."]), T("next: **🔵**", x=100, y=330, color=GREEN, on="red, blue."))),
+    SC("life", "In real life",
+       S("We see patterns everywhere. Stripes on a zebra go black, white, black, white.", EMO("🦓", 100, 190, 90, on="zebra"), EMO("⬛⬜⬛⬜", 260, 210, 56, each=["black,", "white,", "black,", "white."])),
+       S("And we share fairly when we cut a sandwich in half!", PIE("s", 100, 310, (1, 1), r=70, base="#F3D9A4", on="sandwich"), SPLIT("s", 18, on="cut"), T("2 equal halves", x=280, y=360, on="in half"))),
+    SC("summary", "Remember",
+       S("Let's remember. A half is one of two equal parts.", T("A **half** = 1 of 2 **equal** parts.", x=100, y=190), PIE("p", 700, 160, (1, 1), r=80, on="half"), SHADE("p", 0, on="one of")),
+       S("A pattern repeats. Find the part that repeats.", T("A **pattern** repeats.", x=100, y=300), EMO("🔴🔵🔴🔵", 100, 370, 56, each=["pattern", "repeats", "part", "repeats."]))),
+]
+
+VIDEOS["8.2"] = [
+    SC("story", "The fruit vote",
+       S("Class 1 votes for their favourite fruit: apples, bananas or grapes.", EMO("🙋🙋‍♀️🙋‍♂️", 600, 190, 72, on="votes", seq=0.2), EMO("🍎", 100, 190, 80, on="apples"), EMO("🍌", 260, 190, 80, on="bananas"), EMO("🍇", 420, 190, 80, on="grapes")),
+       S("Which fruit is the most popular? Let's find out.", T("Which is the **most** popular?", x=100, y=330))),
+    SC("idea", "Sorting",
+       S("We can sort things into groups that are the same in some way, like colour, shape or size.", EMO("🔴", 300, 190, 60, id="o1"), EMO("🔵", 380, 190, 60, id="o2"), EMO("🔴", 460, 190, 60, id="o3"), EMO("🔵", 540, 190, 60, id="o4"), EMO("🔴", 620, 190, 60, id="o5"),
+         MOVE("o1", -200, 130, on="sort"), MOVE("o3", -280, 130, on="groups"), MOVE("o5", -360, 130, on="same"), MOVE("o2", 220, 130, on="colour"), MOVE("o4", 220, 130, on="shape"), T("red", x=120, y=420, on="colour"), T("blue", x=620, y=420, on="colour"))),
+    SC("wedo", "Together",
+       S("Let's sort together. Apple, strawberry, cherry and banana. Three are red. Which one is not?", EMO("🍎🍓🍒🍌", 100, 190, 80, id="fr"), COUNT("fr", "Apple", "strawberry", "cherry", "banana", count=False), wait=3),
+       S("The banana! It is yellow. The others are red.", RING(x=390, y=180, w=100, h=100, on="banana", color=RED), T("🍌 is not red", x=100, y=320, color=GREEN, on="yellow")),
+       S("Your turn. Which one does not belong with apple, strawberry and cherry? Pause the video and choose.", pause="8.2-k1", do=[PAUSE("Which one does NOT belong with 🍎 🍓 🍒?")]),
+       S("The banana. The tomato is red, so it can join the red group!", EMO("🍅", 700, 290, 80, id="tm", on="tomato"), MOVE("tm", -600, 0, on="join"), T("🍅 is red too", x=240, y=310, on="join"))),
+    SC("idea", "Pictograms",
+       S("A pictogram uses pictures to show how many. Each picture is one child's vote.", T("🍎", x=100, y=190), EMO("🍎🍎🍎🍎🍎", 180, 180, 52, on="pictures", seq=0.15), T("🍌", x=100, y=260), EMO("🍌🍌🍌", 180, 250, 52, on="show", seq=0.15), T("🍇", x=100, y=330), EMO("🍇🍇🍇🍇🍇🍇", 180, 320, 52, on="Each picture", seq=0.15, id="gr")),
+       S("The longest row has the most. Grapes are the most popular!", RING("gr", on="longest", color=GREEN), T("**grapes**: the most", x=600, y=330, color=GREEN, on="Grapes"))),
+    SC("youtry", "Your turn",
+       S("Your turn. How many children chose apples? Pause the video and choose.", pause="8.2-k2", do=[PAUSE("🍎 = apples. How many children chose apples?")]),
+       S("5! Count the apples: 1, 2, 3, 4, 5.", EMO("🍎🍎🍎🍎🍎", 100, 200, 60, each=["1,", "2,", "3,", "4,", "5."], count=True), B("5", x=500, y=200, color=GREEN, on="5."))),
+    SC("error", "Spot the mistake",
+       S("Kiko says bananas are the most popular, because bananas are long. Is he right?", T("Kiko: bananas win", x=100, y=190, id="bad"), EMO("🍌", 400, 180, 80, on="long", id="bn"), MOVE("bn", 0, 0, rot=-30, on="long", dur=0.5), wait=3),
+       S("No! We count the pictures. Bananas have only 3. Grapes have 6.", CROSS("bad"), EMO("🍌🍌🍌", 100, 290, 52, each=["Bananas", "only", "3."], count=True), EMO("🍇🍇🍇🍇🍇🍇", 100, 380, 52, on="Grapes", seq=0.15, count=True), T("Count the pictures: **6** grapes", x=500, y=380, color=GREEN, on="Grapes"))),
+    SC("life", "In real life",
+       S("We sort every day. We put socks in one drawer and T-shirts in another.", EMO("🗄️", 100, 260, 90), EMO("🗄️", 300, 260, 90), EMO("🧦", 500, 160, 64, id="s1"), EMO("👕", 580, 160, 64, id="t1"), EMO("🧦", 660, 160, 64, id="s2"), MOVE("s1", -390, 120, on="socks"), MOVE("s2", -550, 130, on="socks"), MOVE("t1", -260, 120, on="T-shirts")),
+       S("And a class can make a pictogram of their favourite pets!", EMO("🐶🐶🐶", 520, 300, 52, on="pictogram", seq=0.15), EMO("🐱🐱", 520, 360, 52, on="favourite", seq=0.15), EMO("🐰🐰🐰🐰", 520, 420, 52, on="pets", seq=0.15))),
+    SC("summary", "Remember",
+       S("Let's remember. We sort things into groups that are the same in some way.", T("**Sort** into groups.", x=100, y=190), EMO("🔴🔴", 100, 260, 52, on="groups"), EMO("🔵🔵", 300, 260, 52, on="same")),
+       S("In a pictogram, the longest row has the most.", T("Longest row = **most**.", x=100, y=360), EMO("🍇🍇🍇🍇", 100, 430, 44, id="l", on="pictogram"), RING("l", on="longest", color=GREEN))),
+]

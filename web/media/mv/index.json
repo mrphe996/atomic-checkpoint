@@ -71187,5 +71187,5701 @@
    "up": true,
    "burned": true
   }
+ },
+ "1": {
+  "1.1": {
+   "src": "media/mv/s1/1-1.mp4",
+   "poster": "media/mv/s1/1-1_poster.jpg",
+   "srt": "media/mv/s1/1-1.srt",
+   "dur": 131.68,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.33,
+     "I'm Spike."
+    ],
+    [
+     4.52,
+     "Stage 1 Maths."
+    ],
+    [
+     6.18,
+     "Lesson 1.1: Counting to 10."
+    ],
+    [
+     10.18,
+     "Ben picks apples from a tree."
+    ],
+    [
+     12.45,
+     "Look at his basket!"
+    ],
+    [
+     14.48,
+     "How many apples has he got?"
+    ],
+    [
+     16.51,
+     "Let's find out."
+    ],
+    [
+     18.19,
+     "When we count, we touch each apple once."
+    ],
+    [
+     21.59,
+     "And we say one number for each one."
+    ],
+    [
+     25.11,
+     "One, two, three, four, five."
+    ],
+    [
+     29.55,
+     "The last number we say tells us how many."
+    ],
+    [
+     33.73,
+     "Ben has 5 apples!"
+    ],
+    [
+     36.01,
+     "Your turn."
+    ],
+    [
+     36.76,
+     "How many apples are there?"
+    ],
+    [
+     38.71,
+     "Pause the video and choose."
+    ],
+    [
+     42.13,
+     "This is a ten frame."
+    ],
+    [
+     44.13,
+     "It has two rows of 5 boxes."
+    ],
+    [
+     47.38,
+     "A full row is 5."
+    ],
+    [
+     48.91,
+     "A full frame is 10."
+    ],
+    [
+     51.29,
+     "Watch me."
+    ],
+    [
+     51.99,
+     "Here is a ten frame with some dots."
+    ],
+    [
+     55.26,
+     "The top row is full."
+    ],
+    [
+     57.3,
+     "That is 5."
+    ],
+    [
+     58.32,
+     "Then 6, 7 in the next row."
+    ],
+    [
+     61.53,
+     "So there are 7 dots."
+    ],
+    [
+     63.94,
+     "Let's count together."
+    ],
+    [
+     65.56,
+     "How many stars?"
+    ],
+    [
+     66.72,
+     "Count with me."
+    ],
+    [
+     71.36,
+     "One, two, three, four, five, six, seven, eight."
+    ],
+    [
+     75.15,
+     "8 stars!"
+    ],
+    [
+     76.35,
+     "Your turn."
+    ],
+    [
+     77.05,
+     "How many dots are in the ten frame?"
+    ],
+    [
+     79.5,
+     "Pause the video and choose."
+    ],
+    [
+     82.79,
+     "7!"
+    ],
+    [
+     83.04,
+     "A full row of 5, and 2 more."
+    ],
+    [
+     87.0,
+     "My friend Kiko counted these ducks."
+    ],
+    [
+     89.74,
+     "He said 4."
+    ],
+    [
+     90.52,
+     "Can you spot the mistake?"
+    ],
+    [
+     96.03,
+     "Kiko counted one duck twice!"
+    ],
+    [
+     98.58,
+     "There are only 3 ducks."
+    ],
+    [
+     101.23,
+     "Tip: move each one to a line as you count it."
+    ],
+    [
+     105.41,
+     "We count every day."
+    ],
+    [
+     107.15,
+     "We count our fingers."
+    ],
+    [
+     109.61,
+     "We count the cars on the road, and the cupcakes at a party!"
+    ],
+    [
+     113.94,
+     "Let's remember."
+    ],
+    [
+     115.16,
+     "Touch each one once and say one number for each."
+    ],
+    [
+     119.61,
+     "The last number tells us how many."
+    ],
+    [
+     122.2,
+     "A full ten frame is 10."
+    ],
+    [
+     124.51,
+     "Well done, shining star! Now practise lesson 1.1 on Camday."
+    ]
+   ],
+   "times": {
+    "1.1-k1": 41.08,
+    "1.1-k2": 81.74
+   },
+   "up": true,
+   "burned": true
+  },
+  "1.2": {
+   "src": "media/mv/s1/1-2.mp4",
+   "poster": "media/mv/s1/1-2_poster.jpg",
+   "srt": "media/mv/s1/1-2.srt",
+   "dur": 122.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.36,
+     "I'm Spike."
+    ],
+    [
+     4.56,
+     "Stage 1 Maths."
+    ],
+    [
+     6.23,
+     "Lesson 1.2: More, less and order."
+    ],
+    [
+     10.99,
+     "Here are some dogs."
+    ],
+    [
+     12.41,
+     "And here are some bones."
+    ],
+    [
+     14.21,
+     "Does every dog get a bone?"
+    ],
+    [
+     16.71,
+     "Let's find out."
+    ],
+    [
+     18.47,
+     "One more than a number is the next number when we count."
+    ],
+    [
+     22.73,
+     "One more than 6 is 7."
+    ],
+    [
+     24.87,
+     "One less is the number just before."
+    ],
+    [
+     27.99,
+     "One less than 6 is 5."
+    ],
+    [
+     30.41,
+     "Your turn."
+    ],
+    [
+     31.2,
+     "What is one more than 4?"
+    ],
+    [
+     33.11,
+     "Pause the video and choose."
+    ],
+    [
+     36.66,
+     "5!"
+    ],
+    [
+     36.95,
+     "The next number after 4 is 5."
+    ],
+    [
+     41.69,
+     "Watch me."
+    ],
+    [
+     42.53,
+     "I give each dog one bone."
+    ],
+    [
+     45.39,
+     "Two dogs have no bone."
+    ],
+    [
+     46.98,
+     "So there are more dogs."
+    ],
+    [
+     48.65,
+     "There are fewer bones."
+    ],
+    [
+     50.8,
+     "Let's do one together."
+    ],
+    [
+     52.9,
+     "Which is bigger, 3 or 8?"
+    ],
+    [
+     55.2,
+     "Think about counting."
+    ],
+    [
+     60.76,
+     "We say 8 after 3 when we count."
+    ],
+    [
+     64.45,
+     "So 8 is bigger!"
+    ],
+    [
+     66.78,
+     "Your turn."
+    ],
+    [
+     67.77,
+     "Which number is larger, 3 or 8?"
+    ],
+    [
+     70.84,
+     "Pause the video and choose."
+    ],
+    [
+     74.91,
+     "8 is larger."
+    ],
+    [
+     76.3,
+     "Well done!"
+    ],
+    [
+     78.0,
+     "Kiko says 3 elephants are more than 5 mice, because elephants are big."
+    ],
+    [
+     82.99,
+     "Is he right?"
+    ],
+    [
+     87.39,
+     "No!"
+    ],
+    [
+     87.71,
+     "We count, we do not look at the size."
+    ],
+    [
+     91.59,
+     "5 is more than 3."
+    ],
+    [
+     93.38,
+     "There are more mice."
+    ],
+    [
+     96.03,
+     "At a party, we check there is one cup for each friend."
+    ],
+    [
+     100.43,
+     "And if a friend comes late, we need one more cup!"
+    ],
+    [
+     104.14,
+     "Let's remember."
+    ],
+    [
+     105.27,
+     "One more is the next number."
+    ],
+    [
+     107.37,
+     "One less is the number before."
+    ],
+    [
+     110.17,
+     "To compare, count."
+    ],
+    [
+     111.92,
+     "Do not look at the size."
+    ],
+    [
+     114.81,
+     "Well done, shining star! Now practise lesson 1.2 on Camday."
+    ]
+   ],
+   "times": {
+    "1.2-k1": 35.61,
+    "1.2-k2": 73.86
+   },
+   "up": true,
+   "burned": true
+  },
+  "2.2": {
+   "src": "media/mv/s1/2-2.mp4",
+   "poster": "media/mv/s1/2-2_poster.jpg",
+   "srt": "media/mv/s1/2-2.srt",
+   "dur": 107.92,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.15,
+     "I'm Spike."
+    ],
+    [
+     4.26,
+     "Stage 1 Maths."
+    ],
+    [
+     5.82,
+     "Lesson 2.2: Order to 20 and positions."
+    ],
+    [
+     10.84,
+     "The animals are having a race!"
+    ],
+    [
+     13.12,
+     "Who will win?"
+    ],
+    [
+     14.65,
+     "Let's learn about order and positions."
+    ],
+    [
+     18.26,
+     "On a number line, the numbers get bigger as we go right."
+    ],
+    [
+     22.42,
+     "18 is bigger than 12, because it is further along."
+    ],
+    [
+     26.48,
+     "Your turn."
+    ],
+    [
+     27.64,
+     "Which is larger, 12 or 18?"
+    ],
+    [
+     30.65,
+     "Pause the video and choose."
+    ],
+    [
+     35.18,
+     "18!"
+    ],
+    [
+     35.44,
+     "It is further right on the number line."
+    ],
+    [
+     39.48,
+     "In a race, the winner is first."
+    ],
+    [
+     42.18,
+     "Next is second."
+    ],
+    [
+     43.48,
+     "Then third."
+    ],
+    [
+     44.99,
+     "After third come fourth and fifth."
+    ],
+    [
+     47.57,
+     "Watch me."
+    ],
+    [
+     48.41,
+     "The dog is first in the line."
+    ],
+    [
+     51.13,
+     "I point and count: first, second."
+    ],
+    [
+     54.76,
+     "Your turn."
+    ],
+    [
+     55.53,
+     "The dog is first."
+    ],
+    [
+     56.82,
+     "Which animal is third?"
+    ],
+    [
+     58.5,
+     "Pause the video and choose."
+    ],
+    [
+     61.96,
+     "The rabbit!"
+    ],
+    [
+     63.21,
+     "Dog first, cat second, rabbit third."
+    ],
+    [
+     67.85,
+     "Kiko says 9 is bigger than 15, because 9 is a big digit."
+    ],
+    [
+     72.68,
+     "Is he right?"
+    ],
+    [
+     77.27,
+     "No!"
+    ],
+    [
+     77.59,
+     "15 is further along the number line."
+    ],
+    [
+     81.41,
+     "15 is bigger."
+    ],
+    [
+     83.34,
+     "We use order every day."
+    ],
+    [
+     84.93,
+     "Who is first in the lunch line?"
+    ],
+    [
+     87.62,
+     "And on sports day, the winner gets a gold medal!"
+    ],
+    [
+     91.61,
+     "Let's remember."
+    ],
+    [
+     92.64,
+     "Numbers get bigger as we go right on the number line."
+    ],
+    [
+     96.82,
+     "First, second, third, fourth, fifth tell us the order."
+    ],
+    [
+     100.81,
+     "Well done, shining star! Now practise lesson 2.2 on Camday."
+    ]
+   ],
+   "times": {
+    "2.2-k1": 34.13,
+    "2.2-k2": 60.91
+   },
+   "up": true,
+   "burned": true
+  },
+  "2.1": {
+   "src": "media/mv/s1/2-1.mp4",
+   "poster": "media/mv/s1/2-1_poster.jpg",
+   "srt": "media/mv/s1/2-1.srt",
+   "dur": 124.2,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.4,
+     "I'm Spike."
+    ],
+    [
+     4.62,
+     "Stage 1 Maths."
+    ],
+    [
+     6.32,
+     "Lesson 2.1: Teen numbers."
+    ],
+    [
+     10.17,
+     "Lily finds shells on the beach."
+    ],
+    [
+     12.68,
+     "She has a lot of shells!"
+    ],
+    [
+     15.18,
+     "How many shells has she got?"
+    ],
+    [
+     17.24,
+     "Let's find out."
+    ],
+    [
+     18.89,
+     "First, let's remember."
+    ],
+    [
+     20.82,
+     "A full ten frame is 10."
+    ],
+    [
+     23.39,
+     "Teen numbers are ten and some more."
+    ],
+    [
+     26.56,
+     "13 is ten and three."
+    ],
+    [
+     28.92,
+     "One frame is full."
+    ],
+    [
+     30.61,
+     "That is ten."
+    ],
+    [
+     31.73,
+     "Then 3 more."
+    ],
+    [
+     33.4,
+     "Your turn."
+    ],
+    [
+     34.24,
+     "How many dots are there?"
+    ],
+    [
+     36.25,
+     "One frame is full."
+    ],
+    [
+     37.76,
+     "Pause the video and choose."
+    ],
+    [
+     41.42,
+     "13!"
+    ],
+    [
+     41.85,
+     "Ten and 3 more."
+    ],
+    [
+     44.54,
+     "Look at 14."
+    ],
+    [
+     45.61,
+     "The 1 means one ten."
+    ],
+    [
+     47.56,
+     "The 4 means four ones."
+    ],
+    [
+     50.25,
+     "So fourteen is ten and four."
+    ],
+    [
+     52.74,
+     "Watch me."
+    ],
+    [
+     54.23,
+     "Ten and seven more."
+    ],
+    [
+     57.37,
+     "I start at ten and count on: 11, 12, 13, 14, 15, 16, 17."
+    ],
+    [
+     67.19,
+     "Ten and seven is 17."
+    ],
+    [
+     70.34,
+     "Your turn."
+    ],
+    [
+     71.22,
+     "Ten and six more is… Pause the video and choose."
+    ],
+    [
+     76.88,
+     "16!"
+    ],
+    [
+     77.23,
+     "Ten and six is sixteen."
+    ],
+    [
+     80.43,
+     "Kiko wrote ten and six as 61."
+    ],
+    [
+     82.95,
+     "Can you spot the mistake?"
+    ],
+    [
+     88.68,
+     "The ten comes first!"
+    ],
+    [
+     90.69,
+     "The 1 goes first, then the 6."
+    ],
+    [
+     93.6,
+     "It is 16."
+    ],
+    [
+     95.06,
+     "Teen numbers are everywhere."
+    ],
+    [
+     97.64,
+     "A box has 12 eggs."
+    ],
+    [
+     99.86,
+     "And a big sister can be 15 years old!"
+    ],
+    [
+     103.3,
+     "So how many shells has Lily got?"
+    ],
+    [
+     106.25,
+     "Ten and 3 more."
+    ],
+    [
+     107.64,
+     "13 shells!"
+    ],
+    [
+     109.11,
+     "Let's remember."
+    ],
+    [
+     110.29,
+     "Teen numbers are ten and some more."
+    ],
+    [
+     113.59,
+     "The 1 in 14 means one ten."
+    ],
+    [
+     116.81,
+     "Well done, shining star! Now practise lesson 2.1 on Camday."
+    ]
+   ],
+   "times": {
+    "2.1-k1": 40.37,
+    "2.1-k2": 75.83
+   },
+   "up": true,
+   "burned": true
+  },
+  "3.2": {
+   "src": "media/mv/s1/3-2.mp4",
+   "poster": "media/mv/s1/3-2_poster.jpg",
+   "srt": "media/mv/s1/3-2.srt",
+   "dur": 112.08,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.05,
+     "I'm Spike."
+    ],
+    [
+     4.11,
+     "Stage 1 Maths."
+    ],
+    [
+     5.6,
+     "Lesson 3.2: Number bonds and doubles."
+    ],
+    [
+     10.34,
+     "Two leaves have ladybirds."
+    ],
+    [
+     12.46,
+     "Each leaf has 3 ladybirds!"
+    ],
+    [
+     15.12,
+     "How many ladybirds are there altogether?"
+    ],
+    [
+     18.04,
+     "Pairs that make 10 are number bonds to 10."
+    ],
+    [
+     21.38,
+     "Here are 6 dots on a ten frame."
+    ],
+    [
+     24.39,
+     "4 boxes are empty."
+    ],
+    [
+     26.4,
+     "So 6 and 4 make 10."
+    ],
+    [
+     29.08,
+     "Your turn."
+    ],
+    [
+     30.04,
+     "6 plus what makes 10?"
+    ],
+    [
+     32.05,
+     "Pause the video and choose."
+    ],
+    [
+     36.03,
+     "4!"
+    ],
+    [
+     36.21,
+     "The empty boxes show the other part."
+    ],
+    [
+     40.05,
+     "A double adds a number to itself."
+    ],
+    [
+     43.29,
+     "Double 3 is 3 plus 3."
+    ],
+    [
+     45.9,
+     "3 plus 3 is 6."
+    ],
+    [
+     47.63,
+     "So there are 6 ladybirds!"
+    ],
+    [
+     51.25,
+     "Let's do one together."
+    ],
+    [
+     53.14,
+     "Double 2."
+    ],
+    [
+     53.91,
+     "Hold up 2 fingers on each hand."
+    ],
+    [
+     60.11,
+     "2 plus 2 is 4."
+    ],
+    [
+     62.35,
+     "Double 2 is 4!"
+    ],
+    [
+     65.14,
+     "Your turn."
+    ],
+    [
+     66.06,
+     "Double 4 is… Pause the video and choose."
+    ],
+    [
+     71.14,
+     "8!"
+    ],
+    [
+     71.52,
+     "4 plus 4 is 8."
+    ],
+    [
+     74.73,
+     "Kiko says double 5 is 7."
+    ],
+    [
+     76.66,
+     "Can you spot the mistake?"
+    ],
+    [
+     82.22,
+     "Double 5 is 5 plus 5."
+    ],
+    [
+     84.59,
+     "That is 10, like two hands!"
+    ],
+    [
+     88.18,
+     "We see doubles all the time."
+    ],
+    [
+     90.46,
+     "A pair of shoes is double 1."
+    ],
+    [
+     93.28,
+     "And an egg box can hold double 6."
+    ],
+    [
+     95.85,
+     "That makes 12!"
+    ],
+    [
+     97.49,
+     "Let's remember."
+    ],
+    [
+     98.68,
+     "Pairs that make 10 are number bonds to 10."
+    ],
+    [
+     102.58,
+     "A double adds a number to itself."
+    ],
+    [
+     105.07,
+     "Well done, shining star! Now practise lesson 3.2 on Camday."
+    ]
+   ],
+   "times": {
+    "3.2-k1": 34.98,
+    "3.2-k2": 70.09
+   },
+   "up": true,
+   "burned": true
+  },
+  "3.1": {
+   "src": "media/mv/s1/3-1.mp4",
+   "poster": "media/mv/s1/3-1_poster.jpg",
+   "srt": "media/mv/s1/3-1.srt",
+   "dur": 137.68,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.02,
+     "I'm Spike."
+    ],
+    [
+     4.07,
+     "Stage 1 Maths."
+    ],
+    [
+     5.54,
+     "Lesson 3.1: Adding groups."
+    ],
+    [
+     9.07,
+     "Sam has 3 toy cars."
+    ],
+    [
+     10.86,
+     "His friend brings 2 more."
+    ],
+    [
+     13.76,
+     "How many cars are there altogether?"
+    ],
+    [
+     16.49,
+     "Adding puts groups together."
+    ],
+    [
+     18.58,
+     "We find how many altogether."
+    ],
+    [
+     21.22,
+     "3 apples and 2 apples make 5 apples."
+    ],
+    [
+     24.7,
+     "We write 3 plus 2 equals 5."
+    ],
+    [
+     27.87,
+     "Your turn."
+    ],
+    [
+     28.78,
+     "What is 4 plus 2?"
+    ],
+    [
+     30.33,
+     "Pause the video and choose."
+    ],
+    [
+     34.19,
+     "6!"
+    ],
+    [
+     34.45,
+     "4 stars and 2 stars make 6 stars."
+    ],
+    [
+     39.29,
+     "Here is a quick way."
+    ],
+    [
+     40.57,
+     "Start at the bigger number and count on."
+    ],
+    [
+     43.67,
+     "For 6 plus 3, say 6."
+    ],
+    [
+     46.68,
+     "Then count 7, 8, 9."
+    ],
+    [
+     50.1,
+     "So 6 plus 3 is 9."
+    ],
+    [
+     53.29,
+     "Let's do one together."
+    ],
+    [
+     56.26,
+     "5 plus 2."
+    ],
+    [
+     57.47,
+     "Start at 5."
+    ],
+    [
+     58.95,
+     "Count on with me."
+    ],
+    [
+     64.79,
+     "6, 7."
+    ],
+    [
+     65.71,
+     "So 5 plus 2 is 7!"
+    ],
+    [
+     69.4,
+     "Your turn."
+    ],
+    [
+     70.25,
+     "Start at 7 and count on 2."
+    ],
+    [
+     72.48,
+     "Where do you land?"
+    ],
+    [
+     74.02,
+     "Pause the video and choose."
+    ],
+    [
+     77.74,
+     "9!"
+    ],
+    [
+     78.24,
+     "7, then 8, 9."
+    ],
+    [
+     82.07,
+     "Kiko worked out 4 plus 3."
+    ],
+    [
+     84.82,
+     "He said 4, 5, 6, so the answer is 6."
+    ],
+    [
+     88.79,
+     "Can you spot the mistake?"
+    ],
+    [
+     95.09,
+     "Kiko counted the 4 again!"
+    ],
+    [
+     98.01,
+     "Start at 4, then count on 3: 5, 6, 7."
+    ],
+    [
+     102.33,
+     "The answer is 7."
+    ],
+    [
+     104.75,
+     "We add every day."
+    ],
+    [
+     106.31,
+     "2 red balloons and 3 blue balloons make 5 balloons."
+    ],
+    [
+     111.54,
+     "And 1 cat and 1 more cat make 2 cats!"
+    ],
+    [
+     115.76,
+     "So how many cars has Sam got now?"
+    ],
+    [
+     119.76,
+     "3 and 2 more."
+    ],
+    [
+     121.33,
+     "5 cars!"
+    ],
+    [
+     122.73,
+     "Let's remember."
+    ],
+    [
+     124.07,
+     "Adding puts groups together."
+    ],
+    [
+     127.11,
+     "Start at the bigger number and count on."
+    ],
+    [
+     130.02,
+     "Well done, shining star! Now practise lesson 3.1 on Camday."
+    ]
+   ],
+   "times": {
+    "3.1-k1": 33.14,
+    "3.1-k2": 76.69
+   },
+   "up": true,
+   "burned": true
+  },
+  "4.2": {
+   "src": "media/mv/s1/4-2.mp4",
+   "poster": "media/mv/s1/4-2_poster.jpg",
+   "srt": "media/mv/s1/4-2.srt",
+   "dur": 129.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.01,
+     "I'm Spike."
+    ],
+    [
+     4.06,
+     "Stage 1 Maths."
+    ],
+    [
+     5.52,
+     "Lesson 4.2: How many more?."
+    ],
+    [
+     9.15,
+     "Tom has a tank with 3 fish."
+    ],
+    [
+     11.83,
+     "Ana has a tank with 7 fish."
+    ],
+    [
+     15.06,
+     "How many more fish does Ana have?"
+    ],
+    [
+     17.71,
+     "To find how many more, line up the two groups."
+    ],
+    [
+     21.37,
+     "Count the fish with no partner: 1, 2, 3, 4."
+    ],
+    [
+     26.28,
+     "Ana has 4 more."
+    ],
+    [
+     27.99,
+     "That is the difference."
+    ],
+    [
+     31.17,
+     "Your turn."
+    ],
+    [
+     32.16,
+     "3 fish and 7 fish."
+    ],
+    [
+     33.94,
+     "How many more in the second group?"
+    ],
+    [
+     37.3,
+     "Pause the video and choose."
+    ],
+    [
+     41.37,
+     "4 more."
+    ],
+    [
+     42.55,
+     "7 take away 3 is 4."
+    ],
+    [
+     46.29,
+     "Adding and taking away are partners."
+    ],
+    [
+     50.03,
+     "If 4 plus 3 is 7…"
+    ],
+    [
+     52.35,
+     "then 7 take away 3 is 4, and 7 take away 4 is 3."
+    ],
+    [
+     58.05,
+     "Let's do one together."
+    ],
+    [
+     60.13,
+     "5 plus 1 is 6."
+    ],
+    [
+     61.45,
+     "So 6 take away 1 is… Think with me."
+    ],
+    [
+     68.31,
+     "5!"
+    ],
+    [
+     68.54,
+     "The partner fact helps us."
+    ],
+    [
+     72.05,
+     "Your turn."
+    ],
+    [
+     72.99,
+     "4 plus 3 is 7."
+    ],
+    [
+     74.3,
+     "Which subtraction is also true?"
+    ],
+    [
+     77.2,
+     "Pause the video and choose."
+    ],
+    [
+     81.13,
+     "7 take away 3 is 4."
+    ],
+    [
+     83.36,
+     "Start with the biggest number, 7."
+    ],
+    [
+     87.79,
+     "Kiko wrote 3 take away 7 is 4."
+    ],
+    [
+     90.69,
+     "Can you spot the mistake?"
+    ],
+    [
+     96.66,
+     "We cannot take 7 from 3!"
+    ],
+    [
+     98.62,
+     "The biggest number comes first: 7 take away 3 is 4."
+    ],
+    [
+     103.32,
+     "We find the difference when we play."
+    ],
+    [
+     106.53,
+     "You scored 5 goals."
+    ],
+    [
+     108.22,
+     "Your friend scored 3."
+    ],
+    [
+     110.64,
+     "You scored 2 more goals!"
+    ],
+    [
+     112.9,
+     "Let's remember."
+    ],
+    [
+     113.92,
+     "Line up the groups and count the ones with no partner."
+    ],
+    [
+     118.14,
+     "Adding and taking away are partners."
+    ],
+    [
+     121.81,
+     "Well done, shining star! Now practise lesson 4.2 on Camday."
+    ]
+   ],
+   "times": {
+    "4.2-k1": 40.32,
+    "4.2-k2": 80.08
+   },
+   "up": true,
+   "burned": true
+  },
+  "4.1": {
+   "src": "media/mv/s1/4-1.mp4",
+   "poster": "media/mv/s1/4-1_poster.jpg",
+   "srt": "media/mv/s1/4-1.srt",
+   "dur": 143.24,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.9,
+     "I'm Spike."
+    ],
+    [
+     5.33,
+     "Stage 1 Maths."
+    ],
+    [
+     7.34,
+     "Lesson 4.1: Taking away."
+    ],
+    [
+     11.59,
+     "5 birds sit on a wall."
+    ],
+    [
+     13.55,
+     "Then 2 birds fly away!"
+    ],
+    [
+     16.07,
+     "How many birds are left?"
+    ],
+    [
+     18.03,
+     "Subtraction takes some away."
+    ],
+    [
+     20.79,
+     "5 birds, and 2 fly away."
+    ],
+    [
+     23.72,
+     "3 birds are left."
+    ],
+    [
+     25.39,
+     "We write 5 take away 2 equals 3."
+    ],
+    [
+     29.1,
+     "Your turn."
+    ],
+    [
+     30.26,
+     "There are 6 balloons."
+    ],
+    [
+     32.69,
+     "2 pop."
+    ],
+    [
+     33.38,
+     "How many are left?"
+    ],
+    [
+     35.47,
+     "Pause the video and choose."
+    ],
+    [
+     39.99,
+     "4 balloons are left."
+    ],
+    [
+     42.02,
+     "6 take away 2 is 4."
+    ],
+    [
+     44.49,
+     "Watch me."
+    ],
+    [
+     45.42,
+     "For 8 take away 3, I start at 8 and count back 3."
+    ],
+    [
+     51.04,
+     "7, 6, 5."
+    ],
+    [
+     52.44,
+     "So 8 take away 3 is 5."
+    ],
+    [
+     56.84,
+     "Let's do one together."
+    ],
+    [
+     59.33,
+     "7 take away 2."
+    ],
+    [
+     60.92,
+     "Start at 7."
+    ],
+    [
+     62.16,
+     "Count back with me."
+    ],
+    [
+     67.86,
+     "6, 5."
+    ],
+    [
+     68.6,
+     "So 7 take away 2 is 5!"
+    ],
+    [
+     72.42,
+     "Your turn."
+    ],
+    [
+     73.33,
+     "What is 9 take away 3?"
+    ],
+    [
+     75.35,
+     "Pause the video and choose."
+    ],
+    [
+     79.23,
+     "6!"
+    ],
+    [
+     79.48,
+     "Start at 9 and count back: 8, 7, 6."
+    ],
+    [
+     84.46,
+     "Kiko worked out 8 take away 3."
+    ],
+    [
+     87.63,
+     "He said 8, 7, 6, so the answer is 6."
+    ],
+    [
+     91.44,
+     "Can you spot the mistake?"
+    ],
+    [
+     97.63,
+     "Do not count the start!"
+    ],
+    [
+     100.66,
+     "Start at 8, then say 7, 6, 5."
+    ],
+    [
+     104.47,
+     "The answer is 5."
+    ],
+    [
+     107.13,
+     "We take away every day."
+    ],
+    [
+     109.55,
+     "You have 4 cookies and you eat 1."
+    ],
+    [
+     113.02,
+     "3 are left."
+    ],
+    [
+     114.73,
+     "And when 2 friends go home from the park, there are fewer friends left."
+    ],
+    [
+     119.65,
+     "So how many birds are left on the wall?"
+    ],
+    [
+     124.02,
+     "5 take away 2."
+    ],
+    [
+     125.59,
+     "3 birds!"
+    ],
+    [
+     127.04,
+     "Let's remember."
+    ],
+    [
+     128.29,
+     "Subtraction takes some away."
+    ],
+    [
+     131.19,
+     "Count back, and do not count the start number."
+    ],
+    [
+     135.32,
+     "Well done, shining star! Now practise lesson 4.1 on Camday."
+    ]
+   ],
+   "times": {
+    "4.1-k1": 38.94,
+    "4.1-k2": 78.18
+   },
+   "up": true,
+   "burned": true
+  },
+  "5.2": {
+   "src": "media/mv/s1/5-2.mp4",
+   "poster": "media/mv/s1/5-2_poster.jpg",
+   "srt": "media/mv/s1/5-2.srt",
+   "dur": 107.24,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.46,
+     "I'm Spike."
+    ],
+    [
+     4.7,
+     "Stage 1 Maths."
+    ],
+    [
+     6.44,
+     "Lesson 5.2: 3D shapes."
+    ],
+    [
+     9.97,
+     "Leo tidies his toy box."
+    ],
+    [
+     12.21,
+     "He finds a ball, a dice and a box of crayons."
+    ],
+    [
+     17.13,
+     "Which toys can roll?"
+    ],
+    [
+     18.97,
+     "Which toys can stack?"
+    ],
+    [
+     20.91,
+     "Let's find out."
+    ],
+    [
+     22.85,
+     "A ball is a sphere."
+    ],
+    [
+     24.41,
+     "A dice is a cube."
+    ],
+    [
+     26.36,
+     "A tin is a cylinder."
+    ],
+    [
+     28.05,
+     "An ice cream cone is a cone."
+    ],
+    [
+     30.42,
+     "A cereal box is a cuboid."
+    ],
+    [
+     33.09,
+     "Your turn."
+    ],
+    [
+     33.92,
+     "What shape is a dice?"
+    ],
+    [
+     35.65,
+     "Pause the video and choose."
+    ],
+    [
+     39.28,
+     "A cube!"
+    ],
+    [
+     40.02,
+     "It has flat square faces."
+    ],
+    [
+     43.21,
+     "Shapes with curved surfaces can roll, like a sphere and a cylinder."
+    ],
+    [
+     48.48,
+     "Shapes with flat faces can stack, like a cube and a cuboid."
+    ],
+    [
+     53.34,
+     "A cylinder can do both!"
+    ],
+    [
+     55.78,
+     "Your turn."
+    ],
+    [
+     56.5,
+     "Which shape rolls in every direction?"
+    ],
+    [
+     59.16,
+     "Pause the video and choose."
+    ],
+    [
+     62.51,
+     "A sphere!"
+    ],
+    [
+     63.34,
+     "It is curved all over."
+    ],
+    [
+     65.93,
+     "Kiko tried to stack two balls."
+    ],
+    [
+     68.05,
+     "Can you spot the mistake?"
+    ],
+    [
+     73.38,
+     "A sphere has no flat face, so it rolls off!"
+    ],
+    [
+     76.89,
+     "Use cubes to stack."
+    ],
+    [
+     79.0,
+     "Solid shapes are all around us."
+    ],
+    [
+     81.37,
+     "A tin of beans is a cylinder."
+    ],
+    [
+     84.13,
+     "A party hat is a cone."
+    ],
+    [
+     86.09,
+     "And a present is a cuboid!"
+    ],
+    [
+     88.95,
+     "Let's remember."
+    ],
+    [
+     90.53,
+     "Sphere, cube, cylinder, cone and cuboid."
+    ],
+    [
+     95.31,
+     "Curved shapes roll."
+    ],
+    [
+     97.13,
+     "Flat faces stack."
+    ],
+    [
+     99.32,
+     "Well done, shining star! Now practise lesson 5.2 on Camday."
+    ]
+   ],
+   "times": {
+    "5.2-k1": 38.23,
+    "5.2-k2": 61.46
+   },
+   "up": true,
+   "burned": true
+  },
+  "5.1": {
+   "src": "media/mv/s1/5-1.mp4",
+   "poster": "media/mv/s1/5-1_poster.jpg",
+   "srt": "media/mv/s1/5-1.srt",
+   "dur": 115.12,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.48,
+     "I'm Spike."
+    ],
+    [
+     4.73,
+     "Stage 1 Maths."
+    ],
+    [
+     6.48,
+     "Lesson 5.1: 2D shapes."
+    ],
+    [
+     10.03,
+     "Mia goes on a shape hunt in her house."
+    ],
+    [
+     12.8,
+     "She finds a clock, a window and a slice of cake."
+    ],
+    [
+     16.84,
+     "What shapes can she see?"
+    ],
+    [
+     19.06,
+     "Let's find out."
+    ],
+    [
+     21.0,
+     "A circle is round."
+    ],
+    [
+     22.4,
+     "A triangle has 3 straight sides."
+    ],
+    [
+     25.44,
+     "A square has 4 sides, all the same length."
+    ],
+    [
+     29.65,
+     "A rectangle has 4 sides: two long and two short."
+    ],
+    [
+     35.0,
+     "Your turn."
+    ],
+    [
+     36.0,
+     "What is this shape?"
+    ],
+    [
+     37.9,
+     "Pause the video and choose."
+    ],
+    [
+     42.0,
+     "A triangle!"
+    ],
+    [
+     43.09,
+     "It has 3 straight sides."
+    ],
+    [
+     46.03,
+     "Watch me count the sides of a square."
+    ],
+    [
+     50.21,
+     "I put my finger on one side and go round: 1, 2, 3, 4."
+    ],
+    [
+     56.76,
+     "A square has 4 sides."
+    ],
+    [
+     59.37,
+     "Your turn."
+    ],
+    [
+     60.13,
+     "How many sides does a square have?"
+    ],
+    [
+     62.68,
+     "Pause the video and choose."
+    ],
+    [
+     66.11,
+     "4 sides, all the same length."
+    ],
+    [
+     68.95,
+     "Kiko turned a triangle upside down."
+    ],
+    [
+     71.53,
+     "He says it is not a triangle any more."
+    ],
+    [
+     74.32,
+     "Is he right?"
+    ],
+    [
+     78.75,
+     "No!"
+    ],
+    [
+     79.05,
+     "It still has 3 straight sides."
+    ],
+    [
+     82.0,
+     "A turned shape keeps its name."
+    ],
+    [
+     85.5,
+     "Shapes are all around us."
+    ],
+    [
+     87.57,
+     "A wheel is a circle."
+    ],
+    [
+     89.23,
+     "A door is a rectangle."
+    ],
+    [
+     91.6,
+     "And a slice of pizza looks like a triangle!"
+    ],
+    [
+     95.06,
+     "Let's remember."
+    ],
+    [
+     96.58,
+     "A circle is round."
+    ],
+    [
+     98.39,
+     "A triangle has 3 sides."
+    ],
+    [
+     101.26,
+     "A square and a rectangle have 4 sides."
+    ],
+    [
+     105.5,
+     "Well done, shining star! Now practise lesson 5.1 on Camday."
+    ]
+   ],
+   "times": {
+    "5.1-k1": 40.95,
+    "5.1-k2": 65.06
+   },
+   "up": true,
+   "burned": true
+  },
+  "6.1": {
+   "src": "media/mv/s1/6-1.mp4",
+   "poster": "media/mv/s1/6-1_poster.jpg",
+   "srt": "media/mv/s1/6-1.srt",
+   "dur": 107.08,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.72,
+     "I'm Spike."
+    ],
+    [
+     5.07,
+     "Stage 1 Maths."
+    ],
+    [
+     6.97,
+     "Lesson 6.1: Long, tall and short."
+    ],
+    [
+     12.24,
+     "Zoe and Max make play-dough snakes."
+    ],
+    [
+     14.8,
+     "Whose snake is longer?"
+    ],
+    [
+     16.97,
+     "We use words like longer, shorter and taller."
+    ],
+    [
+     21.57,
+     "Line things up at one end to compare fairly."
+    ],
+    [
+     24.24,
+     "This blue line is longer than the red line."
+    ],
+    [
+     27.4,
+     "Your turn."
+    ],
+    [
+     28.25,
+     "The blue line is 7 cubes."
+    ],
+    [
+     30.37,
+     "The red line is 4 cubes."
+    ],
+    [
+     32.41,
+     "Which is longer?"
+    ],
+    [
+     33.77,
+     "Pause the video and choose."
+    ],
+    [
+     37.45,
+     "Blue!"
+    ],
+    [
+     38.02,
+     "7 cubes is longer than 4 cubes."
+    ],
+    [
+     42.09,
+     "Watch me measure a pencil with cubes."
+    ],
+    [
+     45.06,
+     "I put cubes along it, with no gaps."
+    ],
+    [
+     48.43,
+     "I count the cubes: 1, 2, 3, 4, 5."
+    ],
+    [
+     52.81,
+     "The pencil is 5 cubes long."
+    ],
+    [
+     56.93,
+     "Your turn."
+    ],
+    [
+     57.68,
+     "How many cubes long is the line?"
+    ],
+    [
+     60.06,
+     "Pause the video and choose."
+    ],
+    [
+     63.46,
+     "6 cubes!"
+    ],
+    [
+     64.23,
+     "Count each cube once."
+    ],
+    [
+     66.79,
+     "Kiko says his snake is longer."
+    ],
+    [
+     68.67,
+     "But he did not line them up at the same end!"
+    ],
+    [
+     71.43,
+     "Can you spot the mistake?"
+    ],
+    [
+     76.55,
+     "Line them up at one end."
+    ],
+    [
+     78.7,
+     "Now we see: yellow is longer!"
+    ],
+    [
+     81.84,
+     "We compare lengths every day."
+    ],
+    [
+     83.9,
+     "Who is the tallest in your family?"
+    ],
+    [
+     86.85,
+     "And which scarf is longer for a cold day?"
+    ],
+    [
+     89.96,
+     "Let's remember."
+    ],
+    [
+     91.15,
+     "Line things up at one end to compare."
+    ],
+    [
+     94.63,
+     "We can measure with cubes."
+    ],
+    [
+     96.93,
+     "Count each cube once."
+    ],
+    [
+     99.33,
+     "Well done, shining star! Now practise lesson 6.1 on Camday."
+    ]
+   ],
+   "times": {
+    "6.1-k1": 36.4,
+    "6.1-k2": 62.41
+   },
+   "up": true,
+   "burned": true
+  },
+  "6.2": {
+   "src": "media/mv/s1/6-2.mp4",
+   "poster": "media/mv/s1/6-2_poster.jpg",
+   "srt": "media/mv/s1/6-2.srt",
+   "dur": 102.76,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.38,
+     "I'm Spike."
+    ],
+    [
+     4.59,
+     "Stage 1 Maths."
+    ],
+    [
+     6.28,
+     "Lesson 6.2: Heavy, light, full and empty."
+    ],
+    [
+     12.03,
+     "Grandpa packs a picnic."
+    ],
+    [
+     13.77,
+     "He has a big melon and a little grape."
+    ],
+    [
+     17.18,
+     "Which one is heavier?"
+    ],
+    [
+     18.76,
+     "Let's find out."
+    ],
+    [
+     20.44,
+     "A thing that is harder to lift is heavier."
+    ],
+    [
+     23.03,
+     "An elephant is heavier than a feather!"
+    ],
+    [
+     25.91,
+     "On a balance, the heavier side goes down."
+    ],
+    [
+     29.51,
+     "Your turn."
+    ],
+    [
+     30.35,
+     "Which is heavier?"
+    ],
+    [
+     31.76,
+     "Pause the video and choose."
+    ],
+    [
+     35.41,
+     "The elephant!"
+    ],
+    [
+     36.48,
+     "It is much harder to lift."
+    ],
+    [
+     39.18,
+     "A cup is full when no more will fit."
+    ],
+    [
+     42.43,
+     "It is empty when there is nothing in it."
+    ],
+    [
+     46.59,
+     "Half full is in between."
+    ],
+    [
+     49.07,
+     "Your turn."
+    ],
+    [
+     50.03,
+     "A jug has nothing in it."
+    ],
+    [
+     52.33,
+     "It is… Pause the video and choose."
+    ],
+    [
+     56.99,
+     "Empty!"
+    ],
+    [
+     57.49,
+     "There is nothing in it."
+    ],
+    [
+     59.97,
+     "Kiko says a big balloon is heavier than a small rock, because it is bigger."
+    ],
+    [
+     65.14,
+     "Is he right?"
+    ],
+    [
+     69.51,
+     "No!"
+    ],
+    [
+     69.81,
+     "Big things can be light."
+    ],
+    [
+     72.15,
+     "Feel it, or use a balance."
+    ],
+    [
+     74.69,
+     "The rock is heavier."
+    ],
+    [
+     77.2,
+     "At the shop, a bag of potatoes is heavy."
+    ],
+    [
+     80.7,
+     "A bag of crisps is light."
+    ],
+    [
+     83.43,
+     "And we fill a bath until it is nearly full!"
+    ],
+    [
+     87.29,
+     "Let's remember."
+    ],
+    [
+     88.47,
+     "On a balance, the heavier side goes down."
+    ],
+    [
+     92.25,
+     "Full, half full and empty."
+    ],
+    [
+     95.28,
+     "Well done, shining star! Now practise lesson 6.2 on Camday."
+    ]
+   ],
+   "times": {
+    "6.2-k1": 34.36,
+    "6.2-k2": 55.94
+   },
+   "up": true,
+   "burned": true
+  },
+  "7.1": {
+   "src": "media/mv/s1/7-1.mp4",
+   "poster": "media/mv/s1/7-1_poster.jpg",
+   "srt": "media/mv/s1/7-1.srt",
+   "dur": 97.84,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.18,
+     "I'm Spike."
+    ],
+    [
+     4.3,
+     "Stage 1 Maths."
+    ],
+    [
+     5.87,
+     "Lesson 7.1: Days and order."
+    ],
+    [
+     9.69,
+     "Nina has swimming on Monday and a party on Saturday."
+    ],
+    [
+     13.8,
+     "She loves her busy week!"
+    ],
+    [
+     16.24,
+     "Let's learn the days of the week."
+    ],
+    [
+     18.79,
+     "There are 7 days in a week."
+    ],
+    [
+     20.64,
+     "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday."
+    ],
+    [
+     25.52,
+     "Then Monday comes again."
+    ],
+    [
+     27.45,
+     "Your turn."
+    ],
+    [
+     28.31,
+     "Which day comes after Tuesday?"
+    ],
+    [
+     30.91,
+     "Pause the video and choose."
+    ],
+    [
+     34.65,
+     "Wednesday!"
+    ],
+    [
+     35.74,
+     "Monday, Tuesday, Wednesday."
+    ],
+    [
+     39.24,
+     "We do things in order."
+    ],
+    [
+     41.06,
+     "First, we wake up."
+    ],
+    [
+     42.54,
+     "Next, we eat breakfast."
+    ],
+    [
+     44.98,
+     "Then we go to school."
+    ],
+    [
+     46.68,
+     "Last, we go to bed."
+    ],
+    [
+     48.78,
+     "Your turn."
+    ],
+    [
+     49.55,
+     "What do you usually do first in the day?"
+    ],
+    [
+     52.63,
+     "Pause the video and choose."
+    ],
+    [
+     56.11,
+     "Wake up!"
+    ],
+    [
+     56.8,
+     "That comes first."
+    ],
+    [
+     58.82,
+     "Kiko says Friday comes after Saturday."
+    ],
+    [
+     61.78,
+     "Can you spot the mistake?"
+    ],
+    [
+     67.28,
+     "Friday comes before Saturday."
+    ],
+    [
+     69.97,
+     "Thursday, Friday, Saturday!"
+    ],
+    [
+     73.02,
+     "Many children go to school from Monday to Friday."
+    ],
+    [
+     76.27,
+     "Saturday and Sunday are the weekend."
+    ],
+    [
+     79.16,
+     "Time to play!"
+    ],
+    [
+     80.75,
+     "Let's remember."
+    ],
+    [
+     82.09,
+     "There are 7 days in a week."
+    ],
+    [
+     85.06,
+     "First, next, then and last tell us the order."
+    ],
+    [
+     90.18,
+     "Well done, shining star! Now practise lesson 7.1 on Camday."
+    ]
+   ],
+   "times": {
+    "7.1-k1": 33.6,
+    "7.1-k2": 55.06
+   },
+   "up": true,
+   "burned": true
+  },
+  "7.2": {
+   "src": "media/mv/s1/7-2.mp4",
+   "poster": "media/mv/s1/7-2_poster.jpg",
+   "srt": "media/mv/s1/7-2.srt",
+   "dur": 113.52,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.24,
+     "I'm Spike."
+    ],
+    [
+     4.39,
+     "Stage 1 Maths."
+    ],
+    [
+     5.99,
+     "Lesson 7.2: O'clock and half past."
+    ],
+    [
+     10.69,
+     "Mum says: we go to the park at 3 o'clock."
+    ],
+    [
+     13.88,
+     "How do we know when it is 3 o'clock?"
+    ],
+    [
+     17.24,
+     "Let's read the clock!"
+    ],
+    [
+     19.29,
+     "A clock has a short hand for the hour and a long hand for the minutes."
+    ],
+    [
+     24.76,
+     "When the long hand points to 12, it is o'clock."
+    ],
+    [
+     28.57,
+     "The short hand points to 3."
+    ],
+    [
+     30.76,
+     "It is 3 o'clock."
+    ],
+    [
+     32.6,
+     "Your turn."
+    ],
+    [
+     33.43,
+     "What time is it?"
+    ],
+    [
+     34.76,
+     "Pause the video and choose."
+    ],
+    [
+     38.39,
+     "3 o'clock!"
+    ],
+    [
+     39.4,
+     "Long hand on 12, short hand on 3."
+    ],
+    [
+     43.26,
+     "When the long hand points to 6, it has gone half way round."
+    ],
+    [
+     47.59,
+     "It is half past."
+    ],
+    [
+     49.32,
+     "The short hand is half way between 7 and 8."
+    ],
+    [
+     52.85,
+     "It is half past 7."
+    ],
+    [
+     54.88,
+     "Your turn."
+    ],
+    [
+     55.6,
+     "What time is it?"
+    ],
+    [
+     56.76,
+     "Pause the video and choose."
+    ],
+    [
+     60.11,
+     "Half past 7!"
+    ],
+    [
+     61.37,
+     "Long hand on 6, short hand after 7."
+    ],
+    [
+     65.57,
+     "Kiko looked at this clock."
+    ],
+    [
+     67.62,
+     "He said it is 12 o'clock."
+    ],
+    [
+     69.58,
+     "Can you spot the mistake?"
+    ],
+    [
+     75.1,
+     "Kiko read the long hand!"
+    ],
+    [
+     77.19,
+     "The short hand tells the hour."
+    ],
+    [
+     79.8,
+     "It points to 4."
+    ],
+    [
+     81.1,
+     "It is 4 o'clock."
+    ],
+    [
+     83.04,
+     "Clocks help us every day."
+    ],
+    [
+     85.46,
+     "School starts at 8 o'clock."
+    ],
+    [
+     88.63,
+     "And bedtime might be half past 7!"
+    ],
+    [
+     91.97,
+     "Let's remember."
+    ],
+    [
+     93.15,
+     "The short hand tells the hour."
+    ],
+    [
+     95.52,
+     "The long hand tells the minutes."
+    ],
+    [
+     98.59,
+     "Long hand on 12 is o'clock."
+    ],
+    [
+     101.66,
+     "Long hand on 6 is half past."
+    ],
+    [
+     105.39,
+     "Well done, shining star! Now practise lesson 7.2 on Camday."
+    ]
+   ],
+   "times": {
+    "7.2-k1": 37.34,
+    "7.2-k2": 59.06
+   },
+   "up": true,
+   "burned": true
+  },
+  "8.1": {
+   "src": "media/mv/s1/8-1.mp4",
+   "poster": "media/mv/s1/8-1_poster.jpg",
+   "srt": "media/mv/s1/8-1.srt",
+   "dur": 112.92,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.06,
+     "I'm Spike."
+    ],
+    [
+     4.14,
+     "Stage 1 Maths."
+    ],
+    [
+     5.64,
+     "Lesson 8.1: Halves and patterns."
+    ],
+    [
+     9.86,
+     "Two friends want to share one pizza fairly."
+    ],
+    [
+     12.78,
+     "How can they cut it?"
+    ],
+    [
+     14.69,
+     "Let's learn about halves."
+    ],
+    [
+     17.3,
+     "A half is one of two equal parts."
+    ],
+    [
+     19.77,
+     "Cut the pizza into two parts the same size."
+    ],
+    [
+     23.54,
+     "Each part is a half."
+    ],
+    [
+     24.97,
+     "Each friend gets half!"
+    ],
+    [
+     27.08,
+     "Your turn."
+    ],
+    [
+     27.92,
+     "Does the shaded part show a half?"
+    ],
+    [
+     30.69,
+     "Pause the video and choose."
+    ],
+    [
+     34.35,
+     "Yes!"
+    ],
+    [
+     34.7,
+     "The two parts are the same size."
+    ],
+    [
+     38.08,
+     "Watch me find half of 6 apples."
+    ],
+    [
+     40.37,
+     "I share them into 2 equal groups."
+    ],
+    [
+     43.35,
+     "3 in each group."
+    ],
+    [
+     45.09,
+     "Half of 6 is 3."
+    ],
+    [
+     47.28,
+     "Kiko cut a cake into a big piece and a small piece."
+    ],
+    [
+     51.14,
+     "He says they are halves."
+    ],
+    [
+     52.96,
+     "Is he right?"
+    ],
+    [
+     57.42,
+     "No!"
+    ],
+    [
+     57.68,
+     "Halves must be equal."
+    ],
+    [
+     59.52,
+     "These parts are not the same size."
+    ],
+    [
+     63.06,
+     "A pattern repeats."
+    ],
+    [
+     65.61,
+     "Red, blue, red, blue, red."
+    ],
+    [
+     69.84,
+     "Find the part that repeats: red, blue."
+    ],
+    [
+     72.89,
+     "Then say what comes next."
+    ],
+    [
+     75.44,
+     "Your turn."
+    ],
+    [
+     76.32,
+     "What comes next?"
+    ],
+    [
+     77.74,
+     "Pause the video and choose."
+    ],
+    [
+     81.52,
+     "Blue!"
+    ],
+    [
+     82.07,
+     "Red, blue, red, blue, red, blue."
+    ],
+    [
+     86.12,
+     "We see patterns everywhere."
+    ],
+    [
+     88.08,
+     "Stripes on a zebra go black, white, black, white."
+    ],
+    [
+     92.18,
+     "And we share fairly when we cut a sandwich in half!"
+    ],
+    [
+     95.87,
+     "Let's remember."
+    ],
+    [
+     97.18,
+     "A half is one of two equal parts."
+    ],
+    [
+     100.61,
+     "A pattern repeats."
+    ],
+    [
+     102.06,
+     "Find the part that repeats."
+    ],
+    [
+     104.79,
+     "Well done, shining star! Now practise lesson 8.1 on Camday."
+    ]
+   ],
+   "times": {
+    "8.1-k1": 33.3,
+    "8.1-k2": 80.47
+   },
+   "up": true,
+   "burned": true
+  },
+  "8.2": {
+   "src": "media/mv/s1/8-2.mp4",
+   "poster": "media/mv/s1/8-2_poster.jpg",
+   "srt": "media/mv/s1/8-2.srt",
+   "dur": 128.6,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.02,
+     "I'm Spike."
+    ],
+    [
+     4.07,
+     "Stage 1 Maths."
+    ],
+    [
+     5.54,
+     "Lesson 8.2: Sorting and pictograms."
+    ],
+    [
+     10.02,
+     "Class 1 votes for their favourite fruit: apples, bananas or grapes."
+    ],
+    [
+     16.94,
+     "Which fruit is the most popular?"
+    ],
+    [
+     19.67,
+     "Let's find out."
+    ],
+    [
+     21.5,
+     "We can sort things into groups that are the same in some way, like colour, shape or size."
+    ],
+    [
+     28.22,
+     "Let's sort together."
+    ],
+    [
+     30.02,
+     "Apple, strawberry, cherry and banana."
+    ],
+    [
+     33.35,
+     "Three are red."
+    ],
+    [
+     34.61,
+     "Which one is not?"
+    ],
+    [
+     39.69,
+     "The banana!"
+    ],
+    [
+     40.69,
+     "It is yellow."
+    ],
+    [
+     41.86,
+     "The others are red."
+    ],
+    [
+     44.13,
+     "Your turn."
+    ],
+    [
+     44.9,
+     "Which one does not belong with apple, strawberry and cherry?"
+    ],
+    [
+     49.58,
+     "Pause the video and choose."
+    ],
+    [
+     53.08,
+     "The banana."
+    ],
+    [
+     54.04,
+     "The tomato is red, so it can join the red group!"
+    ],
+    [
+     58.78,
+     "A pictogram uses pictures to show how many."
+    ],
+    [
+     62.49,
+     "Each picture is one child's vote."
+    ],
+    [
+     65.88,
+     "The longest row has the most."
+    ],
+    [
+     68.36,
+     "Grapes are the most popular!"
+    ],
+    [
+     71.3,
+     "Your turn."
+    ],
+    [
+     72.11,
+     "How many children chose apples?"
+    ],
+    [
+     74.61,
+     "Pause the video and choose."
+    ],
+    [
+     78.19,
+     "5!"
+    ],
+    [
+     78.54,
+     "Count the apples: 1, 2, 3, 4, 5."
+    ],
+    [
+     84.61,
+     "Kiko says bananas are the most popular, because bananas are long."
+    ],
+    [
+     89.32,
+     "Is he right?"
+    ],
+    [
+     93.74,
+     "No!"
+    ],
+    [
+     94.04,
+     "We count the pictures."
+    ],
+    [
+     96.22,
+     "Bananas have only 3."
+    ],
+    [
+     98.21,
+     "Grapes have 6."
+    ],
+    [
+     100.15,
+     "We sort every day."
+    ],
+    [
+     101.54,
+     "We put socks in one drawer and T-shirts in another."
+    ],
+    [
+     106.02,
+     "And a class can make a pictogram of their favourite pets!"
+    ],
+    [
+     110.45,
+     "Let's remember."
+    ],
+    [
+     111.48,
+     "We sort things into groups that are the same in some way."
+    ],
+    [
+     115.97,
+     "In a pictogram, the longest row has the most."
+    ],
+    [
+     119.91,
+     "Well done, shining star! Now practise lesson 8.2 on Camday."
+    ]
+   ],
+   "times": {
+    "8.2-k1": 52.03,
+    "8.2-k2": 77.14
+   },
+   "up": true,
+   "burned": true
+  }
+ },
+ "2": {
+  "1.1": {
+   "src": "media/mv/s2/1-1.mp4",
+   "poster": "media/mv/s2/1-1_poster.jpg",
+   "srt": "media/mv/s2/1-1.srt",
+   "dur": 125.48,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.0,
+     "I'm Clawdia."
+    ],
+    [
+     4.26,
+     "Stage 2 Maths."
+    ],
+    [
+     5.72,
+     "Lesson 1.1: Tens and ones."
+    ],
+    [
+     9.23,
+     "Ella buys stickers."
+    ],
+    [
+     10.72,
+     "They come in strips of 10, and some loose ones."
+    ],
+    [
+     14.94,
+     "She has 3 strips and 4 loose stickers."
+    ],
+    [
+     18.13,
+     "How many is that?"
+    ],
+    [
+     20.11,
+     "In 34, the 3 means 3 tens."
+    ],
+    [
+     23.19,
+     "That is 30."
+    ],
+    [
+     25.05,
+     "The 4 means 4 ones."
+    ],
+    [
+     27.34,
+     "So 34 is 30 plus 4."
+    ],
+    [
+     30.18,
+     "Your turn."
+    ],
+    [
+     30.96,
+     "Each ten and each one is shown."
+    ],
+    [
+     33.36,
+     "What number is it?"
+    ],
+    [
+     34.76,
+     "Pause the video and choose."
+    ],
+    [
+     38.25,
+     "34!"
+    ],
+    [
+     38.73,
+     "3 tens and 4 ones."
+    ],
+    [
+     42.13,
+     "Kiko wrote 4 tens and 3 ones as 34."
+    ],
+    [
+     45.29,
+     "Can you spot the mistake?"
+    ],
+    [
+     51.09,
+     "The tens digit comes first!"
+    ],
+    [
+     53.59,
+     "4 tens and 3 ones is 43."
+    ],
+    [
+     56.37,
+     "Adding 10 changes the tens digit."
+    ],
+    [
+     59.61,
+     "10 more than 46 is 56."
+    ],
+    [
+     62.33,
+     "10 less than 46 is 36."
+    ],
+    [
+     64.51,
+     "The ones digit stays the same."
+    ],
+    [
+     68.04,
+     "Watch me."
+    ],
+    [
+     68.95,
+     "10 more than 52."
+    ],
+    [
+     70.55,
+     "I add one more ten."
+    ],
+    [
+     73.0,
+     "Now there are 6 tens and 2 ones."
+    ],
+    [
+     75.91,
+     "That is 62."
+    ],
+    [
+     77.46,
+     "Your turn."
+    ],
+    [
+     78.32,
+     "What is 10 more than 52?"
+    ],
+    [
+     80.39,
+     "Pause the video and choose."
+    ],
+    [
+     84.11,
+     "62!"
+    ],
+    [
+     84.55,
+     "The tens go from 5 to 6."
+    ],
+    [
+     88.62,
+     "We use tens every day."
+    ],
+    [
+     90.31,
+     "Eggs come in boxes, and pencils come in packs of 10."
+    ],
+    [
+     94.87,
+     "2 packs and 5 more pencils is 25 pencils!"
+    ],
+    [
+     99.2,
+     "So how many stickers does Ella have?"
+    ],
+    [
+     103.17,
+     "3 tens and 4 ones."
+    ],
+    [
+     105.16,
+     "34 stickers!"
+    ],
+    [
+     107.04,
+     "Let's remember."
+    ],
+    [
+     108.17,
+     "In a two-digit number, the first digit is the tens and the second is the ones."
+    ],
+    [
+     114.62,
+     "10 more or 10 less changes only the tens digit."
+    ],
+    [
+     118.71,
+     "Well done, shining star! Now practise lesson 1.1 on Camday."
+    ]
+   ],
+   "times": {
+    "1.1-k1": 37.2,
+    "1.1-k2": 83.06
+   },
+   "up": true,
+   "burned": true
+  },
+  "1.2": {
+   "src": "media/mv/s2/1-2.mp4",
+   "poster": "media/mv/s2/1-2_poster.jpg",
+   "srt": "media/mv/s2/1-2.srt",
+   "dur": 128.12,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.63,
+     "I'm Clawdia."
+    ],
+    [
+     3.69,
+     "Stage 2 Maths."
+    ],
+    [
+     4.93,
+     "Lesson 1.2: Order and count in steps."
+    ],
+    [
+     9.0,
+     "Fred the frog jumps along a path of stones."
+    ],
+    [
+     12.19,
+     "He jumps 2 stones at a time!"
+    ],
+    [
+     14.81,
+     "Let's learn to compare and count in steps."
+    ],
+    [
+     18.0,
+     "Look at the tens first."
+    ],
+    [
+     20.2,
+     "52 is bigger than 48, because 5 tens is more than 4 tens."
+    ],
+    [
+     26.21,
+     "If the tens are the same, look at the ones."
+    ],
+    [
+     29.53,
+     "Your turn."
+    ],
+    [
+     30.43,
+     "Which is larger, 48 or 52?"
+    ],
+    [
+     32.78,
+     "Pause the video and choose."
+    ],
+    [
+     36.62,
+     "52!"
+    ],
+    [
+     37.07,
+     "5 tens beats 4 tens."
+    ],
+    [
+     40.64,
+     "We can count in 2s: 2, 4, 6, 8."
+    ],
+    [
+     46.03,
+     "In 5s: 5, 10, 15, 20."
+    ],
+    [
+     50.0,
+     "And in 10s: 10, 20, 30."
+    ],
+    [
+     54.88,
+     "Let's count in 5s together."
+    ],
+    [
+     58.3,
+     "5, 10, 15, 20… what comes next?"
+    ],
+    [
+     62.23,
+     "Think with me."
+    ],
+    [
+     67.55,
+     "25!"
+    ],
+    [
+     67.94,
+     "Every step adds 5 more."
+    ],
+    [
+     71.45,
+     "Your turn."
+    ],
+    [
+     72.51,
+     "What comes next: 5, 10, 15, 20?"
+    ],
+    [
+     75.8,
+     "Pause the video and choose."
+    ],
+    [
+     80.06,
+     "25!"
+    ],
+    [
+     80.48,
+     "Count on 5 from 20."
+    ],
+    [
+     83.69,
+     "Kiko says 39 is bigger than 41, because 9 is bigger than 1."
+    ],
+    [
+     88.45,
+     "Can you spot the mistake?"
+    ],
+    [
+     94.02,
+     "Look at the tens first!"
+    ],
+    [
+     96.22,
+     "4 tens is more than 3 tens."
+    ],
+    [
+     98.79,
+     "41 is bigger."
+    ],
+    [
+     100.58,
+     "We count in steps to be quick."
+    ],
+    [
+     103.03,
+     "Socks come in pairs, so we count in 2s."
+    ],
+    [
+     106.77,
+     "Coins of 10 cents make 10, 20, 30 cents!"
+    ],
+    [
+     111.52,
+     "Let's remember."
+    ],
+    [
+     112.7,
+     "To compare, look at the tens first, then the ones."
+    ],
+    [
+     117.18,
+     "We can count in 2s, 5s and 10s."
+    ],
+    [
+     121.37,
+     "Well done, shining star! Now practise lesson 1.2 on Camday."
+    ]
+   ],
+   "times": {
+    "1.2-k1": 35.57,
+    "1.2-k2": 79.01
+   },
+   "up": true,
+   "burned": true
+  },
+  "2.1": {
+   "src": "media/mv/s2/2-1.mp4",
+   "poster": "media/mv/s2/2-1_poster.jpg",
+   "srt": "media/mv/s2/2-1.srt",
+   "dur": 133.48,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.12,
+     "I'm Clawdia."
+    ],
+    [
+     4.43,
+     "Stage 2 Maths."
+    ],
+    [
+     5.97,
+     "Lesson 2.1: Adding to 100."
+    ],
+    [
+     9.62,
+     "Max has 34 beads."
+    ],
+    [
+     11.21,
+     "His sister gives him 25 more beads."
+    ],
+    [
+     15.05,
+     "How many beads does he have now?"
+    ],
+    [
+     17.62,
+     "To add 34 plus 25, first add the tens."
+    ],
+    [
+     22.22,
+     "30 plus 20 is 50."
+    ],
+    [
+     24.83,
+     "Then add the ones."
+    ],
+    [
+     26.64,
+     "4 plus 5 is 9."
+    ],
+    [
+     28.6,
+     "So 34 plus 25 is 59."
+    ],
+    [
+     32.41,
+     "Your turn."
+    ],
+    [
+     33.46,
+     "What is 23 plus 14?"
+    ],
+    [
+     35.44,
+     "Pause the video and choose."
+    ],
+    [
+     39.66,
+     "37!"
+    ],
+    [
+     40.04,
+     "20 plus 10 is 30, and 3 plus 4 is 7."
+    ],
+    [
+     45.17,
+     "If 7 plus 3 is 10, then 17 plus 3 is 20."
+    ],
+    [
+     50.53,
+     "And 70 plus 30 is 100."
+    ],
+    [
+     52.76,
+     "Use the facts you know!"
+    ],
+    [
+     55.65,
+     "Let's do one together."
+    ],
+    [
+     57.7,
+     "60 plus what makes 100?"
+    ],
+    [
+     59.84,
+     "Think about 6 plus what makes 10."
+    ],
+    [
+     66.46,
+     "6 plus 4 is 10, so 60 plus 40 is 100!"
+    ],
+    [
+     72.13,
+     "Your turn."
+    ],
+    [
+     73.1,
+     "60 plus what makes 100?"
+    ],
+    [
+     75.34,
+     "Pause the video and choose."
+    ],
+    [
+     79.36,
+     "40!"
+    ],
+    [
+     79.69,
+     "6 tens and 4 tens make 10 tens."
+    ],
+    [
+     83.63,
+     "Kiko added 34 plus 25 and got 95."
+    ],
+    [
+     87.08,
+     "Can you spot the mistake?"
+    ],
+    [
+     93.25,
+     "Kiko mixed up the tens and the ones!"
+    ],
+    [
+     96.88,
+     "5 tens and 9 ones is 59, not 95."
+    ],
+    [
+     100.65,
+     "We add when we shop."
+    ],
+    [
+     102.45,
+     "A ball costs 25 cents and a pen costs 12 cents."
+    ],
+    [
+     107.21,
+     "Together they cost 37 cents!"
+    ],
+    [
+     110.4,
+     "So how many beads does Max have?"
+    ],
+    [
+     113.88,
+     "34 plus 25 is 59 beads!"
+    ],
+    [
+     116.94,
+     "Let's remember."
+    ],
+    [
+     118.2,
+     "Add the tens, then add the ones."
+    ],
+    [
+     121.45,
+     "Use facts you know: 7 plus 3 helps with 70 plus 30."
+    ],
+    [
+     126.81,
+     "Well done, shining star! Now practise lesson 2.1 on Camday."
+    ]
+   ],
+   "times": {
+    "2.1-k1": 38.61,
+    "2.1-k2": 78.31
+   },
+   "up": true,
+   "burned": true
+  },
+  "2.2": {
+   "src": "media/mv/s2/2-2.mp4",
+   "poster": "media/mv/s2/2-2_poster.jpg",
+   "srt": "media/mv/s2/2-2.srt",
+   "dur": 118.96,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.9,
+     "I'm Clawdia."
+    ],
+    [
+     4.1,
+     "Stage 2 Maths."
+    ],
+    [
+     5.49,
+     "Lesson 2.2: Subtracting to 100."
+    ],
+    [
+     9.39,
+     "The class baked 57 cupcakes for a sale."
+    ],
+    [
+     13.16,
+     "They sold 23."
+    ],
+    [
+     14.97,
+     "How many are left?"
+    ],
+    [
+     16.81,
+     "For 57 take away 23, first take the tens."
+    ],
+    [
+     21.08,
+     "50 take away 20 is 30."
+    ],
+    [
+     23.92,
+     "Then the ones."
+    ],
+    [
+     25.62,
+     "7 take away 3 is 4."
+    ],
+    [
+     28.49,
+     "So 57 take away 23 is 34."
+    ],
+    [
+     32.67,
+     "Your turn."
+    ],
+    [
+     33.62,
+     "What is 48 take away 15?"
+    ],
+    [
+     35.92,
+     "Pause the video and choose."
+    ],
+    [
+     39.91,
+     "33!"
+    ],
+    [
+     40.26,
+     "40 take away 10 is 30, and 8 take away 5 is 3."
+    ],
+    [
+     46.23,
+     "We can check by adding."
+    ],
+    [
+     49.44,
+     "57 take away 23 is 34."
+    ],
+    [
+     53.06,
+     "Check: 34 plus 23 is 57."
+    ],
+    [
+     56.61,
+     "It matches!"
+    ],
+    [
+     58.79,
+     "Your turn."
+    ],
+    [
+     59.75,
+     "Which addition checks 65 take away 21 is 44?"
+    ],
+    [
+     63.97,
+     "Pause the video and choose."
+    ],
+    [
+     67.97,
+     "44 plus 21 is 65."
+    ],
+    [
+     69.68,
+     "Add the answer and the number taken away."
+    ],
+    [
+     74.35,
+     "Kiko worked out 57 take away 23 and got 30."
+    ],
+    [
+     78.38,
+     "Can you spot the mistake?"
+    ],
+    [
+     84.27,
+     "Kiko forgot the ones!"
+    ],
+    [
+     86.36,
+     "7 take away 3 is 4, so the answer is 34."
+    ],
+    [
+     90.89,
+     "You have 50 cents."
+    ],
+    [
+     92.5,
+     "You buy a drink for 20 cents."
+    ],
+    [
+     95.65,
+     "You have 30 cents left!"
+    ],
+    [
+     98.14,
+     "So how many cupcakes are left?"
+    ],
+    [
+     101.19,
+     "57 take away 23 is 34 cupcakes!"
+    ],
+    [
+     104.89,
+     "Let's remember."
+    ],
+    [
+     106.1,
+     "Take away the tens, then the ones."
+    ],
+    [
+     109.39,
+     "Check a take away by adding."
+    ],
+    [
+     111.85,
+     "Well done, shining star! Now practise lesson 2.2 on Camday."
+    ]
+   ],
+   "times": {
+    "2.2-k1": 38.86,
+    "2.2-k2": 66.92
+   },
+   "up": true,
+   "burned": true
+  },
+  "3.1": {
+   "src": "media/mv/s2/3-1.mp4",
+   "poster": "media/mv/s2/3-1_poster.jpg",
+   "srt": "media/mv/s2/3-1.srt",
+   "dur": 121.44,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.27,
+     "I'm Clawdia."
+    ],
+    [
+     4.67,
+     "Stage 2 Maths."
+    ],
+    [
+     6.29,
+     "Lesson 3.1: Equal groups."
+    ],
+    [
+     10.0,
+     "Mia makes 3 party bags."
+    ],
+    [
+     11.92,
+     "She puts 5 sweets in each bag."
+    ],
+    [
+     14.99,
+     "How many sweets is that altogether?"
+    ],
+    [
+     17.79,
+     "3 groups of 5 is 5 plus 5 plus 5."
+    ],
+    [
+     21.81,
+     "That is 15."
+    ],
+    [
+     23.7,
+     "We write 3 times 5 equals 15."
+    ],
+    [
+     26.58,
+     "The groups must be equal."
+    ],
+    [
+     29.62,
+     "Your turn."
+    ],
+    [
+     30.59,
+     "4 groups of 2 is… Pause the video and choose."
+    ],
+    [
+     36.4,
+     "8!"
+    ],
+    [
+     36.94,
+     "2, 4, 6, 8."
+    ],
+    [
+     40.51,
+     "To find 6 times 5, count in 5s six times: 5, 10, 15, 20, 25, 30."
+    ],
+    [
+     51.05,
+     "So 6 times 5 is 30."
+    ],
+    [
+     53.95,
+     "Let's do one together."
+    ],
+    [
+     56.26,
+     "7 times 10."
+    ],
+    [
+     57.41,
+     "Count in 10s with me."
+    ],
+    [
+     62.17,
+     "10, 20, 30, 40, 50, 60, 70."
+    ],
+    [
+     66.01,
+     "So 7 times 10 is 70!"
+    ],
+    [
+     69.41,
+     "Your turn."
+    ],
+    [
+     70.26,
+     "What is 7 times 10?"
+    ],
+    [
+     71.87,
+     "Pause the video and choose."
+    ],
+    [
+     75.57,
+     "70!"
+    ],
+    [
+     76.0,
+     "7 tens make 70."
+    ],
+    [
+     78.69,
+     "Kiko says these are 3 groups of 4."
+    ],
+    [
+     81.31,
+     "Can you spot the mistake?"
+    ],
+    [
+     86.78,
+     "The groups are not equal!"
+    ],
+    [
+     88.51,
+     "Groups must be the same size to multiply."
+    ],
+    [
+     91.89,
+     "Equal groups are everywhere."
+    ],
+    [
+     94.13,
+     "A pack has 4 yoghurts."
+    ],
+    [
+     95.89,
+     "2 packs have 8 yoghurts."
+    ],
+    [
+     98.36,
+     "And every week has 7 days!"
+    ],
+    [
+     101.09,
+     "So how many sweets did Mia use?"
+    ],
+    [
+     104.45,
+     "3 groups of 5."
+    ],
+    [
+     105.97,
+     "15 sweets!"
+    ],
+    [
+     107.6,
+     "Let's remember."
+    ],
+    [
+     108.68,
+     "Equal groups can be multiplied."
+    ],
+    [
+     111.45,
+     "Count in steps to find the answer."
+    ],
+    [
+     114.37,
+     "Well done, shining star! Now practise lesson 3.1 on Camday."
+    ]
+   ],
+   "times": {
+    "3.1-k1": 35.35,
+    "3.1-k2": 74.52
+   },
+   "up": true,
+   "burned": true
+  },
+  "3.2": {
+   "src": "media/mv/s2/3-2.mp4",
+   "poster": "media/mv/s2/3-2_poster.jpg",
+   "srt": "media/mv/s2/3-2.srt",
+   "dur": 115.36,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.06,
+     "I'm Clawdia."
+    ],
+    [
+     4.34,
+     "Stage 2 Maths."
+    ],
+    [
+     5.83,
+     "Lesson 3.2: Sharing, grouping, odd and even."
+    ],
+    [
+     11.33,
+     "Two friends have 10 cookies."
+    ],
+    [
+     13.26,
+     "They want to share them fairly."
+    ],
+    [
+     15.95,
+     "How many cookies does each friend get?"
+    ],
+    [
+     18.74,
+     "Division shares things equally."
+    ],
+    [
+     21.04,
+     "Let's share 12 sweets between 2 children."
+    ],
+    [
+     24.64,
+     "One for you, one for me… Each gets 6."
+    ],
+    [
+     28.09,
+     "We write 12 divided by 2 equals 6."
+    ],
+    [
+     31.8,
+     "Your turn."
+    ],
+    [
+     32.58,
+     "Share 10 cookies between 2 plates."
+    ],
+    [
+     35.22,
+     "How many on each plate?"
+    ],
+    [
+     37.0,
+     "Pause the video and choose."
+    ],
+    [
+     40.5,
+     "5!"
+    ],
+    [
+     40.75,
+     "5 and 5 make 10."
+    ],
+    [
+     43.36,
+     "Even numbers can be shared into 2 equal groups."
+    ],
+    [
+     47.94,
+     "6 is even: 3 and 3."
+    ],
+    [
+     50.34,
+     "Odd numbers have one left over."
+    ],
+    [
+     53.42,
+     "7 is odd: 3 and 3, and 1 left over."
+    ],
+    [
+     57.43,
+     "Your turn."
+    ],
+    [
+     58.32,
+     "Is 7 odd or even?"
+    ],
+    [
+     59.84,
+     "Pause the video and choose."
+    ],
+    [
+     63.64,
+     "Odd!"
+    ],
+    [
+     64.06,
+     "One is left over."
+    ],
+    [
+     66.39,
+     "Kiko says 15 is even, because it has a 1 in it."
+    ],
+    [
+     70.26,
+     "Can you spot the mistake?"
+    ],
+    [
+     75.87,
+     "Look at the ones digit!"
+    ],
+    [
+     77.92,
+     "It is 5."
+    ],
+    [
+     78.63,
+     "Numbers ending in 5 are odd."
+    ],
+    [
+     81.68,
+     "We share every day."
+    ],
+    [
+     83.39,
+     "8 slices of pizza for 4 friends is 2 slices each."
+    ],
+    [
+     88.33,
+     "And odd socks have no partner!"
+    ],
+    [
+     91.08,
+     "So how many cookies does each friend get?"
+    ],
+    [
+     94.82,
+     "10 divided by 2 is 5."
+    ],
+    [
+     96.74,
+     "5 cookies each!"
+    ],
+    [
+     98.66,
+     "Let's remember."
+    ],
+    [
+     99.76,
+     "Division shares things equally."
+    ],
+    [
+     102.59,
+     "Even numbers share into 2 equal groups."
+    ],
+    [
+     105.67,
+     "Odd numbers have 1 left over."
+    ],
+    [
+     108.52,
+     "Well done, shining star! Now practise lesson 3.2 on Camday."
+    ]
+   ],
+   "times": {
+    "3.2-k1": 39.45,
+    "3.2-k2": 62.59
+   },
+   "up": true,
+   "burned": true
+  },
+  "4.1": {
+   "src": "media/mv/s2/4-1.mp4",
+   "poster": "media/mv/s2/4-1_poster.jpg",
+   "srt": "media/mv/s2/4-1.srt",
+   "dur": 100.96,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.17,
+     "I'm Clawdia."
+    ],
+    [
+     4.51,
+     "Stage 2 Maths."
+    ],
+    [
+     6.08,
+     "Lesson 4.1: Fractions of shapes."
+    ],
+    [
+     10.45,
+     "It is Sam's birthday!"
+    ],
+    [
+     11.91,
+     "Four friends want to share one round cake."
+    ],
+    [
+     15.38,
+     "How can they cut it fairly?"
+    ],
+    [
+     17.65,
+     "A half is 1 of 2 equal parts."
+    ],
+    [
+     20.62,
+     "A quarter is 1 of 4 equal parts."
+    ],
+    [
+     24.15,
+     "Three quarters is 3 of 4 equal parts."
+    ],
+    [
+     27.64,
+     "Your turn."
+    ],
+    [
+     28.47,
+     "What fraction is shaded?"
+    ],
+    [
+     30.45,
+     "Pause the video and choose."
+    ],
+    [
+     34.08,
+     "Three quarters!"
+    ],
+    [
+     35.26,
+     "3 of the 4 equal parts are shaded."
+    ],
+    [
+     38.5,
+     "Watch me cut the cake into quarters."
+    ],
+    [
+     40.87,
+     "One cut makes halves."
+    ],
+    [
+     42.25,
+     "Another cut makes quarters."
+    ],
+    [
+     44.58,
+     "Each friend gets a quarter."
+    ],
+    [
+     46.84,
+     "Your turn."
+    ],
+    [
+     47.64,
+     "Does the shaded part show a quarter?"
+    ],
+    [
+     50.5,
+     "Pause the video and choose."
+    ],
+    [
+     54.05,
+     "No!"
+    ],
+    [
+     54.28,
+     "The parts are not equal, so it is not a quarter."
+    ],
+    [
+     58.61,
+     "Kiko cut a pizza into 4 pieces."
+    ],
+    [
+     61.18,
+     "One is very big."
+    ],
+    [
+     62.51,
+     "He says each piece is a quarter."
+    ],
+    [
+     65.16,
+     "Can you spot the mistake?"
+    ],
+    [
+     70.78,
+     "Quarters must be equal!"
+    ],
+    [
+     72.47,
+     "These pieces are different sizes."
+    ],
+    [
+     75.45,
+     "We use fractions every day."
+    ],
+    [
+     77.5,
+     "Half an apple for you, half for me!"
+    ],
+    [
+     80.69,
+     "A quarter of an hour is 15 minutes."
+    ],
+    [
+     83.87,
+     "Let's remember."
+    ],
+    [
+     85.18,
+     "A half is 1 of 2 equal parts."
+    ],
+    [
+     87.73,
+     "A quarter is 1 of 4 equal parts."
+    ],
+    [
+     91.09,
+     "The parts must always be equal."
+    ],
+    [
+     93.97,
+     "Well done, shining star! Now practise lesson 4.1 on Camday."
+    ]
+   ],
+   "times": {
+    "4.1-k1": 33.03,
+    "4.1-k2": 53.0
+   },
+   "up": true,
+   "burned": true
+  },
+  "4.2": {
+   "src": "media/mv/s2/4-2.mp4",
+   "poster": "media/mv/s2/4-2_poster.jpg",
+   "srt": "media/mv/s2/4-2.srt",
+   "dur": 113.68,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.16,
+     "I'm Clawdia."
+    ],
+    [
+     4.49,
+     "Stage 2 Maths."
+    ],
+    [
+     6.05,
+     "Lesson 4.2: Fractions of amounts."
+    ],
+    [
+     10.52,
+     "Grandma picks 12 strawberries."
+    ],
+    [
+     12.7,
+     "She shares them between 4 children."
+    ],
+    [
+     15.79,
+     "How many strawberries does each child get?"
+    ],
+    [
+     19.26,
+     "To find a quarter of 12, share 12 into 4 equal groups."
+    ],
+    [
+     24.12,
+     "There are 3 in each group."
+    ],
+    [
+     26.3,
+     "So a quarter of 12 is 3."
+    ],
+    [
+     28.87,
+     "Three quarters of 12 is 3 groups."
+    ],
+    [
+     31.71,
+     "That is 9."
+    ],
+    [
+     33.12,
+     "Let's find half of 14 together."
+    ],
+    [
+     36.06,
+     "Share 14 into 2 equal groups."
+    ],
+    [
+     42.36,
+     "7 in each group."
+    ],
+    [
+     44.03,
+     "Half of 14 is 7!"
+    ],
+    [
+     46.26,
+     "Your turn."
+    ],
+    [
+     47.1,
+     "What is half of 14?"
+    ],
+    [
+     48.67,
+     "Pause the video and choose."
+    ],
+    [
+     52.32,
+     "7!"
+    ],
+    [
+     52.61,
+     "7 and 7 make 14."
+    ],
+    [
+     55.51,
+     "A quarter is half of a half."
+    ],
+    [
+     58.03,
+     "Half of 20 is 10."
+    ],
+    [
+     60.11,
+     "And half of 10 is 5."
+    ],
+    [
+     61.96,
+     "So a quarter of 20 is 5."
+    ],
+    [
+     64.73,
+     "Your turn."
+    ],
+    [
+     65.49,
+     "What is a quarter of 8?"
+    ],
+    [
+     67.25,
+     "Pause the video and choose."
+    ],
+    [
+     70.72,
+     "2!"
+    ],
+    [
+     70.94,
+     "Half of 8 is 4, and half of 4 is 2."
+    ],
+    [
+     75.32,
+     "Kiko says a quarter of 12 is 4, because a quarter has a 4."
+    ],
+    [
+     79.56,
+     "Can you spot the mistake?"
+    ],
+    [
+     84.93,
+     "A quarter means 4 equal groups."
+    ],
+    [
+     87.53,
+     "12 shared into 4 groups is 3 in each."
+    ],
+    [
+     91.19,
+     "Half of 10 pencils is 5 pencils."
+    ],
+    [
+     94.44,
+     "And a quarter of 4 cookies is 1 cookie!"
+    ],
+    [
+     98.11,
+     "Let's remember."
+    ],
+    [
+     99.14,
+     "To find a fraction of an amount, share it into equal groups."
+    ],
+    [
+     103.81,
+     "A quarter is half of a half."
+    ],
+    [
+     106.22,
+     "Well done, shining star! Now practise lesson 4.2 on Camday."
+    ]
+   ],
+   "times": {
+    "4.2-k1": 51.27,
+    "4.2-k2": 69.67
+   },
+   "up": true,
+   "burned": true
+  },
+  "5.1": {
+   "src": "media/mv/s2/5-1.mp4",
+   "poster": "media/mv/s2/5-1_poster.jpg",
+   "srt": "media/mv/s2/5-1.srt",
+   "dur": 107.48,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.3,
+     "I'm Clawdia."
+    ],
+    [
+     4.72,
+     "Stage 2 Maths."
+    ],
+    [
+     6.36,
+     "Lesson 5.1: 2D shapes."
+    ],
+    [
+     9.75,
+     "On the way to school, Ben sees road signs."
+    ],
+    [
+     13.26,
+     "A stop sign has 8 sides!"
+    ],
+    [
+     15.81,
+     "Let's learn about sides and vertices."
+    ],
+    [
+     18.8,
+     "A side is a straight line."
+    ],
+    [
+     20.54,
+     "A vertex is a corner where two sides meet."
+    ],
+    [
+     23.91,
+     "A pentagon has 5 sides and 5 vertices."
+    ],
+    [
+     28.04,
+     "A hexagon has 6 sides."
+    ],
+    [
+     30.49,
+     "An octagon has 8 sides."
+    ],
+    [
+     33.59,
+     "Your turn."
+    ],
+    [
+     34.35,
+     "How many sides does this shape have?"
+    ],
+    [
+     37.08,
+     "Pause the video and choose."
+    ],
+    [
+     40.53,
+     "6 sides!"
+    ],
+    [
+     41.43,
+     "It is a hexagon."
+    ],
+    [
+     43.78,
+     "Watch me count the sides of a hexagon."
+    ],
+    [
+     47.64,
+     "I mark where I start, then count round: 1, 2, 3, 4, 5, 6."
+    ],
+    [
+     53.97,
+     "Back at the start."
+    ],
+    [
+     55.73,
+     "6 sides!"
+    ],
+    [
+     57.06,
+     "Your turn."
+    ],
+    [
+     57.85,
+     "What is this shape?"
+    ],
+    [
+     59.34,
+     "Pause the video and choose."
+    ],
+    [
+     62.85,
+     "A pentagon!"
+    ],
+    [
+     63.92,
+     "It has 5 sides."
+    ],
+    [
+     65.92,
+     "Kiko counted the sides of a pentagon and got 6."
+    ],
+    [
+     69.33,
+     "Can you spot the mistake?"
+    ],
+    [
+     74.69,
+     "Kiko counted one side twice!"
+    ],
+    [
+     76.69,
+     "Mark where you start so you know when to stop."
+    ],
+    [
+     80.52,
+     "Shapes are all around us."
+    ],
+    [
+     82.41,
+     "A honeycomb is made of hexagons."
+    ],
+    [
+     85.39,
+     "And a stop sign is an octagon!"
+    ],
+    [
+     88.34,
+     "Let's remember."
+    ],
+    [
+     89.44,
+     "A vertex is a corner where two sides meet."
+    ],
+    [
+     93.07,
+     "Pentagon: 5 sides."
+    ],
+    [
+     95.49,
+     "Hexagon: 6 sides."
+    ],
+    [
+     97.78,
+     "Octagon: 8 sides."
+    ],
+    [
+     100.62,
+     "Well done, shining star! Now practise lesson 5.1 on Camday."
+    ]
+   ],
+   "times": {
+    "5.1-k1": 39.48,
+    "5.1-k2": 61.8
+   },
+   "up": true,
+   "burned": true
+  },
+  "5.2": {
+   "src": "media/mv/s2/5-2.mp4",
+   "poster": "media/mv/s2/5-2_poster.jpg",
+   "srt": "media/mv/s2/5-2.srt",
+   "dur": 113.12,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.9,
+     "I'm Clawdia."
+    ],
+    [
+     4.1,
+     "Stage 2 Maths."
+    ],
+    [
+     5.49,
+     "Lesson 5.2: 3D shapes and symmetry."
+    ],
+    [
+     9.79,
+     "Lily wraps a present."
+    ],
+    [
+     11.3,
+     "It is a box shaped like a cube."
+    ],
+    [
+     14.08,
+     "How many faces does it have?"
+    ],
+    [
+     16.19,
+     "Let's find out."
+    ],
+    [
+     17.87,
+     "A face is a flat surface."
+    ],
+    [
+     20.48,
+     "If we unfold a cube, we can count its faces: 1, 2, 3, 4, 5, 6."
+    ],
+    [
+     27.52,
+     "A cube has 6 square faces."
+    ],
+    [
+     30.12,
+     "A cuboid has 6 faces too."
+    ],
+    [
+     33.18,
+     "A cylinder has 2 flat circle faces and a curved surface."
+    ],
+    [
+     37.98,
+     "A sphere has no flat faces."
+    ],
+    [
+     40.85,
+     "Your turn."
+    ],
+    [
+     41.61,
+     "How many faces does a cube have?"
+    ],
+    [
+     44.06,
+     "Pause the video and choose."
+    ],
+    [
+     47.52,
+     "6 faces!"
+    ],
+    [
+     48.34,
+     "Top, bottom and 4 around the sides."
+    ],
+    [
+     52.47,
+     "A shape is symmetrical if a line splits it into two halves that match, like a mirror."
+    ],
+    [
+     58.81,
+     "A butterfly is symmetrical."
+    ],
+    [
+     60.77,
+     "Both wings are the same."
+    ],
+    [
+     63.06,
+     "Your turn."
+    ],
+    [
+     63.87,
+     "Which picture is symmetrical?"
+    ],
+    [
+     66.23,
+     "Pause the video and choose."
+    ],
+    [
+     69.82,
+     "The butterfly!"
+    ],
+    [
+     70.78,
+     "A pointing hand and a shoe do not match on both sides."
+    ],
+    [
+     75.01,
+     "Kiko says a sphere has 1 flat face."
+    ],
+    [
+     77.98,
+     "Can you spot the mistake?"
+    ],
+    [
+     83.66,
+     "A sphere is curved all over."
+    ],
+    [
+     85.82,
+     "It has no flat faces at all!"
+    ],
+    [
+     88.53,
+     "Symmetry is everywhere."
+    ],
+    [
+     90.43,
+     "Look at a leaf or a face."
+    ],
+    [
+     93.06,
+     "And dice are cubes with 6 faces!"
+    ],
+    [
+     96.17,
+     "Let's remember."
+    ],
+    [
+     97.6,
+     "A face is a flat surface."
+    ],
+    [
+     99.99,
+     "A cube has 6 faces."
+    ],
+    [
+     102.35,
+     "A symmetrical shape has two matching halves."
+    ],
+    [
+     105.95,
+     "Well done, shining star! Now practise lesson 5.2 on Camday."
+    ]
+   ],
+   "times": {
+    "5.2-k1": 46.47,
+    "5.2-k2": 68.77
+   },
+   "up": true,
+   "burned": true
+  },
+  "6.1": {
+   "src": "media/mv/s2/6-1.mp4",
+   "poster": "media/mv/s2/6-1_poster.jpg",
+   "srt": "media/mv/s2/6-1.srt",
+   "dur": 105.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.91,
+     "I'm Clawdia."
+    ],
+    [
+     4.12,
+     "Stage 2 Maths."
+    ],
+    [
+     5.53,
+     "Lesson 6.1: Centimetres and metres."
+    ],
+    [
+     9.85,
+     "Today Class 2 measure things."
+    ],
+    [
+     12.19,
+     "A pencil, a table and a bus!"
+    ],
+    [
+     15.01,
+     "Which unit should we use for each one?"
+    ],
+    [
+     17.95,
+     "Short things are measured in centimetres."
+    ],
+    [
+     21.18,
+     "A pencil is about 15 centimetres."
+    ],
+    [
+     24.33,
+     "Long things are measured in metres."
+    ],
+    [
+     26.88,
+     "A bus is about 12 metres."
+    ],
+    [
+     29.25,
+     "1 metre is 100 centimetres."
+    ],
+    [
+     32.27,
+     "Your turn."
+    ],
+    [
+     33.01,
+     "Which would you measure in metres?"
+    ],
+    [
+     35.54,
+     "Pause the video and choose."
+    ],
+    [
+     38.95,
+     "The bus!"
+    ],
+    [
+     39.8,
+     "It is very long."
+    ],
+    [
+     42.07,
+     "To measure with a ruler, line one end up with 0."
+    ],
+    [
+     46.04,
+     "Then read the number at the other end."
+    ],
+    [
+     48.49,
+     "This crayon is 9 centimetres long."
+    ],
+    [
+     51.23,
+     "Your turn."
+    ],
+    [
+     52.05,
+     "A crayon starts at 0 and ends at the arrow."
+    ],
+    [
+     55.59,
+     "How long is it?"
+    ],
+    [
+     56.82,
+     "Pause the video and choose."
+    ],
+    [
+     60.44,
+     "9 centimetres!"
+    ],
+    [
+     61.6,
+     "Read the number at the end."
+    ],
+    [
+     64.39,
+     "Kiko measured a crayon but started at 2, not 0."
+    ],
+    [
+     68.36,
+     "He says it is 9 centimetres."
+    ],
+    [
+     70.73,
+     "Can you spot the mistake?"
+    ],
+    [
+     76.4,
+     "Start at 0!"
+    ],
+    [
+     77.49,
+     "From 2 to 9 is only 7 centimetres."
+    ],
+    [
+     81.42,
+     "We measure every day."
+    ],
+    [
+     83.03,
+     "A door is about 2 metres tall."
+    ],
+    [
+     85.88,
+     "And your hand is about 10 centimetres wide!"
+    ],
+    [
+     89.24,
+     "Let's remember."
+    ],
+    [
+     90.46,
+     "Short things in centimetres."
+    ],
+    [
+     92.74,
+     "Long things in metres."
+    ],
+    [
+     95.09,
+     "Line up the end with 0 on the ruler."
+    ],
+    [
+     98.08,
+     "Well done, shining star! Now practise lesson 6.1 on Camday."
+    ]
+   ],
+   "times": {
+    "6.1-k1": 37.9,
+    "6.1-k2": 59.39
+   },
+   "up": true,
+   "burned": true
+  },
+  "6.2": {
+   "src": "media/mv/s2/6-2.mp4",
+   "poster": "media/mv/s2/6-2_poster.jpg",
+   "srt": "media/mv/s2/6-2.srt",
+   "dur": 105.8,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.06,
+     "I'm Clawdia."
+    ],
+    [
+     4.35,
+     "Stage 2 Maths."
+    ],
+    [
+     5.85,
+     "Lesson 6.2: Mass and capacity."
+    ],
+    [
+     9.86,
+     "Dad is cooking."
+    ],
+    [
+     10.96,
+     "He weighs flour and fills a jug with milk."
+    ],
+    [
+     14.57,
+     "We need units to measure mass and capacity."
+    ],
+    [
+     17.86,
+     "Light things are measured in grams."
+    ],
+    [
+     20.56,
+     "A pencil is a few grams."
+    ],
+    [
+     22.96,
+     "Heavier things are measured in kilograms."
+    ],
+    [
+     26.03,
+     "A big bag of rice is a few kilograms."
+    ],
+    [
+     29.34,
+     "1 kilogram is 1000 grams."
+    ],
+    [
+     32.76,
+     "Your turn."
+    ],
+    [
+     33.47,
+     "Which unit would you use for the mass of a dog?"
+    ],
+    [
+     36.84,
+     "Pause the video and choose."
+    ],
+    [
+     40.17,
+     "Kilograms!"
+    ],
+    [
+     40.99,
+     "A dog is quite heavy."
+    ],
+    [
+     43.26,
+     "Small amounts of liquid are measured in millilitres."
+    ],
+    [
+     47.04,
+     "A spoon holds about 5 millilitres."
+    ],
+    [
+     50.06,
+     "Large amounts are measured in litres."
+    ],
+    [
+     52.82,
+     "A big jug holds about 1 litre."
+    ],
+    [
+     55.61,
+     "Your turn."
+    ],
+    [
+     56.36,
+     "Which holds about 1 litre?"
+    ],
+    [
+     58.29,
+     "Pause the video and choose."
+    ],
+    [
+     61.7,
+     "A big jug!"
+    ],
+    [
+     62.47,
+     "A swimming pool holds much more, and a teaspoon much less."
+    ],
+    [
+     67.49,
+     "Kiko says his pet hamster weighs 2 kilograms."
+    ],
+    [
+     71.26,
+     "Can you spot the mistake?"
+    ],
+    [
+     76.91,
+     "A hamster is very light!"
+    ],
+    [
+     78.89,
+     "We measure it in grams."
+    ],
+    [
+     80.78,
+     "It weighs about 100 grams."
+    ],
+    [
+     83.47,
+     "Look at the shop."
+    ],
+    [
+     84.7,
+     "Apples are sold in kilograms."
+    ],
+    [
+     87.35,
+     "And juice comes in litre bottles!"
+    ],
+    [
+     90.22,
+     "Let's remember."
+    ],
+    [
+     91.33,
+     "Mass is measured in grams and kilograms."
+    ],
+    [
+     94.86,
+     "Capacity is measured in millilitres and litres."
+    ],
+    [
+     98.55,
+     "Well done, shining star! Now practise lesson 6.2 on Camday."
+    ]
+   ],
+   "times": {
+    "6.2-k1": 39.12,
+    "6.2-k2": 60.65
+   },
+   "up": true,
+   "burned": true
+  },
+  "7.1": {
+   "src": "media/mv/s2/7-1.mp4",
+   "poster": "media/mv/s2/7-1_poster.jpg",
+   "srt": "media/mv/s2/7-1.srt",
+   "dur": 101.28,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.03,
+     "I'm Clawdia."
+    ],
+    [
+     4.3,
+     "Stage 2 Maths."
+    ],
+    [
+     5.78,
+     "Lesson 7.1: Quarter past and quarter to."
+    ],
+    [
+     10.8,
+     "Ana's swimming lesson starts at quarter past 4."
+    ],
+    [
+     13.98,
+     "Her friend comes at quarter to 5."
+    ],
+    [
+     16.76,
+     "What do quarter past and quarter to mean?"
+    ],
+    [
+     19.93,
+     "When the long hand points to 3, it has gone a quarter of the way round."
+    ],
+    [
+     24.73,
+     "It is quarter past."
+    ],
+    [
+     26.57,
+     "The short hand is just past 4."
+    ],
+    [
+     29.29,
+     "It is quarter past 4."
+    ],
+    [
+     31.74,
+     "Your turn."
+    ],
+    [
+     32.51,
+     "What time is it?"
+    ],
+    [
+     33.76,
+     "Pause the video and choose."
+    ],
+    [
+     37.25,
+     "Quarter past 4!"
+    ],
+    [
+     38.87,
+     "Long hand on 3, short hand just past 4."
+    ],
+    [
+     43.63,
+     "When the long hand points to 9, there is a quarter to go."
+    ],
+    [
+     47.45,
+     "It is quarter to the next hour."
+    ],
+    [
+     50.07,
+     "The short hand is nearly at 6."
+    ],
+    [
+     52.65,
+     "It is quarter to 6."
+    ],
+    [
+     54.83,
+     "Your turn."
+    ],
+    [
+     55.62,
+     "What time is it?"
+    ],
+    [
+     56.89,
+     "Pause the video and choose."
+    ],
+    [
+     60.44,
+     "Quarter to 6!"
+    ],
+    [
+     61.47,
+     "Say the hour that is coming next."
+    ],
+    [
+     64.62,
+     "Kiko looked at this clock and said quarter to 5."
+    ],
+    [
+     67.8,
+     "Can you spot the mistake?"
+    ],
+    [
+     73.0,
+     "The short hand is nearly at 6, not past 5."
+    ],
+    [
+     76.93,
+     "So it is quarter to 6!"
+    ],
+    [
+     79.54,
+     "Lunch might be at quarter past 12."
+    ],
+    [
+     82.55,
+     "And the bus might come at quarter to 8."
+    ],
+    [
+     85.4,
+     "Let's remember."
+    ],
+    [
+     86.66,
+     "Long hand on 3 is quarter past."
+    ],
+    [
+     89.81,
+     "Long hand on 9 is quarter to the next hour."
+    ],
+    [
+     93.41,
+     "Well done, shining star! Now practise lesson 7.1 on Camday."
+    ]
+   ],
+   "times": {
+    "7.1-k1": 36.2,
+    "7.1-k2": 59.39
+   },
+   "up": true,
+   "burned": true
+  },
+  "7.2": {
+   "src": "media/mv/s2/7-2.mp4",
+   "poster": "media/mv/s2/7-2_poster.jpg",
+   "srt": "media/mv/s2/7-2.srt",
+   "dur": 100.04,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.16,
+     "I'm Clawdia."
+    ],
+    [
+     4.49,
+     "Stage 2 Maths."
+    ],
+    [
+     6.05,
+     "Lesson 7.2: Months and how long."
+    ],
+    [
+     10.4,
+     "Tom's birthday is in April."
+    ],
+    [
+     12.25,
+     "Mia's birthday is in December."
+    ],
+    [
+     14.3,
+     "Whose comes first in the year?"
+    ],
+    [
+     16.9,
+     "Let's learn the months of the year."
+    ],
+    [
+     19.22,
+     "There are 12 months in a year."
+    ],
+    [
+     21.75,
+     "January, February, March, April, May, June, July, August, September, October, November, December."
+    ],
+    [
+     30.47,
+     "Your turn."
+    ],
+    [
+     31.27,
+     "Which month comes after March?"
+    ],
+    [
+     33.68,
+     "Pause the video and choose."
+    ],
+    [
+     37.25,
+     "April!"
+    ],
+    [
+     37.91,
+     "March, then April."
+    ],
+    [
+     40.45,
+     "60 minutes make 1 hour."
+    ],
+    [
+     42.9,
+     "24 hours make 1 day."
+    ],
+    [
+     45.03,
+     "7 days make 1 week."
+    ],
+    [
+     47.6,
+     "Brushing your teeth takes minutes."
+    ],
+    [
+     50.0,
+     "A film takes hours."
+    ],
+    [
+     51.89,
+     "Your turn."
+    ],
+    [
+     52.63,
+     "How long does it take to brush your teeth?"
+    ],
+    [
+     55.76,
+     "Pause the video and choose."
+    ],
+    [
+     59.17,
+     "About 2 minutes!"
+    ],
+    [
+     60.7,
+     "2 hours would be far too long."
+    ],
+    [
+     64.13,
+     "Kiko says there are 10 months in a year."
+    ],
+    [
+     66.92,
+     "Can you spot the mistake?"
+    ],
+    [
+     72.21,
+     "Let's count them."
+    ],
+    [
+     73.48,
+     "There are 12 months!"
+    ],
+    [
+     75.52,
+     "A school day lasts about 6 hours."
+    ],
+    [
+     78.62,
+     "And summer holidays can last a few weeks!"
+    ],
+    [
+     81.95,
+     "Let's remember."
+    ],
+    [
+     83.04,
+     "There are 12 months in a year."
+    ],
+    [
+     85.77,
+     "60 minutes is 1 hour."
+    ],
+    [
+     88.14,
+     "24 hours is 1 day."
+    ],
+    [
+     90.16,
+     "7 days is 1 week."
+    ],
+    [
+     92.62,
+     "Well done, shining star! Now practise lesson 7.2 on Camday."
+    ]
+   ],
+   "times": {
+    "7.2-k1": 36.2,
+    "7.2-k2": 58.12
+   },
+   "up": true,
+   "burned": true
+  },
+  "8.1": {
+   "src": "media/mv/s2/8-1.mp4",
+   "poster": "media/mv/s2/8-1_poster.jpg",
+   "srt": "media/mv/s2/8-1.srt",
+   "dur": 108.76,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.87,
+     "I'm Clawdia."
+    ],
+    [
+     4.06,
+     "Stage 2 Maths."
+    ],
+    [
+     5.44,
+     "Lesson 8.1: Tallies and pictograms."
+    ],
+    [
+     9.7,
+     "Class 2 count the birds in the playground."
+    ],
+    [
+     12.25,
+     "They make a mark for each bird they see."
+    ],
+    [
+     15.24,
+     "These marks are called tally marks."
+    ],
+    [
+     18.33,
+     "We make a tally mark for each thing we count: 1, 2, 3, 4."
+    ],
+    [
+     24.78,
+     "Every fifth mark goes across the other four."
+    ],
+    [
+     28.4,
+     "Now we can count in 5s."
+    ],
+    [
+     30.85,
+     "Your turn."
+    ],
+    [
+     31.63,
+     "How many does this tally show?"
+    ],
+    [
+     33.98,
+     "Pause the video and choose."
+    ],
+    [
+     37.49,
+     "8!"
+    ],
+    [
+     38.01,
+     "5, then 6, 7, 8."
+    ],
+    [
+     42.72,
+     "In some pictograms, one picture stands for 2."
+    ],
+    [
+     46.34,
+     "Always read the key."
+    ],
+    [
+     48.5,
+     "So 3 balls show 2, 4, 6."
+    ],
+    [
+     51.28,
+     "That is 6 children."
+    ],
+    [
+     53.48,
+     "Half a ball stands for 1."
+    ],
+    [
+     56.93,
+     "Your turn."
+    ],
+    [
+     57.7,
+     "The key says one ball is 2 children."
+    ],
+    [
+     60.49,
+     "How many children do 3 balls show?"
+    ],
+    [
+     63.12,
+     "Pause the video and choose."
+    ],
+    [
+     66.61,
+     "6!"
+    ],
+    [
+     67.0,
+     "Count in 2s: 2, 4, 6."
+    ],
+    [
+     71.61,
+     "Kiko read 3 balls as 3 children."
+    ],
+    [
+     74.03,
+     "Can you spot the mistake?"
+    ],
+    [
+     79.48,
+     "He forgot the key!"
+    ],
+    [
+     81.1,
+     "Each ball is 2 children, so 3 balls are 6 children."
+    ],
+    [
+     86.25,
+     "We use tallies to count votes, cars or birds."
+    ],
+    [
+     89.91,
+     "And a pictogram makes the results easy to see!"
+    ],
+    [
+     93.36,
+     "Let's remember."
+    ],
+    [
+     94.43,
+     "Every fifth tally mark goes across the other four."
+    ],
+    [
+     98.54,
+     "In a pictogram, always read the key."
+    ],
+    [
+     101.99,
+     "Well done, shining star! Now practise lesson 8.1 on Camday."
+    ]
+   ],
+   "times": {
+    "8.1-k1": 36.44,
+    "8.1-k2": 65.56
+   },
+   "up": true,
+   "burned": true
+  },
+  "8.2": {
+   "src": "media/mv/s2/8-2.mp4",
+   "poster": "media/mv/s2/8-2_poster.jpg",
+   "srt": "media/mv/s2/8-2.srt",
+   "dur": 101.84,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.87,
+     "I'm Clawdia."
+    ],
+    [
+     4.06,
+     "Stage 2 Maths."
+    ],
+    [
+     5.44,
+     "Lesson 8.2: Block graphs and sorting."
+    ],
+    [
+     9.89,
+     "Class 2 vote for their favourite pet: dogs, cats or fish."
+    ],
+    [
+     14.95,
+     "We can show the votes on a block graph."
+    ],
+    [
+     18.02,
+     "A block graph shows each vote as a block."
+    ],
+    [
+     22.0,
+     "Dogs 6, cats 4, fish 2."
+    ],
+    [
+     24.79,
+     "The tallest column is the most popular."
+    ],
+    [
+     27.4,
+     "Read across from the top to the scale."
+    ],
+    [
+     30.5,
+     "Your turn."
+    ],
+    [
+     31.35,
+     "How many children chose cats?"
+    ],
+    [
+     33.81,
+     "Pause the video and choose."
+    ],
+    [
+     37.51,
+     "4!"
+    ],
+    [
+     37.67,
+     "Read across from the top of the cats column."
+    ],
+    [
+     41.9,
+     "A Carroll diagram sorts things by a rule."
+    ],
+    [
+     45.05,
+     "The rule here is even or not even."
+    ],
+    [
+     48.22,
+     "8 is even."
+    ],
+    [
+     49.4,
+     "5 is not even."
+    ],
+    [
+     51.07,
+     "12 is even."
+    ],
+    [
+     52.93,
+     "Your turn."
+    ],
+    [
+     53.86,
+     "Where does 14 go?"
+    ],
+    [
+     55.46,
+     "Pause the video and choose."
+    ],
+    [
+     59.39,
+     "Even!"
+    ],
+    [
+     59.87,
+     "14 ends in 4, so it shares into 2 equal groups."
+    ],
+    [
+     64.99,
+     "Kiko put 7 in the even box."
+    ],
+    [
+     67.12,
+     "Can you spot the mistake?"
+    ],
+    [
+     72.63,
+     "7 is odd."
+    ],
+    [
+     73.37,
+     "It has one left over, so it goes in not even."
+    ],
+    [
+     77.62,
+     "Block graphs help us choose."
+    ],
+    [
+     79.71,
+     "Which snack do most children like?"
+    ],
+    [
+     82.81,
+     "The tallest column wins."
+    ],
+    [
+     84.9,
+     "Cookies!"
+    ],
+    [
+     86.14,
+     "Let's remember."
+    ],
+    [
+     87.26,
+     "In a block graph, the tallest column is the most."
+    ],
+    [
+     91.46,
+     "A Carroll diagram sorts things by a rule."
+    ],
+    [
+     94.73,
+     "Well done, shining star! Now practise lesson 8.2 on Camday."
+    ]
+   ],
+   "times": {
+    "8.2-k1": 36.46,
+    "8.2-k2": 58.34
+   },
+   "up": true,
+   "burned": true
+  }
  }
 }

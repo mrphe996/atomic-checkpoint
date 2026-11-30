@@ -94,7 +94,7 @@
   }
   function fig(scene, a, t) {
     const g = window.AtomicFig && window.AtomicFig.get(a.fig.kind, a.fig); if (!g) return;
-    const d = div('figbox' + (a.big ? ' big' : ''), g.svg, { left: (a.x || 700) + 'px', top: (a.y || 160) + 'px', width: (a.w || 500) + 'px' }); scene.box.append(d); appear(d, t, 0.6, 'scale(.92)');
+    const d = div('figbox' + (a.big ? ' big' : ''), g.svg, { left: (a.x || 700) + 'px', top: (a.y || 160) + 'px', width: (a.w || 500) + 'px' }); scene.box.append(d); appear(d, t, 0.6, 'scale(.92)'); if (!a.nopoint) scene.pts.push([t, d]); if (a.id) scene.items[a.id] = d;
   }
 
   function bar(scene, a, t) {
@@ -150,7 +150,7 @@
   const CHIP = { hook: ['Start here', '#DDEEFF'], recall: ['Remember', '#EDEDED'], idea: ['Key idea', '#FFF1B8'], method: ['Method', '#F1E6F7'], example: ['Worked example', '#FFF1B8'],
     error: ['Spot the mistake', '#DFF4EA'], story: ['Story', '#E4F6E4'], ido: ['I do', '#FFF1B8'], wedo: ['We do', '#DDEEFF'], youtry: ['You try', '#FFD84D'], mistake: ['Common mistake', '#FDE2E2'], life: ['Real life', '#E4F6E4'], summary: ['Key points', '#FFD84D'], pause: ['Pause question', '#FFD84D'] };
   function scene(spec, sc) {
-    const box = div('scene'); stage.append(box); const S = { box, nl: {}, rows: {}, items: {}, y: 150 };
+    const box = div('scene'); stage.append(box); const S = { box, nl: {}, rows: {}, items: {}, y: 150, pts: [], tf: {}, clk: {}, pie: {}, bal: {} };
     anim(box, [{ opacity: 0 }, { opacity: 1 }], sc.start, 0.35); if (sc.end < spec.total - 0.5) hide(box, sc.end - 0.35);
     if (sc.kind) { const c = CHIP[sc.kind] || ['', '#eee']; const h = div('shead', `<span class="chip" style="background:${c[1]}">${c[0]}</span><h2>${tex(sc.title || '')}</h2>`); box.append(h); appear(h, sc.start + 0.1, 0.5, 'translateX(-30px)'); }
     sc.steps.forEach(st => (st.do || []).forEach(a => {
@@ -159,7 +159,7 @@
         const n = div('it ' + a.a, tex(a.html), {}); if (a.color) n.style.color = a.color;
         if (a.x != null) Object.assign(n.style, { left: a.x + 'px', top: a.y + 'px' }); else { n.style.left = '80px'; n.style.top = S.y + 'px'; S.y += a.a === 'big' ? 86 : a.a === 'math' ? 70 : 58; }
         if (a.w) n.style.width = a.w + 'px';
-        box.append(n); appear(n, t, 0.5, a.from || 'translateY(18px)'); if (a.id) S.items[a.id] = n; if (a.out) hide(n, t + a.out);
+        box.append(n); appear(n, t, 0.5, a.from || 'translateY(18px)'); if (!a.nopoint) S.pts.push([t, n]); if (a.id) S.items[a.id] = n; if (a.out) hide(n, t + a.out);
       } else if (a.a === 'gap') S.y += a.h || 20;
       else if (a.a === 'reset') S.y = a.y || 150;
       else if (a.a === 'hl') { const n = S.items[a.id]; const r = div('hlbox'); n.append(r); anim(r, [{ opacity: 0, transform: 'scaleX(0)' }, { opacity: 1, transform: 'scaleX(1)' }], t, 0.5); if (a.out) hide(r, t + a.out); }
@@ -178,8 +178,159 @@
       else if (a.a === 'grid') grid(S, a, t);
       else if (a.a === 'venn') venn(S, a, t);
       else if (a.a === 'pausecard') { const bd = div('backdrop'); box.append(bd); anim(bd, [{ opacity: 0 }, { opacity: 1 }], t, 0.4); const n = div('pausecard', `<div class="pc-ic">⏸</div><div><b>Your turn</b><p>${tex(a.html)}</p><small>The video stops so you can answer.</small></div>`); box.append(n); appear(n, t, 0.6, 'scale(.85)'); if (st.next) { hide(n, st.next - 0.3); hide(bd, st.next - 0.3); } }
-      else if (a.a === 'emoji') { const n = div('emoji', a.html, { left: a.x + 'px', top: a.y + 'px', fontSize: (a.size || 90) + 'px' }); box.append(n); anim(n, [{ opacity: 0, transform: 'scale(.3) rotate(-20deg)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: 1, transform: 'scale(1)' }], t, 0.7); if (a.out) hide(n, t + a.out); }
+      else if (a.a === 'emoji') {
+        const n = div('emoji', '', { left: a.x + 'px', top: a.y + 'px', fontSize: (a.size || 90) + 'px' }); box.append(n);
+        const sps = [...new Intl.Segmenter().segment(a.html)].map(x => x.segment).filter(x => x.trim()).map(g => { const sp = div('one', g); n.append(sp); return sp; });
+        if (!a.seq) { anim(n, [{ opacity: 0, transform: 'scale(.3) rotate(-20deg)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: 1, transform: 'scale(1)' }], t, 0.7); S.pts.push([t, n]); }
+        else { n.style.opacity = 1; countUp(S, sps, a, t, true); }   // one at a time, as the narration counts them
+        if (a.id) S.items[a.id] = n; if (a.out) hide(n, t + a.out); }
+      else if (a.a === 'tf') tf(S, a, t);
+      else if (a.a === 'tfill') { const T = S.tf[a.id]; countUp(S, T.dots.slice(T.n, T.n + a.n), a, t, true); T.n += a.n; }
+      else if (a.a === 'tcount') countUp(S, S.tf[a.id].dots.slice(a.from || 0, a.to || S.tf[a.id].n), a, t, false);
+      else if (a.a === 'ring') ring(S, a, t);
+      else if (a.a === 'move') move(S, a, t);
+      else if (a.a === 'poly') poly(S, a, t);
+      else if (a.a === 'clk') clock(S, a, t);
+      else if (a.a === 'clockto') clockTo(S, a, t);
+      else if (a.a === 'pie') pie(S, a, t);
+      else if (a.a === 'split') pieSplit(S, a, t);
+      else if (a.a === 'shade') pieShade(S, a, t);
+      else if (a.a === 'bal') balance(S, a, t);
+      else if (a.a === 'tilt') tilt(S, a, t);
+      else if (a.a === 'blocks') blocks(S, a, t);
+      else if (a.a === 'count') countUp(S, [...S.items[a.id].querySelectorAll('.one')], a, t, false);
+      else if (a.a === 'point') { const n = S.items[a.id]; if (n) { S.pts.push([t, n, true]); anim(n, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], t + 0.35, 0.6, { fill: 'none' }); } }
     }));
+    if (spec.pointer) pointer(S, sc);
+  }
+
+  // ---------- young learners' widgets (Stage 1–2): things that move while the guide talks ----------
+  const posIn = (box, el) => { let x = 0, y = 0, e = el; while (e && e !== box) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y, el.offsetWidth, el.offsetHeight]; };
+  function tf(S, a, t) {   // ten frame(s): 2 rows of 5 per ten; S.tf[id].dots fill in order
+    const c = a.cell || 78, nf = (a.of || 10) / 10, g = div('tf', '', { left: a.x + 'px', top: a.y + 'px', width: 5 * c + 'px', height: nf * 2 * c + (nf - 1) * 24 + 'px' }); S.box.append(g); const dots = [];
+    for (let f = 0; f < (a.of || 10) / 10; f++) for (let r = 0; r < 2; r++) for (let k = 0; k < 5; k++) {
+      const cl = div('tfc', '', { left: k * c + 'px', top: f * (2 * c + 24) + r * c + 'px', width: c + 'px', height: c + 'px' }); g.append(cl);
+      const d = div('tfd one', '', { background: a.color || RED }); cl.append(d); dots.push(d); if (dots.length > (a.n || 0)) d.style.opacity = 0;
+    }
+    appear(g, t, 0.5, 'scale(.9)'); S.items[a.id] = g; S.tf[a.id] = { g, dots, n: a.n || 0, c }; if (!a.nopoint) S.pts.push([t, g]);
+  }
+  function handBox(S, el, t) {   // where a clock hand is at time t (it turns, so its box is worked out from its angle)
+    const H = el._hand, m = H.C.hist.filter(v => v[0] <= t + 0.3).pop()[1], deg = H.k === 'h' ? m / 2 : m * 6, len = H.r * (H.k === 'h' ? 0.5 : 0.8), rad = deg * Math.PI / 180;
+    const [gx, gy] = posIn(S.box, H.g), x1 = gx + H.r, y1 = gy + H.r, x2 = x1 + Math.sin(rad) * len, y2 = y1 - Math.cos(rad) * len;
+    const w = Math.max(28, Math.abs(x2 - x1)), h = Math.max(28, Math.abs(y2 - y1));
+    return [(x1 + x2) / 2 - w / 2, (y1 + y2) / 2 - h / 2, w, h];
+  }
+  function ring(S, a, t) {
+    let x = a.x, y = a.y, w = a.w, h = a.h;
+    if (a.w != null) {} else if (a.id && S.tf[a.id] && a.row != null) { const T = S.tf[a.id], [gx, gy] = posIn(S.box, T.g), f = Math.floor(a.row / 2); x = gx; y = gy + f * (2 * T.c + 24) + (a.row % 2) * T.c; w = 5 * T.c; h = T.c; }
+    else if (a.id) { [x, y, w, h] = S.items[a.id]._hand ? handBox(S, S.items[a.id], t) : posIn(S.box, S.items[a.id]); const m = (S.items[a.id]._mv || []).filter(v => v[0] <= t + 0.2).pop(); if (m) { x += m[1][0]; y += m[1][1]; } }
+    const p = a.pad != null ? a.pad : 10, r = div('ring', '', { left: x - p + 'px', top: y - p + 'px', width: w + 2 * p + 'px', height: h + 2 * p + 'px', borderColor: a.color || RED }); S.box.append(r);
+    anim(r, [{ opacity: 0, transform: 'scale(1.25)' }, { opacity: 1, transform: 'scale(1)' }], t, 0.45, { easing: 'cubic-bezier(.3,1.6,.5,1)' }); S.pts.push([t, r, true]);
+    if (a.out) hide(r, t + a.out); if (a.rid) S.items[a.rid] = r;
+  }
+  function move(S, a, t) {
+    const n = S.items[a.id], f = n._tr || [0, 0], to = [f[0] + (a.dx || 0), f[1] + (a.dy || 0)]; n._tr = to; n._mv = (n._mv || []).concat([[t, to]]);
+    anim(n, [{ translate: f[0] + 'px ' + f[1] + 'px' }, { translate: to[0] + 'px ' + to[1] + 'px' }], t, a.dur || 0.9, { fill: 'forwards', easing: 'cubic-bezier(.45,0,.3,1)' });
+    if (a.rot) anim(n, [{ rotate: '0deg' }, { rotate: a.rot + 'deg' }], t, a.dur || 0.9, { fill: 'forwards', easing: 'cubic-bezier(.45,0,.3,1)' });   // rolling
+    if (a.fade) hide(n, t + (a.dur || 0.9) - 0.3, 0.4);
+  }
+  function poly(S, a, t) {   // a flat shape drawn in the scene; trace (each/seq): its sides are drawn and numbered one at a time
+    const k = a.scale || 60, P = a.pts.map(([u, v]) => [a.x + u * k, a.y + v * k]), X0 = Math.min(...P.map(p => p[0])) - 8, Y0 = Math.min(...P.map(p => p[1])) - 8, BW = Math.max(...P.map(p => p[0])) - X0 + 8, BH = Math.max(...P.map(p => p[1])) - Y0 + 8;
+    const box = div('', '', { position: 'absolute', left: X0 + 'px', top: Y0 + 'px', width: BW + 'px', height: BH + 'px', transformOrigin: '50% 50%' }); S.box.append(box);
+    const svg = svgEl('svg', { width: BW, height: BH, viewBox: `${X0} ${Y0} ${BW} ${BH}`, style: 'position:absolute;left:0;top:0;overflow:visible' }); box.append(svg);
+    const fillP = svgEl('polygon', { points: P.map(p => p.join(',')).join(' '), fill: a.fill || '#DCE8FF', stroke: 'none' }); svg.append(fillP);
+    S.items[a.id] = box; const cx = P.reduce((s, p) => s + p[0], 0) / P.length, cy = P.reduce((s, p) => s + p[1], 0) / P.length;
+    anim(fillP, [{ opacity: 0 }, { opacity: 1 }], t, 0.5);
+    P.forEach((p, i) => {
+      const q = P[(i + 1) % P.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]), ln = svgEl('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: INK, 'stroke-width': 6, 'stroke-linecap': 'round' }); svg.append(ln);
+      const ti = a.seq ? t + (Array.isArray(a.seq) ? (a.seq[i] != null ? a.seq[i] : a.seq[a.seq.length - 1] + 0.5) : a.seq * i) : t;
+      ln.style.strokeDasharray = L; anim(ln, [{ strokeDashoffset: L, stroke: a.seq ? RED : INK }, { strokeDashoffset: 0, stroke: a.seq ? RED : INK, offset: 0.7 }, { strokeDashoffset: 0, stroke: INK }], ti, a.seq ? 0.9 : 0.6);
+      if (a.seq) {
+        const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, d = Math.hypot(mx - cx, my - cy) || 1, lb = div('plab', String(i + 1), { left: mx + (mx - cx) / d * 34 - 18 + 'px', top: my + (my - cy) / d * 34 - 20 + 'px' }); S.box.append(lb);
+        appear(lb, ti + 0.3, 0.3, 'scale(.4)'); S.pts.push([ti, lb, true]);
+      }
+    });
+    if (!a.seq && !a.nopoint) S.pts.push([t, box]);
+  }
+  function clock(S, a, t) {
+    const r = a.r || 150, g = div('clk', '', { left: a.x + 'px', top: a.y + 'px', width: 2 * r + 'px', height: 2 * r + 'px' }); S.box.append(g);
+    let face = `<svg viewBox="0 0 ${2 * r} ${2 * r}" width="${2 * r}" height="${2 * r}"><circle cx="${r}" cy="${r}" r="${r - 4}" fill="#fff" stroke="${INK}" stroke-width="7"/>`;
+    for (let i = 1; i <= 12; i++) { const an = i * Math.PI / 6; face += `<text x="${r + Math.sin(an) * r * 0.76}" y="${r - Math.cos(an) * r * 0.76 + r * 0.09}" text-anchor="middle" font-size="${r * 0.24}" font-weight="800" fill="${INK}">${i}</text>`; }
+    for (let i = 0; i < 60; i++) { const an = i * Math.PI / 30, a1 = i % 5 ? 0.9 : 0.86; face += `<line x1="${r + Math.sin(an) * r * a1}" y1="${r - Math.cos(an) * r * a1}" x2="${r + Math.sin(an) * r * 0.95}" y2="${r - Math.cos(an) * r * 0.95}" stroke="${INK}" stroke-width="${i % 5 ? 2 : 4}"/>`; }
+    g.innerHTML = face + '</svg>';
+    const hand = (len, w, c) => { const h = div('hand', '', { left: r - w / 2 + 'px', top: r - len + 'px', width: w + 'px', height: len + 'px', background: c, transformOrigin: '50% 100%' }); g.append(h); return h; };
+    const H = hand(r * 0.5, 14, INK), M = hand(r * 0.8, 8, BLUE); g.append(div('hub', '', { left: r - 11 + 'px', top: r - 11 + 'px' }));
+    S.clk[a.id] = { H, M, m: (a.h % 12) * 60 + (a.m || 0), hist: [[0, (a.h % 12) * 60 + (a.m || 0)]] }; H._hand = { C: S.clk[a.id], g, r, k: 'h' }; M._hand = { C: S.clk[a.id], g, r, k: 'm' }; const set = (el, d) => { el.style.rotate = d + 'deg'; };
+    set(H, S.clk[a.id].m / 2); set(M, (a.m || 0) * 6);
+    appear(g, t, 0.5, 'scale(.9)'); S.items[a.id] = g; S.items[a.id + '.h'] = H; S.items[a.id + '.m'] = M; if (!a.nopoint) S.pts.push([t, g]);
+  }
+  function clockTo(S, a, t) {   // the hands turn forwards to the new time
+    const C = S.clk[a.id]; let to = (a.h % 12) * 60 + (a.m || 0); while (to <= C.m) to += 720; if (a.back) to = (a.h % 12) * 60 + (a.m || 0);
+    const d = a.dur || Math.min(4, 1 + (to - C.m) / 120);
+    anim(C.M, [{ rotate: C.m * 6 + 'deg' }, { rotate: to * 6 + 'deg' }], t, d, { fill: 'forwards', easing: 'ease-in-out' });
+    anim(C.H, [{ rotate: C.m / 2 + 'deg' }, { rotate: to / 2 + 'deg' }], t, d, { fill: 'forwards', easing: 'ease-in-out' }); C.m = to; C.hist.push([t + d, to]);
+  }
+  function pie(S, a, t) {   // a round cake/pizza cut into parts (a.parts: sizes); shade: indexes coloured in
+    const r = a.r || 130, P = a.parts || [1, 1], tot = P.reduce((x, y) => x + y, 0); let ang = -Math.PI / 2; const sl = [];
+    const g = div('pie', '', { left: a.x + 'px', top: a.y + 'px', width: 2 * r + 'px', height: 2 * r + 'px' }); S.box.append(g);
+    P.forEach((v, i) => {
+      const a0 = ang, a1 = ang + v / tot * 2 * Math.PI; ang = a1; const big = a1 - a0 > Math.PI ? 1 : 0, pt = q => `${r + Math.cos(q) * (r - 4)} ${r + Math.sin(q) * (r - 4)}`;
+      const d = P.length === 1 ? `M ${r} 4 A ${r - 4} ${r - 4} 0 1 1 ${r - 0.01} 4 Z` : `M ${r} ${r} L ${pt(a0)} A ${r - 4} ${r - 4} 0 ${big} 1 ${pt(a1)} Z`;
+      const w = div('slice', `<svg viewBox="0 0 ${2 * r} ${2 * r}" width="${2 * r}" height="${2 * r}"><path d="${d}" fill="${a.base || '#FFF4D6'}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path class="sh" d="${d}" fill="${a.color || BLUE}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" opacity="${(a.shade || []).includes(i) ? 1 : 0}"/></svg>`);
+      g.append(w); sl.push({ w, mid: (a0 + a1) / 2, sh: w.querySelector('.sh') });
+    });
+    appear(g, t, 0.5, 'scale(.9)'); S.items[a.id] = g; S.pie[a.id] = sl; if (!a.nopoint) S.pts.push([t, g]);
+  }
+  function pieSplit(S, a, t) { S.pie[a.id].forEach(s => { const gp = a.gap || 24; anim(s.w, [{ translate: '0 0' }, { translate: Math.cos(s.mid) * gp + 'px ' + Math.sin(s.mid) * gp + 'px' }], t, 0.7, { fill: 'forwards' }); }); }
+  function pieShade(S, a, t) { (a.i || []).forEach((i, k) => { const s = S.pie[a.id][i], ti = t + (a.seq ? (Array.isArray(a.seq) ? a.seq[k] || 0 : a.seq * k) : 0); anim(s.sh, [{ opacity: 0 }, { opacity: 1 }], ti, 0.5); S.pts.push([ti, s.w, true]); }); }
+  function blocks(S, a, t) {   // a block graph: column i grows block by block from t + seq[i]; S.items[id.i] is column i
+    const z = a.size || 40, n = a.values.length, gap = a.gap || 40, mx = a.max || Math.max(...a.values), g = div('blk', '', { left: a.x + 'px', top: a.y + 'px', width: n * (z + gap) + 50 + 'px', height: mx * z + 50 + 'px' }); S.box.append(g);
+    g.append(div('ax', '', { left: '40px', top: 0, width: '4px', height: mx * z + 'px' })); g.append(div('ax', '', { left: '40px', top: mx * z + 'px', width: n * (z + gap) + 10 + 'px', height: '4px' }));
+    for (let v = 1; v <= mx; v++) g.append(div('axn', String(v), { left: 0, top: (mx - v) * z + z / 2 - 13 + 'px' }));
+    appear(g, t, 0.4);
+    a.values.forEach((v, i) => {
+      const x = 56 + i * (z + gap), col = div('', '', { position: 'absolute', left: x + 'px', top: (mx - v) * z + 'px', width: z + 'px', height: v * z + 'px' }); g.append(col); S.items[a.id + '.' + i] = col;
+      const t0 = t + (Array.isArray(a.seq) ? (a.seq[i] || 0) : (a.seq || 0.8) * i);
+      for (let k = 0; k < v; k++) { const b = div('bk', '', { left: x + 'px', top: (mx - 1 - k) * z + 'px', width: z - 4 + 'px', height: z - 4 + 'px', background: (a.colors || [])[i] || BLUE }); g.append(b); anim(b, [{ opacity: 0, transform: 'translateY(-30px)' }, { opacity: 1, transform: 'none' }], t0 + k * 0.12, 0.3); }
+      const lb = div('bkl', a.labels[i], { left: x - 20 + 'px', top: mx * z + 10 + 'px', width: z + 40 + 'px' }); g.append(lb); appear(lb, t0, 0.3); S.pts.push([t0, col, true]);
+    });
+    S.items[a.id] = g;
+  }
+  function balance(S, a, t) {   // a pan balance; tilt: degrees, + = the left pan goes down
+    const g = div('bal', '', { left: a.x + 'px', top: a.y + 'px' }); S.box.append(g);
+    g.innerHTML = `<div class="post"></div><div class="foot"></div>`; const beam = div('beam'); g.append(beam);
+    const pan = (side, e) => { const p = div('pan ' + side, `<div class="str"></div><div class="dish"></div><div class="load">${e || ''}</div>`); beam.append(p); return p; };
+    const L = pan('l', a.l), R = pan('r', a.r); appear(g, t, 0.5, 'scale(.9)'); S.items[a.id] = g; S.bal[a.id] = { beam, L, R, deg: 0 }; if (!a.nopoint) S.pts.push([t, g]);
+  }
+  function tilt(S, a, t) {
+    const B = S.bal[a.id], d = -(a.deg || 0);
+    [[B.beam, d], [B.L, -d], [B.R, -d]].forEach(([el, to], k) => anim(el, [{ rotate: (k ? -B.deg : B.deg) + 'deg' }, { rotate: to + 'deg' }], t, 0.9, { fill: 'forwards', easing: 'cubic-bezier(.3,1.4,.5,1)' }));
+    B.deg = d; S.pts.push([t, a.down === 'r' ? B.R : B.L, true]);
+  }
+  // point at each item in turn as it is counted: it pops (or pops in), and with `count` gets 1, 2, 3… underneath
+  function countUp(S, sps, a, t, enter) {
+    sps.forEach((sp, i) => {
+      const seq = a.seq || 0.6, ti = t + (Array.isArray(seq) ? (seq[i] != null ? seq[i] : seq[seq.length - 1] + 0.5 * (i - seq.length + 1)) : seq * i);
+      if (enter) anim(sp, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1.25)' }, { opacity: 1, transform: 'scale(1)' }], ti, 0.45);
+      else anim(sp, [{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], ti + 0.2, 0.45, { fill: 'none' });
+      S.pts.push([ti, sp, true]);
+      if (a.count !== false && (a.count || !enter)) { const c = div('cnt', String(i + 1 + (a.n0 || 0))); sp.append(c); appear(c, ti + 0.15, 0.3, 'scale(.5)'); }
+    });
+  }
+  // the guide's pointing hand: glides to each thing as it appears or is talked about (spec.pointer, primary videos)
+  function pointer(S, sc) {
+    const pos = el => { let x = 0, y = 0, e = el; while (e && e !== S.box) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y, el.offsetWidth, el.offsetHeight]; };
+    const pts = S.pts.filter(p => p[0] < sc.end - 0.6).sort((a, b) => a[0] - b[0]).filter((p, i, A) => !i || p[0] - A[i - 1][0] > 0.25 || p[2]);
+    if (!pts.length) return;
+    const at = (el, t) => { let [x, y, w, h] = el._hand ? handBox(S, el, t) : pos(el); for (let e = el; e && e !== S.box; e = e.parentNode) { const m = (e._mv || []).filter(v => v[0] <= t + 0.2).pop(); if (m) { x += m[1][0]; y += m[1][1]; } } const cx = x + Math.min(w, 600) / 2; const dy = el.classList.contains('one') ? 34 : 0; return y + h + dy + 60 < 610 ? [cx - 22, y + h - 4 + dy] : [x - 66, y + h / 2 - 30, 1]; };
+    const p = div('ptr', '👆'); S.box.append(p); let [x0, y0] = at(pts[0][1], pts[0][0]); Object.assign(p.style, { left: x0 + 'px', top: y0 + 'px' });
+    anim(p, [{ opacity: 0 }, { opacity: 1 }], pts[0][0], 0.3);
+    pts.forEach(([t, el], i) => {
+      const [x, y, side] = at(el, t);
+      if (i) anim(p, [{ left: x0 + 'px', top: y0 + 'px' }, { left: x + 'px', top: y + 'px' }], Math.max(t - 0.15, pts[i - 1][0] + 0.2), 0.4, { fill: 'forwards' });
+      anim(p, [{ transform: side ? 'rotate(90deg)' : 'none' }, { transform: (side ? 'rotate(90deg) ' : '') + 'translateY(-10px)' }, { transform: side ? 'rotate(90deg)' : 'none' }], t + 0.25, 0.4, { fill: 'forwards' });
+      x0 = x; y0 = y;
+    });
   }
   function outro(spec) {
     const box = div('intro'); stage.append(box); anim(box, [{ opacity: 0 }, { opacity: 1 }], spec.outroStart, 0.5);

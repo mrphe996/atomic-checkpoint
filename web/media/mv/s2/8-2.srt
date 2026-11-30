@@ -1,0 +1,147 @@
+1
+00:00:00,600 --> 00:00:02,820
+You are a shining star!
+
+2
+00:00:02,870 --> 00:00:04,010
+I'm Clawdia.
+
+3
+00:00:04,060 --> 00:00:05,390
+Stage 2 Maths.
+
+4
+00:00:05,440 --> 00:00:09,840
+Lesson 8.2: Block graphs and sorting.
+
+5
+00:00:09,890 --> 00:00:14,900
+Class 2 vote for their favourite pet: dogs, cats or fish.
+
+6
+00:00:14,950 --> 00:00:17,970
+We can show the votes on a block graph.
+
+7
+00:00:18,020 --> 00:00:21,950
+A block graph shows each vote as a block.
+
+8
+00:00:22,000 --> 00:00:24,740
+Dogs 6, cats 4, fish 2.
+
+9
+00:00:24,790 --> 00:00:27,350
+The tallest column is the most popular.
+
+10
+00:00:27,400 --> 00:00:30,450
+Read across from the top to the scale.
+
+11
+00:00:30,500 --> 00:00:31,300
+Your turn.
+
+12
+00:00:31,350 --> 00:00:33,760
+How many children chose cats?
+
+13
+00:00:33,810 --> 00:00:37,460
+Pause the video and choose.
+
+14
+00:00:37,510 --> 00:00:37,620
+4!
+
+15
+00:00:37,670 --> 00:00:41,850
+Read across from the top of the cats column.
+
+16
+00:00:41,900 --> 00:00:45,000
+A Carroll diagram sorts things by a rule.
+
+17
+00:00:45,050 --> 00:00:48,170
+The rule here is even or not even.
+
+18
+00:00:48,220 --> 00:00:49,350
+8 is even.
+
+19
+00:00:49,400 --> 00:00:51,020
+5 is not even.
+
+20
+00:00:51,070 --> 00:00:52,880
+12 is even.
+
+21
+00:00:52,930 --> 00:00:53,810
+Your turn.
+
+22
+00:00:53,860 --> 00:00:55,410
+Where does 14 go?
+
+23
+00:00:55,460 --> 00:00:59,340
+Pause the video and choose.
+
+24
+00:00:59,390 --> 00:00:59,820
+Even!
+
+25
+00:00:59,870 --> 00:01:04,940
+14 ends in 4, so it shares into 2 equal groups.
+
+26
+00:01:04,990 --> 00:01:07,070
+Kiko put 7 in the even box.
+
+27
+00:01:07,120 --> 00:01:12,580
+Can you spot the mistake?
+
+28
+00:01:12,630 --> 00:01:13,320
+7 is odd.
+
+29
+00:01:13,370 --> 00:01:17,570
+It has one left over, so it goes in not even.
+
+30
+00:01:17,620 --> 00:01:19,660
+Block graphs help us choose.
+
+31
+00:01:19,710 --> 00:01:22,760
+Which snack do most children like?
+
+32
+00:01:22,810 --> 00:01:24,850
+The tallest column wins.
+
+33
+00:01:24,900 --> 00:01:26,090
+Cookies!
+
+34
+00:01:26,140 --> 00:01:27,210
+Let's remember.
+
+35
+00:01:27,260 --> 00:01:31,410
+In a block graph, the tallest column is the most.
+
+36
+00:01:31,460 --> 00:01:34,680
+A Carroll diagram sorts things by a rule.
+
+37
+00:01:34,730 --> 00:01:41,790
+Well done, shining star! Now practise lesson 8.2 on Camday.

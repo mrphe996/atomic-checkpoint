@@ -1,0 +1,155 @@
+1
+00:00:00,600 --> 00:00:02,850
+You are a shining star!
+
+2
+00:00:02,900 --> 00:00:04,050
+I'm Clawdia.
+
+3
+00:00:04,100 --> 00:00:05,440
+Stage 2 Maths.
+
+4
+00:00:05,490 --> 00:00:09,340
+Lesson 2.2: Subtracting to 100.
+
+5
+00:00:09,390 --> 00:00:13,110
+The class baked 57 cupcakes for a sale.
+
+6
+00:00:13,160 --> 00:00:14,920
+They sold 23.
+
+7
+00:00:14,970 --> 00:00:16,760
+How many are left?
+
+8
+00:00:16,810 --> 00:00:21,030
+For 57 take away 23, first take the tens.
+
+9
+00:00:21,080 --> 00:00:23,870
+50 take away 20 is 30.
+
+10
+00:00:23,920 --> 00:00:25,570
+Then the ones.
+
+11
+00:00:25,620 --> 00:00:28,440
+7 take away 3 is 4.
+
+12
+00:00:28,490 --> 00:00:32,620
+So 57 take away 23 is 34.
+
+13
+00:00:32,670 --> 00:00:33,570
+Your turn.
+
+14
+00:00:33,620 --> 00:00:35,870
+What is 48 take away 15?
+
+15
+00:00:35,920 --> 00:00:39,860
+Pause the video and choose.
+
+16
+00:00:39,910 --> 00:00:40,210
+33!
+
+17
+00:00:40,260 --> 00:00:46,180
+40 take away 10 is 30, and 8 take away 5 is 3.
+
+18
+00:00:46,230 --> 00:00:49,390
+We can check by adding.
+
+19
+00:00:49,440 --> 00:00:53,010
+57 take away 23 is 34.
+
+20
+00:00:53,060 --> 00:00:56,560
+Check: 34 plus 23 is 57.
+
+21
+00:00:56,610 --> 00:00:58,740
+It matches!
+
+22
+00:00:58,790 --> 00:00:59,700
+Your turn.
+
+23
+00:00:59,750 --> 00:01:03,920
+Which addition checks 65 take away 21 is 44?
+
+24
+00:01:03,970 --> 00:01:07,920
+Pause the video and choose.
+
+25
+00:01:07,970 --> 00:01:09,630
+44 plus 21 is 65.
+
+26
+00:01:09,680 --> 00:01:14,300
+Add the answer and the number taken away.
+
+27
+00:01:14,350 --> 00:01:18,330
+Kiko worked out 57 take away 23 and got 30.
+
+28
+00:01:18,380 --> 00:01:24,220
+Can you spot the mistake?
+
+29
+00:01:24,270 --> 00:01:26,310
+Kiko forgot the ones!
+
+30
+00:01:26,360 --> 00:01:30,840
+7 take away 3 is 4, so the answer is 34.
+
+31
+00:01:30,890 --> 00:01:32,450
+You have 50 cents.
+
+32
+00:01:32,500 --> 00:01:35,600
+You buy a drink for 20 cents.
+
+33
+00:01:35,650 --> 00:01:38,090
+You have 30 cents left!
+
+34
+00:01:38,140 --> 00:01:41,140
+So how many cupcakes are left?
+
+35
+00:01:41,190 --> 00:01:44,840
+57 take away 23 is 34 cupcakes!
+
+36
+00:01:44,890 --> 00:01:46,050
+Let's remember.
+
+37
+00:01:46,100 --> 00:01:49,340
+Take away the tens, then the ones.
+
+38
+00:01:49,390 --> 00:01:51,800
+Check a take away by adding.
+
+39
+00:01:51,850 --> 00:01:58,910
+Well done, shining star! Now practise lesson 2.2 on Camday.

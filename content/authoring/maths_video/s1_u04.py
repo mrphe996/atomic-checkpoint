@@ -1,0 +1,66 @@
+# -*- coding: utf-8 -*-
+"""Stage 1 · Unit 4 lesson videos (Camday's own script, spoken by Spike). Helpers and layout rules: prim.py.
+Emoji layout: one emoji is about 1.15 × its size wide."""
+from maths_video.prim import *
+
+VIDEOS = {}
+
+VIDEOS["4.1"] = [
+    SC("story", "Birds on a wall",
+       S("5 birds sit on a wall. Then 2 birds fly away!", EMO("🧱🧱🧱🧱🧱🧱", 100, 270, 70), EMO("🐦🐦🐦", 110, 190, 72, seq=0.2), EMO("🐦🐦", 360, 190, 72, id="fly", seq=0.2, at=0.8), MOVE("fly", 600, -140, on="fly away", dur=1.4, fade=True)),
+       S("How many birds are left?", T("How many are **left**?", x=100, y=380))),
+    SC("idea", "Take away",
+       S("Subtraction takes some away. 5 birds, and 2 fly away.", EMO("🐦🐦🐦", 100, 190, 72, id="b"), EMO("🐦🐦", 360, 190, 72, id="f"), COUNT("b", on="5 birds", seq=0.2), POINT("f", on="2 fly"), MOVE("f", 560, -120, on="fly away", dur=1.2, fade=True)),
+       S("3 birds are left. We write 5 take away 2 equals 3.", RING("b", on="3 birds", color=GREEN), MATH("5 − 2 = 3", x=100, y=320, color=GREEN, on="We write")),
+       S("Your turn. There are 6 balloons. 2 pop. How many are left? Pause the video and choose.", pause="4.1-k1", do=[PAUSE("There are 6 balloons. 2 pop. How many are left? 🎈🎈🎈🎈🎈🎈")]),
+       S("4 balloons are left. 6 take away 2 is 4.", EMO("🎈🎈🎈🎈", 100, 420, 64, id="k"), EMO("💥💥", 400, 420, 64, on="6 take"), RING("k", on="4 balloons", color=GREEN), MATH("6 − 2 = 4", x=600, y=430, color=GREEN, on="6 take"))),
+    SC("ido", "Watch me: count back",
+       S("Watch me. For 8 take away 3, I start at 8 and count back 3.", NL("n", 0, 10), MATH("8 − 3", x=100, y=200), DOT("n", 8, on="start at 8"), T("count **back** ←", x=420, y=210, on="count back")),
+       S("7, 6, 5. So 8 take away 3 is 5.", JUMP("n", 8, 7, on="7,"), JUMP("n", 7, 6, on="6,"), JUMP("n", 6, 5, on="5."), DOT("n", 5, on="is 5", color=GREEN), MATH("8 − 3 = 5", x=100, y=290, color=GREEN, on="So 8"))),
+    SC("wedo", "Together",
+       S("Let's do one together. 7 take away 2. Start at 7. Count back with me.", MATH("7 − 2", x=100, y=190), NL("n", 0, 10, on="Start"), DOT("n", 7, on="Start at"), wait=3),
+       S("6, 5. So 7 take away 2 is 5!", JUMP("n", 7, 6, on="6,"), JUMP("n", 6, 5, on="5."), T("7 … **6, 5**", x=100, y=280, on="6,"), MATH("7 − 2 = 5", x=100, y=360, color=GREEN, on="So"))),
+    SC("youtry", "Your turn",
+       S("Your turn. What is 9 take away 3? Pause the video and choose.", pause="4.1-k2", do=[PAUSE("9 − 3 = ?")]),
+       S("6! Start at 9 and count back: 8, 7, 6.", NL("n", 0, 10), DOT("n", 9, on="Start at"), JUMP("n", 9, 8, on="8,"), JUMP("n", 8, 7, on="7,"), JUMP("n", 7, 6, on="6."), MATH("9 − 3 = 6", x=100, y=200, color=GREEN))),
+    SC("error", "Spot the mistake",
+       S("Kiko worked out 8 take away 3. He said 8, 7, 6, so the answer is 6. Can you spot the mistake?", NL("n", 0, 10), DOT("n", 8, on="He said", color=RED), JUMP("n", 8, 7, on="7,", color=RED), JUMP("n", 7, 6, on="6,", color=RED), T("Kiko: 8, 7, 6 → **6**", x=100, y=190, id="bad", on="He said"), wait=3),
+       S("Do not count the start! Start at 8, then say 7, 6, 5. The answer is 5.", CROSS("bad"), NL("m", 0, 10, y=560), DOT("m", 8, on="Start at"), JUMP("m", 8, 7, on="7,"), JUMP("m", 7, 6, on="6,"), JUMP("m", 6, 5, on="5."), MATH("8 − 3 = 5", x=100, y=290, color=GREEN, on="The answer"))),
+    SC("life", "In real life",
+       S("We take away every day. You have 4 cookies and you eat 1. 3 are left.", EMO("🍪🍪🍪", 100, 190, 72, id="ck"), EMO("🍪", 360, 190, 72, id="e", at=0.4), MOVE("e", 120, 80, on="eat 1", fade=True), EMO("😋", 500, 250, 72, on="eat 1"), RING("ck", on="3 are", color=GREEN), MATH("4 − 1 = 3", x=700, y=200, on="3 are")),
+       S("And when 2 friends go home from the park, there are fewer friends left.", EMO("🧒👧", 100, 330, 72), EMO("👦🧒", 280, 330, 72, id="go"), EMO("🏠", 900, 320, 80), MOVE("go", 560, 0, on="go home", dur=1.5, fade=True), MATH("4 − 2 = 2", x=600, y=440, on="fewer"))),
+    SC("story", "Back to the birds",
+       S("So how many birds are left on the wall? 5 take away 2. 3 birds!", EMO("🧱🧱🧱🧱", 100, 270, 70), EMO("🐦🐦🐦", 110, 190, 72, id="b"), COUNT("b", on="3 birds", seq=0.3), MATH("5 − 2 = 3", x=560, y=200, color=GREEN, on="5 take"))),
+    SC("summary", "Remember",
+       S("Let's remember. Subtraction takes some away.", T("**Subtraction** takes away.", x=100, y=190)),
+       S("Count back, and do not count the start number.", T("Count **back**. Do not count the start.", x=100, y=270), NL("n", 0, 10, y=450), DOT("n", 8, on="Count back"), JUMP("n", 8, 6, on="do not"))),
+]
+
+VIDEOS["4.2"] = [
+    SC("story", "Fish in tanks",
+       S("Tom has a tank with 3 fish. Ana has a tank with 7 fish.", EMO("🐟🐟🐟", 100, 190, 64, on="3 fish", seq=0.2), EMO("🐠🐠🐠🐠🐠🐠🐠", 100, 290, 64, on="7 fish", seq=0.15)),
+       S("How many more fish does Ana have?", T("How many **more**?", x=100, y=400))),
+    SC("idea", "Finding the difference",
+       S("To find how many more, line up the two groups.", EMO("🐟🐟🐟", 100, 150, 64, id="t"), EMO("🐠🐠🐠", 100, 290, 64), EMO("🐠🐠🐠🐠", 340, 290, 64, id="x"), MOVE("t", 0, 50, on="line up")),
+       S("Count the fish with no partner: 1, 2, 3, 4. Ana has 4 more. That is the difference.", RING("x", on="no partner", color=BLUE), COUNT("x", "1", "2", "3", "4"), T("difference = **4**", x=100, y=400, color=GREEN, on="Ana has")),
+       S("Your turn. 3 fish and 7 fish. How many more in the second group? Pause the video and choose.", pause="4.2-k1", do=[PAUSE("3 fish and 7 fish. How many more in the second group?")]),
+       S("4 more. 7 take away 3 is 4.", MATH("7 − 3 = 4", x=500, y=400, color=GREEN))),
+    SC("idea", "Add and subtract are partners",
+       S("Adding and taking away are partners. If 4 plus 3 is 7…", EMO("🟡🟡🟡🟡", 100, 190, 56, seq=0.15, on="4 plus"), EMO("🔵🔵🔵", 400, 190, 56, seq=0.15, on="plus 3"), MATH("4 + 3 = 7", x=640, y=190, on="is 7")),
+       S("then 7 take away 3 is 4, and 7 take away 4 is 3.", EMO("🔵🔵🔵", 400, 290, 56, id="r1"), EMO("🟡🟡🟡🟡", 100, 290, 56, at=0.2), MOVE("r1", 300, 0, on="take away 3", fade=True), MATH("7 − 3 = 4", x=640, y=290, on="is 4"), MATH("7 − 4 = 3", x=640, y=370, on="7 take away 4"))),
+    SC("wedo", "Together",
+       S("Let's do one together. 5 plus 1 is 6. So 6 take away 1 is… Think with me.", MATH("5 + 1 = 6", x=100, y=190), MATH("6 − 1 = ?", x=100, y=270, on="So 6"), wait=3),
+       S("5! The partner fact helps us.", MATH("6 − 1 = 5", x=100, y=350, color=GREEN), T("partner of **5 + 1 = 6**", x=480, y=360, on="partner"))),
+    SC("youtry", "Your turn",
+       S("Your turn. 4 plus 3 is 7. Which subtraction is also true? Pause the video and choose.", pause="4.2-k2", do=[PAUSE("4 + 3 = 7. Which subtraction is also true?")]),
+       S("7 take away 3 is 4. Start with the biggest number, 7.", MATH("7 − 3 = 4", x=100, y=190, color=GREEN, id="a"), RING("a", on="biggest", color=GREEN))),
+    SC("error", "Spot the mistake",
+       S("Kiko wrote 3 take away 7 is 4. Can you spot the mistake?", MATH("3 − 7 = 4", x=100, y=190, id="bad"), wait=3),
+       S("We cannot take 7 from 3! The biggest number comes first: 7 take away 3 is 4.", CROSS("bad"), EMO("🍎🍎🍎", 100, 290, 56, on="cannot"), T("take 7? ✗", x=360, y=300, color=RED, on="cannot"), MATH("7 − 3 = 4", x=100, y=390, color=GREEN, on="biggest"))),
+    SC("life", "In real life",
+       S("We find the difference when we play. You scored 5 goals. Your friend scored 3.", EMO("⚽⚽⚽⚽⚽", 100, 190, 56, on="5 goals", seq=0.15), EMO("⚽⚽⚽", 100, 260, 56, on="friend", seq=0.15), MATH("5 − 3 = 2", x=500, y=200, on="scored 3")),
+       S("You scored 2 more goals!", RING(x=310, y=186, w=140, h=66, on="2 more", color=GREEN), T("**2** more", x=500, y=290, color=GREEN, on="2 more"))),
+    SC("summary", "Remember",
+       S("Let's remember. Line up the groups and count the ones with no partner.", T("Line up and count the **difference**.", x=100, y=190)),
+       S("Adding and taking away are partners.", T("4 + 3 = 7, so 7 − 3 = 4", x=100, y=270))),
+]

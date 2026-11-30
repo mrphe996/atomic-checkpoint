@@ -1,0 +1,155 @@
+1
+00:00:00,600 --> 00:00:02,850
+You are a shining star!
+
+2
+00:00:02,900 --> 00:00:04,050
+I'm Clawdia.
+
+3
+00:00:04,100 --> 00:00:05,440
+Stage 2 Maths.
+
+4
+00:00:05,490 --> 00:00:09,740
+Lesson 5.2: 3D shapes and symmetry.
+
+5
+00:00:09,790 --> 00:00:11,250
+Lily wraps a present.
+
+6
+00:00:11,300 --> 00:00:14,030
+It is a box shaped like a cube.
+
+7
+00:00:14,080 --> 00:00:16,140
+How many faces does it have?
+
+8
+00:00:16,190 --> 00:00:17,820
+Let's find out.
+
+9
+00:00:17,870 --> 00:00:20,430
+A face is a flat surface.
+
+10
+00:00:20,480 --> 00:00:27,470
+If we unfold a cube, we can count its faces: 1, 2, 3, 4, 5, 6.
+
+11
+00:00:27,520 --> 00:00:30,070
+A cube has 6 square faces.
+
+12
+00:00:30,120 --> 00:00:33,130
+A cuboid has 6 faces too.
+
+13
+00:00:33,180 --> 00:00:37,930
+A cylinder has 2 flat circle faces and a curved surface.
+
+14
+00:00:37,980 --> 00:00:40,800
+A sphere has no flat faces.
+
+15
+00:00:40,850 --> 00:00:41,560
+Your turn.
+
+16
+00:00:41,610 --> 00:00:44,010
+How many faces does a cube have?
+
+17
+00:00:44,060 --> 00:00:47,470
+Pause the video and choose.
+
+18
+00:00:47,520 --> 00:00:48,290
+6 faces!
+
+19
+00:00:48,340 --> 00:00:52,420
+Top, bottom and 4 around the sides.
+
+20
+00:00:52,470 --> 00:00:58,760
+A shape is symmetrical if a line splits it into two halves that match, like a mirror.
+
+21
+00:00:58,810 --> 00:01:00,720
+A butterfly is symmetrical.
+
+22
+00:01:00,770 --> 00:01:03,010
+Both wings are the same.
+
+23
+00:01:03,060 --> 00:01:03,820
+Your turn.
+
+24
+00:01:03,870 --> 00:01:06,180
+Which picture is symmetrical?
+
+25
+00:01:06,230 --> 00:01:09,770
+Pause the video and choose.
+
+26
+00:01:09,820 --> 00:01:10,730
+The butterfly!
+
+27
+00:01:10,780 --> 00:01:14,960
+A pointing hand and a shoe do not match on both sides.
+
+28
+00:01:15,010 --> 00:01:17,930
+Kiko says a sphere has 1 flat face.
+
+29
+00:01:17,980 --> 00:01:23,610
+Can you spot the mistake?
+
+30
+00:01:23,660 --> 00:01:25,770
+A sphere is curved all over.
+
+31
+00:01:25,820 --> 00:01:28,480
+It has no flat faces at all!
+
+32
+00:01:28,530 --> 00:01:30,380
+Symmetry is everywhere.
+
+33
+00:01:30,430 --> 00:01:33,010
+Look at a leaf or a face.
+
+34
+00:01:33,060 --> 00:01:36,120
+And dice are cubes with 6 faces!
+
+35
+00:01:36,170 --> 00:01:37,550
+Let's remember.
+
+36
+00:01:37,600 --> 00:01:39,940
+A face is a flat surface.
+
+37
+00:01:39,990 --> 00:01:42,300
+A cube has 6 faces.
+
+38
+00:01:42,350 --> 00:01:45,900
+A symmetrical shape has two matching halves.
+
+39
+00:01:45,950 --> 00:01:53,070
+Well done, shining star! Now practise lesson 5.2 on Camday.

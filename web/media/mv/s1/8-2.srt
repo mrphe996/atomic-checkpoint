@@ -1,0 +1,167 @@
+1
+00:00:00,600 --> 00:00:02,970
+You are a shining star!
+
+2
+00:00:03,020 --> 00:00:04,020
+I'm Spike.
+
+3
+00:00:04,070 --> 00:00:05,490
+Stage 1 Maths.
+
+4
+00:00:05,540 --> 00:00:09,970
+Lesson 8.2: Sorting and pictograms.
+
+5
+00:00:10,020 --> 00:00:16,890
+Class 1 votes for their favourite fruit: apples, bananas or grapes.
+
+6
+00:00:16,940 --> 00:00:19,620
+Which fruit is the most popular?
+
+7
+00:00:19,670 --> 00:00:21,450
+Let's find out.
+
+8
+00:00:21,500 --> 00:00:28,170
+We can sort things into groups that are the same in some way, like colour, shape or size.
+
+9
+00:00:28,220 --> 00:00:29,970
+Let's sort together.
+
+10
+00:00:30,020 --> 00:00:33,300
+Apple, strawberry, cherry and banana.
+
+11
+00:00:33,350 --> 00:00:34,560
+Three are red.
+
+12
+00:00:34,610 --> 00:00:39,640
+Which one is not?
+
+13
+00:00:39,690 --> 00:00:40,640
+The banana!
+
+14
+00:00:40,690 --> 00:00:41,810
+It is yellow.
+
+15
+00:00:41,860 --> 00:00:44,080
+The others are red.
+
+16
+00:00:44,130 --> 00:00:44,850
+Your turn.
+
+17
+00:00:44,900 --> 00:00:49,530
+Which one does not belong with apple, strawberry and cherry?
+
+18
+00:00:49,580 --> 00:00:53,030
+Pause the video and choose.
+
+19
+00:00:53,080 --> 00:00:53,990
+The banana.
+
+20
+00:00:54,040 --> 00:00:58,730
+The tomato is red, so it can join the red group!
+
+21
+00:00:58,780 --> 00:01:02,440
+A pictogram uses pictures to show how many.
+
+22
+00:01:02,490 --> 00:01:05,830
+Each picture is one child's vote.
+
+23
+00:01:05,880 --> 00:01:08,310
+The longest row has the most.
+
+24
+00:01:08,360 --> 00:01:11,250
+Grapes are the most popular!
+
+25
+00:01:11,300 --> 00:01:12,060
+Your turn.
+
+26
+00:01:12,110 --> 00:01:14,560
+How many children chose apples?
+
+27
+00:01:14,610 --> 00:01:18,140
+Pause the video and choose.
+
+28
+00:01:18,190 --> 00:01:18,490
+5!
+
+29
+00:01:18,540 --> 00:01:24,560
+Count the apples: 1, 2, 3, 4, 5.
+
+30
+00:01:24,610 --> 00:01:29,270
+Kiko says bananas are the most popular, because bananas are long.
+
+31
+00:01:29,320 --> 00:01:33,690
+Is he right?
+
+32
+00:01:33,740 --> 00:01:33,990
+No!
+
+33
+00:01:34,040 --> 00:01:36,170
+We count the pictures.
+
+34
+00:01:36,220 --> 00:01:38,160
+Bananas have only 3.
+
+35
+00:01:38,210 --> 00:01:40,100
+Grapes have 6.
+
+36
+00:01:40,150 --> 00:01:41,490
+We sort every day.
+
+37
+00:01:41,540 --> 00:01:45,970
+We put socks in one drawer and T-shirts in another.
+
+38
+00:01:46,020 --> 00:01:50,400
+And a class can make a pictogram of their favourite pets!
+
+39
+00:01:50,450 --> 00:01:51,430
+Let's remember.
+
+40
+00:01:51,480 --> 00:01:55,920
+We sort things into groups that are the same in some way.
+
+41
+00:01:55,970 --> 00:01:59,860
+In a pictogram, the longest row has the most.
+
+42
+00:01:59,910 --> 00:02:08,550
+Well done, shining star! Now practise lesson 8.2 on Camday.
