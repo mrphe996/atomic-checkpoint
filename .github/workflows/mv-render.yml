@@ -60,4 +60,4 @@ jobs:
           files=$(python3 -c "import json,glob;[print('web/'+json.load(open(f))['entry'][k]) for f in glob.glob('mv-entries/*.json') for k in ('src','poster','srt')]")
           git add --sparse -f mv-logs $([ -n "$files" ] && echo mv-entries $files)
           git -c user.name=mv-render -c user.email=mv@camday.invalid commit-tree "$(git write-tree)" -m "Rendered lesson videos (batch ${{ matrix.batch }})" > sha
-          git push -f origin "$(cat sha):refs/heads/mv-out-${{ matrix.batch }}"
+          git push -f origin "$(cat sha):refs/heads/mv-out-${{ github.run_number }}-${{ matrix.batch }}"
