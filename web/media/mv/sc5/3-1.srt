@@ -1,203 +1,199 @@
 1
-00:00:00,600 --> 00:00:03,470
+00:00:00,600 --> 00:00:03,220
 You are a shining star!
 
 2
-00:00:03,520 --> 00:00:04,740
+00:00:03,270 --> 00:00:04,380
 I'm Astro.
 
 3
-00:00:04,790 --> 00:00:06,770
+00:00:04,430 --> 00:00:06,230
 Stage 5 Science.
 
 4
-00:00:06,820 --> 00:00:09,860
+00:00:06,280 --> 00:00:09,120
 Lesson 3.1: Gases.
 
 5
-00:00:09,910 --> 00:00:12,490
+00:00:09,170 --> 00:00:11,970
 Dad opens a pizza box in the kitchen.
 
 6
-00:00:12,540 --> 00:00:16,400
+00:00:12,020 --> 00:00:16,200
 A few seconds later, Ella smells it in the living room.
 
 7
-00:00:16,450 --> 00:00:17,230
+00:00:16,250 --> 00:00:17,060
 Yum!
 
 8
-00:00:17,280 --> 00:00:19,110
+00:00:17,110 --> 00:00:18,890
 How did the smell get there?
 
 9
-00:00:19,160 --> 00:00:20,660
+00:00:18,940 --> 00:00:20,420
 Let's find out.
 
 10
-00:00:20,710 --> 00:00:22,080
+00:00:20,470 --> 00:00:21,570
 Let's remember.
 
 11
-00:00:22,130 --> 00:00:25,290
+00:00:21,620 --> 00:00:24,260
 Sound is made by vibrations.
 
 12
-00:00:25,340 --> 00:00:26,450
+00:00:24,310 --> 00:00:25,590
 Quick question.
 
 13
-00:00:26,500 --> 00:00:33,870
+00:00:25,640 --> 00:00:33,600
 Which is the best sound insulator: foam, or metal?
 
 14
-00:00:33,920 --> 00:00:35,170
+00:00:33,650 --> 00:00:34,810
 Foam!
 
 15
-00:00:35,220 --> 00:00:35,910
-Your turn.
-
-16
-00:00:35,960 --> 00:00:39,510
-Why does a gas spread out to fill its container?
-
-17
-00:00:39,560 --> 00:00:42,930
-Pause the video and choose.
-
-18
-00:00:42,980 --> 00:00:47,990
-Its particles are far apart and move fast in all directions!
-
-19
-00:00:48,040 --> 00:00:50,720
+00:00:34,860 --> 00:00:37,430
 Everything is made of tiny particles.
 
-20
-00:00:50,770 --> 00:00:53,380
-In a solid, they are packed tightly.
+16
+00:00:37,480 --> 00:00:42,870
+In a solid, they are packed tightly, and can only wiggle on the spot.
 
-21
-00:00:53,430 --> 00:00:56,340
-In a liquid, they slide past each other.
+17
+00:00:42,920 --> 00:00:47,540
+In a liquid, they are close together, but slide past each other.
 
-22
-00:00:56,390 --> 00:01:01,630
-In a gas, they are far apart, and zoom about in every direction.
-
-23
-00:01:01,680 --> 00:01:03,230
-Air is a mix of gases.
-
-24
-00:01:03,280 --> 00:01:04,760
-We breathe in oxygen.
-
-25
-00:01:04,810 --> 00:01:06,800
-Every living thing needs it.
-
-26
-00:01:06,850 --> 00:01:11,210
-Helium is lighter than air, so helium balloons float!
-
-27
-00:01:11,260 --> 00:01:13,790
-Watch me weigh a flat football.
-
-28
-00:01:13,840 --> 00:01:17,690
-Then I pump it full of air, and weigh it again.
-
-29
-00:01:17,740 --> 00:01:18,770
-It's heavier!
-
-30
-00:01:18,820 --> 00:01:20,400
-Air has mass.
-
-31
-00:01:20,450 --> 00:01:22,040
-Let's think together.
-
-32
-00:01:22,090 --> 00:01:23,980
-Pour water onto dry soil.
-
-33
-00:01:24,030 --> 00:01:25,230
-Bubbles rise up!
-
-34
-00:01:25,280 --> 00:01:27,410
-What was hiding in the soil?
-
-35
-00:01:27,460 --> 00:01:32,050
-Think with me.
-
-36
-00:01:32,100 --> 00:01:33,130
-Air!
-
-37
-00:01:33,180 --> 00:01:33,910
+18
+00:00:47,590 --> 00:00:48,330
 Your turn.
 
-38
-00:01:33,960 --> 00:01:36,090
-Which gas do we breathe out?
+19
+00:00:48,380 --> 00:00:52,110
+Why does a gas spread out to fill its container?
 
-39
-00:01:36,140 --> 00:01:39,590
+20
+00:00:52,160 --> 00:00:55,630
 Pause the video and choose.
 
-40
-00:01:39,640 --> 00:01:40,670
+21
+00:00:55,680 --> 00:01:00,690
+Its particles are far apart, and move fast in all directions!
+
+22
+00:01:00,740 --> 00:01:02,310
+Air is a mix of gases.
+
+23
+00:01:02,360 --> 00:01:03,860
+We breathe in oxygen.
+
+24
+00:01:03,910 --> 00:01:06,480
+Every living thing needs it.
+
+25
+00:01:06,530 --> 00:01:10,420
+Helium is lighter than air, so helium balloons float up!
+
+26
+00:01:10,470 --> 00:01:12,620
+Watch me weigh a flat football.
+
+27
+00:01:12,670 --> 00:01:15,960
+Then I pump it full of air, and weigh it again.
+
+28
+00:01:16,010 --> 00:01:16,880
+It's heavier!
+
+29
+00:01:16,930 --> 00:01:18,350
+Air has mass.
+
+30
+00:01:18,400 --> 00:01:20,220
+Let's think together.
+
+31
+00:01:20,270 --> 00:01:22,450
+Pour water onto dry soil.
+
+32
+00:01:22,500 --> 00:01:23,880
+Bubbles rise up!
+
+33
+00:01:23,930 --> 00:01:26,380
+What was hiding in the soil?
+
+34
+00:01:26,430 --> 00:01:31,180
+Think with me.
+
+35
+00:01:31,230 --> 00:01:32,340
+Air!
+
+36
+00:01:32,390 --> 00:01:33,060
+Your turn.
+
+37
+00:01:33,110 --> 00:01:35,080
+Which gas do we breathe out?
+
+38
+00:01:35,130 --> 00:01:38,430
+Pause the video and choose.
+
+39
+00:01:38,480 --> 00:01:39,670
 Carbon dioxide!
 
-41
-00:01:40,720 --> 00:01:44,240
+40
+00:01:39,720 --> 00:01:43,710
 It also makes the bubbles in fizzy drinks.
 
-42
-00:01:44,290 --> 00:01:47,500
+41
+00:01:43,760 --> 00:01:46,910
 Kiko said: an empty bottle has nothing inside.
 
-43
-00:01:47,550 --> 00:01:52,820
+42
+00:01:46,960 --> 00:01:52,200
 Can you spot the mistake?
 
-44
-00:01:52,870 --> 00:01:54,760
+43
+00:01:52,250 --> 00:01:53,660
 It is full of air!
 
-45
-00:01:54,810 --> 00:01:59,080
+44
+00:01:53,710 --> 00:01:57,030
 Air is a gas, and it is real stuff.
 
-46
-00:01:59,130 --> 00:02:03,450
+45
+00:01:57,080 --> 00:02:01,420
 Divers carry tanks of air, so they can breathe under water.
 
-47
-00:02:03,500 --> 00:02:09,750
+46
+00:02:01,470 --> 00:02:08,030
 So the smelly gas particles zoomed out of the box, and spread through the air to Ella's nose!
 
-48
-00:02:09,800 --> 00:02:10,900
+47
+00:02:08,080 --> 00:02:09,100
 Let's remember.
 
-49
-00:02:10,950 --> 00:02:16,280
+48
+00:02:09,150 --> 00:02:14,150
 Gas particles are far apart and move fast, so gases spread out.
 
-50
-00:02:16,330 --> 00:02:20,460
+49
+00:02:14,200 --> 00:02:18,450
 We breathe in oxygen, and breathe out carbon dioxide.
 
-51
-00:02:20,510 --> 00:02:27,430
+50
+00:02:18,500 --> 00:02:25,950
 Well done, shining star! Now practise lesson 3.1 on Camday.
