@@ -26,7 +26,7 @@ jobs:
         batch: ${{ fromJson(needs.plan.outputs.batches) }}
     steps:
       - uses: actions/checkout@v4
-        with: { filter: 'blob:none', sparse-checkout: "/*\n!/mv-jobs/\n/mv-jobs/jobs.txt\n!/web/media/mv/**/*.jpg", sparse-checkout-cone-mode: false }
+        with: { filter: 'blob:none', sparse-checkout: "/*\n!/mv-jobs/\n/mv-jobs/jobs.txt\n!/web/media/\n/web/media/mv/index.json", sparse-checkout-cone-mode: false }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji fonts-dejavu-core >/dev/null
           pip install -q numpy pillow playwright==1.63.0 && python3 -m playwright install --with-deps chromium >/dev/null
@@ -59,6 +59,6 @@ jobs:
           export GIT_INDEX_FILE=$(mktemp -u)
           files=$(python3 -c "import json,glob;[print('web/'+json.load(open(f))['entry'][k]) for f in glob.glob('mv-entries/*.json') for k in ('src','poster','srt')]")
           [ -n "$files" ] || exit 1
-          git add -f mv-entries $files
+          git add --sparse -f mv-entries $files
           git -c user.name=mv-render -c user.email=mv@camday.invalid commit-tree "$(git write-tree)" -m "Rendered lesson videos (batch ${{ matrix.batch }})" > sha
           git push -f origin "$(cat sha):refs/heads/mv-out-${{ matrix.batch }}"
