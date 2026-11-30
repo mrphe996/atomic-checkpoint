@@ -129456,10 +129456,10 @@
    "burned": true
   },
   "6.2": {
-   "src": "media/mv/sc3/6-2.mp4",
+   "src": "media/mv/sc3/6-2.mp4?v=7253113",
    "poster": "media/mv/sc3/6-2_poster.jpg",
    "srt": "media/mv/sc3/6-2.srt",
-   "dur": 125.32,
+   "dur": 126.28,
    "captions": [
     [
      0.6,
@@ -129478,237 +129478,241 @@
      "Lesson 6.2: The Moon."
     ],
     [
-     6.62,
+     6.61,
      "Every night for a month, Nadia looks at the Moon from her window."
     ],
     [
-     10.89,
+     10.93,
      "It travels across the sky!"
     ],
     [
-     13.15,
+     13.2,
      "What is the Moon doing?"
     ],
     [
-     14.68,
+     14.74,
      "Let's find out."
     ],
     [
-     16.23,
+     16.3,
      "Let's remember."
     ],
     [
-     17.17,
+     17.28,
      "The Moon is a sphere, and it is smaller than the Earth."
     ],
     [
-     21.14,
+     21.44,
      "Quick question."
     ],
     [
-     22.19,
+     22.43,
      "What shape is the Moon?"
     ],
     [
-     27.33,
+     27.51,
      "A sphere!"
     ],
     [
-     29.12,
+     29.31,
      "The Moon travels round and round the Earth."
     ],
     [
-     31.92,
+     32.12,
      "We say the Moon orbits the Earth."
     ],
     [
-     34.62,
+     34.82,
      "One trip round the Earth takes about one month."
     ],
     [
-     38.13,
+     38.53,
      "Your turn."
     ],
     [
-     38.8,
+     39.22,
      "What does the Moon travel around?"
     ],
     [
-     41.01,
+     41.51,
      "Pause the video and choose."
     ],
     [
-     44.21,
+     44.79,
      "The Earth!"
     ],
     [
-     45.66,
+     46.27,
      "The Moon is covered in grey rocks and dust."
     ],
     [
-     48.52,
+     49.16,
      "It has big round holes, called craters."
     ],
     [
-     51.13,
+     51.78,
      "There is no air and no water."
     ],
     [
-     53.06,
+     53.72,
      "Nothing lives there."
     ],
     [
-     54.95,
+     55.62,
      "Watch me make craters."
     ],
     [
-     56.44,
+     57.12,
      "I drop pebbles into a tray of flour."
     ],
     [
-     58.89,
+     59.57,
      "Plop!"
     ],
     [
-     59.23,
+     59.91,
      "Round holes, just like the craters made by rocks hitting the Moon."
     ],
     [
-     64.27,
+     64.95,
      "Let's think together."
     ],
     [
-     65.71,
+     66.38,
      "Astronauts left footprints on the Moon long ago."
     ],
     [
-     69.01,
+     69.66,
      "There is no wind there."
     ],
     [
-     70.59,
+     71.23,
      "Are the footprints still there?"
     ],
     [
-     72.72,
+     73.34,
      "Think with me."
     ],
     [
-     77.23,
+     77.85,
      "Yes!"
     ],
     [
-     77.51,
+     78.12,
      "No wind blows them away."
     ],
     [
-     79.76,
+     80.29,
      "Your turn."
     ],
     [
-     80.44,
+     80.97,
      "Does the Moon make its own light?"
     ],
     [
-     82.7,
+     83.22,
      "Pause the video and choose."
     ],
     [
-     85.94,
+     86.47,
      "No!"
     ],
     [
-     86.15,
+     86.68,
      "It reflects light from the Sun."
     ],
     [
-     88.89,
+     89.39,
      "Sam said: the Moon goes round the Earth once every day."
     ],
     [
-     92.52,
+     93.05,
      "Can you spot the mistake?"
     ],
     [
-     97.72,
+     98.26,
      "One trip round the Earth takes about a month!"
     ],
     [
-     101.02,
+     101.59,
      "Astronauts wore space suits on the Moon, so they could breathe."
     ],
     [
-     105.14,
+     106.14,
      "So Nadia watched the Moon orbiting the Earth."
     ],
     [
-     108.15,
+     109.22,
      "One trip took about a month!"
     ],
     [
-     110.57,
+     111.68,
      "Let's remember."
     ],
     [
-     111.56,
+     112.65,
      "The Moon orbits the Earth, about once a month."
     ],
     [
-     115.14,
+     116.15,
      "It has craters, no air, and reflects light from the Sun."
     ],
     [
-     119.31,
+     120.4,
      "Well done, shining star! Now practise lesson 6.2 on Camday."
     ]
    ],
    "times": {
-    "v62a": 43.16,
-    "v62b": 84.89
+    "v62a": 43.74,
+    "v62b": 85.42
    },
    "chapters": [
     [
-     6.37,
+     6.36,
      "Moon watch"
     ],
     [
-     15.98,
+     12.95,
+     "Why?"
+    ],
+    [
+     16.05,
      "Spheres"
     ],
     [
-     28.87,
+     29.07,
      "The Moon's orbit"
     ],
     [
-     45.41,
+     46.02,
      "What the Moon is like"
     ],
     [
-     54.7,
+     55.37,
      "Watch me"
     ],
     [
-     64.02,
+     64.7,
      "Together"
     ],
     [
-     79.51,
+     80.04,
      "Your turn"
     ],
     [
-     88.64,
+     89.14,
      "Spot the mistake"
     ],
     [
-     100.77,
+     101.34,
      "In real life"
     ],
     [
-     104.89,
+     105.89,
      "Back to Nadia"
     ],
     [
-     110.32,
+     111.43,
      "Remember"
     ]
    ],
@@ -129716,81 +129720,81 @@
    "burned": true
   },
   "6.3": {
-   "src": "media/mv/sc3/6-3.mp4",
+   "src": "media/mv/sc3/6-3.mp4?v=8023357",
    "poster": "media/mv/sc3/6-3_poster.jpg",
    "srt": "media/mv/sc3/6-3.srt",
-   "dur": 133.0,
+   "dur": 132.8,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.31,
+     2.29,
      "I'm Kiko."
     ],
     [
-     2.97,
+     2.96,
      "Stage 3 Science."
     ],
     [
-     4.16,
+     4.13,
      "Lesson 6.3: Phases of the Moon."
     ],
     [
-     7.26,
+     7.21,
      "One night, Leo sees a big, round Moon."
     ],
     [
-     9.75,
+     9.7,
      "A week later, it is half a circle."
     ],
     [
-     11.97,
+     11.92,
      "Later, just a thin slice!"
     ],
     [
-     14.16,
+     14.1,
      "Is the Moon really changing shape?"
     ],
     [
-     16.43,
+     16.36,
      "Let's find out."
     ],
     [
-     17.97,
+     17.9,
      "Let's remember."
     ],
     [
-     18.98,
+     18.93,
      "The Moon orbits the Earth."
     ],
     [
-     20.73,
+     20.71,
      "It reflects light from the Sun."
     ],
     [
-     23.36,
+     23.38,
      "Quick question."
     ],
     [
-     24.35,
+     24.42,
      "How long does one orbit take?"
     ],
     [
-     29.82,
+     29.99,
      "About a month!"
     ],
     [
-     31.88,
+     31.87,
      "The Moon is always a round ball."
     ],
     [
-     33.97,
+     33.95,
      "The Sun always lights up half of it."
     ],
     [
-     36.87,
+     36.84,
      "As the Moon goes round the Earth, we see different amounts of the bright half."
     ],
     [
@@ -129798,189 +129802,193 @@
      "These shapes are the phases of the Moon."
     ],
     [
-     44.35,
+     44.36,
      "Your turn."
     ],
     [
-     45.04,
+     45.06,
      "Does the Moon really change shape?"
     ],
     [
-     47.38,
+     47.43,
      "Pause the video and choose."
     ],
     [
-     50.64,
+     50.71,
      "No!"
     ],
     [
-     50.84,
+     50.91,
      "We just see different amounts of its lit half."
     ],
     [
-     54.47,
+     54.6,
      "A new moon: we cannot see it at all!"
     ],
     [
-     56.83,
+     56.86,
      "A crescent moon: a thin slice, like a banana."
     ],
     [
-     59.76,
+     59.69,
      "And a half moon."
     ],
     [
-     61.36,
+     61.25,
      "Watch me draw the Moon for a week."
     ],
     [
-     63.58,
+     63.47,
      "Each night, a little more is lit."
     ],
     [
-     65.73,
+     65.63,
      "It grows from a crescent to a half!"
     ],
     [
-     68.56,
+     68.47,
      "Let's think together."
     ],
     [
-     69.98,
+     69.89,
      "We cannot see the Moon at all tonight."
     ],
     [
-     72.56,
+     72.47,
      "Which phase is it?"
     ],
     [
-     73.77,
+     73.69,
      "Think with me."
     ],
     [
-     78.27,
+     78.18,
      "A new moon!"
     ],
     [
-     80.21,
+     80.14,
      "Your turn."
     ],
     [
-     80.87,
+     80.79,
      "What do we call the Moon when it is a big, bright circle?"
     ],
     [
-     84.63,
+     84.53,
      "Pause the video and choose."
     ],
     [
-     87.82,
+     87.7,
      "A full moon!"
     ],
     [
-     89.6,
+     89.53,
      "Sam said: something bites the Moon, and makes it smaller."
     ],
     [
-     93.41,
+     93.35,
      "Can you spot the mistake?"
     ],
     [
-     98.63,
+     98.57,
      "Nothing bites it!"
     ],
     [
-     99.76,
+     99.72,
      "The Moon stays round."
     ],
     [
-     101.17,
+     101.14,
      "We just see more or less of its lit half."
     ],
     [
-     104.45,
+     104.47,
      "Long ago, people used the Moon's phases as a calendar."
     ],
     [
-     107.87,
+     108.08,
      "A month is about one Moon cycle!"
     ],
     [
-     110.45,
+     110.77,
      "So Leo's Moon did not change shape."
     ],
     [
-     112.76,
+     113.02,
      "He saw different amounts of the lit half: full, half, then a crescent!"
     ],
     [
-     117.94,
+     118.08,
      "Let's remember."
     ],
     [
-     118.96,
+     119.03,
      "The Moon is always round."
     ],
     [
-     120.65,
+     120.6,
      "The Sun lights half of it."
     ],
     [
-     122.96,
+     122.78,
      "New, crescent, half and full are phases of the Moon."
     ],
     [
-     127.0,
+     126.77,
      "Well done, shining star! Now practise lesson 6.3 on Camday."
     ]
    ],
    "times": {
-    "v63a": 49.59,
-    "v63b": 86.77
+    "v63a": 49.66,
+    "v63b": 86.65
    },
    "chapters": [
     [
-     7.01,
+     6.96,
      "A changing Moon"
     ],
     [
-     17.72,
+     13.85,
+     "Why?"
+    ],
+    [
+     17.66,
      "The Moon"
     ],
     [
-     31.63,
+     31.62,
      "Half lit"
     ],
     [
-     54.23,
+     54.35,
      "Naming the phases"
     ],
     [
-     61.11,
+     61.0,
      "Watch me"
     ],
     [
-     68.31,
+     68.22,
      "Together"
     ],
     [
-     79.97,
+     79.89,
      "Your turn"
     ],
     [
-     89.35,
+     89.28,
      "Spot the mistake"
     ],
     [
-     104.2,
+     104.22,
      "In real life"
     ],
     [
-     110.2,
+     110.52,
      "Back to Leo"
     ],
     [
-     117.69,
+     117.83,
      "Remember"
     ]
    ],
