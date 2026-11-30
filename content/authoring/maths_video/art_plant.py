@@ -126,3 +126,50 @@ def plant_cycle():
     lab = "".join(f'<g data-p="st{i}"><circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="{GREEN}"/>{label(x, y - 14 if y < cy else y + 30, s, size=17)}</g>' for i, ((x, y), s) in enumerate(zip(pos, steps)))
     return svgv("0 0 480 400", f'<circle data-p="ring" cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#C9CFDA" stroke-width="4"/>{lab}'
                 f'<path data-p="pCyc" d="M{cx} {cy - R} A{R} {R} 0 1 1 {cx - 0.1} {cy - R}" fill="none"/>')
+
+
+# ---------- a whole plant: roots, stem, leaves, flower (Stage 3 Unit 1) ----------
+def plant(col="#4CAF50", pale=False, x0=0):
+    """parts roots, stem, leafL, leafR, flower; labels lRoot, lStem, lLeaf, lFlower; pW: water rising from the roots to the leaves"""
+    g = "#C9D27A" if pale else col
+    return (f'<rect x="{x0}" y="300" width="300" height="100" fill="#A9784F"/>'
+            f'<g data-p="roots">' + "".join(f'<path d="M{x0 + 150} 300 q{dx} 30 {dx * 2} 70" fill="none" stroke="#D9B48A" stroke-width="5" stroke-linecap="round"/>' for dx in (-30, -12, 0, 12, 30)) + '</g>'
+            f'<g data-p="stemg" data-o="50% 100%"><path data-p="stem" d="M{x0 + 150} 300 C{x0 + 146} 240 {x0 + 154} 180 {x0 + 150} 120" fill="none" stroke="{g}" stroke-width="10" stroke-linecap="round"/>'
+            f'<g data-p="leafL" data-o="100% 50%"><path d="M{x0 + 150} 220 C{x0 + 110} 190 {x0 + 70} 200 {x0 + 60} 230 C{x0 + 90} 245 {x0 + 125} 240 {x0 + 150} 222 Z" fill="{g}" {SW}/></g>'
+            f'<g data-p="leafR" data-o="0% 50%"><path d="M{x0 + 150} 190 C{x0 + 190} 160 {x0 + 230} 170 {x0 + 240} 200 C{x0 + 210} 215 {x0 + 175} 210 {x0 + 150} 192 Z" fill="{g}" {SW}/></g>'
+            + ("" if pale else f'<g data-p="flower" data-o="50% 50%">' + "".join(f'<ellipse cx="{x0 + 150 + 22 * c}" cy="{110 + 22 * s}" rx="16" ry="11" fill="#FF8FB1" stroke="{INK}" stroke-width="2.5" transform="rotate({a} {x0 + 150 + 22 * c} {110 + 22 * s})"/>'
+                                                for a, c, s in ((0, 1, 0), (72, .31, .95), (144, -.81, .59), (216, -.81, -.59), (288, .31, -.95))) + f'<circle cx="{x0 + 150}" cy="110" r="13" fill="{YEL}" {SW}/></g>')
+            + '</g>')
+
+
+def plant_parts():
+    lab = lambda p, y, x2, t: f'<g data-p="{p}"><path d="M{x2} {y} H330" stroke="#8A94A6" stroke-width="2" stroke-dasharray="4 4"/>{label(338, y + 7, t, size=22, anchor="start")}</g>'
+    return svgv("0 40 460 360", plant() + f'<path data-p="pW" d="M150 360 L150 300 C146 240 150 220 150 210 L100 220" fill="none"/>'
+                + lab("lRoot", 340, 190, "roots") + lab("lStem", 260, 160, "stem") + lab("lLeaf", 190, 240, "leaves") + lab("lFlower", 110, 180, "flower"))
+
+
+def drink(art_id, **k):
+    from maths_video.prim import FLOW
+    return FLOW(art_id, "pW", n=5, color="#4FA3E8", lap=2.2, fade=True, rep="end", r=7, nopoint=True, **k)
+
+
+def wilt(art_id, back=False, **k):
+    """the leaves and stem droop (or perk up again with back=True)"""
+    from maths_video.prim import PA
+    a, b = ({"transform": "rotate(0deg)"}, {"transform": "rotate(-40deg)"}), ({"transform": "rotate(0deg)"}, {"transform": "rotate(40deg)"})
+    s = ({"transform": "rotate(0deg)"}, {"transform": "rotate(18deg)"})
+    f = (lambda kf: list(reversed(kf))) if back else list
+    return [PA(art_id, "leafL", f(a), 1.5, fill="both", nopoint=True, **k), PA(art_id, "leafR", f(b), 1.5, fill="both", nopoint=True, **k),
+            PA(art_id, "stemg", f(s), 1.5, fill="both", **k)]
+
+
+def two_pots():
+    """two bean plants: by a sunny window (left, `okP`) and in a dark cupboard (right, `paleP`)"""
+    return svgv("0 40 640 360", f'''<rect x="0" y="40" width="300" height="360" fill="#FFF7D6"/><text x="40" y="100" font-size="50">☀️</text>
+      <rect x="340" y="40" width="300" height="360" fill="#3B4252"/>{label(490, 90, "dark cupboard", size=22, fill="#fff")}
+      <g data-p="okP" data-o="50% 100%">{plant()}</g><g data-p="paleP" data-o="50% 100%">{plant(pale=True, x0=340)}</g>''')
+
+
+def grow(art_id, p, **k):
+    from maths_video.prim import PA
+    return PA(art_id, p, [{"transform": "scale(.2)"}, {"transform": "scale(1)"}], 2.5, fill="both", **k)

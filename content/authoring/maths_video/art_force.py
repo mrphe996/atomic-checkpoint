@@ -213,3 +213,31 @@ def pick(art_id, p, x, **k):
     """item p (at x) jumps up to the magnet"""
     from maths_video.prim import PA
     return PA(art_id, p, [{"transform": "translate(0,0)"}, {"transform": f"translate({240 - x}px,-190px)"}], 0.6, fill="both", ease="ease-in", **k)
+
+
+# ---------- one loop with a switch, an optional second cell, or wires dipped in water (Stage 4 Unit 6) ----------
+def switch_loop(second=False, water=False):
+    """a battery (bottom), a lamp (right) and a switch (top) in one loop. Parts: lever (the switch arm, turns at its hinge), L1/L1g (lamp, glow),
+    cell2 (a second cell), big (an extra, brighter glow), pLoop (current path). water=True puts a beaker of water in the top gap instead of a switch."""
+    top = (f'<path d="M70 70 L200 70 M290 70 L410 70" stroke="{INK}" stroke-width="5"/><path d="M200 70 L200 180 M290 70 L290 180" stroke="{INK}" stroke-width="5"/>'
+           f'<path d="M180 120 L180 220 Q180 232 192 232 L298 232 Q310 232 310 220 L310 120" fill="none" {SW}/><rect x="183" y="150" width="124" height="79" fill="#CFE6FB"/>'
+           f'{label(245, 262, "salty water", size=19)}') if water else \
+          (f'<path d="M70 70 L200 70 M270 70 L410 70" stroke="{INK}" stroke-width="5"/><circle cx="200" cy="70" r="7" fill="{INK}"/><circle cx="270" cy="70" r="7" fill="{INK}"/>'
+           f'<g data-p="lever" data-o="0% 50%"><path d="M200 70 L272 70" stroke="{RED}" stroke-width="7" stroke-linecap="round"/></g>')
+    c2 = f'<g data-p="cell2">{cell(300, 270)}<path d="M246 270 H294" stroke="{INK}" stroke-width="5"/></g>' if second else ""
+    return svgv("0 0 480 330", f'''{top}<path d="M410 70 L410 270 L{320 if second else 250} 270 M210 270 L70 270 L70 70" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>
+      {c2}<rect x="214" y="246" width="32" height="48" fill="#FFFDF6"/>{cell(230, 270)}{label(230, 318, "battery", size=19)}
+      <rect x="398" y="150" width="24" height="40" fill="#FFFDF6"/>{lamp(410, 170, "L1")}
+      <g data-p="big" data-o="50% 50%"><circle cx="410" cy="170" r="58" fill="{YEL}" opacity=".45"/></g>
+      <path data-p="pLoop" d="M230 270 L70 270 L70 70 L410 70 L410 270 L230 270" fill="none"/>''')
+
+
+def close(art_id, **k):
+    """the switch arm drops down into the open position… or closes the gap (from open)"""
+    from maths_video.prim import PA
+    return PA(art_id, "lever", [{"transform": "rotate(-35deg)"}, {"transform": "rotate(0deg)"}], 0.4, fill="both", **k)
+
+
+def open_(art_id, **k):
+    from maths_video.prim import PA
+    return PA(art_id, "lever", [{"transform": "rotate(0deg)"}, {"transform": "rotate(-35deg)"}], 0.4, fill="both", **k)

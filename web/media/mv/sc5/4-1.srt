@@ -3,11 +3,11 @@
 You are a shining star!
 
 2
-00:00:03,410 --> 00:00:04,580
+00:00:03,410 --> 00:00:04,570
 I'm Astro.
 
 3
-00:00:04,630 --> 00:00:06,530
+00:00:04,620 --> 00:00:06,530
 Stage 5 Science.
 
 4
@@ -15,209 +15,209 @@ Stage 5 Science.
 Lesson 4.1: Parts of the digestive system.
 
 5
-00:00:12,500 --> 00:00:15,000
+00:00:12,500 --> 00:00:14,820
 Lucas takes a big bite of his sandwich.
 
 6
-00:00:15,050 --> 00:00:15,460
+00:00:14,870 --> 00:00:15,250
 Crunch!
 
 7
-00:00:15,510 --> 00:00:18,290
+00:00:15,300 --> 00:00:17,930
 Where does it go after he swallows?
 
 8
-00:00:18,340 --> 00:00:20,210
+00:00:17,980 --> 00:00:19,820
 Let's follow its journey.
 
 9
-00:00:20,260 --> 00:00:21,300
+00:00:19,870 --> 00:00:20,990
 Let's remember.
 
 10
-00:00:21,350 --> 00:00:25,050
+00:00:21,040 --> 00:00:24,990
 Sugar dissolves in water to make a solution.
 
 11
-00:00:25,100 --> 00:00:26,510
+00:00:25,040 --> 00:00:26,370
 Quick question.
 
 12
-00:00:26,560 --> 00:00:32,990
+00:00:26,420 --> 00:00:32,690
 Is sand soluble, or insoluble?
 
 13
-00:00:33,040 --> 00:00:34,630
+00:00:32,740 --> 00:00:34,240
 Insoluble!
 
 14
-00:00:34,680 --> 00:00:40,060
+00:00:34,290 --> 00:00:39,220
 Our body breaks food down to take out the goodness, called nutrients.
 
 15
-00:00:40,110 --> 00:00:42,030
+00:00:39,270 --> 00:00:41,070
 This is digestion.
 
 16
-00:00:42,080 --> 00:00:46,320
-Mouth: teeth chop, and saliva makes food soft.
+00:00:41,120 --> 00:00:45,030
+In the mouth, teeth chop, and saliva makes food soft.
 
 17
-00:00:46,370 --> 00:00:50,800
-Oesophagus: a stretchy tube down to the stomach.
+00:00:45,080 --> 00:00:49,070
+The oesophagus is a stretchy tube down to the stomach.
 
 18
-00:00:50,850 --> 00:00:55,270
-Stomach: muscles churn the food with acid.
+00:00:49,120 --> 00:00:53,280
+In the stomach, muscles churn the food with acid.
 
 19
-00:00:55,320 --> 00:00:59,220
-Small intestine: a very long, coiled tube.
+00:00:53,330 --> 00:00:57,760
+Next comes the small intestine: a very long, coiled tube.
 
 20
-00:00:59,270 --> 00:01:02,700
-Large intestine: water is taken back.
+00:00:57,810 --> 00:01:01,210
+In the large intestine, water is taken back.
 
 21
-00:01:02,750 --> 00:01:06,170
+00:01:01,260 --> 00:01:04,190
 Then the waste leaves the body.
 
 22
-00:01:06,220 --> 00:01:06,970
+00:01:04,240 --> 00:01:04,890
 Your turn.
 
 23
-00:01:07,020 --> 00:01:10,870
+00:01:04,940 --> 00:01:08,320
 The nutrients must get into your blood somewhere.
 
 24
-00:01:10,920 --> 00:01:12,390
+00:01:08,370 --> 00:01:09,660
 Where do you think?
 
 25
-00:01:12,440 --> 00:01:15,940
+00:01:09,710 --> 00:01:12,950
 Pause the video and choose.
 
 26
-00:01:15,990 --> 00:01:17,680
+00:01:13,000 --> 00:01:14,700
 In the small intestine!
 
 27
-00:01:17,730 --> 00:01:21,940
+00:01:14,750 --> 00:01:18,990
 Its long walls pass the nutrients into the blood.
 
 28
-00:01:21,990 --> 00:01:24,830
+00:01:19,040 --> 00:01:21,150
 Our teeth have different jobs.
 
 29
-00:01:24,880 --> 00:01:30,220
+00:01:21,200 --> 00:01:25,200
 Incisors at the front are sharp, for cutting and biting.
 
 30
-00:01:30,270 --> 00:01:33,560
+00:01:25,250 --> 00:01:27,840
 Pointy canines grip and tear.
 
 31
-00:01:33,610 --> 00:01:36,680
+00:01:27,890 --> 00:01:31,090
 And at the back, there is one more kind of tooth.
 
 32
-00:01:36,730 --> 00:01:39,010
+00:01:31,140 --> 00:01:33,500
 Let's find out what it does.
 
 33
-00:01:39,060 --> 00:01:40,540
+00:01:33,550 --> 00:01:35,100
 Watch me bite an apple.
 
 34
-00:01:40,590 --> 00:01:42,800
+00:01:35,150 --> 00:01:37,470
 My front incisors cut a piece off.
 
 35
-00:01:42,850 --> 00:01:47,610
+00:01:37,520 --> 00:01:42,490
 Then I chew it with the big, flat teeth at the back of my mouth.
 
 36
-00:01:47,660 --> 00:01:49,080
+00:01:42,540 --> 00:01:44,150
 Let's think together.
 
 37
-00:01:49,130 --> 00:01:52,360
+00:01:44,200 --> 00:01:47,870
 A lion has long, pointy teeth to grip its food.
 
 38
-00:01:52,410 --> 00:01:53,760
+00:01:47,920 --> 00:01:49,450
 Which kind are they?
 
 39
-00:01:53,810 --> 00:01:58,290
+00:01:49,500 --> 00:01:54,100
 Think with me.
 
 40
-00:01:58,340 --> 00:01:59,920
+00:01:54,150 --> 00:01:55,600
 Canines!
 
 41
-00:01:59,970 --> 00:02:00,630
+00:01:55,650 --> 00:01:56,400
 Your turn.
 
 42
-00:02:00,680 --> 00:02:02,910
+00:01:56,450 --> 00:01:58,940
 Which teeth grind and chew food?
 
 43
-00:02:02,960 --> 00:02:06,230
+00:01:58,990 --> 00:02:02,490
 Pause the video and choose.
 
 44
-00:02:06,280 --> 00:02:06,860
+00:02:02,540 --> 00:02:03,120
 Molars!
 
 45
-00:02:06,910 --> 00:02:10,290
+00:02:03,170 --> 00:02:06,560
 The big, flat teeth at the back.
 
 46
-00:02:10,340 --> 00:02:16,070
-Kiko said: food goes straight from your mouth into your stomach, through your windpipe.
+00:02:06,610 --> 00:02:12,670
+Kiko said: food goes from your mouth into your stomach, through your windpipe.
 
 47
-00:02:16,120 --> 00:02:21,280
+00:02:12,720 --> 00:02:18,170
 Can you spot the mistake?
 
 48
-00:02:21,330 --> 00:02:23,170
+00:02:18,220 --> 00:02:19,960
 The windpipe carries air.
 
 49
-00:02:23,220 --> 00:02:25,990
+00:02:20,010 --> 00:02:22,650
 Food goes down the oesophagus!
 
 50
-00:02:26,040 --> 00:02:30,860
+00:02:22,700 --> 00:02:27,250
 Brush your teeth twice a day, to keep all three kinds healthy!
 
 51
-00:02:30,910 --> 00:02:38,020
+00:02:27,300 --> 00:02:35,000
 So Lucas's sandwich went from his mouth, down the oesophagus, to the stomach, and into the intestines.
 
 52
-00:02:38,070 --> 00:02:40,960
+00:02:35,050 --> 00:02:38,130
 Its nutrients went into his blood!
 
 53
-00:02:41,010 --> 00:02:42,100
+00:02:38,180 --> 00:02:39,030
 Let's remember.
 
 54
-00:02:42,150 --> 00:02:46,690
+00:02:39,080 --> 00:02:42,740
 Nutrients pass into the blood in the small intestine.
 
 55
-00:02:46,740 --> 00:02:51,090
+00:02:42,790 --> 00:02:47,190
 Incisors cut, canines tear, molars grind.
 
 56
-00:02:51,140 --> 00:02:57,630
+00:02:47,240 --> 00:02:54,590
 Well done, shining star! Now practise lesson 4.1 on Camday.
