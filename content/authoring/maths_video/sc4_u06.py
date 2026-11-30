@@ -82,7 +82,7 @@ VIDEOS["6.3"] = [
        S("Quick question. Should you touch a switch with wet hands?", T("wet hands → switch?", x=100, y=300, id="q"), wait=3),
        S("No!", TICK("q"), B("No!", x=380, y=290, color=RED))),
     SC("idea", "The right job",
-       S("Metal is a conductor, so electricity flows through the pins. Plastic is an insulator, so electricity cannot reach your hand.", T("metal pins → electricity flows", x=100, y=190, on="flows through the pins"), T("plastic case → stops it", x=100, y=250, on="cannot reach")),
+       S("Metal is a conductor, so electricity flows through the pins. And what about the plastic case?", T("metal pins → electricity flows", x=100, y=190, on="flows through the pins"), T("plastic case → ?", x=100, y=250, on="plastic case")),
        S("Your turn. Why is the outside of a plug made of plastic? Pause the video and choose.", pause="v63a", do=[PAUSE("Why is the outside of a plug made of plastic?")]),
        S("Plastic is an insulator, so it keeps us safe!", B("insulator → safe 🧴", x=100, y=330, color=GREEN))),
     SC("idea", "Inside a wire",
