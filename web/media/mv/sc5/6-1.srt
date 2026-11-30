@@ -1,199 +1,195 @@
 1
-00:00:00,600 --> 00:00:02,870
+00:00:00,600 --> 00:00:02,900
 You are a shining star!
 
 2
-00:00:02,920 --> 00:00:03,890
+00:00:02,950 --> 00:00:03,920
 I'm Astro.
 
 3
-00:00:03,940 --> 00:00:05,500
+00:00:03,970 --> 00:00:05,560
 Stage 5 Science.
 
 4
-00:00:05,550 --> 00:00:10,750
+00:00:05,610 --> 00:00:10,860
 Lesson 6.1: The Earth moving around the Sun.
 
 5
-00:00:10,800 --> 00:00:12,760
+00:00:10,910 --> 00:00:12,570
 It's Zara's tenth birthday!
 
 6
-00:00:12,810 --> 00:00:17,930
+00:00:12,620 --> 00:00:17,030
 Her grandpa says: you have travelled ten times around the Sun!
 
 7
-00:00:17,980 --> 00:00:19,130
+00:00:17,080 --> 00:00:18,230
 What does he mean?
 
 8
-00:00:19,180 --> 00:00:20,670
+00:00:18,280 --> 00:00:19,770
 Let's find out.
 
 9
-00:00:20,720 --> 00:00:22,380
+00:00:19,820 --> 00:00:21,050
 Let's remember.
 
 10
-00:00:22,430 --> 00:00:24,300
+00:00:21,100 --> 00:00:22,510
 Like poles repel.
 
 11
-00:00:24,350 --> 00:00:27,460
+00:00:22,560 --> 00:00:25,020
 Opposite poles attract.
 
 12
-00:00:27,510 --> 00:00:28,520
+00:00:25,070 --> 00:00:26,230
 Quick question.
 
 13
-00:00:28,570 --> 00:00:34,040
+00:00:26,280 --> 00:00:32,030
 Where is a magnet strongest?
 
 14
-00:00:34,090 --> 00:00:35,600
+00:00:32,080 --> 00:00:33,700
 At the poles!
 
 15
-00:00:35,650 --> 00:00:36,390
-Your turn.
-
-16
-00:00:36,440 --> 00:00:40,000
-How long does the Earth take to orbit the Sun?
-
-17
-00:00:40,050 --> 00:00:43,520
-Pause the video and choose.
-
-18
-00:00:43,570 --> 00:00:47,600
-About 365 days: one year!
-
-19
-00:00:47,650 --> 00:00:50,690
+00:00:33,750 --> 00:00:36,570
 The Earth spins on its axis, like a top.
 
-20
-00:00:50,740 --> 00:00:53,080
-It also travels around the Sun.
+16
+00:00:36,620 --> 00:00:39,650
+It also travels all the way around the Sun.
 
-21
-00:00:53,130 --> 00:00:55,250
+17
+00:00:39,700 --> 00:00:42,210
 Its path is called an orbit.
 
-22
-00:00:55,300 --> 00:01:02,210
-One whole trip around the Sun is one year: about three hundred and sixty-five days.
-
-23
-00:01:02,260 --> 00:01:04,750
-The Earth's axis is not straight up.
-
-24
-00:01:04,800 --> 00:01:07,080
-It leans over, like a tilted top.
-
-25
-00:01:07,130 --> 00:01:13,710
-As it goes around the Sun, first one half, then the other half, leans towards the Sun.
-
-26
-00:01:13,760 --> 00:01:19,070
-Watch me use a lamp as the Sun, and a ball on a stick as the Earth.
-
-27
-00:01:19,120 --> 00:01:22,670
-I spin the ball, and walk it around the lamp.
-
-28
-00:01:22,720 --> 00:01:26,100
-Spin, spin, spin, all the way round!
-
-29
-00:01:26,150 --> 00:01:27,440
-Let's think together.
-
-30
-00:01:27,490 --> 00:01:28,850
-It's day in your town.
-
-31
-00:01:28,900 --> 00:01:32,500
-Is your side of the Earth facing the Sun, or facing away?
-
-32
-00:01:32,550 --> 00:01:36,950
-Think with me.
-
-33
-00:01:37,000 --> 00:01:38,650
-Facing the Sun!
-
-34
-00:01:38,700 --> 00:01:39,480
+18
+00:00:42,260 --> 00:00:42,850
 Your turn.
 
-35
-00:01:39,530 --> 00:01:41,660
-What causes day and night?
+19
+00:00:42,900 --> 00:00:45,840
+How long does the Earth take to orbit the Sun?
 
-36
-00:01:41,710 --> 00:01:45,310
+20
+00:00:45,890 --> 00:00:48,990
 Pause the video and choose.
 
-37
-00:01:45,360 --> 00:01:50,800
+21
+00:00:49,040 --> 00:00:52,930
+About three hundred and sixty-five days: one year!
+
+22
+00:00:52,980 --> 00:00:55,860
+The Earth's axis is not straight up.
+
+23
+00:00:55,910 --> 00:00:58,550
+It leans over, like a tilted top.
+
+24
+00:00:58,600 --> 00:01:06,110
+As it goes around the Sun, first one half, then the other half, leans towards the Sun.
+
+25
+00:01:06,160 --> 00:01:11,490
+Watch me use a lamp as the Sun, and a ball on a stick as the Earth.
+
+26
+00:01:11,540 --> 00:01:15,100
+I spin the ball, and walk it around the lamp.
+
+27
+00:01:15,150 --> 00:01:18,540
+Spin, spin, spin, all the way round!
+
+28
+00:01:18,590 --> 00:01:20,040
+Let's think together.
+
+29
+00:01:20,090 --> 00:01:21,600
+It's day in your town.
+
+30
+00:01:21,650 --> 00:01:25,660
+Is your side of the Earth facing the Sun, or facing away?
+
+31
+00:01:25,710 --> 00:01:30,200
+Think with me.
+
+32
+00:01:30,250 --> 00:01:31,910
+Facing the Sun!
+
+33
+00:01:31,960 --> 00:01:32,660
+Your turn.
+
+34
+00:01:32,710 --> 00:01:34,590
+What causes day and night?
+
+35
+00:01:34,640 --> 00:01:38,000
+Pause the video and choose.
+
+36
+00:01:38,050 --> 00:01:43,360
 The Earth spinning on its axis, once every 24 hours!
 
-38
-00:01:50,850 --> 00:01:53,910
+37
+00:01:43,410 --> 00:01:46,560
 Kiko said: one spin of the Earth takes a year.
 
-39
-00:01:53,960 --> 00:01:59,140
+38
+00:01:46,610 --> 00:01:51,850
 Can you spot the mistake?
 
-40
-00:01:59,190 --> 00:02:00,860
+39
+00:01:51,900 --> 00:01:53,270
 One spin takes a day.
 
-41
-00:02:00,910 --> 00:02:04,520
+40
+00:01:53,320 --> 00:01:56,390
 One orbit around the Sun takes a year!
 
-42
-00:02:04,570 --> 00:02:09,480
+41
+00:01:56,440 --> 00:02:00,720
 The Earth zooms around the Sun at about 30 kilometres every second!
 
-43
-00:02:09,530 --> 00:02:13,810
+42
+00:02:00,770 --> 00:02:04,570
 We don't feel it, because everything moves with us.
 
-44
-00:02:13,860 --> 00:02:19,450
+43
+00:02:04,620 --> 00:02:10,040
 So in ten years, Zara and the Earth have done ten whole orbits of the Sun.
 
-45
-00:02:19,500 --> 00:02:22,450
+44
+00:02:10,090 --> 00:02:12,950
 Happy birthday, space traveller!
 
-46
-00:02:22,500 --> 00:02:23,680
+45
+00:02:13,000 --> 00:02:14,040
 Let's remember.
 
-47
-00:02:23,730 --> 00:02:25,910
+46
+00:02:14,090 --> 00:02:16,000
 The Earth spins once a day.
 
-48
-00:02:25,960 --> 00:02:28,520
+47
+00:02:16,050 --> 00:02:18,360
 That gives day and night.
 
-49
-00:02:28,570 --> 00:02:31,960
+48
+00:02:18,410 --> 00:02:21,480
 The Earth orbits the Sun once a year.
 
-50
-00:02:32,010 --> 00:02:39,070
+49
+00:02:21,530 --> 00:02:28,270
 Well done, shining star! Now practise lesson 6.1 on Camday.
