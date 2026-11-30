@@ -143,3 +143,29 @@ def drain(art_id, **k):
         acts += [FLOW(art_id, f"pd{p}", n=3 if f > .3 else 1, color="#5FA8E8", lap=0.9, fade=True, rep=5, r=6, nopoint=True, **k),
                  PA(art_id, f"w{p}", [{"transform": "scaleY(0)"}, {"transform": f"scaleY({f})"}], 5, fill="both", nopoint=True, **k)]
     return acts
+
+
+def plates():
+    """two plates of crust side by side (plateL, plateR) with a house on top (`town`); they stick, then slip"""
+    return svgv("0 0 480 320", f'''<rect x="0" y="230" width="480" height="90" fill="{MANTLE}"/>{label(240, 300, "mantle", size=20)}
+      <g data-p="plateL"><path d="M10 160 L236 160 L224 230 L10 230 Z" fill="{CRUST}" {SW}/></g>
+      <g data-p="plateR"><path d="M244 160 L470 160 L470 230 L232 230 Z" fill="#C99A6C" {SW}/></g>
+      <g data-p="town" data-o="50% 100%"><text x="150" y="158" font-size="70" text-anchor="middle">🏠</text><text x="340" y="158" font-size="70" text-anchor="middle">🏫</text></g>
+      <g data-p="lP">{label(120, 205, "plate", size=20)}{label(360, 205, "plate", size=20)}</g>''')
+
+
+def quake(art_id, **k):
+    """the plates stick, then jolt; the buildings shake"""
+    from maths_video.prim import PA
+    return [PA(art_id, "plateR", [{"transform": "translateX(0)"}, {"transform": "translateX(0)", "offset": .7}, {"transform": "translateX(-14px)"}], 2, fill="both", **k),
+            PA(art_id, "town", [{"transform": "rotate(0)"}, {"transform": "rotate(0)", "offset": .7}, {"transform": "rotate(-4deg)", "offset": .8}, {"transform": "rotate(4deg)", "offset": .9}, {"transform": "rotate(0)"}], 2, rep=2, fill="none", nopoint=True, **k)]
+
+
+def habitats():
+    """three panels: desert (camel), Arctic (polar bear), rainforest (monkey); parts hD, hA, hR, each animal aD, aA, aR"""
+    return svgv("0 0 480 260", f'''
+      <g data-p="hD"><rect x="5" y="10" width="150" height="240" rx="16" fill="#F7DFA5" {SW}/><text x="80" y="70" font-size="44" text-anchor="middle">☀️</text>{label(80, 235, "desert", size=19)}</g>
+      <g data-p="hA"><rect x="165" y="10" width="150" height="240" rx="16" fill="#E2F1FB" {SW}/><text x="240" y="70" font-size="44" text-anchor="middle">❄️</text>{label(240, 235, "Arctic", size=19)}</g>
+      <g data-p="hR"><rect x="325" y="10" width="150" height="240" rx="16" fill="#CFEBC5" {SW}/><text x="400" y="70" font-size="44" text-anchor="middle">🌴</text>{label(400, 235, "rainforest", size=19)}</g>
+      <g data-p="aD"><text x="80" y="180" font-size="70" text-anchor="middle">🐫</text></g><g data-p="aA"><text x="240" y="180" font-size="70" text-anchor="middle">🐻‍❄️</text></g>
+      <g data-p="aR"><text x="400" y="180" font-size="70" text-anchor="middle">🐒</text></g>''')

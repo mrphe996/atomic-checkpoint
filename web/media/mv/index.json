@@ -130198,267 +130198,283 @@
  },
  "sc5": {
   "2.1": {
-   "src": "media/mv/sc5/2-1.mp4",
+   "src": "media/mv/sc5/2-1.mp4?v=12348209",
    "poster": "media/mv/sc5/2-1_poster.jpg",
    "srt": "media/mv/sc5/2-1.srt",
-   "dur": 159.24,
+   "dur": 165.28,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.85,
+     3.03,
      "I'm Astro."
     ],
     [
-     5.26,
+     4.09,
      "Stage 5 Science."
     ],
     [
-     7.53,
+     5.78,
      "Lesson 2.1: How sounds are made."
     ],
     [
-     12.85,
+     9.96,
      "Mo puts some rice on a drum, and hits it."
     ],
     [
-     16.59,
+     12.93,
      "Boom!"
     ],
     [
-     17.05,
+     13.29,
      "The rice jumps up and down!"
     ],
     [
-     20.06,
+     15.8,
      "Why does the rice jump?"
     ],
     [
-     21.93,
+     17.13,
      "Let's find out."
     ],
     [
-     23.7,
+     18.54,
      "Let's remember."
     ],
     [
-     25.12,
+     19.99,
      "A force is a push or a pull."
     ],
     [
-     28.32,
+     23.24,
      "Quick question."
     ],
     [
-     29.21,
+     24.19,
      "What force pulls things down to the Earth?"
     ],
     [
-     35.24,
+     30.38,
      "Gravity!"
     ],
     [
-     36.52,
+     31.69,
      "Put your hand on your throat, and hum."
     ],
     [
-     39.23,
+     34.52,
      "Can you feel a tickly buzz?"
     ],
     [
-     41.17,
+     36.54,
      "Your voice box is moving backwards and forwards, very fast."
     ],
     [
-     45.94,
+     41.49,
      "A guitar string, a bell, a drum skin: they all move like this when they make a sound."
     ],
     [
-     52.84,
+     48.98,
      "Your turn."
     ],
     [
-     53.64,
+     49.77,
      "What must happen to make a sound?"
     ],
     [
-     56.28,
+     52.36,
      "Pause the video and choose."
     ],
     [
-     59.84,
+     55.88,
      "Something must vibrate!"
     ],
     [
-     61.44,
+     57.56,
      "That fast back and forth movement is called vibration."
     ],
     [
-     65.77,
+     62.07,
      "The vibrations pass from the drum, through the air, into your ear."
     ],
     [
-     70.6,
+     66.37,
+     "Air particles bump into each other, passing the vibration along."
+    ],
+    [
+     71.08,
      "Sound needs something to travel through."
     ],
     [
-     73.52,
+     74.14,
      "In space, there is no air, so there is no sound at all!"
     ],
     [
-     78.1,
+     78.89,
      "Watch me put my ear on a table, and tap the other end."
     ],
     [
-     82.58,
+     83.1,
      "Tap, tap!"
     ],
     [
-     83.32,
+     83.8,
      "I hear it loud and clear."
     ],
     [
-     85.95,
+     85.74,
+     "The sound travels through the solid wood."
+    ],
+    [
+     89.49,
      "Let's think together."
     ],
     [
-     87.38,
+     90.86,
      "Whales sing songs that other whales hear far away."
     ],
     [
-     90.8,
+     94.14,
      "What does the sound travel through?"
     ],
     [
-     93.19,
+     96.43,
      "Think with me."
     ],
     [
-     97.69,
+     100.9,
      "Water!"
     ],
     [
-     98.91,
+     101.38,
+     "Sound travels through liquids too."
+    ],
+    [
+     104.65,
      "Your turn."
     ],
     [
-     99.66,
+     105.44,
      "Can sound travel through a solid?"
     ],
     [
-     102.12,
+     108.08,
      "Pause the video and choose."
     ],
     [
-     105.54,
+     111.63,
      "Yes!"
     ],
     [
-     105.87,
+     111.96,
      "Sound travels well through solids like wood and metal."
     ],
     [
-     110.98,
+     116.88,
      "Kiko said: astronauts can shout to each other on the Moon."
     ],
     [
-     114.67,
+     120.78,
      "Can you spot the mistake?"
     ],
     [
-     119.81,
+     126.02,
      "There is no air on the Moon to carry the vibrations."
     ],
     [
-     123.37,
+     129.77,
      "Astronauts use radios!"
     ],
     [
-     125.44,
+     131.91,
      "Doctors use a stethoscope to listen to your heart."
     ],
     [
-     128.61,
-     "The sound travels up the tube to their ears."
+     135.3,
+     "The sound travels up the tube, to their ears."
     ],
     [
-     131.96,
+     138.9,
      "So the drum skin vibrated, and made the rice jump."
     ],
     [
-     135.92,
-     "The vibrations travelled through the air to Mo's ears."
+     142.69,
+     "The vibrations travelled through the air, to Mo's ears."
     ],
     [
-     140.2,
+     146.85,
      "Boom!"
     ],
     [
-     141.15,
+     147.78,
      "Let's remember."
     ],
     [
-     142.2,
+     148.85,
      "Every sound is made by something vibrating."
     ],
     [
-     145.76,
+     152.46,
      "Sound travels through gases, liquids and solids, but not through empty space."
     ],
     [
-     151.75,
+     158.79,
      "Well done, shining star! Now practise lesson 2.1 on Camday."
     ]
    ],
    "times": {
-    "v21a": 58.79,
-    "v21b": 104.49
+    "v21a": 54.83,
+    "v21b": 110.58
    },
    "chapters": [
     [
-     12.6,
-     "Dancing rice"
+     9.71,
+     "Jumping rice"
     ],
     [
-     23.45,
+     15.55,
+     "Why?"
+    ],
+    [
+     18.29,
      "Forces"
     ],
     [
-     36.27,
-     "Vibrations"
+     31.43,
+     "Feel the buzz"
     ],
     [
-     65.52,
-     "Sound travels"
+     61.82,
+     "Sound on the move"
     ],
     [
-     77.85,
+     78.64,
      "Watch me"
     ],
     [
-     85.7,
+     89.24,
      "Together"
     ],
     [
-     98.66,
+     104.39,
      "Your turn"
     ],
     [
-     110.73,
+     116.63,
      "Spot the mistake"
     ],
     [
-     125.19,
+     131.66,
      "In real life"
     ],
     [
-     131.71,
-     "Back to the drum"
+     138.66,
+     "Back to Mo"
     ],
     [
-     140.9,
+     147.53,
      "Remember"
     ]
    ],
@@ -131562,275 +131578,279 @@
    "burned": true
   },
   "2.2": {
-   "src": "media/mv/sc5/2-2.mp4",
+   "src": "media/mv/sc5/2-2.mp4?v=6690910",
    "poster": "media/mv/sc5/2-2_poster.jpg",
    "srt": "media/mv/sc5/2-2.srt",
-   "dur": 154.84,
+   "dur": 158.16,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.29,
+     2.96,
      "I'm Astro."
     ],
     [
-     4.45,
+     3.99,
      "Stage 5 Science."
     ],
     [
-     6.32,
+     5.63,
      "Lesson 2.2: Volume and pitch."
     ],
     [
-     10.51,
+     9.4,
      "Nee naw!"
     ],
     [
-     11.18,
+     10.09,
      "A fire engine races past."
     ],
     [
-     13.29,
+     12.26,
      "Its siren is loud and high."
     ],
     [
-     15.57,
+     14.59,
      "Then a big lorry rumbles by, low and deep."
     ],
     [
-     19.67,
+     18.77,
      "How are these sounds different?"
     ],
     [
-     21.42,
+     20.73,
      "Let's find out."
     ],
     [
-     22.81,
+     22.23,
      "Let's remember."
     ],
     [
-     24.04,
+     23.46,
      "Sounds are made by vibrations."
     ],
     [
-     27.05,
+     26.48,
      "Quick question."
     ],
     [
-     28.19,
+     27.67,
      "Can sound travel through space?"
     ],
     [
-     34.1,
+     33.68,
      "No!"
     ],
     [
-     34.43,
+     34.03,
      "There is no air."
     ],
     [
-     36.72,
+     36.4,
      "Volume is how loud or quiet a sound is."
     ],
     [
-     39.65,
+     39.77,
      "Big vibrations make a loud sound."
     ],
     [
-     42.14,
+     43.17,
      "Small vibrations make a quiet sound."
     ],
     [
-     45.39,
+     46.3,
      "Your turn."
     ],
     [
-     46.15,
+     46.97,
      "How can you make a drum sound louder?"
     ],
     [
-     48.95,
+     49.46,
      "Pause the video and choose."
     ],
     [
-     52.39,
+     52.68,
      "Hit it harder, to make bigger vibrations!"
     ],
     [
-     55.78,
+     56.67,
      "Pitch is how high or low a sound is."
     ],
     [
-     58.4,
+     59.32,
      "Fast vibrations make a high pitch, like a mouse squeak."
     ],
     [
-     62.4,
-     "Slow vibrations make a low pitch, like an elephant rumble."
+     63.92,
+     "Slow vibrations make a low pitch, like an elephant's rumble."
     ],
     [
-     67.17,
+     68.63,
      "Watch me hold a ruler over the edge of a table, and twang it."
     ],
     [
-     71.53,
+     72.83,
      "With lots hanging over, it wobbles slowly: a low sound."
     ],
     [
-     75.46,
+     77.16,
      "I push it in, so only a little hangs over."
     ],
     [
-     78.47,
+     80.7,
      "It wobbles fast: a high sound!"
     ],
     [
-     81.17,
+     83.78,
      "Let's think together."
     ],
     [
-     83.1,
+     85.55,
      "A bat makes very fast vibrations."
     ],
     [
-     86.13,
+     88.32,
      "Is its sound high, or low?"
     ],
     [
-     88.52,
+     90.51,
      "Think with me."
     ],
     [
-     93.35,
+     95.23,
      "Very high!"
     ],
     [
-     94.13,
+     95.82,
      "Too high for us to hear."
     ],
     [
-     96.55,
+     97.79,
      "Your turn."
     ],
     [
-     97.3,
+     98.57,
      "Which makes a higher pitch: a short string, or a long string?"
     ],
     [
-     101.87,
+     103.32,
      "Pause the video and choose."
     ],
     [
-     105.29,
+     106.82,
      "A short string!"
     ],
     [
-     107.07,
+     107.99,
+     "It vibrates faster."
+    ],
+    [
+     110.01,
      "Kiko said: a loud sound is always a high sound."
     ],
     [
-     110.9,
+     113.9,
      "Can you spot the mistake?"
     ],
     [
-     116.48,
-     "Volume and pitch are different."
+     119.51,
+     "Volume and pitch are different things."
     ],
     [
-     119.14,
-     "A lorry is loud and low!"
+     122.16,
+     "A lorry is loud, and low!"
     ],
     [
-     121.74,
+     124.44,
      "Very loud sounds can hurt your ears."
     ],
     [
-     124.41,
+     126.96,
      "Workers near loud machines wear ear defenders."
     ],
     [
-     128.36,
+     130.73,
      "So the siren had big, fast vibrations: loud and high."
     ],
     [
-     132.69,
+     135.1,
      "The lorry had big, slow vibrations: loud and low!"
     ],
     [
-     137.24,
+     139.7,
      "Let's remember."
     ],
     [
-     138.45,
+     140.84,
      "Volume is loud or quiet."
     ],
     [
-     140.38,
+     142.66,
      "Bigger vibrations are louder."
     ],
     [
-     143.27,
+     145.42,
      "Pitch is high or low."
     ],
     [
-     145.1,
+     147.28,
      "Faster vibrations are higher."
     ],
     [
-     148.19,
+     150.41,
      "Well done, shining star! Now practise lesson 2.2 on Camday."
     ]
    ],
    "times": {
-    "v22a": 51.34,
-    "v22b": 104.24
+    "v22a": 51.63,
+    "v22b": 105.77
    },
    "chapters": [
     [
-     10.26,
-     "The fire engine"
+     9.15,
+     "Siren and lorry"
     ],
     [
-     22.56,
+     21.98,
      "Vibrations"
     ],
     [
-     36.47,
+     36.15,
      "Volume"
     ],
     [
-     55.53,
+     56.42,
      "Pitch"
     ],
     [
-     66.92,
+     68.38,
      "Watch me"
     ],
     [
-     80.92,
+     83.53,
      "Together"
     ],
     [
-     96.31,
+     97.54,
      "Your turn"
     ],
     [
-     106.82,
+     109.76,
      "Spot the mistake"
     ],
     [
-     121.49,
+     124.19,
      "In real life"
     ],
     [
-     128.11,
+     130.48,
      "Back to the street"
     ],
     [
-     136.99,
+     139.45,
      "Remember"
     ]
    ],
@@ -131838,259 +131858,267 @@
    "burned": true
   },
   "2.3": {
-   "src": "media/mv/sc5/2-3.mp4",
+   "src": "media/mv/sc5/2-3.mp4?v=8410094",
    "poster": "media/mv/sc5/2-3_poster.jpg",
    "srt": "media/mv/sc5/2-3.srt",
-   "dur": 148.0,
+   "dur": 151.4,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.93,
+     3.08,
      "I'm Astro."
     ],
     [
-     3.95,
+     4.15,
      "Stage 5 Science."
     ],
     [
-     5.57,
+     5.87,
      "Lesson 2.3: Changing the volume of sound."
     ],
     [
-     10.53,
+     11.09,
      "Next door, they are drilling!"
     ],
     [
-     12.67,
+     13.19,
      "Bzzz!"
     ],
     [
-     13.03,
+     13.56,
      "Nora can't sleep."
     ],
     [
-     14.29,
-     "She shuts the window and puts on a woolly hat."
+     14.79,
+     "She shuts the window, and puts on a woolly hat."
     ],
     [
-     17.67,
+     18.21,
      "It's quieter!"
     ],
     [
-     19.18,
+     19.7,
      "Why is it quieter?"
     ],
     [
-     20.49,
+     20.98,
      "Let's find out."
     ],
     [
-     22.12,
+     22.6,
      "Let's remember."
     ],
     [
-     23.25,
+     23.64,
      "Bigger vibrations make louder sounds."
     ],
     [
-     26.58,
+     26.77,
      "Quick question."
     ],
     [
-     27.61,
+     28.14,
      "Does a short string make a high, or a low pitch?"
     ],
     [
-     34.47,
+     36.07,
      "High!"
     ],
     [
-     35.7,
+     37.22,
      "Walk away from a ringing alarm clock."
     ],
     [
-     38.42,
+     39.73,
      "The further you go, the quieter it sounds."
     ],
     [
-     42.05,
+     42.58,
+     "The vibrations spread out, and get weaker."
+    ],
+    [
+     45.98,
      "Wrap the clock in a thick towel."
     ],
     [
-     44.5,
+     48.43,
      "The sound is muffled!"
     ],
     [
-     46.1,
+     50.05,
      "Soft materials like this are called sound insulators."
     ],
     [
-     50.7,
+     54.67,
      "Your turn."
     ],
     [
-     51.49,
+     55.51,
      "Why do soft materials make sounds quieter?"
     ],
     [
-     54.76,
+     59.06,
      "Pause the video and choose."
     ],
     [
-     58.27,
+     62.75,
      "They absorb the vibrations, like a sponge soaks up water!"
     ],
     [
-     63.53,
+     67.7,
      "Watch me run a fair test."
     ],
     [
-     65.31,
+     69.51,
      "A timer goes in a box, wrapped in one material at a time."
     ],
     [
-     69.35,
+     73.62,
      "I walk away until I can't hear it."
     ],
     [
-     71.77,
+     76.08,
      "The shorter the distance, the better the insulator."
     ],
     [
-     75.94,
+     80.31,
      "Let's think together."
     ],
     [
-     77.89,
+     81.98,
      "A cinema has thick, soft curtains on its walls."
     ],
     [
-     82.25,
+     85.71,
      "Why?"
     ],
     [
-     82.63,
+     86.03,
      "Think with me."
     ],
     [
-     87.48,
+     90.69,
      "To soak up the sound, so there are no echoes!"
     ],
     [
-     91.01,
+     94.68,
      "Your turn."
     ],
     [
-     92.19,
+     95.46,
      "Which is the best sound insulator: foam, metal, or glass?"
     ],
     [
-     98.91,
+     99.9,
      "Pause the video and choose."
     ],
     [
-     103.49,
+     103.4,
      "Foam!"
     ],
     [
-     104.66,
+     103.81,
+     "It is soft, and full of tiny air holes that soak up the vibrations."
+    ],
+    [
+     109.88,
      "Kiko said: hard metal is the best way to block sound."
     ],
     [
-     108.33,
+     113.24,
      "Can you spot the mistake?"
     ],
     [
-     113.61,
+     118.37,
      "Sound travels well through metal."
     ],
     [
-     115.6,
+     120.45,
      "Soft materials absorb it better!"
     ],
     [
-     118.09,
-     "Homes near busy roads have double windows, to keep traffic noise out."
+     123.03,
+     "Homes near busy roads have double windows, to keep the traffic noise out."
     ],
     [
-     123.82,
+     128.73,
      "So the window blocked some sound, and her soft woolly hat absorbed the rest."
     ],
     [
-     128.98,
+     133.77,
      "Sleep well, Nora!"
     ],
     [
-     130.68,
+     135.44,
      "Let's remember."
     ],
     [
-     131.82,
+     136.48,
      "Sounds get quieter further away."
     ],
     [
-     134.79,
+     139.26,
      "Soft materials absorb vibrations."
     ],
     [
-     137.59,
+     141.74,
      "They are good sound insulators."
     ],
     [
-     140.77,
+     144.61,
      "Well done, shining star! Now practise lesson 2.3 on Camday."
     ]
    ],
    "times": {
-    "v23a": 57.22,
-    "v23b": 102.44
+    "v23a": 61.7,
+    "v23b": 102.35
    },
    "chapters": [
     [
-     10.28,
+     10.84,
      "Noisy neighbours"
     ],
     [
-     21.87,
-     "Volume and pitch"
+     22.35,
+     "Pitch"
     ],
     [
-     35.45,
+     36.97,
      "Distance"
     ],
     [
-     41.8,
+     45.73,
      "Soft materials"
     ],
     [
-     63.28,
+     67.45,
      "Watch me"
     ],
     [
-     75.69,
+     80.06,
      "Together"
     ],
     [
-     90.76,
+     94.43,
      "Your turn"
     ],
     [
-     104.42,
+     109.64,
      "Spot the mistake"
     ],
     [
-     117.84,
+     122.78,
      "In real life"
     ],
     [
-     123.57,
+     128.48,
      "Back to Nora"
     ],
     [
-     130.43,
+     135.19,
      "Remember"
     ]
    ],
@@ -132098,267 +132126,271 @@
    "burned": true
   },
   "2.4": {
-   "src": "media/mv/sc5/2-4.mp4",
+   "src": "media/mv/sc5/2-4.mp4?v=6493564",
    "poster": "media/mv/sc5/2-4_poster.jpg",
    "srt": "media/mv/sc5/2-4.srt",
-   "dur": 149.56,
+   "dur": 150.92,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.06,
+     2.86,
      "I'm Astro."
     ],
     [
-     4.12,
+     3.84,
      "Stage 5 Science."
     ],
     [
-     5.83,
+     5.41,
      "Lesson 2.4: Changing the pitch of sound."
     ],
     [
-     10.91,
+     10.13,
      "Jay lines up bottles with different amounts of water, and taps them."
     ],
     [
-     15.65,
+     15.11,
      "Ting!"
     ],
     [
-     16.0,
+     15.47,
      "Tong!"
     ],
     [
-     16.35,
+     15.84,
      "Each one sounds different!"
     ],
     [
-     18.72,
+     18.29,
      "How do we change pitch?"
     ],
     [
-     20.1,
+     19.7,
      "Let's find out."
     ],
     [
-     21.55,
+     21.17,
      "Let's remember."
     ],
     [
-     22.84,
+     22.33,
      "Soft materials absorb vibrations."
     ],
     [
-     26.22,
+     25.43,
      "Quick question."
     ],
     [
-     27.53,
+     26.51,
      "Does a sound get louder, or quieter, as you walk away?"
     ],
     [
-     35.8,
+     33.97,
      "Quieter!"
     ],
     [
-     37.19,
+     35.33,
+     "A plucked guitar string vibrates."
+    ],
+    [
+     37.96,
+     "Remember: faster vibrations make a higher pitch."
+    ],
+    [
+     42.33,
      "Your turn."
     ],
     [
-     37.83,
+     43.01,
      "How can you make a guitar string sound higher?"
     ],
     [
-     40.74,
+     46.15,
      "Pause the video and choose."
     ],
     [
-     43.85,
-     "Make it shorter, or tighter!"
-    ],
-    [
-     46.19,
-     "A guitar string can make a higher pitch in three ways."
-    ],
-    [
-     50.29,
+     49.39,
      "Make it shorter, by pressing it down."
     ],
     [
-     53.1,
-     "Make it tighter, by turning the peg."
+     52.3,
+     "Or tighter, by turning the peg."
     ],
     [
-     55.83,
-     "Or use a thinner string."
+     54.73,
+     "A thinner string is higher too."
     ],
     [
-     58.2,
-     "In a recorder or trumpet, air vibrates inside a tube."
+     57.71,
+     "In a recorder or a trumpet, air vibrates inside a tube."
     ],
     [
-     62.22,
+     61.96,
      "A short column of air makes a high note."
     ],
     [
-     65.25,
+     65.05,
      "A long column makes a low note."
     ],
     [
-     68.15,
+     67.99,
      "Watch me blow across my bottles."
     ],
     [
-     70.3,
+     70.42,
      "The one with the most water has the least air."
     ],
     [
-     73.4,
+     73.91,
      "Its tiny column of air gives the highest note!"
     ],
     [
-     77.05,
+     77.95,
      "Let's think together."
     ],
     [
-     78.54,
+     79.6,
      "A drummer tightens the drum skin."
     ],
     [
-     80.88,
+     82.18,
      "Will the pitch go up, or down?"
     ],
     [
-     83.0,
+     84.53,
      "Think with me."
     ],
     [
-     87.55,
+     89.18,
      "Up!"
     ],
     [
-     87.89,
+     89.53,
      "Tighter is higher."
     ],
     [
-     90.5,
+     92.2,
      "Your turn."
     ],
     [
-     91.35,
+     92.88,
      "Which bar on a xylophone makes the lowest note?"
     ],
     [
-     95.37,
+     96.06,
      "Pause the video and choose."
     ],
     [
-     99.07,
+     99.29,
      "The longest bar!"
     ],
     [
-     100.56,
+     100.67,
      "It vibrates most slowly."
     ],
     [
-     103.33,
+     103.28,
      "Kiko said: to make a higher note, loosen the guitar string."
     ],
     [
-     107.24,
+     107.49,
      "Can you spot the mistake?"
     ],
     [
-     112.45,
+     112.82,
      "A looser string vibrates more slowly."
     ],
     [
-     115.04,
+     115.42,
      "It makes a lower note."
     ],
     [
-     116.58,
+     116.96,
      "Tighten it to go higher!"
     ],
     [
-     118.81,
+     119.2,
      "Musicians tune their instruments before a concert, tightening or loosening each string until the pitch is just right."
     ],
     [
-     127.29,
+     127.0,
      "So Jay's bottles each had a different amount of water, so each one made a different pitch."
     ],
     [
-     132.63,
+     133.32,
      "Music!"
     ],
     [
-     133.53,
+     134.29,
      "Let's remember."
     ],
     [
-     134.71,
+     135.47,
      "Shorter, tighter or thinner makes a higher pitch."
     ],
     [
-     139.12,
+     139.87,
      "Longer or looser makes a lower pitch."
     ],
     [
-     142.59,
+     143.2,
      "Well done, shining star! Now practise lesson 2.4 on Camday."
     ]
    ],
    "times": {
-    "v24a": 42.8,
-    "v24b": 98.02
+    "v24a": 48.34,
+    "v24b": 98.24
    },
    "chapters": [
     [
-     10.66,
+     9.88,
      "Bottle band"
     ],
     [
-     21.3,
-     "Sound insulators"
+     18.04,
+     "Why?"
     ],
     [
-     36.95,
+     20.92,
+     "Insulators"
+    ],
+    [
+     35.08,
      "Strings"
     ],
     [
-     57.95,
-     "Air in tubes"
+     57.46,
+     "Air in a tube"
     ],
     [
-     67.9,
+     67.74,
      "Watch me"
     ],
     [
-     76.8,
+     77.7,
      "Together"
     ],
     [
-     90.25,
+     91.95,
      "Your turn"
     ],
     [
-     103.08,
+     103.03,
      "Spot the mistake"
     ],
     [
-     118.56,
+     118.95,
      "In real life"
     ],
     [
-     127.04,
-     "Back to the band"
+     126.75,
+     "Back to Jay"
     ],
     [
-     133.28,
+     134.04,
      "Remember"
     ]
    ],
@@ -132366,263 +132398,259 @@
    "burned": true
   },
   "3.1": {
-   "src": "media/mv/sc5/3-1.mp4",
+   "src": "media/mv/sc5/3-1.mp4?v=7259052",
    "poster": "media/mv/sc5/3-1_poster.jpg",
    "srt": "media/mv/sc5/3-1.srt",
-   "dur": 147.48,
+   "dur": 146.0,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.52,
+     3.27,
      "I'm Astro."
     ],
     [
-     4.79,
+     4.43,
      "Stage 5 Science."
     ],
     [
-     6.82,
+     6.28,
      "Lesson 3.1: Gases."
     ],
     [
-     9.91,
+     9.17,
      "Dad opens a pizza box in the kitchen."
     ],
     [
-     12.54,
+     12.02,
      "A few seconds later, Ella smells it in the living room."
     ],
     [
-     16.45,
+     16.25,
      "Yum!"
     ],
     [
-     17.28,
+     17.11,
      "How did the smell get there?"
     ],
     [
-     19.16,
+     18.94,
      "Let's find out."
     ],
     [
-     20.71,
+     20.47,
      "Let's remember."
     ],
     [
-     22.13,
+     21.62,
      "Sound is made by vibrations."
     ],
     [
-     25.34,
+     24.31,
      "Quick question."
     ],
     [
-     26.5,
+     25.64,
      "Which is the best sound insulator: foam, or metal?"
     ],
     [
-     33.92,
+     33.65,
      "Foam!"
     ],
     [
-     35.22,
-     "Your turn."
-    ],
-    [
-     35.96,
-     "Why does a gas spread out to fill its container?"
-    ],
-    [
-     39.56,
-     "Pause the video and choose."
-    ],
-    [
-     42.98,
-     "Its particles are far apart and move fast in all directions!"
-    ],
-    [
-     48.04,
+     34.86,
      "Everything is made of tiny particles."
     ],
     [
-     50.77,
-     "In a solid, they are packed tightly."
+     37.48,
+     "In a solid, they are packed tightly, and can only wiggle on the spot."
     ],
     [
-     53.43,
-     "In a liquid, they slide past each other."
+     42.92,
+     "In a liquid, they are close together, but slide past each other."
     ],
     [
-     56.39,
-     "In a gas, they are far apart, and zoom about in every direction."
-    ],
-    [
-     61.68,
-     "Air is a mix of gases."
-    ],
-    [
-     63.28,
-     "We breathe in oxygen."
-    ],
-    [
-     64.81,
-     "Every living thing needs it."
-    ],
-    [
-     66.85,
-     "Helium is lighter than air, so helium balloons float!"
-    ],
-    [
-     71.26,
-     "Watch me weigh a flat football."
-    ],
-    [
-     73.84,
-     "Then I pump it full of air, and weigh it again."
-    ],
-    [
-     77.74,
-     "It's heavier!"
-    ],
-    [
-     78.82,
-     "Air has mass."
-    ],
-    [
-     80.45,
-     "Let's think together."
-    ],
-    [
-     82.09,
-     "Pour water onto dry soil."
-    ],
-    [
-     84.03,
-     "Bubbles rise up!"
-    ],
-    [
-     85.28,
-     "What was hiding in the soil?"
-    ],
-    [
-     87.46,
-     "Think with me."
-    ],
-    [
-     92.1,
-     "Air!"
-    ],
-    [
-     93.18,
+     47.59,
      "Your turn."
     ],
     [
-     93.96,
-     "Which gas do we breathe out?"
+     48.38,
+     "Why does a gas spread out to fill its container?"
     ],
     [
-     96.14,
+     52.16,
      "Pause the video and choose."
     ],
     [
-     99.64,
+     55.68,
+     "Its particles are far apart, and move fast in all directions!"
+    ],
+    [
+     60.74,
+     "Air is a mix of gases."
+    ],
+    [
+     62.36,
+     "We breathe in oxygen."
+    ],
+    [
+     63.91,
+     "Every living thing needs it."
+    ],
+    [
+     66.53,
+     "Helium is lighter than air, so helium balloons float up!"
+    ],
+    [
+     70.47,
+     "Watch me weigh a flat football."
+    ],
+    [
+     72.67,
+     "Then I pump it full of air, and weigh it again."
+    ],
+    [
+     76.01,
+     "It's heavier!"
+    ],
+    [
+     76.93,
+     "Air has mass."
+    ],
+    [
+     78.4,
+     "Let's think together."
+    ],
+    [
+     80.27,
+     "Pour water onto dry soil."
+    ],
+    [
+     82.5,
+     "Bubbles rise up!"
+    ],
+    [
+     83.93,
+     "What was hiding in the soil?"
+    ],
+    [
+     86.43,
+     "Think with me."
+    ],
+    [
+     91.23,
+     "Air!"
+    ],
+    [
+     92.39,
+     "Your turn."
+    ],
+    [
+     93.11,
+     "Which gas do we breathe out?"
+    ],
+    [
+     95.13,
+     "Pause the video and choose."
+    ],
+    [
+     98.48,
      "Carbon dioxide!"
     ],
     [
-     100.72,
+     99.72,
      "It also makes the bubbles in fizzy drinks."
     ],
     [
-     104.29,
+     103.76,
      "Kiko said: an empty bottle has nothing inside."
     ],
     [
-     107.55,
+     106.96,
      "Can you spot the mistake?"
     ],
     [
-     112.87,
+     112.25,
      "It is full of air!"
     ],
     [
-     114.81,
+     113.71,
      "Air is a gas, and it is real stuff."
     ],
     [
-     119.13,
+     117.08,
      "Divers carry tanks of air, so they can breathe under water."
     ],
     [
-     123.5,
+     121.47,
      "So the smelly gas particles zoomed out of the box, and spread through the air to Ella's nose!"
     ],
     [
-     129.8,
+     128.08,
      "Let's remember."
     ],
     [
-     130.95,
+     129.15,
      "Gas particles are far apart and move fast, so gases spread out."
     ],
     [
-     136.33,
+     134.2,
      "We breathe in oxygen, and breathe out carbon dioxide."
     ],
     [
-     140.51,
+     138.5,
      "Well done, shining star! Now practise lesson 3.1 on Camday."
     ]
    ],
    "times": {
-    "v31a": 41.93,
-    "v31b": 98.59
+    "v31a": 54.63,
+    "v31b": 97.43
    },
    "chapters": [
     [
-     9.65,
+     8.92,
      "Pizza!"
     ],
     [
-     20.46,
+     20.22,
      "Sound"
     ],
     [
-     34.97,
+     34.6,
      "Particles"
     ],
     [
-     61.42,
+     60.49,
      "Gases in air"
     ],
     [
-     71.01,
+     70.22,
      "Watch me"
     ],
     [
-     80.2,
+     78.15,
      "Together"
     ],
     [
-     92.93,
+     92.14,
      "Your turn"
     ],
     [
-     104.04,
+     103.51,
      "Spot the mistake"
     ],
     [
-     118.88,
+     116.83,
      "In real life"
     ],
     [
-     123.25,
+     121.22,
      "Back to the pizza"
     ],
     [
-     129.55,
+     127.83,
      "Remember"
     ]
    ],
@@ -132630,275 +132658,275 @@
    "burned": true
   },
   "3.2": {
-   "src": "media/mv/sc5/3-2.mp4",
+   "src": "media/mv/sc5/3-2.mp4?v=7968971",
    "poster": "media/mv/sc5/3-2_poster.jpg",
    "srt": "media/mv/sc5/3-2.srt",
-   "dur": 151.16,
+   "dur": 151.8,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.99,
+     3.16,
      "I'm Astro."
     ],
     [
-     4.03,
+     4.27,
      "Stage 5 Science."
     ],
     [
-     5.69,
+     6.05,
      "Lesson 3.2: Properties of water."
     ],
     [
-     9.81,
+     10.41,
      "Hassan takes an ice lolly out into the sunshine."
     ],
     [
-     12.81,
+     13.55,
      "Drip, drip!"
     ],
     [
-     13.5,
+     14.27,
      "Soon there's a sticky puddle."
     ],
     [
-     15.86,
+     16.71,
      "When does ice melt?"
     ],
     [
-     17.49,
+     18.48,
      "Let's find out."
     ],
     [
-     19.32,
+     20.43,
      "Let's remember."
     ],
     [
-     20.41,
+     21.47,
      "Gas particles are far apart and spread out."
     ],
     [
-     24.08,
+     25.03,
      "Quick question."
     ],
     [
-     25.29,
+     26.13,
      "Which gas do we breathe in?"
     ],
     [
-     31.02,
+     31.67,
      "Oxygen!"
     ],
     [
-     32.35,
+     33.17,
      "Water comes in all three states."
     ],
     [
-     35.1,
+     36.07,
      "Solid ice."
     ],
     [
-     35.96,
+     36.98,
      "Liquid water."
     ],
     [
-     37.08,
+     38.16,
      "And an invisible gas called water vapour."
     ],
     [
-     41.15,
+     42.42,
      "Ice melts at one special temperature."
     ],
     [
-     44.11,
+     45.88,
      "Can you guess it?"
     ],
     [
-     45.47,
+     47.47,
      "Pause the video and choose."
     ],
     [
-     49.03,
+     51.39,
      "Zero degrees Celsius!"
     ],
     [
-     50.8,
+     53.07,
      "Water freezes at zero degrees, too."
     ],
     [
-     54.3,
+     56.41,
      "Melting and freezing can go back and forth."
     ],
     [
-     57.47,
+     59.25,
      "Melt the lolly, then freeze it again."
     ],
     [
-     60.21,
+     61.7,
      "These are reversible changes."
     ],
     [
-     62.9,
+     64.16,
      "Watch me drop an ice cube into a glass of water."
     ],
     [
-     66.81,
+     67.13,
      "It floats!"
     ],
     [
-     67.62,
+     67.75,
      "Most solids sink in their own liquid, but ice floats."
     ],
     [
-     72.49,
+     71.58,
      "Let's think together."
     ],
     [
-     73.92,
+     72.91,
      "A pond freezes on top in winter."
     ],
     [
-     76.1,
+     74.95,
      "Can fish still swim underneath?"
     ],
     [
-     78.22,
+     76.92,
      "Think with me."
     ],
     [
-     82.72,
+     81.36,
      "Yes!"
     ],
     [
-     83.08,
+     81.7,
      "The ice is like a lid, and the water below stays liquid."
     ],
     [
-     88.64,
+     86.95,
      "Your turn."
     ],
     [
-     89.41,
+     87.7,
      "Water in a kettle gets hotter and hotter, until big bubbles form."
     ],
     [
-     94.45,
+     92.59,
      "At what temperature does water boil?"
     ],
     [
-     97.24,
+     95.29,
      "Pause the video and choose."
     ],
     [
-     100.74,
+     98.72,
      "One hundred degrees Celsius!"
     ],
     [
-     102.86,
+     100.98,
      "The bubbles are water vapour."
     ],
     [
-     105.61,
+     103.87,
      "Kiko said: the white cloud from a kettle is water vapour."
     ],
     [
-     109.33,
+     107.72,
      "Can you spot the mistake?"
     ],
     [
-     114.51,
+     112.96,
      "Water vapour is invisible!"
     ],
     [
-     116.49,
+     115.2,
      "The white cloud is tiny drops of water, cooling down in the air."
     ],
     [
-     121.9,
+     121.28,
      "Always ask an adult near a kettle."
     ],
     [
-     124.22,
+     124.01,
      "Steam can burn!"
     ],
     [
-     125.79,
+     125.77,
      "So the sunshine was much warmer than zero degrees."
     ],
     [
-     129.96,
+     129.74,
      "The ice lolly melted into a liquid."
     ],
     [
-     132.87,
+     132.51,
      "Drip, drip!"
     ],
     [
-     134.34,
+     133.94,
      "Let's remember."
     ],
     [
-     135.59,
+     135.21,
      "Ice melts, and water freezes, at zero degrees Celsius."
     ],
     [
-     140.66,
+     140.33,
      "Water boils at one hundred degrees Celsius."
     ],
     [
-     144.33,
+     144.02,
      "Well done, shining star! Now practise lesson 3.2 on Camday."
     ]
    ],
    "times": {
-    "v32a": 47.98,
-    "v32b": 99.69
+    "v32a": 50.34,
+    "v32b": 97.67
    },
    "chapters": [
     [
-     9.56,
+     10.16,
      "Ice lolly"
     ],
     [
-     19.07,
+     20.18,
      "Gases"
     ],
     [
-     32.09,
+     32.92,
      "Three states"
     ],
     [
-     54.05,
+     56.16,
      "Reversible"
     ],
     [
-     62.65,
+     63.91,
      "Watch me"
     ],
     [
-     72.24,
+     71.33,
      "Together"
     ],
     [
-     88.39,
+     86.7,
      "Your turn"
     ],
     [
-     105.36,
+     103.62,
      "Spot the mistake"
     ],
     [
-     121.65,
+     121.03,
      "In real life"
     ],
     [
-     125.54,
+     125.52,
      "Back to the lolly"
     ],
     [
-     134.09,
+     133.69,
      "Remember"
     ]
    ],

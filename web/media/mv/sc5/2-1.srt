@@ -1,207 +1,219 @@
 1
-00:00:00,600 --> 00:00:03,800
+00:00:00,600 --> 00:00:02,980
 You are a shining star!
 
 2
-00:00:03,850 --> 00:00:05,210
+00:00:03,030 --> 00:00:04,040
 I'm Astro.
 
 3
-00:00:05,260 --> 00:00:07,480
+00:00:04,090 --> 00:00:05,730
 Stage 5 Science.
 
 4
-00:00:07,530 --> 00:00:12,800
+00:00:05,780 --> 00:00:09,910
 Lesson 2.1: How sounds are made.
 
 5
-00:00:12,850 --> 00:00:16,540
+00:00:09,960 --> 00:00:12,880
 Mo puts some rice on a drum, and hits it.
 
 6
-00:00:16,590 --> 00:00:17,000
+00:00:12,930 --> 00:00:13,240
 Boom!
 
 7
-00:00:17,050 --> 00:00:20,010
+00:00:13,290 --> 00:00:15,750
 The rice jumps up and down!
 
 8
-00:00:20,060 --> 00:00:21,880
+00:00:15,800 --> 00:00:17,080
 Why does the rice jump?
 
 9
-00:00:21,930 --> 00:00:23,650
+00:00:17,130 --> 00:00:18,490
 Let's find out.
 
 10
-00:00:23,700 --> 00:00:25,070
+00:00:18,540 --> 00:00:19,940
 Let's remember.
 
 11
-00:00:25,120 --> 00:00:28,270
+00:00:19,990 --> 00:00:23,190
 A force is a push or a pull.
 
 12
-00:00:28,320 --> 00:00:29,160
+00:00:23,240 --> 00:00:24,140
 Quick question.
 
 13
-00:00:29,210 --> 00:00:35,190
+00:00:24,190 --> 00:00:30,330
 What force pulls things down to the Earth?
 
 14
-00:00:35,240 --> 00:00:36,470
+00:00:30,380 --> 00:00:31,640
 Gravity!
 
 15
-00:00:36,520 --> 00:00:39,180
+00:00:31,690 --> 00:00:34,470
 Put your hand on your throat, and hum.
 
 16
-00:00:39,230 --> 00:00:41,120
+00:00:34,520 --> 00:00:36,490
 Can you feel a tickly buzz?
 
 17
-00:00:41,170 --> 00:00:45,890
+00:00:36,540 --> 00:00:41,440
 Your voice box is moving backwards and forwards, very fast.
 
 18
-00:00:45,940 --> 00:00:52,790
+00:00:41,490 --> 00:00:48,930
 A guitar string, a bell, a drum skin: they all move like this when they make a sound.
 
 19
-00:00:52,840 --> 00:00:53,590
+00:00:48,980 --> 00:00:49,720
 Your turn.
 
 20
-00:00:53,640 --> 00:00:56,230
+00:00:49,770 --> 00:00:52,310
 What must happen to make a sound?
 
 21
-00:00:56,280 --> 00:00:59,790
+00:00:52,360 --> 00:00:55,830
 Pause the video and choose.
 
 22
-00:00:59,840 --> 00:01:01,390
+00:00:55,880 --> 00:00:57,510
 Something must vibrate!
 
 23
-00:01:01,440 --> 00:01:05,720
+00:00:57,560 --> 00:01:02,020
 That fast back and forth movement is called vibration.
 
 24
-00:01:05,770 --> 00:01:10,550
+00:01:02,070 --> 00:01:06,320
 The vibrations pass from the drum, through the air, into your ear.
 
 25
-00:01:10,600 --> 00:01:13,470
-Sound needs something to travel through.
+00:01:06,370 --> 00:01:11,030
+Air particles bump into each other, passing the vibration along.
 
 26
-00:01:13,520 --> 00:01:18,050
-In space, there is no air, so there is no sound at all!
+00:01:11,080 --> 00:01:14,090
+Sound needs something to travel through.
 
 27
-00:01:18,100 --> 00:01:22,530
-Watch me put my ear on a table, and tap the other end.
+00:01:14,140 --> 00:01:18,840
+In space, there is no air, so there is no sound at all!
 
 28
-00:01:22,580 --> 00:01:23,270
-Tap, tap!
+00:01:18,890 --> 00:01:23,050
+Watch me put my ear on a table, and tap the other end.
 
 29
-00:01:23,320 --> 00:01:25,900
-I hear it loud and clear.
+00:01:23,100 --> 00:01:23,750
+Tap, tap!
 
 30
-00:01:25,950 --> 00:01:27,330
-Let's think together.
+00:01:23,800 --> 00:01:25,690
+I hear it loud and clear.
 
 31
-00:01:27,380 --> 00:01:30,750
-Whales sing songs that other whales hear far away.
+00:01:25,740 --> 00:01:29,440
+The sound travels through the solid wood.
 
 32
-00:01:30,800 --> 00:01:33,140
-What does the sound travel through?
+00:01:29,490 --> 00:01:30,810
+Let's think together.
 
 33
-00:01:33,190 --> 00:01:37,640
-Think with me.
+00:01:30,860 --> 00:01:34,090
+Whales sing songs that other whales hear far away.
 
 34
-00:01:37,690 --> 00:01:38,860
-Water!
+00:01:34,140 --> 00:01:36,380
+What does the sound travel through?
 
 35
-00:01:38,910 --> 00:01:39,610
-Your turn.
+00:01:36,430 --> 00:01:40,850
+Think with me.
 
 36
-00:01:39,660 --> 00:01:42,070
-Can sound travel through a solid?
+00:01:40,900 --> 00:01:41,330
+Water!
 
 37
-00:01:42,120 --> 00:01:45,490
-Pause the video and choose.
+00:01:41,380 --> 00:01:44,600
+Sound travels through liquids too.
 
 38
-00:01:45,540 --> 00:01:45,820
-Yes!
+00:01:44,650 --> 00:01:45,390
+Your turn.
 
 39
-00:01:45,870 --> 00:01:50,930
-Sound travels well through solids like wood and metal.
+00:01:45,440 --> 00:01:48,030
+Can sound travel through a solid?
 
 40
-00:01:50,980 --> 00:01:54,620
-Kiko said: astronauts can shout to each other on the Moon.
+00:01:48,080 --> 00:01:51,580
+Pause the video and choose.
 
 41
-00:01:54,670 --> 00:01:59,760
-Can you spot the mistake?
+00:01:51,630 --> 00:01:51,910
+Yes!
 
 42
-00:01:59,810 --> 00:02:03,320
-There is no air on the Moon to carry the vibrations.
+00:01:51,960 --> 00:01:56,830
+Sound travels well through solids like wood and metal.
 
 43
-00:02:03,370 --> 00:02:05,390
-Astronauts use radios!
+00:01:56,880 --> 00:02:00,730
+Kiko said: astronauts can shout to each other on the Moon.
 
 44
-00:02:05,440 --> 00:02:08,560
-Doctors use a stethoscope to listen to your heart.
+00:02:00,780 --> 00:02:05,970
+Can you spot the mistake?
 
 45
-00:02:08,610 --> 00:02:11,910
-The sound travels up the tube to their ears.
+00:02:06,020 --> 00:02:09,720
+There is no air on the Moon to carry the vibrations.
 
 46
-00:02:11,960 --> 00:02:15,870
-So the drum skin vibrated, and made the rice jump.
+00:02:09,770 --> 00:02:11,860
+Astronauts use radios!
 
 47
-00:02:15,920 --> 00:02:20,150
-The vibrations travelled through the air to Mo's ears.
+00:02:11,910 --> 00:02:15,250
+Doctors use a stethoscope to listen to your heart.
 
 48
-00:02:20,200 --> 00:02:21,100
-Boom!
+00:02:15,300 --> 00:02:18,850
+The sound travels up the tube, to their ears.
 
 49
-00:02:21,150 --> 00:02:22,150
-Let's remember.
+00:02:18,900 --> 00:02:22,640
+So the drum skin vibrated, and made the rice jump.
 
 50
-00:02:22,200 --> 00:02:25,710
-Every sound is made by something vibrating.
+00:02:22,690 --> 00:02:26,800
+The vibrations travelled through the air, to Mo's ears.
 
 51
-00:02:25,760 --> 00:02:31,700
-Sound travels through gases, liquids and solids, but not through empty space.
+00:02:26,850 --> 00:02:27,730
+Boom!
 
 52
-00:02:31,750 --> 00:02:39,190
+00:02:27,780 --> 00:02:28,800
+Let's remember.
+
+53
+00:02:28,850 --> 00:02:32,410
+Every sound is made by something vibrating.
+
+54
+00:02:32,460 --> 00:02:38,740
+Sound travels through gases, liquids and solids, but not through empty space.
+
+55
+00:02:38,790 --> 00:02:45,230
 Well done, shining star! Now practise lesson 2.1 on Camday.
