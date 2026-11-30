@@ -153,3 +153,30 @@ def stick():
     sun = lambda p, x, y: f'<g data-p="{p}"><circle cx="{x}" cy="{y}" r="28" fill="{YEL}" stroke="#FFB000" stroke-width="4"/></g>'
     return svgv("0 0 480 320", f'''<path d="M0 278 H480" stroke="{INK}" stroke-width="4"/><rect x="232" y="120" width="16" height="152" rx="4" fill="#B98B5E" {SW}/>
       {sun("sunM", 40, 210)}{sh("shM", 240, 450)}{sun("sunN", 240, 50)}{sh("shN", 240, 275)}{sun("sunE", 440, 210)}{sh("shE", 240, 30)}''')
+
+
+# ---------- shadow size and how much light gets through (Stage 3 Unit 3) ----------
+def puppet():
+    """a torch (left), a teddy (`toy`, slides left/right) and a wall (right) with its shadow (`sh`, grows and shrinks); light edges e0/e1"""
+    return svgv("0 0 480 320", f'''<rect x="430" y="20" width="30" height="280" fill="#E9E2D3" {SW}/>
+      <text x="40" y="180" font-size="60" text-anchor="middle">🔦</text>
+      <path d="M78 160 L430 60 L430 260 Z" fill="{YEL}" opacity=".18"/>
+      <g data-p="sh" data-o="50% 50%"><ellipse cx="430" cy="160" rx="10" ry="55" fill="#3B4252"/></g>
+      <g data-p="toy"><text x="250" y="186" font-size="64" text-anchor="middle">🧸</text></g>''')
+
+
+def toy_to(art_id, dx, scale, dur=1.2, **k):
+    """slide the toy by dx and stretch its shadow to `scale`"""
+    from maths_video.prim import PA
+    return [PA(art_id, "toy", [{"transform": "translateX(0)"}, {"transform": f"translateX({dx}px)"}], dur, fill="both", **k),
+            PA(art_id, "sh", [{"transform": "scale(1)"}, {"transform": f"scale(1,{scale})"}], dur, fill="both", nopoint=True, **k)]
+
+
+def through():
+    """three torches shine at glass (transparent: beam goes on, bT), tissue (translucent: faint beam, bL) and wood (opaque: no beam);
+    panels pT, pL, pO with labels lT, lL, lO"""
+    row = lambda y, p, fill_, beam, lab: (f'<text x="30" y="{y + 18}" font-size="40" text-anchor="middle">🔦</text><path d="M58 {y} L200 {y}" stroke="{YEL}" stroke-width="16" stroke-linecap="round" opacity=".85"/>'
+                                          f'<g data-p="p{p}"><rect x="200" y="{y - 40}" width="26" height="80" fill="{fill_}" {SW}/></g>{beam}<g data-p="l{p}">{label(250, y + 64, lab, size=19, anchor="start")}</g>')
+    return svgv("0 0 480 330", row(55, "T", "#DDEFFB", f'<g data-p="bT"><path d="M226 55 L460 55" stroke="{YEL}" stroke-width="16" stroke-linecap="round" opacity=".85"/></g>', "glass: transparent")
+                + row(160, "L", "#F7F2EA", f'<g data-p="bL"><path d="M226 160 L460 160" stroke="{YEL}" stroke-width="16" stroke-linecap="round" opacity=".3"/></g>', "tissue: translucent")
+                + row(265, "O", "#B98B5E", "", "wood: opaque"))
