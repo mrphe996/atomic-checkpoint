@@ -160,7 +160,8 @@ def music(level, secs):
             for (let i = 0; i < d.length; i++) o[i] = Math.max(-1, Math.min(1, d[i])) * 32767;
             let s = ''; const u = new Uint8Array(o.buffer); for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }})()""")
         br.close()
-    raw = base64.b64decode(b64); open(f, "wb").write(raw); return raw
+    raw = base64.b64decode(b64); open(f + f".{os.getpid()}", "wb").write(raw); os.replace(f + f".{os.getpid()}", f)   # atomic: parallel renders read this cache
+    return raw
 
 
 def mix_music(voice, level):
