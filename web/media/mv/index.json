@@ -149468,10 +149468,518 @@
    "burned": true
   },
   "6.3": {
-   "src": "media/mv/sc4/6-3.mp4",
+   "src": "media/mv/sc4/6-3.mp4?v=5092468",
    "poster": "media/mv/sc4/6-3_poster.jpg",
    "srt": "media/mv/sc4/6-3.srt",
-   "dur": 87.6,
+   "dur": 87.44,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.63,
+     "I'm Captain Shelly."
+    ],
+    [
+     2.49,
+     "Stage 4 Science."
+    ],
+    [
+     3.2,
+     "Lesson 6.3: Using conductors and insulators."
+    ],
+    [
+     5.98,
+     "Ben looks at a plug."
+    ],
+    [
+     6.83,
+     "The pins are shiny metal."
+    ],
+    [
+     7.9,
+     "The case is plastic."
+    ],
+    [
+     8.75,
+     "Why two materials?"
+    ],
+    [
+     10.06,
+     "Let's find out."
+    ],
+    [
+     11.95,
+     "Let's remember."
+    ],
+    [
+     12.59,
+     "Water can conduct electricity."
+    ],
+    [
+     14.41,
+     "Quick question."
+    ],
+    [
+     15.03,
+     "Should you touch a switch with wet hands?"
+    ],
+    [
+     20.28,
+     "No!"
+    ],
+    [
+     21.49,
+     "Metal is a conductor, so electricity flows through the pins."
+    ],
+    [
+     24.01,
+     "And what about the plastic case?"
+    ],
+    [
+     25.9,
+     "Your turn."
+    ],
+    [
+     26.32,
+     "Why is the outside of a plug made of plastic?"
+    ],
+    [
+     28.21,
+     "Pause the video and choose."
+    ],
+    [
+     30.74,
+     "Plastic is an insulator, so it keeps us safe!"
+    ],
+    [
+     33.22,
+     "Cut a wire open."
+    ],
+    [
+     33.89,
+     "Inside, there is a thin copper core."
+    ],
+    [
+     35.39,
+     "Outside, there is a plastic coat."
+    ],
+    [
+     37.31,
+     "Watch me look at an electrician's screwdriver."
+    ],
+    [
+     39.22,
+     "The tip is metal, to turn screws."
+    ],
+    [
+     40.59,
+     "The handle is thick rubber, to keep her hand safe."
+    ],
+    [
+     43.21,
+     "Let's think together."
+    ],
+    [
+     44.07,
+     "Should a light switch cover be metal, or plastic?"
+    ],
+    [
+     46.07,
+     "Think with me."
+    ],
+    [
+     50.19,
+     "Plastic!"
+    ],
+    [
+     50.64,
+     "It keeps fingers safe."
+    ],
+    [
+     52.42,
+     "Your turn."
+    ],
+    [
+     52.84,
+     "Which part of a wire is the conductor?"
+    ],
+    [
+     54.42,
+     "Pause the video and choose."
+    ],
+    [
+     56.94,
+     "The metal inside!"
+    ],
+    [
+     58.77,
+     "Kiko said: let's make the wire's coat out of metal, so it is stronger."
+    ],
+    [
+     61.61,
+     "Can you spot the mistake?"
+    ],
+    [
+     66.17,
+     "A metal coat would let electricity reach your hand."
+    ],
+    [
+     68.3,
+     "The coat must be an insulator!"
+    ],
+    [
+     70.11,
+     "Electricians wear rubber gloves and boots for extra safety."
+    ],
+    [
+     73.16,
+     "So the plug's metal pins carry the electricity, and the plastic case keeps Ben safe!"
+    ],
+    [
+     77.24,
+     "Let's remember."
+    ],
+    [
+     77.9,
+     "Conductors carry electricity, like metal wires."
+    ],
+    [
+     80.51,
+     "Insulators keep us safe, like plastic and rubber."
+    ],
+    [
+     83.08,
+     "Well done, shining star! Now practise lesson 6.3 on Camday."
+    ]
+   ],
+   "times": {
+    "v63a": 29.69,
+    "v63b": 55.89
+   },
+   "chapters": [
+    [
+     5.73,
+     "The plug"
+    ],
+    [
+     11.7,
+     "Water and electricity"
+    ],
+    [
+     21.24,
+     "The right job"
+    ],
+    [
+     32.97,
+     "Inside a wire"
+    ],
+    [
+     37.06,
+     "Watch me"
+    ],
+    [
+     42.96,
+     "Together"
+    ],
+    [
+     52.17,
+     "Your turn"
+    ],
+    [
+     58.52,
+     "Spot the mistake"
+    ],
+    [
+     69.86,
+     "In real life"
+    ],
+    [
+     72.91,
+     "Back to the plug"
+    ],
+    [
+     76.99,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.4": {
+   "src": "media/mv/sc4/6-4.mp4?v=4440000",
+   "poster": "media/mv/sc4/6-4_poster.jpg",
+   "srt": "media/mv/sc4/6-4.srt",
+   "dur": 84.8,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.66,
+     "I'm Captain Shelly."
+    ],
+    [
+     2.53,
+     "Stage 4 Science."
+    ],
+    [
+     3.26,
+     "Lesson 6.4: Switches."
+    ],
+    [
+     5.03,
+     "Ding dong!"
+    ],
+    [
+     5.47,
+     "Ava presses the doorbell."
+    ],
+    [
+     6.56,
+     "When she lets go, it stops."
+    ],
+    [
+     8.29,
+     "How do we turn things on and off?"
+    ],
+    [
+     9.69,
+     "Let's find out."
+    ],
+    [
+     10.88,
+     "Let's remember."
+    ],
+    [
+     11.54,
+     "Plastic is an insulator."
+    ],
+    [
+     12.59,
+     "It keeps us safe."
+    ],
+    [
+     13.89,
+     "Quick question."
+    ],
+    [
+     14.53,
+     "Which part of a wire is the conductor?"
+    ],
+    [
+     19.73,
+     "The metal inside!"
+    ],
+    [
+     21.58,
+     "A switch is a component that opens or closes a circuit."
+    ],
+    [
+     23.88,
+     "When it is closed, the loop is complete."
+    ],
+    [
+     25.55,
+     "Electricity flows."
+    ],
+    [
+     26.3,
+     "The bulb is on!"
+    ],
+    [
+     27.48,
+     "Your turn."
+    ],
+    [
+     27.88,
+     "When a switch is open, is the bulb on, or off?"
+    ],
+    [
+     29.71,
+     "Pause the video and choose."
+    ],
+    [
+     32.18,
+     "Off!"
+    ],
+    [
+     32.39,
+     "An open switch makes a gap."
+    ],
+    [
+     34.35,
+     "Closed: on."
+    ],
+    [
+     34.85,
+     "Open: off."
+    ],
+    [
+     35.31,
+     "Closed: on again!"
+    ],
+    [
+     36.63,
+     "Watch me make a switch with two drawing pins and a paper clip."
+    ],
+    [
+     39.13,
+     "Touch the clip to both pins: on."
+    ],
+    [
+     40.42,
+     "Lift it up: off!"
+    ],
+    [
+     41.61,
+     "Let's think together."
+    ],
+    [
+     42.49,
+     "Ava presses the doorbell."
+    ],
+    [
+     43.53,
+     "Is the switch open, or closed?"
+    ],
+    [
+     44.79,
+     "Think with me."
+    ],
+    [
+     48.92,
+     "Closed!"
+    ],
+    [
+     49.36,
+     "The bell rings."
+    ],
+    [
+     50.84,
+     "Your turn."
+    ],
+    [
+     51.25,
+     "What does a switch do when you turn the light off?"
+    ],
+    [
+     53.33,
+     "Pause the video and choose."
+    ],
+    [
+     55.86,
+     "It makes a gap in the circuit!"
+    ],
+    [
+     58.07,
+     "Kiko said: turning off a switch takes out the battery."
+    ],
+    [
+     60.28,
+     "Can you spot the mistake?"
+    ],
+    [
+     64.86,
+     "The battery stays."
+    ],
+    [
+     65.61,
+     "The switch just opens a gap in the loop!"
+    ],
+    [
+     67.84,
+     "Switches save electricity."
+    ],
+    [
+     68.97,
+     "Turn lights off when you leave a room!"
+    ],
+    [
+     71.18,
+     "So Ava's press closes the switch: ding dong!"
+    ],
+    [
+     72.99,
+     "She lets go, the switch opens, and the bell stops."
+    ],
+    [
+     75.61,
+     "Let's remember."
+    ],
+    [
+     76.23,
+     "A closed switch completes the circuit."
+    ],
+    [
+     78.34,
+     "An open switch makes a gap."
+    ],
+    [
+     80.44,
+     "Well done, shining star! Now practise lesson 6.4 on Camday."
+    ]
+   ],
+   "times": {
+    "v64a": 31.13,
+    "v64b": 54.81
+   },
+   "chapters": [
+    [
+     4.78,
+     "Doorbell"
+    ],
+    [
+     10.63,
+     "Insulators"
+    ],
+    [
+     21.33,
+     "A switch"
+    ],
+    [
+     34.1,
+     "On and off"
+    ],
+    [
+     36.38,
+     "Watch me"
+    ],
+    [
+     41.36,
+     "Together"
+    ],
+    [
+     50.59,
+     "Your turn"
+    ],
+    [
+     57.82,
+     "Spot the mistake"
+    ],
+    [
+     67.59,
+     "In real life"
+    ],
+    [
+     70.92,
+     "Back to the doorbell"
+    ],
+    [
+     75.36,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.5": {
+   "src": "media/mv/sc4/6-5.mp4?v=5027062",
+   "poster": "media/mv/sc4/6-5_poster.jpg",
+   "srt": "media/mv/sc4/6-5.srt",
+   "dur": 84.92,
    "captions": [
     [
      0.6,
@@ -149487,724 +149995,220 @@
     ],
     [
      3.26,
-     "Lesson 6.3: Using conductors and insulators."
-    ],
-    [
-     6.07,
-     "Ben looks at a plug."
-    ],
-    [
-     6.93,
-     "The pins are shiny metal."
-    ],
-    [
-     7.99,
-     "The case is plastic."
-    ],
-    [
-     8.85,
-     "Why two materials?"
-    ],
-    [
-     10.17,
-     "Let's find out."
-    ],
-    [
-     11.83,
-     "Let's remember."
-    ],
-    [
-     12.5,
-     "Water can conduct electricity."
-    ],
-    [
-     14.4,
-     "Quick question."
-    ],
-    [
-     15.01,
-     "Should you touch a switch with wet hands?"
-    ],
-    [
-     20.23,
-     "No!"
-    ],
-    [
-     21.31,
-     "Metal is a conductor, so electricity flows through the pins."
-    ],
-    [
-     23.81,
-     "And what about the plastic case?"
-    ],
-    [
-     25.69,
-     "Your turn."
-    ],
-    [
-     26.11,
-     "Why is the outside of a plug made of plastic?"
-    ],
-    [
-     28.01,
-     "Pause the video and choose."
-    ],
-    [
-     30.56,
-     "Plastic is an insulator, so it keeps us safe!"
-    ],
-    [
-     33.06,
-     "Cut a wire open."
-    ],
-    [
-     33.72,
-     "Inside, there is a thin copper core."
-    ],
-    [
-     35.23,
-     "Outside, there is a plastic coat."
-    ],
-    [
-     37.16,
-     "Watch me look at an electrician's screwdriver."
-    ],
-    [
-     39.07,
-     "The tip is metal, to turn screws."
-    ],
-    [
-     40.44,
-     "The handle is thick rubber, to keep her hand safe."
-    ],
-    [
-     43.07,
-     "Let's think together."
-    ],
-    [
-     43.95,
-     "Should a light switch cover be metal, or plastic?"
-    ],
-    [
-     45.98,
-     "Think with me."
-    ],
-    [
-     50.12,
-     "Plastic!"
-    ],
-    [
-     50.59,
-     "It keeps fingers safe."
-    ],
-    [
-     52.43,
-     "Your turn."
-    ],
-    [
-     52.86,
-     "Which part of a wire is the conductor?"
-    ],
-    [
-     54.47,
-     "Pause the video and choose."
-    ],
-    [
-     57.01,
-     "The metal inside!"
-    ],
-    [
-     58.87,
-     "Kiko said: let's make the wire's coat out of metal, so it is stronger."
-    ],
-    [
-     61.64,
-     "Can you spot the mistake?"
-    ],
-    [
-     66.18,
-     "A metal coat would let electricity reach your hand."
-    ],
-    [
-     68.27,
-     "The coat must be an insulator!"
-    ],
-    [
-     70.05,
-     "Electricians wear rubber gloves and boots for extra safety."
-    ],
-    [
-     73.13,
-     "So the plug's metal pins carry the electricity, and the plastic case keeps Ben safe!"
-    ],
-    [
-     77.26,
-     "Let's remember."
-    ],
-    [
-     77.93,
-     "Conductors carry electricity, like metal wires."
-    ],
-    [
-     80.56,
-     "Insulators keep us safe, like plastic and rubber."
-    ],
-    [
-     83.28,
-     "Well done, shining star! Now practise lesson 6.3 on Camday."
-    ]
-   ],
-   "times": {
-    "v63a": 29.51,
-    "v63b": 55.96
-   },
-   "chapters": [
-    [
-     5.82,
-     "The plug"
-    ],
-    [
-     11.58,
-     "Water and electricity"
-    ],
-    [
-     21.06,
-     "The right job"
-    ],
-    [
-     32.8,
-     "Inside a wire"
-    ],
-    [
-     36.91,
-     "Watch me"
-    ],
-    [
-     42.82,
-     "Together"
-    ],
-    [
-     52.18,
-     "Your turn"
-    ],
-    [
-     58.62,
-     "Spot the mistake"
-    ],
-    [
-     69.8,
-     "In real life"
-    ],
-    [
-     72.88,
-     "Back to the plug"
-    ],
-    [
-     77.01,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "6.4": {
-   "src": "media/mv/sc4/6-4.mp4",
-   "poster": "media/mv/sc4/6-4_poster.jpg",
-   "srt": "media/mv/sc4/6-4.srt",
-   "dur": 84.44,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     1.67,
-     "I'm Captain Shelly."
-    ],
-    [
-     2.56,
-     "Stage 4 Science."
-    ],
-    [
-     3.31,
-     "Lesson 6.4: Switches."
-    ],
-    [
-     5.09,
-     "Ding dong!"
-    ],
-    [
-     5.52,
-     "Ava presses the doorbell."
-    ],
-    [
-     6.62,
-     "When she lets go, it stops."
-    ],
-    [
-     8.35,
-     "How do we turn things on and off?"
-    ],
-    [
-     9.72,
-     "Let's find out."
-    ],
-    [
-     10.89,
-     "Let's remember."
-    ],
-    [
-     11.55,
-     "Plastic is an insulator."
-    ],
-    [
-     12.6,
-     "It keeps us safe."
-    ],
-    [
-     13.89,
-     "Quick question."
-    ],
-    [
-     14.53,
-     "Which part of a wire is the conductor?"
-    ],
-    [
-     19.69,
-     "The metal inside!"
-    ],
-    [
-     21.42,
-     "A switch is a component that opens or closes a circuit."
-    ],
-    [
-     23.67,
-     "When it is closed, the loop is complete."
-    ],
-    [
-     25.3,
-     "Electricity flows."
-    ],
-    [
-     26.03,
-     "The bulb is on!"
-    ],
-    [
-     27.19,
-     "Your turn."
-    ],
-    [
-     27.59,
-     "When a switch is open, is the bulb on, or off?"
-    ],
-    [
-     29.41,
-     "Pause the video and choose."
-    ],
-    [
-     31.89,
-     "Off!"
-    ],
-    [
-     32.11,
-     "An open switch makes a gap."
-    ],
-    [
-     34.14,
-     "Closed: on."
-    ],
-    [
-     34.64,
-     "Open: off."
-    ],
-    [
-     35.09,
-     "Closed: on again!"
-    ],
-    [
-     36.4,
-     "Watch me make a switch with two drawing pins and a paper clip."
-    ],
-    [
-     38.84,
-     "Touch the clip to both pins: on."
-    ],
-    [
-     40.09,
-     "Lift it up: off!"
-    ],
-    [
-     41.27,
-     "Let's think together."
-    ],
-    [
-     42.14,
-     "Ava presses the doorbell."
-    ],
-    [
-     43.18,
-     "Is the switch open, or closed?"
-    ],
-    [
-     44.42,
-     "Think with me."
-    ],
-    [
-     48.55,
-     "Closed!"
-    ],
-    [
-     49.0,
-     "The bell rings."
-    ],
-    [
-     50.53,
-     "Your turn."
-    ],
-    [
-     50.95,
-     "What does a switch do when you turn the light off?"
-    ],
-    [
-     53.07,
-     "Pause the video and choose."
-    ],
-    [
-     55.61,
-     "It makes a gap in the circuit!"
-    ],
-    [
-     57.81,
-     "Kiko said: turning off a switch takes out the battery."
-    ],
-    [
-     60.04,
-     "Can you spot the mistake?"
-    ],
-    [
-     64.62,
-     "The battery stays."
-    ],
-    [
-     65.39,
-     "The switch just opens a gap in the loop!"
-    ],
-    [
-     67.65,
-     "Switches save electricity."
-    ],
-    [
-     68.71,
-     "Turn lights off when you leave a room!"
-    ],
-    [
-     70.8,
-     "So Ava's press closes the switch: ding dong!"
-    ],
-    [
-     72.62,
-     "She lets go, the switch opens, and the bell stops."
-    ],
-    [
-     75.23,
-     "Let's remember."
-    ],
-    [
-     75.86,
-     "A closed switch completes the circuit."
-    ],
-    [
-     78.02,
-     "An open switch makes a gap."
-    ],
-    [
-     80.13,
-     "Well done, shining star! Now practise lesson 6.4 on Camday."
-    ]
-   ],
-   "times": {
-    "v64a": 30.84,
-    "v64b": 54.56
-   },
-   "chapters": [
-    [
-     4.84,
-     "Doorbell"
-    ],
-    [
-     10.64,
-     "Insulators"
-    ],
-    [
-     21.17,
-     "A switch"
-    ],
-    [
-     33.89,
-     "On and off"
-    ],
-    [
-     36.15,
-     "Watch me"
-    ],
-    [
-     41.02,
-     "Together"
-    ],
-    [
-     50.27,
-     "Your turn"
-    ],
-    [
-     57.55,
-     "Spot the mistake"
-    ],
-    [
-     67.4,
-     "In real life"
-    ],
-    [
-     70.55,
-     "Back to the doorbell"
-    ],
-    [
-     74.98,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "6.5": {
-   "src": "media/mv/sc4/6-5.mp4",
-   "poster": "media/mv/sc4/6-5_poster.jpg",
-   "srt": "media/mv/sc4/6-5.srt",
-   "dur": 84.12,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     1.64,
-     "I'm Captain Shelly."
-    ],
-    [
-     2.5,
-     "Stage 4 Science."
-    ],
-    [
-     3.22,
      "Lesson 6.5: Changing the number of components."
     ],
     [
-     6.1,
+     6.16,
      "Kai's torch is very dim."
     ],
     [
-     7.1,
+     7.13,
      "He can hardly see the path."
     ],
     [
-     8.78,
+     8.76,
      "How can he make it brighter?"
     ],
     [
-     9.95,
+     10.02,
      "Let's find out."
     ],
     [
-     11.12,
+     11.25,
      "Let's remember."
     ],
     [
-     11.73,
+     11.89,
      "A switch can open or close a circuit."
     ],
     [
-     13.79,
+     14.0,
      "Quick question."
     ],
     [
-     14.42,
+     14.65,
      "Is a closed switch on, or off?"
     ],
     [
-     19.25,
+     19.5,
      "On!"
     ],
     [
-     20.45,
+     20.7,
      "A battery, a bulb, a buzzer and a switch are all parts of a circuit."
     ],
     [
-     23.15,
+     23.43,
      "We have a special name for these parts."
     ],
     [
-     25.25,
+     25.55,
      "Your turn."
     ],
     [
-     25.68,
+     25.96,
      "What do we call the parts of a circuit?"
     ],
     [
-     27.35,
+     27.56,
      "Pause the video and choose."
     ],
     [
-     29.91,
+     30.07,
      "Components!"
     ],
     [
-     31.33,
+     31.79,
      "Add a second bulb to the same loop."
     ],
     [
-     32.75,
+     33.22,
      "Both bulbs share the battery, so each bulb is dimmer."
     ],
     [
-     35.46,
+     35.93,
      "Watch me add a buzzer and one bulb to a circuit."
     ],
     [
-     37.37,
+     37.87,
      "The buzzer buzzes and the bulb glows."
     ],
     [
-     38.85,
+     39.37,
      "I add a second buzzer: both buzz more quietly!"
     ],
     [
-     41.24,
+     41.78,
      "Let's think together."
     ],
     [
-     42.12,
+     42.64,
      "Three bulbs share one battery."
     ],
     [
-     43.36,
+     43.87,
      "Will they be brighter, or dimmer, than one bulb?"
     ],
     [
-     45.36,
+     45.84,
      "Think with me."
     ],
     [
-     49.49,
+     49.96,
      "Dimmer!"
     ],
     [
-     50.65,
+     51.21,
      "Your turn."
     ],
     [
-     51.07,
+     51.63,
      "What happens to the bulb if you add another battery?"
     ],
     [
-     53.26,
+     53.84,
      "Pause the video and choose."
     ],
     [
-     55.81,
+     56.39,
      "It gets brighter!"
     ],
     [
-     57.73,
+     58.35,
      "Kiko said: more bulbs on one battery makes each one brighter."
     ],
     [
-     60.27,
+     60.89,
      "Can you spot the mistake?"
     ],
     [
-     64.86,
+     65.48,
      "The bulbs share the battery, so each one gets dimmer!"
     ],
     [
-     67.61,
+     68.31,
      "Big torches hold more batteries, so their beam is brighter."
     ],
     [
-     70.61,
+     71.32,
      "So Kai's torch got a second battery."
     ],
     [
-     72.1,
+     72.8,
      "The bulb shines brighter, and he can see the path!"
     ],
     [
-     74.71,
+     75.42,
      "Let's remember."
     ],
     [
-     75.31,
+     76.06,
      "Components are the parts of a circuit."
     ],
     [
-     77.36,
+     78.24,
      "More batteries: brighter."
     ],
     [
-     78.43,
+     79.36,
      "More bulbs: dimmer."
     ],
     [
-     79.79,
+     80.76,
      "Well done, shining star! Now practise lesson 6.5 on Camday."
     ]
    ],
    "times": {
-    "v65a": 28.86,
-    "v65b": 54.76
+    "v65a": 29.02,
+    "v65b": 55.34
    },
    "chapters": [
     [
-     5.85,
+     5.91,
      "A dim torch"
     ],
     [
-     10.87,
+     8.51,
+     "Why?"
+    ],
+    [
+     11.0,
      "Switches"
     ],
     [
-     20.2,
+     20.45,
      "Components"
     ],
     [
-     31.08,
+     31.54,
      "More bulbs"
     ],
     [
-     35.2,
+     35.68,
      "Watch me"
     ],
     [
-     40.99,
+     41.53,
      "Together"
     ],
     [
-     50.4,
+     50.96,
      "Your turn"
     ],
     [
-     57.48,
+     58.1,
      "Spot the mistake"
     ],
     [
-     67.36,
+     68.06,
      "In real life"
     ],
     [
-     70.36,
+     71.07,
      "Back to Kai"
     ],
     [
-     74.46,
+     75.17,
      "Remember"
     ]
    ],

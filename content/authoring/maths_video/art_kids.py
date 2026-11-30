@@ -103,7 +103,7 @@ def growth(items, names=None, row=False):
     xs = [480 * (i + 0.5) / n for i in range(n)]
     out = ""
     for i, (x, e) in enumerate(zip(xs, items)):
-        sz = 64 * min(1, 3.5 / n) if row else (60 + 34 * i / max(n - 1, 1)) * min(1, 3 / n)
+        sz = 80 * min(1, 3.2 / n) if row else (60 + 34 * i / max(n - 1, 1)) * min(1, 3 / n)
         out += f'<g data-p="g{i}" data-o="50% 100%"><text x="{x:.0f}" y="200" font-size="{sz:.0f}" text-anchor="middle">{e}</text></g>'
         if names:
             out += f'<g data-p="n{i}">{label(x, 250, names[i], size=22)}</g>'
@@ -234,6 +234,16 @@ def kick_turn():
 
 
 ROLL_TURN = [{"transform": "translate(0,0) rotate(0deg)"}, {"transform": "translate(190px,0) rotate(360deg)", "offset": .5}, {"transform": "translate(330px,-190px) rotate(720deg)"}]
+
+
+def noisy(items, names=None):
+    """things in a row (parts e0, e1…), each with sound rings (r0_0…, spread with art_sound.spread(art, p="r0_")); names n0, n1…"""
+    from maths_video.art_sound import rings
+    n = len(items)
+    xs = [480 * (i + 0.5) / n for i in range(n)]
+    out = "".join(rings(x, 150, 3, f"r{i}_") + f'<g data-p="e{i}" data-o="50% 50%"><text x="{x:.0f}" y="172" font-size="{min(76, 300 // n)}" text-anchor="middle">{e}</text></g>'
+                  + (f'<g data-p="n{i}">{label(x, 250, names[i], size=21)}</g>' if names else "") for i, (x, e) in enumerate(zip(xs, items)))
+    return svgv("0 40 480 230", out)
 
 
 if __name__ == "__main__":   # self-check: every item lands inside its box
