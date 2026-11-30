@@ -1988,4 +1988,341 @@ p says when the writer is available | available; free
 p closes politely | look forward to hearing; thank you
 M Dear Lighthouse Team, I am writing to apply for the job of lighthouse keeper, which I saw on the Work Street wall. I am fascinated by the sea and I am not afraid of storms. I am good at staying calm, and I have looked after my grandfather's boat for two summers. My teacher said that I was reliable and patient. I am available in the evenings and at weekends. I look forward to hearing from you. Yours sincerely, Leo Park
 """)),
+("Nature's Power", "Listening, reading and writing", "Volcanoes, lightning, earthquake safety, special places and a poem to the sun.", parse("""
+L 7.1 | The power of volcanoes | Listen to a photographer's story about a volcano and use the past continuous with the past simple.
+W volcano | a mountain with a hole at the top where hot rock can come out | 🌋
+W erupt | when a volcano throws out lava, ash and gas | 💥
+W lava | hot liquid rock from a volcano | 🔥
+W ash | the grey powder from a volcano or a fire | 🌫️
+W crater | the large hole at the top of a volcano | 🕳️
+W fertile | good for growing plants | 🌾
+W rumble | a long, low sound | 🔊
+W evacuate | to move people away from a dangerous place | 🚨
+G Past continuous and past simple | Use the past continuous (was / were + -ing) for a longer action in the past. Use the past simple for a short action that happened in the middle of it. Join them with when or while. | We were filming when the volcano erupted. / While we were walking, the ground started to shake.
+g We ___ filming when the volcano erupted. | were | was, are | we + were + -ing.
+g The ground started to shake while I ___ my camera. | was checking | checked, am checking | longer action: past continuous.
+g She was sleeping when the alarm ___. | rang | was ringing, rings | short action: past simple.
+g ___ we were climbing, we heard a loud rumble. | While | When did, During | While + past continuous.
+g The villagers ___ when the lava reached the road. | were leaving | was leaving, leave | they + were + -ing.
+g What ___ you doing when the ash fell? | were | was, did | you + were.
+g He ___ a photo when the smoke appeared. | was taking | took, takes | longer action.
+g The sky ___ dark when the eruption began. | went | was going, goes | short action: past simple.
+g It ___ raining, so the lava made huge clouds of steam. | was | were, is | it + was + -ing.
+A A photographer at the volcano | In the Weather Station of the Future City, Noor and Leo listen to a recording of Marco, a photographer.
+a Marco: Three years ago, my team was making a film about a volcano in Indonesia. We were camping two kilometres from the crater.
+a Marco: On the fourth night, we were cooking dinner when we heard a deep rumble. The ground started to shake.
+a Marco: While we were packing our cameras, the top of the volcano lit up. Red lava was pouring down the side, and ash was falling like grey snow.
+a Marco: The local guides had a plan. They told everyone to evacuate to the village by the river. We walked for three hours in the dark.
+a Marco: In the morning, the village was safe. I was surprised when an old farmer smiled at the mountain. He said the ash makes the soil fertile, so his rice grows well.
+l Where was Marco's team making a film? | in Indonesia | in Iceland, in Italy | a film about a volcano in Indonesia
+l What were they doing when they heard the rumble? | cooking dinner | sleeping, filming the crater | we were cooking dinner when we heard a deep rumble
+l What was falling like grey snow? | ash | lava, rain | ash was falling like grey snow
+l Where did everyone evacuate to? | the village by the river | the top of the mountain, the airport | evacuate to the village by the river
+l How long did they walk? | three hours | three days, thirty minutes | We walked for three hours in the dark.
+l Why was the farmer happy? | The ash makes the soil good for rice. | His house was new., The volcano was quiet. | the ash makes the soil fertile, so his rice grows well
+T Why do people live near volcanoes? | information text
+> About 800 million people in the world live near an active volcano. Why do they stay?
+> The main reason is the soil. When ash from an eruption breaks down, it adds minerals to the ground. Farms near volcanoes often grow more coffee, rice and fruit than farms far away.
+> Volcanoes also give us energy. In some countries, the heat under the ground warms water and makes electricity.
+> Today, scientists watch volcanoes very closely. They measure small earthquakes and changes in gas. When they see warning signs, they tell people to evacuate early.
+> Under the text, the Weather Station screen flashes a message from Professor Quill: 'Nature is powerful, but knowledge keeps us safe. Look for the next clue where the lightning lives.'
+q How many people live near an active volcano? | about 800 million | about 800 thousand, about 8 million | About 800 million people
+q What is the main reason people stay? | the fertile soil | the beautiful views, cheap houses | The main reason is the soil.
+q Which crops grow well near volcanoes? | coffee, rice and fruit | only wheat, cotton and tea | coffee, rice and fruit
+q How can volcanoes give us energy? | Underground heat warms water to make electricity. | Lava is burned as fuel., Ash is used in batteries. | the heat under the ground warms water and makes electricity
+q What do scientists measure? | small earthquakes and changes in gas | the colour of the sky, the number of tourists | They measure small earthquakes and changes in gas.
+t Volcano ash makes the soil poorer. | F | It adds minerals to the ground.
+t Scientists warn people to evacuate early. | T | When they see warning signs...
+t The text gives both advantages and dangers of volcanoes. | T | soil and energy, but also warnings.
+o We were filming when the volcano erupted.
+o While we were packing, the ground shook.
+o Ash was falling like grey snow.
+o Everyone evacuated to the village.
+s volcano | volcanoe, vulcano
+s erupted | errupted, irupted
+s crater | creater, crator
+s evacuate | evacuat, evackuate
+s fertile | fertil, furtile
+P Imagine you were at the scene when a volcano erupted. Write a description of what you saw and heard. Use the past continuous for what was happening and the past simple for what suddenly happened. | viewers of a Weather Station documentary | to make them feel they were there | 5-8 | 55
+p uses the past continuous | \\b(was|were) \\w+ing\\b
+p uses the past simple for a sudden event | \\b(erupted|exploded|shook|started|began|heard|saw|ran|fell|lit|felt)\\b
+p uses when or while to join actions | \\bwhen\\b; \\bwhile\\b
+p describes the volcano with unit words | lava; ash; smoke; crater; rumble; erupt; steam; rock
+M We were walking along the beach when we heard a loud rumble. The ground started to shake under our feet. While we were running to the car, the volcano erupted. Red lava was pouring down the side of the mountain and grey ash was falling everywhere. Birds were flying away from the crater. We drove to the next village, where everyone was safe.
+
+L 7.2 | How lightning happens | Read and listen to an explanation of a natural event and explain a process in order.
+W lightning | a flash of bright light in the sky during a storm | ⚡
+W thunder | the loud noise after lightning | ⛈️
+W electricity | a form of energy that gives power to machines | 🔌
+W charge | the electricity that something carries | ➕
+W ice crystals | very small pieces of ice | ❄️
+W spark | a small flash of electricity | ✨
+W expand | to get bigger | 🎈
+W strike | to hit suddenly | 🎯
+G Explaining a process | Use the present simple, sequencing words (first, then, next, finally, as a result) and the passive when the action matters more than who does it. | First, ice crystals bump into each other. / As a result, the cloud becomes charged. / The air is heated to 30,000 degrees.
+g ___, tiny pieces of ice bump into each other. | First | Firstly of, At first of | First = step 1.
+g The air ___ heated to 30,000 degrees. | is | are, has | passive: is + heated.
+g As ___ result, the cloud becomes charged. | a | the, - | As a result.
+g Light travels ___ than sound. | faster | more fast, fastest | comparative: faster.
+g The hot air expands very quickly, ___ makes a loud noise. | which | who, where | relative: which.
+g Then a giant spark ___ between the cloud and the ground. | jumps | jump, jumping | it + jumps.
+g ___, we hear the thunder. | Finally | Final, Finish | Finally = last step.
+g Lightning ___ the ground about 100 times every second. | strikes | strike, striking | it + strikes.
+g You see the flash before you hear the thunder ___ light is faster. | because | so, although | reason: because.
+T Inside a storm cloud | explanation
+> In the Weather Station's storm room, a model cloud fills the ceiling. A voice explains what happens inside a real storm.
+> First, warm, wet air rises quickly into the sky and cools. Water turns into tiny ice crystals and small balls of ice.
+> Next, strong winds throw the ice around inside the cloud. The pieces bump into each other millions of times. As a result, the cloud becomes charged with electricity: the top becomes positive and the bottom becomes negative.
+> Then, when the charge is strong enough, a giant spark jumps between the cloud and the ground. This is lightning. The air around it is heated to about 30,000 degrees, five times hotter than the surface of the sun.
+> Finally, the hot air expands so fast that it makes a huge bang: thunder. Because light travels much faster than sound, we always see the flash before we hear the thunder.
+> The model cloud flashes, and a card drops from the ceiling: the next clue.
+q What happens to warm, wet air first? | It rises quickly and cools. | It falls to the ground., It turns into lightning. | warm, wet air rises quickly into the sky and cools
+q What makes the cloud charged? | ice pieces bumping into each other | the sun shining, rain falling | The pieces bump into each other millions of times.
+q Which part of the cloud becomes negative? | the bottom | the top, the middle | the bottom becomes negative
+q How hot does the air around lightning get? | about 30,000 degrees | about 300 degrees, about 3,000 degrees | heated to about 30,000 degrees
+q What makes the sound of thunder? | hot air expanding very fast | clouds hitting each other, rain on the ground | the hot air expands so fast that it makes a huge bang
+q Why do we see lightning before we hear thunder? | Light travels faster than sound. | Thunder happens later., Our eyes work faster than our ears. | light travels much faster than sound
+t Lightning is hotter than the surface of the sun. | T | five times hotter
+t The explanation uses sequencing words. | T | First, Next, Then, Finally.
+t Thunder is made by ice falling. | F | It is made by hot air expanding.
+o First, warm air rises and cools.
+o As a result, the cloud becomes charged.
+o The air is heated to thirty thousand degrees.
+o Light travels faster than sound.
+s lightning | lightening, litening
+s thunder | thundar, thuder
+s electricity | electrisity, electricty
+s crystals | cristals, crystels
+s expand | expend, expandd
+P Explain how a natural event happens (a rainbow, a thunderstorm, a tsunami, rain, a tornado). Write at least four steps in order, with the present simple and sequencing words. | younger explorers visiting the Weather Station | to help them understand the process step by step | 5-8 | 55
+p names the natural event | rain; rainbow; storm; thunder; lightning; tornado; tsunami; snow; wind; earthquake; flood; hurricane
+p uses sequencing words | first; then; next; after that; finally; as a result
+p uses the present simple to explain | \\b\\w+s\\b; \\b(rises|falls|becomes|turns|makes|moves|happens|forms)\\b
+p explains a cause with because, so or as a result | because; \\bso\\b; as a result; which
+M A rainbow happens when sunlight shines through rain. First, the sun must be behind you and the rain must be in front of you. Then the light goes into the raindrops. Inside each drop, the light bends and splits into seven colours. Next, the colours come out of the raindrops at different angles. As a result, we see a curved band of red, orange, yellow, green, blue, indigo and violet.
+
+L 7.3 | Stay safe! | Follow a public safety broadcast and give safety instructions using connecting words.
+W earthquake | a sudden shaking of the ground | 🌍
+W broadcast | a programme on radio or TV | 📻
+W shelter | to stay in a safe place | 🏠
+W crawl | to move on your hands and knees | 🐛
+W cover | to put something over something to protect it | 🛡️
+W emergency kit | a bag of things you need in a dangerous situation | 🎒
+W aftershock | a smaller earthquake after a big one | 〰️
+W stay put | to stay where you are | 📍
+G Connecting words for safety advice | before, during, after, as soon as, until, while and when tell us when to do something. Use imperatives (Drop, Cover, Hold on, Don't run). | Before an earthquake, prepare an emergency kit. / Don't move until the shaking stops. / As soon as it stops, go outside.
+g ___ an earthquake, prepare an emergency kit. | Before | During, Until | before = earlier.
+g Don't move ___ the shaking stops. | until | during, before | until = up to the time.
+g ___ the shaking, hold on to a table. | During | While, Until | during + noun.
+g As ___ as it stops, go outside carefully. | soon | quickly, fast | as soon as.
+g ___ you are outside, stay away from buildings. | When | During, Until | when + clause.
+g ___ run outside while the ground is shaking. | Don't | Not, No | negative imperative: Don't.
+g After the earthquake, be ready ___ aftershocks. | for | to, at | ready for.
+g ___ the ground is shaking, protect your head. | While | During, Until | while + clause.
+g Drop, cover and ___ on! | hold | holding, held | imperative: hold.
+A Earthquake broadcast | The Weather Station radio plays a public safety broadcast for the Future City.
+a Presenter: Good morning. This is Future City Radio with today's safety message: what to do in an earthquake.
+a Presenter: Before an earthquake, prepare an emergency kit with water, a torch, a first-aid kit and a whistle. Keep it near the door.
+a Presenter: During the shaking, remember three words: drop, cover and hold on. Drop to the floor, cover your head under a strong table, and hold on until the shaking stops.
+a Presenter: Don't run outside while the ground is shaking, and stay away from windows. If you are outside, move to an open space, away from buildings and trees.
+a Presenter: As soon as the shaking stops, check if anyone is hurt. Then leave the building carefully, and be ready for aftershocks.
+l What should you put in an emergency kit? | water, a torch, a first-aid kit and a whistle | toys, a TV and books, money and a phone only | water, a torch, a first-aid kit and a whistle
+l Where should you keep the kit? | near the door | under the bed, in the car | Keep it near the door.
+l What are the three words to remember? | drop, cover and hold on | run, hide and call, stop, look and listen | drop, cover and hold on
+l What shouldn't you do while the ground is shaking? | run outside | hold on to a table, cover your head | Don't run outside while the ground is shaking
+l Where should you go if you are outside? | to an open space away from buildings | into a building, under a tree | move to an open space
+l What should you be ready for afterwards? | aftershocks | a flood, a fire alarm | be ready for aftershocks
+T Flood safety card | safety card
+> Next to the radio is a card for another natural danger.
+> FLOODS: BE READY, STAY SAFE
+> Before a flood: listen to the weather news and move important things upstairs.
+> During a flood: go to higher ground as soon as you hear a warning. Don't walk or cycle through moving water: just 15 centimetres can knock you over.
+> Stay away from rivers until the water goes down.
+> After a flood: don't drink tap water until the city says it is safe. Wash your hands after you touch flood water.
+> At the bottom of the card, a small map is drawn in pencil: the Weather Station roof, with an X.
+q What should you do before a flood? | move important things upstairs | drink tap water, go to the river | move important things upstairs
+q When should you go to higher ground? | as soon as you hear a warning | after the water goes down, at night | as soon as you hear a warning
+q How much moving water can knock you over? | 15 centimetres | 15 metres, 1.5 metres | just 15 centimetres can knock you over
+q When can you drink tap water again? | when the city says it is safe | the next morning, as soon as the rain stops | until the city says it is safe
+q What is drawn at the bottom of the card? | a map of the roof with an X | a flood, a radio | the Weather Station roof, with an X
+t You should cycle through moving water if it is shallow. | F | Don't walk or cycle through moving water.
+t The card uses imperatives. | T | move, go, don't walk, wash
+t 'until the water goes down' tells you how long to stay away. | T | until = up to that time
+o Don't move until the shaking stops.
+o Before an earthquake, prepare a kit.
+o As soon as it stops, go outside.
+o Drop, cover and hold on.
+s earthquake | earthquack, erthquake
+s emergency | emergancy, emergensy
+s aftershock | aftershok, after-shock
+s broadcast | brodcast, broadcastt
+s shelter | sheltar, shellter
+P Write a safety broadcast for one natural danger (a storm, a flood, a heatwave, a forest fire, a tsunami). Give advice for before, during and after, with imperatives and at least three connecting words. | listeners of Future City Radio | to help them stay safe | 6-9 | 60
+p names the natural danger | storm; flood; heatwave; fire; tsunami; hurricane; tornado; earthquake; snow
+p uses imperatives | \\b(don't|do not|stay|go|move|keep|drink|check|listen|close|wear|take|prepare)\\b
+p gives advice for before, during and after | before; during; after
+p uses other connecting words | until; as soon as; while; when
+M Good evening. This is Future City Radio with advice for a heatwave. Before a heatwave, buy plenty of water and check that your fan works. During the hottest part of the day, stay inside and close the curtains. Don't play sport in the sun until the evening. Drink water as soon as you feel thirsty. After the heatwave, check on older neighbours.
+
+L 7.4 | A special place | Read a description of a special place and use adjectives with prepositions to describe it.
+W ancient | very old, from thousands of years ago | 🏛️
+W ruins | the parts of a building that are left after it is destroyed | 🧱
+W preserved | kept in good condition | 🫙
+W fascinating | extremely interesting | 🤩
+W surrounded | with things all around | ⭕
+W famous | known by many people | 🌟
+W peaceful | calm and quiet | 🕊️
+W landscape | everything you can see in an area of land | 🏞️
+G Adjectives + prepositions to describe places | famous for, full of, surrounded by, covered in, close to, popular with, different from. | The town is famous for its hot springs. / The lake is surrounded by mountains. / The streets were full of tourists.
+g The island is famous ___ its black sand. | for | of, by | famous for.
+g The lake is surrounded ___ pine trees. | by | of, with of | surrounded by.
+g The market was full ___ colourful fruit. | of | with of, by | full of.
+g The mountain was covered ___ snow. | in | of, at | covered in.
+g Our hotel was close ___ the beach. | to | of, at | close to.
+g The park is popular ___ families. | with | for, by | popular with.
+g This city is different ___ my town. | from | to of, at | different from.
+g The ruins are ___ than the new town. | older | more old, oldest | comparative: older.
+g It was the most ___ place I've ever visited. | peaceful | peace, peacefully | adjective after the most.
+T The buried town | description
+> In the Weather Station library, Leo finds a travel diary by an explorer called Hannah.
+> Herculaneum is a small Roman town on the coast of Italy, close to the city of Naples. It is famous for its amazingly preserved houses.
+> In the year 79, the volcano Vesuvius erupted. A wave of hot ash and mud covered the town completely. For almost 1,700 years, it was hidden under twenty metres of rock.
+> When I visited, I was surprised by how much was still there. Some houses still had wooden doors and beds. The walls were covered in paintings of birds and gardens, and one shop was still full of jars.
+> The ruins are surrounded by the modern town, and Vesuvius is still there in the background, quiet and green. It was the most fascinating place I have ever visited, but standing there made me feel very small.
+q Where is Herculaneum? | on the coast of Italy, close to Naples | in Greece, in the mountains | on the coast of Italy, close to the city of Naples
+q What is it famous for? | its preserved houses | its beaches, its food | famous for its amazingly preserved houses
+q What happened in the year 79? | Vesuvius erupted and covered the town. | The town was built., A flood destroyed it. | In the year 79, the volcano Vesuvius erupted.
+q How long was the town hidden? | almost 1,700 years | 79 years, 20 years | For almost 1,700 years
+q What surprised Hannah? | how much was still there | how big it was, how hot it was | I was surprised by how much was still there.
+q What were the walls covered in? | paintings of birds and gardens | ash, snow | The walls were covered in paintings
+q How did the place make Hannah feel? | very small | bored, angry | standing there made me feel very small
+t The town was under twenty metres of rock. | T | twenty metres of rock
+t Vesuvius is no longer there. | F | It is still there in the background.
+t 'Surrounded by the modern town' uses an adjective + preposition. | T | surrounded by.
+o The town is famous for its preserved houses.
+o The walls were covered in paintings.
+o The ruins are surrounded by the modern town.
+o It is close to Naples.
+s ancient | anchient, ancent
+s preserved | presserved, preservd
+s surrounded | surounded, surroundid
+s fascinating | facinating, fascinatting
+s landscape | landscap, landskape
+P Write a description of a special place you have visited or would like to visit. Say where it is, what it is famous for, what you saw, and how it made you feel. Use at least three adjective + preposition phrases. | readers of the Weather Station travel diary | to make them want to visit the place | 6-9 | 60
+p says where the place is | is in; is on; is near; close to; located; in the (north|south|east|west)
+p uses adjective + preposition phrases | famous for; full of; surrounded by; covered in; close to; popular with; different from
+p describes what the writer saw | saw; there (is|are|was|were); you can see; i visited
+p says how the place made the writer feel | made me feel; i felt; felt; peaceful; amazing; fascinating; happy; small
+M Ha Long Bay is in the north of Vietnam, close to the city of Ha Long. It is famous for its thousands of limestone islands. When I visited, the water was surrounded by tall green rocks, and the sky was full of white birds. We went into a cave that was covered in strange shapes. The bay was very different from my busy city. It made me feel calm and peaceful.
+
+L 7.5 | Thank you, sun | Read and enjoy a poem written as a thank-you letter and notice rhythm and rhyme.
+W grateful | feeling thanks for something | 🙏
+W ripen | to become ready to eat | 🍓
+W shadow | a dark shape made when something blocks the light | 👤
+W gleam | to shine softly | ✨
+W horizon | the line where the sky seems to meet the land or sea | 🌅
+W melt | to change from solid to liquid with heat | 🧊
+W blaze | to burn or shine very brightly | 🔥
+W rhythm | a regular pattern of sounds | 🥁
+G Writing a thank-you poem | Talk to the thing you are thanking (Dear Sun, thank you for...). Give a reason in every verse with for + noun or -ing. Use pairs of rhyming words to give the poem rhythm. | Thank you for the light you bring. / Thank you for warming the sea.
+g Thank you ___ the light you bring. | for | to, of | thank you for.
+g Thank you for ___ the sea. | warming | warm, to warm | for + -ing.
+g Dear Moon, thank you for ___ me home. | guiding | guide, guided | for + -ing.
+g The word 'bring' rhymes ___ 'sing'. | with | to, at | rhyme with.
+g You ___ the ice in spring. | melt | melts, melting | you + melt.
+g Without you, the fruit would never ___. | ripen | ripens, ripening | would + verb.
+g Your light ___ on the water. | gleams | gleam, gleaming | it + gleams.
+g We are ___ for every sunny day. | grateful | gratefully, gratitude | be + adjective.
+g You rise above the ___ every morning. | horizon | shadow, rhythm | where sky meets land.
+T Dear Sun | poem
+> On the roof of the Weather Station, the X marks a small brass plate. A poem is written on it.
+> Dear Sun, I'm writing just to say,
+> Thank you for every summer day,
+> For climbing up the morning sky
+> And painting gold on clouds nearby.
+> Thank you for warming the cold blue sea,
+> For ripening the apples on our tree,
+> For melting the ice on the mountain stream,
+> And making the city windows gleam.
+> I know you're far – a long, long way –
+> But you visit us every single day.
+> So when you sink at the end of the light,
+> I'll whisper: thank you, and good night.
+q Who is the poem written to? | the Sun | the Moon, a friend | Dear Sun
+q What does the sun paint on the clouds? | gold | blue, silver | painting gold on clouds nearby
+q What does the sun do to the apples? | ripens them | paints them, melts them | ripening the apples on our tree
+q What does the sun do to the ice? | melts it | freezes it, paints it | melting the ice on the mountain stream
+q Which word rhymes with 'sea'? | tree | stream, sky | the cold blue sea / on our tree
+q What does the writer say at the end of the day? | thank you, and good night | come back soon, go away | I'll whisper: thank you, and good night.
+t The poem is written like a letter. | T | It starts with 'Dear Sun'.
+t The writer complains about the sun. | F | Every verse thanks the sun.
+t Each pair of lines rhymes. | T | say / day, sky / nearby...
+o Thank you for every summer day.
+o You ripen the apples on our tree.
+o I'm writing just to say thank you.
+o The windows gleam in the sun.
+s grateful | greatful, gratefull
+s horizon | horison, horrizon
+s rhythm | rythm, rhythem
+s shadow | shaddow, shadoe
+s melting | melteing, meltting
+P Write a short thank-you poem to something in nature (the rain, the moon, the wind, a tree, the sea). Start with 'Dear...', say 'thank you for' at least three times, and try to make pairs of lines rhyme. | visitors to the Weather Station roof | to show what you are grateful for in nature | 4-8 | 35
+p starts like a letter | dear
+p says thank you for something | thank you for; thanks for
+p thanks more than once | thank you for[\\s\\S]*thank you for
+p names things from nature | rain; moon; wind; tree; sea; river; stars; flowers; snow; sky; clouds; leaves; birds
+M Dear Rain, thank you for the puddles we jump in. Thank you for washing the dust from the town. Thank you for filling the river again. Thank you for the flowers that grow on the ground. When you tap on my window at night, I sleep, and the garden is green in the morning light.
+
+L 7.6 | Storm report | Write a news report about a storm, using past tenses and connecting words.
+W headline | the title of a news report | 📰
+W reporter | a person who writes the news | 🎙️
+W damage | harm done to something | 🏚️
+W rescue | to save someone from danger | 🛟
+W power cut | a time when there is no electricity | 🔦
+W wind speed | how fast the wind is moving | 🌬️
+W residents | people who live in a place | 🏘️
+W according to | as said by someone | 💬
+G A news report | Give the headline, then the key facts (what, where, when). Use the past simple for events and the past continuous for the background. Add a quote from someone who was there. | Strong winds hit the city on Monday. / While people were sleeping, trees fell. / 'It was terrifying,' said one resident.
+g A huge storm ___ the city on Monday night. | hit | hits, was hitting | past simple: hit.
+g While people ___ sleeping, the wind grew stronger. | were | was, are | people + were + -ing.
+g Many trees ___ onto the roads. | fell | felled, were falling down | fall - fell.
+g 'It was terrifying,' ___ one resident. | said | told, says | quote + said.
+g ___ to the weather centre, the wind reached 120 km/h. | According | Accordingly, Accord | According to.
+g Firefighters ___ a family from a flooded car. | rescued | rescue, rescues | past simple: rescued.
+g There was a power cut ___ the storm. | during | while, until | during + noun.
+g The schools stayed closed ___ the roads were clear. | until | during, while | until = up to that time.
+g Nobody ___ badly hurt. | was | were, is | nobody + was.
+T Storm hits the Future City | news report
+> STORM HITS THE FUTURE CITY – NOBODY HURT
+> A powerful storm hit the Future City on Monday night. According to the Weather Station, the wind reached 130 kilometres per hour.
+> The storm arrived at about midnight. While most residents were sleeping, strong winds pulled down trees and damaged roofs in the east of the city. Thousands of homes had a power cut for six hours.
+> Firefighters rescued a family whose car was trapped by a fallen tree. 'We were driving home when the tree came down in front of us,' said the father. 'The firefighters were amazing.'
+> Schools stayed closed on Tuesday until the roads were clear. Thanks to the early warning, nobody was badly hurt.
+> Under the report, Noor finds the last piece of the Weather Station map, folded in the shape of a lightning bolt.
+q When did the storm hit? | on Monday night | on Tuesday morning, on Sunday | on Monday night
+q How fast was the wind? | 130 kilometres per hour | 30 kilometres per hour, 1,300 kilometres per hour | the wind reached 130 kilometres per hour
+q What were most residents doing when the storm arrived? | sleeping | driving home, having dinner | While most residents were sleeping
+q How long was the power cut? | six hours | six days, sixty minutes | a power cut for six hours
+q Who rescued the family? | firefighters | the police, neighbours | Firefighters rescued a family
+q Why was nobody badly hurt? | because of the early warning | because the storm was weak, because everyone left the city | Thanks to the early warning
+t The report includes a quote from someone who was there. | T | the father's words
+t The storm damaged roofs in the west of the city. | F | in the east of the city
+t The headline gives the most important news. | T | Storm hits, nobody hurt.
+o A powerful storm hit the city.
+o While residents were sleeping, trees fell.
+o Firefighters rescued a family.
+o Nobody was badly hurt.
+s headline | hedline, headlin
+s damaged | dammaged, damageed
+s rescued | resqued, rescude
+s residents | residants, recidents
+s according | acording, accordding
+P Write a news report about a storm, flood or other natural event (real or imagined). Include a headline, what, where and when, events in the past simple and past continuous, and a quote from someone who was there. | readers of the Future City news | to inform them about what happened | 6-9 | 65
+p has a headline in capitals or a short title line | [A-Z]{4,}; ^.{5,60}$
+p says where and when | on (monday|tuesday|wednesday|thursday|friday|saturday|sunday); last night; yesterday; in the; at (about )?\\d
+p uses the past continuous | \\b(was|were) \\w+ing\\b
+p includes a quote | ['‘“"]
+p uses according to or a number | according to; \\d
+M FLOODS CLOSE CITY BRIDGE. Heavy rain caused floods in the north of the city on Friday. According to the river police, the water rose two metres in one night. While children were walking to school, the river covered the main bridge. Police closed the bridge at eight o'clock. 'We were watching the water rise from our window,' said one resident. Nobody was hurt, and the bridge opened again on Sunday.
+""")),
 ]
