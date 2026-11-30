@@ -335,4 +335,327 @@ p ends with an opinion | I like; I love; In my opinion; I think; I am proud
 M My name is Minh. It means 'bright' and it comes from Vietnam. My grandmother chose it because she wanted me to enjoy learning. It is also the name of my favourite uncle. In my opinion, it is a good name because it is short and strong.
 x My name is Tom. I like it. It is nice. | 1 | Gives the name and an opinion, but no meaning, reason or extra fact.
 """)),
+("Sport", "Listening, reading and writing", "Sports and equipment, food for energy, warm-up instructions, a sports star's biography and a story about a match.", parse("""
+L 2.1 | What can we get from sport? | Name sports and their equipment and understand why people enjoy a sport.
+W racquet | a bat with strings, used in tennis and badminton | 🎾
+W goggles | glasses that keep water out of your eyes | 🥽
+W shin pads | hard covers that protect the front of your legs | 🦵
+W goalposts | the two posts that make a goal | 🥅
+W pitch | a field where football or hockey is played | 🏟️
+W court | a flat area marked with lines for tennis or basketball | 🏀
+W trunks | shorts for swimming | 🩳
+W shuttlecock | the light object you hit in badminton | 🏸
+G Giving reasons | Say why you like a sport with because, so and as long as. Use you can / you need to explain what the sport is like. | I love it because you can play anywhere. / You need goggles, so your eyes don't hurt. / You can play as long as there is space.
+g I love hockey ___ you work as a team. | because | so, unless | because + reason.
+g You don't need a proper pitch ___ there is enough space. | as long as | because, unless | as long as = on condition that.
+g I wear goggles ___ the water doesn't hurt my eyes. | so | because of, as long as | so + result.
+g You ___ to take your own racquet. | need | needs, needing | you + need to.
+g In badminton you hit a ___. | shuttlecock | goalpost, shin pad | badminton uses a shuttlecock.
+g Swimmers wear ___ and goggles. | trunks | racquets, shin pads | trunks are for swimming.
+g Hockey players wear ___ to protect their legs. | shin pads | goggles, trunks | shin pads protect the legs.
+g We play basketball on a ___. | court | pitch, pool | a court has lines for basketball.
+g You ___ play it anywhere, even in the park. | can | must, need | can = it is possible.
+A Voices of the Sports Dome | The Sports Dome is the next zone of the Future City. Four young athletes tell Noor and Leo why they love their sport. Listen and match each speaker to a sport.
+a Ravi: My sport is great because you can play it almost anywhere. On a beach, in a park, in the street. You just need a ball and two jackets for goalposts.
+a Hana: Last month a stick hit my leg during a match. My shin pads were old, so it really hurt. But I still love my sport, because the team works together and we help each other.
+a Tomas: I feel full of energy after training, because you use every muscle in your body. You don't need much equipment, only trunks and goggles to protect your eyes.
+a Leila: I can play with one friend or in a group of four. There is a court at the sports centre. We take our own racquets, and the centre lends us the shuttlecocks.
+l Which sport does Ravi play? | football | tennis, swimming | a ball and jackets for goalposts
+l Why did Hana's leg hurt? | Her shin pads were old. | She fell in the pool., She lost her racquet. | My shin pads were old, so it really hurt.
+l What does Hana love about her sport? | working together as a team | winning every match, playing alone | the team works together
+l Which sport does Tomas do? | swimming | hockey, badminton | trunks and goggles
+l How does Tomas feel after training? | full of energy | tired and hungry, bored | I feel full of energy after training
+l What does the sports centre lend Leila? | shuttlecocks | racquets, goggles | the centre lends us the shuttlecocks
+T The Sports Dome survey | report
+> The Sports Dome keeps a record of every visitor. Last week, forty explorers answered one question: what do you get from sport?
+> Eighteen said they liked being part of a team. Ten liked meeting new friends. Seven said sport made them feel healthy, and five enjoyed playing in a competition.
+> Noor read the results aloud. 'So most people play for their team, not to win,' she said.
+> Leo pointed at a door with a picture of a racquet on it. 'Professor Quill's clue says: find the sport you can play with one friend or four. That must be badminton!'
+q How many explorers answered the survey? | forty | eighteen, ten | forty explorers answered
+q What was the most popular reason? | being part of a team | meeting new friends, winning a competition | Eighteen said they liked being part of a team.
+q How many people liked playing in a competition? | five | seven, ten | five enjoyed playing in a competition
+q What does Noor learn from the results? | Most people play for their team, not to win. | Most people want to win., Nobody likes sport. | So most people play for their team
+q Which sport does Leo think the clue describes? | badminton | football, swimming | That must be badminton!
+t More people liked meeting new friends than feeling healthy. | T | Ten against seven.
+t The survey asked about favourite foods. | F | It asked what people get from sport.
+t Leo uses the picture on the door to find the clue. | T | The door has a picture of a racquet.
+o I love it because you can play anywhere.
+o You need goggles to protect your eyes.
+o We take our own racquets.
+o Hockey players wear shin pads.
+s racquet | raquet, rackit
+s goggles | gogles, goggels
+s equipment | equipmant, ekwipment
+s shuttlecock | shuttlecok, shutelcock
+s competition | competision, compitition
+P Answer the Sports Dome question for the visitors' wall: what is your favourite sport, what equipment do you need, and what do you get from it? Give at least two reasons. | visitors to the Sports Dome | to explain why your sport is worth trying | 4-6 | 35
+p names a sport | football; tennis; badminton; swimming; hockey; basketball; judo; gymnastics; volleyball; running; athletics; cycling; table tennis; karate
+p names equipment for the sport | ball; racquet; goggles; shin pads; trunks; shuttlecock; stick; net; helmet; shoes; bike; goalposts; mat
+p gives a reason with because or so | because; \\bso\\b; as long as
+p says what the writer gets from the sport | team; friends; healthy; energy; fit; fun; strong; happy; confident
+M My favourite sport is badminton. You need a racquet and a shuttlecock, and you can play on any flat court. I love it because I can play with one friend or with four. It makes me feel full of energy, and I have met new friends at the sports centre.
+
+L 2.2 | Eat for strength and energy | Understand health tips and use the first conditional with if and unless.
+W carbohydrate | food such as bread and rice that gives you energy | 🍞
+W protein | food such as eggs and beans that builds and repairs muscles | 🥚
+W muscle | the part of the body that helps you move | 💪
+W nutrient | something in food that you need to live and grow | 🥦
+W digest | to change food so your body can use it | 🍽️
+W thirsty | needing a drink | 💧
+W energy | the power to be active | ⚡
+W bones | the hard parts inside your body | 🦴
+G First conditional with if and unless | Use if / unless + present simple, then will / won't + verb for a real possible result. Unless means if not. | If you drink water, you won't feel thirsty. / You won't run fast unless you eat breakfast.
+g If you eat brown rice, you ___ have energy for longer. | will | would, are | if + present, will + verb.
+g You won't feel strong ___ you eat enough protein. | unless | if, so | unless = if not.
+g If you ___ too much before a race, you'll feel sick. | eat | will eat, ate | present simple after if.
+g ___ you drink plenty of water, you won't get thirsty. | If | Unless, Because | If + positive condition.
+g Your muscles won't repair ___ you rest. | unless | if, so that | unless = if you don't.
+g If you eat sweets now, you ___ have energy for long. | won't | don't, aren't | will not = won't.
+g Milk ___ help you build strong bones. | will | is, does | will + verb.
+g If she ___ fruit, she will feel better. | eats | eat, will eat | she + eats.
+g You'll get tired quickly ___ you have breakfast. | unless | if, because | unless = if not.
+T Energy tips from the Dome kitchen | tips
+> Top athletes think about what they eat as much as how they train. The chef in the Sports Dome kitchen gives every explorer four tips.
+> Tip 1: Eat healthy carbohydrates like brown rice, pasta and wholemeal bread. If you eat these foods, you will get energy slowly for many hours.
+> Tip 2: Eat protein, like eggs, fish and lentils. Protein repairs your muscles after exercise. Your muscles won't get stronger unless you give them protein.
+> Tip 3: Don't eat a big meal just before sport. If you do, your body will be busy trying to digest it, and you won't run as fast.
+> Tip 4: Drink plenty of water before, during and after exercise. If you drink enough, you won't feel thirsty or tired.
+> 'Remember,' says the chef, handing Noor the next clue, 'sugary snacks give you energy, but it will not last long.'
+q What do top athletes think about? | what they eat and how they train | only how they train, what they wear | as much as how they train
+q Which food is a healthy carbohydrate? | brown rice | eggs, fish | brown rice, pasta and wholemeal bread
+q What does protein do? | It repairs your muscles. | It makes you thirsty., It gives fast energy. | Protein repairs your muscles after exercise.
+q Why shouldn't you eat a big meal just before sport? | Your body will be busy digesting it. | You will feel thirsty., It will build your bones. | your body will be busy trying to digest it
+q What happens if you drink enough water? | You won't feel thirsty or tired. | You will run slowly., Your muscles will hurt. | If you drink enough, you won't feel thirsty or tired.
+q What is the problem with sugary snacks? | Their energy doesn't last long. | They have no energy., They repair muscles. | it will not last long
+t Lentils contain protein. | T | eggs, fish and lentils
+t The chef says to eat a big meal just before a race. | F | Tip 3 says not to.
+t 'Your muscles won't get stronger unless you give them protein' means they need protein to get stronger. | T | unless = if not.
+o If you drink water, you won't feel thirsty.
+o Protein repairs your muscles.
+o You won't run fast unless you eat well.
+o Carbohydrates give you energy.
+s carbohydrate | carbohidrate, carbohydrat
+s protein | protien, protine
+s muscle | mussle, muscel
+s nutrient | nutriant, nutrent
+s energy | energie, enerjy
+P Make an energy tips poster for young athletes. Write four tips. Each tip must use if or unless and say what will happen. | young athletes at the Sports Dome | to help them eat and drink well for sport | 4-6 | 35
+p uses if with a will / won't result | \\bif\\b.*\\b(will|won.t|'ll)\\b
+p uses unless | \\bunless\\b
+p names a food or drink | water; rice; bread; pasta; eggs; fish; fruit; vegetables; milk; lentils; beans; snack; breakfast
+p gives a result about the body or energy | energy; strong; tired; thirsty; muscles; bones; healthy; fast; sick
+M If you eat brown rice or pasta, you will have energy for a long time. You won't feel thirsty if you drink water before and after sport. Your muscles won't get stronger unless you eat eggs, fish or beans. If you eat a big meal before a race, you will feel slow.
+
+L 2.3 | Ready to go! | Follow and give instructions for warm-up exercises with need to, should and mustn't.
+W warm up | to do gentle exercises to get ready for sport | 🤸
+W stretch | to make your body long and straight | 🧘
+W ankle | the joint between your leg and your foot | 🦶
+W shoulder | the part where your arm joins your body | 🙆
+W thigh | the top part of your leg | 🦵
+W hamstring | the muscle at the back of your thigh | 🏃
+W rotate | to turn round in a circle | 🔄
+W injury | damage to the body | 🩹
+G need to, should and mustn't | need to = it is necessary. should = it is a good idea. mustn't = do not do it, it is not allowed or not safe. All three are followed by a verb without to (need takes to). | You need to warm up first. / Your back should be straight. / You mustn't go too fast.
+g You ___ to warm up before every race. | need | should, mustn't | need to + verb.
+g Your arms ___ be straight. | should | need, must not to | should + verb.
+g You ___ run on the wet floor. | mustn't | need, should | not safe: mustn't.
+g We ___ to stretch our hamstrings. | need | mustn't, should | need to.
+g You ___ rotate your arms too fast, or you'll hurt your shoulders. | mustn't | need, should | mustn't = don't.
+g Your feet ___ be about one metre apart. | should | need, mustn't | should = it is a good idea.
+g You need ___ do about fifteen turns. | to | -, for | need to + verb.
+g You mustn't ___ your knees. | lock | to lock, locking | mustn't + verb.
+g We ___ drink water after the warm-up. | should | mustn't, need not to | should = good idea.
+A Coach Sam's warm-up | Before the Sports Dome race, Coach Sam leads a warm-up. Listen and follow each step in your head.
+a Sam: Good morning, runners! Before the race, you need to warm up, or you could get an injury. Let's start with your ankles.
+a Sam: Stand on your left foot and rotate your right ankle ten times. Then change feet. You mustn't hurry, so go slowly.
+a Sam: Now your thighs and hamstrings. Put your feet apart and reach down to your toes. Your back should be straight. Hold it for ten seconds.
+a Sam: Last, your shoulders. Lift your arms out to the side. They should be straight. Make small circles, about fifteen turns. You mustn't rotate them too fast, or you'll hurt your shoulders.
+a Sam: Great! Now you're ready to go.
+l Why do the runners need to warm up? | so they don't get an injury | to win a prize, to feel hungry | or you could get an injury
+l Which part of the body do they start with? | their ankles | their shoulders, their thighs | Let's start with your ankles.
+l How many times do they rotate each ankle? | ten | fifteen, five | rotate your right ankle ten times
+l What should their back be like? | straight | bent, round | Your back should be straight.
+l How many circles do they make with their arms? | about fifteen | ten, fifty | about fifteen turns
+l What mustn't they do with their arms? | rotate them too fast | lift them, make small circles | You mustn't rotate them too fast
+T Rules of the Sports Dome track | rules
+> Every runner on the Sports Dome track must follow these rules.
+> You need to wear running shoes. You mustn't run in sandals or socks, because the track is slippery.
+> You should drink water before you start. You mustn't eat a big meal in the hour before a race.
+> On the track, you need to stay in your lane. You mustn't push other runners.
+> When you finish, you should walk for two minutes and stretch your legs. This helps your muscles to cool down.
+> At the finish line, Leo finds a card from Professor Quill: 'A good explorer warms up before every adventure. The next clue is where champions tell their stories.'
+q What do runners need to wear? | running shoes | sandals, socks | You need to wear running shoes.
+q Why mustn't you run in socks? | The track is slippery. | Socks are too hot., It is not fair. | because the track is slippery
+q What should runners do before they start? | drink water | eat a big meal, push other runners | You should drink water before you start.
+q Where must runners stay on the track? | in their lane | behind the line, at the finish | stay in your lane
+q What should you do when you finish? | walk and stretch your legs | sit down quickly, run again | walk for two minutes and stretch your legs
+q Where is the next clue? | where champions tell their stories | in the kitchen, on the track | where champions tell their stories
+t Pushing other runners is allowed. | F | You mustn't push other runners.
+t Stretching after a race helps your muscles cool down. | T | This helps your muscles to cool down.
+t 'You should drink water' is a strong rule that you must never break. | F | should is advice, a good idea.
+o You need to warm up first.
+o Your back should be straight.
+o You mustn't run in socks.
+o Rotate your ankle ten times.
+s ankle | ankel, ancle
+s shoulder | sholder, shoulda
+s thigh | thie, thygh
+s injury | injurie, ingury
+s stretch | strech, streatch
+P Write warm-up instructions for younger explorers before a race. Give at least four steps. Use need to, should and mustn't, and name the parts of the body. | younger explorers at the Sports Dome | to help them warm up safely | 4-7 | 40
+p uses need to | need to; needs to
+p uses should | \\bshould\\b
+p uses mustn't | mustn.t; must not
+p names parts of the body | ankle; shoulder; thigh; hamstring; arm; leg; knee; back; neck; wrist; toe; foot; feet
+p gives steps in order | first; then; next; after that; last; finally
+M First, you need to rotate each ankle ten times. Then put your feet apart and reach down to your toes. Your back should be straight. Next, lift your arms and make small circles with your shoulders. You mustn't do it too fast. Finally, you should drink some water.
+
+L 2.4 | Our sports stars | Read and write a biography with paragraphs, dates and the past simple and present perfect.
+W biography | a true story of a person's life | 📖
+W gymnast | a person who does gymnastics | 🤸
+W champion | the winner of a competition | 🏆
+W setback | a problem that stops you for a time | 🚧
+W medal | a round metal prize | 🥇
+W support | help and encouragement | 🤝
+W talent | a natural ability to do something well | ✨
+W career | the work someone does for a long time | 💼
+G Past simple and present perfect in a biography | Use the past simple for finished events with a time (in 2010, when she was eight). Use the present perfect for her life up to now, with no time (She has won ten medals). | She started running in 2010. / She has won ten medals. / She has never given up.
+g In 2015 she ___ her first race. | won | has won, wins | finished time (in 2015): past simple.
+g She ___ eight world titles so far. | has won | won, wins | up to now: present perfect.
+g He ___ born in Nairobi in 2003. | was | has been, is | past simple: was born.
+g When she was nine, she ___ a swimming club. | joined | has joined, joins | when she was nine: past simple.
+g He has never ___ up, even after injuries. | given | gave, give | has never + past participle.
+g Since then, she ___ in four countries. | has competed | competed, competes | since then: present perfect.
+g In 2019 he ___ his leg. | broke | has broken, breaks | in 2019: past simple.
+g Her family ___ always supported her. | have | has, are | family (they) + have.
+g She ___ her first medal at the age of twelve. | won | has won, wins | at the age of twelve: past simple.
+T The Hall of Champions | biography
+> At the Hall of Champions, every screen tells the story of an athlete. Noor stops at one about a runner called Amina Kiprop.
+> Amina Kiprop is one of the fastest long-distance runners in Africa. She has won six international races and she has broken her country's record twice.
+> Amina was born in a small village in Kenya in 2003. When she was seven, she ran four kilometres to school every morning. A teacher saw her talent and invited her to join the school team.
+> In 2018 she won her first national race. A year later she had a serious setback: she hurt her ankle and could not run for eight months. With the support of her family and her coach, she trained again, slowly at first.
+> Since then, Amina has become a champion. She has visited schools to talk to young runners. 'Running taught me one thing,' she says. 'A setback is just the start of a comeback.'
+q What is the Hall of Champions? | a place where screens tell athletes' stories | a running track, a kitchen | every screen tells the story of an athlete
+q Where was Amina born? | in a village in Kenya | in a big city, in Ethiopia | in a small village in Kenya in 2003
+q Why did she run to school? | It was how she got to school every morning. | She was late., Her coach told her to. | she ran four kilometres to school every morning
+q What happened in 2018? | She won her first national race. | She hurt her ankle., She was born. | In 2018 she won her first national race.
+q What was her setback? | She hurt her ankle and could not run for eight months. | She lost a race., She moved to a new school. | she hurt her ankle
+q What has Amina done since then? | She has become a champion and visited schools. | She has stopped running., She has become a teacher. | Since then, Amina has become a champion.
+q What does her quote mean? | A problem can lead to success later. | Running is dangerous., Never run again after an injury. | A setback is just the start of a comeback.
+t The first paragraph tells us why Amina is famous today. | T | It gives her present-day success.
+t Amina won her first national race when she was seven. | F | She won it in 2018.
+t Dates help the reader follow the order of events. | T | 2003, 2018, a year later.
+o She was born in Kenya in 2003.
+o She has won six international races.
+o She has never given up.
+o A teacher saw her talent.
+s biography | biografy, biograpy
+s champion | champian, chempion
+s gymnast | gymnest, jimnast
+s support | suport, supporrt
+s career | carreer, carier
+P Write a short biography of a sports star you know about (real or from your country). Use paragraphs: why the person is famous today, their childhood, how they worked hard, and a setback or a quote. Use dates, the past simple and the present perfect. | readers of the Hall of Champions screens | to tell an interesting true life story in order | 6-10 | 60
+p says why the person is famous now | famous; one of the best; champion; most successful; has won; has become
+p gives childhood or early life with a date or age | was born; when (he|she) was; in (19|20)\\d\\d; at the age of
+p uses the past simple for events | \\b(won|started|joined|began|trained|moved|played|was|were|hurt|broke|became)\\b
+p uses the present perfect | \\b(has|have) (never |already )?\\w+(ed|en|ne|wn|ught|ad|ut|on|ome)\\b
+p mentions a setback, hard work or a quote | setback; injur; hard; trained; practis; ' 
+M Son Heung-min is one of the most famous footballers in Asia. He has scored more than one hundred goals in England. He was born in South Korea in 1992. When he was a child, his father trained him every day. In 2008 he moved to Germany to play. He had difficult days, but he never stopped working hard. Since then, he has become the captain of his country's team.
+
+L 2.5 | The big match | Read a match story, find words that show feelings and read with expression.
+W fans | people who support a team | 📣
+W stadium | a large place with seats for watching sport | 🏟️
+W cheer | to shout to support someone | 🙌
+W tackle | to try to take the ball from another player | ⚽
+W striker | the player who tries to score goals | 🥅
+W groan | to make a low sound when you are unhappy | 😩
+W roar | a very loud noise from a crowd | 🦁
+W gasp | to breathe in quickly because you are surprised | 😮
+G Words that bring a scene to life | Writers use strong verbs (roar, groan, gasp), adverbs (suddenly, slowly) and short sentences to show excitement. When you read aloud, stress the important words. | The crowd roared. / Suddenly, the ball hit the post. / Silence.
+g The crowd ___ when the ball went in. | roared | said, went | a strong verb: roared.
+g ___, the striker turned and shot. | Suddenly | Sudden, Suddenness | an adverb: Suddenly.
+g Everyone ___ as the ball hit the post. | gasped | told, made | gasp = breathe in in surprise.
+g The home fans ___ when their team lost the ball. | groaned | cheered, smiled | groan = unhappy sound.
+g He ran ___ towards the goal. | quickly | quick, quicker | an adverb: quickly.
+g The ___ tried to tackle him. | defender | stadium, fan | a defender tackles.
+g The ___ was full of noise. | stadium | striker, tackle | the place: stadium.
+g We ___ for our team all match. | cheered | groaned, gasped | cheer = support.
+g The ball flew ___ the net. | into | onto, at | into = inside.
+T The last minute | story
+> The Future City stadium was full. Thirty thousand fans had come to see the final, and Leo and Noor had the last two seats, high up under the roof.
+> With one minute to go, it was still nil-nil. The home team, the City Comets, had the ball. Their striker, a tall girl called Rosa Diaz, ran down the left side of the pitch.
+> A defender slid in to tackle her. The crowd gasped. But Rosa jumped over his leg, kept the ball and looked up.
+> She shot. The ball curved through the air, hit the post – and dropped over the line.
+> For a second there was silence. Then the stadium roared. Strangers hugged each other. Leo was shouting so loudly that he could not hear himself.
+> When the fans were quiet enough to talk, Noor pointed at the big screen. Under the score was a message: 'Explorers, your next clue is at the top of the tower.'
+q Where were Leo and Noor sitting? | high up under the roof | next to the pitch, on the team bench | the last two seats, high up under the roof
+q What was the score with one minute to go? | nil-nil | one-nil, two-one | it was still nil-nil
+q Who is Rosa Diaz? | the City Comets' striker | a defender, the coach | Their striker, a tall girl called Rosa Diaz
+q Why did the crowd gasp? | A defender slid in to tackle Rosa. | Rosa fell over., The ball hit a fan. | A defender slid in to tackle her. The crowd gasped.
+q How did the ball go into the goal? | It hit the post and dropped over the line. | Rosa kicked it straight in., The goalkeeper dropped it. | hit the post – and dropped over the line
+q Which short sentence builds tension before the crowd roars? | For a second there was silence. | The stadium was full., She shot. | Silence before the noise makes the moment stronger.
+q Where is the next clue? | at the top of the tower | under the seats, on the pitch | your next clue is at the top of the tower
+t The City Comets won the match. | T | Rosa scored in the last minute.
+t Leo could hear his own voice clearly. | F | he could not hear himself
+t 'The crowd gasped' shows the fans were surprised. | T | gasp = breathe in suddenly in surprise.
+o The crowd gasped.
+o Then the stadium roared.
+o The ball hit the post.
+o Strangers hugged each other.
+s stadium | stadiam, staydium
+s striker | stryker, strikker
+s tackle | tackel, takle
+s cheered | cheerd, cheared
+s suddenly | suddenley, sudenly
+
+L 2.6 | Sports day report | Write a short report about a sports event, using the unit's language.
+W report | a piece of writing that tells what happened | 📰
+W event | something important that happens | 🗓️
+W relay | a race in which team members run one after another | 🏃
+W finish line | the line at the end of a race | 🏁
+W score | the number of points or goals | 🔢
+W result | the final score or the winner | ✅
+W record | the best result ever | 📈
+W team spirit | the feeling of working well together | 🤝
+G Writing a report | Start with what, where and when. Then give the events in order with the past simple. End with the result and how people felt. | The Future City sports day took place on Saturday. / First, ... Then, ... / In the end, the Blue team won.
+g The sports day ___ place on Saturday. | took | has taken, takes | past simple: took place.
+g ___, there was a relay race. | First | Firstly of, At first of | First = the first event.
+g The Blue team ___ the relay. | won | has won, wins | past simple for the event.
+g ___ the end, everyone had a picnic. | In | At, On | In the end.
+g The crowd ___ loudly for every runner. | cheered | groaned, gasped | supporting: cheered.
+g It was ___ exciting race of the day. | the most | most, the more | superlative: the most.
+g We ___ never had such a good sports day before. | have | has, had to | We + have never.
+g After that, the Red team ___ a new record. | set | sets, has set | past simple: set.
+g Everyone felt proud ___ their team spirit. | of | for, at | proud of.
+T The Future City sports day | report
+> The Future City sports day took place on Saturday at the Sports Dome. More than two hundred explorers from six teams took part.
+> First, there was a swimming race. Tomas from the Green team won it easily. Then came the badminton final, which went on for almost an hour.
+> After lunch, the teams ran the relay. The Red team dropped the baton, but they picked it up and still finished second. The Blue team won and set a new Dome record.
+> In the end, the Blue team had the highest score. 'We have never had such strong team spirit,' said their captain. Even the teams that lost were cheering at the finish line.
+q Where did the sports day take place? | at the Sports Dome | at the stadium, at a school | on Saturday at the Sports Dome
+q How many teams took part? | six | two hundred, three | explorers from six teams
+q What was the first event? | a swimming race | the relay, the badminton final | First, there was a swimming race.
+q What went wrong for the Red team? | They dropped the baton. | They fell in the pool., They lost their shoes. | The Red team dropped the baton
+q Which team won the sports day? | the Blue team | the Red team, the Green team | the Blue team had the highest score
+q How did the teams that lost behave? | They cheered at the finish line. | They went home early., They were angry. | Even the teams that lost were cheering
+t The report starts with what, where and when. | T | It names the event, the place and the day.
+t The badminton final was very short. | F | It went on for almost an hour.
+t The report gives the events in the order they happened. | T | First, then, after lunch, in the end.
+o The sports day took place on Saturday.
+o The Blue team set a new record.
+o In the end, everyone cheered.
+o First, there was a swimming race.
+s report | raport, reportt
+s relay | relai, reley
+s record | recourd, recorde
+s result | resalt, rezult
+s spirit | spirrit, spirt
+P Write a report of a sports event at your school or in your town for the Future City newspaper. Say what, where and when; give at least three events in order; give the result and how people felt. | readers of the Future City newspaper | to tell them what happened at the event | 5-8 | 50
+p says what, where or when at the start | took place; on (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday); at the; in our school; last
+p gives events in order | first; then; after that; next; after lunch; later; finally; in the end
+p uses the past simple | \\b(won|ran|played|was|were|took|scored|finished|lost|cheered|came|set)\\b
+p gives the result or winner | won; winner; result; score; first place; champion; the end
+p says how people felt | proud; happy; excited; tired; sad; nervous; cheered; team spirit
+M Our school sports day took place last Friday on the school field. First, the younger children ran a sack race. Then the older classes played a football match, and our class scored three goals. After lunch there was a relay. In the end, the Yellow team won the cup. Everyone was tired but very proud of their team.
+""")),
 ]

@@ -16,4 +16,17 @@ Listening: checked against the audioscripts (tracks named below), not against th
 
 Not yet covered in Unit 1: speaking tasks beyond the Speaking room (presentation delivery), the word search (WB 1.1), map labelling with a drawn globe.
 
-## Units 2-9: not built yet
+## Unit 2 Sport (Camday unit 2) - built
+
+| Lesson | Source | Words to use | Grammar | Listening | Writing | Camday tasks |
+|---|---|---|---|---|---|---|
+| 2.1 | LB 2.1 acts 1-10; WB 2.1; Unit Test 2 vocab | sports; racquet, goggles, shin pads, goalposts, trunks, shuttlecock, court, pitch | giving reasons (because / so / as long as) | four young people say why they love their sport (track 11): identify sport, true/false details | WB: answer a question about your sport; LB act 10 survey + bar chart | listening "Voices of the Sports Dome" (6 q); survey report text; writing: your sport, equipment, reasons |
+| 2.2 | LB 2.2 acts 1-7; WB 2.2 | carbohydrate, protein, nutrient, digest, muscle, energy | 1st conditional with if / unless | read-and-listen tips (track 12) | energy tips poster with 1st conditional | text "Energy tips from the Dome kitchen"; writing: four tips with if / unless |
+| 2.3 | LB 2.3 acts 1-6; WB 2.3; Unit Test 2 grammar 1 | ankle, shoulder, thighs, hamstrings, rotate, stretch | need to / should / mustn't for advice and instructions | a coach gives warm-up instructions (track 13): follow steps, numbers | instructions | listening "Coach Sam's warm-up" (6 q); track rules text; writing: warm-up instructions |
+| 2.4 | LB 2.4 acts 1-7; WB 2.4 | biography, gymnast, champion, setback, medal | past simple vs present perfect in a biography | - | biography in 4 paragraphs with dates and a quote | text "The Hall of Champions"; writing: a sports star's biography |
+| 2.5 | LB 2.5 acts 1-8; WB 2.5 | football words; descriptive verbs (roar, groan, gasp) | descriptive language, reading with expression | read-and-listen story (tracks 14-16) | - | story "The last minute": details, tension, word meaning |
+| 2.6 | LB 2.6 project (report / presentation); LB 2.7 review | report, event, relay, result, record | report structure (what/where/when, order, result) | - | report of a sports event | text "The Future City sports day"; writing: a sports event report |
+
+Unit Test 2 (school) checks: equipment words, body-part spelling, need / should / mustn't, 1st conditional, plus reading and writing - all covered by the lessons above.
+
+## Units 3-9: not built yet
