@@ -85,7 +85,7 @@ VIDEOS["4.3"] = [
        S("Grass!", TICK("q"), B("grass", x=360, y=290, color=GREEN))),
     SC("idea", "A food chain",
        S("All animals need food. Food gives them energy to move and grow.", T("food → **energy**", x=100, y=180, on="energy")),
-       S("Grass grows using sunlight. A rabbit eats the grass. A fox eats the rabbit. This is a food chain!", EMO("☀️", 100, 260, 60, on="sunlight"), EMO("🌾", 220, 260, 60, on="Grass grows"), T("→", x=300, y=275, on="A rabbit eats"), EMO("🐰", 360, 260, 60, on="A rabbit eats"), T("→", x=440, y=275, on="A fox eats"), EMO("🦊", 500, 260, 60, on="A fox eats"), T("**food chain**", x=620, y=275, on="food chain")),
+       S("Grass grows using sunlight. Then a hungry rabbit hops by. Then a hungry fox. This is a food chain!", EMO("☀️", 100, 260, 60, on="sunlight"), EMO("🌾", 220, 260, 60, on="Grass grows"), T("→", x=300, y=275, on="hungry rabbit"), EMO("🐰", 360, 260, 60, on="hungry rabbit"), T("→", x=440, y=275, on="hungry fox"), EMO("🦊", 500, 260, 60, on="hungry fox"), T("**food chain**", x=620, y=275, on="food chain")),
        S("Your turn. In this food chain, what does the rabbit eat? Pause the video and choose.", pause="v43a", do=[PAUSE("In this food chain, what does the rabbit eat? (grass → rabbit → fox)")]),
        S("Grass!", B("grass 🌾", x=100, y=360, color=GREEN))),
     SC("idea", "Reading the arrows",
