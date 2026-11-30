@@ -29,6 +29,9 @@ with sync_playwright() as p:
         pg.get_by_text('Q1', exact=True).first.click(); pg.wait_for_timeout(500)
         ok(pg.query_selector('.qcard textarea.para') is not None, f'R3c {name}: the first Practice task is the learner\'s own writing')
         ok(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), f'R4 {name}: no sideways scrolling')
+        for u in range(2, 10):
+            r = pg.evaluate(f"""(async()=>{{ await Core.switchUnit({u}); const S = Core.C.sections; return [S.length, S.filter(s => s.req.some(q => q.listen)).length, S.filter(s => s.prac.some(q => q.type === 'para')).length]; }})()""")
+            ok(r[0] == 6 and r[1] >= 2 and r[2] >= 4, f'R6 {name}: Stage 6 Unit {u} has 6 lessons, listening and writing {r}')
         ok(not errs, f'R5 {name}: no page errors {errs[:1]}')
         b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]
