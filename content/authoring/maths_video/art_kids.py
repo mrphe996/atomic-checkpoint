@@ -96,29 +96,30 @@ def pond():
 HOP = [{"transform": "translate(0,0)"}, {"transform": "translate(90px,-90px)", "offset": .5}, {"transform": "translate(170px,-95px)"}]
 
 
-def growth(items, names=None):
-    """things in a row, each one bigger (parts g0, g1…) with arrows between (k0, k1…); names under them (n0, n1…)"""
+def growth(items, names=None, row=False):
+    """things in a row, each one bigger (parts g0, g1…) with arrows between (k0, k1…); names under them (n0, n1…).
+    row=True: a plain row, same size, no arrows (grow_on then only shows them)"""
     n = len(items)
     xs = [480 * (i + 0.5) / n for i in range(n)]
     out = ""
     for i, (x, e) in enumerate(zip(xs, items)):
-        sz = (60 + 34 * i / max(n - 1, 1)) * min(1, 3 / n)
+        sz = 64 * min(1, 3.5 / n) if row else (60 + 34 * i / max(n - 1, 1)) * min(1, 3 / n)
         out += f'<g data-p="g{i}" data-o="50% 100%"><text x="{x:.0f}" y="200" font-size="{sz:.0f}" text-anchor="middle">{e}</text></g>'
         if names:
             out += f'<g data-p="n{i}">{label(x, 250, names[i], size=22)}</g>'
-        if i:
+        if i and not row:
             x0 = xs[i - 1] + 26
             x1 = x - 34
             out += f'<path data-p="k{i - 1}" d="M{x0:.0f} 165 L{x1:.0f} 165 M{x1 - 10:.0f} 157 L{x1:.0f} 165 L{x1 - 10:.0f} 173" stroke="{INK}" stroke-width="4" stroke-linecap="round" fill="none"/>'
     return svgv("0 50 480 220", out)
 
 
-def grow_on(art_id, n, words, **k):
+def grow_on(art_id, n, words, row=False, **k):
     """each stage appears on its word; its arrow draws on first"""
     from maths_video.prim import SHOW, DRAW, HIDE
-    acts = [HIDE(art_id, [f"g{i}" for i in range(n)] + [f"n{i}" for i in range(n)] + [f"k{i}" for i in range(n - 1)])]
+    acts = [HIDE(art_id, [f"g{i}" for i in range(n)] + [f"n{i}" for i in range(n)] + ([] if row else [f"k{i}" for i in range(n - 1)]))]
     for i, w in enumerate(words):
-        if i:
+        if i and not row:
             acts.append(DRAW(art_id, f"k{i - 1}", 0.5, on=w, **k))
         acts.append(SHOW(art_id, [f"g{i}", f"n{i}"], on=w, pt=True, **k))
     return acts
