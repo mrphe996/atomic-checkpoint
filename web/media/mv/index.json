@@ -125616,10 +125616,10 @@
    "burned": true
   },
   "3.3": {
-   "src": "media/mv/sc3/3-3.mp4",
+   "src": "media/mv/sc3/3-3.mp4?v=7304047",
    "poster": "media/mv/sc3/3-3_poster.jpg",
    "srt": "media/mv/sc3/3-3.srt",
-   "dur": 134.72,
+   "dur": 134.8,
    "captions": [
     [
      0.6,
@@ -125634,253 +125634,257 @@
      "Stage 3 Science."
     ],
     [
-     4.18,
+     4.19,
      "Lesson 3.3: Transparent and opaque."
     ],
     [
-     7.59,
+     7.61,
      "Jack looks through the window."
     ],
     [
-     9.62,
+     9.63,
      "He sees trees and sky."
     ],
     [
-     11.1,
+     11.11,
      "He looks at the wall."
     ],
     [
-     12.51,
+     12.53,
      "He sees nothing behind it!"
     ],
     [
-     14.82,
+     14.83,
      "Why can we see through some things?"
     ],
     [
-     17.2,
+     17.04,
      "Let's find out."
     ],
     [
-     18.77,
+     18.54,
      "Let's remember."
     ],
     [
-     19.78,
+     19.55,
      "A shadow forms when light is blocked."
     ],
     [
-     22.81,
+     22.59,
      "Quick question."
     ],
     [
-     23.85,
+     23.63,
      "Is your shadow near or away from the light?"
     ],
     [
-     30.37,
+     30.17,
      "Away from the light!"
     ],
     [
-     32.59,
+     32.35,
      "Light goes straight through glass."
     ],
     [
-     35.02,
+     34.72,
      "Glass is transparent."
     ],
     [
-     36.52,
+     36.19,
      "Transparent means see-through."
     ],
     [
-     39.22,
+     38.83,
      "Clear water, cling film and a drinking glass are transparent too."
     ],
     [
-     44.17,
+     43.85,
      "Some materials do not let any light through."
     ],
     [
-     47.12,
+     46.82,
      "Wood, brick, metal and a thick book."
     ],
     [
-     49.54,
+     49.24,
      "We call them opaque."
     ],
     [
-     51.43,
+     51.14,
      "Opaque materials make dark shadows."
     ],
     [
-     54.5,
+     54.21,
      "Watch me test with a torch."
     ],
     [
-     56.29,
+     56.0,
      "I shine it at a plastic bottle: the light goes through."
     ],
     [
-     59.92,
+     59.66,
      "At a book: no light gets through!"
     ],
     [
-     62.65,
+     62.4,
      "Let's think together."
     ],
     [
-     64.08,
+     63.83,
      "Thick curtains keep the light out at bedtime."
     ],
     [
-     67.15,
+     66.88,
      "Are they transparent, or opaque?"
     ],
     [
-     69.33,
+     69.06,
      "Think with me."
     ],
     [
-     73.83,
+     73.56,
      "Opaque!"
     ],
     [
-     75.48,
+     75.31,
      "Your turn."
     ],
     [
-     76.16,
+     76.0,
      "Which material is transparent?"
     ],
     [
-     78.22,
+     78.07,
      "Brick, wood, or window glass?"
     ],
     [
-     80.21,
+     80.07,
      "Pause the video and choose."
     ],
     [
-     83.46,
+     83.33,
      "Window glass!"
     ],
     [
-     85.36,
+     85.31,
      "One more."
     ],
     [
-     85.96,
+     85.93,
      "Why are windows made of glass?"
     ],
     [
-     87.95,
+     88.0,
      "Pause the video and choose."
     ],
     [
-     91.14,
+     91.26,
      "So light comes in, and we can see out!"
     ],
     [
-     94.21,
+     94.35,
      "Sam said: let's make a front door out of clear glass."
     ],
     [
-     97.73,
+     97.88,
      "Can you spot the mistake?"
     ],
     [
-     102.93,
+     103.09,
      "Everyone could see in!"
     ],
     [
-     104.42,
+     104.54,
      "A door is opaque, so nobody can see inside."
     ],
     [
-     107.88,
+     107.93,
      "Some jellyfish are transparent."
     ],
     [
-     110.05,
+     110.12,
      "You can see right through them!"
     ],
     [
-     112.78,
+     112.86,
      "So the window is transparent: light goes through."
     ],
     [
-     116.04,
+     116.2,
      "The wall is opaque: no light gets through!"
     ],
     [
-     119.39,
+     119.62,
      "Let's remember."
     ],
     [
-     120.44,
+     120.66,
      "Transparent materials let light through."
     ],
     [
-     123.22,
+     123.45,
      "We can see through them."
     ],
     [
-     125.44,
+     125.68,
      "Opaque materials let no light through."
     ],
     [
-     128.67,
+     128.85,
      "Well done, shining star! Now practise lesson 3.3 on Camday."
     ]
    ],
    "times": {
-    "v33a": 82.41,
-    "v33b": 90.09
+    "v33a": 82.28,
+    "v33b": 90.21
    },
    "chapters": [
     [
-     7.34,
+     7.36,
      "Window or wall?"
     ],
     [
-     18.52,
+     14.58,
+     "Why?"
+    ],
+    [
+     18.29,
      "Shadows"
     ],
     [
-     32.34,
+     32.1,
      "Transparent"
     ],
     [
-     43.92,
+     43.6,
      "Opaque"
     ],
     [
-     54.25,
+     53.96,
      "Watch me"
     ],
     [
-     62.4,
+     62.15,
      "Together"
     ],
     [
-     75.23,
+     75.06,
      "Your turn"
     ],
     [
-     93.96,
+     94.1,
      "Spot the mistake"
     ],
     [
-     107.63,
+     107.68,
      "In real life"
     ],
     [
-     112.53,
+     112.61,
      "Back to Jack"
     ],
     [
-     119.14,
+     119.37,
      "Remember"
     ]
    ],
@@ -126748,93 +126752,93 @@
    "burned": true
   },
   "3.4": {
-   "src": "media/mv/sc3/3-4.mp4",
+   "src": "media/mv/sc3/3-4.mp4?v=7252764",
    "poster": "media/mv/sc3/3-4_poster.jpg",
    "srt": "media/mv/sc3/3-4.srt",
-   "dur": 135.56,
+   "dur": 135.72,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.31,
+     2.33,
      "I'm Kiko."
     ],
     [
-     2.98,
+     3.01,
      "Stage 3 Science."
     ],
     [
-     4.17,
+     4.21,
      "Lesson 3.4: Translucent materials."
     ],
     [
-     7.51,
+     7.57,
      "At the festival, Mei's paper lantern glows softly."
     ],
     [
-     10.86,
+     10.96,
      "Light comes through, but you cannot see the candle clearly."
     ],
     [
-     15.37,
+     15.51,
      "What kind of material is it?"
     ],
     [
-     17.21,
+     17.37,
      "Let's find out."
     ],
     [
-     18.75,
+     18.92,
      "Let's remember."
     ],
     [
-     19.79,
+     19.94,
      "Transparent means see-through."
     ],
     [
-     21.87,
+     21.99,
      "Opaque means no light gets through."
     ],
     [
-     24.84,
+     24.92,
      "Quick question."
     ],
     [
-     25.91,
+     25.94,
      "Is a brick transparent, or opaque?"
     ],
     [
-     31.87,
+     31.8,
      "Opaque!"
     ],
     [
-     33.64,
+     33.56,
      "Look at a bathroom window."
     ],
     [
-     35.35,
+     35.29,
      "It is bumpy, or cloudy."
     ],
     [
-     36.87,
+     36.82,
      "Light comes in, so the room is bright."
     ],
     [
-     39.38,
+     39.36,
      "But everything looks blurry."
     ],
     [
-     41.77,
+     41.78,
      "Materials like this are translucent."
     ],
     [
-     44.89,
+     44.9,
      "Your turn."
     ],
     [
-     45.6,
+     45.61,
      "What does translucent mean?"
     ],
     [
@@ -126846,177 +126850,181 @@
      "It lets some light through, but not all!"
     ],
     [
-     54.05,
+     54.06,
      "Transparent lets all the light through."
     ],
     [
-     56.77,
+     56.74,
      "Translucent lets some light through."
     ],
     [
-     59.28,
+     59.21,
      "Opaque lets no light through."
     ],
     [
-     61.85,
+     61.75,
      "Watch me hold a thin plastic bag up to a window."
     ],
     [
-     65.09,
+     64.99,
      "Light comes through, but I cannot see clearly."
     ],
     [
-     68.18,
+     68.1,
      "It is translucent!"
     ],
     [
-     69.95,
+     69.87,
      "Let's think together."
     ],
     [
-     71.37,
+     71.31,
      "Frosted glass lets light in, but you can't see through clearly."
     ],
     [
-     75.64,
+     75.61,
      "Which group?"
     ],
     [
-     76.45,
+     76.44,
      "Think with me."
     ],
     [
-     80.95,
+     80.94,
      "Translucent!"
     ],
     [
-     82.79,
+     82.88,
      "Your turn."
     ],
     [
-     83.48,
+     83.57,
      "Which material is translucent?"
     ],
     [
-     85.54,
+     85.65,
      "Clear glass, tissue paper, or wood?"
     ],
     [
-     87.95,
+     88.07,
      "Pause the video and choose."
     ],
     [
-     91.21,
+     91.33,
      "Tissue paper!"
     ],
     [
-     93.21,
+     93.35,
      "Sam said: frosted glass is transparent, because it is glass."
     ],
     [
-     97.3,
+     97.4,
      "Can you spot the mistake?"
     ],
     [
-     102.56,
+     102.64,
      "Frosted glass only lets some light through."
     ],
     [
-     105.51,
+     105.66,
      "It is translucent!"
     ],
     [
-     107.3,
+     107.47,
      "Shine a torch through your fingers in the dark."
     ],
     [
-     110.5,
+     110.65,
      "They glow red!"
     ],
     [
-     111.46,
+     111.59,
      "Your skin lets a little light through."
     ],
     [
-     114.6,
+     114.7,
      "So Mei's paper lantern is translucent."
     ],
     [
-     117.16,
+     117.26,
      "It lets some light through, so it glows softly!"
     ],
     [
-     120.89,
+     120.96,
      "Let's remember."
     ],
     [
-     121.92,
+     122.02,
      "Transparent: all light."
     ],
     [
-     123.52,
+     123.65,
      "Translucent: some light."
     ],
     [
-     125.18,
+     125.34,
      "Opaque: no light."
     ],
     [
-     126.91,
+     127.09,
      "Translucent things look blurry."
     ],
     [
-     129.63,
+     129.78,
      "Well done, shining star! Now practise lesson 3.4 on Camday."
     ]
    ],
    "times": {
     "v34a": 49.79,
-    "v34b": 90.16
+    "v34b": 90.28
    },
    "chapters": [
     [
-     7.25,
+     7.32,
      "The paper lantern"
     ],
     [
-     18.5,
+     15.26,
+     "Why?"
+    ],
+    [
+     18.67,
      "Transparent and opaque"
     ],
     [
-     33.39,
+     33.31,
      "Translucent"
     ],
     [
-     53.8,
+     53.81,
      "Three groups"
     ],
     [
-     61.6,
+     61.5,
      "Watch me"
     ],
     [
-     69.7,
+     69.62,
      "Together"
     ],
     [
-     82.54,
+     82.63,
      "Your turn"
     ],
     [
-     92.96,
+     93.1,
      "Spot the mistake"
     ],
     [
-     107.05,
+     107.22,
      "In real life"
     ],
     [
-     114.35,
+     114.45,
      "Back to the lantern"
     ],
     [
-     120.64,
+     120.72,
      "Remember"
     ]
    ],
@@ -127024,251 +127032,255 @@
    "burned": true
   },
   "4.1": {
-   "src": "media/mv/sc3/4-1.mp4",
+   "src": "media/mv/sc3/4-1.mp4?v=7257060",
    "poster": "media/mv/sc3/4-1_poster.jpg",
    "srt": "media/mv/sc3/4-1.srt",
-   "dur": 123.52,
+   "dur": 122.96,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.31,
+     2.34,
      "I'm Kiko."
     ],
     [
-     2.98,
+     3.02,
      "Stage 3 Science."
     ],
     [
-     4.17,
+     4.23,
      "Lesson 4.1: Our organs."
     ],
     [
-     6.69,
+     6.77,
      "After a race, Priya puts her hand on her chest."
     ],
     [
-     9.73,
+     9.93,
      "Thump, thump, thump!"
     ],
     [
-     11.02,
+     11.27,
      "She is breathing fast too."
     ],
     [
-     13.26,
+     13.56,
      "What is working inside her body?"
     ],
     [
-     15.47,
+     15.73,
      "Let's find out."
     ],
     [
-     17.06,
+     17.3,
      "Let's remember."
     ],
     [
-     18.01,
+     18.23,
      "We have a head, arms, legs, hands and feet."
     ],
     [
-     21.28,
+     21.45,
      "Quick question."
     ],
     [
-     22.33,
+     22.49,
      "Where do our legs bend?"
     ],
     [
-     27.5,
+     27.62,
      "The knees!"
     ],
     [
-     29.31,
+     29.48,
      "Inside your body there are special parts called organs."
     ],
     [
-     33.0,
+     33.27,
      "Each organ has an important job."
     ],
     [
-     35.69,
+     36.02,
      "Your heart pumps blood all around your body."
     ],
     [
-     39.2,
+     39.13,
      "Your lungs breathe air in and out."
     ],
     [
-     42.1,
+     41.97,
      "Your stomach holds the food you eat."
     ],
     [
-     45.14,
+     45.01,
      "Your turn."
     ],
     [
-     45.83,
+     45.71,
      "Which organ pumps blood around your body?"
     ],
     [
-     48.65,
+     48.57,
      "Pause the video and choose."
     ],
     [
-     51.91,
+     51.85,
      "The heart!"
     ],
     [
-     53.7,
+     53.63,
      "Watch me jump ten times."
     ],
     [
-     55.33,
+     55.23,
      "Now I feel my chest."
     ],
     [
-     56.7,
+     56.57,
      "My heart beats faster!"
     ],
     [
-     58.2,
+     58.04,
      "And I breathe faster too."
     ],
     [
-     60.45,
+     60.26,
      "Let's think together."
     ],
     [
-     61.88,
+     61.62,
      "Which organ takes in the air you breathe?"
     ],
     [
-     64.67,
+     64.26,
      "Think with me."
     ],
     [
-     69.17,
+     68.71,
      "The lungs!"
     ],
     [
-     70.91,
+     70.61,
      "Your turn."
     ],
     [
-     71.57,
+     71.27,
      "There is one more organ."
     ],
     [
-     73.16,
+     72.86,
      "It is in your head, and it helps you think, learn and remember."
     ],
     [
-     77.33,
+     77.03,
      "Which organ do you think with?"
     ],
     [
-     79.31,
+     79.01,
      "Pause the video and choose."
     ],
     [
-     82.5,
+     82.2,
      "The brain!"
     ],
     [
-     84.43,
+     84.04,
      "Sam said: my heart only works when I am awake."
     ],
     [
-     87.5,
+     87.04,
      "Can you spot the mistake?"
     ],
     [
-     92.72,
+     92.22,
      "Your heart and lungs work all day and all night, even when you sleep!"
     ],
     [
-     97.62,
+     97.4,
      "Doctors listen to your heart and lungs with a stethoscope."
     ],
     [
-     102.18,
+     101.81,
      "So Priya's heart pumped faster, and her lungs breathed faster, to help her run!"
     ],
     [
-     107.97,
+     107.61,
      "Let's remember."
     ],
     [
-     108.98,
+     108.56,
      "Organs are body parts with special jobs."
     ],
     [
-     112.23,
+     111.65,
      "Heart: pumps blood."
     ],
     [
-     113.56,
+     112.97,
      "Lungs: breathe."
     ],
     [
-     114.61,
+     114.01,
      "Brain: thinks."
     ],
     [
-     115.59,
+     114.98,
      "Stomach: holds food."
     ],
     [
-     117.54,
+     116.92,
      "Well done, shining star! Now practise lesson 4.1 on Camday."
     ]
    ],
    "times": {
-    "v41a": 50.86,
-    "v41b": 81.45
+    "v41a": 50.8,
+    "v41b": 81.15
    },
    "chapters": [
     [
-     6.44,
-     "Race day"
+     6.52,
+     "Thump, thump"
     ],
     [
-     16.81,
-     "My body"
+     13.31,
+     "Why?"
     ],
     [
-     29.06,
+     17.05,
+     "Our bodies"
+    ],
+    [
+     29.23,
      "Organs"
     ],
     [
-     53.45,
+     53.38,
      "Watch me"
     ],
     [
-     60.2,
+     60.01,
      "Together"
     ],
     [
-     70.66,
+     70.36,
      "Your turn"
     ],
     [
-     84.18,
+     83.79,
      "Spot the mistake"
     ],
     [
-     97.37,
+     97.15,
      "In real life"
     ],
     [
-     101.93,
-     "Back to the race"
+     101.56,
+     "Back to Priya"
     ],
     [
-     107.72,
+     107.36,
      "Remember"
     ]
    ],
