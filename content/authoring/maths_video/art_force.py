@@ -241,3 +241,29 @@ def close(art_id, **k):
 def open_(art_id, **k):
     from maths_video.prim import PA
     return PA(art_id, "lever", [{"transform": "rotate(0deg)"}, {"transform": "rotate(-35deg)"}], 0.4, fill="both", **k)
+
+
+# ---------- pushes, pulls and falling (Stage 3 Unit 5) ----------
+def box_forces():
+    """a box on the floor with a push arrow from the left (`push`) and a pull rope to the right (`pull`); the box (`bx`) slides"""
+    return svgv("0 0 480 300", f'''<path d="M0 250 H480" stroke="{INK}" stroke-width="4"/>
+      <g data-p="bx"><rect x="190" y="150" width="100" height="100" rx="6" fill="#C8925A" {SW}/><path d="M190 190 H290" stroke="#8B6B4E" stroke-width="4"/>
+        {farrow("push", 80, 200, 100, 0, RED, "push", 10)}<g data-p="rope"><path d="M290 200 L380 200" stroke="#8B6B4E" stroke-width="6"/></g>{farrow("pull", 380, 200, 80, 0, BLUE, "pull", 10)}</g>''')
+
+
+def slide_box(art_id, dx, **k):
+    from maths_video.prim import PA
+    return PA(art_id, "bx", [{"transform": "translateX(0)"}, {"transform": f"translateX({dx}px)"}], 1.2, fill="both", ease="ease-out", **k)
+
+
+def throw_up(named=True):
+    """a ball thrown up and falling back (path pBall); a gravity arrow (`g`) points down to the ground"""
+    return svgv("0 0 480 330", f'''<path d="M0 300 H480" stroke="{INK}" stroke-width="4"/><rect x="0" y="300" width="480" height="30" fill="#9BCB7A"/>
+      <text x="120" y="296" font-size="80" text-anchor="middle">🧒</text>
+      <path data-p="pBall" d="M150 220 C200 -40 320 -40 360 280" fill="none"/>
+      {farrow("g", 420, 80, 0, 140, RED, "gravity" if named else "", 9, -1)}''')
+
+
+def ball_fly(art_id, **k):
+    from maths_video.prim import FLOW
+    return FLOW(art_id, "pBall", n=1, color=RED, lap=2.2, fade=True, r=16, rep=1, ease="ease-in-out", nopoint=True, **k)

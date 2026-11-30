@@ -88,3 +88,20 @@ def fox_ears():
 def lose_heat(art_id, **k):
     from maths_video.prim import FLOW
     return [FLOW(art_id, f"pH{i}", n=2, color="#FF8A3D", lap=1.6, fade=True, rep="end", r=7, nopoint=True, **k) for i in range(4)]
+
+
+# ---------- Sun, Earth and Moon sizes; the Moon's craters (Stage 3 Unit 6) ----------
+def three_spheres():
+    """the Sun (part sun, huge, partly off the left), the Earth (earth) and the Moon (moon); labels lSun, lEarth, lMoon"""
+    return svgv("0 0 480 330", f'''<rect x="0" y="0" width="480" height="330" rx="20" fill="{SKY}"/><clipPath id="tsClip"><rect width="480" height="330" rx="20"/></clipPath>
+      <g data-p="sun" data-o="50% 50%" clip-path="url(#tsClip)"><circle cx="40" cy="165" r="180" fill="{YEL}" stroke="#FFB000" stroke-width="5"/></g>
+      <g data-p="earth" data-o="50% 50%"><circle cx="320" cy="165" r="48" fill="#3A7BD5" stroke="#fff" stroke-width="2"/><path d="M300 140 q20 -10 30 6 q-6 18 -30 -6 z M318 180 q24 -4 26 14 q-20 8 -26 -14 z" fill="#6FBF73"/></g>
+      <g data-p="moon" data-o="50% 50%"><circle cx="430" cy="165" r="14" fill="#D9D5C7" stroke="#fff" stroke-width="2"/></g>
+      <g data-p="lSun">{label(90, 310, "Sun", size=20, fill=INK)}</g><g data-p="lEarth">{label(320, 245, "Earth", size=20, fill="#fff")}</g><g data-p="lMoon">{label(430, 210, "Moon", size=18, fill="#fff")}</g>''')
+
+
+def moon_close():
+    """a big grey Moon with craters (part cr, to SHOW) and footprints (fp)"""
+    cr = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#B9B4A5" stroke="#8F8A7C" stroke-width="3"/>' for x, y, r in ((190, 120, 30), (290, 150, 18), (220, 230, 22), (300, 240, 34), (160, 190, 12)))
+    return svgv("0 0 480 330", f'''<rect x="0" y="0" width="480" height="330" rx="20" fill="{SKY}"/><circle cx="240" cy="170" r="140" fill="#D9D5C7" stroke="#fff" stroke-width="3"/>
+      <g data-p="cr">{cr}</g><g data-p="fp"><text x="360" y="300" font-size="34">👣</text></g>''')
