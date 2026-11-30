@@ -1,187 +1,187 @@
 1
-00:00:00,600 --> 00:00:03,320
+00:00:00,600 --> 00:00:03,400
 You are a shining star!
 
 2
-00:00:03,370 --> 00:00:04,530
+00:00:03,450 --> 00:00:04,640
 I'm Astro.
 
 3
-00:00:04,580 --> 00:00:06,460
+00:00:04,690 --> 00:00:06,630
 Stage 5 Science.
 
 4
-00:00:06,510 --> 00:00:11,480
+00:00:06,680 --> 00:00:11,770
 Lesson 5.2: Gravity and satellites.
 
 5
-00:00:11,530 --> 00:00:16,630
+00:00:11,820 --> 00:00:18,030
 On TV, the weather forecaster shows a picture of clouds over the whole country.
 
 6
-00:00:16,680 --> 00:00:18,740
+00:00:18,080 --> 00:00:20,480
 It was taken from space!
 
 7
-00:00:18,790 --> 00:00:20,210
+00:00:20,530 --> 00:00:22,360
 What took the picture?
 
 8
-00:00:20,260 --> 00:00:21,760
+00:00:22,410 --> 00:00:24,200
 Let's find out.
 
 9
-00:00:21,810 --> 00:00:22,690
+00:00:24,250 --> 00:00:25,170
 Let's remember.
 
 10
-00:00:22,740 --> 00:00:26,520
+00:00:25,220 --> 00:00:29,180
 Gravity pulls things towards the centre of the Earth.
 
 11
-00:00:26,570 --> 00:00:27,560
+00:00:29,230 --> 00:00:30,380
 Quick question.
 
 12
-00:00:27,610 --> 00:00:33,740
+00:00:30,430 --> 00:00:37,000
 What do we call the push of a surface?
 
 13
-00:00:33,790 --> 00:00:35,600
+00:00:37,050 --> 00:00:38,770
 The normal force!
 
 14
-00:00:35,650 --> 00:00:39,650
+00:00:38,820 --> 00:00:43,290
 A satellite is an object that moves around a planet.
 
 15
-00:00:39,700 --> 00:00:41,830
+00:00:43,340 --> 00:00:45,710
 Its path is called an orbit.
 
 16
-00:00:41,880 --> 00:00:46,820
+00:00:45,760 --> 00:00:51,210
 People build satellites for phones, TV, weather and maps.
 
 17
-00:00:46,870 --> 00:00:47,550
+00:00:51,260 --> 00:00:52,060
 Your turn.
 
 18
-00:00:47,600 --> 00:00:50,190
+00:00:52,110 --> 00:00:55,110
 What keeps a satellite in its orbit?
 
 19
-00:00:50,240 --> 00:00:53,570
+00:00:55,160 --> 00:00:58,810
 Pause the video and choose.
 
 20
-00:00:53,620 --> 00:00:58,220
+00:00:58,860 --> 00:01:02,650
 Gravity pulling it towards the Earth, while it moves fast!
 
 21
-00:00:58,270 --> 00:01:02,360
-Gravity pulls a satellite towards the Earth all the time.
+00:01:02,700 --> 00:01:05,290
+Gravity pulls it in all the time.
 
 22
-00:01:02,410 --> 00:01:05,120
+00:01:05,340 --> 00:01:08,340
 But it also moves forwards, very fast.
 
 23
-00:01:05,170 --> 00:01:09,730
+00:01:08,390 --> 00:01:13,380
 So it keeps falling around the Earth, and never hits it!
 
 24
-00:01:09,780 --> 00:01:14,050
+00:01:13,430 --> 00:01:16,870
 Watch me swing a soft ball round on a string, outside.
 
 25
-00:01:14,100 --> 00:01:17,490
+00:01:16,920 --> 00:01:19,650
 The string pulls the ball in, like gravity.
 
 26
-00:01:17,540 --> 00:01:22,110
+00:01:19,700 --> 00:01:23,490
 If I let go, the ball flies off in a straight line!
 
 27
-00:01:22,160 --> 00:01:23,910
+00:01:23,540 --> 00:01:24,990
 Let's think together.
 
 28
-00:01:23,960 --> 00:01:28,120
+00:01:25,040 --> 00:01:28,490
 What holds the Earth in its orbit around the Sun?
 
 29
-00:01:28,170 --> 00:01:32,870
+00:01:28,540 --> 00:01:33,040
 Think with me.
 
 30
-00:01:32,920 --> 00:01:34,720
+00:01:33,090 --> 00:01:34,870
 The Sun's gravity!
 
 31
-00:01:34,770 --> 00:01:35,400
+00:01:34,920 --> 00:01:35,580
 Your turn.
 
 32
-00:01:35,450 --> 00:01:38,190
+00:01:35,630 --> 00:01:38,510
 Satellites made by people are artificial.
 
 33
-00:01:38,240 --> 00:01:41,100
+00:01:38,560 --> 00:01:41,590
 Which one is the Earth's natural satellite?
 
 34
-00:01:41,150 --> 00:01:44,340
+00:01:41,640 --> 00:01:44,920
 Pause the video and choose.
 
 35
-00:01:44,390 --> 00:01:45,670
+00:01:44,970 --> 00:01:46,270
 The Moon!
 
 36
-00:01:45,720 --> 00:01:50,030
+00:01:46,320 --> 00:01:50,950
 Kiko said: satellites stay up because there is no gravity in space.
 
 37
-00:01:50,080 --> 00:01:55,210
+00:01:51,000 --> 00:01:56,250
 Can you spot the mistake?
 
 38
-00:01:55,260 --> 00:01:57,230
+00:01:56,300 --> 00:01:58,080
 Gravity works across space.
 
 39
-00:01:57,280 --> 00:02:00,540
+00:01:58,130 --> 00:02:01,130
 It is what keeps satellites in orbit!
 
 40
-00:02:00,590 --> 00:02:03,310
+00:02:01,180 --> 00:02:03,910
 On a clear evening, look up with an adult.
 
 41
-00:02:03,360 --> 00:02:08,280
+00:02:03,960 --> 00:02:08,890
 A satellite looks like a bright dot moving smoothly across the sky!
 
 42
-00:02:08,330 --> 00:02:14,910
+00:02:08,940 --> 00:02:14,050
 So a weather satellite, falling around the Earth, took the cloud picture for the TV!
 
 43
-00:02:14,960 --> 00:02:16,040
+00:02:14,100 --> 00:02:15,130
 Let's remember.
 
 44
-00:02:16,090 --> 00:02:18,150
+00:02:15,180 --> 00:02:17,140
 A satellite orbits a planet.
 
 45
-00:02:18,200 --> 00:02:21,860
+00:02:17,190 --> 00:02:20,710
 The Moon is the Earth's natural satellite.
 
 46
-00:02:21,910 --> 00:02:25,450
+00:02:20,760 --> 00:02:23,760
 Gravity and speed keep satellites in orbit.
 
 47
-00:02:25,500 --> 00:02:31,830
+00:02:23,810 --> 00:02:31,550
 Well done, shining star! Now practise lesson 5.2 on Camday.

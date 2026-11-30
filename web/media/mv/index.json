@@ -132934,271 +132934,271 @@
    "burned": true
   },
   "3.3": {
-   "src": "media/mv/sc5/3-3.mp4",
+   "src": "media/mv/sc5/3-3.mp4?v=7127424",
    "poster": "media/mv/sc5/3-3_poster.jpg",
    "srt": "media/mv/sc5/3-3.srt",
-   "dur": 165.8,
+   "dur": 162.68,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.21,
+     3.43,
      "I'm Astro."
     ],
     [
-     4.35,
+     4.66,
      "Stage 5 Science."
     ],
     [
-     6.17,
+     6.63,
      "Lesson 3.3: Evaporation and condensation."
     ],
     [
-     11.63,
+     12.47,
      "After the rain, there's a big puddle in the playground."
     ],
     [
-     15.29,
+     16.03,
      "By home time, it's gone!"
     ],
     [
-     17.44,
+     18.13,
      "Where did the water go?"
     ],
     [
-     19.0,
+     19.82,
      "Let's find out."
     ],
     [
-     20.57,
+     21.47,
      "Let's remember."
     ],
     [
-     21.72,
+     22.97,
      "Water can be a solid, a liquid, or a gas."
     ],
     [
-     25.42,
+     27.61,
      "Quick question."
     ],
     [
-     26.38,
+     28.67,
      "At what temperature does water boil?"
     ],
     [
-     32.24,
+     34.77,
      "100 degrees Celsius!"
     ],
     [
-     34.85,
+     37.64,
      "The sun warms the puddle."
     ],
     [
-     36.82,
+     39.49,
      "Slowly, the water turns into invisible water vapour, and rises into the air."
     ],
     [
-     42.81,
+     45.09,
      "Scientists call this evaporation."
     ],
     [
-     45.96,
+     48.08,
      "Warmth and wind help water evaporate faster."
     ],
     [
-     49.92,
+     51.74,
      "That's why washing dries fast on a sunny, windy day."
     ],
     [
-     55.14,
+     56.62,
      "Your turn."
     ],
     [
-     55.99,
+     57.44,
      "What is evaporation?"
     ],
     [
-     57.69,
+     59.08,
      "Pause the video and choose."
     ],
     [
-     61.37,
+     62.69,
      "A liquid turning into a gas!"
     ],
     [
-     63.37,
+     64.62,
      "The liquid water became water vapour."
     ],
     [
-     66.56,
+     67.7,
      "Now the opposite."
     ],
     [
-     67.83,
+     68.88,
      "Take a cold drink from the fridge."
     ],
     [
-     70.38,
+     71.23,
      "Drops of water appear on the outside of the glass!"
     ],
     [
-     74.12,
+     75.24,
      "Water vapour in the air cooled down, and turned back into a liquid."
     ],
     [
-     79.13,
+     79.74,
      "This is condensation."
     ],
     [
-     81.25,
+     81.7,
      "Watch me breathe on a cold mirror."
     ],
     [
-     84.02,
+     84.06,
      "Hhhaaa!"
     ],
     [
-     84.59,
+     84.55,
      "It goes misty."
     ],
     [
-     85.73,
+     85.52,
      "The water vapour in my breath condensed on the cold glass."
     ],
     [
-     91.0,
+     90.1,
      "Let's think together."
     ],
     [
-     92.72,
+     91.66,
      "After a hot shower, the bathroom mirror goes steamy."
     ],
     [
-     96.98,
+     95.51,
      "Evaporation, or condensation?"
     ],
     [
-     99.35,
+     97.67,
      "Think with me."
     ],
     [
-     104.05,
+     102.25,
      "Condensation!"
     ],
     [
-     105.6,
+     103.99,
      "Your turn."
     ],
     [
-     106.32,
+     104.69,
      "How does a cloud form?"
     ],
     [
-     107.89,
+     106.23,
      "Pause the video and choose."
     ],
     [
-     111.23,
+     109.52,
      "Water vapour cools high in the sky, and condenses into tiny drops!"
     ],
     [
-     117.09,
+     114.84,
      "Kiko said: the water on the outside of a cold glass leaked through the glass."
     ],
     [
-     122.56,
+     119.53,
      "Can you spot the mistake?"
     ],
     [
-     127.89,
+     124.6,
      "Glass doesn't leak!"
     ],
     [
-     129.23,
+     126.09,
      "The drops came from water vapour in the air, condensing."
     ],
     [
-     133.72,
+     131.02,
      "Rain falls, flows to the sea, evaporates, condenses into clouds, and falls again."
     ],
     [
-     140.44,
+     137.51,
      "This is the water cycle!"
     ],
     [
-     142.98,
+     139.98,
      "So the sun warmed the puddle, and the water evaporated into the air."
     ],
     [
-     148.14,
+     144.88,
      "Mystery solved!"
     ],
     [
-     149.83,
+     146.51,
      "Let's remember."
     ],
     [
-     151.07,
+     147.72,
      "Evaporation: a liquid turns into a gas."
     ],
     [
-     154.86,
+     151.4,
      "Condensation: a gas turns into a liquid."
     ],
     [
-     158.36,
+     154.81,
      "Well done, shining star! Now practise lesson 3.3 on Camday."
     ]
    ],
    "times": {
-    "v33a": 60.32,
-    "v33b": 110.18
+    "v33a": 61.64,
+    "v33b": 108.47
    },
    "chapters": [
     [
-     11.38,
+     12.22,
      "Vanishing puddle"
     ],
     [
-     20.32,
+     21.22,
      "Water"
     ],
     [
-     34.6,
+     37.39,
      "Evaporation"
     ],
     [
-     66.31,
+     67.45,
      "Condensation"
     ],
     [
-     81.0,
+     81.45,
      "Watch me"
     ],
     [
-     90.75,
+     89.85,
      "Together"
     ],
     [
-     105.35,
+     103.74,
      "Your turn"
     ],
     [
-     116.84,
+     114.59,
      "Spot the mistake"
     ],
     [
-     133.47,
+     130.77,
      "In real life"
     ],
     [
-     142.73,
+     139.73,
      "Back to the puddle"
     ],
     [
-     149.58,
+     146.26,
      "Remember"
     ]
    ],
@@ -133206,263 +133206,263 @@
    "burned": true
   },
   "3.4": {
-   "src": "media/mv/sc5/3-4.mp4",
+   "src": "media/mv/sc5/3-4.mp4?v=7170261",
    "poster": "media/mv/sc5/3-4_poster.jpg",
    "srt": "media/mv/sc5/3-4.srt",
-   "dur": 148.92,
+   "dur": 153.96,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.72,
+     3.25,
      "I'm Astro."
     ],
     [
-     5.07,
+     4.41,
      "Stage 5 Science."
     ],
     [
-     7.24,
+     6.25,
      "Lesson 3.4: Solutions."
     ],
     [
-     11.02,
+     9.59,
      "Priya stirs a spoon of sugar into her tea."
     ],
     [
-     13.94,
+     12.61,
      "The sugar disappears!"
     ],
     [
-     15.39,
+     14.12,
      "But the tea tastes sweet."
     ],
     [
-     17.68,
+     16.47,
      "Where did the sugar go?"
     ],
     [
-     19.14,
+     18.43,
      "Let's find out."
     ],
     [
-     20.65,
+     20.26,
      "Let's remember."
     ],
     [
-     21.77,
+     21.55,
      "Evaporation turns a liquid into a gas."
     ],
     [
-     25.16,
+     25.36,
      "Quick question."
     ],
     [
-     26.4,
+     26.51,
      "Drops form on a cold glass."
     ],
     [
-     28.61,
+     28.58,
      "What is that called?"
     ],
     [
-     33.8,
+     33.67,
      "Condensation!"
     ],
     [
-     35.47,
+     35.42,
      "The sugar is still there."
     ],
     [
-     37.16,
-     "It has dissolved: its tiny particles spread out between the water particles."
+     37.12,
+     "It has dissolved: it broke into tiny particles, and they spread out between the water particles."
     ],
     [
-     42.85,
+     44.17,
      "The sweet tea has a special name."
     ],
     [
-     45.82,
+     47.41,
      "Your turn."
     ],
     [
-     46.72,
+     48.4,
      "What is a solution?"
     ],
     [
-     48.43,
+     50.26,
      "Pause the video and choose."
     ],
     [
-     52.26,
+     54.32,
      "A liquid with something dissolved in it!"
     ],
     [
-     54.75,
+     57.11,
      "Priya's sweet tea is a solution."
     ],
     [
-     57.29,
+     59.9,
      "Salt and sugar dissolve."
     ],
     [
-     59.09,
+     62.12,
      "They are soluble."
     ],
     [
-     60.37,
+     64.25,
      "Sand sinks to the bottom, and oil floats on top."
     ],
     [
-     63.98,
+     67.82,
      "They are insoluble."
     ],
     [
-     65.96,
-     "Watch me race sugar in cold, warm and hot water."
+     69.78,
+     "Watch me race sugar in cold water and hot water."
     ],
     [
-     69.98,
+     73.77,
      "In hot water, the sugar disappears first!"
     ],
     [
-     73.41,
+     77.18,
      "Warm particles move faster."
     ],
     [
-     76.22,
+     79.97,
      "Let's think together."
     ],
     [
-     77.88,
+     81.64,
      "Sugar in a cube, or loose sugar."
     ],
     [
-     80.41,
+     84.18,
      "Which dissolves faster?"
     ],
     [
-     82.23,
+     86.01,
      "Think with me."
     ],
     [
-     86.89,
+     90.67,
      "Loose sugar!"
     ],
     [
-     87.94,
+     91.67,
      "Smaller pieces dissolve faster."
     ],
     [
-     91.21,
+     94.81,
      "Your turn."
     ],
     [
-     91.97,
+     95.6,
      "How can you get salt back from salty water?"
     ],
     [
-     95.2,
+     98.97,
      "Pause the video and choose."
     ],
     [
-     98.63,
+     102.49,
      "Leave it somewhere warm, so the water evaporates!"
     ],
     [
-     102.52,
+     106.12,
      "The salt is left behind."
     ],
     [
-     104.97,
+     108.45,
      "Kiko said: when sugar dissolves, it is gone forever."
     ],
     [
-     109.04,
+     113.02,
      "Can you spot the mistake?"
     ],
     [
-     114.55,
+     118.77,
      "It is still there."
     ],
     [
-     115.82,
+     119.91,
      "You can taste it, and get it back by evaporating the water!"
     ],
     [
-     120.53,
+     124.22,
      "People make sea salt by letting the sun evaporate sea water in big flat pools."
     ],
     [
-     125.56,
+     130.18,
      "So Priya's sugar dissolved in the hot tea, and made a sweet solution!"
     ],
     [
-     130.9,
+     135.73,
      "Let's remember."
     ],
     [
-     132.24,
+     136.83,
      "A solution is a liquid with something dissolved in it."
     ],
     [
-     137.61,
+     141.34,
      "Heat, stirring and small pieces make things dissolve faster."
     ],
     [
-     142.06,
+     146.13,
      "Well done, shining star! Now practise lesson 3.4 on Camday."
     ]
    ],
    "times": {
-    "v34a": 51.21,
-    "v34b": 97.58
+    "v34a": 53.27,
+    "v34b": 101.44
    },
    "chapters": [
     [
-     10.77,
+     9.34,
      "Where did it go?"
     ],
     [
-     20.4,
+     20.01,
      "Evaporation"
     ],
     [
-     35.22,
+     35.17,
      "Dissolving"
     ],
     [
-     57.04,
+     59.65,
      "Soluble or not?"
     ],
     [
-     65.71,
+     69.53,
      "Watch me"
     ],
     [
-     75.97,
+     79.72,
      "Together"
     ],
     [
-     90.96,
+     94.56,
      "Your turn"
     ],
     [
-     104.72,
+     108.2,
      "Spot the mistake"
     ],
     [
-     120.28,
+     123.97,
      "In real life"
     ],
     [
-     125.31,
+     129.93,
      "Back to the tea"
     ],
     [
-     130.65,
+     135.48,
      "Remember"
     ]
    ],
@@ -133470,10 +133470,10 @@
    "burned": true
   },
   "4.1": {
-   "src": "media/mv/sc5/4-1.mp4",
+   "src": "media/mv/sc5/4-1.mp4?v=7964101",
    "poster": "media/mv/sc5/4-1_poster.jpg",
    "srt": "media/mv/sc5/4-1.srt",
-   "dur": 177.68,
+   "dur": 174.64,
    "captions": [
     [
      0.6,
@@ -133484,7 +133484,7 @@
      "I'm Astro."
     ],
     [
-     4.63,
+     4.62,
      "Stage 5 Science."
     ],
     [
@@ -133496,213 +133496,213 @@
      "Lucas takes a big bite of his sandwich."
     ],
     [
-     15.05,
+     14.87,
      "Crunch!"
     ],
     [
-     15.51,
+     15.3,
      "Where does it go after he swallows?"
     ],
     [
-     18.34,
+     17.98,
      "Let's follow its journey."
     ],
     [
-     20.26,
+     19.87,
      "Let's remember."
     ],
     [
-     21.35,
+     21.04,
      "Sugar dissolves in water to make a solution."
     ],
     [
-     25.1,
+     25.04,
      "Quick question."
     ],
     [
-     26.56,
+     26.42,
      "Is sand soluble, or insoluble?"
     ],
     [
-     33.04,
+     32.74,
      "Insoluble!"
     ],
     [
-     34.68,
+     34.29,
      "Our body breaks food down to take out the goodness, called nutrients."
     ],
     [
-     40.11,
+     39.27,
      "This is digestion."
     ],
     [
-     42.08,
-     "Mouth: teeth chop, and saliva makes food soft."
+     41.12,
+     "In the mouth, teeth chop, and saliva makes food soft."
     ],
     [
-     46.37,
-     "Oesophagus: a stretchy tube down to the stomach."
+     45.08,
+     "The oesophagus is a stretchy tube down to the stomach."
     ],
     [
-     50.85,
-     "Stomach: muscles churn the food with acid."
+     49.12,
+     "In the stomach, muscles churn the food with acid."
     ],
     [
-     55.32,
-     "Small intestine: a very long, coiled tube."
+     53.33,
+     "Next comes the small intestine: a very long, coiled tube."
     ],
     [
-     59.27,
-     "Large intestine: water is taken back."
+     57.81,
+     "In the large intestine, water is taken back."
     ],
     [
-     62.75,
+     61.26,
      "Then the waste leaves the body."
     ],
     [
-     66.22,
+     64.24,
      "Your turn."
     ],
     [
-     67.02,
+     64.94,
      "The nutrients must get into your blood somewhere."
     ],
     [
-     70.92,
+     68.37,
      "Where do you think?"
     ],
     [
-     72.44,
+     69.71,
      "Pause the video and choose."
     ],
     [
-     75.99,
+     73.0,
      "In the small intestine!"
     ],
     [
-     77.73,
+     74.75,
      "Its long walls pass the nutrients into the blood."
     ],
     [
-     81.99,
+     79.04,
      "Our teeth have different jobs."
     ],
     [
-     84.88,
+     81.2,
      "Incisors at the front are sharp, for cutting and biting."
     ],
     [
-     90.27,
+     85.25,
      "Pointy canines grip and tear."
     ],
     [
-     93.61,
+     87.89,
      "And at the back, there is one more kind of tooth."
     ],
     [
-     96.73,
+     91.14,
      "Let's find out what it does."
     ],
     [
-     99.06,
+     93.55,
      "Watch me bite an apple."
     ],
     [
-     100.59,
+     95.15,
      "My front incisors cut a piece off."
     ],
     [
-     102.85,
+     97.52,
      "Then I chew it with the big, flat teeth at the back of my mouth."
     ],
     [
-     107.66,
+     102.54,
      "Let's think together."
     ],
     [
-     109.13,
+     104.2,
      "A lion has long, pointy teeth to grip its food."
     ],
     [
-     112.41,
+     107.92,
      "Which kind are they?"
     ],
     [
-     113.81,
+     109.5,
      "Think with me."
     ],
     [
-     118.34,
+     114.15,
      "Canines!"
     ],
     [
-     119.97,
+     115.65,
      "Your turn."
     ],
     [
-     120.68,
+     116.45,
      "Which teeth grind and chew food?"
     ],
     [
-     122.96,
+     118.99,
      "Pause the video and choose."
     ],
     [
-     126.28,
+     122.54,
      "Molars!"
     ],
     [
-     126.91,
+     123.17,
      "The big, flat teeth at the back."
     ],
     [
-     130.34,
-     "Kiko said: food goes straight from your mouth into your stomach, through your windpipe."
+     126.61,
+     "Kiko said: food goes from your mouth into your stomach, through your windpipe."
     ],
     [
-     136.12,
+     132.72,
      "Can you spot the mistake?"
     ],
     [
-     141.33,
+     138.22,
      "The windpipe carries air."
     ],
     [
-     143.22,
+     140.01,
      "Food goes down the oesophagus!"
     ],
     [
-     146.04,
+     142.7,
      "Brush your teeth twice a day, to keep all three kinds healthy!"
     ],
     [
-     150.91,
+     147.3,
      "So Lucas's sandwich went from his mouth, down the oesophagus, to the stomach, and into the intestines."
     ],
     [
-     158.07,
+     155.05,
      "Its nutrients went into his blood!"
     ],
     [
-     161.01,
+     158.18,
      "Let's remember."
     ],
     [
-     162.15,
+     159.08,
      "Nutrients pass into the blood in the small intestine."
     ],
     [
-     166.74,
+     162.79,
      "Incisors cut, canines tear, molars grind."
     ],
     [
-     171.14,
+     167.24,
      "Well done, shining star! Now practise lesson 4.1 on Camday."
     ]
    ],
    "times": {
-    "v41a": 74.94,
-    "v41b": 125.23
+    "v41a": 71.95,
+    "v41b": 121.49
    },
    "chapters": [
     [
@@ -133710,43 +133710,43 @@
      "A sandwich journey"
     ],
     [
-     20.01,
+     19.62,
      "Solutions"
     ],
     [
-     34.43,
+     34.04,
      "The journey"
     ],
     [
-     81.74,
+     78.79,
      "Our teeth"
     ],
     [
-     98.81,
+     93.3,
      "Watch me"
     ],
     [
-     107.41,
+     102.29,
      "Together"
     ],
     [
-     119.72,
+     115.4,
      "Your turn"
     ],
     [
-     130.09,
+     126.36,
      "Spot the mistake"
     ],
     [
-     145.79,
+     142.45,
      "In real life"
     ],
     [
-     150.66,
+     147.05,
      "Back to the sandwich"
     ],
     [
-     160.76,
+     157.93,
      "Remember"
     ]
    ],
@@ -133754,255 +133754,255 @@
    "burned": true
   },
   "4.2": {
-   "src": "media/mv/sc5/4-2.mp4",
+   "src": "media/mv/sc5/4-2.mp4?v=7005575",
    "poster": "media/mv/sc5/4-2_poster.jpg",
    "srt": "media/mv/sc5/4-2.srt",
-   "dur": 147.32,
+   "dur": 145.84,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.51,
+     3.45,
      "I'm Astro."
     ],
     [
-     4.77,
+     4.68,
      "Stage 5 Science."
     ],
     [
-     6.79,
+     6.66,
      "Lesson 4.2: Balanced diets."
     ],
     [
-     11.0,
+     10.8,
      "Sam's lunch is chips and doughnuts."
     ],
     [
-     13.99,
+     14.02,
      "Yum!"
     ],
     [
-     14.33,
+     14.39,
      "But by the afternoon, Sam feels tired and grumpy."
     ],
     [
-     19.06,
+     19.45,
      "What went wrong?"
     ],
     [
-     20.33,
+     20.79,
      "Let's find out."
     ],
     [
-     22.07,
+     22.61,
      "Let's remember."
     ],
     [
-     23.18,
+     23.73,
      "Digestion breaks food down into nutrients."
     ],
     [
-     26.84,
+     27.45,
      "Quick question."
     ],
     [
-     28.09,
+     28.74,
      "Which teeth grind food?"
     ],
     [
-     33.55,
+     34.28,
      "Molars!"
     ],
     [
-     34.98,
+     35.79,
      "A balanced diet means the right amounts of different foods."
     ],
     [
-     38.15,
+     38.99,
      "Fill about a third of your plate with fruit and vegetables, and about a third with rice, bread or pasta."
     ],
     [
-     44.29,
+     45.16,
      "Rice, bread and pasta are carbohydrates."
     ],
     [
-     47.43,
+     47.88,
      "Can you guess what they give us lots of?"
     ],
     [
-     50.58,
+     50.59,
      "Pause the video and choose."
     ],
     [
-     54.1,
+     53.82,
      "Carbohydrates give us lots of energy, to run, jump and think!"
     ],
     [
-     59.15,
+     58.9,
      "Vitamins and minerals in fruit and vegetables keep us healthy."
     ],
     [
-     63.47,
+     63.15,
      "Fibre keeps food moving through our intestines."
     ],
     [
-     66.75,
+     66.92,
      "Dairy builds strong bones."
     ],
     [
-     68.56,
+     68.88,
      "And just a little fat and sugar."
     ],
     [
-     71.34,
+     71.84,
      "Watch me give Sam's lunch a makeover."
     ],
     [
-     73.89,
+     74.34,
      "Swap the doughnut for an apple."
     ],
     [
-     76.02,
+     76.43,
      "Add a salad, and a chicken wrap."
     ],
     [
-     78.22,
+     78.6,
      "Balanced!"
     ],
     [
-     79.39,
+     79.76,
      "Let's think together."
     ],
     [
-     81.2,
+     81.5,
      "Which food has lots of fibre: brown bread, or a fizzy drink?"
     ],
     [
-     86.36,
+     86.48,
      "Think with me."
     ],
     [
-     91.11,
+     91.19,
      "Brown bread!"
     ],
     [
-     92.87,
+     92.76,
      "Your turn."
     ],
     [
-     93.67,
+     93.6,
      "Meat, fish, eggs and beans are full of protein."
     ],
     [
-     97.45,
+     97.57,
      "Why do we need protein?"
     ],
     [
-     99.3,
+     99.51,
      "Pause the video and choose."
     ],
     [
-     102.88,
+     103.19,
      "To grow, and repair our bodies!"
     ],
     [
-     106.36,
+     106.22,
      "Kiko said: fat is bad, so we should never eat any."
     ],
     [
-     109.91,
+     109.92,
      "Can you spot the mistake?"
     ],
     [
-     115.23,
+     115.32,
      "We need a little fat."
     ],
     [
-     116.7,
+     116.85,
      "It's too much that is unhealthy!"
     ],
     [
-     119.49,
+     119.72,
      "Our bodies are more than half water."
     ],
     [
-     122.17,
+     122.45,
      "Drink water every day!"
     ],
     [
-     124.36,
+     124.67,
      "So with a balanced lunch, Sam has energy that lasts all afternoon!"
     ],
     [
-     129.73,
+     129.91,
      "Let's remember."
     ],
     [
-     130.69,
+     130.83,
      "A balanced diet has the right amounts of each food group."
     ],
     [
-     134.92,
+     134.9,
      "Carbohydrates give energy."
     ],
     [
-     137.16,
+     136.77,
      "Protein helps us grow and repair."
     ],
     [
-     140.56,
+     139.68,
      "Well done, shining star! Now practise lesson 4.2 on Camday."
     ]
    ],
    "times": {
-    "v42a": 53.05,
-    "v42b": 101.83
+    "v42a": 52.77,
+    "v42b": 102.14
    },
    "chapters": [
     [
-     10.75,
+     10.55,
      "Sleepy afternoon"
     ],
     [
-     21.82,
+     22.36,
      "Digestion"
     ],
     [
-     34.73,
+     35.54,
      "Food groups"
     ],
     [
-     58.9,
+     58.65,
      "More nutrients"
     ],
     [
-     71.09,
+     71.59,
      "Watch me"
     ],
     [
-     79.14,
+     79.5,
      "Together"
     ],
     [
-     92.62,
+     92.51,
      "Your turn"
     ],
     [
-     106.11,
+     105.97,
      "Spot the mistake"
     ],
     [
-     119.24,
+     119.47,
      "In real life"
     ],
     [
-     124.11,
+     124.42,
      "Back to Sam"
     ],
     [
-     129.48,
+     129.66,
      "Remember"
     ]
    ],
@@ -134010,255 +134010,251 @@
    "burned": true
   },
   "5.1": {
-   "src": "media/mv/sc5/5-1.mp4",
+   "src": "media/mv/sc5/5-1.mp4?v=6303285",
    "poster": "media/mv/sc5/5-1_poster.jpg",
    "srt": "media/mv/sc5/5-1.srt",
-   "dur": 143.16,
+   "dur": 140.84,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.46,
+     2.88,
      "I'm Astro."
     ],
     [
-     4.7,
+     3.87,
      "Stage 5 Science."
     ],
     [
-     6.68,
+     5.45,
      "Lesson 5.1: Gravity, normal forces and applied forces."
     ],
     [
-     14.19,
+     11.59,
      "Gravity pulls Leo down all the time."
     ],
     [
-     16.36,
+     14.05,
      "So why doesn't he sink through the floor?"
     ],
     [
-     19.39,
+     17.39,
      "Let's find out."
     ],
     [
-     20.84,
+     18.73,
      "Let's remember."
     ],
     [
-     22.13,
+     19.99,
      "Carbohydrates give us energy."
     ],
     [
-     25.16,
+     22.99,
      "Quick question."
     ],
     [
-     26.28,
+     24.23,
      "Why do we need protein?"
     ],
     [
-     31.54,
+     29.67,
      "To grow and repair!"
     ],
     [
-     33.48,
+     31.64,
      "Gravity pulls everything towards the centre of the Earth."
     ],
     [
-     37.08,
+     35.17,
      "The pull of gravity on something is its weight."
     ],
     [
-     40.04,
+     38.63,
      "We measure forces in newtons, with a forcemeter."
     ],
     [
-     43.62,
-     "The floor pushes back up on Leo."
+     42.19,
+     "The floor pushes back up."
     ],
     [
-     45.72,
-     "It balances his weight, so he stays still."
+     43.91,
+     "It balances the weight, so things stay still."
     ],
     [
-     48.48,
+     47.02,
      "Scientists have a special name for this upward push from a surface."
     ],
     [
-     53.43,
+     52.19,
      "Your turn."
     ],
     [
-     54.09,
+     52.87,
      "What is the push of a surface on an object called?"
     ],
     [
-     57.38,
+     56.27,
      "Pause the video and choose."
     ],
     [
-     60.56,
+     59.51,
      "The normal force!"
     ],
     [
-     62.59,
+     61.36,
      "Watch me use an applied force: a push or pull I make myself."
     ],
     [
-     67.43,
+     66.38,
      "I push a trolley."
     ],
     [
-     68.8,
-     "I pull a door."
-    ],
-    [
-     69.92,
+     67.8,
      "We draw forces as arrows."
     ],
     [
-     71.94,
+     69.9,
      "A longer arrow means a bigger force."
     ],
     [
-     75.39,
+     73.46,
      "Let's think together."
     ],
     [
-     77.07,
+     74.91,
      "A book rests on a table."
     ],
     [
-     78.99,
+     76.57,
      "Which force pushes up on it?"
     ],
     [
-     81.24,
+     78.51,
      "Think with me."
     ],
     [
-     85.91,
+     83.03,
      "The normal force from the table!"
     ],
     [
-     88.39,
+     85.53,
      "Your turn."
     ],
     [
-     89.22,
+     86.23,
      "Which way does gravity pull?"
     ],
     [
-     91.55,
+     88.17,
      "Pause the video and choose."
     ],
     [
-     95.2,
+     91.45,
      "Down, towards the centre of the Earth!"
     ],
     [
-     98.12,
+     94.21,
      "Kiko said: a book on a table has no forces on it, because it is not moving."
     ],
     [
-     103.42,
+     99.69,
      "Can you spot the mistake?"
     ],
     [
-     108.74,
+     105.07,
      "Gravity pulls it down, and the normal force pushes it up."
     ],
     [
-     112.52,
+     109.32,
      "They are balanced!"
     ],
     [
-     114.26,
+     111.21,
      "Bend your knees when you lift something heavy."
     ],
     [
-     116.96,
+     113.87,
      "You are using an applied force against gravity!"
     ],
     [
-     120.27,
+     117.14,
      "So gravity pulls Leo down, and the floor's normal force pushes him up."
     ],
     [
-     125.44,
+     122.54,
      "Balanced."
     ],
     [
-     126.11,
+     123.24,
      "No sinking!"
     ],
     [
-     127.47,
+     124.63,
      "Let's remember."
     ],
     [
-     128.36,
+     125.65,
      "Gravity pulls things down, towards the centre of the Earth."
     ],
     [
-     132.42,
+     130.2,
      "A surface pushes back up with the normal force."
     ],
     [
-     135.8,
+     134.12,
      "Well done, shining star! Now practise lesson 5.1 on Camday."
     ]
    ],
    "times": {
-    "v51a": 59.51,
-    "v51b": 94.15
+    "v51a": 58.46,
+    "v51b": 90.4
    },
    "chapters": [
     [
-     13.94,
+     11.34,
      "Why don't I sink?"
     ],
     [
-     20.59,
+     18.48,
      "A balanced diet"
     ],
     [
-     33.23,
+     31.39,
      "Gravity and weight"
     ],
     [
-     43.37,
+     41.94,
      "The normal force"
     ],
     [
-     62.34,
+     61.11,
      "Watch me"
     ],
     [
-     75.14,
+     73.21,
      "Together"
     ],
     [
-     88.14,
+     85.28,
      "Your turn"
     ],
     [
-     97.87,
+     93.96,
      "Spot the mistake"
     ],
     [
-     114.01,
+     110.96,
      "In real life"
     ],
     [
-     120.02,
+     116.89,
      "Back to Leo"
     ],
     [
-     127.22,
+     124.38,
      "Remember"
     ]
    ],
@@ -134266,247 +134262,247 @@
    "burned": true
   },
   "5.2": {
-   "src": "media/mv/sc5/5-2.mp4",
+   "src": "media/mv/sc5/5-2.mp4?v=7014928",
    "poster": "media/mv/sc5/5-2_poster.jpg",
    "srt": "media/mv/sc5/5-2.srt",
-   "dur": 151.88,
+   "dur": 151.6,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.37,
+     3.45,
      "I'm Astro."
     ],
     [
-     4.58,
+     4.69,
      "Stage 5 Science."
     ],
     [
-     6.51,
+     6.68,
      "Lesson 5.2: Gravity and satellites."
     ],
     [
-     11.53,
+     11.82,
      "On TV, the weather forecaster shows a picture of clouds over the whole country."
     ],
     [
-     16.68,
+     18.08,
      "It was taken from space!"
     ],
     [
-     18.79,
+     20.53,
      "What took the picture?"
     ],
     [
-     20.26,
+     22.41,
      "Let's find out."
     ],
     [
-     21.81,
+     24.25,
      "Let's remember."
     ],
     [
-     22.74,
+     25.22,
      "Gravity pulls things towards the centre of the Earth."
     ],
     [
-     26.57,
+     29.23,
      "Quick question."
     ],
     [
-     27.61,
+     30.43,
      "What do we call the push of a surface?"
     ],
     [
-     33.79,
+     37.05,
      "The normal force!"
     ],
     [
-     35.65,
+     38.82,
      "A satellite is an object that moves around a planet."
     ],
     [
-     39.7,
+     43.34,
      "Its path is called an orbit."
     ],
     [
-     41.88,
+     45.76,
      "People build satellites for phones, TV, weather and maps."
     ],
     [
-     46.87,
+     51.26,
      "Your turn."
     ],
     [
-     47.6,
+     52.11,
      "What keeps a satellite in its orbit?"
     ],
     [
-     50.24,
+     55.16,
      "Pause the video and choose."
     ],
     [
-     53.62,
+     58.86,
      "Gravity pulling it towards the Earth, while it moves fast!"
     ],
     [
-     58.27,
-     "Gravity pulls a satellite towards the Earth all the time."
+     62.7,
+     "Gravity pulls it in all the time."
     ],
     [
-     62.41,
+     65.34,
      "But it also moves forwards, very fast."
     ],
     [
-     65.17,
+     68.39,
      "So it keeps falling around the Earth, and never hits it!"
     ],
     [
-     69.78,
+     73.43,
      "Watch me swing a soft ball round on a string, outside."
     ],
     [
-     74.1,
+     76.92,
      "The string pulls the ball in, like gravity."
     ],
     [
-     77.54,
+     79.7,
      "If I let go, the ball flies off in a straight line!"
     ],
     [
-     82.16,
+     83.54,
      "Let's think together."
     ],
     [
-     83.96,
+     85.04,
      "What holds the Earth in its orbit around the Sun?"
     ],
     [
-     88.17,
+     88.54,
      "Think with me."
     ],
     [
-     92.92,
+     93.09,
      "The Sun's gravity!"
     ],
     [
-     94.77,
+     94.92,
      "Your turn."
     ],
     [
-     95.45,
+     95.63,
      "Satellites made by people are artificial."
     ],
     [
-     98.24,
+     98.56,
      "Which one is the Earth's natural satellite?"
     ],
     [
-     101.15,
+     101.64,
      "Pause the video and choose."
     ],
     [
-     104.39,
+     104.97,
      "The Moon!"
     ],
     [
-     105.72,
+     106.32,
      "Kiko said: satellites stay up because there is no gravity in space."
     ],
     [
-     110.08,
+     111.0,
      "Can you spot the mistake?"
     ],
     [
-     115.26,
+     116.3,
      "Gravity works across space."
     ],
     [
-     117.28,
+     118.13,
      "It is what keeps satellites in orbit!"
     ],
     [
-     120.59,
+     121.18,
      "On a clear evening, look up with an adult."
     ],
     [
-     123.36,
+     123.96,
      "A satellite looks like a bright dot moving smoothly across the sky!"
     ],
     [
-     128.33,
+     128.94,
      "So a weather satellite, falling around the Earth, took the cloud picture for the TV!"
     ],
     [
-     134.96,
+     134.1,
      "Let's remember."
     ],
     [
-     136.09,
+     135.18,
      "A satellite orbits a planet."
     ],
     [
-     138.2,
+     137.19,
      "The Moon is the Earth's natural satellite."
     ],
     [
-     141.91,
+     140.76,
      "Gravity and speed keep satellites in orbit."
     ],
     [
-     145.5,
+     143.81,
      "Well done, shining star! Now practise lesson 5.2 on Camday."
     ]
    ],
    "times": {
-    "v52a": 52.57,
-    "v52b": 103.34
+    "v52a": 57.81,
+    "v52b": 103.92
    },
    "chapters": [
     [
-     11.28,
+     11.57,
      "Weather forecast"
     ],
     [
-     21.56,
+     24.0,
      "Gravity"
     ],
     [
-     35.4,
+     38.58,
      "Satellites"
     ],
     [
-     46.62,
+     51.01,
      "Falling around"
     ],
     [
-     69.53,
+     73.18,
      "Watch me"
     ],
     [
-     81.91,
+     83.29,
      "Together"
     ],
     [
-     94.53,
+     94.67,
      "Your turn"
     ],
     [
-     105.47,
+     106.07,
      "Spot the mistake"
     ],
     [
-     120.34,
+     120.93,
      "In real life"
     ],
     [
-     128.08,
+     128.69,
      "Back to the forecast"
     ],
     [
-     134.71,
+     133.85,
      "Remember"
     ]
    ],
