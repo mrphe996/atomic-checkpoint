@@ -155,6 +155,14 @@ def tear(art_id, left, right, **k):
             PA(art_id, right, [{"transform": "translateX(0)"}, {"transform": "translateX(26px) rotate(6deg)"}], 0.5, fill="both", nopoint=True, **k)]
 
 
+def room():
+    """a room with a lamp and toys; `dark` (a night overlay) to SHOW when the lights go out, `beam` (a torch beam) to SHOW after"""
+    return svgv("0 0 480 330", f'''<rect x="0" y="0" width="480" height="330" rx="20" fill="#FFF3D6"/><rect x="0" y="250" width="480" height="80" fill="#E0C9A6"/>
+      <text x="80" y="120" font-size="70" text-anchor="middle">💡</text><text x="250" y="280" font-size="60" text-anchor="middle">🧸</text><text x="380" y="285" font-size="54" text-anchor="middle">🚗</text>
+      <g data-p="dark"><rect x="0" y="0" width="480" height="330" rx="20" fill="#141B2D" opacity=".93"/></g>
+      <g data-p="beam"><path d="M60 300 L230 220 L420 250 L420 310 L230 310 Z" fill="{YEL}" opacity=".45"/><text x="50" y="320" font-size="44" text-anchor="middle">🔦</text></g>''')
+
+
 if __name__ == "__main__":   # self-check: every item lands inside its box
     its, bins = [("🐶", 0), ("🪨", 1), ("🌳", 0), ("🧸", 1), ("🐦", 0)], ["alive", "not alive"]
     for a, (x, (_, b)) in zip(sort_go("s", its, bins), zip(_items_x(5), its)):
