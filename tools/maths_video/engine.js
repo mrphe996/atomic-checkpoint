@@ -234,7 +234,7 @@
   function move(S, a, t) {
     const n = S.items[a.id], f = n._tr || [0, 0], to = [f[0] + (a.dx || 0), f[1] + (a.dy || 0)]; n._tr = to; n._mv = (n._mv || []).concat([[t, to]]);
     anim(n, [{ translate: f[0] + 'px ' + f[1] + 'px' }, { translate: to[0] + 'px ' + to[1] + 'px' }], t, a.dur || 0.9, { fill: 'forwards', easing: 'cubic-bezier(.45,0,.3,1)' });
-    if (a.rot) anim(n, [{ rotate: '0deg' }, { rotate: a.rot + 'deg' }], t, a.dur || 0.9, { fill: 'forwards', easing: 'cubic-bezier(.45,0,.3,1)' });   // rolling
+    if (a.rot) anim(n, [{ rotate: (n._rot || 0) + 'deg' }, { rotate: (n._rot = (n._rot || 0) + a.rot) + 'deg' }], t, a.dur || 0.9, { fill: 'forwards', easing: 'cubic-bezier(.45,0,.3,1)' });   // rolling
     if (a.fade) hide(n, t + (a.dur || 0.9) - 0.3, 0.4);
   }
   function poly(S, a, t) {   // a flat shape drawn in the scene; trace (each/seq): its sides are drawn and numbered one at a time
