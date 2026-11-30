@@ -2659,4 +2659,344 @@ p recommends it | recommend; you should; perfect for; great for
 p gives a rating | out of; stars; /10; /5
 M 'Moon Garden' is an animated adventure about a girl who finds a secret garden on the Moon. She has to protect it from a greedy company. The pictures are beautiful and the music is gripping. However, the middle part is a bit slow. I would recommend it to anyone who likes nature and space. I give it four out of five stars.
 """)),
+("Art and Creativity", "Listening, reading and writing", "Art in public places, an orchestra of recycled instruments, plans for a day out, a poem about a building and a story about creative thinking.", parse("""
+L 9.1 | Amazing art around us | Listen to descriptions of public artworks and use the present perfect with for and since.
+W sculpture | a work of art made from stone, metal or wood | 🗿
+W mural | a large painting on a wall | 🖼️
+W public | open to everyone | 🏙️
+W installation | a work of art made for one space, often with many objects | 🧩
+W message | an idea that an artist wants to share | 💌
+W abandoned | left empty and not used any more | 🏚️
+W decorate | to make something look more beautiful | 🎨
+W textiles | cloth and materials made from threads | 🧵
+G Present perfect with for and since | Use the present perfect for something that started in the past and is still true now. Use for + a length of time and since + a point in time. | The mural has been here for ten years. / The statue has stood in the square since 1998. / How long have you lived here?
+g The mural ___ been on this wall for five years. | has | have, is | it + has.
+g The sculpture has stood here ___ 2010. | since | for, from | since + a point in time.
+g People have visited the park ___ many years. | for | since, during | for + a length of time.
+g How long ___ the artists worked here? | have | has, did | the artists (they) + have.
+g I ___ loved this painting since I was six. | have | has, am | I + have.
+g The old factory has been empty ___ ten years. | for | since, ago | for + a length of time.
+g She has ___ murals for twenty years. | painted | paint, painting | has + past participle.
+g The children ___ decorated the wall since Monday. | have | has, are | they + have.
+g It has been my favourite ___ last summer. | since | for, ago | since + a point in time.
+A An art tour | In the Art Quarter of the Future City, a guide takes Noor and Leo on a tour of three public artworks.
+a Guide: Our first stop is the giant whale sculpture in the square. It's made from three thousand plastic bottles that people found on the beach. It has stood here since 2019, and its message is simple: keep our oceans clean.
+a Guide: Now look up at that wall. This mural shows the faces of the people who built the city. Local schoolchildren painted it, and it has been here for twelve years.
+a Guide: And here is my favourite: an old, abandoned bus station. For five years, artists have decorated it with textiles. Every bench is covered in knitted wool, and the old timetable is made of embroidered flowers.
+a Guide: The artists want to show that empty places can become beautiful again. Which one do you like best?
+l What is the whale sculpture made from? | plastic bottles found on the beach | metal and stone, old buses | made from three thousand plastic bottles
+l Since when has the whale stood in the square? | since 2019 | for 2019 years, since 1990 | It has stood here since 2019
+l What is the message of the whale? | Keep our oceans clean. | Whales are dangerous., Buy more bottles. | its message is simple: keep our oceans clean
+l Who painted the mural? | local schoolchildren | a famous artist, the guide | Local schoolchildren painted it
+l How long have artists decorated the bus station? | for five years | for twelve years, since 2019 | For five years, artists have decorated it
+l What do the artists want to show? | Empty places can become beautiful again. | Buses are old., Wool is cheap. | empty places can become beautiful again
+T Art in our streets | blog post
+> Lina writes about public art for the Art Quarter blog.
+> I have lived in the Art Quarter since I was born, and I have watched it change. Ten years ago, the streets were grey. Now there is art everywhere.
+> Public art is for everyone. You don't need a ticket, and you don't need to be quiet like in a museum. Some artworks make you smile. Others make you think about a problem, like plastic in the sea or how lonely cities can be.
+> Not everyone agrees. Some people think painting on old buildings is messy. But when artists work together with the people who live there, I think public art makes a place feel like home.
+> At the end of the post is a photo of a door with a painted key, and the words: 'Your next clue has been waiting here for a long time.'
+q How long has Lina lived in the Art Quarter? | since she was born | for one year, since last summer | I have lived in the Art Quarter since I was born
+q What were the streets like ten years ago? | grey | full of art, very noisy | Ten years ago, the streets were grey.
+q How is public art different from a museum? | You don't need a ticket or to be quiet. | It is more expensive., You can't take photos. | You don't need a ticket, and you don't need to be quiet
+q What do some people think about painting old buildings? | It is messy. | It is too quiet., It is too expensive. | Some people think painting on old buildings is messy.
+q When does Lina think public art works best? | when artists work with the local people | when it is very big, when it is in a museum | when artists work together with the people who live there
+t Lina gives more than one opinion about public art. | T | She mentions people who disagree.
+t All public art makes you smile. | F | Others make you think about a problem.
+t 'I have lived here since I was born' is the present perfect. | T | have + lived.
+o The mural has been here for twelve years.
+o I have lived here since I was born.
+o The sculpture is made from plastic bottles.
+o Public art is for everyone.
+s sculpture | sculpchure, skulpture
+s mural | murral, murel
+s installation | instalation, installasion
+s abandoned | abandonned, abandond
+s decorate | decorait, decoratte
+P Describe a piece of public art (real or imagined): what it is made of, how long it has been there, what it shows and what message it has. Use the present perfect with for or since at least twice. | readers of the Art Quarter blog | to make them want to go and see it | 5-8 | 50
+p says what the artwork is and what it is made of | sculpture; mural; painting; statue; installation; made (of|from); metal; stone; paint; wood; plastic
+p uses the present perfect with for or since | \\b(has|have) (\\w+ )?(been|stood|lived|decorated|painted|watched|loved)\\b[^.]*\\b(for|since)\\b
+p uses for or since a second time | (for|since)[\\s\\S]*(for|since)
+p explains the message or meaning | message; shows; means; want(s)? to; makes (you|people)
+M In the park near my school there is a sculpture of a giant hand made from old bicycle parts. It has stood there since 2015, and children have climbed on it for years. The hand is holding a small green tree. I think the message is that we must look after nature. It has been my favourite place to meet friends since I was eight.
+
+L 9.2 | The rubbish orchestra | Read an article about instruments made from rubbish and tell concrete nouns from abstract nouns.
+W orchestra | a large group of musicians who play together | 🎻
+W recycled | made from something that was used before | ♻️
+W instrument | an object you play to make music, like a violin | 🎺
+W landfill | a large place where rubbish is buried | 🗑️
+W tune | a series of musical notes | 🎵
+W hope | a feeling that good things can happen | 🌈
+W pride | the good feeling when you do something well | 🏅
+W talent | a natural ability to do something well | ✨
+G Concrete and abstract nouns | Concrete nouns are things you can see or touch (violin, bottle, stage). Abstract nouns are ideas and feelings you can't touch (hope, pride, talent, friendship). Many abstract nouns end in -ness, -ship, -ment, -ion or -ity. | The violin is made from a tin. (concrete) / Music gives the children hope. (abstract)
+g ___ is an abstract noun. | Friendship | Drum, Bottle | you can't touch friendship.
+g The ___ was made from an old oil can. | cello | hope, pride | a thing you can touch: concrete.
+g The orchestra gave the town a feeling of ___. | pride | proud, proudly | noun form: pride.
+g Their ___ grew every year. | confidence | confident, confidently | noun form: confidence.
+g The children ___ played in many countries since 2012. | have | has, are | they + have.
+g The concert filled everyone with ___. | happiness | happy, happily | -ness noun.
+g A ___ is a concrete noun. | guitar | kindness, freedom | you can touch a guitar.
+g The teacher believed in their ___. | talent | talented, talents of | noun after their.
+g The ___ is next to the village. | landfill | hope, talent | a place you can see: concrete.
+T Music from the landfill | article
+> In the Art Quarter concert hall, a poster tells the story of a very unusual orchestra.
+> Near a village in South America there is a huge landfill. Many families live next to it and collect rubbish to sell. There was no money for musical instruments, so a music teacher had an idea: why not make them from the rubbish?
+> A carpenter helped him. They made violins from old cake tins and wooden spoons, a cello from an oil can, and flutes from water pipes and coins. The sound was surprisingly beautiful.
+> Since then, the young musicians have played in many countries around the world. 'People throw away rubbish,' says one violinist, 'but they shouldn't throw away people.'
+> The orchestra has given the children more than music. It has given them confidence, friendship and hope.
+> Under the poster is a small flute made from a pipe. When Leo blows it, it plays three notes: the code for the next door.
+q Why did the village have no instruments? | There was no money for them. | Nobody liked music., The landfill was too noisy. | There was no money for musical instruments
+q Who helped the music teacher? | a carpenter | a famous singer, a doctor | A carpenter helped him.
+q What was the cello made from? | an oil can | a cake tin, water pipes | a cello from an oil can
+q What have the musicians done since then? | played in many countries | built a new school, closed the landfill | the young musicians have played in many countries
+q What does the violinist's quote mean? | People are valuable, even if they are poor. | Rubbish is useful., Violins are cheap. | they shouldn't throw away people
+q Which three abstract nouns does the orchestra give the children? | confidence, friendship and hope | tins, spoons and pipes, money, rubbish and coins | It has given them confidence, friendship and hope.
+t The instruments sounded terrible. | F | The sound was surprisingly beautiful.
+t 'Oil can' is a concrete noun. | T | You can see and touch it.
+t 'Hope' is a concrete noun. | F | It is an abstract noun.
+o The violin was made from a cake tin.
+o The orchestra has given them hope.
+o They have played in many countries.
+o The sound was surprisingly beautiful.
+s orchestra | orkestra, orchestera
+s instrument | instrumant, insturment
+s recycled | recicled, recycleed
+s confidence | confidance, confidense
+s friendship | frendship, freindship
+P Write instructions for making a musical instrument from recycled things. Give the materials, at least four steps with imperatives, and say how to change the sound. End with one sentence using an abstract noun about how music makes people feel. | younger children at a recycling workshop | to help them make their own instrument | 6-9 | 60
+p lists materials | you need; materials; bottle; tin; can; box; rubber band; rice; paper; pipe; spoon; lid; string
+p uses imperatives for steps | \\b(take|put|fill|cut|stretch|tape|glue|cover|shake|tie|add|close|decorate)\\b
+p uses order words | first; then; next; after that; finally
+p explains how to change the sound | sound; louder; quieter; higher; lower; more; less
+p uses an abstract noun | happiness; joy; hope; pride; confidence; friendship; fun; excitement; peace
+M You need an empty plastic bottle, some dry rice, tape and coloured paper. First, take the bottle and make sure it is clean and dry. Then put two spoons of rice inside. Next, close the lid and cover it with tape. After that, decorate the bottle with coloured paper. Finally, shake it to make a rhythm. For a louder sound, add more rice. Playing music together gives everyone a feeling of joy.
+
+L 9.3 | A day out for the arts | Follow a conversation about plans and use present tenses with a future meaning.
+W itinerary | a plan of a journey or a day out | 🗺️
+W exhibition | a show of art or objects for the public | 🖼️
+W workshop | a class where you make or practise something | 🛠️
+W performance | a show of music, dance or theatre | 🎭
+W gallery | a building where art is shown | 🏛️
+W arrangement | a plan for something to happen | 📋
+W timetable | a list of times when things happen | 🕘
+W ticket | a piece of paper that lets you enter a place | 🎫
+G Present tenses with a future meaning | Use the present continuous for fixed personal arrangements (We're meeting at nine). Use the present simple for timetables and programmes (The museum opens at ten. The show starts at 3 p.m.). | We're visiting the gallery on Saturday. / The train leaves at 8.15. / The workshop begins at two.
+g We ___ meeting Grandma at the station at nine. | are | do, will be meet | arrangement: present continuous.
+g The museum ___ at ten o'clock. | opens | is opening, open | timetable: present simple.
+g The dance show ___ at three. | starts | is starting to, start | programme: present simple.
+g What ___ you doing on Saturday? | are | do, will | arrangement question: are you doing.
+g I'm ___ a painting workshop after lunch. | doing | do, done | present continuous.
+g The last bus ___ at six fifteen. | leaves | is leaving at, leave | timetable: present simple.
+g ___ the gallery close at five? | Does | Is, Do | present simple question: Does.
+g My cousins ___ coming with us. | are | is, do | they + are + -ing.
+g We ___ having lunch in the park. | are | is, do | present continuous for a plan.
+A Dom's plans | Dom is planning a day out in the Art Quarter for his cousins, who are visiting from another city. He talks to Noor.
+a Noor: So what are you doing with your cousins on Wednesday?
+a Dom: In the morning we're going to the Glass Gallery. It opens at ten, and there's a new exhibition of glass birds.
+a Noor: Lovely. And then?
+a Dom: At twelve we're having lunch at the street market. After that, my cousin Aya is doing a pottery workshop. It starts at two and lasts one hour.
+a Noor: What about your other cousin? He loves music.
+a Dom: Yes, Ben's coming with me to the drum performance in the square. It begins at half past two. Then we're all meeting at the fountain at four.
+a Noor: Don't forget the last tram leaves at six!
+l Where are they going on Wednesday morning? | the Glass Gallery | the street market, the fountain | we're going to the Glass Gallery
+l What time does the gallery open? | at ten | at twelve, at two | It opens at ten
+l Where are they having lunch? | at the street market | at the gallery, at home | we're having lunch at the street market
+l What is Aya doing in the afternoon? | a pottery workshop | a drum performance, a dance class | my cousin Aya is doing a pottery workshop
+l When does the drum performance begin? | at half past two | at two, at four | It begins at half past two.
+l What time does the last tram leave? | at six | at four, at ten | the last tram leaves at six
+T The Art Quarter programme | programme
+> SATURDAY IN THE ART QUARTER
+> 9.30 – The Glass Gallery opens. Exhibition: 'Birds of Light'.
+> 11.00 – Street painting workshop for children (bring old clothes!). The workshop lasts 90 minutes.
+> 13.00 – Lunch at the street market. Food from twelve countries.
+> 14.30 – Shadow puppet performance in the old bus station.
+> 16.00 – Open-air orchestra in the square, playing recycled instruments.
+> 18.00 – All galleries close. The last tram leaves the square at 18.20.
+> On the back of the programme, someone has written in pencil: 'Professor Quill is coming to the 16.00 concert. Don't be late.'
+q What time does the Glass Gallery open? | 9.30 | 11.00, 18.00 | 9.30 – The Glass Gallery opens.
+q What should you bring to the street painting workshop? | old clothes | a ticket, an umbrella | bring old clothes!
+q How long does the workshop last? | 90 minutes | one hour, all day | The workshop lasts 90 minutes.
+q Where is the shadow puppet performance? | in the old bus station | in the square, in the Glass Gallery | in the old bus station
+q What is happening at four o'clock? | an open-air orchestra plays recycled instruments | the galleries close, lunch at the market | 16.00 – Open-air orchestra in the square
+q Who is coming to the concert? | Professor Quill | Dom's cousins, the guide | Professor Quill is coming to the 16.00 concert.
+t The programme uses the present simple for timetabled events. | T | opens, lasts, leaves, close
+t The last tram leaves at 18.00. | F | It leaves at 18.20.
+t 'Professor Quill is coming' is a personal arrangement. | T | present continuous for a plan.
+o We're visiting the gallery on Saturday.
+o The museum opens at ten.
+o The workshop lasts ninety minutes.
+o We're meeting at the fountain at four.
+s exhibition | exibition, exhibitian
+s itinerary | itinery, itinarary
+s performance | performence, preformance
+s gallery | galery, gallary
+s arrangement | arangement, arrangment
+P Plan a day out for visitors to your town or city. Write an itinerary with at least four times. Use the present simple for timetables (opens, starts, leaves) and the present continuous for your arrangements (we're meeting, we're having lunch). | visitors coming to your town | to show them a fun day out with art and culture | 5-8 | 55
+p includes times | \\d{1,2}(\\.|:)\\d{2}; \\d{1,2} ?(am|pm|a\\.m\\.|p\\.m\\.); o'clock; half past
+p uses the present simple for timetables | \\b(opens|starts|begins|leaves|closes|finishes|lasts)\\b
+p uses the present continuous for arrangements | \\b(we're|we are|i'm|i am|they're|they are|is|are) \\w+ing\\b
+p names cultural places or events | museum; gallery; theatre; concert; workshop; exhibition; market; show; performance; park; temple
+M On Sunday we're showing our visitors the old town. At 9.00 we're meeting at the station. The history museum opens at 9.30, and there is an exhibition of old photos. At 12.00 we're having lunch at the night market. The water puppet show starts at 3 p.m. Then we're walking around the lake. The last bus leaves at 7.30.
+
+L 9.4 | Amazing architecture | Read a poem about a building and use similes with like and as.
+W architecture | the design of buildings | 🏛️
+W simile | a comparison using like or as | 🔗
+W dome | a round roof | 🕌
+W spire | a tall, pointed top of a building | ⛪
+W reflect | to send back light, like a mirror | 🪞
+W curve | a line that bends smoothly | ➰
+W tower | a tall, narrow building | 🗼
+W glitter | to shine with small flashes of light | ✨
+G Similes with like and as | A simile compares two things to make a picture in the reader's mind: like + noun, or as + adjective + as + noun. | The roof is like the sails of a ship. / The tower is as tall as a mountain. / The windows glitter like stars.
+g The roof curves ___ a wave. | like | as, than | like + noun.
+g The tower is as tall ___ a mountain. | as | like, than | as ... as.
+g The windows shine ___ diamonds. | like | as, so | like + noun.
+g The dome is as round ___ the moon. | as | like, than | as ... as.
+g At night the bridge glitters ___ a necklace. | like | as, as like | like + noun.
+g 'The wall is as white as snow' is a ___. | simile | rhyme, verse | comparison with as: simile.
+g The building ___ the sky like a mirror. | reflects | reflect, reflecting | it + reflects.
+g The spire points up ___ a pencil. | like | as, than | like + noun.
+g The hall is as quiet ___ a library. | as | like, than | as ... as.
+T The Glass Lantern | poem
+> In the middle of the Art Quarter stands a strange new building, and a poem about it is carved into the steps.
+> The Glass Lantern
+> It rises from the square like a bottle made of light,
+> As tall as twenty trees and as thin as a kite.
+> By day its walls are mirrors that hold the passing sky,
+> The clouds swim across it like fish swimming by.
+> Its roof curves like a wave that never reaches shore,
+> And a staircase twists inside it like a shell on the sea floor.
+> By night it glows like a lantern lifted high,
+> As bright as a moon that has fallen from the sky.
+q What is the building called? | the Glass Lantern | the Moon Tower, the Shell Hall | The Glass Lantern
+q How tall is the building in the poem? | as tall as twenty trees | as tall as a mountain, as tall as a house | As tall as twenty trees
+q What do the walls do by day? | They reflect the sky like mirrors. | They glow like a lantern., They change colour. | its walls are mirrors that hold the passing sky
+q What is the roof compared to? | a wave | a kite, a shell | Its roof curves like a wave
+q What does the staircase look like? | a shell | a kite, a bottle | a staircase twists inside it like a shell
+q What does the building look like at night? | a lantern and a fallen moon | a dark mirror, a bottle of water | By night it glows like a lantern
+t The poem uses similes with both like and as. | T | like a bottle / as tall as
+t The poem says the building is made of stone. | F | It is made of glass and light.
+t 'The clouds swim across it like fish' compares clouds to fish. | T | That is a simile.
+o The roof curves like a wave.
+o The tower is as tall as a mountain.
+o The windows shine like stars.
+o By night it glows like a lantern.
+s architecture | architechture, arkitecture
+s simile | similie, simmile
+s reflect | reflekt, refflect
+s glitter | gliter, glittar
+s curve | curv, kurve
+P Write a short poem about an amazing building (real or imagined). Describe how it looks by day and by night. Use at least three similes with like or as ... as. | visitors to the Art Quarter | to help them see the building in their minds | 4-8 | 40
+p uses a simile with like | \\blike (a|an|the)? ?\\w+
+p uses a simile with as ... as | \\bas \\w+ as\\b
+p describes the building | roof; wall; window; tower; dome; door; stairs; bridge; spire; glass; stone; light
+p describes day and night | by day; by night; at night; in the morning; in the evening; day; night
+M The library stands by the river like a giant open book. Its roof is as green as a summer leaf. By day its windows shine like the eyes of a cat. Its stairs climb up like a ladder to the clouds. By night it glows as softly as a candle, and the river carries its light like a gift.
+
+L 9.5 | The girl who drew doors | Read a story about creative thinking and use adjectives in the right order.
+W creative | good at making new things or having new ideas | 🎨
+W imagination | the ability to make pictures and ideas in your mind | 🌈
+W solution | the answer to a problem | 🔑
+W curious | wanting to know or learn about something | 🧐
+W sketchbook | a book with empty pages for drawing | 📓
+W chalk | a soft white or coloured stick for drawing | 🖍️
+W pavement | the path at the side of a road where people walk | 🛣️
+W unusual | different from what is normal | 🦄
+G Order of adjectives | When we use more than one adjective, the usual order is: opinion - size - age - shape - colour - material - noun. | a beautiful big old round blue glass bottle / a strange little green door / a lovely old wooden box
+g She found a ___ box. | small old wooden | wooden old small, old wooden small | size - age - material.
+g He drew a ___ door. | strange little green | green little strange, little strange green | opinion - size - colour.
+g They saw a ___ ball. | big round red | red round big, round big red | size - shape - colour.
+g She wore a ___ scarf. | lovely long woollen | woollen long lovely, long woollen lovely | opinion - size - material.
+g It was a ___ building. | tall new glass | glass new tall, new tall glass | size - age - material.
+g He had a ___ sketchbook. | battered old blue | blue old battered, old blue battered | opinion - age - colour.
+g Her drawings were full of ___. | imagination | imagine, imaginative | noun after full of.
+g She was ___ about everything. | curious | curiosity, curiously | adjective after was.
+g They found a ___ to the problem. | solution | solve, solving | noun after a.
+T The girl who drew doors | story
+> Wren always carried a battered old blue sketchbook and a box of coloured chalk. Wherever she went, she drew doors: tiny green doors at the bottom of trees, tall red doors on blank walls, round golden doors on the pavement.
+> 'Why doors?' her friends asked.
+> 'Because a door means there is something on the other side,' said Wren.
+> One morning, the Art Quarter had a problem. The concert was starting at four, but the musicians were stuck. A delivery lorry had broken down in the narrow street, and nobody could get past it.
+> Everyone was arguing. Wren looked at the lorry for a long time. Then she took out her chalk and drew a big curved arrow on the pavement, round the corner, through the little park and into the square.
+> 'There's a door,' she said, pointing at the park's old iron gate. Nobody had opened it for years. The musicians followed the arrow, through the gate, across the grass, and arrived in the square with two minutes to spare.
+> That afternoon, at the back of the crowd, an old man with a silver pen smiled. 'Imagination,' said Professor Quill, 'is the best key of all.'
+q What did Wren always carry? | a sketchbook and coloured chalk | a camera and a map, a key | a battered old blue sketchbook and a box of coloured chalk
+q Why did Wren draw doors? | A door means there is something on the other side. | She liked the colour., Her teacher told her to. | Because a door means there is something on the other side
+q What was the problem on the morning of the concert? | A lorry blocked the street. | It was raining., The musicians were ill. | A delivery lorry had broken down in the narrow street
+q What did Wren draw on the pavement? | an arrow through the park | a door to the concert hall, a picture of the lorry | a big curved arrow on the pavement
+q Which 'door' did she find? | the park's old iron gate | a door in the lorry, a door in the wall | pointing at the park's old iron gate
+q When did the musicians arrive? | with two minutes to spare | an hour late, the next day | with two minutes to spare
+q What does Professor Quill say is the best key? | imagination | money, a golden key | Imagination is the best key of all.
+t Wren drew only one kind of door. | F | tiny green, tall red, round golden doors
+t Everyone else found the solution before Wren. | F | Everyone was arguing; Wren found it.
+t 'A battered old blue sketchbook' has the adjectives in the right order. | T | opinion - age - colour.
+o She drew a strange little green door.
+o Wren carried an old blue sketchbook.
+o Imagination is the best key of all.
+o The musicians followed the arrow.
+s imagination | imaganation, imaginasion
+s creative | creatife, creetive
+s curious | curius, curiouse
+s solution | solusion, soluton
+s pavement | pavment, pavemant
+P Write a short story about someone who solves a problem in a creative way. Describe at least two objects with two or three adjectives in the correct order, and explain the clever solution. | readers of the Art Quarter story wall | to show how imagination can solve problems | 6-10 | 65
+p describes an object with adjectives in order | \\b(big|small|little|tiny|tall|long|huge)\\b \\b(old|new|young)?\\b ?\\b(red|blue|green|yellow|white|black|brown|orange|purple|silver|golden|wooden|metal|plastic|paper|glass|round|square)\\b
+p has a problem | problem; stuck; broke; lost; couldn't; could not; no way; blocked
+p explains a creative solution | idea; so she; so he; instead; solution; used; made; drew; built; turned
+p tells the story in the past | \\b\\w+ed\\b; \\b(was|were|had|made|saw|found|went|took)\\b
+M The class kite was stuck at the top of a tall old tree. Nobody could climb that high, and the long wooden ladder was too short. Everyone was sad. Then Tam had an idea. He took a big red balloon and tied a light paper hook to its string. He let the balloon float up past the branches, and the hook caught the kite. Slowly, he pulled it down. The teacher said it was the most creative solution she had ever seen.
+
+L 9.6 | The treasure of the Future City | Look back on the journey and write a reflective letter using the language of the whole stage.
+W reflect | to think carefully about something that has happened | 💭
+W journey | travelling from one place to another, or a long experience | 🧭
+W achieve | to succeed in doing something | 🏆
+W improve | to get better | 📈
+W challenge | something difficult that tests you | 🧗
+W memorable | easy to remember because it was special | 🌟
+W skill | an ability to do something well | 🛠️
+W goal | something you want to do in the future | 🎯
+G A reflective letter | Use the present perfect for what you have learned and achieved (I have learned...), the past simple for specific moments (The best moment was when...), and will or going to for goals. | I have learned to write a persuasive essay. / The hardest moment was when I gave my talk. / Next year I'm going to read more books in English.
+g I ___ learned to use reported speech. | have | has, am | I + have + past participle.
+g The best moment ___ when we found the key. | was | has been, is | specific past moment: was.
+g I have ___ a lot more confident. | become | became, becomes | have + past participle.
+g Next year I'm going ___ write a blog. | to | for, - | going to + verb.
+g I ___ never forget the Weather Station. | will | am, have | promise: will.
+g My writing has ___ a lot. | improved | improve, improving | has + past participle.
+g The hardest challenge was ___ my presentation. | giving | give, gave | was + -ing noun.
+g Thank you ___ the clues. | for | to, of | thank you for.
+g I have visited nine zones ___ the start of the year. | since | for, during | since + point in time.
+T The treasure | story
+> At the end of the Art Quarter, the nine pieces of the map fitted together. They showed a small door at the top of the Glass Lantern.
+> Noor and Leo climbed the twisting staircase. At the top, behind the little door, there was no gold and no jewels. There was a wooden desk, a lamp, and a large book with an empty cover.
+> On the first page, Professor Quill had written: 'You have walked through the whole Future City. You have listened to athletes and astronauts, read about volcanoes and orchestras, and written reports, poems, essays and stories. Your words are the treasure. Fill this book with them.'
+> Leo turned the pages. They were already full: every piece of writing they had done on the journey was there, in their own handwriting.
+> Noor smiled. 'So the treasure was in us all the time.'
+> On the last page, there was one empty space and one instruction: 'Write a letter to the next explorers.'
+q How many pieces of the map were there? | nine | six, twelve | the nine pieces of the map fitted together
+q Where was the treasure? | behind a small door at the top of the Glass Lantern | under the square, in the Biodome | a small door at the top of the Glass Lantern
+q What was behind the door? | a desk, a lamp and a large book | gold and jewels, a robot | a wooden desk, a lamp, and a large book
+q What does Professor Quill say the treasure is? | their words | the book's cover, the city | Your words are the treasure.
+q What was already in the book? | every piece of writing they had done | photos of the city, maps | every piece of writing they had done on the journey
+q What is the last instruction? | Write a letter to the next explorers. | Close the book., Go back to the gate. | Write a letter to the next explorers.
+t Noor and Leo found gold at the top of the tower. | F | There was no gold and no jewels.
+t The book contained their own writing. | T | in their own handwriting
+t Professor Quill's message uses the present perfect. | T | You have walked... You have listened...
+o Your words are the treasure.
+o We have walked through the whole city.
+o The treasure was in us all the time.
+o Write a letter to the next explorers.
+s journey | jurney, journy
+s achieved | acheived, achived
+s improved | improoved, improvd
+s challenge | chalenge, challange
+s memorable | memorible, memmorable
+P Write a letter to the next explorers who will start the journey through the Future City. Tell them what you have learned, the best or hardest moment, one piece of advice, and one goal you have for next year. | the next group of explorers | to help and encourage them on their journey | 7-10 | 80
+p opens like a letter | dear
+p says what the writer has learned with the present perfect | (i have|i've) (learned|learnt|improved|become|written|read|discovered|practised)
+p describes a moment in the past simple | (the best|the hardest|my favourite) (moment|part|lesson) was; when (i|we)
+p gives advice | you should; don't; remember to; try to; my advice
+p gives a goal for the future | (i'm|i am) going to; i will; i'll; next year; my goal
+M Dear new explorers, This year I have learned so much in English. I have written a persuasive essay, a news report and my first poem. The best moment was when I gave my talk about Wangari Maathai in the Hall of Voices. The hardest part was the reported speech, but now I can use it. My advice is to read every text twice and never give up on your writing. Next year I'm going to start an English blog about animals. Good luck on your journey! From Noor
+""")),
 ]
