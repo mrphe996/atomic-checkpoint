@@ -1,0 +1,271 @@
+1
+00:00:00,600 --> 00:00:02,560
+You are a shining star!
+
+2
+00:00:02,610 --> 00:00:03,430
+I'm Turbo.
+
+3
+00:00:03,480 --> 00:00:04,660
+Stage 6 Maths.
+
+4
+00:00:04,710 --> 00:00:09,390
+Lesson 8.2: Adding and subtracting fractions.
+
+5
+00:00:09,440 --> 00:00:17,160
+A painter uses 1 third of a tin of blue paint on Monday, and 1 quarter of a tin on Tuesday.
+
+6
+00:00:17,210 --> 00:00:19,830
+What fraction of a tin has she used?
+
+7
+00:00:19,880 --> 00:00:23,230
+Pause the video and answer.
+
+8
+00:00:23,280 --> 00:00:24,660
+Let's remember.
+
+9
+00:00:24,710 --> 00:00:26,750
+1 third is 4 twelfths.
+
+10
+00:00:26,800 --> 00:00:29,590
+1 quarter is 3 twelfths.
+
+11
+00:00:29,640 --> 00:00:30,820
+Quick question.
+
+12
+00:00:30,870 --> 00:00:38,260
+What is 2 sevenths plus 3 sevenths?
+
+13
+00:00:38,310 --> 00:00:40,320
+5 sevenths!
+
+14
+00:00:40,370 --> 00:00:44,470
+To add fractions, the parts must be the same size.
+
+15
+00:00:44,520 --> 00:00:46,300
+Use a common multiple.
+
+16
+00:00:46,350 --> 00:00:49,750
+For thirds and quarters, that's 12.
+
+17
+00:00:49,800 --> 00:00:54,770
+4 twelfths plus 3 twelfths is 7 twelfths of a tin used.
+
+18
+00:00:54,820 --> 00:00:55,480
+Your turn.
+
+19
+00:00:55,530 --> 00:00:57,470
+How much is left in the tin?
+
+20
+00:00:57,520 --> 00:01:00,790
+Pause the video and answer.
+
+21
+00:01:00,840 --> 00:01:01,890
+5 twelfths!
+
+22
+00:01:01,940 --> 00:01:05,740
+12 twelfths take away 7 twelfths.
+
+23
+00:01:05,790 --> 00:01:10,150
+For mixed numbers, add the wholes, then the fractions.
+
+24
+00:01:10,200 --> 00:01:13,390
+1 and a third plus 2 and a third.
+
+25
+00:01:13,440 --> 00:01:14,700
+1 plus 2 is 3.
+
+26
+00:01:14,750 --> 00:01:17,800
+A third plus a third is 2 thirds.
+
+27
+00:01:17,850 --> 00:01:20,510
+So it's 3 and 2 thirds.
+
+28
+00:01:20,560 --> 00:01:21,260
+Your turn.
+
+29
+00:01:21,310 --> 00:01:24,270
+What is 2 and a half plus 1 and a third?
+
+30
+00:01:24,320 --> 00:01:27,690
+Pause the video and answer.
+
+31
+00:01:27,740 --> 00:01:29,040
+3 and 5 sixths!
+
+32
+00:01:29,090 --> 00:01:33,710
+A half plus a third is 3 sixths plus 2 sixths.
+
+33
+00:01:33,760 --> 00:01:36,710
+Watch me add a half and 2 fifths.
+
+34
+00:01:36,760 --> 00:01:38,530
+Common multiple: 10.
+
+35
+00:01:38,580 --> 00:01:40,260
+A half is 5 tenths.
+
+36
+00:01:40,310 --> 00:01:42,170
+2 fifths is 4 tenths.
+
+37
+00:01:42,220 --> 00:01:44,170
+Total: 9 tenths.
+
+38
+00:01:44,220 --> 00:01:48,550
+Let's work out 3 quarters take away 1 sixth together.
+
+39
+00:01:48,600 --> 00:01:50,210
+Common multiple: 12.
+
+40
+00:01:50,260 --> 00:01:52,860
+9 twelfths take away 2 twelfths.
+
+41
+00:01:52,910 --> 00:01:58,560
+Think with me.
+
+42
+00:01:58,610 --> 00:02:00,710
+7 twelfths!
+
+43
+00:02:00,760 --> 00:02:01,540
+Your turn.
+
+44
+00:02:01,590 --> 00:02:04,630
+What is 2 thirds take away 1 quarter?
+
+45
+00:02:04,680 --> 00:02:17,930
+Pause here if you need more time.
+
+46
+00:02:17,980 --> 00:02:18,970
+5 twelfths!
+
+47
+00:02:19,020 --> 00:02:22,520
+8 twelfths take away 3 twelfths.
+
+48
+00:02:22,570 --> 00:02:23,200
+One more.
+
+49
+00:02:23,250 --> 00:02:25,440
+What is a half plus a quarter?
+
+50
+00:02:25,490 --> 00:02:28,860
+Pause the video and answer.
+
+51
+00:02:28,910 --> 00:02:30,940
+3 quarters!
+
+52
+00:02:30,990 --> 00:02:33,560
+Kiko added a third and a quarter.
+
+53
+00:02:33,610 --> 00:02:37,850
+He added the tops and the bottoms, and got 2 sevenths.
+
+54
+00:02:37,900 --> 00:02:44,390
+Can you spot the mistake?
+
+55
+00:02:44,440 --> 00:02:47,300
+2 sevenths is smaller than a third!
+
+56
+00:02:47,350 --> 00:02:53,270
+Make equal parts first: 4 twelfths plus 3 twelfths is 7 twelfths.
+
+57
+00:02:53,320 --> 00:02:58,510
+Remember: only add the numerators, once the parts are equal.
+
+58
+00:02:58,560 --> 00:03:02,440
+Cooks, builders and painters add fractions.
+
+59
+00:03:02,490 --> 00:03:06,630
+A cake needs a half cup of milk and a quarter cup of water.
+
+60
+00:03:06,680 --> 00:03:09,100
+That's 3 quarters of a cup!
+
+61
+00:03:09,150 --> 00:03:14,430
+So she used 7 twelfths of the tin, and 5 twelfths is left.
+
+62
+00:03:14,480 --> 00:03:16,890
+Enough for one more wall!
+
+63
+00:03:16,940 --> 00:03:18,090
+Let's remember.
+
+64
+00:03:18,140 --> 00:03:22,070
+Fractions need the same denominator to add.
+
+65
+00:03:22,120 --> 00:03:24,450
+Use a common multiple.
+
+66
+00:03:24,500 --> 00:03:26,830
+Only add the numerators.
+
+67
+00:03:26,880 --> 00:03:31,560
+For mixed numbers, add the wholes, then the fractions.
+
+68
+00:03:31,610 --> 00:03:38,230
+Well done, shining star! Now practise lesson 8.2 on Camday.

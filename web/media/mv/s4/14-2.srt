@@ -1,0 +1,291 @@
+1
+00:00:00,600 --> 00:00:01,630
+You are a shining star!
+
+2
+00:00:01,680 --> 00:00:02,100
+I'm Polly.
+
+3
+00:00:02,150 --> 00:00:02,760
+Stage 4 Maths.
+
+4
+00:00:02,810 --> 00:00:05,730
+Lesson 14.2: Area and perimeter of rectangles.
+
+5
+00:00:05,780 --> 00:00:07,410
+Our classroom has a new rectangular rug.
+
+6
+00:00:07,460 --> 00:00:09,520
+It's 4 metres long and 3 metres wide.
+
+7
+00:00:09,570 --> 00:00:10,970
+How much floor does the rug cover?
+
+8
+00:00:11,020 --> 00:00:13,520
+Pause the video and choose.
+
+9
+00:00:13,570 --> 00:00:14,320
+Let's remember.
+
+10
+00:00:14,370 --> 00:00:16,340
+4 columns of 3 is 4 times 3.
+
+11
+00:00:16,390 --> 00:00:17,160
+Quick question.
+
+12
+00:00:17,210 --> 00:00:22,700
+What is 4 times 3?
+
+13
+00:00:22,750 --> 00:00:24,260
+12!
+
+14
+00:00:24,310 --> 00:00:25,780
+We don't need to count every square.
+
+15
+00:00:25,830 --> 00:00:26,280
+We multiply!
+
+16
+00:00:26,330 --> 00:00:28,140
+The area is length times width.
+
+17
+00:00:28,190 --> 00:00:29,640
+For the rug, 4 times 3 is 12.
+
+18
+00:00:29,690 --> 00:00:31,740
+So it covers 12 square metres.
+
+19
+00:00:31,790 --> 00:00:34,690
+The perimeter adds all four sides: 4, plus 3, plus 4, plus 3.
+
+20
+00:00:34,740 --> 00:00:36,070
+That's 14 metres.
+
+21
+00:00:36,120 --> 00:00:38,600
+Or we can add the length and width, then double it.
+
+22
+00:00:38,650 --> 00:00:39,290
+4 plus 3 is 7.
+
+23
+00:00:39,340 --> 00:00:40,640
+2 times 7 is 14.
+
+24
+00:00:40,690 --> 00:00:41,050
+Your turn.
+
+25
+00:00:41,100 --> 00:00:43,490
+How long is the ribbon that goes all the way round the rug?
+
+26
+00:00:43,540 --> 00:00:46,010
+Pause the video and choose.
+
+27
+00:00:46,060 --> 00:00:47,740
+14 metres!
+
+28
+00:00:47,790 --> 00:00:48,190
+Watch me.
+
+29
+00:00:48,240 --> 00:00:50,310
+A rectangle 6 centimetres by 4 centimetres.
+
+30
+00:00:50,360 --> 00:00:52,880
+Area: 6 times 4 is 24 square centimetres.
+
+31
+00:00:52,930 --> 00:00:54,720
+Perimeter: 6, plus 4, plus 6, plus 4.
+
+32
+00:00:54,770 --> 00:00:56,360
+That's 20 centimetres.
+
+33
+00:00:56,410 --> 00:00:57,940
+Let's find a missing side together.
+
+34
+00:00:57,990 --> 00:01:01,470
+A rectangle has an area of 18 square centimetres, and it's 6 centimetres long.
+
+35
+00:01:01,520 --> 00:01:02,150
+How wide is it?
+
+36
+00:01:02,200 --> 00:01:03,010
+6 times what is 18?
+
+37
+00:01:03,060 --> 00:01:08,190
+Think with me.
+
+38
+00:01:08,240 --> 00:01:08,310
+3!
+
+39
+00:01:08,360 --> 00:01:09,500
+18 divided by 6 is 3.
+
+40
+00:01:09,550 --> 00:01:11,590
+So it's 3 centimetres wide.
+
+41
+00:01:11,640 --> 00:01:12,030
+Your turn.
+
+42
+00:01:12,080 --> 00:01:14,820
+What is the area of a rectangle 6 centimetres by 4 centimetres?
+
+43
+00:01:14,870 --> 00:01:17,410
+Pause the video and answer.
+
+44
+00:01:17,460 --> 00:01:19,620
+24 square centimetres.
+
+45
+00:01:19,670 --> 00:01:20,010
+One more.
+
+46
+00:01:20,060 --> 00:01:22,520
+What is the perimeter of a rectangle 7 metres by 2 metres?
+
+47
+00:01:22,570 --> 00:01:34,500
+Pause here if you need more time.
+
+48
+00:01:34,550 --> 00:01:35,120
+18 metres!
+
+49
+00:01:35,170 --> 00:01:37,090
+7 plus 2 plus 7 plus 2.
+
+50
+00:01:37,140 --> 00:01:38,440
+Kiko found the area of the rug.
+
+51
+00:01:38,490 --> 00:01:40,280
+He did 4 plus 3, and said 7 square metres.
+
+52
+00:01:40,330 --> 00:01:45,930
+Can you spot the mistake?
+
+53
+00:01:45,980 --> 00:01:46,950
+For area, we multiply!
+
+54
+00:01:47,000 --> 00:01:48,350
+4 times 3 is 12 square metres.
+
+55
+00:01:48,400 --> 00:01:50,480
+Adding the sides is for perimeter.
+
+56
+00:01:50,530 --> 00:01:51,520
+Remember: area, multiply.
+
+57
+00:01:51,570 --> 00:01:53,280
+Perimeter, add all the sides.
+
+58
+00:01:53,330 --> 00:01:53,810
+Quick check.
+
+59
+00:01:53,860 --> 00:01:55,940
+A rectangle has an area of 18, and a length of 6.
+
+60
+00:01:55,990 --> 00:01:56,730
+What is the width?
+
+61
+00:01:56,780 --> 00:01:59,310
+Pause the video and choose.
+
+62
+00:01:59,360 --> 00:02:00,410
+3!
+
+63
+00:02:00,460 --> 00:02:01,850
+Carpet is sold by the square metre.
+
+64
+00:02:01,900 --> 00:02:02,890
+That's area!
+
+65
+00:02:02,940 --> 00:02:05,100
+But skirting board and fences are sold by the metre.
+
+66
+00:02:05,150 --> 00:02:06,370
+That's perimeter!
+
+67
+00:02:06,420 --> 00:02:11,160
+So the rug covers 12 square metres of floor, and the ribbon round its edge is 14 metres long.
+
+68
+00:02:11,210 --> 00:02:13,310
+Story time on the new rug!
+
+69
+00:02:13,360 --> 00:02:13,950
+Let's remember.
+
+70
+00:02:14,000 --> 00:02:16,390
+Area is length times width, in square units.
+
+71
+00:02:16,440 --> 00:02:18,620
+Perimeter adds all four sides.
+
+72
+00:02:18,670 --> 00:02:22,590
+For a square, the area is side times side, and the perimeter is 4 times the side.
+
+73
+00:02:22,640 --> 00:02:27,030
+Well done, shining star! Now practise lesson 14.2 on Camday.

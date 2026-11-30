@@ -1,0 +1,263 @@
+1
+00:00:00,600 --> 00:00:03,650
+You are a shining star!
+
+2
+00:00:03,700 --> 00:00:04,730
+I'm Zib.
+
+3
+00:00:04,780 --> 00:00:06,620
+Stage 5 Maths.
+
+4
+00:00:06,670 --> 00:00:10,520
+Lesson 14.1: Perimeter.
+
+5
+00:00:10,570 --> 00:00:16,100
+A vegetable garden is a rectangle, 6 metres long and 4 metres wide.
+
+6
+00:00:16,150 --> 00:00:19,070
+Fencing is sold by the metre.
+
+7
+00:00:19,120 --> 00:00:21,730
+How much fencing goes all the way round?
+
+8
+00:00:21,780 --> 00:00:24,920
+Pause the video and answer.
+
+9
+00:00:24,970 --> 00:00:26,000
+Let's remember.
+
+10
+00:00:26,050 --> 00:00:29,730
+The opposite sides of a rectangle are equal.
+
+11
+00:00:29,780 --> 00:00:30,870
+Quick question.
+
+12
+00:00:30,920 --> 00:00:33,060
+A rectangle is 6 metres by 4.
+
+13
+00:00:33,110 --> 00:00:40,040
+How long is the other long side?
+
+14
+00:00:40,090 --> 00:00:41,720
+6 metres!
+
+15
+00:00:41,770 --> 00:00:45,720
+The perimeter is the distance all the way round the outside.
+
+16
+00:00:45,770 --> 00:00:47,670
+Add up all the sides.
+
+17
+00:00:47,720 --> 00:00:51,420
+For a rectangle: 6 plus 4 plus 6 plus 4.
+
+18
+00:00:51,470 --> 00:00:53,390
+Or 2 times, 6 plus 4.
+
+19
+00:00:53,440 --> 00:00:56,560
+That's 20 metres of fencing!
+
+20
+00:00:56,610 --> 00:01:00,650
+A compound shape is made of rectangles.
+
+21
+00:01:00,700 --> 00:01:04,110
+Each square here is 1 centimetre.
+
+22
+00:01:04,160 --> 00:01:09,070
+Go all the way round: 2, 2, 2, 2, 4 and 4.
+
+23
+00:01:09,120 --> 00:01:12,260
+Add them all: 16 centimetres.
+
+24
+00:01:12,310 --> 00:01:12,970
+Your turn.
+
+25
+00:01:13,020 --> 00:01:15,590
+What is the perimeter of the L-shape?
+
+26
+00:01:15,640 --> 00:01:18,900
+Pause the video and answer.
+
+27
+00:01:18,950 --> 00:01:21,290
+16 centimetres!
+
+28
+00:01:21,340 --> 00:01:28,040
+Watch me find the perimeter of a 12 by 5 centimetre rectangle.
+
+29
+00:01:28,090 --> 00:01:29,780
+12 plus 5 is 17.
+
+30
+00:01:29,830 --> 00:01:33,170
+Times 2 is 34 centimetres.
+
+31
+00:01:33,220 --> 00:01:39,520
+Let's find the perimeter of a square with sides of 6 centimetres.
+
+32
+00:01:39,570 --> 00:01:42,160
+A square has 4 equal sides.
+
+33
+00:01:42,210 --> 00:01:43,430
+4 times 6 is?
+
+34
+00:01:43,480 --> 00:01:49,350
+Think with me.
+
+35
+00:01:49,400 --> 00:01:51,860
+24 centimetres!
+
+36
+00:01:51,910 --> 00:01:52,620
+Your turn.
+
+37
+00:01:52,670 --> 00:01:56,830
+What is the perimeter of a 12 by 5 centimetre rectangle?
+
+38
+00:01:56,880 --> 00:02:00,260
+Pause the video and answer.
+
+39
+00:02:00,310 --> 00:02:02,300
+34 centimetres.
+
+40
+00:02:02,350 --> 00:02:02,910
+One more.
+
+41
+00:02:02,960 --> 00:02:05,210
+A rectangle is 7 by 3 centimetres.
+
+42
+00:02:05,260 --> 00:02:06,640
+What's its perimeter?
+
+43
+00:02:06,690 --> 00:02:19,420
+Pause here if you need more time.
+
+44
+00:02:19,470 --> 00:02:21,700
+20 centimetres!
+
+45
+00:02:21,750 --> 00:02:23,920
+2 times 10.
+
+46
+00:02:23,970 --> 00:02:28,100
+Kiko found the perimeter of a 6 by 4 metre rectangle.
+
+47
+00:02:28,150 --> 00:02:30,860
+He did 6 plus 4, and got 10 metres.
+
+48
+00:02:30,910 --> 00:02:37,380
+Can you spot the mistake?
+
+49
+00:02:37,430 --> 00:02:39,740
+Kiko only added two sides!
+
+50
+00:02:39,790 --> 00:02:45,540
+Go all the way round: 6 plus 4 plus 6 plus 4 is 20 metres.
+
+51
+00:02:45,590 --> 00:02:48,480
+Remember: every side counts.
+
+52
+00:02:48,530 --> 00:02:49,420
+Quick check.
+
+53
+00:02:49,470 --> 00:02:51,870
+A square has sides of 9 metres.
+
+54
+00:02:51,920 --> 00:02:53,520
+What's its perimeter?
+
+55
+00:02:53,570 --> 00:02:57,050
+Pause the video and answer.
+
+56
+00:02:57,100 --> 00:02:58,980
+36 metres!
+
+57
+00:02:59,030 --> 00:03:03,010
+Fences, picture frames and running tracks all use perimeter.
+
+58
+00:03:03,060 --> 00:03:08,730
+A frame 30 by 20 centimetres needs 100 centimetres of wood!
+
+59
+00:03:08,780 --> 00:03:14,010
+So the garden needs 20 metres of fencing: 2 times, 6 plus 4.
+
+60
+00:03:14,060 --> 00:03:15,860
+Safe from rabbits!
+
+61
+00:03:15,910 --> 00:03:16,950
+Let's remember.
+
+62
+00:03:17,000 --> 00:03:20,680
+Perimeter is the distance all the way round.
+
+63
+00:03:20,730 --> 00:03:22,700
+Add all the sides.
+
+64
+00:03:22,750 --> 00:03:27,650
+For a rectangle, 2 times, length plus width.
+
+65
+00:03:27,700 --> 00:03:30,870
+Find missing sides first in compound shapes.
+
+66
+00:03:30,920 --> 00:03:38,310
+Well done, shining star! Now practise lesson 14.1 on Camday.

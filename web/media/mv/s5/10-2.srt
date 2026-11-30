@@ -1,0 +1,251 @@
+1
+00:00:00,600 --> 00:00:02,670
+You are a shining star!
+
+2
+00:00:02,720 --> 00:00:03,400
+I'm Zib.
+
+3
+00:00:03,450 --> 00:00:04,690
+Stage 5 Maths.
+
+4
+00:00:04,740 --> 00:00:09,080
+Lesson 10.2: Angles on a straight line.
+
+5
+00:00:09,130 --> 00:00:11,270
+A straight straw is bent.
+
+6
+00:00:11,320 --> 00:00:16,020
+One part makes a 65 degree angle with the table.
+
+7
+00:00:16,070 --> 00:00:18,130
+What is the other angle?
+
+8
+00:00:18,180 --> 00:00:21,910
+Pause the video and answer.
+
+9
+00:00:21,960 --> 00:00:23,080
+Let's remember.
+
+10
+00:00:23,130 --> 00:00:26,050
+A straight line is a half turn.
+
+11
+00:00:26,100 --> 00:00:27,100
+Quick question.
+
+12
+00:00:27,150 --> 00:00:34,440
+How many degrees are on a straight line?
+
+13
+00:00:34,490 --> 00:00:36,380
+180!
+
+14
+00:00:36,430 --> 00:00:42,030
+Angles that meet at a point on a straight line add up to 180 degrees.
+
+15
+00:00:42,080 --> 00:00:48,880
+For the straw: 180 take away 65 is 115 degrees.
+
+16
+00:00:48,930 --> 00:00:49,880
+Your turn.
+
+17
+00:00:49,930 --> 00:00:52,380
+What is 180 take away 65?
+
+18
+00:00:52,430 --> 00:00:56,480
+Pause the video and answer.
+
+19
+00:00:56,530 --> 00:00:58,940
+115!
+
+20
+00:00:58,990 --> 00:01:08,350
+With three angles on a line, add the ones you know, then take that away from 180.
+
+21
+00:01:08,400 --> 00:01:10,440
+40 plus 70 is 110.
+
+22
+00:01:10,490 --> 00:01:13,770
+180 take away 110 is 70.
+
+23
+00:01:13,820 --> 00:01:17,700
+Watch me find the missing angle.
+
+24
+00:01:17,750 --> 00:01:20,770
+One angle is 108 degrees.
+
+25
+00:01:20,820 --> 00:01:22,990
+180 take away 108.
+
+26
+00:01:23,040 --> 00:01:25,930
+180 take away 100 is 80.
+
+27
+00:01:25,980 --> 00:01:29,310
+Take away 8 more is 72.
+
+28
+00:01:29,360 --> 00:01:32,230
+Let's do one together.
+
+29
+00:01:32,280 --> 00:01:40,740
+20 degrees, 100 degrees, and a missing angle on a straight line.
+
+30
+00:01:40,790 --> 00:01:43,260
+20 plus 100 is 120.
+
+31
+00:01:43,310 --> 00:01:46,060
+180 take away 120 is?
+
+32
+00:01:46,110 --> 00:01:52,470
+Think with me.
+
+33
+00:01:52,520 --> 00:01:54,280
+60 degrees!
+
+34
+00:01:54,330 --> 00:01:55,420
+Your turn.
+
+35
+00:01:55,470 --> 00:01:58,400
+What is 180 take away 108?
+
+36
+00:01:58,450 --> 00:02:02,890
+Pause the video and answer.
+
+37
+00:02:02,940 --> 00:02:04,480
+72.
+
+38
+00:02:04,530 --> 00:02:05,160
+One more.
+
+39
+00:02:05,210 --> 00:02:08,410
+One angle on a straight line is 30 degrees.
+
+40
+00:02:08,460 --> 00:02:09,690
+What's the other?
+
+41
+00:02:09,740 --> 00:02:22,730
+Pause here if you need more time.
+
+42
+00:02:22,780 --> 00:02:25,710
+150 degrees!
+
+43
+00:02:25,760 --> 00:02:30,680
+One angle on a straight line is 140 degrees.
+
+44
+00:02:30,730 --> 00:02:35,200
+Kiko did 360 take away 140, and got 220.
+
+45
+00:02:35,250 --> 00:02:42,580
+Can you spot the mistake?
+
+46
+00:02:42,630 --> 00:02:47,380
+A straight line is 180, not 360!
+
+47
+00:02:47,430 --> 00:02:52,740
+180 take away 140 is 40 degrees.
+
+48
+00:02:52,790 --> 00:02:58,100
+Remember: a straight line is a half turn, 180 degrees.
+
+49
+00:02:58,150 --> 00:02:59,100
+Quick check.
+
+50
+00:02:59,150 --> 00:03:02,950
+90 degrees and something make a straight line.
+
+51
+00:03:03,000 --> 00:03:04,200
+What's missing?
+
+52
+00:03:04,250 --> 00:03:07,860
+Pause the video and answer.
+
+53
+00:03:07,910 --> 00:03:09,770
+90 degrees!
+
+54
+00:03:09,820 --> 00:03:14,360
+Ramps, ladders and bridges make angles with the ground.
+
+55
+00:03:14,410 --> 00:03:20,250
+A ladder at 75 degrees leaves 105 degrees on the other side!
+
+56
+00:03:20,300 --> 00:03:27,140
+So the other angle is 180 take away 65: 115 degrees.
+
+57
+00:03:27,190 --> 00:03:28,360
+Slurp!
+
+58
+00:03:28,410 --> 00:03:29,640
+Let's remember.
+
+59
+00:03:29,690 --> 00:03:34,260
+Angles on a straight line add up to 180 degrees.
+
+60
+00:03:34,310 --> 00:03:39,390
+Find a missing angle: 180 take away the others.
+
+61
+00:03:39,440 --> 00:03:42,870
+With three angles, add the ones you know first.
+
+62
+00:03:42,920 --> 00:03:46,020
+Don't use 360 for a straight line!
+
+63
+00:03:46,070 --> 00:03:52,710
+Well done, shining star! Now practise lesson 10.2 on Camday.

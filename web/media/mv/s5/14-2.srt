@@ -1,0 +1,287 @@
+1
+00:00:00,600 --> 00:00:03,480
+You are a shining star!
+
+2
+00:00:03,530 --> 00:00:04,500
+I'm Zib.
+
+3
+00:00:04,550 --> 00:00:06,290
+Stage 5 Maths.
+
+4
+00:00:06,340 --> 00:00:09,380
+Lesson 14.2: Area.
+
+5
+00:00:09,430 --> 00:00:12,830
+A bedroom floor is 5 metres by 3 metres.
+
+6
+00:00:12,880 --> 00:00:16,480
+Carpet tiles are 1 metre by 1 metre.
+
+7
+00:00:16,530 --> 00:00:18,340
+How many tiles cover the floor?
+
+8
+00:00:18,390 --> 00:00:21,360
+Pause the video and answer.
+
+9
+00:00:21,410 --> 00:00:23,190
+Let's remember.
+
+10
+00:00:23,240 --> 00:00:26,300
+5 columns of 3 is 15.
+
+11
+00:00:26,350 --> 00:00:27,560
+Quick question.
+
+12
+00:00:27,610 --> 00:00:33,790
+What is 4 rows of 6?
+
+13
+00:00:33,840 --> 00:00:35,260
+24!
+
+14
+00:00:35,310 --> 00:00:38,600
+Area is the amount of surface a shape covers.
+
+15
+00:00:38,650 --> 00:00:44,480
+We measure it in square units, like square centimetres or square metres.
+
+16
+00:00:44,530 --> 00:00:49,660
+The floor is 5 by 3, so it holds 5 times 3: 15 squares.
+
+17
+00:00:49,710 --> 00:00:52,580
+Area equals length times width.
+
+18
+00:00:52,630 --> 00:00:55,490
+The floor needs 15 tiles!
+
+19
+00:00:55,540 --> 00:00:59,740
+Split a compound shape into rectangles.
+
+20
+00:00:59,790 --> 00:01:02,470
+Find each area, then add.
+
+21
+00:01:02,520 --> 00:01:04,760
+The top is 2 by 2: 4.
+
+22
+00:01:04,810 --> 00:01:07,380
+The bottom is 4 by 2: 8.
+
+23
+00:01:07,430 --> 00:01:11,640
+4 plus 8 is 12 square centimetres.
+
+24
+00:01:11,690 --> 00:01:12,530
+Your turn.
+
+25
+00:01:12,580 --> 00:01:15,380
+What is the area of the L-shape?
+
+26
+00:01:15,430 --> 00:01:19,180
+Pause the video and answer.
+
+27
+00:01:19,230 --> 00:01:21,810
+12 square centimetres!
+
+28
+00:01:21,860 --> 00:01:22,900
+Watch me.
+
+29
+00:01:22,950 --> 00:01:28,180
+A rectangle has an area of 36 square metres.
+
+30
+00:01:28,230 --> 00:01:30,940
+Its length is 9 metres.
+
+31
+00:01:30,990 --> 00:01:32,980
+What's its width?
+
+32
+00:01:33,030 --> 00:01:35,260
+9 times what is 36?
+
+33
+00:01:35,310 --> 00:01:36,460
+9 times 4.
+
+34
+00:01:36,510 --> 00:01:40,010
+So the width is 4 metres.
+
+35
+00:01:40,060 --> 00:01:46,160
+Let's find the area of an 8 by 4 centimetre rectangle together.
+
+36
+00:01:46,210 --> 00:01:48,020
+Length times width.
+
+37
+00:01:48,070 --> 00:01:49,290
+8 times 4 is?
+
+38
+00:01:49,340 --> 00:01:55,200
+Think with me.
+
+39
+00:01:55,250 --> 00:01:57,780
+32 square centimetres!
+
+40
+00:01:57,830 --> 00:01:58,660
+Your turn.
+
+41
+00:01:58,710 --> 00:02:02,760
+What is the area of a 9 by 9 centimetre square?
+
+42
+00:02:02,810 --> 00:02:06,520
+Pause the video and answer.
+
+43
+00:02:06,570 --> 00:02:09,170
+81 square centimetres.
+
+44
+00:02:09,220 --> 00:02:09,960
+One more.
+
+45
+00:02:10,010 --> 00:02:15,150
+A rectangle has area 36 square metres, and length 9 metres.
+
+46
+00:02:15,200 --> 00:02:16,640
+What's the width?
+
+47
+00:02:16,690 --> 00:02:30,090
+Pause here if you need more time.
+
+48
+00:02:30,140 --> 00:02:31,610
+4 metres!
+
+49
+00:02:31,660 --> 00:02:35,460
+Kiko found the area of a 5 by 3 metre floor.
+
+50
+00:02:35,510 --> 00:02:38,510
+He added all the sides, and got 16.
+
+51
+00:02:38,560 --> 00:02:45,250
+Can you spot the mistake?
+
+52
+00:02:45,300 --> 00:02:47,230
+That's the perimeter!
+
+53
+00:02:47,280 --> 00:02:50,640
+Area covers the inside, so multiply.
+
+54
+00:02:50,690 --> 00:02:54,020
+5 times 3 is 15 square metres.
+
+55
+00:02:54,070 --> 00:02:56,910
+Remember: area multiplies.
+
+56
+00:02:56,960 --> 00:02:59,130
+Perimeter adds.
+
+57
+00:02:59,180 --> 00:03:00,120
+Quick check.
+
+58
+00:03:00,170 --> 00:03:03,160
+A rectangle has area 42, and width 6.
+
+59
+00:03:03,210 --> 00:03:04,650
+What's its length?
+
+60
+00:03:04,700 --> 00:03:08,270
+Pause the video and answer.
+
+61
+00:03:08,320 --> 00:03:09,560
+7!
+
+62
+00:03:09,610 --> 00:03:15,260
+We use area to buy carpet, paint walls and plan gardens.
+
+63
+00:03:15,310 --> 00:03:20,680
+A wall 4 metres by 3 metres needs paint for 12 square metres!
+
+64
+00:03:20,730 --> 00:03:24,640
+So the floor needs 5 times 3: 15 tiles.
+
+65
+00:03:24,690 --> 00:03:27,630
+That's 15 square metres!
+
+66
+00:03:27,680 --> 00:03:28,860
+Cosy!
+
+67
+00:03:28,910 --> 00:03:30,130
+Let's remember.
+
+68
+00:03:30,180 --> 00:03:33,630
+Area is the surface inside a shape.
+
+69
+00:03:33,680 --> 00:03:36,350
+It's measured in square units.
+
+70
+00:03:36,400 --> 00:03:39,540
+For a rectangle, length times width.
+
+71
+00:03:39,590 --> 00:03:42,460
+Split compound shapes, then add.
+
+72
+00:03:42,510 --> 00:03:50,190
+Well done, shining star! Now practise lesson 14.2 on Camday.

@@ -1,0 +1,299 @@
+1
+00:00:00,600 --> 00:00:03,640
+You are a shining star!
+
+2
+00:00:03,690 --> 00:00:04,720
+I'm Zib.
+
+3
+00:00:04,770 --> 00:00:06,600
+Stage 5 Maths.
+
+4
+00:00:06,650 --> 00:00:10,230
+Lesson 4.1: The mode.
+
+5
+00:00:10,280 --> 00:00:19,170
+A shop sold these trainer sizes on Saturday: 4, 5, 5, 6, 5, 3, 4, 5, 6, 7.
+
+6
+00:00:19,220 --> 00:00:22,410
+The manager can only order more of one size.
+
+7
+00:00:22,460 --> 00:00:24,540
+Which size should she choose?
+
+8
+00:00:24,590 --> 00:00:27,920
+Pause the video and answer.
+
+9
+00:00:27,970 --> 00:00:28,950
+Let's remember.
+
+10
+00:00:29,000 --> 00:00:33,270
+A tally chart counts how many times each value appears.
+
+11
+00:00:33,320 --> 00:00:35,030
+Quick question.
+
+12
+00:00:35,080 --> 00:00:44,950
+How many times does 5 appear in 4, 5, 5, 6, 5?
+
+13
+00:00:45,000 --> 00:00:46,600
+3 times!
+
+14
+00:00:46,650 --> 00:00:52,390
+The mode is the value that appears most often.
+
+15
+00:00:52,440 --> 00:00:55,150
+Let's count the sizes.
+
+16
+00:00:55,200 --> 00:00:56,410
+Size 3: 1.
+
+17
+00:00:56,460 --> 00:00:57,670
+Size 4: 2.
+
+18
+00:00:57,720 --> 00:00:58,920
+Size 5: 4.
+
+19
+00:00:58,970 --> 00:01:00,180
+Size 6: 2.
+
+20
+00:01:00,230 --> 00:01:01,990
+Size 7: 1.
+
+21
+00:01:02,040 --> 00:01:04,480
+Size 5 has the tallest bar.
+
+22
+00:01:04,530 --> 00:01:06,510
+So the mode is size 5.
+
+23
+00:01:06,560 --> 00:01:08,810
+Order more of that!
+
+24
+00:01:08,860 --> 00:01:09,720
+Your turn.
+
+25
+00:01:09,770 --> 00:01:12,920
+How many pairs of size 4 were sold?
+
+26
+00:01:12,970 --> 00:01:16,790
+Pause the video and answer.
+
+27
+00:01:16,840 --> 00:01:17,900
+2!
+
+28
+00:01:17,950 --> 00:01:23,870
+If two values are equally most common, there are two modes.
+
+29
+00:01:23,920 --> 00:01:28,470
+In 2, 2, 3, 3, 4, the modes are 2 and 3.
+
+30
+00:01:28,520 --> 00:01:32,780
+If every value appears once, there is no mode.
+
+31
+00:01:32,830 --> 00:01:37,110
+And the mode works for words too, like the most popular pet!
+
+32
+00:01:37,160 --> 00:01:44,350
+Watch me find the mode of these pets: dog, cat, fish, dog, cat, dog.
+
+33
+00:01:44,400 --> 00:01:46,490
+Dog appears 3 times.
+
+34
+00:01:46,540 --> 00:01:47,130
+Cat 2.
+
+35
+00:01:47,180 --> 00:01:47,870
+Fish 1.
+
+36
+00:01:47,920 --> 00:01:50,450
+So the mode is dog.
+
+37
+00:01:50,500 --> 00:01:57,440
+Let's find the mode of these scores together: 8, 9, 8, 10, 9.
+
+38
+00:01:57,490 --> 00:01:59,280
+8 appears twice.
+
+39
+00:01:59,330 --> 00:02:01,110
+9 appears twice.
+
+40
+00:02:01,160 --> 00:02:02,030
+10 once.
+
+41
+00:02:02,080 --> 00:02:08,180
+Think with me.
+
+42
+00:02:08,230 --> 00:02:11,090
+Two modes: 8 and 9!
+
+43
+00:02:11,140 --> 00:02:12,200
+Your turn.
+
+44
+00:02:12,250 --> 00:02:13,760
+2, 2, 3, 3, 4.
+
+45
+00:02:13,810 --> 00:02:17,650
+Does it have two modes, or no mode?
+
+46
+00:02:17,700 --> 00:02:22,050
+Pause the video and choose.
+
+47
+00:02:22,100 --> 00:02:23,480
+Two modes.
+
+48
+00:02:23,530 --> 00:02:24,340
+One more.
+
+49
+00:02:24,390 --> 00:02:29,220
+What is the mode of bus, car, walk, car, bike, car?
+
+50
+00:02:29,270 --> 00:02:42,930
+Pause here if you need more time.
+
+51
+00:02:42,980 --> 00:02:43,390
+Car!
+
+52
+00:02:43,440 --> 00:02:46,170
+It appears 3 times.
+
+53
+00:02:46,220 --> 00:02:49,080
+Kiko found the mode of the shoe sizes.
+
+54
+00:02:49,130 --> 00:02:53,210
+He said the mode is 4, because size 5 appears 4 times.
+
+55
+00:02:53,260 --> 00:02:59,680
+Can you spot the mistake?
+
+56
+00:02:59,730 --> 00:03:01,770
+4 is how many times!
+
+57
+00:03:01,820 --> 00:03:05,460
+The mode is the value: size 5.
+
+58
+00:03:05,510 --> 00:03:10,800
+Remember: the mode is the most common value, not its frequency.
+
+59
+00:03:10,850 --> 00:03:11,930
+Quick check.
+
+60
+00:03:11,980 --> 00:03:12,670
+1, 2, 3.
+
+61
+00:03:12,720 --> 00:03:15,670
+Does it have no mode, or mode 2?
+
+62
+00:03:15,720 --> 00:03:19,590
+Pause the video and choose.
+
+63
+00:03:19,640 --> 00:03:20,230
+No mode!
+
+64
+00:03:20,280 --> 00:03:22,710
+Each value appears once.
+
+65
+00:03:22,760 --> 00:03:28,170
+Shops use the mode to choose which sizes and flavours to stock the most.
+
+66
+00:03:28,220 --> 00:03:31,930
+The most popular ice cream flavour gets the biggest tub!
+
+67
+00:03:31,980 --> 00:03:35,530
+So the manager should order more size 5 trainers.
+
+68
+00:03:35,580 --> 00:03:37,120
+It's the mode!
+
+69
+00:03:37,170 --> 00:03:39,850
+Size 5, coming up!
+
+70
+00:03:39,900 --> 00:03:41,050
+Let's remember.
+
+71
+00:03:41,100 --> 00:03:44,330
+The mode is the most common value.
+
+72
+00:03:44,380 --> 00:03:47,870
+There can be two modes, or none.
+
+73
+00:03:47,920 --> 00:03:50,740
+It works for words and numbers.
+
+74
+00:03:50,790 --> 00:03:53,630
+And the tallest bar shows the mode.
+
+75
+00:03:53,680 --> 00:04:00,510
+Well done, shining star! Now practise lesson 4.1 on Camday.

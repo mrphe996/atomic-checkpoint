@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:02,910
+You are a shining star!
+
+2
+00:00:02,960 --> 00:00:03,730
+I'm Zib.
+
+3
+00:00:03,780 --> 00:00:05,170
+Stage 5 Maths.
+
+4
+00:00:05,220 --> 00:00:09,670
+Lesson 7.1: Understanding fractions.
+
+5
+00:00:09,720 --> 00:00:12,280
+A chocolate bar has 12 pieces.
+
+6
+00:00:12,330 --> 00:00:13,850
+Tom eats 3 pieces.
+
+7
+00:00:13,900 --> 00:00:17,190
+Ana eats one quarter of the bar.
+
+8
+00:00:17,240 --> 00:00:18,540
+Who ate more?
+
+9
+00:00:18,590 --> 00:00:22,740
+Pause the video and choose.
+
+10
+00:00:22,790 --> 00:00:24,030
+Let's remember.
+
+11
+00:00:24,080 --> 00:00:28,010
+Three quarters means 3 of 4 equal parts.
+
+12
+00:00:28,060 --> 00:00:29,120
+Quick question.
+
+13
+00:00:29,170 --> 00:00:36,560
+What fraction of 12 pieces is 3 pieces?
+
+14
+00:00:36,610 --> 00:00:39,530
+3 twelfths, which is one quarter!
+
+15
+00:00:39,580 --> 00:00:42,610
+Equivalent fractions are equal in value.
+
+16
+00:00:42,660 --> 00:00:47,250
+3 twelfths, 1 quarter and 2 eighths are all the same!
+
+17
+00:00:47,300 --> 00:00:51,040
+Multiply or divide the top and bottom by the same number.
+
+18
+00:00:51,090 --> 00:00:53,920
+So Tom and Ana ate the same amount!
+
+19
+00:00:53,970 --> 00:00:54,760
+Your turn.
+
+20
+00:00:54,810 --> 00:00:57,720
+6 eighths equals how many quarters?
+
+21
+00:00:57,770 --> 00:01:01,390
+Pause the video and answer.
+
+22
+00:01:01,440 --> 00:01:01,580
+3!
+
+23
+00:01:01,630 --> 00:01:04,600
+Divide top and bottom by 2.
+
+24
+00:01:04,650 --> 00:01:10,370
+An improper fraction has a top number bigger than the bottom, like 7 quarters.
+
+25
+00:01:10,420 --> 00:01:14,280
+4 quarters make 1 whole, with 3 quarters left.
+
+26
+00:01:14,330 --> 00:01:17,510
+So 7 quarters is 1 and three quarters.
+
+27
+00:01:17,560 --> 00:01:19,930
+That's a mixed number.
+
+28
+00:01:19,980 --> 00:01:22,800
+A fraction is also a division.
+
+29
+00:01:22,850 --> 00:01:27,080
+7 divided by 4 is 1 and three quarters.
+
+30
+00:01:27,130 --> 00:01:31,140
+Watch me write 11 thirds as a mixed number.
+
+31
+00:01:31,190 --> 00:01:33,320
+Each whole is 3 thirds.
+
+32
+00:01:33,370 --> 00:01:35,490
+3 wholes make 9 thirds.
+
+33
+00:01:35,540 --> 00:01:38,030
+That leaves 2 thirds.
+
+34
+00:01:38,080 --> 00:01:42,020
+So 11 thirds is 3 and two thirds.
+
+35
+00:01:42,070 --> 00:01:48,390
+Let's complete 2 fifths equals something twentieths together.
+
+36
+00:01:48,440 --> 00:01:50,060
+5 times 4 is 20.
+
+37
+00:01:50,110 --> 00:01:52,780
+So times the top by 4 too.
+
+38
+00:01:52,830 --> 00:01:58,790
+Think with me.
+
+39
+00:01:58,840 --> 00:02:00,750
+8 twentieths!
+
+40
+00:02:00,800 --> 00:02:01,730
+Your turn.
+
+41
+00:02:01,780 --> 00:02:05,240
+What is 11 thirds as a mixed number?
+
+42
+00:02:05,290 --> 00:02:09,270
+Pause the video and choose.
+
+43
+00:02:09,320 --> 00:02:11,640
+3 and two thirds.
+
+44
+00:02:11,690 --> 00:02:12,700
+One more.
+
+45
+00:02:12,750 --> 00:02:17,170
+3 quarters equals how many sixteenths?
+
+46
+00:02:17,220 --> 00:02:31,600
+Pause here if you need more time.
+
+47
+00:02:31,650 --> 00:02:31,970
+12!
+
+48
+00:02:32,020 --> 00:02:35,510
+Times 4, top and bottom.
+
+49
+00:02:35,560 --> 00:02:38,700
+Kiko wrote 1 third with a bottom number of 6.
+
+50
+00:02:38,750 --> 00:02:39,900
+He wrote 1 sixth.
+
+51
+00:02:39,950 --> 00:02:46,220
+Can you spot the mistake?
+
+52
+00:02:46,270 --> 00:02:48,210
+He only changed the bottom!
+
+53
+00:02:48,260 --> 00:02:51,670
+Times 2 on the bottom means times 2 on the top.
+
+54
+00:02:51,720 --> 00:02:53,470
+So it's 2 sixths.
+
+55
+00:02:53,520 --> 00:02:57,480
+Remember: do the same to the top and the bottom.
+
+56
+00:02:57,530 --> 00:02:58,520
+Quick check.
+
+57
+00:02:58,570 --> 00:03:00,160
+Simplify 4 eighths.
+
+58
+00:03:00,210 --> 00:03:03,890
+Pause the video and answer.
+
+59
+00:03:03,940 --> 00:03:05,290
+One half!
+
+60
+00:03:05,340 --> 00:03:09,970
+Recipes, pizzas and music all use fractions.
+
+61
+00:03:10,020 --> 00:03:13,520
+Two quarter cups of flour is the same as a half cup!
+
+62
+00:03:13,570 --> 00:03:15,950
+So Tom and Ana ate the same!
+
+63
+00:03:16,000 --> 00:03:19,810
+3 twelfths is equivalent to 1 quarter.
+
+64
+00:03:19,860 --> 00:03:21,650
+Share and enjoy!
+
+65
+00:03:21,700 --> 00:03:22,570
+Let's remember.
+
+66
+00:03:22,620 --> 00:03:25,630
+Equivalent fractions have the same value.
+
+67
+00:03:25,680 --> 00:03:29,720
+Multiply or divide the top and bottom by the same number.
+
+68
+00:03:29,770 --> 00:03:32,970
+Improper fractions and mixed numbers can swap.
+
+69
+00:03:33,020 --> 00:03:35,410
+And a fraction is a division.
+
+70
+00:03:35,460 --> 00:03:42,590
+Well done, shining star! Now practise lesson 7.1 on Camday.

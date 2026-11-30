@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:03,040
+You are a shining star!
+
+2
+00:00:03,090 --> 00:00:03,910
+I'm Zib.
+
+3
+00:00:03,960 --> 00:00:05,430
+Stage 5 Maths.
+
+4
+00:00:05,480 --> 00:00:10,780
+Lesson 17.2: Using the laws of arithmetic.
+
+5
+00:00:10,830 --> 00:00:16,580
+Work out 25 times 7 times 4 in your head, as fast as you can!
+
+6
+00:00:16,630 --> 00:00:18,430
+Is there a clever order?
+
+7
+00:00:18,480 --> 00:00:21,910
+Pause the video and answer.
+
+8
+00:00:21,960 --> 00:00:24,040
+Let's remember.
+
+9
+00:00:24,090 --> 00:00:27,150
+25 times 4 is 100.
+
+10
+00:00:27,200 --> 00:00:28,530
+Quick question.
+
+11
+00:00:28,580 --> 00:00:34,830
+What is 50 times 2?
+
+12
+00:00:34,880 --> 00:00:36,500
+100!
+
+13
+00:00:36,550 --> 00:00:42,820
+The commutative law: you can swap the order when you add or multiply.
+
+14
+00:00:42,870 --> 00:00:46,580
+7 times 4 is the same as 4 times 7.
+
+15
+00:00:46,630 --> 00:00:52,150
+The associative law: you can group them any way.
+
+16
+00:00:52,200 --> 00:00:57,380
+So 25 times 7 times 4 is 7 times, 25 times 4.
+
+17
+00:00:57,430 --> 00:01:00,720
+That's 7 times 100: 700!
+
+18
+00:01:00,770 --> 00:01:08,440
+The distributive law: split a number, and multiply each part.
+
+19
+00:01:08,490 --> 00:01:13,630
+6 times 23 is 6 times 20, plus 6 times 3.
+
+20
+00:01:13,680 --> 00:01:16,580
+120 plus 18 is 138.
+
+21
+00:01:16,630 --> 00:01:20,710
+It works with take away too.
+
+22
+00:01:20,760 --> 00:01:26,310
+8 times 19 is 8 times 20, take away 8.
+
+23
+00:01:26,360 --> 00:01:30,250
+160 take away 8 is 152.
+
+24
+00:01:30,300 --> 00:01:31,370
+Your turn.
+
+25
+00:01:31,420 --> 00:01:33,500
+What is 8 times 19?
+
+26
+00:01:33,550 --> 00:01:37,920
+Pause the video and answer.
+
+27
+00:01:37,970 --> 00:01:40,660
+152!
+
+28
+00:01:40,710 --> 00:01:44,460
+Watch me work out 2 times 13 times 5.
+
+29
+00:01:44,510 --> 00:01:47,130
+I group 2 and 5 first: 10.
+
+30
+00:01:47,180 --> 00:01:50,140
+Then 10 times 13 is 130.
+
+31
+00:01:50,190 --> 00:01:54,730
+Let's add 37 plus 48 plus 63 together.
+
+32
+00:01:54,780 --> 00:01:57,030
+37 and 63 make 100.
+
+33
+00:01:57,080 --> 00:01:58,480
+Then add 48.
+
+34
+00:01:58,530 --> 00:02:04,720
+Think with me.
+
+35
+00:02:04,770 --> 00:02:07,020
+148!
+
+36
+00:02:07,070 --> 00:02:08,050
+Your turn.
+
+37
+00:02:08,100 --> 00:02:10,810
+What is 37 plus 48 plus 63?
+
+38
+00:02:10,860 --> 00:02:14,970
+Pause the video and answer.
+
+39
+00:02:15,020 --> 00:02:17,250
+148.
+
+40
+00:02:17,300 --> 00:02:18,020
+One more.
+
+41
+00:02:18,070 --> 00:02:19,650
+What is 4 times 26?
+
+42
+00:02:19,700 --> 00:02:33,020
+Pause here if you need more time.
+
+43
+00:02:33,070 --> 00:02:33,810
+104!
+
+44
+00:02:33,860 --> 00:02:39,440
+4 times 25 is 100, plus 4.
+
+45
+00:02:39,490 --> 00:02:43,190
+Kiko worked out 20 take away 8 take away 2.
+
+46
+00:02:43,240 --> 00:02:46,580
+He did 8 take away 2 first, and got 14.
+
+47
+00:02:46,630 --> 00:02:53,310
+Can you spot the mistake?
+
+48
+00:02:53,360 --> 00:02:56,080
+You can't regroup subtraction!
+
+49
+00:02:56,130 --> 00:02:59,680
+Go left to right: 20 take away 8 is 12.
+
+50
+00:02:59,730 --> 00:03:02,160
+12 take away 2 is 10.
+
+51
+00:03:02,210 --> 00:03:07,120
+Remember: only add and multiply can be swapped and regrouped.
+
+52
+00:03:07,170 --> 00:03:08,110
+Quick check.
+
+53
+00:03:08,160 --> 00:03:09,670
+What is 9 times 99?
+
+54
+00:03:09,720 --> 00:03:13,290
+Pause the video and answer.
+
+55
+00:03:13,340 --> 00:03:14,190
+891!
+
+56
+00:03:14,240 --> 00:03:20,370
+9 times 100, take away 9.
+
+57
+00:03:20,420 --> 00:03:25,100
+Shoppers and cashiers use these tricks to add and multiply fast.
+
+58
+00:03:25,150 --> 00:03:27,880
+4 items at 99 cents?
+
+59
+00:03:27,930 --> 00:03:31,340
+4 times 100, take away 4.
+
+60
+00:03:31,390 --> 00:03:34,250
+That's 396 cents!
+
+61
+00:03:34,300 --> 00:03:39,340
+So the clever order is 25 times 4 first.
+
+62
+00:03:39,390 --> 00:03:40,730
+That's 100.
+
+63
+00:03:40,780 --> 00:03:44,330
+Then 7 times 100 is 700!
+
+64
+00:03:44,380 --> 00:03:45,960
+You win the race!
+
+65
+00:03:46,010 --> 00:03:47,350
+Let's remember.
+
+66
+00:03:47,400 --> 00:03:51,970
+Commutative: swap the order of add or times.
+
+67
+00:03:52,020 --> 00:03:55,770
+Associative: group add or times any way.
+
+68
+00:03:55,820 --> 00:04:00,750
+Distributive: split a number, and multiply each part.
+
+69
+00:04:00,800 --> 00:04:03,610
+They don't work for subtract or divide.
+
+70
+00:04:03,660 --> 00:04:10,710
+Well done, shining star! Now practise lesson 17.2 on Camday.

@@ -1,0 +1,191 @@
+1
+00:00:00,600 --> 00:00:01,600
+You are a shining star!
+
+2
+00:00:01,650 --> 00:00:02,470
+I'm Captain Shelly.
+
+3
+00:00:02,520 --> 00:00:03,200
+Stage 4 Science.
+
+4
+00:00:03,250 --> 00:00:05,550
+Lesson 5.6: Investigating shadows.
+
+5
+00:00:05,600 --> 00:00:07,350
+At break time, the children play shadow tag.
+
+6
+00:00:07,400 --> 00:00:09,280
+You must step on someone's shadow!
+
+7
+00:00:09,330 --> 00:00:10,490
+Where do shadows come from?
+
+8
+00:00:10,540 --> 00:00:11,700
+Let's find out.
+
+9
+00:00:11,750 --> 00:00:12,310
+Let's remember.
+
+10
+00:00:12,360 --> 00:00:12,960
+The Earth spins.
+
+11
+00:00:13,010 --> 00:00:14,810
+The side facing the Sun has day.
+
+12
+00:00:14,860 --> 00:00:15,540
+Quick question.
+
+13
+00:00:15,590 --> 00:00:20,100
+How long is one spin?
+
+14
+00:00:20,150 --> 00:00:21,980
+24 hours!
+
+15
+00:00:22,030 --> 00:00:22,400
+Your turn.
+
+16
+00:00:22,450 --> 00:00:23,270
+How is a shadow made?
+
+17
+00:00:23,320 --> 00:00:25,780
+Pause the video and choose.
+
+18
+00:00:25,830 --> 00:00:27,600
+Something blocks the light!
+
+19
+00:00:27,650 --> 00:00:28,930
+Light travels in straight lines.
+
+20
+00:00:28,980 --> 00:00:29,750
+Your body is opaque.
+
+21
+00:00:29,800 --> 00:00:30,700
+It blocks the sunlight.
+
+22
+00:00:30,750 --> 00:00:32,400
+Behind you is a dark patch with no light.
+
+23
+00:00:32,450 --> 00:00:33,770
+That is your shadow!
+
+24
+00:00:33,820 --> 00:00:35,910
+In the morning, the Sun is low, and shadows are long.
+
+25
+00:00:35,960 --> 00:00:39,090
+In the evening, the Sun is low again, and shadows are long again.
+
+26
+00:00:39,140 --> 00:00:40,540
+Watch me measure a stick's shadow.
+
+27
+00:00:40,590 --> 00:00:41,570
+At 9 o'clock it is long.
+
+28
+00:00:41,620 --> 00:00:44,420
+At 3 o'clock it is long again, pointing the other way!
+
+29
+00:00:44,470 --> 00:00:45,260
+Let's think together.
+
+30
+00:00:45,310 --> 00:00:46,290
+The Sun is low in the sky.
+
+31
+00:00:46,340 --> 00:00:47,670
+Will your shadow be long, or short?
+
+32
+00:00:47,720 --> 00:00:51,780
+Think with me.
+
+33
+00:00:51,830 --> 00:00:53,060
+Long!
+
+34
+00:00:53,110 --> 00:00:53,490
+Your turn.
+
+35
+00:00:53,540 --> 00:00:55,380
+At what time of day is your shadow shortest?
+
+36
+00:00:55,430 --> 00:00:57,940
+Pause the video and choose.
+
+37
+00:00:57,990 --> 00:01:00,020
+Midday, when the Sun is highest!
+
+38
+00:01:00,070 --> 00:01:01,850
+Kiko said: clear glass makes a dark shadow.
+
+39
+00:01:01,900 --> 00:01:06,470
+Can you spot the mistake?
+
+40
+00:01:06,520 --> 00:01:07,550
+Clear glass is transparent.
+
+41
+00:01:07,600 --> 00:01:09,630
+Light goes through it, so it makes almost no shadow.
+
+42
+00:01:09,680 --> 00:01:11,460
+Opaque things make dark shadows!
+
+43
+00:01:11,510 --> 00:01:13,880
+A sundial uses a shadow to tell the time!
+
+44
+00:01:13,930 --> 00:01:17,340
+So in shadow tag, every shadow is made by a body blocking the sunlight!
+
+45
+00:01:17,390 --> 00:01:17,940
+Let's remember.
+
+46
+00:01:17,990 --> 00:01:20,490
+A shadow forms when an opaque object blocks light.
+
+47
+00:01:20,540 --> 00:01:23,930
+Shadows are long in the morning and evening, and shortest at midday.
+
+48
+00:01:23,980 --> 00:01:28,270
+Well done, shining star! Now practise lesson 5.6 on Camday.

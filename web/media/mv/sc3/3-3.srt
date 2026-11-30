@@ -1,0 +1,211 @@
+1
+00:00:00,600 --> 00:00:02,270
+You are a shining star!
+
+2
+00:00:02,320 --> 00:00:02,940
+I'm Kiko.
+
+3
+00:00:02,990 --> 00:00:04,130
+Stage 3 Science.
+
+4
+00:00:04,180 --> 00:00:07,540
+Lesson 3.3: Transparent and opaque.
+
+5
+00:00:07,590 --> 00:00:09,570
+Jack looks through the window.
+
+6
+00:00:09,620 --> 00:00:11,050
+He sees trees and sky.
+
+7
+00:00:11,100 --> 00:00:12,460
+He looks at the wall.
+
+8
+00:00:12,510 --> 00:00:14,770
+He sees nothing behind it!
+
+9
+00:00:14,820 --> 00:00:17,150
+Why can we see through some things?
+
+10
+00:00:17,200 --> 00:00:18,720
+Let's find out.
+
+11
+00:00:18,770 --> 00:00:19,730
+Let's remember.
+
+12
+00:00:19,780 --> 00:00:22,760
+A shadow forms when light is blocked.
+
+13
+00:00:22,810 --> 00:00:23,800
+Quick question.
+
+14
+00:00:23,850 --> 00:00:30,320
+Is your shadow near or away from the light?
+
+15
+00:00:30,370 --> 00:00:32,540
+Away from the light!
+
+16
+00:00:32,590 --> 00:00:34,970
+Light goes straight through glass.
+
+17
+00:00:35,020 --> 00:00:36,470
+Glass is transparent.
+
+18
+00:00:36,520 --> 00:00:39,170
+Transparent means see-through.
+
+19
+00:00:39,220 --> 00:00:44,120
+Clear water, cling film and a drinking glass are transparent too.
+
+20
+00:00:44,170 --> 00:00:47,070
+Some materials do not let any light through.
+
+21
+00:00:47,120 --> 00:00:49,490
+Wood, brick, metal and a thick book.
+
+22
+00:00:49,540 --> 00:00:51,380
+We call them opaque.
+
+23
+00:00:51,430 --> 00:00:54,450
+Opaque materials make dark shadows.
+
+24
+00:00:54,500 --> 00:00:56,240
+Watch me test with a torch.
+
+25
+00:00:56,290 --> 00:00:59,870
+I shine it at a plastic bottle: the light goes through.
+
+26
+00:00:59,920 --> 00:01:02,600
+At a book: no light gets through!
+
+27
+00:01:02,650 --> 00:01:04,030
+Let's think together.
+
+28
+00:01:04,080 --> 00:01:07,100
+Thick curtains keep the light out at bedtime.
+
+29
+00:01:07,150 --> 00:01:09,280
+Are they transparent, or opaque?
+
+30
+00:01:09,330 --> 00:01:13,780
+Think with me.
+
+31
+00:01:13,830 --> 00:01:15,430
+Opaque!
+
+32
+00:01:15,480 --> 00:01:16,110
+Your turn.
+
+33
+00:01:16,160 --> 00:01:18,170
+Which material is transparent?
+
+34
+00:01:18,220 --> 00:01:20,160
+Brick, wood, or window glass?
+
+35
+00:01:20,210 --> 00:01:23,410
+Pause the video and choose.
+
+36
+00:01:23,460 --> 00:01:25,310
+Window glass!
+
+37
+00:01:25,360 --> 00:01:25,910
+One more.
+
+38
+00:01:25,960 --> 00:01:27,900
+Why are windows made of glass?
+
+39
+00:01:27,950 --> 00:01:31,090
+Pause the video and choose.
+
+40
+00:01:31,140 --> 00:01:34,160
+So light comes in, and we can see out!
+
+41
+00:01:34,210 --> 00:01:37,680
+Sam said: let's make a front door out of clear glass.
+
+42
+00:01:37,730 --> 00:01:42,880
+Can you spot the mistake?
+
+43
+00:01:42,930 --> 00:01:44,370
+Everyone could see in!
+
+44
+00:01:44,420 --> 00:01:47,830
+A door is opaque, so nobody can see inside.
+
+45
+00:01:47,880 --> 00:01:50,000
+Some jellyfish are transparent.
+
+46
+00:01:50,050 --> 00:01:52,730
+You can see right through them!
+
+47
+00:01:52,780 --> 00:01:55,990
+So the window is transparent: light goes through.
+
+48
+00:01:56,040 --> 00:01:59,340
+The wall is opaque: no light gets through!
+
+49
+00:01:59,390 --> 00:02:00,390
+Let's remember.
+
+50
+00:02:00,440 --> 00:02:03,170
+Transparent materials let light through.
+
+51
+00:02:03,220 --> 00:02:05,390
+We can see through them.
+
+52
+00:02:05,440 --> 00:02:08,620
+Opaque materials let no light through.
+
+53
+00:02:08,670 --> 00:02:14,670
+Well done, shining star! Now practise lesson 3.3 on Camday.

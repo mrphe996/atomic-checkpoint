@@ -1,0 +1,223 @@
+1
+00:00:00,600 --> 00:00:02,680
+You are a shining star!
+
+2
+00:00:02,730 --> 00:00:03,600
+I'm Turbo.
+
+3
+00:00:03,650 --> 00:00:04,890
+Stage 6 Maths.
+
+4
+00:00:04,940 --> 00:00:08,000
+Lesson 17.1: Coordinates.
+
+5
+00:00:08,050 --> 00:00:11,860
+On a treasure map, the boat is at 4, minus 1.
+
+6
+00:00:11,910 --> 00:00:15,590
+The treasure is buried at minus 3, 2.
+
+7
+00:00:15,640 --> 00:00:19,800
+To find minus 3, 2, which way do you go from 0, 0?
+
+8
+00:00:19,850 --> 00:00:23,470
+Pause the video and answer.
+
+9
+00:00:23,520 --> 00:00:24,630
+Let's remember.
+
+10
+00:00:24,680 --> 00:00:28,090
+The first number is across, the second is up.
+
+11
+00:00:28,140 --> 00:00:31,650
+Along the corridor, then up the stairs.
+
+12
+00:00:31,700 --> 00:00:32,910
+Quick question.
+
+13
+00:00:32,960 --> 00:00:41,060
+In 2, 5, which number tells you how far up?
+
+14
+00:00:41,110 --> 00:00:42,350
+5!
+
+15
+00:00:42,400 --> 00:00:47,200
+The axes cross at 0, 0, and split the grid into 4 quadrants.
+
+16
+00:00:47,250 --> 00:00:49,300
+Negative x is to the left.
+
+17
+00:00:49,350 --> 00:00:51,390
+Negative y is down.
+
+18
+00:00:51,440 --> 00:00:54,400
+So minus 3, 2 is 3 left, and 2 up.
+
+19
+00:00:54,450 --> 00:00:55,280
+Your turn.
+
+20
+00:00:55,330 --> 00:00:58,110
+Which quadrant is 4, minus 1 in?
+
+21
+00:00:58,160 --> 00:01:01,900
+Pause the video and answer.
+
+22
+00:01:01,950 --> 00:01:05,850
+4 right, 1 down: the bottom right quadrant!
+
+23
+00:01:05,900 --> 00:01:11,270
+From the boat at 4, minus 1, to the treasure at minus 3, 2.
+
+24
+00:01:11,320 --> 00:01:13,200
+Across: 4 to minus 3.
+
+25
+00:01:13,250 --> 00:01:15,320
+Up: minus 1 to 2.
+
+26
+00:01:15,370 --> 00:01:16,050
+Your turn.
+
+27
+00:01:16,100 --> 00:01:19,370
+How do you get from the boat to the treasure?
+
+28
+00:01:19,420 --> 00:01:22,750
+Pause the video and answer.
+
+29
+00:01:22,800 --> 00:01:25,070
+7 left, and 3 up!
+
+30
+00:01:25,120 --> 00:01:27,990
+Watch me plot minus 2, minus 4.
+
+31
+00:01:28,040 --> 00:01:29,300
+Start at 0, 0.
+
+32
+00:01:29,350 --> 00:01:30,240
+Go 2 left.
+
+33
+00:01:30,290 --> 00:01:31,370
+Then 4 down.
+
+34
+00:01:31,420 --> 00:01:32,670
+Mark it!
+
+35
+00:01:32,720 --> 00:01:34,460
+Let's think together.
+
+36
+00:01:34,510 --> 00:01:39,890
+A rectangle has corners at minus 2, 1, and 3, 1, and 3, minus 2.
+
+37
+00:01:39,940 --> 00:01:42,180
+Where is the fourth corner?
+
+38
+00:01:42,230 --> 00:01:47,920
+Think with me.
+
+39
+00:01:47,970 --> 00:01:49,980
+Minus 2, minus 2!
+
+40
+00:01:50,030 --> 00:01:50,840
+Your turn.
+
+41
+00:01:50,890 --> 00:01:55,010
+A square has corners at 1, 1, and 4, 1, and 4, 4.
+
+42
+00:01:55,060 --> 00:01:57,220
+What is the fourth corner?
+
+43
+00:01:57,270 --> 00:02:00,920
+Pause the video and answer.
+
+44
+00:02:00,970 --> 00:02:02,540
+1, 4!
+
+45
+00:02:02,590 --> 00:02:09,920
+Kiko plotted 2, minus 3 by going 3 down first, then 2 across, and marked minus 3, 2.
+
+46
+00:02:09,970 --> 00:02:16,670
+Can you spot the mistake?
+
+47
+00:02:16,720 --> 00:02:19,390
+Across first, then up or down!
+
+48
+00:02:19,440 --> 00:02:22,650
+2, minus 3 is 2 right, 3 down.
+
+49
+00:02:22,700 --> 00:02:29,390
+Video game designers and map makers use coordinates to place everything exactly.
+
+50
+00:02:29,440 --> 00:02:33,160
+So from the boat, go 7 left and 3 up, and dig.
+
+51
+00:02:33,210 --> 00:02:34,940
+Treasure found!
+
+52
+00:02:34,990 --> 00:02:36,140
+Let's remember.
+
+53
+00:02:36,190 --> 00:02:39,080
+Across first, then up or down.
+
+54
+00:02:39,130 --> 00:02:40,570
+Negative x is left.
+
+55
+00:02:40,620 --> 00:02:42,610
+Negative y is down.
+
+56
+00:02:42,660 --> 00:02:49,230
+Well done, shining star! Now practise lesson 17.1 on Camday.

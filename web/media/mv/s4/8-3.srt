@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:01,610
+You are a shining star!
+
+2
+00:00:01,660 --> 00:00:02,070
+I'm Polly.
+
+3
+00:00:02,120 --> 00:00:02,720
+Stage 4 Maths.
+
+4
+00:00:02,770 --> 00:00:04,910
+Lesson 8.3: Estimating angles.
+
+5
+00:00:04,960 --> 00:00:07,920
+A darts coach says: raise your arm to about 45 degrees.
+
+6
+00:00:07,970 --> 00:00:09,140
+How big is half a right angle?
+
+7
+00:00:09,190 --> 00:00:11,630
+Pause the video and answer.
+
+8
+00:00:11,680 --> 00:00:12,370
+Let's remember.
+
+9
+00:00:12,420 --> 00:00:13,760
+A right angle is 90 degrees.
+
+10
+00:00:13,810 --> 00:00:15,840
+A straight line is 180 degrees.
+
+11
+00:00:15,890 --> 00:00:16,570
+Quick question.
+
+12
+00:00:16,620 --> 00:00:22,060
+What is half of 90?
+
+13
+00:00:22,110 --> 00:00:23,360
+45!
+
+14
+00:00:23,410 --> 00:00:24,890
+We use angles we know to estimate.
+
+15
+00:00:24,940 --> 00:00:26,380
+Half a right angle is 45 degrees.
+
+16
+00:00:26,430 --> 00:00:27,830
+A right angle is 90.
+
+17
+00:00:27,880 --> 00:00:29,510
+A right angle and a half is 135.
+
+18
+00:00:29,560 --> 00:00:31,480
+And a straight line is 180.
+
+19
+00:00:31,530 --> 00:00:31,890
+Your turn.
+
+20
+00:00:31,940 --> 00:00:33,760
+How many degrees is a right angle and a half?
+
+21
+00:00:33,810 --> 00:00:36,280
+Pause the video and choose.
+
+22
+00:00:36,330 --> 00:00:37,260
+135 degrees!
+
+23
+00:00:37,310 --> 00:00:38,700
+90 plus 45.
+
+24
+00:00:38,750 --> 00:00:41,640
+To estimate, ask: is it nearest 45, 90, 135, or 180?
+
+25
+00:00:41,690 --> 00:00:42,860
+Then adjust.
+
+26
+00:00:42,910 --> 00:00:45,080
+A bit less than 45 might be about 30 degrees.
+
+27
+00:00:45,130 --> 00:00:46,960
+A bit more than 90 might be about 100.
+
+28
+00:00:47,010 --> 00:00:49,340
+An estimate doesn't have to be exact!
+
+29
+00:00:49,390 --> 00:00:49,820
+Watch me.
+
+30
+00:00:49,870 --> 00:00:51,340
+A whole turn is 360 degrees.
+
+31
+00:00:51,390 --> 00:00:52,480
+A clock has 12 hours.
+
+32
+00:00:52,530 --> 00:00:54,330
+So each hour is 360 divided by 12.
+
+33
+00:00:54,380 --> 00:00:55,850
+That's 30 degrees.
+
+34
+00:00:55,900 --> 00:00:58,160
+So at 1 o'clock, the hands make 30 degrees.
+
+35
+00:00:58,210 --> 00:00:59,770
+At 4 o'clock, it's 4 times 30.
+
+36
+00:00:59,820 --> 00:01:01,340
+That's 120 degrees.
+
+37
+00:01:01,390 --> 00:01:02,420
+Let's estimate together.
+
+38
+00:01:02,470 --> 00:01:05,290
+This angle is halfway between a right angle and a straight line.
+
+39
+00:01:05,340 --> 00:01:06,280
+90 plus half of 90 is?
+
+40
+00:01:06,330 --> 00:01:11,460
+Think with me.
+
+41
+00:01:11,510 --> 00:01:13,500
+135 degrees!
+
+42
+00:01:13,550 --> 00:01:13,920
+Your turn.
+
+43
+00:01:13,970 --> 00:01:16,240
+How many degrees do the clock hands make at 1 o'clock?
+
+44
+00:01:16,290 --> 00:01:18,790
+Pause the video and choose.
+
+45
+00:01:18,840 --> 00:01:20,740
+30 degrees.
+
+46
+00:01:20,790 --> 00:01:21,140
+One more.
+
+47
+00:01:21,190 --> 00:01:22,190
+What about at 2 o'clock?
+
+48
+00:01:22,240 --> 00:01:34,190
+Pause here if you need more time.
+
+49
+00:01:34,240 --> 00:01:35,120
+60 degrees!
+
+50
+00:01:35,170 --> 00:01:36,600
+2 times 30.
+
+51
+00:01:36,650 --> 00:01:39,080
+Here's an obtuse angle, a little more than a right angle.
+
+52
+00:01:39,130 --> 00:01:40,480
+Kiko estimated it as 45 degrees.
+
+53
+00:01:40,530 --> 00:01:46,120
+Can you spot the mistake?
+
+54
+00:01:46,170 --> 00:01:48,120
+It's obtuse, so it must be more than 90!
+
+55
+00:01:48,170 --> 00:01:50,830
+A little more than 90 is about 100 degrees.
+
+56
+00:01:50,880 --> 00:01:53,240
+Remember: decide acute or obtuse first.
+
+57
+00:01:53,290 --> 00:01:53,790
+Quick check.
+
+58
+00:01:53,840 --> 00:01:57,330
+A little more than a right angle is… about 100 degrees, or about 45 degrees?
+
+59
+00:01:57,380 --> 00:01:59,980
+Pause the video and choose.
+
+60
+00:02:00,030 --> 00:02:02,010
+About 100 degrees!
+
+61
+00:02:02,060 --> 00:02:05,030
+Sports coaches estimate angles, like the angle of a kick.
+
+62
+00:02:05,080 --> 00:02:07,770
+Builders and photographers estimate angles too.
+
+63
+00:02:07,820 --> 00:02:09,440
+So 45 degrees is half a right angle.
+
+64
+00:02:09,490 --> 00:02:11,190
+Raise your arm halfway up!
+
+65
+00:02:11,240 --> 00:02:12,540
+Bullseye!
+
+66
+00:02:12,590 --> 00:02:13,470
+Let's remember.
+
+67
+00:02:13,520 --> 00:02:16,920
+Our benchmarks are 45, 90, 135 and 180 degrees.
+
+68
+00:02:16,970 --> 00:02:19,160
+Decide acute or obtuse first.
+
+69
+00:02:19,210 --> 00:02:21,590
+And clock hours are 30 degrees apart.
+
+70
+00:02:21,640 --> 00:02:25,830
+Well done, shining star! Now practise lesson 8.3 on Camday.

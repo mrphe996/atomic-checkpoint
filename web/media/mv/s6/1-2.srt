@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:02,510
+You are a shining star!
+
+2
+00:00:02,560 --> 00:00:03,360
+I'm Turbo.
+
+3
+00:00:03,410 --> 00:00:04,550
+Stage 6 Maths.
+
+4
+00:00:04,600 --> 00:00:08,490
+Lesson 1.2: Rounding decimal numbers.
+
+5
+00:00:08,540 --> 00:00:12,500
+A shopping receipt totals 23 dollars 68.
+
+6
+00:00:12,550 --> 00:00:15,210
+Dad says: about 24 dollars.
+
+7
+00:00:15,260 --> 00:00:19,870
+The shop's app says: about 23 dollars 70.
+
+8
+00:00:19,920 --> 00:00:20,900
+Who is right?
+
+9
+00:00:20,950 --> 00:00:24,430
+Pause the video and choose.
+
+10
+00:00:24,480 --> 00:00:26,010
+Let's remember.
+
+11
+00:00:26,060 --> 00:00:31,810
+347 to the nearest 10 is 350, because 7 rounds up.
+
+12
+00:00:31,860 --> 00:00:33,440
+Quick question.
+
+13
+00:00:33,490 --> 00:00:41,380
+What is 862 to the nearest 100?
+
+14
+00:00:41,430 --> 00:00:43,400
+900!
+
+15
+00:00:43,450 --> 00:00:48,410
+To round to the nearest whole number, look at the tenths digit.
+
+16
+00:00:48,460 --> 00:00:50,000
+5 or more rounds up.
+
+17
+00:00:50,050 --> 00:00:52,460
+Less than 5 rounds down.
+
+18
+00:00:52,510 --> 00:00:56,420
+23.68 has 6 tenths, so it rounds up to 24.
+
+19
+00:00:56,470 --> 00:01:00,360
+Dad is right, to the nearest dollar!
+
+20
+00:01:00,410 --> 00:01:01,240
+Your turn.
+
+21
+00:01:01,290 --> 00:01:04,670
+Round 7.45 to the nearest whole number.
+
+22
+00:01:04,720 --> 00:01:08,440
+Pause the video and answer.
+
+23
+00:01:08,490 --> 00:01:08,630
+7!
+
+24
+00:01:08,680 --> 00:01:11,310
+The tenths digit is 4.
+
+25
+00:01:11,360 --> 00:01:16,950
+To round to the nearest tenth, look at the hundredths digit.
+
+26
+00:01:17,000 --> 00:01:22,860
+23.68 has 8 hundredths, so the 6 tenths round up to 23.7.
+
+27
+00:01:22,910 --> 00:01:29,590
+On a number line, 23.68 is between 23.6 and 23.7, nearer 23.7.
+
+28
+00:01:29,640 --> 00:01:32,750
+So the app is right too!
+
+29
+00:01:32,800 --> 00:01:37,360
+Watch me round 18.49 to the nearest whole number.
+
+30
+00:01:37,410 --> 00:01:39,430
+The tenths digit is 4.
+
+31
+00:01:39,480 --> 00:01:42,440
+4 is less than 5, so round down.
+
+32
+00:01:42,490 --> 00:01:43,740
+It's 18.
+
+33
+00:01:43,790 --> 00:01:47,820
+Let's round 9.87 to the nearest tenth together.
+
+34
+00:01:47,870 --> 00:01:50,080
+Look at the hundredths: 7.
+
+35
+00:01:50,130 --> 00:01:52,510
+That rounds the 8 tenths up.
+
+36
+00:01:52,560 --> 00:01:58,270
+Think with me.
+
+37
+00:01:58,320 --> 00:02:00,180
+9.9!
+
+38
+00:02:00,230 --> 00:02:01,050
+Your turn.
+
+39
+00:02:01,100 --> 00:02:03,830
+Round 2.96 to the nearest tenth.
+
+40
+00:02:03,880 --> 00:02:07,570
+Pause the video and answer.
+
+41
+00:02:07,620 --> 00:02:07,780
+3!
+
+42
+00:02:07,830 --> 00:02:12,380
+The 9 tenths round up to 10 tenths: 3.0.
+
+43
+00:02:12,430 --> 00:02:13,170
+One more.
+
+44
+00:02:13,220 --> 00:02:16,680
+Round 18.49 to the nearest whole number.
+
+45
+00:02:16,730 --> 00:02:30,130
+Pause here if you need more time.
+
+46
+00:02:30,180 --> 00:02:31,920
+18!
+
+47
+00:02:31,970 --> 00:02:35,810
+Kiko rounded 4.38 to the nearest whole number.
+
+48
+00:02:35,860 --> 00:02:39,360
+He looked at the 8, rounded up, and got 5.
+
+49
+00:02:39,410 --> 00:02:46,030
+Can you spot the mistake?
+
+50
+00:02:46,080 --> 00:02:50,130
+For the nearest whole number, look at the tenths: 3.
+
+51
+00:02:50,180 --> 00:02:51,480
+That rounds down.
+
+52
+00:02:51,530 --> 00:02:52,820
+So it's 4.
+
+53
+00:02:52,870 --> 00:02:58,510
+Remember: look at the digit just right of the place you're rounding to.
+
+54
+00:02:58,560 --> 00:02:59,530
+Quick check.
+
+55
+00:02:59,580 --> 00:03:02,840
+Round 12.5 to the nearest whole number.
+
+56
+00:03:02,890 --> 00:03:06,540
+Pause the video and answer.
+
+57
+00:03:06,590 --> 00:03:08,110
+13!
+
+58
+00:03:08,160 --> 00:03:12,800
+Prices, distances and weights are rounded every day.
+
+59
+00:03:12,850 --> 00:03:14,910
+A 4.86 kilometre run?
+
+60
+00:03:14,960 --> 00:03:18,780
+About 4.9 kilometres, or about 5!
+
+61
+00:03:18,830 --> 00:03:20,230
+So both are right!
+
+62
+00:03:20,280 --> 00:03:22,970
+Dad rounded to the nearest dollar.
+
+63
+00:03:23,020 --> 00:03:26,750
+The app rounded to the nearest 10 cents.
+
+64
+00:03:26,800 --> 00:03:28,770
+Smart shopping!
+
+65
+00:03:28,820 --> 00:03:29,770
+Let's remember.
+
+66
+00:03:29,820 --> 00:03:33,530
+To the nearest whole number, look at the tenths.
+
+67
+00:03:33,580 --> 00:03:37,320
+To the nearest tenth, look at the hundredths.
+
+68
+00:03:37,370 --> 00:03:39,590
+5 or more rounds up.
+
+69
+00:03:39,640 --> 00:03:43,690
+Different accuracies give different answers.
+
+70
+00:03:43,740 --> 00:03:50,310
+Well done, shining star! Now practise lesson 1.2 on Camday.

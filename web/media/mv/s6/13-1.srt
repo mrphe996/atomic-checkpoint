@@ -1,0 +1,247 @@
+1
+00:00:00,600 --> 00:00:02,530
+You are a shining star!
+
+2
+00:00:02,580 --> 00:00:03,390
+I'm Turbo.
+
+3
+00:00:03,440 --> 00:00:04,600
+Stage 6 Maths.
+
+4
+00:00:04,650 --> 00:00:09,020
+Lesson 13.1: Measuring and drawing angles.
+
+5
+00:00:09,070 --> 00:00:12,130
+The skate park is building a new ramp.
+
+6
+00:00:12,180 --> 00:00:17,330
+The ramp rises from the ground at an angle of 35 degrees.
+
+7
+00:00:17,380 --> 00:00:21,620
+Is a 35 degree angle acute, right, obtuse or reflex?
+
+8
+00:00:21,670 --> 00:00:25,240
+Pause the video and answer.
+
+9
+00:00:25,290 --> 00:00:26,680
+Let's remember.
+
+10
+00:00:26,730 --> 00:00:29,380
+A right angle is 90 degrees.
+
+11
+00:00:29,430 --> 00:00:32,370
+A straight line is 180 degrees.
+
+12
+00:00:32,420 --> 00:00:34,750
+A full turn is 360.
+
+13
+00:00:34,800 --> 00:00:36,190
+Quick question.
+
+14
+00:00:36,240 --> 00:00:43,830
+Is 120 degrees acute, or obtuse?
+
+15
+00:00:43,880 --> 00:00:44,560
+Obtuse!
+
+16
+00:00:44,610 --> 00:00:47,630
+It's between 90 and 180.
+
+17
+00:00:47,680 --> 00:00:51,440
+Acute angles are less than 90 degrees.
+
+18
+00:00:51,490 --> 00:00:55,150
+Obtuse angles are between 90 and 180.
+
+19
+00:00:55,200 --> 00:00:58,900
+Reflex angles are more than 180.
+
+20
+00:00:58,950 --> 00:01:04,800
+To measure an angle, line up the zero line of the protractor with one arm of the angle.
+
+21
+00:01:04,850 --> 00:01:05,480
+Your turn.
+
+22
+00:01:05,530 --> 00:01:08,260
+Where do you put the protractor's centre?
+
+23
+00:01:08,310 --> 00:01:11,500
+Pause the video and answer.
+
+24
+00:01:11,550 --> 00:01:15,250
+On the vertex: the corner where the arms meet!
+
+25
+00:01:15,300 --> 00:01:18,890
+A protractor only goes up to 180 degrees.
+
+26
+00:01:18,940 --> 00:01:25,930
+To draw a reflex angle, take it away from 360, and draw the angle inside.
+
+27
+00:01:25,980 --> 00:01:26,790
+Your turn.
+
+28
+00:01:26,840 --> 00:01:31,170
+To draw 250 degrees, what inside angle do you draw?
+
+29
+00:01:31,220 --> 00:01:34,890
+Pause the video and answer.
+
+30
+00:01:34,940 --> 00:01:36,280
+110 degrees!
+
+31
+00:01:36,330 --> 00:01:39,610
+The outside is then 250.
+
+32
+00:01:39,660 --> 00:01:43,990
+Watch me find a missing angle at a point.
+
+33
+00:01:44,040 --> 00:01:47,840
+Angles around a point add up to 360.
+
+34
+00:01:47,890 --> 00:01:49,970
+150 plus 130 is 280.
+
+35
+00:01:50,020 --> 00:01:53,940
+360 take away 280 is 80 degrees.
+
+36
+00:01:53,990 --> 00:01:55,760
+Let's think together.
+
+37
+00:01:55,810 --> 00:01:59,240
+Angles on a straight line add up to 180.
+
+38
+00:01:59,290 --> 00:02:00,800
+One is 65 degrees.
+
+39
+00:02:00,850 --> 00:02:02,360
+What is the other?
+
+40
+00:02:02,410 --> 00:02:08,130
+Think with me.
+
+41
+00:02:08,180 --> 00:02:10,260
+115 degrees!
+
+42
+00:02:10,310 --> 00:02:11,140
+Your turn.
+
+43
+00:02:11,190 --> 00:02:16,620
+Three angles around a point are 120 degrees, 95 degrees and x.
+
+44
+00:02:16,670 --> 00:02:17,500
+What is x?
+
+45
+00:02:17,550 --> 00:02:21,290
+Pause the video and answer.
+
+46
+00:02:21,340 --> 00:02:23,090
+145 degrees!
+
+47
+00:02:23,140 --> 00:02:26,350
+360 take away 215.
+
+48
+00:02:26,400 --> 00:02:32,360
+Kiko measured an obtuse angle, and read 40 degrees from the protractor.
+
+49
+00:02:32,410 --> 00:02:39,030
+Can you spot the mistake?
+
+50
+00:02:39,080 --> 00:02:41,180
+He read the wrong scale!
+
+51
+00:02:41,230 --> 00:02:44,040
+An obtuse angle is more than 90.
+
+52
+00:02:44,090 --> 00:02:46,650
+It must be 140 degrees.
+
+53
+00:02:46,700 --> 00:02:52,430
+Architects and engineers measure angles for roofs, ramps and bridges.
+
+54
+00:02:52,480 --> 00:02:55,130
+So 35 degrees is less than 90.
+
+55
+00:02:55,180 --> 00:02:57,480
+The ramp's angle is acute.
+
+56
+00:02:57,530 --> 00:02:58,740
+Not too steep.
+
+57
+00:02:58,790 --> 00:03:00,370
+Let's skate!
+
+58
+00:03:00,420 --> 00:03:01,490
+Let's remember.
+
+59
+00:03:01,540 --> 00:03:06,710
+Put the protractor's centre on the vertex, and zero on one arm.
+
+60
+00:03:06,760 --> 00:03:08,750
+Around a point: 360.
+
+61
+00:03:08,800 --> 00:03:11,750
+On a straight line: 180.
+
+62
+00:03:11,800 --> 00:03:18,790
+Well done, shining star! Now practise lesson 13.1 on Camday.

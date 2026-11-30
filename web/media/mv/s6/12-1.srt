@@ -1,0 +1,231 @@
+1
+00:00:00,600 --> 00:00:02,660
+You are a shining star!
+
+2
+00:00:02,710 --> 00:00:03,580
+I'm Turbo.
+
+3
+00:00:03,630 --> 00:00:04,870
+Stage 6 Maths.
+
+4
+00:00:04,920 --> 00:00:07,410
+Lesson 12.1: Ratio.
+
+5
+00:00:07,460 --> 00:00:09,300
+Sara makes fruit punch.
+
+6
+00:00:09,350 --> 00:00:14,640
+For every 2 cups of orange juice, she adds 3 cups of apple juice.
+
+7
+00:00:14,690 --> 00:00:17,820
+She uses 8 cups of orange juice.
+
+8
+00:00:17,870 --> 00:00:21,090
+How many cups of apple juice does she need?
+
+9
+00:00:21,140 --> 00:00:24,540
+Pause the video and answer.
+
+10
+00:00:24,590 --> 00:00:25,840
+Let's remember.
+
+11
+00:00:25,890 --> 00:00:29,340
+To get from 2 to 8, multiply by 4.
+
+12
+00:00:29,390 --> 00:00:30,760
+Quick question.
+
+13
+00:00:30,810 --> 00:00:37,020
+What is 3 times 4?
+
+14
+00:00:37,070 --> 00:00:38,440
+12!
+
+15
+00:00:38,490 --> 00:00:42,180
+A ratio compares one part with another part.
+
+16
+00:00:42,230 --> 00:00:44,380
+Orange to apple is 2 to 3.
+
+17
+00:00:44,430 --> 00:00:47,990
+We write it with a colon: 2 colon 3.
+
+18
+00:00:48,040 --> 00:00:53,790
+Multiply both parts by the same number, and the ratio stays the same.
+
+19
+00:00:53,840 --> 00:00:55,060
+2 times 3 is 6.
+
+20
+00:00:55,110 --> 00:00:55,900
+Your turn.
+
+21
+00:00:55,950 --> 00:00:58,590
+2 to 3 is the same as 6 to what?
+
+22
+00:00:58,640 --> 00:01:02,260
+Pause the video and answer.
+
+23
+00:01:02,310 --> 00:01:02,520
+9!
+
+24
+00:01:02,570 --> 00:01:05,040
+3 times 3 is 9.
+
+25
+00:01:05,090 --> 00:01:13,340
+We can simplify a ratio by dividing both parts by the same number, like simplifying a fraction.
+
+26
+00:01:13,390 --> 00:01:15,690
+10 to 15: divide both by 5.
+
+27
+00:01:15,740 --> 00:01:16,860
+2 to 3.
+
+28
+00:01:16,910 --> 00:01:17,790
+Your turn.
+
+29
+00:01:17,840 --> 00:01:19,480
+Simplify 12 to 18.
+
+30
+00:01:19,530 --> 00:01:23,410
+Pause the video and answer.
+
+31
+00:01:23,460 --> 00:01:26,250
+Divide both by 6: 2 to 3!
+
+32
+00:01:26,300 --> 00:01:32,170
+Watch me make a bracelet with 1 blue bead for every 4 white beads.
+
+33
+00:01:32,220 --> 00:01:37,390
+With 5 blue beads, I need 5 times 4: 20 white beads.
+
+34
+00:01:37,440 --> 00:01:39,130
+Let's think together.
+
+35
+00:01:39,180 --> 00:01:42,860
+Green paint is 3 parts blue to 1 part yellow.
+
+36
+00:01:42,910 --> 00:01:46,670
+With 12 tins of blue, how many tins of yellow?
+
+37
+00:01:46,720 --> 00:01:52,380
+Think with me.
+
+38
+00:01:52,430 --> 00:01:52,610
+4!
+
+39
+00:01:52,660 --> 00:01:55,550
+12 divided by 3 is 4.
+
+40
+00:01:55,600 --> 00:01:56,390
+Your turn.
+
+41
+00:01:56,440 --> 00:02:00,490
+In a class, the ratio of boys to girls is 4 to 5.
+
+42
+00:02:00,540 --> 00:02:02,080
+There are 20 girls.
+
+43
+00:02:02,130 --> 00:02:03,250
+How many boys?
+
+44
+00:02:03,300 --> 00:02:06,910
+Pause the video and answer.
+
+45
+00:02:06,960 --> 00:02:07,300
+16!
+
+46
+00:02:07,350 --> 00:02:12,550
+5 times 4 is 20, so 4 times 4 is 16.
+
+47
+00:02:12,600 --> 00:02:18,380
+Kiko said: 2 to 3 is the same as 4 to 5, because I added 2 to both.
+
+48
+00:02:18,430 --> 00:02:25,100
+Can you spot the mistake?
+
+49
+00:02:25,150 --> 00:02:26,910
+Multiply, don't add!
+
+50
+00:02:26,960 --> 00:02:30,080
+2 to 3 is the same as 4 to 6.
+
+51
+00:02:30,130 --> 00:02:36,820
+Builders mix cement and sand in a ratio, like 1 to 3, so the concrete is strong.
+
+52
+00:02:36,870 --> 00:02:40,010
+So 2 to 3 is the same as 8 to 12.
+
+53
+00:02:40,060 --> 00:02:43,290
+Sara needs 12 cups of apple juice.
+
+54
+00:02:43,340 --> 00:02:44,510
+Cheers!
+
+55
+00:02:44,560 --> 00:02:45,630
+Let's remember.
+
+56
+00:02:45,680 --> 00:02:48,420
+A ratio compares part to part.
+
+57
+00:02:48,470 --> 00:02:52,740
+Multiply or divide both parts by the same number.
+
+58
+00:02:52,790 --> 00:02:59,710
+Well done, shining star! Now practise lesson 12.1 on Camday.

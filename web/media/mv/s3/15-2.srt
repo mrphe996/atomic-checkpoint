@@ -23,11 +23,11 @@ I have a box of shapes.
 Red squares, blue squares, red circles and blue circles!
 
 7
-00:00:13,480 --> 00:00:15,700
+00:00:13,480 --> 00:00:15,710
 How could we sort them into groups?
 
 8
-00:00:15,750 --> 00:00:17,850
+00:00:15,760 --> 00:00:17,850
 By colour and shape, or by smell?
 
 9
@@ -59,11 +59,11 @@ Square!
 It's red and a square.
 
 16
-00:00:35,730 --> 00:00:37,590
+00:00:35,730 --> 00:00:37,600
 A Venn diagram uses circles.
 
 17
-00:00:37,640 --> 00:00:39,650
+00:00:37,650 --> 00:00:39,650
 This circle is for red things.
 
 18
@@ -79,19 +79,19 @@ A red circle goes in red only.
 A blue square goes in square only.
 
 21
-00:00:46,730 --> 00:00:51,420
+00:00:46,730 --> 00:00:51,430
 Things that fit both rules go in the middle, where the circles overlap.
 
 22
-00:00:51,470 --> 00:00:54,180
+00:00:51,480 --> 00:00:54,180
 A red square goes in the overlap!
 
 23
-00:00:54,230 --> 00:00:54,840
+00:00:54,230 --> 00:00:54,850
 Your turn.
 
 24
-00:00:54,890 --> 00:00:56,700
+00:00:54,900 --> 00:00:56,700
 Where does a blue circle go?
 
 25
@@ -111,15 +111,15 @@ Outside the circles!
 A Carroll diagram uses a grid.
 
 29
-00:01:06,200 --> 00:01:08,370
+00:01:06,200 --> 00:01:08,380
 Each rule has a not side.
 
 30
-00:01:08,420 --> 00:01:11,090
+00:01:08,430 --> 00:01:11,100
 A blue circle is not red, and not a square.
 
 31
-00:01:11,140 --> 00:01:12,660
+00:01:11,150 --> 00:01:12,660
 So it goes here.
 
 32
@@ -131,11 +131,11 @@ Watch me sort numbers.
 One circle is for even numbers.
 
 34
-00:01:16,370 --> 00:01:19,490
+00:01:16,370 --> 00:01:19,500
 The other is for numbers more than 10.
 
 35
-00:01:19,540 --> 00:01:22,390
+00:01:19,550 --> 00:01:22,390
 7 is not even, and not more than 10.
 
 36
@@ -143,11 +143,11 @@ The other is for numbers more than 10.
 It goes outside.
 
 37
-00:01:23,730 --> 00:01:25,930
+00:01:23,730 --> 00:01:25,940
 15 is more than 10, but odd.
 
 38
-00:01:25,980 --> 00:01:28,820
+00:01:25,990 --> 00:01:28,820
 It goes in more than 10 only.
 
 39
@@ -159,31 +159,31 @@ Let's sort 12 together.
 Is 12 even?
 
 41
-00:01:31,530 --> 00:01:31,790
+00:01:31,530 --> 00:01:31,800
 Yes!
 
 42
-00:01:31,840 --> 00:01:33,280
+00:01:31,850 --> 00:01:33,280
 Is it more than 10?
 
 43
-00:01:33,330 --> 00:01:33,590
+00:01:33,330 --> 00:01:33,600
 Yes!
 
 44
-00:01:33,640 --> 00:01:35,160
+00:01:33,650 --> 00:01:35,160
 So where does it go?
 
 45
-00:01:35,210 --> 00:01:40,800
+00:01:35,210 --> 00:01:40,810
 Think with me.
 
 46
-00:01:40,850 --> 00:01:41,860
+00:01:40,860 --> 00:01:41,870
 In the overlap!
 
 47
-00:01:41,910 --> 00:01:43,760
+00:01:41,920 --> 00:01:43,760
 It fits both rules.
 
 48
@@ -199,19 +199,19 @@ Even, and more than 10.
 Where does 12 go: the overlap, or outside?
 
 51
-00:01:49,310 --> 00:01:52,640
+00:01:49,310 --> 00:01:52,650
 Pause the video and choose.
 
 52
-00:01:52,690 --> 00:01:54,650
+00:01:52,700 --> 00:01:54,650
 The overlap.
 
 53
-00:01:54,700 --> 00:01:55,280
+00:01:54,700 --> 00:01:55,290
 One more.
 
 54
-00:01:55,330 --> 00:01:56,420
+00:01:55,340 --> 00:01:56,420
 Where does 6 go?
 
 55
@@ -231,23 +231,23 @@ Even only!
 Kiko put a red square in the red circle only.
 
 59
-00:02:16,190 --> 00:02:22,290
+00:02:16,190 --> 00:02:22,300
 Can you spot the mistake?
 
 60
-00:02:22,340 --> 00:02:24,430
+00:02:22,350 --> 00:02:24,430
 It's red, but it's also a square!
 
 61
-00:02:24,480 --> 00:02:26,660
+00:02:24,480 --> 00:02:26,670
 So it goes in the overlap.
 
 62
-00:02:26,710 --> 00:02:29,080
+00:02:26,720 --> 00:02:29,090
 Remember: check both rules.
 
 63
-00:02:29,130 --> 00:02:29,890
+00:02:29,140 --> 00:02:29,890
 Quick check.
 
 64
@@ -259,15 +259,15 @@ Where does a red square go: the overlap, or red only?
 Pause the video and choose.
 
 66
-00:02:36,700 --> 00:02:38,570
+00:02:36,700 --> 00:02:38,580
 The overlap!
 
 67
-00:02:38,620 --> 00:02:42,910
+00:02:38,630 --> 00:02:42,920
 We sort laundry into colours and whites before washing.
 
 68
-00:02:42,960 --> 00:02:48,400
+00:02:42,970 --> 00:02:48,400
 And a library sorts books into stories and facts, so we can find them easily!
 
 69
@@ -283,25 +283,25 @@ Red squares go in the overlap, and blue circles go outside.
 Every shape has its place!
 
 72
-00:02:58,230 --> 00:02:59,200
+00:02:58,230 --> 00:02:59,210
 Let's remember.
 
 73
-00:02:59,250 --> 00:03:01,120
+00:02:59,260 --> 00:03:01,130
 A Venn diagram uses circles.
 
 74
-00:03:01,170 --> 00:03:04,760
+00:03:01,180 --> 00:03:04,770
 Things that fit both rules go in the overlap.
 
 75
-00:03:04,810 --> 00:03:08,090
+00:03:04,820 --> 00:03:08,090
 Things that fit neither rule go outside.
 
 76
-00:03:08,140 --> 00:03:12,070
+00:03:08,140 --> 00:03:12,080
 A Carroll diagram uses a grid with a rule and its not.
 
 77
-00:03:12,120 --> 00:03:18,310
+00:03:12,130 --> 00:03:18,310
 Well done, shining star! Now practise lesson 15.2 on Camday.

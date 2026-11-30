@@ -1,0 +1,295 @@
+1
+00:00:00,600 --> 00:00:02,850
+You are a shining star!
+
+2
+00:00:02,900 --> 00:00:03,650
+I'm Zib.
+
+3
+00:00:03,700 --> 00:00:05,050
+Stage 5 Maths.
+
+4
+00:00:05,100 --> 00:00:12,150
+Lesson 5.1: Addition and subtraction including decimal numbers.
+
+5
+00:00:12,200 --> 00:00:14,650
+Sara has 12 dollars 75.
+
+6
+00:00:14,700 --> 00:00:21,720
+She buys a book for 6 dollars 40, and a pen for 1 dollar 85.
+
+7
+00:00:21,770 --> 00:00:23,920
+How much money does she have left?
+
+8
+00:00:23,970 --> 00:00:27,070
+Pause the video and answer.
+
+9
+00:00:27,120 --> 00:00:29,250
+Let's remember.
+
+10
+00:00:29,300 --> 00:00:38,700
+In column addition, line up ones under ones, and tens under tens.
+
+11
+00:00:38,750 --> 00:00:42,590
+2456 plus 1378 is 3834.
+
+12
+00:00:42,640 --> 00:00:46,410
+Quick question.
+
+13
+00:00:46,460 --> 00:00:56,810
+What is 3648 plus 2175?
+
+14
+00:00:56,860 --> 00:01:00,800
+5823!
+
+15
+00:01:00,850 --> 00:01:03,490
+To add decimals, line up the decimal points.
+
+16
+00:01:03,540 --> 00:01:06,670
+Then add from the right, carrying as usual.
+
+17
+00:01:06,720 --> 00:01:10,300
+0 plus 5 is 5 hundredths.
+
+18
+00:01:10,350 --> 00:01:16,110
+4 plus 8 is 12 tenths: write 2, carry 1.
+
+19
+00:01:16,160 --> 00:01:19,170
+6 plus 1 plus 1 is 8.
+
+20
+00:01:19,220 --> 00:01:23,640
+So she spends 8 dollars 25.
+
+21
+00:01:23,690 --> 00:01:24,600
+Your turn.
+
+22
+00:01:24,650 --> 00:01:26,810
+What is 6.40 plus 1.85?
+
+23
+00:01:26,860 --> 00:01:30,800
+Pause the video and answer.
+
+24
+00:01:30,850 --> 00:01:33,770
+8.25!
+
+25
+00:01:33,820 --> 00:01:38,570
+To subtract, line up the decimal points too.
+
+26
+00:01:38,620 --> 00:01:41,730
+12.75 take away 8.25 is 4.50.
+
+27
+00:01:41,780 --> 00:01:45,220
+Sara has 4 dollars 50 left!
+
+28
+00:01:45,270 --> 00:01:49,560
+Estimate first: 13 take away 8 is 5.
+
+29
+00:01:49,610 --> 00:01:50,290
+Close!
+
+30
+00:01:50,340 --> 00:01:56,380
+Check by adding back: 4.50 plus 8.25 is 12.75.
+
+31
+00:01:56,430 --> 00:02:00,490
+You can use mental methods too.
+
+32
+00:02:00,540 --> 00:02:06,050
+5.6 plus 2.9 is 5.6 plus 3, take away 0.1.
+
+33
+00:02:06,100 --> 00:02:08,060
+That's 8.5.
+
+34
+00:02:08,110 --> 00:02:11,240
+Watch me work out 10 take away 3.45.
+
+35
+00:02:11,290 --> 00:02:15,730
+I write 10 as 10.00, so the decimal points line up.
+
+36
+00:02:15,780 --> 00:02:18,050
+Zeros fill the gaps.
+
+37
+00:02:18,100 --> 00:02:21,900
+I exchange, and subtract from the right.
+
+38
+00:02:21,950 --> 00:02:24,290
+The answer is 6.55.
+
+39
+00:02:24,340 --> 00:02:27,970
+Let's add 4.6 and 3.8 together.
+
+40
+00:02:28,020 --> 00:02:32,250
+6 tenths plus 8 tenths is 14 tenths.
+
+41
+00:02:32,300 --> 00:02:34,860
+That's 1 and 4 tenths.
+
+42
+00:02:34,910 --> 00:02:37,360
+Then 4 plus 3 plus 1.
+
+43
+00:02:37,410 --> 00:02:43,570
+Think with me.
+
+44
+00:02:43,620 --> 00:02:45,660
+8.4!
+
+45
+00:02:45,710 --> 00:02:46,710
+Your turn.
+
+46
+00:02:46,760 --> 00:02:48,920
+What is 5.6 plus 2.9?
+
+47
+00:02:48,970 --> 00:02:53,150
+Pause the video and answer.
+
+48
+00:02:53,200 --> 00:02:54,920
+8.5.
+
+49
+00:02:54,970 --> 00:02:55,770
+One more.
+
+50
+00:02:55,820 --> 00:02:58,220
+What is 10 take away 3.45?
+
+51
+00:02:58,270 --> 00:03:11,880
+Pause here if you need more time.
+
+52
+00:03:11,930 --> 00:03:14,100
+6.55!
+
+53
+00:03:14,150 --> 00:03:16,550
+Kiko added 5.4 and 1.25.
+
+54
+00:03:16,600 --> 00:03:20,830
+He lined up the last digits, and got 6.79.
+
+55
+00:03:20,880 --> 00:03:23,930
+Can you spot the mistake?
+
+56
+00:03:23,980 --> 00:03:28,130
+He must line up the decimal points!
+
+57
+00:03:28,180 --> 00:03:31,440
+5.40 plus 1.25 is 6.65.
+
+58
+00:03:31,490 --> 00:03:36,090
+Remember: line up the decimal points, not the last digits.
+
+59
+00:03:36,140 --> 00:03:37,270
+Quick check.
+
+60
+00:03:37,320 --> 00:03:39,330
+What is 3.5 plus 1.5?
+
+61
+00:03:39,380 --> 00:03:43,380
+Pause the video and answer.
+
+62
+00:03:43,430 --> 00:03:44,710
+5!
+
+63
+00:03:44,760 --> 00:03:49,620
+Shopping, measuring and sports results all use decimals.
+
+64
+00:03:49,670 --> 00:03:56,060
+Is 20 dollars enough for 7.99 and 11.50?
+
+65
+00:03:56,110 --> 00:03:57,020
+19.49.
+
+66
+00:03:57,070 --> 00:03:58,220
+Yes!
+
+67
+00:03:58,270 --> 00:04:03,910
+So Sara spends 8 dollars 25, and has 4 dollars 50 left.
+
+68
+00:04:03,960 --> 00:04:05,890
+Happy reading, Sara!
+
+69
+00:04:05,940 --> 00:04:07,100
+Let's remember.
+
+70
+00:04:07,150 --> 00:04:09,830
+Line up the decimal points.
+
+71
+00:04:09,880 --> 00:04:12,070
+Fill gaps with zeros.
+
+72
+00:04:12,120 --> 00:04:14,290
+Exchange when you need to.
+
+73
+00:04:14,340 --> 00:04:16,520
+And estimate, then check.
+
+74
+00:04:16,570 --> 00:04:23,230
+Well done, shining star! Now practise lesson 5.1 on Camday.

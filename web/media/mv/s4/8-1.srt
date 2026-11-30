@@ -1,0 +1,275 @@
+1
+00:00:00,600 --> 00:00:01,570
+You are a shining star!
+
+2
+00:00:01,620 --> 00:00:02,010
+I'm Polly.
+
+3
+00:00:02,060 --> 00:00:02,630
+Stage 4 Maths.
+
+4
+00:00:02,680 --> 00:00:04,720
+Lesson 8.1: Comparing angles.
+
+5
+00:00:04,770 --> 00:00:05,790
+Look at these three doors.
+
+6
+00:00:05,840 --> 00:00:06,650
+One is open a little.
+
+7
+00:00:06,700 --> 00:00:07,350
+One is open wide.
+
+8
+00:00:07,400 --> 00:00:09,950
+And one is open exactly like the corner of a book.
+
+9
+00:00:10,000 --> 00:00:11,180
+What shows how open a door is?
+
+10
+00:00:11,230 --> 00:00:12,410
+The angle, the amount of turn?
+
+11
+00:00:12,460 --> 00:00:13,280
+Or the door's height?
+
+12
+00:00:13,330 --> 00:00:15,780
+Pause the video and choose.
+
+13
+00:00:15,830 --> 00:00:16,440
+Let's remember.
+
+14
+00:00:16,490 --> 00:00:17,840
+A quarter turn is a right angle.
+
+15
+00:00:17,890 --> 00:00:20,140
+Like the minute hand going from 12 to 3.
+
+16
+00:00:20,190 --> 00:00:20,780
+Quick question.
+
+17
+00:00:20,830 --> 00:00:27,100
+How many quarter turns make a whole turn?
+
+18
+00:00:27,150 --> 00:00:28,370
+4!
+
+19
+00:00:28,420 --> 00:00:31,510
+An angle measures the amount of turn between two lines that meet at a point.
+
+20
+00:00:31,560 --> 00:00:33,340
+The point is called the vertex.
+
+21
+00:00:33,390 --> 00:00:34,940
+Longer arms do not make a bigger angle!
+
+22
+00:00:34,990 --> 00:00:35,930
+Only the opening counts.
+
+23
+00:00:35,980 --> 00:00:37,720
+These two angles are the same.
+
+24
+00:00:37,770 --> 00:00:38,130
+Your turn.
+
+25
+00:00:38,180 --> 00:00:39,590
+Do longer arms make a bigger angle?
+
+26
+00:00:39,640 --> 00:00:42,580
+Pause the video and choose: yes or no.
+
+27
+00:00:42,630 --> 00:00:42,770
+No!
+
+28
+00:00:42,820 --> 00:00:44,640
+Only the turn counts.
+
+29
+00:00:44,690 --> 00:00:47,880
+We can use the corner of a piece of paper as a right-angle checker.
+
+30
+00:00:47,930 --> 00:00:51,150
+An angle can be smaller than a right angle, equal to it, or bigger.
+
+31
+00:00:51,200 --> 00:00:52,390
+Watch me look at clock hands.
+
+32
+00:00:52,440 --> 00:00:54,780
+At 3 o'clock, the hands make a right angle.
+
+33
+00:00:54,830 --> 00:00:56,250
+At 1 o'clock, the angle is smaller.
+
+34
+00:00:56,300 --> 00:00:58,690
+At 5 o'clock, it's bigger than a right angle.
+
+35
+00:00:58,740 --> 00:01:01,240
+Let's order the angles at 1, 3 and 5 o'clock, smallest first.
+
+36
+00:01:01,290 --> 00:01:02,210
+Which is the narrowest?
+
+37
+00:01:02,260 --> 00:01:07,350
+Think with me.
+
+38
+00:01:07,400 --> 00:01:09,830
+1 o'clock, then 3 o'clock, then 5 o'clock!
+
+39
+00:01:09,880 --> 00:01:10,240
+Your turn.
+
+40
+00:01:10,290 --> 00:01:14,600
+The clock hands at 5 o'clock make an angle that is… smaller than a right angle, a right angle, or bigger?
+
+41
+00:01:14,650 --> 00:01:17,120
+Pause the video and choose.
+
+42
+00:01:17,170 --> 00:01:19,130
+Bigger than a right angle.
+
+43
+00:01:19,180 --> 00:01:19,490
+One more.
+
+44
+00:01:19,540 --> 00:01:21,630
+Which turn is bigger: a quarter turn, or a half turn?
+
+45
+00:01:21,680 --> 00:01:33,510
+Pause here if you need more time.
+
+46
+00:01:33,560 --> 00:01:34,160
+A half turn!
+
+47
+00:01:34,210 --> 00:01:35,800
+It's 2 right angles.
+
+48
+00:01:35,850 --> 00:01:37,550
+Angle A has long arms, but a small opening.
+
+49
+00:01:37,600 --> 00:01:39,310
+Angle B has short arms, but a wide opening.
+
+50
+00:01:39,360 --> 00:01:40,450
+Kiko said angle A is bigger.
+
+51
+00:01:40,500 --> 00:01:46,020
+Can you spot the mistake?
+
+52
+00:01:46,070 --> 00:01:47,080
+Arm length doesn't matter!
+
+53
+00:01:47,130 --> 00:01:49,250
+B opens wider, so B is the bigger angle.
+
+54
+00:01:49,300 --> 00:01:51,650
+Remember: only the amount of turn counts.
+
+55
+00:01:51,700 --> 00:01:52,140
+Quick check.
+
+56
+00:01:52,190 --> 00:01:55,580
+The clock hands at 3 o'clock make… a smaller angle, a right angle, or a bigger one?
+
+57
+00:01:55,630 --> 00:01:58,100
+Pause the video and choose.
+
+58
+00:01:58,150 --> 00:01:59,850
+A right angle!
+
+59
+00:01:59,900 --> 00:02:01,200
+Opening a laptop makes an angle.
+
+60
+00:02:01,250 --> 00:02:02,800
+So does opening scissors!
+
+61
+00:02:02,850 --> 00:02:06,120
+And a door opens wider and wider, making a bigger and bigger angle.
+
+62
+00:02:06,170 --> 00:02:07,790
+So the angle shows how open each door is.
+
+63
+00:02:07,840 --> 00:02:09,810
+The wide door has the biggest angle!
+
+64
+00:02:09,860 --> 00:02:11,530
+Come on in!
+
+65
+00:02:11,580 --> 00:02:12,160
+Let's remember.
+
+66
+00:02:12,210 --> 00:02:13,980
+An angle is an amount of turn.
+
+67
+00:02:14,030 --> 00:02:16,180
+Compare angles with a right angle.
+
+68
+00:02:16,230 --> 00:02:18,520
+And arm length doesn't change the angle.
+
+69
+00:02:18,570 --> 00:02:22,830
+Well done, shining star! Now practise lesson 8.1 on Camday.

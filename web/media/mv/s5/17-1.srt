@@ -1,0 +1,287 @@
+1
+00:00:00,600 --> 00:00:03,370
+You are a shining star!
+
+2
+00:00:03,420 --> 00:00:04,350
+I'm Zib.
+
+3
+00:00:04,400 --> 00:00:06,070
+Stage 5 Maths.
+
+4
+00:00:06,120 --> 00:00:10,910
+Lesson 17.1: Order of operations.
+
+5
+00:00:10,960 --> 00:00:16,330
+Kim and Raj both work out 5 plus 3 times 4.
+
+6
+00:00:16,380 --> 00:00:17,840
+Kim gets 32.
+
+7
+00:00:17,890 --> 00:00:19,910
+Raj gets 17.
+
+8
+00:00:19,960 --> 00:00:20,940
+Who is right?
+
+9
+00:00:20,990 --> 00:00:24,480
+Pause the video and choose.
+
+10
+00:00:24,530 --> 00:00:26,230
+Let's remember.
+
+11
+00:00:26,280 --> 00:00:28,650
+3 times 4 is 12.
+
+12
+00:00:28,700 --> 00:00:30,290
+Quick question.
+
+13
+00:00:30,340 --> 00:00:36,810
+What is 6 times 7?
+
+14
+00:00:36,860 --> 00:00:38,180
+42!
+
+15
+00:00:38,230 --> 00:00:42,570
+Everyone must get the same answer, so we agree an order.
+
+16
+00:00:42,620 --> 00:00:43,820
+First, brackets.
+
+17
+00:00:43,870 --> 00:00:47,110
+Then times and divide, from left to right.
+
+18
+00:00:47,160 --> 00:00:50,940
+Then add and subtract, from left to right.
+
+19
+00:00:50,990 --> 00:00:52,650
+So Raj is right!
+
+20
+00:00:52,700 --> 00:00:55,000
+3 times 4 first is 12.
+
+21
+00:00:55,050 --> 00:00:57,790
+Then 5 plus 12 is 17.
+
+22
+00:00:57,840 --> 00:00:58,800
+Your turn.
+
+23
+00:00:58,850 --> 00:01:03,320
+What is, in brackets, 5 plus 3, then times 4?
+
+24
+00:01:03,370 --> 00:01:07,430
+Pause the video and answer.
+
+25
+00:01:07,480 --> 00:01:07,770
+32!
+
+26
+00:01:07,820 --> 00:01:10,030
+Brackets first.
+
+27
+00:01:10,080 --> 00:01:13,330
+Brackets change the order.
+
+28
+00:01:13,380 --> 00:01:16,240
+5 plus 3 times 4 is 17.
+
+29
+00:01:16,290 --> 00:01:22,120
+But, in brackets, 5 plus 3, times 4 is 32.
+
+30
+00:01:22,170 --> 00:01:26,360
+Use brackets to show what you want done first.
+
+31
+00:01:26,410 --> 00:01:30,370
+Watch me work out 10 take away 2 times 3.
+
+32
+00:01:30,420 --> 00:01:33,200
+Times comes before take away.
+
+33
+00:01:33,250 --> 00:01:34,660
+2 times 3 is 6.
+
+34
+00:01:34,710 --> 00:01:37,650
+Then 10 take away 6 is 4.
+
+35
+00:01:37,700 --> 00:01:42,070
+Let's work out 7 plus 8 divided by 2 together.
+
+36
+00:01:42,120 --> 00:01:43,900
+Divide comes first.
+
+37
+00:01:43,950 --> 00:01:45,820
+8 divided by 2 is 4.
+
+38
+00:01:45,870 --> 00:01:47,170
+Then 7 plus 4.
+
+39
+00:01:47,220 --> 00:01:53,060
+Think with me.
+
+40
+00:01:53,110 --> 00:01:54,320
+11!
+
+41
+00:01:54,370 --> 00:01:55,200
+Your turn.
+
+42
+00:01:55,250 --> 00:01:57,810
+What is 7 plus 8 divided by 2?
+
+43
+00:01:57,860 --> 00:02:01,570
+Pause the video and answer.
+
+44
+00:02:01,620 --> 00:02:02,760
+11.
+
+45
+00:02:02,810 --> 00:02:03,560
+One more.
+
+46
+00:02:03,610 --> 00:02:07,570
+What is, in brackets, 4 plus 6, then times 5?
+
+47
+00:02:07,620 --> 00:02:21,050
+Pause here if you need more time.
+
+48
+00:02:21,100 --> 00:02:21,440
+50!
+
+49
+00:02:21,490 --> 00:02:23,390
+10 times 5.
+
+50
+00:02:23,440 --> 00:02:26,740
+Kiko worked out 9 plus 6 divided by 3.
+
+51
+00:02:26,790 --> 00:02:30,620
+He went left to right: 15 divided by 3 is 5.
+
+52
+00:02:30,670 --> 00:02:37,370
+Can you spot the mistake?
+
+53
+00:02:37,420 --> 00:02:39,860
+Divide comes before add!
+
+54
+00:02:39,910 --> 00:02:41,930
+6 divided by 3 is 2.
+
+55
+00:02:41,980 --> 00:02:44,560
+Then 9 plus 2 is 11.
+
+56
+00:02:44,610 --> 00:02:50,310
+Remember: times and divide come before add and subtract, unless there are brackets.
+
+57
+00:02:50,360 --> 00:02:51,430
+Quick check.
+
+58
+00:02:51,480 --> 00:02:54,540
+What is 20 divided by 4, times 2?
+
+59
+00:02:54,590 --> 00:02:58,480
+Pause the video and answer.
+
+60
+00:02:58,530 --> 00:02:58,820
+10!
+
+61
+00:02:58,870 --> 00:03:02,880
+Left to right: 5, then times 2.
+
+62
+00:03:02,930 --> 00:03:09,950
+Calculators, spreadsheets and computer code all follow the order of operations.
+
+63
+00:03:10,000 --> 00:03:17,300
+3 pens at 2 dollars, plus a 5 dollar book: 3 times 2, plus 5, is 11 dollars!
+
+64
+00:03:17,350 --> 00:03:19,060
+So Raj is right.
+
+65
+00:03:19,110 --> 00:03:23,450
+Times comes first: 5 plus 12 is 17.
+
+66
+00:03:23,500 --> 00:03:25,310
+Well done, Raj!
+
+67
+00:03:25,360 --> 00:03:26,490
+Let's remember.
+
+68
+00:03:26,540 --> 00:03:28,210
+Brackets first.
+
+69
+00:03:28,260 --> 00:03:31,520
+Then times and divide, left to right.
+
+70
+00:03:31,570 --> 00:03:34,520
+Then add and subtract, left to right.
+
+71
+00:03:34,570 --> 00:03:37,180
+Use brackets to change the order.
+
+72
+00:03:37,230 --> 00:03:44,470
+Well done, shining star! Now practise lesson 17.1 on Camday.

@@ -1,0 +1,295 @@
+1
+00:00:00,600 --> 00:00:03,130
+You are a shining star!
+
+2
+00:00:03,180 --> 00:00:04,030
+I'm Zib.
+
+3
+00:00:04,080 --> 00:00:05,600
+Stage 5 Maths.
+
+4
+00:00:05,650 --> 00:00:10,660
+Lesson 1.1: Understanding place value.
+
+5
+00:00:10,710 --> 00:00:14,360
+In a bike race, Ravi's time is 47.38 seconds.
+
+6
+00:00:14,410 --> 00:00:21,810
+His coach says the 3 is worth 3 tenths of a second, and the 8 is worth 8 hundredths.
+
+7
+00:00:21,860 --> 00:00:24,960
+What if the time were 10 times longer?
+
+8
+00:00:25,010 --> 00:00:26,860
+What is 47.38 times 10?
+
+9
+00:00:26,910 --> 00:00:30,490
+Pause the video and answer.
+
+10
+00:00:30,540 --> 00:00:33,160
+Let's remember.
+
+11
+00:00:33,210 --> 00:00:38,700
+In 5276, the 2 is worth 200.
+
+12
+00:00:38,750 --> 00:00:40,660
+Quick question.
+
+13
+00:00:40,710 --> 00:00:48,890
+What is the 7 worth in 7350?
+
+14
+00:00:48,940 --> 00:00:50,950
+7000!
+
+15
+00:00:51,000 --> 00:00:56,230
+After the decimal point come tenths, then hundredths.
+
+16
+00:00:56,280 --> 00:00:58,920
+A tenth is 1 divided by 10.
+
+17
+00:00:58,970 --> 00:01:02,660
+A hundredth is 1 divided by 100.
+
+18
+00:01:02,710 --> 00:01:10,450
+So 47.38 is 40, plus 7, plus 0.3, plus 0.08.
+
+19
+00:01:10,500 --> 00:01:17,770
+We can also regroup: 47 plus 0.38, or 46 plus 1.38.
+
+20
+00:01:17,820 --> 00:01:18,700
+Your turn.
+
+21
+00:01:18,750 --> 00:01:21,400
+What is the 8 worth in 47.38?
+
+22
+00:01:21,450 --> 00:01:25,320
+Pause the video and answer.
+
+23
+00:01:25,370 --> 00:01:26,240
+0.08!
+
+24
+00:01:26,290 --> 00:01:29,170
+8 hundredths.
+
+25
+00:01:29,220 --> 00:01:35,790
+Times 10 moves each digit one place to the left.
+
+26
+00:01:35,840 --> 00:01:39,640
+47.38 times 10 is 473.8.
+
+27
+00:01:39,690 --> 00:01:45,660
+Divide by 10 moves each digit one place to the right.
+
+28
+00:01:45,710 --> 00:01:48,940
+47.38 divided by 10 is 4.738.
+
+29
+00:01:48,990 --> 00:01:51,650
+That's thousandths!
+
+30
+00:01:51,700 --> 00:01:58,720
+Times 100 or divide by 100 moves the digits two places.
+
+31
+00:01:58,770 --> 00:02:02,610
+650 divided by 100 is 6.5.
+
+32
+00:02:02,660 --> 00:02:05,620
+Watch me work out 3.7 times 100.
+
+33
+00:02:05,670 --> 00:02:10,030
+Times 100 moves the digits 2 places left.
+
+34
+00:02:10,080 --> 00:02:12,890
+The 3 moves from ones to hundreds.
+
+35
+00:02:12,940 --> 00:02:15,570
+The 7 moves from tenths to tens.
+
+36
+00:02:15,620 --> 00:02:17,920
+A zero holds the ones place.
+
+37
+00:02:17,970 --> 00:02:19,480
+So it's 370.
+
+38
+00:02:19,530 --> 00:02:22,680
+Let's work out 48 divided by 10 together.
+
+39
+00:02:22,730 --> 00:02:25,730
+The digits move one place to the right.
+
+40
+00:02:25,780 --> 00:02:29,240
+The 4 goes to ones, and the 8 goes to tenths.
+
+41
+00:02:29,290 --> 00:02:34,880
+Think with me.
+
+42
+00:02:34,930 --> 00:02:36,710
+4.8!
+
+43
+00:02:36,760 --> 00:02:37,780
+Your turn.
+
+44
+00:02:37,830 --> 00:02:40,690
+What is 650 divided by 100?
+
+45
+00:02:40,740 --> 00:02:44,990
+Pause the video and answer.
+
+46
+00:02:45,040 --> 00:02:46,970
+6.5.
+
+47
+00:02:47,020 --> 00:02:47,680
+One more.
+
+48
+00:02:47,730 --> 00:02:49,720
+What is 72 divided by 100?
+
+49
+00:02:49,770 --> 00:03:02,870
+Pause here if you need more time.
+
+50
+00:03:02,920 --> 00:03:03,550
+0.72!
+
+51
+00:03:03,600 --> 00:03:08,300
+The digits move 2 places right.
+
+52
+00:03:08,350 --> 00:03:11,940
+Kiko said the 4 in 2.04 is worth 4 tenths.
+
+53
+00:03:11,990 --> 00:03:18,650
+Can you spot the mistake?
+
+54
+00:03:18,700 --> 00:03:21,750
+The 0 is in the tenths place!
+
+55
+00:03:21,800 --> 00:03:25,280
+The 4 is in the hundredths place.
+
+56
+00:03:25,330 --> 00:03:27,850
+So it's worth 0.04.
+
+57
+00:03:27,900 --> 00:03:31,690
+Remember: a zero holds an empty place.
+
+58
+00:03:31,740 --> 00:03:32,720
+Quick check.
+
+59
+00:03:32,770 --> 00:03:34,520
+What is 2.5 times 10?
+
+60
+00:03:34,570 --> 00:03:38,240
+Pause the video and answer.
+
+61
+00:03:38,290 --> 00:03:39,730
+25!
+
+62
+00:03:39,780 --> 00:03:44,100
+Money uses tenths and hundredths.
+
+63
+00:03:44,150 --> 00:03:47,690
+12 dollars 45 is 12.45.
+
+64
+00:03:47,740 --> 00:03:53,580
+And sports times do too, like 9.58 seconds for a fast sprint!
+
+65
+00:03:53,630 --> 00:03:58,920
+So Ravi's time, 10 times longer, would be 473.8 seconds.
+
+66
+00:03:58,970 --> 00:04:02,520
+Each digit moved one place left!
+
+67
+00:04:02,570 --> 00:04:04,170
+Go, Ravi!
+
+68
+00:04:04,220 --> 00:04:05,340
+Let's remember.
+
+69
+00:04:05,390 --> 00:04:09,410
+After the point come tenths, then hundredths.
+
+70
+00:04:09,460 --> 00:04:13,210
+Each place is 10 times the place to its right.
+
+71
+00:04:13,260 --> 00:04:15,470
+Times moves digits left.
+
+72
+00:04:15,520 --> 00:04:18,470
+Divide moves digits right.
+
+73
+00:04:18,520 --> 00:04:21,510
+And zeros hold empty places.
+
+74
+00:04:21,560 --> 00:04:28,590
+Well done, shining star! Now practise lesson 1.1 on Camday.

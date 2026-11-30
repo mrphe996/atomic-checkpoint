@@ -1,0 +1,283 @@
+1
+00:00:00,600 --> 00:00:01,620
+You are a shining star!
+
+2
+00:00:01,670 --> 00:00:02,090
+I'm Polly.
+
+3
+00:00:02,140 --> 00:00:02,740
+Stage 4 Maths.
+
+4
+00:00:02,790 --> 00:00:05,360
+Lesson 6.1: 2D shapes and tessellation.
+
+5
+00:00:05,410 --> 00:00:07,110
+Bees build their honeycomb from hexagons.
+
+6
+00:00:07,160 --> 00:00:09,630
+The hexagons fit together with no gaps at all!
+
+7
+00:00:09,680 --> 00:00:11,390
+Why do bees use hexagons, and not circles?
+
+8
+00:00:11,440 --> 00:00:13,920
+Pause the video and choose.
+
+9
+00:00:13,970 --> 00:00:14,590
+Let's remember.
+
+10
+00:00:14,640 --> 00:00:16,280
+A triangle has 3 sides and 3 vertices.
+
+11
+00:00:16,330 --> 00:00:17,940
+Vertices are the corners.
+
+12
+00:00:17,990 --> 00:00:18,610
+Quick question.
+
+13
+00:00:18,660 --> 00:00:24,760
+How many sides does a pentagon have?
+
+14
+00:00:24,810 --> 00:00:26,190
+5!
+
+15
+00:00:26,240 --> 00:00:28,120
+A polygon is a flat shape with straight sides.
+
+16
+00:00:28,170 --> 00:00:30,060
+We name it by counting its sides.
+
+17
+00:00:30,110 --> 00:00:32,890
+A regular polygon has all its sides equal, and all its angles equal.
+
+18
+00:00:32,940 --> 00:00:34,650
+An irregular polygon doesn't.
+
+19
+00:00:34,700 --> 00:00:35,080
+Your turn.
+
+20
+00:00:35,130 --> 00:00:36,570
+How many sides does a hexagon have?
+
+21
+00:00:36,620 --> 00:00:39,120
+Pause the video and choose.
+
+22
+00:00:39,170 --> 00:00:40,850
+6 sides!
+
+23
+00:00:40,900 --> 00:00:44,000
+Shapes tessellate when copies fit together with no gaps and no overlaps.
+
+24
+00:00:44,050 --> 00:00:44,830
+Squares tessellate.
+
+25
+00:00:44,880 --> 00:00:46,030
+So do hexagons.
+
+26
+00:00:46,080 --> 00:00:47,040
+But circles leave gaps!
+
+27
+00:00:47,090 --> 00:00:48,860
+That's why bees use hexagons.
+
+28
+00:00:48,910 --> 00:00:49,990
+Watch me name this shape.
+
+29
+00:00:50,040 --> 00:00:51,630
+I count the sides: 1, 2, 3, 4, 5, 6.
+
+30
+00:00:51,680 --> 00:00:53,500
+Six sides, so it's a hexagon.
+
+31
+00:00:53,550 --> 00:00:54,850
+But the sides are not all equal.
+
+32
+00:00:54,900 --> 00:00:56,620
+So it's an irregular hexagon.
+
+33
+00:00:56,670 --> 00:00:57,510
+Let's think together.
+
+34
+00:00:57,560 --> 00:00:59,560
+Do rectangles tessellate, like bricks in a wall?
+
+35
+00:00:59,610 --> 00:01:04,700
+Think with me.
+
+36
+00:01:04,750 --> 00:01:04,910
+Yes!
+
+37
+00:01:04,960 --> 00:01:07,090
+They fit together with no gaps.
+
+38
+00:01:07,140 --> 00:01:07,510
+Your turn.
+
+39
+00:01:07,560 --> 00:01:08,860
+Do regular pentagons tessellate?
+
+40
+00:01:08,910 --> 00:01:11,390
+Pause the video and choose.
+
+41
+00:01:11,440 --> 00:01:11,580
+No!
+
+42
+00:01:11,630 --> 00:01:13,540
+Look, they leave gaps.
+
+43
+00:01:13,590 --> 00:01:13,930
+One more.
+
+44
+00:01:13,980 --> 00:01:14,790
+A shape has 8 sides.
+
+45
+00:01:14,840 --> 00:01:15,270
+What is it?
+
+46
+00:01:15,320 --> 00:01:27,240
+Pause here if you need more time.
+
+47
+00:01:27,290 --> 00:01:27,870
+An octagon!
+
+48
+00:01:27,920 --> 00:01:29,400
+Like a stop sign.
+
+49
+00:01:29,450 --> 00:01:31,460
+Here's a shape with 6 sides of different lengths.
+
+50
+00:01:31,510 --> 00:01:34,070
+Kiko said: it's not a hexagon, because its sides aren't equal.
+
+51
+00:01:34,120 --> 00:01:39,670
+Can you spot the mistake?
+
+52
+00:01:39,720 --> 00:01:41,340
+The name comes from the number of sides!
+
+53
+00:01:41,390 --> 00:01:42,550
+6 sides means it's a hexagon.
+
+54
+00:01:42,600 --> 00:01:44,190
+It's an irregular hexagon.
+
+55
+00:01:44,240 --> 00:01:46,730
+Remember: the name comes from counting the sides.
+
+56
+00:01:46,780 --> 00:01:47,230
+Quick check.
+
+57
+00:01:47,280 --> 00:01:49,690
+6 unequal sides is… an irregular hexagon, or not a hexagon?
+
+58
+00:01:49,740 --> 00:01:52,220
+Pause the video and choose.
+
+59
+00:01:52,270 --> 00:01:54,200
+An irregular hexagon!
+
+60
+00:01:54,250 --> 00:01:55,180
+Floor tiles tessellate.
+
+61
+00:01:55,230 --> 00:01:56,870
+So do the bricks in a wall.
+
+62
+00:01:56,920 --> 00:01:59,450
+And a football has hexagons and pentagons on it!
+
+63
+00:01:59,500 --> 00:02:02,240
+So bees use hexagons because hexagons fit together with no gaps.
+
+64
+00:02:02,290 --> 00:02:03,890
+Circles would leave gaps.
+
+65
+00:02:03,940 --> 00:02:04,550
+Buzz, buzz!
+
+66
+00:02:04,600 --> 00:02:06,010
+Time for honey.
+
+67
+00:02:06,060 --> 00:02:06,730
+Let's remember.
+
+68
+00:02:06,780 --> 00:02:10,280
+Triangle 3, quadrilateral 4, pentagon 5, hexagon 6, octagon 8.
+
+69
+00:02:10,330 --> 00:02:12,840
+Regular means all sides and angles are equal.
+
+70
+00:02:12,890 --> 00:02:15,360
+Tessellate means no gaps and no overlaps.
+
+71
+00:02:15,410 --> 00:02:19,750
+Well done, shining star! Now practise lesson 6.1 on Camday.

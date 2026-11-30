@@ -1,0 +1,291 @@
+1
+00:00:00,600 --> 00:00:03,060
+You are a shining star!
+
+2
+00:00:03,110 --> 00:00:03,930
+I'm Zib.
+
+3
+00:00:03,980 --> 00:00:05,460
+Stage 5 Maths.
+
+4
+00:00:05,510 --> 00:00:11,400
+Lesson 15.2: Multiplying and dividing decimals.
+
+5
+00:00:11,450 --> 00:00:15,160
+A shelf board is 1.4 metres long.
+
+6
+00:00:15,210 --> 00:00:17,320
+Dad needs 6 boards.
+
+7
+00:00:17,370 --> 00:00:24,030
+Later, he cuts an 8.4 metre plank into 4 equal pieces.
+
+8
+00:00:24,080 --> 00:00:26,890
+How much wood does he need for the 6 boards?
+
+9
+00:00:26,940 --> 00:00:30,050
+Pause the video and answer.
+
+10
+00:00:30,100 --> 00:00:32,450
+Let's remember.
+
+11
+00:00:32,500 --> 00:00:35,730
+1.4 is 14 tenths.
+
+12
+00:00:35,780 --> 00:00:37,130
+Quick question.
+
+13
+00:00:37,180 --> 00:00:44,200
+How many tenths are in 2.3?
+
+14
+00:00:44,250 --> 00:00:45,640
+23!
+
+15
+00:00:45,690 --> 00:00:47,290
+Estimate first.
+
+16
+00:00:47,340 --> 00:00:53,340
+1.4 times 6 is about 1 times 6: 6, and a bit more.
+
+17
+00:00:53,390 --> 00:00:55,710
+Work in tenths.
+
+18
+00:00:55,760 --> 00:01:00,620
+14 tenths times 6 is 84 tenths.
+
+19
+00:01:00,670 --> 00:01:04,020
+That's 8.4 metres!
+
+20
+00:01:04,070 --> 00:01:06,460
+Or split it.
+
+21
+00:01:06,510 --> 00:01:09,520
+1 times 6 is 6.
+
+22
+00:01:09,570 --> 00:01:13,390
+0.4 times 6 is 2.4.
+
+23
+00:01:13,440 --> 00:01:17,610
+6 plus 2.4 is 8.4.
+
+24
+00:01:17,660 --> 00:01:20,120
+Now 8.4 divided by 4.
+
+25
+00:01:20,170 --> 00:01:24,410
+84 tenths divided by 4 is 21 tenths.
+
+26
+00:01:24,460 --> 00:01:26,560
+That's 2.1 metres.
+
+27
+00:01:26,610 --> 00:01:33,430
+Or: 8 divided by 4 is 2, and 0.4 divided by 4 is 0.1.
+
+28
+00:01:33,480 --> 00:01:34,300
+Your turn.
+
+29
+00:01:34,350 --> 00:01:36,480
+What is 8.4 divided by 4?
+
+30
+00:01:36,530 --> 00:01:40,240
+Pause the video and answer.
+
+31
+00:01:40,290 --> 00:01:41,850
+2.1!
+
+32
+00:01:41,900 --> 00:01:44,960
+Watch me do 3.7 times 5.
+
+33
+00:01:45,010 --> 00:01:48,860
+Estimate: about 4 times 5, 20.
+
+34
+00:01:48,910 --> 00:01:53,530
+In tenths: 37 times 5 is 185 tenths.
+
+35
+00:01:53,580 --> 00:01:55,080
+That's 18.5.
+
+36
+00:01:55,130 --> 00:01:57,190
+Close to 20!
+
+37
+00:01:57,240 --> 00:02:01,330
+Let's do 6.3 divided by 3 together.
+
+38
+00:02:01,380 --> 00:02:03,700
+6 divided by 3 is 2.
+
+39
+00:02:03,750 --> 00:02:06,530
+0.3 divided by 3 is 0.1.
+
+40
+00:02:06,580 --> 00:02:08,660
+Put them together.
+
+41
+00:02:08,710 --> 00:02:14,870
+Think with me.
+
+42
+00:02:14,920 --> 00:02:16,630
+2.1!
+
+43
+00:02:16,680 --> 00:02:17,550
+Your turn.
+
+44
+00:02:17,600 --> 00:02:19,390
+What is 3.7 times 5?
+
+45
+00:02:19,440 --> 00:02:23,270
+Pause the video and answer.
+
+46
+00:02:23,320 --> 00:02:25,430
+18.5.
+
+47
+00:02:25,480 --> 00:02:26,230
+One more.
+
+48
+00:02:26,280 --> 00:02:28,010
+What is 0.6 times 4?
+
+49
+00:02:28,060 --> 00:02:41,500
+Pause here if you need more time.
+
+50
+00:02:41,550 --> 00:02:42,040
+2.4!
+
+51
+00:02:42,090 --> 00:02:46,690
+6 tenths times 4 is 24 tenths.
+
+52
+00:02:46,740 --> 00:02:49,680
+Kiko worked out 1.4 times 6.
+
+53
+00:02:49,730 --> 00:02:53,110
+He did 14 times 6, and wrote 84.
+
+54
+00:02:53,160 --> 00:03:00,330
+Can you spot the mistake?
+
+55
+00:03:00,380 --> 00:03:03,950
+He forgot to change back from tenths!
+
+56
+00:03:04,000 --> 00:03:05,610
+84 tenths is 8.4.
+
+57
+00:03:05,660 --> 00:03:10,750
+The estimate, about 6, shows 84 is far too big.
+
+58
+00:03:10,800 --> 00:03:13,810
+Remember: check with your estimate.
+
+59
+00:03:13,860 --> 00:03:14,790
+Quick check.
+
+60
+00:03:14,840 --> 00:03:16,820
+What is 7.2 divided by 6?
+
+61
+00:03:16,870 --> 00:03:20,410
+Pause the video and answer.
+
+62
+00:03:20,460 --> 00:03:22,430
+1.2!
+
+63
+00:03:22,480 --> 00:03:27,210
+Builders, cooks and shoppers multiply and divide decimals.
+
+64
+00:03:27,260 --> 00:03:31,290
+4 drinks at 1.5 dollars each cost 6 dollars!
+
+65
+00:03:31,340 --> 00:03:35,280
+So Dad needs 8.4 metres of wood for 6 boards.
+
+66
+00:03:35,330 --> 00:03:39,560
+And each piece of the plank is 2.1 metres.
+
+67
+00:03:39,610 --> 00:03:41,120
+Shelves done!
+
+68
+00:03:41,170 --> 00:03:42,410
+Let's remember.
+
+69
+00:03:42,460 --> 00:03:44,240
+Estimate first.
+
+70
+00:03:44,290 --> 00:03:47,900
+Work in tenths, or split the number.
+
+71
+00:03:47,950 --> 00:03:50,610
+Change back from tenths at the end.
+
+72
+00:03:50,660 --> 00:03:52,600
+And check with your estimate.
+
+73
+00:03:52,650 --> 00:03:59,190
+Well done, shining star! Now practise lesson 15.2 on Camday.

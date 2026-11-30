@@ -1,0 +1,307 @@
+1
+00:00:00,600 --> 00:00:03,330
+You are a shining star!
+
+2
+00:00:03,380 --> 00:00:04,290
+I'm Zib.
+
+3
+00:00:04,340 --> 00:00:05,980
+Stage 5 Maths.
+
+4
+00:00:06,030 --> 00:00:09,680
+Lesson 16.2: Time zones.
+
+5
+00:00:09,730 --> 00:00:11,210
+Lan lives in Hanoi.
+
+6
+00:00:11,260 --> 00:00:16,430
+She wants to call her cousin in London at 19 hundred, Hanoi time.
+
+7
+00:00:16,480 --> 00:00:19,630
+Hanoi is 7 hours ahead of London.
+
+8
+00:00:19,680 --> 00:00:22,010
+What time will it be in London?
+
+9
+00:00:22,060 --> 00:00:25,480
+Pause the video and answer.
+
+10
+00:00:25,530 --> 00:00:27,090
+Let's remember.
+
+11
+00:00:27,140 --> 00:00:32,260
+19 hundred take away 3 hours is 16 hundred.
+
+12
+00:00:32,310 --> 00:00:33,440
+Quick question.
+
+13
+00:00:33,490 --> 00:00:40,440
+What is 8 o'clock plus 5 hours?
+
+14
+00:00:40,490 --> 00:00:42,120
+13 hundred!
+
+15
+00:00:42,170 --> 00:00:47,230
+The Earth turns, so it's day in some places, and night in others.
+
+16
+00:00:47,280 --> 00:00:50,530
+The world is split into time zones.
+
+17
+00:00:50,580 --> 00:00:54,690
+A place that's ahead shows a later time.
+
+18
+00:00:54,740 --> 00:00:59,270
+A place that's behind shows an earlier time.
+
+19
+00:00:59,320 --> 00:01:00,940
+Hanoi is plus 7.
+
+20
+00:01:00,990 --> 00:01:02,610
+Dubai is plus 4.
+
+21
+00:01:02,660 --> 00:01:05,240
+New York is minus 5.
+
+22
+00:01:05,290 --> 00:01:06,000
+Your turn.
+
+23
+00:01:06,050 --> 00:01:07,970
+It's 15 hundred in London.
+
+24
+00:01:08,020 --> 00:01:10,090
+What time is it in New York?
+
+25
+00:01:10,140 --> 00:01:13,530
+Pause the video and answer.
+
+26
+00:01:13,580 --> 00:01:14,870
+10 o'clock!
+
+27
+00:01:14,920 --> 00:01:18,450
+Going east usually means ahead, so add.
+
+28
+00:01:18,500 --> 00:01:22,400
+Going west means behind, so subtract.
+
+29
+00:01:22,450 --> 00:01:24,540
+Be careful at midnight.
+
+30
+00:01:24,590 --> 00:01:30,480
+3 o'clock take away 5 hours is 22 hundred, the day before!
+
+31
+00:01:30,530 --> 00:01:31,270
+Watch me.
+
+32
+00:01:31,320 --> 00:01:33,450
+It's 19 hundred in Hanoi.
+
+33
+00:01:33,500 --> 00:01:36,160
+London is 7 hours behind Hanoi.
+
+34
+00:01:36,210 --> 00:01:39,140
+Behind means earlier, so subtract.
+
+35
+00:01:39,190 --> 00:01:42,900
+19 hundred take away 7 hours is 12 o'clock.
+
+36
+00:01:42,950 --> 00:01:44,640
+Lunchtime in London.
+
+37
+00:01:44,690 --> 00:01:46,940
+A good time to call!
+
+38
+00:01:46,990 --> 00:01:48,700
+Let's do one together.
+
+39
+00:01:48,750 --> 00:01:50,630
+It's 9 o'clock in Dubai.
+
+40
+00:01:50,680 --> 00:01:52,870
+Dubai is plus 4 from London.
+
+41
+00:01:52,920 --> 00:01:54,150
+Hanoi is plus 7.
+
+42
+00:01:54,200 --> 00:01:56,950
+So Hanoi is 3 hours ahead of Dubai.
+
+43
+00:01:57,000 --> 00:01:58,320
+9 o'clock plus 3?
+
+44
+00:01:58,370 --> 00:02:03,990
+Think with me.
+
+45
+00:02:04,040 --> 00:02:05,600
+12 o'clock!
+
+46
+00:02:05,650 --> 00:02:06,270
+Your turn.
+
+47
+00:02:06,320 --> 00:02:07,900
+It's 9 o'clock in Dubai.
+
+48
+00:02:07,950 --> 00:02:09,590
+What time is it in Hanoi?
+
+49
+00:02:09,640 --> 00:02:12,810
+Pause the video and answer.
+
+50
+00:02:12,860 --> 00:02:14,360
+12 o'clock.
+
+51
+00:02:14,410 --> 00:02:15,000
+One more.
+
+52
+00:02:15,050 --> 00:02:16,840
+It's 10 o'clock in London.
+
+53
+00:02:16,890 --> 00:02:18,610
+What time is it in Dubai?
+
+54
+00:02:18,660 --> 00:02:31,490
+Pause here if you need more time.
+
+55
+00:02:31,540 --> 00:02:33,120
+14 hundred!
+
+56
+00:02:33,170 --> 00:02:35,330
+It's 19 hundred in Hanoi.
+
+57
+00:02:35,380 --> 00:02:37,540
+London is 7 hours behind.
+
+58
+00:02:37,590 --> 00:02:41,870
+Kiko added 7 hours, and said 2 o'clock in London.
+
+59
+00:02:41,920 --> 00:02:48,630
+Can you spot the mistake?
+
+60
+00:02:48,680 --> 00:02:51,740
+Behind means earlier, so subtract!
+
+61
+00:02:51,790 --> 00:02:56,230
+19 hundred take away 7 hours is 12 o'clock.
+
+62
+00:02:56,280 --> 00:03:00,060
+Remember: behind, earlier, subtract.
+
+63
+00:03:00,110 --> 00:03:00,990
+Quick check.
+
+64
+00:03:01,040 --> 00:03:05,750
+A place that's behind shows an earlier time, or a later time?
+
+65
+00:03:05,800 --> 00:03:09,250
+Pause the video and choose.
+
+66
+00:03:09,300 --> 00:03:10,980
+An earlier time!
+
+67
+00:03:11,030 --> 00:03:16,890
+Pilots, travellers and families far apart all use time zones.
+
+68
+00:03:16,940 --> 00:03:21,560
+Check the time before you call, so you don't wake anyone up!
+
+69
+00:03:21,610 --> 00:03:26,020
+So when it's 19 hundred in Hanoi, it's 12 o'clock in London.
+
+70
+00:03:26,070 --> 00:03:28,870
+Lunchtime: a good time to call!
+
+71
+00:03:28,920 --> 00:03:30,660
+Hello from Hanoi!
+
+72
+00:03:30,710 --> 00:03:31,950
+Let's remember.
+
+73
+00:03:32,000 --> 00:03:35,520
+The world is split into time zones.
+
+74
+00:03:35,570 --> 00:03:38,300
+Ahead means a later time: add.
+
+75
+00:03:38,350 --> 00:03:41,470
+Behind means an earlier time: subtract.
+
+76
+00:03:41,520 --> 00:03:44,930
+And be careful across midnight.
+
+77
+00:03:44,980 --> 00:03:52,910
+Well done, shining star! Now practise lesson 16.2 on Camday.

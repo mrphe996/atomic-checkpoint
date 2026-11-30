@@ -1,0 +1,219 @@
+1
+00:00:00,600 --> 00:00:02,570
+You are a shining star!
+
+2
+00:00:02,620 --> 00:00:03,280
+I'm Pip.
+
+3
+00:00:03,330 --> 00:00:04,680
+Stage 6 Science.
+
+4
+00:00:04,730 --> 00:00:09,530
+Lesson 2.2: Thermal and electrical conductors.
+
+5
+00:00:09,580 --> 00:00:12,610
+Jun leaves a metal spoon in his hot soup.
+
+6
+00:00:12,660 --> 00:00:15,310
+A minute later, he grabs the handle.
+
+7
+00:00:15,360 --> 00:00:15,690
+Ouch!
+
+8
+00:00:15,740 --> 00:00:16,910
+It's hot!
+
+9
+00:00:16,960 --> 00:00:19,440
+How did the heat get to the handle?
+
+10
+00:00:19,490 --> 00:00:21,070
+Let's find out.
+
+11
+00:00:21,120 --> 00:00:22,210
+Let's remember.
+
+12
+00:00:22,260 --> 00:00:26,870
+Every substance has its own melting and boiling point.
+
+13
+00:00:26,920 --> 00:00:28,040
+Quick question.
+
+14
+00:00:28,090 --> 00:00:34,770
+At what temperature does pure water boil?
+
+15
+00:00:34,820 --> 00:00:37,530
+100 degrees Celsius!
+
+16
+00:00:37,580 --> 00:00:41,130
+At the hot end, the particles vibrate faster.
+
+17
+00:00:41,180 --> 00:00:45,840
+They bump into their neighbours, and pass the energy along.
+
+18
+00:00:45,890 --> 00:00:49,510
+Step by step, heat moves through the material.
+
+19
+00:00:49,560 --> 00:00:51,570
+This is conduction.
+
+20
+00:00:51,620 --> 00:00:54,100
+Metals let heat through easily.
+
+21
+00:00:54,150 --> 00:00:56,390
+They are thermal conductors.
+
+22
+00:00:56,440 --> 00:00:58,750
+Wood, plastic and wool don't.
+
+23
+00:00:58,800 --> 00:01:01,590
+They are thermal insulators.
+
+24
+00:01:01,640 --> 00:01:02,340
+Your turn.
+
+25
+00:01:02,390 --> 00:01:06,270
+Why is a saucepan handle made of plastic, not metal?
+
+26
+00:01:06,320 --> 00:01:09,700
+Pause the video and choose.
+
+27
+00:01:09,750 --> 00:01:14,280
+Plastic is a thermal insulator, so the handle stays cool!
+
+28
+00:01:14,330 --> 00:01:17,760
+Electricity flows through some materials too.
+
+29
+00:01:17,810 --> 00:01:20,860
+Put each material in a gap in a circuit.
+
+30
+00:01:20,910 --> 00:01:26,050
+If the lamp lights, the material is an electrical conductor.
+
+31
+00:01:26,100 --> 00:01:27,140
+Watch me test.
+
+32
+00:01:27,190 --> 00:01:29,930
+A steel paper clip: the lamp lights!
+
+33
+00:01:29,980 --> 00:01:32,030
+A wooden lolly stick: dark.
+
+34
+00:01:32,080 --> 00:01:34,290
+A plastic ruler: dark.
+
+35
+00:01:34,340 --> 00:01:35,950
+Let's think together.
+
+36
+00:01:36,000 --> 00:01:39,210
+Why are electric wires coated in plastic?
+
+37
+00:01:39,260 --> 00:01:43,870
+Think with me.
+
+38
+00:01:43,920 --> 00:01:46,490
+Plastic is an electrical insulator.
+
+39
+00:01:46,540 --> 00:01:48,320
+It keeps us safe!
+
+40
+00:01:48,370 --> 00:01:49,060
+Your turn.
+
+41
+00:01:49,110 --> 00:01:53,810
+Which will make the lamp light: a copper wire, or a rubber band?
+
+42
+00:01:53,860 --> 00:01:57,220
+Pause the video and choose.
+
+43
+00:01:57,270 --> 00:01:58,470
+The copper wire!
+
+44
+00:01:58,520 --> 00:02:01,660
+Copper is a metal, so it conducts.
+
+45
+00:02:01,710 --> 00:02:06,220
+Kiko said: a woolly jumper makes heat, that's why it's warm.
+
+46
+00:02:06,270 --> 00:02:11,660
+Can you spot the mistake?
+
+47
+00:02:11,710 --> 00:02:13,180
+Wool is an insulator.
+
+48
+00:02:13,230 --> 00:02:16,270
+It stops your body's heat escaping!
+
+49
+00:02:16,320 --> 00:02:21,950
+Cool boxes and flasks use insulators to keep food cold, or drinks hot.
+
+50
+00:02:22,000 --> 00:02:26,800
+So the metal spoon conducted heat from the soup to the handle.
+
+51
+00:02:26,850 --> 00:02:30,080
+Next time, Jun uses a wooden spoon!
+
+52
+00:02:30,130 --> 00:02:31,240
+Let's remember.
+
+53
+00:02:31,290 --> 00:02:35,630
+Metals are good thermal and electrical conductors.
+
+54
+00:02:35,680 --> 00:02:38,930
+Plastic, wood and wool are insulators.
+
+55
+00:02:38,980 --> 00:02:45,470
+Well done, shining star! Now practise lesson 2.2 on Camday.

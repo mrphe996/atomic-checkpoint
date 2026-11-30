@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:03,050
+You are a shining star!
+
+2
+00:00:03,100 --> 00:00:03,920
+I'm Zib.
+
+3
+00:00:03,970 --> 00:00:05,450
+Stage 5 Maths.
+
+4
+00:00:05,500 --> 00:00:08,750
+Lesson 4.2: The median.
+
+5
+00:00:08,800 --> 00:00:12,500
+Seven children run 100 metres.
+
+6
+00:00:12,550 --> 00:00:20,190
+Their times in seconds are 18, 15, 21, 16, 19, 17 and 25.
+
+7
+00:00:20,240 --> 00:00:22,060
+Which time is in the middle?
+
+8
+00:00:22,110 --> 00:00:25,270
+Pause the video and answer.
+
+9
+00:00:25,320 --> 00:00:26,980
+Let's remember.
+
+10
+00:00:27,030 --> 00:00:34,370
+To order 18, 15 and 21, start with the smallest: 15, 18, 21.
+
+11
+00:00:34,420 --> 00:00:35,470
+Quick question.
+
+12
+00:00:35,520 --> 00:00:42,940
+What is the smallest of the seven times?
+
+13
+00:00:42,990 --> 00:00:44,310
+15!
+
+14
+00:00:44,360 --> 00:00:52,100
+The median is the middle value, when the data is in order.
+
+15
+00:00:52,150 --> 00:01:00,430
+First, put the times in order: 15, 16, 17, 18, 19, 21, 25.
+
+16
+00:01:00,480 --> 00:01:07,900
+Now cross off one from each end, until you reach the middle.
+
+17
+00:01:07,950 --> 00:01:09,150
+15 and 25.
+
+18
+00:01:09,200 --> 00:01:10,390
+16 and 21.
+
+19
+00:01:10,440 --> 00:01:12,190
+17 and 19.
+
+20
+00:01:12,240 --> 00:01:13,220
+18 is left.
+
+21
+00:01:13,270 --> 00:01:15,830
+So the median is 18 seconds!
+
+22
+00:01:15,880 --> 00:01:19,180
+The slow 25 doesn't change it.
+
+23
+00:01:19,230 --> 00:01:19,960
+Your turn.
+
+24
+00:01:20,010 --> 00:01:24,780
+With 7 values, how many values are on each side of the median?
+
+25
+00:01:24,830 --> 00:01:28,280
+Pause the video and answer.
+
+26
+00:01:28,330 --> 00:01:29,950
+3 on each side!
+
+27
+00:01:30,000 --> 00:01:33,510
+With an even number of values, there are two middle values.
+
+28
+00:01:33,560 --> 00:01:36,170
+The median is halfway between them.
+
+29
+00:01:36,220 --> 00:01:41,750
+3, 5, 8, 10: the middle two are 5 and 8.
+
+30
+00:01:41,800 --> 00:01:44,400
+Halfway is 6.5.
+
+31
+00:01:44,450 --> 00:01:49,680
+12, 14, 14, 20 has a median of 14.
+
+32
+00:01:49,730 --> 00:01:56,600
+And 2, 4, 6, 8, 10, 12 has a median of 7.
+
+33
+00:01:56,650 --> 00:02:01,630
+Watch me find the median of 7, 1, 4, 10.
+
+34
+00:02:01,680 --> 00:02:06,200
+First I order them: 1, 4, 7, 10.
+
+35
+00:02:06,250 --> 00:02:08,690
+The middle two are 4 and 7.
+
+36
+00:02:08,740 --> 00:02:11,820
+Halfway between them is 5.5.
+
+37
+00:02:11,870 --> 00:02:18,570
+Let's find the median of 30, 12, 25, 18, 40 together.
+
+38
+00:02:18,620 --> 00:02:22,270
+In order: 12, 18, 25, 30, 40.
+
+39
+00:02:22,320 --> 00:02:24,690
+Cross off the ends.
+
+40
+00:02:24,740 --> 00:02:31,020
+Think with me.
+
+41
+00:02:31,070 --> 00:02:32,580
+25!
+
+42
+00:02:32,630 --> 00:02:33,460
+Your turn.
+
+43
+00:02:33,510 --> 00:02:36,440
+What is the median of 3, 5, 8, 10?
+
+44
+00:02:36,490 --> 00:02:40,210
+Pause the video and answer.
+
+45
+00:02:40,260 --> 00:02:42,040
+6.5.
+
+46
+00:02:42,090 --> 00:02:42,930
+One more.
+
+47
+00:02:42,980 --> 00:02:46,480
+What is the median of 9, 3, 6, 2, 8?
+
+48
+00:02:46,530 --> 00:03:00,290
+Pause here if you need more time.
+
+49
+00:03:00,340 --> 00:03:00,680
+6!
+
+50
+00:03:00,730 --> 00:03:05,860
+In order: 2, 3, 6, 8, 9.
+
+51
+00:03:05,910 --> 00:03:08,790
+Kiko found the median of the running times.
+
+52
+00:03:08,840 --> 00:03:11,180
+He took the middle of the list: 16.
+
+53
+00:03:11,230 --> 00:03:17,440
+Can you spot the mistake?
+
+54
+00:03:17,490 --> 00:03:20,230
+Kiko forgot to order the times first!
+
+55
+00:03:20,280 --> 00:03:22,810
+In order, the middle is 18.
+
+56
+00:03:22,860 --> 00:03:25,880
+Remember: always order first.
+
+57
+00:03:25,930 --> 00:03:27,170
+Quick check.
+
+58
+00:03:27,220 --> 00:03:30,390
+What is the median of 1, 2, 3?
+
+59
+00:03:30,440 --> 00:03:34,680
+Pause the video and answer.
+
+60
+00:03:34,730 --> 00:03:35,740
+2!
+
+61
+00:03:35,790 --> 00:03:40,470
+House prices and incomes are often described by the median.
+
+62
+00:03:40,520 --> 00:03:43,850
+A few very big values don't pull the median up!
+
+63
+00:03:43,900 --> 00:03:48,330
+So the middle time is 18 seconds: the median!
+
+64
+00:03:48,380 --> 00:03:50,150
+Great running!
+
+65
+00:03:50,200 --> 00:03:51,300
+Let's remember.
+
+66
+00:03:51,350 --> 00:03:54,930
+The median is the middle value in order.
+
+67
+00:03:54,980 --> 00:03:57,260
+Always order first!
+
+68
+00:03:57,310 --> 00:04:01,440
+With an even number of values, go halfway between the middle two.
+
+69
+00:04:01,490 --> 00:04:04,900
+And one extreme value doesn't change it much.
+
+70
+00:04:04,950 --> 00:04:11,550
+Well done, shining star! Now practise lesson 4.2 on Camday.

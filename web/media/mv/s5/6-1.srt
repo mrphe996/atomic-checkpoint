@@ -1,0 +1,283 @@
+1
+00:00:00,600 --> 00:00:03,150
+You are a shining star!
+
+2
+00:00:03,200 --> 00:00:04,060
+I'm Zib.
+
+3
+00:00:04,110 --> 00:00:05,640
+Stage 5 Maths.
+
+4
+00:00:05,690 --> 00:00:09,390
+Lesson 6.1: Nets of cubes.
+
+5
+00:00:09,440 --> 00:00:11,570
+A toy factory makes paper dice.
+
+6
+00:00:11,620 --> 00:00:16,480
+Each one is cut from a flat card of 6 squares, then folded up.
+
+7
+00:00:16,530 --> 00:00:20,380
+Will any arrangement of 6 squares fold into a cube?
+
+8
+00:00:20,430 --> 00:00:23,850
+Pause the video and choose.
+
+9
+00:00:23,900 --> 00:00:25,000
+Let's remember.
+
+10
+00:00:25,050 --> 00:00:27,560
+A cube has 6 square faces.
+
+11
+00:00:27,610 --> 00:00:28,800
+Quick question.
+
+12
+00:00:28,850 --> 00:00:36,020
+How many edges does a cube have?
+
+13
+00:00:36,070 --> 00:00:37,300
+12!
+
+14
+00:00:37,350 --> 00:00:41,040
+A net of a cube is a flat shape of 6 squares.
+
+15
+00:00:41,090 --> 00:00:45,820
+It folds into a cube with no gaps, and no overlaps.
+
+16
+00:00:45,870 --> 00:00:47,630
+This cross shape works!
+
+17
+00:00:47,680 --> 00:00:52,520
+Fold up the four sides, and the last square is the lid.
+
+18
+00:00:52,570 --> 00:00:55,720
+There are 11 different nets of a cube.
+
+19
+00:00:55,770 --> 00:00:56,290
+Your turn.
+
+20
+00:00:56,340 --> 00:00:58,490
+How many different cube nets are there?
+
+21
+00:00:58,540 --> 00:01:01,410
+Pause the video and answer.
+
+22
+00:01:01,460 --> 00:01:02,780
+11!
+
+23
+00:01:02,830 --> 00:01:04,590
+Some shapes don't work.
+
+24
+00:01:04,640 --> 00:01:08,150
+A row of more than 4 squares overlaps itself.
+
+25
+00:01:08,200 --> 00:01:11,780
+And a 2 by 3 block makes faces overlap.
+
+26
+00:01:11,830 --> 00:01:14,710
+On a dice, opposite faces add to 7.
+
+27
+00:01:14,760 --> 00:01:18,360
+In a net, opposite faces never touch.
+
+28
+00:01:18,410 --> 00:01:20,080
+Watch me test this net.
+
+29
+00:01:20,130 --> 00:01:25,640
+4 squares in a row, with one above and one below the second square.
+
+30
+00:01:25,690 --> 00:01:28,600
+The row of 4 folds round to make the sides.
+
+31
+00:01:28,650 --> 00:01:31,770
+The two extra squares make the top and bottom.
+
+32
+00:01:31,820 --> 00:01:33,280
+So it's a net!
+
+33
+00:01:33,330 --> 00:01:37,120
+Let's test a 2 by 3 block of squares together.
+
+34
+00:01:37,170 --> 00:01:38,630
+Fold up the sides.
+
+35
+00:01:38,680 --> 00:01:40,380
+Do any faces overlap?
+
+36
+00:01:40,430 --> 00:01:46,100
+Think with me.
+
+37
+00:01:46,150 --> 00:01:46,540
+Yes!
+
+38
+00:01:46,590 --> 00:01:48,100
+Faces overlap.
+
+39
+00:01:48,150 --> 00:01:50,650
+So it's not a net.
+
+40
+00:01:50,700 --> 00:01:51,520
+Your turn.
+
+41
+00:01:51,570 --> 00:01:53,780
+A 2 by 3 block of squares.
+
+42
+00:01:53,830 --> 00:01:56,040
+Is it a net, or not a net?
+
+43
+00:01:56,090 --> 00:01:59,800
+Pause the video and choose.
+
+44
+00:01:59,850 --> 00:02:01,140
+Not a net.
+
+45
+00:02:01,190 --> 00:02:01,960
+One more.
+
+46
+00:02:02,010 --> 00:02:04,710
+Six squares in a straight row.
+
+47
+00:02:04,760 --> 00:02:05,810
+Is it a net?
+
+48
+00:02:05,860 --> 00:02:19,390
+Pause here if you need more time.
+
+49
+00:02:19,440 --> 00:02:19,640
+No!
+
+50
+00:02:19,690 --> 00:02:23,020
+The squares overlap when you fold.
+
+51
+00:02:23,070 --> 00:02:27,820
+Kiko said a 2 by 3 block is a net, because it has 6 squares.
+
+52
+00:02:27,870 --> 00:02:34,360
+Can you spot the mistake?
+
+53
+00:02:34,410 --> 00:02:36,750
+Kiko only counted the squares!
+
+54
+00:02:36,800 --> 00:02:38,730
+You must test by folding.
+
+55
+00:02:38,780 --> 00:02:42,220
+The faces overlap, so it's not a net.
+
+56
+00:02:42,270 --> 00:02:46,230
+Remember: test a net by imagining the fold.
+
+57
+00:02:46,280 --> 00:02:47,120
+Quick check.
+
+58
+00:02:47,170 --> 00:02:49,940
+On a dice, opposite faces add to what?
+
+59
+00:02:49,990 --> 00:02:53,330
+Pause the video and answer.
+
+60
+00:02:53,380 --> 00:02:54,620
+7!
+
+61
+00:02:54,670 --> 00:03:00,060
+Boxes for cereal, gifts and pizza all start as flat nets.
+
+62
+00:03:00,110 --> 00:03:02,450
+They're folded up in the factory!
+
+63
+00:03:02,500 --> 00:03:04,920
+So not every 6 squares work.
+
+64
+00:03:04,970 --> 00:03:08,120
+Only 11 nets fold into a cube!
+
+65
+00:03:08,170 --> 00:03:09,940
+Roll the dice!
+
+66
+00:03:09,990 --> 00:03:11,250
+Let's remember.
+
+67
+00:03:11,300 --> 00:03:13,980
+A cube net has 6 squares.
+
+68
+00:03:14,030 --> 00:03:17,100
+There are 11 different cube nets.
+
+69
+00:03:17,150 --> 00:03:20,420
+Test a net by imagining the fold.
+
+70
+00:03:20,470 --> 00:03:24,010
+Opposite faces never touch in the net.
+
+71
+00:03:24,060 --> 00:03:30,990
+Well done, shining star! Now practise lesson 6.1 on Camday.

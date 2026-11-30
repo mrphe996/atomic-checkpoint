@@ -1,0 +1,239 @@
+1
+00:00:00,600 --> 00:00:02,610
+You are a shining star!
+
+2
+00:00:02,660 --> 00:00:03,510
+I'm Turbo.
+
+3
+00:00:03,560 --> 00:00:04,770
+Stage 6 Maths.
+
+4
+00:00:04,820 --> 00:00:08,710
+Lesson 10.3: Tests of divisibility.
+
+5
+00:00:08,760 --> 00:00:11,180
+A sweet shop has 5172 sweets.
+
+6
+00:00:11,230 --> 00:00:18,910
+They want to put them into 3 bags, with the same number in each, and none left over.
+
+7
+00:00:18,960 --> 00:00:19,990
+Can they do it?
+
+8
+00:00:20,040 --> 00:00:23,310
+Pause the video and answer.
+
+9
+00:00:23,360 --> 00:00:24,700
+Let's remember.
+
+10
+00:00:24,750 --> 00:00:28,030
+Even numbers end in 0, 2, 4, 6 or 8.
+
+11
+00:00:28,080 --> 00:00:30,160
+They divide by 2.
+
+12
+00:00:30,210 --> 00:00:31,600
+Quick question.
+
+13
+00:00:31,650 --> 00:00:38,060
+Does 85 divide by 5?
+
+14
+00:00:38,110 --> 00:00:38,470
+Yes!
+
+15
+00:00:38,520 --> 00:00:40,330
+It ends in 5.
+
+16
+00:00:40,380 --> 00:00:41,890
+Here's a test for 3.
+
+17
+00:00:41,940 --> 00:00:43,300
+Add up the digits.
+
+18
+00:00:43,350 --> 00:00:47,760
+If the digit sum divides by 3, so does the number.
+
+19
+00:00:47,810 --> 00:00:48,690
+Your turn.
+
+20
+00:00:48,740 --> 00:00:51,480
+What is the digit sum of 5172?
+
+21
+00:00:51,530 --> 00:00:55,400
+Pause the video and answer.
+
+22
+00:00:55,450 --> 00:00:55,780
+15!
+
+23
+00:00:55,830 --> 00:00:58,290
+And 15 divides by 3.
+
+24
+00:00:58,340 --> 00:01:00,970
+So 5172 does too!
+
+25
+00:01:01,020 --> 00:01:04,230
+By 4: the last two digits divide by 4.
+
+26
+00:01:04,280 --> 00:01:07,070
+By 9: the digit sum divides by 9.
+
+27
+00:01:07,120 --> 00:01:10,970
+By 6: the number divides by 2 and by 3.
+
+28
+00:01:11,020 --> 00:01:11,890
+Your turn.
+
+29
+00:01:11,940 --> 00:01:14,030
+Is 5172 divisible by 6?
+
+30
+00:01:14,080 --> 00:01:17,930
+Pause the video and answer.
+
+31
+00:01:17,980 --> 00:01:18,280
+Yes!
+
+32
+00:01:18,330 --> 00:01:23,020
+It is even, and its digit sum, 15, divides by 3.
+
+33
+00:01:23,070 --> 00:01:25,940
+Watch me test 738 for 9.
+
+34
+00:01:25,990 --> 00:01:28,620
+7 plus 3 plus 8 is 18.
+
+35
+00:01:28,670 --> 00:01:32,630
+18 divides by 9, so 738 does too!
+
+36
+00:01:32,680 --> 00:01:35,980
+738 divided by 9 is 82.
+
+37
+00:01:36,030 --> 00:01:37,970
+Let's think together.
+
+38
+00:01:38,020 --> 00:01:40,140
+Is 3716 divisible by 4?
+
+39
+00:01:40,190 --> 00:01:43,170
+Look at the last two digits: 16.
+
+40
+00:01:43,220 --> 00:01:49,050
+Think with me.
+
+41
+00:01:49,100 --> 00:01:49,500
+Yes!
+
+42
+00:01:49,550 --> 00:01:51,860
+16 divides by 4.
+
+43
+00:01:51,910 --> 00:01:52,810
+Your turn.
+
+44
+00:01:52,860 --> 00:01:54,980
+Is 2468 divisible by 3?
+
+45
+00:01:55,030 --> 00:01:58,940
+Pause the video and answer.
+
+46
+00:01:58,990 --> 00:01:59,200
+No!
+
+47
+00:01:59,250 --> 00:02:04,020
+Its digit sum is 20, which does not divide by 3.
+
+48
+00:02:04,070 --> 00:02:12,720
+Kiko said: 124 ends in 4, so it must divide by 4, and 134 ends in 4 too, so it divides by 4.
+
+49
+00:02:12,770 --> 00:02:19,640
+Can you spot the mistake?
+
+50
+00:02:19,690 --> 00:02:22,110
+Check the last two digits!
+
+51
+00:02:22,160 --> 00:02:26,550
+34 does not divide by 4, so 134 does not.
+
+52
+00:02:26,600 --> 00:02:32,830
+Teachers use divisibility to check if a class can split into equal teams.
+
+53
+00:02:32,880 --> 00:02:38,320
+So 5172 has a digit sum of 15, which divides by 3.
+
+54
+00:02:38,370 --> 00:02:38,750
+Yes!
+
+55
+00:02:38,800 --> 00:02:42,160
+Each bag gets 1724 sweets.
+
+56
+00:02:42,210 --> 00:02:43,470
+Let's remember.
+
+57
+00:02:43,520 --> 00:02:46,740
+For 3 and 9, use the digit sum.
+
+58
+00:02:46,790 --> 00:02:49,900
+For 4, look at the last two digits.
+
+59
+00:02:49,950 --> 00:02:52,270
+For 6, check 2 and 3.
+
+60
+00:02:52,320 --> 00:02:59,270
+Well done, shining star! Now practise lesson 10.3 on Camday.

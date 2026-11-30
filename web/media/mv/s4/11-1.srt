@@ -1,0 +1,291 @@
+1
+00:00:00,600 --> 00:00:01,610
+You are a shining star!
+
+2
+00:00:01,660 --> 00:00:02,070
+I'm Polly.
+
+3
+00:00:02,120 --> 00:00:02,710
+Stage 4 Maths.
+
+4
+00:00:02,760 --> 00:00:06,230
+Lesson 11.1: Equivalence, comparing and ordering fractions.
+
+5
+00:00:06,280 --> 00:00:08,040
+Ana eats two quarters of her chocolate bar.
+
+6
+00:00:08,090 --> 00:00:10,220
+Ben eats one half of the same size bar.
+
+7
+00:00:10,270 --> 00:00:10,760
+Who ate more?
+
+8
+00:00:10,810 --> 00:00:11,830
+Ana, or are they the same?
+
+9
+00:00:11,880 --> 00:00:14,340
+Pause the video and choose.
+
+10
+00:00:14,390 --> 00:00:14,960
+Let's remember.
+
+11
+00:00:15,010 --> 00:00:17,390
+Two quarters fill the same space as one half.
+
+12
+00:00:17,440 --> 00:00:18,030
+Quick question.
+
+13
+00:00:18,080 --> 00:00:23,940
+How many quarters are in a half?
+
+14
+00:00:23,990 --> 00:00:25,050
+2!
+
+15
+00:00:25,100 --> 00:00:26,730
+Equivalent fractions are the same amount.
+
+16
+00:00:26,780 --> 00:00:29,520
+One half is the same as two quarters, three sixths and four eighths.
+
+17
+00:00:29,570 --> 00:00:31,220
+So Ana and Ben ate the same!
+
+18
+00:00:31,270 --> 00:00:33,900
+To make one, multiply the top and the bottom by the same number.
+
+19
+00:00:33,950 --> 00:00:36,680
+One half, times 3 on top and bottom, is three sixths.
+
+20
+00:00:36,730 --> 00:00:37,110
+Your turn.
+
+21
+00:00:37,160 --> 00:00:38,530
+One half equals how many eighths?
+
+22
+00:00:38,580 --> 00:00:41,100
+Pause the video and choose.
+
+23
+00:00:41,150 --> 00:00:41,230
+4!
+
+24
+00:00:41,280 --> 00:00:43,380
+Times 4, top and bottom.
+
+25
+00:00:43,430 --> 00:00:45,960
+When the bottom numbers are the same, compare the top numbers.
+
+26
+00:00:46,010 --> 00:00:48,170
+Three eighths is less than five eighths.
+
+27
+00:00:48,220 --> 00:00:51,230
+For unit fractions, the bigger the bottom number, the smaller each piece.
+
+28
+00:00:51,280 --> 00:00:53,240
+One third is bigger than one fifth.
+
+29
+00:00:53,290 --> 00:00:56,070
+Watch me order one half, one eighth and one quarter, smallest first.
+
+30
+00:00:56,120 --> 00:00:57,950
+More pieces make smaller pieces.
+
+31
+00:00:58,000 --> 00:00:59,110
+One eighth is the smallest.
+
+32
+00:00:59,160 --> 00:01:01,050
+Then one quarter, then one half.
+
+33
+00:01:01,100 --> 00:01:03,440
+Let's compare three quarters and five eighths together.
+
+34
+00:01:03,490 --> 00:01:05,260
+First, change three quarters into eighths.
+
+35
+00:01:05,310 --> 00:01:06,300
+Times 2, top and bottom.
+
+36
+00:01:06,350 --> 00:01:07,670
+That's six eighths.
+
+37
+00:01:07,720 --> 00:01:09,060
+Now, six eighths or five eighths.
+
+38
+00:01:09,110 --> 00:01:09,730
+Which is bigger?
+
+39
+00:01:09,780 --> 00:01:14,860
+Think with me.
+
+40
+00:01:14,910 --> 00:01:15,410
+Six eighths!
+
+41
+00:01:15,460 --> 00:01:17,250
+So three quarters is bigger.
+
+42
+00:01:17,300 --> 00:01:17,670
+Your turn.
+
+43
+00:01:17,720 --> 00:01:20,120
+Order one half, one eighth and one quarter, from smallest.
+
+44
+00:01:20,170 --> 00:01:22,660
+Pause the video and choose.
+
+45
+00:01:22,710 --> 00:01:24,980
+One eighth, one quarter, one half.
+
+46
+00:01:25,030 --> 00:01:25,370
+One more.
+
+47
+00:01:25,420 --> 00:01:26,790
+One third equals how many sixths?
+
+48
+00:01:26,840 --> 00:01:38,750
+Pause here if you need more time.
+
+49
+00:01:38,800 --> 00:01:38,880
+2!
+
+50
+00:01:38,930 --> 00:01:41,050
+Times 2, top and bottom.
+
+51
+00:01:41,100 --> 00:01:42,730
+Kiko compared one third and one tenth.
+
+52
+00:01:42,780 --> 00:01:45,250
+He said one tenth is bigger, because 10 is bigger than 3.
+
+53
+00:01:45,300 --> 00:01:50,910
+Can you spot the mistake?
+
+54
+00:01:50,960 --> 00:01:52,310
+More pieces means smaller pieces!
+
+55
+00:01:52,360 --> 00:01:52,980
+Tenths are tiny.
+
+56
+00:01:53,030 --> 00:01:54,510
+So one third is bigger.
+
+57
+00:01:54,560 --> 00:01:57,330
+Remember: a bigger bottom number means smaller pieces.
+
+58
+00:01:57,380 --> 00:01:57,830
+Quick check.
+
+59
+00:01:57,880 --> 00:01:59,890
+Which is bigger: three quarters, or five eighths?
+
+60
+00:01:59,940 --> 00:02:02,420
+Pause the video and choose.
+
+61
+00:02:02,470 --> 00:02:03,870
+Three quarters!
+
+62
+00:02:03,920 --> 00:02:06,820
+Cut a cake into 8 slices instead of 4, and each slice is smaller.
+
+63
+00:02:06,870 --> 00:02:09,140
+But 2 eighths is the same as 1 quarter!
+
+64
+00:02:09,190 --> 00:02:11,510
+Recipes use equivalent fractions too!
+
+65
+00:02:11,560 --> 00:02:13,000
+So Ana and Ben ate the same amount!
+
+66
+00:02:13,050 --> 00:02:15,210
+Two quarters is equivalent to one half.
+
+67
+00:02:15,260 --> 00:02:16,570
+Fair's fair!
+
+68
+00:02:16,620 --> 00:02:17,190
+Let's remember.
+
+69
+00:02:17,240 --> 00:02:21,420
+To make an equivalent fraction, multiply or divide the top and bottom by the same number.
+
+70
+00:02:21,470 --> 00:02:22,280
+Same bottom number?
+
+71
+00:02:22,330 --> 00:02:23,910
+Compare the top numbers.
+
+72
+00:02:23,960 --> 00:02:27,380
+For unit fractions, a bigger bottom number means a smaller fraction.
+
+73
+00:02:27,430 --> 00:02:31,830
+Well done, shining star! Now practise lesson 11.1 on Camday.

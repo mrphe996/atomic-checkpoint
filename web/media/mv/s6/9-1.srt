@@ -1,0 +1,227 @@
+1
+00:00:00,600 --> 00:00:02,550
+You are a shining star!
+
+2
+00:00:02,600 --> 00:00:03,420
+I'm Turbo.
+
+3
+00:00:03,470 --> 00:00:04,640
+Stage 6 Maths.
+
+4
+00:00:04,690 --> 00:00:09,700
+Lesson 9.1: Describing and predicting likelihood.
+
+5
+00:00:09,750 --> 00:00:15,800
+At the school fair, a spinner has 8 equal parts: 1 gold, 4 red and 3 blue.
+
+6
+00:00:15,850 --> 00:00:19,650
+Land on gold, and you win the big prize!
+
+7
+00:00:19,700 --> 00:00:21,700
+What is the chance of gold?
+
+8
+00:00:21,750 --> 00:00:25,140
+Pause the video and answer.
+
+9
+00:00:25,190 --> 00:00:26,660
+Let's remember.
+
+10
+00:00:26,710 --> 00:00:28,800
+1 half is 50 percent.
+
+11
+00:00:28,850 --> 00:00:31,790
+1 quarter is 25 percent.
+
+12
+00:00:31,840 --> 00:00:33,030
+Quick question.
+
+13
+00:00:33,080 --> 00:00:40,820
+What is 4 eighths in its simplest form?
+
+14
+00:00:40,870 --> 00:00:42,770
+1 half!
+
+15
+00:00:42,820 --> 00:00:47,980
+Chance goes from impossible, which is 0, to certain, which is 1.
+
+16
+00:00:48,030 --> 00:00:51,540
+Even chance is in the middle: 1 half.
+
+17
+00:00:51,590 --> 00:00:53,270
+Count the equal parts.
+
+18
+00:00:53,320 --> 00:00:58,540
+1 of the 8 parts is gold, so the chance of gold is 1 eighth.
+
+19
+00:00:58,590 --> 00:01:00,530
+Red has 4 parts out of 8.
+
+20
+00:01:00,580 --> 00:01:01,330
+Your turn.
+
+21
+00:01:01,380 --> 00:01:04,750
+What is the chance of red, as a percentage?
+
+22
+00:01:04,800 --> 00:01:08,300
+Pause the video and answer.
+
+23
+00:01:08,350 --> 00:01:12,920
+4 eighths is 1 half, which is 50 percent!
+
+24
+00:01:12,970 --> 00:01:16,760
+If we spin many times, we can predict the results.
+
+25
+00:01:16,810 --> 00:01:23,300
+Gold is 1 eighth of the spinner, so we expect gold about 1 eighth of the time.
+
+26
+00:01:23,350 --> 00:01:24,150
+Your turn.
+
+27
+00:01:24,200 --> 00:01:27,530
+How many golds do we expect in 40 spins?
+
+28
+00:01:27,580 --> 00:01:31,210
+Pause the video and answer.
+
+29
+00:01:31,260 --> 00:01:33,200
+40 divided by 8 is 5.
+
+30
+00:01:33,250 --> 00:01:36,020
+We expect about 5 golds!
+
+31
+00:01:36,070 --> 00:01:39,310
+Watch me find the chance of blue.
+
+32
+00:01:39,360 --> 00:01:42,090
+3 parts out of 8: 3 eighths.
+
+33
+00:01:42,140 --> 00:01:47,060
+In 80 spins, 80 divided by 8 is 10, times 3 is 30.
+
+34
+00:01:47,110 --> 00:01:50,100
+We expect about 30 blues.
+
+35
+00:01:50,150 --> 00:01:51,760
+Let's think together.
+
+36
+00:01:51,810 --> 00:01:54,940
+A bag has 2 green counters and 8 yellow.
+
+37
+00:01:54,990 --> 00:01:57,160
+What is the chance of green?
+
+38
+00:01:57,210 --> 00:02:02,820
+Think with me.
+
+39
+00:02:02,870 --> 00:02:07,430
+2 out of 10: 2 tenths, which is 1 fifth!
+
+40
+00:02:07,480 --> 00:02:08,240
+Your turn.
+
+41
+00:02:08,290 --> 00:02:09,780
+A dice has 6 faces.
+
+42
+00:02:09,830 --> 00:02:12,540
+What is the chance of rolling a 6?
+
+43
+00:02:12,590 --> 00:02:16,130
+Pause the video and answer.
+
+44
+00:02:16,180 --> 00:02:18,070
+1 sixth!
+
+45
+00:02:18,120 --> 00:02:23,200
+Kiko said: there are 3 colours, so the chance of gold is 1 third.
+
+46
+00:02:23,250 --> 00:02:29,720
+Can you spot the mistake?
+
+47
+00:02:29,770 --> 00:02:32,510
+The colours are not equally likely!
+
+48
+00:02:32,560 --> 00:02:37,210
+Count equal parts: gold is 1 part of 8, so 1 eighth.
+
+49
+00:02:37,260 --> 00:02:42,330
+Weather forecasters say things like: 70 percent chance of rain.
+
+50
+00:02:42,380 --> 00:02:45,000
+That means rain is likely!
+
+51
+00:02:45,050 --> 00:02:48,010
+So the chance of gold is 1 eighth.
+
+52
+00:02:48,060 --> 00:02:52,630
+In 40 spins, about 5 people win the big prize!
+
+53
+00:02:52,680 --> 00:02:53,850
+Let's remember.
+
+54
+00:02:53,900 --> 00:02:58,130
+Chance goes from 0, impossible, to 1, certain.
+
+55
+00:02:58,180 --> 00:03:01,540
+Count equal parts to find a chance.
+
+56
+00:03:01,590 --> 00:03:05,490
+Multiply by the number of tries to predict.
+
+57
+00:03:05,540 --> 00:03:11,870
+Well done, shining star! Now practise lesson 9.1 on Camday.

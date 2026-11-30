@@ -1,0 +1,275 @@
+1
+00:00:00,600 --> 00:00:02,730
+You are a shining star!
+
+2
+00:00:02,780 --> 00:00:03,480
+I'm Zib.
+
+3
+00:00:03,530 --> 00:00:04,810
+Stage 5 Maths.
+
+4
+00:00:04,860 --> 00:00:10,150
+Lesson 7.2: Percentages, decimals and fractions.
+
+5
+00:00:10,200 --> 00:00:13,430
+One phone battery shows 50 percent.
+
+6
+00:00:13,480 --> 00:00:16,150
+Another shows 0.25 in an app.
+
+7
+00:00:16,200 --> 00:00:19,890
+A third is three quarters charged.
+
+8
+00:00:19,940 --> 00:00:22,010
+Which phone has the most charge?
+
+9
+00:00:22,060 --> 00:00:25,200
+Pause the video and choose.
+
+10
+00:00:25,250 --> 00:00:27,150
+Let's remember.
+
+11
+00:00:27,200 --> 00:00:30,570
+0.25 is 25 hundredths.
+
+12
+00:00:30,620 --> 00:00:31,980
+Quick question.
+
+13
+00:00:32,030 --> 00:00:39,060
+How many hundredths is 0.7?
+
+14
+00:00:39,110 --> 00:00:40,610
+70!
+
+15
+00:00:40,660 --> 00:00:43,230
+Per cent means out of 100.
+
+16
+00:00:43,280 --> 00:00:48,510
+50 percent is 50 out of 100, which is one half.
+
+17
+00:00:48,560 --> 00:00:53,040
+This grid has 75 of its 100 squares shaded.
+
+18
+00:00:53,090 --> 00:00:54,940
+That's 75 percent.
+
+19
+00:00:54,990 --> 00:00:59,190
+It's also three quarters, and 0.75!
+
+20
+00:00:59,240 --> 00:00:59,950
+Your turn.
+
+21
+00:01:00,000 --> 00:01:02,960
+What is three quarters as a percentage?
+
+22
+00:01:03,010 --> 00:01:06,430
+Pause the video and answer.
+
+23
+00:01:06,480 --> 00:01:08,600
+75 percent!
+
+24
+00:01:08,650 --> 00:01:13,460
+The same amount can be a fraction, a decimal or a percentage.
+
+25
+00:01:13,510 --> 00:01:17,570
+One half is 0.5, or 50 percent.
+
+26
+00:01:17,620 --> 00:01:22,210
+One quarter is 0.25, or 25 percent.
+
+27
+00:01:22,260 --> 00:01:27,790
+Three quarters is 0.75, or 75 percent.
+
+28
+00:01:27,840 --> 00:01:31,190
+One tenth is 0.1, or 10 percent.
+
+29
+00:01:31,240 --> 00:01:36,000
+And one hundredth is 0.01, or 1 percent.
+
+30
+00:01:36,050 --> 00:01:40,300
+Watch me write 20 percent as a fraction.
+
+31
+00:01:40,350 --> 00:01:43,320
+20 percent is 20 hundredths.
+
+32
+00:01:43,370 --> 00:01:46,340
+Divide top and bottom by 20.
+
+33
+00:01:46,390 --> 00:01:48,290
+It's 1 fifth.
+
+34
+00:01:48,340 --> 00:01:53,360
+Let's write 0.35 as a percentage together.
+
+35
+00:01:53,410 --> 00:01:56,010
+0.35 is 35 hundredths.
+
+36
+00:01:56,060 --> 00:01:59,030
+Out of 100 means percent.
+
+37
+00:01:59,080 --> 00:02:05,270
+Think with me.
+
+38
+00:02:05,320 --> 00:02:06,990
+35 percent!
+
+39
+00:02:07,040 --> 00:02:07,740
+Your turn.
+
+40
+00:02:07,790 --> 00:02:10,120
+What is 60 percent as a decimal?
+
+41
+00:02:10,170 --> 00:02:13,540
+Pause the video and answer.
+
+42
+00:02:13,590 --> 00:02:15,680
+0.6.
+
+43
+00:02:15,730 --> 00:02:16,490
+One more.
+
+44
+00:02:16,540 --> 00:02:19,490
+What is 25 percent as a fraction?
+
+45
+00:02:19,540 --> 00:02:33,030
+Pause here if you need more time.
+
+46
+00:02:33,080 --> 00:02:34,550
+One quarter!
+
+47
+00:02:34,600 --> 00:02:37,510
+Kiko wrote 5 percent as a decimal.
+
+48
+00:02:37,560 --> 00:02:38,640
+He wrote 0.5.
+
+49
+00:02:38,690 --> 00:02:45,360
+Can you spot the mistake?
+
+50
+00:02:45,410 --> 00:02:48,260
+0.5 is 50 hundredths!
+
+51
+00:02:48,310 --> 00:02:54,330
+5 percent is 5 hundredths, so it's 0.05.
+
+52
+00:02:54,380 --> 00:02:57,420
+Remember: percent means hundredths.
+
+53
+00:02:57,470 --> 00:02:58,290
+Quick check.
+
+54
+00:02:58,340 --> 00:03:00,760
+What is one tenth as a percentage?
+
+55
+00:03:00,810 --> 00:03:04,120
+Pause the video and answer.
+
+56
+00:03:04,170 --> 00:03:05,630
+10 percent!
+
+57
+00:03:05,680 --> 00:03:10,780
+Sales, battery levels and test scores use percentages.
+
+58
+00:03:10,830 --> 00:03:15,100
+25 percent off means a quarter off the price!
+
+59
+00:03:15,150 --> 00:03:18,610
+So 50 percent, 25 percent and 75 percent.
+
+60
+00:03:18,660 --> 00:03:23,090
+The three quarters charged phone has the most!
+
+61
+00:03:23,140 --> 00:03:25,080
+Fully charged soon!
+
+62
+00:03:25,130 --> 00:03:26,610
+Let's remember.
+
+63
+00:03:26,660 --> 00:03:29,700
+Percent means out of 100.
+
+64
+00:03:29,750 --> 00:03:33,260
+One half is 0.5 is 50 percent.
+
+65
+00:03:33,310 --> 00:03:37,280
+One quarter is 0.25 is 25 percent.
+
+66
+00:03:37,330 --> 00:03:42,220
+Three quarters is 0.75 is 75 percent.
+
+67
+00:03:42,270 --> 00:03:45,800
+Times 100 to change a decimal to a percentage.
+
+68
+00:03:45,850 --> 00:03:49,120
+And simplify fractions from percentages.
+
+69
+00:03:49,170 --> 00:03:55,910
+Well done, shining star! Now practise lesson 7.2 on Camday.

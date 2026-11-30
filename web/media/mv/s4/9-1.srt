@@ -1,0 +1,307 @@
+1
+00:00:00,600 --> 00:00:01,570
+You are a shining star!
+
+2
+00:00:01,620 --> 00:00:02,010
+I'm Polly.
+
+3
+00:00:02,060 --> 00:00:02,630
+Stage 4 Maths.
+
+4
+00:00:02,680 --> 00:00:06,040
+Lesson 9.1: Rounding, ordering and comparing whole numbers.
+
+5
+00:00:06,090 --> 00:00:08,960
+Two mountains are 3478 metres and 3487 metres tall.
+
+6
+00:00:09,010 --> 00:00:12,090
+A sign says one of them is about 3500 metres.
+
+7
+00:00:12,140 --> 00:00:13,180
+Which mountain is taller?
+
+8
+00:00:13,230 --> 00:00:15,750
+Pause the video and choose.
+
+9
+00:00:15,800 --> 00:00:16,710
+Let's remember.
+
+10
+00:00:16,760 --> 00:00:19,040
+In 3478, the 4 is worth 400.
+
+11
+00:00:19,090 --> 00:00:19,910
+Quick question.
+
+12
+00:00:19,960 --> 00:00:26,080
+What is the 8 worth in 3487?
+
+13
+00:00:26,130 --> 00:00:26,320
+80!
+
+14
+00:00:26,370 --> 00:00:28,220
+It's in the tens.
+
+15
+00:00:28,270 --> 00:00:30,300
+To compare, look at the digits from the left.
+
+16
+00:00:30,350 --> 00:00:31,640
+Thousands: 3 and 3, the same.
+
+17
+00:00:31,690 --> 00:00:32,930
+Hundreds: 4 and 4, the same.
+
+18
+00:00:32,980 --> 00:00:33,580
+Tens: 7 and 8.
+
+19
+00:00:33,630 --> 00:00:34,920
+7 is less than 8!
+
+20
+00:00:34,970 --> 00:00:36,270
+So 3478 is less than 3487.
+
+21
+00:00:36,320 --> 00:00:40,050
+We use this sign for less than, and this one for greater than.
+
+22
+00:00:40,100 --> 00:00:43,140
+To round, look at the digit to the right of the place you're rounding to.
+
+23
+00:00:43,190 --> 00:00:43,990
+5 or more, round up.
+
+24
+00:00:44,040 --> 00:00:45,480
+4 or less, round down.
+
+25
+00:00:45,530 --> 00:00:48,070
+3478 to the nearest 100: the tens digit is 7.
+
+26
+00:00:48,120 --> 00:00:50,260
+That's 5 or more, so round up to 3500.
+
+27
+00:00:50,310 --> 00:00:52,950
+Both mountains are about 3500 metres!
+
+28
+00:00:53,000 --> 00:00:53,470
+Your turn.
+
+29
+00:00:53,520 --> 00:00:55,080
+What is 3478 to the nearest 10?
+
+30
+00:00:55,130 --> 00:00:57,890
+Pause the video and choose.
+
+31
+00:00:57,940 --> 00:00:58,170
+3480!
+
+32
+00:00:58,220 --> 00:01:00,600
+The ones digit is 8, so round up.
+
+33
+00:01:00,650 --> 00:01:02,590
+Watch me round 7499 to the nearest 1000.
+
+34
+00:01:02,640 --> 00:01:03,840
+The thousands digit is 7.
+
+35
+00:01:03,890 --> 00:01:07,180
+I look at the digit to its right: the hundreds digit, 4.
+
+36
+00:01:07,230 --> 00:01:09,090
+4 is 4 or less, so I round down.
+
+37
+00:01:09,140 --> 00:01:10,290
+7499 rounds to 7000.
+
+38
+00:01:10,340 --> 00:01:12,990
+Even though it's very close to 7500!
+
+39
+00:01:13,040 --> 00:01:15,620
+Let's order 5302, 5032 and 5320, smallest first.
+
+40
+00:01:15,670 --> 00:01:16,930
+The thousands are all 5.
+
+41
+00:01:16,980 --> 00:01:18,570
+Look at the hundreds: 3, 0, 3.
+
+42
+00:01:18,620 --> 00:01:19,560
+Which is smallest?
+
+43
+00:01:19,610 --> 00:01:24,870
+Think with me.
+
+44
+00:01:24,920 --> 00:01:25,210
+5032.
+
+45
+00:01:25,260 --> 00:01:28,430
+Then compare the tens of the other two: 0 and 2.
+
+46
+00:01:28,480 --> 00:01:30,650
+So it's 5032, 5302, 5320.
+
+47
+00:01:30,700 --> 00:01:31,210
+Your turn.
+
+48
+00:01:31,260 --> 00:01:33,060
+What is 7499 to the nearest 1000?
+
+49
+00:01:33,110 --> 00:01:35,970
+Pause the video and choose.
+
+50
+00:01:36,020 --> 00:01:37,590
+7000.
+
+51
+00:01:37,640 --> 00:01:38,050
+One more.
+
+52
+00:01:38,100 --> 00:01:40,320
+Which sign goes in the box: 6049, box, 6094?
+
+53
+00:01:40,370 --> 00:01:52,580
+Pause here if you need more time.
+
+54
+00:01:52,630 --> 00:01:53,090
+Less than!
+
+55
+00:01:53,140 --> 00:01:55,030
+4 tens is less than 9 tens.
+
+56
+00:01:55,080 --> 00:01:57,050
+Kiko rounded 2650 to the nearest 100.
+
+57
+00:01:57,100 --> 00:01:59,670
+The tens digit is 5, so he rounded down to 2600.
+
+58
+00:01:59,720 --> 00:02:05,580
+Can you spot the mistake?
+
+59
+00:02:05,630 --> 00:02:06,910
+5 or more rounds up!
+
+60
+00:02:06,960 --> 00:02:09,180
+So 2650 rounds up to 2700.
+
+61
+00:02:09,230 --> 00:02:11,310
+Remember: 5 or more, round up.
+
+62
+00:02:11,360 --> 00:02:11,960
+Quick check.
+
+63
+00:02:12,010 --> 00:02:13,680
+What is 2650 to the nearest 100?
+
+64
+00:02:13,730 --> 00:02:16,530
+Pause the video and choose.
+
+65
+00:02:16,580 --> 00:02:18,360
+2700!
+
+66
+00:02:18,410 --> 00:02:23,060
+The news might say about 4000 fans came to the match, when it was really 3962.
+
+67
+00:02:23,110 --> 00:02:25,010
+And shops round prices to compare them.
+
+68
+00:02:25,060 --> 00:02:26,710
+49 dollars is about 50.
+
+69
+00:02:26,760 --> 00:02:28,130
+So 3487 metres is taller.
+
+70
+00:02:28,180 --> 00:02:32,440
+And yes, both mountains are about 3500 metres, to the nearest 100.
+
+71
+00:02:32,490 --> 00:02:33,950
+What a view!
+
+72
+00:02:34,000 --> 00:02:34,620
+Let's remember.
+
+73
+00:02:34,670 --> 00:02:36,470
+Compare digits from the left.
+
+74
+00:02:36,520 --> 00:02:39,390
+This sign means less than, and this one means greater than.
+
+75
+00:02:39,440 --> 00:02:40,700
+To round: 5 or more, round up.
+
+76
+00:02:40,750 --> 00:02:42,200
+4 or less, round down.
+
+77
+00:02:42,250 --> 00:02:46,510
+Well done, shining star! Now practise lesson 9.1 on Camday.

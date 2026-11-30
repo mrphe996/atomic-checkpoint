@@ -1,0 +1,195 @@
+1
+00:00:00,600 --> 00:00:03,410
+You are a shining star!
+
+2
+00:00:03,460 --> 00:00:04,650
+I'm Astro.
+
+3
+00:00:04,700 --> 00:00:06,630
+Stage 5 Science.
+
+4
+00:00:06,680 --> 00:00:14,140
+Lesson 5.1: Gravity, normal forces and applied forces.
+
+5
+00:00:14,190 --> 00:00:16,310
+Gravity pulls Leo down all the time.
+
+6
+00:00:16,360 --> 00:00:19,340
+So why doesn't he sink through the floor?
+
+7
+00:00:19,390 --> 00:00:20,790
+Let's find out.
+
+8
+00:00:20,840 --> 00:00:22,080
+Let's remember.
+
+9
+00:00:22,130 --> 00:00:25,110
+Carbohydrates give us energy.
+
+10
+00:00:25,160 --> 00:00:26,230
+Quick question.
+
+11
+00:00:26,280 --> 00:00:31,490
+Why do we need protein?
+
+12
+00:00:31,540 --> 00:00:33,430
+To grow and repair!
+
+13
+00:00:33,480 --> 00:00:37,030
+Gravity pulls everything towards the centre of the Earth.
+
+14
+00:00:37,080 --> 00:00:39,990
+The pull of gravity on something is its weight.
+
+15
+00:00:40,040 --> 00:00:43,570
+We measure forces in newtons, with a forcemeter.
+
+16
+00:00:43,620 --> 00:00:45,670
+The floor pushes back up on Leo.
+
+17
+00:00:45,720 --> 00:00:48,430
+It balances his weight, so he stays still.
+
+18
+00:00:48,480 --> 00:00:53,380
+Scientists have a special name for this upward push from a surface.
+
+19
+00:00:53,430 --> 00:00:54,040
+Your turn.
+
+20
+00:00:54,090 --> 00:00:57,330
+What is the push of a surface on an object called?
+
+21
+00:00:57,380 --> 00:01:00,510
+Pause the video and choose.
+
+22
+00:01:00,560 --> 00:01:02,540
+The normal force!
+
+23
+00:01:02,590 --> 00:01:07,380
+Watch me use an applied force: a push or pull I make myself.
+
+24
+00:01:07,430 --> 00:01:08,750
+I push a trolley.
+
+25
+00:01:08,800 --> 00:01:09,870
+I pull a door.
+
+26
+00:01:09,920 --> 00:01:11,890
+We draw forces as arrows.
+
+27
+00:01:11,940 --> 00:01:15,340
+A longer arrow means a bigger force.
+
+28
+00:01:15,390 --> 00:01:17,020
+Let's think together.
+
+29
+00:01:17,070 --> 00:01:18,940
+A book rests on a table.
+
+30
+00:01:18,990 --> 00:01:21,190
+Which force pushes up on it?
+
+31
+00:01:21,240 --> 00:01:25,860
+Think with me.
+
+32
+00:01:25,910 --> 00:01:28,340
+The normal force from the table!
+
+33
+00:01:28,390 --> 00:01:29,170
+Your turn.
+
+34
+00:01:29,220 --> 00:01:31,500
+Which way does gravity pull?
+
+35
+00:01:31,550 --> 00:01:35,150
+Pause the video and choose.
+
+36
+00:01:35,200 --> 00:01:38,070
+Down, towards the centre of the Earth!
+
+37
+00:01:38,120 --> 00:01:43,370
+Kiko said: a book on a table has no forces on it, because it is not moving.
+
+38
+00:01:43,420 --> 00:01:48,690
+Can you spot the mistake?
+
+39
+00:01:48,740 --> 00:01:52,470
+Gravity pulls it down, and the normal force pushes it up.
+
+40
+00:01:52,520 --> 00:01:54,210
+They are balanced!
+
+41
+00:01:54,260 --> 00:01:56,910
+Bend your knees when you lift something heavy.
+
+42
+00:01:56,960 --> 00:02:00,220
+You are using an applied force against gravity!
+
+43
+00:02:00,270 --> 00:02:05,390
+So gravity pulls Leo down, and the floor's normal force pushes him up.
+
+44
+00:02:05,440 --> 00:02:06,060
+Balanced.
+
+45
+00:02:06,110 --> 00:02:07,420
+No sinking!
+
+46
+00:02:07,470 --> 00:02:08,310
+Let's remember.
+
+47
+00:02:08,360 --> 00:02:12,370
+Gravity pulls things down, towards the centre of the Earth.
+
+48
+00:02:12,420 --> 00:02:15,750
+A surface pushes back up with the normal force.
+
+49
+00:02:15,800 --> 00:02:23,110
+Well done, shining star! Now practise lesson 5.1 on Camday.

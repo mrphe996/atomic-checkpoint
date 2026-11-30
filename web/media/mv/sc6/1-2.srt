@@ -1,0 +1,315 @@
+1
+00:00:00,600 --> 00:00:02,500
+You are a shining star!
+
+2
+00:00:02,550 --> 00:00:03,180
+I'm Pip.
+
+3
+00:00:03,230 --> 00:00:04,540
+Stage 6 Science.
+
+4
+00:00:04,590 --> 00:00:08,310
+Lesson 1.2: The respiratory system.
+
+5
+00:00:08,360 --> 00:00:10,100
+Ruby blows up a balloon.
+
+6
+00:00:10,150 --> 00:00:11,370
+Puff, puff, puff!
+
+7
+00:00:11,420 --> 00:00:14,460
+Where does all that air come from?
+
+8
+00:00:14,510 --> 00:00:16,330
+It comes from her lungs.
+
+9
+00:00:16,380 --> 00:00:19,130
+Let's find out how they work.
+
+10
+00:00:19,180 --> 00:00:20,320
+Let's remember.
+
+11
+00:00:20,370 --> 00:00:25,300
+The heart pumps blood to the lungs, then round the body.
+
+12
+00:00:25,350 --> 00:00:26,500
+Quick question.
+
+13
+00:00:26,550 --> 00:00:32,910
+Where does the blood pick up oxygen?
+
+14
+00:00:32,960 --> 00:00:34,960
+In the lungs!
+
+15
+00:00:35,010 --> 00:00:39,900
+The respiratory system is all the body parts we use to breathe.
+
+16
+00:00:39,950 --> 00:00:43,900
+Air goes in through your nose or your mouth.
+
+17
+00:00:43,950 --> 00:00:48,100
+It goes down a tube in your neck, called the windpipe.
+
+18
+00:00:48,150 --> 00:00:53,950
+The windpipe splits in two, and carries the air into your two lungs.
+
+19
+00:00:54,000 --> 00:00:58,290
+Your lungs sit inside a cage of bones, called your ribs.
+
+20
+00:00:58,340 --> 00:01:04,280
+And under the lungs is a strong sheet of muscle, called the diaphragm.
+
+21
+00:01:04,330 --> 00:01:08,100
+Put your hands on your ribs, and breathe in deeply.
+
+22
+00:01:08,150 --> 00:01:11,020
+Can you feel your ribs move up and out?
+
+23
+00:01:11,070 --> 00:01:13,300
+Your chest gets bigger.
+
+24
+00:01:13,350 --> 00:01:14,070
+Your turn.
+
+25
+00:01:14,120 --> 00:01:18,380
+What do you think the diaphragm does when we breathe in?
+
+26
+00:01:18,430 --> 00:01:21,860
+Pause the video and choose.
+
+27
+00:01:21,910 --> 00:01:23,970
+It tightens and moves down!
+
+28
+00:01:24,020 --> 00:01:29,750
+That makes the chest bigger, so air rushes in, and fills the lungs.
+
+29
+00:01:29,800 --> 00:01:30,970
+Now breathe out.
+
+30
+00:01:31,020 --> 00:01:35,010
+The diaphragm relaxes, and goes back up, into a dome.
+
+31
+00:01:35,060 --> 00:01:37,530
+The ribs move down and in.
+
+32
+00:01:37,580 --> 00:01:42,190
+The chest gets smaller, and squeezes the air out of the lungs.
+
+33
+00:01:42,240 --> 00:01:49,260
+In, and out, about sixteen times a minute, all day and all night, even while you sleep!
+
+34
+00:01:49,310 --> 00:01:53,300
+Deep inside the lungs are millions of tiny air sacs.
+
+35
+00:01:53,350 --> 00:01:57,810
+Blood flows all around them, in tiny blood vessels.
+
+36
+00:01:57,860 --> 00:02:01,050
+Oxygen from the air passes into the blood.
+
+37
+00:02:01,100 --> 00:02:07,830
+Carbon dioxide passes out of the blood, into the air sacs, and we breathe it out.
+
+38
+00:02:07,880 --> 00:02:09,010
+Here's a model.
+
+39
+00:02:09,060 --> 00:02:10,740
+A bottle is the chest.
+
+40
+00:02:10,790 --> 00:02:12,860
+A balloon inside is a lung.
+
+41
+00:02:12,910 --> 00:02:14,750
+A straw is the windpipe.
+
+42
+00:02:14,800 --> 00:02:18,600
+A stretchy rubber sheet covers the bottom.
+
+43
+00:02:18,650 --> 00:02:21,600
+Pull the rubber sheet down, and watch.
+
+44
+00:02:21,650 --> 00:02:24,280
+The balloon fills with air!
+
+45
+00:02:24,330 --> 00:02:25,060
+Your turn.
+
+46
+00:02:25,110 --> 00:02:29,410
+In the bottle model, which part acts like the diaphragm?
+
+47
+00:02:29,460 --> 00:02:32,900
+Pause the video and choose.
+
+48
+00:02:32,950 --> 00:02:35,890
+The stretchy rubber sheet at the bottom!
+
+49
+00:02:35,940 --> 00:02:41,660
+Pulling it down is like the diaphragm moving down, when we breathe in.
+
+50
+00:02:41,710 --> 00:02:44,420
+Watch me read a graph of breathing.
+
+51
+00:02:44,470 --> 00:02:48,990
+Asha rested, then ran for four minutes, then rested again.
+
+52
+00:02:49,040 --> 00:02:52,380
+At rest, she took sixteen breaths a minute.
+
+53
+00:02:52,430 --> 00:02:55,530
+Two minutes into running, thirty.
+
+54
+00:02:55,580 --> 00:02:57,190
+Let's think together.
+
+55
+00:02:57,240 --> 00:03:00,100
+Why do we breathe faster when we run?
+
+56
+00:03:00,150 --> 00:03:04,750
+Think with me.
+
+57
+00:03:04,800 --> 00:03:09,000
+To get more oxygen into the blood, for our busy muscles!
+
+58
+00:03:09,050 --> 00:03:11,820
+We breathe faster, and deeper.
+
+59
+00:03:11,870 --> 00:03:12,580
+Your turn.
+
+60
+00:03:12,630 --> 00:03:17,400
+What was the breathing rate just after running, at four minutes?
+
+61
+00:03:17,450 --> 00:03:20,840
+Pause the video and choose.
+
+62
+00:03:20,890 --> 00:03:23,150
+Forty-two breaths per minute!
+
+63
+00:03:23,200 --> 00:03:26,500
+Then it slowly fell back to normal.
+
+64
+00:03:26,550 --> 00:03:30,370
+Kiko said: the lungs suck air in all by themselves.
+
+65
+00:03:30,420 --> 00:03:35,820
+Can you spot the mistake?
+
+66
+00:03:35,870 --> 00:03:37,470
+Lungs have no muscles.
+
+67
+00:03:37,520 --> 00:03:40,920
+The diaphragm and the rib muscles do the work.
+
+68
+00:03:40,970 --> 00:03:45,600
+The lungs just fill up, like the balloon in the bottle!
+
+69
+00:03:45,650 --> 00:03:47,590
+Smoking damages the lungs.
+
+70
+00:03:47,640 --> 00:03:56,230
+Tar from the smoke coats the air sacs, so less oxygen gets into the blood, and breathing gets much harder.
+
+71
+00:03:56,280 --> 00:04:01,020
+So Ruby's diaphragm moved down, and air rushed into her lungs.
+
+72
+00:04:01,070 --> 00:04:05,570
+Then it moved up, and pushed the air out, into the balloon.
+
+73
+00:04:05,620 --> 00:04:06,510
+Puff!
+
+74
+00:04:06,560 --> 00:04:07,590
+Let's remember.
+
+75
+00:04:07,640 --> 00:04:13,060
+Air goes in through the nose, down the windpipe, and into the lungs.
+
+76
+00:04:13,110 --> 00:04:17,150
+Breathing in, the diaphragm tightens and moves down.
+
+77
+00:04:17,200 --> 00:04:20,770
+Breathing out, it relaxes and moves up.
+
+78
+00:04:20,820 --> 00:04:25,370
+Exercise makes us breathe faster, to get more oxygen.
+
+79
+00:04:25,420 --> 00:04:32,070
+Well done, shining star! Now practise lesson 1.2 on Camday.

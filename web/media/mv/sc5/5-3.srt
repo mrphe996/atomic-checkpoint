@@ -1,0 +1,223 @@
+1
+00:00:00,600 --> 00:00:02,860
+You are a shining star!
+
+2
+00:00:02,910 --> 00:00:03,870
+I'm Astro.
+
+3
+00:00:03,920 --> 00:00:05,470
+Stage 5 Science.
+
+4
+00:00:05,520 --> 00:00:13,110
+Lesson 5.3: Friction, air resistance, water resistance and upthrust.
+
+5
+00:00:13,160 --> 00:00:16,400
+Mia runs in her socks on a shiny floor.
+
+6
+00:00:16,450 --> 00:00:16,910
+Wheee!
+
+7
+00:00:16,960 --> 00:00:17,830
+She slides.
+
+8
+00:00:17,880 --> 00:00:22,180
+Then she puts on trainers, and stops sliding.
+
+9
+00:00:22,230 --> 00:00:22,680
+Why?
+
+10
+00:00:22,730 --> 00:00:25,110
+Let's find out.
+
+11
+00:00:25,160 --> 00:00:26,150
+Let's remember.
+
+12
+00:00:26,200 --> 00:00:29,060
+Gravity keeps satellites in orbit.
+
+13
+00:00:29,110 --> 00:00:30,200
+Quick question.
+
+14
+00:00:30,250 --> 00:00:36,630
+What is the Earth's natural satellite?
+
+15
+00:00:36,680 --> 00:00:38,050
+The Moon!
+
+16
+00:00:38,100 --> 00:00:42,460
+Friction is a force between two surfaces rubbing together.
+
+17
+00:00:42,510 --> 00:00:45,810
+It slows things down, or stops them sliding.
+
+18
+00:00:45,860 --> 00:00:49,550
+Rough, grippy surfaces make more friction.
+
+19
+00:00:49,600 --> 00:00:50,420
+Your turn.
+
+20
+00:00:50,470 --> 00:00:55,380
+Which makes more friction on a floor: socks, or trainers?
+
+21
+00:00:55,430 --> 00:00:59,120
+Pause the video and choose.
+
+22
+00:00:59,170 --> 00:00:59,840
+Trainers!
+
+23
+00:00:59,890 --> 00:01:02,230
+Their bumpy soles grip.
+
+24
+00:01:02,280 --> 00:01:04,600
+Air pushes against moving things.
+
+25
+00:01:04,650 --> 00:01:06,240
+This is air resistance.
+
+26
+00:01:06,290 --> 00:01:08,540
+A parachute catches lots of air.
+
+27
+00:01:08,590 --> 00:01:10,120
+Water pushes back too.
+
+28
+00:01:10,170 --> 00:01:11,910
+This is water resistance.
+
+29
+00:01:11,960 --> 00:01:16,330
+Fish have smooth, streamlined shapes, to slip through.
+
+30
+00:01:16,380 --> 00:01:19,240
+Watch me drop a flat sheet of paper.
+
+31
+00:01:19,290 --> 00:01:21,010
+It floats down slowly.
+
+32
+00:01:21,060 --> 00:01:23,360
+Now I scrunch it into a ball.
+
+33
+00:01:23,410 --> 00:01:25,050
+It falls much faster!
+
+34
+00:01:25,100 --> 00:01:28,350
+Less surface, less air resistance.
+
+35
+00:01:28,400 --> 00:01:29,890
+Let's think together.
+
+36
+00:01:29,940 --> 00:01:31,500
+A duck sits on a pond.
+
+37
+00:01:31,550 --> 00:01:33,110
+Gravity pulls it down.
+
+38
+00:01:33,160 --> 00:01:34,580
+Why doesn't it sink?
+
+39
+00:01:34,630 --> 00:01:39,150
+Think with me.
+
+40
+00:01:39,200 --> 00:01:41,220
+The water pushes it up!
+
+41
+00:01:41,270 --> 00:01:41,890
+Your turn.
+
+42
+00:01:41,940 --> 00:01:44,600
+What is the upward push of water called?
+
+43
+00:01:44,650 --> 00:01:47,820
+Pause the video and choose.
+
+44
+00:01:47,870 --> 00:01:49,250
+Upthrust!
+
+45
+00:01:49,300 --> 00:01:52,390
+Kiko said: a parachute makes you fall faster.
+
+46
+00:01:52,440 --> 00:01:57,690
+Can you spot the mistake?
+
+47
+00:01:57,740 --> 00:02:00,060
+Its big surface catches air.
+
+48
+00:02:00,110 --> 00:02:03,570
+More air resistance slows you down!
+
+49
+00:02:03,620 --> 00:02:07,230
+A cheetah's claws grip the ground, like football boots.
+
+50
+00:02:07,280 --> 00:02:11,240
+Lots of friction lets it turn fast without slipping!
+
+51
+00:02:11,290 --> 00:02:14,460
+So socks gave little friction, and Mia slid.
+
+52
+00:02:14,510 --> 00:02:18,830
+Grippy trainers made more friction, and she stopped!
+
+53
+00:02:18,880 --> 00:02:19,840
+Let's remember.
+
+54
+00:02:19,890 --> 00:02:24,660
+Friction, air resistance and water resistance slow things down.
+
+55
+00:02:24,710 --> 00:02:27,830
+Upthrust is the upward push of water.
+
+56
+00:02:27,880 --> 00:02:34,990
+Well done, shining star! Now practise lesson 5.3 on Camday.

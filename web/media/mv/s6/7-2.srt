@@ -1,0 +1,267 @@
+1
+00:00:00,600 --> 00:00:02,520
+You are a shining star!
+
+2
+00:00:02,570 --> 00:00:03,370
+I'm Turbo.
+
+3
+00:00:03,420 --> 00:00:04,570
+Stage 6 Maths.
+
+4
+00:00:04,620 --> 00:00:06,830
+Lesson 7.2: Time.
+
+5
+00:00:06,880 --> 00:00:11,150
+A streaming app says a film lasts 2.25 hours.
+
+6
+00:00:11,200 --> 00:00:14,780
+Another says 2 hours 25 minutes.
+
+7
+00:00:14,830 --> 00:00:15,820
+Which is longer?
+
+8
+00:00:15,870 --> 00:00:18,980
+Pause the video and answer.
+
+9
+00:00:19,030 --> 00:00:20,450
+Let's remember.
+
+10
+00:00:20,500 --> 00:00:22,520
+1 hour is 60 minutes.
+
+11
+00:00:22,570 --> 00:00:25,330
+1 minute is 60 seconds.
+
+12
+00:00:25,380 --> 00:00:26,610
+Quick question.
+
+13
+00:00:26,660 --> 00:00:33,530
+How many minutes in 3 hours?
+
+14
+00:00:33,580 --> 00:00:35,570
+180!
+
+15
+00:00:35,620 --> 00:00:40,290
+A decimal of an hour is a fraction of 60 minutes.
+
+16
+00:00:40,340 --> 00:00:44,490
+0.5 hours is a half of 60: 30 minutes.
+
+17
+00:00:44,540 --> 00:00:48,500
+0.25 hours is a quarter: 15 minutes.
+
+18
+00:00:48,550 --> 00:00:53,050
+So 2.25 hours is 2 hours 15 minutes.
+
+19
+00:00:53,100 --> 00:00:53,870
+Your turn.
+
+20
+00:00:53,920 --> 00:00:56,330
+How many minutes is 0.1 hours?
+
+21
+00:00:56,380 --> 00:00:59,950
+Pause the video and answer.
+
+22
+00:01:00,000 --> 00:01:01,000
+6 minutes!
+
+23
+00:01:01,050 --> 00:01:03,030
+A tenth of 60.
+
+24
+00:01:03,080 --> 00:01:06,630
+To go back, divide the minutes by 60.
+
+25
+00:01:06,680 --> 00:01:10,190
+1 hour 30 minutes is 1.5 hours.
+
+26
+00:01:10,240 --> 00:01:15,230
+2 hours 30 minutes: 30 divided by 60 is 0.5.
+
+27
+00:01:15,280 --> 00:01:17,850
+So it's 2.5 hours.
+
+28
+00:01:17,900 --> 00:01:18,690
+Your turn.
+
+29
+00:01:18,740 --> 00:01:22,480
+What is 3 hours 12 minutes, in decimal hours?
+
+30
+00:01:22,530 --> 00:01:26,150
+Pause the video and answer.
+
+31
+00:01:26,200 --> 00:01:27,430
+3.2 hours!
+
+32
+00:01:27,480 --> 00:01:31,060
+12 divided by 60 is 0.2.
+
+33
+00:01:31,110 --> 00:01:34,020
+Watch me change 1.75 hours.
+
+34
+00:01:34,070 --> 00:01:35,450
+1 whole hour.
+
+35
+00:01:35,500 --> 00:01:39,510
+0.75 is 3 quarters of 60: 45 minutes.
+
+36
+00:01:39,560 --> 00:01:42,910
+So it's 1 hour 45 minutes.
+
+37
+00:01:42,960 --> 00:01:47,670
+Let's write 1 hour 6 minutes as decimal hours together.
+
+38
+00:01:47,720 --> 00:01:50,010
+6 minutes is a tenth of 60.
+
+39
+00:01:50,060 --> 00:01:55,770
+Think with me.
+
+40
+00:01:55,820 --> 00:01:57,890
+1.1 hours!
+
+41
+00:01:57,940 --> 00:01:58,720
+Your turn.
+
+42
+00:01:58,770 --> 00:02:01,150
+What is 0.2 hours in minutes?
+
+43
+00:02:01,200 --> 00:02:14,460
+Pause here if you need more time.
+
+44
+00:02:14,510 --> 00:02:15,720
+12 minutes!
+
+45
+00:02:15,770 --> 00:02:17,890
+A fifth of 60.
+
+46
+00:02:17,940 --> 00:02:18,700
+One more.
+
+47
+00:02:18,750 --> 00:02:21,410
+What is 0.75 hours in minutes?
+
+48
+00:02:21,460 --> 00:02:25,250
+Pause the video and answer.
+
+49
+00:02:25,300 --> 00:02:27,460
+45 minutes!
+
+50
+00:02:27,510 --> 00:02:31,190
+Kiko wrote 1.5 hours as 1 hour 50 minutes.
+
+51
+00:02:31,240 --> 00:02:37,960
+Can you spot the mistake?
+
+52
+00:02:38,010 --> 00:02:41,530
+An hour has 60 minutes, not 100!
+
+53
+00:02:41,580 --> 00:02:45,540
+0.5 hours is half of 60: 30 minutes.
+
+54
+00:02:45,590 --> 00:02:49,890
+So 1.5 hours is 1 hour 30 minutes.
+
+55
+00:02:49,940 --> 00:02:54,710
+Remember: an hour has 60 minutes, not 100.
+
+56
+00:02:54,760 --> 00:02:58,900
+Pilots, coaches and workers use decimal hours.
+
+57
+00:02:58,950 --> 00:03:01,160
+A worker does 7.5 hours.
+
+58
+00:03:01,210 --> 00:03:04,150
+That's 7 hours 30 minutes!
+
+59
+00:03:04,200 --> 00:03:08,070
+So 2.25 hours is 2 hours 15 minutes.
+
+60
+00:03:08,120 --> 00:03:13,410
+2 hours 25 minutes is longer, by 10 minutes!
+
+61
+00:03:13,460 --> 00:03:15,570
+Grab the popcorn!
+
+62
+00:03:15,620 --> 00:03:16,860
+Let's remember.
+
+63
+00:03:16,910 --> 00:03:19,380
+An hour has 60 minutes.
+
+64
+00:03:19,430 --> 00:03:23,490
+A decimal of an hour is a fraction of 60.
+
+65
+00:03:23,540 --> 00:03:27,360
+To go back, divide the minutes by 60.
+
+66
+00:03:27,410 --> 00:03:31,600
+0.5 hours is 30 minutes, not 50.
+
+67
+00:03:31,650 --> 00:03:38,190
+Well done, shining star! Now practise lesson 7.2 on Camday.

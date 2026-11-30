@@ -179,11 +179,11 @@ Pause the video and answer.
 25.
 
 46
-00:01:41,780 --> 00:01:42,380
+00:01:41,780 --> 00:01:42,390
 One more.
 
 47
-00:01:42,430 --> 00:01:43,690
+00:01:42,440 --> 00:01:43,690
 Each star means 5.
 
 48
@@ -239,11 +239,11 @@ Remember: always read the key.
 Quick check.
 
 61
-00:02:23,560 --> 00:02:24,750
+00:02:23,560 --> 00:02:24,760
 Each paw means 2.
 
 62
-00:02:24,800 --> 00:02:26,510
+00:02:24,810 --> 00:02:26,510
 How many do 3 paws show?
 
 63
@@ -267,11 +267,11 @@ And a school might use a pictogram to show how children travel to school: walk, 
 So the bar chart shows it at a glance.
 
 68
-00:02:46,410 --> 00:02:48,490
+00:02:46,410 --> 00:02:48,500
 Dog won with 10 votes!
 
 69
-00:02:48,540 --> 00:02:50,210
+00:02:48,550 --> 00:02:50,210
 Woof woof!
 
 70

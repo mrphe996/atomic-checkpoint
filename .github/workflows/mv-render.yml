@@ -7,6 +7,7 @@ on:
     branches: [mv-render]
 permissions:
   contents: write
+concurrency: { group: mv-render, cancel-in-progress: false }   # one run at a time
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -52,12 +53,13 @@ jobs:
           for l in open("mine.txt"):
               st, un, sec = l.split(); st = int(st); key = f"sc{st % 100}" if st > 100 else str(st)
               e = idx.get(key, {}).get(sec)
-              if e and os.path.exists("web/" + e["src"]):
+              if e and os.path.exists("web/" + e["src"].split("?")[0]):
                   json.dump({"key": key, "sec": sec, "entry": e}, open(f"mv-entries/{st}_{sec}.json", "w"), ensure_ascii=False)
           EOF
           ls mv-entries
           export GIT_INDEX_FILE=$(mktemp -u)
-          files=$(python3 -c "import json,glob;[print('web/'+json.load(open(f))['entry'][k]) for f in glob.glob('mv-entries/*.json') for k in ('src','poster','srt')]")
+          files=$(python3 -c "import json,glob;[print('web/'+json.load(open(f))['entry'][k].split('?')[0]) for f in glob.glob('mv-entries/*.json') for k in ('src','poster','srt')]")
           git add --sparse -f mv-logs $([ -n "$files" ] && echo mv-entries $files)
           git -c user.name=mv-render -c user.email=mv@camday.invalid commit-tree "$(git write-tree)" -m "Rendered lesson videos (batch ${{ matrix.batch }})" > sha
-          git push -f origin "$(cat sha):refs/heads/mv-out-${{ github.run_number }}-${{ matrix.batch }}"
+          # reuse the 28 existing output branches in turn (no new branches): a slot is overwritten only 7 runs later
+          git push -f origin "$(cat sha):refs/heads/mv-out-$(( (${{ github.run_number }} * 4 + ${{ matrix.batch }}) % 28 ))"

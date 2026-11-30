@@ -1,0 +1,275 @@
+1
+00:00:00,600 --> 00:00:03,250
+You are a shining star!
+
+2
+00:00:03,300 --> 00:00:04,190
+I'm Zib.
+
+3
+00:00:04,240 --> 00:00:05,830
+Stage 5 Maths.
+
+4
+00:00:05,880 --> 00:00:11,560
+Lesson 3.2: Square and triangular numbers.
+
+5
+00:00:11,610 --> 00:00:15,580
+Bowling pins stand in a triangle.
+
+6
+00:00:15,630 --> 00:00:19,230
+1 pin, then 2, then 3, then 4.
+
+7
+00:00:19,280 --> 00:00:23,310
+That's 1, 3, 6, then 10 pins.
+
+8
+00:00:23,360 --> 00:00:25,520
+How many pins would 5 rows need?
+
+9
+00:00:25,570 --> 00:00:28,780
+Pause the video and answer.
+
+10
+00:00:28,830 --> 00:00:31,190
+Let's remember.
+
+11
+00:00:31,240 --> 00:00:33,760
+6 times 6 is 36.
+
+12
+00:00:33,810 --> 00:00:36,870
+7 times 7 is 49.
+
+13
+00:00:36,920 --> 00:00:38,310
+Quick question.
+
+14
+00:00:38,360 --> 00:00:44,580
+What is 4 times 4?
+
+15
+00:00:44,630 --> 00:00:45,960
+16!
+
+16
+00:00:46,010 --> 00:00:50,710
+A square number makes a square of dots.
+
+17
+00:00:50,760 --> 00:00:52,660
+1, 4, 9, 16, 25.
+
+18
+00:00:52,710 --> 00:00:57,470
+It's a number multiplied by itself.
+
+19
+00:00:57,520 --> 00:01:08,310
+The first ten are 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100.
+
+20
+00:01:08,360 --> 00:01:09,020
+Your turn.
+
+21
+00:01:09,070 --> 00:01:11,140
+What is the 8th square number?
+
+22
+00:01:11,190 --> 00:01:14,460
+Pause the video and answer.
+
+23
+00:01:14,510 --> 00:01:15,010
+64!
+
+24
+00:01:15,060 --> 00:01:17,380
+8 times 8.
+
+25
+00:01:17,430 --> 00:01:20,800
+A triangular number makes a triangle.
+
+26
+00:01:20,850 --> 00:01:24,400
+Add 1, then 2, then 3, and so on.
+
+27
+00:01:24,450 --> 00:01:28,890
+5 rows of pins is 10 plus 5, which is 15!
+
+28
+00:01:28,940 --> 00:01:34,480
+Fun fact: two neighbouring triangular numbers add to a square number.
+
+29
+00:01:34,530 --> 00:01:36,330
+6 plus 10 is 16!
+
+30
+00:01:36,380 --> 00:01:41,090
+Watch me check if 50 is a square number.
+
+31
+00:01:41,140 --> 00:01:42,990
+7 times 7 is 49.
+
+32
+00:01:43,040 --> 00:01:44,900
+8 times 8 is 64.
+
+33
+00:01:44,950 --> 00:01:51,160
+50 is between them, so it's not a square number.
+
+34
+00:01:51,210 --> 00:01:58,090
+Let's find a number below 40 that's square and triangular, other than 1.
+
+35
+00:01:58,140 --> 00:02:03,090
+The triangular numbers are 3, 6, 10, 15, 21, 28, 36.
+
+36
+00:02:03,140 --> 00:02:05,010
+Which one is square?
+
+37
+00:02:05,060 --> 00:02:10,910
+Think with me.
+
+38
+00:02:10,960 --> 00:02:11,530
+36!
+
+39
+00:02:11,580 --> 00:02:14,160
+6 times 6.
+
+40
+00:02:14,210 --> 00:02:14,970
+Your turn.
+
+41
+00:02:15,020 --> 00:02:17,690
+What is the 6th triangular number?
+
+42
+00:02:17,740 --> 00:02:21,260
+Pause the video and answer.
+
+43
+00:02:21,310 --> 00:02:22,100
+21.
+
+44
+00:02:22,150 --> 00:02:25,430
+15 plus 6.
+
+45
+00:02:25,480 --> 00:02:26,060
+One more.
+
+46
+00:02:26,110 --> 00:02:28,420
+What is the 7th triangular number?
+
+47
+00:02:28,470 --> 00:02:41,270
+Pause here if you need more time.
+
+48
+00:02:41,320 --> 00:02:41,970
+28!
+
+49
+00:02:42,020 --> 00:02:44,870
+21 plus 7.
+
+50
+00:02:44,920 --> 00:02:50,780
+Kiko said the 6th square number is 12, because 6 plus 6 is 12.
+
+51
+00:02:50,830 --> 00:02:57,720
+Can you spot the mistake?
+
+52
+00:02:57,770 --> 00:02:59,280
+Kiko doubled!
+
+53
+00:02:59,330 --> 00:03:04,430
+A square number is the number times itself.
+
+54
+00:03:04,480 --> 00:03:06,900
+6 times 6 is 36.
+
+55
+00:03:06,950 --> 00:03:11,190
+Remember: square means times itself, not doubled.
+
+56
+00:03:11,240 --> 00:03:12,050
+Quick check.
+
+57
+00:03:12,100 --> 00:03:14,270
+What is the 10th square number?
+
+58
+00:03:14,320 --> 00:03:17,610
+Pause the video and answer.
+
+59
+00:03:17,660 --> 00:03:18,980
+100!
+
+60
+00:03:19,030 --> 00:03:24,750
+Bowling pins, stacked cans and stadium seats use triangular numbers.
+
+61
+00:03:24,800 --> 00:03:28,250
+And square tiles use square numbers!
+
+62
+00:03:28,300 --> 00:03:37,360
+So 5 rows of pins need 15 pins: 1, plus 2, plus 3, plus 4, plus 5!
+
+63
+00:03:37,410 --> 00:03:38,810
+Strike!
+
+64
+00:03:38,860 --> 00:03:41,310
+Let's remember.
+
+65
+00:03:41,360 --> 00:03:50,690
+Square numbers: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.
+
+66
+00:03:50,740 --> 00:04:01,050
+Triangular numbers: 1, 3, 6, 10, 15, 21, 28, 36, 45, 55.
+
+67
+00:04:01,100 --> 00:04:04,340
+A square is a number times itself.
+
+68
+00:04:04,390 --> 00:04:09,130
+For triangular numbers, add 1, then 2, then 3.
+
+69
+00:04:09,180 --> 00:04:16,070
+Well done, shining star! Now practise lesson 3.2 on Camday.

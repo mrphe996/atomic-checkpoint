@@ -1,0 +1,195 @@
+1
+00:00:00,600 --> 00:00:02,650
+You are a shining star!
+
+2
+00:00:02,700 --> 00:00:03,570
+I'm Turbo.
+
+3
+00:00:03,620 --> 00:00:04,850
+Stage 6 Maths.
+
+4
+00:00:04,900 --> 00:00:07,760
+Lesson 17.3: Rotations.
+
+5
+00:00:07,810 --> 00:00:14,830
+Amir pins one corner of a triangle card to the board, and turns the card around the pin.
+
+6
+00:00:14,880 --> 00:00:18,060
+As the card turns, which point doesn't move?
+
+7
+00:00:18,110 --> 00:00:21,440
+Pause the video and answer.
+
+8
+00:00:21,490 --> 00:00:22,790
+Let's remember.
+
+9
+00:00:22,840 --> 00:00:27,570
+Reflecting 3, 2 in the y-axis gives minus 3, 2.
+
+10
+00:00:27,620 --> 00:00:28,740
+Quick question.
+
+11
+00:00:28,790 --> 00:00:36,400
+Does a reflection change a shape's size?
+
+12
+00:00:36,450 --> 00:00:37,840
+No!
+
+13
+00:00:37,890 --> 00:00:44,020
+A rotation turns a shape around a fixed point, called the centre of rotation.
+
+14
+00:00:44,070 --> 00:00:45,860
+That point stays still.
+
+15
+00:00:45,910 --> 00:00:48,980
+Everything else turns around it.
+
+16
+00:00:49,030 --> 00:00:50,940
+We say how far it turns.
+
+17
+00:00:50,990 --> 00:00:53,150
+A full turn is 360 degrees.
+
+18
+00:00:53,200 --> 00:00:53,970
+Your turn.
+
+19
+00:00:54,020 --> 00:00:56,840
+How many degrees is a quarter turn?
+
+20
+00:00:56,890 --> 00:01:00,450
+Pause the video and answer.
+
+21
+00:01:00,500 --> 00:01:02,610
+90 degrees!
+
+22
+00:01:02,660 --> 00:01:08,560
+Watch me rotate a triangle a quarter turn anticlockwise, around 0, 0.
+
+23
+00:01:08,610 --> 00:01:10,710
+The corner at 0, 0 stays.
+
+24
+00:01:10,760 --> 00:01:15,140
+The corner on the x-axis, at 5, 0, swings up.
+
+25
+00:01:15,190 --> 00:01:15,930
+Your turn.
+
+26
+00:01:15,980 --> 00:01:20,710
+After the quarter turn, where is the vertex that was at 5, 0?
+
+27
+00:01:20,760 --> 00:01:24,230
+Pause the video and answer.
+
+28
+00:01:24,280 --> 00:01:24,660
+0, 5!
+
+29
+00:01:24,710 --> 00:01:28,870
+It turned from the x-axis up to the y-axis.
+
+30
+00:01:28,920 --> 00:01:30,480
+Let's think together.
+
+31
+00:01:30,530 --> 00:01:32,930
+A half turn is how many degrees?
+
+32
+00:01:32,980 --> 00:01:38,560
+Think with me.
+
+33
+00:01:38,610 --> 00:01:40,930
+180 degrees!
+
+34
+00:01:40,980 --> 00:01:41,670
+Your turn.
+
+35
+00:01:41,720 --> 00:01:45,390
+When you rotate a shape, what happens to its size?
+
+36
+00:01:45,440 --> 00:01:48,800
+Pause the video and answer.
+
+37
+00:01:48,850 --> 00:01:50,600
+It stays the same size!
+
+38
+00:01:50,650 --> 00:01:54,210
+Only its position and direction change.
+
+39
+00:01:54,260 --> 00:01:57,690
+Kiko said: in a rotation, every point moves.
+
+40
+00:01:57,740 --> 00:02:04,220
+Can you spot the mistake?
+
+41
+00:02:04,270 --> 00:02:07,260
+The centre of rotation never moves!
+
+42
+00:02:07,310 --> 00:02:12,410
+Clock hands, wheels and windmills all rotate around a centre.
+
+43
+00:02:12,460 --> 00:02:15,650
+So the pinned corner is the centre of rotation.
+
+44
+00:02:15,700 --> 00:02:19,640
+It doesn't move, while the rest of the card turns!
+
+45
+00:02:19,690 --> 00:02:20,840
+Let's remember.
+
+46
+00:02:20,890 --> 00:02:24,660
+A rotation turns a shape around a centre.
+
+47
+00:02:24,710 --> 00:02:27,000
+A quarter turn is 90 degrees.
+
+48
+00:02:27,050 --> 00:02:29,980
+The shape stays the same size.
+
+49
+00:02:30,030 --> 00:02:36,950
+Well done, shining star! Now practise lesson 17.3 on Camday.

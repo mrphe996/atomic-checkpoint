@@ -1,0 +1,215 @@
+1
+00:00:00,600 --> 00:00:02,610
+You are a shining star!
+
+2
+00:00:02,660 --> 00:00:03,510
+I'm Turbo.
+
+3
+00:00:03,560 --> 00:00:04,770
+Stage 6 Maths.
+
+4
+00:00:04,820 --> 00:00:08,350
+Lesson 12.2: Direct proportion.
+
+5
+00:00:08,400 --> 00:00:13,630
+A cookie recipe uses 150 grams of butter for 12 cookies.
+
+6
+00:00:13,680 --> 00:00:18,890
+Jack wants to bake 30 cookies for the class party.
+
+7
+00:00:18,940 --> 00:00:21,160
+How much butter does he need?
+
+8
+00:00:21,210 --> 00:00:24,670
+Pause the video and answer.
+
+9
+00:00:24,720 --> 00:00:25,830
+Let's remember.
+
+10
+00:00:25,880 --> 00:00:31,750
+A ratio stays the same when we multiply both parts by the same number.
+
+11
+00:00:31,800 --> 00:00:33,220
+Quick question.
+
+12
+00:00:33,270 --> 00:00:39,340
+Simplify 4 to 8.
+
+13
+00:00:39,390 --> 00:00:41,290
+1 to 2!
+
+14
+00:00:41,340 --> 00:00:47,070
+When two amounts are in direct proportion, if one doubles, the other doubles.
+
+15
+00:00:47,120 --> 00:00:50,020
+If one halves, the other halves.
+
+16
+00:00:50,070 --> 00:00:52,450
+12 cookies need 150 grams.
+
+17
+00:00:52,500 --> 00:00:54,320
+Halve it: 6 cookies.
+
+18
+00:00:54,370 --> 00:00:55,260
+Your turn.
+
+19
+00:00:55,310 --> 00:00:58,070
+How much butter for 6 cookies?
+
+20
+00:00:58,120 --> 00:01:01,990
+Pause the video and answer.
+
+21
+00:01:02,040 --> 00:01:03,210
+75 grams!
+
+22
+00:01:03,260 --> 00:01:05,380
+Half of 150.
+
+23
+00:01:05,430 --> 00:01:09,770
+A clever way: find the amount for 1, then multiply.
+
+24
+00:01:09,820 --> 00:01:10,630
+Your turn.
+
+25
+00:01:10,680 --> 00:01:12,690
+6 cookies need 75 grams.
+
+26
+00:01:12,740 --> 00:01:14,580
+How much for 1 cookie?
+
+27
+00:01:14,630 --> 00:01:18,300
+Pause the video and answer.
+
+28
+00:01:18,350 --> 00:01:22,800
+75 divided by 6 is 12 and a half grams!
+
+29
+00:01:22,850 --> 00:01:26,620
+Watch me find butter for 30 cookies.
+
+30
+00:01:26,670 --> 00:01:29,390
+1 cookie needs 12.5 grams.
+
+31
+00:01:29,440 --> 00:01:32,270
+Times 30 is 375 grams.
+
+32
+00:01:32,320 --> 00:01:34,110
+Let's think together.
+
+33
+00:01:34,160 --> 00:01:36,300
+4 pencils cost 2 dollars.
+
+34
+00:01:36,350 --> 00:01:38,740
+How much do 10 pencils cost?
+
+35
+00:01:38,790 --> 00:01:45,920
+Think with me: 1 pencil first.
+
+36
+00:01:45,970 --> 00:01:47,690
+5 dollars!
+
+37
+00:01:47,740 --> 00:01:48,540
+Your turn.
+
+38
+00:01:48,590 --> 00:01:50,250
+3 eggs make 2 cakes.
+
+39
+00:01:50,300 --> 00:01:52,460
+How many eggs for 6 cakes?
+
+40
+00:01:52,510 --> 00:01:56,160
+Pause the video and answer.
+
+41
+00:01:56,210 --> 00:01:56,340
+9!
+
+42
+00:01:56,390 --> 00:02:01,140
+6 cakes is 3 times as many, so 3 times 3 eggs.
+
+43
+00:02:01,190 --> 00:02:05,830
+Kiko said: 2 cakes need 3 eggs, so 4 cakes need 5 eggs.
+
+44
+00:02:05,880 --> 00:02:06,680
+I added 2.
+
+45
+00:02:06,730 --> 00:02:13,370
+Can you spot the mistake?
+
+46
+00:02:13,420 --> 00:02:16,290
+Double the cakes, double the eggs!
+
+47
+00:02:16,340 --> 00:02:18,560
+4 cakes need 6 eggs.
+
+48
+00:02:18,610 --> 00:02:25,370
+Chefs scale recipes up and down, and shoppers compare prices, using proportion.
+
+49
+00:02:25,420 --> 00:02:30,090
+So Jack needs 375 grams of butter for 30 cookies.
+
+50
+00:02:30,140 --> 00:02:31,700
+Party time!
+
+51
+00:02:31,750 --> 00:02:32,900
+Let's remember.
+
+52
+00:02:32,950 --> 00:02:38,310
+In direct proportion, both amounts change by the same factor.
+
+53
+00:02:38,360 --> 00:02:41,510
+Find the amount for 1, then multiply.
+
+54
+00:02:41,560 --> 00:02:48,510
+Well done, shining star! Now practise lesson 12.2 on Camday.

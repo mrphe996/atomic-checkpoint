@@ -1,0 +1,299 @@
+1
+00:00:00,600 --> 00:00:01,620
+You are a shining star!
+
+2
+00:00:01,670 --> 00:00:02,090
+I'm Polly.
+
+3
+00:00:02,140 --> 00:00:02,740
+Stage 4 Maths.
+
+4
+00:00:02,790 --> 00:00:04,450
+Lesson 2.1: Time.
+
+5
+00:00:04,500 --> 00:00:06,420
+In the kitchen, the oven clock says 18:30.
+
+6
+00:00:06,470 --> 00:00:08,100
+But the clock on the wall says 6:30.
+
+7
+00:00:08,150 --> 00:00:09,730
+And outside, it's dark.
+
+8
+00:00:09,780 --> 00:00:11,860
+Do the two clocks show the same time in the evening?
+
+9
+00:00:11,910 --> 00:00:14,830
+Pause the video and choose: yes or no.
+
+10
+00:00:14,880 --> 00:00:15,650
+Let's remember.
+
+11
+00:00:15,700 --> 00:00:17,310
+Half past 6 is 6:30.
+
+12
+00:00:17,360 --> 00:00:17,980
+Quick question.
+
+13
+00:00:18,030 --> 00:00:23,900
+How many minutes are in 1 hour?
+
+14
+00:00:23,950 --> 00:00:25,160
+60!
+
+15
+00:00:25,210 --> 00:00:27,990
+A 12-hour clock uses a.m. and p.m. a.m. is from midnight to midday.
+
+16
+00:00:28,040 --> 00:00:29,890
+p.m. is from midday to midnight.
+
+17
+00:00:29,940 --> 00:00:32,410
+A 24-hour clock counts the hours from 0 to 23.
+
+18
+00:00:32,460 --> 00:00:34,490
+For p.m. times, we add 12 to the hour.
+
+19
+00:00:34,540 --> 00:00:36,240
+So 6:30 p.m. is 18:30.
+
+20
+00:00:36,290 --> 00:00:36,760
+Your turn.
+
+21
+00:00:36,810 --> 00:00:38,550
+What is 11:45 p.m. in 24-hour time?
+
+22
+00:00:38,600 --> 00:00:41,340
+Pause the video and choose.
+
+23
+00:00:41,390 --> 00:00:41,920
+23:45!
+
+24
+00:00:41,970 --> 00:00:44,100
+11 plus 12 is 23.
+
+25
+00:00:44,150 --> 00:00:46,720
+To change a big unit into a smaller one, we multiply.
+
+26
+00:00:46,770 --> 00:00:48,310
+3 hours is 3 lots of 60 minutes.
+
+27
+00:00:48,360 --> 00:00:49,800
+That's 180 minutes.
+
+28
+00:00:49,850 --> 00:00:54,380
+And remember: 60 seconds is 1 minute, 24 hours is 1 day, and 7 days is 1 week.
+
+29
+00:00:54,430 --> 00:00:56,820
+Watch me change 9:05 p.m. into 24-hour time.
+
+30
+00:00:56,870 --> 00:00:58,750
+It's p.m., so I add 12 to the hour.
+
+31
+00:00:58,800 --> 00:00:59,640
+9 plus 12 is 21.
+
+32
+00:00:59,690 --> 00:01:00,960
+So it's 21:05.
+
+33
+00:01:01,010 --> 00:01:02,430
+And 14:40 the other way.
+
+34
+00:01:02,480 --> 00:01:04,760
+14 is more than 12, so I take away 12.
+
+35
+00:01:04,810 --> 00:01:06,040
+14 take away 12 is 2.
+
+36
+00:01:06,090 --> 00:01:07,450
+It's 2:40 p.m.
+
+37
+00:01:07,500 --> 00:01:10,770
+Let's work out how many minutes are in two and a half hours, together.
+
+38
+00:01:10,820 --> 00:01:11,820
+2 hours is 2 times 60.
+
+39
+00:01:11,870 --> 00:01:12,890
+That's 120.
+
+40
+00:01:12,940 --> 00:01:14,850
+Then half an hour more is 30 minutes.
+
+41
+00:01:14,900 --> 00:01:15,860
+What's 120 plus 30?
+
+42
+00:01:15,910 --> 00:01:21,150
+Think with me.
+
+43
+00:01:21,200 --> 00:01:23,090
+150 minutes!
+
+44
+00:01:23,140 --> 00:01:23,540
+Your turn.
+
+45
+00:01:23,590 --> 00:01:24,950
+How many minutes are in 3 hours?
+
+46
+00:01:25,000 --> 00:01:27,550
+Pause the video and choose.
+
+47
+00:01:27,600 --> 00:01:27,990
+180.
+
+48
+00:01:28,040 --> 00:01:29,770
+3 times 60.
+
+49
+00:01:29,820 --> 00:01:30,150
+One more.
+
+50
+00:01:30,200 --> 00:01:31,380
+How many days are in 3 weeks?
+
+51
+00:01:31,430 --> 00:01:43,320
+Pause here if you need more time.
+
+52
+00:01:43,370 --> 00:01:44,020
+21 days!
+
+53
+00:01:44,070 --> 00:01:45,430
+3 times 7.
+
+54
+00:01:45,480 --> 00:01:47,680
+Kiko changed 8:20 a.m. into 24-hour time.
+
+55
+00:01:47,730 --> 00:01:49,220
+He added 12 and wrote 20:20.
+
+56
+00:01:49,270 --> 00:01:55,140
+Can you spot the mistake?
+
+57
+00:01:55,190 --> 00:01:56,720
+We only add 12 for p.m. times!
+
+58
+00:01:56,770 --> 00:01:58,190
+8:20 a.m. is in the morning.
+
+59
+00:01:58,240 --> 00:01:59,480
+So it's 08:20.
+
+60
+00:01:59,530 --> 00:02:01,890
+Remember: only p.m. hours get 12 added.
+
+61
+00:02:01,940 --> 00:02:02,480
+Quick check.
+
+62
+00:02:02,530 --> 00:02:04,160
+What is 8:20 a.m. in 24-hour time?
+
+63
+00:02:04,210 --> 00:02:06,890
+Pause the video and choose.
+
+64
+00:02:06,940 --> 00:02:08,450
+08:20!
+
+65
+00:02:08,500 --> 00:02:12,980
+Train stations and airports use the 24-hour clock, so nobody mixes up morning and evening.
+
+66
+00:02:13,030 --> 00:02:15,050
+Lots of phones use it too!
+
+67
+00:02:15,100 --> 00:02:17,060
+So yes, both clocks show the same time.
+
+68
+00:02:17,110 --> 00:02:19,410
+18:30 is 6:30 p.m. Time for dinner!
+
+69
+00:02:19,460 --> 00:02:20,740
+Yum!
+
+70
+00:02:20,790 --> 00:02:21,340
+Let's remember.
+
+71
+00:02:21,390 --> 00:02:21,980
+a.m. is morning.
+
+72
+00:02:22,030 --> 00:02:23,740
+p.m. is afternoon and evening.
+
+73
+00:02:23,790 --> 00:02:26,360
+For 24-hour time, add 12 to p.m. hours.
+
+74
+00:02:26,410 --> 00:02:31,220
+60 seconds is a minute, 60 minutes is an hour, 24 hours is a day, and 7 days is a week.
+
+75
+00:02:31,270 --> 00:02:35,510
+Well done, shining star! Now practise lesson 2.1 on Camday.

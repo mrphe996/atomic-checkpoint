@@ -1,0 +1,307 @@
+1
+00:00:00,600 --> 00:00:01,630
+You are a shining star!
+
+2
+00:00:01,680 --> 00:00:02,100
+I'm Polly.
+
+3
+00:00:02,150 --> 00:00:02,750
+Stage 4 Maths.
+
+4
+00:00:02,800 --> 00:00:05,520
+Lesson 15.2: Working with special numbers.
+
+5
+00:00:05,570 --> 00:00:07,700
+A builder makes square patios from square tiles.
+
+6
+00:00:07,750 --> 00:00:08,700
+The first uses 1 tile.
+
+7
+00:00:08,750 --> 00:00:09,700
+The next uses 4 tiles.
+
+8
+00:00:09,750 --> 00:00:10,840
+Then 9 tiles.
+
+9
+00:00:10,890 --> 00:00:12,530
+How many tiles will the next patio use?
+
+10
+00:00:12,580 --> 00:00:15,100
+Pause the video and choose.
+
+11
+00:00:15,150 --> 00:00:15,980
+Let's remember.
+
+12
+00:00:16,030 --> 00:00:17,410
+3 times 3 is 9.
+
+13
+00:00:17,460 --> 00:00:18,240
+Quick question.
+
+14
+00:00:18,290 --> 00:00:23,780
+What is 4 times 4?
+
+15
+00:00:23,830 --> 00:00:25,440
+16!
+
+16
+00:00:25,490 --> 00:00:27,680
+A square number is a number multiplied by itself.
+
+17
+00:00:27,730 --> 00:00:28,870
+It makes a square pattern.
+
+18
+00:00:28,920 --> 00:00:29,600
+4 times 4 is 16.
+
+19
+00:00:29,650 --> 00:00:31,160
+That's the next patio!
+
+20
+00:00:31,210 --> 00:00:36,920
+The square numbers up to 100 are 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100.
+
+21
+00:00:36,970 --> 00:00:37,380
+Your turn.
+
+22
+00:00:37,430 --> 00:00:39,180
+A chessboard is 8 squares by 8 squares.
+
+23
+00:00:39,230 --> 00:00:40,010
+What is 8 times 8?
+
+24
+00:00:40,060 --> 00:00:42,660
+Pause the video and answer.
+
+25
+00:00:42,710 --> 00:00:44,360
+64!
+
+26
+00:00:44,410 --> 00:00:47,090
+Multiples of 4 are 4, 8, 12, 16, 20, 24.
+
+27
+00:00:47,140 --> 00:00:49,890
+Multiples of 6 are 6, 12, 18, 24.
+
+28
+00:00:49,940 --> 00:00:52,390
+Numbers in both lists are common multiples: 12, and 24.
+
+29
+00:00:52,440 --> 00:00:54,900
+They're useful when things repeat together.
+
+30
+00:00:54,950 --> 00:00:55,400
+Watch me.
+
+31
+00:00:55,450 --> 00:00:56,630
+Is 36 a square number?
+
+32
+00:00:56,680 --> 00:00:57,520
+6 times 6 is 36.
+
+33
+00:00:57,570 --> 00:00:58,290
+Yes!
+
+34
+00:00:58,340 --> 00:00:59,550
+Is 20 a square number?
+
+35
+00:00:59,600 --> 00:01:01,680
+4 times 4 is 16, and 5 times 5 is 25.
+
+36
+00:01:01,730 --> 00:01:02,650
+20 is in between.
+
+37
+00:01:02,700 --> 00:01:03,550
+So no!
+
+38
+00:01:03,600 --> 00:01:06,470
+Let's find the first common multiple of 3 and 5 together.
+
+39
+00:01:06,520 --> 00:01:08,110
+Multiples of 3: 3, 6, 9, 12, 15.
+
+40
+00:01:08,160 --> 00:01:09,440
+Multiples of 5: 5, 10, 15.
+
+41
+00:01:09,490 --> 00:01:10,310
+Which is in both?
+
+42
+00:01:10,360 --> 00:01:15,580
+Think with me.
+
+43
+00:01:15,630 --> 00:01:17,000
+15!
+
+44
+00:01:17,050 --> 00:01:17,440
+Your turn.
+
+45
+00:01:17,490 --> 00:01:19,440
+What is the first common multiple of 3 and 5?
+
+46
+00:01:19,490 --> 00:01:22,040
+Pause the video and choose.
+
+47
+00:01:22,090 --> 00:01:23,760
+15.
+
+48
+00:01:23,810 --> 00:01:24,150
+One more.
+
+49
+00:01:24,200 --> 00:01:25,370
+Bus A comes every 4 minutes.
+
+50
+00:01:25,420 --> 00:01:26,590
+Bus B comes every 6 minutes.
+
+51
+00:01:26,640 --> 00:01:27,630
+Both leave at 9 o'clock.
+
+52
+00:01:27,680 --> 00:01:28,900
+When are they together again?
+
+53
+00:01:28,950 --> 00:01:40,890
+Pause here if you need more time.
+
+54
+00:01:40,940 --> 00:01:41,340
+At 9:12!
+
+55
+00:01:41,390 --> 00:01:44,360
+12 is the first common multiple of 4 and 6.
+
+56
+00:01:44,410 --> 00:01:45,910
+Kiko worked out the square of 7.
+
+57
+00:01:45,960 --> 00:01:47,260
+He did 7 plus 7, and got 14.
+
+58
+00:01:47,310 --> 00:01:53,010
+Can you spot the mistake?
+
+59
+00:01:53,060 --> 00:01:55,320
+Squaring means multiplying a number by itself!
+
+60
+00:01:55,370 --> 00:01:56,680
+7 times 7 is 49.
+
+61
+00:01:56,730 --> 00:01:59,610
+Remember: square means the number times the same number.
+
+62
+00:01:59,660 --> 00:02:00,120
+Quick check.
+
+63
+00:02:00,170 --> 00:02:01,150
+What is the square of 7?
+
+64
+00:02:01,200 --> 00:02:03,700
+Pause the video and choose.
+
+65
+00:02:03,750 --> 00:02:05,220
+49!
+
+66
+00:02:05,270 --> 00:02:07,010
+A chessboard has 8 times 8 squares.
+
+67
+00:02:07,060 --> 00:02:08,070
+That's 64!
+
+68
+00:02:08,120 --> 00:02:11,020
+And traffic lights and buses repeat on common multiples.
+
+69
+00:02:11,070 --> 00:02:12,890
+So the next patio uses 16 tiles.
+
+70
+00:02:12,940 --> 00:02:13,470
+4 times 4.
+
+71
+00:02:13,520 --> 00:02:15,010
+Then 25, then 36!
+
+72
+00:02:15,060 --> 00:02:17,140
+Square patios everywhere!
+
+73
+00:02:17,190 --> 00:02:18,140
+Let's remember.
+
+74
+00:02:18,190 --> 00:02:22,240
+Square numbers: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.
+
+75
+00:02:22,290 --> 00:02:24,650
+Multiples are the numbers in a times table.
+
+76
+00:02:24,700 --> 00:02:27,000
+Common multiples are in both lists.
+
+77
+00:02:27,050 --> 00:02:31,390
+Well done, shining star! Now practise lesson 15.2 on Camday.

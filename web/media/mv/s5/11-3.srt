@@ -1,0 +1,303 @@
+1
+00:00:00,600 --> 00:00:03,110
+You are a shining star!
+
+2
+00:00:03,160 --> 00:00:04,000
+I'm Zib.
+
+3
+00:00:04,050 --> 00:00:05,550
+Stage 5 Maths.
+
+4
+00:00:05,600 --> 00:00:10,240
+Lesson 11.3: Tests of divisibility.
+
+5
+00:00:10,290 --> 00:00:12,350
+Leo has 350 sweets.
+
+6
+00:00:12,400 --> 00:00:19,570
+He wants to share them into bags of 25, with none left over.
+
+7
+00:00:19,620 --> 00:00:20,230
+Can he?
+
+8
+00:00:20,280 --> 00:00:24,180
+Pause the video and choose.
+
+9
+00:00:24,230 --> 00:00:25,570
+Let's remember.
+
+10
+00:00:25,620 --> 00:00:28,810
+Multiples of 5 end in 0 or 5.
+
+11
+00:00:28,860 --> 00:00:30,290
+Quick question.
+
+12
+00:00:30,340 --> 00:00:37,020
+Is 85 a multiple of 5?
+
+13
+00:00:37,070 --> 00:00:37,460
+Yes!
+
+14
+00:00:37,510 --> 00:00:39,460
+It ends in 5.
+
+15
+00:00:39,510 --> 00:00:42,010
+Here are some quick tests.
+
+16
+00:00:42,060 --> 00:00:45,850
+Divisible by 2: the last digit is even.
+
+17
+00:00:45,900 --> 00:00:49,590
+By 4: the last two digits divide by 4.
+
+18
+00:00:49,640 --> 00:00:51,950
+By 5: it ends in 0 or 5.
+
+19
+00:00:52,000 --> 00:00:54,470
+By 10: it ends in 0.
+
+20
+00:00:54,520 --> 00:01:00,550
+By 25: it ends in 00, 25, 50 or 75.
+
+21
+00:01:00,600 --> 00:01:05,230
+By 50: it ends in 00 or 50.
+
+22
+00:01:05,280 --> 00:01:09,740
+And by 100: it ends in 00.
+
+23
+00:01:09,790 --> 00:01:16,540
+350 ends in 50, so it divides by 25!
+
+24
+00:01:16,590 --> 00:01:17,680
+Your turn.
+
+25
+00:01:17,730 --> 00:01:20,190
+Is 538 divisible by 2?
+
+26
+00:01:20,240 --> 00:01:24,670
+Pause the video and choose.
+
+27
+00:01:24,720 --> 00:01:25,280
+Yes!
+
+28
+00:01:25,330 --> 00:01:27,350
+8 is even.
+
+29
+00:01:27,400 --> 00:01:31,450
+100 divides by 4, 25, 50 and 100.
+
+30
+00:01:31,500 --> 00:01:37,720
+So for those, only the last two digits matter.
+
+31
+00:01:37,770 --> 00:01:40,250
+10 divides by 2, 5 and 10.
+
+32
+00:01:40,300 --> 00:01:44,890
+So for those, only the last digit matters.
+
+33
+00:01:44,940 --> 00:01:47,970
+Watch me test 716 for 4.
+
+34
+00:01:48,020 --> 00:01:52,970
+I only look at the last two digits: 16.
+
+35
+00:01:53,020 --> 00:01:55,670
+16 divided by 4 is 4.
+
+36
+00:01:55,720 --> 00:01:59,430
+So 716 is divisible by 4!
+
+37
+00:01:59,480 --> 00:02:02,860
+Let's test 1250 for 50 together.
+
+38
+00:02:02,910 --> 00:02:05,760
+The last two digits are 50.
+
+39
+00:02:05,810 --> 00:02:08,870
+Does it pass the test for 50?
+
+40
+00:02:08,920 --> 00:02:14,920
+Think with me.
+
+41
+00:02:14,970 --> 00:02:16,240
+Yes!
+
+42
+00:02:16,290 --> 00:02:17,480
+Your turn.
+
+43
+00:02:17,530 --> 00:02:20,340
+Is 1318 divisible by 4?
+
+44
+00:02:20,390 --> 00:02:25,090
+Pause the video and choose.
+
+45
+00:02:25,140 --> 00:02:25,360
+No.
+
+46
+00:02:25,410 --> 00:02:27,970
+18 doesn't divide by 4.
+
+47
+00:02:28,020 --> 00:02:28,910
+One more.
+
+48
+00:02:28,960 --> 00:02:31,200
+Is 724 divisible by 4?
+
+49
+00:02:31,250 --> 00:02:45,200
+Pause here if you need more time.
+
+50
+00:02:45,250 --> 00:02:45,790
+Yes!
+
+51
+00:02:45,840 --> 00:02:49,440
+24 divided by 4 is 6.
+
+52
+00:02:49,490 --> 00:02:51,480
+Kiko tested 316 for 4.
+
+53
+00:02:51,530 --> 00:02:55,560
+He looked at the last digit, 6, and said no.
+
+54
+00:02:55,610 --> 00:03:02,430
+Can you spot the mistake?
+
+55
+00:03:02,480 --> 00:03:06,370
+For 4, check the last two digits!
+
+56
+00:03:06,420 --> 00:03:08,870
+16 divided by 4 is 4.
+
+57
+00:03:08,920 --> 00:03:12,410
+So 316 is divisible by 4.
+
+58
+00:03:12,460 --> 00:03:19,860
+Remember: for 4, 25, 50 and 100, check the last two digits.
+
+59
+00:03:19,910 --> 00:03:21,090
+Quick check.
+
+60
+00:03:21,140 --> 00:03:23,530
+Is 640 divisible by 100?
+
+61
+00:03:23,580 --> 00:03:27,690
+Pause the video and choose.
+
+62
+00:03:27,740 --> 00:03:28,060
+No!
+
+63
+00:03:28,110 --> 00:03:31,230
+It doesn't end in 00.
+
+64
+00:03:31,280 --> 00:03:37,350
+Shops pack things in 2s, 4s, 10s and 25s.
+
+65
+00:03:37,400 --> 00:03:42,430
+Can 75 cents be paid with 25 cent coins?
+
+66
+00:03:42,480 --> 00:03:44,210
+It ends in 75.
+
+67
+00:03:44,260 --> 00:03:46,410
+Yes: 3 coins!
+
+68
+00:03:46,460 --> 00:03:48,560
+So 350 ends in 50.
+
+69
+00:03:48,610 --> 00:03:54,720
+It divides by 25: 14 bags, with none left over!
+
+70
+00:03:54,770 --> 00:03:56,110
+Party time!
+
+71
+00:03:56,160 --> 00:03:57,550
+Let's remember.
+
+72
+00:03:57,600 --> 00:04:01,750
+For 2, 5 and 10, check the last digit.
+
+73
+00:04:01,800 --> 00:04:08,100
+For 4, 25, 50 and 100, check the last two digits.
+
+74
+00:04:08,150 --> 00:04:11,500
+The tests work because of 10 and 100.
+
+75
+00:04:11,550 --> 00:04:13,590
+No dividing needed!
+
+76
+00:04:13,640 --> 00:04:21,110
+Well done, shining star! Now practise lesson 11.3 on Camday.

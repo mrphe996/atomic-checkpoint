@@ -1,0 +1,291 @@
+1
+00:00:00,600 --> 00:00:01,620
+You are a shining star!
+
+2
+00:00:01,670 --> 00:00:02,090
+I'm Polly.
+
+3
+00:00:02,140 --> 00:00:02,740
+Stage 4 Maths.
+
+4
+00:00:02,790 --> 00:00:05,450
+Lesson 12.1: The properties of 3D shapes.
+
+5
+00:00:05,500 --> 00:00:06,560
+Your lunch box is a cuboid.
+
+6
+00:00:06,610 --> 00:00:07,750
+Your drink can is a cylinder.
+
+7
+00:00:07,800 --> 00:00:09,450
+And your orange is a sphere.
+
+8
+00:00:09,500 --> 00:00:10,240
+Which one can roll?
+
+9
+00:00:10,290 --> 00:00:11,450
+The orange, or the lunch box?
+
+10
+00:00:11,500 --> 00:00:13,970
+Pause the video and choose.
+
+11
+00:00:14,020 --> 00:00:14,650
+Let's remember.
+
+12
+00:00:14,700 --> 00:00:16,450
+A square has 4 equal sides.
+
+13
+00:00:16,500 --> 00:00:17,090
+Quick question.
+
+14
+00:00:17,140 --> 00:00:23,240
+How many sides does a rectangle have?
+
+15
+00:00:23,290 --> 00:00:24,510
+4!
+
+16
+00:00:24,560 --> 00:00:25,920
+A face is a flat or curved surface.
+
+17
+00:00:25,970 --> 00:00:27,220
+An edge is where two faces meet.
+
+18
+00:00:27,270 --> 00:00:28,070
+A vertex is a corner.
+
+19
+00:00:28,120 --> 00:00:29,910
+We say one vertex, two vertices.
+
+20
+00:00:29,960 --> 00:00:32,900
+A cuboid has 6 faces, 12 edges, and 8 vertices.
+
+21
+00:00:32,950 --> 00:00:33,320
+Your turn.
+
+22
+00:00:33,370 --> 00:00:34,760
+How many faces does a cuboid have?
+
+23
+00:00:34,810 --> 00:00:37,300
+Pause the video and choose.
+
+24
+00:00:37,350 --> 00:00:37,390
+6!
+
+25
+00:00:37,440 --> 00:00:40,020
+Front and back, top and bottom, and two sides.
+
+26
+00:00:40,070 --> 00:00:41,480
+Here are some common 3D shapes.
+
+27
+00:00:41,530 --> 00:00:45,010
+A cube and a cuboid both have 6 faces, 12 edges and 8 vertices.
+
+28
+00:00:45,060 --> 00:00:46,450
+Shapes with flat faces can stack.
+
+29
+00:00:46,500 --> 00:00:48,470
+Shapes with curved faces can roll!
+
+30
+00:00:48,520 --> 00:00:50,670
+Watch me count the faces of a square-based pyramid.
+
+31
+00:00:50,720 --> 00:00:51,570
+It has 1 square base.
+
+32
+00:00:51,620 --> 00:00:52,990
+And 4 triangles around the sides.
+
+33
+00:00:53,040 --> 00:00:54,190
+That's 5 faces.
+
+34
+00:00:54,240 --> 00:00:57,260
+And a triangular prism has 3 edges on each end, and 3 joining them.
+
+35
+00:00:57,310 --> 00:00:58,180
+9 edges!
+
+36
+00:00:58,230 --> 00:00:59,220
+Let's sort these together.
+
+37
+00:00:59,270 --> 00:01:00,500
+A cube, a sphere and a cylinder.
+
+38
+00:01:00,550 --> 00:01:01,310
+Which ones can roll?
+
+39
+00:01:01,360 --> 00:01:06,420
+Think with me.
+
+40
+00:01:06,470 --> 00:01:07,620
+The sphere and the cylinder!
+
+41
+00:01:07,670 --> 00:01:09,150
+They have curved faces.
+
+42
+00:01:09,200 --> 00:01:09,580
+Your turn.
+
+43
+00:01:09,630 --> 00:01:11,630
+How many faces does a square-based pyramid have?
+
+44
+00:01:11,680 --> 00:01:14,190
+Pause the video and choose.
+
+45
+00:01:14,240 --> 00:01:15,520
+5.
+
+46
+00:01:15,570 --> 00:01:15,890
+One more.
+
+47
+00:01:15,940 --> 00:01:17,280
+How many edges does a cuboid have?
+
+48
+00:01:17,330 --> 00:01:29,180
+Pause here if you need more time.
+
+49
+00:01:29,230 --> 00:01:29,340
+12!
+
+50
+00:01:29,390 --> 00:01:32,500
+4 on the front, 4 on the back, and 4 joining them.
+
+51
+00:01:32,550 --> 00:01:33,970
+Kiko counted the faces on a cube.
+
+52
+00:01:34,020 --> 00:01:34,450
+He said 12.
+
+53
+00:01:34,500 --> 00:01:40,120
+Can you spot the mistake?
+
+54
+00:01:40,170 --> 00:01:41,240
+12 is the number of edges!
+
+55
+00:01:41,290 --> 00:01:42,140
+The cube has 6 faces.
+
+56
+00:01:42,190 --> 00:01:45,480
+A face is a surface, an edge is a line, and a vertex is a corner.
+
+57
+00:01:45,530 --> 00:01:48,480
+Remember: face is a surface, edge is a line, vertex is a corner.
+
+58
+00:01:48,530 --> 00:01:48,990
+Quick check.
+
+59
+00:01:49,040 --> 00:01:50,350
+How many faces does a cube have?
+
+60
+00:01:50,400 --> 00:01:52,890
+Pause the video and choose.
+
+61
+00:01:52,940 --> 00:01:54,200
+6!
+
+62
+00:01:54,250 --> 00:01:56,930
+Boxes are cuboids, so they stack neatly in a lorry.
+
+63
+00:01:56,980 --> 00:01:57,880
+And cans are cylinders.
+
+64
+00:01:57,930 --> 00:01:59,780
+They're strong, and easy to hold.
+
+65
+00:01:59,830 --> 00:02:01,150
+So the orange, a sphere, can roll.
+
+66
+00:02:01,200 --> 00:02:03,260
+The lunch box, a cuboid, stacks neatly.
+
+67
+00:02:03,310 --> 00:02:04,780
+Time to eat!
+
+68
+00:02:04,830 --> 00:02:05,460
+Let's remember.
+
+69
+00:02:05,510 --> 00:02:07,190
+Faces, edges and vertices.
+
+70
+00:02:07,240 --> 00:02:10,600
+A cube and a cuboid have 6 faces, 12 edges and 8 vertices.
+
+71
+00:02:10,650 --> 00:02:11,550
+Curved faces roll.
+
+72
+00:02:11,600 --> 00:02:13,000
+Flat faces stack.
+
+73
+00:02:13,050 --> 00:02:17,430
+Well done, shining star! Now practise lesson 12.1 on Camday.

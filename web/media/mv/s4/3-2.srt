@@ -1,0 +1,363 @@
+1
+00:00:00,600 --> 00:00:01,590
+You are a shining star!
+
+2
+00:00:01,640 --> 00:00:02,040
+I'm Polly.
+
+3
+00:00:02,090 --> 00:00:02,670
+Stage 4 Maths.
+
+4
+00:00:02,720 --> 00:00:05,900
+Lesson 3.2: Addition and subtraction of whole numbers.
+
+5
+00:00:05,950 --> 00:00:09,410
+A library has 486 picture books, and 357 story books.
+
+6
+00:00:09,460 --> 00:00:11,120
+How many books are there altogether?
+
+7
+00:00:11,170 --> 00:00:11,880
+First, estimate.
+
+8
+00:00:11,930 --> 00:00:13,490
+Round them to the nearest hundred.
+
+9
+00:00:13,540 --> 00:00:14,490
+What is 500 plus 400?
+
+10
+00:00:14,540 --> 00:00:17,170
+Pause the video and choose.
+
+11
+00:00:17,220 --> 00:00:18,030
+Let's remember.
+
+12
+00:00:18,080 --> 00:00:19,190
+486 is close to 500.
+
+13
+00:00:19,240 --> 00:00:20,900
+It rounds up to 500.
+
+14
+00:00:20,950 --> 00:00:21,640
+Quick question.
+
+15
+00:00:21,690 --> 00:00:27,980
+What is 357, to the nearest hundred?
+
+16
+00:00:28,030 --> 00:00:28,300
+400!
+
+17
+00:00:28,350 --> 00:00:31,510
+357 is closer to 400 than to 300.
+
+18
+00:00:31,560 --> 00:00:33,360
+Now we add in columns, from the ones.
+
+19
+00:00:33,410 --> 00:00:34,110
+6 plus 7 is 13.
+
+20
+00:00:34,160 --> 00:00:35,510
+Write 3, carry 1.
+
+21
+00:00:35,560 --> 00:00:37,110
+Tens: 8 plus 5 plus 1 is 14.
+
+22
+00:00:37,160 --> 00:00:38,080
+Write 4, carry 1.
+
+23
+00:00:38,130 --> 00:00:40,410
+Hundreds: 4 plus 3 plus 1 is 8.
+
+24
+00:00:40,460 --> 00:00:40,960
+Your turn.
+
+25
+00:00:41,010 --> 00:00:42,110
+What is 486 plus 357?
+
+26
+00:00:42,160 --> 00:00:44,990
+Pause the video and choose.
+
+27
+00:00:45,040 --> 00:00:45,230
+843!
+
+28
+00:00:45,280 --> 00:00:47,980
+That's close to our estimate of 900.
+
+29
+00:00:48,030 --> 00:00:49,350
+129 books are out on loan.
+
+30
+00:00:49,400 --> 00:00:50,820
+How many are on the shelves?
+
+31
+00:00:50,870 --> 00:00:51,770
+843 take away 129.
+
+32
+00:00:51,820 --> 00:00:52,830
+Ones: 3 take away 9?
+
+33
+00:00:52,880 --> 00:00:53,300
+We can't!
+
+34
+00:00:53,350 --> 00:00:54,410
+So we exchange a ten.
+
+35
+00:00:54,460 --> 00:00:56,010
+13 take away 9 is 4.
+
+36
+00:00:56,060 --> 00:00:57,320
+Tens: 3 take away 2 is 1.
+
+37
+00:00:57,370 --> 00:00:58,850
+Hundreds: 8 take away 1 is 7.
+
+38
+00:00:58,900 --> 00:01:01,080
+So 714 books are on the shelves!
+
+39
+00:01:01,130 --> 00:01:02,580
+Watch me do 500 take away 163.
+
+40
+00:01:02,630 --> 00:01:04,480
+There are no tens or ones to exchange!
+
+41
+00:01:04,530 --> 00:01:07,430
+So I exchange 1 hundred into 9 tens and 10 ones.
+
+42
+00:01:07,480 --> 00:01:08,610
+10 take away 3 is 7.
+
+43
+00:01:08,660 --> 00:01:09,720
+9 take away 6 is 3.
+
+44
+00:01:09,770 --> 00:01:10,830
+4 take away 1 is 3.
+
+45
+00:01:10,880 --> 00:01:12,440
+The answer is 337.
+
+46
+00:01:12,490 --> 00:01:14,720
+Let's add 399 plus 245 together.
+
+47
+00:01:14,770 --> 00:01:16,000
+399 is nearly 400.
+
+48
+00:01:16,050 --> 00:01:17,570
+So we do 400 plus 245.
+
+49
+00:01:17,620 --> 00:01:18,900
+That's 645.
+
+50
+00:01:18,950 --> 00:01:19,920
+But we added 1 too many.
+
+51
+00:01:19,970 --> 00:01:20,800
+So what do we do now?
+
+52
+00:01:20,850 --> 00:01:25,940
+Think with me.
+
+53
+00:01:25,990 --> 00:01:26,790
+Take away 1!
+
+54
+00:01:26,840 --> 00:01:28,960
+645 take away 1 is 644.
+
+55
+00:01:29,010 --> 00:01:29,500
+Your turn.
+
+56
+00:01:29,550 --> 00:01:30,900
+What is 652 take away 317?
+
+57
+00:01:30,950 --> 00:01:33,760
+Pause the video and choose.
+
+58
+00:01:33,810 --> 00:01:33,980
+335.
+
+59
+00:01:34,030 --> 00:01:37,350
+Ones: 12 take away 7 is 5, after we exchange a ten.
+
+60
+00:01:37,400 --> 00:01:37,810
+One more.
+
+61
+00:01:37,860 --> 00:01:38,890
+What is 268 plus 145?
+
+62
+00:01:38,940 --> 00:01:51,130
+Pause here if you need more time.
+
+63
+00:01:51,180 --> 00:01:52,810
+413!
+
+64
+00:01:52,860 --> 00:01:54,250
+Kiko did 652 take away 317.
+
+65
+00:01:54,300 --> 00:01:56,710
+In the ones, he did 7 take away 2, which is 5.
+
+66
+00:01:56,760 --> 00:01:57,300
+He got 345.
+
+67
+00:01:57,350 --> 00:02:03,190
+Can you spot the mistake?
+
+68
+00:02:03,240 --> 00:02:04,800
+It's always top take away bottom!
+
+69
+00:02:04,850 --> 00:02:05,480
+2 take away 7?
+
+70
+00:02:05,530 --> 00:02:06,350
+We exchange a ten.
+
+71
+00:02:06,400 --> 00:02:09,130
+12 take away 7 is 5, and then the tens are 4 take away 1.
+
+72
+00:02:09,180 --> 00:02:10,700
+So the answer is 335.
+
+73
+00:02:10,750 --> 00:02:11,970
+Remember: top take away bottom.
+
+74
+00:02:12,020 --> 00:02:13,590
+Exchange when you need to.
+
+75
+00:02:13,640 --> 00:02:14,220
+Quick check.
+
+76
+00:02:14,270 --> 00:02:15,580
+What is 500 take away 163?
+
+77
+00:02:15,630 --> 00:02:18,400
+Pause the video and choose.
+
+78
+00:02:18,450 --> 00:02:20,260
+337!
+
+79
+00:02:20,310 --> 00:02:21,640
+Shops count their stock.
+
+80
+00:02:21,690 --> 00:02:23,660
+A shop had 250 apples and sold 136.
+
+81
+00:02:23,710 --> 00:02:25,130
+That leaves 114.
+
+82
+00:02:25,180 --> 00:02:28,700
+And on a trip, we add the distances: 128 kilometres, then 245 more.
+
+83
+00:02:28,750 --> 00:02:30,430
+That's 373 kilometres!
+
+84
+00:02:30,480 --> 00:02:34,130
+So the library owns 843 books, and 714 are on the shelves.
+
+85
+00:02:34,180 --> 00:02:35,940
+Time to read!
+
+86
+00:02:35,990 --> 00:02:36,550
+Let's remember.
+
+87
+00:02:36,600 --> 00:02:38,930
+Estimate first, and line up the place values.
+
+88
+00:02:38,980 --> 00:02:39,780
+Carry when you add.
+
+89
+00:02:39,830 --> 00:02:41,530
+Exchange when you subtract.
+
+90
+00:02:41,580 --> 00:02:43,550
+And check with the inverse.
+
+91
+00:02:43,600 --> 00:02:47,910
+Well done, shining star! Now practise lesson 3.2 on Camday.

@@ -1,0 +1,175 @@
+1
+00:00:00,600 --> 00:00:01,590
+You are a shining star!
+
+2
+00:00:01,640 --> 00:00:02,450
+I'm Captain Shelly.
+
+3
+00:00:02,500 --> 00:00:03,170
+Stage 4 Science.
+
+4
+00:00:03,220 --> 00:00:06,050
+Lesson 6.5: Changing the number of components.
+
+5
+00:00:06,100 --> 00:00:07,050
+Kai's torch is very dim.
+
+6
+00:00:07,100 --> 00:00:08,730
+He can hardly see the path.
+
+7
+00:00:08,780 --> 00:00:09,900
+How can he make it brighter?
+
+8
+00:00:09,950 --> 00:00:11,070
+Let's find out.
+
+9
+00:00:11,120 --> 00:00:11,680
+Let's remember.
+
+10
+00:00:11,730 --> 00:00:13,740
+A switch can open or close a circuit.
+
+11
+00:00:13,790 --> 00:00:14,370
+Quick question.
+
+12
+00:00:14,420 --> 00:00:19,200
+Is a closed switch on, or off?
+
+13
+00:00:19,250 --> 00:00:20,400
+On!
+
+14
+00:00:20,450 --> 00:00:23,100
+A battery, a bulb, a buzzer and a switch are all parts of a circuit.
+
+15
+00:00:23,150 --> 00:00:25,200
+We have a special name for these parts.
+
+16
+00:00:25,250 --> 00:00:25,630
+Your turn.
+
+17
+00:00:25,680 --> 00:00:27,300
+What do we call the parts of a circuit?
+
+18
+00:00:27,350 --> 00:00:29,860
+Pause the video and choose.
+
+19
+00:00:29,910 --> 00:00:31,280
+Components!
+
+20
+00:00:31,330 --> 00:00:32,700
+Add a second bulb to the same loop.
+
+21
+00:00:32,750 --> 00:00:35,410
+Both bulbs share the battery, so each bulb is dimmer.
+
+22
+00:00:35,460 --> 00:00:37,320
+Watch me add a buzzer and one bulb to a circuit.
+
+23
+00:00:37,370 --> 00:00:38,800
+The buzzer buzzes and the bulb glows.
+
+24
+00:00:38,850 --> 00:00:41,190
+I add a second buzzer: both buzz more quietly!
+
+25
+00:00:41,240 --> 00:00:42,070
+Let's think together.
+
+26
+00:00:42,120 --> 00:00:43,310
+Three bulbs share one battery.
+
+27
+00:00:43,360 --> 00:00:45,310
+Will they be brighter, or dimmer, than one bulb?
+
+28
+00:00:45,360 --> 00:00:49,440
+Think with me.
+
+29
+00:00:49,490 --> 00:00:50,600
+Dimmer!
+
+30
+00:00:50,650 --> 00:00:51,020
+Your turn.
+
+31
+00:00:51,070 --> 00:00:53,210
+What happens to the bulb if you add another battery?
+
+32
+00:00:53,260 --> 00:00:55,760
+Pause the video and choose.
+
+33
+00:00:55,810 --> 00:00:57,680
+It gets brighter!
+
+34
+00:00:57,730 --> 00:01:00,220
+Kiko said: more bulbs on one battery makes each one brighter.
+
+35
+00:01:00,270 --> 00:01:04,810
+Can you spot the mistake?
+
+36
+00:01:04,860 --> 00:01:07,560
+The bulbs share the battery, so each one gets dimmer!
+
+37
+00:01:07,610 --> 00:01:10,560
+Big torches hold more batteries, so their beam is brighter.
+
+38
+00:01:10,610 --> 00:01:12,050
+So Kai's torch got a second battery.
+
+39
+00:01:12,100 --> 00:01:14,660
+The bulb shines brighter, and he can see the path!
+
+40
+00:01:14,710 --> 00:01:15,260
+Let's remember.
+
+41
+00:01:15,310 --> 00:01:17,310
+Components are the parts of a circuit.
+
+42
+00:01:17,360 --> 00:01:18,380
+More batteries: brighter.
+
+43
+00:01:18,430 --> 00:01:19,740
+More bulbs: dimmer.
+
+44
+00:01:19,790 --> 00:01:24,070
+Well done, shining star! Now practise lesson 6.5 on Camday.
