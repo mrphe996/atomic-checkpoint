@@ -1,0 +1,287 @@
+1
+00:00:00,600 --> 00:00:03,020
+You are a shining star!
+
+2
+00:00:03,070 --> 00:00:03,880
+I'm Zib.
+
+3
+00:00:03,930 --> 00:00:05,390
+Stage 5 Maths.
+
+4
+00:00:05,440 --> 00:00:10,380
+Lesson 7.3: Equivalence and comparison.
+
+5
+00:00:10,430 --> 00:00:12,900
+Two glasses are the same size.
+
+6
+00:00:12,950 --> 00:00:14,660
+One is 3 fifths full.
+
+7
+00:00:14,710 --> 00:00:17,480
+The other is 7 tenths full.
+
+8
+00:00:17,530 --> 00:00:19,010
+Which has more juice?
+
+9
+00:00:19,060 --> 00:00:22,390
+Pause the video and choose.
+
+10
+00:00:22,440 --> 00:00:23,840
+Let's remember.
+
+11
+00:00:23,890 --> 00:00:27,580
+3 fifths is the same as 6 tenths.
+
+12
+00:00:27,630 --> 00:00:29,060
+Quick question.
+
+13
+00:00:29,110 --> 00:00:36,770
+3 fifths equals how many tenths?
+
+14
+00:00:36,820 --> 00:00:38,120
+6!
+
+15
+00:00:38,170 --> 00:00:42,520
+To compare, change to the same denominator.
+
+16
+00:00:42,570 --> 00:00:45,480
+Then compare the top numbers.
+
+17
+00:00:45,530 --> 00:00:47,630
+3 fifths is 6 tenths.
+
+18
+00:00:47,680 --> 00:00:50,800
+6 tenths is less than 7 tenths.
+
+19
+00:00:50,850 --> 00:00:54,310
+So the second glass has more!
+
+20
+00:00:54,360 --> 00:00:59,890
+With the same top number, a bigger bottom number means smaller pieces.
+
+21
+00:00:59,940 --> 00:01:03,310
+So 1 third is bigger than 1 quarter.
+
+22
+00:01:03,360 --> 00:01:04,300
+Your turn.
+
+23
+00:01:04,350 --> 00:01:08,140
+Which is bigger: 1 third, or 1 quarter?
+
+24
+00:01:08,190 --> 00:01:12,200
+Pause the video and choose.
+
+25
+00:01:12,250 --> 00:01:13,560
+1 third!
+
+26
+00:01:13,610 --> 00:01:19,320
+Compare decimals place by place from the left.
+
+27
+00:01:19,370 --> 00:01:20,950
+0.62 and 0.6.
+
+28
+00:01:21,000 --> 00:01:23,700
+The tenths are both 6.
+
+29
+00:01:23,750 --> 00:01:27,830
+The hundredths: 2 is more than 0.
+
+30
+00:01:27,880 --> 00:01:30,640
+So 0.62 is bigger.
+
+31
+00:01:30,690 --> 00:01:36,350
+To compare a fraction and a decimal, change them to the same form.
+
+32
+00:01:36,400 --> 00:01:38,280
+One half is 0.5.
+
+33
+00:01:38,330 --> 00:01:42,770
+Watch me order one half, 2 fifths, and 7 tenths.
+
+34
+00:01:42,820 --> 00:01:48,750
+I change them all to tenths: 5 tenths, 4 tenths, 7 tenths.
+
+35
+00:01:48,800 --> 00:01:53,670
+So the order is 2 fifths, one half, then 7 tenths.
+
+36
+00:01:53,720 --> 00:01:58,980
+Let's compare three quarters and 0.7 together.
+
+37
+00:01:59,030 --> 00:02:01,630
+Three quarters is 0.75.
+
+38
+00:02:01,680 --> 00:02:04,510
+Now compare 0.75 and 0.7.
+
+39
+00:02:04,560 --> 00:02:10,670
+Think with me.
+
+40
+00:02:10,720 --> 00:02:12,740
+Three quarters is bigger!
+
+41
+00:02:12,790 --> 00:02:13,920
+Your turn.
+
+42
+00:02:13,970 --> 00:02:17,480
+Which is bigger: 0.62, or 0.6?
+
+43
+00:02:17,530 --> 00:02:22,090
+Pause the video and choose.
+
+44
+00:02:22,140 --> 00:02:24,320
+0.62.
+
+45
+00:02:24,370 --> 00:02:25,060
+One more.
+
+46
+00:02:25,110 --> 00:02:28,380
+Which is bigger: 3 eighths, or one half?
+
+47
+00:02:28,430 --> 00:02:41,670
+Pause here if you need more time.
+
+48
+00:02:41,720 --> 00:02:42,630
+One half!
+
+49
+00:02:42,680 --> 00:02:44,800
+It's 4 eighths.
+
+50
+00:02:44,850 --> 00:02:47,830
+Kiko compared 1 sixth and 1 quarter.
+
+51
+00:02:47,880 --> 00:02:52,370
+He said 1 sixth is bigger, because 6 is bigger than 4.
+
+52
+00:02:52,420 --> 00:02:59,030
+Can you spot the mistake?
+
+53
+00:02:59,080 --> 00:03:01,850
+More pieces means smaller pieces!
+
+54
+00:03:01,900 --> 00:03:04,370
+So 1 quarter is bigger.
+
+55
+00:03:04,420 --> 00:03:08,790
+Remember: a bigger bottom number means smaller pieces.
+
+56
+00:03:08,840 --> 00:03:09,730
+Quick check.
+
+57
+00:03:09,780 --> 00:03:12,850
+Which is bigger: three quarters, or 0.7?
+
+58
+00:03:12,900 --> 00:03:16,360
+Pause the video and choose.
+
+59
+00:03:16,410 --> 00:03:17,990
+Three quarters!
+
+60
+00:03:18,040 --> 00:03:22,240
+We compare amounts when shopping, cooking, and in sport.
+
+61
+00:03:22,290 --> 00:03:28,110
+Is 0.4 kilograms more than a third of a kilogram?
+
+62
+00:03:28,160 --> 00:03:30,740
+0.4 is more than 0.33.
+
+63
+00:03:30,790 --> 00:03:31,770
+Yes!
+
+64
+00:03:31,820 --> 00:03:36,190
+So 3 fifths is 6 tenths, and 7 tenths is more.
+
+65
+00:03:36,240 --> 00:03:40,000
+The 7 tenths glass has more juice!
+
+66
+00:03:40,050 --> 00:03:41,350
+Cheers!
+
+67
+00:03:41,400 --> 00:03:42,450
+Let's remember.
+
+68
+00:03:42,500 --> 00:03:47,110
+Find a common denominator, then compare the top numbers.
+
+69
+00:03:47,160 --> 00:03:51,440
+With the same top number, the smaller bottom number is bigger.
+
+70
+00:03:51,490 --> 00:03:53,960
+Compare decimals from the left.
+
+71
+00:03:54,010 --> 00:03:58,830
+And change to one form to compare fractions and decimals.
+
+72
+00:03:58,880 --> 00:04:05,670
+Well done, shining star! Now practise lesson 7.3 on Camday.

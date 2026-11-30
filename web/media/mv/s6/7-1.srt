@@ -1,0 +1,283 @@
+1
+00:00:00,600 --> 00:00:02,560
+You are a shining star!
+
+2
+00:00:02,610 --> 00:00:03,430
+I'm Turbo.
+
+3
+00:00:03,480 --> 00:00:04,660
+Stage 6 Maths.
+
+4
+00:00:04,710 --> 00:00:08,690
+Lesson 7.1: Rectangles and triangles.
+
+5
+00:00:08,740 --> 00:00:11,840
+A boat's sail is a right-angled triangle.
+
+6
+00:00:11,890 --> 00:00:16,770
+It's 4 metres along the bottom, and 6 metres up the mast.
+
+7
+00:00:16,820 --> 00:00:19,040
+How much sail cloth is needed?
+
+8
+00:00:19,090 --> 00:00:22,480
+Pause the video and answer.
+
+9
+00:00:22,530 --> 00:00:23,550
+Let's remember.
+
+10
+00:00:23,600 --> 00:00:27,370
+The area of a rectangle is length times width.
+
+11
+00:00:27,420 --> 00:00:28,620
+Quick question.
+
+12
+00:00:28,670 --> 00:00:38,330
+What's the area of a rectangle 7 centimetres by 5 centimetres?
+
+13
+00:00:38,380 --> 00:00:40,990
+35 square centimetres!
+
+14
+00:00:41,040 --> 00:00:43,740
+Draw a rectangle round the sail.
+
+15
+00:00:43,790 --> 00:00:48,160
+It's 4 by 6, so its area is 24 square metres.
+
+16
+00:00:48,210 --> 00:00:51,690
+The diagonal cuts it into 2 equal triangles.
+
+17
+00:00:51,740 --> 00:00:54,170
+One of them is the sail.
+
+18
+00:00:54,220 --> 00:00:54,930
+Your turn.
+
+19
+00:00:54,980 --> 00:00:58,760
+A triangle is half, or a quarter of its rectangle?
+
+20
+00:00:58,810 --> 00:01:02,230
+Pause the video and answer.
+
+21
+00:01:02,280 --> 00:01:02,730
+Half!
+
+22
+00:01:02,780 --> 00:01:08,150
+So the sail is 24 divided by 2: 12 square metres.
+
+23
+00:01:08,200 --> 00:01:10,300
+This works for any triangle.
+
+24
+00:01:10,350 --> 00:01:14,000
+Area is a half, times base, times height.
+
+25
+00:01:14,050 --> 00:01:19,330
+The height goes at right angles to the base, up to the top corner.
+
+26
+00:01:19,380 --> 00:01:20,140
+Your turn.
+
+27
+00:01:20,190 --> 00:01:22,980
+A triangle has base 8 and height 5.
+
+28
+00:01:23,030 --> 00:01:24,280
+What's the area?
+
+29
+00:01:24,330 --> 00:01:27,870
+Pause the video and answer.
+
+30
+00:01:27,920 --> 00:01:29,700
+20!
+
+31
+00:01:29,750 --> 00:01:31,960
+Watch me find the area.
+
+32
+00:01:32,010 --> 00:01:36,100
+Base 10 centimetres, height 3 centimetres.
+
+33
+00:01:36,150 --> 00:01:37,780
+10 times 3 is 30.
+
+34
+00:01:37,830 --> 00:01:41,880
+Half of 30 is 15 square centimetres.
+
+35
+00:01:41,930 --> 00:01:44,570
+Let's work backwards together.
+
+36
+00:01:44,620 --> 00:01:46,550
+Area is 20, base is 5.
+
+37
+00:01:46,600 --> 00:01:48,880
+The rectangle would be 40.
+
+38
+00:01:48,930 --> 00:01:50,860
+So 5 times what is 40?
+
+39
+00:01:50,910 --> 00:01:56,670
+Think with me.
+
+40
+00:01:56,720 --> 00:01:56,860
+8!
+
+41
+00:01:56,910 --> 00:02:00,140
+The height is 8 centimetres.
+
+42
+00:02:00,190 --> 00:02:00,940
+Your turn.
+
+43
+00:02:00,990 --> 00:02:02,290
+Base 6, height 4.
+
+44
+00:02:02,340 --> 00:02:03,570
+What's the area?
+
+45
+00:02:03,620 --> 00:02:16,750
+Pause here if you need more time.
+
+46
+00:02:16,800 --> 00:02:17,120
+12!
+
+47
+00:02:17,170 --> 00:02:21,610
+6 times 4 is 24, and half is 12.
+
+48
+00:02:21,660 --> 00:02:22,370
+One more.
+
+49
+00:02:22,420 --> 00:02:23,810
+Base 2, height 7.
+
+50
+00:02:23,860 --> 00:02:25,170
+What's the area?
+
+51
+00:02:25,220 --> 00:02:28,860
+Pause the video and answer.
+
+52
+00:02:28,910 --> 00:02:30,540
+7!
+
+53
+00:02:30,590 --> 00:02:35,660
+Kiko found a triangle with base 9 metres, height 4 metres.
+
+54
+00:02:35,710 --> 00:02:39,460
+He said 9 times 4 is 36, so the area is 36.
+
+55
+00:02:39,510 --> 00:02:46,220
+Can you spot the mistake?
+
+56
+00:02:46,270 --> 00:02:47,970
+He forgot to halve!
+
+57
+00:02:48,020 --> 00:02:49,810
+36 is the rectangle.
+
+58
+00:02:49,860 --> 00:02:53,400
+The triangle is 18 square metres.
+
+59
+00:02:53,450 --> 00:02:57,680
+Remember: a triangle is half of base times height.
+
+60
+00:02:57,730 --> 00:03:02,820
+Sail makers, roofers and gardeners find areas of triangles.
+
+61
+00:03:02,870 --> 00:03:07,950
+A triangle flower bed has base 6 metres and height 2 metres.
+
+62
+00:03:08,000 --> 00:03:11,230
+That's 6 square metres to plant!
+
+63
+00:03:11,280 --> 00:03:14,950
+So the sail is half of a 4 by 6 rectangle.
+
+64
+00:03:15,000 --> 00:03:18,410
+That's 12 square metres of cloth!
+
+65
+00:03:18,460 --> 00:03:20,060
+Set sail!
+
+66
+00:03:20,110 --> 00:03:21,180
+Let's remember.
+
+67
+00:03:21,230 --> 00:03:24,800
+A rectangle's area is length times width.
+
+68
+00:03:24,850 --> 00:03:27,720
+A triangle is half a rectangle.
+
+69
+00:03:27,770 --> 00:03:32,470
+Area of a triangle is a half, times base, times height.
+
+70
+00:03:32,520 --> 00:03:35,940
+The height is at right angles to the base.
+
+71
+00:03:35,990 --> 00:03:42,590
+Well done, shining star! Now practise lesson 7.1 on Camday.

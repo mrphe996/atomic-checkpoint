@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:02,480
+You are a shining star!
+
+2
+00:00:02,530 --> 00:00:03,320
+I'm Turbo.
+
+3
+00:00:03,370 --> 00:00:04,500
+Stage 6 Maths.
+
+4
+00:00:04,550 --> 00:00:09,590
+Lesson 8.1: Adding and subtracting decimal numbers.
+
+5
+00:00:09,640 --> 00:00:17,460
+In a long jump contest, Zara jumps 3.465 metres, and Kim jumps 3.58 metres.
+
+6
+00:00:17,510 --> 00:00:19,510
+How much further did Kim jump?
+
+7
+00:00:19,560 --> 00:00:22,760
+Pause the video and answer.
+
+8
+00:00:22,810 --> 00:00:24,270
+Let's remember.
+
+9
+00:00:24,320 --> 00:00:27,990
+In columns, line up the place values.
+
+10
+00:00:28,040 --> 00:00:30,450
+245 plus 38 is 283.
+
+11
+00:00:30,500 --> 00:00:31,920
+Quick question.
+
+12
+00:00:31,970 --> 00:00:38,510
+What is 4.6 plus 2.7?
+
+13
+00:00:38,560 --> 00:00:40,540
+7.3!
+
+14
+00:00:40,590 --> 00:00:46,020
+Write the numbers in columns, with the decimal points in line.
+
+15
+00:00:46,070 --> 00:00:50,290
+Kim's 3.58 needs a zero at the end: 3.580.
+
+16
+00:00:50,340 --> 00:00:52,670
+Take away Zara's 3.465.
+
+17
+00:00:52,720 --> 00:00:55,260
+Regroup when you need to.
+
+18
+00:00:55,310 --> 00:00:59,020
+The difference is 0.115 metres.
+
+19
+00:00:59,070 --> 00:01:03,840
+Split numbers to work them out in your head.
+
+20
+00:01:03,890 --> 00:01:06,030
+4.25 plus 3 is 7.25.
+
+21
+00:01:06,080 --> 00:01:08,440
+Plus 0.6 is 7.85.
+
+22
+00:01:08,490 --> 00:01:09,400
+Your turn.
+
+23
+00:01:09,450 --> 00:01:11,490
+What is 6.35 plus 2.8?
+
+24
+00:01:11,540 --> 00:01:15,460
+Pause the video and answer.
+
+25
+00:01:15,510 --> 00:01:16,220
+9.15!
+
+26
+00:01:16,270 --> 00:01:22,600
+6.35 plus 2 is 8.35, plus 0.8 is 9.15.
+
+27
+00:01:22,650 --> 00:01:24,480
+5 take away 1.37.
+
+28
+00:01:24,530 --> 00:01:26,250
+Write 5 as 5.00.
+
+29
+00:01:26,300 --> 00:01:33,550
+Exchange 1 one for 10 tenths, then 1 tenth for 10 hundredths.
+
+30
+00:01:33,600 --> 00:01:38,650
+Estimate first: 5 take away 1.4 is about 3.6.
+
+31
+00:01:38,700 --> 00:01:39,580
+Your turn.
+
+32
+00:01:39,630 --> 00:01:41,910
+What is 5 take away 1.37?
+
+33
+00:01:41,960 --> 00:01:45,820
+Pause the video and answer.
+
+34
+00:01:45,870 --> 00:01:47,920
+3.63!
+
+35
+00:01:47,970 --> 00:01:51,500
+Watch me add 2.45 and 1.375.
+
+36
+00:01:51,550 --> 00:01:53,920
+Line up the points.
+
+37
+00:01:53,970 --> 00:01:56,350
+2.45 becomes 2.450.
+
+38
+00:01:56,400 --> 00:01:58,300
+Add: 3.825.
+
+39
+00:01:58,350 --> 00:02:02,550
+Let's work out 6 take away 1.08 together.
+
+40
+00:02:02,600 --> 00:02:04,210
+Write 6 as 6.00.
+
+41
+00:02:04,260 --> 00:02:06,180
+6 take away 1 is 5.
+
+42
+00:02:06,230 --> 00:02:08,250
+Then take away 0.08.
+
+43
+00:02:08,300 --> 00:02:14,250
+Think with me.
+
+44
+00:02:14,300 --> 00:02:15,980
+4.92!
+
+45
+00:02:16,030 --> 00:02:16,850
+Your turn.
+
+46
+00:02:16,900 --> 00:02:19,190
+What is 7.2 take away 3.65?
+
+47
+00:02:19,240 --> 00:02:32,600
+Pause here if you need more time.
+
+48
+00:02:32,650 --> 00:02:34,330
+3.55!
+
+49
+00:02:34,380 --> 00:02:35,190
+One more.
+
+50
+00:02:35,240 --> 00:02:37,310
+What is 0.6 plus 0.45?
+
+51
+00:02:37,360 --> 00:02:41,300
+Pause the video and answer.
+
+52
+00:02:41,350 --> 00:02:43,340
+1.05!
+
+53
+00:02:43,390 --> 00:02:45,620
+Kiko added 4.5 and 2.36.
+
+54
+00:02:45,670 --> 00:02:49,610
+He lined up the last digits, and got 2.81.
+
+55
+00:02:49,660 --> 00:02:56,540
+Can you spot the mistake?
+
+56
+00:02:56,590 --> 00:02:59,720
+Line up the decimal points!
+
+57
+00:02:59,770 --> 00:03:02,980
+4.50 plus 2.36 is 6.86.
+
+58
+00:03:03,030 --> 00:03:07,490
+Remember: line up the points, not the last digits.
+
+59
+00:03:07,540 --> 00:03:12,880
+Athletes, shoppers and scientists add and subtract decimals.
+
+60
+00:03:12,930 --> 00:03:18,020
+A runner takes 12.45 seconds, then 12.3 seconds.
+
+61
+00:03:18,070 --> 00:03:21,570
+She got 0.15 seconds faster!
+
+62
+00:03:21,620 --> 00:03:27,830
+So Kim's 3.580, take away Zara's 3.465, is 0.115 metres.
+
+63
+00:03:27,880 --> 00:03:32,860
+Kim jumped further, by 11.5 centimetres!
+
+64
+00:03:32,910 --> 00:03:34,550
+Great jump!
+
+65
+00:03:34,600 --> 00:03:35,670
+Let's remember.
+
+66
+00:03:35,720 --> 00:03:38,230
+Line up the decimal points.
+
+67
+00:03:38,280 --> 00:03:40,950
+Fill empty places with zeros.
+
+68
+00:03:41,000 --> 00:03:43,370
+Regroup when you need to.
+
+69
+00:03:43,420 --> 00:03:45,640
+Estimate first, to check.
+
+70
+00:03:45,690 --> 00:03:52,150
+Well done, shining star! Now practise lesson 8.1 on Camday.

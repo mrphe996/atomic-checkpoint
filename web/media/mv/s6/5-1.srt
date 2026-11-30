@@ -1,0 +1,287 @@
+1
+00:00:00,600 --> 00:00:02,500
+You are a shining star!
+
+2
+00:00:02,550 --> 00:00:03,350
+I'm Turbo.
+
+3
+00:00:03,400 --> 00:00:04,540
+Stage 6 Maths.
+
+4
+00:00:04,590 --> 00:00:07,630
+Lesson 5.1: Quadrilaterals.
+
+5
+00:00:07,680 --> 00:00:11,850
+At a kite festival, children make kites from 4 sticks.
+
+6
+00:00:11,900 --> 00:00:17,880
+Some look like squares, some like rhombuses, and some like real kites.
+
+7
+00:00:17,930 --> 00:00:21,070
+What makes each 4-sided shape different?
+
+8
+00:00:21,120 --> 00:00:24,620
+Pause the video and answer.
+
+9
+00:00:24,670 --> 00:00:25,940
+Let's remember.
+
+10
+00:00:25,990 --> 00:00:33,110
+A quadrilateral has 4 straight sides, and 4 angles that add to 360 degrees.
+
+11
+00:00:33,160 --> 00:00:34,230
+Quick question.
+
+12
+00:00:34,280 --> 00:00:41,540
+The angles of a quadrilateral add to?
+
+13
+00:00:41,590 --> 00:00:43,690
+360 degrees!
+
+14
+00:00:43,740 --> 00:00:48,310
+We name a shape by its sides, its angles and its diagonals.
+
+15
+00:00:48,360 --> 00:00:51,520
+A diagonal joins opposite corners.
+
+16
+00:00:51,570 --> 00:00:56,990
+A rectangle has 4 right angles, and its diagonals are equal.
+
+17
+00:00:57,040 --> 00:00:59,380
+A rhombus has 4 equal sides.
+
+18
+00:00:59,430 --> 00:01:02,990
+Its diagonals cross at right angles.
+
+19
+00:01:03,040 --> 00:01:07,280
+A kite has 2 pairs of equal sides next to each other.
+
+20
+00:01:07,330 --> 00:01:08,050
+Your turn.
+
+21
+00:01:08,100 --> 00:01:12,250
+Rectangle diagonals are equal, or always at 90 degrees?
+
+22
+00:01:12,300 --> 00:01:15,710
+Pause the video and answer.
+
+23
+00:01:15,760 --> 00:01:17,400
+Equal!
+
+24
+00:01:17,450 --> 00:01:22,380
+A square is a special rectangle, because it has 4 right angles.
+
+25
+00:01:22,430 --> 00:01:27,520
+It's also a special rhombus, because it has 4 equal sides.
+
+26
+00:01:27,570 --> 00:01:29,920
+So every square is a rectangle.
+
+27
+00:01:29,970 --> 00:01:33,250
+But not every rectangle is a square.
+
+28
+00:01:33,300 --> 00:01:34,060
+Your turn.
+
+29
+00:01:34,110 --> 00:01:36,310
+Every square is a rectangle.
+
+30
+00:01:36,360 --> 00:01:37,440
+True or false?
+
+31
+00:01:37,490 --> 00:01:41,020
+Pause the video and answer.
+
+32
+00:01:41,070 --> 00:01:42,640
+True!
+
+33
+00:01:42,690 --> 00:01:44,710
+Watch me name this shape.
+
+34
+00:01:44,760 --> 00:01:45,870
+4 equal sides.
+
+35
+00:01:45,920 --> 00:01:47,190
+No right angles.
+
+36
+00:01:47,240 --> 00:01:49,010
+Opposite angles equal.
+
+37
+00:01:49,060 --> 00:01:50,800
+It's a rhombus!
+
+38
+00:01:50,850 --> 00:01:53,130
+Let's find an angle together.
+
+39
+00:01:53,180 --> 00:01:56,580
+A parallelogram has an angle of 70 degrees.
+
+40
+00:01:56,630 --> 00:01:58,670
+Opposite angles are equal.
+
+41
+00:01:58,720 --> 00:02:00,670
+So the angle opposite is?
+
+42
+00:02:00,720 --> 00:02:06,350
+Think with me.
+
+43
+00:02:06,400 --> 00:02:08,590
+70 degrees!
+
+44
+00:02:08,640 --> 00:02:09,330
+Your turn.
+
+45
+00:02:09,380 --> 00:02:12,830
+A shape has 4 equal sides, but no right angles.
+
+46
+00:02:12,880 --> 00:02:13,650
+What is it?
+
+47
+00:02:13,700 --> 00:02:26,650
+Pause here if you need more time.
+
+48
+00:02:26,700 --> 00:02:28,670
+A rhombus!
+
+49
+00:02:28,720 --> 00:02:29,460
+One more.
+
+50
+00:02:29,510 --> 00:02:33,140
+A kite has angles 110, 110 and 90 degrees.
+
+51
+00:02:33,190 --> 00:02:35,070
+What's the last angle?
+
+52
+00:02:35,120 --> 00:02:38,840
+Pause the video and answer.
+
+53
+00:02:38,890 --> 00:02:40,340
+50 degrees!
+
+54
+00:02:40,390 --> 00:02:44,160
+360 take away 310 is 50.
+
+55
+00:02:44,210 --> 00:02:47,900
+Kiko turned a square, so it looks like a diamond.
+
+56
+00:02:47,950 --> 00:02:50,260
+He said: now it's not a square.
+
+57
+00:02:50,310 --> 00:02:56,720
+Can you spot the mistake?
+
+58
+00:02:56,770 --> 00:03:00,540
+Turning doesn't change the sides or the angles.
+
+59
+00:03:00,590 --> 00:03:04,270
+It still has 4 equal sides and 4 right angles.
+
+60
+00:03:04,320 --> 00:03:06,450
+It's still a square!
+
+61
+00:03:06,500 --> 00:03:11,550
+Remember: properties decide the name, not the way it's turned.
+
+62
+00:03:11,600 --> 00:03:17,130
+Builders, tile makers and designers use quadrilaterals every day.
+
+63
+00:03:17,180 --> 00:03:24,260
+A builder checks a window frame: if the diagonals are equal, the corners are right angles!
+
+64
+00:03:24,310 --> 00:03:29,600
+So the kites differ in their sides, their angles and their diagonals.
+
+65
+00:03:29,650 --> 00:03:32,010
+That's how we name them!
+
+66
+00:03:32,060 --> 00:03:33,650
+Let's fly them!
+
+67
+00:03:33,700 --> 00:03:34,830
+Let's remember.
+
+68
+00:03:34,880 --> 00:03:39,150
+Name a shape by its sides, angles and diagonals.
+
+69
+00:03:39,200 --> 00:03:43,850
+A square is a special rectangle and a special rhombus.
+
+70
+00:03:43,900 --> 00:03:48,380
+Angles in a quadrilateral add to 360 degrees.
+
+71
+00:03:48,430 --> 00:03:52,160
+Turning a shape doesn't change its name.
+
+72
+00:03:52,210 --> 00:03:58,870
+Well done, shining star! Now practise lesson 5.1 on Camday.

@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:02,930
+You are a shining star!
+
+2
+00:00:02,980 --> 00:00:03,760
+I'm Zib.
+
+3
+00:00:03,810 --> 00:00:05,210
+Stage 5 Maths.
+
+4
+00:00:05,260 --> 00:00:10,670
+Lesson 6.2: Describing and drawing 3D shapes.
+
+5
+00:00:10,720 --> 00:00:13,620
+A friend describes a hidden shape.
+
+6
+00:00:13,670 --> 00:00:17,620
+It has 5 faces: 2 triangles, and 3 rectangles.
+
+7
+00:00:17,670 --> 00:00:20,860
+It has 9 edges, and 6 vertices.
+
+8
+00:00:20,910 --> 00:00:21,730
+What is it?
+
+9
+00:00:21,780 --> 00:00:25,270
+Pause the video and choose.
+
+10
+00:00:25,320 --> 00:00:32,830
+Let's remember the names: cube, cuboid, sphere, cylinder, cone, pyramid and prism.
+
+11
+00:00:32,880 --> 00:00:33,810
+Quick question.
+
+12
+00:00:33,860 --> 00:00:40,730
+A tin of soup is shaped like a what?
+
+13
+00:00:40,780 --> 00:00:42,230
+A cylinder!
+
+14
+00:00:42,280 --> 00:00:45,760
+The mystery shape is a triangular prism.
+
+15
+00:00:45,810 --> 00:00:49,850
+It has 5 faces, 9 edges, and 6 vertices.
+
+16
+00:00:49,900 --> 00:00:51,890
+Here are some more.
+
+17
+00:00:51,940 --> 00:00:56,620
+A cube has 6 faces, 12 edges and 8 vertices.
+
+18
+00:00:56,670 --> 00:01:00,700
+A square-based pyramid has 5, 8 and 5.
+
+19
+00:01:00,750 --> 00:01:05,120
+A triangular pyramid has 4, 6 and 4.
+
+20
+00:01:05,170 --> 00:01:05,810
+Your turn.
+
+21
+00:01:05,860 --> 00:01:08,990
+How many faces does a triangular pyramid have?
+
+22
+00:01:09,040 --> 00:01:12,250
+Pause the video and answer.
+
+23
+00:01:12,300 --> 00:01:13,420
+4!
+
+24
+00:01:13,470 --> 00:01:16,140
+We draw 3D shapes on isometric paper.
+
+25
+00:01:16,190 --> 00:01:18,280
+Vertical edges stay vertical.
+
+26
+00:01:18,330 --> 00:01:21,770
+The other edges slope at the same angle.
+
+27
+00:01:21,820 --> 00:01:24,960
+A prism has the same shape all along it.
+
+28
+00:01:25,010 --> 00:01:29,170
+A pyramid narrows to a point, called the apex.
+
+29
+00:01:29,220 --> 00:01:32,920
+Watch me count a square-based pyramid.
+
+30
+00:01:32,970 --> 00:01:36,170
+Faces: 1 square, and 4 triangles.
+
+31
+00:01:36,220 --> 00:01:37,600
+That's 5.
+
+32
+00:01:37,650 --> 00:01:43,530
+Edges: 4 round the base, and 4 up to the apex.
+
+33
+00:01:43,580 --> 00:01:44,680
+That's 8.
+
+34
+00:01:44,730 --> 00:01:49,190
+Vertices: 4 corners, plus the apex.
+
+35
+00:01:49,240 --> 00:01:50,900
+That's 5.
+
+36
+00:01:50,950 --> 00:01:54,110
+Let's count a cuboid together.
+
+37
+00:01:54,160 --> 00:01:54,970
+6 faces.
+
+38
+00:01:55,020 --> 00:01:55,940
+12 edges.
+
+39
+00:01:55,990 --> 00:01:59,150
+How many vertices, or corners?
+
+40
+00:01:59,200 --> 00:02:05,200
+Think with me.
+
+41
+00:02:05,250 --> 00:02:06,280
+8!
+
+42
+00:02:06,330 --> 00:02:07,000
+Your turn.
+
+43
+00:02:07,050 --> 00:02:10,680
+How many vertices does a square-based pyramid have?
+
+44
+00:02:10,730 --> 00:02:14,030
+Pause the video and answer.
+
+45
+00:02:14,080 --> 00:02:15,310
+5.
+
+46
+00:02:15,360 --> 00:02:15,940
+One more.
+
+47
+00:02:15,990 --> 00:02:19,220
+How many vertices does a triangular prism have?
+
+48
+00:02:19,270 --> 00:02:32,070
+Pause here if you need more time.
+
+49
+00:02:32,120 --> 00:02:32,260
+6!
+
+50
+00:02:32,310 --> 00:02:35,610
+3 at the front, 3 at the back.
+
+51
+00:02:35,660 --> 00:02:38,970
+Kiko counted the edges of a cube in a drawing.
+
+52
+00:02:39,020 --> 00:02:42,550
+He only counted the ones he could see, and got 9.
+
+53
+00:02:42,600 --> 00:02:48,930
+Can you spot the mistake?
+
+54
+00:02:48,980 --> 00:02:51,340
+There are hidden edges at the back!
+
+55
+00:02:51,390 --> 00:02:53,270
+A cube has 12 edges.
+
+56
+00:02:53,320 --> 00:02:56,610
+Remember: imagine the back of the shape too.
+
+57
+00:02:56,660 --> 00:02:57,420
+Quick check.
+
+58
+00:02:57,470 --> 00:02:59,720
+How many edges does a cuboid have?
+
+59
+00:02:59,770 --> 00:03:02,950
+Pause the video and answer.
+
+60
+00:03:03,000 --> 00:03:04,260
+12!
+
+61
+00:03:04,310 --> 00:03:08,920
+Tents, chocolate bars and roofs can be triangular prisms.
+
+62
+00:03:08,970 --> 00:03:12,700
+And the pyramids in Egypt are square-based pyramids!
+
+63
+00:03:12,750 --> 00:03:18,850
+So 5 faces, 9 edges and 6 vertices make a triangular prism!
+
+64
+00:03:18,900 --> 00:03:20,950
+Mystery solved!
+
+65
+00:03:21,000 --> 00:03:22,260
+Let's remember.
+
+66
+00:03:22,310 --> 00:03:25,620
+Count faces, edges and vertices.
+
+67
+00:03:25,670 --> 00:03:28,620
+A prism has the same shape all along.
+
+68
+00:03:28,670 --> 00:03:33,160
+A pyramid has a base, and triangles up to an apex.
+
+69
+00:03:33,210 --> 00:03:36,200
+Use isometric paper to draw them.
+
+70
+00:03:36,250 --> 00:03:43,790
+Well done, shining star! Now practise lesson 6.2 on Camday.
