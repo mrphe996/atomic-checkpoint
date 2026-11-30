@@ -1,207 +1,219 @@
 1
-00:00:00,600 --> 00:00:02,570
+00:00:00,600 --> 00:00:02,540
 You are a shining star!
 
 2
-00:00:02,620 --> 00:00:03,270
+00:00:02,590 --> 00:00:03,230
 I'm Pip.
 
 3
-00:00:03,320 --> 00:00:04,670
+00:00:03,280 --> 00:00:04,610
 Stage 6 Science.
 
 4
-00:00:04,720 --> 00:00:07,930
+00:00:04,660 --> 00:00:07,820
 Lesson 5.1: Mass and weight.
 
 5
-00:00:07,980 --> 00:00:12,410
+00:00:07,870 --> 00:00:12,180
 An astronaut on the Moon jumps much higher than on Earth.
 
 6
-00:00:12,460 --> 00:00:14,690
+00:00:12,230 --> 00:00:14,400
 Her space suit feels lighter.
 
 7
-00:00:14,740 --> 00:00:17,990
+00:00:14,450 --> 00:00:17,630
 But she hasn't lost any of herself!
 
 8
-00:00:18,040 --> 00:00:19,060
+00:00:17,680 --> 00:00:18,570
 What changed?
 
 9
-00:00:19,110 --> 00:00:20,850
+00:00:18,620 --> 00:00:20,200
 Let's find out.
 
 10
-00:00:20,900 --> 00:00:21,950
+00:00:20,250 --> 00:00:21,370
 Let's remember.
 
 11
-00:00:22,000 --> 00:00:25,430
+00:00:21,420 --> 00:00:25,030
 Poisons can build up along a food chain.
 
 12
-00:00:25,480 --> 00:00:26,650
+00:00:25,080 --> 00:00:26,210
 Quick question.
 
 13
-00:00:26,700 --> 00:00:32,070
+00:00:26,260 --> 00:00:31,570
 What are microplastics?
 
 14
-00:00:32,120 --> 00:00:34,340
+00:00:31,620 --> 00:00:33,760
 Tiny pieces of plastic!
 
 15
-00:00:34,390 --> 00:00:37,400
+00:00:33,810 --> 00:00:36,930
 Mass is the amount of stuff in an object.
 
 16
-00:00:37,450 --> 00:00:41,370
+00:00:36,980 --> 00:00:41,580
 We measure it in grams and kilograms, with a balance.
 
 17
-00:00:41,420 --> 00:00:46,700
-A bag of rice has the same mass on Earth, on the Moon, anywhere!
+00:00:41,630 --> 00:00:47,640
+A bag of rice has the same mass on Earth, on the Moon, anywhere in space!
 
 18
-00:00:46,750 --> 00:00:50,440
-Weight is the force of gravity pulling on an object.
+00:00:47,690 --> 00:00:51,400
+Weight is the force of gravity pulling an object down.
 
 19
-00:00:50,490 --> 00:00:54,030
+00:00:51,450 --> 00:00:54,880
 It is a force, so we measure it with a forcemeter.
 
 20
-00:00:54,080 --> 00:00:58,100
-The heavier it is, the more the spring stretches.
+00:00:54,930 --> 00:00:58,150
+Hang something on it, and the spring stretches.
 
 21
-00:00:58,150 --> 00:00:58,840
-Your turn.
+00:00:58,200 --> 00:01:01,560
+The heavier it is, the more it stretches.
 
 22
-00:00:58,890 --> 00:01:01,670
-What unit do we use to measure weight?
-
-23
-00:01:01,720 --> 00:01:05,090
-Pause the video and choose.
-
-24
-00:01:05,140 --> 00:01:05,730
-Newtons!
-
-25
-00:01:05,780 --> 00:01:07,580
-Like all forces.
-
-26
-00:01:07,630 --> 00:01:11,310
-Watch me hang a one kilogram bag on a forcemeter.
-
-27
-00:01:11,360 --> 00:01:12,900
-It reads ten newtons.
-
-28
-00:01:12,950 --> 00:01:17,250
-On Earth, every kilogram weighs about ten newtons.
-
-29
-00:01:17,300 --> 00:01:18,840
-Let's think together.
-
-30
-00:01:18,890 --> 00:01:21,570
-A bag has a mass of three kilograms.
-
-31
-00:01:21,620 --> 00:01:24,460
-About how much does it weigh on Earth?
-
-32
-00:01:24,510 --> 00:01:29,070
-Think with me.
-
-33
-00:01:29,120 --> 00:01:31,270
-About thirty newtons!
-
-34
-00:01:31,320 --> 00:01:32,040
+00:01:01,610 --> 00:01:02,350
 Your turn.
 
-35
-00:01:32,090 --> 00:01:35,970
-The Moon's gravity is much weaker than the Earth's.
+23
+00:01:02,400 --> 00:01:05,370
+What unit do we use to measure weight?
 
-36
-00:01:36,020 --> 00:01:40,060
-On the Moon, what changes: your mass, or your weight?
-
-37
-00:01:40,110 --> 00:01:43,540
+24
+00:01:05,420 --> 00:01:08,910
 Pause the video and choose.
 
+25
+00:01:08,960 --> 00:01:10,870
+Newtons, like all forces!
+
+26
+00:01:10,920 --> 00:01:13,070
+We write a capital N.
+
+27
+00:01:13,120 --> 00:01:16,780
+Watch me hang a one kilogram bag on a forcemeter.
+
+28
+00:01:16,830 --> 00:01:20,250
+The pointer moves down, and reads ten newtons.
+
+29
+00:01:20,300 --> 00:01:24,580
+On Earth, every kilogram weighs about ten newtons.
+
+30
+00:01:24,630 --> 00:01:26,170
+Let's think together.
+
+31
+00:01:26,220 --> 00:01:28,910
+A bag has a mass of three kilograms.
+
+32
+00:01:28,960 --> 00:01:31,870
+About how much does it weigh, on Earth?
+
+33
+00:01:31,920 --> 00:01:36,490
+Think with me.
+
+34
+00:01:36,540 --> 00:01:38,200
+About thirty newtons!
+
+35
+00:01:38,250 --> 00:01:40,050
+Three times ten.
+
+36
+00:01:40,100 --> 00:01:40,790
+Your turn.
+
+37
+00:01:40,840 --> 00:01:44,540
+The Moon's gravity is much weaker than the Earth's.
+
 38
-00:01:43,590 --> 00:01:44,480
-Your weight!
+00:01:44,590 --> 00:01:48,450
+On the Moon, what changes: your mass, or your weight?
 
 39
-00:01:44,530 --> 00:01:46,970
-Your mass stays the same.
+00:01:48,500 --> 00:01:51,840
+Pause the video and choose.
 
 40
-00:01:47,020 --> 00:01:50,170
-Kiko said: my weight is thirty kilograms.
+00:01:51,890 --> 00:01:52,760
+Your weight!
 
 41
-00:01:50,220 --> 00:01:55,670
-Can you spot the mistake?
+00:01:52,810 --> 00:01:57,530
+The Moon pulls you much less, so your weight arrow is shorter.
 
 42
-00:01:55,720 --> 00:01:57,520
-Kilograms measure mass.
+00:01:57,580 --> 00:02:02,390
+But your mass, the stuff you're made of, stays the same.
 
 43
-00:01:57,570 --> 00:02:01,200
-Weight is a force, measured in newtons!
+00:02:02,440 --> 00:02:05,560
+Kiko said: my weight is thirty kilograms.
 
 44
-00:02:01,250 --> 00:02:05,740
-On the Moon, you'd weigh about one sixth of your Earth weight.
+00:02:05,610 --> 00:02:11,040
+Can you spot the mistake?
 
 45
-00:02:05,790 --> 00:02:06,800
-Bouncy!
+00:02:11,090 --> 00:02:12,810
+Kilograms measure mass.
 
 46
-00:02:06,850 --> 00:02:09,910
-So the astronaut's mass stayed the same.
+00:02:12,860 --> 00:02:17,040
+Weight is a force, so it is measured in newtons!
 
 47
-00:02:09,960 --> 00:02:13,800
-The Moon's weaker gravity made her weight smaller.
+00:02:17,090 --> 00:02:22,230
+On the Moon, you would weigh about one sixth of your Earth weight.
 
 48
-00:02:13,850 --> 00:02:14,820
-Boing!
+00:02:22,280 --> 00:02:23,330
+Bouncy!
 
 49
-00:02:14,870 --> 00:02:15,970
-Let's remember.
+00:02:23,380 --> 00:02:26,370
+So the astronaut's mass stayed the same.
 
 50
-00:02:16,020 --> 00:02:19,750
-Mass is the amount of stuff, in kilograms.
+00:02:26,420 --> 00:02:30,160
+The Moon's weaker gravity made her weight smaller.
 
 51
-00:02:19,800 --> 00:02:23,500
-Weight is the pull of gravity, in newtons.
+00:02:30,210 --> 00:02:31,170
+Boing!
 
 52
-00:02:23,550 --> 00:02:29,950
+00:02:31,220 --> 00:02:32,300
+Let's remember.
+
+53
+00:02:32,350 --> 00:02:36,030
+Mass is the amount of stuff, in kilograms.
+
+54
+00:02:36,080 --> 00:02:39,470
+Weight is the pull of gravity, in newtons.
+
+55
+00:02:39,520 --> 00:02:45,990
 Well done, shining star! Now practise lesson 5.1 on Camday.
