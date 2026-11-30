@@ -111,3 +111,45 @@ def moon_phases():
     return svgv("0 0 480 470", f'''<rect x="0" y="0" width="480" height="380" rx="20" fill="#14213D"/>{label(30, 200, "☀️ light", size=22, anchor="start", fill=YEL)}
       <circle cx="270" cy="190" r="120" fill="none" stroke="#C9CFDA" stroke-width="1.5" stroke-dasharray="6 6"/><circle cx="270" cy="190" r="34" fill="#3A7BD5" stroke="#fff" stroke-width="2"/>
       <g data-p="moon"><circle cx="270" cy="190" r="120" fill="none" stroke="none"/><circle cx="390" cy="190" r="16" fill="#E8E4D0" stroke="#fff" stroke-width="2"/></g>{strip}''')
+
+
+# ---------- light sources, straight rays and blocking (Stage 4 Unit 5) ----------
+def sources():
+    """things that give out light (top row: Sun, lamp, candle, torch; parts s0…s3 with glows g0…g3) and things that only reflect
+    (bottom row: Moon, mirror, spoon; parts m0…m2). Row labels lS, lM."""
+    top = (("☀️", 70), ("💡", 180), ("🕯️", 290), ("🔦", 400))
+    bot = (("🌙", 120), ("🪞", 240), ("🥄", 360))
+    t = "".join(f'<g data-p="g{i}" data-o="50% 50%"><circle cx="{x}" cy="95" r="46" fill="{YEL}" opacity=".45"/></g><g data-p="s{i}"><text x="{x}" y="118" font-size="62" text-anchor="middle">{e}</text></g>' for i, (e, x) in enumerate(top))
+    b = "".join(f'<g data-p="m{i}"><text x="{x}" y="268" font-size="62" text-anchor="middle">{e}</text></g>' for i, (e, x) in enumerate(bot))
+    return svgv("0 20 480 300", f'''{t}{b}<g data-p="lS">{label(240, 172, "light sources: make light", size=20)}</g><g data-p="lM">{label(240, 312, "only reflect light", size=20)}</g>''')
+
+
+def glow_on(art_id, idx, **k):
+    from maths_video.prim import PA
+    return PA(art_id, [f"g{i}" for i in idx], [{"opacity": .2, "transform": "scale(.8)"}, {"opacity": 1, "transform": "scale(1.15)"}], 0.7, rep="end", dir="alternate", fill="none", nopoint=True, **k)
+
+
+def cards():
+    """a torch on the left, three cards with holes, an eye on the right; the middle card (`c1`) can slide; ray `b` passes all holes"""
+    card = lambda x, p: f'<g data-p="{p}"><rect x="{x}" y="60" width="16" height="200" fill="#E9D7A8" {SW}/><rect x="{x - 2}" y="150" width="20" height="20" fill="#FFFDF6"/></g>'
+    return svgv("0 0 480 320", f'''<text x="40" y="180" font-size="60" text-anchor="middle">🔦</text>
+      {ray("b", [(80, 160), (380, 160)])}{card(150, "c0")}{card(230, "c1")}{card(310, "c2")}{eye(420, 160, flip=True)}
+      <g data-p="stop">{ray("b2", [(80, 160), (226, 160)])}</g>''')
+
+
+def wall():
+    """a torch shines at a wall; a child hides behind it in the dark (light cannot go round)"""
+    return svgv("0 0 480 320", f'''<rect x="0" y="0" width="480" height="320" rx="16" fill="#1E2A44"/>
+      <path d="M60 140 L250 70 L250 250 Z" fill="{YEL}" opacity=".25"/><text x="50" y="165" font-size="56" text-anchor="middle">🔦</text>
+      {ray("hit", [(80, 150), (246, 150)])}<rect x="250" y="40" width="40" height="250" fill="#B98B5E" {SW}/>
+      <g data-p="kid"><text x="380" y="220" font-size="80" text-anchor="middle">🧒</text></g>
+      <g data-p="bend"><path d="M250 150 C300 150 300 120 360 160" fill="none" stroke="{RED}" stroke-width="5" stroke-dasharray="8 8"/></g>''')
+
+
+def stick():
+    """a stick in the sun; parts sunM/shM (morning: low sun on the left, long shadow right), sunN/shN (midday: high sun, short shadow),
+    sunE/shE (evening: low sun on the right, long shadow left)"""
+    sh = lambda p, x1, x2: f'<g data-p="{p}"><path d="M240 270 L{x2} 270" stroke="#555" stroke-width="14" stroke-linecap="round" opacity=".5"/></g>'
+    sun = lambda p, x, y: f'<g data-p="{p}"><circle cx="{x}" cy="{y}" r="28" fill="{YEL}" stroke="#FFB000" stroke-width="4"/></g>'
+    return svgv("0 0 480 320", f'''<path d="M0 278 H480" stroke="{INK}" stroke-width="4"/><rect x="232" y="120" width="16" height="152" rx="4" fill="#B98B5E" {SW}/>
+      {sun("sunM", 40, 210)}{sh("shM", 240, 450)}{sun("sunN", 240, 50)}{sh("shN", 240, 275)}{sun("sunE", 440, 210)}{sh("shE", 240, 30)}''')
