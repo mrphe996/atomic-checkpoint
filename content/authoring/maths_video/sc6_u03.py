@@ -19,7 +19,7 @@ VIDEOS["3.1"] = [
     SC("idea", "Igneous rock",
        S("When magma or lava cools, it becomes solid rock. This is igneous rock, which means made from fire! It is made of crystals that fit tightly together.", T("cools → solid → **igneous rock** 🔥", x=100, y=200, on="igneous rock"), T("tight crystals, hard", x=100, y=260, on="crystals"))),
     SC("ido", "Watch me",
-       S("Watch me compare two rocks with a hand lens. Basalt, from lava that cooled quickly on the surface: tiny crystals. Granite, from magma that cooled slowly underground: big crystals I can see!", T("basalt: tiny crystals", x=100, y=200, on="Basalt"), T("granite: big crystals", x=100, y=260, on="Granite"))),
+       S("Watch me compare two rocks with a hand lens. Basalt, from lava that cooled quickly on the surface: tiny crystals. Granite, from deep underground: big crystals I can see!", T("basalt: tiny crystals", x=100, y=200, on="Basalt"), T("granite: big crystals", x=100, y=260, on="Granite"))),
     SC("wedo", "Together",
        S("Let's think together. Lava cools fast on the beach, in seconds. Will its crystals be big, or tiny? Think with me.", EMO("🏝️", 100, 190, 70), wait=3),
        S("Tiny!", B("tiny", x=240, y=200, color=GREEN))),
