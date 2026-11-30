@@ -147920,258 +147920,10 @@
    "burned": true
   },
   "5.3": {
-   "src": "media/mv/sc4/5-3.mp4",
+   "src": "media/mv/sc4/5-3.mp4?v=4896066",
    "poster": "media/mv/sc4/5-3_poster.jpg",
    "srt": "media/mv/sc4/5-3.srt",
-   "dur": 86.84,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     1.64,
-     "I'm Captain Shelly."
-    ],
-    [
-     2.5,
-     "Stage 4 Science."
-    ],
-    [
-     3.23,
-     "Lesson 5.3: Light reflects off surfaces."
-    ],
-    [
-     5.84,
-     "Nina looks in a mirror."
-    ],
-    [
-     6.82,
-     "Hello!"
-    ],
-    [
-     7.07,
-     "She can see herself."
-    ],
-    [
-     8.47,
-     "How does a mirror work?"
-    ],
-    [
-     9.56,
-     "Let's find out."
-    ],
-    [
-     10.81,
-     "Let's remember."
-    ],
-    [
-     11.47,
-     "Light travels in straight lines."
-    ],
-    [
-     13.41,
-     "Quick question."
-    ],
-    [
-     14.07,
-     "Can light go round corners?"
-    ],
-    [
-     18.82,
-     "No!"
-    ],
-    [
-     20.09,
-     "Light bounces off the mirror and back into your eyes."
-    ],
-    [
-     22.28,
-     "When light bounces off something, we say it reflects."
-    ],
-    [
-     25.02,
-     "Smooth, shiny things reflect lots of light, like a spoon."
-    ],
-    [
-     27.4,
-     "Dull, rough things reflect less, like a teddy."
-    ],
-    [
-     29.87,
-     "Your turn."
-    ],
-    [
-     30.28,
-     "Which surface reflects the most light?"
-    ],
-    [
-     31.86,
-     "A teddy, a brick, or a mirror?"
-    ],
-    [
-     33.11,
-     "Pause the video and choose."
-    ],
-    [
-     35.64,
-     "The mirror!"
-    ],
-    [
-     36.16,
-     "It is very smooth and shiny."
-    ],
-    [
-     38.04,
-     "Watch me shine a torch at a mirror."
-    ],
-    [
-     39.46,
-     "The light bounces off, and makes a bright spot on the wall!"
-    ],
-    [
-     42.4,
-     "Let's think together."
-    ],
-    [
-     43.24,
-     "Still water in a lake shows the trees upside down."
-    ],
-    [
-     45.23,
-     "Is the water reflecting light?"
-    ],
-    [
-     46.43,
-     "Think with me."
-    ],
-    [
-     50.54,
-     "Yes!"
-    ],
-    [
-     51.94,
-     "Your turn."
-    ],
-    [
-     52.37,
-     "Why do cyclists wear reflective strips at night?"
-    ],
-    [
-     54.42,
-     "Pause the video and choose."
-    ],
-    [
-     56.98,
-     "So drivers can see them!"
-    ],
-    [
-     58.04,
-     "The strips reflect car lights."
-    ],
-    [
-     59.93,
-     "Kiko said: a mirror makes its own light."
-    ],
-    [
-     61.58,
-     "Can you spot the mistake?"
-    ],
-    [
-     66.17,
-     "A mirror only reflects light."
-    ],
-    [
-     67.33,
-     "In a dark room, it does not shine at all!"
-    ],
-    [
-     69.53,
-     "Road signs and cats' eyes in the road reflect car lights, to help drivers at night."
-    ],
-    [
-     73.44,
-     "So light bounced off Nina, then off the smooth mirror, into her eyes."
-    ],
-    [
-     76.32,
-     "Hello!"
-    ],
-    [
-     77.12,
-     "Let's remember."
-    ],
-    [
-     77.75,
-     "Light reflects, or bounces, off surfaces."
-    ],
-    [
-     80.03,
-     "Shiny, smooth surfaces reflect the most light."
-    ],
-    [
-     82.64,
-     "Well done, shining star! Now practise lesson 5.3 on Camday."
-    ]
-   ],
-   "times": {
-    "v53a": 34.59,
-    "v53b": 55.93
-   },
-   "chapters": [
-    [
-     5.59,
-     "Mirror, mirror"
-    ],
-    [
-     10.56,
-     "Straight lines"
-    ],
-    [
-     19.84,
-     "Reflect"
-    ],
-    [
-     29.62,
-     "Which reflects most?"
-    ],
-    [
-     37.79,
-     "Watch me"
-    ],
-    [
-     42.15,
-     "Together"
-    ],
-    [
-     51.69,
-     "Your turn"
-    ],
-    [
-     59.68,
-     "Spot the mistake"
-    ],
-    [
-     69.28,
-     "In real life"
-    ],
-    [
-     73.19,
-     "Back to the mirror"
-    ],
-    [
-     76.87,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "5.4": {
-   "src": "media/mv/sc4/5-4.mp4",
-   "poster": "media/mv/sc4/5-4_poster.jpg",
-   "srt": "media/mv/sc4/5-4.srt",
-   "dur": 90.0,
+   "dur": 86.52,
    "captions": [
     [
      0.6,
@@ -148186,87 +147938,335 @@
      "Stage 4 Science."
     ],
     [
-     3.2,
-     "Lesson 5.4: Light in the solar system."
+     3.19,
+     "Lesson 5.3: Light reflects off surfaces."
     ],
     [
-     5.7,
-     "At night, Omar sees the Moon shining brightly, and a bright planet called Venus."
+     5.78,
+     "Nina looks in a mirror."
     ],
     [
-     9.61,
-     "Do they make their own light?"
+     6.76,
+     "Hello!"
     ],
     [
-     10.82,
+     7.02,
+     "She can see herself."
+    ],
+    [
+     8.42,
+     "How does a mirror work?"
+    ],
+    [
+     9.42,
      "Let's find out."
     ],
     [
-     11.99,
+     10.62,
      "Let's remember."
     ],
     [
-     12.61,
-     "A mirror reflects light."
+     11.27,
+     "Light travels in straight lines."
     ],
     [
-     13.6,
-     "It does not make light."
-    ],
-    [
-     15.1,
+     13.19,
      "Quick question."
     ],
     [
-     15.71,
-     "Which reflects more light: a mirror, or a teddy?"
+     13.85,
+     "Can light go round corners?"
     ],
     [
-     21.24,
-     "A mirror!"
+     18.58,
+     "No!"
     ],
     [
-     22.65,
+     19.73,
+     "Light bounces off the mirror and back into your eyes."
+    ],
+    [
+     21.97,
+     "When light bounces off something, we say it reflects."
+    ],
+    [
+     24.76,
+     "Smooth, shiny things reflect lots of light, like a spoon."
+    ],
+    [
+     27.11,
+     "Dull, rough things reflect less, like a teddy."
+    ],
+    [
+     29.56,
      "Your turn."
     ],
     [
-     23.06,
-     "Which of these makes its own light?"
+     29.98,
+     "Which surface reflects the most light?"
     ],
     [
-     24.51,
-     "The Sun, the Moon, or the Earth?"
+     31.57,
+     "A teddy, a brick, or a mirror?"
     ],
     [
-     25.84,
+     32.83,
      "Pause the video and choose."
     ],
     [
-     28.35,
+     35.36,
+     "The mirror!"
+    ],
+    [
+     35.88,
+     "It is very smooth and shiny."
+    ],
+    [
+     37.76,
+     "Watch me shine a torch at a mirror."
+    ],
+    [
+     39.17,
+     "The light bounces off, and makes a bright spot on the wall!"
+    ],
+    [
+     42.09,
+     "Let's think together."
+    ],
+    [
+     42.94,
+     "Still water in a lake shows the trees upside down."
+    ],
+    [
+     44.97,
+     "Is the water reflecting light?"
+    ],
+    [
+     46.18,
+     "Think with me."
+    ],
+    [
+     50.3,
+     "Yes!"
+    ],
+    [
+     51.63,
+     "Your turn."
+    ],
+    [
+     52.05,
+     "Why do cyclists wear reflective strips at night?"
+    ],
+    [
+     54.08,
+     "Pause the video and choose."
+    ],
+    [
+     56.62,
+     "So drivers can see them!"
+    ],
+    [
+     57.65,
+     "The strips reflect car lights."
+    ],
+    [
+     59.49,
+     "Kiko said: a mirror makes its own light."
+    ],
+    [
+     61.19,
+     "Can you spot the mistake?"
+    ],
+    [
+     65.8,
+     "A mirror only reflects light."
+    ],
+    [
+     66.95,
+     "In a dark room, it does not shine at all!"
+    ],
+    [
+     69.12,
+     "Road signs and cats' eyes in the road reflect car lights, to help drivers at night."
+    ],
+    [
+     72.99,
+     "So light bounced off Nina, then off the smooth mirror, into her eyes."
+    ],
+    [
+     75.82,
+     "Hello!"
+    ],
+    [
+     76.61,
+     "Let's remember."
+    ],
+    [
+     77.25,
+     "Light reflects, or bounces, off surfaces."
+    ],
+    [
+     79.55,
+     "Shiny, smooth surfaces reflect the most light."
+    ],
+    [
+     82.14,
+     "Well done, shining star! Now practise lesson 5.3 on Camday."
+    ]
+   ],
+   "times": {
+    "v53a": 34.31,
+    "v53b": 55.57
+   },
+   "chapters": [
+    [
+     5.53,
+     "Mirror, mirror"
+    ],
+    [
+     10.37,
+     "Straight lines"
+    ],
+    [
+     19.48,
+     "Reflect"
+    ],
+    [
+     24.5,
+     "Which reflects most?"
+    ],
+    [
+     37.51,
+     "Watch me"
+    ],
+    [
+     41.84,
+     "Together"
+    ],
+    [
+     51.38,
+     "Your turn"
+    ],
+    [
+     59.24,
+     "Spot the mistake"
+    ],
+    [
+     68.87,
+     "In real life"
+    ],
+    [
+     72.74,
+     "Back to the mirror"
+    ],
+    [
+     76.36,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.4": {
+   "src": "media/mv/sc4/5-4.mp4?v=5261918",
+   "poster": "media/mv/sc4/5-4_poster.jpg",
+   "srt": "media/mv/sc4/5-4.srt",
+   "dur": 89.92,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.61,
+     "I'm Captain Shelly."
+    ],
+    [
+     2.45,
+     "Stage 4 Science."
+    ],
+    [
+     3.16,
+     "Lesson 5.4: Light in the solar system."
+    ],
+    [
+     5.63,
+     "At night, Omar sees the Moon shining brightly, and a bright planet called Venus."
+    ],
+    [
+     9.55,
+     "Do they make their own light?"
+    ],
+    [
+     10.75,
+     "Let's find out."
+    ],
+    [
+     11.93,
+     "Let's remember."
+    ],
+    [
+     12.55,
+     "A mirror reflects light."
+    ],
+    [
+     13.55,
+     "It does not make light."
+    ],
+    [
+     15.05,
+     "Quick question."
+    ],
+    [
+     15.65,
+     "Which reflects more light: a mirror, or a teddy?"
+    ],
+    [
+     21.13,
+     "A mirror!"
+    ],
+    [
+     22.78,
+     "Your turn."
+    ],
+    [
+     23.19,
+     "Which of these makes its own light?"
+    ],
+    [
+     24.65,
+     "The Sun, the Moon, or the Earth?"
+    ],
+    [
+     25.99,
+     "Pause the video and choose."
+    ],
+    [
+     28.51,
      "The Sun!"
     ],
     [
-     29.87,
+     29.97,
      "The Sun is a star."
     ],
     [
-     30.62,
+     30.7,
      "Stars are huge balls of hot gas that give out light."
     ],
     [
-     33.33,
+     33.37,
      "The Sun is the light source for our whole solar system."
     ],
     [
-     36.25,
+     36.27,
      "The Earth is a planet."
     ],
     [
-     37.18,
+     37.19,
      "Planets move around the Sun."
     ],
     [
-     38.36,
+     38.37,
      "Planets and moons do not make their own light."
     ],
     [
@@ -148274,23 +148274,23 @@
      "Watch me show this with a lamp and a ball."
     ],
     [
-     42.52,
+     42.55,
      "The lamp is the Sun."
     ],
     [
-     43.32,
+     43.36,
      "The ball is a planet."
     ],
     [
-     44.15,
+     44.21,
      "The ball looks bright only on the side facing the lamp!"
     ],
     [
-     46.89,
+     46.98,
      "Let's think together."
     ],
     [
-     47.75,
+     47.81,
      "Is Venus a star, or a planet?"
     ],
     [
@@ -148298,97 +148298,97 @@
      "It does not make its own light."
     ],
     [
-     50.22,
+     50.18,
      "Think with me."
     ],
     [
-     54.35,
+     54.28,
      "A planet!"
     ],
     [
-     56.06,
+     55.73,
      "Your turn."
     ],
     [
-     56.48,
+     56.13,
      "Why can we see the Moon at night?"
     ],
     [
-     57.86,
+     57.45,
      "Pause the video and choose."
     ],
     [
-     60.38,
+     59.94,
      "It reflects light from the Sun!"
     ],
     [
-     62.5,
+     62.11,
      "Kiko said: the Moon is a light source, like a giant lamp."
     ],
     [
-     64.75,
+     64.4,
      "Can you spot the mistake?"
     ],
     [
-     69.28,
+     68.96,
      "The Moon makes no light."
     ],
     [
-     70.29,
+     69.96,
      "It reflects light from the Sun!"
     ],
     [
-     72.15,
+     71.81,
      "Sunlight takes about 8 minutes to travel from the Sun to the Earth!"
     ],
     [
-     75.46,
+     75.29,
      "So the Moon and Venus shine because they reflect light from the Sun."
     ],
     [
-     78.27,
+     78.1,
      "Only the Sun makes its own light here!"
     ],
     [
-     80.39,
+     80.22,
      "Let's remember."
     ],
     [
-     81.0,
+     80.84,
      "The Sun is a star."
     ],
     [
-     81.74,
+     81.57,
      "It makes its own light."
     ],
     [
-     83.23,
+     83.07,
      "Planets and moons reflect light from the Sun."
     ],
     [
-     85.74,
+     85.58,
      "Well done, shining star! Now practise lesson 5.4 on Camday."
     ]
    ],
    "times": {
-    "v54a": 27.3,
-    "v54b": 59.33
+    "v54a": 27.46,
+    "v54b": 58.89
    },
    "chapters": [
     [
-     5.45,
+     5.38,
      "Night sky"
     ],
     [
-     11.74,
+     11.68,
      "Reflection"
     ],
     [
-     22.4,
+     22.52,
      "The Sun is a star"
     ],
     [
-     36.0,
+     36.02,
      "Planets and moons"
     ],
     [
@@ -148396,27 +148396,27 @@
      "Watch me"
     ],
     [
-     46.64,
+     46.73,
      "Together"
     ],
     [
-     55.81,
+     55.48,
      "Your turn"
     ],
     [
-     62.25,
+     61.85,
      "Spot the mistake"
     ],
     [
-     71.9,
+     71.56,
      "In real life"
     ],
     [
-     75.21,
+     75.04,
      "Back to the night sky"
     ],
     [
-     80.14,
+     79.97,
      "Remember"
     ]
    ],
@@ -148424,259 +148424,259 @@
    "burned": true
   },
   "5.5": {
-   "src": "media/mv/sc4/5-5.mp4",
+   "src": "media/mv/sc4/5-5.mp4?v=6157805",
    "poster": "media/mv/sc4/5-5_poster.jpg",
    "srt": "media/mv/sc4/5-5.srt",
-   "dur": 89.6,
+   "dur": 90.2,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     1.62,
+     1.65,
      "I'm Captain Shelly."
     ],
     [
-     2.47,
+     2.51,
      "Stage 4 Science."
     ],
     [
-     3.18,
+     3.24,
      "Lesson 5.5: Day and night."
     ],
     [
-     5.13,
+     5.22,
      "At lunchtime, Mia calls Grandma on the other side of the world."
     ],
     [
-     7.69,
+     7.81,
      "Grandma says: good night!"
     ],
     [
-     8.71,
+     8.84,
      "It's dark here!"
     ],
     [
-     9.87,
+     10.0,
      "How can it be day and night at the same time?"
     ],
     [
-     11.72,
+     11.85,
      "Let's find out."
     ],
     [
-     12.89,
+     13.02,
      "Let's remember."
     ],
     [
-     13.5,
+     13.64,
      "The Sun is a star."
     ],
     [
-     14.24,
+     14.38,
      "It makes its own light."
     ],
     [
-     15.73,
+     15.88,
      "Quick question."
     ],
     [
-     16.35,
+     16.47,
      "Does the Earth make its own light?"
     ],
     [
-     21.3,
+     21.34,
      "No!"
     ],
     [
-     22.43,
+     22.47,
      "Your turn."
     ],
     [
-     22.85,
+     22.88,
      "Why do we have day and night?"
     ],
     [
-     24.07,
+     24.09,
      "Pause the video and choose."
     ],
     [
-     26.6,
+     26.62,
      "The Earth spins!"
     ],
     [
-     28.35,
+     28.58,
      "The Earth is always spinning, like a top."
     ],
     [
-     30.07,
+     30.28,
      "The side facing the Sun has day."
     ],
     [
-     31.41,
+     31.6,
      "The side facing away has night."
     ],
     [
-     33.26,
+     33.44,
      "In the morning, the Sun seems to rise in the east."
     ],
     [
-     35.29,
+     35.4,
      "In the evening, it seems to set in the west."
     ],
     [
-     37.07,
+     37.13,
      "But it is the Earth that is turning!"
     ],
     [
-     39.08,
+     39.09,
      "Watch me use a torch and a ball."
     ],
     [
-     40.37,
+     40.39,
      "I spin the ball slowly."
     ],
     [
-     41.31,
+     41.33,
      "Each part has light, then dark, then light again."
     ],
     [
-     43.29,
+     43.32,
      "Day, night, day!"
     ],
     [
-     44.49,
+     44.52,
      "Let's think together."
     ],
     [
-     45.33,
+     45.37,
      "When it is day for Mia, the other side of the Earth is facing away from the Sun."
     ],
     [
-     48.54,
+     48.6,
      "What time is it there?"
     ],
     [
-     49.42,
+     49.48,
      "Think with me."
     ],
     [
-     53.53,
+     53.6,
      "Night!"
     ],
     [
-     54.68,
+     54.81,
      "Your turn."
     ],
     [
-     55.09,
+     55.23,
      "How long does the Earth take to spin round once?"
     ],
     [
-     57.07,
+     57.25,
      "Pause the video and choose."
     ],
     [
-     59.58,
+     59.78,
      "24 hours, one whole day!"
     ],
     [
-     61.74,
+     62.01,
      "Kiko said: the Sun goes round the Earth every day."
     ],
     [
-     63.82,
+     64.1,
      "Can you spot the mistake?"
     ],
     [
-     68.41,
+     68.69,
      "The Sun only seems to move."
     ],
     [
-     69.51,
+     69.83,
      "Really, the Earth is spinning!"
     ],
     [
-     71.28,
+     71.63,
      "Pilots and travellers change their watches when they fly, because it is a different time across the world."
     ],
     [
-     76.12,
+     76.62,
      "So Mia's side of the Earth faced the Sun: day!"
     ],
     [
-     78.02,
+     78.5,
      "Grandma's side faced away: night!"
     ],
     [
-     79.93,
+     80.4,
      "Let's remember."
     ],
     [
-     80.55,
+     81.04,
      "The Earth spins."
     ],
     [
-     81.22,
+     81.73,
      "The side facing the Sun has day."
     ],
     [
-     83.1,
+     83.64,
      "One spin takes 24 hours."
     ],
     [
-     85.33,
+     85.83,
      "Well done, shining star! Now practise lesson 5.5 on Camday."
     ]
    ],
    "times": {
-    "v55a": 25.55,
-    "v55b": 58.53
+    "v55a": 25.57,
+    "v55b": 58.73
    },
    "chapters": [
     [
-     4.88,
+     4.97,
      "Calling Grandma"
     ],
     [
-     12.64,
+     12.77,
      "The Sun"
     ],
     [
-     22.18,
+     22.22,
      "The spinning Earth"
     ],
     [
-     33.01,
+     33.19,
      "Sunrise and sunset"
     ],
     [
-     38.83,
+     38.84,
      "Watch me"
     ],
     [
-     44.24,
+     44.27,
      "Together"
     ],
     [
-     54.43,
+     54.56,
      "Your turn"
     ],
     [
-     61.49,
+     61.76,
      "Spot the mistake"
     ],
     [
-     71.03,
+     71.38,
      "In real life"
     ],
     [
-     75.87,
+     76.37,
      "Back to Mia"
     ],
     [
-     79.67,
+     80.15,
      "Remember"
     ]
    ],
