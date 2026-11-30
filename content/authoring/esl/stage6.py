@@ -1,472 +1,338 @@
 # -*- coding: utf-8 -*-
-"""Camday ESL Stage 6 (ages 10–11). Original texts and questions written by the Camday teaching team."""
+"""Camday ESL Stage 6 (ages 10-11), rebuilt unit by unit to follow the school course (9 units, 6 lessons each).
+Every text, listening script, question and model answer is a Camday original. The story: Noor and Leo cross the Future City
+looking for Professor Quill's treasure; each lesson's task earns the next clue. Written by the Camday teaching team."""
+from ekit import parse
+REBUILT = True
 
 UNITS = [
-("Adventure Fiction", "Reading fiction", "Building tension, the second conditional, complex sentences with although and while, and an adventure story.", """
-L 1.1 | Lost in the jungle | Recognise how writers build tension in an adventure story.
-W tension | a feeling that something exciting or dangerous is about to happen | 😰
-W cliff | a high, steep side of rock | 🏔️
-W vine | a long climbing plant | 🌿
-W echo | a sound that comes back to you | 🔊
-W panic | sudden strong fear that stops you thinking clearly | 😱
-W determined | not willing to give up | 💪
-G Complex sentences (although, while, as soon as) | Join a main clause and a subordinate clause with words like although, while and as soon as. | Although it was dark, Kai kept walking. / As soon as she heard the roar, she ran.
-g ___ it was raining, they continued the climb. | Although | Because, So | Contrast: although.
-g She held the map ___ her brother looked for the path. | while | although, unless | At the same time: while.
-g ___ the sun rose, they packed their tent. | As soon as | Although, Unless | Immediately when: as soon as.
-g He was tired, ___ he didn't stop. | but | because, so that | Contrast in one sentence: but.
-g They waited ___ the storm had passed. | until | although, while | Up to that time: until.
-g ___ she was scared, she crossed the bridge. | Although | Because, Since | Contrast: although.
-g We'll be safe ___ we stay together. | as long as | although, while | On condition: as long as.
-T The rope bridge | adventure story
-> The jungle was silent. Too silent. Kai looked back, but his guide had disappeared into the green shadows.
-> ‘Hello?’ he called. Only his own echo answered.
-> Although his heart was racing, Kai forced himself to think. He remembered the river – if he followed it downhill, he would reach the village.
-> As soon as he found the water, he saw the problem. An old rope bridge hung across a deep gorge. Half of the wooden steps were missing, and the vines that held it creaked in the wind.
-> Kai took one step. The bridge swayed. He took another. Something snapped below his foot – and a step tumbled down into the darkness.
-> He did not look down. Determined, he gripped the ropes and kept moving, one breath, one step at a time.
-q Why was Kai alone? | His guide had disappeared. | He ran away., He was exploring at night. | his guide had disappeared into the green shadows
-q What answered when Kai called? | his own echo | his guide, a monkey | Only his own echo answered.
-q What was Kai's plan? | follow the river downhill to the village | wait for his guide, climb a tree | if he followed it downhill, he would reach the village
-q What was wrong with the bridge? | Half of the steps were missing. | It was made of metal., It was on fire. | Half of the wooden steps were missing
-q Which sentence builds the most tension? | Something snapped below his foot. | The jungle was green., He remembered the river. | A sudden danger makes the reader worried.
-t Kai panicked and ran back. | F | He kept moving, determined.
-t The bridge moved when Kai stepped on it. | T | The bridge swayed.
-t ‘Too silent.’ is a short sentence used to build tension. | T | Short sentences make readers feel uneasy.
-o Although it was dark, Kai kept walking.
-o As soon as she heard the roar, she ran.
-o He gripped the ropes and kept moving.
-s tension | tention, tenshun
-s determined | determind, ditermined
-s disappeared | dissapeared, disapeared
-s jungle | jungel, jungul
-s swayed | swaid, swayd
-L 1.2 | What would you do? | Use the second conditional for imaginary situations.
-W imaginary | not real; only in your mind | 💭
-W survive | stay alive in a dangerous situation | 🏕️
-W shelter | a place that protects you from weather or danger | ⛺
-W signal | a sign, light or sound that sends a message | 🚨
-W supplies | food, water and other things you need | 🎒
-W rescue team | a group of people who save others | 🚁
-G Second conditional | Use If + past simple, would + verb for imaginary or unlikely situations. | If I were lost, I would stay calm. / If we had a boat, we would leave the island.
-g If I ___ lost in a forest, I would follow a river. | were | am, will be | Imaginary: If I were…
-g If we had a mirror, we ___ send a signal. | would | will, did | would + verb.
-g If she found water, she ___ survive. | would | will, can | would + verb.
-g What would you do if you ___ a bear? | saw | see, will see | If + past simple.
-g If I had a map, I ___ be lost. | wouldn't | won't, didn't | wouldn't + verb.
-g If they ___ more supplies, they could stay longer. | had | have, will have | If + past simple.
-g I would build a shelter if it ___ dark. | got | gets, will get | if + past simple.
-T Island survival guide | advice text
-> Imagine your boat has broken and you are stuck on a small island. What would you do?
-> If I were in this situation, I would stay calm first. Panic wastes energy.
-> Next, I would look for fresh water. Without water, a person can only survive for about three days.
-> Then I would build a shelter. If there were palm trees, I would use their large leaves for the roof.
-> Finally, I would make a signal for rescue teams. If I wrote ‘SOS’ in big letters with stones on the beach, a plane would see it from the sky.
-q What is the first thing the writer would do? | stay calm | build a shelter, swim away | I would stay calm first.
-q Why should you not panic? | It wastes energy. | It makes you hungry., It is too noisy. | Panic wastes energy.
-q How long can a person survive without water? | about three days | about three weeks, about three hours | about three days
-q What would the writer use palm leaves for? | the roof of a shelter | a signal, food | use their large leaves for the roof
-q Why would the writer write SOS with stones? | so a plane could see it | to decorate the beach, to count the days | a plane would see it from the sky
-t The text describes a real event. | F | It is imaginary: ‘Imagine…’
-t The writer would look for water before building a shelter. | T | Next, water; then a shelter.
-t ‘If I were in this situation, I would stay calm’ is a second conditional. | T | If + past, would + verb.
-o If I were lost, I would stay calm.
-o We would build a shelter.
-o What would you do?
-s survive | servive, survyve
-s shelter | sheltor, shelta
-s signal | signel, signall
-s supplies | suplies, supplys
-s imaginary | imaginery, imagenary
-"""),
-("Lives that Inspire", "Reading non-fiction", "Biography, the past simple passive, time connectives and a timeline of an inventor's life.", """
-L 2.1 | A life in science | Read a biography and use time connectives to follow events.
-W biography | the story of a person's life written by someone else | 📘
-W scientist | a person who studies the natural world | 🔬
-W award | a prize for doing something well | 🏆
-W discovery | finding something for the first time | 🧭
-W education | the learning you get at school and university | 🎓
-W inspire | make someone want to do something great | 🌟
-G Time connectives in biographies | Biographies follow time order. Use connectives like in 1950, as a child, later, after that, by the age of, eventually. | As a child, she loved stars. / By the age of 20, she had finished university.
-g ___ a child, she collected insects. | As | When, While | As a child.
-g ___ 1975, she moved to Kenya. | In | On, At | Years: in.
-g ___ the age of twelve, he had built a radio. | By | In, On | By the age of…
-g She studied hard. ___ that, she became a doctor. | After | Before, While | After that.
-g ___, after many years of work, she won the prize. | Eventually | Firstly, Suddenly | After a long time: eventually.
-g He was born ___ 14 March. | on | in, at | Dates: on.
-g ___ her life, she wrote ten books. | During | Since, By | Through a period: during.
-T Dr Asha Rao, the seed saver | biography
-> Asha Rao was born in a farming village in India in 1952. As a child, she helped her grandmother collect seeds from the best rice plants every harvest.
-> Although few girls in her village went to university, Asha won a place to study plant science. After that, she worked in labs in India and Brazil.
-> In the 1980s, Asha noticed that many old types of rice were disappearing because farmers were all planting the same new kind. She decided to act.
-> Over the next thirty years, she and her team travelled to more than two hundred villages. They collected and saved seeds from over 1,500 kinds of rice.
-> In 2015, Dr Rao received an international award. She said, ‘My grandmother was my first teacher. She taught me that every seed is a story.’
-q Where was Asha Rao born? | in a farming village in India | in Brazil, in a big city in India | born in a farming village in India
-q What did Asha do with her grandmother? | collected seeds from the best rice plants | sold rice at the market, planted trees | helped her grandmother collect seeds
-q Why were old types of rice disappearing? | Farmers were all planting the same new kind. | There was no rain., Animals ate them. | farmers were all planting the same new kind
-q How many kinds of rice did her team save? | over 1,500 | about 200, exactly 30 | over 1,500 kinds of rice
-q Who does Dr Rao call her first teacher? | her grandmother | her mother, a professor | My grandmother was my first teacher.
-t Many girls in Asha's village went to university. | F | Few girls went to university.
-t Asha received an award in 2015. | T | In 2015, Dr Rao received an international award.
-t The biography is written in time order. | T | 1952 → university → 1980s → 2015.
-o As a child, she loved plants.
-o She won an award in 2015.
-o After that, she worked in Brazil.
-s biography | biograhpy, biografy
-s scientist | sientist, scientest
-s discovery | discovry, discovary
-s education | educasion, edducation
-s international | internasional, internationel
-L 2.2 | Made and used | Use the past simple passive to talk about inventions and history.
-W prototype | the first model of a new invention | 🧪
-W patent | a document that says an invention belongs to you | 📜
-W engineer | a person who designs machines, roads or bridges | 👷
-W manufacture | make things in large numbers in a factory | 🏭
-W launch | send out or start something new | 🚀
-W wheelchair | a chair with wheels for people who cannot walk easily | 🦽
-G Past simple passive | Use was / were + past participle when the person who did the action is less important or unknown. Use ‘by’ to say who did it. | The bridge was built in 1932. / The first phones were made by hand. / The vaccine was developed by a team of doctors.
-g The first bicycle ___ built in Germany. | was | were, is | One thing in the past: was.
-g These photos ___ taken in 1990. | were | was, are | Plural in the past: were.
-g The telephone was ___ in the 1870s. | invented | invent, inventing | was + past participle.
-g The school was opened ___ the mayor. | by | from, with | Who did it: by.
-g The letters were ___ by hand. | written | wrote, write | were + past participle.
-g The first email ___ sent in 1971. | was | were, is | was + past participle.
-g The cars ___ made in a factory in Japan. | were | was, are | Plural in the past: were.
-T The all-terrain wheelchair | history of an invention
-> Ordinary wheelchairs work well on smooth floors, but sand, mud and rocks can stop them completely.
-> In 2008, a group of engineering students wanted to change this. A first prototype was built from bicycle parts in a university workshop. It was tested on a beach, where its wide tyres rolled easily over the sand.
-> The design was improved many times. Lighter materials were used, and a hand-pedal system was added so users could climb small hills.
-> In 2012, a patent was given to the team, and the chair was manufactured by a small company. Today, thousands of these chairs are used around the world, from mountain paths to national parks.
-q What can stop ordinary wheelchairs? | sand, mud and rocks | rain, carpets | sand, mud and rocks can stop them
-q What was the first prototype built from? | bicycle parts | wood, car parts | built from bicycle parts
-q Where was the prototype tested? | on a beach | on a mountain, in a hospital | It was tested on a beach.
-q Why was a hand-pedal system added? | so users could climb small hills | to make it faster on roads, to make it lighter | so users could climb small hills
-q Which sentence is in the past simple passive? | The design was improved many times. | Ordinary wheelchairs work well., A group of students wanted to change this. | was + past participle
-t The chair was invented by a big car company. | F | It was designed by engineering students.
-t The team got a patent in 2012. | T | In 2012, a patent was given to the team.
-t The chair is used only in hospitals. | F | It is used from mountain paths to national parks.
-o The bridge was built in 1932.
-o The chair was tested on a beach.
-o The letters were written by hand.
-s engineer | enginear, engeneer
-s prototype | prototipe, protottype
-s manufactured | manufactered, manifactured
-s wheelchair | weelchair, wheelchaire
-s improved | improoved, improvd
-"""),
-("Images in Poetry", "Poetry", "Metaphor, imagery and the senses, and choosing powerful verbs in poems.", """
-L 3.1 | The sea is a hungry dog | Understand metaphors and how they differ from similes.
-W metaphor | saying something IS something else to describe it | 🎭
-W imagery | words that create pictures in the reader's mind | 🖼️
-W restless | unable to stay still or calm | 🌀
-W pebble | a small smooth stone | 🪨
-W roar | a long, loud, deep sound | 🦁
-W gnaw | bite something again and again | 🦷
-G Metaphor or simile? | A simile compares using ‘like’ or ‘as’. A metaphor says one thing IS another. | Simile: The sea is like a hungry dog. / Metaphor: The sea is a hungry dog.
-g ‘The classroom was a zoo.’ This is a ___. | metaphor | simile, rhyme | It says the room IS a zoo.
-g ‘Her voice was like music.’ This is a ___. | simile | metaphor, alliteration | It uses ‘like’.
-g ‘Time is a thief.’ This is a ___. | metaphor | simile, rhyme | It says time IS a thief.
-g ‘He was as quiet as a mouse.’ This is a ___. | simile | metaphor, onomatopoeia | It uses ‘as … as’.
-g ‘The stars were diamonds in the sky.’ This is a ___. | metaphor | simile, question | They ARE diamonds.
-g ‘The snow fell like feathers.’ This is a ___. | simile | metaphor, rhyme | It uses ‘like’.
-g ‘My brother is a couch potato.’ This is a ___. | metaphor | simile, alliteration | He IS a potato (not really!).
-T The sea | poem
-> The sea is a hungry dog,
-> Restless and grey,
-> It rolls on the beach all day.
-> It gnaws on the pebbles with its clattering teeth,
-> And howls at the moon from the rocks beneath.
-> But on quiet summer nights,
-> When the wind lies still,
-> It sleeps with its head on its paws –
-> Calm, and perfectly still.
-q What is the sea compared to? | a hungry dog | a cat, a storm cloud | The sea is a hungry dog.
-q What colour is the sea in the poem? | grey | blue, green | Restless and grey
-q What does the sea gnaw on? | the pebbles | bones, the boats | It gnaws on the pebbles.
-q When is the sea calm? | on quiet summer nights | in winter, every morning | But on quiet summer nights
-q Why does the poet use ‘clattering teeth’? | to help us hear the pebbles moving in the waves | because dogs bite people, to describe a real dog | The sound of the pebbles is like teeth.
-t The whole poem is built on one metaphor. | T | The sea is a hungry dog, all the way through.
-t The poem uses ‘like’ to compare the sea to a dog. | F | It says the sea IS a dog: a metaphor.
-t The sea is described as always wild. | F | It sleeps on quiet summer nights.
-o The sea is a hungry dog.
-o It gnaws on the pebbles.
-o Time is a thief.
-s metaphor | metafor, metaphore
-s restless | restles, rest-less
-s pebbles | pebels, peebles
-s clattering | clatering, clatterring
-s perfectly | perfectley, perfecly
-L 3.2 | Five senses poem | Use sensory language and powerful verbs.
-W sense | sight, hearing, smell, taste or touch | 👃
-W crunchy | making a noise when you bite it | 🥨
-W fragrant | having a sweet, pleasant smell | 🌸
-W bitter | a sharp, strong taste, not sweet | ☕
-W rough | not smooth to touch | 🪵
-W glimmer | shine with a weak light | 🕯️
-G Powerful verbs | A powerful verb gives a clearer picture than a general one. Instead of ‘went’, try raced, crept, wandered. Instead of ‘said’, try whispered, snapped, muttered. | The fox went across the road. → The fox crept across the road.
-g The cheetah ___ across the plain. (moved very fast) | sprinted | walked, went | Very fast: sprinted.
-g The old man ___ up the hill. (walked slowly and with effort) | trudged | ran, skipped | Slow and heavy: trudged.
-g ‘Go away!’ she ___. (said angrily) | snapped | whispered, sang | Angrily: snapped.
-g The baby ___ on the floor. (moved on hands and knees) | crawled | jogged, marched | On hands and knees: crawled.
-g The children ___ into the playground. (ran happily) | burst | crept, strolled | Fast and excited: burst.
-g He ___ his water in one go. (drank fast) | gulped | sipped, tasted | Fast: gulped.
-g The leaves ___ to the ground. (fell slowly and lightly) | drifted | crashed, threw | Slowly and lightly: drifted.
-T Grandma's kitchen | poem
-> I see the glimmer of the oven light, a golden eye that never sleeps.
-> I hear the kettle hiss and spit, the radio humming old, slow songs.
-> I smell the fragrant bread that rises like a warm cloud in its tin.
-> I taste the bitter coffee Grandpa sips, and the crunchy biscuits I'm not supposed to have.
-> I touch the rough, old wooden table, scratched by fifty years of plates.
-> And I feel at home.
-q What does the oven light look like? | a golden eye that never sleeps | a star, a candle | a golden eye that never sleeps
-q What does the radio play? | old, slow songs | loud new music, the news | the radio humming old, slow songs
-q What does the bread rise like? | a warm cloud | a balloon, the sun | rises like a warm cloud in its tin
-q Who drinks the bitter coffee? | Grandpa | Grandma, the speaker | the bitter coffee Grandpa sips
-q How does the speaker feel at the end? | at home | lonely, hungry | And I feel at home.
-t Each line uses a different sense. | T | see, hear, smell, taste, touch, feel.
-t The table is smooth and new. | F | It is rough and old.
-t The speaker is allowed to eat the biscuits. | F | I'm not supposed to have them.
-o I smell the fragrant bread.
-o The fox crept across the road.
-o The kettle hisses and spits.
-s fragrant | fragrent, fragant
-s bitter | biter, bittor
-s crunchy | crunchey, crunshy
-s glimmer | glimer, glimmor
-s biscuits | biskits, biscits
-"""),
-("Our Planet, Our Choice", "Argument and discussion", "Environmental issues, formal letters, ‘have to / don't have to’, and linking words for arguments.", """
-L 4.1 | Plastic in the ocean | Read an argument and identify points, evidence and linking words.
-W pollution | damage to air, water or land caused by harmful things | 🏭
-W single-use | made to be used only once and then thrown away | 🥤
-W marine | to do with the sea | 🐠
-W reduce | make smaller or less | 📉
-W harmful | causing damage | ☠️
-W alternative | another thing you can choose instead | 🔄
-G Linking words for arguments | Use firstly, furthermore, in addition, however, therefore and in conclusion to organise an argument. | Firstly, plastic harms sea animals. / However, some plastic is useful. / Therefore, we should use less.
-g ___, plastic bags harm sea turtles. (first point) | Firstly | Finally, However | First point: firstly.
-g Plastic is cheap. ___, it lasts for hundreds of years. (adding a point) | Furthermore | However, Therefore | Adding: furthermore.
-g Some plastic is useful in hospitals. ___, most of it is used only once. (contrast) | However | Therefore, Firstly | Contrast: however.
-g Plastic is harmful. ___, we should use less of it. (result) | Therefore | However, Although | Result: therefore.
-g ___, we must all act now. (final point) | In conclusion | Firstly, In addition | End: in conclusion.
-g ___ to harming animals, plastic pollutes beaches. | In addition | However, Therefore | Adding: in addition to.
-g Paper bags are an alternative. ___, they need trees. | On the other hand | Therefore, Firstly | Contrast: on the other hand.
-T Why we should ban single-use plastic at school | argument
-> Every year, millions of tonnes of plastic end up in the ocean. Our school should stop using single-use plastic, and here is why.
-> Firstly, plastic is harmful to marine life. Sea turtles often mistake plastic bags for jellyfish and eat them.
-> Furthermore, plastic does not disappear. A plastic bottle can take around 450 years to break down.
-> However, some people say that plastic is cheap and convenient. This is true, but there are good alternatives, such as metal water bottles and paper straws.
-> Therefore, I believe our school should ban single-use plastic by next year. In conclusion, small changes at school can help to reduce pollution in the whole ocean.
-q What does the writer want the school to do? | stop using single-use plastic | recycle more paper, buy new bottles | Our school should stop using single-use plastic.
-q Why do sea turtles eat plastic bags? | They think the bags are jellyfish. | They like the taste., They are very hungry. | mistake plastic bags for jellyfish
-q How long can a plastic bottle take to break down? | around 450 years | around 45 years, around 4 years | around 450 years
-q What do some people say in favour of plastic? | It is cheap and convenient. | It is good for turtles., It is beautiful. | plastic is cheap and convenient
-q What is the purpose of ‘However’ in this text? | to show the other side of the argument | to add another reason, to end the text | It introduces a counter-argument.
-t The writer gives an alternative to plastic bottles. | T | metal water bottles
-t The writer thinks plastic should be banned next week. | F | by next year
-t The text ends with a conclusion. | T | In conclusion…
-o Firstly, plastic harms sea animals.
-o Therefore, we should use less plastic.
-o However, some plastic is useful.
+("My World", "Listening, reading and writing", "Feelings that connect us, finding places on a map, people we admire, first-time experiences and a story about a name.", parse("""
+L 1.1 | What connects us? | Talk about feelings and say what causes them; use the present perfect for recent events.
+W nervous | worried about something that is going to happen | 😬
+W awesome | extremely good | 🤩
+W pollution | dirty air, water or land that harms living things | 🏭
+W harm | to hurt or damage | 🤕
+W starve | to suffer or die because there is no food | 🍽️
+W mean | unkind to other people | 😠
+W scratch | to cut the skin a little with something sharp, like claws | 🐱
+W bully | a person who hurts or frightens someone again and again | 🚫
+G Present perfect for recent events | Use have / has + past participle when something happened recently and the time is not important. Use just for a moment ago, yet in questions and negatives, and ever to ask about experiences. | I have drawn a robot. / Have you finished yet? / She has just seen a drone.
+g Have you ___ your clue card yet? | finished | finish, finishing | have + past participle: finished.
+g Leo has ___ drawn a city bus. | just | yet, ever | just = a moment ago.
+g Have you ___ been scared of a robot? | ever | yet, just | ever asks about any time in your life.
+g Noor ___ written the word 'storm'. | has | have, is | she + has.
+g We haven't found the second gem ___. | yet | just, ever | yet goes at the end of a negative sentence.
+g Why ___ you drawn a kitten? | have | has, did | you + have.
+g I've ___ my card into six parts. | divided | divide, dividing | have + past participle: divided.
+g The guide has ___ us an example. | shown | show, showed | have + past participle: shown.
+g They ___ played this game before. | have never | has never, never has | they + have never + past participle.
+A The clue cards | Noor and Leo are at the gate of the Future City. They look at four picture cards and say how each one makes them feel.
+a Leo: Card one is a street dog. Dogs make me feel nervous. A dog chased me last year.
+a Noor: Really? I feel happy when I see a dog. But card two makes me angry. It shows a river full of plastic.
+a Leo: Me too. Pollution harms the fish. I get angry when people throw rubbish in the water.
+a Noor: Look at card three. It's a rollercoaster! I get excited when I go fast.
+a Leo: Not me. Rollercoasters make me feel scared. I have never been on one.
+a Noor: And card four is a telescope. I'm interested in the stars. I've just read a book about planets.
+a Leo: So we both get angry about pollution. That is our connection!
+l How does the dog card make Leo feel? | nervous | happy, excited | Leo says dogs make him feel nervous.
+l Which card makes both children angry? | the river full of plastic | the telescope, the rollercoaster | Noor is angry about card two and Leo says 'Me too'.
+l Why does Leo feel scared of card three? | He has never been on a rollercoaster. | A rollercoaster chased him., He fell off one last year. | Leo says he has never been on one.
+l What has Noor just done? | read a book about planets | bought a telescope, been on a rollercoaster | She says: I've just read a book about planets.
+l What is the children's connection? | They both get angry about pollution. | They both love dogs., They are both scared of the stars. | Leo says it at the end.
+T The Connections game | instructions
+> Welcome to the Future City, explorers! Before the gate opens, you must play the Connections game.
+> First, take a card and divide it into six parts. In each part, draw a picture or write a word for one feeling: happy, excited, nervous, angry, interested and scared.
+> Next, swap cards with your partner. Ask questions about the drawings. Why have you drawn a storm? Why have you written 'bully'?
+> Listen to the answers. When you both feel the same way about something, you have found a connection.
+> The gate has just opened for the last team because they found three connections. How many can you find?
+q What must explorers do before the gate opens? | play the Connections game | draw a map of the city, find six gems | you must play the Connections game
+q How many parts does each card have? | six | three, four | divide it into six parts
+q What do the players ask about? | their partner's drawings and words | the weather, the gate | Ask questions about the drawings.
+q When have two players found a connection? | when they feel the same way about something | when they draw the same animal, when they finish first | When you both feel the same way about something
+q Why did the gate open for the last team? | They found three connections. | They drew the best pictures., They asked the guide. | because they found three connections
+q What is the purpose of the game? | to find out what the players have in common | to learn to draw, to win a prize | The game is about finding connections between people.
+t Players write or draw six feelings. | T | One feeling in each of the six parts.
+t Players keep their own card and do not show it. | F | They swap cards with a partner.
+t 'Why have you drawn a storm?' is a question in the present perfect. | T | have + you + past participle.
+t The game shows how people are connected. | T | It finds feelings that players share.
+o Why have you drawn a storm?
+o Pollution makes me feel angry.
+o I get excited when I go fast.
+o We have just found a connection.
+s nervous | nervus, nervious
+s awesome | awsome, awesume
 s pollution | polution, pollusion
-s alternative | alternitive, altenative
-s environment | enviroment, environmant
-s marine | mareen, marin
-s convenient | convinient, convenent
-L 4.2 | A formal letter | Write politely and formally, and use have to / don't have to.
-W formal | serious and polite, used in official writing | 👔
-W request | ask politely for something | 🙏
-W recycling bins | containers for things that can be used again | ♻️
-W consider | think carefully about something | 🤔
-W sincerely | a polite way to end a formal letter | ✉️
-W suggestion | an idea you offer for someone to think about | 💡
-G have to / don't have to | ‘Have to’ means something is necessary. ‘Don't have to’ means it is not necessary (you can choose). | Students have to wear a uniform. / You don't have to bring lunch – the school provides it.
-g We ___ to finish the project by Friday. (necessary) | have | has, having | We have to…
-g She ___ to wear glasses to read. (necessary) | has | have, had to | She has to…
-g You ___ have to pay – the museum is free. (not necessary) | don't | doesn't, mustn't | Not necessary: don't have to.
-g He ___ have to come if he is busy. (not necessary) | doesn't | don't, mustn't | He doesn't have to…
-g ___ we have to bring our own paper? | Do | Does, Are | Question: Do we have to…?
-g Visitors ___ to sign in at the office. (necessary) | have | has, having | Visitors have to…
-g It's Saturday, so I ___ have to get up early. | don't | doesn't, mustn't | Not necessary.
-T A letter to the head teacher | formal letter
-> Dear Mrs Okafor,
-> I am writing on behalf of the Year 6 Eco Club to request more recycling bins for our school.
-> At the moment, there is only one recycling bin, which is next to the office. As a result, most students have to walk a long way to recycle, so many simply throw paper and bottles into the ordinary bins.
-> We would like to suggest placing a recycling bin in every classroom. The Eco Club is happy to empty them every Friday, so the cleaners would not have to do any extra work.
-> We hope that you will consider our suggestion. Thank you for your time.
-> Yours sincerely,
-> Daniel Mensah (Eco Club leader)
-q Who is the letter to? | Mrs Okafor, the head teacher | the Eco Club, the cleaners | Dear Mrs Okafor
-q What does the Eco Club want? | more recycling bins | a new classroom, more cleaners | to request more recycling bins
-q Where is the only recycling bin now? | next to the office | in the playground, in Year 6 | next to the office
-q Who will empty the new bins? | the Eco Club | the cleaners, the head teacher | The Eco Club is happy to empty them every Friday
-q Why is the letter formal? | It is to a head teacher and makes a serious request. | It is to a friend., It tells a funny story. | Formal letters are polite and serious.
-t The cleaners would have to do more work. | F | The cleaners would not have to do any extra work.
-t The letter ends with ‘Yours sincerely’. | T | Yours sincerely, Daniel Mensah
-t Daniel is the leader of the Eco Club. | T | Daniel Mensah (Eco Club leader)
-o I am writing to request more bins.
-o You don't have to pay.
-o We hope you will consider our suggestion.
-s sincerely | sincerly, sincerley
-s suggestion | sugestion, suggesion
-s recycling | recyling, recycleing
-s consider | concider, considder
-s behalf | behaf, behalve
-"""),
-("Behind the Headlines", "Journalism and media", "News and opinion articles, reported questions, the present perfect for news, and checking sources.", """
-L 5.1 | Breaking news | Use the present perfect for news and recognise the features of a news article.
-W breaking news | news about something that has just happened | 🚨
-W journalist | a person who writes news for newspapers, TV or websites | 📝
-W source | where information comes from | 🔗
-W interview | a meeting where someone answers questions | 🎙️
-W according to | as reported by someone | 🗣️
-W emergency | a sudden, serious and dangerous situation | 🆘
-G Present perfect for news | News often begins with the present perfect to give the main fact, then uses the past simple for details. | A storm has hit the coast. It arrived at 6 a.m. / Scientists have found a new species of frog.
-g A huge storm ___ hit the north coast. | has | have, is | Main news: has hit.
-g Scientists ___ discovered a new kind of frog. | have | has, are | Plural: have discovered.
-g The storm ___ at 6 a.m. yesterday. (detail with a time) | arrived | has arrived, arrives | Finished time: past simple.
-g The mayor has ___ the roads closed. | ordered | order, ordering | has + past participle.
-g ___ anyone been hurt? | Has | Have, Did | Anyone: Has… been?
-g Two schools ___ closed today. | have | has, are | Plural: have closed.
-g Firefighters ___ the fire at 9 p.m. last night. | put out | have put out, puts out | Finished time: past simple.
-T Storm hits coastal town | news article
-> STORM CAUSES FLOODING IN PORT ALBA
-> A powerful storm has hit the coastal town of Port Alba, causing flooding in more than two hundred homes.
-> The storm arrived at around 6 a.m. on Tuesday, bringing winds of over 120 kilometres an hour. Several trees fell onto roads, and the town's main bridge was closed for safety.
-> According to the fire service, no one has been seriously hurt. ‘Our emergency teams worked through the night,’ said Chief Officer Maria Santos in an interview.
-> Schools in the area will stay closed until Friday. Residents have been asked to avoid the beach while the sea is still rough.
-q Where did the storm hit? | Port Alba | Port Santos, a mountain village | the coastal town of Port Alba
-q How many homes were flooded? | more than two hundred | about twenty, over two thousand | more than two hundred homes
-q When did the storm arrive? | at around 6 a.m. on Tuesday | at midnight on Monday, on Friday | around 6 a.m. on Tuesday
-q Who is Maria Santos? | the Chief Officer of the fire service | a journalist, a teacher | said Chief Officer Maria Santos
-q Why was the main bridge closed? | for safety | for repairs before the storm, for a festival | closed for safety
-t Many people were seriously hurt. | F | No one has been seriously hurt.
-t Schools will open again on Wednesday. | F | They will stay closed until Friday.
-t The article includes a quote from an interview. | T | ‘Our emergency teams worked through the night’
-o A storm has hit the coast.
-o No one has been seriously hurt.
-o Schools will stay closed until Friday.
-s journalist | journelist, jurnalist
-s emergency | emergancy, emergensy
-s interview | intervew, interveiw
-s according | acording, accordding
-s residents | residants, recidents
-L 5.2 | Ask the right questions | Report questions and decide if a source is reliable.
-W reliable | that you can trust | ✅
-W fake | not real or true, made to trick people | 🚫
-W check | make sure something is correct | 🔍
-W share | send something to other people, often online | 📤
-W website | a group of pages on the internet | 🌐
-W evidence | facts that show something is true | 📊
-G Reported questions | In reported questions the word order is like a statement (subject + verb). Use if / whether for yes/no questions. Move the tense back. | ‘Where do you live?’ → She asked where I lived. / ‘Is it true?’ → He asked if it was true.
-g ‘Where is the station?’ → She asked where the station ___. | was | is, did | Statement order + past.
-g ‘Are you a journalist?’ → He asked ___ I was a journalist. | if | that, what | Yes/no question: if.
-g ‘What time does it start?’ → They asked what time it ___. | started | starts, did start | Statement order + past.
-g ‘Can you help me?’ → She asked if I ___ help her. | could | can, will | can → could.
-g ‘Did you see the storm?’ → He asked if I ___ the storm. | had seen | saw, see | did see → had seen.
-g ‘Why are you late?’ → The teacher asked why I ___ late. | was | am, were | Statement order: I was.
-g ‘Will it rain?’ → Mia asked ___ it would rain. | whether | that, what | Yes/no question: whether / if.
-T Is it real? Five questions to ask | advice article
-> Every day we see hundreds of stories online. Some are true, but some are fake. How can you tell?
-> Last week our class interviewed Mr Lee, a news journalist. We asked him how he checked his stories. He said that he always asked five questions.
-> 1. Who wrote it? A reliable source tells you who the writer is.
-> 2. When was it written? Old news is sometimes shared as if it were new.
-> 3. Is there evidence? Look for facts, numbers and quotes from real people.
-> 4. Do other trusted websites report the same story?
-> 5. How does it make me feel? Fake stories often try to make you angry or scared, so that you share them quickly.
-> Mr Lee said that if we weren't sure, we shouldn't share the story.
-q Who did the class interview? | Mr Lee, a news journalist | a police officer, a website owner | we interviewed Mr Lee, a news journalist
-q How many questions does Mr Lee ask? | five | three, ten | he always asked five questions
-q Why is old news a problem? | It is sometimes shared as if it were new. | It is always fake., It is too long. | Old news is sometimes shared as if it were new.
-q Why do fake stories try to make you angry or scared? | so that you share them quickly | to make you laugh, to teach you | so that you share them quickly
-q What should you do if you aren't sure? | not share the story | share it with everyone, write to the newspaper | if we weren't sure, we shouldn't share the story
-t A reliable source tells you who the writer is. | T | Question 1.
-t All stories online are fake. | F | Some are true, but some are fake.
-t ‘We asked him how he checked his stories’ is a reported question. | T | Statement word order, tense moved back.
-o She asked where I lived.
-o He asked if it was true.
-o Check the source before you share.
-s reliable | relyable, reliabel
-s evidence | evidance, evedence
-s whether | wether, whither
-s website | websight, webside
-s trusted | trustid, trustted
-"""),
-("Science Fiction", "Reading and writing fiction", "Future worlds, future forms (will, going to, present continuous for plans), and modal verbs for prediction.", """
-L 6.1 | The year 2150 | Read a science fiction story and use future forms correctly.
-W science fiction | stories about the future, space or new technology | 🛸
-W android | a robot that looks like a human | 🤖
-W colony | a place where people from another place settle and live | 🏙️
-W hover | stay in the air in one place | 🚁
-W solar | using energy from the sun | ☀️
-W predict | say what you think will happen | 🔮
-G Future forms | Use will for predictions and quick decisions, going to for plans and clear signs, and the present continuous for fixed arrangements. | In 2150, cities will float. / We're going to visit the colony. / I'm meeting Zara at 6.
-g I think robots ___ do most jobs in the future. (prediction) | will | are going, are | Prediction: will.
-g Look at those clouds! It's ___ to rain. (clear sign) | going | will, go | Clear sign: going to.
-g We ___ meeting the captain at 10 a.m. tomorrow. (fixed arrangement) | are | will, go | Arrangement: present continuous.
-g ‘The phone's ringing.’ ‘I ___ get it!’ (quick decision) | 'll | 'm going to, am | Quick decision: will.
-g She's ___ to study space engineering. (plan) | going | will, goes | Plan: going to.
-g In the future, people ___ live on Mars. (prediction) | might | are, going | Possible prediction: might.
-g Our ship ___ at 5 p.m. – it's on the timetable. | leaves | leave, leaving | Timetables: present simple.
-T Zara's first day on Ocean Colony | science fiction
-> The year was 2150, and Ocean Colony floated two hundred metres below the waves. Zara pressed her face to the thick glass window. A shoal of silver fish turned like a single shining cloud.
-> ‘Your lessons begin in ten minutes,’ said Tik, her android helper. ‘Today you are learning how the colony makes oxygen from seawater.’
-> Zara sighed. ‘Tik, will I ever see the sky?’
-> Tik's blue eyes flickered. ‘Your family is going to visit the surface station next month. The weather forecast says it will be sunny.’
-> Zara smiled for the first time that day. She had never felt real sunlight on her skin. Next month, she would.
-q Where is Ocean Colony? | two hundred metres below the waves | on Mars, on a mountain | floated two hundred metres below the waves
-q Who is Tik? | Zara's android helper | Zara's brother, a teacher | Tik, her android helper
-q What is Zara learning about today? | how the colony makes oxygen from seawater | how to fly, the history of fish | how the colony makes oxygen from seawater
-q What does Zara want to see? | the sky | a robot, the colony | will I ever see the sky?
-q What is her family going to do next month? | visit the surface station | move to Mars, buy a new android | visit the surface station next month
-t Zara has felt sunlight on her skin many times. | F | She had never felt real sunlight.
-t The forecast says it will be sunny. | T | The weather forecast says it will be sunny.
-t ‘Your family is going to visit…’ is a plan. | T | going to for plans.
-o In 2150, cities will float.
-o We are going to visit the colony.
-o Zara pressed her face to the window.
-s android | andriod, androyd
-s colony | colany, collony
-s oxygen | oxigen, oxygin
-s surface | surfase, serface
-s forecast | forcast, forecaste
-L 6.2 | Inventing the future | Make predictions with modals and plan a science fiction story.
-W technology | machines and tools made using science | 💻
-W possibility | something that might happen | 🎲
-W probably | almost certainly | 👍
-W definitely | certainly, without any doubt | 💯
-W unlikely | probably not going to happen | 👎
-W setting | where and when a story takes place | 🗺️
-G Degrees of certainty | Use will definitely, will probably, might, probably won't and definitely won't to show how sure you are about the future. | Cars will probably drive themselves. / People might live on the Moon. / We definitely won't stop learning.
-g I'm 100% sure: Robots ___ help in hospitals. | will definitely | might, probably won't | 100%: will definitely.
-g I'm about 80% sure: We ___ have flying taxis. | will probably | definitely won't, might not | About 80%: will probably.
-g I'm 50% sure: People ___ live under the sea. | might | will definitely, definitely won't | 50%: might.
-g I'm about 20% sure: Schools ___ disappear. | probably won't | will definitely, will probably | About 20%: probably won't.
-g I'm 0% sure: Dinosaurs ___ come back. | definitely won't | might, will probably | 0%: definitely won't.
-g It's ___ that people will live on Jupiter – it has no solid ground. | unlikely | definitely, certain | Probably not: unlikely.
-g Electric cars will ___ become more common. | probably | probable, probability | will + adverb.
-T Story planner: The last library | planning notes
-> Title: The last library
-> Setting: A city in 2099 where all books are digital and paper is banned.
-> Main character: Omar, 12, curious and a little rebellious. He secretly loves the smell of old paper.
-> Problem: Omar finds a hidden room full of paper books. The city's cleaning robots will probably destroy it if anyone finds out.
-> Ideas for the middle: He might share the books with his friends. Someone will definitely try to stop him.
-> Ending: Probably happy – the city council decides that people can choose between paper and digital books.
-q When is the story set? | in 2099 | in 1999, in 2150 | A city in 2099
-q What is banned in the city? | paper | robots, computers | paper is banned
-q What does Omar secretly love? | the smell of old paper | robots, fast cars | He secretly loves the smell of old paper.
-q What might the cleaning robots do? | destroy the hidden room | help Omar, read the books | will probably destroy it
-q What kind of text is this? | planning notes for a story | a finished story, a news report | Story planner…
-t Omar finds a room full of digital screens. | F | It is full of paper books.
-t The writer is completely sure about the ending. | F | ‘Probably happy’.
-t The main character is twelve years old. | T | Omar, 12.
-o Cars will probably drive themselves.
-o People might live under the sea.
-o Omar finds a hidden room.
-s technology | tecnology, technolgy
-s definitely | definately, definitly
-s probably | probabley, probaly
-s unlikely | unlikley, unlikly
-s rebellious | rebelious, rebellius
-"""),
+s excited | exited, excitted
+s scratch | scrach, skratch
+P Write for the gate guide: choose three feelings and say what makes you feel each one and why. Use 'makes me feel' or 'I get ... when', and one sentence with have/has + past participle. | the guide at the city gate | so the guide can find your connections with other explorers | 4-6 | 30
+p names at least two different feelings | happy; excited; nervous; angry; interested; scared
+p says what causes a feeling (makes me feel / I get ... when) | makes me feel; make me feel; I get \\w+ when; I feel \\w+ when
+p gives a reason with because | because
+p uses the present perfect | \\b(have|has|'ve|'s) (just |never |ever )?\\w+(ed|en|ne|wn|ought|ad|ut)\\b
+M Thunderstorms make me feel nervous because the noise is so loud. I get excited when my team scores a goal. Rubbish on the beach makes me feel angry because it harms sea animals. I have just joined a clean-up club, so now I feel proud too.
+x I am happy. I like dogs. I like football. It is fun. | 1 | Names feelings, but does not say what causes them or give a reason.
+
+L 1.2 | Where in the world am I? | Read how places are found on a world map and use prepositions before nouns.
+W equator | the imaginary line around the middle of the Earth | 🌍
+W latitude | lines on a map that run from east to west | ↔️
+W longitude | lines on a map that run from the North Pole to the South Pole | ↕️
+W degree | a unit for measuring position on a map | 📐
+W coordinate | a code of two numbers that shows an exact position | 📍
+W parallel | always the same distance apart | 🟰
+W pole | the most northern or the most southern point of the Earth | 🧊
+W continent | one of the very large areas of land on Earth, such as Asia | 🗺️
+G Prepositions before nouns | Use at for exact places, on for surfaces, lines, islands and transport, in for cities, countries and continents, and from for where something starts. | The tower is at 12 Sky Street. / We travelled on the sky train. / Hanoi is in Asia. / The line runs from north to south.
+g The control room is ___ the top of the tower. | at | in, from | at + an exact point.
+g Nairobi is ___ Kenya. | in | on, at | in + a country.
+g The city lies ___ the equator. | on | in, at | on + a line.
+g Lines of longitude run ___ the North Pole to the South Pole. | from | at, on | from ... to ...
+g We arrived ___ the sky train. | on | in, at | on + public transport.
+g Kenya is ___ Africa. | in | on, from | in + a continent.
+g Meet me ___ the map station. | at | from, on | at + a specific place.
+g The treasure is hidden ___ an island. | on | in, at | on + an island.
+g The explorers come ___ many countries. | from | at, on | from + origin.
+T The map room | information text
+> The second zone of the Future City is the Map Room. A huge globe turns slowly in the middle of the hall. How do explorers find one small place on such a large planet?
+> Map makers cover the globe with imaginary lines. The equator circles the middle of the Earth at zero degrees. Other lines of latitude run from east to west, parallel to the equator. They are numbered up to 90 degrees north and 90 degrees south.
+> Lines of longitude are different. They run from the North Pole to the South Pole, so they meet at the poles. They are numbered up to 180 degrees east and 180 degrees west.
+> Where a line of latitude crosses a line of longitude, we can write a coordinate. Latitude always comes first. Nairobi, in Kenya, is at about 1 degree south and 37 degrees east. Hanoi, in Vietnam, is at about 21 degrees north and 106 degrees east.
+> On the wall, Noor finds Professor Quill's note: 'My next clue waits in a capital city in South America, on the equator.' Leo checks the globe. Quito, in Ecuador, lies at about 0 degrees and 78 degrees west. They have found the place!
+q What is in the middle of the Map Room? | a huge globe | a treasure chest, a sky train | A huge globe turns slowly in the middle of the hall.
+q Which line is at zero degrees latitude? | the equator | the North Pole, a line of longitude | The equator circles the middle of the Earth at zero degrees.
+q Which way do lines of latitude run? | from east to west | from pole to pole, from top to bottom | Other lines of latitude run from east to west
+q Where do the lines of longitude meet? | at the poles | at the equator, in Asia | they meet at the poles
+q Which number comes first in a coordinate? | the latitude | the longitude, the bigger number | Latitude always comes first.
+q Which city did Professor Quill's note describe? | Quito | Nairobi, Hanoi | a capital city in South America, on the equator
+q Which city is furthest north? | Hanoi | Nairobi, Quito | Hanoi is at 21 degrees north; the others are at or near the equator.
+t Lines of latitude are parallel to the equator. | T | They never meet.
+t You can see the equator when you stand on it. | F | The lines are imaginary.
+t Nairobi is south of the equator. | T | It is at about 1 degree south.
+t Lines of longitude are numbered up to 90 degrees. | F | Up to 180 degrees east and west.
+o Lines of latitude run from east to west.
+o Quito lies on the equator.
+o Hanoi is in Asia.
+o A coordinate shows an exact position.
+s equator | equater, ecuator
+s latitude | lattitude, latitood
+s longitude | longditude, longitood
+s coordinate | cordinate, coordinat
+s parallel | paralel, parralel
+
+L 1.3 | Inspiring people | Follow a three-part presentation about an admired person and notice how it is organised.
+W admire | to think very well of someone | 🌟
+W activist | a person who takes action to support what they believe | ✊
+W campaign | to organise activities to change something | 📣
+W protest | to say strongly that you disagree | 🪧
+W ban | to refuse to allow something | ⛔
+W media | newspapers, TV, radio and the internet | 📰
+W audience | the people who listen to a talk | 👥
+W decision | a choice that you make after thinking | ✅
+G Sequencing phrases in a presentation | Tell your audience where you are in your talk: start with Today, I'm going to talk about, move on with By this time and Since then, and finish with To sum up. | Today, I'm going to talk about a hero. / Since then, she has planted many trees. / To sum up, I admire her courage.
+g Today, I'm ___ to talk about a brave scientist. | going | go, went | I'm going to + verb.
+g ___ sum up, she changed her country. | To | For, At | To sum up = at the end.
+g By this ___, she was famous in Kenya. | time | then, when | By this time.
+g ___ then, the group has planted millions of trees. | Since | From, For | Since then + present perfect.
+g As I ___ in my introduction, she loved nature. | said | say, saying | As I said (past).
+g First, I want you to ___ who it is. | guess | guessing, guessed | want you to + verb.
+g She has ___ many prizes for her work. | won | win, wins | has + past participle.
+g The government tried to ___ the meetings. | ban | banned, banning | tried to + verb.
+g I ___ her because she never gave up. | admire | admires, admiring | I + admire.
+A Leo's presentation | In the Hall of Voices, Leo gives a talk to the other explorers. It has three parts.
+a Leo: Good morning, explorers. Today, I'm going to talk about a person I admire. But first, can you guess who it is? Here is a clue. This woman helped to plant more than thirty million trees.
+a Leo: Her name is Wangari Maathai. She was born in Kenya in 1940. As a child, she loved the green forests near her village. When she grew up, she saw that people were cutting the forests down.
+a Leo: In 1977 she started a group called the Green Belt Movement. It paid women in villages to plant trees. Some powerful people did not like her protests, but she did not stop.
+a Leo: By this time, the media all over the world were telling her story. In 2004 she won the Nobel Peace Prize.
+a Leo: To sum up, I chose Wangari Maathai because she shows that one person with a small idea can change a whole country. Thank you for listening.
+l How does Leo get the attention of his audience at the start? | He asks them to guess the person. | He sings a song., He shows a film. | He says: can you guess who it is?
+l What did Wangari Maathai love as a child? | the forests near her village | the city streets, the sea | She loved the green forests near her village.
+l What did the Green Belt Movement pay women to do? | plant trees | cut down forests, write for newspapers | It paid women in villages to plant trees.
+l What happened in 2004? | She won the Nobel Peace Prize. | She was born., She started her group. | In 2004 she won the Nobel Peace Prize.
+l Why does Leo admire her? | One person with a small idea changed a country. | She was very rich., She was a famous singer. | He explains this after 'To sum up'.
+l Which part of the talk tells us about her early life? | the second part | the first part, the last part | After the guessing clue, Leo talks about her childhood.
+T How to build a talk | advice
+> In the Hall of Voices, every explorer must give a short talk. The best talks have three clear parts.
+> In the first part, tell your audience the purpose of your talk and catch their attention. You can ask a question, give a surprising fact or show a picture.
+> In the second part, give the background: the person's early life, their work and why they are famous. Put the events in order and use phrases like 'By this time' and 'Since then'.
+> In the last part, explain why you chose this person. Then sum up your talk in one sentence and thank your audience.
+> Before you speak, practise with a partner. Speak slowly, look up from your notes, and remember the ending of words like education and decision: we say 'shun' and 'zhun'.
+q How many parts do the best talks have? | three | two, five | The best talks have three clear parts.
+q What should you do in the first part? | give the purpose and catch attention | thank the audience, explain your choice | tell your audience the purpose of your talk and catch their attention
+q Which is a good way to catch attention? | give a surprising fact | read very fast, look at your notes | ask a question, give a surprising fact or show a picture
+q Where does the person's early life belong? | in the second part | in the first part, in the last part | In the second part, give the background
+q What do you do at the very end? | sum up and thank the audience | ask a question, show a picture | sum up your talk in one sentence and thank your audience
+q What should you do before you speak? | practise with a partner | write a longer talk, learn it in one minute | Before you speak, practise with a partner.
+t 'To sum up' belongs at the beginning of a talk. | F | It belongs at the end.
+t A question can catch the attention of an audience. | T | It is one of three ways in the text.
+t The ending of 'education' sounds like 'shun'. | T | -tion is said 'shun'.
+t You should read every word from your notes. | F | Look up from your notes.
+o Today, I'm going to talk about my hero.
+o Since then, she has won many prizes.
+o To sum up, I admire her courage.
+o Can you guess who it is?
+s admire | admier, addmire
+s campaign | campain, campagne
+s audience | audiance, awdience
+s decision | desision, decission
+s education | educasion, edducation
+P Plan a short talk about a person you admire. Write it in three parts: catch attention and name the person; say what they did; say why you admire them. Use at least two sequencing phrases. | the explorers in the Hall of Voices | to make them want to listen and to explain your choice | 5-8 | 45
+p opens by catching attention or giving the purpose | Today, I.?m going to talk; I am going to talk; Did you know; Can you guess; Have you ever
+p says what the person did | \\b(was|were|started|helped|won|made|invented|wrote|built|saved|worked|played|taught)\\b
+p uses a sequencing phrase in the middle | By this time; Since then; After that; Later; As I said; Then
+p explains why the writer admires the person | because
+p sums up at the end | To sum up; In conclusion; That is why
+M Did you know that one teacher can change a whole village? Today, I'm going to talk about my grandmother. She was born in a small village and started its first reading club. Since then, more than a hundred children have learned to read there. By this time, everyone in the village knew her name. To sum up, I admire her because she never stopped helping other people.
+x I like my dad. He is nice. He helps me. He is my hero. | 1 | Says who, but there is no opening, no order and no reason.
+
+L 1.4 | A first time for everything | Describe a first-time experience and your feelings, using verb patterns and noun and adjective pairs.
+W amazement | a feeling of great surprise | 😲
+W terror | very great fear | 😱
+W pride | the good feeling when you have done something well | 🏅
+W bravery | the quality of doing something that frightens you | 🦁
+W satisfaction | the happy feeling when you have achieved something | 😌
+W excitement | the feeling of being very happy and full of energy | 🎉
+W terrifying | making you feel very afraid | 🎢
+W achieve | to succeed in doing something difficult | 🎯
+G Verb patterns | Some verbs need an object and then a second part. give / show / tell + person + thing. ask / teach / tell / want + person + to + verb. | The guide gave me a helmet. / My aunt taught me to ride a bike. / Leo asked me to go first.
+g My dad taught me ___ swim. | to | for, at | teach + person + to + verb.
+g The pilot gave ___ a funny smile. | me | to me, my | give + person + thing.
+g Noor asked Leo ___ with her. | to come | come, coming | ask + person + to + verb.
+g The guide showed ___ the control room. | us | to us, our | show + person + thing.
+g She told me ___ my eyes. | to close | close, closing | tell + person + to + verb.
+g I felt a sense of ___ when I finished. | pride | proud, proudly | a sense of + noun.
+g The ride was ___ and exciting at the same time. | terrifying | terror, terrify | was + adjective.
+g I looked at the city in ___. | amazement | amazing, amazed | in + noun.
+g I have never ___ afraid of heights again. | been | be, was | have never + past participle.
+T Three first times | descriptions
+> Kofi, 11. Last month I flew in a sky pod for the first time. My cousin asked me to sit next to the window. I was terrified, but I decided to be brave. The pod climbed higher and higher, and then I saw the whole city below us. I looked at it in amazement. Since then, I have never been afraid of heights.
+> Mai, 10. I remember the first time I spoke on stage. My teacher gave me the microphone and told me to breathe slowly. My hands were shaking, but everyone listened. When I finished, I felt a sense of pride. It doesn't seem so difficult now.
+> Samir, 12. My grandfather taught me to cook rice when I was eight. The first pot was terrible! He showed me the right amount of water and I tried again. The second pot was perfect. I felt great satisfaction because I had achieved something by myself.
+q What did Kofi do for the first time? | flew in a sky pod | spoke on stage, cooked rice | I flew in a sky pod for the first time.
+q Who asked Kofi to sit next to the window? | his cousin | his teacher, his grandfather | My cousin asked me to sit next to the window.
+q How did Mai feel when she finished? | proud | terrified, bored | I felt a sense of pride.
+q What did Mai's teacher tell her to do? | breathe slowly | speak loudly, close her eyes | told me to breathe slowly
+q What went wrong for Samir at first? | The first pot of rice was terrible. | He burned his hand., He forgot the rice. | The first pot was terrible!
+q Why did Samir feel satisfaction? | He had achieved something by himself. | His grandfather cooked for him., He won a prize. | because I had achieved something by myself
+q Which child is no longer afraid of something? | Kofi | Mai, Samir | Since then, I have never been afraid of heights.
+t Kofi enjoyed the view from the pod. | T | He looked at it in amazement.
+t Mai's hands were steady on stage. | F | Her hands were shaking.
+t 'My grandfather taught me to cook' uses verb + person + to + verb. | T | taught + me + to cook.
+t All three children felt only fear. | F | They also felt amazement, pride and satisfaction.
+o My cousin asked me to sit next to the window.
+o I looked at the city in amazement.
+o My grandfather taught me to cook rice.
+o I felt a sense of pride.
+s amazement | amazment, amasement
+s terrifying | terifying, terrifing
+s satisfaction | satisfacsion, sattisfaction
+s achieve | acheive, achive
+s bravery | braivery, bravry
+P Write a description of something you did for the first time. Say what you did, why it was special and how it made you feel. Use the past simple, one sentence with have/has never or have/has + past participle, and feeling words such as pride, terrifying or amazement. | Professor Quill's memory wall in the Future City | to share a real first-time experience with other explorers | 5-8 | 45
+p says what the writer did for the first time | first time; first learned; first saw; first went; first tried
+p uses the past simple to tell what happened | \\b(was|were|went|saw|felt|asked|gave|told|taught|decided|tried|learned|climbed|looked)\\b
+p describes a feeling with a noun or adjective | pride; proud; terrif; amaz; excite; brave; scared; nervous; satisf; happy
+p says why it was special or gives a reason | because; special; so that; that is why
+p uses the present perfect | \\b(have|has|'ve|'s) (just |never |ever |only )?\\w+(ed|en|ne|wn|ought|ad|ut)\\b
+M Last year I went on a night train for the first time. My uncle asked me to choose the top bed, and I climbed up nervously. It was special because I had never slept on a train before. I looked out of the window in amazement at the lights of the villages. In the morning I felt a sense of pride. Since then, I have travelled by train three times.
+x I went to the zoo. It was good. I saw animals. I was happy. | 2 | Past simple and a feeling, but nothing about a first time, no reason and no present perfect.
+
+L 1.5 | A boy called River | Read a story about an unusual name, answer inference questions and work out new words from context.
+W inherit | to get a feature from your parents, like eye colour | 🧬
+W unusual | not common; different from most | 🦄
+W sketch | a quick, simple drawing | ✏️
+W swoop | to fly down very fast | 🦅
+W intense | very strong | 🔥
+W tease | to laugh at someone and make jokes about them | 😏
+W unique | the only one of its kind | 💎
+W stand out | to be easy to notice because you are different | 🌟
+G Clues for inference | An inference question is not answered in the words of the story. Use a clue from the text and what you know to decide. Words like must, probably and I think show an inference. | He looks at the floor, so he is probably shy. / She must be proud because she is smiling.
+g He hides his name badge, so he ___ feels embarrassed. | probably | never, yet | probably shows a likely conclusion.
+g She keeps drawing rivers. She ___ love water. | must | can't, mustn't | must = I am sure from the clues.
+g His eyes are red. I ___ he has been crying. | think | thinks, thinking | I think + clause.
+g The clue is in the text, ___ the answer is not written there. | but | so, because | Contrast: but.
+g Use a clue and your own ___ to decide. | experience | experiences of, experienced | your own experience.
+g The door is locked, so nobody ___ be at home. | can | must, has | so nobody can be at home.
+g 'Stand out' ___ 'be easy to notice'. | means | mean, meaning | third person: means.
+g He walked away slowly. He was ___ sad. | clearly | clear, clearest | adverb before the adjective.
+g Why do you ___ she chose that name? | think | thinks, thought of | do you think.
+T A boy called River | story
+> If you ever have a baby, give it an ordinary name. Give it a name that fits on a football shirt. Do not call it River.
+> My parents did. Eleven years ago they stood on a bridge in the rain, looked down at the brown water, and decided. I have asked them why about a hundred times. Dad only smiles and says, 'You will see.'
+> It could be worse, I suppose. I have inherited Dad's long legs, so at least I am fast. But every September a new teacher reads the register, stops, and looks up. 'River? Is that right?' Then somebody at the back makes a noise like a tap.
+> So I draw. In every lesson my pencil makes rivers in the corners of my books: thin ones, wide ones, rivers that swoop round the page numbers. My friend Tomas says my maths book looks like a map of a very wet country. He says it is a bit intense.
+> Last week our class visited the Water Tower in the old part of the city. The guide showed us a sketch from long ago. 'Before the city had pipes,' she said, 'one small river kept everybody here alive. Without it, there would be no city at all.'
+> Tomas looked at me. Nobody made the tap noise. On the way home I wrote my name on the window of the bus, slowly, in big letters. For the first time, I did not rub it out.
+q Where did River's parents choose his name? | on a bridge in the rain | at the Water Tower, in a classroom | they stood on a bridge in the rain
+q What has River inherited from his dad? | long legs | his name, a pencil | I have inherited Dad's long legs
+q What happens every September? | A new teacher stops at his name. | He changes school., His dad explains the name. | a new teacher reads the register, stops, and looks up
+q What does River draw in his books? | rivers | bridges, football shirts | my pencil makes rivers in the corners of my books
+q What did the guide say about the small river? | It kept everybody in the city alive. | It flooded the city., It was full of fish. | one small river kept everybody here alive
+q How does River probably feel at the end? | proud of his name | angry with Tomas, bored of drawing | He writes his name in big letters and does not rub it out.
+q Why does somebody make a noise like a tap? | to tease River about his name | to ask for water, to stop the teacher | A tap makes the sound of running water, like a river.
+t River has always liked his name. | F | He tells readers not to call a baby River.
+t River's dad has explained the name clearly. | F | He only smiles and says 'You will see.'
+t The story never says River feels proud, but the ending shows it. | T | This is an inference from his actions.
+t Tomas thinks River's drawings are a bit intense. | T | He says so about the maths book.
+o I have inherited Dad's long legs.
+o One small river kept everybody alive.
+o He must be proud of his name.
+o Nobody made the tap noise.
+s inherit | inherrit, inharit
+s unusual | unusal, unusuall
+s unique | uneek, unicue
+s intense | intence, intens
+s sketch | scetch, sketsh
+
+L 1.6 | Our names | Write a paragraph about a name and present information in a clear order.
+W meaning | what a word or name tells us | 💬
+W research | to find out facts about a subject | 🔎
+W popular | liked or chosen by many people | 📈
+W reflection | the image you see in water or a mirror | 🪞
+W heading | the title at the top of a piece of writing | 🔠
+W generation | all the people in a family who are about the same age | 👪
+W nickname | a short or funny name that friends use | 🙂
+W origin | the place where something began | 🌱
+G Giving information in order | Start with a topic sentence, add facts with also and too, give a reason with because, and finish with your own opinion. | My name is Linh. It means spirit. / It is also my grandmother's name. / I like it because it is short.
+g My name ___ 'bright star'. | means | mean, meaning | third person: means.
+g It is ___ the name of a famous river. | also | too, because | also goes before the main noun phrase.
+g My parents chose it ___ they loved the sound. | because | also, but | because + reason.
+g My brother has an unusual name ___. | too | also, because | too goes at the end.
+g The name comes ___ an old language. | from | at, on | come from + origin.
+g I have ___ researched the history of my name. | just | yet, ever | just = a moment ago.
+g It was the most popular name ___ my country last year. | in | on, at | in + a country.
+g My friends ___ me Bo. | call | calls, calling | plural subject: call.
+g In my ___, it is a strong name. | opinion | opinions, think | In my opinion.
+T The name wall | poster text
+> At the end of the first district, the explorers find a wall covered with posters. Each poster has a large heading, a paragraph and a picture.
+> ANH. My name means 'bright light'. It comes from Vietnam. My parents chose it because I was born early in the morning, when the sun was rising. It is also my grandfather's middle name. My friends call me Sunny. I like my name because it is short and easy to say.
+> ZURI. My name means 'beautiful' in Swahili, a language from East Africa. It was my mother's idea. I have just researched it, and I found out that it has become more popular every year. In my opinion, it is a happy name.
+> Under the posters is a message from Professor Quill: 'A name is the first story anyone tells about you. Add your own poster, and the next gate will open.'
+q What does each poster have? | a heading, a paragraph and a picture | a map and a clue, only a name | Each poster has a large heading, a paragraph and a picture.
+q What does the name Anh mean? | bright light | beautiful, sunny | My name means 'bright light'.
+q Why did Anh's parents choose the name? | Anh was born when the sun was rising. | It was a popular name., A friend chose it. | I was born early in the morning, when the sun was rising
+q Which language does Zuri come from? | Swahili | Vietnamese, English | 'beautiful' in Swahili
+q What has Zuri just done? | researched her name | made a poster for Anh, opened the gate | I have just researched it
+q What must the explorers do to open the next gate? | add their own poster | find Professor Quill, change their names | Add your own poster, and the next gate will open.
+q What is Anh's nickname? | Sunny | Zuri, Light | My friends call me Sunny.
+t Both children say what their name means. | T | 'bright light' and 'beautiful'.
+t Zuri's father chose her name. | F | It was her mother's idea.
+t Each paragraph ends with the writer's opinion. | T | 'I like my name because...' and 'In my opinion...'.
+t Professor Quill says a name is a kind of story. | T | A name is the first story anyone tells about you.
+o My name means bright light.
+o My parents chose it because I was born at sunrise.
+o In my opinion, it is a happy name.
+o It is also my grandfather's name.
+s meaning | meening, meanning
+s research | reserch, reasearch
+s popular | populer, popullar
+s nickname | nikname, nickneme
+s opinion | opinnion, oppinion
+P Write a paragraph for the name wall. Say what your name means or where it comes from, why your family chose it, and what you think about it. Start with a topic sentence and use also or too, and because. | explorers who read the name wall | to tell the story of your name on a poster | 4-7 | 35
+p starts by giving the name | My name is; My name means; I am called; My name comes
+p gives the meaning or origin | means; comes from; from
+p says who chose it or why | because; chose; idea; named
+p adds a fact with also or too | \\balso\\b; \\btoo\\b
+p ends with an opinion | I like; I love; In my opinion; I think; I am proud
+M My name is Minh. It means 'bright' and it comes from Vietnam. My grandmother chose it because she wanted me to enjoy learning. It is also the name of my favourite uncle. In my opinion, it is a good name because it is short and strong.
+x My name is Tom. I like it. It is nice. | 1 | Gives the name and an opinion, but no meaning, reason or extra fact.
+""")),
 ]
