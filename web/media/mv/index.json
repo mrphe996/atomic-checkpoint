@@ -124216,866 +124216,10 @@
    "burned": true
   },
   "2.3": {
-   "src": "media/mv/sc3/2-3.mp4",
+   "src": "media/mv/sc3/2-3.mp4?v=7654303",
    "poster": "media/mv/sc3/2-3_poster.jpg",
    "srt": "media/mv/sc3/2-3.srt",
-   "dur": 131.12,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.37,
-     "I'm Kiko."
-    ],
-    [
-     3.06,
-     "Stage 3 Science."
-    ],
-    [
-     4.28,
-     "Lesson 2.3: Dissolving."
-    ],
-    [
-     6.85,
-     "Grandpa stirs a spoon of sugar into his tea."
-    ],
-    [
-     9.82,
-     "Where did the sugar go?"
-    ],
-    [
-     11.37,
-     "He cannot see it!"
-    ],
-    [
-     13.07,
-     "Let's find out."
-    ],
-    [
-     15.08,
-     "Let's remember."
-    ],
-    [
-     16.14,
-     "A sieve separates big things from small things."
-    ],
-    [
-     19.99,
-     "Quick question."
-    ],
-    [
-     21.04,
-     "Rice and peas mixed together."
-    ],
-    [
-     23.08,
-     "What is that called?"
-    ],
-    [
-     28.03,
-     "A mixture!"
-    ],
-    [
-     29.76,
-     "Add sugar to warm water."
-    ],
-    [
-     31.33,
-     "Stir, stir, stir."
-    ],
-    [
-     32.45,
-     "We cannot see the sugar any more."
-    ],
-    [
-     35.16,
-     "But the water tastes sweet!"
-    ],
-    [
-     36.96,
-     "The sugar is still there."
-    ],
-    [
-     38.63,
-     "It broke into tiny, tiny bits, too small to see."
-    ],
-    [
-     41.83,
-     "We say it dissolved."
-    ],
-    [
-     43.71,
-     "Your turn."
-    ],
-    [
-     44.39,
-     "What happens to sugar when you stir it into water?"
-    ],
-    [
-     47.77,
-     "Pause the video and choose."
-    ],
-    [
-     51.0,
-     "It dissolves!"
-    ],
-    [
-     53.02,
-     "Some things do not dissolve."
-    ],
-    [
-     54.93,
-     "Sand and pebbles just sink to the bottom."
-    ],
-    [
-     58.26,
-     "Watch me dissolve sugar faster."
-    ],
-    [
-     60.34,
-     "I use warm water, and I stir it."
-    ],
-    [
-     62.49,
-     "Warm water and stirring make things dissolve faster!"
-    ],
-    [
-     66.52,
-     "Let's think together."
-    ],
-    [
-     67.96,
-     "Lemonade tastes sweet, but we cannot see any sugar."
-    ],
-    [
-     71.45,
-     "Why?"
-    ],
-    [
-     71.73,
-     "Think with me."
-    ],
-    [
-     76.24,
-     "The sugar dissolved!"
-    ],
-    [
-     78.45,
-     "Your turn."
-    ],
-    [
-     79.12,
-     "Which one will dissolve in water?"
-    ],
-    [
-     81.35,
-     "Salt, a pebble, or sand?"
-    ],
-    [
-     82.97,
-     "Pause the video and choose."
-    ],
-    [
-     86.19,
-     "Salt!"
-    ],
-    [
-     87.69,
-     "Sam said: the sugar disappeared."
-    ],
-    [
-     89.86,
-     "It is gone forever!"
-    ],
-    [
-     91.16,
-     "Can you spot the mistake?"
-    ],
-    [
-     96.41,
-     "The sugar is still there!"
-    ],
-    [
-     98.04,
-     "Taste it."
-    ],
-    [
-     98.63,
-     "It is just in tiny bits, too small to see."
-    ],
-    [
-     101.93,
-     "We dissolve sugar in drinks, salt in soup, and soap in washing water."
-    ],
-    [
-     107.05,
-     "So Grandpa's sugar dissolved in the tea."
-    ],
-    [
-     109.72,
-     "It is still there, so his tea tastes sweet!"
-    ],
-    [
-     113.15,
-     "Let's remember."
-    ],
-    [
-     114.16,
-     "Sugar and salt dissolve in water."
-    ],
-    [
-     116.4,
-     "They are still there, in tiny bits."
-    ],
-    [
-     119.32,
-     "Sand does not dissolve."
-    ],
-    [
-     120.94,
-     "Warm water and stirring help things dissolve faster."
-    ],
-    [
-     125.14,
-     "Well done, shining star! Now practise lesson 2.3 on Camday."
-    ]
-   ],
-   "times": {
-    "v23a": 49.95,
-    "v23b": 85.14
-   },
-   "chapters": [
-    [
-     6.6,
-     "Sweet tea"
-    ],
-    [
-     14.83,
-     "Mixtures"
-    ],
-    [
-     29.51,
-     "Dissolving"
-    ],
-    [
-     52.77,
-     "Not everything dissolves"
-    ],
-    [
-     58.02,
-     "Watch me"
-    ],
-    [
-     66.27,
-     "Together"
-    ],
-    [
-     78.2,
-     "Your turn"
-    ],
-    [
-     87.44,
-     "Spot the mistake"
-    ],
-    [
-     101.68,
-     "In real life"
-    ],
-    [
-     106.8,
-     "Back to Grandpa"
-    ],
-    [
-     112.9,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "2.4": {
-   "src": "media/mv/sc3/2-4.mp4",
-   "poster": "media/mv/sc3/2-4_poster.jpg",
-   "srt": "media/mv/sc3/2-4.srt",
-   "dur": 124.36,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.32,
-     "I'm Kiko."
-    ],
-    [
-     3.0,
-     "Stage 3 Science."
-    ],
-    [
-     4.2,
-     "Lesson 2.4: Filtering."
-    ],
-    [
-     6.65,
-     "After the rain, Lily scoops up muddy water."
-    ],
-    [
-     9.47,
-     "Can she make it cleaner?"
-    ],
-    [
-     11.6,
-     "Let's find out."
-    ],
-    [
-     13.62,
-     "Let's remember."
-    ],
-    [
-     14.67,
-     "Sugar dissolves in water."
-    ],
-    [
-     16.42,
-     "It breaks into tiny bits."
-    ],
-    [
-     18.72,
-     "Quick question."
-    ],
-    [
-     19.82,
-     "Does sand dissolve?"
-    ],
-    [
-     24.78,
-     "No!"
-    ],
-    [
-     25.16,
-     "It sinks."
-    ],
-    [
-     26.86,
-     "Can we use a sieve?"
-    ],
-    [
-     28.1,
-     "No!"
-    ],
-    [
-     28.3,
-     "The mud is too small."
-    ],
-    [
-     29.67,
-     "It goes through the holes."
-    ],
-    [
-     31.92,
-     "We need a filter."
-    ],
-    [
-     33.06,
-     "A filter has very, very tiny holes."
-    ],
-    [
-     35.94,
-     "Put a paper towel in a funnel, over a jar."
-    ],
-    [
-     38.7,
-     "Pour the muddy water in."
-    ],
-    [
-     40.28,
-     "Drip, drip."
-    ],
-    [
-     41.01,
-     "Cleaner water comes out!"
-    ],
-    [
-     43.14,
-     "Your turn."
-    ],
-    [
-     43.8,
-     "What does a filter take out of muddy water?"
-    ],
-    [
-     46.64,
-     "Pause the video and choose."
-    ],
-    [
-     49.83,
-     "The mud!"
-    ],
-    [
-     50.38,
-     "It stays in the paper."
-    ],
-    [
-     52.45,
-     "Watch me make coffee."
-    ],
-    [
-     53.86,
-     "The paper keeps the coffee grounds in."
-    ],
-    [
-     56.41,
-     "The coffee drips out."
-    ],
-    [
-     57.82,
-     "A coffee paper is a filter!"
-    ],
-    [
-     60.18,
-     "Let's think together."
-    ],
-    [
-     61.59,
-     "A fish tank has something to keep the water clean."
-    ],
-    [
-     64.96,
-     "What is it?"
-    ],
-    [
-     65.7,
-     "Think with me."
-    ],
-    [
-     70.19,
-     "A filter!"
-    ],
-    [
-     72.04,
-     "Your turn."
-    ],
-    [
-     72.7,
-     "Which one is a filter?"
-    ],
-    [
-     74.15,
-     "A spoon, a plate, or a tea bag?"
-    ],
-    [
-     76.18,
-     "Pause the video and choose."
-    ],
-    [
-     79.36,
-     "The tea bag!"
-    ],
-    [
-     81.23,
-     "Sam filtered muddy water."
-    ],
-    [
-     82.91,
-     "It looked clean, so he wanted to drink it."
-    ],
-    [
-     85.74,
-     "Can you spot the mistake?"
-    ],
-    [
-     90.97,
-     "Never drink water from experiments!"
-    ],
-    [
-     93.39,
-     "Tiny germs can still get through."
-    ],
-    [
-     96.23,
-     "Some huge whales have filters in their mouths."
-    ],
-    [
-     99.27,
-     "They gulp seawater, and keep the tiny food inside!"
-    ],
-    [
-     103.13,
-     "So Lily used a filter."
-    ],
-    [
-     104.58,
-     "The mud stayed in the paper, and cleaner water dripped out."
-    ],
-    [
-     108.47,
-     "But she will not drink it!"
-    ],
-    [
-     110.73,
-     "Let's remember."
-    ],
-    [
-     111.74,
-     "A filter has tiny holes."
-    ],
-    [
-     113.36,
-     "It takes out mud."
-    ],
-    [
-     115.05,
-     "Filtered water is still not safe to drink."
-    ],
-    [
-     118.36,
-     "Well done, shining star! Now practise lesson 2.4 on Camday."
-    ]
-   ],
-   "times": {
-    "v24a": 48.78,
-    "v24b": 78.31
-   },
-   "chapters": [
-    [
-     6.4,
-     "Muddy puddle"
-    ],
-    [
-     13.37,
-     "Dissolving"
-    ],
-    [
-     26.61,
-     "A filter"
-    ],
-    [
-     52.2,
-     "Watch me"
-    ],
-    [
-     59.93,
-     "Together"
-    ],
-    [
-     71.79,
-     "Your turn"
-    ],
-    [
-     80.98,
-     "Spot the mistake"
-    ],
-    [
-     95.98,
-     "In real life"
-    ],
-    [
-     102.88,
-     "Back to Lily"
-    ],
-    [
-     110.48,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "2.5": {
-   "src": "media/mv/sc3/2-5.mp4",
-   "poster": "media/mv/sc3/2-5_poster.jpg",
-   "srt": "media/mv/sc3/2-5.srt",
-   "dur": 133.28,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.31,
-     "I'm Kiko."
-    ],
-    [
-     2.98,
-     "Stage 3 Science."
-    ],
-    [
-     4.17,
-     "Lesson 2.5: Separating materials from rocks."
-    ],
-    [
-     8.24,
-     "Ana's bike is made of metal."
-    ],
-    [
-     9.97,
-     "Where does metal come from?"
-    ],
-    [
-     11.63,
-     "From rocks in the ground!"
-    ],
-    [
-     13.73,
-     "How do we get useful things out of rocks?"
-    ],
-    [
-     16.34,
-     "Let's find out."
-    ],
-    [
-     17.85,
-     "Let's remember."
-    ],
-    [
-     18.86,
-     "A sieve and a filter separate mixtures."
-    ],
-    [
-     22.03,
-     "Quick question."
-    ],
-    [
-     23.03,
-     "What takes mud out of water?"
-    ],
-    [
-     28.42,
-     "A filter!"
-    ],
-    [
-     30.17,
-     "Some rocks have metals inside them, like iron."
-    ],
-    [
-     33.26,
-     "We use iron to make cars, spoons and bridges."
-    ],
-    [
-     36.83,
-     "Iron sticks to a magnet."
-    ],
-    [
-     38.44,
-     "Move a magnet over rock dust."
-    ],
-    [
-     40.39,
-     "Whoosh!"
-    ],
-    [
-     40.86,
-     "The iron bits jump onto the magnet."
-    ],
-    [
-     43.21,
-     "The sand stays behind!"
-    ],
-    [
-     45.23,
-     "Your turn."
-    ],
-    [
-     45.92,
-     "What can pull iron bits out of sand?"
-    ],
-    [
-     48.39,
-     "Pause the video and choose."
-    ],
-    [
-     51.64,
-     "A magnet!"
-    ],
-    [
-     53.49,
-     "We get salt from the sea."
-    ],
-    [
-     55.15,
-     "People put seawater in big, flat pools."
-    ],
-    [
-     57.73,
-     "The hot Sun warms the water, and the water goes into the air."
-    ],
-    [
-     62.31,
-     "White salt is left behind!"
-    ],
-    [
-     64.74,
-     "Watch me list ways to separate."
-    ],
-    [
-     66.85,
-     "Pick out with fingers."
-    ],
-    [
-     68.36,
-     "A sieve."
-    ],
-    [
-     68.9,
-     "A filter."
-    ],
-    [
-     69.52,
-     "A magnet."
-    ],
-    [
-     70.13,
-     "And the Sun can dry up water!"
-    ],
-    [
-     72.66,
-     "Let's think together."
-    ],
-    [
-     74.1,
-     "Paper clips fell into sand."
-    ],
-    [
-     75.95,
-     "Which tool gets them out fast?"
-    ],
-    [
-     78.0,
-     "Think with me."
-    ],
-    [
-     82.51,
-     "A magnet!"
-    ],
-    [
-     83.1,
-     "Paper clips are made of steel, which has iron in it."
-    ],
-    [
-     87.03,
-     "Your turn."
-    ],
-    [
-     87.7,
-     "How do we get salt from seawater?"
-    ],
-    [
-     89.92,
-     "Pause the video and choose."
-    ],
-    [
-     93.13,
-     "Let the Sun dry up the water!"
-    ],
-    [
-     95.65,
-     "Sam tried to pull salt out of seawater with a magnet."
-    ],
-    [
-     99.19,
-     "Can you spot the mistake?"
-    ],
-    [
-     104.41,
-     "Salt does not stick to magnets!"
-    ],
-    [
-     106.52,
-     "Only iron does."
-    ],
-    [
-     107.54,
-     "Let the water dry up instead."
-    ],
-    [
-     110.05,
-     "Sparkly gems, like diamonds, are found inside rocks too!"
-    ],
-    [
-     114.47,
-     "So the iron in Ana's bike came from rocks."
-    ],
-    [
-     117.23,
-     "People separated it out, and made it into metal!"
-    ],
-    [
-     120.93,
-     "Let's remember."
-    ],
-    [
-     121.98,
-     "A magnet pulls out iron."
-    ],
-    [
-     124.2,
-     "The Sun dries seawater to leave salt."
-    ],
-    [
-     127.29,
-     "Well done, shining star! Now practise lesson 2.5 on Camday."
-    ]
-   ],
-   "times": {
-    "v25a": 50.59,
-    "v25b": 92.08
-   },
-   "chapters": [
-    [
-     7.99,
-     "Treasure from rocks"
-    ],
-    [
-     17.6,
-     "Separating"
-    ],
-    [
-     29.92,
-     "Iron and magnets"
-    ],
-    [
-     53.24,
-     "Salt from the sea"
-    ],
-    [
-     64.49,
-     "Watch me"
-    ],
-    [
-     72.41,
-     "Together"
-    ],
-    [
-     86.78,
-     "Your turn"
-    ],
-    [
-     95.4,
-     "Spot the mistake"
-    ],
-    [
-     109.81,
-     "In real life"
-    ],
-    [
-     114.22,
-     "Back to the bike"
-    ],
-    [
-     120.68,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "3.1": {
-   "src": "media/mv/sc3/3-1.mp4",
-   "poster": "media/mv/sc3/3-1_poster.jpg",
-   "srt": "media/mv/sc3/3-1.srt",
-   "dur": 119.2,
+   "dur": 129.56,
    "captions": [
     [
      0.6,
@@ -125091,134 +124235,990 @@
     ],
     [
      4.28,
-     "Lesson 3.1: Shadows."
+     "Lesson 2.3: Dissolving."
     ],
     [
-     6.61,
-     "On a sunny day, Tom runs in the park."
+     6.84,
+     "Grandpa stirs a spoon of sugar into his tea."
     ],
     [
-     8.95,
-     "A dark shape runs with him, everywhere he goes!"
+     9.75,
+     "Where did the sugar go?"
     ],
     [
-     12.47,
-     "What is it?"
+     11.27,
+     "He cannot see it!"
     ],
     [
-     13.25,
+     12.94,
      "Let's find out."
     ],
     [
-     14.86,
+     14.99,
      "Let's remember."
     ],
     [
-     15.87,
-     "The Sun and a torch are light sources."
+     16.01,
+     "A sieve separates big things from small things."
     ],
     [
-     18.43,
-     "They make light."
-    ],
-    [
-     20.06,
+     19.76,
      "Quick question."
     ],
     [
-     21.05,
-     "Is a mirror a light source?"
+     20.78,
+     "Rice and peas mixed together."
     ],
     [
-     26.38,
-     "No!"
+     22.75,
+     "What is that called?"
     ],
     [
-     26.61,
-     "It only bounces light."
+     27.66,
+     "A mixture!"
     ],
     [
-     28.82,
-     "Light shines in straight lines."
+     29.47,
+     "Add sugar to warm water."
     ],
     [
-     30.85,
-     "Your body is in the way."
+     31.05,
+     "Stir, stir, stir."
     ],
     [
-     32.42,
-     "It blocks the light."
+     32.17,
+     "We cannot see the sugar any more."
     ],
     [
-     34.28,
-     "Behind you, the light cannot reach."
+     34.9,
+     "But the water tastes sweet!"
     ],
     [
-     36.63,
-     "That dark place is your shadow."
+     36.7,
+     "The sugar is still there."
     ],
     [
-     39.26,
+     38.36,
+     "It broke into tiny, tiny bits, too small to see."
+    ],
+    [
+     42.1,
      "Your turn."
     ],
     [
-     39.94,
-     "What do you need to make a shadow?"
+     42.78,
+     "What happens to sugar when you stir it into water?"
     ],
     [
-     42.25,
+     46.19,
      "Pause the video and choose."
     ],
     [
-     45.48,
-     "Light, and something to block it!"
+     49.43,
+     "It dissolves!"
     ],
     [
-     48.25,
-     "Watch me make shadow animals."
+     51.38,
+     "Some things do not dissolve."
     ],
     [
-     50.15,
-     "I shine a torch on a wall, and put my hands in front."
+     53.3,
+     "Sand and pebbles just sink to the bottom."
     ],
     [
-     53.63,
-     "A bird!"
+     56.67,
+     "Watch me dissolve sugar faster."
     ],
     [
-     54.09,
-     "A dog!"
+     58.79,
+     "I use warm water, and I stir it."
     ],
     [
-     55.03,
+     60.98,
+     "Warm water and stirring make things dissolve faster!"
+    ],
+    [
+     65.09,
      "Let's think together."
     ],
     [
-     56.44,
-     "On a very cloudy day, the Sun is hidden."
+     66.51,
+     "Lemonade tastes sweet, but we cannot see any sugar."
     ],
     [
-     59.13,
-     "Are shadows strong, or faint?"
+     69.97,
+     "Why?"
     ],
     [
-     61.08,
+     70.24,
      "Think with me."
     ],
     [
-     65.57,
-     "Faint!"
+     74.74,
+     "The sugar dissolved!"
     ],
     [
-     65.99,
-     "Very little sunlight gets through."
-    ],
-    [
-     68.9,
+     76.91,
      "Your turn."
     ],
     [
-     69.59,
+     77.59,
+     "Which one will dissolve in water?"
+    ],
+    [
+     79.82,
+     "Salt, a pebble, or sand?"
+    ],
+    [
+     81.45,
+     "Pause the video and choose."
+    ],
+    [
+     84.68,
+     "Salt!"
+    ],
+    [
+     86.22,
+     "Sam said: the sugar disappeared."
+    ],
+    [
+     88.41,
+     "It is gone forever!"
+    ],
+    [
+     89.71,
+     "Can you spot the mistake?"
+    ],
+    [
+     94.97,
+     "The sugar is still there!"
+    ],
+    [
+     96.63,
+     "Taste it."
+    ],
+    [
+     97.22,
+     "It is just in tiny bits, too small to see."
+    ],
+    [
+     100.56,
+     "We dissolve sugar in drinks, salt in soup, and soap in washing water."
+    ],
+    [
+     105.6,
+     "So Grandpa's sugar dissolved in the tea."
+    ],
+    [
+     108.28,
+     "It is still there, so his tea tastes sweet!"
+    ],
+    [
+     111.72,
+     "Let's remember."
+    ],
+    [
+     112.73,
+     "Sugar and salt dissolve in water."
+    ],
+    [
+     114.95,
+     "They are still there, in tiny bits."
+    ],
+    [
+     117.86,
+     "Sand does not dissolve."
+    ],
+    [
+     119.47,
+     "Warm water and stirring help things dissolve faster."
+    ],
+    [
+     123.65,
+     "Well done, shining star! Now practise lesson 2.3 on Camday."
+    ]
+   ],
+   "times": {
+    "v23a": 48.38,
+    "v23b": 83.63
+   },
+   "chapters": [
+    [
+     6.59,
+     "Sweet tea"
+    ],
+    [
+     12.69,
+     "Why?"
+    ],
+    [
+     14.74,
+     "Mixtures"
+    ],
+    [
+     29.22,
+     "Dissolving"
+    ],
+    [
+     51.13,
+     "Not everything dissolves"
+    ],
+    [
+     56.42,
+     "Watch me"
+    ],
+    [
+     64.84,
+     "Together"
+    ],
+    [
+     76.66,
+     "Your turn"
+    ],
+    [
+     85.97,
+     "Spot the mistake"
+    ],
+    [
+     100.31,
+     "In real life"
+    ],
+    [
+     105.35,
+     "Back to Grandpa"
+    ],
+    [
+     111.47,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "2.4": {
+   "src": "media/mv/sc3/2-4.mp4?v=6609687",
+   "poster": "media/mv/sc3/2-4_poster.jpg",
+   "srt": "media/mv/sc3/2-4.srt",
+   "dur": 124.24,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.36,
+     "I'm Kiko."
+    ],
+    [
+     3.05,
+     "Stage 3 Science."
+    ],
+    [
+     4.28,
+     "Lesson 2.4: Filtering."
+    ],
+    [
+     6.77,
+     "After the rain, Lily scoops up muddy water."
+    ],
+    [
+     9.58,
+     "Can she make it cleaner?"
+    ],
+    [
+     11.71,
+     "Let's find out."
+    ],
+    [
+     13.68,
+     "Let's remember."
+    ],
+    [
+     14.73,
+     "Sugar dissolves in water."
+    ],
+    [
+     16.48,
+     "It breaks into tiny bits."
+    ],
+    [
+     18.78,
+     "Quick question."
+    ],
+    [
+     19.89,
+     "Does sand dissolve?"
+    ],
+    [
+     24.84,
+     "No!"
+    ],
+    [
+     25.2,
+     "It sinks."
+    ],
+    [
+     26.84,
+     "Can we use a sieve?"
+    ],
+    [
+     28.09,
+     "No!"
+    ],
+    [
+     28.28,
+     "The mud is too small."
+    ],
+    [
+     29.67,
+     "It goes through the holes."
+    ],
+    [
+     31.93,
+     "We need a filter."
+    ],
+    [
+     33.08,
+     "A filter has very, very tiny holes."
+    ],
+    [
+     35.99,
+     "Put a paper towel in a funnel, over a jar."
+    ],
+    [
+     38.78,
+     "Pour the muddy water in."
+    ],
+    [
+     40.37,
+     "Drip, drip."
+    ],
+    [
+     41.1,
+     "Cleaner water comes out!"
+    ],
+    [
+     43.25,
+     "Your turn."
+    ],
+    [
+     43.92,
+     "What does a filter take out of muddy water?"
+    ],
+    [
+     46.8,
+     "Pause the video and choose."
+    ],
+    [
+     50.01,
+     "The mud!"
+    ],
+    [
+     50.56,
+     "It stays in the paper."
+    ],
+    [
+     52.62,
+     "Watch me make coffee."
+    ],
+    [
+     54.03,
+     "The paper keeps the coffee grounds in."
+    ],
+    [
+     56.58,
+     "The coffee drips out."
+    ],
+    [
+     57.99,
+     "A coffee paper is a filter!"
+    ],
+    [
+     60.36,
+     "Let's think together."
+    ],
+    [
+     61.77,
+     "A fish tank has something to keep the water clean."
+    ],
+    [
+     65.11,
+     "What is it?"
+    ],
+    [
+     65.85,
+     "Think with me."
+    ],
+    [
+     70.34,
+     "A filter!"
+    ],
+    [
+     72.11,
+     "Your turn."
+    ],
+    [
+     72.76,
+     "Which one is a filter?"
+    ],
+    [
+     74.19,
+     "A spoon, a plate, or a tea bag?"
+    ],
+    [
+     76.2,
+     "Pause the video and choose."
+    ],
+    [
+     79.35,
+     "The tea bag!"
+    ],
+    [
+     81.2,
+     "Sam filtered muddy water."
+    ],
+    [
+     82.9,
+     "It looked clean, so he wanted to drink it."
+    ],
+    [
+     85.76,
+     "Can you spot the mistake?"
+    ],
+    [
+     91.01,
+     "Never drink water from experiments!"
+    ],
+    [
+     93.38,
+     "Tiny germs can still get through."
+    ],
+    [
+     96.17,
+     "Some huge whales have filters in their mouths."
+    ],
+    [
+     99.23,
+     "They gulp seawater, and keep the tiny food inside!"
+    ],
+    [
+     103.11,
+     "So Lily used a filter."
+    ],
+    [
+     104.57,
+     "The mud stayed in the paper, and cleaner water dripped out."
+    ],
+    [
+     108.47,
+     "But she will not drink it!"
+    ],
+    [
+     110.75,
+     "Let's remember."
+    ],
+    [
+     111.77,
+     "A filter has tiny holes."
+    ],
+    [
+     113.42,
+     "It takes out mud."
+    ],
+    [
+     115.13,
+     "Filtered water is still not safe to drink."
+    ],
+    [
+     118.38,
+     "Well done, shining star! Now practise lesson 2.4 on Camday."
+    ]
+   ],
+   "times": {
+    "v24a": 48.96,
+    "v24b": 78.3
+   },
+   "chapters": [
+    [
+     6.52,
+     "Muddy puddle"
+    ],
+    [
+     11.46,
+     "Why?"
+    ],
+    [
+     13.43,
+     "Dissolving"
+    ],
+    [
+     26.59,
+     "A filter"
+    ],
+    [
+     52.37,
+     "Watch me"
+    ],
+    [
+     60.11,
+     "Together"
+    ],
+    [
+     71.86,
+     "Your turn"
+    ],
+    [
+     80.95,
+     "Spot the mistake"
+    ],
+    [
+     95.92,
+     "In real life"
+    ],
+    [
+     102.86,
+     "Back to Lily"
+    ],
+    [
+     110.5,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "2.5": {
+   "src": "media/mv/sc3/2-5.mp4?v=7226385",
+   "poster": "media/mv/sc3/2-5_poster.jpg",
+   "srt": "media/mv/sc3/2-5.srt",
+   "dur": 129.84,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.31,
+     "I'm Kiko."
+    ],
+    [
+     2.97,
+     "Stage 3 Science."
+    ],
+    [
+     4.16,
+     "Lesson 2.5: Separating materials from rocks."
+    ],
+    [
+     8.22,
+     "Ana's bike is made of metal."
+    ],
+    [
+     10.12,
+     "Where does metal come from?"
+    ],
+    [
+     11.94,
+     "From rocks in the ground!"
+    ],
+    [
+     14.19,
+     "How do we get useful things out of rocks?"
+    ],
+    [
+     16.87,
+     "Let's find out."
+    ],
+    [
+     18.4,
+     "Let's remember."
+    ],
+    [
+     19.39,
+     "A sieve and a filter separate mixtures."
+    ],
+    [
+     22.5,
+     "Quick question."
+    ],
+    [
+     23.5,
+     "What takes mud out of water?"
+    ],
+    [
+     28.92,
+     "A filter!"
+    ],
+    [
+     30.73,
+     "Some rocks have metals inside them, like iron."
+    ],
+    [
+     33.81,
+     "We use iron to make cars, spoons and bridges."
+    ],
+    [
+     37.36,
+     "Your turn."
+    ],
+    [
+     38.02,
+     "What can pull iron bits out of sand?"
+    ],
+    [
+     40.37,
+     "Pause the video and choose."
+    ],
+    [
+     43.54,
+     "A magnet!"
+    ],
+    [
+     44.16,
+     "Iron sticks to a magnet."
+    ],
+    [
+     45.82,
+     "Whoosh!"
+    ],
+    [
+     46.31,
+     "The iron bits jump onto it."
+    ],
+    [
+     48.17,
+     "The sand stays behind!"
+    ],
+    [
+     50.25,
+     "We get salt from the sea."
+    ],
+    [
+     51.9,
+     "People put seawater in big, flat pools."
+    ],
+    [
+     54.47,
+     "The hot Sun warms the water, and the water goes into the air."
+    ],
+    [
+     59.05,
+     "White salt is left behind!"
+    ],
+    [
+     61.46,
+     "Watch me list ways to separate."
+    ],
+    [
+     63.55,
+     "Pick out with fingers."
+    ],
+    [
+     65.04,
+     "A sieve."
+    ],
+    [
+     65.57,
+     "A filter."
+    ],
+    [
+     66.18,
+     "A magnet."
+    ],
+    [
+     66.79,
+     "And the Sun can dry up water!"
+    ],
+    [
+     69.29,
+     "Let's think together."
+    ],
+    [
+     70.72,
+     "Paper clips fell into sand."
+    ],
+    [
+     72.56,
+     "Which tool gets them out fast?"
+    ],
+    [
+     74.6,
+     "Think with me."
+    ],
+    [
+     79.1,
+     "A magnet!"
+    ],
+    [
+     79.67,
+     "Paper clips are made of steel, which has iron in it."
+    ],
+    [
+     83.5,
+     "Your turn."
+    ],
+    [
+     84.19,
+     "How do we get salt from seawater?"
+    ],
+    [
+     86.45,
+     "Pause the video and choose."
+    ],
+    [
+     89.7,
+     "Let the Sun dry up the water!"
+    ],
+    [
+     92.13,
+     "Sam tried to pull salt out of seawater with a magnet."
+    ],
+    [
+     95.62,
+     "Can you spot the mistake?"
+    ],
+    [
+     100.82,
+     "Salt does not stick to magnets!"
+    ],
+    [
+     102.92,
+     "Only iron does."
+    ],
+    [
+     103.94,
+     "Let the water dry up instead."
+    ],
+    [
+     106.45,
+     "Sparkly gems, like diamonds, are found inside rocks too!"
+    ],
+    [
+     110.82,
+     "So the iron in Ana's bike came from rocks."
+    ],
+    [
+     113.63,
+     "People separated it out, and made it into metal!"
+    ],
+    [
+     117.4,
+     "Let's remember."
+    ],
+    [
+     118.43,
+     "A magnet pulls out iron."
+    ],
+    [
+     120.63,
+     "The Sun dries seawater to leave salt."
+    ],
+    [
+     123.8,
+     "Well done, shining star! Now practise lesson 2.5 on Camday."
+    ]
+   ],
+   "times": {
+    "v25a": 42.49,
+    "v25b": 88.65
+   },
+   "chapters": [
+    [
+     7.97,
+     "Treasure from rocks"
+    ],
+    [
+     18.15,
+     "Separating"
+    ],
+    [
+     30.48,
+     "Iron and magnets"
+    ],
+    [
+     49.99,
+     "Salt from the sea"
+    ],
+    [
+     61.21,
+     "Watch me"
+    ],
+    [
+     69.04,
+     "Together"
+    ],
+    [
+     83.25,
+     "Your turn"
+    ],
+    [
+     91.88,
+     "Spot the mistake"
+    ],
+    [
+     106.2,
+     "In real life"
+    ],
+    [
+     110.57,
+     "Back to the bike"
+    ],
+    [
+     117.15,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "3.1": {
+   "src": "media/mv/sc3/3-1.mp4?v=6660763",
+   "poster": "media/mv/sc3/3-1_poster.jpg",
+   "srt": "media/mv/sc3/3-1.srt",
+   "dur": 119.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.32,
+     "I'm Kiko."
+    ],
+    [
+     2.99,
+     "Stage 3 Science."
+    ],
+    [
+     4.19,
+     "Lesson 3.1: Shadows."
+    ],
+    [
+     6.49,
+     "On a sunny day, Tom runs in the park."
+    ],
+    [
+     8.91,
+     "A dark shape runs with him, everywhere he goes!"
+    ],
+    [
+     12.53,
+     "What is it?"
+    ],
+    [
+     13.31,
+     "Let's find out."
+    ],
+    [
+     14.92,
+     "Let's remember."
+    ],
+    [
+     15.91,
+     "The Sun and a torch are light sources."
+    ],
+    [
+     18.42,
+     "They make light."
+    ],
+    [
+     20.02,
+     "Quick question."
+    ],
+    [
+     21.07,
+     "Is a mirror a light source?"
+    ],
+    [
+     26.5,
+     "No!"
+    ],
+    [
+     26.72,
+     "It only bounces light."
+    ],
+    [
+     28.92,
+     "Light shines in straight lines."
+    ],
+    [
+     31.02,
+     "Your body is in the way."
+    ],
+    [
+     32.64,
+     "It blocks the light."
+    ],
+    [
+     34.55,
+     "Behind you, the light cannot reach."
+    ],
+    [
+     36.92,
+     "That dark place is your shadow."
+    ],
+    [
+     39.57,
+     "Your turn."
+    ],
+    [
+     40.23,
+     "What do you need to make a shadow?"
+    ],
+    [
+     42.47,
+     "Pause the video and choose."
+    ],
+    [
+     45.65,
+     "Light, and something to block it!"
+    ],
+    [
+     48.38,
+     "Watch me make shadow animals."
+    ],
+    [
+     50.29,
+     "I shine a torch on a wall, and put my hands in front."
+    ],
+    [
+     53.79,
+     "A bird!"
+    ],
+    [
+     54.25,
+     "A dog!"
+    ],
+    [
+     55.2,
+     "Let's think together."
+    ],
+    [
+     56.58,
+     "On a very cloudy day, the Sun is hidden."
+    ],
+    [
+     59.22,
+     "Are shadows strong, or faint?"
+    ],
+    [
+     61.13,
+     "Think with me."
+    ],
+    [
+     65.6,
+     "Faint!"
+    ],
+    [
+     66.02,
+     "Very little sunlight gets through."
+    ],
+    [
+     68.95,
+     "Your turn."
+    ],
+    [
+     69.62,
      "Can you see your shadow in a completely dark room?"
     ],
     [
@@ -125226,39 +125226,39 @@
      "Pause the video and choose."
     ],
     [
-     76.26,
+     76.24,
      "No!"
     ],
     [
-     76.46,
+     76.44,
      "There is no light, so there is no shadow."
     ],
     [
-     79.73,
+     79.71,
      "Sam said: my shadow is in front of me, between me and the Sun."
     ],
     [
-     83.81,
+     83.78,
      "Can you spot the mistake?"
     ],
     [
-     89.01,
+     88.97,
      "Your shadow is behind you, on the side away from the light!"
     ],
     [
-     93.27,
+     93.29,
      "Trees and umbrellas make shade on hot days."
     ],
     [
-     96.12,
+     96.17,
      "Shade is a big shadow that keeps us cool!"
     ],
     [
-     99.38,
+     99.46,
      "So the dark shape was Tom's shadow!"
     ],
     [
-     101.77,
+     101.81,
      "His body blocked the sunlight."
     ],
     [
@@ -125266,61 +125266,65 @@
      "Let's remember."
     ],
     [
-     105.41,
+     105.37,
      "Light travels in straight lines."
     ],
     [
-     108.18,
+     108.04,
      "A shadow forms when something blocks the light."
     ],
     [
-     111.31,
+     111.15,
      "No light, no shadow."
     ],
     [
-     113.19,
+     113.02,
      "Well done, shining star! Now practise lesson 3.1 on Camday."
     ]
    ],
    "times": {
-    "v31a": 44.43,
-    "v31b": 75.21
+    "v31a": 44.6,
+    "v31b": 75.19
    },
    "chapters": [
     [
-     6.36,
+     6.24,
      "Who is following me?"
     ],
     [
-     14.61,
+     12.28,
+     "Why?"
+    ],
+    [
+     14.67,
      "Light sources"
     ],
     [
-     28.57,
+     28.67,
      "How a shadow is made"
     ],
     [
-     48.0,
+     48.13,
      "Watch me"
     ],
     [
-     54.78,
+     54.95,
      "Together"
     ],
     [
-     68.65,
+     68.7,
      "Your turn"
     ],
     [
-     79.48,
+     79.46,
      "Spot the mistake"
     ],
     [
-     93.02,
+     93.04,
      "In real life"
     ],
     [
-     99.13,
+     99.21,
      "Back to Tom"
     ],
     [
@@ -125332,105 +125336,105 @@
    "burned": true
   },
   "3.2": {
-   "src": "media/mv/sc3/3-2.mp4",
+   "src": "media/mv/sc3/3-2.mp4?v=7278643",
    "poster": "media/mv/sc3/3-2_poster.jpg",
    "srt": "media/mv/sc3/3-2.srt",
-   "dur": 132.96,
+   "dur": 133.4,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.32,
+     2.36,
      "I'm Kiko."
     ],
     [
-     3.0,
+     3.05,
      "Stage 3 Science."
     ],
     [
-     4.2,
+     4.27,
      "Lesson 3.2: Changing shadows."
     ],
     [
-     7.17,
+     7.29,
      "At a puppet show, a tiny teddy makes a giant shadow on the wall!"
     ],
     [
-     11.31,
+     11.5,
      "How?"
     ],
     [
-     12.12,
+     12.32,
      "Let's find out."
     ],
     [
-     13.96,
+     14.22,
      "Let's remember."
     ],
     [
-     15.02,
+     15.19,
      "A shadow forms when something blocks light."
     ],
     [
-     18.61,
+     18.52,
      "Quick question."
     ],
     [
-     19.65,
+     19.53,
      "Can you make a shadow with no light?"
     ],
     [
-     25.68,
+     25.5,
      "No!"
     ],
     [
-     27.11,
+     26.93,
      "Put a torch on a table."
     ],
     [
-     28.62,
+     28.45,
      "Hold a teddy between the torch and the wall."
     ],
     [
-     32.05,
+     31.89,
      "Move the teddy close to the torch."
     ],
     [
-     34.35,
+     34.19,
      "Wow!"
     ],
     [
-     34.62,
+     34.46,
      "The shadow gets big!"
     ],
     [
-     36.53,
+     36.36,
      "Move it close to the wall."
     ],
     [
-     38.19,
+     38.1,
      "The shadow gets smaller!"
     ],
     [
-     40.27,
+     40.25,
      "Outside, your shadow changes too."
     ],
     [
-     42.51,
+     42.47,
      "In the morning, the Sun is low."
     ],
     [
-     44.61,
+     44.55,
      "Your shadow is long."
     ],
     [
-     46.52,
+     46.44,
      "At midday, the Sun is high."
     ],
     [
-     48.26,
+     48.21,
      "In the evening, it is low again, and your shadow is long!"
     ],
     [
@@ -125438,141 +125442,145 @@
      "Watch me make a star shadow."
     ],
     [
-     54.33,
+     54.31,
      "The shadow has the same outline as the star."
     ],
     [
-     57.23,
+     57.18,
      "But it has no colours."
     ],
     [
-     58.68,
+     58.62,
      "It is just dark!"
     ],
     [
-     60.28,
+     60.21,
      "Let's think together."
     ],
     [
-     61.67,
+     61.61,
      "You move a toy away from the torch, towards the wall."
     ],
     [
-     65.16,
+     65.15,
      "Does the shadow get bigger or smaller?"
     ],
     [
-     67.67,
+     67.69,
      "Think with me."
     ],
     [
-     72.14,
+     72.17,
      "Smaller!"
     ],
     [
-     73.94,
+     74.05,
      "Your turn."
     ],
     [
-     74.62,
+     74.72,
      "How can you make a shadow bigger?"
     ],
     [
-     76.86,
+     76.92,
      "Pause the video and choose."
     ],
     [
-     80.1,
+     80.11,
      "Move the object closer to the torch!"
     ],
     [
-     83.14,
+     83.03,
      "One more."
     ],
     [
-     83.76,
+     83.65,
      "When is your shadow shortest?"
     ],
     [
-     85.75,
+     85.65,
      "Pause the video and choose."
     ],
     [
-     89.0,
+     88.92,
      "At midday, when the Sun is high!"
     ],
     [
-     91.72,
+     91.6,
      "Sam said: a red ball makes a red shadow."
     ],
     [
-     94.37,
+     94.19,
      "Can you spot the mistake?"
     ],
     [
-     99.58,
+     99.36,
      "Shadows have no colours."
     ],
     [
-     101.2,
+     100.99,
      "A red ball makes a dark, round shadow!"
     ],
     [
-     104.32,
+     104.12,
      "Long ago, there were no clocks."
     ],
     [
-     106.25,
+     106.21,
      "People used shadows from sticks, called sundials, to tell the time!"
     ],
     [
-     110.98,
+     111.28,
      "So the tiny teddy was very close to the light."
     ],
     [
-     114.1,
+     114.36,
      "That made a giant shadow!"
     ],
     [
-     116.35,
+     116.59,
      "Let's remember."
     ],
     [
-     117.37,
+     117.61,
      "Close to the light: big shadow."
     ],
     [
-     119.49,
+     119.71,
      "Far from the light: small shadow."
     ],
     [
-     122.29,
+     122.5,
      "Shadows are long in the morning and evening, and short at midday."
     ],
     [
-     126.92,
+     127.45,
      "Well done, shining star! Now practise lesson 3.2 on Camday."
     ]
    ],
    "times": {
-    "v32a": 79.05,
-    "v32b": 87.95
+    "v32a": 79.06,
+    "v32b": 87.87
    },
    "chapters": [
     [
-     6.92,
+     7.04,
      "Teddy giant"
     ],
     [
-     13.71,
+     12.07,
+     "Why?"
+    ],
+    [
+     13.97,
      "Shadows"
     ],
     [
-     26.86,
+     26.68,
      "Near and far"
     ],
     [
-     40.02,
+     40.0,
      "Your shadow outside"
     ],
     [
@@ -125580,27 +125588,27 @@
      "Watch me"
     ],
     [
-     60.03,
+     59.96,
      "Together"
     ],
     [
-     73.69,
+     73.8,
      "Your turn"
     ],
     [
-     91.47,
+     91.35,
      "Spot the mistake"
     ],
     [
-     104.07,
+     103.87,
      "In real life"
     ],
     [
-     110.73,
+     111.03,
      "Back to the puppet show"
     ],
     [
-     116.09,
+     116.34,
      "Remember"
     ]
    ],
@@ -126452,291 +126460,287 @@
    "burned": true
   },
   "2.2": {
-   "src": "media/mv/sc3/2-2.mp4",
+   "src": "media/mv/sc3/2-2.mp4?v=7568745",
    "poster": "media/mv/sc3/2-2_poster.jpg",
    "srt": "media/mv/sc3/2-2.srt",
-   "dur": 128.28,
+   "dur": 124.56,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.33,
+     2.35,
      "I'm Kiko."
     ],
     [
-     3.01,
+     3.03,
      "Stage 3 Science."
     ],
     [
-     4.22,
+     4.25,
      "Lesson 2.2: Separating mixtures."
     ],
     [
-     7.43,
+     7.48,
      "Oops!"
     ],
     [
-     7.78,
+     7.82,
      "Ravi spills his rice and peas together into one bowl."
     ],
     [
-     11.99,
+     11.94,
      "Can he get them apart again?"
     ],
     [
-     13.87,
+     13.81,
      "Let's find out."
     ],
     [
-     15.42,
+     15.36,
      "Let's remember."
     ],
     [
-     16.43,
+     16.41,
      "A solid keeps its shape."
     ],
     [
-     18.05,
+     18.08,
      "A liquid pours."
     ],
     [
-     19.61,
+     19.67,
      "Quick question."
     ],
     [
-     20.61,
+     20.68,
      "Is a pea a solid, or a liquid?"
     ],
     [
-     26.15,
+     26.26,
      "A solid!"
     ],
     [
-     27.84,
+     28.01,
      "Put rice and peas in a bowl."
     ],
     [
-     29.71,
+     29.82,
      "Stir them up."
     ],
     [
-     30.57,
+     30.67,
      "Now we have a mixture!"
     ],
     [
-     32.58,
-     "A mixture is two or more things mixed together."
-    ],
-    [
-     35.95,
+     32.65,
      "Your turn."
     ],
     [
-     36.62,
+     33.32,
      "What is a mixture?"
     ],
     [
-     37.84,
+     34.55,
      "Pause the video and choose."
     ],
     [
-     41.06,
+     37.78,
      "Two or more things mixed together!"
     ],
     [
-     43.97,
+     40.68,
      "Separate means to take apart."
     ],
     [
-     45.93,
+     42.64,
      "We can pick out the peas with our fingers."
     ],
     [
-     48.75,
+     45.48,
      "But that takes a long time!"
     ],
     [
-     51.12,
+     47.85,
      "A sieve has small holes."
     ],
     [
-     52.8,
+     49.47,
      "Small things fall through."
     ],
     [
-     54.61,
+     51.24,
      "Big things stay in."
     ],
     [
-     56.49,
+     53.07,
      "Watch me sieve flour."
     ],
     [
-     57.91,
+     54.49,
      "I shake it."
     ],
     [
-     58.66,
+     55.23,
      "The fine flour falls through."
     ],
     [
-     60.63,
+     57.19,
      "The lumps stay in the sieve!"
     ],
     [
-     63.08,
+     59.63,
      "Let's think together."
     ],
     [
-     64.44,
+     61.03,
      "A colander drains water from pasta."
     ],
     [
-     66.71,
+     63.37,
      "Is it a kind of sieve?"
     ],
     [
-     68.14,
+     64.84,
      "Think with me."
     ],
     [
-     72.6,
+     69.32,
      "Yes!"
     ],
     [
-     72.88,
+     69.6,
      "The water goes through."
     ],
     [
-     74.5,
+     71.21,
      "The pasta stays in."
     ],
     [
-     76.39,
+     73.09,
      "Your turn."
     ],
     [
-     77.07,
+     73.77,
      "What is the best way to separate sand and pebbles?"
     ],
     [
-     80.48,
+     77.17,
      "Pause the video and choose."
     ],
     [
-     83.71,
+     80.41,
      "Use a sieve!"
     ],
     [
-     84.55,
+     81.22,
      "The sand falls through."
     ],
     [
-     86.16,
+     82.79,
      "The pebbles stay."
     ],
     [
-     87.91,
+     84.49,
      "Sam tried to separate sand and pebbles by stirring them."
     ],
     [
-     91.74,
+     88.25,
      "Can you spot the mistake?"
     ],
     [
-     97.0,
+     93.47,
      "Stirring mixes things more!"
     ],
     [
-     98.91,
+     95.35,
      "Use a sieve to separate them."
     ],
     [
-     101.51,
+     97.92,
      "At the beach, you can sieve sand to find shells."
     ],
     [
-     104.69,
+     101.06,
      "Long ago, people sieved river mud to find gold!"
     ],
     [
-     108.36,
+     104.69,
      "So Ravi uses a sieve."
     ],
     [
-     109.77,
+     106.12,
      "The small rice falls through."
     ],
     [
-     111.72,
+     108.1,
      "The bigger peas stay in!"
     ],
     [
-     113.88,
+     110.29,
      "Let's remember."
     ],
     [
-     114.87,
+     111.29,
      "A mixture is two or more things mixed together."
     ],
     [
-     118.55,
+     114.98,
      "We can separate by picking out, or with a sieve."
     ],
     [
-     122.28,
+     118.57,
      "Well done, shining star! Now practise lesson 2.2 on Camday."
     ]
    ],
    "times": {
-    "v22a": 40.01,
-    "v22b": 82.66
+    "v22a": 36.73,
+    "v22b": 79.36
    },
    "chapters": [
     [
-     7.18,
+     7.23,
      "Spilled snacks"
     ],
     [
-     15.17,
+     15.11,
      "Solids and liquids"
     ],
     [
-     27.59,
+     27.76,
      "Mixtures"
     ],
     [
-     43.72,
+     40.43,
      "Separating"
     ],
     [
-     56.23,
+     52.82,
      "Watch me"
     ],
     [
-     62.83,
+     59.38,
      "Together"
     ],
     [
-     76.14,
+     72.84,
      "Your turn"
     ],
     [
-     87.66,
+     84.24,
      "Spot the mistake"
     ],
     [
-     101.26,
+     97.67,
      "In real life"
     ],
     [
-     108.11,
+     104.44,
      "Back to Ravi"
     ],
     [
-     113.63,
+     110.04,
      "Remember"
     ]
    ],
