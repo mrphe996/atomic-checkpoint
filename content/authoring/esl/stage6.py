@@ -826,7 +826,7 @@ s sticky | stickey, stikky
 s slippery | slipery, slippry
 s nectar | nector, necter
 s swamp | swomp, swampp
-P Plan a short talk about one carnivorous plant or one unusual animal. Write four Wh- questions that organise your talk, and answer each one in a sentence. | your class in the Biodome greenhouse | to help the audience follow your talk | 6-8 | 50
+P Plan a short talk about one carnivorous plant or one unusual animal. Write four Wh- questions that organise your talk, and answer each one in a sentence. | your class in the Biodome greenhouse | to help the audience follow your talk | 6-8 | 45
 p asks a Where question | where (does|do|is|are)
 p asks a How or Why question | how (does|do)|why (does|do)
 p asks a What question | what (does|do|happens|is|are)
