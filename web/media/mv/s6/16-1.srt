@@ -1,0 +1,231 @@
+1
+00:00:00,600 --> 00:00:02,600
+You are a shining star!
+
+2
+00:00:02,650 --> 00:00:03,490
+I'm Turbo.
+
+3
+00:00:03,540 --> 00:00:04,730
+Stage 6 Maths.
+
+4
+00:00:04,780 --> 00:00:08,740
+Lesson 16.1: The laws of arithmetic.
+
+5
+00:00:08,790 --> 00:00:14,280
+In a maths race, the first question is 25 times 17 times 4.
+
+6
+00:00:14,330 --> 00:00:17,180
+Mia answers in 3 seconds!
+
+7
+00:00:17,230 --> 00:00:19,690
+What is 25 times 17 times 4?
+
+8
+00:00:19,740 --> 00:00:23,500
+Pause the video and answer.
+
+9
+00:00:23,550 --> 00:00:24,650
+Let's remember.
+
+10
+00:00:24,700 --> 00:00:30,110
+Brackets first, then multiply and divide, then add and subtract.
+
+11
+00:00:30,160 --> 00:00:31,450
+Quick question.
+
+12
+00:00:31,500 --> 00:00:38,250
+What is 2 plus 3 times 4?
+
+13
+00:00:38,300 --> 00:00:38,560
+14!
+
+14
+00:00:38,610 --> 00:00:40,630
+Multiply first.
+
+15
+00:00:40,680 --> 00:00:43,470
+We can multiply numbers in any order.
+
+16
+00:00:43,520 --> 00:00:45,540
+That's the commutative law.
+
+17
+00:00:45,590 --> 00:00:48,080
+And we can group them in any way.
+
+18
+00:00:48,130 --> 00:00:50,700
+That's the associative law.
+
+19
+00:00:50,750 --> 00:00:55,000
+So Mia did 25 times 4 first: 100.
+
+20
+00:00:55,050 --> 00:00:58,930
+Then 100 times 17 is 1700!
+
+21
+00:00:58,980 --> 00:01:02,860
+The distributive law splits a number up.
+
+22
+00:01:02,910 --> 00:01:07,440
+6 times 23 is 6 times 20, plus 6 times 3.
+
+23
+00:01:07,490 --> 00:01:08,270
+Your turn.
+
+24
+00:01:08,320 --> 00:01:10,760
+Use it to work out 6 times 23.
+
+25
+00:01:10,810 --> 00:01:14,410
+Pause the video and answer.
+
+26
+00:01:14,460 --> 00:01:16,400
+138!
+
+27
+00:01:16,450 --> 00:01:21,420
+Watch me work out 4 times 26 plus 4 times 74.
+
+28
+00:01:21,470 --> 00:01:23,430
+Both have 4 times.
+
+29
+00:01:23,480 --> 00:01:26,550
+So it's 4 times, 26 plus 74.
+
+30
+00:01:26,600 --> 00:01:29,780
+That's 4 times 100: 400!
+
+31
+00:01:29,830 --> 00:01:30,690
+Your turn.
+
+32
+00:01:30,740 --> 00:01:33,970
+What is 7 times 38, plus 7 times 62?
+
+33
+00:01:34,020 --> 00:01:37,820
+Pause the video and answer.
+
+34
+00:01:37,870 --> 00:01:41,240
+7 times 100: 700!
+
+35
+00:01:41,290 --> 00:01:43,060
+Let's think together.
+
+36
+00:01:43,110 --> 00:01:44,700
+5 times 13 times 2.
+
+37
+00:01:44,750 --> 00:01:48,420
+Which two numbers should we multiply first?
+
+38
+00:01:48,470 --> 00:01:54,180
+Think with me.
+
+39
+00:01:54,230 --> 00:01:56,400
+5 times 2 is 10.
+
+40
+00:01:56,450 --> 00:01:59,580
+10 times 13 is 130!
+
+41
+00:01:59,630 --> 00:02:00,370
+Your turn.
+
+42
+00:02:00,420 --> 00:02:01,550
+Brackets first!
+
+43
+00:02:01,600 --> 00:02:04,620
+What is 3 plus 4, in brackets, times 5?
+
+44
+00:02:04,670 --> 00:02:08,150
+Pause the video and answer.
+
+45
+00:02:08,200 --> 00:02:08,570
+35!
+
+46
+00:02:08,620 --> 00:02:10,540
+7 times 5.
+
+47
+00:02:10,590 --> 00:02:15,690
+Kiko said: 20 take away 5 is the same as 5 take away 20.
+
+48
+00:02:15,740 --> 00:02:22,540
+Can you spot the mistake?
+
+49
+00:02:22,590 --> 00:02:30,430
+The commutative law works for adding and multiplying, but not for subtracting or dividing!
+
+50
+00:02:30,480 --> 00:02:34,870
+Shopkeepers use these tricks for quick totals.
+
+51
+00:02:34,920 --> 00:02:37,000
+4 items at 25 dollars?
+
+52
+00:02:37,050 --> 00:02:38,610
+That's 100!
+
+53
+00:02:38,660 --> 00:02:45,070
+So Mia used the laws of arithmetic: 25 times 4, then times 17.
+
+54
+00:02:45,120 --> 00:02:47,600
+1700, in 3 seconds!
+
+55
+00:02:47,650 --> 00:02:48,740
+Let's remember.
+
+56
+00:02:48,790 --> 00:02:52,640
+Multiply in any order, and group in any way.
+
+57
+00:02:52,690 --> 00:02:56,410
+Split numbers with the distributive law.
+
+58
+00:02:56,460 --> 00:03:03,470
+Well done, shining star! Now practise lesson 16.1 on Camday.
