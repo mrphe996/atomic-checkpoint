@@ -277,3 +277,19 @@ def cycle(art_id, **k):
 def rain(art_id, **k):
     from maths_video.prim import FLOW
     return [FLOW(art_id, f"pRain{i}", n=3, color=BLUE, lap=1, rep="end", r=5, shape="sq", nopoint=True, **k) for i in range(3)]
+
+
+# ---------- liquids take the shape of their container ----------
+def containers():
+    """a tall glass (liquid `lqG`) and a wide bowl (liquid `lqB`) filling up, and a brick (`brick`) that keeps its shape"""
+    return svg(480, 300, f'''
+      <g data-p="lqG" data-o="50% 100%"><path d="M64 120 L176 120 L166 268 L74 268 Z" fill="#FFB547"/></g>
+      <path d="M56 40 L184 40 L168 276 L72 276 Z" fill="none" {SW}/>
+      <g data-p="lqB" data-o="50% 100%"><path d="M214 220 L446 220 C440 262 400 276 330 276 C260 276 220 262 214 220 Z" fill="#FFB547"/></g>
+      <path d="M200 190 L460 190 C456 262 410 286 330 286 C250 286 204 262 200 190 Z" fill="none" {SW}/>
+      <g data-p="brick"><rect x="290" y="80" width="90" height="50" rx="4" fill="#C8573E" {SW}/></g>''')
+
+
+def fill(art_id, p, dur=1.5, **k):
+    from maths_video.prim import PA
+    return PA(art_id, p, [{"transform": "scaleY(0)"}, {"transform": "scaleY(1)"}], dur, fill="both", **k)
