@@ -12,7 +12,7 @@ def svg(w, h, body):
 
 
 def label(x, y, text, p=None, size=22, anchor="middle", fill=INK):
-    return f'<text {f"data-p={chr(34)}{p}{chr(34)}" if p else ""} x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="{fill}">{text}</text>'
+    return f'<text {f"data-p={chr(34)}{p}{chr(34)}" if p else ""} x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="{fill}"{f' style="fill:{fill}"' if fill != INK else ""}>{text}</text>'
 
 
 HEART_L = "M230 320 C170 285 148 240 166 212 C183 186 218 190 230 212 Z"   # the heart's RIGHT side (on the left of the picture)
