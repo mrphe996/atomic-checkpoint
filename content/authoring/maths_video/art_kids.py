@@ -155,6 +155,61 @@ def tear(art_id, left, right, **k):
             PA(art_id, right, [{"transform": "translateX(0)"}, {"transform": "translateX(26px) rotate(6deg)"}], 0.5, fill="both", nopoint=True, **k)]
 
 
+def room():
+    """a room with a lamp and toys; `dark` (a night overlay) to SHOW when the lights go out, `beam` (a torch beam) to SHOW after"""
+    return svgv("0 0 480 330", f'''<rect x="0" y="0" width="480" height="330" rx="20" fill="#FFF3D6"/><rect x="0" y="250" width="480" height="80" fill="#E0C9A6"/>
+      <text x="80" y="120" font-size="70" text-anchor="middle">💡</text><text x="250" y="280" font-size="60" text-anchor="middle">🧸</text><text x="380" y="285" font-size="54" text-anchor="middle">🚗</text>
+      <g data-p="dark"><rect x="0" y="0" width="480" height="330" rx="20" fill="#141B2D" opacity=".93"/></g>
+      <g data-p="beam"><path d="M60 300 L230 220 L420 250 L420 310 L230 310 Z" fill="{YEL}" opacity=".45"/><text x="50" y="320" font-size="44" text-anchor="middle">🔦</text></g>''')
+
+
+def soil_zoom():
+    """soil under a magnifying glass: rock grains (gr), leaf bits (lf), a tiny worm (wm) to SHOW; labels lGr, lLf"""
+    import random
+    r = random.Random(7)
+    grains = "".join(f'<circle cx="{r.randint(150, 330)}" cy="{r.randint(80, 250)}" r="{r.randint(5, 11)}" fill="{r.choice(["#A89A8A", "#8C7B6A", "#C9B9A6"])}" stroke="#5C4A3A" stroke-width="2"/>' for _ in range(26))
+    leaves = "".join(f'<path d="M{x} {y} q14 -12 28 0 q-14 12 -28 0 z" fill="#B5762E" stroke="#7A4B17" stroke-width="2"/>' for x, y in ((170, 120), (270, 210), (230, 100), (180, 220)))
+    return svgv("0 0 480 330", f'''<circle cx="240" cy="165" r="135" fill="#6B4A2E" stroke="{INK}" stroke-width="10"/><path d="M335 262 L420 320" stroke="{INK}" stroke-width="22" stroke-linecap="round"/>
+      <g data-p="gr">{grains}</g><g data-p="lf">{leaves}</g>
+      <g data-p="wm" data-o="50% 50%"><path d="M200 170 q12 -12 24 0 t24 0 t24 0" fill="none" stroke="#E58F7E" stroke-width="9" stroke-linecap="round"/></g>
+      <g data-p="lGr">{label(40, 60, "rock bits", size=20, anchor="start")}</g><g data-p="lLf">{label(380, 60, "leaf bits", size=20)}</g>''')
+
+
+def season_tree():
+    """one tree through the year: flowers (fl), green leaves (lv), orange leaves (au, falling with fall()), snow (sn); season name labels nSp, nSu, nAu, nWi"""
+    return svgv("0 0 480 330", f'''<rect x="0" y="280" width="480" height="50" fill="#9BC98A"/>
+      <path d="M232 280 L236 170 M236 200 L190 140 M236 190 L290 130 M236 170 L236 110" stroke="#6B4423" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <g data-p="lv"><circle cx="236" cy="130" r="80" fill="#5DAE5B" opacity=".9"/></g>
+      <g data-p="fl">{"".join(f'<circle cx="{x}" cy="{y}" r="9" fill="#F7A8C4" stroke="#fff" stroke-width="2"/>' for x, y in ((190, 120), (230, 80), (280, 110), (210, 160), (260, 150), (300, 160)))}</g>
+      <g data-p="au">{"".join(f'<path d="M{x} {y} q8 -10 16 0 q-8 10 -16 0 z" fill="#E07A2E"/>' for x, y in ((180, 130), (220, 90), (270, 100), (300, 140), (200, 170), (250, 160)))}</g>
+      <g data-p="sn"><rect x="0" y="272" width="480" height="58" fill="#F4F8FC"/>{"".join(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff" stroke="#C9D6E3"/>' for x, y in ((60, 60), (120, 150), (360, 80), (420, 190), (330, 230), (90, 240)))}</g>
+      {"".join(f'<g data-p="{p}">{label(240, 318, t, size=24)}</g>' for p, t in (("nSp", "spring"), ("nSu", "summer"), ("nAu", "autumn"), ("nWi", "winter")))}''')
+
+
+def fall(art_id, **k):
+    from maths_video.prim import PA
+    return PA(art_id, "au", [{"transform": "translateY(0)", "opacity": 1}, {"transform": "translateY(150px) rotate(20deg)", "opacity": 0}], 2.2, fill="both", nopoint=True, **k)
+
+
+def gauge():
+    """a rain gauge: a clear tube with marks; water (wtr) rises with rise(); drops (d0…d2) fall in"""
+    marks = "".join(f'<path d="M200 {y} H222" stroke="{INK}" stroke-width="3"/>' for y in range(110, 300, 30))
+    drops = "".join(f'<g data-p="d{i}"><path d="M{x} 20 q-7 12 0 19 q7 -7 0 -19 z" fill="#4EA8DE"/></g>' for i, x in enumerate((220, 240, 260)))
+    return svgv("0 0 480 330", f'''{drops}<path d="M180 60 L300 60 L262 100 L218 100 Z" fill="#DCEBFF" stroke="{INK}" stroke-width="4"/>
+      <rect x="200" y="100" width="80" height="210" rx="8" fill="#F5FAFF" stroke="{INK}" stroke-width="4"/>
+      <g data-p="wtr" data-o="50% 100%"><rect x="204" y="200" width="72" height="106" fill="#7EC8E3"/></g>{marks}''')
+
+
+def rise(art_id, frac, **k):
+    from maths_video.prim import PA
+    return PA(art_id, "wtr", [{"transform": "scaleY(0.2)"}, {"transform": f"scaleY({frac})"}], 1.2, fill="both", **k)
+
+
+def drip(art_id, **k):
+    from maths_video.prim import PA
+    return PA(art_id, ["d0", "d1", "d2"], [{"transform": "translateY(0)", "opacity": 1}, {"transform": "translateY(80px)", "opacity": 0}], 0.7, rep=4, stag=0.2, fill="none", nopoint=True, **k)
+
+
 if __name__ == "__main__":   # self-check: every item lands inside its box
     its, bins = [("🐶", 0), ("🪨", 1), ("🌳", 0), ("🧸", 1), ("🐦", 0)], ["alive", "not alive"]
     for a, (x, (_, b)) in zip(sort_go("s", its, bins), zip(_items_x(5), its)):

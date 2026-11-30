@@ -79,5 +79,5 @@ VIDEOS["3.2"] = [
        S("So Rosa squashed, rolled and stretched her play dough. It changes shape easily!", ART(SB, sort_board(SQUISH, ["changes shape", "stays the same"]), 520, 150, 460), *sort_go(SB, SQUISH, ["changes shape", "stays the same"], at=0.2))),
     SC("summary", "Remember",
        S("Let's remember. We can squash, bend, twist and stretch some materials.", T("**squash**, **bend**, **twist**, **stretch**", x=80, y=190, w=460)),
-       S("Some materials, like stone and glass, do not change shape. They may break.", T("Stone and glass may **break**.", x=80, y=260))),
+       S("Some materials, like stone and glass, do not change shape. They may break.", T("Stone and glass may **break**.", x=80, y=300))),
 ]
