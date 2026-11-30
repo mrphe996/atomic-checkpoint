@@ -54,7 +54,7 @@ VIDEOS["3.2"] = [
     SC("ido", "Watch me",
        S("Watch me test a sponge. I press it. It squashes! So it is soft.", EMO("🧽", 600, 200, 100, id="s"), MOVE("s", 0, 20, on="I press", dur=0.4), T("press it → squashes", x=100, y=210, on="It squashes"), B("soft", x=100, y=290, color=GREEN, on="So it is soft"))),
     SC("wedo", "Together",
-       S("Let's think together. Glass is very smooth. Is a glass window rough, or smooth? Think with me.", EMO("🪟", 100, 190, 80), wait=3),
+       S("Let's think together. Run your hand over a glass window. Does it feel rough, or smooth? Think with me.", EMO("🪟", 100, 190, 80), wait=3),
        S("Smooth!", B("smooth", x=240, y=200, color=GREEN))),
     SC("youtry", "Your turn",
        S("Your turn. Which one is soft? A rock, a pillow, or a key? Pause the video and choose.", pause="3.2-k1", do=[PAUSE("Which one is soft?")]),

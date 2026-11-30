@@ -28,7 +28,7 @@ VIDEOS["5.1"] = [
     SC("youtry", "Your turn",
        S("Your turn. Which one uses electricity? A TV, a book, or a bicycle? Pause the video and choose.", pause="5.1-k1", do=[PAUSE("Which one uses electricity?")]),
        S("The TV!", B("TV 📺", x=100, y=200, color=GREEN)),
-       S("One more. Which is safe? Pause the video and choose.", pause="5.1-k2", do=[PAUSE("Which is SAFE?")]),
+       S("One more. Which one is safe? Pause the video, read the three answers, and choose.", pause="5.1-k2", do=[PAUSE("Which is SAFE?")]),
        S("Asking an adult to plug things in!", B("ask an adult", x=100, y=320, color=GREEN))),
     SC("error", "Spot the mistake",
        S("Kiko came out of the bath, and reached for the hair dryer plug with wet hands. Can you spot the mistake?", EMO("🛁", 100, 190, 80), T("wet hands + plug?", x=220, y=210, id="bad", on="wet hands"), wait=3),
