@@ -1,0 +1,259 @@
+1
+00:00:00,600 --> 00:00:03,040
+You are a shining star!
+
+2
+00:00:03,090 --> 00:00:03,910
+I'm Zib.
+
+3
+00:00:03,960 --> 00:00:05,430
+Stage 5 Maths.
+
+4
+00:00:05,480 --> 00:00:11,430
+Lesson 12.2: Frequency diagrams and line graphs.
+
+5
+00:00:11,480 --> 00:00:14,470
+A class measures a sunflower every week.
+
+6
+00:00:14,520 --> 00:00:18,580
+They also measure 30 seedlings, all on one day.
+
+7
+00:00:18,630 --> 00:00:22,340
+Which graph should show the sunflower's height each week?
+
+8
+00:00:22,390 --> 00:00:25,530
+Pause the video and choose.
+
+9
+00:00:25,580 --> 00:00:26,840
+Let's remember.
+
+10
+00:00:26,890 --> 00:00:31,830
+On a scale in 10s, halfway between 40 and 50 is 45.
+
+11
+00:00:31,880 --> 00:00:33,020
+Quick question.
+
+12
+00:00:33,070 --> 00:00:40,270
+What is halfway between 20 and 40?
+
+13
+00:00:40,320 --> 00:00:41,580
+30!
+
+14
+00:00:41,630 --> 00:00:53,050
+When data has lots of different values, put it into equal groups: 0 to 9, 10 to 19, 20 to 29, and 30 to 39.
+
+15
+00:00:53,100 --> 00:00:59,110
+A frequency diagram is a bar chart of the groups, with no gaps between the bars.
+
+16
+00:00:59,160 --> 00:00:59,810
+Your turn.
+
+17
+00:00:59,860 --> 00:01:03,090
+How many seedlings are there in all the groups?
+
+18
+00:01:03,140 --> 00:01:06,370
+Pause the video and answer.
+
+19
+00:01:06,420 --> 00:01:07,560
+30!
+
+20
+00:01:07,610 --> 00:01:11,170
+A line graph shows how something changes over time.
+
+21
+00:01:11,220 --> 00:01:14,970
+Plot a point for each week, then join them up.
+
+22
+00:01:15,020 --> 00:01:21,300
+The fastest growth was between week 3 and week 4: from 42 to 60.
+
+23
+00:01:21,350 --> 00:01:24,030
+That's 18 centimetres!
+
+24
+00:01:24,080 --> 00:01:27,020
+Watch me read the height at week 5.
+
+25
+00:01:27,070 --> 00:01:29,590
+Go up from week 5 to the line.
+
+26
+00:01:29,640 --> 00:01:31,730
+Then across to the scale.
+
+27
+00:01:31,780 --> 00:01:33,990
+It's 74 centimetres.
+
+28
+00:01:34,040 --> 00:01:37,390
+Let's read the frequency diagram together.
+
+29
+00:01:37,440 --> 00:01:40,940
+How many seedlings are 10 to 29 centimetres?
+
+30
+00:01:40,990 --> 00:01:42,480
+That's 11, plus 12.
+
+31
+00:01:42,530 --> 00:01:48,160
+Think with me.
+
+32
+00:01:48,210 --> 00:01:49,700
+23!
+
+33
+00:01:49,750 --> 00:01:50,590
+Your turn.
+
+34
+00:01:50,640 --> 00:01:55,380
+How much did the sunflower grow from week 3 to week 4?
+
+35
+00:01:55,430 --> 00:01:59,170
+Pause the video and answer.
+
+36
+00:01:59,220 --> 00:02:01,210
+18 centimetres.
+
+37
+00:02:01,260 --> 00:02:02,010
+One more.
+
+38
+00:02:02,060 --> 00:02:04,340
+How tall was it at week 6?
+
+39
+00:02:04,390 --> 00:02:17,840
+Pause here if you need more time.
+
+40
+00:02:17,890 --> 00:02:20,770
+85 centimetres!
+
+41
+00:02:20,820 --> 00:02:25,850
+Kiko grouped ages like this: 0 to 10, 10 to 20, 20 to 30.
+
+42
+00:02:25,900 --> 00:02:32,620
+Can you spot the mistake?
+
+43
+00:02:32,670 --> 00:02:34,410
+The groups overlap!
+
+44
+00:02:34,460 --> 00:02:36,390
+Where does age 10 go?
+
+45
+00:02:36,440 --> 00:02:43,440
+Each value must fit in exactly one group: 0 to 9, 10 to 19, 20 to 29.
+
+46
+00:02:43,490 --> 00:02:46,990
+Remember: groups must not overlap.
+
+47
+00:02:47,040 --> 00:02:48,180
+Quick check.
+
+48
+00:02:48,230 --> 00:02:50,960
+Groups 0 to 10 and 10 to 20.
+
+49
+00:02:51,010 --> 00:02:53,930
+Are they fine, or overlapping?
+
+50
+00:02:53,980 --> 00:02:58,000
+Pause the video and choose.
+
+51
+00:02:58,050 --> 00:02:59,230
+Overlapping!
+
+52
+00:02:59,280 --> 00:03:01,100
+That's wrong.
+
+53
+00:03:01,150 --> 00:03:04,130
+Doctors use line graphs to track a baby's growth.
+
+54
+00:03:04,180 --> 00:03:07,530
+Weather reports show temperatures over a week.
+
+55
+00:03:07,580 --> 00:03:09,980
+Line graphs show change.
+
+56
+00:03:10,030 --> 00:03:13,700
+Frequency diagrams show groups.
+
+57
+00:03:13,750 --> 00:03:17,520
+So the sunflower's weekly height needs a line graph.
+
+58
+00:03:17,570 --> 00:03:21,140
+The 30 seedlings need a frequency diagram.
+
+59
+00:03:21,190 --> 00:03:23,670
+Grow, grow, grow!
+
+60
+00:03:23,720 --> 00:03:24,740
+Let's remember.
+
+61
+00:03:24,790 --> 00:03:27,950
+Put lots of values into equal groups.
+
+62
+00:03:28,000 --> 00:03:31,770
+A frequency diagram has no gaps between the bars.
+
+63
+00:03:31,820 --> 00:03:34,920
+A line graph shows change over time.
+
+64
+00:03:34,970 --> 00:03:37,710
+And groups must not overlap.
+
+65
+00:03:37,760 --> 00:03:45,630
+Well done, shining star! Now practise lesson 12.2 on Camday.

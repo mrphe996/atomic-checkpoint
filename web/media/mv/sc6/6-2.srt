@@ -1,0 +1,199 @@
+1
+00:00:00,600 --> 00:00:02,600
+You are a shining star!
+
+2
+00:00:02,650 --> 00:00:03,310
+I'm Pip.
+
+3
+00:00:03,360 --> 00:00:04,740
+Stage 6 Science.
+
+4
+00:00:04,790 --> 00:00:07,590
+Lesson 6.2: Refraction.
+
+5
+00:00:07,640 --> 00:00:10,520
+Lily puts a straw in her glass of water.
+
+6
+00:00:10,570 --> 00:00:10,890
+Look!
+
+7
+00:00:10,940 --> 00:00:15,300
+The straw seems to bend, right where it goes into the water.
+
+8
+00:00:15,350 --> 00:00:18,860
+But when she pulls it out, it's straight!
+
+9
+00:00:18,910 --> 00:00:20,050
+What's going on?
+
+10
+00:00:20,100 --> 00:00:21,720
+Let's find out.
+
+11
+00:00:21,770 --> 00:00:22,950
+Let's remember.
+
+12
+00:00:23,000 --> 00:00:26,850
+Light reflects off things, into our eyes.
+
+13
+00:00:26,900 --> 00:00:28,040
+Quick question.
+
+14
+00:00:28,090 --> 00:00:34,670
+In a mirror, how do the angles compare?
+
+15
+00:00:34,720 --> 00:00:36,890
+They are equal!
+
+16
+00:00:36,940 --> 00:00:41,380
+Light travels at different speeds in air, water and glass.
+
+17
+00:00:41,430 --> 00:00:46,960
+When it passes from one into another, at an angle, it changes direction.
+
+18
+00:00:47,010 --> 00:00:48,210
+It bends!
+
+19
+00:00:48,260 --> 00:00:49,000
+Your turn.
+
+20
+00:00:49,050 --> 00:00:51,860
+What is the bending of light called?
+
+21
+00:00:51,910 --> 00:00:55,410
+Pause the video and choose.
+
+22
+00:00:55,460 --> 00:00:57,340
+Refraction!
+
+23
+00:00:57,390 --> 00:01:00,630
+A lens is curved glass that refracts light.
+
+24
+00:01:00,680 --> 00:01:06,770
+A magnifying glass, your glasses, cameras, and even your eyes use lenses.
+
+25
+00:01:06,820 --> 00:01:10,300
+Watch me shine white light into a glass prism.
+
+26
+00:01:10,350 --> 00:01:15,900
+Out comes a rainbow: red, orange, yellow, green, blue, indigo and violet!
+
+27
+00:01:15,950 --> 00:01:19,680
+White light is a mix of all these colours.
+
+28
+00:01:19,730 --> 00:01:21,330
+Let's think together.
+
+29
+00:01:21,380 --> 00:01:24,330
+A prism splits light by refracting it.
+
+30
+00:01:24,380 --> 00:01:29,610
+After a storm, the Sun shines through millions of tiny water drops.
+
+31
+00:01:29,660 --> 00:01:31,030
+What might we see?
+
+32
+00:01:31,080 --> 00:01:35,690
+Think with me.
+
+33
+00:01:35,740 --> 00:01:37,520
+A rainbow!
+
+34
+00:01:37,570 --> 00:01:38,300
+Your turn.
+
+35
+00:01:38,350 --> 00:01:42,340
+What splits sunlight into colours to make a rainbow?
+
+36
+00:01:42,390 --> 00:01:45,840
+Pause the video and choose.
+
+37
+00:01:45,890 --> 00:01:50,620
+Raindrops, which refract the light like tiny prisms!
+
+38
+00:01:50,670 --> 00:01:55,020
+Kiko said: refraction and reflection are the same thing.
+
+39
+00:01:55,070 --> 00:02:00,530
+Can you spot the mistake?
+
+40
+00:02:00,580 --> 00:02:03,000
+Reflection bounces light back.
+
+41
+00:02:03,050 --> 00:02:07,160
+Refraction bends light as it passes through!
+
+42
+00:02:07,210 --> 00:02:12,130
+Pools look shallower than they really are, because of refraction.
+
+43
+00:02:12,180 --> 00:02:14,430
+Always check the depth!
+
+44
+00:02:14,480 --> 00:02:18,590
+So the light from the straw bent as it left the water.
+
+45
+00:02:18,640 --> 00:02:21,050
+That made the straw look broken.
+
+46
+00:02:21,100 --> 00:02:22,450
+Refraction!
+
+47
+00:02:22,500 --> 00:02:23,670
+Let's remember.
+
+48
+00:02:23,720 --> 00:02:27,080
+Refraction is the bending of light.
+
+49
+00:02:27,130 --> 00:02:31,840
+Prisms and raindrops split white light into colours.
+
+50
+00:02:31,890 --> 00:02:38,390
+Well done, shining star! Now practise lesson 6.2 on Camday.

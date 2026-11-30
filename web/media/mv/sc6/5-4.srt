@@ -1,0 +1,183 @@
+1
+00:00:00,600 --> 00:00:02,500
+You are a shining star!
+
+2
+00:00:02,550 --> 00:00:03,170
+I'm Pip.
+
+3
+00:00:03,220 --> 00:00:04,530
+Stage 6 Science.
+
+4
+00:00:04,580 --> 00:00:09,730
+Lesson 5.4: Different circuits and circuit diagrams.
+
+5
+00:00:09,780 --> 00:00:15,480
+Grandma's old fairy lights: one bulb breaks, and the whole string goes dark!
+
+6
+00:00:15,530 --> 00:00:19,890
+Her new ones keep shining, even with a broken bulb.
+
+7
+00:00:19,940 --> 00:00:21,520
+What's the difference?
+
+8
+00:00:21,570 --> 00:00:23,180
+Let's find out.
+
+9
+00:00:23,230 --> 00:00:24,360
+Let's remember.
+
+10
+00:00:24,410 --> 00:00:27,830
+Upthrust is the upward push of water.
+
+11
+00:00:27,880 --> 00:00:29,060
+Quick question.
+
+12
+00:00:29,110 --> 00:00:36,130
+Why does a boat-shaped piece of clay float?
+
+13
+00:00:36,180 --> 00:00:38,530
+It displaces more water!
+
+14
+00:00:38,580 --> 00:00:42,380
+Electricity only flows around a complete circuit.
+
+15
+00:00:42,430 --> 00:00:49,610
+Scientists draw circuits with simple symbols, for a cell, a lamp, a switch and wires.
+
+16
+00:00:49,660 --> 00:00:50,290
+Your turn.
+
+17
+00:00:50,340 --> 00:00:54,180
+What do we call a drawing of a circuit made with symbols?
+
+18
+00:00:54,230 --> 00:00:57,420
+Pause the video and choose.
+
+19
+00:00:57,470 --> 00:00:59,610
+A circuit diagram!
+
+20
+00:00:59,660 --> 00:01:04,310
+In a series circuit, everything is joined in one single loop.
+
+21
+00:01:04,360 --> 00:01:07,780
+Add a second lamp, and both lamps are dimmer.
+
+22
+00:01:07,830 --> 00:01:11,330
+If one lamp breaks, the loop is broken.
+
+23
+00:01:11,380 --> 00:01:13,990
+Watch me build a parallel circuit.
+
+24
+00:01:14,040 --> 00:01:18,600
+Each lamp has its own path back to the cell, like branches.
+
+25
+00:01:18,650 --> 00:01:21,180
+Both lamps shine brightly!
+
+26
+00:01:21,230 --> 00:01:22,810
+Let's think together.
+
+27
+00:01:22,860 --> 00:01:25,690
+In a series circuit, one lamp breaks.
+
+28
+00:01:25,740 --> 00:01:28,170
+What happens to the other lamps?
+
+29
+00:01:28,220 --> 00:01:32,810
+Think with me.
+
+30
+00:01:32,860 --> 00:01:34,550
+They go out too!
+
+31
+00:01:34,600 --> 00:01:35,330
+Your turn.
+
+32
+00:01:35,380 --> 00:01:40,890
+In which type of circuit do the other lamps stay on, if one lamp breaks?
+
+33
+00:01:40,940 --> 00:01:44,380
+Pause the video and choose.
+
+34
+00:01:44,430 --> 00:01:45,910
+A parallel circuit!
+
+35
+00:01:45,960 --> 00:01:49,270
+The other paths are still complete.
+
+36
+00:01:49,320 --> 00:01:54,130
+Kiko said: adding more lamps in series makes them all brighter.
+
+37
+00:01:54,180 --> 00:01:59,610
+Can you spot the mistake?
+
+38
+00:01:59,660 --> 00:02:05,490
+More lamps in series share the push from the cell, so they are dimmer!
+
+39
+00:02:05,540 --> 00:02:12,720
+The lights in your home are wired in parallel, so you can switch each one on and off by itself.
+
+40
+00:02:12,770 --> 00:02:15,760
+So the old lights were wired in series.
+
+41
+00:02:15,810 --> 00:02:20,270
+The new ones are in parallel, so they keep shining!
+
+42
+00:02:20,320 --> 00:02:21,440
+Let's remember.
+
+43
+00:02:21,490 --> 00:02:24,400
+A circuit diagram uses symbols.
+
+44
+00:02:24,450 --> 00:02:25,810
+Series: one loop.
+
+45
+00:02:25,860 --> 00:02:28,680
+Parallel: separate branches.
+
+46
+00:02:28,730 --> 00:02:34,990
+Well done, shining star! Now practise lesson 5.4 on Camday.

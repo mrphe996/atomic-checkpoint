@@ -1,0 +1,215 @@
+1
+00:00:00,600 --> 00:00:02,420
+You are a shining star!
+
+2
+00:00:02,470 --> 00:00:03,070
+I'm Pip.
+
+3
+00:00:03,120 --> 00:00:04,380
+Stage 6 Science.
+
+4
+00:00:04,430 --> 00:00:08,920
+Lesson 4.1: Food chains, food webs and energy.
+
+5
+00:00:08,970 --> 00:00:12,120
+In a sunny meadow, a rabbit nibbles grass.
+
+6
+00:00:12,170 --> 00:00:13,870
+An owl watches a mouse.
+
+7
+00:00:13,920 --> 00:00:15,470
+A fox sniffs the air.
+
+8
+00:00:15,520 --> 00:00:17,470
+Everyone is hungry!
+
+9
+00:00:17,520 --> 00:00:18,370
+Who eats who?
+
+10
+00:00:18,420 --> 00:00:19,960
+Let's find out.
+
+11
+00:00:20,010 --> 00:00:21,110
+Let's remember.
+
+12
+00:00:21,160 --> 00:00:24,570
+Loam is the best soil for most plants.
+
+13
+00:00:24,620 --> 00:00:25,730
+Quick question.
+
+14
+00:00:25,780 --> 00:00:31,610
+What does compost add to soil?
+
+15
+00:00:31,660 --> 00:00:33,950
+Humus and nutrients!
+
+16
+00:00:34,000 --> 00:00:38,870
+Green plants make their own food, using energy from sunlight.
+
+17
+00:00:38,920 --> 00:00:40,400
+They are producers.
+
+18
+00:00:40,450 --> 00:00:43,300
+Animals eat plants or other animals.
+
+19
+00:00:43,350 --> 00:00:45,380
+They are consumers.
+
+20
+00:00:45,430 --> 00:00:52,650
+A food chain shows how food and energy move from one living thing to the next: grass, rabbit, fox.
+
+21
+00:00:52,700 --> 00:00:53,400
+Your turn.
+
+22
+00:00:53,450 --> 00:00:56,890
+In a food chain, which way do the arrows point?
+
+23
+00:00:56,940 --> 00:01:00,290
+Pause the video and choose.
+
+24
+00:01:00,340 --> 00:01:05,510
+From the food to the animal that eats it: the way the energy moves!
+
+25
+00:01:05,560 --> 00:01:08,300
+Most animals eat more than one food.
+
+26
+00:01:08,350 --> 00:01:12,950
+When we join food chains together, we get a food web.
+
+27
+00:01:13,000 --> 00:01:14,550
+Watch me build a web.
+
+28
+00:01:14,600 --> 00:01:17,980
+Grass is eaten by a grasshopper and a rabbit.
+
+29
+00:01:18,030 --> 00:01:20,050
+Seeds are eaten by a mouse.
+
+30
+00:01:20,100 --> 00:01:22,260
+The rabbit is eaten by a fox.
+
+31
+00:01:22,310 --> 00:01:26,020
+The mouse is eaten by the fox and the owl.
+
+32
+00:01:26,070 --> 00:01:27,680
+Let's think together.
+
+33
+00:01:27,730 --> 00:01:30,370
+In this web, what is the producer?
+
+34
+00:01:30,420 --> 00:01:35,030
+Think with me.
+
+35
+00:01:35,080 --> 00:01:36,750
+The grass!
+
+36
+00:01:36,800 --> 00:01:37,540
+Your turn.
+
+37
+00:01:37,590 --> 00:01:39,180
+Look at the food web.
+
+38
+00:01:39,230 --> 00:01:42,710
+Which animal eats more than one kind of food?
+
+39
+00:01:42,760 --> 00:01:46,230
+Pause the video and choose.
+
+40
+00:01:46,280 --> 00:01:46,870
+The fox!
+
+41
+00:01:46,920 --> 00:01:49,420
+It eats rabbits and mice.
+
+42
+00:01:49,470 --> 00:01:52,860
+Kiko drew: fox, arrow, rabbit, arrow, grass.
+
+43
+00:01:52,910 --> 00:01:58,370
+Can you spot the mistake?
+
+44
+00:01:58,420 --> 00:02:00,280
+The arrows go the wrong way.
+
+45
+00:02:00,330 --> 00:02:04,450
+Energy goes from the grass to the rabbit, to the fox!
+
+46
+00:02:04,500 --> 00:02:10,490
+Every food chain starts with the Sun's energy, caught by green plants.
+
+47
+00:02:10,540 --> 00:02:13,110
+So the meadow is one big food web.
+
+48
+00:02:13,160 --> 00:02:19,050
+The grass feeds the rabbit, and the fox and owl hunt for their dinner!
+
+49
+00:02:19,100 --> 00:02:20,290
+Let's remember.
+
+50
+00:02:20,340 --> 00:02:21,930
+Producers make food.
+
+51
+00:02:21,980 --> 00:02:24,040
+Consumers eat food.
+
+52
+00:02:24,090 --> 00:02:26,710
+Arrows show the way energy moves.
+
+53
+00:02:26,760 --> 00:02:30,080
+Food chains join to make food webs.
+
+54
+00:02:30,130 --> 00:02:36,750
+Well done, shining star! Now practise lesson 4.1 on Camday.
