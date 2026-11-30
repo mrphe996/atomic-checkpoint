@@ -102,10 +102,10 @@ def growth(items, names=None):
     xs = [480 * (i + 0.5) / n for i in range(n)]
     out = ""
     for i, (x, e) in enumerate(zip(xs, items)):
-        sz = (64 + 44 * i / max(n - 1, 1)) * min(1, 3 / n)
+        sz = (60 + 34 * i / max(n - 1, 1)) * min(1, 3 / n)
         out += f'<g data-p="g{i}" data-o="50% 100%"><text x="{x:.0f}" y="200" font-size="{sz:.0f}" text-anchor="middle">{e}</text></g>'
         if names:
-            out += f'<g data-p="n{i}">{label(x, 245, names[i], size=22)}</g>'
+            out += f'<g data-p="n{i}">{label(x, 250, names[i], size=22)}</g>'
         if i:
             x0 = xs[i - 1] + 26
             x1 = x - 34
