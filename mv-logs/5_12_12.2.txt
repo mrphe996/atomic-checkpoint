@@ -1,0 +1,3 @@
+cut into 33 clips
+2183 of 5642 frames photographed
+/home/runner/work/atomic-checkpoint/atomic-checkpoint/web/media/mv/s5/12-2.mp4: 225.7s, 65 captions, pauses {'12.2-k1': 24.53, '12.2-k2': 65.37, '12.2-k3': 118.17, '12.2-k4': 177.0}
