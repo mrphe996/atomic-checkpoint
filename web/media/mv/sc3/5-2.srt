@@ -15,189 +15,193 @@ Stage 3 Science.
 Lesson 5.2: Gravity.
 
 5
-00:00:06,500 --> 00:00:08,710
+00:00:06,500 --> 00:00:08,690
 Lily throws a ball up into the air.
 
 6
-00:00:08,760 --> 00:00:09,940
+00:00:08,740 --> 00:00:09,910
 Up, up, up it goes.
 
 7
-00:00:09,990 --> 00:00:11,720
+00:00:09,960 --> 00:00:11,680
 Then down it comes!
 
 8
-00:00:11,770 --> 00:00:13,930
+00:00:11,730 --> 00:00:13,850
 Why does it always come back down?
 
 9
-00:00:13,980 --> 00:00:15,450
+00:00:13,900 --> 00:00:15,350
 Let's find out.
 
 10
-00:00:15,500 --> 00:00:16,430
+00:00:15,400 --> 00:00:16,350
 Let's remember.
 
 11
-00:00:16,480 --> 00:00:18,820
+00:00:16,400 --> 00:00:18,760
 A force is a push or a pull.
 
 12
-00:00:18,870 --> 00:00:19,810
+00:00:18,810 --> 00:00:19,760
 Quick question.
 
 13
-00:00:19,860 --> 00:00:26,560
+00:00:19,810 --> 00:00:26,530
 Opening a door towards you is a push, or a pull?
 
 14
-00:00:26,610 --> 00:00:28,270
+00:00:26,580 --> 00:00:28,040
 A pull!
 
 15
-00:00:28,320 --> 00:00:30,860
+00:00:28,090 --> 00:00:30,600
 The Earth pulls everything towards it.
 
 16
-00:00:30,910 --> 00:00:33,870
-This pull is a force called gravity.
+00:00:30,650 --> 00:00:32,560
+This pull is a force.
 
 17
-00:00:33,920 --> 00:00:39,050
-Gravity makes an apple fall from a tree, and keeps your feet on the ground!
+00:00:32,610 --> 00:00:37,380
+It makes an apple fall from a tree, and keeps your feet on the ground!
 
 18
-00:00:39,100 --> 00:00:39,740
+00:00:37,430 --> 00:00:38,070
 Your turn.
 
 19
-00:00:39,790 --> 00:00:42,710
+00:00:38,120 --> 00:00:41,000
 What force pulls things down to the ground?
 
 20
-00:00:42,760 --> 00:00:45,970
+00:00:41,050 --> 00:00:44,240
 Pause the video and choose.
 
 21
-00:00:46,020 --> 00:00:47,700
+00:00:44,290 --> 00:00:44,790
 Gravity!
 
 22
-00:00:47,750 --> 00:00:48,810
-Rain falls down.
+00:00:44,840 --> 00:00:47,770
+The Earth's pull is called gravity.
 
 23
-00:00:48,860 --> 00:00:50,400
-You slide down a slide.
+00:00:47,820 --> 00:00:48,880
+Rain falls down.
 
 24
-00:00:50,450 --> 00:00:51,780
-Water runs downhill.
+00:00:48,930 --> 00:00:50,470
+You slide down a slide.
 
 25
-00:00:51,830 --> 00:00:53,710
-That is all gravity!
+00:00:50,520 --> 00:00:51,860
+Water runs downhill.
 
 26
-00:00:53,760 --> 00:00:56,070
-Watch me drop a feather and a book.
+00:00:51,910 --> 00:00:53,800
+That is all gravity!
 
 27
-00:00:56,120 --> 00:00:57,410
-The book falls fast.
+00:00:53,850 --> 00:00:56,160
+Watch me drop a feather and a book.
 
 28
-00:00:57,460 --> 00:01:01,250
-The feather floats down slowly, because air pushes on it.
+00:00:56,210 --> 00:00:57,510
+The book falls fast.
 
 29
-00:01:01,300 --> 00:01:04,020
-But gravity pulls them both down!
+00:00:57,560 --> 00:01:01,360
+The feather floats down slowly, because air pushes on it.
 
 30
-00:01:04,070 --> 00:01:05,440
-Let's think together.
+00:01:01,410 --> 00:01:04,140
+But gravity pulls them both down!
 
 31
-00:01:05,490 --> 00:01:07,880
-On the Moon, gravity is much weaker.
+00:01:04,190 --> 00:01:05,550
+Let's think together.
 
 32
-00:01:07,930 --> 00:01:09,770
-Could you jump higher there?
+00:01:05,600 --> 00:01:07,970
+On the Moon, gravity is much weaker.
 
 33
-00:01:09,820 --> 00:01:14,270
-Think with me.
+00:01:08,020 --> 00:01:09,860
+Could you jump higher there?
 
 34
-00:01:14,320 --> 00:01:14,560
-Yes!
+00:01:09,910 --> 00:01:14,350
+Think with me.
 
 35
-00:01:14,610 --> 00:01:17,250
-Astronauts bounce on the Moon.
+00:01:14,400 --> 00:01:14,630
+Yes!
 
 36
-00:01:17,300 --> 00:01:17,930
-Your turn.
+00:01:14,680 --> 00:01:17,280
+Astronauts bounce on the Moon.
 
 37
-00:01:17,980 --> 00:01:20,170
-You hold a ball, then you let go.
+00:01:17,330 --> 00:01:17,940
+Your turn.
 
 38
-00:01:20,220 --> 00:01:21,050
-What happens?
+00:01:17,990 --> 00:01:20,110
+You hold a ball, then you let go.
 
 39
-00:01:21,100 --> 00:01:24,280
-Pause the video and choose.
+00:01:20,160 --> 00:01:20,960
+What happens?
 
 40
-00:01:24,330 --> 00:01:26,360
-It falls down!
+00:01:21,010 --> 00:01:24,140
+Pause the video and choose.
 
 41
-00:01:26,410 --> 00:01:30,270
-Sam said: a balloon floats up, so gravity does not pull it.
+00:01:24,190 --> 00:01:26,120
+It falls down!
 
 42
-00:01:30,320 --> 00:01:35,480
-Can you spot the mistake?
+00:01:26,170 --> 00:01:30,030
+Sam said: a balloon floats up, so gravity does not pull it.
 
 43
-00:01:35,530 --> 00:01:37,190
-Gravity pulls everything!
+00:01:30,080 --> 00:01:35,240
+Can you spot the mistake?
 
 44
-00:01:37,240 --> 00:01:42,390
-The gas inside the balloon is lighter than air, so air pushes it up.
+00:01:35,290 --> 00:01:36,930
+Gravity pulls everything!
 
 45
-00:01:42,440 --> 00:01:48,260
-Without gravity, astronauts in space float about, and drinks float out of cups!
+00:01:36,980 --> 00:01:42,070
+The gas inside the balloon is lighter than air, so air pushes it up.
 
 46
-00:01:48,310 --> 00:01:53,630
-So Lily's ball came back down because gravity pulled it towards the Earth!
+00:01:42,120 --> 00:01:47,880
+Without gravity, astronauts in space float about, and drinks float out of cups!
 
 47
-00:01:53,680 --> 00:01:54,650
-Let's remember.
+00:01:47,930 --> 00:01:53,100
+So Lily's ball came back down because gravity pulled it towards the Earth!
 
 48
-00:01:54,700 --> 00:01:55,930
-Gravity is a force.
+00:01:53,150 --> 00:01:54,130
+Let's remember.
 
 49
-00:01:55,980 --> 00:01:58,790
-The Earth pulls things towards it.
+00:01:54,180 --> 00:01:55,440
+Gravity is a force.
 
 50
-00:01:58,840 --> 00:02:01,290
-That is why things fall down.
+00:01:55,490 --> 00:01:58,340
+The Earth pulls things towards it.
 
 51
-00:02:01,340 --> 00:02:07,270
+00:01:58,390 --> 00:02:00,860
+That is why things fall down.
+
+52
+00:02:00,910 --> 00:02:06,870
 Well done, shining star! Now practise lesson 5.2 on Camday.
