@@ -43,3 +43,13 @@ POINT = lambda i, **k: dict(a="point", id=i, **k)
 GREY = "#8A94A6"
 BLOCKS = lambda i, x, y, labels, values, **k: dict(a="blocks", id=i, x=x, y=y, labels=list(labels), values=list(values), **k)   # block graph; each=[words]: column i grows as word i is said
 CELL = lambda i, r, c, **k: dict(a="ring", id=i, cell=[r, c], **k)   # ring round one cell of table i (row r of the body, -1 = the header; column c)
+# science drawings (engine.js art): an SVG whose parts carry data-p="name" (data-o = transform origin, default centre)
+ART = lambda i, svg, x, y, w, **k: dict(a="art", id=i, svg=svg, x=x, y=y, w=w, **k)
+PA = lambda i, p, kf, dur=0.6, **k: dict(a="pa", art=i, p=p, kf=kf, dur=dur, **k)          # animate part(s) p; rep=n or "end" (until the scene ends), dir="alternate", stag=s between parts, pt=True: point at it
+SHOW = lambda i, p, **k: PA(i, p, [{"opacity": 0, "transform": "scale(.85)"}, {"opacity": 1, "transform": "none"}], k.pop("dur", 0.5), **k)   # parts that SHOW are hidden until then
+GLOW = lambda i, p, **k: PA(i, p, [{"filter": "none"}, {"filter": "drop-shadow(0 0 12px #FFB800) drop-shadow(0 0 5px #FFB800) brightness(1.12)"}, {"filter": "none"}], k.pop("dur", 1.2), fill="none", **k)
+BEAT = lambda i, p="heart", dur=0.8, s=1.1, **k: PA(i, p, [{"transform": "scale(1)"}, {"transform": f"scale({s})", "offset": 0.25}, {"transform": "scale(1)", "offset": 0.5}, {"transform": "scale(1)"}], dur, fill="none", **k)
+FLOW = lambda i, path, n=8, color="#E0483E", lap=4, **k: dict(a="flow", art=i, path=path, n=n, color=color, lap=lap, **k)   # dots going round path; fade=True: each dot goes once along it, start to end
+DRAW = lambda i, p, dur=1.2, **k: dict(a="draw", art=i, p=p, dur=dur, **k)                # stroke drawn on (arrows, outlines)
+OUT = lambda i, **k: dict(a="fadeout", id=i, **k)   # fade a whole item (an ART) away
+HIDE = lambda i, p, **k: PA(i, p, [{"opacity": 0}, {"opacity": 0}], 0.05, fill="both", at=0, nopoint=True, **k)   # keep parts hidden for the whole scene (a later SHOW still brings them in)

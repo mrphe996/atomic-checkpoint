@@ -17,7 +17,7 @@
     const h = div('hdr', `<img src="${spec.icon}"><span>${spec.stageLabel}</span><b>Lesson ${spec.lessonId} · ${spec.lessonTitle}</b>`);
     stage.append(h); appear(h, spec.introEnd - 0.4, 0.6, 'translateY(-20px)');
     const bar = div('prog'); stage.append(bar);
-    anim(bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 0, spec.total, { easing: 'linear' });
+    anim(bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 0, spec.total, { easing: 'linear' })._bg = true;
   }
 
   function intro(spec) {
@@ -129,6 +129,41 @@
     const l = svgEl('line', { x1: a.x1, y1: a.y1, x2: a.x2 != null ? a.x2 : a.x1, y2: a.y2, stroke: a.color || RED, 'stroke-width': a.solid ? 7 : 5, 'stroke-dasharray': a.solid ? 'none' : '12 10', 'stroke-linecap': 'round' }); svg.append(l);
     anim(l, [{ opacity: 0 }, { opacity: 1 }], t, 0.5); if (a.out) hide(l, t + a.out);
   }
+  // ---------- science drawings: an SVG whose parts (data-p="name") move, light up, or carry flowing dots ----------
+  const parts = (S, a) => { const d = S.items[a.art]; return [].concat(a.p).flatMap(p => [...d.querySelectorAll(`[data-p~="${p}"]`)]); };
+  const till = (S, a, t, lap) => a.rep === 'end' ? Math.max(1, (S.end - 0.4 - t) / lap) : a.rep || 1;   // rep: 'end' = keep going until the scene ends
+  function art(S, a, t) {
+    const d = div('art', a.svg, { left: a.x + 'px', top: a.y + 'px', width: a.w + 'px' }); S.box.append(d); S.items[a.id] = d;
+    d.querySelectorAll('[data-p]').forEach(e => { e.style.transformBox = 'fill-box'; e.style.transformOrigin = e.getAttribute('data-o') || 'center'; });
+    appear(d, t, 0.6, 'scale(.94)'); if (!a.nopoint) S.pts.push([t, d]);
+  }
+  function partAnchor(S, a, el) {   // an invisible box over one part, for the pointer (layout boxes ignore the entrance transform)
+    const d = S.items[a.art], svg = d.querySelector('svg'), vb = svg.viewBox.baseVal, k = d.offsetWidth / vb.width, b = el.getBBox();
+    const n = div('', '', { position: 'absolute', left: d.offsetLeft + (b.x - vb.x) * k + 'px', top: d.offsetTop + (b.y - vb.y) * k + 'px', width: b.width * k + 'px', height: b.height * k + 'px' }); S.box.append(n); return n;
+  }
+  function partAnim(S, a, t) {
+    parts(S, a).forEach((el, i) => {
+      const ti = t + (a.stag || 0) * i, x = anim(el, a.kf, ti, a.dur || 0.6, { iterations: till(S, a, ti, a.dur || 0.6), iterationStart: a.ist || 0, direction: a.dir || 'normal', easing: a.ease || 'ease-in-out', fill: a.fill || 'both' });
+      if (a.pt && (i === 0 || a.stag)) S.pts.push([ti, partAnchor(S, a, el), true]);
+    });
+  }
+  function flow(S, a, t) {   // a.n dots spread along path a.path, going round it every a.lap seconds
+    parts(S, Object.assign({}, a, { p: a.path })).forEach(path => {
+      const L = path.getTotalLength(), kf = [], cols = [].concat(a.color || RED);
+      for (let i = 0; i <= 40; i++) { const q = path.getPointAtLength(L * i / 40); kf.push({ transform: `translate(${q.x}px,${q.y}px)`, opacity: 1 }); }
+      if (a.fade) { kf[0].opacity = 0; kf[kf.length - 1].opacity = 0; }
+      for (let k = 0; k < (a.n || 8); k++) {
+        const r = a.r || 9, col = cols[k % cols.length], c = svgEl('g', {});
+        c.append(svgEl(a.shape === 'sq' ? 'rect' : 'circle', a.shape === 'sq' ? { x: -r, y: -r, width: 2 * r, height: 2 * r, rx: 3, fill: col, stroke: '#fff', 'stroke-width': 2 } : { r, fill: col, stroke: a.shape === 'cell' ? INK : '#fff', 'stroke-width': a.shape === 'cell' ? 3 : 2 }));
+        if (a.shape === 'cell') c.append(svgEl('circle', { r: r * 0.45, fill: '#fff', 'fill-opacity': 0.35 }));   // a red blood cell: a disc with a dip in the middle
+        c.style.opacity = 0; path.parentNode.append(c);
+        anim(c, kf, t, a.lap || 4, { iterations: till(S, a, t, a.lap || 4), iterationStart: a.fade ? 0 : k / (a.n || 8), delay: (t + (a.fade ? k * (a.lap || 4) / (a.n || 8) : 0)) * 1000, easing: a.ease || 'linear', direction: a.dir || 'normal', fill: 'none' });
+      }
+    });
+  }
+  function drawPart(S, a, t) {   // hidden (arrow heads too) until it is drawn
+    parts(S, a).forEach((el, i) => { const L = el.getTotalLength(), ti = t + (a.stag || 0) * i; el.style.strokeDasharray = L; anim(el, [{ strokeDashoffset: L, opacity: 0 }, { strokeDashoffset: L * 0.98, opacity: 1, offset: 0.02 }, { strokeDashoffset: 0, opacity: 1 }], ti, a.dur || 1.2, { easing: 'ease-in-out' }); if (a.pt) S.pts.push([ti, partAnchor(S, a, el), true]); });
+  }
   const ganims = [];   // the guide's own moves: the renderer re-photographs only its corner while nothing else moves
   function guide(spec) {
     const n0 = anims.length;
@@ -153,7 +188,7 @@
   const CHIP = { hook: ['Start here', '#DDEEFF'], recall: ['Remember', '#EDEDED'], idea: ['Key idea', '#FFF1B8'], method: ['Method', '#F1E6F7'], example: ['Worked example', '#FFF1B8'],
     error: ['Spot the mistake', '#DFF4EA'], story: ['Story', '#E4F6E4'], ido: ['I do', '#FFF1B8'], wedo: ['We do', '#DDEEFF'], youtry: ['You try', '#FFD84D'], mistake: ['Common mistake', '#FDE2E2'], life: ['Real life', '#E4F6E4'], summary: ['Key points', '#FFD84D'], pause: ['Pause question', '#FFD84D'] };
   function scene(spec, sc) {
-    const box = div('scene'); stage.append(box); const S = { box, nl: {}, rows: {}, items: {}, y: 150, pts: [], tf: {}, clk: {}, pie: {}, bal: {} };
+    const box = div('scene'); stage.append(box); const S = { box, nl: {}, rows: {}, items: {}, y: 150, pts: [], tf: {}, clk: {}, pie: {}, bal: {}, end: sc.end };
     anim(box, [{ opacity: 0 }, { opacity: 1 }], sc.start, 0.35); if (sc.end < spec.total - 0.5) hide(box, sc.end - 0.35);
     if (sc.kind) { const c = CHIP[sc.kind] || ['', '#eee']; const h = div('shead', `<span class="chip" style="background:${c[1]}">${c[0]}</span><h2>${tex(sc.title || '')}</h2>`); box.append(h); appear(h, sc.start + 0.1, 0.5, 'translateX(-30px)'); }
     sc.steps.forEach(st => (st.do || []).forEach(a => {
@@ -202,6 +237,10 @@
       else if (a.a === 'tilt') tilt(S, a, t);
       else if (a.a === 'blocks') blocks(S, a, t);
       else if (a.a === 'count') countUp(S, [...S.items[a.id].querySelectorAll('.one')], a, t, false);
+      else if (a.a === 'art') art(S, a, t);
+      else if (a.a === 'pa') partAnim(S, a, t);
+      else if (a.a === 'flow') flow(S, a, t);
+      else if (a.a === 'draw') drawPart(S, a, t);
       else if (a.a === 'point') { const n = S.items[a.id]; if (n) { S.pts.push([t, n, true]); anim(n, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], t + 0.35, 0.6, { fill: 'none' }); } }
     }));
     if (spec.pointer) pointer(S, sc);
@@ -352,8 +391,8 @@
 
   window.buildVideo = spec => { intro(spec); spec.scenes.forEach(sc => scene(spec, sc)); header(spec); outro(spec); guide(spec); captions(spec); window.seek(0); return anims.length; };
   // is anything moving at time t? (the progress bar is the only long animation; shortcut: it then advances in half-second steps, fine at 4 px/s)
-  window.busy = t => anims.some(a => { const e = a.effect.getTiming(); return e.duration < 30000 && t * 1000 >= e.delay - 80 && t * 1000 <= e.delay + e.duration + 80; });
-  const on = (a, t) => { const e = a.effect.getTiming(); return t * 1000 >= e.delay - 80 && t * 1000 <= e.delay + e.duration + 80; };
+  const on = (a, t) => { const e = a.effect.getTiming(); return t * 1000 >= e.delay - 80 && t * 1000 <= a.effect.getComputedTiming().endTime + 80; };   // endTime counts every repeat
+  window.busy = t => anims.some(a => !a._bg && on(a, t));
   window.gbusy = t => ganims.some(a => on(a, t));
   window.seek = t => { for (const a of anims.concat(ganims)) a.currentTime = t * 1000; };
 })();

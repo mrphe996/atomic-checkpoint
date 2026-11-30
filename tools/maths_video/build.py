@@ -269,7 +269,8 @@ def cmd_render(stage, unit, sec, preview=None):
     idx_p = os.path.join(WEB, "media", "mv", "index.json")
     with open("/tmp/mv/index.lock", "w") as lk:   # two renders may finish at the same moment
         fcntl.flock(lk, fcntl.LOCK_EX); idx = json.load(open(idx_p)) if os.path.exists(idx_p) else {}
-        idx.setdefault(TAG(stage) if SCI(stage) else str(stage), {})[sec] = {"src": f"media/mv/{TAG(stage)}/{base}.mp4", "poster": f"media/mv/{TAG(stage)}/{base}_poster.jpg", "srt": f"media/mv/{TAG(stage)}/{base}.srt",
+        idx.setdefault(TAG(stage) if SCI(stage) else str(stage), {})[sec] = {"src": f"media/mv/{TAG(stage)}/{base}.mp4?v={os.path.getsize(mp4)}",   # a new render gets a new address, so no browser keeps playing a cached old one
+                                             "poster": f"media/mv/{TAG(stage)}/{base}_poster.jpg", "srt": f"media/mv/{TAG(stage)}/{base}.srt",
                                              "dur": round(real, 2), "captions": caps, "times": stops, "chapters": [[round(sc["start"], 2), sc["title"]] for sc in spec["scenes"]], "up": False, **({"burned": True} if LV(stage) <= 6 else {})}   # set "up": true once the mp4 is in the video storage
         json.dump(idx, open(idx_p, "w"), ensure_ascii=False, indent=1)
     print(f"{mp4}: {real:.1f}s, {len(caps)} captions, pauses {stops}")
