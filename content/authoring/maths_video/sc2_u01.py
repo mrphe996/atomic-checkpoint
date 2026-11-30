@@ -84,5 +84,5 @@ VIDEOS["1.2"] = [
        S("So the parrot is a bird, the snake is a reptile, the goldfish is a fish, and the monkey is a mammal!", ART(SB, sort_board(ZOO, GROUPS), 520, 150, 460), *sort_go(SB, ZOO, GROUPS, ["parrot", "snake", "goldfish", "monkey"]))),
     SC("summary", "Remember",
        S("Let's remember. Mammals, birds, fish and reptiles are animal groups.", T("**mammals**, **birds**, **fish**, **reptiles**", x=80, y=190, w=460)),
-       S("Animals eat plants, meat, or both.", T("Plants, meat, or **both**.", x=80, y=260))),
+       S("Animals eat plants, meat, or both.", T("Plants, meat, or **both**.", x=80, y=300))),
 ]
