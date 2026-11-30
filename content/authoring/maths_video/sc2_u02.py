@@ -61,7 +61,7 @@ VIDEOS["2.2"] = [
        S("We drink, exercise and sleep.", OUT(PL), ART(RN, runner(), 600, 140, 320), *run(RN, at=0.4), T("**drink**, **exercise**, **sleep**", x=80, y=260, w=440, on="drink"), EMO("💧", 920, 200, 60, on="drink"), EMO("😴", 920, 380, 60, on="sleep")),
        S("And we keep clean.", OUT(RN), ART(HD, hands(), 560, 150, 400), *wash(HD, on="clean"), T("keep **clean**", x=80, y=330, on="clean"))),
     SC("ido", "Watch me",
-       S("Watch me plan a healthy day. Fruit for breakfast. Play outside. Brush my teeth. Go to bed on time!", ART(GR, growth(["🍌", "⚽", "🪥", "🛏️"], ["fruit", "play", "teeth", "bed"]), 520, 200, 460), *grow_on(GR, 4, ["Fruit", "Play outside", "Brush", "bed on time"]), B("healthy day!", x=80, y=320, color=GREEN, on="bed on time"))),
+       S("Watch me plan a healthy day. Fruit for breakfast. Play outside. Brush my teeth. Go to bed on time!", ART(GR, growth(["🍌", "⚽", "🪥", "🛏️"], ["fruit", "play", "teeth", "bed"], row=True), 520, 200, 460), *grow_on(GR, 4, ["Fruit", "Play outside", "Brush", "bed on time"], row=True), B("healthy day!", x=80, y=320, color=GREEN, on="bed on time"))),
     SC("wedo", "Together",
        S("Let's think together. Which is better for your body: running in the park, or sitting all day? Think with me.", EMO("🏃", 680, 250, 100), EMO("🛋️", 860, 250, 100), wait=3),
        S("Running in the park! Exercise keeps us strong.", B("exercise", x=80, y=200, color=GREEN), ART(RN, runner(), 600, 140, 320, at=0.3), *run(RN, at=0.4))),
