@@ -16,7 +16,7 @@ ROW = lambda i, n, **k: dict(a="row", id=i, i=n, **k)
 NL = lambda i, lo, hi, **k: dict(a="nl", id=i, min=lo, max=hi, x0=k.pop("x0", 100), x1=k.pop("x1", 940), y=k.pop("y", 470), **k)
 DOT = lambda nl, v, **k: dict(a="dot", nl=nl, v=v, **k)
 JUMP = lambda nl, a, b, **k: dict(a="jump", nl=nl, to=b, **{"from": a}, **k)
-S = lambda say, *do, **k: dict(dict(say=say, do=list(do)), **k)   # one spoken step and what appears while it is said
+S = lambda say, *do, **k: dict(dict(say=say, **k), do=list(do) + k.get("do", []))   # one spoken step and what appears while it is said (do=[...] adds to the actions)
 SC = lambda kind, title, *steps: dict(kind=kind, title=title, steps=list(steps))
 GREEN, RED, BLUE = "#1F9D61", "#E0483E", "#2F6FEB"
 SOLID = lambda kind, x, y, w=220, **k: dict(a="fig", fig=dict(kind="solid", solid=kind), x=x, y=y, w=w, **k)

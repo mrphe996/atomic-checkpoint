@@ -16,25 +16,32 @@ RATE, FPS, GAP, PAUSE_GAP = 24000, 25, 0.55, 1.4
 FIGS = ["figures.js", "figures2.js", "figures3.js", "figures4.js", "figures5.js", "figures6.js"]
 
 
+SCI = lambda stage: stage > 100   # Science primary stage N is passed as 100 + N (scripts sc{N}_uNN.py, content stageN, videos media/mv/sc{N})
+LV = lambda stage: stage % 100
+TAG = lambda stage: f"sc{LV(stage)}" if SCI(stage) else f"s{stage}"
+SUBJ = lambda stage: "Science" if SCI(stage) else "Maths"
+
+
 def work(stage, sec):
     d = f"/tmp/mv/{stage}_{sec}"; os.makedirs(d, exist_ok=True); return d
 
 
 def lesson(stage, unit, sec):
-    m = importlib.import_module(f"maths_video.s{stage}_u{unit:02d}")
-    meta = json.load(open(os.path.join(WEB, "content", f"stage{10 + stage}-unit{unit:02d}.json")))
+    m = importlib.import_module(f"maths_video.{TAG(stage)}_u{unit:02d}")
+    meta = json.load(open(os.path.join(WEB, "content", f"stage{LV(stage) if SCI(stage) else 10 + stage}-unit{unit:02d}.json")))
     s = next(x for x in meta["sections"] if x["id"] == sec)
     return m.VIDEOS[sec], s
 
 
 GUIDE = {1: "Spike", 2: "Clawdia", 3: "Waddles", 4: "Polly", 5: "Zib", 6: "Turbo"}   # the Maths guide of each primary stage (web/islands.js GUIDE_FOR, world key 10 + stage)
+SGUIDE = {1: "Ranger Hoot", 2: "Captain Pearl", 3: "Kiko", 4: "Captain Shelly", 5: "Astro", 6: "Pip"}   # the Science guide of each primary world (web/islands.js THEMES); the voice is the Maths voice of the same stage
 MINIMAX = {1, 2, 5}   # stages whose guide voice is a MiniMax voice (pause tag <#s#>), the rest are ElevenLabs
 
 
 def paragraphs(stage, unit, sec):
     scenes, s = lesson(stage, unit, sec)
-    if stage <= 6:   # primary: every video opens with the same praise line, spoken by the stage's guide
-        intro = f"You are a shining star! I'm {GUIDE[stage]}. Stage {stage} Maths. Lesson {sec}: {s['title'].replace('×', ' times')}."
+    if LV(stage) <= 6:   # primary: every video opens with the same praise line, spoken by the stage's guide
+        intro = f"You are a shining star! I'm {(SGUIDE if SCI(stage) else GUIDE)[LV(stage)]}. Stage {LV(stage)} {SUBJ(stage)}. Lesson {sec}: {s['title'].replace('×', ' times')}{'' if s['title'][-1] in '?!.' else '.'}"
         outro = f"Well done, shining star! Now practise lesson {sec} on Camday."
     else:
         intro = f"Welcome to Camday. Stage {stage} Maths. Lesson {sec}: {s['title']}."
@@ -45,7 +52,7 @@ def paragraphs(stage, unit, sec):
 def cmd_text(stage, unit, sec):
     p = paragraphs(stage, unit, sec); d = work(stage, sec)
     open(os.path.join(d, "narration.txt"), "w").write("\n\n".join(p))
-    open(os.path.join(d, "narration1.txt"), "w").write(("\n\n<#1.5#>\n\n" if stage in MINIMAX else BREAK).join(p))   # one recording: `audio1` cuts it at the breaks
+    open(os.path.join(d, "narration1.txt"), "w").write(("\n\n<#1.5#>\n\n" if LV(stage) in MINIMAX else BREAK).join(p))   # one recording: `audio1` cuts it at the breaks
     print(f"{len(p)} paragraphs, {sum(map(len, p))} characters → {d}/narration.txt")
 
 
@@ -91,7 +98,7 @@ def timeline(stage, unit, sec):
     def put(i, gap):
         nonlocal t
         pieces.append((t, clips[i])); start = t; t += dur[i] + gap; return start
-    put(0, 0.2); caps = split_caption(paragraphs(stage, unit, sec)[0], 0.6, dur[0]) if stage <= 6 else []; intro_end = max(4.2, t + 0.3); t = intro_end + 0.3
+    put(0, 0.2); caps = split_caption(paragraphs(stage, unit, sec)[0], 0.6, dur[0]) if LV(stage) <= 6 else []; intro_end = max(4.2, t + 0.3); t = intro_end + 0.3
     k, stops, out = 1, {}, []
     for sc in scenes:
         steps = []
@@ -101,7 +108,7 @@ def timeline(stage, unit, sec):
             if st.get("pause"): stops[st["pause"]] = round(start + dur[k] + 0.35, 2)
             vis = [a for a in st.get("do", []) if a.get("a") in ("text", "big", "math", "emoji", "fig", "table", "tf", "clk", "pie", "poly", "bal")]
             for a in st.get("do", []):
-                if stage <= 2 and len(vis) > 1 and a in vis and "at" not in a and "on" not in a and a.get("html"):   # several things on one line: each comes in with its words
+                if LV(stage) <= 6 and len(vis) > 1 and a in vis and "at" not in a and "on" not in a and a.get("html"):   # several things on one line: each comes in with its words
                     w = next((w for w in re.findall(r"[A-Za-z']{4,}|\d+", re.sub(r"<[^>]+>|\*\*", "", a["html"])) if re.search(r"\b" + re.escape(w.lower()) + r"\b", st["say"].lower())), None)
                     if w: a["on"] = w
                 sync(a, st["say"], dur[k])
@@ -116,9 +123,9 @@ def timeline(stage, unit, sec):
                     a["seq"] = [[round(sc["steps"][j]["start"] + 0.2 - t0, 3) if j else 0, v] for j, v in a["seq"]]
     outro_start = t; put(k, 0.4); total = round(t + 1.2, 2)
     caps.append([round(outro_start, 2), paragraphs(stage, unit, sec)[-1]])
-    spec = dict(stageLabel=f"Stage {stage} Mathematics", lessonId=sec, lessonTitle=s["title"], introEnd=intro_end, outroStart=outro_start - 0.3,
-                total=total, scenes=out, guide=10 + stage if stage <= 6 else None, pointer=stage <= 2, talk=[[round(t0, 3), loudness(c)] for t0, c in pieces] if stage <= 6 else [],
-                hello="You are a shining star! ⭐" if stage <= 6 else None, caps=caps if stage <= 6 else [], bye="Well done, shining star!" if stage <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
+    spec = dict(stageLabel=f"Stage {LV(stage)} {'Science' if SCI(stage) else 'Mathematics'}", lessonId=sec, lessonTitle=s["title"], introEnd=intro_end, outroStart=outro_start - 0.3,
+                total=total, scenes=out, guide=(LV(stage) if SCI(stage) else 10 + stage) if LV(stage) <= 6 else None, pointer=LV(stage) <= 6, talk=[[round(t0, 3), loudness(c)] for t0, c in pieces] if LV(stage) <= 6 else [],
+                hello="You are a shining star! ⭐" if LV(stage) <= 6 else None, caps=caps if LV(stage) <= 6 else [], bye="Well done, shining star!" if LV(stage) <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
     return spec, pieces, caps, stops, s
 
 
@@ -206,11 +213,11 @@ def cmd_render(stage, unit, sec, preview=None):
     n = int(spec["total"] * RATE); buf = bytearray(n * 2)
     for t, c in pieces:
         o = int(t * RATE) * 2; buf[o:o + len(c)] = c[:len(buf) - o]
-    if stage <= 6: buf = mix_music(buf, stage)
+    if LV(stage) <= 6: buf = mix_music(buf, LV(stage))
     with wave.open(os.path.join(d, "audio.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(bytes(buf))
     hp = os.path.join(d, "page.html"); open(hp, "w").write(page(spec))
-    out_dir = os.path.join(WEB, "media", "mv", f"s{stage}"); os.makedirs(out_dir, exist_ok=True)
+    out_dir = os.path.join(WEB, "media", "mv", TAG(stage)); os.makedirs(out_dir, exist_ok=True)
     base = sec.replace(".", "-"); mp4 = os.path.join(out_dir, base + ".mp4") if not preview else os.path.join(d, "preview.mp4")
     frames = int(spec["total"] * FPS) if not preview else int(preview * FPS)
     with sync_playwright() as p:
@@ -245,8 +252,8 @@ def cmd_render(stage, unit, sec, preview=None):
     idx_p = os.path.join(WEB, "media", "mv", "index.json")
     with open("/tmp/mv/index.lock", "w") as lk:   # two renders may finish at the same moment
         fcntl.flock(lk, fcntl.LOCK_EX); idx = json.load(open(idx_p)) if os.path.exists(idx_p) else {}
-        idx.setdefault(str(stage), {})[sec] = {"src": f"media/mv/s{stage}/{base}.mp4", "poster": f"media/mv/s{stage}/{base}_poster.jpg", "srt": f"media/mv/s{stage}/{base}.srt",
-                                             "dur": round(real, 2), "captions": caps, "times": stops, "up": False, **({"burned": True} if stage <= 6 else {})}   # set "up": true once the mp4 is in the video storage
+        idx.setdefault(TAG(stage) if SCI(stage) else str(stage), {})[sec] = {"src": f"media/mv/{TAG(stage)}/{base}.mp4", "poster": f"media/mv/{TAG(stage)}/{base}_poster.jpg", "srt": f"media/mv/{TAG(stage)}/{base}.srt",
+                                             "dur": round(real, 2), "captions": caps, "times": stops, "chapters": [[round(sc["start"], 2), sc["title"]] for sc in spec["scenes"]], "up": False, **({"burned": True} if LV(stage) <= 6 else {})}   # set "up": true once the mp4 is in the video storage
         json.dump(idx, open(idx_p, "w"), ensure_ascii=False, indent=1)
     print(f"{mp4}: {real:.1f}s, {len(caps)} captions, pauses {stops}")
 
