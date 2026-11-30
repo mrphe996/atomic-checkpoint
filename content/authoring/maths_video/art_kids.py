@@ -96,6 +96,65 @@ def pond():
 HOP = [{"transform": "translate(0,0)"}, {"transform": "translate(90px,-90px)", "offset": .5}, {"transform": "translate(170px,-95px)"}]
 
 
+def growth(items, names=None):
+    """things in a row, each one bigger (parts g0, g1…) with arrows between (k0, k1…); names under them (n0, n1…)"""
+    n = len(items)
+    xs = [480 * (i + 0.5) / n for i in range(n)]
+    out = ""
+    for i, (x, e) in enumerate(zip(xs, items)):
+        sz = (64 + 44 * i / max(n - 1, 1)) * min(1, 3 / n)
+        out += f'<g data-p="g{i}" data-o="50% 100%"><text x="{x:.0f}" y="200" font-size="{sz:.0f}" text-anchor="middle">{e}</text></g>'
+        if names:
+            out += f'<g data-p="n{i}">{label(x, 245, names[i], size=22)}</g>'
+        if i:
+            x0 = xs[i - 1] + 26
+            x1 = x - 34
+            out += f'<path data-p="k{i - 1}" d="M{x0:.0f} 165 L{x1:.0f} 165 M{x1 - 10:.0f} 157 L{x1:.0f} 165 L{x1 - 10:.0f} 173" stroke="{INK}" stroke-width="4" stroke-linecap="round" fill="none"/>'
+    return svgv("0 50 480 220", out)
+
+
+def grow_on(art_id, n, words, **k):
+    """each stage appears on its word; its arrow draws on first"""
+    from maths_video.prim import SHOW, DRAW, HIDE
+    acts = [HIDE(art_id, [f"g{i}" for i in range(n)] + [f"n{i}" for i in range(n)] + [f"k{i}" for i in range(n - 1)])]
+    for i, w in enumerate(words):
+        if i:
+            acts.append(DRAW(art_id, f"k{i - 1}", 0.5, on=w, **k))
+        acts.append(SHOW(art_id, [f"g{i}", f"n{i}"], on=w, pt=True, **k))
+    return acts
+
+
+def rain_test():
+    """rain (drops d0…d5, falling) on a paper hat (left; `wet` patch to SHOW, `rip` tear) and a plastic hat (right; drops roll off)"""
+    drops = "".join(f'<g data-p="d{i}"><path d="M{x} 30 q-8 14 0 22 q8 -8 0 -22 z" fill="#4EA8DE"/></g>' for i, x in enumerate((70, 130, 190, 290, 350, 410)))
+    return svgv("0 0 480 330", f'''<text x="240" y="40" font-size="40" text-anchor="middle">🌧️</text>{drops}
+      <path d="M40 250 L120 120 L200 250 Z" fill="#F4F1EA" stroke="{INK}" stroke-width="4"/><g data-p="wet"><path d="M70 250 L120 170 L170 250 Z" fill="#B9C2CC" opacity=".8"/></g>
+      <g data-p="rip"><path d="M110 250 L122 220 L108 200 L124 180" stroke="{INK}" stroke-width="4" fill="none"/></g>
+      <path d="M280 250 L360 120 L440 250 Z" fill="#4CC38A" stroke="{INK}" stroke-width="4"/>
+      {label(120, 290, "paper", size=22)}{label(360, 290, "plastic", size=22)}''')
+
+
+def rain_on(art_id, **k):
+    from maths_video.prim import PA
+    return PA(art_id, [f"d{i}" for i in range(6)], [{"transform": "translateY(0)", "opacity": 1}, {"transform": "translateY(130px)", "opacity": 1, "offset": .8}, {"transform": "translate(0,150px)", "opacity": 0}],
+              0.9, rep="end", stag=0.15, fill="none", nopoint=True, **k)
+
+
+def tear_test():
+    """tissue, paper and fabric strips pulled from both ends; halves tL/tR (tissue), pL/pR (paper) come apart, the fabric (fab) only stretches"""
+    strip = lambda y, pl, pr, col, name: (f'<g data-p="{pl}"><rect x="90" y="{y}" width="150" height="46" fill="{col}" stroke="{INK}" stroke-width="3"/></g>'
+                                          f'<g data-p="{pr}"><rect x="240" y="{y}" width="150" height="46" fill="{col}" stroke="{INK}" stroke-width="3"/></g>{label(40, y + 32, name, size=20)}')
+    return svgv("-20 0 500 300", strip(30, "tL", "tR", "#FFFFFF", "tissue") + strip(120, "pL", "pR", "#F4F1EA", "paper")
+                + f'<g data-p="fab" data-o="50% 50%"><rect x="90" y="210" width="300" height="46" fill="#7E9BD6" stroke="{INK}" stroke-width="3"/></g>{label(40, 242, "fabric", size=20)}')
+
+
+def tear(art_id, left, right, **k):
+    """the two halves pull apart"""
+    from maths_video.prim import PA
+    return [PA(art_id, left, [{"transform": "translateX(0)"}, {"transform": "translateX(-26px) rotate(-6deg)"}], 0.5, fill="both", **k),
+            PA(art_id, right, [{"transform": "translateX(0)"}, {"transform": "translateX(26px) rotate(6deg)"}], 0.5, fill="both", nopoint=True, **k)]
+
+
 if __name__ == "__main__":   # self-check: every item lands inside its box
     its, bins = [("🐶", 0), ("🪨", 1), ("🌳", 0), ("🧸", 1), ("🐦", 0)], ["alive", "not alive"]
     for a, (x, (_, b)) in zip(sort_go("s", its, bins), zip(_items_x(5), its)):
