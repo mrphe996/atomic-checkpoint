@@ -658,4 +658,331 @@ p gives the result or winner | won; winner; result; score; first place; champion
 p says how people felt | proud; happy; excited; tired; sad; nervous; cheered; team spirit
 M Our school sports day took place last Friday on the school field. First, the younger children ran a sack race. Then the older classes played a football match, and our class scored three goals. After lunch there was a relay. In the end, the Yellow team won the cup. Everyone was tired but very proud of their team.
 """)),
+("Nature", "Listening, reading and writing", "How animals survive, food chains, carnivorous plants, animal groups and a story about a whale.", parse("""
+L 3.1 | Strategies for survival | Follow a nature documentary about how an animal survives and use the present simple for facts.
+W survive | to stay alive | 🌱
+W freezing | extremely cold | 🥶
+W shelter | a place that protects you from danger or bad weather | 🏠
+W fur | the thick hair that covers some animals | 🦊
+W hibernate | to sleep through the winter | 😴
+W prey | an animal that is hunted for food | 🐁
+W predator | an animal that hunts other animals | 🦅
+W strategy | a plan for doing something well | 🧠
+G Present simple for facts and commentary | Use the present simple for things that are always true and to describe what happens step by step in a documentary. Add -s for he, she and it. | The fox grows a thick coat. / In winter, the sun disappears. / It doesn't hibernate.
+g In winter, the Arctic fox ___ a white coat. | grows | grow, is growing | it + grows.
+g Arctic foxes ___ hibernate. | don't | doesn't, aren't | they + don't.
+g The fox ___ for lemmings under the snow. | listens | listen, listening | it + listens.
+g When the sun ___, the temperature falls. | disappears | disappear, disappeared | the sun + disappears.
+g ___ the fox sleep in a den? | Does | Do, Is | Does + it + verb.
+g Its thick fur ___ it warm. | keeps | keep, keeping | its fur (it) + keeps.
+g In spring, the young foxes ___ to hunt. | learn | learns, learning | they + learn.
+g The snow ___ the den from the wind. | protects | protect, protecting | the snow (it) + protects.
+g It ___ its tail around its body like a blanket. | wraps | wrap, wrapping | it + wraps.
+A The Arctic fox | In the Biodome of the Future City, Noor and Leo watch a nature documentary on a giant screen.
+a Narrator: Every animal has a survival story. In the far north, the Arctic fox lives where the winter temperature falls to minus fifty degrees.
+a Narrator: In autumn, the fox's brown summer coat falls out, and a thick white coat grows in its place. Now it is almost invisible in the snow.
+a Narrator: The fox does not hibernate. Instead, it walks for many kilometres every day, searching for food.
+a Narrator: Listen. Under the snow, a lemming is moving. The fox hears it, jumps high into the air and dives head first into the snow.
+a Narrator: When a storm comes, the fox digs a den in the snow and wraps its long tail around its body like a warm blanket.
+a Narrator: In spring, the white coat changes back to brown, and the young foxes leave the den for the first time.
+l How cold can the Arctic winter be? | minus fifty degrees | minus five degrees, zero degrees | the winter temperature falls to minus fifty degrees
+l Why does the fox grow a white coat? | to be almost invisible in the snow | to look beautiful, to swim better | Now it is almost invisible in the snow.
+l What does the fox do instead of hibernating? | walks many kilometres to find food | sleeps in a cave, flies south | it walks for many kilometres every day
+l How does the fox find the lemming? | It hears it under the snow. | It smells it in the air., It sees it on a tree. | The fox hears it
+l What does the fox do in a storm? | digs a den and wraps its tail around its body | runs to the sea, climbs a tree | the fox digs a den in the snow
+l What happens in spring? | The coat turns brown and the young leave the den. | The fox hibernates., The snow gets deeper. | In spring, the white coat changes back to brown
+T Survival in the snow | documentary notes
+> The Biodome screen shows four animals that live in freezing places. Each one has its own strategy.
+> The snowshoe hare has very large back feet. They work like snowshoes, so the hare does not sink into deep snow when a predator chases it.
+> The musk ox has a coat with two layers. The long outer hair keeps out the wind, and the soft inner hair keeps in the heat.
+> Ptarmigans are birds that dig into the snow at night. The snow is a shelter, and it is warmer inside than outside.
+> Under the screen, Professor Quill has left a note: 'Every survivor has a plan. Find the plan that keeps two coats warm, and you will find my next clue.'
+q How many animals does the screen show? | four | two, six | The Biodome screen shows four animals
+q Why doesn't the snowshoe hare sink into the snow? | It has very large back feet. | It is very light., It can fly. | very large back feet
+q What does the musk ox's outer hair do? | keeps out the wind | keeps in the heat, changes colour | The long outer hair keeps out the wind
+q Where do ptarmigans sleep? | in holes they dig in the snow | in trees, in a den | dig into the snow at night
+q Which animal does Quill's note point to? | the musk ox | the snowshoe hare, the ptarmigan | the plan that keeps two coats warm
+t The snowshoe hare's feet help it escape from predators. | T | It does not sink when a predator chases it.
+t It is colder inside a snow shelter than outside. | F | It is warmer inside.
+t The notes use the present simple because they describe facts. | T | They are always true.
+o The fox grows a white coat in winter.
+o It doesn't hibernate.
+o The snow keeps the bird warm.
+o The hare has very large feet.
+s survive | servive, survieve
+s freezing | freezeing, freazing
+s predator | predater, preditor
+s strategy | stratergy, stratagy
+s hibernate | hybernate, hibernait
+P Write a short documentary commentary about how one animal survives in a hard place (cold, hot or dry). Describe at least four steps or facts in order, in the present simple. | viewers of the Biodome screen | to explain the animal's survival strategy | 4-7 | 45
+p names the animal and its home | lives in; lives where; desert; Arctic; Antarctic; ocean; mountain; forest; snow; ice
+p uses the present simple with -s for facts | \\b(it|he|she|the \\w+) \\w+s\\b
+p explains a strategy or body feature | fur; coat; feet; tail; shell; skin; den; burrow; shelter; hibernate; store; hide; migrate
+p gives the facts in order | first; then; when; in winter; in summer; in spring; at night; after that
+M The camel lives in the hot, dry desert. During the day, it stores fat in its hump, so it can go for days without food. When it drinks, it can drink a hundred litres of water in ten minutes. Its long eyelashes protect its eyes from sand. At night, its thick coat keeps it warm.
+
+L 3.2 | Nature's food chains | Read and explain a food chain using defining relative clauses.
+W food chain | the order in which living things eat each other | 🔗
+W producer | a living thing, like a plant, that makes its own food | 🌿
+W consumer | an animal that eats other living things | 🐛
+W energy | what living things need to grow and move | ⚡
+W herbivore | an animal that eats only plants | 🐇
+W carnivore | an animal that eats only meat | 🐺
+W decomposer | a living thing that breaks down dead plants and animals | 🍄
+W habitat | the natural home of a plant or animal | 🏞️
+G Defining relative clauses | Use who for people, which or that for animals and things, where for places and whose for possession. The clause tells us exactly which one we mean. | A producer is a plant which makes its own food. / The desert is a place where few plants grow. / The scorpion is the animal whose tail has a sting.
+g A herbivore is an animal ___ eats only plants. | which | who, where | animal: which or that.
+g The desert is a place ___ it rarely rains. | where | which, who | place: where.
+g A scientist ___ studies animals is called a zoologist. | who | which, where | person: who.
+g The hawk is a bird ___ eyes can see a mouse from far away. | whose | which, who | possession: whose.
+g Grass is a producer ___ makes its own food from sunlight. | that | who, whose | thing: that or which.
+g The snake ___ ate the lizard was hiding under a rock. | that | who, where | animal: that or which.
+g This is the cave ___ the bats sleep. | where | which, who | place: where.
+g The ranger ___ showed us the nest was very kind. | who | which, whose | person: who.
+g Mushrooms are decomposers ___ break down dead leaves. | which | who, where | things: which.
+T A desert food chain | information text
+> In the Biodome's desert room, the air is hot and dry. It looks empty, but it is full of life that depends on other life.
+> Every food chain starts with a producer. In the desert, the producer is often a cactus or a bush which makes its own food from sunlight.
+> Next come the consumers. A desert locust is a herbivore that eats the leaves of the bush. A lizard which is fast and hungry eats the locust.
+> At the top of the chain is the hawk, a carnivore whose sharp eyes can see a lizard from high in the sky.
+> When the hawk dies, decomposers such as beetles and bacteria break down its body. They return nutrients to the soil, where new plants can grow. The chain starts again.
+q How does the desert room look at first? | empty | crowded, cold | It looks empty
+q What does every food chain start with? | a producer | a carnivore, a decomposer | Every food chain starts with a producer.
+q Which animal eats the bush? | the desert locust | the hawk, the lizard | A desert locust is a herbivore that eats the leaves
+q What eats the locust? | a lizard | a hawk, a beetle | A lizard which is fast and hungry eats the locust.
+q Why can the hawk catch lizards? | It has sharp eyes that see from high up. | It runs very fast., It digs in the sand. | whose sharp eyes can see a lizard
+q What do decomposers return to the soil? | nutrients | water, sunlight | They return nutrients to the soil
+t The hawk is a herbivore. | F | It is a carnivore.
+t In this chain, energy passes from the bush to the locust to the lizard to the hawk. | T | That is the order of the chain.
+t 'A carnivore whose sharp eyes...' uses whose for possession. | T | The eyes belong to the carnivore.
+o A producer is a plant which makes its own food.
+o The hawk is a bird whose eyes are sharp.
+o The desert is a place where few plants grow.
+o Decomposers break down dead animals.
+s carnivore | carnivor, carnavore
+s herbivore | herbivor, herbavore
+s decomposer | decomposser, decompozer
+s consumer | consummer, consumor
+s producer | produser, prodducer
+P Explain a food chain from a habitat you know (a forest, a pond, the sea or a garden). Name at least four living things in order and use at least two relative clauses with which, that, who, where or whose. | your classmates in the Biodome | to explain how energy passes along the chain | 4-7 | 45
+p names a producer such as a plant | plant; grass; leaves; tree; seaweed; algae; bush; flower; producer
+p names consumers or a predator | eats; herbivore; carnivore; predator; consumer; prey
+p uses a relative clause | \\b(which|that|who|where|whose)\\b
+p shows the order of the chain | first; then; next; at the top; after that; finally; is eaten by
+M In a pond, the chain starts with algae, which make their own food from sunlight. Then tadpoles that live in the water eat the algae. Next, a fish whose mouth is large eats the tadpoles. At the top is the heron, a bird which catches fish with its long beak. The pond is a place where every living thing needs another.
+
+L 3.3 | Plants that eat insects | Follow a talk about carnivorous plants, predict before listening and ask Wh- questions.
+W carnivorous | eating meat or insects | 🪴
+W trap | something that catches an animal | 🪤
+W sticky | covered with something that holds on, like glue | 🍯
+W nectar | the sweet liquid in flowers | 🌸
+W lid | a cover on the top of a container | 🫙
+W slippery | difficult to hold or stand on because it is smooth or wet | 🧊
+W digest | to break down food so it can be used | 🍽️
+W swamp | wet, soft land with a lot of water | 🌾
+G Wh- questions | Question word + do / does / did + subject + verb, or question word + be + subject. If the question word is the subject, there is no do. | Where does the pitcher plant grow? / Why do plants eat insects? / What happens to the insect?
+g Where ___ the pitcher plant grow? | does | do, is | the plant (it) + does.
+g Why ___ these plants need insects? | do | does, are | these plants (they) + do.
+g What ___ to the insect inside the trap? | happens | does happen it, happen | What is the subject: no do.
+g How ___ the plant catch insects? | does | do, is | the plant + does.
+g ___ is the lid for? | What | Who, Where | asking about a thing: What.
+g When ___ the trap close? | does | do, is | it + does.
+g ___ plants grow in swamps? | Which | Who, Whose | choosing between plants: Which.
+g How long ___ it take to digest a fly? | does | do, is | it + does.
+g Why ___ the insects fall in? | do | does, are | they + do.
+A Noor's plant talk | In the Biodome greenhouse, Noor gives a short talk about the pitcher plant. Before you listen, think: how could a plant catch an insect?
+a Noor: Today I'm going to answer four questions about a strange plant, the pitcher plant. First question: where does it grow?
+a Noor: Pitcher plants grow in swamps and wet forests, where the soil is poor. The soil has very few nutrients, so the plants get them from insects.
+a Noor: Second question: how does it catch insects? Each leaf makes a tall tube, like a jug. The top smells sweet because of nectar.
+a Noor: When an insect lands on the edge, it slips. The inside is very slippery, and the insect falls into a pool of liquid at the bottom.
+a Noor: Third question: what happens next? The liquid slowly digests the insect, and the plant takes in the nutrients. A small lid at the top stops rain from filling the tube.
+a Noor: Last question: are pitcher plants dangerous to people? No! They only eat small insects. Thank you for listening.
+l Where do pitcher plants grow? | in swamps and wet forests | in deserts, on mountains | Pitcher plants grow in swamps and wet forests
+l Why do they need insects? | The soil has very few nutrients. | They have no leaves., They cannot drink water. | so the plants get them from insects
+l What attracts insects to the top? | a sweet smell from nectar | bright lights, warm air | The top smells sweet because of nectar.
+l Why does the insect fall in? | The inside is very slippery. | The lid pushes it., The plant grabs it with hairs. | The inside is very slippery
+l What does the lid do? | It stops rain from filling the tube. | It traps the insect., It makes nectar. | A small lid at the top stops rain
+l How does Noor organise her talk? | with four questions | with a story, with a song | Today I'm going to answer four questions
+T The sundew and the flytrap | fact cards
+> The Biodome greenhouse has two more carnivorous plants, each with a fact card.
+> SUNDEW. Where does it grow? In wet, sunny places. How does it trap insects? Its leaves are covered with tiny hairs. Each hair has a drop of sticky liquid that shines like dew. An insect lands, gets stuck, and the leaf slowly curls around it.
+> VENUS FLYTRAP. How does it trap insects? Its leaf has two halves, like a mouth. When an insect touches the hairs inside twice, the halves close in less than a second. Why does it need two touches? So that it does not close on a falling raindrop.
+> The last card asks a question: 'Which plant moves fastest? Take its name to the gate.'
+q Where does the sundew grow? | in wet, sunny places | in dry deserts, in dark caves | In wet, sunny places.
+q What covers the sundew's leaves? | tiny hairs with drops of sticky liquid | sharp spines, a slippery tube | tiny hairs ... a drop of sticky liquid
+q What does the sundew leaf do after an insect gets stuck? | It curls around it. | It snaps shut., It falls off. | the leaf slowly curls around it
+q How quickly does the flytrap close? | in less than a second | in an hour, in one minute | the halves close in less than a second
+q Why does the flytrap need two touches? | so it does not close on a raindrop | so it can count insects, so it can sleep | So that it does not close on a falling raindrop.
+q Which name must the explorers take to the gate? | Venus flytrap | sundew, pitcher plant | Which plant moves fastest?
+t The sundew's sticky drops look like dew. | T | shines like dew
+t The flytrap closes when one hair is touched once. | F | It needs two touches.
+t The fact cards are organised by questions. | T | Where...? How...? Why...?
+o Where does the pitcher plant grow?
+o Why do these plants eat insects?
+o What happens to the insect?
+o How does the flytrap catch flies?
+s carnivorous | carnivourous, carnivorus
+s sticky | stickey, stikky
+s slippery | slipery, slippry
+s nectar | nector, necter
+s swamp | swomp, swampp
+P Plan a short talk about one carnivorous plant or one unusual animal. Write four Wh- questions that organise your talk, and answer each one in a sentence. | your class in the Biodome greenhouse | to help the audience follow your talk | 6-8 | 50
+p asks a Where question | where (does|do|is|are)
+p asks a How or Why question | how (does|do)|why (does|do)
+p asks a What question | what (does|do|happens|is|are)
+p answers with facts in the present simple | \\b(grows|lives|eats|catches|traps|uses|needs|has|makes)\\b
+M Where does the chameleon live? It lives in trees in warm forests. How does it catch insects? It shoots out a long, sticky tongue. Why does it change colour? It changes colour to show its feelings and to hide. What does it eat? It eats crickets, flies and grasshoppers.
+
+L 3.4 | Animal types | Classify animals and write a short, clear infographic text.
+W mammal | an animal that feeds its babies with milk | 🐘
+W reptile | an animal with dry, scaly skin that lays eggs, like a snake | 🦎
+W amphibian | an animal that lives in water and on land, like a frog | 🐸
+W invertebrate | an animal without a backbone | 🐌
+W scales | small hard plates that cover fish and reptiles | 🐟
+W cold-blooded | having a body that is as warm or cold as the air around it | 🌡️
+W lay eggs | to produce eggs from the body | 🥚
+W backbone | the line of bones down the middle of the back | 🦴
+G Short, clear sentences for an infographic | Keep sentences short. Use key words and numbers. Start with the most important fact. Join two short facts with and or but. | Reptiles are cold-blooded. / Most reptiles lay eggs, but some have live young. / There are more than 10,000 kinds.
+g Reptiles ___ dry, scaly skin. | have | has, having | plural: have.
+g Most amphibians ___ eggs in water. | lay | lays, laying | plural: lay.
+g A whale is a mammal, ___ it lives in the sea. | but | so, because | contrast: but.
+g Frogs breathe through their skin ___ their lungs. | and | but, or not | adding: and.
+g There ___ more than 6,000 kinds of frog. | are | is, has | there are + plural.
+g A snake ___ a backbone. | has | have, is | it + has.
+g Insects are invertebrates, ___ they have no backbone. | so | but, although | result: so.
+g Fish ___ cold-blooded. | are | is, has | plural: are.
+g A bat is ___ only mammal that can really fly. | the | a, an | the only.
+T Meet the reptiles | infographic text
+> REPTILES – the cold-blooded survivors
+> • Reptiles live on every continent except Antarctica.
+> • They have dry skin covered with scales.
+> • They are cold-blooded, so they lie in the sun to get warm.
+> • Most reptiles lay eggs on land, but some snakes give birth to live young.
+> • There are four main groups: snakes, lizards, turtles and crocodiles.
+> • The smallest reptile is a chameleon the size of a fingernail. The largest is the saltwater crocodile, which can be over 6 metres long.
+> At the bottom of the infographic, a sticker shows a frog with a question mark: 'Not a reptile! Find the room for animals that live in water and on land.'
+q Where don't reptiles live? | Antarctica | Africa, Asia | every continent except Antarctica
+q Why do reptiles lie in the sun? | They are cold-blooded and need to get warm. | They like light., They want to sleep. | cold-blooded, so they lie in the sun
+q How do most reptiles have babies? | They lay eggs on land. | They lay eggs in water., They feed them milk. | Most reptiles lay eggs on land
+q How many main groups of reptiles are there? | four | two, ten | four main groups
+q What is the largest reptile? | the saltwater crocodile | the chameleon, the turtle | The largest is the saltwater crocodile
+q Which room does the sticker point to? | the amphibian room | the reptile room, the mammal room | animals that live in water and on land
+t Every reptile lays eggs. | F | Some snakes give birth to live young.
+t A frog is an amphibian, not a reptile. | T | The sticker says so.
+t The infographic uses short sentences and numbers. | T | That makes it quick to read.
+o Reptiles are cold-blooded.
+o Most reptiles lay eggs on land.
+o Frogs are amphibians.
+o A whale is a mammal.
+s reptile | reptil, reptyle
+s amphibian | amfibian, amphibean
+s mammal | mamal, mammel
+s invertebrate | invertibrate, invertebrat
+s scales | scails, skales
+P Write the text for an infographic about one group of animals (mammals, birds, fish, amphibians, insects) or one animal. Write five to seven short facts. Start with the most important fact and include at least two numbers. | visitors to the Biodome | to give clear facts quickly | 5-7 | 40
+p names the animal group or animal | mammal; bird; fish; amphibian; reptile; insect; invertebrate
+p gives a body feature | skin; fur; feathers; scales; backbone; wings; legs; blooded
+p gives how they have babies or what they eat | eggs; milk; young; babies; eat; eats
+p includes numbers | \\d
+M BIRDS – the feathered flyers. Birds are the only animals with feathers. They are warm-blooded and have a backbone. All birds lay eggs. There are about 10,000 kinds of bird. The ostrich is the largest bird and can run at 70 kilometres an hour. Not all birds can fly: penguins swim instead.
+
+L 3.5 | The song in the sea | Read a story about a connection between a girl and a whale and use collective nouns.
+W pod | a group of whales or dolphins | 🐋
+W migrate | to travel to another place at a certain time of year | 🗺️
+W marine | connected with the sea | 🌊
+W plankton | very small plants and animals that float in the sea | 🦠
+W frequency | how high or low a sound is | 🎵
+W lonely | sad because you are alone | 😔
+W hydrophone | a microphone that records sounds under water | 🎙️
+W herd | a large group of animals such as elephants or cows | 🐘
+G Collective nouns | A collective noun is a word for a group: a pod of whales, a herd of elephants, a flock of birds, a swarm of bees, a school of fish, a litter of puppies. | A pod of dolphins swam past. / A flock of birds flew over the sea.
+g We saw a ___ of whales near the boat. | pod | herd, swarm | whales: a pod.
+g A ___ of bees flew out of the tree. | swarm | flock, pod | bees: a swarm.
+g A ___ of fish swam under the boat. | school | herd, litter | fish: a school.
+g Our dog had a ___ of five puppies. | litter | pod, flock | puppies: a litter.
+g A ___ of birds followed the ship. | flock | school, swarm | birds: a flock.
+g A ___ of elephants walked to the river. | herd | pod, litter | elephants: a herd.
+g The pod ___ moving south. | was | were being, be | a pod (one group) + was.
+g Whales ___ to warm water every winter. | migrate | migrates, migrating | plural: migrate.
+g The girl listened ___ the hydrophone. | through | in, at | listen through a device.
+T The song in the sea | story
+> Mai's grandfather was a marine scientist, and his old boat was full of machines that listened to the sea. Mai liked one machine best: the hydrophone, a microphone that hung deep under the water.
+> Most nights the hydrophone heard the same things: the engines of ships, the clicks of a pod of dolphins, the crackle of a school of fish. But one night in October, Mai heard something new. It was a long, low song, lower than any whale she had ever heard.
+> 'That frequency is strange,' said Grandpa, frowning at the screen. 'No other whale sings that low. The others won't understand it.'
+> Mai listened every night after that. The song travelled south with the season, always alone. She began to think of the whale as a friend who was singing and waiting for an answer.
+> On the last night of the trip, Mai had an idea. She recorded the song, played it back through the speaker, and lowered it into the sea. For a long time there was nothing. Then, very faintly, the hydrophone heard a reply.
+q What was Mai's grandfather's job? | a marine scientist | a fisherman, a ship captain | Mai's grandfather was a marine scientist
+q What is a hydrophone? | a microphone that hangs under the water | a kind of boat, a whale's song | a microphone that hung deep under the water
+q What was special about the new song? | It was lower than any whale she had heard. | It was very loud., It was a dolphin's click. | lower than any whale she had ever heard
+q Why was Grandpa worried? | Other whales would not understand the song. | The machine was broken., The boat was sinking. | The others won't understand it.
+q What did Mai think of the whale as? | a friend waiting for an answer | a danger to the boat, a machine | a friend who was singing and waiting for an answer
+q What did Mai do on the last night? | played the song back into the sea | turned off the hydrophone, sang to the whale herself | played it back through the speaker
+q How does the story end? | The hydrophone hears a faint reply. | The whale swims to the boat., Mai goes home sad. | the hydrophone heard a reply
+t The whale was travelling with a big pod. | F | It was always alone.
+t Mai felt a connection with the whale. | T | She thought of it as a friend.
+t 'A school of fish' is a collective noun. | T | school = a group of fish.
+o A pod of dolphins swam past the boat.
+o The song travelled south with the season.
+o She lowered the speaker into the sea.
+o Whales migrate to warm water.
+s migrate | migrait, migrete
+s marine | mareen, marin
+s hydrophone | hydrofone, hidrophone
+s frequency | frequancy, frecuency
+s plankton | plancton, planktun
+
+L 3.6 | Biodome fact file | Use the unit's language to write a fact file about an animal and its habitat.
+W fact file | a short document with important facts about one subject | 📁
+W endangered | in danger of disappearing for ever | ⚠️
+W protect | to keep safe from harm | 🛡️
+W diet | the food an animal usually eats | 🥗
+W lifespan | how long an animal usually lives | ⏳
+W wildlife | animals and plants that live in nature | 🦋
+W conservation | protecting animals, plants and nature | ♻️
+W population | the number of animals of one kind living in a place | 📊
+G Linking facts in a fact file | Use the present simple for facts, a relative clause to add detail, and because or so to explain. | The orangutan is an ape which lives in rainforests. / It is endangered because people cut down the trees.
+g The orangutan is an ape ___ lives in rainforests. | which | who, where | animal: which.
+g It is endangered ___ people cut down its forest. | because | so, but | reason: because.
+g Borneo is the island ___ most orangutans live. | where | which, who | place: where.
+g Orangutans ___ mostly fruit. | eat | eats, eating | plural: eat.
+g The population is falling, ___ we must protect it. | so | because, although | result: so.
+g Rangers ___ protect the forest work every day. | who | which, whose | people: who.
+g An orangutan ___ for about 40 years. | lives | live, living | it + lives.
+g It is an animal ___ arms are longer than its legs. | whose | which, who | possession: whose.
+g ___ do orangutans sleep? In nests in the trees. | Where | What, Who | asking about a place: Where.
+T The orangutan fact file | fact file
+> ORANGUTAN
+> Habitat: rainforests on the islands of Borneo and Sumatra, in Asia.
+> Diet: mostly fruit, also leaves, flowers and insects.
+> Lifespan: about 40 years in the wild.
+> Amazing fact: orangutans make a new nest of leaves in the trees every night. They use large leaves as umbrellas when it rains.
+> Why is it endangered? Its population has fallen by more than half in 60 years, because people cut down the rainforest for farms.
+> How can we help? Buy products that do not harm the forest, and support conservation groups whose rangers protect wildlife.
+> Inside the last page, Noor finds Professor Quill's map piece. The Biodome is complete!
+q Where do orangutans live? | in rainforests on Borneo and Sumatra | in African grasslands, in cold forests | rainforests on the islands of Borneo and Sumatra
+q What do orangutans mostly eat? | fruit | insects, fish | mostly fruit
+q How long do they live in the wild? | about 40 years | about 10 years, about 100 years | about 40 years in the wild
+q What do they make every night? | a new nest of leaves | a hole in the ground, a fire | a new nest of leaves in the trees every night
+q Why is the orangutan endangered? | People cut down the rainforest. | It has too much food., It lives too long. | because people cut down the rainforest
+q What does Noor find on the last page? | a piece of Professor Quill's map | a photo of an orangutan, a new key | Professor Quill's map piece
+t Orangutans use leaves as umbrellas. | T | when it rains
+t The orangutan population has grown. | F | It has fallen by more than half.
+t The fact file uses headings to organise information. | T | Habitat, Diet, Lifespan...
+o The orangutan is an ape which lives in rainforests.
+o It is endangered because people cut down trees.
+o Rangers protect the wildlife.
+o They make a new nest every night.
+s endangered | endangerd, indangered
+s conservation | conservasion, consurvation
+s population | populasion, popullation
+s wildlife | wildlive, wyldlife
+s habitat | habbitat, habitate
+P Write a fact file about an animal you would like to protect. Use headings: Habitat, Diet, Lifespan, Amazing fact, How can we help? Use at least one relative clause and one because or so. | visitors to the Biodome conservation wall | to help people understand and protect the animal | 5-8 | 50
+p gives the habitat | habitat; lives in; forest; ocean; sea; desert; grassland; river; mountain
+p gives the diet | diet; eats; food
+p gives an amazing fact or the lifespan | amazing; lifespan; years; can
+p explains with because or so | because; \\bso\\b
+p says how people can help | help; protect; save; stop; support; plant; recycle
+M SEA TURTLE. Habitat: warm oceans all over the world. Diet: sea grass, jellyfish and crabs. Lifespan: about 60 years. Amazing fact: a female returns to the beach where she was born to lay her eggs. It is endangered because many turtles eat plastic bags, which look like jellyfish. How can we help? Use fewer plastic bags and keep beaches clean.
+""")),
 ]
