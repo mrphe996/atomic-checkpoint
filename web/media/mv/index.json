@@ -147128,10 +147128,278 @@
    "burned": true
   },
   "4.4": {
-   "src": "media/mv/sc4/4-4.mp4",
+   "src": "media/mv/sc4/4-4.mp4?v=5233416",
    "poster": "media/mv/sc4/4-4_poster.jpg",
    "srt": "media/mv/sc4/4-4.srt",
-   "dur": 92.96,
+   "dur": 93.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.64,
+     "I'm Captain Shelly."
+    ],
+    [
+     2.5,
+     "Stage 4 Science."
+    ],
+    [
+     3.22,
+     "Lesson 4.4: Different habitats."
+    ],
+    [
+     5.43,
+     "Uncle Raj sends postcards from the hot desert, the icy Arctic, and a green rainforest!"
+    ],
+    [
+     9.54,
+     "Which animals live in each place?"
+    ],
+    [
+     10.9,
+     "Let's find out."
+    ],
+    [
+     12.07,
+     "Let's remember."
+    ],
+    [
+     12.69,
+     "In an earthquake, drop, cover and hold on."
+    ],
+    [
+     15.0,
+     "Quick question."
+    ],
+    [
+     15.65,
+     "What are the big pieces of the crust called?"
+    ],
+    [
+     21.14,
+     "Plates!"
+    ],
+    [
+     22.44,
+     "Every living thing has a home, called its habitat."
+    ],
+    [
+     25.14,
+     "A polar bear lives in the icy Arctic."
+    ],
+    [
+     26.66,
+     "A fish lives in the ocean."
+    ],
+    [
+     27.73,
+     "A monkey lives in the warm, wet rainforest."
+    ],
+    [
+     30.04,
+     "Your turn."
+    ],
+    [
+     30.46,
+     "What is a habitat?"
+    ],
+    [
+     31.23,
+     "Pause the video and choose."
+    ],
+    [
+     33.77,
+     "The place where a plant or animal lives!"
+    ],
+    [
+     36.13,
+     "A good habitat gives animals food, water, and shelter: a safe place to rest and hide."
+    ],
+    [
+     40.12,
+     "Watch me check the ocean for a fish."
+    ],
+    [
+     41.69,
+     "Food?"
+    ],
+    [
+     41.91,
+     "Tiny plants and animals."
+    ],
+    [
+     42.95,
+     "Water?"
+    ],
+    [
+     43.21,
+     "Lots!"
+    ],
+    [
+     43.43,
+     "Shelter?"
+    ],
+    [
+     43.78,
+     "Coral reefs."
+    ],
+    [
+     44.31,
+     "Perfect!"
+    ],
+    [
+     45.2,
+     "Let's think together."
+    ],
+    [
+     46.1,
+     "A penguin needs cold water and lots of fish."
+    ],
+    [
+     47.98,
+     "Which habitat?"
+    ],
+    [
+     48.57,
+     "Think with me."
+    ],
+    [
+     52.72,
+     "The icy south, the Antarctic!"
+    ],
+    [
+     54.94,
+     "Your turn."
+    ],
+    [
+     55.34,
+     "Which animal's habitat is the hot desert?"
+    ],
+    [
+     56.99,
+     "A fish, a camel, or a polar bear?"
+    ],
+    [
+     58.31,
+     "Pause the video and choose."
+    ],
+    [
+     60.8,
+     "The camel!"
+    ],
+    [
+     61.23,
+     "It can go a long time without water."
+    ],
+    [
+     63.31,
+     "Kiko said: a polar bear would be happy in the rainforest."
+    ],
+    [
+     65.65,
+     "Can you spot the mistake?"
+    ],
+    [
+     70.22,
+     "Its thick fur keeps it warm in the icy Arctic."
+    ],
+    [
+     72.06,
+     "In the hot rainforest, it would be far too hot!"
+    ],
+    [
+     74.49,
+     "When forests are cut down, animals lose their habitats."
+    ],
+    [
+     76.84,
+     "Planting trees helps them!"
+    ],
+    [
+     78.5,
+     "So camels live in the desert, polar bears in the Arctic, and monkeys in the rainforest."
+    ],
+    [
+     82.13,
+     "Each animal fits its habitat!"
+    ],
+    [
+     83.89,
+     "Let's remember."
+    ],
+    [
+     84.52,
+     "A habitat is where a plant or animal lives."
+    ],
+    [
+     86.85,
+     "It gives food, water and shelter."
+    ],
+    [
+     88.99,
+     "Well done, shining star! Now practise lesson 4.4 on Camday."
+    ]
+   ],
+   "times": {
+    "v44a": 32.72,
+    "v44b": 59.75
+   },
+   "chapters": [
+    [
+     5.18,
+     "Postcards"
+    ],
+    [
+     9.29,
+     "Why?"
+    ],
+    [
+     11.82,
+     "Earthquakes"
+    ],
+    [
+     22.19,
+     "Habitats"
+    ],
+    [
+     39.87,
+     "Watch me"
+    ],
+    [
+     44.95,
+     "Together"
+    ],
+    [
+     54.69,
+     "Your turn"
+    ],
+    [
+     63.06,
+     "Spot the mistake"
+    ],
+    [
+     74.24,
+     "In real life"
+    ],
+    [
+     78.25,
+     "Back to the postcards"
+    ],
+    [
+     83.64,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.1": {
+   "src": "media/mv/sc4/5-1.mp4?v=5135189",
+   "poster": "media/mv/sc4/5-1_poster.jpg",
+   "srt": "media/mv/sc4/5-1.srt",
+   "dur": 90.08,
    "captions": [
     [
      0.6,
@@ -147142,375 +147410,107 @@
      "I'm Captain Shelly."
     ],
     [
-     2.53,
+     2.51,
      "Stage 4 Science."
     ],
     [
-     3.26,
-     "Lesson 4.4: Different habitats."
-    ],
-    [
-     5.48,
-     "Uncle Raj sends postcards from the hot desert, the icy Arctic, and a green rainforest!"
-    ],
-    [
-     9.54,
-     "Which animals live in each place?"
-    ],
-    [
-     10.86,
-     "Let's find out."
-    ],
-    [
-     12.01,
-     "Let's remember."
-    ],
-    [
-     12.64,
-     "In an earthquake, drop, cover and hold on."
-    ],
-    [
-     14.96,
-     "Quick question."
-    ],
-    [
-     15.57,
-     "What are the big pieces of the crust called?"
-    ],
-    [
-     20.9,
-     "Plates!"
-    ],
-    [
-     22.22,
-     "Every living thing has a home, called its habitat."
-    ],
-    [
-     24.87,
-     "A polar bear lives in the icy Arctic."
-    ],
-    [
-     26.4,
-     "A fish lives in the ocean."
-    ],
-    [
-     27.47,
-     "A monkey lives in the warm, wet rainforest."
-    ],
-    [
-     29.8,
-     "Your turn."
-    ],
-    [
-     30.22,
-     "What is a habitat?"
-    ],
-    [
-     30.98,
-     "Pause the video and choose."
-    ],
-    [
-     33.51,
-     "The place where a plant or animal lives!"
-    ],
-    [
-     35.88,
-     "A good habitat gives animals food, water, and shelter: a safe place to rest and hide."
-    ],
-    [
-     39.91,
-     "Watch me check the ocean for a fish."
-    ],
-    [
-     41.48,
-     "Food?"
-    ],
-    [
-     41.7,
-     "Tiny plants and animals."
-    ],
-    [
-     42.74,
-     "Water?"
-    ],
-    [
-     43.0,
-     "Lots!"
-    ],
-    [
-     43.22,
-     "Shelter?"
-    ],
-    [
-     43.57,
-     "Coral reefs."
-    ],
-    [
-     44.09,
-     "Perfect!"
-    ],
-    [
-     44.99,
-     "Let's think together."
-    ],
-    [
-     45.87,
-     "A penguin needs cold water and lots of fish."
-    ],
-    [
-     47.7,
-     "Which habitat?"
-    ],
-    [
-     48.29,
-     "Think with me."
-    ],
-    [
-     52.42,
-     "The icy south, the Antarctic!"
-    ],
-    [
-     54.58,
-     "Your turn."
-    ],
-    [
-     54.98,
-     "Which animal's habitat is the hot desert?"
-    ],
-    [
-     56.6,
-     "A fish, a camel, or a polar bear?"
-    ],
-    [
-     57.9,
-     "Pause the video and choose."
-    ],
-    [
-     60.37,
-     "The camel!"
-    ],
-    [
-     60.78,
-     "It can go a long time without water."
-    ],
-    [
-     62.82,
-     "Kiko said: a polar bear would be happy in the rainforest."
-    ],
-    [
-     65.2,
-     "Can you spot the mistake?"
-    ],
-    [
-     69.8,
-     "Its thick fur keeps it warm in the icy Arctic."
-    ],
-    [
-     71.59,
-     "In the hot rainforest, it would be far too hot!"
-    ],
-    [
-     73.96,
-     "When forests are cut down, animals lose their habitats."
-    ],
-    [
-     76.3,
-     "Planting trees helps them!"
-    ],
-    [
-     77.95,
-     "So camels live in the desert, polar bears in the Arctic, and monkeys in the rainforest."
-    ],
-    [
-     81.62,
-     "Each animal fits its habitat!"
-    ],
-    [
-     83.39,
-     "Let's remember."
-    ],
-    [
-     84.02,
-     "A habitat is where a plant or animal lives."
-    ],
-    [
-     86.39,
-     "It gives food, water and shelter."
-    ],
-    [
-     88.62,
-     "Well done, shining star! Now practise lesson 4.4 on Camday."
-    ]
-   ],
-   "times": {
-    "v44a": 32.46,
-    "v44b": 59.32
-   },
-   "chapters": [
-    [
-     5.23,
-     "Postcards"
-    ],
-    [
-     11.76,
-     "Earthquakes"
-    ],
-    [
-     21.97,
-     "Habitats"
-    ],
-    [
-     35.63,
-     "What a habitat gives"
-    ],
-    [
-     39.66,
-     "Watch me"
-    ],
-    [
-     44.74,
-     "Together"
-    ],
-    [
-     54.33,
-     "Your turn"
-    ],
-    [
-     62.57,
-     "Spot the mistake"
-    ],
-    [
-     73.71,
-     "In real life"
-    ],
-    [
-     77.7,
-     "Back to the postcards"
-    ],
-    [
-     83.14,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "5.1": {
-   "src": "media/mv/sc4/5-1.mp4",
-   "poster": "media/mv/sc4/5-1_poster.jpg",
-   "srt": "media/mv/sc4/5-1.srt",
-   "dur": 89.68,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     1.63,
-     "I'm Captain Shelly."
-    ],
-    [
-     2.48,
-     "Stage 4 Science."
-    ],
-    [
-     3.2,
+     3.24,
      "Lesson 5.1: How we see things."
     ],
     [
-     5.34,
+     5.41,
      "At night, Lina switches off all the lights."
     ],
     [
-     7.1,
+     7.19,
      "Can she see her toys?"
     ],
     [
-     7.96,
+     8.06,
      "No!"
     ],
     [
-     8.08,
+     8.19,
      "Click."
     ],
     [
-     8.32,
+     8.43,
      "The light comes on, and now she can see everything."
     ],
     [
-     10.96,
+     11.1,
      "How do we see things?"
     ],
     [
-     11.94,
+     12.07,
      "Let's find out."
     ],
     [
-     13.19,
+     13.32,
      "Let's remember."
     ],
     [
-     13.84,
+     13.95,
      "A habitat gives food, water and shelter."
     ],
     [
-     16.11,
+     16.2,
      "Quick question."
     ],
     [
-     16.77,
+     16.84,
      "Which animal lives in the hot desert?"
     ],
     [
-     21.94,
+     21.97,
      "A camel!"
     ],
     [
-     23.42,
+     23.56,
      "We need light to see."
     ],
     [
-     24.28,
+     24.39,
      "A light source gives out its own light."
     ],
     [
-     26.41,
+     26.48,
      "The Sun is a light source."
     ],
     [
-     27.47,
+     27.56,
      "A lamp and a candle are light sources too."
     ],
     [
-     29.74,
+     29.84,
      "Your turn."
     ],
     [
-     30.15,
+     30.25,
      "Which of these is a light source?"
     ],
     [
-     31.53,
+     31.61,
      "The Moon, a mirror, or a torch?"
     ],
     [
-     32.82,
+     32.89,
      "Pause the video and choose."
     ],
     [
-     35.34,
+     35.41,
      "The torch!"
     ],
     [
-     35.78,
+     35.85,
      "The Moon and a mirror only reflect light."
     ],
     [
-     38.1,
+     38.2,
      "Light travels from a light source to an object."
     ],
     [
-     40.02,
+     40.07,
      "It bounces off the object, and goes into our eyes."
     ],
     [
@@ -147518,149 +147518,149 @@
      "Then we see it!"
     ],
     [
-     43.23,
+     43.2,
      "Watch me read a book in bed."
     ],
     [
-     44.37,
+     44.33,
      "The lamp shines on the page."
     ],
     [
-     45.51,
+     45.46,
      "The light bounces off the page, into my eyes."
     ],
     [
-     47.35,
+     47.27,
      "Now I can read!"
     ],
     [
-     48.51,
+     48.42,
      "Let's think together."
     ],
     [
-     49.36,
+     49.26,
      "Is a shiny spoon a light source?"
     ],
     [
-     50.66,
+     50.54,
      "Think with me."
     ],
     [
-     54.77,
+     54.65,
      "No!"
     ],
     [
-     54.95,
+     54.84,
      "It only reflects light."
     ],
     [
-     56.86,
+     56.82,
      "Your turn."
     ],
     [
-     57.27,
+     57.24,
      "Why can't we see anything in a completely dark room?"
     ],
     [
-     59.44,
+     59.42,
      "Pause the video and choose."
     ],
     [
-     61.97,
+     61.95,
      "There is no light to go into our eyes!"
     ],
     [
-     64.31,
+     64.29,
      "Kiko said: our eyes send out light, so we can see."
     ],
     [
-     66.34,
+     66.31,
      "Can you spot the mistake?"
     ],
     [
-     70.9,
+     70.87,
      "Our eyes do not make light."
     ],
     [
-     72.0,
+     72.02,
      "Light goes into our eyes!"
     ],
     [
-     73.58,
+     73.64,
      "Owls have huge eyes, to catch the tiny bit of light at night."
     ],
     [
-     76.59,
+     76.68,
      "So with the light on, light bounced off Lina's toys into her eyes."
     ],
     [
-     79.31,
+     79.42,
      "Now she can see them!"
     ],
     [
-     80.72,
+     80.84,
      "Let's remember."
     ],
     [
-     81.32,
+     81.46,
      "A light source makes its own light."
     ],
     [
-     83.27,
+     83.48,
      "We see when light goes into our eyes."
     ],
     [
-     85.44,
+     85.74,
      "Well done, shining star! Now practise lesson 5.1 on Camday."
     ]
    ],
    "times": {
-    "v51a": 34.29,
-    "v51b": 60.92
+    "v51a": 34.36,
+    "v51b": 60.9
    },
    "chapters": [
     [
-     5.09,
+     5.16,
      "Lights out"
     ],
     [
-     12.94,
+     13.07,
      "Habitats"
     ],
     [
-     23.17,
+     23.31,
      "Light sources"
     ],
     [
-     37.85,
+     37.95,
      "Light into our eyes"
     ],
     [
-     42.98,
+     42.95,
      "Watch me"
     ],
     [
-     48.26,
+     48.17,
      "Together"
     ],
     [
-     56.61,
+     56.57,
      "Your turn"
     ],
     [
-     64.06,
+     64.04,
      "Spot the mistake"
     ],
     [
-     73.33,
+     73.39,
      "In real life"
     ],
     [
-     76.34,
+     76.43,
      "Back to Lina"
     ],
     [
-     80.47,
+     80.59,
      "Remember"
     ]
    ],
@@ -147668,10 +147668,10 @@
    "burned": true
   },
   "5.2": {
-   "src": "media/mv/sc4/5-2.mp4",
+   "src": "media/mv/sc4/5-2.mp4?v=4613144",
    "poster": "media/mv/sc4/5-2_poster.jpg",
    "srt": "media/mv/sc4/5-2.srt",
-   "dur": 84.44,
+   "dur": 84.52,
    "captions": [
     [
      0.6,
@@ -147686,229 +147686,233 @@
      "Stage 4 Science."
     ],
     [
-     3.2,
+     3.19,
      "Lesson 5.2: Light travels in straight lines."
     ],
     [
-     5.98,
+     5.96,
      "In a dark room, Max switches on a torch."
     ],
     [
-     7.61,
+     7.62,
      "Look at the beam!"
     ],
     [
-     8.3,
+     8.32,
      "It shines straight across the room."
     ],
     [
-     10.27,
+     10.32,
      "How does light travel?"
     ],
     [
-     11.31,
+     11.43,
      "Let's find out."
     ],
     [
-     12.57,
+     12.73,
      "Let's remember."
     ],
     [
-     13.19,
+     13.35,
      "We see when light goes into our eyes."
     ],
     [
-     15.27,
+     15.42,
      "Quick question."
     ],
     [
-     15.9,
+     16.11,
      "Is a candle a light source?"
     ],
     [
-     20.58,
+     20.89,
      "Yes!"
     ],
     [
-     22.02,
+     22.29,
      "Look at the edges of the torch beam."
     ],
     [
-     23.53,
+     23.75,
      "Your turn."
     ],
     [
-     23.95,
+     24.15,
      "How does light travel?"
     ],
     [
-     24.87,
+     25.04,
      "Pause the video and choose."
     ],
     [
-     27.4,
+     27.53,
      "In straight lines!"
     ],
     [
-     28.29,
+     28.38,
      "We call them rays."
     ],
     [
-     29.74,
+     29.78,
      "Hide behind a wall."
     ],
     [
-     30.52,
+     30.57,
      "A friend shines a torch from the other side."
     ],
     [
-     32.33,
+     32.39,
      "The light hits the wall."
     ],
     [
-     33.32,
+     33.39,
      "It cannot get round to you!"
     ],
     [
-     34.98,
+     35.06,
      "Watch me test with three cards with holes."
     ],
     [
-     36.67,
+     36.76,
      "When the holes are in a line, I see the torch."
     ],
     [
-     38.52,
+     38.63,
      "When I move one card, the light is blocked!"
     ],
     [
-     40.8,
+     40.92,
      "Let's think together."
     ],
     [
-     41.65,
+     41.77,
      "Why can't you see the torch through a bent straw?"
     ],
     [
-     43.64,
+     43.76,
      "Think with me."
     ],
     [
-     47.76,
+     47.88,
      "Light only goes in straight lines!"
     ],
     [
-     49.89,
+     50.16,
      "Your turn."
     ],
     [
-     50.33,
+     50.59,
      "Can light bend round a corner?"
     ],
     [
-     51.63,
+     51.88,
      "Pause the video and choose."
     ],
     [
-     54.21,
+     54.44,
      "No!"
     ],
     [
-     55.53,
+     55.59,
      "Kiko said: I can hide in the dark and still be seen, because light goes round corners."
     ],
     [
-     59.06,
+     59.14,
      "Can you spot the mistake?"
     ],
     [
-     63.64,
+     63.73,
      "Light travels in straight lines."
     ],
     [
-     65.0,
+     65.06,
      "It cannot go round corners."
     ],
     [
-     66.14,
+     66.19,
      "That is why shadows form!"
     ],
     [
-     67.76,
+     67.79,
      "Lighthouses send straight beams of light far out to sea."
     ],
     [
-     70.63,
+     70.67,
      "So Max's torch beam shines in a straight line across the room."
     ],
     [
-     73.19,
+     73.3,
      "That is how light travels!"
     ],
     [
-     74.82,
+     74.96,
      "Let's remember."
     ],
     [
-     75.45,
+     75.58,
      "Light travels in straight lines, called rays."
     ],
     [
-     77.92,
+     77.99,
      "Light cannot bend round corners."
     ],
     [
-     80.08,
+     80.21,
      "Well done, shining star! Now practise lesson 5.2 on Camday."
     ]
    ],
    "times": {
-    "v52a": 26.35,
-    "v52b": 53.16
+    "v52a": 26.48,
+    "v52b": 53.39
    },
    "chapters": [
     [
-     5.73,
+     5.71,
      "Torch beam"
     ],
     [
-     12.32,
+     10.07,
+     "Why?"
+    ],
+    [
+     12.48,
      "How we see"
     ],
     [
-     21.77,
+     22.04,
      "Straight lines"
     ],
     [
-     29.49,
+     29.53,
      "No bending"
     ],
     [
-     34.73,
+     34.8,
      "Watch me"
     ],
     [
-     40.55,
+     40.67,
      "Together"
     ],
     [
-     49.64,
+     49.91,
      "Your turn"
     ],
     [
-     55.28,
+     55.34,
      "Spot the mistake"
     ],
     [
-     67.51,
+     67.54,
      "In real life"
     ],
     [
-     70.39,
+     70.42,
      "Back to the beam"
     ],
     [
-     74.56,
+     74.71,
      "Remember"
     ]
    ],
