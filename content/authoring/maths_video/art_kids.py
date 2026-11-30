@@ -1,0 +1,105 @@
+# -*- coding: utf-8 -*-
+"""Moving drawings for Science Stages 1–2: a sorting board, a child's body, and shape changes. Rules as in art_body.py."""
+from maths_video.art_body import label, INK, SKIN, YEL, SW
+from maths_video.art_matter import svgv
+
+BIN_COL = ("#DFF3E4", "#FFE3D6", "#DCEBFF", "#F6E7FF")
+
+
+def _bins(bins):
+    k = len(bins)
+    w = (480 - 16 * (k + 1)) / k
+    return [(16 + i * (w + 16), w) for i in range(k)]
+
+
+def _items_x(n):
+    return [480 * (i + 0.5) / n for i in range(n)]
+
+
+def sort_board(items, bins):
+    """things to sort along the top (parts i0, i1…) and labelled boxes at the bottom (parts b0, b1…); sort_go moves each thing into its box"""
+    boxes = "".join(f'<g data-p="b{i}"><rect x="{x:.0f}" y="170" width="{w:.0f}" height="150" rx="18" fill="{BIN_COL[i % 4]}" {SW}/>{label(x + w / 2, 306, n, size=20 if len(n) < 12 else 16)}</g>'
+                    for i, ((x, w), n) in enumerate(zip(_bins(bins), bins)))
+    its = "".join(f'<g data-p="i{i}" data-o="50% 50%"><text x="{x:.0f}" y="100" font-size="54" text-anchor="middle">{e}</text></g>' for i, (x, (e, _)) in enumerate(zip(_items_x(len(items)), items)))
+    return svgv("0 0 480 330", boxes + its)
+
+
+def sort_go(art_id, items, bins, words=None, **k):
+    """each thing hops into its box (on its word, if words are given; a None word skips that thing); up to 3 side by side per box"""
+    from maths_video.prim import PA
+    xs, bx, used, acts = _items_x(len(items)), _bins(bins), {}, []
+    for i, (x, (_, b)) in enumerate(zip(xs, items)):
+        n = used.get(b, 0); used[b] = n + 1
+        bxx, w = bx[b]
+        tx, ty = bxx + w * (n % 3 + 1) / 4, 250 - 60 * (n // 3)
+        kf = [{"transform": "translate(0,0) scale(1)"}, {"transform": f"translate({(tx - x) * .5:.0f}px,-40px) scale(.9)", "offset": .5},
+              {"transform": f"translate({tx - x:.0f}px,{ty - 80:.0f}px) scale(.75)"}]
+        kw = dict(k)
+        if words and words[i] is None:
+            continue
+        if words:
+            kw["on"] = words[i]
+        else:
+            kw["at"] = kw.get("at", 0.2) + 0.9 * i
+        acts.append(PA(art_id, f"i{i}", kf, 0.9, fill="both", pt=bool(words), **kw))
+    return acts
+
+
+def body():
+    """a smiling child; parts head, arm, hand, leg, foot (to GLOW) with labels lHead, lArm, lHand, lLeg, lFoot (to SHOW)"""
+    lab = lambda p, x, y, t, a="start": f'<g data-p="{p}">{label(x, y, t, size=22, anchor=a)}</g>'
+    return svgv("0 0 480 420", f'''
+      <g data-p="leg"><rect x="200" y="250" width="30" height="120" rx="14" fill="#3A5BA0" {SW}/><rect x="250" y="250" width="30" height="120" rx="14" fill="#3A5BA0" {SW}/></g>
+      <g data-p="foot"><ellipse cx="205" cy="378" rx="30" ry="14" fill="{INK}"/><ellipse cx="275" cy="378" rx="30" ry="14" fill="{INK}"/></g>
+      <rect x="180" y="130" width="120" height="140" rx="30" fill="#F2A541" {SW}/>
+      <g data-p="arm"><rect x="130" y="140" width="40" height="110" rx="18" fill="#F2A541" {SW} transform="rotate(12 150 140)"/><rect x="310" y="140" width="40" height="110" rx="18" fill="#F2A541" {SW} transform="rotate(-12 330 140)"/></g>
+      <g data-p="hand"><circle cx="128" cy="262" r="20" fill="{SKIN}" {SW}/><circle cx="352" cy="262" r="20" fill="{SKIN}" {SW}/></g>
+      <g data-p="head"><circle cx="240" cy="78" r="58" fill="{SKIN}" {SW}/><path d="M184 66 Q240 0 296 66 Q270 36 240 40 Q210 36 184 66 Z" fill="#5B3A1E"/>
+        <circle cx="220" cy="80" r="6" fill="{INK}"/><circle cx="260" cy="80" r="6" fill="{INK}"/><path d="M222 102 Q240 118 258 102" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/></g>
+      {lab("lHead", 306, 52, "head")}{lab("lArm", 360, 190, "arm")}{lab("lHand", 384, 270, "hand")}{lab("lLeg", 296, 330, "leg")}{lab("lFoot", 116, 392, "foot", "middle")}''')
+
+
+def shape_changes():
+    """four boxes: clay to squash (sq), a spring to stretch (st), a straw to bend (bd), a cloth to twist (tw); labels lSq, lSt, lBd, lTw"""
+    box = lambda x, y, p, inner, lp, t: (f'<rect x="{x}" y="{y}" width="224" height="150" rx="16" fill="#FFF7E6" {SW}/>{inner}'
+                                         f'<g data-p="{lp}">{label(x + 112, y + 140, t, size=21)}</g>')
+    coil = "".join(f'<path d="M{276 + i * 18} 70 q9 -26 18 0 q-9 26 -18 0" fill="none" stroke="#7A7F8C" stroke-width="5"/>' for i, _ in enumerate(range(8)))
+    return svgv("0 0 480 330", box(10, 10, "sq", '<g data-p="sq" data-o="50% 100%"><circle cx="122" cy="80" r="46" fill="#E06C75" stroke="#B5444F" stroke-width="4"/></g>', "lSq", "squash")
+                + box(246, 10, "st", f'<g data-p="st" data-o="0% 50%">{coil}</g>', "lSt", "stretch")
+                + box(10, 170, "bd", '<rect x="56" y="238" width="132" height="14" rx="7" fill="#4EA8DE"/><g data-p="bd" data-o="0% 50%"><rect x="120" y="238" width="68" height="14" rx="7" fill="#4EA8DE"/></g>', "lBd", "bend")
+                + box(246, 170, "tw", '<g data-p="tw" data-o="50% 50%"><rect x="290" y="224" width="136" height="40" rx="8" fill="#F2C14E" stroke="#C99A20" stroke-width="3"/><path d="M300 230 L416 258 M300 258 L416 230" stroke="#C99A20" stroke-width="3" opacity=".6"/></g>', "lTw", "twist"))
+
+
+SQUASH = [{"transform": "scale(1,1)"}, {"transform": "scale(1.5,.5)"}]
+STRETCH = [{"transform": "scaleX(1)"}, {"transform": "scaleX(1.25)"}]
+BEND = [{"transform": "rotate(0deg)"}, {"transform": "rotate(-50deg)"}]
+TWIST = [{"transform": "rotate(0deg) scaleY(1)"}, {"transform": "rotate(8deg) scaleY(.45)"}]
+
+
+def change(art_id, which, **k):
+    """squash / stretch / bend / twist the thing in its box; it stays changed"""
+    from maths_video.prim import PA
+    kf = dict(sq=SQUASH, st=STRETCH, bd=BEND, tw=TWIST)[which]
+    return PA(art_id, which, kf, 1.0, fill="both", **k)
+
+
+def pond():
+    """a pond: water (wat), flies to eat (fly), lily leaves to hide under (leaf) and a frog (frog) on the bank at the left; labels lW, lF, lS"""
+    return svgv("0 0 480 330", f'''<rect x="0" y="0" width="480" height="330" rx="20" fill="#DFF3E4"/>
+      <g data-p="wat"><ellipse cx="290" cy="220" rx="180" ry="90" fill="#7EC8E3" stroke="#3A8FB7" stroke-width="4"/></g>
+      <g data-p="leaf"><ellipse cx="230" cy="210" rx="44" ry="18" fill="#4CAF50" stroke="#2E7D32" stroke-width="3"/><ellipse cx="350" cy="250" rx="40" ry="16" fill="#4CAF50" stroke="#2E7D32" stroke-width="3"/></g>
+      <g data-p="fly" data-o="50% 50%"><text x="300" y="80" font-size="34">🪰</text><text x="380" y="120" font-size="28">🦟</text></g>
+      <g data-p="frog" data-o="50% 50%"><text x="60" y="300" font-size="60" text-anchor="middle">🐸</text></g>
+      <g data-p="lW">{label(400, 300, "water", size=20)}</g><g data-p="lF">{label(330, 40, "food", size=20)}</g><g data-p="lS">{label(230, 180, "shelter", size=20)}</g>''')
+
+
+HOP = [{"transform": "translate(0,0)"}, {"transform": "translate(90px,-90px)", "offset": .5}, {"transform": "translate(170px,-95px)"}]
+
+
+if __name__ == "__main__":   # self-check: every item lands inside its box
+    its, bins = [("🐶", 0), ("🪨", 1), ("🌳", 0), ("🧸", 1), ("🐦", 0)], ["alive", "not alive"]
+    for a, (x, (_, b)) in zip(sort_go("s", its, bins), zip(_items_x(5), its)):
+        tx = x + float(a["kf"][-1]["transform"].split("(")[1].split("px")[0])
+        bx, w = _bins(bins)[b]
+        assert bx < tx < bx + w, (a, tx)
+    print("ok")
