@@ -1,0 +1,207 @@
+1
+00:00:00,600 --> 00:00:01,620
+You are a shining star!
+
+2
+00:00:01,670 --> 00:00:02,510
+I'm Captain Shelly.
+
+3
+00:00:02,560 --> 00:00:03,260
+Stage 4 Science.
+
+4
+00:00:03,310 --> 00:00:05,040
+Lesson 6.4: Switches.
+
+5
+00:00:05,090 --> 00:00:05,470
+Ding dong!
+
+6
+00:00:05,520 --> 00:00:06,570
+Ava presses the doorbell.
+
+7
+00:00:06,620 --> 00:00:08,300
+When she lets go, it stops.
+
+8
+00:00:08,350 --> 00:00:09,670
+How do we turn things on and off?
+
+9
+00:00:09,720 --> 00:00:10,840
+Let's find out.
+
+10
+00:00:10,890 --> 00:00:11,500
+Let's remember.
+
+11
+00:00:11,550 --> 00:00:12,550
+Plastic is an insulator.
+
+12
+00:00:12,600 --> 00:00:13,840
+It keeps us safe.
+
+13
+00:00:13,890 --> 00:00:14,480
+Quick question.
+
+14
+00:00:14,530 --> 00:00:19,640
+Which part of a wire is the conductor?
+
+15
+00:00:19,690 --> 00:00:21,370
+The metal inside!
+
+16
+00:00:21,420 --> 00:00:23,620
+A switch is a component that opens or closes a circuit.
+
+17
+00:00:23,670 --> 00:00:25,250
+When it is closed, the loop is complete.
+
+18
+00:00:25,300 --> 00:00:25,980
+Electricity flows.
+
+19
+00:00:26,030 --> 00:00:27,140
+The bulb is on!
+
+20
+00:00:27,190 --> 00:00:27,540
+Your turn.
+
+21
+00:00:27,590 --> 00:00:29,360
+When a switch is open, is the bulb on, or off?
+
+22
+00:00:29,410 --> 00:00:31,840
+Pause the video and choose.
+
+23
+00:00:31,890 --> 00:00:32,060
+Off!
+
+24
+00:00:32,110 --> 00:00:34,090
+An open switch makes a gap.
+
+25
+00:00:34,140 --> 00:00:34,590
+Closed: on.
+
+26
+00:00:34,640 --> 00:00:35,040
+Open: off.
+
+27
+00:00:35,090 --> 00:00:36,350
+Closed: on again!
+
+28
+00:00:36,400 --> 00:00:38,790
+Watch me make a switch with two drawing pins and a paper clip.
+
+29
+00:00:38,840 --> 00:00:40,040
+Touch the clip to both pins: on.
+
+30
+00:00:40,090 --> 00:00:41,220
+Lift it up: off!
+
+31
+00:00:41,270 --> 00:00:42,090
+Let's think together.
+
+32
+00:00:42,140 --> 00:00:43,130
+Ava presses the doorbell.
+
+33
+00:00:43,180 --> 00:00:44,370
+Is the switch open, or closed?
+
+34
+00:00:44,420 --> 00:00:48,500
+Think with me.
+
+35
+00:00:48,550 --> 00:00:48,950
+Closed!
+
+36
+00:00:49,000 --> 00:00:50,480
+The bell rings.
+
+37
+00:00:50,530 --> 00:00:50,900
+Your turn.
+
+38
+00:00:50,950 --> 00:00:53,020
+What does a switch do when you turn the light off?
+
+39
+00:00:53,070 --> 00:00:55,560
+Pause the video and choose.
+
+40
+00:00:55,610 --> 00:00:57,760
+It makes a gap in the circuit!
+
+41
+00:00:57,810 --> 00:00:59,990
+Kiko said: turning off a switch takes out the battery.
+
+42
+00:01:00,040 --> 00:01:04,570
+Can you spot the mistake?
+
+43
+00:01:04,620 --> 00:01:05,340
+The battery stays.
+
+44
+00:01:05,390 --> 00:01:07,600
+The switch just opens a gap in the loop!
+
+45
+00:01:07,650 --> 00:01:08,660
+Switches save electricity.
+
+46
+00:01:08,710 --> 00:01:10,750
+Turn lights off when you leave a room!
+
+47
+00:01:10,800 --> 00:01:12,570
+So Ava's press closes the switch: ding dong!
+
+48
+00:01:12,620 --> 00:01:15,180
+She lets go, the switch opens, and the bell stops.
+
+49
+00:01:15,230 --> 00:01:15,810
+Let's remember.
+
+50
+00:01:15,860 --> 00:01:17,970
+A closed switch completes the circuit.
+
+51
+00:01:18,020 --> 00:01:20,080
+An open switch makes a gap.
+
+52
+00:01:20,130 --> 00:01:24,390
+Well done, shining star! Now practise lesson 6.4 on Camday.
