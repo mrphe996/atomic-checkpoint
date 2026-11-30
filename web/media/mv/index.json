@@ -123364,314 +123364,10 @@
  },
  "sc3": {
   "1.1": {
-   "src": "media/mv/sc3/1-1.mp4",
+   "src": "media/mv/sc3/1-1.mp4?v=6754956",
    "poster": "media/mv/sc3/1-1_poster.jpg",
    "srt": "media/mv/sc3/1-1.srt",
-   "dur": 121.28,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.3,
-     "I'm Kiko."
-    ],
-    [
-     2.97,
-     "Stage 3 Science."
-    ],
-    [
-     4.16,
-     "Lesson 1.1: Alive or not alive?"
-    ],
-    [
-     7.25,
-     "In the garden, Aisha finds a puppy, a toy car and a teddy."
-    ],
-    [
-     11.03,
-     "Which ones are alive?"
-    ],
-    [
-     12.94,
-     "How can we tell?"
-    ],
-    [
-     13.99,
-     "Let's find out."
-    ],
-    [
-     15.52,
-     "Let's remember."
-    ],
-    [
-     16.55,
-     "Living things need food and water."
-    ],
-    [
-     19.43,
-     "Quick question."
-    ],
-    [
-     20.46,
-     "Does a cat need water?"
-    ],
-    [
-     25.52,
-     "Yes!"
-    ],
-    [
-     27.05,
-     "Living things need food and water."
-    ],
-    [
-     29.39,
-     "They grow."
-    ],
-    [
-     30.08,
-     "And they move."
-    ],
-    [
-     31.04,
-     "Even plants move a little, towards the light!"
-    ],
-    [
-     34.69,
-     "A teddy never eats."
-    ],
-    [
-     35.95,
-     "It never grows."
-    ],
-    [
-     36.94,
-     "So it is not alive."
-    ],
-    [
-     38.75,
-     "Your turn."
-    ],
-    [
-     39.4,
-     "Which one is alive?"
-    ],
-    [
-     40.64,
-     "A puppy, a toy car, or a teddy?"
-    ],
-    [
-     42.66,
-     "Pause the video and choose."
-    ],
-    [
-     45.82,
-     "The puppy!"
-    ],
-    [
-     46.52,
-     "It eats, drinks and grows."
-    ],
-    [
-     48.89,
-     "A plant starts as a tiny seedling."
-    ],
-    [
-     51.17,
-     "It drinks water, and grows bigger and bigger."
-    ],
-    [
-     54.19,
-     "Then it makes flowers and seeds."
-    ],
-    [
-     56.89,
-     "Watch me check a tree."
-    ],
-    [
-     58.36,
-     "Does it grow?"
-    ],
-    [
-     59.24,
-     "Yes."
-    ],
-    [
-     59.51,
-     "Does it need water?"
-    ],
-    [
-     60.78,
-     "Yes."
-    ],
-    [
-     61.05,
-     "Can it make seeds?"
-    ],
-    [
-     62.26,
-     "Yes."
-    ],
-    [
-     62.53,
-     "A tree is alive!"
-    ],
-    [
-     64.15,
-     "Let's think together."
-    ],
-    [
-     65.55,
-     "A spoon."
-    ],
-    [
-     66.09,
-     "Does it eat, drink or grow?"
-    ],
-    [
-     67.89,
-     "Think with me."
-    ],
-    [
-     72.38,
-     "No!"
-    ],
-    [
-     72.58,
-     "A spoon was never alive."
-    ],
-    [
-     74.77,
-     "Your turn."
-    ],
-    [
-     75.46,
-     "Is a rock alive?"
-    ],
-    [
-     76.57,
-     "Pause the video and choose."
-    ],
-    [
-     79.83,
-     "No!"
-    ],
-    [
-     80.02,
-     "A rock does not eat, drink or grow."
-    ],
-    [
-     82.88,
-     "Sam said: a toy robot moves, so it is alive!"
-    ],
-    [
-     85.8,
-     "Can you spot the mistake?"
-    ],
-    [
-     91.01,
-     "A robot moves, but it does not eat, drink or grow."
-    ],
-    [
-     94.26,
-     "It is not alive!"
-    ],
-    [
-     95.85,
-     "Some trees are very, very old."
-    ],
-    [
-     97.88,
-     "They have been alive for thousands of years!"
-    ],
-    [
-     101.42,
-     "So Aisha's puppy is alive."
-    ],
-    [
-     103.12,
-     "The toy car and the teddy are not alive."
-    ],
-    [
-     106.3,
-     "Let's remember."
-    ],
-    [
-     107.3,
-     "Living things need food and water, grow, and move."
-    ],
-    [
-     111.18,
-     "Plants are living things too."
-    ],
-    [
-     113.17,
-     "Rocks were never alive."
-    ],
-    [
-     115.3,
-     "Well done, shining star! Now practise lesson 1.1 on Camday."
-    ]
-   ],
-   "times": {
-    "v11a": 44.77,
-    "v11b": 78.78
-   },
-   "chapters": [
-    [
-     7.0,
-     "Garden hunt"
-    ],
-    [
-     15.27,
-     "Living things"
-    ],
-    [
-     26.8,
-     "Living things can do special things"
-    ],
-    [
-     48.64,
-     "Plants are alive"
-    ],
-    [
-     56.64,
-     "Watch me"
-    ],
-    [
-     63.9,
-     "Together"
-    ],
-    [
-     74.52,
-     "Your turn"
-    ],
-    [
-     82.63,
-     "Spot the mistake"
-    ],
-    [
-     95.6,
-     "In real life"
-    ],
-    [
-     101.17,
-     "Back to the garden"
-    ],
-    [
-     106.05,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "1.2": {
-   "src": "media/mv/sc3/1-2.mp4",
-   "poster": "media/mv/sc3/1-2_poster.jpg",
-   "srt": "media/mv/sc3/1-2.srt",
-   "dur": 127.28,
+   "dur": 121.08,
    "captions": [
     [
      0.6,
@@ -123686,257 +123382,565 @@
      "Stage 3 Science."
     ],
     [
-     4.15,
-     "Lesson 1.2: Parts of a plant."
+     4.14,
+     "Lesson 1.1: Alive or not alive?"
     ],
     [
-     7.09,
-     "Leo puts a stick of celery in coloured water."
+     7.23,
+     "In the garden, Aisha finds a puppy, a toy car and a teddy."
     ],
     [
-     10.06,
-     "The next day, the leaves are blue!"
+     11.01,
+     "Which ones are alive?"
     ],
     [
-     12.85,
-     "How did the water get to the leaves?"
+     12.92,
+     "How can we tell?"
     ],
     [
-     15.28,
+     13.99,
      "Let's find out."
     ],
     [
-     16.84,
+     15.54,
      "Let's remember."
     ],
     [
-     17.9,
-     "Plants are living things."
+     16.52,
+     "Living things need food and water."
     ],
     [
-     19.67,
-     "They need water."
-    ],
-    [
-     21.35,
+     19.29,
      "Quick question."
     ],
     [
-     22.44,
-     "Does a plant grow?"
+     20.33,
+     "Does a cat need water?"
     ],
     [
-     27.3,
+     25.41,
      "Yes!"
     ],
     [
-     28.77,
-     "A plant has four main parts."
+     26.96,
+     "Living things need food and water."
     ],
     [
-     30.48,
-     "The roots are under the ground."
+     29.29,
+     "They grow."
     ],
     [
-     32.94,
-     "The roots hold the plant in the soil, so the wind cannot blow it away."
+     29.98,
+     "And they move."
     ],
     [
-     37.85,
+     30.94,
+     "Even plants move a little, towards the light!"
+    ],
+    [
+     34.57,
+     "A teddy never eats."
+    ],
+    [
+     35.85,
+     "It never grows."
+    ],
+    [
+     36.86,
+     "So it is not alive."
+    ],
+    [
+     38.69,
      "Your turn."
     ],
     [
-     38.53,
-     "Which part of a plant takes in water?"
+     39.34,
+     "Which one is alive?"
     ],
     [
-     41.04,
+     40.57,
+     "A puppy, a toy car, or a teddy?"
+    ],
+    [
+     42.57,
      "Pause the video and choose."
     ],
     [
-     44.28,
-     "The roots!"
+     45.71,
+     "The puppy!"
     ],
     [
-     44.95,
-     "They drink up water, like a straw."
+     46.41,
+     "It eats, drinks and grows."
     ],
     [
-     47.78,
-     "The stem is like a road."
+     48.77,
+     "A plant starts as a tiny seedling."
     ],
     [
-     49.35,
-     "It carries water up to the leaves."
+     51.07,
+     "It drinks water, and grows bigger and bigger."
     ],
     [
-     52.13,
-     "The leaves use sunlight to make food for the plant."
+     54.11,
+     "Then it makes flowers and seeds."
     ],
     [
-     56.06,
-     "And the flower is often bright and pretty."
+     56.82,
+     "Watch me check a tree."
     ],
     [
-     59.4,
-     "Watch me find the parts we eat!"
+     58.32,
+     "Does it grow?"
     ],
     [
-     61.52,
-     "A carrot is a root."
+     59.2,
+     "Yes."
     ],
     [
-     62.82,
-     "Lettuce is leaves."
+     59.48,
+     "Does it need water?"
     ],
     [
-     64.06,
-     "Broccoli is little flowers!"
+     60.77,
+     "Yes."
     ],
     [
-     66.45,
+     61.04,
+     "Can it make seeds?"
+    ],
+    [
+     62.27,
+     "Yes."
+    ],
+    [
+     62.54,
+     "A tree is alive!"
+    ],
+    [
+     64.18,
      "Let's think together."
     ],
     [
-     67.83,
-     "A tree trunk holds the tree up."
+     65.59,
+     "A spoon."
     ],
     [
-     69.87,
-     "Which part is it?"
+     66.13,
+     "Does it eat, drink or grow?"
     ],
     [
-     70.99,
+     67.96,
      "Think with me."
     ],
     [
-     75.46,
-     "The stem!"
+     72.45,
+     "No!"
     ],
     [
-     76.05,
-     "A giant, woody stem."
+     72.66,
+     "A spoon was never alive."
     ],
     [
-     77.89,
+     74.86,
      "Your turn."
     ],
     [
-     78.58,
-     "Which part of a plant makes seeds?"
+     75.53,
+     "Is a rock alive?"
     ],
     [
-     80.9,
+     76.61,
      "Pause the video and choose."
     ],
     [
-     84.14,
-     "The flower!"
+     79.83,
+     "No!"
     ],
     [
-     84.88,
-     "Seeds grow into new plants."
+     80.03,
+     "A rock does not eat, drink or grow."
     ],
     [
-     87.25,
-     "Sam said: leaves drink water from the soil."
+     82.95,
+     "Sam said: a toy robot moves, so it is alive!"
     ],
     [
-     90.14,
+     85.85,
      "Can you spot the mistake?"
     ],
     [
-     95.38,
-     "Roots take in water from the soil."
+     91.04,
+     "A robot moves, but it does not eat, drink or grow."
     ],
     [
-     97.53,
-     "The stem carries it up to the leaves!"
+     94.25,
+     "It is not alive!"
     ],
     [
-     100.42,
-     "Gardeners water the soil, not the leaves, so the roots can drink."
+     95.83,
+     "Some trees are very, very old."
     ],
     [
-     105.36,
-     "So the celery stem carried the blue water up to the leaves."
+     97.83,
+     "They have been alive for thousands of years!"
     ],
     [
-     109.31,
-     "The stem is like a road!"
+     101.31,
+     "So Aisha's puppy is alive."
     ],
     [
-     111.47,
+     103.03,
+     "The toy car and the teddy are not alive."
+    ],
+    [
+     106.23,
      "Let's remember."
     ],
     [
-     112.42,
+     107.25,
+     "Living things need food and water, grow, and move."
+    ],
+    [
+     111.19,
+     "Plants are living things too."
+    ],
+    [
+     113.04,
+     "Rocks were never alive."
+    ],
+    [
+     115.06,
+     "Well done, shining star! Now practise lesson 1.1 on Camday."
+    ]
+   ],
+   "times": {
+    "v11a": 44.66,
+    "v11b": 78.78
+   },
+   "chapters": [
+    [
+     6.98,
+     "Garden hunt"
+    ],
+    [
+     15.29,
+     "Living things"
+    ],
+    [
+     26.71,
+     "Living things can do special things"
+    ],
+    [
+     48.52,
+     "Plants are alive"
+    ],
+    [
+     56.57,
+     "Watch me"
+    ],
+    [
+     63.93,
+     "Together"
+    ],
+    [
+     74.61,
+     "Your turn"
+    ],
+    [
+     82.7,
+     "Spot the mistake"
+    ],
+    [
+     95.58,
+     "In real life"
+    ],
+    [
+     101.06,
+     "Back to the garden"
+    ],
+    [
+     105.98,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "1.2": {
+   "src": "media/mv/sc3/1-2.mp4?v=7467291",
+   "poster": "media/mv/sc3/1-2_poster.jpg",
+   "srt": "media/mv/sc3/1-2.srt",
+   "dur": 127.44,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.31,
+     "I'm Kiko."
+    ],
+    [
+     2.98,
+     "Stage 3 Science."
+    ],
+    [
+     4.17,
+     "Lesson 1.2: Parts of a plant."
+    ],
+    [
+     7.12,
+     "Leo puts a stick of celery in coloured water."
+    ],
+    [
+     10.05,
+     "The next day, the leaves are blue!"
+    ],
+    [
+     12.81,
+     "How did the water get to the leaves?"
+    ],
+    [
+     15.02,
+     "Let's find out."
+    ],
+    [
+     16.49,
+     "Let's remember."
+    ],
+    [
+     17.56,
+     "Plants are living things."
+    ],
+    [
+     19.33,
+     "They need water."
+    ],
+    [
+     21.02,
+     "Quick question."
+    ],
+    [
+     22.09,
+     "Does a plant grow?"
+    ],
+    [
+     26.93,
+     "Yes!"
+    ],
+    [
+     28.4,
+     "A plant has four main parts."
+    ],
+    [
+     30.26,
+     "The roots are under the ground."
+    ],
+    [
+     32.87,
+     "The roots hold the plant in the soil, so the wind cannot blow it away."
+    ],
+    [
+     38.0,
+     "Your turn."
+    ],
+    [
+     38.67,
+     "Which part of a plant takes in water?"
+    ],
+    [
+     41.18,
+     "Pause the video and choose."
+    ],
+    [
+     44.41,
+     "The roots!"
+    ],
+    [
+     45.1,
+     "They drink up water, like a straw."
+    ],
+    [
+     47.98,
+     "The stem is like a road."
+    ],
+    [
+     49.54,
+     "It carries water up to the leaves."
+    ],
+    [
+     52.32,
+     "The leaves use sunlight to make food for the plant."
+    ],
+    [
+     56.14,
+     "And the flower is often bright and pretty."
+    ],
+    [
+     59.38,
+     "Watch me find the parts we eat!"
+    ],
+    [
+     61.44,
+     "A carrot is a root."
+    ],
+    [
+     62.7,
+     "Lettuce is leaves."
+    ],
+    [
+     63.9,
+     "Broccoli is little flowers!"
+    ],
+    [
+     66.25,
+     "Let's think together."
+    ],
+    [
+     67.62,
+     "A tree trunk holds the tree up."
+    ],
+    [
+     69.65,
+     "Which part is it?"
+    ],
+    [
+     70.76,
+     "Think with me."
+    ],
+    [
+     75.23,
+     "The stem!"
+    ],
+    [
+     75.85,
+     "A giant, woody stem."
+    ],
+    [
+     77.78,
+     "Your turn."
+    ],
+    [
+     78.46,
+     "Which part of a plant makes seeds?"
+    ],
+    [
+     80.79,
+     "Pause the video and choose."
+    ],
+    [
+     84.03,
+     "The flower!"
+    ],
+    [
+     84.81,
+     "Seeds grow into new plants."
+    ],
+    [
+     87.27,
+     "Sam said: leaves drink water from the soil."
+    ],
+    [
+     90.19,
+     "Can you spot the mistake?"
+    ],
+    [
+     95.44,
+     "Roots take in water from the soil."
+    ],
+    [
+     97.7,
+     "The stem carries it up to the leaves!"
+    ],
+    [
+     100.72,
+     "Gardeners water the soil, not the leaves, so the roots can drink."
+    ],
+    [
+     105.59,
+     "So the celery stem carried the blue water up to the leaves."
+    ],
+    [
+     109.5,
+     "The stem is like a road!"
+    ],
+    [
+     111.64,
+     "Let's remember."
+    ],
+    [
+     112.66,
      "Roots take in water, and hold the plant."
     ],
     [
-     115.52,
+     115.94,
      "The stem carries water up."
     ],
     [
-     117.35,
+     117.69,
      "Leaves make food."
     ],
     [
-     119.1,
+     119.38,
      "Flowers make seeds."
     ],
     [
-     121.25,
+     121.42,
      "Well done, shining star! Now practise lesson 1.2 on Camday."
     ]
    ],
    "times": {
-    "v12a": 43.23,
-    "v12b": 83.09
+    "v12a": 43.36,
+    "v12b": 82.98
    },
    "chapters": [
     [
-     6.84,
+     6.87,
      "Celery surprise"
     ],
     [
-     16.59,
+     12.56,
+     "Why?"
+    ],
+    [
+     16.24,
      "Plants are alive"
     ],
     [
-     28.52,
+     28.15,
      "Four main parts"
     ],
     [
-     47.52,
+     47.73,
      "Stem, leaves and flower"
     ],
     [
-     59.15,
+     59.12,
      "Watch me"
     ],
     [
-     66.2,
+     66.0,
      "Together"
     ],
     [
-     77.64,
+     77.53,
      "Your turn"
     ],
     [
-     87.0,
+     87.02,
      "Spot the mistake"
     ],
     [
-     100.17,
+     100.47,
      "In real life"
     ],
     [
-     105.11,
+     105.34,
      "Back to the celery"
     ],
     [
-     111.22,
+     111.39,
      "Remember"
     ]
    ],
@@ -123944,263 +123948,267 @@
    "burned": true
   },
   "1.3": {
-   "src": "media/mv/sc3/1-3.mp4",
+   "src": "media/mv/sc3/1-3.mp4?v=7196051",
    "poster": "media/mv/sc3/1-3_poster.jpg",
    "srt": "media/mv/sc3/1-3.srt",
-   "dur": 123.72,
+   "dur": 123.84,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.33,
+     2.29,
      "I'm Kiko."
     ],
     [
-     3.0,
+     2.96,
      "Stage 3 Science."
     ],
     [
-     4.21,
+     4.14,
      "Lesson 1.3: Plants need light."
     ],
     [
-     7.26,
+     7.14,
      "Zoe has two bean plants."
     ],
     [
-     8.82,
+     8.74,
      "She puts one by a sunny window."
     ],
     [
-     10.84,
+     10.81,
      "She puts the other one in a dark cupboard."
     ],
     [
-     14.13,
+     14.15,
      "She waits for two weeks."
     ],
     [
-     15.78,
+     15.77,
      "What will happen?"
     ],
     [
-     16.94,
+     16.91,
      "Let's find out."
     ],
     [
-     18.52,
+     18.47,
      "Let's remember."
     ],
     [
-     19.51,
+     19.53,
      "Leaves make food for the plant."
     ],
     [
-     22.11,
+     22.25,
      "Quick question."
     ],
     [
-     23.2,
+     23.32,
      "Which part takes in water?"
     ],
     [
-     28.63,
+     28.73,
      "The roots!"
     ],
     [
-     30.5,
+     30.6,
      "Look what happened!"
     ],
     [
-     31.77,
-     "The plant by the window is green and strong."
+     31.88,
+     "One plant is green and strong."
     ],
     [
-     34.73,
-     "The plant in the cupboard is pale, yellow and weak."
+     33.91,
+     "The other one is pale, yellow and weak."
     ],
     [
-     38.71,
+     36.54,
+     "Look closely at where each one grew."
+    ],
+    [
+     39.52,
      "Your turn."
     ],
     [
-     39.39,
+     40.21,
      "Which plant grew best?"
     ],
     [
-     40.9,
+     41.73,
      "Pause the video and choose."
     ],
     [
-     44.15,
+     44.99,
      "The one by the window!"
     ],
     [
-     45.64,
+     46.47,
      "Plants need light to grow well."
     ],
     [
-     48.3,
+     49.1,
      "Leaves catch the sunlight."
     ],
     [
-     50.04,
+     50.84,
      "They use the light to make food for the plant."
     ],
     [
-     53.12,
+     53.93,
      "No light means no food!"
     ],
     [
-     55.21,
+     56.03,
      "Watch me put a plant on a windowsill."
     ],
     [
-     57.68,
+     58.5,
      "After a few days, it bends towards the window."
     ],
     [
-     60.76,
+     61.57,
      "Plants grow towards the light!"
     ],
     [
-     63.32,
+     64.13,
      "Let's think together."
     ],
     [
-     64.73,
+     65.52,
      "Young sunflowers turn to follow something in the sky."
     ],
     [
-     68.3,
+     69.02,
      "What is it?"
     ],
     [
-     69.04,
+     69.75,
      "Think with me."
     ],
     [
-     73.53,
+     74.22,
      "The Sun!"
     ],
     [
-     75.38,
+     75.89,
      "Your turn."
     ],
     [
-     76.05,
+     76.56,
      "What happens to a plant kept in the dark?"
     ],
     [
-     78.82,
+     79.31,
      "Pause the video and choose."
     ],
     [
-     82.04,
+     82.51,
      "It goes pale and weak."
     ],
     [
-     84.25,
+     84.69,
      "Sam put his plant in a dark cupboard, to keep it safe."
     ],
     [
-     87.85,
+     88.19,
      "Can you spot the mistake?"
     ],
     [
-     93.07,
+     93.36,
      "Plants need light to make food."
     ],
     [
-     95.05,
+     95.38,
      "In the dark, it will go pale and weak!"
     ],
     [
-     98.04,
+     98.41,
      "Astronauts grow lettuce in space!"
     ],
     [
-     100.29,
+     100.63,
      "They use special lamps to give the plants light."
     ],
     [
-     104.1,
+     104.41,
      "So Zoe's bean by the window grew green and strong."
     ],
     [
-     107.48,
+     107.8,
      "Plants need light!"
     ],
     [
-     109.24,
+     109.57,
      "Let's remember."
     ],
     [
-     110.3,
+     110.6,
      "Plants need light to grow well."
     ],
     [
-     113.02,
+     113.3,
      "Leaves use light to make food."
     ],
     [
-     115.08,
+     115.3,
      "Plants grow towards the light."
     ],
     [
-     117.69,
+     117.85,
      "Well done, shining star! Now practise lesson 1.3 on Camday."
     ]
    ],
    "times": {
-    "v13a": 43.1,
-    "v13b": 80.99
+    "v13a": 43.94,
+    "v13b": 81.46
    },
    "chapters": [
     [
-     7.01,
+     6.89,
      "Two bean plants"
     ],
     [
-     18.27,
+     18.22,
      "Parts of a plant"
     ],
     [
-     30.25,
+     30.35,
      "The light test"
     ],
     [
-     48.05,
+     48.84,
      "Why plants need light"
     ],
     [
-     54.95,
+     55.78,
      "Watch me"
     ],
     [
-     63.07,
+     63.88,
      "Together"
     ],
     [
-     75.13,
+     75.64,
      "Your turn"
     ],
     [
-     84.0,
+     84.44,
      "Spot the mistake"
     ],
     [
-     97.79,
+     98.16,
      "In real life"
     ],
     [
-     103.85,
+     104.16,
      "Back to the beans"
     ],
     [
-     108.99,
+     109.31,
      "Remember"
     ]
    ],
@@ -125872,10 +125880,290 @@
    "burned": true
   },
   "1.4": {
-   "src": "media/mv/sc3/1-4.mp4",
+   "src": "media/mv/sc3/1-4.mp4?v=7122419",
    "poster": "media/mv/sc3/1-4_poster.jpg",
    "srt": "media/mv/sc3/1-4.srt",
-   "dur": 125.28,
+   "dur": 123.68,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.28,
+     "I'm Kiko."
+    ],
+    [
+     2.94,
+     "Stage 3 Science."
+    ],
+    [
+     4.11,
+     "Lesson 1.4: Plants need water and warmth."
+    ],
+    [
+     7.91,
+     "Nobody watered Omar's plant for a whole week."
+    ],
+    [
+     11.01,
+     "Oh no!"
+    ],
+    [
+     11.42,
+     "The leaves droop down."
+    ],
+    [
+     13.48,
+     "What does a plant need?"
+    ],
+    [
+     15.06,
+     "Let's find out."
+    ],
+    [
+     16.63,
+     "Let's remember."
+    ],
+    [
+     17.55,
+     "Plants need light to make food."
+    ],
+    [
+     20.01,
+     "Quick question."
+    ],
+    [
+     21.03,
+     "A plant in a dark cupboard goes… strong, or pale?"
+    ],
+    [
+     27.92,
+     "Pale!"
+    ],
+    [
+     29.35,
+     "Plants need water to stay alive."
+    ],
+    [
+     31.53,
+     "Without water, the leaves start to droop down."
+    ],
+    [
+     35.23,
+     "Your turn."
+    ],
+    [
+     35.9,
+     "What does a plant do when it has no water?"
+    ],
+    [
+     38.72,
+     "Pause the video and choose."
+    ],
+    [
+     41.94,
+     "It wilts!"
+    ],
+    [
+     42.52,
+     "Give it a drink, and wait a few hours."
+    ],
+    [
+     44.98,
+     "It stands up tall again!"
+    ],
+    [
+     47.08,
+     "Plants also need the right temperature."
+    ],
+    [
+     49.7,
+     "Too cold, and a plant can freeze."
+    ],
+    [
+     51.91,
+     "Too hot, and it can dry up."
+    ],
+    [
+     54.26,
+     "Most plants like it warm."
+    ],
+    [
+     55.93,
+     "Not too hot, and not too cold."
+    ],
+    [
+     58.47,
+     "Watch me list what a plant needs."
+    ],
+    [
+     60.77,
+     "Light."
+    ],
+    [
+     61.19,
+     "Water."
+    ],
+    [
+     61.6,
+     "Warmth."
+    ],
+    [
+     62.09,
+     "And most plants grow in soil."
+    ],
+    [
+     64.66,
+     "Let's think together."
+    ],
+    [
+     66.04,
+     "A cactus lives in the hot, dry desert."
+    ],
+    [
+     68.55,
+     "Where does it keep water?"
+    ],
+    [
+     70.21,
+     "Think with me."
+    ],
+    [
+     74.68,
+     "Inside its fat stem!"
+    ],
+    [
+     76.91,
+     "Your turn."
+    ],
+    [
+     77.58,
+     "Where would a plant grow best?"
+    ],
+    [
+     79.6,
+     "Pause the video and choose."
+    ],
+    [
+     82.82,
+     "In a warm, sunny garden!"
+    ],
+    [
+     85.06,
+     "Sam gave his plant a whole bucket of water every hour."
+    ],
+    [
+     88.7,
+     "Can you spot the mistake?"
+    ],
+    [
+     93.93,
+     "Too much water can hurt a plant too!"
+    ],
+    [
+     96.36,
+     "Give it just enough."
+    ],
+    [
+     98.26,
+     "Farmers in cold places grow plants in greenhouses."
+    ],
+    [
+     101.56,
+     "The glass keeps them warm!"
+    ],
+    [
+     103.83,
+     "So Omar gives his plant some water, and keeps it warm and sunny."
+    ],
+    [
+     108.06,
+     "It stands up tall again!"
+    ],
+    [
+     110.2,
+     "Let's remember."
+    ],
+    [
+     111.22,
+     "Plants need water."
+    ],
+    [
+     112.44,
+     "Without water, they wilt."
+    ],
+    [
+     114.68,
+     "Plants need light, water and warmth."
+    ],
+    [
+     117.7,
+     "Well done, shining star! Now practise lesson 1.4 on Camday."
+    ]
+   ],
+   "times": {
+    "v14a": 40.89,
+    "v14b": 81.77
+   },
+   "chapters": [
+    [
+     7.66,
+     "Droopy plant"
+    ],
+    [
+     13.23,
+     "Why?"
+    ],
+    [
+     16.38,
+     "Plants need light"
+    ],
+    [
+     29.1,
+     "Plants need water"
+    ],
+    [
+     46.84,
+     "The right temperature"
+    ],
+    [
+     58.22,
+     "Watch me"
+    ],
+    [
+     64.41,
+     "Together"
+    ],
+    [
+     76.66,
+     "Your turn"
+    ],
+    [
+     84.81,
+     "Spot the mistake"
+    ],
+    [
+     98.01,
+     "In real life"
+    ],
+    [
+     103.58,
+     "Back to Omar"
+    ],
+    [
+     109.95,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "2.1": {
+   "src": "media/mv/sc3/2-1.mp4?v=8309384",
+   "poster": "media/mv/sc3/2-1_poster.jpg",
+   "srt": "media/mv/sc3/2-1.srt",
+   "dur": 131.2,
    "captions": [
     [
      0.6,
@@ -125890,553 +126178,273 @@
      "Stage 3 Science."
     ],
     [
-     4.15,
-     "Lesson 1.4: Plants need water and warmth."
-    ],
-    [
-     7.97,
-     "Nobody watered Omar's plant for a whole week."
-    ],
-    [
-     11.07,
-     "Oh no!"
-    ],
-    [
-     11.48,
-     "The leaves droop down."
-    ],
-    [
-     13.54,
-     "What does a plant need?"
-    ],
-    [
-     15.1,
-     "Let's find out."
-    ],
-    [
-     16.66,
-     "Let's remember."
-    ],
-    [
-     17.63,
-     "Plants need light to make food."
-    ],
-    [
-     20.18,
-     "Quick question."
-    ],
-    [
-     21.19,
-     "A plant in a dark cupboard goes… strong, or pale?"
-    ],
-    [
-     28.06,
-     "Pale!"
-    ],
-    [
-     29.68,
-     "Plants need water to stay alive."
-    ],
-    [
-     31.8,
-     "With no water, the leaves droop down."
-    ],
-    [
-     34.26,
-     "We say the plant wilts."
-    ],
-    [
-     36.33,
-     "Your turn."
-    ],
-    [
-     36.99,
-     "What does a plant do when it has no water?"
-    ],
-    [
-     39.76,
-     "Pause the video and choose."
-    ],
-    [
-     42.94,
-     "It wilts!"
-    ],
-    [
-     43.54,
-     "Give it a drink, and wait a few hours."
-    ],
-    [
-     46.06,
-     "It stands up tall again!"
-    ],
-    [
-     48.2,
-     "Plants also need the right temperature."
-    ],
-    [
-     50.78,
-     "Too cold, and a plant can freeze."
-    ],
-    [
-     52.96,
-     "Too hot, and it can dry up."
-    ],
-    [
-     55.29,
-     "Most plants like it warm."
-    ],
-    [
-     56.97,
-     "Not too hot, and not too cold."
-    ],
-    [
-     59.54,
-     "Watch me list what a plant needs."
-    ],
-    [
-     61.83,
-     "Light."
-    ],
-    [
-     62.24,
-     "Water."
-    ],
-    [
-     62.66,
-     "Warmth."
-    ],
-    [
-     63.14,
-     "And most plants grow in soil."
-    ],
-    [
-     65.7,
-     "Let's think together."
-    ],
-    [
-     67.11,
-     "A cactus lives in the hot, dry desert."
-    ],
-    [
-     69.68,
-     "Where does it keep water?"
-    ],
-    [
-     71.37,
-     "Think with me."
-    ],
-    [
-     75.87,
-     "Inside its fat stem!"
-    ],
-    [
-     78.12,
-     "Your turn."
-    ],
-    [
-     78.81,
-     "Where would a plant grow best?"
-    ],
-    [
-     80.87,
-     "Pause the video and choose."
-    ],
-    [
-     84.12,
-     "In a warm, sunny garden!"
-    ],
-    [
-     86.45,
-     "Sam gave his plant a whole bucket of water every hour."
-    ],
-    [
-     90.06,
-     "Can you spot the mistake?"
-    ],
-    [
-     95.29,
-     "Too much water can hurt a plant too!"
-    ],
-    [
-     97.71,
-     "Give it just enough."
-    ],
-    [
-     99.61,
-     "Farmers in cold places grow plants in greenhouses."
-    ],
-    [
-     103.03,
-     "The glass keeps them warm!"
-    ],
-    [
-     105.35,
-     "So Omar gives his plant some water, and keeps it warm and sunny."
-    ],
-    [
-     109.62,
-     "It stands up tall again!"
-    ],
-    [
-     111.77,
-     "Let's remember."
-    ],
-    [
-     112.83,
-     "Plants need water."
-    ],
-    [
-     114.11,
-     "Without water, they wilt."
-    ],
-    [
-     116.44,
-     "Plants need light, water and warmth."
-    ],
-    [
-     119.31,
-     "Well done, shining star! Now practise lesson 1.4 on Camday."
-    ]
-   ],
-   "times": {
-    "v14a": 41.89,
-    "v14b": 83.07
-   },
-   "chapters": [
-    [
-     7.72,
-     "Droopy plant"
-    ],
-    [
-     16.41,
-     "Plants need light"
-    ],
-    [
-     29.43,
-     "Plants need water"
-    ],
-    [
-     47.95,
-     "The right temperature"
-    ],
-    [
-     59.29,
-     "Watch me"
-    ],
-    [
-     65.45,
-     "Together"
-    ],
-    [
-     77.87,
-     "Your turn"
-    ],
-    [
-     86.2,
-     "Spot the mistake"
-    ],
-    [
-     99.36,
-     "In real life"
-    ],
-    [
-     105.1,
-     "Back to Omar"
-    ],
-    [
-     111.52,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "2.1": {
-   "src": "media/mv/sc3/2-1.mp4",
-   "poster": "media/mv/sc3/2-1_poster.jpg",
-   "srt": "media/mv/sc3/2-1.srt",
-   "dur": 132.44,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.29,
-     "I'm Kiko."
-    ],
-    [
-     2.96,
-     "Stage 3 Science."
-    ],
-    [
      4.14,
      "Lesson 2.1: Solids, liquids and gases."
     ],
     [
-     7.73,
+     7.74,
      "At breakfast, Mia has toast, a glass of milk, and a hot drink that makes steam."
     ],
     [
-     13.36,
+     13.13,
      "What is the same, and what is different about them?"
     ],
     [
-     16.77,
+     16.36,
      "Let's find out."
     ],
     [
-     18.32,
+     17.86,
      "Let's remember."
     ],
     [
-     19.32,
+     18.86,
      "Things are made of materials, like wood, metal and plastic."
     ],
     [
-     23.83,
+     23.32,
      "Quick question."
     ],
     [
-     24.84,
+     24.37,
      "Is a brick hard or soft?"
     ],
     [
-     30.01,
+     29.59,
      "Hard!"
     ],
     [
-     31.61,
+     31.06,
      "A solid keeps its own shape."
     ],
     [
-     33.47,
+     32.88,
      "You can hold it in your hand."
     ],
     [
-     35.4,
+     34.77,
      "An apple and a stone are solids."
     ],
     [
-     38.07,
+     37.4,
      "A liquid can flow and pour."
     ],
     [
-     39.92,
+     39.23,
      "It takes the shape of its container."
     ],
     [
-     42.38,
+     41.67,
      "Pour juice into a cup."
     ],
     [
-     43.88,
+     43.16,
      "It becomes cup-shaped!"
     ],
     [
-     45.93,
+     45.21,
      "Your turn."
     ],
     [
-     46.59,
+     45.86,
      "Which one is a liquid?"
     ],
     [
-     48.05,
+     47.3,
      "Air in a balloon, milk, or a brick?"
     ],
     [
-     50.37,
+     49.59,
      "Pause the video and choose."
     ],
     [
-     53.56,
+     52.75,
      "Milk!"
     ],
     [
-     54.13,
+     53.3,
      "It pours."
     ],
     [
-     55.7,
+     54.82,
      "A gas spreads out everywhere."
     ],
     [
-     57.58,
+     56.71,
      "Air is a gas."
     ],
     [
-     58.42,
+     57.55,
      "We cannot see it, but we feel it on a windy day."
     ],
     [
-     62.08,
+     61.22,
      "Blow up a balloon."
     ],
     [
-     63.3,
+     62.46,
      "It fills with air!"
     ],
     [
-     65.06,
+     64.24,
      "Watch me sort my breakfast."
     ],
     [
-     66.9,
+     66.08,
      "The toast keeps its shape: solid."
     ],
     [
-     69.15,
+     68.33,
      "The milk pours: liquid."
     ],
     [
-     70.71,
+     69.9,
      "The steam floats away: gas!"
     ],
     [
-     73.1,
+     72.29,
      "Let's think together."
     ],
     [
-     74.53,
+     73.73,
      "Water can be all three!"
     ],
     [
-     76.1,
+     75.32,
      "What do we call solid water?"
     ],
     [
-     78.01,
+     77.24,
      "Think with me."
     ],
     [
-     82.51,
+     81.75,
      "Ice!"
     ],
     [
-     82.78,
+     82.0,
      "And steam is water as a gas."
     ],
     [
-     85.24,
+     84.28,
      "Your turn."
     ],
     [
-     85.92,
+     84.94,
      "Which one keeps its own shape?"
     ],
     [
-     87.96,
+     86.94,
      "Air, water, or a brick?"
     ],
     [
-     89.52,
+     88.48,
      "Pause the video and choose."
     ],
     [
-     92.76,
+     91.67,
      "The brick!"
     ],
     [
-     93.52,
+     92.4,
      "It is a solid."
     ],
     [
-     95.13,
+     93.96,
      "Sam said: air is nothing, because I can't see it."
     ],
     [
-     98.34,
+     97.14,
      "Can you spot the mistake?"
     ],
     [
-     103.54,
+     102.31,
      "Air is a gas!"
     ],
     [
-     104.35,
+     103.15,
      "We can feel it in the wind, and it fills up balloons."
     ],
     [
-     108.24,
+     107.1,
      "Cooks use all three."
     ],
     [
-     109.6,
+     108.46,
      "Solid butter, liquid oil, and steam to cook vegetables!"
     ],
     [
-     113.9,
+     112.77,
      "So Mia's toast is a solid, her milk is a liquid, and the steam is a gas!"
     ],
     [
-     119.02,
+     117.92,
      "Let's remember."
     ],
     [
-     120.08,
+     118.96,
      "Solids keep their shape."
     ],
     [
-     122.33,
+     121.17,
      "Liquids flow and pour."
     ],
     [
-     123.88,
+     122.7,
      "Gases spread out everywhere."
     ],
     [
-     126.41,
+     125.2,
      "Well done, shining star! Now practise lesson 2.1 on Camday."
     ]
    ],
    "times": {
-    "v21a": 52.51,
-    "v21b": 91.71
+    "v21a": 51.7,
+    "v21b": 90.62
    },
    "chapters": [
     [
-     7.48,
+     7.49,
      "Breakfast table"
     ],
     [
-     18.07,
+     17.61,
      "Materials"
     ],
     [
-     31.36,
+     30.81,
      "Solids and liquids"
     ],
     [
-     55.45,
+     54.58,
      "Gases"
     ],
     [
-     64.81,
+     63.99,
      "Watch me"
     ],
     [
-     72.85,
+     72.04,
      "Together"
     ],
     [
-     84.99,
+     84.03,
      "Your turn"
     ],
     [
-     94.88,
+     93.71,
      "Spot the mistake"
     ],
     [
-     107.99,
+     106.85,
      "In real life"
     ],
     [
-     113.65,
+     112.52,
      "Back to breakfast"
     ],
     [
-     118.77,
+     117.67,
      "Remember"
     ]
    ],
