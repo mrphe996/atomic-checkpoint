@@ -40,7 +40,7 @@
     for (let i = 0, st = a.step || 1; mn + i * st <= mx + 1e-9; i++) {
       const v = +(mn + i * st).toFixed(6), g = svgEl('g', {}); svg.append(g);
       g.append(svgEl('line', { x1: sx(v), y1: y - 10, x2: sx(v), y2: y + 10, stroke: v === 0 ? INK : GREY, 'stroke-width': v === 0 ? 4 : 2 }));
-      if (!a.every || v % a.every === 0) { const tx = svgEl('text', { x: sx(v), y: y + 40, 'text-anchor': 'middle', class: 'nlt' + (v === 0 ? ' zero' : '') }); tx.textContent = a.hour != null ? (a.hour + Math.floor(v / 60)) + ':' + String(v % 60).padStart(2, '0') : v < 0 ? '−' + (-v) : v; g.append(tx); }   // a.hour: minutes after that hour, shown as clock times
+      if (!a.every || Math.abs(v / a.every - Math.round(v / a.every)) < 1e-6) { const tx = svgEl('text', { x: sx(v), y: y + 40, 'text-anchor': 'middle', class: 'nlt' + (v === 0 ? ' zero' : '') }); tx.textContent = a.hour != null ? (a.hour + Math.floor(v / 60)) + ':' + String(v % 60).padStart(2, '0') : v < 0 ? '−' + (-v) : v; g.append(tx); }   // a.hour: minutes after that hour, shown as clock times
       appear(g, t + 0.3 + (v - mn) / (a.step || 1) * 0.03, 0.3, 'translateY(6px)');
     }
     scene.nl[a.id] = { svg, sx, y };
