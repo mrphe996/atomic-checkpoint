@@ -1,191 +1,191 @@
 1
-00:00:00,600 --> 00:00:02,910
+00:00:00,600 --> 00:00:02,810
 You are a shining star!
 
 2
-00:00:02,960 --> 00:00:03,940
+00:00:02,860 --> 00:00:03,790
 I'm Astro.
 
 3
-00:00:03,990 --> 00:00:05,590
+00:00:03,840 --> 00:00:05,370
 Stage 5 Science.
 
 4
-00:00:05,640 --> 00:00:12,660
+00:00:05,420 --> 00:00:12,170
 Lesson 6.3: Plants and animals adapted to their environments.
 
 5
-00:00:12,710 --> 00:00:18,110
+00:00:12,220 --> 00:00:18,590
 Explorer Ben visits the freezing Arctic, then the burning-hot desert.
 
 6
-00:00:18,160 --> 00:00:18,500
+00:00:18,640 --> 00:00:19,060
 Brrr!
 
 7
-00:00:18,550 --> 00:00:18,900
+00:00:19,110 --> 00:00:19,520
 Phew!
 
 8
-00:00:18,950 --> 00:00:21,980
+00:00:19,570 --> 00:00:23,050
 But animals live in both places.
 
 9
-00:00:22,030 --> 00:00:23,370
+00:00:23,100 --> 00:00:24,630
 How do they survive?
 
 10
-00:00:23,420 --> 00:00:24,960
+00:00:24,680 --> 00:00:26,370
 Let's find out.
 
 11
-00:00:25,010 --> 00:00:26,100
+00:00:26,420 --> 00:00:27,560
 Let's remember.
 
 12
-00:00:26,150 --> 00:00:29,910
+00:00:27,610 --> 00:00:31,520
 Seasons happen because the Earth is tilted.
 
 13
-00:00:29,960 --> 00:00:31,080
+00:00:31,570 --> 00:00:32,620
 Quick question.
 
 14
-00:00:31,130 --> 00:00:37,660
+00:00:32,670 --> 00:00:39,020
 In summer, are the days long, or short?
 
 15
-00:00:37,710 --> 00:00:38,980
+00:00:39,070 --> 00:00:40,450
 Long!
 
 16
-00:00:39,030 --> 00:00:45,070
+00:00:40,500 --> 00:00:46,310
 A polar bear has thick fur and fat to keep warm, and white fur to hide in the snow.
 
 17
-00:00:45,120 --> 00:00:48,440
+00:00:46,360 --> 00:00:49,570
 A camel has wide feet that don't sink in sand.
 
 18
-00:00:48,490 --> 00:00:52,370
+00:00:49,620 --> 00:00:53,380
 These special features are called adaptations.
 
 19
-00:00:52,420 --> 00:00:53,270
+00:00:53,430 --> 00:00:54,290
 Your turn.
 
 20
-00:00:53,320 --> 00:00:55,250
+00:00:54,340 --> 00:00:56,300
 What is an adaptation?
 
 21
-00:00:55,300 --> 00:00:59,080
+00:00:56,350 --> 00:01:00,160
 Pause the video and choose.
 
 22
-00:00:59,130 --> 00:01:03,360
+00:01:00,210 --> 00:01:04,190
 A feature that helps a living thing survive in its habitat!
 
 23
-00:01:03,410 --> 00:01:06,520
+00:01:04,240 --> 00:01:07,590
 A cactus stores water in its fat stem.
 
 24
-00:01:06,570 --> 00:01:09,270
+00:01:07,640 --> 00:01:10,540
 Instead of leaves, it has spines.
 
 25
-00:01:09,320 --> 00:01:13,900
+00:01:10,590 --> 00:01:15,470
 They lose less water, and stop animals eating it.
 
 26
-00:01:13,950 --> 00:01:16,080
+00:01:15,520 --> 00:01:17,520
 Watch me look at a fennec fox.
 
 27
-00:01:16,130 --> 00:01:19,700
+00:01:17,570 --> 00:01:20,950
 Its huge ears let heat escape, like built-in fans.
 
 28
-00:01:19,750 --> 00:01:22,650
+00:01:21,000 --> 00:01:23,760
 That keeps it cool in the desert!
 
 29
-00:01:22,700 --> 00:01:24,290
+00:01:23,810 --> 00:01:25,100
 Let's think together.
 
 30
-00:01:24,340 --> 00:01:28,220
+00:01:25,150 --> 00:01:28,280
 Bears sleep all winter, when food is hard to find.
 
 31
-00:01:28,270 --> 00:01:29,790
+00:01:28,330 --> 00:01:29,550
 What is that called?
 
 32
-00:01:29,840 --> 00:01:34,440
+00:01:29,600 --> 00:01:33,990
 Think with me.
 
 33
-00:01:34,490 --> 00:01:35,910
+00:01:34,040 --> 00:01:35,370
 Hibernation!
 
 34
-00:01:35,960 --> 00:01:36,740
+00:01:35,420 --> 00:01:36,280
 Your turn.
 
 35
-00:01:36,790 --> 00:01:39,830
+00:01:36,330 --> 00:01:39,650
 Some birds fly far away every autumn.
 
 36
-00:01:39,880 --> 00:01:42,000
+00:01:39,700 --> 00:01:42,010
 Why do some birds migrate?
 
 37
-00:01:42,050 --> 00:01:45,660
+00:01:42,060 --> 00:01:45,870
 Pause the video and choose.
 
 38
-00:01:45,710 --> 00:01:49,760
+00:01:45,920 --> 00:01:50,030
 To fly to warmer places with more food in winter!
 
 39
-00:01:49,810 --> 00:01:53,120
+00:01:50,080 --> 00:01:54,370
 Kiko said: a polar bear would be happy in the desert.
 
 40
-00:01:53,170 --> 00:01:58,250
+00:01:54,420 --> 00:01:59,960
 Can you spot the mistake?
 
 41
-00:01:58,300 --> 00:02:01,240
+00:02:00,010 --> 00:02:03,270
 Its thick fur and fat are adapted for the cold.
 
 42
-00:02:01,290 --> 00:02:03,890
+00:02:03,320 --> 00:02:06,150
 In the desert, it would overheat!
 
 43
-00:02:03,940 --> 00:02:12,230
+00:02:06,200 --> 00:02:12,640
 An Arctic hare grows white fur in winter, and brown fur in summer, to stay hidden all year.
 
 44
-00:02:12,280 --> 00:02:19,640
+00:02:12,690 --> 00:02:20,390
 So Ben found animals with adaptations for each place: thick fur for the cold, big ears for the heat!
 
 45
-00:02:19,690 --> 00:02:20,600
+00:02:20,440 --> 00:02:21,420
 Let's remember.
 
 46
-00:02:20,650 --> 00:02:24,750
+00:02:21,470 --> 00:02:25,820
 Adaptations help living things survive in their habitat.
 
 47
-00:02:24,800 --> 00:02:29,410
+00:02:25,870 --> 00:02:30,400
 Some animals hibernate or migrate as the seasons change.
 
 48
-00:02:29,460 --> 00:02:36,670
+00:02:30,450 --> 00:02:37,390
 Well done, shining star! Now practise lesson 6.3 on Camday.

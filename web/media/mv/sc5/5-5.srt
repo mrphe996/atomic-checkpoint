@@ -1,187 +1,187 @@
 1
-00:00:00,600 --> 00:00:03,190
+00:00:00,600 --> 00:00:02,910
 You are a shining star!
 
 2
-00:00:03,240 --> 00:00:04,340
+00:00:02,960 --> 00:00:03,930
 I'm Astro.
 
 3
-00:00:04,390 --> 00:00:06,170
+00:00:03,980 --> 00:00:05,570
 Stage 5 Science.
 
 4
-00:00:06,220 --> 00:00:11,910
+00:00:05,620 --> 00:00:10,770
 Lesson 5.5: Magnets and magnetic materials.
 
 5
-00:00:11,960 --> 00:00:19,290
+00:00:10,820 --> 00:00:17,530
 Ana has a magnet, and a tray of things: a key, a coin, a paper clip, a pencil and a spoon.
 
 6
-00:00:19,340 --> 00:00:21,640
+00:00:17,580 --> 00:00:19,730
 Which will it pick up?
 
 7
-00:00:21,690 --> 00:00:23,230
+00:00:19,780 --> 00:00:21,310
 Let's find out.
 
 8
-00:00:23,280 --> 00:00:24,280
+00:00:21,360 --> 00:00:22,530
 Let's remember.
 
 9
-00:00:24,330 --> 00:00:27,420
+00:00:22,580 --> 00:00:26,090
 Unbalanced forces make things change.
 
 10
-00:00:27,470 --> 00:00:28,570
+00:00:26,140 --> 00:00:27,500
 Quick question.
 
 11
-00:00:28,620 --> 00:00:30,100
+00:00:27,550 --> 00:00:29,380
 A boat floats still.
 
 12
-00:00:30,150 --> 00:00:35,480
+00:00:29,430 --> 00:00:35,180
 Balanced, or unbalanced?
 
 13
-00:00:35,530 --> 00:00:36,820
+00:00:35,230 --> 00:00:36,460
 Balanced!
 
 14
-00:00:36,870 --> 00:00:41,020
+00:00:36,510 --> 00:00:40,390
 A magnet pulls some things towards it, without touching.
 
 15
-00:00:41,070 --> 00:00:44,100
+00:00:40,440 --> 00:00:43,270
 Materials a magnet attracts are magnetic.
 
 16
-00:00:44,150 --> 00:00:46,730
+00:00:43,320 --> 00:00:45,720
 Iron and steel are the most common.
 
 17
-00:00:46,780 --> 00:00:49,900
+00:00:45,770 --> 00:00:48,730
 Nickel and cobalt are magnetic too.
 
 18
-00:00:49,950 --> 00:00:53,640
+00:00:48,780 --> 00:00:52,720
 Plastic, wood, glass and paper are non-magnetic.
 
 19
-00:00:53,690 --> 00:00:58,380
+00:00:52,770 --> 00:00:57,790
 And what about other metals, like copper, aluminium and gold?
 
 20
-00:00:58,430 --> 00:01:01,880
+00:00:57,840 --> 00:01:01,440
 Pause the video and choose.
 
 21
-00:01:01,930 --> 00:01:02,140
+00:01:01,490 --> 00:01:01,730
 No!
 
 22
-00:01:02,190 --> 00:01:07,590
+00:01:01,780 --> 00:01:07,900
 Most metals, like copper and aluminium, are not magnetic.
 
 23
-00:01:07,640 --> 00:01:09,280
+00:01:07,950 --> 00:01:09,760
 Watch me test my tray.
 
 24
-00:01:09,330 --> 00:01:11,130
+00:01:09,810 --> 00:01:11,790
 The paper clip jumps on!
 
 25
-00:01:11,180 --> 00:01:12,510
+00:01:11,840 --> 00:01:13,320
 The steel key too.
 
 26
-00:01:12,560 --> 00:01:16,450
+00:01:13,370 --> 00:01:17,590
 The coin, pencil and plastic spoon stay put.
 
 27
-00:01:16,500 --> 00:01:17,890
+00:01:17,640 --> 00:01:18,850
 Let's think together.
 
 28
-00:01:17,940 --> 00:01:20,160
+00:01:18,900 --> 00:01:20,830
 A drink can is made of aluminium.
 
 29
-00:01:20,210 --> 00:01:21,870
+00:01:20,880 --> 00:01:22,330
 Will a magnet pick it up?
 
 30
-00:01:21,920 --> 00:01:26,380
+00:01:22,380 --> 00:01:26,720
 Think with me.
 
 31
-00:01:26,430 --> 00:01:27,720
+00:01:26,770 --> 00:01:27,930
 No!
 
 32
-00:01:27,770 --> 00:01:28,460
+00:01:27,980 --> 00:01:28,840
 Your turn.
 
 33
-00:01:28,510 --> 00:01:32,400
+00:01:28,890 --> 00:01:33,630
 Which of these is magnetic: copper, iron, or plastic?
 
 34
-00:01:32,450 --> 00:01:35,800
+00:01:33,680 --> 00:01:37,470
 Pause the video and choose.
 
 35
-00:01:35,850 --> 00:01:37,030
+00:01:37,520 --> 00:01:38,710
 Iron!
 
 36
-00:01:37,080 --> 00:01:40,840
+00:01:38,760 --> 00:01:42,240
 Kiko said: the coin is metal, so it must be magnetic.
 
 37
-00:01:40,890 --> 00:01:46,200
+00:01:42,290 --> 00:01:47,460
 Can you spot the mistake?
 
 38
-00:01:46,250 --> 00:01:48,380
+00:01:47,510 --> 00:01:49,590
 Most metals are not magnetic.
 
 39
-00:01:48,430 --> 00:01:50,890
+00:01:49,640 --> 00:01:52,050
 Always test with a magnet!
 
 40
-00:01:50,940 --> 00:01:55,850
+00:01:52,100 --> 00:01:56,970
 Recycling centres use giant magnets to pull steel cans out of the rubbish.
 
 41
-00:01:55,900 --> 00:02:00,560
+00:01:57,020 --> 00:02:01,640
 Some birds even sense the Earth's magnetism to find their way!
 
 42
-00:02:00,610 --> 00:02:05,280
+00:02:01,690 --> 00:02:06,210
 So Ana's magnet picked up the steel things: the paper clip and the key.
 
 43
-00:02:05,330 --> 00:02:07,360
+00:02:06,260 --> 00:02:08,240
 Everything else stayed!
 
 44
-00:02:07,410 --> 00:02:08,600
+00:02:08,290 --> 00:02:09,620
 Let's remember.
 
 45
-00:02:08,650 --> 00:02:12,780
+00:02:09,670 --> 00:02:14,240
 Iron, steel, nickel and cobalt are magnetic.
 
 46
-00:02:12,830 --> 00:02:18,190
+00:02:14,290 --> 00:02:20,360
 Most metals, and plastic, wood and glass, are not.
 
 47
-00:02:18,240 --> 00:02:25,150
+00:02:20,410 --> 00:02:28,310
 Well done, shining star! Now practise lesson 5.5 on Camday.
