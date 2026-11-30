@@ -1,0 +1,103 @@
+# -*- coding: utf-8 -*-
+"""Stage 4 · Unit 6 lesson videos (Camday's own script, spoken by Polly). Helpers and layout rules: prim.py."""
+from maths_video.prim import *
+
+HEX = [[1, 0], [3, 0], [4, 1.73], [3, 3.46], [1, 3.46], [0, 1.73]]
+IRR = [[0, 0], [3, 0], [4.2, 1.2], [3.4, 3], [1, 3.4], [-0.6, 1.6]]   # a hexagon with unequal sides
+PENT = [[1, 0], [3, 0], [3.6, 1.9], [2, 3.1], [0.4, 1.9]]
+TRI = [[0, 3.46], [4, 3.46], [2, 0]]
+SQ = [[0, 0], [3, 0], [3, 3], [0, 3]]
+RECT = [[0, 0], [5, 0], [5, 3], [0, 3]]
+COMB = lambda x, y, s=26, **k: [POLY(f"h{i}", HEX, x + dx * s, y + dy * s, scale=s, **k) for i, (dx, dy) in enumerate([(0, 1.73), (3, 0), (3, 3.46), (6, 1.73), (0, 5.19), (6, 5.19), (3, 6.92)])]
+MIRROR = lambda x, y1=150, y2=480, **k: dict(a="line", x1=x, y1=y1, y2=y2, color=RED, **k)
+VIDEOS = {}
+
+VIDEOS["6.1"] = [
+    SC("story", "Honeycomb",
+       S("Bees build their honeycomb from hexagons. The hexagons fit together with no gaps at all!", EMO("🐝", 100, 190, 70, id="bee", on="Bees"), MOVE("bee", 120, -20, on="honeycomb", dur=1.5), *COMB(520, 160, on="hexagons")),
+       S("Why do bees use hexagons, and not circles? Pause the video and choose.", pause="6.1-k1", do=[PAUSE("Why hexagons? They fit with no gaps, or they are round?")])),
+    SC("recall", "Sides and corners",
+       S("Let's remember. A triangle has 3 sides and 3 vertices. Vertices are the corners.", POLY("t", TRI, 600, 170, scale=50, each=["3 sides", "and 3", "vertices."]), T("triangle: **3** sides, **3** vertices", x=80, y=190, on="A triangle")),
+       S("Quick question. How many sides does a pentagon have?", T("Sides on a pentagon?", x=80, y=300, id="q", on="pentagon"), wait=4),
+       S("5!", TICK("q"), B("5", x=440, y=292, color=GREEN), POLY("p", PENT, 600, 360, scale=40, at=0.1))),
+    SC("idea", "Polygons",
+       S("A polygon is a flat shape with straight sides. We name it by counting its sides.", TABLE(["Sides", "Name"], [["3", "triangle"], ["4", "quadrilateral"], ["5", "pentagon"], ["6", "hexagon"], ["8", "octagon"]], "t", x=80, y=160), ROW("t", 0, on="straight sides"), ROW("t", 1, on="We name"), ROW("t", 2, on="counting"), ROW("t", 3, on="its sides"), ROW("t", 4, on="its sides")),
+       S("A regular polygon has all its sides equal, and all its angles equal. An irregular polygon doesn't.", POLY("r", HEX, 560, 170, scale=40, on="regular polygon"), T("regular", x=600, y=330, color=GREEN, on="regular polygon"), POLY("ir", IRR, 800, 180, scale=36, on="irregular"), T("irregular", x=780, y=330, color=RED, on="irregular")),
+       S("Your turn. How many sides does a hexagon have? Pause the video and choose.", pause="6.1-k2", do=[PAUSE("How many sides does a hexagon have?")]),
+       S("6 sides!", CELL("t", 3, 0, at=0.1, color=GREEN), POLY("h", HEX, 600, 420, scale=26, at=0.2, each=["6"]))),
+    SC("idea", "Tessellation",
+       S("Shapes tessellate when copies fit together with no gaps and no overlaps. Squares tessellate. So do hexagons.", CELLS(4, 3, 80, 180, size=60, on="Squares"), *COMB(560, 160, s=24, on="hexagons")),
+       S("But circles leave gaps! That's why bees use hexagons.", EMO("⚪⚪⚪", 80, 420, 60, on="circles", seq=0.2), EMO("⚪⚪⚪", 110, 472, 60, on="leave gaps", seq=0.2), RING(x=140, y=455, w=40, h=40, on="gaps", color=RED), T("gaps!", x=360, y=450, color=RED, on="gaps"))),
+    SC("ido", "Watch me: name it",
+       S("Watch me name this shape. I count the sides: 1, 2, 3, 4, 5, 6. Six sides, so it's a hexagon.", POLY("ir", IRR, 120, 200, scale=50, each=["1,", "2,", "3,", "4,", "5,", "6."]), B("hexagon", x=520, y=200, color=GREEN, on="so it's")),
+       S("But the sides are not all equal. So it's an irregular hexagon.", T("sides not equal → **irregular**", x=520, y=300, on="not all equal"), B("irregular hexagon", x=520, y=380, color=GREEN, on="irregular hexagon"))),
+    SC("wedo", "Together: bricks",
+       S("Let's think together. Do rectangles tessellate, like bricks in a wall? Think with me.", EMO("🧱", 100, 190, 70, on="bricks"), wait=4),
+       S("Yes! They fit together with no gaps.", CELLS(6, 1, 220, 300, size=80, at=0.1), CELLS(6, 1, 180, 380, size=80, at=0.5), B("yes", x=100, y=300, color=GREEN))),
+    SC("youtry", "Your turn",
+       S("Your turn. Do regular pentagons tessellate? Pause the video and choose.", pause="6.1-k3", do=[PAUSE("Do regular pentagons tessellate?")]),
+       S("No! Look, they leave gaps.", B("no", x=80, y=190, color=GREEN), POLY("a", PENT, 300, 200, scale=40, at=0.3), POLY("b", PENT, 450, 200, scale=40, at=0.5), RING(x=420, y=240, w=50, h=80, on="gaps", color=RED)),
+       S("One more. A shape has 8 sides. What is it? Pause here if you need more time.", T("8 sides = ?", x=80, y=380, id="q", on="8 sides"), wait=10),
+       S("An octagon! Like a stop sign.", TICK("q"), B("octagon", x=320, y=372, color=GREEN), EMO("🛑", 620, 360, 70, on="stop sign"))),
+    SC("error", "Spot the mistake",
+       S("Here's a shape with 6 sides of different lengths. Kiko said: it's not a hexagon, because its sides aren't equal. Can you spot the mistake?", POLY("ir", IRR, 600, 180, scale=50, each=["6 sides"]), T("not a hexagon", x=80, y=200, id="bad", on="Kiko said"), wait=4),
+       S("The name comes from the number of sides! 6 sides means it's a hexagon. It's an irregular hexagon.", CROSS("bad"), T("**6** sides → hexagon", x=80, y=280, on="number of sides"), B("irregular hexagon", x=80, y=350, color=GREEN, on="irregular hexagon")),
+       S("Remember: the name comes from counting the sides.", T("Name = number of **sides**.", x=80, y=430, color=RED)),
+       S("Quick check. 6 unequal sides is… an irregular hexagon, or not a hexagon? Pause the video and choose.", pause="6.1-k4", do=[PAUSE("Quick check: 6 unequal sides is… an irregular hexagon, or not a hexagon?")]),
+       S("An irregular hexagon!", RING(x=75, y=340, w=400, h=70, at=0.1, color=GREEN))),
+    SC("life", "In real life",
+       S("Floor tiles tessellate. So do the bricks in a wall.", CELLS(5, 2, 100, 190, size=50, on="Floor tiles"), EMO("🧱", 420, 190, 70, on="bricks")),
+       S("And a football has hexagons and pentagons on it!", EMO("⚽", 100, 360, 80, id="b", on="football"), MOVE("b", 0, 0, rot=360, on="hexagons", dur=1.2), POLY("h", HEX, 260, 360, scale=24, on="hexagons"), POLY("p", PENT, 420, 360, scale=26, on="pentagons"))),
+    SC("story", "Back to the honeycomb",
+       S("So bees use hexagons because hexagons fit together with no gaps. Circles would leave gaps.", *COMB(520, 160, s=26, on="hexagons"), T("no gaps ✓", x=80, y=200, color=GREEN, on="no gaps"), T("circles: gaps ✗", x=80, y=270, color=RED, on="Circles")),
+       S("Buzz, buzz! Time for honey.", EMO("🐝🍯", 80, 360, 70, at=0.1, seq=0.3))),
+    SC("summary", "Remember",
+       S("Let's remember. Triangle 3, quadrilateral 4, pentagon 5, hexagon 6, octagon 8.", T("3 triangle · 4 quadrilateral · 5 pentagon · 6 hexagon · 8 octagon", x=80, y=180, on="Triangle")),
+       S("Regular means all sides and angles are equal.", T("**Regular**: all sides and angles equal.", x=80, y=250)),
+       S("Tessellate means no gaps and no overlaps.", T("**Tessellate**: no gaps, no overlaps.", x=80, y=320))),
+]
+
+VIDEOS["6.2"] = [
+    SC("story", "Butterfly",
+       S("Fold a picture of a butterfly down the middle. The two halves match exactly!", EMO("🦋", 400, 170, 180, on="butterfly"), MIRROR(490, 170, 380, on="down the middle"), T("halves match!", x=80, y=420, color=GREEN, on="match exactly")),
+       S("How many fold lines can a square have? Pause the video and answer.", pause="6.2-k1", do=[PAUSE("How many lines of symmetry does a square have?")])),
+    SC("recall", "Halves",
+       S("Let's remember. Two halves are the same size.", BAR(2, 1, 200, x=80, w=500, on="Two halves")),
+       S("Quick question. What is half of 10?", MATH("½ of 10 = ?", x=80, y=320, id="q", on="half of 10"), wait=4),
+       S("5!", TICK("q"), B("5", x=380, y=312, color=GREEN))),
+    SC("idea", "Lines of symmetry",
+       S("A line of symmetry is a mirror line. It splits a shape into two halves that are mirror images. A square has 4: up, across, and two diagonals.", CELLS(1, 1, 120, 200, size=180, on="A square"), MIRROR(210, 180, 400, on="up,"), dict(a="line", x1=100, y1=290, x2=320, y2=290, color=RED, on="across,"), dict(a="line", x1=110, y1=190, x2=310, y2=390, color=RED, on="two diagonals"), dict(a="line", x1=310, y1=190, x2=110, y2=390, color=RED, on="diagonals.")),
+       S("A regular polygon has as many lines of symmetry as it has sides.", TABLE(["Shape", "Lines"], [["rectangle", "2"], ["square", "4"], ["equilateral triangle", "3"], ["regular hexagon", "6"], ["circle", "for ever!"]], "t", x=460, y=160), ROW("t", 1, on="regular polygon"), ROW("t", 3, on="as many"), ROW("t", 0, on="as it has"), ROW("t", 4, on="sides.")),
+       S("Your turn. How many lines of symmetry does an equilateral triangle have? Pause the video and choose.", pause="6.2-k2", do=[PAUSE("How many lines of symmetry in an equilateral triangle?")]),
+       S("3! It has 3 equal sides.", ROW("t", 2, at=0.1), CELL("t", 2, 1, at=0.2, color=GREEN))),
+    SC("idea", "Completing symmetrical shapes",
+       S("To finish a symmetrical pattern, each square gets a partner. The partner is the same distance from the mirror line, on the other side.", CELLS(6, 3, 200, 200, size=70, cells=[[0, 0], [1, 0], [1, 1], [2, 2]], on="each square"), MIRROR(410, 180, 430, on="mirror line"), CELLS(6, 3, 200, 200, size=70, cells=[[5, 0], [4, 0], [4, 1], [3, 2]], on="partner is", color=GREEN)),
+       S("Now the pattern matches on both sides!", T("matches on **both sides** ✓", x=200, y=470, color=GREEN, on="matches"))),
+    SC("ido", "Watch me: letters",
+       S("Watch me check the letter A. A line straight down the middle works. But a line across doesn't. So A has 1 line of symmetry.", B("A", x=160, y=180, on="letter A"), MIRROR(178, 170, 270, on="down the middle"), dict(a="line", x1=130, y1=225, x2=230, y2=225, color=GREY, on="line across"), T("✗", x=250, y=205, color=RED, on="doesn't"), T("A: **1** line", x=80, y=320, color=GREEN, on="1 line")),
+       S("And the letter F? No fold matches. F has no lines of symmetry at all.", B("F", x=560, y=180, on="letter F"), MIRROR(576, 170, 270, on="No fold"), T("✗", x=620, y=170, color=RED, on="No fold"), T("F: **0** lines", x=520, y=320, on="no lines"))),
+    SC("wedo", "Together: a rectangle",
+       S("Let's test a rectangle together. Up and down works. Across works. Now, does the diagonal work? Imagine folding it. Think with me.", dict(a="bar", n=1, k=1, x=120, y=200, w=320, h=180, color="#DCE8FB", shade=0.1, on="a rectangle"), MIRROR(280, 180, 400, on="Up and down"), dict(a="line", x1=100, y1=290, x2=460, y2=290, color=RED, on="Across works"), dict(a="line", x1=120, y1=200, x2=440, y2=380, color=GREY, on="diagonal"), wait=4),
+       S("No! The halves don't match. So a rectangle has only 2 lines of symmetry.", T("diagonal ✗", x=520, y=280, color=RED, on="don't match"), B("2 lines", x=520, y=200, color=GREEN, on="only 2"))),
+    SC("youtry", "Your turn",
+       S("Your turn. How many lines of symmetry does the letter A have? Pause the video and choose.", pause="6.2-k3", do=[PAUSE("How many lines of symmetry in the letter A?")]),
+       S("1.", B("1", x=80, y=190, color=GREEN)),
+       S("One more. How many lines of symmetry does the letter H have? Pause here if you need more time.", B("H", x=160, y=290, id="q", on="letter H"), wait=10),
+       S("2! One down the middle, and one across.", MIRROR(180, 280, 380, on="down the middle"), dict(a="line", x1=130, y1=330, x2=230, y2=330, color=RED, on="one across"), B("2", x=320, y=292, color=GREEN))),
+    SC("error", "Spot the mistake",
+       S("Kiko said a rectangle has 4 lines of symmetry, just like a square. Can you spot the mistake?", T("rectangle: 4 lines", x=80, y=190, id="bad", on="Kiko said"), dict(a="bar", n=1, k=1, x=520, y=180, w=300, h=160, color="#DCE8FB", shade=0.1, on="rectangle"), wait=4),
+       S("Fold a rectangle on a diagonal, and the halves don't match! It only has 2 lines.", CROSS("bad"), dict(a="line", x1=520, y1=180, x2=820, y2=340, color=GREY, on="diagonal"), MIRROR(670, 160, 360, on="only has 2"), dict(a="line", x1=500, y1=260, x2=840, y2=260, color=RED, on="2 lines"), T("rectangle: **2** lines", x=80, y=280, color=GREEN, on="2 lines")),
+       S("Remember: imagine folding, and check the halves really match.", T("Imagine **folding** – do the halves match?", x=80, y=380, color=RED)),
+       S("Quick check. How many lines of symmetry does a rectangle have? Pause the video and choose.", pause="6.2-k4", do=[PAUSE("Quick check: lines of symmetry in a rectangle?")]),
+       S("2!", B("2", x=80, y=460, color=GREEN))),
+    SC("life", "In real life",
+       S("Faces, leaves and buildings often have a line of symmetry.", EMO("🙂🍁🏛️", 100, 190, 80, each=["Faces,", "leaves", "buildings"]), MIRROR(150, 180, 290, on="line of symmetry"), MIRROR(250, 180, 290, on="line of symmetry"), MIRROR(350, 180, 290, on="line of symmetry")),
+       S("Look for symmetry in logos, too!", EMO("⭐", 100, 330, 80, on="logos"), MIRROR(140, 320, 430, on="logos"))),
+    SC("story", "Back to the butterfly",
+       S("So a butterfly has 1 line of symmetry. And a square has 4!", EMO("🦋", 100, 180, 120, on="butterfly"), MIRROR(160, 180, 320, on="1 line"), CELLS(1, 1, 520, 190, size=140, on="a square"), MIRROR(590, 170, 350, on="4!"), dict(a="line", x1=500, y1=260, x2=680, y2=260, color=RED, on="4!"), dict(a="line", x1=520, y1=190, x2=660, y2=330, color=RED, on="4!"), dict(a="line", x1=660, y1=190, x2=520, y2=330, color=RED, on="4!")),
+       S("Flutter, flutter!", EMO("🦋", 300, 400, 60, id="b"), MOVE("b", 200, -40, at=0.1, dur=1))),
+    SC("summary", "Remember",
+       S("Let's remember. A line of symmetry splits a shape into mirror images.", T("**Line of symmetry**: two mirror-image halves.", x=80, y=180)),
+       S("A regular polygon has as many lines as sides.", T("Regular polygon: lines = **sides**.", x=80, y=250)),
+       S("Reflected squares are the same distance from the mirror line.", T("Same **distance** from the mirror line.", x=80, y=320))),
+]

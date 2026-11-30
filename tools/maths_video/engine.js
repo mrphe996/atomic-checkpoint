@@ -37,8 +37,8 @@
     const svg = svgEl('svg', { width: W, height: H, class: 'layer' }); scene.box.append(svg);
     const line = svgEl('line', { x1: x0 - 20, y1: y, x2: x1 + 20, y2: y, stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' }); svg.append(line);
     const len = x1 - x0 + 40; line.style.strokeDasharray = len; anim(line, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], t, 0.8);
-    for (let v = mn; v <= mx; v += a.step || 1) {
-      const g = svgEl('g', {}); svg.append(g);
+    for (let i = 0, st = a.step || 1; mn + i * st <= mx + 1e-9; i++) {
+      const v = +(mn + i * st).toFixed(6), g = svgEl('g', {}); svg.append(g);
       g.append(svgEl('line', { x1: sx(v), y1: y - 10, x2: sx(v), y2: y + 10, stroke: v === 0 ? INK : GREY, 'stroke-width': v === 0 ? 4 : 2 }));
       if (!a.every || v % a.every === 0) { const tx = svgEl('text', { x: sx(v), y: y + 40, 'text-anchor': 'middle', class: 'nlt' + (v === 0 ? ' zero' : '') }); tx.textContent = a.hour != null ? (a.hour + Math.floor(v / 60)) + ':' + String(v % 60).padStart(2, '0') : v < 0 ? '−' + (-v) : v; g.append(tx); }   // a.hour: minutes after that hour, shown as clock times
       appear(g, t + 0.3 + (v - mn) / (a.step || 1) * 0.03, 0.3, 'translateY(6px)');
@@ -104,6 +104,9 @@
     for (let i = 0; i < (a.k || 0); i++) { const r = svgEl('rect', { x: x + i * w / n, y, width: w / n, height: h, fill: a.color || '#9EC1F2' }); svg.insertBefore(r, g); anim(r, [{ opacity: 0 }, { opacity: 1 }], t + (a.shade != null ? a.shade : 0.6) + i * 0.35, 0.3); if (a.out) hide(r, t + a.out); }
     for (let i = 0; i < n; i++) g.append(svgEl('rect', { x: x + i * w / n, y, width: w / n, height: h, fill: 'none', stroke: INK, 'stroke-width': 4 }));
     if (a.out) hide(g, t + a.out);
+    const anc = (ax, aw) => { const d = div('', '', { position: 'absolute', left: ax + 'px', top: y + 'px', width: aw + 'px', height: h + 'px' }); scene.box.append(d); return d; };   // invisible boxes the pointer can aim at
+    const whole = anc(x, w); if (a.id) scene.items[a.id] = whole; if (!a.nopoint) scene.pts.push([t, whole]);
+    for (let i = 0; i < (a.k || 0); i++) scene.pts.push([t + (a.shade != null ? a.shade : 0.6) + i * 0.35, anc(x + i * w / n, w / n), true]);
   }
   function grid(scene, a, t) {
     // squares of a.size px at (a.x, a.y): every cell of a.cols × a.rows, or only a.cells [[col, row], …]; they pop in row by row
@@ -123,7 +126,7 @@
   }
   function line(scene, a, t) {
     const svg = svgEl('svg', { width: W, height: H, class: 'layer' }); scene.box.append(svg);
-    const l = svgEl('line', { x1: a.x1, y1: a.y1, x2: a.x2 != null ? a.x2 : a.x1, y2: a.y2, stroke: a.color || RED, 'stroke-width': 5, 'stroke-dasharray': '12 10' }); svg.append(l);
+    const l = svgEl('line', { x1: a.x1, y1: a.y1, x2: a.x2 != null ? a.x2 : a.x1, y2: a.y2, stroke: a.color || RED, 'stroke-width': a.solid ? 7 : 5, 'stroke-dasharray': a.solid ? 'none' : '12 10', 'stroke-linecap': 'round' }); svg.append(l);
     anim(l, [{ opacity: 0 }, { opacity: 1 }], t, 0.5); if (a.out) hide(l, t + a.out);
   }
   const ganims = [];   // the guide's own moves: the renderer re-photographs only its corner while nothing else moves
@@ -170,8 +173,8 @@
       else if (a.a === 'dot') nlDot(S, a, t);
       else if (a.a === 'jump') nlJump(S, a, t);
       else if (a.a === 'therm') therm(S, a, t);
-      else if (a.a === 'table') table(S, a, t);
-      else if (a.a === 'row') appear(S.rows[a.id][a.i], t, 0.45, 'translateX(-24px)');
+      else if (a.a === 'table') { table(S, a, t); const tb = S.box.lastElementChild; if (tb && !a.nopoint) S.pts.push([t, tb]); if (a.id && tb) S.items[a.id + '.box'] = tb; }
+      else if (a.a === 'row') { appear(S.rows[a.id][a.i], t, 0.45, 'translateX(-24px)'); S.pts.push([t, S.rows[a.id][a.i], true]); }
       else if (a.a === 'fig') fig(S, a, t);
       else if (a.a === 'bar') bar(S, a, t);
       else if (a.a === 'line') line(S, a, t);
@@ -222,7 +225,7 @@
   }
   function ring(S, a, t) {
     let x = a.x, y = a.y, w = a.w, h = a.h;
-    if (a.w != null) {} else if (a.id && S.tf[a.id] && a.row != null) { const T = S.tf[a.id], [gx, gy] = posIn(S.box, T.g), f = Math.floor(a.row / 2); x = gx; y = gy + f * (2 * T.c + 24) + (a.row % 2) * T.c; w = 5 * T.c; h = T.c; }
+    if (a.w != null) {} else if (a.cell) { const tr = a.cell[0] < 0 ? S.rows[a.id][0].parentNode.firstElementChild : S.rows[a.id][a.cell[0]], el = tr.children[a.cell[1]]; [x, y, w, h] = posIn(S.box, el); } else if (a.id && S.tf[a.id] && a.row != null) { const T = S.tf[a.id], [gx, gy] = posIn(S.box, T.g), f = Math.floor(a.row / 2); x = gx; y = gy + f * (2 * T.c + 24) + (a.row % 2) * T.c; w = 5 * T.c; h = T.c; }
     else if (a.id) { [x, y, w, h] = S.items[a.id]._hand ? handBox(S, S.items[a.id], t) : posIn(S.box, S.items[a.id]); const m = (S.items[a.id]._mv || []).filter(v => v[0] <= t + 0.2).pop(); if (m) { x += m[1][0]; y += m[1][1]; } }
     const p = a.pad != null ? a.pad : 10, r = div('ring', '', { left: x - p + 'px', top: y - p + 'px', width: w + 2 * p + 'px', height: h + 2 * p + 'px', borderColor: a.color || RED }); S.box.append(r);
     anim(r, [{ opacity: 0, transform: 'scale(1.25)' }, { opacity: 1, transform: 'scale(1)' }], t, 0.45, { easing: 'cubic-bezier(.3,1.6,.5,1)' }); S.pts.push([t, r, true]);

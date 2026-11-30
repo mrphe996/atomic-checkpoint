@@ -9,7 +9,7 @@ MATH = lambda html, **k: dict(a="math", html=html, **k)
 F = lambda a, b: f"$$\\tfrac{{{a}}}{{{b}}}$$"
 BAR = lambda n, k, y, **o: dict(a="bar", n=n, k=k, x=o.pop("x", 300), y=y, w=o.pop("w", 600), h=o.pop("h", 66), **o)
 
-from maths_video.prim import EMO, PAUSE, TICK, CROSS, S, SC, TABLE, ROW, GREEN, RED
+from maths_video.prim import EMO, PAUSE, TICK, CROSS, S, SC, TABLE, ROW, GREEN, RED, BLUE, PIE, SHADE, SPLIT, RING, MOVE, CELL, POINT, COUNT
 
 D = lambda a, b: f"$$\\dfrac{{{a}}}{{{b}}}$$"   # a fraction on its own, full size
 
@@ -17,16 +17,16 @@ VIDEOS = {}
 
 VIDEOS["6.1"] = [
     SC("story", "Sharing a sandwich",
-       S("Two friends share a sandwich. One of them cuts it into a big piece and a small piece.", EMO("🥪", 100, 180, 90), BAR(1, 0, 200, x=320, w=500), dict(a="line", x1=700, y1=180, y2=290, color=RED, at=2.4), T("big", x=480, y=300, at=2.6), T("small", x=730, y=300, at=2.6)),
+       S("Two friends share a sandwich. One of them cuts it into a big piece and a small piece.", EMO("🥪", 100, 180, 90, on="sandwich"), EMO("🧒👧", 100, 300, 60, on="Two friends"), BAR(1, 0, 200, x=320, w=500, on="cuts"), EMO("🔪", 680, 120, 50, id="kn", on="cuts"), MOVE("kn", 0, 90, on="big piece", dur=0.8), dict(a="line", x1=700, y1=180, y2=290, color=RED, at=2.4), T("big", x=480, y=300, at=2.6), T("small", x=730, y=300, at=2.6)),
        S("Is each piece a half? Pause the video and choose.", pause="6.1-k1", do=[PAUSE("A big piece and a small piece. Is each piece a half? Yes or no?")])),
     SC("recall", "Halves",
        S("Let's remember. A half is one of 2 equal parts.", BAR(2, 1, 190, shade=1.4), MATH(D(1, 2), x=180, y=196, at=1.6)),
        S("Quick question. How many halves make a whole?", T("How many halves make a whole?", x=80, y=320, id="q"), wait=4),
        S("2! Two halves make a whole.", TICK("q"), B("2", x=620, y=312, color=GREEN))),
     SC("idea", "Equal parts",
-       S("A fraction is part of a whole that is split into equal parts. This bar has 4 equal parts.", BAR(4, 0, 190)),
+       S("A fraction is part of a whole that is split into equal parts. This bar has 4 equal parts.", BAR(4, 0, 190, on="This bar"), *[T(str(i + 1), x=375 + i * 150, y=270, on="equal parts.", color=BLUE) for i in range(4)]),
        S("3 parts are shaded. We write 3 over 4. We say three quarters.", BAR(4, 3, 190, shade=0.4), MATH(D(3, 4), x=180, y=196, at=2.0)),
-       S("The bottom number tells us how many equal parts there are. The top number tells us how many are shaded.", T("bottom: **equal parts** · top: **shaded parts**", x=80, y=320)),
+       S("The bottom number tells us how many equal parts there are. The top number tells us how many are shaded.", T("bottom: **equal parts**", x=80, y=320, on="bottom number"), T("top: **shaded parts**", x=480, y=320, on="top number")),
        S("Your turn. This bar has 4 equal parts, and 3 are shaded. What fraction is shaded? Pause the video and answer.", pause="6.1-k2", do=[PAUSE("4 equal parts, 3 shaded. What fraction is shaded?")]),
        S("Three quarters!", MATH(D(3, 4), x=80, y=410, color=GREEN))),
     SC("idea", "Fraction names",
@@ -34,10 +34,10 @@ VIDEOS["6.1"] = [
        S("Two thirds, three quarters and four fifths have more than 1 on top. They are non-unit fractions.", MATH(f"{D(2, 3)}   {D(3, 4)}   {D(4, 5)}", x=600, y=240))),
     SC("ido", "Watch me: tenths",
        S("Watch me. This bar has 10 equal parts. 7 are shaded.", BAR(10, 7, 190, w=640, shade=1.0)),
-       S("10 equal parts, so the bottom number is 10. 7 shaded, so the top number is 7. Seven tenths!", MATH(D(7, 10), x=80, y=320, color=GREEN))),
+       S("10 equal parts, so the bottom number is 10. 7 shaded, so the top number is 7. Seven tenths!", T("bottom **10**", x=80, y=420, on="bottom number is 10"), T("top **7**", x=320, y=420, on="top number is 7"), MATH(D(7, 10), x=80, y=320, color=GREEN, on="Seven tenths"))),
     SC("wedo", "Together: not shaded",
        S("Let's do one together. A bar has 4 equal parts, and 1 is shaded. What fraction is not shaded?", BAR(4, 1, 190, shade=1.4)),
-       S("4 parts take away 1 shaded part leaves how many? Think with me.", MATH("4 − 1 = ?", x=80, y=320), wait=4),
+       S("4 parts take away 1 shaded part leaves how many? Think with me.", MATH("4 − 1 = ?", x=80, y=320, on="4 parts"), wait=4),
        S("3! So three quarters is not shaded.", MATH(D(3, 4), x=80, y=400, color=GREEN))),
     SC("youtry", "Your turn",
        S("Your turn. A bar has 10 equal parts, and 7 are shaded. What fraction is shaded? Pause the video and answer.", pause="6.1-k3", do=[PAUSE("10 equal parts, 7 shaded. What fraction?")]),
@@ -51,7 +51,7 @@ VIDEOS["6.1"] = [
        S("Quick check. 4 equal parts, and 1 is shaded. What fraction is not shaded? Pause the video and answer.", pause="6.1-k4", do=[PAUSE("Quick check: 4 equal parts, 1 shaded. What fraction is NOT shaded?")]),
        S("Three quarters.", MATH(D(3, 4), x=860, y=300, color=GREEN))),
     SC("life", "In real life",
-       S("A pizza cut into 8 equal slices. You eat 3. You ate three eighths of the pizza!", EMO("🍕", 100, 180, 90), MATH(D(3, 8), x=240, y=200)),
+       S("A pizza cut into 8 equal slices. You eat 3. You ate three eighths of the pizza!", PIE("pz", 100, 150, (1,) * 8, r=90, base="#F7C873", on="pizza"), SPLIT("pz", 10, on="8 equal"), SHADE("pz", 0, 1, 2, on="eat 3", seq=0.4, color="#E0483E"), MATH(D(3, 8), x=320, y=200, on="three eighths")),
        S("A chocolate bar has 6 equal pieces. You share 1 piece with a friend. That's one sixth!", EMO("🍫", 100, 310, 90), MATH(D(1, 6), x=240, y=330))),
     SC("story", "Back to the sandwich",
        S("So, were the big and small pieces halves? No! Halves must be equal.", BAR(1, 0, 190, x=320, w=500), dict(a="line", x1=700, y1=170, y2=280, color=RED)),
@@ -67,9 +67,9 @@ VIDEOS["6.2"] = [
         dict(say="I have two chocolate bars. They are exactly the same size.",
              do=[dict(a="emoji", html="🍫", x=860, y=150, size=110), T("Bar A", x=80, y=212), BAR(1, 0, 200), T("Bar B", x=80, y=352, at=0.6), BAR(1, 0, 340, at=0.6)]),
         dict(say="I cut bar A into 2 equal pieces. I eat 1 piece.",
-             do=[BAR(2, 1, 200, color="#F2B880", shade=1.6)]),
+             do=[EMO("🔪", 860, 270, 60, on="cut bar A", id="k"), MOVE("k", 0, -60, on="2 equal", dur=0.6), BAR(2, 1, 200, color="#F2B880", shade=1.6)]),
         dict(say="I cut bar B into 4 equal pieces. I eat 2 pieces.",
-             do=[BAR(4, 2, 340, color="#F2B880", shade=1.6)]),
+             do=[MOVE("k", 0, 140, on="cut bar B", dur=0.6), BAR(4, 2, 340, color="#F2B880", shade=1.6)]),
         dict(say="Did I eat more of bar A, or more of bar B? Pause the video and think.", pause="6.2-k1",
              do=[dict(a="pausecard", html="Which bar did Waddles eat more of: bar A, bar B, or the same?", at=0.2)]),
     ]),
@@ -89,9 +89,9 @@ VIDEOS["6.2"] = [
         dict(say="Now back to my chocolate. Let's put bar A on top of bar B.",
              do=[T("A", x=240, y=172), BAR(2, 1, 160, color="#F2B880", shade=0.4), T("B", x=240, y=282, at=0.4), BAR(4, 2, 270, color="#F2B880", shade=0.8, at=0.4)]),
         dict(say="Look at the parts I ate. They stop at exactly the same place. I ate the same amount of each bar!",
-             do=[dict(a="line", x1=600, y1=140, y2=360, at=1.2)]),
+             do=[dict(a="line", x1=600, y1=140, y2=360, at=1.2), RING(x=290, y=150, w=320, h=200, on="same amount", color=GREEN)]),
         dict(say="One half and two quarters are the same amount. We call them equivalent fractions.",
-             do=[MATH(f"{F(1, 2)} = {F(2, 4)}", x=380, y=390), B("equivalent = the same amount", x=80, y=480, at=2.8)]),
+             do=[MATH(f"{F(1, 2)} = {F(2, 4)}", x=380, y=390, on="One half"), B("equivalent = the same amount", x=80, y=480, on="equivalent")]),
         dict(say="Equivalent fractions look different, but they are the same amount.",
              do=[]),
         dict(say="Your turn. Two quarters is the same as which fraction? Pause the video and choose.", pause="6.2-k2",
@@ -159,6 +159,6 @@ VIDEOS["6.2"] = [
         dict(say="To find one, do the same to the top and the bottom.",
              do=[T("Do the same to **the top and the bottom**.", x=80, y=350)]),
         dict(say="Next time you share a pizza, look! Half a pizza is the same as two quarters, however you cut it.",
-             do=[dict(a="emoji", html="🍕", x=700, y=400, size=110)]),
+             do=[dict(a="emoji", html="🍕", x=400, y=420, size=90, on="pizza"), PIE("a", 600, 470, [1, 1], r=70, shade=[0], on="Half a pizza"), PIE("b", 770, 470, [1, 1, 1, 1], r=70, shade=[0, 1], on="two quarters")]),
     ]),
 ]

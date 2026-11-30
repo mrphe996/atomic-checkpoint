@@ -42,3 +42,4 @@ TILT = lambda i, deg, **k: dict(a="tilt", id=i, deg=deg, **k)                   
 POINT = lambda i, **k: dict(a="point", id=i, **k)
 GREY = "#8A94A6"
 BLOCKS = lambda i, x, y, labels, values, **k: dict(a="blocks", id=i, x=x, y=y, labels=list(labels), values=list(values), **k)   # block graph; each=[words]: column i grows as word i is said
+CELL = lambda i, r, c, **k: dict(a="ring", id=i, cell=[r, c], **k)   # ring round one cell of table i (row r of the body, -1 = the header; column c)

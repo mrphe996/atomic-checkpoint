@@ -1,0 +1,102 @@
+# -*- coding: utf-8 -*-
+"""Stage 4 · Unit 12 lesson videos (Camday's own script, spoken by Polly). Helpers and layout rules: prim.py.
+BOX draws a cuboid from 12 solid edges: front face at (x, y, w, h), back face shifted by (d, -d)."""
+from maths_video.prim import *
+
+INK = "#1F2A44"
+def BOX(x, y, w, h, d=50, **k):
+    L = lambda x1, y1, x2, y2: dict(a="line", x1=x1, y1=y1, x2=x2, y2=y2, color=INK, solid=True, **k)
+    f = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
+    b = [(px + d, py - d) for px, py in f]
+    return [L(*f[i], *f[(i + 1) % 4]) for i in range(4)] + [L(*b[i], *b[(i + 1) % 4]) for i in range(4)] + [L(*f[i], *b[i]) for i in range(4)]
+CROSS6 = [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]]
+VIDEOS = {}
+
+VIDEOS["12.1"] = [
+    SC("story", "Packing a lunch box",
+       S("Your lunch box is a cuboid. Your drink can is a cylinder. And your orange is a sphere.", EMO("🍱", 100, 190, 80, on="lunch box"), T("cuboid", x=110, y=290, on="cuboid"), EMO("🥫", 360, 190, 80, on="drink can"), T("cylinder", x=360, y=290, on="cylinder"), EMO("🍊", 620, 190, 80, id="o", on="orange"), T("sphere", x=630, y=290, on="sphere")),
+       S("Which one can roll? The orange, or the lunch box? Pause the video and choose.", pause="12.1-k1", do=[PAUSE("Which can roll: the orange (sphere), or the lunch box?")])),
+    SC("recall", "2D shapes",
+       S("Let's remember. A square has 4 equal sides.", POLY("s", [[0, 0], [3, 0], [3, 3], [0, 3]], 640, 170, scale=50, each=["4", "equal", "sides."]), T("square: **4** equal sides", x=80, y=200, on="A square")),
+       S("Quick question. How many sides does a rectangle have?", T("Sides on a rectangle?", x=80, y=300, id="q", on="rectangle"), wait=4),
+       S("4!", TICK("q"), B("4", x=440, y=292, color=GREEN))),
+    SC("idea", "Faces, edges and vertices",
+       S("A face is a flat or curved surface. An edge is where two faces meet. A vertex is a corner. We say one vertex, two vertices.", *BOX(560, 260, 240, 150, d=70, on="face"), dict(a="bar", n=1, k=1, x=560, y=260, w=240, h=150, color="#DCE8FB", shade=0.1, on="flat or curved"), T("**face**: a surface", x=80, y=190, on="A face"), RING(x=550, y=395, w=260, h=30, on="An edge", color=BLUE), T("**edge**: where faces meet", x=80, y=260, color=BLUE, on="An edge"), RING(x=785, y=395, w=30, h=30, on="A vertex", color=RED), T("**vertex**: a corner", x=80, y=330, color=RED, on="A vertex")),
+       S("A cuboid has 6 faces, 12 edges, and 8 vertices.", T("cuboid: **6** faces · **12** edges · **8** vertices", x=80, y=440, on="6 faces")),
+       S("Your turn. How many faces does a cuboid have? Pause the video and choose.", pause="12.1-k2", do=[PAUSE("How many faces does a cuboid have?")]),
+       S("6! Front and back, top and bottom, and two sides.", EMO("1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣", 80, 500, 40, at=0.2, seq=0.2))),
+    SC("idea", "Common 3D shapes",
+       S("Here are some common 3D shapes. A cube and a cuboid both have 6 faces, 12 edges and 8 vertices.", TABLE(["Shape", "Faces", "Edges", "Vertices"], [["cube 🧊", "6", "12", "8"], ["cuboid 📦", "6", "12", "8"], ["square-based pyramid", "5", "8", "5"], ["triangular prism", "5", "9", "6"], ["cylinder 🥫", "3", "2", "0"], ["sphere ⚽", "1", "0", "0"]], "t", x=80, y=140), ROW("t", 0, on="A cube"), ROW("t", 1, on="a cuboid"), ROW("t", 2, on="6 faces"), ROW("t", 3, on="12 edges"), ROW("t", 4, on="8 vertices"), ROW("t", 5, on="8 vertices")),
+       S("Shapes with flat faces can stack. Shapes with curved faces can roll!", EMO("📦", 880, 160, 50, id="a", on="stack"), EMO("📦", 880, 210, 50, on="stack"), EMO("⚽", 880, 330, 60, id="b", on="roll"), MOVE("b", 0, 0, rot=360, on="roll", dur=1))),
+    SC("ido", "Watch me: a pyramid",
+       S("Watch me count the faces of a square-based pyramid. It has 1 square base. And 4 triangles around the sides. That's 5 faces.", EMO("🔺", 100, 190, 90, on="pyramid"), POLY("b", [[0, 0], [3, 0], [3, 3], [0, 3]], 300, 200, scale=40, on="square base"), POLY("t1", [[0, 3], [3, 3], [1.5, 0]], 480, 200, scale=40, on="4 triangles"), POLY("t2", [[0, 3], [3, 3], [1.5, 0]], 620, 200, scale=40, on="4 triangles"), POLY("t3", [[0, 3], [3, 3], [1.5, 0]], 760, 200, scale=40, on="around the"), POLY("t4", [[0, 3], [3, 3], [1.5, 0]], 900, 200, scale=40, on="sides"), MATH("1 + 4 = 5 faces", x=80, y=380, color=GREEN, on="That's 5")),
+       S("And a triangular prism has 3 edges on each end, and 3 joining them. 9 edges!", MATH("3 + 3 + 3 = 9 edges", x=80, y=460, on="3 edges"))),
+    SC("wedo", "Together: which can roll?",
+       S("Let's sort these together. A cube, a sphere and a cylinder. Which ones can roll? Think with me.", EMO("🧊", 100, 220, 80, on="A cube"), EMO("⚽", 330, 220, 80, id="s", on="a sphere"), EMO("🥫", 560, 220, 80, id="c", on="a cylinder"), wait=4),
+       S("The sphere and the cylinder! They have curved faces.", MOVE("s", 0, 0, rot=360, on="sphere", dur=1), MOVE("c", 0, 0, rot=90, on="cylinder", dur=1), T("curved faces → **roll**", x=330, y=360, color=GREEN, on="curved"))),
+    SC("youtry", "Your turn",
+       S("Your turn. How many faces does a square-based pyramid have? Pause the video and choose.", pause="12.1-k3", do=[PAUSE("How many faces does a square-based pyramid have?")]),
+       S("5.", B("5", x=80, y=190, color=GREEN)),
+       S("One more. How many edges does a cuboid have? Pause here if you need more time.", *BOX(560, 300, 220, 140, d=60, on="cuboid"), T("edges on a cuboid?", x=80, y=300, id="q", on="edges"), wait=10),
+       S("12! 4 on the front, 4 on the back, and 4 joining them.", TICK("q"), B("12", x=440, y=292, color=GREEN), RING(x=550, y=290, w=240, h=160, on="4 on the front", out=1), RING(x=610, y=230, w=240, h=160, on="4 on the back", color=BLUE, out=1))),
+    SC("error", "Spot the mistake",
+       S("Kiko counted the faces on a cube. He said 12. Can you spot the mistake?", *BOX(600, 300, 160, 160, d=60, on="cube"), T("cube: 12 faces", x=80, y=200, id="bad", on="He said"), wait=4),
+       S("12 is the number of edges! The cube has 6 faces. A face is a surface, an edge is a line, and a vertex is a corner.", CROSS("bad", on="number of edges"), T("12 = **edges**", x=80, y=270, color=BLUE, on="number of edges"), T("cube: **6** faces", x=80, y=340, color=GREEN, on="6 faces")),
+       S("Remember: face is a surface, edge is a line, vertex is a corner.", T("face = surface · edge = line · vertex = corner", x=80, y=410, color=RED)),
+       S("Quick check. How many faces does a cube have? Pause the video and choose.", pause="12.1-k4", do=[PAUSE("Quick check: how many faces does a cube have?")]),
+       S("6!", B("6", x=80, y=480, color=GREEN))),
+    SC("life", "In real life",
+       S("Boxes are cuboids, so they stack neatly in a lorry.", EMO("🚚", 100, 190, 80, id="tr", on="lorry"), EMO("📦📦📦", 260, 200, 50, on="Boxes", seq=0.2), MOVE("tr", 60, 0, on="lorry", dur=1)),
+       S("And cans are cylinders. They're strong, and easy to hold.", EMO("🥫🥫", 100, 320, 70, on="cans", seq=0.3))),
+    SC("story", "Back to the lunch box",
+       S("So the orange, a sphere, can roll. The lunch box, a cuboid, stacks neatly.", EMO("🍊", 100, 200, 70, id="o", on="orange"), MOVE("o", 240, 0, rot=360, on="can roll", dur=1.2), EMO("🍱", 600, 180, 70, on="lunch box"), EMO("🍱", 600, 240, 70, on="stacks")),
+       S("Time to eat!", EMO("😋", 100, 380, 70, id="y"), MOVE("y", 0, -20, at=0.1, dur=0.4))),
+    SC("summary", "Remember",
+       S("Let's remember. Faces, edges and vertices.", T("**Face**, **edge**, **vertex**.", x=80, y=180)),
+       S("A cube and a cuboid have 6 faces, 12 edges and 8 vertices.", T("Cube, cuboid: **6**, **12**, **8**.", x=80, y=250)),
+       S("Curved faces roll. Flat faces stack.", T("Curved faces **roll** · flat faces **stack**.", x=80, y=320))),
+]
+
+VIDEOS["12.2"] = [
+    SC("story", "Gift box",
+       S("A gift box comes flat in the post. You fold it up along the lines, and it makes a cube!", EMO("🎁", 100, 190, 80, on="gift box"), CELLS(4, 3, 300, 160, size=80, cells=CROSS6, on="flat"), *BOX(720, 260, 130, 130, d=50, on="makes a cube")),
+       S("How many squares did the flat shape have? Pause the video and choose.", pause="12.2-k1", do=[PAUSE("How many squares are in the flat box?")])),
+    SC("recall", "Faces",
+       S("Let's remember. A cube has 6 square faces.", *BOX(620, 300, 160, 160, d=60, on="cube"), T("cube: **6** square faces", x=80, y=200, on="6 square")),
+       S("Quick question. How many faces does a cube have?", T("Faces on a cube?", x=80, y=290, id="q", on="How many"), wait=4),
+       S("6!", TICK("q"), B("6", x=400, y=282, color=GREEN))),
+    SC("idea", "Nets",
+       S("A net is a flat shape that folds up to make a 3D shape. Each face of the 3D shape is one part of the net.", T("**net**: flat → folds into 3D", x=80, y=180, on="A net"), CELLS(4, 3, 400, 180, size=90, cells=CROSS6, on="flat shape")),
+       S("This cross shape of 6 squares folds into a cube. The middle square is the base. The 4 around it fold up, and the last one is the lid!", EMO("1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣", 80, 260, 36, on="6 squares", seq=0.15), RING(x=490, y=270, w=90, h=90, on="the base", color=GREEN), RING(x=395, y=175, w=380, h=280, on="fold up", color=BLUE, out=1.5), RING(x=670, y=270, w=90, h=90, on="the lid", color=RED)),
+       S("Your turn. The cross of 6 squares folds into… a cube, or a pyramid? Pause the video and choose.", pause="12.2-k2", do=[PAUSE("A cross of 6 squares folds into… a cube or a pyramid?")]),
+       S("A cube!", B("a cube", x=80, y=360, color=GREEN))),
+    SC("idea", "Nets of other shapes",
+       S("Other shapes have nets too. A cuboid's net has 6 rectangles, in 3 matching pairs. A square-based pyramid has 1 square and 4 triangles. A triangular prism has 2 triangles and 3 rectangles.", TABLE(["3D shape", "The net has"], [["cuboid", "6 rectangles (3 pairs)"], ["square-based pyramid", "1 square + 4 triangles"], ["triangular prism", "2 triangles + 3 rectangles"]], "t", x=80, y=160), ROW("t", 0, on="cuboid's net"), ROW("t", 1, on="pyramid"), ROW("t", 2, on="prism")),
+       S("But not every shape works. 6 squares in a straight line won't fold into a cube!", CELLS(6, 1, 80, 400, size=70, on="straight line"), T("✗ won't fold", x=540, y=420, color=RED, on="won't fold"))),
+    SC("ido", "Watch me: check a net",
+       S("Watch me check this net. A row of 4 squares, with one above, and one below. 4 go around the cube. One is the top, and one is the bottom. Yes, it works!", CELLS(4, 3, 300, 180, size=90, cells=[[0, 1], [1, 1], [2, 1], [3, 1], [1, 0], [1, 2]], on="row of 4"), RING(x=295, y=265, w=370, h=100, on="go around", color=BLUE, out=1.5), RING(x=385, y=175, w=100, h=100, on="the top", color=GREEN, out=1.5), RING(x=385, y=355, w=100, h=100, on="the bottom", color=GREEN, out=1.5), B("✓ yes", x=760, y=280, color=GREEN, on="it works"))),
+    SC("wedo", "Together: a prism net",
+       S("Let's count the faces in a triangular prism net together. 2 triangles for the ends, and 3 rectangles. How many altogether? Think with me.", CELLS(3, 1, 300, 260, size=100, on="3 rectangles"), POLY("a", [[0, 2], [2.5, 2], [1.25, 0]], 300, 175, scale=40, on="2 triangles"), POLY("b", [[0, 0], [2.5, 0], [1.25, 2]], 300, 365, scale=40, on="for the ends"), wait=4),
+       S("5 faces!", MATH("2 + 3 = 5", x=80, y=200, color=GREEN))),
+    SC("youtry", "Your turn",
+       S("Your turn. Can 6 squares in a straight line make a cube net? Pause the video and choose.", pause="12.2-k3", do=[PAUSE("6 squares in a straight line – a cube net?")]),
+       S("No! The ends would overlap when you fold it.", B("no", x=80, y=190, color=GREEN), CELLS(6, 1, 80, 300, size=70, at=0.3)),
+       S("One more. How many shapes are in the net of a square-based pyramid? Pause here if you need more time.", T("pyramid net: how many shapes?", x=80, y=420, id="q", on="square-based pyramid"), wait=10),
+       S("5! 1 square and 4 triangles.", TICK("q"), B("5", x=560, y=412, color=GREEN))),
+    SC("error", "Spot the mistake",
+       S("Kiko said: any 6 squares make a cube. He drew 6 squares in a 2 by 3 rectangle. Can you spot the mistake?", CELLS(3, 2, 560, 220, size=90, on="2 by 3"), T("any 6 squares → a cube", x=80, y=200, id="bad", on="any 6 squares"), wait=4),
+       S("Imagine folding it. The faces land on top of each other, and some sides are left open. It doesn't make a cube!", CROSS("bad", on="Imagine folding"), T("faces **overlap** – no cube", x=80, y=280, color=GREEN, on="land on top")),
+       S("Remember: imagine folding. Faces must not overlap.", T("Imagine **folding** – no overlaps.", x=80, y=360, color=RED)),
+       S("Quick check. How many faces are in a triangular prism net? Pause the video and choose.", pause="12.2-k4", do=[PAUSE("Quick check: how many faces in a triangular prism net?")]),
+       S("5!", B("5", x=80, y=440, color=GREEN))),
+    SC("life", "In real life",
+       S("Cereal boxes, pizza boxes and gift boxes are printed flat, as nets. Then they're folded up.", EMO("🥣🍕🎁", 100, 190, 70, each=["Cereal", "pizza", "gift"]), T("printed flat → folded", x=360, y=210, on="printed flat")),
+       S("Try opening a box at home, and see its net!", EMO("📦", 100, 320, 80, id="b", on="opening"), MOVE("b", 0, 0, rot=20, on="see its net", dur=0.6))),
+    SC("story", "Back to the gift box",
+       S("So the flat gift box had 6 squares. It's a cube net!", CELLS(4, 3, 300, 160, size=80, cells=CROSS6, at=0.1), EMO("1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣", 80, 420, 40, on="6 squares", seq=0.15), B("6", x=80, y=200, color=GREEN, on="6 squares")),
+       S("Fold, fold, fold… a present!", *BOX(720, 260, 130, 130, d=50, at=0.4), EMO("🎀", 760, 180, 60, on="present"))),
+    SC("summary", "Remember",
+       S("Let's remember. A net folds into a 3D shape.", T("A **net** folds into a 3D shape.", x=80, y=180)),
+       S("Count the faces, and match their shapes.", T("Count and **match** the faces.", x=80, y=250)),
+       S("Imagine folding to check.", T("Imagine **folding** to check.", x=80, y=320))),
+]
