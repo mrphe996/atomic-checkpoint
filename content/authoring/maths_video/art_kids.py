@@ -211,6 +211,31 @@ def drip(art_id, **k):
     return PA(art_id, ["d0", "d1", "d2"], [{"transform": "translateY(0)", "opacity": 1}, {"transform": "translateY(80px)", "opacity": 0}], 0.7, rep=4, stag=0.2, fill="none", nopoint=True, **k)
 
 
+def race():
+    """two lanes: car A (cA, top) and car B (cB, bottom) at the start line; push arrows pA (small) and pB (big) to SHOW; a finish flag"""
+    lane = lambda y: f'<rect x="10" y="{y}" width="460" height="90" rx="10" fill="#E6E9EF" stroke="{INK}" stroke-width="3"/><path d="M40 {y + 45} H450" stroke="#fff" stroke-width="4" stroke-dasharray="18 14"/>'
+    arr = lambda p, y, w: f'<g data-p="{p}" data-o="100% 50%"><path d="M{60 - w} {y} H52 M42 {y - 10} L54 {y} L42 {y + 10}" stroke="{INK}" stroke-width="{3 + w / 12:.0f}" fill="none" stroke-linecap="round"/></g>'
+    return svgv("0 0 480 330", f'''{lane(40)}{lane(190)}<path d="M450 30 V290" stroke="{INK}" stroke-width="3"/><text x="462" y="28" font-size="34" text-anchor="middle">🏁</text>
+      <g data-p="cA"><text x="70" y="104" font-size="54">🚗</text></g><g data-p="cB"><text x="70" y="254" font-size="54">🚙</text></g>{arr("pA", 85, 24)}{arr("pB", 235, 50)}
+      {label(30, 30, "gentle", size=18, anchor="start")}{label(30, 182, "big", size=18, anchor="start")}''')
+
+
+def drive(art_id, p, dx, dur=1.2, **k):
+    from maths_video.prim import PA
+    return PA(art_id, p, [{"transform": "translateX(0)"}, {"transform": f"translateX({dx}px)"}], dur, fill="both", ease="ease-out", **k)
+
+
+def kick_turn():
+    """a ball (ball) rolls right, a side push (side, an arrow from below) turns it up and away; a dashed old path (old)"""
+    return svgv("0 0 480 330", f'''<rect x="0" y="0" width="480" height="330" rx="20" fill="#CFEBC5"/>
+      <g data-p="old"><path d="M60 250 H440" stroke="#7DA06F" stroke-width="4" stroke-dasharray="10 10"/></g>
+      <g data-p="side"><path d="M250 320 V275 M240 287 L250 275 L260 287" stroke="{INK}" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+      <g data-p="ball" data-o="50% 50%"><text x="60" y="270" font-size="48" text-anchor="middle">⚽</text></g>''')
+
+
+ROLL_TURN = [{"transform": "translate(0,0) rotate(0deg)"}, {"transform": "translate(190px,0) rotate(360deg)", "offset": .5}, {"transform": "translate(330px,-190px) rotate(720deg)"}]
+
+
 if __name__ == "__main__":   # self-check: every item lands inside its box
     its, bins = [("🐶", 0), ("🪨", 1), ("🌳", 0), ("🧸", 1), ("🐦", 0)], ["alive", "not alive"]
     for a, (x, (_, b)) in zip(sort_go("s", its, bins), zip(_items_x(5), its)):

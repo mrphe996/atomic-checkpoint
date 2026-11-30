@@ -148684,526 +148684,10 @@
    "burned": true
   },
   "5.6": {
-   "src": "media/mv/sc4/5-6.mp4",
+   "src": "media/mv/sc4/5-6.mp4?v=4629858",
    "poster": "media/mv/sc4/5-6_poster.jpg",
    "srt": "media/mv/sc4/5-6.srt",
-   "dur": 88.32,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     1.65,
-     "I'm Captain Shelly."
-    ],
-    [
-     2.52,
-     "Stage 4 Science."
-    ],
-    [
-     3.25,
-     "Lesson 5.6: Investigating shadows."
-    ],
-    [
-     5.6,
-     "At break time, the children play shadow tag."
-    ],
-    [
-     7.4,
-     "You must step on someone's shadow!"
-    ],
-    [
-     9.33,
-     "Where do shadows come from?"
-    ],
-    [
-     10.54,
-     "Let's find out."
-    ],
-    [
-     11.75,
-     "Let's remember."
-    ],
-    [
-     12.36,
-     "The Earth spins."
-    ],
-    [
-     13.01,
-     "The side facing the Sun has day."
-    ],
-    [
-     14.86,
-     "Quick question."
-    ],
-    [
-     15.59,
-     "How long is one spin?"
-    ],
-    [
-     20.15,
-     "24 hours!"
-    ],
-    [
-     22.03,
-     "Your turn."
-    ],
-    [
-     22.45,
-     "How is a shadow made?"
-    ],
-    [
-     23.32,
-     "Pause the video and choose."
-    ],
-    [
-     25.83,
-     "Something blocks the light!"
-    ],
-    [
-     27.65,
-     "Light travels in straight lines."
-    ],
-    [
-     28.98,
-     "Your body is opaque."
-    ],
-    [
-     29.8,
-     "It blocks the sunlight."
-    ],
-    [
-     30.75,
-     "Behind you is a dark patch with no light."
-    ],
-    [
-     32.45,
-     "That is your shadow!"
-    ],
-    [
-     33.82,
-     "In the morning, the Sun is low, and shadows are long."
-    ],
-    [
-     35.96,
-     "In the evening, the Sun is low again, and shadows are long again."
-    ],
-    [
-     39.14,
-     "Watch me measure a stick's shadow."
-    ],
-    [
-     40.59,
-     "At 9 o'clock it is long."
-    ],
-    [
-     41.62,
-     "At 3 o'clock it is long again, pointing the other way!"
-    ],
-    [
-     44.47,
-     "Let's think together."
-    ],
-    [
-     45.31,
-     "The Sun is low in the sky."
-    ],
-    [
-     46.34,
-     "Will your shadow be long, or short?"
-    ],
-    [
-     47.72,
-     "Think with me."
-    ],
-    [
-     51.83,
-     "Long!"
-    ],
-    [
-     53.11,
-     "Your turn."
-    ],
-    [
-     53.54,
-     "At what time of day is your shadow shortest?"
-    ],
-    [
-     55.43,
-     "Pause the video and choose."
-    ],
-    [
-     57.99,
-     "Midday, when the Sun is highest!"
-    ],
-    [
-     60.07,
-     "Kiko said: clear glass makes a dark shadow."
-    ],
-    [
-     61.9,
-     "Can you spot the mistake?"
-    ],
-    [
-     66.52,
-     "Clear glass is transparent."
-    ],
-    [
-     67.6,
-     "Light goes through it, so it makes almost no shadow."
-    ],
-    [
-     69.68,
-     "Opaque things make dark shadows!"
-    ],
-    [
-     71.51,
-     "A sundial uses a shadow to tell the time!"
-    ],
-    [
-     73.93,
-     "So in shadow tag, every shadow is made by a body blocking the sunlight!"
-    ],
-    [
-     77.39,
-     "Let's remember."
-    ],
-    [
-     77.99,
-     "A shadow forms when an opaque object blocks light."
-    ],
-    [
-     80.54,
-     "Shadows are long in the morning and evening, and shortest at midday."
-    ],
-    [
-     83.98,
-     "Well done, shining star! Now practise lesson 5.6 on Camday."
-    ]
-   ],
-   "times": {
-    "v56a": 24.78,
-    "v56b": 56.94
-   },
-   "chapters": [
-    [
-     5.35,
-     "Shadow tag"
-    ],
-    [
-     11.5,
-     "Day and night"
-    ],
-    [
-     21.78,
-     "Making a shadow"
-    ],
-    [
-     33.57,
-     "Shadows change"
-    ],
-    [
-     38.89,
-     "Watch me"
-    ],
-    [
-     44.22,
-     "Together"
-    ],
-    [
-     52.86,
-     "Your turn"
-    ],
-    [
-     59.82,
-     "Spot the mistake"
-    ],
-    [
-     71.26,
-     "In real life"
-    ],
-    [
-     73.68,
-     "Back to shadow tag"
-    ],
-    [
-     77.14,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "6.1": {
-   "src": "media/mv/sc4/6-1.mp4",
-   "poster": "media/mv/sc4/6-1_poster.jpg",
-   "srt": "media/mv/sc4/6-1.srt",
-   "dur": 88.64,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     1.65,
-     "I'm Captain Shelly."
-    ],
-    [
-     2.51,
-     "Stage 4 Science."
-    ],
-    [
-     3.24,
-     "Lesson 6.1: Which materials conduct electricity?"
-    ],
-    [
-     6.23,
-     "Camping!"
-    ],
-    [
-     6.56,
-     "Zara builds a lamp for her tent with a battery, wires and a bulb."
-    ],
-    [
-     9.27,
-     "But the bulb stays dark."
-    ],
-    [
-     10.82,
-     "How can she make it light up?"
-    ],
-    [
-     12.04,
-     "Let's find out."
-    ],
-    [
-     13.23,
-     "Let's remember."
-    ],
-    [
-     13.89,
-     "A shadow forms when something blocks light."
-    ],
-    [
-     16.33,
-     "Quick question."
-    ],
-    [
-     17.01,
-     "When is your shadow shortest?"
-    ],
-    [
-     21.88,
-     "At midday!"
-    ],
-    [
-     23.44,
-     "Join the battery, wires and bulb in a loop."
-    ],
-    [
-     25.21,
-     "Electricity flows round the loop."
-    ],
-    [
-     26.57,
-     "This is a circuit."
-    ],
-    [
-     27.86,
-     "Your turn."
-    ],
-    [
-     28.26,
-     "What must a circuit be like for the bulb to light?"
-    ],
-    [
-     30.26,
-     "Pause the video and choose."
-    ],
-    [
-     32.74,
-     "A complete loop with no gaps!"
-    ],
-    [
-     34.93,
-     "Some materials let electricity flow through them."
-    ],
-    [
-     37.07,
-     "They are conductors."
-    ],
-    [
-     37.94,
-     "Others do not."
-    ],
-    [
-     38.55,
-     "They are insulators."
-    ],
-    [
-     39.97,
-     "Watch me test things by putting them in a gap in my circuit."
-    ],
-    [
-     42.31,
-     "A paper clip: the bulb lights!"
-    ],
-    [
-     43.49,
-     "A rubber: the bulb stays dark."
-    ],
-    [
-     45.21,
-     "Let's think together."
-    ],
-    [
-     46.05,
-     "A coin in the gap makes the bulb light."
-    ],
-    [
-     47.62,
-     "Is the coin a conductor, or an insulator?"
-    ],
-    [
-     49.26,
-     "Think with me."
-    ],
-    [
-     53.37,
-     "A conductor!"
-    ],
-    [
-     54.69,
-     "Your turn."
-    ],
-    [
-     55.12,
-     "Wood, plastic, or metal."
-    ],
-    [
-     56.15,
-     "Which material is a conductor?"
-    ],
-    [
-     57.44,
-     "Pause the video and choose."
-    ],
-    [
-     60.0,
-     "Metal!"
-    ],
-    [
-     61.17,
-     "Kiko said: the bulb will light, even with a gap in the circuit."
-    ],
-    [
-     63.62,
-     "Can you spot the mistake?"
-    ],
-    [
-     68.15,
-     "A gap stops the flow."
-    ],
-    [
-     69.05,
-     "The loop must be complete!"
-    ],
-    [
-     70.72,
-     "Wires inside our homes are made of copper, a metal that conducts electricity very well."
-    ],
-    [
-     74.95,
-     "Zara found a loose wire."
-    ],
-    [
-     75.97,
-     "She joined it up, and the loop was complete."
-    ],
-    [
-     77.84,
-     "Light!"
-    ],
-    [
-     78.65,
-     "Let's remember."
-    ],
-    [
-     79.29,
-     "A circuit must be a complete loop."
-    ],
-    [
-     81.29,
-     "Conductors let electricity through."
-    ],
-    [
-     82.92,
-     "Insulators do not."
-    ],
-    [
-     84.3,
-     "Well done, shining star! Now practise lesson 6.1 on Camday."
-    ]
-   ],
-   "times": {
-    "v61a": 31.69,
-    "v61b": 58.95
-   },
-   "chapters": [
-    [
-     5.98,
-     "A dark tent"
-    ],
-    [
-     12.98,
-     "Shadows"
-    ],
-    [
-     23.2,
-     "A complete circuit"
-    ],
-    [
-     34.68,
-     "Conductors and insulators"
-    ],
-    [
-     39.72,
-     "Watch me"
-    ],
-    [
-     44.96,
-     "Together"
-    ],
-    [
-     54.44,
-     "Your turn"
-    ],
-    [
-     60.92,
-     "Spot the mistake"
-    ],
-    [
-     70.47,
-     "In real life"
-    ],
-    [
-     74.7,
-     "Back to the tent"
-    ],
-    [
-     78.39,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "6.2": {
-   "src": "media/mv/sc4/6-2.mp4",
-   "poster": "media/mv/sc4/6-2_poster.jpg",
-   "srt": "media/mv/sc4/6-2.srt",
-   "dur": 90.36,
+   "dur": 88.76,
    "captions": [
     [
      0.6,
@@ -149214,249 +148698,769 @@
      "I'm Captain Shelly."
     ],
     [
+     2.49,
+     "Stage 4 Science."
+    ],
+    [
+     3.21,
+     "Lesson 5.6: Investigating shadows."
+    ],
+    [
+     5.54,
+     "At break time, the children play shadow tag."
+    ],
+    [
+     7.38,
+     "You must step on someone's shadow!"
+    ],
+    [
+     9.36,
+     "Where do shadows come from?"
+    ],
+    [
+     10.57,
+     "Let's find out."
+    ],
+    [
+     11.8,
+     "Let's remember."
+    ],
+    [
+     12.42,
+     "The Earth spins."
+    ],
+    [
+     13.09,
+     "The side facing the Sun has day."
+    ],
+    [
+     14.98,
+     "Quick question."
+    ],
+    [
+     15.74,
+     "How long is one spin?"
+    ],
+    [
+     20.35,
+     "24 hours!"
+    ],
+    [
+     22.04,
+     "Your turn."
+    ],
+    [
+     22.46,
+     "How is a shadow made?"
+    ],
+    [
+     23.34,
+     "Pause the video and choose."
+    ],
+    [
+     25.86,
+     "Something blocks the light!"
+    ],
+    [
+     27.96,
+     "Light travels in straight lines."
+    ],
+    [
+     29.26,
+     "Your body is opaque."
+    ],
+    [
+     30.08,
+     "It blocks the sunlight."
+    ],
+    [
+     31.02,
+     "Behind you is a dark patch with no light."
+    ],
+    [
+     32.69,
+     "That is your shadow!"
+    ],
+    [
+     34.06,
+     "In the morning, the Sun is low, and shadows are long."
+    ],
+    [
+     36.14,
+     "In the evening, the Sun is low again, and shadows are long again."
+    ],
+    [
+     39.23,
+     "Watch me measure a stick's shadow."
+    ],
+    [
+     40.66,
+     "At 9 o'clock it is long."
+    ],
+    [
+     41.66,
+     "At 3 o'clock it is long again, pointing the other way!"
+    ],
+    [
+     44.47,
+     "Let's think together."
+    ],
+    [
+     45.34,
+     "The Sun is low in the sky."
+    ],
+    [
+     46.4,
+     "Will your shadow be long, or short?"
+    ],
+    [
+     47.84,
+     "Think with me."
+    ],
+    [
+     51.97,
+     "Long!"
+    ],
+    [
+     53.22,
+     "Your turn."
+    ],
+    [
+     53.64,
+     "At what time of day is your shadow shortest?"
+    ],
+    [
+     55.46,
+     "Pause the video and choose."
+    ],
+    [
+     57.98,
+     "Midday, when the Sun is highest!"
+    ],
+    [
+     60.26,
+     "Kiko said: clear glass makes a dark shadow."
+    ],
+    [
+     62.09,
+     "Can you spot the mistake?"
+    ],
+    [
+     66.71,
+     "Clear glass is transparent."
+    ],
+    [
+     67.83,
+     "Light goes through it, so it makes almost no shadow."
+    ],
+    [
+     70.0,
+     "Opaque things make dark shadows!"
+    ],
+    [
+     71.88,
+     "A sundial uses a shadow to tell the time!"
+    ],
+    [
+     74.27,
+     "So in shadow tag, every shadow is made by a body blocking the sunlight!"
+    ],
+    [
+     77.75,
+     "Let's remember."
+    ],
+    [
+     78.38,
+     "A shadow forms when an opaque object blocks light."
+    ],
+    [
+     81.02,
+     "Shadows are long in the morning and evening, and shortest at midday."
+    ],
+    [
+     84.45,
+     "Well done, shining star! Now practise lesson 5.6 on Camday."
+    ]
+   ],
+   "times": {
+    "v56a": 24.81,
+    "v56b": 56.93
+   },
+   "chapters": [
+    [
+     5.29,
+     "Shadow tag"
+    ],
+    [
+     11.55,
+     "Day and night"
+    ],
+    [
+     21.8,
+     "Making a shadow"
+    ],
+    [
+     33.81,
+     "Shadows change"
+    ],
+    [
+     38.98,
+     "Watch me"
+    ],
+    [
+     44.22,
+     "Together"
+    ],
+    [
+     52.97,
+     "Your turn"
+    ],
+    [
+     60.01,
+     "Spot the mistake"
+    ],
+    [
+     71.63,
+     "In real life"
+    ],
+    [
+     74.02,
+     "Back to shadow tag"
+    ],
+    [
+     77.5,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.1": {
+   "src": "media/mv/sc4/6-1.mp4?v=5354119",
+   "poster": "media/mv/sc4/6-1_poster.jpg",
+   "srt": "media/mv/sc4/6-1.srt",
+   "dur": 89.48,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.66,
+     "I'm Captain Shelly."
+    ],
+    [
+     2.54,
+     "Stage 4 Science."
+    ],
+    [
+     3.28,
+     "Lesson 6.1: Which materials conduct electricity?"
+    ],
+    [
+     6.3,
+     "Camping!"
+    ],
+    [
+     6.63,
+     "Zara builds a lamp for her tent with a battery, wires and a bulb."
+    ],
+    [
+     9.32,
+     "But the bulb stays dark."
+    ],
+    [
+     10.86,
+     "How can she make it light up?"
+    ],
+    [
+     12.15,
+     "Let's find out."
+    ],
+    [
+     13.36,
+     "Let's remember."
+    ],
+    [
+     14.0,
+     "A shadow forms when something blocks light."
+    ],
+    [
+     16.37,
+     "Quick question."
+    ],
+    [
+     17.05,
+     "When is your shadow shortest?"
+    ],
+    [
+     21.92,
+     "At midday!"
+    ],
+    [
+     23.37,
+     "Join the battery, wires and bulb in a loop."
+    ],
+    [
+     25.16,
+     "Electricity flows round the loop."
+    ],
+    [
+     26.54,
+     "This is a circuit."
+    ],
+    [
+     27.84,
+     "Your turn."
+    ],
+    [
+     28.26,
+     "What must a circuit be like for the bulb to light?"
+    ],
+    [
+     30.35,
+     "Pause the video and choose."
+    ],
+    [
+     32.88,
+     "A complete loop with no gaps!"
+    ],
+    [
+     35.0,
+     "Some materials let electricity flow through them."
+    ],
+    [
+     37.14,
+     "They are conductors."
+    ],
+    [
+     38.02,
+     "Others do not."
+    ],
+    [
+     38.64,
+     "They are insulators."
+    ],
+    [
+     40.06,
+     "Watch me test things by putting them in a gap in my circuit."
+    ],
+    [
+     42.48,
+     "A paper clip: the bulb lights!"
+    ],
+    [
+     43.69,
+     "A rubber: the bulb stays dark."
+    ],
+    [
+     45.45,
+     "Let's think together."
+    ],
+    [
+     46.32,
+     "A coin in the gap makes the bulb light."
+    ],
+    [
+     47.92,
+     "Is the coin a conductor, or an insulator?"
+    ],
+    [
+     49.61,
+     "Think with me."
+    ],
+    [
+     53.73,
+     "A conductor!"
+    ],
+    [
+     55.55,
+     "Your turn."
+    ],
+    [
+     55.98,
+     "Wood, plastic, or metal."
+    ],
+    [
+     57.01,
+     "Which material is a conductor?"
+    ],
+    [
+     58.3,
+     "Pause the video and choose."
+    ],
+    [
+     60.86,
+     "Metal!"
+    ],
+    [
+     62.01,
+     "Kiko said: the bulb will light, even with a gap in the circuit."
+    ],
+    [
+     64.57,
+     "Can you spot the mistake?"
+    ],
+    [
+     69.14,
+     "A gap stops the flow."
+    ],
+    [
+     70.02,
+     "The loop must be complete!"
+    ],
+    [
+     71.66,
+     "Wires inside our homes are made of copper, a metal that conducts electricity very well."
+    ],
+    [
+     75.91,
+     "Zara found a loose wire."
+    ],
+    [
+     76.9,
+     "She joined it up, and the loop was complete."
+    ],
+    [
+     78.72,
+     "Light!"
+    ],
+    [
+     79.52,
+     "Let's remember."
+    ],
+    [
+     80.17,
+     "A circuit must be a complete loop."
+    ],
+    [
+     82.19,
+     "Conductors let electricity through."
+    ],
+    [
+     83.8,
+     "Insulators do not."
+    ],
+    [
+     85.18,
+     "Well done, shining star! Now practise lesson 6.1 on Camday."
+    ]
+   ],
+   "times": {
+    "v61a": 31.83,
+    "v61b": 59.81
+   },
+   "chapters": [
+    [
+     6.05,
+     "A dark tent"
+    ],
+    [
+     10.61,
+     "Why?"
+    ],
+    [
+     13.11,
+     "Shadows"
+    ],
+    [
+     23.12,
+     "A complete circuit"
+    ],
+    [
+     34.75,
+     "Conductors and insulators"
+    ],
+    [
+     39.81,
+     "Watch me"
+    ],
+    [
+     45.2,
+     "Together"
+    ],
+    [
+     55.3,
+     "Your turn"
+    ],
+    [
+     61.76,
+     "Spot the mistake"
+    ],
+    [
+     71.41,
+     "In real life"
+    ],
+    [
+     75.66,
+     "Back to the tent"
+    ],
+    [
+     79.27,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.2": {
+   "src": "media/mv/sc4/6-2.mp4?v=5039767",
+   "poster": "media/mv/sc4/6-2_poster.jpg",
+   "srt": "media/mv/sc4/6-2.srt",
+   "dur": 90.28,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.62,
+     "I'm Captain Shelly."
+    ],
+    [
      2.47,
      "Stage 4 Science."
     ],
     [
-     3.19,
+     3.18,
      "Lesson 6.2: Does water conduct electricity?"
     ],
     [
-     5.91,
+     5.89,
      "Leo wants to play music in the bath on his radio that plugs into the wall."
     ],
     [
-     8.91,
+     8.78,
      "Mum says: stop!"
     ],
     [
-     10.07,
+     9.91,
      "Why did Mum say stop?"
     ],
     [
-     11.1,
+     10.84,
      "Let's find out."
     ],
     [
-     12.38,
+     12.06,
      "Let's remember."
     ],
     [
-     13.04,
+     12.72,
      "A conductor lets electricity flow through it."
     ],
     [
-     15.55,
+     15.24,
      "Quick question."
     ],
     [
-     16.19,
+     15.9,
      "Is plastic a conductor, or an insulator?"
     ],
     [
-     21.45,
+     21.19,
      "An insulator!"
     ],
     [
-     23.15,
+     22.71,
      "A scientist tested salty water very carefully, with a small battery and a bulb."
     ],
     [
-     26.33,
+     25.97,
      "She put the two wires into the water."
     ],
     [
-     27.81,
+     27.5,
      "Look at the bulb!"
     ],
     [
-     29.05,
+     28.75,
      "Your turn."
     ],
     [
-     29.49,
+     29.19,
      "Can water conduct electricity?"
     ],
     [
-     30.81,
+     30.51,
      "Pause the video and choose."
     ],
     [
-     33.41,
+     33.1,
      "Yes!"
     ],
     [
-     33.59,
+     33.29,
      "The bulb glowed."
     ],
     [
-     34.3,
+     34.03,
      "Water can conduct electricity."
     ],
     [
-     36.19,
+     35.97,
      "Mains electricity from a socket is very strong."
     ],
     [
-     38.13,
+     37.88,
      "With water, it can flow through your body."
     ],
     [
-     39.86,
+     39.6,
      "That can kill!"
     ],
     [
-     40.99,
+     40.72,
      "Watch me get ready to switch on a lamp."
     ],
     [
-     42.54,
+     42.3,
      "My hands are wet from washing."
     ],
     [
-     43.73,
+     43.51,
      "First, I dry them on a towel."
     ],
     [
-     44.88,
+     44.69,
      "Then I touch the switch."
     ],
     [
-     46.38,
+     46.21,
      "Let's think together."
     ],
     [
-     47.27,
+     47.08,
      "A drink spills near a socket."
     ],
     [
-     48.49,
+     48.29,
      "Should you touch it?"
     ],
     [
-     49.33,
+     49.13,
      "Think with me."
     ],
     [
-     53.48,
+     53.26,
      "No!"
     ],
     [
-     53.71,
+     53.5,
      "Tell an adult."
     ],
     [
-     55.34,
+     55.18,
      "Your turn."
     ],
     [
-     55.77,
+     55.6,
      "Which of these is safe?"
     ],
     [
-     56.76,
+     56.56,
      "Pause the video and choose."
     ],
     [
-     59.32,
+     59.09,
      "Drying your hands before touching a switch!"
     ],
     [
-     61.72,
+     61.48,
      "Kiko said: water is fine near sockets, it is only a drink."
     ],
     [
-     64.13,
+     63.82,
      "Can you spot the mistake?"
     ],
     [
-     68.72,
+     68.38,
      "Water can conduct electricity."
     ],
     [
-     70.03,
+     69.67,
      "Keep water away from sockets and plugs!"
     ],
     [
-     72.29,
+     71.91,
      "Bathroom lights often use a pull cord, so you never touch a switch with wet hands."
     ],
     [
-     76.16,
+     75.86,
      "So Mum was right."
     ],
     [
-     76.87,
+     76.59,
      "Water and mains electricity are a dangerous mix."
     ],
     [
-     78.85,
+     78.64,
      "Leo plays his music outside the bathroom!"
     ],
     [
-     81.1,
+     80.95,
      "Let's remember."
     ],
     [
-     81.77,
+     81.62,
      "Water can conduct electricity."
     ],
     [
-     83.68,
+     83.52,
      "Never mix water and mains electricity."
     ],
     [
-     86.05,
+     85.92,
      "Well done, shining star! Now practise lesson 6.2 on Camday."
     ]
    ],
    "times": {
-    "v62a": 32.36,
-    "v62b": 58.27
+    "v62a": 32.05,
+    "v62b": 58.04
    },
    "chapters": [
     [
-     5.66,
+     5.64,
      "Bath time"
     ],
     [
-     12.13,
+     11.81,
      "Conductors"
     ],
     [
-     22.9,
+     22.46,
      "Testing water"
     ],
     [
-     35.94,
+     35.72,
      "Mains is dangerous"
     ],
     [
-     40.74,
+     40.47,
      "Watch me"
     ],
     [
-     46.13,
+     45.96,
      "Together"
     ],
     [
-     55.09,
+     54.93,
      "Your turn"
     ],
     [
-     61.47,
+     61.23,
      "Spot the mistake"
     ],
     [
-     72.04,
+     71.66,
      "In real life"
     ],
     [
-     75.91,
+     75.61,
      "Back to Leo"
     ],
     [
-     80.85,
+     80.7,
      "Remember"
     ]
    ],
