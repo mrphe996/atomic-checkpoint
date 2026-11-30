@@ -150,7 +150,7 @@ def music(level, secs):
     import base64
     f = f"/tmp/mv/music_{level}_{int(secs)}.pcm"
     if os.path.exists(f): return open(f, "rb").read()
-    hp = "/tmp/mv/music.html"
+    hp = f"/tmp/mv/music_{os.getpid()}.html"   # one page per process: parallel renders must not swap lengths
     open(hp, "w").write(f"<script>window.__t=0;window.setInterval=(f,ms)=>{{window.__ms=ms;return 0}};class Fake extends OfflineAudioContext{{constructor(){{super(1,{RATE}*{int(secs)},{RATE});window.__oac=this}}resume(){{}}suspend(){{}}get currentTime(){{return window.__t}}}};window.AudioContext=Fake;window.Core={{IS_MATHS:true}};</script><script src='file://{os.path.join(WEB, 'islands.js')}'></script>")
     with sync_playwright() as p:
         br = p.chromium.launch(); pg = br.new_page(); pg.goto("file://" + hp)
