@@ -92,7 +92,7 @@ VIDEOS["1.3"] = [
        S("Quick question. Which part takes in water?", T("takes in water → ?", x=80, y=290, w=440, id="q"), wait=3),
        S("The roots!", TICK("q"), B("the roots", x=80, y=370, color=GREEN))),
     SC("idea", "The light test",
-       S("Look what happened! The plant by the window is green and strong. The plant in the cupboard is pale, yellow and weak.", ART(TP, two_pots(), 520, 140, 460), grow(TP, "okP", on="green and strong"), PA(TP, "paleP", [{"transform": "scale(.2)"}, {"transform": "scale(.75)"}], 2.5, fill="both", on="pale")),
+       S("Look what happened! One plant is green and strong. The other one is pale, yellow and weak. Look closely at where each one grew.", ART(TP, two_pots(), 520, 140, 460), grow(TP, "okP", on="green and strong"), PA(TP, "paleP", [{"transform": "scale(.2)"}, {"transform": "scale(.75)"}], 2.5, fill="both", on="pale")),
        S("Your turn. Which plant grew best? Pause the video and choose.", pause="v13a", do=[PAUSE("Which plant grew best?")]),
        S("The one by the window! Plants need light to grow well.", GLOW(TP, "okP", at=0.1, pt=True), B("by the window", x=80, y=200, color=GREEN))),
     SC("idea", "Why plants need light",
