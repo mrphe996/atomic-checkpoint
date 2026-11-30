@@ -143168,10 +143168,278 @@
    "burned": true
   },
   "1.4": {
-   "src": "media/mv/sc4/1-4.mp4",
+   "src": "media/mv/sc4/1-4.mp4?v=5366383",
    "poster": "media/mv/sc4/1-4_poster.jpg",
    "srt": "media/mv/sc4/1-4.srt",
-   "dur": 90.32,
+   "dur": 89.88,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.63,
+     "I'm Captain Shelly."
+    ],
+    [
+     2.48,
+     "Stage 4 Science."
+    ],
+    [
+     3.19,
+     "Lesson 1.4: Different kinds of skeletons."
+    ],
+    [
+     5.83,
+     "At a rock pool, Ella finds a crab, a snail and a little fish."
+    ],
+    [
+     8.26,
+     "Do they all have bones like us?"
+    ],
+    [
+     10.05,
+     "Let's find out."
+    ],
+    [
+     11.57,
+     "Let's remember."
+    ],
+    [
+     12.21,
+     "Muscles pull on bones."
+    ],
+    [
+     13.16,
+     "Bones meet at joints."
+    ],
+    [
+     14.61,
+     "Quick question."
+    ],
+    [
+     15.26,
+     "Is your elbow a joint?"
+    ],
+    [
+     19.76,
+     "Yes!"
+    ],
+    [
+     21.1,
+     "Many animals have a backbone, just like you."
+    ],
+    [
+     22.86,
+     "A fish, a frog, a bird and a dog all have a backbone."
+    ],
+    [
+     25.52,
+     "Your turn."
+    ],
+    [
+     25.93,
+     "What do we call animals with a backbone?"
+    ],
+    [
+     27.58,
+     "Pause the video and choose."
+    ],
+    [
+     30.09,
+     "Vertebrates!"
+    ],
+    [
+     30.64,
+     "Animals with a backbone are called vertebrates."
+    ],
+    [
+     33.35,
+     "Some animals have no backbone."
+    ],
+    [
+     34.68,
+     "They are called invertebrates."
+    ],
+    [
+     36.55,
+     "A snail has a hard shell to protect it."
+    ],
+    [
+     38.13,
+     "A crab wears its skeleton on the outside, like a suit of armour!"
+    ],
+    [
+     41.25,
+     "Watch me sort a spider."
+    ],
+    [
+     42.22,
+     "It has no backbone inside."
+    ],
+    [
+     43.31,
+     "So a spider is an invertebrate!"
+    ],
+    [
+     45.15,
+     "Let's think together."
+    ],
+    [
+     46.01,
+     "A snake has a long backbone."
+    ],
+    [
+     47.16,
+     "Vertebrate, or invertebrate?"
+    ],
+    [
+     48.3,
+     "Think with me."
+    ],
+    [
+     52.42,
+     "Vertebrate!"
+    ],
+    [
+     53.85,
+     "Your turn."
+    ],
+    [
+     54.26,
+     "Which animal has no backbone?"
+    ],
+    [
+     55.43,
+     "A bird, a frog, or a worm?"
+    ],
+    [
+     56.48,
+     "Pause the video and choose."
+    ],
+    [
+     58.96,
+     "The worm!"
+    ],
+    [
+     59.44,
+     "It is soft and wiggly."
+    ],
+    [
+     61.15,
+     "Kiko said: an octopus is big, so it must have a backbone."
+    ],
+    [
+     63.48,
+     "Can you spot the mistake?"
+    ],
+    [
+     68.05,
+     "Size does not matter!"
+    ],
+    [
+     68.96,
+     "An octopus has no bones at all."
+    ],
+    [
+     70.29,
+     "It is an invertebrate."
+    ],
+    [
+     71.79,
+     "Most animals on Earth are invertebrates, like insects."
+    ],
+    [
+     74.09,
+     "There are millions of kinds!"
+    ],
+    [
+     75.83,
+     "So the little fish is a vertebrate."
+    ],
+    [
+     77.28,
+     "The crab and the snail are invertebrates!"
+    ],
+    [
+     79.52,
+     "Let's remember."
+    ],
+    [
+     80.16,
+     "Vertebrates have a backbone."
+    ],
+    [
+     81.91,
+     "Invertebrates have no backbone."
+    ],
+    [
+     83.24,
+     "Some have a shell or an outside skeleton."
+    ],
+    [
+     85.55,
+     "Well done, shining star! Now practise lesson 1.4 on Camday."
+    ]
+   ],
+   "times": {
+    "v14a": 29.04,
+    "v14b": 57.91
+   },
+   "chapters": [
+    [
+     5.58,
+     "Rock pool"
+    ],
+    [
+     11.32,
+     "Muscles and joints"
+    ],
+    [
+     20.86,
+     "Vertebrates"
+    ],
+    [
+     33.1,
+     "Invertebrates"
+    ],
+    [
+     41.01,
+     "Watch me"
+    ],
+    [
+     44.9,
+     "Together"
+    ],
+    [
+     53.6,
+     "Your turn"
+    ],
+    [
+     60.9,
+     "Spot the mistake"
+    ],
+    [
+     71.54,
+     "In real life"
+    ],
+    [
+     75.58,
+     "Back to the rock pool"
+    ],
+    [
+     79.27,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "1.2": {
+   "src": "media/mv/sc4/1-2.mp4?v=5286992",
+   "poster": "media/mv/sc4/1-2_poster.jpg",
+   "srt": "media/mv/sc4/1-2.srt",
+   "dur": 84.4,
    "captions": [
     [
      0.6,
@@ -143187,488 +143455,224 @@
     ],
     [
      3.16,
-     "Lesson 1.4: Different kinds of skeletons."
-    ],
-    [
-     5.77,
-     "At a rock pool, Ella finds a crab, a snail and a little fish."
-    ],
-    [
-     8.16,
-     "Do they all have bones like us?"
-    ],
-    [
-     9.92,
-     "Let's find out."
-    ],
-    [
-     11.71,
-     "Let's remember."
-    ],
-    [
-     12.36,
-     "Muscles pull on bones."
-    ],
-    [
-     13.32,
-     "Bones meet at joints."
-    ],
-    [
-     14.78,
-     "Quick question."
-    ],
-    [
-     15.48,
-     "Is your elbow a joint?"
-    ],
-    [
-     20.05,
-     "Yes!"
-    ],
-    [
-     21.24,
-     "Many animals have a backbone, just like you."
-    ],
-    [
-     22.99,
-     "A fish, a frog, a bird and a dog all have a backbone."
-    ],
-    [
-     25.65,
-     "Your turn."
-    ],
-    [
-     26.07,
-     "What do we call animals with a backbone?"
-    ],
-    [
-     27.76,
-     "Pause the video and choose."
-    ],
-    [
-     30.3,
-     "Vertebrates!"
-    ],
-    [
-     30.84,
-     "Animals with a backbone are called vertebrates."
-    ],
-    [
-     33.5,
-     "Some animals have no backbone."
-    ],
-    [
-     34.81,
-     "They are called invertebrates."
-    ],
-    [
-     36.67,
-     "A snail has a hard shell to protect it."
-    ],
-    [
-     38.22,
-     "A crab wears its skeleton on the outside, like a suit of armour!"
-    ],
-    [
-     41.33,
-     "Watch me sort a spider."
-    ],
-    [
-     42.28,
-     "It has no backbone inside."
-    ],
-    [
-     43.36,
-     "So a spider is an invertebrate!"
-    ],
-    [
-     45.19,
-     "Let's think together."
-    ],
-    [
-     46.09,
-     "A snake has a long backbone."
-    ],
-    [
-     47.29,
-     "Vertebrate, or invertebrate?"
-    ],
-    [
-     48.48,
-     "Think with me."
-    ],
-    [
-     52.63,
-     "Vertebrate!"
-    ],
-    [
-     54.08,
-     "Your turn."
-    ],
-    [
-     54.48,
-     "Which animal has no backbone?"
-    ],
-    [
-     55.67,
-     "A bird, a frog, or a worm?"
-    ],
-    [
-     56.72,
-     "Pause the video and choose."
-    ],
-    [
-     59.22,
-     "The worm!"
-    ],
-    [
-     59.7,
-     "It is soft and wiggly."
-    ],
-    [
-     61.43,
-     "Kiko said: an octopus is big, so it must have a backbone."
-    ],
-    [
-     63.76,
-     "Can you spot the mistake?"
-    ],
-    [
-     68.33,
-     "Size does not matter!"
-    ],
-    [
-     69.21,
-     "An octopus has no bones at all."
-    ],
-    [
-     70.52,
-     "It is an invertebrate."
-    ],
-    [
-     71.99,
-     "Most animals on Earth are invertebrates, like insects."
-    ],
-    [
-     74.27,
-     "There are millions of kinds!"
-    ],
-    [
-     76.0,
-     "So the little fish is a vertebrate."
-    ],
-    [
-     77.48,
-     "The crab and the snail are invertebrates!"
-    ],
-    [
-     79.76,
-     "Let's remember."
-    ],
-    [
-     80.45,
-     "Vertebrates have a backbone."
-    ],
-    [
-     82.29,
-     "Invertebrates have no backbone."
-    ],
-    [
-     83.62,
-     "Some have a shell or an outside skeleton."
-    ],
-    [
-     85.93,
-     "Well done, shining star! Now practise lesson 1.4 on Camday."
-    ]
-   ],
-   "times": {
-    "v14a": 29.25,
-    "v14b": 58.17
-   },
-   "chapters": [
-    [
-     5.53,
-     "Rock pool"
-    ],
-    [
-     11.46,
-     "Muscles and joints"
-    ],
-    [
-     20.99,
-     "Vertebrates"
-    ],
-    [
-     33.25,
-     "Invertebrates"
-    ],
-    [
-     41.08,
-     "Watch me"
-    ],
-    [
-     44.94,
-     "Together"
-    ],
-    [
-     53.83,
-     "Your turn"
-    ],
-    [
-     61.18,
-     "Spot the mistake"
-    ],
-    [
-     71.75,
-     "In real life"
-    ],
-    [
-     75.75,
-     "Back to the rock pool"
-    ],
-    [
-     79.51,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "1.2": {
-   "src": "media/mv/sc4/1-2.mp4",
-   "poster": "media/mv/sc4/1-2_poster.jpg",
-   "srt": "media/mv/sc4/1-2.srt",
-   "dur": 84.64,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     1.62,
-     "I'm Captain Shelly."
-    ],
-    [
-     2.46,
-     "Stage 4 Science."
-    ],
-    [
-     3.18,
      "Lesson 1.2: Why we need a skeleton."
     ],
     [
-     5.53,
+     5.51,
      "Imagine you had no bones at all."
     ],
     [
-     6.87,
+     6.82,
      "You would be floppy, like a jellyfish!"
     ],
     [
-     9.0,
+     8.93,
      "Why do we need a skeleton?"
     ],
     [
-     10.17,
+     10.0,
      "Let's find out."
     ],
     [
-     11.4,
+     11.16,
      "Let's remember."
     ],
     [
-     12.03,
+     11.8,
      "All our bones together make the skeleton."
     ],
     [
-     14.3,
+     14.1,
      "Quick question."
     ],
     [
-     14.95,
+     14.74,
      "Which bones make a cage round the heart?"
     ],
     [
-     20.23,
+     19.98,
      "The ribs!"
     ],
     [
-     21.55,
+     21.54,
      "Your skeleton holds you up, so you can stand tall."
     ],
     [
-     23.59,
+     23.54,
      "It is like the poles inside a tent."
     ],
     [
-     25.57,
+     25.49,
      "Your turn."
     ],
     [
-     26.0,
+     25.92,
      "What would happen to your body without a skeleton?"
     ],
     [
-     28.17,
+     28.05,
      "Pause the video and choose."
     ],
     [
-     30.74,
+     30.6,
      "It would be floppy!"
     ],
     [
-     32.64,
+     32.5,
      "The skeleton protects soft parts inside, like your heart and lungs."
     ],
     [
-     36.01,
+     35.87,
      "And it helps you move, with your muscles."
     ],
     [
-     38.4,
+     38.17,
      "Watch me feel my backbone."
     ],
     [
-     39.47,
+     39.23,
      "I run my finger down the middle of my back."
     ],
     [
-     41.24,
+     40.99,
      "Little bumps!"
     ],
     [
-     41.77,
+     41.52,
      "My backbone holds me up straight."
     ],
     [
-     43.68,
+     43.42,
      "Let's think together."
     ],
     [
-     44.55,
+     44.32,
      "Your ribs cover your heart."
     ],
     [
-     45.66,
+     45.46,
      "Which job is that?"
     ],
     [
-     46.4,
+     46.23,
      "Think with me."
     ],
     [
-     50.53,
+     50.38,
      "Protecting!"
     ],
     [
-     52.25,
+     51.75,
      "Your turn."
     ],
     [
-     52.67,
+     52.17,
      "Your skull covers your brain."
     ],
     [
-     53.88,
+     53.4,
      "Which job is it doing?"
     ],
     [
-     54.8,
+     54.33,
      "Pause the video and choose."
     ],
     [
-     57.33,
+     56.87,
      "Protecting!"
     ],
     [
-     58.7,
+     58.6,
      "Kiko said: my skeleton only helps me stand."
     ],
     [
-     60.54,
+     60.41,
      "Can you spot the mistake?"
     ],
     [
-     65.15,
+     65.01,
      "It has three jobs: support, protect, and move!"
     ],
     [
-     67.57,
+     67.51,
      "Cyclists wear helmets to protect the skull, just like the skull protects the brain!"
     ],
     [
-     71.71,
+     71.57,
      "So without a skeleton, you would be floppy like a jellyfish."
     ],
     [
-     74.21,
+     74.11,
      "Your bones hold you up!"
     ],
     [
-     75.72,
+     75.63,
      "Let's remember."
     ],
     [
-     76.38,
+     76.27,
      "The skeleton has three jobs."
     ],
     [
-     78.16,
+     78.03,
      "Support, protect, and move."
     ],
     [
-     80.28,
+     80.17,
      "Well done, shining star! Now practise lesson 1.2 on Camday."
     ]
    ],
    "times": {
-    "v12a": 29.69,
-    "v12b": 56.28
+    "v12a": 29.55,
+    "v12b": 55.82
    },
    "chapters": [
     [
-     5.28,
+     5.26,
      "Floppy jellyfish"
     ],
     [
-     11.15,
+     8.68,
+     "Why?"
+    ],
+    [
+     10.91,
      "Bones"
     ],
     [
-     21.3,
+     21.29,
      "Support"
     ],
     [
-     32.39,
+     32.25,
      "Protect and move"
     ],
     [
-     38.15,
+     37.92,
      "Watch me"
     ],
     [
-     43.43,
+     43.17,
      "Together"
     ],
     [
-     52.0,
+     51.5,
      "Your turn"
     ],
     [
-     58.45,
+     58.35,
      "Spot the mistake"
     ],
     [
-     67.32,
+     67.26,
      "In real life"
     ],
     [
-     71.46,
+     71.33,
      "Back to the jellyfish"
     ],
     [
-     75.47,
+     75.38,
      "Remember"
     ]
    ],
@@ -143676,258 +143680,10 @@
    "burned": true
   },
   "1.3": {
-   "src": "media/mv/sc4/1-3.mp4",
+   "src": "media/mv/sc4/1-3.mp4?v=4857951",
    "poster": "media/mv/sc4/1-3_poster.jpg",
    "srt": "media/mv/sc4/1-3.srt",
-   "dur": 84.16,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     1.66,
-     "I'm Captain Shelly."
-    ],
-    [
-     2.54,
-     "Stage 4 Science."
-    ],
-    [
-     3.27,
-     "Lesson 1.3: Skeletons and muscles."
-    ],
-    [
-     5.64,
-     "Bend your arm like a superhero."
-    ],
-    [
-     6.94,
-     "Put your other hand on top of your arm."
-    ],
-    [
-     8.57,
-     "Can you feel it getting hard?"
-    ],
-    [
-     10.34,
-     "What is working?"
-    ],
-    [
-     11.13,
-     "Let's find out."
-    ],
-    [
-     12.42,
-     "Let's remember."
-    ],
-    [
-     13.08,
-     "The skeleton supports, protects and helps us move."
-    ],
-    [
-     15.83,
-     "Quick question."
-    ],
-    [
-     16.48,
-     "Which job does the skull do?"
-    ],
-    [
-     21.23,
-     "It protects the brain!"
-    ],
-    [
-     23.02,
-     "That hard part is a muscle working!"
-    ],
-    [
-     24.43,
-     "Muscles are joined to your bones."
-    ],
-    [
-     26.3,
-     "Your turn."
-    ],
-    [
-     26.71,
-     "What do muscles do to move your bones?"
-    ],
-    [
-     28.28,
-     "Pause the video and choose."
-    ],
-    [
-     30.8,
-     "They pull!"
-    ],
-    [
-     31.19,
-     "When a muscle pulls, the bone moves."
-    ],
-    [
-     33.16,
-     "Muscles work in pairs, like a team."
-    ],
-    [
-     34.59,
-     "To bend your arm, the top muscle contracts."
-    ],
-    [
-     36.35,
-     "It gets shorter and fatter."
-    ],
-    [
-     37.45,
-     "The bottom muscle relaxes."
-    ],
-    [
-     39.07,
-     "Watch me bend my leg."
-    ],
-    [
-     39.89,
-     "The muscle at the back of my leg pulls, and my leg bends at the knee!"
-    ],
-    [
-     43.12,
-     "Let's think together."
-    ],
-    [
-     44.02,
-     "Exercise makes your muscles grow stronger, or weaker?"
-    ],
-    [
-     46.28,
-     "Think with me."
-    ],
-    [
-     50.43,
-     "Stronger!"
-    ],
-    [
-     51.76,
-     "Your turn."
-    ],
-    [
-     52.18,
-     "What is the place where two bones meet?"
-    ],
-    [
-     53.83,
-     "Pause the video and choose."
-    ],
-    [
-     56.37,
-     "A joint!"
-    ],
-    [
-     57.75,
-     "Kiko said: muscles push my bones to move them."
-    ],
-    [
-     59.71,
-     "Can you spot the mistake?"
-    ],
-    [
-     64.33,
-     "Muscles can only pull!"
-    ],
-    [
-     65.25,
-     "That is why they work in pairs."
-    ],
-    [
-     67.11,
-     "Your heart is a muscle too."
-    ],
-    [
-     68.22,
-     "It works all day and night without a rest!"
-    ],
-    [
-     70.5,
-     "So when you bent your arm, the top muscle contracted and pulled the bone up!"
-    ],
-    [
-     74.19,
-     "Let's remember."
-    ],
-    [
-     74.77,
-     "Muscles pull on bones to move them."
-    ],
-    [
-     76.15,
-     "They work in pairs."
-    ],
-    [
-     77.44,
-     "Bones meet at joints, like the elbow and knee."
-    ],
-    [
-     79.87,
-     "Well done, shining star! Now practise lesson 1.3 on Camday."
-    ]
-   ],
-   "times": {
-    "v13a": 29.75,
-    "v13b": 55.32
-   },
-   "chapters": [
-    [
-     5.39,
-     "Superhero arm"
-    ],
-    [
-     12.17,
-     "The skeleton"
-    ],
-    [
-     22.77,
-     "Muscles"
-    ],
-    [
-     32.91,
-     "Muscles in pairs"
-    ],
-    [
-     38.82,
-     "Watch me"
-    ],
-    [
-     42.87,
-     "Together"
-    ],
-    [
-     51.51,
-     "Your turn"
-    ],
-    [
-     57.5,
-     "Spot the mistake"
-    ],
-    [
-     66.86,
-     "In real life"
-    ],
-    [
-     70.25,
-     "Back to the superhero"
-    ],
-    [
-     73.94,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "1.5": {
-   "src": "media/mv/sc4/1-5.mp4",
-   "poster": "media/mv/sc4/1-5_poster.jpg",
-   "srt": "media/mv/sc4/1-5.srt",
-   "dur": 93.04,
+   "dur": 84.56,
    "captions": [
     [
      0.6,
@@ -143943,260 +143699,512 @@
     ],
     [
      3.22,
-     "Lesson 1.5: Medicines and germs."
+     "Lesson 1.3: Skeletons and muscles."
     ],
     [
-     5.46,
-     "Sam has a cold."
+     5.56,
+     "Bend your arm like a superhero."
     ],
     [
-     6.08,
-     "He sneezes."
+     6.84,
+     "Put your other hand on top of your arm."
     ],
     [
-     6.54,
-     "Achoo!"
+     8.45,
+     "Can you feel it getting hard?"
     ],
     [
-     6.79,
-     "The next day, his friend has a cold too."
+     10.2,
+     "What is working?"
     ],
     [
-     8.99,
-     "How did it spread?"
-    ],
-    [
-     9.93,
+     11.06,
      "Let's find out."
     ],
     [
-     11.27,
+     12.43,
      "Let's remember."
     ],
     [
-     11.91,
-     "Exercise makes our muscles stronger."
+     13.07,
+     "The skeleton supports, protects and helps us move."
     ],
     [
-     14.01,
+     15.77,
      "Quick question."
     ],
     [
-     14.69,
-     "Is the heart a muscle?"
+     16.39,
+     "Which job does the skull do?"
     ],
     [
-     19.25,
-     "Yes!"
+     21.11,
+     "It protects the brain!"
     ],
     [
-     20.63,
-     "When Sam sneezed, tiny germs flew into the air."
+     23.15,
+     "That hard part is a muscle working!"
     ],
     [
-     22.46,
-     "Germs are so small that we cannot see them."
+     24.61,
+     "Muscles are joined to your bones."
     ],
     [
-     24.68,
-     "We can stop germs spreading."
-    ],
-    [
-     25.81,
-     "Cover your sneeze with a tissue, or your elbow."
-    ],
-    [
-     27.7,
-     "Put the tissue in the bin."
-    ],
-    [
-     29.29,
+     26.54,
      "Your turn."
     ],
     [
-     29.7,
-     "What is the best way to get rid of germs on your hands?"
+     26.95,
+     "What do muscles do to move your bones?"
     ],
     [
-     31.96,
+     28.52,
      "Pause the video and choose."
     ],
     [
-     34.46,
-     "Wash with soap and water!"
+     31.03,
+     "They pull!"
     ],
     [
-     36.46,
-     "When we are ill, a doctor may give us medicine."
+     31.44,
+     "When a muscle pulls, the bone moves."
     ],
     [
-     38.38,
-     "Medicine helps us get better."
+     33.45,
+     "Muscles work in pairs, like a team."
     ],
     [
-     40.11,
-     "A vaccine helps our body fight germs before we get ill."
+     34.92,
+     "To bend your arm, the top muscle contracts."
     ],
     [
-     42.97,
-     "Watch me wash my hands."
+     36.71,
+     "It gets shorter and fatter."
     ],
     [
-     43.94,
-     "Wet."
+     37.84,
+     "The bottom muscle relaxes."
     ],
     [
-     44.11,
-     "Soap."
+     39.48,
+     "Watch me bend my leg."
     ],
     [
-     44.32,
-     "Rub for twenty seconds, between the fingers too."
+     40.31,
+     "The muscle at the back of my leg pulls, and my leg bends at the knee!"
     ],
     [
-     46.35,
-     "Rinse."
-    ],
-    [
-     46.61,
-     "Dry!"
-    ],
-    [
-     47.33,
+     43.58,
      "Let's think together."
     ],
     [
-     48.19,
-     "You need to sneeze, and you have no tissue."
+     44.46,
+     "Exercise makes your muscles grow stronger, or weaker?"
     ],
     [
-     49.96,
-     "What should you use?"
-    ],
-    [
-     50.78,
+     46.69,
      "Think with me."
     ],
     [
-     54.9,
-     "Your elbow!"
+     50.83,
+     "Stronger!"
     ],
     [
-     56.6,
+     52.19,
      "Your turn."
     ],
     [
-     57.03,
-     "Who should give you medicine?"
+     52.61,
+     "What is the place where two bones meet?"
     ],
     [
-     58.28,
+     54.23,
      "Pause the video and choose."
     ],
     [
-     60.84,
-     "A trusted adult, like a parent or a doctor."
+     56.75,
+     "A joint!"
     ],
     [
-     63.2,
-     "Kiko found some pills that look like sweets."
+     58.15,
+     "Kiko said: muscles push my bones to move them."
     ],
     [
-     65.04,
-     "He wants to try one."
-    ],
-    [
-     65.87,
+     60.09,
      "Can you spot the mistake?"
     ],
     [
-     70.47,
-     "Never take medicine on your own!"
+     64.7,
+     "Muscles can only pull!"
     ],
     [
-     71.79,
-     "Only a trusted adult should give it to you."
+     65.59,
+     "That is why they work in pairs."
     ],
     [
-     74.11,
-     "Hospitals keep everything very clean, so germs cannot spread."
+     67.4,
+     "Your heart is a muscle too."
     ],
     [
-     77.28,
-     "So Sam's sneeze spread germs."
+     68.5,
+     "It works all day and night without a rest!"
     ],
     [
-     78.51,
-     "Next time, he will cover his sneeze and wash his hands!"
+     70.75,
+     "So when you bent your arm, the top muscle contracted and pulled the bone up!"
     ],
     [
-     81.38,
+     74.31,
      "Let's remember."
     ],
     [
-     82.02,
+     74.91,
+     "Muscles pull on bones to move them."
+    ],
+    [
+     76.32,
+     "They work in pairs."
+    ],
+    [
+     77.63,
+     "Bones meet at joints, like the elbow and knee."
+    ],
+    [
+     80.16,
+     "Well done, shining star! Now practise lesson 1.3 on Camday."
+    ]
+   ],
+   "times": {
+    "v13a": 29.98,
+    "v13b": 55.7
+   },
+   "chapters": [
+    [
+     5.3,
+     "Superhero arm"
+    ],
+    [
+     12.18,
+     "The skeleton"
+    ],
+    [
+     22.9,
+     "Muscles"
+    ],
+    [
+     33.2,
+     "Muscles in pairs"
+    ],
+    [
+     39.23,
+     "Watch me"
+    ],
+    [
+     43.33,
+     "Together"
+    ],
+    [
+     51.95,
+     "Your turn"
+    ],
+    [
+     57.9,
+     "Spot the mistake"
+    ],
+    [
+     67.15,
+     "In real life"
+    ],
+    [
+     70.5,
+     "Back to the superhero"
+    ],
+    [
+     74.06,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "1.5": {
+   "src": "media/mv/sc4/1-5.mp4?v=6054181",
+   "poster": "media/mv/sc4/1-5_poster.jpg",
+   "srt": "media/mv/sc4/1-5.srt",
+   "dur": 93.2,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.66,
+     "I'm Captain Shelly."
+    ],
+    [
+     2.53,
+     "Stage 4 Science."
+    ],
+    [
+     3.26,
+     "Lesson 1.5: Medicines and germs."
+    ],
+    [
+     5.54,
+     "Sam has a cold."
+    ],
+    [
+     6.15,
+     "He sneezes."
+    ],
+    [
+     6.6,
+     "Achoo!"
+    ],
+    [
+     6.85,
+     "The next day, his friend has a cold too."
+    ],
+    [
+     9.05,
+     "How did it spread?"
+    ],
+    [
+     9.98,
+     "Let's find out."
+    ],
+    [
+     11.32,
+     "Let's remember."
+    ],
+    [
+     11.98,
+     "Exercise makes our muscles stronger."
+    ],
+    [
+     14.12,
+     "Quick question."
+    ],
+    [
+     14.82,
+     "Is the heart a muscle?"
+    ],
+    [
+     19.39,
+     "Yes!"
+    ],
+    [
+     20.65,
+     "When Sam sneezed, tiny germs flew into the air."
+    ],
+    [
+     22.59,
+     "Germs are so small that we cannot see them."
+    ],
+    [
+     24.91,
+     "We can stop germs spreading."
+    ],
+    [
+     26.05,
+     "Cover your sneeze with a tissue, or your elbow."
+    ],
+    [
+     27.96,
+     "Put the tissue in the bin."
+    ],
+    [
+     29.56,
+     "Your turn."
+    ],
+    [
+     29.98,
+     "What is the best way to get rid of germs on your hands?"
+    ],
+    [
+     32.24,
+     "Pause the video and choose."
+    ],
+    [
+     34.76,
+     "Wash with soap and water!"
+    ],
+    [
+     36.84,
+     "When we are ill, a doctor may give us medicine."
+    ],
+    [
+     38.78,
+     "Medicine helps us get better."
+    ],
+    [
+     40.53,
+     "A vaccine helps our body fight germs before we get ill."
+    ],
+    [
+     43.37,
+     "Watch me wash my hands."
+    ],
+    [
+     44.34,
+     "Wet."
+    ],
+    [
+     44.51,
+     "Soap."
+    ],
+    [
+     44.72,
+     "Rub for twenty seconds, between the fingers too."
+    ],
+    [
+     46.75,
+     "Rinse."
+    ],
+    [
+     47.01,
+     "Dry!"
+    ],
+    [
+     47.73,
+     "Let's think together."
+    ],
+    [
+     48.58,
+     "You need to sneeze, and you have no tissue."
+    ],
+    [
+     50.33,
+     "What should you use?"
+    ],
+    [
+     51.14,
+     "Think with me."
+    ],
+    [
+     55.26,
+     "Your elbow!"
+    ],
+    [
+     56.8,
+     "Your turn."
+    ],
+    [
+     57.22,
+     "Who should give you medicine?"
+    ],
+    [
+     58.44,
+     "Pause the video and choose."
+    ],
+    [
+     60.98,
+     "A trusted adult, like a parent or a doctor."
+    ],
+    [
+     63.37,
+     "Kiko found some pills that look like sweets."
+    ],
+    [
+     65.2,
+     "He wants to try one."
+    ],
+    [
+     66.03,
+     "Can you spot the mistake?"
+    ],
+    [
+     70.62,
+     "Never take medicine on your own!"
+    ],
+    [
+     71.96,
+     "Only a trusted adult should give it to you."
+    ],
+    [
+     74.31,
+     "Hospitals keep everything very clean, so germs cannot spread."
+    ],
+    [
+     77.59,
+     "So Sam's sneeze spread germs."
+    ],
+    [
+     78.8,
+     "Next time, he will cover his sneeze and wash his hands!"
+    ],
+    [
+     81.65,
+     "Let's remember."
+    ],
+    [
+     82.26,
      "Germs are too small to see."
     ],
     [
-     83.16,
+     83.36,
      "They can spread and make us ill."
     ],
     [
-     85.06,
+     85.2,
      "Wash your hands, cover sneezes, and only take medicine from a trusted adult."
     ],
     [
-     88.8,
+     88.88,
      "Well done, shining star! Now practise lesson 1.5 on Camday."
     ]
    ],
    "times": {
-    "v15a": 33.41,
-    "v15b": 59.79
+    "v15a": 33.71,
+    "v15b": 59.93
    },
    "chapters": [
     [
-     5.21,
+     5.29,
      "Achoo!"
     ],
     [
-     11.02,
+     8.8,
+     "Why?"
+    ],
+    [
+     11.07,
      "Staying healthy"
     ],
     [
-     20.38,
+     20.41,
      "Germs"
     ],
     [
-     36.21,
+     36.59,
      "Medicines"
     ],
     [
-     42.72,
+     43.12,
      "Watch me"
     ],
     [
-     47.08,
+     47.48,
      "Together"
     ],
     [
-     56.35,
+     56.55,
      "Your turn"
     ],
     [
-     62.95,
+     63.12,
      "Spot the mistake"
     ],
     [
-     73.86,
+     74.06,
      "In real life"
     ],
     [
-     77.03,
+     77.34,
      "Back to Sam"
     ],
     [
-     81.13,
+     81.4,
      "Remember"
     ]
    ],
@@ -144204,538 +144212,10 @@
    "burned": true
   },
   "2.1": {
-   "src": "media/mv/sc4/2-1.mp4",
+   "src": "media/mv/sc4/2-1.mp4?v=5673346",
    "poster": "media/mv/sc4/2-1_poster.jpg",
    "srt": "media/mv/sc4/2-1.srt",
-   "dur": 84.48,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     1.64,
-     "I'm Captain Shelly."
-    ],
-    [
-     2.5,
-     "Stage 4 Science."
-    ],
-    [
-     3.23,
-     "Lesson 2.1: Energy around us."
-    ],
-    [
-     5.34,
-     "Think about your day."
-    ],
-    [
-     6.23,
-     "You ran and played."
-    ],
-    [
-     7.03,
-     "A lamp lit your room."
-    ],
-    [
-     7.91,
-     "A cooker made your dinner hot."
-    ],
-    [
-     9.73,
-     "What do all of these need?"
-    ],
-    [
-     10.85,
-     "Let's find out."
-    ],
-    [
-     12.04,
-     "Let's remember."
-    ],
-    [
-     12.66,
-     "Food gives our bodies what they need to move and grow."
-    ],
-    [
-     15.46,
-     "Quick question."
-    ],
-    [
-     16.08,
-     "What should you use to wash away germs?"
-    ],
-    [
-     21.26,
-     "Soap and water!"
-    ],
-    [
-     22.9,
-     "Everything that happens needs energy."
-    ],
-    [
-     25.16,
-     "Light energy lets us see."
-    ],
-    [
-     26.23,
-     "Heat energy keeps us warm."
-    ],
-    [
-     27.89,
-     "Sound energy lets us hear."
-    ],
-    [
-     29.04,
-     "Movement energy makes things go!"
-    ],
-    [
-     31.0,
-     "Your turn."
-    ],
-    [
-     31.41,
-     "What kind of energy does a lamp give out?"
-    ],
-    [
-     33.08,
-     "Pause the video and choose."
-    ],
-    [
-     35.57,
-     "Light!"
-    ],
-    [
-     36.71,
-     "Watch me spot energy in a campfire."
-    ],
-    [
-     38.13,
-     "It glows: light energy."
-    ],
-    [
-     39.06,
-     "It is warm: heat energy."
-    ],
-    [
-     40.03,
-     "It crackles: sound energy!"
-    ],
-    [
-     41.63,
-     "Let's think together."
-    ],
-    [
-     42.49,
-     "A car zooms along the road."
-    ],
-    [
-     43.6,
-     "Which kind of energy?"
-    ],
-    [
-     44.46,
-     "Think with me."
-    ],
-    [
-     48.58,
-     "Movement energy!"
-    ],
-    [
-     50.32,
-     "Your turn."
-    ],
-    [
-     50.73,
-     "You hit a drum."
-    ],
-    [
-     51.35,
-     "What kind of energy do you hear?"
-    ],
-    [
-     52.67,
-     "Pause the video and choose."
-    ],
-    [
-     55.19,
-     "Sound energy!"
-    ],
-    [
-     56.55,
-     "Kiko said: only machines use energy."
-    ],
-    [
-     58.11,
-     "Can you spot the mistake?"
-    ],
-    [
-     62.75,
-     "People, animals and plants use energy too!"
-    ],
-    [
-     64.49,
-     "You need energy to run and think."
-    ],
-    [
-     66.4,
-     "The Sun gives us light and heat energy."
-    ],
-    [
-     68.03,
-     "A guitar gives sound energy."
-    ],
-    [
-     69.2,
-     "Wind gives movement energy!"
-    ],
-    [
-     70.88,
-     "So running, the lamp and the cooker all need energy: movement, light and heat!"
-    ],
-    [
-     74.69,
-     "Let's remember."
-    ],
-    [
-     75.33,
-     "Everything that happens needs energy."
-    ],
-    [
-     77.46,
-     "Light, heat, sound and movement are kinds of energy."
-    ],
-    [
-     80.15,
-     "Well done, shining star! Now practise lesson 2.1 on Camday."
-    ]
-   ],
-   "times": {
-    "v21a": 34.52,
-    "v21b": 54.14
-   },
-   "chapters": [
-    [
-     5.09,
-     "A busy day"
-    ],
-    [
-     11.79,
-     "Germs and health"
-    ],
-    [
-     22.65,
-     "Kinds of energy"
-    ],
-    [
-     36.46,
-     "Watch me"
-    ],
-    [
-     41.38,
-     "Together"
-    ],
-    [
-     50.07,
-     "Your turn"
-    ],
-    [
-     56.3,
-     "Spot the mistake"
-    ],
-    [
-     66.15,
-     "In real life"
-    ],
-    [
-     70.63,
-     "Back to your day"
-    ],
-    [
-     74.44,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "2.2": {
-   "src": "media/mv/sc4/2-2.mp4",
-   "poster": "media/mv/sc4/2-2_poster.jpg",
-   "srt": "media/mv/sc4/2-2.srt",
-   "dur": 92.08,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     1.67,
-     "I'm Captain Shelly."
-    ],
-    [
-     2.55,
-     "Stage 4 Science."
-    ],
-    [
-     3.3,
-     "Lesson 2.2: Energy transfers."
-    ],
-    [
-     5.44,
-     "Ravi runs up and kicks the ball."
-    ],
-    [
-     6.77,
-     "The ball flies into the net."
-    ],
-    [
-     7.92,
-     "Goal!"
-    ],
-    [
-     8.68,
-     "Where did the ball get its energy?"
-    ],
-    [
-     10.07,
-     "Let's find out."
-    ],
-    [
-     11.23,
-     "Let's remember."
-    ],
-    [
-     11.87,
-     "Light, heat, sound and movement are kinds of energy."
-    ],
-    [
-     14.62,
-     "Quick question."
-    ],
-    [
-     15.26,
-     "A bell rings."
-    ],
-    [
-     15.82,
-     "Which kind of energy?"
-    ],
-    [
-     20.26,
-     "Sound!"
-    ],
-    [
-     21.8,
-     "Your leg is moving."
-    ],
-    [
-     22.6,
-     "It has movement energy."
-    ],
-    [
-     23.57,
-     "Then you kick the ball."
-    ],
-    [
-     25.09,
-     "Your turn."
-    ],
-    [
-     25.5,
-     "When you kick a ball, where does the energy go?"
-    ],
-    [
-     27.41,
-     "Pause the video and choose."
-    ],
-    [
-     29.91,
-     "Into the ball!"
-    ],
-    [
-     30.49,
-     "The energy moves to the ball, and now the ball moves."
-    ],
-    [
-     33.21,
-     "We say the energy was transferred."
-    ],
-    [
-     34.63,
-     "To transfer means to move from one thing to another."
-    ],
-    [
-     37.35,
-     "Food gives energy to your body."
-    ],
-    [
-     38.68,
-     "Your body gives energy to the ball."
-    ],
-    [
-     40.17,
-     "Energy moves along a chain!"
-    ],
-    [
-     41.88,
-     "Watch me wind up a toy car."
-    ],
-    [
-     42.93,
-     "Turning the key stores energy in a spring."
-    ],
-    [
-     44.58,
-     "I let go, and the stored energy makes the car move!"
-    ],
-    [
-     47.12,
-     "Let's think together."
-    ],
-    [
-     47.97,
-     "Wood stores energy."
-    ],
-    [
-     48.73,
-     "When it burns, which energy comes out?"
-    ],
-    [
-     50.25,
-     "Think with me."
-    ],
-    [
-     54.37,
-     "Heat and light!"
-    ],
-    [
-     56.2,
-     "Your turn."
-    ],
-    [
-     56.62,
-     "Which of these stores energy?"
-    ],
-    [
-     57.82,
-     "A battery, a pebble, or a sock?"
-    ],
-    [
-     59.11,
-     "Pause the video and choose."
-    ],
-    [
-     61.63,
-     "A battery!"
-    ],
-    [
-     63.05,
-     "Kiko said: after I kick the ball, the energy just disappears."
-    ],
-    [
-     65.6,
-     "Can you spot the mistake?"
-    ],
-    [
-     70.2,
-     "Energy does not disappear."
-    ],
-    [
-     71.26,
-     "It moves to the ball, and then to the air and the ground as heat and sound."
-    ],
-    [
-     74.86,
-     "Cars use fuel like petrol."
-    ],
-    [
-     75.94,
-     "The fuel stores energy, which moves the car."
-    ],
-    [
-     78.32,
-     "So the energy from Ravi's food went into his leg, and then into the ball."
-    ],
-    [
-     81.26,
-     "Goal!"
-    ],
-    [
-     82.01,
-     "Let's remember."
-    ],
-    [
-     82.63,
-     "Energy can be transferred from one thing to another."
-    ],
-    [
-     85.32,
-     "Food, fuel and batteries store energy."
-    ],
-    [
-     87.7,
-     "Well done, shining star! Now practise lesson 2.2 on Camday."
-    ]
-   ],
-   "times": {
-    "v22a": 28.86,
-    "v22b": 60.58
-   },
-   "chapters": [
-    [
-     5.19,
-     "Goal!"
-    ],
-    [
-     10.98,
-     "Kinds of energy"
-    ],
-    [
-     21.55,
-     "Transfer"
-    ],
-    [
-     37.1,
-     "Food is fuel"
-    ],
-    [
-     41.63,
-     "Watch me"
-    ],
-    [
-     46.87,
-     "Together"
-    ],
-    [
-     55.95,
-     "Your turn"
-    ],
-    [
-     62.8,
-     "Spot the mistake"
-    ],
-    [
-     74.61,
-     "In real life"
-    ],
-    [
-     78.07,
-     "Back to the goal"
-    ],
-    [
-     81.76,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "2.3": {
-   "src": "media/mv/sc4/2-3.mp4",
-   "poster": "media/mv/sc4/2-3_poster.jpg",
-   "srt": "media/mv/sc4/2-3.srt",
-   "dur": 84.8,
+   "dur": 85.76,
    "captions": [
     [
      0.6,
@@ -144750,237 +144230,773 @@
      "Stage 4 Science."
     ],
     [
+     3.25,
+     "Lesson 2.1: Energy around us."
+    ],
+    [
+     5.38,
+     "Think about your day."
+    ],
+    [
+     6.25,
+     "You ran and played."
+    ],
+    [
+     7.05,
+     "A lamp lit your room."
+    ],
+    [
+     7.92,
+     "A cooker made your dinner hot."
+    ],
+    [
+     9.72,
+     "What do all of these need?"
+    ],
+    [
+     10.86,
+     "Let's find out."
+    ],
+    [
+     12.07,
+     "Let's remember."
+    ],
+    [
+     12.7,
+     "Food gives our bodies what they need to move and grow."
+    ],
+    [
+     15.5,
+     "Quick question."
+    ],
+    [
+     16.15,
+     "What should you use to wash away germs?"
+    ],
+    [
+     21.38,
+     "Soap and water!"
+    ],
+    [
+     23.23,
+     "Everything that happens needs energy."
+    ],
+    [
+     25.54,
+     "Light energy lets us see."
+    ],
+    [
+     26.61,
+     "Heat energy keeps us warm."
+    ],
+    [
+     28.28,
+     "Sound energy lets us hear."
+    ],
+    [
+     29.44,
+     "Movement energy makes things go!"
+    ],
+    [
+     31.41,
+     "Your turn."
+    ],
+    [
+     31.83,
+     "What kind of energy does a lamp give out?"
+    ],
+    [
+     33.56,
+     "Pause the video and choose."
+    ],
+    [
+     36.09,
+     "Light!"
+    ],
+    [
+     37.25,
+     "Watch me spot energy in a campfire."
+    ],
+    [
+     38.7,
+     "It glows: light energy."
+    ],
+    [
+     39.66,
+     "It is warm: heat energy."
+    ],
+    [
+     40.66,
+     "It crackles: sound energy!"
+    ],
+    [
+     42.29,
+     "Let's think together."
+    ],
+    [
+     43.17,
+     "A car zooms along the road."
+    ],
+    [
+     44.3,
+     "Which kind of energy?"
+    ],
+    [
+     45.18,
+     "Think with me."
+    ],
+    [
+     49.31,
+     "Movement energy!"
+    ],
+    [
+     51.02,
+     "Your turn."
+    ],
+    [
+     51.44,
+     "You hit a drum."
+    ],
+    [
+     52.07,
+     "What kind of energy do you hear?"
+    ],
+    [
+     53.41,
+     "Pause the video and choose."
+    ],
+    [
+     55.94,
+     "Sound energy!"
+    ],
+    [
+     57.82,
+     "Kiko said: only machines use energy."
+    ],
+    [
+     59.39,
+     "Can you spot the mistake?"
+    ],
+    [
+     64.02,
+     "People, animals and plants use energy too!"
+    ],
+    [
+     65.81,
+     "You need energy to run and think."
+    ],
+    [
+     67.77,
+     "The Sun gives us light and heat energy."
+    ],
+    [
+     69.4,
+     "A guitar gives sound energy."
+    ],
+    [
+     70.57,
+     "Wind gives movement energy!"
+    ],
+    [
+     72.25,
+     "So running, the lamp and the cooker all need energy: movement, light and heat!"
+    ],
+    [
+     75.93,
+     "Let's remember."
+    ],
+    [
+     76.59,
+     "Everything that happens needs energy."
+    ],
+    [
+     78.75,
+     "Light, heat, sound and movement are kinds of energy."
+    ],
+    [
+     81.42,
+     "Well done, shining star! Now practise lesson 2.1 on Camday."
+    ]
+   ],
+   "times": {
+    "v21a": 35.04,
+    "v21b": 54.89
+   },
+   "chapters": [
+    [
+     5.13,
+     "A busy day"
+    ],
+    [
+     11.82,
+     "Germs and health"
+    ],
+    [
+     22.98,
+     "Kinds of energy"
+    ],
+    [
+     36.99,
+     "Watch me"
+    ],
+    [
+     42.04,
+     "Together"
+    ],
+    [
+     50.77,
+     "Your turn"
+    ],
+    [
+     57.57,
+     "Spot the mistake"
+    ],
+    [
+     67.52,
+     "In real life"
+    ],
+    [
+     72.0,
+     "Back to your day"
+    ],
+    [
+     75.68,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "2.2": {
+   "src": "media/mv/sc4/2-2.mp4?v=5229316",
+   "poster": "media/mv/sc4/2-2_poster.jpg",
+   "srt": "media/mv/sc4/2-2.srt",
+   "dur": 92.08,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.66,
+     "I'm Captain Shelly."
+    ],
+    [
+     2.53,
+     "Stage 4 Science."
+    ],
+    [
+     3.26,
+     "Lesson 2.2: Energy transfers."
+    ],
+    [
+     5.39,
+     "Ravi runs up and kicks the ball."
+    ],
+    [
+     6.7,
+     "The ball flies into the net."
+    ],
+    [
+     7.85,
+     "Goal!"
+    ],
+    [
+     8.6,
+     "Where did the ball get its energy?"
+    ],
+    [
+     9.99,
+     "Let's find out."
+    ],
+    [
+     11.15,
+     "Let's remember."
+    ],
+    [
+     11.76,
+     "Light, heat, sound and movement are kinds of energy."
+    ],
+    [
+     14.43,
+     "Quick question."
+    ],
+    [
+     15.08,
+     "A bell rings."
+    ],
+    [
+     15.64,
+     "Which kind of energy?"
+    ],
+    [
+     20.1,
+     "Sound!"
+    ],
+    [
+     21.26,
+     "Your leg is moving."
+    ],
+    [
+     22.05,
+     "It has movement energy."
+    ],
+    [
+     23.01,
+     "Then you kick the ball."
+    ],
+    [
+     24.52,
+     "Your turn."
+    ],
+    [
+     24.94,
+     "When you kick a ball, where does the energy go?"
+    ],
+    [
+     26.9,
+     "Pause the video and choose."
+    ],
+    [
+     29.43,
+     "Into the ball!"
+    ],
+    [
+     29.99,
+     "The energy moves to the ball, and now the ball moves."
+    ],
+    [
+     32.65,
+     "We say the energy was transferred."
+    ],
+    [
+     34.09,
+     "To transfer means to move from one thing to another."
+    ],
+    [
+     36.84,
+     "Food gives energy to your body."
+    ],
+    [
+     38.17,
+     "Your body gives energy to the ball."
+    ],
+    [
+     39.67,
+     "Energy moves along a chain!"
+    ],
+    [
+     41.38,
+     "Watch me wind up a toy car."
+    ],
+    [
+     42.49,
+     "Turning the key stores energy in a spring."
+    ],
+    [
+     44.21,
+     "I let go, and the stored energy makes the car move!"
+    ],
+    [
+     46.85,
+     "Let's think together."
+    ],
+    [
+     47.74,
+     "Wood stores energy."
+    ],
+    [
+     48.55,
+     "When it burns, which energy comes out?"
+    ],
+    [
+     50.16,
+     "Think with me."
+    ],
+    [
+     54.31,
+     "Heat and light!"
+    ],
+    [
+     56.14,
+     "Your turn."
+    ],
+    [
+     56.56,
+     "Which of these stores energy?"
+    ],
+    [
+     57.78,
+     "A battery, a pebble, or a sock?"
+    ],
+    [
+     59.09,
+     "Pause the video and choose."
+    ],
+    [
+     61.62,
+     "A battery!"
+    ],
+    [
+     62.96,
+     "Kiko said: after I kick the ball, the energy just disappears."
+    ],
+    [
+     65.46,
+     "Can you spot the mistake?"
+    ],
+    [
+     70.04,
+     "Energy does not disappear."
+    ],
+    [
+     71.07,
+     "It moves to the ball, and then to the air and the ground as heat and sound."
+    ],
+    [
+     74.6,
+     "Cars use fuel like petrol."
+    ],
+    [
+     75.7,
+     "The fuel stores energy, which moves the car."
+    ],
+    [
+     78.11,
+     "So the energy from Ravi's food went into his leg, and then into the ball."
+    ],
+    [
+     81.16,
+     "Goal!"
+    ],
+    [
+     81.92,
+     "Let's remember."
+    ],
+    [
+     82.56,
+     "Energy can be transferred from one thing to another."
+    ],
+    [
+     85.3,
+     "Food, fuel and batteries store energy."
+    ],
+    [
+     87.71,
+     "Well done, shining star! Now practise lesson 2.2 on Camday."
+    ]
+   ],
+   "times": {
+    "v22a": 28.38,
+    "v22b": 60.57
+   },
+   "chapters": [
+    [
+     5.14,
+     "Goal!"
+    ],
+    [
+     8.35,
+     "Why?"
+    ],
+    [
+     10.9,
+     "Kinds of energy"
+    ],
+    [
+     21.0,
+     "Transfer"
+    ],
+    [
+     36.59,
+     "Food is fuel"
+    ],
+    [
+     41.13,
+     "Watch me"
+    ],
+    [
+     46.59,
+     "Together"
+    ],
+    [
+     55.89,
+     "Your turn"
+    ],
+    [
+     62.71,
+     "Spot the mistake"
+    ],
+    [
+     74.35,
+     "In real life"
+    ],
+    [
+     77.86,
+     "Back to the goal"
+    ],
+    [
+     81.67,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "2.3": {
+   "src": "media/mv/sc4/2-3.mp4?v=4776871",
+   "poster": "media/mv/sc4/2-3_poster.jpg",
+   "srt": "media/mv/sc4/2-3.srt",
+   "dur": 85.04,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.66,
+     "I'm Captain Shelly."
+    ],
+    [
+     2.53,
+     "Stage 4 Science."
+    ],
+    [
      3.26,
      "Lesson 2.3: Energy changes."
     ],
     [
-     5.29,
+     5.3,
      "Camping in the dark, Mia switches on her torch."
     ],
     [
-     7.27,
+     7.28,
      "Click!"
     ],
     [
-     7.53,
+     7.54,
      "Now she can see."
     ],
     [
-     8.75,
+     8.76,
      "What happens to the energy inside?"
     ],
     [
-     10.2,
+     10.16,
      "Let's find out."
     ],
     [
-     11.39,
+     11.33,
      "Let's remember."
     ],
     [
-     12.04,
+     11.99,
      "Energy moves from one thing to another."
     ],
     [
-     13.72,
+     13.7,
      "Batteries store energy."
     ],
     [
-     15.26,
+     15.25,
      "Quick question."
     ],
     [
-     15.89,
+     15.85,
      "When you kick a ball, where does the energy go?"
     ],
     [
-     21.4,
+     21.27,
      "Into the ball!"
     ],
     [
-     23.17,
+     23.03,
      "The torch battery stores energy."
     ],
     [
-     24.54,
+     24.34,
      "The bulb changes it into light energy."
     ],
     [
-     26.71,
+     26.46,
      "A speaker changes electricity into sound."
     ],
     [
-     29.22,
+     28.93,
      "Your turn."
     ],
     [
-     29.66,
+     29.36,
      "What does a kettle change electricity into?"
     ],
     [
-     31.53,
+     31.22,
      "Pause the video and choose."
     ],
     [
-     34.1,
+     33.79,
      "Heat!"
     ],
     [
-     34.44,
+     34.12,
      "To boil the water."
     ],
     [
-     36.23,
+     35.88,
      "Watch me rub my hands together, fast."
     ],
     [
-     37.79,
+     37.41,
      "They feel warm!"
     ],
     [
-     38.42,
+     38.03,
      "Movement energy changed into heat energy."
     ],
     [
-     40.7,
+     40.28,
      "Let's think together."
     ],
     [
-     41.57,
+     41.19,
      "A TV changes electricity into two kinds of energy."
     ],
     [
-     43.65,
+     43.35,
      "Which two?"
     ],
     [
-     44.07,
+     43.78,
      "Think with me."
     ],
     [
-     48.2,
+     47.93,
      "Light and sound!"
     ],
     [
-     49.82,
+     49.85,
      "Your turn."
     ],
     [
-     50.25,
+     50.28,
      "What does a fan change electricity into?"
     ],
     [
-     51.96,
+     52.03,
      "Pause the video and choose."
     ],
     [
-     54.51,
+     54.61,
      "Movement!"
     ],
     [
-     55.06,
+     55.19,
      "The blades spin."
     ],
     [
-     56.6,
+     56.78,
      "Kiko said: a light bulb only makes light."
     ],
     [
-     58.27,
+     58.47,
      "Can you spot the mistake?"
     ],
     [
-     62.84,
+     63.05,
      "Touch an old bulb, and it is hot!"
     ],
     [
-     64.16,
+     64.39,
      "It makes light and some heat too."
     ],
     [
-     66.04,
+     66.27,
      "Solar panels change light from the Sun into electricity!"
     ],
     [
-     69.02,
+     69.23,
      "So Mia's torch changed stored energy from the battery into light."
     ],
     [
-     71.79,
+     72.0,
      "Now she can find her teddy!"
     ],
     [
-     73.49,
+     73.7,
      "Let's remember."
     ],
     [
-     74.1,
+     74.34,
      "Energy can change from one kind to another."
     ],
     [
-     76.41,
+     76.71,
      "A bulb makes light."
     ],
     [
-     77.22,
+     77.53,
      "A kettle makes heat."
     ],
     [
-     78.08,
+     78.38,
      "A speaker makes sound."
     ],
     [
-     79.02,
+     79.32,
      "A fan makes movement."
     ],
     [
-     80.46,
+     80.77,
      "Well done, shining star! Now practise lesson 2.3 on Camday."
     ]
    ],
    "times": {
-    "v23a": 33.05,
-    "v23b": 53.46
+    "v23a": 32.74,
+    "v23b": 53.56
    },
    "chapters": [
     [
-     5.04,
+     5.05,
      "Torch in the tent"
     ],
     [
-     11.14,
+     8.51,
+     "Why?"
+    ],
+    [
+     11.08,
      "Energy transfers"
     ],
     [
-     22.93,
+     22.78,
      "Energy changes"
     ],
     [
-     35.98,
+     35.63,
      "Watch me"
     ],
     [
-     40.45,
+     40.03,
      "Together"
     ],
     [
-     49.57,
+     49.6,
      "Your turn"
     ],
     [
-     56.35,
+     56.53,
      "Spot the mistake"
     ],
     [
-     65.79,
+     66.02,
      "In real life"
     ],
     [
-     68.77,
+     68.98,
      "Back to the tent"
     ],
     [
-     73.24,
+     73.45,
      "Remember"
     ]
    ],
@@ -144988,10 +145004,10 @@
    "burned": true
   },
   "2.4": {
-   "src": "media/mv/sc4/2-4.mp4",
+   "src": "media/mv/sc4/2-4.mp4?v=5453430",
    "poster": "media/mv/sc4/2-4_poster.jpg",
    "srt": "media/mv/sc4/2-4.srt",
-   "dur": 97.0,
+   "dur": 96.88,
    "captions": [
     [
      0.6,
@@ -145010,261 +145026,265 @@
      "Lesson 2.4: Energy and living things."
     ],
     [
-     5.72,
+     5.73,
      "In a sunny meadow, grass grows tall."
     ],
     [
-     7.21,
+     7.2,
      "A rabbit nibbles it."
     ],
     [
-     8.04,
+     8.02,
      "A fox watches the rabbit."
     ],
     [
-     9.62,
+     9.59,
      "Where does each one get its energy?"
     ],
     [
-     11.06,
+     11.02,
      "Let's find out."
     ],
     [
-     12.23,
+     12.19,
      "Let's remember."
     ],
     [
-     12.81,
+     12.83,
      "Energy can change from one kind to another."
     ],
     [
-     15.04,
+     15.21,
      "Quick question."
     ],
     [
-     15.71,
+     15.87,
      "What does a speaker change electricity into?"
     ],
     [
-     21.22,
+     21.36,
      "Sound!"
     ],
     [
-     22.43,
+     22.63,
      "Plants do not eat like we do."
     ],
     [
-     23.62,
+     23.82,
      "They make their own food in their leaves."
     ],
     [
-     25.86,
+     26.05,
      "Plants are called producers, because they produce food."
     ],
     [
-     28.7,
+     28.97,
      "Your turn."
     ],
     [
-     29.13,
+     29.4,
      "Where does a plant get its energy from?"
     ],
     [
-     30.8,
+     31.05,
      "Pause the video and choose."
     ],
     [
-     33.36,
+     33.59,
      "Sunlight!"
     ],
     [
-     33.76,
+     33.98,
      "Plants use energy from sunlight to make their food."
     ],
     [
-     36.55,
+     36.77,
      "Animals cannot make their own food."
     ],
     [
-     38.07,
+     38.26,
      "They eat plants or other animals."
     ],
     [
-     39.51,
+     39.67,
      "Animals are called consumers."
     ],
     [
-     41.32,
+     41.46,
      "Grass, rabbit, fox."
     ],
     [
-     42.08,
+     42.22,
      "This is a food chain."
     ],
     [
-     42.92,
+     43.06,
      "Energy passes along it."
     ],
     [
-     44.39,
+     44.53,
      "Watch me build a sea food chain."
     ],
     [
-     45.71,
+     45.86,
      "Seaweed uses sunlight."
     ],
     [
-     46.61,
+     46.77,
      "A small fish eats the seaweed."
     ],
     [
-     47.85,
+     48.02,
      "A shark eats the small fish!"
     ],
     [
-     49.55,
+     49.73,
      "Let's think together."
     ],
     [
-     50.42,
+     50.58,
      "A cow eats grass."
     ],
     [
-     51.12,
+     51.26,
      "Is the cow a producer, or a consumer?"
     ],
     [
-     52.65,
+     52.74,
      "Think with me."
     ],
     [
-     56.77,
+     56.85,
      "A consumer!"
     ],
     [
-     57.55,
+     57.59,
      "It eats."
     ],
     [
-     58.67,
+     58.69,
      "Your turn."
     ],
     [
-     59.09,
+     59.1,
      "In the food chain grass, rabbit, fox, which animal eats the rabbit?"
     ],
     [
-     61.87,
+     61.9,
      "Pause the video and choose."
     ],
     [
-     64.39,
+     64.43,
      "The fox!"
     ],
     [
-     66.13,
+     65.86,
      "Kiko said: plants get their food from the soil."
     ],
     [
-     68.1,
+     67.86,
      "Can you spot the mistake?"
     ],
     [
-     72.7,
+     72.47,
      "Plants take in water from the soil, but they make their food in their leaves, using sunlight!"
     ],
     [
-     77.1,
+     76.85,
      "All our food energy starts with the Sun."
     ],
     [
-     78.66,
+     78.45,
      "Even a burger: the cow ate grass, and the grass used sunlight!"
     ],
     [
-     81.63,
+     81.47,
      "So the grass got energy from the Sun."
     ],
     [
-     83.15,
+     82.96,
      "The rabbit got it from the grass."
     ],
     [
-     84.49,
+     84.29,
      "And the fox got it from the rabbit!"
     ],
     [
-     86.47,
+     86.24,
      "Let's remember."
     ],
     [
-     87.11,
+     86.85,
      "Plants are producers."
     ],
     [
-     88.01,
+     87.7,
      "They use sunlight to make food."
     ],
     [
-     89.88,
+     89.51,
      "Animals are consumers."
     ],
     [
-     90.85,
+     90.49,
      "Energy passes along a food chain."
     ],
     [
-     92.86,
+     92.5,
      "Well done, shining star! Now practise lesson 2.4 on Camday."
     ]
    ],
    "times": {
-    "v24a": 32.31,
-    "v24b": 63.34
+    "v24a": 32.54,
+    "v24b": 63.38
    },
    "chapters": [
     [
-     5.47,
+     5.48,
      "Sunny meadow"
     ],
     [
-     11.98,
+     9.34,
+     "Why?"
+    ],
+    [
+     11.94,
      "Energy changes"
     ],
     [
-     22.18,
+     22.38,
      "Producers"
     ],
     [
-     36.3,
+     36.52,
      "Consumers"
     ],
     [
-     44.14,
+     44.28,
      "Watch me"
     ],
     [
-     49.3,
+     49.48,
      "Together"
     ],
     [
-     58.42,
+     58.44,
      "Your turn"
     ],
     [
-     65.88,
+     65.61,
      "Spot the mistake"
     ],
     [
-     76.85,
+     76.6,
      "In real life"
     ],
     [
-     81.38,
+     81.22,
      "Back to the meadow"
     ],
     [
-     86.22,
+     85.99,
      "Remember"
     ]
    ],
@@ -145272,271 +145292,271 @@
    "burned": true
   },
   "3.1": {
-   "src": "media/mv/sc4/3-1.mp4",
+   "src": "media/mv/sc4/3-1.mp4?v=6344713",
    "poster": "media/mv/sc4/3-1_poster.jpg",
    "srt": "media/mv/sc4/3-1.srt",
-   "dur": 95.48,
+   "dur": 94.68,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     1.63,
+     1.67,
      "I'm Captain Shelly."
     ],
     [
-     2.48,
+     2.55,
      "Stage 4 Science."
     ],
     [
-     3.2,
+     3.3,
      "Lesson 3.1: Materials and particles."
     ],
     [
-     5.62,
+     5.77,
      "At the picnic, there is a wooden table, a plastic cup, juice, and a balloon full of air."
     ],
     [
-     9.55,
+     9.76,
      "What are they made of, and how are they different?"
     ],
     [
-     11.53,
+     11.72,
      "Let's find out."
     ],
     [
-     12.67,
+     12.85,
      "Let's remember."
     ],
     [
-     13.33,
+     13.44,
      "Plants use sunlight to make food."
     ],
     [
-     15.34,
+     15.29,
      "Quick question."
     ],
     [
-     15.99,
+     15.92,
      "Is a rabbit a producer, or a consumer?"
     ],
     [
-     21.16,
+     21.09,
      "A consumer!"
     ],
     [
-     22.5,
+     22.64,
      "Everything is made of materials."
     ],
     [
-     23.89,
+     24.0,
      "Wood, plastic, glass and metal are materials."
     ],
     [
-     26.38,
+     26.46,
      "Materials can be solid, liquid or gas."
     ],
     [
-     28.0,
+     28.07,
      "A solid keeps its shape."
     ],
     [
-     29.02,
+     29.08,
      "A liquid flows."
     ],
     [
-     29.65,
+     29.71,
      "A gas spreads out everywhere."
     ],
     [
-     31.43,
+     31.49,
      "Your turn."
     ],
     [
-     31.84,
+     31.89,
      "Is ice a solid, a liquid, or a gas?"
     ],
     [
-     33.27,
+     33.31,
      "Pause the video and choose."
     ],
     [
-     35.78,
+     35.81,
      "A solid!"
     ],
     [
-     36.23,
+     36.21,
      "It keeps its shape."
     ],
     [
-     37.85,
+     37.74,
      "All materials are made of tiny particles, too small to see."
     ],
     [
-     40.89,
+     40.69,
      "In a solid, they are packed tight."
     ],
     [
-     42.27,
+     42.04,
      "In a liquid, they slide past each other."
     ],
     [
-     43.9,
+     43.63,
      "In a gas, they zoom about, far apart!"
     ],
     [
-     45.96,
+     45.65,
      "Watch me sort my picnic."
     ],
     [
-     46.94,
+     46.64,
      "The table keeps its shape: solid."
     ],
     [
-     48.28,
+     48.01,
      "The juice pours: liquid."
     ],
     [
-     49.26,
+     49.0,
      "The air in the balloon spreads out: gas!"
     ],
     [
-     51.45,
+     51.2,
      "Let's think together."
     ],
     [
-     52.33,
+     52.06,
      "Steam from a kettle spreads out into the room."
     ],
     [
-     54.26,
+     53.95,
      "Solid, liquid or gas?"
     ],
     [
-     55.15,
+     54.81,
      "Think with me."
     ],
     [
-     59.29,
+     58.94,
      "A gas!"
     ],
     [
-     60.74,
+     60.3,
      "Your turn."
     ],
     [
-     61.15,
+     60.69,
      "Which of these is a liquid?"
     ],
     [
-     62.26,
+     61.76,
      "Milk, a stone, or the air in a balloon?"
     ],
     [
-     63.86,
+     63.3,
      "Pause the video and choose."
     ],
     [
-     66.37,
+     65.77,
      "Milk!"
     ],
     [
-     67.59,
+     66.98,
      "Kiko said: a gas is not a material, because I can't see it."
     ],
     [
-     69.97,
+     69.36,
      "Can you spot the mistake?"
     ],
     [
-     74.52,
+     73.92,
      "Gases are materials too!"
     ],
     [
-     75.53,
+     74.89,
      "They are made of particles, just far apart."
     ],
     [
-     77.87,
+     77.19,
      "Divers carry air in tanks."
     ],
     [
-     78.93,
+     78.29,
      "The gas is squashed in tight, so a lot fits inside!"
     ],
     [
-     81.55,
+     80.99,
      "So the table is a solid, the juice is a liquid, and the air in the balloon is a gas."
     ],
     [
-     84.9,
+     84.37,
      "All are materials!"
     ],
     [
-     86.17,
+     85.64,
      "Let's remember."
     ],
     [
-     86.82,
+     86.24,
      "Materials can be solid, liquid or gas."
     ],
     [
-     89.02,
+     88.3,
      "They are made of tiny particles."
     ],
     [
-     91.14,
+     90.48,
      "Well done, shining star! Now practise lesson 3.1 on Camday."
     ]
    ],
    "times": {
-    "v31a": 34.73,
-    "v31b": 65.32
+    "v31a": 34.76,
+    "v31b": 64.72
    },
    "chapters": [
     [
-     5.37,
+     5.52,
      "Picnic time"
     ],
     [
-     12.42,
+     12.6,
      "Energy"
     ],
     [
-     22.25,
+     22.39,
      "Materials"
     ],
     [
-     37.6,
+     37.49,
      "Particles"
     ],
     [
-     45.71,
+     45.4,
      "Watch me"
     ],
     [
-     51.2,
+     50.95,
      "Together"
     ],
     [
-     60.49,
+     60.05,
      "Your turn"
     ],
     [
-     67.34,
+     66.73,
      "Spot the mistake"
     ],
     [
-     77.62,
+     76.94,
      "In real life"
     ],
     [
-     81.3,
+     80.74,
      "Back to the picnic"
     ],
     [
-     85.92,
+     85.39,
      "Remember"
     ]
    ],
