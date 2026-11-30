@@ -2325,4 +2325,338 @@ p includes a quote | ['‘“"]
 p uses according to or a number | according to; \\d
 M FLOODS CLOSE CITY BRIDGE. Heavy rain caused floods in the north of the city on Friday. According to the river police, the water rose two metres in one night. While children were walking to school, the river covered the main bridge. Police closed the bridge at eight o'clock. 'We were watching the water rise from our window,' said one resident. Nobody was hurt, and the bridge opened again on Sunday.
 """)),
+("Entertainment", "Listening, reading and writing", "Fun at home, the history of film, screen time, storyboards and a dinosaur adventure.", parse("""
+L 8.1 | Entertainment at home | Listen to someone describe a video game and use -ed and -ing adjectives.
+W video game | a game you play on a screen | 🎮
+W level | one stage of a video game | 🪜
+W character | a person or animal in a story or game | 🧙
+W board game | a game played on a board, like chess | ♟️
+W graphics | the pictures in a computer game | 🖼️
+W addictive | so enjoyable that it is hard to stop | 🔁
+W relaxing | making you feel calm | 😌
+W challenging | difficult in an interesting way | 🧗
+G -ed and -ing adjectives | -ing adjectives describe the thing that causes a feeling (a boring film). -ed adjectives describe how a person feels (I was bored). | The game is exciting. / I am excited about the new level. / The ending was surprising, so I was surprised.
+g The last level was really ___. | exciting | excited, excite | the thing: -ing.
+g I was ___ when the film ended so early. | disappointed | disappointing, disappoint | the person's feeling: -ed.
+g That puzzle game is very ___. | relaxing | relaxed, relax | the thing: -ing.
+g My sister gets ___ when she loses. | annoyed | annoying, annoy | the person's feeling: -ed.
+g The graphics were ___. | amazing | amazed, amaze | the thing: -ing.
+g Are you ___ in board games? | interested | interesting, interest | the person: -ed.
+g The story was so ___ that I fell asleep. | boring | bored, bore | the thing: -ing.
+g We were ___ by the ending. | surprised | surprising, surprise | the person: -ed.
+g It's a ___ game, but I love it. | challenging | challenged, challenge | the thing: -ing.
+A Rory's favourite game | In the Cinema District of the Future City, a boy called Rory tells Leo about his favourite way to have fun at home.
+a Rory: My favourite thing at home is a video game called Island Builders. You start with an empty island and you build a whole town.
+a Rory: The best thing is that you can play it with your friends online. We work as a team, so it's never boring.
+a Rory: It's challenging, too. When a storm comes, you have to protect your houses. The graphics are amazing: the waves look real.
+a Rory: My mum was worried at first, but now she plays it with me. I was really surprised! She still doesn't let me play it all the time, though.
+a Rory: It can be addictive. But you have to know when to stop. After an hour, I usually go outside and play football.
+l What do you do in Island Builders? | build a whole town on an island | race cars, fight monsters | you build a whole town
+l Who does Rory play with? | his friends online | his teacher, nobody | play it with your friends online
+l What makes the game challenging? | protecting houses from storms | finding the island, reading instructions | When a storm comes, you have to protect your houses.
+l How did Rory feel about his mum playing? | surprised | annoyed, bored | I was really surprised!
+l What does Rory usually do after an hour? | goes outside and plays football | plays another game, goes to sleep | I usually go outside and play football.
+l Why does Rory say you have to know when to stop? | The game can be addictive. | His mum is angry., The game is boring. | It can be addictive.
+T Family games night | blog post
+> Every Friday, Noor's cousin Lina writes a blog about her family's games night.
+> This week we played three games. First, we tried a new board game about trains. The rules were confusing at first, and my little brother was very annoyed. But after twenty minutes it became exciting, and Dad was amazed when Mum won.
+> Then we played a word game on the tablet. It was quite relaxing, but Grandma was bored because the letters were too small for her.
+> Finally, we watched a short film about a lost robot. The ending was so surprising that we all shouted.
+> My rating: board game 4 stars, word game 2 stars, film 5 stars. Next week Grandma is choosing!
+q When is the family's games night? | every Friday | every Sunday, once a month | Every Friday
+q How did Lina's brother feel about the rules at first? | annoyed | bored, relaxed | my little brother was very annoyed
+q Who won the board game? | Mum | Dad, Lina's brother | Dad was amazed when Mum won
+q Why was Grandma bored with the word game? | The letters were too small for her. | It was too fast., She doesn't like words. | the letters were too small for her
+q What happened at the end of the film? | It was so surprising that everyone shouted. | Everyone fell asleep., The tablet broke. | The ending was so surprising that we all shouted.
+q Which game got the lowest rating? | the word game | the board game, the film | word game 2 stars
+t The board game was exciting from the very beginning. | F | It was confusing at first.
+t 'Dad was amazed' describes how Dad felt. | T | -ed adjective for a person's feeling.
+t Grandma will choose next week's game. | T | Next week Grandma is choosing!
+o The game is really exciting.
+o I was surprised by the ending.
+o The rules were confusing at first.
+o Grandma was bored.
+s graphics | grafics, graphix
+s addictive | adictive, addicktive
+s challenging | chalenging, challanging
+s character | charachter, caracter
+s relaxing | relaxxing, rilaxing
+P Write about your favourite way to have fun at home (a game, a film, a book, music, cooking). Say what it is, what you like about it, and how it makes you feel. Use at least two -ing adjectives and one -ed adjective correctly. | readers of the Cinema District fan wall | to explain why you enjoy it | 4-7 | 45
+p names the activity | game; film; book; music; cooking; drawing; puzzle; board game; series; video; model; building; painting; reading; dancing; lego
+p uses -ing adjectives for the thing | exciting; boring; relaxing; amazing; interesting; surprising; challenging; confusing; annoying; frightening
+p uses an -ed adjective for a feeling | excited; bored; relaxed; amazed; interested; surprised; annoyed; confused; frightened; tired
+p gives a reason | because; \\bso\\b; the best thing
+M My favourite way to have fun at home is building model planes. It is quite challenging, because the pieces are tiny. But it is also relaxing, so I do it after homework. The best thing is when the plane is finished and looks amazing. I always feel excited when I paint the last piece.
+
+L 8.2 | A short history of film | Read about the history of cinema and use the past simple passive for events.
+W cinema | a place where people watch films | 🎬
+W silent film | a film with no sound | 🤫
+W projector | a machine that shows films on a screen | 📽️
+W animated | made from drawings or models that seem to move | 🎨
+W special effects | tricks that make impossible things look real in a film | 🪄
+W studio | a place where films are made | 🏢
+W audience | the people who watch a film | 👥
+W timeline | a line showing events in the order they happened | 📆
+G Past simple passive | Use was / were + past participle when the action is more important than who did it. Add by + person if you want to say who did it. | The first films were shown in 1895. / Sound was added in the 1920s. / The film was directed by a woman.
+g The first films ___ shown in Paris in 1895. | were | was, are | plural: were + past participle.
+g Sound ___ added to films in the 1920s. | was | were, is | singular: was + past participle.
+g The first animated film was ___ by hand. | drawn | drew, draw | past participle: drawn.
+g Colour films ___ made popular in the 1930s. | were | was, are | plural: were.
+g The film was directed ___ a young woman. | by | from, of | passive + by.
+g Special effects ___ created with computers. | were | was, are being | plural: were.
+g The projector ___ invented by two brothers. | was | were, has | singular: was.
+g Many films ___ made in this studio. | were | was, are made | plural: were.
+g Was the film ___ in black and white? | made | make, making | was + made.
+T From flicker to film | information text
+> The Cinema District has a museum, and the first room tells the history of film.
+> In 1895, two French brothers, Auguste and Louis Lumière, showed short films to a paying audience in Paris. One film showed a train arriving at a station, and some people in the audience were frightened.
+> The first films were silent. Music was played by a pianist in the cinema, and words were shown on cards between the scenes.
+> In 1927, a film with spoken words was shown for the first time, and soon silent films disappeared.
+> Animated films became popular in the 1930s. Every picture was drawn by hand, so one short film needed thousands of drawings.
+> Today, many special effects are made with computers. But in the museum, the old Lumière projector is still kept in a glass case, and next to it is Professor Quill's next clue.
+q Who showed films to a paying audience in 1895? | the Lumière brothers | Professor Quill, a pianist | two French brothers, Auguste and Louis Lumière
+q Why were some people frightened? | The film showed a train arriving. | The cinema was dark., The music was loud. | One film showed a train arriving at a station
+q How did silent films have music? | A pianist played in the cinema. | The film had sound., Nobody played music. | Music was played by a pianist in the cinema
+q When was a film with spoken words first shown? | in 1927 | in 1895, in the 1930s | In 1927
+q Why did a short animated film need thousands of drawings? | Every picture was drawn by hand. | Computers were slow., The films were very long. | Every picture was drawn by hand
+q Where is Professor Quill's clue? | next to the old projector | under a seat, on the screen | next to it is Professor Quill's next clue
+t The first films had spoken words. | F | They were silent.
+t 'Music was played by a pianist' is in the passive. | T | was + played (by...).
+t Today many special effects are made with computers. | T | That is the last fact.
+o The first films were shown in 1895.
+o Music was played by a pianist.
+o Every picture was drawn by hand.
+o Sound was added in the 1920s.
+s cinema | sinema, cinemma
+s projector | projecter, prodjector
+s animated | animatted, annimated
+s audience | audiance, awdience
+s effects | efects, affects
+P Make a timeline of another form of entertainment (video games, television, music players, toys). Write at least four events in order with years, using the past simple passive at least three times. | visitors to the Cinema District museum | to show how the entertainment changed over time | 4-7 | 40
+p names the form of entertainment | game; television; tv; radio; music; toy; phone; camera; record; film
+p uses dates | \\d{4}
+p uses the past simple passive | \\b(was|were) \\w+(ed|en|wn|ade|ld|ght|ut)\\b
+p shows change over time | first; then; later; today; now; became; by
+M The first television pictures were shown in 1926. In the 1950s, televisions were bought by millions of families. Colour television was introduced in the 1960s. The first remote controls were made later, in the 1970s. Today, many programmes are watched on phones and tablets.
+
+L 8.3 | Screen time | Follow a class discussion about screen time and use adverbs of time and frequency.
+W screen time | the time you spend looking at screens | 📱
+W schedule | a plan of when things will happen | 🗓️
+W distract | to stop someone thinking about what they should do | 🐝
+W sociable | enjoying being with other people | 🧑‍🤝‍🧑
+W bad-tempered | easily annoyed | 😤
+W limit | the greatest amount allowed | 🚧
+W device | a phone, tablet or computer | 💻
+W properly | in the right way | ✅
+G Adverbs of frequency and time | Frequency adverbs (always, usually, often, sometimes, rarely, never) go before the main verb but after be. Time phrases (every day, at weekends, after dinner, twice a week) usually go at the end. | I never use my phone in bed. / We usually watch a film at weekends. / She is always tired after screens.
+g I ___ use my tablet before school. | never | ever, not | frequency adverb before the verb.
+g We usually watch a film ___ weekends. | at | in, on the | at weekends.
+g He is ___ bad-tempered after gaming. | often | oftenly, many | after be: is often.
+g I play games ___ a week. | twice | two times of, double | twice a week.
+g She ___ reads before bed. | always | ever, still | frequency adverb before the verb.
+g We switch off all screens ___ dinner. | during | while, until | during + noun.
+g I check messages only ___ my homework. | after | while, during | after + noun.
+g Do you ___ sleep with your phone? | ever | never, always not | question: ever.
+g Screens can ___ you from school work. | distract | distracts, distracting | can + verb.
+A Our screen-time schedule | In the Cinema District school, Mr Stern's class plans a screen-time schedule.
+a Mr Stern: Too much screen time can make us tired and bad-tempered. Let's make a schedule together. What do you suggest?
+a Anya: I think we should never use screens in the hour before bed. Then we can sleep properly.
+a Jamal: And no phones during dinner. We usually talk more when the screens are off.
+a Anya: On school days, we can play games for one hour, but only after homework.
+a Jamal: At weekends it can be two hours, because we have more free time.
+a Mr Stern: Good. Anything else?
+a Anya: Yes! Every Sunday we should do something outside with no devices at all. Maybe a walk or a bike ride.
+l Why does Mr Stern want a schedule? | Too much screen time can make us tired and bad-tempered. | The school has no computers., The class wants more games. | Too much screen time can make us tired and bad-tempered.
+l When should they never use screens? | in the hour before bed | on Sundays, after school | never use screens in the hour before bed
+l What do people usually do when screens are off at dinner? | talk more | eat faster, sleep | We usually talk more when the screens are off.
+l How long can they play games on school days? | one hour, after homework | two hours, no time at all | for one hour, but only after homework
+l Why can they have more time at weekends? | They have more free time. | There is no homework ever., Parents are at work. | because we have more free time
+l What should they do every Sunday? | something outside with no devices | play a long game, watch a film | Every Sunday we should do something outside
+T Mia's screen diary | diary
+> Noor finds a screen-time diary on the classroom wall. It belongs to a girl called Mia.
+> Monday: I watched videos for two hours after school and didn't finish my homework. I was bad-tempered at dinner.
+> Tuesday: I put my tablet in the kitchen before bed. I slept properly for the first time this week!
+> Wednesday: I usually play games on Wednesdays, but today I went to the park with my sister instead. We rarely do that.
+> Thursday: I used the computer for my project, which was fine, but I was often distracted by messages.
+> Friday: Our family never uses screens during dinner now. Dad told the funniest story about his school.
+> My plan for next week: always finish homework first, and switch off the tablet at eight o'clock.
+q What happened on Monday? | Mia watched videos for two hours and didn't finish her homework. | She went to the park., She slept well. | I watched videos for two hours
+q Why did Mia sleep properly on Tuesday? | She left her tablet in the kitchen. | She was very tired., She read a book. | I put my tablet in the kitchen before bed.
+q What did Mia do instead of playing games on Wednesday? | went to the park with her sister | watched a film, did a project | I went to the park with my sister instead.
+q What distracted her on Thursday? | messages | her sister, the park | I was often distracted by messages.
+q What is the new rule at dinner? | Nobody uses screens. | Everyone watches TV., Only Dad uses a phone. | Our family never uses screens during dinner now.
+q What will Mia always do first next week? | finish her homework | play a game, call a friend | always finish homework first
+t Mia goes to the park with her sister very often. | F | We rarely do that.
+t Using a screen for a project can be useful. | T | which was fine
+t Mia's plan uses a frequency adverb. | T | always finish homework first
+o I never use screens before bed.
+o We usually talk more at dinner.
+o She was often distracted by messages.
+o I play games twice a week.
+s schedule | shedule, schedual
+s distracted | distrackted, distracted
+s sociable | sociabel, socialble
+s properly | propperly, proprely
+s device | devise, divice
+P Write your own screen-time schedule for one week. Give at least four rules with adverbs of frequency or time phrases, and explain one rule with because. | your family | to help everyone use screens in a healthy way | 4-7 | 45
+p uses adverbs of frequency | always; usually; often; sometimes; rarely; never
+p uses time phrases | every day; at weekends; on (monday|tuesday|wednesday|thursday|friday|saturday|sunday|school days); after (dinner|school|homework); before (bed|school); a week; a day; during
+p names screens or devices | screen; phone; tablet; computer; tv; television; game; device; laptop
+p explains a rule | because; \\bso\\b; so that
+M On school days, I will only use my tablet after homework, for one hour. I will never take my phone to bed, because I want to sleep properly. We always switch off the TV during dinner. At weekends, I can play games for two hours. Every Sunday, we usually go cycling with no devices.
+
+L 8.4 | Creating film scenes | Plan film scenes on a storyboard and write dialogue with correct speech punctuation.
+W storyboard | a set of drawings that plan the scenes of a film | 🎞️
+W scene | one part of a film in one place | 🎬
+W trailer | a short film that advertises a new film | 🍿
+W thought bubble | a shape that shows what a character is thinking | 💭
+W dialogue | the words that characters say | 💬
+W sound effect | a sound added to a film, like thunder | 🔊
+W close-up | a picture taken very near to something | 🔍
+W genre | a type of film, like comedy or adventure | 🗂️
+G Punctuating direct speech | Put the spoken words inside speech marks. Put a comma, full stop, question mark or exclamation mark inside the speech marks. Use said, asked or shouted + the speaker. | 'Wait for me!' shouted Tom. / 'Where are we?' asked Mia. / 'It's dark,' said Dad.
+g ___Where is the key?' asked Ali. | ' | ", ( | speech starts with a speech mark.
+g 'It's too dark___' said Mum. | , | ., ! | a comma before said.
+g 'Help!___ shouted the boy. | ' | ., , | close the speech marks after !.
+g 'Are you ready?' ___ the director. | asked | said?, told | a question: asked.
+g 'Quiet, everyone,' ___ the teacher. | said | asked, told | a statement: said.
+g 'Run!' ___ Leo. | shouted | asked, whispered quietly | an exclamation: shouted.
+g The first ___ shows a dark castle. | scene | genre, trailer | one part of the film: scene.
+g A funny film is a ___. | comedy | thriller, documentary | the genre: comedy.
+g We drew a ___ to plan the film. | storyboard | trailer, sound effect | drawings that plan a film: storyboard.
+T The haunted lift | storyboard
+> In the Cinema District studio, Leo and Noor find a storyboard for a short comedy film.
+> Scene 1: A tall, dark hotel. Thunder. Three brothers arrive with heavy suitcases. 'This is the cheapest hotel in the city,' said Dad.
+> Scene 2: The lift doors open with a loud creak. A sign says: ROOM 13 – TOP FLOOR. 'I'm not going in there,' whispered the youngest brother, Pip.
+> Scene 3: Close-up of the lift buttons. They light up on their own. 'Who pressed that?' asked Max.
+> Scene 4: The lift stops between two floors. The lights go out. A thought bubble above Pip: Why did I come here?
+> Scene 5: The lights come back on. A small dog is sitting on the buttons, wagging its tail. 'So you're the ghost!' laughed Dad.
+q What genre is the film? | a comedy | a documentary, a news report | a storyboard for a short comedy film
+q Why did the family choose the hotel? | It was the cheapest. | It was the biggest., It had a pool. | 'This is the cheapest hotel in the city,' said Dad.
+q Who didn't want to go in the lift? | Pip | Max, Dad | whispered the youngest brother, Pip
+q What happens in the close-up scene? | The buttons light up on their own. | The dog barks., Dad laughs. | Close-up of the lift buttons. They light up on their own.
+q What is in the thought bubble? | Pip thinking 'Why did I come here?' | Dad's plan, a map of the hotel | A thought bubble above Pip
+q Who was pressing the buttons? | a small dog | a ghost, Max | A small dog is sitting on the buttons
+t Each scene has a number and a short description. | T | Scene 1 to Scene 5.
+t 'Who pressed that?' asked Max. is punctuated correctly. | T | question mark inside the speech marks, then asked.
+t The film ends with a real ghost. | F | It is a dog.
+o 'Wait for me!' shouted Pip.
+o 'Who pressed that?' asked Max.
+o 'So you're the ghost!' laughed Dad.
+o The lift stops between two floors.
+s storyboard | storybored, story-bord
+s dialogue | dialog, dialouge
+s scene | seen, sene
+s whispered | wispered, whisperd
+s genre | jenre, genra
+P Continue the storyboard with three more scenes (Scene 6, 7 and 8). For each scene, write one sentence about what we see and one line of dialogue with correct speech punctuation. | the film crew in the Cinema District studio | to plan the next part of the film | 6-9 | 50
+p numbers the scenes | scene 6; scene 7; scene 8
+p uses speech marks | ['‘’“”"]
+p uses a speaking verb | said; asked; shouted; whispered; laughed; cried; replied
+p describes what we see | close-up; we see; the (lift|door|dog|lights|room|hotel)|in the
+M Scene 6: The dog runs out of the lift and down a long corridor. 'Come back!' shouted Max. Scene 7: The family follows the dog into Room 13. It is full of balloons. 'What is this?' asked Pip. Scene 8: The hotel owner jumps out with a cake. 'Happy birthday, Pip!' everyone said.
+
+L 8.5 | The valley of giants | Read an adventure extract, notice how tension is built and predict what happens next.
+W dinosaur | a very large animal that lived millions of years ago | 🦖
+W fossil | the shape of a very old animal or plant kept in rock | 🦴
+W ancient | very old | 🏺
+W footprint | a mark made by a foot | 👣
+W tremble | to shake a little because of fear or cold | 🫨
+W valley | low land between hills or mountains | 🏞️
+W freeze | to stop moving suddenly | 🧊
+W enormous | extremely big | 🐘
+G Building tension | Writers build tension with short sentences, sounds, details that come closer and closer, and questions the reader wants answered. | Silence. / Then the ground trembled. / Something was moving behind the trees.
+g ___, the ground began to tremble. | Suddenly | Sudden, Suddenness | an adverb to start a sentence.
+g Silence. ___ a branch snapped. | Then | Than, That | Then = next.
+g Something ___ moving behind the trees. | was | were, is | something + was.
+g The footprints were ___ than a car. | bigger | more big, biggest | comparative: bigger.
+g Nobody ___. Nobody breathed. | moved | move, moving | past simple: moved.
+g It was the most ___ animal she had ever seen. | enormous | enormously, enormity | adjective after the most.
+g Her hands began ___ tremble. | to | for, at | began to + verb.
+g They ___ still and listened. | froze | freezed, frozen | freeze - froze.
+g What ___ they find in the valley? | will | would to, are | prediction question: will.
+T The valley of giants | adventure story
+> The last door of the Cinema District led to a virtual reality room. When Noor put on the headset, she was standing in a hot, green valley full of giant ferns.
+> 'Leo?' she called. Her voice sounded strange in the heavy air.
+> 'Over here,' said Leo. He was kneeling next to a footprint in the mud. It was wider than a car tyre and it had three long toes.
+> 'It's only a game,' said Noor. But her hands were trembling.
+> Then they heard it. A low sound, like a drum, far away. Boom. Then again, closer. Boom. The water in the footprint began to shake in small circles.
+> Leo stood up slowly. 'Noor,' he whispered. 'Don't move.'
+> Through the ferns, a head appeared, higher than the trees. Enormous yellow eyes looked down. And then the dinosaur did something that neither of them expected: it lowered its head and gently dropped a small golden key at Noor's feet.
+q Where was Noor when she put on the headset? | in a hot, green valley | in a cold cave, on a ship | standing in a hot, green valley full of giant ferns
+q What did Leo find? | a huge footprint in the mud | a fossil, a map | kneeling next to a footprint in the mud
+q How big was the footprint? | wider than a car tyre | as small as a hand, as big as a house | It was wider than a car tyre
+q What made the water in the footprint shake? | the dinosaur's heavy steps | the wind, Leo's hand | Boom ... The water in the footprint began to shake
+q Why did Leo tell Noor not to move? | He was afraid the dinosaur would see them. | He wanted to take a photo., She was standing on a fossil. | He sensed danger coming closer.
+q What did the dinosaur do in the end? | It dropped a golden key at Noor's feet. | It ran away., It attacked them. | gently dropped a small golden key at Noor's feet
+q How does the writer build tension with the sound? | It gets closer and closer. | It stops suddenly., It is very quiet all the time. | Boom. Then again, closer. Boom.
+t Noor was completely calm. | F | Her hands were trembling.
+t 'Boom.' is a very short sentence that builds tension. | T | Short sentences make readers feel uneasy.
+t The ending is a surprise. | T | neither of them expected
+o Then they heard it.
+o Her hands were trembling.
+o The footprint was wider than a car tyre.
+o Don't move.
+s dinosaur | dinasaur, dinosour
+s footprint | footprnit, foot-print
+s enormous | enormus, inormous
+s trembling | trembeling, tremblin
+s valley | vally, valey
+P Write a short adventure scene where explorers meet something surprising. Build tension with at least two short sentences, a sound that comes closer, and an unexpected ending. | readers of the Cinema District story wall | to keep them excited until the last line | 6-10 | 60
+p uses short sentences for tension | (^|[.!?] )[A-Z][a-z]+[.!]
+p uses a sound | boom; crack; snap; rumble; roar; thud; crash; splash; creak; hiss; scratch; knock; bang; buzz; howl; sound; noise
+p shows something coming closer | closer; nearer; came towards; louder; appeared
+p has a surprise at the end | but; suddenly; then; unexpected; instead; to (our|their|her|his) surprise
+M The cave was cold and dark. Mia held the torch tightly. Silence. Then they heard a scratching sound, far away. Scratch. Then closer. Scratch, scratch. The torch began to shake in her hand. Something was coming towards them along the wall. Tom grabbed her arm. And then, out of the shadows, came a tiny white kitten, carrying the lost map in its mouth.
+
+L 8.6 | Film review | Write a film or game review that describes the story and gives a recommendation.
+W review | a piece of writing that gives an opinion about a film, book or game | ⭐
+W plot | what happens in a story | 🗺️
+W director | the person who makes a film | 🎬
+W recommend | to say that something is good and someone should try it | 👍
+W rating | a score, often given in stars | 🌟
+W hilarious | extremely funny | 😂
+W gripping | so exciting that you can't stop watching | 🎢
+W predictable | easy to guess what will happen | 🔮
+G Writing a review | Give the title and genre, a short summary of the plot without the ending, what you liked and didn't like, and a recommendation with a rating. Use the present simple to tell the plot. | 'Lost Robot' is an animated adventure. / A small robot gets lost in a big city. / I would recommend it to anyone who likes...
+g 'Lost Robot' ___ an animated adventure. | is | was being, are | present simple: is.
+g In the film, a robot ___ lost in a big city. | gets | got, getting | present simple for the plot.
+g I would recommend it ___ anyone who loves animals. | to | for, at | recommend it to someone.
+g The ending was a bit ___, so I guessed it. | predictable | gripping, hilarious | easy to guess: predictable.
+g The jokes were ___. I laughed all the time. | hilarious | boring, predictable | very funny: hilarious.
+g I give it four ___ of five. | out | from, in | four out of five.
+g It ___ by a young director from Brazil. | was directed | directed, is directing | passive: was directed.
+g The best ___ was the race at the end. | scene | genre, rating | one part: scene.
+g I ___ enjoyed the music. | really | real, reals | adverb before the verb.
+T The Cinema District review wall | reviews
+> At the end of the Cinema District, explorers leave reviews of films they have seen.
+> 'Paper Planes' is a family drama about a boy who wants to win a paper plane competition. The plot is simple but gripping, and the scenes in the sky are beautiful. The only problem is that the ending is a bit predictable. I would recommend it to anyone who likes stories about friendship. Rating: 4 out of 5. – Sami
+> 'Space Cats' is an animated comedy. Three cats accidentally fly a rocket to the Moon. The jokes are hilarious and the music is great, but it is too long for small children. Rating: 3 out of 5. – Ella
+> Below the reviews, the last piece of the Cinema District map is pinned with a golden star.
+q What genre is 'Paper Planes'? | a family drama | a comedy, a horror film | a family drama
+q What does Sami think of the ending? | It is a bit predictable. | It is surprising., It is hilarious. | the ending is a bit predictable
+q Who would Sami recommend the film to? | people who like stories about friendship | small children, people who like horror | anyone who likes stories about friendship
+q What happens in 'Space Cats'? | Three cats fly a rocket to the Moon. | A boy wins a competition., Cats build a town. | Three cats accidentally fly a rocket to the Moon.
+q What is Ella's problem with 'Space Cats'? | It is too long for small children. | The jokes are bad., The music is boring. | it is too long for small children
+q Which film got the higher rating? | 'Paper Planes' | 'Space Cats', They got the same rating. | 4 out of 5 against 3 out of 5
+t Both reviews give a rating. | T | 4 out of 5 and 3 out of 5.
+t The reviews tell the ending of the films. | F | They only give a short summary.
+t The plots are told in the present simple. | T | wants, fly
+o I would recommend it to my friends.
+o The jokes are hilarious.
+o The ending is a bit predictable.
+o I give it four out of five.
+s review | reveiw, reviw
+s recommend | recomend, reccommend
+s hilarious | hillarious, hilarius
+s predictable | predictible, predictabel
+s director | directer, derector
+P Write a review of a film, series, book or video game you know. Give the title and genre, a short summary of the plot (don't give away the ending), what you liked and didn't like, a recommendation and a rating. | other explorers on the review wall | to help them decide whether to watch or play it | 5-8 | 60
+p gives the title and genre | is a; is an; comedy; drama; adventure; animated; fantasy; horror; documentary; game; series; book
+p summarises the plot in the present simple | \\b(is about|tells|follows|wants|tries|finds|lives|has to|goes)\\b
+p gives a good point and a bad point | but; however; the only problem; i liked; i didn't like; the best
+p recommends it | recommend; you should; perfect for; great for
+p gives a rating | out of; stars; /10; /5
+M 'Moon Garden' is an animated adventure about a girl who finds a secret garden on the Moon. She has to protect it from a greedy company. The pictures are beautiful and the music is gripping. However, the middle part is a bit slow. I would recommend it to anyone who likes nature and space. I give it four out of five stars.
+""")),
 ]
