@@ -42,7 +42,7 @@ jobs:
             python3 tools/maths_video/build.py render $1 $2 $3
           }
           export -f one
-          cat mine.txt | xargs -P 3 -I{} bash -c 'one {} || echo "FAILED {}"' 2>&1 | tee out.txt
+          mkdir -p mv-logs; cat mine.txt | xargs -P 2 -I{} bash -c 'k=$(echo {} | tr " " _); one {} > mv-logs/$k.txt 2>&1 || echo "FAILED {}" | tee -a mv-logs/$k.txt'; tail -n 5 mv-logs/*
       - name: push outputs
         if: always()
         run: |
@@ -58,7 +58,6 @@ jobs:
           ls mv-entries
           export GIT_INDEX_FILE=$(mktemp -u)
           files=$(python3 -c "import json,glob;[print('web/'+json.load(open(f))['entry'][k]) for f in glob.glob('mv-entries/*.json') for k in ('src','poster','srt')]")
-          [ -n "$files" ] || exit 1
-          git add --sparse -f mv-entries $files
+          git add --sparse -f mv-logs $([ -n "$files" ] && echo mv-entries $files)
           git -c user.name=mv-render -c user.email=mv@camday.invalid commit-tree "$(git write-tree)" -m "Rendered lesson videos (batch ${{ matrix.batch }})" > sha
           git push -f origin "$(cat sha):refs/heads/mv-out-${{ matrix.batch }}"
