@@ -126,3 +126,90 @@ def dim(art_id, lamps, **k):
 def lights_out(art_id, lamps, **k):
     from maths_video.prim import PA
     return [PA(art_id, f"{l}g", [{"opacity": 1}, {"opacity": 0}], 0.3, fill="forwards", nopoint=True, **k) for l in lamps]
+
+
+# ---------- satellites ----------
+def sat_orbit():
+    """the Earth with a satellite going round (part `sat`, turning about the Earth); `pull`: gravity arrow towards the Earth;
+    `go`: its forwards speed; `fly`: the straight path it would take with no gravity"""
+    cx, cy, r = 240, 210, 150
+    return svgv("0 0 480 420", f'''<rect x="0" y="0" width="480" height="420" rx="20" fill="#14213D"/>
+      <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#C9CFDA" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <text x="{cx}" y="{cy + 34}" font-size="96" text-anchor="middle">🌍</text>
+      <g data-p="sat"><circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="none"/><text x="{cx}" y="{cy - r + 16}" font-size="40" text-anchor="middle">🛰️</text></g>
+      <g data-p="arrows">{farrow("pull", cx, cy - r + 26, 0, 70, RED, "gravity", 8)}{farrow("go", cx + 24, cy - r, 110, 0, YEL, "fast", 8)}</g>
+      <g data-p="fly"><path d="M{cx + 20} {cy - r} L470 {cy - r}" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/></g>''')
+
+
+def circle_sat(art_id, lap=6, **k):
+    from maths_video.prim import PA
+    return PA(art_id, "sat", [{"transform": "rotate(0deg)"}, {"transform": "rotate(360deg)"}], lap, rep="end", ease="linear", fill="none", nopoint=True, **k)
+
+
+# ---------- friction: a block on a smooth and a rough surface ----------
+def slopes():
+    """two floors: shiny (top) and rough (bottom); a sock slides far on the shiny one, a trainer stops soon on the rough one"""
+    bumps = "".join(f'<path d="M{x} 300 l8 -10 l8 10" fill="none" stroke="{INK}" stroke-width="3"/>' for x in range(20, 460, 16))
+    return svgv("0 0 480 340", f'''<rect x="10" y="130" width="460" height="14" fill="#CFE6FB" {SW}/>{label(470, 170, "shiny floor", size=18, anchor="end")}
+      <rect x="10" y="300" width="460" height="14" fill="#C8925A" {SW}/>{bumps}{label(470, 336, "rough mat", size=18, anchor="end")}
+      <g data-p="sock"><text x="50" y="128" font-size="56">🧦</text></g><g data-p="shoe"><text x="50" y="292" font-size="56">👟</text></g>
+      <g data-p="fr">{farrow("frA", 140, 270, -60, 0, BLUE, "friction", 8)}</g>''')
+
+
+def slide(art_id, p, dist, dur, **k):
+    from maths_video.prim import PA
+    return PA(art_id, p, [{"transform": "translateX(0)"}, {"transform": f"translateX({dist}px)"}], dur, fill="both", ease="ease-out", **k)
+
+
+# ---------- tug of war ----------
+def tug():
+    """a rope with a knot (part `rope` moves) and two pulls; `L`/`R` are the team arrows (scale to change size)"""
+    return svgv("0 0 480 260", f'''<path d="M0 200 H480" stroke="{INK}" stroke-width="3"/><path d="M240 150 V210" stroke="{RED}" stroke-width="4" stroke-dasharray="6 6"/>
+      <g data-p="rope"><path d="M60 140 H420" stroke="#C8925A" stroke-width="12" stroke-linecap="round"/><circle cx="240" cy="140" r="12" fill="{RED}" {SW}/>
+      <text x="40" y="190" font-size="64" text-anchor="middle">🧍</text><text x="440" y="190" font-size="64" text-anchor="middle">🧍</text></g>
+      {farrow("L", 200, 70, -140, 0, BLUE, "pull", 10)}{farrow("R", 280, 70, 140, 0, GREEN, "pull", 10)}''')
+
+
+# ---------- magnets ----------
+def bar(x, y, p, flip=False, w=170):
+    a, b = ("S", "N") if flip else ("N", "S")
+    ca, cb = (BLUE, RED) if flip else (RED, BLUE)
+    return (f'<g data-p="{p}"><rect x="{x}" y="{y}" width="{w // 2}" height="54" fill="{ca}" {SW}/><rect x="{x + w // 2}" y="{y}" width="{w // 2}" height="54" fill="{cb}" {SW}/>'
+            f'{label(x + w // 4, y + 37, a, size=28, fill="#fff")}{label(x + 3 * w // 4, y + 37, b, size=28, fill="#fff")}</g>')
+
+
+def two_magnets(like=False):
+    """two bar magnets facing each other: opposite poles (N…S) or like poles (N…N)"""
+    return svgv("0 0 480 160", bar(20, 50, "mA", flip=True) + bar(290, 50, "mB", flip=not like) + f'<g data-p="sp">{label(240, 30, "", size=20)}</g>')
+
+
+def snap(art_id, **k):
+    from maths_video.prim import PA
+    return [PA(art_id, "mA", [{"transform": "translateX(0)"}, {"transform": "translateX(50px)"}], 0.7, fill="both", ease="ease-in", **k),
+            PA(art_id, "mB", [{"transform": "translateX(0)"}, {"transform": "translateX(-50px)"}], 0.7, fill="both", ease="ease-in", nopoint=True, **k)]
+
+
+def push_apart(art_id, **k):
+    from maths_video.prim import PA
+    return [PA(art_id, "mA", [{"transform": "translateX(40px)"}, {"transform": "translateX(-10px)"}], 0.6, fill="both", ease="ease-out", **k),
+            PA(art_id, "mB", [{"transform": "translateX(-40px)"}, {"transform": "translateX(10px)"}], 0.6, fill="both", ease="ease-out", nopoint=True, **k)]
+
+
+def field():
+    """a bar magnet with field lines from pole to pole (parts fl0…fl5 to draw on); paper clips hang from the ends (`clips`)"""
+    lines = "".join(f'<path data-p="fl{i}" d="M150 {200 - s * 6} C150 {200 - s * 30} 330 {200 - s * 30} 330 {200 - s * 6}" fill="none" stroke="#8A94A6" stroke-width="2.5"/>' for i, s in enumerate((1, 2.2, 3.6, -1, -2.2, -3.6)))
+    clips = "".join(f'<path d="M{x} {232 + j * 26} h10 v20 h-10 z" fill="none" stroke="#7D8DA5" stroke-width="4"/>' for x in (112, 360) for j in range(4))
+    return svgv("40 40 400 320", f'{lines}{bar(150, 173, "mag", w=180)}<g data-p="clips">{clips}</g><g data-p="mid"><path d="M236 232 h10 v20 h-10 z" fill="none" stroke="#7D8DA5" stroke-width="4"/></g>')
+
+
+def tray():
+    """objects on a tray; the magnetic ones (clip, key) jump to the magnet"""
+    items = (("clip", "📎", 80), ("key", "🔑", 170), ("coin", "🪙", 260), ("pencil", "✏️", 340), ("spoon", "🥄", 420))
+    it = "".join(f'<g data-p="{p}"><text x="{x}" y="290" font-size="52" text-anchor="middle">{e}</text></g>' for p, e, x in items)
+    return svgv("0 0 480 330", f'<rect x="20" y="300" width="440" height="16" rx="6" fill="#C8925A" {SW}/><g data-p="mg"><text x="240" y="90" font-size="76" text-anchor="middle">🧲</text></g>{it}')
+
+
+def pick(art_id, p, x, **k):
+    """item p (at x) jumps up to the magnet"""
+    from maths_video.prim import PA
+    return PA(art_id, p, [{"transform": "translate(0,0)"}, {"transform": f"translate({240 - x}px,-190px)"}], 0.6, fill="both", ease="ease-in", **k)
