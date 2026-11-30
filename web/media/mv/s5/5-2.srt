@@ -1,0 +1,275 @@
+1
+00:00:00,600 --> 00:00:02,570
+You are a shining star!
+
+2
+00:00:02,620 --> 00:00:03,270
+I'm Zib.
+
+3
+00:00:03,320 --> 00:00:04,500
+Stage 5 Maths.
+
+4
+00:00:04,550 --> 00:00:11,440
+Lesson 5.2: Addition and subtraction of positive and negative numbers.
+
+5
+00:00:11,490 --> 00:00:13,760
+A freezer shows minus 18 degrees.
+
+6
+00:00:13,810 --> 00:00:18,660
+The door is left open, and the temperature rises by 7 degrees.
+
+7
+00:00:18,710 --> 00:00:20,880
+What does the display show now?
+
+8
+00:00:20,930 --> 00:00:24,210
+Pause the video and answer.
+
+9
+00:00:24,260 --> 00:00:25,390
+Let's remember.
+
+10
+00:00:25,440 --> 00:00:30,180
+On a number line, minus 5 is 5 steps to the left of 0.
+
+11
+00:00:30,230 --> 00:00:31,540
+Quick question.
+
+12
+00:00:31,590 --> 00:00:40,890
+Which is colder: minus 5 degrees, or minus 2 degrees?
+
+13
+00:00:40,940 --> 00:00:41,710
+Minus 5!
+
+14
+00:00:41,760 --> 00:00:44,710
+It's further below zero.
+
+15
+00:00:44,760 --> 00:00:47,240
+Adding moves right, or up.
+
+16
+00:00:47,290 --> 00:00:50,900
+Subtracting moves left, or down.
+
+17
+00:00:50,950 --> 00:00:56,470
+Minus 18 plus 7: start at minus 18, and move 7 to the right.
+
+18
+00:00:56,520 --> 00:00:58,880
+We land on minus 11.
+
+19
+00:00:58,930 --> 00:00:59,820
+Your turn.
+
+20
+00:00:59,870 --> 00:01:01,990
+What is minus 6 plus 4?
+
+21
+00:01:02,040 --> 00:01:05,930
+Pause the video and answer.
+
+22
+00:01:05,980 --> 00:01:07,610
+Minus 2!
+
+23
+00:01:07,660 --> 00:01:08,890
+Crossing zero?
+
+24
+00:01:08,940 --> 00:01:10,640
+Do it in two steps.
+
+25
+00:01:10,690 --> 00:01:14,510
+Minus 3 plus 5: 3 steps to 0, then 2 more.
+
+26
+00:01:14,560 --> 00:01:15,880
+That's 2.
+
+27
+00:01:15,930 --> 00:01:20,270
+4 take away 6: 4 steps down to 0, then 2 more.
+
+28
+00:01:20,320 --> 00:01:22,250
+That's minus 2.
+
+29
+00:01:22,300 --> 00:01:26,830
+Watch me work out minus 1 take away 4.
+
+30
+00:01:26,880 --> 00:01:28,870
+Start at minus 1.
+
+31
+00:01:28,920 --> 00:01:31,880
+Subtract means move left.
+
+32
+00:01:31,930 --> 00:01:36,030
+4 steps left lands on minus 5.
+
+33
+00:01:36,080 --> 00:01:39,540
+Let's work out minus 4 plus 6 together.
+
+34
+00:01:39,590 --> 00:01:40,980
+4 steps up to 0.
+
+35
+00:01:41,030 --> 00:01:42,060
+Then 2 more.
+
+36
+00:01:42,110 --> 00:01:47,870
+Think with me.
+
+37
+00:01:47,920 --> 00:01:49,010
+2!
+
+38
+00:01:49,060 --> 00:01:49,830
+Your turn.
+
+39
+00:01:49,880 --> 00:01:51,640
+What is 3 take away 8?
+
+40
+00:01:51,690 --> 00:01:55,260
+Pause the video and answer.
+
+41
+00:01:55,310 --> 00:01:56,680
+Minus 5.
+
+42
+00:01:56,730 --> 00:01:57,510
+One more.
+
+43
+00:01:57,560 --> 00:01:59,560
+What is 1 take away 7?
+
+44
+00:01:59,610 --> 00:02:13,180
+Pause here if you need more time.
+
+45
+00:02:13,230 --> 00:02:14,130
+Minus 6!
+
+46
+00:02:14,180 --> 00:02:17,670
+1 step to 0, then 6 more.
+
+47
+00:02:17,720 --> 00:02:20,030
+Kiko worked out minus 5 plus 3.
+
+48
+00:02:20,080 --> 00:02:22,390
+He moved left, and got minus 8.
+
+49
+00:02:22,440 --> 00:02:28,850
+Can you spot the mistake?
+
+50
+00:02:28,900 --> 00:02:30,460
+Adding moves right!
+
+51
+00:02:30,510 --> 00:02:33,220
+Minus 5 plus 3 is minus 2.
+
+52
+00:02:33,270 --> 00:02:35,330
+Remember: add moves right.
+
+53
+00:02:35,380 --> 00:02:37,510
+Subtract moves left.
+
+54
+00:02:37,560 --> 00:02:38,360
+Quick check.
+
+55
+00:02:38,410 --> 00:02:40,370
+What is minus 1 take away 4?
+
+56
+00:02:40,420 --> 00:02:43,700
+Pause the video and answer.
+
+57
+00:02:43,750 --> 00:02:45,260
+Minus 5!
+
+58
+00:02:45,310 --> 00:02:51,230
+Temperatures, lifts below ground, and bank balances use negative numbers.
+
+59
+00:02:51,280 --> 00:02:55,210
+A lift goes from floor minus 2 up to floor 3.
+
+60
+00:02:55,260 --> 00:02:57,180
+That's 5 floors!
+
+61
+00:02:57,230 --> 00:03:03,590
+So the freezer goes from minus 18, up 7 degrees, to minus 11 degrees.
+
+62
+00:03:03,640 --> 00:03:05,220
+Close the door!
+
+63
+00:03:05,270 --> 00:03:06,400
+Let's remember.
+
+64
+00:03:06,450 --> 00:03:09,630
+On a number line, left is smaller.
+
+65
+00:03:09,680 --> 00:03:10,880
+Add moves right.
+
+66
+00:03:10,930 --> 00:03:12,990
+Subtract moves left.
+
+67
+00:03:13,040 --> 00:03:15,440
+Cross zero in two steps.
+
+68
+00:03:15,490 --> 00:03:18,850
+And a rise is the difference between temperatures.
+
+69
+00:03:18,900 --> 00:03:26,270
+Well done, shining star! Now practise lesson 5.2 on Camday.

@@ -1,0 +1,275 @@
+1
+00:00:00,600 --> 00:00:01,610
+You are a shining star!
+
+2
+00:00:01,660 --> 00:00:02,070
+I'm Polly.
+
+3
+00:00:02,120 --> 00:00:02,710
+Stage 4 Maths.
+
+4
+00:00:02,760 --> 00:00:04,470
+Lesson 6.2: Symmetry.
+
+5
+00:00:04,520 --> 00:00:06,460
+Fold a picture of a butterfly down the middle.
+
+6
+00:00:06,510 --> 00:00:08,260
+The two halves match exactly!
+
+7
+00:00:08,310 --> 00:00:09,890
+How many fold lines can a square have?
+
+8
+00:00:09,940 --> 00:00:12,450
+Pause the video and answer.
+
+9
+00:00:12,500 --> 00:00:13,090
+Let's remember.
+
+10
+00:00:13,140 --> 00:00:14,880
+Two halves are the same size.
+
+11
+00:00:14,930 --> 00:00:15,650
+Quick question.
+
+12
+00:00:15,700 --> 00:00:21,170
+What is half of 10?
+
+13
+00:00:21,220 --> 00:00:22,500
+5!
+
+14
+00:00:22,550 --> 00:00:23,980
+A line of symmetry is a mirror line.
+
+15
+00:00:24,030 --> 00:00:26,320
+It splits a shape into two halves that are mirror images.
+
+16
+00:00:26,370 --> 00:00:28,750
+A square has 4: up, across, and two diagonals.
+
+17
+00:00:28,800 --> 00:00:31,850
+A regular polygon has as many lines of symmetry as it has sides.
+
+18
+00:00:31,900 --> 00:00:32,280
+Your turn.
+
+19
+00:00:32,330 --> 00:00:34,910
+How many lines of symmetry does an equilateral triangle have?
+
+20
+00:00:34,960 --> 00:00:37,480
+Pause the video and choose.
+
+21
+00:00:37,530 --> 00:00:37,620
+3!
+
+22
+00:00:37,670 --> 00:00:39,680
+It has 3 equal sides.
+
+23
+00:00:39,730 --> 00:00:42,180
+To finish a symmetrical pattern, each square gets a partner.
+
+24
+00:00:42,230 --> 00:00:45,760
+The partner is the same distance from the mirror line, on the other side.
+
+25
+00:00:45,810 --> 00:00:48,100
+Now the pattern matches on both sides!
+
+26
+00:00:48,150 --> 00:00:49,280
+Watch me check the letter A.
+
+27
+00:00:49,330 --> 00:00:50,870
+A line straight down the middle works.
+
+28
+00:00:50,920 --> 00:00:51,960
+But a line across doesn't.
+
+29
+00:00:52,010 --> 00:00:53,690
+So A has 1 line of symmetry.
+
+30
+00:00:53,740 --> 00:00:54,380
+And the letter F?
+
+31
+00:00:54,430 --> 00:00:55,030
+No fold matches.
+
+32
+00:00:55,080 --> 00:00:56,960
+F has no lines of symmetry at all.
+
+33
+00:00:57,010 --> 00:00:58,310
+Let's test a rectangle together.
+
+34
+00:00:58,360 --> 00:00:59,060
+Up and down works.
+
+35
+00:00:59,110 --> 00:00:59,610
+Across works.
+
+36
+00:00:59,660 --> 00:01:00,790
+Now, does the diagonal work?
+
+37
+00:01:00,840 --> 00:01:01,590
+Imagine folding it.
+
+38
+00:01:01,640 --> 00:01:06,730
+Think with me.
+
+39
+00:01:06,780 --> 00:01:06,860
+No!
+
+40
+00:01:06,910 --> 00:01:07,890
+The halves don't match.
+
+41
+00:01:07,940 --> 00:01:10,390
+So a rectangle has only 2 lines of symmetry.
+
+42
+00:01:10,440 --> 00:01:10,820
+Your turn.
+
+43
+00:01:10,870 --> 00:01:12,960
+How many lines of symmetry does the letter A have?
+
+44
+00:01:13,010 --> 00:01:15,510
+Pause the video and choose.
+
+45
+00:01:15,560 --> 00:01:16,640
+1.
+
+46
+00:01:16,690 --> 00:01:17,010
+One more.
+
+47
+00:01:17,060 --> 00:01:19,090
+How many lines of symmetry does the letter H have?
+
+48
+00:01:19,140 --> 00:01:31,020
+Pause here if you need more time.
+
+49
+00:01:31,070 --> 00:01:31,110
+2!
+
+50
+00:01:31,160 --> 00:01:33,400
+One down the middle, and one across.
+
+51
+00:01:33,450 --> 00:01:36,250
+Kiko said a rectangle has 4 lines of symmetry, just like a square.
+
+52
+00:01:36,300 --> 00:01:41,880
+Can you spot the mistake?
+
+53
+00:01:41,930 --> 00:01:44,400
+Fold a rectangle on a diagonal, and the halves don't match!
+
+54
+00:01:44,450 --> 00:01:45,800
+It only has 2 lines.
+
+55
+00:01:45,850 --> 00:01:48,900
+Remember: imagine folding, and check the halves really match.
+
+56
+00:01:48,950 --> 00:01:49,400
+Quick check.
+
+57
+00:01:49,450 --> 00:01:51,450
+How many lines of symmetry does a rectangle have?
+
+58
+00:01:51,500 --> 00:01:53,980
+Pause the video and choose.
+
+59
+00:01:54,030 --> 00:01:55,360
+2!
+
+60
+00:01:55,410 --> 00:01:58,380
+Faces, leaves and buildings often have a line of symmetry.
+
+61
+00:01:58,430 --> 00:02:00,550
+Look for symmetry in logos, too!
+
+62
+00:02:00,600 --> 00:02:02,310
+So a butterfly has 1 line of symmetry.
+
+63
+00:02:02,360 --> 00:02:03,730
+And a square has 4!
+
+64
+00:02:03,780 --> 00:02:05,700
+Flutter, flutter!
+
+65
+00:02:05,750 --> 00:02:06,310
+Let's remember.
+
+66
+00:02:06,360 --> 00:02:09,030
+A line of symmetry splits a shape into mirror images.
+
+67
+00:02:09,080 --> 00:02:11,530
+A regular polygon has as many lines as sides.
+
+68
+00:02:11,580 --> 00:02:14,710
+Reflected squares are the same distance from the mirror line.
+
+69
+00:02:14,760 --> 00:02:19,030
+Well done, shining star! Now practise lesson 6.2 on Camday.

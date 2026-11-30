@@ -1,0 +1,291 @@
+1
+00:00:00,600 --> 00:00:01,590
+You are a shining star!
+
+2
+00:00:01,640 --> 00:00:02,040
+I'm Polly.
+
+3
+00:00:02,090 --> 00:00:02,670
+Stage 4 Maths.
+
+4
+00:00:02,720 --> 00:00:05,280
+Lesson 9.2: Division of 2-digit numbers.
+
+5
+00:00:05,330 --> 00:00:06,970
+58 children want to play football.
+
+6
+00:00:07,020 --> 00:00:08,810
+Each team needs 5 players.
+
+7
+00:00:08,860 --> 00:00:10,200
+How many full teams can be made?
+
+8
+00:00:10,250 --> 00:00:12,780
+Pause the video and choose.
+
+9
+00:00:12,830 --> 00:00:13,650
+Let's remember.
+
+10
+00:00:13,700 --> 00:00:15,480
+50 divided by 5 is 10.
+
+11
+00:00:15,530 --> 00:00:16,260
+Quick question.
+
+12
+00:00:16,310 --> 00:00:22,060
+What is 45 divided by 5?
+
+13
+00:00:22,110 --> 00:00:23,280
+9!
+
+14
+00:00:23,330 --> 00:00:24,990
+We can take away chunks we know.
+
+15
+00:00:25,040 --> 00:00:26,700
+First, 10 teams use 50 children.
+
+16
+00:00:26,750 --> 00:00:28,590
+58 take away 50 leaves 8.
+
+17
+00:00:28,640 --> 00:00:29,880
+Then 1 more team uses 5.
+
+18
+00:00:29,930 --> 00:00:31,670
+8 take away 5 leaves 3.
+
+19
+00:00:31,720 --> 00:00:32,090
+Your turn.
+
+20
+00:00:32,140 --> 00:00:33,420
+How many children are left over?
+
+21
+00:00:33,470 --> 00:00:35,950
+Pause the video and answer.
+
+22
+00:00:36,000 --> 00:00:36,060
+3!
+
+23
+00:00:36,110 --> 00:00:38,140
+So 58 divided by 5 is 11, remainder 3.
+
+24
+00:00:38,190 --> 00:00:41,000
+That's 11 teams, and 3 children left over.
+
+25
+00:00:41,050 --> 00:00:42,370
+A remainder is what is left over.
+
+26
+00:00:42,420 --> 00:00:44,950
+It's always smaller than the number we divide by.
+
+27
+00:00:45,000 --> 00:00:47,900
+Or we can split the number into parts that divide easily.
+
+28
+00:00:47,950 --> 00:00:49,930
+84 divided by 4: 80 divided by 4 is 20.
+
+29
+00:00:49,980 --> 00:00:50,970
+4 divided by 4 is 1.
+
+30
+00:00:51,020 --> 00:00:52,090
+So it's 21.
+
+31
+00:00:52,140 --> 00:00:53,680
+Watch me do 72 divided by 6.
+
+32
+00:00:53,730 --> 00:00:55,340
+I know 60 divided by 6 is 10.
+
+33
+00:00:55,390 --> 00:00:56,740
+That leaves 12.
+
+34
+00:00:56,790 --> 00:00:58,140
+12 divided by 6 is 2.
+
+35
+00:00:58,190 --> 00:00:59,210
+10 plus 2 is 12.
+
+36
+00:00:59,260 --> 00:01:01,430
+So 72 divided by 6 is 12.
+
+37
+00:01:01,480 --> 00:01:03,200
+Let's do 38 divided by 4 together.
+
+38
+00:01:03,250 --> 00:01:04,650
+I know 36 divided by 4 is 9.
+
+39
+00:01:04,700 --> 00:01:05,850
+38 take away 36 leaves?
+
+40
+00:01:05,900 --> 00:01:11,130
+Think with me.
+
+41
+00:01:11,180 --> 00:01:11,250
+2!
+
+42
+00:01:11,300 --> 00:01:12,570
+So it's 9 remainder 2.
+
+43
+00:01:12,620 --> 00:01:15,340
+Check: 9 times 4 is 36, plus 2 is 38.
+
+44
+00:01:15,390 --> 00:01:15,800
+Your turn.
+
+45
+00:01:15,850 --> 00:01:16,920
+What is 72 divided by 6?
+
+46
+00:01:16,970 --> 00:01:19,580
+Pause the video and choose.
+
+47
+00:01:19,630 --> 00:01:20,840
+12.
+
+48
+00:01:20,890 --> 00:01:21,270
+One more.
+
+49
+00:01:21,320 --> 00:01:22,400
+What is 29 divided by 3?
+
+50
+00:01:22,450 --> 00:01:34,520
+Pause here if you need more time.
+
+51
+00:01:34,570 --> 00:01:35,370
+9 remainder 2!
+
+52
+00:01:35,420 --> 00:01:38,150
+9 times 3 is 27, and 2 more makes 29.
+
+53
+00:01:38,200 --> 00:01:39,460
+Kiko did 58 divided by 5.
+
+54
+00:01:39,510 --> 00:01:40,710
+He wrote 10 remainder 8.
+
+55
+00:01:40,760 --> 00:01:46,570
+Can you spot the mistake?
+
+56
+00:01:46,620 --> 00:01:48,190
+The remainder 8 is bigger than 5!
+
+57
+00:01:48,240 --> 00:01:49,370
+We can make 1 more team.
+
+58
+00:01:49,420 --> 00:01:51,050
+So it's 11 remainder 3.
+
+59
+00:01:51,100 --> 00:01:54,500
+Remember: the remainder must be smaller than the number you divide by.
+
+60
+00:01:54,550 --> 00:01:55,060
+Quick check.
+
+61
+00:01:55,110 --> 00:01:56,190
+What is 38 divided by 4?
+
+62
+00:01:56,240 --> 00:01:58,850
+Pause the video and answer.
+
+63
+00:01:58,900 --> 00:02:00,670
+9 remainder 2!
+
+64
+00:02:00,720 --> 00:02:02,070
+50 pencils go into pots of 8.
+
+65
+00:02:02,120 --> 00:02:04,790
+That's 6 full pots, with 2 pencils left over.
+
+66
+00:02:04,840 --> 00:02:07,420
+We use division to make teams, and to pack boxes.
+
+67
+00:02:07,470 --> 00:02:11,150
+So 58 children make 11 full teams, and 3 children are left over.
+
+68
+00:02:11,200 --> 00:02:13,220
+The 3 left over can be the referees!
+
+69
+00:02:13,270 --> 00:02:13,890
+Let's remember.
+
+70
+00:02:13,940 --> 00:02:15,650
+We can chunk, or partition.
+
+71
+00:02:15,700 --> 00:02:18,770
+The remainder is always smaller than the number we divide by.
+
+72
+00:02:18,820 --> 00:02:21,420
+Check by multiplying, then adding the remainder.
+
+73
+00:02:21,470 --> 00:02:25,750
+Well done, shining star! Now practise lesson 9.2 on Camday.

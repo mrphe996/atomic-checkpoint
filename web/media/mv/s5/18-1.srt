@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:02,790
+You are a shining star!
+
+2
+00:00:02,840 --> 00:00:03,570
+I'm Zib.
+
+3
+00:00:03,620 --> 00:00:04,930
+Stage 5 Maths.
+
+4
+00:00:04,980 --> 00:00:08,160
+Lesson 18.1: Coordinates.
+
+5
+00:00:08,210 --> 00:00:10,040
+A treasure map has a grid.
+
+6
+00:00:10,090 --> 00:00:15,440
+The treasure is 5 squares across, and 3 squares up from the corner.
+
+7
+00:00:15,490 --> 00:00:18,600
+How could you write its position in a short way?
+
+8
+00:00:18,650 --> 00:00:21,780
+Pause the video and answer.
+
+9
+00:00:21,830 --> 00:00:22,960
+Let's remember.
+
+10
+00:00:23,010 --> 00:00:26,420
+On a number line, count along from 0.
+
+11
+00:00:26,470 --> 00:00:27,860
+Quick question.
+
+12
+00:00:27,910 --> 00:00:35,700
+What number is 4 steps right of 0?
+
+13
+00:00:35,750 --> 00:00:36,770
+4!
+
+14
+00:00:36,820 --> 00:00:40,730
+Coordinates give a position as x, then y.
+
+15
+00:00:40,780 --> 00:00:44,010
+Go across first, along the x-axis.
+
+16
+00:00:44,060 --> 00:00:46,820
+Then go up, along the y-axis.
+
+17
+00:00:46,870 --> 00:00:50,460
+The corner, 0, 0, is the origin.
+
+18
+00:00:50,510 --> 00:00:53,330
+So the treasure is at 5, 3.
+
+19
+00:00:53,380 --> 00:00:58,020
+Along the corridor, then up the stairs!
+
+20
+00:00:58,070 --> 00:00:59,040
+Your turn.
+
+21
+00:00:59,090 --> 00:01:03,310
+Is the first number in x, y across, or up?
+
+22
+00:01:03,360 --> 00:01:07,460
+Pause the video and choose.
+
+23
+00:01:07,510 --> 00:01:08,820
+Across!
+
+24
+00:01:08,870 --> 00:01:12,960
+Plot the vertices of a shape, and join them.
+
+25
+00:01:13,010 --> 00:01:17,570
+A rectangle has vertices at 1, 1; 5, 1; and 5, 4.
+
+26
+00:01:17,620 --> 00:01:19,900
+Where's the fourth?
+
+27
+00:01:19,950 --> 00:01:25,430
+It has the same x as 1, 1; and the same y as 5, 4.
+
+28
+00:01:25,480 --> 00:01:27,750
+So it's at 1, 4.
+
+29
+00:01:27,800 --> 00:01:29,590
+Watch me plot 2, 4.
+
+30
+00:01:29,640 --> 00:01:31,520
+I go 2 across first.
+
+31
+00:01:31,570 --> 00:01:32,490
+Then 4 up.
+
+32
+00:01:32,540 --> 00:01:34,200
+There it is!
+
+33
+00:01:34,250 --> 00:01:36,840
+Let's think together.
+
+34
+00:01:36,890 --> 00:01:38,610
+Where is 0, 5?
+
+35
+00:01:38,660 --> 00:01:40,490
+We go 0 across.
+
+36
+00:01:40,540 --> 00:01:41,750
+Then 5 up.
+
+37
+00:01:41,800 --> 00:01:44,270
+Which axis is it on?
+
+38
+00:01:44,320 --> 00:01:50,580
+Think with me.
+
+39
+00:01:50,630 --> 00:01:52,270
+The y-axis!
+
+40
+00:01:52,320 --> 00:01:53,300
+Your turn.
+
+41
+00:01:53,350 --> 00:01:57,140
+Is 0, 5 on the y-axis, or the x-axis?
+
+42
+00:01:57,190 --> 00:02:01,340
+Pause the video and choose.
+
+43
+00:02:01,390 --> 00:02:03,050
+The y-axis.
+
+44
+00:02:03,100 --> 00:02:04,030
+One more.
+
+45
+00:02:04,080 --> 00:02:09,340
+A rectangle has vertices at 0, 0; 4, 0; and 4, 2.
+
+46
+00:02:09,390 --> 00:02:11,410
+Where's the fourth?
+
+47
+00:02:11,460 --> 00:02:25,540
+Pause here if you need more time.
+
+48
+00:02:25,590 --> 00:02:27,770
+0, 2!
+
+49
+00:02:27,820 --> 00:02:31,570
+Kiko wanted the point 5 across and 3 up.
+
+50
+00:02:31,620 --> 00:02:32,900
+He wrote 3, 5.
+
+51
+00:02:32,950 --> 00:02:39,820
+Can you spot the mistake?
+
+52
+00:02:39,870 --> 00:02:42,100
+He wrote up first!
+
+53
+00:02:42,150 --> 00:02:45,810
+Across comes first: 5, 3.
+
+54
+00:02:45,860 --> 00:02:47,500
+Remember: x then y.
+
+55
+00:02:47,550 --> 00:02:51,520
+Along the corridor, then up the stairs.
+
+56
+00:02:51,570 --> 00:02:52,590
+Quick check.
+
+57
+00:02:52,640 --> 00:02:56,420
+A square has vertices 2, 1; 5, 1; and 5, 4.
+
+58
+00:02:56,470 --> 00:02:58,110
+Where's the fourth?
+
+59
+00:02:58,160 --> 00:03:01,920
+Pause the video and answer.
+
+60
+00:03:01,970 --> 00:03:03,780
+2, 4!
+
+61
+00:03:03,830 --> 00:03:08,590
+Maps, games and computer screens all use coordinates.
+
+62
+00:03:08,640 --> 00:03:12,260
+Every pixel on a screen has its own coordinates!
+
+63
+00:03:12,310 --> 00:03:18,360
+So the treasure is at 5, 3: 5 across, then 3 up!
+
+64
+00:03:18,410 --> 00:03:20,080
+Treasure found!
+
+65
+00:03:20,130 --> 00:03:22,010
+Let's remember.
+
+66
+00:03:22,060 --> 00:03:25,910
+Coordinates are x, then y.
+
+67
+00:03:25,960 --> 00:03:28,260
+Across first, then up.
+
+68
+00:03:28,310 --> 00:03:31,520
+The origin is 0, 0.
+
+69
+00:03:31,570 --> 00:03:34,680
+Plot vertices, then join them.
+
+70
+00:03:34,730 --> 00:03:42,150
+Well done, shining star! Now practise lesson 18.1 on Camday.

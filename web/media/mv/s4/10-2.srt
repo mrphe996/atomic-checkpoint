@@ -1,0 +1,303 @@
+1
+00:00:00,600 --> 00:00:01,640
+You are a shining star!
+
+2
+00:00:01,690 --> 00:00:02,110
+I'm Polly.
+
+3
+00:00:02,160 --> 00:00:02,780
+Stage 4 Maths.
+
+4
+00:00:02,830 --> 00:00:05,470
+Lesson 10.2: Recording and sorting data.
+
+5
+00:00:05,520 --> 00:00:09,130
+Mr Lee writes some numbers on the board: 3, 4, 6, 9, 10, 12, 15 and 20.
+
+6
+00:00:09,180 --> 00:00:10,370
+He asks: which are even?
+
+7
+00:00:10,420 --> 00:00:12,210
+Which are multiples of 3?
+
+8
+00:00:12,260 --> 00:00:14,650
+Which number is both even and a multiple of 3: 6, or 9?
+
+9
+00:00:14,700 --> 00:00:17,250
+Pause the video and choose.
+
+10
+00:00:17,300 --> 00:00:18,080
+Let's remember.
+
+11
+00:00:18,130 --> 00:00:21,150
+Multiples of 3 are 3, 6, 9, 12, 15, and so on.
+
+12
+00:00:21,200 --> 00:00:22,150
+Quick question.
+
+13
+00:00:22,200 --> 00:00:27,430
+Is 12 even?
+
+14
+00:00:27,480 --> 00:00:27,760
+Yes!
+
+15
+00:00:27,810 --> 00:00:29,390
+It ends in 2.
+
+16
+00:00:29,440 --> 00:00:31,150
+A Venn diagram sorts things into circles.
+
+17
+00:00:31,200 --> 00:00:32,530
+This circle is for even numbers.
+
+18
+00:00:32,580 --> 00:00:34,410
+This one is for multiples of 3.
+
+19
+00:00:34,460 --> 00:00:36,880
+4, 10 and 20 are even, but not multiples of 3.
+
+20
+00:00:36,930 --> 00:00:39,580
+3, 9 and 15 are multiples of 3, but odd.
+
+21
+00:00:39,630 --> 00:00:40,430
+6 and 12 are both!
+
+22
+00:00:40,480 --> 00:00:43,200
+They go in the overlap, where the circles meet.
+
+23
+00:00:43,250 --> 00:00:43,610
+Your turn.
+
+24
+00:00:43,660 --> 00:00:45,520
+Where do things that belong to both groups go?
+
+25
+00:00:45,570 --> 00:00:48,040
+Pause the video and choose.
+
+26
+00:00:48,090 --> 00:00:49,810
+In the overlap!
+
+27
+00:00:49,860 --> 00:00:51,330
+A Carroll diagram sorts with a grid.
+
+28
+00:00:51,380 --> 00:00:53,320
+Each rule has its opposite: even, and not even.
+
+29
+00:00:53,370 --> 00:00:55,510
+Multiple of 3, and not a multiple of 3.
+
+30
+00:00:55,560 --> 00:00:57,890
+Every number goes in exactly one box.
+
+31
+00:00:57,940 --> 00:00:58,580
+Watch me sort 7.
+
+32
+00:00:58,630 --> 00:00:59,050
+Is it even?
+
+33
+00:00:59,100 --> 00:00:59,170
+No.
+
+34
+00:00:59,220 --> 00:01:00,110
+Is it a multiple of 3?
+
+35
+00:01:00,160 --> 00:01:00,240
+No.
+
+36
+00:01:00,290 --> 00:01:02,160
+So it goes outside both circles.
+
+37
+00:01:02,210 --> 00:01:02,470
+And 30?
+
+38
+00:01:02,520 --> 00:01:04,100
+It's even, and it's a multiple of 3.
+
+39
+00:01:04,150 --> 00:01:05,820
+So it goes in the overlap!
+
+40
+00:01:05,870 --> 00:01:07,640
+Let's count the even numbers together.
+
+41
+00:01:07,690 --> 00:01:09,170
+4, 10 and 20 in the even circle.
+
+42
+00:01:09,220 --> 00:01:10,510
+And 6 and 12 in the overlap.
+
+43
+00:01:10,560 --> 00:01:11,470
+How many altogether?
+
+44
+00:01:11,520 --> 00:01:16,690
+Think with me.
+
+45
+00:01:16,740 --> 00:01:18,680
+5 even numbers!
+
+46
+00:01:18,730 --> 00:01:19,100
+Your turn.
+
+47
+00:01:19,150 --> 00:01:20,980
+Where does 7 go: outside, or in the overlap?
+
+48
+00:01:21,030 --> 00:01:23,530
+Pause the video and choose.
+
+49
+00:01:23,580 --> 00:01:25,140
+Outside!
+
+50
+00:01:25,190 --> 00:01:25,560
+One more.
+
+51
+00:01:25,610 --> 00:01:26,330
+Where does 18 go?
+
+52
+00:01:26,380 --> 00:01:38,400
+Pause here if you need more time.
+
+53
+00:01:38,450 --> 00:01:39,110
+In the overlap!
+
+54
+00:01:39,160 --> 00:01:41,410
+18 is even, and it's a multiple of 3.
+
+55
+00:01:41,460 --> 00:01:42,060
+Kiko sorted 12.
+
+56
+00:01:42,110 --> 00:01:44,550
+He saw it was even, so he put it in the even circle only.
+
+57
+00:01:44,600 --> 00:01:50,190
+Can you spot the mistake?
+
+58
+00:01:50,240 --> 00:01:51,510
+12 is a multiple of 3 too!
+
+59
+00:01:51,560 --> 00:01:52,380
+Check both rules.
+
+60
+00:01:52,430 --> 00:01:54,250
+So 12 goes in the overlap.
+
+61
+00:01:54,300 --> 00:01:56,770
+Remember: test every item against both rules.
+
+62
+00:01:56,820 --> 00:01:57,280
+Quick check.
+
+63
+00:01:57,330 --> 00:01:59,040
+How many even numbers are in the diagram?
+
+64
+00:01:59,090 --> 00:02:01,600
+Pause the video and choose.
+
+65
+00:02:01,650 --> 00:02:02,840
+5!
+
+66
+00:02:02,890 --> 00:02:05,210
+Libraries sort books by type, and by age.
+
+67
+00:02:05,260 --> 00:02:08,370
+And shops sort things into groups, like fruit and vegetables.
+
+68
+00:02:08,420 --> 00:02:10,470
+So 6 and 12 are both even and multiples of 3.
+
+69
+00:02:10,520 --> 00:02:13,060
+They sit in the overlap of the Venn diagram!
+
+70
+00:02:13,110 --> 00:02:14,500
+Well sorted!
+
+71
+00:02:14,550 --> 00:02:15,130
+Let's remember.
+
+72
+00:02:15,180 --> 00:02:16,900
+In a Venn diagram, the overlap means both.
+
+73
+00:02:16,950 --> 00:02:18,370
+Outside means neither.
+
+74
+00:02:18,420 --> 00:02:21,060
+A Carroll diagram has a rule and its 'not' in a grid.
+
+75
+00:02:21,110 --> 00:02:23,350
+Test each item against both rules.
+
+76
+00:02:23,400 --> 00:02:27,750
+Well done, shining star! Now practise lesson 10.2 on Camday.

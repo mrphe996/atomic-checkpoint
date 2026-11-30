@@ -1,0 +1,259 @@
+1
+00:00:00,600 --> 00:00:02,690
+You are a shining star!
+
+2
+00:00:02,740 --> 00:00:03,620
+I'm Turbo.
+
+3
+00:00:03,670 --> 00:00:04,920
+Stage 6 Maths.
+
+4
+00:00:04,970 --> 00:00:07,760
+Lesson 10.2: Division.
+
+5
+00:00:07,810 --> 00:00:11,480
+1176 people are going on a school trip.
+
+6
+00:00:11,530 --> 00:00:14,610
+Each coach holds 48 people.
+
+7
+00:00:14,660 --> 00:00:16,890
+How many coaches are needed?
+
+8
+00:00:16,940 --> 00:00:20,500
+Pause the video and answer.
+
+9
+00:00:20,550 --> 00:00:21,940
+Let's remember.
+
+10
+00:00:21,990 --> 00:00:26,000
+Multiplication and division are opposites.
+
+11
+00:00:26,050 --> 00:00:30,500
+7 times 8 is 56, so 56 divided by 8 is 7.
+
+12
+00:00:30,550 --> 00:00:31,970
+Quick question.
+
+13
+00:00:32,020 --> 00:00:38,390
+What is 48 times 2?
+
+14
+00:00:38,440 --> 00:00:40,340
+96!
+
+15
+00:00:40,390 --> 00:00:42,100
+Divide 945 by 7.
+
+16
+00:00:42,150 --> 00:00:43,960
+How many 7s in 9?
+
+17
+00:00:44,010 --> 00:00:45,610
+1, remainder 2.
+
+18
+00:00:45,660 --> 00:00:47,590
+How many 7s in 24?
+
+19
+00:00:47,640 --> 00:00:49,240
+3, remainder 3.
+
+20
+00:00:49,290 --> 00:00:51,210
+How many 7s in 35?
+
+21
+00:00:51,260 --> 00:00:52,860
+Exactly 5.
+
+22
+00:00:52,910 --> 00:00:53,760
+Your turn.
+
+23
+00:00:53,810 --> 00:00:55,990
+What is 945 divided by 7?
+
+24
+00:00:56,040 --> 00:00:59,810
+Pause the video and answer.
+
+25
+00:00:59,860 --> 00:01:01,910
+135!
+
+26
+00:01:01,960 --> 00:01:07,580
+For 936 divided by 24, use multiples of 24.
+
+27
+00:01:07,630 --> 00:01:10,080
+24 times 10 is 240.
+
+28
+00:01:10,130 --> 00:01:12,590
+24 times 30 is 720.
+
+29
+00:01:12,640 --> 00:01:14,690
+That leaves 216.
+
+30
+00:01:14,740 --> 00:01:18,410
+How many 24s are in 216?
+
+31
+00:01:18,460 --> 00:01:19,340
+Your turn.
+
+32
+00:01:19,390 --> 00:01:21,770
+What is 936 divided by 24?
+
+33
+00:01:21,820 --> 00:01:25,690
+Pause the video and answer.
+
+34
+00:01:25,740 --> 00:01:28,330
+24 times 9 is 216.
+
+35
+00:01:28,380 --> 00:01:31,370
+So 30 plus 9: 39!
+
+36
+00:01:31,420 --> 00:01:35,860
+Watch me share 50 stickers between 4 children.
+
+37
+00:01:35,910 --> 00:01:37,510
+4 twelves are 48.
+
+38
+00:01:37,560 --> 00:01:42,940
+Each child gets 12, with 2 left over: remainder 2.
+
+39
+00:01:42,990 --> 00:01:44,950
+Let's think together.
+
+40
+00:01:45,000 --> 00:01:48,010
+50 people, and each car takes 4.
+
+41
+00:01:48,060 --> 00:01:51,360
+50 divided by 4 is 12, remainder 2.
+
+42
+00:01:51,410 --> 00:01:52,700
+How many cars?
+
+43
+00:01:52,750 --> 00:01:58,590
+Think with me.
+
+44
+00:01:58,640 --> 00:01:58,860
+13!
+
+45
+00:01:58,910 --> 00:02:01,910
+The 2 left over still need a car.
+
+46
+00:02:01,960 --> 00:02:03,290
+Round up.
+
+47
+00:02:03,340 --> 00:02:04,140
+Your turn.
+
+48
+00:02:04,190 --> 00:02:06,160
+Tickets cost 15 dollars.
+
+49
+00:02:06,210 --> 00:02:09,360
+How many can you buy with 200 dollars?
+
+50
+00:02:09,410 --> 00:02:13,040
+Pause the video and answer.
+
+51
+00:02:13,090 --> 00:02:13,350
+13!
+
+52
+00:02:13,400 --> 00:02:15,360
+15 times 13 is 195.
+
+53
+00:02:15,410 --> 00:02:20,750
+You can't buy part of a ticket, so round down.
+
+54
+00:02:20,800 --> 00:02:28,140
+Kiko said: 1176 divided by 48 is 24 remainder 24, so we need 24 coaches.
+
+55
+00:02:28,190 --> 00:02:35,250
+Can you spot the mistake?
+
+56
+00:02:35,300 --> 00:02:38,800
+The 24 people left over need a coach too!
+
+57
+00:02:38,850 --> 00:02:40,310
+We need 25.
+
+58
+00:02:40,360 --> 00:02:46,130
+Bakers divide dough, and shops divide stock into boxes, every day.
+
+59
+00:02:46,180 --> 00:02:51,250
+So 1176 divided by 48 is 24, remainder 24.
+
+60
+00:02:51,300 --> 00:02:54,360
+Round up: 25 coaches!
+
+61
+00:02:54,410 --> 00:02:55,540
+Let's remember.
+
+62
+00:02:55,590 --> 00:03:00,200
+Divide one digit at a time, and carry the remainder.
+
+63
+00:03:00,250 --> 00:03:04,120
+Use multiples to divide by 2-digit numbers.
+
+64
+00:03:04,170 --> 00:03:07,830
+Think about the story to round up or down.
+
+65
+00:03:07,880 --> 00:03:14,830
+Well done, shining star! Now practise lesson 10.2 on Camday.

@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:03,300
+You are a shining star!
+
+2
+00:00:03,350 --> 00:00:04,250
+I'm Zib.
+
+3
+00:00:04,300 --> 00:00:05,930
+Stage 5 Maths.
+
+4
+00:00:05,980 --> 00:00:10,910
+Lesson 3.1: Counting and sequences.
+
+5
+00:00:10,960 --> 00:00:14,480
+Leo has 3 dollars 50 in his money box.
+
+6
+00:00:14,530 --> 00:00:17,660
+He adds 75 cents every week.
+
+7
+00:00:17,710 --> 00:00:20,370
+How much will he have after 4 weeks?
+
+8
+00:00:20,420 --> 00:00:23,800
+Pause the video and answer.
+
+9
+00:00:23,850 --> 00:00:25,920
+Let's remember.
+
+10
+00:00:25,970 --> 00:00:32,110
+Count on in 25s from 0: 25, 50, 75, 100.
+
+11
+00:00:32,160 --> 00:00:34,150
+Quick question.
+
+12
+00:00:34,200 --> 00:00:38,240
+Count on in halves: 1, 1.5, 2.
+
+13
+00:00:38,290 --> 00:00:44,970
+What comes next?
+
+14
+00:00:45,020 --> 00:00:46,780
+2.5!
+
+15
+00:00:46,830 --> 00:00:55,310
+We can count in any step: whole numbers, fractions or decimals, forwards or backwards.
+
+16
+00:00:55,360 --> 00:01:01,560
+Leo goes 3.5, 4.25, 5, 5.75, 6.5.
+
+17
+00:01:01,610 --> 00:01:08,740
+After 4 weeks, he has 6 dollars 50!
+
+18
+00:01:08,790 --> 00:01:13,940
+Counting back in 1.5s: 10, 8.5, 7.
+
+19
+00:01:13,990 --> 00:01:21,970
+Then 0 plus a quarter, a half, three quarters, 1.
+
+20
+00:01:22,020 --> 00:01:23,190
+Your turn.
+
+21
+00:01:23,240 --> 00:01:24,520
+10, 8.5, 7.
+
+22
+00:01:24,570 --> 00:01:26,470
+What comes next?
+
+23
+00:01:26,520 --> 00:01:31,150
+Pause the video and answer.
+
+24
+00:01:31,200 --> 00:01:32,990
+5.5!
+
+25
+00:01:33,040 --> 00:01:39,030
+A linear sequence goes up or down by the same amount each time.
+
+26
+00:01:39,080 --> 00:01:42,670
+The term-to-term rule says what it is.
+
+27
+00:01:42,720 --> 00:01:45,430
+For Leo, it's add 0.75.
+
+28
+00:01:45,480 --> 00:01:50,790
+Negative numbers can appear too: 5, 2, minus 1, minus 4.
+
+29
+00:01:50,840 --> 00:01:53,540
+The rule is subtract 3.
+
+30
+00:01:53,590 --> 00:01:58,980
+Watch me find the next two terms of 2.4, 2.8, 3.2.
+
+31
+00:01:59,030 --> 00:02:02,470
+The difference is 0.4 each time.
+
+32
+00:02:02,520 --> 00:02:05,530
+So the rule is add 0.4.
+
+33
+00:02:05,580 --> 00:02:10,440
+3.2 plus 0.4 is 3.6.
+
+34
+00:02:10,490 --> 00:02:15,410
+3.6 plus 0.4 is 4.
+
+35
+00:02:15,460 --> 00:02:21,410
+Let's find the missing term together: 12, something, 20, 24.
+
+36
+00:02:21,460 --> 00:02:23,210
+20 to 24 is add 4.
+
+37
+00:02:23,260 --> 00:02:25,510
+So what comes after 12?
+
+38
+00:02:25,560 --> 00:02:31,460
+Think with me.
+
+39
+00:02:31,510 --> 00:02:32,990
+16!
+
+40
+00:02:33,040 --> 00:02:34,000
+Your turn.
+
+41
+00:02:34,050 --> 00:02:38,490
+What is the rule for 5, 2, minus 1, minus 4?
+
+42
+00:02:38,540 --> 00:02:42,640
+Pause the video and choose.
+
+43
+00:02:42,690 --> 00:02:44,400
+Subtract 3.
+
+44
+00:02:44,450 --> 00:02:45,500
+One more.
+
+45
+00:02:45,550 --> 00:02:46,730
+9, 7.5, 6.
+
+46
+00:02:46,780 --> 00:02:48,690
+What comes next?
+
+47
+00:02:48,740 --> 00:03:03,300
+Pause here if you need more time.
+
+48
+00:03:03,350 --> 00:03:04,130
+4.5!
+
+49
+00:03:04,180 --> 00:03:07,410
+Subtract 1.5.
+
+50
+00:03:07,460 --> 00:03:10,790
+Kiko continued 1.2, 1.4, 1.6.
+
+51
+00:03:10,840 --> 00:03:12,880
+He wrote 1.7 next.
+
+52
+00:03:12,930 --> 00:03:20,350
+Can you spot the mistake?
+
+53
+00:03:20,400 --> 00:03:23,700
+The step is 0.2, not 0.1!
+
+54
+00:03:23,750 --> 00:03:27,470
+So the next term is 1.8.
+
+55
+00:03:27,520 --> 00:03:30,900
+Remember: work out the difference carefully.
+
+56
+00:03:30,950 --> 00:03:32,610
+Quick check.
+
+57
+00:03:32,660 --> 00:03:35,760
+12, something, 20, 24.
+
+58
+00:03:35,810 --> 00:03:38,040
+What is missing?
+
+59
+00:03:38,090 --> 00:03:43,300
+Pause the video and answer.
+
+60
+00:03:43,350 --> 00:03:44,920
+16!
+
+61
+00:03:44,970 --> 00:03:50,900
+Savings, fitness plans and timetables all make sequences.
+
+62
+00:03:50,950 --> 00:03:57,810
+Run 0.5 kilometres more each week: 2, 2.5, 3, 3.5!
+
+63
+00:03:57,860 --> 00:04:05,300
+So Leo counts on in 0.75s: after 4 weeks, he has 6 dollars 50!
+
+64
+00:04:05,350 --> 00:04:07,100
+Keep saving, Leo!
+
+65
+00:04:07,150 --> 00:04:08,270
+Let's remember.
+
+66
+00:04:08,320 --> 00:04:13,180
+We can count in any step: wholes, fractions or decimals.
+
+67
+00:04:13,230 --> 00:04:17,220
+A linear sequence has the same step each time.
+
+68
+00:04:17,270 --> 00:04:22,190
+The term-to-term rule says the step, like add 0.75.
+
+69
+00:04:22,240 --> 00:04:25,230
+Use the rule forwards or backwards.
+
+70
+00:04:25,280 --> 00:04:33,030
+Well done, shining star! Now practise lesson 3.1 on Camday.

@@ -1,0 +1,307 @@
+1
+00:00:00,600 --> 00:00:01,650
+You are a shining star!
+
+2
+00:00:01,700 --> 00:00:02,120
+I'm Polly.
+
+3
+00:00:02,170 --> 00:00:02,790
+Stage 4 Maths.
+
+4
+00:00:02,840 --> 00:00:05,680
+Lesson 15.1: Ordering and comparing numbers.
+
+5
+00:00:05,730 --> 00:00:07,120
+In golf, the lowest score wins!
+
+6
+00:00:07,170 --> 00:00:08,140
+Ali scored negative 3.
+
+7
+00:00:08,190 --> 00:00:08,980
+Bea scored plus 2.
+
+8
+00:00:09,030 --> 00:00:09,580
+Cal scored 0.
+
+9
+00:00:09,630 --> 00:00:11,330
+And Dev scored negative 5.
+
+10
+00:00:11,380 --> 00:00:11,690
+Who won?
+
+11
+00:00:11,740 --> 00:00:12,210
+Dev, or Bea?
+
+12
+00:00:12,260 --> 00:00:14,790
+Pause the video and choose.
+
+13
+00:00:14,840 --> 00:00:15,420
+Let's remember.
+
+14
+00:00:15,470 --> 00:00:17,680
+Numbers get smaller as we go to the left.
+
+15
+00:00:17,730 --> 00:00:18,370
+Quick question.
+
+16
+00:00:18,420 --> 00:00:24,520
+Which is smaller: negative 1, or 1?
+
+17
+00:00:24,570 --> 00:00:25,180
+Negative 1!
+
+18
+00:00:25,230 --> 00:00:26,820
+It's further left.
+
+19
+00:00:26,870 --> 00:00:27,990
+This sign means is less than.
+
+20
+00:00:28,040 --> 00:00:29,240
+This one means is greater than.
+
+21
+00:00:29,290 --> 00:00:30,490
+And this one means is equal to.
+
+22
+00:00:30,540 --> 00:00:32,900
+The open mouth always faces the bigger number!
+
+23
+00:00:32,950 --> 00:00:34,530
+So negative 5 is less than negative 3.
+
+24
+00:00:34,580 --> 00:00:36,330
+Here are the golf scores on a number line.
+
+25
+00:00:36,380 --> 00:00:38,300
+Dev is furthest left, so Dev won!
+
+26
+00:00:38,350 --> 00:00:38,740
+Your turn.
+
+27
+00:00:38,790 --> 00:00:41,200
+Which sign goes in the box: negative 5, box, negative 3?
+
+28
+00:00:41,250 --> 00:00:43,790
+Pause the video and choose.
+
+29
+00:00:43,840 --> 00:00:45,090
+Less than!
+
+30
+00:00:45,140 --> 00:00:48,070
+For bigger numbers, compare the digits from the left.
+
+31
+00:00:48,120 --> 00:00:48,860
+4085 and 4580.
+
+32
+00:00:48,910 --> 00:00:50,380
+The thousands are the same.
+
+33
+00:00:50,430 --> 00:00:51,910
+Hundreds: 0 is less than 5.
+
+34
+00:00:51,960 --> 00:00:53,920
+So 4085 is less than 4580.
+
+35
+00:00:53,970 --> 00:00:58,000
+And negative numbers are always less than zero, and less than every positive number.
+
+36
+00:00:58,050 --> 00:01:01,040
+Watch me order negative 4, 1, negative 9 and 0, smallest first.
+
+37
+00:01:01,090 --> 00:01:02,390
+Negative 9 is furthest left.
+
+38
+00:01:02,440 --> 00:01:04,490
+Then negative 4, then 0, then 1.
+
+39
+00:01:04,540 --> 00:01:06,450
+Let's compare 6702 and 6720 together.
+
+40
+00:01:06,500 --> 00:01:07,300
+Thousands: same.
+
+41
+00:01:07,350 --> 00:01:08,100
+Hundreds: same.
+
+42
+00:01:08,150 --> 00:01:08,840
+Tens: 0 and 2.
+
+43
+00:01:08,890 --> 00:01:09,690
+Which is bigger?
+
+44
+00:01:09,740 --> 00:01:14,980
+Think with me.
+
+45
+00:01:15,030 --> 00:01:16,120
+2 tens is bigger.
+
+46
+00:01:16,170 --> 00:01:18,420
+So 6702 is less than 6720.
+
+47
+00:01:18,470 --> 00:01:18,950
+Your turn.
+
+48
+00:01:19,000 --> 00:01:21,300
+Which sign goes in the box: 6702, box, 6720?
+
+49
+00:01:21,350 --> 00:01:24,140
+Pause the video and choose.
+
+50
+00:01:24,190 --> 00:01:25,580
+Less than.
+
+51
+00:01:25,630 --> 00:01:25,980
+One more.
+
+52
+00:01:26,030 --> 00:01:28,370
+Order these from smallest: 5, negative 2, negative 6.
+
+53
+00:01:28,420 --> 00:01:40,410
+Pause here if you need more time.
+
+54
+00:01:40,460 --> 00:01:42,770
+Negative 6, negative 2, then 5!
+
+55
+00:01:42,820 --> 00:01:44,630
+Kiko compared negative 7 and negative 2.
+
+56
+00:01:44,680 --> 00:01:47,330
+He said negative 7 is greater, because 7 is bigger than 2.
+
+57
+00:01:47,380 --> 00:01:53,040
+Can you spot the mistake?
+
+58
+00:01:53,090 --> 00:01:55,080
+Negative 7 is further left on the number line.
+
+59
+00:01:55,130 --> 00:01:55,790
+So it's smaller!
+
+60
+00:01:55,840 --> 00:01:57,900
+Negative 7 is less than negative 2.
+
+61
+00:01:57,950 --> 00:02:00,200
+Remember: further left means smaller.
+
+62
+00:02:00,250 --> 00:02:00,730
+Quick check.
+
+63
+00:02:00,780 --> 00:02:03,190
+Which sign goes in the box: negative 7, box, negative 2?
+
+64
+00:02:03,240 --> 00:02:05,780
+Pause the video and choose.
+
+65
+00:02:05,830 --> 00:02:07,240
+Less than!
+
+66
+00:02:07,290 --> 00:02:10,390
+Golf scores, temperatures and even bank balances can be negative.
+
+67
+00:02:10,440 --> 00:02:13,050
+We compare them on a number line, just like today!
+
+68
+00:02:13,100 --> 00:02:15,220
+So the order, best first, is Dev, Ali, Cal, then Bea.
+
+69
+00:02:15,270 --> 00:02:16,750
+Dev won with negative 5!
+
+70
+00:02:16,800 --> 00:02:18,170
+Hole in one!
+
+71
+00:02:18,220 --> 00:02:18,810
+Let's remember.
+
+72
+00:02:18,860 --> 00:02:19,930
+This sign means less than.
+
+73
+00:02:19,980 --> 00:02:21,120
+This one means greater than.
+
+74
+00:02:21,170 --> 00:02:22,740
+And this one means equal.
+
+75
+00:02:22,790 --> 00:02:25,190
+For negatives, further from zero is smaller.
+
+76
+00:02:25,240 --> 00:02:27,630
+For bigger numbers, compare from the left.
+
+77
+00:02:27,680 --> 00:02:31,990
+Well done, shining star! Now practise lesson 15.1 on Camday.

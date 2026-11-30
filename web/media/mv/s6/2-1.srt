@@ -1,0 +1,299 @@
+1
+00:00:00,600 --> 00:00:02,570
+You are a shining star!
+
+2
+00:00:02,620 --> 00:00:03,450
+I'm Turbo.
+
+3
+00:00:03,500 --> 00:00:04,690
+Stage 6 Maths.
+
+4
+00:00:04,740 --> 00:00:08,570
+Lesson 2.1: Counting and sequences.
+
+5
+00:00:08,620 --> 00:00:11,610
+A farmer builds a straight fence.
+
+6
+00:00:11,660 --> 00:00:13,820
+1 section needs 2 posts.
+
+7
+00:00:13,870 --> 00:00:15,480
+2 sections need 3.
+
+8
+00:00:15,530 --> 00:00:17,140
+3 sections need 4.
+
+9
+00:00:17,190 --> 00:00:20,280
+And 4 sections need 5 posts.
+
+10
+00:00:20,330 --> 00:00:22,970
+How many posts for 20 sections?
+
+11
+00:00:23,020 --> 00:00:26,720
+Pause the video and answer.
+
+12
+00:00:26,770 --> 00:00:28,280
+Let's remember.
+
+13
+00:00:28,330 --> 00:00:33,000
+Count on in 0.5s from 2: 2, 2.5, 3, 3.5.
+
+14
+00:00:33,050 --> 00:00:34,550
+Quick question.
+
+15
+00:00:34,600 --> 00:00:37,650
+Count on in 0.2s: 1, 1.2, 1.4.
+
+16
+00:00:37,700 --> 00:00:43,850
+What comes next?
+
+17
+00:00:43,900 --> 00:00:45,890
+1.6!
+
+18
+00:00:45,940 --> 00:00:52,560
+You can count on or back in any step: quarters, tenths, or even negative numbers.
+
+19
+00:00:52,610 --> 00:00:57,730
+0, three quarters, 1 and a half, 2 and a quarter.
+
+20
+00:00:57,780 --> 00:00:58,990
+5, 4.6, 4.2.
+
+21
+00:00:59,040 --> 00:01:01,860
+Minus 2, minus 0.5, 1.
+
+22
+00:01:01,910 --> 00:01:02,650
+Your turn.
+
+23
+00:01:02,700 --> 00:01:05,190
+0, three quarters, 1 and a half.
+
+24
+00:01:05,240 --> 00:01:06,460
+What comes next?
+
+25
+00:01:06,510 --> 00:01:10,010
+Pause the video and choose.
+
+26
+00:01:10,060 --> 00:01:11,870
+2 and a quarter!
+
+27
+00:01:11,920 --> 00:01:16,220
+A term-to-term rule says how to get the next term: add 1.
+
+28
+00:01:16,270 --> 00:01:21,030
+A position-to-term rule links each term to its position.
+
+29
+00:01:21,080 --> 00:01:23,210
+Position 1, 2, 3, 4.
+
+30
+00:01:23,260 --> 00:01:25,060
+Terms 2, 3, 4, 5.
+
+31
+00:01:25,110 --> 00:01:29,410
+So 20 sections need 20 plus 1: 21 posts.
+
+32
+00:01:29,460 --> 00:01:32,030
+No counting needed!
+
+33
+00:01:32,080 --> 00:01:36,240
+Watch me find the 50th term of 5, 8, 11, 14.
+
+34
+00:01:36,290 --> 00:01:37,590
+The step is 3.
+
+35
+00:01:37,640 --> 00:01:41,990
+So the rule is: position times 3, then plus 2.
+
+36
+00:01:42,040 --> 00:01:45,420
+Check: 1 times 3, plus 2 is 5.
+
+37
+00:01:45,470 --> 00:01:47,890
+50 times 3 is 150.
+
+38
+00:01:47,940 --> 00:01:50,360
+Plus 2 is 152.
+
+39
+00:01:50,410 --> 00:01:52,540
+Let's use a rule together.
+
+40
+00:01:52,590 --> 00:01:56,150
+The position-to-term rule is multiply by 3.
+
+41
+00:01:56,200 --> 00:01:58,750
+What's the term in position 12?
+
+42
+00:01:58,800 --> 00:02:04,470
+Think with me.
+
+43
+00:02:04,520 --> 00:02:06,410
+36!
+
+44
+00:02:06,460 --> 00:02:07,410
+Your turn.
+
+45
+00:02:07,460 --> 00:02:11,200
+What is the 50th term of 5, 8, 11, 14?
+
+46
+00:02:11,250 --> 00:02:15,290
+Pause the video and answer.
+
+47
+00:02:15,340 --> 00:02:17,110
+152.
+
+48
+00:02:17,160 --> 00:02:17,890
+One more.
+
+49
+00:02:17,940 --> 00:02:20,230
+Count back in 0.3 from 1.5.
+
+50
+00:02:20,280 --> 00:02:22,830
+What are the first four terms?
+
+51
+00:02:22,880 --> 00:02:36,240
+Pause here if you need more time.
+
+52
+00:02:36,290 --> 00:02:39,580
+1.5, 1.2, 0.9, 0.6!
+
+53
+00:02:39,630 --> 00:02:43,870
+Kiko wanted the 20th term of 4, 8, 12, 16.
+
+54
+00:02:43,920 --> 00:02:46,830
+He added 4 to 20, and got 24.
+
+55
+00:02:46,880 --> 00:02:53,930
+Can you spot the mistake?
+
+56
+00:02:53,980 --> 00:02:56,910
+The step multiplies the position!
+
+57
+00:02:56,960 --> 00:02:59,620
+Each term is position times 4.
+
+58
+00:02:59,670 --> 00:03:02,240
+So the 20th term is 80.
+
+59
+00:03:02,290 --> 00:03:06,260
+Remember: the step multiplies the position.
+
+60
+00:03:06,310 --> 00:03:07,250
+Quick check.
+
+61
+00:03:07,300 --> 00:03:09,630
+The rule is position times 5.
+
+62
+00:03:09,680 --> 00:03:11,280
+What's the 7th term?
+
+63
+00:03:11,330 --> 00:03:14,900
+Pause the video and answer.
+
+64
+00:03:14,950 --> 00:03:16,840
+35!
+
+65
+00:03:16,890 --> 00:03:22,650
+Fences, tables in a row, and seats in a stadium follow position rules.
+
+66
+00:03:22,700 --> 00:03:27,630
+A rule lets you jump straight to the 100th term!
+
+67
+00:03:27,680 --> 00:03:31,870
+So the rule is posts equals sections plus 1.
+
+68
+00:03:31,920 --> 00:03:34,920
+20 sections need 21 posts!
+
+69
+00:03:34,970 --> 00:03:37,160
+Fence finished!
+
+70
+00:03:37,210 --> 00:03:38,240
+Let's remember.
+
+71
+00:03:38,290 --> 00:03:40,890
+Count on or back in any step.
+
+72
+00:03:40,940 --> 00:03:44,370
+A term-to-term rule gives the next term.
+
+73
+00:03:44,420 --> 00:03:49,030
+A position-to-term rule links a term to its position.
+
+74
+00:03:49,080 --> 00:03:52,310
+Use it to jump straight to any term.
+
+75
+00:03:52,360 --> 00:03:58,830
+Well done, shining star! Now practise lesson 2.1 on Camday.

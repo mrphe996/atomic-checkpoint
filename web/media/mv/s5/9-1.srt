@@ -1,0 +1,263 @@
+1
+00:00:00,600 --> 00:00:02,870
+You are a shining star!
+
+2
+00:00:02,920 --> 00:00:03,680
+I'm Zib.
+
+3
+00:00:03,730 --> 00:00:05,090
+Stage 5 Maths.
+
+4
+00:00:05,140 --> 00:00:08,810
+Lesson 9.1: Adding fractions.
+
+5
+00:00:08,860 --> 00:00:15,210
+Mia uses 3 eighths of a metre of ribbon for one bow, and 1 quarter of a metre for another.
+
+6
+00:00:15,260 --> 00:00:19,290
+Is it 4 twelfths, if we add the tops and the bottoms?
+
+7
+00:00:19,340 --> 00:00:22,770
+Pause the video and choose.
+
+8
+00:00:22,820 --> 00:00:24,220
+Let's remember.
+
+9
+00:00:24,270 --> 00:00:28,170
+1 quarter is the same as 2 eighths.
+
+10
+00:00:28,220 --> 00:00:29,260
+Quick question.
+
+11
+00:00:29,310 --> 00:00:36,140
+One half equals how many sixths?
+
+12
+00:00:36,190 --> 00:00:37,390
+3!
+
+13
+00:00:37,440 --> 00:00:43,160
+When the denominators are the same, add the top numbers, and keep the bottom number.
+
+14
+00:00:43,210 --> 00:00:46,530
+2 sevenths plus 3 sevenths is 5 sevenths.
+
+15
+00:00:46,580 --> 00:00:48,550
+Never add the bottoms.
+
+16
+00:00:48,600 --> 00:00:51,220
+Sevenths stay sevenths!
+
+17
+00:00:51,270 --> 00:00:52,230
+Your turn.
+
+18
+00:00:52,280 --> 00:00:55,750
+What is 2 sevenths plus 3 sevenths?
+
+19
+00:00:55,800 --> 00:00:59,860
+Pause the video and answer.
+
+20
+00:00:59,910 --> 00:01:01,550
+5 sevenths!
+
+21
+00:01:01,600 --> 00:01:07,370
+If one bottom number is a multiple of the other, change one fraction first.
+
+22
+00:01:07,420 --> 00:01:12,590
+For 3 eighths plus 1 quarter, change 1 quarter to 2 eighths.
+
+23
+00:01:12,640 --> 00:01:17,270
+Now 3 eighths plus 2 eighths is 5 eighths of a metre!
+
+24
+00:01:17,320 --> 00:01:21,370
+Watch me add one half and 3 tenths.
+
+25
+00:01:21,420 --> 00:01:23,950
+10 is a multiple of 2.
+
+26
+00:01:24,000 --> 00:01:26,410
+One half is 5 tenths.
+
+27
+00:01:26,460 --> 00:01:31,410
+So 5 tenths plus 3 tenths is 8 tenths.
+
+28
+00:01:31,460 --> 00:01:35,240
+8 tenths simplifies to 4 fifths.
+
+29
+00:01:35,290 --> 00:01:39,500
+Let's add 1 third and 1 sixth together.
+
+30
+00:01:39,550 --> 00:01:41,690
+1 third is 2 sixths.
+
+31
+00:01:41,740 --> 00:01:45,410
+2 sixths plus 1 sixth is 3 sixths.
+
+32
+00:01:45,460 --> 00:01:48,360
+And 3 sixths simplifies to?
+
+33
+00:01:48,410 --> 00:01:54,440
+Think with me.
+
+34
+00:01:54,490 --> 00:01:55,900
+One half!
+
+35
+00:01:55,950 --> 00:01:56,810
+Your turn.
+
+36
+00:01:56,860 --> 00:01:59,450
+What is 1 third plus 1 sixth?
+
+37
+00:01:59,500 --> 00:02:03,310
+Pause the video and answer.
+
+38
+00:02:03,360 --> 00:02:04,650
+One half.
+
+39
+00:02:04,700 --> 00:02:05,330
+One more.
+
+40
+00:02:05,380 --> 00:02:07,760
+What is one half plus 1 quarter?
+
+41
+00:02:07,810 --> 00:02:20,820
+Pause here if you need more time.
+
+42
+00:02:20,870 --> 00:02:21,750
+3 quarters!
+
+43
+00:02:21,800 --> 00:02:24,490
+2 quarters plus 1 quarter.
+
+44
+00:02:24,540 --> 00:02:26,850
+Kiko added 2 fifths and 1 fifth.
+
+45
+00:02:26,900 --> 00:02:28,180
+He wrote 3 tenths.
+
+46
+00:02:28,230 --> 00:02:34,580
+Can you spot the mistake?
+
+47
+00:02:34,630 --> 00:02:36,170
+He added the bottoms!
+
+48
+00:02:36,220 --> 00:02:38,890
+Fifths plus fifths are still fifths.
+
+49
+00:02:38,940 --> 00:02:40,490
+It's 3 fifths.
+
+50
+00:02:40,540 --> 00:02:43,480
+Remember: keep the bottom number.
+
+51
+00:02:43,530 --> 00:02:44,390
+Quick check.
+
+52
+00:02:44,440 --> 00:02:46,820
+What is 1 quarter plus 1 eighth?
+
+53
+00:02:46,870 --> 00:02:50,260
+Pause the video and answer.
+
+54
+00:02:50,310 --> 00:02:51,650
+3 eighths!
+
+55
+00:02:51,700 --> 00:02:55,270
+Cooks and builders add fractions all the time.
+
+56
+00:02:55,320 --> 00:03:00,440
+Half a cup of milk, plus a quarter cup more, is 3 quarters of a cup!
+
+57
+00:03:00,490 --> 00:03:01,940
+So it's not 4 twelfths!
+
+58
+00:03:01,990 --> 00:03:05,690
+3 eighths plus 2 eighths is 5 eighths of a metre.
+
+59
+00:03:05,740 --> 00:03:07,310
+Pretty bows!
+
+60
+00:03:07,360 --> 00:03:08,430
+Let's remember.
+
+61
+00:03:08,480 --> 00:03:09,850
+Same bottom number?
+
+62
+00:03:09,900 --> 00:03:11,360
+Add the tops.
+
+63
+00:03:11,410 --> 00:03:13,100
+Keep the bottom number.
+
+64
+00:03:13,150 --> 00:03:16,790
+If they're different, change one fraction first.
+
+65
+00:03:16,840 --> 00:03:19,140
+And simplify your answer.
+
+66
+00:03:19,190 --> 00:03:26,310
+Well done, shining star! Now practise lesson 9.1 on Camday.

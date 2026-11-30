@@ -1,0 +1,283 @@
+1
+00:00:00,600 --> 00:00:01,610
+You are a shining star!
+
+2
+00:00:01,660 --> 00:00:02,060
+I'm Polly.
+
+3
+00:00:02,110 --> 00:00:02,710
+Stage 4 Maths.
+
+4
+00:00:02,760 --> 00:00:04,930
+Lesson 12.2: Nets of 3D shapes.
+
+5
+00:00:04,980 --> 00:00:06,300
+A gift box comes flat in the post.
+
+6
+00:00:06,350 --> 00:00:08,940
+You fold it up along the lines, and it makes a cube!
+
+7
+00:00:08,990 --> 00:00:10,660
+How many squares did the flat shape have?
+
+8
+00:00:10,710 --> 00:00:13,190
+Pause the video and choose.
+
+9
+00:00:13,240 --> 00:00:13,890
+Let's remember.
+
+10
+00:00:13,940 --> 00:00:15,640
+A cube has 6 square faces.
+
+11
+00:00:15,690 --> 00:00:16,290
+Quick question.
+
+12
+00:00:16,340 --> 00:00:22,220
+How many faces does a cube have?
+
+13
+00:00:22,270 --> 00:00:23,680
+6!
+
+14
+00:00:23,730 --> 00:00:25,920
+A net is a flat shape that folds up to make a 3D shape.
+
+15
+00:00:25,970 --> 00:00:28,470
+Each face of the 3D shape is one part of the net.
+
+16
+00:00:28,520 --> 00:00:30,500
+This cross shape of 6 squares folds into a cube.
+
+17
+00:00:30,550 --> 00:00:31,770
+The middle square is the base.
+
+18
+00:00:31,820 --> 00:00:34,560
+The 4 around it fold up, and the last one is the lid!
+
+19
+00:00:34,610 --> 00:00:34,990
+Your turn.
+
+20
+00:00:35,040 --> 00:00:37,390
+The cross of 6 squares folds into… a cube, or a pyramid?
+
+21
+00:00:37,440 --> 00:00:39,950
+Pause the video and choose.
+
+22
+00:00:40,000 --> 00:00:41,480
+A cube!
+
+23
+00:00:41,530 --> 00:00:42,700
+Other shapes have nets too.
+
+24
+00:00:42,750 --> 00:00:45,100
+A cuboid's net has 6 rectangles, in 3 matching pairs.
+
+25
+00:00:45,150 --> 00:00:47,460
+A square-based pyramid has 1 square and 4 triangles.
+
+26
+00:00:47,510 --> 00:00:50,360
+A triangular prism has 2 triangles and 3 rectangles.
+
+27
+00:00:50,410 --> 00:00:51,470
+But not every shape works.
+
+28
+00:00:51,520 --> 00:00:54,230
+6 squares in a straight line won't fold into a cube!
+
+29
+00:00:54,280 --> 00:00:55,210
+Watch me check this net.
+
+30
+00:00:55,260 --> 00:00:57,250
+A row of 4 squares, with one above, and one below.
+
+31
+00:00:57,300 --> 00:00:58,110
+4 go around the cube.
+
+32
+00:00:58,160 --> 00:00:59,660
+One is the top, and one is the bottom.
+
+33
+00:00:59,710 --> 00:01:00,780
+Yes, it works!
+
+34
+00:01:00,830 --> 00:01:03,180
+Let's count the faces in a triangular prism net together.
+
+35
+00:01:03,230 --> 00:01:04,990
+2 triangles for the ends, and 3 rectangles.
+
+36
+00:01:05,040 --> 00:01:05,830
+How many altogether?
+
+37
+00:01:05,880 --> 00:01:10,970
+Think with me.
+
+38
+00:01:11,020 --> 00:01:12,660
+5 faces!
+
+39
+00:01:12,710 --> 00:01:13,100
+Your turn.
+
+40
+00:01:13,150 --> 00:01:15,230
+Can 6 squares in a straight line make a cube net?
+
+41
+00:01:15,280 --> 00:01:17,810
+Pause the video and choose.
+
+42
+00:01:17,860 --> 00:01:17,930
+No!
+
+43
+00:01:17,980 --> 00:01:20,140
+The ends would overlap when you fold it.
+
+44
+00:01:20,190 --> 00:01:20,510
+One more.
+
+45
+00:01:20,560 --> 00:01:22,860
+How many shapes are in the net of a square-based pyramid?
+
+46
+00:01:22,910 --> 00:01:34,770
+Pause here if you need more time.
+
+47
+00:01:34,820 --> 00:01:34,900
+5!
+
+48
+00:01:34,950 --> 00:01:37,080
+1 square and 4 triangles.
+
+49
+00:01:37,130 --> 00:01:38,740
+Kiko said: any 6 squares make a cube.
+
+50
+00:01:38,790 --> 00:01:40,540
+He drew 6 squares in a 2 by 3 rectangle.
+
+51
+00:01:40,590 --> 00:01:46,210
+Can you spot the mistake?
+
+52
+00:01:46,260 --> 00:01:46,990
+Imagine folding it.
+
+53
+00:01:47,040 --> 00:01:49,700
+The faces land on top of each other, and some sides are left open.
+
+54
+00:01:49,750 --> 00:01:51,190
+It doesn't make a cube!
+
+55
+00:01:51,240 --> 00:01:52,320
+Remember: imagine folding.
+
+56
+00:01:52,370 --> 00:01:53,880
+Faces must not overlap.
+
+57
+00:01:53,930 --> 00:01:54,380
+Quick check.
+
+58
+00:01:54,430 --> 00:01:56,270
+How many faces are in a triangular prism net?
+
+59
+00:01:56,320 --> 00:01:58,810
+Pause the video and choose.
+
+60
+00:01:58,860 --> 00:02:00,150
+5!
+
+61
+00:02:00,200 --> 00:02:02,840
+Cereal boxes, pizza boxes and gift boxes are printed flat, as nets.
+
+62
+00:02:02,890 --> 00:02:04,310
+Then they're folded up.
+
+63
+00:02:04,360 --> 00:02:06,700
+Try opening a box at home, and see its net!
+
+64
+00:02:06,750 --> 00:02:08,250
+So the flat gift box had 6 squares.
+
+65
+00:02:08,300 --> 00:02:09,510
+It's a cube net!
+
+66
+00:02:09,560 --> 00:02:11,690
+Fold, fold, fold… a present!
+
+67
+00:02:11,740 --> 00:02:12,320
+Let's remember.
+
+68
+00:02:12,370 --> 00:02:14,060
+A net folds into a 3D shape.
+
+69
+00:02:14,110 --> 00:02:16,400
+Count the faces, and match their shapes.
+
+70
+00:02:16,450 --> 00:02:18,430
+Imagine folding to check.
+
+71
+00:02:18,480 --> 00:02:22,830
+Well done, shining star! Now practise lesson 12.2 on Camday.

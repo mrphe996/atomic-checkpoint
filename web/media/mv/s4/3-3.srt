@@ -1,0 +1,363 @@
+1
+00:00:00,600 --> 00:00:01,570
+You are a shining star!
+
+2
+00:00:01,620 --> 00:00:02,010
+I'm Polly.
+
+3
+00:00:02,060 --> 00:00:02,630
+Stage 4 Maths.
+
+4
+00:00:02,680 --> 00:00:05,680
+Lesson 3.3: Generalising with odd and even numbers.
+
+5
+00:00:05,730 --> 00:00:06,520
+Socks come in pairs.
+
+6
+00:00:06,570 --> 00:00:08,170
+With 4 socks, every sock has a partner.
+
+7
+00:00:08,220 --> 00:00:10,490
+With 5 socks, one sock is left on its own!
+
+8
+00:00:10,540 --> 00:00:12,830
+If you add two odd numbers, is the answer odd or even?
+
+9
+00:00:12,880 --> 00:00:13,400
+Try 3 plus 5.
+
+10
+00:00:13,450 --> 00:00:15,970
+Pause the video and choose.
+
+11
+00:00:16,020 --> 00:00:16,690
+Let's remember.
+
+12
+00:00:16,740 --> 00:00:18,980
+Even numbers end in 0, 2, 4, 6 or 8.
+
+13
+00:00:19,030 --> 00:00:19,770
+Quick question.
+
+14
+00:00:19,820 --> 00:00:25,280
+Is 37 odd or even?
+
+15
+00:00:25,330 --> 00:00:25,610
+Odd!
+
+16
+00:00:25,660 --> 00:00:27,260
+It ends in 7.
+
+17
+00:00:27,310 --> 00:00:28,320
+Why is odd plus odd even?
+
+18
+00:00:28,370 --> 00:00:29,760
+Each odd number has one left over.
+
+19
+00:00:29,810 --> 00:00:30,610
+3 has one left over.
+
+20
+00:00:30,660 --> 00:00:32,010
+5 has one left over.
+
+21
+00:00:32,060 --> 00:00:33,500
+The two left-overs make a pair!
+
+22
+00:00:33,550 --> 00:00:34,320
+So 3 plus 5 is 8.
+
+23
+00:00:34,370 --> 00:00:35,440
+That's even.
+
+24
+00:00:35,490 --> 00:00:36,220
+Here are the rules.
+
+25
+00:00:36,270 --> 00:00:37,170
+Even plus even is even.
+
+26
+00:00:37,220 --> 00:00:38,030
+Odd plus odd is even.
+
+27
+00:00:38,080 --> 00:00:39,610
+But odd plus even is odd.
+
+28
+00:00:39,660 --> 00:00:40,030
+Your turn.
+
+29
+00:00:40,080 --> 00:00:41,320
+Odd plus even is… odd, or even?
+
+30
+00:00:41,370 --> 00:00:43,840
+Pause the video and choose.
+
+31
+00:00:43,890 --> 00:00:44,170
+Odd!
+
+32
+00:00:44,220 --> 00:00:45,880
+7 plus 2 is 9.
+
+33
+00:00:45,930 --> 00:00:47,500
+Taking away follows the same pattern.
+
+34
+00:00:47,550 --> 00:00:48,420
+Same types give even.
+
+35
+00:00:48,470 --> 00:00:50,070
+Different types give odd.
+
+36
+00:00:50,120 --> 00:00:52,020
+A rule that is always true is a generalisation.
+
+37
+00:00:52,070 --> 00:00:54,190
+One example that breaks a rule is a counter-example.
+
+38
+00:00:54,240 --> 00:00:55,860
+It shows the rule is false.
+
+39
+00:00:55,910 --> 00:00:56,320
+Watch me.
+
+40
+00:00:56,370 --> 00:00:56,990
+245 plus 381.
+
+41
+00:00:57,040 --> 00:00:58,580
+I only look at the ones digits.
+
+42
+00:00:58,630 --> 00:00:59,040
+5 is odd.
+
+43
+00:00:59,090 --> 00:00:59,500
+1 is odd.
+
+44
+00:00:59,550 --> 00:01:01,130
+Odd plus odd is even!
+
+45
+00:01:01,180 --> 00:01:02,350
+And 900 take away 467.
+
+46
+00:01:02,400 --> 00:01:02,900
+0 is even.
+
+47
+00:01:02,950 --> 00:01:03,400
+7 is odd.
+
+48
+00:01:03,450 --> 00:01:05,380
+Even take away odd is odd!
+
+49
+00:01:05,430 --> 00:01:07,090
+Let's check Amy's work together.
+
+50
+00:01:07,140 --> 00:01:08,640
+Amy says 136 plus 249 is 384.
+
+51
+00:01:08,690 --> 00:01:09,930
+136 is even, 249 is odd.
+
+52
+00:01:09,980 --> 00:01:11,800
+So the answer must be… odd or even?
+
+53
+00:01:11,850 --> 00:01:17,090
+Think with me.
+
+54
+00:01:17,140 --> 00:01:17,320
+Odd!
+
+55
+00:01:17,370 --> 00:01:18,210
+But 384 is even.
+
+56
+00:01:18,260 --> 00:01:19,090
+So Amy is wrong.
+
+57
+00:01:19,140 --> 00:01:20,640
+The answer is 385.
+
+58
+00:01:20,690 --> 00:01:21,130
+Your turn.
+
+59
+00:01:21,180 --> 00:01:22,750
+Is 900 take away 467 odd or even?
+
+60
+00:01:22,800 --> 00:01:25,460
+Pause the video and choose.
+
+61
+00:01:25,510 --> 00:01:25,690
+Odd.
+
+62
+00:01:25,740 --> 00:01:27,690
+Even take away odd is odd.
+
+63
+00:01:27,740 --> 00:01:28,140
+One more.
+
+64
+00:01:28,190 --> 00:01:30,310
+Without adding, is 357 plus 128 odd or even?
+
+65
+00:01:30,360 --> 00:01:42,490
+Pause here if you need more time.
+
+66
+00:01:42,540 --> 00:01:42,730
+Odd!
+
+67
+00:01:42,780 --> 00:01:44,630
+7 is odd and 8 is even.
+
+68
+00:01:44,680 --> 00:01:47,200
+Kiko said 15 plus 9 is odd, because both numbers are odd.
+
+69
+00:01:47,250 --> 00:01:52,890
+Can you spot the mistake?
+
+70
+00:01:52,940 --> 00:01:53,890
+Odd plus odd is even!
+
+71
+00:01:53,940 --> 00:01:55,370
+The two left-overs make a pair.
+
+72
+00:01:55,420 --> 00:01:56,140
+15 plus 9 is 24.
+
+73
+00:01:56,190 --> 00:01:57,260
+That's even.
+
+74
+00:01:57,310 --> 00:01:59,390
+Remember: odd plus odd is even.
+
+75
+00:01:59,440 --> 00:01:59,960
+Quick check.
+
+76
+00:02:00,010 --> 00:02:01,160
+Is 15 plus 9 odd or even?
+
+77
+00:02:01,210 --> 00:02:03,840
+Pause the video and choose.
+
+78
+00:02:03,890 --> 00:02:05,010
+Even!
+
+79
+00:02:05,060 --> 00:02:07,560
+Teachers use odd and even when they put children in pairs.
+
+80
+00:02:07,610 --> 00:02:10,180
+With 27 children, one child joins a group of 3.
+
+81
+00:02:10,230 --> 00:02:13,130
+And dancers in a line can pair up when the number is even.
+
+82
+00:02:13,180 --> 00:02:14,210
+So odd plus odd is even.
+
+83
+00:02:14,260 --> 00:02:14,830
+3 plus 5 is 8.
+
+84
+00:02:14,880 --> 00:02:16,720
+The two odd socks make a pair!
+
+85
+00:02:16,770 --> 00:02:18,810
+Every sock has a partner!
+
+86
+00:02:18,860 --> 00:02:19,440
+Let's remember.
+
+87
+00:02:19,490 --> 00:02:22,600
+Same types, odd and odd, or even and even, give an even answer.
+
+88
+00:02:22,650 --> 00:02:24,810
+Different types give an odd answer.
+
+89
+00:02:24,860 --> 00:02:25,900
+Test a rule with examples.
+
+90
+00:02:25,950 --> 00:02:27,710
+One counter-example breaks it.
+
+91
+00:02:27,760 --> 00:02:32,030
+Well done, shining star! Now practise lesson 3.3 on Camday.

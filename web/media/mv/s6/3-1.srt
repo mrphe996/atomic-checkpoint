@@ -1,0 +1,295 @@
+1
+00:00:00,600 --> 00:00:02,490
+You are a shining star!
+
+2
+00:00:02,540 --> 00:00:03,330
+I'm Turbo.
+
+3
+00:00:03,380 --> 00:00:04,510
+Stage 6 Maths.
+
+4
+00:00:04,560 --> 00:00:08,770
+Lesson 3.1: Mode, median, mean and range.
+
+5
+00:00:08,820 --> 00:00:14,280
+A coach must choose one basketball player for the final.
+
+6
+00:00:14,330 --> 00:00:19,390
+In the last five games, Ana scored 8, 12, 10, 12, 8.
+
+7
+00:00:19,440 --> 00:00:22,500
+Bo scored 2, 20, 4, 18, 6.
+
+8
+00:00:22,550 --> 00:00:24,000
+Who is more reliable?
+
+9
+00:00:24,050 --> 00:00:27,340
+Pause the video and choose.
+
+10
+00:00:27,390 --> 00:00:29,250
+Let's remember.
+
+11
+00:00:29,300 --> 00:00:35,780
+In order, 12, 8, 10, 8, 12 is 8, 8, 10, 12, 12.
+
+12
+00:00:35,830 --> 00:00:37,100
+Quick question.
+
+13
+00:00:37,150 --> 00:00:47,450
+What is the middle number of 3, 9, 5, 7, 4, once they're in order?
+
+14
+00:00:47,500 --> 00:00:47,670
+5!
+
+15
+00:00:47,720 --> 00:00:50,840
+In order: 3, 4, 5, 7, 9.
+
+16
+00:00:50,890 --> 00:00:55,640
+An average is one number that represents a whole set of data.
+
+17
+00:00:55,690 --> 00:00:57,930
+There are three kinds.
+
+18
+00:00:57,980 --> 00:01:00,460
+The mode is the most common value.
+
+19
+00:01:00,510 --> 00:01:03,520
+The median is the middle value, in order.
+
+20
+00:01:03,570 --> 00:01:07,580
+And the mean is the total, divided by how many.
+
+21
+00:01:07,630 --> 00:01:11,150
+Ana and Bo both have a mean of 10!
+
+22
+00:01:11,200 --> 00:01:11,940
+Your turn.
+
+23
+00:01:11,990 --> 00:01:13,530
+What is Bo's median?
+
+24
+00:01:13,580 --> 00:01:17,070
+Pause the video and answer.
+
+25
+00:01:17,120 --> 00:01:17,340
+6!
+
+26
+00:01:17,390 --> 00:01:21,360
+In order: 2, 4, 6, 18, 20.
+
+27
+00:01:21,410 --> 00:01:24,700
+The range shows how spread out the data is.
+
+28
+00:01:24,750 --> 00:01:28,350
+It's the largest take away the smallest.
+
+29
+00:01:28,400 --> 00:01:31,020
+Ana: 12 take away 8 is 4.
+
+30
+00:01:31,070 --> 00:01:34,240
+Bo: 20 take away 2 is 18.
+
+31
+00:01:34,290 --> 00:01:38,920
+Same mean, but Ana's small range shows she's more consistent.
+
+32
+00:01:38,970 --> 00:01:40,620
+A safer choice!
+
+33
+00:01:40,670 --> 00:01:44,480
+Watch me find the mean of 4, 7, 9 and 12.
+
+34
+00:01:44,530 --> 00:01:45,710
+Add them: 32.
+
+35
+00:01:45,760 --> 00:01:47,590
+There are 4 numbers.
+
+36
+00:01:47,640 --> 00:01:50,120
+32 divided by 4 is 8.
+
+37
+00:01:50,170 --> 00:01:54,920
+Let's find the range of 15, 4, 22 and 9 together.
+
+38
+00:01:54,970 --> 00:01:56,680
+The largest is 22.
+
+39
+00:01:56,730 --> 00:01:58,450
+The smallest is 4.
+
+40
+00:01:58,500 --> 00:02:00,210
+22 take away 4 is?
+
+41
+00:02:00,260 --> 00:02:06,130
+Think with me.
+
+42
+00:02:06,180 --> 00:02:07,990
+18!
+
+43
+00:02:08,040 --> 00:02:08,780
+Your turn.
+
+44
+00:02:08,830 --> 00:02:10,280
+What is Bo's range?
+
+45
+00:02:10,330 --> 00:02:13,810
+Pause the video and answer.
+
+46
+00:02:13,860 --> 00:02:15,690
+18.
+
+47
+00:02:15,740 --> 00:02:16,440
+One more.
+
+48
+00:02:16,490 --> 00:02:19,370
+What is the mean of 4, 7, 9 and 12?
+
+49
+00:02:19,420 --> 00:02:32,680
+Pause here if you need more time.
+
+50
+00:02:32,730 --> 00:02:34,000
+8!
+
+51
+00:02:34,050 --> 00:02:37,440
+Kiko found the median of 9, 2, 7, 4, 5.
+
+52
+00:02:37,490 --> 00:02:40,000
+He took the middle number, 7.
+
+53
+00:02:40,050 --> 00:02:46,750
+Can you spot the mistake?
+
+54
+00:02:46,800 --> 00:02:48,590
+He forgot to order!
+
+55
+00:02:48,640 --> 00:02:50,900
+In order: 2, 4, 5, 7, 9.
+
+56
+00:02:50,950 --> 00:02:53,000
+The middle is 5.
+
+57
+00:02:53,050 --> 00:02:57,110
+Remember: always put the data in order first.
+
+58
+00:02:57,160 --> 00:02:58,200
+Quick check.
+
+59
+00:02:58,250 --> 00:03:01,110
+What is the mean of 6, 8 and 10?
+
+60
+00:03:01,160 --> 00:03:04,970
+Pause the video and answer.
+
+61
+00:03:05,020 --> 00:03:05,220
+8!
+
+62
+00:03:05,270 --> 00:03:07,800
+24 divided by 3.
+
+63
+00:03:07,850 --> 00:03:13,460
+Sports coaches, scientists and teachers use averages and range.
+
+64
+00:03:13,510 --> 00:03:20,660
+A weather report gives the mean temperature, and the range from coldest to hottest!
+
+65
+00:03:20,710 --> 00:03:23,830
+So Ana and Bo have the same mean, 10.
+
+66
+00:03:23,880 --> 00:03:27,590
+But Ana's range is only 4, while Bo's is 18.
+
+67
+00:03:27,640 --> 00:03:30,870
+Ana is the more reliable choice!
+
+68
+00:03:30,920 --> 00:03:32,360
+Go, Ana!
+
+69
+00:03:32,410 --> 00:03:33,560
+Let's remember.
+
+70
+00:03:33,610 --> 00:03:36,840
+The mode is the most common value.
+
+71
+00:03:36,890 --> 00:03:40,170
+The median is the middle value, in order.
+
+72
+00:03:40,220 --> 00:03:43,830
+The mean is the total, divided by how many.
+
+73
+00:03:43,880 --> 00:03:47,540
+And the range is largest take away smallest.
+
+74
+00:03:47,590 --> 00:03:54,230
+Well done, shining star! Now practise lesson 3.1 on Camday.

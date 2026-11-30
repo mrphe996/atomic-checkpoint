@@ -1,0 +1,287 @@
+1
+00:00:00,600 --> 00:00:01,620
+You are a shining star!
+
+2
+00:00:01,670 --> 00:00:02,090
+I'm Polly.
+
+3
+00:00:02,140 --> 00:00:02,740
+Stage 4 Maths.
+
+4
+00:00:02,790 --> 00:00:06,190
+Lesson 14.1: Estimating and measuring area and perimeter.
+
+5
+00:00:06,240 --> 00:00:08,030
+Here's a sheet of stickers on squared paper.
+
+6
+00:00:08,080 --> 00:00:10,590
+Some stickers are T-shaped, and some are square.
+
+7
+00:00:10,640 --> 00:00:12,550
+How could you compare the size of two stickers?
+
+8
+00:00:12,600 --> 00:00:14,760
+Count the squares they cover, or count their corners?
+
+9
+00:00:14,810 --> 00:00:17,290
+Pause the video and choose.
+
+10
+00:00:17,340 --> 00:00:17,980
+Let's remember.
+
+11
+00:00:18,030 --> 00:00:20,030
+A row of 4 squares has 4 squares.
+
+12
+00:00:20,080 --> 00:00:20,730
+Quick question.
+
+13
+00:00:20,780 --> 00:00:26,950
+How many squares are in 3 rows of 4?
+
+14
+00:00:27,000 --> 00:00:27,300
+12!
+
+15
+00:00:27,350 --> 00:00:29,030
+3 times 4.
+
+16
+00:00:29,080 --> 00:00:30,940
+Area is the amount of surface a shape covers.
+
+17
+00:00:30,990 --> 00:00:32,590
+On squared paper, we count the squares.
+
+18
+00:00:32,640 --> 00:00:34,620
+Each square is 1 square centimetre.
+
+19
+00:00:34,670 --> 00:00:37,030
+Count the T-shape: 1, 2, 3, 4, 5.
+
+20
+00:00:37,080 --> 00:00:37,440
+Your turn.
+
+21
+00:00:37,490 --> 00:00:39,710
+What is the area of the T-shape, in square centimetres?
+
+22
+00:00:39,760 --> 00:00:42,220
+Pause the video and answer.
+
+23
+00:00:42,270 --> 00:00:44,260
+5 square centimetres!
+
+24
+00:00:44,310 --> 00:00:46,970
+Perimeter is the distance all the way around the edge.
+
+25
+00:00:47,020 --> 00:00:48,670
+We count the edges on the outside.
+
+26
+00:00:48,720 --> 00:00:51,920
+Let's go round: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12!
+
+27
+00:00:51,970 --> 00:00:54,620
+To estimate the area of a curved shape, count the whole squares.
+
+28
+00:00:54,670 --> 00:00:56,430
+Then pair up the half squares.
+
+29
+00:00:56,480 --> 00:00:56,870
+Watch me.
+
+30
+00:00:56,920 --> 00:00:58,600
+A rectangle 4 squares by 3 squares.
+
+31
+00:00:58,650 --> 00:01:01,180
+Area: 4 times 3 is 12 square centimetres.
+
+32
+00:01:01,230 --> 00:01:03,080
+Perimeter: 4, plus 3, plus 4, plus 3.
+
+33
+00:01:03,130 --> 00:01:04,760
+That's 14 centimetres.
+
+34
+00:01:04,810 --> 00:01:05,840
+Let's estimate together.
+
+35
+00:01:05,890 --> 00:01:08,150
+A shape covers 6 whole squares, and 4 half squares.
+
+36
+00:01:08,200 --> 00:01:09,150
+2 halves make 1 whole.
+
+37
+00:01:09,200 --> 00:01:10,640
+So 4 halves make how many wholes?
+
+38
+00:01:10,690 --> 00:01:15,830
+Think with me.
+
+39
+00:01:15,880 --> 00:01:15,930
+2!
+
+40
+00:01:15,980 --> 00:01:18,780
+So 6 plus 2 is about 8 square centimetres.
+
+41
+00:01:18,830 --> 00:01:19,190
+Your turn.
+
+42
+00:01:19,240 --> 00:01:21,410
+What is the perimeter of the T-shape, in centimetres?
+
+43
+00:01:21,460 --> 00:01:23,930
+Pause the video and answer.
+
+44
+00:01:23,980 --> 00:01:25,860
+12 centimetres.
+
+45
+00:01:25,910 --> 00:01:26,250
+One more.
+
+46
+00:01:26,300 --> 00:01:28,520
+What is the perimeter of a 2 by 2 square of squares?
+
+47
+00:01:28,570 --> 00:01:40,500
+Pause here if you need more time.
+
+48
+00:01:40,550 --> 00:01:41,220
+8 centimetres!
+
+49
+00:01:41,270 --> 00:01:43,040
+2 on each of the 4 sides.
+
+50
+00:01:43,090 --> 00:01:44,660
+Kiko found the perimeter of the T-shape.
+
+51
+00:01:44,710 --> 00:01:46,580
+He counted the squares, and said 5 centimetres.
+
+52
+00:01:46,630 --> 00:01:52,140
+Can you spot the mistake?
+
+53
+00:01:52,190 --> 00:01:52,780
+5 is the area!
+
+54
+00:01:52,830 --> 00:01:55,320
+For the perimeter, we count the edges all the way round.
+
+55
+00:01:55,370 --> 00:01:56,860
+That's 12 centimetres.
+
+56
+00:01:56,910 --> 00:01:58,400
+Remember: area is the squares inside.
+
+57
+00:01:58,450 --> 00:02:00,190
+Perimeter is the edges around.
+
+58
+00:02:00,240 --> 00:02:00,710
+Quick check.
+
+59
+00:02:00,760 --> 00:02:03,930
+6 whole squares and 4 half squares make about how many square centimetres?
+
+60
+00:02:03,980 --> 00:02:06,510
+Pause the video and answer.
+
+61
+00:02:06,560 --> 00:02:08,170
+About 8!
+
+62
+00:02:08,220 --> 00:02:11,860
+Gardeners measure the area of a lawn, to buy the right amount of grass seed.
+
+63
+00:02:11,910 --> 00:02:15,420
+And they measure the perimeter, to buy a fence that goes all the way round!
+
+64
+00:02:15,470 --> 00:02:17,990
+So we compare stickers by counting the squares they cover.
+
+65
+00:02:18,040 --> 00:02:21,380
+The T-sticker covers 5 squares, and the square sticker covers 4.
+
+66
+00:02:21,430 --> 00:02:23,330
+The T-sticker is bigger!
+
+67
+00:02:23,380 --> 00:02:23,980
+Let's remember.
+
+68
+00:02:24,030 --> 00:02:25,140
+Area is the squares inside.
+
+69
+00:02:25,190 --> 00:02:27,230
+We measure it in square centimetres.
+
+70
+00:02:27,280 --> 00:02:29,940
+Perimeter is the distance around, in centimetres.
+
+71
+00:02:29,990 --> 00:02:32,950
+Shapes with the same area can have different perimeters!
+
+72
+00:02:33,000 --> 00:02:37,390
+Well done, shining star! Now practise lesson 14.1 on Camday.

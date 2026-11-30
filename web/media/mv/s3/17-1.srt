@@ -79,11 +79,11 @@ A triangle has 3.
 Squares and rectangles have 4.
 
 21
-00:00:44,360 --> 00:00:46,140
+00:00:44,360 --> 00:00:46,150
 A pentagon has 5.
 
 22
-00:00:46,190 --> 00:00:48,580
+00:00:46,200 --> 00:00:48,580
 An octagon has 8, like a stop sign!
 
 23
@@ -135,19 +135,19 @@ So A has 1 line of symmetry.
 The letter F?
 
 35
-00:01:21,860 --> 00:01:23,970
+00:01:21,860 --> 00:01:23,980
 No fold makes the halves match.
 
 36
-00:01:24,020 --> 00:01:26,550
+00:01:24,030 --> 00:01:26,550
 So F has 0 lines of symmetry.
 
 37
-00:01:26,600 --> 00:01:28,820
+00:01:26,600 --> 00:01:28,830
 Let's check the letter H together.
 
 38
-00:01:28,870 --> 00:01:31,370
+00:01:28,880 --> 00:01:31,370
 Fold it up and down… the halves match!
 
 39
@@ -191,15 +191,15 @@ Straight down the middle.
 One more.
 
 49
-00:01:53,460 --> 00:01:56,330
+00:01:53,460 --> 00:01:56,340
 Half a heart is drawn next to a mirror line.
 
 50
-00:01:56,380 --> 00:01:59,320
+00:01:56,390 --> 00:01:59,330
 What do you get when you draw the other half?
 
 51
-00:01:59,370 --> 00:02:12,070
+00:01:59,380 --> 00:02:12,070
 Pause here if you need more time.
 
 52
@@ -211,11 +211,11 @@ A whole heart!
 Kiko said a rectangle has 4 lines of symmetry, just like a square.
 
 54
-00:02:18,750 --> 00:02:24,970
+00:02:18,750 --> 00:02:24,980
 Can you spot the mistake?
 
 55
-00:02:25,020 --> 00:02:29,240
+00:02:25,030 --> 00:02:29,240
 If we fold a rectangle on the diagonal, the halves don't match!
 
 56
@@ -235,11 +235,11 @@ Do the halves match?
 Quick check.
 
 60
-00:02:37,260 --> 00:02:40,550
+00:02:37,260 --> 00:02:40,560
 How many lines of symmetry does a rectangle have?
 
 61
-00:02:40,600 --> 00:02:43,800
+00:02:40,610 --> 00:02:43,800
 Pause the video and answer.
 
 62
@@ -255,11 +255,11 @@ Symmetry is all around us.
 Butterflies, leaves and faces are symmetrical.
 
 65
-00:02:50,830 --> 00:02:54,030
+00:02:50,830 --> 00:02:54,040
 Lots of buildings and logos are symmetrical too.
 
 66
-00:02:54,080 --> 00:02:56,960
+00:02:54,090 --> 00:02:56,960
 Look for symmetry on your way home!
 
 67
@@ -267,31 +267,31 @@ Look for symmetry on your way home!
 So, why do the wings match?
 
 68
-00:02:58,800 --> 00:03:01,880
+00:02:58,800 --> 00:03:01,890
 Because the fold is a line of symmetry!
 
 69
-00:03:01,930 --> 00:03:04,090
+00:03:01,940 --> 00:03:04,090
 Now make your own!
 
 70
-00:03:04,140 --> 00:03:05,060
+00:03:04,140 --> 00:03:05,070
 Let's remember.
 
 71
-00:03:05,110 --> 00:03:09,770
+00:03:05,120 --> 00:03:09,780
 A line of symmetry is a fold where the two halves match exactly.
 
 72
-00:03:09,820 --> 00:03:11,370
+00:03:09,830 --> 00:03:11,370
 A square has 4 lines.
 
 73
-00:03:11,420 --> 00:03:13,280
+00:03:11,420 --> 00:03:13,290
 A rectangle has 2.
 
 74
-00:03:13,330 --> 00:03:16,000
+00:03:13,340 --> 00:03:16,000
 Some shapes and letters have none.
 
 75

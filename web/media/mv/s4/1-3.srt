@@ -1,0 +1,319 @@
+1
+00:00:00,600 --> 00:00:01,600
+You are a shining star!
+
+2
+00:00:01,650 --> 00:00:02,060
+I'm Polly.
+
+3
+00:00:02,110 --> 00:00:02,690
+Stage 4 Maths.
+
+4
+00:00:02,740 --> 00:00:05,230
+Lesson 1.3: Understanding place value.
+
+5
+00:00:05,280 --> 00:00:07,470
+3472 people are watching a football match.
+
+6
+00:00:07,520 --> 00:00:08,710
+What a crowd!
+
+7
+00:00:08,760 --> 00:00:10,480
+What is the 4 in 3472 really worth?
+
+8
+00:00:10,530 --> 00:00:13,500
+Pause the video and work it out.
+
+9
+00:00:13,550 --> 00:00:14,480
+Let's remember.
+
+10
+00:00:14,530 --> 00:00:16,850
+352 is 300, plus 50, plus 2.
+
+11
+00:00:16,900 --> 00:00:17,620
+Quick question.
+
+12
+00:00:17,670 --> 00:00:23,920
+What is the value of the 5 in 352?
+
+13
+00:00:23,970 --> 00:00:24,110
+50!
+
+14
+00:00:24,160 --> 00:00:26,160
+It's in the tens place.
+
+15
+00:00:26,210 --> 00:00:27,200
+3472 has 4 digits.
+
+16
+00:00:27,250 --> 00:00:30,240
+3 thousands, 4 hundreds, 7 tens and 2 ones.
+
+17
+00:00:30,290 --> 00:00:33,460
+So 3472 is 3000, plus 400, plus 70, plus 2.
+
+18
+00:00:33,510 --> 00:00:35,430
+The 4 is worth 400!
+
+19
+00:00:35,480 --> 00:00:38,290
+We read it: three thousand, four hundred and seventy-two.
+
+20
+00:00:38,340 --> 00:00:41,620
+When we multiply by 10, each digit moves one place to the left.
+
+21
+00:00:41,670 --> 00:00:42,780
+A zero fills the ones.
+
+22
+00:00:42,830 --> 00:00:44,440
+347 times 10 is 3470.
+
+23
+00:00:44,490 --> 00:00:44,980
+Your turn.
+
+24
+00:00:45,030 --> 00:00:46,100
+What is 347 times 10?
+
+25
+00:00:46,150 --> 00:00:48,950
+Pause the video and choose.
+
+26
+00:00:49,000 --> 00:00:49,310
+3470!
+
+27
+00:00:49,360 --> 00:00:52,060
+Times 100 moves the digits two places.
+
+28
+00:00:52,110 --> 00:00:54,130
+35 times 100 is 3500.
+
+29
+00:00:54,180 --> 00:00:55,680
+Dividing does the opposite.
+
+30
+00:00:55,730 --> 00:00:56,950
+The digits move right.
+
+31
+00:00:57,000 --> 00:00:59,000
+2600 divided by 10 is 260.
+
+32
+00:00:59,050 --> 00:01:00,700
+Watch me do 7300 divided by 100.
+
+33
+00:01:00,750 --> 00:01:04,440
+Divide by 100 means the digits move two places to the right.
+
+34
+00:01:04,490 --> 00:01:06,020
+The 7 goes from thousands to tens.
+
+35
+00:01:06,070 --> 00:01:07,560
+The 3 goes from hundreds to ones.
+
+36
+00:01:07,610 --> 00:01:09,040
+So the answer is 73.
+
+37
+00:01:09,090 --> 00:01:11,380
+Let's write five thousand and nine in digits, together.
+
+38
+00:01:11,430 --> 00:01:11,900
+5 thousands.
+
+39
+00:01:11,950 --> 00:01:12,660
+How many hundreds?
+
+40
+00:01:12,710 --> 00:01:12,880
+None!
+
+41
+00:01:12,930 --> 00:01:13,470
+How many tens?
+
+42
+00:01:13,520 --> 00:01:14,230
+None!
+
+43
+00:01:14,280 --> 00:01:15,310
+Zeros hold those places.
+
+44
+00:01:15,360 --> 00:01:15,800
+And 9 ones.
+
+45
+00:01:15,850 --> 00:01:16,730
+So what number is it?
+
+46
+00:01:16,780 --> 00:01:21,910
+Think with me.
+
+47
+00:01:21,960 --> 00:01:23,890
+5009!
+
+48
+00:01:23,940 --> 00:01:24,440
+Your turn.
+
+49
+00:01:24,490 --> 00:01:25,980
+What is 7300 divided by 100?
+
+50
+00:01:26,030 --> 00:01:28,860
+Pause the video and choose.
+
+51
+00:01:28,910 --> 00:01:30,500
+73.
+
+52
+00:01:30,550 --> 00:01:30,960
+One more.
+
+53
+00:01:31,010 --> 00:01:32,030
+What is 48 times 100?
+
+54
+00:01:32,080 --> 00:01:44,260
+Pause here if you need more time.
+
+55
+00:01:44,310 --> 00:01:44,510
+4800!
+
+56
+00:01:44,560 --> 00:01:48,100
+The digits move two places left, and two zeros fill the gaps.
+
+57
+00:01:48,150 --> 00:01:50,190
+Kiko wrote four thousand and sixty in digits.
+
+58
+00:01:50,240 --> 00:01:50,790
+He wrote 460.
+
+59
+00:01:50,840 --> 00:01:56,500
+Can you spot the mistake?
+
+60
+00:01:56,550 --> 00:01:58,480
+Kiko forgot the zero for the hundreds!
+
+61
+00:01:58,530 --> 00:02:00,560
+4 thousands, 0 hundreds, 6 tens, 0 ones.
+
+62
+00:02:00,610 --> 00:02:01,730
+That's 4060.
+
+63
+00:02:01,780 --> 00:02:03,290
+Remember: every place needs a digit.
+
+64
+00:02:03,340 --> 00:02:04,650
+Zero holds a place.
+
+65
+00:02:04,700 --> 00:02:05,180
+Quick check.
+
+66
+00:02:05,230 --> 00:02:06,910
+Write four thousand and sixty in digits.
+
+67
+00:02:06,960 --> 00:02:09,480
+Pause the video and choose.
+
+68
+00:02:09,530 --> 00:02:11,380
+4060!
+
+69
+00:02:11,430 --> 00:02:12,760
+Big numbers are everywhere.
+
+70
+00:02:12,810 --> 00:02:15,200
+A mountain might be 2850 metres tall.
+
+71
+00:02:15,250 --> 00:02:17,720
+And a car might cost 9500 dollars!
+
+72
+00:02:17,770 --> 00:02:19,630
+So in 3472, the 4 is worth 400.
+
+73
+00:02:19,680 --> 00:02:23,680
+And if 10 times as many people came, that would be 34720!
+
+74
+00:02:23,730 --> 00:02:25,190
+What a noise!
+
+75
+00:02:25,240 --> 00:02:25,800
+Let's remember.
+
+76
+00:02:25,850 --> 00:02:27,220
+Thousands, hundreds, tens and ones.
+
+77
+00:02:27,270 --> 00:02:28,550
+Zero holds a place.
+
+78
+00:02:28,600 --> 00:02:31,260
+Times 10 or 100: the digits move left.
+
+79
+00:02:31,310 --> 00:02:34,240
+Divide by 10 or 100: the digits move right.
+
+80
+00:02:34,290 --> 00:02:38,550
+Well done, shining star! Now practise lesson 1.3 on Camday.

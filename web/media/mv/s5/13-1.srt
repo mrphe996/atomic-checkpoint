@@ -1,0 +1,283 @@
+1
+00:00:00,600 --> 00:00:03,250
+You are a shining star!
+
+2
+00:00:03,300 --> 00:00:04,200
+I'm Zib.
+
+3
+00:00:04,250 --> 00:00:05,840
+Stage 5 Maths.
+
+4
+00:00:05,890 --> 00:00:08,880
+Lesson 13.1: Ratio.
+
+5
+00:00:08,930 --> 00:00:10,350
+Zara makes a bracelet.
+
+6
+00:00:10,400 --> 00:00:14,310
+The pattern is 2 red beads for every 3 white beads.
+
+7
+00:00:14,360 --> 00:00:18,700
+If she uses 8 red beads, how many white beads does she need?
+
+8
+00:00:18,750 --> 00:00:22,080
+Pause the video and answer.
+
+9
+00:00:22,130 --> 00:00:23,660
+Let's remember.
+
+10
+00:00:23,710 --> 00:00:26,330
+4 groups of 3 is 12.
+
+11
+00:00:26,380 --> 00:00:27,790
+Quick question.
+
+12
+00:00:27,840 --> 00:00:34,470
+What is 5 groups of 3?
+
+13
+00:00:34,520 --> 00:00:35,850
+15!
+
+14
+00:00:35,900 --> 00:00:39,480
+A ratio compares one part with another part.
+
+15
+00:00:39,530 --> 00:00:43,500
+2 red for every 3 white is written 2 to 3.
+
+16
+00:00:43,550 --> 00:00:44,750
+Order matters!
+
+17
+00:00:44,800 --> 00:00:46,790
+Red to white is 2 to 3.
+
+18
+00:00:46,840 --> 00:00:49,730
+But white to red is 3 to 2.
+
+19
+00:00:49,780 --> 00:00:50,380
+Your turn.
+
+20
+00:00:50,430 --> 00:00:52,570
+What is the ratio of white to red?
+
+21
+00:00:52,620 --> 00:00:55,720
+Pause the video and answer.
+
+22
+00:00:55,770 --> 00:00:57,150
+3 to 2!
+
+23
+00:00:57,200 --> 00:00:58,540
+Repeat the pattern.
+
+24
+00:00:58,590 --> 00:01:01,500
+Each group has 2 red and 3 white.
+
+25
+00:01:01,550 --> 00:01:04,150
+8 red beads is 4 groups.
+
+26
+00:01:04,200 --> 00:01:09,020
+So she needs 4 times 3: 12 white beads!
+
+27
+00:01:09,070 --> 00:01:09,960
+Watch me.
+
+28
+00:01:10,010 --> 00:01:15,430
+A drink is 1 cup of juice for every 6 cups of water.
+
+29
+00:01:15,480 --> 00:01:19,420
+With 18 cups of water, how much juice?
+
+30
+00:01:19,470 --> 00:01:22,360
+18 divided by 6 is 3 groups.
+
+31
+00:01:22,410 --> 00:01:24,900
+So 3 cups of juice.
+
+32
+00:01:24,950 --> 00:01:28,000
+Let's work it out together.
+
+33
+00:01:28,050 --> 00:01:29,950
+2 red to 3 white.
+
+34
+00:01:30,000 --> 00:01:32,820
+10 red beads is 5 groups.
+
+35
+00:01:32,870 --> 00:01:34,310
+5 times 3 is?
+
+36
+00:01:34,360 --> 00:01:40,470
+Think with me.
+
+37
+00:01:40,520 --> 00:01:42,690
+15 white beads!
+
+38
+00:01:42,740 --> 00:01:43,550
+Your turn.
+
+39
+00:01:43,600 --> 00:01:45,680
+Juice to water is 1 to 6.
+
+40
+00:01:45,730 --> 00:01:48,750
+How much juice for 18 cups of water?
+
+41
+00:01:48,800 --> 00:01:52,460
+Pause the video and answer.
+
+42
+00:01:52,510 --> 00:01:53,950
+3 cups.
+
+43
+00:01:54,000 --> 00:01:54,700
+One more.
+
+44
+00:01:54,750 --> 00:01:57,530
+For every 1 cat, there are 4 mice.
+
+45
+00:01:57,580 --> 00:02:00,270
+What's the ratio of cats to mice?
+
+46
+00:02:00,320 --> 00:02:13,560
+Pause here if you need more time.
+
+47
+00:02:13,610 --> 00:02:15,090
+1 to 4!
+
+48
+00:02:15,140 --> 00:02:17,240
+2 red for every 3 white.
+
+49
+00:02:17,290 --> 00:02:22,450
+Kiko said 8 red needs 9 white, because he added 6 to both.
+
+50
+00:02:22,500 --> 00:02:29,240
+Can you spot the mistake?
+
+51
+00:02:29,290 --> 00:02:33,420
+Ratios scale by multiplying, not adding!
+
+52
+00:02:33,470 --> 00:02:35,300
+8 red is 4 groups.
+
+53
+00:02:35,350 --> 00:02:38,150
+3 times 4 is 12 white.
+
+54
+00:02:38,200 --> 00:02:42,030
+Remember: multiply both parts by the same number.
+
+55
+00:02:42,080 --> 00:02:43,040
+Quick check.
+
+56
+00:02:43,090 --> 00:02:45,050
+Boys to girls is 3 to 4.
+
+57
+00:02:45,100 --> 00:02:46,560
+There are 12 boys.
+
+58
+00:02:46,610 --> 00:02:47,820
+How many girls?
+
+59
+00:02:47,870 --> 00:02:51,490
+Pause the video and answer.
+
+60
+00:02:51,540 --> 00:02:51,880
+16!
+
+61
+00:02:51,930 --> 00:02:54,260
+4 groups of 4.
+
+62
+00:02:54,310 --> 00:02:59,450
+Recipes, paint mixing and maps all use ratios.
+
+63
+00:02:59,500 --> 00:03:04,280
+Mix 1 tin of blue for every 2 tins of yellow to make green!
+
+64
+00:03:04,330 --> 00:03:09,710
+So 8 red beads is 4 groups, and she needs 12 white beads!
+
+65
+00:03:09,760 --> 00:03:11,050
+Beautiful!
+
+66
+00:03:11,100 --> 00:03:12,390
+Let's remember.
+
+67
+00:03:12,440 --> 00:03:15,620
+A ratio compares part to part.
+
+68
+00:03:15,670 --> 00:03:19,100
+We say for every, and write it with a colon.
+
+69
+00:03:19,150 --> 00:03:21,290
+Order matters.
+
+70
+00:03:21,340 --> 00:03:25,090
+And scale a ratio by multiplying both parts.
+
+71
+00:03:25,140 --> 00:03:32,470
+Well done, shining star! Now practise lesson 13.1 on Camday.

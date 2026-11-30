@@ -1,0 +1,271 @@
+1
+00:00:00,600 --> 00:00:01,620
+You are a shining star!
+
+2
+00:00:01,670 --> 00:00:02,080
+I'm Polly.
+
+3
+00:00:02,130 --> 00:00:02,740
+Stage 4 Maths.
+
+4
+00:00:02,790 --> 00:00:05,630
+Lesson 16.2: Dot plots and interpreting data.
+
+5
+00:00:05,680 --> 00:00:08,590
+A shoe shop wants to know which children's size to order the most of.
+
+6
+00:00:08,640 --> 00:00:10,940
+They record the shoe sizes of 15 children.
+
+7
+00:00:10,990 --> 00:00:12,460
+What's a quick way to show the sizes?
+
+8
+00:00:12,510 --> 00:00:13,570
+A dot plot, or a timetable?
+
+9
+00:00:13,620 --> 00:00:16,080
+Pause the video and choose.
+
+10
+00:00:16,130 --> 00:00:16,830
+Let's remember.
+
+11
+00:00:16,880 --> 00:00:19,610
+In 2, 3, 3, 5, the number 3 appears the most.
+
+12
+00:00:19,660 --> 00:00:20,370
+Quick question.
+
+13
+00:00:20,420 --> 00:00:27,110
+Which number appears most in 4, 6, 6, 6, 7?
+
+14
+00:00:27,160 --> 00:00:28,360
+6!
+
+15
+00:00:28,410 --> 00:00:31,200
+A dot plot puts one dot above a number line for each child.
+
+16
+00:00:31,250 --> 00:00:31,880
+Size 2: 1 dot.
+
+17
+00:00:31,930 --> 00:00:32,600
+Size 3: 3 dots.
+
+18
+00:00:32,650 --> 00:00:33,320
+Size 4: 6 dots.
+
+19
+00:00:33,370 --> 00:00:34,040
+Size 5: 4 dots.
+
+20
+00:00:34,090 --> 00:00:35,270
+Size 6: 1 dot.
+
+21
+00:00:35,320 --> 00:00:36,600
+Size 4 has the tallest column.
+
+22
+00:00:36,650 --> 00:00:39,060
+So the shop should order most size 4 shoes!
+
+23
+00:00:39,110 --> 00:00:39,510
+Your turn.
+
+24
+00:00:39,560 --> 00:00:40,850
+How many children wear size 4?
+
+25
+00:00:40,900 --> 00:00:43,460
+Pause the video and choose.
+
+26
+00:00:43,510 --> 00:00:45,240
+6 children!
+
+27
+00:00:45,290 --> 00:00:47,250
+The mode is the value that appears most often.
+
+28
+00:00:47,300 --> 00:00:48,890
+Here, the mode is size 4.
+
+29
+00:00:48,940 --> 00:00:50,450
+We can use the mode to compare groups.
+
+30
+00:00:50,500 --> 00:00:54,410
+If class A's mode is 4, and class B's mode is 5, class B tends to have bigger feet!
+
+31
+00:00:54,460 --> 00:00:57,280
+Watch me find the mode of these goals: 0, 2, 1, 2, 3, 2, 1.
+
+32
+00:00:57,330 --> 00:00:58,160
+2 appears 3 times.
+
+33
+00:00:58,210 --> 00:00:58,940
+That's the most.
+
+34
+00:00:58,990 --> 00:01:00,320
+So the mode is 2.
+
+35
+00:01:00,370 --> 00:01:02,730
+Let's count all the children on the dot plot together.
+
+36
+00:01:02,780 --> 00:01:04,250
+1, plus 3, plus 6, plus 4, plus 1.
+
+37
+00:01:04,300 --> 00:01:04,660
+How many?
+
+38
+00:01:04,710 --> 00:01:09,830
+Think with me.
+
+39
+00:01:09,880 --> 00:01:11,590
+15 children!
+
+40
+00:01:11,640 --> 00:01:12,030
+Your turn.
+
+41
+00:01:12,080 --> 00:01:13,720
+How many children are there altogether?
+
+42
+00:01:13,770 --> 00:01:16,300
+Pause the video and answer.
+
+43
+00:01:16,350 --> 00:01:17,870
+15.
+
+44
+00:01:17,920 --> 00:01:18,250
+One more.
+
+45
+00:01:18,300 --> 00:01:20,000
+How many children wear size 3 or smaller?
+
+46
+00:01:20,050 --> 00:01:31,950
+Pause here if you need more time.
+
+47
+00:01:32,000 --> 00:01:32,060
+4!
+
+48
+00:01:32,110 --> 00:01:34,640
+1 child in size 2, and 3 in size 3.
+
+49
+00:01:34,690 --> 00:01:36,270
+Kiko found the mode of the shoe sizes.
+
+50
+00:01:36,320 --> 00:01:38,890
+He said the mode is 6, because the tallest column has 6 dots.
+
+51
+00:01:38,940 --> 00:01:44,520
+Can you spot the mistake?
+
+52
+00:01:44,570 --> 00:01:45,560
+6 is how many children.
+
+53
+00:01:45,610 --> 00:01:47,410
+The mode is the size: size 4!
+
+54
+00:01:47,460 --> 00:01:50,560
+Remember: the mode is the value, not how many times it appears.
+
+55
+00:01:50,610 --> 00:01:51,060
+Quick check.
+
+56
+00:01:51,110 --> 00:01:52,520
+What is the mode of the shoe sizes?
+
+57
+00:01:52,570 --> 00:01:55,040
+Pause the video and choose.
+
+58
+00:01:55,090 --> 00:01:56,630
+Size 4!
+
+59
+00:01:56,680 --> 00:01:59,500
+Shops order the most common sizes, so they don't run out.
+
+60
+00:01:59,550 --> 00:02:02,160
+And teachers compare test results using the mode.
+
+61
+00:02:02,210 --> 00:02:04,180
+So the dot plot shows that size 4 is the mode.
+
+62
+00:02:04,230 --> 00:02:06,650
+The shop should order the most size 4 shoes!
+
+63
+00:02:06,700 --> 00:02:08,700
+Size 4, coming up!
+
+64
+00:02:08,750 --> 00:02:09,310
+Let's remember.
+
+65
+00:02:09,360 --> 00:02:11,490
+A dot plot shows one dot for each value.
+
+66
+00:02:11,540 --> 00:02:13,740
+The mode is the most common value.
+
+67
+00:02:13,790 --> 00:02:15,940
+Use the mode to compare groups.
+
+68
+00:02:15,990 --> 00:02:20,390
+Well done, shining star! Now practise lesson 16.2 on Camday.

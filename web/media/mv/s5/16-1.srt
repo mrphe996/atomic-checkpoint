@@ -1,0 +1,291 @@
+1
+00:00:00,600 --> 00:00:03,240
+You are a shining star!
+
+2
+00:00:03,290 --> 00:00:04,170
+I'm Zib.
+
+3
+00:00:04,220 --> 00:00:05,800
+Stage 5 Maths.
+
+4
+00:00:05,850 --> 00:00:09,870
+Lesson 16.1: Time intervals.
+
+5
+00:00:09,920 --> 00:00:12,570
+A train leaves at 9 45.
+
+6
+00:00:12,620 --> 00:00:15,470
+It arrives at 13 20.
+
+7
+00:00:15,520 --> 00:00:17,180
+How long is the journey?
+
+8
+00:00:17,230 --> 00:00:20,510
+Pause the video and choose.
+
+9
+00:00:20,560 --> 00:00:22,390
+Let's remember.
+
+10
+00:00:22,440 --> 00:00:25,260
+60 seconds is 1 minute.
+
+11
+00:00:25,310 --> 00:00:27,890
+60 minutes is 1 hour.
+
+12
+00:00:27,940 --> 00:00:31,190
+And 24 hours is 1 day.
+
+13
+00:00:31,240 --> 00:00:32,330
+Quick question.
+
+14
+00:00:32,380 --> 00:00:39,310
+How many minutes are in 2 hours?
+
+15
+00:00:39,360 --> 00:00:41,320
+120!
+
+16
+00:00:41,370 --> 00:00:45,900
+The 24-hour clock goes from midnight to 23 59.
+
+17
+00:00:45,950 --> 00:00:51,120
+For p.m. times, after noon, add 12 to the hour.
+
+18
+00:00:51,170 --> 00:00:54,610
+7 15 a.m. is 07 15.
+
+19
+00:00:54,660 --> 00:00:58,090
+Noon is 12 o'clock.
+
+20
+00:00:58,140 --> 00:01:01,570
+3 40 p.m. is 15 40.
+
+21
+00:01:01,620 --> 00:01:06,510
+And 11 05 p.m. is 23 05.
+
+22
+00:01:06,560 --> 00:01:07,390
+Your turn.
+
+23
+00:01:07,440 --> 00:01:10,440
+What is 11 05 p.m. in 24-hour time?
+
+24
+00:01:10,490 --> 00:01:14,200
+Pause the video and choose.
+
+25
+00:01:14,250 --> 00:01:17,790
+23 05!
+
+26
+00:01:17,840 --> 00:01:23,810
+To find a time interval, count on along a time line.
+
+27
+00:01:23,860 --> 00:01:27,630
+9 45 to 10 o'clock is 15 minutes.
+
+28
+00:01:27,680 --> 00:01:31,800
+10 o'clock to 13 hundred is 3 hours.
+
+29
+00:01:31,850 --> 00:01:36,290
+13 hundred to 13 20 is 20 minutes.
+
+30
+00:01:36,340 --> 00:01:40,370
+Altogether: 3 hours and 35 minutes!
+
+31
+00:01:40,420 --> 00:01:43,730
+Don't subtract times like normal numbers.
+
+32
+00:01:43,780 --> 00:01:47,640
+There are 60 minutes in an hour, not 100!
+
+33
+00:01:47,690 --> 00:01:52,900
+Watch me find the time from 8 20 to 9 05.
+
+34
+00:01:52,950 --> 00:01:57,000
+8 20 to 9 o'clock is 40 minutes.
+
+35
+00:01:57,050 --> 00:02:00,580
+9 o'clock to 9 05 is 5 more.
+
+36
+00:02:00,630 --> 00:02:03,570
+So it's 45 minutes.
+
+37
+00:02:03,620 --> 00:02:09,360
+Let's find the time from 10 50 to 11 25 together.
+
+38
+00:02:09,410 --> 00:02:13,370
+10 50 to 11 o'clock is 10 minutes.
+
+39
+00:02:13,420 --> 00:02:17,390
+11 o'clock to 11 25 is 25 minutes.
+
+40
+00:02:17,440 --> 00:02:18,690
+10 plus 25?
+
+41
+00:02:18,740 --> 00:02:24,890
+Think with me.
+
+42
+00:02:24,940 --> 00:02:26,690
+35 minutes!
+
+43
+00:02:26,740 --> 00:02:27,690
+Your turn.
+
+44
+00:02:27,740 --> 00:02:31,990
+How many minutes is it from 10 50 to 11 25?
+
+45
+00:02:32,040 --> 00:02:36,090
+Pause the video and answer.
+
+46
+00:02:36,140 --> 00:02:37,790
+35 minutes.
+
+47
+00:02:37,840 --> 00:02:38,600
+One more.
+
+48
+00:02:38,650 --> 00:02:41,640
+What is 4 25 p.m. in 24-hour time?
+
+49
+00:02:41,690 --> 00:02:55,130
+Pause here if you need more time.
+
+50
+00:02:55,180 --> 00:02:56,450
+16 25!
+
+51
+00:02:56,500 --> 00:03:00,500
+4 plus 12 is 16.
+
+52
+00:03:00,550 --> 00:03:04,380
+Kiko found the journey from 9 45 to 13 20.
+
+53
+00:03:04,430 --> 00:03:10,190
+He did 13 20 take away 9 45, like normal numbers, and got 3 75.
+
+54
+00:03:10,240 --> 00:03:17,050
+Can you spot the mistake?
+
+55
+00:03:17,100 --> 00:03:20,410
+There are only 60 minutes in an hour!
+
+56
+00:03:20,460 --> 00:03:23,320
+75 minutes is more than an hour.
+
+57
+00:03:23,370 --> 00:03:28,780
+Count on with a time line instead: 3 hours 35 minutes.
+
+58
+00:03:28,830 --> 00:03:31,820
+Remember: count on using a time line.
+
+59
+00:03:31,870 --> 00:03:32,960
+Quick check.
+
+60
+00:03:33,010 --> 00:03:37,020
+What time is 1 hour 55 minutes after 18 40?
+
+61
+00:03:37,070 --> 00:03:40,970
+Pause the video and answer.
+
+62
+00:03:41,020 --> 00:03:43,130
+20 35!
+
+63
+00:03:43,180 --> 00:03:48,820
+Timetables for trains, buses and planes use the 24-hour clock.
+
+64
+00:03:48,870 --> 00:03:54,570
+A film starts at 18 30 and lasts 1 hour 45.
+
+65
+00:03:54,620 --> 00:03:57,400
+It ends at 20 15!
+
+66
+00:03:57,450 --> 00:04:01,590
+So the train journey takes 3 hours and 35 minutes.
+
+67
+00:04:01,640 --> 00:04:03,040
+All aboard!
+
+68
+00:04:03,090 --> 00:04:04,020
+Let's remember.
+
+69
+00:04:04,070 --> 00:04:06,650
+There are 60 minutes in an hour.
+
+70
+00:04:06,700 --> 00:04:10,660
+For p.m. times, add 12 to the hour.
+
+71
+00:04:10,710 --> 00:04:13,380
+Count on along a time line.
+
+72
+00:04:13,430 --> 00:04:16,410
+Don't subtract times like normal numbers.
+
+73
+00:04:16,460 --> 00:04:23,950
+Well done, shining star! Now practise lesson 16.1 on Camday.

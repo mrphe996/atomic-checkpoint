@@ -1,0 +1,315 @@
+1
+00:00:00,600 --> 00:00:02,730
+You are a shining star!
+
+2
+00:00:02,780 --> 00:00:03,490
+I'm Zib.
+
+3
+00:00:03,540 --> 00:00:04,810
+Stage 5 Maths.
+
+4
+00:00:04,860 --> 00:00:07,790
+Lesson 8.1: Likelihood.
+
+5
+00:00:07,840 --> 00:00:12,430
+The weather app says there's a 90 percent chance of rain on sports day.
+
+6
+00:00:12,480 --> 00:00:15,070
+Your friend says: it might rain.
+
+7
+00:00:15,120 --> 00:00:16,530
+Which tells you more?
+
+8
+00:00:16,580 --> 00:00:19,800
+Pause the video and choose.
+
+9
+00:00:19,850 --> 00:00:21,250
+Let's remember.
+
+10
+00:00:21,300 --> 00:00:25,190
+3 out of 4 parts is three quarters.
+
+11
+00:00:25,240 --> 00:00:26,550
+Quick question.
+
+12
+00:00:26,600 --> 00:00:34,920
+Which is bigger: one half, or one quarter?
+
+13
+00:00:34,970 --> 00:00:36,590
+One half!
+
+14
+00:00:36,640 --> 00:00:42,480
+We describe how likely something is with words on a likelihood scale.
+
+15
+00:00:42,530 --> 00:00:43,420
+Impossible.
+
+16
+00:00:43,470 --> 00:00:44,190
+Unlikely.
+
+17
+00:00:44,240 --> 00:00:45,210
+Even chance.
+
+18
+00:00:45,260 --> 00:00:45,810
+Likely.
+
+19
+00:00:45,860 --> 00:00:47,380
+And certain.
+
+20
+00:00:47,430 --> 00:00:50,570
+Rolling a 7 on a normal dice is impossible.
+
+21
+00:00:50,620 --> 00:00:53,450
+A coin landing heads is an even chance.
+
+22
+00:00:53,500 --> 00:00:56,110
+90 percent chance of rain is likely.
+
+23
+00:00:56,160 --> 00:00:59,330
+That tells you much more than might!
+
+24
+00:00:59,380 --> 00:01:00,140
+Your turn.
+
+25
+00:01:00,190 --> 00:01:02,970
+How likely is a coin landing heads?
+
+26
+00:01:03,020 --> 00:01:06,550
+Pause the video and choose.
+
+27
+00:01:06,600 --> 00:01:08,340
+Even chance!
+
+28
+00:01:08,390 --> 00:01:17,830
+Outcomes are equally likely when each has the same chance, like heads or tails on a fair coin, or 1 to 6 on a fair dice.
+
+29
+00:01:17,880 --> 00:01:21,590
+On this spinner, red has 2 of the 4 equal parts.
+
+30
+00:01:21,640 --> 00:01:23,320
+That's an even chance.
+
+31
+00:01:23,370 --> 00:01:25,830
+Blue and green each have 1 part.
+
+32
+00:01:25,880 --> 00:01:30,220
+They're equally likely, but each one is unlikely.
+
+33
+00:01:30,270 --> 00:01:31,090
+Watch me.
+
+34
+00:01:31,140 --> 00:01:36,230
+How likely is rolling a number less than 6 on a dice?
+
+35
+00:01:36,280 --> 00:01:39,420
+1, 2, 3, 4 and 5 are less than 6.
+
+36
+00:01:39,470 --> 00:01:42,040
+That's 5 of the 6 outcomes.
+
+37
+00:01:42,090 --> 00:01:45,590
+More than half, so it's likely.
+
+38
+00:01:45,640 --> 00:01:47,300
+Let's think together.
+
+39
+00:01:47,350 --> 00:01:50,470
+A bag has 1 blue counter, and 9 yellow.
+
+40
+00:01:50,520 --> 00:01:52,820
+You take one without looking.
+
+41
+00:01:52,870 --> 00:01:54,370
+How likely is blue?
+
+42
+00:01:54,420 --> 00:01:56,480
+1 of 10 is less than half.
+
+43
+00:01:56,530 --> 00:02:02,170
+Think with me.
+
+44
+00:02:02,220 --> 00:02:03,620
+Unlikely!
+
+45
+00:02:03,670 --> 00:02:04,490
+Your turn.
+
+46
+00:02:04,540 --> 00:02:08,240
+How likely is rolling a 0 on a 1 to 6 dice?
+
+47
+00:02:08,290 --> 00:02:12,000
+Pause the video and choose.
+
+48
+00:02:12,050 --> 00:02:13,310
+Impossible.
+
+49
+00:02:13,360 --> 00:02:15,520
+There is no 0!
+
+50
+00:02:15,570 --> 00:02:16,370
+One more.
+
+51
+00:02:16,420 --> 00:02:20,140
+A bag has 4 red beads and 4 white beads.
+
+52
+00:02:20,190 --> 00:02:21,830
+How likely is red?
+
+53
+00:02:21,880 --> 00:02:35,500
+Pause here if you need more time.
+
+54
+00:02:35,550 --> 00:02:36,670
+Even chance!
+
+55
+00:02:36,720 --> 00:02:38,870
+4 of 8 is a half.
+
+56
+00:02:38,920 --> 00:02:41,770
+A bag has 2 red sweets and 8 green.
+
+57
+00:02:41,820 --> 00:02:45,830
+Kiko said red is likely, because it could happen.
+
+58
+00:02:45,880 --> 00:02:52,450
+Can you spot the mistake?
+
+59
+00:02:52,500 --> 00:02:55,140
+Could happen doesn't mean likely!
+
+60
+00:02:55,190 --> 00:02:59,430
+2 of 10 is less than half, so red is unlikely.
+
+61
+00:02:59,480 --> 00:03:02,330
+Remember: compare with half.
+
+62
+00:03:02,380 --> 00:03:03,320
+Quick check.
+
+63
+00:03:03,370 --> 00:03:05,460
+9 blue counters and 1 red.
+
+64
+00:03:05,510 --> 00:03:07,020
+How likely is blue?
+
+65
+00:03:07,070 --> 00:03:10,650
+Pause the video and choose.
+
+66
+00:03:10,700 --> 00:03:12,090
+Likely!
+
+67
+00:03:12,140 --> 00:03:17,260
+Weather forecasts, games and sports all use the language of chance.
+
+68
+00:03:17,310 --> 00:03:19,220
+A 10 percent chance of rain?
+
+69
+00:03:19,270 --> 00:03:19,860
+Unlikely.
+
+70
+00:03:19,910 --> 00:03:21,740
+Leave the umbrella!
+
+71
+00:03:21,790 --> 00:03:25,170
+So 90 percent chance of rain tells you more.
+
+72
+00:03:25,220 --> 00:03:26,880
+Rain is likely!
+
+73
+00:03:26,930 --> 00:03:28,690
+Pack a raincoat!
+
+74
+00:03:28,740 --> 00:03:29,880
+Let's remember.
+
+75
+00:03:29,930 --> 00:03:35,660
+The scale goes impossible, unlikely, even chance, likely, certain.
+
+76
+00:03:35,710 --> 00:03:38,280
+Even chance means half the time.
+
+77
+00:03:38,330 --> 00:03:41,690
+Equally likely outcomes have the same chance.
+
+78
+00:03:41,740 --> 00:03:46,030
+Compare with half to decide likely or unlikely.
+
+79
+00:03:46,080 --> 00:03:53,470
+Well done, shining star! Now practise lesson 8.1 on Camday.

@@ -1,0 +1,283 @@
+1
+00:00:00,600 --> 00:00:03,100
+You are a shining star!
+
+2
+00:00:03,150 --> 00:00:03,980
+I'm Zib.
+
+3
+00:00:04,030 --> 00:00:05,530
+Stage 5 Maths.
+
+4
+00:00:05,580 --> 00:00:08,770
+Lesson 2.1: Triangles.
+
+5
+00:00:08,820 --> 00:00:11,550
+Look at a bridge or a climbing frame.
+
+6
+00:00:11,600 --> 00:00:13,280
+It's full of triangles!
+
+7
+00:00:13,330 --> 00:00:15,240
+Some have all sides equal.
+
+8
+00:00:15,290 --> 00:00:17,200
+Some have two equal sides.
+
+9
+00:00:17,250 --> 00:00:20,000
+And some have a square corner.
+
+10
+00:00:20,050 --> 00:00:22,480
+How can we sort triangles into groups?
+
+11
+00:00:22,530 --> 00:00:25,480
+By their sides and angles, or by their colour?
+
+12
+00:00:25,530 --> 00:00:28,640
+Pause the video and choose.
+
+13
+00:00:28,690 --> 00:00:29,730
+Let's remember.
+
+14
+00:00:29,780 --> 00:00:32,130
+A right angle is a square corner.
+
+15
+00:00:32,180 --> 00:00:33,840
+It's 90 degrees.
+
+16
+00:00:33,890 --> 00:00:34,720
+Quick question.
+
+17
+00:00:34,770 --> 00:00:41,390
+How many sides does a triangle have?
+
+18
+00:00:41,440 --> 00:00:42,520
+3!
+
+19
+00:00:42,570 --> 00:00:49,930
+An equilateral triangle has 3 equal sides, and 3 equal angles of 60 degrees.
+
+20
+00:00:49,980 --> 00:00:55,070
+An isosceles triangle has 2 equal sides, and 2 equal angles.
+
+21
+00:00:55,120 --> 00:00:58,880
+A scalene triangle has no equal sides.
+
+22
+00:00:58,930 --> 00:01:02,290
+A right-angled triangle has one right angle.
+
+23
+00:01:02,340 --> 00:01:05,790
+We mark equal sides with small dashes.
+
+24
+00:01:05,840 --> 00:01:06,570
+Your turn.
+
+25
+00:01:06,620 --> 00:01:10,810
+How many equal sides does an equilateral triangle have?
+
+26
+00:01:10,860 --> 00:01:14,300
+Pause the video and answer.
+
+27
+00:01:14,350 --> 00:01:15,450
+3!
+
+28
+00:01:15,500 --> 00:01:18,060
+A triangle can have two names at once!
+
+29
+00:01:18,110 --> 00:01:22,460
+This one has two equal sides, with a square corner between them.
+
+30
+00:01:22,510 --> 00:01:25,200
+It's right-angled and isosceles.
+
+31
+00:01:25,250 --> 00:01:29,400
+So always check the sides, and the angles.
+
+32
+00:01:29,450 --> 00:01:35,660
+Watch me name a triangle with sides 3, 4 and 5 centimetres, and a right angle.
+
+33
+00:01:35,710 --> 00:01:38,540
+No sides are equal, so it's scalene.
+
+34
+00:01:38,590 --> 00:01:41,100
+It has a right angle too.
+
+35
+00:01:41,150 --> 00:01:44,130
+So it's a right-angled scalene triangle.
+
+36
+00:01:44,180 --> 00:01:49,280
+Let's name a triangle with angles 70, 70 and 40 degrees together.
+
+37
+00:01:49,330 --> 00:01:50,950
+Two angles are equal.
+
+38
+00:01:51,000 --> 00:01:53,320
+Equal angles mean equal sides.
+
+39
+00:01:53,370 --> 00:01:58,980
+Think with me.
+
+40
+00:01:59,030 --> 00:02:00,820
+Isosceles!
+
+41
+00:02:00,870 --> 00:02:01,540
+Your turn.
+
+42
+00:02:01,590 --> 00:02:04,770
+Can a triangle be right-angled and isosceles?
+
+43
+00:02:04,820 --> 00:02:08,110
+Pause the video and choose.
+
+44
+00:02:08,160 --> 00:02:09,460
+Yes!
+
+45
+00:02:09,510 --> 00:02:10,300
+One more.
+
+46
+00:02:10,350 --> 00:02:15,210
+What is a triangle with sides 6, 6 and 4 centimetres?
+
+47
+00:02:15,260 --> 00:02:28,810
+Pause here if you need more time.
+
+48
+00:02:28,860 --> 00:02:29,820
+Isosceles!
+
+49
+00:02:29,870 --> 00:02:32,380
+Two sides are equal.
+
+50
+00:02:32,430 --> 00:02:36,590
+A triangle has a right angle, and two equal sides.
+
+51
+00:02:36,640 --> 00:02:38,950
+Kiko called it right-angled.
+
+52
+00:02:39,000 --> 00:02:45,610
+Can you spot the mistake?
+
+53
+00:02:45,660 --> 00:02:47,620
+Kiko only looked at the angle!
+
+54
+00:02:47,670 --> 00:02:52,130
+It has two equal sides too, so it's right-angled isosceles.
+
+55
+00:02:52,180 --> 00:02:56,310
+Remember: check the sides, and the angles.
+
+56
+00:02:56,360 --> 00:02:57,470
+Quick check.
+
+57
+00:02:57,520 --> 00:03:00,250
+Sides 5, 7 and 9 centimetres.
+
+58
+00:03:00,300 --> 00:03:02,360
+What type of triangle?
+
+59
+00:03:02,410 --> 00:03:06,360
+Pause the video and choose.
+
+60
+00:03:06,410 --> 00:03:07,130
+Scalene!
+
+61
+00:03:07,180 --> 00:03:09,130
+No equal sides.
+
+62
+00:03:09,180 --> 00:03:12,500
+Engineers use triangles in bridges and roofs.
+
+63
+00:03:12,550 --> 00:03:16,490
+Triangles are strong, and they don't change shape when you push them!
+
+64
+00:03:16,540 --> 00:03:24,900
+So we sort triangles by their sides and their angles: equilateral, isosceles, scalene, and right-angled.
+
+65
+00:03:24,950 --> 00:03:26,750
+Strong and smart!
+
+66
+00:03:26,800 --> 00:03:27,960
+Let's remember.
+
+67
+00:03:28,010 --> 00:03:30,710
+Equilateral: 3 equal sides.
+
+68
+00:03:30,760 --> 00:03:34,070
+Isosceles: 2 equal sides.
+
+69
+00:03:34,120 --> 00:03:36,970
+Scalene: no equal sides.
+
+70
+00:03:37,020 --> 00:03:40,370
+Right-angled: one 90 degree angle.
+
+71
+00:03:40,420 --> 00:03:47,310
+Well done, shining star! Now practise lesson 2.1 on Camday.

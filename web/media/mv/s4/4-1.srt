@@ -1,0 +1,315 @@
+1
+00:00:00,600 --> 00:00:01,600
+You are a shining star!
+
+2
+00:00:01,650 --> 00:00:02,060
+I'm Polly.
+
+3
+00:00:02,110 --> 00:00:02,700
+Stage 4 Maths.
+
+4
+00:00:02,750 --> 00:00:04,560
+Lesson 4.1: Likelihood.
+
+5
+00:00:04,610 --> 00:00:05,530
+Here's a lucky-dip bag.
+
+6
+00:00:05,580 --> 00:00:07,430
+Inside, there are 8 toy cars and 2 toy boats.
+
+7
+00:00:07,480 --> 00:00:09,380
+You pull one out without looking.
+
+8
+00:00:09,430 --> 00:00:11,030
+Are you more likely to get a car or a boat?
+
+9
+00:00:11,080 --> 00:00:13,480
+Pause the video and choose.
+
+10
+00:00:13,530 --> 00:00:14,330
+Let's remember.
+
+11
+00:00:14,380 --> 00:00:15,860
+8 is more than 2.
+
+12
+00:00:15,910 --> 00:00:16,500
+Quick question.
+
+13
+00:00:16,550 --> 00:00:22,790
+How many toys are in the bag altogether?
+
+14
+00:00:22,840 --> 00:00:23,180
+10!
+
+15
+00:00:23,230 --> 00:00:24,920
+8 plus 2.
+
+16
+00:00:24,970 --> 00:00:27,070
+We have special words to say how likely something is.
+
+17
+00:00:27,120 --> 00:00:28,570
+Impossible means it can never happen.
+
+18
+00:00:28,620 --> 00:00:30,580
+Like pulling a plane out of the bag!
+
+19
+00:00:30,630 --> 00:00:32,770
+Unlikely means it probably won't happen, like a boat.
+
+20
+00:00:32,820 --> 00:00:34,510
+Likely means it probably will, like a car.
+
+21
+00:00:34,560 --> 00:00:35,870
+And certain means it must happen.
+
+22
+00:00:35,920 --> 00:00:37,210
+You will get a toy!
+
+23
+00:00:37,260 --> 00:00:38,420
+Even chance is in the middle.
+
+24
+00:00:38,470 --> 00:00:39,880
+It's as likely as not.
+
+25
+00:00:39,930 --> 00:00:40,290
+Your turn.
+
+26
+00:00:40,340 --> 00:00:43,930
+Pulling a plane out of the bag is… impossible, unlikely, even chance, likely, or certain?
+
+27
+00:00:43,980 --> 00:00:46,440
+Pause the video and choose.
+
+28
+00:00:46,490 --> 00:00:46,910
+Impossible!
+
+29
+00:00:46,960 --> 00:00:48,800
+There are no planes in the bag.
+
+30
+00:00:48,850 --> 00:00:50,060
+We can put the words on a line.
+
+31
+00:00:50,110 --> 00:00:53,650
+Impossible at one end, certain at the other, and even chance in the middle.
+
+32
+00:00:53,700 --> 00:00:55,900
+On this spinner, 3 parts say car and 1 part says boat.
+
+33
+00:00:55,950 --> 00:00:56,480
+Car is likely.
+
+34
+00:00:56,530 --> 00:00:57,740
+Boat is unlikely.
+
+35
+00:00:57,790 --> 00:00:58,140
+Watch me.
+
+36
+00:00:58,190 --> 00:00:59,420
+Rolling a 7 on a normal dice?
+
+37
+00:00:59,470 --> 00:00:59,990
+There's no 7!
+
+38
+00:01:00,040 --> 00:01:01,380
+So it's impossible.
+
+39
+00:01:01,430 --> 00:01:02,630
+Snow in a hot desert in summer?
+
+40
+00:01:02,680 --> 00:01:04,090
+It could happen, but it's very rare.
+
+41
+00:01:04,140 --> 00:01:05,320
+So it's unlikely.
+
+42
+00:01:05,370 --> 00:01:06,190
+Let's think together.
+
+43
+00:01:06,240 --> 00:01:07,690
+A coin has 2 sides: heads and tails.
+
+44
+00:01:07,740 --> 00:01:08,520
+How likely is heads?
+
+45
+00:01:08,570 --> 00:01:13,660
+Think with me.
+
+46
+00:01:13,710 --> 00:01:14,480
+1 of the 2 sides.
+
+47
+00:01:14,530 --> 00:01:16,100
+That's an even chance!
+
+48
+00:01:16,150 --> 00:01:16,520
+Your turn.
+
+49
+00:01:16,570 --> 00:01:19,850
+A coin landing heads is… impossible, unlikely, even chance, likely, or certain?
+
+50
+00:01:19,900 --> 00:01:22,380
+Pause the video and choose.
+
+51
+00:01:22,430 --> 00:01:23,900
+Even chance.
+
+52
+00:01:23,950 --> 00:01:24,270
+One more.
+
+53
+00:01:24,320 --> 00:01:26,320
+A spinner has 4 equal parts, and they're all red.
+
+54
+00:01:26,370 --> 00:01:27,120
+Landing on red is…?
+
+55
+00:01:27,170 --> 00:01:39,050
+Pause here if you need more time.
+
+56
+00:01:39,100 --> 00:01:39,560
+Certain!
+
+57
+00:01:39,610 --> 00:01:41,250
+Every part is red.
+
+58
+00:01:41,300 --> 00:01:42,610
+The bag has 8 cars and 2 boats.
+
+59
+00:01:42,660 --> 00:01:44,500
+Kiko said pulling out a boat is impossible.
+
+60
+00:01:44,550 --> 00:01:50,150
+Can you spot the mistake?
+
+61
+00:01:50,200 --> 00:01:51,840
+There are 2 boats, so a boat can happen.
+
+62
+00:01:51,890 --> 00:01:53,190
+It's just unlikely!
+
+63
+00:01:53,240 --> 00:01:55,740
+Remember: impossible means it can never happen.
+
+64
+00:01:55,790 --> 00:01:56,230
+Quick check.
+
+65
+00:01:56,280 --> 00:01:57,650
+Tomorrow will be a day of the week.
+
+66
+00:01:57,700 --> 00:02:00,170
+Is that impossible, unlikely, even chance, likely, or certain?
+
+67
+00:02:00,220 --> 00:02:02,670
+Pause the video and choose.
+
+68
+00:02:02,720 --> 00:02:03,040
+Certain!
+
+69
+00:02:03,090 --> 00:02:05,050
+Every day is a day of the week.
+
+70
+00:02:05,100 --> 00:02:07,290
+A weather forecast might say rain is likely tomorrow.
+
+71
+00:02:07,340 --> 00:02:08,340
+Take a coat!
+
+72
+00:02:08,390 --> 00:02:12,300
+And in a raffle with 100 tickets, if you only have 1, winning is unlikely.
+
+73
+00:02:12,350 --> 00:02:15,820
+So, with 8 cars and 2 boats, a car is likely, and a boat is unlikely.
+
+74
+00:02:15,870 --> 00:02:17,500
+Let's see what you get!
+
+75
+00:02:17,550 --> 00:02:18,110
+Let's remember.
+
+76
+00:02:18,160 --> 00:02:20,720
+Impossible, unlikely, even chance, likely, certain.
+
+77
+00:02:20,770 --> 00:02:23,100
+Count how many ways each thing can happen.
+
+78
+00:02:23,150 --> 00:02:25,500
+And unlikely is not the same as impossible!
+
+79
+00:02:25,550 --> 00:02:29,790
+Well done, shining star! Now practise lesson 4.1 on Camday.

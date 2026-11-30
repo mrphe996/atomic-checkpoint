@@ -1,0 +1,299 @@
+1
+00:00:00,600 --> 00:00:02,580
+You are a shining star!
+
+2
+00:00:02,630 --> 00:00:03,460
+I'm Turbo.
+
+3
+00:00:03,510 --> 00:00:04,690
+Stage 6 Maths.
+
+4
+00:00:04,740 --> 00:00:07,610
+Lesson 1.1: Place value.
+
+5
+00:00:07,660 --> 00:00:12,730
+In a swimming race, Leo finishes in 52.307 seconds.
+
+6
+00:00:12,780 --> 00:00:16,290
+Mia finishes in 52.37 seconds.
+
+7
+00:00:16,340 --> 00:00:16,960
+Who won?
+
+8
+00:00:17,010 --> 00:00:20,590
+Pause the video and choose.
+
+9
+00:00:20,640 --> 00:00:22,360
+Let's remember.
+
+10
+00:00:22,410 --> 00:00:29,150
+In 6248, the 6 is worth 6000, and the 2 is worth 200.
+
+11
+00:00:29,200 --> 00:00:30,600
+Quick question.
+
+12
+00:00:30,650 --> 00:00:37,840
+What is the 4 worth in 3485?
+
+13
+00:00:37,890 --> 00:00:39,490
+400!
+
+14
+00:00:39,540 --> 00:00:44,610
+After the decimal point come tenths, hundredths and thousandths.
+
+15
+00:00:44,660 --> 00:00:49,320
+Each place is worth 10 times the place to its right.
+
+16
+00:00:49,370 --> 00:00:52,920
+In Leo's time, the 7 is worth 7 thousandths.
+
+17
+00:00:52,970 --> 00:00:56,260
+In Mia's, it's worth 7 hundredths.
+
+18
+00:00:56,310 --> 00:00:58,230
+Compare place by place.
+
+19
+00:00:58,280 --> 00:01:00,110
+The tenths are both 3.
+
+20
+00:01:00,160 --> 00:01:02,590
+Hundredths: 0 is less than 7.
+
+21
+00:01:02,640 --> 00:01:04,730
+So Leo's time is smaller.
+
+22
+00:01:04,780 --> 00:01:05,970
+Leo won!
+
+23
+00:01:06,020 --> 00:01:06,920
+Your turn.
+
+24
+00:01:06,970 --> 00:01:09,860
+In 52.307, what is the 7 worth?
+
+25
+00:01:09,910 --> 00:01:13,820
+Pause the video and answer.
+
+26
+00:01:13,870 --> 00:01:14,690
+0.007!
+
+27
+00:01:14,740 --> 00:01:17,260
+7 thousandths.
+
+28
+00:01:17,310 --> 00:01:21,190
+Times 10 moves every digit one place left.
+
+29
+00:01:21,240 --> 00:01:23,250
+Times 100, two places.
+
+30
+00:01:23,300 --> 00:01:25,590
+Times 1000, three places.
+
+31
+00:01:25,640 --> 00:01:28,950
+Divide moves the digits right.
+
+32
+00:01:29,000 --> 00:01:32,880
+We can decompose numbers by place.
+
+33
+00:01:32,930 --> 00:01:38,520
+4.625 is 4, plus 0.6, plus 0.02, plus 0.005.
+
+34
+00:01:38,570 --> 00:01:43,170
+Or regroup: 4, plus 0.5, plus 0.125.
+
+35
+00:01:43,220 --> 00:01:46,190
+Watch me do 0.475 times 100.
+
+36
+00:01:46,240 --> 00:01:50,610
+Times 100 moves each digit 2 places left.
+
+37
+00:01:50,660 --> 00:01:54,070
+The 4 moves from tenths to tens.
+
+38
+00:01:54,120 --> 00:01:56,020
+So it's 47.5.
+
+39
+00:01:56,070 --> 00:01:59,400
+Let's do 405 divided by 100 together.
+
+40
+00:01:59,450 --> 00:02:02,330
+Each digit moves 2 places right.
+
+41
+00:02:02,380 --> 00:02:05,360
+The 4 goes from hundreds to ones.
+
+42
+00:02:05,410 --> 00:02:11,190
+Think with me.
+
+43
+00:02:11,240 --> 00:02:12,950
+4.05!
+
+44
+00:02:13,000 --> 00:02:13,950
+Your turn.
+
+45
+00:02:14,000 --> 00:02:16,360
+What is 0.475 times 100?
+
+46
+00:02:16,410 --> 00:02:20,480
+Pause the video and answer.
+
+47
+00:02:20,530 --> 00:02:22,500
+47.5.
+
+48
+00:02:22,550 --> 00:02:23,330
+One more.
+
+49
+00:02:23,380 --> 00:02:26,010
+What is the 8 worth in 6.184?
+
+50
+00:02:26,060 --> 00:02:39,610
+Pause here if you need more time.
+
+51
+00:02:39,660 --> 00:02:40,290
+0.08!
+
+52
+00:02:40,340 --> 00:02:42,630
+8 hundredths.
+
+53
+00:02:42,680 --> 00:02:45,430
+Kiko worked out 2.5 divided by 10.
+
+54
+00:02:45,480 --> 00:02:48,480
+He moved the digits left, and got 25.
+
+55
+00:02:48,530 --> 00:02:55,090
+Can you spot the mistake?
+
+56
+00:02:55,140 --> 00:02:57,720
+Divide makes a number smaller!
+
+57
+00:02:57,770 --> 00:03:00,740
+The digits move right: 0.25.
+
+58
+00:03:00,790 --> 00:03:03,090
+Remember: times makes bigger.
+
+59
+00:03:03,140 --> 00:03:05,340
+Divide makes smaller.
+
+60
+00:03:05,390 --> 00:03:06,520
+Quick check.
+
+61
+00:03:06,570 --> 00:03:08,790
+What is 3.2 times 1000?
+
+62
+00:03:08,840 --> 00:03:12,850
+Pause the video and answer.
+
+63
+00:03:12,900 --> 00:03:14,800
+3200!
+
+64
+00:03:14,850 --> 00:03:19,280
+Race timers, scientists and banks use thousandths.
+
+65
+00:03:19,330 --> 00:03:23,720
+A sprint can be won by just 0.001 seconds!
+
+66
+00:03:23,770 --> 00:03:24,900
+So Leo won!
+
+67
+00:03:24,950 --> 00:03:32,520
+52.307 is smaller than 52.37, because 0 hundredths is less than 7.
+
+68
+00:03:32,570 --> 00:03:34,460
+Great swimming, Leo!
+
+69
+00:03:34,510 --> 00:03:35,670
+Let's remember.
+
+70
+00:03:35,720 --> 00:03:39,190
+Tenths, hundredths, then thousandths.
+
+71
+00:03:39,240 --> 00:03:43,660
+Each place is 10 times the place to its right.
+
+72
+00:03:43,710 --> 00:03:45,570
+Times moves digits left.
+
+73
+00:03:45,620 --> 00:03:48,020
+Divide moves them right.
+
+74
+00:03:48,070 --> 00:03:52,330
+Compare decimals place by place, from the left.
+
+75
+00:03:52,380 --> 00:03:58,950
+Well done, shining star! Now practise lesson 1.1 on Camday.

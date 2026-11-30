@@ -1,0 +1,347 @@
+1
+00:00:00,600 --> 00:00:01,560
+You are a shining star!
+
+2
+00:00:01,610 --> 00:00:01,000
+I'm Polly.
+
+3
+00:00:02,050 --> 00:00:02,620
+Stage 4 Maths.
+
+4
+00:00:02,670 --> 00:00:06,510
+Lesson 3.1: Using a symbol to represent a missing number or operation.
+
+5
+00:00:06,560 --> 00:00:08,810
+Leo puts some marbles in a box, and closes the lid.
+
+6
+00:00:08,860 --> 00:00:10,340
+He has 18 marbles outside the box.
+
+7
+00:00:10,390 --> 00:00:12,380
+Altogether, there are 45 marbles.
+
+8
+00:00:12,430 --> 00:00:13,760
+How many marbles are in the box?
+
+9
+00:00:13,810 --> 00:00:16,320
+Pause the video and choose.
+
+10
+00:00:16,370 --> 00:00:17,320
+Let's remember.
+
+11
+00:00:17,370 --> 00:00:19,000
+18 plus 27 is 45.
+
+12
+00:00:19,050 --> 00:00:19,850
+Quick question.
+
+13
+00:00:19,900 --> 00:00:25,760
+What is 45 take away 18?
+
+14
+00:00:25,810 --> 00:00:27,390
+27!
+
+15
+00:00:27,440 --> 00:00:30,410
+We can use a symbol, like a box or a star, for a number we don't know.
+
+16
+00:00:30,460 --> 00:00:32,940
+So Leo's marbles are: 18, plus box, equals 45.
+
+17
+00:00:32,990 --> 00:00:35,100
+Adding and taking away are inverse operations.
+
+18
+00:00:35,150 --> 00:00:36,080
+One undoes the other.
+
+19
+00:00:36,130 --> 00:00:38,330
+So to find the box, we work out 45 take away 18.
+
+20
+00:00:38,380 --> 00:00:39,350
+That's 27!
+
+21
+00:00:39,400 --> 00:00:39,820
+Your turn.
+
+22
+00:00:39,870 --> 00:00:40,870
+Box plus 15 equals 40.
+
+23
+00:00:40,920 --> 00:00:42,100
+What number is in the box?
+
+24
+00:00:42,150 --> 00:00:44,790
+Pause the video and choose.
+
+25
+00:00:44,840 --> 00:00:45,030
+25!
+
+26
+00:00:45,080 --> 00:00:47,390
+40 take away 15 is 25.
+
+27
+00:00:47,440 --> 00:00:49,330
+A symbol can stand for a missing sign, too.
+
+28
+00:00:49,380 --> 00:00:50,410
+12, circle, 5, equals 7.
+
+29
+00:00:50,460 --> 00:00:52,090
+Which sign makes it true?
+
+30
+00:00:52,140 --> 00:00:52,980
+12 plus 5 is 17.
+
+31
+00:00:53,030 --> 00:00:53,140
+No!
+
+32
+00:00:53,190 --> 00:00:54,250
+12 take away 5 is 7.
+
+33
+00:00:54,300 --> 00:00:54,470
+Yes!
+
+34
+00:00:54,520 --> 00:00:56,680
+So the circle is a minus sign.
+
+35
+00:00:56,730 --> 00:00:57,780
+Watch me find the box.
+
+36
+00:00:57,830 --> 00:00:59,140
+Box take away 16 equals 25.
+
+37
+00:00:59,190 --> 00:01:00,690
+The box is the starting number.
+
+38
+00:01:00,740 --> 00:01:02,600
+Something minus 16 left 25.
+
+39
+00:01:02,650 --> 00:01:04,210
+So I add them back together.
+
+40
+00:01:04,260 --> 00:01:05,200
+25 plus 16 is 41.
+
+41
+00:01:05,250 --> 00:01:06,990
+I check: 41 take away 16 is 25.
+
+42
+00:01:07,040 --> 00:01:07,770
+Yes!
+
+43
+00:01:07,820 --> 00:01:08,850
+Let's do one together.
+
+44
+00:01:08,900 --> 00:01:10,190
+90 take away box equals 55.
+
+45
+00:01:10,240 --> 00:01:12,750
+We start with 90, and take away the box, leaving 55.
+
+46
+00:01:12,800 --> 00:01:14,230
+So the box is 90 take away 55.
+
+47
+00:01:14,280 --> 00:01:14,830
+What's that?
+
+48
+00:01:14,880 --> 00:01:20,070
+Think with me.
+
+49
+00:01:20,120 --> 00:01:20,270
+35!
+
+50
+00:01:20,320 --> 00:01:22,000
+And 90 take away 35 is 55.
+
+51
+00:01:22,050 --> 00:01:23,210
+It checks!
+
+52
+00:01:23,260 --> 00:01:23,690
+Your turn.
+
+53
+00:01:23,740 --> 00:01:24,970
+Box take away 16 equals 25.
+
+54
+00:01:25,020 --> 00:01:25,830
+What's in the box?
+
+55
+00:01:25,880 --> 00:01:28,510
+Pause the video and choose.
+
+56
+00:01:28,560 --> 00:01:29,990
+41.
+
+57
+00:01:30,040 --> 00:01:30,440
+One more.
+
+58
+00:01:30,490 --> 00:01:31,720
+25, circle, 25, equals 50.
+
+59
+00:01:31,770 --> 00:01:32,950
+Which sign is the circle?
+
+60
+00:01:33,000 --> 00:01:45,130
+Pause here if you need more time.
+
+61
+00:01:45,180 --> 00:01:45,520
+Plus!
+
+62
+00:01:45,570 --> 00:01:47,390
+25 plus 25 is 50.
+
+63
+00:01:47,440 --> 00:01:49,410
+Kiko solved box take away 16 equals 25.
+
+64
+00:01:49,460 --> 00:01:51,170
+He did 25 take away 16, and got 9.
+
+65
+00:01:51,220 --> 00:01:57,010
+Can you spot the mistake?
+
+66
+00:01:57,060 --> 00:01:58,490
+Kiko used the wrong inverse!
+
+67
+00:01:58,540 --> 00:01:59,860
+To undo take away, we add.
+
+68
+00:01:59,910 --> 00:02:00,750
+25 plus 16 is 41.
+
+69
+00:02:00,800 --> 00:02:03,200
+And check: 9 take away 16 is not 25!
+
+70
+00:02:03,250 --> 00:02:06,430
+Remember: use the inverse, then put your answer back in to check.
+
+71
+00:02:06,480 --> 00:02:07,000
+Quick check.
+
+72
+00:02:07,050 --> 00:02:08,290
+90 take away box equals 55.
+
+73
+00:02:08,340 --> 00:02:09,150
+What's in the box?
+
+74
+00:02:09,200 --> 00:02:11,830
+Pause the video and choose.
+
+75
+00:02:11,880 --> 00:02:13,110
+35!
+
+76
+00:02:13,160 --> 00:02:15,400
+You pay with 50 dollars, and the toy costs 32.
+
+77
+00:02:15,450 --> 00:02:18,780
+Your change is the missing number: 32 plus box equals 50.
+
+78
+00:02:18,830 --> 00:02:22,120
+And in a game, you might need some more points to reach 100.
+
+79
+00:02:22,170 --> 00:02:23,850
+So Leo's box has 27 marbles.
+
+80
+00:02:23,900 --> 00:02:25,440
+18 plus 27 is 45.
+
+81
+00:02:25,490 --> 00:02:27,220
+Let's open the box!
+
+82
+00:02:27,270 --> 00:02:27,840
+Let's remember.
+
+83
+00:02:27,890 --> 00:02:30,840
+A symbol can stand for a missing number, or a missing sign.
+
+84
+00:02:30,890 --> 00:02:32,030
+Plus and minus are inverses.
+
+85
+00:02:32,080 --> 00:02:33,470
+One undoes the other.
+
+86
+00:02:33,520 --> 00:02:35,890
+Always check by putting your answer back in.
+
+87
+00:02:35,940 --> 00:02:40,230
+Well done, shining star! Now practise lesson 3.1 on Camday.

@@ -1,0 +1,271 @@
+1
+00:00:00,600 --> 00:00:01,670
+You are a shining star!
+
+2
+00:00:01,720 --> 00:00:02,160
+I'm Polly.
+
+3
+00:00:02,210 --> 00:00:02,840
+Stage 4 Maths.
+
+4
+00:00:02,890 --> 00:00:05,300
+Lesson 18.2: Reflecting 2D shapes.
+
+5
+00:00:05,350 --> 00:00:07,120
+Hold a picture of a shape against a mirror.
+
+6
+00:00:07,170 --> 00:00:08,890
+The reflection looks flipped!
+
+7
+00:00:08,940 --> 00:00:11,070
+How far behind the mirror does each corner seem to be?
+
+8
+00:00:11,120 --> 00:00:12,480
+The same distance, or twice as far?
+
+9
+00:00:12,530 --> 00:00:14,970
+Pause the video and choose.
+
+10
+00:00:15,020 --> 00:00:15,600
+Let's remember.
+
+11
+00:00:15,650 --> 00:00:18,620
+A line of symmetry splits a shape into two matching halves.
+
+12
+00:00:18,670 --> 00:00:19,260
+Quick question.
+
+13
+00:00:19,310 --> 00:00:25,770
+How many lines of symmetry does a square have?
+
+14
+00:00:25,820 --> 00:00:26,930
+4!
+
+15
+00:00:26,980 --> 00:00:29,450
+A reflection flips a shape over a mirror line.
+
+16
+00:00:29,500 --> 00:00:33,260
+Each point of the image is the same distance from the mirror line, on the other side.
+
+17
+00:00:33,310 --> 00:00:36,030
+The L-shape on the left is reflected to make the shape on the right.
+
+18
+00:00:36,080 --> 00:00:37,110
+It's flipped!
+
+19
+00:00:37,160 --> 00:00:37,540
+Your turn.
+
+20
+00:00:37,590 --> 00:00:39,120
+Is the reflected shape the same size?
+
+21
+00:00:39,170 --> 00:00:41,670
+Pause the video and choose.
+
+22
+00:00:41,720 --> 00:00:41,910
+Yes!
+
+23
+00:00:41,960 --> 00:00:43,850
+Same size, but flipped.
+
+24
+00:00:43,900 --> 00:00:45,390
+The mirror line can be horizontal too.
+
+25
+00:00:45,440 --> 00:00:48,170
+Squares above the line move the same distance below it.
+
+26
+00:00:48,220 --> 00:00:51,150
+The image is the same size, but it faces the opposite way.
+
+27
+00:00:51,200 --> 00:00:52,770
+Watch me reflect one corner at a time.
+
+28
+00:00:52,820 --> 00:00:55,420
+This corner is 3 squares left of the mirror line.
+
+29
+00:00:55,470 --> 00:00:57,090
+I count 3 squares on the other side.
+
+30
+00:00:57,140 --> 00:00:57,470
+1, 2, 3.
+
+31
+00:00:57,520 --> 00:00:59,000
+The image goes there.
+
+32
+00:00:59,050 --> 00:01:00,970
+A corner on the mirror line stays on the line.
+
+33
+00:01:01,020 --> 00:01:02,290
+Its distance is 0.
+
+34
+00:01:02,340 --> 00:01:03,230
+Let's do one together.
+
+35
+00:01:03,280 --> 00:01:05,440
+A point is 4 squares below a horizontal mirror line.
+
+36
+00:01:05,490 --> 00:01:06,250
+Where is its image?
+
+37
+00:01:06,300 --> 00:01:11,400
+Think with me.
+
+38
+00:01:11,450 --> 00:01:13,260
+4 squares above!
+
+39
+00:01:13,310 --> 00:01:13,690
+Your turn.
+
+40
+00:01:13,740 --> 00:01:15,010
+A corner is on the mirror line.
+
+41
+00:01:15,060 --> 00:01:15,820
+What happens to it?
+
+42
+00:01:15,870 --> 00:01:18,370
+Pause the video and choose.
+
+43
+00:01:18,420 --> 00:01:20,310
+It stays on the line.
+
+44
+00:01:20,360 --> 00:01:20,690
+One more.
+
+45
+00:01:20,740 --> 00:01:22,950
+A corner is 3 squares left of a vertical mirror line.
+
+46
+00:01:23,000 --> 00:01:24,100
+How far right is its image?
+
+47
+00:01:24,150 --> 00:01:36,050
+Pause here if you need more time.
+
+48
+00:01:36,100 --> 00:01:38,030
+3 squares right!
+
+49
+00:01:38,080 --> 00:01:40,800
+Kiko reflected an arrow pointing right in a vertical mirror line.
+
+50
+00:01:40,850 --> 00:01:42,040
+His image still points right.
+
+51
+00:01:42,090 --> 00:01:47,650
+Can you spot the mistake?
+
+52
+00:01:47,700 --> 00:01:49,410
+Kiko slid the arrow instead of flipping it!
+
+53
+00:01:49,460 --> 00:01:51,220
+The reflection must point left.
+
+54
+00:01:51,270 --> 00:01:53,990
+Remember: measure each point's distance to the line.
+
+55
+00:01:54,040 --> 00:01:54,500
+Quick check.
+
+56
+00:01:54,550 --> 00:01:56,880
+An arrow pointing right is reflected in a vertical line.
+
+57
+00:01:56,930 --> 00:01:57,890
+Which way does it point?
+
+58
+00:01:57,940 --> 00:02:00,440
+Pause the video and choose.
+
+59
+00:02:00,490 --> 00:02:01,650
+Left!
+
+60
+00:02:01,700 --> 00:02:03,810
+Lakes reflect mountains, upside down.
+
+61
+00:02:03,860 --> 00:02:07,840
+And the word ambulance is printed backwards, so drivers can read it in their mirror!
+
+62
+00:02:07,890 --> 00:02:11,050
+So each corner seems to be the same distance behind the mirror!
+
+63
+00:02:11,100 --> 00:02:12,950
+Mirror, mirror!
+
+64
+00:02:13,000 --> 00:02:13,540
+Let's remember.
+
+65
+00:02:13,590 --> 00:02:17,160
+Each image point is the same distance from the mirror line, on the other side.
+
+66
+00:02:17,210 --> 00:02:19,280
+Reflect one corner at a time.
+
+67
+00:02:19,330 --> 00:02:20,960
+The image is flipped.
+
+68
+00:02:21,010 --> 00:02:25,310
+Well done, shining star! Now practise lesson 18.2 on Camday.

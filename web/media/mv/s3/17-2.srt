@@ -39,11 +39,11 @@ Pause the video and choose: red or blue.
 Let's remember counting in threes.
 
 11
-00:00:21,800 --> 00:00:23,330
+00:00:21,800 --> 00:00:23,340
 3, 6, 9, 12.
 
 12
-00:00:23,380 --> 00:00:24,580
+00:00:23,390 --> 00:00:24,580
 Quick question.
 
 13
@@ -83,15 +83,15 @@ How many beads are in the repeating unit?
 Pause the video and answer.
 
 22
-00:00:46,810 --> 00:00:47,370
+00:00:46,810 --> 00:00:47,380
 3 beads!
 
 23
-00:00:47,420 --> 00:00:51,500
+00:00:47,430 --> 00:00:51,510
 So beads 3, 6 and 9 are blue, at the end of each unit.
 
 24
-00:00:51,550 --> 00:00:53,490
+00:00:51,560 --> 00:00:53,490
 Bead 10 starts a new unit.
 
 25
@@ -135,11 +135,11 @@ So the 12th bead is at the end of a unit.
 It's blue!
 
 35
-00:01:16,800 --> 00:01:20,540
+00:01:16,800 --> 00:01:20,550
 Let's finish this pattern together, so it's symmetrical.
 
 36
-00:01:20,590 --> 00:01:22,710
+00:01:20,600 --> 00:01:22,710
 Red, yellow, blue, and two more.
 
 37
@@ -159,11 +159,11 @@ Think with me.
 Yellow, then red!
 
 41
-00:01:33,500 --> 00:01:36,030
+00:01:33,500 --> 00:01:36,040
 Red, yellow, blue, yellow, red.
 
 42
-00:01:36,080 --> 00:01:36,750
+00:01:36,090 --> 00:01:36,750
 Your turn.
 
 43
@@ -171,11 +171,11 @@ Your turn.
 Red, blue, blue, repeating.
 
 44
-00:01:38,720 --> 00:01:40,730
+00:01:38,720 --> 00:01:40,740
 What colour is the 12th bead?
 
 45
-00:01:40,780 --> 00:01:44,060
+00:01:40,790 --> 00:01:44,060
 Pause the video and choose.
 
 46
@@ -187,11 +187,11 @@ Blue.
 One more.
 
 48
-00:01:46,270 --> 00:01:48,690
+00:01:46,270 --> 00:01:48,700
 The pattern is red, blue, red, blue.
 
 49
-00:01:48,740 --> 00:01:50,620
+00:01:48,750 --> 00:01:50,620
 What colour is the 7th bead?
 
 50
@@ -231,11 +231,11 @@ That's 3 shapes, not 2!
 Remember: find the part that repeats exactly.
 
 59
-00:02:29,210 --> 00:02:29,960
+00:02:29,210 --> 00:02:29,970
 Quick check.
 
 60
-00:02:30,010 --> 00:02:35,150
+00:02:30,020 --> 00:02:35,150
 What is the repeating unit of circle, circle, square, circle, circle, square?
 
 61
@@ -255,11 +255,11 @@ Wallpaper, fabric and floor tiles use repeating patterns.
 And music has patterns too!
 
 65
-00:02:46,840 --> 00:02:48,000
+00:02:46,840 --> 00:02:48,010
 Clap, clap, stamp.
 
 66
-00:02:48,050 --> 00:02:49,770
+00:02:48,060 --> 00:02:49,770
 Clap, clap, stamp!
 
 67
@@ -267,11 +267,11 @@ Clap, clap, stamp!
 So Mia's 10th bead is red.
 
 68
-00:02:51,710 --> 00:02:56,050
+00:02:51,710 --> 00:02:56,060
 It starts a new unit after 3 lots of red, blue, blue.
 
 69
-00:02:56,100 --> 00:02:58,410
+00:02:56,110 --> 00:02:58,410
 What a lovely necklace!
 
 70
@@ -291,5 +291,5 @@ Use the length of the unit to find later items.
 A symmetrical pattern is the same from either end.
 
 74
-00:03:10,280 --> 00:03:16,470
+00:03:10,280 --> 00:03:16,510
 Well done, shining star! Now practise lesson 17.2 on Camday.

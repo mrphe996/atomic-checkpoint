@@ -1,0 +1,267 @@
+1
+00:00:00,600 --> 00:00:02,510
+You are a shining star!
+
+2
+00:00:02,560 --> 00:00:03,370
+I'm Turbo.
+
+3
+00:00:03,420 --> 00:00:04,570
+Stage 6 Maths.
+
+4
+00:00:04,620 --> 00:00:07,760
+Lesson 2.2: Special numbers.
+
+5
+00:00:07,810 --> 00:00:12,260
+A patio is a big square of tiles, 9 tiles along each side.
+
+6
+00:00:12,310 --> 00:00:18,390
+A toy maker stacks small cubes into a big cube, 4 cubes along each edge.
+
+7
+00:00:18,440 --> 00:00:20,870
+How many tiles are on the patio?
+
+8
+00:00:20,920 --> 00:00:24,360
+Pause the video and answer.
+
+9
+00:00:24,410 --> 00:00:26,090
+Let's remember.
+
+10
+00:00:26,140 --> 00:00:27,940
+7 times 7 is 49.
+
+11
+00:00:27,990 --> 00:00:30,340
+6 times 6 is 36.
+
+12
+00:00:30,390 --> 00:00:31,770
+Quick question.
+
+13
+00:00:31,820 --> 00:00:38,040
+What is 8 times 8?
+
+14
+00:00:38,090 --> 00:00:39,870
+64!
+
+15
+00:00:39,920 --> 00:00:44,300
+A square number is a number multiplied by itself.
+
+16
+00:00:44,350 --> 00:00:47,560
+We write 9 squared: 9 times 9 is 81.
+
+17
+00:00:47,610 --> 00:00:50,460
+So the patio has 81 tiles!
+
+18
+00:00:50,510 --> 00:01:00,300
+The first ten square numbers are 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100.
+
+19
+00:01:00,350 --> 00:01:01,080
+Your turn.
+
+20
+00:01:01,130 --> 00:01:03,440
+What is the 7th square number?
+
+21
+00:01:03,490 --> 00:01:06,960
+Pause the video and answer.
+
+22
+00:01:07,010 --> 00:01:08,770
+49!
+
+23
+00:01:08,820 --> 00:01:13,900
+A cube number is a number multiplied by itself 3 times.
+
+24
+00:01:13,950 --> 00:01:17,530
+4 cubed is 4 times 4 times 4: 64.
+
+25
+00:01:17,580 --> 00:01:23,670
+The cube numbers go 1, 8, 27, 64, 125, 216.
+
+26
+00:01:23,720 --> 00:01:24,350
+Careful!
+
+27
+00:01:24,400 --> 00:01:27,150
+2 cubed is 8, but 3 squared is 9.
+
+28
+00:01:27,200 --> 00:01:32,270
+The small number tells you how many times to multiply.
+
+29
+00:01:32,320 --> 00:01:36,130
+Watch me work out 12 squared.
+
+30
+00:01:36,180 --> 00:01:37,720
+12 times 12.
+
+31
+00:01:37,770 --> 00:01:40,250
+10 times 12 is 120.
+
+32
+00:01:40,300 --> 00:01:42,510
+2 times 12 is 24.
+
+33
+00:01:42,560 --> 00:01:45,590
+120 plus 24 is 144.
+
+34
+00:01:45,640 --> 00:01:48,580
+Let's work out 3 cubed together.
+
+35
+00:01:48,630 --> 00:01:49,980
+3 times 3 is 9.
+
+36
+00:01:50,030 --> 00:01:51,660
+Then 9 times 3 is?
+
+37
+00:01:51,710 --> 00:01:57,520
+Think with me.
+
+38
+00:01:57,570 --> 00:01:59,270
+27!
+
+39
+00:01:59,320 --> 00:02:00,090
+Your turn.
+
+40
+00:02:00,140 --> 00:02:01,400
+What is 4 cubed?
+
+41
+00:02:01,450 --> 00:02:05,010
+Pause the video and answer.
+
+42
+00:02:05,060 --> 00:02:06,910
+64.
+
+43
+00:02:06,960 --> 00:02:07,620
+One more.
+
+44
+00:02:07,670 --> 00:02:09,120
+What is 12 squared?
+
+45
+00:02:09,170 --> 00:02:22,280
+Pause here if you need more time.
+
+46
+00:02:22,330 --> 00:02:24,070
+144!
+
+47
+00:02:24,120 --> 00:02:26,380
+Kiko worked out 6 squared.
+
+48
+00:02:26,430 --> 00:02:28,950
+He did 6 times 2, and got 12.
+
+49
+00:02:29,000 --> 00:02:35,720
+Can you spot the mistake?
+
+50
+00:02:35,770 --> 00:02:39,110
+Squared means multiplied by itself!
+
+51
+00:02:39,160 --> 00:02:41,210
+6 times 6 is 36.
+
+52
+00:02:41,260 --> 00:02:45,910
+Remember: squared means times itself, not times 2.
+
+53
+00:02:45,960 --> 00:02:46,920
+Quick check.
+
+54
+00:02:46,970 --> 00:02:48,510
+What is 10 squared?
+
+55
+00:02:48,560 --> 00:02:52,180
+Pause the video and answer.
+
+56
+00:02:52,230 --> 00:02:53,880
+100!
+
+57
+00:02:53,930 --> 00:02:58,640
+Tiles, chess boards and dice use square and cube numbers.
+
+58
+00:02:58,690 --> 00:03:02,810
+A chess board has 8 squared squares: 64!
+
+59
+00:03:02,860 --> 00:03:06,260
+So the patio has 9 squared tiles: 81.
+
+60
+00:03:06,310 --> 00:03:11,010
+And the big cube has 4 cubed small cubes: 64!
+
+61
+00:03:11,060 --> 00:03:13,160
+Building done!
+
+62
+00:03:13,210 --> 00:03:14,200
+Let's remember.
+
+63
+00:03:14,250 --> 00:03:16,750
+A square number is n times n.
+
+64
+00:03:16,800 --> 00:03:19,660
+A cube number is n times n times n.
+
+65
+00:03:19,710 --> 00:03:23,610
+The small number says how many times to multiply.
+
+66
+00:03:23,660 --> 00:03:25,940
+Learn the first few of each.
+
+67
+00:03:25,990 --> 00:03:32,510
+Well done, shining star! Now practise lesson 2.2 on Camday.
