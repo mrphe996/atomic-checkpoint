@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: mv-jobs/jobs.txt, sparse-checkout-cone-mode: false }
       - id: b
-        run: echo "batches=$(python3 -c "import json;n=sum(1 for l in open('mv-jobs/jobs.txt') if l.strip());print(json.dumps(list(range((n+2)//3))))")" >> "$GITHUB_OUTPUT"
+        run: echo "batches=$(python3 -c "import json;n=sum(1 for l in open('mv-jobs/jobs.txt') if l.strip());print(json.dumps(list(range(n))))")" >> "$GITHUB_OUTPUT"
   render:
     needs: plan
     runs-on: ubuntu-latest
@@ -33,7 +33,7 @@ jobs:
           pip install -q numpy pillow playwright==1.63.0 && python3 -m playwright install --with-deps chromium >/dev/null
       - name: render
         run: |
-          sed -n "$(( ${{ matrix.batch }} * 3 + 1 )),$(( ${{ matrix.batch }} * 3 + 3 ))p" mv-jobs/jobs.txt > mine.txt; cat mine.txt
+          sed -n "$(( ${{ matrix.batch }} + 1 ))p" mv-jobs/jobs.txt > mine.txt; cat mine.txt   # one lesson per machine, all in parallel
           # fetch only this batch's audio
           git sparse-checkout add $(awk '{print "/mv-jobs/a/" $1 "_" $3 "/"}' mine.txt)
           one() {
@@ -61,5 +61,5 @@ jobs:
           files=$(python3 -c "import json,glob;[print('web/'+json.load(open(f))['entry'][k].split('?')[0]) for f in glob.glob('mv-entries/*.json') for k in ('src','poster','srt')]")
           git add --sparse -f mv-logs $([ -n "$files" ] && echo mv-entries $files)
           git -c user.name=mv-render -c user.email=mv@camday.invalid commit-tree "$(git write-tree)" -m "Rendered lesson videos (batch ${{ matrix.batch }})" > sha
-          # reuse the 28 existing output branches in turn (no new branches): a slot is overwritten only 7 runs later
-          git push -f origin "$(cat sha):refs/heads/mv-out-$(( (${{ github.run_number }} * 4 + ${{ matrix.batch }}) % 28 ))"
+          # reuse the 28 existing output branches in turn (no new branches); integrate a run before the next one ends
+          git push -f origin "$(cat sha):refs/heads/mv-out-$(( (${{ github.run_number }} * 12 + ${{ matrix.batch }}) % 28 ))"
