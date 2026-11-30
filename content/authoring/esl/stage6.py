@@ -1319,4 +1319,338 @@ p gives a feature, battery or price | battery; price; dollars; costs; waterproof
 p gives an opinion | in my opinion; i think; our opinion; i believe; best
 M THE HOMEWORK HELPER PEN. It is a pen that reads your handwriting. It has a tiny camera and a speaker. When you make a spelling mistake, it will vibrate gently. The battery lasts for a month and it costs 15 dollars. In my opinion, it is the best pen for students, because it will help you learn from your mistakes.
 """)),
+("Money", "Listening, reading and writing", "Spending and saving, running a small business, sharing ideas for spending, pocket money and a story about a rich boy.", parse("""
+L 5.1 | Spend or save? | Follow a discussion about spending money and compare actions with comparative adverbs.
+W save | to keep money so you can use it later | 🐷
+W spend | to use money to buy things | 💸
+W afford | to have enough money to buy something | 💰
+W bargain | something you buy for a lower price than usual | 🏷️
+W pocket money | money that parents give children regularly | 🪙
+W budget | a plan for how to spend your money | 📒
+W quality | how good something is | ✅
+W last | to stay in good condition | ⏳
+G Comparative adverbs | Adverbs describe how we do something. To compare, add -er to short adverbs (faster, longer, harder) or use more / less + adverb (more quickly, more carefully). Irregular: well - better, badly - worse. | I spend money more quickly than I save it. / Good shoes last longer. / She chooses better than me.
+g Expensive shoes usually last ___ than cheap ones. | longer | more long, longest | short adverb: long - longer.
+g I spend money ___ than I can save it. | more quickly | quicklier, more quick | -ly adverb: more quickly.
+g If you buy it yourself, you look after it ___. | more carefully | carefuller, most carefully | more + adverb.
+g My sister saves ___ than I do. | better | gooder, more good | well - better.
+g He shops ___ than his brother. | less often | less oftener, fewer often | less + adverb.
+g You will save money ___ if you make a budget. | more easily | easier more, most easy | more + adverb.
+g Cheap trainers broke ___ than mine. | faster | more fast, fastest | short adverb: fast - faster.
+g I did ___ in the money quiz than last time. | worse | badder, more bad | badly - worse.
+g She thinks ___ before she buys something. | more carefully | carefully more, more careful | more + -ly adverb.
+A The trainers question | In the Market Square of the Future City, three friends try a money quiz. Question 4: would you buy expensive trainers, or cheap trainers and save the rest?
+a Zara: I'd buy the expensive ones. Good trainers last longer, so in the end you save money.
+a Ben: Maybe, but I grow so fast. My feet get bigger more quickly than my trainers wear out! I'd buy cheap ones and save the rest.
+a Zara: But cheap ones can hurt your feet. When I play football, I run faster in good shoes.
+a Ben: OK, that's true for sport. But for school, I don't need the best quality. I'd rather save for something special, like a camera.
+a Mia: I agree with both of you. If I paid for them myself, I'd look after them more carefully, whatever the price.
+a Zara: So, what's the answer? Let's write: it depends what you need them for.
+l Why does Zara want expensive trainers? | They last longer. | They look cooler., They are a bargain. | Good trainers last longer
+l Why doesn't Ben want expensive trainers? | His feet grow quickly. | He doesn't like sport., He has no money. | My feet get bigger more quickly than my trainers wear out
+l What does Ben want to save for? | a camera | a phone, a bike | I'd rather save for something special, like a camera.
+l What does Mia say about paying for things yourself? | You look after them more carefully. | You buy cheaper things., You spend more quickly. | I'd look after them more carefully
+l What answer do they agree on? | It depends what you need them for. | Always buy cheap trainers., Always buy expensive trainers. | it depends what you need them for
+T The Market Square money quiz | quiz
+> The Market Square has a big screen with a money quiz. Every explorer must answer before the stalls open.
+> 1. You get 20 dollars for your birthday. Do you spend it quickly, or save some for later?
+> 2. Your headphones break. Do you buy the cheapest pair, or save for a better pair that will last longer?
+> 3. You see a bargain: a game is half price, but you don't really need it. Do you buy it?
+> 4. You have 10 dollars left at the end of the month. Do you spend it, give some to a charity, or keep it?
+> Result: Mostly SAVE? You plan more carefully than most people. Mostly SPEND? You enjoy life, but make a budget. A mix? You choose wisely!
+> Under the results, a stall keeper hands Noor a coin with a number on it: the next clue.
+q When must explorers answer the quiz? | before the stalls open | after shopping, at night | before the stalls open
+q In question 2, why might you save for a better pair? | It will last longer. | It is cheaper., It looks the same. | a better pair that will last longer
+q What is the problem with the bargain in question 3? | You don't really need it. | It is too expensive., It is broken. | you don't really need it
+q What does 'Mostly SPEND' tell you to do? | make a budget | stop buying things, save everything | You enjoy life, but make a budget.
+q What does the stall keeper give Noor? | a coin with a number | a camera, a map | a coin with a number on it
+t Question 4 gives three choices. | T | spend, give to charity or keep.
+t The quiz says that saving people plan less carefully. | F | They plan more carefully.
+t 'Save for a better pair that will last longer' uses a comparative adverb. | T | longer.
+o Good trainers last longer.
+o I spend money more quickly than I save it.
+o She looks after her things more carefully.
+o It depends what you need them for.
+s budget | budjet, buget
+s bargain | bargin, bargian
+s afford | aford, affourd
+s quality | qualitty, kwality
+s pocket | pockit, poket
+P Answer one question from the money quiz in a short paragraph. Give your choice, two reasons, and use at least two comparative adverbs (longer, more carefully, more quickly, better). | the Market Square quiz board | to explain your choice about spending or saving | 4-6 | 40
+p gives a clear choice | i would; i'd; i will; i choose; i prefer; i would rather; i'd rather
+p uses a comparative adverb | longer; faster; better; worse; more (quickly|carefully|easily|slowly|often); less (often|quickly)
+p gives a reason | because; \\bso\\b
+p mentions money words | save; spend; budget; bargain; afford; price; money; cost
+M I would save for the better headphones. Cheap headphones break faster, so I would need to buy them again. Good ones last longer and sound better. Also, if I wait and save, I will choose more carefully. I can afford them in two months if I save my pocket money.
+
+L 5.2 | The brownie business | Work out costs and profit for a small business and use quantifiers.
+W entrepreneur | a person who starts a business | 🧑‍💼
+W ingredients | the foods you mix to make something | 🥣
+W cost | the money you pay to make or buy something | 🧾
+W profit | the money you make after paying all the costs | 📈
+W charity | an organisation that helps people in need | 💝
+W total | the amount when everything is added together | ➕
+W per | for each | ✖️
+W raise money | to collect money for a good cause | 🎗️
+G Quantifiers | With countable nouns use many, a few, a lot of, enough. With uncountable nouns use much, a little, a lot of, enough. Use some in positive sentences and any in questions and negatives. | We need a few eggs. / There isn't much flour. / Have we got enough sugar?
+g We need ___ eggs: only three. | a few | a little, much | countable, small number: a few.
+g There isn't ___ butter left. | much | many, a few | uncountable + negative: much.
+g How ___ bags do we need? | many | much, little | countable question: many.
+g Add ___ salt, just a pinch. | a little | a few, many | uncountable, small amount: a little.
+g Have we got ___ chocolate? | any | some of, a few | question: any.
+g We sold ___ brownies – almost two hundred! | a lot of | a little, much | large number: a lot of.
+g Is there ___ money to buy more paper bags? | enough | many, a few | enough = as much as we need.
+g We have ___ sugar, so we can start. | some | any, many | positive sentence: some.
+g How ___ does one egg cost? | much | many, few | price question: How much.
+T The brownie stall | business plan
+> Two explorers, Ana and Kofi, want to raise money for an animal charity. They decide to sell brownies at the Market Square.
+> To make 100 brownies they need: 16 eggs (2.50 dollars), 1 kilogram of flour (1.50 dollars), 2 kilograms of sugar (3 dollars), 1 kilogram of chocolate (8 dollars) and 100 paper bags (5 dollars). The total cost is 20 dollars.
+> They sell each brownie for 50 cents. If they sell all 100, they will get 50 dollars. That is a profit of 30 dollars.
+> On market day they sell all the brownies in two hours! There aren't any left for the explorers who arrive late. So the next week they make twice as many.
+> 'We didn't have enough brownies,' laughs Kofi. 'That's a good problem for a business to have.'
+q Why are Ana and Kofi selling brownies? | to raise money for an animal charity | to buy a game, to pay for school | to raise money for an animal charity
+q What is the total cost of 100 brownies? | 20 dollars | 50 dollars, 30 dollars | The total cost is 20 dollars.
+q How much is one brownie? | 50 cents | 1 dollar, 20 cents | They sell each brownie for 50 cents.
+q What is their profit for 100 brownies? | 30 dollars | 50 dollars, 20 dollars | That is a profit of 30 dollars.
+q Which ingredient costs the most? | chocolate | eggs, flour | 1 kilogram of chocolate (8 dollars)
+q What do they do the next week? | make twice as many brownies | sell them more expensively, close the stall | they make twice as many
+t They sold all the brownies in two hours. | T | in two hours
+t There were a few brownies left at the end. | F | There aren't any left.
+t Profit = money from sales minus costs. | T | 50 - 20 = 30 dollars.
+o We need a few more eggs.
+o There isn't much flour left.
+o Have we got enough paper bags?
+o They made a profit of thirty dollars.
+s entrepreneur | entrepreneure, entreprenur
+s ingredients | ingrediants, ingredience
+s profit | proffit, profitt
+s charity | charaty, charitty
+s business | buisness, bussiness
+P Plan a stall to raise money for a charity. Write what you will sell, what you need (use quantifiers), the total cost, the price, and the profit if you sell everything. | the Market Square organisers | to get a place for your stall | 5-8 | 50
+p names the charity or the product | charity; sell; lemonade; cookies; cakes; bracelets; cards; brownies; plants; juice
+p uses quantifiers | a few; a little; much; many; a lot of; enough; some; any
+p gives costs or a price with numbers | \\d
+p says the profit | profit; make; earn; raise
+M We will sell lemonade to raise money for the children's hospital. We need a lot of lemons, a little sugar, some water and 50 paper cups. The total cost is 10 dollars. We will sell each cup for 50 cents. If we sell all 50 cups, we will get 25 dollars, so our profit will be 15 dollars. We think there will be enough lemonade for a hot afternoon.
+
+L 5.3 | Spending plans | Follow a group discussion, make suggestions and respond to other people's ideas.
+W suggestion | an idea you offer to other people | 💡
+W vote | to choose by putting up your hand or writing your choice | 🗳️
+W fair | right and equal for everyone | ⚖️
+W equipment | the things you need for an activity | 🎒
+W share | to use or have something together | 🤝
+W agree | to have the same opinion | ✅
+W disagree | to have a different opinion | ❌
+W compromise | an agreement where everyone gets part of what they want | 🧩
+G Making and answering suggestions | Suggest: Why don't we + verb? How about + -ing? I think we should + verb. Agree: That's a great idea. Disagree politely: That's a good idea, but... | Why don't we buy books? / How about spending it on plants? / That's a good idea, but it's too expensive.
+g Why don't we ___ a garden? | make | making, to make | Why don't we + verb.
+g How about ___ new footballs? | buying | buy, to buy | How about + -ing.
+g I think we ___ spend it on the library. | should | shoulds, should to | should + verb.
+g That's a good idea, ___ it costs too much. | but | so, because | polite disagreement: but.
+g ___ don't we ask the teacher? | Why | What, How | Why don't we...?
+g How about ___ a vote? | having | have, to have | How about + -ing.
+g I ___ with you. Let's do it. | agree | agrees, am agree | I + agree.
+g Let's ___ the money between two ideas. | share | sharing, to share | Let's + verb.
+g ___ we could use a small amount for paint? | Maybe | May, Might | Maybe + we could...
+A The 825 dollars | The Market Square has given 825 dollars to the explorers' class. The class discusses how to spend it.
+a Teacher: We've got 825 dollars to spend on something for everyone. I'd like to hear your ideas.
+a Omar: Why don't we spend it on new sports equipment? Our footballs are old and two of them are flat.
+a Lina: That's a good idea, but only some people play football. How about buying books for the reading corner? Everyone can use them.
+a Sam: I think we should make a garden on the roof. We could grow vegetables and sell them.
+a Lina: I like that, but a garden needs a lot of work in the holidays. Who will water it?
+a Omar: Maybe we could use a small amount for footballs and the rest for books. That's fair for everyone.
+a Teacher: A compromise! Let's vote. Hands up for Omar's plan... That's twenty out of twenty-eight. The plan is agreed.
+l How much money does the class have? | 825 dollars | 285 dollars, 82 dollars | We've got 825 dollars
+l What is wrong with the old footballs? | Two of them are flat. | They are lost., They are too small. | two of them are flat
+l Why does Lina prefer books? | Everyone can use them. | They are cheaper., She doesn't like sport. | Everyone can use them.
+l What problem does Lina see with the garden? | Nobody will water it in the holidays. | It is too small., Vegetables are expensive. | Who will water it?
+l What is Omar's final suggestion? | some money for footballs and the rest for books | all the money for a garden, all the money for books | a small amount for footballs and the rest for books
+l How many students vote for Omar's plan? | twenty | twenty-eight, eight | twenty out of twenty-eight
+T How to have a good discussion | guide
+> Before the vote, the class reads a guide on the wall of the Market Square meeting room.
+> 1. Listen to every idea before you give your own.
+> 2. Introduce your idea clearly: 'I think we should...', 'Why don't we...?'
+> 3. When you disagree, be polite. Say what is good about the idea first: 'That's a good idea, but...'
+> 4. Give a reason for every opinion.
+> 5. Look for a compromise, so that everyone gets something.
+> 6. When you have talked enough, vote.
+> At the end of the guide, Professor Quill has written: 'A group that listens is richer than a group with money.'
+q What should you do before giving your own idea? | listen to every idea | vote, leave the room | Listen to every idea before you give your own.
+q How should you start when you disagree? | say what is good about the idea | say 'No!', change the subject | Say what is good about the idea first
+q What must every opinion have? | a reason | a number, a picture | Give a reason for every opinion.
+q What is a compromise? | an agreement where everyone gets something | a vote, an argument | so that everyone gets something
+q What does Professor Quill say is richer than money? | a group that listens | a big bank, a new garden | A group that listens is richer than a group with money.
+t The guide says you should vote first. | F | You vote at the end.
+t 'That's a good idea, but...' is a polite way to disagree. | T | Rule 3.
+t The guide has six rules. | T | 1 to 6.
+o Why don't we buy new books?
+o How about making a garden?
+o That's a good idea, but it costs too much.
+o I think we should vote.
+s suggestion | sugestion, suggesion
+s compromise | compromize, comprimise
+s equipment | equipmant, ekwipment
+s disagree | dissagree, disagre
+s fair | fare, faire
+P Your class has 500 dollars to spend on something for everyone. Write what you would say in the discussion: make a suggestion with a reason, answer one other idea politely, and suggest a compromise. | your classmates in the discussion | to help the class agree on a plan | 5-7 | 45
+p makes a suggestion | why don't we; how about; i think we should; let's; maybe we could
+p gives a reason | because; \\bso\\b; everyone
+p answers another idea politely | good idea, but; i like that, but; i agree; that's true, but
+p suggests a compromise or a vote | compromise; some of the money; the rest; both; share; vote; half
+M I think we should buy plants for the classroom, because they make the air cleaner and everyone can enjoy them. Sam wants new tablets. That's a good idea, but tablets are very expensive and they break easily. Why don't we use half of the money for plants and the rest for two new tablets? Then everyone gets something. Let's vote.
+
+L 5.4 | Should children get pocket money? | Read a discussion essay and write one with points for and against, using reflexive pronouns.
+W discussion essay | an essay that gives points for and against | ⚖️
+W for | supporting an idea | 👍
+W against | not supporting an idea | 👎
+W responsible | able to make good choices on your own | 🧑‍⚖️
+W independent | able to do things without help | 🦅
+W chores | small jobs at home, like washing up | 🧹
+W earn | to get money for work | 💵
+W balance | a fair mix of two things | ⚖️
+G Reflexive pronouns | Use myself, yourself, himself, herself, itself, ourselves, yourselves, themselves when the subject and object are the same person, or to say 'without help'. | I bought it myself. / Children can learn to look after themselves. / She taught herself to save.
+g I bought my bike ___. | myself | me, mine | I ... myself.
+g Children learn to look after ___. | themselves | theirselves, them | children ... themselves.
+g She taught ___ to make a budget. | herself | her, hers | she ... herself.
+g We organised the sale ___. | ourselves | ourself, us | we ... ourselves.
+g Did you make this card ___? | yourself | you, yourselves self | you (one person) ... yourself.
+g He paid for the ticket ___. | himself | hisself, him | he ... himself.
+g ___ the other hand, money can cause arguments. | On | In, At | On the other hand.
+g Some people argue ___ children should earn money. | that | what, than | argue that...
+g ___ conclusion, a small amount is a good idea. | In | On, At | In conclusion.
+T Pocket money: yes or no? | discussion essay
+> In the Market Square library, Noor reads an essay by a girl called Rita.
+> Many children get pocket money every week, but should they? There are good arguments on both sides.
+> On the one hand, pocket money helps children to become responsible. When you have to pay for things yourself, you learn to make a budget and save. Children who earn their money by doing chores also learn that money comes from work.
+> On the other hand, some people argue that pocket money makes children want to buy more things. Not every family can afford it, and children may compare themselves with friends who get more.
+> In conclusion, I believe a small amount of pocket money is a good idea, as long as children learn to look after it themselves. The most important thing is to find a balance.
+q What is the essay about? | whether children should get pocket money | how to spend money on holiday, how banks work | Many children get pocket money every week, but should they?
+q What is one argument for pocket money? | It helps children become responsible. | It makes children rich., Parents don't need to work. | pocket money helps children to become responsible
+q What do children learn from doing chores for money? | Money comes from work. | Chores are boring., Money grows on trees. | money comes from work
+q What is one argument against? | It can make children want to buy more things. | It is too heavy., It is not real money. | makes children want to buy more things
+q What is Rita's conclusion? | A small amount is a good idea if children look after it themselves. | Children should never get money., Children should get a lot. | a small amount of pocket money is a good idea
+q Where does Rita give her own opinion? | in the conclusion | in the first paragraph, nowhere | In conclusion, I believe...
+t The essay only gives arguments for pocket money. | F | It gives both sides.
+t 'On the other hand' introduces the arguments against. | T | It shows the other side.
+t 'Look after it themselves' uses a reflexive pronoun. | T | themselves.
+o Children can look after themselves.
+o On the other hand, not every family can afford it.
+o I bought it myself.
+o In conclusion, a balance is important.
+s responsible | responsable, responsibel
+s independent | independant, indipendent
+s themselves | themselfs, theirselves
+s against | agianst, aganst
+s conclusion | conclusian, conclution
+P Write a discussion essay: should children get pocket money, or another question of your choice (Should children have phones? Should homework be banned?). Write an introduction, one paragraph for, one against, and a conclusion with your opinion. | readers of the Market Square library | to show both sides fairly before giving your opinion | 7-10 | 80
+p introduces the question | should; question; many children; some people; both sides
+p gives a point for | on the one hand; one advantage; firstly; for example; helps
+p gives a point against | on the other hand; however; some people argue; disadvantage
+p ends with a conclusion and an opinion | in conclusion; to conclude; i believe; i think
+p uses a reflexive pronoun | myself; yourself; himself; herself; itself; ourselves; yourselves; themselves
+M Should children have their own phones? Many parents ask themselves this question. On the one hand, a phone helps children to stay safe, because they can call their family. It also helps them to organise themselves and do research for school. On the other hand, some people argue that phones take time away from sport and sleep. Children may also spend too much money on games. In conclusion, I believe children over ten can have a phone, as long as the family agrees on clear rules.
+
+L 5.5 | The richest boy in the city | Read a story about a rich boy and understand characters' feelings from clues.
+W billionaire | a person who has a thousand million dollars | 🤑
+W spoilt | having too many things, so you are not happy with what you have | 🎁
+W lonely | sad because you have no friends to be with | 😔
+W envy | wanting what another person has | 😒
+W genuine | real and honest | 💯
+W brag | to talk proudly about what you have | 🦚
+W generous | happy to give things to other people | 🎀
+W pretend | to act as if something is true when it is not | 🎭
+G Showing feelings without naming them | Writers often show a feeling through actions and words instead of saying it. Look for clues: what does the character do, say or not say? | He stared at the floor. (sad or ashamed) / She grinned from ear to ear. (very happy)
+g He stared at the floor and said nothing. He ___ felt ashamed. | probably | never, yet | a likely inference: probably.
+g Her eyes ___ with tears. She was upset. | filled | full, filling | past simple: filled.
+g He bragged ___ his new watch. | about | for, of to | brag about something.
+g She was ___ to everyone and shared her lunch. | generous | spoilt, lonely | sharing = generous.
+g ___ he had everything, he wasn't happy. | Although | Because, So | contrast: Although.
+g Nobody sat next to him, so he felt ___. | lonely | generous, genuine | alone = lonely.
+g He pretended ___ poor. | to be | being, be | pretend to + verb.
+g They were ___ friends, not just friends of his money. | genuine | spoilt, envious | real = genuine.
+g She grinned from ear ___ ear. | to | at, from | from ear to ear.
+T The richest boy in the city | story
+> Felix Gold had everything. He had a robot that tidied his room, a cinema in his basement and a gold-coloured scooter that could talk. His father had invented the toilet roll that never ran out, and he was the richest man in the Future City.
+> But at his new school, nobody sat next to Felix at lunch. On the first day he told everyone about his swimming pool shaped like a dollar sign. The other children looked at each other and moved their trays away.
+> On the second day, he tried something different. He left the scooter at home, wore an old jumper and said his name was Felix Green. A boy called Bilal offered him half of his sandwich. Felix had never eaten anything so ordinary, and nothing had ever tasted so good.
+> For two weeks, Felix and Bilal were best friends. Then one morning, the Gold family car stopped outside the school gate, and Felix's secret was out.
+> Bilal stared at him for a long time. 'Why didn't you tell me?' he asked quietly.
+> Felix looked at his shoes. 'Because,' he said, 'you were the first person who liked me, not my money.'
+q What had Felix's father invented? | a toilet roll that never ran out | a talking scooter, a robot | the toilet roll that never ran out
+q What happened at lunch on the first day? | The other children moved away. | Everyone wanted to sit with him., He forgot his lunch. | moved their trays away
+q Why did the children move away? | Felix bragged about his money. | Felix was rude to the teacher., Felix was new. | he told everyone about his swimming pool
+q What did Felix change on the second day? | He pretended to be ordinary. | He brought more money., He stayed at home. | said his name was Felix Green
+q What did Bilal share with Felix? | half of his sandwich | his scooter, his homework | offered him half of his sandwich
+q How did Bilal find out the secret? | The Gold family car stopped at the school. | Felix told him., A teacher told him. | the Gold family car stopped outside the school gate
+q Why did Felix look at his shoes? | He felt ashamed and worried. | His shoes were new., He was tired. | Looking down shows he is ashamed and worried.
+t Felix was happy at his new school from the first day. | F | Nobody sat next to him.
+t Bilal liked Felix before he knew about the money. | T | He shared his sandwich with 'Felix Green'.
+t The story says 'Felix felt lonely' in those words. | F | It shows the feeling through actions.
+o Nobody sat next to Felix at lunch.
+o He pretended to be an ordinary boy.
+o Bilal offered him half of his sandwich.
+o Felix looked at his shoes.
+s billionaire | billionair, bilionaire
+s generous | generus, genorous
+s genuine | genuin, genuwine
+s lonely | lonley, lonly
+s pretended | pretented, pretendid
+P Write the next part of the story: what does Bilal say and do, and how does Felix feel? Show feelings through actions and words, not only by naming them. | readers of the Market Square story corner | to continue the story so it makes sense | 5-8 | 55
+p continues with Bilal's words or actions | bilal; said; asked; answered; replied
+p shows a feeling through an action | looked; smiled; laughed; stared; grinned; shrugged; hugged; walked; cried; shook
+p uses speech marks for dialogue | ['‘“"]
+p gives an ending or a lesson | friend; money; again; from then on; the next day; in the end; together
+M Bilal was quiet for a moment. Then he smiled slowly. 'You're still the boy who ate my sandwich,' he said. Felix looked up, and his face went red. 'Are you angry?' he asked. Bilal shrugged and handed him the other half. 'Only if you don't share your cinema,' he grinned. From then on, the two boys sat together every day.
+
+L 5.6 | Market day report | Write a short report about a charity sale, using quantifiers, comparatives and money words.
+W stall | a table where things are sold at a market | 🛒
+W customers | people who buy things | 🧑‍🤝‍🧑
+W sold out | with nothing left to sell | 🚫
+W income | the money that comes in | 💵
+W expenses | the money that goes out to pay for things | 🧾
+W donate | to give money to a charity | 🎁
+W successful | having a good result | 🏆
+W target | the amount you hope to reach | 🎯
+G Reporting results | Give the facts first, then the numbers, then compare and say how people felt. Use the past simple, quantifiers and comparatives. | We sold a lot of cards. / Our income was higher than last year. / We had a few cakes left.
+g We sold ___ bracelets than cards. | more | most, many | comparative: more ... than.
+g There ___ many customers in the morning. | were | was, are | past plural: were.
+g Our income was ___ than our target. | higher | more high, highest | comparative: higher.
+g We had ___ cakes left at the end, only two. | a few | a little, much | countable, small number: a few.
+g The lemonade sold ___ quickly than the cookies. | more | most, much | more + adverb + than.
+g We ___ all the money to the hospital. | donated | donate, have donate | past simple: donated.
+g The cards were sold ___ by noon. | out | up, off | sold out.
+g There wasn't ___ time to clean up. | much | many, a few | uncountable + negative: much.
+g It was the ___ successful market day ever. | most | more, much | superlative: the most.
+T The Market Square charity day | report
+> On Saturday, six classes ran stalls in the Market Square to raise money for the city animal shelter.
+> The cake stall was the busiest. It sold out by eleven o'clock, much more quickly than last year. The plant stall had fewer customers, but each plant was more expensive, so it still made a lot of money.
+> The total income was 640 dollars. The expenses, for ingredients, cups and paint, were 140 dollars, so the profit was 500 dollars. That was 100 dollars more than our target.
+> All the money was donated to the animal shelter. 'This is our most successful market day ever,' said the head teacher.
+> As the stalls closed, a parrot from the shelter landed on Noor's shoulder with a rolled paper in its beak: the last piece of the Market Square map!
+q What was the money raised for? | the city animal shelter | a new school, the market | to raise money for the city animal shelter
+q Which stall was the busiest? | the cake stall | the plant stall, the lemonade stall | The cake stall was the busiest.
+q How did the plant stall still make a lot of money? | Each plant was more expensive. | It had more customers., It sold out first. | each plant was more expensive
+q What was the profit? | 500 dollars | 640 dollars, 140 dollars | the profit was 500 dollars
+q How much more than the target did they make? | 100 dollars | 500 dollars, 40 dollars | 100 dollars more than our target
+q What did the parrot bring? | the last piece of the map | a coin, a cake | the last piece of the Market Square map
+t The cake stall sold out more quickly than last year. | T | much more quickly than last year
+t The plant stall had more customers than the cake stall. | F | It had fewer customers.
+t Profit = income minus expenses. | T | 640 - 140 = 500.
+o The cake stall sold out by eleven.
+o We had a few cakes left.
+o Our income was higher than our target.
+o All the money was donated.
+s customers | costumers, customors
+s income | incom, inncome
+s expenses | expences, expensis
+s donated | donnated, donatid
+s successful | succesful, successfull
+P Write a report about a charity sale or market day (real or imagined). Say what it was for, which stall did best, the income, expenses and profit, and how people felt. Use at least one comparative and one quantifier. | readers of the school newsletter | to tell them what happened and what the money did | 5-8 | 55
+p says what the event was for | raise money; charity; for the; to help; shelter; hospital
+p gives numbers for money | \\d
+p uses money words | income; profit; expenses; target; cost; donated; dollars; raised
+p uses a comparative | more; less; fewer; higher; lower; better; \\w+er than
+p uses a quantifier | a few; a little; a lot of; many; much; enough; some; any
+M Last Friday, our school held a market day to raise money for the children's hospital. The book stall was the most popular, and it sold a lot of books before lunch. The juice stall made more money than we expected because it was a hot day. Our income was 300 dollars and our expenses were 60 dollars, so the profit was 240 dollars. We had a few cookies left, so we shared them with the teachers. Everyone felt proud when we donated the money.
+""")),
 ]
