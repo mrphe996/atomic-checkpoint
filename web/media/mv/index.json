@@ -130466,267 +130466,275 @@
    "burned": true
   },
   "1.1": {
-   "src": "media/mv/sc5/1-1.mp4",
+   "src": "media/mv/sc5/1-1.mp4?v=7398282",
    "poster": "media/mv/sc5/1-1_poster.jpg",
    "srt": "media/mv/sc5/1-1.srt",
-   "dur": 152.72,
+   "dur": 164.36,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.0,
+     3.3,
      "I'm Astro."
     ],
     [
-     4.05,
+     4.47,
      "Stage 5 Science."
     ],
     [
-     5.72,
+     6.35,
      "Lesson 1.1: Flowering and non-flowering plants."
     ],
     [
-     11.43,
+     12.67,
      "On a plant hunt in the park, Rosa finds a cherry tree full of flowers, a huge sunflower, and a fern with no flowers at all."
     ],
     [
-     20.93,
+     22.24,
      "Why no flowers?"
     ],
     [
-     22.19,
+     23.48,
      "Let's find out."
     ],
     [
-     24.0,
+     25.27,
      "Let's remember."
     ],
     [
-     25.14,
+     26.44,
      "Plants are living things."
     ],
     [
-     27.04,
+     28.39,
      "They need light, water and air to grow."
     ],
     [
-     30.55,
+     31.99,
      "Quick question."
     ],
     [
-     31.54,
+     33.05,
      "Where do plants make their food?"
     ],
     [
-     37.2,
+     38.86,
      "In their leaves!"
     ],
     [
-     38.84,
+     40.55,
      "Scientists sort plants into two groups."
     ],
     [
-     41.58,
+     43.32,
      "Flowering plants grow flowers, and the flowers make seeds."
     ],
     [
-     46.21,
+     47.98,
      "Non-flowering plants never grow flowers."
     ],
     [
-     49.07,
-     "Mosses make tiny spores."
+     50.85,
+     "Mosses and ferns make tiny spores, as small as dust."
     ],
     [
-     50.78,
+     54.58,
      "Pine trees make cones."
     ],
     [
-     52.9,
+     56.71,
      "Your turn."
     ],
     [
-     53.69,
+     57.44,
      "Is a fern a flowering plant, or a non-flowering plant?"
     ],
     [
-     57.93,
+     61.37,
      "Pause the video and choose."
     ],
     [
-     61.46,
+     64.73,
      "Non-flowering!"
     ],
     [
-     62.82,
-     "Ferns make spores."
+     66.07,
+     "Ferns make spores, under their leaves."
     ],
     [
-     65.12,
+     70.26,
      "Look inside a flower."
     ],
     [
-     66.75,
-     "Coloured petals attract insects."
+     71.76,
+     "Bright coloured petals attract insects."
     ],
     [
-     69.24,
-     "Green sepals protect the bud."
+     74.55,
+     "Green sepals protected the bud before it opened."
     ],
     [
-     72.04,
+     78.52,
      "In the middle is the carpel, where seeds grow."
     ],
     [
-     75.28,
+     81.88,
+     "Its sticky top is the stigma."
+    ],
+    [
+     83.99,
      "Around it are stamens, with yellow pollen on top."
     ],
     [
-     79.27,
+     88.11,
      "Watch me take a lily apart."
     ],
     [
-     81.34,
+     90.32,
      "Petals off, one by one."
     ],
     [
-     83.11,
+     92.19,
      "Now I see the stamens, dusty and yellow, and the carpel in the centre."
     ],
     [
-     89.04,
+     98.45,
      "Let's think together."
     ],
     [
-     91.02,
+     99.98,
      "A pine tree makes cones, not flowers."
     ],
     [
-     94.5,
+     102.67,
      "Which group is it in?"
     ],
     [
-     96.48,
+     104.2,
      "Think with me."
     ],
     [
-     101.35,
+     108.77,
      "Non-flowering!"
     ],
     [
-     102.97,
+     110.6,
      "Your turn."
     ],
     [
-     103.76,
+     111.42,
      "Which part of a flower makes pollen?"
     ],
     [
-     106.62,
+     114.36,
      "Pause the video and choose."
     ],
     [
-     110.16,
+     117.96,
      "The stamen!"
     ],
     [
-     111.54,
+     118.76,
+     "The pollen sits on top, at the end of a thin stalk."
+    ],
+    [
+     122.98,
      "Kiko said: the petals are there to make seeds."
     ],
     [
-     114.54,
+     125.64,
      "Can you spot the mistake?"
     ],
     [
-     119.73,
+     130.64,
      "Petals attract insects."
     ],
     [
-     121.49,
+     132.45,
      "Seeds grow in the carpel!"
     ],
     [
-     123.96,
+     134.96,
      "Farmers grow flowering plants for food."
     ],
     [
-     126.94,
+     137.75,
      "Apples, beans and rice all come from flowers!"
     ],
     [
-     130.94,
-     "So the fern had no flowers because it is a non-flowering plant."
+     141.52,
+     "So the fern had no flowers, because it is a non-flowering plant."
     ],
     [
-     134.92,
+     146.54,
      "It makes spores instead!"
     ],
     [
-     136.99,
+     148.97,
      "Let's remember."
     ],
     [
-     138.07,
+     150.04,
      "Flowering plants make seeds in their flowers."
     ],
     [
-     141.86,
+     153.79,
      "Non-flowering plants make spores or cones."
     ],
     [
-     145.51,
+     157.19,
      "Well done, shining star! Now practise lesson 1.1 on Camday."
     ]
    ],
    "times": {
-    "v11a": 60.41,
-    "v11b": 109.11
+    "v11a": 63.68,
+    "v11b": 116.91
    },
    "chapters": [
     [
-     11.18,
+     12.42,
      "Plant hunt"
     ],
     [
-     23.75,
-     "Living things"
+     25.02,
+     "Plants"
     ],
     [
-     38.59,
-     "Two big groups"
+     40.3,
+     "Two groups"
     ],
     [
-     64.87,
-     "Parts of a flower"
+     70.01,
+     "Inside a flower"
     ],
     [
-     79.02,
+     87.86,
      "Watch me"
     ],
     [
-     88.79,
+     98.2,
      "Together"
     ],
     [
-     102.72,
+     110.35,
      "Your turn"
     ],
     [
-     111.29,
+     122.73,
      "Spot the mistake"
     ],
     [
-     123.7,
+     134.71,
      "In real life"
     ],
     [
-     130.69,
-     "Back to the park"
+     141.27,
+     "Back to Rosa"
     ],
     [
-     136.74,
+     148.72,
      "Remember"
     ]
    ],
@@ -130734,17 +130742,285 @@
    "burned": true
   },
   "1.2": {
-   "src": "media/mv/sc5/1-2.mp4",
+   "src": "media/mv/sc5/1-2.mp4?v=6977956",
    "poster": "media/mv/sc5/1-2_poster.jpg",
    "srt": "media/mv/sc5/1-2.srt",
-   "dur": 149.44,
+   "dur": 154.84,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.21,
+     2.93,
+     "I'm Astro."
+    ],
+    [
+     3.94,
+     "Stage 5 Science."
+    ],
+    [
+     5.56,
+     "Lesson 1.2: Pollination, fruits and seeds."
+    ],
+    [
+     10.61,
+     "A bee lands on a flower to drink sweet nectar."
+    ],
+    [
+     14.26,
+     "When she flies off, her furry body is covered in yellow dust!"
+    ],
+    [
+     19.65,
+     "What is the yellow dust for?"
+    ],
+    [
+     21.85,
+     "Let's find out."
+    ],
+    [
+     23.57,
+     "Let's remember."
+    ],
+    [
+     24.73,
+     "Stamens have pollen."
+    ],
+    [
+     26.27,
+     "Seeds grow in the carpel."
+    ],
+    [
+     28.75,
+     "Quick question."
+    ],
+    [
+     30.06,
+     "What do petals do?"
+    ],
+    [
+     35.17,
+     "Attract insects!"
+    ],
+    [
+     37.1,
+     "The yellow dust is pollen."
+    ],
+    [
+     38.66,
+     "The bee carries it to another flower of the same kind."
+    ],
+    [
+     41.9,
+     "Some pollen rubs off onto the sticky stigma."
+    ],
+    [
+     45.09,
+     "Some plants, like grasses, use the wind to carry their pollen instead."
+    ],
+    [
+     50.92,
+     "Your turn."
+    ],
+    [
+     51.8,
+     "What is pollination?"
+    ],
+    [
+     53.58,
+     "Pause the video and choose."
+    ],
+    [
+     57.38,
+     "Moving pollen from a stamen to a stigma!"
+    ],
+    [
+     60.0,
+     "The bee did the job of pollination."
+    ],
+    [
+     62.85,
+     "Next, the pollen joins with an egg cell inside the ovary, at the bottom of the carpel."
+    ],
+    [
+     69.31,
+     "This is fertilisation."
+    ],
+    [
+     70.96,
+     "Seeds start to grow."
+    ],
+    [
+     73.01,
+     "The petals fall off."
+    ],
+    [
+     74.45,
+     "The part that held the seeds swells up, and becomes a fruit."
+    ],
+    [
+     79.34,
+     "Watch me cut open an apple."
+    ],
+    [
+     81.14,
+     "In the middle are the seeds, kept safe inside the fruit!"
+    ],
+    [
+     85.43,
+     "Let's think together."
+    ],
+    [
+     86.79,
+     "A tomato has seeds inside."
+    ],
+    [
+     88.48,
+     "Is it a fruit?"
+    ],
+    [
+     89.4,
+     "Think with me."
+    ],
+    [
+     93.86,
+     "Yes!"
+    ],
+    [
+     94.23,
+     "Scientists call anything with seeds inside it a fruit."
+    ],
+    [
+     99.79,
+     "Your turn."
+    ],
+    [
+     100.56,
+     "Which part of the flower becomes the fruit?"
+    ],
+    [
+     103.86,
+     "Pause the video and choose."
+    ],
+    [
+     107.34,
+     "The ovary!"
+    ],
+    [
+     108.06,
+     "It swells up around the seeds."
+    ],
+    [
+     110.77,
+     "Kiko said: bees visit flowers just to steal nectar, they don't help."
+    ],
+    [
+     115.68,
+     "Can you spot the mistake?"
+    ],
+    [
+     121.04,
+     "Bees carry pollen."
+    ],
+    [
+     122.27,
+     "Without them, many plants could not make seeds!"
+    ],
+    [
+     126.05,
+     "Some farmers keep beehives in their orchards, so the bees pollinate the fruit trees."
+    ],
+    [
+     131.89,
+     "So the yellow dust was pollen."
+    ],
+    [
+     133.91,
+     "The bee helped the flowers make seeds and fruit!"
+    ],
+    [
+     137.7,
+     "Let's remember."
+    ],
+    [
+     138.74,
+     "Pollination moves pollen from a stamen to a stigma."
+    ],
+    [
+     142.84,
+     "After fertilisation, the ovary becomes a fruit with seeds."
+    ],
+    [
+     147.6,
+     "Well done, shining star! Now practise lesson 1.2 on Camday."
+    ]
+   ],
+   "times": {
+    "v12a": 56.33,
+    "v12b": 106.29
+   },
+   "chapters": [
+    [
+     10.36,
+     "Busy bee"
+    ],
+    [
+     23.32,
+     "Flowers"
+    ],
+    [
+     36.85,
+     "Carrying pollen"
+    ],
+    [
+     62.6,
+     "From flower to fruit"
+    ],
+    [
+     79.09,
+     "Watch me"
+    ],
+    [
+     85.18,
+     "Together"
+    ],
+    [
+     99.54,
+     "Your turn"
+    ],
+    [
+     110.52,
+     "Spot the mistake"
+    ],
+    [
+     125.81,
+     "In real life"
+    ],
+    [
+     131.64,
+     "Back to the bee"
+    ],
+    [
+     137.45,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "1.3": {
+   "src": "media/mv/sc5/1-3.mp4?v=6551732",
+   "poster": "media/mv/sc5/1-3_poster.jpg",
+   "srt": "media/mv/sc5/1-3.srt",
+   "dur": 158.6,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.22,
      "I'm Astro."
     ],
     [
@@ -130753,508 +131029,248 @@
     ],
     [
      6.17,
-     "Lesson 1.2: Pollination, fruits and seeds."
-    ],
-    [
-     11.74,
-     "A bee lands on a flower to drink sweet nectar."
-    ],
-    [
-     15.09,
-     "When she flies off, her furry body is covered in yellow dust!"
-    ],
-    [
-     20.08,
-     "What is the yellow dust for?"
-    ],
-    [
-     21.99,
-     "Let's find out."
-    ],
-    [
-     23.57,
-     "Let's remember."
-    ],
-    [
-     24.66,
-     "Stamens have pollen."
-    ],
-    [
-     26.12,
-     "Seeds grow in the carpel."
-    ],
-    [
-     28.48,
-     "Quick question."
-    ],
-    [
-     29.97,
-     "What do petals do?"
-    ],
-    [
-     35.31,
-     "Attract insects!"
-    ],
-    [
-     37.3,
-     "The yellow dust is pollen."
-    ],
-    [
-     39.1,
-     "The bee carries it to another flower."
-    ],
-    [
-     41.67,
-     "Some rubs off onto the sticky top of the carpel, called the stigma."
-    ],
-    [
-     46.86,
-     "Some plants, like grasses, use the wind to carry their pollen."
-    ],
-    [
-     51.52,
-     "Your turn."
-    ],
-    [
-     52.36,
-     "What is pollination?"
-    ],
-    [
-     54.04,
-     "Pause the video and choose."
-    ],
-    [
-     57.71,
-     "Moving pollen from a stamen to a stigma!"
-    ],
-    [
-     60.6,
-     "The bee did the job of pollination."
-    ],
-    [
-     63.69,
-     "Next, the pollen joins with an egg cell in the ovary, at the bottom of the carpel."
-    ],
-    [
-     70.01,
-     "This is fertilisation."
-    ],
-    [
-     71.7,
-     "Seeds start to grow."
-    ],
-    [
-     73.79,
-     "The petals fall off."
-    ],
-    [
-     75.07,
-     "The part that held the seeds swells up into a fruit."
-    ],
-    [
-     78.95,
-     "Watch me cut open an apple."
-    ],
-    [
-     81.04,
-     "In the middle are the seeds, safe inside the fruit!"
-    ],
-    [
-     85.54,
-     "Let's think together."
-    ],
-    [
-     87.27,
-     "A tomato has seeds inside."
-    ],
-    [
-     89.42,
-     "Is it a fruit?"
-    ],
-    [
-     90.57,
-     "Think with me."
-    ],
-    [
-     95.28,
-     "Yes!"
-    ],
-    [
-     95.65,
-     "Scientists call it a fruit."
-    ],
-    [
-     98.74,
-     "Your turn."
-    ],
-    [
-     99.39,
-     "Which part of the flower becomes the fruit?"
-    ],
-    [
-     102.17,
-     "Pause the video and choose."
-    ],
-    [
-     105.32,
-     "The ovary!"
-    ],
-    [
-     106.72,
-     "Kiko said: bees visit flowers just to steal nectar, they don't help."
-    ],
-    [
-     111.2,
-     "Can you spot the mistake?"
-    ],
-    [
-     116.4,
-     "Bees carry pollen."
-    ],
-    [
-     117.74,
-     "Without them, many plants could not make seeds!"
-    ],
-    [
-     121.8,
-     "Some farmers keep beehives in their orchards, so the bees pollinate the fruit trees."
-    ],
-    [
-     127.5,
-     "So the yellow dust was pollen."
-    ],
-    [
-     129.28,
-     "The bee helped the flowers make seeds and fruit!"
-    ],
-    [
-     132.69,
-     "Let's remember."
-    ],
-    [
-     133.86,
-     "Pollination moves pollen from a stamen to a stigma."
-    ],
-    [
-     138.38,
-     "After fertilisation, the ovary becomes a fruit with seeds."
-    ],
-    [
-     142.71,
-     "Well done, shining star! Now practise lesson 1.2 on Camday."
-    ]
-   ],
-   "times": {
-    "v12a": 56.66,
-    "v12b": 104.27
-   },
-   "chapters": [
-    [
-     11.49,
-     "A busy bee"
-    ],
-    [
-     23.32,
-     "Flower parts"
-    ],
-    [
-     37.05,
-     "Pollination"
-    ],
-    [
-     63.44,
-     "Fruits and seeds"
-    ],
-    [
-     78.7,
-     "Watch me"
-    ],
-    [
-     85.29,
-     "Together"
-    ],
-    [
-     98.49,
-     "Your turn"
-    ],
-    [
-     106.47,
-     "Spot the mistake"
-    ],
-    [
-     121.56,
-     "In real life"
-    ],
-    [
-     127.25,
-     "Back to the bee"
-    ],
-    [
-     132.44,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "1.3": {
-   "src": "media/mv/sc5/1-3.mp4",
-   "poster": "media/mv/sc5/1-3_poster.jpg",
-   "srt": "media/mv/sc5/1-3.srt",
-   "dur": 150.32,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.67,
-     "I'm Astro."
-    ],
-    [
-     3.57,
-     "Stage 5 Science."
-    ],
-    [
-     5.01,
      "Lesson 1.3: How seeds are spread."
     ],
     [
-     8.78,
+     10.72,
      "Theo blows a dandelion clock."
     ],
     [
-     11.09,
+     12.83,
      "Whoosh!"
     ],
     [
-     11.65,
+     13.34,
      "Tiny seeds float away on the wind."
     ],
     [
-     14.92,
+     16.35,
      "Why do seeds travel?"
     ],
     [
-     16.5,
+     18.15,
      "Let's find out."
     ],
     [
-     18.24,
+     20.05,
      "Let's remember."
     ],
     [
-     19.26,
+     21.11,
      "After pollination, the ovary becomes a fruit with seeds."
     ],
     [
-     23.61,
+     25.64,
      "Quick question."
     ],
     [
-     24.85,
+     26.75,
      "Where does pollen go in pollination?"
     ],
     [
-     31.36,
+     32.95,
      "To the stigma!"
     ],
     [
-     32.84,
+     34.49,
      "Imagine every seed fell right under its parent tree."
     ],
     [
-     36.36,
+     38.06,
      "Squash!"
     ],
     [
-     36.84,
-     "That would be a big problem for the young plants."
+     38.54,
+     "The young plants would be in the shade, and would have to share the water."
     ],
     [
-     40.71,
-     "Spreading seeds away is called seed dispersal."
+     44.17,
+     "Spreading seeds away from the parent is called seed dispersal."
     ],
     [
-     44.85,
+     48.08,
      "Your turn."
     ],
     [
-     45.58,
+     48.85,
      "Why do plants need to spread their seeds?"
     ],
     [
-     48.58,
+     51.99,
      "Pause the video and choose."
     ],
     [
-     51.95,
+     55.47,
      "So the new plants have enough light, water and space!"
     ],
     [
-     55.45,
+     59.28,
      "Under the parent, they would fight for them."
     ],
     [
-     58.91,
+     62.99,
      "Wind carries light seeds with wings or parachutes."
     ],
     [
-     62.46,
-     "Animals eat juicy fruits and drop the seeds far away."
+     66.62,
+     "Animals eat juicy fruits, and drop the seeds far away."
     ],
     [
-     66.21,
+     70.54,
      "Some pods dry out and explode."
     ],
     [
-     68.34,
+     72.72,
      "Coconuts float on water!"
     ],
     [
-     70.59,
+     75.02,
      "Watch me drop a sycamore seed."
     ],
     [
-     72.7,
+     77.21,
      "It has a wing."
     ],
     [
-     73.68,
-     "It spins like a helicopter, and drifts sideways away from the tree!"
+     78.24,
+     "It spins like a helicopter, and drifts sideways, away from the tree!"
     ],
     [
-     78.92,
+     83.77,
      "Let's think together."
     ],
     [
-     80.39,
+     85.36,
      "A bird eats a cherry, and drops the seed far away."
     ],
     [
-     83.9,
+     89.14,
      "How was it spread?"
     ],
     [
-     85.16,
+     90.5,
      "Think with me."
     ],
     [
-     89.7,
+     95.11,
      "By an animal!"
     ],
     [
-     91.4,
+     96.72,
      "Your turn."
     ],
     [
-     92.26,
+     97.48,
      "Burrs have tiny hooks."
     ],
     [
-     94.15,
+     99.17,
      "How are burrs spread?"
     ],
     [
-     95.96,
+     100.78,
      "Pause the video and choose."
     ],
     [
-     99.68,
+     104.24,
      "Their hooks catch on animal fur!"
     ],
     [
-     102.3,
+     106.91,
+     "Later, they fall off, far away."
+    ],
+    [
+     110.03,
      "Kiko said: seeds grow best right under the parent plant."
     ],
     [
-     106.11,
+     114.04,
      "Can you spot the mistake?"
     ],
     [
-     111.36,
+     119.38,
      "There, they get too little light, water and space."
     ],
     [
-     115.77,
+     123.55,
      "Further away is better!"
     ],
     [
-     118.35,
+     126.02,
      "An inventor saw burrs stuck to his dog."
     ],
     [
-     120.91,
-     "He copied their hooks to make hook and loop fasteners for shoes!"
+     128.49,
+     "He copied their hooks, to make hook and loop fasteners for shoes!"
     ],
     [
-     125.65,
-     "So Theo's dandelion seeds use parachutes and the wind to find new space to grow!"
+     133.14,
+     "So Theo's dandelion seeds use parachutes and the wind, to find new space to grow!"
     ],
     [
-     131.42,
+     140.17,
      "Let's remember."
     ],
     [
-     132.53,
-     "Plants spread seeds so new plants have room to grow."
+     141.28,
+     "Plants spread seeds, so new plants have room to grow."
     ],
     [
-     136.92,
+     145.76,
      "Seeds travel by wind, animals, water, or by exploding."
     ],
     [
-     142.46,
+     151.19,
      "Well done, shining star! Now practise lesson 1.3 on Camday."
     ]
    ],
    "times": {
-    "v13a": 50.9,
-    "v13b": 98.63
+    "v13a": 54.42,
+    "v13b": 103.19
    },
    "chapters": [
     [
-     8.53,
+     10.47,
      "Dandelion clock"
     ],
     [
-     17.99,
+     19.8,
      "Fruits"
     ],
     [
-     32.59,
+     34.24,
      "Room to grow"
     ],
     [
-     58.66,
+     62.74,
      "Ways to travel"
     ],
     [
-     70.34,
+     74.77,
      "Watch me"
     ],
     [
-     78.67,
+     83.52,
      "Together"
     ],
     [
-     91.15,
+     96.47,
      "Your turn"
     ],
     [
-     102.05,
+     109.78,
      "Spot the mistake"
     ],
     [
-     118.11,
+     125.77,
      "In real life"
     ],
     [
-     125.4,
+     132.9,
      "Back to Theo"
     ],
     [
-     131.17,
+     139.92,
      "Remember"
     ]
    ],
@@ -131262,279 +131278,283 @@
    "burned": true
   },
   "1.4": {
-   "src": "media/mv/sc5/1-4.mp4",
+   "src": "media/mv/sc5/1-4.mp4?v=6969036",
    "poster": "media/mv/sc5/1-4_poster.jpg",
    "srt": "media/mv/sc5/1-4.srt",
-   "dur": 163.6,
+   "dur": 172.36,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.1,
+     3.36,
      "I'm Astro."
     ],
     [
-     4.19,
+     4.56,
      "Stage 5 Science."
     ],
     [
-     5.93,
+     6.48,
      "Lesson 1.4: Seed germination."
     ],
     [
-     9.88,
+     10.76,
      "Aisha puts a bean on wet paper in a jar."
     ],
     [
-     13.64,
+     13.7,
      "After three days, something pokes out!"
     ],
     [
-     17.75,
+     17.05,
      "What is happening?"
     ],
     [
-     19.16,
+     18.37,
      "Let's find out."
     ],
     [
-     20.89,
+     20.03,
      "Let's remember."
     ],
     [
-     22.07,
+     21.24,
      "Seeds are spread by wind, animals, water, or by exploding."
     ],
     [
-     27.17,
+     26.48,
      "Quick question."
     ],
     [
-     28.3,
+     27.54,
      "A dandelion seed has a parachute."
     ],
     [
-     30.78,
+     29.86,
      "How is it spread?"
     ],
     [
-     35.61,
+     34.6,
      "By the wind!"
     ],
     [
-     37.05,
+     36.26,
      "A seed is like a tiny lunch box."
     ],
     [
-     39.73,
-     "Inside, there is a baby plant and a store of food."
+     38.43,
+     "Inside, there is a baby plant, and a store of food to help it start growing."
     ],
     [
-     44.48,
-     "When conditions are right, a root grows down and a shoot grows up."
+     44.13,
+     "When conditions are right, a root grows down, and a shoot grows up."
     ],
     [
-     49.4,
+     49.62,
      "This is germination."
     ],
     [
-     51.44,
+     51.81,
      "Your turn."
     ],
     [
-     52.17,
+     52.52,
      "What three things does a seed need to germinate?"
     ],
     [
-     55.7,
+     55.95,
      "Pause the video and choose."
     ],
     [
-     59.09,
+     59.27,
      "Water, warmth and air!"
     ],
     [
-     61.92,
-     "Now we can join it all up."
-    ],
-    [
-     63.99,
-     "A seed germinates."
-    ],
-    [
-     65.43,
-     "The plant grows and flowers."
-    ],
-    [
-     67.66,
-     "Then pollination."
-    ],
-    [
-     69.01,
-     "Then fertilisation."
-    ],
-    [
-     70.53,
-     "Then fruit and seeds."
-    ],
-    [
-     72.2,
-     "Then they are spread, and it all starts again!"
-    ],
-    [
-     76.42,
+     61.94,
      "Watch me test beans."
     ],
     [
-     78.01,
-     "One dry jar, one wet jar in the fridge, one wet jar on the warm windowsill."
+     63.46,
+     "One dry jar."
     ],
     [
-     84.0,
+     64.38,
+     "One wet jar in the fridge."
+    ],
+    [
+     66.35,
+     "One wet jar on the warm windowsill."
+    ],
+    [
+     69.02,
      "Only the warm, wet bean germinates!"
     ],
     [
-     87.35,
+     72.23,
      "Let's think together."
     ],
     [
-     88.76,
+     73.7,
      "A damp seed sits in a dark cupboard."
     ],
     [
-     91.18,
+     76.22,
      "Can it still germinate?"
     ],
     [
-     92.73,
+     77.83,
      "Think with me."
     ],
     [
-     97.22,
+     82.36,
      "Yes!"
     ],
     [
-     97.53,
-     "It uses its food store, so it doesn't need light yet."
+     82.7,
+     "It uses its own food store, so it doesn't need light yet."
     ],
     [
-     102.13,
+     87.53,
+     "It needs light later, to make new food in its leaves."
+    ],
+    [
+     92.57,
+     "Now we can join it all up, in a life cycle."
+    ],
+    [
+     96.19,
+     "A seed germinates."
+    ],
+    [
+     97.71,
+     "The plant grows, and makes flowers."
+    ],
+    [
+     101.21,
+     "Then insects or the wind carry pollen to the flowers."
+    ],
+    [
+     105.49,
+     "That's pollination."
+    ],
+    [
+     107.58,
      "Your turn."
     ],
     [
-     103.01,
+     108.41,
      "In the life cycle, what comes after pollination?"
     ],
     [
-     107.21,
+     112.42,
      "Pause the video and choose."
     ],
     [
-     110.98,
+     116.08,
      "Fertilisation, then fruit and seeds!"
     ],
     [
-     114.94,
+     118.94,
+     "The seeds are spread, and it all starts again."
+    ],
+    [
+     123.16,
      "Kiko said: seeds need soil to germinate."
     ],
     [
-     117.73,
+     126.26,
      "Can you spot the mistake?"
     ],
     [
-     123.03,
-     "Aisha's bean grew on wet paper."
+     131.75,
+     "Aisha's bean grew on wet paper!"
     ],
     [
-     125.61,
-     "Seeds need water, warmth and air, not soil!"
+     134.29,
+     "Seeds need water, warmth and air, not soil."
     ],
     [
-     129.74,
+     138.38,
      "Seed banks keep seeds cold and dry, so they don't germinate."
     ],
     [
-     133.77,
+     142.95,
      "They can be saved for many years!"
     ],
     [
-     136.53,
+     146.02,
      "So Aisha's bean had water, warmth and air."
     ],
     [
-     140.2,
+     149.68,
      "It germinated!"
     ],
     [
-     141.43,
+     150.9,
      "A root grew down, and a shoot grew up."
     ],
     [
-     145.3,
+     154.76,
      "Let's remember."
     ],
     [
-     146.52,
+     155.95,
      "Seeds need water, warmth and air to germinate."
     ],
     [
-     150.81,
+     160.17,
      "The life cycle goes round and round: seed, plant, flower, seed!"
     ],
     [
-     156.78,
+     165.67,
      "Well done, shining star! Now practise lesson 1.4 on Camday."
     ]
    ],
    "times": {
-    "v14a": 58.04,
-    "v14b": 109.93
+    "v14a": 58.22,
+    "v14b": 115.03
    },
    "chapters": [
     [
-     9.63,
+     10.51,
      "Bean in a jar"
     ],
     [
-     20.64,
+     19.78,
      "Seed dispersal"
     ],
     [
-     36.8,
-     "Germination"
+     36.01,
+     "Inside a seed"
     ],
     [
-     61.67,
-     "The life cycle"
-    ],
-    [
-     76.17,
+     61.69,
      "Watch me"
     ],
     [
-     87.1,
+     71.98,
      "Together"
     ],
     [
-     101.88,
-     "Your turn"
+     92.32,
+     "The life cycle"
     ],
     [
-     114.69,
+     122.91,
      "Spot the mistake"
     ],
     [
-     129.49,
+     138.13,
      "In real life"
     ],
     [
-     136.28,
+     145.77,
      "Back to Aisha"
     ],
     [
-     145.05,
+     154.51,
      "Remember"
     ]
    ],
@@ -137172,10 +137192,10 @@
    "burned": true
   },
   "5.4": {
-   "src": "media/mv/sc6/5-4.mp4",
+   "src": "media/mv/sc6/5-4.mp4?v=8873544",
    "poster": "media/mv/sc6/5-4_poster.jpg",
    "srt": "media/mv/sc6/5-4.srt",
-   "dur": 155.04,
+   "dur": 167.0,
    "captions": [
     [
      0.6,
@@ -137186,233 +137206,241 @@
      "I'm Pip."
     ],
     [
-     3.22,
+     3.23,
      "Stage 6 Science."
     ],
     [
-     4.58,
+     4.59,
      "Lesson 5.4: Different circuits and circuit diagrams."
     ],
     [
-     9.78,
+     9.81,
      "Grandma's old fairy lights: one bulb breaks, and the whole string goes dark!"
     ],
     [
-     15.53,
+     15.5,
      "Her new ones keep shining, even with a broken bulb."
     ],
     [
-     19.94,
+     19.87,
      "What's the difference?"
     ],
     [
-     21.57,
+     21.58,
      "Let's find out."
     ],
     [
-     23.23,
+     23.31,
      "Let's remember."
     ],
     [
-     24.41,
+     24.52,
      "Upthrust is the upward push of water."
     ],
     [
-     27.88,
+     28.06,
      "Quick question."
     ],
     [
-     29.11,
+     29.26,
      "Why does a boat-shaped piece of clay float?"
     ],
     [
-     36.18,
+     36.24,
      "It displaces more water!"
     ],
     [
-     38.58,
+     38.73,
      "Electricity only flows around a complete circuit."
     ],
     [
-     42.43,
-     "Scientists draw circuits with simple symbols, for a cell, a lamp, a switch and wires."
+     42.58,
+     "Scientists draw circuits with simple symbols: a cell, a lamp, a switch, and wires."
     ],
     [
-     49.66,
+     49.56,
      "Your turn."
     ],
     [
-     50.34,
+     50.31,
      "What do we call a drawing of a circuit made with symbols?"
     ],
     [
-     54.23,
+     54.55,
      "Pause the video and choose."
     ],
     [
-     57.47,
+     57.96,
      "A circuit diagram!"
     ],
     [
-     59.66,
+     59.32,
+     "Anyone in the world can read it."
+    ],
+    [
+     62.28,
      "In a series circuit, everything is joined in one single loop."
     ],
     [
-     64.36,
+     66.99,
      "Add a second lamp, and both lamps are dimmer."
     ],
     [
-     67.83,
-     "If one lamp breaks, the loop is broken."
+     70.47,
+     "They share the push from the cell."
     ],
     [
-     71.38,
+     73.64,
+     "If one lamp breaks, the loop is broken, and the electricity stops."
+    ],
+    [
+     79.34,
      "Watch me build a parallel circuit."
     ],
     [
-     74.04,
-     "Each lamp has its own path back to the cell, like branches."
+     81.92,
+     "Each lamp has its own path back to the cell, like branches of a tree."
     ],
     [
-     78.65,
+     87.16,
      "Both lamps shine brightly!"
     ],
     [
-     81.23,
+     89.68,
      "Let's think together."
     ],
     [
-     82.86,
+     91.31,
      "In a series circuit, one lamp breaks."
     ],
     [
-     85.74,
+     94.19,
      "What happens to the other lamps?"
     ],
     [
-     88.22,
+     96.68,
      "Think with me."
     ],
     [
-     92.86,
+     101.31,
      "They go out too!"
     ],
     [
-     94.6,
+     102.51,
+     "The single loop is broken."
+    ],
+    [
+     105.0,
      "Your turn."
     ],
     [
-     95.38,
+     105.76,
      "In which type of circuit do the other lamps stay on, if one lamp breaks?"
     ],
     [
-     100.94,
+     111.22,
      "Pause the video and choose."
     ],
     [
-     104.43,
+     114.66,
      "A parallel circuit!"
     ],
     [
-     105.96,
-     "The other paths are still complete."
+     116.18,
+     "The other branches are still complete loops."
     ],
     [
-     109.32,
+     120.25,
      "Kiko said: adding more lamps in series makes them all brighter."
     ],
     [
-     114.18,
+     125.16,
      "Can you spot the mistake?"
     ],
     [
-     119.66,
+     130.66,
      "More lamps in series share the push from the cell, so they are dimmer!"
     ],
     [
-     125.54,
+     136.56,
      "The lights in your home are wired in parallel, so you can switch each one on and off by itself."
     ],
     [
-     132.77,
+     144.33,
      "So the old lights were wired in series."
     ],
     [
-     135.81,
+     147.34,
      "The new ones are in parallel, so they keep shining!"
     ],
     [
-     140.32,
+     151.83,
      "Let's remember."
     ],
     [
-     141.49,
+     153.05,
      "A circuit diagram uses symbols."
     ],
     [
-     144.45,
+     156.14,
      "Series: one loop."
     ],
     [
-     145.86,
+     157.5,
      "Parallel: separate branches."
     ],
     [
-     148.73,
+     160.31,
      "Well done, shining star! Now practise lesson 5.4 on Camday."
     ]
    ],
    "times": {
-    "v54a": 56.42,
-    "v54b": 103.38
+    "v54a": 56.91,
+    "v54b": 113.61
    },
    "chapters": [
     [
-     9.53,
+     9.56,
      "Fairy lights"
     ],
     [
-     22.98,
+     23.06,
      "Floating"
     ],
     [
-     38.33,
+     38.48,
      "Symbols"
     ],
     [
-     49.41,
-     "Your turn"
+     62.03,
+     "Series circuits"
     ],
     [
-     59.41,
-     "Series"
-    ],
-    [
-     71.13,
+     79.09,
      "Watch me"
     ],
     [
-     80.98,
+     89.43,
      "Together"
     ],
     [
-     94.35,
-     "One more"
+     104.75,
+     "Your turn"
     ],
     [
-     109.07,
+     120.0,
      "Spot the mistake"
     ],
     [
-     125.28,
+     136.31,
      "In real life"
     ],
     [
-     132.52,
+     144.08,
      "Back to Grandma"
     ],
     [
-     140.07,
+     151.58,
      "Remember"
     ]
    ],
@@ -137420,263 +137448,267 @@
    "burned": true
   },
   "6.2": {
-   "src": "media/mv/sc6/6-2.mp4",
+   "src": "media/mv/sc6/6-2.mp4?v=8109412",
    "poster": "media/mv/sc6/6-2_poster.jpg",
    "srt": "media/mv/sc6/6-2.srt",
-   "dur": 158.44,
+   "dur": 167.92,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.65,
+     2.6,
      "I'm Pip."
     ],
     [
-     3.36,
+     3.29,
      "Stage 6 Science."
     ],
     [
-     4.79,
+     4.68,
      "Lesson 6.2: Refraction."
     ],
     [
-     7.64,
+     7.47,
      "Lily puts a straw in her glass of water."
     ],
     [
-     10.57,
+     10.53,
      "Look!"
     ],
     [
-     10.94,
+     10.91,
      "The straw seems to bend, right where it goes into the water."
     ],
     [
-     15.35,
+     15.49,
      "But when she pulls it out, it's straight!"
     ],
     [
-     18.91,
+     19.18,
      "What's going on?"
     ],
     [
-     20.1,
+     20.35,
      "Let's find out."
     ],
     [
-     21.77,
+     22.0,
      "Let's remember."
     ],
     [
-     23.0,
+     23.18,
      "Light reflects off things, into our eyes."
     ],
     [
-     26.9,
+     26.95,
      "Quick question."
     ],
     [
-     28.09,
+     28.16,
      "In a mirror, how do the angles compare?"
     ],
     [
-     34.72,
+     34.86,
      "They are equal!"
     ],
     [
-     36.94,
+     36.57,
      "Light travels at different speeds in air, water and glass."
     ],
     [
-     41.43,
-     "When it passes from one into another, at an angle, it changes direction."
+     41.1,
+     "It is fastest in air, and slower in water."
     ],
     [
-     47.01,
+     44.94,
+     "When light passes from one into another, at an angle, it changes direction."
+    ],
+    [
+     50.76,
      "It bends!"
     ],
     [
-     48.26,
+     52.01,
      "Your turn."
     ],
     [
-     49.05,
+     52.78,
      "What is the bending of light called?"
     ],
     [
-     51.91,
+     55.53,
      "Pause the video and choose."
     ],
     [
-     55.46,
+     59.0,
      "Refraction!"
     ],
     [
-     57.39,
-     "A lens is curved glass that refracts light."
+     60.83,
+     "A lens is a curved piece of glass that refracts light."
     ],
     [
-     60.68,
-     "A magnifying glass, your glasses, cameras, and even your eyes use lenses."
+     65.08,
+     "Magnifying glasses, glasses, cameras, and even your eyes use lenses."
     ],
     [
-     66.82,
+     70.99,
      "Watch me shine white light into a glass prism."
     ],
     [
-     70.35,
+     74.48,
      "Out comes a rainbow: red, orange, yellow, green, blue, indigo and violet!"
     ],
     [
-     75.95,
+     80.58,
      "White light is a mix of all these colours."
     ],
     [
-     79.73,
+     83.85,
+     "The prism bends each colour by a different amount, so they spread out."
+    ],
+    [
+     89.84,
      "Let's think together."
     ],
     [
-     81.38,
+     91.41,
      "A prism splits light by refracting it."
     ],
     [
-     84.38,
+     94.26,
      "After a storm, the Sun shines through millions of tiny water drops."
     ],
     [
-     89.66,
+     99.27,
      "What might we see?"
     ],
     [
-     91.08,
+     100.62,
      "Think with me."
     ],
     [
-     95.74,
+     105.21,
      "A rainbow!"
     ],
     [
-     97.57,
+     107.11,
      "Your turn."
     ],
     [
-     98.35,
+     107.88,
      "What splits sunlight into colours to make a rainbow?"
     ],
     [
-     102.39,
+     111.91,
      "Pause the video and choose."
     ],
     [
-     105.89,
+     115.39,
      "Raindrops, which refract the light like tiny prisms!"
     ],
     [
-     110.67,
+     119.75,
      "Kiko said: refraction and reflection are the same thing."
     ],
     [
-     115.07,
+     124.1,
      "Can you spot the mistake?"
     ],
     [
-     120.58,
+     129.59,
      "Reflection bounces light back."
     ],
     [
-     123.05,
+     132.04,
      "Refraction bends light as it passes through!"
     ],
     [
-     127.21,
+     136.17,
      "Pools look shallower than they really are, because of refraction."
     ],
     [
-     132.18,
-     "Always check the depth!"
+     141.27,
+     "Always check the depth before you jump!"
     ],
     [
-     134.48,
+     144.88,
      "So the light from the straw bent as it left the water."
     ],
     [
-     138.64,
+     149.16,
      "That made the straw look broken."
     ],
     [
-     141.1,
+     151.7,
      "Refraction!"
     ],
     [
-     142.5,
+     153.12,
      "Let's remember."
     ],
     [
-     143.72,
+     154.18,
      "Refraction is the bending of light."
     ],
     [
-     147.13,
+     157.2,
      "Prisms and raindrops split white light into colours."
     ],
     [
-     151.89,
+     161.58,
      "Well done, shining star! Now practise lesson 6.2 on Camday."
     ]
    ],
    "times": {
-    "v62a": 54.41,
-    "v62b": 104.84
+    "v62a": 57.95,
+    "v62b": 114.34
    },
    "chapters": [
     [
-     7.39,
-     "Broken straw"
+     7.22,
+     "Bendy straw"
     ],
     [
-     21.52,
+     21.75,
      "Reflection"
     ],
     [
-     36.69,
+     36.32,
      "Bending light"
     ],
     [
-     48.01,
-     "Your turn"
-    ],
-    [
-     57.14,
+     60.58,
      "Lenses"
     ],
     [
-     66.57,
+     70.74,
      "Watch me"
     ],
     [
-     79.48,
+     89.59,
      "Together"
     ],
     [
-     97.32,
-     "One more"
+     106.86,
+     "Your turn"
     ],
     [
-     110.42,
+     119.5,
      "Spot the mistake"
     ],
     [
-     126.96,
+     135.92,
      "In real life"
     ],
     [
-     134.23,
+     144.63,
      "Back to Lily"
     ],
     [
-     142.25,
+     152.87,
      "Remember"
     ]
    ],
@@ -137684,267 +137716,283 @@
    "burned": true
   },
   "6.3": {
-   "src": "media/mv/sc6/6-3.mp4",
+   "src": "media/mv/sc6/6-3.mp4?v=11561608",
    "poster": "media/mv/sc6/6-3_poster.jpg",
    "srt": "media/mv/sc6/6-3.srt",
-   "dur": 160.92,
+   "dur": 177.96,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.57,
+     2.56,
      "I'm Pip."
     ],
     [
-     3.26,
+     3.25,
      "Stage 6 Science."
     ],
     [
-     4.63,
+     4.61,
      "Lesson 6.3: The Solar System."
     ],
     [
-     7.91,
+     7.89,
      "At dusk, Aiden spots a bright dot near the setting Sun."
     ],
     [
-     11.98,
+     12.1,
      "It doesn't twinkle like a star."
     ],
     [
-     14.27,
+     14.48,
      "Dad says: that's a planet!"
     ],
     [
-     16.74,
+     17.02,
      "What is our Solar System like?"
     ],
     [
-     19.04,
+     19.32,
      "Let's find out."
     ],
     [
-     20.74,
+     21.01,
      "Let's remember."
     ],
     [
-     21.96,
+     22.22,
      "Refraction is the bending of light."
     ],
     [
-     25.36,
+     25.57,
      "Quick question."
     ],
     [
-     26.53,
+     26.79,
      "What splits sunlight into a rainbow?"
     ],
     [
-     32.88,
+     33.26,
      "Raindrops!"
     ],
     [
-     34.8,
+     34.96,
      "At the centre of our Solar System is a star: the Sun."
     ],
     [
-     38.93,
+     39.1,
      "A star gives out its own light."
     ],
     [
-     41.35,
-     "Eight planets orbit the Sun."
+     41.52,
+     "Eight planets orbit the Sun, travelling round and round it."
     ],
     [
-     43.54,
-     "They reflect its light."
+     46.14,
+     "They don't make light."
     ],
     [
-     45.33,
-     "A moon orbits a planet."
+     47.86,
+     "They reflect the Sun's light."
     ],
     [
-     47.67,
+     50.67,
+     "Planets close to the Sun are hot, and go round fast."
+    ],
+    [
+     54.59,
+     "Far ones are cold, and go round slowly."
+    ],
+    [
+     58.08,
+     "Your turn."
+    ],
+    [
+     58.84,
+     "Which planet is closest to the Sun?"
+    ],
+    [
+     61.5,
+     "Pause the video and choose."
+    ],
+    [
+     64.96,
+     "Mercury!"
+    ],
+    [
+     65.57,
+     "It goes round the Sun in just eighty-eight days."
+    ],
+    [
+     69.78,
      "Watch me name the planets, in order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune."
     ],
     [
-     56.85,
-     "Your turn."
+     78.95,
+     "A moon orbits a planet."
     ],
     [
-     57.64,
-     "Counting from the Sun, which number planet is the Earth?"
+     80.73,
+     "Our Moon orbits the Earth about once a month."
     ],
     [
-     62.05,
-     "Pause the video and choose."
+     84.23,
+     "The Sun always lights up one half of it."
     ],
     [
-     65.58,
-     "Third!"
-    ],
-    [
-     66.04,
-     "Mercury, Venus, then Earth."
-    ],
-    [
-     68.67,
-     "The Moon orbits the Earth about once a month."
-    ],
-    [
-     71.92,
-     "The Sun always lights half of it."
-    ],
-    [
-     74.31,
+     87.88,
      "As it travels, we see more and more of the lit half each night, up to a full moon."
     ],
     [
-     80.23,
+     93.86,
      "Then less and less, back to a new moon."
     ],
     [
-     83.59,
+     97.25,
      "Let's think together."
     ],
     [
-     85.2,
+     98.77,
      "The lit part of the Moon gets smaller each night."
     ],
     [
-     88.95,
+     102.33,
      "Scientists call that waning."
     ],
     [
-     91.1,
+     104.36,
      "Think with me: what's the opposite?"
     ],
     [
-     97.33,
+     110.44,
      "The lit part getting bigger!"
     ],
     [
-     99.79,
+     113.13,
      "Your turn."
     ],
     [
-     100.57,
+     113.86,
      "What do we call it when the lit part of the Moon is getting bigger each night?"
     ],
     [
-     106.66,
+     119.54,
      "Pause the video and choose."
     ],
     [
-     110.16,
+     122.9,
      "Waxing!"
     ],
     [
-     111.64,
+     123.44,
+     "First the Moon waxes, up to full."
+    ],
+    [
+     125.96,
+     "Then it wanes."
+    ],
+    [
+     127.58,
      "Kiko said: the Moon makes its own light."
     ],
     [
-     114.65,
+     130.54,
      "Can you spot the mistake?"
     ],
     [
-     120.08,
+     135.93,
      "The Moon reflects light from the Sun."
     ],
     [
-     123.01,
-     "Only stars make their own!"
+     138.64,
+     "Only stars, like the Sun, make their own!"
     ],
     [
-     125.62,
+     142.2,
      "Planets further from the Sun take longer to orbit it."
     ],
     [
-     129.69,
+     146.43,
      "Neptune takes about one hundred and sixty-five years!"
     ],
     [
-     134.32,
+     151.2,
      "So Aiden's bright dot was a planet, reflecting the Sun's light."
     ],
     [
-     139.08,
+     156.04,
      "It was Venus, the planet that comes closest to the Earth!"
     ],
     [
-     143.94,
+     160.96,
      "Let's remember."
     ],
     [
-     145.06,
+     162.11,
      "Eight planets orbit the Sun."
     ],
     [
-     147.16,
+     164.26,
      "Mercury is closest."
     ],
     [
-     149.13,
+     166.27,
      "The Moon waxes as its lit part grows, and wanes as it shrinks."
     ],
     [
-     154.39,
+     171.4,
      "Well done, shining star! Now practise lesson 6.3 on Camday."
     ]
    ],
    "times": {
-    "v63a": 64.53,
-    "v63b": 109.11
+    "v63a": 63.91,
+    "v63b": 121.85
    },
    "chapters": [
     [
-     7.67,
-     "Bright dot"
+     7.64,
+     "Evening star"
     ],
     [
-     20.49,
+     20.76,
      "Refraction"
     ],
     [
-     34.55,
-     "Stars, planets and moons"
+     34.71,
+     "Sun and planets"
     ],
     [
-     47.42,
+     69.53,
      "Watch me"
     ],
     [
-     56.6,
-     "Your turn"
+     78.7,
+     "The Moon"
     ],
     [
-     68.42,
-     "The Moon's phases"
-    ],
-    [
-     83.34,
+     97.0,
      "Together"
     ],
     [
-     99.54,
-     "One more"
+     112.88,
+     "Your turn"
     ],
     [
-     111.39,
+     127.33,
      "Spot the mistake"
     ],
     [
-     125.37,
+     141.95,
      "In real life"
     ],
     [
-     134.07,
+     150.95,
      "Back to Aiden"
     ],
     [
-     143.69,
+     160.71,
      "Remember"
     ]
    ],
@@ -139480,267 +139528,275 @@
    "burned": true
   },
   "5.3": {
-   "src": "media/mv/sc6/5-3.mp4",
+   "src": "media/mv/sc6/5-3.mp4?v=7834720",
    "poster": "media/mv/sc6/5-3_poster.jpg",
    "srt": "media/mv/sc6/5-3.srt",
-   "dur": 152.76,
+   "dur": 161.88,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.59,
+     2.58,
      "I'm Pip."
     ],
     [
-     3.28,
+     3.27,
      "Stage 6 Science."
     ],
     [
-     4.66,
+     4.65,
      "Lesson 5.3: Floating and sinking."
     ],
     [
-     8.31,
+     8.29,
      "Noor drops a cork and a coin into a bowl of water."
     ],
     [
-     12.11,
+     12.03,
      "Plop!"
     ],
     [
-     12.49,
+     12.4,
      "The cork bobs on top."
     ],
     [
-     14.08,
+     13.97,
      "The coin sinks to the bottom."
     ],
     [
-     16.83,
+     16.69,
      "Why?"
     ],
     [
-     17.18,
+     17.04,
      "Let's find out."
     ],
     [
-     19.04,
+     18.94,
      "Let's remember."
     ],
     [
-     20.26,
+     20.17,
      "Balanced forces don't change how something moves."
     ],
     [
-     24.81,
+     24.75,
      "Quick question."
     ],
     [
-     26.06,
+     25.93,
      "Why does a parachute fall slowly?"
     ],
     [
-     32.37,
+     32.08,
      "Air resistance!"
     ],
     [
-     34.59,
+     34.18,
      "An object in water has two forces on it."
     ],
     [
-     37.61,
+     37.14,
      "Its weight pulls it down."
     ],
     [
-     39.49,
+     39.0,
      "The water pushes it up."
     ],
     [
-     41.23,
+     41.25,
      "If the push up is as big as the weight, it floats."
     ],
     [
-     45.0,
+     44.87,
      "If the weight is bigger, it sinks."
     ],
     [
-     48.12,
+     47.87,
      "Your turn."
     ],
     [
-     48.91,
+     48.6,
      "What is the name of the upward push of the water?"
     ],
     [
-     52.77,
+     52.18,
      "Pause the video and choose."
     ],
     [
-     56.31,
+     55.55,
      "Upthrust!"
     ],
     [
-     58.05,
+     57.33,
      "When something goes into water, it pushes water out of the way."
     ],
     [
-     62.92,
-     "It displaces the water."
+     62.31,
+     "It displaces the water, and the water level rises."
     ],
     [
-     64.69,
+     66.26,
      "The more water it displaces, the bigger the upthrust."
     ],
     [
-     69.34,
+     71.0,
      "Watch me drop a ball of clay into water."
     ],
     [
-     72.45,
+     74.07,
      "It sinks."
     ],
     [
-     73.16,
+     74.77,
      "Now I flatten the same clay into a wide, hollow boat, with high sides."
     ],
     [
-     78.61,
+     80.15,
      "It floats!"
     ],
     [
-     79.93,
+     81.47,
      "Let's think together."
     ],
     [
-     81.53,
+     83.09,
      "A huge steel ship floats, but a steel nail sinks."
     ],
     [
-     85.25,
+     86.87,
      "Is it about the material, or the shape?"
     ],
     [
-     88.22,
+     89.88,
      "Think with me."
     ],
     [
-     92.83,
+     94.51,
      "The shape!"
     ],
     [
-     94.4,
+     95.29,
+     "The ship's wide, hollow shape displaces lots of water."
+    ],
+    [
+     100.08,
      "Your turn."
     ],
     [
-     95.16,
+     100.83,
      "Why does clay float when it is made into a boat shape?"
     ],
     [
-     99.28,
+     104.83,
      "Pause the video and choose."
     ],
     [
-     102.73,
+     108.23,
      "The boat shape displaces more water, so the upthrust is bigger!"
     ],
     [
-     108.2,
+     113.1,
+     "Now the upthrust is as big as the clay's weight."
+    ],
+    [
+     117.36,
      "Kiko said: heavy things always sink."
     ],
     [
-     111.13,
+     120.14,
      "Can you spot the mistake?"
     ],
     [
-     116.72,
+     125.62,
      "A giant ship is very heavy, but it floats."
     ],
     [
-     119.93,
+     128.94,
      "Shape matters too!"
     ],
     [
-     121.85,
+     130.92,
      "Life jackets are full of air."
     ],
     [
-     124.11,
+     133.2,
      "They displace lots of water, for a big upthrust."
     ],
     [
-     128.39,
+     137.53,
      "So the cork's upthrust matched its weight, and it floated."
     ],
     [
-     132.95,
+     141.83,
      "The coin's weight was bigger than its upthrust, so it sank!"
     ],
     [
-     138.14,
+     146.76,
      "Let's remember."
     ],
     [
-     139.26,
+     147.99,
      "Upthrust is the upward push of water."
     ],
     [
-     142.59,
+     151.55,
      "Displacing more water gives more upthrust."
     ],
     [
-     146.25,
+     155.22,
      "Well done, shining star! Now practise lesson 5.3 on Camday."
     ]
    ],
    "times": {
-    "v53a": 55.26,
-    "v53b": 101.68
+    "v53a": 54.5,
+    "v53b": 107.18
    },
    "chapters": [
     [
-     8.06,
+     8.04,
      "Cork and coin"
     ],
     [
-     18.79,
+     18.69,
      "Forces"
     ],
     [
-     34.34,
+     33.92,
      "Two forces"
     ],
     [
-     57.8,
-     "Displacement"
+     57.08,
+     "Displacing water"
     ],
     [
-     69.09,
+     70.75,
      "Watch me"
     ],
     [
-     79.68,
+     81.22,
      "Together"
     ],
     [
-     94.15,
+     99.83,
      "Your turn"
     ],
     [
-     107.95,
+     117.11,
      "Spot the mistake"
     ],
     [
-     121.6,
+     130.67,
      "In real life"
     ],
     [
-     128.14,
+     137.28,
      "Back to Noor"
     ],
     [
-     137.89,
+     146.51,
      "Remember"
     ]
    ],
@@ -141756,239 +141812,251 @@
    "burned": true
   },
   "6.1": {
-   "src": "media/mv/sc6/6-1.mp4",
+   "src": "media/mv/sc6/6-1.mp4?v=8450812",
    "poster": "media/mv/sc6/6-1_poster.jpg",
    "srt": "media/mv/sc6/6-1.srt",
-   "dur": 159.76,
+   "dur": 174.2,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.63,
+     2.54,
      "I'm Pip."
     ],
     [
-     3.34,
+     3.21,
      "Stage 6 Science."
     ],
     [
-     4.75,
+     4.56,
      "Lesson 6.1: Reflection."
     ],
     [
-     7.58,
+     7.29,
      "Hiding behind a wall, Max peeks through a cardboard tube with two mirrors inside."
     ],
     [
-     13.75,
+     13.47,
      "He can see over the wall!"
     ],
     [
-     16.2,
+     15.93,
      "How do mirrors bend his view?"
     ],
     [
-     18.35,
+     18.0,
      "Let's find out."
     ],
     [
-     20.0,
+     19.63,
      "Let's remember."
     ],
     [
-     21.05,
+     20.74,
      "In a parallel circuit, each lamp has its own path."
     ],
     [
-     25.08,
+     25.02,
      "Quick question."
     ],
     [
-     26.23,
+     26.22,
      "What do we call a drawing of a circuit with symbols?"
     ],
     [
-     33.74,
+     33.95,
      "A circuit diagram!"
     ],
     [
-     35.86,
-     "Light travels in straight lines from a light source, like a lamp."
+     35.78,
+     "Light travels in straight lines from a light source, like a lamp or the Sun."
     ],
     [
-     40.63,
-     "Most things, like a book, don't give out light."
+     41.44,
+     "Most things, like a book, don't give out any light of their own."
     ],
     [
-     44.64,
+     46.76,
      "Your turn."
     ],
     [
-     45.39,
+     47.48,
      "Why can we see a book, even though it doesn't give out its own light?"
     ],
     [
-     50.56,
+     52.46,
      "Pause the video and choose."
     ],
     [
-     53.98,
-     "Light from a light source reflects off the book, into our eyes!"
+     55.81,
+     "Light from a light source reflects off the book, and into our eyes!"
     ],
     [
-     59.11,
+     61.1,
+     "Reflect means bounce back."
+    ],
+    [
+     63.7,
      "We draw light as straight lines with arrows, called rays."
     ],
     [
-     63.74,
-     "Smooth, shiny mirrors reflect light neatly in one direction."
+     68.25,
+     "A smooth, shiny mirror reflects light neatly, in one direction."
     ],
     [
-     68.61,
-     "Rough surfaces scatter it everywhere."
+     73.83,
+     "A rough surface scatters light everywhere."
     ],
     [
-     72.16,
+     77.15,
+     "That's why paper doesn't work as a mirror."
+    ],
+    [
+     81.03,
      "Watch me shine a narrow torch beam at a mirror, and measure with a protractor."
     ],
     [
-     78.13,
+     87.09,
      "The ray hits at forty degrees."
     ],
     [
-     80.42,
+     89.42,
      "It bounces off at forty degrees."
     ],
     [
-     82.87,
-     "I try thirty: it bounces at thirty!"
+     92.46,
+     "I try thirty degrees."
     ],
     [
-     86.1,
+     93.96,
+     "It bounces off at thirty!"
+    ],
+    [
+     96.29,
      "Your turn."
     ],
     [
-     86.86,
+     97.06,
      "In a mirror, what is special about the angles of the light rays?"
     ],
     [
-     91.73,
+     101.98,
      "Pause the video and choose."
     ],
     [
-     95.18,
+     105.45,
      "The angle the light hits the mirror equals the angle it bounces off!"
     ],
     [
-     100.96,
+     111.12,
      "Let's think together."
     ],
     [
-     102.55,
+     112.76,
      "A periscope has two mirrors."
     ],
     [
-     104.68,
+     114.95,
      "What does each mirror do to the light?"
     ],
     [
-     107.57,
+     117.92,
      "Think with me."
     ],
     [
-     112.19,
+     122.56,
      "It reflects it, and turns it round a corner!"
     ],
     [
-     115.99,
+     126.45,
      "Kiko said: we see things because light shoots out of our eyes."
     ],
     [
-     120.58,
+     131.37,
      "Can you spot the mistake?"
     ],
     [
-     125.98,
+     136.9,
      "Light goes into our eyes, after reflecting off things!"
     ],
     [
-     130.7,
-     "Car mirrors let drivers see the road behind them."
+     141.74,
+     "Car mirrors reflect light from the road behind, so drivers can see it without turning round."
     ],
     [
-     134.92,
+     148.9,
      "So light reflected off the top mirror, then off the bottom mirror, into Max's eyes."
     ],
     [
-     140.95,
+     155.3,
      "He can see over the wall!"
     ],
     [
-     143.32,
+     157.77,
      "Let's remember."
     ],
     [
-     144.52,
+     158.98,
      "We see things when reflected light enters our eyes."
     ],
     [
-     149.15,
+     163.63,
      "In a mirror, the angle in equals the angle out."
     ],
     [
-     153.19,
+     167.6,
      "Well done, shining star! Now practise lesson 6.1 on Camday."
     ]
    ],
    "times": {
-    "v61a": 52.93,
-    "v61b": 94.13
+    "v61a": 54.76,
+    "v61b": 104.4
    },
    "chapters": [
     [
-     7.33,
-     "Periscope"
+     7.04,
+     "Over the wall"
     ],
     [
-     19.75,
+     19.38,
      "Circuits"
     ],
     [
-     35.61,
+     35.53,
      "Seeing things"
     ],
     [
-     58.86,
-     "Rays"
+     63.45,
+     "Rays and mirrors"
     ],
     [
-     71.91,
+     80.78,
      "Watch me"
     ],
     [
-     85.85,
+     96.05,
      "Your turn"
     ],
     [
-     100.71,
+     110.87,
      "Together"
     ],
     [
-     115.74,
+     126.2,
      "Spot the mistake"
     ],
     [
-     130.45,
+     141.49,
      "In real life"
     ],
     [
-     134.67,
+     148.65,
      "Back to Max"
     ],
     [
-     143.07,
+     157.52,
      "Remember"
     ]
    ],

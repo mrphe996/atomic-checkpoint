@@ -1,203 +1,207 @@
 1
-00:00:00,600 --> 00:00:03,160
+00:00:00,600 --> 00:00:02,880
 You are a shining star!
 
 2
-00:00:03,210 --> 00:00:04,300
+00:00:02,930 --> 00:00:03,890
 I'm Astro.
 
 3
-00:00:04,350 --> 00:00:06,120
+00:00:03,940 --> 00:00:05,510
 Stage 5 Science.
 
 4
-00:00:06,170 --> 00:00:11,690
+00:00:05,560 --> 00:00:10,560
 Lesson 1.2: Pollination, fruits and seeds.
 
 5
-00:00:11,740 --> 00:00:15,040
+00:00:10,610 --> 00:00:14,210
 A bee lands on a flower to drink sweet nectar.
 
 6
-00:00:15,090 --> 00:00:20,030
+00:00:14,260 --> 00:00:19,600
 When she flies off, her furry body is covered in yellow dust!
 
 7
-00:00:20,080 --> 00:00:21,940
+00:00:19,650 --> 00:00:21,800
 What is the yellow dust for?
 
 8
-00:00:21,990 --> 00:00:23,520
+00:00:21,850 --> 00:00:23,520
 Let's find out.
 
 9
-00:00:23,570 --> 00:00:24,610
+00:00:23,570 --> 00:00:24,680
 Let's remember.
 
 10
-00:00:24,660 --> 00:00:26,070
+00:00:24,730 --> 00:00:26,220
 Stamens have pollen.
 
 11
-00:00:26,120 --> 00:00:28,430
+00:00:26,270 --> 00:00:28,700
 Seeds grow in the carpel.
 
 12
-00:00:28,480 --> 00:00:29,920
+00:00:28,750 --> 00:00:30,010
 Quick question.
 
 13
-00:00:29,970 --> 00:00:35,260
+00:00:30,060 --> 00:00:35,120
 What do petals do?
 
 14
-00:00:35,310 --> 00:00:37,250
+00:00:35,170 --> 00:00:37,050
 Attract insects!
 
 15
-00:00:37,300 --> 00:00:39,050
+00:00:37,100 --> 00:00:38,610
 The yellow dust is pollen.
 
 16
-00:00:39,100 --> 00:00:41,620
-The bee carries it to another flower.
+00:00:38,660 --> 00:00:41,850
+The bee carries it to another flower of the same kind.
 
 17
-00:00:41,670 --> 00:00:46,810
-Some rubs off onto the sticky top of the carpel, called the stigma.
+00:00:41,900 --> 00:00:45,040
+Some pollen rubs off onto the sticky stigma.
 
 18
-00:00:46,860 --> 00:00:51,470
-Some plants, like grasses, use the wind to carry their pollen.
+00:00:45,090 --> 00:00:50,870
+Some plants, like grasses, use the wind to carry their pollen instead.
 
 19
-00:00:51,520 --> 00:00:52,310
+00:00:50,920 --> 00:00:51,750
 Your turn.
 
 20
-00:00:52,360 --> 00:00:53,990
+00:00:51,800 --> 00:00:53,530
 What is pollination?
 
 21
-00:00:54,040 --> 00:00:57,660
+00:00:53,580 --> 00:00:57,330
 Pause the video and choose.
 
 22
-00:00:57,710 --> 00:01:00,550
+00:00:57,380 --> 00:00:59,950
 Moving pollen from a stamen to a stigma!
 
 23
-00:01:00,600 --> 00:01:03,640
+00:01:00,000 --> 00:01:02,800
 The bee did the job of pollination.
 
 24
-00:01:03,690 --> 00:01:09,960
-Next, the pollen joins with an egg cell in the ovary, at the bottom of the carpel.
+00:01:02,850 --> 00:01:09,260
+Next, the pollen joins with an egg cell inside the ovary, at the bottom of the carpel.
 
 25
-00:01:10,010 --> 00:01:11,650
+00:01:09,310 --> 00:01:10,910
 This is fertilisation.
 
 26
-00:01:11,700 --> 00:01:13,740
+00:01:10,960 --> 00:01:12,960
 Seeds start to grow.
 
 27
-00:01:13,790 --> 00:01:15,020
+00:01:13,010 --> 00:01:14,400
 The petals fall off.
 
 28
-00:01:15,070 --> 00:01:18,900
-The part that held the seeds swells up into a fruit.
+00:01:14,450 --> 00:01:19,290
+The part that held the seeds swells up, and becomes a fruit.
 
 29
-00:01:18,950 --> 00:01:20,990
+00:01:19,340 --> 00:01:21,090
 Watch me cut open an apple.
 
 30
-00:01:21,040 --> 00:01:25,490
-In the middle are the seeds, safe inside the fruit!
+00:01:21,140 --> 00:01:25,380
+In the middle are the seeds, kept safe inside the fruit!
 
 31
-00:01:25,540 --> 00:01:27,220
+00:01:25,430 --> 00:01:26,740
 Let's think together.
 
 32
-00:01:27,270 --> 00:01:29,370
+00:01:26,790 --> 00:01:28,430
 A tomato has seeds inside.
 
 33
-00:01:29,420 --> 00:01:30,520
+00:01:28,480 --> 00:01:29,350
 Is it a fruit?
 
 34
-00:01:30,570 --> 00:01:35,230
+00:01:29,400 --> 00:01:33,810
 Think with me.
 
 35
-00:01:35,280 --> 00:01:35,600
+00:01:33,860 --> 00:01:34,180
 Yes!
 
 36
-00:01:35,650 --> 00:01:38,690
-Scientists call it a fruit.
+00:01:34,230 --> 00:01:39,740
+Scientists call anything with seeds inside it a fruit.
 
 37
-00:01:38,740 --> 00:01:39,340
+00:01:39,790 --> 00:01:40,510
 Your turn.
 
 38
-00:01:39,390 --> 00:01:42,120
+00:01:40,560 --> 00:01:43,810
 Which part of the flower becomes the fruit?
 
 39
-00:01:42,170 --> 00:01:45,270
+00:01:43,860 --> 00:01:47,290
 Pause the video and choose.
 
 40
-00:01:45,320 --> 00:01:46,670
+00:01:47,340 --> 00:01:48,010
 The ovary!
 
 41
-00:01:46,720 --> 00:01:51,150
-Kiko said: bees visit flowers just to steal nectar, they don't help.
+00:01:48,060 --> 00:01:50,720
+It swells up around the seeds.
 
 42
-00:01:51,200 --> 00:01:56,350
-Can you spot the mistake?
+00:01:50,770 --> 00:01:55,630
+Kiko said: bees visit flowers just to steal nectar, they don't help.
 
 43
-00:01:56,400 --> 00:01:57,690
-Bees carry pollen.
+00:01:55,680 --> 00:02:00,990
+Can you spot the mistake?
 
 44
-00:01:57,740 --> 00:02:01,750
-Without them, many plants could not make seeds!
+00:02:01,040 --> 00:02:02,220
+Bees carry pollen.
 
 45
-00:02:01,800 --> 00:02:07,450
-Some farmers keep beehives in their orchards, so the bees pollinate the fruit trees.
+00:02:02,270 --> 00:02:06,000
+Without them, many plants could not make seeds!
 
 46
-00:02:07,500 --> 00:02:09,230
-So the yellow dust was pollen.
+00:02:06,050 --> 00:02:11,840
+Some farmers keep beehives in their orchards, so the bees pollinate the fruit trees.
 
 47
-00:02:09,280 --> 00:02:12,640
-The bee helped the flowers make seeds and fruit!
+00:02:11,890 --> 00:02:13,860
+So the yellow dust was pollen.
 
 48
-00:02:12,690 --> 00:02:13,810
-Let's remember.
+00:02:13,910 --> 00:02:17,650
+The bee helped the flowers make seeds and fruit!
 
 49
-00:02:13,860 --> 00:02:18,330
-Pollination moves pollen from a stamen to a stigma.
+00:02:17,700 --> 00:02:18,690
+Let's remember.
 
 50
-00:02:18,380 --> 00:02:22,660
-After fertilisation, the ovary becomes a fruit with seeds.
+00:02:18,740 --> 00:02:22,790
+Pollination moves pollen from a stamen to a stigma.
 
 51
-00:02:22,710 --> 00:02:29,390
+00:02:22,840 --> 00:02:27,550
+After fertilisation, the ovary becomes a fruit with seeds.
+
+52
+00:02:27,600 --> 00:02:34,790
 Well done, shining star! Now practise lesson 1.2 on Camday.

@@ -3,181 +3,193 @@
 You are a shining star!
 
 2
-00:00:02,550 --> 00:00:03,170
+00:00:02,550 --> 00:00:03,180
 I'm Pip.
 
 3
-00:00:03,220 --> 00:00:04,530
+00:00:03,230 --> 00:00:04,540
 Stage 6 Science.
 
 4
-00:00:04,580 --> 00:00:09,730
+00:00:04,590 --> 00:00:09,760
 Lesson 5.4: Different circuits and circuit diagrams.
 
 5
-00:00:09,780 --> 00:00:15,480
+00:00:09,810 --> 00:00:15,450
 Grandma's old fairy lights: one bulb breaks, and the whole string goes dark!
 
 6
-00:00:15,530 --> 00:00:19,890
+00:00:15,500 --> 00:00:19,820
 Her new ones keep shining, even with a broken bulb.
 
 7
-00:00:19,940 --> 00:00:21,520
+00:00:19,870 --> 00:00:21,530
 What's the difference?
 
 8
-00:00:21,570 --> 00:00:23,180
+00:00:21,580 --> 00:00:23,260
 Let's find out.
 
 9
-00:00:23,230 --> 00:00:24,360
+00:00:23,310 --> 00:00:24,470
 Let's remember.
 
 10
-00:00:24,410 --> 00:00:27,830
+00:00:24,520 --> 00:00:28,010
 Upthrust is the upward push of water.
 
 11
-00:00:27,880 --> 00:00:29,060
+00:00:28,060 --> 00:00:29,210
 Quick question.
 
 12
-00:00:29,110 --> 00:00:36,130
+00:00:29,260 --> 00:00:36,190
 Why does a boat-shaped piece of clay float?
 
 13
-00:00:36,180 --> 00:00:38,530
+00:00:36,240 --> 00:00:38,680
 It displaces more water!
 
 14
-00:00:38,580 --> 00:00:42,380
+00:00:38,730 --> 00:00:42,530
 Electricity only flows around a complete circuit.
 
 15
-00:00:42,430 --> 00:00:49,610
-Scientists draw circuits with simple symbols, for a cell, a lamp, a switch and wires.
+00:00:42,580 --> 00:00:49,510
+Scientists draw circuits with simple symbols: a cell, a lamp, a switch, and wires.
 
 16
-00:00:49,660 --> 00:00:50,290
+00:00:49,560 --> 00:00:50,260
 Your turn.
 
 17
-00:00:50,340 --> 00:00:54,180
+00:00:50,310 --> 00:00:54,500
 What do we call a drawing of a circuit made with symbols?
 
 18
-00:00:54,230 --> 00:00:57,420
+00:00:54,550 --> 00:00:57,910
 Pause the video and choose.
 
 19
-00:00:57,470 --> 00:00:59,610
+00:00:57,960 --> 00:00:59,270
 A circuit diagram!
 
 20
-00:00:59,660 --> 00:01:04,310
-In a series circuit, everything is joined in one single loop.
+00:00:59,320 --> 00:01:02,230
+Anyone in the world can read it.
 
 21
-00:01:04,360 --> 00:01:07,780
-Add a second lamp, and both lamps are dimmer.
+00:01:02,280 --> 00:01:06,940
+In a series circuit, everything is joined in one single loop.
 
 22
-00:01:07,830 --> 00:01:11,330
-If one lamp breaks, the loop is broken.
+00:01:06,990 --> 00:01:10,420
+Add a second lamp, and both lamps are dimmer.
 
 23
-00:01:11,380 --> 00:01:13,990
-Watch me build a parallel circuit.
+00:01:10,470 --> 00:01:13,590
+They share the push from the cell.
 
 24
-00:01:14,040 --> 00:01:18,600
-Each lamp has its own path back to the cell, like branches.
+00:01:13,640 --> 00:01:19,290
+If one lamp breaks, the loop is broken, and the electricity stops.
 
 25
-00:01:18,650 --> 00:01:21,180
-Both lamps shine brightly!
+00:01:19,340 --> 00:01:21,870
+Watch me build a parallel circuit.
 
 26
-00:01:21,230 --> 00:01:22,810
-Let's think together.
+00:01:21,920 --> 00:01:27,110
+Each lamp has its own path back to the cell, like branches of a tree.
 
 27
-00:01:22,860 --> 00:01:25,690
-In a series circuit, one lamp breaks.
+00:01:27,160 --> 00:01:29,630
+Both lamps shine brightly!
 
 28
-00:01:25,740 --> 00:01:28,170
-What happens to the other lamps?
+00:01:29,680 --> 00:01:31,260
+Let's think together.
 
 29
-00:01:28,220 --> 00:01:32,810
-Think with me.
+00:01:31,310 --> 00:01:34,140
+In a series circuit, one lamp breaks.
 
 30
-00:01:32,860 --> 00:01:34,550
-They go out too!
+00:01:34,190 --> 00:01:36,630
+What happens to the other lamps?
 
 31
-00:01:34,600 --> 00:01:35,330
-Your turn.
+00:01:36,680 --> 00:01:41,260
+Think with me.
 
 32
-00:01:35,380 --> 00:01:40,890
-In which type of circuit do the other lamps stay on, if one lamp breaks?
+00:01:41,310 --> 00:01:42,460
+They go out too!
 
 33
-00:01:40,940 --> 00:01:44,380
-Pause the video and choose.
+00:01:42,510 --> 00:01:44,950
+The single loop is broken.
 
 34
-00:01:44,430 --> 00:01:45,910
-A parallel circuit!
+00:01:45,000 --> 00:01:45,710
+Your turn.
 
 35
-00:01:45,960 --> 00:01:49,270
-The other paths are still complete.
+00:01:45,760 --> 00:01:51,170
+In which type of circuit do the other lamps stay on, if one lamp breaks?
 
 36
-00:01:49,320 --> 00:01:54,130
-Kiko said: adding more lamps in series makes them all brighter.
+00:01:51,220 --> 00:01:54,610
+Pause the video and choose.
 
 37
-00:01:54,180 --> 00:01:59,610
-Can you spot the mistake?
+00:01:54,660 --> 00:01:56,130
+A parallel circuit!
 
 38
-00:01:59,660 --> 00:02:05,490
-More lamps in series share the push from the cell, so they are dimmer!
+00:01:56,180 --> 00:02:00,200
+The other branches are still complete loops.
 
 39
-00:02:05,540 --> 00:02:12,720
-The lights in your home are wired in parallel, so you can switch each one on and off by itself.
+00:02:00,250 --> 00:02:05,110
+Kiko said: adding more lamps in series makes them all brighter.
 
 40
-00:02:12,770 --> 00:02:15,760
-So the old lights were wired in series.
+00:02:05,160 --> 00:02:10,610
+Can you spot the mistake?
 
 41
-00:02:15,810 --> 00:02:20,270
-The new ones are in parallel, so they keep shining!
+00:02:10,660 --> 00:02:16,510
+More lamps in series share the push from the cell, so they are dimmer!
 
 42
-00:02:20,320 --> 00:02:21,440
-Let's remember.
+00:02:16,560 --> 00:02:24,280
+The lights in your home are wired in parallel, so you can switch each one on and off by itself.
 
 43
-00:02:21,490 --> 00:02:24,400
-A circuit diagram uses symbols.
+00:02:24,330 --> 00:02:27,290
+So the old lights were wired in series.
 
 44
-00:02:24,450 --> 00:02:25,810
-Series: one loop.
+00:02:27,340 --> 00:02:31,780
+The new ones are in parallel, so they keep shining!
 
 45
-00:02:25,860 --> 00:02:28,680
-Parallel: separate branches.
+00:02:31,830 --> 00:02:33,000
+Let's remember.
 
 46
-00:02:28,730 --> 00:02:34,990
+00:02:33,050 --> 00:02:36,090
+A circuit diagram uses symbols.
+
+47
+00:02:36,140 --> 00:02:37,450
+Series: one loop.
+
+48
+00:02:37,500 --> 00:02:40,260
+Parallel: separate branches.
+
+49
+00:02:40,310 --> 00:02:46,950
 Well done, shining star! Now practise lesson 5.4 on Camday.

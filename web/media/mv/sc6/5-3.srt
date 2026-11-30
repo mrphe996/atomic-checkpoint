@@ -1,207 +1,215 @@
 1
-00:00:00,600 --> 00:00:02,540
+00:00:00,600 --> 00:00:02,530
 You are a shining star!
 
 2
-00:00:02,590 --> 00:00:03,230
+00:00:02,580 --> 00:00:03,220
 I'm Pip.
 
 3
-00:00:03,280 --> 00:00:04,610
+00:00:03,270 --> 00:00:04,600
 Stage 6 Science.
 
 4
-00:00:04,660 --> 00:00:08,260
+00:00:04,650 --> 00:00:08,240
 Lesson 5.3: Floating and sinking.
 
 5
-00:00:08,310 --> 00:00:12,060
+00:00:08,290 --> 00:00:11,980
 Noor drops a cork and a coin into a bowl of water.
 
 6
-00:00:12,110 --> 00:00:12,440
+00:00:12,030 --> 00:00:12,350
 Plop!
 
 7
-00:00:12,490 --> 00:00:14,030
+00:00:12,400 --> 00:00:13,920
 The cork bobs on top.
 
 8
-00:00:14,080 --> 00:00:16,780
+00:00:13,970 --> 00:00:16,640
 The coin sinks to the bottom.
 
 9
-00:00:16,830 --> 00:00:17,130
+00:00:16,690 --> 00:00:16,990
 Why?
 
 10
-00:00:17,180 --> 00:00:18,990
+00:00:17,040 --> 00:00:18,890
 Let's find out.
 
 11
-00:00:19,040 --> 00:00:20,210
+00:00:18,940 --> 00:00:20,120
 Let's remember.
 
 12
-00:00:20,260 --> 00:00:24,760
+00:00:20,170 --> 00:00:24,700
 Balanced forces don't change how something moves.
 
 13
-00:00:24,810 --> 00:00:26,010
+00:00:24,750 --> 00:00:25,880
 Quick question.
 
 14
-00:00:26,060 --> 00:00:32,320
+00:00:25,930 --> 00:00:32,030
 Why does a parachute fall slowly?
 
 15
-00:00:32,370 --> 00:00:34,540
+00:00:32,080 --> 00:00:34,130
 Air resistance!
 
 16
-00:00:34,590 --> 00:00:37,560
+00:00:34,180 --> 00:00:37,090
 An object in water has two forces on it.
 
 17
-00:00:37,610 --> 00:00:39,440
+00:00:37,140 --> 00:00:38,950
 Its weight pulls it down.
 
 18
-00:00:39,490 --> 00:00:41,180
+00:00:39,000 --> 00:00:41,200
 The water pushes it up.
 
 19
-00:00:41,230 --> 00:00:44,950
+00:00:41,250 --> 00:00:44,820
 If the push up is as big as the weight, it floats.
 
 20
-00:00:45,000 --> 00:00:48,070
+00:00:44,870 --> 00:00:47,820
 If the weight is bigger, it sinks.
 
 21
-00:00:48,120 --> 00:00:48,860
+00:00:47,870 --> 00:00:48,550
 Your turn.
 
 22
-00:00:48,910 --> 00:00:52,720
+00:00:48,600 --> 00:00:52,130
 What is the name of the upward push of the water?
 
 23
-00:00:52,770 --> 00:00:56,260
+00:00:52,180 --> 00:00:55,500
 Pause the video and choose.
 
 24
-00:00:56,310 --> 00:00:58,000
+00:00:55,550 --> 00:00:57,280
 Upthrust!
 
 25
-00:00:58,050 --> 00:01:02,870
+00:00:57,330 --> 00:01:02,260
 When something goes into water, it pushes water out of the way.
 
 26
-00:01:02,920 --> 00:01:04,640
-It displaces the water.
+00:01:02,310 --> 00:01:06,210
+It displaces the water, and the water level rises.
 
 27
-00:01:04,690 --> 00:01:09,290
+00:01:06,260 --> 00:01:10,950
 The more water it displaces, the bigger the upthrust.
 
 28
-00:01:09,340 --> 00:01:12,400
+00:01:11,000 --> 00:01:14,020
 Watch me drop a ball of clay into water.
 
 29
-00:01:12,450 --> 00:01:13,110
+00:01:14,070 --> 00:01:14,720
 It sinks.
 
 30
-00:01:13,160 --> 00:01:18,560
+00:01:14,770 --> 00:01:20,100
 Now I flatten the same clay into a wide, hollow boat, with high sides.
 
 31
-00:01:18,610 --> 00:01:19,880
+00:01:20,150 --> 00:01:21,420
 It floats!
 
 32
-00:01:19,930 --> 00:01:21,480
+00:01:21,470 --> 00:01:23,040
 Let's think together.
 
 33
-00:01:21,530 --> 00:01:25,200
+00:01:23,090 --> 00:01:26,820
 A huge steel ship floats, but a steel nail sinks.
 
 34
-00:01:25,250 --> 00:01:28,170
+00:01:26,870 --> 00:01:29,830
 Is it about the material, or the shape?
 
 35
-00:01:28,220 --> 00:01:32,780
+00:01:29,880 --> 00:01:34,460
 Think with me.
 
 36
-00:01:32,830 --> 00:01:34,350
+00:01:34,510 --> 00:01:35,240
 The shape!
 
 37
-00:01:34,400 --> 00:01:35,110
-Your turn.
+00:01:35,290 --> 00:01:40,030
+The ship's wide, hollow shape displaces lots of water.
 
 38
-00:01:35,160 --> 00:01:39,230
-Why does clay float when it is made into a boat shape?
+00:01:40,080 --> 00:01:40,780
+Your turn.
 
 39
-00:01:39,280 --> 00:01:42,680
-Pause the video and choose.
+00:01:40,830 --> 00:01:44,780
+Why does clay float when it is made into a boat shape?
 
 40
-00:01:42,730 --> 00:01:48,150
-The boat shape displaces more water, so the upthrust is bigger!
+00:01:44,830 --> 00:01:48,180
+Pause the video and choose.
 
 41
-00:01:48,200 --> 00:01:51,080
-Kiko said: heavy things always sink.
+00:01:48,230 --> 00:01:53,050
+The boat shape displaces more water, so the upthrust is bigger!
 
 42
-00:01:51,130 --> 00:01:56,670
-Can you spot the mistake?
+00:01:53,100 --> 00:01:57,310
+Now the upthrust is as big as the clay's weight.
 
 43
-00:01:56,720 --> 00:01:59,880
-A giant ship is very heavy, but it floats.
+00:01:57,360 --> 00:02:00,090
+Kiko said: heavy things always sink.
 
 44
-00:01:59,930 --> 00:02:01,800
-Shape matters too!
+00:02:00,140 --> 00:02:05,570
+Can you spot the mistake?
 
 45
-00:02:01,850 --> 00:02:04,060
-Life jackets are full of air.
+00:02:05,620 --> 00:02:08,890
+A giant ship is very heavy, but it floats.
 
 46
-00:02:04,110 --> 00:02:08,340
-They displace lots of water, for a big upthrust.
+00:02:08,940 --> 00:02:10,870
+Shape matters too!
 
 47
-00:02:08,390 --> 00:02:12,900
-So the cork's upthrust matched its weight, and it floated.
+00:02:10,920 --> 00:02:13,150
+Life jackets are full of air.
 
 48
-00:02:12,950 --> 00:02:18,090
-The coin's weight was bigger than its upthrust, so it sank!
+00:02:13,200 --> 00:02:17,480
+They displace lots of water, for a big upthrust.
 
 49
-00:02:18,140 --> 00:02:19,210
-Let's remember.
+00:02:17,530 --> 00:02:21,780
+So the cork's upthrust matched its weight, and it floated.
 
 50
-00:02:19,260 --> 00:02:22,540
-Upthrust is the upward push of water.
+00:02:21,830 --> 00:02:26,710
+The coin's weight was bigger than its upthrust, so it sank!
 
 51
-00:02:22,590 --> 00:02:26,200
-Displacing more water gives more upthrust.
+00:02:26,760 --> 00:02:27,940
+Let's remember.
 
 52
-00:02:26,250 --> 00:02:32,710
+00:02:27,990 --> 00:02:31,500
+Upthrust is the upward push of water.
+
+53
+00:02:31,550 --> 00:02:35,170
+Displacing more water gives more upthrust.
+
+54
+00:02:35,220 --> 00:02:41,830
 Well done, shining star! Now practise lesson 5.3 on Camday.
