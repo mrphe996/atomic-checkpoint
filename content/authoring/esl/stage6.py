@@ -1558,49 +1558,49 @@ W envy | wanting what another person has | 😒
 W genuine | real and honest | 💯
 W brag | to talk proudly about what you have | 🦚
 W generous | happy to give things to other people | 🎀
-W pretend | to act as if something is true when it is not | 🎭
+W homemade | made at home, not bought in a shop | 🖍️
 G Showing feelings without naming them | Writers often show a feeling through actions and words instead of saying it. Look for clues: what does the character do, say or not say? | He stared at the floor. (sad or ashamed) / She grinned from ear to ear. (very happy)
 g He stared at the floor and said nothing. He ___ felt ashamed. | probably | never, yet | a likely inference: probably.
 g Her eyes ___ with tears. She was upset. | filled | full, filling | past simple: filled.
 g He bragged ___ his new watch. | about | for, of to | brag about something.
 g She was ___ to everyone and shared her lunch. | generous | spoilt, lonely | sharing = generous.
 g ___ he had everything, he wasn't happy. | Although | Because, So | contrast: Although.
-g Nobody sat next to him, so he felt ___. | lonely | generous, genuine | alone = lonely.
-g He pretended ___ poor. | to be | being, be | pretend to + verb.
+g Everyone left, so he felt ___. | lonely | generous, genuine | alone = lonely.
+g The card was ___, not bought in a shop. | homemade | spoilt, genuine | made at home: homemade.
 g They were ___ friends, not just friends of his money. | genuine | spoilt, envious | real = genuine.
 g She grinned from ear ___ ear. | to | at, from | from ear to ear.
 T The richest boy in the city | story
-> Felix Gold had everything. He had a robot that tidied his room, a cinema in his basement and a gold-coloured scooter that could talk. His father had invented the toilet roll that never ran out, and he was the richest man in the Future City.
-> But at his new school, nobody sat next to Felix at lunch. On the first day he told everyone about his swimming pool shaped like a dollar sign. The other children looked at each other and moved their trays away.
-> On the second day, he tried something different. He left the scooter at home, wore an old jumper and said his name was Felix Green. A boy called Bilal offered him half of his sandwich. Felix had never eaten anything so ordinary, and nothing had ever tasted so good.
-> For two weeks, Felix and Bilal were best friends. Then one morning, the Gold family car stopped outside the school gate, and Felix's secret was out.
-> Bilal stared at him for a long time. 'Why didn't you tell me?' he asked quietly.
-> Felix looked at his shoes. 'Because,' he said, 'you were the first person who liked me, not my money.'
-q What had Felix's father invented? | a toilet roll that never ran out | a talking scooter, a robot | the toilet roll that never ran out
-q What happened at lunch on the first day? | The other children moved away. | Everyone wanted to sit with him., He forgot his lunch. | moved their trays away
-q Why did the children move away? | Felix bragged about his money. | Felix was rude to the teacher., Felix was new. | he told everyone about his swimming pool
-q What did Felix change on the second day? | He pretended to be ordinary. | He brought more money., He stayed at home. | said his name was Felix Green
-q What did Bilal share with Felix? | half of his sandwich | his scooter, his homework | offered him half of his sandwich
-q How did Bilal find out the secret? | The Gold family car stopped at the school. | Felix told him., A teacher told him. | the Gold family car stopped outside the school gate
-q Why did Felix look at his shoes? | He felt ashamed and worried. | His shoes were new., He was tired. | Looking down shows he is ashamed and worried.
-t Felix was happy at his new school from the first day. | F | Nobody sat next to him.
-t Bilal liked Felix before he knew about the money. | T | He shared his sandwich with 'Felix Green'.
+> Felix Gold had everything. He had a robot that tidied his room, a cinema in his basement and a gold-coloured scooter that could talk. His mother had invented the umbrella that folds itself, and she was the richest person in the Future City.
+> For his eleventh birthday, Felix invited his whole class to a party. Every guest got a bag with a new game, a watch and a box of chocolates. All afternoon he bragged about the price of everything.
+> The guests opened their bags, played on the giant slide and ate the cake. By five o'clock they had all gone. Nobody said goodbye. Felix sat on the stairs, surrounded by empty bags and wrapping paper.
+> Then the doorbell rang. It was Bilal, a quiet boy from his class. He was holding a homemade card with a drawing of Felix on his scooter. 'Sorry I'm late,' he said. 'I had to help my dad at his shop.'
+> Felix looked at the card for a long time. Then he looked at the mess. 'Everyone else has gone,' he said quietly.
+> Bilal picked up a bag of rubbish. 'Then let's tidy up,' he said. 'Your robot can have the evening off.' For the first time that day, Felix laughed.
+q What had Felix's mother invented? | an umbrella that folds itself | a talking scooter, a robot | the umbrella that folds itself
+q What did every guest get? | a bag with a game, a watch and chocolates | a homemade card, a scooter | a new game, a watch and a box of chocolates
+q What did Felix do all afternoon? | bragged about the price of everything | helped in the kitchen, played with Bilal | he bragged about the price of everything
+q How did the guests leave? | Nobody said goodbye. | They thanked Felix., They stayed for dinner. | Nobody said goodbye.
+q Why was Bilal late? | He had to help his dad at his shop. | He forgot the time., He was ill. | I had to help my dad at his shop.
+q What was special about Bilal's present? | It was a homemade card. | It was very expensive., It was a robot. | a homemade card with a drawing of Felix
+q Why did Felix laugh at the end? | He felt that Bilal was a genuine friend. | The robot fell over., The card was funny. | Bilal stays to help, which shows real friendship.
+t The guests stayed because they liked Felix. | F | They left as soon as the fun was over.
+t Felix sitting on the stairs among empty bags shows he felt lonely. | T | The story shows the feeling through the scene.
 t The story says 'Felix felt lonely' in those words. | F | It shows the feeling through actions.
-o Nobody sat next to Felix at lunch.
-o He pretended to be an ordinary boy.
-o Bilal offered him half of his sandwich.
-o Felix looked at his shoes.
+o Nobody said goodbye.
+o He bragged about the price of everything.
+o Bilal was holding a homemade card.
+o For the first time that day, Felix laughed.
 s billionaire | billionair, bilionaire
 s generous | generus, genorous
 s genuine | genuin, genuwine
 s lonely | lonley, lonly
-s pretended | pretented, pretendid
-P Write the next part of the story: what does Bilal say and do, and how does Felix feel? Show feelings through actions and words, not only by naming them. | readers of the Market Square story corner | to continue the story so it makes sense | 5-8 | 55
-p continues with Bilal's words or actions | bilal; said; asked; answered; replied
-p shows a feeling through an action | looked; smiled; laughed; stared; grinned; shrugged; hugged; walked; cried; shook
+s homemade | homemaid, home-mad
+P Write the next part of the story: what do Felix and Bilal do and say the next day at school? Show feelings through actions and words, not only by naming them. | readers of the Market Square story corner | to continue the story so it makes sense | 5-8 | 55
+p continues with the two boys | bilal; felix
+p shows a feeling through an action | looked; smiled; laughed; stared; grinned; shrugged; hugged; walked; cried; waved; blushed
 p uses speech marks for dialogue | ['‘“"]
 p gives an ending or a lesson | friend; money; again; from then on; the next day; in the end; together
-M Bilal was quiet for a moment. Then he smiled slowly. 'You're still the boy who ate my sandwich,' he said. Felix looked up, and his face went red. 'Are you angry?' he asked. Bilal shrugged and handed him the other half. 'Only if you don't share your cinema,' he grinned. From then on, the two boys sat together every day.
+M The next morning, Felix walked into the classroom with a small box. He did not brag about it. He went straight to Bilal's desk and blushed. 'I made it myself,' he said. Inside was a drawing of Bilal's shop, a bit messy but full of colour. Bilal grinned from ear to ear. 'Not bad for a billionaire,' he said. From then on, the two boys sat together every day.
 
 L 5.6 | Market day report | Write a short report about a charity sale, using quantifiers, comparatives and money words.
 W stall | a table where things are sold at a market | 🛒
@@ -1652,5 +1652,339 @@ p uses money words | income; profit; expenses; target; cost; donated; dollars; r
 p uses a comparative | more; less; fewer; higher; lower; better; \\w+er than
 p uses a quantifier | a few; a little; a lot of; many; much; enough; some; any
 M Last Friday, our school held a market day to raise money for the children's hospital. The book stall was the most popular, and it sold a lot of books before lunch. The juice stall made more money than we expected because it was a hot day. Our income was 300 dollars and our expenses were 60 dollars, so the profit was 240 dollars. We had a few cookies left, so we shared them with the teachers. Everyone felt proud when we donated the money.
+""")),
+("Jobs", "Listening, reading and writing", "Why people do their jobs, designing a uniform, an astronaut interview, job adverts and a poem about the future.", parse("""
+L 6.1 | How do you get a job? | Listen to people describing their jobs and use compound nouns and adjectives with prepositions.
+W firefighter | a person whose job is to put out fires | 🧑‍🚒
+W zookeeper | a person who looks after animals in a zoo | 🦒
+W web designer | a person who plans and makes websites | 💻
+W vet | a doctor for animals | 🐶
+W chef | a cook in a restaurant | 👩‍🍳
+W pilot | a person who flies a plane | 🧑‍✈️
+W qualification | an exam or course you have passed | 🎓
+W experience | knowledge you get from doing something | 🧭
+G Adjectives + prepositions | Some adjectives are followed by a fixed preposition: good at, interested in, keen on, fascinated by, afraid of, proud of. After the preposition, use a noun or the -ing form. | She is good at drawing. / I'm interested in animals. / He is keen on cooking.
+g She's very good ___ maths. | at | in, on | good at.
+g I've always been interested ___ space. | in | at, of | interested in.
+g He is keen ___ cooking for his family. | on | in, at | keen on.
+g They are fascinated ___ volcanoes. | by | of, in | fascinated by.
+g My brother is afraid ___ heights. | of | from, by | afraid of.
+g I'm proud ___ my first job. | of | for, at | proud of.
+g She is good at ___ with children. | working | work, to work | preposition + -ing.
+g A ___ looks after the animals at the zoo. | zookeeper | firefighter, pilot | compound noun: zoo + keeper.
+g He wanted to become a web ___. | designer | design, designing | web designer.
+A How I got my job | On Work Street in the Future City, three people tell Noor and Leo how they got their jobs.
+a Paula: I'm a firefighter. When I was a child, I was afraid of fire. Then a firefighter came to our school and showed us how to stay safe. I was fascinated by her calm voice. I trained for two years and passed some very hard physical tests.
+a Jun: I'm a zookeeper. I've always been keen on animals. At sixteen I worked at the zoo every Saturday, cleaning the cages. That experience helped me get the job after I finished my qualification in animal care.
+a Rosa: I'm a web designer. I wasn't very good at art at school, but I was really interested in computers. I made websites for my friends for free, and one day a company saw my work and offered me a job.
+l What was Paula afraid of as a child? | fire | heights, animals | When I was a child, I was afraid of fire.
+l Who made Paula want to be a firefighter? | a firefighter who visited her school | her father, a teacher | a firefighter came to our school
+l What did Jun do at the zoo when he was sixteen? | cleaned the cages every Saturday | fed the lions, sold tickets | I worked at the zoo every Saturday, cleaning the cages.
+l What helped Jun get the job? | his experience and his qualification | a lucky phone call, his website | That experience helped me get the job
+l What was Rosa interested in at school? | computers | art, animals | I was really interested in computers.
+l How did Rosa get her job? | A company saw websites she made for friends. | She won a competition., Her teacher called a company. | one day a company saw my work
+T The job board | job board
+> Halfway down Work Street is a board where people pin cards about their work.
+> 'I'm a vet. You need to be good at science and kind to frightened animals. The best part? Seeing a sick dog run home again.'
+> 'I'm a chef. I was keen on cooking from the age of seven. Now I start work at five in the morning, but I love feeding hungry people.'
+> 'I'm a pilot. I was fascinated by planes as a child. You need a lot of training, but you see the sunrise above the clouds.'
+> At the bottom of the board is a card with no job on it. It says: 'What are YOU good at? Write it here, and Work Street will show you the next clue.'
+q What do vets need to be good at? | science | cooking, flying | You need to be good at science
+q What is the best part of being a vet? | seeing a sick animal get better | working at night, earning money | Seeing a sick dog run home again.
+q When does the chef start work? | at five in the morning | at five in the evening, at noon | Now I start work at five in the morning
+q What does the pilot see? | the sunrise above the clouds | the sea, the stars at night | you see the sunrise above the clouds
+q What does the last card ask? | What are you good at? | What is your favourite food?, Where do you live? | What are YOU good at?
+t The chef became interested in cooking as an adult. | F | from the age of seven
+t Every card says what you need for the job. | T | good at science, keen on cooking, a lot of training
+t 'Fascinated by planes' uses an adjective + preposition. | T | fascinated by.
+o She is good at science.
+o I've always been interested in animals.
+o He was keen on cooking.
+o A zookeeper looks after animals.
+s firefighter | firefigher, fire-fiter
+s qualification | qualificasion, qualifacation
+s experience | experiance, expirience
+s designer | desiner, designor
+s interested | intrested, interrested
+P Write a card for the Work Street job board about a job you would like to do. Say what the job is, what you are good at or interested in, and why you would like it. Use at least two adjective + preposition phrases. | people who read the job board | to explain why the job suits you | 4-6 | 40
+p names a job | vet; doctor; teacher; pilot; chef; firefighter; zookeeper; designer; engineer; scientist; nurse; footballer; artist; farmer; writer; astronaut; police
+p uses an adjective + preposition | good at; interested in; keen on; fascinated by; proud of; afraid of
+p gives a reason | because; \\bso\\b; i love; i like
+p says what the person would do in the job | help; look after; design; make; teach; cook; fly; build; protect
+M I would like to be an engineer. I'm good at maths and I'm interested in how bridges stay up. I'm also fascinated by robots. I would like to design bridges that are strong and beautiful, because good bridges help people get to work and school safely.
+
+L 6.2 | Design a uniform | Read a description of a design and describe features, materials and reasons.
+W uniform | special clothes that people wear for their job | 👔
+W feature | an important part of something | ⭐
+W material | what something is made of, like cotton or plastic | 🧵
+W reflective | sending back light, so it can be seen in the dark | 🦺
+W breathable | letting air pass through, so you don't get hot | 🌬️
+W pocket | a small bag sewn into clothes | 👖
+W suitable | right for a particular purpose | ✅
+W protect | to keep safe from harm | 🛡️
+G Describing a design | Use It has / There is / There are for features, It is made of for materials, and so that / to + verb for reasons. | It has reflective stripes so that drivers can see you. / It is made of breathable cotton. / There are two pockets to carry tools.
+g It ___ made of waterproof material. | is | has, are | It is made of...
+g There ___ four pockets on the jacket. | are | is, has | there are + plural.
+g It has reflective stripes so ___ drivers can see you. | that | what, than | so that = in order that.
+g The boots are suitable ___ wet ground. | for | to, at | suitable for.
+g The helmet ___ a light on the front. | has | have, is | it + has.
+g It is made ___ cotton so it is breathable. | of | from to, by | made of.
+g There is a clip ___ hold your radio. | to | for, so | to + verb = purpose.
+g The gloves protect your hands ___ heat. | from | of, by | protect from.
+g The design is ___ than the old uniform. | lighter | more light, lightest | comparative: lighter.
+T The rescue team uniform | design description
+> Seb is an explorer who wants to help the Future City mountain rescue team. On the noticeboard of Work Street, he has pinned his design for their new uniform.
+> 'My uniform is designed for rescuers who work in the mountains in all weather. The jacket is bright orange so that the team can see each other in the snow. It is made of a waterproof material that is also breathable, so rescuers stay dry but don't get too hot.
+> There are reflective stripes on the arms and back, to make the rescuer visible at night. There are four large pockets for first-aid equipment, and a clip on the shoulder to hold a radio.
+> The trousers have extra padding on the knees, because rescuers often kneel on rocks. Finally, the boots have a special sole that grips the ice.'
+> The rescue team chose Seb's design, and they gave him the next clue: a small brass key.
+q Who is the uniform for? | the mountain rescue team | firefighters, chefs | a new uniform for the mountain rescue team
+q Why is the jacket bright orange? | so the team can see each other in the snow | because it is cheap, because orange is warm | so that the team can see each other in the snow
+q What is special about the material? | It is waterproof and breathable. | It is very heavy., It is made of paper. | waterproof material that is also breathable
+q What are the reflective stripes for? | to make the rescuer visible at night | to keep warm, to carry tools | to make the rescuer visible at night
+q Why do the trousers have padding on the knees? | Rescuers often kneel on rocks. | It looks good., It keeps the legs dry. | because rescuers often kneel on rocks
+q What do the boots do? | grip the ice | keep the feet cool, light up | a special sole that grips the ice
+t The jacket has two pockets. | F | There are four large pockets.
+t Every feature in the design has a reason. | T | so that, to, because.
+t 'It is made of a waterproof material' describes the material. | T | made of...
+o It is made of waterproof material.
+o There are four pockets for equipment.
+o The jacket is orange so that people can see it.
+o The boots grip the ice.
+s uniform | uniforme, youniform
+s material | materiel, matirial
+s reflective | reflektive, reflecktive
+s breathable | breathible, breatheable
+s suitable | suitible, sutable
+P Design a uniform for a job (a gardener, a deep-sea diver, a space cook, a school PE teacher). Describe the clothes, at least three features with a reason for each, and the material. | the people who will choose the uniform | to show why your design is the best for the job | 5-8 | 55
+p names the job the uniform is for | for; designed for; gardener; diver; cook; teacher; nurse; pilot; rescue; firefighter; astronaut
+p describes features | it has; there is; there are; pocket; stripe; hood; light; boots; gloves; helmet; belt
+p gives reasons for features | so that; to (keep|carry|protect|hold|help|see); because; so
+p names the material | made of; cotton; waterproof; plastic; rubber; wool; breathable; metal
+M My uniform is designed for a deep-sea diver. The suit is made of thick rubber to keep the diver warm in cold water. There is a bright yellow helmet so that the boat can see the diver when she comes up. It has a light on the front to help her see in the dark. There are two pockets on the belt to carry tools and a camera. The gloves have soft fingers so the diver can pick up small things.
+
+L 6.3 | An astronaut's job | Follow an interview with an astronaut and report what she said with reported speech.
+W astronaut | a person who travels into space | 👩‍🚀
+W spacewalk | time spent outside a spacecraft in space | 🌌
+W gravity | the force that pulls things down to the ground | 🍎
+W float | to move gently in the air or on water | 🎈
+W mission | an important job, often a journey | 🚀
+W patient | able to wait calmly without getting angry | ⏳
+W calm | not worried or excited | 😌
+W team player | a person who works well with others | 🤝
+G Reported speech | When we report what someone said, the verb usually moves one step back in time: am / is - was, are - were, can - could, will - would, present simple - past simple. Change I to he or she. | 'I am an astronaut.' - She said that she was an astronaut. / 'I can float.' - She told us she could float.
+g 'I am an astronaut.' She said that she ___ an astronaut. | was | is, were | am - was.
+g 'I love my job.' She said that she ___ her job. | loved | loves, has loved | present simple - past simple.
+g 'We can see the Earth.' She told us they ___ see the Earth. | could | can, will | can - could.
+g 'I will go again.' She said she ___ go again. | would | will, can | will - would.
+g 'The food is dry.' She said the food ___ dry. | was | is, were | is - was.
+g She ___ us that she missed her family. | told | said, say | tell + person.
+g She ___ that it was very quiet in space. | said | told, telled | say + that.
+g 'We are a team.' She said they ___ a team. | were | are, was | are - were.
+g 'I don't sleep much.' She said she ___ sleep much. | didn't | doesn't, don't | don't - didn't.
+A Interview with Commander Lee | In the Future City space centre, a school reporter interviews Commander Grace Lee, who has just come back from the space station.
+a Reporter: Commander Lee, what is the hardest part of your job?
+a Lee: The training. We train for years before a mission. I can swim, fly a plane and fix a robot arm. But the hardest thing is learning to be patient.
+a Reporter: What is life like on the space station?
+a Lee: There is no gravity, so everything floats. We sleep in sleeping bags tied to the wall. The food is fine, but I miss fresh fruit.
+a Reporter: Have you done a spacewalk?
+a Lee: Yes, I have done two. The first one lasted seven hours. I was nervous, but the view of the Earth was the most beautiful thing I have ever seen.
+a Reporter: What qualities does an astronaut need?
+a Lee: You need to stay calm when things go wrong, and you must be a team player. In space, you can't do anything alone.
+l What does Commander Lee say is the hardest part of her job? | the training | the food, the spacewalks | The training.
+l What is the hardest thing to learn? | to be patient | to swim, to fly a plane | the hardest thing is learning to be patient
+l Where do astronauts sleep? | in sleeping bags tied to the wall | in beds, on the floor | We sleep in sleeping bags tied to the wall.
+l What does she miss? | fresh fruit | her bed, television | I miss fresh fruit.
+l How long did her first spacewalk last? | seven hours | two hours, seven days | The first one lasted seven hours.
+l Which qualities does an astronaut need? | being calm and a team player | being funny and fast, being tall and strong | You need to stay calm ... you must be a team player.
+T The reporter's article | news report
+> The next day, the school reporter wrote about the interview.
+> Commander Grace Lee told us that the training was the hardest part of her job. She said that she could swim, fly a plane and fix a robot arm, but that learning to be patient was harder than all of them.
+> She explained that there was no gravity on the space station, so everything floated. She said that the food was fine, but she missed fresh fruit.
+> Commander Lee told us that she had done two spacewalks. She said the view of the Earth was the most beautiful thing she had ever seen.
+> At the end, she said that astronauts needed to stay calm and be team players. 'In space,' she reminded us, 'you can't do anything alone.'
+> The reporter gave Noor a copy, with a star drawn next to the word 'team'. It was the next clue.
+q What did the commander say about the training? | It was the hardest part of her job. | It was easy., It was boring. | the training was the hardest part of her job
+q How does the report change 'I can swim'? | She said that she could swim. | She said that she can swam., She told that she swims. | She said that she could swim
+q What did she say about the food? | It was fine, but she missed fresh fruit. | It was delicious., There was no food. | the food was fine, but she missed fresh fruit
+q How many spacewalks had she done? | two | one, seven | she had done two spacewalks
+q Which sentence is not in reported speech? | 'In space, you can't do anything alone.' | She said the food was fine., She told us she had done two spacewalks. | It is a direct quote in quotation marks.
+q What clue does Noor get? | a star next to the word 'team' | a map of space, a rocket | a star drawn next to the word 'team'
+t The report uses 'told us' and 'said that'. | T | Both are reporting verbs.
+t In the report, 'is' changes to 'was'. | T | there was no gravity
+t The reporter wrote every sentence in direct speech. | F | Most sentences are reported speech.
+o She said that she was an astronaut.
+o She told us that she missed fresh fruit.
+o She said that everything floated.
+o She told us she could fly a plane.
+s astronaut | astronot, astranaut
+s gravity | gravaty, gravitty
+s mission | mision, missoin
+s patient | pacient, patiant
+s spacewalk | spacewalck, space-wolk
+P Interview someone you know about their job (or imagine one). Then write a short report of the interview for the school newspaper, using reported speech (said that, told me that) at least four times. | readers of the school newspaper | to tell them about the person's job | 5-8 | 55
+p names the person and their job | my (mum|dad|aunt|uncle|grandmother|grandfather|neighbour|teacher|cousin|brother|sister); is a; works as; job
+p uses said that or told me / us that | said (that)?; told (me|us|them) (that)?
+p backshifts a verb | \\b(was|were|could|would|had|liked|loved|worked|needed|wanted|went)\\b
+p reports a quality, skill or favourite part | quality; skill; favourite part; best part; need to; patient; calm; kind; strong
+M I interviewed my aunt, who is a nurse at the city hospital. She told me that she worked at night three times a week. She said that the best part of her job was helping children feel less afraid. She told me that nurses needed to be patient and calm. She also said that she had learned to sleep in the daytime. She said that she would never choose a different job.
+
+L 6.4 | Wanted! | Read job advertisements and write one, using the present continuous and must be able to.
+W advertisement | a notice that tells people about a job or a product | 📢
+W candidate | a person who wants to get a job | 🙋
+W apply | to ask for a job in writing | ✉️
+W flexible | able to bend easily, or able to change plans easily | 🧘
+W responsibility | a duty to look after something | 🧑‍⚖️
+W skills | things you are able to do well | 🛠️
+W interview | a meeting where someone asks you questions for a job | 🗣️
+W hours | the times when you work | 🕘
+G Writing a job advert | Use the present continuous for what you are doing now: We are looking for... Use must be + adjective and must be able to + verb for what the candidate needs. Use will for what happens next. | We are looking for a zookeeper. / You must be good with animals. / You must be able to swim. / Interviews will be held on Monday.
+g We ___ looking for a friendly chef. | are | is, have | We are + -ing.
+g You must be able ___ work at weekends. | to | for, at | must be able to + verb.
+g You must ___ good with children. | be | being, to be | must + verb.
+g The circus ___ looking for a juggler. | is | are, has | the circus (it) + is.
+g Interviews ___ be held in the lighthouse. | will | are, would to | will + be + past participle.
+g Candidates must be ___ by science. | fascinated | fascinating, fascinate | fascinated by.
+g Must ___ able to balance on one leg. | be | being, to | Must be able to...
+g ___ now! The job starts on 1 June. | Apply | Applying, Applies | imperative: Apply.
+g We ___ offering a free uniform. | are | is, do | present continuous: are offering.
+T Work Street notices | job advertisements
+> Three advertisements are pinned on the Work Street notice wall.
+> LIGHTHOUSE KEEPER WANTED. We are looking for a calm, patient person to look after the Future City lighthouse. You must be good with heights and you must be able to stay awake at night. You must not be afraid of storms. Interviews will be held at the top of the lighthouse.
+> SPACE GARDENER NEEDED. Our team is growing vegetables for the next Moon mission. You must be fascinated by plants and able to work in a small space. Experience with robots is useful. Interviews will be held in the greenhouse.
+> CIRCUS TRAINEE. The Starlight Circus is looking for a young performer. You must be very flexible and strong, and you must be able to balance on a rope. Apply by sending a short video. Interviews will be held on the tightrope!
+q What must the lighthouse keeper be able to do? | stay awake at night | swim, grow vegetables | you must be able to stay awake at night
+q Where will the lighthouse interviews be held? | at the top of the lighthouse | in the greenhouse, on a boat | Interviews will be held at the top of the lighthouse.
+q Why does the space team need a gardener? | to grow vegetables for a Moon mission | to plant trees in the city, to sell flowers | growing vegetables for the next Moon mission
+q What is useful for the space gardener? | experience with robots | a driving licence, a big garden | Experience with robots is useful.
+q How do you apply for the circus job? | by sending a short video | by phone, by letter | Apply by sending a short video.
+q Who would be the best candidate for the circus? | someone who is flexible and strong | someone afraid of heights, someone who likes quiet work | You must be very flexible and strong
+t All three adverts say where interviews will be held. | T | lighthouse, greenhouse, tightrope.
+t The lighthouse keeper must be afraid of storms. | F | You must not be afraid of storms.
+t 'We are looking for' is in the present continuous. | T | are + looking.
+o We are looking for a lighthouse keeper.
+o You must be able to stay awake at night.
+o Interviews will be held on Monday.
+o You must be good with heights.
+s advertisement | advertisment, advertismant
+s candidate | candidat, canditate
+s responsibility | responsability, responsibilty
+s flexible | flexable, flexibel
+s interview | intervew, interveiw
+P Write a job advertisement for an unusual job in the Future City (a dragon trainer, a robot doctor, a chocolate taster). Say who you are looking for, what the person must be or must be able to do, and where interviews will be held. | young explorers looking for a job | to find the right candidate | 4-7 | 45
+p uses the present continuous to introduce the job | (we are|we're|is|are) looking for; (is|are) needed; wanted
+p says what the candidate must be | must be (\\w+ )?(good|calm|patient|strong|kind|friendly|fascinated|interested|keen|brave)
+p says what the candidate must be able to do | must be able to; must not
+p says where or when interviews will be held | interviews will be held; will be held; apply by
+M ROBOT DOCTOR WANTED. The Future City Robot Hospital is looking for a patient and careful person to fix sick robots. You must be good at science and you must be able to use small tools. You must not be afraid of loud beeping. Experience with computers is useful. Interviews will be held in the repair room on Friday.
+
+L 6.5 | You could be anything | Read a poem about future jobs and use could (+ be) for possibilities.
+W possibility | something that might happen | ✨
+W verse | a group of lines in a poem | 📜
+W rhyme | words with the same sound at the end, like sky and fly | 🎵
+W dream | something you really want to happen | 💭
+W heal | to make someone healthy again | 💗
+W explore | to travel to new places to learn about them | 🧭
+W protect | to keep safe from harm | 🛡️
+W discover | to find something for the first time | 🔍
+G could for possibilities | Use could + verb (or could be + noun) to talk about things that are possible in the future. | You could be a doctor and heal the sick. / You could explore the deepest sea. / One day you could discover a new star.
+g You could ___ a pilot and fly over the sea. | be | being, to be | could + be.
+g One day she ___ discover a new planet. | could | can to, coulds | could + verb.
+g You could ___ the deepest oceans. | explore | explores, exploring | could + verb.
+g He could be a vet and ___ animals. | heal | heals, healing | and + verb (same form).
+g In the poem, 'sky' rhymes with ___. | fly | sea, star | same end sound.
+g We could be anything we ___. | want | wants, wanting | we + want.
+g A poem is made of lines and ___. | verses | rhymes, chapters | groups of lines: verses.
+g You ___ be a chef and cook for kings. | could | can to, coulds | could + be.
+g They could ___ forests and rivers. | protect | protects, protecting | could + verb.
+T You could be anything | poem
+> On the last door of Work Street, a poem is painted in gold letters.
+> You could be a builder and reach for the sky,
+> Or fly a red plane where the seagulls fly.
+> You could be a doctor and heal the sick,
+> Or a magician whose fingers are quick.
+> You could be a farmer who grows all our bread,
+> Or a writer whose stories are read before bed.
+> You could explore oceans no one has seen,
+> Or keep a whole forest healthy and green.
+> But whatever you choose, and whatever you do,
+> The very best job is the one that is you.
+q How many pairs of rhyming lines does the poem have? | five | three, ten | The poem has five pairs of rhyming lines.
+q What could a doctor do in the poem? | heal the sick | grow bread, fly a plane | You could be a doctor and heal the sick
+q Which word rhymes with 'sick'? | quick | sky, seen | the sick / are quick
+q What does the farmer do in the poem? | grows all our bread | writes stories, explores oceans | a farmer who grows all our bread
+q What is the message of the last two lines? | The best job is one that suits who you are. | Doctors have the best job., You must choose quickly. | The very best job is the one that is you.
+t The poem uses 'could' to talk about possibilities. | T | You could be...
+t The writer in the poem writes stories read before bed. | T | whose stories are read before bed
+t The poem says the best job is the one that pays the most. | F | It says the best job is the one that is you.
+o You could be a doctor and heal the sick.
+o You could explore oceans no one has seen.
+o The very best job is the one that is you.
+o You could be anything you want.
+s possibility | posibility, possibilty
+s magician | magicion, magishan
+s explore | explor, exploor
+s discover | dicover, discoverr
+s verse | vurse, verce
+P Write two or three more pairs of lines for the poem. Use 'You could be a ... and ...' or 'You could + verb'. Try to make the last words of each pair rhyme. | visitors who read the gold door | to add your own ideas of future jobs | 4-6 | 30
+p uses could | \\bcould\\b
+p names at least one job | doctor; pilot; chef; teacher; vet; engineer; scientist; artist; singer; dancer; astronaut; gardener; firefighter; builder; nurse; explorer; inventor; coder; driver
+p says what the person could do | and \\w+; heal; build; cook; fly; teach; help; save; grow; find; make; explore
+M You could be a chef and cook for a king, Or a singer whose songs make the whole city sing. You could be a scientist who studies the stars, Or an engineer building quiet electric cars.
+
+L 6.6 | Apply for the job | Write a short letter applying for a job, using the language of the unit.
+W application | a letter or form to ask for a job | 📄
+W Dear | the word we use to start a letter | ✉️
+W suitable | right for a particular job | ✅
+W reliable | someone you can trust to do what they say | 🤝
+W hard-working | working with a lot of effort | 💪
+W available | free to do something | 🗓️
+W Yours sincerely | a polite way to end a letter | 🖋️
+W reference | a person who can say good things about you | 🗒️
+G A letter of application | Start with Dear... Say which job you are applying for and where you saw the advert. Explain why you are suitable (I am good at..., I have...). Say when you are available. End with I look forward to hearing from you and Yours sincerely. | I am writing to apply for the job of lighthouse keeper. / I am good at staying calm. / I look forward to hearing from you.
+g I am writing to apply ___ the job of chef. | for | to, at | apply for.
+g I saw your advert ___ the Work Street wall. | on | in, at | on a wall.
+g I am very interested ___ plants. | in | on, at | interested in.
+g I ___ worked in a garden for two summers. | have | has, am | I have + past participle.
+g I am available ___ Mondays and Fridays. | on | in, at | on + days.
+g I look forward to ___ from you. | hearing | hear, heard | look forward to + -ing.
+g ___ sincerely, | Yours | Your, You're | Yours sincerely.
+g I think I would ___ a good space gardener. | be | being, am | would + be.
+g My teacher said that I ___ very reliable. | was | am, were | reported speech: am - was.
+T Noor's application | letter
+> Before the last gate of Work Street, every explorer must apply for one job. Noor chose the space gardener.
+> Dear Space Garden Team,
+> I am writing to apply for the job of space gardener, which I saw on the Work Street notice wall.
+> I am fascinated by plants, and I have grown tomatoes and herbs on our balcony for three years. I am also good at working in small spaces, because I share a very small bedroom with my sister!
+> My science teacher said that I was hard-working and reliable. I have also built a simple watering robot for a school project.
+> I am available after school and at weekends. I look forward to hearing from you.
+> Yours sincerely,
+> Noor Hassan
+> A minute later, the gate opened. Inside, the last piece of the Work Street map was waiting on a desk.
+q Which job did Noor apply for? | space gardener | lighthouse keeper, circus trainee | the job of space gardener
+q Where did she see the advert? | on the Work Street notice wall | in a newspaper, on TV | which I saw on the Work Street notice wall
+q What has Noor grown on her balcony? | tomatoes and herbs | flowers and trees, potatoes | I have grown tomatoes and herbs on our balcony
+q Why is she good at working in small spaces? | She shares a small bedroom with her sister. | She lives on a boat., She is very small. | because I share a very small bedroom with my sister
+q What did her teacher say about her? | that she was hard-working and reliable | that she was funny, that she was fast | My science teacher said that I was hard-working and reliable.
+q When is Noor available? | after school and at weekends | every morning, only in the holidays | I am available after school and at weekends.
+t The letter starts with 'Dear' and ends with 'Yours sincerely'. | T | That is the form of a formal letter.
+t Noor says she has no experience. | F | She has grown plants and built a robot.
+t 'My teacher said that I was reliable' is reported speech. | T | said that ... was.
+o I am writing to apply for the job.
+o I am fascinated by plants.
+o I look forward to hearing from you.
+o I am available at weekends.
+s application | aplication, applicasion
+s sincerely | sincerly, sinserely
+s reliable | relyable, reliabel
+s available | availible, avaliable
+s experience | experiance, expirience
+P Write a letter applying for one of the Work Street jobs (lighthouse keeper, space gardener, circus trainee) or a job you invented. Say why you are suitable, what experience you have, and when you are available. Start and end the letter correctly. | the people who will choose the candidate | to get an interview for the job | 6-10 | 70
+p starts and ends the letter correctly | dear; yours (sincerely|faithfully)
+p says which job and where the advert was | apply for; job of; saw (your|the) advert; notice
+p explains why the writer is suitable | good at; interested in; fascinated by; keen on; i have; experience
+p says when the writer is available | available; free
+p closes politely | look forward to hearing; thank you
+M Dear Lighthouse Team, I am writing to apply for the job of lighthouse keeper, which I saw on the Work Street wall. I am fascinated by the sea and I am not afraid of storms. I am good at staying calm, and I have looked after my grandfather's boat for two summers. My teacher said that I was reliable and patient. I am available in the evenings and at weekends. I look forward to hearing from you. Yours sincerely, Leo Park
 """)),
 ]
