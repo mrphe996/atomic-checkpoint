@@ -985,4 +985,338 @@ p explains with because or so | because; \\bso\\b
 p says how people can help | help; protect; save; stop; support; plant; recycle
 M SEA TURTLE. Habitat: warm oceans all over the world. Diet: sea grass, jellyfish and crabs. Lifespan: about 60 years. Amazing fact: a female returns to the beach where she was born to lay her eggs. It is endangered because many turtles eat plastic bags, which look like jellyfish. How can we help? Use fewer plastic bags and keep beaches clean.
 """)),
+("Technology", "Listening, reading and writing", "Gadgets, robots, ideas for inventions, persuasive essays and a story about a small idea.", parse("""
+L 4.1 | Gadgets and us | Listen for specific information about gadgets and give advantages and disadvantages.
+W gadget | a small, useful machine or tool | 📱
+W device | a machine made for a special job | 🖥️
+W charge | to put electricity into a battery | 🔋
+W battery | a small object that gives electricity to a machine | 🪫
+W screen | the flat part of a device that shows pictures | 📺
+W advantage | something that makes a thing good or useful | 👍
+W disadvantage | something that makes a thing less good | 👎
+W headphones | a device you wear over your ears to listen | 🎧
+G Advantages and disadvantages | Use One advantage is that... / The best thing about it is... / One disadvantage is that... / The problem is that... Use it lets me + verb and I can use it to + verb. | One advantage is that it is light. / I can use it to take photos. / The problem is that the battery runs out.
+g One advantage ___ that it is very light. | is | are, has | One advantage is that...
+g I can use it ___ take photos. | to | for, at | use it to + verb.
+g The problem is ___ the battery runs out quickly. | that | what, than | The problem is that...
+g It lets me ___ to music anywhere. | listen | to listen, listening | let + person + verb.
+g The best thing ___ my watch is the alarm. | about | for, of to | The best thing about...
+g I ___ live without my headphones. | can't | don't can, can't to | can't + verb.
+g One ___ is that it is expensive. | disadvantage | advantage, device | a bad point: disadvantage.
+g You need to ___ it every night. | charge | charging, charges | need to + verb.
+g It is easier ___ carry than a laptop. | to | for, than | easier to + verb.
+A What can't you live without? | In the Tech Tower lift, three explorers answer the guide's question: which gadget can't you live without?
+a Guide: Here's a question for the ride up. Which gadget can't you live without?
+a Sami: My smartwatch. I can use it to check the time, count my steps and get messages. One advantage is that I never lose it, because it's on my wrist. The problem is that the screen is very small.
+a Ella: For me, it's my headphones. They let me listen to music on the bus, and they block out noise when I'm reading. One disadvantage is that I need to charge them every day.
+a Kwame: I'd choose my bike light. It's not exciting, but it keeps me safe in the dark, and the battery lasts for two weeks. The only problem is that it's easy to forget it on the bike, and then someone takes it.
+a Guide: Great answers. Here's floor forty. The next clue is in the robot lab.
+l What is Sami's favourite gadget? | a smartwatch | a tablet, headphones | My smartwatch.
+l Why does Sami never lose it? | It is on his wrist. | It has an alarm., He keeps it in a box. | because it's on my wrist
+l What is the problem with Sami's gadget? | The screen is very small. | It is heavy., The battery is weak. | the screen is very small
+l What do Ella's headphones help her to do when she reads? | block out noise | find books, see better | they block out noise when I'm reading
+l How long does Kwame's battery last? | two weeks | one day, two hours | the battery lasts for two weeks
+l What is the disadvantage of Kwame's light? | People take it if he forgets it. | It is too bright., It needs charging every day. | easy to forget it on the bike, and then someone takes it
+T The gadget museum | museum labels
+> On the thirty-ninth floor of the Tech Tower is a small museum of old gadgets.
+> THE PORTABLE CASSETTE PLAYER (1979). People could listen to music while walking for the first time. Disadvantage: you could carry only one or two tapes.
+> THE MOBILE PHONE (1983). One of the first models weighed almost a kilogram. Its battery lasted only thirty minutes.
+> THE DIGITAL CAMERA (1990s). People could see a photo straight away, without waiting for it to be printed. The problem was that early cameras stored very few photos.
+> The last label is blank. It says: 'What will the gadget of the future be? Write your answer and take it to the robot lab.'
+q What could people do with the cassette player for the first time? | listen to music while walking | make phone calls, take photos | People could listen to music while walking
+q What was the problem with the cassette player? | You could carry only one or two tapes. | It was too quiet., It had no battery. | you could carry only one or two tapes
+q How heavy was an early mobile phone? | almost a kilogram | ten grams, five kilograms | weighed almost a kilogram
+q How long did its battery last? | thirty minutes | two days, ten hours | lasted only thirty minutes
+q What was the advantage of the digital camera? | You could see a photo straight away. | It was very cheap., It could call people. | People could see a photo straight away
+t Early digital cameras stored many photos. | F | They stored very few.
+t Each label gives a date. | T | 1979, 1983, 1990s.
+t The last label asks visitors to imagine a future gadget. | T | It is blank and asks a question.
+o One advantage is that it is light.
+o I can use it to take photos.
+o The problem is that the screen is small.
+o It lets me listen to music.
+s gadget | gaget, gadjet
+s battery | batery, battary
+s advantage | advantige, advantadge
+s device | devise, divice
+s headphones | headfones, hedphones
+P Write about the gadget or piece of equipment you can't live without. Say what you use it for, two advantages and one disadvantage. | the Tech Tower guide | to explain your choice | 4-6 | 40
+p names the gadget | phone; tablet; watch; headphones; camera; laptop; computer; bike; light; speaker; console; calculator; torch; e-reader
+p says what it is used for | use it to; lets me; can; helps me
+p gives an advantage | advantage; best thing; good thing; useful; easy
+p gives a disadvantage | disadvantage; problem; only thing; but
+M The gadget I can't live without is my e-reader. I use it to read books at night, because the screen has its own light. One advantage is that it holds hundreds of books. Another good thing is that the battery lasts for weeks. The only problem is that I can't lend a book to a friend.
+
+L 4.2 | Robots in the lab | Read about a robot and use the past simple to give facts about the past.
+W robot | a machine that can do jobs by itself | 🤖
+W invent | to make something that did not exist before | 💡
+W engineer | a person who designs machines | 👷
+W sensor | a part of a machine that notices light, sound or movement | 📡
+W program | to give a computer instructions | 💻
+W balance | to stay steady without falling | ⚖️
+W prototype | the first model of a new machine | 🧪
+W develop | to make something better over time | 📈
+G Past simple review | Use the past simple for finished actions, often with a time: in 2010, ten years ago, at first. Regular verbs add -ed. Learn irregular verbs: build - built, make - made, fall - fell, take - took. | Engineers started the project in 2015. / The first robot fell over. / They built a new model.
+g Engineers ___ the robot in 2015. | built | build, have built | in 2015: past simple of build.
+g The first prototype ___ over after three steps. | fell | falled, falls | fall - fell.
+g They ___ new sensors to its feet. | added | add, adds | regular: added.
+g ___ the robot walk in 2018? | Did | Does, Was | past question: Did.
+g It ___ climb stairs at first. | didn't | doesn't, wasn't | past negative: didn't.
+g The team ___ it to recognise faces. | taught | teached, teach | teach - taught.
+g The robot ___ its first job in 2020. | began | begun, begins | begin - began.
+g People ___ surprised when it spoke. | were | was, are | they + were.
+g Ten years ago, nobody ___ a robot at home. | had | has, have had | have - had.
+T The story of Pip | article
+> In the robot lab of the Tech Tower, the most famous robot is a small helper called Pip.
+> Pip's story began in 2015, when a team of engineers decided to build a robot that could help older people at home. The first prototype was very simple. It could move forward, but it fell over every few steps.
+> The team did not give up. They added sensors to Pip's feet so it could feel the floor, and it learned to balance. By 2018, Pip could walk up stairs and carry a cup without spilling it.
+> Next, the engineers programmed Pip to understand speech. In 2020, Pip started its first real job in a care home. It reminded people to take their medicine and read them the news every morning.
+> Today Pip stands in a glass case next to a sign: 'Robots are not here to replace people. They are here to help them.'
+q When did Pip's story begin? | in 2015 | in 2018, in 2020 | Pip's story began in 2015
+q Who was Pip built to help? | older people at home | children at school, factory workers | help older people at home
+q What was wrong with the first prototype? | It fell over every few steps. | It could not move., It was too big. | it fell over every few steps
+q What helped Pip to balance? | sensors in its feet | a longer body, bigger wheels | They added sensors to Pip's feet
+q What could Pip do by 2018? | walk up stairs and carry a cup | speak five languages, fly | Pip could walk up stairs and carry a cup
+q What was Pip's first real job? | helping in a care home | teaching at school, cleaning the lab | started its first real job in a care home
+q What does the sign say robots are for? | to help people | to replace people, to win prizes | They are here to help them.
+t The engineers gave up after the first prototype. | F | The team did not give up.
+t Pip read the news to people in the care home. | T | read them the news every morning
+t 'It fell over' uses an irregular past simple verb. | T | fall - fell.
+o The first prototype fell over.
+o They added sensors to its feet.
+o Pip started its first job in 2020.
+o The team did not give up.
+s robot | robbot, robit
+s engineer | enginear, enjineer
+s sensor | censor, sensore
+s prototype | prototipe, protoype
+s balance | ballance, balanse
+P Write a short history of an invention or machine you know (a bicycle, a phone, a robot, an aeroplane). Give at least four facts in order with dates or time words, in the past simple. | visitors to the robot lab | to tell how the invention started and changed | 5-7 | 45
+p names the invention | bicycle; bike; phone; robot; plane; aeroplane; car; computer; camera; television; light bulb; radio; internet; train
+p uses dates or time words | \\d{4}; at first; later; then; after that; years ago; in the past
+p uses past simple verbs | \\b\\w+ed\\b; \\b(made|built|began|took|was|were|had|became|flew|sold|came)\\b
+p gives facts in order | first; then; later; next; after that; today; by
+M The first bicycles appeared in Germany in 1817. At first they had no pedals, so people pushed them with their feet. In the 1860s, engineers added pedals to the front wheel. Later, in 1885, John Kemp Starley built a bike with a chain, which was much safer. Today millions of people ride bicycles every day.
+
+L 4.3 | Bright ideas | Follow a presentation about a new invention and make predictions with will and won't.
+W invention | a new thing that someone has made | 🛠️
+W prediction | what you think will happen in the future | 🔮
+W solar | using the power of the sun | ☀️
+W waste | things that people throw away | 🗑️
+W design | to plan how something will look and work | ✏️
+W solve | to find an answer to a problem | 🧩
+W environment | the air, water and land around us | 🌍
+W probably | almost certainly | 🤔
+G will for future predictions | Use will / won't + verb to say what you think will happen. Use I think, probably and definitely to show how sure you are. The form never changes: I will, she will, they won't. | This invention will save water. / It probably won't be expensive. / I think people will love it.
+g This invention ___ save energy. | will | wills, is | will + verb, same for every person.
+g It probably ___ cost much. | won't | doesn't will, isn't | will not = won't.
+g I think people ___ use it every day. | will | are, would to | will + verb.
+g ___ it work in the rain? | Will | Does it will, Is | question: Will + it + verb.
+g It will ___ the problem of waste. | solve | solves, solving | will + verb.
+g In ten years, every home ___ have one. | will | is going, has | prediction: will.
+g It ___ definitely help the environment. | will | is, does | will definitely + verb.
+g She thinks it ___ be too heavy. | won't | not will, isn't will | negative prediction: won't.
+g My idea ___ make school bags lighter. | will | wills, is will | will + verb.
+A Kim's bright idea | In the Tech Tower's Ideas Room, Kim presents her invention to the explorers. Listen and put her talk in order.
+a Teacher: Good afternoon. Today Kim is going to present her invention. Please listen carefully and think of a question to ask at the end.
+a Kim: Thank you. Have you ever carried a heavy school bag on a hot day? My invention will solve that problem. It's called the Solar Rucksack.
+a Kim: First, the design. The rucksack has small solar panels on the outside. They collect energy from the sun while you walk.
+a Kim: Second, what it does. The energy powers two tiny wheels at the bottom, so on flat ground the bag will roll beside you. It will also charge your phone.
+a Kim: Finally, why it's important. I think it will protect children's backs, and it won't use any electricity from the city, so it will help the environment. Thank you. Any questions?
+a Leo: Will it work on a cloudy day?
+a Kim: Yes, it will. The battery stores energy for two days.
+l What problem will Kim's invention solve? | carrying heavy school bags | losing your phone, getting lost | Have you ever carried a heavy school bag on a hot day?
+l What is on the outside of the rucksack? | solar panels | wheels, lights | small solar panels on the outside
+l What does the energy power? | two tiny wheels | a fan, a radio | powers two tiny wheels at the bottom
+l Why will the rucksack help the environment? | It won't use electricity from the city. | It is made of paper., It collects waste. | it won't use any electricity from the city
+l What does Leo ask about? | a cloudy day | the price, the colour | Will it work on a cloudy day?
+l In what order does Kim give her talk? | the problem, the design, what it does, why it is important | the price, the colour, the design, the problem | First, the design ... Second, what it does ... Finally
+T The Ideas Room board | predictions board
+> On the wall of the Ideas Room, explorers have written their predictions for the year 2050.
+> 'Cars won't need drivers. They will take you to school while you read.' – Sami
+> 'I think people will grow vegetables on the roofs of every building.' – Ella
+> 'Robots will probably clean our streets at night, but they won't replace teachers.' – Kwame
+> 'Plastic bags will definitely disappear. Shops will use bags that you can eat!' – Noor
+> At the bottom, in Professor Quill's handwriting: 'The best inventions start with a problem. Find one, and you will find the next door.'
+q Who thinks cars won't need drivers? | Sami | Ella, Noor | 'Cars won't need drivers.' – Sami
+q Where will people grow vegetables, according to Ella? | on the roofs of buildings | in space, under the sea | on the roofs of every building
+q What won't robots replace, according to Kwame? | teachers | street cleaners, drivers | they won't replace teachers
+q How sure is Noor about her prediction? | very sure | not sure at all, a little sure | definitely
+q What does Professor Quill say the best inventions start with? | a problem | a robot, a drawing | The best inventions start with a problem.
+t Kwame is completely sure about robots cleaning streets. | F | He says probably.
+t All the predictions use will or won't. | T | That is how we make predictions.
+t Noor thinks shops will use bags you can eat. | T | bags that you can eat
+o This invention will save energy.
+o It probably won't be expensive.
+o I think people will love it.
+o Will it work in the rain?
+s invention | invension, invenshun
+s prediction | predicsion, pridiction
+s environment | enviroment, environmant
+s probably | probly, probabley
+s solar | soler, sollar
+P Plan a presentation about your own idea for an invention. Say what problem it solves, how it works, and what you think will happen when people use it. Use will and won't at least three times. | the explorers in the Ideas Room | to persuade them that your idea is useful | 5-8 | 50
+p explains the problem | problem; have you ever; difficult; hard; too
+p explains how it works | it has; works; uses; powered; panel; button; sensor; wheels; app
+p makes predictions with will or won't | \\b(will|won.t|'ll)\\b
+p uses order words for the talk | first; second; then; finally; to sum up
+M Have you ever forgotten to water your plants? My invention will solve that problem. First, it is a small pot with a sensor in the soil. When the soil is dry, the pot will water the plant from a tank. Second, it will send a message to your phone when the tank is empty. Finally, I think it will save a lot of water, and plants won't die when you go on holiday.
+
+L 4.4 | Changing the world | Write a persuasive essay about an important invention, giving opinions and reasons.
+W persuade | to make someone agree with you | 🗣️
+W essay | a short piece of writing about one subject | 📝
+W opinion | what you think about something | 💭
+W revolutionary | changing things completely | 🔄
+W communicate | to share information with other people | 💬
+W furthermore | also; and more importantly | ➕
+W conclusion | the end part of an essay | 🏁
+W argument | a reason that supports an opinion | ⚖️
+G Opinions and reasons in a persuasive essay | Start with your opinion (In my opinion, I strongly believe). Give reasons in order (Firstly, Secondly, Furthermore) with examples (For example). End with a conclusion (To conclude, That is why). | In my opinion, the printing press changed the world. / Firstly, it made books cheaper. / To conclude, ...
+g ___ my opinion, the wheel is the most important invention. | In | On, At | In my opinion.
+g ___, it made travel faster. | Firstly | First of, Firstly of | Firstly = the first reason.
+g ___, it helped farmers carry food. | Furthermore | However, Unless | Furthermore adds another reason.
+g I strongly ___ that the internet changed everything. | believe | believes, believing | I + believe.
+g ___ example, doctors use it to share information. | For | As, By | For example.
+g ___ conclude, it is the most important invention. | To | For, At | To conclude.
+g Some people think the car is more important. ___, I disagree. | However | Furthermore, Firstly | contrast: However.
+g This is ___ it changed the world. | why | because, that is | That is why.
+g It made life ___ for millions of people. | easier | more easy, easiest | comparative: easier.
+T The most important invention | persuasive essay
+> Hassan's essay won the Tech Tower writing prize. It is printed on the wall.
+> In my opinion, the most important invention in history is the printing press. Before it, every book was copied by hand, so books were rare and expensive.
+> Firstly, the printing press made books cheaper. For example, in the fifteenth century one press could print as many pages in a day as a writer could copy in a year. Suddenly, ordinary people could own books.
+> Furthermore, it helped ideas travel. Scientists in different countries could read each other's work and build new ideas together.
+> Some people think the internet is more important. However, without printed books, there would be no schools for everyone, and nobody would have invented the internet.
+> To conclude, I strongly believe the printing press changed the world, because it gave knowledge to everyone.
+q What is Hassan's opinion? | The printing press is the most important invention. | The internet is the most important invention., The car changed the world. | In my opinion, the most important invention in history is the printing press.
+q How were books made before the printing press? | copied by hand | printed by machines, typed | every book was copied by hand
+q What is Hassan's first reason? | It made books cheaper. | It helped ideas travel., It created the internet. | Firstly, the printing press made books cheaper.
+q What example does he give? | One press printed in a day what a writer copied in a year. | Books became heavier., Computers printed faster. | For example, in the fifteenth century...
+q What opinion does Hassan argue against? | that the internet is more important | that books are expensive, that schools are useless | Some people think the internet is more important. However...
+q How does the essay end? | with a conclusion that repeats his opinion | with a question, with a joke | To conclude, I strongly believe...
+t Hassan gives his opinion in the first paragraph. | T | He states it at the start.
+t He uses 'Furthermore' to add a second reason. | T | Furthermore, it helped ideas travel.
+t Hassan agrees that the internet is more important. | F | He disagrees with that opinion.
+o In my opinion, the wheel changed the world.
+o Firstly, it made travel faster.
+o To conclude, it is the most important invention.
+o For example, farmers used it to carry food.
+s persuade | persuaid, perswade
+s opinion | opinnion, opinon
+s furthermore | furthurmore, furthermor
+s conclusion | conclusian, conclution
+s revolutionary | revolutionery, revolusionary
+P Write a persuasive essay: what is the most important invention of all time? Give your opinion, at least two reasons with an example, one opposite opinion with However, and a conclusion. | readers of the Tech Tower writing wall | to persuade them to agree with you | 6-10 | 70
+p states an opinion at the start | in my opinion; i (strongly )?believe; i think; the most important
+p gives reasons in order | firstly; secondly; first of all; furthermore; another reason; also
+p gives an example | for example; for instance; such as
+p answers an opposite opinion | however; some people; although
+p ends with a conclusion | to conclude; in conclusion; that is why; to sum up
+M In my opinion, the most important invention of all time is the vaccine. Firstly, vaccines protect people from dangerous diseases. For example, smallpox killed millions of people, but vaccines made it disappear. Furthermore, vaccines help whole communities, because sick people cannot pass the disease on. Some people think the computer is more important. However, a computer cannot keep you alive. To conclude, I strongly believe vaccines have changed the world more than any other invention.
+
+L 4.5 | Start small, think big | Read a story about a young inventor and use multi-word verbs.
+W multi-word verb | a verb with two or three parts, like give up | 🔗
+W give up | to stop trying | 🏳️
+W come up with | to think of an idea | 💡
+W find out | to discover information | 🔎
+W set up | to start something, like a club or a business | 🏗️
+W run out of | to have no more of something | 🫙
+W carry on | to continue | ▶️
+W turn into | to become something different | 🔄
+G Multi-word verbs | A multi-word verb is a verb + a small word (up, out, on, into). Together they have a new meaning: give up = stop trying, find out = discover. | She came up with an idea. / They ran out of money. / Don't give up!
+g She ___ up with a clever idea. | came | went, took | come up with = think of.
+g Don't give ___! You can do it. | up | out, on | give up = stop trying.
+g We ran ___ of batteries. | out | up, on | run out of = have no more.
+g He wanted to find ___ how the machine worked. | out | up, on | find out = discover.
+g They set ___ a repair club at school. | up | out, on | set up = start.
+g She carried ___ working until midnight. | on | up, out | carry on = continue.
+g The small shop turned ___ a big company. | into | up, out | turn into = become.
+g When the power went off, we ___ out of light. | ran | run, runned | past of run: ran.
+g He ___ up after the third try. | gave | give, gived | past of give: gave.
+T The lamp girl | story
+> In Amara's village, the electricity often went off at night. When it did, her little brother could not do his homework, and her mother had to buy expensive candles.
+> One evening, when they ran out of candles again, Amara decided to do something. She wanted to find out how a lamp could work without the city's electricity.
+> At first, nothing worked. Her first lamp, made from an old torch and a broken solar panel, gave light for only five minutes. Her friends laughed. 'Give up, Amara,' they said. 'It's impossible.'
+> But she carried on. She borrowed books from the school library and came up with a new design: a plastic bottle filled with water, which spread the light from a tiny bulb across the whole room.
+> It worked. Soon her neighbours wanted one too. With her teacher's help, Amara set up a small workshop after school. A year later, her small idea had turned into a business that lit up two hundred homes.
+q Why did Amara's brother have problems with homework? | The electricity often went off at night. | He had no books., He was too tired. | the electricity often went off at night
+q What made Amara decide to act? | They ran out of candles again. | Her teacher asked her., She saw a lamp on TV. | when they ran out of candles again
+q How long did her first lamp work? | five minutes | five hours, all night | gave light for only five minutes
+q How did her friends react? | They laughed and told her to give up. | They helped her., They bought a lamp. | Her friends laughed.
+q What was special about the new design? | A bottle of water spread the light across the room. | It used candles., It was very big. | a plastic bottle filled with water
+q What did Amara set up? | a small workshop after school | a school club for football, a shop for candles | Amara set up a small workshop after school
+q What is the message of the story? | A small idea can grow if you don't give up. | Never listen to friends., Electricity is dangerous. | her small idea had turned into a business
+t Amara gave up after her first lamp failed. | F | She carried on.
+t The library books helped her come up with a new design. | T | She borrowed books and came up with a new design.
+t In the end, the lamps lit up two hundred homes. | T | That is the last sentence.
+o She came up with a new design.
+o They ran out of candles again.
+o Don't give up!
+o Her idea turned into a business.
+s workshop | workshopp, wurkshop
+s borrowed | borowed, borrowd
+s impossible | imposible, impossibel
+s neighbours | neighbors, nieghbours
+s electricity | electrisity, electricty
+P Write the next part of Amara's story, or a short story about another young inventor. Use at least three multi-word verbs, such as give up, find out, come up with, run out of, carry on or set up. | readers of the Tech Tower story wall | to entertain them and show how a small idea grows | 6-9 | 70
+p uses a multi-word verb | gave up|give up|giving up; came up with|come up with; found out|find out; ran out|run out; carried on|carry on; set up|sets up; turned into|turn into
+p uses a second multi-word verb | gave up|give up|carried on|carry on|set up|turned into|found out|came up with|ran out
+p tells events in the past | \\b\\w+ed\\b; \\b(was|were|had|made|said|went|came|began|took)\\b
+p includes a problem and how it was solved | problem; but; however; at first; finally; in the end; worked
+M A year after the lamps, Amara found out that many families in the next village had no clean water. At first she did not know what to do. Then she came up with an idea: a filter made from sand and charcoal. The first filters broke, but she carried on. She set up a team of five friends, and they ran out of money twice. In the end, their filters gave clean water to the whole village.
+
+L 4.6 | Gadget of the future | Write a description of an invented gadget, using the present simple, will and opinion language.
+W feature | an important part of a device | ⭐
+W waterproof | not letting water in | 💧
+W portable | easy to carry | 🎒
+W user | a person who uses something | 🧑
+W recharge | to fill a battery with electricity again | 🔌
+W voice control | using your voice to tell a machine what to do | 🎤
+W price | how much money something costs | 🏷️
+W review | a piece of writing that gives an opinion about something | ⭐
+G Describing a product | Use the present simple for what it is and does (It has, It weighs). Use will for what it will do for the user. Add an opinion with I think or In my opinion. | It has a waterproof screen. / It will help you find your keys. / In my opinion, every family needs one.
+g It ___ two cameras and a speaker. | has | have, is | it + has.
+g It ___ only 200 grams. | weighs | weigh, is weigh | it + weighs.
+g This gadget ___ make your mornings easier. | will | wills, is | will + verb.
+g You can control it ___ your voice. | with | by the, from | control with your voice.
+g It is ___ enough to carry in your pocket. | small | smaller, smallest | small enough to.
+g In my opinion, it ___ worth the price. | is | are, be | it + is.
+g Users ___ need to charge it every week. | won't | doesn't will, aren't | will not = won't.
+g It ___ light up when someone rings the bell. | will | wills, does | will + verb.
+g The battery ___ for three days. | lasts | last, lasting | it + lasts.
+T The Finder Band | product page
+> On the top floor of the Tech Tower, Leo and Noor find a screen with a product page. It is their final test.
+> THE FINDER BAND – never lose anything again!
+> What is it? A soft, waterproof band that you wear on your wrist. It weighs only 30 grams.
+> What does it do? Put tiny stickers on your keys, your bag and your water bottle. When you lose one, say 'Find my keys!' and the band will point to them and beep.
+> Battery: it recharges in the sun and lasts for a week.
+> Price: 25 dollars.
+> Our opinion: The Finder Band is simple, portable and clever. It won't make you tidier, but it will save you a lot of time.
+> Under the page, the last piece of Professor Quill's map is glowing. The Tech Tower is complete!
+q What is the Finder Band? | a waterproof band you wear on your wrist | a robot, a phone | a soft, waterproof band that you wear on your wrist
+q How heavy is it? | 30 grams | 300 grams, 3 kilograms | It weighs only 30 grams.
+q How do you use it to find your keys? | You say 'Find my keys!' and it points and beeps. | You shake it., You open an app. | say 'Find my keys!'
+q How does it recharge? | in the sun | with a cable, with batteries | it recharges in the sun
+q What will it not do? | make you tidier | save you time, find your bag | It won't make you tidier
+q What do Leo and Noor find under the page? | the last piece of the map | a gadget, a robot | the last piece of Professor Quill's map
+t The band needs a new battery every day. | F | It lasts for a week.
+t The product page ends with an opinion. | T | Our opinion: ...
+t The page uses will to say what the band will do for the user. | T | it will save you a lot of time
+o It has a waterproof screen.
+o It will help you find your keys.
+o In my opinion, every family needs one.
+o The battery lasts for a week.
+s waterproof | waterprof, waterpruf
+s portable | portabel, portible
+s feature | feture, featur
+s recharge | richarge, recharje
+s review | reveiw, reviw
+P Invent a gadget of the future and write its product page. Say what it is, what it does, one or two features, the battery or price, and your opinion. Use the present simple and will. | visitors to the top of the Tech Tower | to make them want your gadget | 5-8 | 55
+p says what the gadget is | it is; it's; a small; a band; a machine; a device; a robot; a pen; a bag
+p uses the present simple for facts | \\b(has|weighs|lasts|costs|uses|works|comes)\\b
+p says what it will do for the user | \\b(will|won.t|'ll)\\b
+p gives a feature, battery or price | battery; price; dollars; costs; waterproof; portable; screen; sensor; voice
+p gives an opinion | in my opinion; i think; our opinion; i believe; best
+M THE HOMEWORK HELPER PEN. It is a pen that reads your handwriting. It has a tiny camera and a speaker. When you make a spelling mistake, it will vibrate gently. The battery lasts for a month and it costs 15 dollars. In my opinion, it is the best pen for students, because it will help you learn from your mistakes.
+""")),
 ]
