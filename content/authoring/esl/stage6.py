@@ -1677,6 +1677,7 @@ A How I got my job | On Work Street in the Future City, three people tell Noor a
 a Paula: I'm a firefighter. When I was a child, I was afraid of fire. Then a firefighter came to our school and showed us how to stay safe. I was fascinated by her calm voice. I trained for two years and passed some very hard physical tests.
 a Jun: I'm a zookeeper. I've always been keen on animals. At sixteen I worked at the zoo every Saturday, cleaning the cages. That experience helped me get the job after I finished my qualification in animal care.
 a Rosa: I'm a web designer. I wasn't very good at art at school, but I was really interested in computers. I made websites for my friends for free, and one day a company saw my work and offered me a job.
+a Leo: So all three of you started with something you were interested in. That's our clue: start with what you love.
 l What was Paula afraid of as a child? | fire | heights, animals | When I was a child, I was afraid of fire.
 l Who made Paula want to be a firefighter? | a firefighter who visited her school | her father, a teacher | a firefighter came to our school
 l What did Jun do at the zoo when he was sixteen? | cleaned the cages every Saturday | fed the lions, sold tickets | I worked at the zoo every Saturday, cleaning the cages.
@@ -1926,11 +1927,11 @@ s magician | magicion, magishan
 s explore | explor, exploor
 s discover | dicover, discoverr
 s verse | vurse, verce
-P Write two or three more pairs of lines for the poem. Use 'You could be a ... and ...' or 'You could + verb'. Try to make the last words of each pair rhyme. | visitors who read the gold door | to add your own ideas of future jobs | 4-6 | 30
+P Write two or three more pairs of lines for the poem. Use 'You could be a ... and ...' or 'You could + verb'. Try to make the last words of each pair rhyme. | visitors who read the gold door | to add your own ideas of future jobs | 4-8 | 30
 p uses could | \\bcould\\b
 p names at least one job | doctor; pilot; chef; teacher; vet; engineer; scientist; artist; singer; dancer; astronaut; gardener; firefighter; builder; nurse; explorer; inventor; coder; driver
 p says what the person could do | and \\w+; heal; build; cook; fly; teach; help; save; grow; find; make; explore
-M You could be a chef and cook for a king, Or a singer whose songs make the whole city sing. You could be a scientist who studies the stars, Or an engineer building quiet electric cars.
+M You could be a chef and cook for a king. You could be a singer and make the whole city sing. You could be a scientist who studies the stars. You could be an engineer building quiet electric cars.
 
 L 6.6 | Apply for the job | Write a short letter applying for a job, using the language of the unit.
 W application | a letter or form to ask for a job | 📄
