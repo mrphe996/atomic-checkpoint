@@ -356,3 +356,35 @@ def bread():
     return svg(320, 240, f'''<g data-p="dough" data-o="50% 100%"><path d="M50 170 C40 70 280 70 270 170 Z" fill="#E9B872" {SW}/>
       <path d="M100 120 q20 -14 40 0 M170 112 q20 -14 40 0" fill="none" stroke="#B9813F" stroke-width="4" stroke-linecap="round"/></g>
       <path d="M40 160 L280 160 L262 228 L58 228 Z" fill="#8A94A6" {SW}/>''')
+
+
+# ---------- organs and animal life cycles (Stage 3 Unit 4) ----------
+def organs():
+    """a child's body outline with brain, lungs, heart and stomach (parts oB, oL, oH, oS) and labels lB, lL, lH, lS"""
+    lab = lambda p, y, x2, t: f'<g data-p="{p}"><path d="M{x2} {y} H340" stroke="#8A94A6" stroke-width="2" stroke-dasharray="4 4"/>{label(348, y + 7, t, size=22, anchor="start")}</g>'
+    return svg(480, 500, f'''<path d="M120 480 L128 200 C128 162 180 150 230 150 C280 150 332 162 332 200 L340 480 Z" fill="#E8F0FF" {SW}/>
+      <rect x="208" y="118" width="44" height="40" fill="{SKIN}" {SW}/><circle cx="230" cy="72" r="56" fill="{SKIN}" {SW}/>
+      <g data-p="oB" data-o="50% 50%"><path d="M190 64 C186 30 274 30 270 64 C276 84 186 86 190 64 Z" fill="#F4A7B9" {SW}/><path d="M230 36 V80 M206 52 q10 8 0 16 M254 52 q-10 8 0 16" fill="none" stroke="{INK}" stroke-width="2"/></g>
+      <g data-p="oL" data-o="50% 10%"><path d="M214 216 C192 196 156 206 152 256 C148 310 168 330 214 318 Z" fill="{LUNG}" {SW}/><path d="M246 216 C268 196 304 206 308 256 C312 310 292 330 246 318 Z" fill="{LUNG}" {SW}/></g>
+      <g data-p="oH" data-o="50% 50%"><path d="M236 300 C214 286 204 266 214 256 C222 248 232 252 236 260 C240 252 250 248 258 256 C268 266 258 286 236 300 Z" fill="{RED}" {SW}/></g>
+      <g data-p="oS" data-o="50% 50%"><path d="M220 360 C190 360 186 400 214 410 C248 420 276 398 266 368 C258 346 238 352 236 362 Z" fill="#F2B880" {SW}/></g>
+      {lab("lB", 58, 272, "brain")}{lab("lL", 236, 310, "lungs")}{lab("lH", 280, 262, "heart")}{lab("lS", 384, 270, "stomach")}''')
+
+
+def cycle4(items, names):
+    """four stages in a ring (top, right, bottom, left) with arrows; nodes c0…c3 and arrows k0…k3"""
+    pos = ((240, 70), (400, 200), (240, 330), (80, 200))
+    nodes = "".join(f'<g data-p="c{i}" data-o="50% 50%"><text x="{x}" y="{y + 24}" font-size="70" text-anchor="middle">{e}</text>{label(x, y + 62, n, size=19)}</g>' for i, ((x, y), e, n) in enumerate(zip(pos, items, names)))
+    arcs = (("M300 80 Q380 100 395 140"), ("M395 270 Q380 320 300 335"), ("M180 335 Q100 320 85 270"), ("M85 140 Q100 90 180 75"))
+    arr = "".join(f'<path data-p="k{i}" d="{d}" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round" marker-end="url(#ahc4)"/>' for i, d in enumerate(arcs))
+    return svg(480, 420, f'<defs><marker id="ahc4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="{INK}"/></marker></defs>{nodes}{arr}')
+
+
+def go_cycle(art_id, words, **k):
+    """each stage appears as its word is said, then its arrow draws on"""
+    from maths_video.prim import SHOW, DRAW
+    a = []
+    for i, w in enumerate(words):
+        a.append(SHOW(art_id, f"c{i}", on=w, pt=True, **k))
+        if i: a.append(DRAW(art_id, f"k{i - 1}", 0.5, on=w, **k))
+    return a
