@@ -96,6 +96,34 @@ def pond():
 HOP = [{"transform": "translate(0,0)"}, {"transform": "translate(90px,-90px)", "offset": .5}, {"transform": "translate(170px,-95px)"}]
 
 
+def growth(items, names=None):
+    """things in a row, each one bigger (parts g0, g1…) with arrows between (k0, k1…); names under them (n0, n1…)"""
+    n = len(items)
+    xs = [480 * (i + 0.5) / n for i in range(n)]
+    out = ""
+    for i, (x, e) in enumerate(zip(xs, items)):
+        sz = (64 + 44 * i / max(n - 1, 1)) * min(1, 3 / n)
+        out += f'<g data-p="g{i}" data-o="50% 100%"><text x="{x:.0f}" y="200" font-size="{sz:.0f}" text-anchor="middle">{e}</text></g>'
+        if names:
+            out += f'<g data-p="n{i}">{label(x, 245, names[i], size=22)}</g>'
+        if i:
+            x0 = xs[i - 1] + 26
+            x1 = x - 34
+            out += f'<path data-p="k{i - 1}" d="M{x0:.0f} 165 L{x1:.0f} 165 M{x1 - 10:.0f} 157 L{x1:.0f} 165 L{x1 - 10:.0f} 173" stroke="{INK}" stroke-width="4" stroke-linecap="round" fill="none"/>'
+    return svgv("0 50 480 220", out)
+
+
+def grow_on(art_id, n, words, **k):
+    """each stage appears on its word; its arrow draws on first"""
+    from maths_video.prim import SHOW, DRAW, HIDE
+    acts = [HIDE(art_id, [f"g{i}" for i in range(n)] + [f"n{i}" for i in range(n)] + [f"k{i}" for i in range(n - 1)])]
+    for i, w in enumerate(words):
+        if i:
+            acts.append(DRAW(art_id, f"k{i - 1}", 0.5, on=w, **k))
+        acts.append(SHOW(art_id, [f"g{i}", f"n{i}"], on=w, pt=True, **k))
+    return acts
+
+
 if __name__ == "__main__":   # self-check: every item lands inside its box
     its, bins = [("🐶", 0), ("🪨", 1), ("🌳", 0), ("🧸", 1), ("🐦", 0)], ["alive", "not alive"]
     for a, (x, (_, b)) in zip(sort_go("s", its, bins), zip(_items_x(5), its)):
