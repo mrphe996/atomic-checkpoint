@@ -1,0 +1,64 @@
+# Renders Camday lesson videos in parallel. Lives only on the throw-away branch `mv-render` (with mv-jobs/), never on main/staging.
+# Each job renders a few lessons and pushes its outputs as a parentless commit to refs/heads/mv-out-<batch>;
+# the Supabase function mv-pull copies the mp4s from that commit into the video storage.
+name: mv-render
+on:
+  push:
+    branches: [mv-render]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      batches: ${{ steps.b.outputs.batches }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: mv-jobs/jobs.txt, sparse-checkout-cone-mode: false }
+      - id: b
+        run: echo "batches=$(python3 -c "import json;n=sum(1 for l in open('mv-jobs/jobs.txt') if l.strip());print(json.dumps(list(range((n+2)//3))))")" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: ${{ fromJson(needs.plan.outputs.batches) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: 'blob:none', sparse-checkout: "/*\n!/mv-jobs/\n/mv-jobs/jobs.txt\n!/web/media/mv/**/*.jpg", sparse-checkout-cone-mode: false }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji fonts-dejavu-core >/dev/null
+          pip install -q numpy pillow playwright==1.63.0 && python3 -m playwright install --with-deps chromium >/dev/null
+      - name: render
+        run: |
+          sed -n "$(( ${{ matrix.batch }} * 3 + 1 )),$(( ${{ matrix.batch }} * 3 + 3 ))p" mv-jobs/jobs.txt > mine.txt; cat mine.txt
+          # fetch only this batch's audio
+          git sparse-checkout add $(awk '{print "/mv-jobs/a/" $1 "_" $3 "/"}' mine.txt)
+          one() {
+            set -- $1 $2 $3; d=/tmp/mv/$1_$3; mkdir -p $d; a=mv-jobs/a/$1_$3
+            if [ -e $a/whole.mp3 ]; then python3 tools/maths_video/build.py audio1 $1 $2 $3 file://$PWD/$a/whole.mp3 || return 1
+            else cp $a/p*.mp3 $d/; fi
+            python3 tools/maths_video/build.py render $1 $2 $3
+          }
+          export -f one
+          cat mine.txt | xargs -P 3 -I{} bash -c 'one {} || echo "FAILED {}"' 2>&1 | tee out.txt
+      - name: push outputs
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          idx = json.load(open("web/media/mv/index.json")); os.makedirs("mv-entries", exist_ok=True)
+          for l in open("mine.txt"):
+              st, un, sec = l.split(); st = int(st); key = f"sc{st % 100}" if st > 100 else str(st)
+              e = idx.get(key, {}).get(sec)
+              if e and os.path.exists("web/" + e["src"]):
+                  json.dump({"key": key, "sec": sec, "entry": e}, open(f"mv-entries/{st}_{sec}.json", "w"), ensure_ascii=False)
+          EOF
+          ls mv-entries
+          export GIT_INDEX_FILE=$(mktemp -u)
+          files=$(python3 -c "import json,glob;[print('web/'+json.load(open(f))['entry'][k]) for f in glob.glob('mv-entries/*.json') for k in ('src','poster','srt')]")
+          [ -n "$files" ] || exit 1
+          git add -f mv-entries $files
+          git -c user.name=mv-render -c user.email=mv@camday.invalid commit-tree "$(git write-tree)" -m "Rendered lesson videos (batch ${{ matrix.batch }})" > sha
+          git push -f origin "$(cat sha):refs/heads/mv-out-${{ matrix.batch }}"
