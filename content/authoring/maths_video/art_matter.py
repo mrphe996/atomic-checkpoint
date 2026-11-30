@@ -293,3 +293,53 @@ def containers():
 def fill(art_id, p, dur=1.5, **k):
     from maths_video.prim import PA
     return PA(art_id, p, [{"transform": "scaleY(0)"}, {"transform": "scaleY(1)"}], dur, fill="both", **k)
+
+
+# ---------- separating mixtures: sieve, filter, magnet (Stage 3 Unit 2) ----------
+def sieve():
+    """a sieve over a bowl: small bits fall through (pF0…pF5), big pebbles (`big`) stay; the sieve (`sv`) shakes"""
+    big = "".join(f'<circle cx="{x}" cy="{y}" r="16" fill="#9A8F84" {SW}/>' for x, y in ((180, 104), (230, 96), (280, 106), (210, 120), (255, 122)))
+    holes = "".join(f'<circle cx="{x}" cy="136" r="3" fill="{INK}"/>' for x in range(150, 330, 18))
+    falls = "".join(f'<path data-p="pF{i}" d="M{x} 140 L{x + (i % 2) * 6 - 3} 280" fill="none"/>' for i, x in enumerate(range(170, 320, 26)))
+    return svgv("0 40 480 300", f'''<path d="M120 270 Q120 320 240 320 Q360 320 360 270 Z" fill="#E9D7A8" {SW}/>
+      <g data-p="pile"><path d="M170 296 Q240 270 310 296 Z" fill="#E6C98A"/></g>{falls}
+      <g data-p="sv"><path d="M130 130 L350 130 Q330 170 240 170 Q150 170 130 130 Z" fill="#C9D2DE" fill-opacity=".6" {SW}/>{holes}<g data-p="big">{big}</g>
+        <path d="M350 130 L440 110" stroke="{INK}" stroke-width="10" stroke-linecap="round"/></g>''')
+
+
+def shake(art_id, **k):
+    from maths_video.prim import PA, FLOW, SHOW
+    return [PA(art_id, "sv", [{"transform": "translateX(-8px)"}, {"transform": "translateX(8px)"}], 0.2, rep=14, dir="alternate", fill="none", nopoint=True, **k)] + \
+           [FLOW(art_id, f"pF{i}", n=3, color="#E6C98A", lap=1.2, fade=True, rep=3, r=5, nopoint=True, **k) for i in range(6)] + [SHOW(art_id, "pile", dur=2.5, **k)]
+
+
+def funnel():
+    """a funnel with filter paper over a jar: muddy water (`mud`) stays in the paper, clean drops fall (pDrip) and the jar fills (`clean`)"""
+    return svgv("0 0 480 360", f'''<path d="M170 210 L170 330 Q170 344 184 344 L296 344 Q310 344 310 330 L310 210" fill="none" {SW}/>
+      <g data-p="clean" data-o="50% 100%"><rect x="173" y="270" width="134" height="71" fill="#CFE6FB"/></g>
+      <path d="M140 40 L340 40 L254 170 L254 220 L226 220 L226 170 Z" fill="#fff" fill-opacity=".7" {SW}/>
+      <path d="M156 50 L324 50 L246 168 L234 168 Z" fill="#F6F1E6" stroke="#B9AFA0" stroke-width="3"/>
+      <g data-p="mud" data-o="50% 100%"><path d="M180 70 L300 70 L246 150 L234 150 Z" fill="#8B6B4E"/></g>
+      <path data-p="pDrip" d="M240 222 L240 300" fill="none"/>
+      <g data-p="lP">{label(380, 100, "filter paper", size=19, anchor="start")}</g>''')
+
+
+def drip(art_id, **k):
+    from maths_video.prim import PA, FLOW
+    return [FLOW(art_id, "pDrip", n=2, color="#7FB8F0", lap=0.9, fade=True, rep="end", r=7, shape="sq", nopoint=True, **k),
+            PA(art_id, "clean", [{"transform": "scaleY(0)"}, {"transform": "scaleY(1)"}], 4, fill="both", **k)]
+
+
+def magnet_sand():
+    """sand with grey iron bits (`iron`); a magnet (`mg`) swoops over and the iron jumps up to it"""
+    import random
+    random.seed(9)
+    sand = "".join(f'<circle cx="{random.randint(90, 390)}" cy="{random.randint(250, 300)}" r="5" fill="#E6C98A"/>' for _ in range(90))
+    iron = "".join(f'<rect x="{x}" y="{y - 4}" width="18" height="9" rx="2" fill="#2E3238"/>' for x, y in ((120, 270), (170, 285), (230, 262), (290, 280), (340, 266), (200, 292), (260, 290), (320, 296)))
+    return svgv("0 0 480 330", f'''<path d="M60 310 Q240 220 420 310 Z" fill="#F2DDA4" {SW}/>{sand}<g data-p="iron">{iron}</g>
+      <g data-p="mg"><text x="240" y="110" font-size="90" text-anchor="middle">🧲</text></g>''')
+
+
+def lift_iron(art_id, **k):
+    from maths_video.prim import PA
+    return [PA(art_id, "iron", [{"transform": "translateY(0)"}, {"transform": "translateY(-135px) scaleX(.35)"}], 0.9, fill="both", ease="ease-in", **k)]
