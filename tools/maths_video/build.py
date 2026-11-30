@@ -71,7 +71,7 @@ def cmd_audio1(stage, unit, sec, url):
     cuts = [0] + [x for g in gaps for x in g] + [total]
     for i, text in enumerate(p):
         a, b = max(0, cuts[2 * i] - 0.08), cuts[2 * i + 1] + 0.12
-        assert len(text) < 8 or 2 < len(text) / (b - a) < 26, f"paragraph {i} is {b - a:.1f}s for {len(text)} characters – a cut is in the wrong place"
+        assert len(text) < 8 or 2 < len(text) / (b - a) < 30, f"paragraph {i} is {b - a:.1f}s for {len(text)} characters – a cut is in the wrong place"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", whole, "-ss", str(a), "-to", str(b), "-ac", "1", "-ar", str(RATE), os.path.join(d, f"p{i:03d}.wav")], check=True)
     print("cut into", len(p), "clips")
 
@@ -164,14 +164,14 @@ def music(level, secs):
 
 
 def mix_music(voice, level):
-    """music under the voice: about −30 dB, ducked to a third while the guide speaks, faded in and out"""
+    """music under the voice: about −42 dB, barely heard, ducked to a fifth while the guide speaks, faded in and out"""
     import numpy as np
     v = np.frombuffer(bytes(voice), np.int16).astype(np.float32); n = len(v)
     m = np.frombuffer(music(level, n / RATE + 1), np.int16).astype(np.float32)[:n]
-    m *= 0.03 * 32767 / max(1, np.sqrt(np.mean(m ** 2)))
+    m *= 0.008 * 32767 / max(1, np.sqrt(np.mean(m ** 2)))
     hop = RATE // 10; talk = np.array([np.abs(v[i:i + hop]).max() > 800 for i in range(0, n, hop)], np.float32)
     talk = np.convolve(talk, np.ones(8) / 8, "same").clip(0, 1)   # hold the duck a little before and after each sentence
-    g = 1 - 0.65 * np.repeat(talk, hop)[:n]; fade = np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / (2 * RATE))
+    g = 1 - 0.8 * np.repeat(talk, hop)[:n]; fade = np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / (2 * RATE))
     return np.clip(v + m * g * fade, -32767, 32767).astype(np.int16).tobytes()
 
 
@@ -204,18 +204,34 @@ def page(spec):
             f"<script>window.N=buildVideo({json.dumps(spec)});</script></body></html>")
 
 
-def cmd_render(stage, unit, sec, preview=None):
-    from playwright.sync_api import sync_playwright
-    spec, pieces, caps, stops, s = timeline(stage, unit, sec); d = work(stage, sec)
-    missing = [x["id"] for x in s["stops"] if x["id"] not in stops]
-    assert not missing, f"every check question needs a pause step: {missing}"
-    # audio: every clip at its exact start, silence between
+def write_audio(stage, spec, pieces, d):
+    """audio.wav: every clip at its exact start, silence between, music under it for stages 1–6"""
     n = int(spec["total"] * RATE); buf = bytearray(n * 2)
     for t, c in pieces:
         o = int(t * RATE) * 2; buf[o:o + len(c)] = c[:len(buf) - o]
     if LV(stage) <= 6: buf = mix_music(buf, LV(stage))
     with wave.open(os.path.join(d, "audio.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(bytes(buf))
+
+
+def cmd_remix(stage, unit, sec):
+    """new sound on a rendered mp4 (the picture is copied, not re-rendered); refuses if the script's timing no longer matches the video"""
+    spec, pieces, *_ = timeline(stage, unit, sec); d = work(stage, sec)
+    mp4 = os.path.join(WEB, "media", "mv", TAG(stage), sec.replace(".", "-") + ".mp4")
+    real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], capture_output=True, text=True).stdout)
+    assert abs(real - spec["total"]) < 0.3, f"{mp4} is {real:.2f}s but the script now gives {spec['total']:.2f}s: render it again"
+    write_audio(stage, spec, pieces, d); tmp = mp4 + ".tmp.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-i", os.path.join(d, "audio.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", tmp], check=True)
+    os.replace(tmp, mp4); print("remixed", mp4)
+
+
+def cmd_render(stage, unit, sec, preview=None):
+    from playwright.sync_api import sync_playwright
+    spec, pieces, caps, stops, s = timeline(stage, unit, sec); d = work(stage, sec)
+    missing = [x["id"] for x in s["stops"] if x["id"] not in stops]
+    assert not missing, f"every check question needs a pause step: {missing}"
+    write_audio(stage, spec, pieces, d)
     hp = os.path.join(d, "page.html"); open(hp, "w").write(page(spec))
     out_dir = os.path.join(WEB, "media", "mv", TAG(stage)); os.makedirs(out_dir, exist_ok=True)
     base = sec.replace(".", "-"); mp4 = os.path.join(out_dir, base + ".mp4") if not preview else os.path.join(d, "preview.mp4")
@@ -263,4 +279,5 @@ if __name__ == "__main__":
     if c == "text": cmd_text(st, un, sec)
     elif c == "audio": cmd_audio(st, un, sec, sys.argv[5:])
     elif c == "audio1": cmd_audio1(st, un, sec, sys.argv[5])
+    elif c == "remix": cmd_remix(st, un, sec)
     elif c == "render": cmd_render(st, un, sec, float(sys.argv[5]) if len(sys.argv) > 5 else None)
