@@ -138544,271 +138544,331 @@
    "burned": true
   },
   "2.1": {
-   "src": "media/mv/sc6/2-1.mp4",
+   "src": "media/mv/sc6/2-1.mp4?v=13759935",
    "poster": "media/mv/sc6/2-1_poster.jpg",
    "srt": "media/mv/sc6/2-1.srt",
-   "dur": 166.32,
+   "dur": 220.72,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.61,
+     2.5,
      "I'm Pip."
     ],
     [
-     3.31,
+     3.16,
      "Stage 6 Science."
     ],
     [
-     4.71,
+     4.48,
      "Lesson 2.1: Properties of substances."
     ],
     [
-     8.74,
+     8.34,
      "On a hot day, Leah holds a chocolate bar."
     ],
     [
-     11.85,
+     11.47,
      "Soon it's melting all over her fingers!"
     ],
     [
-     14.81,
+     14.44,
      "But the ice cubes in her drink are melting too."
     ],
     [
-     18.93,
+     18.58,
      "Do all substances melt at the same temperature?"
     ],
     [
-     22.57,
+     22.32,
      "Let's find out."
     ],
     [
-     24.29,
+     24.06,
      "Let's remember."
     ],
     [
-     25.5,
+     25.24,
      "Bacteria, fungi and viruses can cause diseases."
     ],
     [
-     29.85,
+     29.5,
      "Quick question."
     ],
     [
-     31.0,
+     30.62,
      "Which is the smallest?"
     ],
     [
-     36.24,
+     35.81,
      "A virus!"
     ],
     [
-     37.79,
+     37.62,
+     "Everything is made of tiny particles."
+    ],
+    [
+     40.39,
+     "In a solid, they are packed tightly together."
+    ],
+    [
+     43.75,
+     "They can only wiggle on the spot."
+    ],
+    [
+     46.76,
+     "Heat the solid, and the particles wiggle faster and faster."
+    ],
+    [
+     51.43,
+     "At last they break free, and slide past each other."
+    ],
+    [
+     55.46,
+     "The solid has melted into a liquid."
+    ],
+    [
+     58.78,
+     "Heat it more, and the particles fly apart, in every direction."
+    ],
+    [
+     63.07,
+     "Now it is a gas."
+    ],
+    [
+     64.73,
      "The temperature at which a solid melts is its melting point."
     ],
     [
-     42.51,
+     69.45,
+     "Every substance has its own."
+    ],
+    [
+     71.66,
      "Ice melts at zero degrees Celsius."
     ],
     [
-     45.18,
+     74.89,
      "Chocolate melts at about thirty-four degrees."
     ],
     [
-     48.71,
-     "Candle wax melts at about sixty."
+     78.44,
+     "That's why it melts in your hand!"
     ],
     [
-     51.78,
-     "Keep heating a liquid, and big bubbles of gas form all through it."
+     81.04,
+     "Candle wax melts at about sixty degrees."
     ],
     [
-     56.89,
-     "It boils."
+     84.74,
+     "Keep heating a liquid, and big bubbles of gas form all through it, and rise to the top."
     ],
     [
-     57.59,
+     91.02,
+     "The liquid is boiling."
+    ],
+    [
+     92.61,
      "The temperature where it boils is its boiling point."
     ],
     [
-     62.17,
+     96.92,
      "Your turn."
     ],
     [
-     62.96,
+     97.69,
      "At what temperature does pure water boil?"
     ],
     [
-     66.23,
+     100.86,
      "Pause the video and choose."
     ],
     [
-     69.78,
+     104.35,
      "One hundred degrees Celsius!"
     ],
     [
-     72.69,
+     106.56,
+     "At sea level, pure water always boils at one hundred degrees."
+    ],
+    [
+     111.92,
      "Watch me read a thermometer in a pan of water."
     ],
     [
-     76.33,
+     115.47,
      "Twenty degrees."
     ],
     [
-     77.51,
+     116.63,
      "Forty."
     ],
     [
-     77.99,
+     117.09,
      "Eighty."
     ],
     [
-     78.54,
-     "A hundred, and bubbling!"
+     117.63,
+     "One hundred, and bubbling!"
     ],
     [
-     80.44,
-     "The temperature stays at one hundred while it boils."
+     120.18,
+     "Now I keep heating, but the temperature stays at one hundred."
     ],
     [
-     85.09,
+     124.77,
+     "The extra heat turns the water into steam."
+    ],
+    [
+     128.48,
      "Let's think together."
     ],
     [
-     86.68,
+     130.11,
      "A puddle dries on a warm day, but it never bubbles."
     ],
     [
-     90.55,
+     134.06,
      "Is that boiling?"
     ],
     [
-     91.76,
+     135.3,
      "Think with me."
     ],
     [
-     96.37,
+     139.94,
      "No!"
     ],
     [
-     96.64,
+     140.18,
      "It's evaporation."
     ],
     [
-     98.72,
+     141.51,
+     "Only the particles at the top of the puddle escape, slowly, into the air."
+    ],
+    [
+     147.79,
      "Your turn."
     ],
     [
-     99.53,
+     148.55,
      "How is evaporation different from boiling?"
     ],
     [
-     102.91,
+     151.76,
      "Pause the video and choose."
     ],
     [
-     106.49,
-     "Evaporation happens at the surface, at any temperature."
+     155.22,
+     "Evaporation happens only at the surface, at any temperature."
     ],
     [
-     110.65,
+     159.89,
      "Boiling happens all through the liquid, at the boiling point."
     ],
     [
-     115.82,
+     165.18,
      "Kiko said: all solids melt at zero degrees, like ice."
     ],
     [
-     119.71,
+     169.13,
      "Can you spot the mistake?"
     ],
     [
-     125.1,
+     174.55,
      "Each substance has its own melting point."
     ],
     [
-     128.25,
+     177.91,
      "Iron melts at about fifteen hundred degrees!"
     ],
     [
-     132.17,
-     "Engineers choose materials with high melting points for engines, so they don't melt when they get hot."
+     182.06,
+     "Engineers choose materials with high melting points for engines and cooking pans, so they don't melt when they get hot."
     ],
     [
-     140.91,
-     "So the sunshine was warmer than thirty-four degrees: chocolate's melting point."
+     191.49,
+     "So the sunshine made the chocolate warmer than thirty-four degrees: its melting point."
     ],
     [
-     146.97,
+     197.24,
      "Sticky fingers!"
     ],
     [
-     148.67,
+     198.8,
      "Let's remember."
     ],
     [
-     149.89,
+     199.94,
      "Every substance has its own melting point and boiling point."
     ],
     [
-     155.33,
+     205.05,
      "Pure water boils at one hundred degrees Celsius."
     ],
     [
-     159.7,
+     209.52,
+     "Evaporation happens at the surface, at any temperature."
+    ],
+    [
+     214.25,
      "Well done, shining star! Now practise lesson 2.1 on Camday."
     ]
    ],
    "times": {
-    "v21a": 68.73,
-    "v21b": 105.44
+    "v21a": 103.3,
+    "v21b": 154.17
    },
    "chapters": [
     [
-     8.49,
+     8.09,
      "Melting chocolate"
     ],
     [
-     24.04,
+     23.81,
      "Diseases"
     ],
     [
-     37.54,
+     37.37,
+     "Particles on the move"
+    ],
+    [
+     64.47,
      "Melting point"
     ],
     [
-     51.53,
+     84.49,
      "Boiling point"
     ],
     [
-     72.44,
+     111.67,
      "Watch me"
     ],
     [
-     84.84,
+     128.23,
      "Together"
     ],
     [
-     98.47,
+     147.54,
      "Your turn"
     ],
     [
-     115.57,
+     164.93,
      "Spot the mistake"
     ],
     [
-     131.93,
+     181.81,
      "In real life"
     ],
     [
-     140.66,
+     191.24,
      "Back to Leah"
     ],
     [
-     148.42,
+     198.55,
      "Remember"
     ]
    ],
@@ -139616,566 +139676,10 @@
    "burned": true
   },
   "2.2": {
-   "src": "media/mv/sc6/2-2.mp4",
+   "src": "media/mv/sc6/2-2.mp4?v=11379621",
    "poster": "media/mv/sc6/2-2_poster.jpg",
    "srt": "media/mv/sc6/2-2.srt",
-   "dur": 165.52,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.62,
-     "I'm Pip."
-    ],
-    [
-     3.33,
-     "Stage 6 Science."
-    ],
-    [
-     4.73,
-     "Lesson 2.2: Thermal and electrical conductors."
-    ],
-    [
-     9.58,
-     "Jun leaves a metal spoon in his hot soup."
-    ],
-    [
-     12.66,
-     "A minute later, he grabs the handle."
-    ],
-    [
-     15.36,
-     "Ouch!"
-    ],
-    [
-     15.74,
-     "It's hot!"
-    ],
-    [
-     16.96,
-     "How did the heat get to the handle?"
-    ],
-    [
-     19.49,
-     "Let's find out."
-    ],
-    [
-     21.12,
-     "Let's remember."
-    ],
-    [
-     22.26,
-     "Every substance has its own melting and boiling point."
-    ],
-    [
-     26.92,
-     "Quick question."
-    ],
-    [
-     28.09,
-     "At what temperature does pure water boil?"
-    ],
-    [
-     34.82,
-     "100 degrees Celsius!"
-    ],
-    [
-     37.58,
-     "At the hot end, the particles vibrate faster."
-    ],
-    [
-     41.18,
-     "They bump into their neighbours, and pass the energy along."
-    ],
-    [
-     45.89,
-     "Step by step, heat moves through the material."
-    ],
-    [
-     49.56,
-     "This is conduction."
-    ],
-    [
-     51.62,
-     "Metals let heat through easily."
-    ],
-    [
-     54.15,
-     "They are thermal conductors."
-    ],
-    [
-     56.44,
-     "Wood, plastic and wool don't."
-    ],
-    [
-     58.8,
-     "They are thermal insulators."
-    ],
-    [
-     61.64,
-     "Your turn."
-    ],
-    [
-     62.39,
-     "Why is a saucepan handle made of plastic, not metal?"
-    ],
-    [
-     66.32,
-     "Pause the video and choose."
-    ],
-    [
-     69.75,
-     "Plastic is a thermal insulator, so the handle stays cool!"
-    ],
-    [
-     74.33,
-     "Electricity flows through some materials too."
-    ],
-    [
-     77.81,
-     "Put each material in a gap in a circuit."
-    ],
-    [
-     80.91,
-     "If the lamp lights, the material is an electrical conductor."
-    ],
-    [
-     86.1,
-     "Watch me test."
-    ],
-    [
-     87.19,
-     "A steel paper clip: the lamp lights!"
-    ],
-    [
-     89.98,
-     "A wooden lolly stick: dark."
-    ],
-    [
-     92.08,
-     "A plastic ruler: dark."
-    ],
-    [
-     94.34,
-     "Let's think together."
-    ],
-    [
-     96.0,
-     "Why are electric wires coated in plastic?"
-    ],
-    [
-     99.26,
-     "Think with me."
-    ],
-    [
-     103.92,
-     "Plastic is an electrical insulator."
-    ],
-    [
-     106.54,
-     "It keeps us safe!"
-    ],
-    [
-     108.37,
-     "Your turn."
-    ],
-    [
-     109.11,
-     "Which will make the lamp light: a copper wire, or a rubber band?"
-    ],
-    [
-     113.86,
-     "Pause the video and choose."
-    ],
-    [
-     117.27,
-     "The copper wire!"
-    ],
-    [
-     118.52,
-     "Copper is a metal, so it conducts."
-    ],
-    [
-     121.71,
-     "Kiko said: a woolly jumper makes heat, that's why it's warm."
-    ],
-    [
-     126.27,
-     "Can you spot the mistake?"
-    ],
-    [
-     131.71,
-     "Wool is an insulator."
-    ],
-    [
-     133.23,
-     "It stops your body's heat escaping!"
-    ],
-    [
-     136.32,
-     "Cool boxes and flasks use insulators to keep food cold, or drinks hot."
-    ],
-    [
-     142.0,
-     "So the metal spoon conducted heat from the soup to the handle."
-    ],
-    [
-     146.85,
-     "Next time, Jun uses a wooden spoon!"
-    ],
-    [
-     150.13,
-     "Let's remember."
-    ],
-    [
-     151.29,
-     "Metals are good thermal and electrical conductors."
-    ],
-    [
-     155.68,
-     "Plastic, wood and wool are insulators."
-    ],
-    [
-     158.98,
-     "Well done, shining star! Now practise lesson 2.2 on Camday."
-    ]
-   ],
-   "times": {
-    "v22a": 68.7,
-    "v22b": 116.22
-   },
-   "chapters": [
-    [
-     9.33,
-     "Hot spoon"
-    ],
-    [
-     20.87,
-     "Boiling"
-    ],
-    [
-     37.33,
-     "Conduction"
-    ],
-    [
-     61.39,
-     "Your turn"
-    ],
-    [
-     74.08,
-     "Electrical conductors"
-    ],
-    [
-     85.85,
-     "Watch me"
-    ],
-    [
-     94.09,
-     "Together"
-    ],
-    [
-     108.12,
-     "One more"
-    ],
-    [
-     121.46,
-     "Spot the mistake"
-    ],
-    [
-     136.06,
-     "In real life"
-    ],
-    [
-     141.75,
-     "Back to Jun"
-    ],
-    [
-     149.88,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "2.3": {
-   "src": "media/mv/sc6/2-3.mp4",
-   "poster": "media/mv/sc6/2-3_poster.jpg",
-   "srt": "media/mv/sc6/2-3.srt",
-   "dur": 162.24,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.63,
-     "I'm Pip."
-    ],
-    [
-     3.34,
-     "Stage 6 Science."
-    ],
-    [
-     4.76,
-     "Lesson 2.3: Reversible changes."
-    ],
-    [
-     8.3,
-     "At the beach, Sami splashes and gets a mouthful of sea water."
-    ],
-    [
-     12.77,
-     "Yuck, salty!"
-    ],
-    [
-     13.65,
-     "But he can't see any salt in it."
-    ],
-    [
-     16.54,
-     "Where is the salt hiding?"
-    ],
-    [
-     18.21,
-     "Let's find out."
-    ],
-    [
-     19.76,
-     "Let's remember."
-    ],
-    [
-     20.91,
-     "Metals conduct heat and electricity."
-    ],
-    [
-     24.22,
-     "Quick question."
-    ],
-    [
-     25.41,
-     "Is plastic a conductor, or an insulator?"
-    ],
-    [
-     32.16,
-     "An insulator!"
-    ],
-    [
-     34.2,
-     "Freeze water to make ice."
-    ],
-    [
-     36.09,
-     "Melt the ice, and you get water back."
-    ],
-    [
-     38.89,
-     "A change that can be undone is a reversible change."
-    ],
-    [
-     43.29,
-     "Stir salt into water."
-    ],
-    [
-     44.9,
-     "The salt seems to vanish, but its particles have spread out between the water particles."
-    ],
-    [
-     51.65,
-     "It has dissolved, and made a solution."
-    ],
-    [
-     55.11,
-     "The substance that dissolves is the solute."
-    ],
-    [
-     58.47,
-     "The liquid it dissolves in is the solvent."
-    ],
-    [
-     62.31,
-     "Your turn."
-    ],
-    [
-     63.09,
-     "In salty water, which is the solute, and which is the solvent?"
-    ],
-    [
-     67.87,
-     "Pause the video and choose."
-    ],
-    [
-     71.36,
-     "Salt is the solute."
-    ],
-    [
-     72.88,
-     "Water is the solvent!"
-    ],
-    [
-     75.1,
-     "Watch me get the salt back."
-    ],
-    [
-     77.14,
-     "I leave salty water in a dish, on a warm windowsill."
-    ],
-    [
-     81.05,
-     "A few days later, the water has evaporated."
-    ],
-    [
-     84.28,
-     "White salt crystals are left!"
-    ],
-    [
-     87.01,
-     "Let's think together."
-    ],
-    [
-     88.6,
-     "Sand sinks to the bottom of water."
-    ],
-    [
-     91.18,
-     "Is sand soluble?"
-    ],
-    [
-     92.39,
-     "Think with me."
-    ],
-    [
-     97.0,
-     "No!"
-    ],
-    [
-     97.26,
-     "Sand is insoluble."
-    ],
-    [
-     99.34,
-     "Your turn."
-    ],
-    [
-     100.11,
-     "Sugar dissolves faster in hot water than in cold."
-    ],
-    [
-     103.86,
-     "Why?"
-    ],
-    [
-     104.16,
-     "Pause the video and choose."
-    ],
-    [
-     107.63,
-     "The water particles move faster, and carry the sugar away quicker!"
-    ],
-    [
-     113.06,
-     "Kiko said: when salt dissolves, it's gone, so the change can't be undone."
-    ],
-    [
-     118.49,
-     "Can you spot the mistake?"
-    ],
-    [
-     123.9,
-     "Evaporate the water, and the salt comes back."
-    ],
-    [
-     127.31,
-     "Dissolving is reversible!"
-    ],
-    [
-     129.75,
-     "In hot countries, people collect sea salt from shallow pools, where the sun evaporates the water."
-    ],
-    [
-     137.93,
-     "So the salt was dissolved in the sea."
-    ],
-    [
-     140.59,
-     "The salt is the solute, and the water is the solvent!"
-    ],
-    [
-     144.96,
-     "Let's remember."
-    ],
-    [
-     146.14,
-     "Melting, freezing and dissolving are reversible changes."
-    ],
-    [
-     151.12,
-     "The solute dissolves in the solvent to make a solution."
-    ],
-    [
-     155.67,
-     "Well done, shining star! Now practise lesson 2.3 on Camday."
-    ]
-   ],
-   "times": {
-    "v23a": 70.31,
-    "v23b": 106.58
-   },
-   "chapters": [
-    [
-     8.05,
-     "Salty sea"
-    ],
-    [
-     19.51,
-     "Conductors"
-    ],
-    [
-     33.95,
-     "Undo it!"
-    ],
-    [
-     43.05,
-     "Dissolving"
-    ],
-    [
-     74.85,
-     "Watch me"
-    ],
-    [
-     86.76,
-     "Together"
-    ],
-    [
-     99.09,
-     "Your turn"
-    ],
-    [
-     112.81,
-     "Spot the mistake"
-    ],
-    [
-     129.5,
-     "In real life"
-    ],
-    [
-     137.68,
-     "Back to Sami"
-    ],
-    [
-     144.71,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "2.4": {
-   "src": "media/mv/sc6/2-4.mp4",
-   "poster": "media/mv/sc6/2-4_poster.jpg",
-   "srt": "media/mv/sc6/2-4.srt",
-   "dur": 150.68,
+   "dur": 197.56,
    "captions": [
     [
      0.6,
@@ -140186,19 +139690,635 @@
      "I'm Pip."
     ],
     [
-     3.3,
+     3.31,
      "Stage 6 Science."
     ],
     [
-     4.7,
+     4.71,
+     "Lesson 2.2: Thermal and electrical conductors."
+    ],
+    [
+     9.53,
+     "Jun leaves a metal spoon in his hot soup."
+    ],
+    [
+     12.57,
+     "A minute later, he grabs the handle."
+    ],
+    [
+     15.24,
+     "Ouch!"
+    ],
+    [
+     15.61,
+     "It's hot!"
+    ],
+    [
+     16.82,
+     "How did the heat get to the handle?"
+    ],
+    [
+     19.29,
+     "Let's find out."
+    ],
+    [
+     20.9,
+     "Let's remember."
+    ],
+    [
+     21.99,
+     "Every substance has its own melting and boiling point."
+    ],
+    [
+     26.45,
+     "Quick question."
+    ],
+    [
+     27.58,
+     "At what temperature does pure water boil?"
+    ],
+    [
+     34.22,
+     "One hundred degrees Celsius!"
+    ],
+    [
+     37.04,
+     "Hold one end of a metal rod in a flame."
+    ],
+    [
+     39.97,
+     "At the hot end, the particles wiggle faster."
+    ],
+    [
+     43.28,
+     "They bump into their neighbours, and pass the energy along."
+    ],
+    [
+     48.26,
+     "Step by step, heat moves through the metal, all the way to the cold end."
+    ],
+    [
+     53.8,
+     "This is called conduction."
+    ],
+    [
+     56.35,
+     "Metals let heat through easily."
+    ],
+    [
+     58.85,
+     "We call them thermal conductors."
+    ],
+    [
+     61.43,
+     "Wood, plastic, wool and air don't."
+    ],
+    [
+     64.17,
+     "They are thermal insulators."
+    ],
+    [
+     66.97,
+     "Your turn."
+    ],
+    [
+     67.74,
+     "Why is a saucepan handle made of plastic, not metal?"
+    ],
+    [
+     71.77,
+     "Pause the video and choose."
+    ],
+    [
+     75.26,
+     "Plastic is a thermal insulator."
+    ],
+    [
+     77.63,
+     "The heat can't get through it, so the handle stays cool!"
+    ],
+    [
+     82.46,
+     "Electricity flows through some materials too."
+    ],
+    [
+     86.04,
+     "Put a material in a gap in a circuit."
+    ],
+    [
+     88.99,
+     "If the lamp lights, the material is an electrical conductor."
+    ],
+    [
+     94.32,
+     "If it stays dark, the material is an electrical insulator."
+    ],
+    [
+     99.18,
+     "Watch me test."
+    ],
+    [
+     100.24,
+     "A steel paper clip: the lamp lights!"
+    ],
+    [
+     102.96,
+     "Electricity flows round."
+    ],
+    [
+     105.32,
+     "A wooden lolly stick: dark."
+    ],
+    [
+     107.43,
+     "A plastic ruler: dark too."
+    ],
+    [
+     109.46,
+     "Wood and plastic are electrical insulators."
+    ],
+    [
+     113.38,
+     "Let's think together."
+    ],
+    [
+     115.07,
+     "Why are electric wires coated in plastic?"
+    ],
+    [
+     118.36,
+     "Think with me."
+    ],
+    [
+     123.04,
+     "Plastic is an electrical insulator."
+    ],
+    [
+     125.73,
+     "The electricity stays inside the copper, and can't reach our fingers."
+    ],
+    [
+     131.04,
+     "It keeps us safe!"
+    ],
+    [
+     132.89,
+     "Your turn."
+    ],
+    [
+     133.68,
+     "Which will make the lamp light: a copper wire, or a rubber band?"
+    ],
+    [
+     138.72,
+     "Pause the video and choose."
+    ],
+    [
+     142.24,
+     "The copper wire!"
+    ],
+    [
+     143.52,
+     "Copper is a metal, so it conducts electricity."
+    ],
+    [
+     147.75,
+     "Kiko said: a woolly jumper makes heat, that's why it's warm."
+    ],
+    [
+     152.19,
+     "Can you spot the mistake?"
+    ],
+    [
+     157.59,
+     "Wool doesn't make heat."
+    ],
+    [
+     159.38,
+     "It's an insulator, with lots of trapped air."
+    ],
+    [
+     162.81,
+     "It stops your body's own heat escaping!"
+    ],
+    [
+     166.4,
+     "Cool boxes and flasks use insulators to keep food cold, or drinks hot, for hours."
+    ],
+    [
+     172.97,
+     "So the metal spoon conducted heat from the soup, all the way to the handle."
+    ],
+    [
+     178.71,
+     "Next time, Jun uses a wooden spoon!"
+    ],
+    [
+     181.94,
+     "Let's remember."
+    ],
+    [
+     183.13,
+     "Metals are good thermal and electrical conductors."
+    ],
+    [
+     187.63,
+     "Plastic, wood and wool are insulators."
+    ],
+    [
+     191.14,
+     "Well done, shining star! Now practise lesson 2.2 on Camday."
+    ]
+   ],
+   "times": {
+    "v22a": 74.21,
+    "v22b": 141.19
+   },
+   "chapters": [
+    [
+     9.28,
+     "Hot spoon"
+    ],
+    [
+     20.65,
+     "Boiling"
+    ],
+    [
+     36.79,
+     "Conduction"
+    ],
+    [
+     56.1,
+     "Conductors and insulators"
+    ],
+    [
+     66.72,
+     "Your turn"
+    ],
+    [
+     82.21,
+     "Electrical conductors"
+    ],
+    [
+     98.93,
+     "Watch me"
+    ],
+    [
+     105.07,
+     "Watch me again"
+    ],
+    [
+     113.13,
+     "Together"
+    ],
+    [
+     132.64,
+     "One more"
+    ],
+    [
+     147.5,
+     "Spot the mistake"
+    ],
+    [
+     166.15,
+     "In real life"
+    ],
+    [
+     172.72,
+     "Back to Jun"
+    ],
+    [
+     181.69,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "2.3": {
+   "src": "media/mv/sc6/2-3.mp4?v=10621728",
+   "poster": "media/mv/sc6/2-3_poster.jpg",
+   "srt": "media/mv/sc6/2-3.srt",
+   "dur": 183.52,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.5,
+     "I'm Pip."
+    ],
+    [
+     3.16,
+     "Stage 6 Science."
+    ],
+    [
+     4.48,
+     "Lesson 2.3: Reversible changes."
+    ],
+    [
+     7.84,
+     "At the beach, Sami splashes, and gets a mouthful of sea water."
+    ],
+    [
+     12.43,
+     "Yuck, salty!"
+    ],
+    [
+     13.31,
+     "But he can't see any salt in it."
+    ],
+    [
+     16.23,
+     "Where is the salt hiding?"
+    ],
+    [
+     18.09,
+     "Let's find out."
+    ],
+    [
+     19.75,
+     "Let's remember."
+    ],
+    [
+     20.83,
+     "Metals conduct heat and electricity."
+    ],
+    [
+     23.96,
+     "Quick question."
+    ],
+    [
+     25.17,
+     "Is plastic a conductor, or an insulator?"
+    ],
+    [
+     31.93,
+     "An insulator!"
+    ],
+    [
+     34.1,
+     "Freeze water, and it turns to ice."
+    ],
+    [
+     36.69,
+     "Melt the ice, and you get water back."
+    ],
+    [
+     39.52,
+     "No new substance is made."
+    ],
+    [
+     41.42,
+     "A change that can be undone is a reversible change."
+    ],
+    [
+     45.87,
+     "Stir salt into water."
+    ],
+    [
+     47.53,
+     "The salt seems to vanish."
+    ],
+    [
+     49.52,
+     "But it's still there!"
+    ],
+    [
+     51.19,
+     "The salt breaks into tiny particles, and they spread out between the water particles."
+    ],
+    [
+     58.49,
+     "The salt has dissolved, and made a solution."
+    ],
+    [
+     61.91,
+     "The substance that dissolves is the solute."
+    ],
+    [
+     65.25,
+     "The liquid it dissolves in is the solvent."
+    ],
+    [
+     69.07,
+     "Your turn."
+    ],
+    [
+     69.84,
+     "In salty water, which is the solute, and which is the solvent?"
+    ],
+    [
+     74.64,
+     "Pause the video and choose."
+    ],
+    [
+     78.12,
+     "Salt is the solute."
+    ],
+    [
+     79.66,
+     "Water is the solvent!"
+    ],
+    [
+     81.91,
+     "Watch me get the salt back."
+    ],
+    [
+     83.92,
+     "I leave salty water in a dish, on a warm windowsill."
+    ],
+    [
+     88.36,
+     "Day by day, the water evaporates into the air."
+    ],
+    [
+     91.91,
+     "A few days later, white salt crystals are left in the dish!"
+    ],
+    [
+     97.02,
+     "Let's think together."
+    ],
+    [
+     98.65,
+     "Sand sinks to the bottom of water, however much you stir."
+    ],
+    [
+     103.07,
+     "Is sand soluble?"
+    ],
+    [
+     104.31,
+     "Think with me."
+    ],
+    [
+     108.95,
+     "No!"
+    ],
+    [
+     109.19,
+     "Sand does not dissolve."
+    ],
+    [
+     110.99,
+     "It is insoluble."
+    ],
+    [
+     112.8,
+     "Your turn."
+    ],
+    [
+     113.61,
+     "Sugar dissolves faster in hot water than in cold."
+    ],
+    [
+     117.58,
+     "Why?"
+    ],
+    [
+     117.91,
+     "Pause the video and choose."
+    ],
+    [
+     121.49,
+     "In hot water, the water particles move faster."
+    ],
+    [
+     125.07,
+     "They bump into the sugar more, and carry it away quicker!"
+    ],
+    [
+     130.05,
+     "Kiko said: when salt dissolves, it's gone, so the change can't be undone."
+    ],
+    [
+     135.53,
+     "Can you spot the mistake?"
+    ],
+    [
+     140.96,
+     "Evaporate the water, and the salt comes back."
+    ],
+    [
+     144.52,
+     "Dissolving is a reversible change!"
+    ],
+    [
+     147.76,
+     "In hot countries, people collect sea salt from shallow pools, where the Sun evaporates the water."
+    ],
+    [
+     155.66,
+     "So the salt was dissolved in the sea."
+    ],
+    [
+     158.4,
+     "The salt is the solute, and the water is the solvent!"
+    ],
+    [
+     162.87,
+     "Let's remember."
+    ],
+    [
+     164.09,
+     "Melting, freezing and dissolving are reversible changes."
+    ],
+    [
+     169.2,
+     "The solute dissolves in the solvent to make a solution."
+    ],
+    [
+     173.86,
+     "Hot water dissolves things faster."
+    ],
+    [
+     176.84,
+     "Well done, shining star! Now practise lesson 2.3 on Camday."
+    ]
+   ],
+   "times": {
+    "v23a": 77.07,
+    "v23b": 120.44
+   },
+   "chapters": [
+    [
+     7.59,
+     "Salty sea"
+    ],
+    [
+     19.5,
+     "Conductors"
+    ],
+    [
+     33.85,
+     "Undo it!"
+    ],
+    [
+     45.62,
+     "Dissolving"
+    ],
+    [
+     81.66,
+     "Watch me"
+    ],
+    [
+     96.77,
+     "Together"
+    ],
+    [
+     112.55,
+     "Your turn"
+    ],
+    [
+     129.8,
+     "Spot the mistake"
+    ],
+    [
+     147.51,
+     "In real life"
+    ],
+    [
+     155.41,
+     "Back to Sami"
+    ],
+    [
+     162.62,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "2.4": {
+   "src": "media/mv/sc6/2-4.mp4?v=8701928",
+   "poster": "media/mv/sc6/2-4_poster.jpg",
+   "srt": "media/mv/sc6/2-4.srt",
+   "dur": 173.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.62,
+     "I'm Pip."
+    ],
+    [
+     3.32,
+     "Stage 6 Science."
+    ],
+    [
+     4.73,
      "Lesson 2.4: Chemical reactions."
     ],
     [
-     8.2,
+     8.25,
      "Oops!"
     ],
     [
-     8.59,
+     8.63,
      "Dad left the bread in the toaster too long."
     ],
     [
@@ -140206,229 +140326,257 @@
      "Now it's black, and smoky."
     ],
     [
-     14.53,
+     14.5,
      "Can he turn it back into bread?"
     ],
     [
-     16.67,
+     16.66,
      "Let's find out."
     ],
     [
-     18.25,
+     18.26,
      "Let's remember."
     ],
     [
-     19.39,
+     19.38,
      "A reversible change can be undone."
     ],
     [
-     22.51,
+     22.48,
      "Quick question."
     ],
     [
-     23.6,
+     23.65,
      "In salty water, which is the solvent?"
     ],
     [
-     29.84,
+     30.09,
      "The water!"
     ],
     [
-     31.45,
-     "When substances react to make new substances, it's a chemical reaction."
+     32.05,
+     "Sometimes, substances react, and make new substances."
     ],
     [
-     37.16,
-     "The substances we start with are the reactants."
+     36.28,
+     "This is a chemical reaction."
     ],
     [
-     41.49,
+     38.52,
+     "The particles break apart, and join up in new ways."
+    ],
+    [
+     43.14,
+     "The substances we start with are called the reactants."
+    ],
+    [
+     47.61,
      "Your turn."
     ],
     [
-     42.25,
+     48.4,
      "What do we call the new substances made in a chemical reaction?"
     ],
     [
-     47.05,
+     53.4,
      "Pause the video and choose."
     ],
     [
-     50.51,
+     56.94,
      "Products!"
     ],
     [
-     51.22,
+     57.7,
      "Reactants turn into products."
     ],
     [
-     54.04,
+     60.69,
      "How can we tell a reaction has happened?"
     ],
     [
-     57.11,
-     "Look for clues: bubbles of a new gas, a colour change, a temperature change, light, a smell or a sound."
+     63.79,
+     "Look for clues: bubbles of a new gas, a colour change, a temperature change, light, a smell, or a sound."
     ],
     [
-     65.55,
+     72.38,
      "Watch me add baking soda to vinegar."
     ],
     [
-     68.38,
+     75.18,
      "It fizzes!"
     ],
     [
-     69.16,
-     "Bubbles of carbon dioxide gas are a new substance."
+     75.96,
+     "Bubbles of carbon dioxide gas fill the balloon."
     ],
     [
-     73.64,
+     79.62,
+     "The gas is a new substance."
+    ],
+    [
+     82.27,
      "Let's think together."
     ],
     [
-     75.2,
-     "A candle's wick burns, and makes smoke."
+     83.91,
+     "A candle burns, and makes smoke and gases."
     ],
     [
-     78.09,
+     87.18,
      "Can we turn the smoke back into a candle?"
     ],
     [
-     81.14,
+     90.37,
      "Think with me."
     ],
     [
-     85.73,
+     95.01,
      "No!"
     ],
     [
-     85.99,
-     "Burning is irreversible."
+     95.25,
+     "Burning makes new substances."
     ],
     [
-     88.58,
+     97.55,
+     "It is irreversible."
+    ],
+    [
+     99.61,
      "Your turn."
     ],
     [
-     89.33,
+     100.38,
      "An iron bike left in the rain goes orange and flaky."
     ],
     [
-     93.25,
+     104.41,
      "Is rusting a reversible, or an irreversible change?"
     ],
     [
-     97.1,
+     108.37,
      "Pause the video and choose."
     ],
     [
-     100.53,
+     111.86,
      "Irreversible!"
     ],
     [
-     101.49,
+     112.91,
+     "Iron, water and oxygen react, and make rust."
+    ],
+    [
+     116.45,
      "Rust is a new substance."
     ],
     [
-     103.79,
+     118.93,
      "Kiko said: melting wax is a chemical reaction."
     ],
     [
-     107.35,
+     122.57,
      "Can you spot the mistake?"
     ],
     [
-     112.83,
+     128.1,
      "Melted wax is still wax."
     ],
     [
-     114.7,
+     129.95,
+     "It sets again when it cools."
+    ],
+    [
+     132.1,
      "No new substance, so it's a reversible change!"
     ],
     [
-     118.82,
+     136.19,
      "Baking a cake is a chemical reaction."
     ],
     [
-     121.55,
+     139.08,
      "You can't un-bake it back into eggs and flour!"
     ],
     [
-     125.5,
+     143.22,
      "So the toast burned in a chemical reaction."
     ],
     [
-     128.81,
+     146.6,
      "It made new black substances."
     ],
     [
-     131.04,
+     148.87,
      "Sorry, Dad, it can't be undone!"
     ],
     [
-     133.98,
+     151.86,
      "Let's remember."
     ],
     [
-     135.2,
+     153.11,
      "A chemical reaction turns reactants into new products."
     ],
     [
-     140.16,
+     158.16,
+     "Look for clues: bubbles, colour, heat, light, smell or sound."
+    ],
+    [
+     163.16,
      "Most chemical reactions are irreversible."
     ],
     [
-     144.12,
+     166.86,
      "Well done, shining star! Now practise lesson 2.4 on Camday."
     ]
    ],
    "times": {
-    "v24a": 49.46,
-    "v24b": 99.48
+    "v24a": 55.89,
+    "v24b": 110.81
    },
    "chapters": [
     [
-     7.95,
+     8.0,
      "Burnt toast"
     ],
     [
-     18.0,
+     18.01,
      "Reversible changes"
     ],
     [
-     31.2,
+     31.8,
      "New substances"
     ],
     [
-     53.79,
+     60.45,
      "Spot the clues"
     ],
     [
-     65.3,
+     72.13,
      "Watch me"
     ],
     [
-     73.39,
+     82.02,
      "Together"
     ],
     [
-     88.33,
+     99.36,
      "Your turn"
     ],
     [
-     103.54,
+     118.68,
      "Spot the mistake"
     ],
     [
-     118.57,
+     135.94,
      "In real life"
     ],
     [
-     125.25,
+     142.97,
      "Back to the toast"
     ],
     [
-     133.73,
+     151.61,
      "Remember"
     ]
    ],

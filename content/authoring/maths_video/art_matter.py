@@ -240,3 +240,40 @@ def sand_beaker():
 def sink_sand(art_id, **k):
     from maths_video.prim import FLOW, SHOW
     return [FLOW(art_id, f"pSand{i}", n=2, color="#D9A55B", lap=2.2, fade=True, rep=2, r=7, ease="ease-in", nopoint=True, **k) for i in range(8)] + [SHOW(art_id, "pile", dur=3, **k)]
+
+
+# ---------- condensation and the water cycle ----------
+def cold_glass():
+    """a cold glass; water vapour (dots along pV*) drifts in and drops (`drop`) appear on the outside"""
+    drops = "".join(f'<g data-p="drop"><path d="M{x} {y} q-7 12 0 16 q7 -4 0 -16 Z" fill="#9ED3F2" stroke="{INK}" stroke-width="1.5"/></g>' for x, y in ((122, 120), (150, 170), (128, 220), (262, 110), (240, 160), (270, 230), (200, 250), (176, 130)))
+    vap = "".join(f'<path data-p="pV{i}" d="M{x0} {y0} L{x1} {y1}" fill="none"/>' for i, (x0, y0, x1, y1) in enumerate(((10, 80, 116, 140), (10, 220, 120, 210), (390, 90, 270, 130), (390, 230, 270, 220))))
+    return svg(400, 320, f'''<path d="M110 60 L290 60 L270 290 Q268 300 256 300 L144 300 Q132 300 130 290 Z" fill="#E8F4FF" {SW}/>
+      <rect x="140" y="110" width="120" height="180" fill="#BFE3F7"/><rect x="160" y="80" width="40" height="40" rx="6" fill="#fff" stroke="{INK}" stroke-width="2.5"/>
+      {vap}{drops}''')
+
+
+def condense(art_id, **k):
+    from maths_video.prim import FLOW, SHOW
+    return [FLOW(art_id, f"pV{i}", n=3, color="#C9D6E3", lap=2, fade=True, rep=2, r=7, nopoint=True, **k) for i in range(4)] + [SHOW(art_id, "drop", stag=0.35, dur=0.4, **k)]
+
+
+def water_cycle():
+    """sun, sea, vapour rising (pUp*), a cloud forming (`cloud`) and rain falling (pRain*)"""
+    up = "".join(f'<path data-p="pUp{i}" d="M{x} 300 C{x - 20} 240 {x + 20} 180 {x + 60} 110" fill="none"/>' for i, x in enumerate((80, 140, 200)))
+    rain = "".join(f'<path data-p="pRain{i}" d="M{x} 130 L{x - 14} 300" fill="none"/>' for i, x in enumerate((330, 370, 410)))
+    return svg(480, 360, f'''<g data-p="sun" data-o="50% 50%"><circle cx="60" cy="60" r="36" fill="{YEL}" {SW}/></g>
+      <path d="M0 300 Q60 290 120 300 T240 300 L240 360 L0 360 Z" fill="{WATER}" {SW}/>{label(110, 345, "sea", size=20)}
+      <path d="M240 360 L300 280 L480 280 L480 360 Z" fill="#9BCB7A" {SW}/>
+      <g data-p="cloud" data-o="50% 50%"><path d="M270 120 a30 30 0 0 1 40 -40 a40 40 0 0 1 72 0 a30 30 0 0 1 30 40 Z" fill="#fff" {SW}/></g>{up}{rain}''')
+
+
+def cycle(art_id, **k):
+    from maths_video.prim import PA, FLOW, SHOW
+    return [PA(art_id, "sun", [{"transform": "scale(1)"}, {"transform": "scale(1.12)"}], 1, rep="end", dir="alternate", fill="none", nopoint=True, **k)] + \
+           [FLOW(art_id, f"pUp{i}", n=2, color="#9ED3F2", lap=2.4, fade=True, rep="end", r=7, nopoint=True, **k) for i in range(3)] + \
+           [SHOW(art_id, "cloud", dur=1.5, **k)]
+
+
+def rain(art_id, **k):
+    from maths_video.prim import FLOW
+    return [FLOW(art_id, f"pRain{i}", n=3, color=BLUE, lap=1, rep="end", r=5, shape="sq", nopoint=True, **k) for i in range(3)]
