@@ -77202,7 +77202,7 @@
     "1.1-k3": 84.44,
     "1.1-k4": 124.75
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "1.3": {
@@ -77538,7 +77538,7 @@
     "1.3-k3": 87.86,
     "1.3-k4": 128.48
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "1.2": {
@@ -77874,7 +77874,7 @@
     "1.2-k3": 80.96,
     "1.2-k4": 124.3
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "2.1": {
@@ -78190,7 +78190,7 @@
     "2.1-k3": 86.55,
     "2.1-k4": 125.89
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "2.2": {
@@ -78498,7 +78498,7 @@
     "2.2-k3": 83.16,
     "2.2-k4": 128.5
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "3.1": {
@@ -78908,7 +78908,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "3.2": {
@@ -79334,7 +79334,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "3.3": {
@@ -79760,7 +79760,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "4.2": {
@@ -80138,7 +80138,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "5.1": {
@@ -80512,7 +80512,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "5.2": {
@@ -80890,7 +80890,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "6.1": {
@@ -81236,7 +81236,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "6.2": {
@@ -81574,7 +81574,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "4.1": {
@@ -81952,7 +81952,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "7.2": {
@@ -82282,7 +82282,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "7.1": {
@@ -82656,7 +82656,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "8.2": {
@@ -82978,7 +82978,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "8.1": {
@@ -83316,7 +83316,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "8.3": {
@@ -83658,7 +83658,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "9.1": {
@@ -84028,7 +84028,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "9.2": {
@@ -84382,7 +84382,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "10.1": {
@@ -84724,7 +84724,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "10.2": {
@@ -85090,7 +85090,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "11.1": {
@@ -85444,7 +85444,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "11.2": {
@@ -85806,7 +85806,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "12.1": {
@@ -86160,7 +86160,4999 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
+   "burned": true
+  },
+  "12.2": {
+   "src": "media/mv/s4/12-2.mp4",
+   "poster": "media/mv/s4/12-2_poster.jpg",
+   "srt": "media/mv/s4/12-2.srt",
+   "dur": 142.88,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.66,
+     "I'm Polly."
+    ],
+    [
+     2.11,
+     "Stage 4 Maths."
+    ],
+    [
+     2.76,
+     "Lesson 12.2: Nets of 3D shapes."
+    ],
+    [
+     4.98,
+     "A gift box comes flat in the post."
+    ],
+    [
+     6.35,
+     "You fold it up along the lines, and it makes a cube!"
+    ],
+    [
+     8.99,
+     "How many squares did the flat shape have?"
+    ],
+    [
+     10.71,
+     "Pause the video and choose."
+    ],
+    [
+     13.24,
+     "Let's remember."
+    ],
+    [
+     13.94,
+     "A cube has 6 square faces."
+    ],
+    [
+     15.69,
+     "Quick question."
+    ],
+    [
+     16.34,
+     "How many faces does a cube have?"
+    ],
+    [
+     22.27,
+     "6!"
+    ],
+    [
+     23.73,
+     "A net is a flat shape that folds up to make a 3D shape."
+    ],
+    [
+     25.97,
+     "Each face of the 3D shape is one part of the net."
+    ],
+    [
+     28.52,
+     "This cross shape of 6 squares folds into a cube."
+    ],
+    [
+     30.55,
+     "The middle square is the base."
+    ],
+    [
+     31.82,
+     "The 4 around it fold up, and the last one is the lid!"
+    ],
+    [
+     34.61,
+     "Your turn."
+    ],
+    [
+     35.04,
+     "The cross of 6 squares folds into… a cube, or a pyramid?"
+    ],
+    [
+     37.44,
+     "Pause the video and choose."
+    ],
+    [
+     40.0,
+     "A cube!"
+    ],
+    [
+     41.53,
+     "Other shapes have nets too."
+    ],
+    [
+     42.75,
+     "A cuboid's net has 6 rectangles, in 3 matching pairs."
+    ],
+    [
+     45.15,
+     "A square-based pyramid has 1 square and 4 triangles."
+    ],
+    [
+     47.51,
+     "A triangular prism has 2 triangles and 3 rectangles."
+    ],
+    [
+     50.41,
+     "But not every shape works."
+    ],
+    [
+     51.52,
+     "6 squares in a straight line won't fold into a cube!"
+    ],
+    [
+     54.28,
+     "Watch me check this net."
+    ],
+    [
+     55.26,
+     "A row of 4 squares, with one above, and one below."
+    ],
+    [
+     57.3,
+     "4 go around the cube."
+    ],
+    [
+     58.16,
+     "One is the top, and one is the bottom."
+    ],
+    [
+     59.71,
+     "Yes, it works!"
+    ],
+    [
+     60.83,
+     "Let's count the faces in a triangular prism net together."
+    ],
+    [
+     63.23,
+     "2 triangles for the ends, and 3 rectangles."
+    ],
+    [
+     65.04,
+     "How many altogether?"
+    ],
+    [
+     65.88,
+     "Think with me."
+    ],
+    [
+     71.02,
+     "5 faces!"
+    ],
+    [
+     72.71,
+     "Your turn."
+    ],
+    [
+     73.15,
+     "Can 6 squares in a straight line make a cube net?"
+    ],
+    [
+     75.28,
+     "Pause the video and choose."
+    ],
+    [
+     77.86,
+     "No!"
+    ],
+    [
+     77.98,
+     "The ends would overlap when you fold it."
+    ],
+    [
+     80.19,
+     "One more."
+    ],
+    [
+     80.56,
+     "How many shapes are in the net of a square-based pyramid?"
+    ],
+    [
+     82.91,
+     "Pause here if you need more time."
+    ],
+    [
+     94.82,
+     "5!"
+    ],
+    [
+     94.95,
+     "1 square and 4 triangles."
+    ],
+    [
+     97.13,
+     "Kiko said: any 6 squares make a cube."
+    ],
+    [
+     98.79,
+     "He drew 6 squares in a 2 by 3 rectangle."
+    ],
+    [
+     100.59,
+     "Can you spot the mistake?"
+    ],
+    [
+     106.26,
+     "Imagine folding it."
+    ],
+    [
+     107.04,
+     "The faces land on top of each other, and some sides are left open."
+    ],
+    [
+     109.75,
+     "It doesn't make a cube!"
+    ],
+    [
+     111.24,
+     "Remember: imagine folding."
+    ],
+    [
+     112.37,
+     "Faces must not overlap."
+    ],
+    [
+     113.93,
+     "Quick check."
+    ],
+    [
+     114.43,
+     "How many faces are in a triangular prism net?"
+    ],
+    [
+     116.32,
+     "Pause the video and choose."
+    ],
+    [
+     118.86,
+     "5!"
+    ],
+    [
+     120.2,
+     "Cereal boxes, pizza boxes and gift boxes are printed flat, as nets."
+    ],
+    [
+     122.89,
+     "Then they're folded up."
+    ],
+    [
+     124.36,
+     "Try opening a box at home, and see its net!"
+    ],
+    [
+     126.75,
+     "So the flat gift box had 6 squares."
+    ],
+    [
+     128.3,
+     "It's a cube net!"
+    ],
+    [
+     129.56,
+     "Fold, fold, fold… a present!"
+    ],
+    [
+     131.74,
+     "Let's remember."
+    ],
+    [
+     132.37,
+     "A net folds into a 3D shape."
+    ],
+    [
+     134.11,
+     "Count the faces, and match their shapes."
+    ],
+    [
+     136.45,
+     "Imagine folding to check."
+    ],
+    [
+     138.48,
+     "Well done, shining star! Now practise lesson 12.2 on Camday."
+    ]
+   ],
+   "times": {
+    "12.2-k1": 12.19,
+    "12.2-k2": 38.95,
+    "12.2-k3": 76.81,
+    "12.2-k4": 117.81
+   },
+   "chapters": [
+    [
+     4.73,
+     "Gift box"
+    ],
+    [
+     12.99,
+     "Faces"
+    ],
+    [
+     23.48,
+     "Nets"
+    ],
+    [
+     41.28,
+     "Nets of other shapes"
+    ],
+    [
+     54.03,
+     "Watch me: check a net"
+    ],
+    [
+     60.58,
+     "Together: a prism net"
+    ],
+    [
+     72.46,
+     "Your turn"
+    ],
+    [
+     96.88,
+     "Spot the mistake"
+    ],
+    [
+     119.95,
+     "In real life"
+    ],
+    [
+     126.5,
+     "Back to the gift box"
+    ],
+    [
+     131.49,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "13.1": {
+   "src": "media/mv/s4/13-1.mp4",
+   "poster": "media/mv/s4/13-1_poster.jpg",
+   "srt": "media/mv/s4/13-1.srt",
+   "dur": 163.08,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.68,
+     "I'm Polly."
+    ],
+    [
+     2.15,
+     "Stage 4 Maths."
+    ],
+    [
+     2.81,
+     "Lesson 13.1: Adding and subtracting efficiently."
+    ],
+    [
+     5.86,
+     "A jacket costs 299 dollars, and shoes cost 145 dollars."
+    ],
+    [
+     8.49,
+     "The cashier works out the total in her head in two seconds!"
+    ],
+    [
+     11.87,
+     "What is 299 plus 145?"
+    ],
+    [
+     13.06,
+     "Pause the video and choose."
+    ],
+    [
+     16.0,
+     "Let's remember."
+    ],
+    [
+     17.0,
+     "60 plus 40 is 100."
+    ],
+    [
+     18.74,
+     "Quick question."
+    ],
+    [
+     19.61,
+     "What is 100 take away 45?"
+    ],
+    [
+     25.62,
+     "55!"
+    ],
+    [
+     27.19,
+     "The cashier rounded 299 up to 300."
+    ],
+    [
+     29.34,
+     "300 plus 145 is 445."
+    ],
+    [
+     30.61,
+     "Then she took away the extra 1."
+    ],
+    [
+     32.57,
+     "444 dollars!"
+    ],
+    [
+     33.88,
+     "Here are some clever tricks."
+    ],
+    [
+     35.06,
+     "Round and adjust."
+    ],
+    [
+     35.77,
+     "Make tens or hundreds."
+    ],
+    [
+     36.7,
+     "Count on to find a difference."
+    ],
+    [
+     37.96,
+     "Or split a number up."
+    ],
+    [
+     39.39,
+     "Your turn."
+    ],
+    [
+     39.91,
+     "What is 37 plus 28 plus 63?"
+    ],
+    [
+     41.33,
+     "Look for a pair that makes 100."
+    ],
+    [
+     42.96,
+     "Pause the video and choose."
+    ],
+    [
+     45.78,
+     "128!"
+    ],
+    [
+     46.1,
+     "37 plus 63 is 100, then add 28."
+    ],
+    [
+     49.16,
+     "Use a trick when numbers are close to tens or hundreds, or close together."
+    ],
+    [
+     52.54,
+     "Use columns when there are lots of exchanges, like 683 take away 457."
+    ],
+    [
+     56.24,
+     "And always estimate first, to check your answer!"
+    ],
+    [
+     58.83,
+     "Watch me do 456 take away 199."
+    ],
+    [
+     61.11,
+     "199 is nearly 200."
+    ],
+    [
+     62.47,
+     "456 take away 200 is 256."
+    ],
+    [
+     64.92,
+     "But I took away 1 too many."
+    ],
+    [
+     66.46,
+     "So I add 1 back."
+    ],
+    [
+     67.37,
+     "256 plus 1 is 257."
+    ],
+    [
+     68.95,
+     "Let's find 802 take away 795 together."
+    ],
+    [
+     71.17,
+     "The numbers are close, so we count on."
+    ],
+    [
+     73.39,
+     "795 to 800 is 5."
+    ],
+    [
+     74.33,
+     "Then 800 to 802 is 2."
+    ],
+    [
+     75.56,
+     "What's 5 plus 2?"
+    ],
+    [
+     76.49,
+     "Think with me."
+    ],
+    [
+     81.86,
+     "7!"
+    ],
+    [
+     83.29,
+     "Your turn."
+    ],
+    [
+     83.83,
+     "What is 802 take away 795?"
+    ],
+    [
+     85.25,
+     "Pause the video and choose."
+    ],
+    [
+     88.12,
+     "7."
+    ],
+    [
+     89.34,
+     "One more."
+    ],
+    [
+     89.8,
+     "What is 198 plus 56?"
+    ],
+    [
+     90.82,
+     "Pause here if you need more time."
+    ],
+    [
+     103.07,
+     "254!"
+    ],
+    [
+     103.38,
+     "200 plus 56 is 256, then take away 2."
+    ],
+    [
+     106.78,
+     "Kiko did 456 take away 199."
+    ],
+    [
+     108.34,
+     "He did 456 take away 200, which is 256."
+    ],
+    [
+     110.59,
+     "Then he took away 1 more, and got 255."
+    ],
+    [
+     112.79,
+     "Can you spot the mistake?"
+    ],
+    [
+     118.78,
+     "Kiko took away 200, which is 1 too many."
+    ],
+    [
+     120.9,
+     "So he must add 1 back!"
+    ],
+    [
+     122.06,
+     "The answer is 257."
+    ],
+    [
+     123.57,
+     "Remember: took away too much?"
+    ],
+    [
+     124.67,
+     "Add it back."
+    ],
+    [
+     125.13,
+     "Added too much?"
+    ],
+    [
+     125.71,
+     "Take it away."
+    ],
+    [
+     126.75,
+     "Quick check."
+    ],
+    [
+     127.4,
+     "What is 456 take away 199?"
+    ],
+    [
+     128.8,
+     "Pause the video and answer."
+    ],
+    [
+     131.65,
+     "257!"
+    ],
+    [
+     133.44,
+     "Market sellers use these tricks all day."
+    ],
+    [
+     135.34,
+     "3 apples at 99 cents is nearly 3 dollars."
+    ],
+    [
+     137.84,
+     "And darts players take away their scores in their heads!"
+    ],
+    [
+     140.7,
+     "So the cashier rounded 299 to 300, added 145, and took away 1."
+    ],
+    [
+     144.38,
+     "The total is 444 dollars!"
+    ],
+    [
+     146.41,
+     "Quick and clever!"
+    ],
+    [
+     148.27,
+     "Let's remember."
+    ],
+    [
+     148.9,
+     "Round and adjust when numbers are near tens or hundreds."
+    ],
+    [
+     151.81,
+     "Count on when numbers are close together."
+    ],
+    [
+     153.85,
+     "Pair numbers to make 10 or 100."
+    ],
+    [
+     155.94,
+     "Use columns for harder sums, and estimate to check."
+    ],
+    [
+     158.66,
+     "Well done, shining star! Now practise lesson 13.1 on Camday."
+    ]
+   ],
+   "times": {
+    "13.1-k1": 14.95,
+    "13.1-k2": 44.73,
+    "13.1-k3": 87.07,
+    "13.1-k4": 130.6
+   },
+   "chapters": [
+    [
+     5.61,
+     "Quick shopper"
+    ],
+    [
+     15.75,
+     "Number bonds"
+    ],
+    [
+     26.94,
+     "Mental strategies"
+    ],
+    [
+     48.91,
+     "Mental or written?"
+    ],
+    [
+     58.58,
+     "Watch me: round and adjust"
+    ],
+    [
+     68.7,
+     "Together: count on"
+    ],
+    [
+     83.04,
+     "Your turn"
+    ],
+    [
+     106.53,
+     "Spot the mistake"
+    ],
+    [
+     133.19,
+     "In real life"
+    ],
+    [
+     140.45,
+     "Back to the shop"
+    ],
+    [
+     148.02,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "13.2": {
+   "src": "media/mv/s4/13-2.mp4",
+   "poster": "media/mv/s4/13-2_poster.jpg",
+   "srt": "media/mv/s4/13-2.srt",
+   "dur": 138.6,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.64,
+     "I'm Polly."
+    ],
+    [
+     2.1,
+     "Stage 4 Maths."
+    ],
+    [
+     2.73,
+     "Lesson 13.2: Adding and subtracting fractions with the same denominator."
+    ],
+    [
+     6.79,
+     "On Saturday, Tom paints two sevenths of a fence."
+    ],
+    [
+     8.73,
+     "On Sunday, he paints three sevenths."
+    ],
+    [
+     10.73,
+     "How much has he painted altogether?"
+    ],
+    [
+     12.18,
+     "Pause the video and answer."
+    ],
+    [
+     14.69,
+     "Let's remember."
+    ],
+    [
+     15.41,
+     "Two sevenths means 2 of 7 equal parts."
+    ],
+    [
+     17.76,
+     "Quick question."
+    ],
+    [
+     18.38,
+     "How many sevenths make a whole?"
+    ],
+    [
+     24.2,
+     "7!"
+    ],
+    [
+     25.42,
+     "When the bottom numbers are the same, we add the top numbers."
+    ],
+    [
+     27.91,
+     "And we keep the bottom number."
+    ],
+    [
+     29.14,
+     "Two sevenths plus three sevenths is five sevenths."
+    ],
+    [
+     31.73,
+     "Think in words: 2 sevenths plus 3 sevenths is 5 sevenths."
+    ],
+    [
+     34.44,
+     "Like 2 apples plus 3 apples is 5 apples!"
+    ],
+    [
+     36.9,
+     "The whole fence is seven sevenths."
+    ],
+    [
+     38.32,
+     "To find what's left, take away the top numbers."
+    ],
+    [
+     40.28,
+     "Seven sevenths take away five sevenths."
+    ],
+    [
+     42.47,
+     "Your turn."
+    ],
+    [
+     42.88,
+     "How much of the fence is left to paint?"
+    ],
+    [
+     44.5,
+     "Pause the video and answer."
+    ],
+    [
+     47.02,
+     "Two sevenths!"
+    ],
+    [
+     48.87,
+     "Watch me."
+    ],
+    [
+     49.31,
+     "3 tenths plus 4 tenths."
+    ],
+    [
+     50.44,
+     "3 plus 4 is 7."
+    ],
+    [
+     51.13,
+     "So it's 7 tenths."
+    ],
+    [
+     52.51,
+     "And 7 eighths take away 2 eighths."
+    ],
+    [
+     54.19,
+     "7 take away 2 is 5."
+    ],
+    [
+     55.13,
+     "So it's 5 eighths."
+    ],
+    [
+     56.56,
+     "Let's do 1 take away one third together."
+    ],
+    [
+     58.27,
+     "First, write 1 as three thirds."
+    ],
+    [
+     59.6,
+     "Then three thirds take away one third is?"
+    ],
+    [
+     61.35,
+     "Think with me."
+    ],
+    [
+     66.5,
+     "Two thirds!"
+    ],
+    [
+     68.24,
+     "Your turn."
+    ],
+    [
+     68.69,
+     "What is 7 eighths take away 2 eighths?"
+    ],
+    [
+     70.42,
+     "Pause the video and answer."
+    ],
+    [
+     73.05,
+     "5 eighths."
+    ],
+    [
+     74.54,
+     "One more."
+    ],
+    [
+     74.93,
+     "What is one quarter plus two quarters?"
+    ],
+    [
+     76.55,
+     "Pause here if you need more time."
+    ],
+    [
+     88.51,
+     "Three quarters!"
+    ],
+    [
+     90.39,
+     "Kiko added two sevenths and three sevenths."
+    ],
+    [
+     92.17,
+     "He added the tops and the bottoms, and got five fourteenths."
+    ],
+    [
+     94.66,
+     "Can you spot the mistake?"
+    ],
+    [
+     100.24,
+     "Adding doesn't change the size of the pieces!"
+    ],
+    [
+     102.1,
+     "They're still sevenths."
+    ],
+    [
+     103.05,
+     "So it's five sevenths."
+    ],
+    [
+     104.51,
+     "Remember: keep the denominator."
+    ],
+    [
+     106.71,
+     "Quick check."
+    ],
+    [
+     107.23,
+     "What is 1 take away one third?"
+    ],
+    [
+     108.54,
+     "Pause the video and answer."
+    ],
+    [
+     111.11,
+     "Two thirds!"
+    ],
+    [
+     112.52,
+     "A recipe needs a quarter of a cup of milk, then two more quarters."
+    ],
+    [
+     115.06,
+     "That's three quarters of a cup!"
+    ],
+    [
+     116.8,
+     "And if you eat 3 eighths of a pizza, 5 eighths are left."
+    ],
+    [
+     119.78,
+     "So Tom painted five sevenths of the fence, and two sevenths are left."
+    ],
+    [
+     123.26,
+     "One more weekend of painting!"
+    ],
+    [
+     125.14,
+     "Let's remember."
+    ],
+    [
+     125.77,
+     "When the denominators are the same, add or take away the numerators."
+    ],
+    [
+     129.16,
+     "Keep the denominator."
+    ],
+    [
+     131.19,
+     "And 1 whole is the same as 3 thirds, or 8 eighths."
+    ],
+    [
+     134.15,
+     "Well done, shining star! Now practise lesson 13.2 on Camday."
+    ]
+   ],
+   "times": {
+    "13.2-k1": 13.64,
+    "13.2-k2": 45.97,
+    "13.2-k3": 72.0,
+    "13.2-k4": 110.06
+   },
+   "chapters": [
+    [
+     6.54,
+     "Painting a fence"
+    ],
+    [
+     14.44,
+     "Fractions"
+    ],
+    [
+     25.17,
+     "Adding"
+    ],
+    [
+     36.65,
+     "Subtracting"
+    ],
+    [
+     48.62,
+     "Watch me: add and take away"
+    ],
+    [
+     56.31,
+     "Together: from one"
+    ],
+    [
+     67.99,
+     "Your turn"
+    ],
+    [
+     90.14,
+     "Spot the mistake"
+    ],
+    [
+     112.27,
+     "In real life"
+    ],
+    [
+     119.53,
+     "Back to the fence"
+    ],
+    [
+     124.89,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "14.1": {
+   "src": "media/mv/s4/14-1.mp4",
+   "poster": "media/mv/s4/14-1_poster.jpg",
+   "srt": "media/mv/s4/14-1.srt",
+   "dur": 157.44,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.67,
+     "I'm Polly."
+    ],
+    [
+     2.14,
+     "Stage 4 Maths."
+    ],
+    [
+     2.79,
+     "Lesson 14.1: Estimating and measuring area and perimeter."
+    ],
+    [
+     6.24,
+     "Here's a sheet of stickers on squared paper."
+    ],
+    [
+     8.08,
+     "Some stickers are T-shaped, and some are square."
+    ],
+    [
+     10.64,
+     "How could you compare the size of two stickers?"
+    ],
+    [
+     12.6,
+     "Count the squares they cover, or count their corners?"
+    ],
+    [
+     14.81,
+     "Pause the video and choose."
+    ],
+    [
+     17.34,
+     "Let's remember."
+    ],
+    [
+     18.03,
+     "A row of 4 squares has 4 squares."
+    ],
+    [
+     20.08,
+     "Quick question."
+    ],
+    [
+     20.78,
+     "How many squares are in 3 rows of 4?"
+    ],
+    [
+     27.0,
+     "12!"
+    ],
+    [
+     27.35,
+     "3 times 4."
+    ],
+    [
+     29.08,
+     "Area is the amount of surface a shape covers."
+    ],
+    [
+     30.99,
+     "On squared paper, we count the squares."
+    ],
+    [
+     32.64,
+     "Each square is 1 square centimetre."
+    ],
+    [
+     34.67,
+     "Count the T-shape: 1, 2, 3, 4, 5."
+    ],
+    [
+     37.08,
+     "Your turn."
+    ],
+    [
+     37.49,
+     "What is the area of the T-shape, in square centimetres?"
+    ],
+    [
+     39.76,
+     "Pause the video and answer."
+    ],
+    [
+     42.27,
+     "5 square centimetres!"
+    ],
+    [
+     44.31,
+     "Perimeter is the distance all the way around the edge."
+    ],
+    [
+     47.02,
+     "We count the edges on the outside."
+    ],
+    [
+     48.72,
+     "Let's go round: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12!"
+    ],
+    [
+     51.97,
+     "To estimate the area of a curved shape, count the whole squares."
+    ],
+    [
+     54.67,
+     "Then pair up the half squares."
+    ],
+    [
+     56.48,
+     "Watch me."
+    ],
+    [
+     56.92,
+     "A rectangle 4 squares by 3 squares."
+    ],
+    [
+     58.65,
+     "Area: 4 times 3 is 12 square centimetres."
+    ],
+    [
+     61.23,
+     "Perimeter: 4, plus 3, plus 4, plus 3."
+    ],
+    [
+     63.13,
+     "That's 14 centimetres."
+    ],
+    [
+     64.81,
+     "Let's estimate together."
+    ],
+    [
+     65.89,
+     "A shape covers 6 whole squares, and 4 half squares."
+    ],
+    [
+     68.2,
+     "2 halves make 1 whole."
+    ],
+    [
+     69.2,
+     "So 4 halves make how many wholes?"
+    ],
+    [
+     70.69,
+     "Think with me."
+    ],
+    [
+     75.88,
+     "2!"
+    ],
+    [
+     75.98,
+     "So 6 plus 2 is about 8 square centimetres."
+    ],
+    [
+     78.83,
+     "Your turn."
+    ],
+    [
+     79.24,
+     "What is the perimeter of the T-shape, in centimetres?"
+    ],
+    [
+     81.46,
+     "Pause the video and answer."
+    ],
+    [
+     83.98,
+     "12 centimetres."
+    ],
+    [
+     85.91,
+     "One more."
+    ],
+    [
+     86.3,
+     "What is the perimeter of a 2 by 2 square of squares?"
+    ],
+    [
+     88.57,
+     "Pause here if you need more time."
+    ],
+    [
+     100.55,
+     "8 centimetres!"
+    ],
+    [
+     101.27,
+     "2 on each of the 4 sides."
+    ],
+    [
+     103.09,
+     "Kiko found the perimeter of the T-shape."
+    ],
+    [
+     104.71,
+     "He counted the squares, and said 5 centimetres."
+    ],
+    [
+     106.63,
+     "Can you spot the mistake?"
+    ],
+    [
+     112.19,
+     "5 is the area!"
+    ],
+    [
+     112.83,
+     "For the perimeter, we count the edges all the way round."
+    ],
+    [
+     115.37,
+     "That's 12 centimetres."
+    ],
+    [
+     116.91,
+     "Remember: area is the squares inside."
+    ],
+    [
+     118.45,
+     "Perimeter is the edges around."
+    ],
+    [
+     120.24,
+     "Quick check."
+    ],
+    [
+     120.76,
+     "6 whole squares and 4 half squares make about how many square centimetres?"
+    ],
+    [
+     123.98,
+     "Pause the video and answer."
+    ],
+    [
+     126.56,
+     "About 8!"
+    ],
+    [
+     128.22,
+     "Gardeners measure the area of a lawn, to buy the right amount of grass seed."
+    ],
+    [
+     131.91,
+     "And they measure the perimeter, to buy a fence that goes all the way round!"
+    ],
+    [
+     135.47,
+     "So we compare stickers by counting the squares they cover."
+    ],
+    [
+     138.04,
+     "The T-sticker covers 5 squares, and the square sticker covers 4."
+    ],
+    [
+     141.43,
+     "The T-sticker is bigger!"
+    ],
+    [
+     143.38,
+     "Let's remember."
+    ],
+    [
+     144.03,
+     "Area is the squares inside."
+    ],
+    [
+     145.19,
+     "We measure it in square centimetres."
+    ],
+    [
+     147.28,
+     "Perimeter is the distance around, in centimetres."
+    ],
+    [
+     149.99,
+     "Shapes with the same area can have different perimeters!"
+    ],
+    [
+     153.0,
+     "Well done, shining star! Now practise lesson 14.1 on Camday."
+    ]
+   ],
+   "times": {
+    "14.1-k1": 16.29,
+    "14.1-k2": 41.22,
+    "14.1-k3": 82.93,
+    "14.1-k4": 125.51
+   },
+   "chapters": [
+    [
+     5.99,
+     "Sticker sheet"
+    ],
+    [
+     17.09,
+     "Counting squares"
+    ],
+    [
+     28.83,
+     "Area"
+    ],
+    [
+     44.06,
+     "Perimeter"
+    ],
+    [
+     56.23,
+     "Watch me: a rectangle"
+    ],
+    [
+     64.56,
+     "Together: halves"
+    ],
+    [
+     78.58,
+     "Your turn"
+    ],
+    [
+     102.84,
+     "Spot the mistake"
+    ],
+    [
+     127.97,
+     "In real life"
+    ],
+    [
+     135.22,
+     "Back to the stickers"
+    ],
+    [
+     143.13,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "14.2": {
+   "src": "media/mv/s4/14-2.mp4",
+   "poster": "media/mv/s4/14-2_poster.jpg",
+   "srt": "media/mv/s4/14-2.srt",
+   "dur": 147.08,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.68,
+     "I'm Polly."
+    ],
+    [
+     2.15,
+     "Stage 4 Maths."
+    ],
+    [
+     2.81,
+     "Lesson 14.2: Area and perimeter of rectangles."
+    ],
+    [
+     5.78,
+     "Our classroom has a new rectangular rug."
+    ],
+    [
+     7.46,
+     "It's 4 metres long and 3 metres wide."
+    ],
+    [
+     9.57,
+     "How much floor does the rug cover?"
+    ],
+    [
+     11.02,
+     "Pause the video and choose."
+    ],
+    [
+     13.57,
+     "Let's remember."
+    ],
+    [
+     14.37,
+     "4 columns of 3 is 4 times 3."
+    ],
+    [
+     16.39,
+     "Quick question."
+    ],
+    [
+     17.21,
+     "What is 4 times 3?"
+    ],
+    [
+     22.75,
+     "12!"
+    ],
+    [
+     24.31,
+     "We don't need to count every square."
+    ],
+    [
+     25.83,
+     "We multiply!"
+    ],
+    [
+     26.33,
+     "The area is length times width."
+    ],
+    [
+     28.19,
+     "For the rug, 4 times 3 is 12."
+    ],
+    [
+     29.69,
+     "So it covers 12 square metres."
+    ],
+    [
+     31.79,
+     "The perimeter adds all four sides: 4, plus 3, plus 4, plus 3."
+    ],
+    [
+     34.74,
+     "That's 14 metres."
+    ],
+    [
+     36.12,
+     "Or we can add the length and width, then double it."
+    ],
+    [
+     38.65,
+     "4 plus 3 is 7."
+    ],
+    [
+     39.34,
+     "2 times 7 is 14."
+    ],
+    [
+     40.69,
+     "Your turn."
+    ],
+    [
+     41.1,
+     "How long is the ribbon that goes all the way round the rug?"
+    ],
+    [
+     43.54,
+     "Pause the video and choose."
+    ],
+    [
+     46.06,
+     "14 metres!"
+    ],
+    [
+     47.79,
+     "Watch me."
+    ],
+    [
+     48.24,
+     "A rectangle 6 centimetres by 4 centimetres."
+    ],
+    [
+     50.36,
+     "Area: 6 times 4 is 24 square centimetres."
+    ],
+    [
+     52.93,
+     "Perimeter: 6, plus 4, plus 6, plus 4."
+    ],
+    [
+     54.77,
+     "That's 20 centimetres."
+    ],
+    [
+     56.41,
+     "Let's find a missing side together."
+    ],
+    [
+     57.99,
+     "A rectangle has an area of 18 square centimetres, and it's 6 centimetres long."
+    ],
+    [
+     61.52,
+     "How wide is it?"
+    ],
+    [
+     62.2,
+     "6 times what is 18?"
+    ],
+    [
+     63.06,
+     "Think with me."
+    ],
+    [
+     68.24,
+     "3!"
+    ],
+    [
+     68.36,
+     "18 divided by 6 is 3."
+    ],
+    [
+     69.55,
+     "So it's 3 centimetres wide."
+    ],
+    [
+     71.64,
+     "Your turn."
+    ],
+    [
+     72.08,
+     "What is the area of a rectangle 6 centimetres by 4 centimetres?"
+    ],
+    [
+     74.87,
+     "Pause the video and answer."
+    ],
+    [
+     77.46,
+     "24 square centimetres."
+    ],
+    [
+     79.67,
+     "One more."
+    ],
+    [
+     80.06,
+     "What is the perimeter of a rectangle 7 metres by 2 metres?"
+    ],
+    [
+     82.57,
+     "Pause here if you need more time."
+    ],
+    [
+     94.55,
+     "18 metres!"
+    ],
+    [
+     95.17,
+     "7 plus 2 plus 7 plus 2."
+    ],
+    [
+     97.14,
+     "Kiko found the area of the rug."
+    ],
+    [
+     98.49,
+     "He did 4 plus 3, and said 7 square metres."
+    ],
+    [
+     100.33,
+     "Can you spot the mistake?"
+    ],
+    [
+     105.98,
+     "For area, we multiply!"
+    ],
+    [
+     107.0,
+     "4 times 3 is 12 square metres."
+    ],
+    [
+     108.4,
+     "Adding the sides is for perimeter."
+    ],
+    [
+     110.53,
+     "Remember: area, multiply."
+    ],
+    [
+     111.57,
+     "Perimeter, add all the sides."
+    ],
+    [
+     113.33,
+     "Quick check."
+    ],
+    [
+     113.86,
+     "A rectangle has an area of 18, and a length of 6."
+    ],
+    [
+     115.99,
+     "What is the width?"
+    ],
+    [
+     116.78,
+     "Pause the video and choose."
+    ],
+    [
+     119.36,
+     "3!"
+    ],
+    [
+     120.46,
+     "Carpet is sold by the square metre."
+    ],
+    [
+     121.9,
+     "That's area!"
+    ],
+    [
+     122.94,
+     "But skirting board and fences are sold by the metre."
+    ],
+    [
+     125.15,
+     "That's perimeter!"
+    ],
+    [
+     126.42,
+     "So the rug covers 12 square metres of floor, and the ribbon round its edge is 14 metres long."
+    ],
+    [
+     131.21,
+     "Story time on the new rug!"
+    ],
+    [
+     133.36,
+     "Let's remember."
+    ],
+    [
+     134.0,
+     "Area is length times width, in square units."
+    ],
+    [
+     136.44,
+     "Perimeter adds all four sides."
+    ],
+    [
+     138.67,
+     "For a square, the area is side times side, and the perimeter is 4 times the side."
+    ],
+    [
+     142.64,
+     "Well done, shining star! Now practise lesson 14.2 on Camday."
+    ]
+   ],
+   "times": {
+    "14.2-k1": 12.52,
+    "14.2-k2": 45.01,
+    "14.2-k3": 76.41,
+    "14.2-k4": 118.31
+   },
+   "chapters": [
+    [
+     5.53,
+     "Classroom rug"
+    ],
+    [
+     13.32,
+     "Arrays"
+    ],
+    [
+     24.06,
+     "Area of a rectangle"
+    ],
+    [
+     31.54,
+     "Perimeter of a rectangle"
+    ],
+    [
+     47.54,
+     "Watch me: 6 by 4"
+    ],
+    [
+     56.16,
+     "Together: a missing side"
+    ],
+    [
+     71.39,
+     "Your turn"
+    ],
+    [
+     96.89,
+     "Spot the mistake"
+    ],
+    [
+     120.21,
+     "In real life"
+    ],
+    [
+     126.17,
+     "Back to the rug"
+    ],
+    [
+     133.11,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "15.1": {
+   "src": "media/mv/s4/15-1.mp4",
+   "poster": "media/mv/s4/15-1_poster.jpg",
+   "srt": "media/mv/s4/15-1.srt",
+   "dur": 152.04,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.7,
+     "I'm Polly."
+    ],
+    [
+     2.17,
+     "Stage 4 Maths."
+    ],
+    [
+     2.84,
+     "Lesson 15.1: Ordering and comparing numbers."
+    ],
+    [
+     5.73,
+     "In golf, the lowest score wins!"
+    ],
+    [
+     7.17,
+     "Ali scored negative 3."
+    ],
+    [
+     8.19,
+     "Bea scored plus 2."
+    ],
+    [
+     9.03,
+     "Cal scored 0."
+    ],
+    [
+     9.63,
+     "And Dev scored negative 5."
+    ],
+    [
+     11.38,
+     "Who won?"
+    ],
+    [
+     11.74,
+     "Dev, or Bea?"
+    ],
+    [
+     12.26,
+     "Pause the video and choose."
+    ],
+    [
+     14.84,
+     "Let's remember."
+    ],
+    [
+     15.47,
+     "Numbers get smaller as we go to the left."
+    ],
+    [
+     17.73,
+     "Quick question."
+    ],
+    [
+     18.42,
+     "Which is smaller: negative 1, or 1?"
+    ],
+    [
+     24.57,
+     "Negative 1!"
+    ],
+    [
+     25.23,
+     "It's further left."
+    ],
+    [
+     26.87,
+     "This sign means is less than."
+    ],
+    [
+     28.04,
+     "This one means is greater than."
+    ],
+    [
+     29.29,
+     "And this one means is equal to."
+    ],
+    [
+     30.54,
+     "The open mouth always faces the bigger number!"
+    ],
+    [
+     32.95,
+     "So negative 5 is less than negative 3."
+    ],
+    [
+     34.58,
+     "Here are the golf scores on a number line."
+    ],
+    [
+     36.38,
+     "Dev is furthest left, so Dev won!"
+    ],
+    [
+     38.35,
+     "Your turn."
+    ],
+    [
+     38.79,
+     "Which sign goes in the box: negative 5, box, negative 3?"
+    ],
+    [
+     41.25,
+     "Pause the video and choose."
+    ],
+    [
+     43.84,
+     "Less than!"
+    ],
+    [
+     45.14,
+     "For bigger numbers, compare the digits from the left."
+    ],
+    [
+     48.12,
+     "4085 and 4580."
+    ],
+    [
+     48.91,
+     "The thousands are the same."
+    ],
+    [
+     50.43,
+     "Hundreds: 0 is less than 5."
+    ],
+    [
+     51.96,
+     "So 4085 is less than 4580."
+    ],
+    [
+     53.97,
+     "And negative numbers are always less than zero, and less than every positive number."
+    ],
+    [
+     58.05,
+     "Watch me order negative 4, 1, negative 9 and 0, smallest first."
+    ],
+    [
+     61.09,
+     "Negative 9 is furthest left."
+    ],
+    [
+     62.44,
+     "Then negative 4, then 0, then 1."
+    ],
+    [
+     64.54,
+     "Let's compare 6702 and 6720 together."
+    ],
+    [
+     66.5,
+     "Thousands: same."
+    ],
+    [
+     67.35,
+     "Hundreds: same."
+    ],
+    [
+     68.15,
+     "Tens: 0 and 2."
+    ],
+    [
+     68.89,
+     "Which is bigger?"
+    ],
+    [
+     69.74,
+     "Think with me."
+    ],
+    [
+     75.03,
+     "2 tens is bigger."
+    ],
+    [
+     76.17,
+     "So 6702 is less than 6720."
+    ],
+    [
+     78.47,
+     "Your turn."
+    ],
+    [
+     79.0,
+     "Which sign goes in the box: 6702, box, 6720?"
+    ],
+    [
+     81.35,
+     "Pause the video and choose."
+    ],
+    [
+     84.19,
+     "Less than."
+    ],
+    [
+     85.63,
+     "One more."
+    ],
+    [
+     86.03,
+     "Order these from smallest: 5, negative 2, negative 6."
+    ],
+    [
+     88.42,
+     "Pause here if you need more time."
+    ],
+    [
+     100.46,
+     "Negative 6, negative 2, then 5!"
+    ],
+    [
+     102.82,
+     "Kiko compared negative 7 and negative 2."
+    ],
+    [
+     104.68,
+     "He said negative 7 is greater, because 7 is bigger than 2."
+    ],
+    [
+     107.38,
+     "Can you spot the mistake?"
+    ],
+    [
+     113.09,
+     "Negative 7 is further left on the number line."
+    ],
+    [
+     115.13,
+     "So it's smaller!"
+    ],
+    [
+     115.84,
+     "Negative 7 is less than negative 2."
+    ],
+    [
+     117.95,
+     "Remember: further left means smaller."
+    ],
+    [
+     120.25,
+     "Quick check."
+    ],
+    [
+     120.78,
+     "Which sign goes in the box: negative 7, box, negative 2?"
+    ],
+    [
+     123.24,
+     "Pause the video and choose."
+    ],
+    [
+     125.83,
+     "Less than!"
+    ],
+    [
+     127.29,
+     "Golf scores, temperatures and even bank balances can be negative."
+    ],
+    [
+     130.44,
+     "We compare them on a number line, just like today!"
+    ],
+    [
+     133.1,
+     "So the order, best first, is Dev, Ali, Cal, then Bea."
+    ],
+    [
+     135.27,
+     "Dev won with negative 5!"
+    ],
+    [
+     136.8,
+     "Hole in one!"
+    ],
+    [
+     138.22,
+     "Let's remember."
+    ],
+    [
+     138.86,
+     "This sign means less than."
+    ],
+    [
+     139.98,
+     "This one means greater than."
+    ],
+    [
+     141.17,
+     "And this one means equal."
+    ],
+    [
+     142.79,
+     "For negatives, further from zero is smaller."
+    ],
+    [
+     145.24,
+     "For bigger numbers, compare from the left."
+    ],
+    [
+     147.68,
+     "Well done, shining star! Now practise lesson 15.1 on Camday."
+    ]
+   ],
+   "times": {
+    "15.1-k1": 13.79,
+    "15.1-k2": 42.79,
+    "15.1-k3": 83.14,
+    "15.1-k4": 124.78
+   },
+   "chapters": [
+    [
+     5.48,
+     "Golf scores"
+    ],
+    [
+     14.6,
+     "Number line"
+    ],
+    [
+     26.62,
+     "Comparing with signs"
+    ],
+    [
+     44.89,
+     "Ordering bigger numbers"
+    ],
+    [
+     57.8,
+     "Watch me: order them"
+    ],
+    [
+     64.29,
+     "Together: two close numbers"
+    ],
+    [
+     78.22,
+     "Your turn"
+    ],
+    [
+     102.57,
+     "Spot the mistake"
+    ],
+    [
+     127.04,
+     "In real life"
+    ],
+    [
+     132.85,
+     "Back to the golf"
+    ],
+    [
+     137.97,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "15.2": {
+   "src": "media/mv/s4/15-2.mp4",
+   "poster": "media/mv/s4/15-2_poster.jpg",
+   "srt": "media/mv/s4/15-2.srt",
+   "dur": 151.44,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.68,
+     "I'm Polly."
+    ],
+    [
+     2.15,
+     "Stage 4 Maths."
+    ],
+    [
+     2.8,
+     "Lesson 15.2: Working with special numbers."
+    ],
+    [
+     5.57,
+     "A builder makes square patios from square tiles."
+    ],
+    [
+     7.75,
+     "The first uses 1 tile."
+    ],
+    [
+     8.75,
+     "The next uses 4 tiles."
+    ],
+    [
+     9.75,
+     "Then 9 tiles."
+    ],
+    [
+     10.89,
+     "How many tiles will the next patio use?"
+    ],
+    [
+     12.58,
+     "Pause the video and choose."
+    ],
+    [
+     15.15,
+     "Let's remember."
+    ],
+    [
+     16.03,
+     "3 times 3 is 9."
+    ],
+    [
+     17.46,
+     "Quick question."
+    ],
+    [
+     18.29,
+     "What is 4 times 4?"
+    ],
+    [
+     23.83,
+     "16!"
+    ],
+    [
+     25.49,
+     "A square number is a number multiplied by itself."
+    ],
+    [
+     27.73,
+     "It makes a square pattern."
+    ],
+    [
+     28.92,
+     "4 times 4 is 16."
+    ],
+    [
+     29.65,
+     "That's the next patio!"
+    ],
+    [
+     31.21,
+     "The square numbers up to 100 are 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100."
+    ],
+    [
+     36.97,
+     "Your turn."
+    ],
+    [
+     37.43,
+     "A chessboard is 8 squares by 8 squares."
+    ],
+    [
+     39.23,
+     "What is 8 times 8?"
+    ],
+    [
+     40.06,
+     "Pause the video and answer."
+    ],
+    [
+     42.71,
+     "64!"
+    ],
+    [
+     44.41,
+     "Multiples of 4 are 4, 8, 12, 16, 20, 24."
+    ],
+    [
+     47.14,
+     "Multiples of 6 are 6, 12, 18, 24."
+    ],
+    [
+     49.94,
+     "Numbers in both lists are common multiples: 12, and 24."
+    ],
+    [
+     52.44,
+     "They're useful when things repeat together."
+    ],
+    [
+     54.95,
+     "Watch me."
+    ],
+    [
+     55.45,
+     "Is 36 a square number?"
+    ],
+    [
+     56.68,
+     "6 times 6 is 36."
+    ],
+    [
+     57.57,
+     "Yes!"
+    ],
+    [
+     58.34,
+     "Is 20 a square number?"
+    ],
+    [
+     59.6,
+     "4 times 4 is 16, and 5 times 5 is 25."
+    ],
+    [
+     61.73,
+     "20 is in between."
+    ],
+    [
+     62.7,
+     "So no!"
+    ],
+    [
+     63.6,
+     "Let's find the first common multiple of 3 and 5 together."
+    ],
+    [
+     66.52,
+     "Multiples of 3: 3, 6, 9, 12, 15."
+    ],
+    [
+     68.16,
+     "Multiples of 5: 5, 10, 15."
+    ],
+    [
+     69.49,
+     "Which is in both?"
+    ],
+    [
+     70.36,
+     "Think with me."
+    ],
+    [
+     75.63,
+     "15!"
+    ],
+    [
+     77.05,
+     "Your turn."
+    ],
+    [
+     77.49,
+     "What is the first common multiple of 3 and 5?"
+    ],
+    [
+     79.49,
+     "Pause the video and choose."
+    ],
+    [
+     82.09,
+     "15."
+    ],
+    [
+     83.81,
+     "One more."
+    ],
+    [
+     84.2,
+     "Bus A comes every 4 minutes."
+    ],
+    [
+     85.42,
+     "Bus B comes every 6 minutes."
+    ],
+    [
+     86.64,
+     "Both leave at 9 o'clock."
+    ],
+    [
+     87.68,
+     "When are they together again?"
+    ],
+    [
+     88.95,
+     "Pause here if you need more time."
+    ],
+    [
+     100.94,
+     "At 9:12!"
+    ],
+    [
+     101.39,
+     "12 is the first common multiple of 4 and 6."
+    ],
+    [
+     104.41,
+     "Kiko worked out the square of 7."
+    ],
+    [
+     105.96,
+     "He did 7 plus 7, and got 14."
+    ],
+    [
+     107.31,
+     "Can you spot the mistake?"
+    ],
+    [
+     113.06,
+     "Squaring means multiplying a number by itself!"
+    ],
+    [
+     115.37,
+     "7 times 7 is 49."
+    ],
+    [
+     116.73,
+     "Remember: square means the number times the same number."
+    ],
+    [
+     119.66,
+     "Quick check."
+    ],
+    [
+     120.17,
+     "What is the square of 7?"
+    ],
+    [
+     121.2,
+     "Pause the video and choose."
+    ],
+    [
+     123.75,
+     "49!"
+    ],
+    [
+     125.27,
+     "A chessboard has 8 times 8 squares."
+    ],
+    [
+     127.06,
+     "That's 64!"
+    ],
+    [
+     128.12,
+     "And traffic lights and buses repeat on common multiples."
+    ],
+    [
+     131.07,
+     "So the next patio uses 16 tiles."
+    ],
+    [
+     132.94,
+     "4 times 4."
+    ],
+    [
+     133.52,
+     "Then 25, then 36!"
+    ],
+    [
+     135.06,
+     "Square patios everywhere!"
+    ],
+    [
+     137.19,
+     "Let's remember."
+    ],
+    [
+     138.19,
+     "Square numbers: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100."
+    ],
+    [
+     142.29,
+     "Multiples are the numbers in a times table."
+    ],
+    [
+     144.7,
+     "Common multiples are in both lists."
+    ],
+    [
+     147.05,
+     "Well done, shining star! Now practise lesson 15.2 on Camday."
+    ]
+   ],
+   "times": {
+    "15.2-k1": 14.1,
+    "15.2-k2": 41.66,
+    "15.2-k3": 81.04,
+    "15.2-k4": 122.7
+   },
+   "chapters": [
+    [
+     5.32,
+     "Square patios"
+    ],
+    [
+     14.9,
+     "Multiplication"
+    ],
+    [
+     25.24,
+     "Square numbers"
+    ],
+    [
+     44.16,
+     "Common multiples"
+    ],
+    [
+     54.7,
+     "Watch me: is it square?"
+    ],
+    [
+     63.35,
+     "Together: 3 and 5"
+    ],
+    [
+     76.8,
+     "Your turn"
+    ],
+    [
+     104.16,
+     "Spot the mistake"
+    ],
+    [
+     125.02,
+     "In real life"
+    ],
+    [
+     130.82,
+     "Back to the patios"
+    ],
+    [
+     136.94,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "15.3": {
+   "src": "media/mv/s4/15-3.mp4",
+   "poster": "media/mv/s4/15-3_poster.jpg",
+   "srt": "media/mv/s4/15-3.srt",
+   "dur": 139.44,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.66,
+     "I'm Polly."
+    ],
+    [
+     2.13,
+     "Stage 4 Maths."
+    ],
+    [
+     2.77,
+     "Lesson 15.3: Tests of divisibility."
+    ],
+    [
+     5.19,
+     "A bank packs coins in rolls of 25."
+    ],
+    [
+     6.97,
+     "A café brings 475 coins."
+    ],
+    [
+     8.78,
+     "Will the coins fill the rolls exactly?"
+    ],
+    [
+     10.34,
+     "Pause the video and choose: yes or no."
+    ],
+    [
+     13.31,
+     "Let's remember."
+    ],
+    [
+     14.05,
+     "Multiples of 10 end in 0."
+    ],
+    [
+     15.84,
+     "Quick question."
+    ],
+    [
+     16.69,
+     "Is 230 a multiple of 10?"
+    ],
+    [
+     22.61,
+     "Yes!"
+    ],
+    [
+     22.92,
+     "It ends in 0."
+    ],
+    [
+     24.51,
+     "Here are some quick tests."
+    ],
+    [
+     25.76,
+     "For 2, 5 and 10, look at the last digit."
+    ],
+    [
+     28.24,
+     "For 25, 50 and 100, look at the last two digits."
+    ],
+    [
+     30.98,
+     "475 ends in 75, so it divides by 25."
+    ],
+    [
+     33.03,
+     "That's 19 rolls exactly!"
+    ],
+    [
+     34.95,
+     "A number can pass lots of tests."
+    ],
+    [
+     36.89,
+     "600 divides by 2, 5, 10, 25, 50 and 100!"
+    ],
+    [
+     39.87,
+     "Your turn."
+    ],
+    [
+     40.41,
+     "Is 600 divisible by 100?"
+    ],
+    [
+     41.72,
+     "Pause the video and choose."
+    ],
+    [
+     44.6,
+     "Yes!"
+    ],
+    [
+     44.78,
+     "It ends in 00."
+    ],
+    [
+     45.44,
+     "The tests save you doing the whole division."
+    ],
+    [
+     48.05,
+     "Watch me."
+    ],
+    [
+     48.53,
+     "Is 1357 divisible by 2?"
+    ],
+    [
+     49.73,
+     "The last digit is 7."
+    ],
+    [
+     50.78,
+     "That's odd."
+    ],
+    [
+     51.36,
+     "So no!"
+    ],
+    [
+     52.23,
+     "Is 1450 divisible by 25?"
+    ],
+    [
+     53.62,
+     "The last two digits are 50."
+    ],
+    [
+     55.18,
+     "So yes!"
+    ],
+    [
+     56.13,
+     "Let's test 85 together."
+    ],
+    [
+     57.31,
+     "Does it divide by 2?"
+    ],
+    [
+     58.33,
+     "By 5?"
+    ],
+    [
+     58.58,
+     "By 10?"
+    ],
+    [
+     58.89,
+     "It ends in 5."
+    ],
+    [
+     59.55,
+     "Think with me."
+    ],
+    [
+     64.81,
+     "Only 5!"
+    ],
+    [
+     65.14,
+     "It ends in 5, not 0, and it's odd."
+    ],
+    [
+     67.31,
+     "Your turn."
+    ],
+    [
+     67.86,
+     "Is 2050 divisible by 100?"
+    ],
+    [
+     69.24,
+     "Pause the video and choose."
+    ],
+    [
+     72.13,
+     "No!"
+    ],
+    [
+     72.34,
+     "It ends in 50, not 00."
+    ],
+    [
+     74.47,
+     "One more."
+    ],
+    [
+     74.93,
+     "Is 750 divisible by 50?"
+    ],
+    [
+     76.11,
+     "Pause here if you need more time."
+    ],
+    [
+     88.36,
+     "Yes!"
+    ],
+    [
+     88.67,
+     "It ends in 50."
+    ],
+    [
+     90.34,
+     "Kiko tested 135."
+    ],
+    [
+     91.12,
+     "He said it ends in 5, so it divides by 25."
+    ],
+    [
+     93.19,
+     "Can you spot the mistake?"
+    ],
+    [
+     98.97,
+     "For 25, we look at the last two digits!"
+    ],
+    [
+     101.3,
+     "35 isn't 00, 25, 50 or 75."
+    ],
+    [
+     102.86,
+     "So 135 does not divide by 25."
+    ],
+    [
+     105.14,
+     "Remember: for 25, 50 and 100, look at the last two digits."
+    ],
+    [
+     108.91,
+     "Quick check."
+    ],
+    [
+     109.54,
+     "Is 135 divisible by 25?"
+    ],
+    [
+     110.76,
+     "Pause the video and choose."
+    ],
+    [
+     113.58,
+     "No!"
+    ],
+    [
+     114.74,
+     "Banks pack coins in 25s and 50s."
+    ],
+    [
+     117.23,
+     "And egg boxes come in 6s and 10s."
+    ],
+    [
+     119.65,
+     "So 475 coins fill the rolls exactly."
+    ],
+    [
+     121.57,
+     "It ends in 75, so it divides by 25."
+    ],
+    [
+     123.43,
+     "That's 19 rolls!"
+    ],
+    [
+     124.84,
+     "Off to the bank!"
+    ],
+    [
+     126.29,
+     "Let's remember."
+    ],
+    [
+     127.02,
+     "For 2, 5 and 10, look at the last digit."
+    ],
+    [
+     129.53,
+     "For 25, 50 and 100, look at the last two digits."
+    ],
+    [
+     132.86,
+     "A number can pass lots of tests!"
+    ],
+    [
+     135.02,
+     "Well done, shining star! Now practise lesson 15.3 on Camday."
+    ]
+   ],
+   "times": {
+    "15.3-k1": 12.26,
+    "15.3-k2": 43.55,
+    "15.3-k3": 71.08,
+    "15.3-k4": 112.53
+   },
+   "chapters": [
+    [
+     4.94,
+     "Coin rolls"
+    ],
+    [
+     13.05,
+     "Multiples of 10"
+    ],
+    [
+     24.26,
+     "Tests of divisibility"
+    ],
+    [
+     34.7,
+     "Using the tests"
+    ],
+    [
+     47.8,
+     "Watch me: test them"
+    ],
+    [
+     55.88,
+     "Together: 85"
+    ],
+    [
+     67.06,
+     "Your turn"
+    ],
+    [
+     90.09,
+     "Spot the mistake"
+    ],
+    [
+     114.49,
+     "In real life"
+    ],
+    [
+     119.39,
+     "Back to the café"
+    ],
+    [
+     126.04,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "16.2": {
+   "src": "media/mv/s4/16-2.mp4",
+   "poster": "media/mv/s4/16-2_poster.jpg",
+   "srt": "media/mv/s4/16-2.srt",
+   "dur": 140.44,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.67,
+     "I'm Polly."
+    ],
+    [
+     2.13,
+     "Stage 4 Maths."
+    ],
+    [
+     2.79,
+     "Lesson 16.2: Dot plots and interpreting data."
+    ],
+    [
+     5.68,
+     "A shoe shop wants to know which children's size to order the most of."
+    ],
+    [
+     8.64,
+     "They record the shoe sizes of 15 children."
+    ],
+    [
+     10.99,
+     "What's a quick way to show the sizes?"
+    ],
+    [
+     12.51,
+     "A dot plot, or a timetable?"
+    ],
+    [
+     13.62,
+     "Pause the video and choose."
+    ],
+    [
+     16.13,
+     "Let's remember."
+    ],
+    [
+     16.88,
+     "In 2, 3, 3, 5, the number 3 appears the most."
+    ],
+    [
+     19.66,
+     "Quick question."
+    ],
+    [
+     20.42,
+     "Which number appears most in 4, 6, 6, 6, 7?"
+    ],
+    [
+     27.16,
+     "6!"
+    ],
+    [
+     28.41,
+     "A dot plot puts one dot above a number line for each child."
+    ],
+    [
+     31.25,
+     "Size 2: 1 dot."
+    ],
+    [
+     31.93,
+     "Size 3: 3 dots."
+    ],
+    [
+     32.65,
+     "Size 4: 6 dots."
+    ],
+    [
+     33.37,
+     "Size 5: 4 dots."
+    ],
+    [
+     34.09,
+     "Size 6: 1 dot."
+    ],
+    [
+     35.32,
+     "Size 4 has the tallest column."
+    ],
+    [
+     36.65,
+     "So the shop should order most size 4 shoes!"
+    ],
+    [
+     39.11,
+     "Your turn."
+    ],
+    [
+     39.56,
+     "How many children wear size 4?"
+    ],
+    [
+     40.9,
+     "Pause the video and choose."
+    ],
+    [
+     43.51,
+     "6 children!"
+    ],
+    [
+     45.29,
+     "The mode is the value that appears most often."
+    ],
+    [
+     47.3,
+     "Here, the mode is size 4."
+    ],
+    [
+     48.94,
+     "We can use the mode to compare groups."
+    ],
+    [
+     50.5,
+     "If class A's mode is 4, and class B's mode is 5, class B tends to have bigger feet!"
+    ],
+    [
+     54.46,
+     "Watch me find the mode of these goals: 0, 2, 1, 2, 3, 2, 1."
+    ],
+    [
+     57.33,
+     "2 appears 3 times."
+    ],
+    [
+     58.21,
+     "That's the most."
+    ],
+    [
+     58.99,
+     "So the mode is 2."
+    ],
+    [
+     60.37,
+     "Let's count all the children on the dot plot together."
+    ],
+    [
+     62.78,
+     "1, plus 3, plus 6, plus 4, plus 1."
+    ],
+    [
+     64.3,
+     "How many?"
+    ],
+    [
+     64.71,
+     "Think with me."
+    ],
+    [
+     69.88,
+     "15 children!"
+    ],
+    [
+     71.64,
+     "Your turn."
+    ],
+    [
+     72.08,
+     "How many children are there altogether?"
+    ],
+    [
+     73.77,
+     "Pause the video and answer."
+    ],
+    [
+     76.35,
+     "15."
+    ],
+    [
+     77.92,
+     "One more."
+    ],
+    [
+     78.3,
+     "How many children wear size 3 or smaller?"
+    ],
+    [
+     80.05,
+     "Pause here if you need more time."
+    ],
+    [
+     92.0,
+     "4!"
+    ],
+    [
+     92.11,
+     "1 child in size 2, and 3 in size 3."
+    ],
+    [
+     94.69,
+     "Kiko found the mode of the shoe sizes."
+    ],
+    [
+     96.32,
+     "He said the mode is 6, because the tallest column has 6 dots."
+    ],
+    [
+     98.94,
+     "Can you spot the mistake?"
+    ],
+    [
+     104.57,
+     "6 is how many children."
+    ],
+    [
+     105.61,
+     "The mode is the size: size 4!"
+    ],
+    [
+     107.46,
+     "Remember: the mode is the value, not how many times it appears."
+    ],
+    [
+     110.61,
+     "Quick check."
+    ],
+    [
+     111.11,
+     "What is the mode of the shoe sizes?"
+    ],
+    [
+     112.57,
+     "Pause the video and choose."
+    ],
+    [
+     115.09,
+     "Size 4!"
+    ],
+    [
+     116.68,
+     "Shops order the most common sizes, so they don't run out."
+    ],
+    [
+     119.55,
+     "And teachers compare test results using the mode."
+    ],
+    [
+     122.21,
+     "So the dot plot shows that size 4 is the mode."
+    ],
+    [
+     124.23,
+     "The shop should order the most size 4 shoes!"
+    ],
+    [
+     126.7,
+     "Size 4, coming up!"
+    ],
+    [
+     128.75,
+     "Let's remember."
+    ],
+    [
+     129.36,
+     "A dot plot shows one dot for each value."
+    ],
+    [
+     131.54,
+     "The mode is the most common value."
+    ],
+    [
+     133.79,
+     "Use the mode to compare groups."
+    ],
+    [
+     135.99,
+     "Well done, shining star! Now practise lesson 16.2 on Camday."
+    ]
+   ],
+   "times": {
+    "16.2-k1": 15.08,
+    "16.2-k2": 42.46,
+    "16.2-k3": 75.3,
+    "16.2-k4": 114.04
+   },
+   "chapters": [
+    [
+     5.43,
+     "Shoe sizes"
+    ],
+    [
+     15.88,
+     "Most common"
+    ],
+    [
+     28.16,
+     "Dot plots"
+    ],
+    [
+     45.04,
+     "The mode"
+    ],
+    [
+     54.21,
+     "Watch me: a list"
+    ],
+    [
+     60.12,
+     "Together: count them all"
+    ],
+    [
+     71.39,
+     "Your turn"
+    ],
+    [
+     94.44,
+     "Spot the mistake"
+    ],
+    [
+     116.43,
+     "In real life"
+    ],
+    [
+     121.96,
+     "Back to the shoe shop"
+    ],
+    [
+     128.5,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "16.1": {
+   "src": "media/mv/s4/16-1.mp4",
+   "poster": "media/mv/s4/16-1_poster.jpg",
+   "srt": "media/mv/s4/16-1.srt",
+   "dur": 146.16,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.67,
+     "I'm Polly."
+    ],
+    [
+     2.13,
+     "Stage 4 Maths."
+    ],
+    [
+     2.78,
+     "Lesson 16.1: Pictograms and bar charts."
+    ],
+    [
+     5.38,
+     "A class counted their library books."
+    ],
+    [
+     7.27,
+     "Monday 10, Tuesday 25, Wednesday 15, Thursday 30, and Friday 20."
+    ],
+    [
+     11.19,
+     "What's a good way to show this, so the busiest day jumps out?"
+    ],
+    [
+     13.64,
+     "A bar chart or pictogram, or a list of words?"
+    ],
+    [
+     15.44,
+     "Pause the video and choose."
+    ],
+    [
+     17.93,
+     "Let's remember counting in 5s."
+    ],
+    [
+     19.86,
+     "5, 10, 15, 20, 25."
+    ],
+    [
+     21.58,
+     "Quick question."
+    ],
+    [
+     22.38,
+     "Count in 5s: 25, 30."
+    ],
+    [
+     23.45,
+     "What comes next?"
+    ],
+    [
+     28.85,
+     "35!"
+    ],
+    [
+     30.47,
+     "In a pictogram, one picture stands for several things."
+    ],
+    [
+     32.8,
+     "Always check the key!"
+    ],
+    [
+     33.71,
+     "Here, one book picture means 5 books."
+    ],
+    [
+     35.86,
+     "Thursday has the most: 6 pictures."
+    ],
+    [
+     37.64,
+     "6 times 5 is 30 books."
+    ],
+    [
+     39.34,
+     "Your turn."
+    ],
+    [
+     39.78,
+     "Friday has 4 book pictures."
+    ],
+    [
+     40.97,
+     "How many books is that?"
+    ],
+    [
+     41.98,
+     "Pause the video and choose."
+    ],
+    [
+     44.57,
+     "20!"
+    ],
+    [
+     44.92,
+     "4 times 5."
+    ],
+    [
+     46.63,
+     "A bar chart has a scale."
+    ],
+    [
+     47.72,
+     "It can go up in 2s, 5s or 10s."
+    ],
+    [
+     49.08,
+     "This one goes up in 5s."
+    ],
+    [
+     50.67,
+     "Read where the top of each bar meets the scale."
+    ],
+    [
+     52.81,
+     "Tuesday's bar reaches 25."
+    ],
+    [
+     54.5,
+     "Watch me read a different pictogram."
+    ],
+    [
+     56.06,
+     "Here, one book means 4."
+    ],
+    [
+     57.06,
+     "The row has 3 books, and half a book."
+    ],
+    [
+     59.23,
+     "3 times 4 is 12."
+    ],
+    [
+     60.19,
+     "Half of 4 is 2."
+    ],
+    [
+     61.1,
+     "So it's 14 books."
+    ],
+    [
+     62.67,
+     "Let's read a scale that goes up in 2s, together."
+    ],
+    [
+     64.83,
+     "A bar stops halfway between 8 and 10."
+    ],
+    [
+     66.49,
+     "Half of 2 is 1."
+    ],
+    [
+     67.16,
+     "So what's the value?"
+    ],
+    [
+     68.06,
+     "Think with me."
+    ],
+    [
+     73.23,
+     "9!"
+    ],
+    [
+     74.7,
+     "Your turn."
+    ],
+    [
+     75.17,
+     "On a scale in 2s, what is halfway between 8 and 10?"
+    ],
+    [
+     77.58,
+     "Pause the video and choose."
+    ],
+    [
+     80.25,
+     "9."
+    ],
+    [
+     81.41,
+     "One more."
+    ],
+    [
+     81.78,
+     "How many more books were read on Thursday than on Monday?"
+    ],
+    [
+     84.13,
+     "Pause here if you need more time."
+    ],
+    [
+     96.03,
+     "20!"
+    ],
+    [
+     96.32,
+     "30 take away 10."
+    ],
+    [
+     98.42,
+     "One book picture means 5 books."
+    ],
+    [
+     99.8,
+     "Wednesday has 3 pictures."
+    ],
+    [
+     100.91,
+     "Kiko said Wednesday is 3 books."
+    ],
+    [
+     102.29,
+     "Can you spot the mistake?"
+    ],
+    [
+     107.96,
+     "Kiko forgot the key!"
+    ],
+    [
+     108.97,
+     "Each picture is 5 books."
+    ],
+    [
+     110.18,
+     "3 times 5 is 15."
+    ],
+    [
+     111.53,
+     "Remember: always check what one picture is worth."
+    ],
+    [
+     114.15,
+     "Quick check."
+    ],
+    [
+     114.69,
+     "One book picture is 5."
+    ],
+    [
+     115.68,
+     "How many is 3 book pictures?"
+    ],
+    [
+     116.94,
+     "Pause the video and choose."
+    ],
+    [
+     119.55,
+     "15!"
+    ],
+    [
+     121.14,
+     "Schools, sports clubs and shops use charts to show what's popular."
+    ],
+    [
+     124.49,
+     "A shop might see that Saturday is its busiest day!"
+    ],
+    [
+     127.06,
+     "So a bar chart shows it clearly."
+    ],
+    [
+     128.48,
+     "Thursday was the busiest day, with 30 books!"
+    ],
+    [
+     130.99,
+     "Happy reading!"
+    ],
+    [
+     132.78,
+     "Let's remember."
+    ],
+    [
+     133.39,
+     "In a pictogram, multiply the pictures by the key."
+    ],
+    [
+     135.92,
+     "In a bar chart, read the scale."
+    ],
+    [
+     137.36,
+     "It might go up in 2s, 5s or 10s."
+    ],
+    [
+     139.4,
+     "Halfway between two lines is half a step."
+    ],
+    [
+     141.72,
+     "Well done, shining star! Now practise lesson 16.1 on Camday."
+    ]
+   ],
+   "times": {
+    "16.1-k1": 16.88,
+    "16.1-k2": 43.52,
+    "16.1-k3": 79.2,
+    "16.1-k4": 118.5
+   },
+   "chapters": [
+    [
+     5.13,
+     "Books read"
+    ],
+    [
+     17.68,
+     "Counting in 5s"
+    ],
+    [
+     30.22,
+     "Pictograms"
+    ],
+    [
+     46.38,
+     "Bar charts"
+    ],
+    [
+     54.25,
+     "Watch me: half a picture"
+    ],
+    [
+     62.42,
+     "Together: halfway"
+    ],
+    [
+     74.45,
+     "Your turn"
+    ],
+    [
+     98.17,
+     "Spot the mistake"
+    ],
+    [
+     120.89,
+     "In real life"
+    ],
+    [
+     126.81,
+     "Back to the books"
+    ],
+    [
+     132.53,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "17.2": {
+   "src": "media/mv/s4/17-2.mp4",
+   "poster": "media/mv/s4/17-2_poster.jpg",
+   "srt": "media/mv/s4/17-2.srt",
+   "dur": 154.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.67,
+     "I'm Polly."
+    ],
+    [
+     2.14,
+     "Stage 4 Maths."
+    ],
+    [
+     2.79,
+     "Lesson 17.2: Developing written methods of division."
+    ],
+    [
+     6.02,
+     "A farm picks 156 apples."
+    ],
+    [
+     7.13,
+     "They pack them in trays of 6."
+    ],
+    [
+     8.48,
+     "How many trays do they fill?"
+    ],
+    [
+     10.34,
+     "Pause the video and work it out."
+    ],
+    [
+     13.26,
+     "Let's remember."
+    ],
+    [
+     14.22,
+     "6 times 20 is 120."
+    ],
+    [
+     15.93,
+     "Quick question."
+    ],
+    [
+     16.7,
+     "What is 36 divided by 6?"
+    ],
+    [
+     22.48,
+     "6!"
+    ],
+    [
+     23.65,
+     "Estimate first."
+    ],
+    [
+     24.5,
+     "150 divided by 6 is 25, so it's about 25 trays."
+    ],
+    [
+     27.73,
+     "Now take away chunks of 6 we know."
+    ],
+    [
+     29.76,
+     "20 trays is 120 apples."
+    ],
+    [
+     31.13,
+     "156 take away 120 leaves 36."
+    ],
+    [
+     33.35,
+     "36 is 6 trays."
+    ],
+    [
+     34.29,
+     "36 take away 36 leaves 0."
+    ],
+    [
+     36.52,
+     "20 trays plus 6 trays is 26 trays!"
+    ],
+    [
+     39.19,
+     "Short division works from the left."
+    ],
+    [
+     40.88,
+     "15 tens divided by 6 is 2 tens, with 3 tens left over."
+    ],
+    [
+     44.02,
+     "Carry the 3 tens to make 36 ones."
+    ],
+    [
+     45.84,
+     "36 divided by 6 is 6."
+    ],
+    [
+     46.99,
+     "So the answer is 26."
+    ],
+    [
+     48.64,
+     "Your turn."
+    ],
+    [
+     49.14,
+     "What is 182 divided by 7?"
+    ],
+    [
+     50.39,
+     "Pause the video and choose."
+    ],
+    [
+     53.13,
+     "26!"
+    ],
+    [
+     53.35,
+     "140 is 20 sevens, and 42 is 6 sevens."
+    ],
+    [
+     56.53,
+     "Watch me do 130 divided by 4."
+    ],
+    [
+     58.36,
+     "30 fours is 120."
+    ],
+    [
+     59.37,
+     "That leaves 10."
+    ],
+    [
+     60.87,
+     "2 fours is 8."
+    ],
+    [
+     61.5,
+     "That leaves 2."
+    ],
+    [
+     62.18,
+     "2 is less than 4, so it's the remainder."
+    ],
+    [
+     64.68,
+     "So 130 divided by 4 is 32, remainder 2."
+    ],
+    [
+     67.74,
+     "Let's do 96 divided by 4 together."
+    ],
+    [
+     69.66,
+     "20 fours is 80."
+    ],
+    [
+     70.52,
+     "16 is left."
+    ],
+    [
+     71.14,
+     "16 is 4 fours."
+    ],
+    [
+     71.93,
+     "So 20 plus 4."
+    ],
+    [
+     72.67,
+     "Think with me."
+    ],
+    [
+     78.02,
+     "24!"
+    ],
+    [
+     79.53,
+     "Your turn."
+    ],
+    [
+     80.03,
+     "What is 130 divided by 4?"
+    ],
+    [
+     81.29,
+     "Pause the video and choose."
+    ],
+    [
+     84.04,
+     "32 remainder 2."
+    ],
+    [
+     86.12,
+     "One more."
+    ],
+    [
+     86.55,
+     "What is 75 divided by 4?"
+    ],
+    [
+     87.69,
+     "Pause here if you need more time."
+    ],
+    [
+     99.81,
+     "18 remainder 3!"
+    ],
+    [
+     100.76,
+     "18 fours is 72, and 3 is left."
+    ],
+    [
+     103.21,
+     "150 children go camping."
+    ],
+    [
+     104.45,
+     "8 children fit in each tent."
+    ],
+    [
+     105.89,
+     "Kiko said 150 divided by 8 is 18 remainder 6, so they need 18 tents."
+    ],
+    [
+     109.39,
+     "Can you spot the mistake?"
+    ],
+    [
+     115.23,
+     "The 6 children left over need a tent too!"
+    ],
+    [
+     117.13,
+     "So they need 19 tents."
+    ],
+    [
+     118.71,
+     "Remember: ask, does everyone need a place?"
+    ],
+    [
+     120.5,
+     "Then round up."
+    ],
+    [
+     121.65,
+     "Quick check."
+    ],
+    [
+     122.21,
+     "150 children, 8 in each tent."
+    ],
+    [
+     123.57,
+     "How many tents?"
+    ],
+    [
+     124.27,
+     "Pause the video and answer."
+    ],
+    [
+     126.94,
+     "19 tents!"
+    ],
+    [
+     128.55,
+     "Packing boxes, sharing costs, and planning cars or buses all need division."
+    ],
+    [
+     132.3,
+     "130 people, 4 in each car?"
+    ],
+    [
+     133.75,
+     "That's 32 remainder 2, so we need 33 cars!"
+    ],
+    [
+     136.66,
+     "So the farm fills 26 trays, with no apples left over!"
+    ],
+    [
+     139.62,
+     "Time for apple pie!"
+    ],
+    [
+     141.51,
+     "Let's remember."
+    ],
+    [
+     142.16,
+     "Estimate, then chunk or use short division."
+    ],
+    [
+     144.59,
+     "The remainder is always less than the number you divide by."
+    ],
+    [
+     147.57,
+     "Round up or down, depending on the story."
+    ],
+    [
+     149.94,
+     "Well done, shining star! Now practise lesson 17.2 on Camday."
+    ]
+   ],
+   "times": {
+    "17.2-k1": 12.21,
+    "17.2-k2": 52.08,
+    "17.2-k3": 82.99,
+    "17.2-k4": 125.89
+   },
+   "chapters": [
+    [
+     5.76,
+     "Packing apples"
+    ],
+    [
+     13.01,
+     "Division facts"
+    ],
+    [
+     23.4,
+     "Chunking"
+    ],
+    [
+     38.94,
+     "Short division"
+    ],
+    [
+     56.28,
+     "Watch me: a remainder"
+    ],
+    [
+     67.49,
+     "Together: 96 ÷ 4"
+    ],
+    [
+     79.28,
+     "Your turn"
+    ],
+    [
+     102.96,
+     "Spot the mistake"
+    ],
+    [
+     128.3,
+     "In real life"
+    ],
+    [
+     136.41,
+     "Back to the farm"
+    ],
+    [
+     141.26,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "17.1": {
+   "src": "media/mv/s4/17-1.mp4",
+   "poster": "media/mv/s4/17-1_poster.jpg",
+   "srt": "media/mv/s4/17-1.srt",
+   "dur": 160.12,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.67,
+     "I'm Polly."
+    ],
+    [
+     2.13,
+     "Stage 4 Maths."
+    ],
+    [
+     2.78,
+     "Lesson 17.1: Developing written methods of multiplication."
+    ],
+    [
+     6.28,
+     "A theatre has 8 sections."
+    ],
+    [
+     7.48,
+     "Each section has 124 seats."
+    ],
+    [
+     8.78,
+     "How many seats is that altogether?"
+    ],
+    [
+     10.96,
+     "First, estimate."
+    ],
+    [
+     11.76,
+     "What is 100 times 8?"
+    ],
+    [
+     12.75,
+     "Pause the video and answer."
+    ],
+    [
+     15.5,
+     "Let's remember."
+    ],
+    [
+     16.33,
+     "8 times 4 is 32."
+    ],
+    [
+     17.23,
+     "So 8 times 40 is 10 times bigger: 320."
+    ],
+    [
+     19.91,
+     "Quick question."
+    ],
+    [
+     20.76,
+     "What is 8 times 100?"
+    ],
+    [
+     26.44,
+     "800!"
+    ],
+    [
+     26.71,
+     "So 124 times 8 is a bit more than 800."
+    ],
+    [
+     29.9,
+     "Here's the grid method."
+    ],
+    [
+     31.2,
+     "Split 124 into 100, 20 and 4."
+    ],
+    [
+     32.84,
+     "Then multiply each part by 8."
+    ],
+    [
+     35.03,
+     "100 times 8 is 800."
+    ],
+    [
+     36.48,
+     "20 times 8 is 160."
+    ],
+    [
+     37.85,
+     "4 times 8 is 32."
+    ],
+    [
+     39.62,
+     "Now add the parts."
+    ],
+    [
+     40.66,
+     "800 plus 160 plus 32 is 992 seats."
+    ],
+    [
+     42.61,
+     "That's a bit more than 800, so it makes sense!"
+    ],
+    [
+     45.81,
+     "Your turn."
+    ],
+    [
+     46.32,
+     "What is 124 times 8?"
+    ],
+    [
+     47.36,
+     "Pause the video and choose."
+    ],
+    [
+     50.15,
+     "992!"
+    ],
+    [
+     51.93,
+     "We can also write the parts underneath each other."
+    ],
+    [
+     54.92,
+     "4 times 8 is 32."
+    ],
+    [
+     55.87,
+     "20 times 8 is 160."
+    ],
+    [
+     56.95,
+     "100 times 8 is 800."
+    ],
+    [
+     58.64,
+     "Then add them: 992."
+    ],
+    [
+     59.53,
+     "Later, this becomes the short column method."
+    ],
+    [
+     62.15,
+     "Watch me do 235 times 4."
+    ],
+    [
+     63.62,
+     "Estimate: 200 times 4 is 800, so a bit more than 800."
+    ],
+    [
+     67.41,
+     "200 times 4 is 800."
+    ],
+    [
+     68.87,
+     "30 times 4 is 120."
+    ],
+    [
+     70.26,
+     "5 times 4 is 20."
+    ],
+    [
+     72.04,
+     "Add: 800 plus 120 plus 20 is 940."
+    ],
+    [
+     75.22,
+     "Let's do 57 times 6 together."
+    ],
+    [
+     76.89,
+     "50 times 6 is 300."
+    ],
+    [
+     77.93,
+     "7 times 6 is 42."
+    ],
+    [
+     78.86,
+     "Now add them."
+    ],
+    [
+     79.61,
+     "Think with me."
+    ],
+    [
+     84.97,
+     "342!"
+    ],
+    [
+     86.73,
+     "Your turn."
+    ],
+    [
+     87.19,
+     "What is 235 times 4?"
+    ],
+    [
+     88.11,
+     "Pause the video and choose."
+    ],
+    [
+     90.76,
+     "940."
+    ],
+    [
+     92.08,
+     "One more."
+    ],
+    [
+     92.52,
+     "What is 142 times 5?"
+    ],
+    [
+     93.49,
+     "Pause here if you need more time."
+    ],
+    [
+     105.64,
+     "710!"
+    ],
+    [
+     106.02,
+     "500, plus 200, plus 10."
+    ],
+    [
+     108.73,
+     "Kiko worked out 124 times 8."
+    ],
+    [
+     110.21,
+     "He wrote 1 times 8, 2 times 8 and 4 times 8."
+    ],
+    [
+     112.54,
+     "Can you spot the mistake?"
+    ],
+    [
+     118.41,
+     "The 1 is worth 100, and the 2 is worth 20!"
+    ],
+    [
+     120.89,
+     "It should be 100 times 8, and 20 times 8."
+    ],
+    [
+     123.86,
+     "Remember: split into 100, 20 and 4, not 1, 2 and 4."
+    ],
+    [
+     127.29,
+     "Quick check."
+    ],
+    [
+     127.9,
+     "What is 306 times 5?"
+    ],
+    [
+     128.91,
+     "Pause the video and choose."
+    ],
+    [
+     131.67,
+     "1530!"
+    ],
+    [
+     132.22,
+     "1500 plus 30."
+    ],
+    [
+     134.19,
+     "Theatre seats, crates of fruit and the cost of school trips all use written multiplication."
+    ],
+    [
+     138.45,
+     "7 bags of rice at 125 grams each?"
+    ],
+    [
+     140.69,
+     "700 plus 175 is 875 grams."
+    ],
+    [
+     143.01,
+     "So the theatre has 992 seats."
+    ],
+    [
+     144.57,
+     "Our estimate of 800 was close!"
+    ],
+    [
+     146.75,
+     "Enjoy the show!"
+    ],
+    [
+     148.59,
+     "Let's remember."
+    ],
+    [
+     149.41,
+     "Estimate first."
+    ],
+    [
+     150.79,
+     "Split by place value, and multiply each part."
+    ],
+    [
+     153.32,
+     "Add the parts, and check with your estimate."
+    ],
+    [
+     155.72,
+     "Well done, shining star! Now practise lesson 17.1 on Camday."
+    ]
+   ],
+   "times": {
+    "17.1-k1": 14.45,
+    "17.1-k2": 49.1,
+    "17.1-k3": 89.71,
+    "17.1-k4": 130.62
+   },
+   "chapters": [
+    [
+     6.03,
+     "Theatre seats"
+    ],
+    [
+     15.24,
+     "Tables and place value"
+    ],
+    [
+     29.65,
+     "The grid method"
+    ],
+    [
+     51.68,
+     "Expanded column method"
+    ],
+    [
+     61.9,
+     "Watch me: 235 × 4"
+    ],
+    [
+     74.97,
+     "Together: 57 × 6"
+    ],
+    [
+     86.48,
+     "Your turn"
+    ],
+    [
+     108.48,
+     "Spot the mistake"
+    ],
+    [
+     133.94,
+     "In real life"
+    ],
+    [
+     142.75,
+     "Back to the theatre"
+    ],
+    [
+     148.34,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "18.2": {
+   "src": "media/mv/s4/18-2.mp4",
+   "poster": "media/mv/s4/18-2_poster.jpg",
+   "srt": "media/mv/s4/18-2.srt",
+   "dur": 145.36,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.72,
+     "I'm Polly."
+    ],
+    [
+     2.21,
+     "Stage 4 Maths."
+    ],
+    [
+     2.89,
+     "Lesson 18.2: Reflecting 2D shapes."
+    ],
+    [
+     5.35,
+     "Hold a picture of a shape against a mirror."
+    ],
+    [
+     7.17,
+     "The reflection looks flipped!"
+    ],
+    [
+     8.94,
+     "How far behind the mirror does each corner seem to be?"
+    ],
+    [
+     11.12,
+     "The same distance, or twice as far?"
+    ],
+    [
+     12.53,
+     "Pause the video and choose."
+    ],
+    [
+     15.02,
+     "Let's remember."
+    ],
+    [
+     15.65,
+     "A line of symmetry splits a shape into two matching halves."
+    ],
+    [
+     18.67,
+     "Quick question."
+    ],
+    [
+     19.31,
+     "How many lines of symmetry does a square have?"
+    ],
+    [
+     25.82,
+     "4!"
+    ],
+    [
+     26.98,
+     "A reflection flips a shape over a mirror line."
+    ],
+    [
+     29.5,
+     "Each point of the image is the same distance from the mirror line, on the other side."
+    ],
+    [
+     33.31,
+     "The L-shape on the left is reflected to make the shape on the right."
+    ],
+    [
+     36.08,
+     "It's flipped!"
+    ],
+    [
+     37.16,
+     "Your turn."
+    ],
+    [
+     37.59,
+     "Is the reflected shape the same size?"
+    ],
+    [
+     39.17,
+     "Pause the video and choose."
+    ],
+    [
+     41.72,
+     "Yes!"
+    ],
+    [
+     41.96,
+     "Same size, but flipped."
+    ],
+    [
+     43.9,
+     "The mirror line can be horizontal too."
+    ],
+    [
+     45.44,
+     "Squares above the line move the same distance below it."
+    ],
+    [
+     48.22,
+     "The image is the same size, but it faces the opposite way."
+    ],
+    [
+     51.2,
+     "Watch me reflect one corner at a time."
+    ],
+    [
+     52.82,
+     "This corner is 3 squares left of the mirror line."
+    ],
+    [
+     55.47,
+     "I count 3 squares on the other side."
+    ],
+    [
+     57.14,
+     "1, 2, 3."
+    ],
+    [
+     57.52,
+     "The image goes there."
+    ],
+    [
+     59.05,
+     "A corner on the mirror line stays on the line."
+    ],
+    [
+     61.02,
+     "Its distance is 0."
+    ],
+    [
+     62.34,
+     "Let's do one together."
+    ],
+    [
+     63.28,
+     "A point is 4 squares below a horizontal mirror line."
+    ],
+    [
+     65.49,
+     "Where is its image?"
+    ],
+    [
+     66.3,
+     "Think with me."
+    ],
+    [
+     71.45,
+     "4 squares above!"
+    ],
+    [
+     73.31,
+     "Your turn."
+    ],
+    [
+     73.74,
+     "A corner is on the mirror line."
+    ],
+    [
+     75.06,
+     "What happens to it?"
+    ],
+    [
+     75.87,
+     "Pause the video and choose."
+    ],
+    [
+     78.42,
+     "It stays on the line."
+    ],
+    [
+     80.36,
+     "One more."
+    ],
+    [
+     80.74,
+     "A corner is 3 squares left of a vertical mirror line."
+    ],
+    [
+     83.0,
+     "How far right is its image?"
+    ],
+    [
+     84.15,
+     "Pause here if you need more time."
+    ],
+    [
+     96.1,
+     "3 squares right!"
+    ],
+    [
+     98.08,
+     "Kiko reflected an arrow pointing right in a vertical mirror line."
+    ],
+    [
+     100.85,
+     "His image still points right."
+    ],
+    [
+     102.09,
+     "Can you spot the mistake?"
+    ],
+    [
+     107.7,
+     "Kiko slid the arrow instead of flipping it!"
+    ],
+    [
+     109.46,
+     "The reflection must point left."
+    ],
+    [
+     111.27,
+     "Remember: measure each point's distance to the line."
+    ],
+    [
+     114.04,
+     "Quick check."
+    ],
+    [
+     114.55,
+     "An arrow pointing right is reflected in a vertical line."
+    ],
+    [
+     116.93,
+     "Which way does it point?"
+    ],
+    [
+     117.94,
+     "Pause the video and choose."
+    ],
+    [
+     120.49,
+     "Left!"
+    ],
+    [
+     121.7,
+     "Lakes reflect mountains, upside down."
+    ],
+    [
+     123.86,
+     "And the word ambulance is printed backwards, so drivers can read it in their mirror!"
+    ],
+    [
+     127.89,
+     "So each corner seems to be the same distance behind the mirror!"
+    ],
+    [
+     131.1,
+     "Mirror, mirror!"
+    ],
+    [
+     133.0,
+     "Let's remember."
+    ],
+    [
+     133.59,
+     "Each image point is the same distance from the mirror line, on the other side."
+    ],
+    [
+     137.21,
+     "Reflect one corner at a time."
+    ],
+    [
+     139.33,
+     "The image is flipped."
+    ],
+    [
+     141.01,
+     "Well done, shining star! Now practise lesson 18.2 on Camday."
+    ]
+   ],
+   "times": {
+    "18.2-k1": 13.97,
+    "18.2-k2": 40.67,
+    "18.2-k3": 77.37,
+    "18.2-k4": 119.44
+   },
+   "chapters": [
+    [
+     5.1,
+     "Mirror pictures"
+    ],
+    [
+     14.77,
+     "Symmetry"
+    ],
+    [
+     26.73,
+     "Reflection"
+    ],
+    [
+     43.65,
+     "Horizontal mirror lines"
+    ],
+    [
+     50.95,
+     "Watch me: corner by corner"
+    ],
+    [
+     62.09,
+     "Together: below the line"
+    ],
+    [
+     73.06,
+     "Your turn"
+    ],
+    [
+     97.83,
+     "Spot the mistake"
+    ],
+    [
+     121.45,
+     "In real life"
+    ],
+    [
+     127.64,
+     "Back to the mirror"
+    ],
+    [
+     132.75,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "18.1": {
+   "src": "media/mv/s4/18-1.mp4",
+   "poster": "media/mv/s4/18-1_poster.jpg",
+   "srt": "media/mv/s4/18-1.srt",
+   "dur": 138.84,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     1.69,
+     "I'm Polly."
+    ],
+    [
+     2.17,
+     "Stage 4 Maths."
+    ],
+    [
+     2.83,
+     "Lesson 18.1: Position and movement."
+    ],
+    [
+     5.29,
+     "On a park map, the café is at 2, 5."
+    ],
+    [
+     6.84,
+     "The playground is at 6, 1."
+    ],
+    [
+     7.99,
+     "North is at the top."
+    ],
+    [
+     9.43,
+     "Which way do you walk from the café to the playground?"
+    ],
+    [
+     11.61,
+     "East and south, or west and north?"
+    ],
+    [
+     12.99,
+     "Pause the video and choose."
+    ],
+    [
+     15.48,
+     "Let's remember."
+    ],
+    [
+     16.09,
+     "On a grid, we go across first, then up."
+    ],
+    [
+     18.23,
+     "Quick question."
+    ],
+    [
+     18.91,
+     "In 2, 5, how far across do we go?"
+    ],
+    [
+     24.97,
+     "2!"
+    ],
+    [
+     26.12,
+     "A point is written across, then up."
+    ],
+    [
+     27.61,
+     "Start at 0, 0."
+    ],
+    [
+     28.21,
+     "Go across the bottom, then up the side."
+    ],
+    [
+     30.43,
+     "2 across and 5 up: that's the café, at 2, 5!"
+    ],
+    [
+     33.18,
+     "There are four compass directions."
+    ],
+    [
+     34.63,
+     "North is up."
+    ],
+    [
+     35.14,
+     "East is right."
+    ],
+    [
+     35.74,
+     "South is down."
+    ],
+    [
+     36.33,
+     "West is left."
+    ],
+    [
+     37.44,
+     "Moving without turning is called a translation."
+    ],
+    [
+     39.45,
+     "From the café to the playground is 4 east, and 4 south."
+    ],
+    [
+     42.35,
+     "Your turn."
+    ],
+    [
+     42.76,
+     "On a map with north at the top, which direction is right?"
+    ],
+    [
+     45.15,
+     "Pause the video and choose."
+    ],
+    [
+     47.68,
+     "East!"
+    ],
+    [
+     49.18,
+     "Watch me move the point 3, 2."
+    ],
+    [
+     50.58,
+     "It moves 2 east and 3 north."
+    ],
+    [
+     52.48,
+     "East is across, so 3 plus 2 is 5."
+    ],
+    [
+     54.13,
+     "North is up, so 2 plus 3 is 5."
+    ],
+    [
+     55.63,
+     "It lands on 5, 5."
+    ],
+    [
+     57.02,
+     "Let's do one together."
+    ],
+    [
+     58.01,
+     "A point goes from 6, 4 to 2, 4."
+    ],
+    [
+     59.4,
+     "Up stays the same."
+    ],
+    [
+     60.2,
+     "Across goes from 6 down to 2."
+    ],
+    [
+     61.5,
+     "So which way, and how far?"
+    ],
+    [
+     62.66,
+     "Think with me."
+    ],
+    [
+     67.84,
+     "4 west!"
+    ],
+    [
+     69.27,
+     "Your turn."
+    ],
+    [
+     69.72,
+     "The point 3, 2 moves 2 east and 3 north."
+    ],
+    [
+     71.51,
+     "Where does it land?"
+    ],
+    [
+     72.36,
+     "Pause the video and answer."
+    ],
+    [
+     74.97,
+     "5, 5."
+    ],
+    [
+     76.77,
+     "One more."
+    ],
+    [
+     77.17,
+     "The point 1, 3 moves 3 east."
+    ],
+    [
+     78.44,
+     "Where does it land?"
+    ],
+    [
+     79.3,
+     "Pause here if you need more time."
+    ],
+    [
+     91.34,
+     "4, 3!"
+    ],
+    [
+     91.6,
+     "Only the across number changes."
+    ],
+    [
+     93.77,
+     "Kiko wanted to plot the point 2 across and 5 up."
+    ],
+    [
+     96.01,
+     "He wrote 5, 2."
+    ],
+    [
+     96.66,
+     "Can you spot the mistake?"
+    ],
+    [
+     102.37,
+     "He wrote up before across!"
+    ],
+    [
+     103.58,
+     "Across always comes first: 2, 5."
+    ],
+    [
+     105.61,
+     "Remember: along the corridor, then up the stairs."
+    ],
+    [
+     108.25,
+     "Quick check."
+    ],
+    [
+     108.79,
+     "Which point is 2 across and 5 up?"
+    ],
+    [
+     110.27,
+     "Pause the video and choose."
+    ],
+    [
+     112.89,
+     "2, 5!"
+    ],
+    [
+     114.5,
+     "Maps, treasure hunts, board games and robots all use coordinates and directions."
+    ],
+    [
+     118.42,
+     "A robot might hear: go 3 east, then 2 north!"
+    ],
+    [
+     120.99,
+     "So from the café, we walk 4 east and 4 south to reach the playground."
+    ],
+    [
+     124.53,
+     "Time to play!"
+    ],
+    [
+     126.33,
+     "Let's remember."
+    ],
+    [
+     126.98,
+     "Coordinates are across, then up."
+    ],
+    [
+     128.92,
+     "North is up, east is right, south is down, and west is left."
+    ],
+    [
+     131.85,
+     "A translation slides a shape, with no turning."
+    ],
+    [
+     134.37,
+     "Well done, shining star! Now practise lesson 18.1 on Camday."
+    ]
+   ],
+   "times": {
+    "18.1-k1": 14.43,
+    "18.1-k2": 46.63,
+    "18.1-k3": 73.92,
+    "18.1-k4": 111.84
+   },
+   "chapters": [
+    [
+     5.04,
+     "Park map"
+    ],
+    [
+     15.23,
+     "Grids"
+    ],
+    [
+     25.87,
+     "Coordinates"
+    ],
+    [
+     32.93,
+     "Compass directions"
+    ],
+    [
+     48.93,
+     "Watch me: a translation"
+    ],
+    [
+     56.77,
+     "Together: which way?"
+    ],
+    [
+     69.02,
+     "Your turn"
+    ],
+    [
+     93.52,
+     "Spot the mistake"
+    ],
+    [
+     114.25,
+     "In real life"
+    ],
+    [
+     120.74,
+     "Back to the park"
+    ],
+    [
+     126.08,
+     "Remember"
+    ]
+   ],
+   "up": true,
    "burned": true
   }
  },
