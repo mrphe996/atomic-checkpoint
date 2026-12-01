@@ -158694,506 +158694,14 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "5.2": {
-   "src": "media/mv/e6/5-2.mp4",
+   "src": "media/mv/e6/5-2.mp4?v=10665813",
    "poster": "media/mv/e6/5-2_poster.jpg",
    "srt": "media/mv/e6/5-2.srt",
-   "dur": 162.24,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.63,
-     "I'm Bao."
-    ],
-    [
-     3.34,
-     "Stage 6 English."
-    ],
-    [
-     4.75,
-     "Lesson 5.2: The brownie business."
-    ],
-    [
-     8.46,
-     "Two explorers, Ana and Kofi, want to raise money for an animal charity."
-    ],
-    [
-     13.82,
-     "They decide to sell brownies at the Market Square."
-    ],
-    [
-     18.14,
-     "Entrepreneur: a person who starts a business."
-    ],
-    [
-     21.49,
-     "Ingredients: the foods you mix to make something."
-    ],
-    [
-     25.7,
-     "Cost: the money you pay to make or buy something."
-    ],
-    [
-     29.4,
-     "Profit: the money you make after paying all the costs."
-    ],
-    [
-     34.03,
-     "Charity: an organisation that helps people in need."
-    ],
-    [
-     37.86,
-     "Total: the amount when everything is added together."
-    ],
-    [
-     42.32,
-     "Per: for each."
-    ],
-    [
-     43.4,
-     "Raise money: to collect money for a good cause."
-    ],
-    [
-     47.56,
-     "Quick check."
-    ],
-    [
-     48.47,
-     "Pause the video and choose."
-    ],
-    [
-     51.91,
-     "Entrepreneur!"
-    ],
-    [
-     52.9,
-     "Entrepreneur means a person who starts a business."
-    ],
-    [
-     57.27,
-     "To make 100 brownies they need: 16 eggs (2.50 dollars), 1 kilogram of flour (1.50 dollars), 2 kilograms of sugar (3 dollars), 1 kilogram of chocolate (8 dollars) and 100 paper bags (5 dollars)."
-    ],
-    [
-     76.94,
-     "The total cost is 20 dollars."
-    ],
-    [
-     79.99,
-     "With countable nouns use many, a few, a lot of, enough."
-    ],
-    [
-     84.51,
-     "With uncountable nouns use much, a little, a lot of, enough."
-    ],
-    [
-     89.61,
-     "Use some in positive sentences and any in questions and negatives."
-    ],
-    [
-     95.42,
-     "For example: We need a few eggs."
-    ],
-    [
-     98.4,
-     "There isn't much flour."
-    ],
-    [
-     100.37,
-     "Have we got enough sugar?"
-    ],
-    [
-     102.42,
-     "Let's try together."
-    ],
-    [
-     103.91,
-     "We need blank eggs: only three."
-    ],
-    [
-     109.89,
-     "A few!"
-    ],
-    [
-     110.31,
-     "We need a few eggs: only three."
-    ],
-    [
-     113.07,
-     "And this one."
-    ],
-    [
-     114.11,
-     "There isn't blank butter left."
-    ],
-    [
-     120.04,
-     "Much!"
-    ],
-    [
-     120.38,
-     "There isn't much butter left."
-    ],
-    [
-     122.92,
-     "Leo writes: How much bags do we need?"
-    ],
-    [
-     125.78,
-     "Can you spot the mistake?"
-    ],
-    [
-     131.26,
-     "We need many."
-    ],
-    [
-     132.21,
-     "How many bags do we need?"
-    ],
-    [
-     134.58,
-     "Now think about The brownie stall."
-    ],
-    [
-     137.17,
-     "Pause the video and choose."
-    ],
-    [
-     140.62,
-     "To raise money for an animal charity!"
-    ],
-    [
-     143.58,
-     "To raise money for an animal charity."
-    ],
-    [
-     147.1,
-     "Let's remember."
-    ],
-    [
-     148.26,
-     "With countable nouns use many, a few, a lot of, enough."
-    ],
-    [
-     153.07,
-     "For example: We need a few eggs."
-    ],
-    [
-     155.75,
-     "Well done, shining star! Now practise lesson 5.2 on Camday."
-    ]
-   ],
-   "times": {
-    "5.2-k1": 50.86,
-    "5.2-k2": 139.57
-   },
-   "chapters": [
-    [
-     8.21,
-     "The brownie stall"
-    ],
-    [
-     17.89,
-     "New words"
-    ],
-    [
-     33.78,
-     "More new words"
-    ],
-    [
-     47.31,
-     "Quick check"
-    ],
-    [
-     57.02,
-     "Read along: The brownie stall"
-    ],
-    [
-     79.74,
-     "Quantifiers"
-    ],
-    [
-     98.16,
-     "Quantifiers"
-    ],
-    [
-     102.17,
-     "Together"
-    ],
-    [
-     122.67,
-     "Spot the mistake"
-    ],
-    [
-     134.33,
-     "Your turn"
-    ],
-    [
-     146.85,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "5.3": {
-   "src": "media/mv/e6/5-3.mp4",
-   "poster": "media/mv/e6/5-3_poster.jpg",
-   "srt": "media/mv/e6/5-3.srt",
-   "dur": 145.96,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.53,
-     "I'm Bao."
-    ],
-    [
-     3.2,
-     "Stage 6 English."
-    ],
-    [
-     4.55,
-     "Lesson 5.3: Spending plans."
-    ],
-    [
-     7.62,
-     "Before the vote, the class reads a guide on the wall of the Market Square meeting room."
-    ],
-    [
-     14.86,
-     "Suggestion: an idea you offer to other people."
-    ],
-    [
-     18.43,
-     "Vote: to choose by putting up your hand or writing your choice."
-    ],
-    [
-     23.87,
-     "Fair: right and equal for everyone."
-    ],
-    [
-     26.64,
-     "Equipment: the things you need for an activity."
-    ],
-    [
-     30.92,
-     "Share: to use or have something together."
-    ],
-    [
-     34.18,
-     "Agree: to have the same opinion."
-    ],
-    [
-     37.27,
-     "Disagree: to have a different opinion."
-    ],
-    [
-     40.21,
-     "Compromise: an agreement where everyone gets part of what they want."
-    ],
-    [
-     46.0,
-     "Quick check."
-    ],
-    [
-     47.0,
-     "Pause the video and choose."
-    ],
-    [
-     50.66,
-     "Suggestion!"
-    ],
-    [
-     51.54,
-     "Suggestion means an idea you offer to other people."
-    ],
-    [
-     56.17,
-     "1."
-    ],
-    [
-     57.36,
-     "Listen to every idea before you give your own."
-    ],
-    [
-     61.18,
-     "Suggest: Why don't we plus verb?"
-    ],
-    [
-     64.16,
-     "How about plus -ing?"
-    ],
-    [
-     66.43,
-     "I think we should plus verb."
-    ],
-    [
-     68.93,
-     "Agree: That's a great idea."
-    ],
-    [
-     71.45,
-     "Disagree politely: That's a good idea, but..."
-    ],
-    [
-     75.08,
-     "For example: Why don't we buy books?"
-    ],
-    [
-     78.2,
-     "How about spending it on plants?"
-    ],
-    [
-     80.98,
-     "That's a good idea, but it's too expensive."
-    ],
-    [
-     84.55,
-     "Let's try together."
-    ],
-    [
-     86.03,
-     "Why don't we blank a garden?"
-    ],
-    [
-     91.77,
-     "Make!"
-    ],
-    [
-     92.17,
-     "Why don't we make a garden?"
-    ],
-    [
-     94.84,
-     "And this one."
-    ],
-    [
-     95.84,
-     "How about blank new footballs?"
-    ],
-    [
-     101.7,
-     "Buying!"
-    ],
-    [
-     102.28,
-     "How about buying new footballs?"
-    ],
-    [
-     105.41,
-     "Leo writes: I think we shoulds spend it on the library."
-    ],
-    [
-     109.49,
-     "Can you spot the mistake?"
-    ],
-    [
-     114.9,
-     "We need should."
-    ],
-    [
-     116.05,
-     "I think we should spend it on the library."
-    ],
-    [
-     119.82,
-     "Now think about How to have a good discussion."
-    ],
-    [
-     123.14,
-     "Pause the video and choose."
-    ],
-    [
-     126.48,
-     "Listen to every idea!"
-    ],
-    [
-     128.03,
-     "Listen to every idea before you give your own."
-    ],
-    [
-     131.96,
-     "Let's remember."
-    ],
-    [
-     133.16,
-     "Suggest: Why don't we plus verb?"
-    ],
-    [
-     136.27,
-     "For example: Why don't we buy books?"
-    ],
-    [
-     139.35,
-     "Well done, shining star! Now practise lesson 5.3 on Camday."
-    ]
-   ],
-   "times": {
-    "5.3-k1": 49.61,
-    "5.3-k2": 125.43
-   },
-   "chapters": [
-    [
-     7.37,
-     "How to have a good discussion"
-    ],
-    [
-     14.61,
-     "New words"
-    ],
-    [
-     30.67,
-     "More new words"
-    ],
-    [
-     45.75,
-     "Quick check"
-    ],
-    [
-     55.92,
-     "Read along: How to have a good discussion"
-    ],
-    [
-     60.93,
-     "Making and answering suggestions"
-    ],
-    [
-     77.94,
-     "Making and answering suggestions"
-    ],
-    [
-     84.3,
-     "Together"
-    ],
-    [
-     105.16,
-     "Spot the mistake"
-    ],
-    [
-     119.57,
-     "Your turn"
-    ],
-    [
-     131.71,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "5.4": {
-   "src": "media/mv/e6/5-4.mp4",
-   "poster": "media/mv/e6/5-4_poster.jpg",
-   "srt": "media/mv/e6/5-4.srt",
-   "dur": 157.92,
+   "dur": 216.0,
    "captions": [
     [
      0.6,
@@ -159208,209 +158716,941 @@
      "Stage 6 English."
     ],
     [
-     4.67,
-     "Lesson 5.4: Should children get pocket money?"
+     4.66,
+     "Lesson 5.2: The brownie business."
     ],
     [
-     9.37,
-     "In the Market Square library, Noor reads an essay by a girl called Rita."
+     8.31,
+     "Two explorers, Ana and Kofi, want to raise money for an animal charity."
     ],
     [
-     15.51,
-     "Discussion essay: an essay that gives points for and against."
+     13.54,
+     "They decide to sell brownies at the Market Square."
     ],
     [
-     20.38,
-     "For: supporting an idea."
+     17.78,
+     "Entrepreneur: a person who starts a business."
     ],
     [
-     22.85,
-     "Against: not supporting an idea."
+     21.18,
+     "Ingredients: the foods you mix to make something."
     ],
     [
-     25.31,
-     "Responsible: able to make good choices on your own."
+     25.44,
+     "Cost: the money you pay to make or buy something."
     ],
     [
-     29.78,
-     "Independent: able to do things without help."
+     29.2,
+     "Profit: the money you make after paying all the costs."
     ],
     [
-     33.23,
-     "Chores: small jobs at home, like washing up."
+     33.89,
+     "Charity: an organisation that helps people in need."
     ],
     [
-     37.24,
-     "Earn: to get money for work."
+     37.61,
+     "Total: the amount when everything is added together."
     ],
     [
-     39.34,
-     "Balance: a fair mix of two things."
+     41.95,
+     "Per: for each."
     ],
     [
-     42.44,
+     43.02,
+     "Raise money: to collect money for a good cause."
+    ],
+    [
+     47.18,
      "Quick check."
     ],
     [
-     43.36,
+     48.11,
      "Pause the video and choose."
     ],
     [
-     46.81,
-     "Discussion essay!"
+     51.59,
+     "Entrepreneur!"
     ],
     [
-     48.19,
-     "Discussion essay means an essay that gives points for and against."
+     52.64,
+     "Entrepreneur means a person who starts a business."
     ],
     [
-     54.11,
-     "Many children get pocket money every week, but should they?"
+     57.24,
+     "Ana is a young entrepreneur with a brownie stall."
     ],
     [
-     59.23,
-     "There are good arguments on both sides."
+     61.42,
+     "The ingredients are eggs, flour, sugar and chocolate."
     ],
     [
-     62.65,
-     "Use myself, yourself, himself, herself, itself, ourselves, yourselves, themselves when the subject and object are the same person, or to say 'without help'."
+     65.77,
+     "The total cost of the ingredients was 20 dollars."
     ],
     [
-     75.11,
-     "For example: I bought it myself."
+     69.98,
+     "They made a profit of 30 dollars."
     ],
     [
-     78.21,
-     "Children can learn to look after themselves."
+     72.9,
+     "All the money went to an animal charity."
     ],
     [
-     82.26,
-     "She taught herself to save."
+     76.2,
+     "The total was 50 dollars."
     ],
     [
-     84.92,
+     78.8,
+     "The brownies cost one dollar per piece."
+    ],
+    [
+     82.42,
+     "The class wants to raise money for the shelter."
+    ],
+    [
+     86.33,
+     "Your turn."
+    ],
+    [
+     87.09,
+     "Pause the video and write your own sentence with charity."
+    ],
+    [
+     95.93,
+     "Here is one example."
+    ],
+    [
+     97.42,
+     "All the money went to an animal charity."
+    ],
+    [
+     100.95,
+     "Now write a question with charity."
+    ],
+    [
+     103.4,
+     "Pause the video."
+    ],
+    [
+     109.1,
+     "For example: Which charity would you help?"
+    ],
+    [
+     112.93,
+     "To make 100 brownies they need: 16 eggs (2.50 dollars), 1 kilogram of flour (1.50 dollars), 2 kilograms of sugar (3 dollars), 1 kilogram of chocolate (8 dollars) and 100 paper bags (5 dollars)."
+    ],
+    [
+     132.05,
+     "The total cost is 20 dollars."
+    ],
+    [
+     135.09,
+     "With countable nouns use many, a few, a lot of, enough."
+    ],
+    [
+     139.76,
+     "With uncountable nouns use much, a little, a lot of, enough."
+    ],
+    [
+     144.83,
+     "Use some in positive sentences and any in questions and negatives."
+    ],
+    [
+     150.17,
+     "For example: We need a few eggs."
+    ],
+    [
+     153.09,
+     "There isn't much flour."
+    ],
+    [
+     155.12,
+     "Have we got enough sugar?"
+    ],
+    [
+     157.11,
      "Let's try together."
     ],
     [
-     86.23,
-     "I bought my bike blank."
+     158.59,
+     "We need blank eggs: only three."
     ],
     [
-     91.38,
-     "Myself!"
+     164.57,
+     "A few!"
     ],
     [
-     91.89,
-     "I bought my bike myself."
+     164.99,
+     "We need a few eggs: only three."
     ],
     [
-     94.2,
+     167.75,
      "And this one."
     ],
     [
-     95.27,
-     "Children learn to look after blank."
+     168.61,
+     "There isn't blank butter left."
     ],
     [
-     101.71,
-     "Themselves!"
+     174.15,
+     "Much!"
     ],
     [
-     102.58,
-     "Children learn to look after themselves."
+     174.5,
+     "There isn't much butter left."
     ],
     [
-     106.3,
-     "Leo writes: She taught her to make a budget."
+     177.1,
+     "Leo writes: How much bags do we need?"
     ],
     [
-     109.51,
+     179.68,
      "Can you spot the mistake?"
     ],
     [
-     114.88,
-     "We need herself."
+     184.98,
+     "We need many."
     ],
     [
-     116.16,
-     "She taught herself to make a budget."
+     185.95,
+     "How many bags do we need?"
     ],
     [
-     119.6,
-     "Now think about Pocket money: yes or no."
+     188.39,
+     "Now think about The brownie stall."
     ],
     [
-     122.74,
+     191.03,
      "Pause the video and choose."
     ],
     [
-     126.26,
-     "Whether children should get pocket money!"
+     194.53,
+     "To raise money for an animal charity!"
     ],
     [
-     129.45,
-     "Many children get pocket money every week, but should they?"
+     197.37,
+     "To raise money for an animal charity."
     ],
     [
-     134.58,
+     200.77,
      "Let's remember."
     ],
     [
-     135.77,
+     201.92,
+     "With countable nouns use many, a few, a lot of, enough."
+    ],
+    [
+     206.68,
+     "For example: We need a few eggs."
+    ],
+    [
+     209.53,
+     "Well done, shining star! Now practise lesson 5.2 on Camday."
+    ]
+   ],
+   "times": {
+    "5.2-k1": 50.54,
+    "5.2-k2": 193.48
+   },
+   "chapters": [
+    [
+     8.06,
+     "The brownie stall"
+    ],
+    [
+     17.53,
+     "New words"
+    ],
+    [
+     33.64,
+     "More new words"
+    ],
+    [
+     46.93,
+     "Quick check"
+    ],
+    [
+     56.99,
+     "Words in action"
+    ],
+    [
+     65.52,
+     "Words in action"
+    ],
+    [
+     72.65,
+     "Words in action"
+    ],
+    [
+     78.55,
+     "Words in action"
+    ],
+    [
+     86.08,
+     "Your turn to write"
+    ],
+    [
+     112.68,
+     "Read along: The brownie stall"
+    ],
+    [
+     134.84,
+     "Quantifiers"
+    ],
+    [
+     152.84,
+     "Quantifiers"
+    ],
+    [
+     156.86,
+     "Together"
+    ],
+    [
+     176.85,
+     "Spot the mistake"
+    ],
+    [
+     188.14,
+     "Your turn"
+    ],
+    [
+     200.52,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.3": {
+   "src": "media/mv/e6/5-3.mp4?v=9720668",
+   "poster": "media/mv/e6/5-3_poster.jpg",
+   "srt": "media/mv/e6/5-3.srt",
+   "dur": 196.56,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.59,
+     "I'm Bao."
+    ],
+    [
+     3.29,
+     "Stage 6 English."
+    ],
+    [
+     4.68,
+     "Lesson 5.3: Spending plans."
+    ],
+    [
+     7.82,
+     "Before the vote, the class reads a guide on the wall of the Market Square meeting room."
+    ],
+    [
+     13.9,
+     "Suggestion: an idea you offer to other people."
+    ],
+    [
+     17.48,
+     "Vote: to choose by putting up your hand or writing your choice."
+    ],
+    [
+     22.93,
+     "Fair: right and equal for everyone."
+    ],
+    [
+     25.68,
+     "Equipment: the things you need for an activity."
+    ],
+    [
+     29.92,
+     "Share: to use or have something together."
+    ],
+    [
+     33.12,
+     "Agree: to have the same opinion."
+    ],
+    [
+     36.17,
+     "Disagree: to have a different opinion."
+    ],
+    [
+     39.06,
+     "Compromise: an agreement where everyone gets part of what they want."
+    ],
+    [
+     44.78,
+     "Quick check."
+    ],
+    [
+     45.69,
+     "Pause the video and choose."
+    ],
+    [
+     49.13,
+     "Suggestion!"
+    ],
+    [
+     50.0,
+     "Suggestion means an idea you offer to other people."
+    ],
+    [
+     54.56,
+     "Noor made a great suggestion."
+    ],
+    [
+     57.27,
+     "The class voted for the garden."
+    ],
+    [
+     60.27,
+     "It is fair that everyone gets a turn."
+    ],
+    [
+     63.56,
+     "We need new sports equipment."
+    ],
+    [
+     66.07,
+     "We can share the books with the other class."
+    ],
+    [
+     69.71,
+     "I agree with your idea."
+    ],
+    [
+     71.77,
+     "I disagree, because it is too expensive."
+    ],
+    [
+     75.23,
+     "We made a compromise: half for books, half for plants."
+    ],
+    [
+     79.83,
+     "Your turn."
+    ],
+    [
+     80.59,
+     "Pause the video and write your own sentence with share."
+    ],
+    [
+     89.3,
+     "Here is one example."
+    ],
+    [
+     90.78,
+     "We can share the books with the other class."
+    ],
+    [
+     94.58,
+     "Now write a question with share."
+    ],
+    [
+     97.1,
+     "Pause the video."
+    ],
+    [
+     102.91,
+     "For example: What do you share with your friends?"
+    ],
+    [
+     107.14,
+     "1."
+    ],
+    [
+     108.39,
+     "Listen to every idea before you give your own."
+    ],
+    [
+     112.34,
+     "Suggest: Why don't we plus verb?"
+    ],
+    [
+     115.41,
+     "How about plus -ing?"
+    ],
+    [
+     117.63,
+     "I think we should plus verb."
+    ],
+    [
+     119.92,
+     "Agree: That's a great idea."
+    ],
+    [
+     122.5,
+     "Disagree politely: That's a good idea, but..."
+    ],
+    [
+     126.44,
+     "For example: Why don't we buy books?"
+    ],
+    [
+     129.68,
+     "How about spending it on plants?"
+    ],
+    [
+     132.5,
+     "That's a good idea, but it's too expensive."
+    ],
+    [
+     135.85,
+     "Let's try together."
+    ],
+    [
+     137.18,
+     "Why don't we blank a garden?"
+    ],
+    [
+     142.68,
+     "Make!"
+    ],
+    [
+     143.05,
+     "Why don't we make a garden?"
+    ],
+    [
+     145.6,
+     "And this one."
+    ],
+    [
+     146.61,
+     "How about blank new footballs?"
+    ],
+    [
+     152.49,
+     "Buying!"
+    ],
+    [
+     153.05,
+     "How about buying new footballs?"
+    ],
+    [
+     156.07,
+     "Leo writes: I think we shoulds spend it on the library."
+    ],
+    [
+     160.0,
+     "Can you spot the mistake?"
+    ],
+    [
+     165.34,
+     "We need should."
+    ],
+    [
+     166.41,
+     "I think we should spend it on the library."
+    ],
+    [
+     169.96,
+     "Now think about How to have a good discussion."
+    ],
+    [
+     173.53,
+     "Pause the video and choose."
+    ],
+    [
+     177.02,
+     "Listen to every idea!"
+    ],
+    [
+     178.65,
+     "Listen to every idea before you give your own."
+    ],
+    [
+     182.76,
+     "Let's remember."
+    ],
+    [
+     183.92,
+     "Suggest: Why don't we plus verb?"
+    ],
+    [
+     186.95,
+     "For example: Why don't we buy books?"
+    ],
+    [
+     190.02,
+     "Well done, shining star! Now practise lesson 5.3 on Camday."
+    ]
+   ],
+   "times": {
+    "5.3-k1": 48.08,
+    "5.3-k2": 175.97
+   },
+   "chapters": [
+    [
+     7.57,
+     "How to have a good discussion"
+    ],
+    [
+     13.65,
+     "New words"
+    ],
+    [
+     29.67,
+     "More new words"
+    ],
+    [
+     44.53,
+     "Quick check"
+    ],
+    [
+     54.31,
+     "Words in action"
+    ],
+    [
+     60.02,
+     "Words in action"
+    ],
+    [
+     65.82,
+     "Words in action"
+    ],
+    [
+     71.52,
+     "Words in action"
+    ],
+    [
+     79.58,
+     "Your turn to write"
+    ],
+    [
+     106.89,
+     "Read along: How to have a good discussion"
+    ],
+    [
+     112.09,
+     "Making and answering suggestions"
+    ],
+    [
+     129.43,
+     "Making and answering suggestions"
+    ],
+    [
+     135.6,
+     "Together"
+    ],
+    [
+     155.82,
+     "Spot the mistake"
+    ],
+    [
+     169.71,
+     "Your turn"
+    ],
+    [
+     182.51,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.4": {
+   "src": "media/mv/e6/5-4.mp4?v=10739988",
+   "poster": "media/mv/e6/5-4_poster.jpg",
+   "srt": "media/mv/e6/5-4.srt",
+   "dur": 212.6,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.53,
+     "I'm Bao."
+    ],
+    [
+     3.21,
+     "Stage 6 English."
+    ],
+    [
+     4.55,
+     "Lesson 5.4: Should children get pocket money?"
+    ],
+    [
+     9.14,
+     "In the Market Square library, Noor reads an essay by a girl called Rita."
+    ],
+    [
+     15.17,
+     "Discussion essay: an essay that gives points for and against."
+    ],
+    [
+     19.97,
+     "For: supporting an idea."
+    ],
+    [
+     22.41,
+     "Against: not supporting an idea."
+    ],
+    [
+     24.92,
+     "Responsible: able to make good choices on your own."
+    ],
+    [
+     29.47,
+     "Independent: able to do things without help."
+    ],
+    [
+     32.91,
+     "Chores: small jobs at home, like washing up."
+    ],
+    [
+     36.9,
+     "Earn: to get money for work."
+    ],
+    [
+     39.03,
+     "Balance: a fair mix of two things."
+    ],
+    [
+     42.17,
+     "Quick check."
+    ],
+    [
+     43.13,
+     "Pause the video and choose."
+    ],
+    [
+     46.7,
+     "Discussion essay!"
+    ],
+    [
+     48.06,
+     "Discussion essay means an essay that gives points for and against."
+    ],
+    [
+     53.88,
+     "A discussion essay gives both sides."
+    ],
+    [
+     57.19,
+     "One argument for pocket money is that children learn to save."
+    ],
+    [
+     61.67,
+     "One argument against it is that children may waste money."
+    ],
+    [
+     66.73,
+     "Rita became more responsible with money."
+    ],
+    [
+     70.45,
+     "Older children want to be more independent."
+    ],
+    [
+     73.81,
+     "I do chores like washing up and tidying."
+    ],
+    [
+     77.36,
+     "You can earn money by washing cars."
+    ],
+    [
+     80.54,
+     "A balance of saving and spending is best."
+    ],
+    [
+     84.22,
+     "Your turn."
+    ],
+    [
+     84.98,
+     "Pause the video and write your own sentence with independent."
+    ],
+    [
+     94.16,
+     "Here is one example."
+    ],
+    [
+     95.65,
+     "Older children want to be more independent."
+    ],
+    [
+     99.39,
+     "Now write a question with independent."
+    ],
+    [
+     102.32,
+     "Pause the video."
+    ],
+    [
+     108.11,
+     "For example: When did you start to feel independent?"
+    ],
+    [
+     112.38,
+     "Many children get pocket money every week, but should they?"
+    ],
+    [
+     116.97,
+     "There are good arguments on both sides."
+    ],
+    [
+     120.59,
      "Use myself, yourself, himself, herself, itself, ourselves, yourselves, themselves when the subject and object are the same person, or to say 'without help'."
     ],
     [
-     148.61,
+     133.18,
      "For example: I bought it myself."
     ],
     [
-     151.42,
+     136.09,
+     "Children can learn to look after themselves."
+    ],
+    [
+     140.0,
+     "She taught herself to save."
+    ],
+    [
+     142.57,
+     "Let's try together."
+    ],
+    [
+     143.99,
+     "I bought my bike blank."
+    ],
+    [
+     149.26,
+     "Myself!"
+    ],
+    [
+     149.82,
+     "I bought my bike myself."
+    ],
+    [
+     152.3,
+     "And this one."
+    ],
+    [
+     153.3,
+     "Children learn to look after blank."
+    ],
+    [
+     159.54,
+     "Themselves!"
+    ],
+    [
+     160.37,
+     "Children learn to look after themselves."
+    ],
+    [
+     163.96,
+     "Leo writes: She taught her to make a budget."
+    ],
+    [
+     167.03,
+     "Can you spot the mistake?"
+    ],
+    [
+     172.33,
+     "We need herself."
+    ],
+    [
+     173.44,
+     "She taught herself to make a budget."
+    ],
+    [
+     176.5,
+     "Now think about Pocket money: yes or no."
+    ],
+    [
+     179.49,
+     "Pause the video and choose."
+    ],
+    [
+     182.91,
+     "Whether children should get pocket money!"
+    ],
+    [
+     185.55,
+     "Many children get pocket money every week, but should they?"
+    ],
+    [
+     189.9,
+     "Let's remember."
+    ],
+    [
+     191.02,
+     "Use myself, yourself, himself, herself, itself, ourselves, yourselves, themselves when the subject and object are the same person, or to say 'without help'."
+    ],
+    [
+     203.21,
+     "For example: I bought it myself."
+    ],
+    [
+     206.15,
      "Well done, shining star! Now practise lesson 5.4 on Camday."
     ]
    ],
    "times": {
-    "5.4-k1": 45.76,
-    "5.4-k2": 125.21
+    "5.4-k1": 45.65,
+    "5.4-k2": 181.86
    },
    "chapters": [
     [
-     9.12,
+     8.88,
      "Pocket money: yes or no?"
     ],
     [
-     15.26,
+     14.92,
      "New words"
     ],
     [
-     29.53,
+     29.22,
      "More new words"
     ],
     [
-     42.19,
+     41.92,
      "Quick check"
     ],
     [
-     53.86,
+     53.63,
+     "Words in action"
+    ],
+    [
+     61.42,
+     "Words in action"
+    ],
+    [
+     70.2,
+     "Words in action"
+    ],
+    [
+     77.11,
+     "Words in action"
+    ],
+    [
+     83.97,
+     "Your turn to write"
+    ],
+    [
+     112.13,
      "Read along: Pocket money: yes or no?"
     ],
     [
-     62.4,
+     120.34,
      "Reflexive pronouns"
     ],
     [
-     84.67,
+     142.32,
      "Together"
     ],
     [
-     106.05,
+     163.71,
      "Spot the mistake"
     ],
     [
-     119.35,
+     176.25,
      "Your turn"
     ],
     [
-     134.33,
+     189.65,
      "Remember"
     ]
    ],
@@ -159418,267 +159658,347 @@
    "burned": true
   },
   "5.5": {
-   "src": "media/mv/e6/5-5.mp4",
+   "src": "media/mv/e6/5-5.mp4?v=11610444",
    "poster": "media/mv/e6/5-5_poster.jpg",
    "srt": "media/mv/e6/5-5.srt",
-   "dur": 175.48,
+   "dur": 225.88,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.47,
+     2.54,
      "I'm Bao."
     ],
     [
-     3.12,
+     3.22,
      "Stage 6 English."
     ],
     [
-     4.43,
+     4.57,
      "Lesson 5.5: The richest boy in the city."
     ],
     [
-     8.48,
+     8.75,
      "Felix Gold had everything."
     ],
     [
-     10.51,
+     10.58,
      "He had a robot that tidied his room, a cinema in his basement and a gold-coloured scooter that could talk."
     ],
     [
-     18.79,
+     18.06,
      "His mother had invented the umbrella that folds itself, and she was the richest person in the Future City."
     ],
     [
-     27.63,
+     26.1,
      "Billionaire: a person who has a thousand million dollars."
     ],
     [
-     31.97,
+     30.42,
      "Spoilt: having too many things, so you are not happy with what you have."
     ],
     [
-     38.01,
+     36.44,
      "Lonely: sad because you have no friends to be with."
     ],
     [
-     42.05,
+     40.27,
      "Envy: wanting what another person has."
     ],
     [
-     45.61,
+     43.67,
      "Genuine: real and honest."
     ],
     [
-     47.58,
+     45.64,
      "Brag: to talk proudly about what you have."
     ],
     [
-     51.44,
+     49.49,
      "Generous: happy to give things to other people."
     ],
     [
-     55.1,
+     52.95,
      "Homemade: made at home, not bought in a shop."
     ],
     [
-     59.15,
+     56.8,
      "Quick check."
     ],
     [
-     60.07,
+     57.76,
      "Pause the video and choose."
     ],
     [
-     63.53,
+     61.31,
      "Billionaire!"
     ],
     [
-     64.53,
+     62.26,
      "Billionaire means a person who has a thousand million dollars."
     ],
     [
-     70.23,
+     67.71,
+     "Felix's mother was a billionaire."
+    ],
+    [
+     70.3,
+     "Felix was spoilt and not very happy."
+    ],
+    [
+     73.18,
+     "Felix felt lonely in his huge house."
+    ],
+    [
+     76.47,
+     "Some classmates looked at his scooter with envy."
+    ],
+    [
+     80.72,
+     "Sam was a genuine friend."
+    ],
+    [
+     83.0,
+     "Felix bragged about the price of everything."
+    ],
+    [
+     87.0,
+     "It was generous of Sam to share his lunch."
+    ],
+    [
+     90.77,
+     "Sam gave him a homemade card."
+    ],
+    [
+     93.48,
+     "Your turn."
+    ],
+    [
+     94.25,
+     "Pause the video and write your own sentence with genuine."
+    ],
+    [
+     103.23,
+     "Here is one example."
+    ],
+    [
+     104.79,
+     "Sam was a genuine friend."
+    ],
+    [
+     107.3,
+     "Now write a question with genuine."
+    ],
+    [
+     109.89,
+     "Pause the video."
+    ],
+    [
+     115.66,
+     "For example: How do you know someone is a genuine friend?"
+    ],
+    [
+     120.48,
      "For his eleventh birthday, Felix invited his whole class to a party."
     ],
     [
-     75.78,
+     126.3,
      "Every guest got a bag with a new game, a watch and a box of chocolates."
     ],
     [
-     81.69,
+     132.03,
      "All afternoon he bragged about the price of everything."
     ],
     [
-     85.36,
+     136.1,
      "Writers often show a feeling through actions and words instead of saying it."
     ],
     [
-     91.84,
+     142.59,
      "Look for clues: what does the character do, say or not say?"
     ],
     [
-     96.7,
+     147.42,
      "For example: He stared at the floor."
     ],
     [
-     99.54,
+     150.17,
      "(sad or ashamed)."
     ],
     [
-     101.43,
+     152.02,
      "She grinned from ear to ear."
     ],
     [
-     103.59,
+     154.14,
      "(very happy)."
     ],
     [
-     105.14,
+     155.67,
      "Let's try together."
     ],
     [
-     106.61,
+     157.1,
      "He stared at the floor and said nothing."
     ],
     [
-     109.71,
+     160.1,
      "He blank felt ashamed."
     ],
     [
-     114.96,
+     165.3,
      "Probably!"
     ],
     [
-     115.63,
+     165.97,
      "He stared at the floor and said nothing."
     ],
     [
-     118.58,
+     168.97,
      "He probably felt ashamed."
     ],
     [
-     120.97,
+     171.39,
      "And this one."
     ],
     [
-     121.92,
+     172.39,
      "Her eyes blank with tears."
     ],
     [
-     123.83,
+     174.4,
      "She was upset."
     ],
     [
-     128.4,
+     179.03,
      "Filled!"
     ],
     [
-     128.91,
+     179.59,
      "Her eyes filled with tears."
     ],
     [
-     130.89,
+     181.74,
      "She was upset."
     ],
     [
-     132.46,
+     183.41,
      "Leo writes: He bragged for his new watch."
     ],
     [
-     135.63,
+     186.47,
      "Can you spot the mistake?"
     ],
     [
-     141.1,
+     191.88,
      "We need about."
     ],
     [
-     142.23,
+     192.96,
      "He bragged about his new watch."
     ],
     [
-     145.28,
+     195.88,
      "Now think about The richest boy in the city."
     ],
     [
-     148.51,
+     199.19,
      "Pause the video and choose."
     ],
     [
-     151.89,
+     202.62,
      "An umbrella that folds itself!"
     ],
     [
-     154.33,
+     204.94,
      "The umbrella that folds itself."
     ],
     [
-     157.4,
+     207.89,
      "Let's remember."
     ],
     [
-     158.48,
+     208.94,
      "Writers often show a feeling through actions and words instead of saying it."
     ],
     [
-     164.5,
+     214.78,
      "For example: He stared at the floor."
     ],
     [
-     167.18,
+     217.57,
      "(sad or ashamed)."
     ],
     [
-     169.0,
+     219.43,
      "Well done, shining star! Now practise lesson 5.5 on Camday."
     ]
    ],
    "times": {
-    "5.5-k1": 62.48,
-    "5.5-k2": 150.84
+    "5.5-k1": 60.26,
+    "5.5-k2": 201.57
    },
    "chapters": [
     [
-     8.23,
+     8.5,
      "The richest boy in the city"
     ],
     [
-     27.38,
+     25.85,
      "New words"
     ],
     [
-     45.36,
+     43.42,
      "More new words"
     ],
     [
-     58.9,
+     56.55,
      "Quick check"
     ],
     [
-     69.98,
+     67.46,
+     "Words in action"
+    ],
+    [
+     72.93,
+     "Words in action"
+    ],
+    [
+     80.47,
+     "Words in action"
+    ],
+    [
+     86.75,
+     "Words in action"
+    ],
+    [
+     93.23,
+     "Your turn to write"
+    ],
+    [
+     120.23,
      "Read along: The richest boy in the city"
     ],
     [
-     85.11,
+     135.85,
      "Showing feelings without naming them"
     ],
     [
-     104.89,
+     155.42,
      "Together"
     ],
     [
-     132.21,
+     183.16,
      "Spot the mistake"
     ],
     [
-     145.03,
+     195.63,
      "Your turn"
     ],
     [
-     157.15,
+     207.64,
      "Remember"
     ]
    ],
@@ -159686,10 +160006,326 @@
    "burned": true
   },
   "5.6": {
-   "src": "media/mv/e6/5-6.mp4",
+   "src": "media/mv/e6/5-6.mp4?v=10350333",
    "poster": "media/mv/e6/5-6_poster.jpg",
    "srt": "media/mv/e6/5-6.srt",
-   "dur": 155.32,
+   "dur": 205.96,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.56,
+     "I'm Bao."
+    ],
+    [
+     3.24,
+     "Stage 6 English."
+    ],
+    [
+     4.61,
+     "Lesson 5.6: Market day report."
+    ],
+    [
+     7.97,
+     "On Saturday, six classes ran stalls in the Market Square to raise money for the city animal shelter."
+    ],
+    [
+     15.68,
+     "Stall: a table where things are sold at a market."
+    ],
+    [
+     19.46,
+     "Customers: people who buy things."
+    ],
+    [
+     22.56,
+     "Sold out: with nothing left to sell."
+    ],
+    [
+     25.35,
+     "Income: the money that comes in."
+    ],
+    [
+     28.37,
+     "Expenses: the money that goes out to pay for things."
+    ],
+    [
+     32.2,
+     "Donate: to give money to a charity."
+    ],
+    [
+     35.32,
+     "Successful: having a good result."
+    ],
+    [
+     37.92,
+     "Target: the amount you hope to reach."
+    ],
+    [
+     41.37,
+     "Quick check."
+    ],
+    [
+     42.26,
+     "Pause the video and choose."
+    ],
+    [
+     45.66,
+     "Stall!"
+    ],
+    [
+     46.12,
+     "Stall means a table where things are sold at a market."
+    ],
+    [
+     50.75,
+     "The cake stall was the busiest."
+    ],
+    [
+     53.15,
+     "Lots of customers came in the morning."
+    ],
+    [
+     56.18,
+     "The cakes were sold out by eleven o'clock."
+    ],
+    [
+     59.89,
+     "Our income was 300 dollars."
+    ],
+    [
+     62.77,
+     "Our expenses were only 40 dollars."
+    ],
+    [
+     65.58,
+     "We donated all the money to the shelter."
+    ],
+    [
+     68.89,
+     "The charity day was very successful."
+    ],
+    [
+     72.24,
+     "Our target was 250 dollars, and we beat it!"
+    ],
+    [
+     76.47,
+     "Your turn."
+    ],
+    [
+     77.24,
+     "Pause the video and write your own sentence with expenses."
+    ],
+    [
+     86.22,
+     "Here is one example."
+    ],
+    [
+     87.92,
+     "Our expenses were only 40 dollars."
+    ],
+    [
+     91.36,
+     "Now write a question with expenses."
+    ],
+    [
+     94.03,
+     "Pause the video."
+    ],
+    [
+     99.8,
+     "For example: What were the expenses for the stall?"
+    ],
+    [
+     103.91,
+     "The cake stall was the busiest."
+    ],
+    [
+     106.82,
+     "It sold out by eleven o'clock, much more quickly than last year."
+    ],
+    [
+     112.18,
+     "The plant stall had fewer customers, but each plant was more expensive, so it still made a lot of money."
+    ],
+    [
+     120.59,
+     "Give the facts first, then the numbers, then compare and say how people felt."
+    ],
+    [
+     126.96,
+     "Use the past simple, quantifiers and comparatives."
+    ],
+    [
+     131.48,
+     "For example: We sold a lot of cards."
+    ],
+    [
+     134.68,
+     "Our income was higher than last year."
+    ],
+    [
+     138.01,
+     "We had a few cakes left."
+    ],
+    [
+     140.24,
+     "Let's try together."
+    ],
+    [
+     141.72,
+     "We sold blank bracelets than cards."
+    ],
+    [
+     148.0,
+     "More!"
+    ],
+    [
+     148.37,
+     "We sold more bracelets than cards."
+    ],
+    [
+     151.4,
+     "And this one."
+    ],
+    [
+     152.42,
+     "There blank many customers in the morning."
+    ],
+    [
+     159.28,
+     "Were!"
+    ],
+    [
+     159.63,
+     "There were many customers in the morning."
+    ],
+    [
+     163.01,
+     "Leo writes: Our income was more high than our target."
+    ],
+    [
+     166.59,
+     "Can you spot the mistake?"
+    ],
+    [
+     171.83,
+     "We need higher."
+    ],
+    [
+     172.96,
+     "Our income was higher than our target."
+    ],
+    [
+     176.36,
+     "Now think about The Market Square charity day."
+    ],
+    [
+     179.56,
+     "Pause the video and choose."
+    ],
+    [
+     182.83,
+     "The city animal shelter!"
+    ],
+    [
+     184.71,
+     "To raise money for the city animal shelter."
+    ],
+    [
+     188.63,
+     "Let's remember."
+    ],
+    [
+     189.77,
+     "Give the facts first, then the numbers, then compare and say how people felt."
+    ],
+    [
+     196.2,
+     "For example: We sold a lot of cards."
+    ],
+    [
+     199.43,
+     "Well done, shining star! Now practise lesson 5.6 on Camday."
+    ]
+   ],
+   "times": {
+    "5.6-k1": 44.61,
+    "5.6-k2": 181.78
+   },
+   "chapters": [
+    [
+     7.72,
+     "The Market Square charity day"
+    ],
+    [
+     15.43,
+     "New words"
+    ],
+    [
+     28.12,
+     "More new words"
+    ],
+    [
+     41.12,
+     "Quick check"
+    ],
+    [
+     50.5,
+     "Words in action"
+    ],
+    [
+     55.92,
+     "Words in action"
+    ],
+    [
+     62.52,
+     "Words in action"
+    ],
+    [
+     68.64,
+     "Words in action"
+    ],
+    [
+     76.22,
+     "Your turn to write"
+    ],
+    [
+     103.66,
+     "Read along: The Market Square charity day"
+    ],
+    [
+     120.34,
+     "Reporting results"
+    ],
+    [
+     139.99,
+     "Together"
+    ],
+    [
+     162.76,
+     "Spot the mistake"
+    ],
+    [
+     176.11,
+     "Your turn"
+    ],
+    [
+     188.38,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.1": {
+   "src": "media/mv/e6/6-1.mp4?v=10165304",
+   "poster": "media/mv/e6/6-1_poster.jpg",
+   "srt": "media/mv/e6/6-1.srt",
+   "dur": 201.44,
    "captions": [
     [
      0.6,
@@ -159705,700 +160341,624 @@
     ],
     [
      4.5,
-     "Lesson 5.6: Market day report."
-    ],
-    [
-     7.79,
-     "On Saturday, six classes ran stalls in the Market Square to raise money for the city animal shelter."
-    ],
-    [
-     16.08,
-     "Stall: a table where things are sold at a market."
-    ],
-    [
-     19.91,
-     "Customers: people who buy things."
-    ],
-    [
-     23.04,
-     "Sold out: with nothing left to sell."
-    ],
-    [
-     25.88,
-     "Income: the money that comes in."
-    ],
-    [
-     28.96,
-     "Expenses: the money that goes out to pay for things."
-    ],
-    [
-     32.96,
-     "Donate: to give money to a charity."
-    ],
-    [
-     36.2,
-     "Successful: having a good result."
-    ],
-    [
-     38.85,
-     "Target: the amount you hope to reach."
-    ],
-    [
-     42.37,
-     "Quick check."
-    ],
-    [
-     43.33,
-     "Pause the video and choose."
-    ],
-    [
-     46.87,
-     "Stall!"
-    ],
-    [
-     47.34,
-     "Stall means a table where things are sold at a market."
-    ],
-    [
-     52.18,
-     "The cake stall was the busiest."
-    ],
-    [
-     54.88,
-     "It sold out by eleven o'clock, much more quickly than last year."
-    ],
-    [
-     60.34,
-     "The plant stall had fewer customers, but each plant was more expensive, so it still made a lot of money."
-    ],
-    [
-     68.56,
-     "Give the facts first, then the numbers, then compare and say how people felt."
-    ],
-    [
-     75.1,
-     "Use the past simple, quantifiers and comparatives."
-    ],
-    [
-     79.4,
-     "For example: We sold a lot of cards."
-    ],
-    [
-     82.52,
-     "Our income was higher than last year."
-    ],
-    [
-     85.89,
-     "We had a few cakes left."
-    ],
-    [
-     88.03,
-     "Let's try together."
-    ],
-    [
-     89.55,
-     "We sold blank bracelets than cards."
-    ],
-    [
-     95.9,
-     "More!"
-    ],
-    [
-     96.28,
-     "We sold more bracelets than cards."
-    ],
-    [
-     99.45,
-     "And this one."
-    ],
-    [
-     100.41,
-     "There blank many customers in the morning."
-    ],
-    [
-     107.09,
-     "Were!"
-    ],
-    [
-     107.48,
-     "There were many customers in the morning."
-    ],
-    [
-     111.27,
-     "Leo writes: Our income was more high than our target."
-    ],
-    [
-     115.13,
-     "Can you spot the mistake?"
-    ],
-    [
-     120.51,
-     "We need higher."
-    ],
-    [
-     121.7,
-     "Our income was higher than our target."
-    ],
-    [
-     125.27,
-     "Now think about The Market Square charity day."
-    ],
-    [
-     128.78,
-     "Pause the video and choose."
-    ],
-    [
-     132.24,
-     "The city animal shelter!"
-    ],
-    [
-     134.14,
-     "To raise money for the city animal shelter."
-    ],
-    [
-     138.11,
-     "Let's remember."
-    ],
-    [
-     139.27,
-     "Give the facts first, then the numbers, then compare and say how people felt."
-    ],
-    [
-     145.79,
-     "For example: We sold a lot of cards."
-    ],
-    [
-     148.98,
-     "Well done, shining star! Now practise lesson 5.6 on Camday."
-    ]
-   ],
-   "times": {
-    "5.6-k1": 45.82,
-    "5.6-k2": 131.19
-   },
-   "chapters": [
-    [
-     7.54,
-     "The Market Square charity day"
-    ],
-    [
-     15.83,
-     "New words"
-    ],
-    [
-     28.71,
-     "More new words"
-    ],
-    [
-     42.12,
-     "Quick check"
-    ],
-    [
-     51.93,
-     "Read along: The Market Square charity day"
-    ],
-    [
-     68.31,
-     "Reporting results"
-    ],
-    [
-     87.78,
-     "Together"
-    ],
-    [
-     111.02,
-     "Spot the mistake"
-    ],
-    [
-     125.02,
-     "Your turn"
-    ],
-    [
-     137.86,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "6.1": {
-   "src": "media/mv/e6/6-1.mp4",
-   "poster": "media/mv/e6/6-1_poster.jpg",
-   "srt": "media/mv/e6/6-1.srt",
-   "dur": 151.16,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.4,
-     "I'm Bao."
-    ],
-    [
-     3.02,
-     "Stage 6 English."
-    ],
-    [
-     4.27,
      "Lesson 6.1: How do you get a job?"
     ],
     [
-     7.65,
+     8.04,
      "Halfway down Work Street is a board where people pin cards about their work."
     ],
     [
-     14.21,
+     14.16,
      "Firefighter: a person whose job is to put out fires."
     ],
     [
-     18.27,
+     18.03,
      "Zookeeper: a person who looks after animals in a zoo."
     ],
     [
-     22.95,
+     22.53,
      "Web designer: a person who plans and makes websites."
     ],
     [
-     27.04,
+     26.56,
      "Vet: a doctor for animals."
     ],
     [
-     29.64,
+     29.12,
      "Chef: a cook in a restaurant."
     ],
     [
-     31.88,
+     31.34,
      "Pilot: a person who flies a plane."
     ],
     [
-     35.05,
+     34.49,
      "Qualification: an exam or course you have passed."
     ],
     [
-     38.75,
+     37.64,
      "Experience: knowledge you get from doing something."
     ],
     [
-     43.16,
+     41.48,
      "Quick check."
     ],
     [
-     44.06,
+     42.41,
      "Pause the video and choose."
     ],
     [
-     47.48,
+     45.92,
      "Firefighter!"
     ],
     [
-     48.43,
+     46.87,
      "Firefighter means a person whose job is to put out fires."
     ],
     [
-     53.5,
+     51.95,
+     "The firefighter put out the fire."
+    ],
+    [
+     54.81,
+     "The zookeeper feeds the penguins every morning."
+    ],
+    [
+     59.08,
+     "A web designer made our school website."
+    ],
+    [
+     62.47,
+     "The vet helped our sick dog."
+    ],
+    [
+     64.98,
+     "The chef cooks delicious noodles."
+    ],
+    [
+     68.03,
+     "The pilot flew the plane over the sea."
+    ],
+    [
+     71.35,
+     "A vet needs a university qualification."
+    ],
+    [
+     74.68,
+     "She has a lot of experience with animals."
+    ],
+    [
+     77.99,
+     "Your turn."
+    ],
+    [
+     78.77,
+     "Pause the video and write your own sentence with chef."
+    ],
+    [
+     87.53,
+     "Here is one example."
+    ],
+    [
+     89.06,
+     "The chef cooks delicious noodles."
+    ],
+    [
+     92.12,
+     "Now write a question with chef."
+    ],
+    [
+     94.39,
+     "Pause the video."
+    ],
+    [
+     100.11,
+     "For example: What would you cook if you were a chef?"
+    ],
+    [
+     104.25,
      "'I'm a vet."
     ],
     [
-     55.37,
+     105.94,
      "You need to be good at science and kind to frightened animals."
     ],
     [
-     60.43,
+     111.12,
      "The best part?"
     ],
     [
-     62.2,
+     113.01,
      "Seeing a sick dog run home again.'"
     ],
     [
-     65.28,
+     116.21,
      "Some adjectives are followed by a fixed preposition: good at, interested in, keen on, fascinated by, afraid of, proud of."
     ],
     [
-     75.34,
+     126.08,
      "After the preposition, use a noun or the -ing form."
     ],
     [
-     79.4,
+     129.89,
      "For example: She is good at drawing."
     ],
     [
-     82.5,
+     133.23,
      "I'm interested in animals."
     ],
     [
-     84.72,
+     135.76,
      "He is keen on cooking."
     ],
     [
-     86.77,
+     137.88,
      "Let's try together."
     ],
     [
-     88.25,
+     139.29,
      "She's very good blank maths."
     ],
     [
-     93.98,
+     144.93,
      "At!"
     ],
     [
-     94.22,
+     145.15,
      "She's very good at maths."
     ],
     [
-     96.8,
+     147.6,
      "And this one."
     ],
     [
-     97.73,
+     148.55,
      "I've always been interested blank space."
     ],
     [
-     104.15,
+     155.02,
      "In!"
     ],
     [
-     104.38,
+     155.24,
      "I've always been interested in space."
     ],
     [
-     107.83,
+     158.48,
      "Noor writes: He is keen in cooking for his family."
     ],
     [
-     111.43,
+     162.29,
      "Can you spot the mistake?"
     ],
     [
-     116.79,
+     167.74,
      "We need on."
     ],
     [
-     117.63,
+     168.5,
      "He is keen on cooking for his family."
     ],
     [
-     121.03,
+     171.62,
      "Now think about The job board."
     ],
     [
-     123.41,
+     173.84,
      "Pause the video and choose."
     ],
     [
-     126.96,
+     177.23,
      "Science!"
     ],
     [
-     127.58,
+     177.84,
      "You need to be good at science."
     ],
     [
-     130.5,
+     180.75,
      "Let's remember."
     ],
     [
-     131.67,
+     181.9,
      "Some adjectives are followed by a fixed preposition: good at, interested in, keen on, fascinated by, afraid of, proud of."
     ],
     [
-     141.63,
+     191.74,
      "For example: She is good at drawing."
     ],
     [
-     144.88,
+     194.99,
      "Well done, shining star! Now practise lesson 6.1 on Camday."
     ]
    ],
    "times": {
-    "6.1-k1": 46.43,
-    "6.1-k2": 125.91
+    "6.1-k1": 44.87,
+    "6.1-k2": 176.18
    },
    "chapters": [
     [
-     7.4,
+     7.79,
      "The job board"
     ],
     [
-     13.96,
+     13.91,
      "New words"
     ],
     [
-     29.39,
+     28.87,
      "More new words"
     ],
     [
-     42.91,
+     41.23,
      "Quick check"
     ],
     [
-     53.25,
+     51.7,
+     "Words in action"
+    ],
+    [
+     58.83,
+     "Words in action"
+    ],
+    [
+     64.73,
+     "Words in action"
+    ],
+    [
+     71.1,
+     "Words in action"
+    ],
+    [
+     77.74,
+     "Your turn to write"
+    ],
+    [
+     104.0,
      "Read along: The job board"
     ],
     [
-     65.03,
+     115.96,
      "Adjectives + prepositions"
     ],
     [
-     84.47,
+     135.51,
      "Adjectives + prepositions"
     ],
     [
-     86.52,
+     137.63,
      "Together"
     ],
     [
-     107.58,
+     158.23,
      "Spot the mistake"
     ],
     [
-     120.78,
+     171.37,
      "Your turn"
     ],
     [
-     130.25,
+     180.5,
      "Remember"
     ]
    ],
-   "up": true,
+   "up": false,
    "burned": true
   },
   "6.2": {
-   "src": "media/mv/e6/6-2.mp4",
+   "src": "media/mv/e6/6-2.mp4?v=11315380",
    "poster": "media/mv/e6/6-2_poster.jpg",
    "srt": "media/mv/e6/6-2.srt",
-   "dur": 178.12,
+   "dur": 229.24,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.6,
+     2.54,
      "I'm Bao."
     ],
     [
-     3.3,
+     3.21,
      "Stage 6 English."
     ],
     [
-     4.7,
+     4.56,
      "Lesson 6.2: Design a uniform."
     ],
     [
-     8.02,
+     7.8,
      "Seb is an explorer who wants to help the Future City mountain rescue team."
     ],
     [
-     12.04,
+     12.87,
      "On the noticeboard of Work Street, he has pinned his design for their new uniform."
     ],
     [
-     17.04,
+     19.03,
      "Uniform: special clothes that people wear for their job."
     ],
     [
-     21.32,
+     23.19,
      "Feature: an important part of something."
     ],
     [
-     24.93,
+     26.72,
      "Material: what something is made of, like cotton or plastic."
     ],
     [
-     29.62,
+     31.29,
      "Reflective: sending back light, so it can be seen in the dark."
     ],
     [
-     35.01,
+     36.56,
      "Breathable: letting air pass through, so you don't get hot."
     ],
     [
-     39.59,
+     41.08,
      "Pocket: a small bag sewn into clothes."
     ],
     [
-     43.1,
+     44.55,
      "Suitable: right for a particular purpose."
     ],
     [
-     46.4,
+     47.73,
      "Protect: to keep safe from harm."
     ],
     [
-     49.54,
+     50.76,
      "Quick check."
     ],
     [
-     50.5,
+     51.68,
      "Pause the video and choose."
     ],
     [
-     54.06,
+     55.15,
      "Uniform!"
     ],
     [
-     54.71,
+     55.77,
      "Uniform means special clothes that people wear for their job."
     ],
     [
-     60.21,
+     61.0,
+     "The rescue team wears a bright uniform."
+    ],
+    [
+     64.45,
+     "The best feature is the hood with a light."
+    ],
+    [
+     68.04,
+     "The jacket is made of a waterproof material."
+    ],
+    [
+     71.99,
+     "Reflective stripes shine in car lights."
+    ],
+    [
+     75.04,
+     "Breathable material keeps you cool."
+    ],
+    [
+     78.17,
+     "There is a pocket for the radio."
+    ],
+    [
+     81.11,
+     "These boots are suitable for snow."
+    ],
+    [
+     84.21,
+     "The helmet protects your head."
+    ],
+    [
+     86.81,
+     "Your turn."
+    ],
+    [
+     87.59,
+     "Pause the video and write your own sentence with breathable."
+    ],
+    [
+     96.84,
+     "Here is one example."
+    ],
+    [
+     98.41,
+     "Breathable material keeps you cool."
+    ],
+    [
+     101.7,
+     "Now write a question with breathable."
+    ],
+    [
+     104.5,
+     "Pause the video."
+    ],
+    [
+     110.26,
+     "For example: Is cotton breathable?"
+    ],
+    [
+     113.55,
      "'My uniform is designed for rescuers who work in the mountains in all weather."
     ],
     [
-     66.86,
+     120.03,
      "The jacket is bright orange so that the team can see each other in the snow."
     ],
     [
-     73.15,
+     126.14,
      "It is made of a waterproof material that is also breathable, so rescuers stay dry but don't get too hot."
     ],
     [
-     81.8,
+     134.54,
      "Use It has or There is or There are for features, It is made of for materials, and so that or to plus verb for reasons."
     ],
     [
-     91.38,
+     143.83,
      "For example: It has reflective stripes so that drivers can see you."
     ],
     [
-     97.18,
+     149.58,
      "It is made of breathable cotton."
     ],
     [
-     100.1,
+     152.15,
      "There are two pockets to carry tools."
     ],
     [
-     103.46,
+     155.55,
      "Let's try together."
     ],
     [
-     104.99,
+     157.0,
      "It blank made of waterproof material."
     ],
     [
-     111.52,
+     163.39,
      "Is!"
     ],
     [
-     111.76,
+     163.62,
      "It is made of waterproof material."
     ],
     [
-     115.05,
+     166.71,
      "And this one."
     ],
     [
-     116.02,
+     167.66,
      "There blank four pockets on the jacket."
     ],
     [
-     122.49,
+     174.06,
      "Are!"
     ],
     [
-     122.76,
+     174.36,
      "There are four pockets on the jacket."
     ],
     [
-     125.85,
+     177.71,
      "Noor writes: It has reflective stripes so what drivers can see you."
     ],
     [
-     131.03,
+     182.74,
      "Can you spot the mistake?"
     ],
     [
-     136.52,
+     188.17,
      "We need that."
     ],
     [
-     137.55,
+     189.17,
      "It has reflective stripes so that drivers can see you."
     ],
     [
-     142.39,
+     193.9,
      "Now think about The rescue team uniform."
     ],
     [
-     145.65,
+     196.94,
      "Pause the video and choose."
     ],
     [
-     149.25,
+     200.39,
      "The mountain rescue team!"
     ],
     [
-     151.28,
+     202.35,
      "A new uniform for the mountain rescue team."
     ],
     [
-     155.32,
+     206.26,
      "Let's remember."
     ],
     [
-     156.47,
+     207.39,
      "Use It has or There is or There are for features, It is made of for materials, and so that or to plus verb for reasons."
     ],
     [
-     166.12,
+     216.88,
      "For example: It has reflective stripes so that drivers can see you."
     ],
     [
-     171.61,
+     222.6,
      "Well done, shining star! Now practise lesson 6.2 on Camday."
     ]
    ],
    "times": {
-    "6.2-k1": 53.01,
-    "6.2-k2": 148.2
+    "6.2-k1": 54.1,
+    "6.2-k2": 199.34
    },
    "chapters": [
     [
-     7.78,
+     7.55,
      "The rescue team uniform"
     ],
     [
-     16.79,
+     18.78,
      "New words"
     ],
     [
-     34.76,
+     36.31,
      "More new words"
     ],
     [
-     49.29,
+     50.51,
      "Quick check"
     ],
     [
-     59.96,
+     60.75,
+     "Words in action"
+    ],
+    [
+     67.79,
+     "Words in action"
+    ],
+    [
+     74.79,
+     "Words in action"
+    ],
+    [
+     80.86,
+     "Words in action"
+    ],
+    [
+     86.56,
+     "Your turn to write"
+    ],
+    [
+     113.31,
      "Read along: The rescue team uniform"
     ],
     [
-     81.55,
+     134.29,
      "Describing a design"
     ],
     [
-     103.21,
+     155.3,
      "Together"
     ],
     [
-     125.6,
+     177.46,
      "Spot the mistake"
     ],
     [
-     142.14,
+     193.65,
      "Your turn"
     ],
     [
-     155.07,
+     206.01,
      "Remember"
     ]
    ],
-   "up": true,
+   "up": false,
    "burned": true
   },
   "6.3": {

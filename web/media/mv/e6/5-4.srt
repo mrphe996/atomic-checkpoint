@@ -1,171 +1,231 @@
 1
-00:00:00,600 --> 00:00:02,540
+00:00:00,600 --> 00:00:02,480
 You are a shining star!
 
 2
-00:00:02,590 --> 00:00:03,230
+00:00:02,530 --> 00:00:03,160
 I'm Bao.
 
 3
-00:00:03,280 --> 00:00:04,620
+00:00:03,210 --> 00:00:04,500
 Stage 6 English.
 
 4
-00:00:04,670 --> 00:00:09,320
+00:00:04,550 --> 00:00:09,090
 Lesson 5.4: Should children get pocket money?
 
 5
-00:00:09,370 --> 00:00:15,460
+00:00:09,140 --> 00:00:15,120
 In the Market Square library, Noor reads an essay by a girl called Rita.
 
 6
-00:00:15,510 --> 00:00:20,330
+00:00:15,170 --> 00:00:19,920
 Discussion essay: an essay that gives points for and against.
 
 7
-00:00:20,380 --> 00:00:22,800
+00:00:19,970 --> 00:00:22,360
 For: supporting an idea.
 
 8
-00:00:22,850 --> 00:00:25,260
+00:00:22,410 --> 00:00:24,870
 Against: not supporting an idea.
 
 9
-00:00:25,310 --> 00:00:29,730
+00:00:24,920 --> 00:00:29,420
 Responsible: able to make good choices on your own.
 
 10
-00:00:29,780 --> 00:00:33,180
+00:00:29,470 --> 00:00:32,860
 Independent: able to do things without help.
 
 11
-00:00:33,230 --> 00:00:37,190
+00:00:32,910 --> 00:00:36,850
 Chores: small jobs at home, like washing up.
 
 12
-00:00:37,240 --> 00:00:39,290
+00:00:36,900 --> 00:00:38,980
 Earn: to get money for work.
 
 13
-00:00:39,340 --> 00:00:42,390
+00:00:39,030 --> 00:00:42,120
 Balance: a fair mix of two things.
 
 14
-00:00:42,440 --> 00:00:43,310
+00:00:42,170 --> 00:00:43,080
 Quick check.
 
 15
-00:00:43,360 --> 00:00:46,760
+00:00:43,130 --> 00:00:46,650
 Pause the video and choose.
 
 16
-00:00:46,810 --> 00:00:48,140
+00:00:46,700 --> 00:00:48,010
 Discussion essay!
 
 17
-00:00:48,190 --> 00:00:54,060
+00:00:48,060 --> 00:00:53,830
 Discussion essay means an essay that gives points for and against.
 
 18
-00:00:54,110 --> 00:00:59,180
-Many children get pocket money every week, but should they?
+00:00:53,880 --> 00:00:57,140
+A discussion essay gives both sides.
 
 19
-00:00:59,230 --> 00:01:02,600
-There are good arguments on both sides.
+00:00:57,190 --> 00:01:01,620
+One argument for pocket money is that children learn to save.
 
 20
-00:01:02,650 --> 00:01:15,060
-Use myself, yourself, himself, herself, itself, ourselves, yourselves, themselves when the subject and object are the same person, or to say 'without help'.
+00:01:01,670 --> 00:01:06,680
+One argument against it is that children may waste money.
 
 21
-00:01:15,110 --> 00:01:18,160
-For example: I bought it myself.
+00:01:06,730 --> 00:01:10,400
+Rita became more responsible with money.
 
 22
-00:01:18,210 --> 00:01:22,210
-Children can learn to look after themselves.
+00:01:10,450 --> 00:01:13,760
+Older children want to be more independent.
 
 23
-00:01:22,260 --> 00:01:24,870
-She taught herself to save.
+00:01:13,810 --> 00:01:17,310
+I do chores like washing up and tidying.
 
 24
-00:01:24,920 --> 00:01:26,180
-Let's try together.
+00:01:17,360 --> 00:01:20,490
+You can earn money by washing cars.
 
 25
-00:01:26,230 --> 00:01:31,330
-I bought my bike blank.
+00:01:20,540 --> 00:01:24,170
+A balance of saving and spending is best.
 
 26
-00:01:31,380 --> 00:01:31,840
-Myself!
+00:01:24,220 --> 00:01:24,930
+Your turn.
 
 27
-00:01:31,890 --> 00:01:34,150
-I bought my bike myself.
+00:01:24,980 --> 00:01:34,110
+Pause the video and write your own sentence with independent.
 
 28
-00:01:34,200 --> 00:01:35,220
-And this one.
+00:01:34,160 --> 00:01:35,600
+Here is one example.
 
 29
-00:01:35,270 --> 00:01:41,660
-Children learn to look after blank.
+00:01:35,650 --> 00:01:39,340
+Older children want to be more independent.
 
 30
-00:01:41,710 --> 00:01:42,530
-Themselves!
+00:01:39,390 --> 00:01:42,270
+Now write a question with independent.
 
 31
-00:01:42,580 --> 00:01:46,250
-Children learn to look after themselves.
+00:01:42,320 --> 00:01:48,060
+Pause the video.
 
 32
-00:01:46,300 --> 00:01:49,460
-Leo writes: She taught her to make a budget.
+00:01:48,110 --> 00:01:52,330
+For example: When did you start to feel independent?
 
 33
-00:01:49,510 --> 00:01:54,830
-Can you spot the mistake?
-
-34
-00:01:54,880 --> 00:01:56,110
-We need herself.
-
-35
-00:01:56,160 --> 00:01:59,550
-She taught herself to make a budget.
-
-36
-00:01:59,600 --> 00:02:02,690
-Now think about Pocket money: yes or no.
-
-37
-00:02:02,740 --> 00:02:06,210
-Pause the video and choose.
-
-38
-00:02:06,260 --> 00:02:09,400
-Whether children should get pocket money!
-
-39
-00:02:09,450 --> 00:02:14,530
+00:01:52,380 --> 00:01:56,920
 Many children get pocket money every week, but should they?
 
-40
-00:02:14,580 --> 00:02:15,720
-Let's remember.
+34
+00:01:56,970 --> 00:02:00,540
+There are good arguments on both sides.
 
-41
-00:02:15,770 --> 00:02:28,560
+35
+00:02:00,590 --> 00:02:13,130
 Use myself, yourself, himself, herself, itself, ourselves, yourselves, themselves when the subject and object are the same person, or to say 'without help'.
 
-42
-00:02:28,610 --> 00:02:31,370
+36
+00:02:13,180 --> 00:02:16,040
 For example: I bought it myself.
 
+37
+00:02:16,090 --> 00:02:19,950
+Children can learn to look after themselves.
+
+38
+00:02:20,000 --> 00:02:22,520
+She taught herself to save.
+
+39
+00:02:22,570 --> 00:02:23,940
+Let's try together.
+
+40
+00:02:23,990 --> 00:02:29,210
+I bought my bike blank.
+
+41
+00:02:29,260 --> 00:02:29,770
+Myself!
+
+42
+00:02:29,820 --> 00:02:32,250
+I bought my bike myself.
+
 43
-00:02:31,420 --> 00:02:37,870
+00:02:32,300 --> 00:02:33,250
+And this one.
+
+44
+00:02:33,300 --> 00:02:39,490
+Children learn to look after blank.
+
+45
+00:02:39,540 --> 00:02:40,320
+Themselves!
+
+46
+00:02:40,370 --> 00:02:43,910
+Children learn to look after themselves.
+
+47
+00:02:43,960 --> 00:02:46,980
+Leo writes: She taught her to make a budget.
+
+48
+00:02:47,030 --> 00:02:52,280
+Can you spot the mistake?
+
+49
+00:02:52,330 --> 00:02:53,390
+We need herself.
+
+50
+00:02:53,440 --> 00:02:56,450
+She taught herself to make a budget.
+
+51
+00:02:56,500 --> 00:02:59,440
+Now think about Pocket money: yes or no.
+
+52
+00:02:59,490 --> 00:03:02,860
+Pause the video and choose.
+
+53
+00:03:02,910 --> 00:03:05,500
+Whether children should get pocket money!
+
+54
+00:03:05,550 --> 00:03:09,850
+Many children get pocket money every week, but should they?
+
+55
+00:03:09,900 --> 00:03:10,970
+Let's remember.
+
+56
+00:03:11,020 --> 00:03:23,160
+Use myself, yourself, himself, herself, itself, ourselves, yourselves, themselves when the subject and object are the same person, or to say 'without help'.
+
+57
+00:03:23,210 --> 00:03:26,100
+For example: I bought it myself.
+
+58
+00:03:26,150 --> 00:03:32,550
 Well done, shining star! Now practise lesson 5.4 on Camday.

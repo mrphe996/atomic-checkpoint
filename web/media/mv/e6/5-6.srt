@@ -1,179 +1,239 @@
 1
-00:00:00,600 --> 00:00:02,460
+00:00:00,600 --> 00:00:02,510
 You are a shining star!
 
 2
-00:00:02,510 --> 00:00:03,120
+00:00:02,560 --> 00:00:03,190
 I'm Bao.
 
 3
-00:00:03,170 --> 00:00:04,450
+00:00:03,240 --> 00:00:04,560
 Stage 6 English.
 
 4
-00:00:04,500 --> 00:00:07,740
+00:00:04,610 --> 00:00:07,920
 Lesson 5.6: Market day report.
 
 5
-00:00:07,790 --> 00:00:16,030
+00:00:07,970 --> 00:00:15,630
 On Saturday, six classes ran stalls in the Market Square to raise money for the city animal shelter.
 
 6
-00:00:16,080 --> 00:00:19,860
+00:00:15,680 --> 00:00:19,410
 Stall: a table where things are sold at a market.
 
 7
-00:00:19,910 --> 00:00:22,990
+00:00:19,460 --> 00:00:22,510
 Customers: people who buy things.
 
 8
-00:00:23,040 --> 00:00:25,830
+00:00:22,560 --> 00:00:25,300
 Sold out: with nothing left to sell.
 
 9
-00:00:25,880 --> 00:00:28,910
+00:00:25,350 --> 00:00:28,320
 Income: the money that comes in.
 
 10
-00:00:28,960 --> 00:00:32,910
+00:00:28,370 --> 00:00:32,150
 Expenses: the money that goes out to pay for things.
 
 11
-00:00:32,960 --> 00:00:36,150
+00:00:32,200 --> 00:00:35,270
 Donate: to give money to a charity.
 
 12
-00:00:36,200 --> 00:00:38,800
+00:00:35,320 --> 00:00:37,870
 Successful: having a good result.
 
 13
-00:00:38,850 --> 00:00:42,320
+00:00:37,920 --> 00:00:41,320
 Target: the amount you hope to reach.
 
 14
-00:00:42,370 --> 00:00:43,280
+00:00:41,370 --> 00:00:42,210
 Quick check.
 
 15
-00:00:43,330 --> 00:00:46,820
+00:00:42,260 --> 00:00:45,610
 Pause the video and choose.
 
 16
-00:00:46,870 --> 00:00:47,290
+00:00:45,660 --> 00:00:46,070
 Stall!
 
 17
-00:00:47,340 --> 00:00:52,130
+00:00:46,120 --> 00:00:50,700
 Stall means a table where things are sold at a market.
 
 18
-00:00:52,180 --> 00:00:54,830
+00:00:50,750 --> 00:00:53,100
 The cake stall was the busiest.
 
 19
-00:00:54,880 --> 00:01:00,290
-It sold out by eleven o'clock, much more quickly than last year.
+00:00:53,150 --> 00:00:56,130
+Lots of customers came in the morning.
 
 20
-00:01:00,340 --> 00:01:08,510
-The plant stall had fewer customers, but each plant was more expensive, so it still made a lot of money.
+00:00:56,180 --> 00:00:59,840
+The cakes were sold out by eleven o'clock.
 
 21
-00:01:08,560 --> 00:01:15,050
-Give the facts first, then the numbers, then compare and say how people felt.
+00:00:59,890 --> 00:01:02,720
+Our income was 300 dollars.
 
 22
-00:01:15,100 --> 00:01:19,350
-Use the past simple, quantifiers and comparatives.
+00:01:02,770 --> 00:01:05,530
+Our expenses were only 40 dollars.
 
 23
-00:01:19,400 --> 00:01:22,470
-For example: We sold a lot of cards.
+00:01:05,580 --> 00:01:08,840
+We donated all the money to the shelter.
 
 24
-00:01:22,520 --> 00:01:25,840
-Our income was higher than last year.
+00:01:08,890 --> 00:01:12,190
+The charity day was very successful.
 
 25
-00:01:25,890 --> 00:01:27,980
-We had a few cakes left.
+00:01:12,240 --> 00:01:16,420
+Our target was 250 dollars, and we beat it!
 
 26
-00:01:28,030 --> 00:01:29,500
-Let's try together.
+00:01:16,470 --> 00:01:17,190
+Your turn.
 
 27
-00:01:29,550 --> 00:01:35,850
-We sold blank bracelets than cards.
+00:01:17,240 --> 00:01:26,170
+Pause the video and write your own sentence with expenses.
 
 28
-00:01:35,900 --> 00:01:36,230
-More!
+00:01:26,220 --> 00:01:27,870
+Here is one example.
 
 29
-00:01:36,280 --> 00:01:39,400
-We sold more bracelets than cards.
+00:01:27,920 --> 00:01:31,310
+Our expenses were only 40 dollars.
 
 30
-00:01:39,450 --> 00:01:40,360
-And this one.
+00:01:31,360 --> 00:01:33,980
+Now write a question with expenses.
 
 31
-00:01:40,410 --> 00:01:47,040
-There blank many customers in the morning.
+00:01:34,030 --> 00:01:39,750
+Pause the video.
 
 32
-00:01:47,090 --> 00:01:47,430
-Were!
+00:01:39,800 --> 00:01:43,860
+For example: What were the expenses for the stall?
 
 33
-00:01:47,480 --> 00:01:51,220
-There were many customers in the morning.
+00:01:43,910 --> 00:01:46,770
+The cake stall was the busiest.
 
 34
-00:01:51,270 --> 00:01:55,080
-Leo writes: Our income was more high than our target.
+00:01:46,820 --> 00:01:52,130
+It sold out by eleven o'clock, much more quickly than last year.
 
 35
-00:01:55,130 --> 00:02:00,460
-Can you spot the mistake?
+00:01:52,180 --> 00:02:00,540
+The plant stall had fewer customers, but each plant was more expensive, so it still made a lot of money.
 
 36
-00:02:00,510 --> 00:02:01,650
-We need higher.
-
-37
-00:02:01,700 --> 00:02:05,220
-Our income was higher than our target.
-
-38
-00:02:05,270 --> 00:02:08,730
-Now think about The Market Square charity day.
-
-39
-00:02:08,780 --> 00:02:12,190
-Pause the video and choose.
-
-40
-00:02:12,240 --> 00:02:14,090
-The city animal shelter!
-
-41
-00:02:14,140 --> 00:02:18,060
-To raise money for the city animal shelter.
-
-42
-00:02:18,110 --> 00:02:19,220
-Let's remember.
-
-43
-00:02:19,270 --> 00:02:25,740
+00:02:00,590 --> 00:02:06,910
 Give the facts first, then the numbers, then compare and say how people felt.
 
-44
-00:02:25,790 --> 00:02:28,930
+37
+00:02:06,960 --> 00:02:11,430
+Use the past simple, quantifiers and comparatives.
+
+38
+00:02:11,480 --> 00:02:14,630
 For example: We sold a lot of cards.
 
+39
+00:02:14,680 --> 00:02:17,960
+Our income was higher than last year.
+
+40
+00:02:18,010 --> 00:02:20,190
+We had a few cakes left.
+
+41
+00:02:20,240 --> 00:02:21,670
+Let's try together.
+
+42
+00:02:21,720 --> 00:02:27,950
+We sold blank bracelets than cards.
+
+43
+00:02:28,000 --> 00:02:28,320
+More!
+
+44
+00:02:28,370 --> 00:02:31,350
+We sold more bracelets than cards.
+
 45
-00:02:28,980 --> 00:02:35,270
+00:02:31,400 --> 00:02:32,370
+And this one.
+
+46
+00:02:32,420 --> 00:02:39,230
+There blank many customers in the morning.
+
+47
+00:02:39,280 --> 00:02:39,580
+Were!
+
+48
+00:02:39,630 --> 00:02:42,960
+There were many customers in the morning.
+
+49
+00:02:43,010 --> 00:02:46,540
+Leo writes: Our income was more high than our target.
+
+50
+00:02:46,590 --> 00:02:51,780
+Can you spot the mistake?
+
+51
+00:02:51,830 --> 00:02:52,910
+We need higher.
+
+52
+00:02:52,960 --> 00:02:56,310
+Our income was higher than our target.
+
+53
+00:02:56,360 --> 00:02:59,510
+Now think about The Market Square charity day.
+
+54
+00:02:59,560 --> 00:03:02,780
+Pause the video and choose.
+
+55
+00:03:02,830 --> 00:03:04,660
+The city animal shelter!
+
+56
+00:03:04,710 --> 00:03:08,580
+To raise money for the city animal shelter.
+
+57
+00:03:08,630 --> 00:03:09,720
+Let's remember.
+
+58
+00:03:09,770 --> 00:03:16,150
+Give the facts first, then the numbers, then compare and say how people felt.
+
+59
+00:03:16,200 --> 00:03:19,380
+For example: We sold a lot of cards.
+
+60
+00:03:19,430 --> 00:03:25,910
 Well done, shining star! Now practise lesson 5.6 on Camday.
