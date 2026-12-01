@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """English Stage 6 · Unit 9 Art and Creativity lesson videos (Camday's own script, spoken by Bao). Helpers and layout rules: prim.py."""
 from maths_video.prim import *
+from maths_video.esl import videos
 
-VIDEOS = {}
+VIDEOS = videos(6, 9, skip=("9.1",))   # 9.1 is the hand-made pilot below
 
 VIDEOS["9.1"] = [
     SC("hook", "The Art Quarter",

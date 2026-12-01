@@ -1,0 +1,124 @@
+# -*- coding: utf-8 -*-
+"""English (ESL) lesson videos made from the lesson's own data (content/authoring/esl/stageN.py) and its two check questions
+(web/content/stage2N-unitNN.json stops), so the video always teaches the same words, grammar and text as the lesson.
+Shape: hook (the story setting) → new words → check 1 → read along (the part of the text check 2 is about) → grammar rule and
+examples → together (two gap sentences) → spot the mistake → check 2 → remember."""
+import importlib, json, math, os, re, sys
+from maths_video.prim import *
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "content", "authoring", "esl"))
+# The voice of each stage = the Maths/Science guide voice of the same stage (user rule, 1 Dec); younger learners hear it slower.
+VOICE = {1: ("minimax", "sd9c06~273587280617673", 0.85), 2: ("minimax", "sd9c06~253001138888768", 0.9),
+         3: ("elevenlabs", "loY1uopAz31XyhAEhNSa", 0.95), 4: ("elevenlabs", "cgSgspJ2msm6clMCkdW9", 0.95),
+         5: ("minimax", "sd9c06~209533299589215", 1.0), 6: ("elevenlabs", "uWNz6TbvrJHW6G4bBMPw", 1.0)}   # (provider, voice id, speed)
+X, W = 100, 880          # text column: clear of the guide (x > 1000, y > 540) and the caption bar (y > 600)
+TOP, BOTTOM = 190, 560
+FRIEND = ["Noor", "Leo"]
+
+
+def lines(s, size=30):
+    return max(1, math.ceil(len(re.sub(r"\*\*", "", s)) / (W / (size * 0.5))))
+
+
+def sentences(s):
+    return [p for p in re.split(r"(?<=[.!?])\s+(?=[A-Z'‘“\"])", s.strip()) if p]
+
+
+def flow(kind, title, items):
+    """items: (say, html, colour) – one step each, stacked down the column; a new scene when the column is full"""
+    out, steps, y = [], [], TOP
+    for say, html, col in items:
+        h = lines(html) * 41 + 18
+        if y + h > BOTTOM and steps:
+            out.append(SC(kind, title, *steps)); steps, y = [], TOP
+        steps.append(S(say, T(html, x=X, y=y, w=W, **({"color": col} if col else {})))); y += h
+    if steps: out.append(SC(kind, title, *steps))
+    return out
+
+
+def stop(stage, unit, sec, k):
+    d = json.load(open(os.path.join(ROOT, "web", "content", f"stage{20 + stage}-unit{unit:02d}.json")))
+    s = next(x for x in d["sections"] if x["id"] == sec)
+    q = next(x for x in s["stops"] if x["id"] == f"{sec}-k{k}")["q"]
+    return q["prompt"], next(o["t"] for o in q["options"] if o["ok"])
+
+
+def gap(g):
+    sent, ans, wrong = g[0], g[1], g[2]
+    return sent.replace("___", "blank"), sent.replace("___", "&#95;&#95;&#95;&#95;"), sent.replace("___", ans), sent.replace("___", f"**{ans}**"), [sent.replace("___", w) for w in wrong if w.strip() not in ("-", "")]
+
+
+def lesson_video(stage, unit, L):
+    sec, who = L["id"], FRIEND[unit % 2]
+    p1, a1 = stop(stage, unit, sec, 1); p2, a2 = stop(stage, unit, sec, 2)
+    words, G, text = L["W"], L["G"], L["text"]
+    V = []
+    # hook: the setting of the lesson's text, with its first words flying in
+    V.append(SC("hook", L["T"]["title"],
+                S(text[0], *[EMO(w[2], 1300, 170, 90, id=f"h{i}") for i, w in enumerate(words[:3])],
+                  *[MOVE(f"h{i}", -1300 + X + 220 * i, 0, dur=1.2 + 0.2 * i) for i in range(3)],
+                  T(text[0], x=X, y=330, w=W))))
+    # new words, four to a scene
+    for j in range(0, len(words), 4):
+        grp, steps = words[j:j + 4], []
+        for k in range(0, len(grp), 2):
+            pair, do = grp[k:k + 2], []
+            for i, (w, mean, emo) in enumerate(pair):
+                n = k + i; x, y = (X, 560)[n % 2], TOP + 170 * (n // 2)
+                do += [EMO(emo, x, y, 80), T(f"**{w}**", x=x + 110, y=y + 4, w=330), T(mean, x=x + 110, y=y + 50, w=330, color=GREY)]
+            steps.append(S(" ".join(f"{w}: {mean}." for w, mean, _ in pair).replace("..", "."), *do))
+        V.append(SC("idea", "New words" if j == 0 else "More new words", *steps))
+    w1 = next((w for w in words if w[0] == a1), None)
+    V.append(SC("pause", "Quick check",
+                S("Quick check. Pause the video and choose.", pause=f"{sec}-k1", do=[PAUSE(p1)]),
+                S(f"{a1}! {a1[0].upper() + a1[1:]} means {w1[1]}." if w1 else f"{a1}!", *([EMO(w1[2], X, 230, 110)] if w1 else []), B(f"✔ {a1}", x=X + 150, y=250, color=GREEN))))
+    # read along: the paragraph check 2 is about
+    q = next((q for q in L["q"] if q[0].strip() == p2.strip()), None)
+    ev = set(re.findall(r"[a-z']{3,}", (q[3] if q else p2).lower()))
+    best = max(range(len(text)), key=lambda i: len(ev & set(re.findall(r"[a-z']{3,}", text[i].lower()))))
+    para = text[best or 1] if len(text) > 1 else text[0]   # the hook already reads the first paragraph
+    V += flow("story", f"Read along: {L['T']['title']}", [(s, f"“{s}”" if i == 0 else s, None) for i, s in enumerate(sentences(para))])
+    # grammar: the rule, then its examples
+    exs = list(G.get("ex") or [])
+    V += flow("idea", G["name"], [(s, s, None) for s in sentences(G["rule"])] + [(f"For example: {e}" if i == 0 else e, f"• {e}", BLUE) for i, e in enumerate(exs[:3])])
+    # together: two gap sentences, the learner thinks before the answer
+    gs = [g for g in L["g"] if g[0].count("___") == 1 and g[1].strip() not in ("-", "")]
+    steps = []
+    y = TOP
+    for i, g in enumerate(gs[:2]):
+        say, show, full, fullb, _ = gap(g); y += 0 if i == 0 else 190
+        hb = lines(fullb, 46) * 62
+        steps += [S(("Let's try together. " if i == 0 else "And this one. ") + say, T(show, x=X, y=y, w=W, id=f"g{i}"), wait=3),
+                  S(f"{g[1][0].upper() + g[1][1:]}! {full}", B(fullb, x=X, y=y + 52, color=GREEN, w=W), T(g[3], x=X, y=y + 56 + hb, w=W, color=GREY))]
+        y += hb - 62
+    if steps: V.append(SC("wedo", "Together", *steps))
+    # spot the mistake: a wrong option in a full sentence
+    g = next((g for g in gs[2:] if gap(g)[4]), None)
+    if g:
+        say, show, full, fullb, wrong = gap(g)
+        V.append(SC("error", "Spot the mistake",
+                    S(f"{who} writes: {wrong[0]} Can you spot the mistake?", EMO("🧒" if who == "Noor" else "👦", X, TOP, 80), T(wrong[0], x=X + 110, y=TOP + 14, w=W - 110, id="bad"), wait=3),
+                    S(f"We need {g[1]}. {full}", CROSS("bad"), B(fullb, x=X, y=TOP + 130, color=GREEN, w=W), T(g[3], x=X, y=TOP + 136 + lines(fullb, 46) * 62, w=W, color=GREY))))
+    V.append(SC("youtry", "Your turn",
+                S(f"Now think about {L['T']['title']}. Pause the video and choose.", pause=f"{sec}-k2", do=[PAUSE(p2)]),
+                S(f"{a2[0].upper() + a2[1:]}! " + (q[3] if q else ""), B(f"✔ {a2}", x=X, y=TOP + 40, color=GREEN, w=W), *([T(f"“{q[3]}”", x=X, y=TOP + 140, w=W, color=GREY)] if q else []))))
+    r0 = sentences(G["rule"])[0]
+    V.append(SC("summary", "Remember",
+                S(f"Let's remember. {r0}", T(f"**{G['name']}**", x=X, y=TOP, w=W), T(r0, x=X, y=TOP + 60, w=W)),
+                *([S(f"For example: {exs[0]}", T(f"• {exs[0]}", x=X, y=TOP + 80 + 41 * lines(r0), w=W, color=BLUE))] if exs else [])))
+    return V
+
+
+def speak(t):
+    """what the voice reads (the picture keeps / and +): whole sentences, no symbols"""
+    t = re.sub(r"\s*\+\s*", " plus ", t.replace("• ", "").replace(" = ", " means ").replace(" / ", " or ").replace(" – ", ", ").replace(" - ", ", ")).strip()
+    t = re.sub(r"(^|[.!?] )([a-z])", lambda m: m.group(1) + m.group(2).upper(), t)
+    return t if t[-1] in ".!?" or t[-2:-1] in ".!?" else t + "."
+
+
+def videos(stage, unit, skip=()):
+    mod = importlib.import_module(f"stage{stage}")
+    V = {L["id"]: lesson_video(stage, unit, L) for L in mod.UNITS[unit - 1][3] if L["id"] not in skip}
+    for st in (st for v in V.values() for sc in v for st in sc["steps"]): st["say"] = speak(st["say"])
+    return V
