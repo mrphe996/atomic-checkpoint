@@ -1,191 +1,251 @@
 1
-00:00:00,600 --> 00:00:02,490
+00:00:00,600 --> 00:00:02,550
 You are a shining star!
 
 2
-00:00:02,540 --> 00:00:03,160
+00:00:02,600 --> 00:00:03,240
 I'm Bao.
 
 3
-00:00:03,210 --> 00:00:04,510
+00:00:03,290 --> 00:00:04,630
 Stage 6 English.
 
 4
-00:00:04,560 --> 00:00:08,170
+00:00:04,680 --> 00:00:08,380
 Lesson 9.2: The rubbish orchestra.
 
 5
-00:00:08,220 --> 00:00:15,440
+00:00:08,430 --> 00:00:14,770
 In the Art Quarter concert hall, a poster tells the story of a very unusual orchestra.
 
 6
-00:00:15,490 --> 00:00:19,950
+00:00:14,820 --> 00:00:18,810
 Orchestra: a large group of musicians who play together.
 
 7
-00:00:20,000 --> 00:00:24,600
+00:00:18,860 --> 00:00:23,040
 Recycled: made from something that was used before.
 
 8
-00:00:24,650 --> 00:00:29,110
+00:00:23,090 --> 00:00:27,560
 Instrument: an object you play to make music, like a violin.
 
 9
-00:00:29,160 --> 00:00:33,270
+00:00:27,610 --> 00:00:31,720
 Landfill: a large place where rubbish is buried.
 
 10
-00:00:33,320 --> 00:00:35,810
+00:00:31,770 --> 00:00:34,200
 Tune: a series of musical notes.
 
 11
-00:00:35,860 --> 00:00:39,850
+00:00:34,250 --> 00:00:38,160
 Hope: a feeling that good things can happen.
 
 12
-00:00:39,900 --> 00:00:43,820
+00:00:38,210 --> 00:00:42,030
 Pride: the good feeling when you do something well.
 
 13
-00:00:43,870 --> 00:00:48,030
+00:00:42,080 --> 00:00:46,150
 Talent: a natural ability to do something well.
 
 14
-00:00:48,080 --> 00:00:49,000
+00:00:46,200 --> 00:00:47,060
 Quick check.
 
 15
-00:00:49,050 --> 00:00:52,580
+00:00:47,110 --> 00:00:50,500
 Pause the video and choose.
 
 16
-00:00:52,630 --> 00:00:53,370
+00:00:50,550 --> 00:00:51,160
 Orchestra!
 
 17
-00:00:53,420 --> 00:00:58,750
+00:00:51,210 --> 00:00:55,750
 Orchestra means a large group of musicians who play together.
 
 18
-00:00:58,800 --> 00:01:03,150
-Near a village in South America there is a huge landfill.
+00:00:55,800 --> 00:00:58,530
+The orchestra played on the stage.
 
 19
-00:01:03,200 --> 00:01:07,930
-Many families live next to it and collect rubbish to sell.
+00:00:58,580 --> 00:01:01,870
+The violin is made from recycled tins.
 
 20
-00:01:07,980 --> 00:01:16,500
-There was no money for musical instruments, so a music teacher had an idea: why not make them from the rubbish?
+00:01:01,920 --> 00:01:05,270
+The flute is my favourite instrument.
 
 21
-00:01:16,550 --> 00:01:22,410
-Concrete nouns are things you can see or touch (violin, bottle, stage).
+00:01:05,320 --> 00:01:08,100
+Families live next to the landfill.
 
 22
-00:01:22,460 --> 00:01:29,520
-Abstract nouns are ideas and feelings you can't touch (hope, pride, talent, friendship).
+00:01:08,150 --> 00:01:11,420
+She played a happy tune on the flute.
 
 23
-00:01:29,570 --> 00:01:34,160
-Many abstract nouns end in -ness, -ship, -ment, -ion or -ity.
+00:01:11,470 --> 00:01:13,820
+Music gave the children hope.
 
 24
-00:01:34,210 --> 00:01:37,490
-For example: The violin is made from a tin.
+00:01:13,870 --> 00:01:16,920
+The town felt pride in its orchestra.
 
 25
-00:01:37,540 --> 00:01:38,890
-(concrete).
+00:01:16,970 --> 00:01:19,740
+He has a real talent for music.
 
 26
-00:01:38,940 --> 00:01:41,360
-Music gives the children hope.
+00:01:19,790 --> 00:01:20,500
+Your turn.
 
 27
-00:01:41,410 --> 00:01:42,820
-(abstract).
+00:01:20,550 --> 00:01:29,150
+Pause the video and write your own sentence with tune.
 
 28
-00:01:42,870 --> 00:01:44,290
-Let's try together.
+00:01:29,200 --> 00:01:30,680
+Here is one example.
 
 29
-00:01:44,340 --> 00:01:49,860
-Blank is an abstract noun.
+00:01:30,730 --> 00:01:34,050
+She played a happy tune on the flute.
 
 30
-00:01:49,910 --> 00:01:50,760
-Friendship!
+00:01:34,100 --> 00:01:36,450
+Now write a question with tune.
 
 31
-00:01:50,810 --> 00:01:53,850
-Friendship is an abstract noun.
+00:01:36,500 --> 00:01:42,240
+Pause the video.
 
 32
-00:01:53,900 --> 00:01:54,850
-And this one.
+00:01:42,290 --> 00:01:46,130
+For example: Can you hum your favourite tune?
 
 33
-00:01:54,900 --> 00:02:01,430
-The blank was made from an old oil can.
+00:01:46,180 --> 00:01:50,980
+Near a village in South America there is a huge landfill.
 
 34
-00:02:01,480 --> 00:02:01,870
-Cello!
+00:01:51,030 --> 00:01:55,190
+Many families live next to it and collect rubbish to sell.
 
 35
-00:02:01,920 --> 00:02:05,270
-The cello was made from an old oil can.
+00:01:55,240 --> 00:02:03,570
+There was no money for musical instruments, so a music teacher had an idea: why not make them from the rubbish?
 
 36
-00:02:05,320 --> 00:02:09,360
-Leo writes: The orchestra gave the town a feeling of proud.
-
-37
-00:02:09,410 --> 00:02:14,650
-Can you spot the mistake?
-
-38
-00:02:14,700 --> 00:02:15,760
-We need pride.
-
-39
-00:02:15,810 --> 00:02:20,040
-The orchestra gave the town a feeling of pride.
-
-40
-00:02:20,090 --> 00:02:23,250
-Now think about Music from the landfill.
-
-41
-00:02:23,300 --> 00:02:26,810
-Pause the video and choose.
-
-42
-00:02:26,860 --> 00:02:28,870
-There was no money for them!
-
-43
-00:02:28,920 --> 00:02:32,580
-There was no money for musical instruments.
-
-44
-00:02:32,630 --> 00:02:33,720
-Let's remember.
-
-45
-00:02:33,770 --> 00:02:39,670
+00:02:03,620 --> 00:02:09,540
 Concrete nouns are things you can see or touch (violin, bottle, stage).
 
-46
-00:02:39,720 --> 00:02:42,810
+37
+00:02:09,590 --> 00:02:16,200
+Abstract nouns are ideas and feelings you can't touch (hope, pride, talent, friendship).
+
+38
+00:02:16,250 --> 00:02:21,150
+Many abstract nouns end in -ness, -ship, -ment, -ion or -ity.
+
+39
+00:02:21,200 --> 00:02:24,360
 For example: The violin is made from a tin.
 
-47
-00:02:42,860 --> 00:02:44,170
+40
+00:02:24,410 --> 00:02:25,730
 (concrete).
 
+41
+00:02:25,780 --> 00:02:28,120
+Music gives the children hope.
+
+42
+00:02:28,170 --> 00:02:29,550
+(abstract).
+
+43
+00:02:29,600 --> 00:02:31,040
+Let's try together.
+
+44
+00:02:31,090 --> 00:02:36,630
+Blank is an abstract noun.
+
+45
+00:02:36,680 --> 00:02:37,550
+Friendship!
+
+46
+00:02:37,600 --> 00:02:40,690
+Friendship is an abstract noun.
+
+47
+00:02:40,740 --> 00:02:41,650
+And this one.
+
 48
-00:02:44,220 --> 00:02:50,710
+00:02:41,700 --> 00:02:48,080
+The blank was made from an old oil can.
+
+49
+00:02:48,130 --> 00:02:48,530
+Cello!
+
+50
+00:02:48,580 --> 00:02:52,010
+The cello was made from an old oil can.
+
+51
+00:02:52,060 --> 00:02:56,260
+Leo writes: The orchestra gave the town a feeling of proud.
+
+52
+00:02:56,310 --> 00:03:01,600
+Can you spot the mistake?
+
+53
+00:03:01,650 --> 00:03:02,640
+We need pride.
+
+54
+00:03:02,690 --> 00:03:06,680
+The orchestra gave the town a feeling of pride.
+
+55
+00:03:06,730 --> 00:03:09,560
+Now think about Music from the landfill.
+
+56
+00:03:09,610 --> 00:03:12,910
+Pause the video and choose.
+
+57
+00:03:12,960 --> 00:03:14,720
+There was no money for them!
+
+58
+00:03:14,770 --> 00:03:18,060
+There was no money for musical instruments.
+
+59
+00:03:18,110 --> 00:03:19,190
+Let's remember.
+
+60
+00:03:19,240 --> 00:03:25,090
+Concrete nouns are things you can see or touch (violin, bottle, stage).
+
+61
+00:03:25,140 --> 00:03:28,360
+For example: The violin is made from a tin.
+
+62
+00:03:28,410 --> 00:03:29,740
+(concrete).
+
+63
+00:03:29,790 --> 00:03:36,350
 Well done, shining star! Now practise lesson 9.2 on Camday.

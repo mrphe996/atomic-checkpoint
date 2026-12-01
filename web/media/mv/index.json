@@ -164442,7 +164442,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "8.2": {
@@ -164754,243 +164754,323 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "8.3": {
-   "src": "media/mv/e6/8-3.mp4",
+   "src": "media/mv/e6/8-3.mp4?v=10688361",
    "poster": "media/mv/e6/8-3_poster.jpg",
    "srt": "media/mv/e6/8-3.srt",
-   "dur": 156.32,
+   "dur": 209.88,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.56,
+     2.62,
      "I'm Bao."
     ],
     [
-     3.24,
+     3.32,
      "Stage 6 English."
     ],
     [
-     4.6,
+     4.72,
      "Lesson 8.3: Screen time."
     ],
     [
-     7.44,
+     7.62,
      "Noor finds a screen-time diary on the classroom wall."
     ],
     [
-     11.22,
+     11.69,
      "It belongs to a girl called Mia."
     ],
     [
-     14.06,
+     14.69,
      "Screen time: the time you spend looking at screens."
     ],
     [
-     18.05,
+     18.63,
      "Schedule: a plan of when things will happen."
     ],
     [
-     22.04,
+     22.58,
      "Distract: to stop someone thinking about what they should do."
     ],
     [
-     26.53,
+     27.25,
      "Sociable: enjoying being with other people."
     ],
     [
-     30.25,
+     31.1,
      "Bad-tempered: easily annoyed."
     ],
     [
-     32.42,
+     33.41,
      "Limit: the greatest amount allowed."
     ],
     [
-     35.6,
+     36.76,
      "Device: a phone, tablet or computer."
     ],
     [
-     38.42,
+     39.51,
      "Properly: in the right way."
     ],
     [
-     41.08,
+     42.13,
      "Quick check."
     ],
     [
-     41.91,
+     43.04,
      "Pause the video and choose."
     ],
     [
-     45.19,
+     46.47,
      "Screen time!"
     ],
     [
-     46.17,
+     47.42,
      "Screen time means the time you spend looking at screens."
     ],
     [
-     51.33,
+     52.42,
+     "Mia wants to reduce her screen time."
+    ],
+    [
+     55.38,
+     "I made a new schedule for the week."
+    ],
+    [
+     57.92,
+     "Phones can distract you from homework."
+    ],
+    [
+     61.51,
+     "Mia is more sociable without her tablet."
+    ],
+    [
+     64.82,
+     "He was bad-tempered after gaming all night."
+    ],
+    [
+     68.56,
+     "We have a limit of one hour a day."
+    ],
+    [
+     71.5,
+     "Put your device away at dinner time."
+    ],
+    [
+     74.46,
+     "I can't sleep properly after screens."
+    ],
+    [
+     77.62,
+     "Your turn."
+    ],
+    [
+     78.39,
+     "Pause the video and write your own sentence with bad-tempered."
+    ],
+    [
+     87.67,
+     "Here is one example."
+    ],
+    [
+     89.21,
+     "He was bad-tempered after gaming all night."
+    ],
+    [
+     93.09,
+     "Now write a question with bad-tempered."
+    ],
+    [
+     96.13,
+     "Pause the video."
+    ],
+    [
+     101.93,
+     "For example: What makes you bad-tempered?"
+    ],
+    [
+     105.69,
      "Monday: I watched videos for two hours after school and didn't finish my homework."
     ],
     [
-     57.9,
+     112.27,
      "I was bad-tempered at dinner."
     ],
     [
-     60.58,
+     114.79,
      "Frequency adverbs (always, usually, often, sometimes, rarely, never) go before the main verb but after be."
     ],
     [
-     69.46,
+     123.35,
      "Time phrases (every day, at weekends, after dinner, twice a week) usually go at the end."
     ],
     [
-     76.48,
+     130.51,
      "For example: I never use my phone in bed."
     ],
     [
-     80.03,
+     134.1,
      "We usually watch a film at weekends."
     ],
     [
-     83.37,
+     136.86,
      "She is always tired after screens."
     ],
     [
-     86.7,
+     140.09,
      "Let's try together."
     ],
     [
-     88.11,
+     141.51,
      "I blank use my tablet before school."
     ],
     [
-     94.35,
+     147.75,
      "Never!"
     ],
     [
-     94.81,
+     148.21,
      "I never use my tablet before school."
     ],
     [
-     98.11,
+     151.51,
      "And this one."
     ],
     [
-     98.98,
+     152.45,
      "We usually watch a film blank weekends."
     ],
     [
-     105.15,
+     158.83,
      "At!"
     ],
     [
-     105.37,
+     159.05,
      "We usually watch a film at weekends."
     ],
     [
-     108.57,
+     162.3,
      "Noor writes: He is oftenly bad-tempered after gaming."
     ],
     [
-     112.67,
+     166.32,
      "Can you spot the mistake?"
     ],
     [
-     118.16,
+     171.77,
      "We need often."
     ],
     [
-     119.28,
+     172.82,
      "He is often bad-tempered after gaming."
     ],
     [
-     122.89,
+     176.22,
      "Now think about Mia's screen diary."
     ],
     [
-     125.56,
+     178.71,
      "Pause the video and choose."
     ],
     [
-     129.03,
+     182.04,
      "Mia watched videos for two hours and didn't finish her homework!"
     ],
     [
-     133.58,
+     186.97,
      "I watched videos for two hours."
     ],
     [
-     136.33,
+     189.9,
      "Let's remember."
     ],
     [
-     137.51,
+     191.07,
      "Frequency adverbs (always, usually, often, sometimes, rarely, never) go before the main verb but after be."
     ],
     [
-     146.4,
+     199.85,
      "For example: I never use my phone in bed."
     ],
     [
-     149.82,
+     203.37,
      "Well done, shining star! Now practise lesson 8.3 on Camday."
     ]
    ],
    "times": {
-    "8.3-k1": 44.14,
-    "8.3-k2": 127.98
+    "8.3-k1": 45.42,
+    "8.3-k2": 180.99
    },
    "chapters": [
     [
-     7.19,
+     7.37,
      "Mia's screen diary"
     ],
     [
-     13.81,
+     14.44,
      "New words"
     ],
     [
-     30.0,
+     30.84,
      "More new words"
     ],
     [
-     40.83,
+     41.88,
      "Quick check"
     ],
     [
-     51.08,
+     52.17,
+     "Words in action"
+    ],
+    [
+     57.67,
+     "Words in action"
+    ],
+    [
+     64.57,
+     "Words in action"
+    ],
+    [
+     71.25,
+     "Words in action"
+    ],
+    [
+     77.37,
+     "Your turn to write"
+    ],
+    [
+     105.44,
      "Read along: Mia's screen diary"
     ],
     [
-     60.33,
+     114.54,
      "Adverbs of frequency and time"
     ],
     [
-     83.12,
+     136.61,
      "Adverbs of frequency and time"
     ],
     [
-     86.45,
+     139.84,
      "Together"
     ],
     [
-     108.32,
+     162.04,
      "Spot the mistake"
     ],
     [
-     122.64,
+     175.97,
      "Your turn"
     ],
     [
-     136.08,
+     189.65,
      "Remember"
     ]
    ],
@@ -164998,498 +165078,10 @@
    "burned": true
   },
   "8.4": {
-   "src": "media/mv/e6/8-4.mp4",
+   "src": "media/mv/e6/8-4.mp4?v=10126347",
    "poster": "media/mv/e6/8-4_poster.jpg",
    "srt": "media/mv/e6/8-4.srt",
-   "dur": 153.84,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.56,
-     "I'm Bao."
-    ],
-    [
-     3.24,
-     "Stage 6 English."
-    ],
-    [
-     4.6,
-     "Lesson 8.4: Creating film scenes."
-    ],
-    [
-     8.21,
-     "In the Cinema District studio, Leo and Noor find a storyboard for a short comedy film."
-    ],
-    [
-     15.52,
-     "Storyboard: a set of drawings that plan the scenes of a film."
-    ],
-    [
-     20.15,
-     "Scene: one part of a film in one place."
-    ],
-    [
-     23.65,
-     "Trailer: a short film that advertises a new film."
-    ],
-    [
-     27.52,
-     "Thought bubble: a shape that shows what a character is thinking."
-    ],
-    [
-     33.11,
-     "Dialogue: the words that characters say."
-    ],
-    [
-     36.27,
-     "Sound effect: a sound added to a film, like thunder."
-    ],
-    [
-     40.92,
-     "Close-up: a picture taken very near to something."
-    ],
-    [
-     44.66,
-     "Genre: a type of film, like comedy or adventure."
-    ],
-    [
-     48.87,
-     "Quick check."
-    ],
-    [
-     49.77,
-     "Pause the video and choose."
-    ],
-    [
-     53.19,
-     "Storyboard!"
-    ],
-    [
-     54.08,
-     "Storyboard means a set of drawings that plan the scenes of a film."
-    ],
-    [
-     59.94,
-     "Scene 1: A tall, dark hotel."
-    ],
-    [
-     62.85,
-     "Thunder."
-    ],
-    [
-     64.24,
-     "Three brothers arrive with heavy suitcases."
-    ],
-    [
-     68.25,
-     "'This is the cheapest hotel in the city,' said Dad."
-    ],
-    [
-     72.59,
-     "Put the spoken words inside speech marks."
-    ],
-    [
-     76.11,
-     "Put a comma, full stop, question mark or exclamation mark inside the speech marks."
-    ],
-    [
-     83.09,
-     "Use said, asked or shouted plus the speaker."
-    ],
-    [
-     86.93,
-     "For example: 'Wait for me!' shouted Tom."
-    ],
-    [
-     90.3,
-     "'Where are we?' asked Mia."
-    ],
-    [
-     92.69,
-     "'It's dark,' said Dad."
-    ],
-    [
-     94.99,
-     "Let's try together."
-    ],
-    [
-     96.47,
-     "'Are you ready?' blank the director."
-    ],
-    [
-     102.82,
-     "Asked!"
-    ],
-    [
-     103.23,
-     "'Are you ready?' asked the director."
-    ],
-    [
-     106.24,
-     "And this one."
-    ],
-    [
-     107.25,
-     "'Quiet, everyone,' blank the teacher."
-    ],
-    [
-     113.68,
-     "Said!"
-    ],
-    [
-     114.07,
-     "'Quiet, everyone,' said the teacher."
-    ],
-    [
-     117.41,
-     "Noor writes: 'Run!' asked Leo."
-    ],
-    [
-     119.7,
-     "Can you spot the mistake?"
-    ],
-    [
-     125.16,
-     "We need shouted."
-    ],
-    [
-     126.42,
-     "'Run!' shouted Leo."
-    ],
-    [
-     128.46,
-     "Now think about The haunted lift."
-    ],
-    [
-     131.02,
-     "Pause the video and choose."
-    ],
-    [
-     134.52,
-     "A comedy!"
-    ],
-    [
-     135.22,
-     "A storyboard for a short comedy film."
-    ],
-    [
-     138.69,
-     "Let's remember."
-    ],
-    [
-     139.89,
-     "Put the spoken words inside speech marks."
-    ],
-    [
-     143.73,
-     "For example: 'Wait for me!' shouted Tom."
-    ],
-    [
-     147.27,
-     "Well done, shining star! Now practise lesson 8.4 on Camday."
-    ]
-   ],
-   "times": {
-    "8.4-k1": 52.14,
-    "8.4-k2": 133.47
-   },
-   "chapters": [
-    [
-     7.96,
-     "The haunted lift"
-    ],
-    [
-     15.28,
-     "New words"
-    ],
-    [
-     32.86,
-     "More new words"
-    ],
-    [
-     48.62,
-     "Quick check"
-    ],
-    [
-     59.69,
-     "Read along: The haunted lift"
-    ],
-    [
-     72.34,
-     "Punctuating direct speech"
-    ],
-    [
-     92.44,
-     "Punctuating direct speech"
-    ],
-    [
-     94.74,
-     "Together"
-    ],
-    [
-     117.16,
-     "Spot the mistake"
-    ],
-    [
-     128.21,
-     "Your turn"
-    ],
-    [
-     138.44,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "8.5": {
-   "src": "media/mv/e6/8-5.mp4",
-   "poster": "media/mv/e6/8-5_poster.jpg",
-   "srt": "media/mv/e6/8-5.srt",
-   "dur": 153.24,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.51,
-     "I'm Bao."
-    ],
-    [
-     3.18,
-     "Stage 6 English."
-    ],
-    [
-     4.5,
-     "Lesson 8.5: The valley of giants."
-    ],
-    [
-     8.05,
-     "The last door of the Cinema District led to a virtual reality room."
-    ],
-    [
-     13.08,
-     "When Noor put on the headset, she was standing in a hot, green valley full of giant ferns."
-    ],
-    [
-     20.4,
-     "Dinosaur: a very large animal that lived millions of years ago."
-    ],
-    [
-     25.21,
-     "Fossil: the shape of a very old animal or plant kept in rock."
-    ],
-    [
-     30.42,
-     "Ancient: very old."
-    ],
-    [
-     31.82,
-     "Footprint: a mark made by a foot."
-    ],
-    [
-     34.94,
-     "Tremble: to shake a little because of fear or cold."
-    ],
-    [
-     38.91,
-     "Valley: low land between hills or mountains."
-    ],
-    [
-     42.89,
-     "Freeze: to stop moving suddenly."
-    ],
-    [
-     45.53,
-     "Enormous: extremely big."
-    ],
-    [
-     48.06,
-     "Quick check."
-    ],
-    [
-     49.01,
-     "Pause the video and choose."
-    ],
-    [
-     52.56,
-     "Dinosaur!"
-    ],
-    [
-     53.25,
-     "Dinosaur means a very large animal that lived millions of years ago."
-    ],
-    [
-     59.02,
-     "'Leo?' she called."
-    ],
-    [
-     60.99,
-     "Her voice sounded strange in the heavy air."
-    ],
-    [
-     64.87,
-     "Writers build tension with short sentences, sounds, details that come closer and closer, and questions the reader wants answered."
-    ],
-    [
-     75.4,
-     "For example: Silence."
-    ],
-    [
-     77.72,
-     "Then the ground trembled."
-    ],
-    [
-     80.32,
-     "Something was moving behind the trees."
-    ],
-    [
-     83.33,
-     "Let's try together."
-    ],
-    [
-     84.8,
-     "Blank, the ground began to tremble."
-    ],
-    [
-     91.05,
-     "Suddenly!"
-    ],
-    [
-     91.78,
-     "Suddenly, the ground began to tremble."
-    ],
-    [
-     95.39,
-     "And this one."
-    ],
-    [
-     96.47,
-     "Silence."
-    ],
-    [
-     97.14,
-     "Blank a branch snapped."
-    ],
-    [
-     102.6,
-     "Then!"
-    ],
-    [
-     103.03,
-     "Silence."
-    ],
-    [
-     103.71,
-     "Then a branch snapped."
-    ],
-    [
-     106.13,
-     "Noor writes: Something were moving behind the trees."
-    ],
-    [
-     110.13,
-     "Can you spot the mistake?"
-    ],
-    [
-     115.61,
-     "We need was."
-    ],
-    [
-     116.54,
-     "Something was moving behind the trees."
-    ],
-    [
-     120.04,
-     "Now think about The valley of giants."
-    ],
-    [
-     122.74,
-     "Pause the video and choose."
-    ],
-    [
-     126.12,
-     "In a hot, green valley!"
-    ],
-    [
-     127.82,
-     "Standing in a hot, green valley full of giant ferns."
-    ],
-    [
-     132.19,
-     "Let's remember."
-    ],
-    [
-     133.4,
-     "Writers build tension with short sentences, sounds, details that come closer and closer, and questions the reader wants answered."
-    ],
-    [
-     144.35,
-     "For example: Silence."
-    ],
-    [
-     146.58,
-     "Well done, shining star! Now practise lesson 8.5 on Camday."
-    ]
-   ],
-   "times": {
-    "8.5-k1": 51.51,
-    "8.5-k2": 125.07
-   },
-   "chapters": [
-    [
-     7.79,
-     "The valley of giants"
-    ],
-    [
-     20.15,
-     "New words"
-    ],
-    [
-     34.69,
-     "More new words"
-    ],
-    [
-     47.81,
-     "Quick check"
-    ],
-    [
-     58.77,
-     "Read along: The valley of giants"
-    ],
-    [
-     64.62,
-     "Building tension"
-    ],
-    [
-     83.08,
-     "Together"
-    ],
-    [
-     105.88,
-     "Spot the mistake"
-    ],
-    [
-     119.79,
-     "Your turn"
-    ],
-    [
-     131.94,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "8.6": {
-   "src": "media/mv/e6/8-6.mp4",
-   "poster": "media/mv/e6/8-6_poster.jpg",
-   "srt": "media/mv/e6/8-6.srt",
-   "dur": 182.84,
+   "dur": 205.92,
    "captions": [
     [
      0.6,
@@ -165505,298 +165097,46 @@
     ],
     [
      4.62,
-     "Lesson 8.6: Film review."
+     "Lesson 8.4: Creating film scenes."
     ],
     [
-     7.48,
-     "At the end of the Cinema District, explorers leave reviews of films they have seen."
+     8.24,
+     "In the Cinema District studio, Leo and Noor find a storyboard for a short comedy film."
     ],
     [
-     14.53,
-     "Review: a piece of writing that gives an opinion about a film, book or game."
+     15.4,
+     "Storyboard: a set of drawings that plan the scenes of a film."
     ],
     [
-     20.08,
-     "Plot: what happens in a story."
+     20.02,
+     "Scene: one part of a film in one place."
     ],
     [
-     22.82,
-     "Director: the person who makes a film."
+     23.53,
+     "Trailer: a short film that advertises a new film."
     ],
     [
-     25.8,
-     "Recommend: to say that something is good and someone should try it."
+     27.15,
+     "Thought bubble: a shape that shows what a character is thinking."
     ],
     [
-     31.62,
-     "Rating: a score, often given in stars."
+     32.43,
+     "Dialogue: the words that characters say."
     ],
     [
-     34.43,
-     "Hilarious: extremely funny."
+     35.53,
+     "Sound effect: a sound added to a film, like thunder."
     ],
     [
-     36.97,
-     "Gripping: so exciting that you can't stop watching."
+     40.11,
+     "Close-up: a picture taken very near to something."
     ],
     [
-     41.03,
-     "Predictable: easy to guess what will happen."
+     43.9,
+     "Genre: a type of film, like comedy or adventure."
     ],
     [
-     45.08,
-     "Quick check."
-    ],
-    [
-     46.03,
-     "Pause the video and choose."
-    ],
-    [
-     49.57,
-     "Review!"
-    ],
-    [
-     50.11,
-     "Review means a piece of writing that gives an opinion about a film, book or game."
-    ],
-    [
-     56.94,
-     "'Paper Planes' is a family drama about a boy who wants to win a paper plane competition."
-    ],
-    [
-     64.3,
-     "The plot is simple but gripping, and the scenes in the sky are beautiful."
-    ],
-    [
-     70.37,
-     "The only problem is that the ending is a bit predictable."
-    ],
-    [
-     75.21,
-     "I would recommend it to anyone who likes stories about friendship."
-    ],
-    [
-     80.57,
-     "Rating: 4 out of 5., Sami."
-    ],
-    [
-     83.2,
-     "Give the title and genre, a short summary of the plot without the ending, what you liked and didn't like, and a recommendation with a rating."
-    ],
-    [
-     94.67,
-     "Use the present simple to tell the plot."
-    ],
-    [
-     98.3,
-     "For example: 'Lost Robot' is an animated adventure."
-    ],
-    [
-     102.85,
-     "A small robot gets lost in a big city."
-    ],
-    [
-     106.22,
-     "I would recommend it to anyone who likes..."
-    ],
-    [
-     109.31,
-     "Let's try together."
-    ],
-    [
-     110.7,
-     "'Lost Robot' blank an animated adventure."
-    ],
-    [
-     117.26,
-     "Is!"
-    ],
-    [
-     117.5,
-     "'Lost Robot' is an animated adventure."
-    ],
-    [
-     121.09,
-     "And this one."
-    ],
-    [
-     122.06,
-     "In the film, a robot blank lost in a big city."
-    ],
-    [
-     129.08,
-     "Gets!"
-    ],
-    [
-     129.44,
-     "In the film, a robot gets lost in a big city."
-    ],
-    [
-     133.27,
-     "Noor writes: I would recommend it for anyone who loves animals."
-    ],
-    [
-     138.04,
-     "Can you spot the mistake?"
-    ],
-    [
-     143.48,
-     "We need to."
-    ],
-    [
-     144.31,
-     "I would recommend it to anyone who loves animals."
-    ],
-    [
-     148.52,
-     "Now think about The Cinema District review wall."
-    ],
-    [
-     152.37,
-     "Pause the video and choose."
-    ],
-    [
-     155.94,
-     "A family drama!"
-    ],
-    [
-     157.17,
-     "A family drama."
-    ],
-    [
-     158.94,
-     "Let's remember."
-    ],
-    [
-     160.12,
-     "Give the title and genre, a short summary of the plot without the ending, what you liked and didn't like, and a recommendation with a rating."
-    ],
-    [
-     171.74,
-     "For example: 'Lost Robot' is an animated adventure."
-    ],
-    [
-     176.33,
-     "Well done, shining star! Now practise lesson 8.6 on Camday."
-    ]
-   ],
-   "times": {
-    "8.6-k1": 48.52,
-    "8.6-k2": 154.89
-   },
-   "chapters": [
-    [
-     7.23,
-     "The Cinema District review wall"
-    ],
-    [
-     14.28,
-     "New words"
-    ],
-    [
-     31.37,
-     "More new words"
-    ],
-    [
-     44.83,
-     "Quick check"
-    ],
-    [
-     56.69,
-     "Read along: The Cinema District review wall"
-    ],
-    [
-     80.32,
-     "Read along: The Cinema District review wall"
-    ],
-    [
-     82.95,
-     "Writing a review"
-    ],
-    [
-     105.97,
-     "Writing a review"
-    ],
-    [
-     109.06,
-     "Together"
-    ],
-    [
-     133.02,
-     "Spot the mistake"
-    ],
-    [
-     148.27,
-     "Your turn"
-    ],
-    [
-     158.69,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "9.2": {
-   "src": "media/mv/e6/9-2.mp4",
-   "poster": "media/mv/e6/9-2_poster.jpg",
-   "srt": "media/mv/e6/9-2.srt",
-   "dur": 170.76,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.54,
-     "I'm Bao."
-    ],
-    [
-     3.21,
-     "Stage 6 English."
-    ],
-    [
-     4.56,
-     "Lesson 9.2: The rubbish orchestra."
-    ],
-    [
-     8.22,
-     "In the Art Quarter concert hall, a poster tells the story of a very unusual orchestra."
-    ],
-    [
-     15.49,
-     "Orchestra: a large group of musicians who play together."
-    ],
-    [
-     20.0,
-     "Recycled: made from something that was used before."
-    ],
-    [
-     24.65,
-     "Instrument: an object you play to make music, like a violin."
-    ],
-    [
-     29.16,
-     "Landfill: a large place where rubbish is buried."
-    ],
-    [
-     33.32,
-     "Tune: a series of musical notes."
-    ],
-    [
-     35.86,
-     "Hope: a feeling that good things can happen."
-    ],
-    [
-     39.9,
-     "Pride: the good feeling when you do something well."
-    ],
-    [
-     43.87,
-     "Talent: a natural ability to do something well."
-    ],
-    [
-     48.08,
+     48.15,
      "Quick check."
     ],
     [
@@ -165804,189 +165144,1249 @@
      "Pause the video and choose."
     ],
     [
-     52.63,
-     "Orchestra!"
+     52.46,
+     "Storyboard!"
     ],
     [
-     53.42,
-     "Orchestra means a large group of musicians who play together."
+     53.33,
+     "Storyboard means a set of drawings that plan the scenes of a film."
     ],
     [
-     58.8,
-     "Near a village in South America there is a huge landfill."
+     59.12,
+     "Leo drew a storyboard for the film."
     ],
     [
-     63.2,
-     "Many families live next to it and collect rubbish to sell."
+     61.89,
+     "The first scene is in a dark hotel."
     ],
     [
-     67.98,
-     "There was no money for musical instruments, so a music teacher had an idea: why not make them from the rubbish?"
+     64.99,
+     "We watched the trailer before the film."
     ],
     [
-     76.55,
-     "Concrete nouns are things you can see or touch (violin, bottle, stage)."
+     68.0,
+     "A thought bubble shows what the boy is thinking."
     ],
     [
-     82.46,
-     "Abstract nouns are ideas and feelings you can't touch (hope, pride, talent, friendship)."
+     72.01,
+     "The dialogue between the brothers is funny."
     ],
     [
-     89.57,
-     "Many abstract nouns end in -ness, -ship, -ment, -ion or -ity."
+     75.79,
+     "We added a sound effect of thunder."
     ],
     [
-     94.21,
-     "For example: The violin is made from a tin."
+     78.88,
+     "A close-up shows the boy's scared face."
     ],
     [
-     97.54,
-     "(concrete)."
+     82.03,
+     "The genre of the film is comedy."
     ],
     [
-     98.94,
-     "Music gives the children hope."
+     84.95,
+     "Your turn."
     ],
     [
-     101.41,
-     "(abstract)."
+     85.73,
+     "Pause the video and write your own sentence with dialogue."
     ],
     [
-     102.87,
+     94.78,
+     "Here is one example."
+    ],
+    [
+     96.3,
+     "The dialogue between the brothers is funny."
+    ],
+    [
+     100.12,
+     "Now write a question with dialogue."
+    ],
+    [
+     102.9,
+     "Pause the video."
+    ],
+    [
+     108.72,
+     "For example: Who speaks in the dialogue?"
+    ],
+    [
+     112.38,
+     "Scene 1: A tall, dark hotel."
+    ],
+    [
+     115.29,
+     "Thunder."
+    ],
+    [
+     116.62,
+     "Three brothers arrive with heavy suitcases."
+    ],
+    [
+     120.4,
+     "'This is the cheapest hotel in the city,' said Dad."
+    ],
+    [
+     124.64,
+     "Put the spoken words inside speech marks."
+    ],
+    [
+     128.43,
+     "Put a comma, full stop, question mark or exclamation mark inside the speech marks."
+    ],
+    [
+     135.43,
+     "Use said, asked or shouted plus the speaker."
+    ],
+    [
+     139.36,
+     "For example: 'Wait for me!' shouted Tom."
+    ],
+    [
+     142.95,
+     "'Where are we?' asked Mia."
+    ],
+    [
+     145.29,
+     "'It's dark,' said Dad."
+    ],
+    [
+     147.42,
      "Let's try together."
     ],
     [
-     104.34,
-     "Blank is an abstract noun."
+     148.85,
+     "'Are you ready?' blank the director."
     ],
     [
-     109.91,
-     "Friendship!"
+     155.11,
+     "Asked!"
     ],
     [
-     110.81,
-     "Friendship is an abstract noun."
+     155.57,
+     "'Are you ready?' asked the director."
     ],
     [
-     113.9,
+     158.87,
      "And this one."
     ],
     [
-     114.9,
-     "The blank was made from an old oil can."
+     159.86,
+     "'Quiet, everyone,' blank the teacher."
     ],
     [
-     121.48,
-     "Cello!"
+     166.24,
+     "Said!"
     ],
     [
-     121.92,
-     "The cello was made from an old oil can."
+     166.63,
+     "'Quiet, everyone,' said the teacher."
     ],
     [
-     125.32,
-     "Leo writes: The orchestra gave the town a feeling of proud."
+     169.96,
+     "Noor writes: 'Run!' asked Leo."
     ],
     [
-     129.41,
+     172.2,
      "Can you spot the mistake?"
     ],
     [
-     134.7,
-     "We need pride."
+     177.62,
+     "We need shouted."
     ],
     [
-     135.81,
-     "The orchestra gave the town a feeling of pride."
+     178.85,
+     "'Run!' shouted Leo."
     ],
     [
-     140.09,
-     "Now think about Music from the landfill."
+     180.86,
+     "Now think about The haunted lift."
     ],
     [
-     143.3,
+     183.39,
      "Pause the video and choose."
     ],
     [
-     146.86,
-     "There was no money for them!"
+     186.86,
+     "A comedy!"
     ],
     [
-     148.92,
-     "There was no money for musical instruments."
+     187.56,
+     "A storyboard for a short comedy film."
     ],
     [
-     152.63,
+     190.99,
      "Let's remember."
     ],
     [
-     153.77,
-     "Concrete nouns are things you can see or touch (violin, bottle, stage)."
+     192.16,
+     "Put the spoken words inside speech marks."
     ],
     [
-     159.72,
-     "For example: The violin is made from a tin."
+     195.9,
+     "For example: 'Wait for me!' shouted Tom."
     ],
     [
-     162.86,
-     "(concrete)."
-    ],
-    [
-     164.22,
-     "Well done, shining star! Now practise lesson 9.2 on Camday."
+     199.42,
+     "Well done, shining star! Now practise lesson 8.4 on Camday."
     ]
    ],
    "times": {
-    "9.2-k1": 51.58,
-    "9.2-k2": 145.81
+    "8.4-k1": 51.41,
+    "8.4-k2": 185.81
    },
    "chapters": [
     [
-     7.97,
-     "Music from the landfill"
+     7.99,
+     "The haunted lift"
     ],
     [
-     15.24,
+     15.15,
      "New words"
     ],
     [
-     33.07,
+     32.18,
      "More new words"
     ],
     [
-     47.83,
+     47.9,
      "Quick check"
     ],
     [
-     58.55,
-     "Read along: Music from the landfill"
+     58.87,
+     "Words in action"
     ],
     [
-     76.3,
-     "Concrete and abstract nouns"
+     64.74,
+     "Words in action"
     ],
     [
-     98.69,
-     "Concrete and abstract nouns"
+     71.76,
+     "Words in action"
     ],
     [
-     102.62,
+     78.64,
+     "Words in action"
+    ],
+    [
+     84.7,
+     "Your turn to write"
+    ],
+    [
+     112.13,
+     "Read along: The haunted lift"
+    ],
+    [
+     124.39,
+     "Punctuating direct speech"
+    ],
+    [
+     145.04,
+     "Punctuating direct speech"
+    ],
+    [
+     147.17,
      "Together"
     ],
     [
-     125.06,
+     169.71,
      "Spot the mistake"
     ],
     [
-     139.84,
+     180.61,
      "Your turn"
     ],
     [
-     152.38,
+     190.74,
      "Remember"
     ]
    ],
    "up": true,
+   "burned": true
+  },
+  "8.5": {
+   "src": "media/mv/e6/8-5.mp4?v=10092884",
+   "poster": "media/mv/e6/8-5_poster.jpg",
+   "srt": "media/mv/e6/8-5.srt",
+   "dur": 201.4,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.55,
+     "I'm Bao."
+    ],
+    [
+     3.23,
+     "Stage 6 English."
+    ],
+    [
+     4.59,
+     "Lesson 8.5: The valley of giants."
+    ],
+    [
+     8.2,
+     "The last door of the Cinema District led to a virtual reality room."
+    ],
+    [
+     13.1,
+     "When Noor put on the headset, she was standing in a hot, green valley full of giant ferns."
+    ],
+    [
+     20.24,
+     "Dinosaur: a very large animal that lived millions of years ago."
+    ],
+    [
+     24.94,
+     "Fossil: the shape of a very old animal or plant kept in rock."
+    ],
+    [
+     30.03,
+     "Ancient: very old."
+    ],
+    [
+     31.41,
+     "Footprint: a mark made by a foot."
+    ],
+    [
+     34.48,
+     "Tremble: to shake a little because of fear or cold."
+    ],
+    [
+     38.28,
+     "Valley: low land between hills or mountains."
+    ],
+    [
+     42.1,
+     "Freeze: to stop moving suddenly."
+    ],
+    [
+     44.66,
+     "Enormous: extremely big."
+    ],
+    [
+     47.13,
+     "Quick check."
+    ],
+    [
+     48.04,
+     "Pause the video and choose."
+    ],
+    [
+     51.49,
+     "Dinosaur!"
+    ],
+    [
+     52.19,
+     "Dinosaur means a very large animal that lived millions of years ago."
+    ],
+    [
+     58.08,
+     "A huge dinosaur walked through the valley."
+    ],
+    [
+     61.63,
+     "Scientists found a dinosaur fossil in the rock."
+    ],
+    [
+     65.65,
+     "Giant ferns grew in the ancient forest."
+    ],
+    [
+     69.24,
+     "Noor saw a footprint as big as a car."
+    ],
+    [
+     72.43,
+     "The ground began to tremble."
+    ],
+    [
+     74.75,
+     "The valley was green and hot."
+    ],
+    [
+     77.3,
+     "Noor froze when she heard the noise."
+    ],
+    [
+     80.05,
+     "An enormous head appeared above the trees."
+    ],
+    [
+     83.82,
+     "Your turn."
+    ],
+    [
+     84.57,
+     "Pause the video and write your own sentence with tremble."
+    ],
+    [
+     93.41,
+     "Here is one example."
+    ],
+    [
+     94.97,
+     "The ground began to tremble."
+    ],
+    [
+     97.7,
+     "Now write a question with tremble."
+    ],
+    [
+     100.16,
+     "Pause the video."
+    ],
+    [
+     105.87,
+     "For example: What makes the ground tremble?"
+    ],
+    [
+     109.79,
+     "'Leo?' she called."
+    ],
+    [
+     111.81,
+     "Her voice sounded strange in the heavy air."
+    ],
+    [
+     114.72,
+     "Writers build tension with short sentences, sounds, details that come closer and closer, and questions the reader wants answered."
+    ],
+    [
+     124.97,
+     "For example: Silence."
+    ],
+    [
+     127.16,
+     "Then the ground trembled."
+    ],
+    [
+     129.66,
+     "Something was moving behind the trees."
+    ],
+    [
+     132.82,
+     "Let's try together."
+    ],
+    [
+     134.16,
+     "Blank, the ground began to tremble."
+    ],
+    [
+     140.18,
+     "Suddenly!"
+    ],
+    [
+     140.9,
+     "Suddenly, the ground began to tremble."
+    ],
+    [
+     144.51,
+     "And this one."
+    ],
+    [
+     145.54,
+     "Silence."
+    ],
+    [
+     146.18,
+     "Blank a branch snapped."
+    ],
+    [
+     151.56,
+     "Then!"
+    ],
+    [
+     151.97,
+     "Silence."
+    ],
+    [
+     152.64,
+     "Then a branch snapped."
+    ],
+    [
+     155.01,
+     "Noor writes: Something were moving behind the trees."
+    ],
+    [
+     159.05,
+     "Can you spot the mistake?"
+    ],
+    [
+     164.54,
+     "We need was."
+    ],
+    [
+     165.45,
+     "Something was moving behind the trees."
+    ],
+    [
+     168.88,
+     "Now think about The valley of giants."
+    ],
+    [
+     171.71,
+     "Pause the video and choose."
+    ],
+    [
+     175.18,
+     "In a hot, green valley!"
+    ],
+    [
+     176.83,
+     "Standing in a hot, green valley full of giant ferns."
+    ],
+    [
+     181.13,
+     "Let's remember."
+    ],
+    [
+     182.26,
+     "Writers build tension with short sentences, sounds, details that come closer and closer, and questions the reader wants answered."
+    ],
+    [
+     192.58,
+     "For example: Silence."
+    ],
+    [
+     194.85,
+     "Well done, shining star! Now practise lesson 8.5 on Camday."
+    ]
+   ],
+   "times": {
+    "8.5-k1": 50.44,
+    "8.5-k2": 174.13
+   },
+   "chapters": [
+    [
+     7.95,
+     "The valley of giants"
+    ],
+    [
+     19.99,
+     "New words"
+    ],
+    [
+     34.23,
+     "More new words"
+    ],
+    [
+     46.88,
+     "Quick check"
+    ],
+    [
+     57.83,
+     "Words in action"
+    ],
+    [
+     65.4,
+     "Words in action"
+    ],
+    [
+     72.18,
+     "Words in action"
+    ],
+    [
+     77.05,
+     "Words in action"
+    ],
+    [
+     83.57,
+     "Your turn to write"
+    ],
+    [
+     109.54,
+     "Read along: The valley of giants"
+    ],
+    [
+     114.47,
+     "Building tension"
+    ],
+    [
+     132.57,
+     "Together"
+    ],
+    [
+     154.76,
+     "Spot the mistake"
+    ],
+    [
+     168.63,
+     "Your turn"
+    ],
+    [
+     180.88,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "8.6": {
+   "src": "media/mv/e6/8-6.mp4?v=11260540",
+   "poster": "media/mv/e6/8-6_poster.jpg",
+   "srt": "media/mv/e6/8-6.srt",
+   "dur": 227.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.6,
+     "I'm Bao."
+    ],
+    [
+     3.29,
+     "Stage 6 English."
+    ],
+    [
+     4.68,
+     "Lesson 8.6: Film review."
+    ],
+    [
+     7.56,
+     "At the end of the Cinema District, explorers leave reviews of films they have seen."
+    ],
+    [
+     13.71,
+     "Review: a piece of writing that gives an opinion about a film, book or game."
+    ],
+    [
+     19.35,
+     "Plot: what happens in a story."
+    ],
+    [
+     22.13,
+     "Director: the person who makes a film."
+    ],
+    [
+     24.9,
+     "Recommend: to say that something is good and someone should try it."
+    ],
+    [
+     30.35,
+     "Rating: a score, often given in stars."
+    ],
+    [
+     33.34,
+     "Hilarious: extremely funny."
+    ],
+    [
+     36.02,
+     "Gripping: so exciting that you can't stop watching."
+    ],
+    [
+     39.98,
+     "Predictable: easy to guess what will happen."
+    ],
+    [
+     43.95,
+     "Quick check."
+    ],
+    [
+     44.86,
+     "Pause the video and choose."
+    ],
+    [
+     48.29,
+     "Review!"
+    ],
+    [
+     48.8,
+     "Review means a piece of writing that gives an opinion about a film, book or game."
+    ],
+    [
+     55.17,
+     "Sami wrote a review of the film."
+    ],
+    [
+     57.61,
+     "The plot is simple but gripping."
+    ],
+    [
+     60.57,
+     "The director made the film in Vietnam."
+    ],
+    [
+     64.15,
+     "I would recommend this film to my friends."
+    ],
+    [
+     67.2,
+     "I give it a rating of four stars."
+    ],
+    [
+     69.98,
+     "The talking dog was hilarious."
+    ],
+    [
+     72.71,
+     "The last part of the film was gripping."
+    ],
+    [
+     76.02,
+     "The ending was a bit predictable."
+    ],
+    [
+     78.69,
+     "Your turn."
+    ],
+    [
+     79.44,
+     "Pause the video and write your own sentence with rating."
+    ],
+    [
+     88.22,
+     "Here is one example."
+    ],
+    [
+     89.73,
+     "I give it a rating of four stars."
+    ],
+    [
+     92.78,
+     "Now write a question with rating."
+    ],
+    [
+     95.29,
+     "Pause the video."
+    ],
+    [
+     101.06,
+     "For example: What rating would you give it?"
+    ],
+    [
+     104.8,
+     "'Paper Planes' is a family drama about a boy who wants to win a paper plane competition."
+    ],
+    [
+     111.88,
+     "The plot is simple but gripping, and the scenes in the sky are beautiful."
+    ],
+    [
+     117.98,
+     "The only problem is that the ending is a bit predictable."
+    ],
+    [
+     122.4,
+     "I would recommend it to anyone who likes stories about friendship."
+    ],
+    [
+     127.98,
+     "Rating: 4 out of 5., Sami."
+    ],
+    [
+     130.71,
+     "Give the title and genre, a short summary of the plot without the ending, what you liked and didn't like, and a recommendation with a rating."
+    ],
+    [
+     141.3,
+     "Use the present simple to tell the plot."
+    ],
+    [
+     144.79,
+     "For example: 'Lost Robot' is an animated adventure."
+    ],
+    [
+     149.29,
+     "A small robot gets lost in a big city."
+    ],
+    [
+     152.41,
+     "I would recommend it to anyone who likes..."
+    ],
+    [
+     155.4,
+     "Let's try together."
+    ],
+    [
+     156.9,
+     "'Lost Robot' blank an animated adventure."
+    ],
+    [
+     163.68,
+     "Is!"
+    ],
+    [
+     163.92,
+     "'Lost Robot' is an animated adventure."
+    ],
+    [
+     167.42,
+     "And this one."
+    ],
+    [
+     168.37,
+     "In the film, a robot blank lost in a big city."
+    ],
+    [
+     175.27,
+     "Gets!"
+    ],
+    [
+     175.64,
+     "In the film, a robot gets lost in a big city."
+    ],
+    [
+     179.55,
+     "Noor writes: I would recommend it for anyone who loves animals."
+    ],
+    [
+     183.99,
+     "Can you spot the mistake?"
+    ],
+    [
+     189.31,
+     "We need to."
+    ],
+    [
+     190.13,
+     "I would recommend it to anyone who loves animals."
+    ],
+    [
+     194.33,
+     "Now think about The Cinema District review wall."
+    ],
+    [
+     197.57,
+     "Pause the video and choose."
+    ],
+    [
+     200.79,
+     "A family drama!"
+    ],
+    [
+     201.96,
+     "A family drama."
+    ],
+    [
+     203.68,
+     "Let's remember."
+    ],
+    [
+     204.8,
+     "Give the title and genre, a short summary of the plot without the ending, what you liked and didn't like, and a recommendation with a rating."
+    ],
+    [
+     215.79,
+     "For example: 'Lost Robot' is an animated adventure."
+    ],
+    [
+     220.36,
+     "Well done, shining star! Now practise lesson 8.6 on Camday."
+    ]
+   ],
+   "times": {
+    "8.6-k1": 47.24,
+    "8.6-k2": 199.74
+   },
+   "chapters": [
+    [
+     7.31,
+     "The Cinema District review wall"
+    ],
+    [
+     13.46,
+     "New words"
+    ],
+    [
+     30.1,
+     "More new words"
+    ],
+    [
+     43.7,
+     "Quick check"
+    ],
+    [
+     54.92,
+     "Words in action"
+    ],
+    [
+     60.31,
+     "Words in action"
+    ],
+    [
+     66.95,
+     "Words in action"
+    ],
+    [
+     72.46,
+     "Words in action"
+    ],
+    [
+     78.44,
+     "Your turn to write"
+    ],
+    [
+     104.55,
+     "Read along: The Cinema District review wall"
+    ],
+    [
+     127.73,
+     "Read along: The Cinema District review wall"
+    ],
+    [
+     130.47,
+     "Writing a review"
+    ],
+    [
+     152.16,
+     "Writing a review"
+    ],
+    [
+     155.15,
+     "Together"
+    ],
+    [
+     179.3,
+     "Spot the mistake"
+    ],
+    [
+     194.08,
+     "Your turn"
+    ],
+    [
+     203.44,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "9.2": {
+   "src": "media/mv/e6/9-2.mp4?v=11000716",
+   "poster": "media/mv/e6/9-2_poster.jpg",
+   "srt": "media/mv/e6/9-2.srt",
+   "dur": 216.4,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.6,
+     "I'm Bao."
+    ],
+    [
+     3.29,
+     "Stage 6 English."
+    ],
+    [
+     4.68,
+     "Lesson 9.2: The rubbish orchestra."
+    ],
+    [
+     8.43,
+     "In the Art Quarter concert hall, a poster tells the story of a very unusual orchestra."
+    ],
+    [
+     14.82,
+     "Orchestra: a large group of musicians who play together."
+    ],
+    [
+     18.86,
+     "Recycled: made from something that was used before."
+    ],
+    [
+     23.09,
+     "Instrument: an object you play to make music, like a violin."
+    ],
+    [
+     27.61,
+     "Landfill: a large place where rubbish is buried."
+    ],
+    [
+     31.77,
+     "Tune: a series of musical notes."
+    ],
+    [
+     34.25,
+     "Hope: a feeling that good things can happen."
+    ],
+    [
+     38.21,
+     "Pride: the good feeling when you do something well."
+    ],
+    [
+     42.08,
+     "Talent: a natural ability to do something well."
+    ],
+    [
+     46.2,
+     "Quick check."
+    ],
+    [
+     47.11,
+     "Pause the video and choose."
+    ],
+    [
+     50.55,
+     "Orchestra!"
+    ],
+    [
+     51.21,
+     "Orchestra means a large group of musicians who play together."
+    ],
+    [
+     55.8,
+     "The orchestra played on the stage."
+    ],
+    [
+     58.58,
+     "The violin is made from recycled tins."
+    ],
+    [
+     61.92,
+     "The flute is my favourite instrument."
+    ],
+    [
+     65.32,
+     "Families live next to the landfill."
+    ],
+    [
+     68.15,
+     "She played a happy tune on the flute."
+    ],
+    [
+     71.47,
+     "Music gave the children hope."
+    ],
+    [
+     73.87,
+     "The town felt pride in its orchestra."
+    ],
+    [
+     76.97,
+     "He has a real talent for music."
+    ],
+    [
+     79.79,
+     "Your turn."
+    ],
+    [
+     80.55,
+     "Pause the video and write your own sentence with tune."
+    ],
+    [
+     89.2,
+     "Here is one example."
+    ],
+    [
+     90.73,
+     "She played a happy tune on the flute."
+    ],
+    [
+     94.1,
+     "Now write a question with tune."
+    ],
+    [
+     96.5,
+     "Pause the video."
+    ],
+    [
+     102.29,
+     "For example: Can you hum your favourite tune?"
+    ],
+    [
+     106.18,
+     "Near a village in South America there is a huge landfill."
+    ],
+    [
+     111.03,
+     "Many families live next to it and collect rubbish to sell."
+    ],
+    [
+     115.24,
+     "There was no money for musical instruments, so a music teacher had an idea: why not make them from the rubbish?"
+    ],
+    [
+     123.62,
+     "Concrete nouns are things you can see or touch (violin, bottle, stage)."
+    ],
+    [
+     129.59,
+     "Abstract nouns are ideas and feelings you can't touch (hope, pride, talent, friendship)."
+    ],
+    [
+     136.25,
+     "Many abstract nouns end in -ness, -ship, -ment, -ion or -ity."
+    ],
+    [
+     141.2,
+     "For example: The violin is made from a tin."
+    ],
+    [
+     144.41,
+     "(concrete)."
+    ],
+    [
+     145.78,
+     "Music gives the children hope."
+    ],
+    [
+     148.17,
+     "(abstract)."
+    ],
+    [
+     149.6,
+     "Let's try together."
+    ],
+    [
+     151.09,
+     "Blank is an abstract noun."
+    ],
+    [
+     156.68,
+     "Friendship!"
+    ],
+    [
+     157.6,
+     "Friendship is an abstract noun."
+    ],
+    [
+     160.74,
+     "And this one."
+    ],
+    [
+     161.7,
+     "The blank was made from an old oil can."
+    ],
+    [
+     168.13,
+     "Cello!"
+    ],
+    [
+     168.58,
+     "The cello was made from an old oil can."
+    ],
+    [
+     172.06,
+     "Leo writes: The orchestra gave the town a feeling of proud."
+    ],
+    [
+     176.31,
+     "Can you spot the mistake?"
+    ],
+    [
+     181.65,
+     "We need pride."
+    ],
+    [
+     182.69,
+     "The orchestra gave the town a feeling of pride."
+    ],
+    [
+     186.73,
+     "Now think about Music from the landfill."
+    ],
+    [
+     189.61,
+     "Pause the video and choose."
+    ],
+    [
+     192.96,
+     "There was no money for them!"
+    ],
+    [
+     194.77,
+     "There was no money for musical instruments."
+    ],
+    [
+     198.11,
+     "Let's remember."
+    ],
+    [
+     199.24,
+     "Concrete nouns are things you can see or touch (violin, bottle, stage)."
+    ],
+    [
+     205.14,
+     "For example: The violin is made from a tin."
+    ],
+    [
+     208.41,
+     "(concrete)."
+    ],
+    [
+     209.79,
+     "Well done, shining star! Now practise lesson 9.2 on Camday."
+    ]
+   ],
+   "times": {
+    "9.2-k1": 49.5,
+    "9.2-k2": 191.91
+   },
+   "chapters": [
+    [
+     8.18,
+     "Music from the landfill"
+    ],
+    [
+     14.56,
+     "New words"
+    ],
+    [
+     31.52,
+     "More new words"
+    ],
+    [
+     45.95,
+     "Quick check"
+    ],
+    [
+     55.55,
+     "Words in action"
+    ],
+    [
+     61.67,
+     "Words in action"
+    ],
+    [
+     67.91,
+     "Words in action"
+    ],
+    [
+     73.62,
+     "Words in action"
+    ],
+    [
+     79.54,
+     "Your turn to write"
+    ],
+    [
+     105.93,
+     "Read along: Music from the landfill"
+    ],
+    [
+     123.37,
+     "Concrete and abstract nouns"
+    ],
+    [
+     145.53,
+     "Concrete and abstract nouns"
+    ],
+    [
+     149.35,
+     "Together"
+    ],
+    [
+     171.81,
+     "Spot the mistake"
+    ],
+    [
+     186.48,
+     "Your turn"
+    ],
+    [
+     197.86,
+     "Remember"
+    ]
+   ],
+   "up": false,
    "burned": true
   },
   "9.3": {

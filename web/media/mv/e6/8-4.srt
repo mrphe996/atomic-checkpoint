@@ -1,187 +1,247 @@
 1
-00:00:00,600 --> 00:00:02,510
+00:00:00,600 --> 00:00:02,520
 You are a shining star!
 
 2
-00:00:02,560 --> 00:00:03,190
+00:00:02,570 --> 00:00:03,200
 I'm Bao.
 
 3
-00:00:03,240 --> 00:00:04,550
+00:00:03,250 --> 00:00:04,570
 Stage 6 English.
 
 4
-00:00:04,600 --> 00:00:08,160
+00:00:04,620 --> 00:00:08,190
 Lesson 8.4: Creating film scenes.
 
 5
-00:00:08,210 --> 00:00:15,470
+00:00:08,240 --> 00:00:15,350
 In the Cinema District studio, Leo and Noor find a storyboard for a short comedy film.
 
 6
-00:00:15,520 --> 00:00:20,100
+00:00:15,400 --> 00:00:19,970
 Storyboard: a set of drawings that plan the scenes of a film.
 
 7
-00:00:20,150 --> 00:00:23,600
+00:00:20,020 --> 00:00:23,480
 Scene: one part of a film in one place.
 
 8
-00:00:23,650 --> 00:00:27,470
+00:00:23,530 --> 00:00:27,100
 Trailer: a short film that advertises a new film.
 
 9
-00:00:27,520 --> 00:00:33,060
+00:00:27,150 --> 00:00:32,380
 Thought bubble: a shape that shows what a character is thinking.
 
 10
-00:00:33,110 --> 00:00:36,220
+00:00:32,430 --> 00:00:35,480
 Dialogue: the words that characters say.
 
 11
-00:00:36,270 --> 00:00:40,870
+00:00:35,530 --> 00:00:40,060
 Sound effect: a sound added to a film, like thunder.
 
 12
-00:00:40,920 --> 00:00:44,610
+00:00:40,110 --> 00:00:43,850
 Close-up: a picture taken very near to something.
 
 13
-00:00:44,660 --> 00:00:48,820
+00:00:43,900 --> 00:00:48,100
 Genre: a type of film, like comedy or adventure.
 
 14
-00:00:48,870 --> 00:00:49,720
+00:00:48,150 --> 00:00:49,000
 Quick check.
 
 15
-00:00:49,770 --> 00:00:53,140
+00:00:49,050 --> 00:00:52,410
 Pause the video and choose.
 
 16
-00:00:53,190 --> 00:00:54,030
+00:00:52,460 --> 00:00:53,280
 Storyboard!
 
 17
-00:00:54,080 --> 00:00:59,890
+00:00:53,330 --> 00:00:59,070
 Storyboard means a set of drawings that plan the scenes of a film.
 
 18
-00:00:59,940 --> 00:01:02,800
-Scene 1: A tall, dark hotel.
+00:00:59,120 --> 00:01:01,840
+Leo drew a storyboard for the film.
 
 19
-00:01:02,850 --> 00:01:04,190
-Thunder.
+00:01:01,890 --> 00:01:04,940
+The first scene is in a dark hotel.
 
 20
-00:01:04,240 --> 00:01:08,200
-Three brothers arrive with heavy suitcases.
+00:01:04,990 --> 00:01:07,950
+We watched the trailer before the film.
 
 21
-00:01:08,250 --> 00:01:12,540
-'This is the cheapest hotel in the city,' said Dad.
+00:01:08,000 --> 00:01:11,960
+A thought bubble shows what the boy is thinking.
 
 22
-00:01:12,590 --> 00:01:16,060
-Put the spoken words inside speech marks.
+00:01:12,010 --> 00:01:15,740
+The dialogue between the brothers is funny.
 
 23
-00:01:16,110 --> 00:01:23,040
-Put a comma, full stop, question mark or exclamation mark inside the speech marks.
+00:01:15,790 --> 00:01:18,830
+We added a sound effect of thunder.
 
 24
-00:01:23,090 --> 00:01:26,880
-Use said, asked or shouted plus the speaker.
+00:01:18,880 --> 00:01:21,980
+A close-up shows the boy's scared face.
 
 25
-00:01:26,930 --> 00:01:30,250
-For example: 'Wait for me!' shouted Tom.
+00:01:22,030 --> 00:01:24,900
+The genre of the film is comedy.
 
 26
-00:01:30,300 --> 00:01:32,640
-'Where are we?' asked Mia.
+00:01:24,950 --> 00:01:25,680
+Your turn.
 
 27
-00:01:32,690 --> 00:01:34,940
-'It's dark,' said Dad.
+00:01:25,730 --> 00:01:34,730
+Pause the video and write your own sentence with dialogue.
 
 28
-00:01:34,990 --> 00:01:36,420
-Let's try together.
+00:01:34,780 --> 00:01:36,250
+Here is one example.
 
 29
-00:01:36,470 --> 00:01:42,770
-'Are you ready?' blank the director.
+00:01:36,300 --> 00:01:40,070
+The dialogue between the brothers is funny.
 
 30
-00:01:42,820 --> 00:01:43,180
-Asked!
+00:01:40,120 --> 00:01:42,850
+Now write a question with dialogue.
 
 31
-00:01:43,230 --> 00:01:46,190
-'Are you ready?' asked the director.
+00:01:42,900 --> 00:01:48,670
+Pause the video.
 
 32
-00:01:46,240 --> 00:01:47,200
-And this one.
+00:01:48,720 --> 00:01:52,330
+For example: Who speaks in the dialogue?
 
 33
-00:01:47,250 --> 00:01:53,630
-'Quiet, everyone,' blank the teacher.
+00:01:52,380 --> 00:01:55,240
+Scene 1: A tall, dark hotel.
 
 34
-00:01:53,680 --> 00:01:54,020
-Said!
+00:01:55,290 --> 00:01:56,570
+Thunder.
 
 35
-00:01:54,070 --> 00:01:57,360
-'Quiet, everyone,' said the teacher.
+00:01:56,620 --> 00:02:00,350
+Three brothers arrive with heavy suitcases.
 
 36
-00:01:57,410 --> 00:01:59,650
-Noor writes: 'Run!' asked Leo.
+00:02:00,400 --> 00:02:04,590
+'This is the cheapest hotel in the city,' said Dad.
 
 37
-00:01:59,700 --> 00:02:05,110
-Can you spot the mistake?
-
-38
-00:02:05,160 --> 00:02:06,370
-We need shouted.
-
-39
-00:02:06,420 --> 00:02:08,410
-'Run!' shouted Leo.
-
-40
-00:02:08,460 --> 00:02:10,970
-Now think about The haunted lift.
-
-41
-00:02:11,020 --> 00:02:14,470
-Pause the video and choose.
-
-42
-00:02:14,520 --> 00:02:15,170
-A comedy!
-
-43
-00:02:15,220 --> 00:02:18,640
-A storyboard for a short comedy film.
-
-44
-00:02:18,690 --> 00:02:19,840
-Let's remember.
-
-45
-00:02:19,890 --> 00:02:23,680
+00:02:04,640 --> 00:02:08,380
 Put the spoken words inside speech marks.
 
-46
-00:02:23,730 --> 00:02:27,220
+38
+00:02:08,430 --> 00:02:15,380
+Put a comma, full stop, question mark or exclamation mark inside the speech marks.
+
+39
+00:02:15,430 --> 00:02:19,310
+Use said, asked or shouted plus the speaker.
+
+40
+00:02:19,360 --> 00:02:22,900
 For example: 'Wait for me!' shouted Tom.
 
+41
+00:02:22,950 --> 00:02:25,240
+'Where are we?' asked Mia.
+
+42
+00:02:25,290 --> 00:02:27,370
+'It's dark,' said Dad.
+
+43
+00:02:27,420 --> 00:02:28,800
+Let's try together.
+
+44
+00:02:28,850 --> 00:02:35,060
+'Are you ready?' blank the director.
+
+45
+00:02:35,110 --> 00:02:35,520
+Asked!
+
+46
+00:02:35,570 --> 00:02:38,820
+'Are you ready?' asked the director.
+
 47
-00:02:27,270 --> 00:02:33,790
+00:02:38,870 --> 00:02:39,810
+And this one.
+
+48
+00:02:39,860 --> 00:02:46,190
+'Quiet, everyone,' blank the teacher.
+
+49
+00:02:46,240 --> 00:02:46,580
+Said!
+
+50
+00:02:46,630 --> 00:02:49,910
+'Quiet, everyone,' said the teacher.
+
+51
+00:02:49,960 --> 00:02:52,150
+Noor writes: 'Run!' asked Leo.
+
+52
+00:02:52,200 --> 00:02:57,570
+Can you spot the mistake?
+
+53
+00:02:57,620 --> 00:02:58,800
+We need shouted.
+
+54
+00:02:58,850 --> 00:03:00,810
+'Run!' shouted Leo.
+
+55
+00:03:00,860 --> 00:03:03,340
+Now think about The haunted lift.
+
+56
+00:03:03,390 --> 00:03:06,810
+Pause the video and choose.
+
+57
+00:03:06,860 --> 00:03:07,510
+A comedy!
+
+58
+00:03:07,560 --> 00:03:10,940
+A storyboard for a short comedy film.
+
+59
+00:03:10,990 --> 00:03:12,110
+Let's remember.
+
+60
+00:03:12,160 --> 00:03:15,850
+Put the spoken words inside speech marks.
+
+61
+00:03:15,900 --> 00:03:19,370
+For example: 'Wait for me!' shouted Tom.
+
+62
+00:03:19,420 --> 00:03:25,870
 Well done, shining star! Now practise lesson 8.4 on Camday.
