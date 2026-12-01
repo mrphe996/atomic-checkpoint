@@ -1,179 +1,239 @@
 1
-00:00:00,600 --> 00:00:02,490
+00:00:00,600 --> 00:00:02,500
 You are a shining star!
 
 2
-00:00:02,540 --> 00:00:03,160
+00:00:02,550 --> 00:00:03,180
 I'm Bao.
 
 3
-00:00:03,210 --> 00:00:04,510
+00:00:03,230 --> 00:00:04,540
 Stage 6 English.
 
 4
-00:00:04,560 --> 00:00:08,090
+00:00:04,590 --> 00:00:08,140
 Lesson 3.2: Nature's food chains.
 
 5
-00:00:08,140 --> 00:00:12,050
+00:00:08,190 --> 00:00:12,080
 In the Biodome's desert room, the air is hot and dry.
 
 6
-00:00:12,100 --> 00:00:17,530
+00:00:12,130 --> 00:00:17,520
 It looks empty, but it is full of life that depends on other life.
 
 7
-00:00:17,580 --> 00:00:22,080
+00:00:17,570 --> 00:00:22,090
 Food chain: the order in which living things eat each other.
 
 8
-00:00:22,130 --> 00:00:27,480
+00:00:22,140 --> 00:00:27,510
 Producer: a living thing, like a plant, that makes its own food.
 
 9
-00:00:27,530 --> 00:00:31,470
+00:00:27,560 --> 00:00:31,390
 Consumer: an animal that eats other living things.
 
 10
-00:00:31,520 --> 00:00:35,930
+00:00:31,440 --> 00:00:35,750
 Energy: what living things need to grow and move.
 
 11
-00:00:35,980 --> 00:00:39,190
+00:00:35,800 --> 00:00:38,850
 Herbivore: an animal that eats only plants.
 
 12
-00:00:39,240 --> 00:00:42,850
+00:00:38,900 --> 00:00:42,360
 Carnivore: an animal that eats only meat.
 
 13
-00:00:42,900 --> 00:00:48,210
+00:00:42,410 --> 00:00:47,660
 Decomposer: a living thing that breaks down dead plants and animals.
 
 14
-00:00:48,260 --> 00:00:52,470
+00:00:47,710 --> 00:00:51,880
 Habitat: the natural home of a plant or animal.
 
 15
-00:00:52,520 --> 00:00:53,410
+00:00:51,930 --> 00:00:52,830
 Quick check.
 
 16
-00:00:53,460 --> 00:00:56,930
+00:00:52,880 --> 00:00:56,380
 Pause the video and choose.
 
 17
-00:00:56,980 --> 00:00:57,770
+00:00:56,430 --> 00:00:57,230
 Food chain!
 
 18
-00:00:57,820 --> 00:01:03,330
+00:00:57,280 --> 00:01:02,800
 Food chain means the order in which living things eat each other.
 
 19
-00:01:03,380 --> 00:01:06,990
-Every food chain starts with a producer.
+00:01:02,850 --> 00:01:05,490
+A food chain starts with a plant.
 
 20
-00:01:07,040 --> 00:01:14,960
-In the desert, the producer is often a cactus or a bush which makes its own food from sunlight.
+00:01:05,540 --> 00:01:09,870
+A cactus is a producer because it makes its own food.
 
 21
-00:01:15,010 --> 00:01:23,080
-Use who for people, which or that for animals and things, where for places and whose for possession.
+00:01:09,920 --> 00:01:14,110
+A lizard is a consumer because it eats insects.
 
 22
-00:01:23,130 --> 00:01:27,070
-The clause tells us exactly which one we mean.
+00:01:14,160 --> 00:01:16,460
+Plants get energy from the sun.
 
 23
-00:01:27,120 --> 00:01:32,210
-For example: A producer is a plant which makes its own food.
+00:01:16,510 --> 00:01:18,620
+A camel is a herbivore.
 
 24
-00:01:32,260 --> 00:01:36,090
-The desert is a place where few plants grow.
+00:01:18,670 --> 00:01:22,430
+The fox is a carnivore that hunts at night.
 
 25
-00:01:36,140 --> 00:01:40,340
-The scorpion is the animal whose tail has a sting.
+00:01:22,480 --> 00:01:25,420
+Worms are decomposers in the soil.
 
 26
-00:01:40,390 --> 00:01:41,860
-Let's try together.
+00:01:25,470 --> 00:01:28,980
+The desert is the habitat of the scorpion.
 
 27
-00:01:41,910 --> 00:01:49,230
-A herbivore is an animal blank eats only plants.
+00:01:29,030 --> 00:01:29,740
+Your turn.
 
 28
-00:01:49,280 --> 00:01:49,690
-Which!
+00:01:29,790 --> 00:01:38,730
+Pause the video and write your own sentence with herbivore.
 
 29
-00:01:49,740 --> 00:01:53,900
-A herbivore is an animal which eats only plants.
+00:01:38,780 --> 00:01:40,260
+Here is one example.
 
 30
-00:01:53,950 --> 00:01:54,900
-And this one.
+00:01:40,310 --> 00:01:42,560
+A camel is a herbivore.
 
 31
-00:01:54,950 --> 00:02:01,850
-The desert is a place blank it rarely rains.
+00:01:42,610 --> 00:01:45,180
+Now write a question with herbivore.
 
 32
-00:02:01,900 --> 00:02:02,300
-Where!
+00:01:45,230 --> 00:01:50,890
+Pause the video.
 
 33
-00:02:02,350 --> 00:02:06,120
-The desert is a place where it rarely rains.
+00:01:50,940 --> 00:01:55,340
+For example: Which herbivores live in the desert?
 
 34
-00:02:06,170 --> 00:02:11,310
-Leo writes: A scientist which studies animals is called a zoologist.
+00:01:55,390 --> 00:01:58,540
+Every food chain starts with a producer.
 
 35
-00:02:11,360 --> 00:02:16,770
-Can you spot the mistake?
+00:01:58,590 --> 00:02:05,790
+In the desert, the producer is often a cactus or a bush which makes its own food from sunlight.
 
 36
-00:02:16,820 --> 00:02:17,700
-We need who.
-
-37
-00:02:17,750 --> 00:02:22,430
-A scientist who studies animals is called a zoologist.
-
-38
-00:02:22,480 --> 00:02:25,300
-Now think about A desert food chain.
-
-39
-00:02:25,350 --> 00:02:28,850
-Pause the video and choose.
-
-40
-00:02:28,900 --> 00:02:29,380
-Empty!
-
-41
-00:02:29,430 --> 00:02:31,250
-It looks empty.
-
-42
-00:02:31,300 --> 00:02:32,430
-Let's remember.
-
-43
-00:02:32,480 --> 00:02:40,870
+00:02:05,840 --> 00:02:14,060
 Use who for people, which or that for animals and things, where for places and whose for possession.
 
-44
-00:02:40,920 --> 00:02:45,720
+37
+00:02:14,110 --> 00:02:18,080
+The clause tells us exactly which one we mean.
+
+38
+00:02:18,130 --> 00:02:23,180
 For example: A producer is a plant which makes its own food.
 
+39
+00:02:23,230 --> 00:02:26,830
+The desert is a place where few plants grow.
+
+40
+00:02:26,880 --> 00:02:31,180
+The scorpion is the animal whose tail has a sting.
+
+41
+00:02:31,230 --> 00:02:32,700
+Let's try together.
+
+42
+00:02:32,750 --> 00:02:40,090
+A herbivore is an animal blank eats only plants.
+
+43
+00:02:40,140 --> 00:02:40,530
+Which!
+
+44
+00:02:40,580 --> 00:02:44,560
+A herbivore is an animal which eats only plants.
+
 45
-00:02:45,770 --> 00:02:52,150
+00:02:44,610 --> 00:02:45,530
+And this one.
+
+46
+00:02:45,580 --> 00:02:52,380
+The desert is a place blank it rarely rains.
+
+47
+00:02:52,430 --> 00:02:52,800
+Where!
+
+48
+00:02:52,850 --> 00:02:56,440
+The desert is a place where it rarely rains.
+
+49
+00:02:56,490 --> 00:03:01,570
+Leo writes: A scientist which studies animals is called a zoologist.
+
+50
+00:03:01,620 --> 00:03:07,010
+Can you spot the mistake?
+
+51
+00:03:07,060 --> 00:03:07,920
+We need who.
+
+52
+00:03:07,970 --> 00:03:12,570
+A scientist who studies animals is called a zoologist.
+
+53
+00:03:12,620 --> 00:03:15,340
+Now think about A desert food chain.
+
+54
+00:03:15,390 --> 00:03:18,810
+Pause the video and choose.
+
+55
+00:03:18,860 --> 00:03:19,280
+Empty!
+
+56
+00:03:19,330 --> 00:03:20,990
+It looks empty.
+
+57
+00:03:21,040 --> 00:03:22,120
+Let's remember.
+
+58
+00:03:22,170 --> 00:03:30,240
+Use who for people, which or that for animals and things, where for places and whose for possession.
+
+59
+00:03:30,290 --> 00:03:35,380
+For example: A producer is a plant which makes its own food.
+
+60
+00:03:35,430 --> 00:03:41,870
 Well done, shining star! Now practise lesson 3.2 on Camday.

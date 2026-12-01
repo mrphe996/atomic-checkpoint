@@ -1,179 +1,239 @@
 1
-00:00:00,600 --> 00:00:02,460
+00:00:00,600 --> 00:00:02,550
 You are a shining star!
 
 2
-00:00:02,510 --> 00:00:03,130
+00:00:02,600 --> 00:00:03,240
 I'm Bao.
 
 3
-00:00:03,180 --> 00:00:04,460
+00:00:03,290 --> 00:00:04,630
 Stage 6 English.
 
 4
-00:00:04,510 --> 00:00:08,260
+00:00:04,680 --> 00:00:08,560
 Lesson 3.1: Strategies for survival.
 
 5
-00:00:08,310 --> 00:00:13,630
+00:00:08,610 --> 00:00:13,780
 The Biodome screen shows four animals that live in freezing places.
 
 6
-00:00:13,680 --> 00:00:16,590
+00:00:13,830 --> 00:00:16,670
 Each one has its own strategy.
 
 7
-00:00:16,640 --> 00:00:18,450
+00:00:16,720 --> 00:00:18,500
 Survive: to stay alive.
 
 8
-00:00:18,500 --> 00:00:21,020
+00:00:18,550 --> 00:00:21,030
 Freezing: extremely cold.
 
 9
-00:00:21,070 --> 00:00:25,960
+00:00:21,080 --> 00:00:25,830
 Shelter: a place that protects you from danger or bad weather.
 
 10
-00:00:26,010 --> 00:00:30,090
+00:00:25,880 --> 00:00:29,860
 Fur: the thick hair that covers some animals.
 
 11
-00:00:30,140 --> 00:00:33,010
+00:00:29,910 --> 00:00:32,800
 Hibernate: to sleep through the winter.
 
 12
-00:00:33,060 --> 00:00:36,560
+00:00:32,850 --> 00:00:36,360
 Prey: an animal that is hunted for food.
 
 13
-00:00:36,610 --> 00:00:40,150
+00:00:36,410 --> 00:00:39,900
 Predator: an animal that hunts other animals.
 
 14
-00:00:40,200 --> 00:00:44,060
+00:00:39,950 --> 00:00:43,750
 Strategy: a plan for doing something well.
 
 15
-00:00:44,110 --> 00:00:44,990
+00:00:43,800 --> 00:00:44,670
 Quick check.
 
 16
-00:00:45,040 --> 00:00:48,470
+00:00:44,720 --> 00:00:48,140
 Pause the video and choose.
 
 17
-00:00:48,520 --> 00:00:49,110
+00:00:48,190 --> 00:00:48,790
 Survive!
 
 18
-00:00:49,160 --> 00:00:51,900
+00:00:48,840 --> 00:00:51,600
 Survive means to stay alive.
 
 19
-00:00:51,950 --> 00:00:55,790
-The snowshoe hare has very large back feet.
+00:00:51,650 --> 00:00:55,470
+The Arctic fox can survive in freezing snow.
 
 20
-00:00:55,840 --> 00:01:03,540
-They work like snowshoes, so the hare does not sink into deep snow when a predator chases it.
+00:00:55,520 --> 00:00:58,410
+It was freezing on top of the mountain.
 
 21
-00:01:03,590 --> 00:01:13,040
-Use the present simple for things that are always true and to describe what happens step by step in a documentary.
+00:00:58,460 --> 00:01:01,280
+The hare found shelter under a rock.
 
 22
-00:01:13,090 --> 00:01:15,250
-Add -s for he, she and it.
+00:01:01,330 --> 00:01:04,590
+The fox's thick white fur keeps it warm.
 
 23
-00:01:15,300 --> 00:01:18,890
-For example: The fox grows a thick coat.
+00:01:04,640 --> 00:01:08,520
+Bears hibernate in caves during the winter.
 
 24
-00:01:18,940 --> 00:01:21,800
-In winter, the sun disappears.
+00:01:08,570 --> 00:01:11,860
+Lemmings are prey for the Arctic fox.
 
 25
-00:01:21,850 --> 00:01:24,100
-It doesn't hibernate.
+00:01:11,910 --> 00:01:14,980
+The wolf is a dangerous predator.
 
 26
-00:01:24,150 --> 00:01:25,580
-Let's try together.
+00:01:15,030 --> 00:01:18,880
+Hiding in the snow is the hare's best strategy.
 
 27
-00:01:25,630 --> 00:01:32,640
-In winter, the Arctic fox blank a white coat.
+00:01:18,930 --> 00:01:19,650
+Your turn.
 
 28
-00:01:32,690 --> 00:01:33,060
-Grows!
+00:01:19,700 --> 00:01:28,760
+Pause the video and write your own sentence with hibernate.
 
 29
-00:01:33,110 --> 00:01:36,760
-In winter, the Arctic fox grows a white coat.
+00:01:28,810 --> 00:01:30,270
+Here is one example.
 
 30
-00:01:36,810 --> 00:01:37,790
-And this one.
+00:01:30,320 --> 00:01:34,060
+Bears hibernate in caves during the winter.
 
 31
-00:01:37,840 --> 00:01:43,630
-Arctic foxes blank hibernate.
+00:01:34,110 --> 00:01:36,780
+Now write a question with hibernate.
 
 32
-00:01:43,680 --> 00:01:44,090
-Don't!
+00:01:36,830 --> 00:01:42,530
+Pause the video.
 
 33
-00:01:44,140 --> 00:01:46,860
-Arctic foxes don't hibernate.
+00:01:42,580 --> 00:01:45,930
+For example: Which animals hibernate?
 
 34
-00:01:46,910 --> 00:01:51,080
-Leo writes: The fox listen for lemmings under the snow.
+00:01:45,980 --> 00:01:49,620
+The snowshoe hare has very large back feet.
 
 35
-00:01:51,130 --> 00:01:56,560
-Can you spot the mistake?
+00:01:49,670 --> 00:01:57,210
+They work like snowshoes, so the hare does not sink into deep snow when a predator chases it.
 
 36
-00:01:56,610 --> 00:01:57,730
-We need listens.
-
-37
-00:01:57,780 --> 00:02:01,510
-The fox listens for lemmings under the snow.
-
-38
-00:02:01,560 --> 00:02:04,230
-Now think about Survival in the snow.
-
-39
-00:02:04,280 --> 00:02:07,620
-Pause the video and choose.
-
-40
-00:02:07,670 --> 00:02:08,000
-Four!
-
-41
-00:02:08,050 --> 00:02:11,490
-The Biodome screen shows four animals.
-
-42
-00:02:11,540 --> 00:02:12,670
-Let's remember.
-
-43
-00:02:12,720 --> 00:02:22,220
+00:01:57,260 --> 00:02:06,600
 Use the present simple for things that are always true and to describe what happens step by step in a documentary.
 
-44
-00:02:22,270 --> 00:02:25,830
+37
+00:02:06,650 --> 00:02:08,890
+Add -s for he, she and it.
+
+38
+00:02:08,940 --> 00:02:12,420
 For example: The fox grows a thick coat.
 
+39
+00:02:12,470 --> 00:02:15,240
+In winter, the sun disappears.
+
+40
+00:02:15,290 --> 00:02:17,150
+It doesn't hibernate.
+
+41
+00:02:17,200 --> 00:02:18,550
+Let's try together.
+
+42
+00:02:18,600 --> 00:02:25,410
+In winter, the Arctic fox blank a white coat.
+
+43
+00:02:25,460 --> 00:02:25,870
+Grows!
+
+44
+00:02:25,920 --> 00:02:29,820
+In winter, the Arctic fox grows a white coat.
+
 45
-00:02:25,880 --> 00:02:32,430
+00:02:29,870 --> 00:02:30,860
+And this one.
+
+46
+00:02:30,910 --> 00:02:36,720
+Arctic foxes blank hibernate.
+
+47
+00:02:36,770 --> 00:02:37,200
+Don't!
+
+48
+00:02:37,250 --> 00:02:40,070
+Arctic foxes don't hibernate.
+
+49
+00:02:40,120 --> 00:02:44,270
+Leo writes: The fox listen for lemmings under the snow.
+
+50
+00:02:44,320 --> 00:02:49,730
+Can you spot the mistake?
+
+51
+00:02:49,780 --> 00:02:50,910
+We need listens.
+
+52
+00:02:50,960 --> 00:02:54,700
+The fox listens for lemmings under the snow.
+
+53
+00:02:54,750 --> 00:02:57,520
+Now think about Survival in the snow.
+
+54
+00:02:57,570 --> 00:03:00,980
+Pause the video and choose.
+
+55
+00:03:01,030 --> 00:03:01,390
+Four!
+
+56
+00:03:01,440 --> 00:03:05,020
+The Biodome screen shows four animals.
+
+57
+00:03:05,070 --> 00:03:06,110
+Let's remember.
+
+58
+00:03:06,160 --> 00:03:14,960
+Use the present simple for things that are always true and to describe what happens step by step in a documentary.
+
+59
+00:03:15,010 --> 00:03:18,530
+For example: The fox grows a thick coat.
+
+60
+00:03:18,580 --> 00:03:24,990
 Well done, shining star! Now practise lesson 3.1 on Camday.

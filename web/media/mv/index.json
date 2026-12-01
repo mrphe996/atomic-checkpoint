@@ -154498,239 +154498,319 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "3.1": {
-   "src": "media/mv/e6/3-1.mp4",
+   "src": "media/mv/e6/3-1.mp4?v=10100896",
    "poster": "media/mv/e6/3-1_poster.jpg",
    "srt": "media/mv/e6/3-1.srt",
-   "dur": 152.48,
+   "dur": 205.04,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.51,
+     2.6,
      "I'm Bao."
     ],
     [
-     3.18,
+     3.29,
      "Stage 6 English."
     ],
     [
-     4.51,
+     4.68,
      "Lesson 3.1: Strategies for survival."
     ],
     [
-     8.31,
+     8.61,
      "The Biodome screen shows four animals that live in freezing places."
     ],
     [
-     13.68,
+     13.83,
      "Each one has its own strategy."
     ],
     [
-     16.64,
+     16.72,
      "Survive: to stay alive."
     ],
     [
-     18.5,
+     18.55,
      "Freezing: extremely cold."
     ],
     [
-     21.07,
+     21.08,
      "Shelter: a place that protects you from danger or bad weather."
     ],
     [
-     26.01,
+     25.88,
      "Fur: the thick hair that covers some animals."
     ],
     [
-     30.14,
+     29.91,
      "Hibernate: to sleep through the winter."
     ],
     [
-     33.06,
+     32.85,
      "Prey: an animal that is hunted for food."
     ],
     [
-     36.61,
+     36.41,
      "Predator: an animal that hunts other animals."
     ],
     [
-     40.2,
+     39.95,
      "Strategy: a plan for doing something well."
     ],
     [
-     44.11,
+     43.8,
      "Quick check."
     ],
     [
-     45.04,
+     44.72,
      "Pause the video and choose."
     ],
     [
-     48.52,
+     48.19,
      "Survive!"
     ],
     [
-     49.16,
+     48.84,
      "Survive means to stay alive."
     ],
     [
-     51.95,
+     51.65,
+     "The Arctic fox can survive in freezing snow."
+    ],
+    [
+     55.52,
+     "It was freezing on top of the mountain."
+    ],
+    [
+     58.46,
+     "The hare found shelter under a rock."
+    ],
+    [
+     61.33,
+     "The fox's thick white fur keeps it warm."
+    ],
+    [
+     64.64,
+     "Bears hibernate in caves during the winter."
+    ],
+    [
+     68.57,
+     "Lemmings are prey for the Arctic fox."
+    ],
+    [
+     71.91,
+     "The wolf is a dangerous predator."
+    ],
+    [
+     75.03,
+     "Hiding in the snow is the hare's best strategy."
+    ],
+    [
+     78.93,
+     "Your turn."
+    ],
+    [
+     79.7,
+     "Pause the video and write your own sentence with hibernate."
+    ],
+    [
+     88.81,
+     "Here is one example."
+    ],
+    [
+     90.32,
+     "Bears hibernate in caves during the winter."
+    ],
+    [
+     94.11,
+     "Now write a question with hibernate."
+    ],
+    [
+     96.83,
+     "Pause the video."
+    ],
+    [
+     102.58,
+     "For example: Which animals hibernate?"
+    ],
+    [
+     105.98,
      "The snowshoe hare has very large back feet."
     ],
     [
-     55.84,
+     109.67,
      "They work like snowshoes, so the hare does not sink into deep snow when a predator chases it."
     ],
     [
-     63.59,
+     117.26,
      "Use the present simple for things that are always true and to describe what happens step by step in a documentary."
     ],
     [
-     73.09,
+     126.65,
      "Add -s for he, she and it."
     ],
     [
-     75.3,
+     128.94,
      "For example: The fox grows a thick coat."
     ],
     [
-     78.94,
+     132.47,
      "In winter, the sun disappears."
     ],
     [
-     81.85,
+     135.29,
      "It doesn't hibernate."
     ],
     [
-     84.15,
+     137.2,
      "Let's try together."
     ],
     [
-     85.63,
+     138.6,
      "In winter, the Arctic fox blank a white coat."
     ],
     [
-     92.69,
+     145.46,
      "Grows!"
     ],
     [
-     93.11,
+     145.92,
      "In winter, the Arctic fox grows a white coat."
     ],
     [
-     96.81,
+     149.87,
      "And this one."
     ],
     [
-     97.84,
+     150.91,
      "Arctic foxes blank hibernate."
     ],
     [
-     103.68,
+     156.77,
      "Don't!"
     ],
     [
-     104.14,
+     157.25,
      "Arctic foxes don't hibernate."
     ],
     [
-     106.91,
+     160.12,
      "Leo writes: The fox listen for lemmings under the snow."
     ],
     [
-     111.13,
+     164.32,
      "Can you spot the mistake?"
     ],
     [
-     116.61,
+     169.78,
      "We need listens."
     ],
     [
-     117.78,
+     170.96,
      "The fox listens for lemmings under the snow."
     ],
     [
-     121.56,
+     174.75,
      "Now think about Survival in the snow."
     ],
     [
-     124.28,
+     177.57,
      "Pause the video and choose."
     ],
     [
-     127.67,
+     181.03,
      "Four!"
     ],
     [
-     128.05,
+     181.44,
      "The Biodome screen shows four animals."
     ],
     [
-     131.54,
+     185.07,
      "Let's remember."
     ],
     [
-     132.72,
+     186.16,
      "Use the present simple for things that are always true and to describe what happens step by step in a documentary."
     ],
     [
-     142.27,
+     195.01,
      "For example: The fox grows a thick coat."
     ],
     [
-     145.88,
+     198.58,
      "Well done, shining star! Now practise lesson 3.1 on Camday."
     ]
    ],
    "times": {
-    "3.1-k1": 47.47,
-    "3.1-k2": 126.62
+    "3.1-k1": 47.14,
+    "3.1-k2": 179.98
    },
    "chapters": [
     [
-     8.06,
+     8.36,
      "Survival in the snow"
     ],
     [
-     16.39,
+     16.47,
      "New words"
     ],
     [
-     29.89,
+     29.66,
      "More new words"
     ],
     [
-     43.86,
+     43.55,
      "Quick check"
     ],
     [
-     51.7,
+     51.4,
+     "Words in action"
+    ],
+    [
+     58.21,
+     "Words in action"
+    ],
+    [
+     64.39,
+     "Words in action"
+    ],
+    [
+     71.66,
+     "Words in action"
+    ],
+    [
+     78.68,
+     "Your turn to write"
+    ],
+    [
+     105.73,
      "Read along: Survival in the snow"
     ],
     [
-     63.34,
+     117.01,
      "Present simple for facts and commentary"
     ],
     [
-     83.89,
+     136.95,
      "Together"
     ],
     [
-     106.66,
+     159.87,
      "Spot the mistake"
     ],
     [
-     121.31,
+     174.5,
      "Your turn"
     ],
     [
-     131.29,
+     184.82,
      "Remember"
     ]
    ],
@@ -154738,239 +154818,319 @@
    "burned": true
   },
   "3.2": {
-   "src": "media/mv/e6/3-2.mp4",
+   "src": "media/mv/e6/3-2.mp4?v=11194862",
    "poster": "media/mv/e6/3-2_poster.jpg",
    "srt": "media/mv/e6/3-2.srt",
-   "dur": 172.2,
+   "dur": 221.92,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.54,
+     2.55,
      "I'm Bao."
     ],
     [
-     3.21,
+     3.23,
      "Stage 6 English."
     ],
     [
-     4.56,
+     4.59,
      "Lesson 3.2: Nature's food chains."
     ],
     [
-     8.14,
+     8.19,
      "In the Biodome's desert room, the air is hot and dry."
     ],
     [
-     12.1,
+     12.13,
      "It looks empty, but it is full of life that depends on other life."
     ],
     [
-     17.58,
+     17.57,
      "Food chain: the order in which living things eat each other."
     ],
     [
-     22.13,
+     22.14,
      "Producer: a living thing, like a plant, that makes its own food."
     ],
     [
-     27.53,
+     27.56,
      "Consumer: an animal that eats other living things."
     ],
     [
-     31.52,
+     31.44,
      "Energy: what living things need to grow and move."
     ],
     [
-     35.98,
+     35.8,
      "Herbivore: an animal that eats only plants."
     ],
     [
-     39.24,
+     38.9,
      "Carnivore: an animal that eats only meat."
     ],
     [
-     42.9,
+     42.41,
      "Decomposer: a living thing that breaks down dead plants and animals."
     ],
     [
-     48.26,
+     47.71,
      "Habitat: the natural home of a plant or animal."
     ],
     [
-     52.52,
+     51.93,
      "Quick check."
     ],
     [
-     53.46,
+     52.88,
      "Pause the video and choose."
     ],
     [
-     56.98,
+     56.43,
      "Food chain!"
     ],
     [
-     57.82,
+     57.28,
      "Food chain means the order in which living things eat each other."
     ],
     [
-     63.38,
+     62.85,
+     "A food chain starts with a plant."
+    ],
+    [
+     65.54,
+     "A cactus is a producer because it makes its own food."
+    ],
+    [
+     69.92,
+     "A lizard is a consumer because it eats insects."
+    ],
+    [
+     74.16,
+     "Plants get energy from the sun."
+    ],
+    [
+     76.51,
+     "A camel is a herbivore."
+    ],
+    [
+     78.67,
+     "The fox is a carnivore that hunts at night."
+    ],
+    [
+     82.48,
+     "Worms are decomposers in the soil."
+    ],
+    [
+     85.47,
+     "The desert is the habitat of the scorpion."
+    ],
+    [
+     89.03,
+     "Your turn."
+    ],
+    [
+     89.79,
+     "Pause the video and write your own sentence with herbivore."
+    ],
+    [
+     98.78,
+     "Here is one example."
+    ],
+    [
+     100.31,
+     "A camel is a herbivore."
+    ],
+    [
+     102.61,
+     "Now write a question with herbivore."
+    ],
+    [
+     105.23,
+     "Pause the video."
+    ],
+    [
+     110.94,
+     "For example: Which herbivores live in the desert?"
+    ],
+    [
+     115.39,
      "Every food chain starts with a producer."
     ],
     [
-     67.04,
+     118.59,
      "In the desert, the producer is often a cactus or a bush which makes its own food from sunlight."
     ],
     [
-     75.01,
+     125.84,
      "Use who for people, which or that for animals and things, where for places and whose for possession."
     ],
     [
-     83.13,
+     134.11,
      "The clause tells us exactly which one we mean."
     ],
     [
-     87.12,
+     138.13,
      "For example: A producer is a plant which makes its own food."
     ],
     [
-     92.26,
+     143.23,
      "The desert is a place where few plants grow."
     ],
     [
-     96.14,
+     146.88,
      "The scorpion is the animal whose tail has a sting."
     ],
     [
-     100.39,
+     151.23,
      "Let's try together."
     ],
     [
-     101.91,
+     152.75,
      "A herbivore is an animal blank eats only plants."
     ],
     [
-     109.28,
+     160.14,
      "Which!"
     ],
     [
-     109.74,
+     160.58,
      "A herbivore is an animal which eats only plants."
     ],
     [
-     113.95,
+     164.61,
      "And this one."
     ],
     [
-     114.95,
+     165.58,
      "The desert is a place blank it rarely rains."
     ],
     [
-     121.9,
+     172.43,
      "Where!"
     ],
     [
-     122.35,
+     172.85,
      "The desert is a place where it rarely rains."
     ],
     [
-     126.17,
+     176.49,
      "Leo writes: A scientist which studies animals is called a zoologist."
     ],
     [
-     131.36,
+     181.62,
      "Can you spot the mistake?"
     ],
     [
-     136.82,
+     187.06,
      "We need who."
     ],
     [
-     137.75,
+     187.97,
      "A scientist who studies animals is called a zoologist."
     ],
     [
-     142.48,
+     192.62,
      "Now think about A desert food chain."
     ],
     [
-     145.35,
+     195.39,
      "Pause the video and choose."
     ],
     [
-     148.9,
+     198.86,
      "Empty!"
     ],
     [
-     149.43,
+     199.33,
      "It looks empty."
     ],
     [
-     151.3,
+     201.04,
      "Let's remember."
     ],
     [
-     152.48,
+     202.17,
      "Use who for people, which or that for animals and things, where for places and whose for possession."
     ],
     [
-     160.92,
+     210.29,
      "For example: A producer is a plant which makes its own food."
     ],
     [
-     165.77,
+     215.43,
      "Well done, shining star! Now practise lesson 3.2 on Camday."
     ]
    ],
    "times": {
-    "3.2-k1": 55.93,
-    "3.2-k2": 147.85
+    "3.2-k1": 55.38,
+    "3.2-k2": 197.81
    },
    "chapters": [
     [
-     7.89,
+     7.94,
      "A desert food chain"
     ],
     [
-     17.33,
+     17.32,
      "New words"
     ],
     [
-     35.73,
+     35.55,
      "More new words"
     ],
     [
-     52.27,
+     51.67,
      "Quick check"
     ],
     [
-     63.13,
+     62.6,
+     "Words in action"
+    ],
+    [
+     69.67,
+     "Words in action"
+    ],
+    [
+     76.26,
+     "Words in action"
+    ],
+    [
+     82.23,
+     "Words in action"
+    ],
+    [
+     88.78,
+     "Your turn to write"
+    ],
+    [
+     115.14,
      "Read along: A desert food chain"
     ],
     [
-     74.76,
+     125.59,
      "Defining relative clauses"
     ],
     [
-     100.14,
+     150.98,
      "Together"
     ],
     [
-     125.92,
+     176.24,
      "Spot the mistake"
     ],
     [
-     142.22,
+     192.38,
      "Your turn"
     ],
     [
-     151.05,
+     200.79,
      "Remember"
     ]
    ],
-   "up": true,
+   "up": false,
    "burned": true
   },
   "3.3": {
