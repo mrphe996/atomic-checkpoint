@@ -1,187 +1,247 @@
 1
-00:00:00,600 --> 00:00:02,420
+00:00:00,600 --> 00:00:02,470
 You are a shining star!
 
 2
-00:00:02,470 --> 00:00:03,070
+00:00:02,520 --> 00:00:03,140
 I'm Bao.
 
 3
-00:00:03,120 --> 00:00:04,360
+00:00:03,190 --> 00:00:04,480
 Stage 6 English.
 
 4
-00:00:04,410 --> 00:00:08,090
+00:00:04,530 --> 00:00:08,290
 Lesson 1.2: Where in the world am I?
 
 5
-00:00:08,140 --> 00:00:11,920
+00:00:08,340 --> 00:00:12,100
 The second zone of the Future City is the Map Room.
 
 6
-00:00:11,970 --> 00:00:15,840
+00:00:12,150 --> 00:00:15,990
 A huge globe turns slowly in the middle of the hall.
 
 7
-00:00:15,890 --> 00:00:20,980
+00:00:16,040 --> 00:00:21,090
 How do explorers find one small place on such a large planet?
 
 8
-00:00:21,030 --> 00:00:25,330
+00:00:21,140 --> 00:00:25,490
 Equator: the imaginary line around the middle of the Earth.
 
 9
-00:00:25,380 --> 00:00:29,720
+00:00:25,540 --> 00:00:29,920
 Latitude: lines on a map that run from east to west.
 
 10
-00:00:29,770 --> 00:00:35,070
+00:00:29,970 --> 00:00:35,410
 Longitude: lines on a map that run from the North Pole to the South Pole.
 
 11
-00:00:35,120 --> 00:00:39,070
+00:00:35,460 --> 00:00:39,490
 Degree: a unit for measuring position on a map.
 
 12
-00:00:39,120 --> 00:00:43,840
+00:00:39,540 --> 00:00:44,270
 Coordinate: a code of two numbers that shows an exact position.
 
 13
-00:00:43,890 --> 00:00:47,490
+00:00:44,320 --> 00:00:47,930
 Parallel: always the same distance apart.
 
 14
-00:00:47,540 --> 00:00:51,830
+00:00:47,980 --> 00:00:52,730
 Pole: the most northern or the most southern point of the Earth.
 
 15
-00:00:51,880 --> 00:00:57,130
+00:00:52,780 --> 00:00:58,540
 Continent: one of the very large areas of land on Earth, such as Asia.
 
 16
-00:00:57,180 --> 00:00:58,110
+00:00:58,590 --> 00:00:59,480
 Quick check.
 
 17
-00:00:58,160 --> 00:01:01,730
+00:00:59,530 --> 00:01:03,000
 Pause the video and choose.
 
 18
-00:01:01,780 --> 00:01:02,360
+00:01:03,050 --> 00:01:03,620
 Equator!
 
 19
-00:01:02,410 --> 00:01:07,950
+00:01:03,670 --> 00:01:09,120
 Equator means the imaginary line around the middle of the Earth.
 
 20
-00:01:08,000 --> 00:01:12,410
-Map makers cover the globe with imaginary lines.
+00:01:09,170 --> 00:01:12,140
+It is hot all year near the equator.
 
 21
-00:01:12,460 --> 00:01:17,590
-The equator circles the middle of the Earth at zero degrees.
+00:01:12,190 --> 00:01:16,670
+Hanoi is at a latitude of about 21 degrees north.
 
 22
-00:01:17,640 --> 00:01:23,410
-Other lines of latitude run from east to west, parallel to the equator.
+00:01:16,720 --> 00:01:21,720
+Lines of longitude run from the North Pole to the South Pole.
 
 23
-00:01:23,460 --> 00:01:29,670
-They are numbered up to 90 degrees north and 90 degrees south.
+00:01:21,770 --> 00:01:26,410
+The map point is 10 degrees north of the equator.
 
 24
-00:01:29,720 --> 00:01:41,550
-Use at for exact places, on for surfaces, lines, islands and transport, in for cities, countries and continents, and from for where something starts.
+00:01:26,460 --> 00:01:29,460
+Noor typed the coordinates into the map.
 
 25
-00:01:41,600 --> 00:01:45,850
-For example: The tower is at 12 Sky Street.
+00:01:29,510 --> 00:01:32,670
+The two railway lines are parallel.
 
 26
-00:01:45,900 --> 00:01:48,660
-We travelled on the sky train.
+00:01:32,720 --> 00:01:35,680
+Polar bears live near the North Pole.
 
 27
-00:01:48,710 --> 00:01:50,700
-Hanoi is in Asia.
+00:01:35,730 --> 00:01:38,620
+Asia is the biggest continent.
 
 28
-00:01:50,750 --> 00:01:52,190
-Let's try together.
+00:01:38,670 --> 00:01:39,360
+Your turn.
 
 29
-00:01:52,240 --> 00:01:59,430
-The control room is blank the top of the tower.
+00:01:39,410 --> 00:01:48,370
+Pause the video and write your own sentence with coordinate.
 
 30
-00:01:59,480 --> 00:01:59,660
-At!
+00:01:48,420 --> 00:01:49,890
+Here is one example.
 
 31
-00:01:59,710 --> 00:02:03,570
-The control room is at the top of the tower.
+00:01:49,940 --> 00:01:53,490
+Noor typed the coordinates into the map.
 
 32
-00:02:03,620 --> 00:02:04,630
-And this one.
+00:01:53,540 --> 00:01:56,400
+Now write a question with coordinate.
 
 33
-00:02:04,680 --> 00:02:10,060
-Nairobi is blank Kenya.
+00:01:56,450 --> 00:02:02,210
+Pause the video.
 
 34
-00:02:10,110 --> 00:02:10,290
-In!
+00:02:02,260 --> 00:02:06,990
+For example: What are the coordinates of the treasure?
 
 35
-00:02:10,340 --> 00:02:12,400
-Nairobi is in Kenya.
+00:02:07,040 --> 00:02:11,060
+Map makers cover the globe with imaginary lines.
 
 36
-00:02:12,450 --> 00:02:15,670
-Leo writes: The city lies in the equator.
+00:02:11,110 --> 00:02:16,260
+The equator circles the middle of the Earth at zero degrees.
 
 37
-00:02:15,720 --> 00:02:21,220
-Can you spot the mistake?
+00:02:16,310 --> 00:02:22,260
+Other lines of latitude run from east to west, parallel to the equator.
 
 38
-00:02:21,270 --> 00:02:22,060
-We need on.
+00:02:22,310 --> 00:02:28,300
+They are numbered up to 90 degrees north and 90 degrees south.
 
 39
-00:02:22,110 --> 00:02:24,820
-The city lies on the equator.
-
-40
-00:02:24,870 --> 00:02:27,140
-Now think about The map room.
-
-41
-00:02:27,190 --> 00:02:30,710
-Pause the video and choose.
-
-42
-00:02:30,760 --> 00:02:31,740
-A huge globe!
-
-43
-00:02:31,790 --> 00:02:36,410
-A huge globe turns slowly in the middle of the hall.
-
-44
-00:02:36,460 --> 00:02:37,600
-Let's remember.
-
-45
-00:02:37,650 --> 00:02:49,950
+00:02:28,350 --> 00:02:40,340
 Use at for exact places, on for surfaces, lines, islands and transport, in for cities, countries and continents, and from for where something starts.
 
-46
-00:02:50,000 --> 00:02:54,070
+40
+00:02:40,390 --> 00:02:44,570
 For example: The tower is at 12 Sky Street.
 
+41
+00:02:44,620 --> 00:02:47,160
+We travelled on the sky train.
+
+42
+00:02:47,210 --> 00:02:49,230
+Hanoi is in Asia.
+
+43
+00:02:49,280 --> 00:02:50,580
+Let's try together.
+
+44
+00:02:50,630 --> 00:02:57,490
+The control room is blank the top of the tower.
+
+45
+00:02:57,540 --> 00:02:57,710
+At!
+
+46
+00:02:57,760 --> 00:03:01,460
+The control room is at the top of the tower.
+
 47
-00:02:54,120 --> 00:03:00,390
+00:03:01,510 --> 00:03:02,410
+And this one.
+
+48
+00:03:02,460 --> 00:03:07,630
+Nairobi is blank Kenya.
+
+49
+00:03:07,680 --> 00:03:07,850
+In!
+
+50
+00:03:07,900 --> 00:03:09,840
+Nairobi is in Kenya.
+
+51
+00:03:09,890 --> 00:03:12,730
+Leo writes: The city lies in the equator.
+
+52
+00:03:12,780 --> 00:03:18,040
+Can you spot the mistake?
+
+53
+00:03:18,090 --> 00:03:18,840
+We need on.
+
+54
+00:03:18,890 --> 00:03:21,490
+The city lies on the equator.
+
+55
+00:03:21,540 --> 00:03:23,640
+Now think about The map room.
+
+56
+00:03:23,690 --> 00:03:27,040
+Pause the video and choose.
+
+57
+00:03:27,090 --> 00:03:28,020
+A huge globe!
+
+58
+00:03:28,070 --> 00:03:32,520
+A huge globe turns slowly in the middle of the hall.
+
+59
+00:03:32,570 --> 00:03:33,680
+Let's remember.
+
+60
+00:03:33,730 --> 00:03:45,730
+Use at for exact places, on for surfaces, lines, islands and transport, in for cities, countries and continents, and from for where something starts.
+
+61
+00:03:45,780 --> 00:03:49,890
+For example: The tower is at 12 Sky Street.
+
+62
+00:03:49,940 --> 00:03:56,310
 Well done, shining star! Now practise lesson 1.2 on Camday.
