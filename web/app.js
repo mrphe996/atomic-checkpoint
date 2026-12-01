@@ -638,6 +638,7 @@
       el('div', { class: 'btnrow' }, el('a', { class: 'btn small', href: '#map' }, '🧠 Mind map'), el('a', { class: 'btn small', href: '#ws-' + R(sid) }, '📄 Worksheet'), s.read && hasNotes() && !Core.sec(sid).read ? el('button', { class: 'btn small', type: 'button', id: 'readNotes', onclick: () => openReader(sid) }, '📖 Unit notes') : null),
       el('div', { class: 'goal' }, el('span', { class: 'gi' }, svgI(I.bulb, 16, '#1C2A3A', 2)), el('span', {}, el('b', {}, 'Daily goal: '), `this video lasts ${fmt(s.video.dur)} with ${s.stops.length} pause questions – finish it to keep your streak going.`)));
     m.append(bar(`Unit ${Core.UNO} › ${s.id} › Video`), tocBtn(), el('div', { class: 'lesson' }, lessonMain, side));
+    if (Core.IS_ESL && (s.vocab || []).length) m.append(wordPractice(s, st));   // English: write, use and ask with the lesson's new words
     if (s.read) m.append(sciRead(s, vs));   // under the video and its chapters, transcript, words and notes
     const drawSide = () => {
       tabsBox.innerHTML = ''; [['chapters', 'Chapters'], ['transcript', 'Transcript'], ['words', '⭐ Words'], ['notes', 'My notes']].forEach(([k, t]) => tabsBox.append(el('button', { type: 'button', role: 'tab', 'aria-selected': String(UI.side === k), class: UI.side === k ? 'on' : '', onclick: () => { UI.side = k; drawSide(); } }, t)));
@@ -882,6 +883,61 @@
     QE.practice(q, host, { rec, seed: st.id, nested: true, free: true, save: () => Core.persist(), onDone: () => { Core.persist(); after && after(); } });
     if (rec.done && after) after(); };
   // Science and Maths: the lesson to read under its video (s.read, or a Maths lesson, v4 blocks with live "Your turn" questions), then the lesson document (PDF)
+  // English lessons: practise each new word under the video – write it from its meaning, complete a sentence from the lesson's text,
+  // then write your own sentence and your own question with it (content, grammar and punctuation are checked separately)
+  function wordPractice(s, st) {
+    const words = s.vocab, low = x => String(x).toLowerCase().trim(), stem = w => low(w).slice(0, Math.max(3, low(w).length - 2));
+    const text = []; (s.read || []).filter(b => !/new words/i.test(b.t || '')).forEach(b => (b.p || []).forEach(x => { if (typeof x === 'string' && !/ – /.test(x)) text.push(...x.replace(/\*\*/g, '').split(/(?<=[.!?])\s+/)); }));   // the lesson's own text, not its word list
+    const rx = w => new RegExp('\\b' + low(w).split(' ').map(p => stem(p).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "[a-z']*").join('\\s+') + '\\b', 'i');   // the word in any form: hibernate, hibernates, hibernating
+    const inText = w => text.find(x => rx(w).test(x) && x.split(' ').length > 3);
+    const has = (x, w) => low(w).split(' ').every(p => low(x).split(/[^a-z']+/).some(t => t.startsWith(stem(p))));
+    st.wp = st.wp || {}; const done = new Set(st.wp[s.id] || []); let i = 0;
+    const box = el('section', { class: 'card wpract', id: 'wordPractice', style: 'padding:18px 20px;margin-top:16px' });
+    const mark = (ok, t) => el('li', { class: ok ? 'ok' : 'no', style: 'color:' + (ok ? '#1F9D61' : '#B4532A') }, (ok ? '✓ ' : '✗ ') + t);
+    const field = (ph, label) => { const inp = el('input', { type: 'text', placeholder: ph, 'aria-label': label, autocomplete: 'off', spellcheck: 'false', style: 'width:100%;font-size:17px;padding:10px 12px;border-radius:10px;border:2px solid #D7DEE8' }); return inp; };
+    const draw = () => {
+      const v = words[i]; box.innerHTML = '';
+      box.append(el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap' },
+        el('h3', { style: 'margin:0' }, '✍️ Practise the new words'), el('span', { class: 'muted' }, `Word ${i + 1} of ${words.length} · ${done.size} done`)));
+      // 1. write the word from its meaning
+      const w1 = field('Type the word', 'Type the word'), f1 = el('ul', { style: 'margin:6px 0 0;padding-left:18px' }); let tries = 0;
+      const s1 = el('div', { style: 'margin-top:14px' }, el('b', {}, '1. Which word means this? Listen, then write it.'),
+        el('p', { style: 'margin:6px 0;font-size:18px' }, el('span', { style: 'font-size:30px;margin-right:8px' }, v.emoji || '📝'), '“' + v.def + '”',
+          el('button', { type: 'button', class: 'btn small ghost', style: 'margin-left:8px', onclick: () => Words.say(v) }, '🔊 Listen')), w1,
+        el('button', { type: 'button', class: 'btn small primary', style: 'margin-top:8px', onclick: () => { tries++; f1.innerHTML = '';
+          const ok = low(w1.value) === low(v.w); f1.append(mark(ok, ok ? 'Correct spelling!' : tries < 2 ? 'Not yet – listen again and check each letter.' : `It starts with “${v.w[0]}” and has ${v.w.length} letters.`));
+          if (!ok && tries >= 3) f1.append(el('li', {}, 'The word is: ', el('b', {}, v.w), '. Type it once more to remember it.')); } }, 'Check'), f1);
+      box.append(s1);
+      // 2. the word in a sentence from the lesson
+      const ex = inText(v.w);
+      if (ex) { const form = ex.match(rx(v.w))[0], gap = ex.replace(form, '_____');
+        const w2 = field('Missing word', 'Missing word'), f2 = el('ul', { style: 'margin:6px 0 0;padding-left:18px' });
+        box.append(el('div', { style: 'margin-top:16px' }, el('b', {}, '2. Complete the sentence from the lesson.'), el('p', { style: 'margin:6px 0;font-size:17px' }, gap), w2,
+          el('button', { type: 'button', class: 'btn small primary', style: 'margin-top:8px', onclick: () => { f2.innerHTML = ''; const ok = low(w2.value) === low(form); f2.append(mark(ok, ok ? 'Yes! ' + ex : low(w2.value).startsWith(stem(v.w)) ? `Right word – now check its ending: the sentence needs “${form.slice(0, stem(v.w).length)}…”.` : 'Read the sentence again. Which new word fits?')); } }, 'Check'), f2)); }
+      // 3. your own sentence and your own question
+      const w3 = field(`Write a sentence with “${v.w}”`, 'My sentence'), w4 = field(`Write a question with “${v.w}”`, 'My question'), f3 = el('ul', { style: 'margin:6px 0 0;padding-left:18px' });
+      const QW = /^(what|where|when|why|who|whose|which|how|do|does|did|is|are|was|were|can|could|will|would|should|have|has|had)\b/i;
+      box.append(el('div', { style: 'margin-top:16px' }, el('b', {}, `3. Use “${v.w}” yourself.`), el('p', { class: 'muted', style: 'margin:4px 0 8px' }, 'Write one sentence and one question about your own life or the lesson.'),
+        w3, el('div', { style: 'height:8px' }), w4,
+        el('button', { type: 'button', class: 'btn small primary', style: 'margin-top:8px', onclick: () => {
+          f3.innerHTML = ''; const a = w3.value.trim(), q = w4.value.trim();
+          const okA = [has(a, v.w), a.split(/\s+/).length >= 4, /^[A-Z]/.test(a) && /[.!]$/.test(a)];
+          const okQ = [has(q, v.w), q.split(/\s+/).length >= 4, /^[A-Z]/.test(q) && /\?$/.test(q), QW.test(q)];
+          f3.append(el('li', { style: 'list-style:none;margin-left:-18px;font-weight:700' }, 'Your sentence'),
+            mark(okA[0], okA[0] ? `Content: you used “${v.w}”.` : `Content: use the word “${v.w}”.`), mark(okA[1], okA[1] ? 'Length: a full sentence.' : 'Length: write at least 4 words.'),
+            mark(okA[2], okA[2] ? 'Punctuation: capital letter and full stop.' : 'Punctuation: start with a capital letter and end with a full stop.'),
+            el('li', { style: 'list-style:none;margin-left:-18px;font-weight:700;margin-top:6px' }, 'Your question'),
+            mark(okQ[0], okQ[0] ? `Content: you used “${v.w}”.` : `Content: use the word “${v.w}”.`), mark(okQ[3], okQ[3] ? 'Grammar: it starts like a question.' : 'Grammar: start with a question word (What, Where, How …) or a helping verb (Do, Is, Can …).'),
+            mark(okQ[2], okQ[2] ? 'Punctuation: capital letter and question mark.' : 'Punctuation: start with a capital letter and end with “?”.'));
+          if (okA.every(Boolean) && okQ.every(Boolean)) { done.add(v.w); st.wp[s.id] = [...done]; Core.persist(); f3.append(el('li', { style: 'list-style:none;margin-left:-18px;color:#1F9D61;font-weight:800;margin-top:6px' }, '⭐ Great work! This word is done.')); }
+          else if (ex) f3.append(el('li', { style: 'list-style:none;margin-left:-18px;margin-top:6px' }, el('span', { class: 'muted' }, 'Example from the lesson: '), ex));
+        } }, 'Check my sentences'), f3));
+      box.append(el('div', { class: 'btnrow', style: 'margin-top:14px' },
+        i > 0 ? el('button', { type: 'button', class: 'btn small', onclick: () => { i--; draw(); } }, '← Previous word') : null,
+        i < words.length - 1 ? el('button', { type: 'button', class: 'btn small gold', onclick: () => { i++; draw(); } }, 'Next word →') : el('span', { class: 'muted' }, 'That was the last word.')));
+    };
+    draw(); return box;
+  }
   function sciRead(s, vs) {
     vs.tries = vs.tries || {}; const live = liveTry(vs);
     return el('div', { class: 'lessonbody v4 sciread', id: 'sciRead' }, el('h2', { class: 'lex', style: 'margin:18px 0 0' }, '📘 Read the lesson'),
