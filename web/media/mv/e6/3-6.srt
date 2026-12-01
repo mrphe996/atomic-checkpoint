@@ -1,163 +1,223 @@
 1
-00:00:00,600 --> 00:00:02,530
+00:00:00,600 --> 00:00:02,520
 You are a shining star!
 
 2
-00:00:02,580 --> 00:00:03,210
+00:00:02,570 --> 00:00:03,200
 I'm Bao.
 
 3
-00:00:03,260 --> 00:00:04,590
+00:00:03,250 --> 00:00:04,570
 Stage 6 English.
 
 4
-00:00:04,640 --> 00:00:07,970
+00:00:04,620 --> 00:00:07,940
 Lesson 3.6: Biodome fact file.
 
 5
-00:00:08,020 --> 00:00:09,870
+00:00:07,990 --> 00:00:09,640
 ORANGUTAN.
 
 6
-00:00:09,920 --> 00:00:15,220
+00:00:09,690 --> 00:00:14,980
 Fact file: a short document with important facts about one subject.
 
 7
-00:00:15,270 --> 00:00:19,520
+00:00:15,030 --> 00:00:19,270
 Endangered: in danger of disappearing for ever.
 
 8
-00:00:19,570 --> 00:00:21,990
+00:00:19,320 --> 00:00:21,710
 Protect: to keep safe from harm.
 
 9
-00:00:22,040 --> 00:00:25,480
+00:00:21,760 --> 00:00:25,150
 Diet: the food an animal usually eats.
 
 10
-00:00:25,530 --> 00:00:28,680
+00:00:25,200 --> 00:00:28,520
 Lifespan: how long an animal usually lives.
 
 11
-00:00:28,730 --> 00:00:32,870
+00:00:28,570 --> 00:00:32,910
 Wildlife: animals and plants that live in nature.
 
 12
-00:00:32,920 --> 00:00:36,840
+00:00:32,960 --> 00:00:36,780
 Conservation: protecting animals, plants and nature.
 
 13
-00:00:36,890 --> 00:00:42,270
+00:00:36,830 --> 00:00:42,100
 Population: the number of animals of one kind living in a place.
 
 14
-00:00:42,320 --> 00:00:43,200
+00:00:42,150 --> 00:00:42,980
 Quick check.
 
 15
-00:00:43,250 --> 00:00:46,680
+00:00:43,030 --> 00:00:46,360
 Pause the video and choose.
 
 16
-00:00:46,730 --> 00:00:47,460
+00:00:46,410 --> 00:00:47,130
 Fact file!
 
 17
-00:00:47,510 --> 00:00:53,640
+00:00:47,180 --> 00:00:53,240
 Fact file means a short document with important facts about one subject.
 
 18
-00:00:53,690 --> 00:00:59,500
-Habitat: rainforests on the islands of Borneo and Sumatra, in Asia.
+00:00:53,290 --> 00:00:56,570
+Noor made a fact file about orangutans.
 
 19
-00:00:59,550 --> 00:01:07,100
-Use the present simple for facts, a relative clause to add detail, and because or so to explain.
+00:00:56,620 --> 00:00:59,450
+Orangutans are endangered animals.
 
 20
-00:01:07,150 --> 00:01:12,670
-For example: The orangutan is an ape which lives in rainforests.
+00:00:59,500 --> 00:01:03,060
+Rangers protect the forest from fires.
 
 21
-00:01:12,720 --> 00:01:17,250
-It is endangered because people cut down the trees.
+00:01:03,110 --> 00:01:06,370
+An orangutan's diet is mostly fruit.
 
 22
-00:01:17,300 --> 00:01:18,690
-Let's try together.
+00:01:06,420 --> 00:01:10,810
+The lifespan of an orangutan is about 40 years.
 
 23
-00:01:18,740 --> 00:01:26,100
-The orangutan is an ape blank lives in rainforests.
+00:01:10,860 --> 00:01:14,240
+The island is full of amazing wildlife.
 
 24
-00:01:26,150 --> 00:01:26,570
-Which!
+00:01:14,290 --> 00:01:17,960
+Conservation helps rare animals to survive.
 
 25
-00:01:26,620 --> 00:01:31,100
-The orangutan is an ape which lives in rainforests.
+00:01:18,010 --> 00:01:22,060
+The orangutan population is getting smaller.
 
 26
-00:01:31,150 --> 00:01:32,140
-And this one.
+00:01:22,110 --> 00:01:22,840
+Your turn.
 
 27
-00:01:32,190 --> 00:01:39,680
-It is endangered blank people cut down its forest.
+00:01:22,890 --> 00:01:31,940
+Pause the video and write your own sentence with lifespan.
 
 28
-00:01:39,730 --> 00:01:40,280
-Because!
+00:01:31,990 --> 00:01:33,540
+Here is one example.
 
 29
-00:01:40,330 --> 00:01:44,720
-It is endangered because people cut down its forest.
+00:01:33,590 --> 00:01:37,840
+The lifespan of an orangutan is about 40 years.
 
 30
-00:01:44,770 --> 00:01:49,450
-Leo writes: Borneo is the island which most orangutans live.
+00:01:37,890 --> 00:01:40,620
+Now write a question with lifespan.
 
 31
-00:01:49,500 --> 00:01:54,980
-Can you spot the mistake?
+00:01:40,670 --> 00:01:46,440
+Pause the video.
 
 32
-00:01:55,030 --> 00:01:56,060
-We need where.
+00:01:46,490 --> 00:01:50,160
+For example: What is the lifespan of a dog?
 
 33
-00:01:56,110 --> 00:02:00,340
-Borneo is the island where most orangutans live.
+00:01:50,210 --> 00:01:55,880
+Habitat: rainforests on the islands of Borneo and Sumatra, in Asia.
 
 34
-00:02:00,390 --> 00:02:03,520
-Now think about The orangutan fact file.
-
-35
-00:02:03,570 --> 00:02:07,070
-Pause the video and choose.
-
-36
-00:02:07,120 --> 00:02:09,890
-In rainforests on Borneo and Sumatra!
-
-37
-00:02:09,940 --> 00:02:14,170
-Rainforests on the islands of Borneo and Sumatra.
-
-38
-00:02:14,220 --> 00:02:15,330
-Let's remember.
-
-39
-00:02:15,380 --> 00:02:23,280
+00:01:55,930 --> 00:02:03,300
 Use the present simple for facts, a relative clause to add detail, and because or so to explain.
 
-40
-00:02:23,330 --> 00:02:28,690
+35
+00:02:03,350 --> 00:02:08,890
 For example: The orangutan is an ape which lives in rainforests.
 
+36
+00:02:08,940 --> 00:02:13,160
+It is endangered because people cut down the trees.
+
+37
+00:02:13,210 --> 00:02:14,590
+Let's try together.
+
+38
+00:02:14,640 --> 00:02:21,980
+The orangutan is an ape blank lives in rainforests.
+
+39
+00:02:22,030 --> 00:02:22,440
+Which!
+
+40
+00:02:22,490 --> 00:02:26,890
+The orangutan is an ape which lives in rainforests.
+
 41
-00:02:28,740 --> 00:02:34,950
+00:02:26,940 --> 00:02:27,900
+And this one.
+
+42
+00:02:27,950 --> 00:02:35,330
+It is endangered blank people cut down its forest.
+
+43
+00:02:35,380 --> 00:02:35,960
+Because!
+
+44
+00:02:36,010 --> 00:02:40,620
+It is endangered because people cut down its forest.
+
+45
+00:02:40,670 --> 00:02:45,240
+Leo writes: Borneo is the island which most orangutans live.
+
+46
+00:02:45,290 --> 00:02:50,710
+Can you spot the mistake?
+
+47
+00:02:50,760 --> 00:02:51,810
+We need where.
+
+48
+00:02:51,860 --> 00:02:56,100
+Borneo is the island where most orangutans live.
+
+49
+00:02:56,150 --> 00:02:59,200
+Now think about The orangutan fact file.
+
+50
+00:02:59,250 --> 00:03:02,700
+Pause the video and choose.
+
+51
+00:03:02,750 --> 00:03:05,550
+In rainforests on Borneo and Sumatra!
+
+52
+00:03:05,600 --> 00:03:09,870
+Rainforests on the islands of Borneo and Sumatra.
+
+53
+00:03:09,920 --> 00:03:11,010
+Let's remember.
+
+54
+00:03:11,060 --> 00:03:18,840
+Use the present simple for facts, a relative clause to add detail, and because or so to explain.
+
+55
+00:03:18,890 --> 00:03:24,330
+For example: The orangutan is an ape which lives in rainforests.
+
+56
+00:03:24,380 --> 00:03:30,830
 Well done, shining star! Now practise lesson 3.6 on Camday.

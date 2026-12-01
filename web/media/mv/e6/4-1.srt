@@ -1,203 +1,263 @@
 1
-00:00:00,600 --> 00:00:02,540
+00:00:00,600 --> 00:00:02,520
 You are a shining star!
 
 2
-00:00:02,590 --> 00:00:03,240
+00:00:02,570 --> 00:00:03,200
 I'm Bao.
 
 3
-00:00:03,290 --> 00:00:04,620
+00:00:03,250 --> 00:00:04,570
 Stage 6 English.
 
 4
-00:00:04,670 --> 00:00:07,770
+00:00:04,620 --> 00:00:07,670
 Lesson 4.1: Gadgets and us.
 
 5
-00:00:07,820 --> 00:00:14,250
+00:00:07,720 --> 00:00:14,020
 On the thirty-ninth floor of the Tech Tower is a small museum of old gadgets.
 
 6
-00:00:14,300 --> 00:00:17,320
+00:00:14,070 --> 00:00:17,100
 Gadget: a small, useful machine or tool.
 
 7
-00:00:17,370 --> 00:00:21,010
+00:00:17,150 --> 00:00:20,810
 Device: a machine made for a special job.
 
 8
-00:00:21,060 --> 00:00:24,360
+00:00:20,860 --> 00:00:24,070
 Charge: to put electricity into a battery.
 
 9
-00:00:24,410 --> 00:00:29,690
+00:00:24,120 --> 00:00:29,280
 Battery: a small object that gives electricity to a machine.
 
 10
-00:00:29,740 --> 00:00:33,800
+00:00:29,330 --> 00:00:33,270
 Screen: the flat part of a device that shows pictures.
 
 11
-00:00:33,850 --> 00:00:38,530
+00:00:33,320 --> 00:00:37,900
 Advantage: something that makes a thing good or useful.
 
 12
-00:00:38,580 --> 00:00:42,600
+00:00:37,950 --> 00:00:42,040
 Disadvantage: something that makes a thing less good.
 
 13
-00:00:42,650 --> 00:00:47,370
+00:00:42,090 --> 00:00:46,890
 Headphones: a device you wear over your ears to listen.
 
 14
-00:00:47,420 --> 00:00:48,300
+00:00:46,940 --> 00:00:47,820
 Quick check.
 
 15
-00:00:48,350 --> 00:00:51,790
+00:00:47,870 --> 00:00:51,330
 Pause the video and choose.
 
 16
-00:00:51,840 --> 00:00:52,290
+00:00:51,380 --> 00:00:51,870
 Gadget!
 
 17
-00:00:52,340 --> 00:00:56,090
+00:00:51,920 --> 00:00:55,930
 Gadget means a small, useful machine or tool.
 
 18
-00:00:56,140 --> 00:01:00,500
-THE PORTABLE CASSETTE PLAYER (1979).
+00:00:55,980 --> 00:00:58,410
+A phone is a useful gadget.
 
 19
-00:01:00,550 --> 00:01:05,910
-People could listen to music while walking for the first time.
+00:00:58,460 --> 00:01:01,590
+This small device can play music.
 
 20
-00:01:05,960 --> 00:01:10,480
-Disadvantage: you could carry only one or two tapes.
+00:01:01,640 --> 00:01:04,500
+I charge my tablet every night.
 
 21
-00:01:10,530 --> 00:01:12,590
-Use One advantage is that...
+00:01:04,550 --> 00:01:07,520
+The battery in the torch is empty.
 
 22
-00:01:12,640 --> 00:01:15,010
-Or The best thing about it is...
+00:01:07,570 --> 00:01:10,330
+The screen is too bright at night.
 
 23
-00:01:15,060 --> 00:01:17,270
-Or One disadvantage is that...
+00:01:10,380 --> 00:01:14,150
+One advantage of a bike is that it is cheap.
 
 24
-00:01:17,320 --> 00:01:19,710
-Or The problem is that...
+00:01:14,200 --> 00:01:17,530
+A disadvantage of the old player was its size.
 
 25
-00:01:19,760 --> 00:01:24,100
-Use it lets me plus verb and I can use it to plus verb.
+00:01:17,580 --> 00:01:21,190
+Leo listens to music with his headphones.
 
 26
-00:01:24,150 --> 00:01:28,230
-For example: One advantage is that it is light.
+00:01:21,240 --> 00:01:21,940
+Your turn.
 
 27
-00:01:28,280 --> 00:01:30,860
-I can use it to take photos.
+00:01:21,990 --> 00:01:30,650
+Pause the video and write your own sentence with screen.
 
 28
-00:01:30,910 --> 00:01:34,650
-The problem is that the battery runs out.
+00:01:30,700 --> 00:01:32,120
+Here is one example.
 
 29
-00:01:34,700 --> 00:01:36,120
-Let's try together.
+00:01:32,170 --> 00:01:35,160
+The screen is too bright at night.
 
 30
-00:01:36,170 --> 00:01:42,920
-One advantage blank that it is very light.
+00:01:35,210 --> 00:01:37,790
+Now write a question with screen.
 
 31
-00:01:42,970 --> 00:01:43,150
-Is!
+00:01:37,840 --> 00:01:43,610
+Pause the video.
 
 32
-00:01:43,200 --> 00:01:46,690
-One advantage is that it is very light.
+00:01:43,660 --> 00:01:47,520
+For example: How big is your phone's screen?
 
 33
-00:01:46,740 --> 00:01:47,630
-And this one.
+00:01:47,570 --> 00:01:51,810
+THE PORTABLE CASSETTE PLAYER (1979).
 
 34
-00:01:47,680 --> 00:01:53,440
-I can use it blank take photos.
+00:01:51,860 --> 00:01:55,950
+People could listen to music while walking for the first time.
 
 35
-00:01:53,490 --> 00:01:53,670
-To!
+00:01:56,000 --> 00:02:00,390
+Disadvantage: you could carry only one or two tapes.
 
 36
-00:01:53,720 --> 00:01:56,380
-I can use it to take photos.
-
-37
-00:01:56,430 --> 00:02:01,140
-Noor writes: The problem is what the battery runs out quickly.
-
-38
-00:02:01,190 --> 00:02:06,610
-Can you spot the mistake?
-
-39
-00:02:06,660 --> 00:02:07,510
-We need that.
-
-40
-00:02:07,560 --> 00:02:11,440
-The problem is that the battery runs out quickly.
-
-41
-00:02:11,490 --> 00:02:14,060
-Now think about The gadget museum.
-
-42
-00:02:14,110 --> 00:02:17,530
-Pause the video and choose.
-
-43
-00:02:17,580 --> 00:02:19,790
-Listen to music while walking!
-
-44
-00:02:19,840 --> 00:02:23,570
-People could listen to music while walking.
-
-45
-00:02:23,620 --> 00:02:24,670
-Let's remember.
-
-46
-00:02:24,720 --> 00:02:26,730
+00:02:00,440 --> 00:02:02,470
 Use One advantage is that...
 
-47
-00:02:26,780 --> 00:02:29,080
+37
+00:02:02,520 --> 00:02:04,840
 Or The best thing about it is...
 
-48
-00:02:29,130 --> 00:02:31,280
+38
+00:02:04,890 --> 00:02:07,070
 Or One disadvantage is that...
 
-49
-00:02:31,330 --> 00:02:33,670
+39
+00:02:07,120 --> 00:02:09,470
 Or The problem is that...
 
-50
-00:02:33,720 --> 00:02:37,910
+40
+00:02:09,520 --> 00:02:13,800
+Use it lets me plus verb and I can use it to plus verb.
+
+41
+00:02:13,850 --> 00:02:17,690
 For example: One advantage is that it is light.
 
+42
+00:02:17,740 --> 00:02:20,030
+I can use it to take photos.
+
+43
+00:02:20,080 --> 00:02:23,340
+The problem is that the battery runs out.
+
+44
+00:02:23,390 --> 00:02:24,800
+Let's try together.
+
+45
+00:02:24,850 --> 00:02:31,580
+One advantage blank that it is very light.
+
+46
+00:02:31,630 --> 00:02:31,810
+Is!
+
+47
+00:02:31,860 --> 00:02:35,310
+One advantage is that it is very light.
+
+48
+00:02:35,360 --> 00:02:36,280
+And this one.
+
+49
+00:02:36,330 --> 00:02:42,140
+I can use it blank take photos.
+
+50
+00:02:42,190 --> 00:02:42,350
+To!
+
 51
-00:02:37,960 --> 00:02:44,350
+00:02:42,400 --> 00:02:44,920
+I can use it to take photos.
+
+52
+00:02:44,970 --> 00:02:49,120
+Noor writes: The problem is what the battery runs out quickly.
+
+53
+00:02:49,170 --> 00:02:54,360
+Can you spot the mistake?
+
+54
+00:02:54,410 --> 00:02:55,300
+We need that.
+
+55
+00:02:55,350 --> 00:02:59,380
+The problem is that the battery runs out quickly.
+
+56
+00:02:59,430 --> 00:03:01,980
+Now think about The gadget museum.
+
+57
+00:03:02,030 --> 00:03:05,450
+Pause the video and choose.
+
+58
+00:03:05,500 --> 00:03:07,700
+Listen to music while walking!
+
+59
+00:03:07,750 --> 00:03:11,470
+People could listen to music while walking.
+
+60
+00:03:11,520 --> 00:03:12,580
+Let's remember.
+
+61
+00:03:12,630 --> 00:03:14,650
+Use One advantage is that...
+
+62
+00:03:14,700 --> 00:03:17,020
+Or The best thing about it is...
+
+63
+00:03:17,070 --> 00:03:19,240
+Or One disadvantage is that...
+
+64
+00:03:19,290 --> 00:03:21,650
+Or The problem is that...
+
+65
+00:03:21,700 --> 00:03:25,860
+For example: One advantage is that it is light.
+
+66
+00:03:25,910 --> 00:03:32,390
 Well done, shining star! Now practise lesson 4.1 on Camday.

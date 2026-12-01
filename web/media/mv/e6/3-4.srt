@@ -1,179 +1,239 @@
 1
-00:00:00,600 --> 00:00:02,600
+00:00:00,600 --> 00:00:02,540
 You are a shining star!
 
 2
-00:00:02,650 --> 00:00:03,320
+00:00:02,590 --> 00:00:03,240
 I'm Bao.
 
 3
-00:00:03,370 --> 00:00:04,750
+00:00:03,290 --> 00:00:04,620
 Stage 6 English.
 
 4
-00:00:04,800 --> 00:00:07,780
+00:00:04,670 --> 00:00:07,590
 Lesson 3.4: Animal types.
 
 5
-00:00:07,830 --> 00:00:11,330
+00:00:07,640 --> 00:00:11,120
 REPTILES, the cold-blooded survivors.
 
 6
-00:00:11,380 --> 00:00:15,060
+00:00:11,170 --> 00:00:14,910
 Mammal: an animal that feeds its babies with milk.
 
 7
-00:00:15,110 --> 00:00:20,760
+00:00:14,960 --> 00:00:20,700
 Reptile: an animal with dry, scaly skin that lays eggs, like a snake.
 
 8
-00:00:20,810 --> 00:00:25,890
+00:00:20,750 --> 00:00:25,800
 Amphibian: an animal that lives in water and on land, like a frog.
 
 9
-00:00:25,940 --> 00:00:29,780
+00:00:25,850 --> 00:00:29,670
 Invertebrate: an animal without a backbone.
 
 10
-00:00:29,830 --> 00:00:34,100
+00:00:29,720 --> 00:00:33,930
 Scales: small hard plates that cover fish and reptiles.
 
 11
-00:00:34,150 --> 00:00:40,380
+00:00:33,980 --> 00:00:40,140
 Cold-blooded: having a body that is as warm or cold as the air around it.
 
 12
-00:00:40,430 --> 00:00:43,490
+00:00:40,190 --> 00:00:43,080
 Lay eggs: to produce eggs from the body.
 
 13
-00:00:43,540 --> 00:00:48,400
+00:00:43,130 --> 00:00:47,750
 Backbone: the line of bones down the middle of the back.
 
 14
-00:00:48,450 --> 00:00:49,300
+00:00:47,800 --> 00:00:48,680
 Quick check.
 
 15
-00:00:49,350 --> 00:00:52,730
+00:00:48,730 --> 00:00:52,190
 Pause the video and choose.
 
 16
-00:00:52,780 --> 00:00:53,260
+00:00:52,240 --> 00:00:52,710
 Mammal!
 
 17
-00:00:53,310 --> 00:00:57,990
+00:00:52,760 --> 00:00:57,360
 Mammal means an animal that feeds its babies with milk.
 
 18
-00:00:58,040 --> 00:01:02,210
-Reptiles live on every continent except Antarctica.
+00:00:57,410 --> 00:01:00,200
+A whale is a mammal, not a fish.
 
 19
-00:01:02,260 --> 00:01:04,610
-Keep sentences short.
+00:01:00,250 --> 00:01:03,600
+A snake is a reptile with dry, scaly skin.
 
 20
-00:01:04,660 --> 00:01:07,020
-Use key words and numbers.
+00:01:03,650 --> 00:01:05,910
+A frog is an amphibian.
 
 21
-00:01:07,070 --> 00:01:10,380
-Start with the most important fact.
+00:01:05,960 --> 00:01:10,330
+A worm is an invertebrate because it has no backbone.
 
 22
-00:01:10,430 --> 00:01:13,480
-Join two short facts with and or but.
+00:01:10,380 --> 00:01:14,440
+The crocodile's back is covered in hard scales.
 
 23
-00:01:13,530 --> 00:01:17,190
-For example: Reptiles are cold-blooded.
+00:01:14,490 --> 00:01:18,700
+Lizards are cold-blooded, so they lie in the sun.
 
 24
-00:01:17,240 --> 00:01:21,300
-Most reptiles lay eggs, but some have live young.
+00:01:18,750 --> 00:01:21,060
+Turtles lay eggs in the sand.
 
 25
-00:01:21,350 --> 00:01:25,090
-There are more than 10,000 kinds.
+00:01:21,110 --> 00:01:24,960
+Fish, birds and mammals all have a backbone.
 
 26
-00:01:25,140 --> 00:01:26,610
-Let's try together.
+00:01:25,010 --> 00:01:25,710
+Your turn.
 
 27
-00:01:26,660 --> 00:01:32,640
-Reptiles blank dry, scaly skin.
+00:01:25,760 --> 00:01:34,450
+Pause the video and write your own sentence with scales.
 
 28
-00:01:32,690 --> 00:01:33,050
-Have!
+00:01:34,500 --> 00:01:35,850
+Here is one example.
 
 29
-00:01:33,100 --> 00:01:36,020
-Reptiles have dry, scaly skin.
+00:01:35,900 --> 00:01:39,700
+The crocodile's back is covered in hard scales.
 
 30
-00:01:36,070 --> 00:01:36,950
-And this one.
+00:01:39,750 --> 00:01:41,940
+Now write a question with scales.
 
 31
-00:01:37,000 --> 00:01:43,070
-Most amphibians blank eggs in water.
+00:01:41,990 --> 00:01:47,570
+Pause the video.
 
 32
-00:01:43,120 --> 00:01:43,400
-Lay!
+00:01:47,620 --> 00:01:51,220
+For example: Which animals have scales?
 
 33
-00:01:43,450 --> 00:01:46,730
-Most amphibians lay eggs in water.
+00:01:51,270 --> 00:01:55,770
+Reptiles live on every continent except Antarctica.
 
 34
-00:01:46,780 --> 00:01:50,690
-Leo writes: A whale is a mammal, so it lives in the sea.
-
-35
-00:01:50,740 --> 00:01:56,010
-Can you spot the mistake?
-
-36
-00:01:56,060 --> 00:01:56,840
-We need but.
-
-37
-00:01:56,890 --> 00:02:00,540
-A whale is a mammal, but it lives in the sea.
-
-38
-00:02:00,590 --> 00:02:03,040
-Now think about Meet the reptiles.
-
-39
-00:02:03,090 --> 00:02:06,420
-Pause the video and choose.
-
-40
-00:02:06,470 --> 00:02:07,340
-Antarctica!
-
-41
-00:02:07,390 --> 00:02:10,740
-Every continent except Antarctica.
-
-42
-00:02:10,790 --> 00:02:11,880
-Let's remember.
-
-43
-00:02:11,930 --> 00:02:14,030
+00:01:55,820 --> 00:01:58,040
 Keep sentences short.
 
-44
-00:02:14,080 --> 00:02:17,510
+35
+00:01:58,090 --> 00:02:00,500
+Use key words and numbers.
+
+36
+00:02:00,550 --> 00:02:03,860
+Start with the most important fact.
+
+37
+00:02:03,910 --> 00:02:07,190
+Join two short facts with and or but.
+
+38
+00:02:07,240 --> 00:02:10,840
 For example: Reptiles are cold-blooded.
 
+39
+00:02:10,890 --> 00:02:15,070
+Most reptiles lay eggs, but some have live young.
+
+40
+00:02:15,120 --> 00:02:19,210
+There are more than 10,000 kinds.
+
+41
+00:02:19,260 --> 00:02:20,740
+Let's try together.
+
+42
+00:02:20,790 --> 00:02:26,770
+Reptiles blank dry, scaly skin.
+
+43
+00:02:26,820 --> 00:02:27,170
+Have!
+
+44
+00:02:27,220 --> 00:02:30,090
+Reptiles have dry, scaly skin.
+
 45
-00:02:17,560 --> 00:02:23,990
+00:02:30,140 --> 00:02:31,110
+And this one.
+
+46
+00:02:31,160 --> 00:02:37,490
+Most amphibians blank eggs in water.
+
+47
+00:02:37,540 --> 00:02:37,810
+Lay!
+
+48
+00:02:37,860 --> 00:02:41,060
+Most amphibians lay eggs in water.
+
+49
+00:02:41,110 --> 00:02:44,810
+Leo writes: A whale is a mammal, so it lives in the sea.
+
+50
+00:02:44,860 --> 00:02:50,040
+Can you spot the mistake?
+
+51
+00:02:50,090 --> 00:02:50,900
+We need but.
+
+52
+00:02:50,950 --> 00:02:54,680
+A whale is a mammal, but it lives in the sea.
+
+53
+00:02:54,730 --> 00:02:57,310
+Now think about Meet the reptiles.
+
+54
+00:02:57,360 --> 00:03:00,800
+Pause the video and choose.
+
+55
+00:03:00,850 --> 00:03:01,720
+Antarctica!
+
+56
+00:03:01,770 --> 00:03:05,090
+Every continent except Antarctica.
+
+57
+00:03:05,140 --> 00:03:06,250
+Let's remember.
+
+58
+00:03:06,300 --> 00:03:08,420
+Keep sentences short.
+
+59
+00:03:08,470 --> 00:03:12,110
+For example: Reptiles are cold-blooded.
+
+60
+00:03:12,160 --> 00:03:18,510
 Well done, shining star! Now practise lesson 3.4 on Camday.

@@ -155130,749 +155130,21 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "3.3": {
-   "src": "media/mv/e6/3-3.mp4",
+   "src": "media/mv/e6/3-3.mp4?v=10750263",
    "poster": "media/mv/e6/3-3_poster.jpg",
    "srt": "media/mv/e6/3-3.srt",
-   "dur": 165.88,
+   "dur": 216.68,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.52,
-     "I'm Bao."
-    ],
-    [
-     3.19,
-     "Stage 6 English."
-    ],
-    [
-     4.52,
-     "Lesson 3.3: Plants that eat insects."
-    ],
-    [
-     8.33,
-     "The Biodome greenhouse has two more carnivorous plants, each with a fact card."
-    ],
-    [
-     15.01,
-     "Carnivorous: eating meat or insects."
-    ],
-    [
-     17.85,
-     "Trap: something that catches an animal."
-    ],
-    [
-     21.47,
-     "Sticky: covered with something that holds on, like glue."
-    ],
-    [
-     25.94,
-     "Nectar: the sweet liquid in flowers."
-    ],
-    [
-     29.36,
-     "Lid: a cover on the top of a container."
-    ],
-    [
-     32.15,
-     "Slippery: difficult to hold or stand on because it is smooth or wet."
-    ],
-    [
-     37.57,
-     "Digest: to break down food so it can be used."
-    ],
-    [
-     40.93,
-     "Swamp: wet, soft land with a lot of water."
-    ],
-    [
-     44.62,
-     "Quick check."
-    ],
-    [
-     45.49,
-     "Pause the video and choose."
-    ],
-    [
-     48.85,
-     "Carnivorous!"
-    ],
-    [
-     49.84,
-     "Carnivorous means eating meat or insects."
-    ],
-    [
-     53.77,
-     "SUNDEW."
-    ],
-    [
-     55.54,
-     "Where does it grow?"
-    ],
-    [
-     57.85,
-     "In wet, sunny places."
-    ],
-    [
-     60.06,
-     "How does it trap insects?"
-    ],
-    [
-     62.52,
-     "Its leaves are covered with tiny hairs."
-    ],
-    [
-     66.14,
-     "Each hair has a drop of sticky liquid that shines like dew."
-    ],
-    [
-     71.16,
-     "An insect lands, gets stuck, and the leaf slowly curls around it."
-    ],
-    [
-     76.45,
-     "Question word plus do or does or did plus subject plus verb, or question word plus be plus subject."
-    ],
-    [
-     84.48,
-     "If the question word is the subject, there is no do."
-    ],
-    [
-     88.94,
-     "For example: Where does the pitcher plant grow?"
-    ],
-    [
-     92.94,
-     "Why do plants eat insects?"
-    ],
-    [
-     95.58,
-     "What happens to the insect?"
-    ],
-    [
-     98.28,
-     "Let's try together."
-    ],
-    [
-     99.77,
-     "Where blank the pitcher plant grow?"
-    ],
-    [
-     106.06,
-     "Does!"
-    ],
-    [
-     106.45,
-     "Where does the pitcher plant grow?"
-    ],
-    [
-     109.6,
-     "And this one."
-    ],
-    [
-     110.56,
-     "Why blank these plants need insects?"
-    ],
-    [
-     116.78,
-     "Do!"
-    ],
-    [
-     117.02,
-     "Why do these plants need insects?"
-    ],
-    [
-     120.15,
-     "Leo writes: What does happen it to the insect inside the trap?"
-    ],
-    [
-     124.82,
-     "Can you spot the mistake?"
-    ],
-    [
-     130.25,
-     "We need happens."
-    ],
-    [
-     131.42,
-     "What happens to the insect inside the trap?"
-    ],
-    [
-     135.13,
-     "Now think about The sundew and the flytrap."
-    ],
-    [
-     138.59,
-     "Pause the video and choose."
-    ],
-    [
-     142.17,
-     "In wet, sunny places!"
-    ],
-    [
-     143.86,
-     "In wet, sunny places."
-    ],
-    [
-     146.09,
-     "Let's remember."
-    ],
-    [
-     147.22,
-     "Question word plus do or does or did plus subject plus verb, or question word plus be plus subject."
-    ],
-    [
-     155.22,
-     "For example: Where does the pitcher plant grow?"
-    ],
-    [
-     159.4,
-     "Well done, shining star! Now practise lesson 3.3 on Camday."
-    ]
-   ],
-   "times": {
-    "3.3-k1": 47.8,
-    "3.3-k2": 141.12
-   },
-   "chapters": [
-    [
-     8.08,
-     "The sundew and the flytrap"
-    ],
-    [
-     14.77,
-     "New words"
-    ],
-    [
-     29.11,
-     "More new words"
-    ],
-    [
-     44.37,
-     "Quick check"
-    ],
-    [
-     53.52,
-     "Read along: The sundew and the flytrap"
-    ],
-    [
-     65.89,
-     "Read along: The sundew and the flytrap"
-    ],
-    [
-     76.2,
-     "Wh- questions"
-    ],
-    [
-     98.03,
-     "Together"
-    ],
-    [
-     119.9,
-     "Spot the mistake"
-    ],
-    [
-     134.88,
-     "Your turn"
-    ],
-    [
-     145.84,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "3.4": {
-   "src": "media/mv/e6/3-4.mp4",
-   "poster": "media/mv/e6/3-4_poster.jpg",
-   "srt": "media/mv/e6/3-4.srt",
-   "dur": 144.04,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.65,
-     "I'm Bao."
-    ],
-    [
-     3.37,
-     "Stage 6 English."
-    ],
-    [
-     4.8,
-     "Lesson 3.4: Animal types."
-    ],
-    [
-     7.83,
-     "REPTILES, the cold-blooded survivors."
-    ],
-    [
-     11.38,
-     "Mammal: an animal that feeds its babies with milk."
-    ],
-    [
-     15.11,
-     "Reptile: an animal with dry, scaly skin that lays eggs, like a snake."
-    ],
-    [
-     20.81,
-     "Amphibian: an animal that lives in water and on land, like a frog."
-    ],
-    [
-     25.94,
-     "Invertebrate: an animal without a backbone."
-    ],
-    [
-     29.83,
-     "Scales: small hard plates that cover fish and reptiles."
-    ],
-    [
-     34.15,
-     "Cold-blooded: having a body that is as warm or cold as the air around it."
-    ],
-    [
-     40.43,
-     "Lay eggs: to produce eggs from the body."
-    ],
-    [
-     43.54,
-     "Backbone: the line of bones down the middle of the back."
-    ],
-    [
-     48.45,
-     "Quick check."
-    ],
-    [
-     49.35,
-     "Pause the video and choose."
-    ],
-    [
-     52.78,
-     "Mammal!"
-    ],
-    [
-     53.31,
-     "Mammal means an animal that feeds its babies with milk."
-    ],
-    [
-     58.04,
-     "Reptiles live on every continent except Antarctica."
-    ],
-    [
-     62.26,
-     "Keep sentences short."
-    ],
-    [
-     64.66,
-     "Use key words and numbers."
-    ],
-    [
-     67.07,
-     "Start with the most important fact."
-    ],
-    [
-     70.43,
-     "Join two short facts with and or but."
-    ],
-    [
-     73.53,
-     "For example: Reptiles are cold-blooded."
-    ],
-    [
-     77.24,
-     "Most reptiles lay eggs, but some have live young."
-    ],
-    [
-     81.35,
-     "There are more than 10,000 kinds."
-    ],
-    [
-     85.14,
-     "Let's try together."
-    ],
-    [
-     86.66,
-     "Reptiles blank dry, scaly skin."
-    ],
-    [
-     92.69,
-     "Have!"
-    ],
-    [
-     93.1,
-     "Reptiles have dry, scaly skin."
-    ],
-    [
-     96.07,
-     "And this one."
-    ],
-    [
-     97.0,
-     "Most amphibians blank eggs in water."
-    ],
-    [
-     103.12,
-     "Lay!"
-    ],
-    [
-     103.45,
-     "Most amphibians lay eggs in water."
-    ],
-    [
-     106.78,
-     "Leo writes: A whale is a mammal, so it lives in the sea."
-    ],
-    [
-     110.74,
-     "Can you spot the mistake?"
-    ],
-    [
-     116.06,
-     "We need but."
-    ],
-    [
-     116.89,
-     "A whale is a mammal, but it lives in the sea."
-    ],
-    [
-     120.59,
-     "Now think about Meet the reptiles."
-    ],
-    [
-     123.09,
-     "Pause the video and choose."
-    ],
-    [
-     126.47,
-     "Antarctica!"
-    ],
-    [
-     127.39,
-     "Every continent except Antarctica."
-    ],
-    [
-     130.79,
-     "Let's remember."
-    ],
-    [
-     131.93,
-     "Keep sentences short."
-    ],
-    [
-     134.08,
-     "For example: Reptiles are cold-blooded."
-    ],
-    [
-     137.56,
-     "Well done, shining star! Now practise lesson 3.4 on Camday."
-    ]
-   ],
-   "times": {
-    "3.4-k1": 51.73,
-    "3.4-k2": 125.42
-   },
-   "chapters": [
-    [
-     7.58,
-     "Meet the reptiles"
-    ],
-    [
-     11.13,
-     "New words"
-    ],
-    [
-     29.58,
-     "More new words"
-    ],
-    [
-     48.2,
-     "Quick check"
-    ],
-    [
-     57.79,
-     "Read along: Meet the reptiles"
-    ],
-    [
-     62.01,
-     "Short, clear sentences for an infographic"
-    ],
-    [
-     81.1,
-     "Short, clear sentences for an infographic"
-    ],
-    [
-     84.89,
-     "Together"
-    ],
-    [
-     106.53,
-     "Spot the mistake"
-    ],
-    [
-     120.34,
-     "Your turn"
-    ],
-    [
-     130.54,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "3.5": {
-   "src": "media/mv/e6/3-5.mp4",
-   "poster": "media/mv/e6/3-5_poster.jpg",
-   "srt": "media/mv/e6/3-5.srt",
-   "dur": 171.16,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.58,
-     "I'm Bao."
-    ],
-    [
-     3.27,
-     "Stage 6 English."
-    ],
-    [
-     4.65,
-     "Lesson 3.5: The song in the sea."
-    ],
-    [
-     8.2,
-     "Mai's grandfather was a marine scientist, and his old boat was full of machines that listened to the sea."
-    ],
-    [
-     15.92,
-     "Mai liked one machine best: the hydrophone, a microphone that hung deep under the water."
-    ],
-    [
-     22.93,
-     "Pod: a group of whales or dolphins."
-    ],
-    [
-     25.56,
-     "Migrate: to travel to another place at a certain time of year."
-    ],
-    [
-     30.75,
-     "Marine: connected with the sea."
-    ],
-    [
-     33.16,
-     "Plankton: very small plants and animals that float in the sea."
-    ],
-    [
-     38.54,
-     "Frequency: how high or low a sound is."
-    ],
-    [
-     41.42,
-     "Lonely: sad because you are alone."
-    ],
-    [
-     44.55,
-     "Hydrophone: a microphone that records sounds under water."
-    ],
-    [
-     48.96,
-     "Herd: a large group of animals such as elephants or cows."
-    ],
-    [
-     53.92,
-     "Quick check."
-    ],
-    [
-     54.84,
-     "Pause the video and choose."
-    ],
-    [
-     58.31,
-     "Pod!"
-    ],
-    [
-     58.63,
-     "Pod means a group of whales or dolphins."
-    ],
-    [
-     62.44,
-     "Most nights the hydrophone heard the same things: the engines of ships, the clicks of a pod of dolphins, the crackle of a school of fish."
-    ],
-    [
-     73.31,
-     "But one night in October, Mai heard something new."
-    ],
-    [
-     77.47,
-     "It was a long, low song, lower than any whale she had ever heard."
-    ],
-    [
-     82.78,
-     "A collective noun is a word for a group: a pod of whales, a herd of elephants, a flock of birds, a swarm of bees, a school of fish, a litter of puppies."
-    ],
-    [
-     94.59,
-     "For example: A pod of dolphins swam past."
-    ],
-    [
-     98.3,
-     "A flock of birds flew over the sea."
-    ],
-    [
-     101.48,
-     "Let's try together."
-    ],
-    [
-     102.93,
-     "We saw a blank of whales near the boat."
-    ],
-    [
-     109.45,
-     "Pod!"
-    ],
-    [
-     109.74,
-     "We saw a pod of whales near the boat."
-    ],
-    [
-     113.06,
-     "And this one."
-    ],
-    [
-     114.04,
-     "A blank of bees flew out of the tree."
-    ],
-    [
-     120.37,
-     "Swarm!"
-    ],
-    [
-     120.84,
-     "A swarm of bees flew out of the tree."
-    ],
-    [
-     124.24,
-     "Leo writes: A herd of fish swam under the boat."
-    ],
-    [
-     127.73,
-     "Can you spot the mistake?"
-    ],
-    [
-     133.14,
-     "We need school."
-    ],
-    [
-     134.27,
-     "A school of fish swam under the boat."
-    ],
-    [
-     137.6,
-     "Now think about The song in the sea."
-    ],
-    [
-     140.13,
-     "Pause the video and choose."
-    ],
-    [
-     143.43,
-     "A marine scientist!"
-    ],
-    [
-     144.81,
-     "Mai's grandfather was a marine scientist."
-    ],
-    [
-     148.34,
-     "Let's remember."
-    ],
-    [
-     149.45,
-     "A collective noun is a word for a group: a pod of whales, a herd of elephants, a flock of birds, a swarm of bees, a school of fish, a litter of puppies."
-    ],
-    [
-     161.23,
-     "For example: A pod of dolphins swam past."
-    ],
-    [
-     164.74,
-     "Well done, shining star! Now practise lesson 3.5 on Camday."
-    ]
-   ],
-   "times": {
-    "3.5-k1": 57.26,
-    "3.5-k2": 142.38
-   },
-   "chapters": [
-    [
-     7.95,
-     "The song in the sea"
-    ],
-    [
-     22.68,
-     "New words"
-    ],
-    [
-     38.28,
-     "More new words"
-    ],
-    [
-     53.67,
-     "Quick check"
-    ],
-    [
-     62.19,
-     "Read along: The song in the sea"
-    ],
-    [
-     82.53,
-     "Collective nouns"
-    ],
-    [
-     101.23,
-     "Together"
-    ],
-    [
-     124.0,
-     "Spot the mistake"
-    ],
-    [
-     137.35,
-     "Your turn"
-    ],
-    [
-     148.09,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "3.6": {
-   "src": "media/mv/e6/3-6.mp4",
-   "poster": "media/mv/e6/3-6_poster.jpg",
-   "srt": "media/mv/e6/3-6.srt",
-   "dur": 155.0,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.58,
+     2.57,
      "I'm Bao."
     ],
     [
@@ -155880,212 +155152,328 @@
      "Stage 6 English."
     ],
     [
-     4.64,
-     "Lesson 3.6: Biodome fact file."
+     4.63,
+     "Lesson 3.3: Plants that eat insects."
     ],
     [
-     8.02,
-     "ORANGUTAN."
+     8.52,
+     "The Biodome greenhouse has two more carnivorous plants, each with a fact card."
     ],
     [
-     9.92,
-     "Fact file: a short document with important facts about one subject."
+     15.1,
+     "Carnivorous: eating meat or insects."
     ],
     [
-     15.27,
-     "Endangered: in danger of disappearing for ever."
+     17.87,
+     "Trap: something that catches an animal."
     ],
     [
-     19.57,
-     "Protect: to keep safe from harm."
+     21.42,
+     "Sticky: covered with something that holds on, like glue."
     ],
     [
-     22.04,
-     "Diet: the food an animal usually eats."
+     25.83,
+     "Nectar: the sweet liquid in flowers."
     ],
     [
-     25.53,
-     "Lifespan: how long an animal usually lives."
+     29.22,
+     "Lid: a cover on the top of a container."
     ],
     [
-     28.73,
-     "Wildlife: animals and plants that live in nature."
+     32.15,
+     "Slippery: difficult to hold or stand on because it is smooth or wet."
     ],
     [
-     32.92,
-     "Conservation: protecting animals, plants and nature."
+     37.82,
+     "Digest: to break down food so it can be used."
     ],
     [
-     36.89,
-     "Population: the number of animals of one kind living in a place."
+     41.12,
+     "Swamp: wet, soft land with a lot of water."
     ],
     [
-     42.32,
+     44.76,
      "Quick check."
     ],
     [
-     43.25,
+     45.73,
      "Pause the video and choose."
     ],
     [
-     46.73,
-     "Fact file!"
+     49.33,
+     "Carnivorous!"
     ],
     [
-     47.51,
-     "Fact file means a short document with important facts about one subject."
+     50.26,
+     "Carnivorous means eating meat or insects."
     ],
     [
-     53.69,
-     "Habitat: rainforests on the islands of Borneo and Sumatra, in Asia."
+     54.01,
+     "A sundew is a carnivorous plant."
     ],
     [
-     59.55,
-     "Use the present simple for facts, a relative clause to add detail, and because or so to explain."
+     56.89,
+     "The flytrap closes its leaves to trap a fly."
     ],
     [
-     67.15,
-     "For example: The orangutan is an ape which lives in rainforests."
+     60.71,
+     "The leaves are covered in sticky drops."
     ],
     [
-     72.72,
-     "It is endangered because people cut down the trees."
+     63.99,
+     "Bees drink sweet nectar from flowers."
     ],
     [
-     77.3,
+     67.42,
+     "The pitcher plant has a lid like a little roof."
+    ],
+    [
+     70.68,
+     "The inside of the plant is very slippery."
+    ],
+    [
+     74.27,
+     "The plant slowly digests the insect."
+    ],
+    [
+     77.62,
+     "Many carnivorous plants grow in swamps."
+    ],
+    [
+     81.05,
+     "Your turn."
+    ],
+    [
+     81.79,
+     "Pause the video and write your own sentence with lid."
+    ],
+    [
+     90.26,
+     "Here is one example."
+    ],
+    [
+     91.63,
+     "The pitcher plant has a lid like a little roof."
+    ],
+    [
+     95.41,
+     "Now write a question with lid."
+    ],
+    [
+     97.65,
+     "Pause the video."
+    ],
+    [
+     103.39,
+     "For example: Why does the pitcher plant have a lid?"
+    ],
+    [
+     107.44,
+     "SUNDEW."
+    ],
+    [
+     108.88,
+     "Where does it grow?"
+    ],
+    [
+     110.75,
+     "In wet, sunny places."
+    ],
+    [
+     112.82,
+     "How does it trap insects?"
+    ],
+    [
+     115.2,
+     "Its leaves are covered with tiny hairs."
+    ],
+    [
+     118.57,
+     "Each hair has a drop of sticky liquid that shines like dew."
+    ],
+    [
+     123.56,
+     "An insect lands, gets stuck, and the leaf slowly curls around it."
+    ],
+    [
+     129.08,
+     "Question word plus do or does or did plus subject plus verb, or question word plus be plus subject."
+    ],
+    [
+     137.0,
+     "If the question word is the subject, there is no do."
+    ],
+    [
+     141.4,
+     "For example: Where does the pitcher plant grow?"
+    ],
+    [
+     145.41,
+     "Why do plants eat insects?"
+    ],
+    [
+     147.97,
+     "What happens to the insect?"
+    ],
+    [
+     150.38,
      "Let's try together."
     ],
     [
-     78.74,
-     "The orangutan is an ape blank lives in rainforests."
+     151.69,
+     "Where blank the pitcher plant grow?"
     ],
     [
-     86.15,
-     "Which!"
+     157.65,
+     "Does!"
     ],
     [
-     86.62,
-     "The orangutan is an ape which lives in rainforests."
+     158.04,
+     "Where does the pitcher plant grow?"
     ],
     [
-     91.15,
+     161.22,
      "And this one."
     ],
     [
-     92.19,
-     "It is endangered blank people cut down its forest."
+     162.22,
+     "Why blank these plants need insects?"
     ],
     [
-     99.73,
-     "Because!"
+     168.55,
+     "Do!"
     ],
     [
-     100.33,
-     "It is endangered because people cut down its forest."
+     168.78,
+     "Why do these plants need insects?"
     ],
     [
-     104.77,
-     "Leo writes: Borneo is the island which most orangutans live."
+     171.9,
+     "Leo writes: What does happen it to the insect inside the trap?"
     ],
     [
-     109.5,
+     176.27,
      "Can you spot the mistake?"
     ],
     [
-     115.03,
-     "We need where."
+     181.59,
+     "We need happens."
     ],
     [
-     116.11,
-     "Borneo is the island where most orangutans live."
+     182.84,
+     "What happens to the insect inside the trap?"
     ],
     [
-     120.39,
-     "Now think about The orangutan fact file."
+     186.75,
+     "Now think about The sundew and the flytrap."
     ],
     [
-     123.57,
+     189.83,
      "Pause the video and choose."
     ],
     [
-     127.12,
-     "In rainforests on Borneo and Sumatra!"
+     193.16,
+     "In wet, sunny places!"
     ],
     [
-     129.94,
-     "Rainforests on the islands of Borneo and Sumatra."
+     194.75,
+     "In wet, sunny places."
     ],
     [
-     134.22,
+     196.89,
      "Let's remember."
     ],
     [
-     135.38,
-     "Use the present simple for facts, a relative clause to add detail, and because or so to explain."
+     198.04,
+     "Question word plus do or does or did plus subject plus verb, or question word plus be plus subject."
     ],
     [
-     143.33,
-     "For example: The orangutan is an ape which lives in rainforests."
+     206.25,
+     "For example: Where does the pitcher plant grow?"
     ],
     [
-     148.74,
-     "Well done, shining star! Now practise lesson 3.6 on Camday."
+     210.19,
+     "Well done, shining star! Now practise lesson 3.3 on Camday."
     ]
    ],
    "times": {
-    "3.6-k1": 45.68,
-    "3.6-k2": 126.07
+    "3.3-k1": 48.28,
+    "3.3-k2": 192.11
    },
    "chapters": [
     [
-     7.77,
-     "The orangutan fact file"
+     8.27,
+     "The sundew and the flytrap"
     ],
     [
-     9.68,
+     14.85,
      "New words"
     ],
     [
-     25.28,
+     28.96,
      "More new words"
     ],
     [
-     42.08,
+     44.51,
      "Quick check"
     ],
     [
-     53.44,
-     "Read along: The orangutan fact file"
+     53.76,
+     "Words in action"
     ],
     [
-     59.3,
-     "Linking facts in a fact file"
+     60.46,
+     "Words in action"
     ],
     [
-     77.05,
+     67.17,
+     "Words in action"
+    ],
+    [
+     74.02,
+     "Words in action"
+    ],
+    [
+     80.8,
+     "Your turn to write"
+    ],
+    [
+     107.19,
+     "Read along: The sundew and the flytrap"
+    ],
+    [
+     118.32,
+     "Read along: The sundew and the flytrap"
+    ],
+    [
+     128.83,
+     "Wh- questions"
+    ],
+    [
+     150.13,
      "Together"
     ],
     [
-     104.52,
+     171.65,
      "Spot the mistake"
     ],
     [
-     120.14,
+     186.5,
      "Your turn"
     ],
     [
-     133.97,
+     196.63,
      "Remember"
     ]
    ],
    "up": true,
    "burned": true
   },
-  "4.1": {
-   "src": "media/mv/e6/4-1.mp4",
-   "poster": "media/mv/e6/4-1_poster.jpg",
-   "srt": "media/mv/e6/4-1.srt",
-   "dur": 164.4,
+  "3.4": {
+   "src": "media/mv/e6/3-4.mp4?v=9666667",
+   "poster": "media/mv/e6/3-4_poster.jpg",
+   "srt": "media/mv/e6/3-4.srt",
+   "dur": 198.56,
    "captions": [
     [
      0.6,
@@ -156101,244 +155489,1256 @@
     ],
     [
      4.67,
-     "Lesson 4.1: Gadgets and us."
+     "Lesson 3.4: Animal types."
     ],
     [
-     7.82,
-     "On the thirty-ninth floor of the Tech Tower is a small museum of old gadgets."
+     7.64,
+     "REPTILES, the cold-blooded survivors."
     ],
     [
-     14.3,
-     "Gadget: a small, useful machine or tool."
+     11.17,
+     "Mammal: an animal that feeds its babies with milk."
     ],
     [
-     17.37,
-     "Device: a machine made for a special job."
+     14.96,
+     "Reptile: an animal with dry, scaly skin that lays eggs, like a snake."
     ],
     [
-     21.06,
-     "Charge: to put electricity into a battery."
+     20.75,
+     "Amphibian: an animal that lives in water and on land, like a frog."
     ],
     [
-     24.41,
-     "Battery: a small object that gives electricity to a machine."
+     25.85,
+     "Invertebrate: an animal without a backbone."
     ],
     [
-     29.74,
-     "Screen: the flat part of a device that shows pictures."
+     29.72,
+     "Scales: small hard plates that cover fish and reptiles."
     ],
     [
-     33.85,
-     "Advantage: something that makes a thing good or useful."
+     33.98,
+     "Cold-blooded: having a body that is as warm or cold as the air around it."
     ],
     [
-     38.58,
-     "Disadvantage: something that makes a thing less good."
+     40.19,
+     "Lay eggs: to produce eggs from the body."
     ],
     [
-     42.65,
-     "Headphones: a device you wear over your ears to listen."
+     43.13,
+     "Backbone: the line of bones down the middle of the back."
     ],
     [
-     47.42,
+     47.8,
      "Quick check."
     ],
     [
-     48.35,
+     48.73,
      "Pause the video and choose."
     ],
     [
-     51.84,
-     "Gadget!"
+     52.24,
+     "Mammal!"
     ],
     [
-     52.34,
-     "Gadget means a small, useful machine or tool."
+     52.76,
+     "Mammal means an animal that feeds its babies with milk."
     ],
     [
-     56.14,
-     "THE PORTABLE CASSETTE PLAYER (1979)."
+     57.41,
+     "A whale is a mammal, not a fish."
     ],
     [
-     60.55,
-     "People could listen to music while walking for the first time."
+     60.25,
+     "A snake is a reptile with dry, scaly skin."
+    ],
+    [
+     63.65,
+     "A frog is an amphibian."
     ],
     [
      65.96,
-     "Disadvantage: you could carry only one or two tapes."
+     "A worm is an invertebrate because it has no backbone."
     ],
     [
-     70.53,
-     "Use One advantage is that..."
+     70.38,
+     "The crocodile's back is covered in hard scales."
     ],
     [
-     72.64,
-     "Or The best thing about it is..."
+     74.49,
+     "Lizards are cold-blooded, so they lie in the sun."
     ],
     [
-     75.06,
-     "Or One disadvantage is that..."
+     78.75,
+     "Turtles lay eggs in the sand."
     ],
     [
-     77.32,
-     "Or The problem is that..."
+     81.11,
+     "Fish, birds and mammals all have a backbone."
     ],
     [
-     79.76,
-     "Use it lets me plus verb and I can use it to plus verb."
+     85.01,
+     "Your turn."
     ],
     [
-     84.15,
-     "For example: One advantage is that it is light."
+     85.76,
+     "Pause the video and write your own sentence with scales."
     ],
     [
-     88.28,
-     "I can use it to take photos."
+     94.5,
+     "Here is one example."
     ],
     [
-     90.91,
-     "The problem is that the battery runs out."
+     95.9,
+     "The crocodile's back is covered in hard scales."
     ],
     [
-     94.7,
+     99.75,
+     "Now write a question with scales."
+    ],
+    [
+     101.99,
+     "Pause the video."
+    ],
+    [
+     107.62,
+     "For example: Which animals have scales?"
+    ],
+    [
+     111.27,
+     "Reptiles live on every continent except Antarctica."
+    ],
+    [
+     115.82,
+     "Keep sentences short."
+    ],
+    [
+     118.09,
+     "Use key words and numbers."
+    ],
+    [
+     120.55,
+     "Start with the most important fact."
+    ],
+    [
+     123.91,
+     "Join two short facts with and or but."
+    ],
+    [
+     127.24,
+     "For example: Reptiles are cold-blooded."
+    ],
+    [
+     130.89,
+     "Most reptiles lay eggs, but some have live young."
+    ],
+    [
+     135.12,
+     "There are more than 10,000 kinds."
+    ],
+    [
+     139.26,
      "Let's try together."
     ],
     [
-     96.17,
-     "One advantage blank that it is very light."
+     140.79,
+     "Reptiles blank dry, scaly skin."
     ],
     [
-     102.97,
-     "Is!"
+     146.82,
+     "Have!"
     ],
     [
-     103.2,
-     "One advantage is that it is very light."
+     147.22,
+     "Reptiles have dry, scaly skin."
     ],
     [
-     106.74,
+     150.14,
      "And this one."
     ],
     [
-     107.68,
-     "I can use it blank take photos."
+     151.16,
+     "Most amphibians blank eggs in water."
     ],
     [
-     113.49,
-     "To!"
+     157.54,
+     "Lay!"
     ],
     [
-     113.72,
-     "I can use it to take photos."
+     157.86,
+     "Most amphibians lay eggs in water."
     ],
     [
-     116.43,
-     "Noor writes: The problem is what the battery runs out quickly."
+     161.11,
+     "Leo writes: A whale is a mammal, so it lives in the sea."
     ],
     [
-     121.19,
+     164.86,
      "Can you spot the mistake?"
     ],
     [
-     126.66,
-     "We need that."
+     170.09,
+     "We need but."
     ],
     [
-     127.56,
-     "The problem is that the battery runs out quickly."
+     170.95,
+     "A whale is a mammal, but it lives in the sea."
     ],
     [
-     131.49,
-     "Now think about The gadget museum."
+     174.73,
+     "Now think about Meet the reptiles."
     ],
     [
-     134.11,
+     177.36,
      "Pause the video and choose."
     ],
     [
-     137.58,
-     "Listen to music while walking!"
+     180.85,
+     "Antarctica!"
     ],
     [
-     139.84,
-     "People could listen to music while walking."
+     181.77,
+     "Every continent except Antarctica."
     ],
     [
-     143.62,
+     185.14,
      "Let's remember."
     ],
     [
-     144.72,
-     "Use One advantage is that..."
+     186.3,
+     "Keep sentences short."
     ],
     [
-     146.78,
-     "Or The best thing about it is..."
+     188.47,
+     "For example: Reptiles are cold-blooded."
     ],
     [
-     149.13,
-     "Or One disadvantage is that..."
-    ],
-    [
-     151.33,
-     "Or The problem is that..."
-    ],
-    [
-     153.72,
-     "For example: One advantage is that it is light."
-    ],
-    [
-     157.96,
-     "Well done, shining star! Now practise lesson 4.1 on Camday."
+     192.16,
+     "Well done, shining star! Now practise lesson 3.4 on Camday."
     ]
    ],
    "times": {
-    "4.1-k1": 50.79,
-    "4.1-k2": 136.53
+    "3.4-k1": 51.19,
+    "3.4-k2": 179.8
    },
    "chapters": [
     [
-     7.57,
-     "The gadget museum"
+     7.39,
+     "Meet the reptiles"
     ],
     [
-     14.05,
+     10.92,
      "New words"
     ],
     [
-     29.49,
+     29.47,
      "More new words"
     ],
     [
-     47.17,
+     47.55,
      "Quick check"
     ],
     [
-     55.89,
-     "Read along: The gadget museum"
+     57.16,
+     "Words in action"
     ],
     [
-     70.28,
-     "Advantages and disadvantages"
+     63.4,
+     "Words in action"
     ],
     [
-     94.45,
+     70.13,
+     "Words in action"
+    ],
+    [
+     78.5,
+     "Words in action"
+    ],
+    [
+     84.76,
+     "Your turn to write"
+    ],
+    [
+     111.02,
+     "Read along: Meet the reptiles"
+    ],
+    [
+     115.57,
+     "Short, clear sentences for an infographic"
+    ],
+    [
+     134.87,
+     "Short, clear sentences for an infographic"
+    ],
+    [
+     139.01,
      "Together"
     ],
     [
-     116.18,
+     160.86,
      "Spot the mistake"
     ],
     [
-     131.24,
+     174.48,
      "Your turn"
     ],
     [
-     143.37,
+     184.89,
      "Remember"
     ]
    ],
    "up": true,
+   "burned": true
+  },
+  "3.5": {
+   "src": "media/mv/e6/3-5.mp4?v=11195362",
+   "poster": "media/mv/e6/3-5_poster.jpg",
+   "srt": "media/mv/e6/3-5.srt",
+   "dur": 222.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.47,
+     "I'm Bao."
+    ],
+    [
+     3.12,
+     "Stage 6 English."
+    ],
+    [
+     4.43,
+     "Lesson 3.5: The song in the sea."
+    ],
+    [
+     7.83,
+     "Mai's grandfather was a marine scientist, and his old boat was full of machines that listened to the sea."
+    ],
+    [
+     15.0,
+     "Mai liked one machine best: the hydrophone, a microphone that hung deep under the water."
+    ],
+    [
+     21.56,
+     "Pod: a group of whales or dolphins."
+    ],
+    [
+     24.27,
+     "Migrate: to travel to another place at a certain time of year."
+    ],
+    [
+     29.63,
+     "Marine: connected with the sea."
+    ],
+    [
+     31.96,
+     "Plankton: very small plants and animals that float in the sea."
+    ],
+    [
+     37.18,
+     "Frequency: how high or low a sound is."
+    ],
+    [
+     40.11,
+     "Lonely: sad because you are alone."
+    ],
+    [
+     43.28,
+     "Hydrophone: a microphone that records sounds under water."
+    ],
+    [
+     47.67,
+     "Herd: a large group of animals such as elephants or cows."
+    ],
+    [
+     52.61,
+     "Quick check."
+    ],
+    [
+     53.54,
+     "Pause the video and choose."
+    ],
+    [
+     57.05,
+     "Pod!"
+    ],
+    [
+     57.35,
+     "Pod means a group of whales or dolphins."
+    ],
+    [
+     60.91,
+     "A pod of dolphins swam beside the boat."
+    ],
+    [
+     64.05,
+     "Many whales migrate to warm water in winter."
+    ],
+    [
+     67.8,
+     "Mai's grandfather was a marine scientist."
+    ],
+    [
+     70.69,
+     "Huge whales eat tiny plankton."
+    ],
+    [
+     73.59,
+     "The whale sang at a very low frequency."
+    ],
+    [
+     76.75,
+     "The whale sounded lonely in the dark sea."
+    ],
+    [
+     80.03,
+     "The hydrophone recorded the whale's song."
+    ],
+    [
+     82.81,
+     "A herd of elephants walked to the river."
+    ],
+    [
+     86.35,
+     "Your turn."
+    ],
+    [
+     87.13,
+     "Pause the video and write your own sentence with frequency."
+    ],
+    [
+     96.24,
+     "Here is one example."
+    ],
+    [
+     97.76,
+     "The whale sang at a very low frequency."
+    ],
+    [
+     101.27,
+     "Now write a question with frequency."
+    ],
+    [
+     104.06,
+     "Pause the video."
+    ],
+    [
+     109.85,
+     "For example: Can people hear every frequency?"
+    ],
+    [
+     113.9,
+     "Most nights the hydrophone heard the same things: the engines of ships, the clicks of a pod of dolphins, the crackle of a school of fish."
+    ],
+    [
+     124.57,
+     "But one night in October, Mai heard something new."
+    ],
+    [
+     128.94,
+     "It was a long, low song, lower than any whale she had ever heard."
+    ],
+    [
+     134.33,
+     "A collective noun is a word for a group: a pod of whales, a herd of elephants, a flock of birds, a swarm of bees, a school of fish, a litter of puppies."
+    ],
+    [
+     145.54,
+     "For example: A pod of dolphins swam past."
+    ],
+    [
+     149.23,
+     "A flock of birds flew over the sea."
+    ],
+    [
+     152.35,
+     "Let's try together."
+    ],
+    [
+     153.71,
+     "We saw a blank of whales near the boat."
+    ],
+    [
+     160.04,
+     "Pod!"
+    ],
+    [
+     160.34,
+     "We saw a pod of whales near the boat."
+    ],
+    [
+     163.69,
+     "And this one."
+    ],
+    [
+     164.64,
+     "A blank of bees flew out of the tree."
+    ],
+    [
+     170.89,
+     "Swarm!"
+    ],
+    [
+     171.34,
+     "A swarm of bees flew out of the tree."
+    ],
+    [
+     174.68,
+     "Leo writes: A herd of fish swam under the boat."
+    ],
+    [
+     177.89,
+     "Can you spot the mistake?"
+    ],
+    [
+     183.15,
+     "We need school."
+    ],
+    [
+     184.29,
+     "A school of fish swam under the boat."
+    ],
+    [
+     187.66,
+     "Now think about The song in the sea."
+    ],
+    [
+     190.33,
+     "Pause the video and choose."
+    ],
+    [
+     193.73,
+     "A marine scientist!"
+    ],
+    [
+     195.2,
+     "Mai's grandfather was a marine scientist."
+    ],
+    [
+     198.94,
+     "Let's remember."
+    ],
+    [
+     200.04,
+     "A collective noun is a word for a group: a pod of whales, a herd of elephants, a flock of birds, a swarm of bees, a school of fish, a litter of puppies."
+    ],
+    [
+     211.76,
+     "For example: A pod of dolphins swam past."
+    ],
+    [
+     215.48,
+     "Well done, shining star! Now practise lesson 3.5 on Camday."
+    ]
+   ],
+   "times": {
+    "3.5-k1": 56.0,
+    "3.5-k2": 192.68
+   },
+   "chapters": [
+    [
+     7.58,
+     "The song in the sea"
+    ],
+    [
+     21.31,
+     "New words"
+    ],
+    [
+     36.93,
+     "More new words"
+    ],
+    [
+     52.36,
+     "Quick check"
+    ],
+    [
+     60.66,
+     "Words in action"
+    ],
+    [
+     67.55,
+     "Words in action"
+    ],
+    [
+     73.34,
+     "Words in action"
+    ],
+    [
+     79.78,
+     "Words in action"
+    ],
+    [
+     86.1,
+     "Your turn to write"
+    ],
+    [
+     113.65,
+     "Read along: The song in the sea"
+    ],
+    [
+     134.08,
+     "Collective nouns"
+    ],
+    [
+     152.1,
+     "Together"
+    ],
+    [
+     174.43,
+     "Spot the mistake"
+    ],
+    [
+     187.41,
+     "Your turn"
+    ],
+    [
+     198.69,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "3.6": {
+   "src": "media/mv/e6/3-6.mp4?v=10538037",
+   "poster": "media/mv/e6/3-6_poster.jpg",
+   "srt": "media/mv/e6/3-6.srt",
+   "dur": 210.88,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.57,
+     "I'm Bao."
+    ],
+    [
+     3.25,
+     "Stage 6 English."
+    ],
+    [
+     4.62,
+     "Lesson 3.6: Biodome fact file."
+    ],
+    [
+     7.99,
+     "ORANGUTAN."
+    ],
+    [
+     9.69,
+     "Fact file: a short document with important facts about one subject."
+    ],
+    [
+     15.03,
+     "Endangered: in danger of disappearing for ever."
+    ],
+    [
+     19.32,
+     "Protect: to keep safe from harm."
+    ],
+    [
+     21.76,
+     "Diet: the food an animal usually eats."
+    ],
+    [
+     25.2,
+     "Lifespan: how long an animal usually lives."
+    ],
+    [
+     28.57,
+     "Wildlife: animals and plants that live in nature."
+    ],
+    [
+     32.96,
+     "Conservation: protecting animals, plants and nature."
+    ],
+    [
+     36.83,
+     "Population: the number of animals of one kind living in a place."
+    ],
+    [
+     42.15,
+     "Quick check."
+    ],
+    [
+     43.03,
+     "Pause the video and choose."
+    ],
+    [
+     46.41,
+     "Fact file!"
+    ],
+    [
+     47.18,
+     "Fact file means a short document with important facts about one subject."
+    ],
+    [
+     53.29,
+     "Noor made a fact file about orangutans."
+    ],
+    [
+     56.62,
+     "Orangutans are endangered animals."
+    ],
+    [
+     59.5,
+     "Rangers protect the forest from fires."
+    ],
+    [
+     63.11,
+     "An orangutan's diet is mostly fruit."
+    ],
+    [
+     66.42,
+     "The lifespan of an orangutan is about 40 years."
+    ],
+    [
+     70.86,
+     "The island is full of amazing wildlife."
+    ],
+    [
+     74.29,
+     "Conservation helps rare animals to survive."
+    ],
+    [
+     78.01,
+     "The orangutan population is getting smaller."
+    ],
+    [
+     82.11,
+     "Your turn."
+    ],
+    [
+     82.89,
+     "Pause the video and write your own sentence with lifespan."
+    ],
+    [
+     91.99,
+     "Here is one example."
+    ],
+    [
+     93.59,
+     "The lifespan of an orangutan is about 40 years."
+    ],
+    [
+     97.89,
+     "Now write a question with lifespan."
+    ],
+    [
+     100.67,
+     "Pause the video."
+    ],
+    [
+     106.49,
+     "For example: What is the lifespan of a dog?"
+    ],
+    [
+     110.21,
+     "Habitat: rainforests on the islands of Borneo and Sumatra, in Asia."
+    ],
+    [
+     115.93,
+     "Use the present simple for facts, a relative clause to add detail, and because or so to explain."
+    ],
+    [
+     123.35,
+     "For example: The orangutan is an ape which lives in rainforests."
+    ],
+    [
+     128.94,
+     "It is endangered because people cut down the trees."
+    ],
+    [
+     133.21,
+     "Let's try together."
+    ],
+    [
+     134.64,
+     "The orangutan is an ape blank lives in rainforests."
+    ],
+    [
+     142.03,
+     "Which!"
+    ],
+    [
+     142.49,
+     "The orangutan is an ape which lives in rainforests."
+    ],
+    [
+     146.94,
+     "And this one."
+    ],
+    [
+     147.95,
+     "It is endangered blank people cut down its forest."
+    ],
+    [
+     155.38,
+     "Because!"
+    ],
+    [
+     156.01,
+     "It is endangered because people cut down its forest."
+    ],
+    [
+     160.67,
+     "Leo writes: Borneo is the island which most orangutans live."
+    ],
+    [
+     165.29,
+     "Can you spot the mistake?"
+    ],
+    [
+     170.76,
+     "We need where."
+    ],
+    [
+     171.86,
+     "Borneo is the island where most orangutans live."
+    ],
+    [
+     176.15,
+     "Now think about The orangutan fact file."
+    ],
+    [
+     179.25,
+     "Pause the video and choose."
+    ],
+    [
+     182.75,
+     "In rainforests on Borneo and Sumatra!"
+    ],
+    [
+     185.6,
+     "Rainforests on the islands of Borneo and Sumatra."
+    ],
+    [
+     189.92,
+     "Let's remember."
+    ],
+    [
+     191.06,
+     "Use the present simple for facts, a relative clause to add detail, and because or so to explain."
+    ],
+    [
+     198.89,
+     "For example: The orangutan is an ape which lives in rainforests."
+    ],
+    [
+     204.38,
+     "Well done, shining star! Now practise lesson 3.6 on Camday."
+    ]
+   ],
+   "times": {
+    "3.6-k1": 45.36,
+    "3.6-k2": 181.7
+   },
+   "chapters": [
+    [
+     7.74,
+     "The orangutan fact file"
+    ],
+    [
+     9.44,
+     "New words"
+    ],
+    [
+     24.95,
+     "More new words"
+    ],
+    [
+     41.9,
+     "Quick check"
+    ],
+    [
+     53.04,
+     "Words in action"
+    ],
+    [
+     59.25,
+     "Words in action"
+    ],
+    [
+     66.17,
+     "Words in action"
+    ],
+    [
+     74.04,
+     "Words in action"
+    ],
+    [
+     81.86,
+     "Your turn to write"
+    ],
+    [
+     109.96,
+     "Read along: The orangutan fact file"
+    ],
+    [
+     115.68,
+     "Linking facts in a fact file"
+    ],
+    [
+     132.96,
+     "Together"
+    ],
+    [
+     160.42,
+     "Spot the mistake"
+    ],
+    [
+     175.9,
+     "Your turn"
+    ],
+    [
+     189.67,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "4.1": {
+   "src": "media/mv/e6/4-1.mp4?v=10483585",
+   "poster": "media/mv/e6/4-1_poster.jpg",
+   "srt": "media/mv/e6/4-1.srt",
+   "dur": 212.44,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.57,
+     "I'm Bao."
+    ],
+    [
+     3.25,
+     "Stage 6 English."
+    ],
+    [
+     4.62,
+     "Lesson 4.1: Gadgets and us."
+    ],
+    [
+     7.72,
+     "On the thirty-ninth floor of the Tech Tower is a small museum of old gadgets."
+    ],
+    [
+     14.07,
+     "Gadget: a small, useful machine or tool."
+    ],
+    [
+     17.15,
+     "Device: a machine made for a special job."
+    ],
+    [
+     20.86,
+     "Charge: to put electricity into a battery."
+    ],
+    [
+     24.12,
+     "Battery: a small object that gives electricity to a machine."
+    ],
+    [
+     29.33,
+     "Screen: the flat part of a device that shows pictures."
+    ],
+    [
+     33.32,
+     "Advantage: something that makes a thing good or useful."
+    ],
+    [
+     37.95,
+     "Disadvantage: something that makes a thing less good."
+    ],
+    [
+     42.09,
+     "Headphones: a device you wear over your ears to listen."
+    ],
+    [
+     46.94,
+     "Quick check."
+    ],
+    [
+     47.87,
+     "Pause the video and choose."
+    ],
+    [
+     51.38,
+     "Gadget!"
+    ],
+    [
+     51.92,
+     "Gadget means a small, useful machine or tool."
+    ],
+    [
+     55.98,
+     "A phone is a useful gadget."
+    ],
+    [
+     58.46,
+     "This small device can play music."
+    ],
+    [
+     61.64,
+     "I charge my tablet every night."
+    ],
+    [
+     64.55,
+     "The battery in the torch is empty."
+    ],
+    [
+     67.57,
+     "The screen is too bright at night."
+    ],
+    [
+     70.38,
+     "One advantage of a bike is that it is cheap."
+    ],
+    [
+     74.2,
+     "A disadvantage of the old player was its size."
+    ],
+    [
+     77.58,
+     "Leo listens to music with his headphones."
+    ],
+    [
+     81.24,
+     "Your turn."
+    ],
+    [
+     81.99,
+     "Pause the video and write your own sentence with screen."
+    ],
+    [
+     90.7,
+     "Here is one example."
+    ],
+    [
+     92.17,
+     "The screen is too bright at night."
+    ],
+    [
+     95.21,
+     "Now write a question with screen."
+    ],
+    [
+     97.84,
+     "Pause the video."
+    ],
+    [
+     103.66,
+     "For example: How big is your phone's screen?"
+    ],
+    [
+     107.57,
+     "THE PORTABLE CASSETTE PLAYER (1979)."
+    ],
+    [
+     111.86,
+     "People could listen to music while walking for the first time."
+    ],
+    [
+     116.0,
+     "Disadvantage: you could carry only one or two tapes."
+    ],
+    [
+     120.44,
+     "Use One advantage is that..."
+    ],
+    [
+     122.52,
+     "Or The best thing about it is..."
+    ],
+    [
+     124.89,
+     "Or One disadvantage is that..."
+    ],
+    [
+     127.12,
+     "Or The problem is that..."
+    ],
+    [
+     129.52,
+     "Use it lets me plus verb and I can use it to plus verb."
+    ],
+    [
+     133.85,
+     "For example: One advantage is that it is light."
+    ],
+    [
+     137.74,
+     "I can use it to take photos."
+    ],
+    [
+     140.08,
+     "The problem is that the battery runs out."
+    ],
+    [
+     143.39,
+     "Let's try together."
+    ],
+    [
+     144.85,
+     "One advantage blank that it is very light."
+    ],
+    [
+     151.63,
+     "Is!"
+    ],
+    [
+     151.86,
+     "One advantage is that it is very light."
+    ],
+    [
+     155.36,
+     "And this one."
+    ],
+    [
+     156.33,
+     "I can use it blank take photos."
+    ],
+    [
+     162.19,
+     "To!"
+    ],
+    [
+     162.4,
+     "I can use it to take photos."
+    ],
+    [
+     164.97,
+     "Noor writes: The problem is what the battery runs out quickly."
+    ],
+    [
+     169.17,
+     "Can you spot the mistake?"
+    ],
+    [
+     174.41,
+     "We need that."
+    ],
+    [
+     175.35,
+     "The problem is that the battery runs out quickly."
+    ],
+    [
+     179.43,
+     "Now think about The gadget museum."
+    ],
+    [
+     182.03,
+     "Pause the video and choose."
+    ],
+    [
+     185.5,
+     "Listen to music while walking!"
+    ],
+    [
+     187.75,
+     "People could listen to music while walking."
+    ],
+    [
+     191.52,
+     "Let's remember."
+    ],
+    [
+     192.63,
+     "Use One advantage is that..."
+    ],
+    [
+     194.7,
+     "Or The best thing about it is..."
+    ],
+    [
+     197.07,
+     "Or One disadvantage is that..."
+    ],
+    [
+     199.29,
+     "Or The problem is that..."
+    ],
+    [
+     201.7,
+     "For example: One advantage is that it is light."
+    ],
+    [
+     205.91,
+     "Well done, shining star! Now practise lesson 4.1 on Camday."
+    ]
+   ],
+   "times": {
+    "4.1-k1": 50.33,
+    "4.1-k2": 184.45
+   },
+   "chapters": [
+    [
+     7.47,
+     "The gadget museum"
+    ],
+    [
+     13.82,
+     "New words"
+    ],
+    [
+     29.07,
+     "More new words"
+    ],
+    [
+     46.69,
+     "Quick check"
+    ],
+    [
+     55.73,
+     "Words in action"
+    ],
+    [
+     61.39,
+     "Words in action"
+    ],
+    [
+     67.32,
+     "Words in action"
+    ],
+    [
+     73.95,
+     "Words in action"
+    ],
+    [
+     80.99,
+     "Your turn to write"
+    ],
+    [
+     107.32,
+     "Read along: The gadget museum"
+    ],
+    [
+     120.19,
+     "Advantages and disadvantages"
+    ],
+    [
+     143.14,
+     "Together"
+    ],
+    [
+     164.72,
+     "Spot the mistake"
+    ],
+    [
+     179.18,
+     "Your turn"
+    ],
+    [
+     191.27,
+     "Remember"
+    ]
+   ],
+   "up": false,
    "burned": true
   },
   "4.2": {

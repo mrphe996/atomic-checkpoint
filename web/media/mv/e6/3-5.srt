@@ -1,175 +1,235 @@
 1
-00:00:00,600 --> 00:00:02,530
+00:00:00,600 --> 00:00:02,420
 You are a shining star!
 
 2
-00:00:02,580 --> 00:00:03,220
+00:00:02,470 --> 00:00:03,070
 I'm Bao.
 
 3
-00:00:03,270 --> 00:00:04,600
+00:00:03,120 --> 00:00:04,380
 Stage 6 English.
 
 4
-00:00:04,650 --> 00:00:08,150
+00:00:04,430 --> 00:00:07,780
 Lesson 3.5: The song in the sea.
 
 5
-00:00:08,200 --> 00:00:15,870
+00:00:07,830 --> 00:00:14,950
 Mai's grandfather was a marine scientist, and his old boat was full of machines that listened to the sea.
 
 6
-00:00:15,920 --> 00:00:22,880
+00:00:15,000 --> 00:00:21,510
 Mai liked one machine best: the hydrophone, a microphone that hung deep under the water.
 
 7
-00:00:22,930 --> 00:00:25,510
+00:00:21,560 --> 00:00:24,220
 Pod: a group of whales or dolphins.
 
 8
-00:00:25,560 --> 00:00:30,700
+00:00:24,270 --> 00:00:29,580
 Migrate: to travel to another place at a certain time of year.
 
 9
-00:00:30,750 --> 00:00:33,110
+00:00:29,630 --> 00:00:31,910
 Marine: connected with the sea.
 
 10
-00:00:33,160 --> 00:00:38,490
+00:00:31,960 --> 00:00:37,130
 Plankton: very small plants and animals that float in the sea.
 
 11
-00:00:38,540 --> 00:00:41,370
+00:00:37,180 --> 00:00:40,060
 Frequency: how high or low a sound is.
 
 12
-00:00:41,420 --> 00:00:44,500
+00:00:40,110 --> 00:00:43,230
 Lonely: sad because you are alone.
 
 13
-00:00:44,550 --> 00:00:48,910
+00:00:43,280 --> 00:00:47,620
 Hydrophone: a microphone that records sounds under water.
 
 14
-00:00:48,960 --> 00:00:53,870
+00:00:47,670 --> 00:00:52,560
 Herd: a large group of animals such as elephants or cows.
 
 15
-00:00:53,920 --> 00:00:54,790
+00:00:52,610 --> 00:00:53,490
 Quick check.
 
 16
-00:00:54,840 --> 00:00:58,260
+00:00:53,540 --> 00:00:57,000
 Pause the video and choose.
 
 17
-00:00:58,310 --> 00:00:58,580
+00:00:57,050 --> 00:00:57,300
 Pod!
 
 18
-00:00:58,630 --> 00:01:02,390
+00:00:57,350 --> 00:01:00,860
 Pod means a group of whales or dolphins.
 
 19
-00:01:02,440 --> 00:01:13,260
-Most nights the hydrophone heard the same things: the engines of ships, the clicks of a pod of dolphins, the crackle of a school of fish.
+00:01:00,910 --> 00:01:04,000
+A pod of dolphins swam beside the boat.
 
 20
-00:01:13,310 --> 00:01:17,420
-But one night in October, Mai heard something new.
+00:01:04,050 --> 00:01:07,750
+Many whales migrate to warm water in winter.
 
 21
-00:01:17,470 --> 00:01:22,730
-It was a long, low song, lower than any whale she had ever heard.
-
-22
-00:01:22,780 --> 00:01:34,540
-A collective noun is a word for a group: a pod of whales, a herd of elephants, a flock of birds, a swarm of bees, a school of fish, a litter of puppies.
-
-23
-00:01:34,590 --> 00:01:38,250
-For example: A pod of dolphins swam past.
-
-24
-00:01:38,300 --> 00:01:41,430
-A flock of birds flew over the sea.
-
-25
-00:01:41,480 --> 00:01:42,880
-Let's try together.
-
-26
-00:01:42,930 --> 00:01:49,400
-We saw a blank of whales near the boat.
-
-27
-00:01:49,450 --> 00:01:49,690
-Pod!
-
-28
-00:01:49,740 --> 00:01:53,010
-We saw a pod of whales near the boat.
-
-29
-00:01:53,060 --> 00:01:53,990
-And this one.
-
-30
-00:01:54,040 --> 00:02:00,320
-A blank of bees flew out of the tree.
-
-31
-00:02:00,370 --> 00:02:00,790
-Swarm!
-
-32
-00:02:00,840 --> 00:02:04,190
-A swarm of bees flew out of the tree.
-
-33
-00:02:04,240 --> 00:02:07,680
-Leo writes: A herd of fish swam under the boat.
-
-34
-00:02:07,730 --> 00:02:13,090
-Can you spot the mistake?
-
-35
-00:02:13,140 --> 00:02:14,220
-We need school.
-
-36
-00:02:14,270 --> 00:02:17,550
-A school of fish swam under the boat.
-
-37
-00:02:17,600 --> 00:02:20,080
-Now think about The song in the sea.
-
-38
-00:02:20,130 --> 00:02:23,380
-Pause the video and choose.
-
-39
-00:02:23,430 --> 00:02:24,760
-A marine scientist!
-
-40
-00:02:24,810 --> 00:02:28,290
+00:01:07,800 --> 00:01:10,640
 Mai's grandfather was a marine scientist.
 
-41
-00:02:28,340 --> 00:02:29,400
-Let's remember.
+22
+00:01:10,690 --> 00:01:13,540
+Huge whales eat tiny plankton.
 
-42
-00:02:29,450 --> 00:02:41,180
+23
+00:01:13,590 --> 00:01:16,700
+The whale sang at a very low frequency.
+
+24
+00:01:16,750 --> 00:01:19,980
+The whale sounded lonely in the dark sea.
+
+25
+00:01:20,030 --> 00:01:22,760
+The hydrophone recorded the whale's song.
+
+26
+00:01:22,810 --> 00:01:26,300
+A herd of elephants walked to the river.
+
+27
+00:01:26,350 --> 00:01:27,080
+Your turn.
+
+28
+00:01:27,130 --> 00:01:36,190
+Pause the video and write your own sentence with frequency.
+
+29
+00:01:36,240 --> 00:01:37,710
+Here is one example.
+
+30
+00:01:37,760 --> 00:01:41,220
+The whale sang at a very low frequency.
+
+31
+00:01:41,270 --> 00:01:44,010
+Now write a question with frequency.
+
+32
+00:01:44,060 --> 00:01:49,800
+Pause the video.
+
+33
+00:01:49,850 --> 00:01:53,850
+For example: Can people hear every frequency?
+
+34
+00:01:53,900 --> 00:02:04,520
+Most nights the hydrophone heard the same things: the engines of ships, the clicks of a pod of dolphins, the crackle of a school of fish.
+
+35
+00:02:04,570 --> 00:02:08,890
+But one night in October, Mai heard something new.
+
+36
+00:02:08,940 --> 00:02:14,280
+It was a long, low song, lower than any whale she had ever heard.
+
+37
+00:02:14,330 --> 00:02:25,490
 A collective noun is a word for a group: a pod of whales, a herd of elephants, a flock of birds, a swarm of bees, a school of fish, a litter of puppies.
 
-43
-00:02:41,230 --> 00:02:44,690
+38
+00:02:25,540 --> 00:02:29,180
 For example: A pod of dolphins swam past.
 
+39
+00:02:29,230 --> 00:02:32,300
+A flock of birds flew over the sea.
+
+40
+00:02:32,350 --> 00:02:33,660
+Let's try together.
+
+41
+00:02:33,710 --> 00:02:39,990
+We saw a blank of whales near the boat.
+
+42
+00:02:40,040 --> 00:02:40,290
+Pod!
+
+43
+00:02:40,340 --> 00:02:43,640
+We saw a pod of whales near the boat.
+
 44
-00:02:44,740 --> 00:02:51,110
+00:02:43,690 --> 00:02:44,590
+And this one.
+
+45
+00:02:44,640 --> 00:02:50,840
+A blank of bees flew out of the tree.
+
+46
+00:02:50,890 --> 00:02:51,290
+Swarm!
+
+47
+00:02:51,340 --> 00:02:54,630
+A swarm of bees flew out of the tree.
+
+48
+00:02:54,680 --> 00:02:57,840
+Leo writes: A herd of fish swam under the boat.
+
+49
+00:02:57,890 --> 00:03:03,100
+Can you spot the mistake?
+
+50
+00:03:03,150 --> 00:03:04,240
+We need school.
+
+51
+00:03:04,290 --> 00:03:07,610
+A school of fish swam under the boat.
+
+52
+00:03:07,660 --> 00:03:10,280
+Now think about The song in the sea.
+
+53
+00:03:10,330 --> 00:03:13,680
+Pause the video and choose.
+
+54
+00:03:13,730 --> 00:03:15,150
+A marine scientist!
+
+55
+00:03:15,200 --> 00:03:18,890
+Mai's grandfather was a marine scientist.
+
+56
+00:03:18,940 --> 00:03:19,990
+Let's remember.
+
+57
+00:03:20,040 --> 00:03:31,710
+A collective noun is a word for a group: a pod of whales, a herd of elephants, a flock of birds, a swarm of bees, a school of fish, a litter of puppies.
+
+58
+00:03:31,760 --> 00:03:35,430
+For example: A pod of dolphins swam past.
+
+59
+00:03:35,480 --> 00:03:41,950
 Well done, shining star! Now practise lesson 3.5 on Camday.
