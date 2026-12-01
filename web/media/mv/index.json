@@ -119942,7 +119942,239 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
+   "burned": true
+  },
+  "2.2": {
+   "src": "media/mv/e6/2-2.mp4",
+   "poster": "media/mv/e6/2-2_poster.jpg",
+   "srt": "media/mv/e6/2-2.srt",
+   "dur": 170.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.51,
+     "I'm Bao."
+    ],
+    [
+     3.18,
+     "Stage 6 English."
+    ],
+    [
+     4.51,
+     "Lesson 2.2: Eat for strength and energy."
+    ],
+    [
+     8.64,
+     "Top athletes think about what they eat as much as how they train."
+    ],
+    [
+     13.79,
+     "The chef in the Sports Dome kitchen gives every explorer four tips."
+    ],
+    [
+     19.65,
+     "Carbohydrate: food such as bread and rice that gives you energy."
+    ],
+    [
+     24.64,
+     "Protein: food such as eggs and beans that builds and repairs muscles."
+    ],
+    [
+     30.57,
+     "Muscle: the part of the body that helps you move."
+    ],
+    [
+     34.15,
+     "Nutrient: something in food that you need to live and grow."
+    ],
+    [
+     39.0,
+     "Digest: to change food so your body can use it."
+    ],
+    [
+     42.44,
+     "Thirsty: needing a drink."
+    ],
+    [
+     44.81,
+     "Energy: the power to be active."
+    ],
+    [
+     47.23,
+     "Bones: the hard parts inside your body."
+    ],
+    [
+     50.81,
+     "Quick check."
+    ],
+    [
+     51.66,
+     "Pause the video and choose."
+    ],
+    [
+     54.98,
+     "Carbohydrate!"
+    ],
+    [
+     56.03,
+     "Carbohydrate means food such as bread and rice that gives you energy."
+    ],
+    [
+     62.15,
+     "Tip 1: Eat healthy carbohydrates like brown rice, pasta and wholemeal bread."
+    ],
+    [
+     69.1,
+     "If you eat these foods, you will get energy slowly for many hours."
+    ],
+    [
+     74.76,
+     "Use if or unless plus present simple, then will or won't plus verb for a real possible result."
+    ],
+    [
+     82.64,
+     "Unless means if not."
+    ],
+    [
+     84.93,
+     "For example: If you drink water, you won't feel thirsty."
+    ],
+    [
+     89.8,
+     "You won't run fast unless you eat breakfast."
+    ],
+    [
+     93.68,
+     "Let's try together."
+    ],
+    [
+     95.13,
+     "If you eat brown rice, you blank have energy for longer."
+    ],
+    [
+     102.98,
+     "Will!"
+    ],
+    [
+     103.36,
+     "If you eat brown rice, you will have energy for longer."
+    ],
+    [
+     108.1,
+     "And this one."
+    ],
+    [
+     109.11,
+     "You won't feel strong blank you eat enough protein."
+    ],
+    [
+     116.61,
+     "Unless!"
+    ],
+    [
+     117.17,
+     "You won't feel strong unless you eat enough protein."
+    ],
+    [
+     121.87,
+     "Noor writes: If you will eat too much before a race, you'll feel sick."
+    ],
+    [
+     127.0,
+     "Can you spot the mistake?"
+    ],
+    [
+     132.38,
+     "We need eat."
+    ],
+    [
+     133.3,
+     "If you eat too much before a race, you'll feel sick."
+    ],
+    [
+     137.82,
+     "Now think about Energy tips from the Dome kitchen."
+    ],
+    [
+     141.68,
+     "Pause the video and choose."
+    ],
+    [
+     145.16,
+     "What they eat and how they train!"
+    ],
+    [
+     147.64,
+     "As much as how they train."
+    ],
+    [
+     150.15,
+     "Let's remember."
+    ],
+    [
+     151.32,
+     "Use if or unless plus present simple, then will or won't plus verb for a real possible result."
+    ],
+    [
+     159.18,
+     "For example: If you drink water, you won't feel thirsty."
+    ],
+    [
+     163.76,
+     "Well done, shining star! Now practise lesson 2.2 on Camday."
+    ]
+   ],
+   "times": {
+    "2.2-k1": 53.93,
+    "2.2-k2": 144.11
+   },
+   "chapters": [
+    [
+     8.39,
+     "Energy tips from the Dome kitchen"
+    ],
+    [
+     19.4,
+     "New words"
+    ],
+    [
+     38.75,
+     "More new words"
+    ],
+    [
+     50.56,
+     "Quick check"
+    ],
+    [
+     61.91,
+     "Read along: Energy tips from the Dome kitchen"
+    ],
+    [
+     74.51,
+     "First conditional with if and unless"
+    ],
+    [
+     93.43,
+     "Together"
+    ],
+    [
+     121.62,
+     "Spot the mistake"
+    ],
+    [
+     137.57,
+     "Your turn"
+    ],
+    [
+     149.9,
+     "Remember"
+    ]
+   ],
+   "up": true,
    "burned": true
   }
  }
