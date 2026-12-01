@@ -178,6 +178,10 @@ class EUnit(YUnit):
         st = self.stage; o = "O" + L["id"].split(".")[1]
         s = self.section(L["id"], L["title"], [o]); s.L = L
         s.words(*L["W"])
+        try: ex = __import__(f"examples{st}").EX.get(L["id"], {})   # an example sentence, question and picture scene for each new word
+        except ImportError: ex = {}
+        for v in s.vocab:
+            if v["w"] in ex: v["ex"], v["ask"], v["scene"] = ex[v["w"]]
         g_pool, g_res = L["g"][:-2], L["g"][-2:]
         q_pool, q_res = L["q"][:-1], L["q"][-1:]
         t_pool, t_res = L["t"][:-1], L["t"][-1:]

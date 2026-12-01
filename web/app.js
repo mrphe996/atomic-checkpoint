@@ -909,11 +909,12 @@
           if (!ok && tries >= 3) f1.append(el('li', {}, 'The word is: ', el('b', {}, v.w), '. Type it once more to remember it.')); } }, 'Check'), f1);
       box.append(s1);
       // 2. the word in a sentence from the lesson
-      const ex = inText(v.w);
-      if (ex) { const form = ex.match(rx(v.w))[0], gap = ex.replace(form, '_____');
+      const ex = v.ex || inText(v.w), own = inText(v.w), gs = [own, v.ask].find(x => x && x !== v.ex && rx(v.w).test(x)) || (v.ex ? null : ex);   // the gap sentence is never the example just shown
+      if (v.ex && v.scene) box.append(wordScene(v));   // the example as a small animated picture story
+      if (gs) { const form = gs.match(rx(v.w))[0], gap = gs.replace(form, '_____');
         const w2 = field('Missing word', 'Missing word'), f2 = el('ul', { style: 'margin:6px 0 0;padding-left:18px' });
-        box.append(el('div', { style: 'margin-top:16px' }, el('b', {}, '2. Complete the sentence from the lesson.'), el('p', { style: 'margin:6px 0;font-size:17px' }, gap), w2,
-          el('button', { type: 'button', class: 'btn small primary', style: 'margin-top:8px', onclick: () => { f2.innerHTML = ''; const ok = low(w2.value) === low(form); f2.append(mark(ok, ok ? 'Yes! ' + ex : low(w2.value).startsWith(stem(v.w)) ? `Right word – now check its ending: the sentence needs “${form.slice(0, stem(v.w).length)}…”.` : 'Read the sentence again. Which new word fits?')); } }, 'Check'), f2)); }
+        box.append(el('div', { style: 'margin-top:16px' }, el('b', {}, '2. Write the missing word.'), el('p', { style: 'margin:6px 0;font-size:17px' }, gap), w2,
+          el('button', { type: 'button', class: 'btn small primary', style: 'margin-top:8px', onclick: () => { f2.innerHTML = ''; const ok = low(w2.value) === low(form); f2.append(mark(ok, ok ? 'Yes! ' + gs : low(w2.value).startsWith(stem(v.w)) ? `Right word – now check its ending: the sentence needs “${form.slice(0, stem(v.w).length)}…”.` : 'Read the sentence again. Which new word fits?')); } }, 'Check'), f2)); }
       // 3. your own sentence and your own question
       const w3 = field(`Write a sentence with “${v.w}”`, 'My sentence'), w4 = field(`Write a question with “${v.w}”`, 'My question'), f3 = el('ul', { style: 'margin:6px 0 0;padding-left:18px' });
       const QW = /^(what|where|when|why|who|whose|which|how|do|does|did|is|are|was|were|can|could|will|would|should|have|has|had)\b/i;
@@ -930,13 +931,40 @@
             mark(okQ[0], okQ[0] ? `Content: you used “${v.w}”.` : `Content: use the word “${v.w}”.`), mark(okQ[3], okQ[3] ? 'Grammar: it starts like a question.' : 'Grammar: start with a question word (What, Where, How …) or a helping verb (Do, Is, Can …).'),
             mark(okQ[2], okQ[2] ? 'Punctuation: capital letter and question mark.' : 'Punctuation: start with a capital letter and end with “?”.'));
           if (okA.every(Boolean) && okQ.every(Boolean)) { done.add(v.w); st.wp[s.id] = [...done]; Core.persist(); f3.append(el('li', { style: 'list-style:none;margin-left:-18px;color:#1F9D61;font-weight:800;margin-top:6px' }, '⭐ Great work! This word is done.')); }
-          else if (ex) f3.append(el('li', { style: 'list-style:none;margin-left:-18px;margin-top:6px' }, el('span', { class: 'muted' }, 'Example from the lesson: '), ex));
+          if (ex) f3.append(el('li', { style: 'list-style:none;margin-left:-18px;margin-top:6px' }, el('span', { class: 'muted' }, 'Examples: '), ex, v.ask ? el('br') : null, v.ask || ''));
         } }, 'Check my sentences'), f3));
       box.append(el('div', { class: 'btnrow', style: 'margin-top:14px' },
         i > 0 ? el('button', { type: 'button', class: 'btn small', onclick: () => { i--; draw(); } }, '← Previous word') : null,
         i < words.length - 1 ? el('button', { type: 'button', class: 'btn small gold', onclick: () => { i++; draw(); } }, 'Next word →') : el('span', { class: 'muted' }, 'That was the last word.')));
     };
     draw(); return box;
+  }
+  // the new word in a sentence, as a small animation: the picture pieces fly in and bounce, the sentence appears word by word, the new word lights up
+  function wordScene(v) {
+    if (!document.getElementById('wsceneCss')) document.head.append(el('style', { id: 'wsceneCss' }, `
+      .wscene{margin-top:16px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#FFF6D8,#E8F4FF);overflow:hidden}
+      .wscene .pics{display:flex;gap:18px;justify-content:center;font-size:54px;min-height:72px}
+      .wscene .pics span{display:inline-block;opacity:0;animation:wsIn .7s cubic-bezier(.3,1.6,.5,1) forwards, wsBob 2.4s ease-in-out infinite}
+      .wscene .sent{font-size:20px;line-height:1.5;text-align:center;margin:10px 0 4px}
+      .wscene .sent span{opacity:0;animation:wsWord .35s ease-out forwards}
+      .wscene .sent .nw{background:#FFE555;border-radius:6px;padding:0 4px;font-weight:800;animation:wsWord .35s ease-out forwards, wsPop .6s ease-in-out 2}
+      @keyframes wsIn{from{opacity:0;transform:translateY(40px) scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+      @keyframes wsBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+      @keyframes wsWord{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+      @keyframes wsPop{50%{transform:scale(1.18)}}
+      @media (prefers-reduced-motion: reduce){.wscene *{animation:none!important;opacity:1!important}}`));
+    const low = x => String(x).toLowerCase(), stem = low(v.w).slice(0, Math.max(3, v.w.length - 2));
+    const box = el('div', { class: 'wscene' });
+    const play = () => {
+      box.innerHTML = ''; const pics = el('div', { class: 'pics', 'aria-hidden': 'true' }); const sent = el('p', { class: 'sent' });
+      [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(v.scene)].map(x => x.segment).filter(x => x.trim()).forEach((e, i) => pics.append(el('span', { style: `animation-delay:${i * 0.35}s, ${i * 0.35 + 0.7}s` }, e)));
+      const words = v.ex.split(' '), first = words.findIndex(w => low(w).startsWith(stem)), n = low(v.w).split(' ').length;
+      words.forEach((w, i) => sent.append(el('span', { class: i >= first && i < first + n && first >= 0 ? 'nw' : '', style: `animation-delay:${1 + i * 0.18}s${i >= first && i < first + n && first >= 0 ? `, ${1.4 + i * 0.18}s` : ''}` }, w), ' '));
+      box.append(el('b', {}, `See “${v.w}” in a sentence`), pics, sent, el('div', { style: 'text-align:center' },
+        el('button', { type: 'button', class: 'btn small ghost', onclick: () => { try { const u = new SpeechSynthesisUtterance(v.ex); u.lang = 'en-GB'; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { } } }, '🔊 Listen'),
+        el('button', { type: 'button', class: 'btn small ghost', style: 'margin-left:8px', onclick: play }, '↺ Play again')));
+    };
+    play(); return box;
   }
   function sciRead(s, vs) {
     vs.tries = vs.tries || {}; const live = liveTry(vs);
