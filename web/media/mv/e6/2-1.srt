@@ -1,183 +1,243 @@
 1
-00:00:00,600 --> 00:00:02,420
+00:00:00,600 --> 00:00:02,470
 You are a shining star!
 
 2
-00:00:02,470 --> 00:00:03,080
+00:00:02,520 --> 00:00:03,140
 I'm Bao.
 
 3
-00:00:03,130 --> 00:00:04,380
+00:00:03,190 --> 00:00:04,470
 Stage 6 English.
 
 4
-00:00:04,430 --> 00:00:08,360
+00:00:04,520 --> 00:00:08,530
 Lesson 2.1: What can we get from sport?
 
 5
-00:00:08,410 --> 00:00:11,880
+00:00:08,580 --> 00:00:12,280
 The Sports Dome keeps a record of every visitor.
 
 6
-00:00:11,930 --> 00:00:18,080
+00:00:12,330 --> 00:00:18,850
 Last week, forty explorers answered one question: what do you get from sport?
 
 7
-00:00:18,130 --> 00:00:22,620
+00:00:18,900 --> 00:00:23,180
 Racquet: a bat with strings, used in tennis and badminton.
 
 8
-00:00:22,670 --> 00:00:27,080
+00:00:23,230 --> 00:00:27,460
 Goggles: glasses that keep water out of your eyes.
 
 9
-00:00:27,130 --> 00:00:31,620
+00:00:27,510 --> 00:00:32,040
 Shin pads: hard covers that protect the front of your legs.
 
 10
-00:00:31,670 --> 00:00:35,400
+00:00:32,090 --> 00:00:35,850
 Goalposts: the two posts that make a goal.
 
 11
-00:00:35,450 --> 00:00:39,340
+00:00:35,900 --> 00:00:39,620
 Pitch: a field where football or hockey is played.
 
 12
-00:00:39,390 --> 00:00:44,780
+00:00:39,670 --> 00:00:44,850
 Court: a flat area marked with lines for tennis or basketball.
 
 13
-00:00:44,830 --> 00:00:46,980
+00:00:44,900 --> 00:00:47,060
 Trunks: shorts for swimming.
 
 14
-00:00:47,030 --> 00:00:51,530
+00:00:47,110 --> 00:00:51,650
 Shuttlecock: the light object you hit in badminton.
 
 15
-00:00:51,580 --> 00:00:52,460
+00:00:51,700 --> 00:00:52,570
 Quick check.
 
 16
-00:00:52,510 --> 00:00:55,930
+00:00:52,620 --> 00:00:56,050
 Pause the video and choose.
 
 17
-00:00:55,980 --> 00:00:56,550
+00:00:56,100 --> 00:00:56,690
 Racquet!
 
 18
-00:00:56,600 --> 00:01:02,040
+00:00:56,740 --> 00:01:02,300
 Racquet means a bat with strings, used in tennis and badminton.
 
 19
-00:01:02,090 --> 00:01:06,180
-Eighteen said they liked being part of a team.
+00:01:02,350 --> 00:01:05,700
+She hit the ball hard with her racquet.
 
 20
-00:01:06,230 --> 00:01:08,810
-Ten liked meeting new friends.
+00:01:05,750 --> 00:01:09,050
+Swimmers wear goggles to protect their eyes.
 
 21
-00:01:08,860 --> 00:01:15,910
-Seven said sport made them feel healthy, and five enjoyed playing in a competition.
+00:01:09,100 --> 00:01:13,360
+Football players wear shin pads under their socks.
 
 22
-00:01:15,960 --> 00:01:20,600
-Say why you like a sport with because, so and as long as.
+00:01:13,410 --> 00:01:16,400
+The ball hit one of the goalposts.
 
 23
-00:01:20,650 --> 00:01:25,500
-Use you can or you need to explain what the sport is like.
+00:01:16,450 --> 00:01:19,510
+The players ran onto the football pitch.
 
 24
-00:01:25,550 --> 00:01:30,220
-For example: I love it because you can play anywhere.
+00:01:19,560 --> 00:01:23,120
+We play basketball on the school court.
 
 25
-00:01:30,270 --> 00:01:34,020
-You need goggles, so your eyes don't hurt.
+00:01:23,170 --> 00:01:27,060
+He put on his swimming trunks and jumped in.
 
 26
-00:01:34,070 --> 00:01:37,240
-You can play as long as there is space.
+00:01:27,110 --> 00:01:30,030
+The shuttlecock flew over the net.
 
 27
-00:01:37,290 --> 00:01:38,650
-Let's try together.
+00:01:30,080 --> 00:01:30,780
+Your turn.
 
 28
-00:01:38,700 --> 00:01:45,110
-I love hockey blank you work as a team.
+00:01:30,830 --> 00:01:39,490
+Pause the video and write your own sentence with pitch.
 
 29
-00:01:45,160 --> 00:01:45,690
-Because!
+00:01:39,540 --> 00:01:40,980
+Here is one example.
 
 30
-00:01:45,740 --> 00:01:49,230
-I love hockey because you work as a team.
+00:01:41,030 --> 00:01:44,500
+The players ran onto the football pitch.
 
 31
-00:01:49,280 --> 00:01:50,260
-And this one.
+00:01:44,550 --> 00:01:46,820
+Now write a question with pitch.
 
 32
-00:01:50,310 --> 00:01:58,390
-You don't need a proper pitch blank there is enough space.
+00:01:46,870 --> 00:01:52,530
+Pause the video.
 
 33
-00:01:58,440 --> 00:01:59,180
-As long as!
+00:01:52,580 --> 00:01:57,230
+For example: Is there a football pitch near your home?
 
 34
-00:01:59,230 --> 00:02:04,240
-You don't need a proper pitch as long as there is enough space.
+00:01:57,280 --> 00:02:00,620
+Eighteen said they liked being part of a team.
 
 35
-00:02:04,290 --> 00:02:09,380
-Noor writes: I wear goggles because of the water doesn't hurt my eyes.
+00:02:00,670 --> 00:02:03,470
+Ten liked meeting new friends.
 
 36
-00:02:09,430 --> 00:02:14,760
-Can you spot the mistake?
+00:02:03,520 --> 00:02:09,920
+Seven said sport made them feel healthy, and five enjoyed playing in a competition.
 
 37
-00:02:14,810 --> 00:02:15,550
-We need so.
-
-38
-00:02:15,600 --> 00:02:19,640
-I wear goggles so the water doesn't hurt my eyes.
-
-39
-00:02:19,690 --> 00:02:22,680
-Now think about The Sports Dome survey.
-
-40
-00:02:22,730 --> 00:02:26,190
-Pause the video and choose.
-
-41
-00:02:26,240 --> 00:02:26,660
-Forty!
-
-42
-00:02:26,710 --> 00:02:29,150
-Forty explorers answered.
-
-43
-00:02:29,200 --> 00:02:30,240
-Let's remember.
-
-44
-00:02:30,290 --> 00:02:34,930
+00:02:09,970 --> 00:02:14,610
 Say why you like a sport with because, so and as long as.
 
-45
-00:02:34,980 --> 00:02:39,260
+38
+00:02:14,660 --> 00:02:19,100
+Use you can or you need to explain what the sport is like.
+
+39
+00:02:19,150 --> 00:02:23,770
 For example: I love it because you can play anywhere.
 
+40
+00:02:23,820 --> 00:02:27,010
+You need goggles, so your eyes don't hurt.
+
+41
+00:02:27,060 --> 00:02:30,250
+You can play as long as there is space.
+
+42
+00:02:30,300 --> 00:02:31,640
+Let's try together.
+
+43
+00:02:31,690 --> 00:02:38,060
+I love hockey blank you work as a team.
+
+44
+00:02:38,110 --> 00:02:38,670
+Because!
+
+45
+00:02:38,720 --> 00:02:42,340
+I love hockey because you work as a team.
+
 46
-00:02:39,310 --> 00:02:45,750
+00:02:42,390 --> 00:02:43,330
+And this one.
+
+47
+00:02:43,380 --> 00:02:51,290
+You don't need a proper pitch blank there is enough space.
+
+48
+00:02:51,340 --> 00:02:52,080
+As long as!
+
+49
+00:02:52,130 --> 00:02:57,170
+You don't need a proper pitch as long as there is enough space.
+
+50
+00:02:57,220 --> 00:03:02,120
+Noor writes: I wear goggles because of the water doesn't hurt my eyes.
+
+51
+00:03:02,170 --> 00:03:07,440
+Can you spot the mistake?
+
+52
+00:03:07,490 --> 00:03:08,240
+We need so.
+
+53
+00:03:08,290 --> 00:03:12,350
+I wear goggles so the water doesn't hurt my eyes.
+
+54
+00:03:12,400 --> 00:03:15,240
+Now think about The Sports Dome survey.
+
+55
+00:03:15,290 --> 00:03:18,650
+Pause the video and choose.
+
+56
+00:03:18,700 --> 00:03:19,160
+Forty!
+
+57
+00:03:19,210 --> 00:03:21,860
+Forty explorers answered.
+
+58
+00:03:21,910 --> 00:03:22,960
+Let's remember.
+
+59
+00:03:23,010 --> 00:03:27,700
+Say why you like a sport with because, so and as long as.
+
+60
+00:03:27,750 --> 00:03:32,300
+For example: I love it because you can play anywhere.
+
+61
+00:03:32,350 --> 00:03:38,750
 Well done, shining star! Now practise lesson 2.1 on Camday.
