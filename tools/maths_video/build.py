@@ -34,8 +34,18 @@ def lesson(stage, unit, sec):
 
 
 GUIDE = {1: "Spike", 2: "Clawdia", 3: "Waddles", 4: "Polly", 5: "Zib", 6: "Turbo"}   # the Maths guide of each primary stage (web/islands.js GUIDE_FOR, world key 10 + stage)
-SGUIDE = {1: "Ranger Hoot", 2: "Captain Pearl", 3: "Kiko", 4: "Captain Shelly", 5: "Astro", 6: "Pip"}   # the Science guide of each primary world (web/islands.js THEMES); the voice is the Maths voice of the same stage
-MINIMAX = {1, 2, 5}   # stages whose guide voice is a MiniMax voice (pause tag <#s#>), the rest are ElevenLabs
+SGUIDE = {1: "Ranger Hoot", 2: "Captain Pearl", 3: "Kiko", 4: "Captain Shelly", 5: "Astro", 6: "Pip"}   # the Science guide of each primary world (web/islands.js THEMES)
+# the guide's voice = the voice of its island clips (web/media/isles/s<key>), key = Science stage or 10 + Maths stage;
+# speed: VoiceZuno speed that gives ~105 wpm (S1–2), ~115 (S3–4), ~125 (S5–6) over the whole recording, pauses included
+VOICE = {1: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 2: ("sd9c06~209533299589186", "minimax"), 3: ("mdzEgLpu0FjTwYs5oot0", "elevenlabs"),
+         4: ("ocZQ262SsZb9RIxcQBOj", "elevenlabs"), 5: ("2PcKQDwPdAJsnWVOpEhO", "elevenlabs"), 6: ("sd9c06~299389034430530", "minimax"),
+         11: ("sd9c06~273587280617673", "minimax"), 12: ("sd9c06~253001138888768", "minimax"), 13: ("loY1uopAz31XyhAEhNSa", "elevenlabs"),
+         14: ("Nggzl2QAXh3OijoXD116", "elevenlabs"), 15: ("sd9c06~209533299589203", "minimax"), 16: ("Ke48uAiVVsH3M4p3eph9", "elevenlabs")}
+# (VoiceZuno speed, extra slow-down after download): talking pace ~145 wpm S1–2, ~155 S3–4, ~165 S5–6 (pauses not counted)
+SPEED = {1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.75, 1)}
+KEY = lambda stage: LV(stage) if SCI(stage) else 10 + stage
+MINIMAX = lambda stage: VOICE[KEY(stage)][1] == "minimax"   # MiniMax pause tag <#s#>, ElevenLabs <break>
+assert len(VOICE) == 12 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
 
 
 def paragraphs(stage, unit, sec):
@@ -52,8 +62,8 @@ def paragraphs(stage, unit, sec):
 def cmd_text(stage, unit, sec):
     p = paragraphs(stage, unit, sec); d = work(stage, sec)
     open(os.path.join(d, "narration.txt"), "w").write("\n\n".join(p))
-    open(os.path.join(d, "narration1.txt"), "w").write(("\n\n<#1.5#>\n\n" if LV(stage) in MINIMAX else BREAK).join(p))   # one recording: `audio1` cuts it at the breaks
-    print(f"{len(p)} paragraphs, {sum(map(len, p))} characters → {d}/narration.txt")
+    open(os.path.join(d, "narration1.txt"), "w").write(("\n\n<#1.5#>\n\n" if MINIMAX(stage) else BREAK).join(p))   # one recording: `audio1` cuts it at the breaks
+    print(f"{len(p)} paragraphs, {sum(map(len, p))} characters → {d}/narration.txt · voice {VOICE[KEY(stage)]}")
 
 
 BREAK = '\n\n<break time="1.5s" />\n\n'
@@ -63,15 +73,23 @@ def cmd_audio1(stage, unit, sec, url):
     """One recording of narration1.txt, cut into one clip per paragraph at the long silences (the breaks)."""
     p = paragraphs(stage, unit, sec); d = work(stage, sec); whole = os.path.join(d, "whole.mp3")
     subprocess.run(["curl", "-sS", "-f", "--retry", "5", "--retry-all-errors", "-o", whole, url], check=True)
-    log = subprocess.run(["ffmpeg", "-i", whole, "-af", "silencedetect=noise=-40dB:d=1.0", "-f", "null", "-"], capture_output=True, text=True).stderr
-    gaps = list(zip(map(float, re.findall(r"silence_start: ([\d.]+)", log)), map(float, re.findall(r"silence_end: ([\d.]+)", log))))
-    total = len(pcm(whole)) / 2 / RATE; gaps = [g for g in gaps if g[0] > 0.2 and g[1] < total - 0.2]
+    tempo = SPEED.get(KEY(stage), (1, 1))[1]
+    if tempo != 1 and url.startswith("http"):   # the voice is still too quick at VoiceZuno's slowest speed: stretch it, pitch kept (a local whole.mp3 is already stretched)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", whole, "-af", f"rubberband=tempo={tempo}", whole + ".mp3"], check=True); os.replace(whole + ".mp3", whole)
+    total = len(pcm(whole)) / 2 / RATE
+    for d_min in (1.0, 0.6):   # the voice sometimes shortens a break: then look at shorter silences too
+        log = subprocess.run(["ffmpeg", "-i", whole, "-af", f"silencedetect=noise=-40dB:d={d_min}", "-f", "null", "-"], capture_output=True, text=True).stderr
+        gaps = list(zip(map(float, re.findall(r"silence_start: ([\d.]+)", log)), map(float, re.findall(r"silence_end: ([\d.]+)", log))))
+        gaps = [g for g in gaps if g[0] > 0.2 and g[1] < total - 0.2]
+        if len(gaps) >= len(p) - 1: break
     assert len(gaps) >= len(p) - 1, f"{len(p)} paragraphs but {len(gaps)} long silences: use split=paragraph + `audio` for this lesson"
     gaps = sorted(sorted(gaps, key=lambda g: g[0] - g[1])[:len(p) - 1])   # the breaks are the longest silences; a slow pause inside a sentence is shorter
     cuts = [0] + [x for g in gaps for x in g] + [total]
+    rates = sorted(len(t) / (cuts[2 * i + 1] - cuts[2 * i]) for i, t in enumerate(p) if len(t) >= 40); mid = rates[len(rates) // 2]
     for i, text in enumerate(p):
         a, b = max(0, cuts[2 * i] - 0.08), cuts[2 * i + 1] + 0.12
         assert len(text) < 8 or 2 < len(text) / (b - a) < 30, f"paragraph {i} is {b - a:.1f}s for {len(text)} characters – a cut is in the wrong place"
+        assert len(text) < 40 or 0.6 < len(text) / (cuts[2 * i + 1] - cuts[2 * i]) / mid < 1.6, f"paragraph {i} reads at an odd pace – a cut is in the wrong place"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", whole, "-ss", str(a), "-to", str(b), "-ac", "1", "-ar", str(RATE), os.path.join(d, f"p{i:03d}.wav")], check=True)
     print("cut into", len(p), "clips")
 
