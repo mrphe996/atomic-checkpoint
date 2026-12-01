@@ -1,179 +1,239 @@
 1
-00:00:00,600 --> 00:00:02,520
+00:00:00,600 --> 00:00:02,450
 You are a shining star!
 
 2
-00:00:02,570 --> 00:00:03,200
+00:00:02,500 --> 00:00:03,110
 I'm Bao.
 
 3
-00:00:03,250 --> 00:00:04,570
+00:00:03,160 --> 00:00:04,440
 Stage 6 English.
 
 4
-00:00:04,620 --> 00:00:08,360
+00:00:04,490 --> 00:00:08,130
 Lesson 9.3: A day out for the arts.
 
 5
-00:00:08,410 --> 00:00:10,960
+00:00:08,180 --> 00:00:10,530
 SATURDAY IN THE ART QUARTER.
 
 6
-00:00:11,010 --> 00:00:14,210
+00:00:10,580 --> 00:00:13,800
 Itinerary: a plan of a journey or a day out.
 
 7
-00:00:14,260 --> 00:00:18,610
+00:00:13,850 --> 00:00:18,220
 Exhibition: a show of art or objects for the public.
 
 8
-00:00:18,660 --> 00:00:22,600
+00:00:18,270 --> 00:00:22,530
 Workshop: a class where you make or practise something.
 
 9
-00:00:22,650 --> 00:00:26,570
+00:00:22,580 --> 00:00:26,760
 Performance: a show of music, dance or theatre.
 
 10
-00:00:26,620 --> 00:00:29,590
+00:00:26,810 --> 00:00:29,590
 Gallery: a building where art is shown.
 
 11
-00:00:29,640 --> 00:00:33,540
+00:00:29,640 --> 00:00:33,340
 Arrangement: a plan for something to happen.
 
 12
-00:00:33,590 --> 00:00:36,970
+00:00:33,390 --> 00:00:36,880
 Timetable: a list of times when things happen.
 
 13
-00:00:37,020 --> 00:00:41,470
+00:00:36,930 --> 00:00:41,500
 Ticket: a piece of paper that lets you enter a place.
 
 14
-00:00:41,520 --> 00:00:42,310
+00:00:41,550 --> 00:00:42,380
 Quick check.
 
 15
-00:00:42,360 --> 00:00:45,620
+00:00:42,430 --> 00:00:45,770
 Pause the video and choose.
 
 16
-00:00:45,670 --> 00:00:46,400
+00:00:45,820 --> 00:00:46,540
 Itinerary!
 
 17
-00:00:46,450 --> 00:00:50,780
+00:00:46,590 --> 00:00:50,860
 Itinerary means a plan of a journey or a day out.
 
 18
-00:00:50,830 --> 00:00:54,290
-9.30, The Glass Gallery opens.
+00:00:50,910 --> 00:00:54,120
+Our itinerary starts at the gallery.
 
 19
-00:00:54,340 --> 00:00:56,790
-Exhibition: 'Birds of Light'.
+00:00:54,170 --> 00:00:57,590
+There is an exhibition of glass birds.
 
 20
-00:00:56,840 --> 00:01:03,990
-Use the present continuous for fixed personal arrangements (We're meeting at nine).
+00:00:57,640 --> 00:01:00,230
+Aya is doing a pottery workshop.
 
 21
-00:01:04,040 --> 00:01:10,670
-Use the present simple for timetables and programmes (The museum opens at ten.
+00:01:00,280 --> 00:01:04,330
+The drum performance begins at half past two.
 
 22
-00:01:10,720 --> 00:01:13,280
-The show starts at 3 p.m.).
+00:01:04,380 --> 00:01:06,730
+The gallery opens at ten.
 
 23
-00:01:13,330 --> 00:01:17,420
-For example: We're visiting the gallery on Saturday.
+00:01:06,780 --> 00:01:09,940
+We have an arrangement to meet at four.
 
 24
-00:01:17,470 --> 00:01:20,520
-The train leaves at 8.15.
+00:01:09,990 --> 00:01:13,490
+Check the timetable for the last tram.
 
 25
-00:01:20,570 --> 00:01:22,770
-The workshop begins at two.
+00:01:13,540 --> 00:01:16,580
+You don't need a ticket for public art.
 
 26
-00:01:22,820 --> 00:01:24,160
-Let's try together.
+00:01:16,630 --> 00:01:17,350
+Your turn.
 
 27
-00:01:24,210 --> 00:01:31,220
-We blank meeting Grandma at the station at nine.
+00:01:17,400 --> 00:01:26,270
+Pause the video and write your own sentence with gallery.
 
 28
-00:01:31,270 --> 00:01:31,500
-Are!
+00:01:26,320 --> 00:01:27,770
+Here is one example.
 
 29
-00:01:31,550 --> 00:01:35,310
-We are meeting Grandma at the station at nine.
+00:01:27,820 --> 00:01:30,190
+The gallery opens at ten.
 
 30
-00:01:35,360 --> 00:01:36,240
-And this one.
+00:01:30,240 --> 00:01:32,690
+Now write a question with gallery.
 
 31
-00:01:36,290 --> 00:01:42,060
-The museum blank at ten o'clock.
+00:01:32,740 --> 00:01:38,420
+Pause the video.
 
 32
-00:01:42,110 --> 00:01:42,540
-Opens!
+00:01:38,470 --> 00:01:42,320
+For example: Is there a gallery in your city?
 
 33
-00:01:42,590 --> 00:01:45,660
-The museum opens at ten o'clock.
-
-34
-00:01:45,710 --> 00:01:49,450
-Leo writes: The dance show is starting to at three.
-
-35
-00:01:49,500 --> 00:01:54,870
-Can you spot the mistake?
-
-36
-00:01:54,920 --> 00:01:56,080
-We need starts.
-
-37
-00:01:56,130 --> 00:01:59,130
-The dance show starts at three.
-
-38
-00:01:59,180 --> 00:02:02,570
-Now think about The Art Quarter programme.
-
-39
-00:02:02,620 --> 00:02:06,180
-Pause the video and choose.
-
-40
-00:02:06,230 --> 00:02:06,760
-9.30!
-
-41
-00:02:06,810 --> 00:02:10,790
+00:01:42,370 --> 00:01:45,690
 9.30, The Glass Gallery opens.
 
-42
-00:02:10,840 --> 00:02:11,980
-Let's remember.
+34
+00:01:45,740 --> 00:01:48,410
+Exhibition: 'Birds of Light'.
 
-43
-00:02:12,030 --> 00:02:19,060
+35
+00:01:48,460 --> 00:01:54,980
 Use the present continuous for fixed personal arrangements (We're meeting at nine).
 
-44
-00:02:19,110 --> 00:02:23,640
+36
+00:01:55,030 --> 00:02:01,700
+Use the present simple for timetables and programmes (The museum opens at ten.
+
+37
+00:02:01,750 --> 00:02:04,330
+The show starts at 3 p.m.).
+
+38
+00:02:04,380 --> 00:02:08,510
 For example: We're visiting the gallery on Saturday.
 
+39
+00:02:08,560 --> 00:02:11,570
+The train leaves at 8.15.
+
+40
+00:02:11,620 --> 00:02:14,050
+The workshop begins at two.
+
+41
+00:02:14,100 --> 00:02:15,520
+Let's try together.
+
+42
+00:02:15,570 --> 00:02:22,790
+We blank meeting Grandma at the station at nine.
+
+43
+00:02:22,840 --> 00:02:23,100
+Are!
+
+44
+00:02:23,150 --> 00:02:27,170
+We are meeting Grandma at the station at nine.
+
 45
-00:02:23,690 --> 00:02:30,030
+00:02:27,220 --> 00:02:28,130
+And this one.
+
+46
+00:02:28,180 --> 00:02:34,040
+The museum blank at ten o'clock.
+
+47
+00:02:34,090 --> 00:02:34,480
+Opens!
+
+48
+00:02:34,530 --> 00:02:37,420
+The museum opens at ten o'clock.
+
+49
+00:02:37,470 --> 00:02:41,230
+Leo writes: The dance show is starting to at three.
+
+50
+00:02:41,280 --> 00:02:46,650
+Can you spot the mistake?
+
+51
+00:02:46,700 --> 00:02:47,810
+We need starts.
+
+52
+00:02:47,860 --> 00:02:50,750
+The dance show starts at three.
+
+53
+00:02:50,800 --> 00:02:54,000
+Now think about The Art Quarter programme.
+
+54
+00:02:54,050 --> 00:02:57,480
+Pause the video and choose.
+
+55
+00:02:57,530 --> 00:02:58,050
+9.30!
+
+56
+00:02:58,100 --> 00:03:02,020
+9.30, The Glass Gallery opens.
+
+57
+00:03:02,070 --> 00:03:03,190
+Let's remember.
+
+58
+00:03:03,240 --> 00:03:10,170
+Use the present continuous for fixed personal arrangements (We're meeting at nine).
+
+59
+00:03:10,220 --> 00:03:14,770
+For example: We're visiting the gallery on Saturday.
+
+60
+00:03:14,820 --> 00:03:21,190
 Well done, shining star! Now practise lesson 9.3 on Camday.

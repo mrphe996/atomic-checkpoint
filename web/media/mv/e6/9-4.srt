@@ -1,167 +1,227 @@
 1
-00:00:00,600 --> 00:00:02,480
+00:00:00,600 --> 00:00:02,570
 You are a shining star!
 
 2
-00:00:02,530 --> 00:00:03,150
+00:00:02,620 --> 00:00:03,270
 I'm Bao.
 
 3
-00:00:03,200 --> 00:00:04,490
+00:00:03,320 --> 00:00:04,680
 Stage 6 English.
 
 4
-00:00:04,540 --> 00:00:08,060
+00:00:04,730 --> 00:00:08,380
 Lesson 9.4: Amazing architecture.
 
 5
-00:00:08,110 --> 00:00:16,940
+00:00:08,430 --> 00:00:16,010
 In the middle of the Art Quarter stands a strange new building, and a poem about it is carved into the steps.
 
 6
-00:00:16,990 --> 00:00:19,970
+00:00:16,060 --> 00:00:18,990
 Architecture: the design of buildings.
 
 7
-00:00:20,020 --> 00:00:23,550
+00:00:19,040 --> 00:00:22,510
 Simile: a comparison using like or as.
 
 8
-00:00:23,600 --> 00:00:24,990
+00:00:22,560 --> 00:00:23,940
 Dome: a round roof.
 
 9
-00:00:25,040 --> 00:00:28,640
+00:00:23,990 --> 00:00:27,580
 Spire: a tall, pointed top of a building.
 
 10
-00:00:28,690 --> 00:00:31,880
+00:00:27,630 --> 00:00:30,860
 Reflect: to send back light, like a mirror.
 
 11
-00:00:31,930 --> 00:00:35,000
+00:00:30,910 --> 00:00:34,000
 Curve: a line that bends smoothly.
 
 12
-00:00:35,050 --> 00:00:37,450
+00:00:34,050 --> 00:00:36,420
 Tower: a tall, narrow building.
 
 13
-00:00:37,500 --> 00:00:41,640
+00:00:36,470 --> 00:00:40,580
 Glitter: to shine with small flashes of light.
 
 14
-00:00:41,690 --> 00:00:42,540
+00:00:40,630 --> 00:00:41,450
 Quick check.
 
 15
-00:00:42,590 --> 00:00:45,970
+00:00:41,500 --> 00:00:44,830
 Pause the video and choose.
 
 16
-00:00:46,020 --> 00:00:46,990
+00:00:44,880 --> 00:00:45,790
 Architecture!
 
 17
-00:00:47,040 --> 00:00:50,930
+00:00:45,840 --> 00:00:49,530
 Architecture means the design of buildings.
 
 18
-00:00:50,980 --> 00:00:53,060
-The Glass Lantern.
+00:00:49,580 --> 00:00:53,110
+The architecture of the city is modern.
 
 19
-00:00:53,110 --> 00:01:02,980
-A simile compares two things to make a picture in the reader's mind: like plus noun, or as plus adjective plus as plus noun.
+00:00:53,160 --> 00:00:55,870
+'As tall as a tree' is a simile.
 
 20
-00:01:03,030 --> 00:01:07,370
-For example: The roof is like the sails of a ship.
+00:00:55,920 --> 00:00:58,630
+The building has a golden dome.
 
 21
-00:01:07,420 --> 00:01:10,350
-The tower is as tall as a mountain.
+00:00:58,680 --> 00:01:01,790
+The church spire points to the sky.
 
 22
-00:01:10,400 --> 00:01:13,370
-The windows glitter like stars.
+00:01:01,840 --> 00:01:05,070
+The glass walls reflect the clouds.
 
 23
-00:01:13,420 --> 00:01:14,880
-Let's try together.
+00:01:05,120 --> 00:01:07,880
+The roof has a beautiful curve.
 
 24
-00:01:14,930 --> 00:01:20,730
-The roof curves blank a wave.
+00:01:07,930 --> 00:01:11,190
+The tower is as tall as twenty trees.
 
 25
-00:01:20,780 --> 00:01:21,130
-Like!
+00:01:11,240 --> 00:01:13,920
+The windows glitter at night.
 
 26
-00:01:21,180 --> 00:01:23,870
-The roof curves like a wave.
+00:01:13,970 --> 00:01:14,710
+Your turn.
 
 27
-00:01:23,920 --> 00:01:24,900
-And this one.
+00:01:14,760 --> 00:01:23,780
+Pause the video and write your own sentence with reflect.
 
 28
-00:01:24,950 --> 00:01:31,440
-The tower is as tall blank a mountain.
+00:01:23,830 --> 00:01:25,380
+Here is one example.
 
 29
-00:01:31,490 --> 00:01:31,670
-As!
+00:01:25,430 --> 00:01:28,710
+The glass walls reflect the clouds.
 
 30
-00:01:31,720 --> 00:01:34,910
-The tower is as tall as a mountain.
+00:01:28,760 --> 00:01:31,360
+Now write a question with reflect.
 
 31
-00:01:34,960 --> 00:01:38,330
-Leo writes: The windows shine as diamonds.
+00:01:31,410 --> 00:01:37,150
+Pause the video.
 
 32
-00:01:38,380 --> 00:01:43,910
-Can you spot the mistake?
+00:01:37,200 --> 00:01:40,490
+For example: What can reflect light?
 
 33
-00:01:43,960 --> 00:01:44,880
-We need like.
-
-34
-00:01:44,930 --> 00:01:47,820
-The windows shine like diamonds.
-
-35
-00:01:47,870 --> 00:01:50,510
-Now think about The Glass Lantern.
-
-36
-00:01:50,560 --> 00:01:54,040
-Pause the video and choose.
-
-37
-00:01:54,090 --> 00:01:55,550
-The Glass Lantern!
-
-38
-00:01:55,600 --> 00:01:57,600
+00:01:40,540 --> 00:01:42,650
 The Glass Lantern.
 
-39
-00:01:57,650 --> 00:01:58,760
-Let's remember.
-
-40
-00:01:58,810 --> 00:02:08,860
+34
+00:01:42,700 --> 00:01:52,540
 A simile compares two things to make a picture in the reader's mind: like plus noun, or as plus adjective plus as plus noun.
 
-41
-00:02:08,910 --> 00:02:12,930
+35
+00:01:52,590 --> 00:01:56,780
 For example: The roof is like the sails of a ship.
 
+36
+00:01:56,830 --> 00:01:59,780
+The tower is as tall as a mountain.
+
+37
+00:01:59,830 --> 00:02:02,600
+The windows glitter like stars.
+
+38
+00:02:02,650 --> 00:02:04,070
+Let's try together.
+
+39
+00:02:04,120 --> 00:02:09,860
+The roof curves blank a wave.
+
+40
+00:02:09,910 --> 00:02:10,240
+Like!
+
+41
+00:02:10,290 --> 00:02:12,890
+The roof curves like a wave.
+
 42
-00:02:12,980 --> 00:02:19,190
+00:02:12,940 --> 00:02:13,880
+And this one.
+
+43
+00:02:13,930 --> 00:02:20,300
+The tower is as tall blank a mountain.
+
+44
+00:02:20,350 --> 00:02:20,520
+As!
+
+45
+00:02:20,570 --> 00:02:23,650
+The tower is as tall as a mountain.
+
+46
+00:02:23,700 --> 00:02:26,730
+Leo writes: The windows shine as diamonds.
+
+47
+00:02:26,780 --> 00:02:32,120
+Can you spot the mistake?
+
+48
+00:02:32,170 --> 00:02:33,130
+We need like.
+
+49
+00:02:33,180 --> 00:02:36,150
+The windows shine like diamonds.
+
+50
+00:02:36,200 --> 00:02:38,630
+Now think about The Glass Lantern.
+
+51
+00:02:38,680 --> 00:02:41,990
+Pause the video and choose.
+
+52
+00:02:42,040 --> 00:02:43,400
+The Glass Lantern!
+
+53
+00:02:43,450 --> 00:02:45,350
+The Glass Lantern.
+
+54
+00:02:45,400 --> 00:02:46,470
+Let's remember.
+
+55
+00:02:46,520 --> 00:02:56,260
+A simile compares two things to make a picture in the reader's mind: like plus noun, or as plus adjective plus as plus noun.
+
+56
+00:02:56,310 --> 00:03:00,410
+For example: The roof is like the sails of a ship.
+
+57
+00:03:00,460 --> 00:03:06,950
 Well done, shining star! Now practise lesson 9.4 on Camday.

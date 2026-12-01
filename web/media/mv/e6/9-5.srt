@@ -1,171 +1,231 @@
 1
-00:00:00,600 --> 00:00:02,510
+00:00:00,600 --> 00:00:02,480
 You are a shining star!
 
 2
-00:00:02,560 --> 00:00:03,200
+00:00:02,530 --> 00:00:03,150
 I'm Bao.
 
 3
-00:00:03,250 --> 00:00:04,560
+00:00:03,200 --> 00:00:04,490
 Stage 6 English.
 
 4
-00:00:04,610 --> 00:00:08,430
+00:00:04,540 --> 00:00:08,320
 Lesson 9.5: The girl who drew doors.
 
 5
-00:00:08,480 --> 00:00:14,460
+00:00:08,370 --> 00:00:14,180
 Wren always carried a battered old blue sketchbook and a box of coloured chalk.
 
 6
-00:00:14,510 --> 00:00:25,850
+00:00:14,230 --> 00:00:25,280
 Wherever she went, she drew doors: tiny green doors at the bottom of trees, tall red doors on blank walls, round golden doors on the pavement.
 
 7
-00:00:25,900 --> 00:00:30,240
+00:00:25,330 --> 00:00:29,560
 Creative: good at making new things or having new ideas.
 
 8
-00:00:30,290 --> 00:00:35,880
+00:00:29,610 --> 00:00:35,080
 Imagination: the ability to make pictures and ideas in your mind.
 
 9
-00:00:35,930 --> 00:00:38,170
+00:00:35,130 --> 00:00:37,660
 Solution: the answer to a problem.
 
 10
-00:00:38,220 --> 00:00:42,090
+00:00:37,710 --> 00:00:41,990
 Curious: wanting to know or learn about something.
 
 11
-00:00:42,140 --> 00:00:45,920
+00:00:42,040 --> 00:00:45,720
 Sketchbook: a book with empty pages for drawing.
 
 12
-00:00:45,970 --> 00:00:50,470
+00:00:45,770 --> 00:00:50,140
 Chalk: a soft white or coloured stick for drawing.
 
 13
-00:00:50,520 --> 00:00:54,790
+00:00:50,190 --> 00:00:54,670
 Pavement: the path at the side of a road where people walk.
 
 14
-00:00:54,840 --> 00:00:58,190
+00:00:54,720 --> 00:00:58,210
 Unusual: different from what is normal.
 
 15
-00:00:58,240 --> 00:00:59,160
+00:00:58,260 --> 00:00:59,120
 Quick check.
 
 16
-00:00:59,210 --> 00:01:02,730
+00:00:59,170 --> 00:01:02,590
 Pause the video and choose.
 
 17
-00:01:02,780 --> 00:01:03,410
+00:01:02,640 --> 00:01:03,280
 Creative!
 
 18
-00:01:03,460 --> 00:01:08,590
+00:01:03,330 --> 00:01:08,510
 Creative means good at making new things or having new ideas.
 
 19
-00:01:08,640 --> 00:01:11,480
-'Why doors?' her friends asked.
+00:01:08,560 --> 00:01:10,650
+Wren is very creative.
 
 20
-00:01:11,530 --> 00:01:20,220
-When we use more than one adjective, the usual order is: opinion, size, age, shape, colour, material, noun.
+00:01:10,700 --> 00:01:14,190
+Use your imagination to draw a new world.
 
 21
-00:01:20,270 --> 00:01:25,200
-For example: a beautiful big old round blue glass bottle.
+00:01:14,240 --> 00:01:17,000
+Wren found a clever solution.
 
 22
-00:01:25,250 --> 00:01:27,750
-A strange little green door.
+00:01:17,050 --> 00:01:20,500
+Curious children ask lots of questions.
 
 23
-00:01:27,800 --> 00:01:30,230
-A lovely old wooden box.
+00:01:20,550 --> 00:01:24,160
+She carries her sketchbook everywhere.
 
 24
-00:01:30,280 --> 00:01:31,650
-Let's try together.
+00:01:24,210 --> 00:01:27,060
+She drew a door with green chalk.
 
 25
-00:01:31,700 --> 00:01:36,840
-She found a blank box.
+00:01:27,110 --> 00:01:30,340
+The arrow was drawn on the pavement.
 
 26
-00:01:36,890 --> 00:01:38,190
-Small old wooden!
+00:01:30,390 --> 00:01:33,960
+It was an unusual way to solve the problem.
 
 27
-00:01:38,240 --> 00:01:41,340
-She found a small old wooden box.
+00:01:34,010 --> 00:01:34,740
+Your turn.
 
 28
-00:01:41,390 --> 00:01:42,300
-And this one.
+00:01:34,790 --> 00:01:43,980
+Pause the video and write your own sentence with sketchbook.
 
 29
-00:01:42,350 --> 00:01:47,400
-He drew a blank door.
+00:01:44,030 --> 00:01:45,580
+Here is one example.
 
 30
-00:01:47,450 --> 00:01:49,050
-Strange little green!
+00:01:45,630 --> 00:01:49,190
+She carries her sketchbook everywhere.
 
 31
-00:01:49,100 --> 00:01:52,430
-He drew a strange little green door.
+00:01:49,240 --> 00:01:52,130
+Now write a question with sketchbook.
 
 32
-00:01:52,480 --> 00:01:55,610
-Leo writes: They saw a red round big ball.
+00:01:52,180 --> 00:01:57,960
+Pause the video.
 
 33
-00:01:55,660 --> 00:02:01,050
-Can you spot the mistake?
+00:01:58,010 --> 00:02:01,700
+For example: What is in your sketchbook?
 
 34
-00:02:01,100 --> 00:02:02,580
-We need big round red.
+00:02:01,750 --> 00:02:04,390
+'Why doors?' her friends asked.
 
 35
-00:02:02,630 --> 00:02:05,230
-They saw a big round red ball.
-
-36
-00:02:05,280 --> 00:02:08,290
-Now think about The girl who drew doors.
-
-37
-00:02:08,340 --> 00:02:11,770
-Pause the video and choose.
-
-38
-00:02:11,820 --> 00:02:14,250
-A sketchbook and coloured chalk!
-
-39
-00:02:14,300 --> 00:02:19,380
-A battered old blue sketchbook and a box of coloured chalk.
-
-40
-00:02:19,430 --> 00:02:20,540
-Let's remember.
-
-41
-00:02:20,590 --> 00:02:29,400
+00:02:04,440 --> 00:02:12,980
 When we use more than one adjective, the usual order is: opinion, size, age, shape, colour, material, noun.
 
-42
-00:02:29,450 --> 00:02:34,420
+36
+00:02:13,030 --> 00:02:18,010
 For example: a beautiful big old round blue glass bottle.
 
+37
+00:02:18,060 --> 00:02:20,720
+A strange little green door.
+
+38
+00:02:20,770 --> 00:02:23,070
+A lovely old wooden box.
+
+39
+00:02:23,120 --> 00:02:24,540
+Let's try together.
+
+40
+00:02:24,590 --> 00:02:29,800
+She found a blank box.
+
+41
+00:02:29,850 --> 00:02:31,110
+Small old wooden!
+
+42
+00:02:31,160 --> 00:02:34,200
+She found a small old wooden box.
+
 43
-00:02:34,470 --> 00:02:40,750
+00:02:34,250 --> 00:02:35,200
+And this one.
+
+44
+00:02:35,250 --> 00:02:40,370
+He drew a blank door.
+
+45
+00:02:40,420 --> 00:02:42,010
+Strange little green!
+
+46
+00:02:42,060 --> 00:02:45,380
+He drew a strange little green door.
+
+47
+00:02:45,430 --> 00:02:48,580
+Leo writes: They saw a red round big ball.
+
+48
+00:02:48,630 --> 00:02:54,040
+Can you spot the mistake?
+
+49
+00:02:54,090 --> 00:02:55,660
+We need big round red.
+
+50
+00:02:55,710 --> 00:02:58,420
+They saw a big round red ball.
+
+51
+00:02:58,470 --> 00:03:01,350
+Now think about The girl who drew doors.
+
+52
+00:03:01,400 --> 00:03:04,730
+Pause the video and choose.
+
+53
+00:03:04,780 --> 00:03:07,040
+A sketchbook and coloured chalk!
+
+54
+00:03:07,090 --> 00:03:11,850
+A battered old blue sketchbook and a box of coloured chalk.
+
+55
+00:03:11,900 --> 00:03:13,000
+Let's remember.
+
+56
+00:03:13,050 --> 00:03:21,720
+When we use more than one adjective, the usual order is: opinion, size, age, shape, colour, material, noun.
+
+57
+00:03:21,770 --> 00:03:26,690
+For example: a beautiful big old round blue glass bottle.
+
+58
+00:03:26,740 --> 00:03:33,270
 Well done, shining star! Now practise lesson 9.5 on Camday.
