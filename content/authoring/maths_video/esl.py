@@ -101,8 +101,8 @@ def lesson_video(stage, unit, L):
                     S(f"{who} writes: {wrong[0]} Can you spot the mistake?", EMO("🧒" if who == "Noor" else "👦", X, TOP, 80), T(wrong[0], x=X + 110, y=TOP + 14, w=W - 110, id="bad"), wait=3),
                     S(f"We need {g[1]}. {full}", CROSS("bad"), B(fullb, x=X, y=TOP + 130, color=GREEN, w=W), T(g[3], x=X, y=TOP + 136 + lines(fullb, 46) * 62, w=W, color=GREY))))
     V.append(SC("youtry", "Your turn",
-                S(f"Now think about {L['T']['title']}. Pause the video and choose.", pause=f"{sec}-k2", do=[PAUSE(p2)]),
-                S(f"{a2[0].upper() + a2[1:]}! " + (q[3] if q else ""), B(f"✔ {a2}", x=X, y=TOP + 40, color=GREEN, w=W), *([T(f"“{q[3]}”", x=X, y=TOP + 140, w=W, color=GREY)] if q else []))))
+                S(f"Now think about {L['T']['title'].rstrip('?!.')}. Pause the video and choose.", pause=f"{sec}-k2", do=[PAUSE(p2)]),
+                S(f"{a2[0].upper() + a2[1:].rstrip('.!')}! " + (q[3] if q else ""), B(f"✔ {a2}", x=X, y=TOP + 40, color=GREEN, w=W), *([T(f"“{q[3]}”", x=X, y=TOP + 140, w=W, color=GREY)] if q else []))))
     r0 = sentences(G["rule"])[0]
     V.append(SC("summary", "Remember",
                 S(f"Let's remember. {r0}", T(f"**{G['name']}**", x=X, y=TOP, w=W), T(r0, x=X, y=TOP + 60, w=W)),
