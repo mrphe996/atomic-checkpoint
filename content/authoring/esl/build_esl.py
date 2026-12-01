@@ -14,10 +14,10 @@ for a in sys.argv[1:]:
         for x in tup[3:]: lessons += ekit.parse(x) if isinstance(x, str) else x
         units.append((n, title, strand, blurb, lessons))
     titles = [u[1] for u in units]
-    tf = os.path.join(VID, f"s{st}", "timing.json"); timing = json.load(open(tf)) if os.path.exists(tf) else {}
+    tf = os.path.join(VID, f"s{st}", "timing.json"); timing = json.load(open(tf)) if os.path.exists(tf) and not getattr(mod, "REBUILT", False) else {}   # rebuilt stages: the old lesson videos no longer match
     scripts = {}
     for n, title, strand, blurb, lessons in units:
-        u = ekit.make_unit(st, n, title, strand, blurb, lessons)
+        u = ekit.make_unit(st, n, title, strand, blurb, lessons, read=getattr(mod, "REBUILT", False))
         x = u.eexport(titles, timing.get(str(n)))
         key = 20 + st
         json.dump(x, open(os.path.join(SRC, f"stage{key}-unit{n:02d}.json"), "w"), ensure_ascii=False, indent=1)

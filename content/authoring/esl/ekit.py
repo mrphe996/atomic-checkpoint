@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "young"))
 import ykit
 from ykit import *          # noqa: F401,F403  (kit, PIC, MC, MS, OD, MT, S, finish, ykey, YSection, YUnit, EXQ, pick, others)
 ykit.TAP.add("short")       # from Stage 6 learners also type single missing words
+ykit.TAP.add("para")        # the writing task of a lesson: the learner writes their own sentences
 
 NAMES = ["Ali", "Mia", "Sam", "Zara", "Leo", "Ana", "Kim", "Ben", "Noor", "Tom", "Lina", "Omar"]
 TF = {"True": "👍", "False": "👎"}
@@ -34,7 +35,16 @@ def parse(src):
         tag, _, rest = line.strip().partition(" ")
         f = [x.strip() for x in rest.split("|")]
         if tag == "L":
-            cur = {"id": f[0], "title": f[1], "obj": f[2], "W": [], "g": [], "q": [], "t": [], "o": [], "s": [], "text": [], "G": None, "T": None}; out.append(cur)
+            cur = {"id": f[0], "title": f[1], "obj": f[2], "W": [], "g": [], "q": [], "t": [], "o": [], "s": [], "text": [], "G": None, "T": None, "A": None, "l": [], "P": None}; out.append(cur)
+        # listening (optional):  A title | setting   then   a Speaker: words   and   l question | right | wrong, wrong | why
+        elif tag == "A": cur["A"] = {"title": f[0], "set": f[1] if len(f) > 1 else "", "lines": []}
+        elif tag == "a": who, _, said = rest.partition(":"); cur["A"]["lines"].append([who.strip(), said.strip()])
+        elif tag == "l": cur["l"].append((f[0], f[1], [w.strip() for w in f[2].split(",")], f[3] if len(f) > 3 else ""))
+        # writing (optional):  P task | reader | purpose | min-max sentences | min words   then   p mark-scheme point | key words; key words   and   M model answer
+        elif tag == "P": lo, _, hi = f[3].partition("-"); cur["P"] = {"task": f[0], "reader": f[1], "purpose": f[2], "sent": [int(lo), int(hi or lo)], "words": int(f[4]), "pts": [], "model": ""}
+        elif tag == "p": pt, _, kws = rest.partition(" | "); cur["P"]["pts"].append((pt.strip(), "|".join(k.strip() for k in kws.split(";"))))
+        elif tag == "M": cur["P"]["model"] = rest.strip()
+        elif tag == "x": pass   # a weak example for the author's own check; not shown
         elif tag == "W": cur["W"].append((f[0], f[1], f[2] if len(f) > 2 else "📘"))
         elif tag == "G": cur["G"] = {"name": f[0], "rule": f[1], "ex": [e.strip() for e in f[2].split(" / ")]}
         elif tag == "g": cur["g"].append((f[0], f[1], [w.strip() for w in f[2].split(",")], f[3] if len(f) > 3 else ""))
@@ -51,6 +61,8 @@ def parse(src):
         for k, n in need.items(): assert len(L[k]) >= n, f"{L['id']}: needs {n} '{k}' lines (has {len(L[k])})"
         assert L["G"] and L["T"] and L["paras"], f"{L['id']}: grammar rule, text title and text are required"
         for s_, r, w, _ in L["g"]: assert "___" in s_ and r not in w, f"{L['id']}: bad grammar item {s_}"
+        if L["A"]: assert len(L["A"]["lines"]) >= 4 and len(L["l"]) >= 4, f"{L['id']}: a listening needs 4+ lines and 4+ questions"
+        if L["P"]: assert len(L["P"]["pts"]) >= 3 and L["P"]["model"], f"{L['id']}: a writing task needs 3+ mark-scheme points and a model"
     return out
 
 
@@ -97,6 +109,22 @@ def tpl_read(L, items, o, d="M"):
         q, right, wr, why = pick(r, items)
         return MC(f"Read “{L['T']['title']}”. {q}", right, [(w, why or "Look back at the text.") for w in wr], o=o, d=d, ctx=ctx, reason=why or f"The text tells us: {right}.")
     return t
+
+
+def tpl_listen(L, items, o, d="M"):
+    """a question answered by listening: the words are spoken by the browser and stay hidden until the learner has tried"""
+    A = L["A"]; pay = {"title": A["title"], "set": A["set"], "lines": A["lines"]}
+    def t(r):
+        q, right, wr, why = pick(r, items)
+        return MC(f"Listen to “{A['title']}”. {q}", right, [(w, why or "Listen again.") for w in wr], o=o, d=d, listen=pay, skill="Listening", reason=why or f"The speakers say: {right}.")
+    return t
+
+
+def writing(L, o):
+    """the lesson's writing task (type 'para'): reader, purpose and a mark scheme; many different answers can be right"""
+    P = L["P"]
+    return Q.base("para", f"{P['task']}  Reader: {P['reader']}. Purpose: {P['purpose']}.", "VH", o, "Writing", sentences=P["sent"], minWords=P["words"], frame="",
+                  rubric=[{"pt": p, "kw": [k]} for p, k in P["pts"]], need=max(2, len(P["pts"]) - 1), model=P["model"], partial=[], hint="Plan with key words first. Then check: who will read it, and have you done every part of the task?", ws=1)
 
 
 def tpl_tf(L, items, o, d="H"):
@@ -166,7 +194,11 @@ class EUnit(YUnit):
         if st >= 6:
             tt = tpl_type(g_pool, o)
             if tt: deep.append(tt)
+        if L["A"]:   # listening lessons: listening comes first in Core and Practice; the last question is kept for the Unit Test
+            T[0:0] = [tpl_listen(L, L["l"][:-1], o) for _ in range(3)]; deep.insert(0, tpl_listen(L, L["l"][:-1], o, d="H"))
         s.young(T, EXQ(tpl_gram(g_pool[:1], o)), deep)
+        if L["A"]: self.ttpl(L["id"], tpl_listen(L, L["l"][-1:], o))
+        if L["P"]: s.pools["p"].insert(0, finish(writing(L, o), f"{self.pre}s{s.n}w01"))   # the learner's own writing opens Practice
         # test-only items
         self.ttpl(L["id"], tpl_gram(g_res, o), tpl_read(L, q_res, o), tpl_tf(L, t_res, o), tpl_spell(s_res, o))
         if st >= 6:
@@ -191,6 +223,14 @@ class EUnit(YUnit):
                 x["video"] = {"src": None, "offset": 0, "dur": 180, "range": ""}
                 for i, stp in enumerate(x["stops"]): stp["t"] = 60 + 60 * i; stp["review"] = [0, 0]; stp.pop("after", None)
             x.pop("lesson", None)
+            if not tm and getattr(self, "read", False):   # rebuilt lessons with no video yet: a reading lesson (words, grammar, text) with the two check questions
+                L = s.L
+                x["lesson"] = [{"k": "idea", "t": "New words", "p": [f"**{w}** – {d}" for w, d, _ in L["W"]]},
+                               {"k": "method", "t": L["G"]["name"], "p": [L["G"]["rule"]] + [f"Example: {e}" for e in L["G"]["ex"]]},
+                               {"k": "idea", "t": L["T"]["title"], "p": L["paras"]}]
+                if L["A"]: x["lesson"].append({"k": "tip", "t": "Listening", "p": [f"In Practice you will listen to “{L['A']['title']}”. {L['A']['set']} Listen first: the words appear after you answer."]})
+                if L["P"]: x["lesson"].append({"k": "tip", "t": "Your writing", "p": [L["P"]["task"], f"Reader: {L['P']['reader']}. Purpose: {L['P']['purpose']}."]})
+                for i, stp in enumerate(x["stops"]): stp["t"] = i + 1; stp["after"] = (0, 2)[i]
             secs.append(x)
         segs = {}
         for s in secs:
@@ -205,9 +245,9 @@ class EUnit(YUnit):
                 "mindmap": {"id": "root", "t": self.title, "sec": None, "kids": [{"id": f"k{i}", "t": L["title"], "d": L["obj"], "obj": "O" + L["id"].split(".")[1], "sec": L["id"]} for i, L in enumerate(self.lessons)]}}
 
 
-def make_unit(stage, n, title, strand, blurb, lessons):
+def make_unit(stage, n, title, strand, blurb, lessons, read=False):
     objs = {f"O{L['id'].split('.')[1]}": {"code": f"Stage {stage} · {strand}", "sec": L["id"], "codeNote": "", "t": L["obj"]} for L in lessons}
-    u = EUnit(n, title, strand, blurb, objs, stage)
+    u = EUnit(n, title, strand, blurb, objs, stage); u.read = read
     for L in lessons: u.add(L)
     return u
 
