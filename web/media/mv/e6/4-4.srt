@@ -1,183 +1,247 @@
 1
-00:00:00,600 --> 00:00:02,540
+00:00:00,600 --> 00:00:02,500
 You are a shining star!
 
 2
-00:00:02,590 --> 00:00:03,230
+00:00:02,550 --> 00:00:03,180
 I'm Bao.
 
 3
-00:00:03,280 --> 00:00:04,620
+00:00:03,230 --> 00:00:04,540
 Stage 6 English.
 
 4
-00:00:04,670 --> 00:00:08,100
+00:00:04,590 --> 00:00:07,980
 Lesson 4.4: Changing the world.
 
 5
-00:00:08,150 --> 00:00:11,670
+00:00:08,030 --> 00:00:11,600
 Hassan's essay won the Tech Tower writing prize.
 
 6
-00:00:11,720 --> 00:00:14,160
+00:00:11,650 --> 00:00:14,110
 It is printed on the wall.
 
 7
-00:00:14,210 --> 00:00:17,260
+00:00:14,160 --> 00:00:17,300
 Persuade: to make someone agree with you.
 
 8
-00:00:17,310 --> 00:00:21,590
+00:00:17,350 --> 00:00:21,750
 Essay: a short piece of writing about one subject.
 
 9
-00:00:21,640 --> 00:00:24,780
+00:00:21,800 --> 00:00:24,980
 Opinion: what you think about something.
 
 10
-00:00:24,830 --> 00:00:28,680
+00:00:25,030 --> 00:00:28,920
 Revolutionary: changing things completely.
 
 11
-00:00:28,730 --> 00:00:32,950
+00:00:28,970 --> 00:00:33,130
 Communicate: to share information with other people.
 
 12
-00:00:33,000 --> 00:00:36,790
+00:00:33,180 --> 00:00:36,920
 Furthermore: also; and more importantly.
 
 13
-00:00:36,840 --> 00:00:39,660
+00:00:36,970 --> 00:00:39,710
 Conclusion: the end part of an essay.
 
 14
-00:00:39,710 --> 00:00:43,620
+00:00:39,760 --> 00:00:43,580
 Argument: a reason that supports an opinion.
 
 15
-00:00:43,670 --> 00:00:44,510
+00:00:43,630 --> 00:00:44,510
 Quick check.
 
 16
-00:00:44,560 --> 00:00:47,890
+00:00:44,560 --> 00:00:48,010
 Pause the video and choose.
 
 17
-00:00:47,940 --> 00:00:48,610
+00:00:48,060 --> 00:00:48,710
 Persuade!
 
 18
-00:00:48,660 --> 00:00:52,820
+00:00:48,760 --> 00:00:52,860
 Persuade means to make someone agree with you.
 
 19
-00:00:52,870 --> 00:00:59,150
-In my opinion, the most important invention in history is the printing press.
+00:00:52,910 --> 00:00:56,780
+Hassan wants to persuade readers to agree with him.
 
 20
-00:00:59,200 --> 00:01:05,190
-Before it, every book was copied by hand, so books were rare and expensive.
+00:00:56,830 --> 00:00:59,480
+Hassan's essay won the writing prize.
 
 21
-00:01:05,240 --> 00:01:10,380
-Start with your opinion (In my opinion, I strongly believe).
+00:00:59,530 --> 00:01:03,220
+In my opinion, books are better than films.
 
 22
-00:01:10,430 --> 00:01:17,390
-Give reasons in order (Firstly, Secondly, Furthermore) with examples (For example).
+00:01:03,270 --> 00:01:07,660
+The printing press was a revolutionary invention.
 
 23
-00:01:17,440 --> 00:01:21,690
-End with a conclusion (To conclude, That is why).
+00:01:07,710 --> 00:01:12,140
+Phones help us communicate with friends far away.
 
 24
-00:01:21,740 --> 00:01:27,320
-For example: In my opinion, the printing press changed the world.
+00:01:12,190 --> 00:01:13,380
+Bikes are cheap.
 
 25
-00:01:27,370 --> 00:01:30,060
-Firstly, it made books cheaper.
+00:01:13,430 --> 00:01:16,660
+Furthermore, they are good for you.
 
 26
-00:01:30,110 --> 00:01:32,150
-To conclude, ...
+00:01:16,710 --> 00:01:20,070
+Write your opinion again in the conclusion.
 
 27
-00:01:32,200 --> 00:01:33,590
-Let's try together.
+00:01:20,120 --> 00:01:23,910
+His best argument was that books became cheap.
 
 28
-00:01:33,640 --> 00:01:41,680
-Blank my opinion, the wheel is the most important invention.
+00:01:23,960 --> 00:01:24,680
+Your turn.
 
 29
-00:01:41,730 --> 00:01:41,920
-In!
+00:01:24,730 --> 00:01:33,940
+Pause the video and write your own sentence with communicate.
 
 30
-00:01:41,970 --> 00:01:47,000
-In my opinion, the wheel is the most important invention.
+00:01:33,990 --> 00:01:35,330
+Here is one example.
 
 31
-00:01:47,050 --> 00:01:48,060
-And this one.
+00:01:35,380 --> 00:01:39,270
+Phones help us communicate with friends far away.
 
 32
-00:01:48,110 --> 00:01:53,960
-Blank, it made travel faster.
+00:01:39,320 --> 00:01:41,800
+Now write a question with communicate.
 
 33
-00:01:54,010 --> 00:01:54,540
-Firstly!
+00:01:41,850 --> 00:01:47,420
+Pause the video.
 
 34
-00:01:54,590 --> 00:01:57,340
-Firstly, it made travel faster.
+00:01:47,470 --> 00:01:51,790
+For example: How do you communicate with your family?
 
 35
-00:01:57,390 --> 00:02:01,070
-Noor writes: However, it helped farmers carry food.
-
-36
-00:02:01,120 --> 00:02:06,450
-Can you spot the mistake?
-
-37
-00:02:06,500 --> 00:02:07,980
-We need Furthermore.
-
-38
-00:02:08,030 --> 00:02:11,740
-Furthermore, it helped farmers carry food.
-
-39
-00:02:11,790 --> 00:02:14,840
-Now think about The most important invention.
-
-40
-00:02:14,890 --> 00:02:18,100
-Pause the video and choose.
-
-41
-00:02:18,150 --> 00:02:22,200
-The printing press is the most important invention!
-
-42
-00:02:22,250 --> 00:02:28,940
+00:01:51,840 --> 00:01:58,330
 In my opinion, the most important invention in history is the printing press.
 
-43
-00:02:28,990 --> 00:02:30,050
-Let's remember.
+36
+00:01:58,380 --> 00:02:04,510
+Before it, every book was copied by hand, so books were rare and expensive.
 
-44
-00:02:30,100 --> 00:02:35,080
+37
+00:02:04,560 --> 00:02:09,540
 Start with your opinion (In my opinion, I strongly believe).
 
-45
-00:02:35,130 --> 00:02:40,680
+38
+00:02:09,590 --> 00:02:16,580
+Give reasons in order (Firstly, Secondly, Furthermore) with examples (For example).
+
+39
+00:02:16,630 --> 00:02:20,720
+End with a conclusion (To conclude, That is why).
+
+40
+00:02:20,770 --> 00:02:26,340
 For example: In my opinion, the printing press changed the world.
 
+41
+00:02:26,390 --> 00:02:29,210
+Firstly, it made books cheaper.
+
+42
+00:02:29,260 --> 00:02:31,130
+To conclude, ...
+
+43
+00:02:31,180 --> 00:02:32,580
+Let's try together.
+
+44
+00:02:32,630 --> 00:02:40,710
+Blank my opinion, the wheel is the most important invention.
+
+45
+00:02:40,760 --> 00:02:40,940
+In!
+
 46
-00:02:40,730 --> 00:02:47,230
+00:02:40,990 --> 00:02:45,830
+In my opinion, the wheel is the most important invention.
+
+47
+00:02:45,880 --> 00:02:46,800
+And this one.
+
+48
+00:02:46,850 --> 00:02:52,520
+Blank, it made travel faster.
+
+49
+00:02:52,570 --> 00:02:53,150
+Firstly!
+
+50
+00:02:53,200 --> 00:02:56,170
+Firstly, it made travel faster.
+
+51
+00:02:56,220 --> 00:03:00,140
+Noor writes: However, it helped farmers carry food.
+
+52
+00:03:00,190 --> 00:03:05,640
+Can you spot the mistake?
+
+53
+00:03:05,690 --> 00:03:07,250
+We need Furthermore.
+
+54
+00:03:07,300 --> 00:03:11,160
+Furthermore, it helped farmers carry food.
+
+55
+00:03:11,210 --> 00:03:14,720
+Now think about The most important invention.
+
+56
+00:03:14,770 --> 00:03:18,250
+Pause the video and choose.
+
+57
+00:03:18,300 --> 00:03:22,060
+The printing press is the most important invention!
+
+58
+00:03:22,110 --> 00:03:28,360
+In my opinion, the most important invention in history is the printing press.
+
+59
+00:03:28,410 --> 00:03:29,530
+Let's remember.
+
+60
+00:03:29,580 --> 00:03:34,770
+Start with your opinion (In my opinion, I strongly believe).
+
+61
+00:03:34,820 --> 00:03:40,340
+For example: In my opinion, the printing press changed the world.
+
+62
+00:03:40,390 --> 00:03:46,670
 Well done, shining star! Now practise lesson 4.4 on Camday.

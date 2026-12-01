@@ -156738,14 +156738,338 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "4.2": {
-   "src": "media/mv/e6/4-2.mp4",
+   "src": "media/mv/e6/4-2.mp4?v=10726664",
    "poster": "media/mv/e6/4-2_poster.jpg",
    "srt": "media/mv/e6/4-2.srt",
-   "dur": 171.88,
+   "dur": 221.56,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.57,
+     "I'm Bao."
+    ],
+    [
+     3.26,
+     "Stage 6 English."
+    ],
+    [
+     4.63,
+     "Lesson 4.2: Robots in the lab."
+    ],
+    [
+     8.01,
+     "In the robot lab of the Tech Tower, the most famous robot is a small helper called Pip."
+    ],
+    [
+     14.99,
+     "Robot: a machine that can do jobs by itself."
+    ],
+    [
+     18.39,
+     "Invent: to make something that did not exist before."
+    ],
+    [
+     22.95,
+     "Engineer: a person who designs machines."
+    ],
+    [
+     26.03,
+     "Sensor: a part of a machine that notices light, sound or movement."
+    ],
+    [
+     31.64,
+     "Program: to give a computer instructions."
+    ],
+    [
+     34.92,
+     "Balance: to stay steady without falling."
+    ],
+    [
+     38.68,
+     "Prototype: the first model of a new machine."
+    ],
+    [
+     41.93,
+     "Develop: to make something better over time."
+    ],
+    [
+     45.73,
+     "Quick check."
+    ],
+    [
+     46.63,
+     "Pause the video and choose."
+    ],
+    [
+     50.05,
+     "Robot!"
+    ],
+    [
+     50.48,
+     "Robot means a machine that can do jobs by itself."
+    ],
+    [
+     54.57,
+     "The robot can carry heavy boxes."
+    ],
+    [
+     57.38,
+     "Who invented the first telephone?"
+    ],
+    [
+     60.25,
+     "The engineer fixed the robot's leg."
+    ],
+    [
+     63.15,
+     "A sensor tells the robot when to stop."
+    ],
+    [
+     66.4,
+     "Pip's engineers programmed it to speak."
+    ],
+    [
+     70.03,
+     "The robot could not balance on one leg."
+    ],
+    [
+     73.48,
+     "The first prototype fell over."
+    ],
+    [
+     76.43,
+     "The team developed a better robot."
+    ],
+    [
+     79.48,
+     "Your turn."
+    ],
+    [
+     80.25,
+     "Pause the video and write your own sentence with program."
+    ],
+    [
+     89.16,
+     "Here is one example."
+    ],
+    [
+     90.69,
+     "Pip's engineers programmed it to speak."
+    ],
+    [
+     94.22,
+     "Now write a question with program."
+    ],
+    [
+     96.67,
+     "Pause the video."
+    ],
+    [
+     102.37,
+     "For example: Can you program a computer game?"
+    ],
+    [
+     106.34,
+     "Pip's story began in 2015, when a team of engineers decided to build a robot that could help older people at home."
+    ],
+    [
+     115.95,
+     "The first prototype was very simple."
+    ],
+    [
+     118.68,
+     "It could move forward, but it fell over every few steps."
+    ],
+    [
+     123.53,
+     "Use the past simple for finished actions, often with a time: in 2010, ten years ago, at first."
+    ],
+    [
+     131.74,
+     "Regular verbs add -ed."
+    ],
+    [
+     133.85,
+     "Learn irregular verbs: build, built, make, made, fall, fell, take, took."
+    ],
+    [
+     139.88,
+     "For example: Engineers started the project in 2015."
+    ],
+    [
+     145.37,
+     "The first robot fell over."
+    ],
+    [
+     147.96,
+     "They built a new model."
+    ],
+    [
+     150.18,
+     "Let's try together."
+    ],
+    [
+     151.89,
+     "Engineers blank the robot in 2015."
+    ],
+    [
+     158.49,
+     "Built!"
+    ],
+    [
+     159.1,
+     "Engineers built the robot in 2015."
+    ],
+    [
+     163.16,
+     "And this one."
+    ],
+    [
+     164.17,
+     "The first prototype blank over after three steps."
+    ],
+    [
+     171.55,
+     "Fell!"
+    ],
+    [
+     171.95,
+     "The first prototype fell over after three steps."
+    ],
+    [
+     176.38,
+     "Noor writes: They add new sensors to its feet."
+    ],
+    [
+     179.8,
+     "Can you spot the mistake?"
+    ],
+    [
+     185.21,
+     "We need added."
+    ],
+    [
+     186.27,
+     "They added new sensors to its feet."
+    ],
+    [
+     189.47,
+     "Now think about The story of Pip."
+    ],
+    [
+     191.95,
+     "Pause the video and choose."
+    ],
+    [
+     195.38,
+     "In 2015!"
+    ],
+    [
+     196.41,
+     "Pip's story began in 2015."
+    ],
+    [
+     200.28,
+     "Let's remember."
+    ],
+    [
+     201.49,
+     "Use the past simple for finished actions, often with a time: in 2010, ten years ago, at first."
+    ],
+    [
+     209.63,
+     "For example: Engineers started the project in 2015."
+    ],
+    [
+     215.0,
+     "Well done, shining star! Now practise lesson 4.2 on Camday."
+    ]
+   ],
+   "times": {
+    "4.2-k1": 49.0,
+    "4.2-k2": 194.33
+   },
+   "chapters": [
+    [
+     7.76,
+     "The story of Pip"
+    ],
+    [
+     14.74,
+     "New words"
+    ],
+    [
+     31.39,
+     "More new words"
+    ],
+    [
+     45.48,
+     "Quick check"
+    ],
+    [
+     54.32,
+     "Words in action"
+    ],
+    [
+     60.0,
+     "Words in action"
+    ],
+    [
+     66.15,
+     "Words in action"
+    ],
+    [
+     73.23,
+     "Words in action"
+    ],
+    [
+     79.23,
+     "Your turn to write"
+    ],
+    [
+     106.09,
+     "Read along: The story of Pip"
+    ],
+    [
+     123.28,
+     "Past simple review"
+    ],
+    [
+     145.12,
+     "Past simple review"
+    ],
+    [
+     149.93,
+     "Together"
+    ],
+    [
+     176.13,
+     "Spot the mistake"
+    ],
+    [
+     189.22,
+     "Your turn"
+    ],
+    [
+     200.03,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "4.3": {
+   "src": "media/mv/e6/4-3.mp4?v=9659803",
+   "poster": "media/mv/e6/4-3_poster.jpg",
+   "srt": "media/mv/e6/4-3.srt",
+   "dur": 194.96,
    "captions": [
     [
      0.6,
@@ -156760,236 +157084,640 @@
      "Stage 6 English."
     ],
     [
-     4.67,
-     "Lesson 4.2: Robots in the lab."
+     4.66,
+     "Lesson 4.3: Bright ideas."
     ],
     [
-     8.07,
-     "In the robot lab of the Tech Tower, the most famous robot is a small helper called Pip."
+     7.63,
+     "On the wall of the Ideas Room, explorers have written their predictions for the year 2050."
     ],
     [
-     14.88,
-     "Robot: a machine that can do jobs by itself."
+     14.68,
+     "Invention: a new thing that someone has made."
     ],
     [
-     18.3,
-     "Invent: to make something that did not exist before."
+     18.02,
+     "Prediction: what you think will happen in the future."
     ],
     [
-     22.9,
-     "Engineer: a person who designs machines."
+     22.51,
+     "Solar: using the power of the sun."
     ],
     [
-     25.89,
-     "Sensor: a part of a machine that notices light, sound or movement."
+     25.16,
+     "Waste: things that people throw away."
     ],
     [
-     31.39,
-     "Program: to give a computer instructions."
+     28.59,
+     "Design: to plan how something will look and work."
     ],
     [
-     34.71,
-     "Balance: to stay steady without falling."
+     32.35,
+     "Solve: to find an answer to a problem."
     ],
     [
-     38.5,
-     "Prototype: the first model of a new machine."
+     35.81,
+     "Environment: the air, water and land around us."
     ],
     [
-     41.88,
-     "Develop: to make something better over time."
+     39.47,
+     "Probably: almost certainly."
     ],
     [
-     45.8,
+     42.11,
      "Quick check."
     ],
     [
-     46.75,
+     43.0,
      "Pause the video and choose."
     ],
     [
-     50.27,
-     "Robot!"
+     46.39,
+     "Invention!"
     ],
     [
-     50.74,
-     "Robot means a machine that can do jobs by itself."
+     47.18,
+     "Invention means a new thing that someone has made."
     ],
     [
-     55.17,
-     "Pip's story began in 2015, when a team of engineers decided to build a robot that could help older people at home."
+     51.69,
+     "The wheel is a very old invention."
     ],
     [
-     65.13,
-     "The first prototype was very simple."
+     54.76,
+     "My prediction is that cars will fly."
     ],
     [
-     68.37,
-     "It could move forward, but it fell over every few steps."
+     58.04,
+     "Solar panels make electricity from the sun."
     ],
     [
-     73.2,
-     "Use the past simple for finished actions, often with a time: in 2010, ten years ago, at first."
+     61.67,
+     "We throw away too much food waste."
     ],
     [
-     81.85,
-     "Regular verbs add -ed."
+     64.55,
+     "She designed a backpack with a lamp."
     ],
     [
-     84.03,
-     "Learn irregular verbs: build, built, make, made, fall, fell, take, took."
+     67.73,
+     "This invention will solve a big problem."
     ],
     [
-     90.01,
-     "For example: Engineers started the project in 2015."
+     71.39,
+     "Electric buses are better for the environment."
     ],
     [
-     95.5,
-     "The first robot fell over."
+     75.09,
+     "It will probably rain tomorrow."
     ],
     [
-     97.97,
-     "They built a new model."
+     78.04,
+     "Your turn."
     ],
     [
-     100.32,
+     78.8,
+     "Pause the video and write your own sentence with design."
+    ],
+    [
+     87.58,
+     "Here is one example."
+    ],
+    [
+     89.04,
+     "She designed a backpack with a lamp."
+    ],
+    [
+     92.21,
+     "Now write a question with design."
+    ],
+    [
+     94.75,
+     "Pause the video."
+    ],
+    [
+     100.53,
+     "For example: What would you like to design?"
+    ],
+    [
+     104.1,
+     "'Cars won't need drivers."
+    ],
+    [
+     106.48,
+     "They will take you to school while you read.', Sami."
+    ],
+    [
+     110.85,
+     "Use will or won't plus verb to say what you think will happen."
+    ],
+    [
+     115.77,
+     "Use I think, probably and definitely to show how sure you are."
+    ],
+    [
+     120.5,
+     "The form never changes: I will, she will, they won't."
+    ],
+    [
+     124.96,
+     "For example: This invention will save water."
+    ],
+    [
+     128.9,
+     "It probably won't be expensive."
+    ],
+    [
+     131.85,
+     "I think people will love it."
+    ],
+    [
+     134.19,
      "Let's try together."
     ],
     [
-     102.19,
-     "Engineers blank the robot in 2015."
+     135.69,
+     "This invention blank save energy."
     ],
     [
-     109.07,
-     "Built!"
+     141.85,
+     "Will!"
     ],
     [
-     109.62,
-     "Engineers built the robot in 2015."
+     142.25,
+     "This invention will save energy."
     ],
     [
-     113.31,
+     145.37,
      "And this one."
     ],
     [
-     114.36,
-     "The first prototype blank over after three steps."
+     146.37,
+     "It probably blank cost much."
     ],
     [
-     121.86,
-     "Fell!"
+     152.08,
+     "Won't!"
     ],
     [
-     122.25,
-     "The first prototype fell over after three steps."
+     152.51,
+     "It probably won't cost much."
     ],
     [
-     126.52,
-     "Noor writes: They add new sensors to its feet."
+     155.09,
+     "Noor writes: I think people are use it every day."
     ],
     [
-     129.94,
+     158.74,
      "Can you spot the mistake?"
     ],
     [
-     135.34,
-     "We need added."
+     164.15,
+     "We need will."
     ],
     [
-     136.33,
-     "They added new sensors to its feet."
+     165.11,
+     "I think people will use it every day."
     ],
     [
-     139.34,
-     "Now think about The story of Pip."
+     168.38,
+     "Now think about The Ideas Room board."
     ],
     [
-     141.75,
+     171.21,
      "Pause the video and choose."
     ],
     [
-     145.12,
-     "In 2015!"
+     174.68,
+     "Sami!"
     ],
     [
-     146.17,
-     "Pip's story began in 2015."
+     175.05,
+     "'Cars won't need drivers.', Sami."
     ],
     [
-     150.14,
+     178.02,
      "Let's remember."
     ],
     [
-     151.38,
-     "Use the past simple for finished actions, often with a time: in 2010, ten years ago, at first."
+     179.14,
+     "Use will or won't plus verb to say what you think will happen."
     ],
     [
-     159.7,
-     "For example: Engineers started the project in 2015."
+     184.34,
+     "For example: This invention will save water."
     ],
     [
-     165.3,
-     "Well done, shining star! Now practise lesson 4.2 on Camday."
+     188.45,
+     "Well done, shining star! Now practise lesson 4.3 on Camday."
     ]
    ],
    "times": {
-    "4.2-k1": 49.22,
-    "4.2-k2": 144.07
+    "4.3-k1": 45.34,
+    "4.3-k2": 173.63
    },
    "chapters": [
     [
-     7.82,
-     "The story of Pip"
+     7.38,
+     "The Ideas Room board"
     ],
     [
-     14.63,
+     14.43,
      "New words"
     ],
     [
-     31.14,
+     28.34,
      "More new words"
     ],
     [
-     45.55,
+     41.87,
      "Quick check"
     ],
     [
-     54.92,
-     "Read along: The story of Pip"
+     51.44,
+     "Words in action"
     ],
     [
-     72.95,
-     "Past simple review"
+     57.79,
+     "Words in action"
     ],
     [
-     95.25,
-     "Past simple review"
+     64.3,
+     "Words in action"
     ],
     [
-     100.07,
+     71.14,
+     "Words in action"
+    ],
+    [
+     77.79,
+     "Your turn to write"
+    ],
+    [
+     103.85,
+     "Read along: The Ideas Room board"
+    ],
+    [
+     110.6,
+     "will for future predictions"
+    ],
+    [
+     131.6,
+     "will for future predictions"
+    ],
+    [
+     133.94,
      "Together"
     ],
     [
-     126.27,
+     154.84,
      "Spot the mistake"
     ],
     [
-     139.09,
+     168.13,
      "Your turn"
     ],
     [
-     149.89,
+     177.77,
      "Remember"
     ]
    ],
    "up": true,
    "burned": true
   },
-  "4.3": {
-   "src": "media/mv/e6/4-3.mp4",
-   "poster": "media/mv/e6/4-3_poster.jpg",
-   "srt": "media/mv/e6/4-3.srt",
-   "dur": 143.32,
+  "4.4": {
+   "src": "media/mv/e6/4-4.mp4?v=11284084",
+   "poster": "media/mv/e6/4-4_poster.jpg",
+   "srt": "media/mv/e6/4-4.srt",
+   "dur": 226.72,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.55,
+     "I'm Bao."
+    ],
+    [
+     3.23,
+     "Stage 6 English."
+    ],
+    [
+     4.59,
+     "Lesson 4.4: Changing the world."
+    ],
+    [
+     8.03,
+     "Hassan's essay won the Tech Tower writing prize."
+    ],
+    [
+     11.65,
+     "It is printed on the wall."
+    ],
+    [
+     14.16,
+     "Persuade: to make someone agree with you."
+    ],
+    [
+     17.35,
+     "Essay: a short piece of writing about one subject."
+    ],
+    [
+     21.8,
+     "Opinion: what you think about something."
+    ],
+    [
+     25.03,
+     "Revolutionary: changing things completely."
+    ],
+    [
+     28.97,
+     "Communicate: to share information with other people."
+    ],
+    [
+     33.18,
+     "Furthermore: also; and more importantly."
+    ],
+    [
+     36.97,
+     "Conclusion: the end part of an essay."
+    ],
+    [
+     39.76,
+     "Argument: a reason that supports an opinion."
+    ],
+    [
+     43.63,
+     "Quick check."
+    ],
+    [
+     44.56,
+     "Pause the video and choose."
+    ],
+    [
+     48.06,
+     "Persuade!"
+    ],
+    [
+     48.76,
+     "Persuade means to make someone agree with you."
+    ],
+    [
+     52.91,
+     "Hassan wants to persuade readers to agree with him."
+    ],
+    [
+     56.83,
+     "Hassan's essay won the writing prize."
+    ],
+    [
+     59.53,
+     "In my opinion, books are better than films."
+    ],
+    [
+     63.27,
+     "The printing press was a revolutionary invention."
+    ],
+    [
+     67.71,
+     "Phones help us communicate with friends far away."
+    ],
+    [
+     72.19,
+     "Bikes are cheap."
+    ],
+    [
+     73.43,
+     "Furthermore, they are good for you."
+    ],
+    [
+     76.71,
+     "Write your opinion again in the conclusion."
+    ],
+    [
+     80.12,
+     "His best argument was that books became cheap."
+    ],
+    [
+     83.96,
+     "Your turn."
+    ],
+    [
+     84.73,
+     "Pause the video and write your own sentence with communicate."
+    ],
+    [
+     93.99,
+     "Here is one example."
+    ],
+    [
+     95.38,
+     "Phones help us communicate with friends far away."
+    ],
+    [
+     99.32,
+     "Now write a question with communicate."
+    ],
+    [
+     101.85,
+     "Pause the video."
+    ],
+    [
+     107.47,
+     "For example: How do you communicate with your family?"
+    ],
+    [
+     111.84,
+     "In my opinion, the most important invention in history is the printing press."
+    ],
+    [
+     118.38,
+     "Before it, every book was copied by hand, so books were rare and expensive."
+    ],
+    [
+     124.56,
+     "Start with your opinion (In my opinion, I strongly believe)."
+    ],
+    [
+     129.59,
+     "Give reasons in order (Firstly, Secondly, Furthermore) with examples (For example)."
+    ],
+    [
+     136.63,
+     "End with a conclusion (To conclude, That is why)."
+    ],
+    [
+     140.77,
+     "For example: In my opinion, the printing press changed the world."
+    ],
+    [
+     146.39,
+     "Firstly, it made books cheaper."
+    ],
+    [
+     149.26,
+     "To conclude, ..."
+    ],
+    [
+     151.18,
+     "Let's try together."
+    ],
+    [
+     152.63,
+     "Blank my opinion, the wheel is the most important invention."
+    ],
+    [
+     160.76,
+     "In!"
+    ],
+    [
+     160.99,
+     "In my opinion, the wheel is the most important invention."
+    ],
+    [
+     165.88,
+     "And this one."
+    ],
+    [
+     166.85,
+     "Blank, it made travel faster."
+    ],
+    [
+     172.57,
+     "Firstly!"
+    ],
+    [
+     173.2,
+     "Firstly, it made travel faster."
+    ],
+    [
+     176.22,
+     "Noor writes: However, it helped farmers carry food."
+    ],
+    [
+     180.19,
+     "Can you spot the mistake?"
+    ],
+    [
+     185.69,
+     "We need Furthermore."
+    ],
+    [
+     187.3,
+     "Furthermore, it helped farmers carry food."
+    ],
+    [
+     191.21,
+     "Now think about The most important invention."
+    ],
+    [
+     194.77,
+     "Pause the video and choose."
+    ],
+    [
+     198.3,
+     "The printing press is the most important invention!"
+    ],
+    [
+     202.11,
+     "In my opinion, the most important invention in history is the printing press."
+    ],
+    [
+     208.41,
+     "Let's remember."
+    ],
+    [
+     209.58,
+     "Start with your opinion (In my opinion, I strongly believe)."
+    ],
+    [
+     214.82,
+     "For example: In my opinion, the printing press changed the world."
+    ],
+    [
+     220.39,
+     "Well done, shining star! Now practise lesson 4.4 on Camday."
+    ]
+   ],
+   "times": {
+    "4.4-k1": 47.01,
+    "4.4-k2": 197.25
+   },
+   "chapters": [
+    [
+     7.78,
+     "The most important invention"
+    ],
+    [
+     13.91,
+     "New words"
+    ],
+    [
+     28.72,
+     "More new words"
+    ],
+    [
+     43.38,
+     "Quick check"
+    ],
+    [
+     52.66,
+     "Words in action"
+    ],
+    [
+     59.28,
+     "Words in action"
+    ],
+    [
+     67.46,
+     "Words in action"
+    ],
+    [
+     76.46,
+     "Words in action"
+    ],
+    [
+     83.71,
+     "Your turn to write"
+    ],
+    [
+     111.59,
+     "Read along: The most important invention"
+    ],
+    [
+     124.31,
+     "Opinions and reasons in a persuasive essay"
+    ],
+    [
+     146.14,
+     "Opinions and reasons in a persuasive essay"
+    ],
+    [
+     150.93,
+     "Together"
+    ],
+    [
+     175.97,
+     "Spot the mistake"
+    ],
+    [
+     190.96,
+     "Your turn"
+    ],
+    [
+     208.16,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "4.5": {
+   "src": "media/mv/e6/4-5.mp4?v=9929158",
+   "poster": "media/mv/e6/4-5_poster.jpg",
+   "srt": "media/mv/e6/4-5.srt",
+   "dur": 200.32,
    "captions": [
     [
      0.6,
@@ -157000,717 +157728,313 @@
      "I'm Bao."
     ],
     [
-     3.21,
+     3.22,
      "Stage 6 English."
     ],
     [
-     4.56,
-     "Lesson 4.3: Bright ideas."
-    ],
-    [
-     7.47,
-     "On the wall of the Ideas Room, explorers have written their predictions for the year 2050."
-    ],
-    [
-     15.32,
-     "Invention: a new thing that someone has made."
-    ],
-    [
-     18.6,
-     "Prediction: what you think will happen in the future."
-    ],
-    [
-     23.02,
-     "Solar: using the power of the sun."
-    ],
-    [
-     25.65,
-     "Waste: things that people throw away."
-    ],
-    [
-     29.06,
-     "Design: to plan how something will look and work."
-    ],
-    [
-     32.68,
-     "Solve: to find an answer to a problem."
-    ],
-    [
-     36.04,
-     "Environment: the air, water and land around us."
-    ],
-    [
-     39.77,
-     "Probably: almost certainly."
-    ],
-    [
-     42.46,
-     "Quick check."
-    ],
-    [
-     43.35,
-     "Pause the video and choose."
-    ],
-    [
-     46.75,
-     "Invention!"
-    ],
-    [
-     47.58,
-     "Invention means a new thing that someone has made."
-    ],
-    [
-     52.24,
-     "'Cars won't need drivers."
-    ],
-    [
-     54.76,
-     "They will take you to school while you read.', Sami."
-    ],
-    [
-     58.95,
-     "Use will or won't plus verb to say what you think will happen."
-    ],
-    [
-     63.96,
-     "Use I think, probably and definitely to show how sure you are."
-    ],
-    [
-     68.8,
-     "The form never changes: I will, she will, they won't."
-    ],
-    [
-     73.06,
-     "For example: This invention will save water."
-    ],
-    [
-     77.0,
-     "It probably won't be expensive."
-    ],
-    [
-     79.9,
-     "I think people will love it."
-    ],
-    [
-     82.6,
-     "Let's try together."
-    ],
-    [
-     84.16,
-     "This invention blank save energy."
-    ],
-    [
-     90.42,
-     "Will!"
-    ],
-    [
-     90.82,
-     "This invention will save energy."
-    ],
-    [
-     93.93,
-     "And this one."
-    ],
-    [
-     94.97,
-     "It probably blank cost much."
-    ],
-    [
-     100.77,
-     "Won't!"
-    ],
-    [
-     101.21,
-     "It probably won't cost much."
-    ],
-    [
-     103.85,
-     "Noor writes: I think people are use it every day."
-    ],
-    [
-     107.69,
-     "Can you spot the mistake?"
-    ],
-    [
-     113.21,
-     "We need will."
-    ],
-    [
-     114.14,
-     "I think people will use it every day."
-    ],
-    [
-     117.36,
-     "Now think about The Ideas Room board."
-    ],
-    [
-     120.09,
-     "Pause the video and choose."
-    ],
-    [
-     123.49,
-     "Sami!"
-    ],
-    [
-     123.87,
-     "'Cars won't need drivers.', Sami."
-    ],
-    [
-     126.93,
-     "Let's remember."
-    ],
-    [
-     128.02,
-     "Use will or won't plus verb to say what you think will happen."
-    ],
-    [
-     133.08,
-     "For example: This invention will save water."
-    ],
-    [
-     136.71,
-     "Well done, shining star! Now practise lesson 4.3 on Camday."
-    ]
-   ],
-   "times": {
-    "4.3-k1": 45.7,
-    "4.3-k2": 122.44
-   },
-   "chapters": [
-    [
-     7.22,
-     "The Ideas Room board"
-    ],
-    [
-     15.07,
-     "New words"
-    ],
-    [
-     28.81,
-     "More new words"
-    ],
-    [
-     42.21,
-     "Quick check"
-    ],
-    [
-     51.99,
-     "Read along: The Ideas Room board"
-    ],
-    [
-     58.7,
-     "will for future predictions"
-    ],
-    [
-     79.65,
-     "will for future predictions"
-    ],
-    [
-     82.35,
-     "Together"
-    ],
-    [
-     103.6,
-     "Spot the mistake"
-    ],
-    [
-     117.11,
-     "Your turn"
-    ],
-    [
-     126.68,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "4.4": {
-   "src": "media/mv/e6/4-4.mp4",
-   "poster": "media/mv/e6/4-4_poster.jpg",
-   "srt": "media/mv/e6/4-4.srt",
-   "dur": 167.28,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.59,
-     "I'm Bao."
-    ],
-    [
-     3.28,
-     "Stage 6 English."
-    ],
-    [
-     4.67,
-     "Lesson 4.4: Changing the world."
-    ],
-    [
-     8.15,
-     "Hassan's essay won the Tech Tower writing prize."
-    ],
-    [
-     11.72,
-     "It is printed on the wall."
-    ],
-    [
-     14.21,
-     "Persuade: to make someone agree with you."
-    ],
-    [
-     17.31,
-     "Essay: a short piece of writing about one subject."
-    ],
-    [
-     21.64,
-     "Opinion: what you think about something."
-    ],
-    [
-     24.83,
-     "Revolutionary: changing things completely."
-    ],
-    [
-     28.73,
-     "Communicate: to share information with other people."
-    ],
-    [
-     33.0,
-     "Furthermore: also; and more importantly."
-    ],
-    [
-     36.84,
-     "Conclusion: the end part of an essay."
-    ],
-    [
-     39.71,
-     "Argument: a reason that supports an opinion."
-    ],
-    [
-     43.67,
-     "Quick check."
-    ],
-    [
-     44.56,
-     "Pause the video and choose."
-    ],
-    [
-     47.94,
-     "Persuade!"
-    ],
-    [
-     48.66,
-     "Persuade means to make someone agree with you."
-    ],
-    [
-     52.87,
-     "In my opinion, the most important invention in history is the printing press."
-    ],
-    [
-     59.2,
-     "Before it, every book was copied by hand, so books were rare and expensive."
-    ],
-    [
-     65.24,
-     "Start with your opinion (In my opinion, I strongly believe)."
-    ],
-    [
-     70.43,
-     "Give reasons in order (Firstly, Secondly, Furthermore) with examples (For example)."
-    ],
-    [
-     77.44,
-     "End with a conclusion (To conclude, That is why)."
-    ],
-    [
-     81.74,
-     "For example: In my opinion, the printing press changed the world."
-    ],
-    [
-     87.37,
-     "Firstly, it made books cheaper."
-    ],
-    [
-     90.11,
-     "To conclude, ..."
-    ],
-    [
-     92.2,
-     "Let's try together."
-    ],
-    [
-     93.64,
-     "Blank my opinion, the wheel is the most important invention."
-    ],
-    [
-     101.73,
-     "In!"
-    ],
-    [
-     101.97,
-     "In my opinion, the wheel is the most important invention."
-    ],
-    [
-     107.05,
-     "And this one."
-    ],
-    [
-     108.11,
-     "Blank, it made travel faster."
-    ],
-    [
-     114.01,
-     "Firstly!"
-    ],
-    [
-     114.59,
-     "Firstly, it made travel faster."
-    ],
-    [
-     117.39,
-     "Noor writes: However, it helped farmers carry food."
-    ],
-    [
-     121.12,
-     "Can you spot the mistake?"
-    ],
-    [
-     126.5,
-     "We need Furthermore."
-    ],
-    [
-     128.03,
-     "Furthermore, it helped farmers carry food."
-    ],
-    [
-     131.79,
-     "Now think about The most important invention."
-    ],
-    [
-     134.89,
-     "Pause the video and choose."
-    ],
-    [
-     138.15,
-     "The printing press is the most important invention!"
-    ],
-    [
-     142.25,
-     "In my opinion, the most important invention in history is the printing press."
-    ],
-    [
-     148.99,
-     "Let's remember."
-    ],
-    [
-     150.1,
-     "Start with your opinion (In my opinion, I strongly believe)."
-    ],
-    [
-     155.13,
-     "For example: In my opinion, the printing press changed the world."
-    ],
-    [
-     160.73,
-     "Well done, shining star! Now practise lesson 4.4 on Camday."
-    ]
-   ],
-   "times": {
-    "4.4-k1": 46.89,
-    "4.4-k2": 137.1
-   },
-   "chapters": [
-    [
-     7.9,
-     "The most important invention"
-    ],
-    [
-     13.96,
-     "New words"
-    ],
-    [
-     28.48,
-     "More new words"
-    ],
-    [
-     43.42,
-     "Quick check"
-    ],
-    [
-     52.62,
-     "Read along: The most important invention"
-    ],
-    [
-     64.99,
-     "Opinions and reasons in a persuasive essay"
-    ],
-    [
-     87.12,
-     "Opinions and reasons in a persuasive essay"
-    ],
-    [
-     91.95,
-     "Together"
-    ],
-    [
-     117.14,
-     "Spot the mistake"
-    ],
-    [
-     131.54,
-     "Your turn"
-    ],
-    [
-     148.74,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "4.5": {
-   "src": "media/mv/e6/4-5.mp4",
-   "poster": "media/mv/e6/4-5_poster.jpg",
-   "srt": "media/mv/e6/4-5.srt",
-   "dur": 151.12,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.6,
-     "I'm Bao."
-    ],
-    [
-     3.29,
-     "Stage 6 English."
-    ],
-    [
-     4.68,
+     4.57,
      "Lesson 4.5: Start small, think big."
     ],
     [
-     8.52,
+     8.33,
      "In Amara's village, the electricity often went off at night."
     ],
     [
-     12.89,
+     12.72,
      "When it did, her little brother could not do his homework, and her mother had to buy expensive candles."
     ],
     [
-     20.92,
+     20.8,
      "Multi-word verb: a verb with two or three parts, like give up."
     ],
     [
-     25.29,
+     25.5,
      "Give up: to stop trying."
     ],
     [
-     27.53,
+     27.87,
      "Come up with: to think of an idea."
     ],
     [
-     30.15,
+     30.48,
      "Find out: to discover information."
     ],
     [
-     33.32,
+     33.64,
      "Set up: to start something, like a club or a business."
     ],
     [
-     37.4,
+     37.68,
      "Run out of: to have no more of something."
     ],
     [
-     41.04,
+     41.3,
      "Carry on: to continue."
     ],
     [
-     42.63,
+     43.06,
      "Turn into: to become something different."
     ],
     [
-     46.15,
+     46.89,
      "Quick check."
     ],
     [
-     47.05,
+     47.73,
      "Pause the video and choose."
     ],
     [
-     50.47,
+     51.01,
      "Multi-word verb!"
     ],
     [
-     51.72,
+     52.22,
      "Multi-word verb means a verb with two or three parts, like give up."
     ],
     [
-     57.51,
-     "One evening, when they ran out of candles again, Amara decided to do something."
+     57.85,
+     "'Give up' is a multi-word verb."
     ],
     [
-     64.33,
-     "She wanted to find out how a lamp could work without the city's electricity."
+     60.63,
+     "Amara did not give up when her lamp broke."
     ],
     [
-     70.63,
-     "A multi-word verb is a verb plus a small word (up, out, on, into)."
-    ],
-    [
-     75.98,
-     "Together they have a new meaning: give up means stop trying, find out means discover."
-    ],
-    [
-     83.13,
-     "For example: She came up with an idea."
-    ],
-    [
-     86.48,
-     "They ran out of money."
-    ],
-    [
-     88.69,
-     "Don't give up!"
-    ],
-    [
-     90.41,
-     "Let's try together."
-    ],
-    [
-     91.88,
-     "She blank up with a clever idea."
-    ],
-    [
-     97.91,
-     "Came!"
-    ],
-    [
-     98.31,
+     63.96,
      "She came up with a clever idea."
     ],
     [
-     101.32,
-     "And this one."
+     66.65,
+     "She wanted to find out how solar lamps work."
     ],
     [
-     102.33,
-     "Don't give blank!"
+     70.54,
+     "Amara set up a small lamp business."
     ],
     [
-     103.65,
-     "You can do it."
+     73.75,
+     "We ran out of candles again."
     ],
     [
-     108.28,
-     "Up!"
+     76.13,
+     "She carried on working until midnight."
     ],
     [
-     108.52,
-     "Don't give up!"
+     79.3,
+     "Her small idea turned into a big business."
     ],
     [
-     109.59,
-     "You can do it."
+     83.04,
+     "Your turn."
     ],
     [
-     111.22,
-     "Noor writes: We ran up of batteries."
+     83.82,
+     "Pause the video and write your own sentence with set up."
     ],
     [
-     114.1,
-     "Can you spot the mistake?"
+     92.72,
+     "Here is one example."
     ],
     [
-     119.65,
-     "We need out."
+     94.2,
+     "Amara set up a small lamp business."
     ],
     [
-     120.57,
-     "We ran out of batteries."
+     97.33,
+     "Now write a question with set up."
     ],
     [
-     122.97,
-     "Now think about The lamp girl."
+     99.72,
+     "Pause the video."
     ],
     [
-     125.1,
-     "Pause the video and choose."
+     105.43,
+     "For example: What club would you like to set up?"
     ],
     [
-     128.41,
-     "The electricity often went off at night!"
+     109.58,
+     "One evening, when they ran out of candles again, Amara decided to do something."
     ],
     [
-     131.45,
-     "The electricity often went off at night."
+     114.45,
+     "She wanted to find out how a lamp could work without the city's electricity."
     ],
     [
-     135.05,
-     "Let's remember."
-    ],
-    [
-     136.17,
+     120.49,
      "A multi-word verb is a verb plus a small word (up, out, on, into)."
     ],
     [
-     141.62,
+     125.72,
+     "Together they have a new meaning: give up means stop trying, find out means discover."
+    ],
+    [
+     132.82,
      "For example: She came up with an idea."
     ],
     [
-     144.87,
+     136.11,
+     "They ran out of money."
+    ],
+    [
+     138.1,
+     "Don't give up!"
+    ],
+    [
+     140.02,
+     "Let's try together."
+    ],
+    [
+     141.41,
+     "She blank up with a clever idea."
+    ],
+    [
+     147.3,
+     "Came!"
+    ],
+    [
+     147.68,
+     "She came up with a clever idea."
+    ],
+    [
+     150.64,
+     "And this one."
+    ],
+    [
+     151.61,
+     "Don't give blank!"
+    ],
+    [
+     152.87,
+     "You can do it."
+    ],
+    [
+     157.46,
+     "Up!"
+    ],
+    [
+     157.67,
+     "Don't give up!"
+    ],
+    [
+     158.69,
+     "You can do it."
+    ],
+    [
+     160.26,
+     "Noor writes: We ran up of batteries."
+    ],
+    [
+     162.95,
+     "Can you spot the mistake?"
+    ],
+    [
+     168.37,
+     "We need out."
+    ],
+    [
+     169.22,
+     "We ran out of batteries."
+    ],
+    [
+     171.48,
+     "Now think about The lamp girl."
+    ],
+    [
+     173.8,
+     "Pause the video and choose."
+    ],
+    [
+     177.29,
+     "The electricity often went off at night!"
+    ],
+    [
+     180.3,
+     "The electricity often went off at night."
+    ],
+    [
+     183.86,
+     "Let's remember."
+    ],
+    [
+     184.96,
+     "A multi-word verb is a verb plus a small word (up, out, on, into)."
+    ],
+    [
+     190.34,
+     "For example: She came up with an idea."
+    ],
+    [
+     193.8,
      "Well done, shining star! Now practise lesson 4.5 on Camday."
     ]
    ],
    "times": {
-    "4.5-k1": 49.42,
-    "4.5-k2": 127.36
+    "4.5-k1": 49.96,
+    "4.5-k2": 176.24
    },
    "chapters": [
     [
-     8.27,
+     8.08,
      "The lamp girl"
     ],
     [
-     20.67,
+     20.55,
      "New words"
     ],
     [
-     33.07,
+     33.38,
      "More new words"
     ],
     [
-     45.9,
+     46.64,
      "Quick check"
     ],
     [
-     57.26,
+     57.6,
+     "Words in action"
+    ],
+    [
+     63.7,
+     "Words in action"
+    ],
+    [
+     70.29,
+     "Words in action"
+    ],
+    [
+     75.88,
+     "Words in action"
+    ],
+    [
+     82.79,
+     "Your turn to write"
+    ],
+    [
+     109.33,
      "Read along: The lamp girl"
     ],
     [
-     70.38,
+     120.24,
      "Multi-word verbs"
     ],
     [
-     88.44,
+     137.85,
      "Multi-word verbs"
     ],
     [
-     90.16,
+     139.78,
      "Together"
     ],
     [
-     110.97,
+     160.01,
      "Spot the mistake"
     ],
     [
-     122.72,
+     171.23,
      "Your turn"
     ],
     [
-     134.8,
+     183.61,
      "Remember"
     ]
    ],
@@ -157718,258 +158042,10 @@
    "burned": true
   },
   "4.6": {
-   "src": "media/mv/e6/4-6.mp4",
+   "src": "media/mv/e6/4-6.mp4?v=9782702",
    "poster": "media/mv/e6/4-6_poster.jpg",
    "srt": "media/mv/e6/4-6.srt",
-   "dur": 152.44,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.49,
-     "I'm Bao."
-    ],
-    [
-     3.15,
-     "Stage 6 English."
-    ],
-    [
-     4.47,
-     "Lesson 4.6: Gadget of the future."
-    ],
-    [
-     7.99,
-     "On the top floor of the Tech Tower, Leo and Noor find a screen with a product page."
-    ],
-    [
-     14.24,
-     "It is their final test."
-    ],
-    [
-     16.52,
-     "Feature: an important part of a device."
-    ],
-    [
-     19.59,
-     "Waterproof: not letting water in."
-    ],
-    [
-     22.74,
-     "Portable: easy to carry."
-    ],
-    [
-     24.64,
-     "User: a person who uses something."
-    ],
-    [
-     27.88,
-     "Recharge: to fill a battery with electricity again."
-    ],
-    [
-     31.79,
-     "Voice control: using your voice to tell a machine what to do."
-    ],
-    [
-     37.02,
-     "Price: how much money something costs."
-    ],
-    [
-     40.02,
-     "Review: a piece of writing that gives an opinion about something."
-    ],
-    [
-     45.7,
-     "Quick check."
-    ],
-    [
-     46.54,
-     "Pause the video and choose."
-    ],
-    [
-     49.81,
-     "Feature!"
-    ],
-    [
-     50.41,
-     "Feature means an important part of a device."
-    ],
-    [
-     54.24,
-     "What is it?"
-    ],
-    [
-     55.68,
-     "A soft, waterproof band that you wear on your wrist."
-    ],
-    [
-     59.89,
-     "It weighs only 30 grams."
-    ],
-    [
-     62.73,
-     "Use the present simple for what it is and does (It has, It weighs)."
-    ],
-    [
-     68.23,
-     "Use will for what it will do for the user."
-    ],
-    [
-     71.67,
-     "Add an opinion with I think or In my opinion."
-    ],
-    [
-     75.61,
-     "For example: It has a waterproof screen."
-    ],
-    [
-     79.28,
-     "It will help you find your keys."
-    ],
-    [
-     82.24,
-     "In my opinion, every family needs one."
-    ],
-    [
-     85.74,
-     "Let's try together."
-    ],
-    [
-     87.14,
-     "It blank two cameras and a speaker."
-    ],
-    [
-     93.28,
-     "Has!"
-    ],
-    [
-     93.59,
-     "It has two cameras and a speaker."
-    ],
-    [
-     96.71,
-     "And this one."
-    ],
-    [
-     97.98,
-     "It blank only 200 grams."
-    ],
-    [
-     103.87,
-     "Weighs!"
-    ],
-    [
-     104.55,
-     "It weighs only 200 grams."
-    ],
-    [
-     107.5,
-     "Noor writes: This gadget wills make your mornings easier."
-    ],
-    [
-     111.87,
-     "Can you spot the mistake?"
-    ],
-    [
-     117.34,
-     "We need will."
-    ],
-    [
-     118.3,
-     "This gadget will make your mornings easier."
-    ],
-    [
-     122.04,
-     "Now think about The Finder Band."
-    ],
-    [
-     124.44,
-     "Pause the video and choose."
-    ],
-    [
-     127.87,
-     "A waterproof band you wear on your wrist!"
-    ],
-    [
-     130.92,
-     "A soft, waterproof band that you wear on your wrist."
-    ],
-    [
-     135.34,
-     "Let's remember."
-    ],
-    [
-     136.48,
-     "Use the present simple for what it is and does (It has, It weighs)."
-    ],
-    [
-     142.14,
-     "For example: It has a waterproof screen."
-    ],
-    [
-     145.8,
-     "Well done, shining star! Now practise lesson 4.6 on Camday."
-    ]
-   ],
-   "times": {
-    "4.6-k1": 48.76,
-    "4.6-k2": 126.82
-   },
-   "chapters": [
-    [
-     7.74,
-     "The Finder Band"
-    ],
-    [
-     16.27,
-     "New words"
-    ],
-    [
-     27.63,
-     "More new words"
-    ],
-    [
-     45.45,
-     "Quick check"
-    ],
-    [
-     53.99,
-     "Read along: The Finder Band"
-    ],
-    [
-     62.48,
-     "Describing a product"
-    ],
-    [
-     81.99,
-     "Describing a product"
-    ],
-    [
-     85.49,
-     "Together"
-    ],
-    [
-     107.25,
-     "Spot the mistake"
-    ],
-    [
-     121.79,
-     "Your turn"
-    ],
-    [
-     135.09,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "5.1": {
-   "src": "media/mv/e6/5-1.mp4",
-   "poster": "media/mv/e6/5-1_poster.jpg",
-   "srt": "media/mv/e6/5-1.srt",
-   "dur": 159.08,
+   "dur": 205.24,
    "captions": [
     [
      0.6,
@@ -157985,232 +158061,640 @@
     ],
     [
      4.6,
-     "Lesson 5.1: Spend or save?"
+     "Lesson 4.6: Gadget of the future."
     ],
     [
-     7.61,
-     "The Market Square has a big screen with a money quiz."
+     8.2,
+     "On the top floor of the Tech Tower, Leo and Noor find a screen with a product page."
     ],
     [
-     11.73,
-     "Every explorer must answer before the stalls open."
+     14.28,
+     "It is their final test."
     ],
     [
-     16.17,
-     "Save: to keep money so you can use it later."
+     16.51,
+     "Feature: an important part of a device."
     ],
     [
-     19.52,
-     "Spend: to use money to buy things."
+     19.55,
+     "Waterproof: not letting water in."
     ],
     [
-     22.66,
-     "Afford: to have enough money to buy something."
+     22.68,
+     "Portable: easy to carry."
     ],
     [
-     26.12,
-     "Bargain: something you buy for a lower price than usual."
+     24.53,
+     "User: a person who uses something."
     ],
     [
-     30.87,
-     "Pocket money: money that parents give children regularly."
+     27.7,
+     "Recharge: to fill a battery with electricity again."
     ],
     [
-     34.94,
-     "Budget: a plan for how to spend your money."
+     31.63,
+     "Voice control: using your voice to tell a machine what to do."
     ],
     [
-     38.56,
-     "Quality: how good something is."
+     36.89,
+     "Price: how much money something costs."
     ],
     [
-     40.88,
-     "Last: to stay in good condition."
+     39.51,
+     "Review: a piece of writing that gives an opinion about something."
     ],
     [
-     43.83,
+     44.54,
      "Quick check."
     ],
     [
-     44.79,
+     45.48,
      "Pause the video and choose."
     ],
     [
-     48.36,
-     "Save!"
+     49.0,
+     "Feature!"
     ],
     [
-     48.74,
-     "Save means to keep money so you can use it later."
+     49.55,
+     "Feature means an important part of a device."
     ],
     [
-     53.0,
-     "1."
+     53.13,
+     "The best feature is the tiny camera."
     ],
     [
-     54.27,
-     "You get 20 dollars for your birthday."
+     56.47,
+     "This watch is waterproof, so you can swim with it."
     ],
     [
-     58.08,
-     "Do you spend it quickly, or save some for later?"
+     60.73,
+     "A portable speaker is easy to carry."
     ],
     [
-     62.06,
-     "Adverbs describe how we do something."
+     63.81,
+     "The band beeps to help the user find keys."
     ],
     [
-     65.57,
-     "To compare, add -er to short adverbs (faster, longer, harder) or use more or less plus adverb (more quickly, more carefully)."
+     67.48,
+     "You can recharge it in one hour."
     ],
     [
-     75.8,
-     "Irregular: well, better, badly, worse."
+     70.42,
+     "With voice control, you just say 'Find my keys'."
     ],
     [
-     79.15,
-     "For example: I spend money more quickly than I save it."
+     74.44,
+     "The price is 25 dollars."
     ],
     [
-     83.59,
-     "Good shoes last longer."
+     76.94,
+     "I read a review before I bought it."
     ],
     [
-     85.8,
-     "She chooses better than me."
+     79.87,
+     "Your turn."
     ],
     [
-     88.5,
+     80.61,
+     "Pause the video and write your own sentence with recharge."
+    ],
+    [
+     89.5,
+     "Here is one example."
+    ],
+    [
+     90.98,
+     "You can recharge it in one hour."
+    ],
+    [
+     93.9,
+     "Now write a question with recharge."
+    ],
+    [
+     96.65,
+     "Pause the video."
+    ],
+    [
+     102.46,
+     "For example: How often do you recharge your tablet?"
+    ],
+    [
+     106.89,
+     "What is it?"
+    ],
+    [
+     108.47,
+     "A soft, waterproof band that you wear on your wrist."
+    ],
+    [
+     112.93,
+     "It weighs only 30 grams."
+    ],
+    [
+     115.59,
+     "Use the present simple for what it is and does (It has, It weighs)."
+    ],
+    [
+     121.05,
+     "Use will for what it will do for the user."
+    ],
+    [
+     124.63,
+     "Add an opinion with I think or In my opinion."
+    ],
+    [
+     128.48,
+     "For example: It has a waterproof screen."
+    ],
+    [
+     132.18,
+     "It will help you find your keys."
+    ],
+    [
+     135.09,
+     "In my opinion, every family needs one."
+    ],
+    [
+     138.39,
      "Let's try together."
     ],
     [
-     90.03,
-     "Expensive shoes usually last blank than cheap ones."
+     139.85,
+     "It blank two cameras and a speaker."
     ],
     [
-     97.68,
-     "Longer!"
+     146.09,
+     "Has!"
     ],
     [
-     98.25,
-     "Expensive shoes usually last longer than cheap ones."
+     146.4,
+     "It has two cameras and a speaker."
     ],
     [
-     103.0,
+     149.52,
      "And this one."
     ],
     [
-     104.01,
-     "I spend money blank than I can save it."
+     150.73,
+     "It blank only 200 grams."
     ],
     [
-     110.58,
-     "More quickly!"
+     156.5,
+     "Weighs!"
     ],
     [
-     111.57,
-     "I spend money more quickly than I can save it."
+     157.19,
+     "It weighs only 200 grams."
     ],
     [
-     115.62,
-     "Leo writes: If you buy it yourself, you look after it carefuller."
+     160.21,
+     "Noor writes: This gadget wills make your mornings easier."
     ],
     [
-     120.33,
+     164.74,
      "Can you spot the mistake?"
     ],
     [
-     125.69,
-     "We need more carefully."
+     170.28,
+     "We need will."
     ],
     [
-     127.39,
-     "If you buy it yourself, you look after it more carefully."
+     171.22,
+     "This gadget will make your mornings easier."
     ],
     [
-     132.15,
-     "Now think about The Market Square money quiz."
+     174.87,
+     "Now think about The Finder Band."
     ],
     [
-     135.58,
+     177.29,
      "Pause the video and choose."
     ],
     [
-     139.05,
-     "Before the stalls open!"
+     180.72,
+     "A waterproof band you wear on your wrist!"
     ],
     [
-     140.86,
-     "Before the stalls open."
+     183.82,
+     "A soft, waterproof band that you wear on your wrist."
     ],
     [
-     143.23,
+     188.31,
      "Let's remember."
     ],
     [
-     144.43,
-     "Adverbs describe how we do something."
+     189.43,
+     "Use the present simple for what it is and does (It has, It weighs)."
     ],
     [
-     147.93,
-     "For example: I spend money more quickly than I save it."
+     195.02,
+     "For example: It has a waterproof screen."
     ],
     [
-     152.69,
-     "Well done, shining star! Now practise lesson 5.1 on Camday."
+     198.7,
+     "Well done, shining star! Now practise lesson 4.6 on Camday."
     ]
    ],
    "times": {
-    "5.1-k1": 47.31,
-    "5.1-k2": 138.0
+    "4.6-k1": 47.95,
+    "4.6-k2": 179.67
    },
    "chapters": [
     [
-     7.36,
-     "The Market Square money quiz"
+     7.95,
+     "The Finder Band"
     ],
     [
-     15.92,
+     16.26,
      "New words"
     ],
     [
-     30.62,
+     27.45,
      "More new words"
     ],
     [
-     43.58,
+     44.29,
      "Quick check"
     ],
     [
-     52.75,
-     "Read along: The Market Square money quiz"
+     52.88,
+     "Words in action"
     ],
     [
-     61.81,
-     "Comparative adverbs"
+     60.48,
+     "Words in action"
     ],
     [
-     83.34,
-     "Comparative adverbs"
+     67.23,
+     "Words in action"
     ],
     [
-     88.25,
+     74.19,
+     "Words in action"
+    ],
+    [
+     79.62,
+     "Your turn to write"
+    ],
+    [
+     106.64,
+     "Read along: The Finder Band"
+    ],
+    [
+     115.34,
+     "Describing a product"
+    ],
+    [
+     134.84,
+     "Describing a product"
+    ],
+    [
+     138.14,
      "Together"
     ],
     [
-     115.37,
+     159.96,
      "Spot the mistake"
     ],
     [
-     131.9,
+     174.62,
      "Your turn"
     ],
     [
-     142.98,
+     188.06,
      "Remember"
     ]
    ],
    "up": true,
+   "burned": true
+  },
+  "5.1": {
+   "src": "media/mv/e6/5-1.mp4?v=10526613",
+   "poster": "media/mv/e6/5-1_poster.jpg",
+   "srt": "media/mv/e6/5-1.srt",
+   "dur": 209.52,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.55,
+     "I'm Bao."
+    ],
+    [
+     3.23,
+     "Stage 6 English."
+    ],
+    [
+     4.59,
+     "Lesson 5.1: Spend or save?"
+    ],
+    [
+     7.6,
+     "The Market Square has a big screen with a money quiz."
+    ],
+    [
+     11.68,
+     "Every explorer must answer before the stalls open."
+    ],
+    [
+     16.08,
+     "Save: to keep money so you can use it later."
+    ],
+    [
+     19.36,
+     "Spend: to use money to buy things."
+    ],
+    [
+     22.45,
+     "Afford: to have enough money to buy something."
+    ],
+    [
+     25.98,
+     "Bargain: something you buy for a lower price than usual."
+    ],
+    [
+     30.83,
+     "Pocket money: money that parents give children regularly."
+    ],
+    [
+     35.25,
+     "Budget: a plan for how to spend your money."
+    ],
+    [
+     39.13,
+     "Quality: how good something is."
+    ],
+    [
+     41.56,
+     "Last: to stay in good condition."
+    ],
+    [
+     44.61,
+     "Quick check."
+    ],
+    [
+     45.48,
+     "Pause the video and choose."
+    ],
+    [
+     48.85,
+     "Save!"
+    ],
+    [
+     49.22,
+     "Save means to keep money so you can use it later."
+    ],
+    [
+     53.36,
+     "I save some of my money every week."
+    ],
+    [
+     55.99,
+     "Don't spend all your money at once."
+    ],
+    [
+     58.97,
+     "We can't afford a new car this year."
+    ],
+    [
+     62.25,
+     "The bike was a bargain at only ten dollars."
+    ],
+    [
+     65.97,
+     "Leo gets pocket money every Saturday."
+    ],
+    [
+     69.41,
+     "Make a budget before you go shopping."
+    ],
+    [
+     72.47,
+     "Good quality shoes last longer."
+    ],
+    [
+     75.1,
+     "These boots will last for years."
+    ],
+    [
+     78.03,
+     "Your turn."
+    ],
+    [
+     78.8,
+     "Pause the video and write your own sentence with pocket money."
+    ],
+    [
+     88.14,
+     "Here is one example."
+    ],
+    [
+     89.75,
+     "Leo gets pocket money every Saturday."
+    ],
+    [
+     93.26,
+     "Now write a question with pocket money."
+    ],
+    [
+     96.19,
+     "Pause the video."
+    ],
+    [
+     101.94,
+     "For example: Do you get pocket money?"
+    ],
+    [
+     105.22,
+     "1."
+    ],
+    [
+     106.56,
+     "You get 20 dollars for your birthday."
+    ],
+    [
+     109.11,
+     "Do you spend it quickly, or save some for later?"
+    ],
+    [
+     112.97,
+     "Adverbs describe how we do something."
+    ],
+    [
+     116.25,
+     "To compare, add -er to short adverbs (faster, longer, harder) or use more or less plus adverb (more quickly, more carefully)."
+    ],
+    [
+     126.29,
+     "Irregular: well, better, badly, worse."
+    ],
+    [
+     129.68,
+     "For example: I spend money more quickly than I save it."
+    ],
+    [
+     134.52,
+     "Good shoes last longer."
+    ],
+    [
+     136.81,
+     "She chooses better than me."
+    ],
+    [
+     139.35,
+     "Let's try together."
+    ],
+    [
+     140.86,
+     "Expensive shoes usually last blank than cheap ones."
+    ],
+    [
+     148.45,
+     "Longer!"
+    ],
+    [
+     149.0,
+     "Expensive shoes usually last longer than cheap ones."
+    ],
+    [
+     153.67,
+     "And this one."
+    ],
+    [
+     154.67,
+     "I spend money blank than I can save it."
+    ],
+    [
+     161.22,
+     "More quickly!"
+    ],
+    [
+     162.16,
+     "I spend money more quickly than I can save it."
+    ],
+    [
+     166.05,
+     "Leo writes: If you buy it yourself, you look after it carefuller."
+    ],
+    [
+     170.8,
+     "Can you spot the mistake?"
+    ],
+    [
+     176.18,
+     "We need more carefully."
+    ],
+    [
+     177.95,
+     "If you buy it yourself, you look after it more carefully."
+    ],
+    [
+     182.89,
+     "Now think about The Market Square money quiz."
+    ],
+    [
+     186.32,
+     "Pause the video and choose."
+    ],
+    [
+     189.78,
+     "Before the stalls open!"
+    ],
+    [
+     191.62,
+     "Before the stalls open."
+    ],
+    [
+     194.01,
+     "Let's remember."
+    ],
+    [
+     195.16,
+     "Adverbs describe how we do something."
+    ],
+    [
+     198.55,
+     "For example: I spend money more quickly than I save it."
+    ],
+    [
+     203.04,
+     "Well done, shining star! Now practise lesson 5.1 on Camday."
+    ]
+   ],
+   "times": {
+    "5.1-k1": 47.8,
+    "5.1-k2": 188.73
+   },
+   "chapters": [
+    [
+     7.35,
+     "The Market Square money quiz"
+    ],
+    [
+     15.83,
+     "New words"
+    ],
+    [
+     30.58,
+     "More new words"
+    ],
+    [
+     44.36,
+     "Quick check"
+    ],
+    [
+     53.12,
+     "Words in action"
+    ],
+    [
+     58.72,
+     "Words in action"
+    ],
+    [
+     65.72,
+     "Words in action"
+    ],
+    [
+     72.22,
+     "Words in action"
+    ],
+    [
+     77.78,
+     "Your turn to write"
+    ],
+    [
+     104.97,
+     "Read along: The Market Square money quiz"
+    ],
+    [
+     112.72,
+     "Comparative adverbs"
+    ],
+    [
+     134.27,
+     "Comparative adverbs"
+    ],
+    [
+     139.1,
+     "Together"
+    ],
+    [
+     165.8,
+     "Spot the mistake"
+    ],
+    [
+     182.64,
+     "Your turn"
+    ],
+    [
+     193.76,
+     "Remember"
+    ]
+   ],
+   "up": false,
    "burned": true
   },
   "5.2": {

@@ -1,187 +1,247 @@
 1
-00:00:00,600 --> 00:00:02,440
+00:00:00,600 --> 00:00:02,510
 You are a shining star!
 
 2
-00:00:02,490 --> 00:00:03,100
+00:00:02,560 --> 00:00:03,190
 I'm Bao.
 
 3
-00:00:03,150 --> 00:00:04,420
+00:00:03,240 --> 00:00:04,550
 Stage 6 English.
 
 4
-00:00:04,470 --> 00:00:07,940
+00:00:04,600 --> 00:00:08,150
 Lesson 4.6: Gadget of the future.
 
 5
-00:00:07,990 --> 00:00:14,190
+00:00:08,200 --> 00:00:14,230
 On the top floor of the Tech Tower, Leo and Noor find a screen with a product page.
 
 6
-00:00:14,240 --> 00:00:16,470
+00:00:14,280 --> 00:00:16,460
 It is their final test.
 
 7
-00:00:16,520 --> 00:00:19,540
+00:00:16,510 --> 00:00:19,500
 Feature: an important part of a device.
 
 8
-00:00:19,590 --> 00:00:22,690
+00:00:19,550 --> 00:00:22,630
 Waterproof: not letting water in.
 
 9
-00:00:22,740 --> 00:00:24,590
+00:00:22,680 --> 00:00:24,480
 Portable: easy to carry.
 
 10
-00:00:24,640 --> 00:00:27,830
+00:00:24,530 --> 00:00:27,650
 User: a person who uses something.
 
 11
-00:00:27,880 --> 00:00:31,740
+00:00:27,700 --> 00:00:31,580
 Recharge: to fill a battery with electricity again.
 
 12
-00:00:31,790 --> 00:00:36,970
+00:00:31,630 --> 00:00:36,840
 Voice control: using your voice to tell a machine what to do.
 
 13
-00:00:37,020 --> 00:00:39,970
+00:00:36,890 --> 00:00:39,460
 Price: how much money something costs.
 
 14
-00:00:40,020 --> 00:00:45,650
+00:00:39,510 --> 00:00:44,490
 Review: a piece of writing that gives an opinion about something.
 
 15
-00:00:45,700 --> 00:00:46,490
+00:00:44,540 --> 00:00:45,430
 Quick check.
 
 16
-00:00:46,540 --> 00:00:49,760
+00:00:45,480 --> 00:00:48,950
 Pause the video and choose.
 
 17
-00:00:49,810 --> 00:00:50,360
+00:00:49,000 --> 00:00:49,500
 Feature!
 
 18
-00:00:50,410 --> 00:00:54,190
+00:00:49,550 --> 00:00:53,080
 Feature means an important part of a device.
 
 19
-00:00:54,240 --> 00:00:55,630
-What is it?
+00:00:53,130 --> 00:00:56,420
+The best feature is the tiny camera.
 
 20
-00:00:55,680 --> 00:00:59,840
-A soft, waterproof band that you wear on your wrist.
+00:00:56,470 --> 00:01:00,680
+This watch is waterproof, so you can swim with it.
 
 21
-00:00:59,890 --> 00:01:02,680
-It weighs only 30 grams.
+00:01:00,730 --> 00:01:03,760
+A portable speaker is easy to carry.
 
 22
-00:01:02,730 --> 00:01:08,180
-Use the present simple for what it is and does (It has, It weighs).
+00:01:03,810 --> 00:01:07,430
+The band beeps to help the user find keys.
 
 23
-00:01:08,230 --> 00:01:11,620
-Use will for what it will do for the user.
+00:01:07,480 --> 00:01:10,370
+You can recharge it in one hour.
 
 24
-00:01:11,670 --> 00:01:15,560
-Add an opinion with I think or In my opinion.
+00:01:10,420 --> 00:01:14,390
+With voice control, you just say 'Find my keys'.
 
 25
-00:01:15,610 --> 00:01:19,230
-For example: It has a waterproof screen.
+00:01:14,440 --> 00:01:16,890
+The price is 25 dollars.
 
 26
-00:01:19,280 --> 00:01:22,190
-It will help you find your keys.
+00:01:16,940 --> 00:01:19,820
+I read a review before I bought it.
 
 27
-00:01:22,240 --> 00:01:25,690
-In my opinion, every family needs one.
+00:01:19,870 --> 00:01:20,560
+Your turn.
 
 28
-00:01:25,740 --> 00:01:27,090
-Let's try together.
+00:01:20,610 --> 00:01:29,450
+Pause the video and write your own sentence with recharge.
 
 29
-00:01:27,140 --> 00:01:33,230
-It blank two cameras and a speaker.
+00:01:29,500 --> 00:01:30,930
+Here is one example.
 
 30
-00:01:33,280 --> 00:01:33,540
-Has!
+00:01:30,980 --> 00:01:33,850
+You can recharge it in one hour.
 
 31
-00:01:33,590 --> 00:01:36,660
-It has two cameras and a speaker.
+00:01:33,900 --> 00:01:36,600
+Now write a question with recharge.
 
 32
-00:01:36,710 --> 00:01:37,930
-And this one.
+00:01:36,650 --> 00:01:42,410
+Pause the video.
 
 33
-00:01:37,980 --> 00:01:43,820
-It blank only 200 grams.
+00:01:42,460 --> 00:01:46,840
+For example: How often do you recharge your tablet?
 
 34
-00:01:43,870 --> 00:01:44,500
-Weighs!
+00:01:46,890 --> 00:01:48,420
+What is it?
 
 35
-00:01:44,550 --> 00:01:47,450
-It weighs only 200 grams.
-
-36
-00:01:47,500 --> 00:01:51,820
-Noor writes: This gadget wills make your mornings easier.
-
-37
-00:01:51,870 --> 00:01:57,290
-Can you spot the mistake?
-
-38
-00:01:57,340 --> 00:01:58,250
-We need will.
-
-39
-00:01:58,300 --> 00:02:01,990
-This gadget will make your mornings easier.
-
-40
-00:02:02,040 --> 00:02:04,390
-Now think about The Finder Band.
-
-41
-00:02:04,440 --> 00:02:07,820
-Pause the video and choose.
-
-42
-00:02:07,870 --> 00:02:10,870
-A waterproof band you wear on your wrist!
-
-43
-00:02:10,920 --> 00:02:15,290
+00:01:48,470 --> 00:01:52,880
 A soft, waterproof band that you wear on your wrist.
 
-44
-00:02:15,340 --> 00:02:16,430
-Let's remember.
+36
+00:01:52,930 --> 00:01:55,540
+It weighs only 30 grams.
 
-45
-00:02:16,480 --> 00:02:22,090
+37
+00:01:55,590 --> 00:02:01,000
 Use the present simple for what it is and does (It has, It weighs).
 
-46
-00:02:22,140 --> 00:02:25,750
+38
+00:02:01,050 --> 00:02:04,580
+Use will for what it will do for the user.
+
+39
+00:02:04,630 --> 00:02:08,430
+Add an opinion with I think or In my opinion.
+
+40
+00:02:08,480 --> 00:02:12,130
 For example: It has a waterproof screen.
 
+41
+00:02:12,180 --> 00:02:15,040
+It will help you find your keys.
+
+42
+00:02:15,090 --> 00:02:18,340
+In my opinion, every family needs one.
+
+43
+00:02:18,390 --> 00:02:19,800
+Let's try together.
+
+44
+00:02:19,850 --> 00:02:26,040
+It blank two cameras and a speaker.
+
+45
+00:02:26,090 --> 00:02:26,350
+Has!
+
+46
+00:02:26,400 --> 00:02:29,470
+It has two cameras and a speaker.
+
 47
-00:02:25,800 --> 00:02:32,390
+00:02:29,520 --> 00:02:30,680
+And this one.
+
+48
+00:02:30,730 --> 00:02:36,450
+It blank only 200 grams.
+
+49
+00:02:36,500 --> 00:02:37,140
+Weighs!
+
+50
+00:02:37,190 --> 00:02:40,160
+It weighs only 200 grams.
+
+51
+00:02:40,210 --> 00:02:44,690
+Noor writes: This gadget wills make your mornings easier.
+
+52
+00:02:44,740 --> 00:02:50,230
+Can you spot the mistake?
+
+53
+00:02:50,280 --> 00:02:51,170
+We need will.
+
+54
+00:02:51,220 --> 00:02:54,820
+This gadget will make your mornings easier.
+
+55
+00:02:54,870 --> 00:02:57,240
+Now think about The Finder Band.
+
+56
+00:02:57,290 --> 00:03:00,670
+Pause the video and choose.
+
+57
+00:03:00,720 --> 00:03:03,770
+A waterproof band you wear on your wrist!
+
+58
+00:03:03,820 --> 00:03:08,260
+A soft, waterproof band that you wear on your wrist.
+
+59
+00:03:08,310 --> 00:03:09,380
+Let's remember.
+
+60
+00:03:09,430 --> 00:03:14,970
+Use the present simple for what it is and does (It has, It weighs).
+
+61
+00:03:15,020 --> 00:03:18,650
+For example: It has a waterproof screen.
+
+62
+00:03:18,700 --> 00:03:25,190
 Well done, shining star! Now practise lesson 4.6 on Camday.
