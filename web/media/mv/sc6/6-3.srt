@@ -1,223 +1,223 @@
 1
-00:00:00,600 --> 00:00:02,510
+00:00:00,600 --> 00:00:03,650
 You are a shining star!
 
 2
-00:00:02,560 --> 00:00:03,200
+00:00:03,700 --> 00:00:04,720
 I'm Pip.
 
 3
-00:00:03,250 --> 00:00:04,560
+00:00:04,770 --> 00:00:06,880
 Stage 6 Science.
 
 4
-00:00:04,610 --> 00:00:07,840
+00:00:06,930 --> 00:00:11,580
 Lesson 6.3: The Solar System.
 
 5
-00:00:07,890 --> 00:00:12,050
+00:00:11,630 --> 00:00:15,930
 At dusk, Aiden spots a bright dot near the setting Sun.
 
 6
-00:00:12,100 --> 00:00:14,430
+00:00:15,980 --> 00:00:18,390
 It doesn't twinkle like a star.
 
 7
-00:00:14,480 --> 00:00:16,970
+00:00:18,440 --> 00:00:21,000
 Dad says: that's a planet!
 
 8
-00:00:17,020 --> 00:00:19,270
+00:00:21,050 --> 00:00:23,710
 What is our Solar System like?
 
 9
-00:00:19,320 --> 00:00:20,960
+00:00:23,760 --> 00:00:25,620
 Let's find out.
 
 10
-00:00:21,010 --> 00:00:22,170
+00:00:25,670 --> 00:00:26,840
 Let's remember.
 
 11
-00:00:22,220 --> 00:00:25,520
+00:00:26,890 --> 00:00:30,250
 Refraction is the bending of light.
 
 12
-00:00:25,570 --> 00:00:26,740
+00:00:30,300 --> 00:00:31,480
 Quick question.
 
 13
-00:00:26,790 --> 00:00:33,210
+00:00:31,530 --> 00:00:37,980
 What splits sunlight into a rainbow?
 
 14
-00:00:33,260 --> 00:00:34,910
+00:00:38,030 --> 00:00:39,660
 Raindrops!
 
 15
-00:00:34,960 --> 00:00:39,050
+00:00:39,710 --> 00:00:44,010
 At the centre of our Solar System is a star: the Sun.
 
 16
-00:00:39,100 --> 00:00:41,470
+00:00:44,060 --> 00:00:46,550
 A star gives out its own light.
 
 17
-00:00:41,520 --> 00:00:46,090
+00:00:46,600 --> 00:00:51,390
 Eight planets orbit the Sun, travelling round and round it.
 
 18
-00:00:46,140 --> 00:00:47,810
+00:00:51,440 --> 00:00:53,190
 They don't make light.
 
 19
-00:00:47,860 --> 00:00:50,620
+00:00:53,240 --> 00:00:56,120
 They reflect the Sun's light.
 
 20
-00:00:50,670 --> 00:00:54,540
+00:00:56,170 --> 00:01:00,760
 Planets close to the Sun are hot, and go round fast.
 
 21
-00:00:54,590 --> 00:00:58,030
+00:01:00,810 --> 00:01:04,800
 Far ones are cold, and go round slowly.
 
 22
-00:00:58,080 --> 00:00:58,790
+00:01:04,850 --> 00:01:05,860
 Your turn.
 
 23
-00:00:58,840 --> 00:01:01,450
+00:01:05,910 --> 00:01:09,590
 Which planet is closest to the Sun?
 
 24
-00:01:01,500 --> 00:01:04,910
+00:01:09,640 --> 00:01:13,870
 Pause the video and choose.
 
 25
-00:01:04,960 --> 00:01:05,520
+00:01:13,920 --> 00:01:14,510
 Mercury!
 
 26
-00:01:05,570 --> 00:01:09,730
+00:01:14,560 --> 00:01:18,920
 It goes round the Sun in just eighty-eight days.
 
 27
-00:01:09,780 --> 00:01:18,900
+00:01:18,970 --> 00:01:30,890
 Watch me name the planets, in order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.
 
 28
-00:01:18,950 --> 00:01:20,680
+00:01:30,940 --> 00:01:32,800
 A moon orbits a planet.
 
 29
-00:01:20,730 --> 00:01:24,180
+00:01:32,850 --> 00:01:36,530
 Our Moon orbits the Earth about once a month.
 
 30
-00:01:24,230 --> 00:01:27,830
+00:01:36,580 --> 00:01:40,400
 The Sun always lights up one half of it.
 
 31
-00:01:27,880 --> 00:01:33,810
+00:01:40,450 --> 00:01:47,360
 As it travels, we see more and more of the lit half each night, up to a full moon.
 
 32
-00:01:33,860 --> 00:01:37,200
+00:01:47,410 --> 00:01:51,230
 Then less and less, back to a new moon.
 
 33
-00:01:37,250 --> 00:01:38,720
+00:01:51,280 --> 00:01:52,960
 Let's think together.
 
 34
-00:01:38,770 --> 00:01:42,280
+00:01:53,010 --> 00:01:57,010
 The lit part of the Moon gets smaller each night.
 
 35
-00:01:42,330 --> 00:01:44,310
+00:01:57,060 --> 00:01:59,320
 Scientists call that waning.
 
 36
-00:01:44,360 --> 00:01:50,390
+00:01:59,370 --> 00:02:05,770
 Think with me: what's the opposite?
 
 37
-00:01:50,440 --> 00:01:53,080
+00:02:05,820 --> 00:02:08,370
 The lit part getting bigger!
 
 38
-00:01:53,130 --> 00:01:53,810
+00:02:08,420 --> 00:02:09,160
 Your turn.
 
 39
-00:01:53,860 --> 00:01:59,490
+00:02:09,210 --> 00:02:15,350
 What do we call it when the lit part of the Moon is getting bigger each night?
 
 40
-00:01:59,540 --> 00:02:02,850
+00:02:15,400 --> 00:02:18,890
 Pause the video and choose.
 
 41
-00:02:02,900 --> 00:02:03,390
+00:02:18,940 --> 00:02:19,650
 Waxing!
 
 42
-00:02:03,440 --> 00:02:05,910
+00:02:19,700 --> 00:02:23,230
 First the Moon waxes, up to full.
 
 43
-00:02:05,960 --> 00:02:07,530
+00:02:23,280 --> 00:02:25,300
 Then it wanes.
 
 44
-00:02:07,580 --> 00:02:10,490
+00:02:25,350 --> 00:02:28,430
 Kiko said: the Moon makes its own light.
 
 45
-00:02:10,540 --> 00:02:15,880
+00:02:28,480 --> 00:02:33,940
 Can you spot the mistake?
 
 46
-00:02:15,930 --> 00:02:18,590
+00:02:33,990 --> 00:02:36,940
 The Moon reflects light from the Sun.
 
 47
-00:02:18,640 --> 00:02:22,150
+00:02:36,990 --> 00:02:40,810
 Only stars, like the Sun, make their own!
 
 48
-00:02:22,200 --> 00:02:26,380
+00:02:40,860 --> 00:02:44,920
 Planets further from the Sun take longer to orbit it.
 
 49
-00:02:26,430 --> 00:02:31,150
+00:02:44,970 --> 00:02:49,590
 Neptune takes about one hundred and sixty-five years!
 
 50
-00:02:31,200 --> 00:02:35,990
+00:02:49,640 --> 00:02:54,720
 So Aiden's bright dot was a planet, reflecting the Sun's light.
 
 51
-00:02:36,040 --> 00:02:40,910
+00:02:54,770 --> 00:02:59,920
 It was Venus, the planet that comes closest to the Earth!
 
 52
-00:02:40,960 --> 00:02:42,060
+00:02:59,970 --> 00:03:01,260
 Let's remember.
 
 53
-00:02:42,110 --> 00:02:44,210
+00:03:01,310 --> 00:03:03,770
 Eight planets orbit the Sun.
 
 54
-00:02:44,260 --> 00:02:46,220
+00:03:03,820 --> 00:03:06,020
 Mercury is closest.
 
 55
-00:02:46,270 --> 00:02:51,350
+00:03:06,070 --> 00:03:12,110
 The Moon waxes as its lit part grows, and wanes as it shrinks.
 
 56
-00:02:51,400 --> 00:02:57,910
+00:03:12,160 --> 00:03:20,790
 Well done, shining star! Now practise lesson 6.3 on Camday.
