@@ -1,0 +1,219 @@
+1
+00:00:00,600 --> 00:00:03,110
+You are a shining star!
+
+2
+00:00:03,160 --> 00:00:04,000
+I'm Pip.
+
+3
+00:00:04,050 --> 00:00:05,780
+Stage 6 Science.
+
+4
+00:00:05,830 --> 00:00:10,360
+Lesson 5.2: The effects of forces.
+
+5
+00:00:10,410 --> 00:00:12,830
+A skydiver jumps from a plane.
+
+6
+00:00:12,880 --> 00:00:15,140
+She falls faster and faster.
+
+7
+00:00:15,190 --> 00:00:20,050
+Then she opens her parachute, and floats gently down.
+
+8
+00:00:20,100 --> 00:00:21,800
+What changed her speed?
+
+9
+00:00:21,850 --> 00:00:23,480
+Let's find out.
+
+10
+00:00:23,530 --> 00:00:24,840
+Let's remember.
+
+11
+00:00:24,890 --> 00:00:28,930
+Weight is a force, measured in newtons.
+
+12
+00:00:28,980 --> 00:00:30,220
+Quick question.
+
+13
+00:00:30,270 --> 00:00:36,770
+On the Moon, does your mass change?
+
+14
+00:00:36,820 --> 00:00:37,090
+No!
+
+15
+00:00:37,140 --> 00:00:39,420
+Only your weight.
+
+16
+00:00:39,470 --> 00:00:45,580
+Forces can make things start, speed up, slow down, stop, or change direction.
+
+17
+00:00:45,630 --> 00:00:49,250
+They can even change an object's shape.
+
+18
+00:00:49,300 --> 00:00:52,780
+We draw forces as arrows, with labels.
+
+19
+00:00:52,830 --> 00:00:56,680
+A longer arrow shows a bigger force.
+
+20
+00:00:56,730 --> 00:00:58,720
+A book lies on a table.
+
+21
+00:00:58,770 --> 00:01:00,660
+Gravity pulls it down.
+
+22
+00:01:00,710 --> 00:01:03,930
+The table pushes it up, just as hard.
+
+23
+00:01:03,980 --> 00:01:08,610
+The forces are the same size, in opposite directions.
+
+24
+00:01:08,660 --> 00:01:10,750
+They are balanced.
+
+25
+00:01:10,800 --> 00:01:11,550
+Your turn.
+
+26
+00:01:11,600 --> 00:01:16,850
+What happens to a still object when the forces on it are balanced?
+
+27
+00:01:16,900 --> 00:01:20,410
+Pause the video and choose.
+
+28
+00:01:20,460 --> 00:01:21,610
+It stays still!
+
+29
+00:01:21,660 --> 00:01:26,050
+Balanced forces don't change how something moves.
+
+30
+00:01:26,100 --> 00:01:28,370
+Watch me draw the skydiver.
+
+31
+00:01:28,420 --> 00:01:34,630
+Just after jumping, gravity's arrow is long, and air resistance is short.
+
+32
+00:01:34,680 --> 00:01:37,420
+Unbalanced: she speeds up!
+
+33
+00:01:37,470 --> 00:01:39,100
+Let's think together.
+
+34
+00:01:39,150 --> 00:01:41,910
+You push a shopping trolley harder.
+
+35
+00:01:41,960 --> 00:01:44,000
+What happens to its speed?
+
+36
+00:01:44,050 --> 00:01:48,670
+Think with me.
+
+37
+00:01:48,720 --> 00:01:49,820
+It speeds up!
+
+38
+00:01:49,870 --> 00:01:53,620
+A bigger push is an unbalanced force.
+
+39
+00:01:53,670 --> 00:01:54,530
+Your turn.
+
+40
+00:01:54,580 --> 00:01:57,540
+Why does a parachute fall slowly?
+
+41
+00:01:57,590 --> 00:02:01,400
+Pause the video and choose.
+
+42
+00:02:01,450 --> 00:02:04,290
+Its big surface catches lots of air.
+
+43
+00:02:04,340 --> 00:02:07,030
+That makes lots of air resistance!
+
+44
+00:02:07,080 --> 00:02:12,960
+Now the arrows are balanced, and she falls at a slow, steady speed.
+
+45
+00:02:13,010 --> 00:02:17,390
+Kiko said: if something isn't moving, there are no forces on it.
+
+46
+00:02:17,440 --> 00:02:22,670
+Can you spot the mistake?
+
+47
+00:02:22,720 --> 00:02:25,580
+There can be forces, but they are balanced.
+
+48
+00:02:25,630 --> 00:02:27,950
+Like the book on the table!
+
+49
+00:02:28,000 --> 00:02:34,820
+Racing cyclists crouch low, to make less air resistance, and go faster.
+
+50
+00:02:34,870 --> 00:02:39,440
+So when the parachute opened, air resistance got much bigger.
+
+51
+00:02:39,490 --> 00:02:43,780
+She slowed down, and floated gently to the ground!
+
+52
+00:02:43,830 --> 00:02:44,900
+Let's remember.
+
+53
+00:02:44,950 --> 00:02:49,080
+Balanced forces don't change how something moves.
+
+54
+00:02:49,130 --> 00:02:54,280
+Unbalanced forces make things speed up, slow down or turn.
+
+55
+00:02:54,330 --> 00:03:03,070
+Well done, shining star! Now practise lesson 5.2 on Camday.
