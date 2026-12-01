@@ -168312,7 +168312,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "2.1": {
@@ -168604,7 +168604,2675 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
+   "burned": true
+  },
+  "3.1": {
+   "src": "media/mv/e4/3-1.mp4?v=9066402",
+   "poster": "media/mv/e4/3-1_poster.jpg",
+   "srt": "media/mv/e4/3-1.srt",
+   "dur": 186.56,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.86,
+     "I'm Mango."
+    ],
+    [
+     3.84,
+     "Stage 4 English."
+    ],
+    [
+     5.41,
+     "Lesson 3.1: As bright as the sun."
+    ],
+    [
+     9.44,
+     "The garden at night is as silent as snow."
+    ],
+    [
+     13.77,
+     "Simile: comparing two things using ‘like’ or ‘as’."
+    ],
+    [
+     18.35,
+     "Compare: say how two things are the same or different."
+    ],
+    [
+     23.84,
+     "Sparkle: shine with small flashes of light."
+    ],
+    [
+     27.84,
+     "Silent: with no sound at all."
+    ],
+    [
+     31.08,
+     "Gentle: soft and kind, not rough."
+    ],
+    [
+     34.03,
+     "Fierce: angry, strong and frightening."
+    ],
+    [
+     37.97,
+     "Quick check."
+    ],
+    [
+     39.06,
+     "Pause the video and choose."
+    ],
+    [
+     42.93,
+     "Simile!"
+    ],
+    [
+     43.58,
+     "Simile means comparing two things using ‘like’ or ‘as’."
+    ],
+    [
+     49.22,
+     "‘As white as snow’ is a simile."
+    ],
+    [
+     52.27,
+     "We compare the moon to a silver coin."
+    ],
+    [
+     55.83,
+     "The stars sparkle in the night sky."
+    ],
+    [
+     59.34,
+     "The garden was silent at midnight."
+    ],
+    [
+     63.06,
+     "The wind was as gentle as a feather."
+    ],
+    [
+     66.55,
+     "The fierce dog barked at the gate."
+    ],
+    [
+     70.07,
+     "Your turn."
+    ],
+    [
+     70.96,
+     "Pause the video and write your own sentence with silent."
+    ],
+    [
+     80.49,
+     "Here is one example."
+    ],
+    [
+     82.24,
+     "The garden was silent at midnight."
+    ],
+    [
+     85.77,
+     "Now write a question with silent."
+    ],
+    [
+     88.71,
+     "Pause the video."
+    ],
+    [
+     94.68,
+     "For example: When is your house silent?"
+    ],
+    [
+     98.54,
+     "The moon hangs above like a lamp on a pole."
+    ],
+    [
+     102.74,
+     "A simile compares two things using ‘like’ or ‘as … as’."
+    ],
+    [
+     107.94,
+     "A simile helps the reader see a picture: as quiet as a mouse, as busy as a bee."
+    ],
+    [
+     115.21,
+     "For example: The snow was as white as sugar."
+    ],
+    [
+     119.74,
+     "She ran like the wind."
+    ],
+    [
+     122.1,
+     "Let's try together."
+    ],
+    [
+     123.72,
+     "The moon was as round blank a plate."
+    ],
+    [
+     130.34,
+     "As!"
+    ],
+    [
+     130.61,
+     "The moon was as round as a plate."
+    ],
+    [
+     134.11,
+     "And this one."
+    ],
+    [
+     135.21,
+     "He swam blank a fish."
+    ],
+    [
+     140.52,
+     "Like!"
+    ],
+    [
+     140.96,
+     "He swam like a fish."
+    ],
+    [
+     143.28,
+     "Leo writes: The night was as quietly as a mouse."
+    ],
+    [
+     147.52,
+     "Can you spot the mistake?"
+    ],
+    [
+     153.27,
+     "We need quiet."
+    ],
+    [
+     154.57,
+     "The night was as quiet as a mouse."
+    ],
+    [
+     158.27,
+     "Now think about The night garden."
+    ],
+    [
+     161.14,
+     "Pause the video and choose."
+    ],
+    [
+     164.9,
+     "As silent as snow!"
+    ],
+    [
+     166.37,
+     "As silent as snow."
+    ],
+    [
+     168.4,
+     "Let's remember."
+    ],
+    [
+     169.69,
+     "A simile compares two things using ‘like’ or ‘as … as’."
+    ],
+    [
+     174.96,
+     "For example: The snow was as white as sugar."
+    ],
+    [
+     179.27,
+     "Well done, shining star! Now practise lesson 3.1 on Camday."
+    ]
+   ],
+   "times": {
+    "3.1-k1": 41.88,
+    "3.1-k2": 163.85
+   },
+   "chapters": [
+    [
+     9.19,
+     "The night garden"
+    ],
+    [
+     13.52,
+     "New words"
+    ],
+    [
+     30.83,
+     "More new words"
+    ],
+    [
+     37.72,
+     "Quick check"
+    ],
+    [
+     48.97,
+     "Words in action"
+    ],
+    [
+     55.58,
+     "Words in action"
+    ],
+    [
+     62.81,
+     "Words in action"
+    ],
+    [
+     69.82,
+     "Your turn to write"
+    ],
+    [
+     98.29,
+     "Read along: The night garden"
+    ],
+    [
+     102.49,
+     "Similes"
+    ],
+    [
+     121.85,
+     "Together"
+    ],
+    [
+     143.03,
+     "Spot the mistake"
+    ],
+    [
+     158.02,
+     "Your turn"
+    ],
+    [
+     168.15,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "2.2": {
+   "src": "media/mv/e4/2-2.mp4?v=10311353",
+   "poster": "media/mv/e4/2-2_poster.jpg",
+   "srt": "media/mv/e4/2-2.srt",
+   "dur": 207.48,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.86,
+     "I'm Mango."
+    ],
+    [
+     3.84,
+     "Stage 4 English."
+    ],
+    [
+     5.42,
+     "Lesson 2.2: A trip to the volcano."
+    ],
+    [
+     9.56,
+     "On Saturday our class is going to visit Mount Fuego Park."
+    ],
+    [
+     14.58,
+     "Here is our plan."
+    ],
+    [
+     16.63,
+     "Guide: a person who shows visitors around."
+    ],
+    [
+     20.5,
+     "Crater: the hole at the top of a volcano."
+    ],
+    [
+     24.82,
+     "Lava: very hot liquid rock from a volcano."
+    ],
+    [
+     28.59,
+     "Erupt: when a volcano suddenly sends out lava and ash."
+    ],
+    [
+     33.98,
+     "Hike: a long walk in the countryside."
+    ],
+    [
+     37.26,
+     "Explore: travel around a place to find out about it."
+    ],
+    [
+     42.44,
+     "Quick check."
+    ],
+    [
+     43.6,
+     "Pause the video and choose."
+    ],
+    [
+     47.63,
+     "Guide!"
+    ],
+    [
+     48.22,
+     "Guide means a person who shows visitors around."
+    ],
+    [
+     53.35,
+     "Our guide showed us the way up the volcano."
+    ],
+    [
+     57.51,
+     "We looked down into the crater."
+    ],
+    [
+     60.63,
+     "Hot red lava ran down the mountain."
+    ],
+    [
+     64.11,
+     "The volcano is going to erupt soon."
+    ],
+    [
+     67.64,
+     "We are going to hike up the hill."
+    ],
+    [
+     70.97,
+     "We are going to explore the cave."
+    ],
+    [
+     74.21,
+     "Your turn."
+    ],
+    [
+     75.13,
+     "Pause the video and write your own sentence with erupt."
+    ],
+    [
+     84.76,
+     "Here is one example."
+    ],
+    [
+     86.49,
+     "The volcano is going to erupt soon."
+    ],
+    [
+     90.06,
+     "Now write a question with erupt."
+    ],
+    [
+     92.86,
+     "Pause the video."
+    ],
+    [
+     98.81,
+     "For example: What happens when a volcano erupts?"
+    ],
+    [
+     103.45,
+     "8:00 We are going to meet at school and take the bus."
+    ],
+    [
+     108.71,
+     "Use am or is or are plus going to plus verb for plans and for things we can see will happen."
+    ],
+    [
+     117.25,
+     "Use going to for a plan you made before you speak: We are going to visit Grandma on Sunday."
+    ],
+    [
+     125.54,
+     "For example: We are going to visit a volcano."
+    ],
+    [
+     129.89,
+     "Look at those clouds, it's going to rain."
+    ],
+    [
+     133.76,
+     "Let's try together."
+    ],
+    [
+     135.39,
+     "We blank going to climb the mountain tomorrow."
+    ],
+    [
+     142.9,
+     "Are!"
+    ],
+    [
+     143.23,
+     "We are going to climb the mountain tomorrow."
+    ],
+    [
+     147.46,
+     "And this one."
+    ],
+    [
+     148.56,
+     "I'm going blank explore the cave."
+    ],
+    [
+     154.92,
+     "To!"
+    ],
+    [
+     155.17,
+     "I'm going to explore the cave."
+    ],
+    [
+     158.21,
+     "Noor writes: She is going to takes a photo of the crater."
+    ],
+    [
+     163.09,
+     "Can you spot the mistake?"
+    ],
+    [
+     168.78,
+     "We need take."
+    ],
+    [
+     169.96,
+     "She is going to take a photo of the crater."
+    ],
+    [
+     174.41,
+     "Now think about Our plan for Saturday."
+    ],
+    [
+     177.76,
+     "Pause the video and choose."
+    ],
+    [
+     181.53,
+     "Mount Fuego Park!"
+    ],
+    [
+     183.02,
+     "Visit Mount Fuego Park."
+    ],
+    [
+     185.59,
+     "Let's remember."
+    ],
+    [
+     186.9,
+     "Use am or is or are plus going to plus verb for plans and for things we can see will happen."
+    ],
+    [
+     195.49,
+     "For example: We are going to visit a volcano."
+    ],
+    [
+     199.87,
+     "Well done, shining star! Now practise lesson 2.2 on Camday."
+    ]
+   ],
+   "times": {
+    "2.2-k1": 46.58,
+    "2.2-k2": 180.48
+   },
+   "chapters": [
+    [
+     9.31,
+     "Our plan for Saturday"
+    ],
+    [
+     16.38,
+     "New words"
+    ],
+    [
+     33.73,
+     "More new words"
+    ],
+    [
+     42.19,
+     "Quick check"
+    ],
+    [
+     53.1,
+     "Words in action"
+    ],
+    [
+     60.38,
+     "Words in action"
+    ],
+    [
+     67.39,
+     "Words in action"
+    ],
+    [
+     73.96,
+     "Your turn to write"
+    ],
+    [
+     103.2,
+     "Read along: Our plan for Saturday"
+    ],
+    [
+     108.46,
+     "going to"
+    ],
+    [
+     133.51,
+     "Together"
+    ],
+    [
+     157.96,
+     "Spot the mistake"
+    ],
+    [
+     174.16,
+     "Your turn"
+    ],
+    [
+     185.34,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "3.2": {
+   "src": "media/mv/e4/3-2.mp4?v=9433032",
+   "poster": "media/mv/e4/3-2_poster.jpg",
+   "srt": "media/mv/e4/3-2.srt",
+   "dur": 192.04,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.9,
+     "I'm Mango."
+    ],
+    [
+     3.9,
+     "Stage 4 English."
+    ],
+    [
+     5.51,
+     "Lesson 3.2: Super sounds."
+    ],
+    [
+     8.81,
+     "A slippery, slithery, silvery snake."
+    ],
+    [
+     12.59,
+     "Alliteration: words close together that start with the same sound."
+    ],
+    [
+     18.35,
+     "Slither: move by sliding along the ground, like a snake."
+    ],
+    [
+     23.79,
+     "Splash: the sound of something hitting water."
+    ],
+    [
+     28.04,
+     "Tumble: fall over and roll."
+    ],
+    [
+     31.14,
+     "Wriggle: twist and turn your body."
+    ],
+    [
+     34.32,
+     "Glisten: shine because it is wet."
+    ],
+    [
+     37.97,
+     "Quick check."
+    ],
+    [
+     39.03,
+     "Pause the video and choose."
+    ],
+    [
+     42.83,
+     "Alliteration!"
+    ],
+    [
+     43.98,
+     "Alliteration means words close together that start with the same sound."
+    ],
+    [
+     50.83,
+     "‘Silly snakes slide slowly’ uses alliteration."
+    ],
+    [
+     55.7,
+     "The snake slithers through the grass."
+    ],
+    [
+     59.4,
+     "The seal jumped in with a big splash."
+    ],
+    [
+     63.18,
+     "The squirrel tumbled down the tree."
+    ],
+    [
+     66.39,
+     "The worm wriggles in the mud."
+    ],
+    [
+     69.28,
+     "The wet rocks glisten in the sun."
+    ],
+    [
+     72.49,
+     "Your turn."
+    ],
+    [
+     73.44,
+     "Pause the video and write your own sentence with tumble."
+    ],
+    [
+     83.31,
+     "Here is one example."
+    ],
+    [
+     85.07,
+     "The squirrel tumbled down the tree."
+    ],
+    [
+     88.7,
+     "Now write a question with tumble."
+    ],
+    [
+     91.6,
+     "Pause the video."
+    ],
+    [
+     97.55,
+     "For example: Have you ever tumbled down a hill?"
+    ],
+    [
+     102.19,
+     "Went sliding and slipping along by the lake."
+    ],
+    [
+     106.65,
+     "When we use two or more adjectives, opinion comes before size, then age, then colour."
+    ],
+    [
+     114.65,
+     "Opinion words like lovely or ugly always come first: a lovely big garden."
+    ],
+    [
+     121.46,
+     "For example: a lovely little red boat."
+    ],
+    [
+     125.24,
+     "A big old grey cat."
+    ],
+    [
+     127.62,
+     "Let's try together."
+    ],
+    [
+     129.15,
+     "A blank snake."
+    ],
+    [
+     133.83,
+     "Long green!"
+    ],
+    [
+     134.89,
+     "A long green snake."
+    ],
+    [
+     137.27,
+     "And this one."
+    ],
+    [
+     138.49,
+     "A blank house."
+    ],
+    [
+     143.36,
+     "Big old!"
+    ],
+    [
+     144.08,
+     "A big old house."
+    ],
+    [
+     146.08,
+     "Leo writes: a little friendly dog Can you spot the mistake?"
+    ],
+    [
+     154.71,
+     "We need friendly little."
+    ],
+    [
+     156.81,
+     "A friendly little dog."
+    ],
+    [
+     159.28,
+     "Now think about The snake, the seal and the squirrel."
+    ],
+    [
+     163.9,
+     "Pause the video and choose."
+    ],
+    [
+     167.65,
+     "Along by the lake!"
+    ],
+    [
+     169.19,
+     "Along by the lake."
+    ],
+    [
+     171.27,
+     "Let's remember."
+    ],
+    [
+     172.62,
+     "When we use two or more adjectives, opinion comes before size, then age, then colour."
+    ],
+    [
+     180.86,
+     "For example: a lovely little red boat."
+    ],
+    [
+     184.87,
+     "Well done, shining star! Now practise lesson 3.2 on Camday."
+    ]
+   ],
+   "times": {
+    "3.2-k1": 41.78,
+    "3.2-k2": 166.6
+   },
+   "chapters": [
+    [
+     8.56,
+     "The snake, the seal and the squirrel"
+    ],
+    [
+     12.34,
+     "New words"
+    ],
+    [
+     30.89,
+     "More new words"
+    ],
+    [
+     37.72,
+     "Quick check"
+    ],
+    [
+     50.58,
+     "Words in action"
+    ],
+    [
+     59.15,
+     "Words in action"
+    ],
+    [
+     66.14,
+     "Words in action"
+    ],
+    [
+     72.24,
+     "Your turn to write"
+    ],
+    [
+     101.94,
+     "Read along: The snake, the seal and the squirrel"
+    ],
+    [
+     106.4,
+     "Order of adjectives"
+    ],
+    [
+     127.37,
+     "Together"
+    ],
+    [
+     145.83,
+     "Spot the mistake"
+    ],
+    [
+     159.03,
+     "Your turn"
+    ],
+    [
+     171.02,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "4.1": {
+   "src": "media/mv/e4/4-1.mp4?v=10154800",
+   "poster": "media/mv/e4/4-1_poster.jpg",
+   "srt": "media/mv/e4/4-1.srt",
+   "dur": 206.88,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.84,
+     "I'm Mango."
+    ],
+    [
+     3.82,
+     "Stage 4 English."
+    ],
+    [
+     5.38,
+     "Lesson 4.1: Read all about it!"
+    ],
+    [
+     9.1,
+     "HERO DOG SAVES BOY FROM RIVER."
+    ],
+    [
+     12.05,
+     "Headline: the title of a news story, in big letters."
+    ],
+    [
+     16.73,
+     "Reporter: a person who writes news stories."
+    ],
+    [
+     21.16,
+     "Event: something important that happens."
+    ],
+    [
+     24.81,
+     "Witness: a person who saw something happen."
+    ],
+    [
+     29.29,
+     "Rescue: save someone from danger."
+    ],
+    [
+     32.4,
+     "Local: from the area near you."
+    ],
+    [
+     35.78,
+     "Quick check."
+    ],
+    [
+     36.83,
+     "Pause the video and choose."
+    ],
+    [
+     40.6,
+     "Headline!"
+    ],
+    [
+     41.4,
+     "Headline means the title of a news story, in big letters."
+    ],
+    [
+     46.99,
+     "The headline was ‘Dog saves boy’."
+    ],
+    [
+     50.2,
+     "The reporter spoke to the boy's mum."
+    ],
+    [
+     53.5,
+     "The school fair is a big event."
+    ],
+    [
+     56.54,
+     "A witness saw the dog jump into the river."
+    ],
+    [
+     60.63,
+     "The dog rescued the boy from the water."
+    ],
+    [
+     64.49,
+     "The story was in the local newspaper."
+    ],
+    [
+     68.03,
+     "Your turn."
+    ],
+    [
+     68.94,
+     "Pause the video and write your own sentence with witness."
+    ],
+    [
+     78.67,
+     "Here is one example."
+    ],
+    [
+     80.41,
+     "A witness saw the dog jump into the river."
+    ],
+    [
+     84.62,
+     "Now write a question with witness."
+    ],
+    [
+     87.53,
+     "Pause the video."
+    ],
+    [
+     93.45,
+     "For example: What did the witness see?"
+    ],
+    [
+     97.16,
+     "A brave dog called Bruno rescued a seven-year-old boy from the River Lane in Millbrook last Sunday afternoon."
+    ],
+    [
+     107.33,
+     "News reports usually use the past simple because the event has already happened."
+    ],
+    [
+     115.02,
+     "Reports say who, what, where and when in the first sentence, with verbs in the past simple."
+    ],
+    [
+     123.54,
+     "For example: A dog rescued a boy from the river."
+    ],
+    [
+     128.41,
+     "Firefighters arrived at 3 p.m."
+    ],
+    [
+     131.65,
+     "Let's try together."
+    ],
+    [
+     133.39,
+     "Yesterday a fire blank in an old shop."
+    ],
+    [
+     140.41,
+     "Started!"
+    ],
+    [
+     141.16,
+     "Yesterday a fire started in an old shop."
+    ],
+    [
+     145.44,
+     "And this one."
+    ],
+    [
+     146.57,
+     "Firefighters blank at the scene quickly."
+    ],
+    [
+     153.6,
+     "Arrived!"
+    ],
+    [
+     154.34,
+     "Firefighters arrived at the scene quickly."
+    ],
+    [
+     158.76,
+     "Noor writes: A local girl see the whole thing."
+    ],
+    [
+     163.0,
+     "Can you spot the mistake?"
+    ],
+    [
+     168.85,
+     "We need saw."
+    ],
+    [
+     169.96,
+     "A local girl saw the whole thing."
+    ],
+    [
+     173.53,
+     "Now think about Dog saves boy from river."
+    ],
+    [
+     177.23,
+     "Pause the video and choose."
+    ],
+    [
+     181.06,
+     "A dog called Bruno!"
+    ],
+    [
+     182.82,
+     "A brave dog called Bruno."
+    ],
+    [
+     185.67,
+     "Let's remember."
+    ],
+    [
+     187.02,
+     "News reports usually use the past simple because the event has already happened."
+    ],
+    [
+     194.78,
+     "For example: A dog rescued a boy from the river."
+    ],
+    [
+     199.63,
+     "Well done, shining star! Now practise lesson 4.1 on Camday."
+    ]
+   ],
+   "times": {
+    "4.1-k1": 39.55,
+    "4.1-k2": 180.01
+   },
+   "chapters": [
+    [
+     8.85,
+     "Dog saves boy from river"
+    ],
+    [
+     11.8,
+     "New words"
+    ],
+    [
+     29.04,
+     "More new words"
+    ],
+    [
+     35.53,
+     "Quick check"
+    ],
+    [
+     46.74,
+     "Words in action"
+    ],
+    [
+     53.25,
+     "Words in action"
+    ],
+    [
+     60.38,
+     "Words in action"
+    ],
+    [
+     67.78,
+     "Your turn to write"
+    ],
+    [
+     96.91,
+     "Read along: Dog saves boy from river"
+    ],
+    [
+     107.08,
+     "Past simple in reports"
+    ],
+    [
+     131.4,
+     "Together"
+    ],
+    [
+     158.51,
+     "Spot the mistake"
+    ],
+    [
+     173.28,
+     "Your turn"
+    ],
+    [
+     185.42,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "4.2": {
+   "src": "media/mv/e4/4-2.mp4?v=10001438",
+   "poster": "media/mv/e4/4-2_poster.jpg",
+   "srt": "media/mv/e4/4-2.srt",
+   "dur": 204.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.91,
+     "I'm Mango."
+    ],
+    [
+     3.91,
+     "Stage 4 English."
+    ],
+    [
+     5.51,
+     "Lesson 4.2: Writing a headline."
+    ],
+    [
+     9.42,
+     "SCHOOL GARDEN GROWS INTO WINNER."
+    ],
+    [
+     12.7,
+     "Short: not long."
+    ],
+    [
+     14.1,
+     "Catchy: easy to remember and interesting."
+    ],
+    [
+     18.25,
+     "Fact: something that is true."
+    ],
+    [
+     20.9,
+     "Opinion: what someone thinks or feels."
+    ],
+    [
+     24.93,
+     "Quote: the exact words someone said."
+    ],
+    [
+     28.02,
+     "Article: a piece of writing in a newspaper or magazine."
+    ],
+    [
+     33.3,
+     "Quick check."
+    ],
+    [
+     34.31,
+     "Pause the video and choose."
+    ],
+    [
+     37.99,
+     "Short!"
+    ],
+    [
+     38.59,
+     "Short means not long."
+    ],
+    [
+     41.23,
+     "A headline must be short."
+    ],
+    [
+     43.85,
+     "‘Garden Grows a Prize!’ is a catchy headline."
+    ],
+    [
+     48.15,
+     "It is a fact that the garden won a prize."
+    ],
+    [
+     51.89,
+     "In my opinion, our garden is the best."
+    ],
+    [
+     55.51,
+     "The article has a quote from the head teacher."
+    ],
+    [
+     59.7,
+     "I read an article about the school garden."
+    ],
+    [
+     63.59,
+     "Your turn."
+    ],
+    [
+     64.48,
+     "Pause the video and write your own sentence with opinion."
+    ],
+    [
+     74.1,
+     "Here is one example."
+    ],
+    [
+     75.82,
+     "In my opinion, our garden is the best."
+    ],
+    [
+     79.65,
+     "Now write a question with opinion."
+    ],
+    [
+     82.88,
+     "Pause the video."
+    ],
+    [
+     88.95,
+     "For example: What is your opinion of the story?"
+    ],
+    [
+     93.47,
+     "Pupils at Green Hill Primary School won first prize in the Town Garden Competition on Friday."
+    ],
+    [
+     102.26,
+     "Pronouns (he, she, it, they, him, her, them) take the place of nouns so we don't repeat words."
+    ],
+    [
+     110.78,
+     "Choose he or she for one person, it for a thing and they for more than one."
+    ],
+    [
+     117.64,
+     "For example: Mia won the race."
+    ],
+    [
+     120.18,
+     "She was very happy."
+    ],
+    [
+     122.34,
+     "The boys found a kitten and took it home."
+    ],
+    [
+     126.43,
+     "Let's try together."
+    ],
+    [
+     128.04,
+     "Leo found a wallet."
+    ],
+    [
+     129.65,
+     "Blank took it to the police."
+    ],
+    [
+     135.58,
+     "He!"
+    ],
+    [
+     135.84,
+     "Leo found a wallet."
+    ],
+    [
+     137.5,
+     "He took it to the police."
+    ],
+    [
+     140.23,
+     "And this one."
+    ],
+    [
+     141.32,
+     "The girls won the cup."
+    ],
+    [
+     143.15,
+     "Blank were very proud."
+    ],
+    [
+     148.54,
+     "They!"
+    ],
+    [
+     148.99,
+     "The girls won the cup."
+    ],
+    [
+     150.99,
+     "They were very proud."
+    ],
+    [
+     153.46,
+     "Noor writes: I saw Mrs Lopez and spoke to she."
+    ],
+    [
+     157.7,
+     "Can you spot the mistake?"
+    ],
+    [
+     163.56,
+     "We need her."
+    ],
+    [
+     164.63,
+     "I saw Mrs Lopez and spoke to her."
+    ],
+    [
+     168.1,
+     "Now think about School garden wins prize."
+    ],
+    [
+     171.86,
+     "Pause the video and choose."
+    ],
+    [
+     175.73,
+     "Green Hill Primary School!"
+    ],
+    [
+     178.12,
+     "Pupils at Green Hill Primary School."
+    ],
+    [
+     181.98,
+     "Let's remember."
+    ],
+    [
+     183.28,
+     "Pronouns (he, she, it, they, him, her, them) take the place of nouns so we don't repeat words."
+    ],
+    [
+     192.01,
+     "For example: Mia won the race."
+    ],
+    [
+     194.59,
+     "She was very happy."
+    ],
+    [
+     196.77,
+     "Well done, shining star! Now practise lesson 4.2 on Camday."
+    ]
+   ],
+   "times": {
+    "4.2-k1": 36.94,
+    "4.2-k2": 174.68
+   },
+   "chapters": [
+    [
+     9.17,
+     "School garden wins prize"
+    ],
+    [
+     12.45,
+     "New words"
+    ],
+    [
+     24.68,
+     "More new words"
+    ],
+    [
+     33.05,
+     "Quick check"
+    ],
+    [
+     40.98,
+     "Words in action"
+    ],
+    [
+     47.9,
+     "Words in action"
+    ],
+    [
+     55.26,
+     "Words in action"
+    ],
+    [
+     63.34,
+     "Your turn to write"
+    ],
+    [
+     93.22,
+     "Read along: School garden wins prize"
+    ],
+    [
+     102.01,
+     "Pronouns"
+    ],
+    [
+     126.18,
+     "Together"
+    ],
+    [
+     153.21,
+     "Spot the mistake"
+    ],
+    [
+     167.85,
+     "Your turn"
+    ],
+    [
+     181.73,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.1": {
+   "src": "media/mv/e4/5-1.mp4?v=10189746",
+   "poster": "media/mv/e4/5-1_poster.jpg",
+   "srt": "media/mv/e4/5-1.srt",
+   "dur": 208.12,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.87,
+     "I'm Mango."
+    ],
+    [
+     3.86,
+     "Stage 4 English."
+    ],
+    [
+     5.44,
+     "Lesson 5.1: Reading a play script."
+    ],
+    [
+     9.6,
+     "Scene 1: A small market."
+    ],
+    [
+     11.88,
+     "MING is selling paintbrushes."
+    ],
+    [
+     14.62,
+     "An OLD WOMAN walks in slowly."
+    ],
+    [
+     17.92,
+     "Script: the written words of a play."
+    ],
+    [
+     21.17,
+     "Scene: one part of a play in one place."
+    ],
+    [
+     25.25,
+     "Stage directions: words in brackets telling actors what to do."
+    ],
+    [
+     30.81,
+     "Audience: the people who watch a play."
+    ],
+    [
+     34.77,
+     "Rehearse: practise a play before the show."
+    ],
+    [
+     38.52,
+     "Costume: the clothes an actor wears in a play."
+    ],
+    [
+     43.17,
+     "Quick check."
+    ],
+    [
+     44.32,
+     "Pause the video and choose."
+    ],
+    [
+     48.31,
+     "Script!"
+    ],
+    [
+     48.93,
+     "Script means the written words of a play."
+    ],
+    [
+     53.1,
+     "Each actor has a copy of the script."
+    ],
+    [
+     56.64,
+     "The first scene is in a small village."
+    ],
+    [
+     60.4,
+     "The stage directions say ‘Ma Liang smiles.’"
+    ],
+    [
+     64.92,
+     "The audience clapped at the end."
+    ],
+    [
+     68.27,
+     "We rehearse the play every Friday."
+    ],
+    [
+     71.56,
+     "Ma Liang wears a blue costume."
+    ],
+    [
+     74.57,
+     "Your turn."
+    ],
+    [
+     75.47,
+     "Pause the video and write your own sentence with audience."
+    ],
+    [
+     85.25,
+     "Here is one example."
+    ],
+    [
+     86.95,
+     "The audience clapped at the end."
+    ],
+    [
+     90.21,
+     "Now write a question with audience."
+    ],
+    [
+     93.28,
+     "Pause the video."
+    ],
+    [
+     99.24,
+     "For example: How big was the audience?"
+    ],
+    [
+     103.28,
+     "OLD WOMAN: (tired) Young man, I have no money, but I am very hungry."
+    ],
+    [
+     109.48,
+     "Use ‘must’ for things that are necessary."
+    ],
+    [
+     113.37,
+     "Use ‘mustn't’ for things that are not allowed."
+    ],
+    [
+     117.9,
+     "Must is a strong rule."
+    ],
+    [
+     120.44,
+     "Mustn't means do not do it."
+    ],
+    [
+     123.49,
+     "After must, use the verb with no -s."
+    ],
+    [
+     127.16,
+     "For example: Actors must learn their lines."
+    ],
+    [
+     131.52,
+     "You mustn't talk during the show."
+    ],
+    [
+     134.74,
+     "Let's try together."
+    ],
+    [
+     136.47,
+     "Actors blank learn their lines before the show."
+    ],
+    [
+     144.29,
+     "Must!"
+    ],
+    [
+     144.77,
+     "Actors must learn their lines before the show."
+    ],
+    [
+     149.74,
+     "And this one."
+    ],
+    [
+     150.86,
+     "You blank use your phone in the theatre."
+    ],
+    [
+     157.87,
+     "Mustn't!"
+    ],
+    [
+     158.54,
+     "You mustn't use your phone in the theatre."
+    ],
+    [
+     162.6,
+     "Leo writes: We must arrives on time for rehearsal."
+    ],
+    [
+     167.04,
+     "Can you spot the mistake?"
+    ],
+    [
+     172.81,
+     "We need arrive."
+    ],
+    [
+     174.21,
+     "We must arrive on time for rehearsal."
+    ],
+    [
+     178.22,
+     "Now think about The magic paintbrush (Scene 1)."
+    ],
+    [
+     182.68,
+     "Pause the video and choose."
+    ],
+    [
+     186.64,
+     "In a small market!"
+    ],
+    [
+     188.24,
+     "Scene 1: A small market."
+    ],
+    [
+     190.92,
+     "Let's remember."
+    ],
+    [
+     192.33,
+     "Use ‘must’ for things that are necessary."
+    ],
+    [
+     196.74,
+     "For example: Actors must learn their lines."
+    ],
+    [
+     200.98,
+     "Well done, shining star! Now practise lesson 5.1 on Camday."
+    ]
+   ],
+   "times": {
+    "5.1-k1": 47.26,
+    "5.1-k2": 185.59
+   },
+   "chapters": [
+    [
+     9.35,
+     "The magic paintbrush (Scene 1)"
+    ],
+    [
+     17.67,
+     "New words"
+    ],
+    [
+     34.52,
+     "More new words"
+    ],
+    [
+     42.92,
+     "Quick check"
+    ],
+    [
+     52.85,
+     "Words in action"
+    ],
+    [
+     60.15,
+     "Words in action"
+    ],
+    [
+     68.02,
+     "Words in action"
+    ],
+    [
+     74.32,
+     "Your turn to write"
+    ],
+    [
+     103.03,
+     "Read along: The magic paintbrush (Scene 1)"
+    ],
+    [
+     109.23,
+     "must / mustn't"
+    ],
+    [
+     131.27,
+     "must / mustn't"
+    ],
+    [
+     134.5,
+     "Together"
+    ],
+    [
+     162.35,
+     "Spot the mistake"
+    ],
+    [
+     177.97,
+     "Your turn"
+    ],
+    [
+     190.67,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.2": {
+   "src": "media/mv/e4/5-2.mp4?v=9487293",
+   "poster": "media/mv/e4/5-2_poster.jpg",
+   "srt": "media/mv/e4/5-2.srt",
+   "dur": 191.92,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.91,
+     "I'm Mango."
+    ],
+    [
+     3.92,
+     "Stage 4 English."
+    ],
+    [
+     5.52,
+     "Lesson 5.2: Speaking with feeling."
+    ],
+    [
+     9.74,
+     "Scene 2: The palace."
+    ],
+    [
+     11.6,
+     "The greedy KING sits on his throne."
+    ],
+    [
+     14.86,
+     "MING stands in front of him."
+    ],
+    [
+     18.02,
+     "Expression: showing feelings in your voice and face."
+    ],
+    [
+     22.63,
+     "Volume: how loud or quiet a sound is."
+    ],
+    [
+     26.46,
+     "Pause: stop for a short time."
+    ],
+    [
+     29.0,
+     "Nervous: a bit worried."
+    ],
+    [
+     31.56,
+     "Confident: sure that you can do something well."
+    ],
+    [
+     35.71,
+     "Bow: bend forward at the end of a show."
+    ],
+    [
+     39.7,
+     "Quick check."
+    ],
+    [
+     40.75,
+     "Pause the video and choose."
+    ],
+    [
+     44.53,
+     "Expression!"
+    ],
+    [
+     45.55,
+     "Expression means showing feelings in your voice and face."
+    ],
+    [
+     51.38,
+     "Read the line with expression."
+    ],
+    [
+     54.33,
+     "Speak at a good volume so everyone can hear."
+    ],
+    [
+     58.61,
+     "Pause before the surprise."
+    ],
+    [
+     61.37,
+     "Ana felt nervous before the show."
+    ],
+    [
+     64.64,
+     "Sam was confident and spoke clearly."
+    ],
+    [
+     68.45,
+     "The actors bow at the end of the play."
+    ],
+    [
+     71.95,
+     "Your turn."
+    ],
+    [
+     72.91,
+     "Pause the video and write your own sentence with nervous."
+    ],
+    [
+     82.92,
+     "Here is one example."
+    ],
+    [
+     84.7,
+     "Ana felt nervous before the show."
+    ],
+    [
+     88.19,
+     "Now write a question with nervous."
+    ],
+    [
+     91.06,
+     "Pause the video."
+    ],
+    [
+     96.97,
+     "For example: Do you feel nervous on stage?"
+    ],
+    [
+     101.13,
+     "KING: (loudly) Paint me a mountain of gold!"
+    ],
+    [
+     105.28,
+     "Adverbs tell actors how to say or do something."
+    ],
+    [
+     109.7,
+     "They often go in brackets."
+    ],
+    [
+     112.53,
+     "An adverb tells us how: say it sadly, happily, quietly or loudly."
+    ],
+    [
+     118.76,
+     "For example: (angrily) Give it back!"
+    ],
+    [
+     122.37,
+     "(whispering softly) Be quiet."
+    ],
+    [
+     125.55,
+     "Let's try together."
+    ],
+    [
+     127.13,
+     "(blank) I don't want to go!"
+    ],
+    [
+     132.93,
+     "Angrily!"
+    ],
+    [
+     133.59,
+     "(angrily) I don't want to go!"
+    ],
+    [
+     136.53,
+     "And this one."
+    ],
+    [
+     137.66,
+     "(blank) What a lovely surprise!"
+    ],
+    [
+     143.9,
+     "Happily!"
+    ],
+    [
+     144.62,
+     "(happily) What a lovely surprise!"
+    ],
+    [
+     148.13,
+     "Leo writes: (soft) Shh… the baby is asleep."
+    ],
+    [
+     151.81,
+     "Can you spot the mistake?"
+    ],
+    [
+     157.5,
+     "We need softly."
+    ],
+    [
+     158.87,
+     "(softly) Shh… the baby is asleep."
+    ],
+    [
+     162.42,
+     "Now think about The magic paintbrush (Scene 2)."
+    ],
+    [
+     166.9,
+     "Pause the video and choose."
+    ],
+    [
+     170.87,
+     "The King!"
+    ],
+    [
+     171.68,
+     "The greedy KING sits on his throne."
+    ],
+    [
+     175.38,
+     "Let's remember."
+    ],
+    [
+     176.69,
+     "Adverbs tell actors how to say or do something."
+    ],
+    [
+     181.35,
+     "For example: (angrily) Give it back!"
+    ],
+    [
+     184.87,
+     "Well done, shining star! Now practise lesson 5.2 on Camday."
+    ]
+   ],
+   "times": {
+    "5.2-k1": 43.48,
+    "5.2-k2": 169.82
+   },
+   "chapters": [
+    [
+     9.49,
+     "The magic paintbrush (Scene 2)"
+    ],
+    [
+     17.77,
+     "New words"
+    ],
+    [
+     31.31,
+     "More new words"
+    ],
+    [
+     39.45,
+     "Quick check"
+    ],
+    [
+     51.13,
+     "Words in action"
+    ],
+    [
+     58.36,
+     "Words in action"
+    ],
+    [
+     64.39,
+     "Words in action"
+    ],
+    [
+     71.7,
+     "Your turn to write"
+    ],
+    [
+     100.88,
+     "Read along: The magic paintbrush (Scene 2)"
+    ],
+    [
+     105.03,
+     "Adverbs for stage directions"
+    ],
+    [
+     125.3,
+     "Together"
+    ],
+    [
+     147.88,
+     "Spot the mistake"
+    ],
+    [
+     162.17,
+     "Your turn"
+    ],
+    [
+     175.13,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.1": {
+   "src": "media/mv/e4/6-1.mp4?v=9841399",
+   "poster": "media/mv/e4/6-1_poster.jpg",
+   "srt": "media/mv/e4/6-1.srt",
+   "dur": 203.16,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.88,
+     "I'm Mango."
+    ],
+    [
+     3.87,
+     "Stage 4 English."
+    ],
+    [
+     5.46,
+     "Lesson 6.1: How to make fruit kebabs."
+    ],
+    [
+     9.93,
+     "Ingredients: 6 strawberries, 1 banana, 10 grapes, 2 slices of pineapple, 4 wooden skewers, a small pot of yogurt, 1 spoon of honey."
+    ],
+    [
+     23.63,
+     "Ingredients: the foods you need to make a dish."
+    ],
+    [
+     27.9,
+     "Recipe: instructions for cooking something."
+    ],
+    [
+     32.35,
+     "Slice: cut into thin pieces."
+    ],
+    [
+     34.99,
+     "Mix: put things together and stir."
+    ],
+    [
+     38.74,
+     "Skewer: a long thin stick for holding food."
+    ],
+    [
+     42.72,
+     "Serve: give food to people."
+    ],
+    [
+     45.76,
+     "Quick check."
+    ],
+    [
+     46.8,
+     "Pause the video and choose."
+    ],
+    [
+     50.54,
+     "Ingredients!"
+    ],
+    [
+     51.62,
+     "Ingredients means the foods you need to make a dish."
+    ],
+    [
+     56.85,
+     "The ingredients are fruit and sticks."
+    ],
+    [
+     60.67,
+     "Follow the recipe step by step."
+    ],
+    [
+     63.77,
+     "Slice the banana into rounds."
+    ],
+    [
+     66.86,
+     "Mix the yoghurt and the honey."
+    ],
+    [
+     70.19,
+     "Push the fruit onto a skewer."
+    ],
+    [
+     73.49,
+     "Serve the kebabs on a plate."
+    ],
+    [
+     76.62,
+     "Your turn."
+    ],
+    [
+     77.58,
+     "Pause the video and write your own sentence with mix."
+    ],
+    [
+     87.17,
+     "Here is one example."
+    ],
+    [
+     88.88,
+     "Mix the yoghurt and the honey."
+    ],
+    [
+     91.99,
+     "Now write a question with mix."
+    ],
+    [
+     94.64,
+     "Pause the video."
+    ],
+    [
+     100.61,
+     "For example: What do you mix to make a cake?"
+    ],
+    [
+     104.78,
+     "1."
+    ],
+    [
+     105.97,
+     "First, wash your hands and the fruit."
+    ],
+    [
+     109.42,
+     "Instructions use imperative verbs and words like first, next, then, after that and finally."
+    ],
+    [
+     118.39,
+     "Instructions do not say you: just start with the verb, like cut, put or wash."
+    ],
+    [
+     125.64,
+     "For example: First, wash the fruit."
+    ],
+    [
+     129.23,
+     "Finally, serve the kebabs."
+    ],
+    [
+     132.0,
+     "Let's try together."
+    ],
+    [
+     133.61,
+     "Blank, wash your hands."
+    ],
+    [
+     135.56,
+     "(the start)."
+    ],
+    [
+     140.13,
+     "First!"
+    ],
+    [
+     140.65,
+     "First, wash your hands."
+    ],
+    [
+     142.66,
+     "(the start)."
+    ],
+    [
+     144.26,
+     "And this one."
+    ],
+    [
+     145.39,
+     "Blank, serve the kebabs on a plate."
+    ],
+    [
+     148.44,
+     "(the end)."
+    ],
+    [
+     152.86,
+     "Finally!"
+    ],
+    [
+     153.57,
+     "Finally, serve the kebabs on a plate."
+    ],
+    [
+     156.84,
+     "(the end)."
+    ],
+    [
+     158.27,
+     "Noor writes: Cuts the banana into slices."
+    ],
+    [
+     161.82,
+     "Can you spot the mistake?"
+    ],
+    [
+     167.54,
+     "We need Cut."
+    ],
+    [
+     168.68,
+     "Cut the banana into slices."
+    ],
+    [
+     171.81,
+     "Now think about Rainbow fruit kebabs."
+    ],
+    [
+     175.13,
+     "Pause the video and choose."
+    ],
+    [
+     178.96,
+     "6!"
+    ],
+    [
+     179.23,
+     "6 strawberries."
+    ],
+    [
+     181.83,
+     "Let's remember."
+    ],
+    [
+     183.2,
+     "Instructions use imperative verbs and words like first, next, then, after that and finally."
+    ],
+    [
+     192.05,
+     "For example: First, wash the fruit."
+    ],
+    [
+     195.73,
+     "Well done, shining star! Now practise lesson 6.1 on Camday."
+    ]
+   ],
+   "times": {
+    "6.1-k1": 49.49,
+    "6.1-k2": 177.91
+   },
+   "chapters": [
+    [
+     9.68,
+     "Rainbow fruit kebabs"
+    ],
+    [
+     23.38,
+     "New words"
+    ],
+    [
+     38.49,
+     "More new words"
+    ],
+    [
+     45.51,
+     "Quick check"
+    ],
+    [
+     56.6,
+     "Words in action"
+    ],
+    [
+     63.52,
+     "Words in action"
+    ],
+    [
+     69.94,
+     "Words in action"
+    ],
+    [
+     76.37,
+     "Your turn to write"
+    ],
+    [
+     104.53,
+     "Read along: Rainbow fruit kebabs"
+    ],
+    [
+     109.17,
+     "Sequencing words and imperatives"
+    ],
+    [
+     131.75,
+     "Together"
+    ],
+    [
+     158.02,
+     "Spot the mistake"
+    ],
+    [
+     171.56,
+     "Your turn"
+    ],
+    [
+     181.58,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.2": {
+   "src": "media/mv/e4/6-2.mp4?v=9400513",
+   "poster": "media/mv/e4/6-2_poster.jpg",
+   "srt": "media/mv/e4/6-2.srt",
+   "dur": 191.24,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.87,
+     "I'm Mango."
+    ],
+    [
+     3.86,
+     "Stage 4 English."
+    ],
+    [
+     5.44,
+     "Lesson 6.2: A taste of the world."
+    ],
+    [
+     9.5,
+     "WORLD CAFÉ, Today's menu."
+    ],
+    [
+     12.43,
+     "Spicy: with a hot, strong taste."
+    ],
+    [
+     15.41,
+     "Delicious: tasting very good."
+    ],
+    [
+     18.67,
+     "Noodles: long thin strips of food made from flour."
+    ],
+    [
+     23.0,
+     "Bowl: a deep round dish."
+    ],
+    [
+     25.63,
+     "Menu: a list of the food in a restaurant."
+    ],
+    [
+     29.32,
+     "Dessert: sweet food you eat at the end of a meal."
+    ],
+    [
+     34.28,
+     "Quick check."
+    ],
+    [
+     35.37,
+     "Pause the video and choose."
+    ],
+    [
+     39.23,
+     "Spicy!"
+    ],
+    [
+     39.8,
+     "Spicy means with a hot, strong taste."
+    ],
+    [
+     43.87,
+     "The curry is very spicy."
+    ],
+    [
+     46.55,
+     "The noodles are delicious."
+    ],
+    [
+     49.45,
+     "We eat noodles with chopsticks."
+    ],
+    [
+     52.93,
+     "I have a bowl of soup."
+    ],
+    [
+     55.0,
+     "The menu has five desserts."
+    ],
+    [
+     57.93,
+     "Ice cream is my favourite dessert."
+    ],
+    [
+     61.28,
+     "Your turn."
+    ],
+    [
+     62.19,
+     "Pause the video and write your own sentence with bowl."
+    ],
+    [
+     71.62,
+     "Here is one example."
+    ],
+    [
+     73.1,
+     "I have a bowl of soup."
+    ],
+    [
+     75.28,
+     "Now write a question with bowl."
+    ],
+    [
+     78.03,
+     "Pause the video."
+    ],
+    [
+     83.99,
+     "For example: What is in your bowl?"
+    ],
+    [
+     87.23,
+     "Desserts: Thai mango sticky rice."
+    ],
+    [
+     90.92,
+     "British apple pie with cream."
+    ],
+    [
+     93.97,
+     "Countable nouns have a plural (apples)."
+    ],
+    [
+     97.84,
+     "Uncountable nouns don't (rice, water)."
+    ],
+    [
+     101.52,
+     "Use ‘many’ with countable nouns and ‘much’ with uncountable nouns in questions and negatives."
+    ],
+    [
+     110.23,
+     "Use ‘a lot of’ with both."
+    ],
+    [
+     112.6,
+     "Ask How many?"
+    ],
+    [
+     113.75,
+     "About things you can count and How much?"
+    ],
+    [
+     117.29,
+     "About things you cannot count."
+    ],
+    [
+     120.49,
+     "For example: How many eggs?"
+    ],
+    [
+     123.41,
+     "How much rice?"
+    ],
+    [
+     125.39,
+     "A lot of noodles."
+    ],
+    [
+     127.51,
+     "Let's try together."
+    ],
+    [
+     129.2,
+     "How blank apples do we need?"
+    ],
+    [
+     135.24,
+     "Many!"
+    ],
+    [
+     135.7,
+     "How many apples do we need?"
+    ],
+    [
+     138.71,
+     "And this one."
+    ],
+    [
+     139.83,
+     "How blank milk is in the fridge?"
+    ],
+    [
+     146.13,
+     "Much!"
+    ],
+    [
+     146.59,
+     "How much milk is in the fridge?"
+    ],
+    [
+     149.98,
+     "Noor writes: There isn't many bread left."
+    ],
+    [
+     153.56,
+     "Can you spot the mistake?"
+    ],
+    [
+     159.3,
+     "We need much."
+    ],
+    [
+     160.51,
+     "There isn't much bread left."
+    ],
+    [
+     163.67,
+     "Now think about The World Café menu."
+    ],
+    [
+     166.85,
+     "Pause the video and choose."
+    ],
+    [
+     170.64,
+     "Two!"
+    ],
+    [
+     171.0,
+     "Thai mango sticky rice and British apple pie."
+    ],
+    [
+     175.53,
+     "Let's remember."
+    ],
+    [
+     176.86,
+     "Countable nouns have a plural (apples)."
+    ],
+    [
+     180.86,
+     "For example: How many eggs?"
+    ],
+    [
+     183.94,
+     "Well done, shining star! Now practise lesson 6.2 on Camday."
+    ]
+   ],
+   "times": {
+    "6.2-k1": 38.18,
+    "6.2-k2": 169.59
+   },
+   "chapters": [
+    [
+     9.25,
+     "The World Café menu"
+    ],
+    [
+     12.18,
+     "New words"
+    ],
+    [
+     25.38,
+     "More new words"
+    ],
+    [
+     34.03,
+     "Quick check"
+    ],
+    [
+     43.62,
+     "Words in action"
+    ],
+    [
+     49.2,
+     "Words in action"
+    ],
+    [
+     54.75,
+     "Words in action"
+    ],
+    [
+     61.03,
+     "Your turn to write"
+    ],
+    [
+     86.98,
+     "Read along: The World Café menu"
+    ],
+    [
+     93.72,
+     "Countable and uncountable nouns"
+    ],
+    [
+     112.35,
+     "Countable and uncountable nouns"
+    ],
+    [
+     127.26,
+     "Together"
+    ],
+    [
+     149.73,
+     "Spot the mistake"
+    ],
+    [
+     163.42,
+     "Your turn"
+    ],
+    [
+     175.28,
+     "Remember"
+    ]
+   ],
+   "up": true,
    "burned": true
   }
  },
@@ -175829,6 +178497,944 @@
     ]
    ],
    "up": true,
+   "burned": true
+  }
+ },
+ "e5": {
+  "1.1": {
+   "src": "media/mv/e5/1-1.mp4?v=8861908",
+   "poster": "media/mv/e5/1-1_poster.jpg",
+   "srt": "media/mv/e5/1-1.srt",
+   "dur": 176.16,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.69,
+     "I'm Comet."
+    ],
+    [
+     3.6,
+     "Stage 5 English."
+    ],
+    [
+     5.06,
+     "Lesson 1.1: The missing medal."
+    ],
+    [
+     8.59,
+     "On Monday morning, the gold medal which Coach Rana won at the Olympics was missing from the school hall."
+    ],
+    [
+     14.96,
+     "Detective: a person whose job is to solve crimes."
+    ],
+    [
+     18.47,
+     "Clue: a piece of information that helps solve a mystery."
+    ],
+    [
+     23.03,
+     "Suspect: a person who might have done something wrong."
+    ],
+    [
+     26.77,
+     "Evidence: facts or objects that show something is true."
+    ],
+    [
+     31.12,
+     "Footprint: a mark left by a foot or shoe."
+    ],
+    [
+     34.12,
+     "Solve: find the answer to a problem."
+    ],
+    [
+     37.3,
+     "Quick check."
+    ],
+    [
+     38.18,
+     "Pause the video and choose."
+    ],
+    [
+     41.55,
+     "Detective!"
+    ],
+    [
+     42.21,
+     "Detective means a person whose job is to solve crimes."
+    ],
+    [
+     46.32,
+     "Nina wants to be a detective when she grows up."
+    ],
+    [
+     49.59,
+     "The blue feather was an important clue."
+    ],
+    [
+     52.17,
+     "The cleaner was the first suspect."
+    ],
+    [
+     54.72,
+     "The tiny footprints were evidence."
+    ],
+    [
+     57.45,
+     "There was a muddy footprint by the door."
+    ],
+    [
+     60.11,
+     "Nina solved the mystery in one morning."
+    ],
+    [
+     63.02,
+     "Your turn."
+    ],
+    [
+     63.64,
+     "Pause the video and write your own sentence with evidence."
+    ],
+    [
+     71.77,
+     "Here is one example."
+    ],
+    [
+     73.12,
+     "The tiny footprints were evidence."
+    ],
+    [
+     75.96,
+     "Now write a question with evidence."
+    ],
+    [
+     78.13,
+     "Pause the video."
+    ],
+    [
+     83.67,
+     "For example: What evidence did they find?"
+    ],
+    [
+     86.89,
+     "Nina, who wanted to be a detective, looked carefully at the glass case."
+    ],
+    [
+     91.94,
+     "There were muddy footprints on the floor and a small blue feather near the door."
+    ],
+    [
+     96.67,
+     "Use ‘who’ for people, ‘which’ for things and ‘where’ for places to add information."
+    ],
+    [
+     102.1,
+     "We can also use that for people and things: the girl that found the clue."
+    ],
+    [
+     106.72,
+     "Where is only for places."
+    ],
+    [
+     108.92,
+     "For example: The girl who found the clue is my sister."
+    ],
+    [
+     113.09,
+     "This is the room where the medal was kept."
+    ],
+    [
+     115.88,
+     "Let's try together."
+    ],
+    [
+     117.04,
+     "The man blank lives next door is a detective."
+    ],
+    [
+     123.33,
+     "Who!"
+    ],
+    [
+     123.58,
+     "The man who lives next door is a detective."
+    ],
+    [
+     126.82,
+     "And this one."
+    ],
+    [
+     127.69,
+     "This is the box blank held the medal."
+    ],
+    [
+     133.7,
+     "Which!"
+    ],
+    [
+     134.09,
+     "This is the box which held the medal."
+    ],
+    [
+     137.07,
+     "Leo writes: That's the café which we met the witness."
+    ],
+    [
+     140.37,
+     "Can you spot the mistake?"
+    ],
+    [
+     145.48,
+     "We need where."
+    ],
+    [
+     146.37,
+     "That's the café where we met the witness."
+    ],
+    [
+     149.52,
+     "Now think about The missing medal."
+    ],
+    [
+     151.65,
+     "Pause the video and choose."
+    ],
+    [
+     154.74,
+     "Coach Rana's gold medal!"
+    ],
+    [
+     156.26,
+     "The gold medal which Coach Rana won."
+    ],
+    [
+     159.08,
+     "Let's remember."
+    ],
+    [
+     160.06,
+     "Use ‘who’ for people, ‘which’ for things and ‘where’ for places to add information."
+    ],
+    [
+     166.03,
+     "For example: The girl who found the clue is my sister."
+    ],
+    [
+     169.92,
+     "Well done, shining star! Now practise lesson 1.1 on Camday."
+    ]
+   ],
+   "times": {
+    "1.1-k1": 40.5,
+    "1.1-k2": 153.69
+   },
+   "chapters": [
+    [
+     8.34,
+     "The missing medal"
+    ],
+    [
+     14.71,
+     "New words"
+    ],
+    [
+     30.87,
+     "More new words"
+    ],
+    [
+     37.05,
+     "Quick check"
+    ],
+    [
+     46.07,
+     "Words in action"
+    ],
+    [
+     51.92,
+     "Words in action"
+    ],
+    [
+     57.2,
+     "Words in action"
+    ],
+    [
+     62.77,
+     "Your turn to write"
+    ],
+    [
+     86.64,
+     "Read along: The missing medal"
+    ],
+    [
+     96.42,
+     "Relative clauses (who, which, where)"
+    ],
+    [
+     112.84,
+     "Relative clauses (who, which, where)"
+    ],
+    [
+     115.63,
+     "Together"
+    ],
+    [
+     136.82,
+     "Spot the mistake"
+    ],
+    [
+     149.27,
+     "Your turn"
+    ],
+    [
+     158.83,
+     "Remember"
+    ]
+   ],
+   "up": false,
+   "burned": true
+  },
+  "1.2": {
+   "src": "media/mv/e5/1-2.mp4?v=8661064",
+   "poster": "media/mv/e5/1-2_poster.jpg",
+   "srt": "media/mv/e5/1-2.srt",
+   "dur": 174.92,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.87,
+     "I'm Comet."
+    ],
+    [
+     3.86,
+     "Stage 5 English."
+    ],
+    [
+     5.45,
+     "Lesson 1.2: Who did it?"
+    ],
+    [
+     8.52,
+     "Someone ate the chocolate cake in the staffroom on Friday at 3 o'clock."
+    ],
+    [
+     12.47,
+     "There are three suspects."
+    ],
+    [
+     14.41,
+     "Possible: able to happen or be true."
+    ],
+    [
+     17.35,
+     "Certain: completely sure."
+    ],
+    [
+     19.95,
+     "Alibi: proof that you were somewhere else when a crime happened."
+    ],
+    [
+     23.86,
+     "Guilty: having done something wrong."
+    ],
+    [
+     26.61,
+     "Innocent: not having done something wrong."
+    ],
+    [
+     29.53,
+     "Deduce: work something out from clues."
+    ],
+    [
+     32.71,
+     "Quick check."
+    ],
+    [
+     33.63,
+     "Pause the video and choose."
+    ],
+    [
+     37.08,
+     "Possible!"
+    ],
+    [
+     37.77,
+     "Possible means able to happen or be true."
+    ],
+    [
+     41.43,
+     "It is possible that the gardener took it."
+    ],
+    [
+     44.09,
+     "I am certain that Sam did it."
+    ],
+    [
+     46.42,
+     "Mia had an alibi: she was in London."
+    ],
+    [
+     49.44,
+     "The guilty boy said sorry."
+    ],
+    [
+     51.65,
+     "The cleaner was innocent."
+    ],
+    [
+     53.71,
+     "From the wet bag, we can deduce that Sam was outside."
+    ],
+    [
+     57.63,
+     "Your turn."
+    ],
+    [
+     58.2,
+     "Pause the video and write your own sentence with guilty."
+    ],
+    [
+     65.92,
+     "Here is one example."
+    ],
+    [
+     67.44,
+     "The guilty boy said sorry."
+    ],
+    [
+     69.96,
+     "Now write a question with guilty."
+    ],
+    [
+     71.99,
+     "Pause the video."
+    ],
+    [
+     77.53,
+     "For example: Who was guilty?"
+    ],
+    [
+     80.21,
+     "Mr Patel says he was teaching a music lesson from 2 until 4."
+    ],
+    [
+     84.76,
+     "Twenty children saw him."
+    ],
+    [
+     86.79,
+     "Use ‘might’ or ‘could’ when something is possible."
+    ],
+    [
+     89.88,
+     "Use ‘must’ when you are almost certain."
+    ],
+    [
+     92.43,
+     "Use ‘can't’ when you are almost certain it is not true."
+    ],
+    [
+     96.08,
+     "Might, could, must and can't are followed by the verb with no -s: it might be, she can't be."
+    ],
+    [
+     102.93,
+     "For example: It might be the gardener."
+    ],
+    [
+     106.01,
+     "It must be Sam, his bag is wet."
+    ],
+    [
+     109.2,
+     "It can't be Mia, she was in London."
+    ],
+    [
+     112.27,
+     "Let's try together."
+    ],
+    [
+     113.57,
+     "The lights are on."
+    ],
+    [
+     114.81,
+     "Someone blank be at home."
+    ],
+    [
+     116.52,
+     "(almost certain)."
+    ],
+    [
+     121.24,
+     "Must!"
+    ],
+    [
+     121.62,
+     "The lights are on."
+    ],
+    [
+     123.01,
+     "Someone must be at home."
+    ],
+    [
+     124.86,
+     "(almost certain)."
+    ],
+    [
+     126.72,
+     "And this one."
+    ],
+    [
+     127.61,
+     "I'm not sure, but it blank rain later."
+    ],
+    [
+     133.74,
+     "Might!"
+    ],
+    [
+     134.14,
+     "I'm not sure, but it might rain later."
+    ],
+    [
+     137.23,
+     "Leo writes: She was in Paris all week."
+    ],
+    [
+     139.89,
+     "She must be the thief."
+    ],
+    [
+     141.43,
+     "Can you spot the mistake?"
+    ],
+    [
+     146.73,
+     "We need can't."
+    ],
+    [
+     147.75,
+     "She was in Paris all week."
+    ],
+    [
+     149.63,
+     "She can't be the thief."
+    ],
+    [
+     151.84,
+     "Now think about Three suspects."
+    ],
+    [
+     153.71,
+     "Pause the video and choose."
+    ],
+    [
+     156.74,
+     "On Friday at 3 o'clock!"
+    ],
+    [
+     158.47,
+     "On Friday at 3 o'clock."
+    ],
+    [
+     160.74,
+     "Let's remember."
+    ],
+    [
+     161.64,
+     "Use ‘might’ or ‘could’ when something is possible."
+    ],
+    [
+     165.18,
+     "For example: It might be the gardener."
+    ],
+    [
+     168.38,
+     "Well done, shining star! Now practise lesson 1.2 on Camday."
+    ]
+   ],
+   "times": {
+    "1.2-k1": 36.03,
+    "1.2-k2": 155.69
+   },
+   "chapters": [
+    [
+     8.27,
+     "Three suspects"
+    ],
+    [
+     14.16,
+     "New words"
+    ],
+    [
+     26.36,
+     "More new words"
+    ],
+    [
+     32.46,
+     "Quick check"
+    ],
+    [
+     41.18,
+     "Words in action"
+    ],
+    [
+     46.17,
+     "Words in action"
+    ],
+    [
+     51.4,
+     "Words in action"
+    ],
+    [
+     57.38,
+     "Your turn to write"
+    ],
+    [
+     79.96,
+     "Read along: Three suspects"
+    ],
+    [
+     86.54,
+     "might / could / must (possibility)"
+    ],
+    [
+     105.77,
+     "might / could / must (possibility)"
+    ],
+    [
+     112.02,
+     "Together"
+    ],
+    [
+     136.98,
+     "Spot the mistake"
+    ],
+    [
+     151.59,
+     "Your turn"
+    ],
+    [
+     160.49,
+     "Remember"
+    ]
+   ],
+   "up": false,
+   "burned": true
+  },
+  "2.1": {
+   "src": "media/mv/e5/2-1.mp4?v=9172453",
+   "poster": "media/mv/e5/2-1_poster.jpg",
+   "srt": "media/mv/e5/2-1.srt",
+   "dur": 186.4,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.6,
+     "I'm Comet."
+    ],
+    [
+     3.47,
+     "Stage 5 English."
+    ],
+    [
+     4.86,
+     "Lesson 2.1: Inventions that changed our lives."
+    ],
+    [
+     9.66,
+     "Some inventions are so normal that we hardly notice them."
+    ],
+    [
+     13.15,
+     "But they have changed our lives in big ways."
+    ],
+    [
+     16.4,
+     "Invent: make something new that did not exist before."
+    ],
+    [
+     20.27,
+     "Inventor: a person who invents things."
+    ],
+    [
+     23.59,
+     "Machine: a thing with parts that move to do a job."
+    ],
+    [
+     27.09,
+     "Design: plan how something will look and work."
+    ],
+    [
+     30.85,
+     "Improve: make something better."
+    ],
+    [
+     32.92,
+     "Electricity: energy that makes lights and machines work."
+    ],
+    [
+     37.21,
+     "Quick check."
+    ],
+    [
+     38.05,
+     "Pause the video and choose."
+    ],
+    [
+     41.35,
+     "Invent!"
+    ],
+    [
+     41.81,
+     "Invent means make something new that did not exist before."
+    ],
+    [
+     46.19,
+     "Who invented the first telephone?"
+    ],
+    [
+     48.72,
+     "The inventor has made a new kind of bike."
+    ],
+    [
+     51.49,
+     "This machine makes paper cups."
+    ],
+    [
+     54.19,
+     "She has designed a chair for small children."
+    ],
+    [
+     57.45,
+     "Phones have improved a lot in ten years."
+    ],
+    [
+     60.3,
+     "Lights and computers need electricity."
+    ],
+    [
+     63.01,
+     "Your turn."
+    ],
+    [
+     63.61,
+     "Pause the video and write your own sentence with design."
+    ],
+    [
+     71.51,
+     "Here is one example."
+    ],
+    [
+     72.8,
+     "She has designed a chair for small children."
+    ],
+    [
+     76.17,
+     "Now write a question with design."
+    ],
+    [
+     78.23,
+     "Pause the video."
+    ],
+    [
+     83.78,
+     "For example: What would you design for your school?"
+    ],
+    [
+     87.08,
+     "The light bulb: Before electric light, people used candles and oil lamps."
+    ],
+    [
+     92.08,
+     "Electric light has made it possible to read, work and play safely after dark."
+    ],
+    [
+     97.42,
+     "Use have or has plus past participle for experiences and changes up to now."
+    ],
+    [
+     103.39,
+     "Use ‘ever’ in questions and ‘never’ in negatives."
+    ],
+    [
+     106.91,
+     "Use the present perfect when the time is not said."
+    ],
+    [
+     110.18,
+     "When you say the time, use the past simple: I visited it in 2020."
+    ],
+    [
+     115.52,
+     "For example: Have you ever used a 3D printer?"
+    ],
+    [
+     119.3,
+     "Phones have changed a lot."
+    ],
+    [
+     121.44,
+     "I have never seen a robot dog."
+    ],
+    [
+     123.92,
+     "Let's try together."
+    ],
+    [
+     125.06,
+     "Have you blank flown in a plane?"
+    ],
+    [
+     130.55,
+     "Ever!"
+    ],
+    [
+     130.88,
+     "Have you ever flown in a plane?"
+    ],
+    [
+     133.47,
+     "And this one."
+    ],
+    [
+     134.33,
+     "Computers blank changed the way we work."
+    ],
+    [
+     140.52,
+     "Have!"
+    ],
+    [
+     140.89,
+     "Computers have changed the way we work."
+    ],
+    [
+     144.37,
+     "Noor writes: She has invent a new kind of bicycle."
+    ],
+    [
+     147.63,
+     "Can you spot the mistake?"
+    ],
+    [
+     152.82,
+     "We need invented."
+    ],
+    [
+     153.95,
+     "She has invented a new kind of bicycle."
+    ],
+    [
+     157.09,
+     "Now think about Small inventions, big changes."
+    ],
+    [
+     160.52,
+     "Pause the video and choose."
+    ],
+    [
+     163.94,
+     "Candles and oil lamps!"
+    ],
+    [
+     165.76,
+     "People used candles and oil lamps."
+    ],
+    [
+     169.12,
+     "Let's remember."
+    ],
+    [
+     170.18,
+     "Use have or has plus past participle for experiences and changes up to now."
+    ],
+    [
+     176.03,
+     "For example: Have you ever used a 3D printer?"
+    ],
+    [
+     179.86,
+     "Well done, shining star! Now practise lesson 2.1 on Camday."
+    ]
+   ],
+   "times": {
+    "2.1-k1": 40.3,
+    "2.1-k2": 162.89
+   },
+   "chapters": [
+    [
+     9.41,
+     "Small inventions, big changes"
+    ],
+    [
+     16.15,
+     "New words"
+    ],
+    [
+     30.6,
+     "More new words"
+    ],
+    [
+     36.96,
+     "Quick check"
+    ],
+    [
+     45.94,
+     "Words in action"
+    ],
+    [
+     51.24,
+     "Words in action"
+    ],
+    [
+     57.2,
+     "Words in action"
+    ],
+    [
+     62.76,
+     "Your turn to write"
+    ],
+    [
+     86.83,
+     "Read along: Small inventions, big changes"
+    ],
+    [
+     97.17,
+     "Present perfect"
+    ],
+    [
+     115.27,
+     "Present perfect"
+    ],
+    [
+     123.67,
+     "Together"
+    ],
+    [
+     144.12,
+     "Spot the mistake"
+    ],
+    [
+     156.84,
+     "Your turn"
+    ],
+    [
+     168.87,
+     "Remember"
+    ]
+   ],
+   "up": false,
    "burned": true
   }
  }
