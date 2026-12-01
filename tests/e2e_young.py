@@ -42,6 +42,7 @@ with sync_playwright() as p:
     ok(pg.query_selector('.lessonbody .qfig svg circle') is not None and 'o\'clock' in pg.inner_text('.lessonbody'), 'Y11 Maths Stage 1 Time: the lesson draws clocks')
     pg.evaluate("location.hash='ex-7-2'"); pg.wait_for_timeout(1800)
     ok(pg.query_selector('.qcard .opt') is not None and pg.query_selector('.mqf, input[type=text]') is None, 'Y12 Maths Stage 1 practice is tap-only (no keypad)')
+    ok(pg.query_selector('#lv-more') is None and not any(s['more'] for s in pg.evaluate("Core.C.sections.map(s => ({more: (s.more||[]).length}))")), 'Y12b Stages 1–5 have no More practice (Extra) level')
     pg.evaluate("(async()=>{ await Core.switchStage(12); await Core.switchUnit(3); location.hash='u-3'; })()"); pg.wait_for_timeout(2500)
     ok('Multiplication' in pg.evaluate('document.body.innerText') and pg.query_selector('a[href="#gm-3-1"]') is not None, 'Y13 Maths Stage 2 unit page opens with its word games')
     pg.set_viewport_size({'width': 390, 'height': 844}); pg.evaluate("location.hash='v-3-1'"); pg.wait_for_timeout(1800)

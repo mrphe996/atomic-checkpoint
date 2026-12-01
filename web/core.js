@@ -62,7 +62,7 @@
     if (CACHE[n]) return Promise.resolve(CACHE[n]);
     const id = unitId(n), key = id;
     if (!PENDING[key]) PENDING[key] = Promise.all([fetch(`content/${id}.json`).then(r => { if (!r.ok) throw new Error('content'); return r.json(); }), Backend.contentOverrides(id).catch(() => null)])
-      .then(([pack, rows]) => { const out = applyRows(pack, rows); if (unitId(n) === id) CACHE[n] = out; return out; }).finally(() => { delete PENDING[key]; });
+      .then(([pack, rows]) => { const out = applyRows(pack, rows); if (levelOf(STAGE) <= 5) out.sections.forEach(s => { s.more = []; }); if (unitId(n) === id) CACHE[n] = out; return out; }).finally(() => { delete PENDING[key]; });   // Stages 1–5 have no "More practice" (Extra) level
     return PENDING[key];
   }
   async function loadUnit(n) {
