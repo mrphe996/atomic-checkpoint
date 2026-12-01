@@ -1,207 +1,267 @@
 1
-00:00:00,600 --> 00:00:02,530
+00:00:00,600 --> 00:00:02,460
 You are a shining star!
 
 2
-00:00:02,580 --> 00:00:03,220
+00:00:02,510 --> 00:00:03,130
 I'm Bao.
 
 3
-00:00:03,270 --> 00:00:04,590
+00:00:03,180 --> 00:00:04,460
 Stage 6 English.
 
 4
-00:00:04,640 --> 00:00:08,060
+00:00:04,510 --> 00:00:07,840
 Lesson 1.5: A boy called River.
 
 5
-00:00:08,110 --> 00:00:11,860
+00:00:07,890 --> 00:00:11,380
 If you ever have a baby, give it an ordinary name.
 
 6
-00:00:11,910 --> 00:00:15,280
+00:00:11,430 --> 00:00:14,570
 Give it a name that fits on a football shirt.
 
 7
-00:00:15,330 --> 00:00:17,430
+00:00:14,620 --> 00:00:16,610
 Do not call it River.
 
 8
-00:00:17,480 --> 00:00:22,060
+00:00:16,660 --> 00:00:21,310
 Inherit: to get a feature from your parents, like eye colour.
 
 9
-00:00:22,110 --> 00:00:25,720
+00:00:21,360 --> 00:00:25,030
 Unusual: not common; different from most.
 
 10
-00:00:25,770 --> 00:00:28,230
+00:00:25,080 --> 00:00:27,510
 Sketch: a quick, simple drawing.
 
 11
-00:00:28,280 --> 00:00:31,060
+00:00:27,560 --> 00:00:30,320
 Swoop: to fly down very fast.
 
 12
-00:00:31,110 --> 00:00:32,680
+00:00:30,370 --> 00:00:31,950
 Intense: very strong.
 
 13
-00:00:32,730 --> 00:00:37,340
+00:00:32,000 --> 00:00:36,630
 Tease: to laugh at someone and make jokes about them.
 
 14
-00:00:37,390 --> 00:00:39,840
+00:00:36,680 --> 00:00:39,140
 Unique: the only one of its kind.
 
 15
-00:00:39,890 --> 00:00:44,770
+00:00:39,190 --> 00:00:44,100
 Stand out: to be easy to notice because you are different.
 
 16
-00:00:44,820 --> 00:00:45,760
+00:00:44,150 --> 00:00:45,040
 Quick check.
 
 17
-00:00:45,810 --> 00:00:49,380
+00:00:45,090 --> 00:00:48,570
 Pause the video and choose.
 
 18
-00:00:49,430 --> 00:00:50,010
+00:00:48,620 --> 00:00:49,160
 Inherit!
 
 19
-00:00:50,060 --> 00:00:55,760
+00:00:49,210 --> 00:00:54,520
 Inherit means to get a feature from your parents, like eye colour.
 
 20
-00:00:55,810 --> 00:00:57,680
-My parents did.
+00:00:54,570 --> 00:00:57,990
+River inherited his grey eyes from his dad.
 
 21
-00:00:57,730 --> 00:01:05,720
-Eleven years ago they stood on a bridge in the rain, looked down at the brown water, and decided.
+00:00:58,040 --> 00:01:00,910
+River is an unusual name for a boy.
 
 22
-00:01:05,770 --> 00:01:09,360
-I have asked them why about a hundred times.
+00:01:00,960 --> 00:01:03,710
+Mia made a quick sketch of the bridge.
 
 23
-00:01:09,410 --> 00:01:13,050
-Dad only smiles and says, 'You will see.'
+00:01:03,760 --> 00:01:06,510
+The eagle swooped down to catch a fish.
 
 24
-00:01:13,100 --> 00:01:18,470
-An inference question is not answered in the words of the story.
+00:01:06,560 --> 00:01:09,430
+The colours of the sunset were intense.
 
 25
-00:01:18,520 --> 00:01:22,990
-Use a clue from the text and what you know to decide.
+00:01:09,480 --> 00:01:12,960
+His classmates teased him about his name.
 
 26
-00:01:23,040 --> 00:01:27,890
-Words like must, probably and I think show an inference.
+00:01:13,010 --> 00:01:15,530
+Every snowflake is unique.
 
 27
-00:01:27,940 --> 00:01:32,650
-For example: He looks at the floor, so he is probably shy.
+00:01:15,580 --> 00:01:19,040
+Her red coat made her stand out in the crowd.
 
 28
-00:01:32,700 --> 00:01:36,390
-She must be proud because she is smiling.
+00:01:19,090 --> 00:01:19,770
+Your turn.
 
 29
-00:01:36,440 --> 00:01:37,750
-Let's try together.
+00:01:19,820 --> 00:01:28,540
+Pause the video and write your own sentence with intense.
 
 30
-00:01:37,800 --> 00:01:45,250
-He hides his name badge, so he blank feels embarrassed.
+00:01:28,590 --> 00:01:30,000
+Here is one example.
 
 31
-00:01:45,300 --> 00:01:45,950
-Probably!
+00:01:30,050 --> 00:01:33,410
+The colours of the sunset were intense.
 
 32
-00:01:46,000 --> 00:01:51,050
-He hides his name badge, so he probably feels embarrassed.
+00:01:33,460 --> 00:01:36,000
+Now write a question with intense.
 
 33
-00:01:51,100 --> 00:01:52,110
-And this one.
+00:01:36,050 --> 00:01:41,770
+Pause the video.
 
 34
-00:01:52,160 --> 00:01:54,150
-She keeps drawing rivers.
+00:01:41,820 --> 00:01:45,950
+For example: Have you ever felt an intense pain?
 
 35
-00:01:54,200 --> 00:01:59,410
-She blank love water.
+00:01:46,000 --> 00:01:47,710
+My parents did.
 
 36
-00:01:59,460 --> 00:01:59,780
-Must!
+00:01:47,760 --> 00:01:54,920
+Eleven years ago they stood on a bridge in the rain, looked down at the brown water, and decided.
 
 37
-00:01:59,830 --> 00:02:01,620
-She keeps drawing rivers.
+00:01:54,970 --> 00:01:58,360
+I have asked them why about a hundred times.
 
 38
-00:02:01,670 --> 00:02:03,650
-She must love water.
+00:01:58,410 --> 00:02:01,950
+Dad only smiles and says, 'You will see.'
 
 39
-00:02:03,700 --> 00:02:05,950
-Leo writes: His eyes are red.
-
-40
-00:02:06,000 --> 00:02:08,170
-I thinks he has been crying.
-
-41
-00:02:08,220 --> 00:02:13,710
-Can you spot the mistake?
-
-42
-00:02:13,760 --> 00:02:14,790
-We need think.
-
-43
-00:02:14,840 --> 00:02:16,110
-His eyes are red.
-
-44
-00:02:16,160 --> 00:02:18,750
-I think he has been crying.
-
-45
-00:02:18,800 --> 00:02:21,450
-Now think about A boy called River.
-
-46
-00:02:21,500 --> 00:02:24,920
-Pause the video and choose.
-
-47
-00:02:24,970 --> 00:02:26,650
-On a bridge in the rain!
-
-48
-00:02:26,700 --> 00:02:29,710
-They stood on a bridge in the rain.
-
-49
-00:02:29,760 --> 00:02:30,900
-Let's remember.
-
-50
-00:02:30,950 --> 00:02:36,510
+00:02:02,000 --> 00:02:07,200
 An inference question is not answered in the words of the story.
 
-51
-00:02:36,560 --> 00:02:41,150
+40
+00:02:07,250 --> 00:02:11,670
+Use a clue from the text and what you know to decide.
+
+41
+00:02:11,720 --> 00:02:16,450
+Words like must, probably and I think show an inference.
+
+42
+00:02:16,500 --> 00:02:21,270
 For example: He looks at the floor, so he is probably shy.
 
+43
+00:02:21,320 --> 00:02:24,770
+She must be proud because she is smiling.
+
+44
+00:02:24,820 --> 00:02:26,250
+Let's try together.
+
+45
+00:02:26,300 --> 00:02:34,100
+He hides his name badge, so he blank feels embarrassed.
+
+46
+00:02:34,150 --> 00:02:34,810
+Probably!
+
+47
+00:02:34,860 --> 00:02:39,890
+He hides his name badge, so he probably feels embarrassed.
+
+48
+00:02:39,940 --> 00:02:40,910
+And this one.
+
+49
+00:02:40,960 --> 00:02:42,890
+She keeps drawing rivers.
+
+50
+00:02:42,940 --> 00:02:48,100
+She blank love water.
+
+51
+00:02:48,150 --> 00:02:48,490
+Must!
+
 52
-00:02:41,200 --> 00:02:47,670
+00:02:48,540 --> 00:02:50,440
+She keeps drawing rivers.
+
+53
+00:02:50,490 --> 00:02:52,560
+She must love water.
+
+54
+00:02:52,610 --> 00:02:54,800
+Leo writes: His eyes are red.
+
+55
+00:02:54,850 --> 00:02:56,960
+I thinks he has been crying.
+
+56
+00:02:57,010 --> 00:03:02,440
+Can you spot the mistake?
+
+57
+00:03:02,490 --> 00:03:03,510
+We need think.
+
+58
+00:03:03,560 --> 00:03:04,810
+His eyes are red.
+
+59
+00:03:04,860 --> 00:03:07,420
+I think he has been crying.
+
+60
+00:03:07,470 --> 00:03:09,950
+Now think about A boy called River.
+
+61
+00:03:10,000 --> 00:03:13,300
+Pause the video and choose.
+
+62
+00:03:13,350 --> 00:03:15,070
+On a bridge in the rain!
+
+63
+00:03:15,120 --> 00:03:18,210
+They stood on a bridge in the rain.
+
+64
+00:03:18,260 --> 00:03:19,190
+Let's remember.
+
+65
+00:03:19,240 --> 00:03:23,900
+An inference question is not answered in the words of the story.
+
+66
+00:03:23,950 --> 00:03:28,800
+For example: He looks at the floor, so he is probably shy.
+
+67
+00:03:28,850 --> 00:03:35,190
 Well done, shining star! Now practise lesson 1.5 on Camday.
