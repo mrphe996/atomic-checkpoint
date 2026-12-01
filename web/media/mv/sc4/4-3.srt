@@ -1,187 +1,187 @@
 1
-00:00:00,600 --> 00:00:01,600
+00:00:00,600 --> 00:00:02,920
 You are a shining star!
 
 2
-00:00:01,650 --> 00:00:02,470
+00:00:02,970 --> 00:00:04,880
 I'm Captain Shelly.
 
 3
-00:00:02,520 --> 00:00:03,200
+00:00:04,930 --> 00:00:06,530
 Stage 4 Science.
 
 4
-00:00:03,250 --> 00:00:05,090
+00:00:06,580 --> 00:00:09,810
 Lesson 4.3: Earthquakes.
 
 5
-00:00:05,140 --> 00:00:06,910
+00:00:09,860 --> 00:00:13,790
 In a quiet town, the ground suddenly shakes!
 
 6
-00:00:06,960 --> 00:00:09,350
+00:00:13,840 --> 00:00:18,500
 Cups rattle, and a picture falls off the wall.
 
 7
-00:00:09,400 --> 00:00:10,150
+00:00:18,550 --> 00:00:19,750
 What happened?
 
 8
-00:00:10,200 --> 00:00:11,550
+00:00:19,800 --> 00:00:21,650
 Let's find out.
 
 9
-00:00:11,600 --> 00:00:12,200
+00:00:21,700 --> 00:00:22,970
 Let's remember.
 
 10
-00:00:12,250 --> 00:00:14,390
+00:00:23,020 --> 00:00:26,860
 Magma is melted rock under the ground.
 
 11
-00:00:14,440 --> 00:00:15,010
+00:00:26,910 --> 00:00:28,130
 Quick question.
 
 12
-00:00:15,060 --> 00:00:20,900
+00:00:28,180 --> 00:00:36,430
 What do we call melted rock that comes out of a volcano?
 
 13
-00:00:20,950 --> 00:00:22,160
+00:00:36,480 --> 00:00:37,940
 Lava!
 
 14
-00:00:22,210 --> 00:00:25,450
+00:00:37,990 --> 00:00:44,010
 The Earth's crust is broken into huge pieces, like a giant jigsaw.
 
 15
-00:00:25,500 --> 00:00:25,870
+00:00:44,060 --> 00:00:44,930
 Your turn.
 
 16
-00:00:25,920 --> 00:00:28,050
+00:00:44,980 --> 00:00:49,700
 What are the big pieces of the Earth's crust called?
 
 17
-00:00:28,100 --> 00:00:30,590
+00:00:49,750 --> 00:00:53,570
 Pause the video and choose.
 
 18
-00:00:30,640 --> 00:00:30,890
+00:00:53,620 --> 00:00:54,220
 Plates!
 
 19
-00:00:30,940 --> 00:00:33,480
+00:00:54,270 --> 00:00:59,140
 The huge pieces of the crust are called plates.
 
 20
-00:00:33,530 --> 00:00:34,920
+00:00:59,190 --> 00:01:02,220
 The plates move very, very slowly.
 
 21
-00:00:34,970 --> 00:00:36,830
+00:01:02,270 --> 00:01:06,300
 Sometimes they get stuck, then slip suddenly.
 
 22
-00:00:36,880 --> 00:00:37,040
+00:01:06,350 --> 00:01:06,750
 Jolt!
 
 23
-00:00:37,090 --> 00:00:38,650
+00:01:06,800 --> 00:01:09,570
 That makes an earthquake.
 
 24
-00:00:38,700 --> 00:00:40,680
+00:01:09,620 --> 00:01:13,990
 Watch me push two books together, and slide them.
 
 25
-00:00:40,730 --> 00:00:41,590
+00:01:14,040 --> 00:01:15,970
 They stick, then jump!
 
 26
-00:00:41,640 --> 00:00:44,050
+00:01:16,020 --> 00:01:20,660
 That is like plates slipping in an earthquake.
 
 27
-00:00:44,100 --> 00:00:44,900
+00:01:20,710 --> 00:01:22,570
 Let's think together.
 
 28
-00:00:44,950 --> 00:00:47,820
+00:01:22,620 --> 00:01:29,110
 In an earthquake, is it safer under a strong table, or next to a window?
 
 29
-00:00:47,870 --> 00:00:51,940
+00:01:29,160 --> 00:01:33,930
 Think with me.
 
 30
-00:00:51,990 --> 00:00:53,760
+00:01:33,980 --> 00:01:36,730
 Under a strong table!
 
 31
-00:00:53,810 --> 00:00:54,180
+00:01:36,780 --> 00:01:37,650
 Your turn.
 
 32
-00:00:54,230 --> 00:00:55,910
+00:01:37,700 --> 00:01:41,550
 What should you do first in an earthquake?
 
 33
-00:00:55,960 --> 00:00:58,420
+00:01:41,600 --> 00:01:45,460
 Pause the video and choose.
 
 34
-00:00:58,470 --> 00:00:59,170
+00:01:45,510 --> 00:01:46,990
 Drop to the floor!
 
 35
-00:00:59,220 --> 00:01:00,920
+00:01:47,040 --> 00:01:50,000
 Then take cover, and hold on.
 
 36
-00:01:00,970 --> 00:01:02,850
+00:01:50,050 --> 00:01:54,180
 Kiko said: in an earthquake, run outside fast!
 
 37
-00:01:02,900 --> 00:01:07,450
+00:01:54,230 --> 00:01:59,990
 Can you spot the mistake?
 
 38
-00:01:07,500 --> 00:01:09,620
+00:02:00,040 --> 00:02:04,840
 Running can make you fall, and things can drop on you.
 
 39
-00:01:09,670 --> 00:01:11,130
+00:02:04,890 --> 00:02:07,540
 Drop, cover and hold on!
 
 40
-00:01:11,180 --> 00:01:16,280
+00:02:07,590 --> 00:02:17,330
 In some countries, buildings are made to sway safely in earthquakes, and schools practise earthquake drills.
 
 41
-00:01:16,330 --> 00:01:18,790
+00:02:17,380 --> 00:02:22,860
 So the plates under the town slipped, and made an earthquake.
 
 42
-00:01:18,840 --> 00:01:21,030
+00:02:22,910 --> 00:02:27,130
 Everyone dropped, took cover and held on!
 
 43
-00:01:21,080 --> 00:01:21,650
+00:02:27,180 --> 00:02:28,490
 Let's remember.
 
 44
-00:01:21,700 --> 00:01:22,980
+00:02:28,540 --> 00:02:31,400
 The crust is broken into plates.
 
 45
-00:01:23,030 --> 00:01:24,950
+00:02:31,450 --> 00:02:35,040
 When they slip, the ground shakes.
 
 46
-00:01:25,000 --> 00:01:27,100
+00:02:35,090 --> 00:02:37,890
 Drop, cover and hold on.
 
 47
-00:01:27,150 --> 00:01:31,430
+00:02:37,940 --> 00:02:45,310
 Well done, shining star! Now practise lesson 4.3 on Camday.
