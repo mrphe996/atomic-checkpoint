@@ -1,267 +1,267 @@
 1
-00:00:00,600 --> 00:00:02,450
+00:00:00,600 --> 00:00:03,290
 You are a shining star!
 
 2
-00:00:02,500 --> 00:00:03,110
+00:00:03,340 --> 00:00:04,240
 I'm Pip.
 
 3
-00:00:03,160 --> 00:00:04,430
+00:00:04,290 --> 00:00:06,150
 Stage 6 Science.
 
 4
-00:00:04,480 --> 00:00:08,290
+00:00:06,200 --> 00:00:11,360
 Lesson 2.1: Properties of substances.
 
 5
-00:00:08,340 --> 00:00:11,420
+00:00:11,410 --> 00:00:14,200
 On a hot day, Leah holds a chocolate bar.
 
 6
-00:00:11,470 --> 00:00:14,390
+00:00:14,250 --> 00:00:16,900
 Soon it's melting all over her fingers!
 
 7
-00:00:14,440 --> 00:00:18,530
+00:00:16,950 --> 00:00:20,710
 But the ice cubes in her drink are melting too.
 
 8
-00:00:18,580 --> 00:00:22,270
+00:00:20,760 --> 00:00:24,400
 Do all substances melt at the same temperature?
 
 9
-00:00:22,320 --> 00:00:24,010
+00:00:24,450 --> 00:00:26,130
 Let's find out.
 
 10
-00:00:24,060 --> 00:00:25,190
+00:00:26,180 --> 00:00:27,460
 Let's remember.
 
 11
-00:00:25,240 --> 00:00:29,450
+00:00:27,510 --> 00:00:32,190
 Bacteria, fungi and viruses can cause diseases.
 
 12
-00:00:29,500 --> 00:00:30,570
+00:00:32,240 --> 00:00:33,370
 Quick question.
 
 13
-00:00:30,620 --> 00:00:35,760
+00:00:33,420 --> 00:00:38,650
 Which is the smallest?
 
 14
-00:00:35,810 --> 00:00:37,570
+00:00:38,700 --> 00:00:40,400
 A virus!
 
 15
-00:00:37,620 --> 00:00:40,340
+00:00:40,450 --> 00:00:43,200
 Everything is made of tiny particles.
 
 16
-00:00:40,390 --> 00:00:43,700
+00:00:43,250 --> 00:00:46,600
 In a solid, they are packed tightly together.
 
 17
-00:00:43,750 --> 00:00:46,710
+00:00:46,650 --> 00:00:49,640
 They can only wiggle on the spot.
 
 18
-00:00:46,760 --> 00:00:51,380
+00:00:49,690 --> 00:00:54,500
 Heat the solid, and the particles wiggle faster and faster.
 
 19
-00:00:51,430 --> 00:00:55,410
+00:00:54,550 --> 00:00:58,690
 At last they break free, and slide past each other.
 
 20
-00:00:55,460 --> 00:00:58,730
+00:00:58,740 --> 00:01:02,120
 The solid has melted into a liquid.
 
 21
-00:00:58,780 --> 00:01:03,020
+00:01:02,170 --> 00:01:07,300
 Heat it more, and the particles fly apart, in every direction.
 
 22
-00:01:03,070 --> 00:01:04,680
+00:01:07,350 --> 00:01:09,180
 Now it is a gas.
 
 23
-00:01:04,730 --> 00:01:09,400
+00:01:09,230 --> 00:01:13,910
 The temperature at which a solid melts is its melting point.
 
 24
-00:01:09,450 --> 00:01:11,610
+00:01:13,960 --> 00:01:16,120
 Every substance has its own.
 
 25
-00:01:11,660 --> 00:01:14,840
+00:01:16,170 --> 00:01:19,350
 Ice melts at zero degrees Celsius.
 
 26
-00:01:14,890 --> 00:01:18,390
+00:01:19,400 --> 00:01:22,590
 Chocolate melts at about thirty-four degrees.
 
 27
-00:01:18,440 --> 00:01:20,990
+00:01:22,640 --> 00:01:24,960
 That's why it melts in your hand!
 
 28
-00:01:21,040 --> 00:01:24,690
+00:01:25,010 --> 00:01:28,390
 Candle wax melts at about sixty degrees.
 
 29
-00:01:24,740 --> 00:01:30,970
+00:01:28,440 --> 00:01:34,760
 Keep heating a liquid, and big bubbles of gas form all through it, and rise to the top.
 
 30
-00:01:31,020 --> 00:01:32,560
+00:01:34,810 --> 00:01:36,370
 The liquid is boiling.
 
 31
-00:01:32,610 --> 00:01:36,870
+00:01:36,420 --> 00:01:40,730
 The temperature where it boils is its boiling point.
 
 32
-00:01:36,920 --> 00:01:37,640
+00:01:40,780 --> 00:01:41,540
 Your turn.
 
 33
-00:01:37,690 --> 00:01:40,810
+00:01:41,590 --> 00:01:44,890
 At what temperature does pure water boil?
 
 34
-00:01:40,860 --> 00:01:44,300
+00:01:44,940 --> 00:01:48,490
 Pause the video and choose.
 
 35
-00:01:44,350 --> 00:01:46,510
+00:01:48,540 --> 00:01:50,650
 One hundred degrees Celsius!
 
 36
-00:01:46,560 --> 00:01:51,870
+00:01:50,700 --> 00:01:55,910
 At sea level, pure water always boils at one hundred degrees.
 
 37
-00:01:51,920 --> 00:01:55,420
+00:01:55,960 --> 00:01:59,900
 Watch me read a thermometer in a pan of water.
 
 38
-00:01:55,470 --> 00:01:56,580
+00:01:59,950 --> 00:02:01,200
 Twenty degrees.
 
 39
-00:01:56,630 --> 00:01:57,040
+00:02:01,250 --> 00:02:01,720
 Forty.
 
 40
-00:01:57,090 --> 00:01:57,580
+00:02:01,770 --> 00:02:02,330
 Eighty.
 
 41
-00:01:57,630 --> 00:02:00,130
+00:02:02,380 --> 00:02:05,140
 One hundred, and bubbling!
 
 42
-00:02:00,180 --> 00:02:04,720
+00:02:05,190 --> 00:02:09,900
 Now I keep heating, but the temperature stays at one hundred.
 
 43
-00:02:04,770 --> 00:02:08,430
+00:02:09,950 --> 00:02:13,720
 The extra heat turns the water into steam.
 
 44
-00:02:08,480 --> 00:02:10,060
+00:02:13,770 --> 00:02:15,570
 Let's think together.
 
 45
-00:02:10,110 --> 00:02:14,010
+00:02:15,620 --> 00:02:20,070
 A puddle dries on a warm day, but it never bubbles.
 
 46
-00:02:14,060 --> 00:02:15,250
+00:02:20,120 --> 00:02:21,480
 Is that boiling?
 
 47
-00:02:15,300 --> 00:02:19,890
+00:02:21,530 --> 00:02:26,260
 Think with me.
 
 48
-00:02:19,940 --> 00:02:20,130
+00:02:26,310 --> 00:02:26,560
 No!
 
 49
-00:02:20,180 --> 00:02:21,460
+00:02:26,610 --> 00:02:28,220
 It's evaporation.
 
 50
-00:02:21,510 --> 00:02:27,740
+00:02:28,270 --> 00:02:35,920
 Only the particles at the top of the puddle escape, slowly, into the air.
 
 51
-00:02:27,790 --> 00:02:28,500
+00:02:35,970 --> 00:02:36,660
 Your turn.
 
 52
-00:02:28,550 --> 00:02:31,710
+00:02:36,710 --> 00:02:39,760
 How is evaporation different from boiling?
 
 53
-00:02:31,760 --> 00:02:35,170
+00:02:39,810 --> 00:02:43,150
 Pause the video and choose.
 
 54
-00:02:35,220 --> 00:02:39,840
+00:02:43,200 --> 00:02:47,390
 Evaporation happens only at the surface, at any temperature.
 
 55
-00:02:39,890 --> 00:02:45,130
+00:02:47,440 --> 00:02:52,250
 Boiling happens all through the liquid, at the boiling point.
 
 56
-00:02:45,180 --> 00:02:49,080
+00:02:52,300 --> 00:02:56,910
 Kiko said: all solids melt at zero degrees, like ice.
 
 57
-00:02:49,130 --> 00:02:54,500
+00:02:56,960 --> 00:03:02,650
 Can you spot the mistake?
 
 58
-00:02:54,550 --> 00:02:57,860
+00:03:02,700 --> 00:03:05,810
 Each substance has its own melting point.
 
 59
-00:02:57,910 --> 00:03:02,010
+00:03:05,860 --> 00:03:09,750
 Iron melts at about fifteen hundred degrees!
 
 60
-00:03:02,060 --> 00:03:11,440
+00:03:09,800 --> 00:03:18,370
 Engineers choose materials with high melting points for engines and cooking pans, so they don't melt when they get hot.
 
 61
-00:03:11,490 --> 00:03:17,190
+00:03:18,420 --> 00:03:24,740
 So the sunshine made the chocolate warmer than thirty-four degrees: its melting point.
 
 62
-00:03:17,240 --> 00:03:18,750
+00:03:24,790 --> 00:03:26,400
 Sticky fingers!
 
 63
-00:03:18,800 --> 00:03:19,890
+00:03:26,450 --> 00:03:27,510
 Let's remember.
 
 64
-00:03:19,940 --> 00:03:25,000
+00:03:27,560 --> 00:03:32,510
 Every substance has its own melting point and boiling point.
 
 65
-00:03:25,050 --> 00:03:29,470
+00:03:32,560 --> 00:03:36,590
 Pure water boils at one hundred degrees Celsius.
 
 66
-00:03:29,520 --> 00:03:34,200
+00:03:36,640 --> 00:03:41,440
 Evaporation happens at the surface, at any temperature.
 
 67
-00:03:34,250 --> 00:03:40,670
+00:03:41,490 --> 00:03:48,670
 Well done, shining star! Now practise lesson 2.1 on Camday.

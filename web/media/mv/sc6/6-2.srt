@@ -1,207 +1,207 @@
 1
-00:00:00,600 --> 00:00:02,550
+00:00:00,600 --> 00:00:03,880
 You are a shining star!
 
 2
-00:00:02,600 --> 00:00:03,240
+00:00:03,930 --> 00:00:05,040
 I'm Pip.
 
 3
-00:00:03,290 --> 00:00:04,630
+00:00:05,090 --> 00:00:07,360
 Stage 6 Science.
 
 4
-00:00:04,680 --> 00:00:07,420
+00:00:07,410 --> 00:00:11,490
 Lesson 6.2: Refraction.
 
 5
-00:00:07,470 --> 00:00:10,480
+00:00:11,540 --> 00:00:14,590
 Lily puts a straw in her glass of water.
 
 6
-00:00:10,530 --> 00:00:10,860
+00:00:14,640 --> 00:00:14,970
 Look!
 
 7
-00:00:10,910 --> 00:00:15,440
+00:00:15,020 --> 00:00:19,620
 The straw seems to bend, right where it goes into the water.
 
 8
-00:00:15,490 --> 00:00:19,130
+00:00:19,670 --> 00:00:23,340
 But when she pulls it out, it's straight!
 
 9
-00:00:19,180 --> 00:00:20,300
+00:00:23,390 --> 00:00:24,400
 What's going on?
 
 10
-00:00:20,350 --> 00:00:21,950
+00:00:24,450 --> 00:00:25,940
 Let's find out.
 
 11
-00:00:22,000 --> 00:00:23,130
+00:00:25,990 --> 00:00:27,400
 Let's remember.
 
 12
-00:00:23,180 --> 00:00:26,900
+00:00:27,450 --> 00:00:31,950
 Light reflects off things, into our eyes.
 
 13
-00:00:26,950 --> 00:00:28,110
+00:00:32,000 --> 00:00:33,280
 Quick question.
 
 14
-00:00:28,160 --> 00:00:34,810
+00:00:33,330 --> 00:00:40,260
 In a mirror, how do the angles compare?
 
 15
-00:00:34,860 --> 00:00:36,520
+00:00:40,310 --> 00:00:42,160
 They are equal!
 
 16
-00:00:36,570 --> 00:00:41,050
+00:00:42,210 --> 00:00:47,320
 Light travels at different speeds in air, water and glass.
 
 17
-00:00:41,100 --> 00:00:44,890
+00:00:47,370 --> 00:00:51,610
 It is fastest in air, and slower in water.
 
 18
-00:00:44,940 --> 00:00:50,710
+00:00:51,660 --> 00:00:58,650
 When light passes from one into another, at an angle, it changes direction.
 
 19
-00:00:50,760 --> 00:00:51,960
+00:00:58,700 --> 00:01:00,050
 It bends!
 
 20
-00:00:52,010 --> 00:00:52,730
+00:01:00,100 --> 00:01:00,950
 Your turn.
 
 21
-00:00:52,780 --> 00:00:55,480
+00:01:01,000 --> 00:01:04,190
 What is the bending of light called?
 
 22
-00:00:55,530 --> 00:00:58,950
+00:01:04,240 --> 00:01:08,020
 Pause the video and choose.
 
 23
-00:00:59,000 --> 00:01:00,780
+00:01:08,070 --> 00:01:09,850
 Refraction!
 
 24
-00:01:00,830 --> 00:01:05,030
+00:01:09,900 --> 00:01:14,740
 A lens is a curved piece of glass that refracts light.
 
 25
-00:01:05,080 --> 00:01:10,940
+00:01:14,790 --> 00:01:21,460
 Magnifying glasses, glasses, cameras, and even your eyes use lenses.
 
 26
-00:01:10,990 --> 00:01:14,430
+00:01:21,510 --> 00:01:25,490
 Watch me shine white light into a glass prism.
 
 27
-00:01:14,480 --> 00:01:20,530
+00:01:25,540 --> 00:01:32,440
 Out comes a rainbow: red, orange, yellow, green, blue, indigo and violet!
 
 28
-00:01:20,580 --> 00:01:23,800
+00:01:32,490 --> 00:01:35,920
 White light is a mix of all these colours.
 
 29
-00:01:23,850 --> 00:01:29,790
+00:01:35,970 --> 00:01:42,270
 The prism bends each colour by a different amount, so they spread out.
 
 30
-00:01:29,840 --> 00:01:31,360
+00:01:42,320 --> 00:01:44,180
 Let's think together.
 
 31
-00:01:31,410 --> 00:01:34,210
+00:01:44,230 --> 00:01:47,640
 A prism splits light by refracting it.
 
 32
-00:01:34,260 --> 00:01:39,220
+00:01:47,690 --> 00:01:53,740
 After a storm, the Sun shines through millions of tiny water drops.
 
 33
-00:01:39,270 --> 00:01:40,570
+00:01:53,790 --> 00:01:55,370
 What might we see?
 
 34
-00:01:40,620 --> 00:01:45,160
+00:01:55,420 --> 00:02:00,200
 Think with me.
 
 35
-00:01:45,210 --> 00:01:47,060
+00:02:00,250 --> 00:02:01,870
 A rainbow!
 
 36
-00:01:47,110 --> 00:01:47,830
+00:02:01,920 --> 00:02:02,750
 Your turn.
 
 37
-00:01:47,880 --> 00:01:51,860
+00:02:02,800 --> 00:02:07,280
 What splits sunlight into colours to make a rainbow?
 
 38
-00:01:51,910 --> 00:01:55,340
+00:02:07,330 --> 00:02:11,030
 Pause the video and choose.
 
 39
-00:01:55,390 --> 00:01:59,700
+00:02:11,080 --> 00:02:16,610
 Raindrops, which refract the light like tiny prisms!
 
 40
-00:01:59,750 --> 00:02:04,050
+00:02:16,660 --> 00:02:21,500
 Kiko said: refraction and reflection are the same thing.
 
 41
-00:02:04,100 --> 00:02:09,540
+00:02:21,550 --> 00:02:27,240
 Can you spot the mistake?
 
 42
-00:02:09,590 --> 00:02:11,990
+00:02:27,290 --> 00:02:29,730
 Reflection bounces light back.
 
 43
-00:02:12,040 --> 00:02:16,120
+00:02:29,780 --> 00:02:33,940
 Refraction bends light as it passes through!
 
 44
-00:02:16,170 --> 00:02:21,220
+00:02:33,990 --> 00:02:39,000
 Pools look shallower than they really are, because of refraction.
 
 45
-00:02:21,270 --> 00:02:24,830
+00:02:39,050 --> 00:02:42,590
 Always check the depth before you jump!
 
 46
-00:02:24,880 --> 00:02:29,110
+00:02:42,640 --> 00:02:47,360
 So the light from the straw bent as it left the water.
 
 47
-00:02:29,160 --> 00:02:31,650
+00:02:47,410 --> 00:02:50,180
 That made the straw look broken.
 
 48
-00:02:31,700 --> 00:02:33,070
+00:02:50,230 --> 00:02:51,700
 Refraction!
 
 49
-00:02:33,120 --> 00:02:34,130
+00:02:51,750 --> 00:02:52,940
 Let's remember.
 
 50
-00:02:34,180 --> 00:02:37,150
+00:02:52,990 --> 00:02:56,370
 Refraction is the bending of light.
 
 51
-00:02:37,200 --> 00:02:41,530
+00:02:56,420 --> 00:03:00,920
 Prisms and raindrops split white light into colours.
 
 52
-00:02:41,580 --> 00:02:47,870
+00:03:00,970 --> 00:03:10,390
 Well done, shining star! Now practise lesson 6.2 on Camday.
