@@ -1,215 +1,215 @@
 1
-00:00:00,600 --> 00:00:03,250
+00:00:00,600 --> 00:00:02,590
 You are a shining star!
 
 2
-00:00:03,300 --> 00:00:04,420
+00:00:02,640 --> 00:00:03,480
 I'm Astro.
 
 3
-00:00:04,470 --> 00:00:06,300
+00:00:03,530 --> 00:00:04,900
 Stage 5 Science.
 
 4
-00:00:06,350 --> 00:00:12,620
+00:00:04,950 --> 00:00:09,870
 Lesson 1.1: Flowering and non-flowering plants.
 
 5
-00:00:12,670 --> 00:00:22,190
+00:00:09,920 --> 00:00:19,290
 On a plant hunt in the park, Rosa finds a cherry tree full of flowers, a huge sunflower, and a fern with no flowers at all.
 
 6
-00:00:22,240 --> 00:00:23,430
+00:00:19,340 --> 00:00:20,520
 Why no flowers?
 
 7
-00:00:23,480 --> 00:00:25,220
+00:00:20,570 --> 00:00:22,310
 Let's find out.
 
 8
-00:00:25,270 --> 00:00:26,390
+00:00:22,360 --> 00:00:23,470
 Let's remember.
 
 9
-00:00:26,440 --> 00:00:28,340
+00:00:23,520 --> 00:00:25,410
 Plants are living things.
 
 10
-00:00:28,390 --> 00:00:31,940
+00:00:25,460 --> 00:00:28,990
 They need light, water and air to grow.
 
 11
-00:00:31,990 --> 00:00:33,000
+00:00:29,040 --> 00:00:30,200
 Quick question.
 
 12
-00:00:33,050 --> 00:00:38,810
+00:00:30,250 --> 00:00:36,320
 Where do plants make their food?
 
 13
-00:00:38,860 --> 00:00:40,500
+00:00:36,370 --> 00:00:38,190
 In their leaves!
 
 14
-00:00:40,550 --> 00:00:43,270
+00:00:38,240 --> 00:00:41,310
 Scientists sort plants into two groups.
 
 15
-00:00:43,320 --> 00:00:47,930
+00:00:41,360 --> 00:00:46,510
 Flowering plants grow flowers, and the flowers make seeds.
 
 16
-00:00:47,980 --> 00:00:50,800
+00:00:46,560 --> 00:00:49,870
 Non-flowering plants never grow flowers.
 
 17
-00:00:50,850 --> 00:00:54,530
+00:00:49,920 --> 00:00:54,250
 Mosses and ferns make tiny spores, as small as dust.
 
 18
-00:00:54,580 --> 00:00:56,660
+00:00:54,300 --> 00:00:56,650
 Pine trees make cones.
 
 19
-00:00:56,710 --> 00:00:57,390
+00:00:56,700 --> 00:00:57,450
 Your turn.
 
 20
-00:00:57,440 --> 00:01:01,320
+00:00:57,500 --> 00:01:01,790
 Is a fern a flowering plant, or a non-flowering plant?
 
 21
-00:01:01,370 --> 00:01:04,680
+00:01:01,840 --> 00:01:05,360
 Pause the video and choose.
 
 22
-00:01:04,730 --> 00:01:06,020
+00:01:05,410 --> 00:01:06,510
 Non-flowering!
 
 23
-00:01:06,070 --> 00:01:10,210
+00:01:06,560 --> 00:01:10,190
 Ferns make spores, under their leaves.
 
 24
-00:01:10,260 --> 00:01:11,710
+00:01:10,240 --> 00:01:12,030
 Look inside a flower.
 
 25
-00:01:11,760 --> 00:01:14,500
+00:01:12,080 --> 00:01:15,450
 Bright coloured petals attract insects.
 
 26
-00:01:14,550 --> 00:01:18,470
+00:01:15,500 --> 00:01:20,200
 Green sepals protected the bud before it opened.
 
 27
-00:01:18,520 --> 00:01:21,830
+00:01:20,250 --> 00:01:23,820
 In the middle is the carpel, where seeds grow.
 
 28
-00:01:21,880 --> 00:01:23,940
+00:01:23,870 --> 00:01:26,100
 Its sticky top is the stigma.
 
 29
-00:01:23,990 --> 00:01:28,060
+00:01:26,150 --> 00:01:30,500
 Around it are stamens, with yellow pollen on top.
 
 30
-00:01:28,110 --> 00:01:30,270
+00:01:30,550 --> 00:01:32,640
 Watch me take a lily apart.
 
 31
-00:01:30,320 --> 00:01:32,140
+00:01:32,690 --> 00:01:34,460
 Petals off, one by one.
 
 32
-00:01:32,190 --> 00:01:38,400
+00:01:34,510 --> 00:01:40,550
 Now I see the stamens, dusty and yellow, and the carpel in the centre.
 
 33
-00:01:38,450 --> 00:01:39,930
+00:01:40,600 --> 00:01:42,150
 Let's think together.
 
 34
-00:01:39,980 --> 00:01:42,620
+00:01:42,200 --> 00:01:44,970
 A pine tree makes cones, not flowers.
 
 35
-00:01:42,670 --> 00:01:44,150
+00:01:45,020 --> 00:01:46,560
 Which group is it in?
 
 36
-00:01:44,200 --> 00:01:48,720
+00:01:46,610 --> 00:01:51,180
 Think with me.
 
 37
-00:01:48,770 --> 00:01:50,550
+00:01:51,230 --> 00:01:53,280
 Non-flowering!
 
 38
-00:01:50,600 --> 00:01:51,370
+00:01:53,330 --> 00:01:54,080
 Your turn.
 
 39
-00:01:51,420 --> 00:01:54,310
+00:01:54,130 --> 00:01:56,930
 Which part of a flower makes pollen?
 
 40
-00:01:54,360 --> 00:01:57,910
+00:01:56,980 --> 00:02:00,470
 Pause the video and choose.
 
 41
-00:01:57,960 --> 00:01:58,710
+00:02:00,520 --> 00:02:01,320
 The stamen!
 
 42
-00:01:58,760 --> 00:02:02,930
+00:02:01,370 --> 00:02:05,790
 The pollen sits on top, at the end of a thin stalk.
 
 43
-00:02:02,980 --> 00:02:05,590
+00:02:05,840 --> 00:02:09,390
 Kiko said: the petals are there to make seeds.
 
 44
-00:02:05,640 --> 00:02:10,590
+00:02:09,440 --> 00:02:14,890
 Can you spot the mistake?
 
 45
-00:02:10,640 --> 00:02:12,400
+00:02:14,940 --> 00:02:16,720
 Petals attract insects.
 
 46
-00:02:12,450 --> 00:02:14,910
+00:02:16,770 --> 00:02:19,270
 Seeds grow in the carpel!
 
 47
-00:02:14,960 --> 00:02:17,700
+00:02:19,320 --> 00:02:22,500
 Farmers grow flowering plants for food.
 
 48
-00:02:17,750 --> 00:02:21,470
+00:02:22,550 --> 00:02:26,770
 Apples, beans and rice all come from flowers!
 
 49
-00:02:21,520 --> 00:02:26,490
+00:02:26,820 --> 00:02:31,840
 So the fern had no flowers, because it is a non-flowering plant.
 
 50
-00:02:26,540 --> 00:02:28,920
+00:02:31,890 --> 00:02:34,290
 It makes spores instead!
 
 51
-00:02:28,970 --> 00:02:29,990
+00:02:34,340 --> 00:02:35,550
 Let's remember.
 
 52
-00:02:30,040 --> 00:02:33,740
+00:02:35,600 --> 00:02:39,900
 Flowering plants make seeds in their flowers.
 
 53
-00:02:33,790 --> 00:02:37,140
+00:02:39,950 --> 00:02:44,040
 Non-flowering plants make spores or cones.
 
 54
-00:02:37,190 --> 00:02:44,310
+00:02:44,090 --> 00:02:50,830
 Well done, shining star! Now practise lesson 1.1 on Camday.
