@@ -4,6 +4,7 @@
 Shape: hook (the story setting) → new words → check 1 → read along (the part of the text check 2 is about) → grammar rule and
 examples → together (two gap sentences) → spot the mistake → check 2 → remember."""
 import importlib, json, math, os, re, sys
+import regex   # shortcut: pip package for emoji graphemes (\X); vendor a splitter if the render machine lacks it
 from maths_video.prim import *
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
@@ -11,7 +12,7 @@ sys.path.insert(0, os.path.join(ROOT, "content", "authoring", "esl"))
 # The voice of each stage = the Maths/Science guide voice of the same stage (user rule, 1 Dec); younger learners hear it slower.
 VOICE = {1: ("minimax", "sd9c06~273587280617673", 0.85), 2: ("minimax", "sd9c06~253001138888768", 0.9),
          3: ("elevenlabs", "loY1uopAz31XyhAEhNSa", 0.95), 4: ("elevenlabs", "cgSgspJ2msm6clMCkdW9", 0.95),
-         5: ("minimax", "sd9c06~209533299589215", 1.0), 6: ("elevenlabs", "uWNz6TbvrJHW6G4bBMPw", 1.0)}   # (provider, voice id, speed)
+         5: ("minimax", "sd9c06~209533299589215", 1.0), 6: ("elevenlabs", "CqSwFbfWKBt9DQkSW9UV", 1.2)}   # (provider, voice id, speed); S6 = Bao's island voice (Belle B, matched to web/media/isles/s26 by pitch and timbre)
 X, W = 100, 880          # text column: clear of the guide (x > 1000, y > 540) and the caption bar (y > 600)
 TOP, BOTTOM = 190, 560
 FRIEND = ["Noor", "Leo"]
@@ -49,6 +50,35 @@ def gap(g):
     return sent.replace("___", "blank"), sent.replace("___", "&#95;&#95;&#95;&#95;"), sent.replace("___", ans), sent.replace("___", f"**{ans}**"), [sent.replace("___", w) for w in wrong if w.strip() not in ("-", "")]
 
 
+def words_in_action(stage, L):
+    """every new word in an example sentence with a small picture story (examplesN.py), then the learner writes their own"""
+    try: ex = importlib.import_module(f"examples{stage}").EX.get(L["id"], {})
+    except ImportError: return []
+    ws = [(w, ex[w]) for w, _, _ in L["W"] if w in ex]
+    def bold(sent, w):
+        st = re.escape(w.lower()[:max(3, len(w) - 2)])
+        return re.sub(r"\b(" + st + r"[\w'-]*" + (r"(?:\s+\w+){%d}" % (len(w.split()) - 1) if " " in w else "") + r")", r"**\1**", sent, count=1, flags=re.I)
+    out = []
+    for j in range(0, len(ws), 2):
+        steps = []
+        for i, (w, (sent, ask, scene)) in enumerate(ws[j:j + 2]):
+            y = TOP + 200 * i; pics = regex.findall(r"\X", scene)[:3]; ids = [f"a{j}{i}{k}" for k in range(len(pics))]
+            do = [EMO(e, 1300, y - 8, 88, id=ids[k]) for k, e in enumerate(pics)] + [MOVE(ids[k], -1300 + X + 100 * k, 0, dur=0.9, at=0.15 + 0.3 * k) for k in range(len(pics))]
+            do += [T(bold(sent, w), x=X + 300, y=y + 10, w=W - 300)]
+            steps.append(S(sent, *do))
+        out.append(SC("idea", "Words in action", *steps))
+    if ws:
+        w, (sent, ask, scene) = ws[len(ws) // 2]
+        pics = regex.findall(r"\X", scene)[:3]
+        out.append(SC("youtry", "Your turn to write",
+                      S(f"Your turn. Pause the video and write your own sentence with {w}.", *[EMO(e, X + 90 * k, TOP, 64) for k, e in enumerate(pics)],
+                        T(f"✍️ Write a sentence with **{w}**.", x=X + 300, y=TOP + 10, w=W - 300), wait=4),
+                      S(f"Here is one example. {sent}", T(bold(sent, w), x=X, y=TOP + 110, w=W, color=GREEN)),
+                      S(f"Now write a question with {w}. Pause the video.", T(f"❓ Write a question with **{w}**.", x=X, y=TOP + 210, w=W), wait=4),
+                      S(f"For example: {ask}", T(bold(ask, w), x=X, y=TOP + 290, w=W, color=GREEN))))
+    return out
+
+
 def lesson_video(stage, unit, L):
     sec, who = L["id"], FRIEND[unit % 2]
     p1, a1 = stop(stage, unit, sec, 1); p2, a2 = stop(stage, unit, sec, 2)
@@ -73,6 +103,7 @@ def lesson_video(stage, unit, L):
     V.append(SC("pause", "Quick check",
                 S("Quick check. Pause the video and choose.", pause=f"{sec}-k1", do=[PAUSE(p1)]),
                 S(f"{a1}! {a1[0].upper() + a1[1:]} means {w1[1]}." if w1 else f"{a1}!", *([EMO(w1[2], X, 230, 110)] if w1 else []), B(f"✔ {a1}", x=X + 150, y=250, color=GREEN))))
+    V += words_in_action(stage, L)
     # read along: the paragraph check 2 is about
     q = next((q for q in L["q"] if q[0].strip() == p2.strip()), None)
     ev = set(re.findall(r"[a-z']{3,}", (q[3] if q else p2).lower()))

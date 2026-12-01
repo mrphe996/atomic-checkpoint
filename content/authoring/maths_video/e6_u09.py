@@ -15,6 +15,7 @@ VIDEOS["9.1"] = [
        S("And an installation is made for one space, often with many objects.", EMO("🧩", 640, 180, 100), T("**installation**", x=780, y=200), T("many objects, one space", x=780, y=260, color=GREY, on="many objects")),
        S("Quick check. Pause the video and choose.", pause="9.1-k1", do=[PAUSE("Which word means “a work of art made from stone, metal or wood”?")]),
        S("Sculpture! You can touch it and walk around it.", RING("sc"), B("✔ sculpture", x=640, y=380, color=GREEN, on="Sculpture"))),
+    *__import__("maths_video.esl", fromlist=["x"]).words_in_action(6, __import__("stage6").UNITS[8][3][0]),
     SC("story", "Lina's blog",
        S("Lina writes a blog about the Art Quarter. Listen to her first line.", EMO("👧", 120, 190, 100), EMO("💻", 260, 210, 80)),
        S("I have lived in the Art Quarter since I was born, and I have watched it change.", T("“I **have lived** here **since** I was born.”", x=100, y=340, id="l1"), HL("l1", on="since")),
