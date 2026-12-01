@@ -130318,7 +130318,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "9.4": {
@@ -130542,7 +130542,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "9.5": {
@@ -130770,7 +130770,243 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
+   "burned": true
+  },
+  "9.6": {
+   "src": "media/mv/e6/9-6.mp4",
+   "poster": "media/mv/e6/9-6_poster.jpg",
+   "srt": "media/mv/e6/9-6.srt",
+   "dur": 175.96,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.51,
+     "I'm Bao."
+    ],
+    [
+     3.18,
+     "Stage 6 English."
+    ],
+    [
+     4.51,
+     "Lesson 9.6: The treasure of the Future City."
+    ],
+    [
+     8.97,
+     "At the end of the Art Quarter, the nine pieces of the map fitted together."
+    ],
+    [
+     14.68,
+     "They showed a small door at the top of the Glass Lantern."
+    ],
+    [
+     19.62,
+     "Reflect: to think carefully about something that has happened."
+    ],
+    [
+     24.35,
+     "Journey: travelling from one place to another, or a long experience."
+    ],
+    [
+     30.09,
+     "Achieve: to succeed in doing something."
+    ],
+    [
+     33.09,
+     "Improve: to get better."
+    ],
+    [
+     35.41,
+     "Challenge: something difficult that tests you."
+    ],
+    [
+     39.04,
+     "Memorable: easy to remember because it was special."
+    ],
+    [
+     43.6,
+     "Skill: an ability to do something well."
+    ],
+    [
+     46.67,
+     "Goal: something you want to do in the future."
+    ],
+    [
+     50.75,
+     "Quick check."
+    ],
+    [
+     51.71,
+     "Pause the video and choose."
+    ],
+    [
+     55.28,
+     "Reflect!"
+    ],
+    [
+     55.92,
+     "Reflect means to think carefully about something that has happened."
+    ],
+    [
+     61.9,
+     "Noor and Leo climbed the twisting staircase."
+    ],
+    [
+     65.63,
+     "At the top, behind the little door, there was no gold and no jewels."
+    ],
+    [
+     71.24,
+     "There was a wooden desk, a lamp, and a large book with an empty cover."
+    ],
+    [
+     77.01,
+     "Use the present perfect for what you have learned and achieved (I have learned...), the past simple for specific moments (The best moment was when...), and will or going to for goals."
+    ],
+    [
+     90.99,
+     "For example: I have learned to write a persuasive essay."
+    ],
+    [
+     95.76,
+     "The hardest moment was when I gave my talk."
+    ],
+    [
+     99.32,
+     "Next year I'm going to read more books in English."
+    ],
+    [
+     103.71,
+     "Let's try together."
+    ],
+    [
+     104.96,
+     "I blank learned to use reported speech."
+    ],
+    [
+     111.08,
+     "Have!"
+    ],
+    [
+     111.47,
+     "I have learned to use reported speech."
+    ],
+    [
+     115.0,
+     "And this one."
+    ],
+    [
+     116.0,
+     "The best moment blank when we found the key."
+    ],
+    [
+     122.94,
+     "Was!"
+    ],
+    [
+     123.22,
+     "The best moment was when we found the key."
+    ],
+    [
+     126.71,
+     "Leo writes: I have became a lot more confident."
+    ],
+    [
+     130.17,
+     "Can you spot the mistake?"
+    ],
+    [
+     135.56,
+     "We need become."
+    ],
+    [
+     136.75,
+     "I have become a lot more confident."
+    ],
+    [
+     140.09,
+     "Now think about The treasure."
+    ],
+    [
+     142.25,
+     "Pause the video and choose."
+    ],
+    [
+     145.66,
+     "Nine!"
+    ],
+    [
+     146.05,
+     "The nine pieces of the map fitted together."
+    ],
+    [
+     149.92,
+     "Let's remember."
+    ],
+    [
+     151.01,
+     "Use the present perfect for what you have learned and achieved (I have learned...), the past simple for specific moments (The best moment was when...), and will or going to for goals."
+    ],
+    [
+     164.89,
+     "For example: I have learned to write a persuasive essay."
+    ],
+    [
+     169.76,
+     "Well done, shining star! Now practise lesson 9.6 on Camday."
+    ]
+   ],
+   "times": {
+    "9.6-k1": 54.23,
+    "9.6-k2": 144.61
+   },
+   "chapters": [
+    [
+     8.72,
+     "The treasure"
+    ],
+    [
+     19.37,
+     "New words"
+    ],
+    [
+     35.16,
+     "More new words"
+    ],
+    [
+     50.5,
+     "Quick check"
+    ],
+    [
+     61.65,
+     "Read along: The treasure"
+    ],
+    [
+     76.77,
+     "A reflective letter"
+    ],
+    [
+     103.45,
+     "Together"
+    ],
+    [
+     126.46,
+     "Spot the mistake"
+    ],
+    [
+     139.84,
+     "Your turn"
+    ],
+    [
+     149.67,
+     "Remember"
+    ]
+   ],
+   "up": true,
    "burned": true
   }
  }
