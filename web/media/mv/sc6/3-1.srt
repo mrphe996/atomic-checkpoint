@@ -1,231 +1,231 @@
 1
-00:00:00,600 --> 00:00:02,530
+00:00:00,600 --> 00:00:03,550
 You are a shining star!
 
 2
-00:00:02,580 --> 00:00:03,220
+00:00:03,600 --> 00:00:04,590
 I'm Pip.
 
 3
-00:00:03,270 --> 00:00:04,600
+00:00:04,640 --> 00:00:06,680
 Stage 6 Science.
 
 4
-00:00:04,650 --> 00:00:07,640
+00:00:06,730 --> 00:00:10,870
 Lesson 3.1: Igneous rocks.
 
 5
-00:00:07,690 --> 00:00:09,600
+00:00:10,920 --> 00:00:12,820
 On TV, a volcano erupts.
 
 6
-00:00:09,650 --> 00:00:15,710
+00:00:12,870 --> 00:00:18,910
 Glowing orange rock pours down the mountain, and slowly turns black.
 
 7
-00:00:15,760 --> 00:00:17,470
+00:00:18,960 --> 00:00:21,210
 What is that glowing rock?
 
 8
-00:00:17,520 --> 00:00:19,040
+00:00:21,260 --> 00:00:23,090
 Let's find out.
 
 9
-00:00:19,090 --> 00:00:20,200
+00:00:23,140 --> 00:00:24,350
 Let's remember.
 
 10
-00:00:20,250 --> 00:00:23,920
+00:00:24,400 --> 00:00:28,330
 A chemical reaction makes new substances.
 
 11
-00:00:23,970 --> 00:00:25,130
+00:00:28,380 --> 00:00:29,630
 Quick question.
 
 12
-00:00:25,180 --> 00:00:31,820
+00:00:29,680 --> 00:00:36,550
 Is burning reversible, or irreversible?
 
 13
-00:00:31,870 --> 00:00:33,760
+00:00:36,600 --> 00:00:38,540
 Irreversible!
 
 14
-00:00:33,810 --> 00:00:36,280
+00:00:38,590 --> 00:00:41,260
 Imagine cutting the Earth in half.
 
 15
-00:00:36,330 --> 00:00:38,720
+00:00:41,310 --> 00:00:43,910
 We live on the thin, rocky crust.
 
 16
-00:00:38,770 --> 00:00:40,430
+00:00:43,960 --> 00:00:45,750
 Below it is the mantle.
 
 17
-00:00:40,480 --> 00:00:44,750
+00:00:45,800 --> 00:00:50,390
 It's so hot down there that some of the rock melts.
 
 18
-00:00:44,800 --> 00:00:48,480
+00:00:50,440 --> 00:00:54,100
 Melted rock under the ground is called magma.
 
 19
-00:00:48,530 --> 00:00:56,430
+00:00:54,150 --> 00:01:02,940
 Magma is lighter than the solid rock around it, so it pushes up, through cracks, and out of a volcano.
 
 20
-00:00:56,480 --> 00:00:57,230
+00:01:02,990 --> 00:01:03,790
 Your turn.
 
 21
-00:00:57,280 --> 00:00:58,270
+00:01:03,840 --> 00:01:04,880
 What is lava?
 
 22
-00:00:58,320 --> 00:01:01,830
+00:01:04,930 --> 00:01:08,570
 Pause the video and choose.
 
 23
-00:01:01,880 --> 00:01:05,590
+00:01:08,620 --> 00:01:12,820
 Lava is magma that has reached the Earth's surface!
 
 24
-00:01:05,640 --> 00:01:08,130
+00:01:12,870 --> 00:01:15,630
 Same melted rock, new name.
 
 25
-00:01:08,180 --> 00:01:12,270
+00:01:15,680 --> 00:01:20,200
 When magma or lava cools down, it becomes solid rock.
 
 26
-00:01:12,320 --> 00:01:13,910
+00:01:20,250 --> 00:01:22,010
 This is igneous rock.
 
 27
-00:01:13,960 --> 00:01:16,720
+00:01:22,060 --> 00:01:25,060
 Igneous means made from fire!
 
 28
-00:01:16,770 --> 00:01:22,450
+00:01:25,110 --> 00:01:31,110
 Igneous rock is made of crystals that fit tightly together, like a jigsaw.
 
 29
-00:01:22,500 --> 00:01:24,470
+00:01:31,160 --> 00:01:33,210
 So it is very hard.
 
 30
-00:01:24,520 --> 00:01:27,910
+00:01:33,260 --> 00:01:36,750
 Watch me compare two rocks with a hand lens.
 
 31
-00:01:27,960 --> 00:01:32,600
+00:01:36,800 --> 00:01:41,570
 Basalt formed from lava that cooled quickly, on the surface.
 
 32
-00:01:32,650 --> 00:01:34,870
+00:01:41,620 --> 00:01:43,880
 Its crystals are tiny.
 
 33
-00:01:34,920 --> 00:01:39,750
+00:01:43,930 --> 00:01:48,730
 Granite formed deep underground, where magma cooled very slowly.
 
 34
-00:01:39,800 --> 00:01:43,970
+00:01:48,780 --> 00:01:52,920
 Its crystals are big, and I can see them easily!
 
 35
-00:01:44,020 --> 00:01:45,630
+00:01:52,970 --> 00:01:54,870
 Let's think together.
 
 36
-00:01:45,680 --> 00:01:49,270
+00:01:54,920 --> 00:01:59,130
 Lava flows into the sea, and cools in seconds.
 
 37
-00:01:49,320 --> 00:01:51,960
+00:01:59,180 --> 00:02:02,290
 Will its crystals be big, or tiny?
 
 38
-00:01:52,010 --> 00:01:56,610
+00:02:02,340 --> 00:02:07,130
 Think with me.
 
 39
-00:01:56,660 --> 00:01:57,000
+00:02:07,180 --> 00:02:07,550
 Tiny!
 
 40
-00:01:57,050 --> 00:02:01,910
+00:02:07,600 --> 00:02:12,740
 It cooled so fast that the crystals had no time to grow.
 
 41
-00:02:01,960 --> 00:02:02,700
+00:02:12,790 --> 00:02:13,480
 Your turn.
 
 42
-00:02:02,750 --> 00:02:05,470
+00:02:13,530 --> 00:02:16,080
 Why does granite have big crystals?
 
 43
-00:02:05,520 --> 00:02:09,000
+00:02:16,130 --> 00:02:19,490
 Pause the video and choose.
 
 44
-00:02:09,050 --> 00:02:15,520
+00:02:19,540 --> 00:02:26,350
 It cooled slowly, deep underground, so the crystals had lots of time to grow!
 
 45
-00:02:15,570 --> 00:02:19,860
+00:02:26,400 --> 00:02:31,090
 Kiko said: magma and lava are totally different things.
 
 46
-00:02:19,910 --> 00:02:25,380
+00:02:31,140 --> 00:02:36,800
 Can you spot the mistake?
 
 47
-00:02:25,430 --> 00:02:27,620
+00:02:36,850 --> 00:02:39,370
 They are the same melted rock.
 
 48
-00:02:27,670 --> 00:02:29,410
+00:02:39,420 --> 00:02:41,430
 Underground, it's magma.
 
 49
-00:02:29,460 --> 00:02:31,900
+00:02:41,480 --> 00:02:44,210
 On the surface, it's lava!
 
 50
-00:02:31,950 --> 00:02:38,350
+00:02:44,260 --> 00:02:50,460
 Granite is so hard that we use it for kitchen worktops, steps and buildings.
 
 51
-00:02:38,400 --> 00:02:40,610
+00:02:50,510 --> 00:02:52,950
 So the glowing rock was lava.
 
 52
-00:02:40,660 --> 00:02:44,900
+00:02:53,000 --> 00:02:57,620
 As it cooled, it turned into black igneous rock!
 
 53
-00:02:44,950 --> 00:02:46,100
+00:02:57,670 --> 00:02:58,910
 Let's remember.
 
 54
-00:02:46,150 --> 00:02:48,720
+00:02:58,960 --> 00:03:01,730
 Magma is melted rock underground.
 
 55
-00:02:48,770 --> 00:02:51,570
+00:03:01,780 --> 00:03:04,760
 Lava is magma on the surface.
 
 56
-00:02:51,620 --> 00:02:55,120
+00:03:04,810 --> 00:03:08,720
 Igneous rock forms when magma or lava cools.
 
 57
-00:02:55,170 --> 00:02:58,240
+00:03:08,770 --> 00:03:12,150
 Slow cooling makes big crystals.
 
 58
-00:02:58,290 --> 00:03:04,870
+00:03:12,200 --> 00:03:19,830
 Well done, shining star! Now practise lesson 3.1 on Camday.
