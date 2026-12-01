@@ -128652,278 +128652,10 @@
    "burned": true
   },
   "5.4": {
-   "src": "media/mv/sc3/5-4.mp4",
+   "src": "media/mv/sc3/5-4.mp4?v=6824475",
    "poster": "media/mv/sc3/5-4_poster.jpg",
    "srt": "media/mv/sc3/5-4.srt",
-   "dur": 126.32,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.32,
-     "I'm Kiko."
-    ],
-    [
-     2.99,
-     "Stage 3 Science."
-    ],
-    [
-     4.19,
-     "Lesson 5.4: Amazing magnets."
-    ],
-    [
-     7.09,
-     "Maya sticks her drawing on the fridge with a magnet."
-    ],
-    [
-     10.6,
-     "It holds tight!"
-    ],
-    [
-     12.17,
-     "How do magnets work?"
-    ],
-    [
-     13.54,
-     "Let's find out."
-    ],
-    [
-     15.13,
-     "Let's remember."
-    ],
-    [
-     16.11,
-     "A force is a push or a pull."
-    ],
-    [
-     18.5,
-     "Quick question."
-    ],
-    [
-     19.56,
-     "What force slows a rolling ball?"
-    ],
-    [
-     25.38,
-     "Friction!"
-    ],
-    [
-     27.07,
-     "Hold a magnet near a paper clip."
-    ],
-    [
-     29.24,
-     "Click!"
-    ],
-    [
-     29.64,
-     "The paper clip jumps onto the magnet."
-    ],
-    [
-     32.7,
-     "The magnet pulls the clip, without touching it."
-    ],
-    [
-     35.86,
-     "We say the magnet attracts it."
-    ],
-    [
-     38.43,
-     "Your turn."
-    ],
-    [
-     39.13,
-     "What does attract mean?"
-    ],
-    [
-     40.75,
-     "Pause the video and choose."
-    ],
-    [
-     44.04,
-     "Pull towards!"
-    ],
-    [
-     45.97,
-     "A magnet has two ends, called poles: the north pole, and the south pole."
-    ],
-    [
-     50.73,
-     "The poles pull the hardest!"
-    ],
-    [
-     53.07,
-     "Watch me put a north pole near a south pole."
-    ],
-    [
-     56.05,
-     "They snap together!"
-    ],
-    [
-     57.34,
-     "North and south attract."
-    ],
-    [
-     59.52,
-     "Let's think together."
-    ],
-    [
-     60.92,
-     "A magnet pulls a paper clip across the table, without touching it."
-    ],
-    [
-     65.31,
-     "Is that a push, or a pull?"
-    ],
-    [
-     67.04,
-     "Think with me."
-    ],
-    [
-     71.53,
-     "A pull!"
-    ],
-    [
-     72.02,
-     "The magnet attracts the clip."
-    ],
-    [
-     74.6,
-     "Your turn."
-    ],
-    [
-     75.28,
-     "What happens when two north poles meet?"
-    ],
-    [
-     77.93,
-     "What do you think?"
-    ],
-    [
-     79.16,
-     "Pause the video and choose."
-    ],
-    [
-     82.4,
-     "They push apart!"
-    ],
-    [
-     83.53,
-     "Two north poles repel."
-    ],
-    [
-     85.63,
-     "Sam said: magnets must touch things to pull them."
-    ],
-    [
-     88.93,
-     "Can you spot the mistake?"
-    ],
-    [
-     94.17,
-     "Magnets can pull from a distance, without touching!"
-    ],
-    [
-     98.26,
-     "A compass has a tiny magnet inside."
-    ],
-    [
-     100.59,
-     "It always points north, and helps sailors find their way."
-    ],
-    [
-     104.94,
-     "So Maya's magnet attracts the fridge door."
-    ],
-    [
-     107.76,
-     "That is why her drawing holds tight!"
-    ],
-    [
-     110.72,
-     "Let's remember."
-    ],
-    [
-     111.75,
-     "Magnets attract some things."
-    ],
-    [
-     113.66,
-     "A magnet has a north and a south pole."
-    ],
-    [
-     116.8,
-     "Different poles attract."
-    ],
-    [
-     118.55,
-     "Same poles repel."
-    ],
-    [
-     120.34,
-     "Well done, shining star! Now practise lesson 5.4 on Camday."
-    ]
-   ],
-   "times": {
-    "v54a": 42.99,
-    "v54b": 81.35
-   },
-   "chapters": [
-    [
-     6.84,
-     "Fridge magnets"
-    ],
-    [
-     14.88,
-     "Forces"
-    ],
-    [
-     26.82,
-     "Attract"
-    ],
-    [
-     45.72,
-     "Poles"
-    ],
-    [
-     52.82,
-     "Watch me"
-    ],
-    [
-     59.27,
-     "Together"
-    ],
-    [
-     74.35,
-     "Your turn"
-    ],
-    [
-     85.38,
-     "Spot the mistake"
-    ],
-    [
-     98.01,
-     "In real life"
-    ],
-    [
-     104.69,
-     "Back to the fridge"
-    ],
-    [
-     110.47,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "5.5": {
-   "src": "media/mv/sc3/5-5.mp4",
-   "poster": "media/mv/sc3/5-5_poster.jpg",
-   "srt": "media/mv/sc3/5-5.srt",
-   "dur": 124.28,
+   "dur": 125.28,
    "captions": [
     [
      0.6,
@@ -128938,11 +128670,283 @@
      "Stage 3 Science."
     ],
     [
-     4.2,
+     4.21,
+     "Lesson 5.4: Amazing magnets."
+    ],
+    [
+     7.11,
+     "Maya sticks her drawing on the fridge with a magnet."
+    ],
+    [
+     10.63,
+     "It holds tight!"
+    ],
+    [
+     12.2,
+     "How do magnets work?"
+    ],
+    [
+     13.53,
+     "Let's find out."
+    ],
+    [
+     15.08,
+     "Let's remember."
+    ],
+    [
+     16.05,
+     "A force is a push or a pull."
+    ],
+    [
+     18.4,
+     "Quick question."
+    ],
+    [
+     19.44,
+     "What force slows a rolling ball?"
+    ],
+    [
+     25.19,
+     "Friction!"
+    ],
+    [
+     26.85,
+     "Hold a magnet near a paper clip."
+    ],
+    [
+     29.02,
+     "Click!"
+    ],
+    [
+     29.43,
+     "The paper clip jumps onto the magnet."
+    ],
+    [
+     32.49,
+     "The magnet pulls the clip, without touching it."
+    ],
+    [
+     35.64,
+     "We say the magnet attracts it."
+    ],
+    [
+     38.2,
+     "Your turn."
+    ],
+    [
+     38.88,
+     "What does attract mean?"
+    ],
+    [
+     40.43,
+     "Pause the video and choose."
+    ],
+    [
+     43.66,
+     "Pull towards!"
+    ],
+    [
+     45.6,
+     "A magnet has two ends, called poles: the north pole, and the south pole."
+    ],
+    [
+     50.22,
+     "The poles pull the hardest!"
+    ],
+    [
+     52.51,
+     "Watch me put a north pole near a south pole."
+    ],
+    [
+     55.5,
+     "They snap together!"
+    ],
+    [
+     56.79,
+     "North and south attract."
+    ],
+    [
+     58.97,
+     "Let's think together."
+    ],
+    [
+     60.32,
+     "A magnet pulls a paper clip across the table, without touching it."
+    ],
+    [
+     64.59,
+     "Is that a push, or a pull?"
+    ],
+    [
+     66.26,
+     "Think with me."
+    ],
+    [
+     70.72,
+     "A pull!"
+    ],
+    [
+     71.2,
+     "The magnet attracts the clip."
+    ],
+    [
+     73.73,
+     "Your turn."
+    ],
+    [
+     74.41,
+     "What happens when two north poles meet?"
+    ],
+    [
+     77.07,
+     "What do you think?"
+    ],
+    [
+     78.3,
+     "Pause the video and choose."
+    ],
+    [
+     81.54,
+     "They push apart!"
+    ],
+    [
+     82.67,
+     "Two north poles repel."
+    ],
+    [
+     84.78,
+     "Sam said: magnets must touch things to pull them."
+    ],
+    [
+     88.1,
+     "Can you spot the mistake?"
+    ],
+    [
+     93.35,
+     "Magnets can pull from a distance, without touching!"
+    ],
+    [
+     97.4,
+     "A compass has a tiny magnet inside."
+    ],
+    [
+     99.76,
+     "It always points north, and helps sailors find their way."
+    ],
+    [
+     104.15,
+     "So Maya's magnet attracts the fridge door."
+    ],
+    [
+     106.87,
+     "That is why her drawing holds tight!"
+    ],
+    [
+     109.76,
+     "Let's remember."
+    ],
+    [
+     110.78,
+     "Magnets attract some things."
+    ],
+    [
+     112.67,
+     "A magnet has a north and a south pole."
+    ],
+    [
+     115.79,
+     "Different poles attract."
+    ],
+    [
+     117.52,
+     "Same poles repel."
+    ],
+    [
+     119.3,
+     "Well done, shining star! Now practise lesson 5.4 on Camday."
+    ]
+   ],
+   "times": {
+    "v54a": 42.61,
+    "v54b": 80.49
+   },
+   "chapters": [
+    [
+     6.86,
+     "Fridge magnets"
+    ],
+    [
+     11.95,
+     "Why?"
+    ],
+    [
+     14.83,
+     "Forces"
+    ],
+    [
+     26.6,
+     "Attract"
+    ],
+    [
+     45.35,
+     "Poles"
+    ],
+    [
+     52.26,
+     "Watch me"
+    ],
+    [
+     58.72,
+     "Together"
+    ],
+    [
+     73.48,
+     "Your turn"
+    ],
+    [
+     84.53,
+     "Spot the mistake"
+    ],
+    [
+     97.15,
+     "In real life"
+    ],
+    [
+     103.9,
+     "Back to the fridge"
+    ],
+    [
+     109.51,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.5": {
+   "src": "media/mv/sc3/5-5.mp4?v=7016306",
+   "poster": "media/mv/sc3/5-5_poster.jpg",
+   "srt": "media/mv/sc3/5-5.srt",
+   "dur": 123.88,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.35,
+     "I'm Kiko."
+    ],
+    [
+     3.03,
+     "Stage 3 Science."
+    ],
+    [
+     4.24,
      "Lesson 5.5: Magnetic materials."
     ],
     [
-     7.33,
+     7.4,
      "Zayd takes a magnet round the kitchen."
     ],
     [
@@ -128950,241 +128954,245 @@
      "Will it stick to everything?"
     ],
     [
-     12.36,
+     12.32,
      "Let's test it!"
     ],
     [
-     14.12,
+     14.07,
      "Let's remember."
     ],
     [
-     15.15,
+     15.03,
      "A magnet attracts some things."
     ],
     [
-     17.21,
+     16.95,
      "That means it pulls them towards it."
     ],
     [
-     20.23,
+     19.8,
      "Quick question."
     ],
     [
-     21.28,
+     20.84,
      "Two north poles meet."
     ],
     [
-     22.75,
+     22.3,
      "Attract, or repel?"
     ],
     [
-     27.57,
+     27.09,
      "Repel!"
     ],
     [
-     29.23,
+     28.64,
      "Try a steel spoon."
     ],
     [
-     30.47,
+     29.86,
      "It sticks!"
     ],
     [
-     31.16,
+     30.54,
      "Try a teddy."
     ],
     [
-     31.98,
+     31.35,
      "It does not stick."
     ],
     [
-     33.76,
+     33.12,
      "Things that stick to a magnet are magnetic."
     ],
     [
-     36.66,
+     36.01,
      "Iron is magnetic."
     ],
     [
-     37.81,
+     37.15,
      "Steel is made from iron, so steel is magnetic too."
     ],
     [
-     41.73,
+     41.05,
      "Your turn."
     ],
     [
-     42.4,
+     41.71,
      "Which one will stick to a magnet?"
     ],
     [
-     44.62,
+     43.9,
      "A steel nail, a plastic bottle, or a wooden block?"
     ],
     [
-     47.98,
+     47.22,
      "Pause the video and choose."
     ],
     [
-     51.19,
+     50.41,
      "The steel nail!"
     ],
     [
-     53.31,
+     52.4,
      "Wood, plastic, paper, glass and rubber do not stick."
     ],
     [
-     56.79,
+     55.91,
      "They are not magnetic."
     ],
     [
-     58.82,
+     57.95,
      "Watch me test two cans."
     ],
     [
-     60.37,
+     59.5,
      "A steel food can sticks!"
     ],
     [
-     61.99,
+     61.13,
      "A shiny drink can does not."
     ],
     [
-     63.82,
+     62.95,
      "It is made of aluminium."
     ],
     [
-     65.99,
+     65.13,
      "Let's think together."
     ],
     [
-     67.4,
+     66.5,
      "A gold ring is a metal."
     ],
     [
-     68.95,
+     68.01,
      "Will it stick to a magnet?"
     ],
     [
-     70.69,
+     69.71,
      "Think with me."
     ],
     [
-     75.18,
+     74.18,
      "No!"
     ],
     [
-     75.41,
+     74.41,
      "Gold is not magnetic."
     ],
     [
-     77.54,
+     76.56,
      "Your turn."
     ],
     [
-     78.24,
+     77.26,
      "Are all metals magnetic?"
     ],
     [
-     79.92,
+     78.93,
      "Pause the video and choose."
     ],
     [
-     83.21,
+     82.22,
      "No!"
     ],
     [
-     83.41,
+     82.43,
      "Only some metals, like iron and steel."
     ],
     [
-     86.55,
+     85.6,
      "Sam said: it's shiny, so it must be magnetic!"
     ],
     [
-     89.52,
+     88.56,
      "Can you spot the mistake?"
     ],
     [
-     94.71,
+     93.76,
      "Shiny does not mean magnetic."
     ],
     [
-     96.69,
+     95.75,
      "Test it with a magnet to find out!"
     ],
     [
-     99.57,
+     98.63,
      "Recycling centres use giant magnets to pull steel cans out of the rubbish!"
     ],
     [
-     104.68,
+     104.29,
      "So Zayd's magnet stuck to steel things, but not to wood, plastic or the drink can!"
     ],
     [
-     110.54,
+     110.23,
      "Let's remember."
     ],
     [
-     111.52,
+     111.25,
      "Iron and steel are magnetic."
     ],
     [
-     113.89,
+     113.72,
      "Most other materials, and most metals, are not magnetic."
     ],
     [
-     118.26,
+     118.02,
      "Well done, shining star! Now practise lesson 5.5 on Camday."
     ]
    ],
    "times": {
-    "v55a": 50.14,
-    "v55b": 82.16
+    "v55a": 49.36,
+    "v55b": 81.17
    },
    "chapters": [
     [
-     7.08,
+     7.14,
      "Magnet hunt"
     ],
     [
-     13.87,
+     12.06,
+     "Why?"
+    ],
+    [
+     13.82,
      "Magnets"
     ],
     [
-     28.98,
+     28.39,
      "Magnetic materials"
     ],
     [
-     53.06,
+     52.15,
      "Not magnetic"
     ],
     [
-     58.57,
+     57.7,
      "Watch me"
     ],
     [
-     65.74,
+     64.88,
      "Together"
     ],
     [
-     77.29,
+     76.31,
      "Your turn"
     ],
     [
-     86.3,
+     85.35,
      "Spot the mistake"
     ],
     [
-     99.32,
+     98.39,
      "In real life"
     ],
     [
-     104.43,
+     104.04,
      "Back to the kitchen"
     ],
     [
-     110.29,
+     109.97,
      "Remember"
     ]
    ],
@@ -129192,7 +129200,7 @@
    "burned": true
   },
   "6.1": {
-   "src": "media/mv/sc3/6-1.mp4",
+   "src": "media/mv/sc3/6-1.mp4?v=7522106",
    "poster": "media/mv/sc3/6-1_poster.jpg",
    "srt": "media/mv/sc3/6-1.srt",
    "dur": 125.32,
@@ -129202,19 +129210,19 @@
      "You are a shining star!"
     ],
     [
-     2.27,
+     2.26,
      "I'm Kiko."
     ],
     [
-     2.92,
+     2.91,
      "Stage 3 Science."
     ],
     [
-     4.08,
+     4.07,
      "Lesson 6.1: The Earth, the Sun and the Moon."
     ],
     [
-     8.07,
+     8.05,
      "Three, two, one, blast off!"
     ],
     [
@@ -129222,163 +129230,163 @@
      "Our rocket zooms up into space."
     ],
     [
-     11.92,
+     11.93,
      "Look back at the Earth!"
     ],
     [
-     14.0,
+     14.01,
      "What shape is it?"
     ],
     [
-     15.15,
+     15.16,
      "Let's find out."
     ],
     [
-     16.71,
+     16.72,
      "Let's remember."
     ],
     [
-     17.68,
+     17.71,
      "The Sun gives us light in the day."
     ],
     [
-     20.41,
+     20.51,
      "Quick question."
     ],
     [
-     21.4,
+     21.53,
      "Is the Sun a star?"
     ],
     [
-     26.14,
+     26.3,
      "Yes!"
     ],
     [
-     27.57,
+     27.81,
      "From space, the Earth is round, like a ball."
     ],
     [
-     30.46,
-     "A ball shape is called a sphere."
+     31.22,
+     "The Sun is round too, a giant ball of very hot gas."
     ],
     [
-     33.1,
-     "The Sun is a sphere too, a giant ball of very hot gas."
+     34.51,
+     "And the Moon is round."
     ],
     [
-     36.59,
-     "And the Moon is a sphere."
-    ],
-    [
-     38.75,
+     36.48,
      "Your turn."
     ],
     [
-     39.44,
+     37.17,
      "What shape is the Earth?"
     ],
     [
-     41.09,
+     38.82,
      "Pause the video and choose."
     ],
     [
-     44.35,
+     42.08,
      "A sphere, like a ball!"
     ],
     [
-     46.48,
+     43.52,
+     "A ball shape is called a sphere."
+    ],
+    [
+     46.18,
      "The Moon is the smallest of the three."
     ],
     [
-     49.01,
+     48.72,
      "The Earth is bigger than the Moon."
     ],
     [
-     51.83,
+     51.55,
      "Things in the sky can look small, because they are very, very far away."
     ],
     [
-     56.81,
+     56.67,
      "Watch me hold a football close to my eye, and look at a far-away house."
     ],
     [
-     61.56,
+     61.41,
      "The football looks bigger!"
     ],
     [
-     63.3,
+     63.14,
      "Far things look small."
     ],
     [
-     65.33,
+     65.16,
      "Let's think together."
     ],
     [
-     66.73,
+     66.57,
      "Which is bigger: the Earth, or the Moon?"
     ],
     [
-     69.4,
+     69.26,
      "Think with me."
     ],
     [
-     73.89,
+     73.75,
      "The Earth!"
     ],
     [
-     75.26,
+     75.53,
      "Your turn."
     ],
     [
-     75.93,
+     76.19,
      "Which is the biggest: the Moon, the Earth, or the Sun?"
     ],
     [
-     79.52,
+     79.79,
      "Pause the video and choose."
     ],
     [
-     82.71,
+     82.98,
      "The Sun!"
     ],
     [
-     83.44,
+     83.71,
      "It is huge."
     ],
     [
-     84.99,
+     85.25,
      "Sam said: the Earth is flat, like a pancake."
     ],
     [
-     87.91,
+     88.16,
      "Can you spot the mistake?"
     ],
     [
-     93.13,
+     93.36,
      "Photos from space show the Earth is a sphere, round like a ball!"
     ],
     [
-     97.89,
+     98.0,
      "Astronauts on the space station see the round Earth every day."
     ],
     [
-     102.17,
+     102.07,
      "They see sixteen sunrises a day!"
     ],
     [
-     104.92,
+     104.73,
      "So from our rocket we can see it: the Earth is a sphere, just like the Sun and the Moon!"
     ],
     [
-     111.19,
+     110.93,
      "Let's remember."
     ],
     [
-     112.16,
+     111.95,
      "The Earth, the Sun and the Moon are spheres."
     ],
     [
-     115.53,
+     115.51,
      "The Sun is the biggest."
     ],
     [
@@ -129386,57 +129394,61 @@
      "The Moon is the smallest."
     ],
     [
-     119.32,
+     119.34,
      "Well done, shining star! Now practise lesson 6.1 on Camday."
     ]
    ],
    "times": {
-    "v61a": 43.3,
-    "v61b": 81.66
+    "v61a": 41.03,
+    "v61b": 81.93
    },
    "chapters": [
     [
-     7.82,
+     7.8,
      "Blast off!"
     ],
     [
-     16.46,
+     13.76,
+     "Why?"
+    ],
+    [
+     16.47,
      "Day and night"
     ],
     [
-     27.32,
+     27.56,
      "Spheres"
     ],
     [
-     46.23,
+     45.93,
      "Sizes"
     ],
     [
-     56.55,
+     56.42,
      "Watch me"
     ],
     [
-     65.08,
+     64.91,
      "Together"
     ],
     [
-     75.02,
+     75.28,
      "Your turn"
     ],
     [
-     84.74,
+     85.0,
      "Spot the mistake"
     ],
     [
-     97.64,
+     97.75,
      "In real life"
     ],
     [
-     104.67,
+     104.47,
      "Back to the rocket"
     ],
     [
-     110.94,
+     110.68,
      "Remember"
     ]
    ],
@@ -129444,10 +129456,10 @@
    "burned": true
   },
   "6.2": {
-   "src": "media/mv/sc3/6-2.mp4",
+   "src": "media/mv/sc3/6-2.mp4?v=7253113",
    "poster": "media/mv/sc3/6-2_poster.jpg",
    "srt": "media/mv/sc3/6-2.srt",
-   "dur": 125.32,
+   "dur": 126.28,
    "captions": [
     [
      0.6,
@@ -129466,237 +129478,241 @@
      "Lesson 6.2: The Moon."
     ],
     [
-     6.62,
+     6.61,
      "Every night for a month, Nadia looks at the Moon from her window."
     ],
     [
-     10.89,
+     10.93,
      "It travels across the sky!"
     ],
     [
-     13.15,
+     13.2,
      "What is the Moon doing?"
     ],
     [
-     14.68,
+     14.74,
      "Let's find out."
     ],
     [
-     16.23,
+     16.3,
      "Let's remember."
     ],
     [
-     17.17,
+     17.28,
      "The Moon is a sphere, and it is smaller than the Earth."
     ],
     [
-     21.14,
+     21.44,
      "Quick question."
     ],
     [
-     22.19,
+     22.43,
      "What shape is the Moon?"
     ],
     [
-     27.33,
+     27.51,
      "A sphere!"
     ],
     [
-     29.12,
+     29.31,
      "The Moon travels round and round the Earth."
     ],
     [
-     31.92,
+     32.12,
      "We say the Moon orbits the Earth."
     ],
     [
-     34.62,
+     34.82,
      "One trip round the Earth takes about one month."
     ],
     [
-     38.13,
+     38.53,
      "Your turn."
     ],
     [
-     38.8,
+     39.22,
      "What does the Moon travel around?"
     ],
     [
-     41.01,
+     41.51,
      "Pause the video and choose."
     ],
     [
-     44.21,
+     44.79,
      "The Earth!"
     ],
     [
-     45.66,
+     46.27,
      "The Moon is covered in grey rocks and dust."
     ],
     [
-     48.52,
+     49.16,
      "It has big round holes, called craters."
     ],
     [
-     51.13,
+     51.78,
      "There is no air and no water."
     ],
     [
-     53.06,
+     53.72,
      "Nothing lives there."
     ],
     [
-     54.95,
+     55.62,
      "Watch me make craters."
     ],
     [
-     56.44,
+     57.12,
      "I drop pebbles into a tray of flour."
     ],
     [
-     58.89,
+     59.57,
      "Plop!"
     ],
     [
-     59.23,
+     59.91,
      "Round holes, just like the craters made by rocks hitting the Moon."
     ],
     [
-     64.27,
+     64.95,
      "Let's think together."
     ],
     [
-     65.71,
+     66.38,
      "Astronauts left footprints on the Moon long ago."
     ],
     [
-     69.01,
+     69.66,
      "There is no wind there."
     ],
     [
-     70.59,
+     71.23,
      "Are the footprints still there?"
     ],
     [
-     72.72,
+     73.34,
      "Think with me."
     ],
     [
-     77.23,
+     77.85,
      "Yes!"
     ],
     [
-     77.51,
+     78.12,
      "No wind blows them away."
     ],
     [
-     79.76,
+     80.29,
      "Your turn."
     ],
     [
-     80.44,
+     80.97,
      "Does the Moon make its own light?"
     ],
     [
-     82.7,
+     83.22,
      "Pause the video and choose."
     ],
     [
-     85.94,
+     86.47,
      "No!"
     ],
     [
-     86.15,
+     86.68,
      "It reflects light from the Sun."
     ],
     [
-     88.89,
+     89.39,
      "Sam said: the Moon goes round the Earth once every day."
     ],
     [
-     92.52,
+     93.05,
      "Can you spot the mistake?"
     ],
     [
-     97.72,
+     98.26,
      "One trip round the Earth takes about a month!"
     ],
     [
-     101.02,
+     101.59,
      "Astronauts wore space suits on the Moon, so they could breathe."
     ],
     [
-     105.14,
+     106.14,
      "So Nadia watched the Moon orbiting the Earth."
     ],
     [
-     108.15,
+     109.22,
      "One trip took about a month!"
     ],
     [
-     110.57,
+     111.68,
      "Let's remember."
     ],
     [
-     111.56,
+     112.65,
      "The Moon orbits the Earth, about once a month."
     ],
     [
-     115.14,
+     116.15,
      "It has craters, no air, and reflects light from the Sun."
     ],
     [
-     119.31,
+     120.4,
      "Well done, shining star! Now practise lesson 6.2 on Camday."
     ]
    ],
    "times": {
-    "v62a": 43.16,
-    "v62b": 84.89
+    "v62a": 43.74,
+    "v62b": 85.42
    },
    "chapters": [
     [
-     6.37,
+     6.36,
      "Moon watch"
     ],
     [
-     15.98,
+     12.95,
+     "Why?"
+    ],
+    [
+     16.05,
      "Spheres"
     ],
     [
-     28.87,
+     29.07,
      "The Moon's orbit"
     ],
     [
-     45.41,
+     46.02,
      "What the Moon is like"
     ],
     [
-     54.7,
+     55.37,
      "Watch me"
     ],
     [
-     64.02,
+     64.7,
      "Together"
     ],
     [
-     79.51,
+     80.04,
      "Your turn"
     ],
     [
-     88.64,
+     89.14,
      "Spot the mistake"
     ],
     [
-     100.77,
+     101.34,
      "In real life"
     ],
     [
-     104.89,
+     105.89,
      "Back to Nadia"
     ],
     [
-     110.32,
+     111.43,
      "Remember"
     ]
    ],
@@ -129704,81 +129720,81 @@
    "burned": true
   },
   "6.3": {
-   "src": "media/mv/sc3/6-3.mp4",
+   "src": "media/mv/sc3/6-3.mp4?v=8023357",
    "poster": "media/mv/sc3/6-3_poster.jpg",
    "srt": "media/mv/sc3/6-3.srt",
-   "dur": 133.0,
+   "dur": 132.8,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.31,
+     2.29,
      "I'm Kiko."
     ],
     [
-     2.97,
+     2.96,
      "Stage 3 Science."
     ],
     [
-     4.16,
+     4.13,
      "Lesson 6.3: Phases of the Moon."
     ],
     [
-     7.26,
+     7.21,
      "One night, Leo sees a big, round Moon."
     ],
     [
-     9.75,
+     9.7,
      "A week later, it is half a circle."
     ],
     [
-     11.97,
+     11.92,
      "Later, just a thin slice!"
     ],
     [
-     14.16,
+     14.1,
      "Is the Moon really changing shape?"
     ],
     [
-     16.43,
+     16.36,
      "Let's find out."
     ],
     [
-     17.97,
+     17.9,
      "Let's remember."
     ],
     [
-     18.98,
+     18.93,
      "The Moon orbits the Earth."
     ],
     [
-     20.73,
+     20.71,
      "It reflects light from the Sun."
     ],
     [
-     23.36,
+     23.38,
      "Quick question."
     ],
     [
-     24.35,
+     24.42,
      "How long does one orbit take?"
     ],
     [
-     29.82,
+     29.99,
      "About a month!"
     ],
     [
-     31.88,
+     31.87,
      "The Moon is always a round ball."
     ],
     [
-     33.97,
+     33.95,
      "The Sun always lights up half of it."
     ],
     [
-     36.87,
+     36.84,
      "As the Moon goes round the Earth, we see different amounts of the bright half."
     ],
     [
@@ -129786,189 +129802,193 @@
      "These shapes are the phases of the Moon."
     ],
     [
-     44.35,
+     44.36,
      "Your turn."
     ],
     [
-     45.04,
+     45.06,
      "Does the Moon really change shape?"
     ],
     [
-     47.38,
+     47.43,
      "Pause the video and choose."
     ],
     [
-     50.64,
+     50.71,
      "No!"
     ],
     [
-     50.84,
+     50.91,
      "We just see different amounts of its lit half."
     ],
     [
-     54.47,
+     54.6,
      "A new moon: we cannot see it at all!"
     ],
     [
-     56.83,
+     56.86,
      "A crescent moon: a thin slice, like a banana."
     ],
     [
-     59.76,
+     59.69,
      "And a half moon."
     ],
     [
-     61.36,
+     61.25,
      "Watch me draw the Moon for a week."
     ],
     [
-     63.58,
+     63.47,
      "Each night, a little more is lit."
     ],
     [
-     65.73,
+     65.63,
      "It grows from a crescent to a half!"
     ],
     [
-     68.56,
+     68.47,
      "Let's think together."
     ],
     [
-     69.98,
+     69.89,
      "We cannot see the Moon at all tonight."
     ],
     [
-     72.56,
+     72.47,
      "Which phase is it?"
     ],
     [
-     73.77,
+     73.69,
      "Think with me."
     ],
     [
-     78.27,
+     78.18,
      "A new moon!"
     ],
     [
-     80.21,
+     80.14,
      "Your turn."
     ],
     [
-     80.87,
+     80.79,
      "What do we call the Moon when it is a big, bright circle?"
     ],
     [
-     84.63,
+     84.53,
      "Pause the video and choose."
     ],
     [
-     87.82,
+     87.7,
      "A full moon!"
     ],
     [
-     89.6,
+     89.53,
      "Sam said: something bites the Moon, and makes it smaller."
     ],
     [
-     93.41,
+     93.35,
      "Can you spot the mistake?"
     ],
     [
-     98.63,
+     98.57,
      "Nothing bites it!"
     ],
     [
-     99.76,
+     99.72,
      "The Moon stays round."
     ],
     [
-     101.17,
+     101.14,
      "We just see more or less of its lit half."
     ],
     [
-     104.45,
+     104.47,
      "Long ago, people used the Moon's phases as a calendar."
     ],
     [
-     107.87,
+     108.08,
      "A month is about one Moon cycle!"
     ],
     [
-     110.45,
+     110.77,
      "So Leo's Moon did not change shape."
     ],
     [
-     112.76,
+     113.02,
      "He saw different amounts of the lit half: full, half, then a crescent!"
     ],
     [
-     117.94,
+     118.08,
      "Let's remember."
     ],
     [
-     118.96,
+     119.03,
      "The Moon is always round."
     ],
     [
-     120.65,
+     120.6,
      "The Sun lights half of it."
     ],
     [
-     122.96,
+     122.78,
      "New, crescent, half and full are phases of the Moon."
     ],
     [
-     127.0,
+     126.77,
      "Well done, shining star! Now practise lesson 6.3 on Camday."
     ]
    ],
    "times": {
-    "v63a": 49.59,
-    "v63b": 86.77
+    "v63a": 49.66,
+    "v63b": 86.65
    },
    "chapters": [
     [
-     7.01,
+     6.96,
      "A changing Moon"
     ],
     [
-     17.72,
+     13.85,
+     "Why?"
+    ],
+    [
+     17.66,
      "The Moon"
     ],
     [
-     31.63,
+     31.62,
      "Half lit"
     ],
     [
-     54.23,
+     54.35,
      "Naming the phases"
     ],
     [
-     61.11,
+     61.0,
      "Watch me"
     ],
     [
-     68.31,
+     68.22,
      "Together"
     ],
     [
-     79.97,
+     79.89,
      "Your turn"
     ],
     [
-     89.35,
+     89.28,
      "Spot the mistake"
     ],
     [
-     104.2,
+     104.22,
      "In real life"
     ],
     [
-     110.2,
+     110.52,
      "Back to Leo"
     ],
     [
-     117.69,
+     117.83,
      "Remember"
     ]
    ],
