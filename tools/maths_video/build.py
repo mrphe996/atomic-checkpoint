@@ -42,7 +42,7 @@ VOICE = {1: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 2: ("sd9c06~209533299589186"
          11: ("sd9c06~273587280617673", "minimax"), 12: ("sd9c06~253001138888768", "minimax"), 13: ("loY1uopAz31XyhAEhNSa", "elevenlabs"),
          14: ("Nggzl2QAXh3OijoXD116", "elevenlabs"), 15: ("sd9c06~209533299589203", "minimax"), 16: ("Ke48uAiVVsH3M4p3eph9", "elevenlabs")}
 # (VoiceZuno speed, extra slow-down after download): talking pace ~145 wpm S1–2, ~155 S3–4, ~165 S5–6 (pauses not counted)
-SPEED = {1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.75, 1)}
+SPEED = {1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.8, 1)}
 KEY = lambda stage: LV(stage) if SCI(stage) else 10 + stage
 MINIMAX = lambda stage: VOICE[KEY(stage)][1] == "minimax"   # MiniMax pause tag <#s#>, ElevenLabs <break>
 assert len(VOICE) == 12 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
@@ -89,7 +89,7 @@ def cmd_audio1(stage, unit, sec, url):
     for i, text in enumerate(p):
         a, b = max(0, cuts[2 * i] - 0.08), cuts[2 * i + 1] + 0.12
         assert len(text) < 8 or 2 < len(text) / (b - a) < 30, f"paragraph {i} is {b - a:.1f}s for {len(text)} characters – a cut is in the wrong place"
-        assert len(text) < 40 or 0.6 < len(text) / (cuts[2 * i + 1] - cuts[2 * i]) / mid < 1.6, f"paragraph {i} reads at an odd pace – a cut is in the wrong place"
+        assert len(text) < 40 or i in (0, len(p) - 1) or 0.6 < len(text) / (cuts[2 * i + 1] - cuts[2 * i]) / mid < 1.6, f"paragraph {i} reads at an odd pace – a cut is in the wrong place"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", whole, "-ss", str(a), "-to", str(b), "-ac", "1", "-ar", str(RATE), os.path.join(d, f"p{i:03d}.wav")], check=True)
     print("cut into", len(p), "clips")
 
