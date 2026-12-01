@@ -44,12 +44,13 @@ VOICE = {1: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 2: ("sd9c06~209533299589186"
          4: ("ocZQ262SsZb9RIxcQBOj", "elevenlabs"), 5: ("2PcKQDwPdAJsnWVOpEhO", "elevenlabs"), 6: ("sd9c06~299389034430530", "minimax"),
          11: ("sd9c06~273587280617673", "minimax"), 12: ("sd9c06~253001138888768", "minimax"), 13: ("loY1uopAz31XyhAEhNSa", "elevenlabs"),
          14: ("Nggzl2QAXh3OijoXD116", "elevenlabs"), 15: ("sd9c06~209533299589203", "minimax"), 16: ("Ke48uAiVVsH3M4p3eph9", "elevenlabs"),
-         26: ("CqSwFbfWKBt9DQkSW9UV", "elevenlabs")}   # Bao (English S6): Belle B, matched to web/media/isles/s26 by pitch and timbre
+         22: ("zGN2dRkG44sMvYH8xg0Y", "elevenlabs"), 23: ("CqSwFbfWKBt9DQkSW9UV", "elevenlabs"), 24: ("H8BjWxFjrzNszTO74noq", "elevenlabs"),
+         25: ("tapn1QwocNXk3viVSowa", "elevenlabs"), 26: ("CqSwFbfWKBt9DQkSW9UV", "elevenlabs")}   # English guides matched to web/media/isles/s22-s26 by pitch and timbre (/tmp/q/vmatch.py): Wally Panda Montana, Hop + Bao Belle B, Mango Myriam, Comet Sparkles
 # (VoiceZuno speed, extra slow-down after download): talking pace ~145 wpm S1–2, ~155 S3–4, ~165 S5–6 (pauses not counted)
 SPEED = {1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.8, 1)}
 KEY = lambda stage: CKEY(stage) if ESL(stage) else LV(stage) if SCI(stage) else 10 + stage
 MINIMAX = lambda stage: VOICE[KEY(stage)][1] == "minimax"   # MiniMax pause tag <#s#>, ElevenLabs <break>
-assert len(VOICE) == 13 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
+assert len(VOICE) == 17 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
 
 
 def paragraphs(stage, unit, sec):

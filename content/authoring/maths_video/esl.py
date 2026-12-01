@@ -9,10 +9,9 @@ from maths_video.prim import *
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "content", "authoring", "esl"))
-# The voice of each stage = the Maths/Science guide voice of the same stage (user rule, 1 Dec); younger learners hear it slower.
-VOICE = {1: ("minimax", "sd9c06~273587280617673", 0.85), 2: ("minimax", "sd9c06~253001138888768", 0.9),
-         3: ("elevenlabs", "loY1uopAz31XyhAEhNSa", 0.95), 4: ("elevenlabs", "cgSgspJ2msm6clMCkdW9", 0.95),
-         5: ("minimax", "sd9c06~209533299589215", 1.0), 6: ("elevenlabs", "CqSwFbfWKBt9DQkSW9UV", 1.2)}   # (provider, voice id, speed); S6 = Bao's island voice (Belle B, matched to web/media/isles/s26 by pitch and timbre)
+# The voice of each stage = its English island guide (user rule, 1 Dec); younger learners hear it slower.
+VOICE = {2: ("elevenlabs", "zGN2dRkG44sMvYH8xg0Y", 0.95), 3: ("elevenlabs", "CqSwFbfWKBt9DQkSW9UV", 1.0), 4: ("elevenlabs", "H8BjWxFjrzNszTO74noq", 1.05),
+         5: ("elevenlabs", "tapn1QwocNXk3viVSowa", 1.1), 6: ("elevenlabs", "CqSwFbfWKBt9DQkSW9UV", 1.2)}   # (provider, voice id, speed): each stage's English island guide (matched to web/media/isles/s2N by pitch and timbre), slower for younger learners
 X, W = 100, 880          # text column: clear of the guide (x > 1000, y > 540) and the caption bar (y > 600)
 TOP, BOTTOM = 190, 560
 FRIEND = ["Noor", "Leo"]
@@ -150,7 +149,10 @@ def speak(t):
 
 
 def videos(stage, unit, skip=()):
+    import ekit
     mod = importlib.import_module(f"stage{stage}")
-    V = {L["id"]: lesson_video(stage, unit, L) for L in mod.UNITS[unit - 1][3] if L["id"] not in skip}
+    ls = [L for x in mod.UNITS[unit - 1][3:] for L in (ekit.parse(x) if isinstance(x, str) else x)]   # Stages 2-5 keep lesson text unparsed
+    for L in ls: ekit.extend(stage, L)
+    V = {L["id"]: lesson_video(stage, unit, L) for L in ls if L["id"] not in skip}
     for st in (st for v in V.values() for sc in v for st in sc["steps"]): st["say"] = speak(st["say"])
     return V
