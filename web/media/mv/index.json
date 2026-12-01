@@ -178794,7 +178794,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "1.2": {
@@ -179126,7 +179126,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "2.1": {
@@ -179434,7 +179434,2719 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
+   "burned": true
+  },
+  "3.1": {
+   "src": "media/mv/e5/3-1.mp4?v=8313378",
+   "poster": "media/mv/e5/3-1_poster.jpg",
+   "srt": "media/mv/e5/3-1.srt",
+   "dur": 167.56,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.57,
+     "I'm Comet."
+    ],
+    [
+     3.43,
+     "Stage 5 English."
+    ],
+    [
+     4.81,
+     "Lesson 3.1: When the city wakes up."
+    ],
+    [
+     8.61,
+     "At dawn the city stretches and yawns."
+    ],
+    [
+     11.42,
+     "Personification: describing a thing as if it were a person."
+    ],
+    [
+     15.44,
+     "Stretch: make your body long to wake it up."
+    ],
+    [
+     18.92,
+     "Yawn: open your mouth wide when you are tired."
+    ],
+    [
+     22.44,
+     "Hum: make a low, steady sound."
+    ],
+    [
+     25.29,
+     "Rush: move or do something very quickly."
+    ],
+    [
+     27.87,
+     "Dawn: the time when the sun comes up."
+    ],
+    [
+     30.8,
+     "Quick check."
+    ],
+    [
+     31.71,
+     "Pause the video and choose."
+    ],
+    [
+     35.16,
+     "Personification!"
+    ],
+    [
+     36.21,
+     "Personification means describing a thing as if it were a person."
+    ],
+    [
+     40.96,
+     "‘The sun smiled’ is personification."
+    ],
+    [
+     44.05,
+     "The city stretches and wakes up."
+    ],
+    [
+     46.54,
+     "The sleepy shop yawned and opened its doors."
+    ],
+    [
+     49.79,
+     "The fridge hums all night."
+    ],
+    [
+     52.06,
+     "People rush to catch the bus."
+    ],
+    [
+     54.37,
+     "At dawn, the sky turns pink."
+    ],
+    [
+     57.1,
+     "Your turn."
+    ],
+    [
+     57.74,
+     "Pause the video and write your own sentence with hum."
+    ],
+    [
+     65.68,
+     "Here is one example."
+    ],
+    [
+     66.95,
+     "The fridge hums all night."
+    ],
+    [
+     69.14,
+     "Now write a question with hum."
+    ],
+    [
+     71.05,
+     "Pause the video."
+    ],
+    [
+     76.62,
+     "For example: What hums in your house?"
+    ],
+    [
+     79.76,
+     "The streetlights blink their sleepy eyes."
+    ],
+    [
+     82.68,
+     "Personification gives human actions or feelings to things that are not human."
+    ],
+    [
+     88.06,
+     "To find personification, look for a thing doing a person's action, like the wind sang or the house slept."
+    ],
+    [
+     94.95,
+     "For example: The wind whispered through the trees."
+    ],
+    [
+     98.4,
+     "The old car coughed and stopped."
+    ],
+    [
+     100.91,
+     "Let's try together."
+    ],
+    [
+     102.24,
+     "The sun blank over the hills."
+    ],
+    [
+     104.26,
+     "(a human action)."
+    ],
+    [
+     109.0,
+     "Smiled!"
+    ],
+    [
+     109.6,
+     "The sun smiled over the hills."
+    ],
+    [
+     112.17,
+     "(a human action)."
+    ],
+    [
+     114.17,
+     "And this one."
+    ],
+    [
+     115.34,
+     "The wind blank my name."
+    ],
+    [
+     117.41,
+     "(a human action)."
+    ],
+    [
+     122.48,
+     "Called!"
+    ],
+    [
+     122.99,
+     "The wind called my name."
+    ],
+    [
+     124.74,
+     "(a human action)."
+    ],
+    [
+     126.53,
+     "Leo writes: The tired old bus went up the hill."
+    ],
+    [
+     129.82,
+     "(a human action) Can you spot the mistake?"
+    ],
+    [
+     136.3,
+     "We need groaned."
+    ],
+    [
+     137.4,
+     "The tired old bus groaned up the hill."
+    ],
+    [
+     140.01,
+     "(a human action)."
+    ],
+    [
+     141.73,
+     "Now think about City morning."
+    ],
+    [
+     143.72,
+     "Pause the video and choose."
+    ],
+    [
+     146.97,
+     "At dawn!"
+    ],
+    [
+     147.54,
+     "At dawn the city stretches and yawns."
+    ],
+    [
+     150.72,
+     "Let's remember."
+    ],
+    [
+     151.7,
+     "Personification gives human actions or feelings to things that are not human."
+    ],
+    [
+     157.3,
+     "For example: The wind whispered through the trees."
+    ],
+    [
+     161.13,
+     "Well done, shining star! Now practise lesson 3.1 on Camday."
+    ]
+   ],
+   "times": {
+    "3.1-k1": 34.11,
+    "3.1-k2": 145.92
+   },
+   "chapters": [
+    [
+     8.36,
+     "City morning"
+    ],
+    [
+     11.17,
+     "New words"
+    ],
+    [
+     25.04,
+     "More new words"
+    ],
+    [
+     30.55,
+     "Quick check"
+    ],
+    [
+     40.71,
+     "Words in action"
+    ],
+    [
+     46.29,
+     "Words in action"
+    ],
+    [
+     51.8,
+     "Words in action"
+    ],
+    [
+     56.85,
+     "Your turn to write"
+    ],
+    [
+     79.51,
+     "Read along: City morning"
+    ],
+    [
+     82.43,
+     "Personification"
+    ],
+    [
+     100.67,
+     "Together"
+    ],
+    [
+     126.28,
+     "Spot the mistake"
+    ],
+    [
+     141.48,
+     "Your turn"
+    ],
+    [
+     150.47,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "2.2": {
+   "src": "media/mv/e5/2-2.mp4?v=8298166",
+   "poster": "media/mv/e5/2-2_poster.jpg",
+   "srt": "media/mv/e5/2-2.srt",
+   "dur": 170.2,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.69,
+     "I'm Comet."
+    ],
+    [
+     3.59,
+     "Stage 5 English."
+    ],
+    [
+     5.05,
+     "Lesson 2.2: How does it work?"
+    ],
+    [
+     8.48,
+     "Every day, millions of plastic bottles are used around the world."
+    ],
+    [
+     12.29,
+     "Here is how many of them are recycled."
+    ],
+    [
+     15.08,
+     "Explain: make something clear so people understand."
+    ],
+    [
+     18.73,
+     "Process: a series of steps to make something happen."
+    ],
+    [
+     23.01,
+     "Material: what something is made of."
+    ],
+    [
+     25.28,
+     "Recycle: use something again to make something new."
+    ],
+    [
+     29.04,
+     "Factory: a building where things are made by machines."
+    ],
+    [
+     32.87,
+     "Melt: change from solid to liquid when hot."
+    ],
+    [
+     36.47,
+     "Quick check."
+    ],
+    [
+     37.29,
+     "Pause the video and choose."
+    ],
+    [
+     40.54,
+     "Explain!"
+    ],
+    [
+     41.13,
+     "Explain means make something clear so people understand."
+    ],
+    [
+     45.85,
+     "Can you explain how a bottle is recycled?"
+    ],
+    [
+     49.07,
+     "Making paper is a long process."
+    ],
+    [
+     51.95,
+     "Glass is a strong material."
+    ],
+    [
+     54.35,
+     "Plastic bottles are recycled into new things."
+    ],
+    [
+     57.78,
+     "Cars are made in a factory."
+    ],
+    [
+     60.17,
+     "The plastic is melted in a hot oven."
+    ],
+    [
+     62.96,
+     "Your turn."
+    ],
+    [
+     63.56,
+     "Pause the video and write your own sentence with recycle."
+    ],
+    [
+     71.53,
+     "Here is one example."
+    ],
+    [
+     72.86,
+     "Plastic bottles are recycled into new things."
+    ],
+    [
+     76.41,
+     "Now write a question with recycle."
+    ],
+    [
+     78.62,
+     "Pause the video."
+    ],
+    [
+     84.21,
+     "For example: What do you recycle at home?"
+    ],
+    [
+     87.54,
+     "First, the bottles are collected from recycling bins and taken to a special factory."
+    ],
+    [
+     93.07,
+     "Use is or are plus past participle when the action is more important than who does it."
+    ],
+    [
+     98.84,
+     "Add by to say who does the action: The bottles are collected by a lorry."
+    ],
+    [
+     103.68,
+     "For example: Paper is made from wood."
+    ],
+    [
+     106.93,
+     "Bottles are collected every week."
+    ],
+    [
+     109.4,
+     "Let's try together."
+    ],
+    [
+     110.75,
+     "Glass blank made from sand."
+    ],
+    [
+     116.21,
+     "Is!"
+    ],
+    [
+     116.51,
+     "Glass is made from sand."
+    ],
+    [
+     119.45,
+     "And this one."
+    ],
+    [
+     120.29,
+     "Old bottles blank collected on Mondays."
+    ],
+    [
+     126.34,
+     "Are!"
+    ],
+    [
+     126.63,
+     "Old bottles are collected on Mondays."
+    ],
+    [
+     129.91,
+     "Noor writes: The plastic is cuts into small pieces."
+    ],
+    [
+     133.26,
+     "Can you spot the mistake?"
+    ],
+    [
+     138.46,
+     "We need cut."
+    ],
+    [
+     139.36,
+     "The plastic is cut into small pieces."
+    ],
+    [
+     142.71,
+     "Now think about How a plastic bottle is recycled."
+    ],
+    [
+     145.84,
+     "Pause the video and choose."
+    ],
+    [
+     148.96,
+     "To a special factory!"
+    ],
+    [
+     150.57,
+     "Taken to a special factory."
+    ],
+    [
+     153.18,
+     "Let's remember."
+    ],
+    [
+     154.17,
+     "Use is or are plus past participle when the action is more important than who does it."
+    ],
+    [
+     160.4,
+     "For example: Paper is made from wood."
+    ],
+    [
+     163.7,
+     "Well done, shining star! Now practise lesson 2.2 on Camday."
+    ]
+   ],
+   "times": {
+    "2.2-k1": 39.49,
+    "2.2-k2": 147.91
+   },
+   "chapters": [
+    [
+     8.23,
+     "How a plastic bottle is recycled"
+    ],
+    [
+     14.82,
+     "New words"
+    ],
+    [
+     28.79,
+     "More new words"
+    ],
+    [
+     36.22,
+     "Quick check"
+    ],
+    [
+     45.6,
+     "Words in action"
+    ],
+    [
+     51.7,
+     "Words in action"
+    ],
+    [
+     57.53,
+     "Words in action"
+    ],
+    [
+     62.71,
+     "Your turn to write"
+    ],
+    [
+     87.29,
+     "Read along: How a plastic bottle is recycled"
+    ],
+    [
+     92.82,
+     "The passive (present)"
+    ],
+    [
+     109.15,
+     "Together"
+    ],
+    [
+     129.66,
+     "Spot the mistake"
+    ],
+    [
+     142.46,
+     "Your turn"
+    ],
+    [
+     152.93,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "4.1": {
+   "src": "media/mv/e5/4-1.mp4?v=8344200",
+   "poster": "media/mv/e5/4-1_poster.jpg",
+   "srt": "media/mv/e5/4-1.srt",
+   "dur": 172.08,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.65,
+     "I'm Comet."
+    ],
+    [
+     3.53,
+     "Stage 5 English."
+    ],
+    [
+     4.96,
+     "Lesson 4.1: Save our park!"
+    ],
+    [
+     8.07,
+     "SAVE GREENFIELD PARK!"
+    ],
+    [
+     10.2,
+     "Persuade: make someone agree with you or do something."
+    ],
+    [
+     13.78,
+     "Campaign: planned actions to change something."
+    ],
+    [
+     17.39,
+     "Protect: keep something safe."
+    ],
+    [
+     19.49,
+     "Wildlife: animals and plants that live in nature."
+    ],
+    [
+     23.61,
+     "Council: the people who make decisions for a town."
+    ],
+    [
+     26.97,
+     "Petition: a letter signed by many people asking for a change."
+    ],
+    [
+     31.63,
+     "Quick check."
+    ],
+    [
+     32.45,
+     "Pause the video and choose."
+    ],
+    [
+     35.71,
+     "Persuade!"
+    ],
+    [
+     36.32,
+     "Persuade means make someone agree with you or do something."
+    ],
+    [
+     40.84,
+     "We want to persuade the council to save the park."
+    ],
+    [
+     44.06,
+     "Our class started a campaign to save the park."
+    ],
+    [
+     47.49,
+     "We must protect the birds' homes."
+    ],
+    [
+     49.96,
+     "The park is full of wildlife."
+    ],
+    [
+     52.34,
+     "The council will decide next week."
+    ],
+    [
+     54.98,
+     "Five hundred people signed the petition."
+    ],
+    [
+     57.62,
+     "Your turn."
+    ],
+    [
+     58.25,
+     "Pause the video and write your own sentence with wildlife."
+    ],
+    [
+     66.41,
+     "Here is one example."
+    ],
+    [
+     67.81,
+     "The park is full of wildlife."
+    ],
+    [
+     70.39,
+     "Now write a question with wildlife."
+    ],
+    [
+     72.68,
+     "Pause the video."
+    ],
+    [
+     78.27,
+     "For example: What wildlife lives near your home?"
+    ],
+    [
+     82.13,
+     "The town council wants to build a car park where Greenfield Park is now."
+    ],
+    [
+     86.62,
+     "We think this is a terrible idea."
+    ],
+    [
+     89.2,
+     "Use If plus present simple, will plus verb for real possibilities in the future."
+    ],
+    [
+     95.1,
+     "The if part can come first or second."
+    ],
+    [
+     97.96,
+     "When it comes first, put a comma after it."
+    ],
+    [
+     101.13,
+     "For example: If we lose the park, the birds will lose their homes."
+    ],
+    [
+     106.1,
+     "If you sign the petition, you will help."
+    ],
+    [
+     109.11,
+     "Let's try together."
+    ],
+    [
+     110.33,
+     "If it rains, we blank stay inside."
+    ],
+    [
+     116.08,
+     "Will!"
+    ],
+    [
+     116.46,
+     "If it rains, we will stay inside."
+    ],
+    [
+     119.54,
+     "And this one."
+    ],
+    [
+     120.42,
+     "If you sign our petition, you blank help the park."
+    ],
+    [
+     127.34,
+     "Will!"
+    ],
+    [
+     127.7,
+     "If you sign our petition, you will help the park."
+    ],
+    [
+     131.76,
+     "Noor writes: If they will cut the trees, the birds will leave."
+    ],
+    [
+     135.6,
+     "Can you spot the mistake?"
+    ],
+    [
+     140.71,
+     "We need cut."
+    ],
+    [
+     141.5,
+     "If they cut the trees, the birds will leave."
+    ],
+    [
+     144.95,
+     "Now think about Save Greenfield Park."
+    ],
+    [
+     147.29,
+     "Pause the video and choose."
+    ],
+    [
+     150.4,
+     "A car park!"
+    ],
+    [
+     151.23,
+     "Build a car park."
+    ],
+    [
+     153.06,
+     "Let's remember."
+    ],
+    [
+     154.1,
+     "Use If plus present simple, will plus verb for real possibilities in the future."
+    ],
+    [
+     160.21,
+     "For example: If we lose the park, the birds will lose their homes."
+    ],
+    [
+     165.12,
+     "Well done, shining star! Now practise lesson 4.1 on Camday."
+    ]
+   ],
+   "times": {
+    "4.1-k1": 34.66,
+    "4.1-k2": 149.35
+   },
+   "chapters": [
+    [
+     7.82,
+     "Save Greenfield Park!"
+    ],
+    [
+     9.95,
+     "New words"
+    ],
+    [
+     23.36,
+     "More new words"
+    ],
+    [
+     31.38,
+     "Quick check"
+    ],
+    [
+     40.59,
+     "Words in action"
+    ],
+    [
+     47.24,
+     "Words in action"
+    ],
+    [
+     52.09,
+     "Words in action"
+    ],
+    [
+     57.37,
+     "Your turn to write"
+    ],
+    [
+     81.88,
+     "Read along: Save Greenfield Park!"
+    ],
+    [
+     88.95,
+     "First conditional"
+    ],
+    [
+     108.86,
+     "Together"
+    ],
+    [
+     131.51,
+     "Spot the mistake"
+    ],
+    [
+     144.7,
+     "Your turn"
+    ],
+    [
+     152.81,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "3.2": {
+   "src": "media/mv/e5/3-2.mp4?v=8700858",
+   "poster": "media/mv/e5/3-2_poster.jpg",
+   "srt": "media/mv/e5/3-2.srt",
+   "dur": 180.72,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.85,
+     "I'm Comet."
+    ],
+    [
+     3.82,
+     "Stage 5 English."
+    ],
+    [
+     5.39,
+     "Lesson 3.2: Haiku and syllables."
+    ],
+    [
+     9.32,
+     "Spring: Pink petals falling, or the old tree shakes off winter, or a soft pink snowstorm."
+    ],
+    [
+     16.06,
+     "Haiku: a short Japanese-style poem of 5, 7 and 5 syllables."
+    ],
+    [
+     20.54,
+     "Syllable: a part of a word with one vowel sound, like ‘ba-na-na’."
+    ],
+    [
+     26.02,
+     "Synonym: a word with the same or nearly the same meaning."
+    ],
+    [
+     29.68,
+     "Petal: one of the coloured parts of a flower."
+    ],
+    [
+     33.12,
+     "Ripple: a small wave on water."
+    ],
+    [
+     35.56,
+     "Shimmer: shine with a soft, moving light."
+    ],
+    [
+     39.46,
+     "Quick check."
+    ],
+    [
+     40.29,
+     "Pause the video and choose."
+    ],
+    [
+     43.58,
+     "Haiku!"
+    ],
+    [
+     44.07,
+     "Haiku means a short Japanese-style poem of 5, 7 and 5 syllables."
+    ],
+    [
+     49.87,
+     "We wrote a haiku about autumn."
+    ],
+    [
+     52.27,
+     "‘Ba-na-na’ has three syllables."
+    ],
+    [
+     54.86,
+     "‘Huge’ is a synonym for ‘big’."
+    ],
+    [
+     57.54,
+     "A pink petal fell into the pond."
+    ],
+    [
+     60.23,
+     "The stone made a ripple on the lake."
+    ],
+    [
+     62.78,
+     "The lake shimmers in the moonlight."
+    ],
+    [
+     65.18,
+     "Your turn."
+    ],
+    [
+     65.8,
+     "Pause the video and write your own sentence with petal."
+    ],
+    [
+     73.71,
+     "Here is one example."
+    ],
+    [
+     75.1,
+     "A pink petal fell into the pond."
+    ],
+    [
+     77.87,
+     "Now write a question with petal."
+    ],
+    [
+     79.89,
+     "Pause the video."
+    ],
+    [
+     85.44,
+     "For example: How many petals has this flower got?"
+    ],
+    [
+     89.22,
+     "Autumn: Red leaves on the path, or the wind gathers them like coins or and throws them away."
+    ],
+    [
+     95.1,
+     "A synonym can make writing more exact and interesting."
+    ],
+    [
+     98.87,
+     "‘Big’ can be huge, enormous or vast."
+    ],
+    [
+     102.38,
+     "‘Said’ can be whispered, shouted or replied."
+    ],
+    [
+     105.96,
+     "Choose the synonym that fits best: a tiny ant, but a vast desert."
+    ],
+    [
+     111.07,
+     "For example: a big wave becomes an enormous wave."
+    ],
+    [
+     115.23,
+     "A nice day becomes a glorious day."
+    ],
+    [
+     118.15,
+     "Let's try together."
+    ],
+    [
+     119.29,
+     "A very big mountain becomes a blank mountain."
+    ],
+    [
+     125.56,
+     "Huge!"
+    ],
+    [
+     125.92,
+     "A very big mountain becomes a huge mountain."
+    ],
+    [
+     129.68,
+     "And this one."
+    ],
+    [
+     130.59,
+     "A very cold night becomes a blank night."
+    ],
+    [
+     136.94,
+     "Freezing!"
+    ],
+    [
+     137.56,
+     "A very cold night becomes a freezing night."
+    ],
+    [
+     141.05,
+     "Leo writes: a very good idea becomes a bad idea Can you spot the mistake?"
+    ],
+    [
+     149.72,
+     "We need brilliant."
+    ],
+    [
+     150.93,
+     "A very good idea becomes a brilliant idea."
+    ],
+    [
+     154.31,
+     "Now think about Four seasons in haiku."
+    ],
+    [
+     156.89,
+     "Pause the video and choose."
+    ],
+    [
+     160.12,
+     "5!"
+    ],
+    [
+     160.37,
+     "A haiku has 5, 7 and 5 syllables."
+    ],
+    [
+     165.04,
+     "Let's remember."
+    ],
+    [
+     166.05,
+     "A synonym can make writing more exact and interesting."
+    ],
+    [
+     170.25,
+     "For example: a big wave becomes an enormous wave."
+    ],
+    [
+     174.61,
+     "Well done, shining star! Now practise lesson 3.2 on Camday."
+    ]
+   ],
+   "times": {
+    "3.2-k1": 42.53,
+    "3.2-k2": 159.07
+   },
+   "chapters": [
+    [
+     9.06,
+     "Four seasons in haiku"
+    ],
+    [
+     15.81,
+     "New words"
+    ],
+    [
+     32.87,
+     "More new words"
+    ],
+    [
+     39.21,
+     "Quick check"
+    ],
+    [
+     49.62,
+     "Words in action"
+    ],
+    [
+     54.61,
+     "Words in action"
+    ],
+    [
+     59.98,
+     "Words in action"
+    ],
+    [
+     64.93,
+     "Your turn to write"
+    ],
+    [
+     88.97,
+     "Read along: Four seasons in haiku"
+    ],
+    [
+     94.84,
+     "Synonyms for stronger writing"
+    ],
+    [
+     114.98,
+     "Synonyms for stronger writing"
+    ],
+    [
+     117.9,
+     "Together"
+    ],
+    [
+     140.8,
+     "Spot the mistake"
+    ],
+    [
+     154.06,
+     "Your turn"
+    ],
+    [
+     164.79,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "4.2": {
+   "src": "media/mv/e5/4-2.mp4?v=8833176",
+   "poster": "media/mv/e5/4-2_poster.jpg",
+   "srt": "media/mv/e5/4-2.srt",
+   "dur": 181.84,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.82,
+     "I'm Comet."
+    ],
+    [
+     3.79,
+     "Stage 5 English."
+    ],
+    [
+     5.34,
+     "Lesson 4.2: Fact or opinion?"
+    ],
+    [
+     8.84,
+     "Introducing the SuperGlow school bag, the coolest bag you will ever own!"
+    ],
+    [
+     14.17,
+     "Advert: a picture or film that tries to sell something."
+    ],
+    [
+     17.82,
+     "Product: something that is made to be sold."
+    ],
+    [
+     21.22,
+     "Customer: a person who buys something."
+    ],
+    [
+     23.8,
+     "Bargain: something sold for less than its usual price."
+    ],
+    [
+     28.01,
+     "Amazing: very surprising and wonderful."
+    ],
+    [
+     30.83,
+     "Guarantee: a promise that something will work."
+    ],
+    [
+     34.71,
+     "Quick check."
+    ],
+    [
+     35.58,
+     "Pause the video and choose."
+    ],
+    [
+     38.96,
+     "Advert!"
+    ],
+    [
+     39.39,
+     "Advert means a picture or film that tries to sell something."
+    ],
+    [
+     43.65,
+     "The advert says the bag glows in the dark."
+    ],
+    [
+     46.46,
+     "This product is made in Spain."
+    ],
+    [
+     48.91,
+     "The customer asked for a smaller size."
+    ],
+    [
+     51.75,
+     "The bag was a bargain at half price."
+    ],
+    [
+     54.51,
+     "The advert says it is an amazing bag."
+    ],
+    [
+     57.38,
+     "The bag comes with a two-year guarantee."
+    ],
+    [
+     60.44,
+     "Your turn."
+    ],
+    [
+     61.05,
+     "Pause the video and write your own sentence with bargain."
+    ],
+    [
+     69.03,
+     "Here is one example."
+    ],
+    [
+     70.31,
+     "The bag was a bargain at half price."
+    ],
+    [
+     73.17,
+     "Now write a question with bargain."
+    ],
+    [
+     75.2,
+     "Pause the video."
+    ],
+    [
+     80.7,
+     "For example: Have you ever found a bargain?"
+    ],
+    [
+     84.03,
+     "It has three big pockets and a special pocket for your water bottle."
+    ],
+    [
+     88.29,
+     "A fact can be checked and proved."
+    ],
+    [
+     91.1,
+     "An opinion is what someone thinks or feels."
+    ],
+    [
+     94.31,
+     "Opinions often use words like best, amazing, I think."
+    ],
+    [
+     99.08,
+     "Ask: Can I check it?"
+    ],
+    [
+     101.19,
+     "If yes, it is a fact."
+    ],
+    [
+     103.53,
+     "If it is a feeling or a judgement, it is an opinion."
+    ],
+    [
+     107.71,
+     "For example: Fact: The bike weighs 9 kg."
+    ],
+    [
+     112.2,
+     "Opinion: It is the best bike ever."
+    ],
+    [
+     115.1,
+     "Let's try together."
+    ],
+    [
+     116.67,
+     "‘The juice contains 100% orange.’ This is blank."
+    ],
+    [
+     124.18,
+     "A fact!"
+    ],
+    [
+     124.78,
+     "‘The juice contains 100% orange.’ This is a fact."
+    ],
+    [
+     129.55,
+     "And this one."
+    ],
+    [
+     130.44,
+     "‘This is the tastiest juice in the world!’ This is blank."
+    ],
+    [
+     137.87,
+     "An opinion!"
+    ],
+    [
+     138.62,
+     "‘This is the tastiest juice in the world!’ This is an opinion."
+    ],
+    [
+     143.36,
+     "Noor writes: ‘The shop opens at 9 a.m.’ This is an opinion."
+    ],
+    [
+     147.58,
+     "Can you spot the mistake?"
+    ],
+    [
+     152.91,
+     "We need a fact."
+    ],
+    [
+     154.22,
+     "‘The shop opens at 9 a.m.’ This is a fact."
+    ],
+    [
+     158.42,
+     "Now think about SuperGlow school bag."
+    ],
+    [
+     160.93,
+     "Pause the video and choose."
+    ],
+    [
+     164.15,
+     "Three!"
+    ],
+    [
+     164.69,
+     "Three big pockets."
+    ],
+    [
+     166.86,
+     "Let's remember."
+    ],
+    [
+     167.88,
+     "A fact can be checked and proved."
+    ],
+    [
+     170.67,
+     "For example: Fact: The bike weighs 9 kg."
+    ],
+    [
+     174.97,
+     "Well done, shining star! Now practise lesson 4.2 on Camday."
+    ]
+   ],
+   "times": {
+    "4.2-k1": 37.91,
+    "4.2-k2": 163.1
+   },
+   "chapters": [
+    [
+     8.59,
+     "SuperGlow school bag"
+    ],
+    [
+     13.92,
+     "New words"
+    ],
+    [
+     27.76,
+     "More new words"
+    ],
+    [
+     34.45,
+     "Quick check"
+    ],
+    [
+     43.4,
+     "Words in action"
+    ],
+    [
+     48.66,
+     "Words in action"
+    ],
+    [
+     54.26,
+     "Words in action"
+    ],
+    [
+     60.19,
+     "Your turn to write"
+    ],
+    [
+     83.78,
+     "Read along: SuperGlow school bag"
+    ],
+    [
+     88.04,
+     "Fact or opinion"
+    ],
+    [
+     107.46,
+     "Fact or opinion"
+    ],
+    [
+     114.85,
+     "Together"
+    ],
+    [
+     143.11,
+     "Spot the mistake"
+    ],
+    [
+     158.17,
+     "Your turn"
+    ],
+    [
+     166.61,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.1": {
+   "src": "media/mv/e5/5-1.mp4?v=9090059",
+   "poster": "media/mv/e5/5-1_poster.jpg",
+   "srt": "media/mv/e5/5-1.srt",
+   "dur": 182.68,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.58,
+     "I'm Comet."
+    ],
+    [
+     3.44,
+     "Stage 5 English."
+    ],
+    [
+     4.81,
+     "Lesson 5.1: Why the sea is salty."
+    ],
+    [
+     8.44,
+     "Long ago, the sea was sweet like rain."
+    ],
+    [
+     10.92,
+     "In those days a poor fisherman owned a small magic mill."
+    ],
+    [
+     14.58,
+     "If he said, ‘Grind, mill, grind!’, it made anything he wanted."
+    ],
+    [
+     19.17,
+     "Myth: an old story that explains something in nature."
+    ],
+    [
+     22.93,
+     "Legend: an old story about a hero that may be partly true."
+    ],
+    [
+     27.59,
+     "Magic: a special power that makes impossible things happen."
+    ],
+    [
+     32.04,
+     "Greedy: wanting much more than you need."
+    ],
+    [
+     35.61,
+     "Grind: crush something into very small pieces."
+    ],
+    [
+     39.04,
+     "Sink: go down under the water."
+    ],
+    [
+     41.84,
+     "Quick check."
+    ],
+    [
+     42.68,
+     "Pause the video and choose."
+    ],
+    [
+     45.97,
+     "Myth!"
+    ],
+    [
+     46.3,
+     "Myth means an old story that explains something in nature."
+    ],
+    [
+     50.66,
+     "The myth explains why the sea is salty."
+    ],
+    [
+     53.71,
+     "The legend tells of a brave king."
+    ],
+    [
+     56.35,
+     "The mill had magic powers."
+    ],
+    [
+     58.77,
+     "The greedy brother wanted all the salt."
+    ],
+    [
+     61.48,
+     "The mill could grind salt from nothing."
+    ],
+    [
+     64.17,
+     "The heavy boat began to sink."
+    ],
+    [
+     66.51,
+     "Your turn."
+    ],
+    [
+     67.12,
+     "Pause the video and write your own sentence with greedy."
+    ],
+    [
+     75.05,
+     "Here is one example."
+    ],
+    [
+     76.37,
+     "The greedy brother wanted all the salt."
+    ],
+    [
+     79.49,
+     "Now write a question with greedy."
+    ],
+    [
+     81.67,
+     "Pause the video."
+    ],
+    [
+     87.27,
+     "For example: Why was the brother greedy?"
+    ],
+    [
+     90.5,
+     "A greedy sea captain heard about the mill and stole it one night."
+    ],
+    [
+     94.54,
+     "He had already loaded his ship with fish, and he wanted salt to keep it fresh."
+    ],
+    [
+     99.68,
+     "Use had plus past participle for an action that happened before another action in the past."
+    ],
+    [
+     105.38,
+     "The past perfect shows which action happened first."
+    ],
+    [
+     109.13,
+     "The later action uses the past simple."
+    ],
+    [
+     112.29,
+     "For example: When we arrived, the film had started."
+    ],
+    [
+     116.34,
+     "She had lost the key, so she couldn't open the door."
+    ],
+    [
+     119.89,
+     "Let's try together."
+    ],
+    [
+     121.14,
+     "When I got to the station, the train blank left."
+    ],
+    [
+     127.83,
+     "Had!"
+    ],
+    [
+     128.11,
+     "When I got to the station, the train had left."
+    ],
+    [
+     131.79,
+     "And this one."
+    ],
+    [
+     132.63,
+     "She blank never seen the sea before that day."
+    ],
+    [
+     139.11,
+     "Had!"
+    ],
+    [
+     139.4,
+     "She had never seen the sea before that day."
+    ],
+    [
+     143.01,
+     "Leo writes: The ship sank because it has hit a rock."
+    ],
+    [
+     146.27,
+     "Can you spot the mistake?"
+    ],
+    [
+     151.39,
+     "We need had."
+    ],
+    [
+     152.22,
+     "The ship sank because it had hit a rock."
+    ],
+    [
+     155.53,
+     "Now think about Why the sea is salty."
+    ],
+    [
+     157.95,
+     "Pause the video and choose."
+    ],
+    [
+     161.12,
+     "Sweet like rain!"
+    ],
+    [
+     162.33,
+     "The sea was sweet like rain."
+    ],
+    [
+     165.0,
+     "Let's remember."
+    ],
+    [
+     165.91,
+     "Use had plus past participle for an action that happened before another action in the past."
+    ],
+    [
+     172.0,
+     "For example: When we arrived, the film had started."
+    ],
+    [
+     176.0,
+     "Well done, shining star! Now practise lesson 5.1 on Camday."
+    ]
+   ],
+   "times": {
+    "5.1-k1": 44.92,
+    "5.1-k2": 160.07
+   },
+   "chapters": [
+    [
+     8.2,
+     "Why the sea is salty"
+    ],
+    [
+     18.92,
+     "New words"
+    ],
+    [
+     35.36,
+     "More new words"
+    ],
+    [
+     41.59,
+     "Quick check"
+    ],
+    [
+     50.41,
+     "Words in action"
+    ],
+    [
+     56.09,
+     "Words in action"
+    ],
+    [
+     61.23,
+     "Words in action"
+    ],
+    [
+     66.26,
+     "Your turn to write"
+    ],
+    [
+     90.25,
+     "Read along: Why the sea is salty"
+    ],
+    [
+     99.43,
+     "Past perfect"
+    ],
+    [
+     119.64,
+     "Together"
+    ],
+    [
+     142.76,
+     "Spot the mistake"
+    ],
+    [
+     155.28,
+     "Your turn"
+    ],
+    [
+     164.75,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.1": {
+   "src": "media/mv/e5/6-1.mp4?v=8804895",
+   "poster": "media/mv/e5/6-1_poster.jpg",
+   "srt": "media/mv/e5/6-1.srt",
+   "dur": 180.28,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.74,
+     "I'm Comet."
+    ],
+    [
+     3.68,
+     "Stage 5 English."
+    ],
+    [
+     5.17,
+     "Lesson 6.1: Our solar system."
+    ],
+    [
+     8.67,
+     "Eight planets orbit the Sun in our solar system."
+    ],
+    [
+     12.01,
+     "The four closest to the Sun, Mercury, Venus, Earth and Mars, are small and rocky."
+    ],
+    [
+     18.18,
+     "Planet: a large round object that moves around a star."
+    ],
+    [
+     21.86,
+     "Orbit: the path one object takes around another in space."
+    ],
+    [
+     26.3,
+     "Astronaut: a person who travels into space."
+    ],
+    [
+     29.27,
+     "Gravity: the force that pulls things towards each other."
+    ],
+    [
+     33.69,
+     "Atmosphere: the layer of gases around a planet."
+    ],
+    [
+     36.79,
+     "Telescope: a tool that makes faraway things look closer."
+    ],
+    [
+     41.04,
+     "Quick check."
+    ],
+    [
+     41.84,
+     "Pause the video and choose."
+    ],
+    [
+     45.04,
+     "Planet!"
+    ],
+    [
+     45.5,
+     "Planet means a large round object that moves around a star."
+    ],
+    [
+     50.0,
+     "Mars is a red planet."
+    ],
+    [
+     52.16,
+     "The Earth orbits the sun."
+    ],
+    [
+     54.33,
+     "The astronaut floated in the space station."
+    ],
+    [
+     57.38,
+     "Gravity keeps our feet on the ground."
+    ],
+    [
+     60.05,
+     "Earth's atmosphere gives us air to breathe."
+    ],
+    [
+     62.93,
+     "We looked at Jupiter through a telescope."
+    ],
+    [
+     65.64,
+     "Your turn."
+    ],
+    [
+     66.22,
+     "Pause the video and write your own sentence with gravity."
+    ],
+    [
+     74.11,
+     "Here is one example."
+    ],
+    [
+     75.42,
+     "Gravity keeps our feet on the ground."
+    ],
+    [
+     78.41,
+     "Now write a question with gravity."
+    ],
+    [
+     80.65,
+     "Pause the video."
+    ],
+    [
+     86.25,
+     "For example: Is there gravity on the moon?"
+    ],
+    [
+     89.9,
+     "Venus is the hottest planet."
+    ],
+    [
+     92.28,
+     "Its thick atmosphere traps heat, so it is even hotter than Mercury, which is closer to the Sun."
+    ],
+    [
+     98.6,
+     "Use as plus adjective plus as to show two things are the same, and not as … as to show they are different."
+    ],
+    [
+     105.61,
+     "We can add almost or nearly: Venus is nearly as big as Earth."
+    ],
+    [
+     110.54,
+     "For example: Venus is almost as big as Earth."
+    ],
+    [
+     114.3,
+     "Mars is not as hot as Venus."
+    ],
+    [
+     116.8,
+     "Let's try together."
+    ],
+    [
+     118.0,
+     "Venus is almost as big blank Earth."
+    ],
+    [
+     123.76,
+     "As!"
+    ],
+    [
+     123.99,
+     "Venus is almost as big as Earth."
+    ],
+    [
+     126.97,
+     "And this one."
+    ],
+    [
+     127.9,
+     "Mars is not blank hot as Venus."
+    ],
+    [
+     133.67,
+     "As!"
+    ],
+    [
+     133.97,
+     "Mars is not as hot as Venus."
+    ],
+    [
+     137.31,
+     "Noor writes: Mercury is not as big as Jupiter."
+    ],
+    [
+     140.34,
+     "Jupiter is most bigger."
+    ],
+    [
+     141.85,
+     "Can you spot the mistake?"
+    ],
+    [
+     147.04,
+     "We need much."
+    ],
+    [
+     148.03,
+     "Mercury is not as big as Jupiter."
+    ],
+    [
+     150.54,
+     "Jupiter is much bigger."
+    ],
+    [
+     152.83,
+     "Now think about The planets in our solar system."
+    ],
+    [
+     155.8,
+     "Pause the video and choose."
+    ],
+    [
+     158.87,
+     "Eight!"
+    ],
+    [
+     159.33,
+     "Eight planets orbit the Sun."
+    ],
+    [
+     162.05,
+     "Let's remember."
+    ],
+    [
+     162.97,
+     "Use as plus adjective plus as to show two things are the same, and not as … as to show they are different."
+    ],
+    [
+     170.02,
+     "For example: Venus is almost as big as Earth."
+    ],
+    [
+     173.83,
+     "Well done, shining star! Now practise lesson 6.1 on Camday."
+    ]
+   ],
+   "times": {
+    "6.1-k1": 43.99,
+    "6.1-k2": 157.82
+   },
+   "chapters": [
+    [
+     8.42,
+     "The planets in our solar system"
+    ],
+    [
+     17.93,
+     "New words"
+    ],
+    [
+     33.44,
+     "More new words"
+    ],
+    [
+     40.79,
+     "Quick check"
+    ],
+    [
+     49.75,
+     "Words in action"
+    ],
+    [
+     54.08,
+     "Words in action"
+    ],
+    [
+     59.8,
+     "Words in action"
+    ],
+    [
+     65.39,
+     "Your turn to write"
+    ],
+    [
+     89.65,
+     "Read along: The planets in our solar system"
+    ],
+    [
+     98.35,
+     "Comparing with as … as and not as … as"
+    ],
+    [
+     116.55,
+     "Together"
+    ],
+    [
+     137.06,
+     "Spot the mistake"
+    ],
+    [
+     152.58,
+     "Your turn"
+    ],
+    [
+     161.8,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.2": {
+   "src": "media/mv/e5/5-2.mp4?v=9752891",
+   "poster": "media/mv/e5/5-2_poster.jpg",
+   "srt": "media/mv/e5/5-2.srt",
+   "dur": 195.36,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.69,
+     "I'm Comet."
+    ],
+    [
+     3.59,
+     "Stage 5 English."
+    ],
+    [
+     5.04,
+     "Lesson 5.2: The hero's journey."
+    ],
+    [
+     8.65,
+     "In a village by the mountains, the river had stopped flowing."
+    ],
+    [
+     12.14,
+     "The fields were dry and the people were thirsty."
+    ],
+    [
+     15.44,
+     "Hero: a brave person people admire."
+    ],
+    [
+     18.08,
+     "Quest: a long search for something important."
+    ],
+    [
+     22.02,
+     "Challenge: a difficult thing to do."
+    ],
+    [
+     24.66,
+     "Climax: the most exciting part of a story."
+    ],
+    [
+     28.37,
+     "Reward: something you get for doing something good."
+    ],
+    [
+     31.58,
+     "Village elder: an old and respected person in a village."
+    ],
+    [
+     35.65,
+     "Quick check."
+    ],
+    [
+     36.45,
+     "Pause the video and choose."
+    ],
+    [
+     39.65,
+     "Hero!"
+    ],
+    [
+     40.04,
+     "Hero means a brave person people admire."
+    ],
+    [
+     43.68,
+     "Amara was the hero of the village."
+    ],
+    [
+     46.54,
+     "Amara went on a quest to find the river dragon."
+    ],
+    [
+     49.94,
+     "Crossing the mountain was a big challenge."
+    ],
+    [
+     52.92,
+     "The climax is when Amara meets the dragon."
+    ],
+    [
+     56.14,
+     "Her reward was clean water for the village."
+    ],
+    [
+     59.01,
+     "The village elder gave Amara a map."
+    ],
+    [
+     61.96,
+     "Your turn."
+    ],
+    [
+     62.57,
+     "Pause the video and write your own sentence with climax."
+    ],
+    [
+     70.57,
+     "Here is one example."
+    ],
+    [
+     71.88,
+     "The climax is when Amara meets the dragon."
+    ],
+    [
+     75.19,
+     "Now write a question with climax."
+    ],
+    [
+     77.45,
+     "Pause the video."
+    ],
+    [
+     83.1,
+     "For example: What is the climax of your favourite story?"
+    ],
+    [
+     86.98,
+     "The village elder said, ‘A dragon sleeps in the river's cave."
+    ],
+    [
+     91.37,
+     "Only someone brave can wake it.’ At first, nobody spoke."
+    ],
+    [
+     95.94,
+     "Then a girl called Amara stepped forward."
+    ],
+    [
+     98.85,
+     "Writers use time and sequence words to move a story forward: at first, soon, meanwhile, at last, in the end."
+    ],
+    [
+     105.97,
+     "Meanwhile shows two things happening at the same time in different places."
+    ],
+    [
+     110.53,
+     "For example: At first, nobody believed her."
+    ],
+    [
+     114.09,
+     "At last, she reached the mountain."
+    ],
+    [
+     116.79,
+     "Let's try together."
+    ],
+    [
+     118.07,
+     "Blank, nobody believed the girl's story."
+    ],
+    [
+     120.77,
+     "(the beginning)."
+    ],
+    [
+     125.4,
+     "At first!"
+    ],
+    [
+     126.05,
+     "At first, nobody believed the girl's story."
+    ],
+    [
+     129.14,
+     "(the beginning)."
+    ],
+    [
+     130.84,
+     "And this one."
+    ],
+    [
+     131.74,
+     "Blank, after three days, she reached the cave."
+    ],
+    [
+     134.91,
+     "(after a long time)."
+    ],
+    [
+     139.84,
+     "At last!"
+    ],
+    [
+     140.45,
+     "At last, after three days, she reached the cave."
+    ],
+    [
+     144.06,
+     "(after a long time)."
+    ],
+    [
+     146.12,
+     "Leo writes: She climbed the mountain."
+    ],
+    [
+     148.67,
+     "At first, her brother waited in the village."
+    ],
+    [
+     151.69,
+     "(at the same time) Can you spot the mistake?"
+    ],
+    [
+     158.27,
+     "We need Meanwhile."
+    ],
+    [
+     159.46,
+     "She climbed the mountain."
+    ],
+    [
+     161.13,
+     "Meanwhile, her brother waited in the village."
+    ],
+    [
+     164.12,
+     "(at the same time)."
+    ],
+    [
+     165.93,
+     "Now think about Amara and the river dragon."
+    ],
+    [
+     168.64,
+     "Pause the video and choose."
+    ],
+    [
+     171.73,
+     "The river had stopped flowing!"
+    ],
+    [
+     173.48,
+     "The river had stopped flowing."
+    ],
+    [
+     175.78,
+     "Let's remember."
+    ],
+    [
+     176.85,
+     "Writers use time and sequence words to move a story forward: at first, soon, meanwhile, at last, in the end."
+    ],
+    [
+     185.1,
+     "For example: At first, nobody believed her."
+    ],
+    [
+     188.65,
+     "Well done, shining star! Now practise lesson 5.2 on Camday."
+    ]
+   ],
+   "times": {
+    "5.2-k1": 38.6,
+    "5.2-k2": 170.68
+   },
+   "chapters": [
+    [
+     8.4,
+     "Amara and the river dragon"
+    ],
+    [
+     15.19,
+     "New words"
+    ],
+    [
+     28.12,
+     "More new words"
+    ],
+    [
+     35.4,
+     "Quick check"
+    ],
+    [
+     43.43,
+     "Words in action"
+    ],
+    [
+     49.69,
+     "Words in action"
+    ],
+    [
+     55.89,
+     "Words in action"
+    ],
+    [
+     61.71,
+     "Your turn to write"
+    ],
+    [
+     86.73,
+     "Read along: Amara and the river dragon"
+    ],
+    [
+     98.6,
+     "Story structure words"
+    ],
+    [
+     116.54,
+     "Together"
+    ],
+    [
+     145.87,
+     "Spot the mistake"
+    ],
+    [
+     165.68,
+     "Your turn"
+    ],
+    [
+     175.53,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.2": {
+   "src": "media/mv/e5/6-2.mp4?v=10359816",
+   "poster": "media/mv/e5/6-2_poster.jpg",
+   "srt": "media/mv/e5/6-2.srt",
+   "dur": 209.16,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.71,
+     "I'm Comet."
+    ],
+    [
+     3.62,
+     "Stage 5 English."
+    ],
+    [
+     5.09,
+     "Lesson 6.2: Should we live on Mars?"
+    ],
+    [
+     9.1,
+     "Some scientists believe that people will live on Mars one day."
+    ],
+    [
+     12.91,
+     "But is it a good idea?"
+    ],
+    [
+     14.81,
+     "Discussion: a text or talk that gives different points of view."
+    ],
+    [
+     18.64,
+     "Argument: a reason why you think something is right or wrong."
+    ],
+    [
+     22.91,
+     "Expensive: costing a lot of money."
+    ],
+    [
+     25.61,
+     "Survive: stay alive in a difficult situation."
+    ],
+    [
+     29.74,
+     "Explore: travel to find out about a new place."
+    ],
+    [
+     33.08,
+     "Conclusion: the end part that gives a final opinion."
+    ],
+    [
+     37.4,
+     "Quick check."
+    ],
+    [
+     38.25,
+     "Pause the video and choose."
+    ],
+    [
+     41.57,
+     "Discussion!"
+    ],
+    [
+     42.21,
+     "Discussion means a text or talk that gives different points of view."
+    ],
+    [
+     46.68,
+     "We had a discussion about living on Mars."
+    ],
+    [
+     49.47,
+     "A good argument gives a reason."
+    ],
+    [
+     52.01,
+     "Space travel is very expensive."
+    ],
+    [
+     54.82,
+     "People could not survive on Mars without air."
+    ],
+    [
+     58.0,
+     "Robots explore Mars before people go."
+    ],
+    [
+     61.23,
+     "In the conclusion, give your own opinion."
+    ],
+    [
+     64.5,
+     "Your turn."
+    ],
+    [
+     65.13,
+     "Pause the video and write your own sentence with survive."
+    ],
+    [
+     73.3,
+     "Here is one example."
+    ],
+    [
+     74.58,
+     "People could not survive on Mars without air."
+    ],
+    [
+     78.01,
+     "Now write a question with survive."
+    ],
+    [
+     80.18,
+     "Pause the video."
+    ],
+    [
+     85.76,
+     "For example: What do people need to survive?"
+    ],
+    [
+     89.21,
+     "Arguments for: One space engineer told our class that Mars was the best planet for a human base."
+    ],
+    [
+     95.82,
+     "She said it had water ice and that a day there was almost as long as a day on Earth."
+    ],
+    [
+     100.82,
+     "Some people think exploring Mars will help us learn how life began."
+    ],
+    [
+     105.48,
+     "When we report what someone said, the verb usually moves one step into the past: is becomes was, can becomes could, will becomes would."
+    ],
+    [
+     115.34,
+     "Pronouns and time words change too: I becomes he or she, and today becomes that day."
+    ],
+    [
+     121.85,
+     "For example: ‘Mars is cold,’ she said."
+    ],
+    [
+     124.66,
+     "Becomes She said that Mars was cold."
+    ],
+    [
+     127.87,
+     "‘We can go,’ he said."
+    ],
+    [
+     129.33,
+     "Becomes He said that they could go."
+    ],
+    [
+     132.3,
+     "Let's try together."
+    ],
+    [
+     133.61,
+     "‘It is very cold.’ becomes She said that it blank very cold."
+    ],
+    [
+     141.28,
+     "Was!"
+    ],
+    [
+     141.59,
+     "‘It is very cold.’ becomes She said that it was very cold."
+    ],
+    [
+     146.65,
+     "And this one."
+    ],
+    [
+     147.49,
+     "‘We can build a base.’ becomes He said they blank build a base."
+    ],
+    [
+     155.12,
+     "Could!"
+    ],
+    [
+     155.54,
+     "‘We can build a base.’ becomes He said they could build a base."
+    ],
+    [
+     160.48,
+     "Noor writes: ‘I will go to Mars.’ becomes She said she will go to Mars."
+    ],
+    [
+     165.6,
+     "Can you spot the mistake?"
+    ],
+    [
+     170.95,
+     "We need would."
+    ],
+    [
+     171.87,
+     "‘I will go to Mars.’ becomes She said she would go to Mars."
+    ],
+    [
+     176.32,
+     "Now think about Should people live on Mars."
+    ],
+    [
+     179.15,
+     "Pause the video and choose."
+    ],
+    [
+     182.33,
+     "Water ice!"
+    ],
+    [
+     183.16,
+     "She said it had water ice."
+    ],
+    [
+     185.87,
+     "Let's remember."
+    ],
+    [
+     186.92,
+     "When we report what someone said, the verb usually moves one step into the past: is becomes was, can becomes could, will becomes would."
+    ],
+    [
+     196.91,
+     "For example: ‘Mars is cold,’ she said."
+    ],
+    [
+     199.51,
+     "Becomes She said that Mars was cold."
+    ],
+    [
+     202.52,
+     "Well done, shining star! Now practise lesson 6.2 on Camday."
+    ]
+   ],
+   "times": {
+    "6.2-k1": 40.52,
+    "6.2-k2": 181.28
+   },
+   "chapters": [
+    [
+     8.85,
+     "Should people live on Mars?"
+    ],
+    [
+     14.56,
+     "New words"
+    ],
+    [
+     29.49,
+     "More new words"
+    ],
+    [
+     37.15,
+     "Quick check"
+    ],
+    [
+     46.43,
+     "Words in action"
+    ],
+    [
+     51.76,
+     "Words in action"
+    ],
+    [
+     57.75,
+     "Words in action"
+    ],
+    [
+     64.25,
+     "Your turn to write"
+    ],
+    [
+     88.96,
+     "Read along: Should people live on Mars?"
+    ],
+    [
+     105.23,
+     "Reported speech"
+    ],
+    [
+     132.05,
+     "Together"
+    ],
+    [
+     160.23,
+     "Spot the mistake"
+    ],
+    [
+     176.06,
+     "Your turn"
+    ],
+    [
+     185.62,
+     "Remember"
+    ]
+   ],
+   "up": true,
    "burned": true
   }
  }
