@@ -16,7 +16,7 @@ with sync_playwright() as p:
     ok('My Family and Home' in body and pg.query_selector('a[href="#gm-1-1"]') is not None, 'E3 The unit page shows the unit and its word games')
     pg.evaluate("location.hash='v-1-1'"); pg.wait_for_timeout(2000)
     src = pg.evaluate("(document.querySelector('video')||{}).currentSrc || (document.querySelector('video')||{}).src || ''")
-    ok('media/esl/s2/u1_s1.mp4' in src, f'E4 Lesson 1.1 plays its own lesson video ({src[-24:]})')
+    ok('mv/e2/1-1.mp4' in src, f'E4 Lesson 1.1 plays its own lesson video ({src[-24:]})')
     dur = pg.evaluate("new Promise(r => { const v = document.querySelector('video'); if (v.readyState >= 1) r(v.duration); else v.addEventListener('loadedmetadata', () => r(v.duration)); setTimeout(() => r(0), 4000); })")
     ok(dur > 60, f'E5 The video loads ({dur:.0f} s)')
     s = pg.evaluate("(()=>{ const s = Core.sec('1.1'); return { stops: s.stops.length, t: s.stops.map(x => x.t), dur: s.video.dur, caps: s.captions.length, vocab: s.vocab.length } })()")
