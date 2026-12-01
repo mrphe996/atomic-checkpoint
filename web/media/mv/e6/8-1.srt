@@ -1,187 +1,247 @@
 1
-00:00:00,600 --> 00:00:02,560
+00:00:00,600 --> 00:00:02,550
 You are a shining star!
 
 2
-00:00:02,610 --> 00:00:03,260
+00:00:02,600 --> 00:00:03,240
 I'm Bao.
 
 3
-00:00:03,310 --> 00:00:04,660
+00:00:03,290 --> 00:00:04,630
 Stage 6 English.
 
 4
-00:00:04,710 --> 00:00:08,440
+00:00:04,680 --> 00:00:08,380
 Lesson 8.1: Entertainment at home.
 
 5
-00:00:08,490 --> 00:00:15,000
+00:00:08,430 --> 00:00:14,540
 Every Friday, Noor's cousin Lina writes a blog about her family's games night.
 
 6
-00:00:15,050 --> 00:00:17,990
+00:00:14,590 --> 00:00:17,560
 Video game: a game you play on a screen.
 
 7
-00:00:18,040 --> 00:00:21,010
+00:00:17,610 --> 00:00:20,600
 Level: one stage of a video game.
 
 8
-00:00:21,060 --> 00:00:24,770
+00:00:20,650 --> 00:00:24,320
 Character: a person or animal in a story or game.
 
 9
-00:00:24,820 --> 00:00:29,080
+00:00:24,370 --> 00:00:28,590
 Board game: a game played on a board, like chess.
 
 10
-00:00:29,130 --> 00:00:32,430
+00:00:28,640 --> 00:00:31,830
 Graphics: the pictures in a computer game.
 
 11
-00:00:32,480 --> 00:00:36,800
+00:00:31,880 --> 00:00:36,080
 Addictive: so enjoyable that it is hard to stop.
 
 12
-00:00:36,850 --> 00:00:39,290
+00:00:36,130 --> 00:00:38,550
 Relaxing: making you feel calm.
 
 13
-00:00:39,340 --> 00:00:43,450
+00:00:38,600 --> 00:00:42,680
 Challenging: difficult in an interesting way.
 
 14
-00:00:43,500 --> 00:00:44,360
+00:00:42,730 --> 00:00:43,580
 Quick check.
 
 15
-00:00:44,410 --> 00:00:47,790
+00:00:43,630 --> 00:00:47,010
 Pause the video and choose.
 
 16
-00:00:47,840 --> 00:00:48,660
+00:00:47,060 --> 00:00:47,850
 Video game!
 
 17
-00:00:48,710 --> 00:00:52,750
+00:00:47,900 --> 00:00:51,840
 Video game means a game you play on a screen.
 
 18
-00:00:52,800 --> 00:00:55,870
-This week we played three games.
+00:00:51,890 --> 00:00:55,720
+Lina's brother plays a video game every evening.
 
 19
-00:00:55,920 --> 00:00:59,910
-First, we tried a new board game about trains.
+00:00:55,770 --> 00:00:59,060
+The last level was really difficult.
 
 20
-00:00:59,960 --> 00:01:06,320
-The rules were confusing at first, and my little brother was very annoyed.
+00:00:59,110 --> 00:01:02,550
+My favourite character is a brave fox.
 
 21
-00:01:06,370 --> 00:01:12,840
-But after twenty minutes it became exciting, and Dad was amazed when Mum won.
+00:01:02,600 --> 00:01:05,330
+We played a board game about trains.
 
 22
-00:01:12,890 --> 00:01:18,400
--ing adjectives describe the thing that causes a feeling (a boring film).
+00:01:05,380 --> 00:01:08,620
+The graphics in this game are amazing.
 
 23
-00:01:18,450 --> 00:01:23,290
--ed adjectives describe how a person feels (I was bored).
+00:01:08,670 --> 00:01:11,980
+This puzzle game is very addictive.
 
 24
-00:01:23,340 --> 00:01:26,540
-For example: The game is exciting.
+00:01:12,030 --> 00:01:15,170
+Drawing is relaxing after a busy day.
 
 25
-00:01:26,590 --> 00:01:29,480
-I am excited about the new level.
+00:01:15,220 --> 00:01:18,170
+The quiz was challenging but fun.
 
 26
-00:01:29,530 --> 00:01:33,240
-The ending was surprising, so I was surprised.
+00:01:18,220 --> 00:01:18,920
+Your turn.
 
 27
-00:01:33,290 --> 00:01:34,790
-Let's try together.
+00:01:18,970 --> 00:01:27,800
+Pause the video and write your own sentence with graphics.
 
 28
-00:01:34,840 --> 00:01:40,950
-The last level was really blank.
+00:01:27,850 --> 00:01:29,230
+Here is one example.
 
 29
-00:01:41,000 --> 00:01:41,690
-Exciting!
+00:01:29,280 --> 00:01:32,500
+The graphics in this game are amazing.
 
 30
-00:01:41,740 --> 00:01:45,110
-The last level was really exciting.
+00:01:32,550 --> 00:01:35,260
+Now write a question with graphics.
 
 31
-00:01:45,160 --> 00:01:46,130
-And this one.
+00:01:35,310 --> 00:01:41,070
+Pause the video.
 
 32
-00:01:46,180 --> 00:01:52,880
-I was blank when the film ended so early.
+00:01:41,120 --> 00:01:45,590
+For example: Are good graphics important in a game?
 
 33
-00:01:52,930 --> 00:01:53,940
-Disappointed!
+00:01:45,640 --> 00:01:48,400
+This week we played three games.
 
 34
-00:01:53,990 --> 00:01:58,370
-I was disappointed when the film ended so early.
+00:01:48,450 --> 00:01:52,470
+First, we tried a new board game about trains.
 
 35
-00:01:58,420 --> 00:02:02,010
-Noor writes: That puzzle game is very relaxed.
+00:01:52,520 --> 00:01:58,660
+The rules were confusing at first, and my little brother was very annoyed.
 
 36
-00:02:02,060 --> 00:02:07,540
-Can you spot the mistake?
+00:01:58,710 --> 00:02:04,910
+But after twenty minutes it became exciting, and Dad was amazed when Mum won.
 
 37
-00:02:07,590 --> 00:02:08,830
-We need relaxing.
-
-38
-00:02:08,880 --> 00:02:11,970
-That puzzle game is very relaxing.
-
-39
-00:02:12,020 --> 00:02:14,620
-Now think about Family games night.
-
-40
-00:02:14,670 --> 00:02:18,070
-Pause the video and choose.
-
-41
-00:02:18,120 --> 00:02:18,990
-Every Friday!
-
-42
-00:02:19,040 --> 00:02:20,460
-Every Friday.
-
-43
-00:02:20,510 --> 00:02:21,650
-Let's remember.
-
-44
-00:02:21,700 --> 00:02:27,440
+00:02:04,960 --> 00:02:10,510
 -ing adjectives describe the thing that causes a feeling (a boring film).
 
-45
-00:02:27,490 --> 00:02:32,500
+38
+00:02:10,560 --> 00:02:15,440
 -ed adjectives describe how a person feels (I was bored).
 
-46
-00:02:32,550 --> 00:02:35,700
+39
+00:02:15,490 --> 00:02:18,590
 For example: The game is exciting.
 
+40
+00:02:18,640 --> 00:02:21,160
+I am excited about the new level.
+
+41
+00:02:21,210 --> 00:02:25,130
+The ending was surprising, so I was surprised.
+
+42
+00:02:25,180 --> 00:02:26,620
+Let's try together.
+
+43
+00:02:26,670 --> 00:02:32,680
+The last level was really blank.
+
+44
+00:02:32,730 --> 00:02:33,370
+Exciting!
+
+45
+00:02:33,420 --> 00:02:36,630
+The last level was really exciting.
+
+46
+00:02:36,680 --> 00:02:37,600
+And this one.
+
 47
-00:02:35,750 --> 00:02:42,230
+00:02:37,650 --> 00:02:44,190
+I was blank when the film ended so early.
+
+48
+00:02:44,240 --> 00:02:45,190
+Disappointed!
+
+49
+00:02:45,240 --> 00:02:49,430
+I was disappointed when the film ended so early.
+
+50
+00:02:49,480 --> 00:02:53,030
+Noor writes: That puzzle game is very relaxed.
+
+51
+00:02:53,080 --> 00:02:58,540
+Can you spot the mistake?
+
+52
+00:02:58,590 --> 00:02:59,870
+We need relaxing.
+
+53
+00:02:59,920 --> 00:03:03,080
+That puzzle game is very relaxing.
+
+54
+00:03:03,130 --> 00:03:05,810
+Now think about Family games night.
+
+55
+00:03:05,860 --> 00:03:09,310
+Pause the video and choose.
+
+56
+00:03:09,360 --> 00:03:10,370
+Every Friday!
+
+57
+00:03:10,420 --> 00:03:11,970
+Every Friday.
+
+58
+00:03:12,020 --> 00:03:13,120
+Let's remember.
+
+59
+00:03:13,170 --> 00:03:18,680
+-ing adjectives describe the thing that causes a feeling (a boring film).
+
+60
+00:03:18,730 --> 00:03:23,570
+-ed adjectives describe how a person feels (I was bored).
+
+61
+00:03:23,620 --> 00:03:26,730
+For example: The game is exciting.
+
+62
+00:03:26,780 --> 00:03:33,310
 Well done, shining star! Now practise lesson 8.1 on Camday.

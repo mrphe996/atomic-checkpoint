@@ -3,169 +3,229 @@
 You are a shining star!
 
 2
-00:00:02,600 --> 00:00:03,250
+00:00:02,600 --> 00:00:03,240
 I'm Bao.
 
 3
-00:00:03,300 --> 00:00:04,640
+00:00:03,290 --> 00:00:04,630
 Stage 6 English.
 
 4
-00:00:04,690 --> 00:00:07,350
+00:00:04,680 --> 00:00:07,340
 Lesson 7.3: Stay safe!
 
 5
-00:00:07,400 --> 00:00:12,200
+00:00:07,390 --> 00:00:11,350
 Next to the radio is a card for another natural danger.
 
 6
-00:00:12,250 --> 00:00:15,590
+00:00:11,400 --> 00:00:14,660
 Earthquake: a sudden shaking of the ground.
 
 7
-00:00:15,640 --> 00:00:19,150
+00:00:14,710 --> 00:00:18,140
 Broadcast: a programme on radio or TV.
 
 8
-00:00:19,200 --> 00:00:21,660
+00:00:18,190 --> 00:00:20,630
 Shelter: to stay in a safe place.
 
 9
-00:00:21,710 --> 00:00:25,180
+00:00:20,680 --> 00:00:24,120
 Crawl: to move on your hands and knees.
 
 10
-00:00:25,230 --> 00:00:29,370
+00:00:24,170 --> 00:00:28,230
 Cover: to put something over something to protect it.
 
 11
-00:00:29,420 --> 00:00:35,050
+00:00:28,280 --> 00:00:33,820
 Emergency kit: a bag of things you need in a dangerous situation.
 
 12
-00:00:35,100 --> 00:00:38,730
+00:00:33,870 --> 00:00:37,610
 Aftershock: a smaller earthquake after a big one.
 
 13
-00:00:38,780 --> 00:00:41,690
+00:00:37,660 --> 00:00:40,640
 Stay put: to stay where you are.
 
 14
-00:00:41,740 --> 00:00:42,650
+00:00:40,690 --> 00:00:41,560
 Quick check.
 
 15
-00:00:42,700 --> 00:00:46,210
+00:00:41,610 --> 00:00:45,020
 Pause the video and choose.
 
 16
-00:00:46,260 --> 00:00:47,100
+00:00:45,070 --> 00:00:45,870
 Earthquake!
 
 17
-00:00:47,150 --> 00:00:51,550
+00:00:45,920 --> 00:00:50,140
 Earthquake means a sudden shaking of the ground.
 
 18
-00:00:51,600 --> 00:00:58,290
-Before a flood: listen to the weather news and move important things upstairs.
+00:00:50,190 --> 00:00:53,110
+The earthquake shook the whole city.
 
 19
-00:00:58,340 --> 00:01:05,150
-Before, during, after, as soon as, until, while and when tell us when to do something.
+00:00:53,160 --> 00:00:57,060
+We listened to a radio broadcast about the storm.
 
 20
-00:01:05,200 --> 00:01:09,470
-Use imperatives (Drop, Cover, Hold on, Don't run).
+00:00:57,110 --> 00:01:00,340
+We took shelter under a strong table.
 
 21
-00:01:09,520 --> 00:01:14,790
-For example: Before an earthquake, prepare an emergency kit.
+00:01:00,390 --> 00:01:03,430
+Crawl under the table and hold on.
 
 22
-00:01:14,840 --> 00:01:17,840
-Don't move until the shaking stops.
+00:01:03,480 --> 00:01:05,840
+Cover your head with your arms.
 
 23
-00:01:17,890 --> 00:01:20,680
-As soon as it stops, go outside.
+00:01:05,890 --> 00:01:09,260
+Our emergency kit has water and a torch.
 
 24
-00:01:20,730 --> 00:01:22,040
-Let's try together.
+00:01:09,310 --> 00:01:12,190
+An aftershock came ten minutes later.
 
 25
-00:01:22,090 --> 00:01:28,880
-Blank an earthquake, prepare an emergency kit.
+00:01:12,240 --> 00:01:15,310
+Stay put until the shaking stops.
 
 26
-00:01:28,930 --> 00:01:29,460
-Before!
+00:01:15,360 --> 00:01:16,050
+Your turn.
 
 27
-00:01:29,510 --> 00:01:33,900
-Before an earthquake, prepare an emergency kit.
+00:01:16,100 --> 00:01:24,670
+Pause the video and write your own sentence with cover.
 
 28
-00:01:33,950 --> 00:01:34,860
-And this one.
+00:01:24,720 --> 00:01:26,170
+Here is one example.
 
 29
-00:01:34,910 --> 00:01:41,000
-Don't move blank the shaking stops.
+00:01:26,220 --> 00:01:29,050
+Cover your head with your arms.
 
 30
-00:01:41,050 --> 00:01:41,480
-Until!
+00:01:29,100 --> 00:01:31,280
+Now write a question with cover.
 
 31
-00:01:41,530 --> 00:01:44,840
-Don't move until the shaking stops.
+00:01:31,330 --> 00:01:36,950
+Pause the video.
 
 32
-00:01:44,890 --> 00:01:48,590
-Leo writes: While the shaking, hold on to a table.
+00:01:37,000 --> 00:01:40,510
+For example: What should you cover first?
 
 33
-00:01:48,640 --> 00:01:54,010
-Can you spot the mistake?
+00:01:40,560 --> 00:01:47,170
+Before a flood: listen to the weather news and move important things upstairs.
 
 34
-00:01:54,060 --> 00:01:55,090
-We need During.
-
-35
-00:01:55,140 --> 00:01:58,440
-During the shaking, hold on to a table.
-
-36
-00:01:58,490 --> 00:02:01,170
-Now think about Flood safety card.
-
-37
-00:02:01,220 --> 00:02:04,740
-Pause the video and choose.
-
-38
-00:02:04,790 --> 00:02:07,210
-Move important things upstairs!
-
-39
-00:02:07,260 --> 00:02:10,230
-Move important things upstairs.
-
-40
-00:02:10,280 --> 00:02:11,390
-Let's remember.
-
-41
-00:02:11,440 --> 00:02:18,580
+00:01:47,220 --> 00:01:54,090
 Before, during, after, as soon as, until, while and when tell us when to do something.
 
-42
-00:02:18,630 --> 00:02:23,710
+35
+00:01:54,140 --> 00:01:58,370
+Use imperatives (Drop, Cover, Hold on, Don't run).
+
+36
+00:01:58,420 --> 00:02:03,610
 For example: Before an earthquake, prepare an emergency kit.
 
+37
+00:02:03,660 --> 00:02:06,740
+Don't move until the shaking stops.
+
+38
+00:02:06,790 --> 00:02:09,580
+As soon as it stops, go outside.
+
+39
+00:02:09,630 --> 00:02:11,030
+Let's try together.
+
+40
+00:02:11,080 --> 00:02:18,100
+Blank an earthquake, prepare an emergency kit.
+
+41
+00:02:18,150 --> 00:02:18,660
+Before!
+
+42
+00:02:18,710 --> 00:02:23,010
+Before an earthquake, prepare an emergency kit.
+
 43
-00:02:23,760 --> 00:02:30,230
+00:02:23,060 --> 00:02:24,000
+And this one.
+
+44
+00:02:24,050 --> 00:02:30,220
+Don't move blank the shaking stops.
+
+45
+00:02:30,270 --> 00:02:30,700
+Until!
+
+46
+00:02:30,750 --> 00:02:34,010
+Don't move until the shaking stops.
+
+47
+00:02:34,060 --> 00:02:37,830
+Leo writes: While the shaking, hold on to a table.
+
+48
+00:02:37,880 --> 00:02:43,290
+Can you spot the mistake?
+
+49
+00:02:43,340 --> 00:02:44,420
+We need During.
+
+50
+00:02:44,470 --> 00:02:47,890
+During the shaking, hold on to a table.
+
+51
+00:02:47,940 --> 00:02:50,530
+Now think about Flood safety card.
+
+52
+00:02:50,580 --> 00:02:54,020
+Pause the video and choose.
+
+53
+00:02:54,070 --> 00:02:56,470
+Move important things upstairs!
+
+54
+00:02:56,520 --> 00:02:59,470
+Move important things upstairs.
+
+55
+00:02:59,520 --> 00:03:00,600
+Let's remember.
+
+56
+00:03:00,650 --> 00:03:07,670
+Before, during, after, as soon as, until, while and when tell us when to do something.
+
+57
+00:03:07,720 --> 00:03:13,020
+For example: Before an earthquake, prepare an emergency kit.
+
+58
+00:03:13,070 --> 00:03:19,510
 Well done, shining star! Now practise lesson 7.3 on Camday.

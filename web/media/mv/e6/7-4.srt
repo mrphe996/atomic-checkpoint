@@ -1,171 +1,231 @@
 1
-00:00:00,600 --> 00:00:02,490
+00:00:00,600 --> 00:00:02,520
 You are a shining star!
 
 2
-00:00:02,540 --> 00:00:03,160
+00:00:02,570 --> 00:00:03,210
 I'm Bao.
 
 3
-00:00:03,210 --> 00:00:04,510
+00:00:03,260 --> 00:00:04,580
 Stage 6 English.
 
 4
-00:00:04,560 --> 00:00:07,670
+00:00:04,630 --> 00:00:07,780
 Lesson 7.4: A special place.
 
 5
-00:00:07,720 --> 00:00:15,020
+00:00:07,830 --> 00:00:14,390
 In the Weather Station library, Leo finds a travel diary by an explorer called Hannah.
 
 6
-00:00:15,070 --> 00:00:18,550
+00:00:14,440 --> 00:00:17,860
 Ancient: very old, from thousands of years ago.
 
 7
-00:00:18,600 --> 00:00:24,140
+00:00:17,910 --> 00:00:23,380
 Ruins: the parts of a building that are left after it is destroyed.
 
 8
-00:00:24,190 --> 00:00:26,860
+00:00:23,430 --> 00:00:26,160
 Preserved: kept in good condition.
 
 9
-00:00:26,910 --> 00:00:30,210
+00:00:26,210 --> 00:00:29,580
 Fascinating: extremely interesting.
 
 10
-00:00:30,260 --> 00:00:33,060
+00:00:29,630 --> 00:00:32,360
 Surrounded: with things all around.
 
 11
-00:00:33,110 --> 00:00:35,970
+00:00:32,410 --> 00:00:35,210
 Famous: known by many people.
 
 12
-00:00:36,020 --> 00:00:37,960
+00:00:35,260 --> 00:00:37,160
 Peaceful: calm and quiet.
 
 13
-00:00:38,010 --> 00:00:42,730
+00:00:37,210 --> 00:00:41,840
 Landscape: everything you can see in an area of land.
 
 14
-00:00:42,780 --> 00:00:43,680
+00:00:41,890 --> 00:00:42,730
 Quick check.
 
 15
-00:00:43,730 --> 00:00:47,200
+00:00:42,780 --> 00:00:46,130
 Pause the video and choose.
 
 16
-00:00:47,250 --> 00:00:47,840
+00:00:46,180 --> 00:00:46,750
 Ancient!
 
 17
-00:00:47,890 --> 00:00:52,510
+00:00:46,800 --> 00:00:51,310
 Ancient means very old, from thousands of years ago.
 
 18
-00:00:52,560 --> 00:00:58,980
-Herculaneum is a small Roman town on the coast of Italy, close to the city of Naples.
+00:00:51,360 --> 00:00:54,680
+Herculaneum is an ancient Roman town.
 
 19
-00:00:59,030 --> 00:01:02,920
-It is famous for its amazingly preserved houses.
+00:00:54,730 --> 00:00:58,090
+We walked through the ruins of old houses.
 
 20
-00:01:02,970 --> 00:01:10,060
-Famous for, full of, surrounded by, covered in, close to, popular with, different from.
+00:00:58,140 --> 00:01:02,110
+The houses are well preserved under the ash.
 
 21
-00:01:10,110 --> 00:01:14,610
-For example: The town is famous for its hot springs.
+00:01:02,160 --> 00:01:05,060
+The old paintings were fascinating.
 
 22
-00:01:14,660 --> 00:01:18,020
-The lake is surrounded by mountains.
+00:01:05,110 --> 00:01:07,500
+The town is surrounded by hills.
 
 23
-00:01:18,070 --> 00:01:20,910
-The streets were full of tourists.
+00:01:07,550 --> 00:01:10,910
+The town is famous for its old houses.
 
 24
-00:01:20,960 --> 00:01:22,410
-Let's try together.
+00:01:10,960 --> 00:01:13,910
+The garden was quiet and peaceful.
 
 25
-00:01:22,460 --> 00:01:29,280
-The island is famous blank its black sand.
+00:01:13,960 --> 00:01:17,750
+The landscape around the volcano is green.
 
 26
-00:01:29,330 --> 00:01:29,590
-For!
+00:01:17,800 --> 00:01:18,510
+Your turn.
 
 27
-00:01:29,640 --> 00:01:33,190
-The island is famous for its black sand.
+00:01:18,560 --> 00:01:27,630
+Pause the video and write your own sentence with surrounded.
 
 28
-00:01:33,240 --> 00:01:34,230
-And this one.
+00:01:27,680 --> 00:01:29,120
+Here is one example.
 
 29
-00:01:34,280 --> 00:01:40,980
-The lake is surrounded blank pine trees.
+00:01:29,170 --> 00:01:32,060
+The town is surrounded by hills.
 
 30
-00:01:41,030 --> 00:01:41,200
-By!
+00:01:32,110 --> 00:01:34,780
+Now write a question with surrounded.
 
 31
-00:01:41,250 --> 00:01:44,470
-The lake is surrounded by pine trees.
+00:01:34,830 --> 00:01:40,500
+Pause the video.
 
 32
-00:01:44,520 --> 00:01:48,550
-Leo writes: The market was full with of colourful fruit.
+00:01:40,550 --> 00:01:44,660
+For example: What is your school surrounded by?
 
 33
-00:01:48,600 --> 00:01:53,920
-Can you spot the mistake?
+00:01:44,710 --> 00:01:51,260
+Herculaneum is a small Roman town on the coast of Italy, close to the city of Naples.
 
 34
-00:01:53,970 --> 00:01:54,730
-We need of.
+00:01:51,310 --> 00:01:55,200
+It is famous for its amazingly preserved houses.
 
 35
-00:01:54,780 --> 00:01:58,170
-The market was full of colourful fruit.
-
-36
-00:01:58,220 --> 00:02:00,660
-Now think about The buried town.
-
-37
-00:02:00,710 --> 00:02:04,160
-Pause the video and choose.
-
-38
-00:02:04,210 --> 00:02:06,980
-On the coast of Italy, close to Naples!
-
-39
-00:02:07,030 --> 00:02:11,220
-On the coast of Italy, close to the city of Naples.
-
-40
-00:02:11,270 --> 00:02:12,370
-Let's remember.
-
-41
-00:02:12,420 --> 00:02:19,570
+00:01:55,250 --> 00:02:02,390
 Famous for, full of, surrounded by, covered in, close to, popular with, different from.
 
-42
-00:02:19,620 --> 00:02:23,820
+36
+00:02:02,440 --> 00:02:06,840
 For example: The town is famous for its hot springs.
 
+37
+00:02:06,890 --> 00:02:09,890
+The lake is surrounded by mountains.
+
+38
+00:02:09,940 --> 00:02:13,090
+The streets were full of tourists.
+
+39
+00:02:13,140 --> 00:02:14,590
+Let's try together.
+
+40
+00:02:14,640 --> 00:02:21,450
+The island is famous blank its black sand.
+
+41
+00:02:21,500 --> 00:02:21,760
+For!
+
+42
+00:02:21,810 --> 00:02:25,410
+The island is famous for its black sand.
+
 43
-00:02:23,870 --> 00:02:30,110
+00:02:25,460 --> 00:02:26,380
+And this one.
+
+44
+00:02:26,430 --> 00:02:32,920
+The lake is surrounded blank pine trees.
+
+45
+00:02:32,970 --> 00:02:33,150
+By!
+
+46
+00:02:33,200 --> 00:02:36,460
+The lake is surrounded by pine trees.
+
+47
+00:02:36,510 --> 00:02:40,680
+Leo writes: The market was full with of colourful fruit.
+
+48
+00:02:40,730 --> 00:02:46,120
+Can you spot the mistake?
+
+49
+00:02:46,170 --> 00:02:46,960
+We need of.
+
+50
+00:02:47,010 --> 00:02:50,500
+The market was full of colourful fruit.
+
+51
+00:02:50,550 --> 00:02:52,890
+Now think about The buried town.
+
+52
+00:02:52,940 --> 00:02:56,310
+Pause the video and choose.
+
+53
+00:02:56,360 --> 00:02:59,100
+On the coast of Italy, close to Naples!
+
+54
+00:02:59,150 --> 00:03:03,300
+On the coast of Italy, close to the city of Naples.
+
+55
+00:03:03,350 --> 00:03:04,450
+Let's remember.
+
+56
+00:03:04,500 --> 00:03:11,630
+Famous for, full of, surrounded by, covered in, close to, popular with, different from.
+
+57
+00:03:11,680 --> 00:03:16,110
+For example: The town is famous for its hot springs.
+
+58
+00:03:16,160 --> 00:03:22,590
 Well done, shining star! Now practise lesson 7.4 on Camday.

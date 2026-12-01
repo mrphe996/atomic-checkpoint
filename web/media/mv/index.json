@@ -162558,7 +162558,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "7.2": {
@@ -162870,14 +162870,14 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "7.3": {
-   "src": "media/mv/e6/7-3.mp4",
+   "src": "media/mv/e6/7-3.mp4?v=10085179",
    "poster": "media/mv/e6/7-3_poster.jpg",
    "srt": "media/mv/e6/7-3.srt",
-   "dur": 150.28,
+   "dur": 199.56,
    "captions": [
     [
      0.6,
@@ -162888,213 +162888,293 @@
      "I'm Bao."
     ],
     [
-     3.3,
+     3.29,
      "Stage 6 English."
     ],
     [
-     4.69,
+     4.68,
      "Lesson 7.3: Stay safe!"
     ],
     [
-     7.4,
+     7.39,
      "Next to the radio is a card for another natural danger."
     ],
     [
-     12.25,
+     11.4,
      "Earthquake: a sudden shaking of the ground."
     ],
     [
-     15.64,
+     14.71,
      "Broadcast: a programme on radio or TV."
     ],
     [
-     19.2,
+     18.19,
      "Shelter: to stay in a safe place."
     ],
     [
-     21.71,
+     20.68,
      "Crawl: to move on your hands and knees."
     ],
     [
-     25.23,
+     24.17,
      "Cover: to put something over something to protect it."
     ],
     [
-     29.42,
+     28.28,
      "Emergency kit: a bag of things you need in a dangerous situation."
     ],
     [
-     35.1,
+     33.87,
      "Aftershock: a smaller earthquake after a big one."
     ],
     [
-     38.78,
+     37.66,
      "Stay put: to stay where you are."
     ],
     [
-     41.74,
+     40.69,
      "Quick check."
     ],
     [
-     42.7,
+     41.61,
      "Pause the video and choose."
     ],
     [
-     46.26,
+     45.07,
      "Earthquake!"
     ],
     [
-     47.15,
+     45.92,
      "Earthquake means a sudden shaking of the ground."
     ],
     [
-     51.6,
+     50.19,
+     "The earthquake shook the whole city."
+    ],
+    [
+     53.16,
+     "We listened to a radio broadcast about the storm."
+    ],
+    [
+     57.11,
+     "We took shelter under a strong table."
+    ],
+    [
+     60.39,
+     "Crawl under the table and hold on."
+    ],
+    [
+     63.48,
+     "Cover your head with your arms."
+    ],
+    [
+     65.89,
+     "Our emergency kit has water and a torch."
+    ],
+    [
+     69.31,
+     "An aftershock came ten minutes later."
+    ],
+    [
+     72.24,
+     "Stay put until the shaking stops."
+    ],
+    [
+     75.36,
+     "Your turn."
+    ],
+    [
+     76.1,
+     "Pause the video and write your own sentence with cover."
+    ],
+    [
+     84.72,
+     "Here is one example."
+    ],
+    [
+     86.22,
+     "Cover your head with your arms."
+    ],
+    [
+     89.1,
+     "Now write a question with cover."
+    ],
+    [
+     91.33,
+     "Pause the video."
+    ],
+    [
+     97.0,
+     "For example: What should you cover first?"
+    ],
+    [
+     100.56,
      "Before a flood: listen to the weather news and move important things upstairs."
     ],
     [
-     58.34,
+     107.22,
      "Before, during, after, as soon as, until, while and when tell us when to do something."
     ],
     [
-     65.2,
+     114.14,
      "Use imperatives (Drop, Cover, Hold on, Don't run)."
     ],
     [
-     69.52,
+     118.42,
      "For example: Before an earthquake, prepare an emergency kit."
     ],
     [
-     74.84,
+     123.66,
      "Don't move until the shaking stops."
     ],
     [
-     77.89,
+     126.79,
      "As soon as it stops, go outside."
     ],
     [
-     80.73,
+     129.63,
      "Let's try together."
     ],
     [
-     82.09,
+     131.08,
      "Blank an earthquake, prepare an emergency kit."
     ],
     [
-     88.93,
+     138.15,
      "Before!"
     ],
     [
-     89.51,
+     138.71,
      "Before an earthquake, prepare an emergency kit."
     ],
     [
-     93.95,
+     143.06,
      "And this one."
     ],
     [
-     94.91,
+     144.05,
      "Don't move blank the shaking stops."
     ],
     [
-     101.05,
+     150.27,
      "Until!"
     ],
     [
-     101.53,
+     150.75,
      "Don't move until the shaking stops."
     ],
     [
-     104.89,
+     154.06,
      "Leo writes: While the shaking, hold on to a table."
     ],
     [
-     108.64,
+     157.88,
      "Can you spot the mistake?"
     ],
     [
-     114.06,
+     163.34,
      "We need During."
     ],
     [
-     115.14,
+     164.47,
      "During the shaking, hold on to a table."
     ],
     [
-     118.49,
+     167.94,
      "Now think about Flood safety card."
     ],
     [
-     121.22,
+     170.58,
      "Pause the video and choose."
     ],
     [
-     124.79,
+     174.07,
      "Move important things upstairs!"
     ],
     [
-     127.26,
+     176.52,
      "Move important things upstairs."
     ],
     [
-     130.28,
+     179.52,
      "Let's remember."
     ],
     [
-     131.44,
+     180.65,
      "Before, during, after, as soon as, until, while and when tell us when to do something."
     ],
     [
-     138.63,
+     187.72,
      "For example: Before an earthquake, prepare an emergency kit."
     ],
     [
-     143.76,
+     193.07,
      "Well done, shining star! Now practise lesson 7.3 on Camday."
     ]
    ],
    "times": {
-    "7.3-k1": 45.21,
-    "7.3-k2": 123.74
+    "7.3-k1": 44.02,
+    "7.3-k2": 173.02
    },
    "chapters": [
     [
-     7.15,
+     7.14,
      "Flood safety card"
     ],
     [
-     11.99,
+     11.15,
      "New words"
     ],
     [
-     24.98,
+     23.92,
      "More new words"
     ],
     [
-     41.49,
+     40.44,
      "Quick check"
     ],
     [
-     51.35,
+     49.94,
+     "Words in action"
+    ],
+    [
+     56.86,
+     "Words in action"
+    ],
+    [
+     63.23,
+     "Words in action"
+    ],
+    [
+     69.06,
+     "Words in action"
+    ],
+    [
+     75.11,
+     "Your turn to write"
+    ],
+    [
+     100.31,
      "Read along: Flood safety card"
     ],
     [
-     58.09,
+     106.97,
      "Connecting words for safety advice"
     ],
     [
-     80.48,
+     129.38,
      "Together"
     ],
     [
-     104.64,
+     153.81,
      "Spot the mistake"
     ],
     [
-     118.24,
+     167.69,
      "Your turn"
     ],
     [
-     130.03,
+     179.27,
      "Remember"
     ]
    ],
@@ -163102,10 +163182,318 @@
    "burned": true
   },
   "7.4": {
-   "src": "media/mv/e6/7-4.mp4",
+   "src": "media/mv/e6/7-4.mp4?v=10167494",
    "poster": "media/mv/e6/7-4_poster.jpg",
    "srt": "media/mv/e6/7-4.srt",
-   "dur": 150.16,
+   "dur": 202.64,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.57,
+     "I'm Bao."
+    ],
+    [
+     3.26,
+     "Stage 6 English."
+    ],
+    [
+     4.63,
+     "Lesson 7.4: A special place."
+    ],
+    [
+     7.83,
+     "In the Weather Station library, Leo finds a travel diary by an explorer called Hannah."
+    ],
+    [
+     14.44,
+     "Ancient: very old, from thousands of years ago."
+    ],
+    [
+     17.91,
+     "Ruins: the parts of a building that are left after it is destroyed."
+    ],
+    [
+     23.43,
+     "Preserved: kept in good condition."
+    ],
+    [
+     26.21,
+     "Fascinating: extremely interesting."
+    ],
+    [
+     29.63,
+     "Surrounded: with things all around."
+    ],
+    [
+     32.41,
+     "Famous: known by many people."
+    ],
+    [
+     35.26,
+     "Peaceful: calm and quiet."
+    ],
+    [
+     37.21,
+     "Landscape: everything you can see in an area of land."
+    ],
+    [
+     41.89,
+     "Quick check."
+    ],
+    [
+     42.78,
+     "Pause the video and choose."
+    ],
+    [
+     46.18,
+     "Ancient!"
+    ],
+    [
+     46.8,
+     "Ancient means very old, from thousands of years ago."
+    ],
+    [
+     51.36,
+     "Herculaneum is an ancient Roman town."
+    ],
+    [
+     54.73,
+     "We walked through the ruins of old houses."
+    ],
+    [
+     58.14,
+     "The houses are well preserved under the ash."
+    ],
+    [
+     62.16,
+     "The old paintings were fascinating."
+    ],
+    [
+     65.11,
+     "The town is surrounded by hills."
+    ],
+    [
+     67.55,
+     "The town is famous for its old houses."
+    ],
+    [
+     70.96,
+     "The garden was quiet and peaceful."
+    ],
+    [
+     73.96,
+     "The landscape around the volcano is green."
+    ],
+    [
+     77.8,
+     "Your turn."
+    ],
+    [
+     78.56,
+     "Pause the video and write your own sentence with surrounded."
+    ],
+    [
+     87.68,
+     "Here is one example."
+    ],
+    [
+     89.17,
+     "The town is surrounded by hills."
+    ],
+    [
+     92.11,
+     "Now write a question with surrounded."
+    ],
+    [
+     94.83,
+     "Pause the video."
+    ],
+    [
+     100.55,
+     "For example: What is your school surrounded by?"
+    ],
+    [
+     104.71,
+     "Herculaneum is a small Roman town on the coast of Italy, close to the city of Naples."
+    ],
+    [
+     111.31,
+     "It is famous for its amazingly preserved houses."
+    ],
+    [
+     115.25,
+     "Famous for, full of, surrounded by, covered in, close to, popular with, different from."
+    ],
+    [
+     122.44,
+     "For example: The town is famous for its hot springs."
+    ],
+    [
+     126.89,
+     "The lake is surrounded by mountains."
+    ],
+    [
+     129.94,
+     "The streets were full of tourists."
+    ],
+    [
+     133.14,
+     "Let's try together."
+    ],
+    [
+     134.64,
+     "The island is famous blank its black sand."
+    ],
+    [
+     141.5,
+     "For!"
+    ],
+    [
+     141.81,
+     "The island is famous for its black sand."
+    ],
+    [
+     145.46,
+     "And this one."
+    ],
+    [
+     146.43,
+     "The lake is surrounded blank pine trees."
+    ],
+    [
+     152.97,
+     "By!"
+    ],
+    [
+     153.2,
+     "The lake is surrounded by pine trees."
+    ],
+    [
+     156.51,
+     "Leo writes: The market was full with of colourful fruit."
+    ],
+    [
+     160.73,
+     "Can you spot the mistake?"
+    ],
+    [
+     166.17,
+     "We need of."
+    ],
+    [
+     167.01,
+     "The market was full of colourful fruit."
+    ],
+    [
+     170.55,
+     "Now think about The buried town."
+    ],
+    [
+     172.94,
+     "Pause the video and choose."
+    ],
+    [
+     176.36,
+     "On the coast of Italy, close to Naples!"
+    ],
+    [
+     179.15,
+     "On the coast of Italy, close to the city of Naples."
+    ],
+    [
+     183.35,
+     "Let's remember."
+    ],
+    [
+     184.5,
+     "Famous for, full of, surrounded by, covered in, close to, popular with, different from."
+    ],
+    [
+     191.68,
+     "For example: The town is famous for its hot springs."
+    ],
+    [
+     196.16,
+     "Well done, shining star! Now practise lesson 7.4 on Camday."
+    ]
+   ],
+   "times": {
+    "7.4-k1": 45.13,
+    "7.4-k2": 175.31
+   },
+   "chapters": [
+    [
+     7.58,
+     "The buried town"
+    ],
+    [
+     14.19,
+     "New words"
+    ],
+    [
+     29.38,
+     "More new words"
+    ],
+    [
+     41.64,
+     "Quick check"
+    ],
+    [
+     51.11,
+     "Words in action"
+    ],
+    [
+     57.89,
+     "Words in action"
+    ],
+    [
+     64.86,
+     "Words in action"
+    ],
+    [
+     70.71,
+     "Words in action"
+    ],
+    [
+     77.55,
+     "Your turn to write"
+    ],
+    [
+     104.45,
+     "Read along: The buried town"
+    ],
+    [
+     115.0,
+     "Adjectives + prepositions to describe places"
+    ],
+    [
+     132.89,
+     "Together"
+    ],
+    [
+     156.26,
+     "Spot the mistake"
+    ],
+    [
+     170.3,
+     "Your turn"
+    ],
+    [
+     183.1,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "7.5": {
+   "src": "media/mv/e6/7-5.mp4?v=9001092",
+   "poster": "media/mv/e6/7-5_poster.jpg",
+   "srt": "media/mv/e6/7-5.srt",
+   "dur": 183.48,
    "captions": [
     [
      0.6,
@@ -163116,445 +163504,297 @@
      "I'm Bao."
     ],
     [
-     3.21,
+     3.22,
      "Stage 6 English."
     ],
     [
-     4.56,
-     "Lesson 7.4: A special place."
-    ],
-    [
-     7.72,
-     "In the Weather Station library, Leo finds a travel diary by an explorer called Hannah."
-    ],
-    [
-     15.07,
-     "Ancient: very old, from thousands of years ago."
-    ],
-    [
-     18.6,
-     "Ruins: the parts of a building that are left after it is destroyed."
-    ],
-    [
-     24.19,
-     "Preserved: kept in good condition."
-    ],
-    [
-     26.91,
-     "Fascinating: extremely interesting."
-    ],
-    [
-     30.26,
-     "Surrounded: with things all around."
-    ],
-    [
-     33.11,
-     "Famous: known by many people."
-    ],
-    [
-     36.02,
-     "Peaceful: calm and quiet."
-    ],
-    [
-     38.01,
-     "Landscape: everything you can see in an area of land."
-    ],
-    [
-     42.78,
-     "Quick check."
-    ],
-    [
-     43.73,
-     "Pause the video and choose."
-    ],
-    [
-     47.25,
-     "Ancient!"
-    ],
-    [
-     47.89,
-     "Ancient means very old, from thousands of years ago."
-    ],
-    [
-     52.56,
-     "Herculaneum is a small Roman town on the coast of Italy, close to the city of Naples."
-    ],
-    [
-     59.03,
-     "It is famous for its amazingly preserved houses."
-    ],
-    [
-     62.97,
-     "Famous for, full of, surrounded by, covered in, close to, popular with, different from."
-    ],
-    [
-     70.11,
-     "For example: The town is famous for its hot springs."
-    ],
-    [
-     74.66,
-     "The lake is surrounded by mountains."
-    ],
-    [
-     78.07,
-     "The streets were full of tourists."
-    ],
-    [
-     80.96,
-     "Let's try together."
-    ],
-    [
-     82.46,
-     "The island is famous blank its black sand."
-    ],
-    [
-     89.33,
-     "For!"
-    ],
-    [
-     89.64,
-     "The island is famous for its black sand."
-    ],
-    [
-     93.24,
-     "And this one."
-    ],
-    [
-     94.28,
-     "The lake is surrounded blank pine trees."
-    ],
-    [
-     101.03,
-     "By!"
-    ],
-    [
-     101.25,
-     "The lake is surrounded by pine trees."
-    ],
-    [
-     104.52,
-     "Leo writes: The market was full with of colourful fruit."
-    ],
-    [
-     108.6,
-     "Can you spot the mistake?"
-    ],
-    [
-     113.97,
-     "We need of."
-    ],
-    [
-     114.78,
-     "The market was full of colourful fruit."
-    ],
-    [
-     118.22,
-     "Now think about The buried town."
-    ],
-    [
-     120.71,
-     "Pause the video and choose."
-    ],
-    [
-     124.21,
-     "On the coast of Italy, close to Naples!"
-    ],
-    [
-     127.03,
-     "On the coast of Italy, close to the city of Naples."
-    ],
-    [
-     131.27,
-     "Let's remember."
-    ],
-    [
-     132.42,
-     "Famous for, full of, surrounded by, covered in, close to, popular with, different from."
-    ],
-    [
-     139.62,
-     "For example: The town is famous for its hot springs."
-    ],
-    [
-     143.87,
-     "Well done, shining star! Now practise lesson 7.4 on Camday."
-    ]
-   ],
-   "times": {
-    "7.4-k1": 46.2,
-    "7.4-k2": 123.16
-   },
-   "chapters": [
-    [
-     7.47,
-     "The buried town"
-    ],
-    [
-     14.82,
-     "New words"
-    ],
-    [
-     30.02,
-     "More new words"
-    ],
-    [
-     42.53,
-     "Quick check"
-    ],
-    [
-     52.31,
-     "Read along: The buried town"
-    ],
-    [
-     62.73,
-     "Adjectives + prepositions to describe places"
-    ],
-    [
-     80.71,
-     "Together"
-    ],
-    [
-     104.27,
-     "Spot the mistake"
-    ],
-    [
-     117.97,
-     "Your turn"
-    ],
-    [
-     131.02,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "7.5": {
-   "src": "media/mv/e6/7-5.mp4",
-   "poster": "media/mv/e6/7-5_poster.jpg",
-   "srt": "media/mv/e6/7-5.srt",
-   "dur": 136.08,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.53,
-     "I'm Bao."
-    ],
-    [
-     3.2,
-     "Stage 6 English."
-    ],
-    [
-     4.55,
+     4.57,
      "Lesson 7.5: Thank you, sun."
     ],
     [
-     7.61,
+     7.64,
      "On the roof of the Weather Station, the X marks a small brass plate."
     ],
     [
-     12.56,
+     12.38,
      "A poem is written on it."
     ],
     [
-     14.85,
+     14.6,
      "Grateful: feeling thanks for something."
     ],
     [
-     17.78,
+     17.52,
      "Ripen: to become ready to eat."
     ],
     [
-     20.59,
+     20.32,
      "Shadow: a dark shape made when something blocks the light."
     ],
     [
-     25.14,
+     24.72,
      "Gleam: to shine softly."
     ],
     [
-     27.5,
+     27.02,
      "Horizon: the line where the sky seems to meet the land or sea."
     ],
     [
-     32.2,
+     31.49,
      "Melt: to change from solid to liquid with heat."
     ],
     [
-     36.32,
+     35.42,
      "Blaze: to burn or shine very brightly."
     ],
     [
-     39.21,
+     38.36,
      "Rhythm: a regular pattern of sounds."
     ],
     [
-     42.5,
+     41.7,
      "Quick check."
     ],
     [
-     43.46,
+     42.65,
      "Pause the video and choose."
     ],
     [
-     47.03,
+     46.19,
      "Grateful!"
     ],
     [
-     47.78,
+     46.91,
      "Grateful means feeling thanks for something."
     ],
     [
-     52.01,
+     51.02,
+     "I am grateful for the warm sun."
+    ],
+    [
+     53.69,
+     "The sun helps the mangoes ripen."
+    ],
+    [
+     56.68,
+     "My shadow is long in the evening."
+    ],
+    [
+     59.2,
+     "The river gleams in the morning light."
+    ],
+    [
+     62.09,
+     "The sun rose over the horizon."
+    ],
+    [
+     64.79,
+     "The ice cream melted in the sun."
+    ],
+    [
+     67.79,
+     "The sun blazed in the summer sky."
+    ],
+    [
+     70.49,
+     "The poem has a happy rhythm."
+    ],
+    [
+     73.11,
+     "Your turn."
+    ],
+    [
+     73.87,
+     "Pause the video and write your own sentence with horizon."
+    ],
+    [
+     82.8,
+     "Here is one example."
+    ],
+    [
+     84.32,
+     "The sun rose over the horizon."
+    ],
+    [
+     87.16,
+     "Now write a question with horizon."
+    ],
+    [
+     89.81,
+     "Pause the video."
+    ],
+    [
+     95.61,
+     "For example: What can you see on the horizon?"
+    ],
+    [
+     99.57,
      "Dear Sun, I'm writing just to say."
     ],
     [
-     54.94,
+     102.41,
      "Talk to the thing you are thanking (Dear Sun, thank you for...)."
     ],
     [
-     60.31,
+     107.62,
      "Give a reason in every verse with for plus noun or -ing."
     ],
     [
-     65.07,
+     112.4,
      "Use pairs of rhyming words to give the poem rhythm."
     ],
     [
-     69.67,
+     116.77,
      "For example: Thank you for the light you bring."
     ],
     [
-     73.81,
+     120.77,
      "Thank you for warming the sea."
     ],
     [
-     76.65,
+     123.31,
      "Let's try together."
     ],
     [
-     78.09,
+     124.72,
      "Thank you blank the light you bring."
     ],
     [
-     84.37,
+     130.93,
      "For!"
     ],
     [
-     84.64,
+     131.24,
      "Thank you for the light you bring."
     ],
     [
-     87.48,
+     134.42,
      "And this one."
     ],
     [
-     88.41,
+     135.39,
      "Thank you for blank the sea."
     ],
     [
-     93.96,
+     141.03,
      "Warming!"
     ],
     [
-     94.55,
+     141.64,
      "Thank you for warming the sea."
     ],
     [
-     97.3,
+     144.51,
      "Leo writes: Dear Moon, thank you for guide me home."
     ],
     [
-     100.87,
+     148.4,
      "Can you spot the mistake?"
     ],
     [
-     106.18,
+     153.85,
      "We need guiding."
     ],
     [
-     107.34,
+     155.08,
      "Dear Moon, thank you for guiding me home."
     ],
     [
-     110.86,
+     158.76,
      "Now think about Dear Sun."
     ],
     [
-     112.87,
+     160.72,
      "Pause the video and choose."
     ],
     [
-     116.44,
+     164.23,
      "The Sun!"
     ],
     [
-     117.27,
+     164.95,
      "Dear Sun."
     ],
     [
-     118.76,
+     166.31,
      "Let's remember."
     ],
     [
-     119.87,
+     167.42,
      "Talk to the thing you are thanking (Dear Sun, thank you for...)."
     ],
     [
-     125.2,
+     172.71,
      "For example: Thank you for the light you bring."
     ],
     [
-     129.49,
+     176.92,
      "Well done, shining star! Now practise lesson 7.5 on Camday."
     ]
    ],
    "times": {
-    "7.5-k1": 45.98,
-    "7.5-k2": 115.39
+    "7.5-k1": 45.14,
+    "7.5-k2": 163.18
    },
    "chapters": [
     [
-     7.36,
+     7.39,
      "Dear Sun"
     ],
     [
-     14.6,
+     14.35,
      "New words"
     ],
     [
-     27.25,
+     26.77,
      "More new words"
     ],
     [
-     42.25,
+     41.45,
      "Quick check"
     ],
     [
-     51.76,
+     50.77,
+     "Words in action"
+    ],
+    [
+     56.43,
+     "Words in action"
+    ],
+    [
+     61.84,
+     "Words in action"
+    ],
+    [
+     67.54,
+     "Words in action"
+    ],
+    [
+     72.86,
+     "Your turn to write"
+    ],
+    [
+     99.32,
      "Read along: Dear Sun"
     ],
     [
-     54.69,
+     102.16,
      "Writing a thank-you poem"
     ],
     [
-     76.39,
+     123.06,
      "Together"
     ],
     [
-     97.05,
+     144.26,
      "Spot the mistake"
     ],
     [
-     110.61,
+     158.51,
      "Your turn"
     ],
     [
-     118.51,
+     166.06,
      "Remember"
     ]
    ],
@@ -163562,239 +163802,319 @@
    "burned": true
   },
   "7.6": {
-   "src": "media/mv/e6/7-6.mp4",
+   "src": "media/mv/e6/7-6.mp4?v=9793882",
    "poster": "media/mv/e6/7-6_poster.jpg",
    "srt": "media/mv/e6/7-6.srt",
-   "dur": 148.12,
+   "dur": 198.44,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.63,
+     2.59,
      "I'm Bao."
     ],
     [
-     3.34,
+     3.29,
      "Stage 6 English."
     ],
     [
-     4.75,
+     4.68,
      "Lesson 7.6: Storm report."
     ],
     [
-     7.76,
+     7.64,
      "STORM HITS THE FUTURE CITY, NOBODY HURT."
     ],
     [
-     11.56,
+     11.06,
      "Headline: the title of a news report."
     ],
     [
-     14.39,
+     13.74,
      "Reporter: a person who writes the news."
     ],
     [
-     17.93,
+     17.11,
      "Damage: harm done to something."
     ],
     [
-     20.35,
+     19.51,
      "Rescue: to save someone from danger."
     ],
     [
-     23.72,
+     22.84,
      "Power cut: a time when there is no electricity."
     ],
     [
-     27.32,
+     26.44,
      "Wind speed: how fast the wind is moving."
     ],
     [
-     30.93,
+     30.05,
      "Residents: people who live in a place."
     ],
     [
-     33.94,
+     32.74,
      "According to: as said by someone."
     ],
     [
-     37.11,
+     35.62,
      "Quick check."
     ],
     [
-     38.06,
+     36.55,
      "Pause the video and choose."
     ],
     [
-     41.58,
+     40.03,
      "Headline!"
     ],
     [
-     42.3,
+     40.69,
      "Headline means the title of a news report."
     ],
     [
-     46.22,
+     44.33,
+     "The headline was in big black letters."
+    ],
+    [
+     47.49,
+     "A reporter spoke to the residents."
+    ],
+    [
+     50.2,
+     "The storm caused a lot of damage."
+    ],
+    [
+     53.18,
+     "Firefighters rescued a cat from a tree."
+    ],
+    [
+     56.46,
+     "There was a power cut all night."
+    ],
+    [
+     59.26,
+     "The wind speed reached 130 kilometres per hour."
+    ],
+    [
+     63.5,
+     "Residents cleaned the streets the next day."
+    ],
+    [
+     67.41,
+     "According to the news, nobody was hurt."
+    ],
+    [
+     70.92,
+     "Your turn."
+    ],
+    [
+     71.7,
+     "Pause the video and write your own sentence with power cut."
+    ],
+    [
+     80.89,
+     "Here is one example."
+    ],
+    [
+     82.43,
+     "There was a power cut all night."
+    ],
+    [
+     85.43,
+     "Now write a question with power cut."
+    ],
+    [
+     88.2,
+     "Pause the video."
+    ],
+    [
+     93.98,
+     "For example: What do you do in a power cut?"
+    ],
+    [
+     97.68,
      "A powerful storm hit the Future City on Monday night."
     ],
     [
-     50.95,
+     102.18,
      "According to the Weather Station, the wind reached 130 kilometres per hour."
     ],
     [
-     57.56,
+     108.48,
      "Give the headline, then the key facts (what, where, when)."
     ],
     [
-     62.46,
+     113.29,
      "Use the past simple for events and the past continuous for the background."
     ],
     [
-     68.68,
+     119.55,
      "Add a quote from someone who was there."
     ],
     [
-     72.05,
+     122.51,
      "For example: Strong winds hit the city on Monday."
     ],
     [
-     76.08,
+     126.83,
      "While people were sleeping, trees fell."
     ],
     [
-     79.57,
+     130.42,
      "'It was terrifying,' said one resident."
     ],
     [
-     82.74,
+     133.98,
      "Let's try together."
     ],
     [
-     84.2,
+     135.3,
      "A huge storm blank the city on Monday night."
     ],
     [
-     91.14,
+     141.89,
      "Hit!"
     ],
     [
-     91.45,
+     142.18,
      "A huge storm hit the city on Monday night."
     ],
     [
-     95.27,
+     145.82,
      "And this one."
     ],
     [
-     96.26,
+     146.83,
      "While people blank sleeping, the wind grew stronger."
     ],
     [
-     103.74,
+     154.43,
      "Were!"
     ],
     [
-     104.14,
+     154.8,
      "While people were sleeping, the wind grew stronger."
     ],
     [
-     108.76,
+     159.1,
      "Leo writes: Many trees felled onto the roads."
     ],
     [
-     112.16,
+     162.42,
      "Can you spot the mistake?"
     ],
     [
-     117.59,
+     167.81,
      "We need fell."
     ],
     [
-     118.53,
+     168.8,
      "Many trees fell onto the roads."
     ],
     [
-     121.32,
+     171.71,
      "Now think about Storm hits the Future City."
     ],
     [
-     124.68,
+     175.02,
      "Pause the video and choose."
     ],
     [
-     128.19,
+     178.49,
      "On Monday night!"
     ],
     [
-     129.39,
+     179.7,
      "On Monday night."
     ],
     [
-     131.14,
+     181.46,
      "Let's remember."
     ],
     [
-     132.29,
+     182.6,
      "Give the headline, then the key facts (what, where, when)."
     ],
     [
-     137.3,
+     187.53,
      "For example: Strong winds hit the city on Monday."
     ],
     [
-     141.65,
+     191.85,
      "Well done, shining star! Now practise lesson 7.6 on Camday."
     ]
    ],
    "times": {
-    "7.6-k1": 40.53,
-    "7.6-k2": 127.14
+    "7.6-k1": 38.98,
+    "7.6-k2": 177.44
    },
    "chapters": [
     [
-     7.51,
+     7.39,
      "Storm hits the Future City"
     ],
     [
-     11.31,
+     10.81,
      "New words"
     ],
     [
-     23.47,
+     22.59,
      "More new words"
     ],
     [
-     36.86,
+     35.38,
      "Quick check"
     ],
     [
-     45.97,
+     44.08,
+     "Words in action"
+    ],
+    [
+     49.95,
+     "Words in action"
+    ],
+    [
+     56.21,
+     "Words in action"
+    ],
+    [
+     63.25,
+     "Words in action"
+    ],
+    [
+     70.67,
+     "Your turn to write"
+    ],
+    [
+     97.43,
      "Read along: Storm hits the Future City"
     ],
     [
-     57.31,
+     108.23,
      "A news report"
     ],
     [
-     79.32,
+     130.17,
      "A news report"
     ],
     [
-     82.49,
+     133.73,
      "Together"
     ],
     [
-     108.51,
+     158.85,
      "Spot the mistake"
     ],
     [
-     121.07,
+     171.46,
      "Your turn"
     ],
     [
-     130.89,
+     181.22,
      "Remember"
     ]
    ],
@@ -163802,254 +164122,334 @@
    "burned": true
   },
   "8.1": {
-   "src": "media/mv/e6/8-1.mp4",
+   "src": "media/mv/e6/8-1.mp4?v=10653000",
    "poster": "media/mv/e6/8-1_poster.jpg",
    "srt": "media/mv/e6/8-1.srt",
-   "dur": 162.28,
+   "dur": 213.36,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.61,
+     2.6,
      "I'm Bao."
     ],
     [
-     3.31,
+     3.29,
      "Stage 6 English."
     ],
     [
-     4.71,
+     4.68,
      "Lesson 8.1: Entertainment at home."
     ],
     [
-     8.49,
+     8.43,
      "Every Friday, Noor's cousin Lina writes a blog about her family's games night."
     ],
     [
-     15.05,
+     14.59,
      "Video game: a game you play on a screen."
     ],
     [
-     18.04,
+     17.61,
      "Level: one stage of a video game."
     ],
     [
-     21.06,
+     20.65,
      "Character: a person or animal in a story or game."
     ],
     [
-     24.82,
+     24.37,
      "Board game: a game played on a board, like chess."
     ],
     [
-     29.13,
+     28.64,
      "Graphics: the pictures in a computer game."
     ],
     [
-     32.48,
+     31.88,
      "Addictive: so enjoyable that it is hard to stop."
     ],
     [
-     36.85,
+     36.13,
      "Relaxing: making you feel calm."
     ],
     [
-     39.34,
+     38.6,
      "Challenging: difficult in an interesting way."
     ],
     [
-     43.5,
+     42.73,
      "Quick check."
     ],
     [
-     44.41,
+     43.63,
      "Pause the video and choose."
     ],
     [
-     47.84,
+     47.06,
      "Video game!"
     ],
     [
-     48.71,
+     47.9,
      "Video game means a game you play on a screen."
     ],
     [
-     52.8,
+     51.89,
+     "Lina's brother plays a video game every evening."
+    ],
+    [
+     55.77,
+     "The last level was really difficult."
+    ],
+    [
+     59.11,
+     "My favourite character is a brave fox."
+    ],
+    [
+     62.6,
+     "We played a board game about trains."
+    ],
+    [
+     65.38,
+     "The graphics in this game are amazing."
+    ],
+    [
+     68.67,
+     "This puzzle game is very addictive."
+    ],
+    [
+     72.03,
+     "Drawing is relaxing after a busy day."
+    ],
+    [
+     75.22,
+     "The quiz was challenging but fun."
+    ],
+    [
+     78.22,
+     "Your turn."
+    ],
+    [
+     78.97,
+     "Pause the video and write your own sentence with graphics."
+    ],
+    [
+     87.85,
+     "Here is one example."
+    ],
+    [
+     89.28,
+     "The graphics in this game are amazing."
+    ],
+    [
+     92.55,
+     "Now write a question with graphics."
+    ],
+    [
+     95.31,
+     "Pause the video."
+    ],
+    [
+     101.12,
+     "For example: Are good graphics important in a game?"
+    ],
+    [
+     105.64,
      "This week we played three games."
     ],
     [
-     55.92,
+     108.45,
      "First, we tried a new board game about trains."
     ],
     [
-     59.96,
+     112.52,
      "The rules were confusing at first, and my little brother was very annoyed."
     ],
     [
-     66.37,
+     118.71,
      "But after twenty minutes it became exciting, and Dad was amazed when Mum won."
     ],
     [
-     72.89,
+     124.96,
      "-ing adjectives describe the thing that causes a feeling (a boring film)."
     ],
     [
-     78.45,
+     130.56,
      "-ed adjectives describe how a person feels (I was bored)."
     ],
     [
-     83.34,
+     135.49,
      "For example: The game is exciting."
     ],
     [
-     86.59,
+     138.64,
      "I am excited about the new level."
     ],
     [
-     89.53,
+     141.21,
      "The ending was surprising, so I was surprised."
     ],
     [
-     93.29,
+     145.18,
      "Let's try together."
     ],
     [
-     94.84,
+     146.67,
      "The last level was really blank."
     ],
     [
-     101.0,
+     152.73,
      "Exciting!"
     ],
     [
-     101.74,
+     153.42,
      "The last level was really exciting."
     ],
     [
-     105.16,
+     156.68,
      "And this one."
     ],
     [
-     106.18,
+     157.65,
      "I was blank when the film ended so early."
     ],
     [
-     112.93,
+     164.24,
      "Disappointed!"
     ],
     [
-     113.99,
+     165.24,
      "I was disappointed when the film ended so early."
     ],
     [
-     118.42,
+     169.48,
      "Noor writes: That puzzle game is very relaxed."
     ],
     [
-     122.06,
+     173.08,
      "Can you spot the mistake?"
     ],
     [
-     127.59,
+     178.59,
      "We need relaxing."
     ],
     [
-     128.88,
+     179.92,
      "That puzzle game is very relaxing."
     ],
     [
-     132.02,
+     183.13,
      "Now think about Family games night."
     ],
     [
-     134.67,
+     185.86,
      "Pause the video and choose."
     ],
     [
-     138.12,
+     189.36,
      "Every Friday!"
     ],
     [
-     139.04,
+     190.42,
      "Every Friday."
     ],
     [
-     140.51,
+     192.02,
      "Let's remember."
     ],
     [
-     141.7,
+     193.17,
      "-ing adjectives describe the thing that causes a feeling (a boring film)."
     ],
     [
-     147.49,
+     198.73,
      "-ed adjectives describe how a person feels (I was bored)."
     ],
     [
-     152.55,
+     203.62,
      "For example: The game is exciting."
     ],
     [
-     155.75,
+     206.78,
      "Well done, shining star! Now practise lesson 8.1 on Camday."
     ]
    ],
    "times": {
-    "8.1-k1": 46.79,
-    "8.1-k2": 137.07
+    "8.1-k1": 46.01,
+    "8.1-k2": 188.31
    },
    "chapters": [
     [
-     8.24,
+     8.18,
      "Family games night"
     ],
     [
-     14.8,
+     14.34,
      "New words"
     ],
     [
-     28.88,
+     28.39,
      "More new words"
     ],
     [
-     43.26,
+     42.48,
      "Quick check"
     ],
     [
-     52.55,
+     51.64,
+     "Words in action"
+    ],
+    [
+     58.86,
+     "Words in action"
+    ],
+    [
+     65.13,
+     "Words in action"
+    ],
+    [
+     71.78,
+     "Words in action"
+    ],
+    [
+     77.97,
+     "Your turn to write"
+    ],
+    [
+     105.39,
      "Read along: Family games night"
     ],
     [
-     72.64,
+     124.71,
      "-ed and -ing adjectives"
     ],
     [
-     93.04,
+     144.93,
      "Together"
     ],
     [
-     118.17,
+     169.23,
      "Spot the mistake"
     ],
     [
-     131.77,
+     182.88,
      "Your turn"
     ],
     [
-     140.26,
+     191.77,
      "Remember"
     ]
    ],
-   "up": true,
+   "up": false,
    "burned": true
   },
   "8.2": {
-   "src": "media/mv/e6/8-2.mp4",
+   "src": "media/mv/e6/8-2.mp4?v=11161900",
    "poster": "media/mv/e6/8-2_poster.jpg",
    "srt": "media/mv/e6/8-2.srt",
-   "dur": 170.56,
+   "dur": 224.12,
    "captions": [
     [
      0.6,
@@ -164068,213 +164468,293 @@
      "Lesson 8.2: A short history of film."
     ],
     [
-     8.44,
+     8.45,
      "The Cinema District has a museum, and the first room tells the history of film."
     ],
     [
-     15.13,
+     14.48,
      "Cinema: a place where people watch films."
     ],
     [
-     18.32,
+     17.63,
      "Silent film: a film with no sound."
     ],
     [
-     21.51,
+     20.79,
      "Projector: a machine that shows films on a screen."
     ],
     [
-     25.22,
+     24.67,
      "Animated: made from drawings or models that seem to move."
     ],
     [
-     30.01,
+     29.63,
      "Special effects: tricks that make impossible things look real in a film."
     ],
     [
-     35.72,
+     35.19,
      "Studio: a place where films are made."
     ],
     [
-     39.21,
+     38.59,
      "Audience: the people who watch a film."
     ],
     [
-     41.98,
+     41.41,
      "Timeline: a line showing events in the order they happened."
     ],
     [
-     46.84,
+     46.35,
      "Quick check."
     ],
     [
-     47.75,
+     47.28,
      "Pause the video and choose."
     ],
     [
-     51.19,
+     50.78,
      "Cinema!"
     ],
     [
-     51.76,
+     51.29,
      "Cinema means a place where people watch films."
     ],
     [
-     56.04,
+     55.19,
+     "We watched the new film at the cinema."
+    ],
+    [
+     58.51,
+     "In a silent film, there is music but no talking."
+    ],
+    [
+     62.16,
+     "The projector shows the film on a big screen."
+    ],
+    [
+     66.15,
+     "My favourite animated film is about a robot."
+    ],
+    [
+     70.12,
+     "The dragon was made with special effects."
+    ],
+    [
+     73.1,
+     "The film was made in a big studio."
+    ],
+    [
+     76.06,
+     "The audience laughed at the funny scene."
+    ],
+    [
+     79.37,
+     "The timeline shows the history of film."
+    ],
+    [
+     82.89,
+     "Your turn."
+    ],
+    [
+     83.65,
+     "Pause the video and write your own sentence with special effects."
+    ],
+    [
+     93.12,
+     "Here is one example."
+    ],
+    [
+     94.62,
+     "The dragon was made with special effects."
+    ],
+    [
+     98.23,
+     "Now write a question with special effects."
+    ],
+    [
+     101.53,
+     "Pause the video."
+    ],
+    [
+     107.34,
+     "For example: Which film has the best special effects?"
+    ],
+    [
+     111.98,
      "In 1895, two French brothers, Auguste and Louis Lumière, showed short films to a paying audience in Paris."
     ],
     [
-     65.81,
+     121.1,
      "One film showed a train arriving at a station, and some people in the audience were frightened."
     ],
     [
-     73.71,
+     127.77,
      "Use was or were plus past participle when the action is more important than who did it."
     ],
     [
-     80.9,
+     134.92,
      "Add by plus person if you want to say who did it."
     ],
     [
-     84.64,
+     139.07,
      "For example: The first films were shown in 1895."
     ],
     [
-     89.67,
+     144.09,
      "Sound was added in the 1920s."
     ],
     [
-     93.21,
+     147.47,
      "The film was directed by a woman."
     ],
     [
-     95.93,
+     150.35,
      "Let's try together."
     ],
     [
-     97.55,
+     152.04,
      "The first films blank shown in Paris in 1895."
     ],
     [
-     104.92,
+     159.59,
      "Were!"
     ],
     [
-     105.4,
+     160.06,
      "The first films were shown in Paris in 1895."
     ],
     [
-     110.21,
+     164.71,
      "And this one."
     ],
     [
-     111.46,
+     165.85,
      "Sound blank added to films in the 1920s."
     ],
     [
-     118.85,
+     172.9,
      "Was!"
     ],
     [
-     119.22,
+     173.28,
      "Sound was added to films in the 1920s."
     ],
     [
-     123.32,
+     177.53,
      "Noor writes: The first animated film was drew by hand."
     ],
     [
-     127.52,
+     181.61,
      "Can you spot the mistake?"
     ],
     [
-     133.02,
+     187.05,
      "We need drawn."
     ],
     [
-     134.11,
+     188.11,
      "The first animated film was drawn by hand."
     ],
     [
-     137.93,
+     191.86,
      "Now think about From flicker to film."
     ],
     [
-     140.81,
+     194.7,
      "Pause the video and choose."
     ],
     [
-     144.31,
+     198.18,
      "The Lumière brothers!"
     ],
     [
-     145.98,
+     199.88,
      "Two French brothers, Auguste and Louis Lumière."
     ],
     [
-     150.27,
+     204.23,
      "Let's remember."
     ],
     [
-     151.44,
+     205.35,
      "Use was or were plus past participle when the action is more important than who did it."
     ],
     [
-     158.76,
+     212.42,
      "For example: The first films were shown in 1895."
     ],
     [
-     164.0,
+     217.54,
      "Well done, shining star! Now practise lesson 8.2 on Camday."
     ]
    ],
    "times": {
-    "8.2-k1": 50.14,
-    "8.2-k2": 143.26
+    "8.2-k1": 49.73,
+    "8.2-k2": 197.13
    },
    "chapters": [
     [
-     8.19,
+     8.2,
      "From flicker to film"
     ],
     [
-     14.88,
+     14.23,
      "New words"
     ],
     [
-     29.76,
+     29.38,
      "More new words"
     ],
     [
-     46.59,
+     46.09,
      "Quick check"
     ],
     [
-     55.79,
+     54.94,
+     "Words in action"
+    ],
+    [
+     61.91,
+     "Words in action"
+    ],
+    [
+     69.87,
+     "Words in action"
+    ],
+    [
+     75.81,
+     "Words in action"
+    ],
+    [
+     82.64,
+     "Your turn to write"
+    ],
+    [
+     111.72,
      "Read along: From flicker to film"
     ],
     [
-     73.46,
+     127.52,
      "Past simple passive"
     ],
     [
-     95.68,
+     150.1,
      "Together"
     ],
     [
-     123.07,
+     177.28,
      "Spot the mistake"
     ],
     [
-     137.68,
+     191.61,
      "Your turn"
     ],
     [
-     150.02,
+     203.98,
      "Remember"
     ]
    ],
-   "up": true,
+   "up": false,
    "burned": true
   },
   "8.3": {

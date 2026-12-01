@@ -1,179 +1,239 @@
 1
-00:00:00,600 --> 00:00:02,580
+00:00:00,600 --> 00:00:02,540
 You are a shining star!
 
 2
-00:00:02,630 --> 00:00:03,290
+00:00:02,590 --> 00:00:03,240
 I'm Bao.
 
 3
-00:00:03,340 --> 00:00:04,700
+00:00:03,290 --> 00:00:04,630
 Stage 6 English.
 
 4
-00:00:04,750 --> 00:00:07,710
+00:00:04,680 --> 00:00:07,590
 Lesson 7.6: Storm report.
 
 5
-00:00:07,760 --> 00:00:11,510
+00:00:07,640 --> 00:00:11,010
 STORM HITS THE FUTURE CITY, NOBODY HURT.
 
 6
-00:00:11,560 --> 00:00:14,340
+00:00:11,060 --> 00:00:13,690
 Headline: the title of a news report.
 
 7
-00:00:14,390 --> 00:00:17,880
+00:00:13,740 --> 00:00:17,060
 Reporter: a person who writes the news.
 
 8
-00:00:17,930 --> 00:00:20,300
+00:00:17,110 --> 00:00:19,460
 Damage: harm done to something.
 
 9
-00:00:20,350 --> 00:00:23,670
+00:00:19,510 --> 00:00:22,790
 Rescue: to save someone from danger.
 
 10
-00:00:23,720 --> 00:00:27,270
+00:00:22,840 --> 00:00:26,390
 Power cut: a time when there is no electricity.
 
 11
-00:00:27,320 --> 00:00:30,880
+00:00:26,440 --> 00:00:30,000
 Wind speed: how fast the wind is moving.
 
 12
-00:00:30,930 --> 00:00:33,890
+00:00:30,050 --> 00:00:32,690
 Residents: people who live in a place.
 
 13
-00:00:33,940 --> 00:00:37,060
+00:00:32,740 --> 00:00:35,570
 According to: as said by someone.
 
 14
-00:00:37,110 --> 00:00:38,010
+00:00:35,620 --> 00:00:36,500
 Quick check.
 
 15
-00:00:38,060 --> 00:00:41,530
+00:00:36,550 --> 00:00:39,980
 Pause the video and choose.
 
 16
-00:00:41,580 --> 00:00:42,250
+00:00:40,030 --> 00:00:40,640
 Headline!
 
 17
-00:00:42,300 --> 00:00:46,170
+00:00:40,690 --> 00:00:44,280
 Headline means the title of a news report.
 
 18
-00:00:46,220 --> 00:00:50,900
-A powerful storm hit the Future City on Monday night.
+00:00:44,330 --> 00:00:47,440
+The headline was in big black letters.
 
 19
-00:00:50,950 --> 00:00:57,510
-According to the Weather Station, the wind reached 130 kilometres per hour.
+00:00:47,490 --> 00:00:50,150
+A reporter spoke to the residents.
 
 20
-00:00:57,560 --> 00:01:02,410
-Give the headline, then the key facts (what, where, when).
+00:00:50,200 --> 00:00:53,130
+The storm caused a lot of damage.
 
 21
-00:01:02,460 --> 00:01:08,630
-Use the past simple for events and the past continuous for the background.
+00:00:53,180 --> 00:00:56,410
+Firefighters rescued a cat from a tree.
 
 22
-00:01:08,680 --> 00:01:12,000
-Add a quote from someone who was there.
+00:00:56,460 --> 00:00:59,210
+There was a power cut all night.
 
 23
-00:01:12,050 --> 00:01:16,030
-For example: Strong winds hit the city on Monday.
+00:00:59,260 --> 00:01:03,450
+The wind speed reached 130 kilometres per hour.
 
 24
-00:01:16,080 --> 00:01:19,520
-While people were sleeping, trees fell.
+00:01:03,500 --> 00:01:07,360
+Residents cleaned the streets the next day.
 
 25
-00:01:19,570 --> 00:01:22,690
-'It was terrifying,' said one resident.
+00:01:07,410 --> 00:01:10,870
+According to the news, nobody was hurt.
 
 26
-00:01:22,740 --> 00:01:24,150
-Let's try together.
+00:01:10,920 --> 00:01:11,650
+Your turn.
 
 27
-00:01:24,200 --> 00:01:31,090
-A huge storm blank the city on Monday night.
+00:01:11,700 --> 00:01:20,840
+Pause the video and write your own sentence with power cut.
 
 28
-00:01:31,140 --> 00:01:31,400
-Hit!
+00:01:20,890 --> 00:01:22,380
+Here is one example.
 
 29
-00:01:31,450 --> 00:01:35,220
-A huge storm hit the city on Monday night.
+00:01:22,430 --> 00:01:25,380
+There was a power cut all night.
 
 30
-00:01:35,270 --> 00:01:36,210
-And this one.
+00:01:25,430 --> 00:01:28,150
+Now write a question with power cut.
 
 31
-00:01:36,260 --> 00:01:43,690
-While people blank sleeping, the wind grew stronger.
+00:01:28,200 --> 00:01:33,930
+Pause the video.
 
 32
-00:01:43,740 --> 00:01:44,090
-Were!
+00:01:33,980 --> 00:01:37,630
+For example: What do you do in a power cut?
 
 33
-00:01:44,140 --> 00:01:48,710
-While people were sleeping, the wind grew stronger.
+00:01:37,680 --> 00:01:42,130
+A powerful storm hit the Future City on Monday night.
 
 34
-00:01:48,760 --> 00:01:52,110
-Leo writes: Many trees felled onto the roads.
+00:01:42,180 --> 00:01:48,430
+According to the Weather Station, the wind reached 130 kilometres per hour.
 
 35
-00:01:52,160 --> 00:01:57,540
-Can you spot the mistake?
-
-36
-00:01:57,590 --> 00:01:58,480
-We need fell.
-
-37
-00:01:58,530 --> 00:02:01,270
-Many trees fell onto the roads.
-
-38
-00:02:01,320 --> 00:02:04,630
-Now think about Storm hits the Future City.
-
-39
-00:02:04,680 --> 00:02:08,140
-Pause the video and choose.
-
-40
-00:02:08,190 --> 00:02:09,340
-On Monday night!
-
-41
-00:02:09,390 --> 00:02:11,090
-On Monday night.
-
-42
-00:02:11,140 --> 00:02:12,240
-Let's remember.
-
-43
-00:02:12,290 --> 00:02:17,250
+00:01:48,480 --> 00:01:53,240
 Give the headline, then the key facts (what, where, when).
 
-44
-00:02:17,300 --> 00:02:21,600
+36
+00:01:53,290 --> 00:01:59,500
+Use the past simple for events and the past continuous for the background.
+
+37
+00:01:59,550 --> 00:02:02,460
+Add a quote from someone who was there.
+
+38
+00:02:02,510 --> 00:02:06,780
 For example: Strong winds hit the city on Monday.
 
+39
+00:02:06,830 --> 00:02:10,370
+While people were sleeping, trees fell.
+
+40
+00:02:10,420 --> 00:02:13,930
+'It was terrifying,' said one resident.
+
+41
+00:02:13,980 --> 00:02:15,250
+Let's try together.
+
+42
+00:02:15,300 --> 00:02:21,840
+A huge storm blank the city on Monday night.
+
+43
+00:02:21,890 --> 00:02:22,130
+Hit!
+
+44
+00:02:22,180 --> 00:02:25,770
+A huge storm hit the city on Monday night.
+
 45
-00:02:21,650 --> 00:02:28,070
+00:02:25,820 --> 00:02:26,780
+And this one.
+
+46
+00:02:26,830 --> 00:02:34,380
+While people blank sleeping, the wind grew stronger.
+
+47
+00:02:34,430 --> 00:02:34,750
+Were!
+
+48
+00:02:34,800 --> 00:02:39,050
+While people were sleeping, the wind grew stronger.
+
+49
+00:02:39,100 --> 00:02:42,370
+Leo writes: Many trees felled onto the roads.
+
+50
+00:02:42,420 --> 00:02:47,760
+Can you spot the mistake?
+
+51
+00:02:47,810 --> 00:02:48,750
+We need fell.
+
+52
+00:02:48,800 --> 00:02:51,660
+Many trees fell onto the roads.
+
+53
+00:02:51,710 --> 00:02:54,970
+Now think about Storm hits the Future City.
+
+54
+00:02:55,020 --> 00:02:58,440
+Pause the video and choose.
+
+55
+00:02:58,490 --> 00:02:59,650
+On Monday night!
+
+56
+00:02:59,700 --> 00:03:01,410
+On Monday night.
+
+57
+00:03:01,460 --> 00:03:02,550
+Let's remember.
+
+58
+00:03:02,600 --> 00:03:07,480
+Give the headline, then the key facts (what, where, when).
+
+59
+00:03:07,530 --> 00:03:11,800
+For example: Strong winds hit the city on Monday.
+
+60
+00:03:11,850 --> 00:03:18,390
 Well done, shining star! Now practise lesson 7.6 on Camday.
