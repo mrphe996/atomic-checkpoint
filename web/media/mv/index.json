@@ -169486,7 +169486,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "3.1": {
@@ -169779,6 +169779,2456 @@
     ],
     [
      149.81,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "4.2": {
+   "src": "media/mv/e2/4-2.mp4?v=8143800",
+   "poster": "media/mv/e2/4-2_poster.jpg",
+   "srt": "media/mv/e2/4-2.srt",
+   "dur": 163.72,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.16,
+     "I'm Wally."
+    ],
+    [
+     4.27,
+     "Stage 2 English."
+    ],
+    [
+     6.06,
+     "Lesson 4.2: At the market."
+    ],
+    [
+     9.75,
+     "Mum: Good morning!"
+    ],
+    [
+     11.27,
+     "Have you got any tomatoes?"
+    ],
+    [
+     14.02,
+     "Market: a place where people buy and sell food."
+    ],
+    [
+     18.62,
+     "Apples: round fruit, red or green."
+    ],
+    [
+     22.5,
+     "Tomato: a red fruit we eat in salads."
+    ],
+    [
+     25.51,
+     "Fish: an animal that lives in water; we can eat it."
+    ],
+    [
+     30.2,
+     "Buy: get something with money."
+    ],
+    [
+     32.64,
+     "Please: a kind word when you ask for something."
+    ],
+    [
+     37.01,
+     "Quick check."
+    ],
+    [
+     37.95,
+     "Pause the video and choose."
+    ],
+    [
+     41.47,
+     "Market!"
+    ],
+    [
+     42.05,
+     "Market means a place where people buy and sell food."
+    ],
+    [
+     46.89,
+     "We buy fruit at the market."
+    ],
+    [
+     49.27,
+     "I have got some red apples."
+    ],
+    [
+     52.12,
+     "The tomato is red."
+    ],
+    [
+     54.28,
+     "Dad buys a big fish."
+    ],
+    [
+     56.48,
+     "I want to buy some bananas."
+    ],
+    [
+     58.86,
+     "Two apples, please."
+    ],
+    [
+     61.11,
+     "Your turn."
+    ],
+    [
+     61.86,
+     "Pause the video and write your own sentence with fish."
+    ],
+    [
+     70.46,
+     "Here is one example."
+    ],
+    [
+     72.24,
+     "Dad buys a big fish."
+    ],
+    [
+     74.57,
+     "Now write a question with fish."
+    ],
+    [
+     76.85,
+     "Pause the video."
+    ],
+    [
+     82.58,
+     "For example: Do you eat fish?"
+    ],
+    [
+     85.51,
+     "Seller: Yes, I have."
+    ],
+    [
+     87.85,
+     "They are very red today."
+    ],
+    [
+     90.09,
+     "Use ‘some’ in sentences."
+    ],
+    [
+     92.56,
+     "Use ‘any’ in questions and with ‘not’."
+    ],
+    [
+     96.37,
+     "Some means a few or a little."
+    ],
+    [
+     99.06,
+     "We ask with any: Have you got any milk?"
+    ],
+    [
+     102.3,
+     "For example: I've got some apples."
+    ],
+    [
+     105.63,
+     "Have you got any eggs?"
+    ],
+    [
+     107.71,
+     "Let's try together."
+    ],
+    [
+     109.14,
+     "I've got blank tomatoes."
+    ],
+    [
+     114.5,
+     "Some!"
+    ],
+    [
+     114.96,
+     "I've got some tomatoes."
+    ],
+    [
+     117.65,
+     "And this one."
+    ],
+    [
+     118.6,
+     "Have you got blank apples?"
+    ],
+    [
+     124.05,
+     "Any!"
+    ],
+    [
+     124.38,
+     "Have you got any apples?"
+    ],
+    [
+     126.9,
+     "Noor writes: I haven't got some bread."
+    ],
+    [
+     129.49,
+     "Can you spot the mistake?"
+    ],
+    [
+     134.75,
+     "We need any."
+    ],
+    [
+     135.8,
+     "I haven't got any bread."
+    ],
+    [
+     138.45,
+     "Now think about At the market."
+    ],
+    [
+     140.77,
+     "Pause the video and choose."
+    ],
+    [
+     144.26,
+     "Tomatoes!"
+    ],
+    [
+     145.03,
+     "Have you got any tomatoes?"
+    ],
+    [
+     147.78,
+     "Let's remember."
+    ],
+    [
+     149.36,
+     "Use ‘some’ in sentences."
+    ],
+    [
+     152.43,
+     "For example: I've got some apples."
+    ],
+    [
+     155.69,
+     "Well done, shining star! Now practise lesson 4.2 on Camday."
+    ]
+   ],
+   "times": {
+    "4.2-k1": 40.42,
+    "4.2-k2": 143.21
+   },
+   "chapters": [
+    [
+     9.5,
+     "At the market"
+    ],
+    [
+     13.77,
+     "New words"
+    ],
+    [
+     29.95,
+     "More new words"
+    ],
+    [
+     36.76,
+     "Quick check"
+    ],
+    [
+     46.64,
+     "Words in action"
+    ],
+    [
+     51.87,
+     "Words in action"
+    ],
+    [
+     56.23,
+     "Words in action"
+    ],
+    [
+     60.86,
+     "Your turn to write"
+    ],
+    [
+     85.26,
+     "Read along: At the market"
+    ],
+    [
+     89.84,
+     "some / any"
+    ],
+    [
+     107.46,
+     "Together"
+    ],
+    [
+     126.65,
+     "Spot the mistake"
+    ],
+    [
+     138.2,
+     "Your turn"
+    ],
+    [
+     147.53,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "4.1": {
+   "src": "media/mv/e2/4-1.mp4?v=8405972",
+   "poster": "media/mv/e2/4-1_poster.jpg",
+   "srt": "media/mv/e2/4-1.srt",
+   "dur": 175.48,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.07,
+     "I'm Wally."
+    ],
+    [
+     4.14,
+     "Stage 2 English."
+    ],
+    [
+     5.85,
+     "Lesson 4.1: Food I like."
+    ],
+    [
+     9.23,
+     "It is Sunday."
+    ],
+    [
+     10.34,
+     "Tom and Mia have breakfast at Grandma's house."
+    ],
+    [
+     14.81,
+     "Bread: food made from flour, often for sandwiches."
+    ],
+    [
+     19.01,
+     "Rice: small white grains you cook and eat."
+    ],
+    [
+     23.08,
+     "Egg: hens lay them; you can boil or fry them."
+    ],
+    [
+     26.78,
+     "Banana: a long yellow fruit."
+    ],
+    [
+     29.63,
+     "Carrot: an orange vegetable."
+    ],
+    [
+     32.12,
+     "Soup: hot food you eat with a spoon."
+    ],
+    [
+     35.87,
+     "Quick check."
+    ],
+    [
+     36.78,
+     "Pause the video and choose."
+    ],
+    [
+     40.23,
+     "Bread!"
+    ],
+    [
+     40.71,
+     "Bread means food made from flour, often for sandwiches."
+    ],
+    [
+     45.63,
+     "I eat bread with jam."
+    ],
+    [
+     47.7,
+     "We eat rice for dinner."
+    ],
+    [
+     49.74,
+     "Grandma cooks an egg for me."
+    ],
+    [
+     52.19,
+     "The monkey likes bananas."
+    ],
+    [
+     54.93,
+     "The rabbit eats a carrot."
+    ],
+    [
+     57.02,
+     "The soup is hot."
+    ],
+    [
+     58.89,
+     "Your turn."
+    ],
+    [
+     59.75,
+     "Pause the video and write your own sentence with banana."
+    ],
+    [
+     69.16,
+     "Here is one example."
+    ],
+    [
+     70.85,
+     "The monkey likes bananas."
+    ],
+    [
+     73.52,
+     "Now write a question with banana."
+    ],
+    [
+     76.27,
+     "Pause the video."
+    ],
+    [
+     82.15,
+     "For example: Is a banana yellow?"
+    ],
+    [
+     85.42,
+     "Tom likes eggs and bread."
+    ],
+    [
+     87.76,
+     "Mia doesn't like eggs."
+    ],
+    [
+     89.95,
+     "Say ‘I like’ and ‘I don't like’."
+    ],
+    [
+     93.79,
+     "For he and she, say ‘likes’ and ‘doesn't like’."
+    ],
+    [
+     98.83,
+     "Add s for he and she: Tom likes rice."
+    ],
+    [
+     103.43,
+     "Use doesn't like for no: Mia doesn't like soup."
+    ],
+    [
+     107.55,
+     "For example: I like rice."
+    ],
+    [
+     110.34,
+     "She doesn't like eggs."
+    ],
+    [
+     112.33,
+     "Let's try together."
+    ],
+    [
+     113.81,
+     "I blank bananas."
+    ],
+    [
+     115.06,
+     "They are yummy!"
+    ],
+    [
+     119.78,
+     "Like!"
+    ],
+    [
+     120.31,
+     "I like bananas."
+    ],
+    [
+     121.89,
+     "They are yummy!"
+    ],
+    [
+     124.01,
+     "And this one."
+    ],
+    [
+     125.0,
+     "She blank carrots."
+    ],
+    [
+     126.36,
+     "She eats them every day."
+    ],
+    [
+     131.73,
+     "Likes!"
+    ],
+    [
+     132.32,
+     "She likes carrots."
+    ],
+    [
+     134.06,
+     "She eats them every day."
+    ],
+    [
+     136.94,
+     "Noor writes: I doesn't like soup."
+    ],
+    [
+     139.55,
+     "It's too hot!"
+    ],
+    [
+     140.58,
+     "Can you spot the mistake?"
+    ],
+    [
+     146.11,
+     "We need don't."
+    ],
+    [
+     147.13,
+     "I don't like soup."
+    ],
+    [
+     148.43,
+     "It's too hot!"
+    ],
+    [
+     149.92,
+     "Now think about Breakfast at Grandma's."
+    ],
+    [
+     152.91,
+     "Pause the video and choose."
+    ],
+    [
+     156.38,
+     "At Grandma's house!"
+    ],
+    [
+     158.12,
+     "At Grandma's house."
+    ],
+    [
+     160.41,
+     "Let's remember."
+    ],
+    [
+     161.94,
+     "Say ‘I like’ and ‘I don't like’."
+    ],
+    [
+     165.74,
+     "For example: I like rice."
+    ],
+    [
+     169.09,
+     "Well done, shining star! Now practise lesson 4.1 on Camday."
+    ]
+   ],
+   "times": {
+    "4.1-k1": 39.18,
+    "4.1-k2": 155.33
+   },
+   "chapters": [
+    [
+     8.98,
+     "Breakfast at Grandma's"
+    ],
+    [
+     14.56,
+     "New words"
+    ],
+    [
+     29.38,
+     "More new words"
+    ],
+    [
+     35.62,
+     "Quick check"
+    ],
+    [
+     45.38,
+     "Words in action"
+    ],
+    [
+     49.49,
+     "Words in action"
+    ],
+    [
+     54.67,
+     "Words in action"
+    ],
+    [
+     58.64,
+     "Your turn to write"
+    ],
+    [
+     85.17,
+     "Read along: Breakfast at Grandma's"
+    ],
+    [
+     89.7,
+     "like / don't like / likes"
+    ],
+    [
+     112.08,
+     "Together"
+    ],
+    [
+     136.69,
+     "Spot the mistake"
+    ],
+    [
+     149.67,
+     "Your turn"
+    ],
+    [
+     160.16,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.2": {
+   "src": "media/mv/e2/5-2.mp4?v=8258723",
+   "poster": "media/mv/e2/5-2_poster.jpg",
+   "srt": "media/mv/e2/5-2.srt",
+   "dur": 164.64,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.76,
+     "I'm Wally."
+    ],
+    [
+     3.7,
+     "Stage 2 English."
+    ],
+    [
+     5.2,
+     "Lesson 5.2: What are you wearing?"
+    ],
+    [
+     9.1,
+     "Dear Grandpa."
+    ],
+    [
+     10.82,
+     "Coat: a warm thing you wear outside."
+    ],
+    [
+     13.67,
+     "Hat: you wear it on your head."
+    ],
+    [
+     16.59,
+     "Boots: strong shoes for rain or snow."
+    ],
+    [
+     19.68,
+     "Scarf: you wear it round your neck."
+    ],
+    [
+     23.14,
+     "Dress: a girl's or woman's clothes in one piece."
+    ],
+    [
+     27.47,
+     "Shorts: short trousers for hot days."
+    ],
+    [
+     31.27,
+     "Quick check."
+    ],
+    [
+     32.3,
+     "Pause the video and choose."
+    ],
+    [
+     36.01,
+     "Coat!"
+    ],
+    [
+     36.41,
+     "Coat means a warm thing you wear outside."
+    ],
+    [
+     40.16,
+     "I am wearing a warm coat."
+    ],
+    [
+     42.46,
+     "Tom is wearing a big hat."
+    ],
+    [
+     45.04,
+     "I wear boots in the rain."
+    ],
+    [
+     47.18,
+     "My scarf is long and red."
+    ],
+    [
+     49.97,
+     "My sister is wearing a pink dress."
+    ],
+    [
+     53.16,
+     "I wear shorts on hot days."
+    ],
+    [
+     55.51,
+     "Your turn."
+    ],
+    [
+     56.27,
+     "Pause the video and write your own sentence with scarf."
+    ],
+    [
+     65.0,
+     "Here is one example."
+    ],
+    [
+     66.74,
+     "My scarf is long and red."
+    ],
+    [
+     69.46,
+     "Now write a question with scarf."
+    ],
+    [
+     71.6,
+     "Pause the video."
+    ],
+    [
+     77.22,
+     "For example: Are you wearing a scarf?"
+    ],
+    [
+     80.28,
+     "We are in the mountains."
+    ],
+    [
+     82.53,
+     "It is snowing!"
+    ],
+    [
+     84.27,
+     "Use am or is or are plus a verb with -ing for things happening now."
+    ],
+    [
+     91.92,
+     "I am wearing, you are wearing, he is wearing, they are wearing: the verb ends in -ing."
+    ],
+    [
+     99.93,
+     "For example: I am wearing a hat."
+    ],
+    [
+     102.91,
+     "She is wearing boots."
+    ],
+    [
+     105.17,
+     "Let's try together."
+    ],
+    [
+     106.79,
+     "I blank wearing a coat."
+    ],
+    [
+     112.3,
+     "Am!"
+    ],
+    [
+     112.59,
+     "I am wearing a coat."
+    ],
+    [
+     115.1,
+     "And this one."
+    ],
+    [
+     116.23,
+     "She blank wearing a red dress."
+    ],
+    [
+     122.38,
+     "Is!"
+    ],
+    [
+     122.61,
+     "She is wearing a red dress."
+    ],
+    [
+     125.18,
+     "Leo writes: They is wearing boots."
+    ],
+    [
+     127.82,
+     "Can you spot the mistake?"
+    ],
+    [
+     133.31,
+     "We need are."
+    ],
+    [
+     134.29,
+     "They are wearing boots."
+    ],
+    [
+     136.73,
+     "Now think about A postcard from the mountains."
+    ],
+    [
+     139.91,
+     "Pause the video and choose."
+    ],
+    [
+     143.18,
+     "Grandpa!"
+    ],
+    [
+     144.09,
+     "Dear Grandpa."
+    ],
+    [
+     146.11,
+     "Let's remember."
+    ],
+    [
+     147.47,
+     "Use am or is or are plus a verb with -ing for things happening now."
+    ],
+    [
+     154.06,
+     "For example: I am wearing a hat."
+    ],
+    [
+     157.7,
+     "Well done, shining star! Now practise lesson 5.2 on Camday."
+    ]
+   ],
+   "times": {
+    "5.2-k1": 34.96,
+    "5.2-k2": 142.13
+   },
+   "chapters": [
+    [
+     8.85,
+     "A postcard from the mountains"
+    ],
+    [
+     10.57,
+     "New words"
+    ],
+    [
+     22.89,
+     "More new words"
+    ],
+    [
+     31.02,
+     "Quick check"
+    ],
+    [
+     39.91,
+     "Words in action"
+    ],
+    [
+     44.79,
+     "Words in action"
+    ],
+    [
+     49.72,
+     "Words in action"
+    ],
+    [
+     55.26,
+     "Your turn to write"
+    ],
+    [
+     80.03,
+     "Read along: A postcard from the mountains"
+    ],
+    [
+     84.02,
+     "I am wearing… (present continuous)"
+    ],
+    [
+     104.92,
+     "Together"
+    ],
+    [
+     124.92,
+     "Spot the mistake"
+    ],
+    [
+     136.48,
+     "Your turn"
+    ],
+    [
+     145.86,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.1": {
+   "src": "media/mv/e2/5-1.mp4?v=7842753",
+   "poster": "media/mv/e2/5-1_poster.jpg",
+   "srt": "media/mv/e2/5-1.srt",
+   "dur": 161.8,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.11,
+     "I'm Wally."
+    ],
+    [
+     4.2,
+     "Stage 2 English."
+    ],
+    [
+     5.94,
+     "Lesson 5.1: What's the weather like?"
+    ],
+    [
+     10.66,
+     "On Monday it is sunny and hot."
+    ],
+    [
+     13.05,
+     "We go to the beach."
+    ],
+    [
+     15.11,
+     "Sunny: the sun is shining."
+    ],
+    [
+     17.19,
+     "Rainy: water falls from the clouds."
+    ],
+    [
+     20.54,
+     "Windy: the air is moving fast."
+    ],
+    [
+     23.1,
+     "Cloudy: there are lots of clouds."
+    ],
+    [
+     26.47,
+     "Hot: very warm."
+    ],
+    [
+     28.08,
+     "Cold: not warm at all."
+    ],
+    [
+     31.0,
+     "Quick check."
+    ],
+    [
+     32.06,
+     "Pause the video and choose."
+    ],
+    [
+     35.85,
+     "Sunny!"
+    ],
+    [
+     36.42,
+     "Sunny means the sun is shining."
+    ],
+    [
+     39.91,
+     "It is sunny today."
+    ],
+    [
+     41.7,
+     "It is rainy, so I take my umbrella."
+    ],
+    [
+     44.84,
+     "It is windy, so we fly a kite."
+    ],
+    [
+     48.05,
+     "It is cloudy and grey."
+    ],
+    [
+     50.15,
+     "It is hot at the beach."
+    ],
+    [
+     52.37,
+     "It is cold in winter."
+    ],
+    [
+     54.5,
+     "Your turn."
+    ],
+    [
+     55.23,
+     "Pause the video and write your own sentence with cloudy."
+    ],
+    [
+     63.87,
+     "Here is one example."
+    ],
+    [
+     65.45,
+     "It is cloudy and grey."
+    ],
+    [
+     67.74,
+     "Now write a question with cloudy."
+    ],
+    [
+     70.37,
+     "Pause the video."
+    ],
+    [
+     76.19,
+     "For example: Is the sky cloudy?"
+    ],
+    [
+     79.35,
+     "On Tuesday it is rainy."
+    ],
+    [
+     82.08,
+     "We play inside."
+    ],
+    [
+     84.08,
+     "We talk about the weather with ‘It is’ (It's) and ‘It isn't’."
+    ],
+    [
+     89.26,
+     "It's is short for it is."
+    ],
+    [
+     92.49,
+     "It isn't is short for it is not."
+    ],
+    [
+     96.1,
+     "For example: It is sunny today."
+    ],
+    [
+     99.32,
+     "It isn't cold."
+    ],
+    [
+     100.97,
+     "Let's try together."
+    ],
+    [
+     102.42,
+     "Blank sunny today."
+    ],
+    [
+     107.35,
+     "It's!"
+    ],
+    [
+     107.83,
+     "It's sunny today."
+    ],
+    [
+     109.99,
+     "And this one."
+    ],
+    [
+     111.11,
+     "It blank raining."
+    ],
+    [
+     112.56,
+     "Take your umbrella!"
+    ],
+    [
+     117.74,
+     "Is!"
+    ],
+    [
+     118.02,
+     "It is raining."
+    ],
+    [
+     119.32,
+     "Take your umbrella!"
+    ],
+    [
+     121.62,
+     "Leo writes: It is cold."
+    ],
+    [
+     123.52,
+     "Wear a T-shirt."
+    ],
+    [
+     124.76,
+     "Can you spot the mistake?"
+    ],
+    [
+     130.38,
+     "We need isn't."
+    ],
+    [
+     131.59,
+     "It isn't cold."
+    ],
+    [
+     132.8,
+     "Wear a T-shirt."
+    ],
+    [
+     134.64,
+     "Now think about The weather this week."
+    ],
+    [
+     137.56,
+     "Pause the video and choose."
+    ],
+    [
+     141.04,
+     "Sunny and hot!"
+    ],
+    [
+     142.32,
+     "On Monday it is sunny and hot."
+    ],
+    [
+     145.63,
+     "Let's remember."
+    ],
+    [
+     146.75,
+     "We talk about the weather with ‘It is’ (It's) and ‘It isn't’."
+    ],
+    [
+     151.84,
+     "For example: It is sunny today."
+    ],
+    [
+     154.81,
+     "Well done, shining star! Now practise lesson 5.1 on Camday."
+    ]
+   ],
+   "times": {
+    "5.1-k1": 34.8,
+    "5.1-k2": 139.99
+   },
+   "chapters": [
+    [
+     10.41,
+     "The weather this week"
+    ],
+    [
+     14.86,
+     "New words"
+    ],
+    [
+     26.22,
+     "More new words"
+    ],
+    [
+     30.75,
+     "Quick check"
+    ],
+    [
+     39.66,
+     "Words in action"
+    ],
+    [
+     44.59,
+     "Words in action"
+    ],
+    [
+     49.9,
+     "Words in action"
+    ],
+    [
+     54.25,
+     "Your turn to write"
+    ],
+    [
+     79.1,
+     "Read along: The weather this week"
+    ],
+    [
+     83.83,
+     "It is… / It isn't…"
+    ],
+    [
+     100.72,
+     "Together"
+    ],
+    [
+     121.37,
+     "Spot the mistake"
+    ],
+    [
+     134.39,
+     "Your turn"
+    ],
+    [
+     145.38,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.2": {
+   "src": "media/mv/e2/6-2.mp4?v=7796625",
+   "poster": "media/mv/e2/6-2_poster.jpg",
+   "srt": "media/mv/e2/6-2.srt",
+   "dur": 158.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.42,
+     "I'm Wally."
+    ],
+    [
+     4.65,
+     "Stage 2 English."
+    ],
+    [
+     6.62,
+     "Lesson 6.2: Let's play a game!"
+    ],
+    [
+     11.1,
+     "You need: music and three or more friends."
+    ],
+    [
+     15.18,
+     "Jump: push off the ground with your legs."
+    ],
+    [
+     18.62,
+     "Run: move very fast on your legs."
+    ],
+    [
+     21.93,
+     "Throw: send something through the air with your hand."
+    ],
+    [
+     25.35,
+     "Catch: take something that is flying in the air."
+    ],
+    [
+     29.01,
+     "Turn: it is your time to play."
+    ],
+    [
+     31.52,
+     "Win: be the best in a game."
+    ],
+    [
+     34.34,
+     "Quick check."
+    ],
+    [
+     35.39,
+     "Pause the video and choose."
+    ],
+    [
+     39.15,
+     "Jump!"
+    ],
+    [
+     39.5,
+     "Jump means push off the ground with your legs."
+    ],
+    [
+     43.27,
+     "Frogs can jump high."
+    ],
+    [
+     45.31,
+     "I run in the park."
+    ],
+    [
+     47.2,
+     "Throw the ball to Sam."
+    ],
+    [
+     49.32,
+     "Catch the ball!"
+    ],
+    [
+     50.93,
+     "It is your turn now."
+    ],
+    [
+     52.96,
+     "I want to win the game."
+    ],
+    [
+     54.98,
+     "Your turn."
+    ],
+    [
+     55.74,
+     "Pause the video and write your own sentence with catch."
+    ],
+    [
+     64.47,
+     "Here is one example."
+    ],
+    [
+     66.07,
+     "Catch the ball!"
+    ],
+    [
+     67.83,
+     "Now write a question with catch."
+    ],
+    [
+     70.1,
+     "Pause the video."
+    ],
+    [
+     75.78,
+     "For example: Can you catch a ball?"
+    ],
+    [
+     78.93,
+     "1."
+    ],
+    [
+     80.22,
+     "Play some music."
+    ],
+    [
+     81.92,
+     "Instructions start with a doing word (verb)."
+    ],
+    [
+     85.18,
+     "We use ‘Let's’ to make a suggestion."
+    ],
+    [
+     88.29,
+     "Start with the doing word: Jump!"
+    ],
+    [
+     91.32,
+     "Run!"
+    ],
+    [
+     92.5,
+     "Stop!"
+    ],
+    [
+     93.79,
+     "Say Let's when everyone does it together."
+    ],
+    [
+     96.82,
+     "For example: Throw the ball."
+    ],
+    [
+     99.79,
+     "Let's play!"
+    ],
+    [
+     101.31,
+     "Let's try together."
+    ],
+    [
+     102.68,
+     "Blank the ball to me!"
+    ],
+    [
+     107.75,
+     "Throw!"
+    ],
+    [
+     108.25,
+     "Throw the ball to me!"
+    ],
+    [
+     110.57,
+     "And this one."
+    ],
+    [
+     111.81,
+     "Blank play a game!"
+    ],
+    [
+     117.09,
+     "Let's!"
+    ],
+    [
+     117.68,
+     "Let's play a game!"
+    ],
+    [
+     120.0,
+     "Noor writes: Jumps three times."
+    ],
+    [
+     122.47,
+     "Can you spot the mistake?"
+    ],
+    [
+     128.02,
+     "We need Jump."
+    ],
+    [
+     129.15,
+     "Jump three times."
+    ],
+    [
+     131.19,
+     "Now think about How to play ‘Animal Statues’."
+    ],
+    [
+     135.48,
+     "Pause the video and choose."
+    ],
+    [
+     139.45,
+     "Music and friends!"
+    ],
+    [
+     140.7,
+     "Music and three or more friends."
+    ],
+    [
+     143.48,
+     "Let's remember."
+    ],
+    [
+     144.6,
+     "Instructions start with a doing word (verb)."
+    ],
+    [
+     148.46,
+     "For example: Throw the ball."
+    ],
+    [
+     151.13,
+     "Well done, shining star! Now practise lesson 6.2 on Camday."
+    ]
+   ],
+   "times": {
+    "6.2-k1": 38.1,
+    "6.2-k2": 138.4
+   },
+   "chapters": [
+    [
+     10.85,
+     "How to play ‘Animal Statues’"
+    ],
+    [
+     14.94,
+     "New words"
+    ],
+    [
+     28.75,
+     "More new words"
+    ],
+    [
+     34.09,
+     "Quick check"
+    ],
+    [
+     43.02,
+     "Words in action"
+    ],
+    [
+     46.95,
+     "Words in action"
+    ],
+    [
+     50.68,
+     "Words in action"
+    ],
+    [
+     54.73,
+     "Your turn to write"
+    ],
+    [
+     78.68,
+     "Read along: How to play ‘Animal Statues’"
+    ],
+    [
+     81.67,
+     "Instructions"
+    ],
+    [
+     96.57,
+     "Instructions"
+    ],
+    [
+     101.06,
+     "Together"
+    ],
+    [
+     119.75,
+     "Spot the mistake"
+    ],
+    [
+     130.94,
+     "Your turn"
+    ],
+    [
+     143.23,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.1": {
+   "src": "media/mv/e2/6-1.mp4?v=8057206",
+   "poster": "media/mv/e2/6-1_poster.jpg",
+   "srt": "media/mv/e2/6-1.srt",
+   "dur": 162.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.49,
+     "I'm Wally."
+    ],
+    [
+     4.75,
+     "Stage 2 English."
+    ],
+    [
+     6.76,
+     "Lesson 6.1: My toys."
+    ],
+    [
+     10.08,
+     "Leo and his sister Noor open the toy box."
+    ],
+    [
+     13.75,
+     "Kite: a toy that flies in the wind."
+    ],
+    [
+     16.48,
+     "Doll: a toy that looks like a person."
+    ],
+    [
+     19.91,
+     "Ball: a round toy you kick or throw."
+    ],
+    [
+     22.78,
+     "Train: a toy with carriages on a track."
+    ],
+    [
+     26.45,
+     "Robot: a machine toy that can move."
+    ],
+    [
+     29.03,
+     "Puzzle: a game where you put pieces together."
+    ],
+    [
+     32.91,
+     "Quick check."
+    ],
+    [
+     33.88,
+     "Pause the video and choose."
+    ],
+    [
+     37.47,
+     "Kite!"
+    ],
+    [
+     37.84,
+     "Kite means a toy that flies in the wind."
+    ],
+    [
+     41.34,
+     "My kite is in the sky."
+    ],
+    [
+     44.05,
+     "Her doll has got long hair."
+    ],
+    [
+     46.42,
+     "Kick the ball to me!"
+    ],
+    [
+     48.2,
+     "My toy train is very fast."
+    ],
+    [
+     50.96,
+     "His robot can walk."
+    ],
+    [
+     53.03,
+     "We do a puzzle together."
+    ],
+    [
+     55.39,
+     "Your turn."
+    ],
+    [
+     56.17,
+     "Pause the video and write your own sentence with train."
+    ],
+    [
+     64.99,
+     "Here is one example."
+    ],
+    [
+     66.92,
+     "My toy train is very fast."
+    ],
+    [
+     69.99,
+     "Now write a question with train."
+    ],
+    [
+     72.07,
+     "Pause the video."
+    ],
+    [
+     77.66,
+     "For example: Is your train long?"
+    ],
+    [
+     80.72,
+     "‘Here is my robot!’ says Leo."
+    ],
+    [
+     83.82,
+     "His robot can walk and talk."
+    ],
+    [
+     86.41,
+     "These words say who something belongs to."
+    ],
+    [
+     89.67,
+     "My is for me, your is for you, his is for a boy and her is for a girl."
+    ],
+    [
+     95.21,
+     "For example: This is my kite."
+    ],
+    [
+     98.41,
+     "That is her doll."
+    ],
+    [
+     100.19,
+     "Let's try together."
+    ],
+    [
+     101.75,
+     "Ben has got a train."
+    ],
+    [
+     103.4,
+     "It's blank train."
+    ],
+    [
+     108.35,
+     "His!"
+    ],
+    [
+     108.75,
+     "Ben has got a train."
+    ],
+    [
+     110.76,
+     "It's his train."
+    ],
+    [
+     112.82,
+     "And this one."
+    ],
+    [
+     113.86,
+     "Lina has got a doll."
+    ],
+    [
+     115.48,
+     "It's blank doll."
+    ],
+    [
+     120.32,
+     "Her!"
+    ],
+    [
+     120.69,
+     "Lina has got a doll."
+    ],
+    [
+     122.53,
+     "It's her doll."
+    ],
+    [
+     124.37,
+     "Noor writes: I have got a robot."
+    ],
+    [
+     126.91,
+     "It's your robot."
+    ],
+    [
+     128.18,
+     "Can you spot the mistake?"
+    ],
+    [
+     133.71,
+     "We need my."
+    ],
+    [
+     135.06,
+     "I have got a robot."
+    ],
+    [
+     137.39,
+     "It's my robot."
+    ],
+    [
+     139.65,
+     "Now think about The toy box."
+    ],
+    [
+     141.87,
+     "Pause the video and choose."
+    ],
+    [
+     145.42,
+     "Noor!"
+    ],
+    [
+     145.95,
+     "His sister Noor."
+    ],
+    [
+     148.22,
+     "Let's remember."
+    ],
+    [
+     149.35,
+     "These words say who something belongs to."
+    ],
+    [
+     152.97,
+     "For example: This is my kite."
+    ],
+    [
+     155.89,
+     "Well done, shining star! Now practise lesson 6.1 on Camday."
+    ]
+   ],
+   "times": {
+    "6.1-k1": 36.42,
+    "6.1-k2": 144.37
+   },
+   "chapters": [
+    [
+     9.83,
+     "The toy box"
+    ],
+    [
+     13.5,
+     "New words"
+    ],
+    [
+     26.2,
+     "More new words"
+    ],
+    [
+     32.66,
+     "Quick check"
+    ],
+    [
+     41.09,
+     "Words in action"
+    ],
+    [
+     46.16,
+     "Words in action"
+    ],
+    [
+     50.71,
+     "Words in action"
+    ],
+    [
+     55.14,
+     "Your turn to write"
+    ],
+    [
+     80.47,
+     "Read along: The toy box"
+    ],
+    [
+     86.16,
+     "my / your / his / her"
+    ],
+    [
+     99.94,
+     "Together"
+    ],
+    [
+     124.12,
+     "Spot the mistake"
+    ],
+    [
+     139.4,
+     "Your turn"
+    ],
+    [
+     147.97,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  }
+ },
+ "e3": {
+  "1.2": {
+   "src": "media/mv/e3/1-2.mp4?v=8185442",
+   "poster": "media/mv/e3/1-2_poster.jpg",
+   "srt": "media/mv/e3/1-2.srt",
+   "dur": 156.24,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.36,
+     "I'm Hop."
+    ],
+    [
+     2.97,
+     "Stage 3 English."
+    ],
+    [
+     4.19,
+     "Lesson 1.2: A new friend."
+    ],
+    [
+     6.9,
+     "Rosa is new at school."
+    ],
+    [
+     8.4,
+     "She comes from another country and she is shy."
+    ],
+    [
+     12.08,
+     "Shy: a little afraid to talk to new people."
+    ],
+    [
+     15.0,
+     "Share: give part of something to others."
+    ],
+    [
+     18.26,
+     "Kind: nice and helpful to others."
+    ],
+    [
+     20.55,
+     "Smile: make a happy face."
+    ],
+    [
+     22.84,
+     "Together: with each other."
+    ],
+    [
+     24.68,
+     "Lonely: sad because you are alone."
+    ],
+    [
+     27.64,
+     "Quick check."
+    ],
+    [
+     28.53,
+     "Pause the video and choose."
+    ],
+    [
+     31.93,
+     "Shy!"
+    ],
+    [
+     32.21,
+     "Shy means a little afraid to talk to new people."
+    ],
+    [
+     36.07,
+     "Rosa is shy on her first day."
+    ],
+    [
+     38.53,
+     "Tom shares his crayons with Rosa."
+    ],
+    [
+     41.35,
+     "It is kind to help a friend."
+    ],
+    [
+     43.83,
+     "Rosa smiles at her new friend."
+    ],
+    [
+     46.49,
+     "We play football together at break."
+    ],
+    [
+     49.52,
+     "The new boy feels lonely at lunch."
+    ],
+    [
+     52.37,
+     "Your turn."
+    ],
+    [
+     53.08,
+     "Pause the video and write your own sentence with smile."
+    ],
+    [
+     61.53,
+     "Here is one example."
+    ],
+    [
+     62.93,
+     "Rosa smiles at her new friend."
+    ],
+    [
+     65.57,
+     "Now write a question with smile."
+    ],
+    [
+     67.79,
+     "Pause the video."
+    ],
+    [
+     73.44,
+     "For example: What makes you smile?"
+    ],
+    [
+     76.28,
+     "On Monday she sits alone at lunch."
+    ],
+    [
+     79.19,
+     "She feels lonely."
+    ],
+    [
+     81.36,
+     "Use the present simple for things that happen often."
+    ],
+    [
+     85.42,
+     "Add -s or -es after he, she or it."
+    ],
+    [
+     88.1,
+     "Verbs ending in sh, ch, s or x add -es: she watches, he washes, it fixes."
+    ],
+    [
+     93.33,
+     "For example: I walk to school every day."
+    ],
+    [
+     96.58,
+     "She walks to school every day."
+    ],
+    [
+     99.2,
+     "Let's try together."
+    ],
+    [
+     100.51,
+     "Mia blank her lunch with Rosa every day."
+    ],
+    [
+     106.83,
+     "Shares!"
+    ],
+    [
+     107.31,
+     "Mia shares her lunch with Rosa every day."
+    ],
+    [
+     110.73,
+     "And this one."
+    ],
+    [
+     111.65,
+     "I blank football on Saturdays."
+    ],
+    [
+     117.33,
+     "Play!"
+    ],
+    [
+     117.68,
+     "I play football on Saturdays."
+    ],
+    [
+     120.31,
+     "Leo writes: He brush his teeth every morning."
+    ],
+    [
+     123.38,
+     "Can you spot the mistake?"
+    ],
+    [
+     128.63,
+     "We need brushes."
+    ],
+    [
+     129.77,
+     "He brushes his teeth every morning."
+    ],
+    [
+     132.79,
+     "Now think about Rosa's first week."
+    ],
+    [
+     135.14,
+     "Pause the video and choose."
+    ],
+    [
+     138.4,
+     "She is new at school!"
+    ],
+    [
+     139.75,
+     "Rosa is new at school."
+    ],
+    [
+     141.72,
+     "Let's remember."
+    ],
+    [
+     142.78,
+     "Use the present simple for things that happen often."
+    ],
+    [
+     147.01,
+     "For example: I walk to school every day."
+    ],
+    [
+     150.23,
+     "Well done, shining star! Now practise lesson 1.2 on Camday."
+    ]
+   ],
+   "times": {
+    "1.2-k1": 30.88,
+    "1.2-k2": 137.35
+   },
+   "chapters": [
+    [
+     6.65,
+     "Rosa's first week"
+    ],
+    [
+     11.84,
+     "New words"
+    ],
+    [
+     22.59,
+     "More new words"
+    ],
+    [
+     27.39,
+     "Quick check"
+    ],
+    [
+     35.82,
+     "Words in action"
+    ],
+    [
+     41.1,
+     "Words in action"
+    ],
+    [
+     46.24,
+     "Words in action"
+    ],
+    [
+     52.12,
+     "Your turn to write"
+    ],
+    [
+     76.03,
+     "Read along: Rosa's first week"
+    ],
+    [
+     81.11,
+     "Present simple"
+    ],
+    [
+     98.95,
+     "Together"
+    ],
+    [
+     120.06,
+     "Spot the mistake"
+    ],
+    [
+     132.54,
+     "Your turn"
+    ],
+    [
+     141.47,
+     "Remember"
+    ]
+   ],
+   "up": false,
+   "burned": true
+  },
+  "1.1": {
+   "src": "media/mv/e3/1-1.mp4?v=8680446",
+   "poster": "media/mv/e3/1-1_poster.jpg",
+   "srt": "media/mv/e3/1-1.srt",
+   "dur": 161.88,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.32,
+     "I'm Hop."
+    ],
+    [
+     2.92,
+     "Stage 3 English."
+    ],
+    [
+     4.12,
+     "Lesson 1.1: How do you feel?"
+    ],
+    [
+     7.02,
+     "Ben woke up late."
+    ],
+    [
+     8.16,
+     "‘Oh no!’ he said."
+    ],
+    [
+     9.3,
+     "He was worried because the school bus comes at eight."
+    ],
+    [
+     13.41,
+     "Happy: feeling good and smiling."
+    ],
+    [
+     15.62,
+     "Sad: feeling bad, maybe crying."
+    ],
+    [
+     18.32,
+     "Angry: feeling very cross."
+    ],
+    [
+     20.16,
+     "Scared: afraid of something."
+    ],
+    [
+     22.69,
+     "Tired: needing to sleep."
+    ],
+    [
+     24.39,
+     "Excited: very happy about something that will happen."
+    ],
+    [
+     28.69,
+     "Quick check."
+    ],
+    [
+     29.56,
+     "Pause the video and choose."
+    ],
+    [
+     32.92,
+     "Happy!"
+    ],
+    [
+     33.34,
+     "Happy means feeling good and smiling."
+    ],
+    [
+     36.48,
+     "I am happy because it is sunny."
+    ],
+    [
+     39.03,
+     "Ben is sad because he lost his ball."
+    ],
+    [
+     41.97,
+     "My brother is angry because I broke his toy."
+    ],
+    [
+     45.52,
+     "The kitten is scared of the big dog."
+    ],
+    [
+     48.41,
+     "I am tired after the long walk."
+    ],
+    [
+     51.07,
+     "We are excited about the school trip."
+    ],
+    [
+     54.12,
+     "Your turn."
+    ],
+    [
+     54.82,
+     "Pause the video and write your own sentence with scared."
+    ],
+    [
+     63.29,
+     "Here is one example."
+    ],
+    [
+     64.64,
+     "The kitten is scared of the big dog."
+    ],
+    [
+     67.62,
+     "Now write a question with scared."
+    ],
+    [
+     69.93,
+     "Pause the video."
+    ],
+    [
+     75.61,
+     "For example: Are you scared of the dark?"
+    ],
+    [
+     78.86,
+     "He ran to the bus stop, but the bus was gone."
+    ],
+    [
+     82.23,
+     "Ben felt sad and a little angry."
+    ],
+    [
+     84.94,
+     "Use ‘because’ to give a reason."
+    ],
+    [
+     87.54,
+     "It joins two parts of a sentence."
+    ],
+    [
+     90.34,
+     "Ask Why?"
+    ],
+    [
+     90.88,
+     "And answer with because: Why are you happy?"
+    ],
+    [
+     94.35,
+     "Because it is my birthday."
+    ],
+    [
+     96.58,
+     "For example: I am happy because it is my birthday."
+    ],
+    [
+     100.49,
+     "She is tired because she ran a long way."
+    ],
+    [
+     103.77,
+     "Let's try together."
+    ],
+    [
+     105.05,
+     "I am sad blank my kite is broken."
+    ],
+    [
+     110.82,
+     "Because!"
+    ],
+    [
+     111.38,
+     "I am sad because my kite is broken."
+    ],
+    [
+     114.35,
+     "And this one."
+    ],
+    [
+     115.26,
+     "He is excited because it is blank birthday tomorrow."
+    ],
+    [
+     122.46,
+     "His!"
+    ],
+    [
+     122.73,
+     "He is excited because it is his birthday tomorrow."
+    ],
+    [
+     126.73,
+     "Leo writes: We are tired because we has played all day."
+    ],
+    [
+     130.47,
+     "Can you spot the mistake?"
+    ],
+    [
+     135.72,
+     "We need have."
+    ],
+    [
+     136.6,
+     "We are tired because we have played all day."
+    ],
+    [
+     140.14,
+     "Now think about Ben's bad morning."
+    ],
+    [
+     142.48,
+     "Pause the video and choose."
+    ],
+    [
+     145.73,
+     "He woke up late!"
+    ],
+    [
+     146.82,
+     "He woke up late."
+    ],
+    [
+     148.47,
+     "Let's remember."
+    ],
+    [
+     149.48,
+     "Use ‘because’ to give a reason."
+    ],
+    [
+     152.13,
+     "For example: I am happy because it is my birthday."
+    ],
+    [
+     155.94,
+     "Well done, shining star! Now practise lesson 1.1 on Camday."
+    ]
+   ],
+   "times": {
+    "1.1-k1": 31.87,
+    "1.1-k2": 144.68
+   },
+   "chapters": [
+    [
+     6.77,
+     "Ben's bad morning"
+    ],
+    [
+     13.16,
+     "New words"
+    ],
+    [
+     22.44,
+     "More new words"
+    ],
+    [
+     28.44,
+     "Quick check"
+    ],
+    [
+     36.23,
+     "Words in action"
+    ],
+    [
+     41.72,
+     "Words in action"
+    ],
+    [
+     48.16,
+     "Words in action"
+    ],
+    [
+     53.87,
+     "Your turn to write"
+    ],
+    [
+     78.61,
+     "Read along: Ben's bad morning"
+    ],
+    [
+     84.69,
+     "because"
+    ],
+    [
+     103.52,
+     "Together"
+    ],
+    [
+     126.48,
+     "Spot the mistake"
+    ],
+    [
+     139.89,
+     "Your turn"
+    ],
+    [
+     148.22,
      "Remember"
     ]
    ],
