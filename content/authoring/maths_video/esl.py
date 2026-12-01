@@ -83,7 +83,7 @@ def lesson_video(stage, unit, L):
     exs = list(G.get("ex") or [])
     V += flow("idea", G["name"], [(s, s, None) for s in sentences(G["rule"])] + [(f"For example: {e}" if i == 0 else e, f"• {e}", BLUE) for i, e in enumerate(exs[:3])])
     # together: two gap sentences, the learner thinks before the answer
-    gs = [g for g in L["g"] if g[0].count("___") == 1 and g[1].strip() not in ("-", "")]
+    gs = [g for g in L["g"] if g[0].count("___") == 1 and re.search("[A-Za-z]", g[1])]   # punctuation gaps cannot be read aloud
     steps = []
     y = TOP
     for i, g in enumerate(gs[:2]):
