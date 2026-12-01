@@ -128614,7 +128614,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "8.2": {
@@ -128846,7 +128846,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "8.3": {
@@ -129086,7 +129086,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "8.4": {
@@ -129331,6 +129331,1442 @@
     ],
     [
      138.44,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "8.5": {
+   "src": "media/mv/e6/8-5.mp4",
+   "poster": "media/mv/e6/8-5_poster.jpg",
+   "srt": "media/mv/e6/8-5.srt",
+   "dur": 153.24,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.51,
+     "I'm Bao."
+    ],
+    [
+     3.18,
+     "Stage 6 English."
+    ],
+    [
+     4.5,
+     "Lesson 8.5: The valley of giants."
+    ],
+    [
+     8.05,
+     "The last door of the Cinema District led to a virtual reality room."
+    ],
+    [
+     13.08,
+     "When Noor put on the headset, she was standing in a hot, green valley full of giant ferns."
+    ],
+    [
+     20.4,
+     "Dinosaur: a very large animal that lived millions of years ago."
+    ],
+    [
+     25.21,
+     "Fossil: the shape of a very old animal or plant kept in rock."
+    ],
+    [
+     30.42,
+     "Ancient: very old."
+    ],
+    [
+     31.82,
+     "Footprint: a mark made by a foot."
+    ],
+    [
+     34.94,
+     "Tremble: to shake a little because of fear or cold."
+    ],
+    [
+     38.91,
+     "Valley: low land between hills or mountains."
+    ],
+    [
+     42.89,
+     "Freeze: to stop moving suddenly."
+    ],
+    [
+     45.53,
+     "Enormous: extremely big."
+    ],
+    [
+     48.06,
+     "Quick check."
+    ],
+    [
+     49.01,
+     "Pause the video and choose."
+    ],
+    [
+     52.56,
+     "Dinosaur!"
+    ],
+    [
+     53.25,
+     "Dinosaur means a very large animal that lived millions of years ago."
+    ],
+    [
+     59.02,
+     "'Leo?' she called."
+    ],
+    [
+     60.99,
+     "Her voice sounded strange in the heavy air."
+    ],
+    [
+     64.87,
+     "Writers build tension with short sentences, sounds, details that come closer and closer, and questions the reader wants answered."
+    ],
+    [
+     75.4,
+     "For example: Silence."
+    ],
+    [
+     77.72,
+     "Then the ground trembled."
+    ],
+    [
+     80.32,
+     "Something was moving behind the trees."
+    ],
+    [
+     83.33,
+     "Let's try together."
+    ],
+    [
+     84.8,
+     "Blank, the ground began to tremble."
+    ],
+    [
+     91.05,
+     "Suddenly!"
+    ],
+    [
+     91.78,
+     "Suddenly, the ground began to tremble."
+    ],
+    [
+     95.39,
+     "And this one."
+    ],
+    [
+     96.47,
+     "Silence."
+    ],
+    [
+     97.14,
+     "Blank a branch snapped."
+    ],
+    [
+     102.6,
+     "Then!"
+    ],
+    [
+     103.03,
+     "Silence."
+    ],
+    [
+     103.71,
+     "Then a branch snapped."
+    ],
+    [
+     106.13,
+     "Noor writes: Something were moving behind the trees."
+    ],
+    [
+     110.13,
+     "Can you spot the mistake?"
+    ],
+    [
+     115.61,
+     "We need was."
+    ],
+    [
+     116.54,
+     "Something was moving behind the trees."
+    ],
+    [
+     120.04,
+     "Now think about The valley of giants."
+    ],
+    [
+     122.74,
+     "Pause the video and choose."
+    ],
+    [
+     126.12,
+     "In a hot, green valley!"
+    ],
+    [
+     127.82,
+     "Standing in a hot, green valley full of giant ferns."
+    ],
+    [
+     132.19,
+     "Let's remember."
+    ],
+    [
+     133.4,
+     "Writers build tension with short sentences, sounds, details that come closer and closer, and questions the reader wants answered."
+    ],
+    [
+     144.35,
+     "For example: Silence."
+    ],
+    [
+     146.58,
+     "Well done, shining star! Now practise lesson 8.5 on Camday."
+    ]
+   ],
+   "times": {
+    "8.5-k1": 51.51,
+    "8.5-k2": 125.07
+   },
+   "chapters": [
+    [
+     7.79,
+     "The valley of giants"
+    ],
+    [
+     20.15,
+     "New words"
+    ],
+    [
+     34.69,
+     "More new words"
+    ],
+    [
+     47.81,
+     "Quick check"
+    ],
+    [
+     58.77,
+     "Read along: The valley of giants"
+    ],
+    [
+     64.62,
+     "Building tension"
+    ],
+    [
+     83.08,
+     "Together"
+    ],
+    [
+     105.88,
+     "Spot the mistake"
+    ],
+    [
+     119.79,
+     "Your turn"
+    ],
+    [
+     131.94,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "8.6": {
+   "src": "media/mv/e6/8-6.mp4",
+   "poster": "media/mv/e6/8-6_poster.jpg",
+   "srt": "media/mv/e6/8-6.srt",
+   "dur": 182.84,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.57,
+     "I'm Bao."
+    ],
+    [
+     3.25,
+     "Stage 6 English."
+    ],
+    [
+     4.62,
+     "Lesson 8.6: Film review."
+    ],
+    [
+     7.48,
+     "At the end of the Cinema District, explorers leave reviews of films they have seen."
+    ],
+    [
+     14.53,
+     "Review: a piece of writing that gives an opinion about a film, book or game."
+    ],
+    [
+     20.08,
+     "Plot: what happens in a story."
+    ],
+    [
+     22.82,
+     "Director: the person who makes a film."
+    ],
+    [
+     25.8,
+     "Recommend: to say that something is good and someone should try it."
+    ],
+    [
+     31.62,
+     "Rating: a score, often given in stars."
+    ],
+    [
+     34.43,
+     "Hilarious: extremely funny."
+    ],
+    [
+     36.97,
+     "Gripping: so exciting that you can't stop watching."
+    ],
+    [
+     41.03,
+     "Predictable: easy to guess what will happen."
+    ],
+    [
+     45.08,
+     "Quick check."
+    ],
+    [
+     46.03,
+     "Pause the video and choose."
+    ],
+    [
+     49.57,
+     "Review!"
+    ],
+    [
+     50.11,
+     "Review means a piece of writing that gives an opinion about a film, book or game."
+    ],
+    [
+     56.94,
+     "'Paper Planes' is a family drama about a boy who wants to win a paper plane competition."
+    ],
+    [
+     64.3,
+     "The plot is simple but gripping, and the scenes in the sky are beautiful."
+    ],
+    [
+     70.37,
+     "The only problem is that the ending is a bit predictable."
+    ],
+    [
+     75.21,
+     "I would recommend it to anyone who likes stories about friendship."
+    ],
+    [
+     80.57,
+     "Rating: 4 out of 5., Sami."
+    ],
+    [
+     83.2,
+     "Give the title and genre, a short summary of the plot without the ending, what you liked and didn't like, and a recommendation with a rating."
+    ],
+    [
+     94.67,
+     "Use the present simple to tell the plot."
+    ],
+    [
+     98.3,
+     "For example: 'Lost Robot' is an animated adventure."
+    ],
+    [
+     102.85,
+     "A small robot gets lost in a big city."
+    ],
+    [
+     106.22,
+     "I would recommend it to anyone who likes..."
+    ],
+    [
+     109.31,
+     "Let's try together."
+    ],
+    [
+     110.7,
+     "'Lost Robot' blank an animated adventure."
+    ],
+    [
+     117.26,
+     "Is!"
+    ],
+    [
+     117.5,
+     "'Lost Robot' is an animated adventure."
+    ],
+    [
+     121.09,
+     "And this one."
+    ],
+    [
+     122.06,
+     "In the film, a robot blank lost in a big city."
+    ],
+    [
+     129.08,
+     "Gets!"
+    ],
+    [
+     129.44,
+     "In the film, a robot gets lost in a big city."
+    ],
+    [
+     133.27,
+     "Noor writes: I would recommend it for anyone who loves animals."
+    ],
+    [
+     138.04,
+     "Can you spot the mistake?"
+    ],
+    [
+     143.48,
+     "We need to."
+    ],
+    [
+     144.31,
+     "I would recommend it to anyone who loves animals."
+    ],
+    [
+     148.52,
+     "Now think about The Cinema District review wall."
+    ],
+    [
+     152.37,
+     "Pause the video and choose."
+    ],
+    [
+     155.94,
+     "A family drama!"
+    ],
+    [
+     157.17,
+     "A family drama."
+    ],
+    [
+     158.94,
+     "Let's remember."
+    ],
+    [
+     160.12,
+     "Give the title and genre, a short summary of the plot without the ending, what you liked and didn't like, and a recommendation with a rating."
+    ],
+    [
+     171.74,
+     "For example: 'Lost Robot' is an animated adventure."
+    ],
+    [
+     176.33,
+     "Well done, shining star! Now practise lesson 8.6 on Camday."
+    ]
+   ],
+   "times": {
+    "8.6-k1": 48.52,
+    "8.6-k2": 154.89
+   },
+   "chapters": [
+    [
+     7.23,
+     "The Cinema District review wall"
+    ],
+    [
+     14.28,
+     "New words"
+    ],
+    [
+     31.37,
+     "More new words"
+    ],
+    [
+     44.83,
+     "Quick check"
+    ],
+    [
+     56.69,
+     "Read along: The Cinema District review wall"
+    ],
+    [
+     80.32,
+     "Read along: The Cinema District review wall"
+    ],
+    [
+     82.95,
+     "Writing a review"
+    ],
+    [
+     105.97,
+     "Writing a review"
+    ],
+    [
+     109.06,
+     "Together"
+    ],
+    [
+     133.02,
+     "Spot the mistake"
+    ],
+    [
+     148.27,
+     "Your turn"
+    ],
+    [
+     158.69,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "9.2": {
+   "src": "media/mv/e6/9-2.mp4",
+   "poster": "media/mv/e6/9-2_poster.jpg",
+   "srt": "media/mv/e6/9-2.srt",
+   "dur": 170.76,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.54,
+     "I'm Bao."
+    ],
+    [
+     3.21,
+     "Stage 6 English."
+    ],
+    [
+     4.56,
+     "Lesson 9.2: The rubbish orchestra."
+    ],
+    [
+     8.22,
+     "In the Art Quarter concert hall, a poster tells the story of a very unusual orchestra."
+    ],
+    [
+     15.49,
+     "Orchestra: a large group of musicians who play together."
+    ],
+    [
+     20.0,
+     "Recycled: made from something that was used before."
+    ],
+    [
+     24.65,
+     "Instrument: an object you play to make music, like a violin."
+    ],
+    [
+     29.16,
+     "Landfill: a large place where rubbish is buried."
+    ],
+    [
+     33.32,
+     "Tune: a series of musical notes."
+    ],
+    [
+     35.86,
+     "Hope: a feeling that good things can happen."
+    ],
+    [
+     39.9,
+     "Pride: the good feeling when you do something well."
+    ],
+    [
+     43.87,
+     "Talent: a natural ability to do something well."
+    ],
+    [
+     48.08,
+     "Quick check."
+    ],
+    [
+     49.05,
+     "Pause the video and choose."
+    ],
+    [
+     52.63,
+     "Orchestra!"
+    ],
+    [
+     53.42,
+     "Orchestra means a large group of musicians who play together."
+    ],
+    [
+     58.8,
+     "Near a village in South America there is a huge landfill."
+    ],
+    [
+     63.2,
+     "Many families live next to it and collect rubbish to sell."
+    ],
+    [
+     67.98,
+     "There was no money for musical instruments, so a music teacher had an idea: why not make them from the rubbish?"
+    ],
+    [
+     76.55,
+     "Concrete nouns are things you can see or touch (violin, bottle, stage)."
+    ],
+    [
+     82.46,
+     "Abstract nouns are ideas and feelings you can't touch (hope, pride, talent, friendship)."
+    ],
+    [
+     89.57,
+     "Many abstract nouns end in -ness, -ship, -ment, -ion or -ity."
+    ],
+    [
+     94.21,
+     "For example: The violin is made from a tin."
+    ],
+    [
+     97.54,
+     "(concrete)."
+    ],
+    [
+     98.94,
+     "Music gives the children hope."
+    ],
+    [
+     101.41,
+     "(abstract)."
+    ],
+    [
+     102.87,
+     "Let's try together."
+    ],
+    [
+     104.34,
+     "Blank is an abstract noun."
+    ],
+    [
+     109.91,
+     "Friendship!"
+    ],
+    [
+     110.81,
+     "Friendship is an abstract noun."
+    ],
+    [
+     113.9,
+     "And this one."
+    ],
+    [
+     114.9,
+     "The blank was made from an old oil can."
+    ],
+    [
+     121.48,
+     "Cello!"
+    ],
+    [
+     121.92,
+     "The cello was made from an old oil can."
+    ],
+    [
+     125.32,
+     "Leo writes: The orchestra gave the town a feeling of proud."
+    ],
+    [
+     129.41,
+     "Can you spot the mistake?"
+    ],
+    [
+     134.7,
+     "We need pride."
+    ],
+    [
+     135.81,
+     "The orchestra gave the town a feeling of pride."
+    ],
+    [
+     140.09,
+     "Now think about Music from the landfill."
+    ],
+    [
+     143.3,
+     "Pause the video and choose."
+    ],
+    [
+     146.86,
+     "There was no money for them!"
+    ],
+    [
+     148.92,
+     "There was no money for musical instruments."
+    ],
+    [
+     152.63,
+     "Let's remember."
+    ],
+    [
+     153.77,
+     "Concrete nouns are things you can see or touch (violin, bottle, stage)."
+    ],
+    [
+     159.72,
+     "For example: The violin is made from a tin."
+    ],
+    [
+     162.86,
+     "(concrete)."
+    ],
+    [
+     164.22,
+     "Well done, shining star! Now practise lesson 9.2 on Camday."
+    ]
+   ],
+   "times": {
+    "9.2-k1": 51.58,
+    "9.2-k2": 145.81
+   },
+   "chapters": [
+    [
+     7.97,
+     "Music from the landfill"
+    ],
+    [
+     15.24,
+     "New words"
+    ],
+    [
+     33.07,
+     "More new words"
+    ],
+    [
+     47.83,
+     "Quick check"
+    ],
+    [
+     58.55,
+     "Read along: Music from the landfill"
+    ],
+    [
+     76.3,
+     "Concrete and abstract nouns"
+    ],
+    [
+     98.69,
+     "Concrete and abstract nouns"
+    ],
+    [
+     102.62,
+     "Together"
+    ],
+    [
+     125.06,
+     "Spot the mistake"
+    ],
+    [
+     139.84,
+     "Your turn"
+    ],
+    [
+     152.38,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "9.3": {
+   "src": "media/mv/e6/9-3.mp4",
+   "poster": "media/mv/e6/9-3_poster.jpg",
+   "srt": "media/mv/e6/9-3.srt",
+   "dur": 150.08,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.57,
+     "I'm Bao."
+    ],
+    [
+     3.25,
+     "Stage 6 English."
+    ],
+    [
+     4.62,
+     "Lesson 9.3: A day out for the arts."
+    ],
+    [
+     8.41,
+     "SATURDAY IN THE ART QUARTER."
+    ],
+    [
+     11.01,
+     "Itinerary: a plan of a journey or a day out."
+    ],
+    [
+     14.26,
+     "Exhibition: a show of art or objects for the public."
+    ],
+    [
+     18.66,
+     "Workshop: a class where you make or practise something."
+    ],
+    [
+     22.65,
+     "Performance: a show of music, dance or theatre."
+    ],
+    [
+     26.62,
+     "Gallery: a building where art is shown."
+    ],
+    [
+     29.64,
+     "Arrangement: a plan for something to happen."
+    ],
+    [
+     33.59,
+     "Timetable: a list of times when things happen."
+    ],
+    [
+     37.02,
+     "Ticket: a piece of paper that lets you enter a place."
+    ],
+    [
+     41.52,
+     "Quick check."
+    ],
+    [
+     42.36,
+     "Pause the video and choose."
+    ],
+    [
+     45.67,
+     "Itinerary!"
+    ],
+    [
+     46.45,
+     "Itinerary means a plan of a journey or a day out."
+    ],
+    [
+     50.83,
+     "9.30, The Glass Gallery opens."
+    ],
+    [
+     54.34,
+     "Exhibition: 'Birds of Light'."
+    ],
+    [
+     56.84,
+     "Use the present continuous for fixed personal arrangements (We're meeting at nine)."
+    ],
+    [
+     64.04,
+     "Use the present simple for timetables and programmes (The museum opens at ten."
+    ],
+    [
+     70.72,
+     "The show starts at 3 p.m.)."
+    ],
+    [
+     73.33,
+     "For example: We're visiting the gallery on Saturday."
+    ],
+    [
+     77.47,
+     "The train leaves at 8.15."
+    ],
+    [
+     80.57,
+     "The workshop begins at two."
+    ],
+    [
+     82.82,
+     "Let's try together."
+    ],
+    [
+     84.21,
+     "We blank meeting Grandma at the station at nine."
+    ],
+    [
+     91.27,
+     "Are!"
+    ],
+    [
+     91.55,
+     "We are meeting Grandma at the station at nine."
+    ],
+    [
+     95.36,
+     "And this one."
+    ],
+    [
+     96.29,
+     "The museum blank at ten o'clock."
+    ],
+    [
+     102.11,
+     "Opens!"
+    ],
+    [
+     102.59,
+     "The museum opens at ten o'clock."
+    ],
+    [
+     105.71,
+     "Leo writes: The dance show is starting to at three."
+    ],
+    [
+     109.5,
+     "Can you spot the mistake?"
+    ],
+    [
+     114.92,
+     "We need starts."
+    ],
+    [
+     116.13,
+     "The dance show starts at three."
+    ],
+    [
+     119.18,
+     "Now think about The Art Quarter programme."
+    ],
+    [
+     122.62,
+     "Pause the video and choose."
+    ],
+    [
+     126.23,
+     "9.30!"
+    ],
+    [
+     126.81,
+     "9.30, The Glass Gallery opens."
+    ],
+    [
+     130.84,
+     "Let's remember."
+    ],
+    [
+     132.03,
+     "Use the present continuous for fixed personal arrangements (We're meeting at nine)."
+    ],
+    [
+     139.11,
+     "For example: We're visiting the gallery on Saturday."
+    ],
+    [
+     143.69,
+     "Well done, shining star! Now practise lesson 9.3 on Camday."
+    ]
+   ],
+   "times": {
+    "9.3-k1": 44.62,
+    "9.3-k2": 125.18
+   },
+   "chapters": [
+    [
+     8.16,
+     "The Art Quarter programme"
+    ],
+    [
+     10.76,
+     "New words"
+    ],
+    [
+     26.37,
+     "More new words"
+    ],
+    [
+     41.27,
+     "Quick check"
+    ],
+    [
+     50.58,
+     "Read along: The Art Quarter programme"
+    ],
+    [
+     56.59,
+     "Present tenses with a future meaning"
+    ],
+    [
+     77.22,
+     "Present tenses with a future meaning"
+    ],
+    [
+     82.58,
+     "Together"
+    ],
+    [
+     105.46,
+     "Spot the mistake"
+    ],
+    [
+     118.93,
+     "Your turn"
+    ],
+    [
+     130.59,
+     "Remember"
+    ]
+   ],
+   "up": false,
+   "burned": true
+  },
+  "9.4": {
+   "src": "media/mv/e6/9-4.mp4",
+   "poster": "media/mv/e6/9-4_poster.jpg",
+   "srt": "media/mv/e6/9-4.srt",
+   "dur": 139.24,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.53,
+     "I'm Bao."
+    ],
+    [
+     3.2,
+     "Stage 6 English."
+    ],
+    [
+     4.54,
+     "Lesson 9.4: Amazing architecture."
+    ],
+    [
+     8.11,
+     "In the middle of the Art Quarter stands a strange new building, and a poem about it is carved into the steps."
+    ],
+    [
+     16.99,
+     "Architecture: the design of buildings."
+    ],
+    [
+     20.02,
+     "Simile: a comparison using like or as."
+    ],
+    [
+     23.6,
+     "Dome: a round roof."
+    ],
+    [
+     25.04,
+     "Spire: a tall, pointed top of a building."
+    ],
+    [
+     28.69,
+     "Reflect: to send back light, like a mirror."
+    ],
+    [
+     31.93,
+     "Curve: a line that bends smoothly."
+    ],
+    [
+     35.05,
+     "Tower: a tall, narrow building."
+    ],
+    [
+     37.5,
+     "Glitter: to shine with small flashes of light."
+    ],
+    [
+     41.69,
+     "Quick check."
+    ],
+    [
+     42.59,
+     "Pause the video and choose."
+    ],
+    [
+     46.02,
+     "Architecture!"
+    ],
+    [
+     47.04,
+     "Architecture means the design of buildings."
+    ],
+    [
+     50.98,
+     "The Glass Lantern."
+    ],
+    [
+     53.11,
+     "A simile compares two things to make a picture in the reader's mind: like plus noun, or as plus adjective plus as plus noun."
+    ],
+    [
+     63.03,
+     "For example: The roof is like the sails of a ship."
+    ],
+    [
+     67.42,
+     "The tower is as tall as a mountain."
+    ],
+    [
+     70.4,
+     "The windows glitter like stars."
+    ],
+    [
+     73.42,
+     "Let's try together."
+    ],
+    [
+     74.93,
+     "The roof curves blank a wave."
+    ],
+    [
+     80.78,
+     "Like!"
+    ],
+    [
+     81.18,
+     "The roof curves like a wave."
+    ],
+    [
+     83.92,
+     "And this one."
+    ],
+    [
+     84.95,
+     "The tower is as tall blank a mountain."
+    ],
+    [
+     91.49,
+     "As!"
+    ],
+    [
+     91.72,
+     "The tower is as tall as a mountain."
+    ],
+    [
+     94.96,
+     "Leo writes: The windows shine as diamonds."
+    ],
+    [
+     98.38,
+     "Can you spot the mistake?"
+    ],
+    [
+     103.96,
+     "We need like."
+    ],
+    [
+     104.93,
+     "The windows shine like diamonds."
+    ],
+    [
+     107.87,
+     "Now think about The Glass Lantern."
+    ],
+    [
+     110.56,
+     "Pause the video and choose."
+    ],
+    [
+     114.09,
+     "The Glass Lantern!"
+    ],
+    [
+     115.6,
+     "The Glass Lantern."
+    ],
+    [
+     117.65,
+     "Let's remember."
+    ],
+    [
+     118.81,
+     "A simile compares two things to make a picture in the reader's mind: like plus noun, or as plus adjective plus as plus noun."
+    ],
+    [
+     128.91,
+     "For example: The roof is like the sails of a ship."
+    ],
+    [
+     132.98,
+     "Well done, shining star! Now practise lesson 9.4 on Camday."
+    ]
+   ],
+   "times": {
+    "9.4-k1": 44.97,
+    "9.4-k2": 113.04
+   },
+   "chapters": [
+    [
+     7.86,
+     "The Glass Lantern"
+    ],
+    [
+     16.74,
+     "New words"
+    ],
+    [
+     28.44,
+     "More new words"
+    ],
+    [
+     41.44,
+     "Quick check"
+    ],
+    [
+     50.73,
+     "Read along: The Glass Lantern"
+    ],
+    [
+     52.86,
+     "Similes with like and as"
+    ],
+    [
+     73.17,
+     "Together"
+    ],
+    [
+     94.71,
+     "Spot the mistake"
+    ],
+    [
+     107.62,
+     "Your turn"
+    ],
+    [
+     117.4,
+     "Remember"
+    ]
+   ],
+   "up": false,
+   "burned": true
+  },
+  "9.5": {
+   "src": "media/mv/e6/9-5.mp4",
+   "poster": "media/mv/e6/9-5_poster.jpg",
+   "srt": "media/mv/e6/9-5.srt",
+   "dur": 160.8,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.56,
+     "I'm Bao."
+    ],
+    [
+     3.25,
+     "Stage 6 English."
+    ],
+    [
+     4.61,
+     "Lesson 9.5: The girl who drew doors."
+    ],
+    [
+     8.48,
+     "Wren always carried a battered old blue sketchbook and a box of coloured chalk."
+    ],
+    [
+     14.51,
+     "Wherever she went, she drew doors: tiny green doors at the bottom of trees, tall red doors on blank walls, round golden doors on the pavement."
+    ],
+    [
+     25.9,
+     "Creative: good at making new things or having new ideas."
+    ],
+    [
+     30.29,
+     "Imagination: the ability to make pictures and ideas in your mind."
+    ],
+    [
+     35.93,
+     "Solution: the answer to a problem."
+    ],
+    [
+     38.22,
+     "Curious: wanting to know or learn about something."
+    ],
+    [
+     42.14,
+     "Sketchbook: a book with empty pages for drawing."
+    ],
+    [
+     45.97,
+     "Chalk: a soft white or coloured stick for drawing."
+    ],
+    [
+     50.52,
+     "Pavement: the path at the side of a road where people walk."
+    ],
+    [
+     54.84,
+     "Unusual: different from what is normal."
+    ],
+    [
+     58.24,
+     "Quick check."
+    ],
+    [
+     59.21,
+     "Pause the video and choose."
+    ],
+    [
+     62.78,
+     "Creative!"
+    ],
+    [
+     63.46,
+     "Creative means good at making new things or having new ideas."
+    ],
+    [
+     68.64,
+     "'Why doors?' her friends asked."
+    ],
+    [
+     71.53,
+     "When we use more than one adjective, the usual order is: opinion, size, age, shape, colour, material, noun."
+    ],
+    [
+     80.27,
+     "For example: a beautiful big old round blue glass bottle."
+    ],
+    [
+     85.25,
+     "A strange little green door."
+    ],
+    [
+     87.8,
+     "A lovely old wooden box."
+    ],
+    [
+     90.28,
+     "Let's try together."
+    ],
+    [
+     91.7,
+     "She found a blank box."
+    ],
+    [
+     96.89,
+     "Small old wooden!"
+    ],
+    [
+     98.24,
+     "She found a small old wooden box."
+    ],
+    [
+     101.39,
+     "And this one."
+    ],
+    [
+     102.35,
+     "He drew a blank door."
+    ],
+    [
+     107.45,
+     "Strange little green!"
+    ],
+    [
+     109.1,
+     "He drew a strange little green door."
+    ],
+    [
+     112.48,
+     "Leo writes: They saw a red round big ball."
+    ],
+    [
+     115.66,
+     "Can you spot the mistake?"
+    ],
+    [
+     121.1,
+     "We need big round red."
+    ],
+    [
+     122.63,
+     "They saw a big round red ball."
+    ],
+    [
+     125.28,
+     "Now think about The girl who drew doors."
+    ],
+    [
+     128.34,
+     "Pause the video and choose."
+    ],
+    [
+     131.82,
+     "A sketchbook and coloured chalk!"
+    ],
+    [
+     134.3,
+     "A battered old blue sketchbook and a box of coloured chalk."
+    ],
+    [
+     139.43,
+     "Let's remember."
+    ],
+    [
+     140.59,
+     "When we use more than one adjective, the usual order is: opinion, size, age, shape, colour, material, noun."
+    ],
+    [
+     149.45,
+     "For example: a beautiful big old round blue glass bottle."
+    ],
+    [
+     154.47,
+     "Well done, shining star! Now practise lesson 9.5 on Camday."
+    ]
+   ],
+   "times": {
+    "9.5-k1": 61.73,
+    "9.5-k2": 130.77
+   },
+   "chapters": [
+    [
+     8.23,
+     "The girl who drew doors"
+    ],
+    [
+     25.65,
+     "New words"
+    ],
+    [
+     41.89,
+     "More new words"
+    ],
+    [
+     57.99,
+     "Quick check"
+    ],
+    [
+     68.39,
+     "Read along: The girl who drew doors"
+    ],
+    [
+     71.28,
+     "Order of adjectives"
+    ],
+    [
+     90.03,
+     "Together"
+    ],
+    [
+     112.23,
+     "Spot the mistake"
+    ],
+    [
+     125.03,
+     "Your turn"
+    ],
+    [
+     139.18,
      "Remember"
     ]
    ],
