@@ -160642,7 +160642,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "6.2": {
@@ -160958,14 +160958,322 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "6.3": {
-   "src": "media/mv/e6/6-3.mp4",
+   "src": "media/mv/e6/6-3.mp4?v=11540598",
    "poster": "media/mv/e6/6-3_poster.jpg",
    "srt": "media/mv/e6/6-3.srt",
-   "dur": 176.16,
+   "dur": 226.84,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.57,
+     "I'm Bao."
+    ],
+    [
+     3.25,
+     "Stage 6 English."
+    ],
+    [
+     4.62,
+     "Lesson 6.3: An astronaut's job."
+    ],
+    [
+     8.06,
+     "The next day, the school reporter wrote about the interview."
+    ],
+    [
+     12.73,
+     "Astronaut: a person who travels into space."
+    ],
+    [
+     16.13,
+     "Spacewalk: time spent outside a spacecraft in space."
+    ],
+    [
+     20.79,
+     "Gravity: the force that pulls things down to the ground."
+    ],
+    [
+     24.97,
+     "Float: to move gently in the air or on water."
+    ],
+    [
+     28.88,
+     "Mission: an important job, often a journey."
+    ],
+    [
+     32.2,
+     "Patient: able to wait calmly without getting angry."
+    ],
+    [
+     36.69,
+     "Calm: not worried or excited."
+    ],
+    [
+     38.91,
+     "Team player: a person who works well with others."
+    ],
+    [
+     43.22,
+     "Quick check."
+    ],
+    [
+     44.14,
+     "Pause the video and choose."
+    ],
+    [
+     47.62,
+     "Astronaut!"
+    ],
+    [
+     48.41,
+     "Astronaut means a person who travels into space."
+    ],
+    [
+     52.75,
+     "The astronaut lived in space for six months."
+    ],
+    [
+     56.75,
+     "Her first spacewalk lasted seven hours."
+    ],
+    [
+     60.34,
+     "There is almost no gravity on the space station."
+    ],
+    [
+     64.58,
+     "In space, the astronauts float around."
+    ],
+    [
+     67.49,
+     "The mission was to fix a solar panel."
+    ],
+    [
+     70.34,
+     "You have to be patient when you wait for news."
+    ],
+    [
+     74.16,
+     "The pilot stayed calm in the storm."
+    ],
+    [
+     76.89,
+     "A team player helps everyone in the group."
+    ],
+    [
+     80.5,
+     "Your turn."
+    ],
+    [
+     81.28,
+     "Pause the video and write your own sentence with mission."
+    ],
+    [
+     90.31,
+     "Here is one example."
+    ],
+    [
+     91.84,
+     "The mission was to fix a solar panel."
+    ],
+    [
+     95.23,
+     "Now write a question with mission."
+    ],
+    [
+     97.57,
+     "Pause the video."
+    ],
+    [
+     103.22,
+     "For example: What is the mission of the rescue team?"
+    ],
+    [
+     107.53,
+     "Commander Grace Lee told us that the training was the hardest part of her job."
+    ],
+    [
+     112.52,
+     "She said that she could swim, fly a plane and fix a robot arm, but that learning to be patient was harder than all of them."
+    ],
+    [
+     122.18,
+     "When we report what someone said, the verb usually moves one step back in time: am or is, was, are, were, can, could, will, would, present simple, past simple."
+    ],
+    [
+     134.59,
+     "Change I to he or she."
+    ],
+    [
+     136.63,
+     "For example: 'I am an astronaut.', She said that she was an astronaut."
+    ],
+    [
+     142.44,
+     "'I can float.', She told us she could float."
+    ],
+    [
+     145.9,
+     "Let's try together."
+    ],
+    [
+     147.23,
+     "'I am an astronaut.' She said that she blank an astronaut."
+    ],
+    [
+     154.86,
+     "Was!"
+    ],
+    [
+     155.15,
+     "'I am an astronaut.' She said that she was an astronaut."
+    ],
+    [
+     159.8,
+     "And this one."
+    ],
+    [
+     160.75,
+     "'I love my job.' She said that she blank her job."
+    ],
+    [
+     167.88,
+     "Loved!"
+    ],
+    [
+     168.33,
+     "'I love my job.' She said that she loved her job."
+    ],
+    [
+     172.5,
+     "Noor writes: 'We can see the Earth.' She told us they can see the Earth."
+    ],
+    [
+     177.83,
+     "Can you spot the mistake?"
+    ],
+    [
+     183.23,
+     "We need could."
+    ],
+    [
+     184.25,
+     "'We can see the Earth.' She told us they could see the Earth."
+    ],
+    [
+     189.24,
+     "Now think about The reporter's article."
+    ],
+    [
+     191.93,
+     "Pause the video and choose."
+    ],
+    [
+     195.2,
+     "It was the hardest part of her job!"
+    ],
+    [
+     197.6,
+     "The training was the hardest part of her job."
+    ],
+    [
+     201.24,
+     "Let's remember."
+    ],
+    [
+     202.36,
+     "When we report what someone said, the verb usually moves one step back in time: am or is, was, are, were, can, could, will, would, present simple, past simple."
+    ],
+    [
+     214.88,
+     "For example: 'I am an astronaut.', She said that she was an astronaut."
+    ],
+    [
+     220.63,
+     "Well done, shining star! Now practise lesson 6.3 on Camday."
+    ]
+   ],
+   "times": {
+    "6.3-k1": 46.57,
+    "6.3-k2": 194.15
+   },
+   "chapters": [
+    [
+     7.81,
+     "The reporter's article"
+    ],
+    [
+     12.48,
+     "New words"
+    ],
+    [
+     28.63,
+     "More new words"
+    ],
+    [
+     42.97,
+     "Quick check"
+    ],
+    [
+     52.5,
+     "Words in action"
+    ],
+    [
+     60.09,
+     "Words in action"
+    ],
+    [
+     67.24,
+     "Words in action"
+    ],
+    [
+     73.91,
+     "Words in action"
+    ],
+    [
+     80.25,
+     "Your turn to write"
+    ],
+    [
+     107.28,
+     "Read along: The reporter's article"
+    ],
+    [
+     121.93,
+     "Reported speech"
+    ],
+    [
+     145.65,
+     "Together"
+    ],
+    [
+     172.25,
+     "Spot the mistake"
+    ],
+    [
+     188.99,
+     "Your turn"
+    ],
+    [
+     200.99,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "6.4": {
+   "src": "media/mv/e6/6-4.mp4?v=11038144",
+   "poster": "media/mv/e6/6-4_poster.jpg",
+   "srt": "media/mv/e6/6-4.srt",
+   "dur": 221.4,
    "captions": [
     [
      0.6,
@@ -160981,464 +161289,316 @@
     ],
     [
      4.72,
-     "Lesson 6.3: An astronaut's job."
-    ],
-    [
-     8.24,
-     "The next day, the school reporter wrote about the interview."
-    ],
-    [
-     13.59,
-     "Astronaut: a person who travels into space."
-    ],
-    [
-     16.83,
-     "Spacewalk: time spent outside a spacecraft in space."
-    ],
-    [
-     21.29,
-     "Gravity: the force that pulls things down to the ground."
-    ],
-    [
-     25.53,
-     "Float: to move gently in the air or on water."
-    ],
-    [
-     29.49,
-     "Mission: an important job, often a journey."
-    ],
-    [
-     32.94,
-     "Patient: able to wait calmly without getting angry."
-    ],
-    [
-     37.59,
-     "Calm: not worried or excited."
-    ],
-    [
-     39.87,
-     "Team player: a person who works well with others."
-    ],
-    [
-     44.28,
-     "Quick check."
-    ],
-    [
-     45.16,
-     "Pause the video and choose."
-    ],
-    [
-     48.54,
-     "Astronaut!"
-    ],
-    [
-     49.3,
-     "Astronaut means a person who travels into space."
-    ],
-    [
-     53.45,
-     "Commander Grace Lee told us that the training was the hardest part of her job."
-    ],
-    [
-     60.09,
-     "She said that she could swim, fly a plane and fix a robot arm, but that learning to be patient was harder than all of them."
-    ],
-    [
-     69.99,
-     "When we report what someone said, the verb usually moves one step back in time: am or is, was, are, were, can, could, will, would, present simple, past simple."
-    ],
-    [
-     82.57,
-     "Change I to he or she."
-    ],
-    [
-     84.93,
-     "For example: 'I am an astronaut.', She said that she was an astronaut."
-    ],
-    [
-     90.7,
-     "'I can float.', She told us she could float."
-    ],
-    [
-     94.34,
-     "Let's try together."
-    ],
-    [
-     95.73,
-     "'I am an astronaut.' She said that she blank an astronaut."
-    ],
-    [
-     103.53,
-     "Was!"
-    ],
-    [
-     103.84,
-     "'I am an astronaut.' She said that she was an astronaut."
-    ],
-    [
-     108.63,
-     "And this one."
-    ],
-    [
-     109.6,
-     "'I love my job.' She said that she blank her job."
-    ],
-    [
-     116.82,
-     "Loved!"
-    ],
-    [
-     117.23,
-     "'I love my job.' She said that she loved her job."
-    ],
-    [
-     121.2,
-     "Noor writes: 'We can see the Earth.' She told us they can see the Earth."
-    ],
-    [
-     126.33,
-     "Can you spot the mistake?"
-    ],
-    [
-     131.66,
-     "We need could."
-    ],
-    [
-     132.67,
-     "'We can see the Earth.' She told us they could see the Earth."
-    ],
-    [
-     137.62,
-     "Now think about The reporter's article."
-    ],
-    [
-     140.66,
-     "Pause the video and choose."
-    ],
-    [
-     144.16,
-     "It was the hardest part of her job!"
-    ],
-    [
-     146.64,
-     "The training was the hardest part of her job."
-    ],
-    [
-     150.37,
-     "Let's remember."
-    ],
-    [
-     151.49,
-     "When we report what someone said, the verb usually moves one step back in time: am or is, was, are, were, can, could, will, would, present simple, past simple."
-    ],
-    [
-     164.0,
-     "For example: 'I am an astronaut.', She said that she was an astronaut."
-    ],
-    [
-     169.61,
-     "Well done, shining star! Now practise lesson 6.3 on Camday."
-    ]
-   ],
-   "times": {
-    "6.3-k1": 47.49,
-    "6.3-k2": 143.11
-   },
-   "chapters": [
-    [
-     7.99,
-     "The reporter's article"
-    ],
-    [
-     13.35,
-     "New words"
-    ],
-    [
-     29.24,
-     "More new words"
-    ],
-    [
-     44.03,
-     "Quick check"
-    ],
-    [
-     53.2,
-     "Read along: The reporter's article"
-    ],
-    [
-     69.74,
-     "Reported speech"
-    ],
-    [
-     94.09,
-     "Together"
-    ],
-    [
-     120.95,
-     "Spot the mistake"
-    ],
-    [
-     137.37,
-     "Your turn"
-    ],
-    [
-     150.12,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "6.4": {
-   "src": "media/mv/e6/6-4.mp4",
-   "poster": "media/mv/e6/6-4_poster.jpg",
-   "srt": "media/mv/e6/6-4.srt",
-   "dur": 167.08,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.51,
-     "I'm Bao."
-    ],
-    [
-     3.18,
-     "Stage 6 English."
-    ],
-    [
-     4.51,
      "Lesson 6.4: Wanted!"
     ],
     [
-     6.88,
+     7.19,
      "Three advertisements are pinned on the Work Street notice wall."
     ],
     [
-     11.58,
+     12.57,
      "Advertisement: a notice that tells people about a job or a product."
     ],
     [
-     16.51,
+     17.47,
      "Candidate: a person who wants to get a job."
     ],
     [
-     20.22,
+     21.16,
      "Apply: to ask for a job in writing."
     ],
     [
-     22.82,
+     23.75,
      "Flexible: able to bend easily, or able to change plans easily."
     ],
     [
-     27.98,
+     28.88,
      "Responsibility: a duty to look after something."
     ],
     [
-     31.4,
+     32.44,
      "Skills: things you are able to do well."
     ],
     [
-     34.8,
+     35.94,
      "Interview: a meeting where someone asks you questions for a job."
     ],
     [
-     39.78,
+     40.87,
      "Hours: the times when you work."
     ],
     [
-     42.74,
+     43.8,
      "Quick check."
     ],
     [
-     43.66,
+     44.72,
      "Pause the video and choose."
     ],
     [
-     47.13,
+     48.17,
      "Advertisement!"
     ],
     [
-     48.21,
+     49.26,
      "Advertisement means a notice that tells people about a job or a product."
     ],
     [
-     54.31,
+     55.41,
+     "Noor read an advertisement for a lighthouse keeper."
+    ],
+    [
+     58.78,
+     "The best candidate got the job."
+    ],
+    [
+     61.53,
+     "I want to apply for the job of chef."
+    ],
+    [
+     64.12,
+     "A gymnast must be very flexible."
+    ],
+    [
+     67.09,
+     "Looking after the lighthouse is a big responsibility."
+    ],
+    [
+     71.48,
+     "You need good computer skills for this job."
+    ],
+    [
+     74.94,
+     "The interview was at the top of the lighthouse."
+    ],
+    [
+     79.09,
+     "The working hours are 6 p.m. To 6 a.m."
+    ],
+    [
+     82.67,
+     "Your turn."
+    ],
+    [
+     83.46,
+     "Pause the video and write your own sentence with responsibility."
+    ],
+    [
+     93.05,
+     "Here is one example."
+    ],
+    [
+     94.39,
+     "Looking after the lighthouse is a big responsibility."
+    ],
+    [
+     98.47,
+     "Now write a question with responsibility."
+    ],
+    [
+     101.7,
+     "Pause the video."
+    ],
+    [
+     107.51,
+     "For example: What responsibility do you have at home?"
+    ],
+    [
+     112.07,
      "LIGHTHOUSE KEEPER WANTED."
     ],
     [
-     56.52,
+     114.04,
      "We are looking for a calm, patient person to look after the Future City lighthouse."
     ],
     [
-     63.63,
+     120.91,
      "You must be good with heights and you must be able to stay awake at night."
     ],
     [
-     69.37,
+     126.81,
      "You must not be afraid of storms."
     ],
     [
-     72.52,
+     129.77,
      "Interviews will be held at the top of the lighthouse."
     ],
     [
-     77.26,
+     134.4,
      "Use the present continuous for what you are doing now: We are looking for..."
     ],
     [
-     83.31,
+     139.65,
      "Use must be plus adjective and must be able to plus verb for what the candidate needs."
     ],
     [
-     90.45,
+     146.72,
      "Use will for what happens next."
     ],
     [
-     93.55,
+     149.34,
      "For example: We are looking for a zookeeper."
     ],
     [
-     97.46,
+     153.25,
      "You must be good with animals."
     ],
     [
-     100.3,
+     156.0,
      "You must be able to swim."
     ],
     [
-     102.67,
+     158.44,
      "Let's try together."
     ],
     [
-     103.98,
+     159.9,
      "We blank looking for a friendly chef."
     ],
     [
-     110.07,
+     166.29,
      "Are!"
     ],
     [
-     110.37,
+     166.59,
      "We are looking for a friendly chef."
     ],
     [
-     113.54,
+     169.8,
      "And this one."
     ],
     [
-     114.57,
+     170.77,
      "You must be able blank work at weekends."
     ],
     [
-     121.27,
+     177.3,
      "To!"
     ],
     [
-     121.51,
+     177.52,
      "You must be able to work at weekends."
     ],
     [
-     125.02,
+     180.77,
      "Noor writes: You must being good with children."
     ],
     [
-     128.74,
+     184.18,
      "Can you spot the mistake?"
     ],
     [
-     134.27,
+     189.54,
      "We need be."
     ],
     [
-     135.04,
+     190.38,
      "You must be good with children."
     ],
     [
-     137.76,
+     193.28,
      "Now think about Work Street notices."
     ],
     [
-     140.33,
+     195.96,
      "Pause the video and choose."
     ],
     [
-     143.66,
+     199.36,
      "Stay awake at night!"
     ],
     [
-     145.2,
+     200.73,
      "You must be able to stay awake at night."
     ],
     [
-     148.82,
+     204.01,
      "Let's remember."
     ],
     [
-     149.97,
+     205.05,
      "Use the present continuous for what you are doing now: We are looking for..."
     ],
     [
-     156.38,
+     210.91,
      "For example: We are looking for a zookeeper."
     ],
     [
-     160.41,
+     214.91,
      "Well done, shining star! Now practise lesson 6.4 on Camday."
     ]
    ],
    "times": {
-    "6.4-k1": 46.08,
-    "6.4-k2": 142.61
+    "6.4-k1": 47.12,
+    "6.4-k2": 198.31
    },
    "chapters": [
     [
-     6.63,
+     6.94,
      "Work Street notices"
     ],
     [
-     11.33,
+     12.32,
      "New words"
     ],
     [
-     27.73,
+     28.63,
      "More new words"
     ],
     [
-     42.49,
+     43.55,
      "Quick check"
     ],
     [
-     54.06,
+     55.16,
+     "Words in action"
+    ],
+    [
+     61.28,
+     "Words in action"
+    ],
+    [
+     66.84,
+     "Words in action"
+    ],
+    [
+     74.69,
+     "Words in action"
+    ],
+    [
+     82.42,
+     "Your turn to write"
+    ],
+    [
+     111.82,
      "Read along: Work Street notices"
     ],
     [
-     72.27,
+     129.52,
      "Read along: Work Street notices"
     ],
     [
-     77.01,
+     134.15,
      "Writing a job advert"
     ],
     [
-     97.21,
+     153.0,
      "Writing a job advert"
     ],
     [
-     102.42,
+     158.19,
      "Together"
     ],
     [
-     124.77,
+     180.52,
      "Spot the mistake"
     ],
     [
-     137.51,
+     193.03,
      "Your turn"
     ],
     [
-     148.57,
+     203.76,
      "Remember"
     ]
    ],
@@ -161446,475 +161606,635 @@
    "burned": true
   },
   "6.5": {
-   "src": "media/mv/e6/6-5.mp4",
+   "src": "media/mv/e6/6-5.mp4?v=9457783",
    "poster": "media/mv/e6/6-5_poster.jpg",
    "srt": "media/mv/e6/6-5.srt",
-   "dur": 144.68,
+   "dur": 191.04,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.59,
+     2.54,
      "I'm Bao."
     ],
     [
-     3.28,
+     3.21,
      "Stage 6 English."
     ],
     [
-     4.67,
+     4.56,
      "Lesson 6.5: You could be anything."
     ],
     [
-     8.41,
+     8.23,
      "On the last door of Work Street, a poem is painted in gold letters."
     ],
     [
-     14.06,
+     13.13,
      "Possibility: something that might happen."
     ],
     [
-     17.32,
+     16.37,
      "Verse: a group of lines in a poem."
     ],
     [
-     20.57,
+     19.6,
      "Rhyme: words with the same sound at the end, like sky and fly."
     ],
     [
-     25.36,
+     24.2,
      "Dream: something you really want to happen."
     ],
     [
-     29.23,
+     27.94,
      "Heal: to make someone healthy again."
     ],
     [
-     32.09,
+     30.74,
      "Explore: to travel to new places to learn about them."
     ],
     [
-     36.84,
+     35.42,
      "Protect: to keep safe from harm."
     ],
     [
-     39.3,
+     37.91,
      "Discover: to find something for the first time."
     ],
     [
-     43.46,
+     42.11,
      "Quick check."
     ],
     [
-     44.45,
+     43.04,
      "Pause the video and choose."
     ],
     [
-     48.09,
+     46.54,
      "Possibility!"
     ],
     [
-     49.06,
+     47.51,
      "Possibility means something that might happen."
     ],
     [
-     53.33,
+     51.78,
+     "There is a possibility of snow tonight."
+    ],
+    [
+     54.93,
+     "The poem has five verses."
+    ],
+    [
+     57.39,
+     "'Sky' and 'fly' rhyme."
+    ],
+    [
+     59.64,
+     "My dream is to travel round the world."
+    ],
+    [
+     63.01,
+     "Doctors help people heal."
+    ],
+    [
+     65.43,
+     "One day I want to explore the deepest sea."
+    ],
+    [
+     69.04,
+     "You could protect the forests of the world."
+    ],
+    [
+     71.87,
+     "Scientists discovered a new kind of frog."
+    ],
+    [
+     75.38,
+     "Your turn."
+    ],
+    [
+     76.13,
+     "Pause the video and write your own sentence with heal."
+    ],
+    [
+     84.75,
+     "Here is one example."
+    ],
+    [
+     86.27,
+     "Doctors help people heal."
+    ],
+    [
+     88.72,
+     "Now write a question with heal."
+    ],
+    [
+     90.99,
+     "Pause the video."
+    ],
+    [
+     96.71,
+     "For example: How long does a cut take to heal?"
+    ],
+    [
+     100.71,
      "You could be a builder and reach for the sky."
     ],
     [
-     57.33,
+     104.45,
      "Use could plus verb (or could be plus noun) to talk about things that are possible in the future."
     ],
     [
-     65.08,
+     112.05,
      "For example: You could be a doctor and heal the sick."
     ],
     [
-     69.43,
+     116.51,
      "You could explore the deepest sea."
     ],
     [
-     72.67,
+     119.17,
      "One day you could discover a new star."
     ],
     [
-     75.66,
+     122.08,
      "Let's try together."
     ],
     [
-     77.1,
+     123.5,
      "You could blank a pilot and fly over the sea."
     ],
     [
-     84.05,
+     130.43,
      "Be!"
     ],
     [
-     84.28,
+     130.65,
      "You could be a pilot and fly over the sea."
     ],
     [
-     87.97,
+     134.34,
      "And this one."
     ],
     [
-     88.96,
+     135.34,
      "One day she blank discover a new planet."
     ],
     [
-     95.56,
+     141.97,
      "Could!"
     ],
     [
-     96.03,
+     142.42,
      "One day she could discover a new planet."
     ],
     [
-     99.71,
+     145.97,
      "Noor writes: You could explores the deepest oceans."
     ],
     [
-     103.85,
+     150.0,
      "Can you spot the mistake?"
     ],
     [
-     109.43,
+     155.53,
      "We need explore."
     ],
     [
-     110.73,
+     156.78,
      "You could explore the deepest oceans."
     ],
     [
-     114.27,
+     160.23,
      "Now think about You could be anything."
     ],
     [
-     117.26,
+     163.23,
      "Pause the video and choose."
     ],
     [
-     120.78,
+     166.76,
      "Five!"
     ],
     [
-     121.17,
+     167.15,
      "The poem has five pairs of rhyming lines."
     ],
     [
-     124.91,
+     170.93,
      "Let's remember."
     ],
     [
-     126.05,
+     172.06,
      "Use could plus verb (or could be plus noun) to talk about things that are possible in the future."
     ],
     [
-     133.98,
+     179.92,
      "For example: You could be a doctor and heal the sick."
     ],
     [
-     138.3,
+     184.48,
      "Well done, shining star! Now practise lesson 6.5 on Camday."
     ]
    ],
    "times": {
-    "6.5-k1": 47.04,
-    "6.5-k2": 119.73
+    "6.5-k1": 45.49,
+    "6.5-k2": 165.71
    },
    "chapters": [
     [
-     8.16,
+     7.98,
      "You could be anything"
     ],
     [
-     13.81,
+     12.88,
      "New words"
     ],
     [
-     28.98,
+     27.69,
      "More new words"
     ],
     [
-     43.21,
+     41.86,
      "Quick check"
     ],
     [
-     53.08,
+     51.53,
+     "Words in action"
+    ],
+    [
+     57.14,
+     "Words in action"
+    ],
+    [
+     62.76,
+     "Words in action"
+    ],
+    [
+     68.79,
+     "Words in action"
+    ],
+    [
+     75.13,
+     "Your turn to write"
+    ],
+    [
+     100.46,
      "Read along: You could be anything"
     ],
     [
-     57.08,
+     104.2,
      "could for possibilities"
     ],
     [
-     75.41,
+     121.83,
      "Together"
     ],
     [
-     99.46,
+     145.72,
      "Spot the mistake"
     ],
     [
-     114.02,
+     159.98,
      "Your turn"
     ],
     [
-     124.66,
+     170.68,
      "Remember"
     ]
    ],
-   "up": true,
+   "up": false,
    "burned": true
   },
   "6.6": {
-   "src": "media/mv/e6/6-6.mp4",
+   "src": "media/mv/e6/6-6.mp4?v=10007281",
    "poster": "media/mv/e6/6-6_poster.jpg",
    "srt": "media/mv/e6/6-6.srt",
-   "dur": 150.12,
+   "dur": 203.72,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.5,
+     2.57,
      "I'm Bao."
     ],
     [
-     3.16,
+     3.25,
      "Stage 6 English."
     ],
     [
-     4.48,
+     4.62,
      "Lesson 6.6: Apply for the job."
     ],
     [
-     7.75,
+     7.98,
      "Before the last gate of Work Street, every explorer must apply for one job."
     ],
     [
-     13.63,
+     13.78,
      "Noor chose the space gardener."
     ],
     [
-     16.53,
+     16.65,
      "Application: a letter or form to ask for a job."
     ],
     [
-     20.0,
+     20.15,
      "Dear: the word we use to start a letter."
     ],
     [
-     23.51,
+     23.68,
      "Suitable: right for a particular job."
     ],
     [
-     26.46,
+     26.56,
      "Reliable: someone you can trust to do what they say."
     ],
     [
-     31.17,
+     31.16,
      "Hard-working: working with a lot of effort."
     ],
     [
-     34.21,
+     34.5,
      "Available: free to do something."
     ],
     [
-     37.03,
+     37.53,
      "Yours sincerely: a polite way to end a letter."
     ],
     [
-     40.45,
+     40.98,
      "Reference: a person who can say good things about you."
     ],
     [
-     45.03,
+     45.57,
      "Quick check."
     ],
     [
-     45.88,
+     46.53,
      "Pause the video and choose."
     ],
     [
-     49.19,
+     50.08,
      "Application!"
     ],
     [
-     50.14,
+     51.01,
      "Application means a letter or form to ask for a job."
     ],
     [
-     54.8,
+     55.61,
+     "Noor sent her application to the space garden."
+    ],
+    [
+     58.89,
+     "Start your letter with 'Dear'."
+    ],
+    [
+     61.75,
+     "I am suitable for the job because I love plants."
+    ],
+    [
+     65.36,
+     "A reliable person always arrives on time."
+    ],
+    [
+     69.02,
+     "Noor is hard-working and careful."
+    ],
+    [
+     72.05,
+     "I am available on Saturdays."
+    ],
+    [
+     74.7,
+     "End your letter with 'Yours sincerely'."
+    ],
+    [
+     77.9,
+     "My teacher can give me a reference."
+    ],
+    [
+     80.76,
+     "Your turn."
+    ],
+    [
+     81.45,
+     "Pause the video and write your own sentence with hard-working."
+    ],
+    [
+     90.27,
+     "Here is one example."
+    ],
+    [
+     91.81,
+     "Noor is hard-working and careful."
+    ],
+    [
+     94.89,
+     "Now write a question with hard-working."
+    ],
+    [
+     98.01,
+     "Pause the video."
+    ],
+    [
+     103.84,
+     "For example: Who is the most hard-working person you know?"
+    ],
+    [
+     108.57,
      "Dear Space Garden Team."
     ],
     [
-     56.84,
+     111.0,
      "Start with Dear..."
     ],
     [
-     59.11,
+     113.09,
      "Say which job you are applying for and where you saw the advert."
     ],
     [
-     64.58,
+     118.43,
      "Explain why you are suitable (I am good at..., I have...)."
     ],
     [
-     69.22,
+     122.81,
      "Say when you are available."
     ],
     [
-     71.98,
+     125.05,
      "End with I look forward to hearing from you and Yours sincerely."
     ],
     [
-     77.62,
+     130.47,
      "For example: I am writing to apply for the job of lighthouse keeper."
     ],
     [
-     83.47,
+     136.14,
      "I am good at staying calm."
     ],
     [
-     86.03,
+     138.5,
      "I look forward to hearing from you."
     ],
     [
-     88.7,
+     141.47,
      "Let's try together."
     ],
     [
-     90.12,
+     142.9,
      "I am writing to apply blank the job of chef."
     ],
     [
-     96.95,
+     149.77,
      "For!"
     ],
     [
-     97.24,
+     150.07,
      "I am writing to apply for the job of chef."
     ],
     [
-     100.84,
+     153.71,
      "And this one."
     ],
     [
-     101.83,
+     154.72,
      "I saw your advert blank the Work Street wall."
     ],
     [
-     108.82,
+     161.77,
      "On!"
     ],
     [
-     109.05,
+     161.99,
      "I saw your advert on the Work Street wall."
     ],
     [
-     112.89,
+     165.58,
      "Noor writes: I am very interested on plants."
     ],
     [
-     116.19,
+     169.03,
      "Can you spot the mistake?"
     ],
     [
-     121.62,
+     174.55,
      "We need in."
     ],
     [
-     122.38,
+     175.4,
      "I am very interested in plants."
     ],
     [
-     125.06,
+     178.34,
      "Now think about Noor's application."
     ],
     [
-     127.8,
+     181.09,
      "Pause the video and choose."
     ],
     [
-     131.3,
+     184.61,
      "Space gardener!"
     ],
     [
-     132.51,
+     185.84,
      "The job of space gardener."
     ],
     [
-     135.15,
+     188.51,
      "Let's remember."
     ],
     [
-     136.17,
+     189.62,
      "Start with Dear..."
     ],
     [
-     137.95,
+     191.5,
      "For example: I am writing to apply for the job of lighthouse keeper."
     ],
     [
-     143.72,
+     197.27,
      "Well done, shining star! Now practise lesson 6.6 on Camday."
     ]
    ],
    "times": {
-    "6.6-k1": 48.14,
-    "6.6-k2": 130.25
+    "6.6-k1": 49.03,
+    "6.6-k2": 183.56
    },
    "chapters": [
     [
-     7.5,
+     7.73,
      "Noor's application"
     ],
     [
-     16.28,
+     16.4,
      "New words"
     ],
     [
-     30.92,
+     30.91,
      "More new words"
     ],
     [
-     44.78,
+     45.32,
      "Quick check"
     ],
     [
-     54.55,
+     55.37,
+     "Words in action"
+    ],
+    [
+     61.5,
+     "Words in action"
+    ],
+    [
+     68.77,
+     "Words in action"
+    ],
+    [
+     74.45,
+     "Words in action"
+    ],
+    [
+     80.51,
+     "Your turn to write"
+    ],
+    [
+     108.32,
      "Read along: Noor's application"
     ],
     [
-     56.59,
+     110.75,
      "A letter of application"
     ],
     [
-     71.73,
+     124.8,
      "A letter of application"
     ],
     [
-     88.45,
+     141.22,
      "Together"
     ],
     [
-     112.64,
+     165.33,
      "Spot the mistake"
     ],
     [
-     124.81,
+     178.09,
      "Your turn"
     ],
     [
-     134.9,
+     188.26,
      "Remember"
     ]
    ],
-   "up": true,
+   "up": false,
    "burned": true
   },
   "7.1": {
