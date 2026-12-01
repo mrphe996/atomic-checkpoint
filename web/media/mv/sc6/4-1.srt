@@ -1,0 +1,247 @@
+1
+00:00:00,600 --> 00:00:03,520
+You are a shining star!
+
+2
+00:00:03,570 --> 00:00:04,550
+I'm Pip.
+
+3
+00:00:04,600 --> 00:00:06,610
+Stage 6 Science.
+
+4
+00:00:06,660 --> 00:00:13,350
+Lesson 4.1: Food chains, food webs and energy.
+
+5
+00:00:13,400 --> 00:00:17,200
+In a sunny meadow, a rabbit nibbles grass.
+
+6
+00:00:17,250 --> 00:00:19,310
+An owl watches a mouse.
+
+7
+00:00:19,360 --> 00:00:21,230
+A fox sniffs the air.
+
+8
+00:00:21,280 --> 00:00:23,520
+Everyone is hungry!
+
+9
+00:00:23,570 --> 00:00:24,680
+Who eats who?
+
+10
+00:00:24,730 --> 00:00:26,550
+Let's find out.
+
+11
+00:00:26,600 --> 00:00:27,840
+Let's remember.
+
+12
+00:00:27,890 --> 00:00:31,660
+Loam is the best soil for most plants.
+
+13
+00:00:31,710 --> 00:00:33,260
+Quick question.
+
+14
+00:00:33,310 --> 00:00:40,020
+What does compost add to soil?
+
+15
+00:00:40,070 --> 00:00:42,670
+Humus and nutrients!
+
+16
+00:00:42,720 --> 00:00:48,160
+Green plants make their own food, using energy from sunlight.
+
+17
+00:00:48,210 --> 00:00:50,420
+They are producers.
+
+18
+00:00:50,470 --> 00:00:52,530
+Animals can't make food.
+
+19
+00:00:52,580 --> 00:00:55,510
+They eat plants, or other animals.
+
+20
+00:00:55,560 --> 00:00:57,730
+They are consumers.
+
+21
+00:00:57,780 --> 00:01:05,030
+A food chain shows how food and energy move from one living thing to the next.
+
+22
+00:01:05,080 --> 00:01:05,590
+Grass.
+
+23
+00:01:05,640 --> 00:01:06,240
+Rabbit.
+
+24
+00:01:06,290 --> 00:01:07,160
+Fox.
+
+25
+00:01:07,210 --> 00:01:07,980
+Your turn.
+
+26
+00:01:08,030 --> 00:01:11,810
+In a food chain, which way do the arrows point?
+
+27
+00:01:11,860 --> 00:01:15,410
+Pause the video and choose.
+
+28
+00:01:15,460 --> 00:01:18,700
+From the food, to the animal that eats it.
+
+29
+00:01:18,750 --> 00:01:21,760
+That's the way the energy moves!
+
+30
+00:01:21,810 --> 00:01:25,150
+Most animals eat more than one kind of food.
+
+31
+00:01:25,200 --> 00:01:29,780
+When we join food chains together, we get a food web.
+
+32
+00:01:29,830 --> 00:01:31,550
+Watch me build a web.
+
+33
+00:01:31,600 --> 00:01:35,700
+Grass is eaten by a grasshopper, and by a rabbit.
+
+34
+00:01:35,750 --> 00:01:38,530
+Seeds are eaten by a mouse.
+
+35
+00:01:38,580 --> 00:01:41,030
+The rabbit is eaten by a fox.
+
+36
+00:01:41,080 --> 00:01:45,540
+The mouse is eaten by the fox, and by the owl.
+
+37
+00:01:45,590 --> 00:01:47,470
+Let's think together.
+
+38
+00:01:47,520 --> 00:01:50,610
+In this web, what is the producer?
+
+39
+00:01:50,660 --> 00:01:55,450
+Think with me.
+
+40
+00:01:55,500 --> 00:01:56,270
+The grass!
+
+41
+00:01:56,320 --> 00:01:59,220
+It makes its own food from sunlight.
+
+42
+00:01:59,270 --> 00:02:02,630
+Every arrow starts from the plants.
+
+43
+00:02:02,680 --> 00:02:03,460
+Your turn.
+
+44
+00:02:03,510 --> 00:02:05,190
+Look at the food web.
+
+45
+00:02:05,240 --> 00:02:08,890
+Which animal eats more than one kind of food?
+
+46
+00:02:08,940 --> 00:02:12,520
+Pause the video and choose.
+
+47
+00:02:12,570 --> 00:02:13,360
+The fox!
+
+48
+00:02:13,410 --> 00:02:19,170
+Two arrows point to it: it eats rabbits, and mice.
+
+49
+00:02:19,220 --> 00:02:23,020
+Kiko drew: fox, arrow, rabbit, arrow, grass.
+
+50
+00:02:23,070 --> 00:02:28,750
+Can you spot the mistake?
+
+51
+00:02:28,800 --> 00:02:31,410
+The arrows go the wrong way!
+
+52
+00:02:31,460 --> 00:02:37,080
+Energy goes from the grass, to the rabbit, to the fox.
+
+53
+00:02:37,130 --> 00:02:42,180
+Every food chain starts with the Sun's energy, caught by green plants.
+
+54
+00:02:42,230 --> 00:02:46,670
+Without plants, there would be no food for any animal.
+
+55
+00:02:46,720 --> 00:02:49,250
+So the meadow is one big food web.
+
+56
+00:02:49,300 --> 00:02:55,390
+The grass feeds the rabbit, and the fox and the owl hunt for their dinner!
+
+57
+00:02:55,440 --> 00:02:56,810
+Let's remember.
+
+58
+00:02:56,860 --> 00:02:58,700
+Producers make food.
+
+59
+00:02:58,750 --> 00:03:01,050
+Consumers eat food.
+
+60
+00:03:01,100 --> 00:03:03,690
+Arrows show the way energy moves.
+
+61
+00:03:03,740 --> 00:03:07,030
+Food chains join to make food webs.
+
+62
+00:03:07,080 --> 00:03:15,430
+Well done, shining star! Now practise lesson 4.1 on Camday.
