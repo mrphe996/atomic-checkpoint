@@ -1,191 +1,251 @@
 1
-00:00:00,600 --> 00:00:02,500
+00:00:00,600 --> 00:00:02,510
 You are a shining star!
 
 2
-00:00:02,550 --> 00:00:03,180
+00:00:02,560 --> 00:00:03,190
 I'm Bao.
 
 3
-00:00:03,230 --> 00:00:04,540
+00:00:03,240 --> 00:00:04,550
 Stage 6 English.
 
 4
-00:00:04,590 --> 00:00:07,880
+00:00:04,600 --> 00:00:07,900
 Lesson 2.6: Sports day report.
 
 5
-00:00:07,930 --> 00:00:13,310
+00:00:07,950 --> 00:00:12,950
 The Future City sports day took place on Saturday at the Sports Dome.
 
 6
-00:00:13,360 --> 00:00:18,340
+00:00:13,000 --> 00:00:17,680
 More than two hundred explorers from six teams took part.
 
 7
-00:00:18,390 --> 00:00:22,300
+00:00:17,730 --> 00:00:21,450
 Report: a piece of writing that tells what happened.
 
 8
-00:00:22,350 --> 00:00:25,900
+00:00:21,500 --> 00:00:24,890
 Event: something important that happens.
 
 9
-00:00:25,950 --> 00:00:30,280
+00:00:24,940 --> 00:00:29,220
 Relay: a race in which team members run one after another.
 
 10
-00:00:30,330 --> 00:00:34,080
+00:00:29,270 --> 00:00:32,980
 Finish line: the line at the end of a race.
 
 11
-00:00:34,130 --> 00:00:36,850
+00:00:33,030 --> 00:00:35,860
 Score: the number of points or goals.
 
 12
-00:00:36,900 --> 00:00:40,250
+00:00:35,910 --> 00:00:39,370
 Result: the final score or the winner.
 
 13
-00:00:40,300 --> 00:00:42,560
+00:00:39,420 --> 00:00:41,640
 Record: the best result ever.
 
 14
-00:00:42,610 --> 00:00:47,090
+00:00:41,690 --> 00:00:46,110
 Team spirit: the feeling of working well together.
 
 15
-00:00:47,140 --> 00:00:47,910
+00:00:46,160 --> 00:00:47,050
 Quick check.
 
 16
-00:00:47,960 --> 00:00:51,160
+00:00:47,100 --> 00:00:50,560
 Pause the video and choose.
 
 17
-00:00:51,210 --> 00:00:51,730
+00:00:50,610 --> 00:00:51,050
 Report!
 
 18
-00:00:51,780 --> 00:00:56,960
+00:00:51,100 --> 00:00:55,590
 Report means a piece of writing that tells what happened.
 
 19
-00:00:57,010 --> 00:01:00,030
-First, there was a swimming race.
+00:00:55,640 --> 00:00:58,740
+Noor wrote a report about sports day.
 
 20
-00:01:00,080 --> 00:01:03,310
-Tomas from the Green team won it easily.
+00:00:58,790 --> 00:01:02,200
+The relay was the last event of the day.
 
 21
-00:01:03,360 --> 00:01:08,720
-Then came the badminton final, which went on for almost an hour.
+00:01:02,250 --> 00:01:04,790
+Our team won the relay race.
 
 22
-00:01:08,770 --> 00:01:11,750
-Start with what, where and when.
+00:01:04,840 --> 00:01:07,900
+Tomas crossed the finish line first.
 
 23
-00:01:11,800 --> 00:01:16,150
-Then give the events in order with the past simple.
+00:01:07,950 --> 00:01:10,870
+The final score was three to two.
 
 24
-00:01:16,200 --> 00:01:19,820
-End with the result and how people felt.
+00:01:10,920 --> 00:01:13,900
+The result of the match was a draw.
 
 25
-00:01:19,870 --> 00:01:24,890
-For example: The Future City sports day took place on Saturday.
+00:01:13,950 --> 00:01:17,970
+She broke the school record for the long jump.
 
 26
-00:01:24,940 --> 00:01:25,610
-First, ...
+00:01:18,020 --> 00:01:21,550
+The Blue team showed great team spirit.
 
 27
-00:01:25,660 --> 00:01:26,800
-Then, ...
+00:01:21,600 --> 00:01:22,350
+Your turn.
 
 28
-00:01:26,850 --> 00:01:29,620
-In the end, the Blue team won.
+00:01:22,400 --> 00:01:31,310
+Pause the video and write your own sentence with score.
 
 29
-00:01:29,670 --> 00:01:31,080
-Let's try together.
+00:01:31,360 --> 00:01:32,720
+Here is one example.
 
 30
-00:01:31,130 --> 00:01:37,610
-The sports day blank place on Saturday.
+00:01:32,770 --> 00:01:35,600
+The final score was three to two.
 
 31
-00:01:37,660 --> 00:01:38,020
-Took!
+00:01:35,650 --> 00:01:38,050
+Now write a question with score.
 
 32
-00:01:38,070 --> 00:01:41,620
-The sports day took place on Saturday.
+00:01:38,100 --> 00:01:43,830
+Pause the video.
 
 33
-00:01:41,670 --> 00:01:42,590
-And this one.
+00:01:43,880 --> 00:01:47,830
+For example: What was the score at half time?
 
 34
-00:01:42,640 --> 00:01:48,400
-Blank, there was a relay race.
+00:01:47,880 --> 00:01:50,970
+First, there was a swimming race.
 
 35
-00:01:48,450 --> 00:01:48,850
-First!
+00:01:51,020 --> 00:01:54,060
+Tomas from the Green team won it easily.
 
 36
-00:01:48,900 --> 00:01:51,630
-First, there was a relay race.
+00:01:54,110 --> 00:01:58,990
+Then came the badminton final, which went on for almost an hour.
 
 37
-00:01:51,680 --> 00:01:54,930
-Noor writes: The Blue team has won the relay.
-
-38
-00:01:54,980 --> 00:02:00,320
-Can you spot the mistake?
-
-39
-00:02:00,370 --> 00:02:01,280
-We need won.
-
-40
-00:02:01,330 --> 00:02:04,080
-The Blue team won the relay.
-
-41
-00:02:04,130 --> 00:02:07,380
-Now think about The Future City sports day.
-
-42
-00:02:07,430 --> 00:02:10,860
-Pause the video and choose.
-
-43
-00:02:10,910 --> 00:02:12,380
-At the Sports Dome!
-
-44
-00:02:12,430 --> 00:02:15,420
-On Saturday at the Sports Dome.
-
-45
-00:02:15,470 --> 00:02:16,520
-Let's remember.
-
-46
-00:02:16,570 --> 00:02:19,400
+00:01:59,040 --> 00:02:02,060
 Start with what, where and when.
 
-47
-00:02:19,450 --> 00:02:24,940
+38
+00:02:02,110 --> 00:02:06,410
+Then give the events in order with the past simple.
+
+39
+00:02:06,460 --> 00:02:09,800
+End with the result and how people felt.
+
+40
+00:02:09,850 --> 00:02:15,300
 For example: The Future City sports day took place on Saturday.
 
+41
+00:02:15,350 --> 00:02:16,100
+First, ...
+
+42
+00:02:16,150 --> 00:02:17,370
+Then, ...
+
+43
+00:02:17,420 --> 00:02:20,070
+In the end, the Blue team won.
+
+44
+00:02:20,120 --> 00:02:21,560
+Let's try together.
+
+45
+00:02:21,610 --> 00:02:28,150
+The sports day blank place on Saturday.
+
+46
+00:02:28,200 --> 00:02:28,540
+Took!
+
+47
+00:02:28,590 --> 00:02:32,050
+The sports day took place on Saturday.
+
 48
-00:02:24,990 --> 00:02:31,270
+00:02:32,100 --> 00:02:33,020
+And this one.
+
+49
+00:02:33,070 --> 00:02:38,800
+Blank, there was a relay race.
+
+50
+00:02:38,850 --> 00:02:39,260
+First!
+
+51
+00:02:39,310 --> 00:02:42,110
+First, there was a relay race.
+
+52
+00:02:42,160 --> 00:02:45,390
+Noor writes: The Blue team has won the relay.
+
+53
+00:02:45,440 --> 00:02:50,770
+Can you spot the mistake?
+
+54
+00:02:50,820 --> 00:02:51,660
+We need won.
+
+55
+00:02:51,710 --> 00:02:54,310
+The Blue team won the relay.
+
+56
+00:02:54,360 --> 00:02:57,490
+Now think about The Future City sports day.
+
+57
+00:02:57,540 --> 00:03:00,880
+Pause the video and choose.
+
+58
+00:03:00,930 --> 00:03:02,330
+At the Sports Dome!
+
+59
+00:03:02,380 --> 00:03:05,230
+On Saturday at the Sports Dome.
+
+60
+00:03:05,280 --> 00:03:06,390
+Let's remember.
+
+61
+00:03:06,440 --> 00:03:09,410
+Start with what, where and when.
+
+62
+00:03:09,460 --> 00:03:14,790
+For example: The Future City sports day took place on Saturday.
+
+63
+00:03:14,840 --> 00:03:21,350
 Well done, shining star! Now practise lesson 2.6 on Camday.

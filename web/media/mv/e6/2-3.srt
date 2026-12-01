@@ -1,191 +1,251 @@
 1
-00:00:00,600 --> 00:00:02,500
+00:00:00,600 --> 00:00:02,520
 You are a shining star!
 
 2
-00:00:02,550 --> 00:00:03,170
+00:00:02,570 --> 00:00:03,200
 I'm Bao.
 
 3
-00:00:03,220 --> 00:00:04,530
+00:00:03,250 --> 00:00:04,570
 Stage 6 English.
 
 4
-00:00:04,580 --> 00:00:07,360
+00:00:04,620 --> 00:00:07,420
 Lesson 2.3: Ready to go!
 
 5
-00:00:07,410 --> 00:00:12,640
+00:00:07,470 --> 00:00:12,700
 Every runner on the Sports Dome track must follow these rules.
 
 6
-00:00:12,690 --> 00:00:16,770
+00:00:12,750 --> 00:00:16,900
 Warm up: to do gentle exercises to get ready for sport.
 
 7
-00:00:16,820 --> 00:00:20,700
+00:00:16,950 --> 00:00:20,880
 Stretch: to make your body long and straight.
 
 8
-00:00:20,750 --> 00:00:24,130
+00:00:20,930 --> 00:00:24,570
 Ankle: the joint between your leg and your foot.
 
 9
-00:00:24,180 --> 00:00:28,250
+00:00:24,620 --> 00:00:28,970
 Shoulder: the part where your arm joins your body.
 
 10
-00:00:28,300 --> 00:00:30,640
+00:00:29,020 --> 00:00:31,360
 Thigh: the top part of your leg.
 
 11
-00:00:30,690 --> 00:00:34,770
+00:00:31,410 --> 00:00:35,500
 Hamstring: the muscle at the back of your thigh.
 
 12
-00:00:34,820 --> 00:00:37,020
+00:00:35,550 --> 00:00:38,060
 Rotate: to turn round in a circle.
 
 13
-00:00:37,070 --> 00:00:39,360
+00:00:38,110 --> 00:00:40,650
 Injury: damage to the body.
 
 14
-00:00:39,410 --> 00:00:40,340
+00:00:40,700 --> 00:00:41,590
 Quick check.
 
 15
-00:00:40,390 --> 00:00:43,950
+00:00:41,640 --> 00:00:45,120
 Pause the video and choose.
 
 16
-00:00:44,000 --> 00:00:44,530
+00:00:45,170 --> 00:00:45,700
 Warm up!
 
 17
-00:00:44,580 --> 00:00:49,490
+00:00:45,750 --> 00:00:50,640
 Warm up means to do gentle exercises to get ready for sport.
 
 18
-00:00:49,540 --> 00:00:52,130
-You need to wear running shoes.
+00:00:50,690 --> 00:00:53,480
+Always warm up before you run.
 
 19
-00:00:52,180 --> 00:00:57,530
-You mustn't run in sandals or socks, because the track is slippery.
+00:00:53,530 --> 00:00:56,490
+Stretch your arms up to the sky.
 
 20
-00:00:57,580 --> 00:00:59,810
-Need to means it is necessary.
+00:00:56,540 --> 00:00:59,570
+Noor hurt her ankle when she fell.
 
 21
-00:00:59,860 --> 00:01:02,160
-Should means it is a good idea.
+00:00:59,620 --> 00:01:02,110
+Roll your shoulders back slowly.
 
 22
-00:01:02,210 --> 00:01:07,120
-Mustn't means do not do it, it is not allowed or not safe.
+00:01:02,160 --> 00:01:05,510
+Your thigh is the top part of your leg.
 
 23
-00:01:07,170 --> 00:01:12,140
-All three are followed by a verb without to (need takes to).
+00:01:05,560 --> 00:01:09,900
+The runner stretched his hamstring before the race.
 
 24
-00:01:12,190 --> 00:01:15,500
-For example: You need to warm up first.
+00:01:09,950 --> 00:01:12,860
+Rotate your arms in big circles.
 
 25
-00:01:15,550 --> 00:01:18,210
-Your back should be straight.
+00:01:12,910 --> 00:01:15,820
+A good warm-up helps to stop injury.
 
 26
-00:01:18,260 --> 00:01:20,360
-You mustn't go too fast.
+00:01:15,870 --> 00:01:16,600
+Your turn.
 
 27
-00:01:20,410 --> 00:01:21,870
-Let's try together.
+00:01:16,650 --> 00:01:25,400
+Pause the video and write your own sentence with thigh.
 
 28
-00:01:21,920 --> 00:01:28,520
-You blank to warm up before every race.
+00:01:25,450 --> 00:01:26,870
+Here is one example.
 
 29
-00:01:28,570 --> 00:01:28,910
-Need!
+00:01:26,920 --> 00:01:30,280
+Your thigh is the top part of your leg.
 
 30
-00:01:28,960 --> 00:01:32,440
-You need to warm up before every race.
+00:01:30,330 --> 00:01:32,730
+Now write a question with thigh.
 
 31
-00:01:32,490 --> 00:01:33,470
-And this one.
+00:01:32,780 --> 00:01:38,500
+Pause the video.
 
 32
-00:01:33,520 --> 00:01:39,220
-Your arms blank be straight.
+00:01:38,550 --> 00:01:42,470
+For example: Which muscles are in your thigh?
 
 33
-00:01:39,270 --> 00:01:39,820
-Should!
-
-34
-00:01:39,870 --> 00:01:42,840
-Your arms should be straight.
-
-35
-00:01:42,890 --> 00:01:46,190
-Noor writes: You need run on the wet floor.
-
-36
-00:01:46,240 --> 00:01:51,690
-Can you spot the mistake?
-
-37
-00:01:51,740 --> 00:01:52,800
-We need mustn't.
-
-38
-00:01:52,850 --> 00:01:55,650
-You mustn't run on the wet floor.
-
-39
-00:01:55,700 --> 00:01:59,120
-Now think about Rules of the Sports Dome track.
-
-40
-00:01:59,170 --> 00:02:02,510
-Pause the video and choose.
-
-41
-00:02:02,560 --> 00:02:03,640
-Running shoes!
-
-42
-00:02:03,690 --> 00:02:06,680
+00:01:42,520 --> 00:01:45,350
 You need to wear running shoes.
 
-43
-00:02:06,730 --> 00:02:07,820
-Let's remember.
+34
+00:01:45,400 --> 00:01:50,810
+You mustn't run in sandals or socks, because the track is slippery.
 
-44
-00:02:07,870 --> 00:02:10,110
+35
+00:01:50,860 --> 00:01:53,050
 Need to means it is necessary.
 
-45
-00:02:10,160 --> 00:02:12,470
+36
+00:01:53,100 --> 00:01:55,370
 Should means it is a good idea.
 
-46
-00:02:12,520 --> 00:02:17,440
+37
+00:01:55,420 --> 00:02:00,250
 Mustn't means do not do it, it is not allowed or not safe.
 
-47
-00:02:17,490 --> 00:02:21,060
+38
+00:02:00,300 --> 00:02:05,210
+All three are followed by a verb without to (need takes to).
+
+39
+00:02:05,260 --> 00:02:08,780
 For example: You need to warm up first.
 
+40
+00:02:08,830 --> 00:02:11,530
+Your back should be straight.
+
+41
+00:02:11,580 --> 00:02:13,850
+You mustn't go too fast.
+
+42
+00:02:13,900 --> 00:02:15,280
+Let's try together.
+
+43
+00:02:15,330 --> 00:02:21,750
+You blank to warm up before every race.
+
+44
+00:02:21,800 --> 00:02:22,130
+Need!
+
+45
+00:02:22,180 --> 00:02:25,580
+You need to warm up before every race.
+
+46
+00:02:25,630 --> 00:02:26,530
+And this one.
+
+47
+00:02:26,580 --> 00:02:32,130
+Your arms blank be straight.
+
 48
-00:02:21,110 --> 00:02:27,550
+00:02:32,180 --> 00:02:32,690
+Should!
+
+49
+00:02:32,740 --> 00:02:35,540
+Your arms should be straight.
+
+50
+00:02:35,590 --> 00:02:38,710
+Noor writes: You need run on the wet floor.
+
+51
+00:02:38,760 --> 00:02:44,100
+Can you spot the mistake?
+
+52
+00:02:44,150 --> 00:02:45,160
+We need mustn't.
+
+53
+00:02:45,210 --> 00:02:47,920
+You mustn't run on the wet floor.
+
+54
+00:02:47,970 --> 00:02:51,420
+Now think about Rules of the Sports Dome track.
+
+55
+00:02:51,470 --> 00:02:54,830
+Pause the video and choose.
+
+56
+00:02:54,880 --> 00:02:55,880
+Running shoes!
+
+57
+00:02:55,930 --> 00:02:58,750
+You need to wear running shoes.
+
+58
+00:02:58,800 --> 00:02:59,880
+Let's remember.
+
+59
+00:02:59,930 --> 00:03:02,120
+Need to means it is necessary.
+
+60
+00:03:02,170 --> 00:03:04,440
+Should means it is a good idea.
+
+61
+00:03:04,490 --> 00:03:09,340
+Mustn't means do not do it, it is not allowed or not safe.
+
+62
+00:03:09,390 --> 00:03:12,860
+For example: You need to warm up first.
+
+63
+00:03:12,910 --> 00:03:19,190
 Well done, shining star! Now practise lesson 2.3 on Camday.

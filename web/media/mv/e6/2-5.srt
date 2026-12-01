@@ -1,183 +1,243 @@
 1
-00:00:00,600 --> 00:00:02,530
+00:00:00,600 --> 00:00:02,550
 You are a shining star!
 
 2
-00:00:02,580 --> 00:00:03,220
+00:00:02,600 --> 00:00:03,240
 I'm Bao.
 
 3
-00:00:03,270 --> 00:00:04,600
+00:00:03,290 --> 00:00:04,630
 Stage 6 English.
 
 4
-00:00:04,650 --> 00:00:07,650
+00:00:04,680 --> 00:00:07,690
 Lesson 2.5: The big match.
 
 5
-00:00:07,700 --> 00:00:10,220
+00:00:07,740 --> 00:00:10,170
 The Future City stadium was full.
 
 6
-00:00:10,270 --> 00:00:19,480
+00:00:10,220 --> 00:00:19,150
 Thirty thousand fans had come to see the final, and Leo and Noor had the last two seats, high up under the roof.
 
 7
-00:00:19,530 --> 00:00:21,990
+00:00:19,200 --> 00:00:21,690
 Fans: people who support a team.
 
 8
-00:00:22,040 --> 00:00:26,690
+00:00:21,740 --> 00:00:26,440
 Stadium: a large place with seats for watching sport.
 
 9
-00:00:26,740 --> 00:00:29,480
+00:00:26,490 --> 00:00:29,110
 Cheer: to shout to support someone.
 
 10
-00:00:29,530 --> 00:00:34,190
+00:00:29,160 --> 00:00:33,610
 Tackle: to try to take the ball from another player.
 
 11
-00:00:34,240 --> 00:00:37,700
+00:00:33,660 --> 00:00:36,880
 Striker: the player who tries to score goals.
 
 12
-00:00:37,750 --> 00:00:41,990
+00:00:36,930 --> 00:00:40,910
 Groan: to make a low sound when you are unhappy.
 
 13
-00:00:42,040 --> 00:00:44,880
+00:00:40,960 --> 00:00:43,760
 Roar: a very loud noise from a crowd.
 
 14
-00:00:44,930 --> 00:00:49,650
+00:00:43,810 --> 00:00:48,470
 Gasp: to breathe in quickly because you are surprised.
 
 15
-00:00:49,700 --> 00:00:50,510
+00:00:48,520 --> 00:00:49,370
 Quick check.
 
 16
-00:00:50,560 --> 00:00:53,860
+00:00:49,420 --> 00:00:52,780
 Pause the video and choose.
 
 17
-00:00:53,910 --> 00:00:54,250
+00:00:52,830 --> 00:00:53,170
 Fans!
 
 18
-00:00:54,300 --> 00:00:57,690
+00:00:53,220 --> 00:00:56,570
 Fans means people who support a team.
 
 19
-00:00:57,740 --> 00:01:01,040
-With one minute to go, it was still nil-nil.
+00:00:56,620 --> 00:00:59,610
+The fans waved their flags and sang.
 
 20
-00:01:01,090 --> 00:01:04,690
-The home team, the City Comets, had the ball.
+00:00:59,660 --> 00:01:02,910
+Thirty thousand people filled the stadium.
 
 21
-00:01:04,740 --> 00:01:11,070
-Their striker, a tall girl called Rosa Diaz, ran down the left side of the pitch.
+00:01:02,960 --> 00:01:05,760
+Everyone cheered when the team came out.
 
 22
-00:01:11,120 --> 00:01:20,480
-Writers use strong verbs (roar, groan, gasp), adverbs (suddenly, slowly) and short sentences to show excitement.
+00:01:05,810 --> 00:01:08,890
+The defender made a strong tackle.
 
 23
-00:01:20,530 --> 00:01:24,550
-When you read aloud, stress the important words.
+00:01:08,940 --> 00:01:12,260
+The striker scored in the last minute.
 
 24
-00:01:24,600 --> 00:01:27,350
-For example: The crowd roared.
+00:01:12,310 --> 00:01:15,410
+The fans groaned when the ball missed.
 
 25
-00:01:27,400 --> 00:01:30,360
-Suddenly, the ball hit the post.
+00:01:15,460 --> 00:01:18,340
+A huge roar came from the crowd.
 
 26
-00:01:30,410 --> 00:01:32,000
-Silence.
-
-27
-00:01:32,050 --> 00:01:33,460
-Let's try together.
-
-28
-00:01:33,510 --> 00:01:39,930
-The crowd blank when the ball went in.
-
-29
-00:01:39,980 --> 00:01:40,410
-Roared!
-
-30
-00:01:40,460 --> 00:01:43,650
-The crowd roared when the ball went in.
-
-31
-00:01:43,700 --> 00:01:44,700
-And this one.
-
-32
-00:01:44,750 --> 00:01:51,090
-Blank, the striker turned and shot.
-
-33
-00:01:51,140 --> 00:01:51,830
-Suddenly!
-
-34
-00:01:51,880 --> 00:01:55,520
-Suddenly, the striker turned and shot.
-
-35
-00:01:55,570 --> 00:01:59,380
-Noor writes: Everyone told as the ball hit the post.
-
-36
-00:01:59,430 --> 00:02:04,780
-Can you spot the mistake?
-
-37
-00:02:04,830 --> 00:02:05,920
-We need gasped.
-
-38
-00:02:05,970 --> 00:02:09,580
+00:01:18,390 --> 00:01:21,630
 Everyone gasped as the ball hit the post.
 
-39
-00:02:09,630 --> 00:02:12,010
-Now think about The last minute.
+27
+00:01:21,680 --> 00:01:22,420
+Your turn.
 
-40
-00:02:12,060 --> 00:02:15,460
-Pause the video and choose.
+28
+00:01:22,470 --> 00:01:31,460
+Pause the video and write your own sentence with striker.
 
-41
-00:02:15,510 --> 00:02:17,210
-High up under the roof!
+29
+00:01:31,510 --> 00:01:32,970
+Here is one example.
 
-42
-00:02:17,260 --> 00:02:21,030
-The last two seats, high up under the roof.
+30
+00:01:33,020 --> 00:01:36,380
+The striker scored in the last minute.
 
-43
-00:02:21,080 --> 00:02:22,210
-Let's remember.
+31
+00:01:36,430 --> 00:01:38,880
+Now write a question with striker.
 
-44
-00:02:22,260 --> 00:02:31,590
+32
+00:01:38,930 --> 00:01:44,610
+Pause the video.
+
+33
+00:01:44,660 --> 00:01:48,900
+For example: Who is the best striker in your team?
+
+34
+00:01:48,950 --> 00:01:52,540
+With one minute to go, it was still nil-nil.
+
+35
+00:01:52,590 --> 00:01:56,410
+The home team, the City Comets, had the ball.
+
+36
+00:01:56,460 --> 00:02:02,640
+Their striker, a tall girl called Rosa Diaz, ran down the left side of the pitch.
+
+37
+00:02:02,690 --> 00:02:11,860
 Writers use strong verbs (roar, groan, gasp), adverbs (suddenly, slowly) and short sentences to show excitement.
 
-45
-00:02:31,640 --> 00:02:34,510
+38
+00:02:11,910 --> 00:02:16,020
+When you read aloud, stress the important words.
+
+39
+00:02:16,070 --> 00:02:19,000
 For example: The crowd roared.
 
+40
+00:02:19,050 --> 00:02:21,700
+Suddenly, the ball hit the post.
+
+41
+00:02:21,750 --> 00:02:23,230
+Silence.
+
+42
+00:02:23,280 --> 00:02:24,550
+Let's try together.
+
+43
+00:02:24,600 --> 00:02:30,730
+The crowd blank when the ball went in.
+
+44
+00:02:30,780 --> 00:02:31,240
+Roared!
+
+45
+00:02:31,290 --> 00:02:34,600
+The crowd roared when the ball went in.
+
 46
-00:02:34,560 --> 00:02:41,110
+00:02:34,650 --> 00:02:35,630
+And this one.
+
+47
+00:02:35,680 --> 00:02:41,930
+Blank, the striker turned and shot.
+
+48
+00:02:41,980 --> 00:02:42,650
+Suddenly!
+
+49
+00:02:42,700 --> 00:02:46,230
+Suddenly, the striker turned and shot.
+
+50
+00:02:46,280 --> 00:02:50,070
+Noor writes: Everyone told as the ball hit the post.
+
+51
+00:02:50,120 --> 00:02:55,470
+Can you spot the mistake?
+
+52
+00:02:55,520 --> 00:02:56,620
+We need gasped.
+
+53
+00:02:56,670 --> 00:03:00,300
+Everyone gasped as the ball hit the post.
+
+54
+00:03:00,350 --> 00:03:02,700
+Now think about The last minute.
+
+55
+00:03:02,750 --> 00:03:06,120
+Pause the video and choose.
+
+56
+00:03:06,170 --> 00:03:07,860
+High up under the roof!
+
+57
+00:03:07,910 --> 00:03:11,660
+The last two seats, high up under the roof.
+
+58
+00:03:11,710 --> 00:03:12,820
+Let's remember.
+
+59
+00:03:12,870 --> 00:03:22,050
+Writers use strong verbs (roar, groan, gasp), adverbs (suddenly, slowly) and short sentences to show excitement.
+
+60
+00:03:22,100 --> 00:03:24,930
+For example: The crowd roared.
+
+61
+00:03:24,980 --> 00:03:31,430
 Well done, shining star! Now practise lesson 2.5 on Camday.
