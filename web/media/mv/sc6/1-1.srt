@@ -1,0 +1,347 @@
+1
+00:00:00,600 --> 00:00:03,390
+You are a shining star!
+
+2
+00:00:03,440 --> 00:00:04,380
+I'm Pip.
+
+3
+00:00:04,430 --> 00:00:06,350
+Stage 6 Science.
+
+4
+00:00:06,400 --> 00:00:11,470
+Lesson 1.1: The circulatory system.
+
+5
+00:00:11,520 --> 00:00:12,930
+Yusuf runs a race.
+
+6
+00:00:12,980 --> 00:00:16,570
+When he stops, he puts his hand on his chest.
+
+7
+00:00:16,620 --> 00:00:18,180
+Thump, thump, thump!
+
+8
+00:00:18,230 --> 00:00:20,350
+His heart is racing.
+
+9
+00:00:20,400 --> 00:00:22,930
+Why is his heart beating so fast?
+
+10
+00:00:22,980 --> 00:00:24,650
+Let's find out.
+
+11
+00:00:24,700 --> 00:00:26,010
+Let's remember.
+
+12
+00:00:26,060 --> 00:00:31,110
+Animals need food, water and oxygen to stay alive.
+
+13
+00:00:31,160 --> 00:00:32,350
+Quick question.
+
+14
+00:00:32,400 --> 00:00:39,180
+Which organ pumps blood around the body?
+
+15
+00:00:39,230 --> 00:00:40,770
+The heart!
+
+16
+00:00:40,820 --> 00:00:45,500
+The heart is a strong muscle, about the size of your fist.
+
+17
+00:00:45,550 --> 00:00:49,790
+It sits in your chest, between your two lungs.
+
+18
+00:00:49,840 --> 00:00:53,750
+All day and all night, it squeezes and relaxes.
+
+19
+00:00:53,800 --> 00:00:59,600
+Every squeeze pushes blood out into tubes called blood vessels.
+
+20
+00:00:59,650 --> 00:01:02,420
+Blood vessels reach every part of your body.
+
+21
+00:01:02,470 --> 00:01:07,390
+The heart and the blood vessels together make the circulatory system.
+
+22
+00:01:07,440 --> 00:01:11,870
+Inside, the heart has two sides, with a wall between them.
+
+23
+00:01:11,920 --> 00:01:19,300
+In pictures, the heart's right side is on the left, because we look at it from the front.
+
+24
+00:01:19,350 --> 00:01:24,920
+One side pumps blood on a short trip, to the lungs, to pick up oxygen.
+
+25
+00:01:24,970 --> 00:01:30,200
+The other side pumps it on a long trip, all round the body.
+
+26
+00:01:30,250 --> 00:01:31,040
+Your turn.
+
+27
+00:01:31,090 --> 00:01:32,720
+Look at the picture.
+
+28
+00:01:32,770 --> 00:01:36,820
+Which side of the heart pumps blood to the lungs?
+
+29
+00:01:36,870 --> 00:01:40,480
+Pause the video and choose.
+
+30
+00:01:40,530 --> 00:01:41,560
+The right side!
+
+31
+00:01:41,610 --> 00:01:45,160
+It sends blood with little oxygen up to the lungs.
+
+32
+00:01:45,210 --> 00:01:51,250
+The left side is stronger, because it pumps blood all the way round the body.
+
+33
+00:01:51,300 --> 00:01:53,190
+The blood never stops.
+
+34
+00:01:53,240 --> 00:02:01,350
+It collects oxygen, delivers it to the body, and comes back for more, again and again.
+
+35
+00:02:01,400 --> 00:02:02,130
+Your turn.
+
+36
+00:02:02,180 --> 00:02:06,560
+Put the journey of blood in order, starting at the heart.
+
+37
+00:02:06,610 --> 00:02:10,060
+Pause the video and choose.
+
+38
+00:02:10,110 --> 00:02:14,750
+The heart pumps blood to the lungs, where it picks up oxygen.
+
+39
+00:02:14,800 --> 00:02:16,140
+Back to the heart.
+
+40
+00:02:16,190 --> 00:02:19,520
+Then out to the body, which uses the oxygen.
+
+41
+00:02:19,570 --> 00:02:22,220
+And back to the heart again!
+
+42
+00:02:22,270 --> 00:02:25,030
+There are different kinds of blood vessel.
+
+43
+00:02:25,080 --> 00:02:27,780
+Arteries carry blood away from the heart.
+
+44
+00:02:27,830 --> 00:02:30,730
+Veins carry blood back to the heart.
+
+45
+00:02:30,780 --> 00:02:35,980
+In between are tiny tubes called capillaries, thinner than a hair.
+
+46
+00:02:36,030 --> 00:02:41,860
+In the capillaries, oxygen leaves the blood and goes into the body.
+
+47
+00:02:41,910 --> 00:02:44,490
+Let's zoom in on a blood vessel.
+
+48
+00:02:44,540 --> 00:02:47,600
+Blood is full of tiny red blood cells.
+
+49
+00:02:47,650 --> 00:02:49,630
+They carry oxygen.
+
+50
+00:02:49,680 --> 00:02:56,280
+Blood also carries food, from the meals we digest, to every part of the body.
+
+51
+00:02:56,330 --> 00:03:00,800
+Muscles use the food and oxygen to get energy.
+
+52
+00:03:00,850 --> 00:03:04,750
+Then the blood carries away waste, like carbon dioxide.
+
+53
+00:03:04,800 --> 00:03:10,190
+When the blood reaches the lungs, we breathe the carbon dioxide out.
+
+54
+00:03:10,240 --> 00:03:12,120
+Watch me find my pulse.
+
+55
+00:03:12,170 --> 00:03:16,380
+I put two fingers on my wrist, just below my thumb.
+
+56
+00:03:16,430 --> 00:03:21,200
+Each little bump I feel is one squeeze of my heart.
+
+57
+00:03:21,250 --> 00:03:25,580
+I count the bumps for one minute: seventy beats.
+
+58
+00:03:25,630 --> 00:03:32,330
+Then I do star jumps, and count again: one hundred and twenty beats!
+
+59
+00:03:32,380 --> 00:03:33,900
+Let's think together.
+
+60
+00:03:33,950 --> 00:03:36,590
+Where does the blood pick up oxygen?
+
+61
+00:03:36,640 --> 00:03:41,190
+Think with me.
+
+62
+00:03:41,240 --> 00:03:42,210
+In the lungs!
+
+63
+00:03:42,260 --> 00:03:47,240
+In the picture, red means lots of oxygen, and blue means little.
+
+64
+00:03:47,290 --> 00:03:49,210
+Real blood is always red.
+
+65
+00:03:49,260 --> 00:03:54,640
+Scientists use blue in pictures, to show it has little oxygen.
+
+66
+00:03:54,690 --> 00:03:55,380
+Your turn.
+
+67
+00:03:55,430 --> 00:03:58,560
+Why does the heart beat faster when we run?
+
+68
+00:03:58,610 --> 00:04:01,950
+Pause the video and choose.
+
+69
+00:04:02,000 --> 00:04:03,850
+Running muscles work hard.
+
+70
+00:04:03,900 --> 00:04:06,110
+They need more food and oxygen.
+
+71
+00:04:06,160 --> 00:04:12,720
+So the heart beats faster, and pumps blood round more quickly, to bring it to them!
+
+72
+00:04:12,770 --> 00:04:18,950
+Kiko said: the blood goes from the heart to the body, and never comes back.
+
+73
+00:04:19,000 --> 00:04:24,580
+Can you spot the mistake?
+
+74
+00:04:24,630 --> 00:04:27,860
+The blood goes round and round, in a loop.
+
+75
+00:04:27,910 --> 00:04:30,510
+It always comes back to the heart.
+
+76
+00:04:30,560 --> 00:04:35,520
+That's why it's called circulation, from the word circle!
+
+77
+00:04:35,570 --> 00:04:43,010
+Your heart beats about one hundred thousand times every day, and it never takes a rest!
+
+78
+00:04:43,060 --> 00:04:46,340
+So Yusuf's muscles needed more oxygen.
+
+79
+00:04:46,390 --> 00:04:51,420
+His heart beat faster, to pump blood to them more quickly.
+
+80
+00:04:51,470 --> 00:04:52,850
+Go, Yusuf!
+
+81
+00:04:52,900 --> 00:04:53,960
+Let's remember.
+
+82
+00:04:54,010 --> 00:04:58,650
+The heart and blood vessels make the circulatory system.
+
+83
+00:04:58,700 --> 00:05:02,740
+The right side pumps blood to the lungs, for oxygen.
+
+84
+00:05:02,790 --> 00:05:06,280
+The left side pumps it round the body.
+
+85
+00:05:06,330 --> 00:05:09,190
+Arteries carry blood away from the heart.
+
+86
+00:05:09,240 --> 00:05:11,160
+Veins bring it back.
+
+87
+00:05:11,210 --> 00:05:19,310
+Well done, shining star! Now practise lesson 1.1 on Camday.
