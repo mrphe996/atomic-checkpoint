@@ -1,0 +1,3 @@
+cut into 26 clips
+3340 of 5666 frames photographed
+/home/runner/work/atomic-checkpoint/atomic-checkpoint/web/media/mv/sc6/1-4.mp4: 226.6s, 61 captions, pauses {'v14a': 73.7, 'v14b': 155.18}

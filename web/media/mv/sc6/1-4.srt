@@ -1,0 +1,243 @@
+1
+00:00:00,600 --> 00:00:03,920
+You are a shining star!
+
+2
+00:00:03,970 --> 00:00:05,090
+I'm Pip.
+
+3
+00:00:05,140 --> 00:00:07,440
+Stage 6 Science.
+
+4
+00:00:07,490 --> 00:00:11,320
+Lesson 1.4: Diseases.
+
+5
+00:00:11,370 --> 00:00:11,850
+Achoo!
+
+6
+00:00:11,900 --> 00:00:13,190
+Ben has a cold.
+
+7
+00:00:13,240 --> 00:00:18,630
+By Friday, his sister and two friends are sneezing too!
+
+8
+00:00:18,680 --> 00:00:20,240
+How did the cold spread?
+
+9
+00:00:20,290 --> 00:00:21,800
+Let's find out.
+
+10
+00:00:21,850 --> 00:00:23,000
+Let's remember.
+
+11
+00:00:23,050 --> 00:00:26,600
+Hormones cause the changes of puberty.
+
+12
+00:00:26,650 --> 00:00:27,890
+Quick question.
+
+13
+00:00:27,940 --> 00:00:34,170
+Where does fertilisation happen?
+
+14
+00:00:34,220 --> 00:00:36,040
+In the oviduct!
+
+15
+00:00:36,090 --> 00:00:41,770
+Some diseases are caused by tiny living things, called microorganisms.
+
+16
+00:00:41,820 --> 00:00:43,820
+We often call them germs.
+
+17
+00:00:43,870 --> 00:00:48,630
+Most are so small, we need a microscope to see them.
+
+18
+00:00:48,680 --> 00:00:53,690
+There are three main kinds: fungi, bacteria and viruses.
+
+19
+00:00:53,740 --> 00:00:58,210
+Some fungi, like mushrooms, are big enough to see.
+
+20
+00:00:58,260 --> 00:00:59,840
+Bacteria are tiny.
+
+21
+00:00:59,890 --> 00:01:03,550
+Thousands could fit on a full stop.
+
+22
+00:01:03,600 --> 00:01:04,580
+Your turn.
+
+23
+00:01:04,630 --> 00:01:10,500
+Which is the smallest: a bacterium, a virus, or a fungus?
+
+24
+00:01:10,550 --> 00:01:14,700
+Pause the video and choose.
+
+25
+00:01:14,750 --> 00:01:15,360
+A virus!
+
+26
+00:01:15,410 --> 00:01:18,520
+Viruses are even tinier than bacteria.
+
+27
+00:01:18,570 --> 00:01:23,880
+They can only make more of themselves inside living cells.
+
+28
+00:01:23,930 --> 00:01:26,270
+Germs spread in different ways.
+
+29
+00:01:26,320 --> 00:01:32,370
+When we cough or sneeze, tiny drops fly through the air, carrying germs.
+
+30
+00:01:32,420 --> 00:01:38,810
+Germs also spread when we touch things, and then touch our mouth, nose or eyes.
+
+31
+00:01:38,860 --> 00:01:42,620
+And they spread in dirty food and water.
+
+32
+00:01:42,670 --> 00:01:46,260
+When germs get into the body, they can make us ill.
+
+33
+00:01:46,310 --> 00:01:48,050
+But the body fights back.
+
+34
+00:01:48,100 --> 00:01:52,250
+White blood cells find the germs, and destroy them.
+
+35
+00:01:52,300 --> 00:01:54,020
+Watch me stop germs.
+
+36
+00:01:54,070 --> 00:01:58,910
+I sneeze into a tissue, and put it straight in the bin.
+
+37
+00:01:58,960 --> 00:02:06,830
+Then I wash my hands with soap and water, for twenty seconds, rubbing every finger.
+
+38
+00:02:06,880 --> 00:02:08,530
+Let's think together.
+
+39
+00:02:08,580 --> 00:02:10,870
+Why do doctors give vaccines?
+
+40
+00:02:10,920 --> 00:02:15,560
+Think with me.
+
+41
+00:02:15,610 --> 00:02:19,670
+A vaccine teaches the body to recognise a germ.
+
+42
+00:02:19,720 --> 00:02:27,140
+Then, if the real germ comes, the body can fight it quickly, before we get ill!
+
+43
+00:02:27,190 --> 00:02:27,970
+Your turn.
+
+44
+00:02:28,020 --> 00:02:32,540
+Why should we wash our hands with soap, not just water?
+
+45
+00:02:32,590 --> 00:02:36,180
+Pause the video and choose.
+
+46
+00:02:36,230 --> 00:02:40,380
+Soap helps to remove germs that water alone leaves behind!
+
+47
+00:02:40,430 --> 00:02:46,650
+Soap breaks up the grease that germs stick to, so the water can wash them away.
+
+48
+00:02:46,700 --> 00:02:50,590
+Kiko said: all microorganisms are bad for us.
+
+49
+00:02:50,640 --> 00:02:56,330
+Can you spot the mistake?
+
+50
+00:02:56,380 --> 00:02:57,720
+Many are helpful!
+
+51
+00:02:57,770 --> 00:03:00,980
+Yeast is a fungus that makes bread rise.
+
+52
+00:03:01,030 --> 00:03:04,960
+And some bacteria help us digest our food.
+
+53
+00:03:05,010 --> 00:03:11,790
+Scientists use microscopes to study germs, and to make new medicines and vaccines.
+
+54
+00:03:11,840 --> 00:03:16,120
+So Ben's cold virus spread in sneezes, and on hands.
+
+55
+00:03:16,170 --> 00:03:19,920
+Tissues and soap could have stopped it!
+
+56
+00:03:19,970 --> 00:03:21,300
+Let's remember.
+
+57
+00:03:21,350 --> 00:03:25,530
+Fungi, bacteria and viruses can cause disease.
+
+58
+00:03:25,580 --> 00:03:28,380
+Viruses are the smallest.
+
+59
+00:03:28,430 --> 00:03:33,940
+Germs spread in coughs, sneezes, touch, and dirty food and water.
+
+60
+00:03:33,990 --> 00:03:38,520
+Catch sneezes in a tissue, and wash your hands with soap.
+
+61
+00:03:38,570 --> 00:03:46,590
+Well done, shining star! Now practise lesson 1.4 on Camday.
