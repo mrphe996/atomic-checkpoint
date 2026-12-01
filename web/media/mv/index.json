@@ -161906,7 +161906,7 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "6.6": {
@@ -162234,14 +162234,14 @@
      "Remember"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "7.1": {
-   "src": "media/mv/e6/7-1.mp4",
+   "src": "media/mv/e6/7-1.mp4?v=10892354",
    "poster": "media/mv/e6/7-1_poster.jpg",
    "srt": "media/mv/e6/7-1.srt",
-   "dur": 170.52,
+   "dur": 215.92,
    "captions": [
     [
      0.6,
@@ -162252,23 +162252,23 @@
      "I'm Bao."
     ],
     [
-     3.26,
+     3.25,
      "Stage 6 English."
     ],
     [
-     4.63,
+     4.62,
      "Lesson 7.1: The power of volcanoes."
     ],
     [
-     8.43,
+     8.42,
      "About 800 million people in the world live near an active volcano."
     ],
     [
-     14.01,
+     13.96,
      "Why do they stay?"
     ],
     [
-     15.99,
+     15.93,
      "Volcano: a mountain with a hole at the top where hot rock can come out."
     ],
     [
@@ -162276,441 +162276,601 @@
      "Erupt: when a volcano throws out lava, ash and gas."
     ],
     [
-     25.53,
+     25.58,
      "Lava: hot liquid rock from a volcano."
     ],
     [
-     28.39,
+     28.35,
      "Ash: the grey powder from a volcano or a fire."
     ],
     [
-     32.49,
+     32.35,
      "Crater: the large hole at the top of a volcano."
     ],
     [
-     36.05,
+     35.93,
      "Fertile: good for growing plants."
     ],
     [
-     39.11,
+     38.99,
      "Rumble: a long, low sound."
     ],
     [
-     41.04,
+     41.01,
      "Evacuate: to move people away from a dangerous place."
     ],
     [
-     45.55,
+     45.67,
      "Quick check."
     ],
     [
-     46.54,
+     46.56,
      "Pause the video and choose."
     ],
     [
-     50.16,
+     49.95,
      "Volcano!"
     ],
     [
-     50.77,
+     50.57,
      "Volcano means a mountain with a hole at the top where hot rock can come out."
     ],
     [
-     57.19,
-     "The main reason is the soil."
+     56.97,
+     "The volcano is still active."
     ],
     [
      59.76,
+     "The volcano erupted in the middle of the night."
+    ],
+    [
+     63.17,
+     "Red lava flowed down the mountain."
+    ],
+    [
+     65.82,
+     "Grey ash covered the cars."
+    ],
+    [
+     68.21,
+     "Smoke came out of the crater."
+    ],
+    [
+     70.55,
+     "The soil near the volcano is very fertile."
+    ],
+    [
+     74.13,
+     "We heard a low rumble under the ground."
+    ],
+    [
+     77.31,
+     "People had to evacuate the village."
+    ],
+    [
+     80.16,
+     "Your turn."
+    ],
+    [
+     80.95,
+     "Pause the video and write your own sentence with crater."
+    ],
+    [
+     89.91,
+     "Here is one example."
+    ],
+    [
+     91.39,
+     "Smoke came out of the crater."
+    ],
+    [
+     94.08,
+     "Now write a question with crater."
+    ],
+    [
+     96.68,
+     "Pause the video."
+    ],
+    [
+     102.49,
+     "For example: How deep is the crater?"
+    ],
+    [
+     105.87,
+     "The main reason is the soil."
+    ],
+    [
+     108.37,
      "When ash from an eruption breaks down, it adds minerals to the ground."
     ],
     [
-     65.72,
+     113.98,
      "Farms near volcanoes often grow more coffee, rice and fruit than farms far away."
     ],
     [
-     72.46,
+     120.77,
      "Use the past continuous (was or were plus -ing) for a longer action in the past."
     ],
     [
-     79.14,
+     127.29,
      "Use the past simple for a short action that happened in the middle of it."
     ],
     [
-     85.25,
+     133.25,
      "Join them with when or while."
     ],
     [
-     88.01,
+     135.92,
      "For example: We were filming when the volcano erupted."
     ],
     [
-     92.83,
+     140.61,
      "While we were walking, the ground started to shake."
     ],
     [
-     97.36,
+     144.51,
      "Let's try together."
     ],
     [
-     98.92,
+     145.99,
      "We blank filming when the volcano erupted."
     ],
     [
-     105.92,
+     152.81,
      "Were!"
     ],
     [
-     106.31,
+     153.21,
      "We were filming when the volcano erupted."
     ],
     [
-     110.01,
+     157.05,
      "And this one."
     ],
     [
-     111.02,
+     158.03,
      "The ground started to shake while I blank my camera."
     ],
     [
-     118.62,
+     165.46,
      "Was checking!"
     ],
     [
-     119.58,
+     166.44,
      "The ground started to shake while I was checking my camera."
     ],
     [
-     124.48,
+     171.4,
      "Leo writes: She was sleeping when the alarm was ringing."
     ],
     [
-     128.5,
+     175.54,
      "Can you spot the mistake?"
     ],
     [
-     133.84,
+     180.94,
      "We need rang."
     ],
     [
-     134.84,
+     181.93,
      "She was sleeping when the alarm rang."
     ],
     [
-     138.25,
+     185.3,
      "Now think about Why do people live near volcanoes."
     ],
     [
-     142.24,
+     188.93,
      "Pause the video and choose."
     ],
     [
-     145.8,
+     192.29,
      "About 800 million!"
     ],
     [
-     147.86,
+     194.21,
      "About 800 million people."
     ],
     [
-     151.27,
+     197.43,
      "Let's remember."
     ],
     [
-     152.41,
+     198.49,
      "Use the past continuous (was or were plus -ing) for a longer action in the past."
     ],
     [
-     159.08,
+     204.72,
      "For example: We were filming when the volcano erupted."
     ],
     [
-     163.87,
+     209.45,
      "Well done, shining star! Now practise lesson 7.1 on Camday."
     ]
    ],
    "times": {
-    "7.1-k1": 49.11,
-    "7.1-k2": 144.75
+    "7.1-k1": 48.9,
+    "7.1-k2": 191.24
    },
    "chapters": [
     [
-     8.18,
+     8.17,
      "Why do people live near volcanoes?"
     ],
     [
-     15.74,
+     15.68,
      "New words"
     ],
     [
-     32.24,
+     32.1,
      "More new words"
     ],
     [
-     45.3,
+     45.42,
      "Quick check"
     ],
     [
-     56.94,
+     56.72,
+     "Words in action"
+    ],
+    [
+     62.92,
+     "Words in action"
+    ],
+    [
+     67.96,
+     "Words in action"
+    ],
+    [
+     73.88,
+     "Words in action"
+    ],
+    [
+     79.91,
+     "Your turn to write"
+    ],
+    [
+     105.62,
      "Read along: Why do people live near volcanoes?"
     ],
     [
-     72.21,
+     120.52,
      "Past continuous and past simple"
     ],
     [
-     92.58,
+     140.36,
      "Past continuous and past simple"
     ],
     [
-     97.11,
+     144.26,
      "Together"
     ],
     [
-     124.23,
+     171.15,
      "Spot the mistake"
     ],
     [
-     138.0,
+     185.05,
      "Your turn"
     ],
     [
-     151.01,
+     197.18,
      "Remember"
     ]
    ],
-   "up": true,
+   "up": false,
    "burned": true
   },
   "7.2": {
-   "src": "media/mv/e6/7-2.mp4",
+   "src": "media/mv/e6/7-2.mp4?v=10900522",
    "poster": "media/mv/e6/7-2_poster.jpg",
    "srt": "media/mv/e6/7-2.srt",
-   "dur": 166.04,
+   "dur": 221.04,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.61,
+     2.58,
      "I'm Bao."
     ],
     [
-     3.31,
+     3.27,
      "Stage 6 English."
     ],
     [
-     4.71,
+     4.64,
      "Lesson 7.2: How lightning happens."
     ],
     [
-     8.48,
+     8.36,
      "In the Weather Station's storm room, a model cloud fills the ceiling."
     ],
     [
-     13.77,
+     13.38,
      "A voice explains what happens inside a real storm."
     ],
     [
-     18.15,
+     17.57,
      "Lightning: a flash of bright light in the sky during a storm."
     ],
     [
-     22.74,
+     22.27,
      "Thunder: the loud noise after lightning."
     ],
     [
-     26.31,
+     25.91,
      "Electricity: a form of energy that gives power to machines."
     ],
     [
-     30.93,
+     30.6,
      "Charge: the electricity that something carries."
     ],
     [
-     35.17,
+     34.89,
      "Ice crystals: very small pieces of ice."
     ],
     [
-     38.2,
+     37.9,
      "Spark: a small flash of electricity."
     ],
     [
-     41.55,
+     41.23,
      "Expand: to get bigger."
     ],
     [
-     43.23,
+     42.9,
      "Strike: to hit suddenly."
     ],
     [
-     45.62,
+     45.26,
      "Quick check."
     ],
     [
-     46.54,
+     46.11,
      "Pause the video and choose."
     ],
     [
-     50.01,
+     49.43,
      "Lightning!"
     ],
     [
-     50.8,
+     50.21,
      "Lightning means a flash of bright light in the sky during a storm."
     ],
     [
-     56.61,
+     55.88,
+     "Lightning lit up the whole sky."
+    ],
+    [
+     58.51,
+     "The thunder was so loud that the windows shook."
+    ],
+    [
+     62.46,
+     "Lightning is a giant spark of electricity."
+    ],
+    [
+     65.94,
+     "The bottom of the cloud gets a negative charge."
+    ],
+    [
+     70.14,
+     "Tiny ice crystals bump into each other."
+    ],
+    [
+     73.68,
+     "A spark jumped from the cloud to the ground."
+    ],
+    [
+     77.43,
+     "The hot air expands very fast."
+    ],
+    [
+     80.21,
+     "Lightning can strike tall trees."
+    ],
+    [
+     83.18,
+     "Your turn."
+    ],
+    [
+     83.97,
+     "Pause the video and write your own sentence with ice crystals."
+    ],
+    [
+     93.43,
+     "Here is one example."
+    ],
+    [
+     94.99,
+     "Tiny ice crystals bump into each other."
+    ],
+    [
+     98.57,
+     "Now write a question with ice crystals."
+    ],
+    [
+     101.55,
+     "Pause the video."
+    ],
+    [
+     107.32,
+     "For example: Where do ice crystals form?"
+    ],
+    [
+     110.89,
      "First, warm, wet air rises quickly into the sky and cools."
     ],
     [
-     61.47,
+     115.82,
      "Water turns into tiny ice crystals and small balls of ice."
     ],
     [
-     66.26,
+     120.66,
      "Use the present simple, sequencing words (first, then, next, finally, as a result) and the passive when the action matters more than who does it."
     ],
     [
-     77.77,
+     132.05,
      "For example: First, ice crystals bump into each other."
     ],
     [
-     82.0,
+     136.75,
      "As a result, the cloud becomes charged."
     ],
     [
-     85.6,
+     140.31,
      "The air is heated to 30,000 degrees."
     ],
     [
-     89.68,
+     144.56,
      "Let's try together."
     ],
     [
-     91.13,
+     146.0,
      "Blank, tiny pieces of ice bump into each other."
     ],
     [
-     98.26,
+     153.1,
      "First!"
     ],
     [
-     98.7,
+     153.57,
      "First, tiny pieces of ice bump into each other."
     ],
     [
-     102.7,
+     157.81,
      "And this one."
     ],
     [
-     103.92,
+     159.04,
      "The air blank heated to 30,000 degrees."
     ],
     [
-     111.14,
+     166.28,
      "Is!"
     ],
     [
-     111.44,
+     166.58,
      "The air is heated to 30,000 degrees."
     ],
     [
-     115.58,
+     170.78,
      "Leo writes: As the result, the cloud becomes charged."
     ],
     [
-     119.54,
+     174.88,
      "Can you spot the mistake?"
     ],
     [
-     124.96,
+     180.36,
      "We need a."
     ],
     [
-     125.69,
+     181.11,
      "As a result, the cloud becomes charged."
     ],
     [
-     129.1,
+     184.58,
      "Now think about Inside a storm cloud."
     ],
     [
-     131.89,
+     187.24,
      "Pause the video and choose."
     ],
     [
-     135.32,
+     190.58,
      "It rises quickly and cools!"
     ],
     [
-     137.44,
+     192.65,
      "Warm, wet air rises quickly into the sky and cools."
     ],
     [
-     142.0,
+     197.1,
      "Let's remember."
     ],
     [
-     143.13,
+     198.25,
      "Use the present simple, sequencing words (first, then, next, finally, as a result) and the passive when the action matters more than who does it."
     ],
     [
-     154.63,
+     209.88,
      "For example: First, ice crystals bump into each other."
     ],
     [
-     159.37,
+     214.49,
      "Well done, shining star! Now practise lesson 7.2 on Camday."
     ]
    ],
    "times": {
-    "7.2-k1": 48.96,
-    "7.2-k2": 134.27
+    "7.2-k1": 48.38,
+    "7.2-k2": 189.53
    },
    "chapters": [
     [
-     8.23,
+     8.12,
      "Inside a storm cloud"
     ],
     [
-     17.9,
+     17.32,
      "New words"
     ],
     [
-     34.92,
+     34.63,
      "More new words"
     ],
     [
-     45.37,
+     45.01,
      "Quick check"
     ],
     [
-     56.36,
+     55.63,
+     "Words in action"
+    ],
+    [
+     62.21,
+     "Words in action"
+    ],
+    [
+     69.89,
+     "Words in action"
+    ],
+    [
+     77.18,
+     "Words in action"
+    ],
+    [
+     82.93,
+     "Your turn to write"
+    ],
+    [
+     110.64,
      "Read along: Inside a storm cloud"
     ],
     [
-     66.01,
+     120.41,
      "Explaining a process"
     ],
     [
-     89.43,
+     144.31,
      "Together"
     ],
     [
-     115.33,
+     170.53,
      "Spot the mistake"
     ],
     [
-     128.85,
+     184.33,
      "Your turn"
     ],
     [
-     141.75,
+     196.85,
      "Remember"
     ]
    ],
-   "up": true,
+   "up": false,
    "burned": true
   },
   "7.3": {
