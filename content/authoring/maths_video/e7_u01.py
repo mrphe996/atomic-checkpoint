@@ -401,5 +401,26 @@ PLAN.update({
            ("Tell the story in the past simple. Now go to Practice.", "past simple → now go to Practice")]),
 })
 
+# what the lesson is for: shown first (Today's lesson, Why it matters) and ticked off at the end (What we learned today)
+INTRO = {
+    "1.1": (["talk about greeting customs in different countries", "use the present simple for customs and habits", "make questions and negatives with do and does"],
+            "When you meet people from other countries, it helps to know how they say hello. And to describe any custom, English uses the present simple."),
+    "1.2": (["read about famous gifts in history", "use the past simple of regular and irregular verbs", "ask and answer questions with did"],
+            "To tell any story or piece of history, you need the past simple. It is one of the most common tenses in English."),
+    "1.3": (["talk about gifts and what is polite", "give advice with should and shouldn't", "ask for advice with should"],
+            "When you visit a new place, you often need advice, and you will want to give it too. Should is the simplest way to do this politely."),
+    "1.4": (["talk about your family and relatives", "show possession with apostrophe s", "decide when the apostrophe goes after the s"],
+            "We talk about family members all the time: my father's job, my cousins' house. One small apostrophe changes the meaning, so we need to get it right."),
+    "1.5": (["read about how people trace their families", "join sentences with who, which, that, whose and where", "avoid repeating a word in a relative clause"],
+            "Relative clauses let you say exactly which person or thing you mean, in one smooth sentence instead of two short ones."),
+    "1.6": (["talk about your first term at school", "use the present perfect for time up to now", "choose between the present perfect and the past simple"],
+            "English has two ways to talk about the past. Choosing the right one tells the listener whether the time is finished or still going on."),
+    "1.7": (["plan an account with one idea in each paragraph", "use linking phrases to guide the reader", "check tenses and apostrophes before you publish"],
+            "Readers understand and enjoy writing that is well organised. A clear plan makes your account easy to follow, and it makes writing easier for you too."),
+    "1.9": (["follow the events of a traditional story", "use time expressions to show order and time passing", "tell a story in the past simple"],
+            "Every good story needs to show when things happen. Time expressions guide the reader through the story, step by step."),
+}
+for _s, (_t, _w) in INTRO.items(): PLAN[_s]["today"], PLAN[_s]["why"] = _t, _w
+
 LESSONS = {L["id"]: L for L in ekit.parse(UNIT[3])}
 VIDEOS = {sec: grammar_video(7, 1, LESSONS[sec], G) for sec, G in PLAN.items()}

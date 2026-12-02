@@ -191,6 +191,12 @@ def grammar_video(stage, unit, L, G):
         said = re.sub(r"[−-]s\b", "s", re.sub(r"\s*→\s*", ", so ", why)).replace(" …", "").replace("…", "")   # read aloud: no arrows, no −s
         V.append(SC("pause", "Pause question", S("Pause the video and answer.", pause=f"{sec}-k{k}", do=[PAUSE(p)]),
                     S(f"The answer is: {a}{'' if a[-1] in '?' else '.'} {said}", B(f"✔ {a}", x=X, y=TOP + 40, w=W, color=GREEN), *([T(why, x=X, y=TOP + 140, w=W, color=GREY)] if why else []))))
+    # 0 · today's lesson: what we will learn and why it matters
+    if G.get("today"):
+        V.append(SC("hook", "Today's lesson",
+                    S(f"In this lesson, you will learn to {G['today'][0]}.", T("🎯 Today you will:", x=X, y=TOP, w=W), T("1 · " + G["today"][0], x=X, y=TOP + 60, w=W)),
+                    *[S(f"You will also {t}." if i == 0 else f"And you will {t}.", T(f"{i + 2} · " + t, x=X, y=TOP + 60 + 70 * (i + 1), w=W)) for i, t in enumerate(G["today"][1:])]))
+        V.append(SC("idea", "Why do we learn this?", S(G["why"], T("💡 " + G["why"], x=X, y=TOP, w=W))))
     # 1 · meet it in context
     V += flow("hook", G["context"]["title"], [(re.sub(r"\*\*", "", s), s, None) for s in G["context"]["lines"]])
     V.append(SC("hook", "What do you notice?", S(G["notice"][0], T(G["notice"][1], x=X, y=TOP, w=W), wait=3), S(G["notice"][2], B(G["notice"][3], x=X, y=TOP + 120, w=W, color=BLUE))))
@@ -249,6 +255,11 @@ def grammar_video(stage, unit, L, G):
     pause(7)
     # 7 · use it: a short passage, then straight to Practice
     V += flow("life", G["finale"]["title"], [(re.sub(r"\*\*", "", s), s, None) for s in G["finale"]["lines"]])
-    V.append(SC("summary", "Now practise", *[S(say, T("• " + tx, x=X, y=TOP + 70 * i, w=W)) for i, (say, tx) in enumerate(G["recap"])]))
+    # what we learned today: the goals ticked off, then the key rules, then Practice
+    if G.get("today"):
+        V.append(SC("summary", "What we learned today",
+                    S("Let's look back at today's lesson.", T("✅ Today you learned to:", x=X, y=TOP, w=W)),
+                    *[S(f"You can now {t}.", T("✓ " + t, x=X, y=TOP + 60 + 70 * i, w=W, color=GREEN)) for i, t in enumerate(G["today"])]))
+    V.append(SC("summary", "Key points", *[S(say, T("• " + tx, x=X, y=TOP + 70 * i, w=W)) for i, (say, tx) in enumerate(G["recap"])]))
     for st in (st for sc in V for st in sc["steps"]): st["say"] = speak(st["say"])
     return V

@@ -1,619 +1,655 @@
 1
-00:00:00,600 --> 00:00:01,930
+00:00:00,600 --> 00:00:01,850
 Welcome to Camday.
 
 2
-00:00:01,980 --> 00:00:03,160
+00:00:01,900 --> 00:00:03,010
 Stage 7 English.
 
 3
-00:00:03,210 --> 00:00:06,730
+00:00:03,060 --> 00:00:06,410
 Lesson 1.2: Gifts that made history.
 
 4
-00:00:06,780 --> 00:00:12,430
-In 1947, the people of Oslo sent a huge Christmas tree to London.
+00:00:06,460 --> 00:00:11,530
+In this lesson, you will learn to read about famous gifts in history.
 
 5
-00:00:12,480 --> 00:00:16,820
-They wanted to thank Britain for its help during the war.
+00:00:11,580 --> 00:00:16,540
+You will also use the past simple of regular and irregular verbs.
 
 6
-00:00:16,870 --> 00:00:23,240
-A ship carried the tree across the North Sea, and workers put it up in Trafalgar Square.
+00:00:16,590 --> 00:00:20,230
+And you will ask and answer questions with did.
 
 7
-00:00:23,290 --> 00:00:25,570
-Thousands of people came to see it.
+00:00:20,280 --> 00:00:24,490
+To tell any story or piece of history, you need the past simple.
 
 8
-00:00:25,620 --> 00:00:29,860
-The tradition didn't stop, Oslo sends a tree every year.
+00:00:24,540 --> 00:00:28,180
+It is one of the most common tenses in English.
 
 9
-00:00:29,910 --> 00:00:31,600
-Look at the words in bold.
+00:00:28,230 --> 00:00:33,890
+In 1947, the people of Oslo sent a huge Christmas tree to London.
 
 10
-00:00:31,650 --> 00:00:37,160
-When did these actions happen?
+00:00:33,940 --> 00:00:38,060
+They wanted to thank Britain for its help during the war.
 
 11
-00:00:37,210 --> 00:00:41,570
-They all happened at a finished time in the past: in 1947.
+00:00:38,110 --> 00:00:44,560
+A ship carried the tree across the North Sea, and workers put it up in Trafalgar Square.
 
 12
-00:00:41,620 --> 00:00:43,950
-That is the past simple.
+00:00:44,610 --> 00:00:46,930
+Thousands of people came to see it.
 
 13
-00:00:44,000 --> 00:00:47,410
-Pause the video and answer.
+00:00:46,980 --> 00:00:51,270
+The tradition didn't stop, Oslo sends a tree every year.
 
 14
-00:00:47,460 --> 00:00:49,460
-The answer is: in 1947.
+00:00:51,320 --> 00:00:53,020
+Look at the words in bold.
 
 15
-00:00:49,510 --> 00:00:54,210
-The people of Oslo sent the first tree in 1947.
+00:00:53,070 --> 00:00:58,590
+When did these actions happen?
 
 16
-00:00:54,260 --> 00:00:57,720
-Gift: something that you give to someone, a present.
+00:00:58,640 --> 00:01:03,040
+They all happened at a finished time in the past: in 1947.
 
 17
-00:00:57,770 --> 00:01:01,650
-Celebrate: show that a day or an event is special.
+00:01:03,090 --> 00:01:05,430
+That is the past simple.
 
 18
-00:01:01,700 --> 00:01:06,140
-Centenary: the day or year exactly 100 years after an event.
+00:01:05,480 --> 00:01:08,710
+Pause the video and answer.
 
 19
-00:01:06,190 --> 00:01:11,180
-Friendship: a good relationship between people or countries.
+00:01:08,760 --> 00:01:10,770
+The answer is: in 1947.
 
 20
-00:01:11,230 --> 00:01:15,060
-Plant: put a tree or flower in the ground so that it grows.
+00:01:10,820 --> 00:01:15,530
+The people of Oslo sent the first tree in 1947.
 
 21
-00:01:15,110 --> 00:01:18,310
-Thank: say or show that you are grateful.
+00:01:15,580 --> 00:01:19,060
+Gift: something that you give to someone, a present.
 
 22
-00:01:18,360 --> 00:01:19,750
-Huge: very, very big.
+00:01:19,110 --> 00:01:22,990
+Celebrate: show that a day or an event is special.
 
 23
-00:01:19,800 --> 00:01:23,600
-Ceremony: a formal event to celebrate something.
+00:01:23,040 --> 00:01:27,470
+Centenary: the day or year exactly 100 years after an event.
 
 24
-00:01:23,650 --> 00:01:26,860
-Pause the video and answer.
+00:01:27,520 --> 00:01:32,500
+Friendship: a good relationship between people or countries.
 
 25
-00:01:26,910 --> 00:01:28,470
-The answer is: ceremony.
+00:01:32,550 --> 00:01:36,430
+Plant: put a tree or flower in the ground so that it grows.
 
 26
-00:01:28,520 --> 00:01:30,970
-A ceremony is a formal event.
+00:01:36,480 --> 00:01:39,720
+Thank: say or show that you are grateful.
 
 27
-00:01:31,020 --> 00:01:36,640
-We use the past simple for actions and events that started and finished in the past.
+00:01:39,770 --> 00:01:41,150
+Huge: very, very big.
 
 28
-00:01:36,690 --> 00:01:38,940
-Often we say or know when.
+00:01:41,200 --> 00:01:44,970
+Ceremony: a formal event to celebrate something.
 
 29
-00:01:38,990 --> 00:01:45,250
-Listen for time words like yesterday, last week, in 1912, or two years ago.
+00:01:45,020 --> 00:01:48,410
+Pause the video and answer.
 
 30
-00:01:45,300 --> 00:01:50,600
-A story told in order also uses the past simple: first, then, after that.
+00:01:48,460 --> 00:01:50,020
+The answer is: ceremony.
 
 31
-00:01:50,650 --> 00:01:52,130
-Here is a timeline.
+00:01:50,070 --> 00:01:52,520
+A ceremony is a formal event.
 
 32
-00:01:52,180 --> 00:01:54,130
-The tree arrived in 1947.
+00:01:52,570 --> 00:01:58,220
+We use the past simple for actions and events that started and finished in the past.
 
 33
-00:01:54,180 --> 00:01:56,600
-That moment is finished.
+00:01:58,270 --> 00:02:00,530
+Often we say or know when.
 
 34
-00:01:56,650 --> 00:02:00,200
-The cherry trees arrived in 1912, even earlier.
+00:02:00,580 --> 00:02:06,580
+Listen for time words like yesterday, last week, in 1912, or two years ago.
 
 35
-00:02:00,250 --> 00:02:04,500
-Each action is one finished moment, far from now.
+00:02:06,630 --> 00:02:11,990
+A story told in order also uses the past simple: first, then, after that.
 
 36
-00:02:04,550 --> 00:02:07,880
-Pause the video and answer.
+00:02:12,040 --> 00:02:13,510
+Here is a timeline.
 
 37
-00:02:07,930 --> 00:02:10,890
-The answer is: finished actions in the past.
+00:02:13,560 --> 00:02:15,520
+The tree arrived in 1947.
 
 38
-00:02:10,940 --> 00:02:14,250
-Finished actions, often with a time word.
+00:02:15,570 --> 00:02:18,000
+That moment is finished.
 
 39
-00:02:14,300 --> 00:02:15,570
-Most verbs add e d.
+00:02:18,050 --> 00:02:21,550
+The cherry trees arrived in 1912, even earlier.
 
 40
-00:02:15,620 --> 00:02:17,090
-Plant becomes planted.
+00:02:21,600 --> 00:02:25,800
+Each action is one finished moment, far from now.
 
 41
-00:02:17,140 --> 00:02:19,020
-Want becomes wanted.
+00:02:25,850 --> 00:02:29,230
+Pause the video and answer.
 
 42
-00:02:19,070 --> 00:02:21,340
-If the verb ends in e, add only d.
+00:02:29,280 --> 00:02:32,210
+The answer is: finished actions in the past.
 
 43
-00:02:21,390 --> 00:02:23,460
-Arrive becomes arrived.
+00:02:32,260 --> 00:02:35,530
+Finished actions, often with a time word.
 
 44
-00:02:23,510 --> 00:02:26,580
-Consonant plus y: change y to i, then add e d.
+00:02:35,580 --> 00:02:36,870
+Most verbs add e d.
 
 45
-00:02:26,630 --> 00:02:28,080
-Carry becomes carried.
+00:02:36,920 --> 00:02:38,420
+Plant becomes planted.
 
 46
-00:02:28,130 --> 00:02:30,120
-Study becomes studied.
+00:02:38,470 --> 00:02:40,370
+Want becomes wanted.
 
 47
-00:02:30,170 --> 00:02:34,890
-A short word with one vowel and one consonant: double the consonant.
+00:02:40,420 --> 00:02:42,700
+If the verb ends in e, add only d.
 
 48
-00:02:34,940 --> 00:02:36,370
-Stop becomes stopped.
+00:02:42,750 --> 00:02:44,830
+Arrive becomes arrived.
 
 49
-00:02:36,420 --> 00:02:38,390
-Plan becomes planned.
+00:02:44,880 --> 00:02:47,940
+Consonant plus y: change y to i, then add e d.
 
 50
-00:02:38,440 --> 00:02:40,590
-Many common verbs are irregular.
+00:02:47,990 --> 00:02:49,420
+Carry becomes carried.
 
 51
-00:02:40,640 --> 00:02:42,440
-You learn them: give, gave.
+00:02:49,470 --> 00:02:51,460
+Study becomes studied.
 
 52
-00:02:42,490 --> 00:02:43,200
-Send, sent.
+00:02:51,510 --> 00:02:56,210
+A short word with one vowel and one consonant: double the consonant.
 
 53
-00:02:43,250 --> 00:02:44,090
-Build, built.
+00:02:56,260 --> 00:02:57,670
+Stop becomes stopped.
 
 54
-00:02:44,140 --> 00:02:45,260
-Go, went.
+00:02:57,720 --> 00:02:59,690
+Plan becomes planned.
 
 55
-00:02:45,310 --> 00:02:47,930
-Negatives use didn't plus the base verb.
+00:02:59,740 --> 00:03:01,870
+Many common verbs are irregular.
 
 56
-00:02:47,980 --> 00:02:50,160
-The trees didn't survive.
+00:03:01,920 --> 00:03:03,720
+You learn them: give, gave.
 
 57
-00:02:50,210 --> 00:02:52,720
-Questions use did plus the base verb.
+00:03:03,770 --> 00:03:04,470
+Send, sent.
 
 58
-00:02:52,770 --> 00:02:54,800
-Did the trees survive?
+00:03:04,520 --> 00:03:05,360
+Build, built.
 
 59
-00:02:54,850 --> 00:02:58,180
-Pause the video and answer.
+00:03:05,410 --> 00:03:06,520
+Go, went.
 
 60
-00:02:58,230 --> 00:02:59,750
-The answer is: carried.
+00:03:06,570 --> 00:03:09,150
+Negatives use didn't plus the base verb.
 
 61
-00:02:59,800 --> 00:03:02,000
-Consonant plus y, so ied.
+00:03:09,200 --> 00:03:11,350
+The trees didn't survive.
 
 62
-00:03:02,050 --> 00:03:02,930
-Example 1.
+00:03:11,400 --> 00:03:13,890
+Questions use did plus the base verb.
 
 63
-00:03:02,980 --> 00:03:07,980
-In 1912, Tokyo blank 3,020 cherry trees to Washington.
+00:03:13,940 --> 00:03:15,950
+Did the trees survive?
 
 64
-00:03:08,030 --> 00:03:13,650
-Think first.
+00:03:16,000 --> 00:03:19,310
+Pause the video and answer.
 
 65
-00:03:13,700 --> 00:03:18,360
-In 1912, Tokyo gave 3,020 cherry trees to Washington.
+00:03:19,360 --> 00:03:20,850
+The answer is: carried.
 
 66
-00:03:18,410 --> 00:03:23,900
-In 1912 is a finished time, and give is irregular: gave.
+00:03:20,900 --> 00:03:23,080
+Consonant plus y, so ied.
 
 67
-00:03:23,950 --> 00:03:32,500
-If you say Tokyo gives cherry trees, it sounds like a habit that happens now, but it happened once, in 1912.
+00:03:23,130 --> 00:03:24,020
+Example 1.
 
 68
-00:03:32,550 --> 00:03:33,230
-Example 2.
+00:03:24,070 --> 00:03:29,080
+In 1912, Tokyo blank 3,020 cherry trees to Washington.
 
 69
-00:03:33,280 --> 00:03:35,480
-The first group of trees blank.
+00:03:29,130 --> 00:03:34,750
+Think first.
 
 70
-00:03:35,530 --> 00:03:36,710
-Use: not survive.
+00:03:34,800 --> 00:03:39,490
+In 1912, Tokyo gave 3,020 cherry trees to Washington.
 
 71
-00:03:36,760 --> 00:03:42,130
-Think first.
+00:03:39,540 --> 00:03:45,050
+In 1912 is a finished time, and give is irregular: gave.
 
 72
-00:03:42,180 --> 00:03:44,840
-The first group of trees didn't survive.
+00:03:45,100 --> 00:03:53,590
+If you say Tokyo gives cherry trees, it sounds like a habit that happens now, but it happened once, in 1912.
 
 73
-00:03:44,890 --> 00:03:49,200
-After didn't we use the base verb survive, not survived.
+00:03:53,640 --> 00:03:54,320
+Example 2.
 
 74
-00:03:49,250 --> 00:03:54,010
-Didn't survived is a common mistake: the past is already in did.
+00:03:54,370 --> 00:03:56,560
+The first group of trees blank.
 
 75
-00:03:54,060 --> 00:03:54,750
-Example 3.
+00:03:56,610 --> 00:03:57,790
+Use: not survive.
 
 76
-00:03:54,800 --> 00:03:57,340
-Workers blank the garden carefully.
+00:03:57,840 --> 00:04:03,210
+Think first.
 
 77
-00:03:57,390 --> 00:03:58,080
-Use: plan.
+00:04:03,260 --> 00:04:05,910
+The first group of trees didn't survive.
 
 78
-00:03:58,130 --> 00:04:03,510
-Think first.
+00:04:05,960 --> 00:04:10,230
+After didn't we use the base verb survive, not survived.
 
 79
-00:04:03,560 --> 00:04:06,050
-Workers planned the garden carefully.
+00:04:10,280 --> 00:04:15,060
+Didn't survived is a common mistake: the past is already in did.
 
 80
-00:04:06,100 --> 00:04:11,250
-Plan has one vowel and one consonant at the end, so we double the n.
+00:04:15,110 --> 00:04:15,810
+Example 3.
 
 81
-00:04:11,300 --> 00:04:11,970
-Example 4.
+00:04:15,860 --> 00:04:18,410
+Workers blank the garden carefully.
 
 82
-00:04:12,020 --> 00:04:14,640
-A ship blank the tree across the sea.
+00:04:18,460 --> 00:04:19,150
+Use: plan.
 
 83
-00:04:14,690 --> 00:04:15,430
-Use: carry.
+00:04:19,200 --> 00:04:24,600
+Think first.
 
 84
-00:04:15,480 --> 00:04:20,840
-Think first.
+00:04:24,650 --> 00:04:27,100
+Workers planned the garden carefully.
 
 85
-00:04:20,890 --> 00:04:23,530
-A ship carried the tree across the sea.
+00:04:27,150 --> 00:04:32,260
+Plan has one vowel and one consonant at the end, so we double the n.
 
 86
-00:04:23,580 --> 00:04:26,830
-Consonant plus y: carry becomes carried.
+00:04:32,310 --> 00:04:32,980
+Example 4.
 
 87
-00:04:26,880 --> 00:04:30,180
-Pause the video and answer.
+00:04:33,030 --> 00:04:35,610
+A ship blank the tree across the sea.
 
 88
-00:04:30,230 --> 00:04:31,750
-The answer is: planned.
+00:04:35,660 --> 00:04:36,400
+Use: carry.
 
 89
-00:04:31,800 --> 00:04:35,180
-Short vowel plus one consonant: double it.
+00:04:36,450 --> 00:04:41,810
+Think first.
 
 90
-00:04:35,230 --> 00:04:36,070
-Example 5.
+00:04:41,860 --> 00:04:44,490
+A ship carried the tree across the sea.
 
 91
-00:04:36,120 --> 00:04:38,900
-Blank the pandas arrive in 1972?
+00:04:44,540 --> 00:04:47,800
+Consonant plus y: carry becomes carried.
 
 92
-00:04:38,950 --> 00:04:44,510
-Think first.
+00:04:47,850 --> 00:04:51,250
+Pause the video and answer.
 
 93
-00:04:44,560 --> 00:04:46,750
-Did the pandas arrive in 1972?
+00:04:51,300 --> 00:04:52,850
+The answer is: planned.
 
 94
-00:04:46,800 --> 00:04:52,970
-A question about the past: Did, then the subject, then the base verb arrive.
+00:04:52,900 --> 00:04:56,300
+Short vowel plus one consonant: double it.
 
 95
-00:04:53,020 --> 00:04:58,410
-Were the pandas arrive is wrong: arrive is an action verb, so we need did.
+00:04:56,350 --> 00:04:57,190
+Example 5.
 
 96
-00:04:58,460 --> 00:04:59,260
-Example 6.
+00:04:57,240 --> 00:05:00,020
+Blank the pandas arrive in 1972?
 
 97
-00:04:59,310 --> 00:05:02,910
-About 20,000 people blank on the first day.
+00:05:00,070 --> 00:05:05,630
+Think first.
 
 98
-00:05:02,960 --> 00:05:03,760
-Use: come.
+00:05:05,680 --> 00:05:07,860
+Did the pandas arrive in 1972?
 
 99
-00:05:03,810 --> 00:05:09,330
-Think first.
+00:05:07,910 --> 00:05:14,070
+A question about the past: Did, then the subject, then the base verb arrive.
 
 100
-00:05:09,380 --> 00:05:12,780
-About 20,000 people came on the first day.
+00:05:14,120 --> 00:05:19,510
+Were the pandas arrive is wrong: arrive is an action verb, so we need did.
 
 101
-00:05:12,830 --> 00:05:15,310
-Come is irregular: came.
+00:05:19,560 --> 00:05:20,340
+Example 6.
 
 102
-00:05:15,360 --> 00:05:16,030
-Example 7.
+00:05:20,390 --> 00:05:23,920
+About 20,000 people blank on the first day.
 
 103
-00:05:16,080 --> 00:05:18,060
-Who blank you the chess set?
+00:05:23,970 --> 00:05:24,760
+Use: come.
 
 104
-00:05:18,110 --> 00:05:18,790
-Use: give.
+00:05:24,810 --> 00:05:30,310
+Think first.
 
 105
-00:05:18,840 --> 00:05:24,200
-Think first.
+00:05:30,360 --> 00:05:33,820
+About 20,000 people came on the first day.
 
 106
-00:05:24,250 --> 00:05:25,990
-Who gave you the chess set?
+00:05:33,870 --> 00:05:36,370
+Come is irregular: came.
 
 107
-00:05:26,040 --> 00:05:32,210
-When who is the subject of the question, we don't use did: Who gave you the chess set?
+00:05:36,420 --> 00:05:37,080
+Example 7.
 
 108
-00:05:32,260 --> 00:05:34,520
-Who did you give the chess set to?
+00:05:37,130 --> 00:05:39,050
+Who blank you the chess set?
 
 109
-00:05:34,570 --> 00:05:39,130
-Asks a different question, about the person who received it.
+00:05:39,100 --> 00:05:39,760
+Use: give.
 
 110
-00:05:39,180 --> 00:05:39,840
-Example 8.
-
-111
-00:05:39,890 --> 00:05:42,850
-My grandfather blank it himself last year.
-
-112
-00:05:42,900 --> 00:05:43,560
-Use: make.
-
-113
-00:05:43,610 --> 00:05:48,970
+00:05:39,810 --> 00:05:45,160
 Think first.
 
+111
+00:05:45,210 --> 00:05:46,940
+Who gave you the chess set?
+
+112
+00:05:46,990 --> 00:05:53,190
+When who is the subject of the question, we don't use did: Who gave you the chess set?
+
+113
+00:05:53,240 --> 00:05:55,520
+Who did you give the chess set to?
+
 114
-00:05:49,020 --> 00:05:51,770
-My grandfather made it himself last year.
+00:05:55,570 --> 00:06:00,190
+Asks a different question, about the person who received it.
 
 115
-00:05:51,820 --> 00:05:55,810
-Last year is finished, and make is irregular: made.
+00:06:00,240 --> 00:06:00,910
+Example 8.
 
 116
-00:05:55,860 --> 00:05:59,220
-Pause the video and answer.
+00:06:00,960 --> 00:06:03,940
+My grandfather blank it himself last year.
 
 117
-00:05:59,270 --> 00:06:01,960
-The answer is: Who gave you the chess set?
+00:06:03,990 --> 00:06:04,660
+Use: make.
 
 118
-00:06:02,010 --> 00:06:05,310
-Who is the subject: no did, past form gave.
+00:06:04,710 --> 00:06:10,070
+Think first.
 
 119
-00:06:05,360 --> 00:06:07,270
-Look at these two sentences.
+00:06:10,120 --> 00:06:12,900
+My grandfather made it himself last year.
 
 120
-00:06:07,320 --> 00:06:09,590
-The pandas arrived in Washington.
+00:06:12,950 --> 00:06:16,960
+Last year is finished, and make is irregular: made.
 
 121
-00:06:09,640 --> 00:06:13,640
-And: The pandas arrive in Washington every spring.
-
-122
-00:06:13,690 --> 00:06:16,590
-Which sentence is about one finished event?
-
-123
-00:06:16,640 --> 00:06:25,810
-Pause and explain it in your own words.
-
-124
-00:06:25,860 --> 00:06:28,850
-Sentence A is one finished event in the past.
-
-125
-00:06:28,900 --> 00:06:35,070
-Sentence B is something that happens again and again, so it uses the present simple.
-
-126
-00:06:35,120 --> 00:06:36,960
-Look at these two sentences.
-
-127
-00:06:37,010 --> 00:06:38,580
-Did you write this poem?
-
-128
-00:06:38,630 --> 00:06:40,820
-And: Who wrote this poem?
-
-129
-00:06:40,870 --> 00:06:43,040
-Why is there no did in sentence B?
-
-130
-00:06:43,090 --> 00:06:52,130
-Pause and explain it in your own words.
-
-131
-00:06:52,180 --> 00:06:55,250
-In B, who is the subject, the person who wrote.
-
-132
-00:06:55,300 --> 00:07:00,900
-When the question word is the subject, we use the past form wrote and no did.
-
-133
-00:07:00,950 --> 00:07:04,870
-A student wrote: Did the first trees survived the journey?
-
-134
-00:07:04,920 --> 00:07:15,270
-Pause the video and fix it.
-
-135
-00:07:15,320 --> 00:07:17,140
-Find the helping verb: did.
-
-136
-00:07:17,190 --> 00:07:19,490
-It already shows the past.
-
-137
-00:07:19,540 --> 00:07:23,640
-So the main verb goes back to its base form: survive.
-
-138
-00:07:23,690 --> 00:07:28,770
-Check the question order: Did, then the subject, then the base verb.
-
-139
-00:07:28,820 --> 00:07:33,990
-So the correct sentence is: Did the first trees survive the journey?
-
-140
-00:07:34,040 --> 00:07:37,360
+00:06:17,010 --> 00:06:20,420
 Pause the video and answer.
 
+122
+00:06:20,470 --> 00:06:23,200
+The answer is: Who gave you the chess set?
+
+123
+00:06:23,250 --> 00:06:26,600
+Who is the subject: no did, past form gave.
+
+124
+00:06:26,650 --> 00:06:28,570
+Look at these two sentences.
+
+125
+00:06:28,620 --> 00:06:30,900
+The pandas arrived in Washington.
+
+126
+00:06:30,950 --> 00:06:34,970
+And: The pandas arrive in Washington every spring.
+
+127
+00:06:35,020 --> 00:06:37,890
+Which sentence is about one finished event?
+
+128
+00:06:37,940 --> 00:06:47,090
+Pause and explain it in your own words.
+
+129
+00:06:47,140 --> 00:06:50,160
+Sentence A is one finished event in the past.
+
+130
+00:06:50,210 --> 00:06:56,440
+Sentence B is something that happens again and again, so it uses the present simple.
+
+131
+00:06:56,490 --> 00:06:58,350
+Look at these two sentences.
+
+132
+00:06:58,400 --> 00:06:59,980
+Did you write this poem?
+
+133
+00:07:00,030 --> 00:07:02,230
+And: Who wrote this poem?
+
+134
+00:07:02,280 --> 00:07:04,450
+Why is there no did in sentence B?
+
+135
+00:07:04,500 --> 00:07:13,540
+Pause and explain it in your own words.
+
+136
+00:07:13,590 --> 00:07:16,620
+In B, who is the subject, the person who wrote.
+
+137
+00:07:16,670 --> 00:07:22,220
+When the question word is the subject, we use the past form wrote and no did.
+
+138
+00:07:22,270 --> 00:07:25,890
+A student wrote: Did the first trees survived the journey?
+
+139
+00:07:25,940 --> 00:07:36,150
+Pause the video and fix it.
+
+140
+00:07:36,200 --> 00:07:38,040
+Find the helping verb: did.
+
 141
-00:07:37,410 --> 00:07:39,900
-The answer is: Did the trees survive?
+00:07:38,090 --> 00:07:40,400
+It already shows the past.
 
 142
-00:07:39,950 --> 00:07:41,750
-Did plus base verb.
+00:07:40,450 --> 00:07:44,550
+So the main verb goes back to its base form: survive.
 
 143
-00:07:41,800 --> 00:07:45,870
-Last year, my class made a photo album for our teacher.
+00:07:44,600 --> 00:07:49,660
+Check the question order: Did, then the subject, then the base verb.
 
 144
-00:07:45,920 --> 00:07:51,250
-We collected photos, wrote short messages and wrapped it in blue paper.
+00:07:49,710 --> 00:07:54,860
+So the correct sentence is: Did the first trees survive the journey?
 
 145
-00:07:51,300 --> 00:07:55,500
-She didn't expect it, and she cried when she opened it.
+00:07:54,910 --> 00:07:58,230
+Pause the video and answer.
 
 146
-00:07:55,550 --> 00:07:58,390
-Now write your own short history of a gift.
+00:07:58,280 --> 00:08:00,670
+The answer is: Did the trees survive?
 
 147
-00:07:58,440 --> 00:07:59,200
-Who gave it?
+00:08:00,720 --> 00:08:02,480
+Did plus base verb.
 
 148
-00:07:59,250 --> 00:07:59,540
-When?
+00:08:02,530 --> 00:08:06,060
+Last year, my class made a photo album for our teacher.
 
 149
-00:07:59,590 --> 00:08:00,360
-Why?
+00:08:06,110 --> 00:08:11,430
+We collected photos, wrote short messages and wrapped it in blue paper.
 
 150
-00:08:00,410 --> 00:08:05,910
-Remember: the past simple is for finished actions, often with a time word.
+00:08:11,480 --> 00:08:15,650
+She didn't expect it, and she cried when she opened it.
 
 151
-00:08:05,960 --> 00:08:09,310
-Regular verbs add e d, with three spelling rules.
+00:08:15,700 --> 00:08:18,500
+Now write your own short history of a gift.
 
 152
-00:08:09,360 --> 00:08:11,660
-Irregular verbs you learn.
+00:08:18,550 --> 00:08:19,290
+Who gave it?
 
 153
-00:08:11,710 --> 00:08:15,170
-Questions and negatives use did plus the base verb.
+00:08:19,340 --> 00:08:19,630
+When?
 
 154
-00:08:15,220 --> 00:08:17,020
-Now go to Practice.
+00:08:19,680 --> 00:08:20,440
+Why?
 
 155
-00:08:17,070 --> 00:08:22,270
+00:08:20,490 --> 00:08:23,300
+Let's look back at today's lesson.
+
+156
+00:08:23,350 --> 00:08:26,950
+You can now read about famous gifts in history.
+
+157
+00:08:27,000 --> 00:08:31,740
+You can now use the past simple of regular and irregular verbs.
+
+158
+00:08:31,790 --> 00:08:35,460
+You can now ask and answer questions with did.
+
+159
+00:08:35,510 --> 00:08:41,060
+Remember: the past simple is for finished actions, often with a time word.
+
+160
+00:08:41,110 --> 00:08:44,510
+Regular verbs add e d, with three spelling rules.
+
+161
+00:08:44,560 --> 00:08:46,890
+Irregular verbs you learn.
+
+162
+00:08:46,940 --> 00:08:50,360
+Questions and negatives use did plus the base verb.
+
+163
+00:08:50,410 --> 00:08:52,210
+Now go to Practice.
+
+164
+00:08:52,260 --> 00:08:57,390
 Great work! Now practise lesson 1.2 on Camday.

@@ -1,551 +1,587 @@
 1
-00:00:00,600 --> 00:00:01,940
+00:00:00,600 --> 00:00:01,950
 Welcome to Camday.
 
 2
-00:00:01,990 --> 00:00:03,180
+00:00:02,000 --> 00:00:03,200
 Stage 7 English.
 
 3
-00:00:03,230 --> 00:00:06,530
+00:00:03,250 --> 00:00:06,570
 Lesson 1.1: Meeting and greeting.
 
 4
-00:00:06,580 --> 00:00:08,540
-In Japan, people usually bow.
+00:00:06,620 --> 00:00:12,100
+In this lesson, you will learn to talk about greeting customs in different countries.
 
 5
-00:00:08,590 --> 00:00:11,310
-A deeper bow shows more respect.
+00:00:12,150 --> 00:00:16,680
+You will also use the present simple for customs and habits.
 
 6
-00:00:11,360 --> 00:00:16,820
-In France, friends often greet each other with a light kiss on each cheek.
+00:00:16,730 --> 00:00:21,160
+And you will make questions and negatives with do and does.
 
 7
-00:00:16,870 --> 00:00:21,040
-In Vietnam, younger people greet older people first.
+00:00:21,210 --> 00:00:26,460
+When you meet people from other countries, it helps to know how they say hello.
 
 8
-00:00:21,090 --> 00:00:26,070
-Teenagers in many countries don't shake hands, they just say 'Hi'.
+00:00:26,510 --> 00:00:31,030
+And to describe any custom, English uses the present simple.
 
 9
-00:00:26,120 --> 00:00:27,820
-Look at the verbs in bold.
-
-10
-00:00:27,870 --> 00:00:34,930
-Are these actions happening now, or are they customs?
-
-11
-00:00:34,980 --> 00:00:39,030
-They are customs: things people usually do, again and again.
-
-12
-00:00:39,080 --> 00:00:41,420
-That is the present simple.
-
-13
-00:00:41,470 --> 00:00:44,680
-Pause the video and answer.
-
-14
-00:00:44,730 --> 00:00:46,300
-The answer is: They bow.
-
-15
-00:00:46,350 --> 00:00:48,810
+00:00:31,080 --> 00:00:33,010
 In Japan, people usually bow.
 
+10
+00:00:33,060 --> 00:00:35,740
+A deeper bow shows more respect.
+
+11
+00:00:35,790 --> 00:00:41,270
+In France, friends often greet each other with a light kiss on each cheek.
+
+12
+00:00:41,320 --> 00:00:45,440
+In Vietnam, younger people greet older people first.
+
+13
+00:00:45,490 --> 00:00:50,510
+Teenagers in many countries don't shake hands, they just say 'Hi'.
+
+14
+00:00:50,560 --> 00:00:52,190
+Look at the verbs in bold.
+
+15
+00:00:52,240 --> 00:00:59,170
+Are these actions happening now, or are they customs?
+
 16
-00:00:48,860 --> 00:00:52,380
-Formal: following accepted, polite ways of behaving.
+00:00:59,220 --> 00:01:03,200
+They are customs: things people usually do, again and again.
 
 17
-00:00:52,430 --> 00:00:55,950
-Cheek: the side of your face below your eye.
+00:01:03,250 --> 00:01:05,570
+That is the present simple.
 
 18
-00:00:56,000 --> 00:00:58,170
-Hug: put your arms round someone.
+00:01:05,620 --> 00:01:08,950
+Pause the video and answer.
 
 19
-00:00:58,220 --> 00:01:01,880
-Pat: a gentle, friendly touch with a flat hand.
+00:01:09,000 --> 00:01:10,570
+The answer is: They bow.
 
 20
-00:01:01,930 --> 00:01:06,600
-Gesture: a movement of the hand, arm or head that shows what you mean.
+00:01:10,620 --> 00:01:13,070
+In Japan, people usually bow.
 
 21
-00:01:06,650 --> 00:01:10,650
-Bow: bend your head or body forward to show respect.
+00:01:13,120 --> 00:01:16,670
+Formal: following accepted, polite ways of behaving.
 
 22
-00:01:10,700 --> 00:01:14,040
-Nod: move your head down and up to say yes or hello.
+00:01:16,720 --> 00:01:20,270
+Cheek: the side of your face below your eye.
 
 23
-00:01:14,090 --> 00:01:18,690
-Wave: move your hand from side to side to say hello or goodbye.
+00:01:20,320 --> 00:01:22,510
+Hug: put your arms round someone.
 
 24
-00:01:18,740 --> 00:01:22,050
-Pause the video and answer.
+00:01:22,560 --> 00:01:26,240
+Pat: a gentle, friendly touch with a flat hand.
 
 25
-00:01:22,100 --> 00:01:23,270
-The answer is: nod.
+00:01:26,290 --> 00:01:30,950
+Gesture: a movement of the hand, arm or head that shows what you mean.
 
 26
-00:01:23,320 --> 00:01:26,370
-To nod is to move your head down and up.
+00:01:31,000 --> 00:01:34,990
+Bow: bend your head or body forward to show respect.
 
 27
-00:01:26,420 --> 00:01:31,930
-We use the present simple for customs, habits and things that are generally true.
+00:01:35,040 --> 00:01:38,280
+Nod: move your head down and up to say yes or hello.
 
 28
-00:01:31,980 --> 00:01:36,390
-Adverbs like usually, often and always tell us how often.
+00:01:38,330 --> 00:01:42,810
+Wave: move your hand from side to side to say hello or goodbye.
 
 29
-00:01:36,440 --> 00:01:42,030
-Listen for adverbs of frequency: always, usually, often, sometimes, never.
+00:01:42,860 --> 00:01:46,190
+Pause the video and answer.
 
 30
-00:01:42,080 --> 00:01:46,690
-Customs often talk about people in general: people, we, they.
+00:01:46,240 --> 00:01:47,440
+The answer is: nod.
 
 31
-00:01:46,740 --> 00:01:49,920
-Pause the video and answer.
+00:01:47,490 --> 00:01:50,600
+To nod is to move your head down and up.
 
 32
-00:01:49,970 --> 00:01:52,510
-The answer is: happen again and again.
+00:01:50,650 --> 00:01:56,120
+We use the present simple for customs, habits and things that are generally true.
 
 33
-00:01:52,560 --> 00:01:56,140
-Customs are habits: things people usually do.
+00:01:56,170 --> 00:02:00,550
+Adverbs like usually, often and always tell us how often.
 
 34
-00:01:56,190 --> 00:01:58,980
-With I, you, we and they, use the base verb.
+00:02:00,600 --> 00:02:06,220
+Listen for adverbs of frequency: always, usually, often, sometimes, never.
 
 35
-00:01:59,030 --> 00:01:59,690
-People bow.
+00:02:06,270 --> 00:02:11,000
+Customs often talk about people in general: people, we, they.
 
 36
-00:01:59,740 --> 00:02:00,760
-We wave.
+00:02:11,050 --> 00:02:14,390
+Pause the video and answer.
 
 37
-00:02:00,810 --> 00:02:02,450
-With he, she or it, add s.
+00:02:14,440 --> 00:02:17,030
+The answer is: happen again and again.
 
 38
-00:02:02,500 --> 00:02:03,030
-She bows.
+00:02:17,080 --> 00:02:20,700
+Customs are habits: things people usually do.
 
 39
-00:02:03,080 --> 00:02:04,170
-He waves.
+00:02:20,750 --> 00:02:23,600
+With I, you, we and they, use the base verb.
 
 40
-00:02:04,220 --> 00:02:06,870
-Verbs ending in s, sh, ch, x or o add e s.
+00:02:23,650 --> 00:02:24,330
+People bow.
 
 41
-00:02:06,920 --> 00:02:07,510
-He kisses.
+00:02:24,380 --> 00:02:25,410
+We wave.
 
 42
-00:02:07,560 --> 00:02:08,290
-She watches.
+00:02:25,460 --> 00:02:27,140
+With he, she or it, add s.
 
 43
-00:02:08,340 --> 00:02:09,350
-It goes.
+00:02:27,190 --> 00:02:27,750
+She bows.
 
 44
-00:02:09,400 --> 00:02:13,310
-Negatives use don't or doesn't plus the base verb.
+00:02:27,800 --> 00:02:28,900
+He waves.
 
 45
-00:02:13,360 --> 00:02:16,820
-Questions use do or does plus the base verb.
+00:02:28,950 --> 00:02:31,600
+Verbs ending in s, sh, ch, x or o add e s.
 
 46
-00:02:16,870 --> 00:02:20,270
-Pause the video and answer.
+00:02:31,650 --> 00:02:32,240
+He kisses.
 
 47
-00:02:20,320 --> 00:02:21,630
-The answer is: gives.
+00:02:32,290 --> 00:02:33,010
+She watches.
 
 48
-00:02:21,680 --> 00:02:23,550
-She, so add s: gives.
+00:02:33,060 --> 00:02:34,080
+It goes.
 
 49
-00:02:23,600 --> 00:02:24,270
-Example 1.
+00:02:34,130 --> 00:02:37,860
+Negatives use don't or doesn't plus the base verb.
 
 50
-00:02:24,320 --> 00:02:26,950
-My grandmother always blank me a hug.
+00:02:37,910 --> 00:02:41,290
+Questions use do or does plus the base verb.
 
 51
-00:02:27,000 --> 00:02:27,680
-Use: give.
+00:02:41,340 --> 00:02:44,750
+Pause the video and answer.
 
 52
-00:02:27,730 --> 00:02:33,100
-Think first.
+00:02:44,800 --> 00:02:46,120
+The answer is: gives.
 
 53
-00:02:33,150 --> 00:02:35,570
-My grandmother always gives me a hug.
+00:02:46,170 --> 00:02:48,050
+She, so add s: gives.
 
 54
-00:02:35,620 --> 00:02:38,460
-My grandmother is she, so we add s.
+00:02:48,100 --> 00:02:48,770
+Example 1.
 
 55
-00:02:38,510 --> 00:02:43,820
-My grandmother is giving me a hug means it is happening now, not a habit.
+00:02:48,820 --> 00:02:51,430
+My grandmother always blank me a hug.
 
 56
-00:02:43,870 --> 00:02:44,540
-Example 2.
+00:02:51,480 --> 00:02:52,150
+Use: give.
 
 57
-00:02:44,590 --> 00:02:47,000
-Teenagers in my class blank hands.
+00:02:52,200 --> 00:02:57,560
+Think first.
 
 58
-00:02:47,050 --> 00:02:48,080
-Use: not shake.
+00:02:57,610 --> 00:03:00,030
+My grandmother always gives me a hug.
 
 59
-00:02:48,130 --> 00:02:53,500
-Think first.
+00:03:00,080 --> 00:03:02,920
+My grandmother is she, so we add s.
 
 60
-00:02:53,550 --> 00:02:56,210
-Teenagers in my class don't shake hands.
+00:03:02,970 --> 00:03:08,360
+My grandmother is giving me a hug means it is happening now, not a habit.
 
 61
-00:02:56,260 --> 00:02:59,960
-Teenagers is they, so don't plus the base verb.
+00:03:08,410 --> 00:03:09,090
+Example 2.
 
 62
-00:03:00,010 --> 00:03:05,070
-Teenagers doesn't shake is wrong: doesn't is only for he, she or it.
+00:03:09,140 --> 00:03:11,590
+Teenagers in my class blank hands.
 
 63
-00:03:05,120 --> 00:03:05,810
-Example 3.
+00:03:11,640 --> 00:03:12,700
+Use: not shake.
 
 64
-00:03:05,860 --> 00:03:08,650
-Blank your brother bow to his teacher?
+00:03:12,750 --> 00:03:18,130
+Think first.
 
 65
-00:03:08,700 --> 00:03:14,100
-Think first.
+00:03:18,180 --> 00:03:20,850
+Teenagers in my class don't shake hands.
 
 66
-00:03:14,150 --> 00:03:16,510
-Does your brother bow to his teacher?
+00:03:20,900 --> 00:03:24,590
+Teenagers is they, so don't plus the base verb.
 
 67
-00:03:16,560 --> 00:03:18,880
-Your brother is he, so Does.
+00:03:24,640 --> 00:03:29,680
+Teenagers doesn't shake is wrong: doesn't is only for he, she or it.
 
 68
-00:03:18,930 --> 00:03:19,600
-Example 4.
+00:03:29,730 --> 00:03:30,420
+Example 3.
 
 69
-00:03:19,650 --> 00:03:23,010
-In Thailand, people blank their hands together.
+00:03:30,470 --> 00:03:33,210
+Blank your brother bow to his teacher?
 
 70
-00:03:23,060 --> 00:03:23,660
-Use: put.
+00:03:33,260 --> 00:03:38,640
+Think first.
 
 71
-00:03:23,710 --> 00:03:29,080
-Think first.
+00:03:38,690 --> 00:03:41,110
+Does your brother bow to his teacher?
 
 72
-00:03:29,130 --> 00:03:32,100
-In Thailand, people put their hands together.
+00:03:41,160 --> 00:03:43,530
+Your brother is he, so Does.
 
 73
-00:03:32,150 --> 00:03:34,260
-People is they, so no s.
+00:03:43,580 --> 00:03:44,240
+Example 4.
 
 74
-00:03:34,310 --> 00:03:38,470
-People puts is a very common mistake: people is plural.
+00:03:44,290 --> 00:03:47,610
+In Thailand, people blank their hands together.
 
 75
-00:03:38,520 --> 00:03:41,830
-Pause the video and answer.
+00:03:47,660 --> 00:03:48,250
+Use: put.
 
 76
-00:03:41,880 --> 00:03:45,280
-The answer is: Does your brother bow to his teacher?
+00:03:48,300 --> 00:03:53,660
+Think first.
 
 77
-00:03:45,330 --> 00:03:47,620
-He, so Does plus base verb.
+00:03:53,710 --> 00:03:56,660
+In Thailand, people put their hands together.
 
 78
-00:03:47,670 --> 00:03:48,330
-Example 5.
+00:03:56,710 --> 00:03:58,820
+People is they, so no s.
 
 79
-00:03:48,380 --> 00:03:50,880
-My dad blank hands with his friends.
+00:03:58,870 --> 00:04:03,060
+People puts is a very common mistake: people is plural.
 
 80
-00:03:50,930 --> 00:03:51,660
-Use: shake.
+00:04:03,110 --> 00:04:06,510
+Pause the video and answer.
 
 81
-00:03:51,710 --> 00:03:57,050
-Think first.
+00:04:06,560 --> 00:04:09,930
+The answer is: Does your brother bow to his teacher?
 
 82
-00:03:57,100 --> 00:03:59,520
-My dad shakes hands with his friends.
+00:04:09,980 --> 00:04:12,260
+He, so Does plus base verb.
 
 83
-00:03:59,570 --> 00:04:01,480
-My dad is he: shakes.
+00:04:12,310 --> 00:04:12,970
+Example 5.
 
 84
-00:04:01,530 --> 00:04:02,210
-Example 6.
+00:04:13,020 --> 00:04:15,540
+My dad blank hands with his friends.
 
 85
-00:04:02,260 --> 00:04:04,620
-She blank the news every evening.
+00:04:15,590 --> 00:04:16,320
+Use: shake.
 
 86
-00:04:04,670 --> 00:04:05,420
-Use: watch.
+00:04:16,370 --> 00:04:21,730
+Think first.
 
 87
-00:04:05,470 --> 00:04:10,850
-Think first.
+00:04:21,780 --> 00:04:24,230
+My dad shakes hands with his friends.
 
 88
-00:04:10,900 --> 00:04:13,210
-She watches the news every evening.
+00:04:24,280 --> 00:04:26,200
+My dad is he: shakes.
 
 89
-00:04:13,260 --> 00:04:15,710
-Watch ends in ch, so add e s.
+00:04:26,250 --> 00:04:26,930
+Example 6.
 
 90
-00:04:15,760 --> 00:04:16,460
-Example 7.
+00:04:26,980 --> 00:04:29,350
+She blank the news every evening.
 
 91
-00:04:16,510 --> 00:04:18,830
-We blank our grandparents first.
+00:04:29,400 --> 00:04:30,160
+Use: watch.
 
 92
-00:04:18,880 --> 00:04:20,170
-Use: always greet.
+00:04:30,210 --> 00:04:35,590
+Think first.
 
 93
-00:04:20,220 --> 00:04:25,610
-Think first.
+00:04:35,640 --> 00:04:37,910
+She watches the news every evening.
 
 94
-00:04:25,660 --> 00:04:28,310
-We always greet our grandparents first.
+00:04:37,960 --> 00:04:40,380
+Watch ends in ch, so add e s.
 
 95
-00:04:28,360 --> 00:04:31,430
-The adverb goes before the main verb.
+00:04:40,430 --> 00:04:41,100
+Example 7.
 
 96
-00:04:31,480 --> 00:04:37,780
-We greet always our grandparents sounds wrong in English: always comes before greet.
+00:04:41,150 --> 00:04:43,400
+We blank our grandparents first.
 
 97
-00:04:37,830 --> 00:04:38,500
-Example 8.
+00:04:43,450 --> 00:04:44,700
+Use: always greet.
 
 98
-00:04:38,550 --> 00:04:42,100
-How blank people greet each other in your country?
-
-99
-00:04:42,150 --> 00:04:47,520
+00:04:44,750 --> 00:04:50,110
 Think first.
 
+99
+00:04:50,160 --> 00:04:52,790
+We always greet our grandparents first.
+
 100
-00:04:47,570 --> 00:04:50,710
-How do people greet each other in your country?
+00:04:52,840 --> 00:04:55,880
+The adverb goes before the main verb.
 
 101
-00:04:50,760 --> 00:04:55,400
-Question word, then do, then the subject, then the base verb.
+00:04:55,930 --> 00:05:02,210
+We greet always our grandparents sounds wrong in English: always comes before greet.
 
 102
-00:04:55,450 --> 00:04:58,850
-Pause the video and answer.
+00:05:02,260 --> 00:05:02,930
+Example 8.
 
 103
-00:04:58,900 --> 00:05:01,680
-The answer is: Teenagers don't shake hands.
+00:05:02,980 --> 00:05:06,520
+How blank people greet each other in your country?
 
 104
-00:05:01,730 --> 00:05:04,200
-They, so don't plus base verb.
+00:05:06,570 --> 00:05:11,940
+Think first.
 
 105
-00:05:04,250 --> 00:05:06,140
-Look at these two sentences.
+00:05:11,990 --> 00:05:15,140
+How do people greet each other in your country?
 
 106
-00:05:06,190 --> 00:05:07,520
-People in Japan bow.
+00:05:15,190 --> 00:05:19,850
+Question word, then do, then the subject, then the base verb.
 
 107
-00:05:07,570 --> 00:05:08,210
-And: Look!
-
-108
-00:05:08,260 --> 00:05:10,000
-The man is bowing.
-
-109
-00:05:10,050 --> 00:05:14,090
-Which sentence is about a custom, and which is happening now?
-
-110
-00:05:14,140 --> 00:05:23,260
-Pause and explain it in your own words.
-
-111
-00:05:23,310 --> 00:05:25,890
-A is a custom, a habit: present simple.
-
-112
-00:05:25,940 --> 00:05:29,820
-B is happening at this moment: present continuous.
-
-113
-00:05:29,870 --> 00:05:31,700
-Look at these two sentences.
-
-114
-00:05:31,750 --> 00:05:33,520
-He nods when he says hello.
-
-115
-00:05:33,570 --> 00:05:36,350
-And: They nod when they say hello.
-
-116
-00:05:36,400 --> 00:05:38,690
-Why is there an s in A but not in B?
-
-117
-00:05:38,740 --> 00:05:47,770
-Pause and explain it in your own words.
-
-118
-00:05:47,820 --> 00:05:50,010
-He takes s in the present simple.
-
-119
-00:05:50,060 --> 00:05:51,450
-They doesn't.
-
-120
-00:05:51,500 --> 00:05:54,530
-A student wrote: Does she bows to her teacher?
-
-121
-00:05:54,580 --> 00:06:04,900
-Pause the video and fix it.
-
-122
-00:06:04,950 --> 00:06:07,500
-Find the helping verb: does.
-
-123
-00:06:07,550 --> 00:06:09,850
-Does already has the s.
-
-124
-00:06:09,900 --> 00:06:13,660
-So the main verb goes back to the base form: bow.
-
-125
-00:06:13,710 --> 00:06:17,990
-So the correct sentence is: Does she bow to her teacher?
-
-126
-00:06:18,040 --> 00:06:21,350
+00:05:19,900 --> 00:05:23,190
 Pause the video and answer.
 
+108
+00:05:23,240 --> 00:05:26,090
+The answer is: Teenagers don't shake hands.
+
+109
+00:05:26,140 --> 00:05:28,660
+They, so don't plus base verb.
+
+110
+00:05:28,710 --> 00:05:30,580
+Look at these two sentences.
+
+111
+00:05:30,630 --> 00:05:31,960
+People in Japan bow.
+
+112
+00:05:32,010 --> 00:05:32,640
+And: Look!
+
+113
+00:05:32,690 --> 00:05:34,430
+The man is bowing.
+
+114
+00:05:34,480 --> 00:05:38,510
+Which sentence is about a custom, and which is happening now?
+
+115
+00:05:38,560 --> 00:05:47,670
+Pause and explain it in your own words.
+
+116
+00:05:47,720 --> 00:05:50,330
+A is a custom, a habit: present simple.
+
+117
+00:05:50,380 --> 00:05:54,290
+B is happening at this moment: present continuous.
+
+118
+00:05:54,340 --> 00:05:56,160
+Look at these two sentences.
+
+119
+00:05:56,210 --> 00:05:57,970
+He nods when he says hello.
+
+120
+00:05:58,020 --> 00:06:00,800
+And: They nod when they say hello.
+
+121
+00:06:00,850 --> 00:06:03,150
+Why is there an s in A but not in B?
+
+122
+00:06:03,200 --> 00:06:12,240
+Pause and explain it in your own words.
+
+123
+00:06:12,290 --> 00:06:14,530
+He takes s in the present simple.
+
+124
+00:06:14,580 --> 00:06:15,980
+They doesn't.
+
+125
+00:06:16,030 --> 00:06:19,100
+A student wrote: Does she bows to her teacher?
+
+126
+00:06:19,150 --> 00:06:29,490
+Pause the video and fix it.
+
 127
-00:06:21,400 --> 00:06:25,320
-The answer is: In Thailand, people put their hands together.
+00:06:29,540 --> 00:06:32,070
+Find the helping verb: does.
 
 128
-00:06:25,370 --> 00:06:27,980
-People means they, so put, no s.
+00:06:32,120 --> 00:06:34,460
+Does already has the s.
 
 129
-00:06:28,030 --> 00:06:31,710
-In my country, we usually say 'Xin chao' and smile.
+00:06:34,510 --> 00:06:38,250
+So the main verb goes back to the base form: bow.
 
 130
-00:06:31,760 --> 00:06:37,520
-Younger people greet older people first, and children often bow their heads a little.
+00:06:38,300 --> 00:06:42,600
+So the correct sentence is: Does she bow to her teacher?
 
 131
-00:06:37,570 --> 00:06:41,950
-Teenagers don't shake hands with friends, they just wave.
+00:06:42,650 --> 00:06:46,020
+Pause the video and answer.
 
 132
-00:06:42,000 --> 00:06:46,450
-Now write three sentences about greetings where you live.
+00:06:46,070 --> 00:06:50,080
+The answer is: In Thailand, people put their hands together.
 
 133
-00:06:46,500 --> 00:06:50,090
-Use the present simple for customs and habits.
+00:06:50,130 --> 00:06:52,790
+People means they, so put, no s.
 
 134
-00:06:50,140 --> 00:06:51,560
-He, she or it takes s.
+00:06:52,840 --> 00:06:56,610
+In my country, we usually say 'Xin chao' and smile.
 
 135
-00:06:51,610 --> 00:06:56,170
-Do and does make questions; don't and doesn't make negatives.
+00:06:56,660 --> 00:07:02,970
+Younger people greet older people first, and children often bow their heads a little.
 
 136
-00:06:56,220 --> 00:06:59,150
-Adverbs like usually go before the main verb.
+00:07:03,020 --> 00:07:07,350
+Teenagers don't shake hands with friends, they just wave.
 
 137
-00:06:59,200 --> 00:07:00,960
-Now go to Practice.
+00:07:07,400 --> 00:07:11,780
+Now write three sentences about greetings where you live.
 
 138
-00:07:01,010 --> 00:07:06,190
+00:07:11,830 --> 00:07:14,630
+Let's look back at today's lesson.
+
+139
+00:07:14,680 --> 00:07:19,470
+You can now talk about greeting customs in different countries.
+
+140
+00:07:19,520 --> 00:07:23,940
+You can now use the present simple for customs and habits.
+
+141
+00:07:23,990 --> 00:07:28,370
+You can now make questions and negatives with do and does.
+
+142
+00:07:28,420 --> 00:07:32,080
+Use the present simple for customs and habits.
+
+143
+00:07:32,130 --> 00:07:33,540
+He, she or it takes s.
+
+144
+00:07:33,590 --> 00:07:38,130
+Do and does make questions; don't and doesn't make negatives.
+
+145
+00:07:38,180 --> 00:07:41,180
+Adverbs like usually go before the main verb.
+
+146
+00:07:41,230 --> 00:07:43,020
+Now go to Practice.
+
+147
+00:07:43,070 --> 00:07:48,230
 Great work! Now practise lesson 1.1 on Camday.
