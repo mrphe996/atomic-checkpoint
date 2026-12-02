@@ -1,0 +1,88 @@
+"""Stage 7 Unit 1 pilot as a student, desktop and phone: a plain Secondary course (no XP, levels, islands or forced order),
+strict typed grammar with targeted feedback, the Read lesson with evidence paragraphs and a resume message, original GE7 audio,
+a writing draft that survives leaving the page, and the four-section Unit Test open without finishing every lesson first."""
+import os
+from playwright.sync_api import sync_playwright
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
+
+def reload(pg):
+    reload.n = getattr(reload, 'n', 0) + 1; pg.goto(BASE + f'?r={reload.n}#u-1'); pg.wait_for_timeout(2500)
+
+def open_q(pg, sid, tab, pred):
+    i = pg.evaluate(f"Core.sec('{sid}').{tab}.findIndex({pred})")
+    reload(pg); pg.evaluate(f"location.hash = 'ex-{sid.replace('.', '-')}'"); pg.wait_for_timeout(1500)
+    pg.click(f'#lv-{tab}'); pg.wait_for_timeout(300); pg.locator('.fqs .fq').nth(i).click(); pg.wait_for_timeout(500)
+
+def check(pg, text, scope='.qcard'):
+    pg.fill(f'{scope} input.shortin', text); pg.click(f'{scope} >> text=/^Check/'); pg.wait_for_timeout(300)
+    return pg.inner_text(f'{scope} .fb')
+
+def pick(pg, card, oi):
+    """choose option oi (index in q.options) of the multiple-choice question in card, then Check"""
+    card.query_selector(f'.opt[data-oi="{oi}"]').click(); card.query_selector('text=/^Check/').click(); pg.wait_for_timeout(300)
+
+with sync_playwright() as p:
+    for name, vp in (('desktop', {'width': 1280, 'height': 900}), ('phone', {'width': 390, 'height': 800})):
+        b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport=vp, reduced_motion='reduce'); pg = ctx.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('dialog', lambda d: d.accept())
+        pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
+        pg.evaluate("""(async()=>{ await Backend.signUp({email:'s7u1-%s@example.com',password:'password123',name:'Sam Seven',birthYear:2013,grade:'Year 7',country:'VN',schoolOther:'Camday'});
+          await Core.boot(Core.C); await Core.buy([27], 0).catch(() => {}); await Core.switchStage(27); })()""" % name)
+        pg.wait_for_timeout(2500); reload(pg)
+        # --- a plain course: no XP / level, no island map, no forced order
+        ok(not pg.is_visible('#levelPill') and pg.evaluate("document.body.classList.contains('plain')"), f'N1 {name}: no XP or level pill on Stage 7 English')
+        ok(pg.query_selector('.isle, .islands, #islands') is None and pg.evaluate("!(window.Islands && Islands.world(Core.STAGE))"), f'N2 {name}: the unit page is the Secondary course, not an island map')
+        ok(pg.evaluate("Core.unitOpen(Core.UNIT) && Core.C.sections.every(s => !Core.secLock(Core.cur(), s)) && !Core.missingForTest(Core.cur()).length"), f'N3 {name}: every lesson and the Unit Test are open (no unlock steps)')
+        # --- Alice grammar video: plays with English captions; the mid-video question stops it
+        reload(pg); pg.evaluate("location.hash='v-1-2'"); pg.wait_for_timeout(2000)
+        vi = pg.evaluate("(() => { const v = document.querySelector('video'); const s = Core.sec('1.2'); return [v && v.currentSrc || v && v.src || '', (s.lv.captions || []).length, Math.round(s.lv.dur), s.stops.map(x => s.lv.times[x.id])]; })()")
+        ok('e7/1-2.mp4' in vi[0] and vi[1] > 50 and vi[2] >= 360 and all(vi[3]), f'V1 {name}: lesson 1.2 plays the Alice grammar video ({vi[2]} s, {vi[1]} English captions, pause questions at {vi[3]})')
+        pg.evaluate("(async () => { const v = document.querySelector('video'); v.muted = true; v.currentTime = Core.sec('1.2').lv.times['1.2-k1'] - 1.5; try { await v.play(); } catch (e) {} })()"); pg.wait_for_timeout(4000)
+        ok(pg.query_selector('.card.stop') is not None and pg.evaluate("document.querySelector('video').paused"), f'V2 {name}: the video stops at the mid-video question')
+        # --- strict typed grammar, practice open without watching a video first
+        open_q(pg, '1.2', 'req', "q => (q.accept||[]).includes('carried')")
+        ok(pg.query_selector('.qcard input.shortin') is not None, f'G0 {name}: practice opens straight away, no video lock')
+        fb = check(pg, 'carryed')
+        ok('y' in fb and 'carried' not in fb.split('\n')[0] and 'XP' not in fb, f'G1 {name}: "carryed" is wrong; the hint is about y → i ({fb[:60]!r})')
+        fb = check(pg, 'carried')
+        ok(('Correct' in fb or 'hint' in fb) and 'XP' not in fb, f'G2 {name}: "carried" is right after the hint, with no XP talk ({fb[:50]!r})')
+        # --- Read: before reading, first reading, close reading with evidence, resume message
+        reload(pg); pg.evaluate("location.hash='rd-1-2'"); pg.wait_for_timeout(1500)
+        t = pg.inner_text('#main')
+        ok('Before you read' in t and 'Gifts that made history' in t and len(pg.query_selector_all('.rdtext li')) == 5, f'R1 {name}: the Read lesson shows the words, guiding question and 5 numbered paragraphs')
+        ok('Done 0/' in pg.inner_text('.rdstat') and 'first reading' in pg.inner_text('.rdstat'), f'R2 {name}: progress says where to start ({pg.inner_text(".rdstat")!r})')
+        cards = pg.query_selector_all('.rdright .qcard'); pick(pg, cards[0], pg.evaluate("Core.sec('1.2').rd.first.options.findIndex(o => o.ok)"))
+        cards[1].query_selector('input.shortin').fill('Second'); cards[1].query_selector('text=/^Check/').click(); pg.wait_for_timeout(400)
+        ok(pg.query_selector('.rdtext li.ev[data-n="2"]') is not None, f'R3 {name}: after answering, the evidence paragraph (2) is highlighted')
+        ok('continue from paragraph 3' in pg.inner_text('.rdstat'), f'R4 {name}: progress says "continue from paragraph 3" ({pg.inner_text(".rdstat")!r})')
+        reload(pg); pg.evaluate("location.hash='rd-1-2'"); pg.wait_for_timeout(1500)
+        ok('Done 2/' in pg.inner_text('.rdstat'), f'R5 {name}: after leaving and coming back, Read resumes (2 done)')
+        ok(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), f'R6 {name}: the Read page has no sideways scrolling')
+        if name == 'phone': pg.screenshot(path='/tmp/s7_read_phone.png', full_page=False)
+        else: pg.screenshot(path='/tmp/s7_read_desktop.png')
+        # --- original audio only
+        au = pg.evaluate("""(async () => { const C = Core.C, qs = C.sections.flatMap(s => ['req','prac','adv','more'].flatMap(k => s[k] || [])).concat(C.tests.A, C.tests.B);
+          const srcs = [...new Set(qs.flatMap(q => [q.listen && q.listen.audio].concat((q.segs || []).map(g => g.audio))).filter(Boolean))];
+          const st = await Promise.all(srcs.map(async s => (await fetch(await Backend.audioUrl(s.slice(4)))).status));
+          return [srcs.length, srcs.every(s => s.startsWith('cup:ge7/')), st.every(x => x === 200), qs.filter(q => q.listen && !q.listen.audio).length]; })()""")
+        ok(au[0] >= 15 and au[1] and au[2] and au[3] == 0, f'A1 {name}: every listening item plays an original GE7 track or part ({au})')
+        # --- writing draft survives leaving the page
+        open_q(pg, '1.2', 'adv', "q => q.type === 'para'")
+        pg.fill('.qcard textarea.para', 'Last year my grandfather gave me a chess set'); pg.wait_for_timeout(300)
+        pg.evaluate("location.hash='home'"); pg.wait_for_timeout(800); open_q(pg, '1.2', 'adv', "q => q.type === 'para'")
+        ok('grandfather gave me' in pg.input_value('.qcard textarea.para'), f'W1 {name}: the writing draft is still there after leaving and coming back')
+        # --- Unit Test: open now, four sections, writing waits for a marker
+        reload(pg); pg.evaluate("location.hash='test'"); pg.wait_for_timeout(1500)
+        intro = pg.inner_text('#main')
+        ok('29' in intro and '40' in intro and 'XP' not in intro and pg.query_selector('button:has-text("Start – the clock begins")') is not None, f'T1 {name}: the Unit Test opens without finishing the lessons; 29 questions, 40 marks, no XP')
+        pg.click('button:has-text("Start – the clock begins")'); pg.wait_for_timeout(1500)
+        ok(pg.inner_text('.navgrid').count('Section') == 4 and pg.query_selector('.audiobar .listen') is not None, f'T2 {name}: four sections, Section A plays the recording')
+        pg.evaluate("""(() => { const st = Core.cur(), d = st.test.drafts.A; Core.C.tests.A.forEach(q => { d.answers[q.id] = q.type === 'mcq' ? 0 : q.type === 'cloze' ? ['x', 'x'] : q.type === 'para' ? 'My first term has gone well. At first I was nervous. I have joined the football team.' : 'x'; }); Core.persist(); })()""")
+        pg.click('#submitTest'); pg.wait_for_timeout(400); pg.click('.modal-bg button:has-text("Submit")'); pg.wait_for_timeout(3000)
+        res = pg.inner_text('#main')
+        ok('Listening:' in res and 'Reading:' in res and 'writing being marked' in res and 'went wrong' not in res, f'T3 {name}: results show marks per skill and the writing as pending')
+        ok(not errs, f'E1 {name}: no page errors {errs[:1]}')
+        b.close()
+fails = [l for l in LOG if l.startswith('FAIL')]
+print(f'{len(LOG) - len(fails)}/{len(LOG)} passed')

@@ -265,6 +265,11 @@ class EUnit(YUnit):
                 if L["A"]: x["lesson"].append({"k": "tip", "t": "Listening", "p": [f"In Practice you will listen to “{L['A']['title']}”. {L['A']['set']} Listen first: the words appear after you answer."]})
                 if L["P"]: x["lesson"].append({"k": "tip", "t": "Your writing", "p": [L["P"]["task"], f"Reader: {L['P']['reader']}. Purpose: {L['P']['purpose']}."]})
                 for i, stp in enumerate(x["stops"]): stp["t"] = i + 1; stp["after"] = (0, 2)[i]
+            rd = bk and getattr(bk, "READ", {}).get(s.L["id"])
+            if rd:   # Read: before → first reading → close reading with evidence → language in the text → read to write (bankN.READ)
+                n = iter(range(1, 99)); fq = lambda q: finish(dict(q), f"{self.pre}s{s.n}e{next(n):02d}")
+                x["rd"] = {**{k: rd[k] for k in ("genre", "purpose", "source", "before")}, "title": s.L["T"]["title"], "paras": s.L["paras"],
+                             "first": fq(rd["first"]), "close": [fq(q) for q in rd["close"]], "lang": [fq(q) for q in rd["lang"]], "write": fq(rd["write"])}
             secs.append(x)
         segs = {}
         for s in secs:

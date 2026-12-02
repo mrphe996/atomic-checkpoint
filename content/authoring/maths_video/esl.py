@@ -156,3 +156,72 @@ def videos(stage, unit, skip=()):
     V = {L["id"]: lesson_video(stage, unit, L) for L in ls if L["id"] not in skip}
     for st in (st for v in V.values() for sc in v for st in sc["steps"]): st["say"] = speak(st["say"])
     return V
+
+
+# ------------------------------------------------------------------ Lower Secondary grammar videos (Stage 7–9), hand-written per grammar point
+def timeline(marks):
+    """a past → now → future line; marks = [(position 0–1, label, colour, kind)] kind 'dot' (a finished moment) or 'span' (from a point up to now)"""
+    out = ['<svg viewBox="0 0 860 170" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,Arial,sans-serif" font-size="22">',
+           '<line x1="20" y1="90" x2="830" y2="90" stroke="#0E1B3D" stroke-width="4"/><path d="M830 78l22 12-22 12z" fill="#0E1B3D"/>',
+           '<line x1="600" y1="60" x2="600" y2="120" stroke="#E0483E" stroke-width="5"/><text x="600" y="150" text-anchor="middle" fill="#E0483E" font-weight="700">NOW</text>',
+           '<text x="30" y="150" fill="#8A94A6">past</text><text x="800" y="150" text-anchor="end" fill="#8A94A6">future</text>']
+    for i, (pos, label, col, kind) in enumerate(marks):
+        x = 20 + pos * 580
+        out.append(f'<g data-p="m{i}">' + (f'<circle cx="{x}" cy="90" r="13" fill="{col}"/>' if kind == "dot" else
+                   f'<rect x="{x}" y="78" width="{600 - x}" height="24" rx="12" fill="{col}" opacity=".85"/>') +
+                   f'<text x="{x}" y="50" text-anchor="{"middle" if kind == "dot" else "start"}" fill="{col}" font-weight="700">{label}</text></g>')
+    return "".join(out) + "</svg>"
+
+
+def grammar_video(stage, unit, L, G):
+    """the 7-step grammar lesson: context → meaning and cues → form (changing part highlighted, timeline for tenses) →
+    worked examples with why (and what another choice would mean) → compare two near-identical sentences → fix a common
+    error (pause and fix first) → a passage that uses it, then Practice. G = the hand-written plan in e{N}_uNN.py."""
+    sec = L["id"]; p1, a1 = stop(stage, unit, sec, 1); p2, a2 = stop(stage, unit, sec, 2)
+    V = []
+    # 1 · meet it in context
+    V += flow("hook", G["context"]["title"], [(re.sub(r"\*\*", "", s), s, None) for s in G["context"]["lines"]])
+    V.append(SC("hook", "What do you notice?", S(G["notice"][0], T(G["notice"][1], x=X, y=TOP, w=W), wait=3), S(G["notice"][2], B(G["notice"][3], x=X, y=TOP + 120, w=W, color=BLUE))))
+    # 2 · meaning and the words that signal it
+    steps = [S(G["meaning"], T(f"**{G['name']}**", x=X, y=TOP, w=W), T(G["meaning"], x=X, y=TOP + 56, w=W))]
+    y = TOP + 70 + 41 * lines(G["meaning"])
+    for say, cue in G["cues"]:
+        steps.append(S(say, T("🔎 " + cue, x=X, y=y, w=W, color=BLUE))); y += 41 * lines(cue) + 14
+    V.append(SC("idea", "What it means", *steps))
+    if G.get("timeline"):
+        tl = G["timeline"]
+        V.append(SC("idea", "On a timeline", *[S(say, *([ART("tl", timeline(tl["marks"]), X, TOP + 40, W)] if i == 0 else []), SHOW("tl", f"m{i}", at=0.2), T(tx, x=X, y=TOP + 250 + 60 * i, w=W))
+                                                for i, (say, tx) in enumerate(tl["say"])]))
+    # 3 · form: the part that changes is highlighted
+    V += flow("method", "How to make it", [(say, html, None) for say, html in G["form"]])
+    # 4 · worked examples: think first, then the answer, why, and what another choice would mean
+    for j, (gs, ans, why, alt) in enumerate(G["examples"]):
+        show = gs.replace("___", "&#95;&#95;&#95;&#95;"); bare = re.sub(r"\s*\(([^)]+)\)", "", gs)   # the verb in brackets is a hint on screen, not read in the answer
+        full = bare.replace("___", ans); fullb = bare.replace("___", f"**{ans}**"); hb = lines(fullb, 46) * 62
+        hint = re.findall(r"\(([^)]+)\)", gs); ask = bare.replace("___", "blank") + (f" Use: {hint[0]}." if hint else "")
+        V.append(SC("example", f"Worked example {j + 1}",
+                    S(f"Example {j + 1}. {ask} Think first.", T(show, x=X, y=TOP, w=W), wait=4),
+                    S(f"{full} {why}", B(fullb, x=X, y=TOP + 70, w=W, color=GREEN), T(why, x=X, y=TOP + 80 + hb, w=W, color=GREY)),
+                    *([S(alt[0], T("↔ " + alt[1], x=X, y=TOP + 110 + hb + 41 * lines(why), w=W, color=BLUE))] if alt else [])))
+        if j == len(G["examples"]) // 2 - 1:
+            V.append(SC("pause", "Quick check", S("Quick check. Pause the video and choose.", pause=f"{sec}-k1", do=[PAUSE(p1)]), S(f"The answer is: {a1.rstrip('.!')}.", B(f"✔ {a1}", x=X, y=TOP + 40, w=W, color=GREEN))))
+    # 5 · two sentences that differ in one detail: explain the difference
+    for j, (s1, s2, ask, why) in enumerate(G["pairs"]):
+        V.append(SC("wedo", "Spot the difference",
+                    S(f"Look at these two sentences. {re.sub(r'[*]', '', s1)} And: {re.sub(r'[*]', '', s2)}", T("A  " + s1, x=X, y=TOP, w=W), T("B  " + s2, x=X, y=TOP + 41 * lines(s1) + 30, w=W)),
+                    S(ask + " Pause and explain it in your own words.", T("❓ " + ask, x=X, y=TOP + 41 * (lines(s1) + lines(s2)) + 70, w=W, color=BLUE), wait=6),
+                    S(why, T(why, x=X, y=TOP + 41 * (lines(s1) + lines(s2) + lines(ask)) + 100, w=W, color=GREEN))))
+    # 6 · fix a common error: the learner fixes it first, then step by step
+    E = G["error"]
+    steps = [S(f"A student wrote: {E['wrong']} Pause the video and fix it.", T("✗ " + E["wrong"], x=X, y=TOP, w=W, id="bad", color=RED), wait=8)]
+    y = TOP + 41 * lines(E["wrong"]) + 30
+    for k, st in enumerate(E["steps"]):
+        steps.append(S(st, T(f"{k + 1}. {st}", x=X, y=y, w=W, color=GREY))); y += 41 * lines(st) + 10
+    steps.append(S(f"So the correct sentence is: {re.sub(r'[*]', '', E['right'])}", CROSS("bad"), B("✓ " + E["right"], x=X, y=y + 10, w=W, color=GREEN)))
+    V.append(SC("mistake", "Fix the mistake", *steps))
+    V.append(SC("youtry", "Your turn", S("Your turn. Pause the video and choose.", pause=f"{sec}-k2", do=[PAUSE(p2)]), S(f"The answer is: {a2.rstrip('.!')}.", B(f"✔ {a2}", x=X, y=TOP + 40, w=W, color=GREEN))))
+    # 7 · use it: a short passage, then straight to Practice
+    V += flow("life", G["finale"]["title"], [(re.sub(r"\*\*", "", s), s, None) for s in G["finale"]["lines"]])
+    V.append(SC("summary", "Now practise", *[S(say, T("• " + tx, x=X, y=TOP + 70 * i, w=W)) for i, (say, tx) in enumerate(G["recap"])]))
+    for st in (st for sc in V for st in sc["steps"]): st["say"] = speak(st["say"])
+    return V

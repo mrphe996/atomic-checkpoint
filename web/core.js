@@ -211,7 +211,7 @@
       : { reason: `This topic is part of the full Cambridge ${stageName(STAGE)} course.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true };
     return seqLock(C, st, s, UNIT());
   }
-  const unitOpen = unit => !!S.tester || TestRules.OPEN_UNITS.includes(unit);
+  const unitOpen = unit => !!S.tester || TestRules.isOpen(unit);
   // the sequential rule for any unit's content/state (used by the sidebar for units not on screen)
   function seqLock(content, st, s, unit) {
     if (unitOpen(unit)) return null;

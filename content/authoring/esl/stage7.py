@@ -1,82 +1,11 @@
 # -*- coding: utf-8 -*-
 """Camday ESL Stage 7 (ages 11–12). Original texts and questions written by the Camday teaching team."""
 
+from stage7_u01 import UNIT as UNIT1_GE7
+REBUILT = True   # Stage 7 is being rebuilt on Global English 7: lessons without a new video are reading lessons
+
 UNITS = [
-("Journeys", "Narrative reading and writing", "Narrative tenses, first-person narration, describing a setting and a journey story.", """
-L 1.1 | The night train | Use narrative tenses (past simple, past continuous, past perfect) to tell a story.
-W narrator | the person who tells the story | 🗣️
-W carriage | one of the separate parts of a train for passengers | 🚃
-W platform | the place at a station where you get on a train | 🚉
-W glance | look at something quickly | 👀
-W anxious | worried and nervous | 😟
-W destination | the place where you are going | 📍
-G Narrative tenses | Use the past simple for main events, the past continuous for background actions and the past perfect for events that happened earlier. | The train was moving slowly when I noticed the woman. / I had never travelled alone before.
-g I ___ never travelled alone before that night. | had | have, was | Earlier experience: past perfect.
-g Rain ___ falling as the train left the station. | was | had, is | Background action: past continuous.
-g Suddenly the lights ___ out. | went | were going, had gone | Main event: past simple.
-g By the time we arrived, the café ___ closed. | had | has, was | Earlier: past perfect.
-g While I ___ reading, a man sat down opposite me. | was | had, am | Background: past continuous.
-g She ___ her ticket and showed it to the guard. | found | was finding, finds | Main event: past simple.
-g They realised they ___ the wrong train. | had taken | took, were taking | Earlier mistake: past perfect.
-T The night train | first-person story
-> I had never travelled alone before, so I was anxious when Mum waved goodbye from the platform. The train was already moving slowly into the dark.
-> My carriage was almost empty. An old man was sleeping by the window, and a woman in a green coat was reading a map. I glanced at my ticket again: destination, Lakeside, 11.45 p.m.
-> Somewhere in the hills, the train shuddered and stopped. The lights flickered. Nobody spoke.
-> ‘Don't worry,’ said the woman in the green coat. ‘A tree has fallen on the line. They'll clear it soon. I've done this journey a hundred times.’
-> She was right. Twenty minutes later we were moving again, and I realised that my hands had finally stopped shaking.
-q Why was the narrator anxious? | They had never travelled alone before. | They had lost their ticket., The train was late. | I had never travelled alone before
-q Who was in the carriage? | an old man and a woman in a green coat | lots of children, only the guard | An old man was sleeping… a woman in a green coat was reading
-q Why did the train stop? | A tree had fallen on the line. | It had run out of fuel., It reached Lakeside. | A tree has fallen on the line.
-q How long was the train stopped? | about twenty minutes | about two hours, about two minutes | Twenty minutes later we were moving again
-q How did the narrator feel at the end? | calmer | more frightened, angry | my hands had finally stopped shaking
-t The story is told in the first person. | T | I had never travelled alone…
-t The woman had never taken this train before. | F | I've done this journey a hundred times.
-t The narrator's destination was Lakeside. | T | destination, Lakeside
-o The train was moving slowly into the dark.
-o I had never travelled alone before.
-o While I was reading, the lights went out.
-s anxious | anxous, ancious
-s carriage | carrage, carridge
-s destination | destanation, destinasion
-s shuddered | shudderd, shudered
-s journey | jorney, journy
-L 1.2 | A sense of place | Describe a setting using expanded noun phrases and the senses.
-W setting | where and when a story takes place | 🗺️
-W atmosphere | the feeling or mood of a place | 🌫️
-W bustling | full of busy, noisy activity | 🏙️
-W deserted | empty, with no people | 🏚️
-W fragrance | a pleasant smell | 🌺
-W vivid | very clear and bright | 🎨
-G Expanded noun phrases | Add adjectives before a noun and a prepositional phrase or relative clause after it to give more detail. | a market → a bustling market with bright umbrellas / a street → a narrow, deserted street that smelled of rain
-g a ___ market (busy and noisy) | bustling | silent, deserted | Busy and noisy: bustling.
-g a ___ street (empty) | deserted | crowded, bustling | Empty: deserted.
-g a lake ___ silver in the moonlight | that shimmered | who shimmered, where shimmered | Relative clause: that shimmered.
-g an old house ___ broken windows | with | of, at | Prepositional phrase: with.
-g the ___ smell of fresh bread | warm | warmly, warmth | Adjective before the noun.
-g a boy ___ was carrying a red kite | who | which, where | People: who.
-g a ___ sky full of stars | velvety | velvetly, velveted | Adjective: velvety.
-T Morning in Lakeside | description
-> Lakeside woke up slowly. Mist hung over the still, grey lake like a soft blanket, and the only sound was the slap of small waves against a wooden jetty.
-> By eight o'clock, the narrow main street had become a bustling market. Stalls with striped umbrellas sold glossy red peppers, baskets of warm bread and fish that had been caught an hour earlier.
-> The fragrance of coffee drifted from a tiny café whose blue door was always open. Inside, an elderly man with a white beard was playing chess against himself.
-> Down by the water, a girl in yellow boots was feeding the ducks, laughing each time they splashed.
-q What was over the lake early in the morning? | mist | snow, smoke | Mist hung over the still, grey lake
-q What did the main street become by eight o'clock? | a bustling market | a deserted road, a car park | had become a bustling market
-q When had the fish been caught? | an hour earlier | the day before, last week | fish that had been caught an hour earlier
-q What was the man in the café doing? | playing chess against himself | reading a newspaper, drinking tea | playing chess against himself
-q Which phrase is an expanded noun phrase? | a tiny café whose blue door was always open | Lakeside woke up, the ducks splashed | Adjective + noun + relative clause.
-t The lake was rough and stormy in the morning. | F | It was still and grey.
-t The café's door was usually closed. | F | It was always open.
-t The description uses several senses. | T | sound (slap of waves), smell (coffee), sight (colours).
-o Mist hung over the still, grey lake.
-o The street became a bustling market.
-o A girl in yellow boots fed the ducks.
-s atmosphere | atmosfere, atmospher
-s bustling | busling, bussling
-s deserted | desserted, deserteded
-s fragrance | fragrence, fragance
-s elderly | elderley, eldery
-"""),
+UNIT1_GE7,   # Unit 1 rebuilt on Global English 7 Unit 1 (stage7_u01.py)
 ("Explaining the World", "Explanatory writing", "Explanation texts, cause and effect connectives, the zero conditional and the passive with modal verbs.", """
 L 2.1 | Why do volcanoes erupt? | Read an explanation and use cause-and-effect connectives.
 W magma | hot liquid rock under the Earth's surface | 🌋

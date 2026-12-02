@@ -45,12 +45,13 @@ VOICE = {1: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 2: ("sd9c06~209533299589186"
          11: ("sd9c06~273587280617673", "minimax"), 12: ("sd9c06~253001138888768", "minimax"), 13: ("loY1uopAz31XyhAEhNSa", "elevenlabs"),
          14: ("Nggzl2QAXh3OijoXD116", "elevenlabs"), 15: ("sd9c06~209533299589203", "minimax"), 16: ("Ke48uAiVVsH3M4p3eph9", "elevenlabs"),
          22: ("sd9c06~209533299589203", "minimax"), 23: ("tapn1QwocNXk3viVSowa", "elevenlabs"), 24: ("H8BjWxFjrzNszTO74noq", "elevenlabs"),
-         25: ("sd9c06~253001138888768", "minimax"), 26: ("CqSwFbfWKBt9DQkSW9UV", "elevenlabs")}   # English guides matched to web/media/isles/s22-s26 by pitch and timbre (/tmp/q/vmatch.py): closest timbre among voices of similar pitch (real speech samples): Wally Teen Boy pitch +4, Hop Sparkles for Kids, Mango Myriam, Comet Sweet Girl pitch +1, Bao Belle B
+         25: ("sd9c06~253001138888768", "minimax"), 26: ("CqSwFbfWKBt9DQkSW9UV", "elevenlabs"),
+         27: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 28: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 29: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs")}   # Lower Secondary English: Alice (user choice, 2 Dec)   # English guides matched to web/media/isles/s22-s26 by pitch and timbre (/tmp/q/vmatch.py): closest timbre among voices of similar pitch (real speech samples): Wally Teen Boy pitch +4, Hop Sparkles for Kids, Mango Myriam, Comet Sweet Girl pitch +1, Bao Belle B
 # (VoiceZuno speed, extra slow-down after download): talking pace ~145 wpm S1–2, ~155 S3–4, ~165 S5–6 (pauses not counted)
 SPEED = {1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.8, 1)}
 KEY = lambda stage: CKEY(stage) if ESL(stage) else LV(stage) if SCI(stage) else 10 + stage
 MINIMAX = lambda stage: VOICE[KEY(stage)][1] == "minimax"   # MiniMax pause tag <#s#>, ElevenLabs <break>
-assert len(VOICE) == 17 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
+assert len(VOICE) == 20 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
 
 
 def paragraphs(stage, unit, sec):
@@ -59,7 +60,7 @@ def paragraphs(stage, unit, sec):
         intro = f"You are a shining star! I'm {(EGUIDE if ESL(stage) else SGUIDE if SCI(stage) else GUIDE)[LV(stage)]}. Stage {LV(stage)} {SUBJ(stage)}. Lesson {sec}: {s['title'].replace('×', ' times')}{'' if s['title'][-1] in '?!.' else '.'}"
         outro = f"Well done, shining star! Now practise lesson {sec} on Camday."
     else:
-        intro = f"Welcome to Camday. Stage {stage} Maths. Lesson {sec}: {s['title']}."
+        intro = f"Welcome to Camday. Stage {LV(stage)} {SUBJ(stage)}. Lesson {sec}: {s['title']}{'' if s['title'][-1] in '?!.' else '.'}"
         outro = f"Great work! Now practise lesson {sec} on Camday."
     return [intro] + [st["say"] for sc in scenes for st in sc["steps"]] + [outro]
 
@@ -121,7 +122,7 @@ def timeline(stage, unit, sec):
     def put(i, gap):
         nonlocal t
         pieces.append((t, clips[i])); start = t; t += dur[i] + gap; return start
-    put(0, 0.2); caps = split_caption(paragraphs(stage, unit, sec)[0], 0.6, dur[0]) if LV(stage) <= 6 else []; intro_end = max(4.2, t + 0.3); t = intro_end + 0.3
+    put(0, 0.2); caps = split_caption(paragraphs(stage, unit, sec)[0], 0.6, dur[0]) if LV(stage) <= 6 or ESL(stage) else []; intro_end = max(4.2, t + 0.3); t = intro_end + 0.3
     k, stops, out = 1, {}, []
     for sc in scenes:
         steps = []
@@ -148,7 +149,7 @@ def timeline(stage, unit, sec):
     caps.append([round(outro_start, 2), paragraphs(stage, unit, sec)[-1]])
     spec = dict(stageLabel=f"Stage {LV(stage)} {'Mathematics' if SUBJ(stage) == 'Maths' else SUBJ(stage)}", lessonId=sec, lessonTitle=s["title"], introEnd=intro_end, outroStart=outro_start - 0.3,
                 total=total, scenes=out, guide=CKEY(stage) if LV(stage) <= 6 else None, pointer=LV(stage) <= 6, talk=[[round(t0, 3), loudness(c)] for t0, c in pieces] if LV(stage) <= 6 else [],
-                hello="You are a shining star! ⭐" if LV(stage) <= 6 else None, caps=caps if LV(stage) <= 6 else [], bye="Well done, shining star!" if LV(stage) <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
+                hello="You are a shining star! ⭐" if LV(stage) <= 6 else None, caps=caps if LV(stage) <= 6 or ESL(stage) else [], bye="Well done, shining star!" if LV(stage) <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
     return spec, pieces, caps, stops, s
 
 

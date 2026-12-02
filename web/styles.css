@@ -2324,3 +2324,15 @@ body:has(.isle-sea){overflow-x:hidden}
 .lpic .lpe{display:block;font-size:40px;line-height:1.25;background:#F2F6FC;border-radius:8px;padding:12px 4px;white-space:pre;overflow:hidden}
 .lpic figcaption{font-size:13px;font-weight:700;color:#3A4A5E;margin-top:6px}
 @media (max-width:720px){.lpics,.lpics.n3{grid-template-columns:repeat(2,1fr)}.lpic .lpe{font-size:36px}}
+
+/* ESL Stages 7–9: a plain Secondary course – no XP, levels or reward pop-ups */
+.plain #levelPill, .plain #levelCard, .plain .qxp, .plain .xptoast, .plain .lvtoast { display: none !important; }
+/* Read (ESL 7–9): the text beside the questions on wide screens, stacked on phones */
+.rdgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.rdleft { position: sticky; top: 72px; max-height: calc(100vh - 90px); overflow: auto; }
+.rdtext { padding-left: 1.6em; line-height: 1.65; }
+.rdtext li { margin: 0 0 .8em; padding: 2px 6px; border-radius: 6px; transition: background .3s; }
+.rdtext li::marker { font-weight: 700; color: var(--blue, #1F4E8C); }
+.rdtext li.ev { background: #FFF3C4; box-shadow: inset 3px 0 0 #E0A800; }
+.rdwords { margin: .4em 0; } .rdq { font-weight: 600; } .rdstat { margin: 8px 0 0; font-weight: 600; } .rdev { margin-top: 8px; }
+@media (max-width: 800px) { .rdgrid { grid-template-columns: 1fr; } .rdleft { position: static; max-height: none; } }
