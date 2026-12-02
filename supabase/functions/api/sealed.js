@@ -1,2 +1,2 @@
-import { loadUnits } from 'https://cdn.jsdelivr.net/gh/mrphe996/atomic-checkpoint@d8ccdcc47ff24c16c05192a62301d6b3f5f8c87d/supabase/sealed/loader.js';
-export const UNITS = await loadUnits('https://cdn.jsdelivr.net/gh/mrphe996/atomic-checkpoint@d8ccdcc47ff24c16c05192a62301d6b3f5f8c87d/supabase/sealed/units.enc');
+import { loadUnits } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/fa599b834adc52340e1b88bdd629686b6fa14c19/supabase/sealed/loader.js';
+export const UNITS = await loadUnits('https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/fa599b834adc52340e1b88bdd629686b6fa14c19/supabase/sealed/units.enc');
