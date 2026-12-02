@@ -5,6 +5,7 @@ from stage7_u01 import UNIT as UNIT1_GE7
 from stage7_u02 import UNIT as UNIT2_GE7
 from stage7_u03 import UNIT as UNIT3_GE7
 from stage7_u04 import UNIT as UNIT4_GE7
+from stage7_u05 import UNIT as UNIT5_GE7
 REBUILT = True   # Stage 7 is being rebuilt on Global English 7: lessons without a new video are reading lessons
 
 UNITS = [
@@ -12,87 +13,7 @@ UNIT1_GE7,   # Unit 1 rebuilt on Global English 7 Unit 1 (stage7_u01.py)
 UNIT2_GE7,   # Unit 2 rebuilt on Global English 7 Unit 2 (stage7_u02.py)
 UNIT3_GE7,   # Unit 3 rebuilt on Global English 7 Unit 3 (stage7_u03.py)
 UNIT4_GE7,   # Unit 4 rebuilt on Global English 7 Unit 4 (stage7_u04.py)
-("Drama and Dialogue", "Drama", "Play scripts, writing dialogue, reporting verbs and adverbs, and performing a scene.", """
-L 5.1 | The audition | Read a play script and understand how dialogue shows character.
-W audition | a short performance to get a part in a play | 🎤
-W director | the person who tells the actors what to do | 🎬
-W rehearsal | a practice of a play before the real show | 🔁
-W stage fright | fear of performing in front of people | 😨
-W monologue | a long speech by one character | 🗣️
-W cue | a word or action that tells an actor to start | 👉
-G Reporting verbs | Choose reporting verbs that show how something is said: insisted, admitted, suggested, complained, explained, warned. | ‘I didn't do it,’ he insisted. / ‘I'm a bit nervous,’ she admitted.
-g ‘It wasn't me!’ he ___. (said firmly again and again) | insisted | whispered, suggested | Firmly: insisted.
-g ‘I forgot my lines,’ she ___. (said that something bad was true) | admitted | warned, boasted | Accepting something: admitted.
-g ‘Why don't we practise again?’ Leo ___. | suggested | complained, admitted | An idea: suggested.
-g ‘This room is too cold,’ Mia ___. | complained | suggested, explained | Not happy: complained.
-g ‘Be careful – the stage is wet,’ the director ___. | warned | admitted, boasted | Danger: warned.
-g ‘You press this button to start,’ she ___. | explained | warned, insisted | Giving information: explained.
-g ‘I'm the best actor here,’ he ___. | boasted | admitted, whispered | Talking proudly: boasted.
-T The audition | play script
-> (A school hall. MS ARIA, the director, sits with a clipboard. TOM waits nervously at the side of the stage.)
-> MS ARIA: Next! Tom Riley, please.
-> TOM: (stepping forward slowly) Um… I'm not sure I can do this.
-> MS ARIA: (kindly) Stage fright is normal. Take a deep breath. When you're ready, start your monologue.
-> TOM: (breathes in, then speaks loudly and clearly) ‘I am the captain of this ship, and I will not let it sink!’
-> (Silence. Then MS ARIA puts down her pen.)
-> MS ARIA: Tom, that was the best audition I've heard today. Rehearsals start on Monday.
-> TOM: (amazed, then grinning) Really? Thank you!
-q Where does the scene take place? | a school hall | a ship, a theatre in London | A school hall.
-q How does Tom feel at the start? | nervous | proud, bored | TOM waits nervously
-q What does Ms Aria tell Tom to do? | take a deep breath | go home, read faster | Take a deep breath.
-q What part does Tom perform? | a ship's captain | a director, a pirate cook | I am the captain of this ship
-q How do we know Tom got the part? | Ms Aria says rehearsals start on Monday. | Tom says he is the best., The audience claps. | Rehearsals start on Monday.
-t Ms Aria is unkind to Tom. | F | She speaks kindly.
-t The words in brackets are stage directions. | T | They tell actors where and how.
-t Tom performs a monologue. | T | start your monologue
-o Stage fright is normal.
-o ‘I didn't do it,’ he insisted.
-o Rehearsals start on Monday.
-s audition | audision, awdition
-s rehearsal | rehersal, rehearsel
-s director | directer, direktor
-s monologue | monolog, monologe
-s nervously | nervosly, nervusly
-L 5.2 | Writing dialogue | Punctuate dialogue correctly and use adverbs to show tone.
-W dialogue | a conversation between characters | 💬
-W tone | the feeling in someone's voice | 🎵
-W sarcastic | saying the opposite of what you mean to be unkind or funny | 🙄
-W hesitantly | slowly, because you are not sure | 😶
-W interrupt | start speaking while someone else is speaking | ✋
-W reluctantly | not wanting to do something | 😒
-G Punctuating dialogue | Start a new line for each new speaker. Put punctuation inside the speech marks. If the speech is split, use a comma and a small letter to continue. | ‘I think,’ she said slowly, ‘we should go back.’ / ‘Stop!’ shouted Dad.
-g ‘We should go___’ said Mia. | , | ., ; | A comma before the reporting clause.
-g ‘Where are you___’ asked Sam. | ? | !, . | A question mark inside.
-g ‘I think,’ she said, ‘___ should leave now.’ | we | We, WE | Split speech continues with a small letter.
-g ‘Look out!’ ___ Ben. | yelled | Yelled, yells | No comma after ! .
-g ‘Fine,’ he said ___, ‘I'll do it.’ | reluctantly | reluctant, reluctance | Adverb for tone.
-g ‘Oh, great,’ she said ___. ‘More homework.’ | sarcastically | sarcastic, sarcasm | Adverb for tone.
-g ‘I… I'm not sure,’ he replied ___. | hesitantly | hesitant, hesitate | Adverb for tone.
-T The broken vase | dialogue in a story
-> ‘Who broke the vase?’ asked Mum, staring at the pieces on the floor.
-> ‘It wasn't me,’ said Jamal quickly.
-> ‘It wasn't me either,’ said his sister Hana. Then she added sarcastically, ‘Maybe the cat learned to play football.’
-> Jamal looked at the ball under the sofa. ‘Well,’ he began hesitantly, ‘I might have been practising my kicks… a little bit.’
-> ‘In the living room?’ Mum interrupted.
-> ‘Only once,’ Jamal said, reluctantly. ‘I'm sorry. I'll buy you a new one with my pocket money.’
-> Mum sighed, but a small smile appeared on her face. ‘Next time,’ she said, ‘practise in the garden.’
-q What was broken? | a vase | a window, a plate | Who broke the vase?
-q What does Hana suggest sarcastically? | The cat learned to play football. | Mum broke it., A burglar broke it. | Maybe the cat learned to play football.
-q What did Jamal see under the sofa? | the ball | the cat, the vase | Jamal looked at the ball under the sofa.
-q How will Jamal pay for a new vase? | with his pocket money | with Hana's money, by selling his ball | I'll buy you a new one with my pocket money.
-q How does Mum react at the end? | She sighs but smiles. | She shouts angrily., She cries. | Mum sighed, but a small smile appeared
-t Jamal admitted it straight away. | F | First he said it wasn't him.
-t Mum interrupted Jamal. | T | Mum interrupted.
-t Mum tells Jamal to practise in the garden. | T | practise in the garden
-o ‘I think,’ she said, ‘we should go.’
-o ‘Fine,’ he said reluctantly.
-o Mum interrupted him.
-s dialogue | dialog, diologue
-s hesitantly | hesitently, hesitantley
-s reluctantly | reluctently, reluctantley
-s sarcastically | sarcasticly, sarcasticaly
-s interrupted | interupted, interruped
-"""),
+UNIT5_GE7,   # Unit 5 rebuilt on Global English 7 Unit 5 (stage7_u05.py)
 ("Media and Advertising", "Media literacy", "How adverts work, target audience, comparatives and superlatives in adverts, and analysing an advert.", """
 L 6.1 | Who is it for? | Identify target audience and purpose in an advert.
 W target audience | the group of people an advert is made for | 🎯
