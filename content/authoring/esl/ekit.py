@@ -204,10 +204,12 @@ class EUnit(YUnit):
         s_pool, s_res = L["s"][:-1], L["s"][-1:]
         pics = st <= 5
         # two pause questions for the video (never reused anywhere else)
+        own = getattr(bank(st), "STOPS", {}).get(L["id"]) if bank(st) else None   # Stage 7+: seven pause questions written for the video
+        for q in own or []: s.check(dict(q))
         w0 = L["W"][0]; ws = L["W"][1:3]
-        s.check(PIC(f"Which word means “{w0[1]}”?", w0[0], [(x[0], f"“{x[0]}” means {x[1]}.") for x in ws], pics={x[0]: x[2] for x in [w0] + ws} if pics else None, o=o, reason=f"“{w0[0]}” means {w0[1]}."))
+        if not own: s.check(PIC(f"Which word means “{w0[1]}”?", w0[0], [(x[0], f"“{x[0]}” means {x[1]}.") for x in ws], pics={x[0]: x[2] for x in [w0] + ws} if pics else None, o=o, reason=f"“{w0[0]}” means {w0[1]}."))
         q, right, wr, why = q_pool[0]
-        s.check(MC(f"{q}", right, [(w, why or "Listen to the text again.") for w in wr], o=o, reason=why))
+        if not own: s.check(MC(f"{q}", right, [(w, why or "Listen to the text again.") for w in wr], o=o, reason=why))
         q_pool = q_pool[1:]
         T = [tpl_mean(L, o, pics), tpl_match(L, o), tpl_gram(g_pool, o), tpl_read(L, q_pool, o), tpl_spell(s_pool, o)]
         deep = [tpl_tf(L, t_pool, o), tpl_order(L["o"], o), tpl_who(L, o), tpl_gram(g_pool, o, d="H")]
@@ -264,7 +266,7 @@ class EUnit(YUnit):
                                {"k": "idea", "t": L["T"]["title"], "p": L["paras"]}]
                 if L["A"]: x["lesson"].append({"k": "tip", "t": "Listening", "p": [f"In Practice you will listen to “{L['A']['title']}”. {L['A']['set']} Listen first: the words appear after you answer."]})
                 if L["P"]: x["lesson"].append({"k": "tip", "t": "Your writing", "p": [L["P"]["task"], f"Reader: {L['P']['reader']}. Purpose: {L['P']['purpose']}."]})
-                for i, stp in enumerate(x["stops"]): stp["t"] = i + 1; stp["after"] = (0, 2)[i]
+                for i, stp in enumerate(x["stops"]): stp["t"] = i + 1; stp["after"] = (0, 2)[min(i, 1)]
             rd = bk and getattr(bk, "READ", {}).get(s.L["id"])
             if rd:   # Read: before → first reading → close reading with evidence → language in the text → read to write (bankN.READ)
                 n = iter(range(1, 99)); fq = lambda q: finish(dict(q), f"{self.pre}s{s.n}e{next(n):02d}")

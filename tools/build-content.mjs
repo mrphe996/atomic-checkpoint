@@ -111,7 +111,7 @@ export function validate(c) {
     } else if (c.unit && c.unit.esl) {
       // ESL: a lesson video with two pause questions, a word bank, grammar, reading and spelling questions
       if (!s.vocab || s.vocab.length < 6) errs.push(`section ${s.id}: ESL lesson needs a word bank (6+ words)`);
-      if ((s.stops || []).length !== 2) errs.push(`section ${s.id}: ESL lesson video needs 2 pause questions`);
+      if (![2, 7].includes((s.stops || []).length)) errs.push(`section ${s.id}: ESL lesson video needs 2 pause questions (7 in rebuilt Stage 7–9 units)`);
       if (!s.video || !s.video.src) warn.push(`section ${s.id}: no lesson video yet`);
       if (![...s.req, ...s.prac].some(q => q.ctx)) errs.push(`section ${s.id}: ESL needs reading questions on the lesson text`);
       if ((c.unit.stage - 20) <= 3) [...s.req, ...s.prac, ...s.adv, ...(s.more || [])].filter(q => !['mcq', 'multi', 'grid', 'match', 'order'].includes(q.type)).forEach(q => errs.push(`section ${s.id} ${q.id}: ESL Stages 2–3 are tap-only`));

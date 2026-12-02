@@ -34,6 +34,10 @@ with sync_playwright() as p:
         ok(not pg.is_visible('#levelPill') and pg.evaluate("document.body.classList.contains('plain')"), f'N1 {name}: no XP or level pill on Stage 7 English')
         ok(pg.query_selector('.isle, .islands, #islands') is None and pg.evaluate("!(window.Islands && Islands.world(Core.STAGE))"), f'N2 {name}: the unit page is the Secondary course, not an island map')
         ok(pg.evaluate("Core.unitOpen(Core.UNIT) && Core.C.sections.every(s => !Core.secLock(Core.cur(), s)) && !Core.missingForTest(Core.cur()).length"), f'N3 {name}: every lesson and the Unit Test are open (no unlock steps)')
+        cov = pg.evaluate("Core.C.sections.map(s => [s.id, !!s.lv, !!s.rd, s.stops.length, s.lv ? Object.keys(s.lv.times).length : 0])")
+        ok(all(c[1] and c[2] and c[3] >= 7 and c[4] == c[3] for c in cov), f'C1 {name}: every lesson has a video (Watch), a Read section and at least 7 pause questions in the video {cov}')
+        nav = pg.evaluate("[...document.querySelectorAll('.secnav')].map(x => x.textContent).join(' ')")
+        ok(nav.count('Watch') >= 8 and nav.count('Read the text') >= 8, f'C2 {name}: the course menu shows Watch and Read the text for every lesson')
         # --- Alice grammar video: plays with English captions; the mid-video question stops it
         reload(pg); pg.evaluate("location.hash='v-1-2'"); pg.wait_for_timeout(2000)
         vi = pg.evaluate("(() => { const v = document.querySelector('video'); const s = Core.sec('1.2'); return [v && v.currentSrc || v && v.src || '', (s.lv.captions || []).length, Math.round(s.lv.dur), s.stops.map(x => s.lv.times[x.id])]; })()")

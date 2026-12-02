@@ -1,483 +1,575 @@
 1
-00:00:00,600 --> 00:00:01,910
+00:00:00,600 --> 00:00:01,930
 Welcome to Camday.
 
 2
-00:00:01,960 --> 00:00:03,110
+00:00:01,980 --> 00:00:03,160
 Stage 7 English.
 
 3
-00:00:03,160 --> 00:00:06,320
+00:00:03,210 --> 00:00:06,410
 Lesson 1.6: You and your school.
 
 4
-00:00:06,370 --> 00:00:09,540
+00:00:06,460 --> 00:00:09,600
 Anh: My first term has gone really well.
 
 5
-00:00:09,590 --> 00:00:13,900
+00:00:09,650 --> 00:00:13,930
 I've joined the drama club and I've made lots of friends.
 
 6
-00:00:13,950 --> 00:00:17,850
+00:00:13,980 --> 00:00:17,860
 On my first day I got lost, and I was late for maths!
 
 7
-00:00:17,900 --> 00:00:20,760
+00:00:17,910 --> 00:00:20,700
 So far, I haven't had any bad marks.
 
 8
-00:00:20,810 --> 00:00:22,670
+00:00:20,750 --> 00:00:22,650
 Two tenses are in this text.
 
 9
-00:00:22,720 --> 00:00:28,610
+00:00:22,700 --> 00:00:28,650
 Which actions have a finished time?
 
 10
-00:00:28,660 --> 00:00:32,840
+00:00:28,700 --> 00:00:32,910
 Got lost and was late happened on my first day, a finished time.
 
 11
-00:00:32,890 --> 00:00:36,040
+00:00:32,960 --> 00:00:36,110
 The others are about the term up to now.
 
 12
-00:00:36,090 --> 00:00:44,220
-We use the present perfect for experiences and actions in a time that isn't finished, like this term, so far, ever or yet.
+00:00:36,160 --> 00:00:39,590
+Pause the video and answer.
 
 13
-00:00:44,270 --> 00:00:47,650
-We use the past simple for a finished time.
+00:00:39,640 --> 00:00:41,410
+The answer is: She got lost.
 
 14
-00:00:47,700 --> 00:00:53,120
-Present perfect words: this term, so far, ever, never, yet, already, just.
+00:00:41,460 --> 00:00:43,720
+On my first day I got lost.
 
 15
-00:00:53,170 --> 00:00:58,800
-Past simple words: yesterday, last week, on my first day, in September, ago.
+00:00:43,770 --> 00:00:46,550
+Term: one of the parts of the school year.
 
 16
-00:00:58,850 --> 00:01:01,210
-On my first day is a finished moment.
+00:00:46,600 --> 00:00:51,620
+Subject: something you study at school, such as science or history.
 
 17
-00:01:01,260 --> 00:01:05,940
-It's a point on the line, so we use the past simple: I got lost.
+00:00:51,670 --> 00:00:54,030
+Lab: a room for science experiments.
 
 18
-00:01:05,990 --> 00:01:08,360
-This term goes all the way up to now.
+00:00:54,080 --> 00:00:58,260
+Mark: a number or letter a teacher gives for your work.
 
 19
-00:01:08,410 --> 00:01:13,880
-It isn't finished, so we use the present perfect: I've made lots of friends.
+00:00:58,310 --> 00:01:03,220
+After-school activity: a club or sport you do when lessons have finished.
 
 20
-00:01:13,930 --> 00:01:18,170
-Present perfect: have or has, plus the past participle.
+00:01:03,270 --> 00:01:06,890
+Headteacher: the person in charge of a school.
 
 21
-00:01:18,220 --> 00:01:22,360
-Regular past participles end in e d: joined, enjoyed.
+00:01:06,940 --> 00:01:08,120
+So far: until now.
 
 22
-00:01:22,410 --> 00:01:24,960
-Irregular ones you learn: do, did, done.
+00:01:08,170 --> 00:01:12,280
+Get into trouble: do something wrong and be told off.
 
 23
-00:01:25,010 --> 00:01:25,930
-Go, went, gone.
+00:01:12,330 --> 00:01:15,510
+Pause the video and answer.
 
 24
-00:01:25,980 --> 00:01:27,450
-See, saw, seen.
+00:01:15,560 --> 00:01:16,910
+The answer is: so far.
 
 25
-00:01:27,500 --> 00:01:29,590
-Negatives use haven't or hasn't.
+00:01:16,960 --> 00:01:18,930
+So far means until now.
 
 26
-00:01:29,640 --> 00:01:33,010
-Questions start with have or has: Have you seen it?
+00:01:18,980 --> 00:01:27,110
+We use the present perfect for experiences and actions in a time that isn't finished, like this term, so far, ever or yet.
 
 27
-00:01:33,060 --> 00:01:34,690
-Has she finished?
+00:01:27,160 --> 00:01:30,540
+We use the past simple for a finished time.
 
 28
-00:01:34,740 --> 00:01:35,420
-Example 1.
+00:01:30,590 --> 00:01:35,990
+Present perfect words: this term, so far, ever, never, yet, already, just.
 
 29
-00:01:35,470 --> 00:01:38,120
-We blank too much homework this term.
+00:01:36,040 --> 00:01:41,690
+Past simple words: yesterday, last week, on my first day, in September, ago.
 
 30
-00:01:38,170 --> 00:01:38,850
-Use: have.
+00:01:41,740 --> 00:01:44,090
+On my first day is a finished moment.
 
 31
-00:01:38,900 --> 00:01:44,270
-Think first.
+00:01:44,140 --> 00:01:48,800
+It's a point on the line, so we use the past simple: I got lost.
 
 32
-00:01:44,320 --> 00:01:46,940
-We have had too much homework this term.
+00:01:48,850 --> 00:01:51,200
+This term goes all the way up to now.
 
 33
-00:01:46,990 --> 00:01:51,500
-This term isn't finished, so present perfect: have plus had.
+00:01:51,250 --> 00:01:56,690
+It isn't finished, so we use the present perfect: I've made lots of friends.
 
 34
-00:01:51,550 --> 00:01:57,260
-We had too much homework last term, then the time is finished, so past simple.
+00:01:56,740 --> 00:02:00,130
+Pause the video and answer.
 
 35
-00:01:57,310 --> 00:01:58,000
-Example 2.
+00:02:00,180 --> 00:02:03,900
+The answer is: a time that isn't finished, like this term.
 
 36
-00:01:58,050 --> 00:02:00,430
-I blank a presentation last week.
+00:02:03,950 --> 00:02:07,040
+Up to now: this term, so far, ever, yet.
 
 37
-00:02:00,480 --> 00:02:01,170
-Use: give.
+00:02:07,090 --> 00:02:11,400
+Present perfect: have or has, plus the past participle.
 
 38
-00:02:01,220 --> 00:02:06,610
-Think first.
+00:02:11,450 --> 00:02:15,640
+Regular past participles end in e d: joined, enjoyed.
 
 39
-00:02:06,660 --> 00:02:08,810
-I gave a presentation last week.
+00:02:15,690 --> 00:02:18,260
+Irregular ones you learn: do, did, done.
 
 40
-00:02:08,860 --> 00:02:12,100
-Last week is finished: past simple gave.
+00:02:18,310 --> 00:02:19,240
+Go, went, gone.
 
 41
-00:02:12,150 --> 00:02:18,410
-I have given a presentation last week is wrong: we can't use the present perfect with a finished time.
+00:02:19,290 --> 00:02:20,770
+See, saw, seen.
 
 42
-00:02:18,460 --> 00:02:19,130
-Example 3.
+00:02:20,820 --> 00:02:22,940
+Negatives use haven't or hasn't.
 
 43
-00:02:19,180 --> 00:02:22,220
-My friend blank in trouble twice this term.
+00:02:22,990 --> 00:02:26,390
+Questions start with have or has: Have you seen it?
 
 44
-00:02:22,270 --> 00:02:22,800
-Use: be.
+00:02:26,440 --> 00:02:28,100
+Has she finished?
 
 45
-00:02:22,850 --> 00:02:28,210
-Think first.
+00:02:28,150 --> 00:02:31,580
+Pause the video and answer.
 
 46
-00:02:28,260 --> 00:02:31,250
-My friend has been in trouble twice this term.
+00:02:31,630 --> 00:02:32,820
+The answer is: done.
 
 47
-00:02:31,300 --> 00:02:36,100
-My friend is he or she, so has, and the participle of be is been.
+00:02:32,870 --> 00:02:34,240
+Do, did, done.
 
 48
-00:02:36,150 --> 00:02:36,820
-Example 4.
+00:02:34,290 --> 00:02:34,980
+Example 1.
 
 49
-00:02:36,870 --> 00:02:38,630
-We blank any matches yet.
+00:02:35,030 --> 00:02:37,690
+We blank too much homework this term.
 
 50
-00:02:38,680 --> 00:02:39,640
-Use: not play.
+00:02:37,740 --> 00:02:38,430
+Use: have.
 
 51
-00:02:39,690 --> 00:02:45,060
+00:02:38,480 --> 00:02:43,860
 Think first.
 
 52
-00:02:45,110 --> 00:02:47,380
-We haven't played any matches yet.
+00:02:43,910 --> 00:02:46,560
+We have had too much homework this term.
 
 53
-00:02:47,430 --> 00:02:52,710
-Yet goes with the present perfect, usually in negatives and questions.
+00:02:46,610 --> 00:02:51,160
+This term isn't finished, so present perfect: have plus had.
 
 54
-00:02:52,760 --> 00:02:53,540
-Quick check.
+00:02:51,210 --> 00:02:56,950
+We had too much homework last term, then the time is finished, so past simple.
 
 55
-00:02:53,590 --> 00:02:56,810
-Pause the video and choose.
+00:02:57,000 --> 00:02:57,680
+Example 2.
 
 56
-00:02:56,860 --> 00:02:59,140
-The answer is: term.
+00:02:57,730 --> 00:03:00,070
+I blank a presentation last week.
 
 57
-00:02:59,190 --> 00:02:59,880
-Example 5.
+00:03:00,120 --> 00:03:00,790
+Use: give.
 
 58
-00:02:59,930 --> 00:03:02,600
-Blank you ever seen a hongi greeting?
+00:03:00,840 --> 00:03:06,210
+Think first.
 
 59
-00:03:02,650 --> 00:03:08,040
-Think first.
+00:03:06,260 --> 00:03:08,350
+I gave a presentation last week.
 
 60
-00:03:08,090 --> 00:03:10,450
-Have you ever seen a hongi greeting?
+00:03:08,400 --> 00:03:11,570
+Last week is finished: past simple gave.
 
 61
-00:03:10,500 --> 00:03:16,820
-Ever means at any time up to now, so we use the present perfect: Have you ever seen it?
+00:03:11,620 --> 00:03:19,020
+I have given a presentation last week is wrong: we can't use the present perfect with a finished time.
 
 62
-00:03:16,870 --> 00:03:19,230
-Did you see the hongi at the museum?
+00:03:19,070 --> 00:03:19,750
+Example 3.
 
 63
-00:03:19,280 --> 00:03:21,780
-Asks about one finished visit.
+00:03:19,800 --> 00:03:22,870
+My friend blank in trouble twice this term.
 
 64
-00:03:21,830 --> 00:03:22,510
-Example 6.
-
-65
-00:03:22,560 --> 00:03:24,630
-In September I blank nervous.
-
-66
-00:03:24,680 --> 00:03:25,220
+00:03:22,920 --> 00:03:23,450
 Use: be.
 
-67
-00:03:25,270 --> 00:03:30,650
+65
+00:03:23,500 --> 00:03:28,870
 Think first.
+
+66
+00:03:28,920 --> 00:03:31,920
+My friend has been in trouble twice this term.
+
+67
+00:03:31,970 --> 00:03:36,780
+My friend is he or she, so has, and the participle of be is been.
 
 68
-00:03:30,700 --> 00:03:32,510
-In September I was nervous.
+00:03:36,830 --> 00:03:37,490
+Example 4.
 
 69
-00:03:32,560 --> 00:03:35,270
-In September is a finished time.
+00:03:37,540 --> 00:03:39,280
+We blank any matches yet.
 
 70
-00:03:35,320 --> 00:03:35,980
-Example 7.
+00:03:39,330 --> 00:03:40,270
+Use: not play.
 
 71
-00:03:36,030 --> 00:03:38,390
-She blank to the lab twice so far.
+00:03:40,320 --> 00:03:45,680
+Think first.
 
 72
-00:03:38,440 --> 00:03:38,950
-Use: go.
+00:03:45,730 --> 00:03:48,030
+We haven't played any matches yet.
 
 73
-00:03:39,000 --> 00:03:44,350
-Think first.
+00:03:48,080 --> 00:03:53,420
+Yet goes with the present perfect, usually in negatives and questions.
 
 74
-00:03:44,400 --> 00:03:46,810
-She has been to the lab twice so far.
+00:03:53,470 --> 00:03:56,770
+Pause the video and answer.
 
 75
-00:03:46,860 --> 00:03:49,320
-Has been means she went and came back.
+00:03:56,820 --> 00:03:58,120
+The answer is: gave.
 
 76
-00:03:49,370 --> 00:03:52,460
-Has gone would mean she is still there.
+00:03:58,170 --> 00:04:00,820
+Last week means a finished time.
 
 77
-00:03:52,510 --> 00:03:56,060
-She has gone to the lab means she is there now.
+00:04:00,870 --> 00:04:01,550
+Example 5.
 
 78
-00:03:56,110 --> 00:03:56,780
-Example 8.
+00:04:01,600 --> 00:04:04,230
+Blank you ever seen a hongi greeting?
 
 79
-00:03:56,830 --> 00:03:59,550
-They blank three experiments this term.
-
-80
-00:03:59,600 --> 00:04:00,120
-Use: do.
-
-81
-00:04:00,170 --> 00:04:05,520
+00:04:04,280 --> 00:04:09,650
 Think first.
 
+80
+00:04:09,700 --> 00:04:12,050
+Have you ever seen a hongi greeting?
+
+81
+00:04:12,100 --> 00:04:18,400
+Ever means at any time up to now, so we use the present perfect: Have you ever seen it?
+
 82
-00:04:05,570 --> 00:04:08,480
-They have done three experiments this term.
+00:04:18,450 --> 00:04:20,820
+Did you see the hongi at the museum?
 
 83
-00:04:08,530 --> 00:04:09,450
-Do, did, done.
+00:04:20,870 --> 00:04:23,380
+Asks about one finished visit.
 
 84
-00:04:09,500 --> 00:04:10,680
-Have done.
+00:04:23,430 --> 00:04:24,130
+Example 6.
 
 85
-00:04:10,730 --> 00:04:12,580
-Look at these two sentences.
+00:04:24,180 --> 00:04:26,280
+In September I blank nervous.
 
 86
-00:04:12,630 --> 00:04:14,960
-I joined the chess club in October.
+00:04:26,330 --> 00:04:26,880
+Use: be.
 
 87
-00:04:15,010 --> 00:04:17,690
-And: I've joined the chess club.
+00:04:26,930 --> 00:04:32,320
+Think first.
 
 88
-00:04:17,740 --> 00:04:18,630
-Both are true.
+00:04:32,370 --> 00:04:33,980
+In September I was nervous.
 
 89
-00:04:18,680 --> 00:04:20,870
-What does each sentence focus on?
+00:04:34,030 --> 00:04:36,490
+In September is a finished time.
 
 90
-00:04:20,920 --> 00:04:30,060
-Pause and explain it in your own words.
+00:04:36,540 --> 00:04:37,220
+Example 7.
 
 91
-00:04:30,110 --> 00:04:32,890
-A tells you when: October, a finished time.
+00:04:37,270 --> 00:04:39,680
+She blank to the lab twice so far.
 
 92
-00:04:32,940 --> 00:04:35,460
-B tells you the news now: I'm a member.
+00:04:39,730 --> 00:04:40,250
+Use: go.
 
 93
-00:04:35,510 --> 00:04:37,130
-No time is given.
+00:04:40,300 --> 00:04:45,670
+Think first.
 
 94
-00:04:37,180 --> 00:04:39,040
-Look at these two sentences.
+00:04:45,720 --> 00:04:48,160
+She has been to the lab twice so far.
 
 95
-00:04:39,090 --> 00:04:40,620
-Did you enjoy the trip?
+00:04:48,210 --> 00:04:50,710
+Has been means she went and came back.
 
 96
-00:04:40,670 --> 00:04:43,360
-And: Have you enjoyed this term?
+00:04:50,760 --> 00:04:53,870
+Has gone would mean she is still there.
 
 97
-00:04:43,410 --> 00:04:46,600
-Why does one question use did and the other have?
+00:04:53,920 --> 00:04:57,480
+She has gone to the lab means she is there now.
 
 98
-00:04:46,650 --> 00:04:55,740
-Pause and explain it in your own words.
+00:04:57,530 --> 00:04:58,200
+Example 8.
 
 99
-00:04:55,790 --> 00:04:57,100
-The trip is finished.
+00:04:58,250 --> 00:05:01,020
+They blank three experiments this term.
 
 100
-00:04:57,150 --> 00:05:01,880
-This term isn't finished yet, so we ask with the present perfect.
+00:05:01,070 --> 00:05:01,600
+Use: do.
 
 101
-00:05:01,930 --> 00:05:05,700
-A student wrote: I have lost my timetable on my first day.
+00:05:01,650 --> 00:05:07,010
+Think first.
 
 102
-00:05:05,750 --> 00:05:16,030
-Pause the video and fix it.
+00:05:07,060 --> 00:05:09,980
+They have done three experiments this term.
 
 103
-00:05:16,080 --> 00:05:19,060
-Find the time words: on my first day.
+00:05:10,030 --> 00:05:10,950
+Do, did, done.
 
 104
-00:05:19,110 --> 00:05:21,370
-That time is finished.
+00:05:11,000 --> 00:05:12,190
+Have done.
 
 105
-00:05:21,420 --> 00:05:25,930
-So use the past simple, not have plus the participle: lost.
+00:05:12,240 --> 00:05:15,580
+Pause the video and answer.
 
 106
-00:05:25,980 --> 00:05:30,750
-So the correct sentence is: I lost my timetable on my first day.
+00:05:15,630 --> 00:05:17,210
+The answer is: has been.
 
 107
-00:05:30,800 --> 00:05:31,450
-Your turn.
+00:05:17,260 --> 00:05:20,080
+Has been means went and came back.
 
 108
-00:05:31,500 --> 00:05:34,730
-Pause the video and choose.
+00:05:20,130 --> 00:05:21,950
+Look at these two sentences.
 
 109
-00:05:34,780 --> 00:05:37,440
-The answer is: the robotics club.
+00:05:22,000 --> 00:05:24,280
+I joined the chess club in October.
 
 110
-00:05:37,490 --> 00:05:40,350
-Which subjects have you enjoyed this term?
+00:05:24,330 --> 00:05:26,960
+And: I've joined the chess club.
 
 111
-00:05:40,400 --> 00:05:42,970
-I've enjoyed science the most.
+00:05:27,010 --> 00:05:27,910
+Both are true.
 
 112
-00:05:43,020 --> 00:05:45,120
-What have you done after school?
+00:05:27,960 --> 00:05:30,130
+What does each sentence focus on?
 
 113
-00:05:45,170 --> 00:05:47,420
-I've joined the jazz band.
+00:05:30,180 --> 00:05:39,310
+Pause and explain it in your own words.
 
 114
-00:05:47,470 --> 00:05:49,150
-Have you been in trouble?
+00:05:39,360 --> 00:05:42,140
+A tells you when: October, a finished time.
 
 115
-00:05:49,200 --> 00:05:52,480
-Yes, last Friday I was ten minutes late!
+00:05:42,190 --> 00:05:44,700
+B tells you the news now: I'm a member.
 
 116
-00:05:52,530 --> 00:05:56,840
-Now answer three survey questions about your own term.
+00:05:44,750 --> 00:05:46,370
+No time is given.
 
 117
-00:05:56,890 --> 00:06:03,240
-Up to now, with no finished time: present perfect, have or has plus the past participle.
+00:05:46,420 --> 00:05:48,280
+Look at these two sentences.
 
 118
-00:06:03,290 --> 00:06:05,780
-A finished time: past simple.
+00:05:48,330 --> 00:05:49,840
+Did you enjoy the trip?
 
 119
-00:06:05,830 --> 00:06:09,240
-Check the time words first, then choose the tense.
+00:05:49,890 --> 00:05:52,560
+And: Have you enjoyed this term?
 
 120
-00:06:09,290 --> 00:06:11,100
-Now go to Practice.
+00:05:52,610 --> 00:05:55,830
+Why does one question use did and the other have?
 
 121
-00:06:11,150 --> 00:06:16,270
+00:05:55,880 --> 00:06:04,990
+Pause and explain it in your own words.
+
+122
+00:06:05,040 --> 00:06:06,400
+The trip is finished.
+
+123
+00:06:06,450 --> 00:06:11,320
+This term isn't finished yet, so we ask with the present perfect.
+
+124
+00:06:11,370 --> 00:06:14,520
+A student wrote: I have lost my timetable on my first day.
+
+125
+00:06:14,570 --> 00:06:24,560
+Pause the video and fix it.
+
+126
+00:06:24,610 --> 00:06:27,530
+Find the time words: on my first day.
+
+127
+00:06:27,580 --> 00:06:29,980
+That time is finished.
+
+128
+00:06:30,030 --> 00:06:34,550
+So use the past simple, not have plus the participle: lost.
+
+129
+00:06:34,600 --> 00:06:39,340
+So the correct sentence is: I lost my timetable on my first day.
+
+130
+00:06:39,390 --> 00:06:42,770
+Pause the video and answer.
+
+131
+00:06:42,820 --> 00:06:46,120
+The answer is: I lost my timetable on my first day.
+
+132
+00:06:46,170 --> 00:06:49,750
+On my first day means finished, so past simple.
+
+133
+00:06:49,800 --> 00:06:52,650
+Which subjects have you enjoyed this term?
+
+134
+00:06:52,700 --> 00:06:55,270
+I've enjoyed science the most.
+
+135
+00:06:55,320 --> 00:06:57,440
+What have you done after school?
+
+136
+00:06:57,490 --> 00:06:59,760
+I've joined the jazz band.
+
+137
+00:06:59,810 --> 00:07:01,420
+Have you been in trouble?
+
+138
+00:07:01,470 --> 00:07:04,640
+Yes, last Friday I was ten minutes late!
+
+139
+00:07:04,690 --> 00:07:09,010
+Now answer three survey questions about your own term.
+
+140
+00:07:09,060 --> 00:07:15,430
+Up to now, with no finished time: present perfect, have or has plus the past participle.
+
+141
+00:07:15,480 --> 00:07:17,940
+A finished time: past simple.
+
+142
+00:07:17,990 --> 00:07:21,360
+Check the time words first, then choose the tense.
+
+143
+00:07:21,410 --> 00:07:23,210
+Now go to Practice.
+
+144
+00:07:23,260 --> 00:07:28,430
 Great work! Now practise lesson 1.6 on Camday.

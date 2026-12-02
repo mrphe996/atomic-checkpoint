@@ -1,503 +1,595 @@
 1
-00:00:00,600 --> 00:00:01,000
+00:00:00,600 --> 00:00:01,990
 Welcome to Camday.
 
 2
-00:00:02,050 --> 00:00:03,290
+00:00:02,040 --> 00:00:03,260
 Stage 7 English.
 
 3
-00:00:03,340 --> 00:00:06,270
+00:00:03,310 --> 00:00:06,220
 Lesson 1.5: Family history.
 
 4
-00:00:06,320 --> 00:00:09,680
+00:00:06,270 --> 00:00:09,710
 Lan has a grandmother who kept old letters.
 
 5
-00:00:09,730 --> 00:00:14,360
+00:00:09,760 --> 00:00:13,450
 One letter mentioned a village where the family once lived.
 
 6
-00:00:14,410 --> 00:00:18,730
+00:00:13,500 --> 00:00:17,830
 In the village, Lan met an old man whose family knew hers.
 
 7
-00:00:18,780 --> 00:00:22,730
+00:00:17,880 --> 00:00:21,900
 He showed her a photo which was a hundred years old.
 
 8
-00:00:22,780 --> 00:00:24,470
+00:00:21,950 --> 00:00:23,560
 Look at the words in bold.
 
 9
-00:00:24,520 --> 00:00:30,220
+00:00:23,610 --> 00:00:29,210
 What do they do in each sentence?
 
 10
-00:00:30,270 --> 00:00:37,120
+00:00:29,260 --> 00:00:36,040
 Each one adds information about a noun just before it, and joins two ideas into one sentence.
 
 11
-00:00:37,170 --> 00:00:44,340
-A relative clause tells us which person, thing or place we mean, or gives more information about it.
+00:00:36,090 --> 00:00:39,430
+Pause the video and answer.
 
 12
-00:00:44,390 --> 00:00:45,570
-Who is for people.
+00:00:39,480 --> 00:00:41,260
+The answer is: old letters.
 
 13
-00:00:45,620 --> 00:00:46,930
-Which is for things.
+00:00:41,310 --> 00:00:44,740
+Lan has a grandmother who kept old letters.
 
 14
-00:00:46,980 --> 00:00:49,730
-That can be for people or things.
+00:00:44,790 --> 00:00:48,380
+Trace: find out where something or someone came from.
 
 15
-00:00:49,780 --> 00:00:52,300
-Whose replaces his, her, its or their.
+00:00:48,430 --> 00:00:54,430
+DNA: the material in our cells that carries information we get from our parents.
 
 16
-00:00:52,350 --> 00:00:54,200
-Where is for places.
+00:00:54,480 --> 00:00:58,080
+Descended from: related to someone who lived long ago.
 
 17
-00:00:54,250 --> 00:00:55,880
-Start with two sentences.
+00:00:58,130 --> 00:01:03,490
+Continent: one of the seven large areas of land, such as Asia or Africa.
 
 18
-00:00:55,930 --> 00:00:57,020
-I've got an aunt.
+00:01:03,540 --> 00:01:05,990
+Settle: start to live in a new place.
 
 19
-00:00:57,070 --> 00:00:58,780
-She lives in Lima.
+00:01:06,040 --> 00:01:10,870
+Journey: travelling from one place to another, often a long way.
 
 20
-00:00:58,830 --> 00:01:01,190
-The relative pronoun replaces she.
+00:01:10,920 --> 00:01:14,210
+Discover: find out something for the first time.
 
 21
-00:01:01,240 --> 00:01:02,880
-Don't keep both.
+00:01:14,260 --> 00:01:18,230
+Record: a written document that keeps information.
 
 22
-00:01:02,930 --> 00:01:04,940
-For a thing: We found a photo.
+00:01:18,280 --> 00:01:21,620
+Pause the video and answer.
 
 23
-00:01:04,990 --> 00:01:07,690
-It showed my great-grandparents.
-
-24
-00:01:07,740 --> 00:01:09,580
-For possession: I met a man.
-
-25
-00:01:09,630 --> 00:01:11,550
-His family knew mine.
-
-26
-00:01:11,600 --> 00:01:15,590
-For a place with a new subject after it: This is the village.
-
-27
-00:01:15,640 --> 00:01:17,930
-My parents were born there.
-
-28
-00:01:17,980 --> 00:01:18,640
-Example 1.
-
-29
-00:01:18,690 --> 00:01:21,290
-I've got an aunt blank lives in Lima.
-
-30
-00:01:21,340 --> 00:01:26,700
-Think first.
-
-31
-00:01:26,750 --> 00:01:28,920
-I've got an aunt who lives in Lima.
-
-32
-00:01:28,970 --> 00:01:31,820
-An aunt is a person, so who, or that.
-
-33
-00:01:31,870 --> 00:01:35,850
-Which lives in Lima would treat your aunt as a thing.
-
-34
-00:01:35,900 --> 00:01:36,580
-Example 2.
-
-35
-00:01:36,630 --> 00:01:40,150
-This is the map blank shows the family's journey.
-
-36
-00:01:40,200 --> 00:01:45,580
-Think first.
-
-37
-00:01:45,630 --> 00:01:48,850
-This is the map which shows the family's journey.
-
-38
-00:01:48,900 --> 00:01:51,610
-A map is a thing: which, or that.
-
-39
-00:01:51,660 --> 00:01:56,740
-This is the map who shows the journey is wrong: a map is not a person.
-
-40
-00:01:56,790 --> 00:01:57,470
-Example 3.
-
-41
-00:01:57,520 --> 00:02:00,660
-He's the boy blank grandfather was a sailor.
-
-42
-00:02:00,710 --> 00:02:06,080
-Think first.
-
-43
-00:02:06,130 --> 00:02:09,200
-He's the boy whose grandfather was a sailor.
-
-44
-00:02:09,250 --> 00:02:12,720
-His grandfather becomes whose grandfather.
-
-45
-00:02:12,770 --> 00:02:15,560
-Who's sounds the same, but it means who is.
-
-46
-00:02:15,610 --> 00:02:19,220
-He's the boy who is grandfather makes no sense.
-
-47
-00:02:19,270 --> 00:02:19,920
-Example 4.
-
-48
-00:02:19,970 --> 00:02:24,110
-The village blank my parents were born is in the mountains.
-
-49
-00:02:24,160 --> 00:02:29,510
-Think first.
-
-50
-00:02:29,560 --> 00:02:33,490
-The village where my parents were born is in the mountains.
-
-51
-00:02:33,540 --> 00:02:39,090
-A place, and after the gap comes a new subject: my parents were born there.
-
-52
-00:02:39,140 --> 00:02:45,620
-The village which is near the river: here which is the subject itself, so which is right.
-
-53
-00:02:45,670 --> 00:02:46,400
-Quick check.
-
-54
-00:02:46,450 --> 00:02:49,550
-Pause the video and choose.
-
-55
-00:02:49,600 --> 00:02:51,890
+00:01:21,670 --> 00:01:23,010
 The answer is: trace.
 
+24
+00:01:23,060 --> 00:01:24,950
+To trace your family.
+
+25
+00:01:25,000 --> 00:01:32,310
+A relative clause tells us which person, thing or place we mean, or gives more information about it.
+
+26
+00:01:32,360 --> 00:01:33,550
+Who is for people.
+
+27
+00:01:33,600 --> 00:01:34,910
+Which is for things.
+
+28
+00:01:34,960 --> 00:01:37,720
+That can be for people or things.
+
+29
+00:01:37,770 --> 00:01:40,320
+Whose replaces his, her, its or their.
+
+30
+00:01:40,370 --> 00:01:42,240
+Where is for places.
+
+31
+00:01:42,290 --> 00:01:45,680
+Pause the video and answer.
+
+32
+00:01:45,730 --> 00:01:48,750
+The answer is: which person or thing we mean.
+
+33
+00:01:48,800 --> 00:01:52,510
+It identifies or adds information about a noun.
+
+34
+00:01:52,560 --> 00:01:54,260
+Start with two sentences.
+
+35
+00:01:54,310 --> 00:01:55,450
+I've got an aunt.
+
+36
+00:01:55,500 --> 00:01:57,260
+She lives in Lima.
+
+37
+00:01:57,310 --> 00:01:59,680
+The relative pronoun replaces she.
+
+38
+00:01:59,730 --> 00:02:01,380
+Don't keep both.
+
+39
+00:02:01,430 --> 00:02:03,440
+For a thing: We found a photo.
+
+40
+00:02:03,490 --> 00:02:06,190
+It showed my great-grandparents.
+
+41
+00:02:06,240 --> 00:02:08,090
+For possession: I met a man.
+
+42
+00:02:08,140 --> 00:02:10,070
+His family knew mine.
+
+43
+00:02:10,120 --> 00:02:14,200
+For a place with a new subject after it: This is the village.
+
+44
+00:02:14,250 --> 00:02:16,580
+My parents were born there.
+
+45
+00:02:16,630 --> 00:02:19,920
+Pause the video and answer.
+
+46
+00:02:19,970 --> 00:02:21,180
+The answer is: who.
+
+47
+00:02:21,230 --> 00:02:22,870
+A person, so who.
+
+48
+00:02:22,920 --> 00:02:23,600
+Example 1.
+
+49
+00:02:23,650 --> 00:02:26,290
+I've got an aunt blank lives in Lima.
+
+50
+00:02:26,340 --> 00:02:31,710
+Think first.
+
+51
+00:02:31,760 --> 00:02:33,940
+I've got an aunt who lives in Lima.
+
+52
+00:02:33,990 --> 00:02:36,850
+An aunt is a person, so who, or that.
+
+53
+00:02:36,900 --> 00:02:40,920
+Which lives in Lima would treat your aunt as a thing.
+
+54
+00:02:40,970 --> 00:02:41,650
+Example 2.
+
+55
+00:02:41,700 --> 00:02:45,200
+This is the map blank shows the family's journey.
+
 56
-00:02:51,940 --> 00:02:52,610
-Example 5.
+00:02:45,250 --> 00:02:50,610
+Think first.
 
 57
-00:02:52,660 --> 00:02:55,850
-There are apps blank help you find relatives.
+00:02:50,660 --> 00:02:53,880
+This is the map which shows the family's journey.
 
 58
-00:02:55,900 --> 00:03:01,270
-Think first.
+00:02:53,930 --> 00:02:56,630
+A map is a thing: which, or that.
 
 59
-00:03:01,320 --> 00:03:04,230
-There are apps that help you find relatives.
+00:02:56,680 --> 00:03:01,750
+This is the map who shows the journey is wrong: a map is not a person.
 
 60
-00:03:04,280 --> 00:03:06,520
-Apps are things, so which or that.
+00:03:01,800 --> 00:03:02,460
+Example 3.
 
 61
-00:03:06,570 --> 00:03:08,690
-Don't add they after it.
+00:03:02,510 --> 00:03:05,590
+He's the boy blank grandfather was a sailor.
 
 62
-00:03:08,740 --> 00:03:14,680
-There are apps which they help you is a common mistake: which already means they.
+00:03:05,640 --> 00:03:10,990
+Think first.
 
 63
-00:03:14,730 --> 00:03:15,400
-Example 6.
+00:03:11,040 --> 00:03:14,050
+He's the boy whose grandfather was a sailor.
 
 64
-00:03:15,450 --> 00:03:18,800
-She's the woman blank family emigrated to Peru.
+00:03:14,100 --> 00:03:17,510
+His grandfather becomes whose grandfather.
 
 65
-00:03:18,850 --> 00:03:24,220
-Think first.
+00:03:17,560 --> 00:03:20,380
+Who's sounds the same, but it means who is.
 
 66
-00:03:24,270 --> 00:03:27,420
-She's the woman whose family emigrated to Peru.
+00:03:20,430 --> 00:03:24,060
+He's the boy who is grandfather makes no sense.
 
 67
-00:03:27,470 --> 00:03:30,150
-Her family becomes whose family.
+00:03:24,110 --> 00:03:24,780
+Example 4.
 
 68
-00:03:30,200 --> 00:03:34,360
-She's the woman who emigrated to Peru means she went herself.
+00:03:24,830 --> 00:03:28,980
+The village blank my parents were born is in the mountains.
 
 69
-00:03:34,410 --> 00:03:37,320
-Whose family means her family went.
+00:03:29,030 --> 00:03:34,390
+Think first.
 
 70
-00:03:37,370 --> 00:03:38,040
-Example 7.
+00:03:34,440 --> 00:03:38,340
+The village where my parents were born is in the mountains.
 
 71
-00:03:38,090 --> 00:03:41,640
-The people blank settled here came from the north.
+00:03:38,390 --> 00:03:43,920
+A place, and after the gap comes a new subject: my parents were born there.
 
 72
-00:03:41,690 --> 00:03:47,050
-Think first.
+00:03:43,970 --> 00:03:50,470
+The village which is near the river: here which is the subject itself, so which is right.
 
 73
-00:03:47,100 --> 00:03:50,240
-The people who settled here came from the north.
+00:03:50,520 --> 00:03:53,900
+Pause the video and answer.
 
 74
-00:03:50,290 --> 00:03:52,110
-People: who or that.
+00:03:53,950 --> 00:03:55,310
+The answer is: whose.
 
 75
-00:03:52,160 --> 00:03:58,610
-Without who, the sentence has two verbs and no link: The people settled here came from the north.
+00:03:55,360 --> 00:03:57,610
+His grandfather, so whose.
 
 76
-00:03:58,660 --> 00:04:00,360
-That doesn't work.
+00:03:57,660 --> 00:03:58,330
+Example 5.
 
 77
-00:04:00,410 --> 00:04:01,180
-Example 8.
+00:03:58,380 --> 00:04:01,570
+There are apps blank help you find relatives.
 
 78
-00:04:01,230 --> 00:04:04,530
-I found a record blank was 200 years old.
-
-79
-00:04:04,580 --> 00:04:10,060
+00:04:01,620 --> 00:04:06,990
 Think first.
 
+79
+00:04:07,040 --> 00:04:09,960
+There are apps that help you find relatives.
+
 80
-00:04:10,110 --> 00:04:13,180
-I found a record which was 200 years old.
+00:04:10,010 --> 00:04:12,260
+Apps are things, so which or that.
 
 81
-00:04:13,230 --> 00:04:15,250
-A record is a thing.
+00:04:12,310 --> 00:04:14,430
+Don't add they after it.
 
 82
-00:04:15,300 --> 00:04:22,060
-I found a record whose pages were yellow uses whose, because the pages belong to the record.
+00:04:14,480 --> 00:04:20,440
+There are apps which they help you is a common mistake: which already means they.
 
 83
-00:04:22,110 --> 00:04:23,950
-Look at these two sentences.
+00:04:20,490 --> 00:04:21,170
+Example 6.
 
 84
-00:04:24,000 --> 00:04:27,070
-This is the town where my grandfather grew up.
+00:04:21,220 --> 00:04:24,590
+She's the woman blank family emigrated to Peru.
 
 85
-00:04:27,120 --> 00:04:30,870
-And: This is the town which has a famous bridge.
+00:04:24,640 --> 00:04:30,010
+Think first.
 
 86
-00:04:30,920 --> 00:04:32,410
-Both talk about a town.
+00:04:30,060 --> 00:04:33,270
+She's the woman whose family emigrated to Peru.
 
 87
-00:04:32,460 --> 00:04:34,900
-Why is one where and the other which?
+00:04:33,320 --> 00:04:36,040
+Her family becomes whose family.
 
 88
-00:04:34,950 --> 00:04:44,070
-Pause and explain it in your own words.
+00:04:36,090 --> 00:04:40,240
+She's the woman who emigrated to Peru means she went herself.
 
 89
-00:04:44,120 --> 00:04:47,950
-In A, a new subject follows: my grandfather grew up there.
+00:04:40,290 --> 00:04:43,200
+Whose family means her family went.
 
 90
-00:04:48,000 --> 00:04:50,220
-In B, which is the subject of has.
+00:04:43,250 --> 00:04:43,930
+Example 7.
 
 91
-00:04:50,270 --> 00:04:52,700
-Which does the action itself.
+00:04:43,980 --> 00:04:47,560
+The people blank settled here came from the north.
 
 92
-00:04:52,750 --> 00:04:54,530
-Look at these two sentences.
+00:04:47,610 --> 00:04:52,980
+Think first.
 
 93
-00:04:54,580 --> 00:04:56,760
-I met a girl who plays the violin.
+00:04:53,030 --> 00:04:56,240
+The people who settled here came from the north.
 
 94
-00:04:56,810 --> 00:05:00,510
-And: I met a girl whose brother plays the violin.
+00:04:56,290 --> 00:04:58,150
+People: who or that.
 
 95
-00:05:00,560 --> 00:05:03,100
-Who plays the violin in each sentence?
+00:04:58,200 --> 00:05:04,630
+Without who, the sentence has two verbs and no link: The people settled here came from the north.
 
 96
-00:05:03,150 --> 00:05:12,300
-Pause and explain it in your own words.
+00:05:04,680 --> 00:05:06,380
+That doesn't work.
 
 97
-00:05:12,350 --> 00:05:13,710
-In A, the girl plays.
+00:05:06,430 --> 00:05:07,210
+Example 8.
 
 98
-00:05:13,760 --> 00:05:15,320
-In B, her brother plays.
+00:05:07,260 --> 00:05:10,590
+I found a record blank was 200 years old.
 
 99
-00:05:15,370 --> 00:05:18,900
-Whose tells us something belongs to the girl.
+00:05:10,640 --> 00:05:16,130
+Think first.
 
 100
-00:05:18,950 --> 00:05:20,750
-Look at these two sentences.
+00:05:16,180 --> 00:05:19,220
+I found a record which was 200 years old.
 
 101
-00:05:20,800 --> 00:05:23,530
-My cousin who lives in Canada is a doctor.
+00:05:19,270 --> 00:05:21,280
+A record is a thing.
 
 102
-00:05:23,580 --> 00:05:27,330
-And: My cousin, who lives in Canada, is a doctor.
+00:05:21,330 --> 00:05:27,650
+I found a record whose pages were yellow uses whose, because the pages belong to the record.
 
 103
-00:05:27,380 --> 00:05:29,190
-What do the commas tell you?
+00:05:27,700 --> 00:05:31,090
+Pause the video and answer.
 
 104
-00:05:29,240 --> 00:05:38,330
-Pause and explain it in your own words.
+00:05:31,140 --> 00:05:32,490
+The answer is: where.
 
 105
-00:05:38,380 --> 00:05:43,260
-In A, I have several cousins, and who lives in Canada tells you which one.
+00:05:32,540 --> 00:05:35,500
+A place plus a new subject, so where.
 
 106
-00:05:43,310 --> 00:05:48,340
-In B, I have one cousin, and the clause just adds extra information.
+00:05:35,550 --> 00:05:37,400
+Look at these two sentences.
 
 107
-00:05:48,390 --> 00:05:53,260
-A student wrote: There are websites which they help you trace relatives.
+00:05:37,450 --> 00:05:40,510
+This is the town where my grandfather grew up.
 
 108
-00:05:53,310 --> 00:06:03,660
-Pause the video and fix it.
+00:05:40,560 --> 00:05:44,300
+And: This is the town which has a famous bridge.
 
 109
-00:06:03,710 --> 00:06:06,540
-Find the relative pronoun: which.
+00:05:44,350 --> 00:05:45,850
+Both talk about a town.
 
 110
-00:06:06,590 --> 00:06:09,660
-Which already means they, the websites.
+00:05:45,900 --> 00:05:48,330
+Why is one where and the other which?
 
 111
-00:06:09,710 --> 00:06:10,850
-So take out they.
+00:05:48,380 --> 00:05:57,510
+Pause and explain it in your own words.
 
 112
-00:06:10,900 --> 00:06:12,930
-Keep only one subject.
+00:05:57,560 --> 00:06:01,410
+In A, a new subject follows: my grandfather grew up there.
 
 113
-00:06:12,980 --> 00:06:18,920
-So the correct sentence is: There are websites which help you trace relatives.
+00:06:01,460 --> 00:06:03,700
+In B, which is the subject of has.
 
 114
-00:06:18,970 --> 00:06:19,620
-Your turn.
+00:06:03,750 --> 00:06:06,200
+Which does the action itself.
 
 115
-00:06:19,670 --> 00:06:22,920
-Pause the video and choose.
+00:06:06,250 --> 00:06:08,050
+Look at these two sentences.
 
 116
-00:06:22,970 --> 00:06:25,850
-The answer is: a box of old letters.
+00:06:08,100 --> 00:06:10,300
+I met a girl who plays the violin.
 
 117
-00:06:25,900 --> 00:06:29,950
-My great-grandfather was a fisherman who lived in Hoi An.
+00:06:10,350 --> 00:06:14,090
+And: I met a girl whose brother plays the violin.
 
 118
-00:06:30,000 --> 00:06:32,930
-He had a boat which he built himself.
+00:06:14,140 --> 00:06:16,680
+Who plays the violin in each sentence?
 
 119
-00:06:32,980 --> 00:06:39,900
-He married a woman whose family made silk, and they opened a shop in the street where I live now.
+00:06:16,730 --> 00:06:25,890
+Pause and explain it in your own words.
 
 120
-00:06:39,950 --> 00:06:44,800
-Now write three sentences about someone in your family history.
+00:06:25,940 --> 00:06:27,290
+In A, the girl plays.
 
 121
-00:06:44,850 --> 00:06:48,570
-Who for people, which for things, that for both.
+00:06:27,340 --> 00:06:28,890
+In B, her brother plays.
 
 122
-00:06:48,620 --> 00:06:50,480
-Whose for his, her or their.
+00:06:28,940 --> 00:06:32,450
+Whose tells us something belongs to the girl.
 
 123
-00:06:50,530 --> 00:06:53,490
-Where for places with a new subject.
+00:06:32,500 --> 00:06:34,310
+Look at these two sentences.
 
 124
-00:06:53,540 --> 00:06:57,200
-The relative pronoun replaces a word: don't repeat it.
+00:06:34,360 --> 00:06:37,110
+My cousin who lives in Canada is a doctor.
 
 125
-00:06:57,250 --> 00:06:59,060
-Now go to Practice.
+00:06:37,160 --> 00:06:40,930
+And: My cousin, who lives in Canada, is a doctor.
 
 126
-00:06:59,110 --> 00:07:04,310
+00:06:40,980 --> 00:06:42,830
+What do the commas tell you?
+
+127
+00:06:42,880 --> 00:06:52,020
+Pause and explain it in your own words.
+
+128
+00:06:52,070 --> 00:06:56,950
+In A, I have several cousins, and who lives in Canada tells you which one.
+
+129
+00:06:57,000 --> 00:07:02,020
+In B, I have one cousin, and the clause just adds extra information.
+
+130
+00:07:02,070 --> 00:07:06,510
+A student wrote: There are websites which they help you trace relatives.
+
+131
+00:07:06,560 --> 00:07:16,740
+Pause the video and fix it.
+
+132
+00:07:16,790 --> 00:07:19,600
+Find the relative pronoun: which.
+
+133
+00:07:19,650 --> 00:07:22,880
+Which already means they, the websites.
+
+134
+00:07:22,930 --> 00:07:24,060
+So take out they.
+
+135
+00:07:24,110 --> 00:07:26,130
+Keep only one subject.
+
+136
+00:07:26,180 --> 00:07:32,100
+So the correct sentence is: There are websites which help you trace relatives.
+
+137
+00:07:32,150 --> 00:07:35,550
+Pause the video and answer.
+
+138
+00:07:35,600 --> 00:07:40,010
+The answer is: There are websites which help you trace relatives.
+
+139
+00:07:40,060 --> 00:07:43,720
+Which already means they; websites are things.
+
+140
+00:07:43,770 --> 00:07:48,130
+My great-grandfather was a fisherman who lived in Hoi An.
+
+141
+00:07:48,180 --> 00:07:51,140
+He had a boat which he built himself.
+
+142
+00:07:51,190 --> 00:07:58,170
+He married a woman whose family made silk, and they opened a shop in the street where I live now.
+
+143
+00:07:58,220 --> 00:08:03,150
+Now write three sentences about someone in your family history.
+
+144
+00:08:03,200 --> 00:08:06,910
+Who for people, which for things, that for both.
+
+145
+00:08:06,960 --> 00:08:08,810
+Whose for his, her or their.
+
+146
+00:08:08,860 --> 00:08:11,790
+Where for places with a new subject.
+
+147
+00:08:11,840 --> 00:08:15,440
+The relative pronoun replaces a word: don't repeat it.
+
+148
+00:08:15,490 --> 00:08:17,270
+Now go to Practice.
+
+149
+00:08:17,320 --> 00:08:22,470
 Great work! Now practise lesson 1.5 on Camday.
