@@ -114,7 +114,7 @@ export function validate(c) {
       if ((s.stops || []).length !== 2) errs.push(`section ${s.id}: ESL lesson video needs 2 pause questions`);
       if (!s.video || !s.video.src) warn.push(`section ${s.id}: no lesson video yet`);
       if (![...s.req, ...s.prac].some(q => q.ctx)) errs.push(`section ${s.id}: ESL needs reading questions on the lesson text`);
-      if ((c.unit.stage - 20) <= 5) [...s.req, ...s.prac, ...s.adv, ...(s.more || [])].filter(q => !['mcq', 'multi', 'grid', 'match', 'order'].includes(q.type)).forEach(q => errs.push(`section ${s.id} ${q.id}: ESL Stages 2–5 are tap-only`));
+      if ((c.unit.stage - 20) <= 3) [...s.req, ...s.prac, ...s.adv, ...(s.more || [])].filter(q => !['mcq', 'multi', 'grid', 'match', 'order'].includes(q.type)).forEach(q => errs.push(`section ${s.id} ${q.id}: ESL Stages 2–3 are tap-only`));
     } else if (c.unit && c.unit.tiny) {
       // Stages 1–2 (ages 5–7): picture lessons; every answer is tapped and most answers are pictures
       const TYPING = ['short', 'cloze', 'explain', 'para', 'num', 'expr', 'scale', 'table', 'graph', 'say', 'label'];

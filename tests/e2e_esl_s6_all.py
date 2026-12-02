@@ -1,16 +1,17 @@
-"""Stage 6 Units 1-9: every unit has 8 Core questions per lesson, two 29-item / 40-mark papers with four sections, original-track
+"""Stage 6 Units 1-9 (STAGE=5 UNITS=1,2 … for another stage): every unit has 8 Core questions per lesson, two 29-item / 40-mark papers with four sections, original-track
 listening (cup:) whose files play, and a listening practice question that renders with its pictures and no page errors."""
 import os
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+ST = int(os.environ.get('STAGE', '6')); UNITS = [int(x) for x in os.environ.get('UNITS', '1,2,3,4,5,6,7,8,9').split(',')]
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_context(viewport={'width': 1280, 'height': 900}).new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
-    pg.evaluate("""(async()=>{ await Backend.signUp({email:'s6all@example.com',password:'password123',name:'Al All',birthYear:2014,grade:'Year 6',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.buy([26], 0).catch(() => {}); await Core.switchStage(26); })()""")
+    pg.evaluate("""(async()=>{ await Backend.signUp({email:'s6all@example.com',password:'password123',name:'Al All',birthYear:2014,grade:'Year 6',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.buy([KK], 0).catch(() => {}); await Core.switchStage(KK); })()""".replace('KK', str(20 + ST)))
     pg.wait_for_timeout(2500)
-    for u in range(1, 10):
+    for u in UNITS:
         r = pg.evaluate(f"""(async () => {{ await Core.switchUnit({u}); const C = Core.C, T = C.tests, me = Core.cur();
           C.sections.forEach(s => {{ const vs = Core.vstate(me, s.id); vs.completed = true; s.stops.forEach(x => vs.stops[x.id] = {{ done: true, ok: true, tries: 1 }}); }}); Core.persist();
           const papers = ['A', 'B'].map(f => [T[f].length, T[f].reduce((s, q) => s + q.pts, 0), new Set(T[f].map(q => q.sec)).size]);
