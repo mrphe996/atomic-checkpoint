@@ -50,10 +50,17 @@
   }
 
   /* Complete an attempt once every mark is known. Mutates and returns a. */
+  const paperMax = paper => paper.reduce((s, q) => s + (q.pts || 0), 0) || MAX;   // 30 for the standard paper, 40 for the ESL four-section papers
+  /* marks per paper section (Listening, Reading, …): null while a written answer there waits for a marker */
+  function bySection(paper, per) {
+    const out = {}; paper.forEach(q => { if (!q.sec) return; const p = per[q.id] || {}; const o = out[q.sec] = out[q.sec] || { got: 0, max: 0, wait: false }; o.max += q.pts; if (p.pts == null) o.wait = true; else o.got += p.pts; });
+    return Object.keys(out).length ? out : null;
+  }
   function finalize(a, paper, content, state) {
-    if (a.pending.some(id => a.per[id].pts == null)) { a.status = 'pending'; a.score = null; return a; }
+    a.bySec = bySection(paper, a.per);
+    if (a.pending.some(id => a.per[id].pts == null)) { a.status = 'pending'; a.score = null; a.max = paperMax(paper); return a; }
     a.score = Math.round(Object.values(a.per).reduce((s, p) => s + p.pts, 0) * 100) / 100;
-    a.pct = a.score / MAX * 100; a.passed = isPass(a.score); a.status = 'final';
+    const max = paperMax(paper); a.max = max; a.pct = a.score / max * 100; a.passed = isPass(a.score, max); a.status = 'final';
     a.byObj = {};
     paper.forEach(q => { const o = (a.byObj[q.obj] = a.byObj[q.obj] || { got: 0, max: 0 }); o.got += a.per[q.id].pts; o.max += q.pts; });
     a.weak = Object.keys(a.byObj).filter(k => a.byObj[k].got / a.byObj[k].max < PASS);
@@ -85,5 +92,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, FINAL_LEVEL, isPass, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, FINAL_LEVEL, isPass, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, xpOfState, xpTotal, xpForLevel, levelOf };
 });

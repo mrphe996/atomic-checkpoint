@@ -10,8 +10,8 @@ from maths_video.prim import *
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "content", "authoring", "esl"))
 # The voice of each stage = its English island guide (user rule, 1 Dec); younger learners hear it slower.
-VOICE = {2: ("elevenlabs", "zGN2dRkG44sMvYH8xg0Y", 0.95), 3: ("elevenlabs", "CqSwFbfWKBt9DQkSW9UV", 1.0), 4: ("elevenlabs", "H8BjWxFjrzNszTO74noq", 1.05),
-         5: ("elevenlabs", "tapn1QwocNXk3viVSowa", 1.1), 6: ("elevenlabs", "CqSwFbfWKBt9DQkSW9UV", 1.2)}   # (provider, voice id, speed): each stage's English island guide (matched to web/media/isles/s2N by pitch and timbre), slower for younger learners
+VOICE = {2: ("minimax", "sd9c06~209533299589203", 0.9, 4), 3: ("elevenlabs", "tapn1QwocNXk3viVSowa", 1.0, 0), 4: ("elevenlabs", "H8BjWxFjrzNszTO74noq", 1.05, 0),
+         5: ("minimax", "sd9c06~253001138888768", 1.0, 1), 6: ("elevenlabs", "CqSwFbfWKBt9DQkSW9UV", 1.2, 0)}   # (provider, voice id, speed, MiniMax pitch): each stage's English island guide (closest timbre to web/media/isles/s2N among voices of similar pitch), slower for younger learners
 X, W = 100, 880          # text column: clear of the guide (x > 1000, y > 540) and the caption bar (y > 600)
 TOP, BOTTOM = 190, 560
 FRIEND = ["Noor", "Leo"]
@@ -142,7 +142,7 @@ def lesson_video(stage, unit, L):
 
 def speak(t):
     """what the voice reads (the picture keeps / and +): whole sentences, no symbols"""
-    t = re.sub(r"\s*\+\s*", " plus ", t.replace("• ", "").replace(" = ", " means ").replace(" / ", " or ").replace(" – ", ", ").replace(" - ", ", ")).strip()
+    t = re.sub(r"\s*\+\s*", " plus ", t.replace("• ", "").replace(" → ", " becomes ").replace(" = ", " means ").replace(" / ", " or ").replace(" – ", ", ").replace(" - ", ", ")).strip()
     t = re.sub(r"(^|[.!?] )([a-z])", lambda m: m.group(1) + m.group(2).upper(), t)
     t = t.rstrip(",;")
     return t if t[-1] in ".!?" or t[-2:-1] in ".!?" else t + "."

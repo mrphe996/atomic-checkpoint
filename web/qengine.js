@@ -40,7 +40,7 @@
   const LEN = { 'µm': 0.001, 'mm': 1, 'cm': 10 };
 
   /* ---------------- grading: the one shared marker (shared/grade-core.js), same as the server ---------------- */
-  const GC = window.GradeCore; const grade = GC.grade, answerText = GC.answerText, isTick = GC.isTick;
+  const GC = window.GradeCore; const grade = GC.grade, typedOk = GC.typedOk, answerText = GC.answerText, isTick = GC.isTick;
 
   /* ---------------- renderers ---------------- */
   function dataTable(d) {
@@ -278,6 +278,7 @@
     const rec = o.rec || {}; rec.tries = rec.tries || 0;
     host.innerHTML = '';
     if (q.type === 'say' && window.Primary) return window.Primary.say(q, host, o, rec);
+    if (q.type === 'repeat') return repeat(q, host, o, rec);
     // card header: which question, how hard, what kind of answer, what it is worth (question codes only for staff)
     const lvName = o.level || DIFF[q.diff] || q.diff, lvKey = o.levelKey || ('d-' + q.diff);
     const head = o.nested ? el('div', { class: 'qhead2 nested' }, el('span', { class: 'qkind' }, KIND[q.type] || q.tag || TYPE_VI[q.type] || q.type))
@@ -296,11 +297,19 @@
     // shortcut: browser voices (speechSynthesis), quality depends on the device; upgrade to recorded audio files when they exist
     if (q.listen && 'speechSynthesis' in window) {
       const L = q.listen, who = [...new Set(L.lines.map(x => x[0]))];
-      const say = rate => { speechSynthesis.cancel(); L.lines.forEach(([w, t]) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = rate; u.pitch = 0.8 + 0.45 * (who.indexOf(w) % 3); speechSynthesis.speak(u); }); };
+      const say = rate => { if (L.audio && window.Primary) return window.Primary.play(L.audio, rate > 0.9 ? 1 : 0.8); speechSynthesis.cancel(); L.lines.forEach(([w, t]) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = rate; u.pitch = 0.8 + 0.45 * (who.indexOf(w) % 3); speechSynthesis.speak(u); }); };
       const words = el('div', { class: 'ctx listenwords', hidden: true }, ...L.lines.map(([w, t]) => el('p', {}, el('b', {}, w + ': '), t)));
       const show = el('button', { type: 'button', class: 'btn small ghost', onclick: () => { if (!(rec.done || rec.tries)) { show.textContent = '📄 Answer first, then read the words'; return; } words.hidden = !words.hidden; } }, '📄 Show the words');
       host.append(el('p', { class: 'muted listenset' }, L.set), el('div', { class: 'audiobar', role: 'group', 'aria-label': 'Listen' },
         el('button', { type: 'button', class: 'btn small listen', onclick: () => say(0.95) }, '🔊 Listen'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => say(0.7) }, '🐢 Slowly'), show), words);
+    }
+    // reflection (q.reflect): the learner's own earlier wrong answer comes back to be fixed before they write what they will check next time
+    if (q.reflect && !o.nested) {
+      const w = QE.lastWrong && QE.lastWrong(); const box = el('div', { class: 'twin' }); host.append(box);
+      if (!w) box.append(el('p', { class: 'muted' }, 'You have no wrong typed answers left in this unit – great! Think of a mistake you often make instead.'));
+      else { const said = Array.isArray(w.said) ? w.said.filter(Boolean).join(' / ') : String(w.said || '');
+        box.append(el('p', {}, el('b', {}, 'Earlier you wrote: '), '“' + said + '”'), el('p', { class: 'muted' }, 'Fix it first:'));
+        const fx = el('div'); box.append(fx); rec.fix = rec.fix || {}; practice(Object.assign({}, w.q, { id: w.q.id + '-fix' }), fx, { rec: rec.fix, seed: o.seed, nested: true, save: () => o.save && o.save(rec), onDone: () => o.save && o.save(rec) }); }
     }
     if (q.src) host.append(el('p', { class: 'src' }, 'Source: ', el('a', { href: q.src.url, target: '_blank', rel: 'noopener' }, q.src.name)));
     const body = el('div'); host.append(body);
@@ -308,7 +317,7 @@
     const fb = el('div', { class: 'fb', 'aria-live': 'polite' }); const add = (...k) => fb.append(...k.filter(x => x != null && x !== false)); const actions = el('div', { class: 'btnrow' });
     const checkBtn = el('button', { class: 'btn primary shine', type: 'button' }, 'Check answer');
     let hintShown = false; const hintBox = el('div', { class: 'hintbox', hidden: true });
-    const hintBtn = q.hint && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; hintBox.hidden = false; hintBox.replaceChildren(el('b', {}, '💡 Hint'), el('p', {}, q.hint)); hintBtn.remove(); } }, '💡 Hint') : null;
+    const hintBtn = q.hint && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(el('b', {}, '💡 Hint'), el('p', {}, q.hint)); hintBtn.remove(); } }, '💡 Hint') : null;
     actions.className = 'btnrow qacts'; actions.append(checkBtn); if (hintBtn) actions.append(hintBtn); host.append(hintBox, actions, fb);
     const finish = (msg) => { api.lock(); checkBtn.remove(); o.save(rec); o.onDone && o.onDone(rec, msg); };
     function showSolved(g) {
@@ -346,13 +355,65 @@
       rec.tries++; rec.resp = api.get();
       o.onCheck && o.onCheck(g, rec);
       if (g.ok) { rec.ok = true; rec.done = true; rec.score = rec.tries === 1 ? 1 : rec.tries === 2 ? 0.5 : 0; showSolved(g); finish(); return; }
-      rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true;
+      rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = api.get();
       if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); api.lock(); showReveal(g); o.save(rec); return; }
       fb.className = 'fb bad'; fb.innerHTML = '';
       add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null);
       if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = '+7 XP';
       checkBtn.textContent = 'Check again'; o.save(rec);
     };
+    return rec;
+  }
+  /* Listen and repeat (q.segs): for each part hear the model, read the words, record yourself and play it back (optional: no microphone
+     needed), then show you understood by typing a short answer. Speaking (rec.spoke) and understanding (rec.comp) are kept apart. */
+  function repeat(q, host, o, rec) {
+    const S = q.segs; rec.spoke = rec.spoke || []; rec.comp = rec.comp || []; rec.ans = rec.ans || []; rec.seg = rec.seg || 0;
+    const play = (src, txt, rate) => { if (src && window.Primary) return window.Primary.play(src, rate); speak(txt); };
+    const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    host.append(el('div', { class: 'qhead2' }, el('div', { class: 'qnum' }, el('span', { class: 'qn' }, o.num ? String(o.num) : '🎧'), el('span', {}, el('b', {}, 'Listen and repeat'), el('small', {}, ` · ${S.length} parts`))),
+      el('div', { class: 'qchips' }, el('span', { class: 'qkind' }, '🎧 Listen · 🎤 Repeat'))), el('p', { class: 'qp' }, q.prompt));
+    const list = el('div'); host.append(list);
+    const done = () => { rec.done = true; const n = rec.comp.filter(Boolean).length; rec.ok = n === S.length; rec.score = n / S.length; rec.tries = 1;
+      o.save && o.save(rec); o.onDone && o.onDone(rec);
+      list.append(el('div', { class: 'fb ok' }, fbHead('ok', `Finished: you understood ${n} of ${S.length} parts`, `You recorded yourself in ${rec.spoke.filter(Boolean).length} of ${S.length} parts.`))); };
+    const part = i => {
+      const g = S[i], box = el('div', { class: 'lrseg on' }), fb = el('div', { class: 'fb', 'aria-live': 'polite' });
+      let heard = !!rec.ans[i] || rec.comp[i] != null, tries = 0, url = null;
+      const words = el('p', { class: 'lrt', hidden: !heard }, '“' + g.text + '”');
+      const recArea = el('div', { class: 'btnrow', hidden: !heard });
+      const listen = el('div', { class: 'audiobar' }, el('button', { type: 'button', class: 'btn small listen', onclick: () => { play(g.audio, g.text, 1); if (!heard) { heard = true; words.hidden = false; recArea.hidden = false; } } }, '🔊 Listen'),
+        el('button', { type: 'button', class: 'btn small ghost', onclick: () => play(g.audio, g.text, 0.75) }, '🐢 Slowly'));
+      // recording: MediaRecorder when allowed; otherwise the learner says it aloud and taps "I said it"
+      const mine = el('button', { type: 'button', class: 'btn small', hidden: true, onclick: () => { if (url) new Audio(url).play().catch(() => { }); } }, '▶ Hear yourself');
+      const said = el('button', { type: 'button', class: 'btn small ghost', onclick: () => { rec.spoke[i] = rec.spoke[i] || 'said'; said.textContent = '✓ I said it'; o.save && o.save(rec); } }, '🗣 I said it aloud');
+      const micMsg = el('small', { class: 'muted' });
+      let mr = null;
+      const recBtn = el('button', { type: 'button', class: 'btn small', onclick: async () => {
+        if (mr && mr.state === 'recording') { mr.stop(); return; }
+        try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const chunks = []; mr = new MediaRecorder(stream);
+          mr.ondataavailable = e => chunks.push(e.data); mr.onstop = () => { stream.getTracks().forEach(t => t.stop()); url = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/webm' })); mine.hidden = false; recBtn.textContent = '🔁 Record again'; rec.spoke[i] = 'rec'; o.save && o.save(rec); new Audio(url).play().catch(() => { }); };
+          mr.start(); recBtn.textContent = '⏹ Stop'; setTimeout(() => { if (mr && mr.state === 'recording') mr.stop(); }, 15000);
+        } catch (e) { recBtn.remove(); micMsg.textContent = 'No microphone allowed – that is fine: say the words aloud, then tap “I said it aloud”.'; }
+      } }, '🎤 Record yourself');
+      if (canRec) recArea.append(recBtn, mine); else micMsg.textContent = 'No microphone on this device – say the words aloud, then tap “I said it aloud”.';
+      recArea.append(said, micMsg);
+      // understanding: a short typed answer, two tries, then the answer is shown
+      const inp = el('input', { type: 'text', class: 'tin', 'aria-label': g.ask, autocomplete: 'off', spellcheck: 'false', value: rec.ans[i] || '' });
+      const next = el('button', { type: 'button', class: 'btn primary', hidden: rec.comp[i] == null, onclick: () => { box.classList.replace('on', 'done'); next.remove(); if (i + 1 < S.length) { rec.seg = i + 1; o.save && o.save(rec); part(i + 1); } else done(); } }, i + 1 < S.length ? 'Next part →' : 'Finish');
+      const chk = el('button', { type: 'button', class: 'btn', onclick: () => {
+        if (!heard) { fb.className = 'fb warn'; fb.textContent = 'Listen first.'; return; }
+        const v = inp.value; if (!v.trim()) { fb.className = 'fb warn'; fb.textContent = 'Type your answer in the box.'; return; }
+        tries++; rec.ans[i] = v; const ok = typedOk(v, g.accept, true);
+        if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept[0]), g.why ? el('p', {}, g.why) : null); }
+        else { fb.className = 'fb bad'; fb.replaceChildren(el('b', {}, 'Not quite – one more try.'), el('p', {}, g.hint || 'Listen again and look at the words.')); }
+        o.save && o.save(rec);
+      } }, 'Check');
+      if (rec.comp[i] != null) { chk.remove(); inp.disabled = true; }
+      box.append(el('b', {}, `Part ${i + 1} of ${S.length}`), listen, words, recArea, el('p', { class: 'qp', style: 'margin-top:8px' }, g.ask), el('div', { class: 'btnrow' }, inp, chk), fb, next);
+      list.append(box);
+    };
+    for (let i = 0; i <= Math.min(rec.seg, S.length - 1); i++) part(i);
+    if (rec.done) list.querySelectorAll('.btn.primary').forEach(b => b.remove());
     return rec;
   }
   function rubricView(q, g) {
@@ -363,5 +424,5 @@
 
   // read text aloud (British English voice, a little slower for young children)
   function speak(t) { try { const ss = window.speechSynthesis; if (!ss) return; ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; ss.speak(u); } catch (e) { } }
-  window.QE = { speak, showIds: false, aiMark: null, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { speak, showIds: false, aiMark: null, lastWrong: null, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();

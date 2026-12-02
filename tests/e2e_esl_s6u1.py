@@ -1,0 +1,97 @@
+"""Stage 6 Unit 1 pilot through the student UI: strict typed grammar marking with targeted feedback, listen-and-repeat with no microphone,
+writing drafts that survive a reload, practice by skill with "Practise again", and the four-section Unit Test (29 items, 40 marks)."""
+import os
+from playwright.sync_api import sync_playwright
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
+
+def open_q(pg, sid, tab, pred):
+    """open the practice room of lesson sid at the first question of level tab matching the JS predicate"""
+    i = pg.evaluate(f"Core.sec('{sid}').{tab}.findIndex({pred})")
+    reload(pg); pg.evaluate(f"location.hash = 'ex-{sid.replace('.', '-')}'"); pg.wait_for_timeout(1500)
+    pg.click(f'#lv-{tab}'); pg.wait_for_timeout(300)
+    pg.locator('.fqs .fq').nth(i).click(); pg.wait_for_timeout(500); return i
+
+def reload(pg):
+    reload.n = getattr(reload, 'n', 0) + 1; pg.goto(BASE + f'?r={reload.n}#u-1'); pg.wait_for_timeout(2500)
+
+def check(pg, text):
+    inp = pg.query_selector('.qcard input.shortin'); inp.fill(text); pg.click('.qcard >> text=/^Check/'); pg.wait_for_timeout(300)
+    return pg.inner_text('.qcard .fb')
+
+with sync_playwright() as p:
+    for name, vp in (('desktop', {'width': 1280, 'height': 900}), ('phone', {'width': 390, 'height': 800})):
+        b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport=vp, reduced_motion='reduce'); pg = ctx.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
+        pg.evaluate("""(async()=>{ await Backend.signUp({email:'s6u1@example.com',password:'password123',name:'Pia Pilot',birthYear:2014,grade:'Year 6',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.buy([26], 0).catch(() => {}); await Core.switchStage(26); await Core.switchUnit(1); location.hash='profile'; })()""")
+        pg.wait_for_timeout(2500); pg.click('#simAll'); pg.wait_for_timeout(800)
+        pg.evaluate("(() => { const st = Core.cur(); for (const k in st.items) if (st.items[k].sim) delete st.items[k]; Core.persist(); })()")   # lessons read, questions not done
+        # --- strict grammar marking + targeted feedback (lesson 1.1, "Noor ___ the gate")
+        open_q(pg, '1.1', 'req', "q => (q.accept||[]).includes('has just unlocked')")
+        fb = check(pg, 'has just unlock')
+        ok('past participle' in fb and 'Not quite' in fb, f'G1 {name}: "has just unlock" is wrong and the feedback points at the verb after just')
+        fb = check(pg, 'has just unlocked')
+        ok('Correct' in fb or 'Spot on' in fb, f'G2 {name}: "has just unlocked" is right on the second try')
+        open_q(pg, '1.1', 'req', "q => (q.accept||[]).includes('have not found')")
+        fb = check(pg, "  HAVEN’T Found ")
+        ok('Spot on' in fb, f'G3 {name}: curly apostrophe, capitals and extra spaces are accepted; haven\'t = have not ({fb[:40]!r})')
+        open_q(pg, '1.1', 'prac', "q => (q.accept||[]).includes('has sung')")
+        pg.click('.qcard >> text=/^Check/'); pg.wait_for_timeout(200)
+        ok(any(w in pg.inner_text('.qcard .fb') for w in ('Type your answer', "haven't answered")), f'G4 {name}: a blank answer is not marked, it asks for an answer')
+        fb = check(pg, 'has sang')
+        ok('sung' in fb, f'G5 {name}: "has sang" gets the sing–sang–sung feedback')
+        # --- listen and repeat with no microphone
+        open_q(pg, '1.1', 'req', "q => q.type === 'repeat'")
+        ok(pg.query_selector('.lrseg .lrt').is_hidden(), f'L1 {name}: the words stay hidden until the first listen')
+        for k, ans in enumerate(['the Feelings Map game', '6', 'draw and write', 'happy, scared', 'a rocket']):
+            seg = pg.query_selector_all('.lrseg')[k]
+            seg.query_selector('.listen').click(); pg.wait_for_timeout(150)
+            if k == 0: ok(seg.query_selector('.lrt').is_visible(), f'L2 {name}: after one listen the words appear')
+            if k == 1:
+                seg.query_selector('text=Record yourself').click() if seg.query_selector('text=Record yourself') else None; pg.wait_for_timeout(400)
+                ok('No microphone' in seg.inner_text(), f'L3 {name}: with no microphone the learner is told to say it aloud and carry on')
+            seg.query_selector('text=I said it aloud').click()
+            seg.query_selector('input.tin').fill(ans); seg.query_selector('button:text("Check")').click(); pg.wait_for_timeout(200)
+            if k == 1:  # reload mid-task: progress is kept
+                reload(pg); open_q(pg, '1.1', 'req', "q => q.type === 'repeat'")
+                ok(len(pg.query_selector_all('.lrseg')) == 2, f'L4 {name}: after a reload the learner resumes at part 2')
+                seg = pg.query_selector_all('.lrseg')[1]
+            seg.query_selector('button.btn.primary').click(); pg.wait_for_timeout(250)
+        txt = pg.inner_text('.qcard')
+        ok('understood 5 of 5' in txt and 'recorded yourself in 5 of 5' in txt, f'L5 {name}: understanding and speaking are counted separately (5/5, 5/5)')
+        # --- writing draft survives a reload
+        open_q(pg, '1.1', 'prac', "q => q.type === 'para'")
+        pg.fill('.qcard textarea.para', 'Leo and Noor both get angry about pollution'); pg.wait_for_timeout(300)
+        reload(pg); open_q(pg, '1.1', 'prac', "q => q.type === 'para'")
+        ok('both get angry' in pg.input_value('.qcard textarea.para'), f'W1 {name}: a writing draft is still there after a reload')
+        # --- reflection brings back the learner's own wrong answer
+        open_q(pg, '1.6', 'more', "q => q.reflect")
+        ok('Earlier you wrote' in pg.inner_text('.qcard'), f'F1 {name}: the reflection task shows a sentence the learner got wrong earlier')
+        # --- practice by skill + Practise again
+        reload(pg); pg.evaluate("location.hash='result'"); pg.wait_for_timeout(1500)
+        sk = pg.inner_text('#skills') if pg.query_selector('#skills') else ''
+        ok('Present perfect' in sk and 'After help' in sk and 'Needs practice' in sk, f'S1 {name}: results show practice by skill (on my own / after help / needs practice)')
+        pg.click('#skills button[data-skill="Present perfect"]'); pg.wait_for_timeout(1500)
+        ok(pg.evaluate("location.hash") == '#ex-1-1' and 'has' in pg.inner_text('.qcard'), f'S2 {name}: Practise again opens lesson 1.1 at a present perfect question')
+        # --- the four-section Unit Test
+        reload(pg); pg.evaluate("location.hash='profile'"); pg.wait_for_timeout(1500); pg.click('#simAll'); pg.wait_for_timeout(800)
+        pg.evaluate("location.hash='test'"); pg.wait_for_timeout(1500)
+        intro = pg.inner_text('#main')
+        ok('29' in intro and '40' in intro and '45' in intro, f'T1 {name}: the test intro says 29 questions, 40 marks, 45 minutes')
+        pg.click('button:has-text("Start – the clock begins")'); pg.wait_for_timeout(1500)
+        t = pg.inner_text('#main')
+        ok('listening' in t.lower() and pg.query_selector('.audiobar .listen') is not None and 'Plays left: 2 of 2' in t, f'T2 {name}: Section A shows the recording with two plays')
+        pg.click('.audiobar .listen'); pg.wait_for_timeout(200); pg.click('.audiobar .listen'); pg.wait_for_timeout(200)
+        ok(pg.query_selector('.audiobar .listen').is_disabled(), f'T3 {name}: after two plays the recording is locked')
+        ok(pg.inner_text('.navgrid').count('Section') == 4, f'T4 {name}: the question map shows four sections')
+        pg.on('dialog', lambda d: d.accept())
+        pg.evaluate("""(() => { const st = Core.cur(), d = st.test.drafts.A; Core.C.tests.A.forEach(q => { d.answers[q.id] = q.type === 'mcq' ? 0 : q.type === 'cloze' ? ['nervous', 'x'] : q.type === 'para' ? 'My First Swim. I have never been so scared. Last year I swam in the sea and I felt proud.' : 'nervous'; }); Core.persist(); })()""")
+        pg.click('#submitTest'); pg.wait_for_timeout(400); pg.click('.modal-bg button:has-text("Submit")'); pg.wait_for_timeout(3000)
+        res = pg.inner_text('#main')
+        ok('Awaiting marking' in res and 'Listening:' in res and 'writing being marked' in res, f'T5 {name}: after submitting, the writing waits for a marker and the other sections already show their marks')
+        ok(not errs, f'E1 {name}: no page errors {errs[:1]}')
+        ok(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), f'E2 {name}: no sideways scrolling')
+        b.close()
+fails = [l for l in LOG if l.startswith('FAIL')]
+print(f'{len(LOG) - len(fails)}/{len(LOG)} passed')

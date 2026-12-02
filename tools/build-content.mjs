@@ -24,7 +24,7 @@ const ANCHORS = { // label anchors each figure provides (keep in sync with web/f
   palisade: ['wall', 'nucleus', 'chloroplast', 'vacuole'], plant: ['flower', 'leaf', 'stem', 'root'], body: ['brain', 'lungs', 'heart', 'stomach'] };
 // figures4.js (and any later figure file) report their own anchors
 for (const k of ['leafsection', 'stainsetup', 'rootpath', 'polyp']) { if (FIGLIB && FIGLIB.F[k]) ANCHORS[k] = Object.keys(FIGLIB.get(k, {}).a || {}); }
-const TYPES = ['mcq', 'multi', 'num', 'scale', 'label', 'order', 'match', 'explain', 'grid', 'table', 'graph', 'sim', 'short', 'cloze', 'expr', 'say', 'para'];
+const TYPES = ['mcq', 'multi', 'num', 'scale', 'label', 'order', 'match', 'explain', 'grid', 'table', 'graph', 'sim', 'short', 'cloze', 'expr', 'say', 'para', 'repeat'];
 const WRITTEN = q => q.type === 'explain' || q.type === 'para';
 
 export function validate(c) {
@@ -65,6 +65,7 @@ export function validate(c) {
       case 'table': if (!q.rows.some(r => r.some(c => c && typeof c === 'object'))) errs.push(`${at}: table has no blank`); break;
       case 'short': if (!Array.isArray(q.accept) || !q.accept.length || !G.answerText(q)) errs.push(`${at}: short answer needs accepted answers (the first plain one is the model)`); break;
       case 'say': if (!q.word || !q.audio) errs.push(`${at}: say needs the word and its audio`); break;
+      case 'repeat': if (!Array.isArray(q.segs) || !q.segs.length || q.segs.some(g => !g.audio || !g.text || !g.ask || !(g.accept || []).length)) errs.push(`${at}: listen-and-repeat needs parts with audio, words, a question and answers`); break;
       case 'expr': if (!q.expr || !G.exprFn(q.expr)) errs.push(`${at}: expr needs a valid model expression`); break;
       case 'cloze': { const n = (String(q.text || '').match(/\{\d+\}/g) || []).length; if (!n || !Array.isArray(q.blanks) || q.blanks.length !== n || q.blanks.some(b => !b.length)) errs.push(`${at}: cloze needs one accepted-answer list per {n} gap`); break; }
     }
@@ -136,7 +137,8 @@ export function validate(c) {
   for (const f of Object.keys(c.tests).filter(k => k.length === 1)) {
     const pts = c.tests[f].reduce((a, q) => a + q.pts, 0);
     if (c.unit && c.unit.young) c.tests[f].filter(q => ['short', 'cloze', 'explain', 'para', 'num', 'expr', 'scale', 'table', 'graph'].includes(q.type)).forEach(q => errs.push(`test ${f} ${q.id}: young learners cannot type – ${q.type} is not allowed`));
-    if (pts !== 30) errs.push(`test ${f}: ${pts} marks (must be 30)`);
+    const four = c.tests[f].every(q => q.sec);   // ESL four-section papers (Listening, Reading, Use of English, Writing) are worth 40
+    if (pts !== (four ? 40 : 30)) errs.push(`test ${f}: ${pts} marks (must be ${four ? 40 : 30})`);
     if (!c.tests[f].some(q => ['label', 'grid', 'table', 'graph', 'scale'].includes(q.type) || q.fig || q.data || (c.unit && (c.unit.tiny || c.unit.esl) && (q.pic || q.ctx || ['match', 'order'].includes(q.type) || (q.options || []).some(o => o.e))))) errs.push(`test ${f}: needs a diagram or data question`);
     c.tests[f].forEach(q => checkQ(q, `test ${f}`));
     c.tests[f].filter(q => q.type === 'para' && !q.teacher).forEach(q => errs.push(`test ${f} ${q.id}: paragraph questions in a test must be teacher:true (the AI marks them first; unsure marks go to a teacher)`));

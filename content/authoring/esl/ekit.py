@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "young"))
 import ykit
 from ykit import *          # noqa: F401,F403  (kit, PIC, MC, MS, OD, MT, S, finish, ykey, YSection, YUnit, EXQ, pick, others)
 ykit.TAP.add("short")       # from Stage 6 learners also type single missing words
+ykit.TAP.update({"cloze", "repeat"})   # typed gap fills and listen-and-repeat (bankN.py)
 ykit.TAP.add("para")        # the writing task of a lesson: the learner writes their own sentences
 
 NAMES = ["Ali", "Mia", "Sam", "Zara", "Leo", "Ana", "Kim", "Ben", "Noor", "Tom", "Lina", "Omar"]
@@ -177,6 +178,12 @@ def extend(st, L):
     return m.EX.get(L["id"], {})
 
 
+def bank(st):
+    """bankN.py: hand-written typed practice rounds and four-section Unit Tests (see bank6.py), or None"""
+    try: return __import__(f"bank{st}")
+    except ImportError: return None
+
+
 class EUnit(YUnit):
     def __init__(self, n, title, strand, blurb, objectives, stage):
         super().__init__(n, title, strand, blurb, objectives, stage, "esl")
@@ -212,6 +219,15 @@ class EUnit(YUnit):
         s.young(T, EXQ(tpl_gram(g_pool[:1], o)), deep)
         if L["A"]: self.ttpl(L["id"], tpl_listen(L, L["l"][-1:], o))
         if L["P"]: s.pools["p"].insert(0, finish(writing(L, o), f"{self.pre}s{s.n}w01"))   # the learner's own writing opens Practice
+        bk = bank(st)
+        if bk and L["id"] in bk.BANK and self.n == 1:   # typed practice in rounds (bankN.py) replaces the template pools it names
+            keep = next((q for q in s.pools["r"] + s.pools["p"] if q.get("ctx")), None)   # one question on the lesson text stays in Core
+            for k, qs in bk.BANK[L["id"]].items():
+                s.pools[k] = []
+                if k == "r" and keep: s.add(k, {**keep, "id": None})
+                for q in qs: s.add(k, q)
+            kw = bk.BANK_KEEP_WRITING.get(L["id"])
+            if kw and L["P"]: s.add(kw, writing(L, o))
         # test-only items
         self.ttpl(L["id"], tpl_gram(g_res, o), tpl_read(L, q_res, o), tpl_tf(L, t_res, o), tpl_spell(s_res, o))
         if st >= 6:
@@ -222,7 +238,8 @@ class EUnit(YUnit):
 
     def eexport(self, titles, timing):
         """timing: {sid: {dur, src, poster, stops:[t, t], review:[[a,b],[a,b]], captions, chapters}} from the video render (or None)"""
-        tests = self.tests()
+        bk = bank(self.stage); own = bk and getattr(bk, "TESTS", {}).get(self.n)
+        tests = [[finish(q, f"{self.pre}t{P}q{i + 1:02d}") for i, q in enumerate(paper)] for P, paper in zip("AB", own)] if own else self.tests()
         st = self.stage; prim = st <= 6
         secs = []
         for s in self.sections:

@@ -59,7 +59,12 @@
     for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) { d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
       if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
     return d[m][n]; }
-  function typedOk(raw, accept) {
+  /* ESL grammar answers (q.strict): contractions count as their full form, but no spelling slip is forgiven (hasn't find ≠ hasn't found). */
+  const CONTR = [[/\bwon't\b/g, 'will not'], [/\bcan't\b/g, 'can not'], [/\bcannot\b/g, 'can not'], [/\bshan't\b/g, 'shall not'], [/n't\b/g, ' not'], [/'ve\b/g, ' have'], [/'re\b/g, ' are'], [/'m\b/g, ' am'], [/'ll\b/g, ' will'], [/'d\b/g, ' would']];
+  const expand = s => CONTR.reduce((t, [re, w]) => t.replace(re, w), normText(s)).replace(/\b(he|she|it|that|there|who|what|where)'s (been|got|gone|just|never|already|finished|found|done|made|seen|had|lived|written|visited|[a-z]+ed)\b/g, '$1 has $2').replace(/\b(he|she|it|that|there|who|what|where)'s\b/g, '$1 is').replace(/\s+/g, ' ').trim();
+  function typedOk(raw, accept, strict) {
+    if (strict) { const t = expand(raw); if (!t) return false;
+      return (accept || []).some(a => { a = String(a); if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) { const k = a.lastIndexOf('/'); try { return new RegExp(a.slice(1, k), a.slice(k + 1) || 'i').test(String(raw).replace(/[‘’]/g, "'")); } catch (e) { return false; } } return expand(a) === t; }); }
     const t = normText(raw); if (!t) return false;
     return (accept || []).some(a => { a = String(a);
       if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) { const k = a.lastIndexOf('/'); try { return new RegExp(a.slice(1, k), a.slice(k + 1) || 'i').test(String(raw)); } catch (e) { return false; } }
@@ -167,11 +172,11 @@
         out.frac = q.follow ? (plotFrac * 0.5 + (fOk ? 0.5 : 0)) : plotFrac; out.ok = plotFrac === 1 && fOk;
         if (plotFrac < 1) out.fb.push(`Correct points: ${good}/${want.size}${extra ? `, ${extra} extra point(s)` : ''}. For each row of the table: go along the x-axis to the value, then up to the y value.`); break;
       }
-      case 'say': { out.ok = !!(r && r.ok); out.frac = out.ok ? 1 : 0; out.answered = !!(r && r.tries); break; }
+      case 'say': case 'repeat': { out.ok = !!(r && r.ok); out.frac = out.ok ? 1 : 0; out.answered = !!(r && r.tries); break; }
       case 'short': {
         const txt = String(r || ''); if (!txt.trim()) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
-        out.ok = typedOk(txt, q.accept); out.frac = out.ok ? 1 : 0;
-        if (!out.ok) out.fb.push(q.hint || 'Not quite. Check the key word from the topic and its spelling.'); break;
+        out.ok = typedOk(txt, q.accept, q.strict); out.frac = out.ok ? 1 : 0;
+        if (!out.ok) { const m = (q.mis || []).find(x => typedOk(txt, x[0], true)); out.fb.push(m ? m[1] : q.hint || 'Not quite. Check the key word from the topic and its spelling.'); } break;
       }
       case 'expr': {
         const txt = exprClean(r, q.lhs); if (!txt) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
@@ -185,9 +190,9 @@
       }
       case 'cloze': {
         const a = Array.isArray(r) ? r : []; if (!a.some(x => String(x || '').trim())) { out.answered = false; out.fb.push('Type a word in each gap.'); break; }
-        const hits = q.blanks.map((b, i) => typedOk(a[i], b)); const good = hits.filter(Boolean).length;
+        const hits = q.blanks.map((b, i) => typedOk(a[i], b, q.strict)); const good = hits.filter(Boolean).length;
         out.hits = hits; out.frac = good / q.blanks.length; out.ok = good === q.blanks.length; out.detail = `${good}/${q.blanks.length} gaps correct`;
-        if (!out.ok) out.fb.push(q.hint || 'Re-read the whole sentence: which science word makes it true?'); break;
+        if (!out.ok) { const m = (q.mis || []).find(x => a.some(v => typedOk(v, x[0], true))); out.fb.push(m ? m[1] : q.hint || 'Re-read the whole sentence: which science word makes it true?'); } break;
       }
       case 'sim': {
         const t = r.trials || []; const objs = new Set(t.map(x => x.obj));
@@ -258,7 +263,7 @@
   /* A copy of a question safe to show before submission: no keys, no feedback, no model answers. */
   function stripKeys(q) {
     const s = { id: q.id, type: q.type, prompt: q.prompt, diff: q.diff, obj: q.obj, skill: q.skill };
-    if (q.pts != null) s.pts = q.pts; if (q.teacher) s.teacher = true; if (q.fig) s.fig = q.fig; if (q.ctx) s.ctx = q.ctx; if (q.fixed) s.fixed = true; if (q.data) s.data = q.data; if (q.sec) s.sec = q.sec;
+    if (q.pts != null) s.pts = q.pts; if (q.teacher) s.teacher = true; if (q.fig) s.fig = q.fig; if (q.ctx) s.ctx = q.ctx; if (q.fixed) s.fixed = true; if (q.data) s.data = q.data; if (q.sec) s.sec = q.sec; if (q.listen && q.listen.audio) s.listen = { title: q.listen.title, set: q.listen.set, audio: q.listen.audio };   // the recording, never its words
     switch (q.type) {
       case 'mcq': case 'multi': s.options = q.options.map(o => ({ t: o.t })); break;
       case 'num': case 'scale': s.unit = q.unit; s.units = q.units; if (q.bare) s.bare = true; break;
@@ -271,7 +276,7 @@
       case 'para': if (q.sentences) s.sentences = q.sentences; if (q.minWords) s.minWords = q.minWords; if (q.frame) s.frame = q.frame; break;
       case 'graph': s.x = q.x; s.y = q.y; if (q.table_rows) s.table_rows = q.table_rows; if (q.follow) s.follow = { prompt: q.follow.prompt, options: q.follow.options.map(o => ({ t: o.t })) }; break;
       case 'sim': s.sim = q.sim; break;
-      case 'short': if (q.width) s.width = q.width; break;
+      case 'short': if (q.width) s.width = q.width; if (q.lines) s.lines = q.lines; break;
       case 'expr': if (q.lhs) s.lhs = q.lhs; if (q.vars) s.vars = q.vars; break;
       case 'cloze': s.text = q.text; s.n = q.blanks.length; break;
     }
@@ -295,5 +300,5 @@
     if (pack.papers) out.papers = Object.fromEntries(Object.entries(pack.papers).map(([k, v]) => [k, Array.isArray(v) ? list(v, true) : v]));
     return out;
   }
-  return { applyOverrides, paraStats, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, exprFn, exprSame, TYPE_VI, DIFF, SCOPE_COUNT };
+  return { applyOverrides, paraStats, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, TYPE_VI, DIFF, SCOPE_COUNT };
 });

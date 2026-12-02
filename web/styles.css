@@ -1104,7 +1104,7 @@ table.grid.data caption { caption-side: top; text-align: left; font-weight: 700;
 .shortrow { margin: 10px 0; }
 .shortin { width: 100%; max-width: 32ch; font: inherit; font-size: 18px; padding: 10px 14px; border: 2px solid #8FA7C6; border-radius: 10px; }
 .shortin:focus, .gap:focus { outline: 3px solid #F3BF69; border-color: #0149AF; }
-p.cloze { font-size: 18px; line-height: 2.4; }
+p.cloze { font-size: 18px; line-height: 2.4; white-space: pre-line; }
 .gap { font: inherit; width: 11ch; padding: 4px 8px; margin: 0 4px; border: 0; border-bottom: 2px solid #0149AF; background: #FFF9EC; border-radius: 6px 6px 0 0; text-align: center; }
 .locked .shortin, .locked .gap { background: #F1F4F8; }
 @media print { .qctx { background: none; border: 1.5px solid #333; } }
@@ -2316,3 +2316,6 @@ body:has(.isle-sea){overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){.g-breathe,.isle-badge{animation:none}}
 .ujourney small{display:block}
 .bd3{grid-template-columns:repeat(3,1fr)}.bd3 figure svg{width:120px}.bd3 figure.mine figcaption b{color:#222}
+.secscores{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.lrseg{border:1px solid #DCE6F5;border-radius:12px;padding:12px;margin:10px 0}.lrseg.on{border-color:#0149AF;background:#F7FAFF}.lrseg.done{opacity:.75}.lrseg .lrt{background:#F2F6FC;border-radius:8px;padding:8px 10px;margin:8px 0;font-style:italic}
+.skillsum{display:grid;gap:8px}.skillrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid #EEF2F8;padding:6px 0}.skillrow b{min-width:190px}
