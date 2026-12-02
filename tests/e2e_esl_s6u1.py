@@ -89,7 +89,7 @@ with sync_playwright() as p:
         pg.evaluate("""(() => { const st = Core.cur(), d = st.test.drafts.A; Core.C.tests.A.forEach(q => { d.answers[q.id] = q.type === 'mcq' ? 0 : q.type === 'cloze' ? ['nervous', 'x'] : q.type === 'para' ? 'My First Swim. I have never been so scared. Last year I swam in the sea and I felt proud.' : 'nervous'; }); Core.persist(); })()""")
         pg.click('#submitTest'); pg.wait_for_timeout(400); pg.click('.modal-bg button:has-text("Submit")'); pg.wait_for_timeout(3000)
         res = pg.inner_text('#main')
-        ok('Awaiting marking' in res and 'Listening:' in res and 'writing being marked' in res, f'T5 {name}: after submitting, the writing waits for a marker and the other sections already show their marks')
+        ok('Awaiting marking' in res and 'Listening:' in res and 'writing being marked' in res and 'went wrong' not in res, f'T5 {name}: after submitting, the writing waits for a marker and the other sections already show their marks')
         ok(not errs, f'E1 {name}: no page errors {errs[:1]}')
         ok(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), f'E2 {name}: no sideways scrolling')
         b.close()
