@@ -7,7 +7,8 @@ const key = await C.subtle.importKey('raw', Buffer.from(fs.readFileSync(kf, 'utf
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : /\.mp3$/.test(e.name) ? [path.join(d, e.name)] : []);
 let n = 0;
 for (const f of walk(SRC)) {
-  const rel = path.relative(SRC, f).replace(/\.mp3$/, ''), iv = C.getRandomValues(new Uint8Array(12));
+  const rel = path.relative(SRC, f).replace(/\.mp3$/, ''), out = path.join(OUT, rel + '.enc'), iv = C.getRandomValues(new Uint8Array(12));
+  if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(f).mtimeMs) continue;   // already sealed: keep the committed ciphertext
   const ct = new Uint8Array(await C.subtle.encrypt({ name: 'AES-GCM', iv }, key, fs.readFileSync(f)));
   fs.mkdirSync(path.dirname(path.join(OUT, rel)), { recursive: true }); fs.writeFileSync(path.join(OUT, rel + '.enc'), Buffer.concat([Buffer.from(iv), Buffer.from(ct)])); n++;
 }
