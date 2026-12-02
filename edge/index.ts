@@ -9,7 +9,7 @@ import { handle as aiMark } from '__LIB__/ai-mark.js';
 import { handle as challenge } from '__LIB__/challenge.js';
 import { handle as speak } from '__LIB__/speak.js';
 import { handle as paddleWebhook } from '__LIB__/paddle-webhook.js';
-import { G, setUnits } from '__LIB__/supa.js';
+import { G, setUnits, getUser } from '__LIB__/supa.js';
 import { UNITS } from '__UNITS__';
 setUnits(UNITS);
 
@@ -28,6 +28,7 @@ Deno.serve(async (req: Request) => {
   const name = url.pathname.split('/').filter(Boolean).pop() || '';
   const route = ROUTES[name];
   if (name === 'health') return Response.json(await health(), { headers: h });
+  if (name === 'audio') return audio(req, url, h);
   if (!route) return Response.json({ error: 'not_found' }, { status: 404, headers: h });
   let body: unknown = {};
   const hook = name === 'paddle-webhook';   // the webhook needs the raw body and the Paddle-Signature header
@@ -44,6 +45,21 @@ Deno.serve(async (req: Request) => {
     return Response.json({ error: 'server' }, { status: s && s < 500 ? s : 500, headers: h });
   }
 });
+
+// Licensed audio (Cambridge Global English): signed-in users only; decrypted from the commit-pinned sealed copy, never public.
+const SEALED = '__SEALED__';
+const AUDIO: Record<string, Uint8Array> = {};
+async function audio(req: Request, url: URL, h: Record<string, string>) {
+  const f = url.searchParams.get('f') || '';
+  if (!SEALED.startsWith('http') || !/^[a-z0-9]+\/[a-z0-9-]+$/.test(f)) return Response.json({ error: 'not_found' }, { status: 404, headers: h });
+  const user = await getUser({ headers: { authorization: req.headers.get('authorization') || '' } });
+  if (!user) return Response.json({ error: 'auth' }, { status: 401, headers: h });
+  try {
+    const { openSealed } = await import(SEALED + '/loader.js');
+    const bytes = AUDIO[f] = AUDIO[f] || await openSealed(`${SEALED}/audio/${f}.enc`);
+    return new Response(bytes, { headers: { ...h, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, max-age=3600' } });
+  } catch (e) { console.error(e); const s = (e as { status?: number }).status; return Response.json({ error: 'audio' }, { status: s || 502, headers: h }); }
+}
 
 // Deployment self-check: answer-key checksum + every paper marked with its own keys must score full automatic marks.
 async function health() {

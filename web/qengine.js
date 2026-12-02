@@ -299,7 +299,7 @@
       const L = q.listen, who = [...new Set(L.lines.map(x => x[0]))];
       const say = rate => { if (L.audio && window.Primary) return window.Primary.play(L.audio, rate > 0.9 ? 1 : 0.8); speechSynthesis.cancel(); L.lines.forEach(([w, t]) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = rate; u.pitch = 0.8 + 0.45 * (who.indexOf(w) % 3); speechSynthesis.speak(u); }); };
       const words = el('div', { class: 'ctx listenwords', hidden: true }, ...L.lines.map(([w, t]) => el('p', {}, el('b', {}, w + ': '), t)));
-      const show = el('button', { type: 'button', class: 'btn small ghost', onclick: () => { if (!(rec.done || rec.tries)) { show.textContent = '📄 Answer first, then read the words'; return; } words.hidden = !words.hidden; } }, '📄 Show the words');
+      const show = !L.lines.length ? null : el('button', { type: 'button', class: 'btn small ghost', onclick: () => { if (!(rec.done || rec.tries)) { show.textContent = '📄 Answer first, then read the words'; return; } words.hidden = !words.hidden; } }, '📄 Show the words');
       host.append(el('p', { class: 'muted listenset' }, L.set), el('div', { class: 'audiobar', role: 'group', 'aria-label': 'Listen' },
         el('button', { type: 'button', class: 'btn small listen', onclick: () => say(0.95) }, '🔊 Listen'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => say(0.7) }, '🐢 Slowly'), show), words);
     }

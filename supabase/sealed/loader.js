@@ -16,3 +16,10 @@ export async function loadUnits(url) {
   const txt = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   return JSON.parse(txt);
 }
+// Licensed audio (tools/seal-audio.mjs): iv (12 bytes) + AES-GCM ciphertext, no gzip. Returns the mp3 bytes.
+export async function openSealed(url) {
+  const res = await fetch(url); if (!res.ok) throw Object.assign(new Error('sealed audio fetch ' + res.status), { status: res.status === 404 ? 404 : 502 });
+  const raw = new Uint8Array(await res.arrayBuffer());
+  const key = await crypto.subtle.importKey('raw', b64(await unitsKey()), 'AES-GCM', false, ['decrypt']);
+  return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12)));
+}

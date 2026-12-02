@@ -45,6 +45,7 @@
     return {
       mode: 'demo', label: 'Preview – data stays in this browser',
       async me() { const a = acct(); return a ? { user: { id: a.id, email: a.email }, profile: a.profile } : null; },
+      async audioUrl(f) { return `media/esl/cup/${f}.mp3`; },   // licensed audio: local copy in preview mode (git-ignored)
       async signUp(form) { // same checks as api/signup.js
         const email = String(form.email || '').trim().toLowerCase(), name = String(form.name || '').trim().replace(/\s+/g, ' ');
         const EM = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/, y = new Date().getFullYear(), by = Number(form.birthYear);
@@ -326,6 +327,7 @@
       const t = await r.text(); if (!r.ok) throw err('db', { status: r.status, detail: t.slice(0, 200) }); return t ? JSON.parse(t) : null;
     }
     const rpc = (fn, args) => rest(`rpc/${fn}`, { method: 'POST', body: args || {} });
+    const AUD = {};
     async function api(path, { method = 'GET', body } = {}) {
       const r = await fetch(`${CFG.apiBase || '/api'}/${path}`, { method, headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }, body: body == null ? undefined : JSON.stringify(body) });
       const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'server', j); return j;
@@ -389,6 +391,9 @@
       async submitTest(b) { return api('submit-test', { method: 'POST', body: b }); },
       async aiMark(b) { return api('ai-mark', { method: 'POST', body: b }); },
       async speak(b) { try { return await api('speak', { method: 'POST', body: b }); } catch (e) { return { via: 'none' }; } },
+      // licensed audio: only for signed-in users, fetched with the login token and played from memory (never a public URL)
+      async audioUrl(f) { AUD[f] = AUD[f] || (async () => { const r = await fetch(`${CFG.apiBase || '/api'}/audio?f=${encodeURIComponent(f)}`, { headers: { Authorization: `Bearer ${await token()}` } });
+        if (!r.ok) { delete AUD[f]; throw new Error('audio ' + r.status); } return URL.createObjectURL(await r.blob()); })(); return AUD[f]; },
       async challenge(b) { return api('challenge', { method: 'POST', body: b }); },
       async markingQueue() { return (await api('marking')).queue; },
       async markAttempt(attemptId, grades) { return (await api('marking', { method: 'POST', body: { attemptId, grades } })).attempt; },

@@ -7,6 +7,7 @@
   /* ---------------- audio ---------------- */
   let playing = null;
   function play(src, rate = 1) {
+    if (/^cup:/.test(src)) return window.Backend.audioUrl(src.slice(4)).then(u => play(u, rate)).catch(() => { });   // licensed audio (Backend.audioUrl)
     try { if (playing) { playing.pause(); } const a = new Audio(src); a.playbackRate = rate; a.preservesPitch = true; playing = a; return a.play().catch(() => { }); } catch (e) { return Promise.resolve(); }
   }
   A.play = play;

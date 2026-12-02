@@ -24,7 +24,7 @@ wr('_shared/signup.js', handler(rd('api/signup.js'), 'mini.js'));
 // EDGE_SEALED=1 (with EDGE_LIB): keys are not uploaded; api/sealed.js fetches supabase/sealed/units.enc from the same
 // commit and decrypts it with the UNITS_KEY secret (see tools/seal-keys.mjs).
 const SEALED = process.env.EDGE_SEALED === '1' && LIB.startsWith('http');
-wr('api/index.ts', rd('edge/index.ts').replaceAll('__LIB__', LIB).replaceAll('__UNITS__', SEALED ? './sealed.js' : './units.js'));
+wr('api/index.ts', rd('edge/index.ts').replaceAll('__LIB__', LIB).replaceAll('__UNITS__', SEALED ? './sealed.js' : './units.js').replaceAll('__SEALED__', SEALED ? LIB.replace(/\/functions\/_shared\/?$/, '/sealed') : ''));
 if (SEALED) { const base = LIB.replace(/\/functions\/_shared\/?$/, ''); wr('api/sealed.js', `import { loadUnits } from '${base}/sealed/loader.js';\nexport const UNITS = await loadUnits('${base}/sealed/units.enc');\n`); }
 wr('signup/index.ts', rd('edge/signup-index.ts').replaceAll('__LIB__', LIB));
 const units = fs.existsSync(path.join(ROOT, 'server/private')) ? fs.readdirSync(path.join(ROOT, 'server/private')).filter((f) => f.endsWith('.tests.json')).map((f) => f.replace('.tests.json', '')) : [];

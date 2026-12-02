@@ -3,10 +3,9 @@
 BANK["1.1"] = {"r": [...], "p": [...], "a": [...], "m": [...]} replaces those Practice pools of the lesson (pools not given keep the
 template questions). TESTS[unit] = (paper A, paper B): 29 items, 40 marks, sections A Listening / B Reading / C Use of English / D Writing.
 Grammar answers are marked strictly (q.strict): contractions = full forms, no spelling slip forgiven. mis = [[wrong answers], targeted feedback].
-Every sentence, text and listening script is a Camday original (Noor and Leo cross the Future City to find Professor Quill's treasure)."""
+Every sentence and text is a Camday original; listening uses the licensed Global English 6 recordings (Noor and Leo cross the Future City to find Professor Quill's treasure)."""
 from ekit import Q, S, MC, CZ
 
-AUD = "/media/esl/a/s6u1/"
 PP, PR, VP, TN, FE, RD, WR = "Present perfect", "Prepositions", "Verb patterns", "Present perfect or past simple", "Feelings", "Reading for evidence", "Writing"
 
 
@@ -37,27 +36,23 @@ def W(task, pts, model, words=20, sent=(2, 4), need=None, sk=WR, o="O1", d="H", 
 
 
 # ------------------------------------------------------------------ Lesson 1.1: feelings, then the present perfect
-CLUE = {"title": "The clue cards", "set": "Noor and Leo are at the gate of the Future City. They look at four picture cards and say how each one makes them feel.", "audio": AUD + "clue-cards.mp3",
-        "lines": [["Leo", "Card one is a street dog. Dogs make me feel nervous. A dog chased me last year."],
-                  ["Noor", "Really? I feel happy when I see a dog. But card two makes me angry. It shows a river full of plastic."],
-                  ["Leo", "Me too. Pollution harms the fish. I get angry when people throw rubbish in the water."],
-                  ["Noor", "Look at card three. It's a rollercoaster! I get excited when I go fast."],
-                  ["Leo", "Not me. Rollercoasters make me feel scared. I have never been on one."],
-                  ["Noor", "And card four is a telescope. I'm interested in the stars. I've just read a book about planets."],
-                  ["Leo", "So we both get angry about pollution. That is our connection!"]]}
+# Listening uses the original Cambridge Global English 6 recordings (Camday holds a written CUP licence, 2 Dec 2026). They are served
+# only to signed-in learners through the api route `audio` (cup:<file>, sealed copies in supabase/sealed/audio); the words of
+# Tracks 01 and 03 are not shown, Track 02 is shown part by part for listen-and-repeat.
+T01 = {"title": "Track 01 · Photos and feelings", "set": "Two boys look at some photos and say how each one makes them feel.", "audio": "cup:ge6/track01", "lines": []}
+T03 = {"title": "Track 03 · Comparing our drawings", "set": "Two boys compare the drawings and words on their Connections game papers.", "audio": "cup:ge6/track03", "lines": []}
 
-LR = Q.base("repeat", "The gate guide explains the Feelings Map game. For each part: listen, read the words, say them (record yourself if you like), then answer.", "M", "O1", "Listening",
-            segs=[{"audio": AUD + "lr1.mp3", "text": "Welcome, explorers! Today we are going to play the Feelings Map game.", "ask": "What is the name of the game?", "accept": A("the Feelings Map game|Feelings Map|the Feelings Map|Feelings Map game"), "hint": "Listen for the word 'game'. What two words come before it?", "why": "The guide says: the Feelings Map game."},
-                  {"audio": AUD + "lr2.mp3", "text": "First, take a piece of paper and fold it into six boxes.", "ask": "How many boxes do you make?", "accept": A("six|6|six boxes|6 boxes"), "hint": "Listen to the end of the sentence: fold it into … boxes.", "why": "Fold the paper into six boxes."},
-                  {"audio": AUD + "lr3.mp3", "text": "In each box, draw a picture or write a word.", "ask": "Type the two verbs: what can you do in each box?", "accept": ["/^\\s*(draw\\s*(,|and|or|&)\\s*write|write\\s*(,|and|or|&)\\s*draw)\\s*\\.?\\s*$/i"], "hint": "Two action words: … a picture or … a word.", "why": "draw (a picture) and write (a word)."},
-                  {"audio": AUD + "lr4.mp3", "text": "The feelings are happy, excited, nervous, angry, interested and scared.", "ask": "Type two of the six feelings.", "accept": ["/^\\s*(happy|excited|nervous|angry|interested|scared)\\s*(,|and|&)?\\s*(happy|excited|nervous|angry|interested|scared)\\s*\\.?\\s*$/i"], "hint": "Type two words with a comma between them, e.g. happy, scared.", "why": "Any two of: happy, excited, nervous, angry, interested, scared."},
-                  {"audio": AUD + "lr5.mp3", "text": "Look at my example. I have drawn a rocket. Why do you think I have drawn a rocket?", "ask": "What has the guide drawn?", "accept": A("a rocket|rocket|she has drawn a rocket|the guide has drawn a rocket|he has drawn a rocket"), "hint": "I have drawn a … ?", "why": "I have drawn a rocket. Now say your own guess: I think you have drawn a rocket because …"}])
+LR = Q.base("repeat", "Track 02: the teacher explains the Connections game. For each part: listen, read the words, say them (record yourself if you like), then answer.", "M", "O1", "Listening",
+            segs=[{"audio": "cup:ge6/track02-1", "text": "Listen everyone. We're going to play the Connections game!", "ask": "What is the name of the game?", "accept": A("the Connections game|Connections|the Connections|Connections game"), "hint": "Listen for the word 'game'. Which word comes before it?", "why": "The teacher says: the Connections game."},
+                  {"audio": "cup:ge6/track02-2", "text": "First, you take a piece of paper and divide it into six parts.", "ask": "How many parts do you divide the paper into?", "accept": A("six|6|six parts|6 parts"), "hint": "Listen to the end: divide it into … parts.", "why": "Divide the paper into six parts."},
+                  {"audio": "cup:ge6/track02-3", "text": "Then, in each part, I want you to draw something or write a word that you connect with one of the emotions:", "ask": "Type the two verbs: what can you do in each part?", "accept": A("/^\\s*(draw\\s*(,|and|or|&)\\s*write|write\\s*(,|and|or|&)\\s*draw)\\s*\\.?\\s*$/i || draw and write"), "hint": "Two action words: … something or … a word.", "why": "draw (something) and write (a word)."},
+                  {"audio": "cup:ge6/track02-4", "text": "happy, excited, nervous, angry, interested, scared. We are going to find out what connects us.", "ask": "Type two of the six emotions.", "accept": A("/^\\s*(happy|excited|nervous|angry|interested|scared)\\s*(,|and|&)?\\s*(happy|excited|nervous|angry|interested|scared)\\s*\\.?\\s*$/i || happy, scared"), "hint": "Type two words with a comma between them, e.g. happy, scared.", "why": "Any two of: happy, excited, nervous, angry, interested, scared."},
+                  {"audio": "cup:ge6/track02-5", "text": "Look at my example here … I have drawn a car. Why do you think I've drawn …", "ask": "What has the teacher drawn?", "accept": A("a car|car|she has drawn a car|he has drawn a car|the teacher has drawn a car"), "hint": "I have drawn a … ?", "why": "I have drawn a car. Now say your own guess: I think you have drawn a car because …"}])
 
-L1 = [F("Listen to “The clue cards”. Type the feeling: dogs make Leo feel ___.", "nervous", "Listen to Leo's first line: Dogs make me feel …", "Leo: Dogs make me feel nervous.", (("scared", "Leo says scared about a different card. Listen to card one again."),), sk=FE, listen=CLUE),
-      F("Listen again. Which feeling does Noor have when she goes fast? Type one word.", "excited", "Card three: I get … when I go fast.", "Noor: I get excited when I go fast.", (("happy", "Noor is happy about dogs. What does she say about card three?"),), sk=FE, listen=CLUE),
-      F("Listen again. Which feeling do BOTH children have about the river full of plastic? Type one word.", "angry", "Noor says card two makes her … Leo says: Me too.", "Both children are angry about pollution: that is their connection.", sk=FE, listen=CLUE),
-      F("Write the reason. Complete Leo's sentence with your own words: “Dogs make me feel nervous because ___.”",
-        "/(a\\s+)?dog\\s+(chased|ran\\s+after)\\s+(him|me)|(was|got)\\s+chased\\s+by\\s+a\\s+dog/i", "What happened to Leo last year?", "Because a dog chased him (me) last year.", sk=FE, listen=CLUE, ans="a dog chased me last year")]
+L1 = [F("Listen to Track 01. How does the cat photo make the first boy feel? Type one word.", "nervous", "Listen to the start: the cat photo makes me feel …", "The cat photo makes him feel nervous.", (("scared", "He uses a different word for the cat. Listen to the start again."),), sk=FE, listen=T01),
+      F("Listen again. Complete the reason: his grandma's cat always jumps on him and ___ him.", "scratches", "What does a cat do with its claws?", "That cat always jumps on him and scratches him.", (("scratch", "Grammar check: the cat always … him → scratches (he/she/it + s)."),), sk=FE, listen=T01),
+      F("Listen again. Which photo makes the second boy angry? Type the animal.", "polar bear|a polar bear|the polar bear|polar bears", "It lives in the Arctic.", "The picture of the polar bear makes him angry.", sk=FE, listen=T01),
+      F("Write the reason. Complete: “I get angry when pollution ___ wild animals.”", "harms|hurts", "Which verb means 'hurts or damages'? Remember he/she/it + s.", "I get angry when pollution harms wild animals.", (("harm", "pollution = it → harms."),), sk=FE, listen=T01)]
 
 PP1 = F("Example: Leo / just / find / a clue → Leo has just found a clue.\nNow you: Noor / just / unlock / the gate → Noor ___ the gate.", "has just unlocked",
         "Look at the gap: Noor is one person – has or have? Then put just before the past participle.",
@@ -67,10 +62,10 @@ PP2 = F("We ___ (not / find) the blue gem yet.", "have not found",
         "Where does not go: before or after have? And which form of find comes after have?",
         "We have not (haven't) found: have + not + past participle. find → found → found. Compare: I have found / She has found.",
         (("have not find|haven't find", "Look at the verb after haven't: it needs the past participle. find → ?"), ("has not found|hasn't found", "Check the helper verb: we → have."), ("didn't find|did not find", "yet tells you to use the present perfect: have/has + not + past participle.")))
-WCMP = W("Compare Leo and Noor from “The clue cards”. Write 2–3 sentences: one feeling they share and one difference. Use both, but or too.",
-         [("says a feeling both children share (angry about pollution / plastic)", "both|too|also|connection"), ("says a difference (e.g. dogs: nervous / happy, or rollercoasters: scared / excited)", "but|whereas|while|however"),
+WCMP = W("Compare the two boys in Track 01. Write 2–3 sentences: one feeling they share and one difference. Use both, but or too.",
+         [("says a feeling both boys share (angry about the polar bear / pollution)", "both|too|also|me too"), ("says a difference (e.g. the cat: nervous / happy, or the scorpion: scared / cool)", "but|whereas|while|however"),
           ("uses a feeling word correctly", "nervous|angry|excited|scared|happy|interested")],
-         "Leo and Noor both get angry about pollution in the river. Leo feels nervous about dogs, but Noor feels happy when she sees one. Noor gets excited on rollercoasters, but Leo is scared of them.", words=18, sent=(2, 3), sk=WR)
+         "Both boys get angry about the polar bear photo because pollution harms wild animals. The cat photo makes the first boy nervous, but the second boy loves most animals. The scorpion makes the first boy scared, but his friend thinks it is cool.", words=18, sent=(2, 3), sk=WR)
 PP3 = C("Complete the question. Use ever and the verb in brackets.", "{0} you {1} (ride) on a sky train?", ["have", "ever ridden"],
         "Questions start with the helper verb. ride is irregular: ride – rode – ?",
         "Have you ever ridden …? ride → rode → ridden. ever goes between you and the past participle.",
@@ -235,49 +230,22 @@ def paper(t1, t2, text, rq, gq, wq):
     return out
 
 
-def L_(title, set_, f, lines): return {"title": title, "set": set_, "audio": AUD + f, "lines": lines}
-
-
-TA1 = L_("Photos at the Sky Museum", "Maya and Sam look at photos in the Sky Museum and say how they feel.", "testA-1.mp3",
-         [["Maya", "Look at these photos. This one of a thunderstorm makes me feel nervous. Last summer a storm broke our kitchen window."],
-          ["Sam", "I don't mind storms. But the photo of the beach covered in plastic bottles makes me angry. Plastic harms turtles and seabirds."],
-          ["Maya", "I agree. What about the robot football match?"],
-          ["Sam", "That's awesome! I get excited when I watch robots play, because they never get tired."],
-          ["Maya", "And look at the jellyfish. It makes me feel scared. My brother was stung by one on holiday and he had to see a doctor."]])
-TA2 = L_("Two feelings cards", "Ella and Tom compare their Feelings Map cards.", "testA-2.mp3",
-         [["Ella", "Have you finished your card yet?"], ["Tom", "Yes, I've just finished it. Oh look, we've both drawn a guitar!"],
-          ["Ella", "I play the guitar in a band. I get nervous before concerts, but I feel really happy afterwards."],
-          ["Tom", "I don't play it. My uncle plays, and he's taught me three songs, though."],
-          ["Ella", "Why have you written 'homework'?"], ["Tom", "Too much homework makes me feel stressed. What about you?"],
-          ["Ella", "Not me. I quite like homework. But I've written 'late'. I get angry when people are late."], ["Tom", "Me too! That's a connection."]])
-TB1 = L_("At the animal rescue centre", "Kai and Lucy visit an animal rescue centre and talk about the animals.", "testB-1.mp3",
-         [["Kai", "Look at the parrot. Parrots make me feel nervous. One bit my finger at the zoo when I was six."],
-          ["Lucy", "Oh no! I love parrots. But this sign makes me angry. It says people left these puppies by the road."],
-          ["Kai", "That's awful. Why do people do that?"], ["Lucy", "I don't know. Look, the tortoise! I'm really interested in tortoises. They can live for more than a hundred years."],
-          ["Kai", "And the snake? It makes me feel scared. My cousin found one in her shoe last month!"]])
-TB2 = L_("Two connections cards", "Rosa and Ben compare their connections cards.", "testB-2.mp3",
-         [["Rosa", "Have you finished yet?"], ["Ben", "Nearly. Oh, we've both drawn a bike!"],
-          ["Rosa", "I ride my bike to school every day. I feel happy when I ride fast down the hill."],
-          ["Ben", "I've only ridden mine twice. I fell off once, so I get nervous on busy roads."],
-          ["Rosa", "Why have you drawn a cake?"], ["Ben", "Baking makes me feel calm. I've made three cakes this week."],
-          ["Rosa", "I've never baked anything! But I've written 'noise'. Loud noise makes me angry."], ["Ben", "Me too! That's our connection."]])
-
-LA1 = [F("How does the storm photo make Maya feel? Type one word.", "nervous", "", "Maya: This one of a thunderstorm makes me feel nervous.", sk="Listening"),
-       MC("What happened to Maya's family last summer?", "A storm broke their kitchen window.", ["A storm broke their car.", "Their kitchen was flooded."], reason="Last summer a storm broke our kitchen window."),
-       F("Which photo makes Sam angry? Type the words: the beach covered in ___.", "plastic bottles|plastic", "", "the beach covered in plastic bottles", sk="Listening"),
-       C("Complete the reasons. (2 marks)", "Sam gets excited because robots never get {0}. Maya is scared of jellyfish because her brother was {1} by one.", ["tired", "stung"], "", "never get tired / was stung by one.", sk="Listening")]
-LA2 = [F("What have both friends drawn? Type one word.", "guitar|a guitar", "", "we've both drawn a guitar", sk="Listening"),
-       F("How does Ella feel before concerts? Type one word.", "nervous", "", "I get nervous before concerts", sk="Listening"),
-       MC("What do we know about Tom and the guitar?", "He doesn't play, but his uncle has taught him three songs.", ["He plays in a band with Ella.", "He has never touched a guitar."], reason="I don't play it … he's taught me three songs, though."),
-       C("Complete the summary. (2 marks)", "One difference: Ella likes homework, but too much homework makes Tom feel {0}. Their connection: they both get {1} when people are late.", ["stressed", "angry"], "", "stressed / angry", sk="Listening")]
-LB1 = [F("How do parrots make Kai feel? Type one word.", "nervous", "", "Parrots make me feel nervous.", sk="Listening"),
-       MC("Why do parrots make Kai feel like this?", "One bit his finger at the zoo.", ["One flew into his house.", "His cousin found one in her shoe."], reason="One bit my finger at the zoo when I was six."),
-       F("What makes Lucy angry? Type: people left the ___ by the road.", "puppies", "", "people left these puppies by the road", sk="Listening"),
-       C("Complete the reasons. (2 marks)", "Lucy is interested in tortoises because they can live for more than a {0} years. Kai is scared of snakes because his cousin found one in her {1}.", ["hundred|100", "shoe"], "", "a hundred years / in her shoe.", sk="Listening")]
-LB2 = [F("What have both friends drawn? Type one word.", "bike|a bike|bicycle", "", "we've both drawn a bike", sk="Listening"),
-       F("How does Ben feel on busy roads? Type one word.", "nervous", "", "I get nervous on busy roads", sk="Listening"),
-       MC("Which is true about Ben?", "He has made three cakes this week.", ["He rides to school every day.", "He has never baked anything."], reason="I've made three cakes this week."),
-       C("Complete the summary. (2 marks)", "One difference: Rosa has never {0} anything, but Ben bakes. Their connection: loud {1} makes them both angry.", ["baked", "noise"], "", "baked / noise", sk="Listening")]
+LA1 = [F("How does the first boy feel when he makes things in the video game? Type one word.", "excited", "", "I get excited when I make things.", sk="Listening"),
+       MC("Why does the first boy think the game is awesome?", "You can build cool buildings and whole new worlds.", ["You can play it with your grandma.", "It teaches you about animals."], reason="You can build really cool buildings and whole new worlds."),
+       F("How does the scorpion photo make the first boy feel? Type one word.", "scared", "", "That makes me feel scared.", sk="Listening"),
+       C("Complete the reason. (2 marks)", "His uncle was {0} by a scorpion in the {1} and had to go to hospital.", ["bitten", "desert"], "", "bitten / desert", sk="Listening")]
+LA2 = [F("What have both boys drawn? Type one word.", "football|a football", "", "we've both drawn a football", sk="Listening"),
+       F("Who does the first boy like watching football with? Type: his ___.", "dad|father", "", "with my dad", sk="Listening"),
+       MC("What does the second boy prefer?", "playing football", ["watching football on TV", "going to games with his dad"], reason="I like watching football too, but I prefer playing it."),
+       C("Complete the summary. (2 marks)", "The first boy wrote '{0}' because unkind people make him angry. The second boy wrote '{1}', which is similar.", ["mean", "bully"], "", "mean / bully", sk="Listening")]
+LB1 = [F("How do most animals make the second boy feel? Type one word.", "happy", "", "they make me feel happy", sk="Listening"),
+       MC("Where did the second boy watch a documentary about the Arctic?", "in class", ["at home", "at the zoo"], reason="a documentary I watched in class"),
+       F("What does the second boy say about the scorpion? It's so ___.", "cool", "", "that's so cool", sk="Listening"),
+       C("Complete the reason. (2 marks)", "Pollution causes {0} to melt in the Arctic, so polar bears can't hunt and they {1}.", ["ice", "starve"], "", "ice / starve", sk="Listening")]
+LB2 = [F("What makes the first boy excited at football games? The big ___ and the chanting.", "crowds|crowd", "", "the big crowds and the chanting", sk="Listening"),
+       F("How does the second boy feel before a match? Type one word.", "nervous", "", "I get nervous before a match", sk="Listening"),
+       MC("When does the second boy feel really happy?", "when his team wins", ["when he watches with his dad", "when the crowd chants"], reason="I feel really happy when we win."),
+       C("Complete the summary. (2 marks)", "One difference: the first boy really likes {0} football, but the second boy prefers {1} it.", ["watching", "playing"], "", "watching / playing", sk="Listening")]
 
 TXA = """The Lighthouse Club
 Ana has lived on Gull Island for three weeks. Before that, she lived in a flat in the centre of a busy city, where the only water she saw was in the swimming pool.
@@ -343,4 +311,4 @@ def writing_set(sfx):
     return [q27, q28, q29]
 
 
-TESTS = {1: (paper((TA1, LA1), (TA2, LA2), TXA, RA, GA, writing_set("")), paper((TB1, LB1), (TB2, LB2), TXB, RB, GB, writing_set("")))}
+TESTS = {1: (paper((T01, LA1), (T03, LA2), TXA, RA, GA, writing_set("")), paper((T01, LB1), (T03, LB2), TXB, RB, GB, writing_set("")))}

@@ -27,6 +27,10 @@ with sync_playwright() as p:
         pg.evaluate("""(async()=>{ await Backend.signUp({email:'s6u1@example.com',password:'password123',name:'Pia Pilot',birthYear:2014,grade:'Year 6',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.buy([26], 0).catch(() => {}); await Core.switchStage(26); await Core.switchUnit(1); location.hash='profile'; })()""")
         pg.wait_for_timeout(2500); pg.click('#simAll'); pg.wait_for_timeout(800)
         pg.evaluate("(() => { const st = Core.cur(); for (const k in st.items) if (st.items[k].sim) delete st.items[k]; Core.persist(); })()")   # lessons read, questions not done
+        au = pg.evaluate("""(async () => { const qs = Core.C.sections.flatMap(s => ['req','prac','adv','more'].flatMap(k => s[k] || [])).concat(Core.C.tests.A, Core.C.tests.B);
+          const srcs = [...new Set(qs.flatMap(q => [q.listen && q.listen.audio].concat((q.segs || []).map(g => g.audio))).filter(Boolean))];
+          const ok = await Promise.all(srcs.map(async s => (await fetch(await Backend.audioUrl(s.slice(4)))).status)); return [srcs.length, srcs.every(s => s.startsWith('cup:')), ok.every(x => x === 200)]; })()""")
+        ok(au[0] == 7 and au[1] and au[2], f'A1 {name}: all listening uses the original Global English tracks (Track 01, 02 in 5 parts, 03) and every file plays {au}')
         # --- strict grammar marking + targeted feedback (lesson 1.1, "Noor ___ the gate")
         open_q(pg, '1.1', 'req', "q => (q.accept||[]).includes('has just unlocked')")
         fb = check(pg, 'has just unlock')
@@ -44,7 +48,7 @@ with sync_playwright() as p:
         # --- listen and repeat with no microphone
         open_q(pg, '1.1', 'req', "q => q.type === 'repeat'")
         ok(pg.query_selector('.lrseg .lrt').is_hidden(), f'L1 {name}: the words stay hidden until the first listen')
-        for k, ans in enumerate(['the Feelings Map game', '6', 'draw and write', 'happy, scared', 'a rocket']):
+        for k, ans in enumerate(['the Connections game', '6', 'draw and write', 'happy, scared', 'a car']):
             seg = pg.query_selector_all('.lrseg')[k]
             seg.query_selector('.listen').click(); pg.wait_for_timeout(150)
             if k == 0: ok(seg.query_selector('.lrt').is_visible(), f'L2 {name}: after one listen the words appear')
