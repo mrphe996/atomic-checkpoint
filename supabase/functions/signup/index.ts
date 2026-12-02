@@ -1,5 +1,5 @@
 // Test-phase sign-up (DIRECT_SIGNUP=on, the default). Generated with tools/build-edge.mjs from api/signup.js.
-import { handle } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/fa599b834adc52340e1b88bdd629686b6fa14c19/supabase/functions/_shared/signup.js';
+import { handle } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/5ea0b7876b18f46a4303d801e4a6e97ffb495122/supabase/functions/_shared/signup.js';
 const H = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: H });
