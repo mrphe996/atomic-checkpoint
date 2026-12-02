@@ -2,86 +2,12 @@
 """Camday ESL Stage 7 (ages 11–12). Original texts and questions written by the Camday teaching team."""
 
 from stage7_u01 import UNIT as UNIT1_GE7
+from stage7_u02 import UNIT as UNIT2_GE7
 REBUILT = True   # Stage 7 is being rebuilt on Global English 7: lessons without a new video are reading lessons
 
 UNITS = [
 UNIT1_GE7,   # Unit 1 rebuilt on Global English 7 Unit 1 (stage7_u01.py)
-("Explaining the World", "Explanatory writing", "Explanation texts, cause and effect connectives, the zero conditional and the passive with modal verbs.", """
-L 2.1 | Why do volcanoes erupt? | Read an explanation and use cause-and-effect connectives.
-W magma | hot liquid rock under the Earth's surface | 🌋
-W pressure | the force of something pushing on something else | 🗜️
-W crust | the hard outer layer of the Earth | 🌍
-W tectonic plate | a huge piece of the Earth's crust that moves slowly | 🧩
-W consequently | as a result | ➡️
-W gradually | slowly, over a period of time | 🐢
-G Cause and effect | Use because, as a result, consequently, therefore and this causes to explain why things happen. | The plates move. As a result, earthquakes happen. / Pressure builds up because gas is trapped.
-g Gas is trapped in the magma. ___, pressure builds up. | As a result | Although, Despite | Result: as a result.
-g The volcano erupts ___ the pressure becomes too great. | because | therefore, consequently | Reason: because.
-g The plates push together. ___ causes mountains to form. | This | These, There | ‘This causes…’
-g Ash blocked the sunlight. ___, temperatures fell. | Consequently | Because, Although | Result: consequently.
-g Lava cools ___ it reaches the air. | when | therefore, despite | Time and cause: when.
-g The rock is very hot; ___, it melts. | therefore | because, although | Result: therefore.
-g ___ of the eruption, the village was evacuated. | Because | Therefore, So | Because of + noun.
-T Why do volcanoes erupt? | explanation
-> Deep under the Earth's crust, the temperature is so high that some rock melts into a liquid called magma.
-> Magma is lighter than the solid rock around it, so it rises slowly towards the surface. It often collects in a magma chamber a few kilometres underground.
-> Magma contains gases such as water vapour and carbon dioxide. As more magma gathers, these gases are trapped and the pressure gradually increases.
-> When the pressure becomes greater than the strength of the rock above, the rock cracks. Consequently, magma, gas and ash burst out through the opening. This is an eruption. Once magma reaches the surface, it is called lava.
-> Many volcanoes form where tectonic plates meet, because the crust there is thinner and weaker.
-q What is magma? | rock that has melted into a liquid | a type of gas, a hard layer of rock | some rock melts into a liquid called magma
-q Why does magma rise? | It is lighter than the solid rock around it. | It is pushed by wind., It is colder than the rock. | Magma is lighter than the solid rock around it
-q What causes the pressure to increase? | Gases are trapped as more magma gathers. | The volcano gets older., Rain falls on it. | these gases are trapped and the pressure gradually increases
-q What is magma called when it reaches the surface? | lava | ash, crust | Once magma reaches the surface, it is called lava.
-q Why do many volcanoes form where plates meet? | The crust is thinner and weaker there. | It is colder there., There is more water there. | because the crust there is thinner and weaker
-t Magma is heavier than solid rock. | F | It is lighter.
-t An eruption happens when the rock above cracks. | T | the rock cracks… This is an eruption.
-t The text uses cause-and-effect language. | T | so, as, consequently, because.
-o As a result, pressure builds up.
-o The rock cracks and magma bursts out.
-o Volcanoes form where plates meet.
-s pressure | presure, pressher
-s consequently | consequentley, consiquently
-s gradually | gradualy, gradully
-s tectonic | techtonic, tectonik
-s eruption | erupsion, iruption
-L 2.2 | It happens every time | Use the zero conditional for scientific facts and the passive with modal verbs.
-W evaporate | change from liquid to gas | ♨️
-W condense | change from gas to liquid | 💧
-W freeze | become solid because it is very cold | 🧊
-W cycle | a set of events that happens again and again | 🔁
-W absorb | take in a liquid or gas | 🧽
-W reflect | send back light, heat or sound | 🪞
-G Zero conditional and modal passives | Use If / When + present simple, present simple for things that are always true. Use can / must / should + be + past participle for modal passives. | If you heat ice, it melts. / Water can be turned into steam. / Plastic should be recycled.
-g If you heat water to 100°C, it ___. | boils | will boil, boiled | Always true: present simple.
-g When water ___ below 0°C, it freezes. | cools | will cool, cooled | When + present simple.
-g Ice ___ if you leave it in the sun. | melts | would melt, melted | Present simple.
-g Seawater can ___ turned into drinking water. | be | being, been | can + be + past participle.
-g Batteries should be ___ carefully. | recycled | recycle, recycling | should be + past participle.
-g The experiment must ___ repeated three times. | be | been, being | must + be + past participle.
-g If light ___ a mirror, it is reflected. | hits | will hit, hit-ed | If + present simple.
-T The water cycle | explanation
-> The water on Earth is always moving in a cycle.
-> When the sun heats the sea, lakes and rivers, some of the water evaporates and becomes water vapour, an invisible gas.
-> The warm, moist air rises. If air rises high into the sky, it cools. When water vapour cools, it condenses into tiny droplets, which form clouds.
-> When the droplets join together and become too heavy, they fall as rain, or as snow if the air is very cold.
-> The water flows into rivers and back to the sea, or it is absorbed into the ground, where it can be used by plants. Then the cycle begins again.
-q What does the sun do to the water in the sea? | heats it so some of it evaporates | freezes it, turns it into salt | the sun heats the sea… some of the water evaporates
-q What is water vapour? | an invisible gas | a type of cloud, ice | water vapour, an invisible gas
-q What happens when water vapour cools? | It condenses into tiny droplets. | It evaporates., It becomes salt. | it condenses into tiny droplets
-q When does water fall as snow? | when the air is very cold | when the sun is hot, when the clouds are small | as snow if the air is very cold
-q Why is it called a ‘cycle’? | because it happens again and again | because it is round, because it uses bicycles | Then the cycle begins again.
-t Clouds are made of tiny droplets of water. | T | tiny droplets, which form clouds
-t Water that is absorbed into the ground can be used by plants. | T | where it can be used by plants
-t Rain falls when droplets are very light. | F | They fall when they become too heavy.
-o If you heat ice, it melts.
-o Water can be turned into steam.
-o Plastic should be recycled.
-s evaporate | evaperate, evapourate
-s condense | condence, condens
-s absorbed | absorbd, absorbbed
-s invisible | invisable, invisibel
-s droplets | droplits, dropplets
-"""),
+UNIT2_GE7,   # Unit 2 rebuilt on Global English 7 Unit 2 (stage7_u02.py)
 ("Figurative Language", "Poetry", "Hyperbole, metaphor and personification, rhythm and rhyme scheme, and analysing a poem.", """
 L 3.1 | Stronger than a thousand storms | Identify hyperbole and other figurative language.
 W hyperbole | extreme exaggeration for effect | 💥

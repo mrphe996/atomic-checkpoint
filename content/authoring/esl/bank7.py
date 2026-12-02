@@ -505,13 +505,6 @@ def writing_set():
 
 TESTS = {1: (paper((T03, LA1), (T07t, LA2), TXA, RA, GA, writing_set()), paper((T03, LB1), (T07t, LB2), TXB, RB, GB, writing_set()))}
 
-# ------------------------------------------------------------------ Units 2–9 (one module each, when written)
-for _n in range(2, 10):
-    try: _m = __import__(f"bank7_u{_n}")
-    except ImportError: continue
-    BANK.update(_m.BANK); TESTS.update(_m.TESTS); READ.update(getattr(_m, "READ", {})); BANK_KEEP_WRITING.update(getattr(_m, "BANK_KEEP_WRITING", {}))
-
-
 # ================================================================== 7 pause questions in each lesson video (k1–k7, in the order the video asks them):
 # k1 the opening text · k2 new words · k3 meaning · k4 form · k5 after example 4 · k6 after example 8 · k7 after the mistake
 def K(o, prompt, right, w1, w2, why): return MC(prompt, right, [w1, w2], o=o, reason=why)
@@ -660,3 +653,10 @@ READ.update({
                        "1 At first it felt big and new.\n2 Subjects: science is my favourite, lots of maths homework.\n3 Progress: good marks in English.\n4 Activities: I've joined the football team.\n5 All in all, I've enjoyed it.",
                        words=25, sent=(1, 8), sk="Writing", d="VH", hint="One note per paragraph. Short notes are fine.")},
 })
+
+
+# ------------------------------------------------------------------ Units 2–9 (one module each, when written)
+for _n in range(2, 10):
+    try: _m = __import__(f"bank7_u{_n}")
+    except ImportError: continue
+    BANK.update(_m.BANK); TESTS.update(_m.TESTS); READ.update(getattr(_m, "READ", {})); BANK_KEEP_WRITING.update(getattr(_m, "BANK_KEEP_WRITING", {})); STOPS.update(getattr(_m, "STOPS", {}))
