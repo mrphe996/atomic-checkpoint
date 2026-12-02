@@ -186,7 +186,7 @@
       const link = (r, label, ok) => el('a', { href: '#' + r, class: route === r ? 'on' : '' }, el('span', { class: 'st' + (ok ? ' ok' : '') }, ok ? '✓' : ''), label);
       if (lock && lock.paywall) sn.append(el('div', { class: 'why' }, lock.reason));
       else if (lock) sn.append(el('div', { class: 'why' }, lock.reason), link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id)));
-      else sn.append(...[link('v-' + R(s.id), Core.isRead(s) ? (s.rd ? 'Lesson' : 'Read') : 'Watch', vd), s.rd ? link('rd-' + R(s.id), '📖 Read the text', [s.rd.first, ...s.rd.close, ...s.rd.lang, s.rd.write].every(q => (ss.items[q.id] || {}).done)) : null, link('ex-' + R(s.id), `Practise · ${s.req.length - rl}/${s.req.length} Core`, rl === 0), s.lab ? link('lab-' + R(s.id), '🧪 Experiment', !!((ss.labs || {})[s.id] || {}).v && !!(((ss.labs || {})[s.id] || {}).v || {}).done) : null, secGameWords(s).length ? link('gm-' + R(s.id), '🎮 Word games', !!((ss.games || {})[s.id])) : null, link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id))].filter(Boolean));
+      else sn.append(...[link('v-' + R(s.id), Core.isRead(s) ? 'Read' : 'Watch', vd), link('ex-' + R(s.id), `Practise · ${s.req.length - rl}/${s.req.length} Core`, rl === 0), s.lab ? link('lab-' + R(s.id), '🧪 Experiment', !!((ss.labs || {})[s.id] || {}).v && !!(((ss.labs || {})[s.id] || {}).v || {}).done) : null, secGameWords(s).length ? link('gm-' + R(s.id), '🎮 Word games', !!((ss.games || {})[s.id])) : null, link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id))].filter(Boolean));
     });
     const passed = !!(st.results || {})[Core.unitId(n)];
     sn.append(el('a', { href: here ? '#test' : '#u-' + n, class: route === 'test' && here ? 'on' : '', onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('test')); } }, el('span', { class: 'st' + (passed ? ' ok' : '') }, passed ? '✓' : '★'), `Unit Test ${n} · 45 min`));
@@ -640,7 +640,7 @@
       el('div', { class: 'goal' }, el('span', { class: 'gi' }, svgI(I.bulb, 16, '#1C2A3A', 2)), el('span', {}, el('b', {}, 'Daily goal: '), `this video lasts ${fmt(s.video.dur)} with ${s.stops.length} pause questions – finish it to keep your streak going.`)));
     m.append(bar(`Unit ${Core.UNO} › ${s.id} › Video`), tocBtn(), el('div', { class: 'lesson' }, lessonMain, side));
     if (Core.IS_ESL && (s.vocab || []).length) m.append(wordPractice(s, st));   // English: write, use and ask with the lesson's new words
-    if (s.read) m.append(sciRead(s, vs));   // under the video and its chapters, transcript, words and notes
+    if (s.read) m.append(sciRead(s, vs)); else if (s.pdf && s.pdf.length && s.pdf[0].kind === 'revision') m.append(docPanel(s));   // ESL 7–9: the Revision Note under the video   // under the video and its chapters, transcript, words and notes
     const drawSide = () => {
       tabsBox.innerHTML = ''; [['chapters', 'Chapters'], ['transcript', 'Transcript'], ['words', '⭐ Words'], ['notes', 'My notes']].forEach(([k, t]) => tabsBox.append(el('button', { type: 'button', role: 'tab', 'aria-selected': String(UI.side === k), class: UI.side === k ? 'on' : '', onclick: () => { UI.side = k; drawSide(); } }, t)));
       sideBody.innerHTML = ''; const t = v.currentTime || 0;
@@ -845,7 +845,7 @@
     const tog = el('button', { type: 'button', class: 'btn small ghost', id: 'docToggle', 'aria-expanded': 'true' }, 'Hide');
     const nav = el('div', { class: 'docnav' }, prev, cnt, next);
     const box = el('section', { class: 'card docpanel', id: 'docPanel' },
-      el('div', { class: 'dochead' }, el('div', {}, el('span', { class: 'eyebrow' }, 'LESSON DOCUMENT'), el('h2', {}, `${ref.title || 'Camday Maths'}, ${ref.label}`)),
+      el('div', { class: 'dochead' }, el('div', {}, el('span', { class: 'eyebrow' }, ref.kind === 'revision' ? 'REVISION NOTE' : 'LESSON DOCUMENT'), el('h2', {}, `${ref.title || 'Camday Maths'}, ${ref.label}`)),
         el('div', { class: 'btnrow' }, el('button', { type: 'button', class: 'btn small', id: 'docFull', onclick: () => openBook(s, Object.assign({}, ref, { p0: page })) }, '⛶ Full screen · whole book'), tog)),
       ref.note ? el('p', { class: 'docnote' }, ...rich(ref.note)) : null,
       ...(ref.look || []).map(t => el('p', { class: 'bklook' }, '👀 ', ...rich(t))), nav, view);
@@ -1205,9 +1205,11 @@
     // full-screen practice room: choose Easy (Core), Medium (Practice) or Hard (Challenge) and any question, like a worksheet task.
     // The room closes only when the Core questions are done (then "Exit task" opens).
     const route = 'ex-' + R(s.id); UI.fl = UI.fl || {}; const key = `${Core.STAGE}:${Core.UNO}:${route}`;
-    const LV = [['req', 'Easy', '🟢', 'Core'], ['prac', 'Medium', '🟡', 'Practice'], ['adv', 'Hard', '🔴', 'Challenge'], ['ext', 'Extreme', '⚫', 'Extreme'], ['more', 'Extra', '🔵', 'More practice']].filter(([k]) => s[k] && s[k].length);
+    if (s.rd && !s.rdq) s.rdq = [s.rd.first, ...s.rd.close, ...s.rd.lang, s.rd.write];   // ESL 7–9: the lesson's text is read inside Practice
+    const LV = [['req', 'Easy', '🟢', 'Core'], ['prac', 'Medium', '🟡', 'Practice'], ['rdq', 'Reading', '📖', 'The text'], ['adv', 'Hard', '🔴', 'Challenge'], ['ext', 'Extreme', '⚫', 'Extreme'], ['more', 'Extra', '🔵', 'More practice']].filter(([k]) => s[k] && s[k].length);
     const notDone = q => !(st.items[q.id] || {}).done;
-    let P = UI.fl[key]; if (!P) { const k0 = Core.reqLeft(st, s).length ? 'req' : (s.prac.some(notDone) ? 'prac' : 'req'); P = UI.fl[key] = { tab: k0, i: Math.max(0, s[k0].findIndex(notDone)) }; }
+    let P = UI.fl[key]; if (UI.rdTab === s.id && s.rdq) { UI.rdTab = null; P = UI.fl[key] = { tab: 'rdq', i: Math.max(0, s.rdq.findIndex(notDone)) }; }
+    if (!P) { const k0 = Core.reqLeft(st, s).length ? 'req' : (s.prac.some(notDone) ? 'prac' : 'req'); P = UI.fl[key] = { tab: k0, i: Math.max(0, s[k0].findIndex(notDone)) }; }
     const coreLeft = () => Core.reqLeft(st, s).length;
     focusOn(route, coreLeft, 'practice');
     const F = focusFrame('🎯', `${s.id} ${s.title}`, 'Practice room · pick a level and any question');
@@ -1219,7 +1221,7 @@
       F.head.append(wbtn); F.head.after(drawer);
     }
     if (hasNotes()) F.head.append(el('button', { type: 'button', class: 'btn small fwbtn', id: 'reviewNotes', onclick: () => openReader(s.id) }, '📖 Notes'));
-    if (s.pdf && s.pdf.length) F.head.append(el('button', { type: 'button', class: 'btn small fwbtn', id: 'reviewPdf', onclick: () => openBook(s) }, '📄 Review the PDF'));
+    if (s.pdf && s.pdf.length) F.head.append(el('button', { type: 'button', class: 'btn small fwbtn', id: 'reviewPdf', onclick: () => openBook(s) }, s.pdf[0].kind === 'revision' ? '📄 Revision Note' : '📄 Review the PDF'));
     const repBtn = el('button', { type: 'button', class: 'btn small ghost fexit', id: 'reportQ', title: 'Report a problem with this question', 'aria-label': 'Report a problem with this question' }, '⚑');
     F.head.append(repBtn, leaveBtn);
     const levels = el('div', { class: 'flevels', role: 'tablist' }); const strip = el('div', { class: 'fstrip' });
@@ -1263,6 +1265,17 @@
       st.last = { route, tab: P.tab, idx: P.i }; Core.persist();
       drawTop(); F.body.innerHTML = ''; F.foot.innerHTML = '';
       const qs = list(); P.i = Math.min(Math.max(0, P.i), qs.length - 1); const q = qs[P.i]; const rec = st.items[q.id] = st.items[q.id] || { tries: 0 };
+      let mark = () => {};
+      if (P.tab === 'rdq') {   // the text stays above every reading question; the evidence paragraph lights up after an answer
+        const X = s.rd, paras = el('ol', { class: 'rdtext' }, ...X.paras.map((p, i) => el('li', { 'data-n': i + 1 }, p)));
+        mark = n => paras.querySelectorAll('li').forEach(li => li.classList.toggle('ev', +li.dataset.n === n));
+        const nx = s.rdq.find(x => notDone(x) && x.ev);
+        F.body.append(el('details', { class: 'card rdbox', id: 'rdText', open: '' }, el('summary', {}, el('b', {}, `📖 ${X.title}`), el('span', { class: 'muted' }, ` · ${X.genre}`)),
+          P.i === 0 ? el('div', { class: 'rdbefore' }, el('p', {}, X.before.intro), el('ul', { class: 'rdwords' }, ...X.before.words.map(([w, d]) => el('li', {}, el('b', {}, w), ' – ' + d))), el('p', { class: 'rdq' }, '❓ ' + X.before.question)) : null,
+          paras, el('p', { class: 'muted small' }, X.source),
+          el('p', { class: 'rdstat', role: 'status' }, `Done ${s.rdq.length - s.rdq.filter(notDone).length}/${s.rdq.length} reading tasks` + (nx ? ` · continue from paragraph ${nx.ev}` : ''))));
+        if (q.ev && rec.done) mark(q.ev);
+      }
       const card = el('section', { class: 'card qcard fcard' }); F.body.append(card);
       const prev = el('button', { type: 'button', class: 'btn big ghost', disabled: P.i === 0, onclick: () => { P.i--; show(); } }, '◀ Back');
       const last = P.i === qs.length - 1;
@@ -1272,7 +1285,7 @@
       next.onclick = () => { if (!rec.done) return; if ((P.sinceGame || 0) >= 4 && secGameWords(s).length && qs.some(notDone)) { gameBreak(advance); return; } advance(); };
       F.foot.append(prev, next); repBtn.onclick = () => reportQuestion(q);
       const lvI = LV.find(x => x[0] === P.tab) || [];
-      QE.practice(q, card, { num: P.i + 1, of: qs.length, level: lvI[1], levelKey: 'lv-' + P.tab, rec, seed: st.id, save: () => Core.persist(), onCheck: onCheck(card, q, rec), onDone: () => { rec.done = true; P.sinceGame = (P.sinceGame || 0) + 1; Core.persist(); next.disabled = false; drawTop(); xpTick(); refreshToc(); setTimeout(() => next.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 150); } });
+      QE.practice(q, card, { num: P.i + 1, of: qs.length, level: lvI[1], levelKey: 'lv-' + P.tab, rec, seed: st.id, save: () => Core.persist(), onCheck: onCheck(card, q, rec), onDone: () => { rec.done = true; if (q.ev) mark(q.ev); P.sinceGame = (P.sinceGame || 0) + 1; Core.persist(); next.disabled = false; drawTop(); xpTick(); refreshToc(); setTimeout(() => next.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 150); } });
     }
     show();
   }
@@ -1434,35 +1447,6 @@
       if (pb.scrollHeight > pb.clientHeight + 1 && list.children.length > 1) { li.remove(); pb = page(); ft = foot(false); pb.append(ft); list = el('ol', { class: 'ans' }); pb.insertBefore(list, ft); list.append(li); }
     });
     ft.replaceWith(foot(true)); return out;
-  }
-  // Read (ESL 7–9): before reading → first reading → close reading with evidence → language in the text → read to write
-  function viewRead(sid) {
-    const s = Core.sec(sid), m = $main(); if (!s || !s.rd) return go('home'); const X = s.rd, route = 'rd-' + R(sid);
-    const lock = Core.secLock(st, s); if (lock && lock.paywall) { m.append(bar(`Unit ${Core.UNO} › ${s.id} › Read`), lockScreen(`Reading ${s.id} is locked`, lock.reason, [lock])); return; }
-    st.last = { route }; Core.persist();
-    const all = [X.first, ...X.close, ...X.lang, X.write], rec = q => (st.items[q.id] = st.items[q.id] || {}), done = q => !!(st.items[q.id] || {}).done;
-    const paras = el('ol', { class: 'rdtext' }, ...X.paras.map((p, i) => el('li', { 'data-n': i + 1 }, p)));
-    const mark = n => { paras.querySelectorAll('li').forEach(li => li.classList.toggle('ev', +li.dataset.n === n)); const li = paras.querySelector(`li[data-n="${n}"]`); if (li && matchMedia('(max-width: 800px)').matches) li.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-    const status = el('p', { class: 'rdstat', role: 'status' });
-    const drawStatus = () => { const n = all.filter(done).length, nx = X.close.find(q => !done(q));
-      status.textContent = n === all.length ? `Finished: ${n}/${all.length} tasks. Look back at the highlighted evidence, then go on to Practice.` : `Done ${n}/${all.length} tasks` + (!done(X.first) ? ' · start with the first reading' : nx && nx.ev ? ` · continue from paragraph ${nx.ev}` : !done(X.write) && X.lang.every(done) ? ' · now the read-to-write task' : ''); };
-    const ask = (q, host, num) => { const card = el('div', { class: 'card qcard' }); host.append(card);
-      const r = rec(q); if (r.done && q.ev) setTimeout(() => mark(q.ev));
-      QE.practice(q, card, { num, rec: r, seed: st.id, save: () => Core.persist(), onCheck: onCheck(card, q, r),
-        onDone: () => { r.done = true; Core.persist(); drawStatus(); refreshToc(); if (q.ev) { mark(q.ev); card.append(el('button', { class: 'btn small ghost rdev', type: 'button', onclick: () => mark(q.ev) }, `Evidence: paragraph ${q.ev}`)); } } }); };
-    const block = (t, sub) => el('section', { class: 'card rdstep' }, el('h2', {}, t), sub ? el('p', { class: 'muted' }, sub) : null);
-    subbar('blue', el('a', { class: 'back', href: '#u-' + Core.UNO }, `← Unit ${Core.UNO}: ${C.unit.title}`), el('span', { class: 'ttl' }, `${s.id} ${s.title} · Read`));
-    const B = X.before, q1 = el('div'), q2 = el('div'), q3 = el('div'), q4 = el('div');
-    m.append(bar(`Unit ${Core.UNO} › ${s.id} › Read`), tocBtn(),
-      el('section', { class: 'card lessonhead' }, el('p', { class: 'eyebrow', style: 'margin:0' }, `${X.genre} · ${s.id}`), el('h1', { style: 'margin:4px 0 6px' }, X.title), el('p', { class: 'muted', style: 'margin:0' }, X.purpose), status),
-      el('div', { class: 'rdgrid' },
-        el('div', { class: 'rdleft' }, el('section', { class: 'card rdstep' }, el('h2', {}, 'Before you read'), el('p', {}, B.intro), el('ul', { class: 'rdwords' }, ...B.words.map(([w, d]) => el('li', {}, el('b', {}, w), ' – ' + d))), el('p', { class: 'rdq' }, '❓ ' + B.question)),
-          el('section', { class: 'card rdbox' }, el('h2', {}, X.title), paras, el('p', { class: 'muted small' }, X.source))),
-        el('div', { class: 'rdright' }, block('1 · First reading', 'Read the whole text quickly. What is it about?'), q1, block('2 · Close reading', 'Read again carefully. After each answer, the paragraph with the evidence is highlighted.'), q2,
-          block('3 · Language in the text', 'Real sentences from the text.'), q3, block('4 · Read to write', 'Use what you read in your own writing.'), q4,
-          el('div', { class: 'btnrow' }, el('a', { class: 'btn gold', href: '#ex-' + R(sid) }, 'Go to Practice →')))));
-    ask(X.first, q1, 1); X.close.forEach((q, i) => ask(q, q2, i + 2)); X.lang.forEach((q, i) => ask(q, q3, i + 2 + X.close.length)); ask(X.write, q4, all.length);
-    drawStatus();
   }
   function viewWorksheet(sid) {
     const s = Core.sec(sid), m = $main(); if (!s) return go('home');
@@ -3412,7 +3396,7 @@
     const mo = new MutationObserver(recs => { if (skel && recs.some(x => [...x.addedNodes].some(n => n !== skel))) { skel.remove(); skel = null; mo.disconnect(); } }); mo.observe(m, { childList: true });
     try {
       const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const cpm = r.match(/^(cpx|cpr)-([A-Z]{1,2}\d)$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
-      if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('rd-')) viewRead(secFromRoute(r)); else if (r.startsWith('ws-')) viewWorksheet(secFromRoute(r)); else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
+      if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('rd-')) { const x = secFromRoute(r); UI.rdTab = x; go('ex-' + r.slice(3)); }   // old Read links open the Reading round of Practice else if (r.startsWith('ws-')) viewWorksheet(secFromRoute(r)); else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);
       else if (/^course-[a-z0-9-]+$/.test(r)) await viewCourse(r.slice(7));
       else if (cpm && st) { if (cpm[1] === 'cpx') await viewCpExam(cpm[2]); else await viewCpResult(cpm[2]); }

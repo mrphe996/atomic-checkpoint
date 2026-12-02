@@ -20,7 +20,7 @@ import base64
 LOGO = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(WEB, "camday_logo.svg"), "rb").read()).decode()
 ICON = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(WEB, "camday_icon.svg"), "rb").read()).decode()
 KIND = {"hook": "Start here", "recall": "Remember", "idea": "Key idea", "method": "Method", "example": "Worked example", "try": "Try it",
-        "error": "Spot the mistake", "mistake": "Common mistake", "tip": "Exam tip", "summary": "Key points"}
+        "error": "Spot the mistake", "mistake": "Common mistake", "tip": "Exam tip", "summary": "Key points", "use": "Use it"}
 CSS = """
 @page { size: A4; margin: 12mm 11mm 18mm; }
 body { font-family: 'Lexend', 'Inter', Arial, sans-serif; color: #1B1B1B; font-size: 12.5pt; line-height: 1.5; margin: 0; }
@@ -35,7 +35,7 @@ body { font-family: 'Lexend', 'Inter', Arial, sans-serif; color: #1B1B1B; font-s
 .blk .k { font-size: 8.5pt; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; background: #F2F2F2; }
 .blk .in { padding: 6px 12px 8px; } .blk h3 { margin: 2px 0 4px; font-size: 13pt; } .blk p { margin: 4px 0; }
 .k-hook .k { background: #DDEEFF; } .k-example .k { background: #FFF1B8; } .k-method .k { background: #F1E6F7; } .k-try .k, .k-error .k { background: #DFF4EA; }
-.k-mistake .k { background: #FDE2E2; } .k-tip .k { background: #E4F6E4; } .k-summary .k { background: #FFE555; } .k-summary { border-color: #222; }
+.k-mistake .k { background: #FDE2E2; } .k-use .k { background: #E4F6E4; } .k-tip .k { background: #E4F6E4; } .k-summary .k { background: #FFE555; } .k-summary { border-color: #222; }
 table { border-collapse: collapse; margin: 6px 0; font-size: 10pt; } td, th { border: 1px solid #BDBDBD; padding: 3px 8px; text-align: left; } th { background: #F2F2F2; }
 .steps { width: 100%; } .steps td { border: 0; border-top: 1px dotted #D8C77A; vertical-align: top; } .steps td:first-child { font-weight: 700; width: 50%; } .steps td:last-child { color: #555; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; margin: 4px 0; font-size: 10pt; } dt { font-weight: 700; } dd { margin: 0; }
@@ -163,13 +163,49 @@ def page_html(body):
 SUBJ = "Mathematics"
 
 
-def build(stage, units, sci=False):
+def esl_section(stage, unit, s, d, G):
+    """English revision note for one lesson: the whole lesson video on paper – goals and why, words, the text, meaning, form,
+    worked examples (answer | why | another choice), spot the difference, the common mistake, use it, key points, check questions"""
+    from maths_video.esl import timeline
+    tries = s["_tries"] = [(q["q"]["prompt"], qanswer(q["q"]) + (". " + q["q"]["reason"] if q["q"].get("reason") else "")) for q in s.get("stops", [])]
+    goals = "".join(f"<p>• {md(t)}</p>" for t in G.get("today", []))
+    keys = "".join(f"<p><b>{md(w)}</b> – {md(m)}</p>" for w, m in s.get("_words", []))
+    blk = lambda k, t, inner: f"<div class='blk k-{k}'><div class='k'>{KIND.get(k, 'Key idea')}</div><div class='in'><h3>{md(t)}</h3>{inner}</div></div>"
+    C, H = G["context"], []
+    H.append(blk("hook", C["title"], "".join(f"<p>{md(x)}</p>" for x in C["lines"]) + f"<p class='chk'><b>Notice:</b> {md(G['notice'][2])}</p>"))
+    tl = f"<div class='fig'>{timeline(G['timeline']['marks'])}</div>" + "".join(f"<p>{md(t)}</p>" for _, t in G["timeline"]["say"]) if G.get("timeline") else ""
+    H.append(blk("idea", G["name"], f"<p>{md(G['meaning'])}</p>" + "".join(f"<p>🔎 {md(c)}</p>" for _, c in G["cues"]) + tl))
+    H.append(blk("method", "How to make it", "<table class='steps'>" + "".join(f"<tr><td>{md(h)}</td><td>{md(say)}</td></tr>" for say, h in G["form"]) + "</table>"))
+    rows = "".join(f"<tr><td><b>{i}</b></td><td>{md(re.sub(r' *[(][^)]*[)]', '', g).replace('___', '**' + a + '**'))}</td><td>{md(w)}{'<br><i>↔ ' + md(alt[1]) + '</i>' if alt else ''}</td></tr>"
+                   for i, (g, a, w, alt) in enumerate(G["examples"], 1))
+    H.append(blk("example", "Worked examples", f"<table class='steps'><tr><th></th><th>Answer</th><th>Why (and what another choice would mean)</th></tr>{rows}</table>"))
+    H.append(blk("try", "Spot the difference", "".join(f"<p><b>A</b> {md(a)}<br><b>B</b> {md(b)}<br><i>{md(q)}</i><br><span class='chk'>{md(w)}</span></p>" for a, b, q, w in G["pairs"])))
+    E = G["error"]
+    H.append(blk("mistake", "Fix the mistake", f"<p>✗ {md(E['wrong'])}</p><ol>" + "".join(f"<li>{md(x)}</li>" for x in E["steps"]) + f"</ol><p><span class='ans'>✓ {md(E['right'])}</span></p>"))
+    H.append(blk("use", G["finale"]["title"], "".join(f"<p>{md(x)}</p>" for x in G["finale"]["lines"])))
+    H.append(blk("summary", "Key points", "<ul class='sum'>" + "".join(f"<li>{md(t)}</li>" for _, t in G["recap"]) + "</ul>"))
+    qs = "".join(f"<div class='qq'><span class='n'>{i}</span><div>{qtext(q['q'])}</div></div>" for i, q in enumerate(s.get("stops", []), 1))
+    check = "".join(f"<p>I can {md(t)}.</p>" for t in G.get("today", []))
+    return (f"<div class='sec'>{head(stage, d['unit']['title'], unit, s)}<div class='goal'><b>In this lesson you will learn to</b>{goals}<p><b>Why?</b> {md(G.get('why', ''))}</p></div>"
+            f"<div class='keys'><h3>Words to know</h3>{keys}</div>{''.join(H)}"
+            f"<div class='ex'><h2>Check yourself · Lesson {s['id']}</h2>{qs}</div><div class='check'><h3>Can I …?</h3>{check}</div></div>")
+
+
+def esl_answers(stage, d, secs):
+    out = [f"<div class='top'><img src='{LOGO}' alt='Camday'><span>Stage {stage} {SUBJ} · Unit {d['unit']['n']} {md(d['unit']['title'])}</span></div><div class='anshead'><h2>Answers</h2>"]
+    for s in secs:
+        out.append(f"<h3>Lesson {s['id']} {md(s['title'])} – Check yourself</h3>")
+        out += [f"<p><b>{i}</b> {md(a)}</p>" for i, (_, a) in enumerate(s.get("_tries", []), 1)]
+    return "".join(out) + "</div>"
+
+
+def build(stage, units, sci=False, esl=False):
     global SUBJ
-    SUBJ = "Science" if sci else "Mathematics"
+    SUBJ = "English" if esl else "Science" if sci else "Mathematics"
     out_dir = os.path.join(WEB, "media", "books"); os.makedirs(out_dir, exist_ok=True)
     idx_path = os.path.join(out_dir, "index.json")
     idx = json.load(open(idx_path)) if os.path.exists(idx_path) else {}
-    files = sorted(glob.glob(os.path.join(WEB, "content", f"stage{stage if sci else 10 + stage}-unit[0-9][0-9].json")))
+    files = sorted(glob.glob(os.path.join(WEB, "content", f"stage{stage if sci else 20 + stage if esl else 10 + stage}-unit[0-9][0-9].json")))
     with sync_playwright() as p:
         br = p.chromium.launch(); pg = br.new_page()
         for f in files:
@@ -182,14 +218,22 @@ def build(stage, units, sci=False):
                 READ = importlib.import_module(f"science_read.s{stage}_u{n:02d}").READ
                 for s in d["sections"]:
                     if s["id"] in READ: s["read"] = READ[s["id"]]["blocks"]; s["book"] = READ[s["id"]]["book"]
-            secs = [s for s in d["sections"] if s.get("book")]
+            PLAN = {}
+            if esl:   # English: the revision note is written from the lesson video's plan (content/authoring/maths_video/e{stage}_uNN.py)
+                vp = os.path.join(ROOT, "content", "authoring", "maths_video", f"e{stage}_u{n:02d}.py")
+                if not os.path.exists(vp): continue
+                sys.path.insert(0, os.path.join(ROOT, "content", "authoring")); import importlib
+                M = importlib.import_module(f"maths_video.e{stage}_u{n:02d}"); PLAN = M.PLAN
+                for s in d["sections"]:
+                    if s["id"] in PLAN: s["book"] = {}; s["_words"] = [(w[0], w[1]) for w in M.LESSONS[s["id"]]["W"]]
+            secs = [s for s in d["sections"] if s.get("book") is not None and "book" in s]
             if not secs: continue
-            key = f"{'s' if sci else 'c'}{stage}u{n:02d}"; tmp = tempfile.mkdtemp(); parts = []
-            title = f"Camday {'Science' if sci else 'Maths'} Stage {stage} · Unit {n}: {d['unit']['title']}"
+            key = f"{'e' if esl else 's' if sci else 'c'}{stage}u{n:02d}"; tmp = tempfile.mkdtemp(); parts = []
+            title = f"Camday {'English' if esl else 'Science' if sci else 'Maths'} Stage {stage} · Unit {n}: {d['unit']['title']}"
             cover = (f"<div class='cover'><img src='{LOGO}' alt='Camday'><p class='st'>STAGE {stage} {SUBJ.upper()}</p><h1>Unit {n}<br>{md(d['unit']['title'])}</h1>"
-                     f"<p>Lesson notes and practice on paper</p><ol>" + "".join(f"<li>Lesson {s['id']} · {md(s['title'])}</li>" for s in secs) + "</ol><div class='bar'></div></div>")
-            chunks = [("cover", cover, title)] + [(s["id"], section(stage, n, s, d), f"Lesson {s['id']} · {s['title']}") for s in secs]
-            chunks.append(("answers", answers(stage, d, secs), "Answers"))
+                     f"<p>{'Revision notes' if esl else 'Lesson notes and practice on paper'}</p><ol>" + "".join(f"<li>Lesson {s['id']} · {md(s['title'])}</li>" for s in secs) + "</ol><div class='bar'></div></div>")
+            chunks = [("cover", cover, title)] + [(s["id"], esl_section(stage, n, s, d, PLAN[s["id"]]) if esl else section(stage, n, s, d), f"Lesson {s['id']} · {s['title']}") for s in secs]
+            chunks.append(("answers", (esl_answers if esl else answers)(stage, d, secs), "Answers"))
             for name, body, label in chunks:
                 hp = os.path.join(tmp, f"{len(parts):02d}.html"); open(hp, "w", encoding="utf-8").write(page_html(body))
                 pg.goto("file://" + hp); pg.wait_for_timeout(350)
@@ -228,9 +272,9 @@ def build(stage, units, sci=False):
                         "secs": {k: list(v) for k, v in pages.items() if k not in ("cover",)}}
             for s in secs:
                 a, b = pages[s["id"]]; bk = s.pop("book")
-                s.pop("_tries", None)
-                s["pdf"] = [{"book": key, "p0": a, "p1": b, "label": f"pages {a}–{b}" if b > a else f"page {a}", "title": f"Lesson {s['id']} notes · {s['title']}",
-                             "note": bk.get("note") or "", "look": bk.get("look") or []}]
+                s.pop("_tries", None); s.pop("_words", None)
+                s["pdf"] = [{"book": key, "p0": a, "p1": b, "label": f"pages {a}–{b}" if b > a else f"page {a}", "title": f"{'Revision note' if esl else 'Lesson ' + s['id'] + ' notes'} · {s['title']}",
+                             "note": bk.get("note") or "", "look": bk.get("look") or [], **({"kind": "revision"} if esl else {})}]
             json.dump(d, open(f, "w", encoding="utf-8"), ensure_ascii=False)
             print(key, len(pngs), "pages", {k: v for k, v in pages.items()})
         br.close()
@@ -238,5 +282,5 @@ def build(stage, units, sci=False):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1]
-    build(int(a.lstrip("s")), [int(x) for x in sys.argv[2:]], sci=a.startswith("s"))
+    a = sys.argv[1]   # 7 = Maths, s7 = Science, e7 = English
+    build(int(a.lstrip("se")), [int(x) for x in sys.argv[2:]], sci=a.startswith("s"), esl=a.startswith("e"))
