@@ -10,6 +10,8 @@
   const PASS = 0.7, MAX = 30;
   const UNIT_MINUTES = 45, GRACE_S = 120;           // exam room: 45 minutes per Unit Test (+2 min grace for the network)
   const OPEN_UNITS = ['stage7-unit03'];             // test phase: every section and the Unit Test of these units open at once
+  // ESL Stages 7–9 (keys 27–29) are a plain Secondary course: no forced order, every section and the Unit Test open
+  const isOpen = unit => OPEN_UNITS.includes(unit) || /^stage2[7-9]-/.test(String(unit || ''));
   const isPass = (score, max = MAX) => score / max > PASS;
 
   /* ---------- XP and levels (motivation; the end-of-year exam needs FINAL_LEVEL) ---------- */
@@ -29,7 +31,7 @@
   const levelOf = xp => Math.max(1, Math.floor((1 + Math.sqrt(1 + xp / 12.5)) / 2));
 
   function missingForTest(content, state, unit) {
-    if (unit && OPEN_UNITS.includes(unit)) return [];
+    if (unit && isOpen(unit)) return [];
     const out = []; state = state || {}; const video = state.video || {}, items = state.items || {};
     for (const s of content.sections) {
       const vs = video[s.id] || {}; const stopsLeft = s.stops.filter(x => !((vs.stops || {})[x.id] || {}).done).length;
@@ -92,5 +94,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, FINAL_LEVEL, isPass, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, isOpen, FINAL_LEVEL, isPass, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, xpOfState, xpTotal, xpForLevel, levelOf };
 });
