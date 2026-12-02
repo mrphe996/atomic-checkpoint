@@ -211,7 +211,7 @@ P35 = [F("Example: People can recycle bottles. → Bottles can be recycled.\nNow
 P35 += [F("Practice: Cans should ___ washed before they are recycled.", "be", "", "should be washed", sk=PM),
         F("Practice: Old newspapers can be ___ (use) to wrap presents.", "used", "", "can be used", sk=PM),
         F("Rewrite in the passive: We should repair broken toys. → Broken toys ___.", "should be repaired", "", "Broken toys should be repaired.", sk=PM, d="H")]
-BANK_35 = {"r": P35[0:7], "p": P35[7:17] + P35[23:], "a": P35[17:20], "m": P35[20:]}
+BANK_35 = {"r": P35[0:7], "p": P35[7:17] + P35[23:], "a": P35[17:20], "m": P35[20:23]}
 
 # ================================================================== 3.6 numbers in a speech (Track 24)
 T24 = L("Track 24 · Facts about waste", "Two speakers give facts and figures about waste.", "cup:ge7/track24", [{"e": "🛍️", "t": "Plastic bags"}, {"e": "🐢", "t": "Marine animals"}, {"e": "🍞", "t": "Food waste"}])

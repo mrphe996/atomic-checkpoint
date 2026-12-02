@@ -166,7 +166,7 @@ P25 += [F("Practice: The Yoruba naming ceremony, ___ takes place on the seventh 
         F("Practice: My cousin Mai, ___ is in her late twenties, is a nurse.", "who", "", "who", sk=NR),
         F("Practice: The baby, ___ grandmother chose her name, was born on New Year's Day.", "whose", "", "whose", sk=NR),
         F("Find the mistake. Type the whole sentence correctly: “Sweden, who is in the north of Europe, has a silver-spoon tradition.”", "Sweden, which is in the north of Europe, has a silver-spoon tradition", "", "A country → which.", sk=NR, d="H")]
-BANK_25 = {"r": P25[0:7], "p": P25[7:15] + P25[22:], "a": P25[15:18], "m": P25[18:]}
+BANK_25 = {"r": P25[0:7], "p": P25[7:15] + P25[22:], "a": P25[15:18], "m": P25[18:22]}
 
 # ================================================================== 2.6 -ed / -ing adjectives (Track 14 + repeat)
 T14 = L("Track 14 · April Fools' Day", "Hasan and Zahra talk about April Fools' jokes.", "cup:ge7/track14",

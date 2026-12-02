@@ -4,91 +4,14 @@
 from stage7_u01 import UNIT as UNIT1_GE7
 from stage7_u02 import UNIT as UNIT2_GE7
 from stage7_u03 import UNIT as UNIT3_GE7
+from stage7_u04 import UNIT as UNIT4_GE7
 REBUILT = True   # Stage 7 is being rebuilt on Global English 7: lessons without a new video are reading lessons
 
 UNITS = [
 UNIT1_GE7,   # Unit 1 rebuilt on Global English 7 Unit 1 (stage7_u01.py)
 UNIT2_GE7,   # Unit 2 rebuilt on Global English 7 Unit 2 (stage7_u02.py)
 UNIT3_GE7,   # Unit 3 rebuilt on Global English 7 Unit 3 (stage7_u03.py)
-("Campaigns", "Persuasive writing and speaking", "Persuasive techniques, rhetorical questions, modal verbs for strong advice and a campaign speech.", """
-L 4.1 | Every vote counts | Recognise persuasive techniques in a speech.
-W rhetorical question | a question asked for effect, not for an answer | ❓
-W statistic | a fact shown as a number | 📊
-W emotive | making people feel strong emotions | 😢
-W audience | the people who listen to or read something | 👥
-W convince | make someone believe something | 🤝
-W slogan | a short, memorable phrase used in a campaign | 🪧
-G Persuasive techniques | Persuasive writers use rhetorical questions, statistics, emotive language, the rule of three and direct address (‘you’). | Do we really want dirty streets? / 8 out of 10 students agree. / Our school must be safe, clean and green.
-g ‘Do we really want a dirty school?’ is a ___. | rhetorical question | statistic, slogan | A question that doesn't need an answer.
-g ‘Seven out of ten students walk to school.’ is a ___. | statistic | rhetorical question, metaphor | A fact with numbers.
-g ‘Safe, clean and green’ is an example of the rule of ___. | three | two, four | Three ideas together.
-g ‘Imagine a tiny, frightened kitten left alone in the rain.’ uses ___ language. | emotive | technical, literal | It makes us feel sad.
-g ‘You can make a difference today!’ uses ___ address. | direct | indirect, polite | Speaking to ‘you’.
-g ‘Think green, act clean!’ is a ___. | slogan | statistic, question | Short and memorable.
-g ‘Surely nobody wants to waste food?’ is a ___ question. | rhetorical | closed, reported | Asked for effect.
-T Vote for a greener school | campaign speech
-> Good morning, everyone. My name is Lena, and I'm standing for the school council.
-> Did you know that our school throws away about forty bags of rubbish every week? Forty! Most of it could be recycled.
-> Do we really want our school to be part of the problem? Of course not. We want a school that is cleaner, greener and smarter.
-> If you vote for me, I will start a recycling team in every year group. I will ask the canteen to stop using plastic cutlery. And I will plant a vegetable garden that every class can use.
-> Imagine walking past fresh tomatoes and sunflowers on your way to maths! Together, we can do this.
-> So on Friday, remember my slogan: ‘Think green – vote Lena!’
-q What is Lena standing for? | the school council | head teacher, the football team | I'm standing for the school council.
-q How much rubbish does the school throw away every week? | about forty bags | about four bags, about four hundred bags | about forty bags of rubbish every week
-q Which is a rhetorical question in the speech? | Do we really want our school to be part of the problem? | What is your name?, When is the vote? | It doesn't expect an answer.
-q What will Lena ask the canteen to do? | stop using plastic cutlery | sell more pizza, open earlier | ask the canteen to stop using plastic cutlery
-q Which example uses the rule of three? | cleaner, greener and smarter | Forty!, Good morning | Three adjectives together.
-t Lena uses a statistic in her speech. | T | about forty bags of rubbish every week
-t Lena promises to build a swimming pool. | F | She promises recycling teams, no plastic cutlery and a garden.
-t ‘Think green – vote Lena!’ is her slogan. | T | remember my slogan
-o Do we really want a dirty school?
-o Together, we can do this.
-o Vote for a greener school.
-s rhetorical | retorical, rhetorikal
-s statistic | statistik, statistec
-s emotive | emotiv, emmotive
-s convince | convinse, convinve
-s slogan | sloggan, slogen
-L 4.2 | You should, you must | Use modal verbs to make strong or polite suggestions in persuasive writing.
-W urge | strongly ask someone to do something | 🙏
-W essential | completely necessary | ❗
-W benefit | a good result or advantage | 👍
-W volunteer | a person who works for free to help | 🙋
-W community | the people living in one area | 🏘️
-W commit | promise to do something | ✋
-G Modals for persuasion | Use must / have to for strong necessity, should / ought to for advice, could / might for gentle suggestions. | We must act now. / You should join the club. / You could help once a week.
-g We ___ act now before it is too late! (strong necessity) | must | could, might | Strong: must.
-g You ___ try to walk to school once a week. (advice) | should | must not, can't | Advice: should.
-g Students ___ volunteer for just one hour. (gentle suggestion) | could | must, have to | Gentle: could.
-g Everyone ___ to wear a helmet when cycling – it's the law. | has | have, should | Rule: has to.
-g We ___ to protect our community. (advice) | ought | should, must | ought to.
-g You ___ throw litter in the river. (strongly not allowed) | mustn't | don't have to, could | Prohibition: mustn't.
-g You ___ bring money – entry is free. | don't have to | mustn't, shouldn't | Not necessary.
-T Join the Saturday Clean-Up | persuasive poster text
-> JOIN THE SATURDAY CLEAN-UP!
-> Our park belongs to all of us – so we all ought to look after it.
-> Every week, volunteers collect bottles, cans and plastic bags from the river banks. Last month, they filled 63 bags in just one morning!
-> You don't have to come every week. You could join us for just one hour. Every pair of hands makes a difference.
-> Gloves and litter pickers are provided. You should wear old clothes and bring a drink.
-> The benefits are clear: a cleaner park, safer wildlife and a stronger community. We urge you to come along. Our park needs you!
-> Saturday, 9–11 a.m., meet at the park gates.
-q When is the clean-up? | Saturday, 9–11 a.m. | Sunday afternoon, every evening | Saturday, 9–11 a.m.
-q How many bags did volunteers fill last month in one morning? | 63 | 36, 6 | they filled 63 bags in just one morning
-q Do you have to come every week? | No, you could come for just one hour. | Yes, every week., Only in the holidays. | You don't have to come every week.
-q What should volunteers bring? | old clothes and a drink | gloves and litter pickers, money | You should wear old clothes and bring a drink.
-q Which benefit is mentioned? | a stronger community | free food, new playground equipment | a stronger community
-t Volunteers must bring their own gloves. | F | Gloves are provided.
-t The poster uses a statistic. | T | 63 bags in one morning.
-t ‘Our park needs you!’ speaks directly to the reader. | T | Direct address.
-o We must act now.
-o You could help for one hour.
-o You don't have to come every week.
-s volunteer | volunter, voluntear
-s community | comunity, communety
-s essential | esential, essencial
-s benefit | benifit, benefitt
-s provided | provyded, privided
-"""),
+UNIT4_GE7,   # Unit 4 rebuilt on Global English 7 Unit 4 (stage7_u04.py)
 ("Drama and Dialogue", "Drama", "Play scripts, writing dialogue, reporting verbs and adverbs, and performing a scene.", """
 L 5.1 | The audition | Read a play script and understand how dialogue shows character.
 W audition | a short performance to get a part in a play | 🎤
