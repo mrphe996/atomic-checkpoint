@@ -272,10 +272,17 @@
     if (parts.length < 2 || parts.length > 8) return el('p', { class: 'reason' }, t);
     return el('ol', { class: 'steps' }, ...parts.map(p => el('li', {}, el('div', { class: 'stx' }, p))));   // one box per step: maths typeset inside it stays in the text
   }
+  // the pictures a recording talks about (listen.pics / a part's pic): drawn scenes in photo frames, each with a short caption
+  function picStrip(P) {
+    if (!P || !P.length) return null;
+    return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures for the recording' }, ...P.map(p => el('figure', { class: 'lpic' }, el('span', { class: 'lpe', 'aria-hidden': 'true' }, p.e), el('figcaption', {}, p.t))));
+  }
   function fbHead(kind, title, sub) { return el('div', { class: 'fbh' }, el('span', { class: 'fbi ' + kind, 'aria-hidden': 'true' }, { ok: '✓', bad: '✗', guide: '💡', warn: '!' }[kind] || '•'), el('div', {}, el('b', {}, title), sub ? el('small', {}, sub) : null)); }
   function practice(q, host, o) {
     // o: {rec, save(rec), seed, onDone(rec), mode:'stop'|'ex'}
     const rec = o.rec || {}; rec.tries = rec.tries || 0;
+    const mine = (q.listen && q.listen.audio) || q.audio;   // a new question card silences another question's recording
+    if (!o.nested && window.Primary && (!mine || Primary.current() !== mine)) Primary.stop();
     host.innerHTML = '';
     if (q.type === 'say' && window.Primary) return window.Primary.say(q, host, o, rec);
     if (q.type === 'repeat') return repeat(q, host, o, rec);
@@ -300,7 +307,7 @@
       const say = rate => { if (L.audio && window.Primary) return window.Primary.play(L.audio, rate > 0.9 ? 1 : 0.8); speechSynthesis.cancel(); L.lines.forEach(([w, t]) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = rate; u.pitch = 0.8 + 0.45 * (who.indexOf(w) % 3); speechSynthesis.speak(u); }); };
       const words = el('div', { class: 'ctx listenwords', hidden: true }, ...L.lines.map(([w, t]) => el('p', {}, el('b', {}, w + ': '), t)));
       const show = !L.lines.length ? null : el('button', { type: 'button', class: 'btn small ghost', onclick: () => { if (!(rec.done || rec.tries)) { show.textContent = '📄 Answer first, then read the words'; return; } words.hidden = !words.hidden; } }, '📄 Show the words');
-      host.append(el('p', { class: 'muted listenset' }, L.set), el('div', { class: 'audiobar', role: 'group', 'aria-label': 'Listen' },
+      host.append(el('p', { class: 'muted listenset' }, L.set), picStrip(L.pics) || '', el('div', { class: 'audiobar', role: 'group', 'aria-label': 'Listen' },
         el('button', { type: 'button', class: 'btn small listen', onclick: () => say(0.95) }, '🔊 Listen'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => say(0.7) }, '🐢 Slowly'), show), words);
     }
     // reflection (q.reflect): the learner's own earlier wrong answer comes back to be fixed before they write what they will check next time
@@ -409,7 +416,7 @@
         o.save && o.save(rec);
       } }, 'Check');
       if (rec.comp[i] != null) { chk.remove(); inp.disabled = true; }
-      box.append(el('b', {}, `Part ${i + 1} of ${S.length}`), listen, words, recArea, el('p', { class: 'qp', style: 'margin-top:8px' }, g.ask), el('div', { class: 'btnrow' }, inp, chk), fb, next);
+      box.append(el('b', {}, `Part ${i + 1} of ${S.length}`), picStrip(g.pics) || '', listen, words, recArea, el('p', { class: 'qp', style: 'margin-top:8px' }, g.ask), el('div', { class: 'btnrow' }, inp, chk), fb, next);
       list.append(box);
     };
     for (let i = 0; i <= Math.min(rec.seg, S.length - 1); i++) part(i);
@@ -424,5 +431,5 @@
 
   // read text aloud (British English voice, a little slower for young children)
   function speak(t) { try { const ss = window.speechSynthesis; if (!ss) return; ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; ss.speak(u); } catch (e) { } }
-  window.QE = { speak, showIds: false, aiMark: null, lastWrong: null, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { speak, showIds: false, aiMark: null, lastWrong: null, picStrip, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();

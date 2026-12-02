@@ -2319,3 +2319,8 @@ body:has(.isle-sea){overflow-x:hidden}
 .secscores{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .lrseg{border:1px solid #DCE6F5;border-radius:12px;padding:12px;margin:10px 0}.lrseg.on{border-color:#0149AF;background:#F7FAFF}.lrseg.done{opacity:.75}.lrseg .lrt{background:#F2F6FC;border-radius:8px;padding:8px 10px;margin:8px 0;font-style:italic}
 .skillsum{display:grid;gap:8px}.skillrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid #EEF2F8;padding:6px 0}.skillrow b{min-width:190px}
+.lpics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 12px}.lpics.n1{grid-template-columns:minmax(0,260px)}.lpics.n2{grid-template-columns:repeat(2,minmax(0,260px))}.lpics.n3{grid-template-columns:repeat(3,1fr)}
+.lpic{margin:0;background:#fff;border:1px solid #DCE6F5;border-radius:12px;padding:10px 8px 8px;box-shadow:0 2px 0 #E6EEF8;text-align:center}
+.lpic .lpe{display:block;font-size:40px;line-height:1.25;background:#F2F6FC;border-radius:8px;padding:12px 4px;white-space:pre;overflow:hidden}
+.lpic figcaption{font-size:13px;font-weight:700;color:#3A4A5E;margin-top:6px}
+@media (max-width:720px){.lpics,.lpics.n3{grid-template-columns:repeat(2,1fr)}.lpic .lpe{font-size:36px}}

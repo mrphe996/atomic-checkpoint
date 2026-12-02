@@ -5,12 +5,21 @@
   const el = (...a) => window.QE.el(...a);
   const A = {};
   /* ---------------- audio ---------------- */
-  let playing = null;
-  function play(src, rate = 1) {
-    if (/^cup:/.test(src)) return window.Backend.audioUrl(src.slice(4)).then(u => play(u, rate)).catch(() => { });   // licensed audio (Backend.audioUrl)
-    try { if (playing) { playing.pause(); } const a = new Audio(src); a.playbackRate = rate; a.preservesPitch = true; playing = a; return a.play().catch(() => { }); } catch (e) { return Promise.resolve(); }
+  // one recording at a time; stop() silences it (and the browser voice) when the learner leaves the page, the question or the tab
+  let playing = null, want = 0;
+  function stop() { want++; if (playing) { try { playing.pause(); } catch (e) { } playing = null; } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } }
+  function start(url, rate, key) {
+    try { if (playing) playing.pause(); const a = new Audio(url); a.playbackRate = rate; a.preservesPitch = true; a.key = key; playing = a; a.onended = () => { if (playing === a) playing = null; }; return a.play().catch(() => { }); } catch (e) { return Promise.resolve(); }
   }
-  A.play = play;
+  function play(src, rate = 1) {
+    const t = ++want; if (playing) { try { playing.pause(); } catch (e) { } }
+    if (/^cup:/.test(src)) return window.Backend.audioUrl(src.slice(4)).then(u => { if (t === want) return start(u, rate, src); }).catch(() => { });   // licensed audio: not started if the learner moved on while it loaded
+    return start(src, rate, src);
+  }
+  A.play = play; A.stop = stop;
+  A.current = () => (playing && !playing.paused ? playing.key : null);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  window.addEventListener('pagehide', stop);
   A.audioBar = function (src, slow) {
     const b1 = el('button', { type: 'button', class: 'btn small listen', onclick: () => play(src, 1) }, '🔊 Listen');
     const b2 = el('button', { type: 'button', class: 'btn small ghost', onclick: () => play(src, 0.75) }, '🐢 Slowly');

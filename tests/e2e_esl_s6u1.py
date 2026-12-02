@@ -48,6 +48,7 @@ with sync_playwright() as p:
         # --- listen and repeat with no microphone
         open_q(pg, '1.1', 'req', "q => q.type === 'repeat'")
         ok(pg.query_selector('.lrseg .lrt').is_hidden(), f'L1 {name}: the words stay hidden until the first listen')
+        ok(pg.query_selector('.lrseg .lpics .lpic') is not None, f'I2 {name}: each listen-and-repeat part has its picture')
         for k, ans in enumerate(['the Connections game', '6', 'draw and write', 'happy, scared', 'a car']):
             seg = pg.query_selector_all('.lrseg')[k]
             seg.query_selector('.listen').click(); pg.wait_for_timeout(150)
@@ -64,6 +65,17 @@ with sync_playwright() as p:
             seg.query_selector('button.btn.primary').click(); pg.wait_for_timeout(250)
         txt = pg.inner_text('.qcard')
         ok('understood 5 of 5' in txt and 'recorded yourself in 5 of 5' in txt, f'L5 {name}: understanding and speaking are counted separately (5/5, 5/5)')
+        # --- a recording stops when the learner moves to another question or leaves the page
+        open_q(pg, '1.1', 'req', "q => q.listen")
+        pg.click('.qcard .audiobar .listen'); pg.wait_for_timeout(800)
+        ok(len(pg.query_selector_all('.qcard .lpics .lpic')) == 4, f'I1 {name}: the Track 01 question shows the four photos it talks about')
+        on = pg.evaluate("Primary.current()")
+        pg.locator('.fqs .fq').nth(pg.evaluate("Core.sec('1.1').req.findIndex(q => q.type === 'short' && !q.listen)")).click(); pg.wait_for_timeout(300)
+        ok(on == 'cup:ge6/track01' and pg.evaluate("Primary.current()") is None, f'P1 {name}: Track 01 plays, and stops when another question opens ({on})')
+        pg.click('#lv-req'); pg.wait_for_timeout(200); pg.locator('.fqs .fq').nth(pg.evaluate("Core.sec('1.1').req.findIndex(q => q.listen)")).click(); pg.wait_for_timeout(300)
+        pg.click('.qcard .audiobar .listen'); pg.wait_for_timeout(800); pg.evaluate("location.hash='u-1'"); pg.wait_for_timeout(500)
+        ok(pg.evaluate("Primary.current()") is None, f'P2 {name}: leaving the page stops the recording')
+        reload(pg)
         # --- writing draft survives a reload
         open_q(pg, '1.1', 'prac', "q => q.type === 'para'")
         pg.fill('.qcard textarea.para', 'Leo and Noor both get angry about pollution'); pg.wait_for_timeout(300)
@@ -86,8 +98,14 @@ with sync_playwright() as p:
         pg.click('button:has-text("Start – the clock begins")'); pg.wait_for_timeout(1500)
         t = pg.inner_text('#main')
         ok('listening' in t.lower() and pg.query_selector('.audiobar .listen') is not None and 'Plays left: 2 of 2' in t, f'T2 {name}: Section A shows the recording with two plays')
+        ok(len(pg.query_selector_all('.lpics .lpic')) == 4, f'I3 {name}: the exam listening question shows the four photos')
+        if name == 'desktop': pg.screenshot(path='/tmp/exam_pics.png')
         pg.click('.audiobar .listen'); pg.wait_for_timeout(200); pg.click('.audiobar .listen'); pg.wait_for_timeout(200)
         ok(pg.query_selector('.audiobar .listen').is_disabled(), f'T3 {name}: after two plays the recording is locked')
+        pg.click('#testNext'); pg.wait_for_timeout(500)
+        ok(pg.evaluate("Primary.current()") == 'cup:ge6/track01', f'T3b {name}: the recording keeps playing on the next question of the same track')
+        pg.locator('.navgrid button').nth(8).click(); pg.wait_for_timeout(500)
+        ok(pg.evaluate("Primary.current()") is None, f'T3c {name}: it stops on a Reading question')
         ok(pg.inner_text('.navgrid').count('Section') == 4, f'T4 {name}: the question map shows four sections')
         pg.on('dialog', lambda d: d.accept())
         pg.evaluate("""(() => { const st = Core.cur(), d = st.test.drafts.A; Core.C.tests.A.forEach(q => { d.answers[q.id] = q.type === 'mcq' ? 0 : q.type === 'cloze' ? ['nervous', 'x'] : q.type === 'para' ? 'My First Swim. I have never been so scared. Last year I swam in the sea and I felt proud.' : 'nervous'; }); Core.persist(); })()""")

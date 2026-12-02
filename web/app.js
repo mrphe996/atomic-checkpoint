@@ -2160,12 +2160,13 @@
         el('button', { class: 'chip' + (UI.flags[q.id] ? ' on' : ''), type: 'button', 'aria-pressed': String(!!UI.flags[q.id]), onclick: () => { UI.flags[q.id] = !UI.flags[q.id]; render(); } }, svgI(I.flag, 14), UI.flags[q.id] ? 'Flagged' : 'Flag')),
       el('h2', { class: 'qp', style: 'font-size:24px' }, q.prompt));
     if (q.sec) card.insertBefore(el('div', { class: 'examsec', id: 'examSec' }, el('b', {}, `Section ${q.sec.split(' · ')[0]}`), ' · ' + (q.sec.split(' · ')[1] || '')), card.firstChild);
+    if (window.Primary && Primary.current() && Primary.current() !== (q.listen && q.listen.audio)) Primary.stop();   // another recording, or none, on this question
     if (q.listen && q.listen.audio) {   // exam listening: one recording shared by a group of questions, played at most twice (counted per recording)
       const L = q.listen, plays = draft.plays = draft.plays || {}, grp = qs.map((x, k) => [x, k]).filter(([x]) => x.listen && x.listen.audio === L.audio).map(([, k]) => k + 1);
       const left = () => 2 - (plays[L.audio] || 0); const info = el('small', { class: 'muted' });
       const pb = el('button', { type: 'button', class: 'btn small listen', onclick: () => { if (left() <= 0) return; plays[L.audio] = (plays[L.audio] || 0) + 1; X.save(); window.Primary && Primary.play(L.audio, 1); upd(); } }, '🔊 Play the recording');
       const upd = () => { pb.disabled = left() <= 0; info.textContent = left() > 0 ? `Plays left: ${left()} of 2.` : 'You have heard the recording twice.'; }; upd();
-      card.append(el('div', { class: 'audiobar', role: 'group', 'aria-label': 'Listening' }, pb, info), el('p', { class: 'muted listenset' }, `${L.set || ''} Read questions ${grp[0]}–${grp[grp.length - 1]} before you play it.`));
+      card.append(QE.picStrip(L.pics) || '', el('div', { class: 'audiobar', role: 'group', 'aria-label': 'Listening' }, pb, info), el('p', { class: 'muted listenset' }, `${L.set || ''} Read questions ${grp[0]}–${grp[grp.length - 1]} before you play it.`));
     }
     QE.renderBody(q, card, { seed: X.seed, resp: draft.answers[q.id], onChange: r => { draft.answers[q.id] = r; draft.ts = Date.now(); X.save(); saved.textContent = 'Draft saved ' + new Date().toLocaleTimeString(); drawNav(); } });
     card.append(el('div', { class: 'btnrow between', style: 'padding-top:16px;border-top:1px solid #E6EEF8' }, el('button', { class: 'btn small', type: 'button', disabled: i === 0, onclick: () => { UI.testIdx = i - 1; render(); } }, '← Previous'), saved,
@@ -3344,6 +3345,7 @@
     if (window.Games) Games.stop();
     clearInterval(timer); const seq = ++renderSeq;
     let r = location.hash.slice(1) || 'home';
+    if (window.Primary && !(Guard.on && r === Guard.route)) Primary.stop();   // leaving a page silences its recording (the exam room decides per question)
     if (Guard.on && r !== Guard.route) { location.replace('#' + Guard.route); leave('navigate'); return; }   // Back / links are closed during an exam
     if (Focus.on && r !== Focus.route) {   // leaving an unfinished room (Back button, a link): stay, and ask first
       if (Focus.left() > 0) { history.replaceState(null, '', '#' + Focus.route); confirmLeave(r); return; }
