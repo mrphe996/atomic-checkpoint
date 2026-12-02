@@ -10,7 +10,9 @@ import { handle as challenge } from '__LIB__/challenge.js';
 import { handle as speak } from '__LIB__/speak.js';
 import { handle as paddleWebhook } from '__LIB__/paddle-webhook.js';
 import { G, setUnits, getUser } from '__LIB__/supa.js';
-import { UNITS } from '__UNITS__';
+import * as KEYS from '__UNITS__';
+const { UNITS } = KEYS;
+const openSealed = (KEYS as { openSealed?: (u: string) => Promise<Uint8Array> }).openSealed;   // sealed builds only
 setUnits(UNITS);
 
 const ROUTES: Record<string, (req: unknown) => Promise<[number, unknown, Record<string, string>?]>> = { 'submit-test': submitTest, 'start-test': startTest, marking, account, admin, 'ai-mark': aiMark, challenge, speak, 'paddle-webhook': paddleWebhook };
@@ -51,11 +53,10 @@ const SEALED = '__SEALED__';
 const AUDIO: Record<string, Uint8Array> = {};
 async function audio(req: Request, url: URL, h: Record<string, string>) {
   const f = url.searchParams.get('f') || '';
-  if (!SEALED.startsWith('http') || !/^[a-z0-9]+\/[a-z0-9-]+$/.test(f)) return Response.json({ error: 'not_found' }, { status: 404, headers: h });
+  if (!openSealed || !SEALED.startsWith('http') || !/^[a-z0-9]+\/[a-z0-9-]+$/.test(f)) return Response.json({ error: 'not_found' }, { status: 404, headers: h });
   const user = await getUser({ headers: { authorization: req.headers.get('authorization') || '' } });
   if (!user) return Response.json({ error: 'auth' }, { status: 401, headers: h });
   try {
-    const { openSealed } = await import(SEALED + '/loader.js');
     const bytes = AUDIO[f] = AUDIO[f] || await openSealed(`${SEALED}/audio/${f}.enc`);
     return new Response(bytes, { headers: { ...h, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, max-age=3600' } });
   } catch (e) { console.error(e); const s = (e as { status?: number }).status; return Response.json({ error: 'audio' }, { status: s || 502, headers: h }); }
