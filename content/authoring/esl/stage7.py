@@ -3,99 +3,13 @@
 
 from stage7_u01 import UNIT as UNIT1_GE7
 from stage7_u02 import UNIT as UNIT2_GE7
+from stage7_u03 import UNIT as UNIT3_GE7
 REBUILT = True   # Stage 7 is being rebuilt on Global English 7: lessons without a new video are reading lessons
 
 UNITS = [
 UNIT1_GE7,   # Unit 1 rebuilt on Global English 7 Unit 1 (stage7_u01.py)
 UNIT2_GE7,   # Unit 2 rebuilt on Global English 7 Unit 2 (stage7_u02.py)
-("Figurative Language", "Poetry", "Hyperbole, metaphor and personification, rhythm and rhyme scheme, and analysing a poem.", """
-L 3.1 | Stronger than a thousand storms | Identify hyperbole and other figurative language.
-W hyperbole | extreme exaggeration for effect | 💥
-W figurative | not meaning exactly what the words say | 🎨
-W literal | meaning exactly what the words say | 📏
-W effect | the feeling or idea a writer creates in a reader | ✨
-W exaggerate | make something seem bigger or worse than it is | 📢
-W vivid | creating clear, strong pictures in the mind | 🌈
-G Literal or figurative? | Literal language means exactly what it says. Figurative language (metaphor, simile, personification, hyperbole) creates a picture or feeling. | Literal: I am very hungry. / Figurative (hyperbole): I could eat a horse!
-g ‘I've told you a million times!’ is an example of ___. | hyperbole | simile, alliteration | Huge exaggeration.
-g ‘The wind howled angrily.’ is an example of ___. | personification | hyperbole, rhyme | Wind can't be angry.
-g ‘Her smile was a ray of sunshine.’ is an example of ___. | metaphor | simile, hyperbole | It says her smile IS sunshine.
-g ‘This bag weighs a ton!’ is an example of ___. | hyperbole | personification, simile | Exaggeration.
-g ‘He ran like the wind.’ is an example of ___. | simile | metaphor, hyperbole | It uses ‘like’.
-g ‘The door was brown and had two handles.’ is ___ language. | literal | figurative, poetic | It means exactly what it says.
-g ‘The city never sleeps.’ is an example of ___. | personification | simile, literal language | Cities don't sleep.
-T My little brother | poem
-> My little brother is a hurricane,
-> He spins through every room;
-> He's louder than a thousand drums,
-> A one-boy sonic boom.
-> He eats enough for twenty men,
-> His laughter shakes the floor,
-> He's slower than a snail asleep
-> When Mum says, ‘Shut the door!’
-> But when the night is dark and long
-> And thunder starts to fall,
-> He creeps into my bed and says,
-> ‘You're not afraid at all.’
-q What is the little brother compared to in line 1? | a hurricane | a snail, a drum | My little brother is a hurricane
-q Which line is hyperbole? | He eats enough for twenty men | He spins through every room, He creeps into my bed | No boy eats that much.
-q When is the brother very slow? | when Mum tells him to shut the door | when he eats, when it thunders | When Mum says, ‘Shut the door!’
-q What happens when there is thunder? | The brother creeps into the speaker's bed. | The brother laughs loudly., The speaker hides. | He creeps into my bed
-q How does the mood change in the last verse? | from funny and loud to gentle and caring | from sad to angry, from calm to scary | The last verse is softer and shows love.
-t The brother is literally a hurricane. | F | It is a metaphor.
-t The poem has a regular rhyme pattern. | T | room/boom, floor/door, fall/all.
-t In the last line, the brother is probably the one who is afraid. | T | He creeps into the bed during the thunder.
-o My little brother is a hurricane.
-o I could eat a horse!
-o The city never sleeps.
-s hyperbole | hyperbolly, hyperboly
-s figurative | figurtive, figuritive
-s literal | litteral, literel
-s exaggerate | exagerate, exaggarate
-s hurricane | huricane, hurrican
-L 3.2 | Rhythm and rhyme | Recognise rhyme schemes and how rhythm affects a poem.
-W rhythm | a regular pattern of strong and weak beats | 🥁
-W rhyme scheme | the pattern of rhymes at the ends of lines, e.g. ABAB | 🔤
-W stanza | a group of lines in a poem; a verse | 🧱
-W repetition | using the same word or phrase again | 🔁
-W mood | the feeling a poem creates | 🌗
-W couplet | two lines that rhyme together | 👯
-G Rhyme scheme | Use letters to show which line endings rhyme. Lines that rhyme get the same letter. | cat (A) / dog (B) / hat (A) / log (B) → ABAB
-g Lines ending day / play / tree / sea have the scheme ___. | AABB | ABAB, ABBA | day-play (A A), tree-sea (B B).
-g Lines ending night / blue / light / true have the scheme ___. | ABAB | AABB, ABBA | night-light (A), blue-true (B).
-g Two lines that rhyme together are called a ___. | couplet | stanza, chorus | couplet.
-g A group of lines in a poem is a ___. | stanza | couplet, rhyme | stanza.
-g Lines ending rain / snow / go / again have the scheme ___. | ABBA | ABAB, AABB | rain-again (A), snow-go (B).
-g Using the same line again in a poem is called ___. | repetition | rhythm, hyperbole | repetition.
-g A poem with a fast rhythm can make the mood feel ___. | excited | sleepy, sad | Fast rhythm → excited.
-T The market drum | poem
-> Beat the drum and sound the call,
-> Bring the baskets, one and all!
-> Mangoes, melons, rice and beans,
-> Silver fish and juicy greens.
-> Beat the drum and clap your hands,
-> Here come traders from far lands,
-> Selling silk and copper bowls,
-> Spices, songs and honey rolls.
-> Beat the drum – the sun is low,
-> Pack the baskets, time to go.
-q What is the rhyme scheme of the first four lines? | AABB | ABAB, ABBA | call/all, beans/greens.
-q Which line is repeated at the start of each stanza? | Beat the drum… | Bring the baskets…, Here come traders… | Repetition: Beat the drum.
-q Where do the traders come from? | far lands | the next village, the sea | Here come traders from far lands
-q What time of day is it in the last stanza? | evening | early morning, midday | the sun is low
-q How does the rhythm help the poem? | It sounds like the beat of a drum. | It makes the poem sad., It hides the rhymes. | The regular beat matches the drum.
-t The poem is made of rhyming couplets. | T | Each pair of lines rhymes.
-t The market is quiet and empty. | F | It is busy with traders and food.
-t The last stanza shows the market ending. | T | Pack the baskets, time to go.
-o Beat the drum and sound the call.
-o Two lines that rhyme are a couplet.
-o The poem has a strong rhythm.
-s rhythm | rythm, rhythym
-s stanza | stanzer, stansa
-s repetition | repitition, repetision
-s couplet | cuplet, couplett
-s scheme | sceme, skeme
-"""),
+UNIT3_GE7,   # Unit 3 rebuilt on Global English 7 Unit 3 (stage7_u03.py)
 ("Campaigns", "Persuasive writing and speaking", "Persuasive techniques, rhetorical questions, modal verbs for strong advice and a campaign speech.", """
 L 4.1 | Every vote counts | Recognise persuasive techniques in a speech.
 W rhetorical question | a question asked for effect, not for an answer | ❓
