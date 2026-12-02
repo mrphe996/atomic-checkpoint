@@ -220,7 +220,11 @@ class EUnit(YUnit):
         if L["A"]: self.ttpl(L["id"], tpl_listen(L, L["l"][-1:], o))
         if L["P"]: s.pools["p"].insert(0, finish(writing(L, o), f"{self.pre}s{s.n}w01"))   # the learner's own writing opens Practice
         bk = bank(st)
-        if bk and L["id"] in bk.BANK and self.n == 1:   # typed practice in rounds (bankN.py) replaces the template pools it names
+        if bk and self.n in getattr(bk, "TESTS", {}):   # rebuilt units listen to the licensed recordings only: drop browser-voice listening items
+            for k in s.pools: s.pools[k] = [q for q in s.pools[k] if not (q.get("listen") and not q["listen"].get("audio"))]
+            while len(s.pools["r"]) < 8 and any(q["type"] != "para" for q in s.pools["p"]):   # Core keeps 8 questions
+                q = next(q for q in s.pools["p"] if q["type"] != "para"); s.pools["p"].remove(q); s.add("r", {**q, "id": None})
+        if bk and L["id"] in bk.BANK:   # typed practice in rounds (bankN.py) replaces the template pools it names
             keep = next((q for q in s.pools["r"] + s.pools["p"] if q.get("ctx")), None)   # one question on the lesson text stays in Core
             for k, qs in bk.BANK[L["id"]].items():
                 s.pools[k] = []

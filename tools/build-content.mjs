@@ -137,7 +137,7 @@ export function validate(c) {
   for (const f of Object.keys(c.tests).filter(k => k.length === 1)) {
     const pts = c.tests[f].reduce((a, q) => a + q.pts, 0);
     if (c.unit && c.unit.young) c.tests[f].filter(q => ['short', 'cloze', 'explain', 'para', 'num', 'expr', 'scale', 'table', 'graph'].includes(q.type)).forEach(q => errs.push(`test ${f} ${q.id}: young learners cannot type – ${q.type} is not allowed`));
-    const four = c.tests[f].every(q => q.sec);   // ESL four-section papers (Listening, Reading, Use of English, Writing) are worth 40
+    const four = c.tests[f].some(q => /Listening/.test(q.sec || ''));   // ESL four-section papers (Listening, Reading, Use of English, Writing) are worth 40
     if (pts !== (four ? 40 : 30)) errs.push(`test ${f}: ${pts} marks (must be ${four ? 40 : 30})`);
     if (!c.tests[f].some(q => ['label', 'grid', 'table', 'graph', 'scale'].includes(q.type) || q.fig || q.data || (c.unit && (c.unit.tiny || c.unit.esl) && (q.pic || q.ctx || ['match', 'order'].includes(q.type) || (q.options || []).some(o => o.e))))) errs.push(`test ${f}: needs a diagram or data question`);
     c.tests[f].forEach(q => checkQ(q, `test ${f}`));

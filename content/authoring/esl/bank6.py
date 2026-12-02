@@ -32,7 +32,7 @@ def W(task, pts, model, words=20, sent=(2, 4), need=None, sk=WR, o="O1", d="H", 
     """the learner's own writing: a mark scheme (point, regex), a model answer; the server marks tests with AI and a teacher if unsure"""
     return Q.base("para", task, d, o, sk, sentences=list(sent), minWords=words, frame="", rubric=[{"pt": p, "kw": [k]} for p, k in pts],
                   need=need or len(pts), model=model, partial=[], esl=True, ws=1,
-                  hint="Plan first: what must each sentence do? Then check every verb: have/has + past participle, or the past simple for a finished time.", **kw)
+                  hint=kw.pop("hint", "Plan first: what must each sentence do? Then check every verb: have/has + past participle, or the past simple for a finished time."), **kw)
 
 
 # ------------------------------------------------------------------ Lesson 1.1: feelings, then the present perfect
@@ -199,7 +199,19 @@ REFL = W("Reflect. Look at the sentence you have just corrected. Then finish: �
          [("says what to check next time", "next time|i will check|i'll check"), ("names a real point (the helper verb, the past participle, yet/just/ever, a preposition, to + verb …)", "has|have|participle|yet|just|ever|preposition|\\bat\\b|\\bon\\b|\\bin\\b|from|to \\+|to\\s+\\w+|tense|past simple")],
          "Next time, I will check the verb after has: it must be the past participle, like found or written.", words=8, sent=(1, 2), sk="Reflection", o="O6", d="M", reflect=True)
 
+T05 = {"title": "Track 05 · A person I admire", "set": "Aliya starts her talk with clues. Her classmates guess who the person is.", "audio": "cup:ge6/track05", "lines": [],
+       "pics": [{"e": "👧🎤", "t": "Aliya's talk"}, {"e": "❓", "t": "Who is it?"}]}
+TALK = "Talks and presentations"
+L13 = [F("Listen to Track 05. Who is the famous person? Type her first name.", "Malala", "The classmate guesses at the end.", "Classmate: I know! It's Malala.", sk="Listening", o="O3", listen=T05),
+       F("Listen again. How many girls in the world can't go to school? More than ___ million.", "130|one hundred and thirty|a hundred and thirty", "Listen for the first clue.", "more than 130 million girls", sk="Listening", o="O3", listen=T05),
+       MC("Listen again. What does the person campaign for?", "girls' education", ["clean oceans", "children's sport"], o="O3", skill="Listening", listen=T05, reason="a famous activist, who campaigns for girls' education"),
+       F("Listen again. Which famous supporter does Aliya name? Type his surname.", "Obama|Barack Obama", "a former US president", "the former US president, Barack Obama", sk="Listening", o="O3", listen=T05),
+       F("Talks: which word starts Aliya's talk? “___, I'm going to talk about a famous person.”", "Today", "Look at the first sentence of a talk.", "Today, I'm going to talk about …", sk=TALK, o="O3"),
+       F("Talks: finish a talk. “To ___ up, I admire her because she never gave up.”", "sum", "To … up = to finish", "To sum up, …", sk=TALK, o="O3"),
+       F("Talks: “She was attacked in 2012. ___ then, she has spoken all over the world.” (one word)", "Since", "Since then + present perfect", "Since then, she has …", (("After", "After then is not English. Which word goes with then + present perfect?"),), sk=TALK, o="O3")]
+
 BANK = {
+    "1.3": {"r": L13},
     "1.1": {"r": [LR] + L1 + [PP1, PP2], "p": [WCMP, PP3, PP4, PP5, PP6, PP7, PP8, PP9], "a": [PP10, PP11, PP12, PP13, PP14, PP15, PP16], "m": [PP17, PP18, PP19, PP20]},
     "1.2": {"r": [P1, P2, P3, P4, P5, P6, P7], "p": [P8, P9, P10, P11, P12, P13, P14], "a": [P15, P16, P17, P18, P19, P20]},
     "1.4": {"r": [V1, V2, V3, T1, V4, V6, T2], "p": [V5, V7, T3, T4, T5, W2]},
@@ -315,3 +327,10 @@ def writing_set(sfx):
 
 
 TESTS = {1: (paper((T01, LA1), (T03, LA2), TXA, RA, GA, writing_set("")), paper((T01, LB1), (T03, LB2), TXB, RB, GB, writing_set("")))}
+
+
+# ------------------------------------------------------------------ Units 2–9 (one module each)
+for _n in range(2, 10):
+    try: _m = __import__(f"bank6_u{_n}")
+    except ImportError: continue
+    BANK.update(_m.BANK); TESTS.update(_m.TESTS)
