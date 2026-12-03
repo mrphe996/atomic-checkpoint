@@ -1,80 +1,11 @@
 # -*- coding: utf-8 -*-
 """Camday ESL Stage 9 (ages 13–14). Original texts and questions written by the Camday teaching team."""
 
+from stage9_u01 import UNIT as UNIT1_GE9
+REBUILT = True   # Stage 9 is being rebuilt on Global English 9: lessons without a new video are reading lessons
+
 UNITS = [
-("Narrative Voice", "Narrative reading and writing", "First- and third-person narrators, unreliable narrators, narrative tenses and reported speech.", """
-L 1.1 | Whose story is it? | Compare first-person and third-person narration and their effects.
-W narrator | the person or voice that tells a story | 🗣️
-W first person | a story told by ‘I’, a character inside the story | 🙋
-W third person | a story told using ‘he’, ‘she’ or ‘they’ | 👥
-W omniscient | knowing everything, including all characters' thoughts | 👁️
-W perspective | the point of view from which something is seen | 🔭
-W intimate | very close and personal | 🤝
-G Narrative tenses | Use the past simple for main events, the past continuous for background actions, and the past perfect for events that happened earlier. | It was raining when I arrived. / She had already left by the time he called.
-g I ___ along the platform when I saw her. (background action) | was walking | walked, had walked | Background action: past continuous.
-g By the time I arrived, the train ___. (earlier) | had left | left, was leaving | Earlier event: past perfect.
-g She ___ the letter, folded it and put it in her bag. (main events) | read | was reading, had been reading | Sequence of main events: past simple.
-g While the others ___, Tom slipped out of the room. | were talking | had talked, talk | Background: past continuous.
-g He realised he ___ his keys at home. | had left | was leaving, leaves | Earlier event: past perfect.
-g The sun ___ as we reached the top of the hill. | was rising | had risen, rises | Background in progress.
-g They had never ___ snow before that winter. | seen | saw, see | had + past participle.
-T Two versions of one moment | narrative extracts
-> Version A (first person): I knew I shouldn't have opened the box. My hands were shaking as I lifted the lid, and for a second I couldn't breathe. Inside, wrapped in old newspaper, was the watch my father had lost the year before he died. I had searched for it everywhere. How had it got here?
-> Version B (third person, omniscient): Lena lifted the lid slowly, her hands shaking. Inside lay the watch her father had lost years before. She did not know that her brother, Marek, was watching from the doorway – or that he had hidden the watch there himself, six months earlier, unable to explain why he had taken it.
-q Who is the narrator in Version A? | Lena, a character in the story | her brother, an outside voice | It uses ‘I’: the character tells the story.
-q What did Lena find in the box? | her father's watch | a letter, a photograph | the watch my father had lost
-q What does the reader learn in Version B that Lena does not know? | Her brother hid the watch there. | The box was empty., Her father is alive. | he had hidden the watch there himself
-q What is one effect of the first-person narration? | It makes the reader share Lena's feelings closely. | It lets us know all characters' thoughts., It makes the story funny. | It is intimate: we feel what she feels.
-q Why is ‘had hidden’ in the past perfect? | It happened earlier than the main events. | It is happening now., It will happen later. | six months earlier
-t Version B uses an omniscient narrator. | T | It knows Marek's thoughts too.
-t In Version A, the reader knows who hid the watch. | F | Lena asks, ‘How had it got here?’
-t Both versions describe the same moment. | T | The same scene from two perspectives.
-o My hands were shaking as I lifted the lid.
-o She had already left by the time he called.
-o I knew I shouldn't have opened the box.
-s narrator | narater, narrater
-s omniscient | omnicient, omniscent
-s perspective | perspectiv, perspektive
-s intimate | intimat, intimite
-s searched | serched, searcht
-L 1.2 | Can we trust her? | Recognise an unreliable narrator and use reported speech with tense changes.
-W unreliable | not able to be trusted | ❓
-W reliable | able to be trusted | ✅
-W contradict | say the opposite of what someone else has said | ↔️
-W claim | say that something is true without proof | 🗯️
-W insist | say something firmly, again and again | ☝️
-W evidence | facts that show something is true | 🔍
-G Reported speech | In reported speech, tenses usually move one step back: present → past, past → past perfect, will → would, can → could. | ‘I am innocent.’ → She said she was innocent. / ‘I didn't take it.’ → He said he hadn't taken it. / ‘I will help.’ → She said she would help.
-g ‘I am tired.’ → She said she ___ tired. | was | is, has been | Present → past.
-g ‘I didn't break it.’ → He said he ___ it. | hadn't broken | didn't break, doesn't break | Past → past perfect.
-g ‘I will call you.’ → She said she ___ call me. | would | will, shall | will → would.
-g ‘I can swim.’ → He said he ___ swim. | could | can, can't | can → could.
-g ‘We are leaving.’ → They said they ___ leaving. | were | are, had | are → were.
-g ‘I have finished.’ → She said she ___ finished. | had | has, have | have → had.
-g He ___ me that he had seen nothing. | told | said, spoke | tell + person; say without a person.
-T The missing cake | story with an unreliable narrator
-> Let me be clear: I did not eat the cake. I want that on the record.
-> Mum left it on the kitchen table at four o'clock. I was in my room, reading quietly, the whole afternoon. Well – almost the whole afternoon. I did go downstairs once, but only for a glass of water.
-> When Mum came home, the cake was gone. My sister said she had seen me in the kitchen. She is always making things up. I told Mum that I had been upstairs the entire time, which is basically true.
-> Mum asked why there was chocolate on my sleeve. I said that I had no idea. Honestly, chocolate gets everywhere in this house.
-> Anyway, I insist that I am innocent. And I'm not even hungry tonight. Not even slightly.
-q What does the narrator claim? | that he or she did not eat the cake | that the sister ate it, that Mum ate it | I did not eat the cake.
-q Which detail contradicts the narrator's claim of being upstairs all afternoon? | The narrator went downstairs once. | The narrator was reading., Mum left at four o'clock. | I did go downstairs once
-q What did the sister say? | that she had seen the narrator in the kitchen | that she had eaten the cake, that the cake was in the fridge | My sister said she had seen me in the kitchen.
-q What evidence suggests the narrator ate the cake? | chocolate on his or her sleeve | a glass of water, a book | why there was chocolate on my sleeve
-q Why is the narrator unreliable? | The narrator's words and the evidence don't match. | The narrator uses the first person., The narrator likes reading. | Contradictions show we cannot trust them.
-t The narrator says ‘which is basically true’ – this suggests it is not completely true. | T | ‘basically’ is a sign of a half-truth.
-t The narrator is hungry at the end. | F | ‘I'm not even hungry tonight.’
-t ‘I told Mum that I had been upstairs’ is reported speech. | T | told + that + past perfect.
-o She said she was innocent.
-o He told me that he had seen nothing.
-o I insist that I am innocent.
-s unreliable | unrelyable, unreliabel
-s contradict | contradikt, contredict
-s evidence | evidance, evedence
-s innocent | inocent, innocant
-s insist | insest, insisst
-"""),
+UNIT1_GE9,   # Unit 1 rebuilt on Global English 9 Unit 1 (stage9_u01.py)
 ("Ideas that Changed the World", "Non-fiction", "Explanatory texts about big ideas, cause and effect language, academic vocabulary and nominalisation.", """
 L 2.1 | The printing press | Read an explanatory text and identify causes and effects.
 W revolution | a very big change in the way things are done | 🔄
