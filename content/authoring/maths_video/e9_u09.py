@@ -246,9 +246,9 @@ PLAN = {
                steps=["Interested in.", "Good at.", "Nervous about."],
                right="I'm interested **in** science and I'm good **at** maths, but I'm nervous **about** exams."),
     finale=dict(title="Use it: talk about yourself", lines=[
-        "I'm **good at** …",
-        "I'm **interested in** …",
-        "I'm **proud of** …",
+        "I'm **good at** drawing.",
+        "I'm **interested in** space.",
+        "I'm **proud of** my little sister.",
         "Now write three sentences about yourself."]),
     recap=[("Learn them together.", "proud of · good at"),
            ("About, with, from, to.", "nervous about · fed up with · grateful to"),
