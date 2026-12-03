@@ -5,6 +5,7 @@ from stage9_u01 import UNIT as UNIT1_GE9
 from stage9_u02 import UNIT as UNIT2_GE9
 from stage9_u03 import UNIT as UNIT3_GE9
 from stage9_u04 import UNIT as UNIT4_GE9
+from stage9_u05 import UNIT as UNIT5_GE9
 REBUILT = True   # Stage 9 is being rebuilt on Global English 9: lessons without a new video are reading lessons
 
 UNITS = [
@@ -12,79 +13,7 @@ UNIT1_GE9,   # Unit 1 rebuilt on Global English 9 Unit 1 (stage9_u01.py)
 UNIT2_GE9,   # Unit 2 rebuilt on Global English 9 Unit 2 (stage9_u02.py)
 UNIT3_GE9,   # Unit 3 rebuilt on Global English 9 Unit 3 (stage9_u03.py)
 UNIT4_GE9,   # Unit 4 rebuilt on Global English 9 Unit 4 (stage9_u04.py)
-("Investigative Reports", "Media and non-fiction", "Investigative journalism, fact versus opinion, bias, and passive reporting with modal verbs.", """
-L 5.1 | The vanishing bees | Read an investigative report and distinguish fact, opinion and speculation.
-W investigate | examine something carefully to discover the truth | 🔎
-W decline | a fall in amount or quality | 📉
-W pesticide | a chemical used to kill insects that damage crops | 🧪
-W pollinate | carry pollen from one flower to another | 🐝
-W speculation | guesses about something without full evidence | 💭
-W source | a person or document that gives information | 📁
-G Fact, opinion and speculation | A fact can be checked. An opinion is a belief or feeling. Speculation is a guess about what may be true (may, might, could, possibly). | Fact: Bee numbers fell by 30% last year. / Opinion: This is the most worrying problem we face. / Speculation: Pesticides may be partly to blame.
-g ‘The study included 400 farms.’ is a ___. | fact | opinion, speculation | It can be checked.
-g ‘This is a shocking situation.’ is an ___. | opinion | fact, statistic | shocking = a feeling.
-g ‘Climate change might also be a factor.’ is ___. | speculation | a fact, a statistic | might = a guess.
-g Words like ‘may’ and ‘possibly’ often signal ___. | speculation | facts, quotations | They show uncertainty.
-g ‘Bees pollinate about a third of the food we eat.’ is presented as a ___. | fact | opinion, joke | A checkable claim.
-g ‘Farmers should stop using these chemicals at once.’ is an ___. | opinion | fact, statistic | should = a view.
-g A good investigative report checks facts with more than one ___. | source | opinion, headline | Several sources.
-T Where have all the bees gone? | investigative report
-> In the hills outside Valmont, beekeeper Rosa Delgado opens a hive and shakes her head. ‘Last spring, this box was full,’ she says. ‘Now look – maybe a few hundred bees.’
-> Rosa is not alone. Our investigation, which included interviews with twenty-three beekeepers and data from the regional farming office, found that bee colonies in the area fell by around 30% in two years.
-> The cause is not fully understood. Several scientists we spoke to believe a group of pesticides may be partly responsible. Others point to disease, habitat loss and unusually hot summers. It is likely that more than one factor is involved.
-> The stakes are high. Bees pollinate around a third of the food we eat, including apples, almonds and tomatoes.
-> A spokesperson for the largest pesticide manufacturer said its products were ‘safe when used correctly’, and added that there was ‘no clear evidence’ linking them to the decline. Rosa is not convinced. ‘Something has changed,’ she says. ‘And the bees are paying the price.’
-q How many beekeepers were interviewed? | twenty-three | three, two hundred | interviews with twenty-three beekeepers
-q By how much did bee colonies fall? | around 30% in two years | 3% in one year, 50% in ten years | fell by around 30% in two years
-q What possible causes are mentioned? | pesticides, disease, habitat loss and hot summers | only pesticides, only cold winters | pesticides… disease, habitat loss and unusually hot summers
-q Why are bees important for food? | They pollinate about a third of the food we eat. | They eat harmful insects., They make all our bread. | Bees pollinate around a third of the food we eat
-q How does the manufacturer respond? | It says its products are safe when used correctly. | It admits its products killed the bees., It refuses to comment. | ‘safe when used correctly’
-t The report says the cause of the decline is completely understood. | F | The cause is not fully understood.
-t The report includes more than one point of view. | T | Scientists, a beekeeper and a manufacturer.
-t ‘It is likely that more than one factor is involved’ is speculation. | T | likely = not certain.
-o Pesticides may be partly to blame.
-o The cause is not fully understood.
-o The bees are paying the price.
-s investigation | investigasion, investagation
-s pesticide | pestiside, pesticid
-s pollinate | polinate, pollenate
-s speculation | speculasion, specculation
-s manufacturer | manufacterer, manufactorer
-L 5.2 | Spotting bias | Identify bias in reporting and use passive forms with modal verbs.
-W bias | unfairly supporting one side | ⚖️
-W objective | based on facts, not feelings | 🎯
-W subjective | based on personal feelings and opinions | 💭
-W loaded language | words chosen to create a strong positive or negative feeling | 💣
-W balanced | giving fair attention to all sides | ⚖️
-W omit | leave something out | ✂️
-G Passive with modal verbs | Use modal + be + past participle: must be done, should be checked, can be seen, could be improved. Reports use it to sound objective. | All facts should be checked. / The decision can't be changed. / More research must be carried out.
-g All sources should ___ checked. | be | been, being | modal + be + past participle.
-g The park must be ___ for future generations. | protected | protect, protecting | past participle.
-g The results can ___ seen in the graph. | be | to be, been | can be seen.
-g More research ___ be carried out. | needs to | need, needing | needs to be + past participle.
-g The report could ___ improved with more sources. | be | have, being | could be improved.
-g Mistakes ___ be made by anyone. | can | can to, cans | can be made.
-g The facts mustn't ___ ignored. | be | being, been | mustn't be + past participle.
-T Two reports, one event | comparing news reports
-> Report A: Hundreds of angry protesters stormed the city centre yesterday, causing chaos for shoppers. The selfish demonstrators blocked roads for hours, demanding the council scrap its plans for a new car park on Green Lane Park.
-> Report B: Around 400 residents marched peacefully through the city centre yesterday to protest against plans to build a car park on Green Lane Park. Some roads were closed for two hours. A council spokesperson said the plans would be reviewed, while a local shop owner said the closures had been ‘frustrating’ for business.
-q How does Report A describe the protesters? | angry and selfish | peaceful, friendly | angry protesters… selfish demonstrators
-q How does Report B describe the march? | peaceful | violent, chaotic | marched peacefully
-q Which report gives a specific number of people? | Report B | Report A, neither | Around 400 residents
-q Which words in Report A are examples of loaded language? | stormed, chaos, selfish | yesterday, roads, council | They create a negative feeling.
-q Why is Report B more balanced? | It includes facts and several points of view. | It uses more emotive words., It is shorter. | Council and shop owner views; specific facts.
-t Report A is objective. | F | It uses loaded, subjective language.
-t Both reports agree that roads were affected. | T | blocked roads / roads were closed
-t Report B omits the views of local businesses. | F | A shop owner's view is included.
-o All sources should be checked.
-o More research must be carried out.
-o The plans would be reviewed.
-s objective | objectiv, objektive
-s subjective | subjectiv, subjektive
-s protesters | protesterz, protessters
-s residents | residants, recidents
-s omitted | omited, ommitted
-"""),
+UNIT5_GE9,   # Unit 5 rebuilt on Global English 9 Unit 5 (stage9_u05.py)
 ("Future Worlds", "Narrative and discussion", "Speculative fiction and future predictions, future perfect and future continuous, and discussing possibilities.", """
 L 6.1 | The year 2075 | Use future continuous and future perfect to make predictions.
 W prediction | a statement about what will happen | 🔮

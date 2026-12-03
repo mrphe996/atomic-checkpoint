@@ -249,7 +249,7 @@ s captivity | captivety, captivaty
 s enclosure | enclosur, inclosure
 s instinct | instink, insinct
 s diversity | diversaty, divercity
-s specialise | specialize, speshalise
+s specialise | speciallise, speshalise
 
 L 4.7 | Improve your writing | Write a for-and-against essay about zoos.
 W essay | a piece of writing that discusses a subject | 📝
