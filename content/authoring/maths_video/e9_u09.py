@@ -205,9 +205,9 @@ PLAN = {
                steps=["Raise your blood pressure.", "Weaken your immune system.", "Read it again."],
                right="Stress can **raise** your blood pressure and **weaken** your immune system."),
     finale=dict(title="Use it: imagine your future", lines=[
-        "Ten years from now, I **will be working** as …",
-        "I **will be living** in …",
-        "I **will be feeling** …",
+        "Ten years from now, I **will be working** as a doctor.",
+        "I **will be living** in Da Nang.",
+        "I **will be feeling** proud of myself.",
         "Now visualise your own future."]),
     recap=[("Body words.", "heart rate · blood pressure · immune system"),
            ("Verbs.", "raise · lower · release · weaken"),
