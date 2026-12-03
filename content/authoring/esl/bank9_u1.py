@@ -83,7 +83,7 @@ P13 = [F("Example: I'm reading a book at the moment.\nNow you: My coach ___ me t
        F("Write one sentence about someone who is 'always' doing something.", "/\\b(is|are|'s|'re) always \\w+ing\\b/i", "My brother is always …ing …", "My little brother is always asking questions.", sk=PS, d="H",
          ans="My little brother is always asking questions."),
        W("Describe your role model (3–4 sentences). Say what they usually do, what they are doing at the moment and why you look up to them.",
-         [("uses the present simple", "\\b(works|lives|helps|loves|says|listens|teaches|plays|gives)\\b"), ("uses the present continuous", "\\b(am|is|are|'s|'re|'m) \\w+ing\\b")],
+         [("uses the present simple", "\\b(works|lives|helps|loves|says|listens|teaches|plays|gives|trains|believes|gets|makes|does|always|usually|every)\\b"), ("uses the present continuous", "\\b(am|is|are|'s|'re|'m) \\w+ing\\b")],
          "My role model is my football coach, Mr Hai. He trains young players every evening and never gets angry. At the moment he's organising a tournament for children in our area. I look up to him because he always believes in us.",
          words=30, sent=(3, 5), sk="Writing", d="VH"),
        F("Review: She ___ in a hospital. (work)", "works", "", "present simple", sk=PS),
