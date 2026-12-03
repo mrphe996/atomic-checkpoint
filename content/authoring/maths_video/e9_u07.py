@@ -24,7 +24,7 @@ PLAN = {
         ("Then a past event: I fell.", "… when I fell.")]),
     form=[("Had plus past participle.", "I **had** never **worn** a belt."),
           ("Had been plus ing.", "I **had been feeling** nervous."),
-          ("Short form: I'd.", "**I'd** been · **she'd** made"),
+          ("Short forms.", "**I'd** been · **she'd** made"),
           ("With when.", "We had been practising **when** I fell."),
           ("With by.", "**By** the end, I had made two friends.")],
     examples=[
@@ -36,7 +36,7 @@ PLAN = {
         ("He gave up because he had ___ his knee. (hurt)", "hurt", "Hurt.",
          ("Had been hurt is a different meaning. For an action before another past action, use had plus past participle.", "had been hurt ✗ · had hurt ✓")),
         ("How much you like and respect yourself is your self-___.", "esteem", "Esteem.", None),
-        ("Start doing a new sport is to take it ___.", "up", "Up.", None)],
+        ("To start doing a new sport is to take it ___.", "up", "Up.", None)],
     pairs=[("She had been **climbed** for ten minutes.", "She had been **climbing** for ten minutes.", "Which is correct?", "B. Had been plus ing."),
            ("Before that day, I **have** never seen a rugby ball.", "Before that day, I **had** never seen a rugby ball.", "Which is correct?", "B. Before a past time, use had.")],
     error=dict(wrong="I have been training for a month when I hurted my arm.",
