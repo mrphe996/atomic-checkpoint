@@ -165,8 +165,8 @@ PLAN = {
                right="If I **had left** earlier, I **would have caught** the bus. If only I **had set** my alarm!"),
     finale=dict(title="Use it: a choice you made", lines=[
         "Think of a choice you made last year.",
-        "**If I had chosen** differently, …",
-        "**If only I had** …",
+        "**If I had chosen** the art club, I **would have made** new friends.",
+        "**If only I had** tried it!",
         "Now write about your own dilemma."]),
     recap=[("If plus had plus participle.", "If I had known …"),
            ("Would have plus participle.", "… I would have helped."),
@@ -223,7 +223,7 @@ PLAN = {
             "The past continuous gives the background, the past simple tells the events, and was going to is a plan that didn't happen.", "story tenses"),
     meaning="In stories, we use the past continuous for background and for longer actions, the past simple for the main events, and was or were going to for a plan in the past that changed or didn't happen.",
     cues=[("Background.", "It **was raining**."),
-          ("A plan that didn't happen.", "He **was going to** call, **but** …")],
+          ("A plan that didn't happen.", "He **was going to** call, **but** the train started.")],
     timeline=dict(marks=[(0.25, "was sitting", "#2F6FEB", "dot"), (0.55, "noticed", "#E8590C", "dot")], say=[
         ("A long action in progress: he was sitting.", "Bao was sitting on a train …"),
         ("A short event in the middle: he noticed a bag.", "… when he noticed a bag.")]),
@@ -231,7 +231,7 @@ PLAN = {
           ("Past simple for events.", "He **noticed** a bag."),
           ("While plus past continuous.", "**While** he **was sitting** …"),
           ("When plus past simple.", "… **when** the train **stopped**."),
-          ("Was going to plus verb, but.", "He **was going to** call, **but** …")],
+          ("Was going to plus verb, but.", "He **was going to** call, **but** the train started.")],
     examples=[
         ("I ___ waiting for the bus when I saw a phone.", "was", "Was.", None),
         ("While we were talking, the bus ___. (arrive)", "arrived", "Arrived.", None),
@@ -250,7 +250,7 @@ PLAN = {
     finale=dict(title="Use it: start a story", lines=[
         "Set the scene: It **was getting** dark …",
         "Add an event: Suddenly I **heard** a noise.",
-        "Add a plan: I **was going to** run, but …",
+        "Add a plan: I **was going to** run, but I couldn't move.",
         "Now write the beginning of your own story."]),
     recap=[("Past continuous for background.", "It was raining."),
            ("Past simple for events.", "He noticed a bag."),
@@ -265,12 +265,12 @@ PLAN = {
     notice=("Look at the phrases in bold. What does each one do?", "Thanks for your email · You asked about · What about you?",
             "They thank the writer, answer the questions and keep the conversation going.", "email phrases"),
     meaning="A good email reply thanks the writer, answers each question in its own paragraph, compares things with whereas or but, and ends with a question and a friendly closing.",
-    cues=[("Opening.", "**Thanks for your email** about …"),
+    cues=[("Opening.", "**Thanks for your email** about your school."),
           ("Ending.", "**What about you?** · **Best wishes**")],
     timeline=None,
     form=[("Greeting and thanks.", "Dear Carlos, **Thanks for** your email."),
-          ("Answer each question.", "**You asked about** …"),
-          ("Compare.", "We …, **whereas** you …"),
+          ("Answer each question.", "**You asked about** our rules."),
+          ("Compare.", "We wear a uniform, **whereas** you don't."),
           ("Ask a question back.", "**What about you?**"),
           ("Closing.", "I **look forward to hearing** from you. **Best wishes**")],
     examples=[
