@@ -1,0 +1,551 @@
+1
+00:00:00,600 --> 00:00:01,910
+Welcome to Camday.
+
+2
+00:00:01,960 --> 00:00:03,120
+Stage 7 English.
+
+3
+00:00:03,170 --> 00:00:06,570
+Lesson 9.5: Farming for the future.
+
+4
+00:00:06,620 --> 00:00:11,510
+In this lesson, you will learn to read about farms of the future.
+
+5
+00:00:11,560 --> 00:00:15,290
+You will also use the zero and first conditional.
+
+6
+00:00:15,340 --> 00:00:18,370
+And you will use unless to mean if not.
+
+7
+00:00:18,420 --> 00:00:23,440
+Conditionals help us talk about results and plans for the future.
+
+8
+00:00:23,490 --> 00:00:28,600
+If you grow lettuce in a field, you get three or four harvests a year.
+
+9
+00:00:28,650 --> 00:00:32,670
+If farmers use drones, they will save time and money.
+
+10
+00:00:32,720 --> 00:00:37,280
+Unless the soil is dry, the sensors don't switch on the water.
+
+11
+00:00:37,330 --> 00:00:41,340
+If more people eat insects, we will need fewer cows.
+
+12
+00:00:41,390 --> 00:00:43,120
+Look at the words in bold.
+
+13
+00:00:43,170 --> 00:00:48,450
+Which verb comes after if?
+
+14
+00:00:48,500 --> 00:00:54,010
+After if and unless we use the present, even when we talk about the future.
+
+15
+00:00:54,060 --> 00:00:57,450
+Pause the video and answer.
+
+16
+00:00:57,500 --> 00:00:59,830
+The answer is: in an old warehouse.
+
+17
+00:00:59,880 --> 00:01:02,010
+Inside an old warehouse.
+
+18
+00:01:02,060 --> 00:01:04,810
+Crop: a plant that farmers grow for food.
+
+19
+00:01:04,860 --> 00:01:08,300
+Harvest: collect crops when they are ready.
+
+20
+00:01:08,350 --> 00:01:12,010
+Protein: a substance in food that helps the body grow.
+
+21
+00:01:12,060 --> 00:01:15,460
+Seeds: small things that plants grow from.
+
+22
+00:01:15,510 --> 00:01:18,460
+Drone: a small flying machine with no pilot.
+
+23
+00:01:18,510 --> 00:01:22,550
+Sensor: a device that measures heat, light or water.
+
+24
+00:01:22,600 --> 00:01:25,880
+Greenhouse: a glass building where plants grow.
+
+25
+00:01:25,930 --> 00:01:30,190
+Sustainable: can continue without harming the planet.
+
+26
+00:01:30,240 --> 00:01:33,530
+Pause the video and answer.
+
+27
+00:01:33,580 --> 00:01:35,100
+The answer is: harvest.
+
+28
+00:01:35,150 --> 00:01:36,190
+Harvest.
+
+29
+00:01:36,240 --> 00:01:40,030
+The zero conditional is for things that are always true.
+
+30
+00:01:40,080 --> 00:01:44,270
+The first conditional is for real possibilities in the future.
+
+31
+00:01:44,320 --> 00:01:46,190
+Unless means if not.
+
+32
+00:01:46,240 --> 00:01:49,790
+Zero conditional: if plus present, present.
+
+33
+00:01:49,840 --> 00:01:53,780
+First conditional: if plus present, will plus verb.
+
+34
+00:01:53,830 --> 00:01:56,820
+The condition is possible now or soon.
+
+35
+00:01:56,870 --> 00:01:59,390
+The result is in the future.
+
+36
+00:01:59,440 --> 00:02:02,810
+Pause the video and answer.
+
+37
+00:02:02,860 --> 00:02:04,360
+The answer is: if … not.
+
+38
+00:02:04,410 --> 00:02:06,210
+Unless means if not.
+
+39
+00:02:06,260 --> 00:02:09,380
+Always true: if plus present, present.
+
+40
+00:02:09,430 --> 00:02:12,670
+Future: if plus present, will plus verb.
+
+41
+00:02:12,720 --> 00:02:15,020
+No will after if.
+
+42
+00:02:15,070 --> 00:02:17,240
+Unless means if not.
+
+43
+00:02:17,290 --> 00:02:19,850
+Unless plus a positive verb.
+
+44
+00:02:19,900 --> 00:02:23,230
+Pause the video and answer.
+
+45
+00:02:23,280 --> 00:02:24,420
+The answer is: die.
+
+46
+00:02:24,470 --> 00:02:26,050
+Zero conditional.
+
+47
+00:02:26,100 --> 00:02:26,740
+Example 1.
+
+48
+00:02:26,790 --> 00:02:29,390
+If plants don't get light, they blank.
+
+49
+00:02:29,440 --> 00:02:30,020
+Use: die.
+
+50
+00:02:30,070 --> 00:02:35,400
+Think first.
+
+51
+00:02:35,450 --> 00:02:37,800
+If plants don't get light, they die.
+
+52
+00:02:37,850 --> 00:02:39,750
+Always true: present.
+
+53
+00:02:39,800 --> 00:02:40,450
+Example 2.
+
+54
+00:02:40,500 --> 00:02:44,180
+If the drone blank a problem, it will send a message.
+
+55
+00:02:44,230 --> 00:02:44,880
+Use: find.
+
+56
+00:02:44,930 --> 00:02:50,280
+Think first.
+
+57
+00:02:50,330 --> 00:02:53,800
+If the drone finds a problem, it will send a message.
+
+58
+00:02:53,850 --> 00:02:55,550
+After if: present.
+
+59
+00:02:55,600 --> 00:02:57,690
+If the drone will find is wrong.
+
+60
+00:02:57,740 --> 00:02:59,990
+After if, use the present.
+
+61
+00:03:00,040 --> 00:03:00,700
+Example 3.
+
+62
+00:03:00,750 --> 00:03:04,620
+If it rains tomorrow, we blank need to water the crops.
+
+63
+00:03:04,670 --> 00:03:10,030
+Think first.
+
+64
+00:03:10,080 --> 00:03:13,690
+If it rains tomorrow, we won't need to water the crops.
+
+65
+00:03:13,740 --> 00:03:15,300
+Will not: won't.
+
+66
+00:03:15,350 --> 00:03:16,000
+Example 4.
+
+67
+00:03:16,050 --> 00:03:19,090
+Blank we act now, we won't have enough food.
+
+68
+00:03:19,140 --> 00:03:24,490
+Think first.
+
+69
+00:03:24,540 --> 00:03:27,490
+Unless we act now, we won't have enough food.
+
+70
+00:03:27,540 --> 00:03:29,370
+Unless means if not.
+
+71
+00:03:29,420 --> 00:03:32,810
+Pause the video and answer.
+
+72
+00:03:32,860 --> 00:03:34,280
+The answer is: finds.
+
+73
+00:03:34,330 --> 00:03:35,940
+If plus present.
+
+74
+00:03:35,990 --> 00:03:36,660
+Example 5.
+
+75
+00:03:36,710 --> 00:03:39,790
+Unless you blank the seeds, they won't grow.
+
+76
+00:03:39,840 --> 00:03:40,580
+Use: water.
+
+77
+00:03:40,630 --> 00:03:45,980
+Think first.
+
+78
+00:03:46,030 --> 00:03:48,970
+Unless you water the seeds, they won't grow.
+
+79
+00:03:49,020 --> 00:03:51,420
+Unless plus a positive verb.
+
+80
+00:03:51,470 --> 00:03:52,180
+Example 6.
+
+81
+00:03:52,230 --> 00:03:55,460
+If you heat water to 100 degrees, it blank.
+
+82
+00:03:55,510 --> 00:03:56,220
+Use: boil.
+
+83
+00:03:56,270 --> 00:04:01,680
+Think first.
+
+84
+00:04:01,730 --> 00:04:04,860
+If you heat water to 100 degrees, it boils.
+
+85
+00:04:04,910 --> 00:04:06,810
+Always true: boils.
+
+86
+00:04:06,860 --> 00:04:07,540
+Example 7.
+
+87
+00:04:07,590 --> 00:04:10,740
+If farmers use drones, they blank save time.
+
+88
+00:04:10,790 --> 00:04:16,160
+Think first.
+
+89
+00:04:16,210 --> 00:04:19,120
+If farmers use drones, they will save time.
+
+90
+00:04:19,170 --> 00:04:20,970
+Will plus the verb.
+
+91
+00:04:21,020 --> 00:04:21,690
+Example 8.
+
+92
+00:04:21,740 --> 00:04:25,000
+Plants won't grow blank they get enough water.
+
+93
+00:04:25,050 --> 00:04:30,410
+Think first.
+
+94
+00:04:30,460 --> 00:04:33,660
+Plants won't grow unless they get enough water.
+
+95
+00:04:33,710 --> 00:04:35,250
+Unless: if not.
+
+96
+00:04:35,300 --> 00:04:38,670
+Pause the video and answer.
+
+97
+00:04:38,720 --> 00:04:40,290
+The answer is: Unless.
+
+98
+00:04:40,340 --> 00:04:41,360
+Unless.
+
+99
+00:04:41,410 --> 00:04:43,230
+Look at these two sentences.
+
+100
+00:04:43,280 --> 00:04:45,900
+If you water the plants, they will grow.
+
+101
+00:04:45,950 --> 00:04:49,790
+And: Unless you water the plants, they won't grow.
+
+102
+00:04:49,840 --> 00:04:51,660
+Do they mean the same thing?
+
+103
+00:04:51,710 --> 00:05:00,820
+Pause and explain it in your own words.
+
+104
+00:05:00,870 --> 00:05:01,090
+Yes.
+
+105
+00:05:01,140 --> 00:05:03,230
+Both say the plants need water.
+
+106
+00:05:03,280 --> 00:05:05,160
+Unless means if not.
+
+107
+00:05:05,210 --> 00:05:07,020
+Look at these two sentences.
+
+108
+00:05:07,070 --> 00:05:08,740
+If you heat ice, it melts.
+
+109
+00:05:08,790 --> 00:05:12,740
+And: If it's sunny tomorrow, we will go to the farm.
+
+110
+00:05:12,790 --> 00:05:14,200
+What is the difference?
+
+111
+00:05:14,250 --> 00:05:23,240
+Pause and explain it in your own words.
+
+112
+00:05:23,290 --> 00:05:25,860
+A is always true: the zero conditional.
+
+113
+00:05:25,910 --> 00:05:30,030
+B is one possible future event: the first conditional.
+
+114
+00:05:30,080 --> 00:05:33,640
+A student wrote: If it will rain tomorrow, we don't go.
+
+115
+00:05:33,690 --> 00:05:36,330
+Unless you don't hurry, you will be late.
+
+116
+00:05:36,380 --> 00:05:46,660
+Pause the video and fix it.
+
+117
+00:05:46,710 --> 00:05:49,200
+After if, use the present: if it rains.
+
+118
+00:05:49,250 --> 00:05:51,960
+The result is future: we won't go.
+
+119
+00:05:52,010 --> 00:05:55,560
+Unless already means if not: unless you hurry.
+
+120
+00:05:55,610 --> 00:05:57,660
+Read it again.
+
+121
+00:05:57,710 --> 00:06:01,820
+So the correct sentence is: If it rains tomorrow, we won't go.
+
+122
+00:06:01,870 --> 00:06:04,710
+Unless you hurry, you will be late.
+
+123
+00:06:04,760 --> 00:06:08,160
+Pause the video and answer.
+
+124
+00:06:08,210 --> 00:06:12,160
+The answer is: Unless you water the seeds, they won't grow.
+
+125
+00:06:12,210 --> 00:06:14,680
+Unless plus positive present.
+
+126
+00:06:14,730 --> 00:06:18,630
+If farmers use drones, they will save a lot of time.
+
+127
+00:06:18,680 --> 00:06:22,310
+Unless the soil is dry, the water won't switch on.
+
+128
+00:06:22,360 --> 00:06:25,960
+If we use these ideas, we will grow more food.
+
+129
+00:06:26,010 --> 00:06:29,880
+Now write about how technology can help farmers.
+
+130
+00:06:29,930 --> 00:06:32,610
+Let's look back at today's lesson.
+
+131
+00:06:32,660 --> 00:06:36,030
+You can now read about farms of the future.
+
+132
+00:06:36,080 --> 00:06:39,710
+You can now use the zero and first conditional.
+
+133
+00:06:39,760 --> 00:06:42,770
+You can now use unless to mean if not.
+
+134
+00:06:42,820 --> 00:06:45,420
+Zero conditional: always true.
+
+135
+00:06:45,470 --> 00:06:48,790
+First conditional: if plus present, will.
+
+136
+00:06:48,840 --> 00:06:50,160
+Unless means if not.
+
+137
+00:06:50,210 --> 00:06:52,020
+Now go to Practice.
+
+138
+00:06:52,070 --> 00:06:57,230
+Great work! Now practise lesson 9.5 on Camday.
