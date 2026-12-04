@@ -5684,5 +5684,43 @@
     33
    ]
   }
+ },
+ "e6u08": {
+  "title": "Camday English Stage 6 · Unit 8: Entertainment",
+  "pages": 33,
+  "dir": "media/books/e6u08/",
+  "ext": "webp",
+  "pdf": "media/books/e6u08.pdf?v=e359f8f6a2",
+  "v": "e359f8f6a2",
+  "secs": {
+   "8.1": [
+    2,
+    6
+   ],
+   "8.2": [
+    7,
+    11
+   ],
+   "8.3": [
+    12,
+    16
+   ],
+   "8.4": [
+    17,
+    21
+   ],
+   "8.5": [
+    22,
+    26
+   ],
+   "8.6": [
+    27,
+    31
+   ],
+   "answers": [
+    32,
+    33
+   ]
+  }
  }
 }

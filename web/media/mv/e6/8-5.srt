@@ -1,243 +1,647 @@
 1
-00:00:00,600 --> 00:00:02,500
+00:00:00,600 --> 00:00:02,480
 You are a shining star!
 
 2
-00:00:02,550 --> 00:00:03,180
+00:00:02,530 --> 00:00:03,160
 I'm Bao.
 
 3
-00:00:03,230 --> 00:00:04,540
+00:00:03,210 --> 00:00:04,500
 Stage 6 English.
 
 4
-00:00:04,590 --> 00:00:08,150
+00:00:04,550 --> 00:00:08,080
 Lesson 8.5: The valley of giants.
 
 5
-00:00:08,200 --> 00:00:13,050
-The last door of the Cinema District led to a virtual reality room.
+00:00:08,130 --> 00:00:13,630
+In this lesson, you will learn to read an exciting adventure story.
 
 6
-00:00:13,100 --> 00:00:20,190
-When Noor put on the headset, she was standing in a hot, green valley full of giant ferns.
+00:00:13,680 --> 00:00:17,240
+You will also build tension in your writing.
 
 7
-00:00:20,240 --> 00:00:24,890
-Dinosaur: a very large animal that lived millions of years ago.
+00:00:17,290 --> 00:00:21,120
+And you will use short sentences and sounds.
 
 8
-00:00:24,940 --> 00:00:29,980
-Fossil: the shape of a very old animal or plant kept in rock.
+00:00:21,170 --> 00:00:25,240
+Great stories keep readers on the edge of their seats.
 
 9
-00:00:30,030 --> 00:00:31,360
-Ancient: very old.
+00:00:25,290 --> 00:00:28,460
+Tension makes them want to read on.
 
 10
-00:00:31,410 --> 00:00:34,430
-Footprint: a mark made by a foot.
+00:00:28,510 --> 00:00:30,260
+Then they heard it.
 
 11
-00:00:34,480 --> 00:00:38,230
-Tremble: to shake a little because of fear or cold.
+00:00:30,310 --> 00:00:32,860
+A low sound, like a drum, far away.
 
 12
-00:00:38,280 --> 00:00:42,050
-Valley: low land between hills or mountains.
+00:00:32,910 --> 00:00:33,780
+Boom.
 
 13
-00:00:42,100 --> 00:00:44,610
-Freeze: to stop moving suddenly.
+00:00:33,830 --> 00:00:35,220
+Then again, closer.
 
 14
-00:00:44,660 --> 00:00:47,080
-Enormous: extremely big.
+00:00:35,270 --> 00:00:36,150
+Boom.
 
 15
-00:00:47,130 --> 00:00:47,990
-Quick check.
+00:00:36,200 --> 00:00:37,710
+'Noor,' he whispered.
 
 16
-00:00:48,040 --> 00:00:51,440
-Pause the video and choose.
+00:00:37,760 --> 00:00:39,220
+'Don't move.'
 
 17
-00:00:51,490 --> 00:00:52,140
-Dinosaur!
+00:00:39,270 --> 00:00:41,100
+Look at the words in bold.
 
 18
-00:00:52,190 --> 00:00:58,030
-Dinosaur means a very large animal that lived millions of years ago.
+00:00:41,150 --> 00:00:47,040
+How do they make the reader feel?
 
 19
-00:00:58,080 --> 00:01:01,580
-A huge dinosaur walked through the valley.
+00:00:47,090 --> 00:00:48,580
+Worried and excited.
 
 20
-00:01:01,630 --> 00:01:05,600
-Scientists found a dinosaur fossil in the rock.
+00:00:48,630 --> 00:00:53,680
+Something is coming closer, and we want to know what it is.
 
 21
-00:01:05,650 --> 00:01:09,190
-Giant ferns grew in the ancient forest.
+00:00:53,730 --> 00:00:56,970
+Pause the video and answer.
 
 22
-00:01:09,240 --> 00:01:12,380
-Noor saw a footprint as big as a car.
+00:00:57,020 --> 00:00:58,460
+The answer is: Boom.
 
 23
-00:01:12,430 --> 00:01:14,700
-The ground began to tremble.
+00:00:58,510 --> 00:01:00,860
+A low sound, like a drum.
 
 24
-00:01:14,750 --> 00:01:17,250
-The valley was green and hot.
+00:01:00,910 --> 00:01:05,660
+Dinosaur: a very large animal that lived millions of years ago.
 
 25
-00:01:17,300 --> 00:01:20,000
-Noor froze when she heard the noise.
+00:01:05,710 --> 00:01:10,860
+Fossil: the shape of a very old animal or plant kept in rock.
 
 26
-00:01:20,050 --> 00:01:23,770
-An enormous head appeared above the trees.
+00:01:10,910 --> 00:01:12,240
+Ancient: very old.
 
 27
-00:01:23,820 --> 00:01:24,520
-Your turn.
+00:01:12,290 --> 00:01:15,330
+Footprint: a mark made by a foot.
 
 28
-00:01:24,570 --> 00:01:33,360
-Pause the video and write your own sentence with tremble.
+00:01:15,380 --> 00:01:19,280
+Tremble: to shake a little because of fear or cold.
 
 29
-00:01:33,410 --> 00:01:34,920
-Here is one example.
+00:01:19,330 --> 00:01:23,240
+Valley: low land between hills or mountains.
 
 30
-00:01:34,970 --> 00:01:37,650
-The ground began to tremble.
+00:01:23,290 --> 00:01:25,770
+Freeze: to stop moving suddenly.
 
 31
-00:01:37,700 --> 00:01:40,110
-Now write a question with tremble.
+00:01:25,820 --> 00:01:28,230
+Enormous: extremely big.
 
 32
-00:01:40,160 --> 00:01:45,820
-Pause the video.
+00:01:28,280 --> 00:01:31,850
+A huge dinosaur walked through the valley.
 
 33
-00:01:45,870 --> 00:01:49,740
-For example: What makes the ground tremble?
+00:01:31,900 --> 00:01:36,150
+Scientists found a dinosaur fossil in the rock.
 
 34
-00:01:49,790 --> 00:01:51,760
-'Leo?' she called.
+00:01:36,200 --> 00:01:39,770
+Giant ferns grew in the ancient forest.
 
 35
-00:01:51,810 --> 00:01:54,670
-Her voice sounded strange in the heavy air.
+00:01:39,820 --> 00:01:42,930
+Noor saw a footprint as big as a car.
 
 36
-00:01:54,720 --> 00:02:04,920
-Writers build tension with short sentences, sounds, details that come closer and closer, and questions the reader wants answered.
+00:01:42,980 --> 00:01:45,370
+The ground began to tremble.
 
 37
-00:02:04,970 --> 00:02:07,110
-For example: Silence.
+00:01:45,420 --> 00:01:47,920
+The valley was green and hot.
 
 38
-00:02:07,160 --> 00:02:09,610
-Then the ground trembled.
+00:01:47,970 --> 00:01:51,180
+Noor froze when she heard the noise.
 
 39
-00:02:09,660 --> 00:02:12,770
-Something was moving behind the trees.
+00:01:51,230 --> 00:01:55,010
+An enormous head appeared above the trees.
 
 40
-00:02:12,820 --> 00:02:14,110
-Let's try together.
+00:01:55,060 --> 00:01:55,780
+Your turn.
 
 41
-00:02:14,160 --> 00:02:20,130
-Blank, the ground began to tremble.
+00:01:55,830 --> 00:02:04,710
+Pause the video and write your own sentence with tremble.
 
 42
-00:02:20,180 --> 00:02:20,850
-Suddenly!
+00:02:04,760 --> 00:02:06,200
+Here is one example.
 
 43
-00:02:20,900 --> 00:02:24,460
-Suddenly, the ground began to tremble.
+00:02:06,250 --> 00:02:08,830
+The ground began to tremble.
 
 44
-00:02:24,510 --> 00:02:25,490
-And this one.
+00:02:08,880 --> 00:02:11,420
+Now write a question with tremble.
 
 45
-00:02:25,540 --> 00:02:26,130
-Silence.
+00:02:11,470 --> 00:02:17,180
+Pause the video.
 
 46
-00:02:26,180 --> 00:02:31,510
-Blank a branch snapped.
+00:02:17,230 --> 00:02:21,140
+For example: What makes the ground tremble?
 
 47
-00:02:31,560 --> 00:02:31,920
-Then!
+00:02:21,190 --> 00:02:24,550
+Pause the video and answer.
 
 48
-00:02:31,970 --> 00:02:32,590
-Silence.
+00:02:24,600 --> 00:02:26,480
+The answer is: enormous.
 
 49
-00:02:32,640 --> 00:02:34,960
-Then a branch snapped.
+00:02:26,530 --> 00:02:29,690
+Enormous yellow eyes looked down.
 
 50
-00:02:35,010 --> 00:02:39,000
-Noor writes: Something were moving behind the trees.
-
-51
-00:02:39,050 --> 00:02:44,490
-Can you spot the mistake?
-
-52
-00:02:44,540 --> 00:02:45,400
-We need was.
-
-53
-00:02:45,450 --> 00:02:48,830
-Something was moving behind the trees.
-
-54
-00:02:48,880 --> 00:02:51,660
-Now think about The valley of giants.
-
-55
-00:02:51,710 --> 00:02:55,130
-Pause the video and choose.
-
-56
-00:02:55,180 --> 00:02:56,780
-In a hot, green valley!
-
-57
-00:02:56,830 --> 00:03:01,080
-Standing in a hot, green valley full of giant ferns.
-
-58
-00:03:01,130 --> 00:03:02,210
-Let's remember.
-
-59
-00:03:02,260 --> 00:03:12,530
+00:02:29,740 --> 00:02:39,840
 Writers build tension with short sentences, sounds, details that come closer and closer, and questions the reader wants answered.
 
+51
+00:02:39,890 --> 00:02:43,320
+Short sentences slow the moment down.
+
+52
+00:02:43,370 --> 00:02:46,340
+Sounds and details come closer.
+
+53
+00:02:46,390 --> 00:02:49,550
+Pause the video and answer.
+
+54
+00:02:49,600 --> 00:02:54,970
+The answer is: short sentences, sounds and details that come closer.
+
+55
+00:02:55,020 --> 00:02:55,600
+Silence.
+
+56
+00:02:55,650 --> 00:02:58,140
+Then the ground trembled.
+
+57
+00:02:58,190 --> 00:03:00,270
+A very short sentence.
+
+58
+00:03:00,320 --> 00:03:01,920
+A sound word.
+
+59
+00:03:01,970 --> 00:03:04,410
+Then or suddenly, for something new.
+
 60
-00:03:12,580 --> 00:03:14,800
-For example: Silence.
+00:03:04,460 --> 00:03:08,120
+Something, not the name, to keep a secret.
 
 61
-00:03:14,850 --> 00:03:21,350
+00:03:08,170 --> 00:03:10,520
+A feeling shown in the body.
+
+62
+00:03:10,570 --> 00:03:13,990
+Pause the video and answer.
+
+63
+00:03:14,040 --> 00:03:16,170
+The answer is: stop and wait.
+
+64
+00:03:16,220 --> 00:03:18,610
+It slows the moment down.
+
+65
+00:03:18,660 --> 00:03:19,410
+Example 1.
+
+66
+00:03:19,460 --> 00:03:22,210
+Blank, the ground began to tremble.
+
+67
+00:03:22,260 --> 00:03:24,850
+Use: quickly and without warning.
+
+68
+00:03:24,900 --> 00:03:30,360
+Think first.
+
+69
+00:03:30,410 --> 00:03:32,670
+Suddenly, the ground began to tremble.
+
+70
+00:03:32,720 --> 00:03:35,040
+Suddenly brings something new.
+
+71
+00:03:35,090 --> 00:03:35,900
+Example 2.
+
+72
+00:03:35,950 --> 00:03:36,590
+Silence.
+
+73
+00:03:36,640 --> 00:03:38,580
+Blank a branch snapped.
+
+74
+00:03:38,630 --> 00:03:44,160
+Think first.
+
+75
+00:03:44,210 --> 00:03:44,800
+Silence.
+
+76
+00:03:44,850 --> 00:03:46,570
+Then a branch snapped.
+
+77
+00:03:46,620 --> 00:03:49,520
+Then shows what happened next.
+
+78
+00:03:49,570 --> 00:03:50,340
+Example 3.
+
+79
+00:03:50,390 --> 00:03:53,610
+Something blank moving behind the trees.
+
+80
+00:03:53,660 --> 00:03:59,140
+Think first.
+
+81
+00:03:59,190 --> 00:04:02,020
+Something was moving behind the trees.
+
+82
+00:04:02,070 --> 00:04:04,920
+Something is one thing, so was.
+
+83
+00:04:04,970 --> 00:04:05,690
+Example 4.
+
+84
+00:04:05,740 --> 00:04:08,520
+The footprints were blank than a car.
+
+85
+00:04:08,570 --> 00:04:09,210
+Use: big.
+
+86
+00:04:09,260 --> 00:04:14,680
+Think first.
+
+87
+00:04:14,730 --> 00:04:17,420
+The footprints were bigger than a car.
+
+88
+00:04:17,470 --> 00:04:20,130
+Bigger than compares the size.
+
+89
+00:04:20,180 --> 00:04:23,500
+Pause the video and answer.
+
+90
+00:04:23,550 --> 00:04:25,420
+The answer is: Suddenly.
+
+91
+00:04:25,470 --> 00:04:29,410
+Suddenly means quickly and without warning.
+
+92
+00:04:29,460 --> 00:04:30,200
+Example 5.
+
+93
+00:04:30,250 --> 00:04:33,640
+Her hands were blank because she was afraid.
+
+94
+00:04:33,690 --> 00:04:35,360
+Use: shaking a little.
+
+95
+00:04:35,410 --> 00:04:40,850
+Think first.
+
+96
+00:04:40,900 --> 00:04:44,530
+Her hands were trembling because she was afraid.
+
+97
+00:04:44,580 --> 00:04:48,520
+Tremble means shake a little because of fear.
+
+98
+00:04:48,570 --> 00:04:49,330
+Example 6.
+
+99
+00:04:49,380 --> 00:04:50,970
+Leo stood up slowly.
+
+100
+00:04:51,020 --> 00:04:53,250
+'Don't blank,' he whispered.
+
+101
+00:04:53,300 --> 00:04:58,780
+Think first.
+
+102
+00:04:58,830 --> 00:05:00,260
+Leo stood up slowly.
+
+103
+00:05:00,310 --> 00:05:02,260
+'Don't move,' he whispered.
+
+104
+00:05:02,310 --> 00:05:04,810
+A short order adds tension.
+
+105
+00:05:04,860 --> 00:05:05,620
+Example 7.
+
+106
+00:05:05,670 --> 00:05:09,020
+Through the ferns, an blank head appeared.
+
+107
+00:05:09,070 --> 00:05:10,560
+Use: extremely big.
+
+108
+00:05:10,610 --> 00:05:16,080
+Think first.
+
+109
+00:05:16,130 --> 00:05:19,690
+Through the ferns, an enormous head appeared.
+
+110
+00:05:19,740 --> 00:05:22,570
+Enormous means extremely big.
+
+111
+00:05:22,620 --> 00:05:23,390
+Example 8.
+
+112
+00:05:23,440 --> 00:05:25,450
+We heard it again, blank.
+
+113
+00:05:25,500 --> 00:05:26,430
+Use: nearer.
+
+114
+00:05:26,480 --> 00:05:31,970
+Think first.
+
+115
+00:05:32,020 --> 00:05:33,990
+We heard it again, closer.
+
+116
+00:05:34,040 --> 00:05:37,740
+Closer means the danger is coming nearer.
+
+117
+00:05:37,790 --> 00:05:40,390
+Farther would make the tension go away.
+
+118
+00:05:40,440 --> 00:05:43,850
+Pause the video and answer.
+
+119
+00:05:43,900 --> 00:05:45,340
+The answer is: was.
+
+120
+00:05:45,390 --> 00:05:47,310
+Something, so was.
+
+121
+00:05:47,360 --> 00:05:49,490
+Look at these two sentences.
+
+122
+00:05:49,540 --> 00:05:52,050
+A dinosaur came out of the trees.
+
+123
+00:05:52,100 --> 00:05:54,080
+And: Something was moving.
+
+124
+00:05:54,130 --> 00:05:57,820
+Then, through the trees, a head appeared.
+
+125
+00:05:57,870 --> 00:05:59,540
+Which has more tension?
+
+126
+00:05:59,590 --> 00:06:09,030
+Pause and explain it in your own words.
+
+127
+00:06:09,080 --> 00:06:09,840
+The second.
+
+128
+00:06:09,890 --> 00:06:14,370
+It hides what is coming, and the reader wants to know.
+
+129
+00:06:14,420 --> 00:06:16,500
+Look at these two sentences.
+
+130
+00:06:16,550 --> 00:06:17,870
+It was very quiet.
+
+131
+00:06:17,920 --> 00:06:19,410
+And: Silence.
+
+132
+00:06:19,460 --> 00:06:21,940
+Why is the second better for tension?
+
+133
+00:06:21,990 --> 00:06:31,140
+Pause and explain it in your own words.
+
+134
+00:06:31,190 --> 00:06:32,190
+It is shorter.
+
+135
+00:06:32,240 --> 00:06:36,690
+A very short sentence makes the reader stop and wait.
+
+136
+00:06:36,740 --> 00:06:43,290
+A student wrote: A big dinosaur came and it was big and it made a sound and it was scary.
+
+137
+00:06:43,340 --> 00:06:53,840
+Pause the video and fix it.
+
+138
+00:06:53,890 --> 00:06:56,060
+The sentence is too long.
+
+139
+00:06:56,110 --> 00:06:58,910
+Break it into short sentences.
+
+140
+00:06:58,960 --> 00:07:02,670
+Add a sound and a detail that comes closer.
+
+141
+00:07:02,720 --> 00:07:05,280
+So the correct sentence is: Boom.
+
+142
+00:07:05,330 --> 00:07:06,780
+Then again, closer.
+
+143
+00:07:06,830 --> 00:07:09,700
+Something enormous was coming.
+
+144
+00:07:09,750 --> 00:07:13,130
+Pause the video and answer.
+
+145
+00:07:13,180 --> 00:07:15,770
+The answer is: Then they heard it.
+
+146
+00:07:15,820 --> 00:07:16,160
+Boom.
+
+147
+00:07:16,210 --> 00:07:18,960
+A short sentence and a sound.
+
+148
+00:07:19,010 --> 00:07:21,080
+The cave was dark.
+
+149
+00:07:21,130 --> 00:07:21,490
+Drip.
+
+150
+00:07:21,540 --> 00:07:21,910
+Drip.
+
+151
+00:07:21,960 --> 00:07:24,780
+Then a new sound: footsteps.
+
+152
+00:07:24,830 --> 00:07:29,290
+Something was coming closer, and my torch went out.
+
+153
+00:07:29,340 --> 00:07:32,160
+Now write your own tense moment.
+
+154
+00:07:32,210 --> 00:07:35,320
+Let's look back at today's lesson.
+
+155
+00:07:35,370 --> 00:07:39,190
+You can now read an exciting adventure story.
+
+156
+00:07:39,240 --> 00:07:42,360
+You can now build tension in your writing.
+
+157
+00:07:42,410 --> 00:07:46,290
+You can now use short sentences and sounds.
+
+158
+00:07:46,340 --> 00:07:49,890
+Use short sentences to slow the moment down.
+
+159
+00:07:49,940 --> 00:07:53,230
+Add sounds and details that come closer.
+
+160
+00:07:53,280 --> 00:07:56,430
+Hide what is coming, so the reader wants to know.
+
+161
+00:07:56,480 --> 00:07:58,230
+Now go to Practice.
+
+162
+00:07:58,280 --> 00:08:04,710
 Well done, shining star! Now practise lesson 8.5 on Camday.

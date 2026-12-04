@@ -1,235 +1,587 @@
 1
-00:00:00,600 --> 00:00:02,500
+00:00:00,600 --> 00:00:02,480
 You are a shining star!
 
 2
-00:00:02,550 --> 00:00:03,180
+00:00:02,530 --> 00:00:03,150
 I'm Bao.
 
 3
-00:00:03,230 --> 00:00:04,540
+00:00:03,200 --> 00:00:04,500
 Stage 6 English.
 
 4
-00:00:04,590 --> 00:00:08,400
+00:00:04,550 --> 00:00:08,320
 Lesson 8.2: A short history of film.
 
 5
-00:00:08,450 --> 00:00:14,430
-The Cinema District has a museum, and the first room tells the history of film.
+00:00:08,370 --> 00:00:12,600
+In this lesson, you will learn to read the history of film.
 
 6
-00:00:14,480 --> 00:00:17,580
-Cinema: a place where people watch films.
+00:00:12,650 --> 00:00:16,170
+You will also use the past simple passive.
 
 7
-00:00:17,630 --> 00:00:20,740
-Silent film: a film with no sound.
+00:00:16,220 --> 00:00:19,690
+And you will say who did something with by.
 
 8
-00:00:20,790 --> 00:00:24,620
-Projector: a machine that shows films on a screen.
+00:00:19,740 --> 00:00:24,210
+History texts often focus on what happened, not who did it.
 
 9
-00:00:24,670 --> 00:00:29,580
-Animated: made from drawings or models that seem to move.
+00:00:24,260 --> 00:00:26,980
+The passive helps us do that.
 
 10
-00:00:29,630 --> 00:00:35,140
-Special effects: tricks that make impossible things look real in a film.
+00:00:27,030 --> 00:00:33,100
+In 1895, short films were shown to a paying audience in Paris.
 
 11
-00:00:35,190 --> 00:00:38,540
-Studio: a place where films are made.
+00:00:33,150 --> 00:00:37,230
+In silent films, music was played by a pianist.
 
 12
-00:00:38,590 --> 00:00:41,360
-Audience: the people who watch a film.
+00:00:37,280 --> 00:00:42,660
+In the 1930s, every picture in a cartoon was drawn by hand.
 
 13
-00:00:41,410 --> 00:00:46,300
-Timeline: a line showing events in the order they happened.
+00:00:42,710 --> 00:00:46,940
+Today, the old projector is kept in a glass case.
 
 14
-00:00:46,350 --> 00:00:47,230
-Quick check.
+00:00:46,990 --> 00:00:48,880
+Look at the words in bold.
 
 15
-00:00:47,280 --> 00:00:50,730
-Pause the video and choose.
+00:00:48,930 --> 00:00:54,080
+Who did these actions?
 
 16
-00:00:50,780 --> 00:00:51,240
-Cinema!
+00:00:54,130 --> 00:00:57,330
+Often we don't know, or it isn't important.
 
 17
-00:00:51,290 --> 00:00:55,140
-Cinema means a place where people watch films.
+00:00:57,380 --> 00:00:59,690
+The action matters most.
 
 18
-00:00:55,190 --> 00:00:58,460
-We watched the new film at the cinema.
+00:00:59,740 --> 00:01:03,200
+Pause the video and answer.
 
 19
-00:00:58,510 --> 00:01:02,110
-In a silent film, there is music but no talking.
+00:01:03,250 --> 00:01:06,170
+The answer is: a pianist in the cinema.
 
 20
-00:01:02,160 --> 00:01:06,100
-The projector shows the film on a big screen.
+00:01:06,220 --> 00:01:09,000
+Music was played by a pianist.
 
 21
-00:01:06,150 --> 00:01:10,070
-My favourite animated film is about a robot.
+00:01:09,050 --> 00:01:12,160
+Cinema: a place where people watch films.
 
 22
-00:01:10,120 --> 00:01:13,050
-The dragon was made with special effects.
+00:01:12,210 --> 00:01:15,320
+Silent film: a film with no sound.
 
 23
-00:01:13,100 --> 00:01:16,010
-The film was made in a big studio.
+00:01:15,370 --> 00:01:19,000
+Projector: a machine that shows films on a screen.
 
 24
-00:01:16,060 --> 00:01:19,320
-The audience laughed at the funny scene.
+00:01:19,050 --> 00:01:23,740
+Animated: made from drawings or models that seem to move.
 
 25
-00:01:19,370 --> 00:01:22,840
-The timeline shows the history of film.
+00:01:23,790 --> 00:01:29,100
+Special effects: tricks that make impossible things look real in a film.
 
 26
-00:01:22,890 --> 00:01:23,600
-Your turn.
+00:01:29,150 --> 00:01:32,410
+Studio: a place where films are made.
 
 27
-00:01:23,650 --> 00:01:33,070
-Pause the video and write your own sentence with special effects.
+00:01:32,460 --> 00:01:35,270
+Audience: the people who watch a film.
 
 28
-00:01:33,120 --> 00:01:34,570
-Here is one example.
+00:01:35,320 --> 00:01:40,270
+Timeline: a line showing events in the order they happened.
 
 29
-00:01:34,620 --> 00:01:38,180
-The dragon was made with special effects.
+00:01:40,320 --> 00:01:43,180
+We watched the new film at the cinema.
 
 30
-00:01:38,230 --> 00:01:41,480
-Now write a question with special effects.
+00:01:43,230 --> 00:01:47,280
+In a silent film, there is music but no talking.
 
 31
-00:01:41,530 --> 00:01:47,290
-Pause the video.
+00:01:47,330 --> 00:01:50,970
+The projector shows the film on a big screen.
 
 32
-00:01:47,340 --> 00:01:51,930
-For example: Which film has the best special effects?
+00:01:51,020 --> 00:01:54,890
+My favourite animated film is about a robot.
 
 33
-00:01:51,980 --> 00:02:01,050
-In 1895, two French brothers, Auguste and Louis Lumière, showed short films to a paying audience in Paris.
+00:01:54,940 --> 00:01:58,120
+The dragon was made with special effects.
 
 34
-00:02:01,100 --> 00:02:07,720
-One film showed a train arriving at a station, and some people in the audience were frightened.
+00:01:58,170 --> 00:02:01,150
+The film was made in a big studio.
 
 35
-00:02:07,770 --> 00:02:14,870
-Use was or were plus past participle when the action is more important than who did it.
+00:02:01,200 --> 00:02:04,060
+The audience laughed at the funny scene.
 
 36
-00:02:14,920 --> 00:02:19,020
-Add by plus person if you want to say who did it.
+00:02:04,110 --> 00:02:07,380
+The timeline shows the history of film.
 
 37
-00:02:19,070 --> 00:02:24,040
-For example: The first films were shown in 1895.
+00:02:07,430 --> 00:02:08,150
+Your turn.
 
 38
-00:02:24,090 --> 00:02:27,420
-Sound was added in the 1920s.
+00:02:08,200 --> 00:02:17,770
+Pause the video and write your own sentence with special effects.
 
 39
-00:02:27,470 --> 00:02:30,300
-The film was directed by a woman.
+00:02:17,820 --> 00:02:19,200
+Here is one example.
 
 40
-00:02:30,350 --> 00:02:31,990
-Let's try together.
+00:02:19,250 --> 00:02:22,690
+The dragon was made with special effects.
 
 41
-00:02:32,040 --> 00:02:39,540
-The first films blank shown in Paris in 1895.
+00:02:22,740 --> 00:02:25,990
+Now write a question with special effects.
 
 42
-00:02:39,590 --> 00:02:40,010
-Were!
+00:02:26,040 --> 00:02:31,790
+Pause the video.
 
 43
-00:02:40,060 --> 00:02:44,660
-The first films were shown in Paris in 1895.
+00:02:31,840 --> 00:02:36,500
+For example: Which film has the best special effects?
 
 44
-00:02:44,710 --> 00:02:45,800
-And this one.
+00:02:36,550 --> 00:02:39,980
+Pause the video and answer.
 
 45
-00:02:45,850 --> 00:02:52,850
-Sound blank added to films in the 1920s.
+00:02:40,030 --> 00:02:41,910
+The answer is: audience.
 
 46
-00:02:52,900 --> 00:02:53,230
-Was!
+00:02:41,960 --> 00:02:44,860
+The audience watched the film.
 
 47
-00:02:53,280 --> 00:02:57,480
-Sound was added to films in the 1920s.
+00:02:44,910 --> 00:02:50,900
+We use the past simple passive when the action is more important than who did it.
 
 48
-00:02:57,530 --> 00:03:01,560
-Noor writes: The first animated film was drew by hand.
+00:02:50,950 --> 00:02:55,550
+Add by, then the person, if you want to say who did it.
 
 49
-00:03:01,610 --> 00:03:07,000
-Can you spot the mistake?
+00:02:55,600 --> 00:02:59,020
+Was or were, then the past participle.
 
 50
-00:03:07,050 --> 00:03:08,060
-We need drawn.
+00:02:59,070 --> 00:03:02,300
+By, then the person, says who did it.
 
 51
-00:03:08,110 --> 00:03:11,810
-The first animated film was drawn by hand.
+00:03:02,350 --> 00:03:05,690
+Pause the video and answer.
 
 52
-00:03:11,860 --> 00:03:14,650
-Now think about From flicker to film.
+00:03:05,740 --> 00:03:10,850
+The answer is: the action is more important than who did it.
 
 53
-00:03:14,700 --> 00:03:18,130
-Pause the video and choose.
+00:03:10,900 --> 00:03:13,900
+Sound was added in the 1920s.
 
 54
-00:03:18,180 --> 00:03:19,830
-The Lumière brothers!
+00:03:13,950 --> 00:03:17,430
+One thing: was, then the past participle.
 
 55
-00:03:19,880 --> 00:03:24,180
-Two French brothers, Auguste and Louis Lumière.
+00:03:17,480 --> 00:03:21,470
+More than one: were, then the past participle.
 
 56
-00:03:24,230 --> 00:03:25,300
-Let's remember.
+00:03:21,520 --> 00:03:23,740
+Regular verbs end in e d.
 
 57
-00:03:25,350 --> 00:03:32,370
-Use was or were plus past participle when the action is more important than who did it.
+00:03:23,790 --> 00:03:27,370
+Irregular verbs have their own past participle.
 
 58
-00:03:32,420 --> 00:03:37,490
-For example: The first films were shown in 1895.
+00:03:27,420 --> 00:03:29,320
+By, then who did it.
 
 59
-00:03:37,540 --> 00:03:44,070
+00:03:29,370 --> 00:03:32,580
+Pause the video and answer.
+
+60
+00:03:32,630 --> 00:03:36,350
+The answer is: was or were plus past participle.
+
+61
+00:03:36,400 --> 00:03:37,770
+Were shown.
+
+62
+00:03:37,820 --> 00:03:38,720
+Example 1.
+
+63
+00:03:38,770 --> 00:03:43,020
+The first films blank shown in Paris in 1895.
+
+64
+00:03:43,070 --> 00:03:48,710
+Think first.
+
+65
+00:03:48,760 --> 00:03:52,900
+The first films were shown in Paris in 1895.
+
+66
+00:03:52,950 --> 00:03:55,830
+Films is plural, so were.
+
+67
+00:03:55,880 --> 00:03:56,780
+Example 2.
+
+68
+00:03:56,830 --> 00:04:00,550
+Sound blank added to films in the 1920s.
+
+69
+00:04:00,600 --> 00:04:06,230
+Think first.
+
+70
+00:04:06,280 --> 00:04:09,470
+Sound was added to films in the 1920s.
+
+71
+00:04:09,520 --> 00:04:12,320
+Sound is one thing, so was.
+
+72
+00:04:12,370 --> 00:04:13,110
+Example 3.
+
+73
+00:04:13,160 --> 00:04:16,430
+The first animated film was blank by hand.
+
+74
+00:04:16,480 --> 00:04:17,220
+Use: draw.
+
+75
+00:04:17,270 --> 00:04:22,720
+Think first.
+
+76
+00:04:22,770 --> 00:04:25,900
+The first animated film was drawn by hand.
+
+77
+00:04:25,950 --> 00:04:29,260
+The past participle of draw is drawn.
+
+78
+00:04:29,310 --> 00:04:31,990
+Was draw is a common mistake.
+
+79
+00:04:32,040 --> 00:04:32,830
+Example 4.
+
+80
+00:04:32,880 --> 00:04:36,600
+Colour films blank made popular in the 1930s.
+
+81
+00:04:36,650 --> 00:04:42,160
+Think first.
+
+82
+00:04:42,210 --> 00:04:45,850
+Colour films were made popular in the 1930s.
+
+83
+00:04:45,900 --> 00:04:47,820
+Films: were made.
+
+84
+00:04:47,870 --> 00:04:50,930
+Pause the video and answer.
+
+85
+00:04:50,980 --> 00:04:52,470
+The answer is: were.
+
+86
+00:04:52,520 --> 00:04:54,180
+Films, so were.
+
+87
+00:04:54,230 --> 00:04:54,940
+Example 5.
+
+88
+00:04:54,990 --> 00:04:57,690
+The film was directed blank a woman.
+
+89
+00:04:57,740 --> 00:05:03,150
+Think first.
+
+90
+00:05:03,200 --> 00:05:05,570
+The film was directed by a woman.
+
+91
+00:05:05,620 --> 00:05:07,590
+By, then who did it.
+
+92
+00:05:07,640 --> 00:05:08,390
+Example 6.
+
+93
+00:05:08,440 --> 00:05:11,540
+Music blank by a pianist in the cinema.
+
+94
+00:05:11,590 --> 00:05:12,350
+Use: play.
+
+95
+00:05:12,400 --> 00:05:17,870
+Think first.
+
+96
+00:05:17,920 --> 00:05:21,230
+Music was played by a pianist in the cinema.
+
+97
+00:05:21,280 --> 00:05:23,080
+Was, then played.
+
+98
+00:05:23,130 --> 00:05:23,880
+Example 7.
+
+99
+00:05:23,930 --> 00:05:27,660
+Thousands of drawings blank for one short film.
+
+100
+00:05:27,710 --> 00:05:28,470
+Use: need.
+
+101
+00:05:28,520 --> 00:05:33,980
+Think first.
+
+102
+00:05:34,030 --> 00:05:38,170
+Thousands of drawings were needed for one short film.
+
+103
+00:05:38,220 --> 00:05:41,250
+Drawings is plural: were needed.
+
+104
+00:05:41,300 --> 00:05:41,990
+Example 8.
+
+105
+00:05:42,040 --> 00:05:45,480
+The people who watched the film were the blank.
+
+106
+00:05:45,530 --> 00:05:50,920
+Think first.
+
+107
+00:05:50,970 --> 00:05:54,760
+The people who watched the film were the audience.
+
+108
+00:05:54,810 --> 00:05:58,690
+The audience is the people who watch a film.
+
+109
+00:05:58,740 --> 00:06:02,080
+Pause the video and answer.
+
+110
+00:06:02,130 --> 00:06:03,500
+The answer is: was.
+
+111
+00:06:03,550 --> 00:06:05,100
+Sound, so was.
+
+112
+00:06:05,150 --> 00:06:07,190
+Look at these two sentences.
+
+113
+00:06:07,240 --> 00:06:10,030
+The Lumière brothers showed the films.
+
+114
+00:06:10,080 --> 00:06:14,310
+And: The films were shown by the Lumière brothers.
+
+115
+00:06:14,360 --> 00:06:16,070
+What is the difference?
+
+116
+00:06:16,120 --> 00:06:25,610
+Pause and explain it in your own words.
+
+117
+00:06:25,660 --> 00:06:28,590
+A is active: it starts with the brothers.
+
+118
+00:06:28,640 --> 00:06:31,990
+B is passive: it starts with the films.
+
+119
+00:06:32,040 --> 00:06:34,990
+Look at these two sentences.
+
+120
+00:06:35,040 --> 00:06:37,780
+The film was made in 1927.
+
+121
+00:06:37,830 --> 00:06:41,220
+And: The film made in 1927.
+
+122
+00:06:41,270 --> 00:06:43,040
+Which sentence is correct?
+
+123
+00:06:43,090 --> 00:06:52,320
+Pause and explain it in your own words.
+
+124
+00:06:52,370 --> 00:06:53,160
+Sentence A.
+
+125
+00:06:53,210 --> 00:06:58,360
+A film can't make anything, so we need the passive: was made.
+
+126
+00:06:58,410 --> 00:07:02,170
+A student wrote: The first films was shown in Paris.
+
+127
+00:07:02,220 --> 00:07:12,690
+Pause the video and fix it.
+
+128
+00:07:12,740 --> 00:07:15,770
+Find the subject: the first films.
+
+129
+00:07:15,820 --> 00:07:17,570
+It is plural.
+
+130
+00:07:17,620 --> 00:07:19,560
+Was becomes were.
+
+131
+00:07:19,610 --> 00:07:24,500
+So the correct sentence is: The first films were shown in Paris.
+
+132
+00:07:24,550 --> 00:07:27,910
+Pause the video and answer.
+
+133
+00:07:27,960 --> 00:07:31,610
+The answer is: The film was directed by a woman.
+
+134
+00:07:31,660 --> 00:07:34,700
+Was plus past participle plus by.
+
+135
+00:07:34,750 --> 00:07:38,170
+Our town library was built in 1960.
+
+136
+00:07:38,220 --> 00:07:42,850
+The big painting in the hall was painted by a local artist.
+
+137
+00:07:42,900 --> 00:07:45,780
+New computers were added last year.
+
+138
+00:07:45,830 --> 00:07:50,820
+Now write three facts about the history of a place you know.
+
+139
+00:07:50,870 --> 00:07:53,730
+Let's look back at today's lesson.
+
+140
+00:07:53,780 --> 00:07:56,510
+You can now read the history of film.
+
+141
+00:07:56,560 --> 00:08:00,150
+You can now use the past simple passive.
+
+142
+00:08:00,200 --> 00:08:03,760
+You can now say who did something with by.
+
+143
+00:08:03,810 --> 00:08:08,610
+Use the passive when the action matters more than who did it.
+
+144
+00:08:08,660 --> 00:08:11,880
+Was or were, then the past participle.
+
+145
+00:08:11,930 --> 00:08:13,640
+Add by to say who did it.
+
+146
+00:08:13,690 --> 00:08:15,530
+Now go to Practice.
+
+147
+00:08:15,580 --> 00:08:22,030
 Well done, shining star! Now practise lesson 8.2 on Camday.

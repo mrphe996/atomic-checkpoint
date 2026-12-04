@@ -1,239 +1,603 @@
 1
-00:00:00,600 --> 00:00:02,570
+00:00:00,600 --> 00:00:02,520
 You are a shining star!
 
 2
-00:00:02,620 --> 00:00:03,270
+00:00:02,570 --> 00:00:03,210
 I'm Bao.
 
 3
-00:00:03,320 --> 00:00:04,670
+00:00:03,260 --> 00:00:04,580
 Stage 6 English.
 
 4
-00:00:04,720 --> 00:00:07,570
+00:00:04,630 --> 00:00:07,430
 Lesson 8.3: Screen time.
 
 5
-00:00:07,620 --> 00:00:11,640
-Noor finds a screen-time diary on the classroom wall.
+00:00:07,480 --> 00:00:12,490
+In this lesson, you will learn to read a screen-time diary.
 
 6
-00:00:11,690 --> 00:00:14,640
-It belongs to a girl called Mia.
+00:00:12,540 --> 00:00:15,940
+You will also say how often you do things.
 
 7
-00:00:14,690 --> 00:00:18,580
-Screen time: the time you spend looking at screens.
+00:00:15,990 --> 00:00:20,030
+And you will use time phrases like twice a week.
 
 8
-00:00:18,630 --> 00:00:22,530
-Schedule: a plan of when things will happen.
+00:00:20,080 --> 00:00:23,830
+Healthy habits start with knowing how often we do things.
 
 9
-00:00:22,580 --> 00:00:27,200
-Distract: to stop someone thinking about what they should do.
+00:00:23,880 --> 00:00:27,040
+These words help you describe your week.
 
 10
-00:00:27,250 --> 00:00:31,050
-Sociable: enjoying being with other people.
+00:00:27,090 --> 00:00:29,690
+I usually play games on Wednesdays.
 
 11
-00:00:31,100 --> 00:00:33,360
-Bad-tempered: easily annoyed.
+00:00:29,740 --> 00:00:32,600
+Today I went to the park with my sister.
 
 12
-00:00:33,410 --> 00:00:36,710
-Limit: the greatest amount allowed.
+00:00:32,650 --> 00:00:34,460
+We rarely do that.
 
 13
-00:00:36,760 --> 00:00:39,460
-Device: a phone, tablet or computer.
+00:00:34,510 --> 00:00:38,620
+Our family never uses screens during dinner now.
 
 14
-00:00:39,510 --> 00:00:42,080
-Properly: in the right way.
+00:00:38,670 --> 00:00:45,120
+Next week I will always finish homework first, and switch off the tablet at eight o'clock.
 
 15
-00:00:42,130 --> 00:00:42,990
-Quick check.
+00:00:45,170 --> 00:00:47,040
+Look at the words in bold.
 
 16
-00:00:43,040 --> 00:00:46,420
-Pause the video and choose.
+00:00:47,090 --> 00:00:53,770
+What do they tell us, and where do they go?
 
 17
-00:00:46,470 --> 00:00:47,370
-Screen time!
+00:00:53,820 --> 00:00:55,520
+They tell us how often.
 
 18
-00:00:47,420 --> 00:00:52,370
-Screen time means the time you spend looking at screens.
+00:00:55,570 --> 00:00:58,270
+They go before the main verb.
 
 19
-00:00:52,420 --> 00:00:55,330
-Mia wants to reduce her screen time.
+00:00:58,320 --> 00:01:01,710
+Pause the video and answer.
 
 20
-00:00:55,380 --> 00:00:57,870
-I made a new schedule for the week.
+00:01:01,760 --> 00:01:03,370
+The answer is: never.
 
 21
-00:00:57,920 --> 00:01:01,460
-Phones can distract you from homework.
+00:01:03,420 --> 00:01:07,690
+Our family never uses screens during dinner now.
 
 22
-00:01:01,510 --> 00:01:04,770
-Mia is more sociable without her tablet.
+00:01:07,740 --> 00:01:11,470
+Screen time: the time you spend looking at screens.
 
 23
-00:01:04,820 --> 00:01:08,510
-He was bad-tempered after gaming all night.
+00:01:11,520 --> 00:01:15,280
+Schedule: a plan of when things will happen.
 
 24
-00:01:08,560 --> 00:01:11,450
-We have a limit of one hour a day.
+00:01:15,330 --> 00:01:19,510
+Distract: to stop someone thinking about what they should do.
 
 25
-00:01:11,500 --> 00:01:14,410
-Put your device away at dinner time.
+00:01:19,560 --> 00:01:23,040
+Sociable: enjoying being with other people.
 
 26
-00:01:14,460 --> 00:01:17,570
-I can't sleep properly after screens.
+00:01:23,090 --> 00:01:25,410
+Bad-tempered: easily annoyed.
 
 27
-00:01:17,620 --> 00:01:18,340
-Your turn.
+00:01:25,460 --> 00:01:28,820
+Limit: the greatest amount allowed.
 
 28
-00:01:18,390 --> 00:01:27,620
-Pause the video and write your own sentence with bad-tempered.
+00:01:28,870 --> 00:01:31,610
+Device: a phone, tablet or computer.
 
 29
-00:01:27,670 --> 00:01:29,160
-Here is one example.
+00:01:31,660 --> 00:01:34,260
+Properly: in the right way.
 
 30
-00:01:29,210 --> 00:01:33,040
-He was bad-tempered after gaming all night.
+00:01:34,310 --> 00:01:37,180
+Mia wants to reduce her screen time.
 
 31
-00:01:33,090 --> 00:01:36,080
-Now write a question with bad-tempered.
+00:01:37,230 --> 00:01:39,920
+I made a new schedule for the week.
 
 32
-00:01:36,130 --> 00:01:41,880
-Pause the video.
+00:01:39,970 --> 00:01:43,560
+Phones can distract you from homework.
 
 33
-00:01:41,930 --> 00:01:45,640
-For example: What makes you bad-tempered?
+00:01:43,610 --> 00:01:46,840
+Mia is more sociable without her tablet.
 
 34
-00:01:45,690 --> 00:01:52,220
-Monday: I watched videos for two hours after school and didn't finish my homework.
+00:01:46,890 --> 00:01:50,770
+He was bad-tempered after gaming all night.
 
 35
-00:01:52,270 --> 00:01:54,740
-I was bad-tempered at dinner.
+00:01:50,820 --> 00:01:53,510
+We have a limit of one hour a day.
 
 36
-00:01:54,790 --> 00:02:03,300
-Frequency adverbs (always, usually, often, sometimes, rarely, never) go before the main verb but after be.
+00:01:53,560 --> 00:01:56,790
+Put your device away at dinner time.
 
 37
-00:02:03,350 --> 00:02:10,460
-Time phrases (every day, at weekends, after dinner, twice a week) usually go at the end.
+00:01:56,840 --> 00:01:59,970
+I can't sleep properly after screens.
 
 38
-00:02:10,510 --> 00:02:14,050
-For example: I never use my phone in bed.
+00:02:00,020 --> 00:02:00,730
+Your turn.
 
 39
-00:02:14,100 --> 00:02:16,810
-We usually watch a film at weekends.
+00:02:00,780 --> 00:02:10,000
+Pause the video and write your own sentence with bad-tempered.
 
 40
-00:02:16,860 --> 00:02:20,040
-She is always tired after screens.
+00:02:10,050 --> 00:02:11,530
+Here is one example.
 
 41
-00:02:20,090 --> 00:02:21,460
-Let's try together.
+00:02:11,580 --> 00:02:15,390
+He was bad-tempered after gaming all night.
 
 42
-00:02:21,510 --> 00:02:27,700
-I blank use my tablet before school.
+00:02:15,440 --> 00:02:18,000
+Now write a question with bad-tempered.
 
 43
-00:02:27,750 --> 00:02:28,160
-Never!
+00:02:18,050 --> 00:02:23,630
+Pause the video.
 
 44
-00:02:28,210 --> 00:02:31,460
-I never use my tablet before school.
+00:02:23,680 --> 00:02:27,430
+For example: What makes you bad-tempered?
 
 45
-00:02:31,510 --> 00:02:32,400
-And this one.
+00:02:27,480 --> 00:02:30,920
+Pause the video and answer.
 
 46
-00:02:32,450 --> 00:02:38,780
-We usually watch a film blank weekends.
+00:02:30,970 --> 00:02:33,140
+The answer is: bad-tempered.
 
 47
-00:02:38,830 --> 00:02:39,000
-At!
+00:02:33,190 --> 00:02:36,140
+Mia was bad-tempered at dinner.
 
 48
-00:02:39,050 --> 00:02:42,250
-We usually watch a film at weekends.
+00:02:36,190 --> 00:02:40,560
+Adverbs of frequency tell us how often something happens.
 
 49
-00:02:42,300 --> 00:02:46,270
-Noor writes: He is oftenly bad-tempered after gaming.
+00:02:40,610 --> 00:02:43,880
+They go before the main verb, but after be.
 
 50
-00:02:46,320 --> 00:02:51,720
-Can you spot the mistake?
+00:02:43,930 --> 00:02:47,140
+Time phrases usually go at the end.
 
 51
-00:02:51,770 --> 00:02:52,770
-We need often.
+00:02:47,190 --> 00:02:49,190
+From always to never.
 
 52
-00:02:52,820 --> 00:02:56,170
-He is often bad-tempered after gaming.
+00:02:49,240 --> 00:02:51,570
+Time phrases go at the end.
 
 53
-00:02:56,220 --> 00:02:58,660
-Now think about Mia's screen diary.
+00:02:51,620 --> 00:02:54,560
+Pause the video and answer.
 
 54
-00:02:58,710 --> 00:03:01,990
-Pause the video and choose.
+00:02:54,610 --> 00:02:56,410
+The answer is: how often.
 
 55
-00:03:02,040 --> 00:03:06,920
-Mia watched videos for two hours and didn't finish her homework!
+00:02:56,460 --> 00:02:59,040
+I never use my phone in bed.
 
 56
-00:03:06,970 --> 00:03:09,850
-I watched videos for two hours.
+00:02:59,090 --> 00:03:01,130
+Before the main verb.
 
 57
-00:03:09,900 --> 00:03:11,020
-Let's remember.
+00:03:01,180 --> 00:03:02,810
+After be.
 
 58
-00:03:11,070 --> 00:03:19,800
-Frequency adverbs (always, usually, often, sometimes, rarely, never) go before the main verb but after be.
+00:03:02,860 --> 00:03:05,070
+Time phrase at the end.
 
 59
-00:03:19,850 --> 00:03:23,320
-For example: I never use my phone in bed.
+00:03:05,120 --> 00:03:08,490
+Once, twice, three times, then a week.
 
 60
-00:03:23,370 --> 00:03:29,830
+00:03:08,540 --> 00:03:10,310
+Both together.
+
+61
+00:03:10,360 --> 00:03:13,720
+Pause the video and answer.
+
+62
+00:03:13,770 --> 00:03:17,340
+The answer is: before the main verb but after be.
+
+63
+00:03:17,390 --> 00:03:20,700
+I usually watch · She is always tired.
+
+64
+00:03:20,750 --> 00:03:21,510
+Example 1.
+
+65
+00:03:21,560 --> 00:03:24,450
+I blank use my tablet before school.
+
+66
+00:03:24,500 --> 00:03:26,160
+Use: not at any time.
+
+67
+00:03:26,210 --> 00:03:31,690
+Think first.
+
+68
+00:03:31,740 --> 00:03:34,060
+I never use my tablet before school.
+
+69
+00:03:34,110 --> 00:03:36,720
+Never goes before the main verb.
+
+70
+00:03:36,770 --> 00:03:37,530
+Example 2.
+
+71
+00:03:37,580 --> 00:03:40,700
+We usually watch a film blank weekends.
+
+72
+00:03:40,750 --> 00:03:46,220
+Think first.
+
+73
+00:03:46,270 --> 00:03:48,920
+We usually watch a film at weekends.
+
+74
+00:03:48,970 --> 00:03:50,370
+At weekends.
+
+75
+00:03:50,420 --> 00:03:51,210
+Example 3.
+
+76
+00:03:51,260 --> 00:03:54,400
+He is blank bad-tempered after gaming.
+
+77
+00:03:54,450 --> 00:03:55,740
+Use: many times.
+
+78
+00:03:55,790 --> 00:04:01,300
+Think first.
+
+79
+00:04:01,350 --> 00:04:04,210
+He is often bad-tempered after gaming.
+
+80
+00:04:04,260 --> 00:04:06,220
+After be: is often.
+
+81
+00:04:06,270 --> 00:04:07,020
+Example 4.
+
+82
+00:04:07,070 --> 00:04:09,120
+I play games blank a week.
+
+83
+00:04:09,170 --> 00:04:10,330
+Use: two times.
+
+84
+00:04:10,380 --> 00:04:15,850
+Think first.
+
+85
+00:04:15,900 --> 00:04:17,810
+I play games twice a week.
+
+86
+00:04:17,860 --> 00:04:20,020
+Twice means two times.
+
+87
+00:04:20,070 --> 00:04:23,580
+Pause the video and answer.
+
+88
+00:04:23,630 --> 00:04:25,230
+The answer is: never.
+
+89
+00:04:25,280 --> 00:04:27,900
+Never goes before the verb.
+
+90
+00:04:27,950 --> 00:04:28,720
+Example 5.
+
+91
+00:04:28,770 --> 00:04:31,170
+She blank tired after screens.
+
+92
+00:04:31,220 --> 00:04:32,810
+Use: be plus always.
+
+93
+00:04:32,860 --> 00:04:38,340
+Think first.
+
+94
+00:04:38,390 --> 00:04:40,970
+She is always tired after screens.
+
+95
+00:04:41,020 --> 00:04:43,850
+After be: she is always tired.
+
+96
+00:04:43,900 --> 00:04:47,390
+She always is tired is a common mistake.
+
+97
+00:04:47,440 --> 00:04:48,220
+Example 6.
+
+98
+00:04:48,270 --> 00:04:50,190
+We blank walk to school.
+
+99
+00:04:50,240 --> 00:04:52,000
+Use: most of the time.
+
+100
+00:04:52,050 --> 00:04:57,540
+Think first.
+
+101
+00:04:57,590 --> 00:04:59,440
+We usually walk to school.
+
+102
+00:04:59,490 --> 00:05:02,490
+Usually goes before the verb walk.
+
+103
+00:05:02,540 --> 00:05:03,320
+Example 7.
+
+104
+00:05:03,370 --> 00:05:05,810
+I go swimming once blank week.
+
+105
+00:05:05,860 --> 00:05:11,360
+Think first.
+
+106
+00:05:11,410 --> 00:05:13,260
+I go swimming once a week.
+
+107
+00:05:13,310 --> 00:05:14,700
+Once a week.
+
+108
+00:05:14,750 --> 00:05:15,490
+Example 8.
+
+109
+00:05:15,540 --> 00:05:20,410
+Mia was blank by messages, so she couldn't finish her project.
+
+110
+00:05:20,460 --> 00:05:25,920
+Think first.
+
+111
+00:05:25,970 --> 00:05:30,700
+Mia was distracted by messages, so she couldn't finish her project.
+
+112
+00:05:30,750 --> 00:05:35,740
+Distract means stop someone thinking about what they should do.
+
+113
+00:05:35,790 --> 00:05:39,070
+Pause the video and answer.
+
+114
+00:05:39,120 --> 00:05:40,420
+The answer is: at.
+
+115
+00:05:40,470 --> 00:05:41,870
+At weekends.
+
+116
+00:05:41,920 --> 00:05:44,010
+Look at these two sentences.
+
+117
+00:05:44,060 --> 00:05:45,770
+I sometimes play games.
+
+118
+00:05:45,820 --> 00:05:48,220
+And: I rarely play games.
+
+119
+00:05:48,270 --> 00:05:49,800
+Who plays more often?
+
+120
+00:05:49,850 --> 00:05:59,270
+Pause and explain it in your own words.
+
+121
+00:05:59,320 --> 00:06:00,600
+The first person.
+
+122
+00:06:00,650 --> 00:06:03,970
+Sometimes is more often than rarely.
+
+123
+00:06:04,020 --> 00:06:06,130
+Look at these two sentences.
+
+124
+00:06:06,180 --> 00:06:07,510
+I always am tired.
+
+125
+00:06:07,560 --> 00:06:09,830
+And: I am always tired.
+
+126
+00:06:09,880 --> 00:06:11,810
+Which sentence is correct?
+
+127
+00:06:11,860 --> 00:06:21,330
+Pause and explain it in your own words.
+
+128
+00:06:21,380 --> 00:06:22,170
+Sentence B.
+
+129
+00:06:22,220 --> 00:06:25,330
+With be, the adverb goes after it.
+
+130
+00:06:25,380 --> 00:06:28,920
+A student wrote: I play games every day usually.
+
+131
+00:06:28,970 --> 00:06:39,500
+Pause the video and fix it.
+
+132
+00:06:39,550 --> 00:06:41,930
+Find the adverb: usually.
+
+133
+00:06:41,980 --> 00:06:45,010
+It goes before the main verb: play.
+
+134
+00:06:45,060 --> 00:06:48,130
+The time phrase stays at the end.
+
+135
+00:06:48,180 --> 00:06:53,110
+So the correct sentence is: I usually play games every day.
+
+136
+00:06:53,160 --> 00:06:56,370
+Pause the video and answer.
+
+137
+00:06:56,420 --> 00:07:00,150
+The answer is: She is always tired after screens.
+
+138
+00:07:00,200 --> 00:07:02,240
+After be: is always.
+
+139
+00:07:02,290 --> 00:07:05,520
+I always do my homework before I play.
+
+140
+00:07:05,570 --> 00:07:07,940
+I never use my phone in bed.
+
+141
+00:07:07,990 --> 00:07:13,800
+I play games twice a week, and we sometimes watch a film on Saturdays.
+
+142
+00:07:13,850 --> 00:07:16,680
+Now write your own screen plan.
+
+143
+00:07:16,730 --> 00:07:19,820
+Let's look back at today's lesson.
+
+144
+00:07:19,870 --> 00:07:23,090
+You can now read a screen-time diary.
+
+145
+00:07:23,140 --> 00:07:26,420
+You can now say how often you do things.
+
+146
+00:07:26,470 --> 00:07:30,450
+You can now use time phrases like twice a week.
+
+147
+00:07:30,500 --> 00:07:33,620
+Adverbs of frequency say how often.
+
+148
+00:07:33,670 --> 00:07:37,490
+Put them before the main verb, but after be.
+
+149
+00:07:37,540 --> 00:07:39,440
+Put time phrases at the end.
+
+150
+00:07:39,490 --> 00:07:41,310
+Now go to Practice.
+
+151
+00:07:41,360 --> 00:07:47,910
 Well done, shining star! Now practise lesson 8.3 on Camday.
