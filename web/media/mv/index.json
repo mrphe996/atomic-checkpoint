@@ -160034,326 +160034,3787 @@
    "burned": true
   },
   "3.1": {
-   "src": "media/mv/e6/3-1.mp4?v=10100896",
+   "src": "media/mv/e6/3-1.mp4?v=23645864",
    "poster": "media/mv/e6/3-1_poster.jpg",
    "srt": "media/mv/e6/3-1.srt",
-   "dur": 205.04,
+   "dur": 509.88,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.6,
+     2.58,
      "I'm Bao."
     ],
     [
-     3.29,
+     3.27,
      "Stage 6 English."
     ],
     [
-     4.68,
+     4.65,
      "Lesson 3.1: Strategies for survival."
     ],
     [
-     8.61,
-     "The Biodome screen shows four animals that live in freezing places."
+     8.56,
+     "In this lesson, you will learn to read about how animals survive the cold."
     ],
     [
-     13.83,
-     "Each one has its own strategy."
+     14.82,
+     "You will also use the present simple for facts."
     ],
     [
-     16.72,
-     "Survive: to stay alive."
+     18.58,
+     "And you will describe a scene like a nature film."
     ],
     [
-     18.55,
-     "Freezing: extremely cold."
+     22.8,
+     "Science books and nature films are full of facts."
     ],
     [
-     21.08,
-     "Shelter: a place that protects you from danger or bad weather."
+     26.55,
+     "The present simple is the tense we use for things that are always true."
     ],
     [
-     25.88,
-     "Fur: the thick hair that covers some animals."
-    ],
-    [
-     29.91,
-     "Hibernate: to sleep through the winter."
-    ],
-    [
-     32.85,
-     "Prey: an animal that is hunted for food."
-    ],
-    [
-     36.41,
-     "Predator: an animal that hunts other animals."
-    ],
-    [
-     39.95,
-     "Strategy: a plan for doing something well."
-    ],
-    [
-     43.8,
-     "Quick check."
-    ],
-    [
-     44.72,
-     "Pause the video and choose."
-    ],
-    [
-     48.19,
-     "Survive!"
-    ],
-    [
-     48.84,
-     "Survive means to stay alive."
-    ],
-    [
-     51.65,
-     "The Arctic fox can survive in freezing snow."
-    ],
-    [
-     55.52,
-     "It was freezing on top of the mountain."
-    ],
-    [
-     58.46,
-     "The hare found shelter under a rock."
-    ],
-    [
-     61.33,
-     "The fox's thick white fur keeps it warm."
-    ],
-    [
-     64.64,
-     "Bears hibernate in caves during the winter."
-    ],
-    [
-     68.57,
-     "Lemmings are prey for the Arctic fox."
-    ],
-    [
-     71.91,
-     "The wolf is a dangerous predator."
-    ],
-    [
-     75.03,
-     "Hiding in the snow is the hare's best strategy."
-    ],
-    [
-     78.93,
-     "Your turn."
-    ],
-    [
-     79.7,
-     "Pause the video and write your own sentence with hibernate."
-    ],
-    [
-     88.81,
-     "Here is one example."
-    ],
-    [
-     90.32,
-     "Bears hibernate in caves during the winter."
-    ],
-    [
-     94.11,
-     "Now write a question with hibernate."
-    ],
-    [
-     96.83,
-     "Pause the video."
-    ],
-    [
-     102.58,
-     "For example: Which animals hibernate?"
-    ],
-    [
-     105.98,
+     32.54,
      "The snowshoe hare has very large back feet."
     ],
     [
-     109.67,
-     "They work like snowshoes, so the hare does not sink into deep snow when a predator chases it."
+     36.31,
+     "When a predator chases it, the hare doesn't sink into the snow."
     ],
     [
-     117.26,
-     "Use the present simple for things that are always true and to describe what happens step by step in a documentary."
+     41.11,
+     "The musk ox has a coat with two layers."
     ],
     [
-     126.65,
-     "Add -s for he, she and it."
+     43.98,
+     "It keeps out the wind."
     ],
     [
-     128.94,
-     "For example: The fox grows a thick coat."
+     46.15,
+     "At night, ptarmigans dig into the snow to stay warm."
     ],
     [
-     132.47,
-     "In winter, the sun disappears."
+     50.69,
+     "Look at the verbs in bold."
     ],
     [
-     135.29,
-     "It doesn't hibernate."
+     52.59,
+     "Are they about one day, or are they always true?"
     ],
     [
-     137.2,
-     "Let's try together."
+     59.66,
+     "They are always true."
     ],
     [
-     138.6,
+     61.19,
+     "That is why we use the present simple."
+    ],
+    [
+     64.52,
+     "Pause the video and answer."
+    ],
+    [
+     67.85,
+     "The answer is: the musk ox."
+    ],
+    [
+     69.8,
+     "The musk ox has a coat with two layers."
+    ],
+    [
+     73.16,
+     "Survive: to stay alive."
+    ],
+    [
+     74.94,
+     "Freezing: extremely cold."
+    ],
+    [
+     77.42,
+     "Shelter: a place that protects you from danger or bad weather."
+    ],
+    [
+     82.11,
+     "Fur: the thick hair that covers some animals."
+    ],
+    [
+     86.05,
+     "Hibernate: to sleep through the winter."
+    ],
+    [
+     89.1,
+     "Prey: an animal that is hunted for food."
+    ],
+    [
+     92.77,
+     "Predator: an animal that hunts other animals."
+    ],
+    [
+     96.13,
+     "Strategy: a plan for doing something well."
+    ],
+    [
+     99.81,
+     "The Arctic fox can survive in freezing snow."
+    ],
+    [
+     103.8,
+     "It was freezing on top of the mountain."
+    ],
+    [
+     106.61,
+     "The hare found shelter under a rock."
+    ],
+    [
+     109.52,
+     "The fox's thick white fur keeps it warm."
+    ],
+    [
+     112.57,
+     "Bears hibernate in caves during the winter."
+    ],
+    [
+     116.32,
+     "Lemmings are prey for the Arctic fox."
+    ],
+    [
+     119.64,
+     "The wolf is a dangerous predator."
+    ],
+    [
+     122.66,
+     "Hiding in the snow is the hare's best strategy."
+    ],
+    [
+     126.76,
+     "Your turn."
+    ],
+    [
+     127.53,
+     "Pause the video and write your own sentence with hibernate."
+    ],
+    [
+     136.63,
+     "Here is one example."
+    ],
+    [
+     138.2,
+     "Bears hibernate in caves during the winter."
+    ],
+    [
+     142.13,
+     "Now write a question with hibernate."
+    ],
+    [
+     144.6,
+     "Pause the video."
+    ],
+    [
+     150.25,
+     "For example: Which animals hibernate?"
+    ],
+    [
+     153.71,
+     "Pause the video and answer."
+    ],
+    [
+     157.19,
+     "The answer is: predator."
+    ],
+    [
+     158.95,
+     "A fox is a predator, and a lemming is its prey."
+    ],
+    [
+     162.96,
+     "We use the present simple for facts that are always true, and to describe, step by step, what happens in a nature film."
+    ],
+    [
+     172.56,
+     "Facts about animals use the present simple."
+    ],
+    [
+     176.58,
+     "Words like always, usually, every winter, and when, show a regular pattern."
+    ],
+    [
+     182.94,
+     "Pause the video and answer."
+    ],
+    [
+     186.38,
+     "The answer is: facts that are always true."
+    ],
+    [
+     189.68,
+     "The fox grows a white coat."
+    ],
+    [
+     192.34,
+     "With I, you, we and they, the verb has no s."
+    ],
+    [
+     195.91,
+     "With he, she and it, add s."
+    ],
+    [
+     198.27,
+     "Verbs ending in s, s h, c h, x or o add e s."
+    ],
+    [
+     201.65,
+     "A consonant plus y: change y to i, and add e s."
+    ],
+    [
+     205.52,
+     "Negatives: don't or doesn't, then the verb with no s."
+    ],
+    [
+     209.93,
+     "Pause the video and answer."
+    ],
+    [
+     213.19,
+     "The answer is: adds s."
+    ],
+    [
+     214.83,
+     "It grows, it runs."
+    ],
+    [
+     216.73,
+     "Example 1."
+    ],
+    [
+     217.53,
      "In winter, the Arctic fox blank a white coat."
     ],
     [
-     145.46,
-     "Grows!"
+     221.15,
+     "Use: grow."
     ],
     [
-     145.92,
+     221.95,
+     "Think first."
+    ],
+    [
+     227.47,
      "In winter, the Arctic fox grows a white coat."
     ],
     [
-     149.87,
-     "And this one."
+     230.74,
+     "The fox is it, so we add s."
     ],
     [
-     150.91,
+     233.26,
+     "Example 2."
+    ],
+    [
+     234.11,
      "Arctic foxes blank hibernate."
     ],
     [
-     156.77,
-     "Don't!"
+     236.58,
+     "Think first."
     ],
     [
-     157.25,
+     242.15,
      "Arctic foxes don't hibernate."
     ],
     [
-     160.12,
-     "Leo writes: The fox listen for lemmings under the snow."
+     244.34,
+     "Foxes is they, so the negative is don't."
     ],
     [
-     164.32,
-     "Can you spot the mistake?"
+     247.9,
+     "Doesn't is only for he, she and it."
     ],
     [
-     169.78,
-     "We need listens."
+     250.92,
+     "Example 3."
     ],
     [
-     170.96,
+     251.73,
+     "The fox blank for lemmings under the snow."
+    ],
+    [
+     255.09,
+     "Use: listen."
+    ],
+    [
+     256.06,
+     "Think first."
+    ],
+    [
+     261.57,
      "The fox listens for lemmings under the snow."
     ],
     [
-     174.75,
-     "Now think about Survival in the snow."
+     264.88,
+     "One fox, so listens."
     ],
     [
-     177.57,
-     "Pause the video and choose."
+     266.94,
+     "Example 4."
     ],
     [
-     181.03,
-     "Four!"
+     267.76,
+     "When the sun blank, the temperature falls."
     ],
     [
-     181.44,
-     "The Biodome screen shows four animals."
+     271.22,
+     "Use: disappear."
     ],
     [
-     185.07,
-     "Let's remember."
+     272.45,
+     "Think first."
     ],
     [
-     186.16,
-     "Use the present simple for things that are always true and to describe what happens step by step in a documentary."
+     277.99,
+     "When the sun disappears, the temperature falls."
     ],
     [
-     195.01,
-     "For example: The fox grows a thick coat."
+     281.68,
+     "The sun is it: disappears."
     ],
     [
-     198.58,
+     284.27,
+     "Pause the video and answer."
+    ],
+    [
+     287.68,
+     "The answer is: keeps."
+    ],
+    [
+     289.11,
+     "The snow means it, so keeps."
+    ],
+    [
+     291.57,
+     "Example 5."
+    ],
+    [
+     292.39,
+     "The owl blank mice at night."
+    ],
+    [
+     294.7,
+     "Use: catch."
+    ],
+    [
+     295.61,
+     "Think first."
+    ],
+    [
+     301.15,
+     "The owl catches mice at night."
+    ],
+    [
+     303.31,
+     "Catch ends in c h, so we add e s."
+    ],
+    [
+     306.23,
+     "Example 6."
+    ],
+    [
+     307.03,
+     "The bird blank south every autumn."
+    ],
+    [
+     309.77,
+     "Use: fly."
+    ],
+    [
+     310.49,
+     "Think first."
+    ],
+    [
+     316.01,
+     "The bird flies south every autumn."
+    ],
+    [
+     318.68,
+     "A consonant plus y: fly becomes flies."
+    ],
+    [
+     322.2,
+     "Example 7."
+    ],
+    [
+     323.0,
+     "The hare blank into the snow."
+    ],
+    [
+     325.3,
+     "Use: not or sink."
+    ],
+    [
+     326.65,
+     "Think first."
+    ],
+    [
+     332.15,
+     "The hare doesn't sink into the snow."
+    ],
+    [
+     334.8,
+     "The hare is it: doesn't, then sink with no s."
+    ],
+    [
+     338.66,
+     "Doesn't sinks is a common mistake."
+    ],
+    [
+     341.17,
+     "After doesn't, there is no s."
+    ],
+    [
+     343.87,
+     "Example 8."
+    ],
+    [
+     344.69,
+     "Bears blank for months in winter."
+    ],
+    [
+     347.38,
+     "Use: sleep."
+    ],
+    [
+     348.28,
+     "Think first."
+    ],
+    [
+     353.81,
+     "Bears sleep for months in winter."
+    ],
+    [
+     356.29,
+     "Bears is they: no s."
+    ],
+    [
+     358.34,
+     "Pause the video and answer."
+    ],
+    [
+     361.9,
+     "The answer is: don't."
+    ],
+    [
+     363.48,
+     "They, so don't."
+    ],
+    [
+     365.16,
+     "Look at these two sentences."
+    ],
+    [
+     367.19,
+     "The fox grows a white coat in winter."
+    ],
+    [
+     369.87,
+     "And: The fox is growing a white coat now."
+    ],
+    [
+     373.4,
+     "Which sentence is a fact that is always true?"
+    ],
+    [
+     376.73,
+     "Pause and explain it in your own words."
+    ],
+    [
+     386.16,
+     "Sentence A."
+    ],
+    [
+     387.0,
+     "It happens every winter, so we use the present simple."
+    ],
+    [
+     391.09,
+     "Sentence B is about this moment."
+    ],
+    [
+     394.07,
+     "Look at these two sentences."
+    ],
+    [
+     396.25,
+     "The hare runs fast."
+    ],
+    [
+     397.73,
+     "And: Hares run fast."
+    ],
+    [
+     399.84,
+     "Why is there an s in A, but not in B?"
+    ],
+    [
+     402.5,
+     "Pause and explain it in your own words."
+    ],
+    [
+     411.86,
+     "In A there is one hare, so it is he, she or it: runs."
+    ],
+    [
+     415.58,
+     "In B there are many hares, so they: run."
+    ],
+    [
+     418.94,
+     "A student wrote: The Arctic fox don't hibernate."
+    ],
+    [
+     422.62,
+     "Pause the video and fix it."
+    ],
+    [
+     433.24,
+     "The Arctic fox is one animal: it."
+    ],
+    [
+     436.23,
+     "With it, the negative is doesn't."
+    ],
+    [
+     439.21,
+     "After doesn't, the verb has no s."
+    ],
+    [
+     441.9,
+     "So the correct sentence is: The Arctic fox doesn't hibernate."
+    ],
+    [
+     446.94,
+     "Pause the video and answer."
+    ],
+    [
+     450.15,
+     "The answer is: The fox doesn't hibernate."
+    ],
+    [
+     453.2,
+     "It, so doesn't plus verb with no s."
+    ],
+    [
+     456.35,
+     "It is winter in the Arctic."
+    ],
+    [
+     458.42,
+     "The sun disappears for weeks."
+    ],
+    [
+     461.2,
+     "A hungry fox listens."
+    ],
+    [
+     462.8,
+     "Under the snow, a lemming moves."
+    ],
+    [
+     465.79,
+     "The fox jumps high and dives head first into the snow."
+    ],
+    [
+     470.43,
+     "Now describe an animal in winter, like a nature film."
+    ],
+    [
+     475.05,
+     "Let's look back at today's lesson."
+    ],
+    [
+     478.08,
+     "You can now read about how animals survive the cold."
+    ],
+    [
+     482.45,
+     "You can now use the present simple for facts."
+    ],
+    [
+     486.02,
+     "You can now describe a scene like a nature film."
+    ],
+    [
+     490.04,
+     "Use the present simple for facts that are always true."
+    ],
+    [
+     494.33,
+     "With he, she and it, add s, or e s."
+    ],
+    [
+     497.2,
+     "Negatives use don't or doesn't, then the verb with no s."
+    ],
+    [
+     501.38,
+     "Now go to Practice."
+    ],
+    [
+     503.35,
      "Well done, shining star! Now practise lesson 3.1 on Camday."
     ]
    ],
    "times": {
-    "3.1-k1": 47.14,
-    "3.1-k2": 179.98
+    "3.1-k1": 66.8,
+    "3.1-k2": 156.14,
+    "3.1-k3": 185.33,
+    "3.1-k4": 212.14,
+    "3.1-k5": 286.63,
+    "3.1-k6": 360.85,
+    "3.1-k7": 449.1
    },
    "chapters": [
     [
-     8.36,
+     8.31,
+     "Today's lesson"
+    ],
+    [
+     22.55,
+     "Why do we learn this?"
+    ],
+    [
+     32.29,
      "Survival in the snow"
     ],
     [
-     16.47,
+     50.44,
+     "What do you notice?"
+    ],
+    [
+     64.27,
+     "Pause question"
+    ],
+    [
+     72.91,
      "New words"
     ],
     [
-     29.66,
+     85.81,
      "More new words"
     ],
     [
-     43.55,
-     "Quick check"
-    ],
-    [
-     51.4,
+     99.56,
      "Words in action"
     ],
     [
-     58.21,
+     106.36,
      "Words in action"
     ],
     [
-     64.39,
+     112.32,
      "Words in action"
     ],
     [
-     71.66,
+     119.39,
      "Words in action"
     ],
     [
-     78.68,
+     126.51,
      "Your turn to write"
     ],
     [
-     105.73,
-     "Read along: Survival in the snow"
+     153.46,
+     "Pause question"
     ],
     [
-     117.01,
-     "Present simple for facts and commentary"
+     162.71,
+     "What it means"
     ],
     [
-     136.95,
-     "Together"
+     182.69,
+     "Pause question"
     ],
     [
-     159.87,
-     "Spot the mistake"
+     192.09,
+     "How to make it"
     ],
     [
-     174.5,
-     "Your turn"
+     209.68,
+     "Pause question"
     ],
     [
-     184.82,
-     "Remember"
+     216.48,
+     "Worked example 1"
+    ],
+    [
+     233.01,
+     "Worked example 2"
+    ],
+    [
+     250.67,
+     "Worked example 3"
+    ],
+    [
+     266.69,
+     "Worked example 4"
+    ],
+    [
+     284.02,
+     "Pause question"
+    ],
+    [
+     291.32,
+     "Worked example 5"
+    ],
+    [
+     305.98,
+     "Worked example 6"
+    ],
+    [
+     321.95,
+     "Worked example 7"
+    ],
+    [
+     343.62,
+     "Worked example 8"
+    ],
+    [
+     358.09,
+     "Pause question"
+    ],
+    [
+     364.91,
+     "Spot the difference"
+    ],
+    [
+     393.82,
+     "Spot the difference"
+    ],
+    [
+     418.69,
+     "Fix the mistake"
+    ],
+    [
+     446.69,
+     "Pause question"
+    ],
+    [
+     456.1,
+     "Use it: a nature film"
+    ],
+    [
+     474.8,
+     "What we learned today"
+    ],
+    [
+     489.79,
+     "Key points"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "3.2": {
-   "src": "media/mv/e6/3-2.mp4?v=11194862",
+   "src": "media/mv/e6/3-2.mp4?v=24967663",
    "poster": "media/mv/e6/3-2_poster.jpg",
    "srt": "media/mv/e6/3-2.srt",
-   "dur": 221.92,
+   "dur": 525.04,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.58,
+     "I'm Bao."
+    ],
+    [
+     3.27,
+     "Stage 6 English."
+    ],
+    [
+     4.64,
+     "Lesson 3.2: Nature's food chains."
+    ],
+    [
+     8.28,
+     "In this lesson, you will learn to read about a desert food chain."
+    ],
+    [
+     13.82,
+     "You will also use who, which, that, where and whose."
+    ],
+    [
+     18.2,
+     "And you will say exactly which animal or place you mean."
+    ],
+    [
+     22.98,
+     "Relative clauses help you give a clear definition in one sentence, like a dictionary or a science book."
+    ],
+    [
+     31.49,
+     "A cactus is a plant which makes its own food from sunlight."
+    ],
+    [
+     36.39,
+     "A locust is a herbivore that eats the leaves."
+    ],
+    [
+     40.33,
+     "At the top is the hawk, a carnivore whose eyes can see a lizard from high in the sky."
+    ],
+    [
+     47.14,
+     "The soil is the place where new plants grow."
+    ],
+    [
+     50.72,
+     "Look at the words in bold."
+    ],
+    [
+     52.69,
+     "What do they do?"
+    ],
+    [
+     57.45,
+     "They start a part of the sentence that tells us exactly which one we mean."
+    ],
+    [
+     63.69,
+     "Pause the video and answer."
+    ],
+    [
+     67.18,
+     "The answer is: the hawk."
+    ],
+    [
+     68.94,
+     "At the top is the hawk."
+    ],
+    [
+     71.19,
+     "Food chain: the order in which living things eat each other."
+    ],
+    [
+     75.81,
+     "Producer: a living thing, like a plant, that makes its own food."
+    ],
+    [
+     81.29,
+     "Consumer: an animal that eats other living things."
+    ],
+    [
+     85.17,
+     "Energy: what living things need to grow and move."
+    ],
+    [
+     89.52,
+     "Herbivore: an animal that eats only plants."
+    ],
+    [
+     92.84,
+     "Carnivore: an animal that eats only meat."
+    ],
+    [
+     96.55,
+     "Decomposer: a living thing that breaks down dead plants and animals."
+    ],
+    [
+     101.83,
+     "Habitat: the natural home of a plant or animal."
+    ],
+    [
+     106.03,
+     "A food chain starts with a plant."
+    ],
+    [
+     108.94,
+     "A cactus is a producer because it makes its own food."
+    ],
+    [
+     113.29,
+     "A lizard is a consumer because it eats insects."
+    ],
+    [
+     117.07,
+     "Plants get energy from the sun."
+    ],
+    [
+     119.71,
+     "A camel is a herbivore."
+    ],
+    [
+     121.9,
+     "The fox is a carnivore that hunts at night."
+    ],
+    [
+     125.7,
+     "Worms are decomposers in the soil."
+    ],
+    [
+     128.67,
+     "The desert is the habitat of the scorpion."
+    ],
+    [
+     132.43,
+     "Your turn."
+    ],
+    [
+     133.21,
+     "Pause the video and write your own sentence with herbivore."
+    ],
+    [
+     142.33,
+     "Here is one example."
+    ],
+    [
+     143.88,
+     "A camel is a herbivore."
+    ],
+    [
+     146.2,
+     "Now write a question with herbivore."
+    ],
+    [
+     148.52,
+     "Pause the video."
+    ],
+    [
+     154.1,
+     "For example: Which herbivores live in the desert?"
+    ],
+    [
+     158.47,
+     "Pause the video and answer."
+    ],
+    [
+     161.88,
+     "The answer is: herbivore."
+    ],
+    [
+     163.83,
+     "A locust is a herbivore."
+    ],
+    [
+     166.26,
+     "A defining relative clause tells us exactly which person, thing or place we mean."
+    ],
+    [
+     173.08,
+     "Who is for people."
+    ],
+    [
+     174.45,
+     "Which or that is for animals and things."
+    ],
+    [
+     178.06,
+     "Where is for places."
+    ],
+    [
+     179.63,
+     "Whose is for things that belong to someone."
+    ],
+    [
+     183.58,
+     "Pause the video and answer."
+    ],
+    [
+     187.12,
+     "The answer is: exactly which one we mean."
+    ],
+    [
+     190.25,
+     "A plant which makes its own food."
+    ],
+    [
+     193.33,
+     "Who: for people."
+    ],
+    [
+     195.26,
+     "Which or that: for animals and things."
+    ],
+    [
+     198.74,
+     "Where: for places."
+    ],
+    [
+     200.87,
+     "Whose: when something belongs to someone."
+    ],
+    [
+     204.34,
+     "Don't repeat the subject after who, which or that."
+    ],
+    [
+     208.66,
+     "Pause the video and answer."
+    ],
+    [
+     211.84,
+     "The answer is: where."
+    ],
+    [
+     213.4,
+     "A place where few plants grow."
+    ],
+    [
+     216.18,
+     "Example 1."
+    ],
+    [
+     217.0,
+     "A herbivore is an animal blank eats only plants."
+    ],
+    [
+     220.92,
+     "Think first."
+    ],
+    [
+     226.46,
+     "A herbivore is an animal which eats only plants."
+    ],
+    [
+     229.98,
+     "An animal is not a person, so which or that."
+    ],
+    [
+     233.76,
+     "Who is only for people."
+    ],
+    [
+     235.82,
+     "Example 2."
+    ],
+    [
+     236.59,
+     "The desert is a place blank it rarely rains."
+    ],
+    [
+     239.98,
+     "Think first."
+    ],
+    [
+     245.45,
+     "The desert is a place where it rarely rains."
+    ],
+    [
+     248.73,
+     "The desert is a place, so where."
+    ],
+    [
+     251.67,
+     "Example 3."
+    ],
+    [
+     252.5,
+     "A scientist blank studies animals is called a zoologist."
+    ],
+    [
+     257.2,
+     "Think first."
+    ],
+    [
+     262.75,
+     "A scientist who studies animals is called a zoologist."
+    ],
+    [
+     266.74,
+     "A scientist is a person, so who."
+    ],
+    [
+     269.65,
+     "Example 4."
+    ],
+    [
+     270.44,
+     "The hawk is a bird blank eyes can see a mouse from far away."
+    ],
+    [
+     275.21,
+     "Think first."
+    ],
+    [
+     280.71,
+     "The hawk is a bird whose eyes can see a mouse from far away."
+    ],
+    [
+     285.14,
+     "The eyes belong to the hawk, so whose."
+    ],
+    [
+     288.49,
+     "Pause the video and answer."
+    ],
+    [
+     291.98,
+     "The answer is: which."
+    ],
+    [
+     293.59,
+     "An animal, so which or that."
+    ],
+    [
+     296.29,
+     "Example 5."
+    ],
+    [
+     297.1,
+     "A decomposer is a living thing blank breaks down dead plants."
+    ],
+    [
+     302.1,
+     "Think first."
+    ],
+    [
+     307.63,
+     "A decomposer is a living thing that breaks down dead plants."
+    ],
+    [
+     312.28,
+     "That works for things, like which."
+    ],
+    [
+     315.47,
+     "Example 6."
+    ],
+    [
+     316.25,
+     "This is the pond blank the frogs lay their eggs."
+    ],
+    [
+     320.02,
+     "Think first."
+    ],
+    [
+     325.52,
+     "This is the pond where the frogs lay their eggs."
+    ],
+    [
+     329.03,
+     "A pond is a place: where."
+    ],
+    [
+     331.41,
+     "Example 7."
+    ],
+    [
+     332.2,
+     "I have a friend blank brother is a park ranger."
+    ],
+    [
+     335.95,
+     "Think first."
+    ],
+    [
+     341.46,
+     "I have a friend whose brother is a park ranger."
+    ],
+    [
+     345.0,
+     "The brother belongs to my friend: whose."
+    ],
+    [
+     348.57,
+     "Example 8."
+    ],
+    [
+     349.37,
+     "The lizard is the animal blank eats the locust."
+    ],
+    [
+     353.16,
+     "Think first."
+    ],
+    [
+     358.68,
+     "The lizard is the animal which eats the locust."
+    ],
+    [
+     362.08,
+     "An animal: which or that."
+    ],
+    [
+     364.44,
+     "Pause the video and answer."
+    ],
+    [
+     367.95,
+     "The answer is: whose."
+    ],
+    [
+     369.54,
+     "The dog belongs to the girl, so whose."
+    ],
+    [
+     372.97,
+     "Look at these two sentences."
+    ],
+    [
+     375.06,
+     "A desert is a place where few plants grow."
+    ],
+    [
+     378.2,
+     "And: A desert is a place which is hot and dry."
+    ],
+    [
+     382.18,
+     "Why is there where in A, but which in B?"
+    ],
+    [
+     385.05,
+     "Pause and explain it in your own words."
+    ],
+    [
+     394.39,
+     "In A, few plants grow in that place, so we use where."
+    ],
+    [
+     398.23,
+     "In B, the place itself is hot and dry, so we use which."
+    ],
+    [
+     402.77,
+     "Look at these two sentences."
+    ],
+    [
+     404.94,
+     "The boy who lives next door has a lizard."
+    ],
+    [
+     408.12,
+     "And: The boy whose lizard escaped is crying."
+    ],
+    [
+     412.09,
+     "What is the difference between who and whose?"
+    ],
+    [
+     415.55,
+     "Pause and explain it in your own words."
+    ],
+    [
+     425.09,
+     "Who is the boy himself: he lives next door."
+    ],
+    [
+     428.13,
+     "Whose means the lizard belongs to the boy."
+    ],
+    [
+     431.65,
+     "A student wrote: A cactus is a plant which it stores water."
+    ],
+    [
+     436.12,
+     "Pause the video and fix it."
+    ],
+    [
+     446.71,
+     "Which already stands for the plant."
+    ],
+    [
+     449.18,
+     "So we don't need it as well."
+    ],
+    [
+     451.63,
+     "Take away it."
+    ],
+    [
+     453.26,
+     "So the correct sentence is: A cactus is a plant which stores water."
+    ],
+    [
+     458.88,
+     "Pause the video and answer."
+    ],
+    [
+     462.3,
+     "The answer is: A producer is a plant which makes its own food."
+    ],
+    [
+     466.89,
+     "Which, with no extra it."
+    ],
+    [
+     469.21,
+     "Grass is a producer which makes food from sunlight."
+    ],
+    [
+     473.58,
+     "A rabbit is a herbivore that eats the grass."
+    ],
+    [
+     477.03,
+     "A fox is a carnivore whose nose can smell a rabbit from far away."
+    ],
+    [
+     481.86,
+     "Now write your own food chain with which, that, whose and where."
+    ],
+    [
+     487.2,
+     "Let's look back at today's lesson."
+    ],
+    [
+     489.71,
+     "You can now read about a desert food chain."
+    ],
+    [
+     493.42,
+     "You can now use who, which, that, where and whose."
+    ],
+    [
+     497.65,
+     "You can now say exactly which animal or place you mean."
+    ],
+    [
+     502.4,
+     "Who is for people."
+    ],
+    [
+     503.69,
+     "Which or that is for animals and things."
+    ],
+    [
+     507.09,
+     "Where is for places, and whose is for things that belong to someone."
+    ],
+    [
+     512.85,
+     "Don't repeat the subject after who, which or that."
+    ],
+    [
+     516.66,
+     "Now go to Practice."
+    ],
+    [
+     518.66,
+     "Well done, shining star! Now practise lesson 3.2 on Camday."
+    ]
+   ],
+   "times": {
+    "3.2-k1": 66.13,
+    "3.2-k2": 160.83,
+    "3.2-k3": 186.07,
+    "3.2-k4": 210.79,
+    "3.2-k5": 290.93,
+    "3.2-k6": 366.9,
+    "3.2-k7": 461.25
+   },
+   "chapters": [
+    [
+     8.03,
+     "Today's lesson"
+    ],
+    [
+     22.73,
+     "Why do we learn this?"
+    ],
+    [
+     31.24,
+     "A desert food chain"
+    ],
+    [
+     50.47,
+     "What do you notice?"
+    ],
+    [
+     63.44,
+     "Pause question"
+    ],
+    [
+     70.94,
+     "New words"
+    ],
+    [
+     89.27,
+     "More new words"
+    ],
+    [
+     105.78,
+     "Words in action"
+    ],
+    [
+     113.04,
+     "Words in action"
+    ],
+    [
+     119.45,
+     "Words in action"
+    ],
+    [
+     125.45,
+     "Words in action"
+    ],
+    [
+     132.18,
+     "Your turn to write"
+    ],
+    [
+     158.22,
+     "Pause question"
+    ],
+    [
+     166.01,
+     "What it means"
+    ],
+    [
+     183.33,
+     "Pause question"
+    ],
+    [
+     193.07,
+     "How to make it"
+    ],
+    [
+     208.41,
+     "Pause question"
+    ],
+    [
+     215.93,
+     "Worked example 1"
+    ],
+    [
+     235.56,
+     "Worked example 2"
+    ],
+    [
+     251.41,
+     "Worked example 3"
+    ],
+    [
+     269.4,
+     "Worked example 4"
+    ],
+    [
+     288.24,
+     "Pause question"
+    ],
+    [
+     296.04,
+     "Worked example 5"
+    ],
+    [
+     315.22,
+     "Worked example 6"
+    ],
+    [
+     331.16,
+     "Worked example 7"
+    ],
+    [
+     348.32,
+     "Worked example 8"
+    ],
+    [
+     364.19,
+     "Pause question"
+    ],
+    [
+     372.72,
+     "Spot the difference"
+    ],
+    [
+     402.51,
+     "Spot the difference"
+    ],
+    [
+     431.4,
+     "Fix the mistake"
+    ],
+    [
+     458.63,
+     "Pause question"
+    ],
+    [
+     468.96,
+     "Use it: my food chain"
+    ],
+    [
+     486.95,
+     "What we learned today"
+    ],
+    [
+     502.15,
+     "Key points"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "3.3": {
+   "src": "media/mv/e6/3-3.mp4?v=23389825",
+   "poster": "media/mv/e6/3-3_poster.jpg",
+   "srt": "media/mv/e6/3-3.srt",
+   "dur": 502.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.56,
+     "I'm Bao."
+    ],
+    [
+     3.25,
+     "Stage 6 English."
+    ],
+    [
+     4.61,
+     "Lesson 3.3: Plants that eat insects."
+    ],
+    [
+     8.49,
+     "In this lesson, you will learn to read fact cards about carnivorous plants."
+    ],
+    [
+     13.73,
+     "You will also ask wh- questions with do and does."
+    ],
+    [
+     17.86,
+     "And you will ask questions when the question word is the subject."
+    ],
+    [
+     23.36,
+     "Scientists learn by asking good questions."
+    ],
+    [
+     26.57,
+     "Wh- questions help you find out the information you need."
+    ],
+    [
+     31.49,
+     "Where does the sundew grow?"
+    ],
+    [
+     33.52,
+     "In wet, sunny places."
+    ],
+    [
+     35.66,
+     "How does it trap insects?"
+    ],
+    [
+     37.56,
+     "Its leaves have sticky hairs."
+    ],
+    [
+     40.31,
+     "Why does the flytrap need two touches?"
+    ],
+    [
+     43.01,
+     "So it doesn't close on a raindrop."
+    ],
+    [
+     45.98,
+     "What happens to the insect?"
+    ],
+    [
+     47.97,
+     "The leaf closes around it."
+    ],
+    [
+     50.43,
+     "Look at the questions."
+    ],
+    [
+     51.95,
+     "What comes after the question word?"
+    ],
+    [
+     57.93,
+     "Usually does, then the subject, then the verb."
+    ],
+    [
+     61.45,
+     "But what happens has no does."
+    ],
+    [
+     64.21,
+     "Pause the video and answer."
+    ],
+    [
+     67.58,
+     "The answer is: with sticky hairs on its leaves."
+    ],
+    [
+     71.22,
+     "Its leaves have sticky hairs."
+    ],
+    [
+     74.02,
+     "Carnivorous: eating meat or insects."
+    ],
+    [
+     76.68,
+     "Trap: something that catches an animal."
+    ],
+    [
+     80.11,
+     "Sticky: covered with something that holds on, like glue."
+    ],
+    [
+     84.19,
+     "Nectar: the sweet liquid in flowers."
+    ],
+    [
+     87.37,
+     "Lid: a cover on the top of a container."
+    ],
+    [
+     90.3,
+     "Slippery: difficult to hold or stand on because it is smooth or wet."
+    ],
+    [
+     95.98,
+     "Digest: to break down food so it can be used."
+    ],
+    [
+     99.3,
+     "Swamp: wet, soft land with a lot of water."
+    ],
+    [
+     102.96,
+     "A sundew is a carnivorous plant."
+    ],
+    [
+     105.73,
+     "The flytrap closes its leaves to trap a fly."
+    ],
+    [
+     109.63,
+     "The leaves are covered in sticky drops."
+    ],
+    [
+     113.09,
+     "Bees drink sweet nectar from flowers."
+    ],
+    [
+     116.51,
+     "The pitcher plant has a lid like a little roof."
+    ],
+    [
+     120.56,
+     "The inside of the plant is very slippery."
+    ],
+    [
+     123.82,
+     "The plant slowly digests the insect."
+    ],
+    [
+     127.26,
+     "Many carnivorous plants grow in swamps."
+    ],
+    [
+     130.76,
+     "Your turn."
+    ],
+    [
+     131.53,
+     "Pause the video and write your own sentence with lid."
+    ],
+    [
+     140.18,
+     "Here is one example."
+    ],
+    [
+     141.57,
+     "The pitcher plant has a lid like a little roof."
+    ],
+    [
+     145.38,
+     "Now write a question with lid."
+    ],
+    [
+     147.7,
+     "Pause the video."
+    ],
+    [
+     153.49,
+     "For example: Why does the pitcher plant have a lid?"
+    ],
+    [
+     157.95,
+     "Pause the video and answer."
+    ],
+    [
+     161.4,
+     "The answer is: carnivorous."
+    ],
+    [
+     163.52,
+     "The flytrap is a carnivorous plant."
+    ],
+    [
+     166.82,
+     "We use wh- questions to ask for information: where, how, why, what, when and who."
+    ],
+    [
+     173.27,
+     "Most questions: question word, then do, does or did, then the subject, then the verb."
+    ],
+    [
+     180.22,
+     "If the question word is the subject, there is no do."
+    ],
+    [
+     184.63,
+     "Pause the video and answer."
+    ],
+    [
+     187.69,
+     "The answer is: information."
+    ],
+    [
+     189.79,
+     "Where, how, why, what."
+    ],
+    [
+     192.05,
+     "Question word, then does, then he, she or it, then the verb with no s."
+    ],
+    [
+     197.7,
+     "Question word, then do, then I, you, we or they."
+    ],
+    [
+     201.66,
+     "For the past, use did."
+    ],
+    [
+     203.74,
+     "With be, there is no do."
+    ],
+    [
+     206.03,
+     "When what or who is the subject, there is no do, and the verb has s."
+    ],
+    [
+     211.43,
+     "Pause the video and answer."
+    ],
+    [
+     214.8,
+     "The answer is: has no s."
+    ],
+    [
+     216.57,
+     "Where does it grow?"
+    ],
+    [
+     218.52,
+     "Example 1."
+    ],
+    [
+     219.32,
+     "Where blank the pitcher plant grow?"
+    ],
+    [
+     222.08,
+     "Think first."
+    ],
+    [
+     227.58,
+     "Where does the pitcher plant grow?"
+    ],
+    [
+     230.08,
+     "The plant is it, so does."
+    ],
+    [
+     232.47,
+     "Example 2."
+    ],
+    [
+     233.28,
+     "Why blank these plants need insects?"
+    ],
+    [
+     236.2,
+     "Think first."
+    ],
+    [
+     241.72,
+     "Why do these plants need insects?"
+    ],
+    [
+     244.24,
+     "These plants is they, so do."
+    ],
+    [
+     246.92,
+     "Example 3."
+    ],
+    [
+     247.71,
+     "What blank to the insect inside the trap?"
+    ],
+    [
+     250.92,
+     "Think first."
+    ],
+    [
+     256.41,
+     "What happens to the insect inside the trap?"
+    ],
+    [
+     259.46,
+     "What is the subject here, so there is no do: what happens."
+    ],
+    [
+     264.12,
+     "What does happen sounds strange here, because what is the subject."
+    ],
+    [
+     269.64,
+     "Example 4."
+    ],
+    [
+     270.41,
+     "How blank the plant catch insects?"
+    ],
+    [
+     273.01,
+     "Think first."
+    ],
+    [
+     278.47,
+     "How does the plant catch insects?"
+    ],
+    [
+     280.88,
+     "The plant is it: does."
+    ],
+    [
+     283.03,
+     "Pause the video and answer."
+    ],
+    [
+     286.42,
+     "The answer is: does."
+    ],
+    [
+     287.81,
+     "The sundew means it, so does."
+    ],
+    [
+     290.38,
+     "Example 5."
+    ],
+    [
+     291.17,
+     "When did the flytrap blank?"
+    ],
+    [
+     293.31,
+     "Use: close."
+    ],
+    [
+     294.18,
+     "Think first."
+    ],
+    [
+     299.68,
+     "When did the flytrap close?"
+    ],
+    [
+     301.67,
+     "After did, the verb has no e d."
+    ],
+    [
+     304.51,
+     "When did it closed is a common mistake."
+    ],
+    [
+     307.74,
+     "Example 6."
+    ],
+    [
+     308.6,
+     "Where blank the swamp?"
+    ],
+    [
+     310.48,
+     "Think first."
+    ],
+    [
+     316.06,
+     "Where is the swamp?"
+    ],
+    [
+     317.45,
+     "With be, we don't use does."
+    ],
+    [
+     319.97,
+     "Example 7."
+    ],
+    [
+     320.8,
+     "Who blank carnivorous plants?"
+    ],
+    [
+     323.23,
+     "Use: study."
+    ],
+    [
+     324.14,
+     "Think first."
+    ],
+    [
+     329.7,
+     "Who studies carnivorous plants?"
+    ],
+    [
+     332.06,
+     "Who is the subject, so there is no do: who studies."
+    ],
+    [
+     336.5,
+     "Example 8."
+    ],
+    [
+     337.32,
+     "Why does the flytrap blank two touches?"
+    ],
+    [
+     340.5,
+     "Use: need."
+    ],
+    [
+     341.32,
+     "Think first."
+    ],
+    [
+     346.85,
+     "Why does the flytrap need two touches?"
+    ],
+    [
+     349.67,
+     "After does, the verb has no s."
+    ],
+    [
+     352.44,
+     "Pause the video and answer."
+    ],
+    [
+     355.58,
+     "The answer is: happens."
+    ],
+    [
+     357.32,
+     "What is the subject, so no does."
+    ],
+    [
+     360.29,
+     "Look at these two sentences."
+    ],
+    [
+     362.45,
+     "Who does the plant eat?"
+    ],
+    [
+     364.23,
+     "And: Who eats the plant?"
+    ],
+    [
+     366.63,
+     "What is the difference?"
+    ],
+    [
+     368.37,
+     "Pause and explain it in your own words."
+    ],
+    [
+     377.87,
+     "In A, the plant does the eating, and we ask about what it eats."
+    ],
+    [
+     382.4,
+     "In B, who is the eater, so there is no does."
+    ],
+    [
+     386.11,
+     "Look at these two sentences."
+    ],
+    [
+     388.24,
+     "Does the flytrap move?"
+    ],
+    [
+     389.92,
+     "And: How does the flytrap move?"
+    ],
+    [
+     392.83,
+     "Which question needs a longer answer?"
+    ],
+    [
+     395.56,
+     "Pause and explain it in your own words."
+    ],
+    [
+     404.98,
+     "Question B."
+    ],
+    [
+     405.83,
+     "A yes or no question can be answered with yes."
+    ],
+    [
+     409.35,
+     "A wh- question asks for information."
+    ],
+    [
+     412.65,
+     "A student wrote: Where does the flytrap grows?"
+    ],
+    [
+     416.19,
+     "Pause the video and fix it."
+    ],
+    [
+     426.81,
+     "Find does."
+    ],
+    [
+     428.47,
+     "Does already has the s."
+    ],
+    [
+     430.7,
+     "So the main verb has no s: grow."
+    ],
+    [
+     433.65,
+     "So the correct sentence is: Where does the flytrap grow?"
+    ],
+    [
+     438.52,
+     "Pause the video and answer."
+    ],
+    [
+     442.06,
+     "The answer is: Where does the sundew grow?"
+    ],
+    [
+     445.24,
+     "Does plus verb with no s."
+    ],
+    [
+     447.68,
+     "What do pitcher plants eat?"
+    ],
+    [
+     449.94,
+     "Why does the sundew shine in the sun?"
+    ],
+    [
+     452.83,
+     "How long does the flytrap take to digest a fly?"
+    ],
+    [
+     456.8,
+     "Now write three questions about an amazing plant or animal."
+    ],
+    [
+     461.86,
+     "Let's look back at today's lesson."
+    ],
+    [
+     464.86,
+     "You can now read fact cards about carnivorous plants."
+    ],
+    [
+     469.45,
+     "You can now ask wh- questions with do and does."
+    ],
+    [
+     473.41,
+     "You can now ask questions when the question word is the subject."
+    ],
+    [
+     478.93,
+     "Most wh- questions: question word, then do or does, then the subject, then the verb."
+    ],
+    [
+     485.82,
+     "After do, does or did, the verb has no s and no e d."
+    ],
+    [
+     490.01,
+     "When what or who is the subject, there is no do."
+    ],
+    [
+     493.54,
+     "Now go to Practice."
+    ],
+    [
+     495.49,
+     "Well done, shining star! Now practise lesson 3.3 on Camday."
+    ]
+   ],
+   "times": {
+    "3.3-k1": 66.53,
+    "3.3-k2": 160.35,
+    "3.3-k3": 186.64,
+    "3.3-k4": 213.75,
+    "3.3-k5": 285.37,
+    "3.3-k6": 354.53,
+    "3.3-k7": 441.01
+   },
+   "chapters": [
+    [
+     8.24,
+     "Today's lesson"
+    ],
+    [
+     23.11,
+     "Why do we learn this?"
+    ],
+    [
+     31.23,
+     "The sundew and the flytrap"
+    ],
+    [
+     50.18,
+     "What do you notice?"
+    ],
+    [
+     63.96,
+     "Pause question"
+    ],
+    [
+     73.77,
+     "New words"
+    ],
+    [
+     87.12,
+     "More new words"
+    ],
+    [
+     102.71,
+     "Words in action"
+    ],
+    [
+     109.38,
+     "Words in action"
+    ],
+    [
+     116.26,
+     "Words in action"
+    ],
+    [
+     123.57,
+     "Words in action"
+    ],
+    [
+     130.51,
+     "Your turn to write"
+    ],
+    [
+     157.7,
+     "Pause question"
+    ],
+    [
+     166.57,
+     "What it means"
+    ],
+    [
+     184.38,
+     "Pause question"
+    ],
+    [
+     191.8,
+     "How to make it"
+    ],
+    [
+     211.18,
+     "Pause question"
+    ],
+    [
+     218.28,
+     "Worked example 1"
+    ],
+    [
+     232.22,
+     "Worked example 2"
+    ],
+    [
+     246.67,
+     "Worked example 3"
+    ],
+    [
+     269.39,
+     "Worked example 4"
+    ],
+    [
+     282.78,
+     "Pause question"
+    ],
+    [
+     290.13,
+     "Worked example 5"
+    ],
+    [
+     307.49,
+     "Worked example 6"
+    ],
+    [
+     319.72,
+     "Worked example 7"
+    ],
+    [
+     336.25,
+     "Worked example 8"
+    ],
+    [
+     352.19,
+     "Pause question"
+    ],
+    [
+     360.05,
+     "Spot the difference"
+    ],
+    [
+     385.86,
+     "Spot the difference"
+    ],
+    [
+     412.4,
+     "Fix the mistake"
+    ],
+    [
+     438.27,
+     "Pause question"
+    ],
+    [
+     447.43,
+     "Use it: questions for a scientist"
+    ],
+    [
+     461.62,
+     "What we learned today"
+    ],
+    [
+     478.68,
+     "Key points"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "3.4": {
+   "src": "media/mv/e6/3-4.mp4?v=22896925",
+   "poster": "media/mv/e6/3-4_poster.jpg",
+   "srt": "media/mv/e6/3-4.srt",
+   "dur": 497.2,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.55,
+     "I'm Bao."
+    ],
+    [
+     3.22,
+     "Stage 6 English."
+    ],
+    [
+     4.58,
+     "Lesson 3.4: Animal types."
+    ],
+    [
+     7.49,
+     "In this lesson, you will learn to read an infographic about reptiles."
+    ],
+    [
+     13.09,
+     "You will also write short, clear facts."
+    ],
+    [
+     16.51,
+     "And you will join facts with and and but."
+    ],
+    [
+     20.05,
+     "Infographics help people learn facts quickly."
+    ],
+    [
+     23.6,
+     "Short, clear sentences make every fact easy to remember."
+    ],
+    [
+     28.56,
+     "Reptiles are cold-blooded."
+    ],
+    [
+     31.19,
+     "They have dry skin and scales."
+    ],
+    [
+     33.91,
+     "Most reptiles lay eggs, but some snakes have live young."
+    ],
+    [
+     38.74,
+     "There are four main groups: snakes, lizards, turtles and crocodiles."
+    ],
+    [
+     44.36,
+     "How are these sentences different from a story?"
+    ],
+    [
+     50.62,
+     "They are short and clear."
+    ],
+    [
+     52.4,
+     "Each one gives one important fact."
+    ],
+    [
+     55.38,
+     "Pause the video and answer."
+    ],
+    [
+     58.87,
+     "The answer is: four."
+    ],
+    [
+     60.46,
+     "Snakes, lizards, turtles and crocodiles."
+    ],
+    [
+     64.19,
+     "Mammal: an animal that feeds its babies with milk."
+    ],
+    [
+     67.99,
+     "Reptile: an animal with dry, scaly skin that lays eggs, like a snake."
+    ],
+    [
+     73.78,
+     "Amphibian: an animal that lives in water and on land, like a frog."
+    ],
+    [
+     78.81,
+     "Invertebrate: an animal without a backbone."
+    ],
+    [
+     82.63,
+     "Scales: small hard plates that cover fish and reptiles."
+    ],
+    [
+     86.86,
+     "Cold-blooded: having a body that is as warm or cold as the air around it."
+    ],
+    [
+     93.04,
+     "Lay eggs: to produce eggs from the body."
+    ],
+    [
+     96.07,
+     "Backbone: the line of bones down the middle of the back."
+    ],
+    [
+     100.87,
+     "A whale is a mammal, not a fish."
+    ],
+    [
+     103.68,
+     "A snake is a reptile with dry, scaly skin."
+    ],
+    [
+     107.09,
+     "A frog is an amphibian."
+    ],
+    [
+     109.37,
+     "A worm is an invertebrate because it has no backbone."
+    ],
+    [
+     113.99,
+     "The crocodile's back is covered in hard scales."
+    ],
+    [
+     118.11,
+     "Lizards are cold-blooded, so they lie in the sun."
+    ],
+    [
+     122.28,
+     "Turtles lay eggs in the sand."
+    ],
+    [
+     124.95,
+     "Fish, birds and mammals all have a backbone."
+    ],
+    [
+     128.69,
+     "Your turn."
+    ],
+    [
+     129.46,
+     "Pause the video and write your own sentence with scales."
+    ],
+    [
+     138.33,
+     "Here is one example."
+    ],
+    [
+     139.89,
+     "The crocodile's back is covered in hard scales."
+    ],
+    [
+     144.09,
+     "Now write a question with scales."
+    ],
+    [
+     146.6,
+     "Pause the video."
+    ],
+    [
+     152.37,
+     "For example: Which animals have scales?"
+    ],
+    [
+     156.06,
+     "Pause the video and answer."
+    ],
+    [
+     159.16,
+     "The answer is: amphibian."
+    ],
+    [
+     161.08,
+     "A frog is an amphibian."
+    ],
+    [
+     163.39,
+     "An infographic gives facts quickly."
+    ],
+    [
+     166.05,
+     "Its sentences are short and clear, with key words and numbers."
+    ],
+    [
+     171.3,
+     "Start with the most important fact."
+    ],
+    [
+     174.57,
+     "Join two facts with and."
+    ],
+    [
+     176.35,
+     "Show a difference with but."
+    ],
+    [
+     178.9,
+     "Pause the video and answer."
+    ],
+    [
+     182.28,
+     "The answer is: short and clear."
+    ],
+    [
+     184.69,
+     "One sentence, one fact."
+    ],
+    [
+     187.04,
+     "Use the present simple for facts."
+    ],
+    [
+     190.01,
+     "Keep each sentence short: one fact."
+    ],
+    [
+     193.27,
+     "Use and to join two similar facts."
+    ],
+    [
+     196.26,
+     "Use but to show a surprise or a difference."
+    ],
+    [
+     199.75,
+     "Use numbers to make facts clear, like more than ten thousand kinds."
+    ],
+    [
+     205.32,
+     "Pause the video and answer."
+    ],
+    [
+     208.75,
+     "The answer is: but."
+    ],
+    [
+     210.21,
+     "Most lay eggs, but some have live young."
+    ],
+    [
+     213.86,
+     "Example 1."
+    ],
+    [
+     214.69,
+     "Reptiles blank dry, scaly skin."
+    ],
+    [
+     217.29,
+     "Think first."
+    ],
+    [
+     222.84,
+     "Reptiles have dry, scaly skin."
+    ],
+    [
+     225.22,
+     "Reptiles is they: have."
+    ],
+    [
+     227.59,
+     "Example 2."
+    ],
+    [
+     228.35,
+     "Most amphibians blank eggs in water."
+    ],
+    [
+     231.08,
+     "Think first."
+    ],
+    [
+     236.54,
+     "Most amphibians lay eggs in water."
+    ],
+    [
+     239.2,
+     "Amphibians is they: lay."
+    ],
+    [
+     241.63,
+     "Example 3."
+    ],
+    [
+     242.42,
+     "A whale is a mammal, blank it lives in the sea."
+    ],
+    [
+     246.12,
+     "Think first."
+    ],
+    [
+     251.61,
+     "A whale is a mammal, but it lives in the sea."
+    ],
+    [
+     254.8,
+     "But shows a surprise: most mammals live on land."
+    ],
+    [
+     258.74,
+     "And would not show the surprise."
+    ],
+    [
+     261.29,
+     "Example 4."
+    ],
+    [
+     262.1,
+     "Frogs breathe through their skin blank their lungs."
+    ],
+    [
+     266.25,
+     "Think first."
+    ],
+    [
+     271.78,
+     "Frogs breathe through their skin and their lungs."
+    ],
+    [
+     275.57,
+     "And joins two similar facts."
+    ],
+    [
+     278.28,
+     "Pause the video and answer."
+    ],
+    [
+     281.61,
+     "The answer is: but."
+    ],
+    [
+     283.07,
+     "A difference, so but."
+    ],
+    [
+     285.22,
+     "Example 5."
+    ],
+    [
+     286.01,
+     "A snake blank no legs."
+    ],
+    [
+     287.76,
+     "Use: have."
+    ],
+    [
+     288.56,
+     "Think first."
+    ],
+    [
+     294.06,
+     "A snake has no legs."
+    ],
+    [
+     295.49,
+     "A snake is it: has."
+    ],
+    [
+     297.4,
+     "Example 6."
+    ],
+    [
+     298.23,
+     "Crocodiles blank in rivers and swamps."
+    ],
+    [
+     301.35,
+     "Use: live."
+    ],
+    [
+     302.17,
+     "Think first."
+    ],
+    [
+     307.7,
+     "Crocodiles live in rivers and swamps."
+    ],
+    [
+     310.61,
+     "Crocodiles is they: live."
+    ],
+    [
+     313.13,
+     "Example 7."
+    ],
+    [
+     313.92,
+     "Turtles are slow on land, blank they are fast in water."
+    ],
+    [
+     318.3,
+     "Think first."
+    ],
+    [
+     323.8,
+     "Turtles are slow on land, but they are fast in water."
+    ],
+    [
+     327.83,
+     "But shows a difference."
+    ],
+    [
+     330.13,
+     "Example 8."
+    ],
+    [
+     330.93,
+     "Lizards blank in the sun to get warm."
+    ],
+    [
+     333.89,
+     "Use: lie."
+    ],
+    [
+     334.61,
+     "Think first."
+    ],
+    [
+     340.12,
+     "Lizards lie in the sun to get warm."
+    ],
+    [
+     342.73,
+     "Lizards is they: lie."
+    ],
+    [
+     344.85,
+     "Pause the video and answer."
+    ],
+    [
+     348.27,
+     "The answer is: have."
+    ],
+    [
+     349.76,
+     "They, so have."
+    ],
+    [
+     351.35,
+     "Look at these two sentences."
+    ],
+    [
+     353.58,
+     "Reptiles are cold-blooded."
+    ],
+    [
+     355.65,
+     "And: Reptiles, which live on every continent except Antarctica and have scales, are cold-blooded."
+    ],
+    [
+     363.93,
+     "Which sentence is better for an infographic?"
+    ],
+    [
+     367.35,
+     "Pause and explain it in your own words."
+    ],
+    [
+     376.93,
+     "Sentence A."
+    ],
+    [
+     377.78,
+     "It is short and gives one fact."
+    ],
+    [
+     380.19,
+     "Sentence B is too long to read quickly."
+    ],
+    [
+     383.78,
+     "Look at these two sentences."
+    ],
+    [
+     385.92,
+     "Most reptiles lay eggs, and some have live young."
+    ],
+    [
+     389.67,
+     "And: Most reptiles lay eggs, but some have live young."
+    ],
+    [
+     394.35,
+     "Which joining word is better?"
+    ],
+    [
+     396.6,
+     "Pause and explain it in your own words."
+    ],
+    [
+     406.16,
+     "But is better."
+    ],
+    [
+     407.23,
+     "Having live young is different from laying eggs, so we need but."
+    ],
+    [
+     412.65,
+     "A student wrote: Crocodiles has strong jaws."
+    ],
+    [
+     416.05,
+     "Pause the video and fix it."
+    ],
+    [
+     426.69,
+     "Crocodiles is plural: they."
+    ],
+    [
+     429.37,
+     "With they, the verb has no s."
+    ],
+    [
+     431.99,
+     "Has becomes have."
+    ],
+    [
+     434.06,
+     "So the correct sentence is: Crocodiles have strong jaws."
+    ],
+    [
+     438.93,
+     "Pause the video and answer."
+    ],
+    [
+     442.29,
+     "The answer is: Reptiles are cold-blooded."
+    ],
+    [
+     445.54,
+     "Short and clear."
+    ],
+    [
+     447.36,
+     "Amphibians are cold-blooded."
+    ],
+    [
+     450.15,
+     "They live in water and on land."
+    ],
+    [
+     453.0,
+     "Most lay eggs in water, but some lay them on land."
+    ],
+    [
+     457.2,
+     "Now write three short facts for an infographic about mammals."
+    ],
+    [
+     462.37,
+     "Let's look back at today's lesson."
+    ],
+    [
+     465.1,
+     "You can now read an infographic about reptiles."
+    ],
+    [
+     469.18,
+     "You can now write short, clear facts."
+    ],
+    [
+     472.4,
+     "You can now join facts with and and but."
+    ],
+    [
+     475.83,
+     "Keep infographic sentences short: one fact each."
+    ],
+    [
+     480.2,
+     "Start with the most important fact, and use numbers."
+    ],
+    [
+     484.74,
+     "Join facts with and, and show differences with but."
+    ],
+    [
+     488.69,
+     "Now go to Practice."
+    ],
+    [
+     490.72,
+     "Well done, shining star! Now practise lesson 3.4 on Camday."
+    ]
+   ],
+   "times": {
+    "3.4-k1": 57.82,
+    "3.4-k2": 158.11,
+    "3.4-k3": 181.23,
+    "3.4-k4": 207.7,
+    "3.4-k5": 280.56,
+    "3.4-k6": 347.22,
+    "3.4-k7": 441.24
+   },
+   "chapters": [
+    [
+     7.24,
+     "Today's lesson"
+    ],
+    [
+     19.8,
+     "Why do we learn this?"
+    ],
+    [
+     28.31,
+     "Meet the reptiles"
+    ],
+    [
+     44.11,
+     "What do you notice?"
+    ],
+    [
+     55.13,
+     "Pause question"
+    ],
+    [
+     63.94,
+     "New words"
+    ],
+    [
+     82.38,
+     "More new words"
+    ],
+    [
+     100.62,
+     "Words in action"
+    ],
+    [
+     106.84,
+     "Words in action"
+    ],
+    [
+     113.74,
+     "Words in action"
+    ],
+    [
+     122.03,
+     "Words in action"
+    ],
+    [
+     128.44,
+     "Your turn to write"
+    ],
+    [
+     155.81,
+     "Pause question"
+    ],
+    [
+     163.14,
+     "What it means"
+    ],
+    [
+     178.65,
+     "Pause question"
+    ],
+    [
+     186.78,
+     "How to make it"
+    ],
+    [
+     205.06,
+     "Pause question"
+    ],
+    [
+     213.61,
+     "Worked example 1"
+    ],
+    [
+     227.34,
+     "Worked example 2"
+    ],
+    [
+     241.38,
+     "Worked example 3"
+    ],
+    [
+     261.04,
+     "Worked example 4"
+    ],
+    [
+     278.03,
+     "Pause question"
+    ],
+    [
+     284.97,
+     "Worked example 5"
+    ],
+    [
+     297.15,
+     "Worked example 6"
+    ],
+    [
+     312.88,
+     "Worked example 7"
+    ],
+    [
+     329.88,
+     "Worked example 8"
+    ],
+    [
+     344.6,
+     "Pause question"
+    ],
+    [
+     351.1,
+     "Spot the difference"
+    ],
+    [
+     383.53,
+     "Spot the difference"
+    ],
+    [
+     412.4,
+     "Fix the mistake"
+    ],
+    [
+     438.68,
+     "Pause question"
+    ],
+    [
+     447.11,
+     "Use it: amphibians"
+    ],
+    [
+     462.12,
+     "What we learned today"
+    ],
+    [
+     475.58,
+     "Key points"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "3.5": {
+   "src": "media/mv/e6/3-5.mp4?v=23257309",
+   "poster": "media/mv/e6/3-5_poster.jpg",
+   "srt": "media/mv/e6/3-5.srt",
+   "dur": 501.68,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.49,
+     "I'm Bao."
+    ],
+    [
+     3.15,
+     "Stage 6 English."
+    ],
+    [
+     4.46,
+     "Lesson 3.5: The song in the sea."
+    ],
+    [
+     7.89,
+     "In this lesson, you will learn to read a story about a lonely whale."
+    ],
+    [
+     13.4,
+     "You will also use collective nouns for groups of animals."
+    ],
+    [
+     17.95,
+     "And you will describe animals in nature."
+    ],
+    [
+     21.59,
+     "English has special words for groups of animals."
+    ],
+    [
+     25.28,
+     "Using them makes your writing about nature clear and natural."
+    ],
+    [
+     30.51,
+     "Mai's grandfather was a marine scientist with an old boat."
+    ],
+    [
+     34.95,
+     "Most nights, the hydrophone heard a pod of dolphins and a school of fish."
+    ],
+    [
+     40.64,
+     "One night, Mai heard a long, low song from a whale that was all alone."
+    ],
+    [
+     46.02,
+     "She played the song back into the sea, and heard a reply."
+    ],
+    [
+     50.82,
+     "Look at the words in bold."
+    ],
+    [
+     52.7,
+     "What do pod and school mean here?"
+    ],
+    [
+     58.65,
+     "They are words for a group of animals."
+    ],
+    [
+     61.56,
+     "We call them collective nouns."
+    ],
+    [
+     64.4,
+     "Pause the video and answer."
+    ],
+    [
+     67.75,
+     "The answer is: a long, low whale song."
+    ],
+    [
+     70.63,
+     "A whale that was all alone."
+    ],
+    [
+     73.23,
+     "Pod: a group of whales or dolphins."
+    ],
+    [
+     75.93,
+     "Migrate: to travel to another place at a certain time of year."
+    ],
+    [
+     81.25,
+     "Marine: connected with the sea."
+    ],
+    [
+     83.67,
+     "Plankton: very small plants and animals that float in the sea."
+    ],
+    [
+     89.07,
+     "Frequency: how high or low a sound is."
+    ],
+    [
+     92.01,
+     "Lonely: sad because you are alone."
+    ],
+    [
+     95.19,
+     "Hydrophone: a microphone that records sounds under water."
+    ],
+    [
+     99.69,
+     "Herd: a large group of animals such as elephants or cows."
+    ],
+    [
+     104.73,
+     "A pod of dolphins swam beside the boat."
+    ],
+    [
+     107.98,
+     "Many whales migrate to warm water in winter."
+    ],
+    [
+     111.74,
+     "Mai's grandfather was a marine scientist."
+    ],
+    [
+     115.14,
+     "Huge whales eat tiny plankton."
+    ],
+    [
+     118.0,
+     "The whale sang at a very low frequency."
+    ],
+    [
+     121.45,
+     "The whale sounded lonely in the dark sea."
+    ],
+    [
+     125.13,
+     "The hydrophone recorded the whale's song."
+    ],
+    [
+     128.01,
+     "A herd of elephants walked to the river."
+    ],
+    [
+     131.01,
+     "Your turn."
+    ],
+    [
+     131.8,
+     "Pause the video and write your own sentence with frequency."
+    ],
+    [
+     141.02,
+     "Here is one example."
+    ],
+    [
+     142.55,
+     "The whale sang at a very low frequency."
+    ],
+    [
+     146.09,
+     "Now write a question with frequency."
+    ],
+    [
+     148.82,
+     "Pause the video."
+    ],
+    [
+     154.59,
+     "For example: Can people hear every frequency?"
+    ],
+    [
+     158.74,
+     "Pause the video and answer."
+    ],
+    [
+     162.15,
+     "The answer is: hydrophone."
+    ],
+    [
+     164.21,
+     "Mai listened with the hydrophone."
+    ],
+    [
+     167.37,
+     "A collective noun is a word for a group."
+    ],
+    [
+     170.01,
+     "Different animals have different group words."
+    ],
+    [
+     173.53,
+     "In the sea: a pod of whales or dolphins, and a school of fish."
+    ],
+    [
+     178.61,
+     "On land and in the air: a herd of elephants, a flock of birds, a swarm of bees."
+    ],
+    [
+     184.85,
+     "Pause the video and answer."
+    ],
+    [
+     188.37,
+     "The answer is: a word for a group."
+    ],
+    [
+     190.8,
+     "A pod, a herd, a flock."
+    ],
+    [
+     193.0,
+     "A, then the group word, then of, then the animals."
+    ],
+    [
+     197.27,
+     "Herd: big animals on land, like elephants or cows."
+    ],
+    [
+     201.69,
+     "Flock: birds or sheep."
+    ],
+    [
+     203.99,
+     "Swarm: insects, like bees."
+    ],
+    [
+     206.58,
+     "Litter: baby animals born together, like puppies."
+    ],
+    [
+     210.85,
+     "Pause the video and answer."
+    ],
+    [
+     214.27,
+     "The answer is: of."
+    ],
+    [
+     215.59,
+     "A pod of whales."
+    ],
+    [
+     217.31,
+     "Example 1."
+    ],
+    [
+     218.11,
+     "We saw a blank of whales near the boat."
+    ],
+    [
+     221.2,
+     "Think first."
+    ],
+    [
+     226.71,
+     "We saw a pod of whales near the boat."
+    ],
+    [
+     229.46,
+     "Whales live in a pod."
+    ],
+    [
+     231.57,
+     "Example 2."
+    ],
+    [
+     232.35,
+     "A blank of bees flew out of the tree."
+    ],
+    [
+     235.22,
+     "Think first."
+    ],
+    [
+     240.7,
+     "A swarm of bees flew out of the tree."
+    ],
+    [
+     243.41,
+     "Bees fly in a swarm."
+    ],
+    [
+     245.43,
+     "Example 3."
+    ],
+    [
+     246.23,
+     "A blank of fish swam under the boat."
+    ],
+    [
+     249.08,
+     "Think first."
+    ],
+    [
+     254.59,
+     "A school of fish swam under the boat."
+    ],
+    [
+     257.35,
+     "Fish swim in a school."
+    ],
+    [
+     259.55,
+     "Here, a school is not a place to learn."
+    ],
+    [
+     262.39,
+     "It is a group of fish."
+    ],
+    [
+     264.55,
+     "Example 4."
+    ],
+    [
+     265.36,
+     "Our dog had a blank of five puppies."
+    ],
+    [
+     268.3,
+     "Think first."
+    ],
+    [
+     273.83,
+     "Our dog had a litter of five puppies."
+    ],
+    [
+     276.7,
+     "Puppies born together are a litter."
+    ],
+    [
+     279.98,
+     "Pause the video and answer."
+    ],
+    [
+     283.3,
+     "The answer is: flock."
+    ],
+    [
+     284.89,
+     "Sheep and birds, so a flock."
+    ],
+    [
+     287.55,
+     "Example 5."
+    ],
+    [
+     288.33,
+     "A blank of elephants walked to the river."
+    ],
+    [
+     291.54,
+     "Think first."
+    ],
+    [
+     297.03,
+     "A herd of elephants walked to the river."
+    ],
+    [
+     300.02,
+     "Big animals on land, like elephants, are a herd."
+    ],
+    [
+     304.16,
+     "Example 6."
+    ],
+    [
+     304.97,
+     "A blank of birds flew over the sea."
+    ],
+    [
+     307.8,
+     "Think first."
+    ],
+    [
+     313.32,
+     "A flock of birds flew over the sea."
+    ],
+    [
+     315.91,
+     "Birds fly in a flock."
+    ],
+    [
+     318.01,
+     "Example 7."
+    ],
+    [
+     318.82,
+     "The pod of dolphins blank very noisy."
+    ],
+    [
+     321.84,
+     "Use: be."
+    ],
+    [
+     322.49,
+     "Think first."
+    ],
+    [
+     328.01,
+     "The pod of dolphins was very noisy."
+    ],
+    [
+     330.61,
+     "A pod is one group, so was."
+    ],
+    [
+     333.16,
+     "Example 8."
+    ],
+    [
+     333.97,
+     "Whales blank to warm seas in winter."
+    ],
+    [
+     336.9,
+     "Use: migrate."
+    ],
+    [
+     337.96,
+     "Think first."
+    ],
+    [
+     343.48,
+     "Whales migrate to warm seas in winter."
+    ],
+    [
+     346.44,
+     "Whales is they: migrate."
+    ],
+    [
+     348.31,
+     "Migrate means travel at a certain time of year."
+    ],
+    [
+     352.51,
+     "Pause the video and answer."
+    ],
+    [
+     355.82,
+     "The answer is: herd."
+    ],
+    [
+     357.35,
+     "Big animals on land, so a herd."
+    ],
+    [
+     360.26,
+     "Look at these two sentences."
+    ],
+    [
+     362.38,
+     "A flock of birds flew over the sea."
+    ],
+    [
+     365.02,
+     "And: A swarm of bees flew over the garden."
+    ],
+    [
+     368.75,
+     "Why are the group words different?"
+    ],
+    [
+     371.14,
+     "Pause and explain it in your own words."
+    ],
+    [
+     380.43,
+     "Different animals have different group words."
+    ],
+    [
+     383.95,
+     "Birds are a flock, and bees, which are insects, are a swarm."
+    ],
+    [
+     389.19,
+     "Look at these two sentences."
+    ],
+    [
+     391.19,
+     "A pod of dolphins was near the boat."
+    ],
+    [
+     393.76,
+     "And: The dolphins were near the boat."
+    ],
+    [
+     396.95,
+     "Why is there was in A, but were in B?"
+    ],
+    [
+     399.66,
+     "Pause and explain it in your own words."
+    ],
+    [
+     409.08,
+     "In A, a pod is one group, so was."
+    ],
+    [
+     411.43,
+     "In B, there are many dolphins, so were."
+    ],
+    [
+     414.75,
+     "A student wrote: We saw a herd of fish under the boat."
+    ],
+    [
+     418.79,
+     "Pause the video and fix it."
+    ],
+    [
+     429.36,
+     "Herd is for big animals on land."
+    ],
+    [
+     432.24,
+     "Fish swim together in the sea."
+    ],
+    [
+     435.12,
+     "A group of fish is a school."
+    ],
+    [
+     437.64,
+     "So the correct sentence is: We saw a school of fish under the boat."
+    ],
+    [
+     443.21,
+     "Pause the video and answer."
+    ],
+    [
+     446.64,
+     "The answer is: a pod of dolphins."
+    ],
+    [
+     449.14,
+     "Dolphins, so a pod."
+    ],
+    [
+     451.13,
+     "From the cliff, we watched a pod of dolphins jumping."
+    ],
+    [
+     455.57,
+     "A flock of seagulls followed the fishing boats."
+    ],
+    [
+     458.96,
+     "On the way home, a herd of goats walked across the road!"
+    ],
+    [
+     463.33,
+     "Now write about a trip, and use three group words."
+    ],
+    [
+     467.61,
+     "Let's look back at today's lesson."
+    ],
+    [
+     470.22,
+     "You can now read a story about a lonely whale."
+    ],
+    [
+     474.24,
+     "You can now use collective nouns for groups of animals."
+    ],
+    [
+     478.86,
+     "You can now describe animals in nature."
+    ],
+    [
+     481.82,
+     "A collective noun is a word for a group."
+    ],
+    [
+     485.14,
+     "Write a, then the group word, then of, then the animals."
+    ],
+    [
+     489.75,
+     "A group is one thing, so we often use is or was."
+    ],
+    [
+     493.29,
+     "Now go to Practice."
+    ],
+    [
+     495.24,
+     "Well done, shining star! Now practise lesson 3.5 on Camday."
+    ]
+   ],
+   "times": {
+    "3.5-k1": 66.7,
+    "3.5-k2": 161.1,
+    "3.5-k3": 187.32,
+    "3.5-k4": 213.22,
+    "3.5-k5": 282.25,
+    "3.5-k6": 354.77,
+    "3.5-k7": 445.59
+   },
+   "chapters": [
+    [
+     7.64,
+     "Today's lesson"
+    ],
+    [
+     21.34,
+     "Why do we learn this?"
+    ],
+    [
+     30.26,
+     "The song in the sea"
+    ],
+    [
+     50.57,
+     "What do you notice?"
+    ],
+    [
+     64.15,
+     "Pause question"
+    ],
+    [
+     72.98,
+     "New words"
+    ],
+    [
+     88.82,
+     "More new words"
+    ],
+    [
+     104.48,
+     "Words in action"
+    ],
+    [
+     111.49,
+     "Words in action"
+    ],
+    [
+     117.75,
+     "Words in action"
+    ],
+    [
+     124.88,
+     "Words in action"
+    ],
+    [
+     130.76,
+     "Your turn to write"
+    ],
+    [
+     158.49,
+     "Pause question"
+    ],
+    [
+     167.12,
+     "What it means"
+    ],
+    [
+     184.6,
+     "Pause question"
+    ],
+    [
+     192.75,
+     "How to make it"
+    ],
+    [
+     210.6,
+     "Pause question"
+    ],
+    [
+     217.06,
+     "Worked example 1"
+    ],
+    [
+     231.32,
+     "Worked example 2"
+    ],
+    [
+     245.18,
+     "Worked example 3"
+    ],
+    [
+     264.3,
+     "Worked example 4"
+    ],
+    [
+     279.73,
+     "Pause question"
+    ],
+    [
+     287.3,
+     "Worked example 5"
+    ],
+    [
+     303.91,
+     "Worked example 6"
+    ],
+    [
+     317.76,
+     "Worked example 7"
+    ],
+    [
+     332.91,
+     "Worked example 8"
+    ],
+    [
+     352.26,
+     "Pause question"
+    ],
+    [
+     360.01,
+     "Spot the difference"
+    ],
+    [
+     388.94,
+     "Spot the difference"
+    ],
+    [
+     414.5,
+     "Fix the mistake"
+    ],
+    [
+     442.96,
+     "Pause question"
+    ],
+    [
+     450.88,
+     "Use it: a day at the coast"
+    ],
+    [
+     467.36,
+     "What we learned today"
+    ],
+    [
+     481.56,
+     "Key points"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "3.6": {
+   "src": "media/mv/e6/3-6.mp4?v=24235774",
+   "poster": "media/mv/e6/3-6_poster.jpg",
+   "srt": "media/mv/e6/3-6.srt",
+   "dur": 512.84,
    "captions": [
     [
      0.6,
@@ -160369,1568 +163830,725 @@
     ],
     [
      4.59,
-     "Lesson 3.2: Nature's food chains."
-    ],
-    [
-     8.19,
-     "In the Biodome's desert room, the air is hot and dry."
-    ],
-    [
-     12.13,
-     "It looks empty, but it is full of life that depends on other life."
-    ],
-    [
-     17.57,
-     "Food chain: the order in which living things eat each other."
-    ],
-    [
-     22.14,
-     "Producer: a living thing, like a plant, that makes its own food."
-    ],
-    [
-     27.56,
-     "Consumer: an animal that eats other living things."
-    ],
-    [
-     31.44,
-     "Energy: what living things need to grow and move."
-    ],
-    [
-     35.8,
-     "Herbivore: an animal that eats only plants."
-    ],
-    [
-     38.9,
-     "Carnivore: an animal that eats only meat."
-    ],
-    [
-     42.41,
-     "Decomposer: a living thing that breaks down dead plants and animals."
-    ],
-    [
-     47.71,
-     "Habitat: the natural home of a plant or animal."
-    ],
-    [
-     51.93,
-     "Quick check."
-    ],
-    [
-     52.88,
-     "Pause the video and choose."
-    ],
-    [
-     56.43,
-     "Food chain!"
-    ],
-    [
-     57.28,
-     "Food chain means the order in which living things eat each other."
-    ],
-    [
-     62.85,
-     "A food chain starts with a plant."
-    ],
-    [
-     65.54,
-     "A cactus is a producer because it makes its own food."
-    ],
-    [
-     69.92,
-     "A lizard is a consumer because it eats insects."
-    ],
-    [
-     74.16,
-     "Plants get energy from the sun."
-    ],
-    [
-     76.51,
-     "A camel is a herbivore."
-    ],
-    [
-     78.67,
-     "The fox is a carnivore that hunts at night."
-    ],
-    [
-     82.48,
-     "Worms are decomposers in the soil."
-    ],
-    [
-     85.47,
-     "The desert is the habitat of the scorpion."
-    ],
-    [
-     89.03,
-     "Your turn."
-    ],
-    [
-     89.79,
-     "Pause the video and write your own sentence with herbivore."
-    ],
-    [
-     98.78,
-     "Here is one example."
-    ],
-    [
-     100.31,
-     "A camel is a herbivore."
-    ],
-    [
-     102.61,
-     "Now write a question with herbivore."
-    ],
-    [
-     105.23,
-     "Pause the video."
-    ],
-    [
-     110.94,
-     "For example: Which herbivores live in the desert?"
-    ],
-    [
-     115.39,
-     "Every food chain starts with a producer."
-    ],
-    [
-     118.59,
-     "In the desert, the producer is often a cactus or a bush which makes its own food from sunlight."
-    ],
-    [
-     125.84,
-     "Use who for people, which or that for animals and things, where for places and whose for possession."
-    ],
-    [
-     134.11,
-     "The clause tells us exactly which one we mean."
-    ],
-    [
-     138.13,
-     "For example: A producer is a plant which makes its own food."
-    ],
-    [
-     143.23,
-     "The desert is a place where few plants grow."
-    ],
-    [
-     146.88,
-     "The scorpion is the animal whose tail has a sting."
-    ],
-    [
-     151.23,
-     "Let's try together."
-    ],
-    [
-     152.75,
-     "A herbivore is an animal blank eats only plants."
-    ],
-    [
-     160.14,
-     "Which!"
-    ],
-    [
-     160.58,
-     "A herbivore is an animal which eats only plants."
-    ],
-    [
-     164.61,
-     "And this one."
-    ],
-    [
-     165.58,
-     "The desert is a place blank it rarely rains."
-    ],
-    [
-     172.43,
-     "Where!"
-    ],
-    [
-     172.85,
-     "The desert is a place where it rarely rains."
-    ],
-    [
-     176.49,
-     "Leo writes: A scientist which studies animals is called a zoologist."
-    ],
-    [
-     181.62,
-     "Can you spot the mistake?"
-    ],
-    [
-     187.06,
-     "We need who."
-    ],
-    [
-     187.97,
-     "A scientist who studies animals is called a zoologist."
-    ],
-    [
-     192.62,
-     "Now think about A desert food chain."
-    ],
-    [
-     195.39,
-     "Pause the video and choose."
-    ],
-    [
-     198.86,
-     "Empty!"
-    ],
-    [
-     199.33,
-     "It looks empty."
-    ],
-    [
-     201.04,
-     "Let's remember."
-    ],
-    [
-     202.17,
-     "Use who for people, which or that for animals and things, where for places and whose for possession."
-    ],
-    [
-     210.29,
-     "For example: A producer is a plant which makes its own food."
-    ],
-    [
-     215.43,
-     "Well done, shining star! Now practise lesson 3.2 on Camday."
-    ]
-   ],
-   "times": {
-    "3.2-k1": 55.38,
-    "3.2-k2": 197.81
-   },
-   "chapters": [
-    [
-     7.94,
-     "A desert food chain"
-    ],
-    [
-     17.32,
-     "New words"
-    ],
-    [
-     35.55,
-     "More new words"
-    ],
-    [
-     51.67,
-     "Quick check"
-    ],
-    [
-     62.6,
-     "Words in action"
-    ],
-    [
-     69.67,
-     "Words in action"
-    ],
-    [
-     76.26,
-     "Words in action"
-    ],
-    [
-     82.23,
-     "Words in action"
-    ],
-    [
-     88.78,
-     "Your turn to write"
-    ],
-    [
-     115.14,
-     "Read along: A desert food chain"
-    ],
-    [
-     125.59,
-     "Defining relative clauses"
-    ],
-    [
-     150.98,
-     "Together"
-    ],
-    [
-     176.24,
-     "Spot the mistake"
-    ],
-    [
-     192.38,
-     "Your turn"
-    ],
-    [
-     200.79,
-     "Remember"
-    ]
-   ],
-   "up": false,
-   "burned": true
-  },
-  "3.3": {
-   "src": "media/mv/e6/3-3.mp4?v=10750263",
-   "poster": "media/mv/e6/3-3_poster.jpg",
-   "srt": "media/mv/e6/3-3.srt",
-   "dur": 216.68,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.57,
-     "I'm Bao."
-    ],
-    [
-     3.26,
-     "Stage 6 English."
-    ],
-    [
-     4.63,
-     "Lesson 3.3: Plants that eat insects."
-    ],
-    [
-     8.52,
-     "The Biodome greenhouse has two more carnivorous plants, each with a fact card."
-    ],
-    [
-     15.1,
-     "Carnivorous: eating meat or insects."
-    ],
-    [
-     17.87,
-     "Trap: something that catches an animal."
-    ],
-    [
-     21.42,
-     "Sticky: covered with something that holds on, like glue."
-    ],
-    [
-     25.83,
-     "Nectar: the sweet liquid in flowers."
-    ],
-    [
-     29.22,
-     "Lid: a cover on the top of a container."
-    ],
-    [
-     32.15,
-     "Slippery: difficult to hold or stand on because it is smooth or wet."
-    ],
-    [
-     37.82,
-     "Digest: to break down food so it can be used."
-    ],
-    [
-     41.12,
-     "Swamp: wet, soft land with a lot of water."
-    ],
-    [
-     44.76,
-     "Quick check."
-    ],
-    [
-     45.73,
-     "Pause the video and choose."
-    ],
-    [
-     49.33,
-     "Carnivorous!"
-    ],
-    [
-     50.26,
-     "Carnivorous means eating meat or insects."
-    ],
-    [
-     54.01,
-     "A sundew is a carnivorous plant."
-    ],
-    [
-     56.89,
-     "The flytrap closes its leaves to trap a fly."
-    ],
-    [
-     60.71,
-     "The leaves are covered in sticky drops."
-    ],
-    [
-     63.99,
-     "Bees drink sweet nectar from flowers."
-    ],
-    [
-     67.42,
-     "The pitcher plant has a lid like a little roof."
-    ],
-    [
-     70.68,
-     "The inside of the plant is very slippery."
-    ],
-    [
-     74.27,
-     "The plant slowly digests the insect."
-    ],
-    [
-     77.62,
-     "Many carnivorous plants grow in swamps."
-    ],
-    [
-     81.05,
-     "Your turn."
-    ],
-    [
-     81.79,
-     "Pause the video and write your own sentence with lid."
-    ],
-    [
-     90.26,
-     "Here is one example."
-    ],
-    [
-     91.63,
-     "The pitcher plant has a lid like a little roof."
-    ],
-    [
-     95.41,
-     "Now write a question with lid."
-    ],
-    [
-     97.65,
-     "Pause the video."
-    ],
-    [
-     103.39,
-     "For example: Why does the pitcher plant have a lid?"
-    ],
-    [
-     107.44,
-     "SUNDEW."
-    ],
-    [
-     108.88,
-     "Where does it grow?"
-    ],
-    [
-     110.75,
-     "In wet, sunny places."
-    ],
-    [
-     112.82,
-     "How does it trap insects?"
-    ],
-    [
-     115.2,
-     "Its leaves are covered with tiny hairs."
-    ],
-    [
-     118.57,
-     "Each hair has a drop of sticky liquid that shines like dew."
-    ],
-    [
-     123.56,
-     "An insect lands, gets stuck, and the leaf slowly curls around it."
-    ],
-    [
-     129.08,
-     "Question word plus do or does or did plus subject plus verb, or question word plus be plus subject."
-    ],
-    [
-     137.0,
-     "If the question word is the subject, there is no do."
-    ],
-    [
-     141.4,
-     "For example: Where does the pitcher plant grow?"
-    ],
-    [
-     145.41,
-     "Why do plants eat insects?"
-    ],
-    [
-     147.97,
-     "What happens to the insect?"
-    ],
-    [
-     150.38,
-     "Let's try together."
-    ],
-    [
-     151.69,
-     "Where blank the pitcher plant grow?"
-    ],
-    [
-     157.65,
-     "Does!"
-    ],
-    [
-     158.04,
-     "Where does the pitcher plant grow?"
-    ],
-    [
-     161.22,
-     "And this one."
-    ],
-    [
-     162.22,
-     "Why blank these plants need insects?"
-    ],
-    [
-     168.55,
-     "Do!"
-    ],
-    [
-     168.78,
-     "Why do these plants need insects?"
-    ],
-    [
-     171.9,
-     "Leo writes: What does happen it to the insect inside the trap?"
-    ],
-    [
-     176.27,
-     "Can you spot the mistake?"
-    ],
-    [
-     181.59,
-     "We need happens."
-    ],
-    [
-     182.84,
-     "What happens to the insect inside the trap?"
-    ],
-    [
-     186.75,
-     "Now think about The sundew and the flytrap."
-    ],
-    [
-     189.83,
-     "Pause the video and choose."
-    ],
-    [
-     193.16,
-     "In wet, sunny places!"
-    ],
-    [
-     194.75,
-     "In wet, sunny places."
-    ],
-    [
-     196.89,
-     "Let's remember."
-    ],
-    [
-     198.04,
-     "Question word plus do or does or did plus subject plus verb, or question word plus be plus subject."
-    ],
-    [
-     206.25,
-     "For example: Where does the pitcher plant grow?"
-    ],
-    [
-     210.19,
-     "Well done, shining star! Now practise lesson 3.3 on Camday."
-    ]
-   ],
-   "times": {
-    "3.3-k1": 48.28,
-    "3.3-k2": 192.11
-   },
-   "chapters": [
-    [
-     8.27,
-     "The sundew and the flytrap"
-    ],
-    [
-     14.85,
-     "New words"
-    ],
-    [
-     28.96,
-     "More new words"
-    ],
-    [
-     44.51,
-     "Quick check"
-    ],
-    [
-     53.76,
-     "Words in action"
-    ],
-    [
-     60.46,
-     "Words in action"
-    ],
-    [
-     67.17,
-     "Words in action"
-    ],
-    [
-     74.02,
-     "Words in action"
-    ],
-    [
-     80.8,
-     "Your turn to write"
-    ],
-    [
-     107.19,
-     "Read along: The sundew and the flytrap"
-    ],
-    [
-     118.32,
-     "Read along: The sundew and the flytrap"
-    ],
-    [
-     128.83,
-     "Wh- questions"
-    ],
-    [
-     150.13,
-     "Together"
-    ],
-    [
-     171.65,
-     "Spot the mistake"
-    ],
-    [
-     186.5,
-     "Your turn"
-    ],
-    [
-     196.63,
-     "Remember"
-    ]
-   ],
-   "up": false,
-   "burned": true
-  },
-  "3.4": {
-   "src": "media/mv/e6/3-4.mp4?v=9666667",
-   "poster": "media/mv/e6/3-4_poster.jpg",
-   "srt": "media/mv/e6/3-4.srt",
-   "dur": 198.56,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.59,
-     "I'm Bao."
-    ],
-    [
-     3.29,
-     "Stage 6 English."
-    ],
-    [
-     4.67,
-     "Lesson 3.4: Animal types."
-    ],
-    [
-     7.64,
-     "REPTILES, the cold-blooded survivors."
-    ],
-    [
-     11.17,
-     "Mammal: an animal that feeds its babies with milk."
-    ],
-    [
-     14.96,
-     "Reptile: an animal with dry, scaly skin that lays eggs, like a snake."
-    ],
-    [
-     20.75,
-     "Amphibian: an animal that lives in water and on land, like a frog."
-    ],
-    [
-     25.85,
-     "Invertebrate: an animal without a backbone."
-    ],
-    [
-     29.72,
-     "Scales: small hard plates that cover fish and reptiles."
-    ],
-    [
-     33.98,
-     "Cold-blooded: having a body that is as warm or cold as the air around it."
-    ],
-    [
-     40.19,
-     "Lay eggs: to produce eggs from the body."
-    ],
-    [
-     43.13,
-     "Backbone: the line of bones down the middle of the back."
-    ],
-    [
-     47.8,
-     "Quick check."
-    ],
-    [
-     48.73,
-     "Pause the video and choose."
-    ],
-    [
-     52.24,
-     "Mammal!"
-    ],
-    [
-     52.76,
-     "Mammal means an animal that feeds its babies with milk."
-    ],
-    [
-     57.41,
-     "A whale is a mammal, not a fish."
-    ],
-    [
-     60.25,
-     "A snake is a reptile with dry, scaly skin."
-    ],
-    [
-     63.65,
-     "A frog is an amphibian."
-    ],
-    [
-     65.96,
-     "A worm is an invertebrate because it has no backbone."
-    ],
-    [
-     70.38,
-     "The crocodile's back is covered in hard scales."
-    ],
-    [
-     74.49,
-     "Lizards are cold-blooded, so they lie in the sun."
-    ],
-    [
-     78.75,
-     "Turtles lay eggs in the sand."
-    ],
-    [
-     81.11,
-     "Fish, birds and mammals all have a backbone."
-    ],
-    [
-     85.01,
-     "Your turn."
-    ],
-    [
-     85.76,
-     "Pause the video and write your own sentence with scales."
-    ],
-    [
-     94.5,
-     "Here is one example."
-    ],
-    [
-     95.9,
-     "The crocodile's back is covered in hard scales."
-    ],
-    [
-     99.75,
-     "Now write a question with scales."
-    ],
-    [
-     101.99,
-     "Pause the video."
-    ],
-    [
-     107.62,
-     "For example: Which animals have scales?"
-    ],
-    [
-     111.27,
-     "Reptiles live on every continent except Antarctica."
-    ],
-    [
-     115.82,
-     "Keep sentences short."
-    ],
-    [
-     118.09,
-     "Use key words and numbers."
-    ],
-    [
-     120.55,
-     "Start with the most important fact."
-    ],
-    [
-     123.91,
-     "Join two short facts with and or but."
-    ],
-    [
-     127.24,
-     "For example: Reptiles are cold-blooded."
-    ],
-    [
-     130.89,
-     "Most reptiles lay eggs, but some have live young."
-    ],
-    [
-     135.12,
-     "There are more than 10,000 kinds."
-    ],
-    [
-     139.26,
-     "Let's try together."
-    ],
-    [
-     140.79,
-     "Reptiles blank dry, scaly skin."
-    ],
-    [
-     146.82,
-     "Have!"
-    ],
-    [
-     147.22,
-     "Reptiles have dry, scaly skin."
-    ],
-    [
-     150.14,
-     "And this one."
-    ],
-    [
-     151.16,
-     "Most amphibians blank eggs in water."
-    ],
-    [
-     157.54,
-     "Lay!"
-    ],
-    [
-     157.86,
-     "Most amphibians lay eggs in water."
-    ],
-    [
-     161.11,
-     "Leo writes: A whale is a mammal, so it lives in the sea."
-    ],
-    [
-     164.86,
-     "Can you spot the mistake?"
-    ],
-    [
-     170.09,
-     "We need but."
-    ],
-    [
-     170.95,
-     "A whale is a mammal, but it lives in the sea."
-    ],
-    [
-     174.73,
-     "Now think about Meet the reptiles."
-    ],
-    [
-     177.36,
-     "Pause the video and choose."
-    ],
-    [
-     180.85,
-     "Antarctica!"
-    ],
-    [
-     181.77,
-     "Every continent except Antarctica."
-    ],
-    [
-     185.14,
-     "Let's remember."
-    ],
-    [
-     186.3,
-     "Keep sentences short."
-    ],
-    [
-     188.47,
-     "For example: Reptiles are cold-blooded."
-    ],
-    [
-     192.16,
-     "Well done, shining star! Now practise lesson 3.4 on Camday."
-    ]
-   ],
-   "times": {
-    "3.4-k1": 51.19,
-    "3.4-k2": 179.8
-   },
-   "chapters": [
-    [
-     7.39,
-     "Meet the reptiles"
-    ],
-    [
-     10.92,
-     "New words"
-    ],
-    [
-     29.47,
-     "More new words"
-    ],
-    [
-     47.55,
-     "Quick check"
-    ],
-    [
-     57.16,
-     "Words in action"
-    ],
-    [
-     63.4,
-     "Words in action"
-    ],
-    [
-     70.13,
-     "Words in action"
-    ],
-    [
-     78.5,
-     "Words in action"
-    ],
-    [
-     84.76,
-     "Your turn to write"
-    ],
-    [
-     111.02,
-     "Read along: Meet the reptiles"
-    ],
-    [
-     115.57,
-     "Short, clear sentences for an infographic"
-    ],
-    [
-     134.87,
-     "Short, clear sentences for an infographic"
-    ],
-    [
-     139.01,
-     "Together"
-    ],
-    [
-     160.86,
-     "Spot the mistake"
-    ],
-    [
-     174.48,
-     "Your turn"
-    ],
-    [
-     184.89,
-     "Remember"
-    ]
-   ],
-   "up": false,
-   "burned": true
-  },
-  "3.5": {
-   "src": "media/mv/e6/3-5.mp4?v=11195362",
-   "poster": "media/mv/e6/3-5_poster.jpg",
-   "srt": "media/mv/e6/3-5.srt",
-   "dur": 222.0,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.47,
-     "I'm Bao."
-    ],
-    [
-     3.12,
-     "Stage 6 English."
-    ],
-    [
-     4.43,
-     "Lesson 3.5: The song in the sea."
-    ],
-    [
-     7.83,
-     "Mai's grandfather was a marine scientist, and his old boat was full of machines that listened to the sea."
-    ],
-    [
-     15.0,
-     "Mai liked one machine best: the hydrophone, a microphone that hung deep under the water."
-    ],
-    [
-     21.56,
-     "Pod: a group of whales or dolphins."
-    ],
-    [
-     24.27,
-     "Migrate: to travel to another place at a certain time of year."
-    ],
-    [
-     29.63,
-     "Marine: connected with the sea."
-    ],
-    [
-     31.96,
-     "Plankton: very small plants and animals that float in the sea."
-    ],
-    [
-     37.18,
-     "Frequency: how high or low a sound is."
-    ],
-    [
-     40.11,
-     "Lonely: sad because you are alone."
-    ],
-    [
-     43.28,
-     "Hydrophone: a microphone that records sounds under water."
-    ],
-    [
-     47.67,
-     "Herd: a large group of animals such as elephants or cows."
-    ],
-    [
-     52.61,
-     "Quick check."
-    ],
-    [
-     53.54,
-     "Pause the video and choose."
-    ],
-    [
-     57.05,
-     "Pod!"
-    ],
-    [
-     57.35,
-     "Pod means a group of whales or dolphins."
-    ],
-    [
-     60.91,
-     "A pod of dolphins swam beside the boat."
-    ],
-    [
-     64.05,
-     "Many whales migrate to warm water in winter."
-    ],
-    [
-     67.8,
-     "Mai's grandfather was a marine scientist."
-    ],
-    [
-     70.69,
-     "Huge whales eat tiny plankton."
-    ],
-    [
-     73.59,
-     "The whale sang at a very low frequency."
-    ],
-    [
-     76.75,
-     "The whale sounded lonely in the dark sea."
-    ],
-    [
-     80.03,
-     "The hydrophone recorded the whale's song."
-    ],
-    [
-     82.81,
-     "A herd of elephants walked to the river."
-    ],
-    [
-     86.35,
-     "Your turn."
-    ],
-    [
-     87.13,
-     "Pause the video and write your own sentence with frequency."
-    ],
-    [
-     96.24,
-     "Here is one example."
-    ],
-    [
-     97.76,
-     "The whale sang at a very low frequency."
-    ],
-    [
-     101.27,
-     "Now write a question with frequency."
-    ],
-    [
-     104.06,
-     "Pause the video."
-    ],
-    [
-     109.85,
-     "For example: Can people hear every frequency?"
-    ],
-    [
-     113.9,
-     "Most nights the hydrophone heard the same things: the engines of ships, the clicks of a pod of dolphins, the crackle of a school of fish."
-    ],
-    [
-     124.57,
-     "But one night in October, Mai heard something new."
-    ],
-    [
-     128.94,
-     "It was a long, low song, lower than any whale she had ever heard."
-    ],
-    [
-     134.33,
-     "A collective noun is a word for a group: a pod of whales, a herd of elephants, a flock of birds, a swarm of bees, a school of fish, a litter of puppies."
-    ],
-    [
-     145.54,
-     "For example: A pod of dolphins swam past."
-    ],
-    [
-     149.23,
-     "A flock of birds flew over the sea."
-    ],
-    [
-     152.35,
-     "Let's try together."
-    ],
-    [
-     153.71,
-     "We saw a blank of whales near the boat."
-    ],
-    [
-     160.04,
-     "Pod!"
-    ],
-    [
-     160.34,
-     "We saw a pod of whales near the boat."
-    ],
-    [
-     163.69,
-     "And this one."
-    ],
-    [
-     164.64,
-     "A blank of bees flew out of the tree."
-    ],
-    [
-     170.89,
-     "Swarm!"
-    ],
-    [
-     171.34,
-     "A swarm of bees flew out of the tree."
-    ],
-    [
-     174.68,
-     "Leo writes: A herd of fish swam under the boat."
-    ],
-    [
-     177.89,
-     "Can you spot the mistake?"
-    ],
-    [
-     183.15,
-     "We need school."
-    ],
-    [
-     184.29,
-     "A school of fish swam under the boat."
-    ],
-    [
-     187.66,
-     "Now think about The song in the sea."
-    ],
-    [
-     190.33,
-     "Pause the video and choose."
-    ],
-    [
-     193.73,
-     "A marine scientist!"
-    ],
-    [
-     195.2,
-     "Mai's grandfather was a marine scientist."
-    ],
-    [
-     198.94,
-     "Let's remember."
-    ],
-    [
-     200.04,
-     "A collective noun is a word for a group: a pod of whales, a herd of elephants, a flock of birds, a swarm of bees, a school of fish, a litter of puppies."
-    ],
-    [
-     211.76,
-     "For example: A pod of dolphins swam past."
-    ],
-    [
-     215.48,
-     "Well done, shining star! Now practise lesson 3.5 on Camday."
-    ]
-   ],
-   "times": {
-    "3.5-k1": 56.0,
-    "3.5-k2": 192.68
-   },
-   "chapters": [
-    [
-     7.58,
-     "The song in the sea"
-    ],
-    [
-     21.31,
-     "New words"
-    ],
-    [
-     36.93,
-     "More new words"
-    ],
-    [
-     52.36,
-     "Quick check"
-    ],
-    [
-     60.66,
-     "Words in action"
-    ],
-    [
-     67.55,
-     "Words in action"
-    ],
-    [
-     73.34,
-     "Words in action"
-    ],
-    [
-     79.78,
-     "Words in action"
-    ],
-    [
-     86.1,
-     "Your turn to write"
-    ],
-    [
-     113.65,
-     "Read along: The song in the sea"
-    ],
-    [
-     134.08,
-     "Collective nouns"
-    ],
-    [
-     152.1,
-     "Together"
-    ],
-    [
-     174.43,
-     "Spot the mistake"
-    ],
-    [
-     187.41,
-     "Your turn"
-    ],
-    [
-     198.69,
-     "Remember"
-    ]
-   ],
-   "up": false,
-   "burned": true
-  },
-  "3.6": {
-   "src": "media/mv/e6/3-6.mp4?v=10538037",
-   "poster": "media/mv/e6/3-6_poster.jpg",
-   "srt": "media/mv/e6/3-6.srt",
-   "dur": 210.88,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.57,
-     "I'm Bao."
-    ],
-    [
-     3.25,
-     "Stage 6 English."
-    ],
-    [
-     4.62,
      "Lesson 3.6: Biodome fact file."
     ],
     [
-     7.99,
-     "ORANGUTAN."
+     7.94,
+     "In this lesson, you will learn to read a fact file about an endangered animal."
     ],
     [
-     9.69,
+     13.72,
+     "You will also link facts with which, because and so."
+    ],
+    [
+     18.1,
+     "And you will write your own fact file."
+    ],
+    [
+     21.11,
+     "Fact files help people learn about the world, and sometimes they help us protect it."
+    ],
+    [
+     27.73,
+     "The orangutan is an ape which lives in the rainforests of Borneo and Sumatra."
+    ],
+    [
+     34.31,
+     "It eats mostly fruit, and it makes a new nest every night."
+    ],
+    [
+     39.21,
+     "It is endangered because people cut down the rainforest."
+    ],
+    [
+     43.96,
+     "Its forest is disappearing, so its population is falling."
+    ],
+    [
+     49.06,
+     "Look at the words in bold."
+    ],
+    [
+     51.01,
+     "What job does each one do?"
+    ],
+    [
+     56.5,
+     "Which adds a detail, the present simple gives facts, because gives a reason, and so gives a result."
+    ],
+    [
+     64.48,
+     "Pause the video and answer."
+    ],
+    [
+     67.95,
+     "The answer is: a new nest."
+    ],
+    [
+     69.88,
+     "It makes a new nest every night."
+    ],
+    [
+     72.81,
      "Fact file: a short document with important facts about one subject."
     ],
     [
-     15.03,
+     78.08,
      "Endangered: in danger of disappearing for ever."
     ],
     [
-     19.32,
+     82.34,
      "Protect: to keep safe from harm."
     ],
     [
-     21.76,
+     84.8,
      "Diet: the food an animal usually eats."
     ],
     [
-     25.2,
+     88.28,
      "Lifespan: how long an animal usually lives."
     ],
     [
-     28.57,
+     91.66,
      "Wildlife: animals and plants that live in nature."
     ],
     [
-     32.96,
+     96.06,
      "Conservation: protecting animals, plants and nature."
     ],
     [
-     36.83,
+     100.03,
      "Population: the number of animals of one kind living in a place."
     ],
     [
-     42.15,
-     "Quick check."
-    ],
-    [
-     43.03,
-     "Pause the video and choose."
-    ],
-    [
-     46.41,
-     "Fact file!"
-    ],
-    [
-     47.18,
-     "Fact file means a short document with important facts about one subject."
-    ],
-    [
-     53.29,
+     105.46,
      "Noor made a fact file about orangutans."
     ],
     [
-     56.62,
+     109.04,
      "Orangutans are endangered animals."
     ],
     [
-     59.5,
+     112.0,
      "Rangers protect the forest from fires."
     ],
     [
-     63.11,
+     115.26,
      "An orangutan's diet is mostly fruit."
     ],
     [
-     66.42,
+     118.56,
      "The lifespan of an orangutan is about 40 years."
     ],
     [
-     70.86,
+     122.52,
      "The island is full of amazing wildlife."
     ],
     [
-     74.29,
+     126.03,
      "Conservation helps rare animals to survive."
     ],
     [
-     78.01,
+     129.97,
      "The orangutan population is getting smaller."
     ],
     [
-     82.11,
+     133.48,
      "Your turn."
     ],
     [
-     82.89,
+     134.22,
      "Pause the video and write your own sentence with lifespan."
     ],
     [
-     91.99,
+     143.06,
      "Here is one example."
     ],
     [
-     93.59,
+     144.66,
      "The lifespan of an orangutan is about 40 years."
     ],
     [
-     97.89,
+     148.98,
      "Now write a question with lifespan."
     ],
     [
-     100.67,
+     151.72,
      "Pause the video."
     ],
     [
-     106.49,
+     157.53,
      "For example: What is the lifespan of a dog?"
     ],
     [
-     110.21,
-     "Habitat: rainforests on the islands of Borneo and Sumatra, in Asia."
+     161.26,
+     "Pause the video and answer."
     ],
     [
-     115.93,
-     "Use the present simple for facts, a relative clause to add detail, and because or so to explain."
+     164.63,
+     "The answer is: endangered."
     ],
     [
-     123.35,
-     "For example: The orangutan is an ape which lives in rainforests."
+     166.7,
+     "Orangutans are endangered."
     ],
     [
-     128.94,
-     "It is endangered because people cut down the trees."
+     169.32,
+     "A fact file gives clear facts about one subject."
     ],
     [
-     133.21,
-     "Let's try together."
+     173.04,
+     "We link the facts so the reader understands why."
     ],
     [
-     134.64,
+     177.31,
+     "Use the present simple for facts, and a relative clause to add a detail."
+    ],
+    [
+     183.33,
+     "Use because for a reason, and so for a result."
+    ],
+    [
+     187.06,
+     "Pause the video and answer."
+    ],
+    [
+     190.52,
+     "The answer is: the present simple."
+    ],
+    [
+     193.13,
+     "It eats fruit."
+    ],
+    [
+     194.75,
+     "Use headings: habitat, diet and lifespan."
+    ],
+    [
+     198.41,
+     "Write the facts in the present simple."
+    ],
+    [
+     201.09,
+     "Add a detail with which, who, where or whose."
+    ],
+    [
+     204.91,
+     "Explain with because."
+    ],
+    [
+     206.72,
+     "Show a result with so."
+    ],
+    [
+     208.97,
+     "Pause the video and answer."
+    ],
+    [
+     212.48,
+     "The answer is: so."
+    ],
+    [
+     213.9,
+     "So means result."
+    ],
+    [
+     215.71,
+     "Example 1."
+    ],
+    [
+     216.52,
      "The orangutan is an ape blank lives in rainforests."
     ],
     [
-     142.03,
-     "Which!"
+     220.65,
+     "Think first."
     ],
     [
-     142.49,
+     226.18,
      "The orangutan is an ape which lives in rainforests."
     ],
     [
-     146.94,
-     "And this one."
+     230.15,
+     "An ape is an animal: which."
     ],
     [
-     147.95,
+     232.8,
+     "Example 2."
+    ],
+    [
+     233.59,
      "It is endangered blank people cut down its forest."
     ],
     [
-     155.38,
-     "Because!"
+     237.54,
+     "Think first."
     ],
     [
-     156.01,
+     243.04,
      "It is endangered because people cut down its forest."
     ],
     [
-     160.67,
-     "Leo writes: Borneo is the island which most orangutans live."
+     247.15,
+     "Because gives the reason."
     ],
     [
-     165.29,
-     "Can you spot the mistake?"
+     249.67,
+     "Example 3."
     ],
     [
-     170.76,
-     "We need where."
+     250.51,
+     "Borneo is the island blank most orangutans live."
     ],
     [
-     171.86,
+     254.53,
+     "Think first."
+    ],
+    [
+     260.09,
      "Borneo is the island where most orangutans live."
     ],
     [
-     176.15,
-     "Now think about The orangutan fact file."
+     263.72,
+     "An island is a place: where."
     ],
     [
-     179.25,
-     "Pause the video and choose."
+     266.39,
+     "Example 4."
     ],
     [
-     182.75,
-     "In rainforests on Borneo and Sumatra!"
+     267.22,
+     "Orangutans blank mostly fruit."
     ],
     [
-     185.6,
-     "Rainforests on the islands of Borneo and Sumatra."
+     269.72,
+     "Use: eat."
     ],
     [
-     189.92,
-     "Let's remember."
+     270.47,
+     "Think first."
     ],
     [
-     191.06,
-     "Use the present simple for facts, a relative clause to add detail, and because or so to explain."
+     276.02,
+     "Orangutans eat mostly fruit."
     ],
     [
-     198.89,
-     "For example: The orangutan is an ape which lives in rainforests."
+     278.26,
+     "Orangutans is they: eat."
     ],
     [
-     204.38,
+     280.74,
+     "Pause the video and answer."
+    ],
+    [
+     284.21,
+     "The answer is: because."
+    ],
+    [
+     286.02,
+     "A reason, so because."
+    ],
+    [
+     288.21,
+     "Example 5."
+    ],
+    [
+     289.03,
+     "The forest is disappearing, blank there are fewer orangutans."
+    ],
+    [
+     294.01,
+     "Think first."
+    ],
+    [
+     299.54,
+     "The forest is disappearing, so there are fewer orangutans."
+    ],
+    [
+     303.99,
+     "So gives the result."
+    ],
+    [
+     306.08,
+     "Because would make the result sound like the reason."
+    ],
+    [
+     309.09,
+     "Example 6."
+    ],
+    [
+     309.92,
+     "An orangutan blank a new nest every night."
+    ],
+    [
+     313.37,
+     "Use: make."
+    ],
+    [
+     314.2,
+     "Think first."
+    ],
+    [
+     319.74,
+     "An orangutan makes a new nest every night."
+    ],
+    [
+     322.91,
+     "An orangutan is it: makes."
+    ],
+    [
+     325.42,
+     "Example 7."
+    ],
+    [
+     326.24,
+     "Rangers are people blank protect wildlife."
+    ],
+    [
+     329.69,
+     "Think first."
+    ],
+    [
+     335.22,
+     "Rangers are people who protect wildlife."
+    ],
+    [
+     338.39,
+     "Rangers are people: who."
+    ],
+    [
+     340.84,
+     "Example 8."
+    ],
+    [
+     341.59,
+     "Its blank is about forty years in the wild."
+    ],
+    [
+     344.82,
+     "Think first."
+    ],
+    [
+     350.26,
+     "Its lifespan is about forty years in the wild."
+    ],
+    [
+     353.84,
+     "Lifespan means how long it usually lives."
+    ],
+    [
+     357.57,
+     "Pause the video and answer."
+    ],
+    [
+     360.97,
+     "The answer is: who."
+    ],
+    [
+     362.39,
+     "People, so who."
+    ],
+    [
+     364.06,
+     "Look at these two sentences."
+    ],
+    [
+     366.22,
+     "It is endangered because people cut down the forest."
+    ],
+    [
+     370.25,
+     "And: People cut down the forest, so it is endangered."
+    ],
+    [
+     374.9,
+     "Do these sentences mean the same?"
+    ],
+    [
+     377.4,
+     "Pause and explain it in your own words."
+    ],
+    [
+     386.9,
+     "Yes."
+    ],
+    [
+     387.22,
+     "Because comes before the reason."
+    ],
+    [
+     389.76,
+     "So comes before the result."
+    ],
+    [
+     391.9,
+     "The facts are the same."
+    ],
+    [
+     394.28,
+     "Look at these two sentences."
+    ],
+    [
+     396.5,
+     "Diet: mostly fruit."
+    ],
+    [
+     398.01,
+     "And: Orangutans eat mostly fruit."
+    ],
+    [
+     401.18,
+     "Why is sentence A so short?"
+    ],
+    [
+     403.15,
+     "Pause and explain it in your own words."
+    ],
+    [
+     412.55,
+     "Sentence A is under a heading in a fact file, so it only needs key words."
+    ],
+    [
+     418.14,
+     "Sentence B is a full sentence for a paragraph."
+    ],
+    [
+     422.22,
+     "A student wrote: It is endangered so people cut down the forest."
+    ],
+    [
+     426.83,
+     "Pause the video and fix it."
+    ],
+    [
+     437.33,
+     "Ask: what is the reason?"
+    ],
+    [
+     439.72,
+     "People cutting down the forest is the reason."
+    ],
+    [
+     443.74,
+     "A reason needs because."
+    ],
+    [
+     445.88,
+     "So the correct sentence is: It is endangered because people cut down the forest."
+    ],
+    [
+     452.36,
+     "Pause the video and answer."
+    ],
+    [
+     455.88,
+     "The answer is: The orangutan is an ape which lives in trees."
+    ],
+    [
+     460.45,
+     "An animal, so which."
+    ],
+    [
+     462.52,
+     "Animal: the red panda."
+    ],
+    [
+     464.77,
+     "Habitat: mountain forests where bamboo grows."
+    ],
+    [
+     468.89,
+     "It is endangered because its forests are getting smaller, so we need to protect them."
+    ],
+    [
+     475.75,
+     "Now write a fact file about an animal you love."
+    ],
+    [
+     479.8,
+     "Let's look back at today's lesson."
+    ],
+    [
+     482.38,
+     "You can now read a fact file about an endangered animal."
+    ],
+    [
+     487.14,
+     "You can now link facts with which, because and so."
+    ],
+    [
+     491.43,
+     "You can now write your own fact file."
+    ],
+    [
+     494.36,
+     "A fact file uses headings and the present simple."
+    ],
+    [
+     498.55,
+     "Add details with which, who and where."
+    ],
+    [
+     501.98,
+     "Explain with because and so."
+    ],
+    [
+     504.2,
+     "Now go to Practice."
+    ],
+    [
+     506.25,
      "Well done, shining star! Now practise lesson 3.6 on Camday."
     ]
    ],
    "times": {
-    "3.6-k1": 45.36,
-    "3.6-k2": 181.7
+    "3.6-k1": 66.9,
+    "3.6-k2": 163.58,
+    "3.6-k3": 189.47,
+    "3.6-k4": 211.43,
+    "3.6-k5": 283.16,
+    "3.6-k6": 359.92,
+    "3.6-k7": 454.83
    },
    "chapters": [
     [
-     7.74,
+     7.69,
+     "Today's lesson"
+    ],
+    [
+     20.86,
+     "Why do we learn this?"
+    ],
+    [
+     27.48,
      "The orangutan fact file"
     ],
     [
-     9.44,
+     48.81,
+     "What do you notice?"
+    ],
+    [
+     64.23,
+     "Pause question"
+    ],
+    [
+     72.56,
      "New words"
     ],
     [
-     24.95,
+     88.03,
      "More new words"
     ],
     [
-     41.9,
-     "Quick check"
-    ],
-    [
-     53.04,
+     105.21,
      "Words in action"
     ],
     [
-     59.25,
+     111.75,
      "Words in action"
     ],
     [
-     66.17,
+     118.31,
      "Words in action"
     ],
     [
-     74.04,
+     125.78,
      "Words in action"
     ],
     [
-     81.86,
+     133.23,
      "Your turn to write"
     ],
     [
-     109.96,
-     "Read along: The orangutan fact file"
+     161.01,
+     "Pause question"
     ],
     [
-     115.68,
-     "Linking facts in a fact file"
+     169.07,
+     "What it means"
     ],
     [
-     132.96,
-     "Together"
+     186.81,
+     "Pause question"
     ],
     [
-     160.42,
-     "Spot the mistake"
+     194.5,
+     "How to make it"
     ],
     [
-     175.9,
-     "Your turn"
+     208.72,
+     "Pause question"
     ],
     [
-     189.67,
-     "Remember"
+     215.46,
+     "Worked example 1"
+    ],
+    [
+     232.55,
+     "Worked example 2"
+    ],
+    [
+     249.42,
+     "Worked example 3"
+    ],
+    [
+     266.14,
+     "Worked example 4"
+    ],
+    [
+     280.49,
+     "Pause question"
+    ],
+    [
+     287.96,
+     "Worked example 5"
+    ],
+    [
+     308.84,
+     "Worked example 6"
+    ],
+    [
+     325.17,
+     "Worked example 7"
+    ],
+    [
+     340.59,
+     "Worked example 8"
+    ],
+    [
+     357.32,
+     "Pause question"
+    ],
+    [
+     363.81,
+     "Spot the difference"
+    ],
+    [
+     394.03,
+     "Spot the difference"
+    ],
+    [
+     421.97,
+     "Fix the mistake"
+    ],
+    [
+     452.11,
+     "Pause question"
+    ],
+    [
+     462.27,
+     "Use it: my fact file"
+    ],
+    [
+     479.55,
+     "What we learned today"
+    ],
+    [
+     494.11,
+     "Key points"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "4.1": {

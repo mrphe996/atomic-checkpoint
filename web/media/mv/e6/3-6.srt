@@ -1,223 +1,583 @@
 1
-00:00:00,600 --> 00:00:02,520
+00:00:00,600 --> 00:00:02,500
 You are a shining star!
 
 2
-00:00:02,570 --> 00:00:03,200
+00:00:02,550 --> 00:00:03,180
 I'm Bao.
 
 3
-00:00:03,250 --> 00:00:04,570
+00:00:03,230 --> 00:00:04,540
 Stage 6 English.
 
 4
-00:00:04,620 --> 00:00:07,940
+00:00:04,590 --> 00:00:07,890
 Lesson 3.6: Biodome fact file.
 
 5
-00:00:07,990 --> 00:00:09,640
-ORANGUTAN.
+00:00:07,940 --> 00:00:13,670
+In this lesson, you will learn to read a fact file about an endangered animal.
 
 6
-00:00:09,690 --> 00:00:14,980
-Fact file: a short document with important facts about one subject.
+00:00:13,720 --> 00:00:18,050
+You will also link facts with which, because and so.
 
 7
-00:00:15,030 --> 00:00:19,270
-Endangered: in danger of disappearing for ever.
+00:00:18,100 --> 00:00:21,060
+And you will write your own fact file.
 
 8
-00:00:19,320 --> 00:00:21,710
-Protect: to keep safe from harm.
+00:00:21,110 --> 00:00:27,680
+Fact files help people learn about the world, and sometimes they help us protect it.
 
 9
-00:00:21,760 --> 00:00:25,150
-Diet: the food an animal usually eats.
+00:00:27,730 --> 00:00:34,260
+The orangutan is an ape which lives in the rainforests of Borneo and Sumatra.
 
 10
-00:00:25,200 --> 00:00:28,520
-Lifespan: how long an animal usually lives.
+00:00:34,310 --> 00:00:39,160
+It eats mostly fruit, and it makes a new nest every night.
 
 11
-00:00:28,570 --> 00:00:32,910
-Wildlife: animals and plants that live in nature.
+00:00:39,210 --> 00:00:43,910
+It is endangered because people cut down the rainforest.
 
 12
-00:00:32,960 --> 00:00:36,780
-Conservation: protecting animals, plants and nature.
+00:00:43,960 --> 00:00:49,010
+Its forest is disappearing, so its population is falling.
 
 13
-00:00:36,830 --> 00:00:42,100
-Population: the number of animals of one kind living in a place.
+00:00:49,060 --> 00:00:50,960
+Look at the words in bold.
 
 14
-00:00:42,150 --> 00:00:42,980
-Quick check.
+00:00:51,010 --> 00:00:56,450
+What job does each one do?
 
 15
-00:00:43,030 --> 00:00:46,360
-Pause the video and choose.
+00:00:56,500 --> 00:01:04,430
+Which adds a detail, the present simple gives facts, because gives a reason, and so gives a result.
 
 16
-00:00:46,410 --> 00:00:47,130
-Fact file!
+00:01:04,480 --> 00:01:07,900
+Pause the video and answer.
 
 17
-00:00:47,180 --> 00:00:53,240
-Fact file means a short document with important facts about one subject.
+00:01:07,950 --> 00:01:09,830
+The answer is: a new nest.
 
 18
-00:00:53,290 --> 00:00:56,570
-Noor made a fact file about orangutans.
+00:01:09,880 --> 00:01:12,760
+It makes a new nest every night.
 
 19
-00:00:56,620 --> 00:00:59,450
-Orangutans are endangered animals.
+00:01:12,810 --> 00:01:18,030
+Fact file: a short document with important facts about one subject.
 
 20
-00:00:59,500 --> 00:01:03,060
-Rangers protect the forest from fires.
+00:01:18,080 --> 00:01:22,290
+Endangered: in danger of disappearing for ever.
 
 21
-00:01:03,110 --> 00:01:06,370
-An orangutan's diet is mostly fruit.
+00:01:22,340 --> 00:01:24,750
+Protect: to keep safe from harm.
 
 22
-00:01:06,420 --> 00:01:10,810
-The lifespan of an orangutan is about 40 years.
+00:01:24,800 --> 00:01:28,230
+Diet: the food an animal usually eats.
 
 23
-00:01:10,860 --> 00:01:14,240
-The island is full of amazing wildlife.
+00:01:28,280 --> 00:01:31,610
+Lifespan: how long an animal usually lives.
 
 24
-00:01:14,290 --> 00:01:17,960
-Conservation helps rare animals to survive.
+00:01:31,660 --> 00:01:36,010
+Wildlife: animals and plants that live in nature.
 
 25
-00:01:18,010 --> 00:01:22,060
-The orangutan population is getting smaller.
+00:01:36,060 --> 00:01:39,980
+Conservation: protecting animals, plants and nature.
 
 26
-00:01:22,110 --> 00:01:22,840
-Your turn.
+00:01:40,030 --> 00:01:45,410
+Population: the number of animals of one kind living in a place.
 
 27
-00:01:22,890 --> 00:01:31,940
-Pause the video and write your own sentence with lifespan.
+00:01:45,460 --> 00:01:48,990
+Noor made a fact file about orangutans.
 
 28
-00:01:31,990 --> 00:01:33,540
-Here is one example.
+00:01:49,040 --> 00:01:51,950
+Orangutans are endangered animals.
 
 29
-00:01:33,590 --> 00:01:37,840
-The lifespan of an orangutan is about 40 years.
+00:01:52,000 --> 00:01:55,210
+Rangers protect the forest from fires.
 
 30
-00:01:37,890 --> 00:01:40,620
-Now write a question with lifespan.
+00:01:55,260 --> 00:01:58,510
+An orangutan's diet is mostly fruit.
 
 31
-00:01:40,670 --> 00:01:46,440
-Pause the video.
+00:01:58,560 --> 00:02:02,470
+The lifespan of an orangutan is about 40 years.
 
 32
-00:01:46,490 --> 00:01:50,160
-For example: What is the lifespan of a dog?
+00:02:02,520 --> 00:02:05,980
+The island is full of amazing wildlife.
 
 33
-00:01:50,210 --> 00:01:55,880
-Habitat: rainforests on the islands of Borneo and Sumatra, in Asia.
+00:02:06,030 --> 00:02:09,920
+Conservation helps rare animals to survive.
 
 34
-00:01:55,930 --> 00:02:03,300
-Use the present simple for facts, a relative clause to add detail, and because or so to explain.
+00:02:09,970 --> 00:02:13,430
+The orangutan population is getting smaller.
 
 35
-00:02:03,350 --> 00:02:08,890
-For example: The orangutan is an ape which lives in rainforests.
+00:02:13,480 --> 00:02:14,170
+Your turn.
 
 36
-00:02:08,940 --> 00:02:13,160
-It is endangered because people cut down the trees.
+00:02:14,220 --> 00:02:23,010
+Pause the video and write your own sentence with lifespan.
 
 37
-00:02:13,210 --> 00:02:14,590
-Let's try together.
+00:02:23,060 --> 00:02:24,610
+Here is one example.
 
 38
-00:02:14,640 --> 00:02:21,980
-The orangutan is an ape blank lives in rainforests.
+00:02:24,660 --> 00:02:28,930
+The lifespan of an orangutan is about 40 years.
 
 39
-00:02:22,030 --> 00:02:22,440
-Which!
+00:02:28,980 --> 00:02:31,670
+Now write a question with lifespan.
 
 40
-00:02:22,490 --> 00:02:26,890
-The orangutan is an ape which lives in rainforests.
+00:02:31,720 --> 00:02:37,480
+Pause the video.
 
 41
-00:02:26,940 --> 00:02:27,900
-And this one.
+00:02:37,530 --> 00:02:41,210
+For example: What is the lifespan of a dog?
 
 42
-00:02:27,950 --> 00:02:35,330
-It is endangered blank people cut down its forest.
+00:02:41,260 --> 00:02:44,580
+Pause the video and answer.
 
 43
-00:02:35,380 --> 00:02:35,960
-Because!
+00:02:44,630 --> 00:02:46,650
+The answer is: endangered.
 
 44
-00:02:36,010 --> 00:02:40,620
-It is endangered because people cut down its forest.
+00:02:46,700 --> 00:02:49,270
+Orangutans are endangered.
 
 45
-00:02:40,670 --> 00:02:45,240
-Leo writes: Borneo is the island which most orangutans live.
+00:02:49,320 --> 00:02:52,990
+A fact file gives clear facts about one subject.
 
 46
-00:02:45,290 --> 00:02:50,710
-Can you spot the mistake?
+00:02:53,040 --> 00:02:57,260
+We link the facts so the reader understands why.
 
 47
-00:02:50,760 --> 00:02:51,810
-We need where.
+00:02:57,310 --> 00:03:03,280
+Use the present simple for facts, and a relative clause to add a detail.
 
 48
-00:02:51,860 --> 00:02:56,100
-Borneo is the island where most orangutans live.
+00:03:03,330 --> 00:03:07,010
+Use because for a reason, and so for a result.
 
 49
-00:02:56,150 --> 00:02:59,200
-Now think about The orangutan fact file.
+00:03:07,060 --> 00:03:10,470
+Pause the video and answer.
 
 50
-00:02:59,250 --> 00:03:02,700
-Pause the video and choose.
+00:03:10,520 --> 00:03:13,080
+The answer is: the present simple.
 
 51
-00:03:02,750 --> 00:03:05,550
-In rainforests on Borneo and Sumatra!
+00:03:13,130 --> 00:03:14,700
+It eats fruit.
 
 52
-00:03:05,600 --> 00:03:09,870
-Rainforests on the islands of Borneo and Sumatra.
+00:03:14,750 --> 00:03:18,360
+Use headings: habitat, diet and lifespan.
 
 53
-00:03:09,920 --> 00:03:11,010
-Let's remember.
+00:03:18,410 --> 00:03:21,040
+Write the facts in the present simple.
 
 54
-00:03:11,060 --> 00:03:18,840
-Use the present simple for facts, a relative clause to add detail, and because or so to explain.
+00:03:21,090 --> 00:03:24,860
+Add a detail with which, who, where or whose.
 
 55
-00:03:18,890 --> 00:03:24,330
-For example: The orangutan is an ape which lives in rainforests.
+00:03:24,910 --> 00:03:26,670
+Explain with because.
 
 56
-00:03:24,380 --> 00:03:30,830
+00:03:26,720 --> 00:03:28,920
+Show a result with so.
+
+57
+00:03:28,970 --> 00:03:32,430
+Pause the video and answer.
+
+58
+00:03:32,480 --> 00:03:33,850
+The answer is: so.
+
+59
+00:03:33,900 --> 00:03:35,660
+So means result.
+
+60
+00:03:35,710 --> 00:03:36,470
+Example 1.
+
+61
+00:03:36,520 --> 00:03:40,600
+The orangutan is an ape blank lives in rainforests.
+
+62
+00:03:40,650 --> 00:03:46,130
+Think first.
+
+63
+00:03:46,180 --> 00:03:50,100
+The orangutan is an ape which lives in rainforests.
+
+64
+00:03:50,150 --> 00:03:52,750
+An ape is an animal: which.
+
+65
+00:03:52,800 --> 00:03:53,540
+Example 2.
+
+66
+00:03:53,590 --> 00:03:57,490
+It is endangered blank people cut down its forest.
+
+67
+00:03:57,540 --> 00:04:02,990
+Think first.
+
+68
+00:04:03,040 --> 00:04:07,100
+It is endangered because people cut down its forest.
+
+69
+00:04:07,150 --> 00:04:09,620
+Because gives the reason.
+
+70
+00:04:09,670 --> 00:04:10,460
+Example 3.
+
+71
+00:04:10,510 --> 00:04:14,480
+Borneo is the island blank most orangutans live.
+
+72
+00:04:14,530 --> 00:04:20,040
+Think first.
+
+73
+00:04:20,090 --> 00:04:23,670
+Borneo is the island where most orangutans live.
+
+74
+00:04:23,720 --> 00:04:26,340
+An island is a place: where.
+
+75
+00:04:26,390 --> 00:04:27,170
+Example 4.
+
+76
+00:04:27,220 --> 00:04:29,670
+Orangutans blank mostly fruit.
+
+77
+00:04:29,720 --> 00:04:30,420
+Use: eat.
+
+78
+00:04:30,470 --> 00:04:35,970
+Think first.
+
+79
+00:04:36,020 --> 00:04:38,210
+Orangutans eat mostly fruit.
+
+80
+00:04:38,260 --> 00:04:40,690
+Orangutans is they: eat.
+
+81
+00:04:40,740 --> 00:04:44,160
+Pause the video and answer.
+
+82
+00:04:44,210 --> 00:04:45,970
+The answer is: because.
+
+83
+00:04:46,020 --> 00:04:48,160
+A reason, so because.
+
+84
+00:04:48,210 --> 00:04:48,980
+Example 5.
+
+85
+00:04:49,030 --> 00:04:53,960
+The forest is disappearing, blank there are fewer orangutans.
+
+86
+00:04:54,010 --> 00:04:59,490
+Think first.
+
+87
+00:04:59,540 --> 00:05:03,940
+The forest is disappearing, so there are fewer orangutans.
+
+88
+00:05:03,990 --> 00:05:06,030
+So gives the result.
+
+89
+00:05:06,080 --> 00:05:09,040
+Because would make the result sound like the reason.
+
+90
+00:05:09,090 --> 00:05:09,870
+Example 6.
+
+91
+00:05:09,920 --> 00:05:13,320
+An orangutan blank a new nest every night.
+
+92
+00:05:13,370 --> 00:05:14,150
+Use: make.
+
+93
+00:05:14,200 --> 00:05:19,690
+Think first.
+
+94
+00:05:19,740 --> 00:05:22,860
+An orangutan makes a new nest every night.
+
+95
+00:05:22,910 --> 00:05:25,370
+An orangutan is it: makes.
+
+96
+00:05:25,420 --> 00:05:26,190
+Example 7.
+
+97
+00:05:26,240 --> 00:05:29,640
+Rangers are people blank protect wildlife.
+
+98
+00:05:29,690 --> 00:05:35,170
+Think first.
+
+99
+00:05:35,220 --> 00:05:38,340
+Rangers are people who protect wildlife.
+
+100
+00:05:38,390 --> 00:05:40,790
+Rangers are people: who.
+
+101
+00:05:40,840 --> 00:05:41,540
+Example 8.
+
+102
+00:05:41,590 --> 00:05:44,770
+Its blank is about forty years in the wild.
+
+103
+00:05:44,820 --> 00:05:50,210
+Think first.
+
+104
+00:05:50,260 --> 00:05:53,790
+Its lifespan is about forty years in the wild.
+
+105
+00:05:53,840 --> 00:05:57,520
+Lifespan means how long it usually lives.
+
+106
+00:05:57,570 --> 00:06:00,920
+Pause the video and answer.
+
+107
+00:06:00,970 --> 00:06:02,340
+The answer is: who.
+
+108
+00:06:02,390 --> 00:06:04,010
+People, so who.
+
+109
+00:06:04,060 --> 00:06:06,170
+Look at these two sentences.
+
+110
+00:06:06,220 --> 00:06:10,200
+It is endangered because people cut down the forest.
+
+111
+00:06:10,250 --> 00:06:14,850
+And: People cut down the forest, so it is endangered.
+
+112
+00:06:14,900 --> 00:06:17,350
+Do these sentences mean the same?
+
+113
+00:06:17,400 --> 00:06:26,850
+Pause and explain it in your own words.
+
+114
+00:06:26,900 --> 00:06:27,170
+Yes.
+
+115
+00:06:27,220 --> 00:06:29,710
+Because comes before the reason.
+
+116
+00:06:29,760 --> 00:06:31,850
+So comes before the result.
+
+117
+00:06:31,900 --> 00:06:34,230
+The facts are the same.
+
+118
+00:06:34,280 --> 00:06:36,450
+Look at these two sentences.
+
+119
+00:06:36,500 --> 00:06:37,960
+Diet: mostly fruit.
+
+120
+00:06:38,010 --> 00:06:41,130
+And: Orangutans eat mostly fruit.
+
+121
+00:06:41,180 --> 00:06:43,100
+Why is sentence A so short?
+
+122
+00:06:43,150 --> 00:06:52,500
+Pause and explain it in your own words.
+
+123
+00:06:52,550 --> 00:06:58,090
+Sentence A is under a heading in a fact file, so it only needs key words.
+
+124
+00:06:58,140 --> 00:07:02,170
+Sentence B is a full sentence for a paragraph.
+
+125
+00:07:02,220 --> 00:07:06,780
+A student wrote: It is endangered so people cut down the forest.
+
+126
+00:07:06,830 --> 00:07:17,280
+Pause the video and fix it.
+
+127
+00:07:17,330 --> 00:07:19,670
+Ask: what is the reason?
+
+128
+00:07:19,720 --> 00:07:23,690
+People cutting down the forest is the reason.
+
+129
+00:07:23,740 --> 00:07:25,830
+A reason needs because.
+
+130
+00:07:25,880 --> 00:07:32,310
+So the correct sentence is: It is endangered because people cut down the forest.
+
+131
+00:07:32,360 --> 00:07:35,830
+Pause the video and answer.
+
+132
+00:07:35,880 --> 00:07:40,400
+The answer is: The orangutan is an ape which lives in trees.
+
+133
+00:07:40,450 --> 00:07:42,470
+An animal, so which.
+
+134
+00:07:42,520 --> 00:07:44,720
+Animal: the red panda.
+
+135
+00:07:44,770 --> 00:07:48,840
+Habitat: mountain forests where bamboo grows.
+
+136
+00:07:48,890 --> 00:07:55,700
+It is endangered because its forests are getting smaller, so we need to protect them.
+
+137
+00:07:55,750 --> 00:07:59,750
+Now write a fact file about an animal you love.
+
+138
+00:07:59,800 --> 00:08:02,330
+Let's look back at today's lesson.
+
+139
+00:08:02,380 --> 00:08:07,090
+You can now read a fact file about an endangered animal.
+
+140
+00:08:07,140 --> 00:08:11,380
+You can now link facts with which, because and so.
+
+141
+00:08:11,430 --> 00:08:14,310
+You can now write your own fact file.
+
+142
+00:08:14,360 --> 00:08:18,500
+A fact file uses headings and the present simple.
+
+143
+00:08:18,550 --> 00:08:21,930
+Add details with which, who and where.
+
+144
+00:08:21,980 --> 00:08:24,150
+Explain with because and so.
+
+145
+00:08:24,200 --> 00:08:26,200
+Now go to Practice.
+
+146
+00:08:26,250 --> 00:08:32,790
 Well done, shining star! Now practise lesson 3.6 on Camday.

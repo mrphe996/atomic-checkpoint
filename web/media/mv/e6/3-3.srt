@@ -1,255 +1,607 @@
 1
-00:00:00,600 --> 00:00:02,520
+00:00:00,600 --> 00:00:02,510
 You are a shining star!
 
 2
-00:00:02,570 --> 00:00:03,210
+00:00:02,560 --> 00:00:03,200
 I'm Bao.
 
 3
-00:00:03,260 --> 00:00:04,580
+00:00:03,250 --> 00:00:04,560
 Stage 6 English.
 
 4
-00:00:04,630 --> 00:00:08,470
+00:00:04,610 --> 00:00:08,440
 Lesson 3.3: Plants that eat insects.
 
 5
-00:00:08,520 --> 00:00:15,050
-The Biodome greenhouse has two more carnivorous plants, each with a fact card.
+00:00:08,490 --> 00:00:13,680
+In this lesson, you will learn to read fact cards about carnivorous plants.
 
 6
-00:00:15,100 --> 00:00:17,820
-Carnivorous: eating meat or insects.
+00:00:13,730 --> 00:00:17,810
+You will also ask wh- questions with do and does.
 
 7
-00:00:17,870 --> 00:00:21,370
-Trap: something that catches an animal.
+00:00:17,860 --> 00:00:23,310
+And you will ask questions when the question word is the subject.
 
 8
-00:00:21,420 --> 00:00:25,780
-Sticky: covered with something that holds on, like glue.
+00:00:23,360 --> 00:00:26,520
+Scientists learn by asking good questions.
 
 9
-00:00:25,830 --> 00:00:29,170
-Nectar: the sweet liquid in flowers.
+00:00:26,570 --> 00:00:31,440
+Wh- questions help you find out the information you need.
 
 10
-00:00:29,220 --> 00:00:32,100
-Lid: a cover on the top of a container.
+00:00:31,490 --> 00:00:33,470
+Where does the sundew grow?
 
 11
-00:00:32,150 --> 00:00:37,770
-Slippery: difficult to hold or stand on because it is smooth or wet.
+00:00:33,520 --> 00:00:35,610
+In wet, sunny places.
 
 12
-00:00:37,820 --> 00:00:41,070
-Digest: to break down food so it can be used.
-
-13
-00:00:41,120 --> 00:00:44,710
-Swamp: wet, soft land with a lot of water.
-
-14
-00:00:44,760 --> 00:00:45,680
-Quick check.
-
-15
-00:00:45,730 --> 00:00:49,280
-Pause the video and choose.
-
-16
-00:00:49,330 --> 00:00:50,210
-Carnivorous!
-
-17
-00:00:50,260 --> 00:00:53,960
-Carnivorous means eating meat or insects.
-
-18
-00:00:54,010 --> 00:00:56,840
-A sundew is a carnivorous plant.
-
-19
-00:00:56,890 --> 00:01:00,660
-The flytrap closes its leaves to trap a fly.
-
-20
-00:01:00,710 --> 00:01:03,940
-The leaves are covered in sticky drops.
-
-21
-00:01:03,990 --> 00:01:07,370
-Bees drink sweet nectar from flowers.
-
-22
-00:01:07,420 --> 00:01:10,630
-The pitcher plant has a lid like a little roof.
-
-23
-00:01:10,680 --> 00:01:14,220
-The inside of the plant is very slippery.
-
-24
-00:01:14,270 --> 00:01:17,570
-The plant slowly digests the insect.
-
-25
-00:01:17,620 --> 00:01:21,000
-Many carnivorous plants grow in swamps.
-
-26
-00:01:21,050 --> 00:01:21,740
-Your turn.
-
-27
-00:01:21,790 --> 00:01:30,210
-Pause the video and write your own sentence with lid.
-
-28
-00:01:30,260 --> 00:01:31,580
-Here is one example.
-
-29
-00:01:31,630 --> 00:01:35,360
-The pitcher plant has a lid like a little roof.
-
-30
-00:01:35,410 --> 00:01:37,600
-Now write a question with lid.
-
-31
-00:01:37,650 --> 00:01:43,340
-Pause the video.
-
-32
-00:01:43,390 --> 00:01:47,390
-For example: Why does the pitcher plant have a lid?
-
-33
-00:01:47,440 --> 00:01:48,830
-SUNDEW.
-
-34
-00:01:48,880 --> 00:01:50,700
-Where does it grow?
-
-35
-00:01:50,750 --> 00:01:52,770
-In wet, sunny places.
-
-36
-00:01:52,820 --> 00:01:55,150
+00:00:35,660 --> 00:00:37,510
 How does it trap insects?
 
-37
-00:01:55,200 --> 00:01:58,520
-Its leaves are covered with tiny hairs.
+13
+00:00:37,560 --> 00:00:40,260
+Its leaves have sticky hairs.
 
-38
-00:01:58,570 --> 00:02:03,510
-Each hair has a drop of sticky liquid that shines like dew.
+14
+00:00:40,310 --> 00:00:42,960
+Why does the flytrap need two touches?
 
-39
-00:02:03,560 --> 00:02:09,030
-An insect lands, gets stuck, and the leaf slowly curls around it.
+15
+00:00:43,010 --> 00:00:45,930
+So it doesn't close on a raindrop.
 
-40
-00:02:09,080 --> 00:02:16,950
-Question word plus do or does or did plus subject plus verb, or question word plus be plus subject.
-
-41
-00:02:17,000 --> 00:02:21,350
-If the question word is the subject, there is no do.
-
-42
-00:02:21,400 --> 00:02:25,360
-For example: Where does the pitcher plant grow?
-
-43
-00:02:25,410 --> 00:02:27,920
-Why do plants eat insects?
-
-44
-00:02:27,970 --> 00:02:30,330
+16
+00:00:45,980 --> 00:00:47,920
 What happens to the insect?
 
+17
+00:00:47,970 --> 00:00:50,380
+The leaf closes around it.
+
+18
+00:00:50,430 --> 00:00:51,900
+Look at the questions.
+
+19
+00:00:51,950 --> 00:00:57,880
+What comes after the question word?
+
+20
+00:00:57,930 --> 00:01:01,400
+Usually does, then the subject, then the verb.
+
+21
+00:01:01,450 --> 00:01:04,160
+But what happens has no does.
+
+22
+00:01:04,210 --> 00:01:07,530
+Pause the video and answer.
+
+23
+00:01:07,580 --> 00:01:11,170
+The answer is: with sticky hairs on its leaves.
+
+24
+00:01:11,220 --> 00:01:13,970
+Its leaves have sticky hairs.
+
+25
+00:01:14,020 --> 00:01:16,630
+Carnivorous: eating meat or insects.
+
+26
+00:01:16,680 --> 00:01:20,060
+Trap: something that catches an animal.
+
+27
+00:01:20,110 --> 00:01:24,140
+Sticky: covered with something that holds on, like glue.
+
+28
+00:01:24,190 --> 00:01:27,320
+Nectar: the sweet liquid in flowers.
+
+29
+00:01:27,370 --> 00:01:30,250
+Lid: a cover on the top of a container.
+
+30
+00:01:30,300 --> 00:01:35,930
+Slippery: difficult to hold or stand on because it is smooth or wet.
+
+31
+00:01:35,980 --> 00:01:39,250
+Digest: to break down food so it can be used.
+
+32
+00:01:39,300 --> 00:01:42,910
+Swamp: wet, soft land with a lot of water.
+
+33
+00:01:42,960 --> 00:01:45,680
+A sundew is a carnivorous plant.
+
+34
+00:01:45,730 --> 00:01:49,580
+The flytrap closes its leaves to trap a fly.
+
+35
+00:01:49,630 --> 00:01:53,040
+The leaves are covered in sticky drops.
+
+36
+00:01:53,090 --> 00:01:56,460
+Bees drink sweet nectar from flowers.
+
+37
+00:01:56,510 --> 00:02:00,510
+The pitcher plant has a lid like a little roof.
+
+38
+00:02:00,560 --> 00:02:03,770
+The inside of the plant is very slippery.
+
+39
+00:02:03,820 --> 00:02:07,210
+The plant slowly digests the insect.
+
+40
+00:02:07,260 --> 00:02:10,710
+Many carnivorous plants grow in swamps.
+
+41
+00:02:10,760 --> 00:02:11,480
+Your turn.
+
+42
+00:02:11,530 --> 00:02:20,130
+Pause the video and write your own sentence with lid.
+
+43
+00:02:20,180 --> 00:02:21,520
+Here is one example.
+
+44
+00:02:21,570 --> 00:02:25,330
+The pitcher plant has a lid like a little roof.
+
 45
-00:02:30,380 --> 00:02:31,640
-Let's try together.
+00:02:25,380 --> 00:02:27,650
+Now write a question with lid.
 
 46
-00:02:31,690 --> 00:02:37,600
-Where blank the pitcher plant grow?
+00:02:27,700 --> 00:02:33,440
+Pause the video.
 
 47
-00:02:37,650 --> 00:02:37,990
-Does!
+00:02:33,490 --> 00:02:37,900
+For example: Why does the pitcher plant have a lid?
 
 48
-00:02:38,040 --> 00:02:41,170
-Where does the pitcher plant grow?
+00:02:37,950 --> 00:02:41,350
+Pause the video and answer.
 
 49
-00:02:41,220 --> 00:02:42,170
-And this one.
+00:02:41,400 --> 00:02:43,470
+The answer is: carnivorous.
 
 50
-00:02:42,220 --> 00:02:48,500
-Why blank these plants need insects?
+00:02:43,520 --> 00:02:46,770
+The flytrap is a carnivorous plant.
 
 51
-00:02:48,550 --> 00:02:48,730
-Do!
+00:02:46,820 --> 00:02:53,220
+We use wh- questions to ask for information: where, how, why, what, when and who.
 
 52
-00:02:48,780 --> 00:02:51,850
-Why do these plants need insects?
+00:02:53,270 --> 00:03:00,170
+Most questions: question word, then do, does or did, then the subject, then the verb.
 
 53
-00:02:51,900 --> 00:02:56,220
-Leo writes: What does happen it to the insect inside the trap?
+00:03:00,220 --> 00:03:04,580
+If the question word is the subject, there is no do.
 
 54
-00:02:56,270 --> 00:03:01,540
-Can you spot the mistake?
+00:03:04,630 --> 00:03:07,640
+Pause the video and answer.
 
 55
-00:03:01,590 --> 00:03:02,790
-We need happens.
+00:03:07,690 --> 00:03:09,740
+The answer is: information.
 
 56
-00:03:02,840 --> 00:03:06,700
-What happens to the insect inside the trap?
+00:03:09,790 --> 00:03:12,000
+Where, how, why, what.
 
 57
-00:03:06,750 --> 00:03:09,780
-Now think about The sundew and the flytrap.
+00:03:12,050 --> 00:03:17,650
+Question word, then does, then he, she or it, then the verb with no s.
 
 58
-00:03:09,830 --> 00:03:13,110
-Pause the video and choose.
+00:03:17,700 --> 00:03:21,610
+Question word, then do, then I, you, we or they.
 
 59
-00:03:13,160 --> 00:03:14,700
-In wet, sunny places!
+00:03:21,660 --> 00:03:23,690
+For the past, use did.
 
 60
-00:03:14,750 --> 00:03:16,840
-In wet, sunny places.
+00:03:23,740 --> 00:03:25,980
+With be, there is no do.
 
 61
-00:03:16,890 --> 00:03:17,990
-Let's remember.
+00:03:26,030 --> 00:03:31,380
+When what or who is the subject, there is no do, and the verb has s.
 
 62
-00:03:18,040 --> 00:03:26,200
-Question word plus do or does or did plus subject plus verb, or question word plus be plus subject.
+00:03:31,430 --> 00:03:34,750
+Pause the video and answer.
 
 63
-00:03:26,250 --> 00:03:30,140
-For example: Where does the pitcher plant grow?
+00:03:34,800 --> 00:03:36,520
+The answer is: has no s.
 
 64
-00:03:30,190 --> 00:03:36,630
+00:03:36,570 --> 00:03:38,470
+Where does it grow?
+
+65
+00:03:38,520 --> 00:03:39,270
+Example 1.
+
+66
+00:03:39,320 --> 00:03:42,030
+Where blank the pitcher plant grow?
+
+67
+00:03:42,080 --> 00:03:47,530
+Think first.
+
+68
+00:03:47,580 --> 00:03:50,030
+Where does the pitcher plant grow?
+
+69
+00:03:50,080 --> 00:03:52,420
+The plant is it, so does.
+
+70
+00:03:52,470 --> 00:03:53,230
+Example 2.
+
+71
+00:03:53,280 --> 00:03:56,150
+Why blank these plants need insects?
+
+72
+00:03:56,200 --> 00:04:01,670
+Think first.
+
+73
+00:04:01,720 --> 00:04:04,190
+Why do these plants need insects?
+
+74
+00:04:04,240 --> 00:04:06,870
+These plants is they, so do.
+
+75
+00:04:06,920 --> 00:04:07,660
+Example 3.
+
+76
+00:04:07,710 --> 00:04:10,870
+What blank to the insect inside the trap?
+
+77
+00:04:10,920 --> 00:04:16,360
+Think first.
+
+78
+00:04:16,410 --> 00:04:19,410
+What happens to the insect inside the trap?
+
+79
+00:04:19,460 --> 00:04:24,070
+What is the subject here, so there is no do: what happens.
+
+80
+00:04:24,120 --> 00:04:29,590
+What does happen sounds strange here, because what is the subject.
+
+81
+00:04:29,640 --> 00:04:30,360
+Example 4.
+
+82
+00:04:30,410 --> 00:04:32,960
+How blank the plant catch insects?
+
+83
+00:04:33,010 --> 00:04:38,420
+Think first.
+
+84
+00:04:38,470 --> 00:04:40,830
+How does the plant catch insects?
+
+85
+00:04:40,880 --> 00:04:42,980
+The plant is it: does.
+
+86
+00:04:43,030 --> 00:04:46,370
+Pause the video and answer.
+
+87
+00:04:46,420 --> 00:04:47,760
+The answer is: does.
+
+88
+00:04:47,810 --> 00:04:50,330
+The sundew means it, so does.
+
+89
+00:04:50,380 --> 00:04:51,120
+Example 5.
+
+90
+00:04:51,170 --> 00:04:53,260
+When did the flytrap blank?
+
+91
+00:04:53,310 --> 00:04:54,130
+Use: close.
+
+92
+00:04:54,180 --> 00:04:59,630
+Think first.
+
+93
+00:04:59,680 --> 00:05:01,620
+When did the flytrap close?
+
+94
+00:05:01,670 --> 00:05:04,460
+After did, the verb has no e d.
+
+95
+00:05:04,510 --> 00:05:07,690
+When did it closed is a common mistake.
+
+96
+00:05:07,740 --> 00:05:08,550
+Example 6.
+
+97
+00:05:08,600 --> 00:05:10,430
+Where blank the swamp?
+
+98
+00:05:10,480 --> 00:05:16,010
+Think first.
+
+99
+00:05:16,060 --> 00:05:17,400
+Where is the swamp?
+
+100
+00:05:17,450 --> 00:05:19,920
+With be, we don't use does.
+
+101
+00:05:19,970 --> 00:05:20,750
+Example 7.
+
+102
+00:05:20,800 --> 00:05:23,180
+Who blank carnivorous plants?
+
+103
+00:05:23,230 --> 00:05:24,090
+Use: study.
+
+104
+00:05:24,140 --> 00:05:29,650
+Think first.
+
+105
+00:05:29,700 --> 00:05:32,010
+Who studies carnivorous plants?
+
+106
+00:05:32,060 --> 00:05:36,450
+Who is the subject, so there is no do: who studies.
+
+107
+00:05:36,500 --> 00:05:37,270
+Example 8.
+
+108
+00:05:37,320 --> 00:05:40,450
+Why does the flytrap blank two touches?
+
+109
+00:05:40,500 --> 00:05:41,270
+Use: need.
+
+110
+00:05:41,320 --> 00:05:46,800
+Think first.
+
+111
+00:05:46,850 --> 00:05:49,620
+Why does the flytrap need two touches?
+
+112
+00:05:49,670 --> 00:05:52,390
+After does, the verb has no s.
+
+113
+00:05:52,440 --> 00:05:55,530
+Pause the video and answer.
+
+114
+00:05:55,580 --> 00:05:57,270
+The answer is: happens.
+
+115
+00:05:57,320 --> 00:06:00,240
+What is the subject, so no does.
+
+116
+00:06:00,290 --> 00:06:02,400
+Look at these two sentences.
+
+117
+00:06:02,450 --> 00:06:04,180
+Who does the plant eat?
+
+118
+00:06:04,230 --> 00:06:06,580
+And: Who eats the plant?
+
+119
+00:06:06,630 --> 00:06:08,320
+What is the difference?
+
+120
+00:06:08,370 --> 00:06:17,820
+Pause and explain it in your own words.
+
+121
+00:06:17,870 --> 00:06:22,350
+In A, the plant does the eating, and we ask about what it eats.
+
+122
+00:06:22,400 --> 00:06:26,060
+In B, who is the eater, so there is no does.
+
+123
+00:06:26,110 --> 00:06:28,190
+Look at these two sentences.
+
+124
+00:06:28,240 --> 00:06:29,870
+Does the flytrap move?
+
+125
+00:06:29,920 --> 00:06:32,780
+And: How does the flytrap move?
+
+126
+00:06:32,830 --> 00:06:35,510
+Which question needs a longer answer?
+
+127
+00:06:35,560 --> 00:06:44,930
+Pause and explain it in your own words.
+
+128
+00:06:44,980 --> 00:06:45,780
+Question B.
+
+129
+00:06:45,830 --> 00:06:49,300
+A yes or no question can be answered with yes.
+
+130
+00:06:49,350 --> 00:06:52,600
+A wh- question asks for information.
+
+131
+00:06:52,650 --> 00:06:56,140
+A student wrote: Where does the flytrap grows?
+
+132
+00:06:56,190 --> 00:07:06,760
+Pause the video and fix it.
+
+133
+00:07:06,810 --> 00:07:08,420
+Find does.
+
+134
+00:07:08,470 --> 00:07:10,650
+Does already has the s.
+
+135
+00:07:10,700 --> 00:07:13,600
+So the main verb has no s: grow.
+
+136
+00:07:13,650 --> 00:07:18,470
+So the correct sentence is: Where does the flytrap grow?
+
+137
+00:07:18,520 --> 00:07:22,010
+Pause the video and answer.
+
+138
+00:07:22,060 --> 00:07:25,190
+The answer is: Where does the sundew grow?
+
+139
+00:07:25,240 --> 00:07:27,630
+Does plus verb with no s.
+
+140
+00:07:27,680 --> 00:07:29,890
+What do pitcher plants eat?
+
+141
+00:07:29,940 --> 00:07:32,780
+Why does the sundew shine in the sun?
+
+142
+00:07:32,830 --> 00:07:36,750
+How long does the flytrap take to digest a fly?
+
+143
+00:07:36,800 --> 00:07:41,810
+Now write three questions about an amazing plant or animal.
+
+144
+00:07:41,860 --> 00:07:44,810
+Let's look back at today's lesson.
+
+145
+00:07:44,860 --> 00:07:49,400
+You can now read fact cards about carnivorous plants.
+
+146
+00:07:49,450 --> 00:07:53,360
+You can now ask wh- questions with do and does.
+
+147
+00:07:53,410 --> 00:07:58,880
+You can now ask questions when the question word is the subject.
+
+148
+00:07:58,930 --> 00:08:05,770
+Most wh- questions: question word, then do or does, then the subject, then the verb.
+
+149
+00:08:05,820 --> 00:08:09,960
+After do, does or did, the verb has no s and no e d.
+
+150
+00:08:10,010 --> 00:08:13,490
+When what or who is the subject, there is no do.
+
+151
+00:08:13,540 --> 00:08:15,440
+Now go to Practice.
+
+152
+00:08:15,490 --> 00:08:21,950
 Well done, shining star! Now practise lesson 3.3 on Camday.
