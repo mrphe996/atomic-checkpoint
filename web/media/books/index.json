@@ -5646,5 +5646,43 @@
     33
    ]
   }
+ },
+ "e6u07": {
+  "title": "Camday English Stage 6 · Unit 7: Nature's Power",
+  "pages": 33,
+  "dir": "media/books/e6u07/",
+  "ext": "webp",
+  "pdf": "media/books/e6u07.pdf?v=c3ae4ebb43",
+  "v": "c3ae4ebb43",
+  "secs": {
+   "7.1": [
+    2,
+    6
+   ],
+   "7.2": [
+    7,
+    11
+   ],
+   "7.3": [
+    12,
+    16
+   ],
+   "7.4": [
+    17,
+    21
+   ],
+   "7.5": [
+    22,
+    26
+   ],
+   "7.6": [
+    27,
+    31
+   ],
+   "answers": [
+    32,
+    33
+   ]
+  }
  }
 }

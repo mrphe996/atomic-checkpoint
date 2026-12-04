@@ -1,243 +1,607 @@
 1
-00:00:00,600 --> 00:00:02,520
+00:00:00,600 --> 00:00:02,480
 You are a shining star!
 
 2
-00:00:02,570 --> 00:00:03,200
+00:00:02,530 --> 00:00:03,160
 I'm Bao.
 
 3
-00:00:03,250 --> 00:00:04,570
+00:00:03,210 --> 00:00:04,500
 Stage 6 English.
 
 4
-00:00:04,620 --> 00:00:08,370
+00:00:04,550 --> 00:00:08,250
 Lesson 7.1: The power of volcanoes.
 
 5
-00:00:08,420 --> 00:00:13,910
-About 800 million people in the world live near an active volcano.
+00:00:08,300 --> 00:00:12,540
+In this lesson, you will learn to read an article about volcanoes.
 
 6
-00:00:13,960 --> 00:00:15,880
-Why do they stay?
+00:00:12,590 --> 00:00:17,870
+You will also use the past continuous and the past simple together.
 
 7
-00:00:15,930 --> 00:00:21,170
-Volcano: a mountain with a hole at the top where hot rock can come out.
+00:00:17,920 --> 00:00:21,520
+And you will join actions with when and while.
 
 8
-00:00:21,220 --> 00:00:25,530
-Erupt: when a volcano throws out lava, ash and gas.
+00:00:21,570 --> 00:00:26,980
+When we tell stories about the past, some actions were long and some were sudden.
 
 9
-00:00:25,580 --> 00:00:28,300
-Lava: hot liquid rock from a volcano.
+00:00:27,030 --> 00:00:30,160
+Two tenses help us show the difference.
 
 10
-00:00:28,350 --> 00:00:32,300
-Ash: the grey powder from a volcano or a fire.
+00:00:30,210 --> 00:00:34,230
+Last year, a film crew was working on a volcano.
 
 11
-00:00:32,350 --> 00:00:35,880
-Crater: the large hole at the top of a volcano.
+00:00:34,280 --> 00:00:38,920
+We were filming the crater when the ground started to shake.
 
 12
-00:00:35,930 --> 00:00:38,940
-Fertile: good for growing plants.
+00:00:38,970 --> 00:00:42,560
+While we were running to the car, ash began to fall.
 
 13
-00:00:38,990 --> 00:00:40,960
-Rumble: a long, low sound.
+00:00:42,610 --> 00:00:46,640
+A scientist was waiting for us at the bottom of the mountain.
 
 14
-00:00:41,010 --> 00:00:45,620
-Evacuate: to move people away from a dangerous place.
+00:00:46,690 --> 00:00:48,560
+Look at the verbs in bold.
 
 15
-00:00:45,670 --> 00:00:46,510
-Quick check.
+00:00:48,610 --> 00:00:55,510
+Which actions were long, and which were short?
 
 16
-00:00:46,560 --> 00:00:49,900
-Pause the video and choose.
+00:00:55,560 --> 00:00:57,610
+Were filming is a long action.
 
 17
-00:00:49,950 --> 00:00:50,520
-Volcano!
+00:00:57,660 --> 00:01:02,340
+Started is a short action that happened in the middle of it.
 
 18
-00:00:50,570 --> 00:00:56,920
-Volcano means a mountain with a hole at the top where hot rock can come out.
+00:01:02,390 --> 00:01:05,350
+Pause the video and answer.
 
 19
-00:00:56,970 --> 00:00:59,710
-The volcano is still active.
+00:01:05,400 --> 00:01:07,920
+The answer is: filming the crater.
 
 20
-00:00:59,760 --> 00:01:03,120
-The volcano erupted in the middle of the night.
+00:01:07,970 --> 00:01:11,720
+We were filming the crater when it erupted.
 
 21
-00:01:03,170 --> 00:01:05,770
-Red lava flowed down the mountain.
+00:01:11,770 --> 00:01:16,980
+Volcano: a mountain with a hole at the top where hot rock can come out.
 
 22
-00:01:05,820 --> 00:01:08,160
-Grey ash covered the cars.
+00:01:17,030 --> 00:01:21,310
+Erupt: when a volcano throws out lava, ash and gas.
 
 23
-00:01:08,210 --> 00:01:10,500
-Smoke came out of the crater.
+00:01:21,360 --> 00:01:24,090
+Lava: hot liquid rock from a volcano.
 
 24
-00:01:10,550 --> 00:01:14,080
-The soil near the volcano is very fertile.
+00:01:24,140 --> 00:01:28,100
+Ash: the grey powder from a volcano or a fire.
 
 25
-00:01:14,130 --> 00:01:17,260
-We heard a low rumble under the ground.
+00:01:28,150 --> 00:01:31,620
+Crater: the large hole at the top of a volcano.
 
 26
-00:01:17,310 --> 00:01:20,110
-People had to evacuate the village.
+00:01:31,670 --> 00:01:34,630
+Fertile: good for growing plants.
 
 27
-00:01:20,160 --> 00:01:20,900
-Your turn.
+00:01:34,680 --> 00:01:36,610
+Rumble: a long, low sound.
 
 28
-00:01:20,950 --> 00:01:29,860
-Pause the video and write your own sentence with crater.
+00:01:36,660 --> 00:01:41,200
+Evacuate: to move people away from a dangerous place.
 
 29
-00:01:29,910 --> 00:01:31,340
-Here is one example.
+00:01:41,250 --> 00:01:43,750
+The volcano is still active.
 
 30
-00:01:31,390 --> 00:01:34,030
-Smoke came out of the crater.
+00:01:43,800 --> 00:01:46,810
+The volcano erupted in the middle of the night.
 
 31
-00:01:34,080 --> 00:01:36,630
-Now write a question with crater.
+00:01:46,860 --> 00:01:49,570
+Red lava flowed down the mountain.
 
 32
-00:01:36,680 --> 00:01:42,440
-Pause the video.
+00:01:49,620 --> 00:01:51,940
+Grey ash covered the cars.
 
 33
-00:01:42,490 --> 00:01:45,820
-For example: How deep is the crater?
+00:01:51,990 --> 00:01:54,740
+Smoke came out of the crater.
 
 34
-00:01:45,870 --> 00:01:48,320
-The main reason is the soil.
+00:01:54,790 --> 00:01:58,400
+The soil near the volcano is very fertile.
 
 35
-00:01:48,370 --> 00:01:53,930
-When ash from an eruption breaks down, it adds minerals to the ground.
+00:01:58,450 --> 00:02:01,440
+We heard a low rumble under the ground.
 
 36
-00:01:53,980 --> 00:02:00,720
-Farms near volcanoes often grow more coffee, rice and fruit than farms far away.
+00:02:01,490 --> 00:02:04,370
+People had to evacuate the village.
 
 37
-00:02:00,770 --> 00:02:07,240
-Use the past continuous (was or were plus -ing) for a longer action in the past.
+00:02:04,420 --> 00:02:05,140
+Your turn.
 
 38
-00:02:07,290 --> 00:02:13,200
-Use the past simple for a short action that happened in the middle of it.
+00:02:05,190 --> 00:02:14,000
+Pause the video and write your own sentence with crater.
 
 39
-00:02:13,250 --> 00:02:15,870
-Join them with when or while.
+00:02:14,050 --> 00:02:15,460
+Here is one example.
 
 40
-00:02:15,920 --> 00:02:20,560
-For example: We were filming when the volcano erupted.
+00:02:15,510 --> 00:02:18,120
+Smoke came out of the crater.
 
 41
-00:02:20,610 --> 00:02:24,460
-While we were walking, the ground started to shake.
+00:02:18,170 --> 00:02:20,530
+Now write a question with crater.
 
 42
-00:02:24,510 --> 00:02:25,940
-Let's try together.
+00:02:20,580 --> 00:02:26,250
+Pause the video.
 
 43
-00:02:25,990 --> 00:02:32,760
-We blank filming when the volcano erupted.
+00:02:26,300 --> 00:02:29,550
+For example: How deep is the crater?
 
 44
-00:02:32,810 --> 00:02:33,160
-Were!
+00:02:29,600 --> 00:02:33,020
+Pause the video and answer.
 
 45
-00:02:33,210 --> 00:02:37,000
-We were filming when the volcano erupted.
+00:02:33,070 --> 00:02:34,920
+The answer is: evacuate.
 
 46
-00:02:37,050 --> 00:02:37,980
-And this one.
+00:02:34,970 --> 00:02:38,720
+Scientists tell people to evacuate early.
 
 47
-00:02:38,030 --> 00:02:45,410
-The ground started to shake while I blank my camera.
+00:02:38,770 --> 00:02:43,170
+We use the past continuous for a longer action in the past.
 
 48
-00:02:45,460 --> 00:02:46,390
-Was checking!
+00:02:43,220 --> 00:02:49,450
+We use the past simple for a short action that happened in the middle of it.
 
 49
-00:02:46,440 --> 00:02:51,350
-The ground started to shake while I was checking my camera.
+00:02:49,500 --> 00:02:53,870
+The long action: was or were, then a verb with i n g.
 
 50
-00:02:51,400 --> 00:02:55,490
-Leo writes: She was sleeping when the alarm was ringing.
+00:02:53,920 --> 00:02:56,510
+The short action: the past simple.
 
 51
-00:02:55,540 --> 00:03:00,890
-Can you spot the mistake?
+00:02:56,560 --> 00:02:59,310
+Join them with when or while.
 
 52
-00:03:00,940 --> 00:03:01,880
-We need rang.
+00:02:59,360 --> 00:03:02,790
+Pause the video and answer.
 
 53
-00:03:01,930 --> 00:03:05,250
-She was sleeping when the alarm rang.
+00:03:02,840 --> 00:03:06,690
+The answer is: a longer action in the past.
 
 54
-00:03:05,300 --> 00:03:08,880
-Now think about Why do people live near volcanoes.
+00:03:06,740 --> 00:03:08,870
+Was or were − ing.
 
 55
-00:03:08,930 --> 00:03:12,240
-Pause the video and choose.
+00:03:08,920 --> 00:03:11,420
+I, he, she, it: was, then i n g.
 
 56
-00:03:12,290 --> 00:03:14,160
-About 800 million!
+00:03:11,470 --> 00:03:13,990
+You, we, they: were, then i n g.
 
 57
-00:03:14,210 --> 00:03:17,380
-About 800 million people.
+00:03:14,040 --> 00:03:17,880
+Long action, then when, then a short action.
 
 58
-00:03:17,430 --> 00:03:18,440
-Let's remember.
+00:03:17,930 --> 00:03:20,550
+While, then the long action.
 
 59
-00:03:18,490 --> 00:03:24,670
-Use the past continuous (was or were plus -ing) for a longer action in the past.
+00:03:20,600 --> 00:03:23,950
+Negative: wasn't or weren't, then i n g.
 
 60
-00:03:24,720 --> 00:03:29,400
-For example: We were filming when the volcano erupted.
+00:03:24,000 --> 00:03:27,270
+Pause the video and answer.
 
 61
-00:03:29,450 --> 00:03:35,870
+00:03:27,320 --> 00:03:29,700
+The answer is: the past simple.
+
+62
+00:03:29,750 --> 00:03:31,820
+The volcano erupted.
+
+63
+00:03:31,870 --> 00:03:32,620
+Example 1.
+
+64
+00:03:32,670 --> 00:03:35,980
+We blank filming when the volcano erupted.
+
+65
+00:03:36,030 --> 00:03:41,490
+Think first.
+
+66
+00:03:41,540 --> 00:03:44,530
+We were filming when the volcano erupted.
+
+67
+00:03:44,580 --> 00:03:46,640
+We: were, then i n g.
+
+68
+00:03:46,690 --> 00:03:47,430
+Example 2.
+
+69
+00:03:47,480 --> 00:03:51,520
+The ground started to shake while I blank my camera.
+
+70
+00:03:51,570 --> 00:03:52,390
+Use: check.
+
+71
+00:03:52,440 --> 00:03:57,880
+Think first.
+
+72
+00:03:57,930 --> 00:04:02,340
+The ground started to shake while I was checking my camera.
+
+73
+00:04:02,390 --> 00:04:03,780
+I: was, then i n g.
+
+74
+00:04:03,830 --> 00:04:06,520
+Checking was the long action.
+
+75
+00:04:06,570 --> 00:04:07,290
+Example 3.
+
+76
+00:04:07,340 --> 00:04:10,240
+She was sleeping when the alarm blank.
+
+77
+00:04:10,290 --> 00:04:11,010
+Use: ring.
+
+78
+00:04:11,060 --> 00:04:16,490
+Think first.
+
+79
+00:04:16,540 --> 00:04:19,330
+She was sleeping when the alarm rang.
+
+80
+00:04:19,380 --> 00:04:24,250
+The alarm was short and sudden, so the past simple: rang.
+
+81
+00:04:24,300 --> 00:04:28,250
+Was ringing would make the alarm the long action.
+
+82
+00:04:28,300 --> 00:04:29,030
+Example 4.
+
+83
+00:04:29,080 --> 00:04:32,670
+Blank we were climbing, we heard a loud rumble.
+
+84
+00:04:32,720 --> 00:04:38,150
+Think first.
+
+85
+00:04:38,200 --> 00:04:41,600
+While we were climbing, we heard a loud rumble.
+
+86
+00:04:41,650 --> 00:04:44,210
+While, then the long action.
+
+87
+00:04:44,260 --> 00:04:47,670
+Pause the video and answer.
+
+88
+00:04:47,720 --> 00:04:49,220
+The answer is: were.
+
+89
+00:04:49,270 --> 00:04:50,700
+We, so were.
+
+90
+00:04:50,750 --> 00:04:51,510
+Example 5.
+
+91
+00:04:51,560 --> 00:04:54,700
+They blank TV when the lights went out.
+
+92
+00:04:54,750 --> 00:04:55,600
+Use: watch.
+
+93
+00:04:55,650 --> 00:05:01,130
+Think first.
+
+94
+00:05:01,180 --> 00:05:04,630
+They were watching TV when the lights went out.
+
+95
+00:05:04,680 --> 00:05:06,900
+They: were, then i n g.
+
+96
+00:05:06,950 --> 00:05:07,720
+Example 6.
+
+97
+00:05:07,770 --> 00:05:10,490
+I was cooking when my phone blank.
+
+98
+00:05:10,540 --> 00:05:11,310
+Use: ring.
+
+99
+00:05:11,360 --> 00:05:16,830
+Think first.
+
+100
+00:05:16,880 --> 00:05:19,310
+I was cooking when my phone rang.
+
+101
+00:05:19,360 --> 00:05:22,250
+A short action: the past simple.
+
+102
+00:05:22,300 --> 00:05:23,180
+Example 7.
+
+103
+00:05:23,230 --> 00:05:26,790
+He blank when the teacher explained it.
+
+104
+00:05:26,840 --> 00:05:28,270
+Use: not listen.
+
+105
+00:05:28,320 --> 00:05:33,930
+Think first.
+
+106
+00:05:33,980 --> 00:05:37,690
+He wasn't listening when the teacher explained it.
+
+107
+00:05:37,740 --> 00:05:40,420
+Negative: wasn't, then i n g.
+
+108
+00:05:40,470 --> 00:05:41,230
+Example 8.
+
+109
+00:05:41,280 --> 00:05:45,690
+When the volcano erupted, people had to blank the town.
+
+110
+00:05:45,740 --> 00:05:51,220
+Think first.
+
+111
+00:05:51,270 --> 00:05:55,480
+When the volcano erupted, people had to evacuate the town.
+
+112
+00:05:55,530 --> 00:05:59,260
+Evacuate means move people away from danger.
+
+113
+00:05:59,310 --> 00:06:02,730
+Pause the video and answer.
+
+114
+00:06:02,780 --> 00:06:04,260
+The answer is: rang.
+
+115
+00:06:04,310 --> 00:06:07,180
+A short action, so past simple.
+
+116
+00:06:07,230 --> 00:06:09,140
+Look at these two sentences.
+
+117
+00:06:09,190 --> 00:06:11,530
+I was reading when the phone rang.
+
+118
+00:06:11,580 --> 00:06:15,170
+And: I read the message when the phone rang.
+
+119
+00:06:15,220 --> 00:06:16,700
+What is the difference?
+
+120
+00:06:16,750 --> 00:06:25,830
+Pause and explain it in your own words.
+
+121
+00:06:25,880 --> 00:06:28,540
+In A, I was in the middle of reading.
+
+122
+00:06:28,590 --> 00:06:32,450
+In B, I read the message after the phone rang.
+
+123
+00:06:32,500 --> 00:06:34,540
+Look at these two sentences.
+
+124
+00:06:34,590 --> 00:06:37,670
+While we were walking, it started to rain.
+
+125
+00:06:37,720 --> 00:06:41,650
+And: When we were walking, it started to rain.
+
+126
+00:06:41,700 --> 00:06:44,000
+Can we use both while and when?
+
+127
+00:06:44,050 --> 00:06:53,500
+Pause and explain it in your own words.
+
+128
+00:06:53,550 --> 00:06:53,800
+Yes.
+
+129
+00:06:53,850 --> 00:06:56,520
+Before a long action, both are fine.
+
+130
+00:06:56,570 --> 00:06:58,650
+While is more common.
+
+131
+00:06:58,700 --> 00:07:03,090
+A student wrote: We was filming when the volcano erupted.
+
+132
+00:07:03,140 --> 00:07:13,740
+Pause the video and fix it.
+
+133
+00:07:13,790 --> 00:07:16,010
+Find the subject: we.
+
+134
+00:07:16,060 --> 00:07:18,400
+With we, use were, not was.
+
+135
+00:07:18,450 --> 00:07:20,440
+Was becomes were.
+
+136
+00:07:20,490 --> 00:07:26,440
+So the correct sentence is: We were filming when the volcano erupted.
+
+137
+00:07:26,490 --> 00:07:29,980
+Pause the video and answer.
+
+138
+00:07:30,030 --> 00:07:34,970
+The answer is: While we were walking, the ground started to shake.
+
+139
+00:07:35,020 --> 00:07:39,230
+While plus past continuous, then the past simple.
+
+140
+00:07:39,280 --> 00:07:42,860
+Last Sunday, I was playing football in the park.
+
+141
+00:07:42,910 --> 00:07:46,100
+While we were running, the sky went dark.
+
+142
+00:07:46,150 --> 00:07:49,560
+We were walking home when the storm started!
+
+143
+00:07:49,610 --> 00:07:53,470
+Now write about a time when something surprised you.
+
+144
+00:07:53,520 --> 00:07:56,080
+Let's look back at today's lesson.
+
+145
+00:07:56,130 --> 00:07:59,790
+You can now read an article about volcanoes.
+
+146
+00:07:59,840 --> 00:08:05,300
+You can now use the past continuous and the past simple together.
+
+147
+00:08:05,350 --> 00:08:08,640
+You can now join actions with when and while.
+
+148
+00:08:08,690 --> 00:08:14,310
+Use the past continuous for a longer action: was or were, then i n g.
+
+149
+00:08:14,360 --> 00:08:18,850
+Use the past simple for a short action in the middle.
+
+150
+00:08:18,900 --> 00:08:21,080
+Join them with when or while.
+
+151
+00:08:21,130 --> 00:08:23,090
+Now go to Practice.
+
+152
+00:08:23,140 --> 00:08:29,390
 Well done, shining star! Now practise lesson 7.1 on Camday.

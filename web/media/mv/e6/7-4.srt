@@ -7,225 +7,569 @@ You are a shining star!
 I'm Bao.
 
 3
-00:00:03,260 --> 00:00:04,580
+00:00:03,260 --> 00:00:04,590
 Stage 6 English.
 
 4
-00:00:04,630 --> 00:00:07,780
+00:00:04,640 --> 00:00:07,790
 Lesson 7.4: A special place.
 
 5
-00:00:07,830 --> 00:00:14,390
-In the Weather Station library, Leo finds a travel diary by an explorer called Hannah.
+00:00:07,840 --> 00:00:14,140
+In this lesson, you will learn to read a travel diary about an ancient town.
 
 6
-00:00:14,440 --> 00:00:17,860
-Ancient: very old, from thousands of years ago.
+00:00:14,190 --> 00:00:19,290
+You will also describe places with adjectives and prepositions.
 
 7
-00:00:17,910 --> 00:00:23,380
-Ruins: the parts of a building that are left after it is destroyed.
+00:00:19,340 --> 00:00:23,710
+And you will use famous for, full of and surrounded by.
 
 8
-00:00:23,430 --> 00:00:26,160
-Preserved: kept in good condition.
+00:00:23,760 --> 00:00:27,320
+Great travel writing helps readers see a place.
 
 9
-00:00:26,210 --> 00:00:29,580
-Fascinating: extremely interesting.
+00:00:27,370 --> 00:00:32,800
+Adjectives with the right preposition make descriptions natural.
 
 10
-00:00:29,630 --> 00:00:32,360
-Surrounded: with things all around.
+00:00:32,850 --> 00:00:36,650
+Herculaneum is close to the city of Naples.
 
 11
-00:00:32,410 --> 00:00:35,210
-Famous: known by many people.
-
-12
-00:00:35,260 --> 00:00:37,160
-Peaceful: calm and quiet.
-
-13
-00:00:37,210 --> 00:00:41,840
-Landscape: everything you can see in an area of land.
-
-14
-00:00:41,890 --> 00:00:42,730
-Quick check.
-
-15
-00:00:42,780 --> 00:00:46,130
-Pause the video and choose.
-
-16
-00:00:46,180 --> 00:00:46,750
-Ancient!
-
-17
-00:00:46,800 --> 00:00:51,310
-Ancient means very old, from thousands of years ago.
-
-18
-00:00:51,360 --> 00:00:54,680
-Herculaneum is an ancient Roman town.
-
-19
-00:00:54,730 --> 00:00:58,090
-We walked through the ruins of old houses.
-
-20
-00:00:58,140 --> 00:01:02,110
-The houses are well preserved under the ash.
-
-21
-00:01:02,160 --> 00:01:05,060
-The old paintings were fascinating.
-
-22
-00:01:05,110 --> 00:01:07,500
-The town is surrounded by hills.
-
-23
-00:01:07,550 --> 00:01:10,910
-The town is famous for its old houses.
-
-24
-00:01:10,960 --> 00:01:13,910
-The garden was quiet and peaceful.
-
-25
-00:01:13,960 --> 00:01:17,750
-The landscape around the volcano is green.
-
-26
-00:01:17,800 --> 00:01:18,510
-Your turn.
-
-27
-00:01:18,560 --> 00:01:27,630
-Pause the video and write your own sentence with surrounded.
-
-28
-00:01:27,680 --> 00:01:29,120
-Here is one example.
-
-29
-00:01:29,170 --> 00:01:32,060
-The town is surrounded by hills.
-
-30
-00:01:32,110 --> 00:01:34,780
-Now write a question with surrounded.
-
-31
-00:01:34,830 --> 00:01:40,500
-Pause the video.
-
-32
-00:01:40,550 --> 00:01:44,660
-For example: What is your school surrounded by?
-
-33
-00:01:44,710 --> 00:01:51,260
-Herculaneum is a small Roman town on the coast of Italy, close to the city of Naples.
-
-34
-00:01:51,310 --> 00:01:55,200
+00:00:36,700 --> 00:00:40,950
 It is famous for its amazingly preserved houses.
 
+12
+00:00:41,000 --> 00:00:45,880
+The walls were covered in paintings of birds and gardens.
+
+13
+00:00:45,930 --> 00:00:52,620
+One shop was still full of jars, and the ruins are surrounded by the modern town.
+
+14
+00:00:52,670 --> 00:00:54,570
+Look at the words in bold.
+
+15
+00:00:54,620 --> 00:01:00,520
+What comes after each adjective?
+
+16
+00:01:00,570 --> 00:01:01,680
+A preposition.
+
+17
+00:01:01,730 --> 00:01:05,450
+Each adjective has its own preposition.
+
+18
+00:01:05,500 --> 00:01:08,830
+Pause the video and answer.
+
+19
+00:01:08,880 --> 00:01:11,610
+The answer is: its preserved houses.
+
+20
+00:01:11,660 --> 00:01:15,100
+It is famous for its preserved houses.
+
+21
+00:01:15,150 --> 00:01:18,640
+Ancient: very old, from thousands of years ago.
+
+22
+00:01:18,690 --> 00:01:24,240
+Ruins: the parts of a building that are left after it is destroyed.
+
+23
+00:01:24,290 --> 00:01:27,060
+Preserved: kept in good condition.
+
+24
+00:01:27,110 --> 00:01:30,500
+Fascinating: extremely interesting.
+
+25
+00:01:30,550 --> 00:01:33,300
+Surrounded: with things all around.
+
+26
+00:01:33,350 --> 00:01:36,170
+Famous: known by many people.
+
+27
+00:01:36,220 --> 00:01:38,120
+Peaceful: calm and quiet.
+
+28
+00:01:38,170 --> 00:01:42,810
+Landscape: everything you can see in an area of land.
+
+29
+00:01:42,860 --> 00:01:46,330
+Herculaneum is an ancient Roman town.
+
+30
+00:01:46,380 --> 00:01:49,880
+We walked through the ruins of old houses.
+
+31
+00:01:49,930 --> 00:01:53,670
+The houses are well preserved under the ash.
+
+32
+00:01:53,720 --> 00:01:56,280
+The old paintings were fascinating.
+
+33
+00:01:56,330 --> 00:01:59,250
+The town is surrounded by hills.
+
+34
+00:01:59,300 --> 00:02:02,610
+The town is famous for its old houses.
+
 35
-00:01:55,250 --> 00:02:02,390
-Famous for, full of, surrounded by, covered in, close to, popular with, different from.
+00:02:02,660 --> 00:02:05,710
+The garden was quiet and peaceful.
 
 36
-00:02:02,440 --> 00:02:06,840
-For example: The town is famous for its hot springs.
+00:02:05,760 --> 00:02:09,220
+The landscape around the volcano is green.
 
 37
-00:02:06,890 --> 00:02:09,890
-The lake is surrounded by mountains.
+00:02:09,270 --> 00:02:10,000
+Your turn.
 
 38
-00:02:09,940 --> 00:02:13,090
-The streets were full of tourists.
+00:02:10,050 --> 00:02:19,180
+Pause the video and write your own sentence with surrounded.
 
 39
-00:02:13,140 --> 00:02:14,590
-Let's try together.
+00:02:19,230 --> 00:02:20,730
+Here is one example.
 
 40
-00:02:14,640 --> 00:02:21,450
-The island is famous blank its black sand.
+00:02:20,780 --> 00:02:23,760
+The town is surrounded by hills.
 
 41
-00:02:21,500 --> 00:02:21,760
-For!
+00:02:23,810 --> 00:02:26,630
+Now write a question with surrounded.
 
 42
-00:02:21,810 --> 00:02:25,410
-The island is famous for its black sand.
+00:02:26,680 --> 00:02:32,420
+Pause the video.
 
 43
-00:02:25,460 --> 00:02:26,380
-And this one.
+00:02:32,470 --> 00:02:36,520
+For example: What is your school surrounded by?
 
 44
-00:02:26,430 --> 00:02:32,920
-The lake is surrounded blank pine trees.
+00:02:36,570 --> 00:02:39,880
+Pause the video and answer.
 
 45
-00:02:32,970 --> 00:02:33,150
-By!
+00:02:39,930 --> 00:02:41,870
+The answer is: preserved.
 
 46
-00:02:33,200 --> 00:02:36,460
-The lake is surrounded by pine trees.
+00:02:41,920 --> 00:02:44,730
+The old houses are preserved.
 
 47
-00:02:36,510 --> 00:02:40,680
-Leo writes: The market was full with of colourful fruit.
+00:02:44,780 --> 00:02:51,510
+When we describe places, many adjectives are followed by the same preposition every time.
 
 48
-00:02:40,730 --> 00:02:46,120
-Can you spot the mistake?
+00:02:51,560 --> 00:02:53,590
+Learn them together.
 
 49
-00:02:46,170 --> 00:02:46,960
-We need of.
+00:02:53,640 --> 00:02:58,320
+Learn each adjective with its preposition, as one chunk.
 
 50
-00:02:47,010 --> 00:02:50,500
-The market was full of colourful fruit.
+00:02:58,370 --> 00:03:01,260
+After the preposition, use a noun.
 
 51
-00:02:50,550 --> 00:02:52,890
-Now think about The buried town.
+00:03:01,310 --> 00:03:04,720
+Pause the video and answer.
 
 52
-00:02:52,940 --> 00:02:56,310
-Pause the video and choose.
+00:03:04,770 --> 00:03:07,440
+The answer is: a fixed preposition.
 
 53
-00:02:56,360 --> 00:02:59,100
-On the coast of Italy, close to Naples!
+00:03:07,490 --> 00:03:09,550
+Famous for, full of.
 
 54
-00:02:59,150 --> 00:03:03,300
-On the coast of Italy, close to the city of Naples.
+00:03:09,600 --> 00:03:12,730
+Famous for: why people know a place.
 
 55
-00:03:03,350 --> 00:03:04,450
-Let's remember.
+00:03:12,780 --> 00:03:16,050
+Full of: with a lot of things inside.
 
 56
-00:03:04,500 --> 00:03:11,630
-Famous for, full of, surrounded by, covered in, close to, popular with, different from.
+00:03:16,100 --> 00:03:19,510
+Surrounded by: with things all around.
 
 57
-00:03:11,680 --> 00:03:16,110
-For example: The town is famous for its hot springs.
+00:03:19,560 --> 00:03:23,070
+Covered in: with something all over it.
 
 58
-00:03:16,160 --> 00:03:22,590
+00:03:23,120 --> 00:03:26,670
+Close to, popular with, different from.
+
+59
+00:03:26,720 --> 00:03:30,210
+Pause the video and answer.
+
+60
+00:03:30,260 --> 00:03:31,640
+The answer is: by.
+
+61
+00:03:31,690 --> 00:03:34,090
+Surrounded by mountains.
+
+62
+00:03:34,140 --> 00:03:34,910
+Example 1.
+
+63
+00:03:34,960 --> 00:03:38,360
+The island is famous blank its black sand.
+
+64
+00:03:38,410 --> 00:03:43,890
+Think first.
+
+65
+00:03:43,940 --> 00:03:46,970
+The island is famous for its black sand.
+
+66
+00:03:47,020 --> 00:03:49,140
+Famous goes with for.
+
+67
+00:03:49,190 --> 00:03:49,930
+Example 2.
+
+68
+00:03:49,980 --> 00:03:53,080
+The lake is surrounded blank pine trees.
+
+69
+00:03:53,130 --> 00:03:58,580
+Think first.
+
+70
+00:03:58,630 --> 00:04:01,380
+The lake is surrounded by pine trees.
+
+71
+00:04:01,430 --> 00:04:03,750
+Surrounded goes with by.
+
+72
+00:04:03,800 --> 00:04:04,530
+Example 3.
+
+73
+00:04:04,580 --> 00:04:07,810
+The market was full blank colourful fruit.
+
+74
+00:04:07,860 --> 00:04:13,300
+Think first.
+
+75
+00:04:13,350 --> 00:04:16,270
+The market was full of colourful fruit.
+
+76
+00:04:16,320 --> 00:04:18,190
+Full goes with of.
+
+77
+00:04:18,240 --> 00:04:20,890
+Full with is a common mistake.
+
+78
+00:04:20,940 --> 00:04:21,710
+Example 4.
+
+79
+00:04:21,760 --> 00:04:24,690
+The mountain was covered blank snow.
+
+80
+00:04:24,740 --> 00:04:30,230
+Think first.
+
+81
+00:04:30,280 --> 00:04:32,660
+The mountain was covered in snow.
+
+82
+00:04:32,710 --> 00:04:34,760
+Covered goes with in.
+
+83
+00:04:34,810 --> 00:04:38,210
+Pause the video and answer.
+
+84
+00:04:38,260 --> 00:04:39,670
+The answer is: for.
+
+85
+00:04:39,720 --> 00:04:41,070
+Famous for.
+
+86
+00:04:41,120 --> 00:04:41,890
+Example 5.
+
+87
+00:04:41,940 --> 00:04:44,520
+The town is close blank the sea.
+
+88
+00:04:44,570 --> 00:04:50,050
+Think first.
+
+89
+00:04:50,100 --> 00:04:52,230
+The town is close to the sea.
+
+90
+00:04:52,280 --> 00:04:54,210
+Close goes with to.
+
+91
+00:04:54,260 --> 00:04:55,040
+Example 6.
+
+92
+00:04:55,090 --> 00:04:57,930
+The beach is popular blank surfers.
+
+93
+00:04:57,980 --> 00:05:03,470
+Think first.
+
+94
+00:05:03,520 --> 00:05:06,090
+The beach is popular with surfers.
+
+95
+00:05:06,140 --> 00:05:08,410
+Popular goes with with.
+
+96
+00:05:08,460 --> 00:05:09,200
+Example 7.
+
+97
+00:05:09,250 --> 00:05:12,780
+Our village is very different blank the city.
+
+98
+00:05:12,830 --> 00:05:18,280
+Think first.
+
+99
+00:05:18,330 --> 00:05:21,730
+Our village is very different from the city.
+
+100
+00:05:21,780 --> 00:05:24,240
+Different goes with from.
+
+101
+00:05:24,290 --> 00:05:25,010
+Example 8.
+
+102
+00:05:25,060 --> 00:05:28,980
+The blank of the old castle are on top of the hill.
+
+103
+00:05:29,030 --> 00:05:34,460
+Think first.
+
+104
+00:05:34,510 --> 00:05:38,240
+The ruins of the old castle are on top of the hill.
+
+105
+00:05:38,290 --> 00:05:41,910
+Ruins are what is left of an old building.
+
+106
+00:05:41,960 --> 00:05:45,190
+Pause the video and answer.
+
+107
+00:05:45,240 --> 00:05:46,610
+The answer is: in.
+
+108
+00:05:46,660 --> 00:05:48,030
+Covered in.
+
+109
+00:05:48,080 --> 00:05:50,050
+Look at these two sentences.
+
+110
+00:05:50,100 --> 00:05:52,490
+The streets were full of tourists.
+
+111
+00:05:52,540 --> 00:05:55,920
+And: The streets were covered in leaves.
+
+112
+00:05:55,970 --> 00:05:57,420
+What is the difference?
+
+113
+00:05:57,470 --> 00:06:06,500
+Pause and explain it in your own words.
+
+114
+00:06:06,550 --> 00:06:09,910
+Full of means a lot of things inside a place.
+
+115
+00:06:09,960 --> 00:06:14,630
+Covered in means something lies all over the top of it.
+
+116
+00:06:14,680 --> 00:06:16,640
+Look at these two sentences.
+
+117
+00:06:16,690 --> 00:06:19,080
+The town is famous for its houses.
+
+118
+00:06:19,130 --> 00:06:22,490
+And: The town is famous with its houses.
+
+119
+00:06:22,540 --> 00:06:24,510
+Which sentence is correct?
+
+120
+00:06:24,560 --> 00:06:34,100
+Pause and explain it in your own words.
+
+121
+00:06:34,150 --> 00:06:35,010
+Sentence A.
+
+122
+00:06:35,060 --> 00:06:37,900
+Famous always goes with for.
+
+123
+00:06:37,950 --> 00:06:43,240
+A student wrote: The lake is surrounded with mountains and full with fish.
+
+124
+00:06:43,290 --> 00:06:53,740
+Pause the video and fix it.
+
+125
+00:06:53,790 --> 00:06:56,150
+Surrounded goes with by.
+
+126
+00:06:56,200 --> 00:06:58,140
+Full goes with of.
+
+127
+00:06:58,190 --> 00:07:00,690
+Change both prepositions.
+
+128
+00:07:00,740 --> 00:07:07,320
+So the correct sentence is: The lake is surrounded by mountains and full of fish.
+
+129
+00:07:07,370 --> 00:07:10,720
+Pause the video and answer.
+
+130
+00:07:10,770 --> 00:07:14,300
+The answer is: The streets were full of tourists.
+
+131
+00:07:14,350 --> 00:07:15,440
+Full of.
+
+132
+00:07:15,490 --> 00:07:18,580
+Sa Pa is famous for its rice terraces.
+
+133
+00:07:18,630 --> 00:07:26,310
+The town is surrounded by mountains, and in winter the peaks are sometimes covered in frost.
+
+134
+00:07:26,360 --> 00:07:32,400
+The night market is always full of people and it is popular with visitors.
+
+135
+00:07:32,450 --> 00:07:35,780
+Now describe a special place you know.
+
+136
+00:07:35,830 --> 00:07:38,840
+Let's look back at today's lesson.
+
+137
+00:07:38,890 --> 00:07:43,550
+You can now read a travel diary about an ancient town.
+
+138
+00:07:43,600 --> 00:07:48,020
+You can now describe places with adjectives and prepositions.
+
+139
+00:07:48,070 --> 00:07:52,500
+You can now use famous for, full of and surrounded by.
+
+140
+00:07:52,550 --> 00:07:56,610
+Many adjectives for places take a fixed preposition.
+
+141
+00:07:56,660 --> 00:07:58,770
+Learn them as chunks.
+
+142
+00:07:58,820 --> 00:08:01,320
+After the preposition, use a noun.
+
+143
+00:08:01,370 --> 00:08:03,300
+Now go to Practice.
+
+144
+00:08:03,350 --> 00:08:09,550
 Well done, shining star! Now practise lesson 7.4 on Camday.

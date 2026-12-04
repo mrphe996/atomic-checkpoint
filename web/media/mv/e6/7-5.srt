@@ -1,235 +1,607 @@
 1
-00:00:00,600 --> 00:00:02,490
+00:00:00,600 --> 00:00:02,480
 You are a shining star!
 
 2
-00:00:02,540 --> 00:00:03,170
+00:00:02,530 --> 00:00:03,150
 I'm Bao.
 
 3
-00:00:03,220 --> 00:00:04,520
+00:00:03,200 --> 00:00:04,490
 Stage 6 English.
 
 4
-00:00:04,570 --> 00:00:07,590
+00:00:04,540 --> 00:00:07,550
 Lesson 7.5: Thank you, sun.
 
 5
-00:00:07,640 --> 00:00:12,330
-On the roof of the Weather Station, the X marks a small brass plate.
+00:00:07,600 --> 00:00:12,310
+In this lesson, you will learn to read a thank-you poem to the sun.
 
 6
-00:00:12,380 --> 00:00:14,550
-A poem is written on it.
+00:00:12,360 --> 00:00:16,050
+You will also write lines with thank you for.
 
 7
-00:00:14,600 --> 00:00:17,470
-Grateful: feeling thanks for something.
+00:00:16,100 --> 00:00:19,560
+And you will use rhyming words for rhythm.
 
 8
-00:00:17,520 --> 00:00:20,270
-Ripen: to become ready to eat.
+00:00:19,610 --> 00:00:23,660
+Poems are a way to say thank you to the world around us.
 
 9
-00:00:20,320 --> 00:00:24,670
-Shadow: a dark shape made when something blocks the light.
+00:00:23,710 --> 00:00:27,430
+Rhyme and rhythm make them easy to remember.
 
 10
-00:00:24,720 --> 00:00:26,970
-Gleam: to shine softly.
-
-11
-00:00:27,020 --> 00:00:31,440
-Horizon: the line where the sky seems to meet the land or sea.
-
-12
-00:00:31,490 --> 00:00:35,370
-Melt: to change from solid to liquid with heat.
-
-13
-00:00:35,420 --> 00:00:38,310
-Blaze: to burn or shine very brightly.
-
-14
-00:00:38,360 --> 00:00:41,650
-Rhythm: a regular pattern of sounds.
-
-15
-00:00:41,700 --> 00:00:42,600
-Quick check.
-
-16
-00:00:42,650 --> 00:00:46,140
-Pause the video and choose.
-
-17
-00:00:46,190 --> 00:00:46,860
-Grateful!
-
-18
-00:00:46,910 --> 00:00:50,970
-Grateful means feeling thanks for something.
-
-19
-00:00:51,020 --> 00:00:53,640
-I am grateful for the warm sun.
-
-20
-00:00:53,690 --> 00:00:56,630
-The sun helps the mangoes ripen.
-
-21
-00:00:56,680 --> 00:00:59,150
-My shadow is long in the evening.
-
-22
-00:00:59,200 --> 00:01:02,040
-The river gleams in the morning light.
-
-23
-00:01:02,090 --> 00:01:04,740
-The sun rose over the horizon.
-
-24
-00:01:04,790 --> 00:01:07,740
-The ice cream melted in the sun.
-
-25
-00:01:07,790 --> 00:01:10,440
-The sun blazed in the summer sky.
-
-26
-00:01:10,490 --> 00:01:13,060
-The poem has a happy rhythm.
-
-27
-00:01:13,110 --> 00:01:13,820
-Your turn.
-
-28
-00:01:13,870 --> 00:01:22,750
-Pause the video and write your own sentence with horizon.
-
-29
-00:01:22,800 --> 00:01:24,270
-Here is one example.
-
-30
-00:01:24,320 --> 00:01:27,110
-The sun rose over the horizon.
-
-31
-00:01:27,160 --> 00:01:29,760
-Now write a question with horizon.
-
-32
-00:01:29,810 --> 00:01:35,560
-Pause the video.
-
-33
-00:01:35,610 --> 00:01:39,520
-For example: What can you see on the horizon?
-
-34
-00:01:39,570 --> 00:01:42,360
+00:00:27,480 --> 00:00:30,390
 Dear Sun, I'm writing just to say.
 
+11
+00:00:30,440 --> 00:00:33,380
+Thank you for every summer day.
+
+12
+00:00:33,430 --> 00:00:36,080
+For climbing up the morning sky.
+
+13
+00:00:36,130 --> 00:00:39,200
+And painting gold on clouds nearby.
+
+14
+00:00:39,250 --> 00:00:41,100
+Look at the words in bold.
+
+15
+00:00:41,150 --> 00:00:48,300
+Who is the poet talking to, and which words rhyme?
+
+16
+00:00:48,350 --> 00:00:50,250
+The poet talks to the sun.
+
+17
+00:00:50,300 --> 00:00:54,090
+Say and day rhyme, and so do sky and nearby.
+
+18
+00:00:54,140 --> 00:00:57,400
+Pause the video and answer.
+
+19
+00:00:57,450 --> 00:00:59,430
+The answer is: the clouds.
+
+20
+00:00:59,480 --> 00:01:02,400
+Painting gold on clouds nearby.
+
+21
+00:01:02,450 --> 00:01:05,490
+Grateful: feeling thanks for something.
+
+22
+00:01:05,540 --> 00:01:08,420
+Ripen: to become ready to eat.
+
+23
+00:01:08,470 --> 00:01:12,910
+Shadow: a dark shape made when something blocks the light.
+
+24
+00:01:12,960 --> 00:01:15,240
+Gleam: to shine softly.
+
+25
+00:01:15,290 --> 00:01:19,910
+Horizon: the line where the sky seems to meet the land or sea.
+
+26
+00:01:19,960 --> 00:01:24,000
+Melt: to change from solid to liquid with heat.
+
+27
+00:01:24,050 --> 00:01:26,930
+Blaze: to burn or shine very brightly.
+
+28
+00:01:26,980 --> 00:01:30,260
+Rhythm: a regular pattern of sounds.
+
+29
+00:01:30,310 --> 00:01:33,060
+I am grateful for the warm sun.
+
+30
+00:01:33,110 --> 00:01:35,850
+The sun helps the mangoes ripen.
+
+31
+00:01:35,900 --> 00:01:38,890
+My shadow is long in the evening.
+
+32
+00:01:38,940 --> 00:01:41,830
+The river gleams in the morning light.
+
+33
+00:01:41,880 --> 00:01:44,680
+The sun rose over the horizon.
+
+34
+00:01:44,730 --> 00:01:47,460
+The ice cream melted in the sun.
+
 35
-00:01:42,410 --> 00:01:47,570
-Talk to the thing you are thanking (Dear Sun, thank you for...).
+00:01:47,510 --> 00:01:50,440
+The sun blazed in the summer sky.
 
 36
-00:01:47,620 --> 00:01:52,350
-Give a reason in every verse with for plus noun or -ing.
+00:01:50,490 --> 00:01:53,070
+The poem has a happy rhythm.
 
 37
-00:01:52,400 --> 00:01:56,720
-Use pairs of rhyming words to give the poem rhythm.
+00:01:53,120 --> 00:01:53,850
+Your turn.
 
 38
-00:01:56,770 --> 00:02:00,720
-For example: Thank you for the light you bring.
+00:01:53,900 --> 00:02:02,820
+Pause the video and write your own sentence with horizon.
 
 39
-00:02:00,770 --> 00:02:03,260
-Thank you for warming the sea.
+00:02:02,870 --> 00:02:04,360
+Here is one example.
 
 40
-00:02:03,310 --> 00:02:04,670
-Let's try together.
+00:02:04,410 --> 00:02:07,230
+The sun rose over the horizon.
 
 41
-00:02:04,720 --> 00:02:10,880
-Thank you blank the light you bring.
+00:02:07,280 --> 00:02:09,730
+Now write a question with horizon.
 
 42
-00:02:10,930 --> 00:02:11,190
-For!
+00:02:09,780 --> 00:02:15,460
+Pause the video.
 
 43
-00:02:11,240 --> 00:02:14,370
-Thank you for the light you bring.
+00:02:15,510 --> 00:02:19,500
+For example: What can you see on the horizon?
 
 44
-00:02:14,420 --> 00:02:15,340
-And this one.
+00:02:19,550 --> 00:02:22,910
+Pause the video and answer.
 
 45
-00:02:15,390 --> 00:02:20,980
-Thank you for blank the sea.
+00:02:22,960 --> 00:02:24,560
+The answer is: ripen.
 
 46
-00:02:21,030 --> 00:02:21,590
-Warming!
+00:02:24,610 --> 00:02:27,140
+The sun ripens the apples.
 
 47
-00:02:21,640 --> 00:02:24,460
-Thank you for warming the sea.
+00:02:27,190 --> 00:02:31,320
+In a thank-you poem, we talk to the thing we are thanking.
 
 48
-00:02:24,510 --> 00:02:28,350
-Leo writes: Dear Moon, thank you for guide me home.
+00:02:31,370 --> 00:02:37,340
+We give a reason with for, and we use rhyming words to give the poem rhythm.
 
 49
-00:02:28,400 --> 00:02:33,800
-Can you spot the mistake?
+00:02:37,390 --> 00:02:40,290
+Talk to it: Dear, then the name.
 
 50
-00:02:33,850 --> 00:02:35,030
-We need guiding.
+00:02:40,340 --> 00:02:45,280
+Give a reason: thank you for, then a noun or a verb with i n g.
 
 51
-00:02:35,080 --> 00:02:38,710
-Dear Moon, thank you for guiding me home.
+00:02:45,330 --> 00:02:48,600
+Pause the video and answer.
 
 52
-00:02:38,760 --> 00:02:40,670
-Now think about Dear Sun.
+00:02:48,650 --> 00:02:51,730
+The answer is: the thing we are thanking.
 
 53
-00:02:40,720 --> 00:02:44,180
-Pause the video and choose.
+00:02:51,780 --> 00:02:54,110
+Dear Sun, thank you for.
 
 54
-00:02:44,230 --> 00:02:44,900
-The Sun!
+00:02:54,160 --> 00:02:58,100
+Start: Dear, then the thing you are thanking.
 
 55
-00:02:44,950 --> 00:02:46,260
-Dear Sun.
+00:02:58,150 --> 00:03:00,480
+Thank you for, then a noun.
 
 56
-00:02:46,310 --> 00:02:47,370
-Let's remember.
+00:03:00,530 --> 00:03:02,760
+Thank you for, then i n g.
 
 57
-00:02:47,420 --> 00:02:52,660
-Talk to the thing you are thanking (Dear Sun, thank you for...).
+00:03:02,810 --> 00:03:05,740
+End two lines with rhyming words.
 
 58
-00:02:52,710 --> 00:02:56,870
-For example: Thank you for the light you bring.
+00:03:05,790 --> 00:03:08,270
+Finish with a warm last line.
 
 59
-00:02:56,920 --> 00:03:03,430
+00:03:08,320 --> 00:03:11,740
+Pause the video and answer.
+
+60
+00:03:11,790 --> 00:03:14,660
+The answer is: a noun or the -ing form.
+
+61
+00:03:14,710 --> 00:03:17,450
+Thank you for warming the sea.
+
+62
+00:03:17,500 --> 00:03:18,240
+Example 1.
+
+63
+00:03:18,290 --> 00:03:21,080
+Thank you blank the light you bring.
+
+64
+00:03:21,130 --> 00:03:26,580
+Think first.
+
+65
+00:03:26,630 --> 00:03:29,170
+Thank you for the light you bring.
+
+66
+00:03:29,220 --> 00:03:32,080
+Thank you for, then the reason.
+
+67
+00:03:32,130 --> 00:03:32,890
+Example 2.
+
+68
+00:03:32,940 --> 00:03:35,150
+Thank you for blank the sea.
+
+69
+00:03:35,200 --> 00:03:35,960
+Use: warm.
+
+70
+00:03:36,010 --> 00:03:41,490
+Think first.
+
+71
+00:03:41,540 --> 00:03:43,660
+Thank you for warming the sea.
+
+72
+00:03:43,710 --> 00:03:46,520
+After for, the verb takes i n g.
+
+73
+00:03:46,570 --> 00:03:50,650
+Thank you for warm the sea is a common mistake.
+
+74
+00:03:50,700 --> 00:03:51,430
+Example 3.
+
+75
+00:03:51,480 --> 00:03:54,490
+Dear Moon, thank you for blank me home.
+
+76
+00:03:54,540 --> 00:03:55,350
+Use: guide.
+
+77
+00:03:55,400 --> 00:04:00,840
+Think first.
+
+78
+00:04:00,890 --> 00:04:03,810
+Dear Moon, thank you for guiding me home.
+
+79
+00:04:03,860 --> 00:04:06,180
+For, then i n g: guiding.
+
+80
+00:04:06,230 --> 00:04:07,000
+Example 4.
+
+81
+00:04:07,050 --> 00:04:09,690
+The word bring rhymes blank sing.
+
+82
+00:04:09,740 --> 00:04:15,220
+Think first.
+
+83
+00:04:15,270 --> 00:04:17,740
+The word bring rhymes with sing.
+
+84
+00:04:17,790 --> 00:04:20,020
+Rhymes goes with with.
+
+85
+00:04:20,070 --> 00:04:23,380
+Pause the video and answer.
+
+86
+00:04:23,430 --> 00:04:25,850
+The answer is: warming.
+
+87
+00:04:25,900 --> 00:04:27,470
+For − ing.
+
+88
+00:04:27,520 --> 00:04:28,200
+Example 5.
+
+89
+00:04:28,250 --> 00:04:29,830
+Sea rhymes with blank.
+
+90
+00:04:29,880 --> 00:04:31,160
+Use: tree or sun?.
+
+91
+00:04:31,210 --> 00:04:36,600
+Think first.
+
+92
+00:04:36,650 --> 00:04:38,250
+Sea rhymes with tree.
+
+93
+00:04:38,300 --> 00:04:41,730
+Sea and tree have the same end sound.
+
+94
+00:04:41,780 --> 00:04:42,530
+Example 6.
+
+95
+00:04:42,580 --> 00:04:45,970
+Thank you for blank the apples on our tree.
+
+96
+00:04:46,020 --> 00:04:47,820
+Use: make ready to eat.
+
+97
+00:04:47,870 --> 00:04:53,330
+Think first.
+
+98
+00:04:53,380 --> 00:04:56,770
+Thank you for ripening the apples on our tree.
+
+99
+00:04:56,820 --> 00:04:59,160
+Ripen means become ready to eat.
+
+100
+00:04:59,210 --> 00:05:00,910
+For, then i n g.
+
+101
+00:05:00,960 --> 00:05:01,730
+Example 7.
+
+102
+00:05:01,780 --> 00:05:05,100
+For blank the ice on the mountain stream.
+
+103
+00:05:05,150 --> 00:05:06,830
+Use: change to water.
+
+104
+00:05:06,880 --> 00:05:12,370
+Think first.
+
+105
+00:05:12,420 --> 00:05:15,700
+For melting the ice on the mountain stream.
+
+106
+00:05:15,750 --> 00:05:20,050
+Melt means change from solid to liquid with heat.
+
+107
+00:05:20,100 --> 00:05:20,890
+Example 8.
+
+108
+00:05:20,940 --> 00:05:23,730
+And making the city windows blank.
+
+109
+00:05:23,780 --> 00:05:25,240
+Use: shine softly.
+
+110
+00:05:25,290 --> 00:05:30,790
+Think first.
+
+111
+00:05:30,840 --> 00:05:33,460
+And making the city windows gleam.
+
+112
+00:05:33,510 --> 00:05:38,100
+Gleam means shine softly, and it rhymes with stream.
+
+113
+00:05:38,150 --> 00:05:41,380
+Pause the video and answer.
+
+114
+00:05:41,430 --> 00:05:42,830
+The answer is: say.
+
+115
+00:05:42,880 --> 00:05:46,140
+Day and say have the same end sound.
+
+116
+00:05:46,190 --> 00:05:48,300
+Look at these two sentences.
+
+117
+00:05:48,350 --> 00:05:50,070
+Thank you for the rain.
+
+118
+00:05:50,120 --> 00:05:52,710
+And: Thank you to the rain.
+
+119
+00:05:52,760 --> 00:05:54,300
+Which line is correct?
+
+120
+00:05:54,350 --> 00:06:03,680
+Pause and explain it in your own words.
+
+121
+00:06:03,730 --> 00:06:04,200
+Line A.
+
+122
+00:06:04,250 --> 00:06:08,460
+We say thank you for the reason, not thank you to.
+
+123
+00:06:08,510 --> 00:06:10,590
+Look at these two sentences.
+
+124
+00:06:10,640 --> 00:06:15,750
+Thank you for the light you bring, and for the songs the birds sing.
+
+125
+00:06:15,800 --> 00:06:21,690
+And: Thank you for the light you bring, and for the birds in the trees.
+
+126
+00:06:21,740 --> 00:06:23,380
+Which pair has rhythm?
+
+127
+00:06:23,430 --> 00:06:32,930
+Pause and explain it in your own words.
+
+128
+00:06:32,980 --> 00:06:33,440
+Pair A.
+
+129
+00:06:33,490 --> 00:06:37,850
+Bring and sing rhyme, so the lines sound like a song.
+
+130
+00:06:37,900 --> 00:06:42,430
+A student wrote: Dear Rain, thank you for water the flowers.
+
+131
+00:06:42,480 --> 00:06:53,050
+Pause the video and fix it.
+
+132
+00:06:53,100 --> 00:06:54,830
+Find for.
+
+133
+00:06:54,880 --> 00:06:57,690
+After for, the verb needs i n g.
+
+134
+00:06:57,740 --> 00:06:59,980
+Water becomes watering.
+
+135
+00:07:00,030 --> 00:07:06,070
+So the correct sentence is: Dear Rain, thank you for watering the flowers.
+
+136
+00:07:06,120 --> 00:07:09,430
+Pause the video and answer.
+
+137
+00:07:09,480 --> 00:07:13,120
+The answer is: Thank you for the light you bring.
+
+138
+00:07:13,170 --> 00:07:15,480
+Thank you for plus noun.
+
+139
+00:07:15,530 --> 00:07:18,570
+Dear Rain, I want to thank you too.
+
+140
+00:07:18,620 --> 00:07:21,700
+For washing the sky until it's blue.
+
+141
+00:07:21,750 --> 00:07:25,230
+Thank you for the puddles where we play.
+
+142
+00:07:25,280 --> 00:07:28,630
+And the flowers that open the very next day.
+
+143
+00:07:28,680 --> 00:07:31,810
+Now write your own thank-you poem.
+
+144
+00:07:31,860 --> 00:07:34,400
+Let's look back at today's lesson.
+
+145
+00:07:34,450 --> 00:07:38,160
+You can now read a thank-you poem to the sun.
+
+146
+00:07:38,210 --> 00:07:41,810
+You can now write lines with thank you for.
+
+147
+00:07:41,860 --> 00:07:45,440
+You can now use rhyming words for rhythm.
+
+148
+00:07:45,490 --> 00:07:50,260
+Talk to the thing you are thanking: Dear, then the name.
+
+149
+00:07:50,310 --> 00:07:54,710
+Give reasons with thank you for, then a noun or i n g.
+
+150
+00:07:54,760 --> 00:07:56,930
+Use rhyming pairs for rhythm.
+
+151
+00:07:56,980 --> 00:07:58,930
+Now go to Practice.
+
+152
+00:07:58,980 --> 00:08:05,510
 Well done, shining star! Now practise lesson 7.5 on Camday.
