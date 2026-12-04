@@ -1,247 +1,643 @@
 1
-00:00:00,600 --> 00:00:02,500
+00:00:00,600 --> 00:00:02,510
 You are a shining star!
 
 2
-00:00:02,550 --> 00:00:03,180
+00:00:02,560 --> 00:00:03,190
 I'm Bao.
 
 3
-00:00:03,230 --> 00:00:04,540
+00:00:03,240 --> 00:00:04,550
 Stage 6 English.
 
 4
-00:00:04,590 --> 00:00:07,550
+00:00:04,600 --> 00:00:07,570
 Lesson 5.1: Spend or save?
 
 5
-00:00:07,600 --> 00:00:11,630
-The Market Square has a big screen with a money quiz.
+00:00:07,620 --> 00:00:13,190
+In this lesson, you will learn to talk about spending and saving.
 
 6
-00:00:11,680 --> 00:00:16,030
-Every explorer must answer before the stalls open.
+00:00:13,240 --> 00:00:16,950
+You will also compare how people do things.
 
 7
-00:00:16,080 --> 00:00:19,310
-Save: to keep money so you can use it later.
+00:00:17,000 --> 00:00:21,420
+And you will use faster, more carefully and better.
 
 8
-00:00:19,360 --> 00:00:22,400
-Spend: to use money to buy things.
+00:00:21,470 --> 00:00:26,960
+We often compare how people do things: who works harder, who saves better.
 
 9
-00:00:22,450 --> 00:00:25,930
-Afford: to have enough money to buy something.
+00:00:27,010 --> 00:00:31,170
+Comparative adverbs make these comparisons clear.
 
 10
-00:00:25,980 --> 00:00:30,780
-Bargain: something you buy for a lower price than usual.
+00:00:31,220 --> 00:00:35,510
+Quiz question: you get twenty dollars for your birthday.
 
 11
-00:00:30,830 --> 00:00:35,200
-Pocket money: money that parents give children regularly.
+00:00:35,560 --> 00:00:39,010
+Do you spend it quickly, or save some?
 
 12
-00:00:35,250 --> 00:00:39,080
-Budget: a plan for how to spend your money.
+00:00:39,060 --> 00:00:43,080
+Leo: I spend money more quickly than I save it!
 
 13
-00:00:39,130 --> 00:00:41,510
-Quality: how good something is.
+00:00:43,130 --> 00:00:45,990
+Noor: I save more carefully than Leo.
 
 14
-00:00:41,560 --> 00:00:44,560
-Last: to stay in good condition.
+00:00:46,040 --> 00:00:48,430
+Good things last longer.
 
 15
-00:00:44,610 --> 00:00:45,430
-Quick check.
+00:00:48,480 --> 00:00:50,010
+Result: mostly SAVE?
 
 16
-00:00:45,480 --> 00:00:48,800
-Pause the video and choose.
+00:00:50,060 --> 00:00:53,170
+You plan better than most people.
 
 17
-00:00:48,850 --> 00:00:49,170
-Save!
+00:00:53,220 --> 00:00:54,970
+Look at the words in bold.
 
 18
-00:00:49,220 --> 00:00:53,310
-Save means to keep money so you can use it later.
+00:00:55,020 --> 00:01:00,190
+What are they comparing?
 
 19
-00:00:53,360 --> 00:00:55,940
-I save some of my money every week.
+00:01:00,240 --> 00:01:02,770
+They compare how people do things.
 
 20
-00:00:55,990 --> 00:00:58,920
-Don't spend all your money at once.
+00:01:02,820 --> 00:01:05,530
+They are comparative adverbs.
 
 21
-00:00:58,970 --> 00:01:02,200
-We can't afford a new car this year.
+00:01:05,580 --> 00:01:08,970
+Pause the video and answer.
 
 22
-00:01:02,250 --> 00:01:05,920
-The bike was a bargain at only ten dollars.
+00:01:09,020 --> 00:01:11,070
+The answer is: twenty dollars.
 
 23
-00:01:05,970 --> 00:01:09,360
-Leo gets pocket money every Saturday.
+00:01:11,120 --> 00:01:14,480
+You get twenty dollars for your birthday.
 
 24
-00:01:09,410 --> 00:01:12,420
-Make a budget before you go shopping.
+00:01:14,530 --> 00:01:17,790
+Save: to keep money so you can use it later.
 
 25
-00:01:12,470 --> 00:01:15,050
-Good quality shoes last longer.
+00:01:17,840 --> 00:01:20,900
+Spend: to use money to buy things.
 
 26
-00:01:15,100 --> 00:01:17,980
-These boots will last for years.
+00:01:20,950 --> 00:01:24,320
+Afford: to have enough money to buy something.
 
 27
-00:01:18,030 --> 00:01:18,750
-Your turn.
+00:01:24,370 --> 00:01:29,040
+Bargain: something you buy for a lower price than usual.
 
 28
-00:01:18,800 --> 00:01:28,090
-Pause the video and write your own sentence with pocket money.
+00:01:29,090 --> 00:01:33,500
+Pocket money: money that parents give children regularly.
 
 29
-00:01:28,140 --> 00:01:29,700
-Here is one example.
+00:01:33,550 --> 00:01:37,410
+Budget: a plan for how to spend your money.
 
 30
-00:01:29,750 --> 00:01:33,210
-Leo gets pocket money every Saturday.
+00:01:37,460 --> 00:01:39,820
+Quality: how good something is.
 
 31
-00:01:33,260 --> 00:01:36,140
-Now write a question with pocket money.
+00:01:39,870 --> 00:01:42,850
+Last: to stay in good condition.
 
 32
-00:01:36,190 --> 00:01:41,890
-Pause the video.
+00:01:42,900 --> 00:01:45,600
+I save some of my money every week.
 
 33
-00:01:41,940 --> 00:01:45,170
-For example: Do you get pocket money?
+00:01:45,650 --> 00:01:48,790
+Don't spend all your money at once.
 
 34
-00:01:45,220 --> 00:01:46,510
-1.
+00:01:48,840 --> 00:01:51,800
+We can't afford a new car this year.
 
 35
-00:01:46,560 --> 00:01:49,060
-You get 20 dollars for your birthday.
+00:01:51,850 --> 00:01:55,550
+The bike was a bargain at only ten dollars.
 
 36
-00:01:49,110 --> 00:01:52,920
-Do you spend it quickly, or save some for later?
+00:01:55,600 --> 00:01:58,750
+Leo gets pocket money every Saturday.
 
 37
-00:01:52,970 --> 00:01:56,200
-Adverbs describe how we do something.
+00:01:58,800 --> 00:02:02,140
+Make a budget before you go shopping.
 
 38
-00:01:56,250 --> 00:02:06,240
-To compare, add -er to short adverbs (faster, longer, harder) or use more or less plus adverb (more quickly, more carefully).
+00:02:02,190 --> 00:02:04,980
+Good quality shoes last longer.
 
 39
-00:02:06,290 --> 00:02:09,630
-Irregular: well, better, badly, worse.
+00:02:05,030 --> 00:02:07,870
+These boots will last for years.
 
 40
-00:02:09,680 --> 00:02:14,470
-For example: I spend money more quickly than I save it.
+00:02:07,920 --> 00:02:08,640
+Your turn.
 
 41
-00:02:14,520 --> 00:02:16,760
-Good shoes last longer.
+00:02:08,690 --> 00:02:18,000
+Pause the video and write your own sentence with pocket money.
 
 42
-00:02:16,810 --> 00:02:19,300
-She chooses better than me.
+00:02:18,050 --> 00:02:19,530
+Here is one example.
 
 43
-00:02:19,350 --> 00:02:20,810
-Let's try together.
+00:02:19,580 --> 00:02:22,900
+Leo gets pocket money every Saturday.
 
 44
-00:02:20,860 --> 00:02:28,400
-Expensive shoes usually last blank than cheap ones.
+00:02:22,950 --> 00:02:25,810
+Now write a question with pocket money.
 
 45
-00:02:28,450 --> 00:02:28,950
-Longer!
+00:02:25,860 --> 00:02:31,550
+Pause the video.
 
 46
-00:02:29,000 --> 00:02:33,620
-Expensive shoes usually last longer than cheap ones.
+00:02:31,600 --> 00:02:34,740
+For example: Do you get pocket money?
 
 47
-00:02:33,670 --> 00:02:34,620
-And this one.
+00:02:34,790 --> 00:02:38,090
+Pause the video and answer.
 
 48
-00:02:34,670 --> 00:02:41,170
-I spend money blank than I can save it.
+00:02:38,140 --> 00:02:39,900
+The answer is: bargain.
 
 49
-00:02:41,220 --> 00:02:42,110
-More quickly!
+00:02:39,950 --> 00:02:42,340
+Half price is a bargain.
 
 50
-00:02:42,160 --> 00:02:46,000
-I spend money more quickly than I can save it.
-
-51
-00:02:46,050 --> 00:02:50,750
-Leo writes: If you buy it yourself, you look after it carefuller.
-
-52
-00:02:50,800 --> 00:02:56,130
-Can you spot the mistake?
-
-53
-00:02:56,180 --> 00:02:57,900
-We need more carefully.
-
-54
-00:02:57,950 --> 00:03:02,840
-If you buy it yourself, you look after it more carefully.
-
-55
-00:03:02,890 --> 00:03:06,270
-Now think about The Market Square money quiz.
-
-56
-00:03:06,320 --> 00:03:09,730
-Pause the video and choose.
-
-57
-00:03:09,780 --> 00:03:11,570
-Before the stalls open!
-
-58
-00:03:11,620 --> 00:03:13,960
-Before the stalls open.
-
-59
-00:03:14,010 --> 00:03:15,110
-Let's remember.
-
-60
-00:03:15,160 --> 00:03:18,500
+00:02:42,390 --> 00:02:45,200
 Adverbs describe how we do something.
 
+51
+00:02:45,250 --> 00:02:50,310
+Comparative adverbs compare how two people or things do it.
+
+52
+00:02:50,360 --> 00:02:53,110
+Short adverbs add e r: fast, faster.
+
+53
+00:02:53,160 --> 00:02:54,120
+Long, longer.
+
+54
+00:02:54,170 --> 00:02:55,690
+Hard, harder.
+
+55
+00:02:55,740 --> 00:03:01,430
+Adverbs ending in l y use more or less: more quickly, less carefully.
+
+56
+00:03:01,480 --> 00:03:04,730
+Pause the video and answer.
+
+57
+00:03:04,780 --> 00:03:07,390
+The answer is: how people do things.
+
+58
+00:03:07,440 --> 00:03:10,370
+She saves more carefully than me.
+
+59
+00:03:10,420 --> 00:03:13,400
+Short adverbs: add e r, then than.
+
+60
+00:03:13,450 --> 00:03:17,300
+Adverbs ending in l y: more, then the adverb.
+
 61
-00:03:18,550 --> 00:03:22,990
-For example: I spend money more quickly than I save it.
+00:03:17,350 --> 00:03:20,660
+Less, then the adverb, for the opposite.
 
 62
-00:03:23,040 --> 00:03:29,470
+00:03:20,710 --> 00:03:22,220
+Well becomes better.
+
+63
+00:03:22,270 --> 00:03:24,340
+Badly becomes worse.
+
+64
+00:03:24,390 --> 00:03:26,520
+Don't use more with e r.
+
+65
+00:03:26,570 --> 00:03:29,830
+Pause the video and answer.
+
+66
+00:03:29,880 --> 00:03:32,330
+The answer is: more plus adverb.
+
+67
+00:03:32,380 --> 00:03:35,130
+More quickly, more carefully.
+
+68
+00:03:35,180 --> 00:03:35,960
+Example 1.
+
+69
+00:03:36,010 --> 00:03:40,180
+Expensive shoes usually last blank than cheap ones.
+
+70
+00:03:40,230 --> 00:03:41,000
+Use: long.
+
+71
+00:03:41,050 --> 00:03:46,550
+Think first.
+
+72
+00:03:46,600 --> 00:03:50,450
+Expensive shoes usually last longer than cheap ones.
+
+73
+00:03:50,500 --> 00:03:53,180
+Long is short, so we add e r.
+
+74
+00:03:53,230 --> 00:03:53,970
+Example 2.
+
+75
+00:03:54,020 --> 00:03:57,050
+I spend money blank than I can save it.
+
+76
+00:03:57,100 --> 00:03:58,070
+Use: quickly.
+
+77
+00:03:58,120 --> 00:04:03,570
+Think first.
+
+78
+00:04:03,620 --> 00:04:06,900
+I spend money more quickly than I can save it.
+
+79
+00:04:06,950 --> 00:04:10,130
+Quickly ends in l y, so more quickly.
+
+80
+00:04:10,180 --> 00:04:11,630
+Quicklier is wrong.
+
+81
+00:04:11,680 --> 00:04:14,300
+With l y adverbs, use more.
+
+82
+00:04:14,350 --> 00:04:15,100
+Example 3.
+
+83
+00:04:15,150 --> 00:04:18,940
+If you buy it yourself, you look after it blank.
+
+84
+00:04:18,990 --> 00:04:20,130
+Use: carefully.
+
+85
+00:04:20,180 --> 00:04:25,640
+Think first.
+
+86
+00:04:25,690 --> 00:04:29,740
+If you buy it yourself, you look after it more carefully.
+
+87
+00:04:29,790 --> 00:04:33,030
+Carefully ends in l y: more carefully.
+
+88
+00:04:33,080 --> 00:04:33,820
+Example 4.
+
+89
+00:04:33,870 --> 00:04:36,380
+My sister saves blank than I do.
+
+90
+00:04:36,430 --> 00:04:37,180
+Use: well.
+
+91
+00:04:37,230 --> 00:04:42,690
+Think first.
+
+92
+00:04:42,740 --> 00:04:45,250
+My sister saves better than I do.
+
+93
+00:04:45,300 --> 00:04:47,810
+Well is irregular: better.
+
+94
+00:04:47,860 --> 00:04:51,340
+Pause the video and answer.
+
+95
+00:04:51,390 --> 00:04:53,110
+The answer is: longer.
+
+96
+00:04:53,160 --> 00:04:55,360
+Short adverb, so -er.
+
+97
+00:04:55,410 --> 00:04:56,170
+Example 5.
+
+98
+00:04:56,220 --> 00:04:59,190
+Our team played blank than last week.
+
+99
+00:04:59,240 --> 00:05:00,080
+Use: badly.
+
+100
+00:05:00,130 --> 00:05:05,610
+Think first.
+
+101
+00:05:05,660 --> 00:05:08,420
+Our team played worse than last week.
+
+102
+00:05:08,470 --> 00:05:10,940
+Badly is irregular: worse.
+
+103
+00:05:10,990 --> 00:05:11,760
+Example 6.
+
+104
+00:05:11,810 --> 00:05:14,380
+He works blank than his brother.
+
+105
+00:05:14,430 --> 00:05:15,200
+Use: hard.
+
+106
+00:05:15,250 --> 00:05:20,730
+Think first.
+
+107
+00:05:20,780 --> 00:05:23,250
+He works harder than his brother.
+
+108
+00:05:23,300 --> 00:05:25,480
+Hard is short: harder.
+
+109
+00:05:25,530 --> 00:05:26,290
+Example 7.
+
+110
+00:05:26,340 --> 00:05:28,410
+She chooses blank than me.
+
+111
+00:05:28,460 --> 00:05:29,390
+Use: wisely.
+
+112
+00:05:29,440 --> 00:05:34,920
+Think first.
+
+113
+00:05:34,970 --> 00:05:37,330
+She chooses more wisely than me.
+
+114
+00:05:37,380 --> 00:05:40,280
+Wisely ends in l y: more wisely.
+
+115
+00:05:40,330 --> 00:05:41,110
+Example 8.
+
+116
+00:05:41,160 --> 00:05:43,590
+The bus came blank than usual.
+
+117
+00:05:43,640 --> 00:05:44,420
+Use: late.
+
+118
+00:05:44,470 --> 00:05:49,960
+Think first.
+
+119
+00:05:50,010 --> 00:05:52,200
+The bus came later than usual.
+
+120
+00:05:52,250 --> 00:05:55,740
+Late ends in e, so we add only r: later.
+
+121
+00:05:55,790 --> 00:05:59,200
+Pause the video and answer.
+
+122
+00:05:59,250 --> 00:06:00,890
+The answer is: better.
+
+123
+00:06:00,940 --> 00:06:02,660
+Well, so better.
+
+124
+00:06:02,710 --> 00:06:04,860
+Look at these two sentences.
+
+125
+00:06:04,910 --> 00:06:05,960
+Leo runs fast.
+
+126
+00:06:06,010 --> 00:06:08,950
+And: Leo runs faster than Noor.
+
+127
+00:06:09,000 --> 00:06:11,650
+Which sentence compares two people?
+
+128
+00:06:11,700 --> 00:06:21,220
+Pause and explain it in your own words.
+
+129
+00:06:21,270 --> 00:06:22,070
+Sentence B.
+
+130
+00:06:22,120 --> 00:06:24,690
+Faster than compares Leo and Noor.
+
+131
+00:06:24,740 --> 00:06:28,240
+Sentence A only describes how Leo runs.
+
+132
+00:06:28,290 --> 00:06:30,390
+Look at these two sentences.
+
+133
+00:06:30,440 --> 00:06:32,300
+She saves better than me.
+
+134
+00:06:32,350 --> 00:06:35,530
+And: She is a better saver than me.
+
+135
+00:06:35,580 --> 00:06:38,250
+In which sentence is better an adverb?
+
+136
+00:06:38,300 --> 00:06:47,590
+Pause and explain it in your own words.
+
+137
+00:06:47,640 --> 00:06:52,560
+In sentence A, better describes how she saves, so it is an adverb.
+
+138
+00:06:52,610 --> 00:06:58,390
+In sentence B, better describes the noun saver, so it is an adjective.
+
+139
+00:06:58,440 --> 00:07:02,440
+A student wrote: My sister saves more better than me.
+
+140
+00:07:02,490 --> 00:07:13,050
+Pause the video and fix it.
+
+141
+00:07:13,100 --> 00:07:16,070
+Better is already a comparative.
+
+142
+00:07:16,120 --> 00:07:18,800
+We don't use more with better.
+
+143
+00:07:18,850 --> 00:07:20,800
+Take away more.
+
+144
+00:07:20,850 --> 00:07:25,850
+So the correct sentence is: My sister saves better than me.
+
+145
+00:07:25,900 --> 00:07:29,360
+Pause the video and answer.
+
+146
+00:07:29,410 --> 00:07:33,780
+The answer is: I spend money more quickly than I save it.
+
+147
+00:07:33,830 --> 00:07:35,720
+More plus quickly.
+
+148
+00:07:35,770 --> 00:07:39,460
+I spend money more slowly than my brother.
+
+149
+00:07:39,510 --> 00:07:44,080
+He buys things more quickly, but his toys break faster.
+
+150
+00:07:44,130 --> 00:07:48,160
+I think I choose better, because my things last longer.
+
+151
+00:07:48,210 --> 00:07:52,150
+Now compare how you and a friend spend money.
+
+152
+00:07:52,200 --> 00:07:54,750
+Let's look back at today's lesson.
+
+153
+00:07:54,800 --> 00:07:58,680
+You can now talk about spending and saving.
+
+154
+00:07:58,730 --> 00:08:02,170
+You can now compare how people do things.
+
+155
+00:08:02,220 --> 00:08:06,400
+You can now use faster, more carefully and better.
+
+156
+00:08:06,450 --> 00:08:10,460
+Comparative adverbs compare how people do things.
+
+157
+00:08:10,510 --> 00:08:12,100
+Short adverbs add e r.
+
+158
+00:08:12,150 --> 00:08:14,960
+Adverbs ending in l y use more.
+
+159
+00:08:15,010 --> 00:08:18,450
+Well becomes better, and badly becomes worse.
+
+160
+00:08:18,500 --> 00:08:20,480
+Now go to Practice.
+
+161
+00:08:20,530 --> 00:08:26,950
 Well done, shining star! Now practise lesson 5.1 on Camday.

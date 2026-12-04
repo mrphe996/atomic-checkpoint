@@ -1,243 +1,591 @@
 1
-00:00:00,600 --> 00:00:02,540
+00:00:00,600 --> 00:00:02,500
 You are a shining star!
 
 2
-00:00:02,590 --> 00:00:03,230
+00:00:02,550 --> 00:00:03,180
 I'm Bao.
 
 3
-00:00:03,280 --> 00:00:04,610
+00:00:03,230 --> 00:00:04,540
 Stage 6 English.
 
 4
-00:00:04,660 --> 00:00:08,260
+00:00:04,590 --> 00:00:08,150
 Lesson 5.2: The brownie business.
 
 5
-00:00:08,310 --> 00:00:13,490
-Two explorers, Ana and Kofi, want to raise money for an animal charity.
+00:00:08,200 --> 00:00:12,570
+In this lesson, you will learn to read about a small business.
 
 6
-00:00:13,540 --> 00:00:17,730
-They decide to sell brownies at the Market Square.
+00:00:12,620 --> 00:00:16,590
+You will also use many, much, a few and a little.
 
 7
-00:00:17,780 --> 00:00:21,130
-Entrepreneur: a person who starts a business.
+00:00:16,640 --> 00:00:19,920
+And you will use some, any and enough.
 
 8
-00:00:21,180 --> 00:00:25,390
-Ingredients: the foods you mix to make something.
+00:00:19,970 --> 00:00:25,520
+When you cook, shop or plan a business, you need to say how much and how many.
 
 9
-00:00:25,440 --> 00:00:29,150
-Cost: the money you pay to make or buy something.
+00:00:25,570 --> 00:00:28,150
+Quantifiers help you do that.
 
 10
-00:00:29,200 --> 00:00:33,840
-Profit: the money you make after paying all the costs.
+00:00:28,200 --> 00:00:34,110
+Ana and Kofi want to raise money for an animal charity, so they bake brownies.
 
 11
-00:00:33,890 --> 00:00:37,560
-Charity: an organisation that helps people in need.
+00:00:34,160 --> 00:00:39,020
+They need a lot of chocolate, a few eggs and a little salt.
 
 12
-00:00:37,610 --> 00:00:41,900
-Total: the amount when everything is added together.
+00:00:39,070 --> 00:00:42,210
+On market day, they sell all the brownies.
 
 13
-00:00:41,950 --> 00:00:42,970
-Per: for each.
+00:00:42,260 --> 00:00:44,440
+There aren't any left!
 
 14
-00:00:43,020 --> 00:00:47,130
-Raise money: to collect money for a good cause.
+00:00:44,490 --> 00:00:47,590
+Kofi: We didn't have enough brownies!
 
 15
-00:00:47,180 --> 00:00:48,060
-Quick check.
+00:00:47,640 --> 00:00:49,500
+Look at the words in bold.
 
 16
-00:00:48,110 --> 00:00:51,540
-Pause the video and choose.
+00:00:49,550 --> 00:00:54,590
+What do they tell us?
 
 17
-00:00:51,590 --> 00:00:52,590
-Entrepreneur!
+00:00:54,640 --> 00:00:57,160
+They tell us how much or how many.
 
 18
-00:00:52,640 --> 00:00:57,190
-Entrepreneur means a person who starts a business.
+00:00:57,210 --> 00:00:59,830
+They are called quantifiers.
 
 19
-00:00:57,240 --> 00:01:01,370
-Ana is a young entrepreneur with a brownie stall.
+00:00:59,880 --> 00:01:03,170
+Pause the video and answer.
 
 20
-00:01:01,420 --> 00:01:05,720
-The ingredients are eggs, flour, sugar and chocolate.
+00:01:03,220 --> 00:01:07,050
+The answer is: to raise money for an animal charity.
 
 21
-00:01:05,770 --> 00:01:09,930
-The total cost of the ingredients was 20 dollars.
+00:01:07,100 --> 00:01:11,100
+They want to raise money for an animal charity.
 
 22
-00:01:09,980 --> 00:01:12,850
-They made a profit of 30 dollars.
+00:01:11,150 --> 00:01:14,390
+Entrepreneur: a person who starts a business.
 
 23
-00:01:12,900 --> 00:01:16,150
-All the money went to an animal charity.
+00:01:14,440 --> 00:01:18,520
+Ingredients: the foods you mix to make something.
 
 24
-00:01:16,200 --> 00:01:18,750
-The total was 50 dollars.
+00:01:18,570 --> 00:01:22,270
+Cost: the money you pay to make or buy something.
 
 25
-00:01:18,800 --> 00:01:22,370
-The brownies cost one dollar per piece.
+00:01:22,320 --> 00:01:26,950
+Profit: the money you make after paying all the costs.
 
 26
-00:01:22,420 --> 00:01:26,280
-The class wants to raise money for the shelter.
+00:01:27,000 --> 00:01:30,930
+Charity: an organisation that helps people in need.
 
 27
-00:01:26,330 --> 00:01:27,040
-Your turn.
+00:01:30,980 --> 00:01:35,530
+Total: the amount when everything is added together.
 
 28
-00:01:27,090 --> 00:01:35,880
-Pause the video and write your own sentence with charity.
+00:01:35,580 --> 00:01:36,600
+Per: for each.
 
 29
-00:01:35,930 --> 00:01:37,370
-Here is one example.
+00:01:36,650 --> 00:01:40,760
+Raise money: to collect money for a good cause.
 
 30
-00:01:37,420 --> 00:01:40,900
-All the money went to an animal charity.
+00:01:40,810 --> 00:01:44,930
+Ana is a young entrepreneur with a brownie stall.
 
 31
-00:01:40,950 --> 00:01:43,350
-Now write a question with charity.
+00:01:44,980 --> 00:01:49,660
+The ingredients are eggs, flour, sugar and chocolate.
 
 32
-00:01:43,400 --> 00:01:49,050
-Pause the video.
+00:01:49,710 --> 00:01:54,180
+The total cost of the ingredients was 20 dollars.
 
 33
-00:01:49,100 --> 00:01:52,880
-For example: Which charity would you help?
+00:01:54,230 --> 00:01:56,990
+They made a profit of 30 dollars.
 
 34
-00:01:52,930 --> 00:02:12,000
-To make 100 brownies they need: 16 eggs (2.50 dollars), 1 kilogram of flour (1.50 dollars), 2 kilograms of sugar (3 dollars), 1 kilogram of chocolate (8 dollars) and 100 paper bags (5 dollars).
+00:01:57,040 --> 00:02:00,020
+All the money went to an animal charity.
 
 35
-00:02:12,050 --> 00:02:15,040
-The total cost is 20 dollars.
+00:02:00,070 --> 00:02:02,450
+The total was 50 dollars.
 
 36
-00:02:15,090 --> 00:02:19,710
-With countable nouns use many, a few, a lot of, enough.
+00:02:02,500 --> 00:02:05,710
+The brownies cost one dollar per piece.
 
 37
-00:02:19,760 --> 00:02:24,780
-With uncountable nouns use much, a little, a lot of, enough.
+00:02:05,760 --> 00:02:09,880
+The class wants to raise money for the shelter.
 
 38
-00:02:24,830 --> 00:02:30,120
-Use some in positive sentences and any in questions and negatives.
+00:02:09,930 --> 00:02:10,660
+Your turn.
 
 39
-00:02:30,170 --> 00:02:33,040
-For example: We need a few eggs.
+00:02:10,710 --> 00:02:19,620
+Pause the video and write your own sentence with charity.
 
 40
-00:02:33,090 --> 00:02:35,070
-There isn't much flour.
+00:02:19,670 --> 00:02:21,070
+Here is one example.
 
 41
-00:02:35,120 --> 00:02:37,060
-Have we got enough sugar?
+00:02:21,120 --> 00:02:24,530
+All the money went to an animal charity.
 
 42
-00:02:37,110 --> 00:02:38,540
-Let's try together.
+00:02:24,580 --> 00:02:26,770
+Now write a question with charity.
 
 43
-00:02:38,590 --> 00:02:44,520
-We need blank eggs: only three.
+00:02:26,820 --> 00:02:32,370
+Pause the video.
 
 44
-00:02:44,570 --> 00:02:44,940
-A few!
+00:02:32,420 --> 00:02:36,240
+For example: Which charity would you help?
 
 45
-00:02:44,990 --> 00:02:47,700
-We need a few eggs: only three.
+00:02:36,290 --> 00:02:39,530
+Pause the video and answer.
 
 46
-00:02:47,750 --> 00:02:48,560
-And this one.
+00:02:39,580 --> 00:02:41,210
+The answer is: profit.
 
 47
-00:02:48,610 --> 00:02:54,100
-There isn't blank butter left.
+00:02:41,260 --> 00:02:44,600
+They made a profit of thirty dollars.
 
 48
-00:02:54,150 --> 00:02:54,450
-Much!
+00:02:44,650 --> 00:02:47,440
+Quantifiers tell us how much or how many.
 
 49
-00:02:54,500 --> 00:02:57,050
-There isn't much butter left.
+00:02:47,490 --> 00:02:51,800
+The right one depends on whether we can count the noun.
 
 50
-00:02:57,100 --> 00:02:59,630
-Leo writes: How much bags do we need?
+00:02:51,850 --> 00:02:56,020
+Countable nouns, like eggs and bags: many, a few.
 
 51
-00:02:59,680 --> 00:03:04,930
-Can you spot the mistake?
+00:02:56,070 --> 00:03:00,250
+Uncountable nouns, like flour and money: much, a little.
 
 52
-00:03:04,980 --> 00:03:05,900
-We need many.
+00:03:00,300 --> 00:03:03,290
+A lot of and enough go with both.
 
 53
-00:03:05,950 --> 00:03:08,340
-How many bags do we need?
+00:03:03,340 --> 00:03:06,570
+Pause the video and answer.
 
 54
-00:03:08,390 --> 00:03:10,980
-Now think about The brownie stall.
+00:03:06,620 --> 00:03:09,180
+The answer is: uncountable nouns.
 
 55
-00:03:11,030 --> 00:03:14,480
-Pause the video and choose.
+00:03:09,230 --> 00:03:11,780
+Much flour, a little salt.
 
 56
-00:03:14,530 --> 00:03:17,320
-To raise money for an animal charity!
+00:03:11,830 --> 00:03:15,140
+Many and a few: with countable nouns.
 
 57
-00:03:17,370 --> 00:03:20,720
-To raise money for an animal charity.
+00:03:15,190 --> 00:03:18,910
+Much and a little: with uncountable nouns.
 
 58
-00:03:20,770 --> 00:03:21,870
-Let's remember.
+00:03:18,960 --> 00:03:21,730
+A lot of and enough: with both.
 
 59
-00:03:21,920 --> 00:03:26,630
-With countable nouns use many, a few, a lot of, enough.
+00:03:21,780 --> 00:03:24,590
+Some: in positive sentences.
 
 60
-00:03:26,680 --> 00:03:29,480
-For example: We need a few eggs.
+00:03:24,640 --> 00:03:27,530
+Any: in questions and negatives.
 
 61
-00:03:29,530 --> 00:03:35,950
+00:03:27,580 --> 00:03:30,930
+Pause the video and answer.
+
+62
+00:03:30,980 --> 00:03:33,320
+The answer is: countable nouns.
+
+63
+00:03:33,370 --> 00:03:35,570
+Many bags, a few eggs.
+
+64
+00:03:35,620 --> 00:03:36,390
+Example 1.
+
+65
+00:03:36,440 --> 00:03:38,920
+We need blank eggs: only three.
+
+66
+00:03:38,970 --> 00:03:44,460
+Think first.
+
+67
+00:03:44,510 --> 00:03:46,770
+We need a few eggs: only three.
+
+68
+00:03:46,820 --> 00:03:51,430
+Eggs are countable, and three is a small number: a few.
+
+69
+00:03:51,480 --> 00:03:52,260
+Example 2.
+
+70
+00:03:52,310 --> 00:03:54,730
+There isn't blank butter left.
+
+71
+00:03:54,780 --> 00:04:00,270
+Think first.
+
+72
+00:04:00,320 --> 00:04:02,540
+There isn't much butter left.
+
+73
+00:04:02,590 --> 00:04:05,510
+Butter is uncountable, so much.
+
+74
+00:04:05,560 --> 00:04:09,600
+Many butter is wrong, because we can't count butter.
+
+75
+00:04:09,650 --> 00:04:10,410
+Example 3.
+
+76
+00:04:10,460 --> 00:04:12,490
+How blank bags do we need?
+
+77
+00:04:12,540 --> 00:04:18,000
+Think first.
+
+78
+00:04:18,050 --> 00:04:19,830
+How many bags do we need?
+
+79
+00:04:19,880 --> 00:04:22,500
+Bags are countable: how many.
+
+80
+00:04:22,550 --> 00:04:23,310
+Example 4.
+
+81
+00:04:23,360 --> 00:04:25,650
+Add blank salt, just a pinch.
+
+82
+00:04:25,700 --> 00:04:31,170
+Think first.
+
+83
+00:04:31,220 --> 00:04:33,510
+Add a little salt, just a pinch.
+
+84
+00:04:33,560 --> 00:04:38,530
+Salt is uncountable, and a pinch is a small amount: a little.
+
+85
+00:04:38,580 --> 00:04:41,850
+Pause the video and answer.
+
+86
+00:04:41,900 --> 00:04:43,420
+The answer is: much.
+
+87
+00:04:43,470 --> 00:04:46,320
+Sugar is uncountable, so much.
+
+88
+00:04:46,370 --> 00:04:47,140
+Example 5.
+
+89
+00:04:47,190 --> 00:04:49,100
+Have we got blank sugar?
+
+90
+00:04:49,150 --> 00:04:54,630
+Think first.
+
+91
+00:04:54,680 --> 00:04:56,290
+Have we got any sugar?
+
+92
+00:04:56,340 --> 00:04:58,810
+In a question, we use any.
+
+93
+00:04:58,860 --> 00:04:59,630
+Example 6.
+
+94
+00:04:59,680 --> 00:05:03,220
+We need blank chocolate, one whole kilogram.
+
+95
+00:05:03,270 --> 00:05:08,750
+Think first.
+
+96
+00:05:08,800 --> 00:05:12,310
+We need a lot of chocolate, one whole kilogram.
+
+97
+00:05:12,360 --> 00:05:16,040
+A lot of works with uncountable nouns too.
+
+98
+00:05:16,090 --> 00:05:16,870
+Example 7.
+
+99
+00:05:16,920 --> 00:05:19,200
+How blank money did we make?
+
+100
+00:05:19,250 --> 00:05:24,740
+Think first.
+
+101
+00:05:24,790 --> 00:05:26,850
+How much money did we make?
+
+102
+00:05:26,900 --> 00:05:29,810
+Money is uncountable: how much.
+
+103
+00:05:29,860 --> 00:05:30,610
+Example 8.
+
+104
+00:05:30,660 --> 00:05:34,030
+We didn't have blank brownies for everyone.
+
+105
+00:05:34,080 --> 00:05:39,540
+Think first.
+
+106
+00:05:39,590 --> 00:05:42,530
+We didn't have enough brownies for everyone.
+
+107
+00:05:42,580 --> 00:05:45,400
+Enough means as many as we needed.
+
+108
+00:05:45,450 --> 00:05:48,880
+Pause the video and answer.
+
+109
+00:05:48,930 --> 00:05:50,440
+The answer is: a few.
+
+110
+00:05:50,490 --> 00:05:53,300
+Apples are countable, so a few.
+
+111
+00:05:53,350 --> 00:05:55,400
+Look at these two sentences.
+
+112
+00:05:55,450 --> 00:05:56,820
+We need a few eggs.
+
+113
+00:05:56,870 --> 00:05:59,390
+And: We need a little milk.
+
+114
+00:05:59,440 --> 00:06:02,330
+Why is it a few eggs, but a little milk?
+
+115
+00:06:02,380 --> 00:06:11,730
+Pause and explain it in your own words.
+
+116
+00:06:11,780 --> 00:06:13,910
+Eggs are countable, so a few.
+
+117
+00:06:13,960 --> 00:06:16,930
+Milk is uncountable, so a little.
+
+118
+00:06:16,980 --> 00:06:19,160
+Look at these two sentences.
+
+119
+00:06:19,210 --> 00:06:21,080
+There are some brownies.
+
+120
+00:06:21,130 --> 00:06:24,110
+And: There aren't any brownies.
+
+121
+00:06:24,160 --> 00:06:26,160
+Why some in A, but any in B?
+
+122
+00:06:26,210 --> 00:06:35,570
+Pause and explain it in your own words.
+
+123
+00:06:35,620 --> 00:06:38,010
+Sentence A is positive, so some.
+
+124
+00:06:38,060 --> 00:06:40,930
+Sentence B is negative, so any.
+
+125
+00:06:40,980 --> 00:06:45,100
+A student wrote: We need a little eggs for the brownies.
+
+126
+00:06:45,150 --> 00:06:55,660
+Pause the video and fix it.
+
+127
+00:06:55,710 --> 00:06:56,980
+Can we count eggs?
+
+128
+00:06:57,030 --> 00:06:59,210
+Yes: one egg, two eggs.
+
+129
+00:06:59,260 --> 00:07:02,770
+Countable nouns take a few, not a little.
+
+130
+00:07:02,820 --> 00:07:04,790
+A little becomes a few.
+
+131
+00:07:04,840 --> 00:07:10,030
+So the correct sentence is: We need a few eggs for the brownies.
+
+132
+00:07:10,080 --> 00:07:13,460
+Pause the video and answer.
+
+133
+00:07:13,510 --> 00:07:16,190
+The answer is: Have we got any eggs?
+
+134
+00:07:16,240 --> 00:07:19,620
+Questions, so any; eggs are countable.
+
+135
+00:07:19,670 --> 00:07:22,550
+We need a lot of lemons and a little sugar.
+
+136
+00:07:22,600 --> 00:07:26,040
+We don't need much ice, but we need enough cups.
+
+137
+00:07:26,090 --> 00:07:28,510
+Have we got any money for a sign?
+
+138
+00:07:28,560 --> 00:07:30,330
+Only a few coins!
+
+139
+00:07:30,380 --> 00:07:33,510
+Now write a plan for your own stall.
+
+140
+00:07:33,560 --> 00:07:36,160
+Let's look back at today's lesson.
+
+141
+00:07:36,210 --> 00:07:39,520
+You can now read about a small business.
+
+142
+00:07:39,570 --> 00:07:43,430
+You can now use many, much, a few and a little.
+
+143
+00:07:43,480 --> 00:07:46,590
+You can now use some, any and enough.
+
+144
+00:07:46,640 --> 00:07:49,930
+Many and a few go with countable nouns.
+
+145
+00:07:49,980 --> 00:07:53,910
+Much and a little go with uncountable nouns.
+
+146
+00:07:53,960 --> 00:07:59,160
+Some is for positive sentences, and any is for questions and negatives.
+
+147
+00:07:59,210 --> 00:08:01,120
+Now go to Practice.
+
+148
+00:08:01,170 --> 00:08:07,670
 Well done, shining star! Now practise lesson 5.2 on Camday.

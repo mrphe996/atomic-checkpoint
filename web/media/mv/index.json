@@ -169150,10 +169150,811 @@
    "burned": true
   },
   "5.1": {
-   "src": "media/mv/e6/5-1.mp4?v=10526613",
+   "src": "media/mv/e6/5-1.mp4?v=23711339",
    "poster": "media/mv/e6/5-1_poster.jpg",
    "srt": "media/mv/e6/5-1.srt",
-   "dur": 209.52,
+   "dur": 507.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.56,
+     "I'm Bao."
+    ],
+    [
+     3.24,
+     "Stage 6 English."
+    ],
+    [
+     4.6,
+     "Lesson 5.1: Spend or save?"
+    ],
+    [
+     7.62,
+     "In this lesson, you will learn to talk about spending and saving."
+    ],
+    [
+     13.24,
+     "You will also compare how people do things."
+    ],
+    [
+     17.0,
+     "And you will use faster, more carefully and better."
+    ],
+    [
+     21.47,
+     "We often compare how people do things: who works harder, who saves better."
+    ],
+    [
+     27.01,
+     "Comparative adverbs make these comparisons clear."
+    ],
+    [
+     31.22,
+     "Quiz question: you get twenty dollars for your birthday."
+    ],
+    [
+     35.56,
+     "Do you spend it quickly, or save some?"
+    ],
+    [
+     39.06,
+     "Leo: I spend money more quickly than I save it!"
+    ],
+    [
+     43.13,
+     "Noor: I save more carefully than Leo."
+    ],
+    [
+     46.04,
+     "Good things last longer."
+    ],
+    [
+     48.48,
+     "Result: mostly SAVE?"
+    ],
+    [
+     50.06,
+     "You plan better than most people."
+    ],
+    [
+     53.22,
+     "Look at the words in bold."
+    ],
+    [
+     55.02,
+     "What are they comparing?"
+    ],
+    [
+     60.24,
+     "They compare how people do things."
+    ],
+    [
+     62.82,
+     "They are comparative adverbs."
+    ],
+    [
+     65.58,
+     "Pause the video and answer."
+    ],
+    [
+     69.02,
+     "The answer is: twenty dollars."
+    ],
+    [
+     71.12,
+     "You get twenty dollars for your birthday."
+    ],
+    [
+     74.53,
+     "Save: to keep money so you can use it later."
+    ],
+    [
+     77.84,
+     "Spend: to use money to buy things."
+    ],
+    [
+     80.95,
+     "Afford: to have enough money to buy something."
+    ],
+    [
+     84.37,
+     "Bargain: something you buy for a lower price than usual."
+    ],
+    [
+     89.09,
+     "Pocket money: money that parents give children regularly."
+    ],
+    [
+     93.55,
+     "Budget: a plan for how to spend your money."
+    ],
+    [
+     97.46,
+     "Quality: how good something is."
+    ],
+    [
+     99.87,
+     "Last: to stay in good condition."
+    ],
+    [
+     102.9,
+     "I save some of my money every week."
+    ],
+    [
+     105.65,
+     "Don't spend all your money at once."
+    ],
+    [
+     108.84,
+     "We can't afford a new car this year."
+    ],
+    [
+     111.85,
+     "The bike was a bargain at only ten dollars."
+    ],
+    [
+     115.6,
+     "Leo gets pocket money every Saturday."
+    ],
+    [
+     118.8,
+     "Make a budget before you go shopping."
+    ],
+    [
+     122.19,
+     "Good quality shoes last longer."
+    ],
+    [
+     125.03,
+     "These boots will last for years."
+    ],
+    [
+     127.92,
+     "Your turn."
+    ],
+    [
+     128.69,
+     "Pause the video and write your own sentence with pocket money."
+    ],
+    [
+     138.05,
+     "Here is one example."
+    ],
+    [
+     139.58,
+     "Leo gets pocket money every Saturday."
+    ],
+    [
+     142.95,
+     "Now write a question with pocket money."
+    ],
+    [
+     145.86,
+     "Pause the video."
+    ],
+    [
+     151.6,
+     "For example: Do you get pocket money?"
+    ],
+    [
+     154.79,
+     "Pause the video and answer."
+    ],
+    [
+     158.14,
+     "The answer is: bargain."
+    ],
+    [
+     159.95,
+     "Half price is a bargain."
+    ],
+    [
+     162.39,
+     "Adverbs describe how we do something."
+    ],
+    [
+     165.25,
+     "Comparative adverbs compare how two people or things do it."
+    ],
+    [
+     170.36,
+     "Short adverbs add e r: fast, faster."
+    ],
+    [
+     173.16,
+     "Long, longer."
+    ],
+    [
+     174.17,
+     "Hard, harder."
+    ],
+    [
+     175.74,
+     "Adverbs ending in l y use more or less: more quickly, less carefully."
+    ],
+    [
+     181.48,
+     "Pause the video and answer."
+    ],
+    [
+     184.78,
+     "The answer is: how people do things."
+    ],
+    [
+     187.44,
+     "She saves more carefully than me."
+    ],
+    [
+     190.42,
+     "Short adverbs: add e r, then than."
+    ],
+    [
+     193.45,
+     "Adverbs ending in l y: more, then the adverb."
+    ],
+    [
+     197.35,
+     "Less, then the adverb, for the opposite."
+    ],
+    [
+     200.71,
+     "Well becomes better."
+    ],
+    [
+     202.27,
+     "Badly becomes worse."
+    ],
+    [
+     204.39,
+     "Don't use more with e r."
+    ],
+    [
+     206.57,
+     "Pause the video and answer."
+    ],
+    [
+     209.88,
+     "The answer is: more plus adverb."
+    ],
+    [
+     212.38,
+     "More quickly, more carefully."
+    ],
+    [
+     215.18,
+     "Example 1."
+    ],
+    [
+     216.01,
+     "Expensive shoes usually last blank than cheap ones."
+    ],
+    [
+     220.23,
+     "Use: long."
+    ],
+    [
+     221.05,
+     "Think first."
+    ],
+    [
+     226.6,
+     "Expensive shoes usually last longer than cheap ones."
+    ],
+    [
+     230.5,
+     "Long is short, so we add e r."
+    ],
+    [
+     233.23,
+     "Example 2."
+    ],
+    [
+     234.02,
+     "I spend money blank than I can save it."
+    ],
+    [
+     237.1,
+     "Use: quickly."
+    ],
+    [
+     238.12,
+     "Think first."
+    ],
+    [
+     243.62,
+     "I spend money more quickly than I can save it."
+    ],
+    [
+     246.95,
+     "Quickly ends in l y, so more quickly."
+    ],
+    [
+     250.18,
+     "Quicklier is wrong."
+    ],
+    [
+     251.68,
+     "With l y adverbs, use more."
+    ],
+    [
+     254.35,
+     "Example 3."
+    ],
+    [
+     255.15,
+     "If you buy it yourself, you look after it blank."
+    ],
+    [
+     258.99,
+     "Use: carefully."
+    ],
+    [
+     260.18,
+     "Think first."
+    ],
+    [
+     265.69,
+     "If you buy it yourself, you look after it more carefully."
+    ],
+    [
+     269.79,
+     "Carefully ends in l y: more carefully."
+    ],
+    [
+     273.08,
+     "Example 4."
+    ],
+    [
+     273.87,
+     "My sister saves blank than I do."
+    ],
+    [
+     276.43,
+     "Use: well."
+    ],
+    [
+     277.23,
+     "Think first."
+    ],
+    [
+     282.74,
+     "My sister saves better than I do."
+    ],
+    [
+     285.3,
+     "Well is irregular: better."
+    ],
+    [
+     287.86,
+     "Pause the video and answer."
+    ],
+    [
+     291.39,
+     "The answer is: longer."
+    ],
+    [
+     293.16,
+     "Short adverb, so -er."
+    ],
+    [
+     295.41,
+     "Example 5."
+    ],
+    [
+     296.22,
+     "Our team played blank than last week."
+    ],
+    [
+     299.24,
+     "Use: badly."
+    ],
+    [
+     300.13,
+     "Think first."
+    ],
+    [
+     305.66,
+     "Our team played worse than last week."
+    ],
+    [
+     308.47,
+     "Badly is irregular: worse."
+    ],
+    [
+     310.99,
+     "Example 6."
+    ],
+    [
+     311.81,
+     "He works blank than his brother."
+    ],
+    [
+     314.43,
+     "Use: hard."
+    ],
+    [
+     315.25,
+     "Think first."
+    ],
+    [
+     320.78,
+     "He works harder than his brother."
+    ],
+    [
+     323.3,
+     "Hard is short: harder."
+    ],
+    [
+     325.53,
+     "Example 7."
+    ],
+    [
+     326.34,
+     "She chooses blank than me."
+    ],
+    [
+     328.46,
+     "Use: wisely."
+    ],
+    [
+     329.44,
+     "Think first."
+    ],
+    [
+     334.97,
+     "She chooses more wisely than me."
+    ],
+    [
+     337.38,
+     "Wisely ends in l y: more wisely."
+    ],
+    [
+     340.33,
+     "Example 8."
+    ],
+    [
+     341.16,
+     "The bus came blank than usual."
+    ],
+    [
+     343.64,
+     "Use: late."
+    ],
+    [
+     344.47,
+     "Think first."
+    ],
+    [
+     350.01,
+     "The bus came later than usual."
+    ],
+    [
+     352.25,
+     "Late ends in e, so we add only r: later."
+    ],
+    [
+     355.79,
+     "Pause the video and answer."
+    ],
+    [
+     359.25,
+     "The answer is: better."
+    ],
+    [
+     360.94,
+     "Well, so better."
+    ],
+    [
+     362.71,
+     "Look at these two sentences."
+    ],
+    [
+     364.91,
+     "Leo runs fast."
+    ],
+    [
+     366.01,
+     "And: Leo runs faster than Noor."
+    ],
+    [
+     369.0,
+     "Which sentence compares two people?"
+    ],
+    [
+     371.7,
+     "Pause and explain it in your own words."
+    ],
+    [
+     381.27,
+     "Sentence B."
+    ],
+    [
+     382.12,
+     "Faster than compares Leo and Noor."
+    ],
+    [
+     384.74,
+     "Sentence A only describes how Leo runs."
+    ],
+    [
+     388.29,
+     "Look at these two sentences."
+    ],
+    [
+     390.44,
+     "She saves better than me."
+    ],
+    [
+     392.35,
+     "And: She is a better saver than me."
+    ],
+    [
+     395.58,
+     "In which sentence is better an adverb?"
+    ],
+    [
+     398.3,
+     "Pause and explain it in your own words."
+    ],
+    [
+     407.64,
+     "In sentence A, better describes how she saves, so it is an adverb."
+    ],
+    [
+     412.61,
+     "In sentence B, better describes the noun saver, so it is an adjective."
+    ],
+    [
+     418.44,
+     "A student wrote: My sister saves more better than me."
+    ],
+    [
+     422.49,
+     "Pause the video and fix it."
+    ],
+    [
+     433.1,
+     "Better is already a comparative."
+    ],
+    [
+     436.12,
+     "We don't use more with better."
+    ],
+    [
+     438.85,
+     "Take away more."
+    ],
+    [
+     440.85,
+     "So the correct sentence is: My sister saves better than me."
+    ],
+    [
+     445.9,
+     "Pause the video and answer."
+    ],
+    [
+     449.41,
+     "The answer is: I spend money more quickly than I save it."
+    ],
+    [
+     453.83,
+     "More plus quickly."
+    ],
+    [
+     455.77,
+     "I spend money more slowly than my brother."
+    ],
+    [
+     459.51,
+     "He buys things more quickly, but his toys break faster."
+    ],
+    [
+     464.13,
+     "I think I choose better, because my things last longer."
+    ],
+    [
+     468.21,
+     "Now compare how you and a friend spend money."
+    ],
+    [
+     472.2,
+     "Let's look back at today's lesson."
+    ],
+    [
+     474.8,
+     "You can now talk about spending and saving."
+    ],
+    [
+     478.73,
+     "You can now compare how people do things."
+    ],
+    [
+     482.22,
+     "You can now use faster, more carefully and better."
+    ],
+    [
+     486.45,
+     "Comparative adverbs compare how people do things."
+    ],
+    [
+     490.51,
+     "Short adverbs add e r."
+    ],
+    [
+     492.15,
+     "Adverbs ending in l y use more."
+    ],
+    [
+     495.01,
+     "Well becomes better, and badly becomes worse."
+    ],
+    [
+     498.5,
+     "Now go to Practice."
+    ],
+    [
+     500.53,
+     "Well done, shining star! Now practise lesson 5.1 on Camday."
+    ]
+   ],
+   "times": {
+    "5.1-k1": 67.97,
+    "5.1-k2": 157.09,
+    "5.1-k3": 183.73,
+    "5.1-k4": 208.83,
+    "5.1-k5": 290.34,
+    "5.1-k6": 358.2,
+    "5.1-k7": 448.36
+   },
+   "chapters": [
+    [
+     7.37,
+     "Today's lesson"
+    ],
+    [
+     21.22,
+     "Why do we learn this?"
+    ],
+    [
+     30.97,
+     "The Market Square money quiz"
+    ],
+    [
+     52.97,
+     "What do you notice?"
+    ],
+    [
+     65.33,
+     "Pause question"
+    ],
+    [
+     74.28,
+     "New words"
+    ],
+    [
+     88.83,
+     "More new words"
+    ],
+    [
+     102.65,
+     "Words in action"
+    ],
+    [
+     108.59,
+     "Words in action"
+    ],
+    [
+     115.35,
+     "Words in action"
+    ],
+    [
+     121.94,
+     "Words in action"
+    ],
+    [
+     127.67,
+     "Your turn to write"
+    ],
+    [
+     154.54,
+     "Pause question"
+    ],
+    [
+     162.14,
+     "What it means"
+    ],
+    [
+     181.23,
+     "Pause question"
+    ],
+    [
+     190.17,
+     "How to make it"
+    ],
+    [
+     206.32,
+     "Pause question"
+    ],
+    [
+     214.93,
+     "Worked example 1"
+    ],
+    [
+     232.98,
+     "Worked example 2"
+    ],
+    [
+     254.1,
+     "Worked example 3"
+    ],
+    [
+     272.83,
+     "Worked example 4"
+    ],
+    [
+     287.62,
+     "Pause question"
+    ],
+    [
+     295.16,
+     "Worked example 5"
+    ],
+    [
+     310.74,
+     "Worked example 6"
+    ],
+    [
+     325.28,
+     "Worked example 7"
+    ],
+    [
+     340.08,
+     "Worked example 8"
+    ],
+    [
+     355.54,
+     "Pause question"
+    ],
+    [
+     362.46,
+     "Spot the difference"
+    ],
+    [
+     388.04,
+     "Spot the difference"
+    ],
+    [
+     418.19,
+     "Fix the mistake"
+    ],
+    [
+     445.65,
+     "Pause question"
+    ],
+    [
+     455.52,
+     "Use it: saver or spender?"
+    ],
+    [
+     471.95,
+     "What we learned today"
+    ],
+    [
+     486.2,
+     "Key points"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.2": {
+   "src": "media/mv/e6/5-2.mp4?v=22347912",
+   "poster": "media/mv/e6/5-2_poster.jpg",
+   "srt": "media/mv/e6/5-2.srt",
+   "dur": 487.72,
    "captions": [
     [
      0.6,
@@ -169169,1279 +169970,1497 @@
     ],
     [
      4.59,
-     "Lesson 5.1: Spend or save?"
-    ],
-    [
-     7.6,
-     "The Market Square has a big screen with a money quiz."
-    ],
-    [
-     11.68,
-     "Every explorer must answer before the stalls open."
-    ],
-    [
-     16.08,
-     "Save: to keep money so you can use it later."
-    ],
-    [
-     19.36,
-     "Spend: to use money to buy things."
-    ],
-    [
-     22.45,
-     "Afford: to have enough money to buy something."
-    ],
-    [
-     25.98,
-     "Bargain: something you buy for a lower price than usual."
-    ],
-    [
-     30.83,
-     "Pocket money: money that parents give children regularly."
-    ],
-    [
-     35.25,
-     "Budget: a plan for how to spend your money."
-    ],
-    [
-     39.13,
-     "Quality: how good something is."
-    ],
-    [
-     41.56,
-     "Last: to stay in good condition."
-    ],
-    [
-     44.61,
-     "Quick check."
-    ],
-    [
-     45.48,
-     "Pause the video and choose."
-    ],
-    [
-     48.85,
-     "Save!"
-    ],
-    [
-     49.22,
-     "Save means to keep money so you can use it later."
-    ],
-    [
-     53.36,
-     "I save some of my money every week."
-    ],
-    [
-     55.99,
-     "Don't spend all your money at once."
-    ],
-    [
-     58.97,
-     "We can't afford a new car this year."
-    ],
-    [
-     62.25,
-     "The bike was a bargain at only ten dollars."
-    ],
-    [
-     65.97,
-     "Leo gets pocket money every Saturday."
-    ],
-    [
-     69.41,
-     "Make a budget before you go shopping."
-    ],
-    [
-     72.47,
-     "Good quality shoes last longer."
-    ],
-    [
-     75.1,
-     "These boots will last for years."
-    ],
-    [
-     78.03,
-     "Your turn."
-    ],
-    [
-     78.8,
-     "Pause the video and write your own sentence with pocket money."
-    ],
-    [
-     88.14,
-     "Here is one example."
-    ],
-    [
-     89.75,
-     "Leo gets pocket money every Saturday."
-    ],
-    [
-     93.26,
-     "Now write a question with pocket money."
-    ],
-    [
-     96.19,
-     "Pause the video."
-    ],
-    [
-     101.94,
-     "For example: Do you get pocket money?"
-    ],
-    [
-     105.22,
-     "1."
-    ],
-    [
-     106.56,
-     "You get 20 dollars for your birthday."
-    ],
-    [
-     109.11,
-     "Do you spend it quickly, or save some for later?"
-    ],
-    [
-     112.97,
-     "Adverbs describe how we do something."
-    ],
-    [
-     116.25,
-     "To compare, add -er to short adverbs (faster, longer, harder) or use more or less plus adverb (more quickly, more carefully)."
-    ],
-    [
-     126.29,
-     "Irregular: well, better, badly, worse."
-    ],
-    [
-     129.68,
-     "For example: I spend money more quickly than I save it."
-    ],
-    [
-     134.52,
-     "Good shoes last longer."
-    ],
-    [
-     136.81,
-     "She chooses better than me."
-    ],
-    [
-     139.35,
-     "Let's try together."
-    ],
-    [
-     140.86,
-     "Expensive shoes usually last blank than cheap ones."
-    ],
-    [
-     148.45,
-     "Longer!"
-    ],
-    [
-     149.0,
-     "Expensive shoes usually last longer than cheap ones."
-    ],
-    [
-     153.67,
-     "And this one."
-    ],
-    [
-     154.67,
-     "I spend money blank than I can save it."
-    ],
-    [
-     161.22,
-     "More quickly!"
-    ],
-    [
-     162.16,
-     "I spend money more quickly than I can save it."
-    ],
-    [
-     166.05,
-     "Leo writes: If you buy it yourself, you look after it carefuller."
-    ],
-    [
-     170.8,
-     "Can you spot the mistake?"
-    ],
-    [
-     176.18,
-     "We need more carefully."
-    ],
-    [
-     177.95,
-     "If you buy it yourself, you look after it more carefully."
-    ],
-    [
-     182.89,
-     "Now think about The Market Square money quiz."
-    ],
-    [
-     186.32,
-     "Pause the video and choose."
-    ],
-    [
-     189.78,
-     "Before the stalls open!"
-    ],
-    [
-     191.62,
-     "Before the stalls open."
-    ],
-    [
-     194.01,
-     "Let's remember."
-    ],
-    [
-     195.16,
-     "Adverbs describe how we do something."
-    ],
-    [
-     198.55,
-     "For example: I spend money more quickly than I save it."
-    ],
-    [
-     203.04,
-     "Well done, shining star! Now practise lesson 5.1 on Camday."
-    ]
-   ],
-   "times": {
-    "5.1-k1": 47.8,
-    "5.1-k2": 188.73
-   },
-   "chapters": [
-    [
-     7.35,
-     "The Market Square money quiz"
-    ],
-    [
-     15.83,
-     "New words"
-    ],
-    [
-     30.58,
-     "More new words"
-    ],
-    [
-     44.36,
-     "Quick check"
-    ],
-    [
-     53.12,
-     "Words in action"
-    ],
-    [
-     58.72,
-     "Words in action"
-    ],
-    [
-     65.72,
-     "Words in action"
-    ],
-    [
-     72.22,
-     "Words in action"
-    ],
-    [
-     77.78,
-     "Your turn to write"
-    ],
-    [
-     104.97,
-     "Read along: The Market Square money quiz"
-    ],
-    [
-     112.72,
-     "Comparative adverbs"
-    ],
-    [
-     134.27,
-     "Comparative adverbs"
-    ],
-    [
-     139.1,
-     "Together"
-    ],
-    [
-     165.8,
-     "Spot the mistake"
-    ],
-    [
-     182.64,
-     "Your turn"
-    ],
-    [
-     193.76,
-     "Remember"
-    ]
-   ],
-   "up": false,
-   "burned": true
-  },
-  "5.2": {
-   "src": "media/mv/e6/5-2.mp4?v=10665813",
-   "poster": "media/mv/e6/5-2_poster.jpg",
-   "srt": "media/mv/e6/5-2.srt",
-   "dur": 216.0,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.59,
-     "I'm Bao."
-    ],
-    [
-     3.28,
-     "Stage 6 English."
-    ],
-    [
-     4.66,
      "Lesson 5.2: The brownie business."
     ],
     [
-     8.31,
-     "Two explorers, Ana and Kofi, want to raise money for an animal charity."
+     8.2,
+     "In this lesson, you will learn to read about a small business."
     ],
     [
-     13.54,
-     "They decide to sell brownies at the Market Square."
+     12.62,
+     "You will also use many, much, a few and a little."
     ],
     [
-     17.78,
+     16.64,
+     "And you will use some, any and enough."
+    ],
+    [
+     19.97,
+     "When you cook, shop or plan a business, you need to say how much and how many."
+    ],
+    [
+     25.57,
+     "Quantifiers help you do that."
+    ],
+    [
+     28.2,
+     "Ana and Kofi want to raise money for an animal charity, so they bake brownies."
+    ],
+    [
+     34.16,
+     "They need a lot of chocolate, a few eggs and a little salt."
+    ],
+    [
+     39.07,
+     "On market day, they sell all the brownies."
+    ],
+    [
+     42.26,
+     "There aren't any left!"
+    ],
+    [
+     44.49,
+     "Kofi: We didn't have enough brownies!"
+    ],
+    [
+     47.64,
+     "Look at the words in bold."
+    ],
+    [
+     49.55,
+     "What do they tell us?"
+    ],
+    [
+     54.64,
+     "They tell us how much or how many."
+    ],
+    [
+     57.21,
+     "They are called quantifiers."
+    ],
+    [
+     59.88,
+     "Pause the video and answer."
+    ],
+    [
+     63.22,
+     "The answer is: to raise money for an animal charity."
+    ],
+    [
+     67.1,
+     "They want to raise money for an animal charity."
+    ],
+    [
+     71.15,
      "Entrepreneur: a person who starts a business."
     ],
     [
-     21.18,
+     74.44,
      "Ingredients: the foods you mix to make something."
     ],
     [
-     25.44,
+     78.57,
      "Cost: the money you pay to make or buy something."
     ],
     [
-     29.2,
+     82.32,
      "Profit: the money you make after paying all the costs."
     ],
     [
-     33.89,
+     87.0,
      "Charity: an organisation that helps people in need."
     ],
     [
-     37.61,
+     90.98,
      "Total: the amount when everything is added together."
     ],
     [
-     41.95,
+     95.58,
      "Per: for each."
     ],
     [
-     43.02,
+     96.65,
      "Raise money: to collect money for a good cause."
     ],
     [
-     47.18,
-     "Quick check."
-    ],
-    [
-     48.11,
-     "Pause the video and choose."
-    ],
-    [
-     51.59,
-     "Entrepreneur!"
-    ],
-    [
-     52.64,
-     "Entrepreneur means a person who starts a business."
-    ],
-    [
-     57.24,
+     100.81,
      "Ana is a young entrepreneur with a brownie stall."
     ],
     [
-     61.42,
+     104.98,
      "The ingredients are eggs, flour, sugar and chocolate."
     ],
     [
-     65.77,
+     109.71,
      "The total cost of the ingredients was 20 dollars."
     ],
     [
-     69.98,
+     114.23,
      "They made a profit of 30 dollars."
     ],
     [
-     72.9,
+     117.04,
      "All the money went to an animal charity."
     ],
     [
-     76.2,
+     120.07,
      "The total was 50 dollars."
     ],
     [
-     78.8,
+     122.5,
      "The brownies cost one dollar per piece."
     ],
     [
-     82.42,
+     125.76,
      "The class wants to raise money for the shelter."
     ],
     [
-     86.33,
+     129.93,
      "Your turn."
     ],
     [
-     87.09,
+     130.71,
      "Pause the video and write your own sentence with charity."
     ],
     [
-     95.93,
+     139.67,
      "Here is one example."
     ],
     [
-     97.42,
+     141.12,
      "All the money went to an animal charity."
     ],
     [
-     100.95,
+     144.58,
      "Now write a question with charity."
     ],
     [
-     103.4,
+     146.82,
      "Pause the video."
     ],
     [
-     109.1,
+     152.42,
      "For example: Which charity would you help?"
     ],
     [
-     112.93,
-     "To make 100 brownies they need: 16 eggs (2.50 dollars), 1 kilogram of flour (1.50 dollars), 2 kilograms of sugar (3 dollars), 1 kilogram of chocolate (8 dollars) and 100 paper bags (5 dollars)."
+     156.29,
+     "Pause the video and answer."
     ],
     [
-     132.05,
-     "The total cost is 20 dollars."
+     159.58,
+     "The answer is: profit."
     ],
     [
-     135.09,
-     "With countable nouns use many, a few, a lot of, enough."
+     161.26,
+     "They made a profit of thirty dollars."
     ],
     [
-     139.76,
-     "With uncountable nouns use much, a little, a lot of, enough."
+     164.65,
+     "Quantifiers tell us how much or how many."
     ],
     [
-     144.83,
-     "Use some in positive sentences and any in questions and negatives."
+     167.49,
+     "The right one depends on whether we can count the noun."
     ],
     [
-     150.17,
-     "For example: We need a few eggs."
+     171.85,
+     "Countable nouns, like eggs and bags: many, a few."
     ],
     [
-     153.09,
-     "There isn't much flour."
+     176.07,
+     "Uncountable nouns, like flour and money: much, a little."
     ],
     [
-     155.12,
-     "Have we got enough sugar?"
+     180.3,
+     "A lot of and enough go with both."
     ],
     [
-     157.11,
-     "Let's try together."
+     183.34,
+     "Pause the video and answer."
     ],
     [
-     158.59,
+     186.62,
+     "The answer is: uncountable nouns."
+    ],
+    [
+     189.23,
+     "Much flour, a little salt."
+    ],
+    [
+     191.83,
+     "Many and a few: with countable nouns."
+    ],
+    [
+     195.19,
+     "Much and a little: with uncountable nouns."
+    ],
+    [
+     198.96,
+     "A lot of and enough: with both."
+    ],
+    [
+     201.78,
+     "Some: in positive sentences."
+    ],
+    [
+     204.64,
+     "Any: in questions and negatives."
+    ],
+    [
+     207.58,
+     "Pause the video and answer."
+    ],
+    [
+     210.98,
+     "The answer is: countable nouns."
+    ],
+    [
+     213.37,
+     "Many bags, a few eggs."
+    ],
+    [
+     215.62,
+     "Example 1."
+    ],
+    [
+     216.44,
      "We need blank eggs: only three."
     ],
     [
-     164.57,
-     "A few!"
+     218.97,
+     "Think first."
     ],
     [
-     164.99,
+     224.51,
      "We need a few eggs: only three."
     ],
     [
-     167.75,
-     "And this one."
+     226.82,
+     "Eggs are countable, and three is a small number: a few."
     ],
     [
-     168.61,
+     231.48,
+     "Example 2."
+    ],
+    [
+     232.31,
      "There isn't blank butter left."
     ],
     [
-     174.15,
-     "Much!"
+     234.78,
+     "Think first."
     ],
     [
-     174.5,
+     240.32,
      "There isn't much butter left."
     ],
     [
-     177.1,
-     "Leo writes: How much bags do we need?"
+     242.59,
+     "Butter is uncountable, so much."
     ],
     [
-     179.68,
-     "Can you spot the mistake?"
+     245.56,
+     "Many butter is wrong, because we can't count butter."
     ],
     [
-     184.98,
-     "We need many."
+     249.65,
+     "Example 3."
     ],
     [
-     185.95,
+     250.46,
+     "How blank bags do we need?"
+    ],
+    [
+     252.54,
+     "Think first."
+    ],
+    [
+     258.05,
      "How many bags do we need?"
     ],
     [
-     188.39,
-     "Now think about The brownie stall."
+     259.88,
+     "Bags are countable: how many."
     ],
     [
-     191.03,
-     "Pause the video and choose."
+     262.55,
+     "Example 4."
     ],
     [
-     194.53,
-     "To raise money for an animal charity!"
+     263.36,
+     "Add blank salt, just a pinch."
     ],
     [
-     197.37,
-     "To raise money for an animal charity."
+     265.7,
+     "Think first."
     ],
     [
-     200.77,
-     "Let's remember."
+     271.22,
+     "Add a little salt, just a pinch."
     ],
     [
-     201.92,
-     "With countable nouns use many, a few, a lot of, enough."
+     273.56,
+     "Salt is uncountable, and a pinch is a small amount: a little."
     ],
     [
-     206.68,
-     "For example: We need a few eggs."
+     278.58,
+     "Pause the video and answer."
     ],
     [
-     209.53,
+     281.9,
+     "The answer is: much."
+    ],
+    [
+     283.47,
+     "Sugar is uncountable, so much."
+    ],
+    [
+     286.37,
+     "Example 5."
+    ],
+    [
+     287.19,
+     "Have we got blank sugar?"
+    ],
+    [
+     289.15,
+     "Think first."
+    ],
+    [
+     294.68,
+     "Have we got any sugar?"
+    ],
+    [
+     296.34,
+     "In a question, we use any."
+    ],
+    [
+     298.86,
+     "Example 6."
+    ],
+    [
+     299.68,
+     "We need blank chocolate, one whole kilogram."
+    ],
+    [
+     303.27,
+     "Think first."
+    ],
+    [
+     308.8,
+     "We need a lot of chocolate, one whole kilogram."
+    ],
+    [
+     312.36,
+     "A lot of works with uncountable nouns too."
+    ],
+    [
+     316.09,
+     "Example 7."
+    ],
+    [
+     316.92,
+     "How blank money did we make?"
+    ],
+    [
+     319.25,
+     "Think first."
+    ],
+    [
+     324.79,
+     "How much money did we make?"
+    ],
+    [
+     326.9,
+     "Money is uncountable: how much."
+    ],
+    [
+     329.86,
+     "Example 8."
+    ],
+    [
+     330.66,
+     "We didn't have blank brownies for everyone."
+    ],
+    [
+     334.08,
+     "Think first."
+    ],
+    [
+     339.59,
+     "We didn't have enough brownies for everyone."
+    ],
+    [
+     342.58,
+     "Enough means as many as we needed."
+    ],
+    [
+     345.45,
+     "Pause the video and answer."
+    ],
+    [
+     348.93,
+     "The answer is: a few."
+    ],
+    [
+     350.49,
+     "Apples are countable, so a few."
+    ],
+    [
+     353.35,
+     "Look at these two sentences."
+    ],
+    [
+     355.45,
+     "We need a few eggs."
+    ],
+    [
+     356.87,
+     "And: We need a little milk."
+    ],
+    [
+     359.44,
+     "Why is it a few eggs, but a little milk?"
+    ],
+    [
+     362.38,
+     "Pause and explain it in your own words."
+    ],
+    [
+     371.78,
+     "Eggs are countable, so a few."
+    ],
+    [
+     373.96,
+     "Milk is uncountable, so a little."
+    ],
+    [
+     376.98,
+     "Look at these two sentences."
+    ],
+    [
+     379.21,
+     "There are some brownies."
+    ],
+    [
+     381.13,
+     "And: There aren't any brownies."
+    ],
+    [
+     384.16,
+     "Why some in A, but any in B?"
+    ],
+    [
+     386.21,
+     "Pause and explain it in your own words."
+    ],
+    [
+     395.62,
+     "Sentence A is positive, so some."
+    ],
+    [
+     398.06,
+     "Sentence B is negative, so any."
+    ],
+    [
+     400.98,
+     "A student wrote: We need a little eggs for the brownies."
+    ],
+    [
+     405.15,
+     "Pause the video and fix it."
+    ],
+    [
+     415.71,
+     "Can we count eggs?"
+    ],
+    [
+     417.03,
+     "Yes: one egg, two eggs."
+    ],
+    [
+     419.26,
+     "Countable nouns take a few, not a little."
+    ],
+    [
+     422.82,
+     "A little becomes a few."
+    ],
+    [
+     424.84,
+     "So the correct sentence is: We need a few eggs for the brownies."
+    ],
+    [
+     430.08,
+     "Pause the video and answer."
+    ],
+    [
+     433.51,
+     "The answer is: Have we got any eggs?"
+    ],
+    [
+     436.24,
+     "Questions, so any; eggs are countable."
+    ],
+    [
+     439.67,
+     "We need a lot of lemons and a little sugar."
+    ],
+    [
+     442.6,
+     "We don't need much ice, but we need enough cups."
+    ],
+    [
+     446.09,
+     "Have we got any money for a sign?"
+    ],
+    [
+     448.56,
+     "Only a few coins!"
+    ],
+    [
+     450.38,
+     "Now write a plan for your own stall."
+    ],
+    [
+     453.56,
+     "Let's look back at today's lesson."
+    ],
+    [
+     456.21,
+     "You can now read about a small business."
+    ],
+    [
+     459.57,
+     "You can now use many, much, a few and a little."
+    ],
+    [
+     463.48,
+     "You can now use some, any and enough."
+    ],
+    [
+     466.64,
+     "Many and a few go with countable nouns."
+    ],
+    [
+     469.98,
+     "Much and a little go with uncountable nouns."
+    ],
+    [
+     473.96,
+     "Some is for positive sentences, and any is for questions and negatives."
+    ],
+    [
+     479.21,
+     "Now go to Practice."
+    ],
+    [
+     481.17,
      "Well done, shining star! Now practise lesson 5.2 on Camday."
     ]
    ],
    "times": {
-    "5.2-k1": 50.54,
-    "5.2-k2": 193.48
+    "5.2-k1": 62.17,
+    "5.2-k2": 158.53,
+    "5.2-k3": 185.57,
+    "5.2-k4": 209.93,
+    "5.2-k5": 280.85,
+    "5.2-k6": 347.88,
+    "5.2-k7": 432.46
    },
    "chapters": [
     [
-     8.06,
+     7.95,
+     "Today's lesson"
+    ],
+    [
+     19.71,
+     "Why do we learn this?"
+    ],
+    [
+     27.95,
      "The brownie stall"
     ],
     [
-     17.53,
+     47.39,
+     "What do you notice?"
+    ],
+    [
+     59.62,
+     "Pause question"
+    ],
+    [
+     70.9,
      "New words"
     ],
     [
-     33.64,
+     86.75,
      "More new words"
     ],
     [
-     46.93,
-     "Quick check"
-    ],
-    [
-     56.99,
+     100.56,
      "Words in action"
     ],
     [
-     65.52,
+     109.46,
      "Words in action"
     ],
     [
-     72.65,
+     116.79,
      "Words in action"
     ],
     [
-     78.55,
+     122.25,
      "Words in action"
     ],
     [
-     86.08,
+     129.68,
      "Your turn to write"
     ],
     [
-     112.68,
-     "Read along: The brownie stall"
+     156.04,
+     "Pause question"
     ],
     [
-     134.84,
-     "Quantifiers"
+     164.4,
+     "What it means"
     ],
     [
-     152.84,
-     "Quantifiers"
+     183.09,
+     "Pause question"
     ],
     [
-     156.86,
-     "Together"
+     191.58,
+     "How to make it"
     ],
     [
-     176.85,
-     "Spot the mistake"
+     207.33,
+     "Pause question"
     ],
     [
-     188.14,
-     "Your turn"
+     215.37,
+     "Worked example 1"
     ],
     [
-     200.52,
-     "Remember"
+     231.23,
+     "Worked example 2"
+    ],
+    [
+     249.4,
+     "Worked example 3"
+    ],
+    [
+     262.3,
+     "Worked example 4"
+    ],
+    [
+     278.33,
+     "Pause question"
+    ],
+    [
+     286.12,
+     "Worked example 5"
+    ],
+    [
+     298.61,
+     "Worked example 6"
+    ],
+    [
+     315.84,
+     "Worked example 7"
+    ],
+    [
+     329.62,
+     "Worked example 8"
+    ],
+    [
+     345.2,
+     "Pause question"
+    ],
+    [
+     353.1,
+     "Spot the difference"
+    ],
+    [
+     376.73,
+     "Spot the difference"
+    ],
+    [
+     400.73,
+     "Fix the mistake"
+    ],
+    [
+     429.83,
+     "Pause question"
+    ],
+    [
+     439.42,
+     "Use it: our lemonade stall"
+    ],
+    [
+     453.31,
+     "What we learned today"
+    ],
+    [
+     466.39,
+     "Key points"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "5.3": {
-   "src": "media/mv/e6/5-3.mp4?v=9720668",
+   "src": "media/mv/e6/5-3.mp4?v=23033191",
    "poster": "media/mv/e6/5-3_poster.jpg",
    "srt": "media/mv/e6/5-3.srt",
-   "dur": 196.56,
+   "dur": 489.88,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.59,
+     2.57,
      "I'm Bao."
     ],
     [
-     3.29,
+     3.26,
      "Stage 6 English."
     ],
     [
-     4.68,
+     4.63,
      "Lesson 5.3: Spending plans."
     ],
     [
-     7.82,
-     "Before the vote, the class reads a guide on the wall of the Market Square meeting room."
+     7.75,
+     "In this lesson, you will learn to take part in a class discussion."
     ],
     [
-     13.9,
+     11.83,
+     "You will also make suggestions with why don't we and how about."
+    ],
+    [
+     17.19,
+     "And you will disagree politely."
+    ],
+    [
+     19.96,
+     "Good teams share ideas and listen to each other."
+    ],
+    [
+     23.32,
+     "Polite suggestions help everyone agree."
+    ],
+    [
+     26.6,
+     "The class has fifty dollars to spend."
+    ],
+    [
+     29.65,
+     "Leo: Why don't we buy new footballs?"
+    ],
+    [
+     32.93,
+     "Noor: That's a good idea, but only some of us play football."
+    ],
+    [
+     37.49,
+     "How about making a garden?"
+    ],
+    [
+     40.01,
+     "Mia: I think we should vote."
+    ],
+    [
+     42.1,
+     "That's a great idea!"
+    ],
+    [
+     44.13,
+     "Look at the phrases in bold."
+    ],
+    [
+     46.32,
+     "Which ones make suggestions, and which ones answer?"
+    ],
+    [
+     53.84,
+     "Why don't we, how about and I think we should make suggestions."
+    ],
+    [
+     58.41,
+     "That's a good idea, but disagrees politely."
+    ],
+    [
+     62.08,
+     "Pause the video and answer."
+    ],
+    [
+     65.47,
+     "The answer is: listen to every idea."
+    ],
+    [
+     68.23,
+     "Listen to every idea before you give your own."
+    ],
+    [
+     72.32,
      "Suggestion: an idea you offer to other people."
     ],
     [
-     17.48,
+     75.91,
      "Vote: to choose by putting up your hand or writing your choice."
     ],
     [
-     22.93,
+     81.37,
      "Fair: right and equal for everyone."
     ],
     [
-     25.68,
+     84.09,
      "Equipment: the things you need for an activity."
     ],
     [
-     29.92,
+     88.29,
      "Share: to use or have something together."
     ],
     [
-     33.12,
+     91.44,
      "Agree: to have the same opinion."
     ],
     [
-     36.17,
+     94.44,
      "Disagree: to have a different opinion."
     ],
     [
-     39.06,
+     97.27,
      "Compromise: an agreement where everyone gets part of what they want."
     ],
     [
-     44.78,
-     "Quick check."
-    ],
-    [
-     45.69,
-     "Pause the video and choose."
-    ],
-    [
-     49.13,
-     "Suggestion!"
-    ],
-    [
-     50.0,
-     "Suggestion means an idea you offer to other people."
-    ],
-    [
-     54.56,
+     102.9,
      "Noor made a great suggestion."
     ],
     [
-     57.27,
+     105.27,
      "The class voted for the garden."
     ],
     [
-     60.27,
+     108.29,
      "It is fair that everyone gets a turn."
     ],
     [
-     63.56,
+     111.71,
      "We need new sports equipment."
     ],
     [
-     66.07,
+     114.53,
      "We can share the books with the other class."
     ],
     [
-     69.71,
+     118.33,
      "I agree with your idea."
     ],
     [
-     71.77,
+     120.49,
      "I disagree, because it is too expensive."
     ],
     [
-     75.23,
+     124.06,
      "We made a compromise: half for books, half for plants."
     ],
     [
-     79.83,
+     128.72,
      "Your turn."
     ],
     [
-     80.59,
+     129.48,
      "Pause the video and write your own sentence with share."
     ],
     [
-     89.3,
+     138.23,
      "Here is one example."
     ],
     [
-     90.78,
+     139.62,
      "We can share the books with the other class."
     ],
     [
-     94.58,
+     143.25,
      "Now write a question with share."
     ],
     [
-     97.1,
+     145.62,
      "Pause the video."
     ],
     [
-     102.91,
+     151.35,
      "For example: What do you share with your friends?"
     ],
     [
-     107.14,
-     "1."
+     155.37,
+     "Pause the video and answer."
     ],
     [
-     108.39,
-     "Listen to every idea before you give your own."
+     158.87,
+     "The answer is: compromise."
     ],
     [
-     112.34,
-     "Suggest: Why don't we plus verb?"
+     160.88,
+     "A compromise is fair to everyone."
     ],
     [
-     115.41,
-     "How about plus -ing?"
+     163.99,
+     "In a discussion, we make suggestions and answer them politely, even when we disagree."
     ],
     [
-     117.63,
-     "I think we should plus verb."
+     170.83,
+     "To suggest: Why don't we, How about, or I think we should."
     ],
     [
-     119.92,
-     "Agree: That's a great idea."
+     175.63,
+     "To disagree politely, say what is good first: That's a good idea, but."
     ],
     [
-     122.5,
-     "Disagree politely: That's a good idea, but..."
+     181.41,
+     "Pause the video and answer."
     ],
     [
-     126.44,
-     "For example: Why don't we buy books?"
+     184.68,
+     "The answer is: make a suggestion."
     ],
     [
-     129.68,
-     "How about spending it on plants?"
+     187.16,
+     "Why don't we buy books?"
     ],
     [
-     132.5,
-     "That's a good idea, but it's too expensive."
+     189.44,
+     "Why don't we, then a verb."
     ],
     [
-     135.85,
-     "Let's try together."
+     191.82,
+     "How about, then a verb with i n g."
     ],
     [
-     137.18,
+     194.65,
+     "I think we should, then a verb."
+    ],
+    [
+     197.32,
+     "To agree: That's a great idea."
+    ],
+    [
+     200.08,
+     "To disagree politely: That's a good idea, but, and a reason."
+    ],
+    [
+     205.13,
+     "Pause the video and answer."
+    ],
+    [
+     208.56,
+     "The answer is: -ing."
+    ],
+    [
+     210.07,
+     "How about buying?"
+    ],
+    [
+     211.9,
+     "Example 1."
+    ],
+    [
+     212.72,
      "Why don't we blank a garden?"
     ],
     [
-     142.68,
-     "Make!"
+     215.04,
+     "Think first."
     ],
     [
-     143.05,
+     220.59,
      "Why don't we make a garden?"
     ],
     [
-     145.6,
-     "And this one."
+     222.55,
+     "Why don't we, then the verb: make."
     ],
     [
-     146.61,
+     225.57,
+     "Example 2."
+    ],
+    [
+     226.41,
      "How about blank new footballs?"
     ],
     [
-     152.49,
-     "Buying!"
+     228.93,
+     "Think first."
     ],
     [
-     153.05,
+     234.49,
      "How about buying new footballs?"
     ],
     [
-     156.07,
-     "Leo writes: I think we shoulds spend it on the library."
+     236.85,
+     "How about, then the i n g form: buying."
     ],
     [
-     160.0,
-     "Can you spot the mistake?"
+     240.36,
+     "How about buy is a common mistake."
     ],
     [
-     165.34,
-     "We need should."
+     243.48,
+     "Example 3."
     ],
     [
-     166.41,
+     244.24,
+     "I think we blank spend it on the library."
+    ],
+    [
+     247.34,
+     "Think first."
+    ],
+    [
+     252.8,
      "I think we should spend it on the library."
     ],
     [
-     169.96,
-     "Now think about How to have a good discussion."
+     255.42,
+     "I think we should, then a verb."
     ],
     [
-     173.53,
-     "Pause the video and choose."
+     257.91,
+     "Example 4."
     ],
     [
-     177.02,
-     "Listen to every idea!"
+     258.71,
+     "That's a good idea, blank it costs too much."
     ],
     [
-     178.65,
-     "Listen to every idea before you give your own."
+     262.27,
+     "Think first."
     ],
     [
-     182.76,
-     "Let's remember."
+     267.79,
+     "That's a good idea, but it costs too much."
     ],
     [
-     183.92,
-     "Suggest: Why don't we plus verb?"
+     270.93,
+     "But introduces the problem, politely."
     ],
     [
-     186.95,
-     "For example: Why don't we buy books?"
+     274.24,
+     "Pause the video and answer."
     ],
     [
-     190.02,
+     277.65,
+     "The answer is: make."
+    ],
+    [
+     279.17,
+     "Why don't we plus verb."
+    ],
+    [
+     281.46,
+     "Example 5."
+    ],
+    [
+     282.3,
+     "That's a blank idea!"
+    ],
+    [
+     283.97,
+     "I agree."
+    ],
+    [
+     284.65,
+     "Think first."
+    ],
+    [
+     290.2,
+     "That's a great idea!"
+    ],
+    [
+     291.68,
+     "I agree."
+    ],
+    [
+     292.28,
+     "That's a great idea shows you agree."
+    ],
+    [
+     295.49,
+     "Example 6."
+    ],
+    [
+     296.32,
+     "Why blank we vote?"
+    ],
+    [
+     297.82,
+     "Think first."
+    ],
+    [
+     303.36,
+     "Why don't we vote?"
+    ],
+    [
+     304.63,
+     "Why don't we makes a suggestion."
+    ],
+    [
+     307.42,
+     "Example 7."
+    ],
+    [
+     308.22,
+     "How about blank some trees?"
+    ],
+    [
+     310.37,
+     "Use: plant."
+    ],
+    [
+     311.25,
+     "Think first."
+    ],
+    [
+     316.76,
+     "How about planting some trees?"
+    ],
+    [
+     319.05,
+     "How about, then the i n g form."
+    ],
+    [
+     321.98,
+     "Example 8."
+    ],
+    [
+     322.75,
+     "Let's look for a blank, so everyone gets something."
+    ],
+    [
+     326.71,
+     "Think first."
+    ],
+    [
+     332.19,
+     "Let's look for a compromise, so everyone gets something."
+    ],
+    [
+     336.18,
+     "A compromise gives everyone part of what they want."
+    ],
+    [
+     340.36,
+     "Pause the video and answer."
+    ],
+    [
+     343.87,
+     "The answer is: buying."
+    ],
+    [
+     346.01,
+     "How about − ing."
+    ],
+    [
+     348.12,
+     "Look at these two sentences."
+    ],
+    [
+     350.25,
+     "That's a bad idea."
+    ],
+    [
+     351.62,
+     "And: That's a good idea, but it's too expensive."
+    ],
+    [
+     355.81,
+     "Which answer is more polite?"
+    ],
+    [
+     357.95,
+     "Pause and explain it in your own words."
+    ],
+    [
+     367.49,
+     "Sentence B."
+    ],
+    [
+     368.28,
+     "It says what is good first, then gives a reason."
+    ],
+    [
+     372.28,
+     "Look at these two sentences."
+    ],
+    [
+     374.37,
+     "Why don't we buy books?"
+    ],
+    [
+     376.08,
+     "And: Why didn't we buy books?"
+    ],
+    [
+     378.79,
+     "Which sentence is a suggestion?"
+    ],
+    [
+     381.14,
+     "Pause and explain it in your own words."
+    ],
+    [
+     390.65,
+     "Sentence A is a suggestion for the future."
+    ],
+    [
+     393.88,
+     "Sentence B asks about the past."
+    ],
+    [
+     396.81,
+     "A student wrote: How about buy some plants for the classroom?"
+    ],
+    [
+     401.32,
+     "Pause the video and fix it."
+    ],
+    [
+     411.86,
+     "Find how about."
+    ],
+    [
+     413.7,
+     "After how about, we use the i n g form."
+    ],
+    [
+     417.01,
+     "Buy becomes buying."
+    ],
+    [
+     419.14,
+     "So the correct sentence is: How about buying some plants for the classroom?"
+    ],
+    [
+     424.92,
+     "Pause the video and answer."
+    ],
+    [
+     428.38,
+     "The answer is: That's a good idea, but it costs too much."
+    ],
+    [
+     432.59,
+     "Say what is good first."
+    ],
+    [
+     434.84,
+     "Why don't we spend the money on books?"
+    ],
+    [
+     437.68,
+     "That's a good idea, but we have a lot of books."
+    ],
+    [
+     441.14,
+     "How about buying art paper?"
+    ],
+    [
+     443.68,
+     "I think we should buy both: a few books and some paper."
+    ],
+    [
+     447.8,
+     "That's a compromise!"
+    ],
+    [
+     449.85,
+     "Now write your own suggestion for your class."
+    ],
+    [
+     453.48,
+     "Let's look back at today's lesson."
+    ],
+    [
+     456.16,
+     "You can now take part in a class discussion."
+    ],
+    [
+     459.68,
+     "You can now make suggestions with why don't we and how about."
+    ],
+    [
+     464.88,
+     "You can now disagree politely."
+    ],
+    [
+     467.67,
+     "Make suggestions with why don't we, how about, and I think we should."
+    ],
+    [
+     473.41,
+     "After how about, use the i n g form."
+    ],
+    [
+     476.54,
+     "Disagree politely: say what is good first, then give a reason."
+    ],
+    [
+     481.32,
+     "Now go to Practice."
+    ],
+    [
+     483.34,
      "Well done, shining star! Now practise lesson 5.3 on Camday."
     ]
    ],
    "times": {
-    "5.3-k1": 48.08,
-    "5.3-k2": 175.97
+    "5.3-k1": 64.42,
+    "5.3-k2": 157.82,
+    "5.3-k3": 183.63,
+    "5.3-k4": 207.51,
+    "5.3-k5": 276.6,
+    "5.3-k6": 342.82,
+    "5.3-k7": 427.33
    },
    "chapters": [
     [
-     7.57,
-     "How to have a good discussion"
+     7.5,
+     "Today's lesson"
     ],
     [
-     13.65,
+     19.71,
+     "Why do we learn this?"
+    ],
+    [
+     26.35,
+     "The class vote"
+    ],
+    [
+     43.88,
+     "What do you notice?"
+    ],
+    [
+     61.83,
+     "Pause question"
+    ],
+    [
+     72.07,
      "New words"
     ],
     [
-     29.67,
+     88.04,
      "More new words"
     ],
     [
-     44.53,
-     "Quick check"
-    ],
-    [
-     54.31,
+     102.65,
      "Words in action"
     ],
     [
-     60.02,
+     108.04,
      "Words in action"
     ],
     [
-     65.82,
+     114.28,
      "Words in action"
     ],
     [
-     71.52,
+     120.24,
      "Words in action"
     ],
     [
-     79.58,
+     128.47,
      "Your turn to write"
     ],
     [
-     106.89,
-     "Read along: How to have a good discussion"
+     155.12,
+     "Pause question"
     ],
     [
-     112.09,
-     "Making and answering suggestions"
+     163.74,
+     "What it means"
     ],
     [
-     129.43,
-     "Making and answering suggestions"
+     181.16,
+     "Pause question"
     ],
     [
-     135.6,
-     "Together"
+     189.19,
+     "How to make it"
     ],
     [
-     155.82,
-     "Spot the mistake"
+     204.88,
+     "Pause question"
     ],
     [
-     169.71,
-     "Your turn"
+     211.65,
+     "Worked example 1"
     ],
     [
-     182.51,
-     "Remember"
+     225.32,
+     "Worked example 2"
+    ],
+    [
+     243.23,
+     "Worked example 3"
+    ],
+    [
+     257.66,
+     "Worked example 4"
+    ],
+    [
+     273.99,
+     "Pause question"
+    ],
+    [
+     281.21,
+     "Worked example 5"
+    ],
+    [
+     295.24,
+     "Worked example 6"
+    ],
+    [
+     307.17,
+     "Worked example 7"
+    ],
+    [
+     321.73,
+     "Worked example 8"
+    ],
+    [
+     340.11,
+     "Pause question"
+    ],
+    [
+     347.87,
+     "Spot the difference"
+    ],
+    [
+     372.03,
+     "Spot the difference"
+    ],
+    [
+     396.56,
+     "Fix the mistake"
+    ],
+    [
+     424.67,
+     "Pause question"
+    ],
+    [
+     434.59,
+     "Use it: our class discussion"
+    ],
+    [
+     453.23,
+     "What we learned today"
+    ],
+    [
+     467.42,
+     "Key points"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "5.4": {
-   "src": "media/mv/e6/5-4.mp4?v=10739988",
+   "src": "media/mv/e6/5-4.mp4?v=22801633",
    "poster": "media/mv/e6/5-4_poster.jpg",
    "srt": "media/mv/e6/5-4.srt",
-   "dur": 212.6,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.53,
-     "I'm Bao."
-    ],
-    [
-     3.21,
-     "Stage 6 English."
-    ],
-    [
-     4.55,
-     "Lesson 5.4: Should children get pocket money?"
-    ],
-    [
-     9.14,
-     "In the Market Square library, Noor reads an essay by a girl called Rita."
-    ],
-    [
-     15.17,
-     "Discussion essay: an essay that gives points for and against."
-    ],
-    [
-     19.97,
-     "For: supporting an idea."
-    ],
-    [
-     22.41,
-     "Against: not supporting an idea."
-    ],
-    [
-     24.92,
-     "Responsible: able to make good choices on your own."
-    ],
-    [
-     29.47,
-     "Independent: able to do things without help."
-    ],
-    [
-     32.91,
-     "Chores: small jobs at home, like washing up."
-    ],
-    [
-     36.9,
-     "Earn: to get money for work."
-    ],
-    [
-     39.03,
-     "Balance: a fair mix of two things."
-    ],
-    [
-     42.17,
-     "Quick check."
-    ],
-    [
-     43.13,
-     "Pause the video and choose."
-    ],
-    [
-     46.7,
-     "Discussion essay!"
-    ],
-    [
-     48.06,
-     "Discussion essay means an essay that gives points for and against."
-    ],
-    [
-     53.88,
-     "A discussion essay gives both sides."
-    ],
-    [
-     57.19,
-     "One argument for pocket money is that children learn to save."
-    ],
-    [
-     61.67,
-     "One argument against it is that children may waste money."
-    ],
-    [
-     66.73,
-     "Rita became more responsible with money."
-    ],
-    [
-     70.45,
-     "Older children want to be more independent."
-    ],
-    [
-     73.81,
-     "I do chores like washing up and tidying."
-    ],
-    [
-     77.36,
-     "You can earn money by washing cars."
-    ],
-    [
-     80.54,
-     "A balance of saving and spending is best."
-    ],
-    [
-     84.22,
-     "Your turn."
-    ],
-    [
-     84.98,
-     "Pause the video and write your own sentence with independent."
-    ],
-    [
-     94.16,
-     "Here is one example."
-    ],
-    [
-     95.65,
-     "Older children want to be more independent."
-    ],
-    [
-     99.39,
-     "Now write a question with independent."
-    ],
-    [
-     102.32,
-     "Pause the video."
-    ],
-    [
-     108.11,
-     "For example: When did you start to feel independent?"
-    ],
-    [
-     112.38,
-     "Many children get pocket money every week, but should they?"
-    ],
-    [
-     116.97,
-     "There are good arguments on both sides."
-    ],
-    [
-     120.59,
-     "Use myself, yourself, himself, herself, itself, ourselves, yourselves, themselves when the subject and object are the same person, or to say 'without help'."
-    ],
-    [
-     133.18,
-     "For example: I bought it myself."
-    ],
-    [
-     136.09,
-     "Children can learn to look after themselves."
-    ],
-    [
-     140.0,
-     "She taught herself to save."
-    ],
-    [
-     142.57,
-     "Let's try together."
-    ],
-    [
-     143.99,
-     "I bought my bike blank."
-    ],
-    [
-     149.26,
-     "Myself!"
-    ],
-    [
-     149.82,
-     "I bought my bike myself."
-    ],
-    [
-     152.3,
-     "And this one."
-    ],
-    [
-     153.3,
-     "Children learn to look after blank."
-    ],
-    [
-     159.54,
-     "Themselves!"
-    ],
-    [
-     160.37,
-     "Children learn to look after themselves."
-    ],
-    [
-     163.96,
-     "Leo writes: She taught her to make a budget."
-    ],
-    [
-     167.03,
-     "Can you spot the mistake?"
-    ],
-    [
-     172.33,
-     "We need herself."
-    ],
-    [
-     173.44,
-     "She taught herself to make a budget."
-    ],
-    [
-     176.5,
-     "Now think about Pocket money: yes or no."
-    ],
-    [
-     179.49,
-     "Pause the video and choose."
-    ],
-    [
-     182.91,
-     "Whether children should get pocket money!"
-    ],
-    [
-     185.55,
-     "Many children get pocket money every week, but should they?"
-    ],
-    [
-     189.9,
-     "Let's remember."
-    ],
-    [
-     191.02,
-     "Use myself, yourself, himself, herself, itself, ourselves, yourselves, themselves when the subject and object are the same person, or to say 'without help'."
-    ],
-    [
-     203.21,
-     "For example: I bought it myself."
-    ],
-    [
-     206.15,
-     "Well done, shining star! Now practise lesson 5.4 on Camday."
-    ]
-   ],
-   "times": {
-    "5.4-k1": 45.65,
-    "5.4-k2": 181.86
-   },
-   "chapters": [
-    [
-     8.88,
-     "Pocket money: yes or no?"
-    ],
-    [
-     14.92,
-     "New words"
-    ],
-    [
-     29.22,
-     "More new words"
-    ],
-    [
-     41.92,
-     "Quick check"
-    ],
-    [
-     53.63,
-     "Words in action"
-    ],
-    [
-     61.42,
-     "Words in action"
-    ],
-    [
-     70.2,
-     "Words in action"
-    ],
-    [
-     77.11,
-     "Words in action"
-    ],
-    [
-     83.97,
-     "Your turn to write"
-    ],
-    [
-     112.13,
-     "Read along: Pocket money: yes or no?"
-    ],
-    [
-     120.34,
-     "Reflexive pronouns"
-    ],
-    [
-     142.32,
-     "Together"
-    ],
-    [
-     163.71,
-     "Spot the mistake"
-    ],
-    [
-     176.25,
-     "Your turn"
-    ],
-    [
-     189.65,
-     "Remember"
-    ]
-   ],
-   "up": false,
-   "burned": true
-  },
-  "5.5": {
-   "src": "media/mv/e6/5-5.mp4?v=11610444",
-   "poster": "media/mv/e6/5-5_poster.jpg",
-   "srt": "media/mv/e6/5-5.srt",
-   "dur": 225.88,
+   "dur": 484.72,
    "captions": [
     [
      0.6,
@@ -170457,648 +171476,2267 @@
     ],
     [
      4.57,
-     "Lesson 5.5: The richest boy in the city."
+     "Lesson 5.4: Should children get pocket money?"
     ],
     [
-     8.75,
-     "Felix Gold had everything."
+     9.17,
+     "In this lesson, you will learn to read a discussion essay about pocket money."
     ],
     [
-     10.58,
-     "He had a robot that tidied his room, a cinema in his basement and a gold-coloured scooter that could talk."
+     15.63,
+     "You will also use reflexive pronouns like myself and themselves."
     ],
     [
-     18.06,
-     "His mother had invented the umbrella that folds itself, and she was the richest person in the Future City."
+     21.21,
+     "And you will give arguments for and against."
     ],
     [
-     26.1,
-     "Billionaire: a person who has a thousand million dollars."
+     24.73,
+     "Reflexive pronouns help you say who did something, and when someone did it without help."
     ],
     [
-     30.42,
-     "Spoilt: having too many things, so you are not happy with what you have."
+     32.08,
+     "Rita: When you pay for things yourself, you learn to make a budget."
     ],
     [
-     36.44,
-     "Lonely: sad because you have no friends to be with."
+     37.32,
+     "Children can learn to look after themselves."
     ],
     [
-     40.27,
-     "Envy: wanting what another person has."
+     40.66,
+     "My cousin taught herself to save half her pocket money."
     ],
     [
-     43.67,
-     "Genuine: real and honest."
+     45.11,
+     "In conclusion, a little pocket money is a good idea."
     ],
     [
-     45.64,
-     "Brag: to talk proudly about what you have."
+     49.51,
+     "Look at the words in bold."
     ],
     [
-     49.49,
-     "Generous: happy to give things to other people."
+     51.48,
+     "Who do they refer to?"
     ],
     [
-     52.95,
-     "Homemade: made at home, not bought in a shop."
+     56.62,
+     "They refer back to the subject of the sentence: you, children, and my cousin."
     ],
     [
-     56.8,
-     "Quick check."
+     62.84,
+     "Pause the video and answer."
     ],
     [
-     57.76,
-     "Pause the video and choose."
+     66.25,
+     "The answer is: a small amount is a good idea."
     ],
     [
-     61.31,
-     "Billionaire!"
+     69.57,
+     "In conclusion, a small amount is a good idea."
     ],
     [
-     62.26,
-     "Billionaire means a person who has a thousand million dollars."
+     73.45,
+     "Discussion essay: an essay that gives points for and against."
     ],
     [
-     67.71,
-     "Felix's mother was a billionaire."
+     78.26,
+     "For: supporting an idea."
     ],
     [
-     70.3,
-     "Felix was spoilt and not very happy."
+     80.7,
+     "Against: not supporting an idea."
     ],
     [
-     73.18,
-     "Felix felt lonely in his huge house."
+     83.21,
+     "Responsible: able to make good choices on your own."
     ],
     [
-     76.47,
-     "Some classmates looked at his scooter with envy."
+     87.77,
+     "Independent: able to do things without help."
     ],
     [
-     80.72,
-     "Sam was a genuine friend."
+     91.15,
+     "Chores: small jobs at home, like washing up."
     ],
     [
-     83.0,
-     "Felix bragged about the price of everything."
+     95.09,
+     "Earn: to get money for work."
     ],
     [
-     87.0,
-     "It was generous of Sam to share his lunch."
+     97.15,
+     "Balance: a fair mix of two things."
     ],
     [
-     90.77,
-     "Sam gave him a homemade card."
+     100.21,
+     "A discussion essay gives both sides."
     ],
     [
-     93.48,
+     103.59,
+     "One argument for pocket money is that children learn to save."
+    ],
+    [
+     108.34,
+     "One argument against it is that children may waste money."
+    ],
+    [
+     113.01,
+     "Rita became more responsible with money."
+    ],
+    [
+     116.28,
+     "Older children want to be more independent."
+    ],
+    [
+     119.52,
+     "I do chores like washing up and tidying."
+    ],
+    [
+     122.56,
+     "You can earn money by washing cars."
+    ],
+    [
+     125.75,
+     "A balance of saving and spending is best."
+    ],
+    [
+     129.3,
      "Your turn."
     ],
     [
-     94.25,
-     "Pause the video and write your own sentence with genuine."
+     130.08,
+     "Pause the video and write your own sentence with independent."
     ],
     [
-     103.23,
+     139.4,
      "Here is one example."
     ],
     [
-     104.79,
-     "Sam was a genuine friend."
+     140.75,
+     "Older children want to be more independent."
     ],
     [
-     107.3,
-     "Now write a question with genuine."
+     144.2,
+     "Now write a question with independent."
     ],
     [
-     109.89,
+     146.98,
      "Pause the video."
     ],
     [
-     115.66,
-     "For example: How do you know someone is a genuine friend?"
+     152.71,
+     "For example: When did you start to feel independent?"
     ],
     [
-     120.48,
-     "For his eleventh birthday, Felix invited his whole class to a party."
+     157.11,
+     "Pause the video and answer."
     ],
     [
-     126.3,
-     "Every guest got a bag with a new game, a watch and a box of chocolates."
+     160.49,
+     "The answer is: chores."
     ],
     [
-     132.03,
-     "All afternoon he bragged about the price of everything."
+     162.19,
+     "Children can earn money by doing chores."
     ],
     [
-     136.1,
-     "Writers often show a feeling through actions and words instead of saying it."
+     165.84,
+     "We use a reflexive pronoun when the subject and the object are the same person."
     ],
     [
-     142.59,
-     "Look for clues: what does the character do, say or not say?"
+     171.88,
+     "We also use it to mean without help."
     ],
     [
-     147.42,
-     "For example: He stared at the floor."
+     175.19,
+     "When you do something to yourself: I hurt myself."
     ],
     [
-     150.17,
-     "(sad or ashamed)."
+     179.46,
+     "To mean without help: I made it myself."
     ],
     [
-     152.02,
-     "She grinned from ear to ear."
+     183.0,
+     "Pause the video and answer."
     ],
     [
-     154.14,
-     "(very happy)."
+     186.26,
+     "The answer is: the subject and the object are the same person."
     ],
     [
-     155.67,
-     "Let's try together."
+     190.78,
+     "I hurt myself."
     ],
     [
-     157.1,
-     "He stared at the floor and said nothing."
+     192.35,
+     "I, myself."
     ],
     [
-     160.1,
-     "He blank felt ashamed."
+     193.15,
+     "You, yourself."
     ],
     [
-     165.3,
-     "Probably!"
+     194.81,
+     "He, himself."
     ],
     [
-     165.97,
-     "He stared at the floor and said nothing."
+     195.74,
+     "She, herself."
     ],
     [
-     168.97,
-     "He probably felt ashamed."
+     196.75,
+     "It, itself."
     ],
     [
-     171.39,
-     "And this one."
+     198.15,
+     "We, ourselves."
     ],
     [
-     172.39,
-     "Her eyes blank with tears."
+     199.25,
+     "You, for more than one person, yourselves."
     ],
     [
-     174.4,
-     "She was upset."
+     203.09,
+     "They, themselves."
     ],
     [
-     179.03,
-     "Filled!"
+     205.19,
+     "The plural forms end in s e l v e s."
     ],
     [
-     179.59,
-     "Her eyes filled with tears."
+     208.27,
+     "Pause the video and answer."
     ],
     [
-     181.74,
-     "She was upset."
+     211.58,
+     "The answer is: themselves."
     ],
     [
-     183.41,
-     "Leo writes: He bragged for his new watch."
+     213.68,
+     "They, so themselves."
     ],
     [
-     186.47,
-     "Can you spot the mistake?"
+     215.84,
+     "Example 1."
     ],
     [
-     191.88,
-     "We need about."
+     216.67,
+     "I bought my bike blank."
     ],
     [
-     192.96,
-     "He bragged about his new watch."
+     218.57,
+     "Think first."
     ],
     [
-     195.88,
-     "Now think about The richest boy in the city."
+     224.11,
+     "I bought my bike myself."
     ],
     [
-     199.19,
-     "Pause the video and choose."
+     225.96,
+     "I, so myself."
     ],
     [
-     202.62,
-     "An umbrella that folds itself!"
+     226.96,
+     "It means nobody helped me."
     ],
     [
-     204.94,
-     "The umbrella that folds itself."
+     229.51,
+     "Example 2."
     ],
     [
-     207.89,
-     "Let's remember."
+     230.33,
+     "Children learn to look after blank."
     ],
     [
-     208.94,
-     "Writers often show a feeling through actions and words instead of saying it."
+     233.2,
+     "Think first."
     ],
     [
-     214.78,
-     "For example: He stared at the floor."
+     238.73,
+     "Children learn to look after themselves."
     ],
     [
-     217.57,
-     "(sad or ashamed)."
+     241.85,
+     "Children is they, so themselves."
     ],
     [
-     219.43,
-     "Well done, shining star! Now practise lesson 5.5 on Camday."
+     244.9,
+     "Theirselves is a common mistake."
+    ],
+    [
+     247.48,
+     "The word is themselves."
+    ],
+    [
+     249.89,
+     "Example 3."
+    ],
+    [
+     250.66,
+     "She taught blank to make a budget."
+    ],
+    [
+     253.28,
+     "Think first."
+    ],
+    [
+     258.75,
+     "She taught herself to make a budget."
+    ],
+    [
+     261.49,
+     "She, so herself."
+    ],
+    [
+     263.25,
+     "Example 4."
+    ],
+    [
+     264.09,
+     "We organised the sale blank."
+    ],
+    [
+     266.42,
+     "Think first."
+    ],
+    [
+     271.97,
+     "We organised the sale ourselves."
+    ],
+    [
+     274.41,
+     "We, so ourselves."
+    ],
+    [
+     276.25,
+     "Pause the video and answer."
+    ],
+    [
+     279.32,
+     "The answer is: herself."
+    ],
+    [
+     281.13,
+     "She, so herself."
+    ],
+    [
+     282.94,
+     "Example 5."
+    ],
+    [
+     283.74,
+     "He hurt blank when he fell."
+    ],
+    [
+     285.91,
+     "Think first."
+    ],
+    [
+     291.42,
+     "He hurt himself when he fell."
+    ],
+    [
+     293.65,
+     "He, so himself."
+    ],
+    [
+     295.35,
+     "Example 6."
+    ],
+    [
+     296.18,
+     "The robot can clean blank."
+    ],
+    [
+     298.34,
+     "Think first."
+    ],
+    [
+     303.88,
+     "The robot can clean itself."
+    ],
+    [
+     305.96,
+     "The robot is it, so itself."
+    ],
+    [
+     308.58,
+     "Example 7."
+    ],
+    [
+     309.4,
+     "Did you make this card blank?"
+    ],
+    [
+     311.79,
+     "Think first."
+    ],
+    [
+     317.32,
+     "Did you make this card yourself?"
+    ],
+    [
+     319.74,
+     "One person, you, so yourself."
+    ],
+    [
+     322.48,
+     "Example 8."
+    ],
+    [
+     323.31,
+     "Help blank to the cakes, everyone!"
+    ],
+    [
+     326.14,
+     "Think first."
+    ],
+    [
+     331.69,
+     "Help yourselves to the cakes, everyone!"
+    ],
+    [
+     334.65,
+     "Everyone means more than one person: yourselves."
+    ],
+    [
+     338.84,
+     "Pause the video and answer."
+    ],
+    [
+     342.25,
+     "The answer is: ourselves."
+    ],
+    [
+     344.15,
+     "We, so ourselves."
+    ],
+    [
+     346.0,
+     "Look at these two sentences."
+    ],
+    [
+     347.99,
+     "She taught her to save."
+    ],
+    [
+     349.62,
+     "And: She taught herself to save."
+    ],
+    [
+     352.44,
+     "Who learned to save in each sentence?"
+    ],
+    [
+     355.26,
+     "Pause and explain it in your own words."
+    ],
+    [
+     364.79,
+     "In A, she taught another girl."
+    ],
+    [
+     366.97,
+     "In B, she taught herself: nobody helped her."
+    ],
+    [
+     370.73,
+     "Look at these two sentences."
+    ],
+    [
+     372.85,
+     "I made the cake myself."
+    ],
+    [
+     374.6,
+     "And: I made the cake for myself."
+    ],
+    [
+     377.57,
+     "What is the difference?"
+    ],
+    [
+     379.24,
+     "Pause and explain it in your own words."
+    ],
+    [
+     388.61,
+     "Sentence A means nobody helped me."
+    ],
+    [
+     391.11,
+     "Sentence B means the cake is for me to eat."
+    ],
+    [
+     394.82,
+     "A student wrote: The children enjoyed theirselves at the market."
+    ],
+    [
+     399.35,
+     "Pause the video and fix it."
+    ],
+    [
+     409.81,
+     "The children is they."
+    ],
+    [
+     411.91,
+     "The reflexive pronoun for they is themselves."
+    ],
+    [
+     415.93,
+     "Theirselves becomes themselves."
+    ],
+    [
+     418.8,
+     "So the correct sentence is: The children enjoyed themselves at the market."
+    ],
+    [
+     424.27,
+     "Pause the video and answer."
+    ],
+    [
+     427.46,
+     "The answer is: I bought it myself."
+    ],
+    [
+     429.97,
+     "I, so myself."
+    ],
+    [
+     431.47,
+     "Last summer, I washed cars and earned the money myself."
+    ],
+    [
+     435.86,
+     "My brother and I made a budget ourselves."
+    ],
+    [
+     439.14,
+     "Mum said, 'You can look after yourselves now!'"
+    ],
+    [
+     443.1,
+     "Now write about something you did yourself."
+    ],
+    [
+     446.98,
+     "Let's look back at today's lesson."
+    ],
+    [
+     450.11,
+     "You can now read a discussion essay about pocket money."
+    ],
+    [
+     454.93,
+     "You can now use reflexive pronouns like myself and themselves."
+    ],
+    [
+     460.4,
+     "You can now give arguments for and against."
+    ],
+    [
+     463.68,
+     "Use a reflexive pronoun when the subject and the object are the same."
+    ],
+    [
+     468.85,
+     "Use it to mean without help."
+    ],
+    [
+     471.47,
+     "Plurals end in selves: ourselves, yourselves, themselves."
+    ],
+    [
+     476.05,
+     "Now go to Practice."
+    ],
+    [
+     478.13,
+     "Well done, shining star! Now practise lesson 5.4 on Camday."
     ]
    ],
    "times": {
-    "5.5-k1": 60.26,
-    "5.5-k2": 201.57
+    "5.4-k1": 65.2,
+    "5.4-k2": 159.44,
+    "5.4-k3": 185.21,
+    "5.4-k4": 210.53,
+    "5.4-k5": 278.27,
+    "5.4-k6": 341.2,
+    "5.4-k7": 426.41
    },
    "chapters": [
     [
-     8.5,
-     "The richest boy in the city"
+     8.93,
+     "Today's lesson"
     ],
     [
-     25.85,
+     24.48,
+     "Why do we learn this?"
+    ],
+    [
+     31.83,
+     "Pocket money: yes or no?"
+    ],
+    [
+     49.26,
+     "What do you notice?"
+    ],
+    [
+     62.59,
+     "Pause question"
+    ],
+    [
+     73.2,
      "New words"
     ],
     [
-     43.42,
+     87.52,
      "More new words"
     ],
     [
-     56.55,
-     "Quick check"
-    ],
-    [
-     67.46,
+     99.96,
      "Words in action"
     ],
     [
-     72.93,
+     108.09,
      "Words in action"
     ],
     [
-     80.47,
+     116.03,
      "Words in action"
     ],
     [
-     86.75,
+     122.31,
      "Words in action"
     ],
     [
-     93.23,
+     129.05,
      "Your turn to write"
     ],
     [
-     120.23,
-     "Read along: The richest boy in the city"
+     156.86,
+     "Pause question"
     ],
     [
-     135.85,
-     "Showing feelings without naming them"
+     165.59,
+     "What it means"
     ],
     [
-     155.42,
-     "Together"
+     182.75,
+     "Pause question"
     ],
     [
-     183.16,
-     "Spot the mistake"
+     192.1,
+     "How to make it"
     ],
     [
-     195.63,
-     "Your turn"
+     208.02,
+     "Pause question"
     ],
     [
-     207.64,
-     "Remember"
+     215.59,
+     "Worked example 1"
+    ],
+    [
+     229.26,
+     "Worked example 2"
+    ],
+    [
+     249.64,
+     "Worked example 3"
+    ],
+    [
+     263.0,
+     "Worked example 4"
+    ],
+    [
+     276.0,
+     "Pause question"
+    ],
+    [
+     282.69,
+     "Worked example 5"
+    ],
+    [
+     295.1,
+     "Worked example 6"
+    ],
+    [
+     308.33,
+     "Worked example 7"
+    ],
+    [
+     322.23,
+     "Worked example 8"
+    ],
+    [
+     338.59,
+     "Pause question"
+    ],
+    [
+     345.75,
+     "Spot the difference"
+    ],
+    [
+     370.48,
+     "Spot the difference"
+    ],
+    [
+     394.57,
+     "Fix the mistake"
+    ],
+    [
+     424.02,
+     "Pause question"
+    ],
+    [
+     431.23,
+     "Use it: earning my own money"
+    ],
+    [
+     446.73,
+     "What we learned today"
+    ],
+    [
+     463.43,
+     "Key points"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
-  "5.6": {
-   "src": "media/mv/e6/5-6.mp4?v=10350333",
-   "poster": "media/mv/e6/5-6_poster.jpg",
-   "srt": "media/mv/e6/5-6.srt",
-   "dur": 205.96,
+  "5.5": {
+   "src": "media/mv/e6/5-5.mp4?v=25129715",
+   "poster": "media/mv/e6/5-5_poster.jpg",
+   "srt": "media/mv/e6/5-5.srt",
+   "dur": 519.64,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.56,
+     2.53,
      "I'm Bao."
     ],
     [
-     3.24,
+     3.21,
      "Stage 6 English."
     ],
     [
-     4.61,
-     "Lesson 5.6: Market day report."
+     4.55,
+     "Lesson 5.5: The richest boy in the city."
     ],
     [
-     7.97,
-     "On Saturday, six classes ran stalls in the Market Square to raise money for the city animal shelter."
+     8.71,
+     "In this lesson, you will learn to read a story about a rich boy."
     ],
     [
-     15.68,
-     "Stall: a table where things are sold at a market."
+     13.3,
+     "You will also find feelings that are shown, not named."
     ],
     [
-     19.46,
-     "Customers: people who buy things."
+     17.83,
+     "And you will show feelings in your own writing."
     ],
     [
-     22.56,
-     "Sold out: with nothing left to sell."
+     21.45,
+     "Good writers let readers discover feelings for themselves."
     ],
     [
-     25.35,
-     "Income: the money that comes in."
+     25.92,
+     "When you find the clues, the story feels more real."
     ],
     [
-     28.37,
-     "Expenses: the money that goes out to pay for things."
+     30.4,
+     "At Felix's party, every guest got a big bag of presents."
     ],
     [
-     32.2,
-     "Donate: to give money to a charity."
+     34.73,
+     "Felix bragged about the price of everything."
     ],
     [
-     35.32,
-     "Successful: having a good result."
+     38.69,
+     "By five o'clock, everyone had gone."
     ],
     [
-     37.92,
-     "Target: the amount you hope to reach."
+     41.42,
+     "Nobody said goodbye."
     ],
     [
-     41.37,
-     "Quick check."
+     43.52,
+     "Felix sat on the stairs, surrounded by empty bags."
     ],
     [
-     42.26,
-     "Pause the video and choose."
+     47.93,
+     "Then Bilal arrived with a homemade card."
     ],
     [
-     45.66,
-     "Stall!"
+     51.08,
+     "For the first time that day, Felix laughed."
     ],
     [
-     46.12,
-     "Stall means a table where things are sold at a market."
+     55.02,
+     "The story never says Felix is lonely."
     ],
     [
-     50.75,
-     "The cake stall was the busiest."
+     57.86,
+     "How do we know?"
     ],
     [
-     53.15,
-     "Lots of customers came in the morning."
+     62.57,
+     "His actions are clues."
     ],
     [
-     56.18,
-     "The cakes were sold out by eleven o'clock."
+     64.28,
+     "Sitting alone shows he is lonely."
     ],
     [
-     59.89,
-     "Our income was 300 dollars."
+     66.85,
+     "Laughing shows he feels better."
     ],
     [
-     62.77,
-     "Our expenses were only 40 dollars."
+     69.82,
+     "Pause the video and answer."
     ],
     [
-     65.58,
-     "We donated all the money to the shelter."
+     73.2,
+     "The answer is: a bag with a game, a watch and chocolates."
     ],
     [
-     68.89,
-     "The charity day was very successful."
+     77.43,
+     "Every guest got a bag with a new game, a watch and a box of chocolates."
     ],
     [
-     72.24,
-     "Our target was 250 dollars, and we beat it!"
+     83.25,
+     "Billionaire: a person who has a thousand million dollars."
     ],
     [
-     76.47,
+     87.55,
+     "Spoilt: having too many things, so you are not happy with what you have."
+    ],
+    [
+     93.54,
+     "Lonely: sad because you have no friends to be with."
+    ],
+    [
+     97.53,
+     "Envy: wanting what another person has."
+    ],
+    [
+     101.05,
+     "Genuine: real and honest."
+    ],
+    [
+     102.99,
+     "Brag: to talk proudly about what you have."
+    ],
+    [
+     106.81,
+     "Generous: happy to give things to other people."
+    ],
+    [
+     110.42,
+     "Homemade: made at home, not bought in a shop."
+    ],
+    [
+     114.43,
+     "Felix's mother was a billionaire."
+    ],
+    [
+     117.25,
+     "Felix was spoilt and not very happy."
+    ],
+    [
+     120.49,
+     "Felix felt lonely in his huge house."
+    ],
+    [
+     123.18,
+     "Some classmates looked at his scooter with envy."
+    ],
+    [
+     126.35,
+     "Sam was a genuine friend."
+    ],
+    [
+     128.67,
+     "Felix bragged about the price of everything."
+    ],
+    [
+     132.67,
+     "It was generous of Sam to share his lunch."
+    ],
+    [
+     136.24,
+     "Sam gave him a homemade card."
+    ],
+    [
+     138.96,
      "Your turn."
     ],
     [
-     77.24,
-     "Pause the video and write your own sentence with expenses."
+     139.62,
+     "Pause the video and write your own sentence with genuine."
     ],
     [
-     86.22,
+     147.92,
      "Here is one example."
     ],
     [
-     87.92,
-     "Our expenses were only 40 dollars."
+     149.44,
+     "Sam was a genuine friend."
     ],
     [
-     91.36,
-     "Now write a question with expenses."
+     151.89,
+     "Now write a question with genuine."
     ],
     [
-     94.03,
+     154.54,
      "Pause the video."
     ],
     [
-     99.8,
-     "For example: What were the expenses for the stall?"
+     160.34,
+     "For example: How do you know someone is a genuine friend?"
     ],
     [
-     103.91,
+     165.21,
+     "Pause the video and answer."
+    ],
+    [
+     168.71,
+     "The answer is: brag."
+    ],
+    [
+     170.25,
+     "Felix bragged about the price of everything."
+    ],
+    [
+     174.18,
+     "Writers often show a feeling through what a character does, says or doesn't say, instead of naming it."
+    ],
+    [
+     182.38,
+     "Look at actions: what does the character do?"
+    ],
+    [
+     186.3,
+     "Look at words: what does the character say, and how?"
+    ],
+    [
+     190.74,
+     "Pause the video and answer."
+    ],
+    [
+     193.94,
+     "The answer is: through actions and words."
+    ],
+    [
+     197.15,
+     "He stared at the floor."
+    ],
+    [
+     199.5,
+     "Find an action."
+    ],
+    [
+     201.42,
+     "Ask what feeling it shows."
+    ],
+    [
+     203.87,
+     "Look at how something is said."
+    ],
+    [
+     206.34,
+     "Look at what is not said."
+    ],
+    [
+     208.63,
+     "When you write, show the feeling with an action."
+    ],
+    [
+     212.52,
+     "Pause the video and answer."
+    ],
+    [
+     215.97,
+     "The answer is: what a character does, says or doesn't say."
+    ],
+    [
+     220.28,
+     "Clues."
+    ],
+    [
+     221.27,
+     "Example 1."
+    ],
+    [
+     222.08,
+     "He stared at the floor and said nothing."
+    ],
+    [
+     225.3,
+     "He blank felt ashamed."
+    ],
+    [
+     227.07,
+     "Think first."
+    ],
+    [
+     232.59,
+     "He stared at the floor and said nothing."
+    ],
+    [
+     235.52,
+     "He probably felt ashamed."
+    ],
+    [
+     237.36,
+     "Probably shows we are guessing from a clue."
+    ],
+    [
+     241.07,
+     "Example 2."
+    ],
+    [
+     241.88,
+     "Her eyes blank with tears."
+    ],
+    [
+     244.0,
+     "She was upset."
+    ],
+    [
+     245.14,
+     "Think first."
+    ],
+    [
+     250.66,
+     "Her eyes filled with tears."
+    ],
+    [
+     252.73,
+     "She was upset."
+    ],
+    [
+     253.81,
+     "Eyes filled with tears is a clue that she was upset."
+    ],
+    [
+     258.35,
+     "Example 3."
+    ],
+    [
+     259.18,
+     "He bragged blank his new watch."
+    ],
+    [
+     261.76,
+     "Think first."
+    ],
+    [
+     267.31,
+     "He bragged about his new watch."
+    ],
+    [
+     269.55,
+     "We brag about something."
+    ],
+    [
+     271.84,
+     "Example 4."
+    ],
+    [
+     272.64,
+     "She was blank to everyone and shared her lunch."
+    ],
+    [
+     276.37,
+     "Think first."
+    ],
+    [
+     281.87,
+     "She was generous to everyone and shared her lunch."
+    ],
+    [
+     285.74,
+     "Sharing her lunch shows she is generous."
+    ],
+    [
+     289.38,
+     "Pause the video and answer."
+    ],
+    [
+     292.87,
+     "The answer is: lonely."
+    ],
+    [
+     294.6,
+     "Everyone had gone."
+    ],
+    [
+     296.56,
+     "Example 5."
+    ],
+    [
+     297.39,
+     "Nobody said goodbye."
+    ],
+    [
+     299.04,
+     "Felix probably felt blank."
+    ],
+    [
+     301.18,
+     "Think first."
+    ],
+    [
+     306.72,
+     "Nobody said goodbye."
+    ],
+    [
+     308.31,
+     "Felix probably felt lonely."
+    ],
+    [
+     310.47,
+     "Nobody saying goodbye is a clue that he felt alone."
+    ],
+    [
+     315.08,
+     "Excited does not match the clue."
+    ],
+    [
+     317.89,
+     "Example 6."
+    ],
+    [
+     318.71,
+     "She grinned from ear to ear."
+    ],
+    [
+     320.98,
+     "She was very blank."
+    ],
+    [
+     322.53,
+     "Think first."
+    ],
+    [
+     328.05,
+     "She grinned from ear to ear."
+    ],
+    [
+     330.18,
+     "She was very happy."
+    ],
+    [
+     331.62,
+     "A big smile shows she was very happy."
+    ],
+    [
+     334.98,
+     "Example 7."
+    ],
+    [
+     335.81,
+     "He wanted his friend's scooter."
+    ],
+    [
+     338.37,
+     "He felt blank."
+    ],
+    [
+     339.53,
+     "Think first."
+    ],
+    [
+     345.08,
+     "He wanted his friend's scooter."
+    ],
+    [
+     347.46,
+     "He felt envy."
+    ],
+    [
+     348.46,
+     "Wanting what another person has is envy."
+    ],
+    [
+     352.09,
+     "Example 8."
+    ],
+    [
+     352.88,
+     "Bilal brought a blank card, not a bought one."
+    ],
+    [
+     356.43,
+     "Think first."
+    ],
+    [
+     361.93,
+     "Bilal brought a homemade card, not a bought one."
+    ],
+    [
+     365.47,
+     "Homemade means made at home."
+    ],
+    [
+     368.08,
+     "Pause the video and answer."
+    ],
+    [
+     371.3,
+     "The answer is: happier."
+    ],
+    [
+     373.15,
+     "Bilal's kindness changed his mood."
+    ],
+    [
+     376.42,
+     "Look at these two sentences."
+    ],
+    [
+     378.58,
+     "Felix was lonely."
+    ],
+    [
+     379.89,
+     "And: Felix sat alone on the stairs, surrounded by empty bags."
+    ],
+    [
+     385.14,
+     "Which sentence shows the feeling?"
+    ],
+    [
+     387.38,
+     "Pause and explain it in your own words."
+    ],
+    [
+     396.56,
+     "Sentence B."
+    ],
+    [
+     397.42,
+     "It shows us what Felix did, and we can work out how he felt."
+    ],
+    [
+     402.07,
+     "Sentence A only names the feeling."
+    ],
+    [
+     405.25,
+     "Look at these two sentences."
+    ],
+    [
+     407.4,
+     "'Everyone has gone,' he said."
+    ],
+    [
+     409.62,
+     "And: 'Everyone has gone,' he said quietly."
+    ],
+    [
+     413.39,
+     "What does quietly add?"
+    ],
+    [
+     415.1,
+     "Pause and explain it in your own words."
+    ],
+    [
+     424.67,
+     "Quietly is a clue."
+    ],
+    [
+     426.02,
+     "It shows he is sad, not just giving information."
+    ],
+    [
+     430.18,
+     "A student wrote: Felix was sad."
+    ],
+    [
+     432.52,
+     "He was very sad."
+    ],
+    [
+     433.72,
+     "Pause the video and fix it."
+    ],
+    [
+     444.31,
+     "This only names the feeling, twice."
+    ],
+    [
+     447.5,
+     "Show it with an action instead."
+    ],
+    [
+     450.46,
+     "What would a sad boy do?"
+    ],
+    [
+     452.73,
+     "So the correct sentence is: Felix stared at the empty bags and said nothing."
+    ],
+    [
+     458.91,
+     "Pause the video and answer."
+    ],
+    [
+     462.33,
+     "The answer is: She grinned from ear to ear."
+    ],
+    [
+     465.49,
+     "The action shows the feeling."
+    ],
+    [
+     468.17,
+     "When the teacher read the results, Mai held her breath."
+    ],
+    [
+     471.98,
+     "Then she jumped up and hugged her best friend."
+    ],
+    [
+     475.73,
+     "Her friend looked at the floor and said nothing."
+    ],
+    [
+     478.39,
+     "How does each girl feel?"
+    ],
+    [
+     480.18,
+     "Now write your own scene that shows feelings."
+    ],
+    [
+     484.08,
+     "Let's look back at today's lesson."
+    ],
+    [
+     486.82,
+     "You can now read a story about a rich boy."
+    ],
+    [
+     490.27,
+     "You can now find feelings that are shown, not named."
+    ],
+    [
+     494.77,
+     "You can now show feelings in your own writing."
+    ],
+    [
+     498.28,
+     "Writers show feelings through actions and words."
+    ],
+    [
+     502.51,
+     "Look at what a character does, says, and doesn't say."
+    ],
+    [
+     507.03,
+     "When you write, show the feeling instead of naming it."
+    ],
+    [
+     511.18,
+     "Now go to Practice."
+    ],
+    [
+     513.19,
+     "Well done, shining star! Now practise lesson 5.5 on Camday."
+    ]
+   ],
+   "times": {
+    "5.5-k1": 72.15,
+    "5.5-k2": 167.66,
+    "5.5-k3": 192.89,
+    "5.5-k4": 214.92,
+    "5.5-k5": 291.82,
+    "5.5-k6": 370.25,
+    "5.5-k7": 461.28
+   },
+   "chapters": [
+    [
+     8.46,
+     "Today's lesson"
+    ],
+    [
+     21.2,
+     "Why do we learn this?"
+    ],
+    [
+     30.15,
+     "The richest boy in the city"
+    ],
+    [
+     54.77,
+     "What do you notice?"
+    ],
+    [
+     69.57,
+     "Pause question"
+    ],
+    [
+     83.0,
+     "New words"
+    ],
+    [
+     100.8,
+     "More new words"
+    ],
+    [
+     114.18,
+     "Words in action"
+    ],
+    [
+     120.24,
+     "Words in action"
+    ],
+    [
+     126.1,
+     "Words in action"
+    ],
+    [
+     132.42,
+     "Words in action"
+    ],
+    [
+     138.71,
+     "Your turn to write"
+    ],
+    [
+     164.96,
+     "Pause question"
+    ],
+    [
+     173.93,
+     "What it means"
+    ],
+    [
+     190.49,
+     "Pause question"
+    ],
+    [
+     199.25,
+     "How to make it"
+    ],
+    [
+     212.27,
+     "Pause question"
+    ],
+    [
+     221.02,
+     "Worked example 1"
+    ],
+    [
+     240.82,
+     "Worked example 2"
+    ],
+    [
+     258.1,
+     "Worked example 3"
+    ],
+    [
+     271.59,
+     "Worked example 4"
+    ],
+    [
+     289.13,
+     "Pause question"
+    ],
+    [
+     296.31,
+     "Worked example 5"
+    ],
+    [
+     317.64,
+     "Worked example 6"
+    ],
+    [
+     334.73,
+     "Worked example 7"
+    ],
+    [
+     351.84,
+     "Worked example 8"
+    ],
+    [
+     367.83,
+     "Pause question"
+    ],
+    [
+     376.17,
+     "Spot the difference"
+    ],
+    [
+     405.0,
+     "Spot the difference"
+    ],
+    [
+     429.93,
+     "Fix the mistake"
+    ],
+    [
+     458.66,
+     "Pause question"
+    ],
+    [
+     467.92,
+     "Use it: show, don't tell"
+    ],
+    [
+     483.83,
+     "What we learned today"
+    ],
+    [
+     498.03,
+     "Key points"
+    ]
+   ],
+   "up": true,
+   "burned": true
+  },
+  "5.6": {
+   "src": "media/mv/e6/5-6.mp4?v=23873632",
+   "poster": "media/mv/e6/5-6_poster.jpg",
+   "srt": "media/mv/e6/5-6.srt",
+   "dur": 502.08,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.57,
+     "I'm Bao."
+    ],
+    [
+     3.26,
+     "Stage 6 English."
+    ],
+    [
+     4.63,
+     "Lesson 5.6: Market day report."
+    ],
+    [
+     8.0,
+     "In this lesson, you will learn to read a report about a charity market day."
+    ],
+    [
+     13.26,
+     "You will also report results with numbers."
+    ],
+    [
+     16.67,
+     "And you will compare results with comparatives."
+    ],
+    [
+     20.52,
+     "When people work hard for an event, they want to know the results."
+    ],
+    [
+     25.47,
+     "A clear report shares the facts and the numbers."
+    ],
+    [
+     29.62,
+     "On Saturday, six classes ran stalls to raise money for the animal shelter."
+    ],
+    [
+     35.56,
+     "The cake stall sold out by eleven o'clock, more quickly than last year."
+    ],
+    [
+     41.48,
+     "The plant stall had fewer customers, but it still made a lot of money."
+    ],
+    [
+     46.79,
+     "The profit was five hundred dollars: one hundred dollars more than our target."
+    ],
+    [
+     53.19,
+     "Look at the words in bold."
+    ],
+    [
+     55.09,
+     "What kind of language does a report of results use?"
+    ],
+    [
+     62.35,
+     "The past simple for facts, quantifiers for amounts, and comparatives to compare."
+    ],
+    [
+     69.25,
+     "Pause the video and answer."
+    ],
+    [
+     72.5,
+     "The answer is: the cake stall."
+    ],
+    [
+     74.8,
+     "The cake stall sold out by eleven o'clock."
+    ],
+    [
+     78.57,
+     "Stall: a table where things are sold at a market."
+    ],
+    [
+     82.38,
+     "Customers: people who buy things."
+    ],
+    [
+     85.49,
+     "Sold out: with nothing left to sell."
+    ],
+    [
+     88.31,
+     "Income: the money that comes in."
+    ],
+    [
+     91.37,
+     "Expenses: the money that goes out to pay for things."
+    ],
+    [
+     95.15,
+     "Donate: to give money to a charity."
+    ],
+    [
+     98.25,
+     "Successful: having a good result."
+    ],
+    [
+     100.82,
+     "Target: the amount you hope to reach."
+    ],
+    [
+     104.26,
      "The cake stall was the busiest."
     ],
     [
-     106.82,
-     "It sold out by eleven o'clock, much more quickly than last year."
+     107.18,
+     "Lots of customers came in the morning."
     ],
     [
-     112.18,
-     "The plant stall had fewer customers, but each plant was more expensive, so it still made a lot of money."
+     110.11,
+     "The cakes were sold out by eleven o'clock."
     ],
     [
-     120.59,
-     "Give the facts first, then the numbers, then compare and say how people felt."
+     113.44,
+     "Our income was 300 dollars."
     ],
     [
-     126.96,
-     "Use the past simple, quantifiers and comparatives."
+     116.74,
+     "Our expenses were only 40 dollars."
     ],
     [
-     131.48,
-     "For example: We sold a lot of cards."
+     119.84,
+     "We donated all the money to the shelter."
     ],
     [
-     134.68,
-     "Our income was higher than last year."
+     122.7,
+     "The charity day was very successful."
     ],
     [
-     138.01,
-     "We had a few cakes left."
+     125.99,
+     "Our target was 250 dollars, and we beat it!"
     ],
     [
-     140.24,
-     "Let's try together."
+     130.85,
+     "Your turn."
     ],
     [
-     141.72,
+     131.6,
+     "Pause the video and write your own sentence with expenses."
+    ],
+    [
+     140.51,
+     "Here is one example."
+    ],
+    [
+     142.14,
+     "Our expenses were only 40 dollars."
+    ],
+    [
+     145.47,
+     "Now write a question with expenses."
+    ],
+    [
+     148.15,
+     "Pause the video."
+    ],
+    [
+     153.92,
+     "For example: What were the expenses for the stall?"
+    ],
+    [
+     158.36,
+     "Pause the video and answer."
+    ],
+    [
+     161.85,
+     "The answer is: expenses."
+    ],
+    [
+     163.68,
+     "Expenses were for ingredients, cups and paint."
+    ],
+    [
+     167.73,
+     "When we report results, we give the facts first, then the numbers, then we compare and say how people felt."
+    ],
+    [
+     175.87,
+     "Use the past simple for what happened."
+    ],
+    [
+     178.74,
+     "Use quantifiers and comparatives to talk about numbers."
+    ],
+    [
+     183.19,
+     "Pause the video and answer."
+    ],
+    [
+     186.6,
+     "The answer is: facts, then numbers, then comparisons."
+    ],
+    [
+     190.76,
+     "Facts, so numbers, so compare."
+    ],
+    [
+     193.66,
+     "Facts in the past simple."
+    ],
+    [
+     196.06,
+     "Numbers: income, expenses and profit."
+    ],
+    [
+     199.55,
+     "Compare with more, fewer, higher and lower."
+    ],
+    [
+     203.28,
+     "Use quantifiers for amounts."
+    ],
+    [
+     205.96,
+     "End with how people felt."
+    ],
+    [
+     208.33,
+     "Pause the video and answer."
+    ],
+    [
+     211.69,
+     "The answer is: the past simple."
+    ],
+    [
+     213.97,
+     "Sold, was, donated."
+    ],
+    [
+     215.92,
+     "Example 1."
+    ],
+    [
+     216.75,
      "We sold blank bracelets than cards."
     ],
     [
-     148.0,
-     "More!"
+     219.65,
+     "Think first."
     ],
     [
-     148.37,
+     225.2,
      "We sold more bracelets than cards."
     ],
     [
-     151.4,
-     "And this one."
+     227.85,
+     "More than compares two numbers."
     ],
     [
-     152.42,
+     230.81,
+     "Example 2."
+    ],
+    [
+     231.64,
      "There blank many customers in the morning."
     ],
     [
-     159.28,
-     "Were!"
+     235.11,
+     "Think first."
     ],
     [
-     159.63,
+     240.66,
      "There were many customers in the morning."
     ],
     [
-     163.01,
-     "Leo writes: Our income was more high than our target."
+     243.74,
+     "Many customers is plural, and in the past: were."
     ],
     [
-     166.59,
-     "Can you spot the mistake?"
+     247.9,
+     "Example 3."
     ],
     [
-     171.83,
-     "We need higher."
+     248.68,
+     "Our income was blank than our target."
     ],
     [
-     172.96,
+     251.57,
+     "Think first."
+    ],
+    [
+     257.06,
      "Our income was higher than our target."
     ],
     [
-     176.36,
-     "Now think about The Market Square charity day."
+     260.04,
+     "High becomes higher."
     ],
     [
-     179.56,
-     "Pause the video and choose."
+     262.16,
+     "Example 4."
     ],
     [
-     182.83,
-     "The city animal shelter!"
+     262.96,
+     "We had blank cakes left at the end, only two."
     ],
     [
-     184.71,
-     "To raise money for the city animal shelter."
+     266.52,
+     "Think first."
     ],
     [
-     188.63,
-     "Let's remember."
+     272.03,
+     "We had a few cakes left at the end, only two."
     ],
     [
-     189.77,
-     "Give the facts first, then the numbers, then compare and say how people felt."
+     275.15,
+     "Two is a small number of countable things: a few."
     ],
     [
-     196.2,
-     "For example: We sold a lot of cards."
+     279.11,
+     "Pause the video and answer."
     ],
     [
-     199.43,
+     282.51,
+     "The answer is: higher."
+    ],
+    [
+     284.17,
+     "High, so higher."
+    ],
+    [
+     285.93,
+     "Example 5."
+    ],
+    [
+     286.72,
+     "The plant stall had blank customers than the cake stall."
+    ],
+    [
+     291.16,
+     "Think first."
+    ],
+    [
+     296.66,
+     "The plant stall had fewer customers than the cake stall."
+    ],
+    [
+     301.08,
+     "Fewer is for countable nouns."
+    ],
+    [
+     303.92,
+     "Less customers is common, but fewer is correct for things we count."
+    ],
+    [
+     309.55,
+     "Example 6."
+    ],
+    [
+     310.33,
+     "All the money blank to the shelter."
+    ],
+    [
+     313.06,
+     "Use: donate."
+    ],
+    [
+     314.0,
+     "Think first."
+    ],
+    [
+     319.49,
+     "All the money was donated to the shelter."
+    ],
+    [
+     322.31,
+     "The money was given by us: was donated."
+    ],
+    [
+     325.54,
+     "Example 7."
+    ],
+    [
+     326.34,
+     "The expenses blank one hundred and forty dollars."
+    ],
+    [
+     330.27,
+     "Use: be."
+    ],
+    [
+     330.91,
+     "Think first."
+    ],
+    [
+     336.42,
+     "The expenses were one hundred and forty dollars."
+    ],
+    [
+     340.23,
+     "Expenses is plural: were."
+    ],
+    [
+     342.77,
+     "Example 8."
+    ],
+    [
+     343.56,
+     "It was our most blank market day ever."
+    ],
+    [
+     346.6,
+     "Think first."
+    ],
+    [
+     352.11,
+     "It was our most successful market day ever."
+    ],
+    [
+     355.01,
+     "Successful means it had a good result."
+    ],
+    [
+     358.11,
+     "Pause the video and answer."
+    ],
+    [
+     361.48,
+     "The answer is: were."
+    ],
+    [
+     363.03,
+     "Many customers, so were."
+    ],
+    [
+     365.44,
+     "Look at these two sentences."
+    ],
+    [
+     367.59,
+     "We sold a lot of cakes."
+    ],
+    [
+     369.36,
+     "And: We sold sixty cakes."
+    ],
+    [
+     371.83,
+     "Which sentence is clearer for a report?"
+    ],
+    [
+     374.66,
+     "Pause and explain it in your own words."
+    ],
+    [
+     384.05,
+     "Sentence B."
+    ],
+    [
+     384.86,
+     "A report should give exact numbers when we have them."
+    ],
+    [
+     389.32,
+     "Look at these two sentences."
+    ],
+    [
+     391.38,
+     "The cake stall was busy."
+    ],
+    [
+     393.14,
+     "And: The cake stall sold out more quickly than last year."
+    ],
+    [
+     397.88,
+     "What does sentence B add?"
+    ],
+    [
+     399.65,
+     "Pause and explain it in your own words."
+    ],
+    [
+     408.97,
+     "Sentence B compares with last year, so the reader knows how good the result was."
+    ],
+    [
+     415.14,
+     "A student wrote: The plant stall had less customers."
+    ],
+    [
+     419.1,
+     "Pause the video and fix it."
+    ],
+    [
+     429.71,
+     "Customers are countable."
+    ],
+    [
+     431.87,
+     "For countable nouns, we use fewer."
+    ],
+    [
+     434.98,
+     "Less becomes fewer."
+    ],
+    [
+     437.03,
+     "So the correct sentence is: The plant stall had fewer customers."
+    ],
+    [
+     442.44,
+     "Pause the video and answer."
+    ],
+    [
+     445.61,
+     "The answer is: We sold more bracelets than cards."
+    ],
+    [
+     449.47,
+     "More than."
+    ],
+    [
+     450.81,
+     "Our school fair took place on Friday."
+    ],
+    [
+     453.68,
+     "We sold sixty cakes and forty drinks."
+    ],
+    [
+     457.09,
+     "Our income was higher than last year, and we had only a few drinks left."
+    ],
+    [
+     462.63,
+     "We donated all the profit to the library."
+    ],
+    [
+     466.3,
+     "Now write a report about the results of an event."
+    ],
+    [
+     470.5,
+     "Let's look back at today's lesson."
+    ],
+    [
+     473.13,
+     "You can now read a report about a charity market day."
+    ],
+    [
+     477.73,
+     "You can now report results with numbers."
+    ],
+    [
+     481.28,
+     "You can now compare results with comparatives."
+    ],
+    [
+     485.4,
+     "Give the facts first, in the past simple."
+    ],
+    [
+     488.78,
+     "Then give the numbers, and compare them."
+    ],
+    [
+     491.66,
+     "End with how people felt."
+    ],
+    [
+     493.58,
+     "Now go to Practice."
+    ],
+    [
+     495.59,
      "Well done, shining star! Now practise lesson 5.6 on Camday."
     ]
    ],
    "times": {
-    "5.6-k1": 44.61,
-    "5.6-k2": 181.78
+    "5.6-k1": 71.45,
+    "5.6-k2": 160.8,
+    "5.6-k3": 185.55,
+    "5.6-k4": 210.64,
+    "5.6-k5": 281.46,
+    "5.6-k6": 360.43,
+    "5.6-k7": 444.56
    },
    "chapters": [
     [
-     7.72,
-     "The Market Square charity day"
+     7.75,
+     "Today's lesson"
     ],
     [
-     15.43,
+     20.27,
+     "Why do we learn this?"
+    ],
+    [
+     29.37,
+     "The charity market day"
+    ],
+    [
+     46.54,
+     "The charity market day"
+    ],
+    [
+     52.94,
+     "What do you notice?"
+    ],
+    [
+     69.0,
+     "Pause question"
+    ],
+    [
+     78.32,
      "New words"
     ],
     [
-     28.12,
+     91.12,
      "More new words"
     ],
     [
-     41.12,
-     "Quick check"
-    ],
-    [
-     50.5,
+     104.01,
      "Words in action"
     ],
     [
-     55.92,
+     109.86,
      "Words in action"
     ],
     [
-     62.52,
+     116.49,
      "Words in action"
     ],
     [
-     68.64,
+     122.45,
      "Words in action"
     ],
     [
-     76.22,
+     130.59,
      "Your turn to write"
     ],
     [
-     103.66,
-     "Read along: The Market Square charity day"
+     158.11,
+     "Pause question"
     ],
     [
-     120.34,
-     "Reporting results"
+     167.48,
+     "What it means"
     ],
     [
-     139.99,
-     "Together"
+     182.94,
+     "Pause question"
     ],
     [
-     162.76,
-     "Spot the mistake"
+     193.41,
+     "How to make it"
     ],
     [
-     176.11,
-     "Your turn"
+     208.08,
+     "Pause question"
     ],
     [
-     188.38,
-     "Remember"
+     215.67,
+     "Worked example 1"
+    ],
+    [
+     230.56,
+     "Worked example 2"
+    ],
+    [
+     247.65,
+     "Worked example 3"
+    ],
+    [
+     261.91,
+     "Worked example 4"
+    ],
+    [
+     278.86,
+     "Pause question"
+    ],
+    [
+     285.68,
+     "Worked example 5"
+    ],
+    [
+     309.3,
+     "Worked example 6"
+    ],
+    [
+     325.29,
+     "Worked example 7"
+    ],
+    [
+     342.51,
+     "Worked example 8"
+    ],
+    [
+     357.86,
+     "Pause question"
+    ],
+    [
+     365.19,
+     "Spot the difference"
+    ],
+    [
+     389.07,
+     "Spot the difference"
+    ],
+    [
+     414.89,
+     "Fix the mistake"
+    ],
+    [
+     442.19,
+     "Pause question"
+    ],
+    [
+     450.56,
+     "Use it: our school fair"
+    ],
+    [
+     470.25,
+     "What we learned today"
+    ],
+    [
+     485.15,
+     "Key points"
     ]
    ],
-   "up": false,
+   "up": true,
    "burned": true
   },
   "6.1": {

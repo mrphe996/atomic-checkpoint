@@ -1,247 +1,599 @@
 1
-00:00:00,600 --> 00:00:02,540
+00:00:00,600 --> 00:00:02,520
 You are a shining star!
 
 2
-00:00:02,590 --> 00:00:03,240
+00:00:02,570 --> 00:00:03,210
 I'm Bao.
 
 3
-00:00:03,290 --> 00:00:04,630
+00:00:03,260 --> 00:00:04,580
 Stage 6 English.
 
 4
-00:00:04,680 --> 00:00:07,770
+00:00:04,630 --> 00:00:07,700
 Lesson 5.3: Spending plans.
 
 5
-00:00:07,820 --> 00:00:13,850
-Before the vote, the class reads a guide on the wall of the Market Square meeting room.
+00:00:07,750 --> 00:00:11,780
+In this lesson, you will learn to take part in a class discussion.
 
 6
-00:00:13,900 --> 00:00:17,430
-Suggestion: an idea you offer to other people.
+00:00:11,830 --> 00:00:17,140
+You will also make suggestions with why don't we and how about.
 
 7
-00:00:17,480 --> 00:00:22,880
-Vote: to choose by putting up your hand or writing your choice.
+00:00:17,190 --> 00:00:19,910
+And you will disagree politely.
 
 8
-00:00:22,930 --> 00:00:25,630
-Fair: right and equal for everyone.
+00:00:19,960 --> 00:00:23,270
+Good teams share ideas and listen to each other.
 
 9
-00:00:25,680 --> 00:00:29,870
-Equipment: the things you need for an activity.
+00:00:23,320 --> 00:00:26,550
+Polite suggestions help everyone agree.
 
 10
-00:00:29,920 --> 00:00:33,070
-Share: to use or have something together.
+00:00:26,600 --> 00:00:29,600
+The class has fifty dollars to spend.
 
 11
-00:00:33,120 --> 00:00:36,120
-Agree: to have the same opinion.
+00:00:29,650 --> 00:00:32,880
+Leo: Why don't we buy new footballs?
 
 12
-00:00:36,170 --> 00:00:39,010
-Disagree: to have a different opinion.
+00:00:32,930 --> 00:00:37,440
+Noor: That's a good idea, but only some of us play football.
 
 13
-00:00:39,060 --> 00:00:44,730
-Compromise: an agreement where everyone gets part of what they want.
+00:00:37,490 --> 00:00:39,960
+How about making a garden?
 
 14
-00:00:44,780 --> 00:00:45,640
-Quick check.
+00:00:40,010 --> 00:00:42,050
+Mia: I think we should vote.
 
 15
-00:00:45,690 --> 00:00:49,080
-Pause the video and choose.
+00:00:42,100 --> 00:00:44,080
+That's a great idea!
 
 16
-00:00:49,130 --> 00:00:49,950
-Suggestion!
+00:00:44,130 --> 00:00:46,270
+Look at the phrases in bold.
 
 17
-00:00:50,000 --> 00:00:54,510
-Suggestion means an idea you offer to other people.
+00:00:46,320 --> 00:00:53,790
+Which ones make suggestions, and which ones answer?
 
 18
-00:00:54,560 --> 00:00:57,220
-Noor made a great suggestion.
+00:00:53,840 --> 00:00:58,360
+Why don't we, how about and I think we should make suggestions.
 
 19
-00:00:57,270 --> 00:01:00,220
-The class voted for the garden.
+00:00:58,410 --> 00:01:02,030
+That's a good idea, but disagrees politely.
 
 20
-00:01:00,270 --> 00:01:03,510
-It is fair that everyone gets a turn.
+00:01:02,080 --> 00:01:05,420
+Pause the video and answer.
 
 21
-00:01:03,560 --> 00:01:06,020
-We need new sports equipment.
+00:01:05,470 --> 00:01:08,180
+The answer is: listen to every idea.
 
 22
-00:01:06,070 --> 00:01:09,660
-We can share the books with the other class.
+00:01:08,230 --> 00:01:12,270
+Listen to every idea before you give your own.
 
 23
-00:01:09,710 --> 00:01:11,720
-I agree with your idea.
+00:01:12,320 --> 00:01:15,860
+Suggestion: an idea you offer to other people.
 
 24
-00:01:11,770 --> 00:01:15,180
-I disagree, because it is too expensive.
+00:01:15,910 --> 00:01:21,320
+Vote: to choose by putting up your hand or writing your choice.
 
 25
-00:01:15,230 --> 00:01:19,780
-We made a compromise: half for books, half for plants.
+00:01:21,370 --> 00:01:24,040
+Fair: right and equal for everyone.
 
 26
-00:01:19,830 --> 00:01:20,540
-Your turn.
+00:01:24,090 --> 00:01:28,240
+Equipment: the things you need for an activity.
 
 27
-00:01:20,590 --> 00:01:29,250
-Pause the video and write your own sentence with share.
+00:01:28,290 --> 00:01:31,390
+Share: to use or have something together.
 
 28
-00:01:29,300 --> 00:01:30,730
-Here is one example.
+00:01:31,440 --> 00:01:34,390
+Agree: to have the same opinion.
 
 29
-00:01:30,780 --> 00:01:34,530
-We can share the books with the other class.
+00:01:34,440 --> 00:01:37,220
+Disagree: to have a different opinion.
 
 30
-00:01:34,580 --> 00:01:37,050
-Now write a question with share.
+00:01:37,270 --> 00:01:42,850
+Compromise: an agreement where everyone gets part of what they want.
 
 31
-00:01:37,100 --> 00:01:42,860
-Pause the video.
+00:01:42,900 --> 00:01:45,220
+Noor made a great suggestion.
 
 32
-00:01:42,910 --> 00:01:47,090
-For example: What do you share with your friends?
+00:01:45,270 --> 00:01:48,240
+The class voted for the garden.
 
 33
-00:01:47,140 --> 00:01:48,340
-1.
+00:01:48,290 --> 00:01:51,660
+It is fair that everyone gets a turn.
 
 34
-00:01:48,390 --> 00:01:52,290
-Listen to every idea before you give your own.
+00:01:51,710 --> 00:01:54,480
+We need new sports equipment.
 
 35
-00:01:52,340 --> 00:01:55,360
-Suggest: Why don't we plus verb?
+00:01:54,530 --> 00:01:58,280
+We can share the books with the other class.
 
 36
-00:01:55,410 --> 00:01:57,580
-How about plus -ing?
+00:01:58,330 --> 00:02:00,440
+I agree with your idea.
 
 37
-00:01:57,630 --> 00:01:59,870
-I think we should plus verb.
+00:02:00,490 --> 00:02:04,010
+I disagree, because it is too expensive.
 
 38
-00:01:59,920 --> 00:02:02,450
-Agree: That's a great idea.
+00:02:04,060 --> 00:02:08,670
+We made a compromise: half for books, half for plants.
 
 39
-00:02:02,500 --> 00:02:06,390
-Disagree politely: That's a good idea, but...
+00:02:08,720 --> 00:02:09,430
+Your turn.
 
 40
-00:02:06,440 --> 00:02:09,630
-For example: Why don't we buy books?
+00:02:09,480 --> 00:02:18,180
+Pause the video and write your own sentence with share.
 
 41
-00:02:09,680 --> 00:02:12,450
-How about spending it on plants?
+00:02:18,230 --> 00:02:19,570
+Here is one example.
 
 42
-00:02:12,500 --> 00:02:15,800
-That's a good idea, but it's too expensive.
+00:02:19,620 --> 00:02:23,200
+We can share the books with the other class.
 
 43
-00:02:15,850 --> 00:02:17,130
-Let's try together.
+00:02:23,250 --> 00:02:25,570
+Now write a question with share.
 
 44
-00:02:17,180 --> 00:02:22,630
-Why don't we blank a garden?
+00:02:25,620 --> 00:02:31,300
+Pause the video.
 
 45
-00:02:22,680 --> 00:02:23,000
-Make!
+00:02:31,350 --> 00:02:35,320
+For example: What do you share with your friends?
 
 46
-00:02:23,050 --> 00:02:25,550
-Why don't we make a garden?
+00:02:35,370 --> 00:02:38,820
+Pause the video and answer.
 
 47
-00:02:25,600 --> 00:02:26,560
-And this one.
+00:02:38,870 --> 00:02:40,830
+The answer is: compromise.
 
 48
-00:02:26,610 --> 00:02:32,440
-How about blank new footballs?
+00:02:40,880 --> 00:02:43,940
+A compromise is fair to everyone.
 
 49
-00:02:32,490 --> 00:02:33,000
-Buying!
+00:02:43,990 --> 00:02:50,780
+In a discussion, we make suggestions and answer them politely, even when we disagree.
 
 50
-00:02:33,050 --> 00:02:36,020
-How about buying new footballs?
+00:02:50,830 --> 00:02:55,580
+To suggest: Why don't we, How about, or I think we should.
 
 51
-00:02:36,070 --> 00:02:39,950
-Leo writes: I think we shoulds spend it on the library.
+00:02:55,630 --> 00:03:01,360
+To disagree politely, say what is good first: That's a good idea, but.
 
 52
-00:02:40,000 --> 00:02:45,290
-Can you spot the mistake?
+00:03:01,410 --> 00:03:04,630
+Pause the video and answer.
 
 53
-00:02:45,340 --> 00:02:46,360
-We need should.
+00:03:04,680 --> 00:03:07,110
+The answer is: make a suggestion.
 
 54
-00:02:46,410 --> 00:02:49,910
-I think we should spend it on the library.
+00:03:07,160 --> 00:03:09,390
+Why don't we buy books?
 
 55
-00:02:49,960 --> 00:02:53,480
-Now think about How to have a good discussion.
+00:03:09,440 --> 00:03:11,770
+Why don't we, then a verb.
 
 56
-00:02:53,530 --> 00:02:56,970
-Pause the video and choose.
+00:03:11,820 --> 00:03:14,600
+How about, then a verb with i n g.
 
 57
-00:02:57,020 --> 00:02:58,600
-Listen to every idea!
+00:03:14,650 --> 00:03:17,270
+I think we should, then a verb.
 
 58
-00:02:58,650 --> 00:03:02,710
-Listen to every idea before you give your own.
+00:03:17,320 --> 00:03:20,030
+To agree: That's a great idea.
 
 59
-00:03:02,760 --> 00:03:03,870
-Let's remember.
+00:03:20,080 --> 00:03:25,080
+To disagree politely: That's a good idea, but, and a reason.
 
 60
-00:03:03,920 --> 00:03:06,900
-Suggest: Why don't we plus verb?
+00:03:25,130 --> 00:03:28,510
+Pause the video and answer.
 
 61
-00:03:06,950 --> 00:03:09,970
-For example: Why don't we buy books?
+00:03:28,560 --> 00:03:30,020
+The answer is: -ing.
 
 62
-00:03:10,020 --> 00:03:16,510
+00:03:30,070 --> 00:03:31,850
+How about buying?
+
+63
+00:03:31,900 --> 00:03:32,670
+Example 1.
+
+64
+00:03:32,720 --> 00:03:34,990
+Why don't we blank a garden?
+
+65
+00:03:35,040 --> 00:03:40,540
+Think first.
+
+66
+00:03:40,590 --> 00:03:42,500
+Why don't we make a garden?
+
+67
+00:03:42,550 --> 00:03:45,520
+Why don't we, then the verb: make.
+
+68
+00:03:45,570 --> 00:03:46,360
+Example 2.
+
+69
+00:03:46,410 --> 00:03:48,880
+How about blank new footballs?
+
+70
+00:03:48,930 --> 00:03:54,440
+Think first.
+
+71
+00:03:54,490 --> 00:03:56,800
+How about buying new footballs?
+
+72
+00:03:56,850 --> 00:04:00,310
+How about, then the i n g form: buying.
+
+73
+00:04:00,360 --> 00:04:03,430
+How about buy is a common mistake.
+
+74
+00:04:03,480 --> 00:04:04,190
+Example 3.
+
+75
+00:04:04,240 --> 00:04:07,290
+I think we blank spend it on the library.
+
+76
+00:04:07,340 --> 00:04:12,750
+Think first.
+
+77
+00:04:12,800 --> 00:04:15,370
+I think we should spend it on the library.
+
+78
+00:04:15,420 --> 00:04:17,860
+I think we should, then a verb.
+
+79
+00:04:17,910 --> 00:04:18,660
+Example 4.
+
+80
+00:04:18,710 --> 00:04:22,220
+That's a good idea, blank it costs too much.
+
+81
+00:04:22,270 --> 00:04:27,740
+Think first.
+
+82
+00:04:27,790 --> 00:04:30,880
+That's a good idea, but it costs too much.
+
+83
+00:04:30,930 --> 00:04:34,190
+But introduces the problem, politely.
+
+84
+00:04:34,240 --> 00:04:37,600
+Pause the video and answer.
+
+85
+00:04:37,650 --> 00:04:39,120
+The answer is: make.
+
+86
+00:04:39,170 --> 00:04:41,410
+Why don't we plus verb.
+
+87
+00:04:41,460 --> 00:04:42,250
+Example 5.
+
+88
+00:04:42,300 --> 00:04:43,920
+That's a blank idea!
+
+89
+00:04:43,970 --> 00:04:44,600
+I agree.
+
+90
+00:04:44,650 --> 00:04:50,150
+Think first.
+
+91
+00:04:50,200 --> 00:04:51,630
+That's a great idea!
+
+92
+00:04:51,680 --> 00:04:52,230
+I agree.
+
+93
+00:04:52,280 --> 00:04:55,440
+That's a great idea shows you agree.
+
+94
+00:04:55,490 --> 00:04:56,270
+Example 6.
+
+95
+00:04:56,320 --> 00:04:57,770
+Why blank we vote?
+
+96
+00:04:57,820 --> 00:05:03,310
+Think first.
+
+97
+00:05:03,360 --> 00:05:04,580
+Why don't we vote?
+
+98
+00:05:04,630 --> 00:05:07,370
+Why don't we makes a suggestion.
+
+99
+00:05:07,420 --> 00:05:08,170
+Example 7.
+
+100
+00:05:08,220 --> 00:05:10,320
+How about blank some trees?
+
+101
+00:05:10,370 --> 00:05:11,200
+Use: plant.
+
+102
+00:05:11,250 --> 00:05:16,710
+Think first.
+
+103
+00:05:16,760 --> 00:05:19,000
+How about planting some trees?
+
+104
+00:05:19,050 --> 00:05:21,930
+How about, then the i n g form.
+
+105
+00:05:21,980 --> 00:05:22,700
+Example 8.
+
+106
+00:05:22,750 --> 00:05:26,660
+Let's look for a blank, so everyone gets something.
+
+107
+00:05:26,710 --> 00:05:32,140
+Think first.
+
+108
+00:05:32,190 --> 00:05:36,130
+Let's look for a compromise, so everyone gets something.
+
+109
+00:05:36,180 --> 00:05:40,310
+A compromise gives everyone part of what they want.
+
+110
+00:05:40,360 --> 00:05:43,820
+Pause the video and answer.
+
+111
+00:05:43,870 --> 00:05:45,960
+The answer is: buying.
+
+112
+00:05:46,010 --> 00:05:48,070
+How about − ing.
+
+113
+00:05:48,120 --> 00:05:50,200
+Look at these two sentences.
+
+114
+00:05:50,250 --> 00:05:51,570
+That's a bad idea.
+
+115
+00:05:51,620 --> 00:05:55,760
+And: That's a good idea, but it's too expensive.
+
+116
+00:05:55,810 --> 00:05:57,900
+Which answer is more polite?
+
+117
+00:05:57,950 --> 00:06:07,440
+Pause and explain it in your own words.
+
+118
+00:06:07,490 --> 00:06:08,230
+Sentence B.
+
+119
+00:06:08,280 --> 00:06:12,230
+It says what is good first, then gives a reason.
+
+120
+00:06:12,280 --> 00:06:14,320
+Look at these two sentences.
+
+121
+00:06:14,370 --> 00:06:16,030
+Why don't we buy books?
+
+122
+00:06:16,080 --> 00:06:18,740
+And: Why didn't we buy books?
+
+123
+00:06:18,790 --> 00:06:21,090
+Which sentence is a suggestion?
+
+124
+00:06:21,140 --> 00:06:30,600
+Pause and explain it in your own words.
+
+125
+00:06:30,650 --> 00:06:33,830
+Sentence A is a suggestion for the future.
+
+126
+00:06:33,880 --> 00:06:36,760
+Sentence B asks about the past.
+
+127
+00:06:36,810 --> 00:06:41,270
+A student wrote: How about buy some plants for the classroom?
+
+128
+00:06:41,320 --> 00:06:51,810
+Pause the video and fix it.
+
+129
+00:06:51,860 --> 00:06:53,650
+Find how about.
+
+130
+00:06:53,700 --> 00:06:56,960
+After how about, we use the i n g form.
+
+131
+00:06:57,010 --> 00:06:59,090
+Buy becomes buying.
+
+132
+00:06:59,140 --> 00:07:04,870
+So the correct sentence is: How about buying some plants for the classroom?
+
+133
+00:07:04,920 --> 00:07:08,330
+Pause the video and answer.
+
+134
+00:07:08,380 --> 00:07:12,540
+The answer is: That's a good idea, but it costs too much.
+
+135
+00:07:12,590 --> 00:07:14,790
+Say what is good first.
+
+136
+00:07:14,840 --> 00:07:17,630
+Why don't we spend the money on books?
+
+137
+00:07:17,680 --> 00:07:21,090
+That's a good idea, but we have a lot of books.
+
+138
+00:07:21,140 --> 00:07:23,630
+How about buying art paper?
+
+139
+00:07:23,680 --> 00:07:27,750
+I think we should buy both: a few books and some paper.
+
+140
+00:07:27,800 --> 00:07:29,800
+That's a compromise!
+
+141
+00:07:29,850 --> 00:07:33,430
+Now write your own suggestion for your class.
+
+142
+00:07:33,480 --> 00:07:36,110
+Let's look back at today's lesson.
+
+143
+00:07:36,160 --> 00:07:39,630
+You can now take part in a class discussion.
+
+144
+00:07:39,680 --> 00:07:44,830
+You can now make suggestions with why don't we and how about.
+
+145
+00:07:44,880 --> 00:07:47,620
+You can now disagree politely.
+
+146
+00:07:47,670 --> 00:07:53,360
+Make suggestions with why don't we, how about, and I think we should.
+
+147
+00:07:53,410 --> 00:07:56,490
+After how about, use the i n g form.
+
+148
+00:07:56,540 --> 00:08:01,270
+Disagree politely: say what is good first, then give a reason.
+
+149
+00:08:01,320 --> 00:08:03,290
+Now go to Practice.
+
+150
+00:08:03,340 --> 00:08:09,830
 Well done, shining star! Now practise lesson 5.3 on Camday.

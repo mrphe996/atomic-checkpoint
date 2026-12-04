@@ -1,231 +1,591 @@
 1
-00:00:00,600 --> 00:00:02,480
+00:00:00,600 --> 00:00:02,490
 You are a shining star!
 
 2
-00:00:02,530 --> 00:00:03,160
+00:00:02,540 --> 00:00:03,170
 I'm Bao.
 
 3
-00:00:03,210 --> 00:00:04,500
+00:00:03,220 --> 00:00:04,520
 Stage 6 English.
 
 4
-00:00:04,550 --> 00:00:09,090
+00:00:04,570 --> 00:00:09,120
 Lesson 5.4: Should children get pocket money?
 
 5
-00:00:09,140 --> 00:00:15,120
-In the Market Square library, Noor reads an essay by a girl called Rita.
+00:00:09,170 --> 00:00:15,580
+In this lesson, you will learn to read a discussion essay about pocket money.
 
 6
-00:00:15,170 --> 00:00:19,920
-Discussion essay: an essay that gives points for and against.
+00:00:15,630 --> 00:00:21,160
+You will also use reflexive pronouns like myself and themselves.
 
 7
-00:00:19,970 --> 00:00:22,360
-For: supporting an idea.
+00:00:21,210 --> 00:00:24,680
+And you will give arguments for and against.
 
 8
-00:00:22,410 --> 00:00:24,870
-Against: not supporting an idea.
+00:00:24,730 --> 00:00:32,030
+Reflexive pronouns help you say who did something, and when someone did it without help.
 
 9
-00:00:24,920 --> 00:00:29,420
-Responsible: able to make good choices on your own.
+00:00:32,080 --> 00:00:37,270
+Rita: When you pay for things yourself, you learn to make a budget.
 
 10
-00:00:29,470 --> 00:00:32,860
-Independent: able to do things without help.
-
-11
-00:00:32,910 --> 00:00:36,850
-Chores: small jobs at home, like washing up.
-
-12
-00:00:36,900 --> 00:00:38,980
-Earn: to get money for work.
-
-13
-00:00:39,030 --> 00:00:42,120
-Balance: a fair mix of two things.
-
-14
-00:00:42,170 --> 00:00:43,080
-Quick check.
-
-15
-00:00:43,130 --> 00:00:46,650
-Pause the video and choose.
-
-16
-00:00:46,700 --> 00:00:48,010
-Discussion essay!
-
-17
-00:00:48,060 --> 00:00:53,830
-Discussion essay means an essay that gives points for and against.
-
-18
-00:00:53,880 --> 00:00:57,140
-A discussion essay gives both sides.
-
-19
-00:00:57,190 --> 00:01:01,620
-One argument for pocket money is that children learn to save.
-
-20
-00:01:01,670 --> 00:01:06,680
-One argument against it is that children may waste money.
-
-21
-00:01:06,730 --> 00:01:10,400
-Rita became more responsible with money.
-
-22
-00:01:10,450 --> 00:01:13,760
-Older children want to be more independent.
-
-23
-00:01:13,810 --> 00:01:17,310
-I do chores like washing up and tidying.
-
-24
-00:01:17,360 --> 00:01:20,490
-You can earn money by washing cars.
-
-25
-00:01:20,540 --> 00:01:24,170
-A balance of saving and spending is best.
-
-26
-00:01:24,220 --> 00:01:24,930
-Your turn.
-
-27
-00:01:24,980 --> 00:01:34,110
-Pause the video and write your own sentence with independent.
-
-28
-00:01:34,160 --> 00:01:35,600
-Here is one example.
-
-29
-00:01:35,650 --> 00:01:39,340
-Older children want to be more independent.
-
-30
-00:01:39,390 --> 00:01:42,270
-Now write a question with independent.
-
-31
-00:01:42,320 --> 00:01:48,060
-Pause the video.
-
-32
-00:01:48,110 --> 00:01:52,330
-For example: When did you start to feel independent?
-
-33
-00:01:52,380 --> 00:01:56,920
-Many children get pocket money every week, but should they?
-
-34
-00:01:56,970 --> 00:02:00,540
-There are good arguments on both sides.
-
-35
-00:02:00,590 --> 00:02:13,130
-Use myself, yourself, himself, herself, itself, ourselves, yourselves, themselves when the subject and object are the same person, or to say 'without help'.
-
-36
-00:02:13,180 --> 00:02:16,040
-For example: I bought it myself.
-
-37
-00:02:16,090 --> 00:02:19,950
+00:00:37,320 --> 00:00:40,610
 Children can learn to look after themselves.
 
+11
+00:00:40,660 --> 00:00:45,060
+My cousin taught herself to save half her pocket money.
+
+12
+00:00:45,110 --> 00:00:49,460
+In conclusion, a little pocket money is a good idea.
+
+13
+00:00:49,510 --> 00:00:51,430
+Look at the words in bold.
+
+14
+00:00:51,480 --> 00:00:56,570
+Who do they refer to?
+
+15
+00:00:56,620 --> 00:01:02,790
+They refer back to the subject of the sentence: you, children, and my cousin.
+
+16
+00:01:02,840 --> 00:01:06,200
+Pause the video and answer.
+
+17
+00:01:06,250 --> 00:01:09,520
+The answer is: a small amount is a good idea.
+
+18
+00:01:09,570 --> 00:01:13,400
+In conclusion, a small amount is a good idea.
+
+19
+00:01:13,450 --> 00:01:18,210
+Discussion essay: an essay that gives points for and against.
+
+20
+00:01:18,260 --> 00:01:20,650
+For: supporting an idea.
+
+21
+00:01:20,700 --> 00:01:23,160
+Against: not supporting an idea.
+
+22
+00:01:23,210 --> 00:01:27,720
+Responsible: able to make good choices on your own.
+
+23
+00:01:27,770 --> 00:01:31,100
+Independent: able to do things without help.
+
+24
+00:01:31,150 --> 00:01:35,040
+Chores: small jobs at home, like washing up.
+
+25
+00:01:35,090 --> 00:01:37,100
+Earn: to get money for work.
+
+26
+00:01:37,150 --> 00:01:40,160
+Balance: a fair mix of two things.
+
+27
+00:01:40,210 --> 00:01:43,540
+A discussion essay gives both sides.
+
+28
+00:01:43,590 --> 00:01:48,290
+One argument for pocket money is that children learn to save.
+
+29
+00:01:48,340 --> 00:01:52,960
+One argument against it is that children may waste money.
+
+30
+00:01:53,010 --> 00:01:56,230
+Rita became more responsible with money.
+
+31
+00:01:56,280 --> 00:01:59,470
+Older children want to be more independent.
+
+32
+00:01:59,520 --> 00:02:02,510
+I do chores like washing up and tidying.
+
+33
+00:02:02,560 --> 00:02:05,700
+You can earn money by washing cars.
+
+34
+00:02:05,750 --> 00:02:09,250
+A balance of saving and spending is best.
+
+35
+00:02:09,300 --> 00:02:10,030
+Your turn.
+
+36
+00:02:10,080 --> 00:02:19,350
+Pause the video and write your own sentence with independent.
+
+37
+00:02:19,400 --> 00:02:20,700
+Here is one example.
+
 38
-00:02:20,000 --> 00:02:22,520
-She taught herself to save.
+00:02:20,750 --> 00:02:24,150
+Older children want to be more independent.
 
 39
-00:02:22,570 --> 00:02:23,940
-Let's try together.
+00:02:24,200 --> 00:02:26,930
+Now write a question with independent.
 
 40
-00:02:23,990 --> 00:02:29,210
-I bought my bike blank.
+00:02:26,980 --> 00:02:32,660
+Pause the video.
 
 41
-00:02:29,260 --> 00:02:29,770
-Myself!
+00:02:32,710 --> 00:02:37,060
+For example: When did you start to feel independent?
 
 42
-00:02:29,820 --> 00:02:32,250
-I bought my bike myself.
+00:02:37,110 --> 00:02:40,440
+Pause the video and answer.
 
 43
-00:02:32,300 --> 00:02:33,250
-And this one.
+00:02:40,490 --> 00:02:42,140
+The answer is: chores.
 
 44
-00:02:33,300 --> 00:02:39,490
-Children learn to look after blank.
+00:02:42,190 --> 00:02:45,790
+Children can earn money by doing chores.
 
 45
-00:02:39,540 --> 00:02:40,320
-Themselves!
+00:02:45,840 --> 00:02:51,830
+We use a reflexive pronoun when the subject and the object are the same person.
 
 46
-00:02:40,370 --> 00:02:43,910
-Children learn to look after themselves.
+00:02:51,880 --> 00:02:55,140
+We also use it to mean without help.
 
 47
-00:02:43,960 --> 00:02:46,980
-Leo writes: She taught her to make a budget.
+00:02:55,190 --> 00:02:59,410
+When you do something to yourself: I hurt myself.
 
 48
-00:02:47,030 --> 00:02:52,280
-Can you spot the mistake?
+00:02:59,460 --> 00:03:02,950
+To mean without help: I made it myself.
 
 49
-00:02:52,330 --> 00:02:53,390
-We need herself.
+00:03:03,000 --> 00:03:06,210
+Pause the video and answer.
 
 50
-00:02:53,440 --> 00:02:56,450
-She taught herself to make a budget.
+00:03:06,260 --> 00:03:10,730
+The answer is: the subject and the object are the same person.
 
 51
-00:02:56,500 --> 00:02:59,440
-Now think about Pocket money: yes or no.
+00:03:10,780 --> 00:03:12,300
+I hurt myself.
 
 52
-00:02:59,490 --> 00:03:02,860
-Pause the video and choose.
+00:03:12,350 --> 00:03:13,100
+I, myself.
 
 53
-00:03:02,910 --> 00:03:05,500
-Whether children should get pocket money!
+00:03:13,150 --> 00:03:14,760
+You, yourself.
 
 54
-00:03:05,550 --> 00:03:09,850
-Many children get pocket money every week, but should they?
+00:03:14,810 --> 00:03:15,690
+He, himself.
 
 55
-00:03:09,900 --> 00:03:10,970
-Let's remember.
+00:03:15,740 --> 00:03:16,700
+She, herself.
 
 56
-00:03:11,020 --> 00:03:23,160
-Use myself, yourself, himself, herself, itself, ourselves, yourselves, themselves when the subject and object are the same person, or to say 'without help'.
+00:03:16,750 --> 00:03:18,100
+It, itself.
 
 57
-00:03:23,210 --> 00:03:26,100
-For example: I bought it myself.
+00:03:18,150 --> 00:03:19,200
+We, ourselves.
 
 58
-00:03:26,150 --> 00:03:32,550
+00:03:19,250 --> 00:03:23,040
+You, for more than one person, yourselves.
+
+59
+00:03:23,090 --> 00:03:25,140
+They, themselves.
+
+60
+00:03:25,190 --> 00:03:28,220
+The plural forms end in s e l v e s.
+
+61
+00:03:28,270 --> 00:03:31,530
+Pause the video and answer.
+
+62
+00:03:31,580 --> 00:03:33,630
+The answer is: themselves.
+
+63
+00:03:33,680 --> 00:03:35,790
+They, so themselves.
+
+64
+00:03:35,840 --> 00:03:36,620
+Example 1.
+
+65
+00:03:36,670 --> 00:03:38,520
+I bought my bike blank.
+
+66
+00:03:38,570 --> 00:03:44,060
+Think first.
+
+67
+00:03:44,110 --> 00:03:45,910
+I bought my bike myself.
+
+68
+00:03:45,960 --> 00:03:46,910
+I, so myself.
+
+69
+00:03:46,960 --> 00:03:49,460
+It means nobody helped me.
+
+70
+00:03:49,510 --> 00:03:50,280
+Example 2.
+
+71
+00:03:50,330 --> 00:03:53,150
+Children learn to look after blank.
+
+72
+00:03:53,200 --> 00:03:58,680
+Think first.
+
+73
+00:03:58,730 --> 00:04:01,800
+Children learn to look after themselves.
+
+74
+00:04:01,850 --> 00:04:04,850
+Children is they, so themselves.
+
+75
+00:04:04,900 --> 00:04:07,430
+Theirselves is a common mistake.
+
+76
+00:04:07,480 --> 00:04:09,840
+The word is themselves.
+
+77
+00:04:09,890 --> 00:04:10,610
+Example 3.
+
+78
+00:04:10,660 --> 00:04:13,230
+She taught blank to make a budget.
+
+79
+00:04:13,280 --> 00:04:18,700
+Think first.
+
+80
+00:04:18,750 --> 00:04:21,440
+She taught herself to make a budget.
+
+81
+00:04:21,490 --> 00:04:23,200
+She, so herself.
+
+82
+00:04:23,250 --> 00:04:24,040
+Example 4.
+
+83
+00:04:24,090 --> 00:04:26,370
+We organised the sale blank.
+
+84
+00:04:26,420 --> 00:04:31,920
+Think first.
+
+85
+00:04:31,970 --> 00:04:34,360
+We organised the sale ourselves.
+
+86
+00:04:34,410 --> 00:04:36,200
+We, so ourselves.
+
+87
+00:04:36,250 --> 00:04:39,270
+Pause the video and answer.
+
+88
+00:04:39,320 --> 00:04:41,080
+The answer is: herself.
+
+89
+00:04:41,130 --> 00:04:42,890
+She, so herself.
+
+90
+00:04:42,940 --> 00:04:43,690
+Example 5.
+
+91
+00:04:43,740 --> 00:04:45,860
+He hurt blank when he fell.
+
+92
+00:04:45,910 --> 00:04:51,370
+Think first.
+
+93
+00:04:51,420 --> 00:04:53,600
+He hurt himself when he fell.
+
+94
+00:04:53,650 --> 00:04:55,300
+He, so himself.
+
+95
+00:04:55,350 --> 00:04:56,130
+Example 6.
+
+96
+00:04:56,180 --> 00:04:58,290
+The robot can clean blank.
+
+97
+00:04:58,340 --> 00:05:03,830
+Think first.
+
+98
+00:05:03,880 --> 00:05:05,910
+The robot can clean itself.
+
+99
+00:05:05,960 --> 00:05:08,530
+The robot is it, so itself.
+
+100
+00:05:08,580 --> 00:05:09,350
+Example 7.
+
+101
+00:05:09,400 --> 00:05:11,740
+Did you make this card blank?
+
+102
+00:05:11,790 --> 00:05:17,270
+Think first.
+
+103
+00:05:17,320 --> 00:05:19,690
+Did you make this card yourself?
+
+104
+00:05:19,740 --> 00:05:22,430
+One person, you, so yourself.
+
+105
+00:05:22,480 --> 00:05:23,260
+Example 8.
+
+106
+00:05:23,310 --> 00:05:26,090
+Help blank to the cakes, everyone!
+
+107
+00:05:26,140 --> 00:05:31,640
+Think first.
+
+108
+00:05:31,690 --> 00:05:34,600
+Help yourselves to the cakes, everyone!
+
+109
+00:05:34,650 --> 00:05:38,790
+Everyone means more than one person: yourselves.
+
+110
+00:05:38,840 --> 00:05:42,200
+Pause the video and answer.
+
+111
+00:05:42,250 --> 00:05:44,100
+The answer is: ourselves.
+
+112
+00:05:44,150 --> 00:05:45,950
+We, so ourselves.
+
+113
+00:05:46,000 --> 00:05:47,940
+Look at these two sentences.
+
+114
+00:05:47,990 --> 00:05:49,570
+She taught her to save.
+
+115
+00:05:49,620 --> 00:05:52,390
+And: She taught herself to save.
+
+116
+00:05:52,440 --> 00:05:55,210
+Who learned to save in each sentence?
+
+117
+00:05:55,260 --> 00:06:04,740
+Pause and explain it in your own words.
+
+118
+00:06:04,790 --> 00:06:06,920
+In A, she taught another girl.
+
+119
+00:06:06,970 --> 00:06:10,680
+In B, she taught herself: nobody helped her.
+
+120
+00:06:10,730 --> 00:06:12,800
+Look at these two sentences.
+
+121
+00:06:12,850 --> 00:06:14,550
+I made the cake myself.
+
+122
+00:06:14,600 --> 00:06:17,520
+And: I made the cake for myself.
+
+123
+00:06:17,570 --> 00:06:19,190
+What is the difference?
+
+124
+00:06:19,240 --> 00:06:28,560
+Pause and explain it in your own words.
+
+125
+00:06:28,610 --> 00:06:31,060
+Sentence A means nobody helped me.
+
+126
+00:06:31,110 --> 00:06:34,770
+Sentence B means the cake is for me to eat.
+
+127
+00:06:34,820 --> 00:06:39,300
+A student wrote: The children enjoyed theirselves at the market.
+
+128
+00:06:39,350 --> 00:06:49,760
+Pause the video and fix it.
+
+129
+00:06:49,810 --> 00:06:51,860
+The children is they.
+
+130
+00:06:51,910 --> 00:06:55,880
+The reflexive pronoun for they is themselves.
+
+131
+00:06:55,930 --> 00:06:58,750
+Theirselves becomes themselves.
+
+132
+00:06:58,800 --> 00:07:04,220
+So the correct sentence is: The children enjoyed themselves at the market.
+
+133
+00:07:04,270 --> 00:07:07,410
+Pause the video and answer.
+
+134
+00:07:07,460 --> 00:07:09,920
+The answer is: I bought it myself.
+
+135
+00:07:09,970 --> 00:07:11,420
+I, so myself.
+
+136
+00:07:11,470 --> 00:07:15,810
+Last summer, I washed cars and earned the money myself.
+
+137
+00:07:15,860 --> 00:07:19,090
+My brother and I made a budget ourselves.
+
+138
+00:07:19,140 --> 00:07:23,050
+Mum said, 'You can look after yourselves now!'
+
+139
+00:07:23,100 --> 00:07:26,930
+Now write about something you did yourself.
+
+140
+00:07:26,980 --> 00:07:30,060
+Let's look back at today's lesson.
+
+141
+00:07:30,110 --> 00:07:34,880
+You can now read a discussion essay about pocket money.
+
+142
+00:07:34,930 --> 00:07:40,350
+You can now use reflexive pronouns like myself and themselves.
+
+143
+00:07:40,400 --> 00:07:43,630
+You can now give arguments for and against.
+
+144
+00:07:43,680 --> 00:07:48,800
+Use a reflexive pronoun when the subject and the object are the same.
+
+145
+00:07:48,850 --> 00:07:51,420
+Use it to mean without help.
+
+146
+00:07:51,470 --> 00:07:56,000
+Plurals end in selves: ourselves, yourselves, themselves.
+
+147
+00:07:56,050 --> 00:07:58,080
+Now go to Practice.
+
+148
+00:07:58,130 --> 00:08:04,670
 Well done, shining star! Now practise lesson 5.4 on Camday.

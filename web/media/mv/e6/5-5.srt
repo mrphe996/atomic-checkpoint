@@ -1,271 +1,639 @@
 1
-00:00:00,600 --> 00:00:02,490
+00:00:00,600 --> 00:00:02,480
 You are a shining star!
 
 2
-00:00:02,540 --> 00:00:03,170
+00:00:02,530 --> 00:00:03,160
 I'm Bao.
 
 3
-00:00:03,220 --> 00:00:04,520
+00:00:03,210 --> 00:00:04,500
 Stage 6 English.
 
 4
-00:00:04,570 --> 00:00:08,700
+00:00:04,550 --> 00:00:08,660
 Lesson 5.5: The richest boy in the city.
 
 5
-00:00:08,750 --> 00:00:10,530
-Felix Gold had everything.
+00:00:08,710 --> 00:00:13,250
+In this lesson, you will learn to read a story about a rich boy.
 
 6
-00:00:10,580 --> 00:00:18,010
-He had a robot that tidied his room, a cinema in his basement and a gold-coloured scooter that could talk.
+00:00:13,300 --> 00:00:17,780
+You will also find feelings that are shown, not named.
 
 7
-00:00:18,060 --> 00:00:26,050
-His mother had invented the umbrella that folds itself, and she was the richest person in the Future City.
+00:00:17,830 --> 00:00:21,400
+And you will show feelings in your own writing.
 
 8
-00:00:26,100 --> 00:00:30,370
-Billionaire: a person who has a thousand million dollars.
+00:00:21,450 --> 00:00:25,870
+Good writers let readers discover feelings for themselves.
 
 9
-00:00:30,420 --> 00:00:36,390
-Spoilt: having too many things, so you are not happy with what you have.
+00:00:25,920 --> 00:00:30,350
+When you find the clues, the story feels more real.
 
 10
-00:00:36,440 --> 00:00:40,220
-Lonely: sad because you have no friends to be with.
+00:00:30,400 --> 00:00:34,680
+At Felix's party, every guest got a big bag of presents.
 
 11
-00:00:40,270 --> 00:00:43,620
-Envy: wanting what another person has.
-
-12
-00:00:43,670 --> 00:00:45,590
-Genuine: real and honest.
-
-13
-00:00:45,640 --> 00:00:49,440
-Brag: to talk proudly about what you have.
-
-14
-00:00:49,490 --> 00:00:52,900
-Generous: happy to give things to other people.
-
-15
-00:00:52,950 --> 00:00:56,750
-Homemade: made at home, not bought in a shop.
-
-16
-00:00:56,800 --> 00:00:57,710
-Quick check.
-
-17
-00:00:57,760 --> 00:01:01,260
-Pause the video and choose.
-
-18
-00:01:01,310 --> 00:01:02,210
-Billionaire!
-
-19
-00:01:02,260 --> 00:01:07,660
-Billionaire means a person who has a thousand million dollars.
-
-20
-00:01:07,710 --> 00:01:10,250
-Felix's mother was a billionaire.
-
-21
-00:01:10,300 --> 00:01:13,130
-Felix was spoilt and not very happy.
-
-22
-00:01:13,180 --> 00:01:16,420
-Felix felt lonely in his huge house.
-
-23
-00:01:16,470 --> 00:01:20,670
-Some classmates looked at his scooter with envy.
-
-24
-00:01:20,720 --> 00:01:22,950
-Sam was a genuine friend.
-
-25
-00:01:23,000 --> 00:01:26,950
+00:00:34,730 --> 00:00:38,640
 Felix bragged about the price of everything.
 
-26
-00:01:27,000 --> 00:01:30,720
-It was generous of Sam to share his lunch.
+12
+00:00:38,690 --> 00:00:41,370
+By five o'clock, everyone had gone.
 
-27
-00:01:30,770 --> 00:01:33,430
-Sam gave him a homemade card.
+13
+00:00:41,420 --> 00:00:43,470
+Nobody said goodbye.
 
-28
-00:01:33,480 --> 00:01:34,200
-Your turn.
+14
+00:00:43,520 --> 00:00:47,880
+Felix sat on the stairs, surrounded by empty bags.
 
-29
-00:01:34,250 --> 00:01:43,180
-Pause the video and write your own sentence with genuine.
+15
+00:00:47,930 --> 00:00:51,030
+Then Bilal arrived with a homemade card.
 
-30
-00:01:43,230 --> 00:01:44,740
-Here is one example.
+16
+00:00:51,080 --> 00:00:54,970
+For the first time that day, Felix laughed.
 
-31
-00:01:44,790 --> 00:01:47,250
-Sam was a genuine friend.
+17
+00:00:55,020 --> 00:00:57,810
+The story never says Felix is lonely.
 
-32
-00:01:47,300 --> 00:01:49,840
-Now write a question with genuine.
+18
+00:00:57,860 --> 00:01:02,520
+How do we know?
 
-33
-00:01:49,890 --> 00:01:55,610
-Pause the video.
+19
+00:01:02,570 --> 00:01:04,230
+His actions are clues.
 
-34
-00:01:55,660 --> 00:02:00,430
-For example: How do you know someone is a genuine friend?
+20
+00:01:04,280 --> 00:01:06,800
+Sitting alone shows he is lonely.
 
-35
-00:02:00,480 --> 00:02:06,250
-For his eleventh birthday, Felix invited his whole class to a party.
+21
+00:01:06,850 --> 00:01:09,770
+Laughing shows he feels better.
 
-36
-00:02:06,300 --> 00:02:11,980
+22
+00:01:09,820 --> 00:01:13,150
+Pause the video and answer.
+
+23
+00:01:13,200 --> 00:01:17,380
+The answer is: a bag with a game, a watch and chocolates.
+
+24
+00:01:17,430 --> 00:01:23,200
 Every guest got a bag with a new game, a watch and a box of chocolates.
 
+25
+00:01:23,250 --> 00:01:27,500
+Billionaire: a person who has a thousand million dollars.
+
+26
+00:01:27,550 --> 00:01:33,490
+Spoilt: having too many things, so you are not happy with what you have.
+
+27
+00:01:33,540 --> 00:01:37,480
+Lonely: sad because you have no friends to be with.
+
+28
+00:01:37,530 --> 00:01:41,000
+Envy: wanting what another person has.
+
+29
+00:01:41,050 --> 00:01:42,940
+Genuine: real and honest.
+
+30
+00:01:42,990 --> 00:01:46,760
+Brag: to talk proudly about what you have.
+
+31
+00:01:46,810 --> 00:01:50,370
+Generous: happy to give things to other people.
+
+32
+00:01:50,420 --> 00:01:54,380
+Homemade: made at home, not bought in a shop.
+
+33
+00:01:54,430 --> 00:01:57,200
+Felix's mother was a billionaire.
+
+34
+00:01:57,250 --> 00:02:00,440
+Felix was spoilt and not very happy.
+
+35
+00:02:00,490 --> 00:02:03,130
+Felix felt lonely in his huge house.
+
+36
+00:02:03,180 --> 00:02:06,300
+Some classmates looked at his scooter with envy.
+
 37
-00:02:12,030 --> 00:02:16,050
-All afternoon he bragged about the price of everything.
+00:02:06,350 --> 00:02:08,620
+Sam was a genuine friend.
 
 38
-00:02:16,100 --> 00:02:22,540
-Writers often show a feeling through actions and words instead of saying it.
+00:02:08,670 --> 00:02:12,620
+Felix bragged about the price of everything.
 
 39
-00:02:22,590 --> 00:02:27,370
-Look for clues: what does the character do, say or not say?
+00:02:12,670 --> 00:02:16,190
+It was generous of Sam to share his lunch.
 
 40
-00:02:27,420 --> 00:02:30,120
-For example: He stared at the floor.
+00:02:16,240 --> 00:02:18,910
+Sam gave him a homemade card.
 
 41
-00:02:30,170 --> 00:02:31,970
-(sad or ashamed).
+00:02:18,960 --> 00:02:19,570
+Your turn.
 
 42
-00:02:32,020 --> 00:02:34,090
-She grinned from ear to ear.
+00:02:19,620 --> 00:02:27,870
+Pause the video and write your own sentence with genuine.
 
 43
-00:02:34,140 --> 00:02:35,620
-(very happy).
+00:02:27,920 --> 00:02:29,390
+Here is one example.
 
 44
-00:02:35,670 --> 00:02:37,050
-Let's try together.
+00:02:29,440 --> 00:02:31,840
+Sam was a genuine friend.
 
 45
-00:02:37,100 --> 00:02:40,050
-He stared at the floor and said nothing.
+00:02:31,890 --> 00:02:34,490
+Now write a question with genuine.
 
 46
-00:02:40,100 --> 00:02:45,250
-He blank felt ashamed.
+00:02:34,540 --> 00:02:40,290
+Pause the video.
 
 47
-00:02:45,300 --> 00:02:45,920
-Probably!
+00:02:40,340 --> 00:02:45,160
+For example: How do you know someone is a genuine friend?
 
 48
-00:02:45,970 --> 00:02:48,920
-He stared at the floor and said nothing.
+00:02:45,210 --> 00:02:48,660
+Pause the video and answer.
 
 49
-00:02:48,970 --> 00:02:51,340
-He probably felt ashamed.
+00:02:48,710 --> 00:02:50,200
+The answer is: brag.
 
 50
-00:02:51,390 --> 00:02:52,340
-And this one.
+00:02:50,250 --> 00:02:54,130
+Felix bragged about the price of everything.
 
 51
-00:02:52,390 --> 00:02:54,350
-Her eyes blank with tears.
+00:02:54,180 --> 00:03:02,330
+Writers often show a feeling through what a character does, says or doesn't say, instead of naming it.
 
 52
-00:02:54,400 --> 00:02:58,980
-She was upset.
+00:03:02,380 --> 00:03:06,250
+Look at actions: what does the character do?
 
 53
-00:02:59,030 --> 00:02:59,540
-Filled!
+00:03:06,300 --> 00:03:10,690
+Look at words: what does the character say, and how?
 
 54
-00:02:59,590 --> 00:03:01,690
-Her eyes filled with tears.
+00:03:10,740 --> 00:03:13,890
+Pause the video and answer.
 
 55
-00:03:01,740 --> 00:03:03,360
-She was upset.
+00:03:13,940 --> 00:03:17,100
+The answer is: through actions and words.
 
 56
-00:03:03,410 --> 00:03:06,420
-Leo writes: He bragged for his new watch.
+00:03:17,150 --> 00:03:19,450
+He stared at the floor.
 
 57
-00:03:06,470 --> 00:03:11,830
-Can you spot the mistake?
+00:03:19,500 --> 00:03:21,370
+Find an action.
 
 58
-00:03:11,880 --> 00:03:12,910
-We need about.
+00:03:21,420 --> 00:03:23,820
+Ask what feeling it shows.
 
 59
-00:03:12,960 --> 00:03:15,830
-He bragged about his new watch.
+00:03:23,870 --> 00:03:26,290
+Look at how something is said.
 
 60
-00:03:15,880 --> 00:03:19,140
-Now think about The richest boy in the city.
+00:03:26,340 --> 00:03:28,580
+Look at what is not said.
 
 61
-00:03:19,190 --> 00:03:22,570
-Pause the video and choose.
+00:03:28,630 --> 00:03:32,470
+When you write, show the feeling with an action.
 
 62
-00:03:22,620 --> 00:03:24,890
-An umbrella that folds itself!
+00:03:32,520 --> 00:03:35,920
+Pause the video and answer.
 
 63
-00:03:24,940 --> 00:03:27,840
-The umbrella that folds itself.
+00:03:35,970 --> 00:03:40,230
+The answer is: what a character does, says or doesn't say.
 
 64
-00:03:27,890 --> 00:03:28,890
-Let's remember.
+00:03:40,280 --> 00:03:41,220
+Clues.
 
 65
-00:03:28,940 --> 00:03:34,730
-Writers often show a feeling through actions and words instead of saying it.
+00:03:41,270 --> 00:03:42,030
+Example 1.
 
 66
-00:03:34,780 --> 00:03:37,520
-For example: He stared at the floor.
+00:03:42,080 --> 00:03:45,250
+He stared at the floor and said nothing.
 
 67
-00:03:37,570 --> 00:03:39,380
-(sad or ashamed).
+00:03:45,300 --> 00:03:47,020
+He blank felt ashamed.
 
 68
-00:03:39,430 --> 00:03:45,830
+00:03:47,070 --> 00:03:52,540
+Think first.
+
+69
+00:03:52,590 --> 00:03:55,470
+He stared at the floor and said nothing.
+
+70
+00:03:55,520 --> 00:03:57,310
+He probably felt ashamed.
+
+71
+00:03:57,360 --> 00:04:01,020
+Probably shows we are guessing from a clue.
+
+72
+00:04:01,070 --> 00:04:01,830
+Example 2.
+
+73
+00:04:01,880 --> 00:04:03,950
+Her eyes blank with tears.
+
+74
+00:04:04,000 --> 00:04:05,090
+She was upset.
+
+75
+00:04:05,140 --> 00:04:10,610
+Think first.
+
+76
+00:04:10,660 --> 00:04:12,680
+Her eyes filled with tears.
+
+77
+00:04:12,730 --> 00:04:13,760
+She was upset.
+
+78
+00:04:13,810 --> 00:04:18,300
+Eyes filled with tears is a clue that she was upset.
+
+79
+00:04:18,350 --> 00:04:19,130
+Example 3.
+
+80
+00:04:19,180 --> 00:04:21,710
+He bragged blank his new watch.
+
+81
+00:04:21,760 --> 00:04:27,260
+Think first.
+
+82
+00:04:27,310 --> 00:04:29,500
+He bragged about his new watch.
+
+83
+00:04:29,550 --> 00:04:31,790
+We brag about something.
+
+84
+00:04:31,840 --> 00:04:32,590
+Example 4.
+
+85
+00:04:32,640 --> 00:04:36,320
+She was blank to everyone and shared her lunch.
+
+86
+00:04:36,370 --> 00:04:41,820
+Think first.
+
+87
+00:04:41,870 --> 00:04:45,690
+She was generous to everyone and shared her lunch.
+
+88
+00:04:45,740 --> 00:04:49,330
+Sharing her lunch shows she is generous.
+
+89
+00:04:49,380 --> 00:04:52,820
+Pause the video and answer.
+
+90
+00:04:52,870 --> 00:04:54,550
+The answer is: lonely.
+
+91
+00:04:54,600 --> 00:04:56,510
+Everyone had gone.
+
+92
+00:04:56,560 --> 00:04:57,340
+Example 5.
+
+93
+00:04:57,390 --> 00:04:58,990
+Nobody said goodbye.
+
+94
+00:04:59,040 --> 00:05:01,130
+Felix probably felt blank.
+
+95
+00:05:01,180 --> 00:05:06,670
+Think first.
+
+96
+00:05:06,720 --> 00:05:08,260
+Nobody said goodbye.
+
+97
+00:05:08,310 --> 00:05:10,420
+Felix probably felt lonely.
+
+98
+00:05:10,470 --> 00:05:15,030
+Nobody saying goodbye is a clue that he felt alone.
+
+99
+00:05:15,080 --> 00:05:17,840
+Excited does not match the clue.
+
+100
+00:05:17,890 --> 00:05:18,660
+Example 6.
+
+101
+00:05:18,710 --> 00:05:20,930
+She grinned from ear to ear.
+
+102
+00:05:20,980 --> 00:05:22,480
+She was very blank.
+
+103
+00:05:22,530 --> 00:05:28,000
+Think first.
+
+104
+00:05:28,050 --> 00:05:30,130
+She grinned from ear to ear.
+
+105
+00:05:30,180 --> 00:05:31,570
+She was very happy.
+
+106
+00:05:31,620 --> 00:05:34,930
+A big smile shows she was very happy.
+
+107
+00:05:34,980 --> 00:05:35,760
+Example 7.
+
+108
+00:05:35,810 --> 00:05:38,320
+He wanted his friend's scooter.
+
+109
+00:05:38,370 --> 00:05:39,480
+He felt blank.
+
+110
+00:05:39,530 --> 00:05:45,030
+Think first.
+
+111
+00:05:45,080 --> 00:05:47,410
+He wanted his friend's scooter.
+
+112
+00:05:47,460 --> 00:05:48,410
+He felt envy.
+
+113
+00:05:48,460 --> 00:05:52,040
+Wanting what another person has is envy.
+
+114
+00:05:52,090 --> 00:05:52,830
+Example 8.
+
+115
+00:05:52,880 --> 00:05:56,380
+Bilal brought a blank card, not a bought one.
+
+116
+00:05:56,430 --> 00:06:01,880
+Think first.
+
+117
+00:06:01,930 --> 00:06:05,420
+Bilal brought a homemade card, not a bought one.
+
+118
+00:06:05,470 --> 00:06:08,030
+Homemade means made at home.
+
+119
+00:06:08,080 --> 00:06:11,250
+Pause the video and answer.
+
+120
+00:06:11,300 --> 00:06:13,100
+The answer is: happier.
+
+121
+00:06:13,150 --> 00:06:16,370
+Bilal's kindness changed his mood.
+
+122
+00:06:16,420 --> 00:06:18,530
+Look at these two sentences.
+
+123
+00:06:18,580 --> 00:06:19,840
+Felix was lonely.
+
+124
+00:06:19,890 --> 00:06:25,090
+And: Felix sat alone on the stairs, surrounded by empty bags.
+
+125
+00:06:25,140 --> 00:06:27,330
+Which sentence shows the feeling?
+
+126
+00:06:27,380 --> 00:06:36,510
+Pause and explain it in your own words.
+
+127
+00:06:36,560 --> 00:06:37,370
+Sentence B.
+
+128
+00:06:37,420 --> 00:06:42,020
+It shows us what Felix did, and we can work out how he felt.
+
+129
+00:06:42,070 --> 00:06:45,200
+Sentence A only names the feeling.
+
+130
+00:06:45,250 --> 00:06:47,350
+Look at these two sentences.
+
+131
+00:06:47,400 --> 00:06:49,570
+'Everyone has gone,' he said.
+
+132
+00:06:49,620 --> 00:06:53,340
+And: 'Everyone has gone,' he said quietly.
+
+133
+00:06:53,390 --> 00:06:55,050
+What does quietly add?
+
+134
+00:06:55,100 --> 00:07:04,620
+Pause and explain it in your own words.
+
+135
+00:07:04,670 --> 00:07:05,970
+Quietly is a clue.
+
+136
+00:07:06,020 --> 00:07:10,130
+It shows he is sad, not just giving information.
+
+137
+00:07:10,180 --> 00:07:12,470
+A student wrote: Felix was sad.
+
+138
+00:07:12,520 --> 00:07:13,670
+He was very sad.
+
+139
+00:07:13,720 --> 00:07:24,260
+Pause the video and fix it.
+
+140
+00:07:24,310 --> 00:07:27,450
+This only names the feeling, twice.
+
+141
+00:07:27,500 --> 00:07:30,410
+Show it with an action instead.
+
+142
+00:07:30,460 --> 00:07:32,680
+What would a sad boy do?
+
+143
+00:07:32,730 --> 00:07:38,860
+So the correct sentence is: Felix stared at the empty bags and said nothing.
+
+144
+00:07:38,910 --> 00:07:42,280
+Pause the video and answer.
+
+145
+00:07:42,330 --> 00:07:45,440
+The answer is: She grinned from ear to ear.
+
+146
+00:07:45,490 --> 00:07:48,120
+The action shows the feeling.
+
+147
+00:07:48,170 --> 00:07:51,930
+When the teacher read the results, Mai held her breath.
+
+148
+00:07:51,980 --> 00:07:55,680
+Then she jumped up and hugged her best friend.
+
+149
+00:07:55,730 --> 00:07:58,340
+Her friend looked at the floor and said nothing.
+
+150
+00:07:58,390 --> 00:08:00,130
+How does each girl feel?
+
+151
+00:08:00,180 --> 00:08:04,030
+Now write your own scene that shows feelings.
+
+152
+00:08:04,080 --> 00:08:06,770
+Let's look back at today's lesson.
+
+153
+00:08:06,820 --> 00:08:10,220
+You can now read a story about a rich boy.
+
+154
+00:08:10,270 --> 00:08:14,720
+You can now find feelings that are shown, not named.
+
+155
+00:08:14,770 --> 00:08:18,230
+You can now show feelings in your own writing.
+
+156
+00:08:18,280 --> 00:08:22,460
+Writers show feelings through actions and words.
+
+157
+00:08:22,510 --> 00:08:26,980
+Look at what a character does, says, and doesn't say.
+
+158
+00:08:27,030 --> 00:08:31,130
+When you write, show the feeling instead of naming it.
+
+159
+00:08:31,180 --> 00:08:33,140
+Now go to Practice.
+
+160
+00:08:33,190 --> 00:08:39,590
 Well done, shining star! Now practise lesson 5.5 on Camday.
