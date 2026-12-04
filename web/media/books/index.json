@@ -5532,5 +5532,43 @@
     33
    ]
   }
+ },
+ "e6u04": {
+  "title": "Camday English Stage 6 · Unit 4: Technology",
+  "pages": 33,
+  "dir": "media/books/e6u04/",
+  "ext": "webp",
+  "pdf": "media/books/e6u04.pdf?v=96c93bc8c3",
+  "v": "96c93bc8c3",
+  "secs": {
+   "4.1": [
+    2,
+    6
+   ],
+   "4.2": [
+    7,
+    11
+   ],
+   "4.3": [
+    12,
+    16
+   ],
+   "4.4": [
+    17,
+    21
+   ],
+   "4.5": [
+    22,
+    26
+   ],
+   "4.6": [
+    27,
+    31
+   ],
+   "answers": [
+    32,
+    33
+   ]
+  }
  }
 }

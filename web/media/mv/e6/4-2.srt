@@ -1,243 +1,655 @@
 1
-00:00:00,600 --> 00:00:02,520
+00:00:00,600 --> 00:00:02,510
 You are a shining star!
 
 2
-00:00:02,570 --> 00:00:03,210
+00:00:02,560 --> 00:00:03,190
 I'm Bao.
 
 3
-00:00:03,260 --> 00:00:04,580
+00:00:03,240 --> 00:00:04,550
 Stage 6 English.
 
 4
-00:00:04,630 --> 00:00:07,960
+00:00:04,600 --> 00:00:07,910
 Lesson 4.2: Robots in the lab.
 
 5
-00:00:08,010 --> 00:00:14,940
-In the robot lab of the Tech Tower, the most famous robot is a small helper called Pip.
+00:00:07,960 --> 00:00:12,920
+In this lesson, you will learn to read the story of a helper robot.
 
 6
-00:00:14,990 --> 00:00:18,340
-Robot: a machine that can do jobs by itself.
+00:00:12,970 --> 00:00:17,080
+You will also use the past simple for finished events.
 
 7
-00:00:18,390 --> 00:00:22,900
-Invent: to make something that did not exist before.
+00:00:17,130 --> 00:00:22,010
+And you will use irregular past forms like built and fell.
 
 8
-00:00:22,950 --> 00:00:25,980
-Engineer: a person who designs machines.
+00:00:22,060 --> 00:00:24,720
+History is made of finished events.
 
 9
-00:00:26,030 --> 00:00:31,590
-Sensor: a part of a machine that notices light, sound or movement.
+00:00:24,770 --> 00:00:30,770
+The past simple helps you tell the story of an invention, step by step.
 
 10
-00:00:31,640 --> 00:00:34,870
-Program: to give a computer instructions.
+00:00:30,820 --> 00:00:37,460
+In 2015, a team of engineers started to build a helper robot called Pip.
 
 11
-00:00:34,920 --> 00:00:38,630
-Balance: to stay steady without falling.
+00:00:37,510 --> 00:00:41,370
+The first prototype fell over every few steps.
 
 12
-00:00:38,680 --> 00:00:41,880
-Prototype: the first model of a new machine.
+00:00:41,420 --> 00:00:46,890
+The team added sensors to Pip's feet, and it learned to balance.
 
 13
-00:00:41,930 --> 00:00:45,680
-Develop: to make something better over time.
+00:00:46,940 --> 00:00:51,790
+In 2020, Pip began its first real job in a care home.
 
 14
-00:00:45,730 --> 00:00:46,580
-Quick check.
+00:00:51,840 --> 00:00:53,630
+Look at the verbs in bold.
 
 15
-00:00:46,630 --> 00:00:50,000
-Pause the video and choose.
+00:00:53,680 --> 00:00:59,300
+When did these actions happen?
 
 16
-00:00:50,050 --> 00:00:50,430
-Robot!
+00:00:59,350 --> 00:01:02,980
+They happened in the past, and they are finished.
 
 17
-00:00:50,480 --> 00:00:54,520
-Robot means a machine that can do jobs by itself.
+00:01:03,030 --> 00:01:05,330
+That is the past simple.
 
 18
-00:00:54,570 --> 00:00:57,330
-The robot can carry heavy boxes.
+00:01:05,380 --> 00:01:08,680
+Pause the video and answer.
 
 19
-00:00:57,380 --> 00:01:00,200
-Who invented the first telephone?
+00:01:08,730 --> 00:01:10,450
+The answer is: sensors.
 
 20
-00:01:00,250 --> 00:01:03,100
-The engineer fixed the robot's leg.
+00:01:10,500 --> 00:01:14,610
+They added sensors so Pip could feel the floor.
 
 21
-00:01:03,150 --> 00:01:06,350
-A sensor tells the robot when to stop.
+00:01:14,660 --> 00:01:17,880
+Robot: a machine that can do jobs by itself.
 
 22
-00:01:06,400 --> 00:01:09,980
-Pip's engineers programmed it to speak.
+00:01:17,930 --> 00:01:22,290
+Invent: to make something that did not exist before.
 
 23
-00:01:10,030 --> 00:01:13,430
-The robot could not balance on one leg.
+00:01:22,340 --> 00:01:25,390
+Engineer: a person who designs machines.
 
 24
-00:01:13,480 --> 00:01:16,380
-The first prototype fell over.
+00:01:25,440 --> 00:01:31,060
+Sensor: a part of a machine that notices light, sound or movement.
 
 25
-00:01:16,430 --> 00:01:19,430
-The team developed a better robot.
+00:01:31,110 --> 00:01:34,310
+Program: to give a computer instructions.
 
 26
-00:01:19,480 --> 00:01:20,200
-Your turn.
+00:01:34,360 --> 00:01:38,040
+Balance: to stay steady without falling.
 
 27
-00:01:20,250 --> 00:01:29,110
-Pause the video and write your own sentence with program.
+00:01:38,090 --> 00:01:41,470
+Prototype: the first model of a new machine.
 
 28
-00:01:29,160 --> 00:01:30,640
-Here is one example.
+00:01:41,520 --> 00:01:45,440
+Develop: to make something better over time.
 
 29
-00:01:30,690 --> 00:01:34,170
-Pip's engineers programmed it to speak.
+00:01:45,490 --> 00:01:48,200
+The robot can carry heavy boxes.
 
 30
-00:01:34,220 --> 00:01:36,620
-Now write a question with program.
+00:01:48,250 --> 00:01:51,260
+Who invented the first telephone?
 
 31
-00:01:36,670 --> 00:01:42,320
-Pause the video.
+00:01:51,310 --> 00:01:54,240
+The engineer fixed the robot's leg.
 
 32
-00:01:42,370 --> 00:01:46,290
-For example: Can you program a computer game?
+00:01:54,290 --> 00:01:57,510
+A sensor tells the robot when to stop.
 
 33
-00:01:46,340 --> 00:01:55,900
-Pip's story began in 2015, when a team of engineers decided to build a robot that could help older people at home.
+00:01:57,560 --> 00:02:00,760
+Pip's engineers programmed it to speak.
 
 34
-00:01:55,950 --> 00:01:58,630
-The first prototype was very simple.
+00:02:00,810 --> 00:02:04,200
+The robot could not balance on one leg.
 
 35
-00:01:58,680 --> 00:02:03,480
-It could move forward, but it fell over every few steps.
+00:02:04,250 --> 00:02:06,610
+The first prototype fell over.
 
 36
-00:02:03,530 --> 00:02:11,690
-Use the past simple for finished actions, often with a time: in 2010, ten years ago, at first.
+00:02:06,660 --> 00:02:09,700
+The team developed a better robot.
 
 37
-00:02:11,740 --> 00:02:13,800
-Regular verbs add -ed.
+00:02:09,750 --> 00:02:10,480
+Your turn.
 
 38
-00:02:13,850 --> 00:02:19,830
-Learn irregular verbs: build, built, make, made, fall, fell, take, took.
+00:02:10,530 --> 00:02:19,500
+Pause the video and write your own sentence with program.
 
 39
-00:02:19,880 --> 00:02:25,320
-For example: Engineers started the project in 2015.
+00:02:19,550 --> 00:02:21,070
+Here is one example.
 
 40
-00:02:25,370 --> 00:02:27,910
-The first robot fell over.
+00:02:21,120 --> 00:02:24,690
+Pip's engineers programmed it to speak.
 
 41
-00:02:27,960 --> 00:02:30,130
-They built a new model.
+00:02:24,740 --> 00:02:27,230
+Now write a question with program.
 
 42
-00:02:30,180 --> 00:02:31,840
-Let's try together.
+00:02:27,280 --> 00:02:32,980
+Pause the video.
 
 43
-00:02:31,890 --> 00:02:38,440
-Engineers blank the robot in 2015.
+00:02:33,030 --> 00:02:36,830
+For example: Can you program a computer game?
 
 44
-00:02:38,490 --> 00:02:39,050
-Built!
+00:02:36,880 --> 00:02:39,810
+Pause the video and answer.
 
 45
-00:02:39,100 --> 00:02:43,110
-Engineers built the robot in 2015.
+00:02:39,860 --> 00:02:41,800
+The answer is: prototype.
 
 46
-00:02:43,160 --> 00:02:44,120
-And this one.
+00:02:41,850 --> 00:02:44,730
+The first prototype fell over.
 
 47
-00:02:44,170 --> 00:02:51,500
-The first prototype blank over after three steps.
+00:02:44,780 --> 00:02:49,270
+We use the past simple for finished actions in the past.
 
 48
-00:02:51,550 --> 00:02:51,900
-Fell!
+00:02:49,320 --> 00:02:54,030
+We often say when: in 2015, ten years ago, at first.
 
 49
-00:02:51,950 --> 00:02:56,330
-The first prototype fell over after three steps.
+00:02:54,080 --> 00:03:02,120
+Time words like in 2015, ten years ago, at first, and later tell us it is the past simple.
 
 50
-00:02:56,380 --> 00:02:59,750
-Noor writes: They add new sensors to its feet.
+00:03:02,170 --> 00:03:05,760
+A story told in order uses the past simple.
 
 51
-00:02:59,800 --> 00:03:05,160
-Can you spot the mistake?
+00:03:05,810 --> 00:03:07,780
+Here is Pip's timeline.
 
 52
-00:03:05,210 --> 00:03:06,220
-We need added.
+00:03:07,830 --> 00:03:09,970
+In 2015 the team started.
 
 53
-00:03:06,270 --> 00:03:09,420
-They added new sensors to its feet.
+00:03:10,020 --> 00:03:13,150
+Each dot is a finished moment.
 
 54
-00:03:09,470 --> 00:03:11,900
-Now think about The story of Pip.
+00:03:13,200 --> 00:03:16,200
+In 2018 Pip walked up the stairs.
 
 55
-00:03:11,950 --> 00:03:15,330
-Pause the video and choose.
+00:03:16,250 --> 00:03:19,350
+And in 2020 Pip began its first job.
 
 56
-00:03:15,380 --> 00:03:16,360
-In 2015!
+00:03:19,400 --> 00:03:22,610
+All these moments are finished.
 
 57
-00:03:16,410 --> 00:03:20,230
-Pip's story began in 2015.
+00:03:22,660 --> 00:03:25,830
+Pause the video and answer.
 
 58
-00:03:20,280 --> 00:03:21,440
-Let's remember.
+00:03:25,880 --> 00:03:29,540
+The answer is: finished actions in the past.
 
 59
-00:03:21,490 --> 00:03:29,580
-Use the past simple for finished actions, often with a time: in 2010, ten years ago, at first.
+00:03:29,590 --> 00:03:32,200
+In 2015 the team started.
 
 60
-00:03:29,630 --> 00:03:34,950
-For example: Engineers started the project in 2015.
+00:03:32,250 --> 00:03:33,960
+Regular verbs add E D.
 
 61
-00:03:35,000 --> 00:03:41,510
+00:03:34,010 --> 00:03:36,270
+Start becomes started.
+
+62
+00:03:36,320 --> 00:03:39,150
+If the verb ends in e, add only d.
+
+63
+00:03:39,200 --> 00:03:41,120
+Many verbs are irregular.
+
+64
+00:03:41,170 --> 00:03:42,140
+Build, built.
+
+65
+00:03:42,190 --> 00:03:43,010
+Make, made.
+
+66
+00:03:43,060 --> 00:03:43,880
+Fall, fell.
+
+67
+00:03:43,930 --> 00:03:45,290
+Take, took.
+
+68
+00:03:45,340 --> 00:03:48,790
+Negatives: didn't, then the base verb.
+
+69
+00:03:48,840 --> 00:03:53,290
+Questions: did, then the subject, then the base verb.
+
+70
+00:03:53,340 --> 00:03:56,540
+Pause the video and answer.
+
+71
+00:03:56,590 --> 00:03:58,230
+The answer is: add -ed.
+
+72
+00:03:58,280 --> 00:03:59,810
+Add, so added.
+
+73
+00:03:59,860 --> 00:04:00,760
+Example 1.
+
+74
+00:04:00,810 --> 00:04:03,990
+Engineers blank the robot in 2015.
+
+75
+00:04:04,040 --> 00:04:05,030
+Use: build.
+
+76
+00:04:05,080 --> 00:04:10,720
+Think first.
+
+77
+00:04:10,770 --> 00:04:13,900
+Engineers built the robot in 2015.
+
+78
+00:04:13,950 --> 00:04:16,880
+Build is irregular: built.
+
+79
+00:04:16,930 --> 00:04:17,700
+Example 2.
+
+80
+00:04:17,750 --> 00:04:21,730
+The first prototype blank over after three steps.
+
+81
+00:04:21,780 --> 00:04:22,550
+Use: fall.
+
+82
+00:04:22,600 --> 00:04:28,080
+Think first.
+
+83
+00:04:28,130 --> 00:04:31,840
+The first prototype fell over after three steps.
+
+84
+00:04:31,890 --> 00:04:34,270
+Fall is irregular: fell.
+
+85
+00:04:34,320 --> 00:04:35,090
+Example 3.
+
+86
+00:04:35,140 --> 00:04:37,940
+They blank new sensors to its feet.
+
+87
+00:04:37,990 --> 00:04:38,670
+Use: add.
+
+88
+00:04:38,720 --> 00:04:44,200
+Think first.
+
+89
+00:04:44,250 --> 00:04:46,900
+They added new sensors to its feet.
+
+90
+00:04:46,950 --> 00:04:49,150
+Add is regular: added.
+
+91
+00:04:49,200 --> 00:04:50,170
+Example 4.
+
+92
+00:04:50,220 --> 00:04:53,110
+Blank the robot walk in 2018?
+
+93
+00:04:53,160 --> 00:04:58,880
+Think first.
+
+94
+00:04:58,930 --> 00:05:01,090
+Did the robot walk in 2018?
+
+95
+00:05:01,140 --> 00:05:05,080
+A question about the past starts with did.
+
+96
+00:05:05,130 --> 00:05:10,160
+Does the robot walk asks about now, not about 2018.
+
+97
+00:05:10,210 --> 00:05:13,540
+Pause the video and answer.
+
+98
+00:05:13,590 --> 00:05:15,650
+The answer is: walked.
+
+99
+00:05:15,700 --> 00:05:18,510
+In 2018, so past simple.
+
+100
+00:05:18,560 --> 00:05:19,290
+Example 5.
+
+101
+00:05:19,340 --> 00:05:20,700
+The team blank up.
+
+102
+00:05:20,750 --> 00:05:22,030
+Use: not or give.
+
+103
+00:05:22,080 --> 00:05:27,520
+Think first.
+
+104
+00:05:27,570 --> 00:05:29,290
+The team didn't give up.
+
+105
+00:05:29,340 --> 00:05:32,200
+Didn't, then the base verb give.
+
+106
+00:05:32,250 --> 00:05:33,100
+Example 6.
+
+107
+00:05:33,150 --> 00:05:36,080
+In 2020, Pip blank its first job.
+
+108
+00:05:36,130 --> 00:05:37,070
+Use: begin.
+
+109
+00:05:37,120 --> 00:05:42,700
+Think first.
+
+110
+00:05:42,750 --> 00:05:45,500
+In 2020, Pip began its first job.
+
+111
+00:05:45,550 --> 00:05:48,250
+Begin is irregular: began.
+
+112
+00:05:48,300 --> 00:05:49,060
+Example 7.
+
+113
+00:05:49,110 --> 00:05:52,150
+The engineers blank to build a helper.
+
+114
+00:05:52,200 --> 00:05:53,130
+Use: decide.
+
+115
+00:05:53,180 --> 00:05:58,660
+Think first.
+
+116
+00:05:58,710 --> 00:06:01,720
+The engineers decided to build a helper.
+
+117
+00:06:01,770 --> 00:06:04,950
+Decide ends in e, so we add only d.
+
+118
+00:06:05,000 --> 00:06:05,750
+Example 8.
+
+119
+00:06:05,800 --> 00:06:08,380
+Pip blank the news every morning.
+
+120
+00:06:08,430 --> 00:06:09,180
+Use: read.
+
+121
+00:06:09,230 --> 00:06:14,690
+Think first.
+
+122
+00:06:14,740 --> 00:06:17,100
+Pip read the news every morning.
+
+123
+00:06:17,150 --> 00:06:21,270
+Read looks the same, but in the past we say red.
+
+124
+00:06:21,320 --> 00:06:24,740
+Pause the video and answer.
+
+125
+00:06:24,790 --> 00:06:26,340
+The answer is: built.
+
+126
+00:06:26,390 --> 00:06:28,120
+Build, so built.
+
+127
+00:06:28,170 --> 00:06:30,540
+Look at these two sentences.
+
+128
+00:06:30,590 --> 00:06:33,130
+The robot walks up the stairs.
+
+129
+00:06:33,180 --> 00:06:37,490
+And: The robot walked up the stairs in 2018.
+
+130
+00:06:37,540 --> 00:06:40,030
+Which sentence is about the past?
+
+131
+00:06:40,080 --> 00:06:49,590
+Pause and explain it in your own words.
+
+132
+00:06:49,640 --> 00:06:50,530
+Sentence B.
+
+133
+00:06:50,580 --> 00:06:54,560
+It says in 2018, and walked is the past simple.
+
+134
+00:06:54,610 --> 00:06:58,200
+Sentence A is about now, or a habit.
+
+135
+00:06:58,250 --> 00:07:00,360
+Look at these two sentences.
+
+136
+00:07:00,410 --> 00:07:01,370
+Did Pip fall?
+
+137
+00:07:01,420 --> 00:07:03,310
+And: Did Pip fell?
+
+138
+00:07:03,360 --> 00:07:05,300
+Which question is correct?
+
+139
+00:07:05,350 --> 00:07:14,830
+Pause and explain it in your own words.
+
+140
+00:07:14,880 --> 00:07:15,690
+Sentence A.
+
+141
+00:07:15,740 --> 00:07:21,930
+After did, we use the base verb fall, because did already shows the past.
+
+142
+00:07:21,980 --> 00:07:25,800
+A student wrote: The engineers builded a new robot.
+
+143
+00:07:25,850 --> 00:07:36,400
+Pause the video and fix it.
+
+144
+00:07:36,450 --> 00:07:38,970
+Build is an irregular verb.
+
+145
+00:07:39,020 --> 00:07:41,720
+Irregular verbs don't add e d.
+
+146
+00:07:41,770 --> 00:07:43,750
+Build becomes built.
+
+147
+00:07:43,800 --> 00:07:48,980
+So the correct sentence is: The engineers built a new robot.
+
+148
+00:07:49,030 --> 00:07:52,270
+Pause the video and answer.
+
+149
+00:07:52,320 --> 00:07:55,120
+The answer is: Did the robot fall over?
+
+150
+00:07:55,170 --> 00:07:57,060
+Did plus base verb.
+
+151
+00:07:57,110 --> 00:08:01,490
+Last year, I made a bird feeder from a plastic bottle.
+
+152
+00:08:01,540 --> 00:08:06,310
+At first, it fell off the tree, so I added a stronger string.
+
+153
+00:08:06,360 --> 00:08:10,910
+The birds didn't come for a week, but then they found it!
+
+154
+00:08:10,960 --> 00:08:14,160
+Now write the story of something you made.
+
+155
+00:08:14,210 --> 00:08:16,910
+Let's look back at today's lesson.
+
+156
+00:08:16,960 --> 00:08:20,660
+You can now read the story of a helper robot.
+
+157
+00:08:20,710 --> 00:08:24,810
+You can now use the past simple for finished events.
+
+158
+00:08:24,860 --> 00:08:29,440
+You can now use irregular past forms like built and fell.
+
+159
+00:08:29,490 --> 00:08:34,030
+Use the past simple for finished actions in the past.
+
+160
+00:08:34,080 --> 00:08:35,760
+Regular verbs add e d.
+
+161
+00:08:35,810 --> 00:08:38,340
+Irregular verbs you learn.
+
+162
+00:08:38,390 --> 00:08:42,070
+Questions and negatives use did plus the base verb.
+
+163
+00:08:42,120 --> 00:08:44,010
+Now go to Practice.
+
+164
+00:08:44,060 --> 00:08:50,550
 Well done, shining star! Now practise lesson 4.2 on Camday.

@@ -1,247 +1,607 @@
 1
-00:00:00,600 --> 00:00:02,490
+00:00:00,600 --> 00:00:02,460
 You are a shining star!
 
 2
-00:00:02,540 --> 00:00:03,170
+00:00:02,510 --> 00:00:03,130
 I'm Bao.
 
 3
-00:00:03,220 --> 00:00:04,520
+00:00:03,180 --> 00:00:04,460
 Stage 6 English.
 
 4
-00:00:04,570 --> 00:00:08,280
+00:00:04,510 --> 00:00:08,170
 Lesson 4.5: Start small, think big.
 
 5
-00:00:08,330 --> 00:00:12,670
-In Amara's village, the electricity often went off at night.
+00:00:08,220 --> 00:00:14,030
+In this lesson, you will learn to read a story about a girl with a bright idea.
 
 6
-00:00:12,720 --> 00:00:20,750
-When it did, her little brother could not do his homework, and her mother had to buy expensive candles.
+00:00:14,080 --> 00:00:18,350
+You will also understand and use multi-word verbs.
 
 7
-00:00:20,800 --> 00:00:25,450
-Multi-word verb: a verb with two or three parts, like give up.
+00:00:18,400 --> 00:00:23,560
+And you will tell a story with give up, carry on and come up with.
 
 8
-00:00:25,500 --> 00:00:27,820
-Give up: to stop trying.
+00:00:23,610 --> 00:00:27,120
+English speakers use multi-word verbs all the time.
 
 9
-00:00:27,870 --> 00:00:30,430
-Come up with: to think of an idea.
+00:00:27,170 --> 00:00:31,360
+Learning them helps you understand and sound natural.
 
 10
-00:00:30,480 --> 00:00:33,590
-Find out: to discover information.
+00:00:31,410 --> 00:00:37,330
+When Amara's family ran out of candles, she wanted to find out how to make a lamp.
 
 11
-00:00:33,640 --> 00:00:37,630
-Set up: to start something, like a club or a business.
+00:00:37,380 --> 00:00:39,230
+Her first lamp didn't work.
 
 12
-00:00:37,680 --> 00:00:41,250
-Run out of: to have no more of something.
+00:00:39,280 --> 00:00:41,760
+Her friends said, 'Give up!'
 
 13
-00:00:41,300 --> 00:00:43,010
-Carry on: to continue.
+00:00:41,810 --> 00:00:45,930
+But she carried on, and came up with a new design.
 
 14
-00:00:43,060 --> 00:00:46,840
-Turn into: to become something different.
+00:00:45,980 --> 00:00:50,540
+She set up a workshop, and her idea turned into a business.
 
 15
-00:00:46,890 --> 00:00:47,680
-Quick check.
+00:00:50,590 --> 00:00:52,380
+Look at the verbs in bold.
 
 16
-00:00:47,730 --> 00:00:50,960
-Pause the video and choose.
+00:00:52,430 --> 00:00:57,830
+What is special about them?
 
 17
-00:00:51,010 --> 00:00:52,170
-Multi-word verb!
+00:00:57,880 --> 00:01:00,630
+Each one is a verb plus a small word.
 
 18
-00:00:52,220 --> 00:00:57,800
-Multi-word verb means a verb with two or three parts, like give up.
+00:01:00,680 --> 00:01:03,760
+Together, they have a new meaning.
 
 19
-00:00:57,850 --> 00:01:00,580
-'Give up' is a multi-word verb.
+00:01:03,810 --> 00:01:07,110
+Pause the video and answer.
 
 20
-00:01:00,630 --> 00:01:03,910
-Amara did not give up when her lamp broke.
+00:01:07,160 --> 00:01:10,590
+The answer is: the electricity often went off.
 
 21
-00:01:03,960 --> 00:01:06,600
-She came up with a clever idea.
+00:01:10,640 --> 00:01:14,090
+So the family needed candles or a lamp.
 
 22
-00:01:06,650 --> 00:01:10,490
-She wanted to find out how solar lamps work.
+00:01:14,140 --> 00:01:18,720
+Multi-word verb: a verb with two or three parts, like give up.
 
 23
-00:01:10,540 --> 00:01:13,700
-Amara set up a small lamp business.
+00:01:18,770 --> 00:01:21,060
+Give up: to stop trying.
 
 24
-00:01:13,750 --> 00:01:16,080
-We ran out of candles again.
+00:01:21,110 --> 00:01:23,690
+Come up with: to think of an idea.
 
 25
-00:01:16,130 --> 00:01:19,250
-She carried on working until midnight.
+00:01:23,740 --> 00:01:26,870
+Find out: to discover information.
 
 26
-00:01:19,300 --> 00:01:22,990
-Her small idea turned into a big business.
+00:01:26,920 --> 00:01:30,990
+Set up: to start something, like a club or a business.
 
 27
-00:01:23,040 --> 00:01:23,770
-Your turn.
+00:01:31,040 --> 00:01:34,660
+Run out of: to have no more of something.
 
 28
-00:01:23,820 --> 00:01:32,670
-Pause the video and write your own sentence with set up.
+00:01:34,710 --> 00:01:36,410
+Carry on: to continue.
 
 29
-00:01:32,720 --> 00:01:34,150
-Here is one example.
+00:01:36,460 --> 00:01:40,230
+Turn into: to become something different.
 
 30
-00:01:34,200 --> 00:01:37,280
-Amara set up a small lamp business.
+00:01:40,280 --> 00:01:42,980
+'Give up' is a multi-word verb.
 
 31
-00:01:37,330 --> 00:01:39,670
-Now write a question with set up.
+00:01:43,030 --> 00:01:45,860
+Amara did not give up when her lamp broke.
 
 32
-00:01:39,720 --> 00:01:45,380
-Pause the video.
-
-33
-00:01:45,430 --> 00:01:49,530
-For example: What club would you like to set up?
-
-34
-00:01:49,580 --> 00:01:54,400
-One evening, when they ran out of candles again, Amara decided to do something.
-
-35
-00:01:54,450 --> 00:02:00,440
-She wanted to find out how a lamp could work without the city's electricity.
-
-36
-00:02:00,490 --> 00:02:05,670
-A multi-word verb is a verb plus a small word (up, out, on, into).
-
-37
-00:02:05,720 --> 00:02:12,770
-Together they have a new meaning: give up means stop trying, find out means discover.
-
-38
-00:02:12,820 --> 00:02:16,060
-For example: She came up with an idea.
-
-39
-00:02:16,110 --> 00:02:18,050
-They ran out of money.
-
-40
-00:02:18,100 --> 00:02:19,970
-Don't give up!
-
-41
-00:02:20,020 --> 00:02:21,360
-Let's try together.
-
-42
-00:02:21,410 --> 00:02:27,250
-She blank up with a clever idea.
-
-43
-00:02:27,300 --> 00:02:27,630
-Came!
-
-44
-00:02:27,680 --> 00:02:30,590
+00:01:45,910 --> 00:01:48,610
 She came up with a clever idea.
 
+33
+00:01:48,660 --> 00:01:52,460
+She wanted to find out how solar lamps work.
+
+34
+00:01:52,510 --> 00:01:55,570
+Amara set up a small lamp business.
+
+35
+00:01:55,620 --> 00:01:57,780
+We ran out of candles again.
+
+36
+00:01:57,830 --> 00:02:01,310
+She carried on working until midnight.
+
+37
+00:02:01,360 --> 00:02:04,850
+Her small idea turned into a big business.
+
+38
+00:02:04,900 --> 00:02:05,620
+Your turn.
+
+39
+00:02:05,670 --> 00:02:14,530
+Pause the video and write your own sentence with set up.
+
+40
+00:02:14,580 --> 00:02:16,040
+Here is one example.
+
+41
+00:02:16,090 --> 00:02:19,250
+Amara set up a small lamp business.
+
+42
+00:02:19,300 --> 00:02:21,580
+Now write a question with set up.
+
+43
+00:02:21,630 --> 00:02:27,260
+Pause the video.
+
+44
+00:02:27,310 --> 00:02:31,190
+For example: What club would you like to set up?
+
 45
-00:02:30,640 --> 00:02:31,560
-And this one.
+00:02:31,240 --> 00:02:34,660
+Pause the video and answer.
 
 46
-00:02:31,610 --> 00:02:32,820
-Don't give blank!
+00:02:34,710 --> 00:02:36,770
+The answer is: come up with.
 
 47
-00:02:32,870 --> 00:02:37,410
-You can do it.
+00:02:36,820 --> 00:02:39,590
+She came up with a new design.
 
 48
-00:02:37,460 --> 00:02:37,620
-Up!
+00:02:39,640 --> 00:02:44,830
+A multi-word verb is a verb plus a small word, like up, out, on or into.
 
 49
-00:02:37,670 --> 00:02:38,640
-Don't give up!
+00:02:44,880 --> 00:02:47,780
+Together they have a new meaning.
 
 50
-00:02:38,690 --> 00:02:40,210
-You can do it.
+00:02:47,830 --> 00:02:51,850
+You can't always guess the meaning from the two words.
 
 51
-00:02:40,260 --> 00:02:42,900
-Noor writes: We ran up of batteries.
+00:02:51,900 --> 00:02:53,760
+Learn them as one.
 
 52
-00:02:42,950 --> 00:02:48,320
-Can you spot the mistake?
+00:02:53,810 --> 00:02:58,810
+The verb part changes for the past: came up with, ran out of.
 
 53
-00:02:48,370 --> 00:02:49,170
-We need out.
+00:02:58,860 --> 00:03:02,270
+Pause the video and answer.
 
 54
-00:02:49,220 --> 00:02:51,430
-We ran out of batteries.
+00:03:02,320 --> 00:03:06,740
+The answer is: a verb plus a small word with a new meaning.
 
 55
-00:02:51,480 --> 00:02:53,750
-Now think about The lamp girl.
+00:03:06,790 --> 00:03:09,260
+Give up means stop trying.
 
 56
-00:02:53,800 --> 00:02:57,240
-Pause the video and choose.
+00:03:09,310 --> 00:03:11,640
+Give up means stop trying.
 
 57
-00:02:57,290 --> 00:03:00,250
-The electricity often went off at night!
+00:03:11,690 --> 00:03:14,580
+Find out means discover information.
 
 58
-00:03:00,300 --> 00:03:03,810
-The electricity often went off at night.
+00:03:14,630 --> 00:03:17,780
+Come up with means think of an idea.
 
 59
-00:03:03,860 --> 00:03:04,910
-Let's remember.
+00:03:17,830 --> 00:03:20,560
+Run out of means have no more.
 
 60
-00:03:04,960 --> 00:03:10,290
-A multi-word verb is a verb plus a small word (up, out, on, into).
+00:03:20,610 --> 00:03:22,090
+Set up means start.
 
 61
-00:03:10,340 --> 00:03:13,750
-For example: She came up with an idea.
+00:03:22,140 --> 00:03:24,030
+Carry on means continue.
 
 62
-00:03:13,800 --> 00:03:20,270
+00:03:24,080 --> 00:03:26,440
+Turn into means become.
+
+63
+00:03:26,490 --> 00:03:29,720
+Pause the video and answer.
+
+64
+00:03:29,770 --> 00:03:32,080
+The answer is: up, out, on, into.
+
+65
+00:03:32,130 --> 00:03:34,640
+Give up, find out, carry on.
+
+66
+00:03:34,690 --> 00:03:35,450
+Example 1.
+
+67
+00:03:35,500 --> 00:03:38,030
+She blank up with a clever idea.
+
+68
+00:03:38,080 --> 00:03:43,540
+Think first.
+
+69
+00:03:43,590 --> 00:03:45,850
+She came up with a clever idea.
+
+70
+00:03:45,900 --> 00:03:49,370
+Come up with, in the past: came up with.
+
+71
+00:03:49,420 --> 00:03:50,200
+Example 2.
+
+72
+00:03:50,250 --> 00:03:51,620
+Don't give blank!
+
+73
+00:03:51,670 --> 00:03:52,780
+You can do it.
+
+74
+00:03:52,830 --> 00:03:58,330
+Think first.
+
+75
+00:03:58,380 --> 00:03:59,390
+Don't give up!
+
+76
+00:03:59,440 --> 00:04:00,460
+You can do it.
+
+77
+00:04:00,510 --> 00:04:02,980
+Give up means stop trying.
+
+78
+00:04:03,030 --> 00:04:03,820
+Example 3.
+
+79
+00:04:03,870 --> 00:04:06,010
+We ran blank of batteries.
+
+80
+00:04:06,060 --> 00:04:11,570
+Think first.
+
+81
+00:04:11,620 --> 00:04:13,310
+We ran out of batteries.
+
+82
+00:04:13,360 --> 00:04:16,050
+Run out of means have no more.
+
+83
+00:04:16,100 --> 00:04:16,840
+Example 4.
+
+84
+00:04:16,890 --> 00:04:20,590
+He wanted to find blank how the machine worked.
+
+85
+00:04:20,640 --> 00:04:26,090
+Think first.
+
+86
+00:04:26,140 --> 00:04:29,530
+He wanted to find out how the machine worked.
+
+87
+00:04:29,580 --> 00:04:31,910
+Find out means discover.
+
+88
+00:04:31,960 --> 00:04:35,370
+Pause the video and answer.
+
+89
+00:04:35,420 --> 00:04:36,810
+The answer is: out.
+
+90
+00:04:36,860 --> 00:04:39,640
+Run out of means have no more.
+
+91
+00:04:39,690 --> 00:04:40,380
+Example 5.
+
+92
+00:04:40,430 --> 00:04:42,450
+They set blank a robot club.
+
+93
+00:04:42,500 --> 00:04:47,880
+Think first.
+
+94
+00:04:47,930 --> 00:04:49,760
+They set up a robot club.
+
+95
+00:04:49,810 --> 00:04:51,740
+Set up means start.
+
+96
+00:04:51,790 --> 00:04:52,550
+Example 6.
+
+97
+00:04:52,600 --> 00:04:55,380
+It was hard, but she carried blank.
+
+98
+00:04:55,430 --> 00:05:00,910
+Think first.
+
+99
+00:05:00,960 --> 00:05:03,280
+It was hard, but she carried on.
+
+100
+00:05:03,330 --> 00:05:05,620
+Carry on means continue.
+
+101
+00:05:05,670 --> 00:05:08,410
+Carried up has no meaning here.
+
+102
+00:05:08,460 --> 00:05:09,230
+Example 7.
+
+103
+00:05:09,280 --> 00:05:12,580
+The caterpillar turned blank a butterfly.
+
+104
+00:05:12,630 --> 00:05:18,110
+Think first.
+
+105
+00:05:18,160 --> 00:05:21,160
+The caterpillar turned into a butterfly.
+
+106
+00:05:21,210 --> 00:05:23,470
+Turn into means become.
+
+107
+00:05:23,520 --> 00:05:24,300
+Example 8.
+
+108
+00:05:24,350 --> 00:05:26,120
+Amara didn't blank up.
+
+109
+00:05:26,170 --> 00:05:31,670
+Think first.
+
+110
+00:05:31,720 --> 00:05:33,250
+Amara didn't give up.
+
+111
+00:05:33,300 --> 00:05:36,520
+Didn't, then the base verb: give up.
+
+112
+00:05:36,570 --> 00:05:39,940
+Pause the video and answer.
+
+113
+00:05:39,990 --> 00:05:41,310
+The answer is: up.
+
+114
+00:05:41,360 --> 00:05:43,300
+Set up means start.
+
+115
+00:05:43,350 --> 00:05:45,450
+Look at these two sentences.
+
+116
+00:05:45,500 --> 00:05:46,370
+She gave up.
+
+117
+00:05:46,420 --> 00:05:48,460
+And: She carried on.
+
+118
+00:05:48,510 --> 00:05:51,170
+Which sentence shows she didn't stop?
+
+119
+00:05:51,220 --> 00:06:00,590
+Pause and explain it in your own words.
+
+120
+00:06:00,640 --> 00:06:01,470
+Sentence B.
+
+121
+00:06:01,520 --> 00:06:03,400
+Carry on means continue.
+
+122
+00:06:03,450 --> 00:06:06,040
+Give up means stop trying.
+
+123
+00:06:06,090 --> 00:06:08,140
+Look at these two sentences.
+
+124
+00:06:08,190 --> 00:06:09,340
+We found a lamp.
+
+125
+00:06:09,390 --> 00:06:12,510
+And: We found out how a lamp works.
+
+126
+00:06:12,560 --> 00:06:13,860
+What does out add?
+
+127
+00:06:13,910 --> 00:06:23,350
+Pause and explain it in your own words.
+
+128
+00:06:23,400 --> 00:06:25,110
+Found means we saw it.
+
+129
+00:06:25,160 --> 00:06:29,740
+Found out means we discovered information about it.
+
+130
+00:06:29,790 --> 00:06:32,710
+A student wrote: We ran out with paper.
+
+131
+00:06:32,760 --> 00:06:43,320
+Pause the video and fix it.
+
+132
+00:06:43,370 --> 00:06:46,340
+The multi-word verb is run out of.
+
+133
+00:06:46,390 --> 00:06:49,040
+With is the wrong small word.
+
+134
+00:06:49,090 --> 00:06:51,060
+Change with to of.
+
+135
+00:06:51,110 --> 00:06:55,180
+So the correct sentence is: We ran out of paper.
+
+136
+00:06:55,230 --> 00:06:58,390
+Pause the video and answer.
+
+137
+00:06:58,440 --> 00:07:00,580
+The answer is: Don't give up.
+
+138
+00:07:00,630 --> 00:07:03,090
+Give up means stop trying.
+
+139
+00:07:03,140 --> 00:07:06,890
+Our class wanted to find out how to save water.
+
+140
+00:07:06,940 --> 00:07:11,770
+We came up with an idea: a rain tank for the school garden.
+
+141
+00:07:11,820 --> 00:07:16,360
+We nearly gave up when we ran out of money, but we carried on.
+
+142
+00:07:16,410 --> 00:07:18,350
+Now write about a project.
+
+143
+00:07:18,400 --> 00:07:20,960
+Use three multi-word verbs.
+
+144
+00:07:21,010 --> 00:07:24,040
+Let's look back at today's lesson.
+
+145
+00:07:24,090 --> 00:07:28,260
+You can now read a story about a girl with a bright idea.
+
+146
+00:07:28,310 --> 00:07:32,530
+You can now understand and use multi-word verbs.
+
+147
+00:07:32,580 --> 00:07:37,700
+You can now tell a story with give up, carry on and come up with.
+
+148
+00:07:37,750 --> 00:07:43,020
+A multi-word verb is a verb plus a small word with a new meaning.
+
+149
+00:07:43,070 --> 00:07:45,590
+Learn each one as one word.
+
+150
+00:07:45,640 --> 00:07:48,140
+Change the verb part for the past.
+
+151
+00:07:48,190 --> 00:07:50,110
+Now go to Practice.
+
+152
+00:07:50,160 --> 00:07:56,670
 Well done, shining star! Now practise lesson 4.5 on Camday.
