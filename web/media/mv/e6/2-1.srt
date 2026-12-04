@@ -1,243 +1,579 @@
 1
-00:00:00,600 --> 00:00:02,470
+00:00:00,600 --> 00:00:02,430
 You are a shining star!
 
 2
-00:00:02,520 --> 00:00:03,140
+00:00:02,480 --> 00:00:03,080
 I'm Bao.
 
 3
-00:00:03,190 --> 00:00:04,470
+00:00:03,130 --> 00:00:04,380
 Stage 6 English.
 
 4
-00:00:04,520 --> 00:00:08,530
+00:00:04,430 --> 00:00:08,360
 Lesson 2.1: What can we get from sport?
 
 5
-00:00:08,580 --> 00:00:12,280
-The Sports Dome keeps a record of every visitor.
+00:00:08,410 --> 00:00:13,720
+In this lesson, you will learn to name sports and their equipment.
 
 6
-00:00:12,330 --> 00:00:18,850
-Last week, forty explorers answered one question: what do you get from sport?
+00:00:13,770 --> 00:00:18,610
+You will also give reasons with because, so and as long as.
 
 7
-00:00:18,900 --> 00:00:23,180
-Racquet: a bat with strings, used in tennis and badminton.
+00:00:18,660 --> 00:00:24,140
+And you will explain what a sport is like with you can and you need.
 
 8
-00:00:23,230 --> 00:00:27,460
-Goggles: glasses that keep water out of your eyes.
+00:00:24,190 --> 00:00:33,180
+When you tell friends about your favourite sport, giving reasons helps them understand you, and maybe try it too.
 
 9
-00:00:27,510 --> 00:00:32,040
-Shin pads: hard covers that protect the front of your legs.
+00:00:33,230 --> 00:00:38,820
+Forty explorers answered one question: what do you get from sport?
 
 10
-00:00:32,090 --> 00:00:35,850
-Goalposts: the two posts that make a goal.
+00:00:38,870 --> 00:00:42,690
+Mia: I love hockey because you work as a team.
 
 11
-00:00:35,900 --> 00:00:39,620
-Pitch: a field where football or hockey is played.
+00:00:42,740 --> 00:00:47,270
+Tom: I wear goggles, so the water doesn't hurt my eyes.
 
 12
-00:00:39,670 --> 00:00:44,850
-Court: a flat area marked with lines for tennis or basketball.
+00:00:47,320 --> 00:00:52,650
+Leo: You can play badminton anywhere, as long as there is space.
 
 13
-00:00:44,900 --> 00:00:47,060
-Trunks: shorts for swimming.
+00:00:52,700 --> 00:00:54,450
+Look at the words in bold.
 
 14
-00:00:47,110 --> 00:00:51,650
-Shuttlecock: the light object you hit in badminton.
+00:00:54,500 --> 00:00:59,520
+What does each one do?
 
 15
-00:00:51,700 --> 00:00:52,570
-Quick check.
+00:00:59,570 --> 00:01:05,700
+Because gives a reason, so gives a result, and as long as gives a condition.
 
 16
-00:00:52,620 --> 00:00:56,050
-Pause the video and choose.
+00:01:05,750 --> 00:01:08,980
+Pause the video and answer.
 
 17
-00:00:56,100 --> 00:00:56,690
-Racquet!
+00:01:09,030 --> 00:01:10,660
+The answer is: hockey.
 
 18
-00:00:56,740 --> 00:01:02,300
-Racquet means a bat with strings, used in tennis and badminton.
-
-19
-00:01:02,350 --> 00:01:05,700
-She hit the ball hard with her racquet.
-
-20
-00:01:05,750 --> 00:01:09,050
-Swimmers wear goggles to protect their eyes.
-
-21
-00:01:09,100 --> 00:01:13,360
-Football players wear shin pads under their socks.
-
-22
-00:01:13,410 --> 00:01:16,400
-The ball hit one of the goalposts.
-
-23
-00:01:16,450 --> 00:01:19,510
-The players ran onto the football pitch.
-
-24
-00:01:19,560 --> 00:01:23,120
-We play basketball on the school court.
-
-25
-00:01:23,170 --> 00:01:27,060
-He put on his swimming trunks and jumped in.
-
-26
-00:01:27,110 --> 00:01:30,030
-The shuttlecock flew over the net.
-
-27
-00:01:30,080 --> 00:01:30,780
-Your turn.
-
-28
-00:01:30,830 --> 00:01:39,490
-Pause the video and write your own sentence with pitch.
-
-29
-00:01:39,540 --> 00:01:40,980
-Here is one example.
-
-30
-00:01:41,030 --> 00:01:44,500
-The players ran onto the football pitch.
-
-31
-00:01:44,550 --> 00:01:46,820
-Now write a question with pitch.
-
-32
-00:01:46,870 --> 00:01:52,530
-Pause the video.
-
-33
-00:01:52,580 --> 00:01:57,230
-For example: Is there a football pitch near your home?
-
-34
-00:01:57,280 --> 00:02:00,620
-Eighteen said they liked being part of a team.
-
-35
-00:02:00,670 --> 00:02:03,470
-Ten liked meeting new friends.
-
-36
-00:02:03,520 --> 00:02:09,920
-Seven said sport made them feel healthy, and five enjoyed playing in a competition.
-
-37
-00:02:09,970 --> 00:02:14,610
-Say why you like a sport with because, so and as long as.
-
-38
-00:02:14,660 --> 00:02:19,100
-Use you can or you need to explain what the sport is like.
-
-39
-00:02:19,150 --> 00:02:23,770
-For example: I love it because you can play anywhere.
-
-40
-00:02:23,820 --> 00:02:27,010
-You need goggles, so your eyes don't hurt.
-
-41
-00:02:27,060 --> 00:02:30,250
-You can play as long as there is space.
-
-42
-00:02:30,300 --> 00:02:31,640
-Let's try together.
-
-43
-00:02:31,690 --> 00:02:38,060
-I love hockey blank you work as a team.
-
-44
-00:02:38,110 --> 00:02:38,670
-Because!
-
-45
-00:02:38,720 --> 00:02:42,340
+00:01:10,710 --> 00:01:14,330
 I love hockey because you work as a team.
 
+19
+00:01:14,380 --> 00:01:18,600
+Racquet: a bat with strings, used in tennis and badminton.
+
+20
+00:01:18,650 --> 00:01:22,820
+Goggles: glasses that keep water out of your eyes.
+
+21
+00:01:22,870 --> 00:01:27,390
+Shin pads: hard covers that protect the front of your legs.
+
+22
+00:01:27,440 --> 00:01:31,190
+Goalposts: the two posts that make a goal.
+
+23
+00:01:31,240 --> 00:01:35,030
+Pitch: a field where football or hockey is played.
+
+24
+00:01:35,080 --> 00:01:40,350
+Court: a flat area marked with lines for tennis or basketball.
+
+25
+00:01:40,400 --> 00:01:42,600
+Trunks: shorts for swimming.
+
+26
+00:01:42,650 --> 00:01:47,260
+Shuttlecock: the light object you hit in badminton.
+
+27
+00:01:47,310 --> 00:01:50,720
+She hit the ball hard with her racquet.
+
+28
+00:01:50,770 --> 00:01:54,400
+Swimmers wear goggles to protect their eyes.
+
+29
+00:01:54,450 --> 00:01:58,890
+Football players wear shin pads under their socks.
+
+30
+00:01:58,940 --> 00:02:02,020
+The ball hit one of the goalposts.
+
+31
+00:02:02,070 --> 00:02:05,400
+The players ran onto the football pitch.
+
+32
+00:02:05,450 --> 00:02:08,690
+We play basketball on the school court.
+
+33
+00:02:08,740 --> 00:02:11,870
+He put on his swimming trunks and jumped in.
+
+34
+00:02:11,920 --> 00:02:15,000
+The shuttlecock flew over the net.
+
+35
+00:02:15,050 --> 00:02:15,730
+Your turn.
+
+36
+00:02:15,780 --> 00:02:24,350
+Pause the video and write your own sentence with pitch.
+
+37
+00:02:24,400 --> 00:02:25,870
+Here is one example.
+
+38
+00:02:25,920 --> 00:02:29,460
+The players ran onto the football pitch.
+
+39
+00:02:29,510 --> 00:02:31,730
+Now write a question with pitch.
+
+40
+00:02:31,780 --> 00:02:37,410
+Pause the video.
+
+41
+00:02:37,460 --> 00:02:41,760
+For example: Is there a football pitch near your home?
+
+42
+00:02:41,810 --> 00:02:45,040
+Pause the video and answer.
+
+43
+00:02:45,090 --> 00:02:46,750
+The answer is: trunks.
+
+44
+00:02:46,800 --> 00:02:49,480
+You wear trunks in the pool.
+
+45
+00:02:49,530 --> 00:02:56,890
+When we talk about sport, we give reasons for what we like, and we explain what the sport is like.
+
 46
-00:02:42,390 --> 00:02:43,330
-And this one.
+00:02:56,940 --> 00:03:00,000
+Because answers the question why.
 
 47
-00:02:43,380 --> 00:02:51,290
-You don't need a proper pitch blank there is enough space.
+00:03:00,050 --> 00:03:04,220
+You can and you need explain what a sport is like.
 
 48
-00:02:51,340 --> 00:02:52,080
-As long as!
+00:03:04,270 --> 00:03:07,680
+Pause the video and answer.
 
 49
-00:02:52,130 --> 00:02:57,170
-You don't need a proper pitch as long as there is enough space.
+00:03:07,730 --> 00:03:09,550
+The answer is: a reason.
 
 50
-00:02:57,220 --> 00:03:02,120
-Noor writes: I wear goggles because of the water doesn't hurt my eyes.
+00:03:09,600 --> 00:03:11,660
+Because answers why.
 
 51
-00:03:02,170 --> 00:03:07,440
-Can you spot the mistake?
+00:03:11,710 --> 00:03:13,850
+Because, then a reason.
 
 52
-00:03:07,490 --> 00:03:08,240
-We need so.
+00:03:13,900 --> 00:03:15,860
+So, then a result.
 
 53
-00:03:08,290 --> 00:03:12,350
-I wear goggles so the water doesn't hurt my eyes.
+00:03:15,910 --> 00:03:18,340
+As long as means only if.
 
 54
-00:03:12,400 --> 00:03:15,240
-Now think about The Sports Dome survey.
+00:03:18,390 --> 00:03:21,980
+You can, then a verb, for what is possible.
 
 55
-00:03:15,290 --> 00:03:18,650
-Pause the video and choose.
+00:03:22,030 --> 00:03:23,620
+You need, then a thing.
 
 56
-00:03:18,700 --> 00:03:19,160
-Forty!
+00:03:23,670 --> 00:03:25,880
+Or need to, then a verb.
 
 57
-00:03:19,210 --> 00:03:21,860
-Forty explorers answered.
+00:03:25,930 --> 00:03:29,360
+Pause the video and answer.
 
 58
-00:03:21,910 --> 00:03:22,960
-Let's remember.
+00:03:29,410 --> 00:03:31,030
+The answer is: only if.
 
 59
-00:03:23,010 --> 00:03:27,700
-Say why you like a sport with because, so and as long as.
+00:03:31,080 --> 00:03:34,420
+You can play as long as there is space.
 
 60
-00:03:27,750 --> 00:03:32,300
-For example: I love it because you can play anywhere.
+00:03:34,470 --> 00:03:35,200
+Example 1.
 
 61
-00:03:32,350 --> 00:03:38,750
+00:03:35,250 --> 00:03:38,210
+I love hockey blank you work as a team.
+
+62
+00:03:38,260 --> 00:03:43,690
+Think first.
+
+63
+00:03:43,740 --> 00:03:46,860
+I love hockey because you work as a team.
+
+64
+00:03:46,910 --> 00:03:50,430
+Because gives the reason why I love it.
+
+65
+00:03:50,480 --> 00:03:53,730
+So would give a result, not a reason.
+
+66
+00:03:53,780 --> 00:03:54,520
+Example 2.
+
+67
+00:03:54,570 --> 00:03:58,730
+I wear goggles, blank the water doesn't hurt my eyes.
+
+68
+00:03:58,780 --> 00:04:04,230
+Think first.
+
+69
+00:04:04,280 --> 00:04:07,740
+I wear goggles, so the water doesn't hurt my eyes.
+
+70
+00:04:07,790 --> 00:04:11,030
+So gives the result of wearing goggles.
+
+71
+00:04:11,080 --> 00:04:11,830
+Example 3.
+
+72
+00:04:11,880 --> 00:04:15,230
+You can play blank long as there is space.
+
+73
+00:04:15,280 --> 00:04:20,760
+Think first.
+
+74
+00:04:20,810 --> 00:04:23,680
+You can play as long as there is space.
+
+75
+00:04:23,730 --> 00:04:26,100
+As long as means only if.
+
+76
+00:04:26,150 --> 00:04:26,870
+Example 4.
+
+77
+00:04:26,920 --> 00:04:29,560
+You blank to take your own racquet.
+
+78
+00:04:29,610 --> 00:04:35,040
+Think first.
+
+79
+00:04:35,090 --> 00:04:37,570
+You need to take your own racquet.
+
+80
+00:04:37,620 --> 00:04:41,260
+You need to, then a verb: it is necessary.
+
+81
+00:04:41,310 --> 00:04:44,330
+Pause the video and answer.
+
+82
+00:04:44,380 --> 00:04:46,020
+The answer is: because.
+
+83
+00:04:46,070 --> 00:04:48,120
+A reason, so because.
+
+84
+00:04:48,170 --> 00:04:48,940
+Example 5.
+
+85
+00:04:48,990 --> 00:04:53,350
+You blank play badminton with one friend or with four.
+
+86
+00:04:53,400 --> 00:04:58,880
+Think first.
+
+87
+00:04:58,930 --> 00:05:02,880
+You can play badminton with one friend or with four.
+
+88
+00:05:02,930 --> 00:05:05,810
+You can shows what is possible.
+
+89
+00:05:05,860 --> 00:05:06,620
+Example 6.
+
+90
+00:05:06,670 --> 00:05:10,890
+Swimming is great blank it exercises your whole body.
+
+91
+00:05:10,940 --> 00:05:16,400
+Think first.
+
+92
+00:05:16,450 --> 00:05:20,730
+Swimming is great because it exercises your whole body.
+
+93
+00:05:20,780 --> 00:05:23,090
+Because gives a reason.
+
+94
+00:05:23,140 --> 00:05:23,880
+Example 7.
+
+95
+00:05:23,930 --> 00:05:28,490
+You need shin pads, blank the ball doesn't hurt your legs.
+
+96
+00:05:28,540 --> 00:05:33,990
+Think first.
+
+97
+00:05:34,040 --> 00:05:38,000
+You need shin pads, so the ball doesn't hurt your legs.
+
+98
+00:05:38,050 --> 00:05:40,000
+So gives the result.
+
+99
+00:05:40,050 --> 00:05:40,840
+Example 8.
+
+100
+00:05:40,890 --> 00:05:43,500
+You need a blank to play tennis.
+
+101
+00:05:43,550 --> 00:05:49,050
+Think first.
+
+102
+00:05:49,100 --> 00:05:51,620
+You need a racquet to play tennis.
+
+103
+00:05:51,670 --> 00:05:55,420
+In tennis, you hit the ball with a racquet.
+
+104
+00:05:55,470 --> 00:05:58,700
+Pause the video and answer.
+
+105
+00:05:58,750 --> 00:06:00,600
+The answer is: as long as.
+
+106
+00:06:00,650 --> 00:06:03,280
+Only if there is a lifeguard.
+
+107
+00:06:03,330 --> 00:06:05,390
+Look at these two sentences.
+
+108
+00:06:05,440 --> 00:06:07,800
+I play tennis because I love it.
+
+109
+00:06:07,850 --> 00:06:11,590
+And: I love tennis, so I play it every day.
+
+110
+00:06:11,640 --> 00:06:15,790
+Which sentence gives a reason, and which gives a result?
+
+111
+00:06:15,840 --> 00:06:25,260
+Pause and explain it in your own words.
+
+112
+00:06:25,310 --> 00:06:28,830
+Sentence A gives the reason: because I love it.
+
+113
+00:06:28,880 --> 00:06:33,330
+Sentence B gives the result: so I play it every day.
+
+114
+00:06:33,380 --> 00:06:35,460
+Look at these two sentences.
+
+115
+00:06:35,510 --> 00:06:37,050
+You can bring a ball.
+
+116
+00:06:37,100 --> 00:06:39,880
+And: You need to bring a ball.
+
+117
+00:06:39,930 --> 00:06:42,650
+Which sentence says it is necessary?
+
+118
+00:06:42,700 --> 00:06:52,190
+Pause and explain it in your own words.
+
+119
+00:06:52,240 --> 00:06:53,060
+Sentence B.
+
+120
+00:06:53,110 --> 00:06:55,420
+Need to means it is necessary.
+
+121
+00:06:55,470 --> 00:06:58,330
+Can only means it is possible.
+
+122
+00:06:58,380 --> 00:07:02,330
+A student wrote: I love swimming so it is good exercise.
+
+123
+00:07:02,380 --> 00:07:12,810
+Pause the video and fix it.
+
+124
+00:07:12,860 --> 00:07:15,310
+Ask why you love swimming.
+
+125
+00:07:15,360 --> 00:07:19,310
+The second part is the reason, not the result.
+
+126
+00:07:19,360 --> 00:07:21,400
+A reason needs because.
+
+127
+00:07:21,450 --> 00:07:27,470
+So the correct sentence is: I love swimming because it is good exercise.
+
+128
+00:07:27,520 --> 00:07:31,020
+Pause the video and answer.
+
+129
+00:07:31,070 --> 00:07:34,650
+The answer is: I love tennis because it is fast.
+
+130
+00:07:34,700 --> 00:07:37,990
+A reason, so because plus a sentence.
+
+131
+00:07:38,040 --> 00:07:42,340
+I love basketball because it is fast and exciting.
+
+132
+00:07:42,390 --> 00:07:47,690
+You need a ball and a court, but you can play with only two people.
+
+133
+00:07:47,740 --> 00:07:51,670
+I practise every evening, so I am getting better.
+
+134
+00:07:51,720 --> 00:07:54,070
+Now say why you love your sport.
+
+135
+00:07:54,120 --> 00:07:56,040
+Use because and so.
+
+136
+00:07:56,090 --> 00:07:58,890
+Let's look back at today's lesson.
+
+137
+00:07:58,940 --> 00:08:02,620
+You can now name sports and their equipment.
+
+138
+00:08:02,670 --> 00:08:07,300
+You can now give reasons with because, so and as long as.
+
+139
+00:08:07,350 --> 00:08:12,640
+You can now explain what a sport is like with you can and you need.
+
+140
+00:08:12,690 --> 00:08:16,660
+Because gives a reason, and so gives a result.
+
+141
+00:08:16,710 --> 00:08:19,050
+As long as means only if.
+
+142
+00:08:19,100 --> 00:08:21,370
+You can shows what is possible.
+
+143
+00:08:21,420 --> 00:08:24,060
+You need to shows what is necessary.
+
+144
+00:08:24,110 --> 00:08:26,030
+Now go to Practice.
+
+145
+00:08:26,080 --> 00:08:32,590
 Well done, shining star! Now practise lesson 2.1 on Camday.

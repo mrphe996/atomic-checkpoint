@@ -36,7 +36,7 @@ STOPS = {
             K("O4", "A simile …", "compares two things", "tells a story", "asks a question", "like the sails of a ship."),
             K("O4", "After as + adjective, we use …", "as + noun", "like + noun", "than + noun", "as tall as a mountain."),
             K("O4", "The roof curves ___ a wave.", "like", "as", "than", "like + noun."),
-            K("O4", "The dome is as round ___ the moon.", "as", "like", "than", "as … as."),
+            K("O4", "The dome is as round ___ the moon.", "as", "like", "than", "as round as the moon."),
             K("O4", "Which sentence is a simile?", "The windows glitter like stars.", "The windows are big.", "There are many windows.", "it compares windows to stars.")],
     "9.5": [K("O5", "What colour was Wren's sketchbook?", "blue", "red", "green", "a battered old blue sketchbook."),
             K("O5", "Which word means “wanting to know or learn about something”?", "curious", "creative", "unusual", "a curious girl asks questions."),

@@ -1,235 +1,607 @@
 1
-00:00:00,600 --> 00:00:02,490
+00:00:00,600 --> 00:00:02,480
 You are a shining star!
 
 2
-00:00:02,540 --> 00:00:03,160
+00:00:02,530 --> 00:00:03,150
 I'm Bao.
 
 3
-00:00:03,210 --> 00:00:04,510
+00:00:03,200 --> 00:00:04,490
 Stage 6 English.
 
 4
-00:00:04,560 --> 00:00:08,680
+00:00:04,540 --> 00:00:08,650
 Lesson 2.2: Eat for strength and energy.
 
 5
-00:00:08,730 --> 00:00:13,480
-Top athletes think about what they eat as much as how they train.
+00:00:08,700 --> 00:00:13,640
+In this lesson, you will learn to give advice about food for sport.
 
 6
-00:00:13,530 --> 00:00:18,980
-The chef in the Sports Dome kitchen gives every explorer four tips.
+00:00:13,690 --> 00:00:18,360
+You will also use if and will for real, possible results.
 
 7
-00:00:19,030 --> 00:00:23,910
-Carbohydrate: food such as bread and rice that gives you energy.
+00:00:18,410 --> 00:00:21,720
+And you will use unless to mean if not.
 
 8
-00:00:23,960 --> 00:00:29,780
-Protein: food such as eggs and beans that builds and repairs muscles.
+00:00:21,770 --> 00:00:26,160
+We make plans and give advice about the future all the time.
 
 9
-00:00:29,830 --> 00:00:33,430
-Muscle: the part of the body that helps you move.
+00:00:26,210 --> 00:00:31,960
+The first conditional shows what will happen if something else happens.
 
 10
-00:00:33,480 --> 00:00:38,380
-Nutrient: something in food that you need to live and grow.
+00:00:32,010 --> 00:00:35,290
+The chef gives Noor and Leo four tips.
 
 11
-00:00:38,430 --> 00:00:42,030
-Digest: to change food so your body can use it.
+00:00:35,340 --> 00:00:40,120
+If you eat brown rice, you will get energy for many hours.
 
 12
-00:00:42,080 --> 00:00:44,520
-Thirsty: needing a drink.
+00:00:40,170 --> 00:00:44,860
+Your muscles won't get stronger unless you eat protein.
 
 13
-00:00:44,570 --> 00:00:46,880
-Energy: the power to be active.
+00:00:44,910 --> 00:00:49,130
+If you drink enough water, you won't feel thirsty.
 
 14
-00:00:46,930 --> 00:00:50,410
-Bones: the hard parts inside your body.
+00:00:49,180 --> 00:00:52,040
+Look at the verbs after if and unless.
 
 15
-00:00:50,460 --> 00:00:51,370
-Quick check.
+00:00:52,090 --> 00:00:57,120
+What tense are they?
 
 16
-00:00:51,420 --> 00:00:54,930
-Pause the video and choose.
+00:00:57,170 --> 00:01:03,600
+After if and unless we use the present simple, but the result uses will or won't.
 
 17
-00:00:54,980 --> 00:00:55,940
-Carbohydrate!
+00:01:03,650 --> 00:01:07,130
+Pause the video and answer.
 
 18
-00:00:55,990 --> 00:01:01,830
-Carbohydrate means food such as bread and rice that gives you energy.
+00:01:07,180 --> 00:01:09,070
+The answer is: brown rice.
 
 19
-00:01:01,880 --> 00:01:05,530
-Rice and bread are full of carbohydrates.
+00:01:09,120 --> 00:01:13,970
+If you eat brown rice, you will get energy for many hours.
 
 20
-00:01:05,580 --> 00:01:09,220
-Eggs and beans give us protein for our muscles.
+00:01:14,020 --> 00:01:18,910
+Carbohydrate: food such as bread and rice that gives you energy.
 
 21
-00:01:09,270 --> 00:01:13,620
-Running makes the muscles in your legs stronger.
+00:01:18,960 --> 00:01:24,790
+Protein: food such as eggs and beans that builds and repairs muscles.
 
 22
-00:01:13,670 --> 00:01:16,550
-Vegetables are full of nutrients.
+00:01:24,840 --> 00:01:28,550
+Muscle: the part of the body that helps you move.
 
 23
-00:01:16,600 --> 00:01:19,880
-It takes a few hours to digest a big meal.
+00:01:28,600 --> 00:01:33,620
+Nutrient: something in food that you need to live and grow.
 
 24
-00:01:19,930 --> 00:01:23,210
-After the race, Leo was very thirsty.
+00:01:33,670 --> 00:01:37,210
+Digest: to change food so your body can use it.
 
 25
-00:01:23,260 --> 00:01:26,550
-A banana gives you energy before a game.
+00:01:37,260 --> 00:01:39,670
+Thirsty: needing a drink.
 
 26
-00:01:26,600 --> 00:01:29,750
-Milk helps to keep your bones strong.
+00:01:39,720 --> 00:01:42,040
+Energy: the power to be active.
 
 27
-00:01:29,800 --> 00:01:30,470
-Your turn.
+00:01:42,090 --> 00:01:45,570
+Bones: the hard parts inside your body.
 
 28
-00:01:30,520 --> 00:01:39,050
-Pause the video and write your own sentence with digest.
+00:01:45,620 --> 00:01:49,370
+Rice and bread are full of carbohydrates.
 
 29
-00:01:39,100 --> 00:01:40,480
-Here is one example.
+00:01:49,420 --> 00:01:53,470
+Eggs and beans give us protein for our muscles.
 
 30
-00:01:40,530 --> 00:01:44,040
-It takes a few hours to digest a big meal.
+00:01:53,520 --> 00:01:57,470
+Running makes the muscles in your legs stronger.
 
 31
-00:01:44,090 --> 00:01:46,590
-Now write a question with digest.
+00:01:57,520 --> 00:02:00,090
+Vegetables are full of nutrients.
 
 32
-00:01:46,640 --> 00:01:52,380
-Pause the video.
+00:02:00,140 --> 00:02:03,770
+It takes a few hours to digest a big meal.
 
 33
-00:01:52,430 --> 00:01:57,170
-For example: Why is it hard to run just after a big meal?
+00:02:03,820 --> 00:02:06,530
+After the race, Leo was very thirsty.
 
 34
-00:01:57,220 --> 00:02:03,700
-Tip 1: Eat healthy carbohydrates like brown rice, pasta and wholemeal bread.
+00:02:06,580 --> 00:02:09,800
+A banana gives you energy before a game.
 
 35
-00:02:03,750 --> 00:02:08,980
-If you eat these foods, you will get energy slowly for many hours.
+00:02:09,850 --> 00:02:13,100
+Milk helps to keep your bones strong.
 
 36
-00:02:09,030 --> 00:02:16,400
-Use if or unless plus present simple, then will or won't plus verb for a real possible result.
+00:02:13,150 --> 00:02:13,900
+Your turn.
 
 37
-00:02:16,450 --> 00:02:18,520
-Unless means if not.
+00:02:13,950 --> 00:02:22,900
+Pause the video and write your own sentence with digest.
 
 38
-00:02:18,570 --> 00:02:23,250
-For example: If you drink water, you won't feel thirsty.
+00:02:22,950 --> 00:02:24,370
+Here is one example.
 
 39
-00:02:23,300 --> 00:02:27,040
-You won't run fast unless you eat breakfast.
+00:02:24,420 --> 00:02:28,000
+It takes a few hours to digest a big meal.
 
 40
-00:02:27,090 --> 00:02:28,490
-Let's try together.
+00:02:28,050 --> 00:02:30,600
+Now write a question with digest.
 
 41
-00:02:28,540 --> 00:02:36,290
-If you eat brown rice, you blank have energy for longer.
+00:02:30,650 --> 00:02:36,410
+Pause the video.
 
 42
-00:02:36,340 --> 00:02:36,680
-Will!
+00:02:36,460 --> 00:02:41,190
+For example: Why is it hard to run just after a big meal?
 
 43
-00:02:36,730 --> 00:02:41,480
-If you eat brown rice, you will have energy for longer.
+00:02:41,240 --> 00:02:44,650
+Pause the video and answer.
 
 44
-00:02:41,530 --> 00:02:42,470
-And this one.
+00:02:44,700 --> 00:02:46,480
+The answer is: protein.
 
 45
-00:02:42,520 --> 00:02:49,910
-You won't feel strong blank you eat enough protein.
+00:02:46,530 --> 00:02:49,810
+Protein builds and repairs muscles.
 
 46
-00:02:49,960 --> 00:02:50,440
-Unless!
+00:02:49,860 --> 00:02:57,160
+We use the first conditional for a real, possible situation in the future, and its result.
 
 47
-00:02:50,490 --> 00:02:54,950
-You won't feel strong unless you eat enough protein.
+00:02:57,210 --> 00:02:58,900
+If gives the situation.
 
 48
-00:02:55,000 --> 00:03:00,050
-Noor writes: If you will eat too much before a race, you'll feel sick.
+00:02:58,950 --> 00:03:02,710
+The other part gives the result, with will.
 
 49
-00:03:00,100 --> 00:03:05,420
-Can you spot the mistake?
+00:03:02,760 --> 00:03:04,820
+Unless means if not.
 
 50
-00:03:05,470 --> 00:03:06,280
-We need eat.
+00:03:04,870 --> 00:03:08,270
+Pause the video and answer.
 
 51
-00:03:06,330 --> 00:03:10,570
-If you eat too much before a race, you'll feel sick.
+00:03:08,320 --> 00:03:12,500
+The answer is: a real possible situation and its result.
 
 52
-00:03:10,620 --> 00:03:14,500
-Now think about Energy tips from the Dome kitchen.
+00:03:12,550 --> 00:03:15,090
+If you train, you will win.
 
 53
-00:03:14,550 --> 00:03:18,020
-Pause the video and choose.
+00:03:15,140 --> 00:03:19,420
+If, plus the present simple, gives the situation.
 
 54
-00:03:18,070 --> 00:03:20,370
-What they eat and how they train!
+00:03:19,470 --> 00:03:23,090
+Then will, plus a verb, gives the result.
 
 55
-00:03:20,420 --> 00:03:22,770
-As much as how they train.
+00:03:23,140 --> 00:03:26,630
+For a negative result, use won't plus a verb.
 
 56
-00:03:22,820 --> 00:03:23,920
-Let's remember.
+00:03:26,680 --> 00:03:28,160
+Unless means if not.
 
 57
-00:03:23,970 --> 00:03:31,670
-Use if or unless plus present simple, then will or won't plus verb for a real possible result.
+00:03:28,210 --> 00:03:30,780
+Don't use not after unless.
 
 58
-00:03:31,720 --> 00:03:36,380
-For example: If you drink water, you won't feel thirsty.
+00:03:30,830 --> 00:03:33,480
+The if part can come first or second.
 
 59
-00:03:36,430 --> 00:03:42,870
+00:03:33,530 --> 00:03:36,370
+Use a comma when it comes first.
+
+60
+00:03:36,420 --> 00:03:39,710
+Pause the video and answer.
+
+61
+00:03:39,760 --> 00:03:42,230
+The answer is: the present simple.
+
+62
+00:03:42,280 --> 00:03:45,160
+If you eat, not if you will eat.
+
+63
+00:03:45,210 --> 00:03:45,950
+Example 1.
+
+64
+00:03:46,000 --> 00:03:50,390
+If you eat brown rice, you blank have energy for longer.
+
+65
+00:03:50,440 --> 00:03:55,890
+Think first.
+
+66
+00:03:55,940 --> 00:04:00,070
+If you eat brown rice, you will have energy for longer.
+
+67
+00:04:00,120 --> 00:04:03,130
+The result uses will plus a verb.
+
+68
+00:04:03,180 --> 00:04:03,920
+Example 2.
+
+69
+00:04:03,970 --> 00:04:08,200
+If you blank too much before a race, you'll feel sick.
+
+70
+00:04:08,250 --> 00:04:08,910
+Use: eat.
+
+71
+00:04:08,960 --> 00:04:14,410
+Think first.
+
+72
+00:04:14,460 --> 00:04:18,300
+If you eat too much before a race, you'll feel sick.
+
+73
+00:04:18,350 --> 00:04:22,220
+After if we use the present simple, not will.
+
+74
+00:04:22,270 --> 00:04:24,900
+If you will eat is a common mistake.
+
+75
+00:04:24,950 --> 00:04:27,910
+After if, use the present simple.
+
+76
+00:04:27,960 --> 00:04:28,690
+Example 3.
+
+77
+00:04:28,740 --> 00:04:32,630
+You won't feel strong blank you eat enough protein.
+
+78
+00:04:32,680 --> 00:04:38,110
+Think first.
+
+79
+00:04:38,160 --> 00:04:42,070
+You won't feel strong unless you eat enough protein.
+
+80
+00:04:42,120 --> 00:04:46,650
+Unless means if not: if you don't eat enough protein.
+
+81
+00:04:46,700 --> 00:04:47,430
+Example 4.
+
+82
+00:04:47,480 --> 00:04:50,000
+If it blank, the match will stop.
+
+83
+00:04:50,050 --> 00:04:50,780
+Use: rain.
+
+84
+00:04:50,830 --> 00:04:56,260
+Think first.
+
+85
+00:04:56,310 --> 00:04:58,780
+If it rains, the match will stop.
+
+86
+00:04:58,830 --> 00:05:02,530
+It takes the present simple with s: rains.
+
+87
+00:05:02,580 --> 00:05:05,840
+Pause the video and answer.
+
+88
+00:05:05,890 --> 00:05:07,470
+The answer is: drink.
+
+89
+00:05:07,520 --> 00:05:10,660
+If plus present simple: you drink.
+
+90
+00:05:10,710 --> 00:05:11,430
+Example 5.
+
+91
+00:05:11,480 --> 00:05:14,430
+If you warm up, you blank your muscles.
+
+92
+00:05:14,480 --> 00:05:15,740
+Use: not or hurt.
+
+93
+00:05:15,790 --> 00:05:21,220
+Think first.
+
+94
+00:05:21,270 --> 00:05:24,490
+If you warm up, you won't hurt your muscles.
+
+95
+00:05:24,540 --> 00:05:28,020
+A negative result: won't, plus the verb.
+
+96
+00:05:28,070 --> 00:05:28,810
+Example 6.
+
+97
+00:05:28,860 --> 00:05:33,160
+Blank you drink plenty of water, you won't get thirsty.
+
+98
+00:05:33,210 --> 00:05:38,660
+Think first.
+
+99
+00:05:38,710 --> 00:05:42,500
+If you drink plenty of water, you won't get thirsty.
+
+100
+00:05:42,550 --> 00:05:44,740
+If gives the situation.
+
+101
+00:05:44,790 --> 00:05:45,540
+Example 7.
+
+102
+00:05:45,590 --> 00:05:48,570
+Unless you blank, you'll miss the bus.
+
+103
+00:05:48,620 --> 00:05:49,450
+Use: hurry.
+
+104
+00:05:49,500 --> 00:05:54,960
+Think first.
+
+105
+00:05:55,010 --> 00:05:57,840
+Unless you hurry, you'll miss the bus.
+
+106
+00:05:57,890 --> 00:06:02,250
+After unless we use the present simple, and no not.
+
+107
+00:06:02,300 --> 00:06:07,170
+Unless you don't hurry is wrong: unless already means if not.
+
+108
+00:06:07,220 --> 00:06:07,970
+Example 8.
+
+109
+00:06:08,020 --> 00:06:11,430
+If Leo blank breakfast, he will feel tired.
+
+110
+00:06:11,480 --> 00:06:12,240
+Use: miss.
+
+111
+00:06:12,290 --> 00:06:17,750
+Think first.
+
+112
+00:06:17,800 --> 00:06:20,990
+If Leo misses breakfast, he will feel tired.
+
+113
+00:06:21,040 --> 00:06:23,830
+Leo is he, so misses, with e s.
+
+114
+00:06:23,880 --> 00:06:27,340
+Pause the video and answer.
+
+115
+00:06:27,390 --> 00:06:29,090
+The answer is: unless.
+
+116
+00:06:29,140 --> 00:06:31,230
+Unless means if not.
+
+117
+00:06:31,280 --> 00:06:33,320
+Look at these two sentences.
+
+118
+00:06:33,370 --> 00:06:36,520
+If you eat breakfast, you will have energy.
+
+119
+00:06:36,570 --> 00:06:41,020
+And: Unless you eat breakfast, you won't have energy.
+
+120
+00:06:41,070 --> 00:06:43,360
+Do the two sentences mean the same?
+
+121
+00:06:43,410 --> 00:06:52,500
+Pause and explain it in your own words.
+
+122
+00:06:52,550 --> 00:06:54,610
+Yes, they give the same idea.
+
+123
+00:06:54,660 --> 00:07:00,300
+Unless means if not: if you don't eat breakfast, you won't have energy.
+
+124
+00:07:00,350 --> 00:07:02,420
+Look at these two sentences.
+
+125
+00:07:02,470 --> 00:07:04,920
+If it rains, we will play inside.
+
+126
+00:07:04,970 --> 00:07:07,970
+And: If it rains, we play inside.
+
+127
+00:07:08,020 --> 00:07:13,070
+Which sentence is about one future day, and which is about a habit?
+
+128
+00:07:13,120 --> 00:07:22,590
+Pause and explain it in your own words.
+
+129
+00:07:22,640 --> 00:07:27,770
+Sentence A is about one possible future situation, so it uses will.
+
+130
+00:07:27,820 --> 00:07:31,640
+Sentence B is a habit: every time it rains.
+
+131
+00:07:31,690 --> 00:07:36,360
+A student wrote: If you will drink water, you won't be thirsty.
+
+132
+00:07:36,410 --> 00:07:46,940
+Pause the video and fix it.
+
+133
+00:07:46,990 --> 00:07:48,990
+Look at the if part.
+
+134
+00:07:49,040 --> 00:07:52,960
+After if, we use the present simple, not will.
+
+135
+00:07:53,010 --> 00:07:55,470
+Keep will in the result part.
+
+136
+00:07:55,520 --> 00:08:01,100
+So the correct sentence is: If you drink water, you won't be thirsty.
+
+137
+00:08:01,150 --> 00:08:04,500
+Pause the video and answer.
+
+138
+00:08:04,550 --> 00:08:08,140
+The answer is: If she trains hard, she will win.
+
+139
+00:08:08,190 --> 00:08:11,650
+If plus present simple, will plus verb.
+
+140
+00:08:11,700 --> 00:08:15,830
+If you eat a good breakfast, you will run faster.
+
+141
+00:08:15,880 --> 00:08:20,360
+You won't feel tired unless you forget to drink water.
+
+142
+00:08:20,410 --> 00:08:25,530
+If you stretch after the race, your legs won't hurt tomorrow.
+
+143
+00:08:25,580 --> 00:08:29,070
+Now write your own tip with if or unless.
+
+144
+00:08:29,120 --> 00:08:31,750
+Let's look back at today's lesson.
+
+145
+00:08:31,800 --> 00:08:35,570
+You can now give advice about food for sport.
+
+146
+00:08:35,620 --> 00:08:40,310
+You can now use if and will for real, possible results.
+
+147
+00:08:40,360 --> 00:08:43,530
+You can now use unless to mean if not.
+
+148
+00:08:43,580 --> 00:08:48,820
+The first conditional is for a real, possible situation and its result.
+
+149
+00:08:48,870 --> 00:08:53,570
+After if and unless, use the present simple, never will.
+
+150
+00:08:53,620 --> 00:08:56,320
+Unless means if not, so don't add not.
+
+151
+00:08:56,370 --> 00:08:58,240
+Now go to Practice.
+
+152
+00:08:58,290 --> 00:09:04,830
 Well done, shining star! Now practise lesson 2.2 on Camday.

@@ -108,7 +108,7 @@ READ = {
              [F("Paragraph 3: “Amina ___ born in a small village in Kenya in 2003.” Type one word.", "was", "", "was born", sk=BIO),
               F("Paragraph 5: “Since then, Amina has ___ a champion.” Type one word.", "become", "", "has become", sk=BIO)],
              W2("Read to write: write two sentences about someone in your family. Use one past simple and one present perfect.",
-                [("uses the past simple with a time", "\\b(in (19|20)\\d\\d|when (he|she) was|last year|ago)\\b"), ("uses the present perfect", "\\b(has|have)\\s+(never\\s+)?\\w+(ed|en|wn|ne|ught|een)\\b")],
+                [("uses the past simple with a time", "\\b(in (19|20)\\d\\d|when (he|she) was|last year|ago)\\b"), ("uses the present perfect", "\\b(has|have)\\s+(never\\s+)?(\\w+(ed|en|wn|ne|ught|een)|won|run|swum|come|become|got|made|had|left|kept|met|built)\\b")],
                 "My mum started her own shop in 2015. Since then, she has sold hundreds of cakes.")),
     "2.5": R("Story", "Read an exciting story about a football final and find the words that bring it to life.", "Unit 2, Lesson 2.5",
              "Leo and Noor are watching the final at the Future City stadium.",
@@ -202,6 +202,6 @@ MORE = {
                   F("Ask a question about experience: ___ you ever won a medal?", "Have", "", "Have you ever …?", sk=BIO),
                   F("The noun for the work someone does for a long time is ___.", "career", "", "career", sk=VO),
                   W2("Write a short biography of a sports star (3 sentences). Use was born, one more past simple, and one present perfect.",
-                     [("uses was born", "was born"), ("uses the past simple with a time", "\\b(in (19|20)\\d\\d|when (he|she) was|ago|last year)\\b"), ("uses the present perfect", "\\b(has|have)\\s+(never\\s+)?\\w+(ed|en|wn|ne|ught|een)\\b")],
+                     [("uses was born", "was born"), ("uses the past simple with a time", "\\b(in (19|20)\\d\\d|when (he|she) was|ago|last year)\\b"), ("uses the present perfect", "\\b(has|have)\\s+(never\\s+)?(\\w+(ed|en|wn|ne|ught|een)|won|run|swum|come|become|got|made|had|left|kept|met|built)\\b")],
                      "Lan was born in Hue in 2008. She won her first race when she was ten. Since then, she has won fifteen medals.")]},
 }

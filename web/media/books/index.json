@@ -5456,5 +5456,43 @@
     34
    ]
   }
+ },
+ "e6u02": {
+  "title": "Camday English Stage 6 · Unit 2: Sport",
+  "pages": 33,
+  "dir": "media/books/e6u02/",
+  "ext": "webp",
+  "pdf": "media/books/e6u02.pdf?v=817a1ec0ae",
+  "v": "817a1ec0ae",
+  "secs": {
+   "2.1": [
+    2,
+    6
+   ],
+   "2.2": [
+    7,
+    11
+   ],
+   "2.3": [
+    12,
+    16
+   ],
+   "2.4": [
+    17,
+    21
+   ],
+   "2.5": [
+    22,
+    26
+   ],
+   "2.6": [
+    27,
+    31
+   ],
+   "answers": [
+    32,
+    33
+   ]
+  }
  }
 }
