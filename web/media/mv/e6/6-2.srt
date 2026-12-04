@@ -1,239 +1,579 @@
 1
-00:00:00,600 --> 00:00:02,490
+00:00:00,600 --> 00:00:02,510
 You are a shining star!
 
 2
-00:00:02,540 --> 00:00:03,160
+00:00:02,560 --> 00:00:03,190
 I'm Bao.
 
 3
-00:00:03,210 --> 00:00:04,510
+00:00:03,240 --> 00:00:04,560
 Stage 6 English.
 
 4
-00:00:04,560 --> 00:00:07,750
+00:00:04,610 --> 00:00:07,830
 Lesson 6.2: Design a uniform.
 
 5
-00:00:07,800 --> 00:00:12,820
-Seb is an explorer who wants to help the Future City mountain rescue team.
+00:00:07,880 --> 00:00:12,680
+In this lesson, you will learn to read about a uniform design.
 
 6
-00:00:12,870 --> 00:00:18,980
-On the noticeboard of Work Street, he has pinned his design for their new uniform.
+00:00:12,730 --> 00:00:16,710
+You will also describe features and materials.
 
 7
-00:00:19,030 --> 00:00:23,140
-Uniform: special clothes that people wear for their job.
+00:00:16,760 --> 00:00:20,600
+And you will give reasons with so that and to.
 
 8
-00:00:23,190 --> 00:00:26,670
-Feature: an important part of something.
+00:00:20,650 --> 00:00:25,230
+Designers must explain why every part of their design is useful.
 
 9
-00:00:26,720 --> 00:00:31,240
-Material: what something is made of, like cotton or plastic.
+00:00:25,280 --> 00:00:29,680
+Clear descriptions help people choose the best design.
 
 10
-00:00:31,290 --> 00:00:36,510
-Reflective: sending back light, so it can be seen in the dark.
+00:00:29,730 --> 00:00:36,060
+Seb's jacket is bright orange so that the team can see each other in the snow.
 
 11
-00:00:36,560 --> 00:00:41,030
-Breathable: letting air pass through, so you don't get hot.
+00:00:36,110 --> 00:00:39,050
+It is made of a waterproof material.
 
 12
-00:00:41,080 --> 00:00:44,500
-Pocket: a small bag sewn into clothes.
+00:00:39,100 --> 00:00:45,760
+There are reflective stripes on the arms, to make the rescuer visible at night.
 
 13
-00:00:44,550 --> 00:00:47,680
-Suitable: right for a particular purpose.
+00:00:45,810 --> 00:00:50,450
+There are four large pockets for first-aid equipment.
 
 14
-00:00:47,730 --> 00:00:50,710
-Protect: to keep safe from harm.
+00:00:50,500 --> 00:00:52,460
+Look at the words in bold.
 
 15
-00:00:50,760 --> 00:00:51,630
-Quick check.
+00:00:52,510 --> 00:01:00,100
+Which ones describe features, and which give reasons?
 
 16
-00:00:51,680 --> 00:00:55,100
-Pause the video and choose.
+00:01:00,150 --> 00:01:03,620
+It is made of and there are describe the design.
 
 17
-00:00:55,150 --> 00:00:55,720
-Uniform!
+00:01:03,670 --> 00:01:06,590
+So that, to and for give reasons.
 
 18
-00:00:55,770 --> 00:01:00,950
-Uniform means special clothes that people wear for their job.
+00:01:06,640 --> 00:01:09,970
+Pause the video and answer.
 
 19
-00:01:01,000 --> 00:01:04,400
-The rescue team wears a bright uniform.
+00:01:10,020 --> 00:01:14,690
+The answer is: so that the team can see each other in the snow.
 
 20
-00:01:04,450 --> 00:01:07,990
-The best feature is the hood with a light.
+00:01:14,740 --> 00:01:17,410
+Bright orange is easy to see.
 
 21
-00:01:08,040 --> 00:01:11,940
-The jacket is made of a waterproof material.
+00:01:17,460 --> 00:01:21,720
+Uniform: special clothes that people wear for their job.
 
 22
-00:01:11,990 --> 00:01:14,990
-Reflective stripes shine in car lights.
+00:01:21,770 --> 00:01:25,350
+Feature: an important part of something.
 
 23
-00:01:15,040 --> 00:01:18,120
-Breathable material keeps you cool.
+00:01:25,400 --> 00:01:29,920
+Material: what something is made of, like cotton or plastic.
 
 24
-00:01:18,170 --> 00:01:21,060
-There is a pocket for the radio.
+00:01:29,970 --> 00:01:35,200
+Reflective: sending back light, so it can be seen in the dark.
 
 25
-00:01:21,110 --> 00:01:24,160
-These boots are suitable for snow.
+00:01:35,250 --> 00:01:39,730
+Breathable: letting air pass through, so you don't get hot.
 
 26
-00:01:24,210 --> 00:01:26,760
-The helmet protects your head.
+00:01:39,780 --> 00:01:43,200
+Pocket: a small bag sewn into clothes.
 
 27
-00:01:26,810 --> 00:01:27,540
-Your turn.
+00:01:43,250 --> 00:01:46,480
+Suitable: right for a particular purpose.
 
 28
-00:01:27,590 --> 00:01:36,790
-Pause the video and write your own sentence with breathable.
+00:01:46,530 --> 00:01:49,590
+Protect: to keep safe from harm.
 
 29
-00:01:36,840 --> 00:01:38,360
-Here is one example.
+00:01:49,640 --> 00:01:53,250
+The rescue team wears a bright uniform.
 
 30
-00:01:38,410 --> 00:01:41,650
-Breathable material keeps you cool.
+00:01:53,300 --> 00:01:57,030
+The best feature is the hood with a light.
 
 31
-00:01:41,700 --> 00:01:44,450
-Now write a question with breathable.
+00:01:57,080 --> 00:02:00,750
+The jacket is made of a waterproof material.
 
 32
-00:01:44,500 --> 00:01:50,210
-Pause the video.
+00:02:00,800 --> 00:02:04,210
+Reflective stripes shine in car lights.
 
 33
-00:01:50,260 --> 00:01:53,500
-For example: Is cotton breathable?
+00:02:04,260 --> 00:02:07,510
+Breathable material keeps you cool.
 
 34
-00:01:53,550 --> 00:01:59,980
-'My uniform is designed for rescuers who work in the mountains in all weather.
+00:02:07,560 --> 00:02:10,460
+There is a pocket for the radio.
 
 35
-00:02:00,030 --> 00:02:06,090
-The jacket is bright orange so that the team can see each other in the snow.
+00:02:10,510 --> 00:02:13,370
+These boots are suitable for snow.
 
 36
-00:02:06,140 --> 00:02:14,490
-It is made of a waterproof material that is also breathable, so rescuers stay dry but don't get too hot.
+00:02:13,420 --> 00:02:15,880
+The helmet protects your head.
 
 37
-00:02:14,540 --> 00:02:23,780
-Use It has or There is or There are for features, It is made of for materials, and so that or to plus verb for reasons.
+00:02:15,930 --> 00:02:16,660
+Your turn.
 
 38
-00:02:23,830 --> 00:02:29,530
-For example: It has reflective stripes so that drivers can see you.
+00:02:16,710 --> 00:02:25,900
+Pause the video and write your own sentence with breathable.
 
 39
-00:02:29,580 --> 00:02:32,100
-It is made of breathable cotton.
+00:02:25,950 --> 00:02:27,420
+Here is one example.
 
 40
-00:02:32,150 --> 00:02:35,500
-There are two pockets to carry tools.
+00:02:27,470 --> 00:02:30,630
+Breathable material keeps you cool.
 
 41
-00:02:35,550 --> 00:02:36,950
-Let's try together.
+00:02:30,680 --> 00:02:33,470
+Now write a question with breathable.
 
 42
-00:02:37,000 --> 00:02:43,340
-It blank made of waterproof material.
+00:02:33,520 --> 00:02:39,250
+Pause the video.
 
 43
-00:02:43,390 --> 00:02:43,570
-Is!
+00:02:39,300 --> 00:02:42,260
+For example: Is cotton breathable?
 
 44
-00:02:43,620 --> 00:02:46,660
-It is made of waterproof material.
+00:02:42,310 --> 00:02:45,750
+Pause the video and answer.
 
 45
-00:02:46,710 --> 00:02:47,610
-And this one.
+00:02:45,800 --> 00:02:47,830
+The answer is: reflective.
 
 46
-00:02:47,660 --> 00:02:54,010
-There blank four pockets on the jacket.
+00:02:47,880 --> 00:02:51,110
+Reflective stripes shine at night.
 
 47
-00:02:54,060 --> 00:02:54,310
-Are!
+00:02:51,160 --> 00:02:58,850
+When we describe a design, we say what it has, what it is made of, and why each feature is useful.
 
 48
-00:02:54,360 --> 00:02:57,660
-There are four pockets on the jacket.
+00:02:58,900 --> 00:03:01,750
+Features: it has, there is, there are.
 
 49
-00:02:57,710 --> 00:03:02,690
-Noor writes: It has reflective stripes so what drivers can see you.
+00:03:01,800 --> 00:03:04,220
+Materials: it is made of.
 
 50
-00:03:02,740 --> 00:03:08,120
-Can you spot the mistake?
+00:03:04,270 --> 00:03:08,780
+Reasons: so that, plus a sentence, or to, plus a verb.
 
 51
-00:03:08,170 --> 00:03:09,120
-We need that.
+00:03:08,830 --> 00:03:12,180
+Pause the video and answer.
 
 52
-00:03:09,170 --> 00:03:13,850
-It has reflective stripes so that drivers can see you.
+00:03:12,230 --> 00:03:14,400
+The answer is: It is made of ….
 
 53
-00:03:13,900 --> 00:03:16,890
-Now think about The rescue team uniform.
+00:03:14,450 --> 00:03:16,460
+It is made of cotton.
 
 54
-00:03:16,940 --> 00:03:20,340
-Pause the video and choose.
+00:03:16,510 --> 00:03:18,610
+It has, then a feature.
 
 55
-00:03:20,390 --> 00:03:22,300
-The mountain rescue team!
+00:03:18,660 --> 00:03:20,380
+There is, for one thing.
 
 56
-00:03:22,350 --> 00:03:26,210
-A new uniform for the mountain rescue team.
+00:03:20,430 --> 00:03:23,070
+There are, for more than one.
 
 57
-00:03:26,260 --> 00:03:27,340
-Let's remember.
+00:03:23,120 --> 00:03:25,840
+It is made of, then a material.
 
 58
-00:03:27,390 --> 00:03:36,830
-Use It has or There is or There are for features, It is made of for materials, and so that or to plus verb for reasons.
+00:03:25,890 --> 00:03:29,740
+So that, then a sentence, gives the reason.
 
 59
-00:03:36,880 --> 00:03:42,550
-For example: It has reflective stripes so that drivers can see you.
+00:03:29,790 --> 00:03:34,260
+To, then a verb, or for, then a noun, also give reasons.
 
 60
-00:03:42,600 --> 00:03:49,190
+00:03:34,310 --> 00:03:37,670
+Pause the video and answer.
+
+61
+00:03:37,720 --> 00:03:39,510
+The answer is: a reason.
+
+62
+00:03:39,560 --> 00:03:41,210
+To carry tools.
+
+63
+00:03:41,260 --> 00:03:42,040
+Example 1.
+
+64
+00:03:42,090 --> 00:03:45,110
+It blank made of waterproof material.
+
+65
+00:03:45,160 --> 00:03:50,660
+Think first.
+
+66
+00:03:50,710 --> 00:03:53,050
+It is made of waterproof material.
+
+67
+00:03:53,100 --> 00:03:55,920
+It is made of, then the material.
+
+68
+00:03:55,970 --> 00:03:56,730
+Example 2.
+
+69
+00:03:56,780 --> 00:03:59,920
+There blank four pockets on the jacket.
+
+70
+00:03:59,970 --> 00:04:05,450
+Think first.
+
+71
+00:04:05,500 --> 00:04:08,320
+There are four pockets on the jacket.
+
+72
+00:04:08,370 --> 00:04:11,510
+Four pockets is plural: there are.
+
+73
+00:04:11,560 --> 00:04:12,320
+Example 3.
+
+74
+00:04:12,370 --> 00:04:16,770
+It has reflective stripes so blank drivers can see you.
+
+75
+00:04:16,820 --> 00:04:22,290
+Think first.
+
+76
+00:04:22,340 --> 00:04:26,230
+It has reflective stripes so that drivers can see you.
+
+77
+00:04:26,280 --> 00:04:29,910
+So that, then a sentence, gives the reason.
+
+78
+00:04:29,960 --> 00:04:30,750
+Example 4.
+
+79
+00:04:30,800 --> 00:04:34,080
+The boots are suitable blank wet ground.
+
+80
+00:04:34,130 --> 00:04:39,630
+Think first.
+
+81
+00:04:39,680 --> 00:04:42,630
+The boots are suitable for wet ground.
+
+82
+00:04:42,680 --> 00:04:44,990
+Suitable goes with for.
+
+83
+00:04:45,040 --> 00:04:48,190
+Pause the video and answer.
+
+84
+00:04:48,240 --> 00:04:49,620
+The answer is: are.
+
+85
+00:04:49,670 --> 00:04:51,760
+Four pockets, so are.
+
+86
+00:04:51,810 --> 00:04:52,580
+Example 5.
+
+87
+00:04:52,630 --> 00:04:55,460
+There blank a clip on the shoulder.
+
+88
+00:04:55,510 --> 00:05:00,990
+Think first.
+
+89
+00:05:01,040 --> 00:05:03,330
+There is a clip on the shoulder.
+
+90
+00:05:03,380 --> 00:05:05,270
+One clip: there is.
+
+91
+00:05:05,320 --> 00:05:06,080
+Example 6.
+
+92
+00:05:06,130 --> 00:05:10,160
+The trousers have padding blank protect the knees.
+
+93
+00:05:10,210 --> 00:05:15,680
+Think first.
+
+94
+00:05:15,730 --> 00:05:19,280
+The trousers have padding to protect the knees.
+
+95
+00:05:19,330 --> 00:05:22,430
+To, then a verb, gives the reason.
+
+96
+00:05:22,480 --> 00:05:23,950
+For protect is wrong.
+
+97
+00:05:24,000 --> 00:05:27,550
+For goes with a noun, to goes with a verb.
+
+98
+00:05:27,600 --> 00:05:28,390
+Example 7.
+
+99
+00:05:28,440 --> 00:05:31,330
+It is made blank breathable cotton.
+
+100
+00:05:31,380 --> 00:05:36,890
+Think first.
+
+101
+00:05:36,940 --> 00:05:39,330
+It is made of breathable cotton.
+
+102
+00:05:39,380 --> 00:05:41,930
+Made of, then the material.
+
+103
+00:05:41,980 --> 00:05:42,700
+Example 8.
+
+104
+00:05:42,750 --> 00:05:47,870
+The jacket is bright orange, so that the team can blank each other.
+
+105
+00:05:47,920 --> 00:05:53,350
+Think first.
+
+106
+00:05:53,400 --> 00:05:58,280
+The jacket is bright orange, so that the team can see each other.
+
+107
+00:05:58,330 --> 00:06:01,100
+After can, the base verb: see.
+
+108
+00:06:01,150 --> 00:06:04,120
+Pause the video and answer.
+
+109
+00:06:04,170 --> 00:06:05,610
+The answer is: for.
+
+110
+00:06:05,660 --> 00:06:07,170
+Suitable for.
+
+111
+00:06:07,220 --> 00:06:09,310
+Look at these two sentences.
+
+112
+00:06:09,360 --> 00:06:10,690
+There is a pocket.
+
+113
+00:06:10,740 --> 00:06:12,990
+And: There are pockets.
+
+114
+00:06:13,040 --> 00:06:14,120
+Why is and are?
+
+115
+00:06:14,170 --> 00:06:23,590
+Pause and explain it in your own words.
+
+116
+00:06:23,640 --> 00:06:28,050
+There is for one thing, and there are for more than one.
+
+117
+00:06:28,100 --> 00:06:30,210
+Look at these two sentences.
+
+118
+00:06:30,260 --> 00:06:33,520
+It has stripes so that drivers can see you.
+
+119
+00:06:33,570 --> 00:06:37,150
+And: It has stripes to make you visible.
+
+120
+00:06:37,200 --> 00:06:40,060
+What comes after so that and after to?
+
+121
+00:06:40,110 --> 00:06:49,610
+Pause and explain it in your own words.
+
+122
+00:06:49,660 --> 00:06:53,930
+After so that comes a full sentence: drivers can see you.
+
+123
+00:06:53,980 --> 00:06:56,600
+After to comes a verb: make.
+
+124
+00:06:56,650 --> 00:07:00,280
+A student wrote: There is four pockets for tools.
+
+125
+00:07:00,330 --> 00:07:10,860
+Pause the video and fix it.
+
+126
+00:07:10,910 --> 00:07:13,110
+Four pockets is plural.
+
+127
+00:07:13,160 --> 00:07:15,930
+For plural nouns, we say there are.
+
+128
+00:07:15,980 --> 00:07:17,910
+Is becomes are.
+
+129
+00:07:17,960 --> 00:07:23,150
+So the correct sentence is: There are four pockets for tools.
+
+130
+00:07:23,200 --> 00:07:26,320
+Pause the video and answer.
+
+131
+00:07:26,370 --> 00:07:30,050
+The answer is: It is made of waterproof material.
+
+132
+00:07:30,100 --> 00:07:31,660
+It is made of.
+
+133
+00:07:31,710 --> 00:07:34,710
+My uniform is for a school gardener.
+
+134
+00:07:34,760 --> 00:07:40,440
+It is made of strong cotton, and there are six pockets for seeds and tools.
+
+135
+00:07:40,490 --> 00:07:44,640
+It has a big hat so that the sun doesn't burn your face.
+
+136
+00:07:44,690 --> 00:07:48,070
+Now describe your own design for a job.
+
+137
+00:07:48,120 --> 00:07:50,550
+Let's look back at today's lesson.
+
+138
+00:07:50,600 --> 00:07:54,080
+You can now read about a uniform design.
+
+139
+00:07:54,130 --> 00:07:58,020
+You can now describe features and materials.
+
+140
+00:07:58,070 --> 00:08:01,840
+You can now give reasons with so that and to.
+
+141
+00:08:01,890 --> 00:08:06,520
+Describe features with it has, there is and there are.
+
+142
+00:08:06,570 --> 00:08:10,030
+Describe materials with it is made of.
+
+143
+00:08:10,080 --> 00:08:12,860
+Give reasons with so that, to, or for.
+
+144
+00:08:12,910 --> 00:08:14,820
+Now go to Practice.
+
+145
+00:08:14,870 --> 00:08:21,310
 Well done, shining star! Now practise lesson 6.2 on Camday.

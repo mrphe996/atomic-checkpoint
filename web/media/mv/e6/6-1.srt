@@ -1,243 +1,587 @@
 1
-00:00:00,600 --> 00:00:02,460
+00:00:00,600 --> 00:00:02,430
 You are a shining star!
 
 2
-00:00:02,510 --> 00:00:03,120
+00:00:02,480 --> 00:00:03,080
 I'm Bao.
 
 3
-00:00:03,170 --> 00:00:04,450
+00:00:03,130 --> 00:00:04,380
 Stage 6 English.
 
 4
-00:00:04,500 --> 00:00:07,990
+00:00:04,430 --> 00:00:07,880
 Lesson 6.1: How do you get a job?
 
 5
-00:00:08,040 --> 00:00:14,110
-Halfway down Work Street is a board where people pin cards about their work.
+00:00:07,930 --> 00:00:12,920
+In this lesson, you will learn to read cards about different jobs.
 
 6
-00:00:14,160 --> 00:00:17,980
-Firefighter: a person whose job is to put out fires.
+00:00:12,970 --> 00:00:19,320
+You will also use adjectives with prepositions like good at and interested in.
 
 7
-00:00:18,030 --> 00:00:22,480
-Zookeeper: a person who looks after animals in a zoo.
+00:00:19,370 --> 00:00:22,630
+And you will say what you are good at.
 
 8
-00:00:22,530 --> 00:00:26,510
-Web designer: a person who plans and makes websites.
+00:00:22,680 --> 00:00:27,990
+When we talk about jobs, we often say what we are good at and interested in.
 
 9
-00:00:26,560 --> 00:00:29,070
-Vet: a doctor for animals.
+00:00:28,040 --> 00:00:31,710
+These phrases always use the same small word.
 
 10
-00:00:29,120 --> 00:00:31,290
-Chef: a cook in a restaurant.
+00:00:31,760 --> 00:00:37,370
+Vet: You need to be good at science and kind to frightened animals.
 
 11
-00:00:31,340 --> 00:00:34,440
-Pilot: a person who flies a plane.
+00:00:37,420 --> 00:00:41,490
+Chef: I was keen on cooking from the age of seven.
 
 12
-00:00:34,490 --> 00:00:37,590
-Qualification: an exam or course you have passed.
+00:00:41,540 --> 00:00:45,430
+Pilot: I was fascinated by planes as a child.
 
 13
-00:00:37,640 --> 00:00:41,430
-Experience: knowledge you get from doing something.
+00:00:45,480 --> 00:00:48,960
+The last card says: What are YOU good at?
 
 14
-00:00:41,480 --> 00:00:42,360
-Quick check.
+00:00:49,010 --> 00:00:50,900
+Look at the words in bold.
 
 15
-00:00:42,410 --> 00:00:45,870
-Pause the video and choose.
+00:00:50,950 --> 00:00:56,850
+What comes after each adjective?
 
 16
-00:00:45,920 --> 00:00:46,820
-Firefighter!
+00:00:56,900 --> 00:00:58,950
+A small word, a preposition.
 
 17
-00:00:46,870 --> 00:00:51,900
-Firefighter means a person whose job is to put out fires.
+00:00:59,000 --> 00:01:02,430
+Each adjective has its own preposition.
 
 18
-00:00:51,950 --> 00:00:54,760
-The firefighter put out the fire.
+00:01:02,480 --> 00:01:05,560
+Pause the video and answer.
 
 19
-00:00:54,810 --> 00:00:59,030
-The zookeeper feeds the penguins every morning.
+00:01:05,610 --> 00:01:07,250
+The answer is: cooking.
 
 20
-00:00:59,080 --> 00:01:02,420
-A web designer made our school website.
+00:01:07,300 --> 00:01:11,040
+I was keen on cooking from the age of seven.
 
 21
-00:01:02,470 --> 00:01:04,930
-The vet helped our sick dog.
+00:01:11,090 --> 00:01:15,050
+Firefighter: a person whose job is to put out fires.
 
 22
-00:01:04,980 --> 00:01:07,980
-The chef cooks delicious noodles.
+00:01:15,100 --> 00:01:19,680
+Zookeeper: a person who looks after animals in a zoo.
 
 23
-00:01:08,030 --> 00:01:11,300
-The pilot flew the plane over the sea.
+00:01:19,730 --> 00:01:23,650
+Web designer: a person who plans and makes websites.
 
 24
-00:01:11,350 --> 00:01:14,630
-A vet needs a university qualification.
+00:01:23,700 --> 00:01:26,180
+Vet: a doctor for animals.
 
 25
-00:01:14,680 --> 00:01:17,940
-She has a lot of experience with animals.
+00:01:26,230 --> 00:01:28,350
+Chef: a cook in a restaurant.
 
 26
-00:01:17,990 --> 00:01:18,720
-Your turn.
+00:01:28,400 --> 00:01:31,440
+Pilot: a person who flies a plane.
 
 27
-00:01:18,770 --> 00:01:27,480
-Pause the video and write your own sentence with chef.
+00:01:31,490 --> 00:01:35,070
+Qualification: an exam or course you have passed.
 
 28
-00:01:27,530 --> 00:01:29,010
-Here is one example.
+00:01:35,120 --> 00:01:39,410
+Experience: knowledge you get from doing something.
 
 29
-00:01:29,060 --> 00:01:32,070
-The chef cooks delicious noodles.
+00:01:39,460 --> 00:01:42,050
+The firefighter put out the fire.
 
 30
-00:01:32,120 --> 00:01:34,340
-Now write a question with chef.
+00:01:42,100 --> 00:01:46,310
+The zookeeper feeds the penguins every morning.
 
 31
-00:01:34,390 --> 00:01:40,060
-Pause the video.
+00:01:46,360 --> 00:01:49,850
+A web designer made our school website.
 
 32
-00:01:40,110 --> 00:01:44,200
-For example: What would you cook if you were a chef?
+00:01:49,900 --> 00:01:52,430
+The vet helped our sick dog.
 
 33
-00:01:44,250 --> 00:01:45,890
-'I'm a vet.
+00:01:52,480 --> 00:01:55,620
+The chef cooks delicious noodles.
 
 34
-00:01:45,940 --> 00:01:51,070
-You need to be good at science and kind to frightened animals.
+00:01:55,670 --> 00:01:58,590
+The pilot flew the plane over the sea.
 
 35
-00:01:51,120 --> 00:01:52,960
-The best part?
+00:01:58,640 --> 00:02:02,270
+A vet needs a university qualification.
 
 36
-00:01:53,010 --> 00:01:56,160
-Seeing a sick dog run home again.'
+00:02:02,320 --> 00:02:05,930
+She has a lot of experience with animals.
 
 37
-00:01:56,210 --> 00:02:06,030
-Some adjectives are followed by a fixed preposition: good at, interested in, keen on, fascinated by, afraid of, proud of.
+00:02:05,980 --> 00:02:06,710
+Your turn.
 
 38
-00:02:06,080 --> 00:02:09,840
-After the preposition, use a noun or the -ing form.
+00:02:06,760 --> 00:02:15,450
+Pause the video and write your own sentence with chef.
 
 39
-00:02:09,890 --> 00:02:13,180
-For example: She is good at drawing.
+00:02:15,500 --> 00:02:17,030
+Here is one example.
 
 40
-00:02:13,230 --> 00:02:15,710
-I'm interested in animals.
+00:02:17,080 --> 00:02:20,170
+The chef cooks delicious noodles.
 
 41
-00:02:15,760 --> 00:02:17,830
-He is keen on cooking.
+00:02:20,220 --> 00:02:22,520
+Now write a question with chef.
 
 42
-00:02:17,880 --> 00:02:19,240
-Let's try together.
+00:02:22,570 --> 00:02:28,280
+Pause the video.
 
 43
-00:02:19,290 --> 00:02:24,880
-She's very good blank maths.
+00:02:28,330 --> 00:02:32,750
+For example: What would you cook if you were a chef?
 
 44
-00:02:24,930 --> 00:02:25,100
-At!
+00:02:32,800 --> 00:02:36,270
+Pause the video and answer.
 
 45
-00:02:25,150 --> 00:02:27,550
-She's very good at maths.
+00:02:36,320 --> 00:02:38,390
+The answer is: experience.
 
 46
-00:02:27,600 --> 00:02:28,500
-And this one.
+00:02:38,440 --> 00:02:41,230
+Experience comes from doing.
 
 47
-00:02:28,550 --> 00:02:34,970
-I've always been interested blank space.
+00:02:41,280 --> 00:02:45,880
+Some adjectives are always followed by the same preposition.
 
 48
-00:02:35,020 --> 00:02:35,190
-In!
+00:02:45,930 --> 00:02:50,700
+After the preposition, we use a noun or the i n g form.
 
 49
-00:02:35,240 --> 00:02:38,430
-I've always been interested in space.
+00:02:50,750 --> 00:02:55,700
+Learn each adjective with its preposition, as one chunk.
 
 50
-00:02:38,480 --> 00:02:42,240
-Noor writes: He is keen in cooking for his family.
+00:02:55,750 --> 00:02:59,990
+After the preposition: a noun, or a verb with i n g.
 
 51
-00:02:42,290 --> 00:02:47,690
-Can you spot the mistake?
+00:03:00,040 --> 00:03:03,490
+Pause the video and answer.
 
 52
-00:02:47,740 --> 00:02:48,450
-We need on.
+00:03:03,540 --> 00:03:06,220
+The answer is: a fixed preposition.
 
 53
-00:02:48,500 --> 00:02:51,570
-He is keen on cooking for his family.
+00:03:06,270 --> 00:03:08,560
+Good at, interested in.
 
 54
-00:02:51,620 --> 00:02:53,790
-Now think about The job board.
+00:03:08,610 --> 00:03:09,970
+Good at.
 
 55
-00:02:53,840 --> 00:02:57,180
-Pause the video and choose.
+00:03:10,020 --> 00:03:11,810
+Interested in.
 
 56
-00:02:57,230 --> 00:02:57,790
-Science!
+00:03:11,860 --> 00:03:13,210
+Keen on.
 
 57
-00:02:57,840 --> 00:03:00,700
-You need to be good at science.
+00:03:13,260 --> 00:03:14,960
+Fascinated by.
 
 58
-00:03:00,750 --> 00:03:01,850
-Let's remember.
+00:03:15,010 --> 00:03:17,250
+Afraid of, and proud of.
 
 59
-00:03:01,900 --> 00:03:11,690
-Some adjectives are followed by a fixed preposition: good at, interested in, keen on, fascinated by, afraid of, proud of.
+00:03:17,300 --> 00:03:20,550
+Pause the video and answer.
 
 60
-00:03:11,740 --> 00:03:14,940
-For example: She is good at drawing.
+00:03:20,600 --> 00:03:23,430
+The answer is: a noun or the -ing form.
 
 61
-00:03:14,990 --> 00:03:21,390
+00:03:23,480 --> 00:03:25,160
+Good at drawing.
+
+62
+00:03:25,210 --> 00:03:25,980
+Example 1.
+
+63
+00:03:26,030 --> 00:03:28,280
+She's very good blank maths.
+
+64
+00:03:28,330 --> 00:03:33,820
+Think first.
+
+65
+00:03:33,870 --> 00:03:35,750
+She's very good at maths.
+
+66
+00:03:35,800 --> 00:03:38,230
+Good always goes with at.
+
+67
+00:03:38,280 --> 00:03:39,050
+Example 2.
+
+68
+00:03:39,100 --> 00:03:42,300
+I've always been interested blank space.
+
+69
+00:03:42,350 --> 00:03:47,820
+Think first.
+
+70
+00:03:47,870 --> 00:03:50,670
+I've always been interested in space.
+
+71
+00:03:50,720 --> 00:03:53,070
+Interested goes with in.
+
+72
+00:03:53,120 --> 00:03:56,210
+Interested on is a common mistake.
+
+73
+00:03:56,260 --> 00:03:57,020
+Example 3.
+
+74
+00:03:57,070 --> 00:04:00,240
+He is keen blank cooking for his family.
+
+75
+00:04:00,290 --> 00:04:05,750
+Think first.
+
+76
+00:04:05,800 --> 00:04:08,340
+He is keen on cooking for his family.
+
+77
+00:04:08,390 --> 00:04:10,150
+Keen goes with on.
+
+78
+00:04:10,200 --> 00:04:11,000
+Example 4.
+
+79
+00:04:11,050 --> 00:04:14,050
+They are fascinated blank volcanoes.
+
+80
+00:04:14,100 --> 00:04:19,610
+Think first.
+
+81
+00:04:19,660 --> 00:04:22,180
+They are fascinated by volcanoes.
+
+82
+00:04:22,230 --> 00:04:24,590
+Fascinated goes with by.
+
+83
+00:04:24,640 --> 00:04:28,070
+Pause the video and answer.
+
+84
+00:04:28,120 --> 00:04:29,500
+The answer is: in.
+
+85
+00:04:29,550 --> 00:04:31,150
+Interested in.
+
+86
+00:04:31,200 --> 00:04:31,970
+Example 5.
+
+87
+00:04:32,020 --> 00:04:35,490
+My little brother is afraid blank the dark.
+
+88
+00:04:35,540 --> 00:04:41,020
+Think first.
+
+89
+00:04:41,070 --> 00:04:44,100
+My little brother is afraid of the dark.
+
+90
+00:04:44,150 --> 00:04:46,190
+Afraid goes with of.
+
+91
+00:04:46,240 --> 00:04:47,010
+Example 6.
+
+92
+00:04:47,060 --> 00:04:49,200
+She is proud blank her son.
+
+93
+00:04:49,250 --> 00:04:54,730
+Think first.
+
+94
+00:04:54,780 --> 00:04:56,510
+She is proud of her son.
+
+95
+00:04:56,560 --> 00:04:58,470
+Proud goes with of.
+
+96
+00:04:58,520 --> 00:04:59,300
+Example 7.
+
+97
+00:04:59,350 --> 00:05:01,440
+He is good at blank bikes.
+
+98
+00:05:01,490 --> 00:05:02,180
+Use: fix.
+
+99
+00:05:02,230 --> 00:05:07,710
+Think first.
+
+100
+00:05:07,760 --> 00:05:09,720
+He is good at fixing bikes.
+
+101
+00:05:09,770 --> 00:05:13,380
+After a preposition, the verb takes i n g.
+
+102
+00:05:13,430 --> 00:05:14,180
+Example 8.
+
+103
+00:05:14,230 --> 00:05:16,850
+A blank looks after sick animals.
+
+104
+00:05:16,900 --> 00:05:22,370
+Think first.
+
+105
+00:05:22,420 --> 00:05:24,620
+A vet looks after sick animals.
+
+106
+00:05:24,670 --> 00:05:27,350
+A vet is a doctor for animals.
+
+107
+00:05:27,400 --> 00:05:30,860
+Pause the video and answer.
+
+108
+00:05:30,910 --> 00:05:32,200
+The answer is: at.
+
+109
+00:05:32,250 --> 00:05:33,350
+Good at.
+
+110
+00:05:33,400 --> 00:05:35,500
+Look at these two sentences.
+
+111
+00:05:35,550 --> 00:05:37,120
+She is good at maths.
+
+112
+00:05:37,170 --> 00:05:40,130
+And: She is good to her friends.
+
+113
+00:05:40,180 --> 00:05:41,880
+What is the difference?
+
+114
+00:05:41,930 --> 00:05:51,390
+Pause and explain it in your own words.
+
+115
+00:05:51,440 --> 00:05:53,100
+Good at means skilled.
+
+116
+00:05:53,150 --> 00:05:54,580
+Good to means kind.
+
+117
+00:05:54,630 --> 00:05:57,940
+The preposition changes the meaning.
+
+118
+00:05:57,990 --> 00:06:00,070
+Look at these two sentences.
+
+119
+00:06:00,120 --> 00:06:01,830
+I'm interested in cook.
+
+120
+00:06:01,880 --> 00:06:04,740
+And: I'm interested in cooking.
+
+121
+00:06:04,790 --> 00:06:06,710
+Which sentence is correct?
+
+122
+00:06:06,760 --> 00:06:16,230
+Pause and explain it in your own words.
+
+123
+00:06:16,280 --> 00:06:17,060
+Sentence B.
+
+124
+00:06:17,110 --> 00:06:20,660
+After a preposition, a verb needs i n g.
+
+125
+00:06:20,710 --> 00:06:24,320
+A student wrote: I'm very interested on animals.
+
+126
+00:06:24,370 --> 00:06:34,930
+Pause the video and fix it.
+
+127
+00:06:34,980 --> 00:06:37,880
+Find the adjective: interested.
+
+128
+00:06:37,930 --> 00:06:40,890
+Interested always goes with in.
+
+129
+00:06:40,940 --> 00:06:42,830
+On becomes in.
+
+130
+00:06:42,880 --> 00:06:47,710
+So the correct sentence is: I'm very interested in animals.
+
+131
+00:06:47,760 --> 00:06:51,230
+Pause the video and answer.
+
+132
+00:06:51,280 --> 00:06:54,470
+The answer is: He is keen on cooking.
+
+133
+00:06:54,520 --> 00:06:56,240
+Keen on − ing.
+
+134
+00:06:56,290 --> 00:07:00,220
+I'm good at drawing, and I'm interested in animals.
+
+135
+00:07:00,270 --> 00:07:04,340
+I've always been fascinated by wildlife films.
+
+136
+00:07:04,390 --> 00:07:09,640
+I'm not afraid of spiders, so maybe I could be a wildlife artist!
+
+137
+00:07:09,690 --> 00:07:11,310
+Now write your own card.
+
+138
+00:07:11,360 --> 00:07:13,330
+What are you good at?
+
+139
+00:07:13,380 --> 00:07:16,010
+Let's look back at today's lesson.
+
+140
+00:07:16,060 --> 00:07:19,780
+You can now read cards about different jobs.
+
+141
+00:07:19,830 --> 00:07:25,780
+You can now use adjectives with prepositions like good at and interested in.
+
+142
+00:07:25,830 --> 00:07:28,960
+You can now say what you are good at.
+
+143
+00:07:29,010 --> 00:07:33,540
+Some adjectives always take the same preposition.
+
+144
+00:07:33,590 --> 00:07:35,610
+Learn them as chunks.
+
+145
+00:07:35,660 --> 00:07:39,340
+After the preposition, use a noun or the i n g form.
+
+146
+00:07:39,390 --> 00:07:41,260
+Now go to Practice.
+
+147
+00:07:41,310 --> 00:07:47,870
 Well done, shining star! Now practise lesson 6.1 on Camday.

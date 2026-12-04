@@ -1,231 +1,579 @@
 1
-00:00:00,600 --> 00:00:02,520
+00:00:00,600 --> 00:00:02,510
 You are a shining star!
 
 2
-00:00:02,570 --> 00:00:03,200
+00:00:02,560 --> 00:00:03,190
 I'm Bao.
 
 3
-00:00:03,250 --> 00:00:04,570
+00:00:03,240 --> 00:00:04,550
 Stage 6 English.
 
 4
-00:00:04,620 --> 00:00:08,010
+00:00:04,600 --> 00:00:07,980
 Lesson 6.3: An astronaut's job.
 
 5
-00:00:08,060 --> 00:00:12,680
-The next day, the school reporter wrote about the interview.
+00:00:08,030 --> 00:00:13,140
+In this lesson, you will learn to read an article about an astronaut.
 
 6
-00:00:12,730 --> 00:00:16,080
-Astronaut: a person who travels into space.
+00:00:13,190 --> 00:00:15,850
+You will also report what people said.
 
 7
-00:00:16,130 --> 00:00:20,740
-Spacewalk: time spent outside a spacecraft in space.
+00:00:15,900 --> 00:00:19,810
+And you will move verbs one step back in time.
 
 8
-00:00:20,790 --> 00:00:24,920
-Gravity: the force that pulls things down to the ground.
+00:00:19,860 --> 00:00:24,600
+Reporters, and all of us, often tell others what someone said.
 
 9
-00:00:24,970 --> 00:00:28,830
-Float: to move gently in the air or on water.
+00:00:24,650 --> 00:00:28,320
+Reported speech helps us do that clearly.
 
 10
-00:00:28,880 --> 00:00:32,150
-Mission: an important job, often a journey.
+00:00:28,370 --> 00:00:32,880
+Commander Lee: 'Training is the hardest part of my job.'
 
 11
-00:00:32,200 --> 00:00:36,640
-Patient: able to wait calmly without getting angry.
+00:00:32,930 --> 00:00:39,470
+The reporter wrote: She told us that training was the hardest part of her job.
 
 12
-00:00:36,690 --> 00:00:38,860
-Calm: not worried or excited.
+00:00:39,520 --> 00:00:42,680
+Commander Lee: 'I can fly a plane.'
 
 13
-00:00:38,910 --> 00:00:43,170
-Team player: a person who works well with others.
+00:00:42,730 --> 00:00:46,980
+The reporter wrote: She said that she could fly a plane.
 
 14
-00:00:43,220 --> 00:00:44,090
-Quick check.
+00:00:47,030 --> 00:00:48,790
+Look at the verbs in bold.
 
 15
-00:00:44,140 --> 00:00:47,570
-Pause the video and choose.
+00:00:48,840 --> 00:00:55,750
+How do they change when the reporter writes them?
 
 16
-00:00:47,620 --> 00:00:48,360
-Astronaut!
+00:00:55,800 --> 00:00:58,410
+The verbs move one step back in time.
 
 17
-00:00:48,410 --> 00:00:52,700
-Astronaut means a person who travels into space.
+00:00:58,460 --> 00:01:02,190
+My also changes to her, and I changes to she.
 
 18
-00:00:52,750 --> 00:00:56,700
-The astronaut lived in space for six months.
+00:01:02,240 --> 00:01:05,690
+Pause the video and answer.
 
 19
-00:00:56,750 --> 00:01:00,290
-Her first spacewalk lasted seven hours.
+00:01:05,740 --> 00:01:07,870
+The answer is: the training.
 
 20
-00:01:00,340 --> 00:01:04,530
-There is almost no gravity on the space station.
+00:01:07,920 --> 00:01:11,080
+The training was the hardest part.
 
 21
-00:01:04,580 --> 00:01:07,440
-In space, the astronauts float around.
+00:01:11,130 --> 00:01:14,470
+Astronaut: a person who travels into space.
 
 22
-00:01:07,490 --> 00:01:10,290
-The mission was to fix a solar panel.
+00:01:14,520 --> 00:01:19,120
+Spacewalk: time spent outside a spacecraft in space.
 
 23
-00:01:10,340 --> 00:01:14,110
-You have to be patient when you wait for news.
+00:01:19,170 --> 00:01:23,360
+Gravity: the force that pulls things down to the ground.
 
 24
-00:01:14,160 --> 00:01:16,840
-The pilot stayed calm in the storm.
+00:01:23,410 --> 00:01:27,320
+Float: to move gently in the air or on water.
 
 25
-00:01:16,890 --> 00:01:20,450
-A team player helps everyone in the group.
+00:01:27,370 --> 00:01:30,720
+Mission: an important job, often a journey.
 
 26
-00:01:20,500 --> 00:01:21,230
-Your turn.
+00:01:30,770 --> 00:01:35,300
+Patient: able to wait calmly without getting angry.
 
 27
-00:01:21,280 --> 00:01:30,260
-Pause the video and write your own sentence with mission.
+00:01:35,350 --> 00:01:37,530
+Calm: not worried or excited.
 
 28
-00:01:30,310 --> 00:01:31,790
-Here is one example.
+00:01:37,580 --> 00:01:41,850
+Team player: a person who works well with others.
 
 29
-00:01:31,840 --> 00:01:35,180
-The mission was to fix a solar panel.
+00:01:41,900 --> 00:01:45,860
+The astronaut lived in space for six months.
 
 30
-00:01:35,230 --> 00:01:37,520
-Now write a question with mission.
+00:01:45,910 --> 00:01:49,310
+Her first spacewalk lasted seven hours.
 
 31
-00:01:37,570 --> 00:01:43,170
-Pause the video.
+00:01:49,360 --> 00:01:53,250
+There is almost no gravity on the space station.
 
 32
-00:01:43,220 --> 00:01:47,480
-For example: What is the mission of the rescue team?
+00:01:53,300 --> 00:01:56,600
+In space, the astronauts float around.
 
 33
-00:01:47,530 --> 00:01:52,470
-Commander Grace Lee told us that the training was the hardest part of her job.
+00:01:56,650 --> 00:01:59,920
+The mission was to fix a solar panel.
 
 34
-00:01:52,520 --> 00:02:02,130
-She said that she could swim, fly a plane and fix a robot arm, but that learning to be patient was harder than all of them.
+00:01:59,970 --> 00:02:03,250
+You have to be patient when you wait for news.
 
 35
-00:02:02,180 --> 00:02:14,540
-When we report what someone said, the verb usually moves one step back in time: am or is, was, are, were, can, could, will, would, present simple, past simple.
+00:02:03,300 --> 00:02:06,420
+The pilot stayed calm in the storm.
 
 36
-00:02:14,590 --> 00:02:16,580
-Change I to he or she.
+00:02:06,470 --> 00:02:10,120
+A team player helps everyone in the group.
 
 37
-00:02:16,630 --> 00:02:22,390
-For example: 'I am an astronaut.', She said that she was an astronaut.
+00:02:10,170 --> 00:02:10,880
+Your turn.
 
 38
-00:02:22,440 --> 00:02:25,850
-'I can float.', She told us she could float.
+00:02:10,930 --> 00:02:19,800
+Pause the video and write your own sentence with mission.
 
 39
-00:02:25,900 --> 00:02:27,180
-Let's try together.
+00:02:19,850 --> 00:02:21,330
+Here is one example.
 
 40
-00:02:27,230 --> 00:02:34,810
-'I am an astronaut.' She said that she blank an astronaut.
+00:02:21,380 --> 00:02:24,720
+The mission was to fix a solar panel.
 
 41
-00:02:34,860 --> 00:02:35,100
-Was!
+00:02:24,770 --> 00:02:27,370
+Now write a question with mission.
 
 42
-00:02:35,150 --> 00:02:39,750
-'I am an astronaut.' She said that she was an astronaut.
+00:02:27,420 --> 00:02:33,170
+Pause the video.
 
 43
-00:02:39,800 --> 00:02:40,700
-And this one.
+00:02:33,220 --> 00:02:37,460
+For example: What is the mission of the rescue team?
 
 44
-00:02:40,750 --> 00:02:47,830
-'I love my job.' She said that she blank her job.
+00:02:37,510 --> 00:02:40,880
+Pause the video and answer.
 
 45
-00:02:47,880 --> 00:02:48,280
-Loved!
+00:02:40,930 --> 00:02:42,680
+The answer is: gravity.
 
 46
-00:02:48,330 --> 00:02:52,450
-'I love my job.' She said that she loved her job.
+00:02:42,730 --> 00:02:46,440
+There is no gravity on the space station.
 
 47
-00:02:52,500 --> 00:02:57,780
-Noor writes: 'We can see the Earth.' She told us they can see the Earth.
+00:02:46,490 --> 00:02:52,470
+Reported speech tells someone what another person said, without their exact words.
 
 48
-00:02:57,830 --> 00:03:03,180
-Can you spot the mistake?
+00:02:52,520 --> 00:02:56,330
+The verb usually moves one step back in time.
 
 49
-00:03:03,230 --> 00:03:04,200
-We need could.
+00:02:56,380 --> 00:02:59,320
+Use said that, or told someone that.
 
 50
-00:03:04,250 --> 00:03:09,190
-'We can see the Earth.' She told us they could see the Earth.
+00:02:59,370 --> 00:03:05,160
+Change the people too: I becomes he or she, and my becomes his or her.
 
 51
-00:03:09,240 --> 00:03:11,880
-Now think about The reporter's article.
+00:03:05,210 --> 00:03:08,470
+Pause the video and answer.
 
 52
-00:03:11,930 --> 00:03:15,150
-Pause the video and choose.
+00:03:08,520 --> 00:03:11,700
+The answer is: moves one step back in time.
 
 53
-00:03:15,200 --> 00:03:17,550
-It was the hardest part of her job!
+00:03:11,750 --> 00:03:13,070
+Is, so was.
 
 54
-00:03:17,600 --> 00:03:21,190
-The training was the hardest part of her job.
+00:03:13,120 --> 00:03:14,660
+Am and is become was.
 
 55
-00:03:21,240 --> 00:03:22,310
-Let's remember.
+00:03:14,710 --> 00:03:16,500
+Are becomes were.
 
 56
-00:03:22,360 --> 00:03:34,830
-When we report what someone said, the verb usually moves one step back in time: am or is, was, are, were, can, could, will, would, present simple, past simple.
+00:03:16,550 --> 00:03:19,490
+The present simple becomes the past simple.
 
 57
-00:03:34,880 --> 00:03:40,580
-For example: 'I am an astronaut.', She said that she was an astronaut.
+00:03:19,540 --> 00:03:21,510
+Can becomes could.
 
 58
-00:03:40,630 --> 00:03:46,790
+00:03:21,560 --> 00:03:23,590
+Will becomes would.
+
+59
+00:03:23,640 --> 00:03:26,150
+Said that has no person after it.
+
+60
+00:03:26,200 --> 00:03:28,100
+Told has a person.
+
+61
+00:03:28,150 --> 00:03:31,380
+Pause the video and answer.
+
+62
+00:03:31,430 --> 00:03:32,970
+The answer is: could.
+
+63
+00:03:33,020 --> 00:03:34,580
+Can, so could.
+
+64
+00:03:34,630 --> 00:03:35,380
+Example 1.
+
+65
+00:03:35,430 --> 00:03:40,020
+'I am an astronaut.' She said that she blank an astronaut.
+
+66
+00:03:40,070 --> 00:03:45,530
+Think first.
+
+67
+00:03:45,580 --> 00:03:49,720
+'I am an astronaut.' She said that she was an astronaut.
+
+68
+00:03:49,770 --> 00:03:51,840
+Am moves back to was.
+
+69
+00:03:51,890 --> 00:03:52,620
+Example 2.
+
+70
+00:03:52,670 --> 00:03:56,420
+'I love my job.' She said that she blank her job.
+
+71
+00:03:56,470 --> 00:04:01,900
+Think first.
+
+72
+00:04:01,950 --> 00:04:05,360
+'I love my job.' She said that she loved her job.
+
+73
+00:04:05,410 --> 00:04:07,670
+Love moves back to loved.
+
+74
+00:04:07,720 --> 00:04:08,440
+Example 3.
+
+75
+00:04:08,490 --> 00:04:13,140
+'We can see the Earth.' She told us they blank see the Earth.
+
+76
+00:04:13,190 --> 00:04:18,620
+Think first.
+
+77
+00:04:18,670 --> 00:04:23,110
+'We can see the Earth.' She told us they could see the Earth.
+
+78
+00:04:23,160 --> 00:04:25,430
+Can moves back to could.
+
+79
+00:04:25,480 --> 00:04:26,200
+Example 4.
+
+80
+00:04:26,250 --> 00:04:29,810
+'I will go again.' She said she blank go again.
+
+81
+00:04:29,860 --> 00:04:35,280
+Think first.
+
+82
+00:04:35,330 --> 00:04:38,510
+'I will go again.' She said she would go again.
+
+83
+00:04:38,560 --> 00:04:40,780
+Will moves back to would.
+
+84
+00:04:40,830 --> 00:04:47,960
+She said she will go again is possible in speech, but in a report we usually move back.
+
+85
+00:04:48,010 --> 00:04:51,460
+Pause the video and answer.
+
+86
+00:04:51,510 --> 00:04:53,100
+The answer is: loved.
+
+87
+00:04:53,150 --> 00:04:56,080
+Present simple, so past simple.
+
+88
+00:04:56,130 --> 00:04:56,850
+Example 5.
+
+89
+00:04:56,900 --> 00:05:01,010
+'The food is fine.' She said that the food blank fine.
+
+90
+00:05:01,060 --> 00:05:06,490
+Think first.
+
+91
+00:05:06,540 --> 00:05:10,190
+'The food is fine.' She said that the food was fine.
+
+92
+00:05:10,240 --> 00:05:12,230
+Is moves back to was.
+
+93
+00:05:12,280 --> 00:05:13,020
+Example 6.
+
+94
+00:05:13,070 --> 00:05:16,880
+'We are a team.' She said that they blank a team.
+
+95
+00:05:16,930 --> 00:05:22,380
+Think first.
+
+96
+00:05:22,430 --> 00:05:25,840
+'We are a team.' She said that they were a team.
+
+97
+00:05:25,890 --> 00:05:28,050
+Are moves back to were.
+
+98
+00:05:28,100 --> 00:05:28,850
+Example 7.
+
+99
+00:05:28,900 --> 00:05:32,140
+She blank us that she missed fresh fruit.
+
+100
+00:05:32,190 --> 00:05:37,650
+Think first.
+
+101
+00:05:37,700 --> 00:05:40,680
+She told us that she missed fresh fruit.
+
+102
+00:05:40,730 --> 00:05:43,960
+Told has a person after it: told us.
+
+103
+00:05:44,010 --> 00:05:44,750
+Example 8.
+
+104
+00:05:44,800 --> 00:05:49,640
+'My training was hard.' She said that blank training was hard.
+
+105
+00:05:49,690 --> 00:05:55,140
+Think first.
+
+106
+00:05:55,190 --> 00:05:59,550
+'My training was hard.' She said that her training was hard.
+
+107
+00:05:59,600 --> 00:06:01,420
+My changes to her.
+
+108
+00:06:01,470 --> 00:06:04,850
+Pause the video and answer.
+
+109
+00:06:04,900 --> 00:06:06,430
+The answer is: would.
+
+110
+00:06:06,480 --> 00:06:08,120
+Will, so would.
+
+111
+00:06:08,170 --> 00:06:10,170
+Look at these two sentences.
+
+112
+00:06:10,220 --> 00:06:12,220
+She said that she was tired.
+
+113
+00:06:12,270 --> 00:06:15,410
+And: She told me that she was tired.
+
+114
+00:06:15,460 --> 00:06:18,420
+What is the difference between said and told?
+
+115
+00:06:18,470 --> 00:06:27,570
+Pause and explain it in your own words.
+
+116
+00:06:27,620 --> 00:06:29,280
+Both report her words.
+
+117
+00:06:29,330 --> 00:06:32,220
+Told needs a person after it: told me.
+
+118
+00:06:32,270 --> 00:06:33,850
+Said does not.
+
+119
+00:06:33,900 --> 00:06:35,880
+Look at these two sentences.
+
+120
+00:06:35,930 --> 00:06:39,900
+'I can swim.' And: She said that she could swim.
+
+121
+00:06:39,950 --> 00:06:40,910
+What changed?
+
+122
+00:06:40,960 --> 00:06:50,480
+Pause and explain it in your own words.
+
+123
+00:06:50,530 --> 00:06:54,090
+I became she, and can moved back to could.
+
+124
+00:06:54,140 --> 00:06:58,250
+A student wrote: She said me that she was an astronaut.
+
+125
+00:06:58,300 --> 00:07:08,840
+Pause the video and fix it.
+
+126
+00:07:08,890 --> 00:07:12,190
+Said does not take a person after it.
+
+127
+00:07:12,240 --> 00:07:14,450
+Use told, with a person.
+
+128
+00:07:14,500 --> 00:07:16,720
+Said me becomes told me.
+
+129
+00:07:16,770 --> 00:07:22,270
+So the correct sentence is: She told me that she was an astronaut.
+
+130
+00:07:22,320 --> 00:07:25,780
+Pause the video and answer.
+
+131
+00:07:25,830 --> 00:07:29,380
+The answer is: She said that she was an astronaut.
+
+132
+00:07:29,430 --> 00:07:31,510
+I, so she, is, so was.
+
+133
+00:07:31,560 --> 00:07:34,400
+I interviewed my aunt, who is a nurse.
+
+134
+00:07:34,450 --> 00:07:38,460
+She told me that her job was busy but exciting.
+
+135
+00:07:38,510 --> 00:07:45,360
+She said that she could help people every day, and that she would never change jobs.
+
+136
+00:07:45,410 --> 00:07:49,610
+Now interview someone and report what they said.
+
+137
+00:07:49,660 --> 00:07:52,350
+Let's look back at today's lesson.
+
+138
+00:07:52,400 --> 00:07:56,310
+You can now read an article about an astronaut.
+
+139
+00:07:56,360 --> 00:07:58,980
+You can now report what people said.
+
+140
+00:07:59,030 --> 00:08:02,840
+You can now move verbs one step back in time.
+
+141
+00:08:02,890 --> 00:08:06,190
+Reported speech tells us what someone said.
+
+142
+00:08:06,240 --> 00:08:11,820
+The verb moves one step back: is to was, can to could, will to would.
+
+143
+00:08:11,870 --> 00:08:13,260
+Change I and my too.
+
+144
+00:08:13,310 --> 00:08:15,180
+Now go to Practice.
+
+145
+00:08:15,230 --> 00:08:21,630
 Well done, shining star! Now practise lesson 6.3 on Camday.
