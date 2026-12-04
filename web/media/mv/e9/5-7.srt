@@ -1,0 +1,511 @@
+1
+00:00:00,600 --> 00:00:01,950
+Welcome to Camday.
+
+2
+00:00:02,000 --> 00:00:03,200
+Stage 9 English.
+
+3
+00:00:03,250 --> 00:00:06,570
+Lesson 5.7: Improve your writing.
+
+4
+00:00:06,620 --> 00:00:10,650
+In this lesson, you will learn to read a model report.
+
+5
+00:00:10,700 --> 00:00:13,500
+You will also use report language.
+
+6
+00:00:13,550 --> 00:00:16,320
+And you will plan your own report.
+
+7
+00:00:16,370 --> 00:00:20,820
+Reports are a common type of writing at school and at work.
+
+8
+00:00:20,870 --> 00:00:25,760
+The purpose of this report is to describe how technology is used.
+
+9
+00:00:25,810 --> 00:00:31,250
+The majority of students (78%) use the online platform.
+
+10
+00:00:31,300 --> 00:00:34,110
+A third of the laptops are very slow.
+
+11
+00:00:34,160 --> 00:00:37,710
+We recommend that the school improves the Wi-Fi.
+
+12
+00:00:37,760 --> 00:00:39,580
+Look at the phrases in bold.
+
+13
+00:00:39,630 --> 00:00:45,260
+Why are they useful in a report?
+
+14
+00:00:45,310 --> 00:00:50,890
+They give the purpose, report facts and numbers, and make recommendations.
+
+15
+00:00:50,940 --> 00:00:54,300
+Pause the video and answer.
+
+16
+00:00:54,350 --> 00:00:57,800
+The answer is: 78%.
+
+17
+00:00:57,850 --> 00:00:59,080
+78%.
+
+18
+00:00:59,130 --> 00:01:03,480
+Report: a piece of writing that gives facts and recommendations.
+
+19
+00:01:03,530 --> 00:01:07,190
+Survey: asking many people the same questions.
+
+20
+00:01:07,240 --> 00:01:08,900
+Majority: more than half.
+
+21
+00:01:08,950 --> 00:01:11,150
+Minority: less than half.
+
+22
+00:01:11,200 --> 00:01:14,300
+Recommend: say that something should be done.
+
+23
+00:01:14,350 --> 00:01:17,590
+Findings: the information you discover.
+
+24
+00:01:17,640 --> 00:01:20,410
+Purpose: the reason for doing something.
+
+25
+00:01:20,460 --> 00:01:25,110
+Interactive whiteboard: a large touch screen used in class.
+
+26
+00:01:25,160 --> 00:01:28,550
+Pause the video and answer.
+
+27
+00:01:28,600 --> 00:01:30,280
+The answer is: majority.
+
+28
+00:01:30,330 --> 00:01:31,480
+Majority.
+
+29
+00:01:31,530 --> 00:01:40,920
+A report has a title, an introduction with its purpose, sections with headings, facts and numbers, and a conclusion with recommendations.
+
+30
+00:01:40,970 --> 00:01:43,060
+It uses a formal style.
+
+31
+00:01:43,110 --> 00:01:45,190
+Purpose and facts.
+
+32
+00:01:45,240 --> 00:01:47,500
+Recommendations.
+
+33
+00:01:47,550 --> 00:01:50,970
+Pause the video and answer.
+
+34
+00:01:51,020 --> 00:01:53,260
+The answer is: recommendations.
+
+35
+00:01:53,310 --> 00:01:54,990
+Recommendations.
+
+36
+00:01:55,040 --> 00:01:57,150
+A clear title.
+
+37
+00:01:57,200 --> 00:01:59,680
+Introduction: the purpose.
+
+38
+00:01:59,730 --> 00:02:04,760
+Headings for each section.
+
+39
+00:02:04,810 --> 00:02:08,090
+Facts and numbers.
+
+40
+00:02:08,140 --> 00:02:11,190
+Recommendations.
+
+41
+00:02:11,240 --> 00:02:14,620
+Pause the video and answer.
+
+42
+00:02:14,670 --> 00:02:16,240
+The answer is: purpose.
+
+43
+00:02:16,290 --> 00:02:17,350
+Purpose.
+
+44
+00:02:17,400 --> 00:02:18,070
+Example 1.
+
+45
+00:02:18,120 --> 00:02:21,970
+The blank of this report is to describe our equipment.
+
+46
+00:02:22,020 --> 00:02:27,380
+Think first.
+
+47
+00:02:27,430 --> 00:02:31,280
+The purpose of this report is to describe our equipment.
+
+48
+00:02:31,330 --> 00:02:32,380
+Purpose.
+
+49
+00:02:32,430 --> 00:02:33,100
+Example 2.
+
+50
+00:02:33,150 --> 00:02:36,740
+The blank of students, more than half, use tablets.
+
+51
+00:02:36,790 --> 00:02:42,140
+Think first.
+
+52
+00:02:42,190 --> 00:02:45,800
+The majority of students, more than half, use tablets.
+
+53
+00:02:45,850 --> 00:02:46,960
+Majority.
+
+54
+00:02:47,010 --> 00:02:47,710
+Example 3.
+
+55
+00:02:47,760 --> 00:02:50,660
+Only a small blank never use computers.
+
+56
+00:02:50,710 --> 00:02:56,110
+Think first.
+
+57
+00:02:56,160 --> 00:02:59,080
+Only a small minority never use computers.
+
+58
+00:02:59,130 --> 00:03:00,260
+Minority.
+
+59
+00:03:00,310 --> 00:03:01,000
+Example 4.
+
+60
+00:03:01,050 --> 00:03:04,070
+We blank that the school buys new laptops.
+
+61
+00:03:04,120 --> 00:03:09,500
+Think first.
+
+62
+00:03:09,550 --> 00:03:12,810
+We recommend that the school buys new laptops.
+
+63
+00:03:12,860 --> 00:03:14,080
+Recommend.
+
+64
+00:03:14,130 --> 00:03:16,230
+Recomend is a spelling mistake.
+
+65
+00:03:16,280 --> 00:03:18,930
+Recommend has one C and two Ms.
+
+66
+00:03:18,980 --> 00:03:22,380
+Pause the video and answer.
+
+67
+00:03:22,430 --> 00:03:24,220
+The answer is: recommend.
+
+68
+00:03:24,270 --> 00:03:25,510
+Recommend.
+
+69
+00:03:25,560 --> 00:03:26,210
+Example 5.
+
+70
+00:03:26,260 --> 00:03:29,140
+Our blank show that the Wi-Fi is too slow.
+
+71
+00:03:29,190 --> 00:03:34,520
+Think first.
+
+72
+00:03:34,570 --> 00:03:37,640
+Our findings show that the Wi-Fi is too slow.
+
+73
+00:03:37,690 --> 00:03:38,820
+Findings.
+
+74
+00:03:38,870 --> 00:03:39,530
+Example 6.
+
+75
+00:03:39,580 --> 00:03:42,920
+A blank of the computers, one in three, are old.
+
+76
+00:03:42,970 --> 00:03:48,320
+Think first.
+
+77
+00:03:48,370 --> 00:03:51,510
+A third of the computers, one in three, are old.
+
+78
+00:03:51,560 --> 00:03:52,450
+Third.
+
+79
+00:03:52,500 --> 00:03:53,290
+Example 7.
+
+80
+00:03:53,340 --> 00:03:56,060
+We asked 200 students in a blank.
+
+81
+00:03:56,110 --> 00:04:01,610
+Think first.
+
+82
+00:04:01,660 --> 00:04:04,420
+We asked 200 students in a survey.
+
+83
+00:04:04,470 --> 00:04:05,550
+Survey.
+
+84
+00:04:05,600 --> 00:04:06,300
+Example 8.
+
+85
+00:04:06,350 --> 00:04:09,620
+Blank conclusion, technology helps learning.
+
+86
+00:04:09,670 --> 00:04:15,080
+Think first.
+
+87
+00:04:15,130 --> 00:04:18,040
+In conclusion, technology helps learning.
+
+88
+00:04:18,090 --> 00:04:18,810
+In.
+
+89
+00:04:18,860 --> 00:04:22,170
+Pause the video and answer.
+
+90
+00:04:22,220 --> 00:04:23,630
+The answer is: third.
+
+91
+00:04:23,680 --> 00:04:24,730
+A third.
+
+92
+00:04:24,780 --> 00:04:26,640
+Look at these two sentences.
+
+93
+00:04:26,690 --> 00:04:28,470
+The computers are sooo old!
+
+94
+00:04:28,520 --> 00:04:32,150
+And: A third of the computers are out of date.
+
+95
+00:04:32,200 --> 00:04:33,550
+Which suits a report?
+
+96
+00:04:33,600 --> 00:04:42,710
+Pause and explain it in your own words.
+
+97
+00:04:42,760 --> 00:04:42,840
+B.
+
+98
+00:04:42,890 --> 00:04:45,390
+It is formal and gives a fact.
+
+99
+00:04:45,440 --> 00:04:47,240
+Look at these two sentences.
+
+100
+00:04:47,290 --> 00:04:49,630
+My day And: Recommendations.
+
+101
+00:04:49,680 --> 00:04:51,630
+Which is a good report heading?
+
+102
+00:04:51,680 --> 00:05:00,710
+Pause and explain it in your own words.
+
+103
+00:05:00,760 --> 00:05:00,840
+B.
+
+104
+00:05:00,890 --> 00:05:04,530
+It tells the reader what the section is about.
+
+105
+00:05:04,580 --> 00:05:09,420
+A student wrote: The purpose of this report it is describe the computers.
+
+106
+00:05:09,470 --> 00:05:11,150
+We recomend more computer.
+
+107
+00:05:11,200 --> 00:05:21,510
+Pause the video and fix it.
+
+108
+00:05:21,560 --> 00:05:24,870
+The purpose of this report is to describe.
+
+109
+00:05:24,920 --> 00:05:26,680
+We recommend.
+
+110
+00:05:26,730 --> 00:05:28,880
+More computers.
+
+111
+00:05:28,930 --> 00:05:34,760
+So the correct sentence is: The purpose of this report is to describe the computers.
+
+112
+00:05:34,810 --> 00:05:37,270
+We recommend more computers.
+
+113
+00:05:37,320 --> 00:05:40,720
+Pause the video and answer.
+
+114
+00:05:40,770 --> 00:05:44,330
+The answer is: The majority of students use laptops.
+
+115
+00:05:44,380 --> 00:05:45,370
+Formal.
+
+116
+00:05:45,420 --> 00:05:48,320
+Write a title and say the purpose.
+
+117
+00:05:48,370 --> 00:05:51,480
+Add two or three sections with headings.
+
+118
+00:05:51,530 --> 00:05:54,390
+Give facts, then recommendations.
+
+119
+00:05:54,440 --> 00:05:57,020
+Now write your own report.
+
+120
+00:05:57,070 --> 00:05:59,800
+Let's look back at today's lesson.
+
+121
+00:05:59,850 --> 00:06:02,530
+You can now read a model report.
+
+122
+00:06:02,580 --> 00:06:05,150
+You can now use report language.
+
+123
+00:06:05,200 --> 00:06:07,890
+You can now plan your own report.
+
+124
+00:06:07,940 --> 00:06:10,270
+Title and purpose.
+
+125
+00:06:10,320 --> 00:06:12,580
+Headings and facts.
+
+126
+00:06:12,630 --> 00:06:13,720
+Recommendations.
+
+127
+00:06:13,770 --> 00:06:15,620
+Now go to Practice.
+
+128
+00:06:15,670 --> 00:06:20,830
+Great work! Now practise lesson 5.7 on Camday.
