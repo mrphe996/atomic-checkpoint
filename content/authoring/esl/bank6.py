@@ -334,3 +334,16 @@ for _n in range(2, 10):
     try: _m = __import__(f"bank6_u{_n}")
     except ImportError: continue
     BANK.update(_m.BANK); TESTS.update(_m.TESTS)
+
+
+# ------------------------------------------------------------------ Stage 7–9 standard (up6_uN.py): pause questions, Reading rounds, full typed practice
+READ, STOPS = {}, {}
+for _n in range(1, 10):
+    try: _m = __import__(f"up6_u{_n}")
+    except ImportError: continue
+    READ.update(getattr(_m, "READ", {})); STOPS.update(getattr(_m, "STOPS", {}))
+    for _sid, _pools in getattr(_m, "MORE", {}).items():
+        _b = BANK.setdefault(_sid, {})
+        for _k, _qs in _pools.items():
+            if _k.endswith("+"): _b[_k[0]] = _b.get(_k[0], []) + _qs   # add to the pool
+            else: _b[_k] = _qs                                          # replace the pool

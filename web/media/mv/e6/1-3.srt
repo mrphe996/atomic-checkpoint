@@ -1,235 +1,631 @@
 1
-00:00:00,600 --> 00:00:02,540
+00:00:00,600 --> 00:00:02,530
 You are a shining star!
 
 2
-00:00:02,590 --> 00:00:03,230
+00:00:02,580 --> 00:00:03,220
 I'm Bao.
 
 3
-00:00:03,280 --> 00:00:04,610
+00:00:03,270 --> 00:00:04,600
 Stage 6 English.
 
 4
-00:00:04,660 --> 00:00:07,910
+00:00:04,650 --> 00:00:07,900
 Lesson 1.3: Inspiring people.
 
 5
-00:00:07,960 --> 00:00:12,160
-In the Hall of Voices, every explorer must give a short talk.
+00:00:07,950 --> 00:00:12,280
+In this lesson, you will learn to plan a talk in three parts.
 
 6
-00:00:12,210 --> 00:00:15,350
-The best talks have three clear parts.
+00:00:12,330 --> 00:00:17,230
+You will also guide your audience with sequencing phrases.
 
 7
-00:00:15,400 --> 00:00:18,190
-Admire: to think very well of someone.
+00:00:17,280 --> 00:00:21,660
+And you will use since then with the present perfect.
 
 8
-00:00:18,240 --> 00:00:23,600
-Activist: a person who takes action to support what they believe.
+00:00:21,710 --> 00:00:26,310
+A talk is easier to follow when the audience knows where you are.
 
 9
-00:00:23,650 --> 00:00:27,660
-Campaign: to organise activities to change something.
+00:00:26,360 --> 00:00:31,590
+Sequencing phrases guide them from the first sentence to the last.
 
 10
-00:00:27,710 --> 00:00:31,510
-Protest: to say strongly that you disagree.
+00:00:31,640 --> 00:00:37,180
+Aliya: Today, I'm going to talk about a woman who planted a forest.
 
 11
-00:00:31,560 --> 00:00:34,150
-Ban: to refuse to allow something.
+00:00:37,230 --> 00:00:40,610
+When she was young, her village had no trees.
 
 12
-00:00:34,200 --> 00:00:38,290
-Media: newspapers, TV, radio and the internet.
+00:00:40,660 --> 00:00:44,050
+By this time, the river was drying up.
 
 13
-00:00:38,340 --> 00:00:41,430
-Audience: the people who listen to a talk.
+00:00:44,100 --> 00:00:46,890
+In 1990, she planted her first tree.
 
 14
-00:00:41,480 --> 00:00:45,570
-Decision: a choice that you make after thinking.
+00:00:46,940 --> 00:00:50,670
+Since then, she has planted ten thousand.
 
 15
-00:00:45,620 --> 00:00:46,550
-Quick check.
+00:00:50,720 --> 00:00:54,970
+To sum up, I admire her because she never gave up.
 
 16
-00:00:46,600 --> 00:00:50,140
-Pause the video and choose.
+00:00:55,020 --> 00:00:57,020
+Look at the phrases in bold.
 
 17
-00:00:50,190 --> 00:00:50,660
-Admire!
+00:00:57,070 --> 00:01:02,040
+What job do they do?
 
 18
-00:00:50,710 --> 00:00:54,390
-Admire means to think very well of someone.
+00:01:02,090 --> 00:01:08,760
+They tell the audience where we are in the talk: the start, the middle, or the end.
 
 19
-00:00:54,440 --> 00:00:58,580
-I admire my grandmother because she is very brave.
+00:01:08,810 --> 00:01:12,160
+Pause the video and answer.
 
 20
-00:00:58,630 --> 00:01:02,960
-The young activist asked people to save the forest.
+00:01:12,210 --> 00:01:14,020
+The answer is: a forest.
 
 21
-00:01:03,010 --> 00:01:07,220
-The children started a campaign to clean the beach.
+00:01:14,070 --> 00:01:17,740
+She planted ten thousand trees: a forest.
 
 22
-00:01:07,270 --> 00:01:10,970
-People marched to protest about dirty air.
+00:01:17,790 --> 00:01:20,720
+Admire: to think very well of someone.
 
 23
-00:01:11,020 --> 00:01:14,440
-The city decided to ban plastic bags.
+00:01:20,770 --> 00:01:26,360
+Activist: a person who takes action to support what they believe.
 
 24
-00:01:14,490 --> 00:01:19,440
-The story was in all the media: TV, radio and the internet.
+00:01:26,410 --> 00:01:30,600
+Campaign: to organise activities to change something.
 
 25
-00:01:19,490 --> 00:01:23,400
-The audience clapped at the end of the talk.
+00:01:30,650 --> 00:01:34,590
+Protest: to say strongly that you disagree.
 
 26
-00:01:23,450 --> 00:01:27,070
-Choosing a new school was a big decision.
+00:01:34,640 --> 00:01:37,270
+Ban: to refuse to allow something.
 
 27
-00:01:27,120 --> 00:01:27,840
-Your turn.
+00:01:37,320 --> 00:01:41,450
+Media: newspapers, TV, radio and the internet.
 
 28
-00:01:27,890 --> 00:01:36,480
-Pause the video and write your own sentence with ban.
+00:01:41,500 --> 00:01:44,500
+Audience: the people who listen to a talk.
 
 29
-00:01:36,530 --> 00:01:38,010
-Here is one example.
+00:01:44,550 --> 00:01:48,520
+Decision: a choice that you make after thinking.
 
 30
-00:01:38,060 --> 00:01:41,400
-The city decided to ban plastic bags.
+00:01:48,570 --> 00:01:52,430
+I admire my grandmother because she is very brave.
 
 31
-00:01:41,450 --> 00:01:43,680
-Now write a question with ban.
+00:01:52,480 --> 00:01:56,940
+The young activist asked people to save the forest.
 
 32
-00:01:43,730 --> 00:01:49,450
-Pause the video.
+00:01:56,990 --> 00:02:00,780
+The children started a campaign to clean the beach.
 
 33
-00:01:49,500 --> 00:01:53,810
-For example: Should schools ban phones in class?
+00:02:00,830 --> 00:02:04,420
+People marched to protest about dirty air.
 
 34
-00:01:53,860 --> 00:02:00,810
-In the first part, tell your audience the purpose of your talk and catch their attention.
+00:02:04,470 --> 00:02:07,750
+The city decided to ban plastic bags.
 
 35
-00:02:00,860 --> 00:02:05,840
-You can ask a question, give a surprising fact or show a picture.
+00:02:07,800 --> 00:02:12,580
+The story was in all the media: TV, radio and the internet.
 
 36
-00:02:05,890 --> 00:02:17,710
-Tell your audience where you are in your talk: start with Today, I'm going to talk about, move on with By this time and Since then, and finish with To sum up.
+00:02:12,630 --> 00:02:15,340
+The audience clapped at the end of the talk.
 
 37
-00:02:17,760 --> 00:02:21,910
-For example: Today, I'm going to talk about a hero.
+00:02:15,390 --> 00:02:18,480
+Choosing a new school was a big decision.
 
 38
-00:02:21,960 --> 00:02:25,530
-Since then, she has planted many trees.
+00:02:18,530 --> 00:02:19,260
+Your turn.
 
 39
-00:02:25,580 --> 00:02:28,500
-To sum up, I admire her courage.
+00:02:19,310 --> 00:02:27,920
+Pause the video and write your own sentence with ban.
 
 40
-00:02:28,550 --> 00:02:29,960
-Let's try together.
+00:02:27,970 --> 00:02:29,460
+Here is one example.
 
 41
-00:02:30,010 --> 00:02:37,280
-Today, I'm blank to talk about a brave scientist.
+00:02:29,510 --> 00:02:32,870
+The city decided to ban plastic bags.
 
 42
-00:02:37,330 --> 00:02:37,720
-Going!
+00:02:32,920 --> 00:02:35,230
+Now write a question with ban.
 
 43
-00:02:37,770 --> 00:02:41,850
-Today, I'm going to talk about a brave scientist.
+00:02:35,280 --> 00:02:41,040
+Pause the video.
 
 44
-00:02:41,900 --> 00:02:42,820
-And this one.
+00:02:41,090 --> 00:02:45,400
+For example: Should schools ban phones in class?
 
 45
-00:02:42,870 --> 00:02:49,210
-Blank sum up, she changed her country.
+00:02:45,450 --> 00:02:48,680
+Pause the video and answer.
 
 46
-00:02:49,260 --> 00:02:49,440
-To!
+00:02:48,730 --> 00:02:50,430
+The answer is: admire.
 
 47
-00:02:49,490 --> 00:02:52,630
-To sum up, she changed her country.
+00:02:50,480 --> 00:02:53,210
+We admire people we respect.
 
 48
-00:02:52,680 --> 00:02:56,150
-Leo writes: By this then, she was famous in Kenya.
+00:02:53,260 --> 00:02:57,360
+Sequencing phrases guide your audience through a talk.
 
 49
-00:02:56,200 --> 00:03:01,460
-Can you spot the mistake?
+00:02:57,410 --> 00:03:02,060
+They show the start, the order of events, and the end.
 
 50
-00:03:01,510 --> 00:03:02,420
-We need time.
+00:03:02,110 --> 00:03:08,810
+A talk has three parts: the purpose, the background, and why you chose the person.
 
 51
-00:03:02,470 --> 00:03:05,780
-By this time, she was famous in Kenya.
+00:03:08,860 --> 00:03:15,900
+Since then is followed by the present perfect, because it means from that time up to now.
 
 52
-00:03:05,830 --> 00:03:08,530
-Now think about How to build a talk.
+00:03:15,950 --> 00:03:17,680
+Here is a timeline.
 
 53
-00:03:08,580 --> 00:03:12,000
-Pause the video and choose.
+00:03:17,730 --> 00:03:21,590
+In 1990, she planted her first tree.
 
 54
-00:03:12,050 --> 00:03:12,460
-Three!
+00:03:21,640 --> 00:03:24,870
+Since then means from 1990 up to now.
 
 55
-00:03:12,510 --> 00:03:15,880
-The best talks have three clear parts.
+00:03:24,920 --> 00:03:28,420
+That's why we say she has planted.
 
 56
-00:03:15,930 --> 00:03:16,970
-Let's remember.
+00:03:28,470 --> 00:03:31,470
+Pause the video and answer.
 
 57
-00:03:17,020 --> 00:03:29,010
-Tell your audience where you are in your talk: start with Today, I'm going to talk about, move on with By this time and Since then, and finish with To sum up.
+00:03:31,520 --> 00:03:34,680
+The answer is: where you are in your talk.
 
 58
-00:03:29,060 --> 00:03:33,390
-For example: Today, I'm going to talk about a hero.
+00:03:34,730 --> 00:03:37,060
+They guide the audience.
 
 59
-00:03:33,440 --> 00:03:39,910
+00:03:37,110 --> 00:03:41,960
+Start with Today, I'm going to talk about, and the person.
+
+60
+00:03:42,010 --> 00:03:46,280
+Catch attention with a question or a surprising fact.
+
+61
+00:03:46,330 --> 00:03:51,890
+In the middle, put events in order with first, then, and by this time.
+
+62
+00:03:51,940 --> 00:03:57,440
+Since then, plus the present perfect, brings the story up to now.
+
+63
+00:03:57,490 --> 00:04:01,830
+At the end, say To sum up, then thank your audience.
+
+64
+00:04:01,880 --> 00:04:05,360
+Pause the video and answer.
+
+65
+00:04:05,410 --> 00:04:08,720
+The answer is: Today, I'm going to talk about ….
+
+66
+00:04:08,770 --> 00:04:11,580
+It gives the purpose of the talk.
+
+67
+00:04:11,630 --> 00:04:12,350
+Example 1.
+
+68
+00:04:12,400 --> 00:04:15,350
+Blank, I'm going to talk about my hero.
+
+69
+00:04:15,400 --> 00:04:20,820
+Think first.
+
+70
+00:04:20,870 --> 00:04:23,820
+Today, I'm going to talk about my hero.
+
+71
+00:04:23,870 --> 00:04:27,760
+Today starts the talk and gives its purpose.
+
+72
+00:04:27,810 --> 00:04:28,660
+Example 2.
+
+73
+00:04:28,710 --> 00:04:31,090
+In 1990 she planted a tree.
+
+74
+00:04:31,140 --> 00:04:34,240
+Since then, she blank ten thousand.
+
+75
+00:04:34,290 --> 00:04:35,230
+Use: plant.
+
+76
+00:04:35,280 --> 00:04:40,860
+Think first.
+
+77
+00:04:40,910 --> 00:04:43,060
+In 1990 she planted a tree.
+
+78
+00:04:43,110 --> 00:04:46,390
+Since then, she has planted ten thousand.
+
+79
+00:04:46,440 --> 00:04:52,400
+Since then means up to now, so we use has plus the past participle.
+
+80
+00:04:52,450 --> 00:04:59,810
+She planted ten thousand would mean the planting is finished, but she is still planting.
+
+81
+00:04:59,860 --> 00:05:00,590
+Example 3.
+
+82
+00:05:00,640 --> 00:05:03,230
+To blank up, I admire her courage.
+
+83
+00:05:03,280 --> 00:05:08,720
+Think first.
+
+84
+00:05:08,770 --> 00:05:11,140
+To sum up, I admire her courage.
+
+85
+00:05:11,190 --> 00:05:13,810
+To sum up finishes the talk.
+
+86
+00:05:13,860 --> 00:05:14,600
+Example 4.
+
+87
+00:05:14,650 --> 00:05:17,830
+Blank this time, the river was drying up.
+
+88
+00:05:17,880 --> 00:05:23,330
+Think first.
+
+89
+00:05:23,380 --> 00:05:26,030
+By this time, the river was drying up.
+
+90
+00:05:26,080 --> 00:05:31,060
+By this time tells us what was true at that point in the story.
+
+91
+00:05:31,110 --> 00:05:34,590
+Pause the video and answer.
+
+92
+00:05:34,640 --> 00:05:36,680
+The answer is: Since then.
+
+93
+00:05:36,730 --> 00:05:39,800
+Since then plus present perfect.
+
+94
+00:05:39,850 --> 00:05:40,640
+Example 5.
+
+95
+00:05:40,690 --> 00:05:42,310
+Thank you for blank.
+
+96
+00:05:42,360 --> 00:05:47,870
+Think first.
+
+97
+00:05:47,920 --> 00:05:49,670
+Thank you for listening.
+
+98
+00:05:49,720 --> 00:05:53,080
+We thank the audience at the very end.
+
+99
+00:05:53,130 --> 00:05:53,870
+Example 6.
+
+100
+00:05:53,920 --> 00:05:58,730
+Did you blank that one tree can give shade to a whole family?
+
+101
+00:05:58,780 --> 00:06:04,230
+Think first.
+
+102
+00:06:04,280 --> 00:06:08,350
+Did you know that one tree can give shade to a whole family?
+
+103
+00:06:08,400 --> 00:06:13,630
+Did you know catches the audience's attention with a surprising fact.
+
+104
+00:06:13,680 --> 00:06:14,420
+Example 7.
+
+105
+00:06:14,470 --> 00:06:17,660
+First, she asked her neighbours for help.
+
+106
+00:06:17,710 --> 00:06:19,950
+Blank, they planted together.
+
+107
+00:06:20,000 --> 00:06:25,440
+Think first.
+
+108
+00:06:25,490 --> 00:06:28,420
+First, she asked her neighbours for help.
+
+109
+00:06:28,470 --> 00:06:30,440
+Then, they planted together.
+
+110
+00:06:30,490 --> 00:06:33,100
+Then moves to the next event.
+
+111
+00:06:33,150 --> 00:06:33,910
+Example 8.
+
+112
+00:06:33,960 --> 00:06:37,340
+Since then, the village blank clean water.
+
+113
+00:06:37,390 --> 00:06:38,160
+Use: have.
+
+114
+00:06:38,210 --> 00:06:43,690
+Think first.
+
+115
+00:06:43,740 --> 00:06:47,140
+Since then, the village has had clean water.
+
+116
+00:06:47,190 --> 00:06:51,220
+Since then plus the present perfect: has had.
+
+117
+00:06:51,270 --> 00:06:54,740
+Pause the video and answer.
+
+118
+00:06:54,790 --> 00:06:56,630
+The answer is: To sum up.
+
+119
+00:06:56,680 --> 00:07:00,280
+It tells the audience the talk is ending.
+
+120
+00:07:00,330 --> 00:07:02,430
+Look at these two sentences.
+
+121
+00:07:02,480 --> 00:07:05,440
+Since then, she has planted many trees.
+
+122
+00:07:05,490 --> 00:07:08,530
+And: Then she planted many trees.
+
+123
+00:07:08,580 --> 00:07:10,370
+What does since then add?
+
+124
+00:07:10,420 --> 00:07:19,780
+Pause and explain it in your own words.
+
+125
+00:07:19,830 --> 00:07:24,410
+Since then brings the story up to now, so it uses has planted.
+
+126
+00:07:24,460 --> 00:07:27,500
+Then only means next, in the past.
+
+127
+00:07:27,550 --> 00:07:29,530
+Look at these two sentences.
+
+128
+00:07:29,580 --> 00:07:32,870
+Today, I'm going to talk about my grandmother.
+
+129
+00:07:32,920 --> 00:07:36,320
+And: To sum up, I admire my grandmother.
+
+130
+00:07:36,370 --> 00:07:39,150
+Where does each sentence go in a talk?
+
+131
+00:07:39,200 --> 00:07:48,600
+Pause and explain it in your own words.
+
+132
+00:07:48,650 --> 00:07:52,680
+Sentence A is the first sentence: it gives the purpose.
+
+133
+00:07:52,730 --> 00:07:56,800
+Sentence B is near the end: it sums up the talk.
+
+134
+00:07:56,850 --> 00:08:00,590
+A student wrote: Since then, she plants many trees.
+
+135
+00:08:00,640 --> 00:08:11,150
+Pause the video and fix it.
+
+136
+00:08:11,200 --> 00:08:14,860
+Since then means from that time up to now.
+
+137
+00:08:14,910 --> 00:08:19,260
+From the past up to now needs the present perfect.
+
+138
+00:08:19,310 --> 00:08:22,950
+She takes has, and plant becomes planted.
+
+139
+00:08:23,000 --> 00:08:28,700
+So the correct sentence is: Since then, she has planted many trees.
+
+140
+00:08:28,750 --> 00:08:32,060
+Pause the video and answer.
+
+141
+00:08:32,110 --> 00:08:36,050
+The answer is: Since then, she has helped many girls.
+
+142
+00:08:36,100 --> 00:08:39,690
+Since then plus has plus past participle.
+
+143
+00:08:39,740 --> 00:08:44,320
+Today, I'm going to talk about my grandfather, a fisherman.
+
+144
+00:08:44,370 --> 00:08:47,140
+He started fishing when he was twelve.
+
+145
+00:08:47,190 --> 00:08:50,510
+By this time, his family needed money.
+
+146
+00:08:50,560 --> 00:08:54,450
+Since then, he has taught me to love the sea.
+
+147
+00:08:54,500 --> 00:08:57,910
+To sum up, I admire him because he works hard.
+
+148
+00:08:57,960 --> 00:09:00,260
+Thank you for listening.
+
+149
+00:09:00,310 --> 00:09:02,940
+Let's look back at today's lesson.
+
+150
+00:09:02,990 --> 00:09:06,280
+You can now plan a talk in three parts.
+
+151
+00:09:06,330 --> 00:09:09,940
+You can now guide your audience with sequencing phrases.
+
+152
+00:09:09,990 --> 00:09:14,220
+You can now use since then with the present perfect.
+
+153
+00:09:14,270 --> 00:09:21,370
+A good talk has three parts: the purpose, the background, and why you chose the person.
+
+154
+00:09:21,420 --> 00:09:24,240
+Sequencing phrases guide the audience.
+
+155
+00:09:24,290 --> 00:09:27,580
+Since then takes the present perfect.
+
+156
+00:09:27,630 --> 00:09:31,140
+Finish with To sum up, and thank your audience.
+
+157
+00:09:31,190 --> 00:09:33,130
+Now go to Practice.
+
+158
+00:09:33,180 --> 00:09:39,630
 Well done, shining star! Now practise lesson 1.3 on Camday.
