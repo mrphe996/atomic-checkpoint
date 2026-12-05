@@ -1,0 +1,211 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 9 Science.
+
+3
+00:00:02,660 --> 00:00:04,730
+Lesson 7.2: How are salts prepared?
+
+4
+00:00:04,780 --> 00:00:10,970
+In this lesson, you will learn to write word equations for acids with metal carbonates and with metals.
+
+5
+00:00:11,020 --> 00:00:21,240
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,290 --> 00:00:25,270
+Magnesium ribbon is added to dilute hydrochloric acid in one tube,
+
+7
+00:00:25,320 --> 00:00:28,930
+and marble chips, calcium carbonate, to the acid in another.
+
+8
+00:00:28,980 --> 00:00:32,290
+Both fizz. Predict: is the same gas made in both tubes?
+
+9
+00:00:32,340 --> 00:00:33,980
+Pause and decide.
+
+10
+00:00:34,030 --> 00:00:37,240
+Watch. A lit splint held at the mouth of
+
+11
+00:00:37,290 --> 00:00:40,860
+the magnesium tube goes out with a squeaky pop.
+
+12
+00:00:40,910 --> 00:00:47,140
+The gas from the marble chips is bubbled through limewater, which turns milky.
+
+13
+00:00:47,190 --> 00:00:49,160
+Explain what you saw.
+
+14
+00:00:49,210 --> 00:00:50,630
+The gases are different.
+
+15
+00:00:50,680 --> 00:00:53,270
+Acid plus metal gives a salt plus hydrogen,
+
+16
+00:00:53,320 --> 00:00:55,170
+which burns with a squeaky pop.
+
+17
+00:00:55,220 --> 00:00:59,290
+Acid plus a metal carbonate gives a salt, water and carbon dioxide,
+
+18
+00:00:59,340 --> 00:01:01,010
+which turns limewater milky.
+
+19
+00:01:01,060 --> 00:01:04,930
+Both tubes make a salt: magnesium chloride and calcium chloride.
+
+20
+00:01:04,980 --> 00:01:07,980
+Pause and explain it in your own words.
+
+21
+00:01:08,030 --> 00:01:11,330
+Salts can also be made from metal carbonates.
+
+22
+00:01:11,380 --> 00:01:15,670
+Drop a seashell, made of calcium carbonate, into vinegar and it fizzes.
+
+23
+00:01:15,720 --> 00:01:19,520
+Acid plus metal carbonate gives salt, carbon dioxide and water.
+
+24
+00:01:19,570 --> 00:01:23,540
+Sulfuric acid and copper carbonate make copper sulfate.
+
+25
+00:01:23,590 --> 00:01:26,790
+Acid plus metal gives salt plus hydrogen:
+
+26
+00:01:26,840 --> 00:01:29,610
+hydrochloric acid and zinc make zinc chloride.
+
+27
+00:01:29,660 --> 00:01:34,280
+We use magnesium, iron or zinc, because copper, silver and gold don't react,
+
+28
+00:01:34,330 --> 00:01:37,450
+and sodium and potassium are too violent.
+
+29
+00:01:37,500 --> 00:01:41,730
+To prepare copper sulfate, warm dilute sulfuric acid gently,
+
+30
+00:01:41,780 --> 00:01:45,100
+then add copper carbonate a little at a time, stirring,
+
+31
+00:01:45,150 --> 00:01:47,870
+until some is left over and no longer reacts.
+
+32
+00:01:47,920 --> 00:01:51,530
+Adding excess makes sure all the acid is used up.
+
+33
+00:01:51,580 --> 00:01:55,970
+Filter the mixture to remove the unreacted copper carbonate.
+
+34
+00:01:56,020 --> 00:01:57,570
+Collect the blue filtrate,
+
+35
+00:01:57,620 --> 00:02:01,940
+then heat it gently in an evaporating dish to remove most of the water,
+
+36
+00:02:01,990 --> 00:02:04,310
+making a saturated solution.
+
+37
+00:02:04,360 --> 00:02:09,710
+Leave the saturated solution to cool, and blue copper sulfate crystals form.
+
+38
+00:02:09,760 --> 00:02:12,220
+Filter them and dry them on filter paper.
+
+39
+00:02:12,270 --> 00:02:17,050
+The same method makes zinc chloride from zinc and hydrochloric acid.
+
+40
+00:02:17,100 --> 00:02:19,470
+Now it is your turn to shine!
+
+41
+00:02:19,520 --> 00:02:24,080
+Pause the video after each question and try to answer it first.
+
+42
+00:02:24,130 --> 00:02:27,700
+Question 1: Complete: acid + base gives...
+
+43
+00:02:27,750 --> 00:02:29,640
+Pause the video now.
+
+44
+00:02:29,690 --> 00:02:32,650
+Answer: Salt and water.
+
+45
+00:02:32,700 --> 00:02:38,260
+Question 2: Which gas is given off when an acid reacts with a metal carbonate?
+
+46
+00:02:38,310 --> 00:02:40,180
+Pause the video now.
+
+47
+00:02:40,230 --> 00:02:43,190
+Answer: Carbon dioxide.
+
+48
+00:02:43,240 --> 00:02:47,960
+Question 3: Name the salt made from sulfuric acid and magnesium.
+
+49
+00:02:48,010 --> 00:02:49,870
+Pause the video now.
+
+50
+00:02:49,920 --> 00:02:53,060
+Answer: Magnesium sulfate.
+
+51
+00:02:53,110 --> 00:02:58,010
+Question 4: Why is excess metal carbonate added when making a salt?
+
+52
+00:02:58,060 --> 00:02:59,930
+Pause the video now.
+
+53
+00:02:59,980 --> 00:03:03,807
+Answer: To make sure all the acid reacts.

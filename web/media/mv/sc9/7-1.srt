@@ -1,0 +1,167 @@
+1
+00:00:00,600 --> 00:00:01,620
+Welcome to Camday.
+
+2
+00:00:01,670 --> 00:00:02,580
+Stage 9 Science.
+
+3
+00:00:02,630 --> 00:00:04,190
+Lesson 7.1: What are salts?
+
+4
+00:00:04,240 --> 00:00:14,140
+In this lesson, you will learn to describe a salt as an ionic compound in which the hydrogen of an acid is replaced by a metal or ammonium ion, and give uses of salts.
+
+5
+00:00:14,190 --> 00:00:24,260
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,310 --> 00:00:27,260
+Welcome to Unit 7: Salts.
+
+7
+00:00:27,310 --> 00:00:31,000
+Salt flavours our food, keeps our bodies working,
+
+8
+00:00:31,050 --> 00:00:34,060
+preserves food and even melts ice on winter roads.
+
+9
+00:00:34,110 --> 00:00:39,400
+It's made by mining, pumping water into underground salt beds, or evaporating seawater.
+
+10
+00:00:39,450 --> 00:00:42,580
+But table salt is just one of many salts!
+
+11
+00:00:42,630 --> 00:00:46,020
+Table salt, sodium chloride, is just one salt.
+
+12
+00:00:46,070 --> 00:00:48,500
+Ammonium nitrate is used in fertilisers,
+
+13
+00:00:48,550 --> 00:00:51,590
+calcium sulfate in plaster casts for broken bones,
+
+14
+00:00:51,640 --> 00:00:55,040
+and sodium hydrogen carbonate is baking soda.
+
+15
+00:00:55,090 --> 00:00:57,500
+A salt is an ionic compound.
+
+16
+00:00:57,550 --> 00:01:02,120
+Sodium chloride is made of positive sodium ions and negative chloride ions.
+
+17
+00:01:02,170 --> 00:01:04,220
+Every acid contains hydrogen ions,
+
+18
+00:01:04,270 --> 00:01:06,740
+and a salt forms when those hydrogen ions
+
+19
+00:01:06,790 --> 00:01:10,120
+are replaced by metal ions or ammonium ions.
+
+20
+00:01:10,170 --> 00:01:14,480
+A common way to make a salt is to react an acid with a base:
+
+21
+00:01:14,530 --> 00:01:17,470
+acid plus base gives salt plus water.
+
+22
+00:01:17,520 --> 00:01:21,630
+Common acids are hydrochloric, sulfuric and nitric acid.
+
+23
+00:01:21,680 --> 00:01:24,320
+Bases are metal oxides and metal hydroxides.
+
+24
+00:01:24,370 --> 00:01:29,160
+Bases that dissolve in water are called alkalis, like sodium hydroxide; others,
+
+25
+00:01:29,210 --> 00:01:33,490
+like copper oxide, are insoluble but still react with acids.
+
+26
+00:01:33,540 --> 00:01:38,990
+Hydrochloric acid plus potassium hydroxide gives potassium chloride and water.
+
+27
+00:01:39,040 --> 00:01:42,290
+The metal comes from the base, the rest from the acid:
+
+28
+00:01:42,340 --> 00:01:47,970
+hydrochloric acid makes chlorides, sulfuric makes sulfates, nitric makes nitrates.
+
+29
+00:01:48,020 --> 00:01:54,650
+Hydrochloric acid is neutralised exactly with sodium hydroxide solution: the indicator shows green,
+
+30
+00:01:54,700 --> 00:01:58,580
+pH 7. The solution is then heated gently in an evaporating dish.
+
+31
+00:01:58,630 --> 00:02:00,970
+Predict: what will be left in the dish?
+
+32
+00:02:01,020 --> 00:02:02,690
+Pause and decide.
+
+33
+00:02:02,740 --> 00:02:07,600
+Watch. As the solution is heated, the water evaporates.
+
+34
+00:02:07,650 --> 00:02:10,990
+Small white crystals are left in the dish.
+
+35
+00:02:11,040 --> 00:02:13,990
+They are sodium chloride: table salt.
+
+36
+00:02:14,040 --> 00:02:16,020
+Explain what you saw.
+
+37
+00:02:16,070 --> 00:02:19,510
+The acid and the alkali reacted to make a salt and water:
+
+38
+00:02:19,560 --> 00:02:23,990
+hydrochloric acid plus sodium hydroxide gives sodium chloride plus water.
+
+39
+00:02:24,040 --> 00:02:27,120
+The water evaporated, leaving the salt as crystals.
+
+40
+00:02:27,170 --> 00:02:29,080
+The sodium came from the alkali,
+
+41
+00:02:29,130 --> 00:02:32,080
+and the chloride came from the hydrochloric acid.
+
+42
+00:02:32,130 --> 00:02:34,952
+Pause and explain it in your own words.
