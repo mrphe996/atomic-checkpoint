@@ -356006,7 +356006,7 @@
    "up": true
   },
   "9.1": {
-   "src": "media/mv/sc9/9-1.mp4?v=7629600",
+   "src": "media/mv/sc9/9-1.mp4?v=7610838",
    "poster": "media/mv/sc9/9-1_poster.jpg",
    "srt": "media/mv/sc9/9-1.srt",
    "dur": 250.36,
@@ -356669,7 +356669,324 @@
     "s9u09v2k6": 178.65,
     "s9u09v2k7": 178.65
    },
-   "up": false
+   "up": true
+  },
+  "9.3": {
+   "src": "media/mv/sc9/9-3.mp4?v=6721652",
+   "poster": "media/mv/sc9/9-3_poster.jpg",
+   "srt": "media/mv/sc9/9-3.srt",
+   "dur": 217.08,
+   "captions": [
+    [
+     6.98,
+     "A fresh egg sinks to the bottom of a glass of tap water."
+    ],
+    [
+     10.8,
+     "Could stirring something into the water change what the egg does?"
+    ],
+    [
+     15.77,
+     "The egg stays the same."
+    ],
+    [
+     17.32,
+     "By the end of this lesson, you will explain it, and predict what floats and what sinks."
+    ],
+    [
+     24.69,
+     "An object floats if it is less dense than the liquid around it."
+    ],
+    [
+     28.93,
+     "It sinks if it is denser."
+    ],
+    [
+     30.61,
+     "A fresh egg is a little denser than tap water, which is 1 gram per cubic centimetre, so it sinks."
+    ],
+    [
+     37.69,
+     "Your turn."
+    ],
+    [
+     38.4,
+     "Complete the rule."
+    ],
+    [
+     39.67,
+     "Pause the video and type the missing words."
+    ],
+    [
+     44.12,
+     "Now we dissolve a lot of salt in the second glass and gently put in an identical egg."
+    ],
+    [
+     50.31,
+     "Predict."
+    ],
+    [
+     50.85,
+     "Will the egg float or sink in the very salty water?"
+    ],
+    [
+     54.35,
+     "Pause the video and choose."
+    ],
+    [
+     57.59,
+     "Watch."
+    ],
+    [
+     58.01,
+     "It floats."
+    ],
+    [
+     58.7,
+     "Dissolving salt adds mass to the water without adding much volume, so the salty water becomes denser than the egg."
+    ],
+    [
+     67.11,
+     "The forces explain it too."
+    ],
+    [
+     68.9,
+     "Water pushes up on anything in it with a force called upthrust."
+    ],
+    [
+     73.24,
+     "Weight pulls down."
+    ],
+    [
+     75.03,
+     "An object floats when the upthrust balances its weight before it is completely under water."
+    ],
+    [
+     81.31,
+     "That happens when the object is less dense than the water."
+    ],
+    [
+     85.87,
+     "Your turn."
+    ],
+    [
+     86.57,
+     "Use the rule."
+    ],
+    [
+     87.47,
+     "Pause the video and type the answer."
+    ],
+    [
+     91.38,
+     "Pour honey, water and oil into a jar and they settle in layers, in order of density."
+    ],
+    [
+     96.95,
+     "Honey, the densest, sinks to the bottom."
+    ],
+    [
+     99.61,
+     "Then water."
+    ],
+    [
+     100.34,
+     "Oil, the least dense, floats on top."
+    ],
+    [
+     103.28,
+     "Here is my thinking for a grape with a density of 1.1."
+    ],
+    [
+     106.96,
+     "It is denser than oil and water, so it sinks through them."
+    ],
+    [
+     110.92,
+     "But it is less dense than honey, so it rests on top of the honey layer."
+    ],
+    [
+     116.31,
+     "Your turn."
+    ],
+    [
+     116.99,
+     "Match each object to where it ends up in the jar."
+    ],
+    [
+     120.35,
+     "Pause the video and match them."
+    ],
+    [
+     123.87,
+     "Steel has a density of 7.9 grams per cubic centimetre."
+    ],
+    [
+     127.73,
+     "A solid steel block sinks at once."
+    ],
+    [
+     130.16,
+     "Yet huge ships made of steel float."
+    ],
+    [
+     133.21,
+     "Predict."
+    ],
+    [
+     133.78,
+     "Which explanation is correct?"
+    ],
+    [
+     135.83,
+     "Pause the video and choose."
+    ],
+    [
+     139.15,
+     "A ship is hollow."
+    ],
+    [
+     140.3,
+     "Its volume is mostly air."
+    ],
+    [
+     141.99,
+     "The total mass divided by the total volume, its average density, is less than water's."
+    ],
+    [
+     147.8,
+     "So the ship floats, until water floods in."
+    ],
+    [
+     151.19,
+     "A student says heavy things sink and light things float."
+    ],
+    [
+     154.98,
+     "But a huge log floats, while a tiny metal pin sinks."
+    ],
+    [
+     158.5,
+     "Mass alone does not decide it: density does."
+    ],
+    [
+     162.03,
+     "Your turn."
+    ],
+    [
+     162.73,
+     "Calculate, then decide."
+    ],
+    [
+     164.35,
+     "Pause the video and type the density."
+    ],
+    [
+     168.36,
+     "Go back to the start."
+    ],
+    [
+     169.79,
+     "Explain to yourself why the egg sank in tap water but floated in salty water."
+    ],
+    [
+     175.06,
+     "Then listen."
+    ],
+    [
+     180.43,
+     "The egg is a little denser than tap water, so it sinks."
+    ],
+    [
+     184.08,
+     "Salt makes the water denser than the egg, so the upthrust balances the egg's weight sooner, and it floats."
+    ],
+    [
+     191.68,
+     "Remember."
+    ],
+    [
+     192.3,
+     "An object floats if it is less dense than the liquid, and sinks if it is denser."
+    ],
+    [
+     197.83,
+     "Liquids settle in layers by density."
+    ],
+    [
+     200.32,
+     "Hollow objects float if their average density is low enough."
+    ],
+    [
+     205.02,
+     "Your turn."
+    ],
+    [
+     205.71,
+     "Match each force idea to its meaning."
+    ],
+    [
+     208.29,
+     "Pause the video and match them."
+    ],
+    [
+     211.85,
+     "Great work! Now practise lesson 9.3 on Camday."
+    ]
+   ],
+   "times": {
+    "s9u09v3k1": 43.07,
+    "s9u09v3k2": 56.54,
+    "s9u09v3k3": 90.33,
+    "s9u09v3k4": 122.82,
+    "s9u09v3k5": 138.1,
+    "s9u09v3k6": 167.31,
+    "s9u09v3k7": 210.8
+   },
+   "chapters": [
+    [
+     6.73,
+     "The floating egg"
+    ],
+    [
+     24.44,
+     "The rule for floating"
+    ],
+    [
+     43.87,
+     "Predict, watch, explain: the salty water"
+    ],
+    [
+     66.86,
+     "Upthrust"
+    ],
+    [
+     91.13,
+     "Layers of liquids"
+    ],
+    [
+     123.62,
+     "New situation: a steel ship"
+    ],
+    [
+     150.94,
+     "Common mistake: 'heavy things sink'"
+    ],
+    [
+     168.1,
+     "Back to the egg"
+    ]
+   ],
+   "rev": {
+    "s9u09v3k1": 24.44,
+    "s9u09v3k2": 43.87,
+    "s9u09v3k3": 66.86,
+    "s9u09v3k4": 91.13,
+    "s9u09v3k5": 123.62,
+    "s9u09v3k6": 150.94,
+    "s9u09v3k7": 168.1
+   },
+   "up": true
   }
  },
  "sc7": {
@@ -359122,6 +359439,1270 @@
     "s7u06v6k7": 206.9
    },
    "up": true
+  },
+  "7.1": {
+   "src": "media/mv/sc7/7-1.mp4?v=7946890",
+   "poster": "media/mv/sc7/7-1_poster.jpg",
+   "srt": "media/mv/sc7/7-1.srt",
+   "dur": 239.36,
+   "captions": [
+    [
+     6.65,
+     "Why are bicycle frames made of metal, not glass?"
+    ],
+    [
+     9.86,
+     "Why do cooking pans have metal bases, but plastic handles?"
+    ],
+    [
+     14.29,
+     "Every choice depends on the properties of the material."
+    ],
+    [
+     18.11,
+     "By the end of this lesson, you will choose materials like an engineer."
+    ],
+    [
+     24.52,
+     "A property is the way a material looks or behaves."
+    ],
+    [
+     28.03,
+     "Physical properties can be observed or measured without changing the substance: strength, hardness, melting point, conductivity, density."
+    ],
+    [
+     38.18,
+     "Chemical properties are only seen when the substance reacts and becomes something new, like burning or rusting."
+    ],
+    [
+     45.97,
+     "That is the next lesson."
+    ],
+    [
+     48.21,
+     "Your turn."
+    ],
+    [
+     48.92,
+     "Complete the sentence about physical properties."
+    ],
+    [
+     52.35,
+     "Pause the video and type the missing words."
+    ],
+    [
+     56.81,
+     "Strength is how well a material stands up to a force without breaking."
+    ],
+    [
+     61.51,
+     "Drop a glass cup and a steel cup: the glass breaks, so steel is stronger."
+    ],
+    [
+     66.95,
+     "Hardness is how well a material resists being scratched."
+    ],
+    [
+     70.98,
+     "The Mohs scale ranks minerals from 1, talc, the softest, to 10, diamond, the hardest."
+    ],
+    [
+     77.09,
+     "A harder material scratches a softer one."
+    ],
+    [
+     80.59,
+     "Your turn."
+    ],
+    [
+     81.28,
+     "Use the Mohs scale."
+    ],
+    [
+     82.59,
+     "Pause the video and type the answer."
+    ],
+    [
+     86.47,
+     "Here is a copper coin, Mohs number about 3, and a piece of window glass, about 5.5."
+    ],
+    [
+     92.37,
+     "We try to scratch each with the other."
+    ],
+    [
+     95.63,
+     "Predict."
+    ],
+    [
+     96.2,
+     "Which one gets scratched?"
+    ],
+    [
+     97.98,
+     "Pause the video and choose."
+    ],
+    [
+     101.31,
+     "The coin gets scratched."
+    ],
+    [
+     102.97,
+     "Glass is harder, so it scratches the softer coin."
+    ],
+    [
+     106.37,
+     "The coin cannot scratch the glass."
+    ],
+    [
+     109.28,
+     "Ductile materials can be pulled into wires, like copper."
+    ],
+    [
+     113.22,
+     "Malleable materials can be hammered into shapes, like gold leaf."
+    ],
+    [
+     117.71,
+     "Brittle materials shatter instead, like glass."
+    ],
+    [
+     121.49,
+     "Conductors let heat or electricity pass through easily, like metals."
+    ],
+    [
+     126.14,
+     "Insulators do not, like plastic and wood."
+    ],
+    [
+     128.94,
+     "That is why a pan has a metal base and a plastic handle."
+    ],
+    [
+     133.31,
+     "Your turn."
+    ],
+    [
+     134.01,
+     "Match each property to its meaning."
+    ],
+    [
+     136.47,
+     "Pause the video and match them."
+    ],
+    [
+     140.04,
+     "An engineer needs a material for electric cables."
+    ],
+    [
+     143.43,
+     "It must conduct electricity well and bend into long thin wires."
+    ],
+    [
+     147.79,
+     "The choices are copper, glass, rubber and wood."
+    ],
+    [
+     151.59,
+     "Predict."
+    ],
+    [
+     152.15,
+     "Which material is best for the wire?"
+    ],
+    [
+     154.65,
+     "Pause the video and choose."
+    ],
+    [
+     157.92,
+     "Copper."
+    ],
+    [
+     158.39,
+     "It is a good conductor of electricity, and it is ductile, so it can be drawn into thin wires."
+    ],
+    [
+     164.56,
+     "The plastic or rubber coat around it is an insulator, which keeps people safe."
+    ],
+    [
+     170.29,
+     "Many students think hard means strong."
+    ],
+    [
+     172.94,
+     "But glass is hard: it is difficult to scratch."
+    ],
+    [
+     176.14,
+     "Yet it is not strong: it shatters when dropped."
+    ],
+    [
+     179.4,
+     "Hardness and strength are different properties."
+    ],
+    [
+     183.22,
+     "Your turn."
+    ],
+    [
+     183.91,
+     "Complete the sentences."
+    ],
+    [
+     185.48,
+     "Pause the video and type the missing words."
+    ],
+    [
+     189.81,
+     "Go back to the start."
+    ],
+    [
+     191.24,
+     "Explain to yourself why a bicycle frame is metal and a pan handle is plastic."
+    ],
+    [
+     196.48,
+     "Then listen."
+    ],
+    [
+     201.84,
+     "Metal is strong, so the frame does not break, while glass would shatter."
+    ],
+    [
+     206.66,
+     "The pan base is metal, a good conductor, to let heat through."
+    ],
+    [
+     210.74,
+     "The handle is plastic, an insulator, so it stays cool."
+    ],
+    [
+     214.9,
+     "Remember."
+    ],
+    [
+     215.55,
+     "Physical properties include strength, hardness, ductility, malleability, conductivity and melting point."
+    ],
+    [
+     222.99,
+     "We choose each material for its properties."
+    ],
+    [
+     226.62,
+     "Your turn."
+    ],
+    [
+     227.31,
+     "Match each object to the property it needs most."
+    ],
+    [
+     230.62,
+     "Pause the video and match them."
+    ],
+    [
+     234.16,
+     "Great work! Now practise lesson 7.1 on Camday."
+    ]
+   ],
+   "times": {
+    "s7u07v1k1": 55.76,
+    "s7u07v1k2": 85.42,
+    "s7u07v1k3": 100.26,
+    "s7u07v1k4": 138.99,
+    "s7u07v1k5": 156.87,
+    "s7u07v1k6": 188.76,
+    "s7u07v1k7": 233.11
+   },
+   "chapters": [
+    [
+     6.4,
+     "The right material for the job"
+    ],
+    [
+     24.27,
+     "Physical and chemical properties"
+    ],
+    [
+     56.56,
+     "Strength and hardness"
+    ],
+    [
+     86.22,
+     "Predict, watch, explain: the scratch test"
+    ],
+    [
+     109.03,
+     "More physical properties"
+    ],
+    [
+     139.79,
+     "New situation: choose a material"
+    ],
+    [
+     170.04,
+     "Common mistake: hard means strong?"
+    ],
+    [
+     189.56,
+     "Back to the bicycle and the pan"
+    ]
+   ],
+   "rev": {
+    "s7u07v1k1": 24.27,
+    "s7u07v1k2": 56.56,
+    "s7u07v1k3": 86.22,
+    "s7u07v1k4": 109.03,
+    "s7u07v1k5": 139.79,
+    "s7u07v1k6": 170.04,
+    "s7u07v1k7": 189.56
+   },
+   "up": true
+  },
+  "7.2": {
+   "src": "media/mv/sc7/7-2.mp4?v=7395088",
+   "poster": "media/mv/sc7/7-2_poster.jpg",
+   "srt": "media/mv/sc7/7-2.srt",
+   "dur": 234.08,
+   "captions": [
+    [
+     6.64,
+     "A shiny new bicycle is left outside in the rain all winter."
+    ],
+    [
+     10.65,
+     "By spring, it has orange-brown patches that flake off."
+    ],
+    [
+     14.87,
+     "What has happened to the metal?"
+    ],
+    [
+     16.92,
+     "Is it a physical change or a chemical change?"
+    ],
+    [
+     19.89,
+     "By the end of this lesson you will know, and know how to stop it."
+    ],
+    [
+     25.74,
+     "A chemical property describes how a substance reacts to form new substances."
+    ],
+    [
+     31.03,
+     "Reactivity is how easily it reacts."
+    ],
+    [
+     34.01,
+     "Potassium and sodium are very reactive: they fizz violently in water."
+    ],
+    [
+     38.73,
+     "Iron is fairly reactive: it slowly rusts."
+    ],
+    [
+     41.54,
+     "Gold and platinum are very unreactive, or inert: they stay shiny for thousands of years."
+    ],
+    [
+     48.12,
+     "Your turn."
+    ],
+    [
+     48.81,
+     "Complete the sentence about reactivity."
+    ],
+    [
+     51.53,
+     "Pause the video and type the missing words."
+    ],
+    [
+     55.93,
+     "Three iron nails are left for a week."
+    ],
+    [
+     58.38,
+     "Nail A has air and water."
+    ],
+    [
+     60.03,
+     "Nail B has air, but no water: a drying powder soaks up any moisture."
+    ],
+    [
+     64.53,
+     "Nail C has water, but no air: the water was boiled to remove dissolved air, and a layer of oil stops more getting in."
+    ],
+    [
+     72.81,
+     "Predict."
+    ],
+    [
+     73.38,
+     "Which nails will rust?"
+    ],
+    [
+     74.95,
+     "Pause the video and choose."
+    ],
+    [
+     78.27,
+     "Watch."
+    ],
+    [
+     78.67,
+     "After a week, only nail A has rusted."
+    ],
+    [
+     81.17,
+     "Iron needs both oxygen from the air and water to rust."
+    ],
+    [
+     84.81,
+     "Rust is iron oxide, a new substance: a chemical change."
+    ],
+    [
+     89.06,
+     "Flammability is how easily a substance burns."
+    ],
+    [
+     92.2,
+     "Acidity tells you whether a substance is an acid."
+    ],
+    [
+     95.62,
+     "A corrosive substance attacks and destroys other materials, such as skin."
+    ],
+    [
+     100.71,
+     "A toxic substance is poisonous."
+    ],
+    [
+     103.42,
+     "These hazards are shown by warning symbols on containers, so people handle them safely."
+    ],
+    [
+     110.03,
+     "Your turn."
+    ],
+    [
+     110.73,
+     "Match each chemical property to its meaning."
+    ],
+    [
+     113.82,
+     "Pause the video and match them."
+    ],
+    [
+     117.39,
+     "A bicycle owner wants to stop her bike chain and frame from rusting."
+    ],
+    [
+     121.93,
+     "She could paint the frame, oil the chain, or store the bike in a dry shed."
+    ],
+    [
+     127.43,
+     "Predict."
+    ],
+    [
+     127.98,
+     "Why do paint and oil stop rusting?"
+    ],
+    [
+     130.36,
+     "Pause the video and choose."
+    ],
+    [
+     133.64,
+     "They form a barrier."
+    ],
+    [
+     135.01,
+     "Paint and oil keep air and water away from the iron."
+    ],
+    [
+     138.56,
+     "Without both oxygen and water, the iron cannot rust."
+    ],
+    [
+     142.12,
+     "Keeping the bike dry works for the same reason."
+    ],
+    [
+     145.88,
+     "A student says rusting is a physical change, like ice melting."
+    ],
+    [
+     150.08,
+     "But melting can be reversed, and the ice is still water."
+    ],
+    [
+     153.87,
+     "Rust is a new substance, iron oxide, with new properties: it is orange-brown and flaky, not shiny and strong."
+    ],
+    [
+     161.79,
+     "Your turn."
+    ],
+    [
+     162.48,
+     "Use the evidence."
+    ],
+    [
+     163.66,
+     "Pause the video and type the answer."
+    ],
+    [
+     167.56,
+     "Unreactive substances are useful too."
+    ],
+    [
+     170.09,
+     "Argon is an inert gas."
+    ],
+    [
+     171.6,
+     "It is used inside some lamps and when welding, to stop the hot metal reacting with oxygen in the air."
+    ],
+    [
+     179.07,
+     "Your turn."
+    ],
+    [
+     179.78,
+     "Complete the sentence."
+    ],
+    [
+     181.32,
+     "Pause the video and type the missing word."
+    ],
+    [
+     185.68,
+     "Go back to the start."
+    ],
+    [
+     187.12,
+     "Explain to yourself what happened to the bicycle, and whether it was a physical or a chemical change."
+    ],
+    [
+     194.04,
+     "Then listen."
+    ],
+    [
+     199.41,
+     "The iron reacted with oxygen and water to make rust, iron oxide."
+    ],
+    [
+     203.75,
+     "That is a new substance, so it is a chemical change."
+    ],
+    [
+     207.28,
+     "Rusting is a chemical property of iron."
+    ],
+    [
+     210.47,
+     "Remember."
+    ],
+    [
+     211.1,
+     "Chemical properties are seen when a substance reacts: reactivity, flammability, acidity, corrosiveness and toxicity."
+    ],
+    [
+     219.29,
+     "Iron needs oxygen and water to rust."
+    ],
+    [
+     222.38,
+     "Your turn."
+    ],
+    [
+     223.07,
+     "Match each nail to what happened."
+    ],
+    [
+     225.34,
+     "Pause the video and match them."
+    ],
+    [
+     228.88,
+     "Great work! Now practise lesson 7.2 on Camday."
+    ]
+   ],
+   "times": {
+    "s7u07v2k1": 54.88,
+    "s7u07v2k2": 77.22,
+    "s7u07v2k3": 116.34,
+    "s7u07v2k4": 132.59,
+    "s7u07v2k5": 166.51,
+    "s7u07v2k6": 184.63,
+    "s7u07v2k7": 227.83
+   },
+   "chapters": [
+    [
+     6.39,
+     "The orange bicycle"
+    ],
+    [
+     25.49,
+     "Reactivity"
+    ],
+    [
+     55.69,
+     "Predict, watch, explain: what makes iron rust?"
+    ],
+    [
+     88.81,
+     "More chemical properties"
+    ],
+    [
+     117.14,
+     "New situation: protecting a bicycle"
+    ],
+    [
+     145.63,
+     "Common mistake: is rusting physical?"
+    ],
+    [
+     167.31,
+     "Unreactive gases at work"
+    ],
+    [
+     185.43,
+     "Back to the orange bicycle"
+    ]
+   ],
+   "rev": {
+    "s7u07v2k1": 25.49,
+    "s7u07v2k2": 55.69,
+    "s7u07v2k3": 88.81,
+    "s7u07v2k4": 117.14,
+    "s7u07v2k5": 145.63,
+    "s7u07v2k6": 167.31,
+    "s7u07v2k7": 185.43
+   },
+   "up": true
+  },
+  "7.3": {
+   "src": "media/mv/sc7/7-3.mp4?v=7164202",
+   "poster": "media/mv/sc7/7-3_poster.jpg",
+   "srt": "media/mv/sc7/7-3.srt",
+   "dur": 213.16,
+   "captions": [
+    [
+     6.68,
+     "A pencil lead is soft and leaves a grey mark."
+    ],
+    [
+     9.69,
+     "A diamond is the hardest natural material, and it sparkles in the light."
+    ],
+    [
+     15.06,
+     "Both are made of exactly the same element: carbon."
+    ],
+    [
+     18.46,
+     "How can that be?"
+    ],
+    [
+     19.55,
+     "By the end of this lesson, you will compare metals and non-metals, and meet some surprising exceptions."
+    ],
+    [
+     28.11,
+     "About three quarters of the elements are metals."
+    ],
+    [
+     31.41,
+     "Their physical properties are very different from those of non-metals."
+    ],
+    [
+     36.76,
+     "Your turn."
+    ],
+    [
+     37.45,
+     "Match each property to metals or non-metals."
+    ],
+    [
+     40.49,
+     "Pause the video and match them."
+    ],
+    [
+     44.03,
+     "A dull, yellow solid is tested."
+    ],
+    [
+     46.13,
+     "Does it conduct electricity?"
+    ],
+    [
+     48.03,
+     "We connect it into a circuit with a bulb."
+    ],
+    [
+     51.35,
+     "Predict."
+    ],
+    [
+     51.93,
+     "Will the bulb light?"
+    ],
+    [
+     53.37,
+     "Pause the video and choose."
+    ],
+    [
+     56.71,
+     "The bulb stays off."
+    ],
+    [
+     57.98,
+     "The solid is an insulator."
+    ],
+    [
+     59.72,
+     "Dull, and not conducting: it is a non-metal."
+    ],
+    [
+     62.66,
+     "In fact it is sulfur."
+    ],
+    [
+     64.62,
+     "Carbon is a non-metal, but two of its forms break the rules."
+    ],
+    [
+     68.68,
+     "Diamond is the hardest natural material, with a very high melting point."
+    ],
+    [
+     73.55,
+     "Graphite is soft, because its layers slide off, and it conducts electricity, which is very unusual for a non-metal."
+    ],
+    [
+     81.89,
+     "Mercury is an exception among the metals: it is a liquid at room temperature."
+    ],
+    [
+     87.2,
+     "The difference between diamond and graphite is the way the carbon atoms are arranged."
+    ],
+    [
+     93.62,
+     "Your turn."
+    ],
+    [
+     94.32,
+     "Complete the sentence about graphite."
+    ],
+    [
+     96.9,
+     "Pause the video and type the missing words."
+    ],
+    [
+     101.31,
+     "Here is how I decide."
+    ],
+    [
+     102.75,
+     "An element is shiny, bends without breaking, and conducts electricity."
+    ],
+    [
+     107.57,
+     "Three metal properties, so I say: a metal."
+    ],
+    [
+     110.46,
+     "But one property alone can mislead."
+    ],
+    [
+     112.87,
+     "Graphite conducts, but it is a non-metal."
+    ],
+    [
+     115.7,
+     "So I look at several properties together."
+    ],
+    [
+     119.07,
+     "Your turn."
+    ],
+    [
+     119.77,
+     "Use the evidence."
+    ],
+    [
+     120.96,
+     "Pause the video and type the answer."
+    ],
+    [
+     124.87,
+     "A student draws a thick line with a soft pencil on paper, and connects each end of the line into a circuit with a small buzzer."
+    ],
+    [
+     133.83,
+     "Predict."
+    ],
+    [
+     134.38,
+     "Will the buzzer sound?"
+    ],
+    [
+     135.9,
+     "Pause the video and choose."
+    ],
+    [
+     139.17,
+     "Yes, quietly."
+    ],
+    [
+     140.08,
+     "Pencil lead is graphite, and graphite conducts electricity, even though carbon is a non-metal."
+    ],
+    [
+     147.18,
+     "Many non-metals are gases, like oxygen and nitrogen."
+    ],
+    [
+     150.75,
+     "But not all."
+    ],
+    [
+     151.57,
+     "Carbon and sulfur are solids, and bromine is a liquid at room temperature."
+    ],
+    [
+     157.19,
+     "Your turn."
+    ],
+    [
+     157.88,
+     "Complete the sentence."
+    ],
+    [
+     159.41,
+     "Pause the video and type the missing word."
+    ],
+    [
+     163.73,
+     "Go back to the start."
+    ],
+    [
+     165.15,
+     "Explain to yourself how a soft pencil and a hard diamond can both be carbon."
+    ],
+    [
+     170.26,
+     "Then listen."
+    ],
+    [
+     175.62,
+     "Both are pure carbon, but the atoms are arranged differently."
+    ],
+    [
+     179.73,
+     "In graphite they form layers that slide, so it is soft."
+    ],
+    [
+     183.43,
+     "In diamond, every atom is locked to its neighbours, so it is very hard."
+    ],
+    [
+     188.76,
+     "Remember."
+    ],
+    [
+     189.4,
+     "Metals are usually shiny, strong, conductors and malleable."
+    ],
+    [
+     193.58,
+     "Non-metals are usually dull, brittle insulators."
+    ],
+    [
+     196.99,
+     "Watch for exceptions: mercury, graphite and diamond."
+    ],
+    [
+     201.23,
+     "Your turn."
+    ],
+    [
+     201.92,
+     "Match each element to its exception."
+    ],
+    [
+     204.43,
+     "Pause the video and match them."
+    ],
+    [
+     207.99,
+     "Great work! Now practise lesson 7.3 on Camday."
+    ]
+   ],
+   "times": {
+    "s7u07v3k1": 42.98,
+    "s7u07v3k2": 55.66,
+    "s7u07v3k3": 100.26,
+    "s7u07v3k4": 123.82,
+    "s7u07v3k5": 138.12,
+    "s7u07v3k6": 162.68,
+    "s7u07v3k7": 206.94
+   },
+   "chapters": [
+    [
+     6.43,
+     "Both are carbon"
+    ],
+    [
+     27.86,
+     "Comparing metals and non-metals"
+    ],
+    [
+     43.78,
+     "Predict, watch, explain: testing an unknown solid"
+    ],
+    [
+     64.37,
+     "Exceptions: two forms of carbon"
+    ],
+    [
+     101.06,
+     "Use the evidence: is it a metal?"
+    ],
+    [
+     124.62,
+     "New situation: pencil circuit"
+    ],
+    [
+     146.94,
+     "Common mistake: all non-metals are gases?"
+    ],
+    [
+     163.48,
+     "Back to the pencil and the diamond"
+    ]
+   ],
+   "rev": {
+    "s7u07v3k1": 27.86,
+    "s7u07v3k2": 43.78,
+    "s7u07v3k3": 64.37,
+    "s7u07v3k4": 101.06,
+    "s7u07v3k5": 124.62,
+    "s7u07v3k6": 146.94,
+    "s7u07v3k7": 163.48
+   },
+   "up": true
+  },
+  "7.4": {
+   "src": "media/mv/sc7/7-4.mp4?v=7715736",
+   "poster": "media/mv/sc7/7-4_poster.jpg",
+   "srt": "media/mv/sc7/7-4.srt",
+   "dur": 230.4,
+   "captions": [
+    [
+     5.51,
+     "Pure gold is so soft that you can mark it with a fingernail."
+    ],
+    [
+     9.84,
+     "Most gold rings are 18 carat or 22 carat: gold mixed with a little copper or silver."
+    ],
+    [
+     16.47,
+     "Why would a jeweller mix something into such a valuable metal?"
+    ],
+    [
+     20.63,
+     "By the end of this lesson you will explain it, with a model of the atoms."
+    ],
+    [
+     27.07,
+     "In a pure metal, all the atoms are the same size, packed in neat layers."
+    ],
+    [
+     31.9,
+     "When you push hard, the layers slide over each other."
+    ],
+    [
+     35.46,
+     "That is why pure metals are malleable and ductile, but quite soft."
+    ],
+    [
+     40.44,
+     "Your turn."
+    ],
+    [
+     41.15,
+     "Complete the sentence about pure metals."
+    ],
+    [
+     43.98,
+     "Pause the video and type the missing words."
+    ],
+    [
+     48.43,
+     "An alloy is a mixture of a metal with other elements."
+    ],
+    [
+     51.88,
+     "Here, some bigger atoms of another metal sit among the rows."
+    ],
+    [
+     56.34,
+     "Predict."
+    ],
+    [
+     56.88,
+     "When we push just as hard, what will the layers do?"
+    ],
+    [
+     60.29,
+     "Pause the video and choose."
+    ],
+    [
+     63.49,
+     "Watch."
+    ],
+    [
+     63.91,
+     "The layers hardly move."
+    ],
+    [
+     65.5,
+     "The different-sized atoms make the rows uneven, so they cannot slide easily."
+    ],
+    [
+     70.76,
+     "So alloys are usually harder and stronger than the pure metal."
+    ],
+    [
+     75.61,
+     "You can model this with books."
+    ],
+    [
+     77.64,
+     "Push a stack of same-sized books and it slides easily."
+    ],
+    [
+     81.29,
+     "Put a few thick books into the stack, and it sticks."
+    ],
+    [
+     85.36,
+     "Every model has limits."
+    ],
+    [
+     86.92,
+     "Books are not atoms, and real atoms are not neat stacks: but the model shows why uneven layers resist sliding."
+    ],
+    [
+     94.93,
+     "Your turn."
+    ],
+    [
+     95.61,
+     "Match each part of the model to what it represents."
+    ],
+    [
+     99.11,
+     "Pause the video and match them."
+    ],
+    [
+     102.63,
+     "Alloys can be designed with exactly the properties we need."
+    ],
+    [
+     106.59,
+     "Bronze, copper and tin, is strong and resists corrosion: statues and ship parts."
+    ],
+    [
+     111.95,
+     "Brass, copper and zinc, is hard and does not rust: taps and musical instruments."
+    ],
+    [
+     117.86,
+     "Steel is iron with a little carbon: very strong, for buildings and cars."
+    ],
+    [
+     122.77,
+     "Stainless steel adds chromium and nickel, so it does not rust: perfect for cutlery and sinks."
+    ],
+    [
+     129.66,
+     "Your turn."
+    ],
+    [
+     130.35,
+     "Read the table."
+    ],
+    [
+     131.39,
+     "Pause the video and type the answer."
+    ],
+    [
+     135.27,
+     "A designer must choose a metal for kitchen knives and forks."
+    ],
+    [
+     139.32,
+     "They will be washed in water every day for years."
+    ],
+    [
+     143.17,
+     "Predict."
+    ],
+    [
+     143.74,
+     "Which material is best?"
+    ],
+    [
+     145.38,
+     "Pause the video and choose."
+    ],
+    [
+     148.7,
+     "Stainless steel."
+    ],
+    [
+     149.8,
+     "It is strong, and the chromium and nickel stop it rusting, even when wet every day."
+    ],
+    [
+     155.48,
+     "Pure iron would rust, and pure gold is too soft and too expensive."
+    ],
+    [
+     160.55,
+     "An alloy is not a compound."
+    ],
+    [
+     162.48,
+     "The metals are mixed, not chemically joined, and the amounts can vary: 18 carat and 22 carat gold are different mixes of the same metals."
+    ],
+    [
+     172.31,
+     "An alloy is a mixture."
+    ],
+    [
+     174.44,
+     "Your turn."
+    ],
+    [
+     175.14,
+     "Complete the sentence."
+    ],
+    [
+     176.68,
+     "Pause the video and type the missing word."
+    ],
+    [
+     181.03,
+     "Go back to the start."
+    ],
+    [
+     182.48,
+     "Explain to yourself why jewellers mix copper or silver into gold."
+    ],
+    [
+     186.96,
+     "Then listen."
+    ],
+    [
+     192.34,
+     "Pure gold has same-sized atoms in layers that slide easily, so it is soft and gets scratched."
+    ],
+    [
+     198.65,
+     "The added atoms are a different size, so the layers cannot slide, and the ring is harder and lasts longer."
+    ],
+    [
+     206.4,
+     "Remember."
+    ],
+    [
+     207.01,
+     "An alloy is a mixture of a metal with other elements."
+    ],
+    [
+     210.62,
+     "Atoms of different sizes stop the layers sliding, so alloys are harder and stronger, and can be designed for each job."
+    ],
+    [
+     219.21,
+     "Your turn."
+    ],
+    [
+     219.89,
+     "Match each alloy to a use."
+    ],
+    [
+     221.68,
+     "Pause the video and match them."
+    ],
+    [
+     225.2,
+     "Great work! Now practise lesson 7.4 on Camday."
+    ]
+   ],
+   "times": {
+    "s7u07v4k1": 47.38,
+    "s7u07v4k2": 62.44,
+    "s7u07v4k3": 101.58,
+    "s7u07v4k4": 134.22,
+    "s7u07v4k5": 147.65,
+    "s7u07v4k6": 179.98,
+    "s7u07v4k7": 224.15
+   },
+   "chapters": [
+    [
+     5.26,
+     "Why not pure gold?"
+    ],
+    [
+     26.82,
+     "Inside a pure metal"
+    ],
+    [
+     48.18,
+     "Predict, watch, explain: the alloy"
+    ],
+    [
+     75.36,
+     "A model you can hold"
+    ],
+    [
+     102.38,
+     "Useful alloys"
+    ],
+    [
+     135.02,
+     "New situation: kitchen cutlery"
+    ],
+    [
+     160.3,
+     "Common mistake: an alloy is a compound?"
+    ],
+    [
+     180.78,
+     "Back to the gold ring"
+    ]
+   ],
+   "rev": {
+    "s7u07v4k1": 26.82,
+    "s7u07v4k2": 48.18,
+    "s7u07v4k3": 75.36,
+    "s7u07v4k4": 102.38,
+    "s7u07v4k5": 135.02,
+    "s7u07v4k6": 160.3,
+    "s7u07v4k7": 180.78
+   },
+   "up": false
   }
  }
 }

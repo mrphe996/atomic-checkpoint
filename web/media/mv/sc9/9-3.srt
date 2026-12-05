@@ -1,0 +1,255 @@
+1
+00:00:06,980 --> 00:00:10,750
+A fresh egg sinks to the bottom of a glass of tap water.
+
+2
+00:00:10,800 --> 00:00:15,720
+Could stirring something into the water change what the egg does?
+
+3
+00:00:15,770 --> 00:00:17,270
+The egg stays the same.
+
+4
+00:00:17,320 --> 00:00:24,640
+By the end of this lesson, you will explain it, and predict what floats and what sinks.
+
+5
+00:00:24,690 --> 00:00:28,880
+An object floats if it is less dense than the liquid around it.
+
+6
+00:00:28,930 --> 00:00:30,560
+It sinks if it is denser.
+
+7
+00:00:30,610 --> 00:00:37,640
+A fresh egg is a little denser than tap water, which is 1 gram per cubic centimetre, so it sinks.
+
+8
+00:00:37,690 --> 00:00:38,350
+Your turn.
+
+9
+00:00:38,400 --> 00:00:39,620
+Complete the rule.
+
+10
+00:00:39,670 --> 00:00:44,070
+Pause the video and type the missing words.
+
+11
+00:00:44,120 --> 00:00:50,260
+Now we dissolve a lot of salt in the second glass and gently put in an identical egg.
+
+12
+00:00:50,310 --> 00:00:50,800
+Predict.
+
+13
+00:00:50,850 --> 00:00:54,300
+Will the egg float or sink in the very salty water?
+
+14
+00:00:54,350 --> 00:00:57,540
+Pause the video and choose.
+
+15
+00:00:57,590 --> 00:00:57,960
+Watch.
+
+16
+00:00:58,010 --> 00:00:58,650
+It floats.
+
+17
+00:00:58,700 --> 00:01:07,060
+Dissolving salt adds mass to the water without adding much volume, so the salty water becomes denser than the egg.
+
+18
+00:01:07,110 --> 00:01:08,850
+The forces explain it too.
+
+19
+00:01:08,900 --> 00:01:13,190
+Water pushes up on anything in it with a force called upthrust.
+
+20
+00:01:13,240 --> 00:01:14,980
+Weight pulls down.
+
+21
+00:01:15,030 --> 00:01:21,260
+An object floats when the upthrust balances its weight before it is completely under water.
+
+22
+00:01:21,310 --> 00:01:25,820
+That happens when the object is less dense than the water.
+
+23
+00:01:25,870 --> 00:01:26,520
+Your turn.
+
+24
+00:01:26,570 --> 00:01:27,420
+Use the rule.
+
+25
+00:01:27,470 --> 00:01:31,330
+Pause the video and type the answer.
+
+26
+00:01:31,380 --> 00:01:36,900
+Pour honey, water and oil into a jar and they settle in layers, in order of density.
+
+27
+00:01:36,950 --> 00:01:39,560
+Honey, the densest, sinks to the bottom.
+
+28
+00:01:39,610 --> 00:01:40,290
+Then water.
+
+29
+00:01:40,340 --> 00:01:43,230
+Oil, the least dense, floats on top.
+
+30
+00:01:43,280 --> 00:01:46,910
+Here is my thinking for a grape with a density of 1.1.
+
+31
+00:01:46,960 --> 00:01:50,870
+It is denser than oil and water, so it sinks through them.
+
+32
+00:01:50,920 --> 00:01:56,260
+But it is less dense than honey, so it rests on top of the honey layer.
+
+33
+00:01:56,310 --> 00:01:56,940
+Your turn.
+
+34
+00:01:56,990 --> 00:02:00,300
+Match each object to where it ends up in the jar.
+
+35
+00:02:00,350 --> 00:02:03,820
+Pause the video and match them.
+
+36
+00:02:03,870 --> 00:02:07,680
+Steel has a density of 7.9 grams per cubic centimetre.
+
+37
+00:02:07,730 --> 00:02:10,110
+A solid steel block sinks at once.
+
+38
+00:02:10,160 --> 00:02:13,160
+Yet huge ships made of steel float.
+
+39
+00:02:13,210 --> 00:02:13,730
+Predict.
+
+40
+00:02:13,780 --> 00:02:15,780
+Which explanation is correct?
+
+41
+00:02:15,830 --> 00:02:19,100
+Pause the video and choose.
+
+42
+00:02:19,150 --> 00:02:20,250
+A ship is hollow.
+
+43
+00:02:20,300 --> 00:02:21,940
+Its volume is mostly air.
+
+44
+00:02:21,990 --> 00:02:27,750
+The total mass divided by the total volume, its average density, is less than water's.
+
+45
+00:02:27,800 --> 00:02:31,140
+So the ship floats, until water floods in.
+
+46
+00:02:31,190 --> 00:02:34,930
+A student says heavy things sink and light things float.
+
+47
+00:02:34,980 --> 00:02:38,450
+But a huge log floats, while a tiny metal pin sinks.
+
+48
+00:02:38,500 --> 00:02:41,980
+Mass alone does not decide it: density does.
+
+49
+00:02:42,030 --> 00:02:42,680
+Your turn.
+
+50
+00:02:42,730 --> 00:02:44,300
+Calculate, then decide.
+
+51
+00:02:44,350 --> 00:02:48,310
+Pause the video and type the density.
+
+52
+00:02:48,360 --> 00:02:49,740
+Go back to the start.
+
+53
+00:02:49,790 --> 00:02:55,010
+Explain to yourself why the egg sank in tap water but floated in salty water.
+
+54
+00:02:55,060 --> 00:03:00,380
+Then listen.
+
+55
+00:03:00,430 --> 00:03:04,030
+The egg is a little denser than tap water, so it sinks.
+
+56
+00:03:04,080 --> 00:03:11,630
+Salt makes the water denser than the egg, so the upthrust balances the egg's weight sooner, and it floats.
+
+57
+00:03:11,680 --> 00:03:12,250
+Remember.
+
+58
+00:03:12,300 --> 00:03:17,780
+An object floats if it is less dense than the liquid, and sinks if it is denser.
+
+59
+00:03:17,830 --> 00:03:20,270
+Liquids settle in layers by density.
+
+60
+00:03:20,320 --> 00:03:24,970
+Hollow objects float if their average density is low enough.
+
+61
+00:03:25,020 --> 00:03:25,660
+Your turn.
+
+62
+00:03:25,710 --> 00:03:28,240
+Match each force idea to its meaning.
+
+63
+00:03:28,290 --> 00:03:31,800
+Pause the video and match them.
+
+64
+00:03:31,850 --> 00:03:37,030
+Great work! Now practise lesson 9.3 on Camday.

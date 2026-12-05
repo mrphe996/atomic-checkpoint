@@ -702,3 +702,89 @@ def rust_tubes():
         o.append(f'<g data-p="r{i}" style="opacity:0">' + "".join(f'<circle cx="{x + 40 + (j % 2) * 6 - 3}" cy="{110 + j * 22}" r="7" fill="#B5541B"/>' for j in range(8)) + '</g>')
         o.append(label(x + 40, 360, lab, size=22))
     return svg(900, 375, "".join(o))
+
+
+# ---------------------------------------------------------------- light: mirror, glass block, prism, colours
+import math as _m
+LIGHT = "#F2B705"
+
+
+def mirror(i=35, L=260):
+    """a plane mirror (900 × 420) with its normal (dashed, part `nrm`), an incident ray (part `inc`) and the reflected ray (part `ref`),
+    angle labels (parts `ai`, `ar`, hidden). Draw the rays with DRAW."""
+    cx, cy = 450, 360; a = _m.radians(i)
+    ix, iy = cx - L * _m.sin(a), cy - L * _m.cos(a); rx, ry = cx + L * _m.sin(a), cy - L * _m.cos(a)
+    o = [f'<rect x="150" y="{cy}" width="600" height="14" fill="#BFD7EA" {SW}/>' + "".join(f'<line x1="{x}" y1="{cy + 14}" x2="{x - 14}" y2="{cy + 30}" stroke="{INK}" stroke-width="2"/>' for x in range(170, 750, 24)),
+         f'<line data-p="nrm" x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - 300}" stroke="{GREY}" stroke-width="4" stroke-dasharray="12 10"/>',
+         f'<path data-p="inc" d="M{ix:.0f} {iy:.0f} L{cx} {cy}" stroke="{LIGHT}" stroke-width="8" fill="none" marker-end="url(#ah)"/>',
+         f'<path data-p="ref" d="M{cx} {cy} L{rx:.0f} {ry:.0f}" stroke="{LIGHT}" stroke-width="8" fill="none" marker-end="url(#ah)"/>',
+         f'<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="{LIGHT}"/></marker></defs>',
+         f'<g data-p="ai" style="opacity:0"><path d="M{cx} {cy - 90} A90 90 0 0 0 {cx - 90 * _m.sin(a):.0f} {cy - 90 * _m.cos(a):.0f}" fill="none" stroke="{RED}" stroke-width="4"/>{label(cx - 70, cy - 110, f"{i}°", size=26, fill=RED)}</g>',
+         f'<g data-p="ar" style="opacity:0"><path d="M{cx} {cy - 90} A90 90 0 0 1 {cx + 90 * _m.sin(a):.0f} {cy - 90 * _m.cos(a):.0f}" fill="none" stroke="{BLUE}" stroke-width="4"/>{label(cx + 70, cy - 110, f"{i}°", size=26, fill=BLUE)}</g>',
+         label(cx, cy - 310, "normal", size=24, fill=GREY)]
+    return svg(900, 420, "".join(o))
+
+
+def block(i=50, n=1.5):
+    """a glass block (900 × 460) with a ray entering at angle i from the normal: parts in (air ray), mid (inside, bent towards the normal),
+    out (leaving, parallel to in), n1 / n2 (normals). Draw rays with DRAW in turn."""
+    top, bot, x0 = 150, 330, 450; a = _m.radians(i); b = _m.asin(_m.sin(a) / n)
+    sx, sy = x0 - 160 * _m.tan(a) * 0.8, top - 160 * 0.8
+    mx = x0 + (bot - top) * _m.tan(b); ex, ey = mx + 160 * _m.tan(a) * 0.8, bot + 160 * 0.8
+    o = [f'<rect x="200" y="{top}" width="500" height="{bot - top}" fill="#DDEFFB" opacity=".8" {SW}/>' + label(650, top + 40, "glass", size=24),
+         f'<line data-p="n1" x1="{x0}" y1="{top - 110}" x2="{x0}" y2="{top + 110}" stroke="{GREY}" stroke-width="3" stroke-dasharray="10 8"/>',
+         f'<line data-p="n2" x1="{mx:.0f}" y1="{bot - 110}" x2="{mx:.0f}" y2="{bot + 110}" stroke="{GREY}" stroke-width="3" stroke-dasharray="10 8"/>',
+         f'<path data-p="in" d="M{sx:.0f} {sy:.0f} L{x0} {top}" stroke="{LIGHT}" stroke-width="8" fill="none"/>',
+         f'<path data-p="mid" d="M{x0} {top} L{mx:.0f} {bot}" stroke="{LIGHT}" stroke-width="8" fill="none"/>',
+         f'<path data-p="out" d="M{mx:.0f} {bot} L{ex:.0f} {ey:.0f}" stroke="{LIGHT}" stroke-width="8" fill="none"/>',
+         label(260, 110, "air", size=24), label(260, 440, "air", size=24)]
+    return svg(900, 470, "".join(o))
+
+
+SPEC = ["#E53935", "#FB8C00", "#FDD835", "#43A047", "#1E88E5", "#3949AB", "#8E24AA"]
+
+
+def prism():
+    """a prism (900 × 420): white ray in (part `w`), the spectrum fan out (parts c0 red … c6 violet), labels (part `lab`, hidden)"""
+    o = [f'<path d="M380 340 L520 340 L450 90 Z" fill="#E8F3FB" {SW}/>', f'<path data-p="w" d="M80 250 L430 210" stroke="#fff" stroke-width="10" fill="none" style="filter:drop-shadow(0 0 3px #888)"/>']
+    for k, c in enumerate(SPEC):
+        o.append(f'<path data-p="c{k}" d="M430 210 L492 {222 + k * 4} L860 {150 + k * 30}" stroke="{c}" stroke-width="9" fill="none"/>')
+    o.append('<g data-p="lab" style="opacity:0">' + label(870, 158, "red", size=20, anchor="start") + label(870, 338, "violet", size=20, anchor="start") + '</g>')
+    return svg(960, 420, "".join(o))
+
+
+def rgb():
+    """additive mixing (700 × 460) on black: circles r, g, b (parts, hidden) blend with mix-blend-mode screen"""
+    o = ['<rect x="0" y="0" width="700" height="460" rx="20" fill="#111"/>',
+         '<g style="isolation:isolate">'
+         '<circle data-p="r" style="opacity:0;mix-blend-mode:screen" cx="280" cy="180" r="130" fill="#FF0000"/>'
+         '<circle data-p="g" style="opacity:0;mix-blend-mode:screen" cx="420" cy="180" r="130" fill="#00FF00"/>'
+         '<circle data-p="b" style="opacity:0;mix-blend-mode:screen" cx="350" cy="300" r="130" fill="#0000FF"/></g>']
+    return svg(700, 460, "".join(o))
+
+
+def lit(light="white"):
+    """a white card, a red apple and a green leaf (900 × 300) as they look in white light; part `dim` (hidden) shows them under `light`
+    (red or blue light only: what is not reflected looks black)"""
+    look = {"white": ("#FFFFFF", "#E53935", "#43A047"), "red": ("#F05040", "#E53935", "#151515"), "blue": ("#3B6FE0", "#151515", "#151515")}
+    def row(cols, p=None, hidden=False):
+        card, apple, leaf = cols
+        g = (f'<rect x="80" y="70" width="180" height="140" rx="10" fill="{card}" {SW}/>'
+             f'<circle cx="450" cy="150" r="80" fill="{apple}" {SW}/><path d="M450 70 q10 -30 30 -36" stroke="{INK}" stroke-width="5" fill="none"/>'
+             f'<path d="M640 200 Q700 40 820 70 Q790 200 640 200 Z" fill="{leaf}" {SW}/>')
+        return f'<g data-p="{p}" style="opacity:0">{g}</g>' if hidden else g
+    o = [f'<rect x="0" y="0" width="900" height="300" rx="16" fill="#FAFAF7"/>', row(look["white"])]
+    if light != "white": o.append(f'<g data-p="dim" style="opacity:0"><rect x="0" y="0" width="900" height="300" rx="16" fill="#2A0A0A" opacity="{.75 if light == "red" else 0}"/><rect x="0" y="0" width="900" height="300" rx="16" fill="#0A0A2A" opacity="{.75 if light == "blue" else 0}"/>{row(look[light])}</g>')
+    o += [label(170, 330, "white card", size=24), label(450, 330, "red apple", size=24), label(730, 330, "green leaf", size=24)]
+    return svg(900, 345, "".join(o))
+
+
+def cards():
+    """a candle, three cards with holes in a line and an eye (1000 × 300). Light ray part `ray` (draw it); part `c1` is the middle card
+    (move it with PA); part `stop` is the short ray that ends at the moved card (hidden)"""
+    o = [f'<text x="90" y="190" font-size="80" text-anchor="middle">🕯️</text>', f'<text x="930" y="185" font-size="70" text-anchor="middle">👁️</text>',
+         f'<path data-p="ray" d="M120 150 L880 150" stroke="{LIGHT}" stroke-width="6" fill="none"/>',
+         f'<path data-p="stop" style="opacity:0" d="M120 150 L500 150" stroke="{LIGHT}" stroke-width="6" fill="none"/>']
+    for k, x in enumerate((300, 500, 700)):
+        o.append(f'<g data-p="c{k}"><rect x="{x - 12}" y="40" width="24" height="230" rx="4" fill="#C9D1DC" {SW}/><circle cx="{x}" cy="150" r="9" fill="#FFFDF5" stroke="{INK}" stroke-width="2"/></g>')
+    return svg(1000, 300, "".join(o))

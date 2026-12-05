@@ -1,0 +1,259 @@
+1
+00:00:06,650 --> 00:00:09,810
+Why are bicycle frames made of metal, not glass?
+
+2
+00:00:09,860 --> 00:00:14,240
+Why do cooking pans have metal bases, but plastic handles?
+
+3
+00:00:14,290 --> 00:00:18,060
+Every choice depends on the properties of the material.
+
+4
+00:00:18,110 --> 00:00:24,470
+By the end of this lesson, you will choose materials like an engineer.
+
+5
+00:00:24,520 --> 00:00:27,980
+A property is the way a material looks or behaves.
+
+6
+00:00:28,030 --> 00:00:38,130
+Physical properties can be observed or measured without changing the substance: strength, hardness, melting point, conductivity, density.
+
+7
+00:00:38,180 --> 00:00:45,920
+Chemical properties are only seen when the substance reacts and becomes something new, like burning or rusting.
+
+8
+00:00:45,970 --> 00:00:48,160
+That is the next lesson.
+
+9
+00:00:48,210 --> 00:00:48,870
+Your turn.
+
+10
+00:00:48,920 --> 00:00:52,300
+Complete the sentence about physical properties.
+
+11
+00:00:52,350 --> 00:00:56,760
+Pause the video and type the missing words.
+
+12
+00:00:56,810 --> 00:01:01,460
+Strength is how well a material stands up to a force without breaking.
+
+13
+00:01:01,510 --> 00:01:06,900
+Drop a glass cup and a steel cup: the glass breaks, so steel is stronger.
+
+14
+00:01:06,950 --> 00:01:10,930
+Hardness is how well a material resists being scratched.
+
+15
+00:01:10,980 --> 00:01:17,040
+The Mohs scale ranks minerals from 1, talc, the softest, to 10, diamond, the hardest.
+
+16
+00:01:17,090 --> 00:01:20,540
+A harder material scratches a softer one.
+
+17
+00:01:20,590 --> 00:01:21,230
+Your turn.
+
+18
+00:01:21,280 --> 00:01:22,540
+Use the Mohs scale.
+
+19
+00:01:22,590 --> 00:01:26,420
+Pause the video and type the answer.
+
+20
+00:01:26,470 --> 00:01:32,320
+Here is a copper coin, Mohs number about 3, and a piece of window glass, about 5.5.
+
+21
+00:01:32,370 --> 00:01:35,580
+We try to scratch each with the other.
+
+22
+00:01:35,630 --> 00:01:36,150
+Predict.
+
+23
+00:01:36,200 --> 00:01:37,930
+Which one gets scratched?
+
+24
+00:01:37,980 --> 00:01:41,260
+Pause the video and choose.
+
+25
+00:01:41,310 --> 00:01:42,920
+The coin gets scratched.
+
+26
+00:01:42,970 --> 00:01:46,320
+Glass is harder, so it scratches the softer coin.
+
+27
+00:01:46,370 --> 00:01:49,230
+The coin cannot scratch the glass.
+
+28
+00:01:49,280 --> 00:01:53,170
+Ductile materials can be pulled into wires, like copper.
+
+29
+00:01:53,220 --> 00:01:57,660
+Malleable materials can be hammered into shapes, like gold leaf.
+
+30
+00:01:57,710 --> 00:02:01,440
+Brittle materials shatter instead, like glass.
+
+31
+00:02:01,490 --> 00:02:06,090
+Conductors let heat or electricity pass through easily, like metals.
+
+32
+00:02:06,140 --> 00:02:08,890
+Insulators do not, like plastic and wood.
+
+33
+00:02:08,940 --> 00:02:13,260
+That is why a pan has a metal base and a plastic handle.
+
+34
+00:02:13,310 --> 00:02:13,960
+Your turn.
+
+35
+00:02:14,010 --> 00:02:16,420
+Match each property to its meaning.
+
+36
+00:02:16,470 --> 00:02:19,990
+Pause the video and match them.
+
+37
+00:02:20,040 --> 00:02:23,380
+An engineer needs a material for electric cables.
+
+38
+00:02:23,430 --> 00:02:27,740
+It must conduct electricity well and bend into long thin wires.
+
+39
+00:02:27,790 --> 00:02:31,540
+The choices are copper, glass, rubber and wood.
+
+40
+00:02:31,590 --> 00:02:32,100
+Predict.
+
+41
+00:02:32,150 --> 00:02:34,600
+Which material is best for the wire?
+
+42
+00:02:34,650 --> 00:02:37,870
+Pause the video and choose.
+
+43
+00:02:37,920 --> 00:02:38,340
+Copper.
+
+44
+00:02:38,390 --> 00:02:44,510
+It is a good conductor of electricity, and it is ductile, so it can be drawn into thin wires.
+
+45
+00:02:44,560 --> 00:02:50,240
+The plastic or rubber coat around it is an insulator, which keeps people safe.
+
+46
+00:02:50,290 --> 00:02:52,890
+Many students think hard means strong.
+
+47
+00:02:52,940 --> 00:02:56,090
+But glass is hard: it is difficult to scratch.
+
+48
+00:02:56,140 --> 00:02:59,350
+Yet it is not strong: it shatters when dropped.
+
+49
+00:02:59,400 --> 00:03:03,170
+Hardness and strength are different properties.
+
+50
+00:03:03,220 --> 00:03:03,860
+Your turn.
+
+51
+00:03:03,910 --> 00:03:05,430
+Complete the sentences.
+
+52
+00:03:05,480 --> 00:03:09,760
+Pause the video and type the missing words.
+
+53
+00:03:09,810 --> 00:03:11,190
+Go back to the start.
+
+54
+00:03:11,240 --> 00:03:16,430
+Explain to yourself why a bicycle frame is metal and a pan handle is plastic.
+
+55
+00:03:16,480 --> 00:03:21,790
+Then listen.
+
+56
+00:03:21,840 --> 00:03:26,610
+Metal is strong, so the frame does not break, while glass would shatter.
+
+57
+00:03:26,660 --> 00:03:30,690
+The pan base is metal, a good conductor, to let heat through.
+
+58
+00:03:30,740 --> 00:03:34,850
+The handle is plastic, an insulator, so it stays cool.
+
+59
+00:03:34,900 --> 00:03:35,500
+Remember.
+
+60
+00:03:35,550 --> 00:03:42,940
+Physical properties include strength, hardness, ductility, malleability, conductivity and melting point.
+
+61
+00:03:42,990 --> 00:03:46,570
+We choose each material for its properties.
+
+62
+00:03:46,620 --> 00:03:47,260
+Your turn.
+
+63
+00:03:47,310 --> 00:03:50,570
+Match each object to the property it needs most.
+
+64
+00:03:50,620 --> 00:03:54,110
+Pause the video and match them.
+
+65
+00:03:54,160 --> 00:03:59,310
+Great work! Now practise lesson 7.1 on Camday.
