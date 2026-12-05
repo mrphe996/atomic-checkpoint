@@ -1,0 +1,95 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:04,090
+Lesson 11.3: Efficiency.
+
+4
+00:00:04,140 --> 00:00:11,600
+In this lesson, you will learn to explain that energy dissipates to the surroundings and compare the efficiency of devices.
+
+5
+00:00:11,650 --> 00:00:21,940
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,990 --> 00:00:25,280
+Hold your hand near a lamp, and you'll feel it's warm.
+
+7
+00:00:25,330 --> 00:00:29,290
+The lamp transfers energy as light, which is useful, and as heat,
+
+8
+00:00:29,340 --> 00:00:30,940
+which is wasted.
+
+9
+00:00:30,990 --> 00:00:34,170
+Different lamps waste different amounts.
+
+10
+00:00:34,220 --> 00:00:38,410
+An old tungsten bulb turns only 15 percent of its energy into light,
+
+11
+00:00:38,460 --> 00:00:40,630
+and 85 percent into heat.
+
+12
+00:00:40,680 --> 00:00:45,760
+A fluorescent lamp gives 80 percent light, and an LED gives 90 percent.
+
+13
+00:00:45,810 --> 00:00:50,310
+The LED is the most efficient: it wastes the least electricity.
+
+14
+00:00:50,360 --> 00:00:54,730
+Most energy transfers waste some energy to the surroundings,
+
+15
+00:00:54,780 --> 00:00:56,270
+usually as heat or sound.
+
+16
+00:00:56,320 --> 00:01:00,140
+The energy spreads out, or dissipates, and becomes less useful.
+
+17
+00:01:00,190 --> 00:01:05,540
+Efficiency tells us how much of the energy we put in is transferred usefully.
+
+18
+00:01:05,590 --> 00:01:10,000
+Each of these four lamps gives about the same amount of light,
+
+19
+00:01:10,050 --> 00:01:11,610
+enough for a bedroom lamp.
+
+20
+00:01:11,660 --> 00:01:15,760
+But they use very different amounts of electrical power.
+
+21
+00:01:15,810 --> 00:01:18,400
+A tungsten bulb uses 60 watts,
+
+22
+00:01:18,450 --> 00:01:22,670
+but an LED gives the same light using only about 9 watts.
+
+23
+00:01:22,720 --> 00:01:26,500
+Pause and decide: why does the tungsten bulb need
+
+24
+00:01:26,550 --> 00:01:29,374
+so much more power for the same light?

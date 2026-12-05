@@ -377869,6 +377869,914 @@
    "up": true,
    "burned": true,
    "reframed": true
+  },
+  "11.1": {
+   "src": "media/mv/sc7/11-1.mp4?v=5748890",
+   "poster": "media/mv/sc7/11-1_poster.jpg",
+   "srt": "media/mv/sc7/11-1.srt",
+   "dur": 157.17,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.68,
+     "Lesson 11.1: Energy stores."
+    ],
+    [
+     4.32,
+     "In this lesson, you will learn to name and give examples of energy stores, and use joules and kilojoules."
+    ],
+    [
+     10.73,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     21.07,
+     "Welcome to Unit 11: Energy."
+    ],
+    [
+     24.22,
+     "At a hydroelectric dam, rushing water spins turbines that turn a generator,"
+    ],
+    [
+     29.63,
+     "making electricity. You use energy every time you throw a ball,"
+    ],
+    [
+     33.56,
+     "switch on a light or boil water."
+    ],
+    [
+     35.55,
+     "But what is energy,"
+    ],
+    [
+     36.74,
+     "and how does it get from one place to another?"
+    ],
+    [
+     40.26,
+     "Energy can be stored and used later."
+    ],
+    [
+     43.12,
+     "Moving objects have kinetic energy."
+    ],
+    [
+     45.33,
+     "The faster an object moves, the more kinetic energy it has,"
+    ],
+    [
+     49.04,
+     "so a speeding truck has lots of it."
+    ],
+    [
+     51.9,
+     "Objects above the ground store gravitational potential energy."
+    ],
+    [
+     56.51,
+     "If two identical books sit at different heights, the higher one stores more."
+    ],
+    [
+     61.92,
+     "Chemical energy is stored in the bonds that hold atoms together."
+    ],
+    [
+     66.66,
+     "Food, fuels and batteries are chemical energy stores."
+    ],
+    [
+     69.97,
+     "When it's released, it can power things, including you!"
+    ],
+    [
+     74.06,
+     "Energy is measured in joules, named after the scientist James Prescott Joule."
+    ],
+    [
+     79.58,
+     "One kilojoule is 1000 joules."
+    ],
+    [
+     81.39,
+     "A large apple stores about 327 kilojoules, a bowl of rice about 536,"
+    ],
+    [
+     85.62,
+     "and a small chocolate bar about 1000 kilojoules!"
+    ],
+    [
+     89.26,
+     "Objects that are stretched or squashed store elastic potential energy."
+    ],
+    [
+     94.24,
+     "As you land on a trampoline, its springs stretch and store energy,"
+    ],
+    [
+     98.36,
+     "which then bounces you back up."
+    ],
+    [
+     100.95,
+     "Nuclear energy is stored in the nucleus, the centre of an atom."
+    ],
+    [
+     105.61,
+     "Nuclear power stations use it to generate electricity,"
+    ],
+    [
+     108.98,
+     "though people disagree about whether this is a good option."
+    ],
+    [
+     113.32,
+     "Thermal energy is the energy of the particles in an object,"
+    ],
+    [
+     117.74,
+     "mostly their vibrations. Hot geysers, your body, and even ice cubes all have thermal energy!"
+    ],
+    [
+     124.14,
+     "A class drops a tennis ball from different heights and measures how high it bounces."
+    ],
+    [
+     130.71,
+     "The higher the drop, the higher the bounce."
+    ],
+    [
+     134.14,
+     "A ball dropped from higher up starts with more gravitational potential energy."
+    ],
+    [
+     139.72,
+     "But the bounce is always lower than the drop:"
+    ],
+    [
+     143.36,
+     "about 70 percent of the height."
+    ],
+    [
+     146.03,
+     "Pause and decide: use the graph to predict the"
+    ],
+    [
+     149.69,
+     "bounce height for a drop of 250 centimetres."
+    ]
+   ],
+   "times": {
+    "s7u11v1k1": 51.69,
+    "s7u11v1k2": 73.69,
+    "s7u11v1k3": 88.79,
+    "s7u11v1k4": 108.89,
+    "s7u11v1k5": 123.89,
+    "s7u11v1k6": 139.49,
+    "s7u11v1k7": 152.59
+   },
+   "chapters": [
+    [
+     21.07,
+     "Energy"
+    ],
+    [
+     40.26,
+     "Energy stores (1)"
+    ],
+    [
+     89.26,
+     "Energy stores (2)"
+    ],
+    [
+     124.14,
+     "Real data: how high does a ball bounce?"
+    ]
+   ],
+   "rev": {
+    "s7u11v1k1": 40.263000000000005,
+    "s7u11v1k2": 40.263000000000005,
+    "s7u11v1k3": 40.263000000000005,
+    "s7u11v1k4": 89.263,
+    "s7u11v1k5": 89.263,
+    "s7u11v1k6": 124.143,
+    "s7u11v1k7": 124.143
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "11.2": {
+   "src": "media/mv/sc7/11-2.mp4?v=6014720",
+   "poster": "media/mv/sc7/11-2_poster.jpg",
+   "srt": "media/mv/sc7/11-2.srt",
+   "dur": 159.97,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.67,
+     "Lesson 11.2: Transferring energy."
+    ],
+    [
+     4.68,
+     "In this lesson, you will learn to describe energy transfers (mechanical, electrical, heating, waves) and show them in flow diagrams; energy is conserved."
+    ],
+    [
+     14.0,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.32,
+     "Here's a key idea: energy can't be created or destroyed."
+    ],
+    [
+     27.73,
+     "It can only be transferred from one store to another."
+    ],
+    [
+     30.96,
+     "There are four main ways."
+    ],
+    [
+     33.15,
+     "Energy can be transferred mechanically, when a force moves an object."
+    ],
+    [
+     38.1,
+     "When you lift a box,"
+    ],
+    [
+     39.31,
+     "energy is transferred from the chemical store in your"
+    ],
+    [
+     42.54,
+     "muscles to the gravitational potential store of the box."
+    ],
+    [
+     46.61,
+     "Energy can be transferred electrically, by a flow of charge."
+    ],
+    [
+     50.97,
+     "Power stations burn fuels to generate electricity, which flows to our homes."
+    ],
+    [
+     55.57,
+     "Switch on a fan,"
+    ],
+    [
+     56.54,
+     "and the energy ends up in the kinetic store of the spinning blades."
+    ],
+    [
+     60.6,
+     "Lightning is a giant electrical transfer from storm clouds!"
+    ],
+    [
+     64.83,
+     "A ball is dropped from 1 metre onto a hard floor."
+    ],
+    [
+     68.45,
+     "Predict: will it bounce back up to 1 metre, higher, or lower?"
+    ],
+    [
+     72.22,
+     "Pause and decide."
+    ],
+    [
+     73.93,
+     "Watch. The ball falls and hits the floor with a thud."
+    ],
+    [
+     78.7,
+     "It bounces back up to only about 70 centimetres."
+    ],
+    [
+     83.17,
+     "Explain what you saw."
+    ],
+    [
+     85.18,
+     "The ball's gravitational potential energy was transferred to kinetic energy,"
+    ],
+    [
+     89.79,
+     "then to elastic energy as it squashed, and back again."
+    ],
+    [
+     93.06,
+     "But some energy was transferred to the surroundings as"
+    ],
+    [
+     96.33,
+     "sound and heat when it hit the floor."
+    ],
+    [
+     98.58,
+     "Energy is not destroyed, but less is left in the ball,"
+    ],
+    [
+     101.85,
+     "so it cannot reach 1 metre."
+    ],
+    [
+     103.48,
+     "Pause and explain it in your own words."
+    ],
+    [
+     106.51,
+     "Thermal energy is transferred by heat,"
+    ],
+    [
+     109.44,
+     "from a hotter place to a colder one."
+    ],
+    [
+     111.65,
+     "On a stove, energy moves from the flame to the pot,"
+    ],
+    [
+     114.78,
+     "and then to the water inside to cook food."
+    ],
+    [
+     118.01,
+     "Energy is also transferred by waves, such as light and sound."
+    ],
+    [
+     122.45,
+     "Energy from the Sun reaches Earth as light,"
+    ],
+    [
+     125.06,
+     "and plants transfer it into chemical energy when they make food by photosynthesis."
+    ],
+    [
+     130.72,
+     "Energy is often transferred in stages."
+    ],
+    [
+     133.64,
+     "In a rocket launch,"
+    ],
+    [
+     134.8,
+     "burning fuel transfers energy from the chemical store of"
+    ],
+    [
+     138.21,
+     "the fuel to the kinetic store of the rocket."
+    ],
+    [
+     140.89,
+     "As it climbs, energy goes into its gravitational potential store."
+    ],
+    [
+     145.53,
+     "Some energy from the fuel is also released to the surroundings as heat,"
+    ],
+    [
+     150.58,
+     "light and sound. A flow diagram shows all these stores and transfers clearly."
+    ]
+   ],
+   "times": {
+    "s7u11v2k1": 30.82,
+    "s7u11v2k2": 46.42,
+    "s7u11v2k3": 73.62,
+    "s7u11v2k4": 106.12,
+    "s7u11v2k5": 117.82,
+    "s7u11v2k6": 130.52,
+    "s7u11v2k7": 155.42
+   },
+   "chapters": [
+    [
+     24.32,
+     "Transferring energy: mechanically and electrically"
+    ],
+    [
+     64.83,
+     "Predict, watch, explain: does a ball bounce back to the same height?"
+    ],
+    [
+     106.51,
+     "Transferring energy: by heat and by waves"
+    ],
+    [
+     130.72,
+     "Energy transfers in stages: a rocket launch"
+    ]
+   ],
+   "rev": {
+    "s7u11v2k1": 24.323,
+    "s7u11v2k2": 24.323,
+    "s7u11v2k3": 64.833,
+    "s7u11v2k4": 64.833,
+    "s7u11v2k5": 106.513,
+    "s7u11v2k6": 106.513,
+    "s7u11v2k7": 130.723
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "11.3": {
+   "src": "media/mv/sc7/11-3.mp4?v=3340385",
+   "poster": "media/mv/sc7/11-3_poster.jpg",
+   "srt": "media/mv/sc7/11-3.srt",
+   "dur": 93.63,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.68,
+     "Lesson 11.3: Efficiency."
+    ],
+    [
+     4.14,
+     "In this lesson, you will learn to explain that energy dissipates to the surroundings and compare the efficiency of devices."
+    ],
+    [
+     11.65,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     21.99,
+     "Hold your hand near a lamp, and you'll feel it's warm."
+    ],
+    [
+     25.33,
+     "The lamp transfers energy as light, which is useful, and as heat,"
+    ],
+    [
+     29.34,
+     "which is wasted."
+    ],
+    [
+     30.99,
+     "Different lamps waste different amounts."
+    ],
+    [
+     34.22,
+     "An old tungsten bulb turns only 15 percent of its energy into light,"
+    ],
+    [
+     38.46,
+     "and 85 percent into heat."
+    ],
+    [
+     40.68,
+     "A fluorescent lamp gives 80 percent light, and an LED gives 90 percent."
+    ],
+    [
+     45.81,
+     "The LED is the most efficient: it wastes the least electricity."
+    ],
+    [
+     50.36,
+     "Most energy transfers waste some energy to the surroundings,"
+    ],
+    [
+     54.78,
+     "usually as heat or sound."
+    ],
+    [
+     56.32,
+     "The energy spreads out, or dissipates, and becomes less useful."
+    ],
+    [
+     60.19,
+     "Efficiency tells us how much of the energy we put in is transferred usefully."
+    ],
+    [
+     65.59,
+     "Each of these four lamps gives about the same amount of light,"
+    ],
+    [
+     70.05,
+     "enough for a bedroom lamp."
+    ],
+    [
+     71.66,
+     "But they use very different amounts of electrical power."
+    ],
+    [
+     75.81,
+     "A tungsten bulb uses 60 watts,"
+    ],
+    [
+     78.45,
+     "but an LED gives the same light using only about 9 watts."
+    ],
+    [
+     82.72,
+     "Pause and decide: why does the tungsten bulb need"
+    ],
+    [
+     86.55,
+     "so much more power for the same light?"
+    ]
+   ],
+   "times": {
+    "s7u11v3k1": 29.19,
+    "s7u11v3k2": 40.49,
+    "s7u11v3k3": 49.99,
+    "s7u11v3k4": 56.09,
+    "s7u11v3k5": 65.39,
+    "s7u11v3k6": 82.49,
+    "s7u11v3k7": 89.09
+   },
+   "chapters": [
+    [
+     21.99,
+     "Wasted energy and efficiency"
+    ],
+    [
+     65.59,
+     "Real data: power for the same brightness"
+    ]
+   ],
+   "rev": {
+    "s7u11v3k1": 21.991,
+    "s7u11v3k2": 21.991,
+    "s7u11v3k3": 21.991,
+    "s7u11v3k4": 21.991,
+    "s7u11v3k5": 21.991,
+    "s7u11v3k6": 65.59100000000001,
+    "s7u11v3k7": 65.59100000000001
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "11.4": {
+   "src": "media/mv/sc7/11-4.mp4?v=9147964",
+   "poster": "media/mv/sc7/11-4_poster.jpg",
+   "srt": "media/mv/sc7/11-4.srt",
+   "dur": 266.5,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.68,
+     "Stage 7 Science."
+    ],
+    [
+     2.65,
+     "Lesson 11.4: Sound."
+    ],
+    [
+     3.79,
+     "In this lesson, you will learn to explain how sound travels, why it cannot pass through a vacuum, how echoes are used, and why we need renewable energy."
+    ],
+    [
+     12.94,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.15,
+     "An electric bell rings inside a sealed glass jar."
+    ],
+    [
+     26.18,
+     "A pump slowly removes the air from the jar."
+    ],
+    [
+     28.83,
+     "Predict: what will happen to the sound?"
+    ],
+    [
+     31.24,
+     "Pause and decide."
+    ],
+    [
+     32.94,
+     "Watch. The pump is switched on and the air is slowly removed."
+    ],
+    [
+     38.21,
+     "The bell is still moving, but the sound gets quieter and quieter,"
+    ],
+    [
+     43.02,
+     "until we can hardly hear it."
+    ],
+    [
+     45.45,
+     "Explain what you saw."
+    ],
+    [
+     47.47,
+     "Sound is a vibration passed from particle to particle."
+    ],
+    [
+     50.79,
+     "As the air was pumped out,"
+    ],
+    [
+     52.38,
+     "there were fewer and fewer particles to carry the"
+    ],
+    [
+     55.39,
+     "vibrations to the glass and to our ears."
+    ],
+    [
+     57.85,
+     "In a vacuum there are no particles at all, so sound cannot travel."
+    ],
+    [
+     61.9,
+     "Pause and explain it in your own words."
+    ],
+    [
+     64.95,
+     "Sound is made when objects vibrate."
+    ],
+    [
+     67.7,
+     "A violin's strings vibrate, making the air particles beside them vibrate too."
+    ],
+    [
+     72.43,
+     "They bump into their neighbours, passing the energy along as a sound wave,"
+    ],
+    [
+     76.97,
+     "all the way to your ear."
+    ],
+    [
+     79.11,
+     "Sound can travel through solids, liquids and gases."
+    ],
+    [
+     82.97,
+     "It's fastest in solids, where the particles are closest together."
+    ],
+    [
+     86.97,
+     "But sound can't travel through a vacuum,"
+    ],
+    [
+     89.43,
+     "because there are no particles to pass the vibrations along."
+    ],
+    [
+     93.12,
+     "Space is silent!"
+    ],
+    [
+     94.77,
+     "The more energy a sound wave transfers, the louder the sound."
+    ],
+    [
+     99.28,
+     "Humans can hear sounds up to about 20 kilohertz,"
+    ],
+    [
+     102.25,
+     "but bats can hear up to 90 kilohertz!"
+    ],
+    [
+     105.2,
+     "Here is how fast sound travels through air, water and steel,"
+    ],
+    [
+     109.58,
+     "at about room temperature."
+    ],
+    [
+     111.87,
+     "Sound travels about four times faster in water than in air,"
+    ],
+    [
+     116.3,
+     "and about seventeen times faster in steel."
+    ],
+    [
+     119.57,
+     "Pause and decide: use the particle model to"
+    ],
+    [
+     123.02,
+     "explain why sound is fastest in a solid."
+    ],
+    [
+     126.2,
+     "Shout across a canyon, and you hear your voice come back."
+    ],
+    [
+     130.32,
+     "When sound waves hit a hard surface, some bounce back, or reflect."
+    ],
+    [
+     134.4,
+     "The reflected sound is an echo."
+    ],
+    [
+     136.98,
+     "Echoes are useful! By timing how long an echo takes to return,"
+    ],
+    [
+     141.52,
+     "we can work out how far away an object is."
+    ],
+    [
+     144.1,
+     "This is echolocation. Bats, dolphins and whales use it to find their prey."
+    ],
+    [
+     149.3,
+     "Ships use sonar to map the seabed and find fish or submarines."
+    ],
+    [
+     153.87,
+     "Doctors use ultrasound, sound too high for us to hear,"
+    ],
+    [
+     157.2,
+     "to build pictures of the inside of the body."
+    ],
+    [
+     160.57,
+     "But echoes aren't always wanted."
+    ],
+    [
+     163.28,
+     "Concert halls and radio studios line their walls with"
+    ],
+    [
+     166.54,
+     "soft materials that absorb sound instead of reflecting it."
+    ],
+    [
+     170.1,
+     "Some moths even have wing scales that absorb a bat's calls!"
+    ],
+    [
+     174.39,
+     "Burning fossil fuels harms our planet,"
+    ],
+    [
+     177.32,
+     "so we need more renewable energy resources that never run out."
+    ],
+    [
+     181.13,
+     "Solar panels transfer the energy of sunlight into electricity,"
+    ],
+    [
+     184.93,
+     "and wind turbines use the kinetic energy of the wind."
+    ],
+    [
+     188.84,
+     "Hydropower uses the gravitational potential energy of water stored behind a dam."
+    ],
+    [
+     194.5,
+     "Tidal power, geothermal power and biofuels are renewable too."
+    ],
+    [
+     198.9,
+     "About 30 percent of the world's electricity now comes from renewable sources,"
+    ],
+    [
+     204.36,
+     "and the world's governments have agreed to triple renewable energy capacity by 2030."
+    ],
+    [
+     210.17,
+     "Now it is your turn to shine!"
+    ],
+    [
+     212.59,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     217.21,
+     "Question 1: Which energy store does a stretched elastic band have?"
+    ],
+    [
+     222.1,
+     "Pause the video now."
+    ],
+    [
+     224.01,
+     "Answer: Elastic potential energy."
+    ],
+    [
+     227.62,
+     "Question 2: Describe the energy transfer when you lift a box onto a shelf."
+    ],
+    [
+     233.0,
+     "Pause the video now."
+    ],
+    [
+     234.91,
+     "Answer: Chemical store (muscles) → gravitational potential store (box)."
+    ],
+    [
+     241.19,
+     "Question 3: A tungsten lamp uses 100 J."
+    ],
+    [
+     244.7,
+     "How much energy is wasted as heat?"
+    ],
+    [
+     246.85,
+     "Pause the video now."
+    ],
+    [
+     248.76,
+     "Answer: 85 J."
+    ],
+    [
+     251.49,
+     "Question 4: Why can't sound travel through space?"
+    ],
+    [
+     255.36,
+     "Pause the video now."
+    ],
+    [
+     257.29,
+     "Answer: Space is a vacuum – there are no particles to vibrate."
+    ]
+   ],
+   "times": {
+    "s7u11v4k1": 32.55,
+    "s7u11v4k2": 64.65,
+    "s7u11v4k3": 86.75,
+    "s7u11v4k4": 125.85,
+    "s7u11v4k5": 174.05,
+    "s7u11v4k6": 209.95,
+    "s7u11v4k7": 246.75
+   },
+   "chapters": [
+    [
+     23.15,
+     "Predict, watch, explain: a bell in a vacuum"
+    ],
+    [
+     64.95,
+     "Sound is a wave of vibrating particles"
+    ],
+    [
+     105.2,
+     "Real data: the speed of sound"
+    ],
+    [
+     126.2,
+     "Echoes and echolocation"
+    ],
+    [
+     174.39,
+     "Sustainable energy resources"
+    ],
+    [
+     210.17,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s7u11v4k1": 23.151,
+    "s7u11v4k2": 23.151,
+    "s7u11v4k3": 64.951,
+    "s7u11v4k4": 105.201,
+    "s7u11v4k5": 126.201,
+    "s7u11v4k6": 174.39100000000002,
+    "s7u11v4k7": 210.17100000000002
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  }
 }

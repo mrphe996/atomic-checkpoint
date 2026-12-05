@@ -1,0 +1,291 @@
+1
+00:00:00,600 --> 00:00:01,630
+Welcome to Camday.
+
+2
+00:00:01,680 --> 00:00:02,600
+Stage 7 Science.
+
+3
+00:00:02,650 --> 00:00:03,740
+Lesson 11.4: Sound.
+
+4
+00:00:03,790 --> 00:00:12,890
+In this lesson, you will learn to explain how sound travels, why it cannot pass through a vacuum, how echoes are used, and why we need renewable energy.
+
+5
+00:00:12,940 --> 00:00:23,100
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,150 --> 00:00:26,130
+An electric bell rings inside a sealed glass jar.
+
+7
+00:00:26,180 --> 00:00:28,780
+A pump slowly removes the air from the jar.
+
+8
+00:00:28,830 --> 00:00:31,190
+Predict: what will happen to the sound?
+
+9
+00:00:31,240 --> 00:00:32,890
+Pause and decide.
+
+10
+00:00:32,940 --> 00:00:38,160
+Watch. The pump is switched on and the air is slowly removed.
+
+11
+00:00:38,210 --> 00:00:42,970
+The bell is still moving, but the sound gets quieter and quieter,
+
+12
+00:00:43,020 --> 00:00:45,400
+until we can hardly hear it.
+
+13
+00:00:45,450 --> 00:00:47,420
+Explain what you saw.
+
+14
+00:00:47,470 --> 00:00:50,740
+Sound is a vibration passed from particle to particle.
+
+15
+00:00:50,790 --> 00:00:52,330
+As the air was pumped out,
+
+16
+00:00:52,380 --> 00:00:55,340
+there were fewer and fewer particles to carry the
+
+17
+00:00:55,390 --> 00:00:57,800
+vibrations to the glass and to our ears.
+
+18
+00:00:57,850 --> 00:01:01,850
+In a vacuum there are no particles at all, so sound cannot travel.
+
+19
+00:01:01,900 --> 00:01:04,900
+Pause and explain it in your own words.
+
+20
+00:01:04,950 --> 00:01:07,650
+Sound is made when objects vibrate.
+
+21
+00:01:07,700 --> 00:01:12,380
+A violin's strings vibrate, making the air particles beside them vibrate too.
+
+22
+00:01:12,430 --> 00:01:16,920
+They bump into their neighbours, passing the energy along as a sound wave,
+
+23
+00:01:16,970 --> 00:01:19,060
+all the way to your ear.
+
+24
+00:01:19,110 --> 00:01:22,920
+Sound can travel through solids, liquids and gases.
+
+25
+00:01:22,970 --> 00:01:26,920
+It's fastest in solids, where the particles are closest together.
+
+26
+00:01:26,970 --> 00:01:29,380
+But sound can't travel through a vacuum,
+
+27
+00:01:29,430 --> 00:01:33,070
+because there are no particles to pass the vibrations along.
+
+28
+00:01:33,120 --> 00:01:34,720
+Space is silent!
+
+29
+00:01:34,770 --> 00:01:39,230
+The more energy a sound wave transfers, the louder the sound.
+
+30
+00:01:39,280 --> 00:01:42,200
+Humans can hear sounds up to about 20 kilohertz,
+
+31
+00:01:42,250 --> 00:01:45,150
+but bats can hear up to 90 kilohertz!
+
+32
+00:01:45,200 --> 00:01:49,530
+Here is how fast sound travels through air, water and steel,
+
+33
+00:01:49,580 --> 00:01:51,820
+at about room temperature.
+
+34
+00:01:51,870 --> 00:01:56,250
+Sound travels about four times faster in water than in air,
+
+35
+00:01:56,300 --> 00:01:59,520
+and about seventeen times faster in steel.
+
+36
+00:01:59,570 --> 00:02:02,970
+Pause and decide: use the particle model to
+
+37
+00:02:03,020 --> 00:02:06,150
+explain why sound is fastest in a solid.
+
+38
+00:02:06,200 --> 00:02:10,270
+Shout across a canyon, and you hear your voice come back.
+
+39
+00:02:10,320 --> 00:02:14,350
+When sound waves hit a hard surface, some bounce back, or reflect.
+
+40
+00:02:14,400 --> 00:02:16,930
+The reflected sound is an echo.
+
+41
+00:02:16,980 --> 00:02:21,470
+Echoes are useful! By timing how long an echo takes to return,
+
+42
+00:02:21,520 --> 00:02:24,050
+we can work out how far away an object is.
+
+43
+00:02:24,100 --> 00:02:29,250
+This is echolocation. Bats, dolphins and whales use it to find their prey.
+
+44
+00:02:29,300 --> 00:02:33,820
+Ships use sonar to map the seabed and find fish or submarines.
+
+45
+00:02:33,870 --> 00:02:37,150
+Doctors use ultrasound, sound too high for us to hear,
+
+46
+00:02:37,200 --> 00:02:40,520
+to build pictures of the inside of the body.
+
+47
+00:02:40,570 --> 00:02:43,230
+But echoes aren't always wanted.
+
+48
+00:02:43,280 --> 00:02:46,490
+Concert halls and radio studios line their walls with
+
+49
+00:02:46,540 --> 00:02:50,050
+soft materials that absorb sound instead of reflecting it.
+
+50
+00:02:50,100 --> 00:02:54,340
+Some moths even have wing scales that absorb a bat's calls!
+
+51
+00:02:54,390 --> 00:02:57,270
+Burning fossil fuels harms our planet,
+
+52
+00:02:57,320 --> 00:03:01,080
+so we need more renewable energy resources that never run out.
+
+53
+00:03:01,130 --> 00:03:04,880
+Solar panels transfer the energy of sunlight into electricity,
+
+54
+00:03:04,930 --> 00:03:08,790
+and wind turbines use the kinetic energy of the wind.
+
+55
+00:03:08,840 --> 00:03:14,450
+Hydropower uses the gravitational potential energy of water stored behind a dam.
+
+56
+00:03:14,500 --> 00:03:18,850
+Tidal power, geothermal power and biofuels are renewable too.
+
+57
+00:03:18,900 --> 00:03:24,310
+About 30 percent of the world's electricity now comes from renewable sources,
+
+58
+00:03:24,360 --> 00:03:30,120
+and the world's governments have agreed to triple renewable energy capacity by 2030.
+
+59
+00:03:30,170 --> 00:03:32,540
+Now it is your turn to shine!
+
+60
+00:03:32,590 --> 00:03:37,160
+Pause the video after each question and try to answer it first.
+
+61
+00:03:37,210 --> 00:03:42,050
+Question 1: Which energy store does a stretched elastic band have?
+
+62
+00:03:42,100 --> 00:03:43,960
+Pause the video now.
+
+63
+00:03:44,010 --> 00:03:47,570
+Answer: Elastic potential energy.
+
+64
+00:03:47,620 --> 00:03:52,950
+Question 2: Describe the energy transfer when you lift a box onto a shelf.
+
+65
+00:03:53,000 --> 00:03:54,860
+Pause the video now.
+
+66
+00:03:54,910 --> 00:04:01,140
+Answer: Chemical store (muscles) → gravitational potential store (box).
+
+67
+00:04:01,190 --> 00:04:04,650
+Question 3: A tungsten lamp uses 100 J.
+
+68
+00:04:04,700 --> 00:04:06,800
+How much energy is wasted as heat?
+
+69
+00:04:06,850 --> 00:04:08,710
+Pause the video now.
+
+70
+00:04:08,760 --> 00:04:11,440
+Answer: 85 J.
+
+71
+00:04:11,490 --> 00:04:15,310
+Question 4: Why can't sound travel through space?
+
+72
+00:04:15,360 --> 00:04:17,240
+Pause the video now.
+
+73
+00:04:17,290 --> 00:04:22,234
+Answer: Space is a vacuum – there are no particles to vibrate.

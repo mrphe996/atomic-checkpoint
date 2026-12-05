@@ -1,0 +1,155 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:04,270
+Lesson 11.1: Energy stores.
+
+4
+00:00:04,320 --> 00:00:10,680
+In this lesson, you will learn to name and give examples of energy stores, and use joules and kilojoules.
+
+5
+00:00:10,730 --> 00:00:21,020
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,070 --> 00:00:24,170
+Welcome to Unit 11: Energy.
+
+7
+00:00:24,220 --> 00:00:29,580
+At a hydroelectric dam, rushing water spins turbines that turn a generator,
+
+8
+00:00:29,630 --> 00:00:33,510
+making electricity. You use energy every time you throw a ball,
+
+9
+00:00:33,560 --> 00:00:35,500
+switch on a light or boil water.
+
+10
+00:00:35,550 --> 00:00:36,690
+But what is energy,
+
+11
+00:00:36,740 --> 00:00:40,210
+and how does it get from one place to another?
+
+12
+00:00:40,260 --> 00:00:43,070
+Energy can be stored and used later.
+
+13
+00:00:43,120 --> 00:00:45,280
+Moving objects have kinetic energy.
+
+14
+00:00:45,330 --> 00:00:48,990
+The faster an object moves, the more kinetic energy it has,
+
+15
+00:00:49,040 --> 00:00:51,850
+so a speeding truck has lots of it.
+
+16
+00:00:51,900 --> 00:00:56,460
+Objects above the ground store gravitational potential energy.
+
+17
+00:00:56,510 --> 00:01:01,870
+If two identical books sit at different heights, the higher one stores more.
+
+18
+00:01:01,920 --> 00:01:06,610
+Chemical energy is stored in the bonds that hold atoms together.
+
+19
+00:01:06,660 --> 00:01:09,920
+Food, fuels and batteries are chemical energy stores.
+
+20
+00:01:09,970 --> 00:01:14,010
+When it's released, it can power things, including you!
+
+21
+00:01:14,060 --> 00:01:19,530
+Energy is measured in joules, named after the scientist James Prescott Joule.
+
+22
+00:01:19,580 --> 00:01:21,340
+One kilojoule is 1000 joules.
+
+23
+00:01:21,390 --> 00:01:25,570
+A large apple stores about 327 kilojoules, a bowl of rice about 536,
+
+24
+00:01:25,620 --> 00:01:29,210
+and a small chocolate bar about 1000 kilojoules!
+
+25
+00:01:29,260 --> 00:01:34,190
+Objects that are stretched or squashed store elastic potential energy.
+
+26
+00:01:34,240 --> 00:01:38,310
+As you land on a trampoline, its springs stretch and store energy,
+
+27
+00:01:38,360 --> 00:01:40,900
+which then bounces you back up.
+
+28
+00:01:40,950 --> 00:01:45,560
+Nuclear energy is stored in the nucleus, the centre of an atom.
+
+29
+00:01:45,610 --> 00:01:48,930
+Nuclear power stations use it to generate electricity,
+
+30
+00:01:48,980 --> 00:01:53,270
+though people disagree about whether this is a good option.
+
+31
+00:01:53,320 --> 00:01:57,690
+Thermal energy is the energy of the particles in an object,
+
+32
+00:01:57,740 --> 00:02:04,090
+mostly their vibrations. Hot geysers, your body, and even ice cubes all have thermal energy!
+
+33
+00:02:04,140 --> 00:02:10,660
+A class drops a tennis ball from different heights and measures how high it bounces.
+
+34
+00:02:10,710 --> 00:02:14,090
+The higher the drop, the higher the bounce.
+
+35
+00:02:14,140 --> 00:02:19,670
+A ball dropped from higher up starts with more gravitational potential energy.
+
+36
+00:02:19,720 --> 00:02:23,310
+But the bounce is always lower than the drop:
+
+37
+00:02:23,360 --> 00:02:25,980
+about 70 percent of the height.
+
+38
+00:02:26,030 --> 00:02:29,640
+Pause and decide: use the graph to predict the
+
+39
+00:02:29,690 --> 00:02:32,910
+bounce height for a drop of 250 centimetres.
