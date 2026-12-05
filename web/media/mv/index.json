@@ -354581,7 +354581,7 @@
     "s8u09v4k6": 166.62,
     "s8u09v4k7": 190.45
    },
-   "up": false
+   "up": true
   },
   "9.5": {
    "src": "media/mv/sc8/9-5.mp4?v=7876303",
@@ -354906,7 +354906,7 @@
     "s8u09v5k6": 176.29,
     "s8u09v5k7": 199.93
    },
-   "up": false
+   "up": true
   }
  },
  "sc9": {
@@ -356347,6 +356347,327 @@
     "s9u09v1k5": 145.59,
     "s9u09v1k6": 176.52,
     "s9u09v1k7": 205.0
+   },
+   "up": false
+  },
+  "9.2": {
+   "src": "media/mv/sc9/9-2.mp4?v=8530670",
+   "poster": "media/mv/sc9/9-2_poster.jpg",
+   "srt": "media/mv/sc9/9-2.srt",
+   "dur": 231.44,
+   "captions": [
+    [
+     7.86,
+     "Pumice is a rock that floats on water."
+    ],
+    [
+     10.42,
+     "Granite is a rock that sinks like a stone."
+    ],
+    [
+     13.25,
+     "Both are solid rock."
+    ],
+    [
+     15.15,
+     "How can two rocks be so different?"
+    ],
+    [
+     17.41,
+     "By the end of this lesson, you will explain it with particles."
+    ],
+    [
+     23.08,
+     "The particle model explains why density depends on the state."
+    ],
+    [
+     27.22,
+     "In a solid, the particles are tightly packed, so solids usually have the highest density."
+    ],
+    [
+     33.26,
+     "Liquids are a little less dense."
+    ],
+    [
+     35.43,
+     "In a gas, the particles are far apart, so the density is very low."
+    ],
+    [
+     40.45,
+     "Steam, for example, is about 1600 times less dense than liquid water: the same particles, spread far apart."
+    ],
+    [
+     49.1,
+     "Your turn."
+    ],
+    [
+     49.8,
+     "Complete the sentence about density and particles."
+    ],
+    [
+     53.3,
+     "Pause the video and type the missing words."
+    ],
+    [
+     57.71,
+     "Here are the densities of some common materials."
+    ],
+    [
+     61.25,
+     "Here is how I read the table."
+    ],
+    [
+     63.39,
+     "Iron is 7.9 grams per cubic centimetre, nearly eight times as dense as water."
+    ],
+    [
+     69.06,
+     "Cork is only 0.24."
+    ],
+    [
+     70.94,
+     "Notice ice."
+    ],
+    [
+     71.74,
+     "At 0.92, it is less dense than liquid water."
+    ],
+    [
+     74.94,
+     "That is unusual: most substances are densest as solids."
+    ],
+    [
+     78.94,
+     "It is why ice floats."
+    ],
+    [
+     81.02,
+     "Your turn."
+    ],
+    [
+     81.71,
+     "Read the table."
+    ],
+    [
+     82.75,
+     "Pause the video and type the answer."
+    ],
+    [
+     86.63,
+     "When a substance is heated, its particles move faster and spread out."
+    ],
+    [
+     91.28,
+     "It expands."
+    ],
+    [
+     92.02,
+     "Now think about the air inside a hot-air balloon when the burner is lit."
+    ],
+    [
+     97.42,
+     "Predict."
+    ],
+    [
+     97.97,
+     "What happens to the density of the air inside the balloon?"
+    ],
+    [
+     101.96,
+     "Pause the video and choose."
+    ],
+    [
+     105.22,
+     "Its density decreases."
+    ],
+    [
+     106.7,
+     "The same mass of air now takes up more volume."
+    ],
+    [
+     109.8,
+     "Hot air is less dense than the cold air around it, so it rises, and lifts the balloon."
+    ],
+    [
+     116.15,
+     "Back to pumice."
+    ],
+    [
+     117.19,
+     "It formed when frothy lava cooled quickly, trapping thousands of tiny bubbles of gas inside it."
+    ],
+    [
+     123.78,
+     "Granite cooled slowly, deep underground, with no bubbles."
+    ],
+    [
+     128.29,
+     "Predict."
+    ],
+    [
+     128.85,
+     "Why does pumice float when granite sinks?"
+    ],
+    [
+     131.76,
+     "Pause the video and choose."
+    ],
+    [
+     135.07,
+     "The trapped gas has a very low density."
+    ],
+    [
+     137.7,
+     "Pumice is a mix of rock and gas, so its average density is less than water's."
+    ],
+    [
+     142.89,
+     "Granite has no gas, so its density, about 2.7, is far more than water's."
+    ],
+    [
+     148.3,
+     "A student concludes: all metals are denser than water."
+    ],
+    [
+     152.17,
+     "Let's test the conclusion with evidence."
+    ],
+    [
+     155.04,
+     "Lithium is a metal with a density of 0.53 grams per cubic centimetre."
+    ],
+    [
+     160.0,
+     "It floats on water!"
+    ],
+    [
+     161.91,
+     "One counter-example is enough to show that the conclusion is too strong."
+    ],
+    [
+     166.88,
+     "A better conclusion: most metals are denser than water."
+    ],
+    [
+     171.23,
+     "Your turn."
+    ],
+    [
+     171.93,
+     "Complete the sentence about heating."
+    ],
+    [
+     174.47,
+     "Pause the video and type the missing words."
+    ],
+    [
+     178.9,
+     "Go back to the start."
+    ],
+    [
+     180.34,
+     "Explain to yourself why pumice floats and granite sinks."
+    ],
+    [
+     184.2,
+     "Then listen."
+    ],
+    [
+     189.57,
+     "Pumice is full of trapped gas, and gas has a very low density, so the pumice's average density is less than water's."
+    ],
+    [
+     197.3,
+     "Granite has none, so it is denser than water."
+    ],
+    [
+     200.85,
+     "Remember."
+    ],
+    [
+     201.48,
+     "Solids are usually densest and gases least dense, because of how the particles are packed."
+    ],
+    [
+     207.76,
+     "Heating makes a substance expand, so its density decreases."
+    ],
+    [
+     212.42,
+     "Your turn."
+    ],
+    [
+     213.12,
+     "Match each observation to its explanation."
+    ],
+    [
+     216.05,
+     "Pause the video and match them."
+    ],
+    [
+     219.61,
+     "One more."
+    ],
+    [
+     220.24,
+     "Match each material to its density."
+    ],
+    [
+     222.67,
+     "Pause the video and match them."
+    ],
+    [
+     226.23,
+     "Great work! Now practise lesson 9.2 on Camday."
+    ]
+   ],
+   "times": {
+    "s9u09v2k1": 56.66,
+    "s9u09v2k2": 85.58,
+    "s9u09v2k3": 104.17,
+    "s9u09v2k4": 134.02,
+    "s9u09v2k5": 177.85,
+    "s9u09v2k6": 218.56,
+    "s9u09v2k7": 225.18
+   },
+   "chapters": [
+    [
+     7.62,
+     "Floating rock"
+    ],
+    [
+     22.83,
+     "Particles and density"
+    ],
+    [
+     57.46,
+     "Read the data"
+    ],
+    [
+     86.38,
+     "Predict, watch, explain: heating air"
+    ],
+    [
+     115.9,
+     "New situation: the pumice"
+    ],
+    [
+     148.05,
+     "Common mistake: 'metals are always denser'"
+    ],
+    [
+     178.65,
+     "Back to the floating rock"
+    ]
+   ],
+   "rev": {
+    "s9u09v2k1": 22.83,
+    "s9u09v2k2": 57.46,
+    "s9u09v2k3": 86.38,
+    "s9u09v2k4": 115.9,
+    "s9u09v2k5": 148.05,
+    "s9u09v2k6": 178.65,
+    "s9u09v2k7": 178.65
    },
    "up": false
   }
