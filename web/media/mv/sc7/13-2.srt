@@ -1,0 +1,239 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,640
+Stage 7 Science.
+
+3
+00:00:02,690 --> 00:00:05,150
+Lesson 13.2: Movement of tectonic plates.
+
+4
+00:00:05,200 --> 00:00:12,090
+In this lesson, you will learn to explain how earthquakes, volcanoes and fold mountains form at plate boundaries.
+
+5
+00:00:12,140 --> 00:00:22,480
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,530 --> 00:00:26,140
+The place where two or more plates meet is a plate boundary.
+
+7
+00:00:26,190 --> 00:00:27,540
+Over millions of years,
+
+8
+00:00:27,590 --> 00:00:31,870
+moving plates can create oceans and mountains and even move continents.
+
+9
+00:00:31,920 --> 00:00:36,810
+At a transform boundary, two plates slide past each other in opposite directions.
+
+10
+00:00:36,860 --> 00:00:39,110
+This can cause earthquakes.
+
+11
+00:00:39,160 --> 00:00:43,460
+At a divergent boundary, plates move away from each other.
+
+12
+00:00:43,510 --> 00:00:47,600
+Magma rises into the gap, forming volcanoes and valleys.
+
+13
+00:00:47,650 --> 00:00:54,110
+At a convergent boundary, plates collide, pushing the land up into fold mountains.
+
+14
+00:00:54,160 --> 00:00:58,860
+Four flat layers of coloured modelling clay are stacked on a table,
+
+15
+00:00:58,910 --> 00:01:00,100
+like layers of rock.
+
+16
+00:01:00,150 --> 00:01:03,260
+Two hands push them slowly together from both ends.
+
+17
+00:01:03,310 --> 00:01:05,730
+Predict: what will happen to the layers?
+
+18
+00:01:05,780 --> 00:01:07,460
+Pause and decide.
+
+19
+00:01:07,510 --> 00:01:12,250
+Watch. The ends are pushed slowly towards each other.
+
+20
+00:01:12,300 --> 00:01:16,520
+The layers bend and fold upwards into hills and valleys.
+
+21
+00:01:16,570 --> 00:01:18,960
+They stay in the same order.
+
+22
+00:01:19,010 --> 00:01:20,980
+Explain what you saw.
+
+23
+00:01:21,030 --> 00:01:26,550
+The pushes model two continental plates moving towards each other at a convergent boundary.
+
+24
+00:01:26,600 --> 00:01:30,040
+The rock layers have nowhere to go, so they fold upwards,
+
+25
+00:01:30,090 --> 00:01:33,530
+forming fold mountains. This is how the Himalayas formed.
+
+26
+00:01:33,580 --> 00:01:36,590
+Pause and explain it in your own words.
+
+27
+00:01:36,640 --> 00:01:41,240
+The plates are always moving, so the ground is always moving too.
+
+28
+00:01:41,290 --> 00:01:42,790
+Usually we can't feel it.
+
+29
+00:01:42,840 --> 00:01:45,410
+But sometimes the ground shakes violently.
+
+30
+00:01:45,460 --> 00:01:47,360
+That's an earthquake.
+
+31
+00:01:47,410 --> 00:01:51,100
+Earthquakes often happen at transform boundaries.
+
+32
+00:01:51,150 --> 00:01:54,530
+Friction can make the plates stick, so stress builds up.
+
+33
+00:01:54,580 --> 00:01:58,510
+Eventually the stress is too great, and the plates move suddenly,
+
+34
+00:01:58,560 --> 00:02:02,620
+releasing a huge amount of energy as seismic waves, or shock waves,
+
+35
+00:02:02,670 --> 00:02:04,990
+which make the ground shake.
+
+36
+00:02:05,040 --> 00:02:09,600
+The point underground where the earthquake starts is the focus.
+
+37
+00:02:09,650 --> 00:02:13,280
+The point on the surface directly above it is the epicentre.
+
+38
+00:02:13,330 --> 00:02:17,870
+Indonesia has many earthquakes, because three plates meet there.
+
+39
+00:02:17,920 --> 00:02:22,270
+A volcano is a vent in the crust where magma and gases escape.
+
+40
+00:02:22,320 --> 00:02:26,930
+Volcanoes form at weak points, often at divergent and convergent boundaries.
+
+41
+00:02:26,980 --> 00:02:29,990
+Magma is less dense than the solid rock around it,
+
+42
+00:02:30,040 --> 00:02:32,810
+so it rises and is trapped in a magma chamber,
+
+43
+00:02:32,860 --> 00:02:35,010
+where pressure builds up.
+
+44
+00:02:35,060 --> 00:02:39,780
+When the pressure gets too high, magma pushes up through the vent,
+
+45
+00:02:39,830 --> 00:02:41,190
+and the volcano erupts.
+
+46
+00:02:41,240 --> 00:02:44,000
+Magma that reaches the surface is called lava.
+
+47
+00:02:44,050 --> 00:02:47,370
+Over time, layers of lava and ash build up into a cone.
+
+48
+00:02:47,420 --> 00:02:50,000
+There are about 600 active volcanoes today.
+
+49
+00:02:50,050 --> 00:02:55,130
+Mount Vesuvius destroyed the Roman city of Pompeii almost 2000 years ago.
+
+50
+00:02:55,180 --> 00:02:59,750
+Magma also heats underground water, making hot water and steam.
+
+51
+00:02:59,800 --> 00:03:04,860
+Geothermal power plants use this thermal energy to generate electricity.
+
+52
+00:03:04,910 --> 00:03:08,280
+Fold mountains form at convergent boundaries,
+
+53
+00:03:08,330 --> 00:03:12,260
+where two continental plates move towards each other.
+
+54
+00:03:12,310 --> 00:03:17,850
+The movement forces the rock layers to fold upwards, forming hills, mountains,
+
+55
+00:03:17,900 --> 00:03:20,380
+or even whole mountain ranges.
+
+56
+00:03:20,430 --> 00:03:24,290
+The Himalayas formed about 50 million years ago when
+
+57
+00:03:24,340 --> 00:03:27,230
+the Indian Plate pushed into the Eurasian Plate.
+
+58
+00:03:27,280 --> 00:03:29,130
+The plates are still colliding,
+
+59
+00:03:29,180 --> 00:03:33,540
+so Mount Everest may still be growing by up to half a centimetre a year!
+
+60
+00:03:33,590 --> 00:03:38,076
+You can model this by gently pushing two sheets of paper together.

@@ -1,0 +1,199 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:04,400
+Lesson 13.4: The water cycle.
+
+4
+00:00:04,450 --> 00:00:08,860
+In this lesson, you will learn to describe the stages of the water cycle.
+
+5
+00:00:08,910 --> 00:00:19,200
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:19,250 --> 00:00:23,530
+The water cycle describes how water moves continuously around the Earth.
+
+7
+00:00:23,580 --> 00:00:27,620
+First, evaporation: the Sun heats water in oceans, lakes and rivers,
+
+8
+00:00:27,670 --> 00:00:31,700
+and it turns into water vapour, which rises into the air.
+
+9
+00:00:31,750 --> 00:00:35,030
+Next, condensation: as water vapour rises,
+
+10
+00:00:35,080 --> 00:00:38,060
+it cools and changes into tiny droplets of water,
+
+11
+00:00:38,110 --> 00:00:40,500
+which collect to form clouds.
+
+12
+00:00:40,550 --> 00:00:45,220
+As droplets grow larger and heavier, they fall as precipitation,
+
+13
+00:00:45,270 --> 00:00:47,190
+such as rain or snow.
+
+14
+00:00:47,240 --> 00:00:52,060
+Water then flows across the land as run-off, and collects in rivers,
+
+15
+00:00:52,110 --> 00:00:56,130
+lakes and oceans. Some soaks into the ground to become groundwater,
+
+16
+00:00:56,180 --> 00:00:58,980
+which can also flow back to the sea.
+
+17
+00:00:59,030 --> 00:01:01,670
+And so the cycle goes on and on:
+
+18
+00:01:01,720 --> 00:01:05,870
+the rain falling on you today could have been in the ocean yesterday!
+
+19
+00:01:05,920 --> 00:01:08,550
+You can model it with warm water in a glass,
+
+20
+00:01:08,600 --> 00:01:12,250
+covered with cling film and topped with ice cubes.
+
+21
+00:01:12,300 --> 00:01:16,400
+A bowl of warm salty water has an empty cup in the middle.
+
+22
+00:01:16,450 --> 00:01:20,140
+The bowl is covered with cling film, with an ice cube on top,
+
+23
+00:01:20,190 --> 00:01:21,360
+right above the cup.
+
+24
+00:01:21,410 --> 00:01:23,870
+Predict: will any water get into the cup?
+
+25
+00:01:23,920 --> 00:01:24,910
+Will it be salty?
+
+26
+00:01:24,960 --> 00:01:26,600
+Pause and decide.
+
+27
+00:01:26,650 --> 00:01:30,260
+Watch. The bowl is left in the sun for an hour.
+
+28
+00:01:30,310 --> 00:01:33,350
+Tiny drops appear under the cling film.
+
+29
+00:01:33,400 --> 00:01:37,560
+The drops run to the lowest point and drip into the cup.
+
+30
+00:01:37,610 --> 00:01:40,810
+The water in the cup does not taste salty.
+
+31
+00:01:40,860 --> 00:01:42,810
+Explain what you saw.
+
+32
+00:01:42,860 --> 00:01:46,080
+The warm water evaporated, but the salt stayed behind.
+
+33
+00:01:46,130 --> 00:01:50,610
+The water vapour cooled under the cold cling film and condensed into drops,
+
+34
+00:01:50,660 --> 00:01:52,670
+which fell like rain into the cup.
+
+35
+00:01:52,720 --> 00:01:57,210
+This models evaporation, condensation and precipitation in the water cycle.
+
+36
+00:01:57,260 --> 00:02:00,240
+Pause and explain it in your own words.
+
+37
+00:02:00,290 --> 00:02:02,640
+Now it is your turn to shine!
+
+38
+00:02:02,690 --> 00:02:07,220
+Pause the video after each question and try to answer it first.
+
+39
+00:02:07,270 --> 00:02:11,230
+Question 1: Which layer of the Earth is the hottest?
+
+40
+00:02:11,280 --> 00:02:13,160
+Pause the video now.
+
+41
+00:02:13,210 --> 00:02:16,180
+Answer: The inner core.
+
+42
+00:02:16,230 --> 00:02:20,730
+Question 2: What type of plate boundary forms fold mountains?
+
+43
+00:02:20,780 --> 00:02:22,650
+Pause the video now.
+
+44
+00:02:22,700 --> 00:02:27,000
+Answer: A convergent boundary – plates collide.
+
+45
+00:02:27,050 --> 00:02:30,720
+Question 3: Which gas makes up most of the air?
+
+46
+00:02:30,770 --> 00:02:32,630
+Pause the video now.
+
+47
+00:02:32,680 --> 00:02:35,930
+Answer: Nitrogen – about 78%.
+
+48
+00:02:35,980 --> 00:02:41,970
+Question 4: Name the process in which water vapour turns into droplets to form clouds.
+
+49
+00:02:42,020 --> 00:02:43,870
+Pause the video now.
+
+50
+00:02:43,920 --> 00:02:46,571
+Answer: Condensation.

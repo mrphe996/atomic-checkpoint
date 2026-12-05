@@ -1,0 +1,171 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:04,820
+Lesson 13.3: The Earth's atmosphere.
+
+4
+00:00:04,870 --> 00:00:11,710
+In this lesson, you will learn to describe the composition of air and how natural events and pollution change it.
+
+5
+00:00:11,760 --> 00:00:22,040
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,090 --> 00:00:26,090
+The Earth is surrounded by a layer of air called the atmosphere.
+
+7
+00:00:26,140 --> 00:00:29,880
+Air is a mixture of gases, and the biggest part, 78 percent,
+
+8
+00:00:29,930 --> 00:00:32,500
+about four-fifths, is nitrogen!
+
+9
+00:00:32,550 --> 00:00:37,510
+Oxygen, the gas we need to breathe, makes up only about 21 percent.
+
+10
+00:00:37,560 --> 00:00:42,430
+Together, nitrogen and oxygen make up 99 percent of clean, dry air.
+
+11
+00:00:42,480 --> 00:00:46,520
+The last 1 percent is carbon dioxide and other gases.
+
+12
+00:00:46,570 --> 00:00:50,760
+Even small changes in carbon dioxide have big effects on the Earth.
+
+13
+00:00:50,810 --> 00:00:53,040
+Real air also contains water vapour.
+
+14
+00:00:53,090 --> 00:00:56,340
+The amount, called humidity, is higher on warm days,
+
+15
+00:00:56,390 --> 00:00:59,600
+because warm air holds more water vapour.
+
+16
+00:00:59,650 --> 00:01:02,360
+The composition of air can change.
+
+17
+00:01:02,410 --> 00:01:07,300
+Natural emissions add gases: a volcanic eruption releases ash, carbon dioxide,
+
+18
+00:01:07,350 --> 00:01:09,330
+water vapour and sulfur dioxide,
+
+19
+00:01:09,380 --> 00:01:14,120
+and every living thing gives off carbon dioxide when it respires.
+
+20
+00:01:14,170 --> 00:01:16,760
+Pollution changes the air too.
+
+21
+00:01:16,810 --> 00:01:19,100
+Burning fossil fuels in power plants,
+
+22
+00:01:19,150 --> 00:01:23,280
+factories and vehicles releases pollutants such as sulfur dioxide,
+
+23
+00:01:23,330 --> 00:01:27,340
+oxides of nitrogen and tiny particles called particulate matter,
+
+24
+00:01:27,390 --> 00:01:29,550
+which can cause breathing problems.
+
+25
+00:01:29,600 --> 00:01:33,240
+It also increases the carbon dioxide in the air.
+
+26
+00:01:33,290 --> 00:01:38,730
+Since 1958, scientists have measured carbon dioxide in the air at Mauna Loa,
+
+27
+00:01:38,780 --> 00:01:40,080
+a mountain in Hawaii.
+
+28
+00:01:40,130 --> 00:01:42,670
+The unit is parts per million.
+
+29
+00:01:42,720 --> 00:01:46,670
+In 1960 the level was about 317 parts per million.
+
+30
+00:01:46,720 --> 00:01:49,530
+By 2024 it had risen to about 425.
+
+31
+00:01:49,580 --> 00:01:52,090
+The line is getting steeper:
+
+32
+00:01:52,140 --> 00:01:56,260
+carbon dioxide is rising faster now than in the 1960s.
+
+33
+00:01:56,310 --> 00:02:02,150
+Pause and decide: what human activity is the main cause of this rise?
+
+34
+00:02:02,200 --> 00:02:07,590
+Scientists have been measuring carbon dioxide in the atmosphere for decades,
+
+35
+00:02:07,640 --> 00:02:09,380
+and the amount keeps rising.
+
+36
+00:02:09,430 --> 00:02:11,030
+Carbon dioxide traps heat,
+
+37
+00:02:11,080 --> 00:02:15,210
+so more of it causes global warming and climate change.
+
+38
+00:02:15,260 --> 00:02:21,010
+NASA has attached an instrument called OCO-3 to the International Space Station.
+
+39
+00:02:21,060 --> 00:02:26,240
+It can measure carbon dioxide in the atmosphere 72 thousand times a day!
+
+40
+00:02:26,290 --> 00:02:31,830
+The data show that tropical forests absorb carbon dioxide for photosynthesis.
+
+41
+00:02:31,880 --> 00:02:36,430
+But when forests are cut down and burnt, more carbon dioxide is released,
+
+42
+00:02:36,480 --> 00:02:38,830
+and fewer trees are left to absorb it.
+
+43
+00:02:38,880 --> 00:02:43,408
+Information like this helps us find solutions to climate change.
