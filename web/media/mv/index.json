@@ -14521,439 +14521,532 @@
    "burned": true
   },
   "9.3": {
-   "src": "media/mv/s7/9-3.mp4",
+   "src": "media/mv/s7/9-3.mp4?v=11342879",
    "poster": "media/mv/s7/9-3_poster.jpg",
    "srt": "media/mv/s7/9-3.srt",
-   "dur": 326.56,
+   "dur": 303.24,
    "captions": [
     [
-     6.32,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.68,
+     "Stage 7 Maths."
+    ],
+    [
+     2.51,
+     "Lesson 9.3: Using the nth term."
+    ],
+    [
+     4.36,
+     "In this lesson, you will learn to use a position-to-term rule (nth term) to generate terms of a sequence."
+    ],
+    [
+     10.64,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     19.83,
      "Cinema tickets cost 7 dollars each."
     ],
     [
-     9.24,
+     22.33,
      "1 ticket costs 7 dollars, 2 tickets cost 14 dollars, and 3 tickets cost 21 dollars."
     ],
     [
-     16.72,
+     28.83,
      "How much do 20 tickets cost?"
     ],
     [
-     18.76,
+     30.61,
      "Pause the video and work it out."
     ],
     [
-     22.5,
+     34.05,
      "You could keep adding 7, twenty times."
     ],
     [
-     25.21,
+     36.43,
      "But there is a faster way: multiply the number of tickets by 7."
     ],
     [
-     30.24,
+     40.93,
      "20 times 7 is 140."
     ],
     [
-     32.34,
+     42.76,
      "20 tickets cost 140 dollars."
     ],
     [
-     36.15,
+     46.14,
      "Remember: in algebra, a letter stands for a number."
     ],
     [
-     39.83,
+     49.36,
      "7 n means 7 times n."
     ],
     [
-     41.83,
+     51.17,
      "And n plus 3 means n, add 3."
     ],
     [
-     44.18,
+     53.19,
      "If n is 9, then 7 n is 63, and n plus 3 is 12."
     ],
     [
-     48.59,
+     57.06,
      "Write the ticket prices in a table."
     ],
     [
-     50.93,
+     59.1,
      "The position number, n, says where each term is: first, second, third."
     ],
     [
-     56.17,
+     63.72,
      "Compare each term with its position number."
     ],
     [
-     60.05,
+     67.08,
      "7 is 1 times 7."
     ],
     [
-     61.4,
+     68.26,
      "14 is 2 times 7."
     ],
     [
-     62.84,
+     69.51,
      "21 is 3 times 7."
     ],
     [
-     64.83,
+     71.31,
      "Every term is 7 times its position number."
     ],
     [
-     67.78,
+     73.79,
      "So the term in position n is 7 n."
     ],
     [
-     70.1,
+     75.74,
      "We call this the nth term."
     ],
     [
-     72.48,
+     77.82,
      "A term-to-term rule gets the next term."
     ],
     [
-     75.08,
+     80.08,
      "The nth term rule gets any term, straight from its position."
     ],
     [
-     79.64,
+     84.11,
      "Now look at this sequence: 4, 5, 6, 7, 8."
     ],
     [
-     82.77,
+     86.88,
      "It is not a times table."
     ],
     [
-     85.15,
+     89.04,
      "Compare each term with its position number."
     ],
     [
-     88.7,
+     92.07,
      "4 is 1 plus 3."
     ],
     [
-     89.86,
+     93.05,
      "5 is 2 plus 3."
     ],
     [
-     91.01,
+     94.04,
      "6 is 3 plus 3."
     ],
     [
-     92.17,
+     95.02,
      "Each term is 3 more than its position."
     ],
     [
-     95.86,
+     98.24,
      "So the nth term is n plus 3."
     ],
     [
-     98.5,
+     100.63,
      "Your turn."
     ],
     [
-     99.22,
+     101.26,
      "The nth term of a sequence is n plus 8."
     ],
     [
-     102.04,
+     103.72,
      "What is the 15th term?"
     ],
     [
-     103.63,
+     105.1,
      "Pause the video and try it."
     ],
     [
-     106.98,
+     108.2,
      "For the 15th term, n is 15."
     ],
     [
-     109.8,
+     110.69,
      "15 plus 8 is 23."
     ],
     [
-     112.02,
+     112.71,
      "Here is the method."
     ],
     [
-     113.42,
+     113.94,
      "Step 1: write the sequence in a table, under the position numbers 1, 2, 3."
     ],
     [
-     119.44,
+     119.3,
      "Step 2: if the terms are a times table, multiply."
     ],
     [
-     123.03,
+     122.41,
      "The 9 times table has nth term 9 n."
     ],
     [
-     126.15,
+     125.18,
      "Step 3: if each term is a fixed amount more or less than its position, add or subtract that amount."
     ],
     [
-     133.53,
+     131.61,
      "Step 4: check your rule with the 1st, 2nd and 3rd terms."
     ],
     [
-     138.61,
+     136.07,
      "Find the nth term of 12, 24, 36, 48."
     ],
     [
-     142.15,
+     139.07,
      "Then find the 20th term."
     ],
     [
-     145.06,
+     141.61,
      "12 is 1 times 12."
     ],
     [
-     146.78,
+     143.11,
      "24 is 2 times 12."
     ],
     [
-     148.5,
+     144.6,
      "36 is 3 times 12."
     ],
     [
-     150.22,
+     146.1,
      "It is the 12 times table, so the nth term is 12 n."
     ],
     [
-     155.83,
+     151.04,
      "For the 20th term, n is 20."
     ],
     [
-     158.8,
+     153.67,
      "12 times 20 is 240."
     ],
     [
-     161.43,
+     156.08,
      "Find the nth term of 21, 22, 23, 24."
     ],
     [
-     164.95,
+     159.14,
      "Then find the 50th term."
     ],
     [
-     167.85,
+     161.74,
      "21 minus 1 is 20."
     ],
     [
-     169.48,
+     163.18,
      "22 minus 2 is 20."
     ],
     [
-     171.11,
+     164.62,
      "23 minus 3 is 20."
     ],
     [
-     172.74,
+     166.06,
      "Each term is 20 more than its position."
     ],
     [
-     176.49,
+     169.36,
      "The nth term is n plus 20."
     ],
     [
-     179.53,
+     172.12,
      "For the 50th term, 50 plus 20 is 70."
     ],
     [
-     183.92,
+     176.08,
      "Write the first 4 terms of the sequence with nth term n minus 6."
     ],
     [
-     188.84,
+     180.67,
      "Put in n equals 1: 1 minus 6 is negative 5."
     ],
     [
-     192.42,
+     183.77,
      "For n equals 2: 2 minus 6 is negative 4."
     ],
     [
-     196.29,
+     187.2,
      "Then negative 3, and negative 2."
     ],
     [
-     198.85,
+     189.41,
      "The sequence is negative 5, negative 4, negative 3, negative 2."
     ],
     [
-     204.43,
+     194.32,
      "The nth term of a sequence is 8 n."
     ],
     [
-     207.01,
+     196.5,
      "Which term is equal to 96?"
     ],
     [
-     209.54,
+     198.71,
      "8 times n is 96."
     ],
     [
-     211.0,
+     199.97,
      "Use the inverse: 96 divided by 8 is 12."
     ],
     [
-     214.57,
+     203.04,
      "It is the 12th term."
     ],
     [
-     216.95,
+     205.17,
      "Is 50 in this sequence?"
     ],
     [
-     218.93,
+     206.88,
      "50 divided by 8 is 6.25."
     ],
     [
-     221.0,
+     208.67,
      "That is not a whole number, so 50 is not a term."
     ],
     [
-     225.7,
+     212.8,
      "Your turn."
     ],
     [
-     226.43,
+     213.45,
      "The nth term is 6 n."
     ],
     [
-     227.9,
+     214.73,
      "Which term is equal to 54?"
     ],
     [
-     229.82,
+     216.41,
      "Pause the video and try it."
     ],
     [
-     233.21,
+     219.55,
      "54 divided by 6 is 9."
     ],
     [
-     235.18,
+     221.23,
      "It is the 9th term."
     ],
     [
-     236.97,
+     222.76,
      "Check: 6 times 9 is 54."
     ],
     [
-     239.68,
+     225.16,
      "Find the nth term of 5, 10, 15, 20."
     ],
     [
-     242.57,
+     227.67,
      "Here is Ben's working."
     ],
     [
-     244.38,
+     229.25,
      "Which line goes wrong first?"
     ],
     [
-     247.24,
+     231.81,
      "Line 2 is wrong."
     ],
     [
-     248.44,
+     232.85,
      "Add 5 is the term-to-term rule."
     ],
     [
-     250.77,
+     234.88,
      "Test n plus 5 with n equals 1: it gives 6, but the first term is 5."
     ],
     [
-     256.34,
+     239.79,
      "This is the 5 times table."
     ],
     [
-     258.39,
+     241.62,
      "The nth term is 5 n, and the 10th term is 50."
     ],
     [
-     262.49,
+     245.34,
      "On many streets, the houses on one side have even numbers: 2, 4, 6, 8."
     ],
     [
-     267.6,
+     249.76,
      "The nth house on that side is number 2 n."
     ],
     [
-     271.15,
+     252.9,
      "A resting adult heart beats about 70 times every minute."
     ],
     [
-     275.31,
+     256.56,
      "After n minutes, that is about 70 n beats."
     ],
     [
-     278.98,
+     259.85,
      "In 1 day there are 1,440 minutes."
     ],
     [
-     282.54,
+     262.9,
      "70 times 1,440 is about 100,000 beats, every day."
     ],
     [
-     288.37,
+     267.98,
      "One last question."
     ],
     [
-     289.67,
+     269.11,
      "The nth term is n minus 7."
     ],
     [
-     291.55,
+     270.74,
      "Find the 3rd term."
     ],
     [
-     292.84,
+     271.87,
      "Pause the video and answer."
     ],
     [
-     296.19,
+     274.97,
      "For the 3rd term, n is 3."
     ],
     [
-     298.29,
+     276.82,
      "3 minus 7 is negative 4."
     ],
     [
-     300.85,
+     279.15,
      "To remember: the position number n tells you where a term is."
     ],
     [
-     304.98,
+     282.75,
      "The nth term rule turns n into the term."
     ],
     [
-     308.23,
+     285.66,
      "A times table sequence has an nth term like 7 n."
     ],
     [
-     312.16,
+     289.15,
      "If each term is a fixed amount more or less than its position, add or subtract."
     ],
     [
-     318.07,
+     294.32,
      "Always test your rule with n equals 1."
     ],
     [
-     321.37,
+     297.21,
      "Great work! Now practise lesson 9.3 on Camday."
     ]
    ],
    "times": {
-    "9.3-k1": 21.45,
-    "9.3-k2": 105.93,
-    "9.3-k3": 232.16,
-    "9.3-k4": 295.14
+    "9.3-k1": 33.0,
+    "9.3-k2": 107.15,
+    "9.3-k3": 218.5,
+    "9.3-k4": 273.92
    },
-   "up": true
+   "chapters": [
+    [
+     19.58,
+     "Cinema tickets"
+    ],
+    [
+     33.8,
+     "Use the number of tickets"
+    ],
+    [
+     45.89,
+     "Letters for numbers"
+    ],
+    [
+     56.81,
+     "Position number and term"
+    ],
+    [
+     83.86,
+     "Rules that add or subtract"
+    ],
+    [
+     107.95,
+     "Check: the 15th term"
+    ],
+    [
+     112.46,
+     "How do I find the nth term?"
+    ],
+    [
+     135.82,
+     "A times-table sequence"
+    ],
+    [
+     155.82,
+     "An add sequence"
+    ],
+    [
+     175.83,
+     "Negative terms"
+    ],
+    [
+     194.07,
+     "Which position?"
+    ],
+    [
+     219.29,
+     "Check: 6n = 54"
+    ],
+    [
+     224.91,
+     "Spot the mistake"
+    ],
+    [
+     245.09,
+     "Rules that jump ahead"
+    ],
+    [
+     267.73,
+     "Quick check"
+    ],
+    [
+     278.89,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "9.3-k1": 19.58,
+    "9.3-k2": 83.86,
+    "9.3-k3": 194.07,
+    "9.3-k4": 245.09
+   },
+   "up": true,
+   "burned": true
   },
   "11.2": {
    "src": "media/mv/s7/11-2.mp4",
@@ -17863,487 +17956,584 @@
    "up": true
   },
   "9.1": {
-   "src": "media/mv/s7/9-1.mp4",
+   "src": "media/mv/s7/9-1.mp4?v=12592903",
    "poster": "media/mv/s7/9-1_poster.jpg",
    "srt": "media/mv/s7/9-1.srt",
-   "dur": 349.32,
+   "dur": 325.52,
    "captions": [
     [
-     7.28,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.68,
+     "Stage 7 Maths."
+    ],
+    [
+     2.51,
+     "Lesson 9.1: Generating sequences (1)."
+    ],
+    [
+     4.73,
+     "In this lesson, you will learn to generate sequences from a first term and a term-to-term rule, and find missing terms."
+    ],
+    [
+     11.84,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.03,
      "Lena puts 6 dollars in a money box in week 1."
     ],
     [
-     10.47,
+     23.86,
      "Every week after that, she adds 5 dollars."
     ],
     [
-     14.0,
+     27.04,
      "How much is in the box at the end of week 4?"
     ],
     [
-     17.0,
+     29.64,
      "Pause the video and work it out."
     ],
     [
-     20.58,
+     32.92,
      "Week 1: 6 dollars."
     ],
     [
-     22.47,
+     34.56,
      "Week 2: 6 plus 5 is 11."
     ],
     [
-     24.89,
+     36.66,
      "Week 3: 11 plus 5 is 16."
     ],
     [
-     27.41,
+     38.84,
      "Week 4: 16 plus 5 is 21."
     ],
     [
-     30.48,
+     41.58,
      "At the end of week 4, there are 21 dollars in the box."
     ],
     [
-     34.97,
+     45.74,
      "Remember: every operation has an inverse, which undoes it."
     ],
     [
-     38.96,
+     49.25,
      "Add and subtract undo each other."
     ],
     [
-     41.78,
+     51.79,
      "Multiply and divide undo each other too."
     ],
     [
-     45.15,
+     54.75,
      "Lena's amounts make a list: 6, 11, 16, 21."
     ],
     [
-     48.46,
+     57.61,
      "A list of numbers in a set order is called a sequence."
     ],
     [
-     53.26,
+     61.84,
      "Each number in the list is a term."
     ],
     [
-     55.56,
+     63.75,
      "Every term has a position: first, second, third, fourth."
     ],
     [
-     59.9,
+     67.46,
      "The position tells you where the term is."
     ],
     [
-     62.87,
+     70.08,
      "The value is the number itself."
     ],
     [
-     65.11,
+     72.06,
      "The 3rd term has the value 16."
     ],
     [
-     67.83,
+     74.53,
      "Now think about this."
     ],
     [
-     69.36,
+     75.83,
      "A sequence starts 2, 4."
     ],
     [
-     71.04,
+     77.26,
      "What is the next term?"
     ],
     [
-     72.64,
+     78.63,
      "Pause the video and decide."
     ],
     [
-     76.0,
+     81.71,
      "You cannot tell from two terms."
     ],
     [
-     78.34,
+     83.67,
      "The rule could be add 2, which gives 2, 4, 6."
     ],
     [
-     82.28,
+     87.06,
      "Or the rule could be multiply by 2, which gives 2, 4, 8."
     ],
     [
-     86.36,
+     90.68,
      "Both rules fit."
     ],
     [
-     88.0,
+     92.2,
      "With 3 or more terms, you can test a rule, and be sure."
     ],
     [
-     92.26,
+     95.93,
      "A term-to-term rule tells you how to get from one term to the next term."
     ],
     [
-     97.56,
+     100.56,
      "To build a sequence, you need 2 things: the first term, and the rule."
     ],
     [
-     102.74,
+     105.23,
      "First term 9, rule add 6."
     ],
     [
-     105.41,
+     107.58,
      "9 plus 6 is 15."
     ],
     [
-     107.02,
+     108.99,
      "15 plus 6 is 21."
     ],
     [
-     108.73,
+     110.5,
      "21 plus 6 is 27."
     ],
     [
-     111.0,
+     112.55,
      "Your turn."
     ],
     [
-     111.72,
+     113.18,
      "A sequence starts at 5, and the rule is add 4."
     ],
     [
-     115.04,
+     116.08,
      "What is the 4th term?"
     ],
     [
-     116.55,
+     117.4,
      "Pause the video and try it."
     ],
     [
-     119.9,
+     120.5,
      "5, then 9, then 13, then 17."
     ],
     [
-     122.67,
+     123.0,
      "The 4th term is 17."
     ],
     [
-     125.1,
+     125.25,
      "A rule is not always add."
     ],
     [
-     127.33,
+     127.19,
      "Each of these sequences starts at 60."
     ],
     [
-     130.63,
+     130.05,
      "Subtract 8 gives 60, 52, 44, 36."
     ],
     [
-     134.03,
+     133.08,
      "Divide by 2 gives 60, 30, 15, 7.5."
     ],
     [
-     138.49,
+     136.98,
      "And multiply by 2 gives 60, 120, 240, 480."
     ],
     [
-     144.12,
+     141.95,
      "Here is the method."
     ],
     [
-     145.44,
+     143.1,
      "Step 1: find the rule, or read it from the question."
     ],
     [
-     149.6,
+     146.82,
      "Step 2: find a term you know, next to the gap."
     ],
     [
-     153.3,
+     150.13,
      "Step 3: to move right, to a later term, use the rule."
     ],
     [
-     156.86,
+     153.26,
      "To move left, to an earlier term, use the inverse."
     ],
     [
-     160.76,
+     156.77,
      "Step 4: check by running the rule along the whole sequence."
     ],
     [
-     165.55,
+     160.99,
      "The first term is 5."
     ],
     [
-     167.02,
+     162.33,
      "The rule is multiply by 3."
     ],
     [
-     168.94,
+     164.07,
      "Write the first 4 terms."
     ],
     [
-     171.27,
+     166.23,
      "5 times 3 is 15."
     ],
     [
-     173.25,
+     167.94,
      "15 times 3 is 45."
     ],
     [
-     175.35,
+     169.77,
      "45 times 3 is 135."
     ],
     [
-     178.13,
+     172.25,
      "The sequence is 5, 15, 45, 135."
     ],
     [
-     180.81,
+     174.61,
      "Multiplying makes a sequence grow very quickly."
     ],
     [
-     185.41,
+     178.73,
      "The first term is 2."
     ],
     [
-     186.92,
+     180.05,
      "The rule is: multiply by 3, then subtract 1."
     ],
     [
-     190.22,
+     182.96,
      "Write the first 4 terms."
     ],
     [
-     192.57,
+     185.1,
      "2 times 3 is 6, subtract 1 is 5."
     ],
     [
-     196.15,
+     188.29,
      "5 times 3 is 15, subtract 1 is 14."
     ],
     [
-     199.69,
+     191.38,
      "And 14 times 3 is 42, subtract 1 is 41."
     ],
     [
-     204.3,
+     195.48,
      "The sequence is 2, 5, 14, 41."
     ],
     [
-     207.79,
+     198.58,
      "The rule is subtract 6."
     ],
     [
-     209.69,
+     200.23,
      "The 3rd term is 10."
     ],
     [
-     211.26,
+     201.6,
      "Find the first 4 terms."
     ],
     [
-     213.17,
+     203.25,
      "First, put 10 in the 3rd position."
     ],
     [
-     216.53,
+     206.25,
      "To move right, use the rule."
     ],
     [
-     218.86,
+     208.31,
      "10 minus 6 is 4."
     ],
     [
-     220.2,
+     209.49,
      "The 4th term is 4."
     ],
     [
-     222.25,
+     211.36,
      "To move left, use the inverse: add 6."
     ],
     [
-     225.71,
+     214.36,
      "10 plus 6 is 16, and 16 plus 6 is 22."
     ],
     [
-     229.72,
+     217.91,
      "The sequence is 22, 16, 10, 4."
     ],
     [
-     232.38,
+     220.24,
      "Check: it goes down by 6 each time."
     ],
     [
-     236.03,
+     223.52,
      "Find the missing terms: 14, blank, blank, 38."
     ],
     [
-     239.52,
+     226.56,
      "The rule is add a number."
     ],
     [
-     242.01,
+     228.81,
      "From 14 to 38 there are 3 steps."
     ],
     [
-     244.58,
+     231.13,
      "Count the gaps, not the boxes."
     ],
     [
-     247.54,
+     233.86,
      "38 minus 14 is 24."
     ],
     [
-     249.34,
+     235.41,
      "24 divided by 3 is 8."
     ],
     [
-     251.43,
+     237.21,
      "So the rule is add 8."
     ],
     [
-     254.08,
+     239.57,
      "14 plus 8 is 22, and 22 plus 8 is 30."
     ],
     [
-     258.22,
+     243.17,
      "Check: 30 plus 8 is 38."
     ],
     [
-     261.34,
+     245.97,
      "The rule is subtract 5."
     ],
     [
-     263.07,
+     247.47,
      "The 3rd term is 9."
     ],
     [
-     264.41,
+     248.65,
      "Find the 2nd term."
     ],
     [
-     265.76,
+     249.83,
      "Here is Dan's working."
     ],
     [
-     267.41,
+     251.27,
      "Which line goes wrong first?"
     ],
     [
-     270.06,
+     253.65,
      "Line 2 is wrong."
     ],
     [
-     271.19,
+     254.65,
      "Going back means moving left, so you must use the inverse: add 5."
     ],
     [
-     276.34,
+     259.26,
      "9 plus 5 is 14."
     ],
     [
-     277.75,
+     260.57,
      "The 2nd term is 14."
     ],
     [
-     279.54,
+     262.22,
      "Check: 14 minus 5 is 9."
     ],
     [
-     282.27,
+     264.78,
      "Sequences are everywhere."
     ],
     [
-     284.68,
+     266.88,
      "Leap years usually come every 4 years: 2024, 2028, 2032."
     ],
     [
-     290.08,
+     271.57,
      "The rule is add 4."
     ],
     [
-     292.37,
+     273.63,
      "Some bacteria can split in two about every 20 minutes."
     ],
     [
-     296.67,
+     277.38,
      "1 becomes 2, then 4, then 8."
     ],
     [
-     298.9,
+     279.33,
      "The rule is multiply by 2."
     ],
     [
-     301.52,
+     281.68,
      "After only 7 hours of doubling, 1 bacterium could become more than 2 million."
     ],
     [
-     307.89,
+     287.32,
      "One last question."
     ],
     [
-     309.26,
+     288.5,
      "The rule is add 3."
     ],
     [
-     310.64,
+     289.69,
      "The 4th term is 20."
     ],
     [
-     312.09,
+     290.94,
      "What is the 1st term?"
     ],
     [
-     313.69,
+     292.33,
      "Pause the video and work it out."
     ],
     [
-     317.54,
+     295.84,
      "Move left, so subtract 3 each time."
     ],
     [
-     320.93,
+     298.87,
      "20, 17, 14, 11."
     ],
     [
-     322.38,
+     300.17,
      "The 1st term is 11."
     ],
     [
-     324.77,
+     302.37,
      "To remember: a sequence is a list of terms in order."
     ],
     [
-     328.25,
+     305.38,
      "The position says where a term is, and the value is the number."
     ],
     [
-     333.02,
+     309.59,
      "A term-to-term rule takes you from one term to the next."
     ],
     [
-     337.3,
+     313.44,
      "To go back, use the inverse operation."
     ],
     [
-     340.5,
+     316.32,
      "And use 3 or more terms to be sure of a rule."
     ],
     [
-     344.12,
+     319.5,
      "Great work! Now practise lesson 9.1 on Camday."
     ]
    ],
    "times": {
-    "9.1-k1": 19.53,
-    "9.1-k2": 74.95,
-    "9.1-k3": 118.85,
-    "9.1-k4": 316.49
+    "9.1-k1": 31.87,
+    "9.1-k2": 80.66,
+    "9.1-k3": 119.45,
+    "9.1-k4": 294.79
    },
-   "up": true
+   "chapters": [
+    [
+     20.78,
+     "Lena's money box"
+    ],
+    [
+     32.67,
+     "Week by week"
+    ],
+    [
+     45.49,
+     "Undoing an operation"
+    ],
+    [
+     54.5,
+     "What is a sequence?"
+    ],
+    [
+     81.45,
+     "Check: two terms are not enough"
+    ],
+    [
+     95.68,
+     "Term-to-term rules"
+    ],
+    [
+     120.25,
+     "Check: start at 5, add 4"
+    ],
+    [
+     125.0,
+     "Other rules"
+    ],
+    [
+     141.7,
+     "How do I find a missing term?"
+    ],
+    [
+     160.74,
+     "A multiplying rule"
+    ],
+    [
+     178.48,
+     "A rule with two steps"
+    ],
+    [
+     198.33,
+     "Working backwards"
+    ],
+    [
+     223.27,
+     "Two missing terms"
+    ],
+    [
+     245.72,
+     "Spot the mistake"
+    ],
+    [
+     264.53,
+     "Sequences in real life"
+    ],
+    [
+     287.06,
+     "Quick check"
+    ],
+    [
+     302.12,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "9.1-k1": 20.78,
+    "9.1-k2": 54.5,
+    "9.1-k3": 95.68,
+    "9.1-k4": 264.53
+   },
+   "up": true,
+   "burned": true
   },
   "13.3": {
    "src": "media/mv/s7/13-3.mp4",
@@ -22516,379 +22706,468 @@
    "up": true
   },
   "9.2": {
-   "src": "media/mv/s7/9-2.mp4",
+   "src": "media/mv/s7/9-2.mp4?v=11686175",
    "poster": "media/mv/s7/9-2_poster.jpg",
    "srt": "media/mv/s7/9-2.srt",
-   "dur": 318.48,
+   "dur": 297.2,
    "captions": [
     [
-     7.2,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.54,
+     "Lesson 9.2: Generating sequences (2)."
+    ],
+    [
+     4.79,
+     "In this lesson, you will learn to recognise and extend sequences from spatial patterns and say whether they are linear."
+    ],
+    [
+     12.01,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.32,
      "Here are the first 3 patterns of a tile design."
     ],
     [
-     10.93,
+     24.59,
      "Pattern 1 has 3 tiles."
     ],
     [
-     12.67,
+     26.11,
      "Pattern 2 has 5 tiles."
     ],
     [
-     14.42,
+     27.64,
      "Pattern 3 has 7 tiles."
     ],
     [
-     16.71,
+     29.72,
      "How many tiles will Pattern 4 have?"
     ],
     [
-     19.19,
+     31.86,
      "Pause the video and work it out."
     ],
     [
-     22.85,
+     35.22,
      "Each new pattern has 1 more tile on each arm of the L."
     ],
     [
-     26.61,
+     38.52,
      "That is 2 more tiles each time."
     ],
     [
-     29.31,
+     40.96,
      "7 plus 2 is 9."
     ],
     [
-     30.59,
+     42.12,
      "Pattern 4 has 9 tiles."
     ],
     [
-     33.14,
+     44.48,
      "Remember: a quick way to see an add or subtract rule is to write the differences between the terms."
     ],
     [
-     40.22,
+     50.75,
      "7, 11, 15, 19."
     ],
     [
-     41.59,
+     51.91,
      "The differences are plus 4, plus 4, plus 4."
     ],
     [
-     46.34,
+     56.04,
      "Look at these 2 sequences."
     ],
     [
-     48.51,
+     57.92,
      "4, 7, 10, 13."
     ],
     [
-     49.6,
+     58.86,
      "And 1, 4, 9, 16."
     ],
     [
-     50.94,
+     60.02,
      "Which one goes up by the same amount every time?"
     ],
     [
-     54.95,
+     63.5,
      "Pause the video and decide."
     ],
     [
-     58.6,
+     66.85,
      "4, 7, 10, 13 goes up by 3 every time."
     ],
     [
-     62.15,
+     69.92,
      "But 1, 4, 9, 16 goes up by 3, then 5, then 7."
     ],
     [
-     67.02,
+     74.2,
      "A sequence is linear when the differences between terms next to each other are all the same."
     ],
     [
-     73.9,
+     80.14,
      "A linear sequence can go up, or it can go down."
     ],
     [
-     77.75,
+     83.49,
      "30, 26, 22, 18 is linear, with differences of negative 4."
     ],
     [
-     82.98,
+     88.09,
      "Look at the tile pattern again."
     ],
     [
-     85.24,
+     90.03,
      "Every pattern has 1 corner tile, and 2 equal arms."
     ],
     [
-     89.44,
+     93.7,
      "In Pattern 3, each arm has 3 tiles."
     ],
     [
-     92.45,
+     96.26,
      "1 plus 3 plus 3 is 7."
     ],
     [
-     94.82,
+     98.34,
      "So you can jump straight to any pattern."
     ],
     [
-     98.01,
+     101.1,
      "Pattern 6 has 1 plus 6 plus 6, which is 13 tiles."
     ],
     [
-     102.48,
+     105.02,
      "Your turn."
     ],
     [
-     103.2,
+     105.63,
      "How many tiles are in Pattern 8?"
     ],
     [
-     105.5,
+     107.59,
      "Pause the video and try it."
     ],
     [
-     108.85,
+     110.64,
      "Pattern 8 has 1 corner, and 2 arms of 8 tiles."
     ],
     [
-     112.88,
+     114.19,
      "1 plus 8 plus 8 is 17 tiles."
     ],
     [
-     115.89,
+     116.91,
      "Square numbers come from square patterns: 1, 4, 9, 16."
     ],
     [
-     120.07,
+     120.54,
      "The differences are 3, 5, 7."
     ],
     [
-     122.24,
+     122.43,
      "They are not equal, so the sequence is not linear."
     ],
     [
-     126.66,
+     126.35,
      "Triangular numbers come from triangle patterns: 1, 3, 6, 10."
     ],
     [
-     131.52,
+     130.54,
      "The differences are 2, 3, 4."
     ],
     [
-     133.78,
+     132.49,
      "This sequence is not linear either."
     ],
     [
-     137.16,
+     135.48,
      "Here is the method."
     ],
     [
-     138.49,
+     136.63,
      "Step 1: write the difference between every pair of terms that are next to each other."
     ],
     [
-     144.97,
+     142.33,
      "Step 2: if all the differences are equal, the sequence is linear."
     ],
     [
-     150.11,
+     146.91,
      "Step 3: if even one difference is different, it is not linear."
     ],
     [
-     154.95,
+     151.25,
      "Step 4: to continue a linear sequence, keep adding the same difference."
     ],
     [
-     160.6,
+     156.21,
      "Is this sequence linear?"
     ],
     [
-     162.96,
+     158.25,
      "3, 6, 11, 18."
     ],
     [
-     164.79,
+     159.9,
      "The differences are 3, 5 and 7."
     ],
     [
-     167.06,
+     161.84,
      "They are not all equal, so it is not linear."
     ],
     [
-     170.84,
+     165.14,
      "What about 52, 45, 38, 31?"
     ],
     [
-     174.6,
+     168.5,
      "The differences are all negative 7."
     ],
     [
-     177.11,
+     170.68,
      "So this sequence is linear."
     ],
     [
-     179.59,
+     172.91,
      "Pattern 1 is a square made of 4 matchsticks."
     ],
     [
-     182.77,
+     175.7,
      "Each new pattern adds 1 more square to the row, sharing a side."
     ],
     [
-     187.87,
+     180.24,
      "A new square needs only 3 new matchsticks."
     ],
     [
-     191.57,
+     183.46,
      "So the sequence is 4, 7, 10, 13, 16."
     ],
     [
-     194.73,
+     186.22,
      "Pattern 5 has 16 matchsticks."
     ],
     [
-     197.84,
+     188.99,
      "Which pattern uses 31 matchsticks?"
     ],
     [
-     200.92,
+     191.68,
      "31 minus 4 is 27, and 27 divided by 3 is 9 steps."
     ],
     [
-     205.35,
+     195.57,
      "9 steps after Pattern 1 is Pattern 10."
     ],
     [
-     209.35,
+     199.13,
      "In the L-shaped design, is there a pattern with exactly 50 tiles?"
     ],
     [
-     214.61,
+     203.81,
      "Every pattern is 1 corner plus 2 equal arms."
     ],
     [
-     217.86,
+     206.63,
      "2 equal arms make an even number, and 1 more makes an odd number."
     ],
     [
-     223.22,
+     211.34,
      "Every term is odd, but 50 is even."
     ],
     [
-     225.86,
+     213.64,
      "So no pattern has exactly 50 tiles."
     ],
     [
-     229.13,
+     216.56,
      "Is 1, 2, 4, 7, 11 a linear sequence?"
     ],
     [
-     231.97,
+     219.04,
      "Here is Kai's working."
     ],
     [
-     233.7,
+     220.56,
      "Which line goes wrong first?"
     ],
     [
-     236.46,
+     223.04,
      "Line 2 is wrong."
     ],
     [
-     237.65,
+     224.07,
      "For a linear sequence, the differences themselves must be equal."
     ],
     [
-     242.4,
+     228.19,
      "Here they are 1, 2, 3, 4, which are all different."
     ],
     [
-     246.67,
+     231.96,
      "So the sequence is not linear."
     ],
     [
-     249.27,
+     234.36,
      "In ten-pin bowling, the pins stand in a triangle: 1, then 2, then 3, then 4."
     ],
     [
-     255.05,
+     239.37,
      "That makes 10, a triangular number."
     ],
     [
-     258.26,
+     242.22,
      "A chessboard has 8 rows of 8 squares."
     ],
     [
-     261.29,
+     244.89,
      "8 times 8 is 64, a square number."
     ],
     [
-     264.55,
+     247.82,
      "And the seats in a cinema row are numbered 1, 2, 3, 4: a linear sequence."
     ],
     [
-     270.5,
+     253.1,
      "One last question."
     ],
     [
-     271.83,
+     254.26,
      "Pattern 1 uses 5 matchsticks, and each new pattern adds 4."
     ],
     [
-     276.09,
+     257.98,
      "How many matchsticks are in Pattern 7?"
     ],
     [
-     278.89,
+     260.43,
      "Pause the video and work it out."
     ],
     [
-     282.64,
+     263.88,
      "From Pattern 1 to Pattern 7 is 6 steps."
     ],
     [
-     286.25,
+     267.02,
      "6 times 4 is 24, and 5 plus 24 is 29 matchsticks."
     ],
     [
-     291.34,
+     271.52,
      "To remember: count the pieces in each pattern to make a sequence."
     ],
     [
-     295.77,
+     275.37,
      "The picture shows you why the rule works."
     ],
     [
-     299.12,
+     278.34,
      "A sequence is linear if all the differences are equal."
     ],
     [
-     302.59,
+     281.48,
      "It can go up or down."
     ],
     [
-     304.49,
+     283.25,
      "Square numbers and triangular numbers are not linear."
     ],
     [
-     308.71,
+     287.09,
      "To reach a later pattern, count the steps, not the patterns."
     ],
     [
-     313.32,
+     291.16,
      "Great work! Now practise lesson 9.2 on Camday."
     ]
    ],
    "times": {
-    "9.2-k1": 21.8,
-    "9.2-k2": 57.55,
-    "9.2-k3": 107.8,
-    "9.2-k4": 281.59
+    "9.2-k1": 34.17,
+    "9.2-k2": 65.8,
+    "9.2-k3": 109.59,
+    "9.2-k4": 262.83
    },
-   "up": true
+   "chapters": [
+    [
+     21.07,
+     "A growing pattern"
+    ],
+    [
+     34.97,
+     "One more on each arm"
+    ],
+    [
+     44.23,
+     "Differences between terms"
+    ],
+    [
+     66.6,
+     "Linear sequences"
+    ],
+    [
+     87.84,
+     "Why the rule works"
+    ],
+    [
+     110.39,
+     "Check: Pattern 8"
+    ],
+    [
+     116.66,
+     "Two special sequences"
+    ],
+    [
+     135.23,
+     "How do I decide if a sequence is linear?"
+    ],
+    [
+     155.96,
+     "Is it linear?"
+    ],
+    [
+     172.66,
+     "A matchstick pattern"
+    ],
+    [
+     198.88,
+     "Exactly 50 tiles?"
+    ],
+    [
+     216.31,
+     "Spot the mistake"
+    ],
+    [
+     234.11,
+     "Number patterns you can see"
+    ],
+    [
+     252.85,
+     "Quick check"
+    ],
+    [
+     271.27,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "9.2-k1": 21.07,
+    "9.2-k2": 44.23,
+    "9.2-k3": 87.84,
+    "9.2-k4": 234.11
+   },
+   "up": true,
+   "burned": true
   },
   "14.5": {
    "src": "media/mv/s7/14-5.mp4",
@@ -23673,455 +23952,548 @@
    "up": true
   },
   "9.4": {
-   "src": "media/mv/s7/9-4.mp4",
+   "src": "media/mv/s7/9-4.mp4?v=11250731",
    "poster": "media/mv/s7/9-4_poster.jpg",
    "srt": "media/mv/s7/9-4.srt",
-   "dur": 292.12,
+   "dur": 274.6,
    "captions": [
     [
-     7.23,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 9.4: Representing simple functions."
+    ],
+    [
+     5.11,
+     "In this lesson, you will learn to use function machines and mappings to find outputs and inputs of simple functions."
+    ],
+    [
+     12.19,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.53,
      "A tourist changes dollars into another currency."
     ],
     [
-     10.84,
+     24.67,
      "The money changer's rule is simple: multiply by 4."
     ],
     [
-     14.59,
+     27.93,
      "So 5 dollars becomes 20."
     ],
     [
-     16.94,
+     30.05,
      "Someone receives 36."
     ],
     [
-     18.41,
+     31.32,
      "How many dollars did they hand in?"
     ],
     [
-     20.89,
+     33.47,
      "Pause the video and work it out."
     ],
     [
-     24.63,
+     36.91,
      "We know what came out, so we work backwards."
     ],
     [
-     27.71,
+     39.61,
      "The opposite of multiply by 4 is divide by 4."
     ],
     [
-     31.41,
+     42.93,
      "36 divided by 4 is 9."
     ],
     [
-     33.27,
+     44.54,
      "They handed in 9 dollars."
     ],
     [
-     36.03,
+     47.02,
      "Remember: every operation has an inverse that undoes it."
     ],
     [
-     39.99,
+     50.46,
      "Add undoes subtract."
     ],
     [
-     41.41,
+     51.69,
      "Multiply undoes divide."
     ],
     [
-     43.59,
+     53.65,
      "If 7 times 6 is 42, then 42 divided by 6 is 7."
     ],
     [
-     48.54,
+     58.04,
      "A function is a rule that links 2 sets of numbers."
     ],
     [
-     51.98,
+     61.03,
      "A function machine shows the rule in a box."
     ],
     [
-     55.49,
+     64.15,
      "The numbers that go in are the inputs."
     ],
     [
-     58.03,
+     66.33,
      "The numbers that come out are the outputs."
     ],
     [
-     61.38,
+     69.28,
      "Put 2 into this machine."
     ],
     [
-     63.31,
+     70.96,
      "2 plus 3 is 5."
     ],
     [
-     64.43,
+     71.94,
      "Put in 6, and out comes 9."
     ],
     [
-     66.51,
+     73.76,
      "Each input has exactly 1 output."
     ],
     [
-     69.63,
+     76.55,
      "Your turn."
     ],
     [
-     70.35,
+     77.17,
      "The input is 8, and the machine subtracts 3."
     ],
     [
-     73.51,
+     79.87,
      "What is the output?"
     ],
     [
-     74.88,
+     81.03,
      "Pause the video and try it."
     ],
     [
-     78.22,
+     84.09,
      "8 minus 3 is 5."
     ],
     [
-     79.52,
+     85.27,
      "The output is 5."
     ],
     [
-     81.45,
+     87.07,
      "A mapping diagram shows the same function with 2 number lines."
     ],
     [
-     85.68,
+     90.86,
      "An arrow goes from each input to its output."
     ],
     [
-     89.24,
+     94.11,
      "For the machine plus 3, every arrow moves 3 places to the right."
     ],
     [
-     93.84,
+     98.06,
      "The arrows are all parallel."
     ],
     [
-     96.4,
+     100.35,
      "If you know the output, run the machine backwards, using the inverse operation."
     ],
     [
-     102.38,
+     105.62,
      "The inverse machine for multiply by 4 is divide by 4."
     ],
     [
-     106.5,
+     109.25,
      "36 goes in, and 9 comes out."
     ],
     [
-     109.23,
+     111.73,
      "Your turn."
     ],
     [
-     109.97,
+     112.37,
      "A machine adds 7."
     ],
     [
-     111.23,
+     113.48,
      "The output is 12."
     ],
     [
-     112.49,
+     114.58,
      "What was the input?"
     ],
     [
-     113.9,
+     115.81,
      "Pause the video and try it."
     ],
     [
-     117.3,
+     118.96,
      "The inverse of add 7 is subtract 7."
     ],
     [
-     120.43,
+     121.7,
      "12 minus 7 is 5."
     ],
     [
-     121.86,
+     122.95,
      "The input was 5."
     ],
     [
-     123.29,
+     124.2,
      "Check: 5 plus 7 is 12."
     ],
     [
-     125.8,
+     126.47,
      "Here is the method."
     ],
     [
-     127.13,
+     127.63,
      "Step 1: to find an output, put the input through the machine."
     ],
     [
-     131.97,
+     131.89,
      "Step 2: to find an input, use the inverse operation on the output."
     ],
     [
-     137.13,
+     136.49,
      "Step 3: to find the rule, compare the inputs and outputs."
     ],
     [
-     141.13,
+     139.98,
      "Try adding, then try multiplying."
     ],
     [
-     143.99,
+     142.55,
      "Step 4: test your rule on every pair."
     ],
     [
-     147.2,
+     145.39,
      "This machine multiplies by 5."
     ],
     [
-     149.46,
+     147.35,
      "Find the missing numbers."
     ],
     [
-     151.41,
+     149.03,
      "1 goes to what?"
     ],
     [
-     152.58,
+     150.05,
      "3 goes to what?"
     ],
     [
-     153.75,
+     151.06,
      "And what goes to 40?"
     ],
     [
-     155.86,
+     152.96,
      "1 times 5 is 5."
     ],
     [
-     157.47,
+     154.37,
      "3 times 5 is 15."
     ],
     [
-     159.73,
+     156.42,
      "For the last one, work backwards."
     ],
     [
-     162.38,
+     158.74,
      "40 divided by 5 is 8."
     ],
     [
-     164.06,
+     160.22,
      "The input was 8."
     ],
     [
-     165.89,
+     161.89,
      "This machine subtracts 6."
     ],
     [
-     167.99,
+     163.75,
      "The outputs are 4, 11 and 19."
     ],
     [
-     170.43,
+     165.91,
      "Find the inputs."
     ],
     [
-     172.32,
+     167.66,
      "The inverse machine adds 6."
     ],
     [
-     174.93,
+     170.12,
      "4 plus 6 is 10."
     ],
     [
-     176.68,
+     171.59,
      "11 plus 6 is 17."
     ],
     [
-     178.54,
+     173.17,
      "19 plus 6 is 25."
     ],
     [
-     180.4,
+     174.74,
      "The inputs are 10, 17 and 25."
     ],
     [
-     184.33,
+     178.15,
      "A one-step machine maps 2 to 8, 3 to 9, and 5 to 11."
     ],
     [
-     188.55,
+     181.85,
      "What is the function?"
     ],
     [
-     190.81,
+     183.89,
      "2 goes to 8."
     ],
     [
-     191.71,
+     184.68,
      "That could be add 6, or it could be multiply by 4."
     ],
     [
-     195.48,
+     187.96,
      "One pair is not enough."
     ],
     [
-     197.76,
+     190.02,
      "Test add 6."
     ],
     [
-     198.78,
+     190.9,
      "3 plus 6 is 9, correct."
     ],
     [
-     200.91,
+     192.75,
      "5 plus 6 is 11, correct."
     ],
     [
-     203.69,
+     195.24,
      "Test multiply by 4."
     ],
     [
-     205.31,
+     196.65,
      "3 times 4 is 12, not 9."
     ],
     [
-     207.28,
+     198.36,
      "So the function is add 6."
     ],
     [
-     209.98,
+     200.77,
      "A machine divides by 4."
     ],
     [
-     211.64,
+     202.21,
      "The output is 6."
     ],
     [
-     212.8,
+     203.21,
      "Find the input."
     ],
     [
-     213.89,
+     204.15,
      "Here is Tia's working."
     ],
     [
-     215.48,
+     205.53,
      "Which line goes wrong first?"
     ],
     [
-     218.06,
+     207.83,
      "Line 2 is wrong."
     ],
     [
-     219.23,
+     208.84,
      "To go backwards, use the inverse."
     ],
     [
-     221.65,
+     210.92,
      "The inverse of divide by 4 is multiply by 4."
     ],
     [
-     225.42,
+     214.24,
      "6 times 4 is 24."
     ],
     [
-     227.01,
+     215.62,
      "The input is 24."
     ],
     [
-     228.59,
+     217.01,
      "Check: 24 divided by 4 is 6."
     ],
     [
-     231.92,
+     219.99,
      "You use function machines every day."
     ],
     [
-     234.66,
+     222.37,
      "To change inches into centimetres, multiply by 2.54."
     ],
     [
-     239.18,
+     226.37,
      "In winter, the time in Hanoi is 7 hours ahead of London."
     ],
     [
-     243.06,
+     229.75,
      "London time goes in, add 7, and Hanoi time comes out."
     ],
     [
-     247.27,
+     233.51,
      "And to go from Hanoi time back to London time, use the inverse machine: subtract 7."
     ],
     [
-     253.58,
+     239.03,
      "One last question."
     ],
     [
-     254.84,
+     240.17,
      "A machine divides by 2."
     ],
     [
-     256.45,
+     241.63,
      "The output is 9."
     ],
     [
-     257.57,
+     242.64,
      "What was the input?"
     ],
     [
-     258.9,
+     243.84,
      "Pause the video and answer."
     ],
     [
-     262.18,
+     246.94,
      "The inverse of divide by 2 is multiply by 2."
     ],
     [
-     265.98,
+     250.26,
      "9 times 2 is 18."
     ],
     [
-     267.37,
+     251.47,
      "The input was 18."
     ],
     [
-     269.39,
+     253.3,
      "To remember: a function machine turns inputs into outputs."
     ],
     [
-     273.54,
+     256.94,
      "Each input has 1 output."
     ],
     [
-     275.82,
+     258.99,
      "A mapping diagram shows a function with arrows."
     ],
     [
-     279.54,
+     262.12,
      "To find an input, use the inverse operation on the output."
     ],
     [
-     283.96,
+     265.92,
      "To find a rule, test it on every pair."
     ],
     [
-     286.95,
+     268.63,
      "Great work! Now practise lesson 9.4 on Camday."
     ]
    ],
    "times": {
-    "9.4-k1": 23.58,
-    "9.4-k2": 77.17,
-    "9.4-k3": 116.25,
-    "9.4-k4": 261.13
+    "9.4-k1": 35.86,
+    "9.4-k2": 83.04,
+    "9.4-k3": 117.91,
+    "9.4-k4": 245.89
    },
-   "up": true
+   "chapters": [
+    [
+     21.29,
+     "A money changer"
+    ],
+    [
+     36.66,
+     "Run it backwards"
+    ],
+    [
+     46.77,
+     "Inverse operations"
+    ],
+    [
+     57.79,
+     "Function machines"
+    ],
+    [
+     83.84,
+     "Check: 8 into − 3"
+    ],
+    [
+     86.82,
+     "Mapping diagrams"
+    ],
+    [
+     100.1,
+     "Finding an input"
+    ],
+    [
+     118.71,
+     "Check: + 7 gives 12"
+    ],
+    [
+     126.22,
+     "How do I use a function machine?"
+    ],
+    [
+     145.14,
+     "Outputs and inputs"
+    ],
+    [
+     161.64,
+     "An inverse machine"
+    ],
+    [
+     177.9,
+     "Finding the rule"
+    ],
+    [
+     200.52,
+     "Spot the mistake"
+    ],
+    [
+     219.74,
+     "Machines you already use"
+    ],
+    [
+     238.78,
+     "Quick check"
+    ],
+    [
+     253.05,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "9.4-k1": 21.29,
+    "9.4-k2": 57.79,
+    "9.4-k3": 100.1,
+    "9.4-k4": 219.74
+   },
+   "up": true,
+   "burned": true
   },
   "12.2": {
    "src": "media/mv/s7/12-2.mp4",

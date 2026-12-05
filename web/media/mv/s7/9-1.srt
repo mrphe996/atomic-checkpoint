@@ -1,467 +1,487 @@
 1
-00:00:07,280 --> 00:00:10,420
-Lena puts 6 dollars in a money box in week 1.
+00:00:00,600 --> 00:00:01,630
+Welcome to Camday.
 
 2
-00:00:10,470 --> 00:00:13,950
-Every week after that, she adds 5 dollars.
+00:00:01,680 --> 00:00:02,460
+Stage 7 Maths.
 
 3
-00:00:14,000 --> 00:00:16,950
-How much is in the box at the end of week 4?
+00:00:02,510 --> 00:00:04,680
+Lesson 9.1: Generating sequences (1).
 
 4
-00:00:17,000 --> 00:00:20,530
-Pause the video and work it out.
+00:00:04,730 --> 00:00:11,790
+In this lesson, you will learn to generate sequences from a first term and a term-to-term rule, and find missing terms.
 
 5
-00:00:20,580 --> 00:00:22,420
-Week 1: 6 dollars.
+00:00:11,840 --> 00:00:20,980
+We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.
 
 6
-00:00:22,470 --> 00:00:24,840
-Week 2: 6 plus 5 is 11.
+00:00:21,030 --> 00:00:23,810
+Lena puts 6 dollars in a money box in week 1.
 
 7
-00:00:24,890 --> 00:00:27,360
-Week 3: 11 plus 5 is 16.
+00:00:23,860 --> 00:00:26,990
+Every week after that, she adds 5 dollars.
 
 8
-00:00:27,410 --> 00:00:30,430
-Week 4: 16 plus 5 is 21.
+00:00:27,040 --> 00:00:29,590
+How much is in the box at the end of week 4?
 
 9
-00:00:30,480 --> 00:00:34,920
-At the end of week 4, there are 21 dollars in the box.
-
-10
-00:00:34,970 --> 00:00:38,910
-Remember: every operation has an inverse, which undoes it.
-
-11
-00:00:38,960 --> 00:00:41,730
-Add and subtract undo each other.
-
-12
-00:00:41,780 --> 00:00:45,100
-Multiply and divide undo each other too.
-
-13
-00:00:45,150 --> 00:00:48,410
-Lena's amounts make a list: 6, 11, 16, 21.
-
-14
-00:00:48,460 --> 00:00:53,210
-A list of numbers in a set order is called a sequence.
-
-15
-00:00:53,260 --> 00:00:55,510
-Each number in the list is a term.
-
-16
-00:00:55,560 --> 00:00:59,850
-Every term has a position: first, second, third, fourth.
-
-17
-00:00:59,900 --> 00:01:02,820
-The position tells you where the term is.
-
-18
-00:01:02,870 --> 00:01:05,060
-The value is the number itself.
-
-19
-00:01:05,110 --> 00:01:07,780
-The 3rd term has the value 16.
-
-20
-00:01:07,830 --> 00:01:09,310
-Now think about this.
-
-21
-00:01:09,360 --> 00:01:10,990
-A sequence starts 2, 4.
-
-22
-00:01:11,040 --> 00:01:12,590
-What is the next term?
-
-23
-00:01:12,640 --> 00:01:15,950
-Pause the video and decide.
-
-24
-00:01:16,000 --> 00:01:18,290
-You cannot tell from two terms.
-
-25
-00:01:18,340 --> 00:01:22,230
-The rule could be add 2, which gives 2, 4, 6.
-
-26
-00:01:22,280 --> 00:01:26,310
-Or the rule could be multiply by 2, which gives 2, 4, 8.
-
-27
-00:01:26,360 --> 00:01:27,950
-Both rules fit.
-
-28
-00:01:28,000 --> 00:01:32,210
-With 3 or more terms, you can test a rule, and be sure.
-
-29
-00:01:32,260 --> 00:01:37,510
-A term-to-term rule tells you how to get from one term to the next term.
-
-30
-00:01:37,560 --> 00:01:42,690
-To build a sequence, you need 2 things: the first term, and the rule.
-
-31
-00:01:42,740 --> 00:01:45,360
-First term 9, rule add 6.
-
-32
-00:01:45,410 --> 00:01:46,970
-9 plus 6 is 15.
-
-33
-00:01:47,020 --> 00:01:48,680
-15 plus 6 is 21.
-
-34
-00:01:48,730 --> 00:01:50,950
-21 plus 6 is 27.
-
-35
-00:01:51,000 --> 00:01:51,670
-Your turn.
-
-36
-00:01:51,720 --> 00:01:54,990
-A sequence starts at 5, and the rule is add 4.
-
-37
-00:01:55,040 --> 00:01:56,500
-What is the 4th term?
-
-38
-00:01:56,550 --> 00:01:59,850
-Pause the video and try it.
-
-39
-00:01:59,900 --> 00:02:02,620
-5, then 9, then 13, then 17.
-
-40
-00:02:02,670 --> 00:02:05,050
-The 4th term is 17.
-
-41
-00:02:05,100 --> 00:02:07,280
-A rule is not always add.
-
-42
-00:02:07,330 --> 00:02:10,580
-Each of these sequences starts at 60.
-
-43
-00:02:10,630 --> 00:02:13,980
-Subtract 8 gives 60, 52, 44, 36.
-
-44
-00:02:14,030 --> 00:02:18,440
-Divide by 2 gives 60, 30, 15, 7.5.
-
-45
-00:02:18,490 --> 00:02:24,070
-And multiply by 2 gives 60, 120, 240, 480.
-
-46
-00:02:24,120 --> 00:02:25,390
-Here is the method.
-
-47
-00:02:25,440 --> 00:02:29,550
-Step 1: find the rule, or read it from the question.
-
-48
-00:02:29,600 --> 00:02:33,250
-Step 2: find a term you know, next to the gap.
-
-49
-00:02:33,300 --> 00:02:36,810
-Step 3: to move right, to a later term, use the rule.
-
-50
-00:02:36,860 --> 00:02:40,710
-To move left, to an earlier term, use the inverse.
-
-51
-00:02:40,760 --> 00:02:45,500
-Step 4: check by running the rule along the whole sequence.
-
-52
-00:02:45,550 --> 00:02:46,970
-The first term is 5.
-
-53
-00:02:47,020 --> 00:02:48,890
-The rule is multiply by 3.
-
-54
-00:02:48,940 --> 00:02:51,220
-Write the first 4 terms.
-
-55
-00:02:51,270 --> 00:02:53,200
-5 times 3 is 15.
-
-56
-00:02:53,250 --> 00:02:55,300
-15 times 3 is 45.
-
-57
-00:02:55,350 --> 00:02:58,080
-45 times 3 is 135.
-
-58
-00:02:58,130 --> 00:03:00,760
-The sequence is 5, 15, 45, 135.
-
-59
-00:03:00,810 --> 00:03:05,360
-Multiplying makes a sequence grow very quickly.
-
-60
-00:03:05,410 --> 00:03:06,870
-The first term is 2.
-
-61
-00:03:06,920 --> 00:03:10,170
-The rule is: multiply by 3, then subtract 1.
-
-62
-00:03:10,220 --> 00:03:12,520
-Write the first 4 terms.
-
-63
-00:03:12,570 --> 00:03:16,100
-2 times 3 is 6, subtract 1 is 5.
-
-64
-00:03:16,150 --> 00:03:19,640
-5 times 3 is 15, subtract 1 is 14.
-
-65
-00:03:19,690 --> 00:03:24,250
-And 14 times 3 is 42, subtract 1 is 41.
-
-66
-00:03:24,300 --> 00:03:27,740
-The sequence is 2, 5, 14, 41.
-
-67
-00:03:27,790 --> 00:03:29,640
-The rule is subtract 6.
-
-68
-00:03:29,690 --> 00:03:31,210
-The 3rd term is 10.
-
-69
-00:03:31,260 --> 00:03:33,120
-Find the first 4 terms.
-
-70
-00:03:33,170 --> 00:03:36,480
-First, put 10 in the 3rd position.
-
-71
-00:03:36,530 --> 00:03:38,810
-To move right, use the rule.
-
-72
-00:03:38,860 --> 00:03:40,150
-10 minus 6 is 4.
-
-73
-00:03:40,200 --> 00:03:42,200
-The 4th term is 4.
-
-74
-00:03:42,250 --> 00:03:45,660
-To move left, use the inverse: add 6.
-
-75
-00:03:45,710 --> 00:03:49,670
-10 plus 6 is 16, and 16 plus 6 is 22.
-
-76
-00:03:49,720 --> 00:03:52,330
-The sequence is 22, 16, 10, 4.
-
-77
-00:03:52,380 --> 00:03:55,980
-Check: it goes down by 6 each time.
-
-78
-00:03:56,030 --> 00:03:59,470
-Find the missing terms: 14, blank, blank, 38.
-
-79
-00:03:59,520 --> 00:04:01,960
-The rule is add a number.
-
-80
-00:04:02,010 --> 00:04:04,530
-From 14 to 38 there are 3 steps.
-
-81
-00:04:04,580 --> 00:04:07,490
-Count the gaps, not the boxes.
-
-82
-00:04:07,540 --> 00:04:09,290
-38 minus 14 is 24.
-
-83
-00:04:09,340 --> 00:04:11,380
-24 divided by 3 is 8.
-
-84
-00:04:11,430 --> 00:04:14,030
-So the rule is add 8.
-
-85
-00:04:14,080 --> 00:04:18,170
-14 plus 8 is 22, and 22 plus 8 is 30.
-
-86
-00:04:18,220 --> 00:04:21,290
-Check: 30 plus 8 is 38.
-
-87
-00:04:21,340 --> 00:04:23,020
-The rule is subtract 5.
-
-88
-00:04:23,070 --> 00:04:24,360
-The 3rd term is 9.
-
-89
-00:04:24,410 --> 00:04:25,710
-Find the 2nd term.
-
-90
-00:04:25,760 --> 00:04:27,360
-Here is Dan's working.
-
-91
-00:04:27,410 --> 00:04:30,010
-Which line goes wrong first?
-
-92
-00:04:30,060 --> 00:04:31,140
-Line 2 is wrong.
-
-93
-00:04:31,190 --> 00:04:36,290
-Going back means moving left, so you must use the inverse: add 5.
-
-94
-00:04:36,340 --> 00:04:37,700
-9 plus 5 is 14.
-
-95
-00:04:37,750 --> 00:04:39,490
-The 2nd term is 14.
-
-96
-00:04:39,540 --> 00:04:42,220
-Check: 14 minus 5 is 9.
-
-97
-00:04:42,270 --> 00:04:44,630
-Sequences are everywhere.
-
-98
-00:04:44,680 --> 00:04:50,030
-Leap years usually come every 4 years: 2024, 2028, 2032.
-
-99
-00:04:50,080 --> 00:04:52,320
-The rule is add 4.
-
-100
-00:04:52,370 --> 00:04:56,620
-Some bacteria can split in two about every 20 minutes.
-
-101
-00:04:56,670 --> 00:04:58,850
-1 becomes 2, then 4, then 8.
-
-102
-00:04:58,900 --> 00:05:01,470
-The rule is multiply by 2.
-
-103
-00:05:01,520 --> 00:05:07,840
-After only 7 hours of doubling, 1 bacterium could become more than 2 million.
-
-104
-00:05:07,890 --> 00:05:09,210
-One last question.
-
-105
-00:05:09,260 --> 00:05:10,590
-The rule is add 3.
-
-106
-00:05:10,640 --> 00:05:12,040
-The 4th term is 20.
-
-107
-00:05:12,090 --> 00:05:13,640
-What is the 1st term?
-
-108
-00:05:13,690 --> 00:05:17,490
+00:00:29,640 --> 00:00:32,870
 Pause the video and work it out.
 
+10
+00:00:32,920 --> 00:00:34,510
+Week 1: 6 dollars.
+
+11
+00:00:34,560 --> 00:00:36,610
+Week 2: 6 plus 5 is 11.
+
+12
+00:00:36,660 --> 00:00:38,790
+Week 3: 11 plus 5 is 16.
+
+13
+00:00:38,840 --> 00:00:41,530
+Week 4: 16 plus 5 is 21.
+
+14
+00:00:41,580 --> 00:00:45,690
+At the end of week 4, there are 21 dollars in the box.
+
+15
+00:00:45,740 --> 00:00:49,200
+Remember: every operation has an inverse, which undoes it.
+
+16
+00:00:49,250 --> 00:00:51,740
+Add and subtract undo each other.
+
+17
+00:00:51,790 --> 00:00:54,700
+Multiply and divide undo each other too.
+
+18
+00:00:54,750 --> 00:00:57,560
+Lena's amounts make a list: 6, 11, 16, 21.
+
+19
+00:00:57,610 --> 00:01:01,790
+A list of numbers in a set order is called a sequence.
+
+20
+00:01:01,840 --> 00:01:03,700
+Each number in the list is a term.
+
+21
+00:01:03,750 --> 00:01:07,410
+Every term has a position: first, second, third, fourth.
+
+22
+00:01:07,460 --> 00:01:10,030
+The position tells you where the term is.
+
+23
+00:01:10,080 --> 00:01:12,010
+The value is the number itself.
+
+24
+00:01:12,060 --> 00:01:14,480
+The 3rd term has the value 16.
+
+25
+00:01:14,530 --> 00:01:15,780
+Now think about this.
+
+26
+00:01:15,830 --> 00:01:17,210
+A sequence starts 2, 4.
+
+27
+00:01:17,260 --> 00:01:18,580
+What is the next term?
+
+28
+00:01:18,630 --> 00:01:21,660
+Pause the video and decide.
+
+29
+00:01:21,710 --> 00:01:23,620
+You cannot tell from two terms.
+
+30
+00:01:23,670 --> 00:01:27,010
+The rule could be add 2, which gives 2, 4, 6.
+
+31
+00:01:27,060 --> 00:01:30,630
+Or the rule could be multiply by 2, which gives 2, 4, 8.
+
+32
+00:01:30,680 --> 00:01:32,150
+Both rules fit.
+
+33
+00:01:32,200 --> 00:01:35,880
+With 3 or more terms, you can test a rule, and be sure.
+
+34
+00:01:35,930 --> 00:01:40,510
+A term-to-term rule tells you how to get from one term to the next term.
+
+35
+00:01:40,560 --> 00:01:45,180
+To build a sequence, you need 2 things: the first term, and the rule.
+
+36
+00:01:45,230 --> 00:01:47,530
+First term 9, rule add 6.
+
+37
+00:01:47,580 --> 00:01:48,940
+9 plus 6 is 15.
+
+38
+00:01:48,990 --> 00:01:50,450
+15 plus 6 is 21.
+
+39
+00:01:50,500 --> 00:01:52,500
+21 plus 6 is 27.
+
+40
+00:01:52,550 --> 00:01:53,130
+Your turn.
+
+41
+00:01:53,180 --> 00:01:56,030
+A sequence starts at 5, and the rule is add 4.
+
+42
+00:01:56,080 --> 00:01:57,350
+What is the 4th term?
+
+43
+00:01:57,400 --> 00:02:00,450
+Pause the video and try it.
+
+44
+00:02:00,500 --> 00:02:02,950
+5, then 9, then 13, then 17.
+
+45
+00:02:03,000 --> 00:02:05,200
+The 4th term is 17.
+
+46
+00:02:05,250 --> 00:02:07,140
+A rule is not always add.
+
+47
+00:02:07,190 --> 00:02:10,000
+Each of these sequences starts at 60.
+
+48
+00:02:10,050 --> 00:02:13,030
+Subtract 8 gives 60, 52, 44, 36.
+
+49
+00:02:13,080 --> 00:02:16,930
+Divide by 2 gives 60, 30, 15, 7.5.
+
+50
+00:02:16,980 --> 00:02:21,900
+And multiply by 2 gives 60, 120, 240, 480.
+
+51
+00:02:21,950 --> 00:02:23,050
+Here is the method.
+
+52
+00:02:23,100 --> 00:02:26,770
+Step 1: find the rule, or read it from the question.
+
+53
+00:02:26,820 --> 00:02:30,080
+Step 2: find a term you know, next to the gap.
+
+54
+00:02:30,130 --> 00:02:33,210
+Step 3: to move right, to a later term, use the rule.
+
+55
+00:02:33,260 --> 00:02:36,720
+To move left, to an earlier term, use the inverse.
+
+56
+00:02:36,770 --> 00:02:40,940
+Step 4: check by running the rule along the whole sequence.
+
+57
+00:02:40,990 --> 00:02:42,280
+The first term is 5.
+
+58
+00:02:42,330 --> 00:02:44,020
+The rule is multiply by 3.
+
+59
+00:02:44,070 --> 00:02:46,180
+Write the first 4 terms.
+
+60
+00:02:46,230 --> 00:02:47,890
+5 times 3 is 15.
+
+61
+00:02:47,940 --> 00:02:49,720
+15 times 3 is 45.
+
+62
+00:02:49,770 --> 00:02:52,200
+45 times 3 is 135.
+
+63
+00:02:52,250 --> 00:02:54,560
+The sequence is 5, 15, 45, 135.
+
+64
+00:02:54,610 --> 00:02:58,680
+Multiplying makes a sequence grow very quickly.
+
+65
+00:02:58,730 --> 00:03:00,000
+The first term is 2.
+
+66
+00:03:00,050 --> 00:03:02,910
+The rule is: multiply by 3, then subtract 1.
+
+67
+00:03:02,960 --> 00:03:05,050
+Write the first 4 terms.
+
+68
+00:03:05,100 --> 00:03:08,240
+2 times 3 is 6, subtract 1 is 5.
+
+69
+00:03:08,290 --> 00:03:11,330
+5 times 3 is 15, subtract 1 is 14.
+
+70
+00:03:11,380 --> 00:03:15,430
+And 14 times 3 is 42, subtract 1 is 41.
+
+71
+00:03:15,480 --> 00:03:18,530
+The sequence is 2, 5, 14, 41.
+
+72
+00:03:18,580 --> 00:03:20,180
+The rule is subtract 6.
+
+73
+00:03:20,230 --> 00:03:21,550
+The 3rd term is 10.
+
+74
+00:03:21,600 --> 00:03:23,200
+Find the first 4 terms.
+
+75
+00:03:23,250 --> 00:03:26,200
+First, put 10 in the 3rd position.
+
+76
+00:03:26,250 --> 00:03:28,260
+To move right, use the rule.
+
+77
+00:03:28,310 --> 00:03:29,440
+10 minus 6 is 4.
+
+78
+00:03:29,490 --> 00:03:31,310
+The 4th term is 4.
+
+79
+00:03:31,360 --> 00:03:34,310
+To move left, use the inverse: add 6.
+
+80
+00:03:34,360 --> 00:03:37,860
+10 plus 6 is 16, and 16 plus 6 is 22.
+
+81
+00:03:37,910 --> 00:03:40,190
+The sequence is 22, 16, 10, 4.
+
+82
+00:03:40,240 --> 00:03:43,470
+Check: it goes down by 6 each time.
+
+83
+00:03:43,520 --> 00:03:46,510
+Find the missing terms: 14, blank, blank, 38.
+
+84
+00:03:46,560 --> 00:03:48,760
+The rule is add a number.
+
+85
+00:03:48,810 --> 00:03:51,080
+From 14 to 38 there are 3 steps.
+
+86
+00:03:51,130 --> 00:03:53,810
+Count the gaps, not the boxes.
+
+87
+00:03:53,860 --> 00:03:55,360
+38 minus 14 is 24.
+
+88
+00:03:55,410 --> 00:03:57,160
+24 divided by 3 is 8.
+
+89
+00:03:57,210 --> 00:03:59,520
+So the rule is add 8.
+
+90
+00:03:59,570 --> 00:04:03,120
+14 plus 8 is 22, and 22 plus 8 is 30.
+
+91
+00:04:03,170 --> 00:04:05,920
+Check: 30 plus 8 is 38.
+
+92
+00:04:05,970 --> 00:04:07,420
+The rule is subtract 5.
+
+93
+00:04:07,470 --> 00:04:08,600
+The 3rd term is 9.
+
+94
+00:04:08,650 --> 00:04:09,780
+Find the 2nd term.
+
+95
+00:04:09,830 --> 00:04:11,220
+Here is Dan's working.
+
+96
+00:04:11,270 --> 00:04:13,600
+Which line goes wrong first?
+
+97
+00:04:13,650 --> 00:04:14,600
+Line 2 is wrong.
+
+98
+00:04:14,650 --> 00:04:19,210
+Going back means moving left, so you must use the inverse: add 5.
+
+99
+00:04:19,260 --> 00:04:20,520
+9 plus 5 is 14.
+
+100
+00:04:20,570 --> 00:04:22,170
+The 2nd term is 14.
+
+101
+00:04:22,220 --> 00:04:24,730
+Check: 14 minus 5 is 9.
+
+102
+00:04:24,780 --> 00:04:26,830
+Sequences are everywhere.
+
+103
+00:04:26,880 --> 00:04:31,520
+Leap years usually come every 4 years: 2024, 2028, 2032.
+
+104
+00:04:31,570 --> 00:04:33,580
+The rule is add 4.
+
+105
+00:04:33,630 --> 00:04:37,330
+Some bacteria can split in two about every 20 minutes.
+
+106
+00:04:37,380 --> 00:04:39,280
+1 becomes 2, then 4, then 8.
+
+107
+00:04:39,330 --> 00:04:41,630
+The rule is multiply by 2.
+
+108
+00:04:41,680 --> 00:04:47,270
+After only 7 hours of doubling, 1 bacterium could become more than 2 million.
+
 109
-00:05:17,540 --> 00:05:20,880
-Move left, so subtract 3 each time.
+00:04:47,320 --> 00:04:48,450
+One last question.
 
 110
-00:05:20,930 --> 00:05:22,330
-20, 17, 14, 11.
+00:04:48,500 --> 00:04:49,640
+The rule is add 3.
 
 111
-00:05:22,380 --> 00:05:24,720
-The 1st term is 11.
+00:04:49,690 --> 00:04:50,890
+The 4th term is 20.
 
 112
-00:05:24,770 --> 00:05:28,200
-To remember: a sequence is a list of terms in order.
+00:04:50,940 --> 00:04:52,280
+What is the 1st term?
 
 113
-00:05:28,250 --> 00:05:32,970
-The position says where a term is, and the value is the number.
+00:04:52,330 --> 00:04:55,790
+Pause the video and work it out.
 
 114
-00:05:33,020 --> 00:05:37,250
-A term-to-term rule takes you from one term to the next.
+00:04:55,840 --> 00:04:58,820
+Move left, so subtract 3 each time.
 
 115
-00:05:37,300 --> 00:05:40,450
-To go back, use the inverse operation.
+00:04:58,870 --> 00:05:00,120
+20, 17, 14, 11.
 
 116
-00:05:40,500 --> 00:05:44,070
-And use 3 or more terms to be sure of a rule.
+00:05:00,170 --> 00:05:02,320
+The 1st term is 11.
 
 117
-00:05:44,120 --> 00:05:49,270
+00:05:02,370 --> 00:05:05,330
+To remember: a sequence is a list of terms in order.
+
+118
+00:05:05,380 --> 00:05:09,540
+The position says where a term is, and the value is the number.
+
+119
+00:05:09,590 --> 00:05:13,390
+A term-to-term rule takes you from one term to the next.
+
+120
+00:05:13,440 --> 00:05:16,270
+To go back, use the inverse operation.
+
+121
+00:05:16,320 --> 00:05:19,450
+And use 3 or more terms to be sure of a rule.
+
+122
+00:05:19,500 --> 00:05:25,470
 Great work! Now practise lesson 9.1 on Camday.

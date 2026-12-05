@@ -1,419 +1,439 @@
 1
-00:00:06,320 --> 00:00:09,190
-Cinema tickets cost 7 dollars each.
+00:00:00,600 --> 00:00:01,630
+Welcome to Camday.
 
 2
-00:00:09,240 --> 00:00:16,670
-1 ticket costs 7 dollars, 2 tickets cost 14 dollars, and 3 tickets cost 21 dollars.
+00:00:01,680 --> 00:00:02,460
+Stage 7 Maths.
 
 3
-00:00:16,720 --> 00:00:18,710
-How much do 20 tickets cost?
+00:00:02,510 --> 00:00:04,310
+Lesson 9.3: Using the nth term.
 
 4
-00:00:18,760 --> 00:00:22,450
-Pause the video and work it out.
+00:00:04,360 --> 00:00:10,590
+In this lesson, you will learn to use a position-to-term rule (nth term) to generate terms of a sequence.
 
 5
-00:00:22,500 --> 00:00:25,160
-You could keep adding 7, twenty times.
+00:00:10,640 --> 00:00:19,780
+We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.
 
 6
-00:00:25,210 --> 00:00:30,190
-But there is a faster way: multiply the number of tickets by 7.
+00:00:19,830 --> 00:00:22,280
+Cinema tickets cost 7 dollars each.
 
 7
-00:00:30,240 --> 00:00:32,290
-20 times 7 is 140.
+00:00:22,330 --> 00:00:28,780
+1 ticket costs 7 dollars, 2 tickets cost 14 dollars, and 3 tickets cost 21 dollars.
 
 8
-00:00:32,340 --> 00:00:36,100
-20 tickets cost 140 dollars.
+00:00:28,830 --> 00:00:30,560
+How much do 20 tickets cost?
 
 9
-00:00:36,150 --> 00:00:39,780
-Remember: in algebra, a letter stands for a number.
+00:00:30,610 --> 00:00:34,000
+Pause the video and work it out.
 
 10
-00:00:39,830 --> 00:00:41,780
-7 n means 7 times n.
+00:00:34,050 --> 00:00:36,380
+You could keep adding 7, twenty times.
 
 11
-00:00:41,830 --> 00:00:44,130
-And n plus 3 means n, add 3.
+00:00:36,430 --> 00:00:40,880
+But there is a faster way: multiply the number of tickets by 7.
 
 12
-00:00:44,180 --> 00:00:48,540
-If n is 9, then 7 n is 63, and n plus 3 is 12.
+00:00:40,930 --> 00:00:42,710
+20 times 7 is 140.
 
 13
-00:00:48,590 --> 00:00:50,880
-Write the ticket prices in a table.
+00:00:42,760 --> 00:00:46,090
+20 tickets cost 140 dollars.
 
 14
-00:00:50,930 --> 00:00:56,120
-The position number, n, says where each term is: first, second, third.
+00:00:46,140 --> 00:00:49,310
+Remember: in algebra, a letter stands for a number.
 
 15
-00:00:56,170 --> 00:01:00,000
-Compare each term with its position number.
+00:00:49,360 --> 00:00:51,120
+7 n means 7 times n.
 
 16
-00:01:00,050 --> 00:01:01,350
-7 is 1 times 7.
+00:00:51,170 --> 00:00:53,140
+And n plus 3 means n, add 3.
 
 17
-00:01:01,400 --> 00:01:02,790
-14 is 2 times 7.
+00:00:53,190 --> 00:00:57,010
+If n is 9, then 7 n is 63, and n plus 3 is 12.
 
 18
-00:01:02,840 --> 00:01:04,780
-21 is 3 times 7.
+00:00:57,060 --> 00:00:59,050
+Write the ticket prices in a table.
 
 19
-00:01:04,830 --> 00:01:07,730
-Every term is 7 times its position number.
+00:00:59,100 --> 00:01:03,670
+The position number, n, says where each term is: first, second, third.
 
 20
-00:01:07,780 --> 00:01:10,050
-So the term in position n is 7 n.
-
-21
-00:01:10,100 --> 00:01:12,430
-We call this the nth term.
-
-22
-00:01:12,480 --> 00:01:15,030
-A term-to-term rule gets the next term.
-
-23
-00:01:15,080 --> 00:01:19,590
-The nth term rule gets any term, straight from its position.
-
-24
-00:01:19,640 --> 00:01:22,720
-Now look at this sequence: 4, 5, 6, 7, 8.
-
-25
-00:01:22,770 --> 00:01:25,100
-It is not a times table.
-
-26
-00:01:25,150 --> 00:01:28,650
+00:01:03,720 --> 00:01:07,030
 Compare each term with its position number.
 
+21
+00:01:07,080 --> 00:01:08,210
+7 is 1 times 7.
+
+22
+00:01:08,260 --> 00:01:09,460
+14 is 2 times 7.
+
+23
+00:01:09,510 --> 00:01:11,260
+21 is 3 times 7.
+
+24
+00:01:11,310 --> 00:01:13,740
+Every term is 7 times its position number.
+
+25
+00:01:13,790 --> 00:01:15,690
+So the term in position n is 7 n.
+
+26
+00:01:15,740 --> 00:01:17,770
+We call this the nth term.
+
 27
-00:01:28,700 --> 00:01:29,810
-4 is 1 plus 3.
+00:01:17,820 --> 00:01:20,030
+A term-to-term rule gets the next term.
 
 28
-00:01:29,860 --> 00:01:30,960
-5 is 2 plus 3.
+00:01:20,080 --> 00:01:24,060
+The nth term rule gets any term, straight from its position.
 
 29
-00:01:31,010 --> 00:01:32,120
-6 is 3 plus 3.
+00:01:24,110 --> 00:01:26,830
+Now look at this sequence: 4, 5, 6, 7, 8.
 
 30
-00:01:32,170 --> 00:01:35,810
-Each term is 3 more than its position.
+00:01:26,880 --> 00:01:28,990
+It is not a times table.
 
 31
-00:01:35,860 --> 00:01:38,450
-So the nth term is n plus 3.
+00:01:29,040 --> 00:01:32,020
+Compare each term with its position number.
 
 32
-00:01:38,500 --> 00:01:39,170
-Your turn.
+00:01:32,070 --> 00:01:33,000
+4 is 1 plus 3.
 
 33
-00:01:39,220 --> 00:01:41,990
-The nth term of a sequence is n plus 8.
+00:01:33,050 --> 00:01:33,990
+5 is 2 plus 3.
 
 34
-00:01:42,040 --> 00:01:43,580
-What is the 15th term?
+00:01:34,040 --> 00:01:34,970
+6 is 3 plus 3.
 
 35
-00:01:43,630 --> 00:01:46,930
-Pause the video and try it.
+00:01:35,020 --> 00:01:38,190
+Each term is 3 more than its position.
 
 36
-00:01:46,980 --> 00:01:49,750
-For the 15th term, n is 15.
+00:01:38,240 --> 00:01:40,580
+So the nth term is n plus 3.
 
 37
-00:01:49,800 --> 00:01:51,970
-15 plus 8 is 23.
-
-38
-00:01:52,020 --> 00:01:53,370
-Here is the method.
-
-39
-00:01:53,420 --> 00:01:59,390
-Step 1: write the sequence in a table, under the position numbers 1, 2, 3.
-
-40
-00:01:59,440 --> 00:02:02,980
-Step 2: if the terms are a times table, multiply.
-
-41
-00:02:03,030 --> 00:02:06,100
-The 9 times table has nth term 9 n.
-
-42
-00:02:06,150 --> 00:02:13,480
-Step 3: if each term is a fixed amount more or less than its position, add or subtract that amount.
-
-43
-00:02:13,530 --> 00:02:18,560
-Step 4: check your rule with the 1st, 2nd and 3rd terms.
-
-44
-00:02:18,610 --> 00:02:22,100
-Find the nth term of 12, 24, 36, 48.
-
-45
-00:02:22,150 --> 00:02:25,010
-Then find the 20th term.
-
-46
-00:02:25,060 --> 00:02:26,730
-12 is 1 times 12.
-
-47
-00:02:26,780 --> 00:02:28,450
-24 is 2 times 12.
-
-48
-00:02:28,500 --> 00:02:30,170
-36 is 3 times 12.
-
-49
-00:02:30,220 --> 00:02:35,780
-It is the 12 times table, so the nth term is 12 n.
-
-50
-00:02:35,830 --> 00:02:38,750
-For the 20th term, n is 20.
-
-51
-00:02:38,800 --> 00:02:41,380
-12 times 20 is 240.
-
-52
-00:02:41,430 --> 00:02:44,900
-Find the nth term of 21, 22, 23, 24.
-
-53
-00:02:44,950 --> 00:02:47,800
-Then find the 50th term.
-
-54
-00:02:47,850 --> 00:02:49,430
-21 minus 1 is 20.
-
-55
-00:02:49,480 --> 00:02:51,060
-22 minus 2 is 20.
-
-56
-00:02:51,110 --> 00:02:52,690
-23 minus 3 is 20.
-
-57
-00:02:52,740 --> 00:02:56,440
-Each term is 20 more than its position.
-
-58
-00:02:56,490 --> 00:02:59,480
-The nth term is n plus 20.
-
-59
-00:02:59,530 --> 00:03:03,870
-For the 50th term, 50 plus 20 is 70.
-
-60
-00:03:03,920 --> 00:03:08,790
-Write the first 4 terms of the sequence with nth term n minus 6.
-
-61
-00:03:08,840 --> 00:03:12,370
-Put in n equals 1: 1 minus 6 is negative 5.
-
-62
-00:03:12,420 --> 00:03:16,240
-For n equals 2: 2 minus 6 is negative 4.
-
-63
-00:03:16,290 --> 00:03:18,800
-Then negative 3, and negative 2.
-
-64
-00:03:18,850 --> 00:03:24,380
-The sequence is negative 5, negative 4, negative 3, negative 2.
-
-65
-00:03:24,430 --> 00:03:26,960
-The nth term of a sequence is 8 n.
-
-66
-00:03:27,010 --> 00:03:29,490
-Which term is equal to 96?
-
-67
-00:03:29,540 --> 00:03:30,950
-8 times n is 96.
-
-68
-00:03:31,000 --> 00:03:34,520
-Use the inverse: 96 divided by 8 is 12.
-
-69
-00:03:34,570 --> 00:03:36,900
-It is the 12th term.
-
-70
-00:03:36,950 --> 00:03:38,880
-Is 50 in this sequence?
-
-71
-00:03:38,930 --> 00:03:40,950
-50 divided by 8 is 6.25.
-
-72
-00:03:41,000 --> 00:03:45,650
-That is not a whole number, so 50 is not a term.
-
-73
-00:03:45,700 --> 00:03:46,380
+00:01:40,630 --> 00:01:41,210
 Your turn.
 
-74
-00:03:46,430 --> 00:03:47,850
-The nth term is 6 n.
+38
+00:01:41,260 --> 00:01:43,670
+The nth term of a sequence is n plus 8.
 
-75
-00:03:47,900 --> 00:03:49,770
-Which term is equal to 54?
+39
+00:01:43,720 --> 00:01:45,050
+What is the 15th term?
 
-76
-00:03:49,820 --> 00:03:53,160
+40
+00:01:45,100 --> 00:01:48,150
 Pause the video and try it.
 
+41
+00:01:48,200 --> 00:01:50,640
+For the 15th term, n is 15.
+
+42
+00:01:50,690 --> 00:01:52,660
+15 plus 8 is 23.
+
+43
+00:01:52,710 --> 00:01:53,890
+Here is the method.
+
+44
+00:01:53,940 --> 00:01:59,250
+Step 1: write the sequence in a table, under the position numbers 1, 2, 3.
+
+45
+00:01:59,300 --> 00:02:02,360
+Step 2: if the terms are a times table, multiply.
+
+46
+00:02:02,410 --> 00:02:05,130
+The 9 times table has nth term 9 n.
+
+47
+00:02:05,180 --> 00:02:11,560
+Step 3: if each term is a fixed amount more or less than its position, add or subtract that amount.
+
+48
+00:02:11,610 --> 00:02:16,020
+Step 4: check your rule with the 1st, 2nd and 3rd terms.
+
+49
+00:02:16,070 --> 00:02:19,020
+Find the nth term of 12, 24, 36, 48.
+
+50
+00:02:19,070 --> 00:02:21,560
+Then find the 20th term.
+
+51
+00:02:21,610 --> 00:02:23,060
+12 is 1 times 12.
+
+52
+00:02:23,110 --> 00:02:24,550
+24 is 2 times 12.
+
+53
+00:02:24,600 --> 00:02:26,050
+36 is 3 times 12.
+
+54
+00:02:26,100 --> 00:02:30,990
+It is the 12 times table, so the nth term is 12 n.
+
+55
+00:02:31,040 --> 00:02:33,620
+For the 20th term, n is 20.
+
+56
+00:02:33,670 --> 00:02:36,030
+12 times 20 is 240.
+
+57
+00:02:36,080 --> 00:02:39,090
+Find the nth term of 21, 22, 23, 24.
+
+58
+00:02:39,140 --> 00:02:41,690
+Then find the 50th term.
+
+59
+00:02:41,740 --> 00:02:43,130
+21 minus 1 is 20.
+
+60
+00:02:43,180 --> 00:02:44,570
+22 minus 2 is 20.
+
+61
+00:02:44,620 --> 00:02:46,010
+23 minus 3 is 20.
+
+62
+00:02:46,060 --> 00:02:49,310
+Each term is 20 more than its position.
+
+63
+00:02:49,360 --> 00:02:52,070
+The nth term is n plus 20.
+
+64
+00:02:52,120 --> 00:02:56,030
+For the 50th term, 50 plus 20 is 70.
+
+65
+00:02:56,080 --> 00:03:00,620
+Write the first 4 terms of the sequence with nth term n minus 6.
+
+66
+00:03:00,670 --> 00:03:03,720
+Put in n equals 1: 1 minus 6 is negative 5.
+
+67
+00:03:03,770 --> 00:03:07,150
+For n equals 2: 2 minus 6 is negative 4.
+
+68
+00:03:07,200 --> 00:03:09,360
+Then negative 3, and negative 2.
+
+69
+00:03:09,410 --> 00:03:14,270
+The sequence is negative 5, negative 4, negative 3, negative 2.
+
+70
+00:03:14,320 --> 00:03:16,450
+The nth term of a sequence is 8 n.
+
+71
+00:03:16,500 --> 00:03:18,660
+Which term is equal to 96?
+
+72
+00:03:18,710 --> 00:03:19,920
+8 times n is 96.
+
+73
+00:03:19,970 --> 00:03:22,990
+Use the inverse: 96 divided by 8 is 12.
+
+74
+00:03:23,040 --> 00:03:25,120
+It is the 12th term.
+
+75
+00:03:25,170 --> 00:03:26,830
+Is 50 in this sequence?
+
+76
+00:03:26,880 --> 00:03:28,620
+50 divided by 8 is 6.25.
+
 77
-00:03:53,210 --> 00:03:55,130
-54 divided by 6 is 9.
+00:03:28,670 --> 00:03:32,750
+That is not a whole number, so 50 is not a term.
 
 78
-00:03:55,180 --> 00:03:56,920
-It is the 9th term.
+00:03:32,800 --> 00:03:33,400
+Your turn.
 
 79
-00:03:56,970 --> 00:03:59,630
-Check: 6 times 9 is 54.
+00:03:33,450 --> 00:03:34,680
+The nth term is 6 n.
 
 80
-00:03:59,680 --> 00:04:02,520
-Find the nth term of 5, 10, 15, 20.
+00:03:34,730 --> 00:03:36,360
+Which term is equal to 54?
 
 81
-00:04:02,570 --> 00:04:04,330
-Here is Ben's working.
+00:03:36,410 --> 00:03:39,500
+Pause the video and try it.
 
 82
-00:04:04,380 --> 00:04:07,190
-Which line goes wrong first?
+00:03:39,550 --> 00:03:41,180
+54 divided by 6 is 9.
 
 83
-00:04:07,240 --> 00:04:08,390
-Line 2 is wrong.
+00:03:41,230 --> 00:03:42,710
+It is the 9th term.
 
 84
-00:04:08,440 --> 00:04:10,720
-Add 5 is the term-to-term rule.
+00:03:42,760 --> 00:03:45,110
+Check: 6 times 9 is 54.
 
 85
-00:04:10,770 --> 00:04:16,290
-Test n plus 5 with n equals 1: it gives 6, but the first term is 5.
+00:03:45,160 --> 00:03:47,620
+Find the nth term of 5, 10, 15, 20.
 
 86
-00:04:16,340 --> 00:04:18,340
-This is the 5 times table.
+00:03:47,670 --> 00:03:49,200
+Here is Ben's working.
 
 87
-00:04:18,390 --> 00:04:22,440
-The nth term is 5 n, and the 10th term is 50.
+00:03:49,250 --> 00:03:51,760
+Which line goes wrong first?
 
 88
-00:04:22,490 --> 00:04:27,550
-On many streets, the houses on one side have even numbers: 2, 4, 6, 8.
+00:03:51,810 --> 00:03:52,800
+Line 2 is wrong.
 
 89
-00:04:27,600 --> 00:04:31,100
-The nth house on that side is number 2 n.
+00:03:52,850 --> 00:03:54,830
+Add 5 is the term-to-term rule.
 
 90
-00:04:31,150 --> 00:04:35,260
-A resting adult heart beats about 70 times every minute.
+00:03:54,880 --> 00:03:59,740
+Test n plus 5 with n equals 1: it gives 6, but the first term is 5.
 
 91
-00:04:35,310 --> 00:04:38,930
-After n minutes, that is about 70 n beats.
+00:03:59,790 --> 00:04:01,570
+This is the 5 times table.
 
 92
-00:04:38,980 --> 00:04:42,490
-In 1 day there are 1,440 minutes.
+00:04:01,620 --> 00:04:05,290
+The nth term is 5 n, and the 10th term is 50.
 
 93
-00:04:42,540 --> 00:04:48,320
-70 times 1,440 is about 100,000 beats, every day.
+00:04:05,340 --> 00:04:09,710
+On many streets, the houses on one side have even numbers: 2, 4, 6, 8.
 
 94
-00:04:48,370 --> 00:04:49,620
-One last question.
+00:04:09,760 --> 00:04:12,850
+The nth house on that side is number 2 n.
 
 95
-00:04:49,670 --> 00:04:51,500
-The nth term is n minus 7.
+00:04:12,900 --> 00:04:16,510
+A resting adult heart beats about 70 times every minute.
 
 96
-00:04:51,550 --> 00:04:52,790
-Find the 3rd term.
+00:04:16,560 --> 00:04:19,800
+After n minutes, that is about 70 n beats.
 
 97
-00:04:52,840 --> 00:04:56,140
-Pause the video and answer.
+00:04:19,850 --> 00:04:22,850
+In 1 day there are 1,440 minutes.
 
 98
-00:04:56,190 --> 00:04:58,240
-For the 3rd term, n is 3.
+00:04:22,900 --> 00:04:27,930
+70 times 1,440 is about 100,000 beats, every day.
 
 99
-00:04:58,290 --> 00:05:00,800
-3 minus 7 is negative 4.
+00:04:27,980 --> 00:04:29,060
+One last question.
 
 100
-00:05:00,850 --> 00:05:04,930
-To remember: the position number n tells you where a term is.
+00:04:29,110 --> 00:04:30,690
+The nth term is n minus 7.
 
 101
-00:05:04,980 --> 00:05:08,180
-The nth term rule turns n into the term.
+00:04:30,740 --> 00:04:31,820
+Find the 3rd term.
 
 102
-00:05:08,230 --> 00:05:12,110
-A times table sequence has an nth term like 7 n.
+00:04:31,870 --> 00:04:34,920
+Pause the video and answer.
 
 103
-00:05:12,160 --> 00:05:18,020
-If each term is a fixed amount more or less than its position, add or subtract.
+00:04:34,970 --> 00:04:36,770
+For the 3rd term, n is 3.
 
 104
-00:05:18,070 --> 00:05:21,320
-Always test your rule with n equals 1.
+00:04:36,820 --> 00:04:39,100
+3 minus 7 is negative 4.
 
 105
-00:05:21,370 --> 00:05:26,510
+00:04:39,150 --> 00:04:42,700
+To remember: the position number n tells you where a term is.
+
+106
+00:04:42,750 --> 00:04:45,610
+The nth term rule turns n into the term.
+
+107
+00:04:45,660 --> 00:04:49,100
+A times table sequence has an nth term like 7 n.
+
+108
+00:04:49,150 --> 00:04:54,270
+If each term is a fixed amount more or less than its position, add or subtract.
+
+109
+00:04:54,320 --> 00:04:57,160
+Always test your rule with n equals 1.
+
+110
+00:04:57,210 --> 00:05:03,190
 Great work! Now practise lesson 9.3 on Camday.
