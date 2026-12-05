@@ -361854,6 +361854,520 @@
    "up": true,
    "burned": true,
    "reframed": true
+  },
+  "1.2": {
+   "src": "media/mv/sc8/1-2.mp4?v=5809409",
+   "poster": "media/mv/sc8/1-2_poster.jpg",
+   "srt": "media/mv/sc8/1-2.srt",
+   "dur": 146.8,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.65,
+     "Lesson 1.2: A balanced diet."
+    ],
+    [
+     4.35,
+     "In this lesson, you will learn to balance energy in and energy out, describe a balanced diet and explain the effects of malnutrition."
+    ],
+    [
+     12.38,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.63,
+     "The energy in food is measured in kilojoules or kilocalories,"
+    ],
+    [
+     26.26,
+     "and it's shown on food labels."
+    ],
+    [
+     28.05,
+     "To keep a healthy body mass,"
+    ],
+    [
+     29.72,
+     "we need to balance the energy we take in from food"
+    ],
+    [
+     32.7,
+     "with the energy we use in activity and body processes."
+    ],
+    [
+     35.91,
+     "Take in more than you use, and the extra is stored as fat."
+    ],
+    [
+     40.03,
+     "But not everyone needs the same amount."
+    ],
+    [
+     43.09,
+     "Energy needs depend on age, sex, how active you are, and individual differences."
+    ],
+    [
+     47.86,
+     "Growing children need plenty of calcium and protein for bones and muscles,"
+    ],
+    [
+     52.28,
+     "while older adults may need more vitamin D and fibre."
+    ],
+    [
+     56.1,
+     "A balanced diet contains a variety of foods,"
+    ],
+    [
+     59.35,
+     "giving us all the nutrients we need."
+    ],
+    [
+     61.52,
+     "Healthy eating plates show that half of our plate should be fruit and vegetables."
+    ],
+    [
+     67.07,
+     "A quarter should be starchy foods, especially wholegrain ones,"
+    ],
+    [
+     71.51,
+     "which also give us fibre, and a quarter should be protein."
+    ],
+    [
+     74.98,
+     "Choose healthier oils, drink water rather than sugary drinks, and stay active."
+    ],
+    [
+     80.3,
+     "Malnutrition means not getting the right amounts of nutrients,"
+    ],
+    [
+     84.73,
+     "either too little or too much."
+    ],
+    [
+     86.52,
+     "A severe lack of protein causes a disease called kwashiorkor."
+    ],
+    [
+     90.16,
+     "Taking in much more energy than we use, over a long time,"
+    ],
+    [
+     93.55,
+     "can lead to obesity, which raises the risk of heart disease,"
+    ],
+    [
+     97.13,
+     "high blood pressure and a type of diabetes."
+    ],
+    [
+     99.69,
+     "Eating too little leaves the body weak and tired."
+    ],
+    [
+     103.26,
+     "A balanced lunch gives a mix of nutrients."
+    ],
+    [
+     106.46,
+     "Here is one lunch box, item by item."
+    ],
+    [
+     109.36,
+     "A wholegrain sandwich gives starch for energy,"
+    ],
+    [
+     112.94,
+     "and fibre to keep the gut healthy."
+    ],
+    [
+     115.71,
+     "The egg filling gives protein,"
+    ],
+    [
+     118.29,
+     "which the body uses for growth and to repair cells."
+    ],
+    [
+     122.1,
+     "Carrot sticks give vitamin A, and an orange gives vitamin C,"
+    ],
+    [
+     126.54,
+     "plus minerals and fibre."
+    ],
+    [
+     128.67,
+     "A bottle of water instead of a sugary drink keeps you hydrated without extra sugar."
+    ],
+    [
+     135.14,
+     "Pause and decide: a friend's lunch is crisps, chocolate and a fizzy drink."
+    ],
+    [
+     140.39,
+     "Which nutrients are missing?"
+    ]
+   ],
+   "times": {
+    "s8u01v2k1": 35.73,
+    "s8u01v2k2": 39.73,
+    "s8u01v2k3": 55.93,
+    "s8u01v2k4": 79.93,
+    "s8u01v2k5": 99.63,
+    "s8u01v2k6": 121.93,
+    "s8u01v2k7": 142.23
+   },
+   "chapters": [
+    [
+     22.63,
+     "Balancing energy in and energy out"
+    ],
+    [
+     56.1,
+     "What is a balanced diet?"
+    ],
+    [
+     103.26,
+     "Real life: packing a balanced lunch box"
+    ]
+   ],
+   "rev": {
+    "s8u01v2k1": 22.627,
+    "s8u01v2k2": 22.627,
+    "s8u01v2k3": 22.627,
+    "s8u01v2k4": 56.096999999999994,
+    "s8u01v2k5": 56.096999999999994,
+    "s8u01v2k6": 103.25699999999999,
+    "s8u01v2k7": 103.25699999999999
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "1.3": {
+   "src": "media/mv/sc8/1-3.mp4?v=8276978",
+   "poster": "media/mv/sc8/1-3_poster.jpg",
+   "srt": "media/mv/sc8/1-3.srt",
+   "dur": 241.0,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 1.3: Healthy and unhealthy habits."
+    ],
+    [
+     5.14,
+     "In this lesson, you will learn to discuss how sleep, exercise, alcohol, smoking and vaping affect growth and health, and how food choices affect the environment."
+    ],
+    [
+     14.88,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     25.15,
+     "Staying healthy isn't just about food."
+    ],
+    [
+     27.5,
+     "Our lifestyle matters too."
+    ],
+    [
+     29.11,
+     "Getting about 8 hours of good-quality sleep helps you"
+    ],
+    [
+     32.38,
+     "feel rested and helps your brain work better."
+    ],
+    [
+     35.83,
+     "Regular exercise makes the heart, lungs, muscles and bones stronger."
+    ],
+    [
+     40.73,
+     "It reduces stress, lifts your mood,"
+    ],
+    [
+     42.87,
+     "helps you sleep and stops you getting ill so easily."
+    ],
+    [
+     46.06,
+     "Running and jumping strengthen the heart, and lifting weights builds muscle strength."
+    ],
+    [
+     51.27,
+     "Always warm up, start slowly and cool down afterwards."
+    ],
+    [
+     55.26,
+     "Stretching and yoga make joints and muscles flexible."
+    ],
+    [
+     59.28,
+     "Together with a balanced diet,"
+    ],
+    [
+     61.14,
+     "exercise helps the body keep a healthy balance of muscle, bone and fat."
+    ],
+    [
+     66.22,
+     "A student starts exercising for 30 minutes, five times a week,"
+    ],
+    [
+     70.69,
+     "and measures her resting heart rate every two weeks."
+    ],
+    [
+     74.59,
+     "At the start her resting heart rate is 78 beats per minute."
+    ],
+    [
+     79.04,
+     "After eight weeks it has fallen to 69."
+    ],
+    [
+     82.09,
+     "Regular exercise makes the heart muscle stronger,"
+    ],
+    [
+     85.93,
+     "so it pumps more blood with each beat."
+    ],
+    [
+     89.0,
+     "Pause and decide: why does a stronger heart need fewer beats per minute at rest?"
+    ],
+    [
+     95.42,
+     "Some habits harm our growth and health."
+    ],
+    [
+     98.43,
+     "Eating lots of foods high in sugar,"
+    ],
+    [
+     100.6,
+     "salt and certain fats can cause tiredness, poor concentration, weight gain,"
+    ],
+    [
+     105.24,
+     "diabetes and heart disease."
+    ],
+    [
+     106.91,
+     "A lack of protein,"
+    ],
+    [
+     108.02,
+     "calcium and vitamin D can stunt growth and weaken bones."
+    ],
+    [
+     112.14,
+     "Alcohol can harm the brain and lead to addiction."
+    ],
+    [
+     115.94,
+     "If a pregnant woman drinks alcohol,"
+    ],
+    [
+     118.12,
+     "it can damage her baby's brain and slow its growth."
+    ],
+    [
+     121.97,
+     "Smoking and vaping are very harmful."
+    ],
+    [
+     124.92,
+     "Tobacco smoke contains nicotine,"
+    ],
+    [
+     126.88,
+     "which is addictive and raises heart rate and blood pressure; carbon monoxide,"
+    ],
+    [
+     131.61,
+     "which stops the blood carrying oxygen; and tar,"
+    ],
+    [
+     134.5,
+     "which coats the lungs and increases the risk of lung cancer."
+    ],
+    [
+     138.18,
+     "Smoke harms people nearby too, and can slow children's growth."
+    ],
+    [
+     142.65,
+     "Can our diet be more sustainable?"
+    ],
+    [
+     145.3,
+     "Cattle release carbon dioxide and methane, which are greenhouse gases."
+    ],
+    [
+     149.64,
+     "As demand for meat grows,"
+    ],
+    [
+     151.19,
+     "more land is needed for grazing and animal feed,"
+    ],
+    [
+     154.16,
+     "which can lead to deforestation."
+    ],
+    [
+     156.81,
+     "Food scientists now make plant-based burgers that look and taste like meat,"
+    ],
+    [
+     162.14,
+     "using rice flour, beans, vegetables and beet juice for colour."
+    ],
+    [
+     165.94,
+     "Pea protein contains all the essential building blocks of proteins,"
+    ],
+    [
+     170.05,
+     "and one company adds soy leghaemoglobin,"
+    ],
+    [
+     172.5,
+     "which is similar to the iron compounds in meat."
+    ],
+    [
+     176.05,
+     "Eating more plant-based food can help the environment,"
+    ],
+    [
+     180.15,
+     "as long as our diet still gives us all the nutrients we need."
+    ],
+    [
+     184.61,
+     "Now it is your turn to shine!"
+    ],
+    [
+     187.04,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     191.66,
+     "Question 1: Which nutrient is needed for growth and repair of cells?"
+    ],
+    [
+     196.7,
+     "Pause the video now."
+    ],
+    [
+     198.61,
+     "Answer: Proteins."
+    ],
+    [
+     201.34,
+     "Question 2: Why do we need vitamin D?"
+    ],
+    [
+     204.49,
+     "Pause the video now."
+    ],
+    [
+     206.45,
+     "Answer: To absorb calcium for strong bones and teeth."
+    ],
+    [
+     211.26,
+     "Question 3: Is fibre a nutrient?"
+    ],
+    [
+     214.07,
+     "Why do we need it?"
+    ],
+    [
+     215.24,
+     "Pause the video now."
+    ],
+    [
+     217.2,
+     "Answer: No – it isn't digested, but it keeps the digestive system healthy."
+    ],
+    [
+     223.21,
+     "Question 4: Name one harmful substance in tobacco smoke and its effect."
+    ],
+    [
+     228.43,
+     "Pause the video now."
+    ],
+    [
+     230.36,
+     "Answer: e.g. tar coats the lungs; carbon monoxide reduces oxygen in the blood."
+    ]
+   ],
+   "times": {
+    "s8u01v3k1": 35.65,
+    "s8u01v3k2": 59.15,
+    "s8u01v3k3": 81.95,
+    "s8u01v3k4": 95.05,
+    "s8u01v3k5": 142.35,
+    "s8u01v3k6": 156.45,
+    "s8u01v3k7": 198.45
+   },
+   "chapters": [
+    [
+     25.15,
+     "Healthy habits"
+    ],
+    [
+     66.22,
+     "Data: resting heart rate during an exercise programme"
+    ],
+    [
+     95.42,
+     "Unhealthy habits"
+    ],
+    [
+     142.65,
+     "Plant-based burgers"
+    ],
+    [
+     184.61,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s8u01v3k1": 25.146,
+    "s8u01v3k2": 25.146,
+    "s8u01v3k3": 66.21600000000001,
+    "s8u01v3k4": 66.21600000000001,
+    "s8u01v3k5": 95.416,
+    "s8u01v3k6": 142.64600000000002,
+    "s8u01v3k7": 184.606
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  },
  "sc9": {
