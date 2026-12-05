@@ -19767,371 +19767,464 @@
    "up": true
   },
   "12.1": {
-   "src": "media/mv/s7/12-1.mp4",
+   "src": "media/mv/s7/12-1.mp4?v=9821677",
    "poster": "media/mv/s7/12-1_poster.jpg",
    "srt": "media/mv/s7/12-1.srt",
-   "dur": 283.52,
+   "dur": 267.12,
    "captions": [
     [
-     6.47,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.72,
+     "Stage 7 Maths."
+    ],
+    [
+     2.58,
+     "Lesson 12.1: Simplifying ratios."
+    ],
+    [
+     4.57,
+     "In this lesson, you will learn to write and simplify ratios, including ratios of three quantities."
+    ],
+    [
+     10.64,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     20.13,
      "To make a shade of green, a decorator mixes 6 tins of yellow paint with 4 tins of blue paint."
     ],
     [
-     13.3,
+     26.4,
      "For a small job, she wants the same shade of green, but with fewer tins."
     ],
     [
-     18.66,
+     31.12,
      "What is the simplest ratio of yellow to blue?"
     ],
     [
-     21.69,
+     33.61,
      "Pause the video and work it out."
     ],
     [
-     25.24,
+     36.77,
      "Split the tins into 2 equal groups."
     ],
     [
-     27.91,
+     39.05,
      "Each group has 3 yellow and 2 blue."
     ],
     [
-     31.13,
+     41.88,
      "So 3 tins of yellow with 2 tins of blue makes the same shade."
     ],
     [
-     35.77,
+     45.94,
      "The ratio 6 to 4 is the same as 3 to 2."
     ],
     [
-     39.28,
+     49.08,
      "Remember: the highest common factor of 2 numbers is the biggest number that divides both of them."
     ],
     [
-     46.69,
+     55.47,
      "The highest common factor of 18 and 24 is 6."
     ],
     [
-     50.94,
+     59.43,
      "A ratio compares quantities."
     ],
     [
-     52.95,
+     61.18,
      "Yellow to blue is 6 to 4."
     ],
     [
-     54.76,
+     62.74,
      "We write it with a colon."
     ],
     [
-     57.11,
+     64.85,
      "The order matters."
     ],
     [
-     58.49,
+     66.07,
      "Blue to yellow is 4 to 6."
     ],
     [
-     60.95,
+     68.31,
      "To simplify a ratio, divide every part by the same number."
     ],
     [
-     64.87,
+     71.74,
      "It is best to divide by the highest common factor."
     ],
     [
-     68.8,
+     75.24,
      "Your turn."
     ],
     [
-     69.61,
+     75.95,
      "Simplify the ratio 14 to 35."
     ],
     [
-     71.88,
+     77.93,
      "Pause the video and try it."
     ],
     [
-     75.46,
+     81.23,
      "The highest common factor of 14 and 35 is 7."
     ],
     [
-     79.52,
+     84.75,
      "14 divided by 7 is 2."
     ],
     [
-     81.46,
+     86.43,
      "35 divided by 7 is 5."
     ],
     [
-     83.4,
+     88.11,
      "The answer is 2 to 5."
     ],
     [
-     85.89,
+     90.34,
      "Before you simplify, both parts must be in the same units."
     ],
     [
-     90.62,
+     94.42,
      "50 centimetres to 2 metres is 50 centimetres to 200 centimetres."
     ],
     [
-     95.84,
+     98.94,
      "That simplifies to 1 to 4."
     ],
     [
-     98.51,
+     101.32,
      "A ratio can have 3 parts."
     ],
     [
-     100.77,
+     103.27,
      "12 to 18 to 30."
     ],
     [
-     102.12,
+     104.45,
      "Divide every part by 6, to get 2 to 3 to 5."
     ],
     [
-     106.56,
+     108.36,
      "Your turn."
     ],
     [
-     107.35,
+     109.05,
      "Simplify 6 to 9 to 12."
     ],
     [
-     109.09,
+     110.59,
      "Pause the video and try it."
     ],
     [
-     112.62,
+     113.87,
      "The highest common factor of 6, 9 and 12 is 3."
     ],
     [
-     116.46,
+     117.2,
      "Divide every part by 3."
     ],
     [
-     118.38,
+     118.86,
      "The answer is 2 to 3 to 4."
     ],
     [
-     121.1,
+     121.29,
      "A ratio also tells you fractions of the total."
     ],
     [
-     124.4,
+     124.18,
      "In the paint, yellow to blue is 3 to 2."
     ],
     [
-     127.2,
+     126.63,
      "That makes 5 parts altogether."
     ],
     [
-     129.91,
+     129.06,
      "So 3 fifths of the mixture is yellow, and 2 fifths is blue."
     ],
     [
-     134.73,
+     133.35,
      "Here is the method."
     ],
     [
-     136.05,
+     134.5,
      "Step 1: put all the parts in the same units."
     ],
     [
-     139.11,
+     137.15,
      "If there are decimals, multiply to make whole numbers."
     ],
     [
-     143.42,
+     140.95,
      "Step 2: find the highest common factor of all the parts."
     ],
     [
-     147.92,
+     145.03,
      "Step 3: divide every part by it."
     ],
     [
-     150.76,
+     147.67,
      "Step 4: check."
     ],
     [
-     151.82,
+     148.6,
      "The only common factor left should be 1."
     ],
     [
-     155.39,
+     151.8,
      "Simplify 56 to 42."
     ],
     [
-     158.13,
+     154.26,
      "The highest common factor of 56 and 42 is 14."
     ],
     [
-     162.85,
+     158.49,
      "56 divided by 14 is 4."
     ],
     [
-     165.08,
+     160.42,
      "42 divided by 14 is 3."
     ],
     [
-     167.31,
+     162.34,
      "The answer is 4 to 3."
     ],
     [
-     169.99,
+     164.73,
      "Simplify 600 grams to 1.5 kilograms."
     ],
     [
-     173.97,
+     168.4,
      "First use the same units."
     ],
     [
-     176.16,
+     170.4,
      "1.5 kilograms is 1,500 grams."
     ],
     [
-     179.26,
+     173.28,
      "Divide both parts by 300."
     ],
     [
-     181.4,
+     175.17,
      "The answer is 2 to 5."
     ],
     [
-     183.75,
+     177.31,
      "Simplify 1.2 to 3."
     ],
     [
-     186.36,
+     179.66,
      "Multiply both parts by 10, to get whole numbers: 12 to 30."
     ],
     [
-     191.93,
+     184.59,
      "Then divide both parts by 6."
     ],
     [
-     194.06,
+     186.49,
      "The answer is 2 to 5."
     ],
     [
-     196.21,
+     188.47,
      "Simplify 36 to 48."
     ],
     [
-     197.66,
+     189.74,
      "Here is Eva's working."
     ],
     [
-     199.44,
+     191.3,
      "Which line goes wrong first?"
     ],
     [
-     202.26,
+     193.83,
      "Line 2 is wrong."
     ],
     [
-     203.55,
+     194.94,
      "The ratio is not fully simplified."
     ],
     [
-     206.29,
+     197.28,
      "18 and 24 can both still be divided by 6."
     ],
     [
-     210.15,
+     200.66,
      "Divide by the highest common factor, 12, straight away."
     ],
     [
-     214.85,
+     204.81,
      "36 to 48 is 3 to 4."
     ],
     [
-     217.03,
+     206.79,
      "You are watching this video in a ratio."
     ],
     [
-     220.29,
+     209.59,
      "A Full HD screen is 1,920 pixels wide and 1,080 pixels high."
     ],
     [
-     225.87,
+     214.45,
      "Divide both by 120, and you get 16 to 9."
     ],
     [
-     229.1,
+     217.27,
      "That is the shape of most screens today."
     ],
     [
-     232.89,
+     220.64,
      "On a bicycle, a front gear with 48 teeth drives a back gear with 16 teeth."
     ],
     [
-     238.4,
+     225.42,
      "That is a ratio of 3 to 1."
     ],
     [
-     240.33,
+     227.11,
      "One turn of the pedals turns the wheel 3 times."
     ],
     [
-     244.38,
+     230.7,
      "One last question."
     ],
     [
-     245.79,
+     231.92,
      "Simplify 80 centimetres to 1.2 metres."
     ],
     [
-     248.77,
+     234.52,
      "Pause the video and work it out."
     ],
     [
-     252.67,
+     238.1,
      "Use the same units."
     ],
     [
-     254.47,
+     239.64,
      "1.2 metres is 120 centimetres."
     ],
     [
-     257.31,
+     242.08,
      "80 to 120: divide both by 40."
     ],
     [
-     260.05,
+     244.44,
      "The answer is 2 to 3."
     ],
     [
-     262.59,
+     246.7,
      "To remember: a ratio compares quantities, in a fixed order."
     ],
     [
-     267.12,
+     250.87,
      "Simplify by dividing every part by the highest common factor."
     ],
     [
-     271.95,
+     255.19,
      "Use the same units in every part."
     ],
     [
-     274.67,
+     257.7,
      "Add the parts to find fractions of the total."
     ],
     [
-     278.13,
+     260.91,
      "Great work! Now practise lesson 12.1 on Camday."
     ]
    ],
    "times": {
-    "12.1-k1": 24.19,
-    "12.1-k2": 74.41,
-    "12.1-k3": 111.57,
-    "12.1-k4": 251.62
+    "12.1-k1": 35.72,
+    "12.1-k2": 80.18,
+    "12.1-k3": 112.82,
+    "12.1-k4": 237.05
    },
-   "up": true
+   "chapters": [
+    [
+     19.88,
+     "Mixing paint"
+    ],
+    [
+     36.52,
+     "Half of each"
+    ],
+    [
+     48.83,
+     "Highest common factor"
+    ],
+    [
+     59.18,
+     "What a ratio means"
+    ],
+    [
+     80.98,
+     "Check: 14 : 35"
+    ],
+    [
+     90.09,
+     "Units, and three parts"
+    ],
+    [
+     113.62,
+     "Check: 6 : 9 : 12"
+    ],
+    [
+     121.04,
+     "Ratios and fractions"
+    ],
+    [
+     133.1,
+     "How do I simplify a ratio?"
+    ],
+    [
+     151.55,
+     "Two parts"
+    ],
+    [
+     164.48,
+     "Different units"
+    ],
+    [
+     177.06,
+     "Decimals in a ratio"
+    ],
+    [
+     188.22,
+     "Spot the mistake"
+    ],
+    [
+     206.54,
+     "Ratios you can see"
+    ],
+    [
+     230.45,
+     "Quick check"
+    ],
+    [
+     246.45,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "12.1-k1": 19.88,
+    "12.1-k2": 59.18,
+    "12.1-k3": 90.09,
+    "12.1-k4": 206.54
+   },
+   "up": true,
+   "burned": true
   },
   "8.1": {
    "src": "media/mv/s7/8-1.mp4?v=12386633",
@@ -24957,403 +25050,496 @@
    "burned": true
   },
   "12.2": {
-   "src": "media/mv/s7/12-2.mp4",
+   "src": "media/mv/s7/12-2.mp4?v=10936770",
    "poster": "media/mv/s7/12-2_poster.jpg",
    "srt": "media/mv/s7/12-2.srt",
-   "dur": 306.72,
+   "dur": 284.68,
    "captions": [
     [
-     6.54,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.54,
+     "Lesson 12.2: Sharing in a ratio."
+    ],
+    [
+     4.49,
+     "In this lesson, you will learn to share an amount in a given ratio."
+    ],
+    [
+     8.56,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     17.87,
      "2 friends enter a competition together."
     ],
     [
-     9.61,
+     20.5,
      "Amira paid 3 dollars of the entry fee, and Ben paid 2 dollars."
     ],
     [
-     14.49,
+     24.68,
      "They win 400 dollars!"
     ],
     [
-     16.69,
+     26.64,
      "They share the prize in the same ratio as they paid: 3 to 2."
     ],
     [
-     21.53,
+     30.95,
      "How much does Amira get?"
     ],
     [
-     23.19,
+     32.39,
      "Pause the video and work it out."
     ],
     [
-     26.8,
+     35.71,
      "3 parts for Amira and 2 parts for Ben make 5 equal parts."
     ],
     [
-     31.7,
+     40.0,
      "400 divided by 5 is 80."
     ],
     [
-     33.68,
+     41.73,
      "Each part is worth 80 dollars."
     ],
     [
-     36.81,
+     44.54,
      "Amira gets 3 parts: 3 times 80 is 240 dollars."
     ],
     [
-     41.16,
+     48.33,
      "Ben gets 2 parts: 160 dollars."
     ],
     [
-     44.55,
+     51.35,
      "Check: 240 plus 160 is 400."
     ],
     [
-     48.66,
+     55.02,
      "Remember: to share into equal parts, divide."
     ],
     [
-     52.24,
+     58.13,
      "240 shared into 6 equal parts is 40 each."
     ],
     [
-     56.13,
+     61.57,
      "Every sharing problem uses the same 3 steps."
     ],
     [
-     59.12,
+     64.29,
      "First, add the parts of the ratio."
     ],
     [
-     61.98,
+     66.94,
      "Second, divide the amount by the total number of parts."
     ],
     [
-     65.85,
+     70.26,
      "That gives the value of 1 part."
     ],
     [
-     68.58,
+     72.69,
      "Third, multiply 1 part by each number in the ratio."
     ],
     [
-     72.82,
+     76.44,
      "Your turn."
     ],
     [
-     73.57,
+     77.1,
      "Share 30 in the ratio 1 to 4."
     ],
     [
-     75.75,
+     79.0,
      "What is the smaller share?"
     ],
     [
-     77.71,
+     80.7,
      "Pause the video and try it."
     ],
     [
-     81.14,
+     83.87,
      "1 plus 4 is 5 parts."
     ],
     [
-     82.87,
+     85.37,
      "30 divided by 5 is 6."
     ],
     [
-     84.67,
+     86.95,
      "The smaller share is 1 part, which is 6."
     ],
     [
-     88.12,
+     89.96,
      "The larger share is 24."
     ],
     [
-     90.65,
+     92.24,
      "Sometimes you know 1 share, not the total."
     ],
     [
-     93.82,
+     94.95,
      "Red beads to blue beads is 4 to 7, and there are 28 red beads."
     ],
     [
-     99.05,
+     99.51,
      "The 4 red parts are worth 28."
     ],
     [
-     101.53,
+     101.69,
      "So 1 part is 28 divided by 4, which is 7."
     ],
     [
-     105.58,
+     105.33,
      "Blue is 7 parts: 7 times 7 is 49 blue beads."
     ],
     [
-     109.97,
+     109.22,
      "Your turn."
     ],
     [
-     110.73,
+     109.87,
      "Red to blue is 2 to 5."
     ],
     [
-     112.4,
+     111.31,
      "There are 14 red."
     ],
     [
-     113.69,
+     112.42,
      "How many blue?"
     ],
     [
-     114.75,
+     113.33,
      "Pause the video and try it."
     ],
     [
-     118.2,
+     116.5,
      "2 parts are 14, so 1 part is 7."
     ],
     [
-     121.13,
+     119.0,
      "Blue is 5 parts: 5 times 7 is 35."
     ],
     [
-     124.79,
+     122.22,
      "Here is the method."
     ],
     [
-     126.12,
+     123.39,
      "Step 1: add the parts of the ratio."
     ],
     [
-     129.11,
+     126.1,
      "Step 2: divide the amount by the total number of parts, to find 1 part."
     ],
     [
-     134.75,
+     131.09,
      "Step 3: multiply 1 part by each number in the ratio."
     ],
     [
-     139.17,
+     134.99,
      "Step 4: check that the shares add up to the total."
     ],
     [
-     143.24,
+     138.59,
      "Share 63 stickers between Kai and Lola in the ratio 2 to 7."
     ],
     [
-     148.5,
+     143.26,
      "2 plus 7 is 9 parts."
     ],
     [
-     150.27,
+     144.78,
      "63 divided by 9 is 7 stickers in each part."
     ],
     [
-     154.63,
+     148.6,
      "Kai gets 2 times 7, which is 14."
     ],
     [
-     157.5,
+     151.1,
      "Lola gets 7 times 7, which is 49."
     ],
     [
-     161.01,
+     154.22,
      "900 dollars is shared in the ratio 2 to 3 to 4."
     ],
     [
-     164.93,
+     157.69,
      "Find each share."
     ],
     [
-     166.81,
+     159.42,
      "2 plus 3 plus 4 is 9 parts."
     ],
     [
-     169.38,
+     161.62,
      "900 divided by 9 is 100 dollars for each part."
     ],
     [
-     174.3,
+     165.93,
      "The shares are 200 dollars, 300 dollars and 400 dollars."
     ],
     [
-     180.35,
+     171.27,
      "A builder mixes cement and sand in the ratio 1 to 4."
     ],
     [
-     184.18,
+     174.61,
      "She uses 60 kilograms of sand."
     ],
     [
-     186.39,
+     176.54,
      "How much cement does she need?"
     ],
     [
-     189.15,
+     179.02,
      "The 4 parts of sand are 60 kilograms."
     ],
     [
-     192.28,
+     181.72,
      "So 1 part is 15 kilograms."
     ],
     [
-     194.48,
+     183.62,
      "She needs 15 kilograms of cement."
     ],
     [
-     197.82,
+     186.58,
      "The whole mix is 5 parts: 75 kilograms."
     ],
     [
-     201.55,
+     189.95,
      "In a club, boys to girls is 4 to 7."
     ],
     [
-     204.14,
+     192.2,
      "There are 15 more girls than boys."
     ],
     [
-     206.66,
+     194.38,
      "How many students are there?"
     ],
     [
-     209.29,
+     196.72,
      "The difference is 7 minus 4, which is 3 parts."
     ],
     [
-     213.07,
+     200.06,
      "Those 3 parts are 15 students."
     ],
     [
-     215.54,
+     202.23,
      "So 1 part is 5."
     ],
     [
-     217.32,
+     203.87,
      "Altogether there are 11 parts."
     ],
     [
-     219.99,
+     206.29,
      "11 times 5 is 55 students."
     ],
     [
-     222.85,
+     208.95,
      "Share 90 dollars in the ratio 1 to 2."
     ],
     [
-     225.68,
+     211.43,
      "Here is Hugo's working."
     ],
     [
-     227.44,
+     212.98,
      "Which line goes wrong first?"
     ],
     [
-     230.13,
+     215.41,
      "Line 1 is wrong."
     ],
     [
-     231.36,
+     216.5,
      "Those shares add up to 135 dollars, not 90."
     ],
     [
-     234.65,
+     219.43,
      "You must divide by the total number of parts."
     ],
     [
-     238.65,
+     223.04,
      "1 plus 2 is 3 parts."
     ],
     [
-     240.46,
+     224.64,
      "90 divided by 3 is 30."
     ],
     [
-     242.45,
+     226.4,
      "The shares are 30 dollars and 60 dollars."
     ],
     [
-     246.71,
+     230.24,
      "Jewellers use ratios."
     ],
     [
-     248.46,
+     231.77,
      "18 carat gold is 18 parts gold in every 24 parts."
     ],
     [
-     252.56,
+     235.35,
      "So gold to other metals is 18 to 6, which is 3 to 1."
     ],
     [
-     257.45,
+     239.69,
      "The air you breathe is a ratio too."
     ],
     [
-     259.98,
+     241.89,
      "Nitrogen to oxygen is about 4 to 1."
     ],
     [
-     263.05,
+     244.64,
      "So in every 5 litres of air, about 1 litre is oxygen."
     ],
     [
-     267.53,
+     248.57,
      "One last question."
     ],
     [
-     268.92,
+     249.79,
      "Share 100 in the ratio 3 to 7."
     ],
     [
-     271.23,
+     251.82,
      "What is the larger share?"
     ],
     [
-     273.16,
+     253.51,
      "Pause the video and answer."
     ],
     [
-     276.64,
+     256.74,
      "3 plus 7 is 10 parts."
     ],
     [
-     278.77,
+     258.57,
      "100 divided by 10 is 10."
     ],
     [
-     281.19,
+     260.67,
      "The larger share is 7 parts: 70."
     ],
     [
-     284.98,
+     264.01,
      "To remember: add the parts, find 1 part, then multiply."
     ],
     [
-     289.42,
+     267.97,
      "If you know 1 share, use it to find 1 part."
     ],
     [
-     293.07,
+     271.26,
      "If you know the difference, use the difference in parts."
     ],
     [
-     297.4,
+     275.07,
      "Always check that the shares add up to the total."
     ],
     [
-     301.25,
+     278.48,
      "Great work! Now practise lesson 12.2 on Camday."
     ]
    ],
    "times": {
-    "12.2-k1": 25.75,
-    "12.2-k2": 80.09,
-    "12.2-k3": 117.15,
-    "12.2-k4": 275.59
+    "12.2-k1": 34.66,
+    "12.2-k2": 82.82,
+    "12.2-k3": 115.45,
+    "12.2-k4": 255.69
    },
-   "up": true
+   "chapters": [
+    [
+     17.62,
+     "Sharing a prize"
+    ],
+    [
+     35.46,
+     "Five equal parts"
+    ],
+    [
+     54.77,
+     "Equal parts"
+    ],
+    [
+     61.32,
+     "Sharing in a ratio"
+    ],
+    [
+     83.62,
+     "Check: 30 in the ratio 1 : 4"
+    ],
+    [
+     91.99,
+     "When you know one share"
+    ],
+    [
+     116.25,
+     "Check: 14 red"
+    ],
+    [
+     121.97,
+     "How do I share in a ratio?"
+    ],
+    [
+     138.34,
+     "Sharing stickers"
+    ],
+    [
+     153.97,
+     "Three people"
+    ],
+    [
+     171.02,
+     "Knowing one share"
+    ],
+    [
+     189.7,
+     "Using a difference"
+    ],
+    [
+     208.7,
+     "Spot the mistake"
+    ],
+    [
+     229.99,
+     "Ratios in materials"
+    ],
+    [
+     248.32,
+     "Quick check"
+    ],
+    [
+     263.76,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "12.2-k1": 17.62,
+    "12.2-k2": 61.32,
+    "12.2-k3": 91.99,
+    "12.2-k4": 229.99
+   },
+   "up": true,
+   "burned": true
   },
   "16.5": {
    "src": "media/mv/s7/16-5.mp4",
@@ -25699,363 +25885,452 @@
    "up": true
   },
   "12.3": {
-   "src": "media/mv/s7/12-3.mp4",
+   "src": "media/mv/s7/12-3.mp4?v=11676269",
    "poster": "media/mv/s7/12-3_poster.jpg",
    "srt": "media/mv/s7/12-3.srt",
-   "dur": 316.48,
+   "dur": 297.12,
    "captions": [
     [
-     7.06,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.71,
+     "Stage 7 Maths."
+    ],
+    [
+     2.57,
+     "Lesson 12.3: Using direct proportion."
+    ],
+    [
+     4.84,
+     "In this lesson, you will learn to use direct proportion to solve problems, such as scaling recipes and comparing prices."
+    ],
+    [
+     12.21,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.62,
      "A pancake recipe for 4 people uses 200 grams of flour, 2 eggs and 300 millilitres of milk."
     ],
     [
-     15.23,
+     28.77,
      "Mo is cooking for 10 people."
     ],
     [
-     18.03,
+     31.36,
      "How much flour does Mo need?"
     ],
     [
-     19.89,
+     33.02,
      "Pause the video and work it out."
     ],
     [
-     23.42,
+     36.31,
      "First find the flour for 1 person."
     ],
     [
-     26.41,
+     38.97,
      "200 divided by 4 is 50 grams."
     ],
     [
-     29.52,
+     41.79,
      "Then multiply by 10."
     ],
     [
-     31.28,
+     43.31,
      "Mo needs 500 grams of flour."
     ],
     [
-     34.3,
+     45.99,
      "In the same way, he needs 5 eggs, and 750 millilitres of milk."
     ],
     [
-     39.71,
+     50.74,
      "Remember: if 1 pen costs 3 dollars, then 6 pens cost 18 dollars."
     ],
     [
-     44.97,
+     55.27,
      "And if 5 pens cost 4 dollars, 1 pen costs 4 divided by 5, which is 80 cents."
     ],
     [
-     51.77,
+     61.19,
      "2 quantities are in direct proportion if they grow at the same rate."
     ],
     [
-     56.53,
+     65.33,
      "Double one, and the other doubles."
     ],
     [
-     58.91,
+     67.39,
      "Halve one, and the other halves."
     ],
     [
-     61.7,
+     69.88,
      "Flour and people are in direct proportion."
     ],
     [
-     65.41,
+     73.19,
      "4 people need 200 grams."
     ],
     [
-     67.53,
+     75.07,
      "8 people need 400 grams."
     ],
     [
-     69.64,
+     76.96,
      "2 people need 100 grams."
     ],
     [
-     72.31,
+     79.4,
      "The unitary method always works: find the value for 1, then multiply up."
     ],
     [
-     77.93,
+     84.26,
      "Your turn."
     ],
     [
-     78.7,
+     84.93,
      "3 kilograms of rice cost 4 dollars 50."
     ],
     [
-     81.61,
+     87.5,
      "How much do 7 kilograms cost?"
     ],
     [
-     83.83,
+     89.45,
      "Pause the video and try it."
     ],
     [
-     87.3,
+     92.67,
      "1 kilogram costs 4.50 divided by 3, which is 1 dollar 50."
     ],
     [
-     92.59,
+     97.41,
      "7 kilograms cost 7 times 1.50, which is 10 dollars 50."
     ],
     [
-     98.15,
+     102.45,
      "Which pack is better value?"
     ],
     [
-     100.09,
+     104.14,
      "To compare, find the price of the same amount of each."
     ],
     [
-     103.98,
+     107.53,
      "Here we find the price for 100 grams."
     ],
     [
-     107.19,
+     110.41,
      "The small pack costs 90 cents for 100 grams."
     ],
     [
-     111.15,
+     113.84,
      "The large pack costs 80 cents for 100 grams."
     ],
     [
-     115.66,
+     117.83,
      "So the large pack is better value."
     ],
     [
-     118.46,
+     120.46,
      "Here is the method."
     ],
     [
-     119.81,
+     121.63,
      "Step 1: check that the quantities are in direct proportion."
     ],
     [
-     124.01,
+     125.29,
      "Does doubling one double the other?"
     ],
     [
-     127.05,
+     128.0,
      "Step 2: divide, to find the value for 1 unit."
     ],
     [
-     130.93,
+     131.53,
      "Step 3: multiply by the number of units you need."
     ],
     [
-     134.93,
+     135.2,
      "Step 4: check that your answer is a sensible size."
     ],
     [
-     139.0,
+     138.79,
      "A smoothie recipe for 5 people needs 750 millilitres of milk."
     ],
     [
-     143.72,
+     142.96,
      "How much milk is needed for 8 people?"
     ],
     [
-     147.14,
+     146.04,
      "For 1 person: 750 divided by 5 is 150 millilitres."
     ],
     [
-     152.63,
+     150.97,
      "For 8 people: 8 times 150 is 1,200 millilitres."
     ],
     [
-     158.12,
+     155.85,
      "A printer prints 180 pages in 6 minutes."
     ],
     [
-     161.35,
+     158.65,
      "How many pages does it print in 25 minutes?"
     ],
     [
-     165.38,
+     162.21,
      "In 1 minute: 180 divided by 6 is 30 pages."
     ],
     [
-     169.85,
+     166.3,
      "In 25 minutes: 25 times 30 is 750 pages."
     ],
     [
-     174.81,
+     170.7,
      "Your turn."
     ],
     [
-     175.57,
+     171.37,
      "A car uses 6 litres of fuel for 80 kilometres."
     ],
     [
-     179.1,
+     174.46,
      "How many litres does it use for 200 kilometres?"
     ],
     [
-     182.7,
+     177.61,
      "Pause the video and try it."
     ],
     [
-     186.17,
+     180.82,
      "Half of 80 is 40, so 40 kilometres uses 3 litres."
     ],
     [
-     191.04,
+     185.0,
      "200 kilometres is 5 lots of 40."
     ],
     [
-     194.12,
+     187.64,
      "5 times 3 is 15 litres."
     ],
     [
-     196.95,
+     190.15,
      "A taxi costs 6 dollars for 1 kilometre, and 10 dollars for 2 kilometres."
     ],
     [
-     202.31,
+     194.89,
      "Is the cost in direct proportion to the distance?"
     ],
     [
-     206.51,
+     198.67,
      "If it were, doubling the distance would double the cost."
     ],
     [
-     210.64,
+     202.25,
      "2 kilometres would cost 12 dollars."
     ],
     [
-     213.77,
+     205.04,
      "But it costs 10 dollars."
     ],
     [
-     215.46,
+     206.52,
      "So no."
     ],
     [
-     215.89,
+     206.89,
      "There must be a fixed fee, as well as a price per kilometre."
     ],
     [
-     220.67,
+     211.14,
      "5 tickets cost 40 dollars."
     ],
     [
-     222.67,
+     212.88,
      "How much do 8 tickets cost?"
     ],
     [
-     224.75,
+     214.68,
      "Here is Luca's working."
     ],
     [
-     226.53,
+     216.22,
      "Which line goes wrong first?"
     ],
     [
-     229.23,
+     218.64,
      "Line 2 is wrong."
     ],
     [
-     230.36,
+     219.63,
      "In direct proportion, we multiply."
     ],
     [
-     232.76,
+     221.73,
      "We do not add."
     ],
     [
-     234.29,
+     223.15,
      "1 ticket costs 40 divided by 5, which is 8 dollars."
     ],
     [
-     238.58,
+     226.89,
      "So 8 tickets cost 8 times 8, which is 64 dollars."
     ],
     [
-     243.26,
+     231.03,
      "Here is direct proportion in a thunderstorm."
     ],
     [
-     246.48,
+     233.91,
      "Sound travels about 1 kilometre every 3 seconds."
     ],
     [
-     250.55,
+     237.59,
      "You see the lightning, and then count the seconds until the thunder."
     ],
     [
-     255.37,
+     241.76,
      "If you count 6 seconds, the storm is about 2 kilometres away."
     ],
     [
-     260.24,
+     246.06,
      "If you count 12 seconds, it is about 4 kilometres away."
     ],
     [
-     264.26,
+     249.41,
      "Double the time means double the distance."
     ],
     [
-     267.88,
+     252.52,
      "One last question."
     ],
     [
-     269.38,
+     253.82,
      "Which is better value: 500 grams for 2 dollars, or 300 grams for 1 dollar 50?"
     ],
     [
-     275.81,
+     259.42,
      "Pause the video and decide."
     ],
     [
-     279.47,
+     262.78,
      "Find the price for 100 grams."
     ],
     [
-     282.11,
+     265.09,
      "2 dollars divided by 5 is 40 cents."
     ],
     [
-     285.31,
+     267.88,
      "1.50 divided by 3 is 50 cents."
     ],
     [
-     288.04,
+     270.27,
      "So 500 grams for 2 dollars is better value."
     ],
     [
-     292.52,
+     274.25,
      "To remember: in direct proportion, when one quantity doubles, the other doubles."
     ],
     [
-     298.52,
+     279.71,
      "The unitary method: find 1, then multiply."
     ],
     [
-     302.14,
+     282.96,
      "To compare value, find the price for the same amount."
     ],
     [
-     306.32,
+     286.64,
      "A fixed fee means the quantities are not in direct proportion."
     ],
     [
-     311.13,
+     290.86,
      "Great work! Now practise lesson 12.3 on Camday."
     ]
    ],
    "times": {
-    "12.3-k1": 22.37,
-    "12.3-k2": 86.25,
-    "12.3-k3": 185.12,
-    "12.3-k4": 278.42
+    "12.3-k1": 35.26,
+    "12.3-k2": 91.62,
+    "12.3-k3": 179.77,
+    "12.3-k4": 261.73
    },
-   "up": true
+   "chapters": [
+    [
+     21.37,
+     "Pancakes for a crowd"
+    ],
+    [
+     36.06,
+     "First find one"
+    ],
+    [
+     50.49,
+     "One, then many"
+    ],
+    [
+     60.94,
+     "Direct proportion"
+    ],
+    [
+     92.42,
+     "Check: 7 kg of rice"
+    ],
+    [
+     102.19,
+     "Best buys"
+    ],
+    [
+     120.21,
+     "How do I solve a proportion problem?"
+    ],
+    [
+     138.54,
+     "Scaling a recipe"
+    ],
+    [
+     155.6,
+     "A printer"
+    ],
+    [
+     180.57,
+     "Check: fuel for 200 km"
+    ],
+    [
+     189.9,
+     "Is it proportional?"
+    ],
+    [
+     210.89,
+     "Spot the mistake"
+    ],
+    [
+     230.78,
+     "How far away is the storm?"
+    ],
+    [
+     252.27,
+     "Quick check"
+    ],
+    [
+     274.0,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "12.3-k1": 21.37,
+    "12.3-k2": 60.94,
+    "12.3-k3": 155.6,
+    "12.3-k4": 230.78
+   },
+   "up": true,
+   "burned": true
   },
   "10.1": {
    "src": "media/mv/s7/10-1.mp4?v=11317929",

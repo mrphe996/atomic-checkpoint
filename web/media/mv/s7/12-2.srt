@@ -1,383 +1,403 @@
 1
-00:00:06,540 --> 00:00:09,560
-2 friends enter a competition together.
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
 
 2
-00:00:09,610 --> 00:00:14,440
-Amira paid 3 dollars of the entry fee, and Ben paid 2 dollars.
+00:00:01,690 --> 00:00:02,490
+Stage 7 Maths.
 
 3
-00:00:14,490 --> 00:00:16,640
-They win 400 dollars!
+00:00:02,540 --> 00:00:04,440
+Lesson 12.2: Sharing in a ratio.
 
 4
-00:00:16,690 --> 00:00:21,480
-They share the prize in the same ratio as they paid: 3 to 2.
+00:00:04,490 --> 00:00:08,510
+In this lesson, you will learn to share an amount in a given ratio.
 
 5
-00:00:21,530 --> 00:00:23,140
-How much does Amira get?
+00:00:08,560 --> 00:00:17,820
+We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.
 
 6
-00:00:23,190 --> 00:00:26,750
-Pause the video and work it out.
+00:00:17,870 --> 00:00:20,450
+2 friends enter a competition together.
 
 7
-00:00:26,800 --> 00:00:31,650
-3 parts for Amira and 2 parts for Ben make 5 equal parts.
+00:00:20,500 --> 00:00:24,630
+Amira paid 3 dollars of the entry fee, and Ben paid 2 dollars.
 
 8
-00:00:31,700 --> 00:00:33,630
-400 divided by 5 is 80.
+00:00:24,680 --> 00:00:26,590
+They win 400 dollars!
 
 9
-00:00:33,680 --> 00:00:36,760
-Each part is worth 80 dollars.
+00:00:26,640 --> 00:00:30,900
+They share the prize in the same ratio as they paid: 3 to 2.
 
 10
-00:00:36,810 --> 00:00:41,110
-Amira gets 3 parts: 3 times 80 is 240 dollars.
+00:00:30,950 --> 00:00:32,340
+How much does Amira get?
 
 11
-00:00:41,160 --> 00:00:44,500
-Ben gets 2 parts: 160 dollars.
+00:00:32,390 --> 00:00:35,660
+Pause the video and work it out.
 
 12
-00:00:44,550 --> 00:00:48,610
-Check: 240 plus 160 is 400.
+00:00:35,710 --> 00:00:39,950
+3 parts for Amira and 2 parts for Ben make 5 equal parts.
 
 13
-00:00:48,660 --> 00:00:52,190
-Remember: to share into equal parts, divide.
+00:00:40,000 --> 00:00:41,680
+400 divided by 5 is 80.
 
 14
-00:00:52,240 --> 00:00:56,080
-240 shared into 6 equal parts is 40 each.
+00:00:41,730 --> 00:00:44,490
+Each part is worth 80 dollars.
 
 15
-00:00:56,130 --> 00:00:59,070
-Every sharing problem uses the same 3 steps.
+00:00:44,540 --> 00:00:48,280
+Amira gets 3 parts: 3 times 80 is 240 dollars.
 
 16
-00:00:59,120 --> 00:01:01,930
-First, add the parts of the ratio.
+00:00:48,330 --> 00:00:51,300
+Ben gets 2 parts: 160 dollars.
 
 17
-00:01:01,980 --> 00:01:05,800
-Second, divide the amount by the total number of parts.
+00:00:51,350 --> 00:00:54,970
+Check: 240 plus 160 is 400.
 
 18
-00:01:05,850 --> 00:01:08,530
-That gives the value of 1 part.
+00:00:55,020 --> 00:00:58,080
+Remember: to share into equal parts, divide.
 
 19
-00:01:08,580 --> 00:01:12,770
-Third, multiply 1 part by each number in the ratio.
+00:00:58,130 --> 00:01:01,520
+240 shared into 6 equal parts is 40 each.
 
 20
-00:01:12,820 --> 00:01:13,520
-Your turn.
+00:01:01,570 --> 00:01:04,240
+Every sharing problem uses the same 3 steps.
 
 21
-00:01:13,570 --> 00:01:15,700
-Share 30 in the ratio 1 to 4.
+00:01:04,290 --> 00:01:06,890
+First, add the parts of the ratio.
 
 22
-00:01:15,750 --> 00:01:17,660
-What is the smaller share?
+00:01:06,940 --> 00:01:10,210
+Second, divide the amount by the total number of parts.
 
 23
-00:01:17,710 --> 00:01:21,090
-Pause the video and try it.
+00:01:10,260 --> 00:01:12,640
+That gives the value of 1 part.
 
 24
-00:01:21,140 --> 00:01:22,820
-1 plus 4 is 5 parts.
+00:01:12,690 --> 00:01:16,390
+Third, multiply 1 part by each number in the ratio.
 
 25
-00:01:22,870 --> 00:01:24,620
-30 divided by 5 is 6.
-
-26
-00:01:24,670 --> 00:01:28,070
-The smaller share is 1 part, which is 6.
-
-27
-00:01:28,120 --> 00:01:30,600
-The larger share is 24.
-
-28
-00:01:30,650 --> 00:01:33,770
-Sometimes you know 1 share, not the total.
-
-29
-00:01:33,820 --> 00:01:39,000
-Red beads to blue beads is 4 to 7, and there are 28 red beads.
-
-30
-00:01:39,050 --> 00:01:41,480
-The 4 red parts are worth 28.
-
-31
-00:01:41,530 --> 00:01:45,530
-So 1 part is 28 divided by 4, which is 7.
-
-32
-00:01:45,580 --> 00:01:49,920
-Blue is 7 parts: 7 times 7 is 49 blue beads.
-
-33
-00:01:49,970 --> 00:01:50,680
+00:01:16,440 --> 00:01:17,050
 Your turn.
 
-34
-00:01:50,730 --> 00:01:52,350
-Red to blue is 2 to 5.
+26
+00:01:17,100 --> 00:01:18,950
+Share 30 in the ratio 1 to 4.
 
-35
-00:01:52,400 --> 00:01:53,640
-There are 14 red.
+27
+00:01:19,000 --> 00:01:20,650
+What is the smaller share?
 
-36
-00:01:53,690 --> 00:01:54,700
-How many blue?
-
-37
-00:01:54,750 --> 00:01:58,150
+28
+00:01:20,700 --> 00:01:23,820
 Pause the video and try it.
 
+29
+00:01:23,870 --> 00:01:25,320
+1 plus 4 is 5 parts.
+
+30
+00:01:25,370 --> 00:01:26,900
+30 divided by 5 is 6.
+
+31
+00:01:26,950 --> 00:01:29,910
+The smaller share is 1 part, which is 6.
+
+32
+00:01:29,960 --> 00:01:32,190
+The larger share is 24.
+
+33
+00:01:32,240 --> 00:01:34,900
+Sometimes you know 1 share, not the total.
+
+34
+00:01:34,950 --> 00:01:39,460
+Red beads to blue beads is 4 to 7, and there are 28 red beads.
+
+35
+00:01:39,510 --> 00:01:41,640
+The 4 red parts are worth 28.
+
+36
+00:01:41,690 --> 00:01:45,280
+So 1 part is 28 divided by 4, which is 7.
+
+37
+00:01:45,330 --> 00:01:49,170
+Blue is 7 parts: 7 times 7 is 49 blue beads.
+
 38
-00:01:58,200 --> 00:02:01,080
-2 parts are 14, so 1 part is 7.
+00:01:49,220 --> 00:01:49,820
+Your turn.
 
 39
-00:02:01,130 --> 00:02:04,740
-Blue is 5 parts: 5 times 7 is 35.
+00:01:49,870 --> 00:01:51,260
+Red to blue is 2 to 5.
 
 40
-00:02:04,790 --> 00:02:06,070
-Here is the method.
+00:01:51,310 --> 00:01:52,370
+There are 14 red.
 
 41
-00:02:06,120 --> 00:02:09,060
-Step 1: add the parts of the ratio.
+00:01:52,420 --> 00:01:53,280
+How many blue?
 
 42
-00:02:09,110 --> 00:02:14,700
-Step 2: divide the amount by the total number of parts, to find 1 part.
+00:01:53,330 --> 00:01:56,450
+Pause the video and try it.
 
 43
-00:02:14,750 --> 00:02:19,120
-Step 3: multiply 1 part by each number in the ratio.
+00:01:56,500 --> 00:01:58,950
+2 parts are 14, so 1 part is 7.
 
 44
-00:02:19,170 --> 00:02:23,190
-Step 4: check that the shares add up to the total.
+00:01:59,000 --> 00:02:02,170
+Blue is 5 parts: 5 times 7 is 35.
 
 45
-00:02:23,240 --> 00:02:28,450
-Share 63 stickers between Kai and Lola in the ratio 2 to 7.
+00:02:02,220 --> 00:02:03,340
+Here is the method.
 
 46
-00:02:28,500 --> 00:02:30,220
-2 plus 7 is 9 parts.
+00:02:03,390 --> 00:02:06,050
+Step 1: add the parts of the ratio.
 
 47
-00:02:30,270 --> 00:02:34,580
-63 divided by 9 is 7 stickers in each part.
+00:02:06,100 --> 00:02:11,040
+Step 2: divide the amount by the total number of parts, to find 1 part.
 
 48
-00:02:34,630 --> 00:02:37,450
-Kai gets 2 times 7, which is 14.
+00:02:11,090 --> 00:02:14,940
+Step 3: multiply 1 part by each number in the ratio.
 
 49
-00:02:37,500 --> 00:02:40,960
-Lola gets 7 times 7, which is 49.
+00:02:14,990 --> 00:02:18,540
+Step 4: check that the shares add up to the total.
 
 50
-00:02:41,010 --> 00:02:44,880
-900 dollars is shared in the ratio 2 to 3 to 4.
+00:02:18,590 --> 00:02:23,210
+Share 63 stickers between Kai and Lola in the ratio 2 to 7.
 
 51
-00:02:44,930 --> 00:02:46,760
-Find each share.
+00:02:23,260 --> 00:02:24,730
+2 plus 7 is 9 parts.
 
 52
-00:02:46,810 --> 00:02:49,330
-2 plus 3 plus 4 is 9 parts.
+00:02:24,780 --> 00:02:28,550
+63 divided by 9 is 7 stickers in each part.
 
 53
-00:02:49,380 --> 00:02:54,250
-900 divided by 9 is 100 dollars for each part.
+00:02:28,600 --> 00:02:31,050
+Kai gets 2 times 7, which is 14.
 
 54
-00:02:54,300 --> 00:03:00,300
-The shares are 200 dollars, 300 dollars and 400 dollars.
+00:02:31,100 --> 00:02:34,170
+Lola gets 7 times 7, which is 49.
 
 55
-00:03:00,350 --> 00:03:04,130
-A builder mixes cement and sand in the ratio 1 to 4.
+00:02:34,220 --> 00:02:37,640
+900 dollars is shared in the ratio 2 to 3 to 4.
 
 56
-00:03:04,180 --> 00:03:06,340
-She uses 60 kilograms of sand.
+00:02:37,690 --> 00:02:39,370
+Find each share.
 
 57
-00:03:06,390 --> 00:03:09,100
-How much cement does she need?
+00:02:39,420 --> 00:02:41,570
+2 plus 3 plus 4 is 9 parts.
 
 58
-00:03:09,150 --> 00:03:12,230
-The 4 parts of sand are 60 kilograms.
+00:02:41,620 --> 00:02:45,880
+900 divided by 9 is 100 dollars for each part.
 
 59
-00:03:12,280 --> 00:03:14,430
-So 1 part is 15 kilograms.
+00:02:45,930 --> 00:02:51,220
+The shares are 200 dollars, 300 dollars and 400 dollars.
 
 60
-00:03:14,480 --> 00:03:17,770
-She needs 15 kilograms of cement.
+00:02:51,270 --> 00:02:54,560
+A builder mixes cement and sand in the ratio 1 to 4.
 
 61
-00:03:17,820 --> 00:03:21,500
-The whole mix is 5 parts: 75 kilograms.
+00:02:54,610 --> 00:02:56,490
+She uses 60 kilograms of sand.
 
 62
-00:03:21,550 --> 00:03:24,090
-In a club, boys to girls is 4 to 7.
+00:02:56,540 --> 00:02:58,970
+How much cement does she need?
 
 63
-00:03:24,140 --> 00:03:26,610
-There are 15 more girls than boys.
+00:02:59,020 --> 00:03:01,670
+The 4 parts of sand are 60 kilograms.
 
 64
-00:03:26,660 --> 00:03:29,240
-How many students are there?
+00:03:01,720 --> 00:03:03,570
+So 1 part is 15 kilograms.
 
 65
-00:03:29,290 --> 00:03:33,020
-The difference is 7 minus 4, which is 3 parts.
+00:03:03,620 --> 00:03:06,530
+She needs 15 kilograms of cement.
 
 66
-00:03:33,070 --> 00:03:35,490
-Those 3 parts are 15 students.
+00:03:06,580 --> 00:03:09,900
+The whole mix is 5 parts: 75 kilograms.
 
 67
-00:03:35,540 --> 00:03:37,270
-So 1 part is 5.
+00:03:09,950 --> 00:03:12,150
+In a club, boys to girls is 4 to 7.
 
 68
-00:03:37,320 --> 00:03:39,940
-Altogether there are 11 parts.
+00:03:12,200 --> 00:03:14,330
+There are 15 more girls than boys.
 
 69
-00:03:39,990 --> 00:03:42,800
-11 times 5 is 55 students.
+00:03:14,380 --> 00:03:16,670
+How many students are there?
 
 70
-00:03:42,850 --> 00:03:45,630
-Share 90 dollars in the ratio 1 to 2.
+00:03:16,720 --> 00:03:20,010
+The difference is 7 minus 4, which is 3 parts.
 
 71
-00:03:45,680 --> 00:03:47,390
-Here is Hugo's working.
+00:03:20,060 --> 00:03:22,180
+Those 3 parts are 15 students.
 
 72
-00:03:47,440 --> 00:03:50,080
-Which line goes wrong first?
+00:03:22,230 --> 00:03:23,820
+So 1 part is 5.
 
 73
-00:03:50,130 --> 00:03:51,310
-Line 1 is wrong.
+00:03:23,870 --> 00:03:26,240
+Altogether there are 11 parts.
 
 74
-00:03:51,360 --> 00:03:54,600
-Those shares add up to 135 dollars, not 90.
+00:03:26,290 --> 00:03:28,900
+11 times 5 is 55 students.
 
 75
-00:03:54,650 --> 00:03:58,600
-You must divide by the total number of parts.
+00:03:28,950 --> 00:03:31,380
+Share 90 dollars in the ratio 1 to 2.
 
 76
-00:03:58,650 --> 00:04:00,410
-1 plus 2 is 3 parts.
+00:03:31,430 --> 00:03:32,930
+Here is Hugo's working.
 
 77
-00:04:00,460 --> 00:04:02,400
-90 divided by 3 is 30.
+00:03:32,980 --> 00:03:35,360
+Which line goes wrong first?
 
 78
-00:04:02,450 --> 00:04:06,660
-The shares are 30 dollars and 60 dollars.
+00:03:35,410 --> 00:03:36,450
+Line 1 is wrong.
 
 79
-00:04:06,710 --> 00:04:08,410
-Jewellers use ratios.
+00:03:36,500 --> 00:03:39,380
+Those shares add up to 135 dollars, not 90.
 
 80
-00:04:08,460 --> 00:04:12,510
-18 carat gold is 18 parts gold in every 24 parts.
+00:03:39,430 --> 00:03:42,990
+You must divide by the total number of parts.
 
 81
-00:04:12,560 --> 00:04:17,400
-So gold to other metals is 18 to 6, which is 3 to 1.
+00:03:43,040 --> 00:03:44,590
+1 plus 2 is 3 parts.
 
 82
-00:04:17,450 --> 00:04:19,930
-The air you breathe is a ratio too.
+00:03:44,640 --> 00:03:46,350
+90 divided by 3 is 30.
 
 83
-00:04:19,980 --> 00:04:23,000
-Nitrogen to oxygen is about 4 to 1.
+00:03:46,400 --> 00:03:50,190
+The shares are 30 dollars and 60 dollars.
 
 84
-00:04:23,050 --> 00:04:27,480
-So in every 5 litres of air, about 1 litre is oxygen.
+00:03:50,240 --> 00:03:51,720
+Jewellers use ratios.
 
 85
-00:04:27,530 --> 00:04:28,870
-One last question.
+00:03:51,770 --> 00:03:55,300
+18 carat gold is 18 parts gold in every 24 parts.
 
 86
-00:04:28,920 --> 00:04:31,180
-Share 100 in the ratio 3 to 7.
+00:03:55,350 --> 00:03:59,640
+So gold to other metals is 18 to 6, which is 3 to 1.
 
 87
-00:04:31,230 --> 00:04:33,110
-What is the larger share?
+00:03:59,690 --> 00:04:01,840
+The air you breathe is a ratio too.
 
 88
-00:04:33,160 --> 00:04:36,590
-Pause the video and answer.
+00:04:01,890 --> 00:04:04,590
+Nitrogen to oxygen is about 4 to 1.
 
 89
-00:04:36,640 --> 00:04:38,720
-3 plus 7 is 10 parts.
+00:04:04,640 --> 00:04:08,520
+So in every 5 litres of air, about 1 litre is oxygen.
 
 90
-00:04:38,770 --> 00:04:41,140
-100 divided by 10 is 10.
+00:04:08,570 --> 00:04:09,740
+One last question.
 
 91
-00:04:41,190 --> 00:04:44,930
-The larger share is 7 parts: 70.
+00:04:09,790 --> 00:04:11,770
+Share 100 in the ratio 3 to 7.
 
 92
-00:04:44,980 --> 00:04:49,370
-To remember: add the parts, find 1 part, then multiply.
+00:04:11,820 --> 00:04:13,460
+What is the larger share?
 
 93
-00:04:49,420 --> 00:04:53,020
-If you know 1 share, use it to find 1 part.
+00:04:13,510 --> 00:04:16,690
+Pause the video and answer.
 
 94
-00:04:53,070 --> 00:04:57,350
-If you know the difference, use the difference in parts.
+00:04:16,740 --> 00:04:18,520
+3 plus 7 is 10 parts.
 
 95
-00:04:57,400 --> 00:05:01,200
-Always check that the shares add up to the total.
+00:04:18,570 --> 00:04:20,620
+100 divided by 10 is 10.
 
 96
-00:05:01,250 --> 00:05:06,670
+00:04:20,670 --> 00:04:23,960
+The larger share is 7 parts: 70.
+
+97
+00:04:24,010 --> 00:04:27,920
+To remember: add the parts, find 1 part, then multiply.
+
+98
+00:04:27,970 --> 00:04:31,210
+If you know 1 share, use it to find 1 part.
+
+99
+00:04:31,260 --> 00:04:35,020
+If you know the difference, use the difference in parts.
+
+100
+00:04:35,070 --> 00:04:38,430
+Always check that the shares add up to the total.
+
+101
+00:04:38,480 --> 00:04:44,630
 Great work! Now practise lesson 12.2 on Camday.
