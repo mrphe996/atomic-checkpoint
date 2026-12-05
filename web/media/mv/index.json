@@ -351995,6 +351995,1257 @@
     "s8u08v2k7": 276.23
    },
    "up": true
+  },
+  "8.1": {
+   "src": "media/mv/sc8/8-1.mp4?v=11097525",
+   "poster": "media/mv/sc8/8-1_poster.jpg",
+   "srt": "media/mv/sc8/8-1.srt",
+   "dur": 354.96,
+   "captions": [
+    [
+     5.47,
+     "Three friends travel to school."
+    ],
+    [
+     7.96,
+     "Maya cycles 3 kilometres in 12 minutes."
+    ],
+    [
+     11.09,
+     "Ravi takes the bus 6 kilometres in 15 minutes."
+    ],
+    [
+     14.79,
+     "Leo walks 1 kilometre in 14 minutes."
+    ],
+    [
+     18.23,
+     "Watch them set off together."
+    ],
+    [
+     28.71,
+     "Predict."
+    ],
+    [
+     29.28,
+     "Who travels fastest?"
+    ],
+    [
+     30.72,
+     "Pause the video and choose."
+    ],
+    [
+     34.07,
+     "To compare fairly, we work out how far each person goes in the same amount of time."
+    ],
+    [
+     39.67,
+     "That is speed: the distance travelled in each unit of time."
+    ],
+    [
+     44.2,
+     "Scientists measure speed in metres per second."
+    ],
+    [
+     47.66,
+     "For long journeys we often use kilometres per hour."
+    ],
+    [
+     51.49,
+     "Walking is about 1.4 metres per second, cycling about 5, and a passenger jet about 250."
+    ],
+    [
+     58.59,
+     "Your turn."
+    ],
+    [
+     59.28,
+     "Complete the sentence about speed."
+    ],
+    [
+     61.63,
+     "Pause the video and type the missing words."
+    ],
+    [
+     66.01,
+     "A sprinter runs 200 metres in 25 seconds."
+    ],
+    [
+     69.15,
+     "What is her speed?"
+    ],
+    [
+     70.52,
+     "Step one: write the equation."
+    ],
+    [
+     72.74,
+     "Speed equals distance divided by time."
+    ],
+    [
+     76.2,
+     "Step two: put in the values, with distance in metres and time in seconds: 200 divided by 25."
+    ],
+    [
+     83.07,
+     "Step three: calculate."
+    ],
+    [
+     84.71,
+     "8."
+    ],
+    [
+     84.86,
+     "The unit is metres per second, because we divided metres by seconds."
+    ],
+    [
+     90.48,
+     "Now compare the friends, in kilometres per minute."
+    ],
+    [
+     94.86,
+     "Maya: 3 divided by 12 is 0.25."
+    ],
+    [
+     97.48,
+     "Ravi: 6 divided by 15 is 0.4."
+    ],
+    [
+     100.02,
+     "Leo: 1 divided by 14 is about 0.07."
+    ],
+    [
+     103.63,
+     "Ravi is the fastest."
+    ],
+    [
+     104.97,
+     "Look at the graph: his line is the steepest."
+    ],
+    [
+     107.92,
+     "Leo is the slowest, and his line is the least steep."
+    ],
+    [
+     111.96,
+     "Your turn."
+    ],
+    [
+     112.71,
+     "A cyclist rides 12 kilometres in 30 minutes."
+    ],
+    [
+     116.01,
+     "What is her speed in kilometres per minute?"
+    ],
+    [
+     119.24,
+     "Pause the video and type your answer."
+    ],
+    [
+     123.41,
+     "Sometimes we know the speed and need the distance or the time."
+    ],
+    [
+     127.79,
+     "Rearrange the equation."
+    ],
+    [
+     129.41,
+     "Distance equals speed times time."
+    ],
+    [
+     131.74,
+     "Time equals distance divided by speed."
+    ],
+    [
+     134.97,
+     "A bus travels 180 kilometres at 60 kilometres per hour."
+    ],
+    [
+     139.68,
+     "Time equals distance divided by speed: 180 divided by 60 is 3 hours."
+    ],
+    [
+     146.05,
+     "Your turn."
+    ],
+    [
+     146.74,
+     "Match each quantity you want to the calculation that finds it."
+    ],
+    [
+     151.03,
+     "Pause the video and match them."
+    ],
+    [
+     154.58,
+     "Units matter."
+    ],
+    [
+     155.53,
+     "In 1999 a spacecraft sent to Mars was lost, because one team used imperial units and another used metric units."
+    ],
+    [
+     163.68,
+     "Always check that your quantities use matching units before you calculate."
+    ],
+    [
+     169.67,
+     "Your turn."
+    ],
+    [
+     170.4,
+     "A car travels at 20 metres per second for 30 seconds."
+    ],
+    [
+     174.3,
+     "How far does it go, in metres?"
+    ],
+    [
+     176.5,
+     "Pause the video and type your answer."
+    ],
+    [
+     180.62,
+     "Distance equals speed times time: 20 times 30 is 600 metres."
+    ],
+    [
+     185.54,
+     "Metres per second times seconds gives metres."
+    ],
+    [
+     189.77,
+     "Real things rarely move at a steady speed."
+    ],
+    [
+     192.84,
+     "Watch this runner."
+    ],
+    [
+     194.16,
+     "In each second she covers 4 metres, then 6, then 7, then 7."
+    ],
+    [
+     198.48,
+     "She is speeding up: accelerating."
+    ],
+    [
+     201.45,
+     "The line curves upwards at first, then it is straight."
+    ],
+    [
+     205.35,
+     "So we use average speed: the total distance divided by the total time."
+    ],
+    [
+     210.42,
+     "24 metres in 4 seconds: 6 metres per second."
+    ],
+    [
+     214.15,
+     "Predict."
+    ],
+    [
+     214.71,
+     "A car goes 60 kilometres in the first hour, then sits in a traffic jam for a second hour."
+    ],
+    [
+     220.94,
+     "What is its average speed for the two hours?"
+    ],
+    [
+     224.02,
+     "Pause the video and choose."
+    ],
+    [
+     227.31,
+     "Total distance 60 kilometres, total time 2 hours: 30 kilometres per hour."
+    ],
+    [
+     232.96,
+     "The time spent standing still still counts."
+    ],
+    [
+     236.83,
+     "To measure a speed, measure a distance and a time."
+    ],
+    [
+     240.25,
+     "Here a trolley runs between two light gates, 1 metre apart."
+    ],
+    [
+     244.29,
+     "Each gate is a beam of light."
+    ],
+    [
+     246.82,
+     "When the trolley cuts the first beam, a computer starts timing."
+    ],
+    [
+     251.58,
+     "When it cuts the second, the timing stops: 0.8 seconds."
+    ],
+    [
+     255.73,
+     "Speed: 1 metre divided by 0.8 seconds, 1.25 metres per second."
+    ],
+    [
+     260.96,
+     "With a hand-held stopwatch, your reaction time adds error."
+    ],
+    [
+     264.98,
+     "You might press it late and read 1 second instead, which gives only 1 metre per second."
+    ],
+    [
+     270.99,
+     "Light gates are far more accurate for short times."
+    ],
+    [
+     275.0,
+     "Your turn."
+    ],
+    [
+     275.7,
+     "Match each way of measuring speed to its feature."
+    ],
+    [
+     279.09,
+     "Pause the video and match them."
+    ],
+    [
+     282.64,
+     "Sam works out Maya's speed: 3 divided by 12 is 0.25, and writes 0.25 metres per second."
+    ],
+    [
+     289.83,
+     "Can you spot the mistake?"
+    ],
+    [
+     294.95,
+     "The distance was in kilometres and the time in minutes, so the answer is 0.25 kilometres per minute."
+    ],
+    [
+     302.53,
+     "That is 250 metres per minute, or about 4.2 metres per second."
+    ],
+    [
+     307.23,
+     "Always carry the units through the calculation."
+    ],
+    [
+     311.34,
+     "Explain to yourself why Ravi was fastest, even though he travelled for the longest time."
+    ],
+    [
+     317.47,
+     "Then listen."
+    ],
+    [
+     322.86,
+     "Speed is distance divided by time."
+    ],
+    [
+     325.24,
+     "Ravi covered the most distance in each minute, 0.4 kilometres, so his speed was highest, and his line on the graph is the steepest."
+    ],
+    [
+     334.94,
+     "Remember."
+    ],
+    [
+     335.57,
+     "Speed equals distance divided by time."
+    ],
+    [
+     338.22,
+     "Distance equals speed times time, and time equals distance divided by speed."
+    ],
+    [
+     343.53,
+     "Average speed is total distance divided by total time."
+    ],
+    [
+     347.31,
+     "And always check your units."
+    ],
+    [
+     349.81,
+     "Great work! Now practise lesson 8.1 on Camday."
+    ]
+   ],
+   "times": {
+    "s8u08v1k2": 33.02,
+    "s8u08v1k1": 64.96,
+    "s8u08v1k3": 122.36,
+    "s8u08v1k4": 153.53,
+    "s8u08v1k5": 179.57,
+    "s8u08v1k6": 226.26,
+    "s8u08v1k7": 281.59
+   },
+   "chapters": [
+    [
+     5.22,
+     "Who is fastest?"
+    ],
+    [
+     33.82,
+     "What is speed?"
+    ],
+    [
+     65.76,
+     "Worked example: the sprinter"
+    ],
+    [
+     90.23,
+     "Back to the race"
+    ],
+    [
+     123.16,
+     "The speed triangle"
+    ],
+    [
+     154.33,
+     "Units matter"
+    ],
+    [
+     189.52,
+     "Changing speed: average speed"
+    ],
+    [
+     236.58,
+     "Measuring speed"
+    ],
+    [
+     282.39,
+     "Common mistake: mixing units"
+    ],
+    [
+     311.09,
+     "Back to the three friends"
+    ]
+   ],
+   "rev": {
+    "s8u08v1k2": 5.22,
+    "s8u08v1k1": 33.82,
+    "s8u08v1k3": 90.23,
+    "s8u08v1k4": 123.16,
+    "s8u08v1k5": 154.33,
+    "s8u08v1k6": 189.52,
+    "s8u08v1k7": 236.58
+   },
+   "up": true
+  },
+  "8.3": {
+   "src": "media/mv/sc8/8-3.mp4?v=10341071",
+   "poster": "media/mv/sc8/8-3_poster.jpg",
+   "srt": "media/mv/sc8/8-3.srt",
+   "dur": 333.36,
+   "captions": [
+    [
+     7.09,
+     "Two teams pull on a rope."
+    ],
+    [
+     8.79,
+     "For a whole minute, nobody moves."
+    ],
+    [
+     11.03,
+     "Both teams are pulling as hard as they can."
+    ],
+    [
+     14.5,
+     "Then suddenly the green team is dragged towards the middle, and the blue team wins."
+    ],
+    [
+     20.21,
+     "What changed?"
+    ],
+    [
+     21.1,
+     "Keep the question in mind."
+    ],
+    [
+     24.94,
+     "A lorry drives along a flat road."
+    ],
+    [
+     27.56,
+     "Its engine pushes it forwards with 4000 newtons."
+    ],
+    [
+     31.38,
+     "Air resistance and friction push back with 4000 newtons."
+    ],
+    [
+     36.38,
+     "The forces are equal in size and opposite in direction."
+    ],
+    [
+     40.16,
+     "They are balanced, and the resultant force, the overall force, is zero."
+    ],
+    [
+     45.59,
+     "Balanced forces do not change the motion."
+    ],
+    [
+     48.4,
+     "A still object stays still."
+    ],
+    [
+     50.26,
+     "A moving object keeps moving at the same speed, in the same direction."
+    ],
+    [
+     55.07,
+     "So this lorry carries on at a steady speed."
+    ],
+    [
+     58.57,
+     "Your turn."
+    ],
+    [
+     59.27,
+     "Complete the sentence about balanced forces."
+    ],
+    [
+     62.36,
+     "Pause the video and type the missing words."
+    ],
+    [
+     66.77,
+     "Here are two paper cones with the same mass, so the same weight."
+    ],
+    [
+     71.08,
+     "One is narrow and one is much wider."
+    ],
+    [
+     73.51,
+     "We drop them together."
+    ],
+    [
+     75.54,
+     "Predict."
+    ],
+    [
+     76.1,
+     "Which cone reaches the floor first?"
+    ],
+    [
+     78.55,
+     "Pause the video and choose."
+    ],
+    [
+     81.84,
+     "Let's drop them."
+    ],
+    [
+     82.93,
+     "The narrow cone lands first."
+    ],
+    [
+     87.37,
+     "As each cone speeds up, air resistance pushes up on it more and more."
+    ],
+    [
+     92.01,
+     "The wide cone has a bigger surface area, so its air resistance grows faster."
+    ],
+    [
+     97.12,
+     "It balances the weight at a lower speed, so the wide cone falls more slowly."
+    ],
+    [
+     102.23,
+     "That steady speed is called terminal speed."
+    ],
+    [
+     105.67,
+     "If the forces do not cancel, they are unbalanced, and the motion changes."
+    ],
+    [
+     110.82,
+     "A crate is pushed with 15 newtons to the right, and friction pulls 6 newtons to the left."
+    ],
+    [
+     117.64,
+     "Forces in opposite directions subtract: 15 minus 6 is 9 newtons, to the right."
+    ],
+    [
+     123.36,
+     "Forces in the same direction add."
+    ],
+    [
+     125.78,
+     "The object speeds up in the direction of the resultant."
+    ],
+    [
+     130.37,
+     "A crate has 80 newtons and 45 newtons pushing right, and 150 newtons pushing left."
+    ],
+    [
+     137.28,
+     "Step one: add the forces in the same direction."
+    ],
+    [
+     141.24,
+     "80 plus 45 is 125 newtons to the right."
+    ],
+    [
+     145.07,
+     "Step two: subtract the smaller total from the larger."
+    ],
+    [
+     149.19,
+     "150 minus 125 is 25 newtons."
+    ],
+    [
+     151.36,
+     "Step three: the larger total is to the left, so the resultant is 25 newtons to the left."
+    ],
+    [
+     158.19,
+     "The crate speeds up to the left."
+    ],
+    [
+     161.22,
+     "Your turn."
+    ],
+    [
+     161.97,
+     "A box has 30 newtons pushing right and 12 newtons pushing left."
+    ],
+    [
+     166.67,
+     "What is the resultant force, in newtons?"
+    ],
+    [
+     169.66,
+     "Pause the video and type your answer."
+    ],
+    [
+     173.82,
+     "Now match each pair of forces to its resultant."
+    ],
+    [
+     177.02,
+     "Pause the video and match them."
+    ],
+    [
+     180.52,
+     "An unbalanced force can do three things."
+    ],
+    [
+     183.23,
+     "It can make an object speed up, like a car accelerating."
+    ],
+    [
+     187.01,
+     "It can slow it down, like friction stopping a sliding book."
+    ],
+    [
+     190.99,
+     "Or it can change its direction, like a bat hitting a ball."
+    ],
+    [
+     195.46,
+     "Your turn."
+    ],
+    [
+     196.16,
+     "Match each situation to what the unbalanced force does."
+    ],
+    [
+     200.03,
+     "Pause the video and match them."
+    ],
+    [
+     203.6,
+     "A skydiver weighs 700 newtons."
+    ],
+    [
+     205.79,
+     "When she jumps, there is almost no air resistance, so the forces are unbalanced and she speeds up."
+    ],
+    [
+     213.48,
+     "As she falls faster, air resistance grows, until it equals her weight: 700 newtons up, 700 newtons down."
+    ],
+    [
+     221.23,
+     "Now the forces are balanced, and she falls at a steady terminal speed."
+    ],
+    [
+     227.0,
+     "Your turn."
+    ],
+    [
+     227.68,
+     "What is the resultant force on her at terminal speed, in newtons?"
+    ],
+    [
+     232.08,
+     "Pause the video and type your answer."
+    ],
+    [
+     235.99,
+     "Predict."
+    ],
+    [
+     236.62,
+     "She opens her parachute."
+    ],
+    [
+     238.53,
+     "Air resistance jumps to 1500 newtons, while her weight is still 700."
+    ],
+    [
+     243.93,
+     "What happens next?"
+    ],
+    [
+     245.35,
+     "Pause the video and choose."
+    ],
+    [
+     248.9,
+     "The resultant is 800 newtons upwards, against her motion, so she slows down."
+    ],
+    [
+     254.3,
+     "As she slows, air resistance falls, until it balances her weight again, at a new, much lower terminal speed."
+    ],
+    [
+     261.97,
+     "A safe landing!"
+    ],
+    [
+     263.59,
+     "Two students talk about the lorry moving at a steady speed."
+    ],
+    [
+     267.56,
+     "Kai says: it must have a bigger force forwards, or it would stop."
+    ],
+    [
+     271.94,
+     "Lena says: the forces are balanced, so its speed does not change."
+    ],
+    [
+     276.87,
+     "The deciding detail: is the speed changing?"
+    ],
+    [
+     279.83,
+     "No."
+    ],
+    [
+     280.04,
+     "A bigger forwards force would make the lorry speed up."
+    ],
+    [
+     283.75,
+     "A steady speed means the resultant force is zero."
+    ],
+    [
+     287.13,
+     "Lena is right."
+    ],
+    [
+     288.64,
+     "Now explain the tug of war yourself."
+    ],
+    [
+     291.06,
+     "Why did nobody move at first, and why did one team suddenly win?"
+    ],
+    [
+     299.91,
+     "At first the two pulls were equal and opposite: balanced, so nothing moved."
+    ],
+    [
+     305.12,
+     "Then one team pulled harder."
+    ],
+    [
+     307.06,
+     "The forces were unbalanced, and the resultant force pulled everyone in that direction."
+    ],
+    [
+     313.59,
+     "Remember."
+    ],
+    [
+     314.22,
+     "Balanced forces give no change in motion."
+    ],
+    [
+     317.09,
+     "Unbalanced forces make an object speed up, slow down or change direction."
+    ],
+    [
+     322.2,
+     "Add forces in the same direction, and subtract forces in opposite directions."
+    ],
+    [
+     328.15,
+     "Great work! Now practise lesson 8.3 on Camday."
+    ]
+   ],
+   "times": {
+    "s8u08v3k1": 65.72,
+    "s8u08v3k2": 80.79,
+    "s8u08v3k3": 172.77,
+    "s8u08v3k7": 179.47,
+    "s8u08v3k4": 202.55,
+    "s8u08v3k6": 234.94,
+    "s8u08v3k5": 247.85
+   },
+   "chapters": [
+    [
+     6.84,
+     "Tug of war"
+    ],
+    [
+     24.69,
+     "Balanced forces"
+    ],
+    [
+     66.52,
+     "Predict: falling paper cones"
+    ],
+    [
+     105.42,
+     "Unbalanced forces and the resultant"
+    ],
+    [
+     130.12,
+     "Worked example: three forces"
+    ],
+    [
+     180.27,
+     "What unbalanced forces do"
+    ],
+    [
+     203.35,
+     "New situation: a skydiver"
+    ],
+    [
+     263.34,
+     "Common mistake: moving needs a force?"
+    ],
+    [
+     288.39,
+     "Back to the tug of war"
+    ]
+   ],
+   "rev": {
+    "s8u08v3k1": 24.69,
+    "s8u08v3k2": 66.52,
+    "s8u08v3k3": 130.12,
+    "s8u08v3k7": 130.12,
+    "s8u08v3k4": 180.27,
+    "s8u08v3k6": 203.35,
+    "s8u08v3k5": 203.35
+   },
+   "up": true
+  },
+  "8.4": {
+   "src": "media/mv/sc8/8-4.mp4?v=9795463",
+   "poster": "media/mv/sc8/8-4_poster.jpg",
+   "srt": "media/mv/sc8/8-4.srt",
+   "dur": 293.6,
+   "captions": [
+    [
+     6.94,
+     "Here is a door, seen from above."
+    ],
+    [
+     9.1,
+     "First, push it close to the hinges."
+    ],
+    [
+     11.46,
+     "It hardly moves."
+    ],
+    [
+     12.54,
+     "Now push just as hard, near the handle."
+    ],
+    [
+     15.17,
+     "It swings open easily."
+    ],
+    [
+     17.21,
+     "Same push, very different result."
+    ],
+    [
+     19.46,
+     "Why are handles always put on the side far from the hinges?"
+    ],
+    [
+     25.54,
+     "A force can make an object turn about a fixed point, called the pivot."
+    ],
+    [
+     30.22,
+     "For a door, the pivot is the hinge."
+    ],
+    [
+     32.57,
+     "The turning effect of a force is called its moment."
+    ],
+    [
+     36.53,
+     "Moment equals force times the distance from the pivot."
+    ],
+    [
+     40.23,
+     "The unit is the newton metre."
+    ],
+    [
+     42.22,
+     "The distance is measured at right angles, from the pivot to the line of the force."
+    ],
+    [
+     48.39,
+     "So a bigger force, or a longer distance, gives a bigger moment."
+    ],
+    [
+     52.6,
+     "That is why a long spanner loosens a tight nut more easily, and why the handle is far from the hinge."
+    ],
+    [
+     59.9,
+     "Your turn."
+    ],
+    [
+     60.59,
+     "Complete the equation for a moment."
+    ],
+    [
+     63.0,
+     "Pause the video and type the missing words."
+    ],
+    [
+     67.37,
+     "A mechanic pushes on a wheel wrench with 80 newtons, 0.35 metres from the nut."
+    ],
+    [
+     73.18,
+     "What is the moment?"
+    ],
+    [
+     74.59,
+     "Step one: write the equation, moment equals force times distance."
+    ],
+    [
+     79.98,
+     "Step two: put in the values, with the distance in metres: 80 times 0.35."
+    ],
+    [
+     85.77,
+     "Step three: calculate."
+    ],
+    [
+     87.54,
+     "28 newton metres."
+    ],
+    [
+     89.46,
+     "Your turn."
+    ],
+    [
+     90.2,
+     "A force of 50 newtons acts 0.4 metres from a pivot."
+    ],
+    [
+     93.97,
+     "What is its moment, in newton metres?"
+    ],
+    [
+     96.71,
+     "Pause the video and type your answer."
+    ],
+    [
+     100.85,
+     "A ruler balances on a pivot at its middle."
+    ],
+    [
+     103.91,
+     "Two coins sit 10 centimetres to the left of the pivot."
+    ],
+    [
+     107.84,
+     "We put one coin 10 centimetres to the right."
+    ],
+    [
+     111.6,
+     "Predict."
+    ],
+    [
+     112.14,
+     "What will the ruler do?"
+    ],
+    [
+     113.71,
+     "Pause the video and choose."
+    ],
+    [
+     116.95,
+     "It tips to the left, anticlockwise."
+    ],
+    [
+     119.5,
+     "One coin at 10 centimetres is not enough."
+    ],
+    [
+     124.05,
+     "Predict again."
+    ],
+    [
+     125.01,
+     "Where should the single coin go to balance the two coins?"
+    ],
+    [
+     128.94,
+     "Pause the video and choose."
+    ],
+    [
+     132.21,
+     "Move it to 20 centimetres."
+    ],
+    [
+     134.31,
+     "The ruler balances!"
+    ],
+    [
+     135.85,
+     "Two coins times 10 centimetres equals one coin times 20 centimetres."
+    ],
+    [
+     141.9,
+     "Moments have a direction."
+    ],
+    [
+     143.6,
+     "On the left, the coins try to turn the ruler anticlockwise."
+    ],
+    [
+     147.62,
+     "On the right, the coin tries to turn it clockwise."
+    ],
+    [
+     151.57,
+     "When the anticlockwise moment equals the clockwise moment, the object balances."
+    ],
+    [
+     157.22,
+     "This is the principle of moments."
+    ],
+    [
+     160.12,
+     "A child weighing 300 newtons sits 1.2 metres left of the pivot."
+    ],
+    [
+     165.53,
+     "Where must a 400 newton child sit on the right to balance?"
+    ],
+    [
+     170.51,
+     "Anticlockwise moment: 300 times 1.2 is 360 newton metres."
+    ],
+    [
+     175.95,
+     "Clockwise moment: 400 times d."
+    ],
+    [
+     178.63,
+     "For balance, 400 times d equals 360, so d is 360 divided by 400: 0.9 metres."
+    ],
+    [
+     185.43,
+     "The heavier child sits closer to the pivot."
+    ],
+    [
+     189.83,
+     "Your turn."
+    ],
+    [
+     190.59,
+     "A 500 newton child sits 2 metres left of the pivot."
+    ],
+    [
+     194.47,
+     "How far to the right must a 400 newton child sit, in metres?"
+    ],
+    [
+     199.04,
+     "Pause the video and type your answer."
+    ],
+    [
+     203.26,
+     "A lever is a simple machine that turns about a pivot."
+    ],
+    [
+     206.81,
+     "Seesaws, scissors, wheelbarrows, spanners and bottle openers are all levers."
+    ],
+    [
+     211.91,
+     "Your forearm is a lever too, turning at the elbow."
+    ],
+    [
+     215.82,
+     "Your turn."
+    ],
+    [
+     216.49,
+     "Match each lever to its pivot."
+    ],
+    [
+     218.49,
+     "Pause the video and match them."
+    ],
+    [
+     221.97,
+     "And match each change to what happens to the moment."
+    ],
+    [
+     225.44,
+     "Pause the video and match them."
+    ],
+    [
+     228.92,
+     "Two students look at the seesaw."
+    ],
+    [
+     231.16,
+     "Priya says: the 400 newton child is heavier, so that side must go down."
+    ],
+    [
+     236.14,
+     "Tom says: it balances, because the moments are equal."
+    ],
+    [
+     240.41,
+     "The deciding detail is distance, not just force."
+    ],
+    [
+     244.65,
+     "300 times 1.2 is 360."
+    ],
+    [
+     246.51,
+     "400 times 0.9 is also 360."
+    ],
+    [
+     248.8,
+     "The moments are equal, so the seesaw balances."
+    ],
+    [
+     252.87,
+     "Tom is right."
+    ],
+    [
+     254.56,
+     "Now explain the door yourself."
+    ],
+    [
+     256.57,
+     "Why does a push near the handle open it so easily?"
+    ],
+    [
+     264.46,
+     "The handle is far from the hinge, the pivot."
+    ],
+    [
+     267.37,
+     "Moment equals force times distance, so the same push far from the pivot gives a much bigger turning effect."
+    ],
+    [
+     275.01,
+     "Remember."
+    ],
+    [
+     275.65,
+     "Moment equals force times distance from the pivot, in newton metres."
+    ],
+    [
+     280.43,
+     "Moments are clockwise or anticlockwise."
+    ],
+    [
+     283.17,
+     "When they are equal, the object balances: the principle of moments."
+    ],
+    [
+     288.43,
+     "Great work! Now practise lesson 8.4 on Camday."
+    ]
+   ],
+   "times": {
+    "s8u08v4k1": 66.32,
+    "s8u08v4k2": 99.8,
+    "s8u08v4k3": 115.9,
+    "s8u08v4k4": 131.16,
+    "s8u08v4k5": 202.21,
+    "s8u08v4k6": 220.92,
+    "s8u08v4k7": 227.87
+   },
+   "chapters": [
+    [
+     6.69,
+     "Door handles"
+    ],
+    [
+     25.29,
+     "Moments: the turning effect of a force"
+    ],
+    [
+     67.12,
+     "Worked example: a wheel wrench"
+    ],
+    [
+     100.6,
+     "Predict, watch, explain: balancing a ruler"
+    ],
+    [
+     141.65,
+     "The principle of moments"
+    ],
+    [
+     159.87,
+     "Worked example: a seesaw"
+    ],
+    [
+     203.0,
+     "Levers everywhere"
+    ],
+    [
+     228.67,
+     "Common mistake: the heavier side always goes down?"
+    ],
+    [
+     254.31,
+     "Back to the door"
+    ]
+   ],
+   "rev": {
+    "s8u08v4k1": 25.29,
+    "s8u08v4k2": 67.12,
+    "s8u08v4k3": 100.6,
+    "s8u08v4k4": 100.6,
+    "s8u08v4k5": 159.87,
+    "s8u08v4k6": 203.0,
+    "s8u08v4k7": 203.0
+   },
+   "up": true
   }
  },
  "sc9": {
@@ -352414,6 +353665,684 @@
     "s9u08v3k7": 252.45
    },
    "up": true
+  },
+  "8.1": {
+   "src": "media/mv/sc9/8-1.mp4?v=9267725",
+   "poster": "media/mv/sc9/8-1_poster.jpg",
+   "srt": "media/mv/sc9/8-1.srt",
+   "dur": 282.2,
+   "captions": [
+    [
+     6.57,
+     "A firework explodes in a fraction of a second."
+    ],
+    [
+     9.68,
+     "Rust creeps over an old bicycle for years."
+    ],
+    [
+     12.53,
+     "Both are chemical reactions."
+    ],
+    [
+     14.97,
+     "In this unit you will find out why some reactions are fast and others slow."
+    ],
+    [
+     20.08,
+     "First, what do all chemical reactions have in common?"
+    ],
+    [
+     25.74,
+     "In a physical change, like melting or dissolving, no new substance forms, and the change can usually be reversed."
+    ],
+    [
+     33.44,
+     "Ice melts into water, and the water can freeze again."
+    ],
+    [
+     37.6,
+     "In a chemical change, like burning, rusting or cooking, the atoms rearrange to make new substances."
+    ],
+    [
+     44.38,
+     "You cannot simply turn toast back into bread."
+    ],
+    [
+     48.0,
+     "Your turn."
+    ],
+    [
+     48.7,
+     "Match each change to its type."
+    ],
+    [
+     50.77,
+     "Pause the video and match them."
+    ],
+    [
+     54.32,
+     "Let's watch a reaction at the level of atoms."
+    ],
+    [
+     57.5,
+     "Hydrogen reacts with oxygen to make water."
+    ],
+    [
+     60.47,
+     "On the left: two hydrogen molecules and one oxygen molecule."
+    ],
+    [
+     64.71,
+     "That is 4 hydrogen atoms and 2 oxygen atoms."
+    ],
+    [
+     68.37,
+     "In the reaction, the bonds break and the atoms join up in a new way, as two water molecules."
+    ],
+    [
+     75.93,
+     "Count the atoms on the right."
+    ],
+    [
+     77.93,
+     "How many hydrogen atoms are there now?"
+    ],
+    [
+     80.56,
+     "Pause the video and type the number."
+    ],
+    [
+     84.45,
+     "Still 4 hydrogen atoms, and still 2 oxygen atoms."
+    ],
+    [
+     87.92,
+     "Atoms are not created or destroyed, only rearranged."
+    ],
+    [
+     91.6,
+     "So the total mass stays the same."
+    ],
+    [
+     93.94,
+     "This is conservation of mass."
+    ],
+    [
+     96.55,
+     "A tablet fizzes in water in a flask on a balance."
+    ],
+    [
+     100.05,
+     "The reading starts at 100 grams."
+    ],
+    [
+     102.35,
+     "First the flask is sealed with a stopper, so no gas can escape."
+    ],
+    [
+     107.41,
+     "Predict."
+    ],
+    [
+     107.96,
+     "What will the balance read when the fizzing stops?"
+    ],
+    [
+     111.44,
+     "Pause the video and choose."
+    ],
+    [
+     114.73,
+     "Let's watch."
+    ],
+    [
+     115.59,
+     "Bubbles of gas form, but they cannot escape."
+    ],
+    [
+     118.76,
+     "At the end the balance still reads 100 grams."
+    ],
+    [
+     124.55,
+     "Now the same test in an open flask."
+    ],
+    [
+     127.05,
+     "This time the gas escapes into the air, and the reading falls to 99.2 grams."
+    ],
+    [
+     135.04,
+     "The atoms in the escaping gas still exist."
+    ],
+    [
+     137.9,
+     "They have simply left the flask, so the balance cannot weigh them."
+    ],
+    [
+     142.39,
+     "That is why burnt wood seems lighter: its gases escape into the air."
+    ],
+    [
+     147.56,
+     "Your turn."
+    ],
+    [
+     148.24,
+     "In the open flask, how much mass was lost, in grams?"
+    ],
+    [
+     151.74,
+     "Pause the video and type your answer."
+    ],
+    [
+     155.63,
+     "Energy is not created or destroyed in a reaction either."
+    ],
+    [
+     159.5,
+     "It is transferred."
+    ],
+    [
+     160.75,
+     "When charcoal burns, energy in its chemical store is transferred to the surroundings as heat and light."
+    ],
+    [
+     167.88,
+     "That is an exothermic reaction."
+    ],
+    [
+     170.57,
+     "In photosynthesis it goes the other way: light from the Sun is transferred into the chemical store in glucose."
+    ],
+    [
+     178.12,
+     "In respiration, the chemical store in glucose is transferred to cells, for life."
+    ],
+    [
+     184.17,
+     "Your turn."
+    ],
+    [
+     184.87,
+     "Match each reaction to its energy transfer."
+    ],
+    [
+     187.88,
+     "Pause the video and match them."
+    ],
+    [
+     191.45,
+     "A candle stands on a balance and burns for ten minutes."
+    ],
+    [
+     195.64,
+     "The reading drops from 50 grams to 47 grams."
+    ],
+    [
+     199.55,
+     "Explain."
+    ],
+    [
+     200.09,
+     "Ali says this proves that mass is destroyed when things burn."
+    ],
+    [
+     204.22,
+     "Is he right?"
+    ],
+    [
+     205.03,
+     "Pause the video and choose."
+    ],
+    [
+     208.25,
+     "No."
+    ],
+    [
+     208.45,
+     "The wax reacts with oxygen to make carbon dioxide and water vapour, and those gases escape into the air."
+    ],
+    [
+     215.45,
+     "If we caught every product, the total mass would be the mass of the wax plus the oxygen it used."
+    ],
+    [
+     222.47,
+     "Some students say that in a reaction, the reactants get used up and disappear."
+    ],
+    [
+     227.75,
+     "Look again at the atoms: none of them disappear."
+    ],
+    [
+     231.01,
+     "The substances change, but every atom is still there, in a new arrangement."
+    ],
+    [
+     236.64,
+     "Your turn."
+    ],
+    [
+     237.34,
+     "Complete the sentence about conservation of mass."
+    ],
+    [
+     240.8,
+     "Pause the video and type the missing words."
+    ],
+    [
+     245.23,
+     "So the firework and the rust follow the same rules."
+    ],
+    [
+     248.73,
+     "In both, atoms rearrange into new substances, mass is conserved, and energy is transferred."
+    ],
+    [
+     254.97,
+     "The difference is the speed: the rate of reaction, which is the next lesson."
+    ],
+    [
+     260.73,
+     "Remember."
+    ],
+    [
+     261.36,
+     "A chemical change makes new substances by rearranging atoms."
+    ],
+    [
+     265.54,
+     "Mass is conserved because atoms are not created or destroyed."
+    ],
+    [
+     269.79,
+     "Energy is conserved too: it is transferred, for example from a chemical store to heat and light."
+    ],
+    [
+     277.03,
+     "Great work! Now practise lesson 8.1 on Camday."
+    ]
+   ],
+   "times": {
+    "s9u08v1k1": 53.27,
+    "s9u08v1k2": 83.4,
+    "s9u08v1k3": 113.68,
+    "s9u08v1k4": 154.58,
+    "s9u08v1k5": 190.4,
+    "s9u08v1k6": 207.2,
+    "s9u08v1k7": 244.18
+   },
+   "chapters": [
+    [
+     6.32,
+     "Fast and slow"
+    ],
+    [
+     25.49,
+     "Physical or chemical?"
+    ],
+    [
+     54.07,
+     "Atoms are rearranged"
+    ],
+    [
+     96.3,
+     "Predict, watch, explain: does the mass change?"
+    ],
+    [
+     155.38,
+     "Energy is conserved too"
+    ],
+    [
+     191.19,
+     "New situation: a burning candle"
+    ],
+    [
+     222.22,
+     "Common mistake: 'the atoms are used up'"
+    ],
+    [
+     244.98,
+     "Fast or slow, the same rules"
+    ]
+   ],
+   "rev": {
+    "s9u08v1k1": 25.49,
+    "s9u08v1k2": 54.07,
+    "s9u08v1k3": 96.3,
+    "s9u08v1k4": 96.3,
+    "s9u08v1k5": 155.38,
+    "s9u08v1k6": 191.19,
+    "s9u08v1k7": 222.22
+   },
+   "up": false
+  },
+  "8.2": {
+   "src": "media/mv/sc9/8-2.mp4?v=10303182",
+   "poster": "media/mv/sc9/8-2_poster.jpg",
+   "srt": "media/mv/sc9/8-2.srt",
+   "dur": 294.0,
+   "captions": [
+    [
+     6.8,
+     "A race result tells you how far someone ran in a certain time."
+    ],
+    [
+     10.96,
+     "But how could you say how fast a chemical reaction goes?"
+    ],
+    [
+     15.27,
+     "Think of something you could measure every few seconds while a reaction happens."
+    ],
+    [
+     23.38,
+     "The rate of reaction is how quickly reactants are used up, or products are made."
+    ],
+    [
+     28.87,
+     "Here, marble chips react with acid and make carbon dioxide gas."
+    ],
+    [
+     33.2,
+     "We collect the gas in a gas syringe, and read the volume every 30 seconds."
+    ],
+    [
+     38.83,
+     "Other ways: measure the mass lost on a balance as the gas escapes, or time how long a cloudy solution takes to hide a cross under the flask."
+    ],
+    [
+     48.21,
+     "Your turn."
+    ],
+    [
+     48.89,
+     "Match each way of measuring rate to what you measure."
+    ],
+    [
+     52.5,
+     "Pause the video and match them."
+    ],
+    [
+     56.02,
+     "Let's run the reaction and plot the gas volume."
+    ],
+    [
+     69.7,
+     "Look at the shape."
+    ],
+    [
+     70.96,
+     "The line is steepest at the start: that is when the reaction is fastest."
+    ],
+    [
+     76.01,
+     "Then it gets less steep, and after about 150 seconds it is flat."
+    ],
+    [
+     80.49,
+     "The reaction has stopped."
+    ],
+    [
+     82.79,
+     "Read the graph."
+    ],
+    [
+     83.87,
+     "What volume of gas was made in the first 30 seconds?"
+    ],
+    [
+     87.6,
+     "Pause the video and type your answer with its unit."
+    ],
+    [
+     92.67,
+     "27 cubic centimetres."
+    ],
+    [
+     94.35,
+     "Average rate equals the amount of product divided by the time: 27 divided by 30, 0.9 cubic centimetres per second."
+    ],
+    [
+     104.03,
+     "Your turn."
+    ],
+    [
+     104.81,
+     "Between 60 and 90 seconds, the volume rose from 44 to 54 cubic centimetres."
+    ],
+    [
+     110.64,
+     "What was the average rate, in cubic centimetres per second?"
+    ],
+    [
+     115.22,
+     "Pause the video and type your answer."
+    ],
+    [
+     119.5,
+     "Why does the reaction slow down?"
+    ],
+    [
+     121.71,
+     "Particles react only when they collide."
+    ],
+    [
+     124.4,
+     "And only effective collisions make products: the particles must hit with enough energy, and the right way round."
+    ],
+    [
+     132.69,
+     "At the start there are many reactant particles, so many collisions every second."
+    ],
+    [
+     138.13,
+     "As the reactants are used up there are fewer particles, fewer collisions, and the reaction slows."
+    ],
+    [
+     144.73,
+     "It stops when one reactant runs out."
+    ],
+    [
+     147.73,
+     "Here is an energy picture of a reaction."
+    ],
+    [
+     150.47,
+     "The reactants must get over a hump before they can become products."
+    ],
+    [
+     155.06,
+     "The height of the hump is the activation energy: the minimum energy a collision needs."
+    ],
+    [
+     161.51,
+     "Predict."
+    ],
+    [
+     162.07,
+     "A pair of particles collides with less energy than the activation energy."
+    ],
+    [
+     167.21,
+     "What happens?"
+    ],
+    [
+     168.12,
+     "Pause the video and choose."
+    ],
+    [
+     171.42,
+     "Watch."
+    ],
+    [
+     171.84,
+     "This collision did not have enough energy: the particles bounce apart, unchanged."
+    ],
+    [
+     177.45,
+     "This one had enough energy: it gets over the hump and makes products."
+    ],
+    [
+     183.77,
+     "A student repeats the marble chip reaction, but with smaller chips."
+    ],
+    [
+     189.36,
+     "Here are the results every 30 seconds: 40, 56, 60, 61 and 61 cubic centimetres."
+    ],
+    [
+     196.49,
+     "Your turn."
+    ],
+    [
+     197.19,
+     "Match each statement to the set of chips it describes."
+    ],
+    [
+     200.95,
+     "Pause the video and match them."
+    ],
+    [
+     204.52,
+     "The small chips make more gas in the first 30 seconds, so they react faster, and they stop sooner, at about 120 seconds."
+    ],
+    [
+     213.52,
+     "Both end at 61 cubic centimetres, because the same amounts of reactants were used."
+    ],
+    [
+     220.22,
+     "Some students think the flat part of a rate graph means the reaction is very slow."
+    ],
+    [
+     226.13,
+     "Look at the readings: 61, then 61, then 61."
+    ],
+    [
+     229.23,
+     "Nothing more is being made."
+    ],
+    [
+     231.18,
+     "Flat means the reaction has stopped, because a reactant has run out."
+    ],
+    [
+     236.63,
+     "Your turn."
+    ],
+    [
+     237.32,
+     "Complete the sentence about a rate graph."
+    ],
+    [
+     240.17,
+     "Pause the video and type the missing words."
+    ],
+    [
+     244.56,
+     "So, how could you say how fast a reaction goes?"
+    ],
+    [
+     247.78,
+     "Answer for yourself, then listen."
+    ],
+    [
+     254.09,
+     "Measure the amount of product, like the volume of gas, at regular times."
+    ],
+    [
+     258.96,
+     "The rate is how much is made each second."
+    ],
+    [
+     261.73,
+     "The steepest part of the graph is the fastest, and a flat line means the reaction has stopped."
+    ],
+    [
+     268.64,
+     "Remember."
+    ],
+    [
+     269.26,
+     "Particles react only when they collide with at least the activation energy."
+    ],
+    [
+     274.44,
+     "Reactions slow down as reactants are used up, because there are fewer collisions."
+    ],
+    [
+     280.58,
+     "One last check."
+    ],
+    [
+     281.63,
+     "Explain why the reaction slows down."
+    ],
+    [
+     284.13,
+     "Pause the video and choose the best explanation."
+    ],
+    [
+     288.87,
+     "Great work! Now practise lesson 8.2 on Camday."
+    ]
+   ],
+   "times": {
+    "s9u08v2k1": 54.97,
+    "s9u08v2k2": 91.62,
+    "s9u08v2k3": 118.45,
+    "s9u08v2k4": 170.37,
+    "s9u08v2k5": 203.47,
+    "s9u08v2k6": 243.51,
+    "s9u08v2k7": 287.82
+   },
+   "chapters": [
+    [
+     6.55,
+     "How fast?"
+    ],
+    [
+     23.12,
+     "Measuring the rate"
+    ],
+    [
+     55.77,
+     "Watch the graph grow"
+    ],
+    [
+     119.25,
+     "Collision theory"
+    ],
+    [
+     147.48,
+     "Activation energy"
+    ],
+    [
+     183.52,
+     "New situation: two graphs"
+    ],
+    [
+     219.97,
+     "Common mistake: 'the flat part means it is slow'"
+    ],
+    [
+     244.31,
+     "How fast? Now you can say"
+    ]
+   ],
+   "rev": {
+    "s9u08v2k1": 23.12,
+    "s9u08v2k2": 55.77,
+    "s9u08v2k3": 55.77,
+    "s9u08v2k4": 147.48,
+    "s9u08v2k5": 183.52,
+    "s9u08v2k6": 219.97,
+    "s9u08v2k7": 244.31
+   },
+   "up": false
   }
  },
  "sc7": {

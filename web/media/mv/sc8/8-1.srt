@@ -1,0 +1,371 @@
+1
+00:00:05,470 --> 00:00:07,910
+Three friends travel to school.
+
+2
+00:00:07,960 --> 00:00:11,040
+Maya cycles 3 kilometres in 12 minutes.
+
+3
+00:00:11,090 --> 00:00:14,740
+Ravi takes the bus 6 kilometres in 15 minutes.
+
+4
+00:00:14,790 --> 00:00:18,180
+Leo walks 1 kilometre in 14 minutes.
+
+5
+00:00:18,230 --> 00:00:28,660
+Watch them set off together.
+
+6
+00:00:28,710 --> 00:00:29,230
+Predict.
+
+7
+00:00:29,280 --> 00:00:30,670
+Who travels fastest?
+
+8
+00:00:30,720 --> 00:00:34,020
+Pause the video and choose.
+
+9
+00:00:34,070 --> 00:00:39,620
+To compare fairly, we work out how far each person goes in the same amount of time.
+
+10
+00:00:39,670 --> 00:00:44,150
+That is speed: the distance travelled in each unit of time.
+
+11
+00:00:44,200 --> 00:00:47,610
+Scientists measure speed in metres per second.
+
+12
+00:00:47,660 --> 00:00:51,440
+For long journeys we often use kilometres per hour.
+
+13
+00:00:51,490 --> 00:00:58,540
+Walking is about 1.4 metres per second, cycling about 5, and a passenger jet about 250.
+
+14
+00:00:58,590 --> 00:00:59,230
+Your turn.
+
+15
+00:00:59,280 --> 00:01:01,580
+Complete the sentence about speed.
+
+16
+00:01:01,630 --> 00:01:05,960
+Pause the video and type the missing words.
+
+17
+00:01:06,010 --> 00:01:09,100
+A sprinter runs 200 metres in 25 seconds.
+
+18
+00:01:09,150 --> 00:01:10,470
+What is her speed?
+
+19
+00:01:10,520 --> 00:01:12,690
+Step one: write the equation.
+
+20
+00:01:12,740 --> 00:01:16,150
+Speed equals distance divided by time.
+
+21
+00:01:16,200 --> 00:01:23,020
+Step two: put in the values, with distance in metres and time in seconds: 200 divided by 25.
+
+22
+00:01:23,070 --> 00:01:24,660
+Step three: calculate.
+
+23
+00:01:24,710 --> 00:01:24,810
+8.
+
+24
+00:01:24,860 --> 00:01:30,430
+The unit is metres per second, because we divided metres by seconds.
+
+25
+00:01:30,480 --> 00:01:34,810
+Now compare the friends, in kilometres per minute.
+
+26
+00:01:34,860 --> 00:01:37,430
+Maya: 3 divided by 12 is 0.25.
+
+27
+00:01:37,480 --> 00:01:39,970
+Ravi: 6 divided by 15 is 0.4.
+
+28
+00:01:40,020 --> 00:01:43,580
+Leo: 1 divided by 14 is about 0.07.
+
+29
+00:01:43,630 --> 00:01:44,920
+Ravi is the fastest.
+
+30
+00:01:44,970 --> 00:01:47,870
+Look at the graph: his line is the steepest.
+
+31
+00:01:47,920 --> 00:01:51,910
+Leo is the slowest, and his line is the least steep.
+
+32
+00:01:51,960 --> 00:01:52,660
+Your turn.
+
+33
+00:01:52,710 --> 00:01:55,960
+A cyclist rides 12 kilometres in 30 minutes.
+
+34
+00:01:56,010 --> 00:01:59,190
+What is her speed in kilometres per minute?
+
+35
+00:01:59,240 --> 00:02:03,360
+Pause the video and type your answer.
+
+36
+00:02:03,410 --> 00:02:07,740
+Sometimes we know the speed and need the distance or the time.
+
+37
+00:02:07,790 --> 00:02:09,360
+Rearrange the equation.
+
+38
+00:02:09,410 --> 00:02:11,690
+Distance equals speed times time.
+
+39
+00:02:11,740 --> 00:02:14,920
+Time equals distance divided by speed.
+
+40
+00:02:14,970 --> 00:02:19,630
+A bus travels 180 kilometres at 60 kilometres per hour.
+
+41
+00:02:19,680 --> 00:02:26,000
+Time equals distance divided by speed: 180 divided by 60 is 3 hours.
+
+42
+00:02:26,050 --> 00:02:26,690
+Your turn.
+
+43
+00:02:26,740 --> 00:02:30,980
+Match each quantity you want to the calculation that finds it.
+
+44
+00:02:31,030 --> 00:02:34,530
+Pause the video and match them.
+
+45
+00:02:34,580 --> 00:02:35,480
+Units matter.
+
+46
+00:02:35,530 --> 00:02:43,630
+In 1999 a spacecraft sent to Mars was lost, because one team used imperial units and another used metric units.
+
+47
+00:02:43,680 --> 00:02:49,620
+Always check that your quantities use matching units before you calculate.
+
+48
+00:02:49,670 --> 00:02:50,350
+Your turn.
+
+49
+00:02:50,400 --> 00:02:54,250
+A car travels at 20 metres per second for 30 seconds.
+
+50
+00:02:54,300 --> 00:02:56,450
+How far does it go, in metres?
+
+51
+00:02:56,500 --> 00:03:00,570
+Pause the video and type your answer.
+
+52
+00:03:00,620 --> 00:03:05,490
+Distance equals speed times time: 20 times 30 is 600 metres.
+
+53
+00:03:05,540 --> 00:03:09,720
+Metres per second times seconds gives metres.
+
+54
+00:03:09,770 --> 00:03:12,790
+Real things rarely move at a steady speed.
+
+55
+00:03:12,840 --> 00:03:14,110
+Watch this runner.
+
+56
+00:03:14,160 --> 00:03:18,430
+In each second she covers 4 metres, then 6, then 7, then 7.
+
+57
+00:03:18,480 --> 00:03:21,400
+She is speeding up: accelerating.
+
+58
+00:03:21,450 --> 00:03:25,300
+The line curves upwards at first, then it is straight.
+
+59
+00:03:25,350 --> 00:03:30,370
+So we use average speed: the total distance divided by the total time.
+
+60
+00:03:30,420 --> 00:03:34,100
+24 metres in 4 seconds: 6 metres per second.
+
+61
+00:03:34,150 --> 00:03:34,660
+Predict.
+
+62
+00:03:34,710 --> 00:03:40,890
+A car goes 60 kilometres in the first hour, then sits in a traffic jam for a second hour.
+
+63
+00:03:40,940 --> 00:03:43,970
+What is its average speed for the two hours?
+
+64
+00:03:44,020 --> 00:03:47,260
+Pause the video and choose.
+
+65
+00:03:47,310 --> 00:03:52,910
+Total distance 60 kilometres, total time 2 hours: 30 kilometres per hour.
+
+66
+00:03:52,960 --> 00:03:56,780
+The time spent standing still still counts.
+
+67
+00:03:56,830 --> 00:04:00,200
+To measure a speed, measure a distance and a time.
+
+68
+00:04:00,250 --> 00:04:04,240
+Here a trolley runs between two light gates, 1 metre apart.
+
+69
+00:04:04,290 --> 00:04:06,770
+Each gate is a beam of light.
+
+70
+00:04:06,820 --> 00:04:11,530
+When the trolley cuts the first beam, a computer starts timing.
+
+71
+00:04:11,580 --> 00:04:15,680
+When it cuts the second, the timing stops: 0.8 seconds.
+
+72
+00:04:15,730 --> 00:04:20,910
+Speed: 1 metre divided by 0.8 seconds, 1.25 metres per second.
+
+73
+00:04:20,960 --> 00:04:24,930
+With a hand-held stopwatch, your reaction time adds error.
+
+74
+00:04:24,980 --> 00:04:30,940
+You might press it late and read 1 second instead, which gives only 1 metre per second.
+
+75
+00:04:30,990 --> 00:04:34,950
+Light gates are far more accurate for short times.
+
+76
+00:04:35,000 --> 00:04:35,650
+Your turn.
+
+77
+00:04:35,700 --> 00:04:39,040
+Match each way of measuring speed to its feature.
+
+78
+00:04:39,090 --> 00:04:42,590
+Pause the video and match them.
+
+79
+00:04:42,640 --> 00:04:49,780
+Sam works out Maya's speed: 3 divided by 12 is 0.25, and writes 0.25 metres per second.
+
+80
+00:04:49,830 --> 00:04:54,900
+Can you spot the mistake?
+
+81
+00:04:54,950 --> 00:05:02,480
+The distance was in kilometres and the time in minutes, so the answer is 0.25 kilometres per minute.
+
+82
+00:05:02,530 --> 00:05:07,180
+That is 250 metres per minute, or about 4.2 metres per second.
+
+83
+00:05:07,230 --> 00:05:11,290
+Always carry the units through the calculation.
+
+84
+00:05:11,340 --> 00:05:17,420
+Explain to yourself why Ravi was fastest, even though he travelled for the longest time.
+
+85
+00:05:17,470 --> 00:05:22,810
+Then listen.
+
+86
+00:05:22,860 --> 00:05:25,190
+Speed is distance divided by time.
+
+87
+00:05:25,240 --> 00:05:34,890
+Ravi covered the most distance in each minute, 0.4 kilometres, so his speed was highest, and his line on the graph is the steepest.
+
+88
+00:05:34,940 --> 00:05:35,520
+Remember.
+
+89
+00:05:35,570 --> 00:05:38,170
+Speed equals distance divided by time.
+
+90
+00:05:38,220 --> 00:05:43,480
+Distance equals speed times time, and time equals distance divided by speed.
+
+91
+00:05:43,530 --> 00:05:47,260
+Average speed is total distance divided by total time.
+
+92
+00:05:47,310 --> 00:05:49,760
+And always check your units.
+
+93
+00:05:49,810 --> 00:05:54,910
+Great work! Now practise lesson 8.1 on Camday.

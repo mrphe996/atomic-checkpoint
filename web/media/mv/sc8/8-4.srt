@@ -1,0 +1,327 @@
+1
+00:00:06,940 --> 00:00:09,050
+Here is a door, seen from above.
+
+2
+00:00:09,100 --> 00:00:11,410
+First, push it close to the hinges.
+
+3
+00:00:11,460 --> 00:00:12,490
+It hardly moves.
+
+4
+00:00:12,540 --> 00:00:15,120
+Now push just as hard, near the handle.
+
+5
+00:00:15,170 --> 00:00:17,160
+It swings open easily.
+
+6
+00:00:17,210 --> 00:00:19,410
+Same push, very different result.
+
+7
+00:00:19,460 --> 00:00:25,490
+Why are handles always put on the side far from the hinges?
+
+8
+00:00:25,540 --> 00:00:30,170
+A force can make an object turn about a fixed point, called the pivot.
+
+9
+00:00:30,220 --> 00:00:32,520
+For a door, the pivot is the hinge.
+
+10
+00:00:32,570 --> 00:00:36,480
+The turning effect of a force is called its moment.
+
+11
+00:00:36,530 --> 00:00:40,180
+Moment equals force times the distance from the pivot.
+
+12
+00:00:40,230 --> 00:00:42,170
+The unit is the newton metre.
+
+13
+00:00:42,220 --> 00:00:48,340
+The distance is measured at right angles, from the pivot to the line of the force.
+
+14
+00:00:48,390 --> 00:00:52,550
+So a bigger force, or a longer distance, gives a bigger moment.
+
+15
+00:00:52,600 --> 00:00:59,850
+That is why a long spanner loosens a tight nut more easily, and why the handle is far from the hinge.
+
+16
+00:00:59,900 --> 00:01:00,540
+Your turn.
+
+17
+00:01:00,590 --> 00:01:02,950
+Complete the equation for a moment.
+
+18
+00:01:03,000 --> 00:01:07,320
+Pause the video and type the missing words.
+
+19
+00:01:07,370 --> 00:01:13,130
+A mechanic pushes on a wheel wrench with 80 newtons, 0.35 metres from the nut.
+
+20
+00:01:13,180 --> 00:01:14,540
+What is the moment?
+
+21
+00:01:14,590 --> 00:01:19,930
+Step one: write the equation, moment equals force times distance.
+
+22
+00:01:19,980 --> 00:01:25,720
+Step two: put in the values, with the distance in metres: 80 times 0.35.
+
+23
+00:01:25,770 --> 00:01:27,490
+Step three: calculate.
+
+24
+00:01:27,540 --> 00:01:29,410
+28 newton metres.
+
+25
+00:01:29,460 --> 00:01:30,150
+Your turn.
+
+26
+00:01:30,200 --> 00:01:33,920
+A force of 50 newtons acts 0.4 metres from a pivot.
+
+27
+00:01:33,970 --> 00:01:36,660
+What is its moment, in newton metres?
+
+28
+00:01:36,710 --> 00:01:40,800
+Pause the video and type your answer.
+
+29
+00:01:40,850 --> 00:01:43,860
+A ruler balances on a pivot at its middle.
+
+30
+00:01:43,910 --> 00:01:47,790
+Two coins sit 10 centimetres to the left of the pivot.
+
+31
+00:01:47,840 --> 00:01:51,550
+We put one coin 10 centimetres to the right.
+
+32
+00:01:51,600 --> 00:01:52,090
+Predict.
+
+33
+00:01:52,140 --> 00:01:53,660
+What will the ruler do?
+
+34
+00:01:53,710 --> 00:01:56,900
+Pause the video and choose.
+
+35
+00:01:56,950 --> 00:01:59,450
+It tips to the left, anticlockwise.
+
+36
+00:01:59,500 --> 00:02:04,000
+One coin at 10 centimetres is not enough.
+
+37
+00:02:04,050 --> 00:02:04,960
+Predict again.
+
+38
+00:02:05,010 --> 00:02:08,890
+Where should the single coin go to balance the two coins?
+
+39
+00:02:08,940 --> 00:02:12,160
+Pause the video and choose.
+
+40
+00:02:12,210 --> 00:02:14,260
+Move it to 20 centimetres.
+
+41
+00:02:14,310 --> 00:02:15,800
+The ruler balances!
+
+42
+00:02:15,850 --> 00:02:21,850
+Two coins times 10 centimetres equals one coin times 20 centimetres.
+
+43
+00:02:21,900 --> 00:02:23,550
+Moments have a direction.
+
+44
+00:02:23,600 --> 00:02:27,570
+On the left, the coins try to turn the ruler anticlockwise.
+
+45
+00:02:27,620 --> 00:02:31,520
+On the right, the coin tries to turn it clockwise.
+
+46
+00:02:31,570 --> 00:02:37,170
+When the anticlockwise moment equals the clockwise moment, the object balances.
+
+47
+00:02:37,220 --> 00:02:40,070
+This is the principle of moments.
+
+48
+00:02:40,120 --> 00:02:45,480
+A child weighing 300 newtons sits 1.2 metres left of the pivot.
+
+49
+00:02:45,530 --> 00:02:50,460
+Where must a 400 newton child sit on the right to balance?
+
+50
+00:02:50,510 --> 00:02:55,900
+Anticlockwise moment: 300 times 1.2 is 360 newton metres.
+
+51
+00:02:55,950 --> 00:02:58,580
+Clockwise moment: 400 times d.
+
+52
+00:02:58,630 --> 00:03:05,380
+For balance, 400 times d equals 360, so d is 360 divided by 400: 0.9 metres.
+
+53
+00:03:05,430 --> 00:03:09,780
+The heavier child sits closer to the pivot.
+
+54
+00:03:09,830 --> 00:03:10,540
+Your turn.
+
+55
+00:03:10,590 --> 00:03:14,420
+A 500 newton child sits 2 metres left of the pivot.
+
+56
+00:03:14,470 --> 00:03:18,990
+How far to the right must a 400 newton child sit, in metres?
+
+57
+00:03:19,040 --> 00:03:23,210
+Pause the video and type your answer.
+
+58
+00:03:23,260 --> 00:03:26,760
+A lever is a simple machine that turns about a pivot.
+
+59
+00:03:26,810 --> 00:03:31,860
+Seesaws, scissors, wheelbarrows, spanners and bottle openers are all levers.
+
+60
+00:03:31,910 --> 00:03:35,770
+Your forearm is a lever too, turning at the elbow.
+
+61
+00:03:35,820 --> 00:03:36,440
+Your turn.
+
+62
+00:03:36,490 --> 00:03:38,440
+Match each lever to its pivot.
+
+63
+00:03:38,490 --> 00:03:41,920
+Pause the video and match them.
+
+64
+00:03:41,970 --> 00:03:45,390
+And match each change to what happens to the moment.
+
+65
+00:03:45,440 --> 00:03:48,870
+Pause the video and match them.
+
+66
+00:03:48,920 --> 00:03:51,110
+Two students look at the seesaw.
+
+67
+00:03:51,160 --> 00:03:56,090
+Priya says: the 400 newton child is heavier, so that side must go down.
+
+68
+00:03:56,140 --> 00:04:00,360
+Tom says: it balances, because the moments are equal.
+
+69
+00:04:00,410 --> 00:04:04,600
+The deciding detail is distance, not just force.
+
+70
+00:04:04,650 --> 00:04:06,460
+300 times 1.2 is 360.
+
+71
+00:04:06,510 --> 00:04:08,750
+400 times 0.9 is also 360.
+
+72
+00:04:08,800 --> 00:04:12,820
+The moments are equal, so the seesaw balances.
+
+73
+00:04:12,870 --> 00:04:14,510
+Tom is right.
+
+74
+00:04:14,560 --> 00:04:16,520
+Now explain the door yourself.
+
+75
+00:04:16,570 --> 00:04:24,410
+Why does a push near the handle open it so easily?
+
+76
+00:04:24,460 --> 00:04:27,320
+The handle is far from the hinge, the pivot.
+
+77
+00:04:27,370 --> 00:04:34,960
+Moment equals force times distance, so the same push far from the pivot gives a much bigger turning effect.
+
+78
+00:04:35,010 --> 00:04:35,600
+Remember.
+
+79
+00:04:35,650 --> 00:04:40,380
+Moment equals force times distance from the pivot, in newton metres.
+
+80
+00:04:40,430 --> 00:04:43,120
+Moments are clockwise or anticlockwise.
+
+81
+00:04:43,170 --> 00:04:48,380
+When they are equal, the object balances: the principle of moments.
+
+82
+00:04:48,430 --> 00:04:53,550
+Great work! Now practise lesson 8.4 on Camday.

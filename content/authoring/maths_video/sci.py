@@ -58,6 +58,7 @@ class Journey:
     def __init__(self, series, tmax, dmax, tstep, dstep, tlab, dlab, k=0.1, who="car"):
         self.S, self.tmax, self.dmax, self.tstep, self.dstep, self.tlab, self.dlab, self.k, self.who = series, tmax, dmax, tstep, dstep, tlab, dlab, k, who
         self.base = [0] * len(series)
+        if len(series) > 2: self.GY0 = Journey.GY0 + 62 * (len(series) - 2)   # a third lane pushes the graph down
 
     rx = lambda self, d: self.RX0 + d / self.dmax * (self.RX1 - self.RX0)
     gx = lambda self, t: self.GX0 + t / self.tmax * self.GW
@@ -69,7 +70,7 @@ class Journey:
         if who not in ("walker", "car"):   # an emoji animal, turned to face the way it runs
             return f'<g data-p="car{j}"><text x="{-(x - 4)}" y="{y + 8}" font-size="60" text-anchor="end" transform="scale(-1,1)">{who}</text></g>'
         if who == "walker":   # a person walking: head, body, legs
-            return (f'<g data-p="car{j}"><circle cx="{x - 22}" cy="{y - 58}" r="13" fill="{c}" {SW}/><path d="M{x - 22} {y - 44} L{x - 22} {y - 12} M{x - 22} {y - 12} L{x - 34} {y + 12} M{x - 22} {y - 12} L{x - 8} {y + 12} M{x - 38} {y - 34} L{x - 6} {y - 30}" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round"/></g>')
+            return (f'<g data-p="car{j}"><circle cx="{x - 20}" cy="{y - 42}" r="11" fill="{c}" {SW}/><path d="M{x - 20} {y - 31} L{x - 20} {y - 6} M{x - 20} {y - 6} L{x - 30} {y + 12} M{x - 20} {y - 6} L{x - 8} {y + 12} M{x - 33} {y - 24} L{x - 7} {y - 21}" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/></g>')
         return (f'<g data-p="car{j}"><rect x="{x - 104}" y="{y - 30}" width="104" height="30" rx="9" fill="{c}" {SW}/>'
                 f'<path d="M{x - 84} {y - 30} L{x - 70} {y - 50} L{x - 34} {y - 50} L{x - 20} {y - 30} Z" fill="#DDEBFF" {SW}/>'
                 f'<circle cx="{x - 80}" cy="{y + 2}" r="12" fill="{INK}"/><circle cx="{x - 24}" cy="{y + 2}" r="12" fill="{INK}"/></g>')
@@ -129,13 +130,17 @@ class Journey:
         (t0, d0), (t1, d1), (tb, db) = P[i], P[i + 1], P[b]
         dur = max(0.4, (t1 - t0) * self.k); fill = "both" if i == b else "forwards"
         mv = lambda t, d: f"translate({self.gx(t) - self.gx(tb):.1f}px,{self.gy(d) - self.gy(db):.1f}px)"
-        rd = lambda d: f"translate({self.rx(d) - self.rx(db):.1f}px,0px)"
+        rd = lambda d: self.move(d, db)
         ang = lambda t: f"rotate({(t - tb) / self.tmax * 360:.1f}deg)"
         out = [PA(art, f"car{j}", [{"transform": rd(d0)}, {"transform": rd(d1)}], dur, ease="linear", fill=fill, **k),
                PA(art, f"dot{j}", [{"transform": mv(t0, d0)}, {"transform": mv(t1, d1)}], dur, ease="linear", fill=fill, nopoint=True, **k),
                PA(art, f"seg{j}_{i}", [{"strokeDashoffset": 1}, {"strokeDashoffset": 0}], dur, ease="linear", nopoint=True, **k)]
         if j == 0: out.append(PA(art, "hand", [{"transform": ang(t0)}, {"transform": ang(t1)}], dur, ease="linear", fill=fill, nopoint=True, **k))
         return out
+
+    def move(self, d, db):
+        """how the vehicle has moved from its drawn place (value db) when the value is d"""
+        return f"translate({self.rx(d) - self.rx(db):.1f}px,0px)"
 
     def time(self, j, i):
         """video seconds that drive(…, j, i) lasts"""
@@ -291,3 +296,270 @@ def two_boxes(left, right, nl=6, nr=6, lapl=3.0, lapr=1.0):
 def buzz(art, nl, nr, lapl, lapr, colors=(BLUE, RED), **k):
     return [FLOW(art, f"pL{i}", n=1, color=colors[0], lap=lapl + i % 3 * 0.2, r=12, rep="end", **k) for i in range(nl)] + \
            [FLOW(art, f"pR{i}", n=1, color=colors[1], lap=lapr + i % 3 * 0.1, r=12, rep="end", **k) for i in range(nr)]
+
+
+def gates():
+    """a trolley on a track through two light gates 1 m apart (1000 × 300). Parts: tro (the trolley), beam1, beam2 (light beams), hand (stopwatch hand)"""
+    o = [f'<rect x="20" y="210" width="900" height="16" rx="6" fill="{GREY}"/>']
+    for i, x in enumerate((300, 700)):
+        o.append(f'<rect x="{x - 12}" y="60" width="24" height="150" rx="6" fill="{INK}"/><rect x="{x + 40}" y="60" width="24" height="150" rx="6" fill="{INK}"/>'
+                 f'<line data-p="beam{i + 1}" x1="{x + 12}" y1="150" x2="{x + 40}" y2="150" stroke="{RED}" stroke-width="8" style="opacity:.35"/>' + label(x + 26, 50, f"gate {i + 1}", size=26))
+    o.append(f'<path d="M314 250 L714 250" stroke="{INK}" stroke-width="3" marker-end="url(#gm)" marker-start="url(#gm)"/><defs><marker id="gm" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="{INK}"/></marker></defs>' + label(514, 285, "1 m", size=28))
+    o.append(f'<g data-p="tro"><rect x="60" y="150" width="140" height="50" rx="8" fill="{BLUE}" {SW}/><rect x="186" y="140" width="14" height="30" fill="{YEL}" {SW}/><circle cx="90" cy="205" r="12" fill="{INK}"/><circle cx="170" cy="205" r="12" fill="{INK}"/></g>')
+    o.append(f'<circle cx="900" cy="90" r="50" fill="#fff" {SW}/><g data-p="hand" data-o="50% 100%"><line x1="900" y1="90" x2="900" y2="52" stroke="{RED}" stroke-width="6" stroke-linecap="round"/></g><circle cx="900" cy="90" r="6" fill="{INK}"/>')
+    return svg(1000, 300, "".join(o))
+
+
+def roll(art, dur=3.0, **k):
+    """the trolley runs through both gates at a steady speed; each beam flashes as the front of the trolley cuts it"""
+    out = [PA(art, "tro", [{"transform": "translateX(0)"}, {"transform": "translateX(640px)"}], dur, ease="linear", **k)]
+    at = k.pop("at", 0.15); k.pop("on", None)
+    for i, x in enumerate((312, 712)):
+        t = at + dur * (x - 200) / 640
+        out.append(PA(art, f"beam{i + 1}", [{"opacity": .35}, {"opacity": 1}, {"opacity": 1}], 0.5, at=t, fill="forwards", **k))
+    return out
+
+
+# ---------------------------------------------------------------- forces: arrows on a crate, tug of war, falling cones, beams that balance
+def _arrow(x1, y1, x2, y2, c, w, p=None, hidden=False, txt=None, tx=None, ty=None):
+    import math
+    a = math.atan2(y2 - y1, x2 - x1); hx, hy = x2 - 22 * math.cos(a), y2 - 22 * math.sin(a); n = (-math.sin(a) * 13, math.cos(a) * 13)
+    body = (f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{hx:.0f}" y2="{hy:.0f}" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>'
+            f'<path d="M{x2:.0f} {y2:.0f} L{hx + n[0]:.0f} {hy + n[1]:.0f} L{hx - n[0]:.0f} {hy - n[1]:.0f} Z" fill="{c}"/>' + (label(tx, ty, txt, size=28, fill=c) if txt else ""))
+    return f'<g{f" data-p={chr(34)}{p}{chr(34)}" if p else ""}{" style=" + chr(34) + "opacity:0" + chr(34) if hidden else ""}>{body}</g>'
+
+
+def crate(forces, scale=2.0, res=None, thing="crate"):
+    """a box (or a lorry) with force arrows (1000 × 360); forces: [(direction "left"/"right"/"up"/"down", newtons, label, part)];
+    arrow length = newtons × scale; parts start hidden (SHOW them). res: (direction, newtons, label) drawn as part `res` (hidden)"""
+    cx, cy = 500, 180; o = []
+    if thing == "blank": pass
+    else: o.append(f'<rect x="{cx - 90}" y="{cy - 70}" width="180" height="140" rx="10" fill="#D9A857" {SW}/>' if thing == "crate" else
+             f'<g><rect x="{cx - 120}" y="{cy - 60}" width="170" height="100" rx="8" fill="{BLUE}" {SW}/><rect x="{cx + 50}" y="{cy - 30}" width="70" height="70" rx="8" fill="#9FC1F5" {SW}/><circle cx="{cx - 80}" cy="{cy + 48}" r="18" fill="{INK}"/><circle cx="{cx + 80}" cy="{cy + 48}" r="18" fill="{INK}"/></g>')
+    off = {"right": (1, 0), "left": (-1, 0), "up": (0, -1), "down": (0, 1)}; cnt = {}
+    for d, n, txt, p in forces:
+        k = cnt[d] = cnt.get(d, 0) + 1; dx, dy = off[d]; L = n * scale
+        edge = 128 if thing == "lorry" else 100
+        sx, sy = cx + dx * (edge if dx else 0) + (0 if dx else (k - 1) * 50 - 25 * (sum(1 for f in forces if f[0] == d) - 1)), cy + dy * (80 if dy else 0) + (0 if dy else (k - 1) * 70 - 35 * (sum(1 for f in forces if f[0] == d) - 1))
+        ex, ey = sx + dx * L, sy + dy * L
+        o.append(_arrow(sx, sy, ex, ey, RED if d in ("left", "up") else BLUE, 10, p, True, txt, (sx + ex) / 2 + (0 if dx else 90 * (1 if d == "down" else -1) * 0), (sy + ey) / 2 - 18 if dx else (ey + (30 if d == "down" else -14))))
+    if res:
+        d, n, txt = res; dx = off[d][0]; L = n * scale
+        o.append(_arrow(cx - dx * L / 2, 330, cx + dx * L / 2, 330, GREEN, 12, "res", True, txt, cx, 300))
+    return svg(1000, 360, "".join(o))
+
+
+def tug():
+    """a tug of war (1000 × 300): rope with a centre flag; parts team (both teams and the rope, moved together), aL, aR (pull arrows)"""
+    people = lambda x0, flip: "".join(f'<g><circle cx="{x0 + i * 70}" cy="120" r="16" fill="{GREEN if flip else BLUE}" {SW}/><path d="M{x0 + i * 70} 136 L{x0 + i * 70 + (10 if flip else -10)} 190 M{x0 + i * 70 + (10 if flip else -10)} 190 L{x0 + i * 70 - 8} 240 M{x0 + i * 70 + (10 if flip else -10)} 190 L{x0 + i * 70 + 30} 240" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round"/></g>' for i in range(3))
+    o = [f'<line x1="0" y1="250" x2="1000" y2="250" stroke="{GREY}" stroke-width="4"/><line x1="500" y1="40" x2="500" y2="260" stroke="{GREY}" stroke-width="3" stroke-dasharray="10 8"/>',
+         f'<g data-p="team"><line x1="100" y1="160" x2="900" y2="160" stroke="#B07A3B" stroke-width="10"/><path d="M500 160 L500 110 L530 122 L500 134" fill="{RED}" {SW}/>{people(110, False)}{people(750, True)}</g>',
+         _arrow(260, 60, 80, 60, BLUE, 10, "aL", True), _arrow(740, 60, 920, 60, GREEN, 10, "aR", True)]
+    return svg(1000, 300, "".join(o))
+
+
+def cones():
+    """two paper cones of the same mass dropped together (700 × 520): parts c1 (narrow), c2 (wide), d1, d2 (air resistance arrows)"""
+    o = [f'<line x1="0" y1="500" x2="700" y2="500" stroke="{INK}" stroke-width="5"/>',
+         f'<g data-p="c1"><path d="M180 40 L150 100 L210 100 Z" fill="#F5C26B" {SW}/>' + _arrow(180, 140, 180, 104, RED, 7, "d1", True) + '</g>',
+         f'<g data-p="c2"><path d="M500 40 L420 100 L580 100 Z" fill="#9FC1F5" {SW}/>' + _arrow(500, 170, 500, 104, RED, 9, "d2", True) + '</g>',
+         label(180, 30, "narrow", size=28), label(500, 30, "wide", size=28)]
+    return svg(700, 520, "".join(o))
+
+
+def drop(art, **k):
+    """both cones fall 380 units: the narrow one in 1.4 s, the wide one in 2.6 s (it reaches a lower terminal speed)"""
+    return [PA(art, "c1", [{"transform": "translateY(0)"}, {"transform": "translateY(390px)"}], 1.4, ease="cubic-bezier(.4,0,.8,.8)", **k),
+            PA(art, "c2", [{"transform": "translateY(0)"}, {"transform": "translateY(390px)"}], 2.6, ease="cubic-bezier(.35,0,.6,.6)", **k)]
+
+
+def beam(left=(), right=(), units="cm", length=60, unit_px=12, step=10):
+    """a ruler or seesaw on a pivot (1000 × 340): left/right = [(label, distance)] masses sitting on it; the beam and its loads are part beam
+    (turn it with tip); tick marks every 10 units"""
+    cx, y = 500, 170; half = length / 2 * unit_px
+    o = [f'<path d="M{cx} {y + 8} L{cx - 40} {y + 90} L{cx + 40} {y + 90} Z" fill="{GREY}" {SW}/>', f'<g data-p="beam" data-o="50% 50%">',
+         f'<rect x="{cx - half}" y="{y - 210}" width="{2 * half}" height="420" fill="none"/>',   # makes the pivot the centre of the turning part
+         f'<rect x="{cx - half}" y="{y - 8}" width="{2 * half}" height="16" rx="4" fill="#F6E3A1" {SW}/>']
+    ticks = [round(i * step, 6) for i in range(int(length / 2 / step + 1e-9) + 1)]
+    for d in ticks:
+        for s in (-1, 1):
+            o.append(f'<line x1="{cx + s * d * unit_px}" y1="{y - 8}" x2="{cx + s * d * unit_px}" y2="{y + 8}" stroke="{INK}" stroke-width="2"/>')
+    for side, loads in ((-1, left), (1, right)):
+        for i, (txt, d) in enumerate(loads):
+            x = cx + side * d * unit_px
+            bw = max(52, 15 * len(txt) + 14)
+            o.append(f'<rect x="{x - bw / 2}" y="{y - 10 - 52 * (i + 1)}" width="{bw}" height="50" rx="6" fill="{RED if side < 0 else BLUE}" {SW}/>' + label(x, y - 28 - 52 * i, txt, size=24, fill="#fff"))
+    o.append('</g>' + "".join(label(cx + s * d * unit_px, y + 120, f"{d:g} {units}", size=24) for d in ticks[1:] for s in (-1, 1)))
+    return f'<svg viewBox="0 -40 1000 380" xmlns="http://www.w3.org/2000/svg">{"".join(o)}</svg>'
+
+
+def tip(art, deg, dur=0.8, **k):
+    """turn the beam: + = clockwise (right side down)"""
+    return PA(art, "beam", [{"transform": "rotate(0deg)"}, {"transform": f"rotate({deg}deg)"}], dur, ease="cubic-bezier(.3,1.4,.5,1)", **k)
+
+
+def door():
+    """a door seen from above (1000 × 520): hinge on the left at y 300; part door turns about the hinge (keep the swing within −20°);
+    p1 / p2 = push arrows near the hinge / at the handle"""
+    o = [f'<rect x="60" y="280" width="40" height="40" fill="{GREY}"/><rect x="900" y="280" width="40" height="40" fill="{GREY}"/>',
+         f'<g data-p="door" data-o="0% 50%"><rect x="100" y="292" width="800" height="16" fill="#C8925A" {SW}/><circle cx="860" cy="300" r="12" fill="{YEL}" {SW}/></g>',
+         f'<circle cx="100" cy="300" r="10" fill="{INK}"/>' + label(100, 360, "hinge (pivot)", size=26) + label(920, 360, "handle", size=26),
+         _arrow(220, 470, 220, 320, RED, 10, "p1", True, "push near the hinge", 260, 505), _arrow(820, 470, 820, 320, GREEN, 10, "p2", True, "push at the handle", 760, 505)]
+    return svg(1000, 520, "".join(o))
+
+
+def swing(art, deg, dur=1.5, **k):
+    return PA(art, "door", [{"transform": "rotate(0deg)"}, {"transform": f"rotate({deg}deg)"}], dur, **k)
+
+
+# ---------------------------------------------------------------- conservation and energy: atoms rearranging, a flask on a balance, an energy hill
+def atoms_h2o():
+    """2H₂ + O₂ → 2H₂O (1000 × 330): atoms are parts h1–h4, o1, o2 drawn as the reactants; rearrange() moves them into two water molecules"""
+    H, Oc = "#FFFFFF", RED
+    pos = {"h1": (120, 150), "h2": (170, 150), "h3": (120, 250), "h4": (170, 250), "o1": (330, 200), "o2": (392, 200)}
+    o = [label(145, 70, "2H₂", size=32), label(360, 70, "O₂", size=32), label(500, 210, "→", size=60), label(800, 70, "2H₂O", size=32), label(260, 205, "+", size=44)]
+    for k, (x, y) in pos.items():
+        r = 26 if k[0] == "h" else 34
+        o.append(f'<g data-p="{k}"><circle cx="{x}" cy="{y}" r="{r}" fill="{H if k[0] == "h" else Oc}" {SW}/>{label(x, y + 9, k[0].upper(), size=26, fill=INK if k[0] == "h" else "#fff")}</g>')
+    o.append(label(250, 340, "4 H, 2 O", size=28, p="cL") + label(900, 340, "4 H, 2 O", size=28, p="cR"))
+    return svg(1000, 360, "".join(o))
+
+
+def rearrange(art, dur=2.0, **k):
+    to = {"h1": (690, 125), "h2": (770, 125), "o1": (730, 165), "h3": (690, 225), "h4": (770, 225), "o2": (730, 265)}
+    fr = {"h1": (120, 150), "h2": (170, 150), "h3": (120, 250), "h4": (170, 250), "o1": (330, 200), "o2": (392, 200)}
+    return [PA(art, p, [{"transform": "translate(0px,0px)"}, {"transform": f"translate({to[p][0] - fr[p][0]}px,{to[p][1] - fr[p][1]}px)"}], dur, stag=0, **k) for p in to]
+
+
+def flask_balance(sealed=True, readings=("100.0 g", "100.0 g")):
+    """a conical flask on a top-pan balance (600 × 420); the display shows readings[0], part `r1` (hidden) shows readings[1] over it;
+    bubbles rise on paths g0–g2; with sealed=False gas escapes on paths e0–e2 out of the top"""
+    o = [f'<rect x="120" y="330" width="360" height="60" rx="10" fill="{GREY}" {SW}/><rect x="230" y="345" width="140" height="34" rx="6" fill="#0E2A1E"/>',
+         f'<text x="300" y="371" font-size="26" text-anchor="middle" style="fill:#7CF29A">{readings[0]}</text>',
+         f'<g data-p="r1" style="opacity:0"><rect x="230" y="345" width="140" height="34" rx="6" fill="#0E2A1E"/><text x="300" y="371" font-size="26" text-anchor="middle" style="fill:#7CF29A">{readings[1]}</text></g>',
+         f'<path d="M270 120 L270 170 L200 320 L400 320 L330 170 L330 120" fill="#fff" {SW}/><path d="M228 260 L372 260 L394 316 L206 316 Z" fill="#CFE6FB"/>']
+    o += [f'<path data-p="g{i}" d="M{260 + i * 40} 310 L{262 + i * 40} 265" fill="none"/>' for i in range(3)]
+    if sealed: o.append(f'<rect x="262" y="104" width="76" height="22" rx="4" fill="{INK}"/>' + label(300, 90, "sealed", size=26))
+    else: o += [f'<path data-p="e{i}" d="M{285 + i * 15} 250 L{280 + i * 15} 110 L{250 + i * 50} 20" fill="none"/>' for i in range(3)] + [label(300, 90, "open", size=26)]
+    return svg(600, 400, "".join(o))
+
+
+def fizzle(art, sealed=True, at=0.2, dur=6, **k):
+    out = [FLOW(art, f"g{i}", n=2, color="#fff", lap=0.9, r=6, fade=True, rep=max(1, round(dur / 0.9)), at=at, **k) for i in range(3)]
+    if not sealed: out += [FLOW(art, f"e{i}", n=2, color="#9BB7D4", lap=1.6, r=7, fade=True, rep=max(1, round(dur / 1.6)), at=at + 0.4, **k) for i in range(3)]
+    return out + [SHOW(art, "r1", at=at + dur * 0.8, dur=0.4)]
+
+
+def ehill():
+    """an energy profile (900 × 420): reactants, a hump (activation energy), products lower down. Paths: run (a particle that makes it over), back (one that rolls back)"""
+    o = [f'<path d="M60 40 L60 380 L860 380" fill="none" stroke="{INK}" stroke-width="5"/>', f'<text x="34" y="210" font-size="26" text-anchor="middle" transform="rotate(-90 34 210)">energy</text>',
+         f'<path d="M80 260 L240 260 C330 260 340 90 430 90 C520 90 540 320 640 320 L840 320" fill="none" stroke="{BLUE}" stroke-width="7"/>',
+         f'<path data-p="run" d="M100 248 L240 248 C330 248 340 78 430 78 C520 78 540 308 640 308 L820 308" fill="none"/>',
+         f'<path data-p="back" d="M100 248 L240 248 C300 248 310 160 330 150 C310 160 300 248 240 248 L120 248" fill="none"/>',
+         f'<g data-p="ea" style="opacity:0"><line x1="430" y1="260" x2="430" y2="96" stroke="{RED}" stroke-width="4" stroke-dasharray="10 8"/><line x1="240" y1="260" x2="440" y2="260" stroke="{RED}" stroke-width="3" stroke-dasharray="8 8"/>{label(650, 150, "activation energy", size=28, fill=RED)}</g>',
+         label(150, 300, "reactants", size=26), label(740, 360, "products", size=26)]
+    return svg(900, 420, "".join(o))
+
+
+
+class Heat(Journey):
+    """a heating (or cooling) curve: a beaker on a flame with a thermometer above the temperature–time graph.
+    series: [dict(pts=[(time, temperature), …])]; drive() raises the thermometer while the line is drawn.
+    tmin: the lowest temperature on the axis (it can be below zero)."""
+    def __init__(self, pts, tmax, tmin, ttop, tstep, dstep, tlab="time (minutes)", dlab="temperature (°C)", k=0.5, color=RED):
+        Journey.__init__(self, [dict(pts=[(t, v - tmin) for t, v in pts], color=color)], tmax, ttop - tmin, tstep, dstep, tlab, dlab, k=k)
+        self.tmin, self.GH = tmin, 300   # shorter graph: the beaker and flame sit above it
+
+    def svg(self, done=None, reads=(), marks=False, lines=True, road=True):
+        out = Journey.svg(self, done, reads, marks, lines, road)
+        # the axis labels show real temperatures: shift the numbers by tmin
+        import re
+        def fix(m):
+            v = float(m.group(2)) + self.tmin
+            return f'{m.group(1)}{v:g}</text>'
+        return re.sub(r'(<text\s+x="136"[^>]*text-anchor="end"[^>]*>)(-?[\d.]+)</text>', fix, out)
+
+    def scenery(self, o):
+        lv = lambda v: 210 - v / self.dmax * 170   # thermometer level for a value on the shifted scale
+        o.append(f'<path d="M80 60 L80 200 Q80 220 100 220 L240 220 Q260 220 260 200 L260 60" fill="#EAF4FD" {SW}/><rect x="82" y="170" width="176" height="48" fill="#CFE6FB"/><g data-p="ice"><rect x="100" y="168" width="44" height="44" rx="6" fill="#F4FBFF" stroke="#7FB6E0" stroke-width="3"/><rect x="152" y="172" width="44" height="44" rx="6" fill="#F4FBFF" stroke="#7FB6E0" stroke-width="3"/><rect x="204" y="166" width="44" height="44" rx="6" fill="#F4FBFF" stroke="#7FB6E0" stroke-width="3"/><rect x="126" y="124" width="44" height="44" rx="6" fill="#F4FBFF" stroke="#7FB6E0" stroke-width="3"/><rect x="180" y="128" width="44" height="44" rx="6" fill="#F4FBFF" stroke="#7FB6E0" stroke-width="3"/></g>')
+        o.append(f'<path d="M150 260 C175 240 172 228 170 222 C182 236 190 244 186 262 Z" fill="#FF9A2E"/>')
+        o.append(f'<defs><clipPath id="tube"><rect x="336" y="30" width="20" height="190" rx="10"/><circle cx="346" cy="225" r="18"/></clipPath></defs>'
+                 f'<rect x="336" y="30" width="20" height="190" rx="10" fill="#fff" {SW}/><g clip-path="url(#tube)"><rect data-p="car0" x="336" y="{lv(self.S[0]["pts"][self.base[0]][1]):.0f}" width="20" height="400" fill="{RED}"/><circle cx="346" cy="225" r="18" fill="{RED}"/></g>'
+                 f'<circle cx="346" cy="225" r="18" fill="none" {SW}/>')
+        o.append(f'<circle cx="935" cy="95" r="50" fill="#fff" {SW}/><g data-p="hand" data-o="50% 100%"><line x1="935" y1="95" x2="935" y2="57" stroke="{RED}" stroke-width="6" stroke-linecap="round"/></g><circle cx="935" cy="95" r="6" fill="{INK}"/>')
+
+    def vehicle(self, j, x, y, c): return ""
+
+    def move(self, d, db):
+        return f"translateY({-(d - db) / self.dmax * 170:.1f}px)"
+
+
+# ---------------------------------------------------------------- atoms and molecules in a box (elements, compounds, mixtures)
+ACOL = {"H": "#FFFFFF", "O": "#E5484D", "N": "#3E7BFA", "C": "#3A3F4A", "He": "#F5D76E", "Ar": "#B48CF2", "Ne": "#FF9A6A", "Fe": "#9AA3AF", "Cu": "#D9844A",
+        "Na": "#C9D1DC", "Cl": "#5CC46A", "S": "#F2C94C", "P": "#F29D4C", "Mg": "#DDE3EA", "Zn": "#B8C4D0"}
+MOL = {**{e: [(0, 0, e)] for e in ("Na", "Cl", "C", "O", "H", "N", "P")}, "He": [(0, 0, "He")], "Ar": [(0, 0, "Ar")], "Ne": [(0, 0, "Ne")], "Fe": [(0, 0, "Fe")], "Cu": [(0, 0, "Cu")], "Zn": [(0, 0, "Zn")], "S": [(0, 0, "S")], "Mg": [(0, 0, "Mg")],
+       "O2": [(-15, 0, "O"), (15, 0, "O")], "N2": [(-15, 0, "N"), (15, 0, "N")], "H2": [(-10, 0, "H"), (10, 0, "H")], "Cl2": [(-15, 0, "Cl"), (15, 0, "Cl")],
+       "P4": [(-14, -14, "P"), (14, -14, "P"), (-14, 14, "P"), (14, 14, "P")],
+       "S8": [(round(24 * __import__("math").cos(a * 0.785)), round(24 * __import__("math").sin(a * 0.785)), "S") for a in range(8)],
+       "H2O": [(0, -4, "O"), (-22, 14, "H"), (22, 14, "H")], "CO2": [(-30, 0, "O"), (0, 0, "C"), (30, 0, "O")], "CO": [(-15, 0, "C"), (15, 0, "O")],
+       "NaCl": [(-16, 0, "Na"), (16, 0, "Cl")], "FeS": [(-16, 0, "Fe"), (16, 0, "S")], "MgO": [(-16, 0, "Mg"), (16, 0, "O")]}
+
+
+def _atom(x, y, e, r=16):
+    r = 11 if e == "H" else (9 if r < 16 else r)
+    t = label(x, y + 6, e, size=15, fill="#fff" if e in ("C", "O", "N") else INK) if r >= 14 else ""
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{ACOL[e]}" stroke="{INK}" stroke-width="2.5"/>{t}'
+
+
+def mbox(kinds, n=6, w=320, h=260, lattice=False, title=None, seed=3):
+    """a box of particles: kinds is a list of MOL names, used in turn for n particles. lattice=True packs single atoms in rows (a solid).
+    Each particle is part `m` (SHOW(art, "m", stag=…) brings them in one by one); title goes under the box."""
+    import random
+    rnd = random.Random(seed); o = [f'<rect x="6" y="6" width="{w - 12}" height="{h - 12}" rx="14" fill="#fff" {SW}/>']
+    if lattice:
+        cols, rows = (w - 40) // 36, (h - 40) // 36
+        for i in range(rows):
+            for j in range(cols):
+                e = MOL[kinds[(i + j) % len(kinds)]][0][2]
+                o.append(f'<g data-p="m">{_atom(38 + j * 36, 38 + i * 36, e)}</g>')
+    else:
+        cols = 3 if n > 4 else 2; rows = (n + cols - 1) // cols
+        for i in range(n):
+            cx = (i % cols + 0.5) * (w - 40) / cols + 20 + rnd.randint(-14, 14); cy = (i // cols + 0.5) * (h - 40) / rows + 20 + rnd.randint(-12, 12)
+            small = kinds[i % len(kinds)] == "S8"
+            o.append('<g data-p="m">' + "".join(_atom(cx + dx, cy + dy, e, 8 if small else 16) for dx, dy, e in MOL[kinds[i % len(kinds)]]) + "</g>")
+    if title: o.append(label(w / 2, h + 34, title, size=26))
+    return svg(w, h + (48 if title else 0), "".join(o))
+
+
+# ---------------------------------------------------------------- the first four periods of the Periodic Table
+PT = [["H"] + [""] * 16 + ["He"], ["Li", "Be"] + [""] * 10 + ["B", "C", "N", "O", "F", "Ne"], ["Na", "Mg"] + [""] * 10 + ["Al", "Si", "P", "S", "Cl", "Ar"],
+      ["K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Ge", "As", "Se", "Br", "Kr"]]
+NONMETAL = {"H", "He", "B", "C", "N", "O", "F", "Ne", "Si", "P", "S", "Cl", "Ar", "As", "Se", "Br", "Kr"}
+
+
+def ptable(gap=None):
+    """periods 1–4 (1160 × 330). Hidden parts: mz (metals coloured), nz (non-metals coloured), stair (the metal / non-metal line),
+    g1 / g18 (outline of a group), p3 (outline of period 3), c_<symbol> (a ring round one element). gap: a symbol drawn as '?' (part gapq; part gapv shows it)"""
+    s, x0, y0 = 58, 70, 50; X = lambda j: x0 + j * s; Y = lambda i: y0 + i * s
+    o = [label(X(j) + s / 2, y0 - 14, str(j + 1), size=20, fill=GREY) for j in range(18)] + [label(x0 - 26, Y(i) + s / 2 + 8, str(i + 1), size=20, fill=GREY) for i in range(4)]
+    cells, mz, nz, rings = [], [], [], []
+    for i, row in enumerate(PT):
+        for j, e in enumerate(row):
+            if not e: continue
+            r = f'<rect x="{X(j) + 2}" y="{Y(i) + 2}" width="{s - 4}" height="{s - 4}" rx="6"'
+            cells.append(f'{r} fill="#fff" stroke="{INK}" stroke-width="2"/>')
+            (nz if e in NONMETAL else mz).append(f'{r} fill="{"#CFE6FB" if e in NONMETAL else "#F7D9A8"}" stroke="{INK}" stroke-width="2"/>')
+            t = "?" if e == gap else e
+            cells.append(label(X(j) + s / 2, Y(i) + s / 2 + 9, t, size=24))
+            rings.append(f'<g data-p="c_{e}" style="opacity:0"><rect x="{X(j) - 2}" y="{Y(i) - 2}" width="{s + 4}" height="{s + 4}" rx="9" fill="none" stroke="{RED}" stroke-width="6"/></g>')
+    o += [f'<g data-p="mz" style="opacity:0">{"".join(mz)}</g>', f'<g data-p="nz" style="opacity:0">{"".join(nz)}</g>']
+    o.insert(len(o) - 2, "".join(cells[0::2]))
+    o.append("".join(cells[1::2]))
+    stair = f'M{X(12)} {Y(1) - 8} L{X(12)} {Y(2)} L{X(13)} {Y(2)} L{X(13)} {Y(3)} L{X(14)} {Y(3)} L{X(14)} {Y(4) + 8}'
+    o.append(f'<path data-p="stair" style="opacity:0" d="{stair}" fill="none" stroke="{RED}" stroke-width="7" stroke-linejoin="round"/>')
+    o.append(f'<g data-p="g1" style="opacity:0"><rect x="{X(0) - 3}" y="{Y(0) - 3}" width="{s + 6}" height="{4 * s + 6}" rx="10" fill="none" stroke="{GREEN}" stroke-width="6"/></g>')
+    o.append(f'<g data-p="g18" style="opacity:0"><rect x="{X(17) - 3}" y="{Y(0) - 3}" width="{s + 6}" height="{4 * s + 6}" rx="10" fill="none" stroke="{GREEN}" stroke-width="6"/></g>')
+    o.append(f'<g data-p="p3" style="opacity:0"><rect x="{X(0) - 3}" y="{Y(2) - 3}" width="{18 * s + 6}" height="{s + 6}" rx="10" fill="none" stroke="{BLUE}" stroke-width="6"/></g>')
+    o += rings
+    return svg(1160, 300, "".join(o))
