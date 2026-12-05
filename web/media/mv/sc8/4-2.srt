@@ -1,0 +1,203 @@
+1
+00:00:00,600 --> 00:00:01,630
+Welcome to Camday.
+
+2
+00:00:01,680 --> 00:00:02,600
+Stage 8 Science.
+
+3
+00:00:02,650 --> 00:00:05,240
+Lesson 4.2: Development of the atomic model.
+
+4
+00:00:05,290 --> 00:00:13,670
+In this lesson, you will learn to describe how the model of the atom developed, including the Rutherford model and the gold foil experiment.
+
+5
+00:00:13,720 --> 00:00:23,880
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,930 --> 00:00:27,550
+Atoms are far too small to see without special microscopes,
+
+7
+00:00:27,600 --> 00:00:31,660
+so scientists built models: simplified pictures of how atoms work.
+
+8
+00:00:31,710 --> 00:00:35,210
+In 1803, John Dalton imagined atoms as tiny, solid balls,
+
+9
+00:00:35,260 --> 00:00:37,260
+a different one for each element.
+
+10
+00:00:37,310 --> 00:00:38,130
+In 1904, J. J.
+
+11
+00:00:38,180 --> 00:00:42,740
+Thomson, who had discovered electrons, suggested the 'plum pudding' model:
+
+12
+00:00:42,790 --> 00:00:46,250
+negative electrons stuck in a positive 'soup'.
+
+13
+00:00:46,300 --> 00:00:51,550
+In 1911, Ernest Rutherford showed that an atom has a tiny, dense nucleus,
+
+14
+00:00:51,600 --> 00:00:55,370
+with electrons moving around it, like planets around the Sun.
+
+15
+00:00:55,420 --> 00:01:00,160
+In 1913, Niels Bohr improved this: electrons move in fixed shells.
+
+16
+00:01:00,210 --> 00:01:04,280
+In 1926, Erwin Schrödinger used complex mathematics to
+
+17
+00:01:04,330 --> 00:01:07,360
+describe electrons as a cloud around the nucleus.
+
+18
+00:01:07,410 --> 00:01:10,560
+And in 1932, James Chadwick discovered the neutron,
+
+19
+00:01:10,610 --> 00:01:12,570
+explaining the mass of the atom.
+
+20
+00:01:12,620 --> 00:01:16,320
+Each scientist built on the work of those before.
+
+21
+00:01:16,370 --> 00:01:21,990
+Rutherford fired positively charged alpha particles at a very thin sheet of gold.
+
+22
+00:01:22,040 --> 00:01:26,820
+In the plum pudding model, positive charge is spread thinly through the atom.
+
+23
+00:01:26,870 --> 00:01:30,010
+Predict: what should happen to the alpha particles?
+
+24
+00:01:30,060 --> 00:01:31,730
+Pause and decide.
+
+25
+00:01:31,780 --> 00:01:34,970
+Watch. The particles hit the gold foil,
+
+26
+00:01:35,020 --> 00:01:38,610
+and a screen all around records where they go.
+
+27
+00:01:38,660 --> 00:01:41,710
+Most particles pass straight through.
+
+28
+00:01:41,760 --> 00:01:44,020
+A few are deflected at large angles,
+
+29
+00:01:44,070 --> 00:01:47,000
+and a very few bounce straight back.
+
+30
+00:01:47,050 --> 00:01:49,040
+Explain what you saw.
+
+31
+00:01:49,090 --> 00:01:53,990
+Most particles passed straight through, so the atom must be mostly empty space.
+
+32
+00:01:54,040 --> 00:01:57,430
+The few that bounced back must have hit something tiny,
+
+33
+00:01:57,480 --> 00:02:00,050
+dense and positively charged: the nucleus.
+
+34
+00:02:00,100 --> 00:02:02,930
+The plum pudding model could not explain this,
+
+35
+00:02:02,980 --> 00:02:06,000
+so Rutherford replaced it with the nuclear model.
+
+36
+00:02:06,050 --> 00:02:09,090
+Pause and explain it in your own words.
+
+37
+00:02:09,140 --> 00:02:11,550
+Now it is your turn to shine!
+
+38
+00:02:11,600 --> 00:02:16,240
+Pause the video after each question and try to answer it first.
+
+39
+00:02:16,290 --> 00:02:21,230
+Question 1: Name the three particles in an atom and their charges.
+
+40
+00:02:21,280 --> 00:02:23,170
+Pause the video now.
+
+41
+00:02:23,220 --> 00:02:28,890
+Answer: Proton: positive · neutron: no charge · electron: negative.
+
+42
+00:02:28,940 --> 00:02:32,200
+Question 2: Oxygen's atomic number is 8.
+
+43
+00:02:32,250 --> 00:02:35,030
+How many electrons does an oxygen atom have?
+
+44
+00:02:35,080 --> 00:02:36,970
+Pause the video now.
+
+45
+00:02:37,020 --> 00:02:42,020
+Answer: 8: two in the first shell and six in the second.
+
+46
+00:02:42,070 --> 00:02:46,080
+Question 3: Which force holds electrons in an atom?
+
+47
+00:02:46,130 --> 00:02:48,040
+Pause the video now.
+
+48
+00:02:48,090 --> 00:02:53,210
+Answer: The electrostatic force – opposite charges attract.
+
+49
+00:02:53,260 --> 00:02:57,260
+Question 4: What did the gold foil experiment show?
+
+50
+00:02:57,310 --> 00:02:59,220
+Pause the video now.
+
+51
+00:02:59,270 --> 00:03:05,210
+Answer: Atoms are mostly empty space with a tiny, dense, positive nucleus.
