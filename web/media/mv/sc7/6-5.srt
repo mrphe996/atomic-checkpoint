@@ -1,311 +1,331 @@
 1
-00:00:05,940 --> 00:00:10,410
-Sodium is a soft metal that fizzes and bursts into flame in water.
+00:00:00,600 --> 00:00:01,810
+Welcome to Camday.
 
 2
-00:00:10,460 --> 00:00:12,740
-Chlorine is a poisonous green gas.
+00:00:01,860 --> 00:00:02,930
+Stage 7 Science.
 
 3
-00:00:12,790 --> 00:00:18,970
-Yet when they join together, they make something you sprinkle on your dinner: salt.
+00:00:02,980 --> 00:00:07,750
+Lesson 6.5: Compounds.
 
 4
-00:00:19,020 --> 00:00:22,600
-How can two dangerous elements make a safe substance?
+00:00:07,800 --> 00:00:11,680
+Sodium is a soft metal that fizzes and bursts into flame in water.
 
 5
-00:00:22,650 --> 00:00:27,360
-By the end of this lesson, you will explain it.
+00:00:11,730 --> 00:00:13,710
+Chlorine is a poisonous green gas.
 
 6
-00:00:27,410 --> 00:00:28,680
-Salt is a compound.
+00:00:13,760 --> 00:00:19,210
+Yet when they join together, they make something you sprinkle on your dinner: salt.
 
 7
-00:00:28,730 --> 00:00:35,160
-A compound is a substance made of two or more different elements, chemically joined together.
+00:00:19,260 --> 00:00:22,370
+How can two dangerous elements make a safe substance?
 
 8
-00:00:35,210 --> 00:00:39,320
-Salt is sodium and chlorine joined: sodium chloride.
+00:00:22,420 --> 00:00:26,720
+By the end of this lesson, you will explain it.
 
 9
-00:00:39,370 --> 00:00:45,630
-Water is a compound too: each molecule has two hydrogen atoms joined to one oxygen atom.
+00:00:26,770 --> 00:00:27,870
+Salt is a compound.
 
 10
-00:00:45,680 --> 00:00:50,050
-A compound has new properties, different from the elements in it.
+00:00:27,920 --> 00:00:33,510
+A compound is a substance made of two or more different elements, chemically joined together.
 
 11
-00:00:50,100 --> 00:00:55,080
-That is why salt is safe, even though sodium and chlorine are not.
+00:00:33,560 --> 00:00:37,210
+Salt is sodium and chlorine joined: sodium chloride.
 
 12
-00:00:55,130 --> 00:00:55,770
-Your turn.
+00:00:37,260 --> 00:00:43,030
+Water is a compound too: each molecule has two hydrogen atoms joined to one oxygen atom.
 
 13
-00:00:55,820 --> 00:00:58,390
-Complete the sentence about compounds.
+00:00:43,080 --> 00:00:46,890
+A compound has new properties, different from the elements in it.
 
 14
-00:00:58,440 --> 00:01:02,750
-Pause the video and type the missing words.
+00:00:46,940 --> 00:00:51,360
+That is why salt is safe, even though sodium and chlorine are not.
 
 15
-00:01:02,800 --> 00:01:07,060
-Here is a mixture of grey iron filings and yellow sulfur powder.
+00:00:51,410 --> 00:00:51,950
+Your turn.
 
 16
-00:01:07,110 --> 00:01:13,550
-A magnet pulls the iron out of the mixture easily: the iron is not joined to the sulfur.
+00:00:52,000 --> 00:00:56,490
+Sugar is made from carbon, a black solid, and hydrogen and oxygen, two gases.
 
 17
-00:01:13,600 --> 00:01:15,130
-Now we heat the mixture.
+00:00:56,540 --> 00:00:58,200
+Yet sugar is white and sweet.
 
 18
-00:01:15,180 --> 00:01:18,780
-It glows red hot, and a new, black solid forms.
+00:00:58,250 --> 00:01:01,260
+Does a compound keep the properties of its elements?
 
 19
-00:01:18,830 --> 00:01:19,320
-Predict.
+00:01:01,310 --> 00:01:04,730
+Pause the video and type yes or no.
 
 20
-00:01:19,370 --> 00:01:22,540
-Will a magnet pull iron out of the black solid?
+00:01:04,780 --> 00:01:08,470
+Here is a mixture of grey iron filings and yellow sulfur powder.
 
 21
-00:01:22,590 --> 00:01:25,790
-Pause the video and choose.
+00:01:08,520 --> 00:01:14,170
+A magnet pulls the iron out of the mixture easily: the iron is not joined to the sulfur.
 
 22
-00:01:25,840 --> 00:01:26,200
-Watch.
+00:01:14,220 --> 00:01:15,570
+Now we heat the mixture.
 
 23
-00:01:26,250 --> 00:01:28,790
-The magnet does not pull anything out.
+00:01:15,620 --> 00:01:18,870
+It glows red hot, and a new, black solid forms.
 
 24
-00:01:28,840 --> 00:01:34,310
-The iron atoms and sulfur atoms have joined to make a new compound: iron sulfide.
-
-25
-00:01:34,360 --> 00:01:37,100
-It is not magnetic, and it is not yellow.
-
-26
-00:01:37,150 --> 00:01:39,150
-It has new properties.
-
-27
-00:01:39,200 --> 00:01:44,530
-A formula shows which elements are in a compound, and how many atoms of each.
-
-28
-00:01:44,580 --> 00:01:47,470
-H 2 O: 2 hydrogen atoms and 1 oxygen atom.
-
-29
-00:01:47,520 --> 00:01:51,090
-When there is no small number, it means one.
-
-30
-00:01:51,140 --> 00:01:54,890
-C O 2 is carbon dioxide: 1 carbon and 2 oxygen atoms.
-
-31
-00:01:54,940 --> 00:01:58,040
-Many compounds of two elements end in i d e.
-
-32
-00:01:58,090 --> 00:02:03,320
-Oxide means oxygen, sulfide means sulfur, chloride means chlorine.
-
-33
-00:02:03,370 --> 00:02:04,000
-Your turn.
-
-34
-00:02:04,050 --> 00:02:06,610
-Match each formula to the atoms in it.
-
-35
-00:02:06,660 --> 00:02:10,130
-Pause the video and match them.
-
-36
-00:02:10,180 --> 00:02:11,830
-Back to iron and sulfur.
-
-37
-00:02:11,880 --> 00:02:15,080
-7 grams of iron reacts with 4 grams of sulfur.
-
-38
-00:02:15,130 --> 00:02:17,890
-What mass of iron sulfide forms?
-
-39
-00:02:17,940 --> 00:02:19,320
-Here is my thinking.
-
-40
-00:02:19,370 --> 00:02:22,680
-In a reaction, atoms are not made or destroyed.
-
-41
-00:02:22,730 --> 00:02:24,470
-They are only rearranged.
-
-42
-00:02:24,520 --> 00:02:29,190
-Every iron atom and every sulfur atom ends up in the iron sulfide.
-
-43
-00:02:29,240 --> 00:02:33,240
-So the mass stays the same: 7 plus 4 is 11 grams.
-
-44
-00:02:33,290 --> 00:02:40,680
-This is the law of conservation of mass: the total mass after a reaction equals the total mass before.
-
-45
-00:02:40,730 --> 00:02:41,380
-Your turn.
-
-46
-00:02:41,430 --> 00:02:43,130
-Use conservation of mass.
-
-47
-00:02:43,180 --> 00:02:47,040
-Pause the video and type the answer.
-
-48
-00:02:47,090 --> 00:02:50,620
-A piece of magnesium ribbon has a mass of 2.4 grams.
-
-49
-00:02:50,670 --> 00:02:53,170
-It is burned in an open dish, in air.
-
-50
-00:02:53,220 --> 00:02:59,310
-It flares with a dazzling white light and leaves a white powder, magnesium oxide.
-
-51
-00:02:59,360 --> 00:02:59,850
+00:01:18,920 --> 00:01:19,350
 Predict.
 
-52
-00:02:59,900 --> 00:03:04,630
-Will the white powder have more, less, or the same mass as the ribbon?
+25
+00:01:19,400 --> 00:01:22,170
+Will a magnet pull iron out of the black solid?
 
-53
-00:03:04,680 --> 00:03:07,870
+26
+00:01:22,220 --> 00:01:25,190
 Pause the video and choose.
 
-54
-00:03:07,920 --> 00:03:11,860
-The powder has a mass of 4.0 grams: more than the ribbon.
+27
+00:01:25,240 --> 00:01:25,550
+Watch.
 
-55
-00:03:11,910 --> 00:03:13,330
-Mass was not created.
+28
+00:01:25,600 --> 00:01:27,800
+The magnet does not pull anything out.
 
-56
-00:03:13,380 --> 00:03:16,620
-Oxygen atoms from the air joined the magnesium.
+29
+00:01:27,850 --> 00:01:32,610
+The iron atoms and sulfur atoms have joined to make a new compound: iron sulfide.
 
-57
-00:03:16,670 --> 00:03:20,040
-Their mass is now in the magnesium oxide.
+30
+00:01:32,660 --> 00:01:35,040
+It is not magnetic, and it is not yellow.
 
-58
-00:03:20,090 --> 00:03:20,720
+31
+00:01:35,090 --> 00:01:36,890
+It has new properties.
+
+32
+00:01:36,940 --> 00:01:41,580
+A formula shows which elements are in a compound, and how many atoms of each.
+
+33
+00:01:41,630 --> 00:01:44,130
+H 2 O: 2 hydrogen atoms and 1 oxygen atom.
+
+34
+00:01:44,180 --> 00:01:47,360
+When there is no small number, it means one.
+
+35
+00:01:47,410 --> 00:01:50,610
+C O 2 is carbon dioxide: 1 carbon and 2 oxygen atoms.
+
+36
+00:01:50,660 --> 00:01:53,310
+Many compounds of two elements end in i d e.
+
+37
+00:01:53,360 --> 00:01:57,900
+Oxide means oxygen, sulfide means sulfur, chloride means chlorine.
+
+38
+00:01:57,950 --> 00:01:58,500
 Your turn.
 
-59
-00:03:20,770 --> 00:03:22,630
-Work out the mass of oxygen.
+39
+00:01:58,550 --> 00:02:00,760
+Match each formula to the atoms in it.
 
-60
-00:03:22,680 --> 00:03:26,490
-Pause the video and type the answer.
-
-61
-00:03:26,540 --> 00:03:30,920
-A student says water is just hydrogen and oxygen mixed together.
-
-62
-00:03:30,970 --> 00:03:36,670
-But hydrogen is a gas that can explode, and oxygen makes things burn more fiercely.
-
-63
-00:03:36,720 --> 00:03:38,670
-Water puts fires out.
-
-64
-00:03:38,720 --> 00:03:45,190
-In a compound, the elements are chemically joined, and the new substance has its own properties.
-
-65
-00:03:45,240 --> 00:03:50,090
-You cannot pull them apart with a magnet, a sieve or by pouring.
-
-66
-00:03:50,140 --> 00:03:50,780
-Your turn.
-
-67
-00:03:50,830 --> 00:03:53,680
-Match each compound to the elements in it.
-
-68
-00:03:53,730 --> 00:03:57,220
+40
+00:02:00,810 --> 00:02:04,010
 Pause the video and match them.
 
+41
+00:02:04,060 --> 00:02:05,480
+Back to iron and sulfur.
+
+42
+00:02:05,530 --> 00:02:08,310
+7 grams of iron reacts with 4 grams of sulfur.
+
+43
+00:02:08,360 --> 00:02:10,830
+What mass of iron sulfide forms?
+
+44
+00:02:10,880 --> 00:02:12,060
+Here is my thinking.
+
+45
+00:02:12,110 --> 00:02:14,970
+In a reaction, atoms are not made or destroyed.
+
+46
+00:02:15,020 --> 00:02:16,510
+They are only rearranged.
+
+47
+00:02:16,560 --> 00:02:20,590
+Every iron atom and every sulfur atom ends up in the iron sulfide.
+
+48
+00:02:20,640 --> 00:02:24,170
+So the mass stays the same: 7 plus 4 is 11 grams.
+
+49
+00:02:24,220 --> 00:02:30,680
+This is the law of conservation of mass: the total mass after a reaction equals the total mass before.
+
+50
+00:02:30,730 --> 00:02:31,290
+Your turn.
+
+51
+00:02:31,340 --> 00:02:32,820
+Use conservation of mass.
+
+52
+00:02:32,870 --> 00:02:36,430
+Pause the video and type the answer.
+
+53
+00:02:36,480 --> 00:02:39,540
+A piece of magnesium ribbon has a mass of 2.4 grams.
+
+54
+00:02:39,590 --> 00:02:41,750
+It is burned in an open dish, in air.
+
+55
+00:02:41,800 --> 00:02:47,130
+It flares with a dazzling white light and leaves a white powder, magnesium oxide.
+
+56
+00:02:47,180 --> 00:02:47,610
+Predict.
+
+57
+00:02:47,660 --> 00:02:51,740
+Will the white powder have more, less, or the same mass as the ribbon?
+
+58
+00:02:51,790 --> 00:02:54,730
+Pause the video and choose.
+
+59
+00:02:54,780 --> 00:02:58,210
+The powder has a mass of 4.0 grams: more than the ribbon.
+
+60
+00:02:58,260 --> 00:02:59,500
+Mass was not created.
+
+61
+00:02:59,550 --> 00:03:02,370
+Oxygen atoms from the air joined the magnesium.
+
+62
+00:03:02,420 --> 00:03:05,430
+Their mass is now in the magnesium oxide.
+
+63
+00:03:05,480 --> 00:03:06,020
+Your turn.
+
+64
+00:03:06,070 --> 00:03:07,680
+Work out the mass of oxygen.
+
+65
+00:03:07,730 --> 00:03:11,220
+Pause the video and type the answer.
+
+66
+00:03:11,270 --> 00:03:15,050
+A student says water is just hydrogen and oxygen mixed together.
+
+67
+00:03:15,100 --> 00:03:20,010
+But hydrogen is a gas that can explode, and oxygen makes things burn more fiercely.
+
+68
+00:03:20,060 --> 00:03:21,820
+Water puts fires out.
+
 69
-00:03:57,270 --> 00:03:58,670
-Go back to the start.
+00:03:21,870 --> 00:03:27,440
+In a compound, the elements are chemically joined, and the new substance has its own properties.
 
 70
-00:03:58,720 --> 00:04:03,710
-Explain to yourself how dangerous sodium and chlorine can make safe salt.
+00:03:27,490 --> 00:03:31,740
+You cannot pull them apart with a magnet, a sieve or by pouring.
 
 71
-00:04:03,760 --> 00:04:09,090
-Then listen.
+00:03:31,790 --> 00:03:32,340
+Your turn.
 
 72
-00:04:09,140 --> 00:04:15,180
-When sodium and chlorine react, their atoms join to make a new compound, sodium chloride.
+00:03:32,390 --> 00:03:34,850
+Match each compound to the elements in it.
 
 73
-00:04:15,230 --> 00:04:20,940
-A compound has its own properties, not the properties of the elements in it.
+00:03:34,900 --> 00:03:38,100
+Pause the video and match them.
 
 74
-00:04:20,990 --> 00:04:21,560
-Remember.
+00:03:38,150 --> 00:03:39,350
+Go back to the start.
 
 75
-00:04:21,610 --> 00:04:25,920
-A compound is two or more different elements chemically joined.
+00:03:39,400 --> 00:03:43,690
+Explain to yourself how dangerous sodium and chlorine can make safe salt.
 
 76
-00:04:25,970 --> 00:04:28,470
-Its formula counts the atoms of each.
+00:03:43,740 --> 00:03:48,960
+Then listen.
 
 77
-00:04:28,520 --> 00:04:33,790
-In a reaction atoms are rearranged, so the total mass stays the same.
+00:03:49,010 --> 00:03:54,030
+When sodium and chlorine react, their atoms join to make a new compound, sodium chloride.
 
 78
-00:04:33,840 --> 00:04:39,070
+00:03:54,080 --> 00:03:58,910
+A compound has its own properties, not the properties of the elements in it.
+
+79
+00:03:58,960 --> 00:03:59,430
+Remember.
+
+80
+00:03:59,480 --> 00:04:03,130
+A compound is two or more different elements chemically joined.
+
+81
+00:04:03,180 --> 00:04:05,300
+Its formula counts the atoms of each.
+
+82
+00:04:05,350 --> 00:04:09,890
+In a reaction atoms are rearranged, so the total mass stays the same.
+
+83
+00:04:09,940 --> 00:04:15,870
 Great work! Now practise lesson 6.5 on Camday.
