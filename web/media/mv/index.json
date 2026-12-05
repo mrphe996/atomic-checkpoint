@@ -11353,379 +11353,468 @@
    "burned": true
   },
   "7.1": {
-   "src": "media/mv/s7/7-1.mp4",
+   "src": "media/mv/s7/7-1.mp4?v=11624513",
    "poster": "media/mv/s7/7-1_poster.jpg",
    "srt": "media/mv/s7/7-1.srt",
-   "dur": 325.8,
+   "dur": 305.6,
    "captions": [
     [
-     6.42,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 7.1: Ordering fractions."
+    ],
+    [
+     4.44,
+     "In this lesson, you will learn to use equivalent fractions to compare and order fractions, including improper fractions and mixed numbers."
+    ],
+    [
+     12.84,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     22.19,
      "Three classes took a swimming test."
     ],
     [
-     8.94,
+     24.31,
      "In class A, 7 tenths of the students passed."
     ],
     [
-     12.11,
+     26.99,
      "In class B, 5 eighths passed."
     ],
     [
-     14.19,
+     28.75,
      "In class C, 2 thirds passed."
     ],
     [
-     16.76,
+     31.01,
      "Which class had the greatest fraction passing?"
     ],
     [
-     19.86,
+     33.81,
      "Pause the video and decide."
     ],
     [
-     23.09,
+     36.85,
      "Fraction bars make it easy to see."
     ],
     [
-     25.59,
+     39.05,
      "Here are 7 tenths, 5 eighths and 2 thirds."
     ],
     [
-     29.23,
+     42.31,
      "The bar for class A is shaded the furthest."
     ],
     [
-     32.13,
+     44.81,
      "So class A did best."
     ],
     [
-     33.47,
+     45.96,
      "But drawing bars is slow."
     ],
     [
-     35.16,
+     47.41,
      "Let's learn a quicker way."
     ],
     [
-     37.46,
+     49.47,
      "Remember equivalent fractions."
     ],
     [
-     39.56,
+     51.29,
      "Multiply the numerator and the denominator by the same number, and the fraction keeps its value."
     ],
     [
-     46.82,
+     57.68,
      "2 thirds, 4 sixths and 8 twelfths are all the same amount."
     ],
     [
-     51.85,
+     62.15,
      "To compare fractions, write them with the same denominator."
     ],
     [
-     55.89,
+     65.67,
      "Then the larger numerator is the larger fraction."
     ],
     [
-     59.8,
+     69.14,
      "For tenths, eighths and thirds, a common denominator is 120."
     ],
     [
-     65.09,
+     73.79,
      "7 tenths is 84 over 120."
     ],
     [
-     67.76,
+     76.2,
      "5 eighths is 75 over 120, and 2 thirds is 80 over 120."
     ],
     [
-     74.2,
+     81.93,
      "84 is the largest numerator, so 7 tenths is the largest fraction."
     ],
     [
-     78.87,
+     85.99,
      "You can also change each fraction to a decimal, and compare those."
     ],
     [
-     84.16,
+     90.66,
      "Your turn."
     ],
     [
-     84.88,
+     91.28,
      "Which is larger: 5 sixths, or 7 ninths?"
     ],
     [
-     87.7,
+     93.69,
      "Pause the video and try it."
     ],
     [
-     91.05,
+     96.77,
      "A common denominator for 6 and 9 is 18."
     ],
     [
-     94.51,
+     99.79,
      "5 sixths is 15 eighteenths."
     ],
     [
-     96.91,
+     101.87,
      "7 ninths is 14 eighteenths."
     ],
     [
-     99.3,
+     103.96,
      "15 is more than 14, so 5 sixths is larger."
     ],
     [
-     103.58,
+     107.77,
      "An improper fraction has a numerator bigger than its denominator, like 11 quarters."
     ],
     [
-     110.21,
+     113.69,
      "11 divided by 4 is 2, remainder 3."
     ],
     [
-     113.12,
+     116.28,
      "So 11 quarters is the mixed number 2 and 3 quarters."
     ],
     [
-     118.12,
+     120.79,
      "To compare mixed numbers, compare the whole number parts first."
     ],
     [
-     122.34,
+     124.57,
      "Only if they are the same do you compare the fractions."
     ],
     [
-     126.58,
+     128.42,
      "Here is the method."
     ],
     [
-     127.92,
+     129.58,
      "Step 1: change improper fractions to mixed numbers, and compare the whole number parts first."
     ],
     [
-     135.03,
+     135.83,
      "Step 2: find a common denominator."
     ],
     [
-     137.5,
+     137.95,
      "The lowest common multiple of the denominators is best."
     ],
     [
-     142.04,
+     141.93,
      "Step 3: write equivalent fractions, and compare the numerators."
     ],
     [
-     147.24,
+     146.44,
      "Step 4: write your answer using the original fractions."
     ],
     [
-     151.81,
+     150.52,
      "Put these in order, smallest first: 5 sixths, 3 quarters, and 7 twelfths."
     ],
     [
-     157.88,
+     155.87,
      "The lowest common multiple of 6, 4 and 12 is 12."
     ],
     [
-     161.8,
+     159.43,
      "So use twelfths."
     ],
     [
-     163.66,
+     161.17,
      "5 sixths is 10 twelfths."
     ],
     [
-     165.72,
+     162.91,
      "3 quarters is 9 twelfths."
     ],
     [
-     167.87,
+     164.73,
      "7 twelfths stays the same."
     ],
     [
-     170.65,
+     167.17,
      "7 is less than 9, which is less than 10."
     ],
     [
-     173.89,
+     170.02,
      "So the order is 7 twelfths, 3 quarters, 5 sixths."
     ],
     [
-     178.41,
+     174.05,
      "Now compare an improper fraction with a mixed number."
     ],
     [
-     182.44,
+     177.56,
      "Which is larger: 13 fifths, or 2 and 3 quarters?"
     ],
     [
-     186.64,
+     181.28,
      "13 fifths is 2 and 3 fifths."
     ],
     [
-     188.98,
+     183.3,
      "Both have 2 wholes, so compare 3 fifths and 3 quarters."
     ],
     [
-     194.11,
+     187.82,
      "In twentieths, 3 fifths is 12 twentieths, and 3 quarters is 15 twentieths."
     ],
     [
-     200.17,
+     193.1,
      "So 2 and 3 quarters is larger."
     ],
     [
-     203.18,
+     195.79,
      "Your turn."
     ],
     [
-     203.92,
+     196.43,
      "Which is larger: 17 fifths, or 3 and a quarter?"
     ],
     [
-     207.45,
+     199.41,
      "Pause and work it out."
     ],
     [
-     210.5,
+     202.21,
      "17 fifths is 3 and 2 fifths."
     ],
     [
-     212.86,
+     204.27,
      "Both have 3 wholes."
     ],
     [
-     214.47,
+     205.66,
      "2 fifths is 8 twentieths, and 1 quarter is 5 twentieths."
     ],
     [
-     219.19,
+     209.77,
      "So 17 fifths is larger."
     ],
     [
-     221.69,
+     212.01,
      "Find a fraction between 1 third and 1 half."
     ],
     [
-     225.46,
+     215.46,
      "Sixths are not enough: 2 sixths and 3 sixths have no gap between them."
     ],
     [
-     230.8,
+     220.09,
      "Try twelfths."
     ],
     [
-     231.79,
+     220.95,
      "1 third is 4 twelfths, and 1 half is 6 twelfths."
     ],
     [
-     235.99,
+     224.67,
      "5 twelfths is between them."
     ],
     [
-     238.59,
+     227.1,
      "Which is larger: 3 eighths, or 2 fifths?"
     ],
     [
-     241.48,
+     229.64,
      "Here is Pia's reasoning."
     ],
     [
-     243.22,
+     231.16,
      "Which line is wrong?"
     ],
     [
-     245.21,
+     232.98,
      "Line 2 is wrong."
     ],
     [
-     246.31,
+     233.99,
      "A bigger denominator means smaller pieces."
     ],
     [
-     249.21,
+     236.63,
      "You must use a common denominator."
     ],
     [
-     252.11,
+     239.32,
      "In fortieths, 3 eighths is 15 fortieths, and 2 fifths is 16 fortieths."
     ],
     [
-     257.83,
+     244.31,
      "So 2 fifths is larger."
     ],
     [
-     260.18,
+     246.43,
      "In some countries, tools are measured in fractions of an inch."
     ],
     [
-     264.65,
+     250.31,
      "A mechanic might have spanners marked 3 eighths, 7 sixteenths and 1 half."
     ],
     [
-     270.47,
+     255.42,
      "Which one is the middle size?"
     ],
     [
-     272.61,
+     257.29,
      "Change them all to sixteenths: 6 sixteenths, 7 sixteenths and 8 sixteenths."
     ],
     [
-     278.7,
+     262.69,
      "So the 7 sixteenths spanner is in the middle."
     ],
     [
-     281.91,
+     265.5,
      "Mechanics order fractions like this every day."
     ],
     [
-     285.75,
+     268.91,
      "One last question."
     ],
     [
-     287.07,
+     270.06,
      "Which fraction is between 1 quarter and 1 half?"
     ],
     [
-     290.5,
+     273.05,
      "Pause the video and choose."
     ],
     [
-     293.87,
+     276.17,
      "In eighths, 1 quarter is 2 eighths, and 1 half is 4 eighths."
     ],
     [
-     298.51,
+     280.18,
      "So 3 eighths is between them."
     ],
     [
-     301.31,
+     282.67,
      "To remember: write fractions with a common denominator, then compare the numerators."
     ],
     [
-     307.75,
+     288.38,
      "Or change them to decimals."
     ],
     [
-     310.24,
+     290.76,
      "Change improper fractions to mixed numbers, and compare the whole parts first."
     ],
     [
-     316.28,
+     296.05,
      "A bigger denominator does not mean a bigger fraction."
     ],
     [
-     320.59,
+     299.63,
      "Great work! Now practise lesson 7.1 on Camday."
     ]
    ],
    "times": {
-    "7.1-k1": 22.04,
-    "7.1-k2": 90.0,
-    "7.1-k3": 209.45,
-    "7.1-k4": 292.82
+    "7.1-k1": 35.8,
+    "7.1-k2": 95.72,
+    "7.1-k3": 201.16,
+    "7.1-k4": 275.12
    },
-   "up": true
+   "chapters": [
+    [
+     21.94,
+     "Which class did better?"
+    ],
+    [
+     36.6,
+     "Compare the bars"
+    ],
+    [
+     49.22,
+     "Equivalent fractions"
+    ],
+    [
+     61.91,
+     "Use a common denominator"
+    ],
+    [
+     96.52,
+     "Check: 5/6 or 7/9"
+    ],
+    [
+     107.52,
+     "Improper fractions and mixed numbers"
+    ],
+    [
+     128.17,
+     "How do I order fractions?"
+    ],
+    [
+     150.27,
+     "Three fractions"
+    ],
+    [
+     173.8,
+     "Mixed and improper"
+    ],
+    [
+     201.96,
+     "Check: 17/5 or 3 1/4"
+    ],
+    [
+     211.76,
+     "Between two fractions"
+    ],
+    [
+     226.85,
+     "Spot the mistake"
+    ],
+    [
+     246.18,
+     "Spanners and drill bits"
+    ],
+    [
+     268.67,
+     "Quick check"
+    ],
+    [
+     282.43,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "7.1-k1": 21.94,
+    "7.1-k2": 61.91,
+    "7.1-k3": 173.8,
+    "7.1-k4": 246.18
+   },
+   "up": true,
+   "burned": true
   },
   "5.3": {
    "src": "media/mv/s7/5-3.mp4?v=12375331",
@@ -12148,1097 +12237,1360 @@
    "burned": true
   },
   "7.2": {
-   "src": "media/mv/s7/7-2.mp4",
+   "src": "media/mv/s7/7-2.mp4?v=10170825",
    "poster": "media/mv/s7/7-2_poster.jpg",
    "srt": "media/mv/s7/7-2.srt",
-   "dur": 286.96,
+   "dur": 270.04,
    "captions": [
     [
-     6.56,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.56,
+     "Lesson 7.2: Adding mixed numbers."
+    ],
+    [
+     4.57,
+     "In this lesson, you will learn to add and subtract fractions and mixed numbers with different denominators."
+    ],
+    [
+     11.11,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     20.48,
      "A cake recipe needs 2 and a quarter cups of flour."
     ],
     [
-     10.28,
+     23.64,
      "The icing needs 1 and 2 thirds cups."
     ],
     [
-     13.51,
+     26.47,
      "Altogether, is that more or less than 4 cups?"
     ],
     [
-     16.63,
+     29.27,
      "Pause the video and decide."
     ],
     [
-     19.91,
+     32.34,
      "The whole numbers make 3."
     ],
     [
-     21.68,
+     33.91,
      "Then we have a quarter and 2 thirds left to add."
     ],
     [
-     25.64,
+     37.47,
      "A quarter plus 2 thirds is 11 twelfths."
     ],
     [
-     28.7,
+     40.08,
      "That is less than 1 whole."
     ],
     [
-     30.74,
+     41.82,
      "So the total is 3 and 11 twelfths cups: just less than 4."
     ],
     [
-     35.77,
+     46.18,
      "Remember: to add fractions, they need a common denominator."
     ],
     [
-     39.86,
+     49.77,
      "Thirds and quarters can both be written as twelfths."
     ],
     [
-     44.01,
+     53.48,
      "Add the numerators only."
     ],
     [
-     45.63,
+     54.9,
      "The denominator tells you the size of the pieces, and that does not change."
     ],
     [
-     51.23,
+     59.91,
      "To add mixed numbers, add the whole numbers first."
     ],
     [
-     54.65,
+     62.87,
      "This also gives you a good estimate."
     ],
     [
-     57.66,
+     65.56,
      "Then add the fractions, using a common denominator."
     ],
     [
-     61.77,
+     69.19,
      "If the fraction part is improper, change it to a mixed number, and add it on."
     ],
     [
-     67.41,
+     74.18,
      "For example, 1 and 3 quarters plus 2 and a half."
     ],
     [
-     71.08,
+     77.39,
      "The wholes make 3."
     ],
     [
-     72.46,
+     78.59,
      "3 quarters plus 2 quarters is 5 quarters, which is 1 and a quarter."
     ],
     [
-     77.6,
+     83.06,
      "So the total is 4 and a quarter."
     ],
     [
-     80.6,
+     85.75,
      "Your turn."
     ],
     [
-     81.35,
+     86.41,
      "Work out 1 and 1 fifth, plus 2 and 2 fifths."
     ],
     [
-     84.65,
+     89.31,
      "Pause the video and try it."
     ],
     [
-     88.08,
+     92.5,
      "1 plus 2 is 3."
     ],
     [
-     89.28,
+     93.54,
      "1 fifth plus 2 fifths is 3 fifths."
     ],
     [
-     92.2,
+     96.08,
      "The answer is 3 and 3 fifths."
     ],
     [
-     95.23,
+     98.79,
      "Subtracting can be tricky."
     ],
     [
-     97.21,
+     100.5,
      "Take 5 and 1 third, minus 2 and 3 quarters."
     ],
     [
-     100.47,
+     103.32,
      "1 third is smaller than 3 quarters, so we cannot just subtract the fractions."
     ],
     [
-     106.87,
+     108.93,
      "The safest method is to change both numbers to improper fractions."
     ],
     [
-     112.22,
+     113.56,
      "5 and 1 third is 16 thirds."
     ],
     [
-     114.4,
+     115.45,
      "2 and 3 quarters is 11 quarters."
     ],
     [
-     117.55,
+     118.25,
      "In twelfths, that is 64 twelfths minus 33 twelfths, which is 31 twelfths."
     ],
     [
-     123.55,
+     123.43,
      "As a mixed number, 2 and 7 twelfths."
     ],
     [
-     127.06,
+     126.53,
      "Here is the method."
     ],
     [
-     128.44,
+     127.74,
      "Step 1: estimate with the whole numbers."
     ],
     [
-     131.88,
+     130.83,
      "Step 2: add or subtract the whole numbers."
     ],
     [
-     135.49,
+     134.05,
      "Step 3: add or subtract the fractions with a common denominator, and simplify."
     ],
     [
-     141.61,
+     139.45,
      "Step 4: if a fraction is improper, carry."
     ],
     [
-     144.5,
+     142.01,
      "For a hard subtraction, use improper fractions."
     ],
     [
-     148.35,
+     145.49,
      "Work out 1 and 5 eighths, plus 3 and 3 quarters."
     ],
     [
-     152.82,
+     149.41,
      "The wholes: 1 plus 3 is 4."
     ],
     [
-     155.53,
+     151.9,
      "The fractions: 5 eighths plus 6 eighths is 11 eighths."
     ],
     [
-     160.0,
+     155.8,
      "That is 1 and 3 eighths."
     ],
     [
-     162.54,
+     158.09,
      "4 plus 1 and 3 eighths is 5 and 3 eighths."
     ],
     [
-     166.87,
+     161.97,
      "Your turn."
     ],
     [
-     167.61,
+     162.61,
      "Work out 2 and 3 quarters, plus 1 and a half."
     ],
     [
-     170.93,
+     165.5,
      "Pause and work it out."
     ],
     [
-     173.96,
+     168.31,
      "The wholes make 3."
     ],
     [
-     175.36,
+     169.53,
      "3 quarters plus 2 quarters is 5 quarters, which is 1 and a quarter."
     ],
     [
-     180.56,
+     174.09,
      "3 plus 1 and a quarter is 4 and a quarter."
     ],
     [
-     184.38,
+     177.5,
      "Work out 6 and 2 fifths, minus 3 and a half."
     ],
     [
-     188.39,
+     180.93,
      "Change to improper fractions."
     ],
     [
-     190.78,
+     183.02,
      "6 and 2 fifths is 32 fifths."
     ],
     [
-     193.08,
+     185.04,
      "3 and a half is 7 halves."
     ],
     [
-     195.69,
+     187.4,
      "In tenths: 64 tenths minus 35 tenths is 29 tenths."
     ],
     [
-     200.0,
+     191.26,
      "That is 2 and 9 tenths."
     ],
     [
-     202.54,
+     193.58,
      "Lin works out 1 and 1 third, plus 2 and a quarter."
     ],
     [
-     206.23,
+     196.74,
      "Which line goes wrong first?"
     ],
     [
-     208.85,
+     199.05,
      "Line 2 is wrong."
     ],
     [
-     209.97,
+     200.04,
      "You cannot add the tops and add the bottoms."
     ],
     [
-     213.05,
+     202.76,
      "Thirds and quarters are different sizes."
     ],
     [
-     216.4,
+     205.78,
      "Use twelfths."
     ],
     [
-     217.45,
+     206.69,
      "4 twelfths plus 3 twelfths is 7 twelfths."
     ],
     [
-     220.74,
+     209.55,
      "The answer is 3 and 7 twelfths."
     ],
     [
-     223.78,
+     212.26,
      "Cooks add mixed numbers all the time."
     ],
     [
-     226.3,
+     214.44,
      "Suppose a recipe needs 1 and a half cups of milk, and you want to make it three times."
     ],
     [
-     232.7,
+     220.06,
      "1 and a half plus 1 and a half is 3."
     ],
     [
-     235.27,
+     222.38,
      "Add another 1 and a half, and you get 4 and a half cups."
     ],
     [
-     239.81,
+     226.52,
      "A measuring jug marked in halves, thirds and quarters is really a fraction number line."
     ],
     [
-     246.27,
+     232.24,
      "One last question."
     ],
     [
-     247.61,
+     233.45,
      "What is 3 minus 1 and 1 third?"
     ],
     [
-     249.84,
+     235.46,
      "Pause the video and answer."
     ],
     [
-     253.25,
+     238.67,
      "3 is 9 thirds."
     ],
     [
-     254.44,
+     239.71,
      "1 and 1 third is 4 thirds."
     ],
     [
-     256.65,
+     241.64,
      "9 thirds minus 4 thirds is 5 thirds, which is 1 and 2 thirds."
     ],
     [
-     262.4,
+     246.74,
      "To remember: add the wholes, then add the fractions with a common denominator."
     ],
     [
-     268.26,
+     251.95,
      "Change an improper fraction part to a mixed number, and carry."
     ],
     [
-     273.02,
+     256.18,
      "For subtraction, improper fractions avoid problems."
     ],
     [
-     277.26,
+     259.97,
      "Estimate with the whole numbers, and simplify your answer."
     ],
     [
-     281.76,
+     264.02,
      "Great work! Now practise lesson 7.2 on Camday."
     ]
    ],
    "times": {
-    "7.2-k1": 18.86,
-    "7.2-k2": 87.03,
-    "7.2-k3": 172.91,
-    "7.2-k4": 252.2
+    "7.2-k1": 31.29,
+    "7.2-k2": 91.45,
+    "7.2-k3": 167.26,
+    "7.2-k4": 237.62
    },
-   "up": true
+   "chapters": [
+    [
+     20.23,
+     "Baking"
+    ],
+    [
+     32.09,
+     "Just under 4"
+    ],
+    [
+     45.93,
+     "A common denominator"
+    ],
+    [
+     59.66,
+     "Adding mixed numbers"
+    ],
+    [
+     92.25,
+     "Check: 1 1/5 + 2 2/5"
+    ],
+    [
+     98.54,
+     "Subtracting mixed numbers"
+    ],
+    [
+     126.28,
+     "Adding and subtracting mixed numbers"
+    ],
+    [
+     145.24,
+     "Carrying a whole"
+    ],
+    [
+     168.06,
+     "Check: 2 3/4 + 1 1/2"
+    ],
+    [
+     177.25,
+     "Subtracting"
+    ],
+    [
+     193.33,
+     "Spot the mistake"
+    ],
+    [
+     212.01,
+     "In the kitchen"
+    ],
+    [
+     231.99,
+     "Quick check"
+    ],
+    [
+     246.49,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "7.2-k1": 20.23,
+    "7.2-k2": 59.66,
+    "7.2-k3": 145.24,
+    "7.2-k4": 212.01
+   },
+   "up": true,
+   "burned": true
   },
   "7.3": {
-   "src": "media/mv/s7/7-3.mp4",
+   "src": "media/mv/s7/7-3.mp4?v=10402532",
    "poster": "media/mv/s7/7-3_poster.jpg",
    "srt": "media/mv/s7/7-3.srt",
-   "dur": 292.96,
+   "dur": 276.08,
    "captions": [
     [
-     6.68,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.53,
+     "Lesson 7.3: Multiplying fractions."
+    ],
+    [
+     4.58,
+     "In this lesson, you will learn to multiply a fraction by a whole number and by another fraction, and find fractions of amounts."
+    ],
+    [
+     12.24,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.51,
      "3 quarters of a garden is lawn."
     ],
     [
-     8.86,
+     23.45,
      "A gardener mows 2 thirds of the lawn before it starts to rain."
     ],
     [
-     13.77,
+     27.88,
      "What fraction of the whole garden has been mown?"
     ],
     [
-     17.05,
+     30.68,
      "Pause the video and work it out."
     ],
     [
-     20.64,
+     33.95,
      "Draw the garden as a rectangle with 4 columns."
     ],
     [
-     24.06,
+     36.94,
      "3 of the columns are lawn."
     ],
     [
-     26.0,
+     38.64,
      "That is 3 quarters."
     ],
     [
-     27.96,
+     40.42,
      "Now cut it into 3 rows, and take 2 of them."
     ],
     [
-     30.99,
+     43.07,
      "The dark part has been mown."
     ],
     [
-     33.51,
+     45.34,
      "There are 12 small pieces, and 6 are dark."
     ],
     [
-     36.67,
+     48.06,
      "6 twelfths is one half."
     ],
     [
-     38.4,
+     49.55,
      "Half of the garden has been mown."
     ],
     [
-     41.43,
+     52.24,
      "Remember how to find a fraction of an amount."
     ],
     [
-     44.71,
+     55.07,
      "For 3 fifths of 40, divide by the denominator, then multiply by the numerator."
     ],
     [
-     50.95,
+     60.52,
      "40 divided by 5 is 8."
     ],
     [
-     53.18,
+     62.5,
      "8 times 3 is 24."
     ],
     [
-     55.43,
+     64.55,
      "2 thirds of 3 quarters is the same as 2 thirds times 3 quarters."
     ],
     [
-     60.91,
+     69.49,
      "To multiply fractions, multiply the numerators, and multiply the denominators."
     ],
     [
-     67.03,
+     74.89,
      "2 times 3 is 6."
     ],
     [
-     68.27,
+     75.97,
      "3 times 4 is 12."
     ],
     [
-     69.59,
+     77.11,
      "That gives 6 twelfths, which simplifies to one half."
     ],
     [
-     73.87,
+     80.84,
      "It matches the diagram."
     ],
     [
-     76.32,
+     83.04,
      "Your turn."
     ],
     [
-     77.05,
+     83.68,
      "Work out 1 third times 1 quarter."
     ],
     [
-     79.48,
+     85.78,
      "Pause the video and try it."
     ],
     [
-     82.86,
+     88.89,
      "1 times 1 is 1."
     ],
     [
-     84.24,
+     90.13,
      "3 times 4 is 12."
     ],
     [
-     85.71,
+     91.44,
      "The answer is 1 twelfth."
     ],
     [
-     88.47,
+     93.96,
      "You can make the numbers smaller before you multiply."
     ],
     [
-     92.15,
+     97.16,
      "This is called cancelling."
     ],
     [
-     93.95,
+     98.73,
      "Divide a numerator and a denominator by the same number."
     ],
     [
-     98.39,
+     102.67,
      "In 2 thirds times 3 quarters, the threes cancel."
     ],
     [
-     102.14,
+     105.95,
      "And 2 and 4 both divide by 2."
     ],
     [
-     104.41,
+     107.93,
      "That leaves 1 over 1, times 1 over 2, which is one half."
     ],
     [
-     109.34,
+     112.31,
      "A whole number can be written as a fraction over 1."
     ],
     [
-     113.42,
+     115.89,
      "So 5 times 2 thirds is 5 over 1, times 2 over 3."
     ],
     [
-     117.26,
+     119.27,
      "That is 10 thirds, or 3 and 1 third."
     ],
     [
-     120.69,
+     122.34,
      "Here is the method."
     ],
     [
-     122.06,
+     123.52,
      "Step 1: write any whole number as a fraction over 1."
     ],
     [
-     126.36,
+     127.29,
      "Step 2: cancel common factors between any numerator and any denominator."
     ],
     [
-     132.22,
+     132.46,
      "Step 3: multiply the numerators, and multiply the denominators."
     ],
     [
-     137.45,
+     137.09,
      "Step 4: simplify, and change an improper fraction to a mixed number."
     ],
     [
-     142.81,
+     141.85,
      "Work out 4 ninths times 3 eighths."
     ],
     [
-     146.07,
+     144.8,
      "Cancel 4 with 8."
     ],
     [
-     147.5,
+     146.07,
      "They become 1 and 2."
     ],
     [
-     149.84,
+     148.2,
      "Cancel 3 with 9."
     ],
     [
-     151.3,
+     149.47,
      "They become 1 and 3."
     ],
     [
-     153.68,
+     151.6,
      "1 third times 1 half is 1 sixth."
     ],
     [
-     156.81,
+     154.38,
      "Work out 6 times 5 eighths."
     ],
     [
-     159.69,
+     156.96,
      "Write 6 as 6 over 1."
     ],
     [
-     161.47,
+     158.53,
      "Cancel 6 and 8 by 2."
     ],
     [
-     163.26,
+     160.09,
      "They become 3 and 4."
     ],
     [
-     165.59,
+     162.21,
      "3 times 5 is 15."
     ],
     [
-     167.19,
+     163.61,
      "1 times 4 is 4."
     ],
     [
-     168.69,
+     164.93,
      "15 quarters is 3 and 3 quarters."
     ],
     [
-     172.45,
+     168.28,
      "Your turn."
     ],
     [
-     173.2,
+     168.94,
      "Work out 4 times 3 tenths."
     ],
     [
-     175.14,
+     170.66,
      "Pause and work it out."
     ],
     [
-     178.18,
+     173.51,
      "4 times 3 is 12, so we get 12 tenths."
     ],
     [
-     181.36,
+     176.27,
      "That simplifies to 6 fifths, which is 1 and 1 fifth."
     ],
     [
-     186.36,
+     180.71,
      "In a club, 3 fifths of the members are adults."
     ],
     [
-     189.55,
+     183.48,
      "5 sixths of the adults play tennis."
     ],
     [
-     191.97,
+     185.59,
      "What fraction of the club are adults who play tennis?"
     ],
     [
-     196.19,
+     189.33,
      "We need 5 sixths of 3 fifths."
     ],
     [
-     198.36,
+     191.24,
      "Of means multiply."
     ],
     [
-     200.25,
+     192.97,
      "The fives cancel."
     ],
     [
-     201.49,
+     194.05,
      "3 and 6 cancel to 1 and 2."
     ],
     [
-     203.39,
+     195.7,
      "The answer is one half."
     ],
     [
-     205.06,
+     197.16,
      "Half of the club are adults who play tennis."
     ],
     [
-     208.82,
+     200.5,
      "Omar works out 2 fifths times 3 quarters."
     ],
     [
-     211.9,
+     203.14,
      "Which line is wrong?"
     ],
     [
-     213.95,
+     204.98,
      "Line 1 is wrong."
     ],
     [
-     215.07,
+     205.97,
      "Omar multiplied across the wrong way."
     ],
     [
-     217.65,
+     208.24,
      "Multiply top by top, and bottom by bottom."
     ],
     [
-     221.14,
+     211.38,
      "2 times 3 is 6, and 5 times 4 is 20."
     ],
     [
-     224.3,
+     214.23,
      "6 twentieths simplifies to 3 tenths."
     ],
     [
-     228.02,
+     217.64,
      "Here is a real fraction of a fraction."
     ],
     [
-     230.69,
+     219.93,
      "About 7 tenths of the Earth's surface is covered by water."
     ],
     [
-     235.3,
+     223.97,
      "And the Pacific Ocean holds roughly half of all that water surface."
     ],
     [
-     240.4,
+     228.29,
      "One half times 7 tenths is 7 twentieths."
     ],
     [
-     243.23,
+     230.76,
      "So the Pacific Ocean alone covers about a third of the whole planet."
     ],
     [
-     248.61,
+     235.51,
      "One last question."
     ],
     [
-     249.93,
+     236.66,
      "Is 3 quarters times 4 fifths more than 3 quarters, or less?"
     ],
     [
-     254.28,
+     240.42,
      "Pause the video and choose."
     ],
     [
-     257.66,
+     243.54,
      "It is less than 3 quarters."
     ],
     [
-     259.61,
+     245.21,
      "Multiplying by a fraction smaller than 1 makes the answer smaller."
     ],
     [
-     264.36,
+     249.27,
      "In fact, the fours cancel, and the answer is 3 fifths."
     ],
     [
-     268.8,
+     253.14,
      "To remember: of means multiply."
     ],
     [
-     271.62,
+     255.58,
      "Multiply the numerators, multiply the denominators, and simplify."
     ],
     [
-     276.85,
+     260.16,
      "Cancel common factors first, to make it easier."
     ],
     [
-     280.63,
+     263.55,
      "A whole number is a fraction over 1."
     ],
     [
-     283.03,
+     265.72,
      "And multiplying by a proper fraction makes the answer smaller."
     ],
     [
-     287.72,
+     270.02,
      "Great work! Now practise lesson 7.3 on Camday."
     ]
    ],
    "times": {
-    "7.3-k1": 19.59,
-    "7.3-k2": 81.81,
-    "7.3-k3": 177.13,
-    "7.3-k4": 256.61
+    "7.3-k1": 32.9,
+    "7.3-k2": 87.84,
+    "7.3-k3": 172.46,
+    "7.3-k4": 242.49
    },
-   "up": true
+   "chapters": [
+    [
+     21.26,
+     "Mowing the lawn"
+    ],
+    [
+     33.7,
+     "A fraction of a fraction"
+    ],
+    [
+     51.99,
+     "A fraction of an amount"
+    ],
+    [
+     64.3,
+     "“Of” means multiply"
+    ],
+    [
+     88.64,
+     "Check: 1/3 × 1/4"
+    ],
+    [
+     93.71,
+     "Cancelling, and whole numbers"
+    ],
+    [
+     122.09,
+     "How do I multiply fractions?"
+    ],
+    [
+     141.6,
+     "Two proper fractions"
+    ],
+    [
+     154.13,
+     "A whole number"
+    ],
+    [
+     173.26,
+     "Check: 4 × 3/10"
+    ],
+    [
+     180.46,
+     "Tennis club"
+    ],
+    [
+     200.25,
+     "Spot the mistake"
+    ],
+    [
+     217.39,
+     "Water on Earth"
+    ],
+    [
+     235.26,
+     "Quick check"
+    ],
+    [
+     252.89,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "7.3-k1": 21.26,
+    "7.3-k2": 64.3,
+    "7.3-k3": 154.13,
+    "7.3-k4": 217.39
+   },
+   "up": true,
+   "burned": true
   },
   "7.4": {
-   "src": "media/mv/s7/7-4.mp4",
+   "src": "media/mv/s7/7-4.mp4?v=9795376",
    "poster": "media/mv/s7/7-4_poster.jpg",
    "srt": "media/mv/s7/7-4.srt",
-   "dur": 274.6,
+   "dur": 257.68,
    "captions": [
     [
-     6.34,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 7.4: Dividing fractions."
+    ],
+    [
+     4.43,
+     "In this lesson, you will learn to divide a proper fraction by a whole number."
+    ],
+    [
+     9.12,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     18.45,
      "There is 3 quarters of a pizza left."
     ],
     [
-     8.91,
+     20.7,
      "Three friends share it equally."
     ],
     [
-     11.67,
+     23.18,
      "What fraction of a whole pizza does each friend get?"
     ],
     [
-     15.14,
+     26.24,
      "Pause the video and work it out."
     ],
     [
-     18.68,
+     29.53,
      "3 quarters means 3 pieces, each a quarter of the pizza."
     ],
     [
-     22.61,
+     32.98,
      "Three friends, three pieces."
     ],
     [
-     24.61,
+     34.74,
      "They get one quarter each."
     ],
     [
-     27.02,
+     36.92,
      "Remember: 12 divided by 3 can mean share 12 into 3 equal groups."
     ],
     [
-     32.97,
+     42.28,
      "It can also mean: how many threes are in 12?"
     ],
     [
-     36.32,
+     45.13,
      "Both give 4."
     ],
     [
-     37.79,
+     46.46,
      "The second meaning helps with fractions."
     ],
     [
-     40.8,
+     49.06,
      "How many halves are in 5?"
     ],
     [
-     42.69,
+     50.69,
      "There are 10."
     ],
     [
-     44.22,
+     52.09,
      "Dividing by 3 is the same as finding one third."
     ],
     [
-     47.63,
+     55.04,
      "So dividing by 3 is the same as multiplying by 1 third."
     ],
     [
-     52.17,
+     59.04,
      "3 quarters divided by 3 is 3 quarters times 1 third."
     ],
     [
-     56.28,
+     62.63,
      "That is 3 twelfths, which simplifies to 1 quarter."
     ],
     [
-     60.77,
+     66.63,
      "Another example."
     ],
     [
-     62.04,
+     67.74,
      "2 fifths divided by 4 is 2 fifths times 1 quarter."
     ],
     [
-     66.01,
+     71.19,
      "That is 2 twentieths, or 1 tenth."
     ],
     [
-     69.18,
+     74.02,
      "Your turn."
     ],
     [
-     69.91,
+     74.66,
      "Work out 8 ninths divided by 4."
     ],
     [
-     72.17,
+     76.65,
      "Pause the video and try it."
     ],
     [
-     75.54,
+     79.79,
      "8 ninths shared into 4 equal parts is 2 ninths each."
     ],
     [
-     79.74,
+     83.43,
      "Or: 8 ninths times 1 quarter is 8 over 36, which simplifies to 2 ninths."
     ],
     [
-     86.1,
+     89.02,
      "3 quarters divided by 1 eighth asks: how many eighths are in 3 quarters?"
     ],
     [
-     92.03,
+     94.34,
      "3 quarters is the same as 6 eighths."
     ],
     [
-     94.92,
+     96.81,
      "So there are 6."
     ],
     [
-     96.67,
+     98.38,
      "Here is the method."
     ],
     [
-     98.01,
+     99.55,
      "Turn the second fraction upside down, and multiply."
     ],
     [
-     101.59,
+     102.67,
      "The upside-down fraction is called the reciprocal."
     ],
     [
-     105.65,
+     106.28,
      "3 quarters times 8 over 1 is 24 quarters, which is 6."
     ],
     [
-     110.1,
+     110.15,
      "The same answer."
     ],
     [
-     112.0,
+     111.87,
      "Here is the method."
     ],
     [
-     113.38,
+     113.04,
      "Step 1: write a whole number as a fraction over 1."
     ],
     [
-     117.57,
+     116.67,
      "Step 2: keep the first fraction."
     ],
     [
-     119.89,
+     118.72,
      "Change divide to multiply."
     ],
     [
-     121.78,
+     120.38,
      "Flip the second fraction."
     ],
     [
-     124.14,
+     122.52,
      "Step 3: cancel, and multiply."
     ],
     [
-     126.93,
+     124.96,
      "Step 4: check that the size of your answer makes sense."
     ],
     [
-     131.31,
+     128.99,
      "Work out 2 thirds divided by 4 ninths."
     ],
     [
-     134.8,
+     132.09,
      "Keep the first, change to times, flip the second."
     ],
     [
-     138.37,
+     135.28,
      "2 thirds times 9 quarters."
     ],
     [
-     140.82,
+     137.51,
      "Cancel 2 with 4, to get 1 and 2."
     ],
     [
-     143.56,
+     139.95,
      "Cancel 3 with 9, to get 1 and 3."
     ],
     [
-     146.86,
+     142.94,
      "That gives 3 halves, which is 1 and a half."
     ],
     [
-     150.0,
+     146.27,
      "Your turn."
     ],
     [
-     150.7,
+     146.9,
      "How many sixths are in 2 thirds?"
     ],
     [
-     152.94,
+     148.91,
      "Pause and work it out."
     ],
     [
-     155.88,
+     151.69,
      "2 thirds divided by 1 sixth is 2 thirds times 6."
     ],
     [
-     159.83,
+     155.12,
      "That is 12 thirds, which is 4."
     ],
     [
-     162.3,
+     157.26,
      "There are 4 sixths in 2 thirds."
     ],
     [
-     165.4,
+     160.02,
      "A bottle holds 5 sixths of a litre."
     ],
     [
-     167.84,
+     162.16,
      "How many doses of 1 twelfth of a litre can be poured from it?"
     ],
     [
-     172.65,
+     166.44,
      "5 sixths times 12 over 1 is 60 sixths."
     ],
     [
-     177.0,
+     170.25,
      "60 divided by 6 is 10."
     ],
     [
-     179.1,
+     172.15,
      "You can pour 10 doses."
     ],
     [
-     181.74,
+     174.59,
      "A ribbon is 3 fifths of a metre long."
     ],
     [
-     184.34,
+     176.85,
      "It is cut into 4 equal pieces."
     ],
     [
-     186.45,
+     178.68,
      "How long is each piece?"
     ],
     [
-     188.61,
+     180.63,
      "Dividing by 4 is multiplying by 1 quarter."
     ],
     [
-     191.9,
+     183.46,
      "3 fifths times 1 quarter is 3 twentieths of a metre."
     ],
     [
-     196.52,
+     187.52,
      "3 twentieths of a metre is 15 centimetres."
     ],
     [
-     200.57,
+     190.95,
      "Jay works out 2 fifths divided by 3 quarters."
     ],
     [
-     203.93,
+     193.9,
      "Which line is wrong?"
     ],
     [
-     205.97,
+     195.76,
      "Line 1 is wrong."
     ],
     [
-     207.05,
+     196.71,
      "Jay flipped the first fraction."
     ],
     [
-     209.13,
+     198.57,
      "Keep the first fraction, and flip only the second."
     ],
     [
-     213.05,
+     202.1,
      "2 fifths times 4 thirds is 8 fifteenths."
     ],
     [
-     216.85,
+     205.59,
      "Musicians divide fractions without even noticing."
     ],
     [
-     220.58,
+     208.75,
      "A waltz is written in 3 4 time."
     ],
     [
-     222.94,
+     210.75,
      "Each bar lasts 3 quarter notes."
     ],
     [
-     225.86,
+     213.3,
      "How many eighth notes fit in one bar?"
     ],
     [
-     228.52,
+     215.64,
      "That is 3 quarters divided by 1 eighth."
     ],
     [
-     231.87,
+     218.66,
      "3 quarters times 8 is 6."
     ],
     [
-     233.72,
+     220.28,
      "So 6 eighth notes fit in every bar of a waltz."
     ],
     [
-     237.81,
+     223.92,
      "One last question."
     ],
     [
-     239.14,
+     225.05,
      "What is 1 half divided by 1 quarter?"
     ],
     [
-     241.8,
+     227.33,
      "Pause the video and answer."
     ],
     [
-     245.2,
+     230.43,
      "How many quarters are in a half?"
     ],
     [
-     247.68,
+     232.61,
      "2."
     ],
     [
-     247.84,
+     232.75,
      "Or: 1 half times 4 is 4 halves, which is 2."
     ],
     [
-     251.73,
+     236.23,
      "To remember: dividing by a whole number n is multiplying by 1 over n."
     ],
     [
-     257.11,
+     240.99,
      "To divide by a fraction, multiply by its reciprocal."
     ],
     [
-     261.3,
+     244.62,
      "Keep the first fraction, and flip only the second."
     ],
     [
-     265.29,
+     248.06,
      "Dividing by a proper fraction gives a bigger answer."
     ],
     [
-     269.37,
+     251.71,
      "Great work! Now practise lesson 7.4 on Camday."
     ]
    ],
    "times": {
-    "7.4-k1": 17.63,
-    "7.4-k2": 74.49,
-    "7.4-k3": 154.83,
-    "7.4-k4": 244.15
+    "7.4-k1": 28.48,
+    "7.4-k2": 78.74,
+    "7.4-k3": 150.64,
+    "7.4-k4": 229.38
    },
-   "up": true
+   "chapters": [
+    [
+     18.2,
+     "Sharing leftover pizza"
+    ],
+    [
+     29.28,
+     "One quarter each"
+    ],
+    [
+     36.67,
+     "Two meanings of division"
+    ],
+    [
+     51.84,
+     "A fraction ÷ a whole number"
+    ],
+    [
+     79.54,
+     "Check: 8/9 ÷ 4"
+    ],
+    [
+     88.77,
+     "A fraction ÷ a fraction"
+    ],
+    [
+     111.62,
+     "How do I divide fractions?"
+    ],
+    [
+     128.74,
+     "Fraction ÷ fraction"
+    ],
+    [
+     151.44,
+     "Check: how many sixths in 2/3"
+    ],
+    [
+     159.77,
+     "How many doses?"
+    ],
+    [
+     174.34,
+     "Cutting a ribbon"
+    ],
+    [
+     190.7,
+     "Spot the mistake"
+    ],
+    [
+     205.34,
+     "Fractions in music"
+    ],
+    [
+     223.67,
+     "Quick check"
+    ],
+    [
+     235.98,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "7.4-k1": 18.2,
+    "7.4-k2": 51.84,
+    "7.4-k3": 128.74,
+    "7.4-k4": 205.34
+   },
+   "up": true,
+   "burned": true
   },
   "8.3": {
    "src": "media/mv/s7/8-3.mp4",
@@ -15535,407 +15887,500 @@
    "up": true
   },
   "7.5": {
-   "src": "media/mv/s7/7-5.mp4",
+   "src": "media/mv/s7/7-5.mp4?v=10572280",
    "poster": "media/mv/s7/7-5_poster.jpg",
    "srt": "media/mv/s7/7-5.srt",
-   "dur": 299.2,
+   "dur": 280.56,
    "captions": [
     [
-     7.63,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 7.5: Making fraction calculations easier."
+    ],
+    [
+     5.48,
+     "In this lesson, you will learn to use the laws of arithmetic and simplifying to make fraction calculations easier."
+    ],
+    [
+     12.43,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.78,
      "A games console costs 480 dollars."
     ],
     [
-     10.22,
+     24.01,
      "In a sale, it is 5 sixths of the usual price."
     ],
     [
-     14.19,
+     27.52,
      "What is the sale price?"
     ],
     [
-     15.71,
+     28.87,
      "Try to find a quick way."
     ],
     [
-     17.3,
+     30.29,
      "Pause the video and work it out."
     ],
     [
-     20.82,
+     33.57,
      "5 sixths is the whole price, minus 1 sixth."
     ],
     [
-     24.48,
+     36.7,
      "And 1 sixth of 480 is easy: it is 80."
     ],
     [
-     28.18,
+     39.94,
      "480 minus 80 is 400."
     ],
     [
-     30.41,
+     41.85,
      "The sale price is 400 dollars."
     ],
     [
-     34.31,
+     45.26,
      "Remember factors."
     ],
     [
-     35.91,
+     46.64,
      "The factors of 12 are 1, 2, 3, 4, 6 and 12."
     ],
     [
-     40.5,
+     50.68,
      "A number can be split into factors in different ways."
     ],
     [
-     44.68,
+     54.32,
      "24 is 4 times 6, and also 3 times 8."
     ],
     [
-     48.08,
+     57.34,
      "When a fraction is close to 1, find the small missing part, and subtract it from the whole."
     ],
     [
-     54.93,
+     62.95,
      "9 tenths of 350."
     ],
     [
-     56.67,
+     64.47,
      "1 tenth is 35."
     ],
     [
-     58.2,
+     65.8,
      "So 9 tenths is 350 minus 35, which is 315."
     ],
     [
-     63.33,
+     70.33,
      "3 quarters of 96."
     ],
     [
-     65.04,
+     71.81,
      "1 quarter is 24."
     ],
     [
-     66.65,
+     73.2,
      "So 3 quarters is 96 minus 24, which is 72."
     ],
     [
-     71.41,
+     77.4,
      "Your turn."
     ],
     [
-     72.2,
+     78.1,
      "Work out 4 fifths of 650."
     ],
     [
-     74.15,
+     79.86,
      "Pause the video and try it."
     ],
     [
-     77.66,
+     83.16,
      "1 fifth of 650 is 130."
     ],
     [
-     79.99,
+     85.21,
      "Take that away from 650."
     ],
     [
-     82.54,
+     87.45,
      "The answer is 520."
     ],
     [
-     85.01,
+     89.67,
      "Here are three more ideas."
     ],
     [
-     87.25,
+     91.61,
      "First: use factors."
     ],
     [
-     88.89,
+     93.02,
      "1 twelfth is 1 third of 1 quarter."
     ],
     [
-     91.82,
+     95.55,
      "So 1 twelfth of 600 is 1 third of 150, which is 50."
     ],
     [
-     96.76,
+     99.9,
      "Second: cancel before you multiply."
     ],
     [
-     99.92,
+     102.62,
      "In 15 over 28, times 14 over 45: 14 and 28 share a factor of 14, and 15 and 45 share a factor of 15."
     ],
     [
-     108.94,
+     110.41,
      "That leaves 1 half times 1 third, which is 1 sixth."
     ],
     [
-     114.08,
+     114.93,
      "Third: re-order."
     ],
     [
-     115.48,
+     116.14,
      "In 3 sevenths times 5 times 14, do 3 sevenths of 14 first."
     ],
     [
-     120.55,
+     120.52,
      "That is 6."
     ],
     [
-     121.43,
+     121.28,
      "Then 6 times 5 is 30."
     ],
     [
-     123.82,
+     123.41,
      "Here is the method."
     ],
     [
-     125.18,
+     124.58,
      "Step 1: look at the fraction."
     ],
     [
-     127.26,
+     126.37,
      "Is it close to 1?"
     ],
     [
-     128.47,
+     127.42,
      "Then use whole minus the small part."
     ],
     [
-     131.6,
+     130.19,
      "Step 2: look for common factors, and cancel before you multiply."
     ],
     [
-     136.64,
+     134.69,
      "Step 3: split a denominator into factors, or re-order the multiplication."
     ],
     [
-     142.49,
+     139.83,
      "Step 4: follow the order of operations."
     ],
     [
-     145.3,
+     142.28,
      "Multiply and divide before you add and subtract."
     ],
     [
-     149.3,
+     145.84,
      "Work out 11 twelfths of 840."
     ],
     [
-     152.75,
+     148.93,
      "1 twelfth of 840 is 70."
     ],
     [
-     155.83,
+     151.73,
      "840 minus 70 is 770."
     ],
     [
-     159.07,
+     154.85,
      "Work out 1 fifteenth of 2,400."
     ],
     [
-     162.41,
+     158.01,
      "15 is 3 times 5."
     ],
     [
-     163.76,
+     159.17,
      "So find 1 fifth first, then 1 third of that."
     ],
     [
-     168.01,
+     162.93,
      "1 fifth of 2,400 is 480."
     ],
     [
-     171.1,
+     165.58,
      "1 third of 480 is 160."
     ],
     [
-     174.49,
+     168.57,
      "Your turn."
     ],
     [
-     175.33,
+     169.3,
      "Work out 1 twentieth of 1,800."
     ],
     [
-     177.85,
+     171.5,
      "Pause and work it out."
     ],
     [
-     181.1,
+     174.51,
      "20 is 10 times 2."
     ],
     [
-     183.21,
+     176.35,
      "1 tenth of 1,800 is 180."
     ],
     [
-     186.18,
+     178.96,
      "Half of 180 is 90."
     ],
     [
-     188.95,
+     181.46,
      "Work out 18 over 25, times 35 over 36."
     ],
     [
-     193.55,
+     185.63,
      "Cancel 18 and 36."
     ],
     [
-     195.27,
+     187.07,
      "They become 1 and 2."
     ],
     [
-     197.84,
+     189.31,
      "Cancel 35 and 25."
     ],
     [
-     199.54,
+     190.81,
      "They become 7 and 5."
     ],
     [
-     202.09,
+     193.12,
      "1 fifth times 7 halves is 7 tenths."
     ],
     [
-     205.63,
+     196.23,
      "Work out 2 thirds, plus 1 third times 3 quarters."
     ],
     [
-     209.93,
+     200.18,
      "Multiply first."
     ],
     [
-     211.14,
+     201.24,
      "1 third times 3 quarters is 1 quarter."
     ],
     [
-     214.76,
+     204.47,
      "Then add."
     ],
     [
-     215.48,
+     205.11,
      "2 thirds plus 1 quarter is 8 twelfths plus 3 twelfths, which is 11 twelfths."
     ],
     [
-     222.07,
+     211.04,
      "Ana works out 1 half, plus 1 half times 1 half."
     ],
     [
-     225.6,
+     214.15,
      "Which line is wrong?"
     ],
     [
-     227.64,
+     216.02,
      "Line 1 is wrong."
     ],
     [
-     228.78,
+     217.03,
      "Ana added first."
     ],
     [
-     229.91,
+     218.04,
      "You must multiply before you add."
     ],
     [
-     232.79,
+     220.66,
      "1 half times 1 half is 1 quarter."
     ],
     [
-     235.48,
+     222.99,
      "Then 1 half plus 1 quarter is 3 quarters."
     ],
     [
-     239.36,
+     226.43,
      "You can use these tricks in any shop."
     ],
     [
-     242.02,
+     228.78,
      "A sign says 10 percent off."
     ],
     [
-     243.96,
+     230.5,
      "That means you pay 9 tenths of the price."
     ],
     [
-     247.46,
+     233.65,
      "A pair of trainers costs 70 dollars."
     ],
     [
-     250.37,
+     236.21,
      "1 tenth is 7 dollars."
     ],
     [
-     252.62,
+     238.26,
      "70 minus 7 is 63."
     ],
     [
-     254.17,
+     239.61,
      "You pay 63 dollars."
     ],
     [
-     255.91,
+     241.11,
      "No written calculation needed."
     ],
     [
-     259.2,
+     244.03,
      "One last question."
     ],
     [
-     260.53,
+     245.2,
      "Work out 1 third, plus 2 thirds times 1 half."
     ],
     [
-     263.87,
+     248.1,
      "Pause the video and answer."
     ],
     [
-     267.27,
+     251.24,
      "Multiply first."
     ],
     [
-     268.48,
+     252.3,
      "2 thirds times 1 half is 1 third."
     ],
     [
-     271.15,
+     254.62,
      "Then 1 third plus 1 third is 2 thirds."
     ],
     [
-     274.77,
+     257.85,
      "To remember: for a fraction close to 1, use the whole minus the small part."
     ],
     [
-     280.5,
+     262.84,
      "Split denominators into factors."
     ],
     [
-     282.99,
+     264.98,
      "1 twelfth is 1 third of 1 quarter."
     ],
     [
-     286.19,
+     267.8,
      "Cancel before multiplying, and re-order when it helps."
     ],
     [
-     290.52,
+     271.63,
      "And always follow the order of operations."
     ],
     [
-     293.98,
+     274.62,
      "Great work! Now practise lesson 7.5 on Camday."
     ]
    ],
    "times": {
-    "7.5-k1": 19.77,
-    "7.5-k2": 76.61,
-    "7.5-k3": 180.05,
-    "7.5-k4": 266.22
+    "7.5-k1": 32.52,
+    "7.5-k2": 82.11,
+    "7.5-k3": 173.46,
+    "7.5-k4": 250.19
    },
-   "up": true
+   "chapters": [
+    [
+     21.53,
+     "Sale price"
+    ],
+    [
+     33.32,
+     "Take off one sixth"
+    ],
+    [
+     45.01,
+     "Factors"
+    ],
+    [
+     57.09,
+     "Subtract the small part"
+    ],
+    [
+     82.91,
+     "Check: 4/5 of 650"
+    ],
+    [
+     89.42,
+     "Factors, cancelling, re-ordering"
+    ],
+    [
+     123.16,
+     "Making a fraction calculation easier"
+    ],
+    [
+     145.59,
+     "Whole minus a part"
+    ],
+    [
+     154.6,
+     "Splitting a denominator"
+    ],
+    [
+     174.26,
+     "Check: 1/20 of 1800"
+    ],
+    [
+     181.22,
+     "Cancelling"
+    ],
+    [
+     195.98,
+     "Order of operations"
+    ],
+    [
+     210.79,
+     "Spot the mistake"
+    ],
+    [
+     226.18,
+     "Ten per cent off"
+    ],
+    [
+     243.78,
+     "Quick check"
+    ],
+    [
+     257.6,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "7.5-k1": 21.53,
+    "7.5-k2": 57.09,
+    "7.5-k3": 154.6,
+    "7.5-k4": 226.18
+   },
+   "up": true,
+   "burned": true
   },
   "11.1": {
    "src": "media/mv/s7/11-1.mp4",
