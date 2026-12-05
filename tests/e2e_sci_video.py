@@ -32,7 +32,10 @@ def answer(pg, box, q, right):
     elif t == 'match':
         pairs = q['pairs'] if right else [{'l': p['l'], 'r': q['pairs'][(i + 1) % len(q['pairs'])]['r']} for i, p in enumerate(q['pairs'])]
         for p in pairs:   # tap the left item, then its partner
-            pg.click(f'{box} .mleft:text-is("{p["l"]}")'); pg.click(f'{box} .mchip:text-is("{p["r"]}")')
+            pg.click(f'{box} .mleft:text-is("{p["l"]}")')
+            # arrows (→) are drawn as icons, so compare the chip text without them
+            n = lambda x: ' '.join(x.replace('→', ' ').split())
+            next(c for c in pg.query_selector_all(f'{box} .mchip') if n(c.inner_text()) == n(p['r'])).click()
     elif t == 'explain':
         pg.fill(f'{box} textarea', q['model'] if right else 'I am not sure about this one at all.')
     pg.click(f'{box} button:has-text("Check")')

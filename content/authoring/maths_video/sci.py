@@ -586,3 +586,65 @@ def slide(art, alloy=False, **k):
     """push the top rows: in a pure metal they slide one atom along; in an alloy the bigger atoms jam them"""
     f = [{"transform": "translateX(0px)"}, {"transform": "translateX(4px)"}, {"transform": "translateX(9px)"}, {"transform": "translateX(6px)"}] if alloy else [{"transform": "translateX(0px)"}, {"transform": "translateX(40px)"}]
     return [SHOW(art, "push", **k), PA(art, "top", f, 1.6, fill="forwards", ease="ease-in-out", nopoint=True, **{**k, "at": k.get("at", 0) + 0.4} if "at" in k else k)]
+
+
+# ---------------------------------------------------------------- pressure: soft ground, water jets, diffusion
+def soft_ground(narrow="600 N", wide="600 N", nl="small area", wl="large area"):
+    """two loads of the same weight on soft ground (900 × 330): a narrow one (part `n`) and a wide one (part `w`); sink them with sinkin()"""
+    o = [f'<rect x="20" y="230" width="860" height="90" rx="10" fill="#C9A36A"/>',
+         f'<g data-p="n"><rect x="215" y="100" width="40" height="130" rx="4" fill="{RED}" {SW}/>{label(235, 85, narrow, size=26)}</g>',
+         f'<g data-p="w"><rect x="560" y="170" width="240" height="60" rx="6" fill="{BLUE}" {SW}/>{label(680, 155, wide, size=26)}</g>',
+         f'<rect x="20" y="230" width="860" height="90" rx="10" fill="#C9A36A" opacity=".55"/>',   # the ground in front hides what has sunk
+         label(235, 300, nl, size=24, fill="#fff"), label(680, 300, wl, size=24, fill="#fff")]
+    return svg(900, 330, "".join(o))
+
+
+def sinkin(art, p, depth, dur=1.5, **k):
+    return PA(art, p, [{"transform": "translateY(0px)"}, {"transform": f"translateY({depth}px)"}], dur, fill="forwards", ease="ease-out", **k)
+
+
+def jets():
+    """a tall bottle of water with three holes (600 × 420); water spurts along paths j0 (top) … j2 (bottom), further from lower holes"""
+    o = [f'<rect x="80" y="40" width="140" height="340" rx="18" fill="#DDEFFB" {SW}/><rect x="86" y="80" width="128" height="294" fill="#9ED3F2"/>']
+    for i, (y, reach) in enumerate(((150, 120), (240, 230), (330, 360))):
+        o.append(f'<circle cx="220" cy="{y}" r="7" fill="{INK}"/>')
+        o.append(f'<path data-p="j{i}" d="M224 {y} Q{224 + reach * 0.55} {y - 6} {224 + reach} 400" fill="none"/>')
+        o.append(f'<path data-p="s{i}" style="opacity:0" d="M224 {y} Q{224 + reach * 0.55} {y - 6} {224 + reach} 400" fill="none" stroke="#3E9BE0" stroke-width="7" stroke-linecap="round"/>')
+    o.append(f'<line x1="20" y1="402" x2="600" y2="402" stroke="{INK}" stroke-width="4"/>')
+    return svg(600, 420, "".join(o))
+
+
+def spurt(art, **k):
+    from maths_video.prim import FLOW
+    return [SHOW(art, f"s{i}", **k) for i in range(3)] + [FLOW(art, f"j{i}", n=4, color="#3E9BE0", lap=1.2, r=6, rep="end", nopoint=True, **k) for i in range(3)]
+
+
+def two_beakers(left="cold water", right="hot water", n=24):
+    """two beakers with a drop of dye in the middle (900 × 360): dye dots dL0…, dR0… start at the centre; spread them with spread()"""
+    o = [f'<path d="M40 40 L40 300 Q40 320 60 320 L380 320 Q400 320 400 300 L400 40" fill="#EAF4FD" {SW}/><path d="M500 40 L500 300 Q500 320 520 320 L840 320 Q860 320 860 300 L860 40" fill="#EAF4FD" {SW}/>']
+    for side, cx in (("L", 220), ("R", 680)):
+        for i in range(n):
+            o.append(f'<circle data-p="d{side}{i}" cx="{cx + (i % 5 - 2) * 6}" cy="{180 + (i // 5 - 2) * 6}" r="8" fill="#B23A8E"/>')
+    o += [label(220, 350, left, size=26), label(680, 350, right, size=26)]
+    return svg(900, 360, "".join(o))
+
+
+def spread(art, side, frac=1.0, dur=6.0, n=24, seed=4, **k):
+    """dye dots move out at random; frac = how far they get (1 = the whole beaker)"""
+    import random
+    rnd = random.Random(seed); out = []
+    for i in range(n):
+        dx, dy = rnd.uniform(-150, 150) * frac, rnd.uniform(-120, 120) * frac
+        out.append(PA(art, f"d{side}{i}", [{"transform": "translate(0px,0px)"}, {"transform": f"translate({dx:.0f}px,{dy:.0f}px)"}], dur, fill="forwards", ease="ease-out", nopoint=True, **k))
+    return out
+
+
+def ring_tube():
+    """a long glass tube (1000 × 220): ammonia wool on the left, hydrogen chloride wool on the right; gas dots travel on paths gA (left, fast)
+    and gH (right, slow); the white ring (part `ring`, hidden) forms 60 % of the way along, nearer the right"""
+    o = [f'<rect x="60" y="70" width="880" height="70" rx="35" fill="#F3F8FD" {SW}/>',
+         f'<rect x="70" y="80" width="60" height="50" rx="20" fill="#fff" stroke="{BLUE}" stroke-width="4"/><rect x="870" y="80" width="60" height="50" rx="20" fill="#fff" stroke="{GREEN}" stroke-width="4"/>',
+         label(100, 50, "ammonia", size=26, fill=BLUE), label(900, 50, "hydrogen chloride", size=26, fill=GREEN),
+         f'<path data-p="gA" d="M135 105 L640 105" fill="none"/><path data-p="gH" d="M865 105 L650 105" fill="none"/>',
+         f'<g data-p="ring" style="opacity:0"><rect x="630" y="72" width="30" height="66" rx="8" fill="#fff" stroke="{INK}" stroke-width="3"/>{label(645, 190, "white ring", size=26)}</g>']
+    return svg(1000, 220, "".join(o))
