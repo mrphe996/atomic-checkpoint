@@ -124,7 +124,7 @@ def timeline(stage, unit, sec):
     def put(i, gap):
         nonlocal t
         pieces.append((t, clips[i])); start = t; t += dur[i] + gap; return start
-    put(0, 0.2); caps = split_caption(paragraphs(stage, unit, sec)[0], 0.6, dur[0]) if LV(stage) <= 6 or ESL(stage) else []; intro_end = max(4.2, t + 0.3); t = intro_end + 0.3
+    put(0, 0.2); caps = split_caption(paragraphs(stage, unit, sec)[0], 0.6, dur[0]); intro_end = max(4.2 if LV(stage) <= 6 else 7.5, t + 0.3); t = intro_end + 0.3   # 7–9: time to read the chapter list
     k, stops, out = 1, {}, []
     for sc in scenes:
         steps = []
@@ -148,11 +148,11 @@ def timeline(stage, unit, sec):
                 if a.get("a") == "therm":
                     t0 = st["start"] + a.get("at", 0.15)
                     a["seq"] = [[round(sc["steps"][j]["start"] + 0.2 - t0, 3) if j else 0, v] for j, v in a["seq"]]
-    outro_start = t; put(k, 0.4); total = round(t + 1.2, 2)
+    outro_start = t; put(k, 0.4); total = round(t + (1.2 if LV(stage) <= 6 else 2.5), 2)
     caps.append([round(outro_start, 2), paragraphs(stage, unit, sec)[-1]])
     spec = dict(stageLabel=f"Stage {LV(stage)} {'Mathematics' if SUBJ(stage) == 'Maths' else SUBJ(stage)}", lessonId=sec, lessonTitle=s["title"], introEnd=intro_end, outroStart=outro_start - 0.3,
                 total=total, scenes=out, guide=CKEY(stage) if LV(stage) <= 6 else None, pointer=LV(stage) <= 6, talk=[[round(t0, 3), loudness(c)] for t0, c in pieces] if LV(stage) <= 6 else [],
-                hello="You are a shining star! ⭐" if LV(stage) <= 6 else None, caps=caps if LV(stage) <= 6 or ESL(stage) else [], bye="Well done, shining star!" if LV(stage) <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
+                hello="You are a shining star! ⭐" if LV(stage) <= 6 else None, caps=caps, toc=[sc["title"] for sc in out] if LV(stage) > 6 else None, bye="Well done, shining star!" if LV(stage) <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
     return spec, pieces, caps, stops, s
 
 
@@ -349,7 +349,7 @@ def cmd_render(stage, unit, sec, preview=None):
         fcntl.flock(lk, fcntl.LOCK_EX); idx = json.load(open(idx_p)) if os.path.exists(idx_p) else {}
         idx.setdefault(TAG(stage) if stage > 100 else str(stage), {})[sec] = {"src": f"media/mv/{TAG(stage)}/{base}.mp4?v={os.path.getsize(mp4)}",   # a new render gets a new address, so no browser keeps playing a cached old one
                                              "poster": f"media/mv/{TAG(stage)}/{base}_poster.jpg", "srt": f"media/mv/{TAG(stage)}/{base}.srt",
-                                             "dur": round(real, 2), "captions": caps, "times": stops, "chapters": [[round(sc["start"], 2), sc["title"]] for sc in spec["scenes"]], "rev": review(spec), "up": False, **({"burned": True} if LV(stage) <= 6 else {})}   # set "up": true once the mp4 is in the video storage
+                                             "dur": round(real, 2), "captions": caps, "times": stops, "chapters": [[round(sc["start"], 2), sc["title"]] for sc in spec["scenes"]], "rev": review(spec), "up": False, "burned": True}   # set "up": true once the mp4 is in the video storage
         json.dump(idx, open(idx_p, "w"), ensure_ascii=False, indent=1)
     print(f"{mp4}: {real:.1f}s, {len(caps)} captions, pauses {stops}")
 

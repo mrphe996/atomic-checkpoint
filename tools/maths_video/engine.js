@@ -28,6 +28,10 @@
     if (spec.hello) { const hi = div('ihello', spec.hello); box.append(hi); appear(hi, 0.4, 0.6, 'scale(.7)'); }
     const st = div('istage', spec.stageLabel); box.append(st); appear(st, 1.2);
     const tt = div('ititle', `Lesson ${spec.lessonId}<br>${spec.lessonTitle}`); box.append(tt); appear(tt, 1.5, 0.7);
+    if (spec.toc) {   // 7–9: the chapters of this video, one by one
+      const l = div('itoc'); box.append(l);
+      spec.toc.forEach((c, i) => { const r = div('', `<b>${i + 1}</b>${c}`); l.append(r); appear(r, 2.3 + i * 0.35 * 6 / spec.toc.length, 0.4); });
+    }
     hide(box, spec.introEnd - 0.4, 0.4);
   }
 
@@ -378,12 +382,16 @@
     const box = div('intro'); stage.append(box); anim(box, [{ opacity: 0 }, { opacity: 1 }], spec.outroStart, 0.5);
     const logo = div('ilogo', `<img src="${spec.logo}">`); box.append(logo); appear(logo, spec.outroStart + 0.2, 0.6, 'scale(.8)');
     const t = div('ititle', (spec.bye || 'Great work!') + '<br><span style="font-size:30px;font-weight:500">Now practise Lesson ' + spec.lessonId + ' on Camday.</span>'); box.append(t); appear(t, spec.outroStart + 0.6, 0.6);
+    if (spec.toc) {   // 7–9: tick off what the video covered
+      const l = div('itoc'); box.append(l);
+      spec.toc.forEach((c, i) => { const r = div('', `<b>✓</b>${c}`); l.append(r); appear(r, spec.outroStart + 1.1 + i * 0.15, 0.3); });
+    }
   }
 
   function captions(spec) {
     // primary videos carry their subtitles in the picture: one line at a time, beside the guide
     spec.caps.forEach((c, i) => {
-      const n = div('capbar', c[1]); stage.append(n);
+      const n = div('capbar', c[1]); if (!spec.guide) n.style.right = '24px'; stage.append(n);
       anim(n, [{ opacity: 0 }, { opacity: 1 }], c[0], 0.15);
       hide(n, (spec.caps[i + 1] || [spec.total])[0] - 0.05, 0.1);
     });

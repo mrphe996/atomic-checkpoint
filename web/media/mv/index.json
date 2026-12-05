@@ -355880,291 +355880,653 @@
    "up": false
   },
   "10.4": {
-   "src": "media/mv/sc8/10-4.mp4?v=6712332",
+   "src": "media/mv/sc8/10-4.mp4?v=8997102",
    "poster": "media/mv/sc8/10-4_poster.jpg",
    "srt": "media/mv/sc8/10-4.srt",
-   "dur": 200.8,
+   "dur": 191.2,
    "captions": [
     [
-     7.18,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.86,
+     "Stage 8 Science."
+    ],
+    [
+     2.98,
+     "Lesson 10.4: Dispersion of white light."
+    ],
+    [
+     7.8,
      "Sunlight shines through a glass of water on a windowsill and makes a little rainbow on the wall."
     ],
     [
-     13.76,
+     13.01,
      "But the sunlight looked white."
     ],
     [
-     16.37,
+     15.19,
      "Where do the colours come from?"
     ],
     [
-     18.42,
+     16.98,
      "By the end of this lesson, you will know, and explain real rainbows in the sky."
     ],
     [
-     25.21,
+     23.09,
      "A prism is a triangular block of glass."
     ],
     [
-     27.84,
+     25.39,
      "A narrow beam of white light shines into one side."
     ],
     [
-     31.76,
+     28.89,
      "Predict."
     ],
     [
-     32.31,
+     29.37,
      "What comes out of the other side?"
     ],
     [
-     34.6,
+     31.35,
      "Pause the video and choose."
     ],
     [
-     37.88,
+     34.36,
      "Watch."
     ],
     [
-     38.28,
+     34.72,
      "A band of colours spreads out: a spectrum."
     ],
     [
-     41.13,
+     37.22,
      "White light is not one colour."
     ],
     [
-     43.17,
+     39.0,
      "It is a mixture of all the colours, and the prism separates them."
     ],
     [
-     47.58,
+     42.86,
      "This is dispersion."
     ],
     [
-     49.42,
+     44.54,
      "The colours always come in the same order: red, orange, yellow, green, blue, indigo, violet."
     ],
     [
-     55.6,
+     49.88,
      "One way to remember it: Richard Of York Gave Battle In Vain."
     ],
     [
-     60.19,
+     53.92,
      "Each colour travels at a slightly different speed in glass, so each is refracted by a different amount."
     ],
     [
-     67.31,
-     "Violet bends most."
+     59.98,
+     "The slower a colour travels in glass, the more it bends."
     ],
     [
-     68.56,
+     63.28,
+     "Violet is slowest, so it bends most."
+    ],
+    [
+     65.4,
      "Red bends least."
     ],
     [
-     70.21,
+     66.89,
      "Your turn."
     ],
     [
-     70.91,
-     "Which colour bends most?"
+     67.49,
+     "Blue light travels more slowly in glass than red light."
     ],
     [
-     72.57,
+     70.79,
+     "Which one bends more?"
+    ],
+    [
+     72.05,
      "Pause the video and type the answer."
     ],
     [
-     76.47,
+     75.62,
      "A rainbow is dispersion by millions of raindrops."
     ],
     [
-     79.85,
+     78.53,
      "Sunlight enters a drop and is refracted."
     ],
     [
-     82.6,
+     80.9,
      "It reflects off the back of the drop."
     ],
     [
-     85.15,
+     83.1,
      "Then it is refracted again as it leaves, and the colours spread apart."
     ],
     [
-     90.52,
+     87.8,
      "So you see a rainbow only when the Sun is behind you and the rain is in front of you."
     ],
     [
-     96.57,
+     93.24,
      "Your turn."
     ],
     [
-     97.27,
+     93.84,
      "Match each step inside a raindrop to what happens."
     ],
     [
-     100.76,
+     96.83,
      "Pause the video and match them."
     ],
     [
-     104.32,
+     100.09,
      "It is late afternoon."
     ],
     [
-     105.69,
+     101.29,
      "The Sun is low in the west, and a shower of rain is falling in the east."
     ],
     [
-     110.92,
+     105.94,
      "Predict."
     ],
     [
-     111.47,
+     106.43,
      "Which way should you look to see a rainbow?"
     ],
     [
-     114.45,
+     109.04,
      "Pause the video and choose."
     ],
     [
-     117.72,
+     112.08,
      "Look east, towards the rain, with the Sun behind you."
     ],
     [
-     121.32,
+     115.17,
      "Sunlight from behind you is dispersed by the raindrops in front of you, and sent back towards your eyes."
     ],
     [
-     128.92,
+     121.79,
      "A student thinks the prism adds colour to white light, like a paint."
     ],
     [
-     133.5,
+     125.75,
      "But if you put a second prism, upside down, after the first, the colours join up again into white light."
     ],
     [
-     140.52,
+     131.8,
      "The colours were in the white light all along."
     ],
     [
-     144.17,
+     135.03,
      "Your turn."
     ],
     [
-     144.88,
-     "Complete the sentence."
+     135.64,
+     "Complete the sentence about the evidence."
     ],
     [
-     146.43,
+     138.16,
      "Pause the video and type the missing words."
     ],
     [
-     150.86,
+     142.19,
      "Go back to the start."
     ],
     [
-     152.27,
+     143.45,
      "Explain to yourself where the colours on the wall came from."
     ],
     [
-     156.28,
+     147.02,
      "Then listen."
     ],
     [
-     161.64,
+     152.29,
      "Sunlight is a mixture of colours."
     ],
     [
-     163.9,
+     154.25,
      "The glass of water refracted each colour by a slightly different amount, so they spread out into a spectrum on the wall."
     ],
     [
-     172.7,
+     161.93,
      "Remember."
     ],
     [
-     173.32,
+     162.47,
      "A prism disperses white light into a spectrum: red, orange, yellow, green, blue, indigo, violet."
     ],
     [
-     179.89,
+     168.15,
      "Violet is refracted most, red least."
     ],
     [
-     182.91,
-     "Your turn."
+     170.83,
+     "Predict."
     ],
     [
-     183.59,
-     "Type the missing colour."
+     171.3,
+     "Now only red light shines into the prism."
     ],
     [
-     185.24,
+     173.72,
+     "What colour comes out?"
+    ],
+    [
+     175.02,
      "Pause the video and type the answer."
     ],
     [
-     189.11,
+     178.55,
      "One more."
     ],
     [
-     189.73,
-     "Match each word to its meaning."
+     179.09,
+     "Match each conclusion to the evidence for it."
     ],
     [
-     191.86,
+     181.79,
      "Pause the video and match them."
     ],
     [
-     195.39,
+     185.06,
      "Great work! Now practise lesson 10.4 on Camday."
     ]
    ],
    "times": {
-    "s8u10v4k1": 36.83,
-    "s8u10v4k2": 75.42,
-    "s8u10v4k3": 103.27,
-    "s8u10v4k4": 116.67,
-    "s8u10v4k5": 149.81,
-    "s8u10v4k6": 188.06,
-    "s8u10v4k7": 194.34
+    "s8u10v4k1": 33.31,
+    "s8u10v4k2": 74.57,
+    "s8u10v4k3": 99.04,
+    "s8u10v4k4": 111.03,
+    "s8u10v4k5": 141.14,
+    "s8u10v4k6": 177.5,
+    "s8u10v4k7": 184.01
    },
    "chapters": [
     [
-     6.93,
+     7.55,
      "A rainbow on the wall"
     ],
     [
-     24.96,
+     22.84,
      "Predict, watch, explain: white light into a prism"
     ],
     [
-     49.17,
+     44.29,
      "The colours in order"
     ],
     [
-     76.22,
+     75.37,
      "Rainbows"
     ],
     [
-     104.07,
+     99.84,
      "New situation: the afternoon rainbow"
     ],
     [
-     128.67,
+     121.54,
      "Common mistake: does the prism add colour?"
     ],
     [
-     150.61,
+     141.94,
      "Back to the rainbow on the wall"
     ]
    ],
    "rev": {
-    "s8u10v4k1": 24.96,
-    "s8u10v4k2": 49.17,
-    "s8u10v4k3": 76.22,
-    "s8u10v4k4": 104.07,
-    "s8u10v4k5": 128.67,
-    "s8u10v4k6": 150.61,
-    "s8u10v4k7": 150.61
+    "s8u10v4k1": 22.84,
+    "s8u10v4k2": 44.29,
+    "s8u10v4k3": 75.37,
+    "s8u10v4k4": 99.84,
+    "s8u10v4k5": 121.54,
+    "s8u10v4k6": 141.94,
+    "s8u10v4k7": 141.94
+   },
+   "up": true,
+   "burned": true
+  },
+  "10.5": {
+   "src": "media/mv/sc8/10-5.mp4?v=7327217",
+   "poster": "media/mv/sc8/10-5_poster.jpg",
+   "srt": "media/mv/sc8/10-5.srt",
+   "dur": 224.28,
+   "captions": [
+    [
+     6.47,
+     "Under orange street lamps at night, a red car looks dark, and a blue car looks almost black."
+    ],
+    [
+     12.66,
+     "In daylight they are bright and clear."
+    ],
+    [
+     15.77,
+     "Why do colours change under coloured light?"
+    ],
+    [
+     18.48,
+     "By the end of this lesson, you will explain it."
+    ],
+    [
+     22.98,
+     "A non-luminous object's colour depends on which colours of light it reflects."
+    ],
+    [
+     28.32,
+     "A red apple reflects red light and absorbs all the other colours."
+    ],
+    [
+     32.82,
+     "A green leaf reflects green."
+    ],
+    [
+     34.76,
+     "White paper reflects all colours."
+    ],
+    [
+     37.04,
+     "Black cloth absorbs them all."
+    ],
+    [
+     39.6,
+     "Your turn."
+    ],
+    [
+     40.3,
+     "Complete the sentence."
+    ],
+    [
+     41.83,
+     "Pause the video and type the missing words."
+    ],
+    [
+     46.24,
+     "Here is a white card, a red apple and a green leaf, in white light."
+    ],
+    [
+     50.63,
+     "Now we switch off the white light, and shine only red light on them."
+    ],
+    [
+     55.63,
+     "Predict."
+    ],
+    [
+     56.2,
+     "What colour will the green leaf look?"
+    ],
+    [
+     58.81,
+     "Pause the video and choose."
+    ],
+    [
+     62.11,
+     "Watch."
+    ],
+    [
+     62.51,
+     "The card looks red: it reflects all colours, but only red is arriving."
+    ],
+    [
+     67.21,
+     "The apple looks red."
+    ],
+    [
+     68.55,
+     "The leaf looks black: it absorbs red, and there is no green light for it to reflect."
+    ],
+    [
+     74.74,
+     "The primary colours of light are red, green and blue."
+    ],
+    [
+     78.43,
+     "Mixing coloured lights is called additive mixing."
+    ],
+    [
+     81.84,
+     "Red and green make yellow."
+    ],
+    [
+     83.65,
+     "Red and blue make magenta."
+    ],
+    [
+     85.46,
+     "Green and blue make cyan."
+    ],
+    [
+     87.2,
+     "All three together make white."
+    ],
+    [
+     89.84,
+     "Every phone and TV screen uses tiny red, green and blue dots that mix to make every colour you see."
+    ],
+    [
+     96.95,
+     "Your turn."
+    ],
+    [
+     97.65,
+     "Match each mix of coloured lights to the colour it makes."
+    ],
+    [
+     101.59,
+     "Pause the video and match them."
+    ],
+    [
+     105.13,
+     "A coloured filter lets through only its own colour and absorbs the rest."
+    ],
+    [
+     110.05,
+     "Here is my thinking for a red filter in white light."
+    ],
+    [
+     113.6,
+     "Only red light comes through."
+    ],
+    [
+     115.58,
+     "Now look at a green object through that red filter."
+    ],
+    [
+     119.06,
+     "The green object reflects only green, but no green gets through."
+    ],
+    [
+     123.43,
+     "So it looks black."
+    ],
+    [
+     125.21,
+     "Your turn."
+    ],
+    [
+     125.9,
+     "Use the idea of filters."
+    ],
+    [
+     127.54,
+     "Pause the video and type the answer."
+    ],
+    [
+     131.4,
+     "Back to the street."
+    ],
+    [
+     132.71,
+     "Orange street lamps give out mostly orange and yellow light."
+    ],
+    [
+     136.85,
+     "A blue car reflects only blue light."
+    ],
+    [
+     139.88,
+     "Predict."
+    ],
+    [
+     140.44,
+     "Why does the blue car look almost black?"
+    ],
+    [
+     143.22,
+     "Pause the video and choose."
+    ],
+    [
+     146.51,
+     "There is almost no blue light in the lamp's light for the car to reflect."
+    ],
+    [
+     151.4,
+     "The car absorbs the orange and yellow light, so very little light reaches your eyes from it."
+    ],
+    [
+     158.12,
+     "Mixing paints is different from mixing lights."
+    ],
+    [
+     161.32,
+     "Red and green paint make a muddy brown."
+    ],
+    [
+     164.04,
+     "But red and green light make yellow."
+    ],
+    [
+     166.54,
+     "Paints subtract colours; lights add them."
+    ],
+    [
+     169.94,
+     "Your turn."
+    ],
+    [
+     170.64,
+     "Type the colour."
+    ],
+    [
+     171.74,
+     "Pause the video and type the answer."
+    ],
+    [
+     175.64,
+     "Go back to the start."
+    ],
+    [
+     177.08,
+     "Explain to yourself why the cars look dark under orange street lamps."
+    ],
+    [
+     181.83,
+     "Then listen."
+    ],
+    [
+     187.21,
+     "An object can only reflect colours that arrive."
+    ],
+    [
+     190.38,
+     "Orange lamps give almost no blue, so the blue car has almost nothing to reflect."
+    ],
+    [
+     195.78,
+     "The red car reflects a little of the light, so it looks dark red."
+    ],
+    [
+     200.72,
+     "Remember."
+    ],
+    [
+     201.35,
+     "Objects reflect some colours and absorb others."
+    ],
+    [
+     204.64,
+     "The primary colours of light are red, green and blue."
+    ],
+    [
+     208.36,
+     "Filters absorb, or subtract, colours."
+    ],
+    [
+     211.5,
+     "Your turn."
+    ],
+    [
+     212.17,
+     "Match each object to how it looks in red light."
+    ],
+    [
+     215.34,
+     "Pause the video and match them."
+    ],
+    [
+     218.83,
+     "Great work! Now practise lesson 10.5 on Camday."
+    ]
+   ],
+   "times": {
+    "s8u10v5k1": 45.19,
+    "s8u10v5k2": 61.06,
+    "s8u10v5k3": 104.08,
+    "s8u10v5k4": 130.35,
+    "s8u10v5k5": 145.46,
+    "s8u10v5k6": 174.59,
+    "s8u10v5k7": 217.78
+   },
+   "chapters": [
+    [
+     6.22,
+     "Strange colours at night"
+    ],
+    [
+     22.73,
+     "Why objects have colours"
+    ],
+    [
+     45.99,
+     "Predict, watch, explain: under red light"
+    ],
+    [
+     74.49,
+     "Adding colours of light"
+    ],
+    [
+     104.88,
+     "Filters subtract colours"
+    ],
+    [
+     131.15,
+     "New situation: the blue car under orange lamps"
+    ],
+    [
+     157.87,
+     "Common mistake: mixing light like paint"
+    ],
+    [
+     175.39,
+     "Back to the street lamps"
+    ]
+   ],
+   "rev": {
+    "s8u10v5k1": 22.73,
+    "s8u10v5k2": 45.99,
+    "s8u10v5k3": 74.49,
+    "s8u10v5k4": 104.88,
+    "s8u10v5k5": 131.15,
+    "s8u10v5k6": 157.87,
+    "s8u10v5k7": 175.39
    },
    "up": false
   }

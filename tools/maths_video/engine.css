@@ -53,3 +53,4 @@
 .backdrop{z-index:6} .pausecard{z-index:7}
 .art{position:absolute} .art svg{width:100%;height:auto;display:block;overflow:visible}
 .art text{font-family:Inter,Arial,sans-serif;font-weight:800;fill:#1B2433}
+.itoc{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px 36px;font-size:24px;font-weight:600;color:#1B2433} .itoc>div{opacity:0;display:flex;align-items:center;gap:12px} .itoc b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#FFD84D;font-size:18px;flex:none}
