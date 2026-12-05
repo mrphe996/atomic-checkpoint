@@ -355271,7 +355271,7 @@
     "s8u10v1k6": 170.52,
     "s8u10v1k7": 190.66
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "10.2": {
@@ -355593,7 +355593,7 @@
     "s8u10v2k6": 147.09,
     "s8u10v2k7": 167.12
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
   "10.3": {
@@ -357034,357 +357034,374 @@
    "up": true
   },
   "8.1": {
-   "src": "media/mv/sc9/8-1.mp4?v=9280504",
+   "src": "media/mv/sc9/8-1.mp4?v=11695411",
    "poster": "media/mv/sc9/8-1_poster.jpg",
    "srt": "media/mv/sc9/8-1.srt",
-   "dur": 282.2,
+   "dur": 256.84,
    "captions": [
     [
-     6.57,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.86,
+     "Stage 9 Science."
+    ],
+    [
+     2.99,
+     "Lesson 8.1: Chemical reactions."
+    ],
+    [
+     7.8,
      "A firework explodes in a fraction of a second."
     ],
     [
-     9.68,
+     10.52,
      "Rust creeps over an old bicycle for years."
     ],
     [
-     12.53,
+     13.0,
      "Both are chemical reactions."
     ],
     [
-     14.97,
+     15.2,
      "In this unit you will find out why some reactions are fast and others slow."
     ],
     [
-     20.08,
+     19.57,
      "First, what do all chemical reactions have in common?"
     ],
     [
-     25.74,
+     24.71,
      "In a physical change, like melting or dissolving, no new substance forms, and the change can usually be reversed."
     ],
     [
-     33.44,
+     31.4,
      "Ice melts into water, and the water can freeze again."
     ],
     [
-     37.6,
+     35.09,
      "In a chemical change, like burning, rusting or cooking, the atoms rearrange to make new substances."
     ],
     [
-     44.38,
+     40.97,
      "You cannot simply turn toast back into bread."
     ],
     [
-     48.0,
+     44.19,
      "Your turn."
     ],
     [
-     48.7,
-     "Match each change to its type."
+     44.79,
+     "Match each observation to what it is evidence for."
     ],
     [
-     50.77,
+     47.79,
      "Pause the video and match them."
     ],
     [
-     54.32,
+     51.04,
      "Let's watch a reaction at the level of atoms."
     ],
     [
-     57.5,
+     53.8,
      "Hydrogen reacts with oxygen to make water."
     ],
     [
-     60.47,
+     56.37,
      "On the left: two hydrogen molecules and one oxygen molecule."
     ],
     [
-     64.71,
+     60.03,
      "That is 4 hydrogen atoms and 2 oxygen atoms."
     ],
     [
-     68.37,
+     63.28,
      "In the reaction, the bonds break and the atoms join up in a new way, as two water molecules."
     ],
     [
-     75.93,
+     70.14,
      "Count the atoms on the right."
     ],
     [
-     77.93,
+     71.88,
      "How many hydrogen atoms are there now?"
     ],
     [
-     80.56,
+     74.16,
      "Pause the video and type the number."
     ],
     [
-     84.45,
+     77.72,
      "Still 4 hydrogen atoms, and still 2 oxygen atoms."
     ],
     [
-     87.92,
+     80.76,
      "Atoms are not created or destroyed, only rearranged."
     ],
     [
-     91.6,
+     83.99,
      "So the total mass stays the same."
     ],
     [
-     93.94,
+     86.04,
      "This is conservation of mass."
     ],
     [
-     96.55,
+     88.4,
      "A tablet fizzes in water in a flask on a balance."
     ],
     [
-     100.05,
+     91.4,
      "The reading starts at 100 grams."
     ],
     [
-     102.35,
+     93.36,
      "First the flask is sealed with a stopper, so no gas can escape."
     ],
     [
-     107.41,
+     97.78,
      "Predict."
     ],
     [
-     107.96,
+     98.27,
      "What will the balance read when the fizzing stops?"
     ],
     [
-     111.44,
+     101.34,
      "Pause the video and choose."
     ],
     [
-     114.73,
+     104.4,
      "Let's watch."
     ],
     [
-     115.59,
+     105.18,
      "Bubbles of gas form, but they cannot escape."
     ],
     [
-     118.76,
+     108.03,
      "At the end the balance still reads 100 grams."
     ],
     [
-     124.55,
+     113.49,
      "Now the same test in an open flask."
     ],
     [
-     127.05,
+     115.64,
      "This time the gas escapes into the air, and the reading falls to 99.2 grams."
     ],
     [
-     135.04,
+     122.85,
      "The atoms in the escaping gas still exist."
     ],
     [
-     137.9,
+     125.31,
      "They have simply left the flask, so the balance cannot weigh them."
     ],
     [
-     142.39,
+     129.18,
      "That is why burnt wood seems lighter: its gases escape into the air."
     ],
     [
-     147.56,
+     133.71,
      "Your turn."
     ],
     [
-     148.24,
+     134.3,
      "In the open flask, how much mass was lost, in grams?"
     ],
     [
-     151.74,
+     137.36,
      "Pause the video and type your answer."
     ],
     [
-     155.63,
+     140.93,
      "Energy is not created or destroyed in a reaction either."
     ],
     [
-     159.5,
+     144.32,
      "It is transferred."
     ],
     [
-     160.75,
+     145.4,
      "When charcoal burns, energy in its chemical store is transferred to the surroundings as heat and light."
     ],
     [
-     167.88,
+     151.62,
      "That is an exothermic reaction."
     ],
     [
-     170.57,
+     154.04,
      "In photosynthesis it goes the other way: light from the Sun is transferred into the chemical store in glucose."
     ],
     [
-     178.12,
+     160.65,
      "In respiration, the chemical store in glucose is transferred to cells, for life."
     ],
     [
-     184.17,
+     166.0,
      "Your turn."
     ],
     [
-     184.87,
-     "Match each reaction to its energy transfer."
+     166.61,
+     "Use the same ideas for new examples."
     ],
     [
-     187.88,
+     168.78,
      "Pause the video and match them."
     ],
     [
-     191.45,
+     172.05,
      "A candle stands on a balance and burns for ten minutes."
     ],
     [
-     195.64,
+     175.68,
      "The reading drops from 50 grams to 47 grams."
     ],
     [
-     199.55,
+     179.14,
      "Explain."
     ],
     [
-     200.09,
+     179.62,
      "Ali says this proves that mass is destroyed when things burn."
     ],
     [
-     204.22,
+     183.27,
      "Is he right?"
     ],
     [
-     205.03,
+     183.99,
      "Pause the video and choose."
     ],
     [
-     208.25,
+     187.01,
      "No."
     ],
     [
-     208.45,
+     187.18,
      "The wax reacts with oxygen to make carbon dioxide and water vapour, and those gases escape into the air."
     ],
     [
-     215.45,
+     193.25,
      "If we caught every product, the total mass would be the mass of the wax plus the oxygen it used."
     ],
     [
-     222.47,
+     199.39,
      "Some students say that in a reaction, the reactants get used up and disappear."
     ],
     [
-     227.75,
+     204.0,
      "Look again at the atoms: none of them disappear."
     ],
     [
-     231.01,
+     206.84,
      "The substances change, but every atom is still there, in a new arrangement."
     ],
     [
-     236.64,
+     211.82,
      "Your turn."
     ],
     [
-     237.34,
-     "Complete the sentence about conservation of mass."
+     212.46,
+     "2.4 grams of magnesium burns in a sealed jar and makes 4.0 grams of magnesium oxide."
     ],
     [
-     240.8,
-     "Pause the video and type the missing words."
+     217.81,
+     "What mass of oxygen reacted?"
     ],
     [
-     245.23,
+     219.59,
+     "Pause the video and type the answer."
+    ],
+    [
+     223.28,
      "So the firework and the rust follow the same rules."
     ],
     [
-     248.73,
+     226.31,
      "In both, atoms rearrange into new substances, mass is conserved, and energy is transferred."
     ],
     [
-     254.97,
+     231.7,
      "The difference is the speed: the rate of reaction, which is the next lesson."
     ],
     [
-     260.73,
+     236.75,
      "Remember."
     ],
     [
-     261.36,
+     237.29,
      "A chemical change makes new substances by rearranging atoms."
     ],
     [
-     265.54,
+     240.89,
      "Mass is conserved because atoms are not created or destroyed."
     ],
     [
-     269.79,
+     244.56,
      "Energy is conserved too: it is transferred, for example from a chemical store to heat and light."
     ],
     [
-     277.03,
+     250.87,
      "Great work! Now practise lesson 8.1 on Camday."
     ]
    ],
    "times": {
-    "s9u08v1k1": 53.27,
-    "s9u08v1k2": 83.4,
-    "s9u08v1k3": 113.68,
-    "s9u08v1k4": 154.58,
-    "s9u08v1k5": 190.4,
-    "s9u08v1k6": 207.2,
-    "s9u08v1k7": 244.18
+    "s9u08v1k1": 49.99,
+    "s9u08v1k2": 76.67,
+    "s9u08v1k3": 103.35,
+    "s9u08v1k4": 139.88,
+    "s9u08v1k5": 171.0,
+    "s9u08v1k6": 185.96,
+    "s9u08v1k7": 222.23
    },
    "chapters": [
     [
-     6.32,
+     7.55,
      "Fast and slow"
     ],
     [
-     25.49,
+     24.46,
      "Physical or chemical?"
     ],
     [
-     54.07,
+     50.8,
      "Atoms are rearranged"
     ],
     [
-     96.3,
+     88.15,
      "Predict, watch, explain: does the mass change?"
     ],
     [
-     155.38,
+     140.68,
      "Energy is conserved too"
     ],
     [
-     191.19,
+     171.8,
      "New situation: a burning candle"
     ],
     [
-     222.22,
+     199.14,
      "Common mistake: 'the atoms are used up'"
     ],
     [
-     244.98,
+     223.03,
      "Fast or slow, the same rules"
     ]
    ],
    "rev": {
-    "s9u08v1k1": 25.49,
-    "s9u08v1k2": 54.07,
-    "s9u08v1k3": 96.3,
-    "s9u08v1k4": 96.3,
-    "s9u08v1k5": 155.38,
-    "s9u08v1k6": 191.19,
-    "s9u08v1k7": 222.22
+    "s9u08v1k1": 24.46,
+    "s9u08v1k2": 50.8,
+    "s9u08v1k3": 88.15,
+    "s9u08v1k4": 88.15,
+    "s9u08v1k5": 140.68,
+    "s9u08v1k6": 171.8,
+    "s9u08v1k7": 199.14
    },
-   "up": true
+   "up": false,
+   "burned": true
   },
   "8.2": {
    "src": "media/mv/sc9/8-2.mp4?v=10303182",
@@ -357712,670 +357729,700 @@
    "up": true
   },
   "9.1": {
-   "src": "media/mv/sc9/9-1.mp4?v=7610838",
+   "src": "media/mv/sc9/9-1.mp4?v=10075425",
    "poster": "media/mv/sc9/9-1_poster.jpg",
    "srt": "media/mv/sc9/9-1.srt",
-   "dur": 250.36,
+   "dur": 230.8,
    "captions": [
     [
-     6.25,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.83,
+     "Stage 9 Science."
+    ],
+    [
+     2.92,
+     "Lesson 9.1: What is density?"
+    ],
+    [
+     7.8,
      "Here are two identical shoeboxes."
     ],
     [
-     8.47,
+     9.72,
      "One is full of feathers, the other is full of sand."
     ],
     [
-     11.89,
+     12.68,
      "They are exactly the same size, but you can lift only one of them with a finger."
     ],
     [
-     17.81,
+     17.89,
      "What word describes the difference between feathers and sand?"
     ],
     [
-     21.96,
+     21.47,
      "By the end of this lesson you will measure it, and use it to identify a mystery metal."
     ],
     [
-     29.36,
+     28.06,
      "To find density, we need two measurements: mass and volume."
     ],
     [
-     33.39,
+     31.57,
      "Mass is easy: use a balance."
     ],
     [
-     35.31,
+     33.23,
      "Volume depends on the object."
     ],
     [
-     37.84,
+     35.51,
      "For a regular block, multiply length times width times height."
     ],
     [
-     42.07,
+     39.17,
      "For an irregular object, like a stone, use displacement."
     ],
     [
-     45.89,
+     42.48,
      "Put water in a measuring cylinder, read the level, lower the stone in, and read again."
     ],
     [
-     52.3,
+     48.11,
      "The water rose from 45 to 57 cubic centimetres."
     ],
     [
-     56.26,
+     51.59,
      "So the volume of the stone is 57 minus 45: 12 cubic centimetres."
     ],
     [
-     62.21,
+     56.87,
      "Your turn."
     ],
     [
-     62.91,
+     57.48,
      "Read a measuring cylinder."
     ],
     [
-     64.74,
+     59.08,
      "Pause the video and type the answer."
     ],
     [
-     68.67,
+     62.69,
      "Density is the mass in each unit of volume."
     ],
     [
-     71.61,
+     65.18,
      "It tells you how tightly the matter is packed."
     ],
     [
-     74.76,
+     67.84,
      "Density equals mass divided by volume."
     ],
     [
-     77.91,
+     70.59,
      "The sand is denser than the feathers: much more mass is packed into the same volume."
     ],
     [
-     84.23,
+     76.05,
      "Your turn."
     ],
     [
-     84.94,
-     "Complete the equation."
+     76.73,
+     "The box of sand has a mass of 1,500 grams and a volume of 1,000 cubic centimetres."
     ],
     [
-     86.5,
-     "Pause the video and type the missing words."
+     82.3,
+     "Find its density."
     ],
     [
-     90.95,
-     "Our stone has a mass of 30 grams and a volume of 12 cubic centimetres."
-    ],
-    [
-     96.12,
-     "What is its density?"
-    ],
-    [
-     98.15,
-     "Step 1: density equals mass divided by volume."
-    ],
-    [
-     101.7,
-     "Step 2: 30 divided by 12."
-    ],
-    [
-     103.63,
-     "Step 3: 2.5 grams per cubic centimetre."
-    ],
-    [
-     106.63,
-     "Check: a stone should be denser than water, which is 1 gram per cubic centimetre."
-    ],
-    [
-     112.88,
-     "It is."
-    ],
-    [
-     113.89,
-     "Your turn."
-    ],
-    [
-     114.6,
-     "Calculate the density."
-    ],
-    [
-     116.15,
+     83.46,
      "Pause the video and type the answer."
     ],
     [
-     120.08,
+     87.3,
+     "Our stone has a mass of 30 grams and a volume of 12 cubic centimetres."
+    ],
+    [
+     91.89,
+     "What is its density?"
+    ],
+    [
+     93.75,
+     "Step 1: density equals mass divided by volume."
+    ],
+    [
+     96.84,
+     "Step 2: 30 divided by 12."
+    ],
+    [
+     98.52,
+     "Step 3: 2.5 grams per cubic centimetre."
+    ],
+    [
+     101.15,
+     "Check: a stone should be denser than water, which is 1 gram per cubic centimetre."
+    ],
+    [
+     106.6,
+     "It is."
+    ],
+    [
+     107.55,
+     "Your turn."
+    ],
+    [
+     108.15,
+     "Two steps: first the volume, then the density."
+    ],
+    [
+     110.92,
+     "Pause the video and type the answer."
+    ],
+    [
+     114.48,
      "Two blocks are exactly the same size, 10 cubic centimetres each."
     ],
     [
-     124.99,
+     118.73,
      "Block A has a mass of 27 grams."
     ],
     [
-     127.37,
+     120.79,
      "Block B has a mass of 79 grams."
     ],
     [
-     130.3,
+     123.4,
      "Predict."
     ],
     [
-     130.88,
+     123.89,
      "Which block is denser?"
     ],
     [
-     132.46,
+     125.25,
      "Pause the video and choose."
     ],
     [
-     135.8,
+     128.31,
      "Block B."
     ],
     [
-     136.38,
+     128.81,
      "Same volume, more mass, so more matter is packed into each cubic centimetre."
     ],
     [
-     141.93,
+     133.61,
      "A is 2.7 grams per cubic centimetre, B is 7.9."
     ],
     [
-     145.84,
+     137.06,
      "A shiny metal block has a mass of 54 grams and a volume of 20 cubic centimetres."
     ],
     [
-     151.69,
+     142.13,
      "Which metal could it be?"
     ],
     [
-     153.44,
+     143.65,
      "Here are some densities."
     ],
     [
-     155.75,
+     145.71,
      "Predict."
     ],
     [
-     156.3,
+     146.2,
      "Which metal is the block most likely to be?"
     ],
     [
-     159.27,
+     148.81,
      "Pause the video and choose."
     ],
     [
-     162.54,
+     151.84,
      "54 divided by 20 is 2.7 grams per cubic centimetre."
     ],
     [
-     166.37,
+     155.17,
      "That matches aluminium."
     ],
     [
-     168.1,
+     156.67,
      "But density alone is not proof: a scientist would test another property too, such as whether it is magnetic."
     ],
     [
-     176.77,
+     164.27,
      "Lin lowers a key into a cylinder holding 40 cubic centimetres of water."
     ],
     [
-     182.12,
+     168.95,
      "The level rises to 43."
     ],
     [
-     183.78,
+     170.4,
      "Lin writes: the volume of the key is 43 cubic centimetres."
     ],
     [
-     188.7,
+     174.78,
      "That is the water plus the key."
     ],
     [
-     191.04,
+     176.8,
      "The key's volume is only the rise: 43 minus 40, which is 3 cubic centimetres."
     ],
     [
-     197.41,
+     182.35,
      "Your turn."
     ],
     [
-     198.1,
+     182.95,
      "Match each object to the best way to find its volume."
     ],
     [
-     201.73,
+     186.08,
      "Pause the video and match them."
     ],
     [
-     205.25,
+     189.32,
      "Go back to the start."
     ],
     [
-     206.66,
+     190.56,
      "Explain to yourself why the box of sand is so much heavier than the box of feathers."
     ],
     [
-     212.28,
+     195.5,
      "Then listen."
     ],
     [
-     217.63,
+     200.76,
      "The boxes have the same volume, but sand is far denser."
     ],
     [
-     221.3,
+     203.98,
      "Much more mass is packed into each cubic centimetre, so the box of sand has a much greater mass."
     ],
     [
-     228.27,
+     210.14,
      "Remember."
     ],
     [
-     228.9,
+     210.69,
      "Density equals mass divided by volume, in grams per cubic centimetre."
     ],
     [
-     233.72,
+     214.88,
      "Find an irregular volume by displacement: the rise in water level."
     ],
     [
-     238.88,
+     219.44,
      "Your turn."
     ],
     [
-     239.55,
-     "Match each quantity to its unit."
+     220.07,
+     "Judge each conclusion."
     ],
     [
-     241.72,
+     221.44,
      "Pause the video and match them."
     ],
     [
-     245.22,
+     224.77,
      "Great work! Now practise lesson 9.1 on Camday."
     ]
    ],
    "times": {
-    "s9u09v1k1": 67.62,
-    "s9u09v1k2": 89.9,
-    "s9u09v1k3": 119.03,
-    "s9u09v1k4": 134.75,
-    "s9u09v1k5": 161.49,
-    "s9u09v1k6": 204.2,
-    "s9u09v1k7": 244.17
+    "s9u09v1k1": 61.64,
+    "s9u09v1k2": 86.25,
+    "s9u09v1k3": 113.43,
+    "s9u09v1k4": 127.26,
+    "s9u09v1k5": 150.79,
+    "s9u09v1k6": 188.27,
+    "s9u09v1k7": 223.72
    },
    "chapters": [
     [
-     6.0,
+     7.55,
      "Heavier than it looks"
     ],
     [
-     29.11,
+     27.81,
      "Measuring volume and mass"
     ],
     [
-     68.42,
+     62.44,
      "Density"
     ],
     [
-     90.7,
+     87.05,
      "Worked example: the stone"
     ],
     [
-     119.83,
+     114.23,
      "Predict: two blocks of the same size"
     ],
     [
-     145.59,
+     136.81,
      "New situation: a mystery metal"
     ],
     [
-     176.52,
+     164.02,
      "Common mistake: the starting volume"
     ],
     [
-     205.0,
+     189.07,
      "Back to the shoeboxes"
     ]
    ],
    "rev": {
-    "s9u09v1k1": 29.11,
-    "s9u09v1k2": 68.42,
-    "s9u09v1k3": 90.7,
-    "s9u09v1k4": 119.83,
-    "s9u09v1k5": 145.59,
-    "s9u09v1k6": 176.52,
-    "s9u09v1k7": 205.0
+    "s9u09v1k1": 27.81,
+    "s9u09v1k2": 62.44,
+    "s9u09v1k3": 87.05,
+    "s9u09v1k4": 114.23,
+    "s9u09v1k5": 136.81,
+    "s9u09v1k6": 164.02,
+    "s9u09v1k7": 189.07
    },
-   "up": false
+   "up": true,
+   "burned": true
   },
   "9.2": {
-   "src": "media/mv/sc9/9-2.mp4?v=8530670",
+   "src": "media/mv/sc9/9-2.mp4?v=10287310",
    "poster": "media/mv/sc9/9-2_poster.jpg",
    "srt": "media/mv/sc9/9-2.srt",
-   "dur": 231.44,
+   "dur": 203.76,
    "captions": [
     [
-     7.86,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.79,
+     "Stage 9 Science."
+    ],
+    [
+     2.85,
+     "Lesson 9.2: Densities of solids, liquids and gases."
+    ],
+    [
+     7.8,
      "Pumice is a rock that floats on water."
     ],
     [
-     10.42,
+     10.05,
      "Granite is a rock that sinks like a stone."
     ],
     [
-     13.25,
+     12.54,
      "Both are solid rock."
     ],
     [
-     15.15,
+     14.27,
      "How can two rocks be so different?"
     ],
     [
-     17.41,
+     16.27,
      "By the end of this lesson, you will explain it with particles."
     ],
     [
-     23.08,
+     21.46,
      "The particle model explains why density depends on the state."
     ],
     [
-     27.22,
+     25.03,
      "In a solid, the particles are tightly packed, so solids usually have the highest density."
     ],
     [
-     33.26,
+     30.23,
      "Liquids are a little less dense."
     ],
     [
-     35.43,
+     32.09,
      "In a gas, the particles are far apart, so the density is very low."
     ],
     [
-     40.45,
+     36.5,
      "Steam, for example, is about 1600 times less dense than liquid water: the same particles, spread far apart."
     ],
     [
-     49.1,
+     44.11,
      "Your turn."
     ],
     [
-     49.8,
-     "Complete the sentence about density and particles."
+     44.8,
+     "Use the 1,600 times."
     ],
     [
-     53.3,
-     "Pause the video and type the missing words."
-    ],
-    [
-     57.71,
-     "Here are the densities of some common materials."
-    ],
-    [
-     61.25,
-     "Here is how I read the table."
-    ],
-    [
-     63.39,
-     "Iron is 7.9 grams per cubic centimetre, nearly eight times as dense as water."
-    ],
-    [
-     69.06,
-     "Cork is only 0.24."
-    ],
-    [
-     70.94,
-     "Notice ice."
-    ],
-    [
-     71.74,
-     "At 0.92, it is less dense than liquid water."
-    ],
-    [
-     74.94,
-     "That is unusual: most substances are densest as solids."
-    ],
-    [
-     78.94,
-     "It is why ice floats."
-    ],
-    [
-     81.02,
-     "Your turn."
-    ],
-    [
-     81.71,
-     "Read the table."
-    ],
-    [
-     82.75,
+     46.17,
      "Pause the video and type the answer."
     ],
     [
-     86.63,
+     50.04,
+     "Here are the densities of some common materials."
+    ],
+    [
+     53.09,
+     "Here is how I read the table."
+    ],
+    [
+     54.94,
+     "Iron is 7.9 grams per cubic centimetre, nearly eight times as dense as water."
+    ],
+    [
+     59.83,
+     "Cork is only 0.24."
+    ],
+    [
+     61.53,
+     "Notice ice."
+    ],
+    [
+     62.22,
+     "At 0.92, it is less dense than liquid water."
+    ],
+    [
+     65.0,
+     "That is unusual: most substances are densest as solids."
+    ],
+    [
+     68.47,
+     "It is why ice floats."
+    ],
+    [
+     70.35,
+     "Your turn."
+    ],
+    [
+     70.95,
+     "Read the table."
+    ],
+    [
+     71.84,
+     "Pause the video and type the answer."
+    ],
+    [
+     75.38,
      "When a substance is heated, its particles move faster and spread out."
     ],
     [
-     91.28,
+     79.49,
      "It expands."
     ],
     [
-     92.02,
+     80.15,
      "Now think about the air inside a hot-air balloon when the burner is lit."
     ],
     [
-     97.42,
+     84.99,
      "Predict."
     ],
     [
-     97.97,
+     85.48,
      "What happens to the density of the air inside the balloon?"
     ],
     [
-     101.96,
+     88.98,
      "Pause the video and choose."
     ],
     [
-     105.22,
+     92.01,
      "Its density decreases."
     ],
     [
-     106.7,
+     93.29,
      "The same mass of air now takes up more volume."
     ],
     [
-     109.8,
+     95.97,
      "Hot air is less dense than the cold air around it, so it rises, and lifts the balloon."
     ],
     [
-     116.15,
+     101.54,
      "Back to pumice."
     ],
     [
-     117.19,
+     102.44,
      "It formed when frothy lava cooled quickly, trapping thousands of tiny bubbles of gas inside it."
     ],
     [
-     123.78,
+     108.18,
      "Granite cooled slowly, deep underground, with no bubbles."
     ],
     [
-     128.29,
+     112.16,
      "Predict."
     ],
     [
-     128.85,
+     112.65,
      "Why does pumice float when granite sinks?"
     ],
     [
-     131.76,
+     115.17,
      "Pause the video and choose."
     ],
     [
-     135.07,
+     118.22,
      "The trapped gas has a very low density."
     ],
     [
-     137.7,
+     120.52,
      "Pumice is a mix of rock and gas, so its average density is less than water's."
     ],
     [
-     142.89,
+     125.06,
      "Granite has no gas, so its density, about 2.7, is far more than water's."
     ],
     [
-     148.3,
+     129.86,
      "A student concludes: all metals are denser than water."
     ],
     [
-     152.17,
+     133.23,
      "Let's test the conclusion with evidence."
     ],
     [
-     155.04,
+     135.72,
      "Lithium is a metal with a density of 0.53 grams per cubic centimetre."
     ],
     [
-     160.0,
+     140.02,
      "It floats on water!"
     ],
     [
-     161.91,
+     141.75,
      "One counter-example is enough to show that the conclusion is too strong."
     ],
     [
-     166.88,
+     146.05,
      "A better conclusion: most metals are denser than water."
     ],
     [
-     171.23,
+     149.89,
      "Your turn."
     ],
     [
-     171.93,
-     "Complete the sentence about heating."
+     150.5,
+     "Find the counter-example."
     ],
     [
-     174.47,
-     "Pause the video and type the missing words."
+     152.03,
+     "Pause the video and type the answer."
     ],
     [
-     178.9,
+     155.64,
      "Go back to the start."
     ],
     [
-     180.34,
+     156.9,
      "Explain to yourself why pumice floats and granite sinks."
     ],
     [
-     184.2,
+     160.26,
      "Then listen."
     ],
     [
-     189.57,
+     165.53,
      "Pumice is full of trapped gas, and gas has a very low density, so the pumice's average density is less than water's."
     ],
     [
-     197.3,
+     172.29,
      "Granite has none, so it is denser than water."
     ],
     [
-     200.85,
+     175.46,
      "Remember."
     ],
     [
-     201.48,
+     176.01,
      "Solids are usually densest and gases least dense, because of how the particles are packed."
     ],
     [
-     207.76,
+     181.47,
      "Heating makes a substance expand, so its density decreases."
     ],
     [
-     212.42,
+     185.61,
      "Your turn."
     ],
     [
-     213.12,
+     186.22,
      "Match each observation to its explanation."
     ],
     [
-     216.05,
+     188.79,
      "Pause the video and match them."
     ],
     [
-     219.61,
+     192.09,
      "One more."
     ],
     [
-     220.24,
-     "Match each material to its density."
+     192.63,
+     "Use the table to find each mass."
     ],
     [
-     222.67,
+     194.53,
      "Pause the video and match them."
     ],
     [
-     226.23,
+     197.77,
      "Great work! Now practise lesson 9.2 on Camday."
     ]
    ],
    "times": {
-    "s9u09v2k1": 56.66,
-    "s9u09v2k2": 85.58,
-    "s9u09v2k3": 104.17,
-    "s9u09v2k4": 134.02,
-    "s9u09v2k5": 177.85,
-    "s9u09v2k6": 218.56,
-    "s9u09v2k7": 225.18
+    "s9u09v2k1": 48.99,
+    "s9u09v2k2": 74.33,
+    "s9u09v2k3": 90.96,
+    "s9u09v2k4": 117.17,
+    "s9u09v2k5": 154.59,
+    "s9u09v2k6": 191.04,
+    "s9u09v2k7": 196.72
    },
    "chapters": [
     [
-     7.62,
+     7.55,
      "Floating rock"
     ],
     [
-     22.83,
+     21.21,
      "Particles and density"
     ],
     [
-     57.46,
+     49.79,
      "Read the data"
     ],
     [
-     86.38,
+     75.13,
      "Predict, watch, explain: heating air"
     ],
     [
-     115.9,
+     101.29,
      "New situation: the pumice"
     ],
     [
-     148.05,
+     129.61,
      "Common mistake: 'metals are always denser'"
     ],
     [
-     178.65,
+     155.39,
      "Back to the floating rock"
     ]
    ],
    "rev": {
-    "s9u09v2k1": 22.83,
-    "s9u09v2k2": 57.46,
-    "s9u09v2k3": 86.38,
-    "s9u09v2k4": 115.9,
-    "s9u09v2k5": 148.05,
-    "s9u09v2k6": 178.65,
-    "s9u09v2k7": 178.65
+    "s9u09v2k1": 21.21,
+    "s9u09v2k2": 49.79,
+    "s9u09v2k3": 75.13,
+    "s9u09v2k4": 101.29,
+    "s9u09v2k5": 129.61,
+    "s9u09v2k6": 155.39,
+    "s9u09v2k7": 155.39
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "9.3": {
    "src": "media/mv/sc9/9-3.mp4?v=6721652",
