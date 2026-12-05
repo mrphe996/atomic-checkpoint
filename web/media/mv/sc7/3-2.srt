@@ -1,0 +1,323 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:05,150
+Lesson 3.2: Inside plant and animal cells.
+
+4
+00:00:05,200 --> 00:00:12,160
+In this lesson, you will learn to identify the parts of typical plant and animal cells and describe their functions.
+
+5
+00:00:12,210 --> 00:00:22,420
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,470 --> 00:00:25,390
+This diagram is a model of a typical plant cell.
+
+7
+00:00:25,440 --> 00:00:27,530
+Let's look at each part.
+
+8
+00:00:27,580 --> 00:00:31,250
+The nucleus controls all the cell's activities.
+
+9
+00:00:31,300 --> 00:00:33,620
+It contains strands of DNA.
+
+10
+00:00:33,670 --> 00:00:36,610
+The cytoplasm is a jelly-like material.
+
+11
+00:00:36,660 --> 00:00:39,650
+Materials are made and broken down in it.
+
+12
+00:00:39,700 --> 00:00:43,450
+The cell membrane is a thin layer around the cell.
+
+13
+00:00:43,500 --> 00:00:46,120
+It controls what goes in and out.
+
+14
+00:00:46,170 --> 00:00:53,190
+Mitochondria release energy from food by chemical reactions called aerobic respiration.
+
+15
+00:00:53,240 --> 00:00:57,200
+The cell wall is strong and stiff, made of cellulose.
+
+16
+00:00:57,250 --> 00:01:00,930
+It supports the cell and gives it a regular shape.
+
+17
+00:01:00,980 --> 00:01:04,150
+Chloroplasts contain green chlorophyll,
+
+18
+00:01:04,200 --> 00:01:09,440
+which captures light energy so the plant can make food by photosynthesis.
+
+19
+00:01:09,490 --> 00:01:13,040
+The large sap vacuole is filled with cell sap.
+
+20
+00:01:13,090 --> 00:01:16,180
+It takes in water to keep the cell firm.
+
+21
+00:01:16,230 --> 00:01:22,550
+You can see these parts yourself by looking at onion cells under a microscope.
+
+22
+00:01:22,600 --> 00:01:26,640
+Why is a fresh lettuce leaf crisp, but an old one floppy?
+
+23
+00:01:26,690 --> 00:01:29,200
+The answer is inside its cells.
+
+24
+00:01:29,250 --> 00:01:33,030
+In a fresh leaf, each sap vacuole is full of water.
+
+25
+00:01:33,080 --> 00:01:37,900
+It pushes outwards against the strong cell wall, so the cell is firm.
+
+26
+00:01:37,950 --> 00:01:41,470
+When the leaf loses water, the vacuoles shrink.
+
+27
+00:01:41,520 --> 00:01:45,830
+The cells are no longer pushed firm, so the leaf goes floppy.
+
+28
+00:01:45,880 --> 00:01:49,510
+Try it at home: put a floppy leaf in cold water.
+
+29
+00:01:49,560 --> 00:01:53,450
+The vacuoles fill up again and the leaf becomes crisp.
+
+30
+00:01:53,500 --> 00:01:55,220
+Now an animal cell,
+
+31
+00:01:55,270 --> 00:01:58,900
+for example a cell from the inside of your cheek.
+
+32
+00:01:58,950 --> 00:02:00,750
+Like a plant cell,
+
+33
+00:02:00,800 --> 00:02:04,920
+it has a nucleus that controls the cell and contains DNA.
+
+34
+00:02:04,970 --> 00:02:09,200
+The cytoplasm fills most of the animal cell.
+
+35
+00:02:09,250 --> 00:02:15,210
+A thin cell membrane surrounds the cell and controls what goes in and out.
+
+36
+00:02:15,260 --> 00:02:20,750
+Mitochondria release energy from food by aerobic respiration.
+
+37
+00:02:20,800 --> 00:02:25,340
+You can observe cheek cells safely using a sterile cotton bud –
+
+38
+00:02:25,390 --> 00:02:28,110
+only use cells from your own body.
+
+39
+00:02:28,160 --> 00:02:32,620
+Cheek cells are almost colourless, so they are very hard to see.
+
+40
+00:02:32,670 --> 00:02:35,130
+Predict: what will happen when we add one
+
+41
+00:02:35,180 --> 00:02:37,760
+drop of a blue stain called methylene blue?
+
+42
+00:02:37,810 --> 00:02:39,460
+Pause and choose.
+
+43
+00:02:39,510 --> 00:02:45,400
+Watch carefully as the drop lands on the cells and spreads under the coverslip.
+
+44
+00:02:45,450 --> 00:02:49,700
+Now the cells are pale blue, and each nucleus is dark blue.
+
+45
+00:02:49,750 --> 00:02:53,140
+The cell membrane shows the edge of each cell.
+
+46
+00:02:53,190 --> 00:02:57,620
+Explain what you saw: the stain colours the parts of the cell,
+
+47
+00:02:57,670 --> 00:03:02,030
+especially the nucleus, so the cells stand out from the clear background.
+
+48
+00:03:02,080 --> 00:03:05,780
+For onion cells, scientists often use iodine solution instead.
+
+49
+00:03:05,830 --> 00:03:08,800
+Pause and explain it in your own words.
+
+50
+00:03:08,850 --> 00:03:13,460
+Predict: if you look at the thin layer from inside an onion bulb,
+
+51
+00:03:13,510 --> 00:03:15,450
+will you see green chloroplasts?
+
+52
+00:03:15,500 --> 00:03:17,180
+Pause and decide.
+
+53
+00:03:17,230 --> 00:03:20,790
+Here is a leaf cell next to an onion bulb cell.
+
+54
+00:03:20,840 --> 00:03:23,360
+The leaf cell is packed with chloroplasts.
+
+55
+00:03:23,410 --> 00:03:25,490
+The onion cell has none.
+
+56
+00:03:25,540 --> 00:03:29,780
+The onion bulb grows underground, where there is no light.
+
+57
+00:03:29,830 --> 00:03:33,880
+Its cells cannot photosynthesise, so they do not need chloroplasts.
+
+58
+00:03:33,930 --> 00:03:36,510
+Remember: every plant cell has a cell wall,
+
+59
+00:03:36,560 --> 00:03:39,740
+but not every plant cell has chloroplasts.
+
+60
+00:03:39,790 --> 00:03:43,820
+Let's compare plant cells and animal cells.
+
+61
+00:03:43,870 --> 00:03:49,350
+Both have a nucleus, cytoplasm, a cell membrane and mitochondria.
+
+62
+00:03:49,400 --> 00:03:55,270
+Only plant cells have a cell wall, chloroplasts and a large sap vacuole.
+
+63
+00:03:55,320 --> 00:03:59,730
+In an animal cell, the cytoplasm fills almost the whole cell.
+
+64
+00:03:59,780 --> 00:04:00,710
+In a plant cell,
+
+65
+00:04:00,760 --> 00:04:04,380
+the large sap vacuole takes up most of the space.
+
+66
+00:04:04,430 --> 00:04:07,870
+Animal cells usually have more mitochondria,
+
+67
+00:04:07,920 --> 00:04:11,810
+because animals move much more and need more energy.
+
+68
+00:04:11,860 --> 00:04:15,670
+Think about it: why do plant cells need cell walls,
+
+69
+00:04:15,720 --> 00:04:17,140
+but animal cells do not?
+
+70
+00:04:17,190 --> 00:04:19,380
+Hint: think of tall trees.
+
+71
+00:04:19,430 --> 00:04:23,730
+Scientists use models to explain things that are hard to see.
+
+72
+00:04:23,780 --> 00:04:27,710
+Here is a model plant cell made from everyday objects.
+
+73
+00:04:27,760 --> 00:04:31,840
+The box is the cell wall, food wrap is the cell membrane,
+
+74
+00:04:31,890 --> 00:04:33,870
+a bag of water is the sap vacuole,
+
+75
+00:04:33,920 --> 00:04:37,830
+a grape is the nucleus and green peas are chloroplasts.
+
+76
+00:04:37,880 --> 00:04:42,460
+A strength of this model: it shows the parts and where they are,
+
+77
+00:04:42,510 --> 00:04:45,930
+and it is three-dimensional, like a real cell.
+
+78
+00:04:45,980 --> 00:04:48,610
+A limitation: it is far too big,
+
+79
+00:04:48,660 --> 00:04:51,660
+the food wrap cannot control what goes in and out,
+
+80
+00:04:51,710 --> 00:04:54,280
+and there are no mitochondria or cytoplasm.
+
+81
+00:04:54,330 --> 00:04:58,620
+Every model has strengths and limitations.
