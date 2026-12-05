@@ -374845,6 +374845,1006 @@
    "up": true,
    "burned": true,
    "reframed": true
+  },
+  "8.1": {
+   "src": "media/mv/sc7/8-1.mp4?v=8649547",
+   "poster": "media/mv/sc7/8-1_poster.jpg",
+   "srt": "media/mv/sc7/8-1.srt",
+   "dur": 222.11,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Science."
+    ],
+    [
+     2.66,
+     "Lesson 8.1: What are acids?"
+    ],
+    [
+     4.29,
+     "In this lesson, you will learn to describe acids, their properties and safe handling, and test for carbon dioxide and hydrogen."
+    ],
+    [
+     11.98,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.24,
+     "Welcome to Unit 8: Acids and Alkalis."
+    ],
+    [
+     25.92,
+     "Why does vinegar taste sour?"
+    ],
+    [
+     28.35,
+     "Why does soap feel slippery?"
+    ],
+    [
+     30.05,
+     "How can we tell an acid from an alkali without tasting it?"
+    ],
+    [
+     33.57,
+     "In this unit, we'll explore the acids and alkalis all around us,"
+    ],
+    [
+     37.46,
+     "and what happens when they meet."
+    ],
+    [
+     40.06,
+     "Have you ever tasted vinegar or lemon juice?"
+    ],
+    [
+     43.34,
+     "That sharp, sour taste comes from acids."
+    ],
+    [
+     45.78,
+     "Lemons contain citric acid, and vinegar contains ethanoic acid."
+    ],
+    [
+     50.29,
+     "Fizzy drinks contain carbonic acid, and car batteries contain sulfuric acid."
+    ],
+    [
+     55.67,
+     "Nitric acid is used to make fertilisers."
+    ],
+    [
+     58.77,
+     "Acids are inside living things too."
+    ],
+    [
+     61.63,
+     "Your stomach makes hydrochloric acid to kill bacteria and digest food."
+    ],
+    [
+     65.86,
+     "Lactic acid builds up in muscles during exercise, vitamin C is ascorbic acid,"
+    ],
+    [
+     70.52,
+     "and even DNA is an acid!"
+    ],
+    [
+     72.64,
+     "Rainwater is naturally slightly acidic, because carbon dioxide dissolves in it."
+    ],
+    [
+     78.13,
+     "Burning fossil fuels releases acidic pollutants, which make acid rain."
+    ],
+    [
+     82.35,
+     "It harms trees and corrodes statues and buildings."
+    ],
+    [
+     86.02,
+     "In the school lab, we use dilute acids,"
+    ],
+    [
+     88.99,
+     "which have been mixed with water to make them weaker."
+    ],
+    [
+     92.22,
+     "They can still be dangerous,"
+    ],
+    [
+     93.92,
+     "so always check the hazard symbol on the bottle first."
+    ],
+    [
+     97.21,
+     "This one means corrosive."
+    ],
+    [
+     99.38,
+     "Protect yourself and others: wear safety goggles and gloves."
+    ],
+    [
+     104.53,
+     "Never pour acid directly; use a dropper."
+    ],
+    [
+     107.72,
+     "And never pour water into acid."
+    ],
+    [
+     109.62,
+     "Always add the acid slowly to water, to stop it spitting."
+    ],
+    [
+     113.79,
+     "If you spill acid on your skin or clothes,"
+    ],
+    [
+     117.08,
+     "rinse with plenty of water and tell your teacher."
+    ],
+    [
+     120.06,
+     "And never taste a substance to find out whether it is an acid!"
+    ],
+    [
+     124.48,
+     "Acids share some general properties."
+    ],
+    [
+     127.3,
+     "Foods that taste sour are usually acidic."
+    ],
+    [
+     129.83,
+     "But never taste a substance to test it!"
+    ],
+    [
+     132.88,
+     "Acids are corrosive: they can damage materials and burn skin."
+    ],
+    [
+     137.33,
+     "Acids also conduct electricity,"
+    ],
+    [
+     139.22,
+     "which is why sulfuric acid is used in car batteries."
+    ],
+    [
+     143.05,
+     "Acids change the colour of indicators."
+    ],
+    [
+     146.11,
+     "Litmus is an indicator: in an acid, blue litmus paper turns red,"
+    ],
+    [
+     150.04,
+     "and red litmus stays red."
+    ],
+    [
+     152.23,
+     "Acids react with carbonates to produce carbon dioxide gas."
+    ],
+    [
+     156.37,
+     "To test for carbon dioxide, bubble it through limewater."
+    ],
+    [
+     159.79,
+     "The limewater turns milky."
+    ],
+    [
+     162.04,
+     "Acids react with some metals, like magnesium, to produce hydrogen gas."
+    ],
+    [
+     167.04,
+     "To test for hydrogen, hold a lighted splint near it:"
+    ],
+    [
+     170.21,
+     "you'll hear a squeaky pop!"
+    ],
+    [
+     172.45,
+     "Acids also react with alkalis to make a salt and water only."
+    ],
+    [
+     176.85,
+     "This is called neutralisation,"
+    ],
+    [
+     178.69,
+     "and we'll come back to it later in the unit."
+    ],
+    [
+     182.04,
+     "Marble chips are calcium carbonate."
+    ],
+    [
+     184.78,
+     "They are dropped into dilute acid,"
+    ],
+    [
+     186.86,
+     "and the gas is bubbled through clear limewater."
+    ],
+    [
+     189.74,
+     "Predict: what will happen to the limewater?"
+    ],
+    [
+     192.37,
+     "Pause and decide."
+    ],
+    [
+     194.06,
+     "Watch. The chips fizz, and bubbles of gas travel along the tube."
+    ],
+    [
+     199.45,
+     "After a minute, the clear limewater turns milky."
+    ],
+    [
+     203.9,
+     "Explain what you saw."
+    ],
+    [
+     205.91,
+     "Acids react with carbonates to make a salt, water and carbon dioxide gas."
+    ],
+    [
+     210.32,
+     "Carbon dioxide turns limewater milky, so this is the test for carbon dioxide."
+    ],
+    [
+     214.98,
+     "Pause and explain it in your own words."
+    ]
+   ],
+   "times": {
+    "s7u08v1k1": 58.65,
+    "s7u08v1k2": 85.65,
+    "s7u08v1k3": 113.45,
+    "s7u08v1k4": 152.05,
+    "s7u08v1k5": 181.85,
+    "s7u08v1k6": 193.75,
+    "s7u08v1k7": 217.45
+   },
+   "chapters": [
+    [
+     22.24,
+     "Acids and Alkalis"
+    ],
+    [
+     40.06,
+     "Acids around us"
+    ],
+    [
+     86.02,
+     "Working safely with acids"
+    ],
+    [
+     124.48,
+     "Properties of acids (1)"
+    ],
+    [
+     152.23,
+     "Reactions of acids"
+    ],
+    [
+     182.04,
+     "Predict, watch, explain: which gas does an acid make with marble?"
+    ]
+   ],
+   "rev": {
+    "s7u08v1k1": 40.056,
+    "s7u08v1k2": 40.056,
+    "s7u08v1k3": 86.016,
+    "s7u08v1k4": 124.476,
+    "s7u08v1k5": 152.226,
+    "s7u08v1k6": 182.036,
+    "s7u08v1k7": 182.036
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "8.2": {
+   "src": "media/mv/sc7/8-2.mp4?v=3525229",
+   "poster": "media/mv/sc7/8-2_poster.jpg",
+   "srt": "media/mv/sc7/8-2.srt",
+   "dur": 100.67,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Science."
+    ],
+    [
+     2.67,
+     "Lesson 8.2: What are alkalis?"
+    ],
+    [
+     4.43,
+     "In this lesson, you will learn to describe alkalis, their uses and properties."
+    ],
+    [
+     9.17,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     19.47,
+     "Alkalis are the chemical opposites of acids."
+    ],
+    [
+     22.14,
+     "You use them every day: toothpaste, soap and some antacid tablets contain alkalis."
+    ],
+    [
+     27.77,
+     "Strong alkalis clean tough dirt: ammonia solution is used in floor cleaners,"
+    ],
+    [
+     33.15,
+     "and sodium hydroxide, also called caustic soda, is in oven cleaners."
+    ],
+    [
+     37.96,
+     "Alkalis taste bitter and feel soapy, they conduct electricity,"
+    ],
+    [
+     42.49,
+     "and strong alkalis are corrosive,"
+    ],
+    [
+     44.5,
+     "so handle them with the same care as acids."
+    ],
+    [
+     47.13,
+     "Alkalis turn red litmus blue,"
+    ],
+    [
+     48.9,
+     "and they react with acids to make a salt and water."
+    ],
+    [
+     52.66,
+     "Alkalis are all around your home."
+    ],
+    [
+     55.37,
+     "Look at these four products."
+    ],
+    [
+     57.82,
+     "Toothpaste is mildly alkaline."
+    ],
+    [
+     60.42,
+     "It neutralises the acid that bacteria make in your mouth,"
+    ],
+    [
+     63.95,
+     "which helps protect your teeth."
+    ],
+    [
+     66.53,
+     "Soap is alkaline. That is why it feels slippery,"
+    ],
+    [
+     70.26,
+     "and it helps lift grease off your skin."
+    ],
+    [
+     73.36,
+     "Oven cleaner contains sodium hydroxide, a strong alkali."
+    ],
+    [
+     77.53,
+     "It breaks down burnt-on grease, but it is corrosive, so wear gloves."
+    ],
+    [
+     82.37,
+     "Antacid tablets contain weak alkalis or carbonates."
+    ],
+    [
+     86.25,
+     "They neutralise extra stomach acid and ease indigestion."
+    ],
+    [
+     90.37,
+     "Pause and decide: which of these four products would turn red litmus paper blue?"
+    ]
+   ],
+   "times": {
+    "s7u08v2k1": 27.67,
+    "s7u08v2k2": 37.87,
+    "s7u08v2k3": 46.97,
+    "s7u08v2k4": 52.47,
+    "s7u08v2k5": 66.37,
+    "s7u08v2k6": 82.17,
+    "s7u08v2k7": 96.17
+   },
+   "chapters": [
+    [
+     19.47,
+     "Alkalis around us"
+    ],
+    [
+     52.66,
+     "Real life: alkalis at home"
+    ]
+   ],
+   "rev": {
+    "s7u08v2k1": 19.473,
+    "s7u08v2k2": 19.473,
+    "s7u08v2k3": 19.473,
+    "s7u08v2k4": 19.473,
+    "s7u08v2k5": 52.663,
+    "s7u08v2k6": 52.663,
+    "s7u08v2k7": 52.663
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "8.3": {
+   "src": "media/mv/sc7/8-3.mp4?v=7594004",
+   "poster": "media/mv/sc7/8-3_poster.jpg",
+   "srt": "media/mv/sc7/8-3.srt",
+   "dur": 213.3,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.68,
+     "Stage 7 Science."
+    ],
+    [
+     2.64,
+     "Lesson 8.3: Indicators and pH."
+    ],
+    [
+     4.45,
+     "In this lesson, you will learn to use indicators and the pH scale to classify solutions as acidic, neutral or alkaline."
+    ],
+    [
+     11.6,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     21.79,
+     "An indicator changes colour depending on whether a solution is acidic,"
+    ],
+    [
+     26.04,
+     "alkaline or neutral. With litmus: acids turn blue litmus red, alkalis turn red litmus blue,"
+    ],
+    [
+     31.57,
+     "and neutral solutions don't change either colour."
+    ],
+    [
+     35.21,
+     "You can make your own indicator!"
+    ],
+    [
+     37.93,
+     "Chop red cabbage leaves, soak them in hot water for 15 minutes,"
+    ],
+    [
+     41.85,
+     "then strain and cool the purple juice."
+    ],
+    [
+     44.87,
+     "Add the juice to different household liquids and watch the colours change."
+    ],
+    [
+     50.9,
+     "Red cabbage juice turns red in acids, stays purple in neutral solutions,"
+    ],
+    [
+     56.07,
+     "and turns green or yellow in alkalis."
+    ],
+    [
+     58.34,
+     "Turmeric is another natural indicator, turning red-orange in alkalis."
+    ],
+    [
+     63.23,
+     "Red cabbage juice is purple."
+    ],
+    [
+     65.58,
+     "A few drops are added to lemon juice,"
+    ],
+    [
+     67.89,
+     "pure water and baking soda solution."
+    ],
+    [
+     70.14,
+     "Predict: what colour will each cup turn?"
+    ],
+    [
+     72.64,
+     "Pause and decide."
+    ],
+    [
+     74.37,
+     "Watch. The same amount of cabbage juice goes into each cup."
+    ],
+    [
+     79.52,
+     "The lemon juice turns red, the water stays purple,"
+    ],
+    [
+     83.39,
+     "and the baking soda solution turns green."
+    ],
+    [
+     86.63,
+     "Explain what you saw."
+    ],
+    [
+     88.67,
+     "Red cabbage juice is an indicator."
+    ],
+    [
+     90.78,
+     "Lemon juice is an acid, so it turns red."
+    ],
+    [
+     93.25,
+     "Water is neutral, so it stays purple."
+    ],
+    [
+     95.55,
+     "Baking soda is an alkali, so it turns green."
+    ],
+    [
+     98.27,
+     "Pause and explain it in your own words."
+    ],
+    [
+     101.33,
+     "Litmus tells us whether something is acidic or alkaline,"
+    ],
+    [
+     105.4,
+     "but not how acidic or alkaline."
+    ],
+    [
+     107.33,
+     "For that, we use the pH scale, which runs from 0 to 14."
+    ],
+    [
+     111.39,
+     "A pH of 7 is neutral."
+    ],
+    [
+     113.42,
+     "Below 7 is acidic, and the lower the number, the stronger the acid."
+    ],
+    [
+     117.59,
+     "Above 7 is alkaline, and 14 is the most alkaline."
+    ],
+    [
+     121.29,
+     "Battery acid and stomach acid are near the bottom of the scale."
+    ],
+    [
+     125.93,
+     "Lemon juice, vinegar, coffee and milk are acidic too."
+    ],
+    [
+     129.21,
+     "Pure water sits right at 7."
+    ],
+    [
+     131.55,
+     "On the alkaline side, we find baking soda, antacids, ammonia, soap, bleach and,"
+    ],
+    [
+     137.21,
+     "at the very top, drain cleaner."
+    ],
+    [
+     139.8,
+     "To find the pH in the lab, we use Universal Indicator."
+    ],
+    [
+     143.86,
+     "Dip the paper in the solution and compare its colour with the chart."
+    ],
+    [
+     148.05,
+     "A digital pH meter can also give a reading."
+    ],
+    [
+     151.36,
+     "Here are typical pH values of seven everyday substances,"
+    ],
+    [
+     155.5,
+     "measured with a pH meter."
+    ],
+    [
+     157.74,
+     "Lemon juice and vinegar are below 7, so they are acidic."
+    ],
+    [
+     161.91,
+     "Milk is only slightly acidic, and pure water is neutral at 7."
+    ],
+    [
+     165.66,
+     "Baking soda, soap and ammonia are above 7, so they are alkaline."
+    ],
+    [
+     170.26,
+     "Pause and decide: which substance on the chart is the strongest alkali,"
+    ],
+    [
+     175.42,
+     "and which is the strongest acid?"
+    ],
+    [
+     178.07,
+     "Some flowers are natural indicators!"
+    ],
+    [
+     180.91,
+     "Hydrangeas grow blue flowers in acidic soil,"
+    ],
+    [
+     183.65,
+     "and pink or red flowers in neutral to alkaline soil."
+    ],
+    [
+     187.55,
+     "Scientists are even developing indicators for inside the human body."
+    ],
+    [
+     193.23,
+     "The area around a cancer tumour is more acidic than healthy tissue."
+    ],
+    [
+     198.06,
+     "In 2013, a team led by Dr Franz Schilling found that zymonic"
+    ],
+    [
+     201.73,
+     "acid responds to pH and can be detected by MRI scans."
+    ],
+    [
+     204.97,
+     "This could help doctors see whether a treatment is working."
+    ]
+   ],
+   "times": {
+    "s7u08v3k1": 58.19,
+    "s7u08v3k2": 73.99,
+    "s7u08v3k3": 100.99,
+    "s7u08v3k4": 121.09,
+    "s7u08v3k5": 139.59,
+    "s7u08v3k6": 177.69,
+    "s7u08v3k7": 187.29
+   },
+   "chapters": [
+    [
+     21.79,
+     "Indicators: litmus and red cabbage"
+    ],
+    [
+     63.23,
+     "Predict, watch, explain: red cabbage indicator"
+    ],
+    [
+     101.33,
+     "The pH scale"
+    ],
+    [
+     151.36,
+     "Real data: the pH of everyday substances"
+    ],
+    [
+     178.07,
+     "Indicators in nature and medicine"
+    ]
+   ],
+   "rev": {
+    "s7u08v3k1": 21.791,
+    "s7u08v3k2": 63.230999999999995,
+    "s7u08v3k3": 63.230999999999995,
+    "s7u08v3k4": 101.331,
+    "s7u08v3k5": 101.331,
+    "s7u08v3k6": 151.361,
+    "s7u08v3k7": 178.071
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "8.4": {
+   "src": "media/mv/sc7/8-4.mp4?v=6278021",
+   "poster": "media/mv/sc7/8-4_poster.jpg",
+   "srt": "media/mv/sc7/8-4.srt",
+   "dur": 198.31,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Science."
+    ],
+    [
+     2.67,
+     "Lesson 8.4: Neutralisation."
+    ],
+    [
+     4.31,
+     "In this lesson, you will learn to describe neutralisation and its uses, using pH to follow the change."
+    ],
+    [
+     10.51,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     20.82,
+     "Here is an acid with Universal Indicator: red, about pH 1."
+    ],
+    [
+     24.4,
+     "Let's add an alkali, a little at a time."
+    ],
+    [
+     27.54,
+     "As alkali is added, the acidity drops and the pH rises."
+    ],
+    [
+     31.62,
+     "When exactly the right amounts of acid and alkali are mixed,"
+    ],
+    [
+     35.3,
+     "the pH reaches 7 and the solution is neutral."
+    ],
+    [
+     38.05,
+     "This is neutralisation: acid plus alkali gives a salt plus water."
+    ],
+    [
+     42.02,
+     "For example, hydrochloric acid and sodium hydroxide make sodium chloride, table salt,"
+    ],
+    [
+     47.2,
+     "and water."
+    ],
+    [
+     48.48,
+     "Add even more alkali, and the solution becomes alkaline."
+    ],
+    [
+     52.69,
+     "To hit pH 7 exactly,"
+    ],
+    [
+     53.92,
+     "chemists use a burette to add the alkali drop by drop."
+    ],
+    [
+     57.28,
+     "This method is called titration."
+    ],
+    [
+     59.92,
+     "Keep adding alkali after neutralisation, and the pH keeps rising:"
+    ],
+    [
+     64.67,
+     "the solution turns blue-purple, because now it is alkaline."
+    ],
+    [
+     68.97,
+     "An alkali is added to 20 cubic centimetres of dilute acid,"
+    ],
+    [
+     73.2,
+     "and the pH is measured after each addition."
+    ],
+    [
+     76.56,
+     "At first the pH rises only slowly,"
+    ],
+    [
+     79.45,
+     "because there is still plenty of acid left."
+    ],
+    [
+     82.84,
+     "Then, close to 20 cubic centimetres, the pH jumps very quickly through 7,"
+    ],
+    [
+     88.08,
+     "the neutral point. After that, the solution is alkaline."
+    ],
+    [
+     92.2,
+     "Pause and decide: how much alkali was needed to neutralise the acid exactly?"
+    ],
+    [
+     98.36,
+     "Neutralisation is very useful."
+    ],
+    [
+     100.81,
+     "Too much stomach acid causes indigestion, or heartburn."
+    ],
+    [
+     104.2,
+     "Antacid tablets contain alkalis or carbonates that neutralise the extra acid."
+    ],
+    [
+     109.62,
+     "Power stations burning fossil fuels release sulfur dioxide, which causes acid rain."
+    ],
+    [
+     115.44,
+     "They neutralise it with an alkali, calcium hydroxide, in a process called scrubbing."
+    ],
+    [
+     121.25,
+     "Lakes and soils made too acidic by acid rain"
+    ],
+    [
+     124.7,
+     "can be treated with alkaline substances like lime,"
+    ],
+    [
+     127.8,
+     "so plants and animals can thrive again."
+    ],
+    [
+     130.21,
+     "Farmers check the soil's pH for their crops."
+    ],
+    [
+     133.61,
+     "Even your hair care uses neutralisation!"
+    ],
+    [
+     136.8,
+     "Many shampoos are alkaline, and conditioners are slightly acidic,"
+    ],
+    [
+     140.8,
+     "so together they neutralise each other, leaving hair soft and smooth."
+    ],
+    [
+     145.72,
+     "Now it is your turn to shine!"
+    ],
+    [
+     148.13,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     152.75,
+     "Question 1: Blue litmus paper is dipped into lemon juice."
+    ],
+    [
+     157.06,
+     "What colour does it turn?"
+    ],
+    [
+     158.65,
+     "Pause the video now."
+    ],
+    [
+     160.59,
+     "Answer: Red – lemon juice is acidic."
+    ],
+    [
+     164.31,
+     "Question 2: A solution has a pH of 9."
+    ],
+    [
+     167.4,
+     "Is it acidic, neutral or alkaline?"
+    ],
+    [
+     169.56,
+     "Pause the video now."
+    ],
+    [
+     171.47,
+     "Answer: Alkaline – above 7."
+    ],
+    [
+     174.69,
+     "Question 3: What are the products of a neutralisation reaction?"
+    ],
+    [
+     179.4,
+     "Pause the video now."
+    ],
+    [
+     181.32,
+     "Answer: A salt and water."
+    ],
+    [
+     184.45,
+     "Question 4: How do we test for hydrogen gas?"
+    ],
+    [
+     188.01,
+     "Pause the video now."
+    ],
+    [
+     189.97,
+     "Answer: A lighted splint gives a squeaky pop."
+    ]
+   ],
+   "times": {
+    "s7u08v4k1": 37.92,
+    "s7u08v4k2": 59.61,
+    "s7u08v4k3": 68.72,
+    "s7u08v4k4": 98.02,
+    "s7u08v4k5": 121.02,
+    "s7u08v4k6": 169.41,
+    "s7u08v4k7": 187.91
+   },
+   "chapters": [
+    [
+     20.82,
+     "Neutralisation"
+    ],
+    [
+     68.97,
+     "Real data: pH during neutralisation"
+    ],
+    [
+     98.36,
+     "Neutralisation in everyday life"
+    ],
+    [
+     145.72,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s7u08v4k1": 20.815,
+    "s7u08v4k2": 20.815,
+    "s7u08v4k3": 20.815,
+    "s7u08v4k4": 68.975,
+    "s7u08v4k5": 98.365,
+    "s7u08v4k6": 145.715,
+    "s7u08v4k7": 145.715
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  }
 }
