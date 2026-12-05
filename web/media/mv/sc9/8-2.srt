@@ -1,263 +1,275 @@
 1
-00:00:06,800 --> 00:00:10,910
-A race result tells you how far someone ran in a certain time.
+00:00:00,600 --> 00:00:01,760
+Welcome to Camday.
 
 2
-00:00:10,960 --> 00:00:15,220
-But how could you say how fast a chemical reaction goes?
+00:00:01,810 --> 00:00:02,830
+Stage 9 Science.
 
 3
-00:00:15,270 --> 00:00:23,330
-Think of something you could measure every few seconds while a reaction happens.
+00:00:02,880 --> 00:00:07,750
+Lesson 8.2: What is rate of reaction?
 
 4
-00:00:23,380 --> 00:00:28,820
-The rate of reaction is how quickly reactants are used up, or products are made.
+00:00:07,800 --> 00:00:11,370
+A race result tells you how far someone ran in a certain time.
 
 5
-00:00:28,870 --> 00:00:33,150
-Here, marble chips react with acid and make carbon dioxide gas.
+00:00:11,420 --> 00:00:15,180
+But how could you say how fast a chemical reaction goes?
 
 6
-00:00:33,200 --> 00:00:38,780
-We collect the gas in a gas syringe, and read the volume every 30 seconds.
+00:00:15,230 --> 00:00:22,560
+Think of something you could measure every few seconds while a reaction happens.
 
 7
-00:00:38,830 --> 00:00:48,160
-Other ways: measure the mass lost on a balance as the gas escapes, or time how long a cloudy solution takes to hide a cross under the flask.
+00:00:22,610 --> 00:00:27,380
+The rate of reaction is how quickly reactants are used up, or products are made.
 
 8
-00:00:48,210 --> 00:00:48,840
-Your turn.
+00:00:27,430 --> 00:00:31,180
+Here, marble chips react with acid and make carbon dioxide gas.
 
 9
-00:00:48,890 --> 00:00:52,450
-Match each way of measuring rate to what you measure.
+00:00:31,230 --> 00:00:36,200
+We collect the gas in a gas syringe, and read the volume every 30 seconds.
 
 10
-00:00:52,500 --> 00:00:55,970
-Pause the video and match them.
+00:00:36,250 --> 00:00:44,740
+Other ways: measure the mass lost on a balance as the gas escapes, or time how long a cloudy solution takes to hide a cross under the flask.
 
 11
-00:00:56,020 --> 00:01:09,650
-Let's run the reaction and plot the gas volume.
+00:00:44,790 --> 00:00:45,340
+Your turn.
 
 12
-00:01:09,700 --> 00:01:10,910
-Look at the shape.
+00:00:45,390 --> 00:00:47,920
+Choose the best method for each experiment.
 
 13
-00:01:10,960 --> 00:01:15,960
-The line is steepest at the start: that is when the reaction is fastest.
-
-14
-00:01:16,010 --> 00:01:20,440
-Then it gets less steep, and after about 150 seconds it is flat.
-
-15
-00:01:20,490 --> 00:01:22,740
-The reaction has stopped.
-
-16
-00:01:22,790 --> 00:01:23,820
-Read the graph.
-
-17
-00:01:23,870 --> 00:01:27,550
-What volume of gas was made in the first 30 seconds?
-
-18
-00:01:27,600 --> 00:01:32,620
-Pause the video and type your answer with its unit.
-
-19
-00:01:32,670 --> 00:01:34,300
-27 cubic centimetres.
-
-20
-00:01:34,350 --> 00:01:43,980
-Average rate equals the amount of product divided by the time: 27 divided by 30, 0.9 cubic centimetres per second.
-
-21
-00:01:44,030 --> 00:01:44,760
-Your turn.
-
-22
-00:01:44,810 --> 00:01:50,590
-Between 60 and 90 seconds, the volume rose from 44 to 54 cubic centimetres.
-
-23
-00:01:50,640 --> 00:01:55,170
-What was the average rate, in cubic centimetres per second?
-
-24
-00:01:55,220 --> 00:01:59,450
-Pause the video and type your answer.
-
-25
-00:01:59,500 --> 00:02:01,660
-Why does the reaction slow down?
-
-26
-00:02:01,710 --> 00:02:04,350
-Particles react only when they collide.
-
-27
-00:02:04,400 --> 00:02:12,640
-And only effective collisions make products: the particles must hit with enough energy, and the right way round.
-
-28
-00:02:12,690 --> 00:02:18,080
-At the start there are many reactant particles, so many collisions every second.
-
-29
-00:02:18,130 --> 00:02:24,680
-As the reactants are used up there are fewer particles, fewer collisions, and the reaction slows.
-
-30
-00:02:24,730 --> 00:02:27,680
-It stops when one reactant runs out.
-
-31
-00:02:27,730 --> 00:02:30,420
-Here is an energy picture of a reaction.
-
-32
-00:02:30,470 --> 00:02:35,010
-The reactants must get over a hump before they can become products.
-
-33
-00:02:35,060 --> 00:02:41,460
-The height of the hump is the activation energy: the minimum energy a collision needs.
-
-34
-00:02:41,510 --> 00:02:42,020
-Predict.
-
-35
-00:02:42,070 --> 00:02:47,160
-A pair of particles collides with less energy than the activation energy.
-
-36
-00:02:47,210 --> 00:02:48,070
-What happens?
-
-37
-00:02:48,120 --> 00:02:51,370
-Pause the video and choose.
-
-38
-00:02:51,420 --> 00:02:51,790
-Watch.
-
-39
-00:02:51,840 --> 00:02:57,400
-This collision did not have enough energy: the particles bounce apart, unchanged.
-
-40
-00:02:57,450 --> 00:03:03,720
-This one had enough energy: it gets over the hump and makes products.
-
-41
-00:03:03,770 --> 00:03:09,310
-A student repeats the marble chip reaction, but with smaller chips.
-
-42
-00:03:09,360 --> 00:03:16,440
-Here are the results every 30 seconds: 40, 56, 60, 61 and 61 cubic centimetres.
-
-43
-00:03:16,490 --> 00:03:17,140
-Your turn.
-
-44
-00:03:17,190 --> 00:03:20,900
-Match each statement to the set of chips it describes.
-
-45
-00:03:20,950 --> 00:03:24,470
+00:00:47,970 --> 00:00:51,190
 Pause the video and match them.
 
-46
-00:03:24,520 --> 00:03:33,470
-The small chips make more gas in the first 30 seconds, so they react faster, and they stop sooner, at about 120 seconds.
+14
+00:00:51,240 --> 00:01:04,460
+Let's run the reaction and plot the gas volume.
 
-47
-00:03:33,520 --> 00:03:40,170
-Both end at 61 cubic centimetres, because the same amounts of reactants were used.
+15
+00:01:04,510 --> 00:01:05,540
+Look at the shape.
 
-48
-00:03:40,220 --> 00:03:46,080
-Some students think the flat part of a rate graph means the reaction is very slow.
+16
+00:01:05,590 --> 00:01:09,890
+The line is steepest at the start: that is when the reaction is fastest.
 
-49
-00:03:46,130 --> 00:03:49,180
-Look at the readings: 61, then 61, then 61.
+17
+00:01:09,940 --> 00:01:13,760
+Then it gets less steep, and after about 150 seconds it is flat.
 
-50
-00:03:49,230 --> 00:03:51,130
-Nothing more is being made.
+18
+00:01:13,810 --> 00:01:15,820
+The reaction has stopped.
 
-51
-00:03:51,180 --> 00:03:56,580
-Flat means the reaction has stopped, because a reactant has run out.
+19
+00:01:15,870 --> 00:01:16,750
+Read the graph.
 
-52
-00:03:56,630 --> 00:03:57,270
+20
+00:01:16,800 --> 00:01:20,010
+What volume of gas was made in the first 30 seconds?
+
+21
+00:01:20,060 --> 00:01:24,600
+Pause the video and type your answer with its unit.
+
+22
+00:01:24,650 --> 00:01:26,070
+27 cubic centimetres.
+
+23
+00:01:26,120 --> 00:01:34,610
+Average rate equals the amount of product divided by the time: 27 divided by 30, 0.9 cubic centimetres per second.
+
+24
+00:01:34,660 --> 00:01:35,290
 Your turn.
 
+25
+00:01:35,340 --> 00:01:40,330
+Between 60 and 90 seconds, the volume rose from 44 to 54 cubic centimetres.
+
+26
+00:01:40,380 --> 00:01:44,310
+What was the average rate, in cubic centimetres per second?
+
+27
+00:01:44,360 --> 00:01:48,200
+Pause the video and type your answer.
+
+28
+00:01:48,250 --> 00:01:50,130
+Why does the reaction slow down?
+
+29
+00:01:50,180 --> 00:01:52,490
+Particles react only when they collide.
+
+30
+00:01:52,540 --> 00:01:59,800
+And only effective collisions make products: the particles must hit with enough energy, and the right way round.
+
+31
+00:01:59,850 --> 00:02:04,600
+At the start there are many reactant particles, so many collisions every second.
+
+32
+00:02:04,650 --> 00:02:10,430
+As the reactants are used up there are fewer particles, fewer collisions, and the reaction slows.
+
+33
+00:02:10,480 --> 00:02:13,140
+It stops when one reactant runs out.
+
+34
+00:02:13,190 --> 00:02:15,540
+Here is an energy picture of a reaction.
+
+35
+00:02:15,590 --> 00:02:19,550
+The reactants must get over a hump before they can become products.
+
+36
+00:02:19,600 --> 00:02:25,240
+The height of the hump is the activation energy: the minimum energy a collision needs.
+
+37
+00:02:25,290 --> 00:02:25,730
+Predict.
+
+38
+00:02:25,780 --> 00:02:30,200
+A pair of particles collides with less energy than the activation energy.
+
+39
+00:02:30,250 --> 00:02:31,000
+What happens?
+
+40
+00:02:31,050 --> 00:02:34,050
+Pause the video and choose.
+
+41
+00:02:34,100 --> 00:02:34,410
+Watch.
+
+42
+00:02:34,460 --> 00:02:39,270
+This collision did not have enough energy: the particles bounce apart, unchanged.
+
+43
+00:02:39,320 --> 00:02:44,970
+This one had enough energy: it gets over the hump and makes products.
+
+44
+00:02:45,020 --> 00:02:49,810
+A student repeats the marble chip reaction, but with smaller chips.
+
+45
+00:02:49,860 --> 00:02:56,070
+Here are the results every 30 seconds: 40, 56, 60, 61 and 61 cubic centimetres.
+
+46
+00:02:56,120 --> 00:02:56,660
+Your turn.
+
+47
+00:02:56,710 --> 00:02:59,840
+Match each statement to the set of chips it describes.
+
+48
+00:02:59,890 --> 00:03:03,070
+Pause the video and match them.
+
+49
+00:03:03,120 --> 00:03:10,800
+The small chips make more gas in the first 30 seconds, so they react faster, and they stop sooner, at about 120 seconds.
+
+50
+00:03:10,850 --> 00:03:16,640
+Both end at 61 cubic centimetres, because the same amounts of reactants were used.
+
+51
+00:03:16,690 --> 00:03:21,860
+Some students think the flat part of a rate graph means the reaction is very slow.
+
+52
+00:03:21,910 --> 00:03:24,600
+Look at the readings: 61, then 61, then 61.
+
 53
-00:03:57,320 --> 00:04:00,120
-Complete the sentence about a rate graph.
+00:03:24,650 --> 00:03:26,320
+Nothing more is being made.
 
 54
-00:04:00,170 --> 00:04:04,510
-Pause the video and type the missing words.
+00:03:26,370 --> 00:03:31,200
+Flat means the reaction has stopped, because a reactant has run out.
 
 55
-00:04:04,560 --> 00:04:07,730
-So, how could you say how fast a reaction goes?
+00:03:31,250 --> 00:03:31,910
+Your turn.
 
 56
-00:04:07,780 --> 00:04:14,040
-Answer for yourself, then listen.
+00:03:31,960 --> 00:03:35,160
+Work out the rate between 120 and 180 seconds.
 
 57
-00:04:14,090 --> 00:04:18,910
-Measure the amount of product, like the volume of gas, at regular times.
+00:03:35,210 --> 00:03:39,100
+Pause the video and type the answer.
 
 58
-00:04:18,960 --> 00:04:21,680
-The rate is how much is made each second.
+00:03:39,150 --> 00:03:41,910
+So, how could you say how fast a reaction goes?
 
 59
-00:04:21,730 --> 00:04:28,590
-The steepest part of the graph is the fastest, and a flat line means the reaction has stopped.
+00:03:41,960 --> 00:03:47,930
+Answer for yourself, then listen.
 
 60
-00:04:28,640 --> 00:04:29,210
-Remember.
+00:03:47,980 --> 00:03:52,160
+Measure the amount of product, like the volume of gas, at regular times.
 
 61
-00:04:29,260 --> 00:04:34,390
-Particles react only when they collide with at least the activation energy.
+00:03:52,210 --> 00:03:54,570
+The rate is how much is made each second.
 
 62
-00:04:34,440 --> 00:04:40,530
-Reactions slow down as reactants are used up, because there are fewer collisions.
+00:03:54,620 --> 00:04:00,630
+The steepest part of the graph is the fastest, and a flat line means the reaction has stopped.
 
 63
-00:04:40,580 --> 00:04:41,580
-One last check.
+00:04:00,680 --> 00:04:01,170
+Remember.
 
 64
-00:04:41,630 --> 00:04:44,080
-Explain why the reaction slows down.
+00:04:01,220 --> 00:04:05,630
+Particles react only when they collide with at least the activation energy.
 
 65
-00:04:44,130 --> 00:04:48,820
-Pause the video and choose the best explanation.
+00:04:05,680 --> 00:04:10,990
+Reactions slow down as reactants are used up, because there are fewer collisions.
 
 66
-00:04:48,870 --> 00:04:53,950
+00:04:11,040 --> 00:04:11,910
+One last check.
+
+67
+00:04:11,960 --> 00:04:14,120
+Explain why the reaction slows down.
+
+68
+00:04:14,170 --> 00:04:18,460
+Pause the video and choose the best explanation.
+
+69
+00:04:18,510 --> 00:04:24,470
 Great work! Now practise lesson 8.2 on Camday.

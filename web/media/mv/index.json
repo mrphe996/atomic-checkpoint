@@ -356617,1099 +356617,1146 @@
  },
  "sc9": {
   "8.3": {
-   "src": "media/mv/sc9/8-3.mp4?v=14940825",
+   "src": "media/mv/sc9/8-3.mp4?v=17698110",
    "poster": "media/mv/sc9/8-3_poster.jpg",
    "srt": "media/mv/sc9/8-3.srt",
-   "dur": 373.84,
+   "dur": 338.0,
    "captions": [
     [
-     8.01,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.79,
+     "Stage 9 Science."
+    ],
+    [
+     2.85,
+     "Lesson 8.3: What factors affect the rate of reaction?"
+    ],
+    [
+     7.8,
      "A lump of coal burns slowly in a fire."
     ],
     [
-     10.45,
+     9.96,
      "But fine coal dust floating in the air of a mine can explode in a flash."
     ],
     [
-     15.61,
+     14.6,
      "Both are coal."
     ],
     [
-     16.57,
+     15.41,
      "The same substance, reacting with the same oxygen."
     ],
     [
-     19.96,
+     18.31,
      "So why is the dust so much more dangerous?"
     ],
     [
-     22.81,
+     20.75,
      "Hold that question: you will answer it at the end."
     ],
     [
-     28.25,
+     25.7,
      "The rate of a reaction tells us how fast the products are made."
     ],
     [
-     32.41,
+     29.27,
      "When a reaction gives off a gas, we can collect the gas in a gas syringe, and read its volume every 20 seconds."
     ],
     [
-     40.27,
+     36.13,
      "Your turn."
     ],
     [
-     40.97,
-     "Which piece of apparatus collects and measures the gas?"
+     36.8,
+     "The gas syringe reads 24 cubic centimetres at 20 seconds, and 40 at 40 seconds."
     ],
     [
-     44.8,
-     "Pause the video and type its name."
+     42.12,
+     "Find the average rate between those times."
     ],
     [
-     48.56,
+     44.95,
+     "Pause the video and type the answer."
+    ],
+    [
+     48.78,
      "Two tablets of the same mass react with equal volumes of water, at the same temperature."
     ],
     [
-     54.57,
+     54.0,
      "Tablet A is crushed into a powder."
     ],
     [
-     56.89,
+     56.02,
      "Tablet B is whole."
     ],
     [
-     58.12,
+     57.09,
      "Everything else is kept the same: only the surface area changes."
     ],
     [
-     63.03,
+     61.44,
      "Predict."
     ],
     [
-     63.59,
+     61.93,
      "How will the two lines on the graph compare?"
     ],
     [
-     66.65,
+     64.58,
      "Pause the video and choose."
     ],
     [
-     69.92,
+     67.61,
      "Let's run both experiments, side by side."
     ],
     [
-     85.24,
+     82.58,
      "Line A is steeper at the start, and it levels off sooner."
     ],
     [
-     89.09,
+     86.02,
      "The crushed tablet reacts faster."
     ],
     [
-     91.32,
+     88.02,
      "But look at the end: both lines finish at about the same height, close to 56 cubic centimetres."
     ],
     [
-     98.29,
+     94.3,
      "Read the graph."
     ],
     [
-     99.36,
+     95.22,
      "What volume of gas had tablet A made after 20 seconds?"
     ],
     [
-     103.22,
+     98.55,
      "Pause the video and type your answer with its unit."
     ],
     [
-     108.27,
+     103.08,
      "Go up from 20 seconds to line A, then across to the axis: 36 cubic centimetres."
     ],
     [
-     114.34,
+     108.28,
      "Tablet B had made only 16 by then."
     ],
     [
-     117.5,
+     111.07,
      "Your turn."
     ],
     [
-     118.18,
+     111.66,
      "Match each feature of a rate graph to what it tells you."
     ],
     [
-     121.97,
+     114.97,
      "Pause the video and match them."
     ],
     [
-     125.48,
+     118.2,
      "To react, particles must collide with each other, hard enough."
     ],
     [
-     129.75,
+     121.82,
      "This is collision theory."
     ],
     [
-     131.48,
+     123.28,
      "Water particles can only hit the particles on the outside of the tablet."
     ],
     [
-     137.0,
+     128.04,
      "In this flat drawing, one lump has 4 edges of 160 units: 640 units of surface."
     ],
     [
-     143.42,
+     133.63,
      "Cut it into 16 small pieces: each has 160 units, so 2560 in total."
     ],
     [
-     148.86,
+     138.36,
      "Four times as much surface for the water to hit."
     ],
     [
-     153.36,
+     142.35,
      "More surface means more collisions every second, so a faster reaction."
     ],
     [
-     158.01,
+     146.41,
      "The mass is the same, so the total amount of gas is the same."
     ],
     [
-     162.61,
+     150.5,
      "Temperature works in a different way."
     ],
     [
-     165.17,
+     152.7,
      "In hot water, the particles move faster."
     ],
     [
-     167.94,
+     155.08,
      "They collide more often, and with more energy, so more collisions are hard enough to react."
     ],
     [
-     174.79,
+     161.05,
      "Concentration means how many reactant particles are in the same volume."
     ],
     [
-     179.76,
+     165.36,
      "In a concentrated solution there are more particles to collide with, so more collisions each second."
     ],
     [
-     187.31,
+     171.98,
      "Your turn."
     ],
     [
-     188.0,
+     172.57,
      "Match each change to the reason it makes the reaction faster."
     ],
     [
-     192.23,
+     176.23,
      "Pause the video and match them."
     ],
     [
-     195.78,
+     179.48,
      "A class timed how long whole tablets took to stop fizzing, in water at four temperatures."
     ],
     [
-     201.76,
+     184.8,
      "Each test was done three times."
     ],
     [
-     204.39,
+     187.2,
      "Look along each row."
     ],
     [
-     205.7,
+     188.39,
      "Repeated results should be close to each other."
     ],
     [
-     208.79,
+     191.19,
      "Is there one result that does not fit the pattern?"
     ],
     [
-     214.12,
+     196.22,
      "Find the anomalous result."
     ],
     [
-     215.91,
+     197.77,
      "Pause the video and type the time that does not fit, in seconds."
     ],
     [
-     221.71,
+     203.0,
      "At 40 degrees, 31 and 33 seconds are close, but 47 seconds is far away."
     ],
     [
-     227.03,
+     207.62,
      "It is anomalous."
     ],
     [
-     228.23,
+     208.66,
      "Perhaps the tablet was not fully in the water, or the timer started late."
     ],
     [
-     233.71,
+     213.42,
      "We leave it out, or repeat that test."
     ],
     [
-     237.03,
+     216.38,
      "The mean of the two good results is 31 plus 33, divided by 2: 32 seconds."
     ],
     [
-     243.0,
+     221.5,
      "The means are 95, 62, 32 and 18 seconds: the hotter the water, the shorter the time, so the faster the reaction."
     ],
     [
-     252.7,
+     229.89,
      "Ana looks at the means and writes a conclusion: doubling the temperature always halves the time taken."
     ],
     [
-     259.64,
+     236.47,
      "Evaluate."
     ],
     [
-     260.27,
+     237.0,
      "Is Ana's conclusion supported by the data?"
     ],
     [
-     263.21,
+     239.47,
      "Pause the video and choose."
     ],
     [
-     266.51,
+     242.45,
      "Check each doubling."
     ],
     [
-     268.12,
+     243.85,
      "From 20 to 40 degrees, the time goes from 62 to 32: about half."
     ],
     [
-     273.22,
+     248.27,
      "But from 10 to 20 degrees, it goes from 95 to 62: not half."
     ],
     [
-     277.99,
+     252.4,
      "So the data support the trend, hotter is faster, but not the word always."
     ],
     [
-     284.44,
+     258.06,
      "There are limits too."
     ],
     [
-     285.88,
+     259.31,
      "Only four temperatures were tested, and judging when fizzing stops by eye is hard to do exactly."
     ],
     [
-     292.47,
+     265.05,
      "A gas syringe would give more precise data."
     ],
     [
-     295.97,
+     268.17,
      "Two students look at lines A and B."
     ],
     [
-     298.33,
+     270.22,
      "Zara says: the crushed tablet reacted faster, so it made more gas."
     ],
     [
-     302.77,
+     274.07,
      "Omar says: it reacted faster, but made the same amount of gas."
     ],
     [
-     307.49,
+     278.24,
      "The deciding detail is the end of each line."
     ],
     [
-     310.64,
+     280.95,
      "A finishes at 56 cubic centimetres, B at 55."
     ],
     [
-     313.78,
+     283.66,
      "Within the accuracy of the measurement, they are the same."
     ],
     [
-     317.92,
+     287.22,
      "The same mass of tablet can only make the same amount of gas."
     ],
     [
-     322.28,
+     290.98,
      "Omar is right."
     ],
     [
-     323.83,
+     292.39,
      "Now answer the opening question yourself."
     ],
     [
-     326.68,
+     294.82,
      "Why does coal dust explode, when a lump of coal only burns slowly?"
     ],
     [
-     331.27,
+     298.73,
      "Think about collisions."
     ],
     [
-     337.42,
+     304.64,
      "Coal dust has a huge surface area."
     ],
     [
-     339.74,
+     306.65,
      "Oxygen particles can collide with far more coal particles every second, so the reaction is so fast that it is an explosion."
     ],
     [
-     348.66,
+     314.46,
      "Remember."
     ],
     [
-     349.29,
+     315.01,
      "Higher temperature, higher concentration and larger surface area all make a reaction faster, because they cause more successful collisions every second."
     ],
     [
-     359.9,
+     324.24,
      "A faster reaction gives a steeper graph, but the same amount of product."
     ],
     [
-     364.92,
+     328.61,
      "And check any anomalous result by repeating it."
     ],
     [
-     368.75,
+     332.01,
      "Great work! Now practise lesson 8.3 on Camday."
     ]
    ],
    "times": {
-    "s9u08v3k1": 47.51,
-    "s9u08v3k2": 68.87,
-    "s9u08v3k3": 107.22,
-    "s9u08v3k6": 124.43,
-    "s9u08v3k4": 194.73,
-    "s9u08v3k5": 220.66,
-    "s9u08v3k7": 265.46
+    "s9u08v3k1": 47.73,
+    "s9u08v3k2": 66.56,
+    "s9u08v3k3": 102.03,
+    "s9u08v3k6": 117.15,
+    "s9u08v3k4": 178.43,
+    "s9u08v3k5": 201.95,
+    "s9u08v3k7": 241.4
    },
    "chapters": [
     [
-     7.76,
+     7.55,
      "Powder danger"
     ],
     [
-     28.0,
+     25.45,
      "Measuring a rate"
     ],
     [
-     48.31,
+     48.53,
      "Predict, watch, explain: crushed or whole?"
     ],
     [
-     125.23,
+     117.95,
      "Why? Collisions and surface area"
     ],
     [
-     162.36,
+     150.25,
      "Temperature and concentration"
     ],
     [
-     195.53,
+     179.23,
      "Class data: an anomalous result"
     ],
     [
-     252.45,
+     229.64,
      "New situation: evaluate a conclusion"
     ],
     [
-     295.72,
+     267.92,
      "Common mistake: faster means more?"
     ],
     [
-     323.58,
+     292.14,
      "Back to the coal dust"
     ]
    ],
    "rev": {
-    "s9u08v3k1": 28.0,
-    "s9u08v3k2": 48.31,
-    "s9u08v3k3": 48.31,
-    "s9u08v3k6": 48.31,
-    "s9u08v3k4": 162.36,
-    "s9u08v3k5": 195.53,
-    "s9u08v3k7": 252.45
+    "s9u08v3k1": 25.45,
+    "s9u08v3k2": 48.53,
+    "s9u08v3k3": 48.53,
+    "s9u08v3k6": 48.53,
+    "s9u08v3k4": 150.25,
+    "s9u08v3k5": 179.23,
+    "s9u08v3k7": 229.64
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "8.1": {
-   "src": "media/mv/sc9/8-1.mp4?v=9280504",
+   "src": "media/mv/sc9/8-1.mp4?v=11695411",
    "poster": "media/mv/sc9/8-1_poster.jpg",
    "srt": "media/mv/sc9/8-1.srt",
-   "dur": 282.2,
+   "dur": 256.84,
    "captions": [
     [
-     6.57,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.86,
+     "Stage 9 Science."
+    ],
+    [
+     2.99,
+     "Lesson 8.1: Chemical reactions."
+    ],
+    [
+     7.8,
      "A firework explodes in a fraction of a second."
     ],
     [
-     9.68,
+     10.52,
      "Rust creeps over an old bicycle for years."
     ],
     [
-     12.53,
+     13.0,
      "Both are chemical reactions."
     ],
     [
-     14.97,
+     15.2,
      "In this unit you will find out why some reactions are fast and others slow."
     ],
     [
-     20.08,
+     19.57,
      "First, what do all chemical reactions have in common?"
     ],
     [
-     25.74,
+     24.71,
      "In a physical change, like melting or dissolving, no new substance forms, and the change can usually be reversed."
     ],
     [
-     33.44,
+     31.4,
      "Ice melts into water, and the water can freeze again."
     ],
     [
-     37.6,
+     35.09,
      "In a chemical change, like burning, rusting or cooking, the atoms rearrange to make new substances."
     ],
     [
-     44.38,
+     40.97,
      "You cannot simply turn toast back into bread."
     ],
     [
-     48.0,
+     44.19,
      "Your turn."
     ],
     [
-     48.7,
-     "Match each change to its type."
+     44.79,
+     "Match each observation to what it is evidence for."
     ],
     [
-     50.77,
+     47.79,
      "Pause the video and match them."
     ],
     [
-     54.32,
+     51.04,
      "Let's watch a reaction at the level of atoms."
     ],
     [
-     57.5,
+     53.8,
      "Hydrogen reacts with oxygen to make water."
     ],
     [
-     60.47,
+     56.37,
      "On the left: two hydrogen molecules and one oxygen molecule."
     ],
     [
-     64.71,
+     60.03,
      "That is 4 hydrogen atoms and 2 oxygen atoms."
     ],
     [
-     68.37,
+     63.28,
      "In the reaction, the bonds break and the atoms join up in a new way, as two water molecules."
     ],
     [
-     75.93,
+     70.14,
      "Count the atoms on the right."
     ],
     [
-     77.93,
+     71.88,
      "How many hydrogen atoms are there now?"
     ],
     [
-     80.56,
+     74.16,
      "Pause the video and type the number."
     ],
     [
-     84.45,
+     77.72,
      "Still 4 hydrogen atoms, and still 2 oxygen atoms."
     ],
     [
-     87.92,
+     80.76,
      "Atoms are not created or destroyed, only rearranged."
     ],
     [
-     91.6,
+     83.99,
      "So the total mass stays the same."
     ],
     [
-     93.94,
+     86.04,
      "This is conservation of mass."
     ],
     [
-     96.55,
+     88.4,
      "A tablet fizzes in water in a flask on a balance."
     ],
     [
-     100.05,
+     91.4,
      "The reading starts at 100 grams."
     ],
     [
-     102.35,
+     93.36,
      "First the flask is sealed with a stopper, so no gas can escape."
     ],
     [
-     107.41,
+     97.78,
      "Predict."
     ],
     [
-     107.96,
+     98.27,
      "What will the balance read when the fizzing stops?"
     ],
     [
-     111.44,
+     101.34,
      "Pause the video and choose."
     ],
     [
-     114.73,
+     104.4,
      "Let's watch."
     ],
     [
-     115.59,
+     105.18,
      "Bubbles of gas form, but they cannot escape."
     ],
     [
-     118.76,
+     108.03,
      "At the end the balance still reads 100 grams."
     ],
     [
-     124.55,
+     113.49,
      "Now the same test in an open flask."
     ],
     [
-     127.05,
+     115.64,
      "This time the gas escapes into the air, and the reading falls to 99.2 grams."
     ],
     [
-     135.04,
+     122.85,
      "The atoms in the escaping gas still exist."
     ],
     [
-     137.9,
+     125.31,
      "They have simply left the flask, so the balance cannot weigh them."
     ],
     [
-     142.39,
+     129.18,
      "That is why burnt wood seems lighter: its gases escape into the air."
     ],
     [
-     147.56,
+     133.71,
      "Your turn."
     ],
     [
-     148.24,
+     134.3,
      "In the open flask, how much mass was lost, in grams?"
     ],
     [
-     151.74,
+     137.36,
      "Pause the video and type your answer."
     ],
     [
-     155.63,
+     140.93,
      "Energy is not created or destroyed in a reaction either."
     ],
     [
-     159.5,
+     144.32,
      "It is transferred."
     ],
     [
-     160.75,
+     145.4,
      "When charcoal burns, energy in its chemical store is transferred to the surroundings as heat and light."
     ],
     [
-     167.88,
+     151.62,
      "That is an exothermic reaction."
     ],
     [
-     170.57,
+     154.04,
      "In photosynthesis it goes the other way: light from the Sun is transferred into the chemical store in glucose."
     ],
     [
-     178.12,
+     160.65,
      "In respiration, the chemical store in glucose is transferred to cells, for life."
     ],
     [
-     184.17,
+     166.0,
      "Your turn."
     ],
     [
-     184.87,
-     "Match each reaction to its energy transfer."
+     166.61,
+     "Use the same ideas for new examples."
     ],
     [
-     187.88,
+     168.78,
      "Pause the video and match them."
     ],
     [
-     191.45,
+     172.05,
      "A candle stands on a balance and burns for ten minutes."
     ],
     [
-     195.64,
+     175.68,
      "The reading drops from 50 grams to 47 grams."
     ],
     [
-     199.55,
+     179.14,
      "Explain."
     ],
     [
-     200.09,
+     179.62,
      "Ali says this proves that mass is destroyed when things burn."
     ],
     [
-     204.22,
+     183.27,
      "Is he right?"
     ],
     [
-     205.03,
+     183.99,
      "Pause the video and choose."
     ],
     [
-     208.25,
+     187.01,
      "No."
     ],
     [
-     208.45,
+     187.18,
      "The wax reacts with oxygen to make carbon dioxide and water vapour, and those gases escape into the air."
     ],
     [
-     215.45,
+     193.25,
      "If we caught every product, the total mass would be the mass of the wax plus the oxygen it used."
     ],
     [
-     222.47,
+     199.39,
      "Some students say that in a reaction, the reactants get used up and disappear."
     ],
     [
-     227.75,
+     204.0,
      "Look again at the atoms: none of them disappear."
     ],
     [
-     231.01,
+     206.84,
      "The substances change, but every atom is still there, in a new arrangement."
     ],
     [
-     236.64,
+     211.82,
      "Your turn."
     ],
     [
-     237.34,
-     "Complete the sentence about conservation of mass."
+     212.46,
+     "2.4 grams of magnesium burns in a sealed jar and makes 4.0 grams of magnesium oxide."
     ],
     [
-     240.8,
-     "Pause the video and type the missing words."
+     217.81,
+     "What mass of oxygen reacted?"
     ],
     [
-     245.23,
+     219.59,
+     "Pause the video and type the answer."
+    ],
+    [
+     223.28,
      "So the firework and the rust follow the same rules."
     ],
     [
-     248.73,
+     226.31,
      "In both, atoms rearrange into new substances, mass is conserved, and energy is transferred."
     ],
     [
-     254.97,
+     231.7,
      "The difference is the speed: the rate of reaction, which is the next lesson."
     ],
     [
-     260.73,
+     236.75,
      "Remember."
     ],
     [
-     261.36,
+     237.29,
      "A chemical change makes new substances by rearranging atoms."
     ],
     [
-     265.54,
+     240.89,
      "Mass is conserved because atoms are not created or destroyed."
     ],
     [
-     269.79,
+     244.56,
      "Energy is conserved too: it is transferred, for example from a chemical store to heat and light."
     ],
     [
-     277.03,
+     250.87,
      "Great work! Now practise lesson 8.1 on Camday."
     ]
    ],
    "times": {
-    "s9u08v1k1": 53.27,
-    "s9u08v1k2": 83.4,
-    "s9u08v1k3": 113.68,
-    "s9u08v1k4": 154.58,
-    "s9u08v1k5": 190.4,
-    "s9u08v1k6": 207.2,
-    "s9u08v1k7": 244.18
+    "s9u08v1k1": 49.99,
+    "s9u08v1k2": 76.67,
+    "s9u08v1k3": 103.35,
+    "s9u08v1k4": 139.88,
+    "s9u08v1k5": 171.0,
+    "s9u08v1k6": 185.96,
+    "s9u08v1k7": 222.23
    },
    "chapters": [
     [
-     6.32,
+     7.55,
      "Fast and slow"
     ],
     [
-     25.49,
+     24.46,
      "Physical or chemical?"
     ],
     [
-     54.07,
+     50.8,
      "Atoms are rearranged"
     ],
     [
-     96.3,
+     88.15,
      "Predict, watch, explain: does the mass change?"
     ],
     [
-     155.38,
+     140.68,
      "Energy is conserved too"
     ],
     [
-     191.19,
+     171.8,
      "New situation: a burning candle"
     ],
     [
-     222.22,
+     199.14,
      "Common mistake: 'the atoms are used up'"
     ],
     [
-     244.98,
+     223.03,
      "Fast or slow, the same rules"
     ]
    ],
    "rev": {
-    "s9u08v1k1": 25.49,
-    "s9u08v1k2": 54.07,
-    "s9u08v1k3": 96.3,
-    "s9u08v1k4": 96.3,
-    "s9u08v1k5": 155.38,
-    "s9u08v1k6": 191.19,
-    "s9u08v1k7": 222.22
+    "s9u08v1k1": 24.46,
+    "s9u08v1k2": 50.8,
+    "s9u08v1k3": 88.15,
+    "s9u08v1k4": 88.15,
+    "s9u08v1k5": 140.68,
+    "s9u08v1k6": 171.8,
+    "s9u08v1k7": 199.14
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "8.2": {
-   "src": "media/mv/sc9/8-2.mp4?v=10303182",
+   "src": "media/mv/sc9/8-2.mp4?v=12451883",
    "poster": "media/mv/sc9/8-2_poster.jpg",
    "srt": "media/mv/sc9/8-2.srt",
-   "dur": 294.0,
+   "dur": 264.52,
    "captions": [
     [
-     6.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.81,
+     "Stage 9 Science."
+    ],
+    [
+     2.88,
+     "Lesson 8.2: What is rate of reaction?"
+    ],
+    [
+     7.8,
      "A race result tells you how far someone ran in a certain time."
     ],
     [
-     10.96,
+     11.42,
      "But how could you say how fast a chemical reaction goes?"
     ],
     [
-     15.27,
+     15.23,
      "Think of something you could measure every few seconds while a reaction happens."
     ],
     [
-     23.38,
+     22.61,
      "The rate of reaction is how quickly reactants are used up, or products are made."
     ],
     [
-     28.87,
+     27.43,
      "Here, marble chips react with acid and make carbon dioxide gas."
     ],
     [
-     33.2,
+     31.23,
      "We collect the gas in a gas syringe, and read the volume every 30 seconds."
     ],
     [
-     38.83,
+     36.25,
      "Other ways: measure the mass lost on a balance as the gas escapes, or time how long a cloudy solution takes to hide a cross under the flask."
     ],
     [
-     48.21,
+     44.79,
      "Your turn."
     ],
     [
-     48.89,
-     "Match each way of measuring rate to what you measure."
+     45.39,
+     "Choose the best method for each experiment."
     ],
     [
-     52.5,
+     47.97,
      "Pause the video and match them."
     ],
     [
-     56.02,
+     51.24,
      "Let's run the reaction and plot the gas volume."
     ],
     [
-     69.7,
+     64.51,
      "Look at the shape."
     ],
     [
-     70.96,
+     65.59,
      "The line is steepest at the start: that is when the reaction is fastest."
     ],
     [
-     76.01,
+     69.94,
      "Then it gets less steep, and after about 150 seconds it is flat."
     ],
     [
-     80.49,
+     73.81,
      "The reaction has stopped."
     ],
     [
-     82.79,
+     75.87,
      "Read the graph."
     ],
     [
-     83.87,
+     76.8,
      "What volume of gas was made in the first 30 seconds?"
     ],
     [
-     87.6,
+     80.06,
      "Pause the video and type your answer with its unit."
     ],
     [
-     92.67,
+     84.65,
      "27 cubic centimetres."
     ],
     [
-     94.35,
+     86.12,
      "Average rate equals the amount of product divided by the time: 27 divided by 30, 0.9 cubic centimetres per second."
     ],
     [
-     104.03,
+     94.66,
      "Your turn."
     ],
     [
-     104.81,
+     95.34,
      "Between 60 and 90 seconds, the volume rose from 44 to 54 cubic centimetres."
     ],
     [
-     110.64,
+     100.38,
      "What was the average rate, in cubic centimetres per second?"
     ],
     [
-     115.22,
+     104.36,
      "Pause the video and type your answer."
     ],
     [
-     119.5,
+     108.25,
      "Why does the reaction slow down?"
     ],
     [
-     121.71,
+     110.18,
      "Particles react only when they collide."
     ],
     [
-     124.4,
+     112.54,
      "And only effective collisions make products: the particles must hit with enough energy, and the right way round."
     ],
     [
-     132.69,
+     119.85,
      "At the start there are many reactant particles, so many collisions every second."
     ],
     [
-     138.13,
+     124.65,
      "As the reactants are used up there are fewer particles, fewer collisions, and the reaction slows."
     ],
     [
-     144.73,
+     130.48,
      "It stops when one reactant runs out."
     ],
     [
-     147.73,
+     133.19,
      "Here is an energy picture of a reaction."
     ],
     [
-     150.47,
+     135.59,
      "The reactants must get over a hump before they can become products."
     ],
     [
-     155.06,
+     139.6,
      "The height of the hump is the activation energy: the minimum energy a collision needs."
     ],
     [
-     161.51,
+     145.29,
      "Predict."
     ],
     [
-     162.07,
+     145.78,
      "A pair of particles collides with less energy than the activation energy."
     ],
     [
-     167.21,
+     150.25,
      "What happens?"
     ],
     [
-     168.12,
+     151.05,
      "Pause the video and choose."
     ],
     [
-     171.42,
+     154.1,
      "Watch."
     ],
     [
-     171.84,
+     154.46,
      "This collision did not have enough energy: the particles bounce apart, unchanged."
     ],
     [
-     177.45,
+     159.32,
      "This one had enough energy: it gets over the hump and makes products."
     ],
     [
-     183.77,
+     165.02,
      "A student repeats the marble chip reaction, but with smaller chips."
     ],
     [
-     189.36,
+     169.86,
      "Here are the results every 30 seconds: 40, 56, 60, 61 and 61 cubic centimetres."
     ],
     [
-     196.49,
+     176.12,
      "Your turn."
     ],
     [
-     197.19,
+     176.71,
      "Match each statement to the set of chips it describes."
     ],
     [
-     200.95,
+     179.89,
      "Pause the video and match them."
     ],
     [
-     204.52,
+     183.12,
      "The small chips make more gas in the first 30 seconds, so they react faster, and they stop sooner, at about 120 seconds."
     ],
     [
-     213.52,
+     190.85,
      "Both end at 61 cubic centimetres, because the same amounts of reactants were used."
     ],
     [
-     220.22,
+     196.69,
      "Some students think the flat part of a rate graph means the reaction is very slow."
     ],
     [
-     226.13,
+     201.91,
      "Look at the readings: 61, then 61, then 61."
     ],
     [
-     229.23,
+     204.65,
      "Nothing more is being made."
     ],
     [
-     231.18,
+     206.37,
      "Flat means the reaction has stopped, because a reactant has run out."
     ],
     [
-     236.63,
+     211.25,
      "Your turn."
     ],
     [
-     237.32,
-     "Complete the sentence about a rate graph."
+     211.96,
+     "Work out the rate between 120 and 180 seconds."
     ],
     [
-     240.17,
-     "Pause the video and type the missing words."
+     215.21,
+     "Pause the video and type the answer."
     ],
     [
-     244.56,
+     219.15,
      "So, how could you say how fast a reaction goes?"
     ],
     [
-     247.78,
+     221.96,
      "Answer for yourself, then listen."
     ],
     [
-     254.09,
+     227.98,
      "Measure the amount of product, like the volume of gas, at regular times."
     ],
     [
-     258.96,
+     232.21,
      "The rate is how much is made each second."
     ],
     [
-     261.73,
+     234.62,
      "The steepest part of the graph is the fastest, and a flat line means the reaction has stopped."
     ],
     [
-     268.64,
+     240.68,
      "Remember."
     ],
     [
-     269.26,
+     241.22,
      "Particles react only when they collide with at least the activation energy."
     ],
     [
-     274.44,
+     245.68,
      "Reactions slow down as reactants are used up, because there are fewer collisions."
     ],
     [
-     280.58,
+     251.04,
      "One last check."
     ],
     [
-     281.63,
+     251.96,
      "Explain why the reaction slows down."
     ],
     [
-     284.13,
+     254.17,
      "Pause the video and choose the best explanation."
     ],
     [
-     288.87,
+     258.51,
      "Great work! Now practise lesson 8.2 on Camday."
     ]
    ],
    "times": {
-    "s9u08v2k1": 54.97,
-    "s9u08v2k2": 91.62,
-    "s9u08v2k3": 118.45,
-    "s9u08v2k4": 170.37,
-    "s9u08v2k5": 203.47,
-    "s9u08v2k6": 243.51,
-    "s9u08v2k7": 287.82
+    "s9u08v2k1": 50.19,
+    "s9u08v2k2": 83.6,
+    "s9u08v2k3": 107.2,
+    "s9u08v2k4": 153.05,
+    "s9u08v2k5": 182.07,
+    "s9u08v2k6": 218.1,
+    "s9u08v2k7": 257.46
    },
    "chapters": [
     [
-     6.55,
+     7.55,
      "How fast?"
     ],
     [
-     23.12,
+     22.36,
      "Measuring the rate"
     ],
     [
-     55.77,
+     50.99,
      "Watch the graph grow"
     ],
     [
-     119.25,
+     108.0,
      "Collision theory"
     ],
     [
-     147.48,
+     132.94,
      "Activation energy"
     ],
     [
-     183.52,
+     164.76,
      "New situation: two graphs"
     ],
     [
-     219.97,
+     196.44,
      "Common mistake: 'the flat part means it is slow'"
     ],
     [
-     244.31,
+     218.9,
      "How fast? Now you can say"
     ]
    ],
    "rev": {
-    "s9u08v2k1": 23.12,
-    "s9u08v2k2": 55.77,
-    "s9u08v2k3": 55.77,
-    "s9u08v2k4": 147.48,
-    "s9u08v2k5": 183.52,
-    "s9u08v2k6": 219.97,
-    "s9u08v2k7": 244.31
+    "s9u08v2k1": 22.36,
+    "s9u08v2k2": 50.99,
+    "s9u08v2k3": 50.99,
+    "s9u08v2k4": 132.94,
+    "s9u08v2k5": 164.76,
+    "s9u08v2k6": 196.44,
+    "s9u08v2k7": 218.9
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "9.1": {
    "src": "media/mv/sc9/9-1.mp4?v=10075425",
