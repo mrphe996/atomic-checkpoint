@@ -5,7 +5,7 @@
   python3 tools/maths_video/reframe.py build 108 1 1.1 AUDIO_URL (stage = 100 + Science stage)
 
 - intro: the engine's new opening card (logo, stage, title, "In this lesson you will…", chapter list) with a new spoken
-  introduction; the old welcome is cut
+  introduction; the old Camday welcome is cut (only the first lesson of a unit has one: welcome_end)
 - body: the old video in its own colours; only the old header and the old caption pill + footer are replaced by the new
   header, a chapter line (chip + title) and the full-width caption bar, drawn by the engine's own CSS
 - closing: the engine's closing card ("Great work!", chapters ticked), silent
@@ -48,10 +48,9 @@ def main(stage, unit, sec, url):
     meta = json.load(open(os.path.join(B.WEB, "content", f"stage{B.CKEY(stage)}-unit{unit:02d}.json")))
     s = next(x for x in meta["sections"] if x["id"] == sec)
     src = os.path.join(B.WEB, s["video"]["src"]); caps = s["captions"]; chaps = s["chapters"]
-    assert chaps[0][0] == 0 and len(chaps) > 2, "expects the old intro as chapter 1"
-    t0 = chaps[1][0]                                    # the old intro ends where the first real chapter starts
+    t0 = welcome_end(chaps)
     old_dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src], capture_output=True, text=True).stdout)
-    body = [[t - t0, title] for t, title in chaps[1:]]
+    body = [[t - t0, title] for t, title in chaps if t >= t0]
     d = B.work(stage, sec); os.makedirs(d, exist_ok=True)
     g = B.goal(stage, unit, sec); OUT = 4.2
     ia = os.path.join(d, "rf_intro.wav"); im = ia + ".mp3"
@@ -132,6 +131,11 @@ def main(stage, unit, sec, url):
     print(f"{mp4}: {real:.1f}s (intro {L}s + old {bd:.1f}s + closing {OUT}s), {len(caps)} captions, pauses {times}")
 
 
+def welcome_end(chaps):
+    """where the old Camday welcome ends: only the first lesson of a unit starts with it (chapter 1, its own title)"""
+    return chaps[1][0] if len(chaps) > 1 and chaps[0][1] == "Cambridge Lower Secondary Science" else 0
+
+
 def pauses(stage, unit, sec, s, shift):
     """the new questions' pause times (AT in content/authoring/maths_video/sc<N>_uNN.py), else the old stops, moved by shift"""
     sys.path.insert(0, os.path.join(B.WEB, "..", "content", "authoring"))
@@ -147,7 +151,7 @@ def restop(stage, unit, sec):
     idx_p = os.path.join(B.WEB, "media", "mv", "index.json")
     with open("/tmp/mv/index.lock", "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX); idx = json.load(open(idx_p)); e = idx[B.TAG(stage)][sec]
-        L = e["chapters"][0][0]; times = pauses(stage, unit, sec, s, L - s["chapters"][1][0])
+        L = e["chapters"][0][0]; times = pauses(stage, unit, sec, s, L - welcome_end(s["chapters"]))
         e["times"] = times; e["rev"] = {k: max([t for t, _ in e["chapters"] if t <= v] or [L]) for k, v in times.items()}
         json.dump(idx, open(idx_p, "w"), ensure_ascii=False, indent=1)
     print(sec, times)
