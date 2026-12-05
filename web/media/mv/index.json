@@ -17190,383 +17190,476 @@
    "up": true
   },
   "10.2": {
-   "src": "media/mv/s7/10-2.mp4",
+   "src": "media/mv/s7/10-2.mp4?v=11845314",
    "poster": "media/mv/s7/10-2_poster.jpg",
    "srt": "media/mv/s7/10-2.srt",
-   "dur": 331.2,
+   "dur": 310.68,
    "captions": [
     [
-     7.25,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.74,
+     "Stage 7 Maths."
+    ],
+    [
+     2.62,
+     "Lesson 10.2: Percentages large and small."
+    ],
+    [
+     5.21,
+     "In this lesson, you will learn to find percentages of amounts, including percentages greater than 100 percent and less than 1 percent."
+    ],
+    [
+     13.68,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     23.33,
      "A town had 8,000 people."
     ],
     [
-     9.31,
+     25.13,
      "10 years later, its population is 150 per cent of what it was."
     ],
     [
-     15.2,
+     30.33,
      "How many people live in the town now?"
     ],
     [
-     17.71,
+     32.52,
      "Pause the video and work it out."
     ],
     [
-     21.28,
+     35.82,
      "100 per cent is the whole amount: 8,000 people."
     ],
     [
-     25.81,
+     39.75,
      "50 per cent is half of that: 4,000."
     ],
     [
-     29.72,
+     43.22,
      "150 per cent is 8,000 plus 4,000."
     ],
     [
-     33.54,
+     46.55,
      "The town now has 12,000 people."
     ],
     [
-     37.67,
+     50.23,
      "Remember: to find 10 per cent, divide by 10."
     ],
     [
-     41.47,
+     53.48,
      "To find 1 per cent, divide by 100."
     ],
     [
-     44.95,
+     56.55,
      "You can build other percentages from these."
     ],
     [
-     48.79,
+     59.88,
      "10 per cent of 320 is 32, so 30 per cent is 3 times 32, which is 96."
     ],
     [
-     55.41,
+     65.69,
      "100 per cent is the whole amount."
     ],
     [
-     58.13,
+     67.94,
      "More than 100 per cent means more than the whole."
     ],
     [
-     62.72,
+     71.85,
      "150 per cent is 1.5 as a decimal."
     ],
     [
-     65.3,
+     74.05,
      "It means one and a half times the amount."
     ],
     [
-     69.06,
+     77.35,
      "200 per cent is 2: double the amount."
     ],
     [
-     72.57,
+     80.38,
      "And 250 per cent is 2.5."
     ],
     [
-     75.39,
+     82.9,
      "The rule is the same as before: to change a percentage to a decimal, divide by 100."
     ],
     [
-     82.0,
+     88.8,
      "Your turn."
     ],
     [
-     82.76,
+     89.47,
      "Write 175 per cent as a decimal."
     ],
     [
-     85.2,
+     91.6,
      "Pause the video and try it."
     ],
     [
-     88.67,
+     94.8,
      "175 divided by 100 is 1.75."
     ],
     [
-     91.25,
+     97.07,
      "The digits move 2 places to the right."
     ],
     [
-     95.45,
+     100.82,
      "A percentage can also be very small."
     ],
     [
-     97.98,
+     103.03,
      "Less than 1 per cent is less than one hundredth."
     ],
     [
-     101.92,
+     106.53,
      "0.5 per cent is half of 1 per cent."
     ],
     [
-     105.25,
+     109.39,
      "As a decimal, 0.5 divided by 100 is 0.005."
     ],
     [
-     109.81,
+     113.38,
      "A bank pays 0.5 per cent interest on 600 dollars."
     ],
     [
-     114.22,
+     117.18,
      "1 per cent of 600 is 6, so 0.5 per cent is 3 dollars."
     ],
     [
-     119.54,
+     121.84,
      "Your turn."
     ],
     [
-     120.4,
+     122.59,
      "Find 0.1 per cent of 3,000."
     ],
     [
-     122.72,
+     124.61,
      "Pause the video and try it."
     ],
     [
-     126.44,
+     128.03,
      "1 per cent of 3,000 is 30."
     ],
     [
-     128.78,
+     130.07,
      "0.1 per cent is one tenth of that, which is 3."
     ],
     [
-     133.46,
+     134.24,
      "Here is the method."
     ],
     [
-     134.93,
+     135.51,
      "Step 1: change the percentage to a decimal and multiply."
     ],
     [
-     139.26,
+     139.27,
      "Or build it from 100 per cent, 10 per cent and 1 per cent."
     ],
     [
-     144.29,
+     143.7,
      "Step 2: more than 100 per cent gives an answer bigger than the amount."
     ],
     [
-     150.34,
+     149.09,
      "Step 3: less than 1 per cent gives an answer smaller than one hundredth of the amount."
     ],
     [
-     156.99,
+     155.04,
      "Step 4: check that the size of your answer makes sense."
     ],
     [
-     161.43,
+     159.01,
      "Find 145 per cent of 80."
     ],
     [
-     164.59,
+     161.81,
      "100 per cent is 80."
     ],
     [
-     166.32,
+     163.33,
      "10 per cent is 8, so 40 per cent is 32."
     ],
     [
-     169.88,
+     166.46,
      "And 5 per cent is half of 10 per cent, which is 4."
     ],
     [
-     174.99,
+     171.03,
      "Add them: 80 plus 32 plus 4 is 116."
     ],
     [
-     179.37,
+     174.89,
      "Check the size."
     ],
     [
-     180.67,
+     176.03,
      "145 per cent is more than the whole, and 116 is more than 80."
     ],
     [
-     185.91,
+     180.64,
      "Good."
     ],
     [
-     186.89,
+     181.57,
      "Find 0.4 per cent of 2,500."
     ],
     [
-     190.35,
+     184.75,
      "1 per cent is 25."
     ],
     [
-     191.85,
+     186.08,
      "0.1 per cent is one tenth of that: 2.5."
     ],
     [
-     195.84,
+     189.68,
      "0.4 per cent is 4 times 2.5, which is 10."
     ],
     [
-     200.37,
+     193.58,
      "Write 3.6 per cent as a decimal, and as a fraction."
     ],
     [
-     204.7,
+     197.39,
      "First, the decimal."
     ],
     [
-     206.71,
+     199.16,
      "3.6 divided by 100 is 0.036."
     ],
     [
-     210.22,
+     202.32,
      "0.036 is 36 thousandths."
     ],
     [
-     212.47,
+     204.32,
      "Divide the top and the bottom by 4."
     ],
     [
-     215.75,
+     207.24,
      "That is 9 over 250."
     ],
     [
-     218.08,
+     209.38,
      "A kitten weighed 0.8 kilograms."
     ],
     [
-     220.51,
+     211.52,
      "Now it weighs 350 per cent of that."
     ],
     [
-     223.26,
+     213.93,
      "What does it weigh now?"
     ],
     [
-     225.62,
+     216.07,
      "350 per cent is 3.5 as a decimal."
     ],
     [
-     229.22,
+     219.35,
      "3.5 times 0.8 is 2.8."
     ],
     [
-     231.18,
+     221.05,
      "The kitten now weighs 2.8 kilograms."
     ],
     [
-     235.1,
+     224.52,
      "Find 0.3 per cent of 700."
     ],
     [
-     237.12,
+     226.29,
      "Here is Raj's working."
     ],
     [
-     238.9,
+     227.85,
      "Which line goes wrong first?"
     ],
     [
-     241.72,
+     230.39,
      "Line 1 is wrong."
     ],
     [
-     243.27,
+     231.71,
      "0.3 per cent means 0.3 out of 100, which is 0.003."
     ],
     [
-     248.11,
+     235.83,
      "An answer of 210 would be 30 per cent."
     ],
     [
-     252.35,
+     239.51,
      "0.003 times 700 is 2.1."
     ],
     [
-     254.45,
+     241.31,
      "That is a sensible size for such a small percentage."
     ],
     [
-     259.75,
+     245.93,
      "Big percentages describe growth."
     ],
     [
-     262.24,
+     248.11,
      "The population of India today is about 400 per cent of what it was in 1950."
     ],
     [
-     268.06,
+     253.23,
      "That is about 4 times as many people."
     ],
     [
-     271.49,
+     256.3,
      "Small percentages matter too."
     ],
     [
-     273.66,
+     258.23,
      "Carbon dioxide is only about 0.04 per cent of the air."
     ],
     [
-     278.25,
+     262.36,
      "That is 4 parts in every 10,000."
     ],
     [
-     280.85,
+     264.62,
      "But even that small amount helps to keep our planet warm."
     ],
     [
-     286.01,
+     269.19,
      "One last question."
     ],
     [
-     287.44,
+     270.48,
      "What is 200 per cent of 7.5?"
     ],
     [
-     289.66,
+     272.48,
      "Pause the video and answer."
     ],
     [
-     293.2,
+     275.81,
      "200 per cent means double."
     ],
     [
-     295.91,
+     278.17,
      "2 times 7.5 is 15."
     ],
     [
-     298.34,
+     280.36,
      "To remember: to change any percentage to a decimal, divide by 100."
     ],
     [
-     304.29,
+     285.56,
      "150 per cent is 1.5, and 0.5 per cent is 0.005."
     ],
     [
-     309.08,
+     289.81,
      "Over 100 per cent gives more than the amount."
     ],
     [
-     313.2,
+     293.49,
      "Under 1 per cent gives less than one hundredth of it."
     ],
     [
-     317.53,
+     297.3,
      "Build percentages from 100 per cent, 10 per cent and 1 per cent, and check the size of your answer."
     ],
     [
-     325.75,
+     304.5,
      "Great work! Now practise lesson 10.2 on Camday."
     ]
    ],
    "times": {
-    "10.2-k1": 20.23,
-    "10.2-k2": 87.62,
-    "10.2-k3": 125.39,
-    "10.2-k4": 292.15
+    "10.2-k1": 34.77,
+    "10.2-k2": 93.75,
+    "10.2-k3": 126.98,
+    "10.2-k4": 274.76
    },
-   "up": true
+   "chapters": [
+    [
+     23.07,
+     "Bigger than 100%?"
+    ],
+    [
+     35.57,
+     "More than the whole"
+    ],
+    [
+     49.98,
+     "10% and 1%"
+    ],
+    [
+     65.44,
+     "Percentages greater than 100%"
+    ],
+    [
+     94.55,
+     "Check: 175% as a decimal"
+    ],
+    [
+     100.57,
+     "Percentages less than 1%"
+    ],
+    [
+     127.78,
+     "Check: 0.1% of 3000"
+    ],
+    [
+     133.99,
+     "How do I find a percentage of an amount?"
+    ],
+    [
+     158.76,
+     "Building a percentage"
+    ],
+    [
+     181.32,
+     "A small percentage"
+    ],
+    [
+     193.33,
+     "A decimal percentage"
+    ],
+    [
+     209.13,
+     "A growing kitten"
+    ],
+    [
+     224.27,
+     "Spot the mistake"
+    ],
+    [
+     245.68,
+     "Very big and very small"
+    ],
+    [
+     268.94,
+     "Quick check"
+    ],
+    [
+     280.11,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "10.2-k1": 23.07,
+    "10.2-k2": 65.44,
+    "10.2-k3": 100.57,
+    "10.2-k4": 245.68
+   },
+   "up": true,
+   "burned": true
   },
   "11.3": {
    "src": "media/mv/s7/11-3.mp4",
@@ -25597,387 +25690,480 @@
    "up": true
   },
   "10.1": {
-   "src": "media/mv/s7/10-1.mp4",
+   "src": "media/mv/s7/10-1.mp4?v=11317929",
    "poster": "media/mv/s7/10-1_poster.jpg",
    "srt": "media/mv/s7/10-1.srt",
-   "dur": 313.04,
+   "dur": 292.76,
    "captions": [
     [
-     7.88,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 10.1: Fractions, decimals and percentages."
+    ],
+    [
+     5.54,
+     "In this lesson, you will learn to recognise and convert between fractions, decimals and percentages, and compare them."
+    ],
+    [
+     12.73,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     22.08,
      "3 friends compare their phones."
     ],
     [
-     10.34,
+     24.23,
      "Mia's phone shows 0.35 of its battery left."
     ],
     [
-     13.75,
+     27.2,
      "Leo's shows 3 eighths."
     ],
     [
-     15.49,
+     28.72,
      "And Sam's shows 36 per cent."
     ],
     [
-     18.26,
+     31.21,
      "Whose phone has the most charge left?"
     ],
     [
-     20.81,
+     33.43,
      "Pause the video and work it out."
     ],
     [
-     24.41,
+     36.74,
      "To compare them, write all 3 in the same form."
     ],
     [
-     28.27,
+     40.03,
      "0.35 is 35 per cent."
     ],
     [
-     30.49,
+     42.01,
      "3 divided by 8 is 0.375, which is 37.5 per cent."
     ],
     [
-     35.97,
+     46.84,
      "So Leo has 37.5 per cent, Sam has 36 per cent, and Mia has 35 per cent."
     ],
     [
-     41.61,
+     51.77,
      "Leo has the most charge."
     ],
     [
-     44.06,
+     53.99,
      "Remember: per cent means out of 100."
     ],
     [
-     47.49,
+     56.99,
      "45 per cent is 45 out of 100."
     ],
     [
-     50.8,
+     59.96,
      "A fraction, a decimal and a percentage can all show the same amount."
     ],
     [
-     55.79,
+     64.18,
      "One half is 0.5, and it is 50 per cent."
     ],
     [
-     59.2,
+     67.15,
      "One quarter is 0.25, or 25 per cent."
     ],
     [
-     62.66,
+     70.12,
      "3 quarters is 0.75, or 75 per cent."
     ],
     [
-     66.57,
+     73.55,
      "One fifth is 0.2, or 20 per cent."
     ],
     [
-     69.22,
+     75.86,
      "And one tenth is 0.1, or 10 per cent."
     ],
     [
-     72.19,
+     78.45,
      "These are worth learning by heart."
     ],
     [
-     75.46,
+     81.38,
      "To change a percentage to a decimal, divide by 100."
     ],
     [
-     80.05,
+     85.36,
      "36 per cent is 0.36."
     ],
     [
-     82.4,
+     87.47,
      "To change a decimal to a percentage, multiply by 100."
     ],
     [
-     86.9,
+     91.4,
      "0.07 is 7 per cent."
     ],
     [
-     89.06,
+     93.35,
      "To change a percentage to a fraction, write it over 100, then simplify."
     ],
     [
-     95.32,
+     98.7,
      "36 per cent is 36 over 100, which is 9 over 25."
     ],
     [
-     100.02,
+     102.79,
      "To change a fraction to a decimal, divide the top by the bottom."
     ],
     [
-     104.91,
+     107.2,
      "3 divided by 8 is 0.375."
     ],
     [
-     107.29,
+     109.4,
      "Your turn."
     ],
     [
-     108.01,
+     110.03,
      "Write 3 fifths as a percentage."
     ],
     [
-     110.23,
+     111.98,
      "Pause the video and try it."
     ],
     [
-     113.56,
+     115.08,
      "Make the denominator 100."
     ],
     [
-     115.83,
+     117.04,
      "Multiply the top and the bottom by 20."
     ],
     [
-     119.3,
+     120.02,
      "3 fifths is 60 over 100, which is 60 per cent."
     ],
     [
-     124.04,
+     124.18,
      "Here is the method for comparing fractions, decimals and percentages."
     ],
     [
-     129.04,
+     128.5,
      "Step 1: choose one form."
     ],
     [
-     130.77,
+     130.0,
      "Percentages or decimals are usually easiest."
     ],
     [
-     134.51,
+     133.31,
      "Step 2: convert every number to that form."
     ],
     [
-     138.12,
+     136.58,
      "Step 3: compare them."
     ],
     [
-     140.65,
+     138.87,
      "Step 4: write your answer using the original numbers."
     ],
     [
-     145.02,
+     142.87,
      "Write 65 per cent as a fraction in its simplest form."
     ],
     [
-     149.51,
+     146.91,
      "65 per cent is 65 over 100."
     ],
     [
-     152.05,
+     149.14,
      "Divide the top and the bottom by 5."
     ],
     [
-     155.35,
+     152.03,
      "That gives 13 over 20."
     ],
     [
-     157.97,
+     154.39,
      "Your turn."
     ],
     [
-     158.69,
+     155.02,
      "Write 15 per cent as a fraction in its simplest form."
     ],
     [
-     162.53,
+     158.34,
      "Pause the video and try it."
     ],
     [
-     165.88,
+     161.42,
      "15 per cent is 15 over 100."
     ],
     [
-     168.36,
+     163.49,
      "Divide the top and the bottom by 5."
     ],
     [
-     171.57,
+     166.17,
      "The answer is 3 over 20."
     ],
     [
-     174.32,
+     168.56,
      "Write 11 over 25 as a percentage."
     ],
     [
-     177.85,
+     171.78,
      "4 times 25 is 100."
     ],
     [
-     179.53,
+     173.24,
      "So multiply the top and the bottom by 4."
     ],
     [
-     183.25,
+     176.5,
      "That gives 44 over 100, which is 44 per cent."
     ],
     [
-     187.99,
+     180.71,
      "Write 7 over 16 as a decimal, and as a percentage."
     ],
     [
-     192.16,
+     184.38,
      "16 does not go into 100, so divide."
     ],
     [
-     195.62,
+     187.5,
      "7 divided by 16 is 0.4375."
     ],
     [
-     199.57,
+     191.01,
      "Multiply by 100."
     ],
     [
-     201.24,
+     192.47,
      "That is 43.75 per cent."
     ],
     [
-     204.19,
+     195.11,
      "Put these in order, smallest first: 3 fifths, 0.58, 61 per cent, and 5 eighths."
     ],
     [
-     211.27,
+     201.41,
      "Write them all as percentages."
     ],
     [
-     213.96,
+     203.78,
      "3 fifths is 60 per cent."
     ],
     [
-     216.12,
+     205.67,
      "0.58 is 58 per cent."
     ],
     [
-     217.92,
+     207.25,
      "5 eighths is 62.5 per cent."
     ],
     [
-     220.89,
+     209.93,
      "In order: 58, 60, 61, 62.5."
     ],
     [
-     223.61,
+     212.3,
      "So the answer is 0.58, 3 fifths, 61 per cent, 5 eighths."
     ],
     [
-     229.79,
+     217.75,
      "Write 0.4 as a percentage."
     ],
     [
-     231.76,
+     219.46,
      "Here is Zoe's working."
     ],
     [
-     233.42,
+     220.91,
      "Is it right?"
     ],
     [
-     234.88,
+     222.25,
      "Line 1 is wrong."
     ],
     [
-     236.32,
+     223.5,
      "To change a decimal to a percentage, multiply by 100."
     ],
     [
-     241.08,
+     227.62,
      "0.4 times 100 is 40."
     ],
     [
-     243.43,
+     229.72,
      "So 0.4 is 40 per cent."
     ],
     [
-     245.61,
+     231.59,
      "4 per cent would be 0.04."
     ],
     [
-     248.63,
+     234.27,
      "Shops, doctors and scientists use all 3 forms."
     ],
     [
-     252.08,
+     237.27,
      "A half price sale is 50 per cent off."
     ],
     [
-     254.86,
+     239.68,
      "It is the same as multiplying the price by 0.5."
     ],
     [
-     258.94,
+     243.29,
      "About 60 per cent of an adult's body is water."
     ],
     [
-     262.28,
+     246.32,
      "That is about 3 fifths."
     ],
     [
-     264.5,
+     248.39,
      "And a basketball player who scores 17 free throws out of 20 has scored 85 per cent of them."
     ],
     [
-     272.34,
+     255.26,
      "One last question."
     ],
     [
-     273.64,
+     256.39,
      "Write 1 eighth as a percentage."
     ],
     [
-     275.87,
+     258.34,
      "Pause the video and work it out."
     ],
     [
-     279.58,
+     261.75,
      "1 divided by 8 is 0.125."
     ],
     [
-     282.1,
+     263.93,
      "Multiply by 100."
     ],
     [
-     283.78,
+     265.38,
      "1 eighth is 12.5 per cent."
     ],
     [
-     287.06,
+     268.28,
      "To remember: percentage to decimal, divide by 100."
     ],
     [
-     291.2,
+     271.89,
      "Decimal to percentage, multiply by 100."
     ],
     [
-     294.99,
+     275.26,
      "Percentage to fraction: write it over 100, then simplify."
     ],
     [
-     300.07,
+     279.79,
      "Fraction to decimal: divide the top by the bottom."
     ],
     [
-     304.02,
+     283.26,
      "To compare, put everything in the same form."
     ],
     [
-     307.59,
+     286.51,
      "Great work! Now practise lesson 10.1 on Camday."
     ]
    ],
    "times": {
-    "10.1-k1": 23.36,
-    "10.1-k2": 112.51,
-    "10.1-k3": 164.83,
-    "10.1-k4": 278.53
+    "10.1-k1": 35.69,
+    "10.1-k2": 114.03,
+    "10.1-k3": 160.37,
+    "10.1-k4": 260.7
    },
-   "up": true
+   "chapters": [
+    [
+     21.83,
+     "Battery levels"
+    ],
+    [
+     36.49,
+     "Make them all percentages"
+    ],
+    [
+     53.74,
+     "Per cent"
+    ],
+    [
+     59.71,
+     "Three ways to write one amount"
+    ],
+    [
+     81.13,
+     "Converting"
+    ],
+    [
+     114.83,
+     "Check: 3/5 as a percentage"
+    ],
+    [
+     123.93,
+     "How do I compare them?"
+    ],
+    [
+     142.62,
+     "Percentage to fraction"
+    ],
+    [
+     161.17,
+     "Check: 15% as a fraction"
+    ],
+    [
+     168.31,
+     "Fraction to percentage"
+    ],
+    [
+     180.46,
+     "An awkward fraction"
+    ],
+    [
+     194.86,
+     "Ordering mixed forms"
+    ],
+    [
+     217.5,
+     "Spot the mistake"
+    ],
+    [
+     234.02,
+     "Same amount, three ways"
+    ],
+    [
+     255.01,
+     "Quick check"
+    ],
+    [
+     268.03,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "10.1-k1": 21.83,
+    "10.1-k2": 81.13,
+    "10.1-k3": 142.62,
+    "10.1-k4": 234.02
+   },
+   "up": true,
+   "burned": true
   },
   "15.2": {
    "src": "media/mv/s7/15-2.mp4",

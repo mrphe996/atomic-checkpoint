@@ -1,363 +1,383 @@
 1
-00:00:07,250 --> 00:00:09,260
-A town had 8,000 people.
+00:00:00,600 --> 00:00:01,690
+Welcome to Camday.
 
 2
-00:00:09,310 --> 00:00:15,150
-10 years later, its population is 150 per cent of what it was.
+00:00:01,740 --> 00:00:02,570
+Stage 7 Maths.
 
 3
-00:00:15,200 --> 00:00:17,660
-How many people live in the town now?
+00:00:02,620 --> 00:00:05,160
+Lesson 10.2: Percentages large and small.
 
 4
-00:00:17,710 --> 00:00:21,230
-Pause the video and work it out.
+00:00:05,210 --> 00:00:13,630
+In this lesson, you will learn to find percentages of amounts, including percentages greater than 100 percent and less than 1 percent.
 
 5
-00:00:21,280 --> 00:00:25,760
-100 per cent is the whole amount: 8,000 people.
+00:00:13,680 --> 00:00:23,280
+We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.
 
 6
-00:00:25,810 --> 00:00:29,670
-50 per cent is half of that: 4,000.
+00:00:23,330 --> 00:00:25,080
+A town had 8,000 people.
 
 7
-00:00:29,720 --> 00:00:33,490
-150 per cent is 8,000 plus 4,000.
+00:00:25,130 --> 00:00:30,280
+10 years later, its population is 150 per cent of what it was.
 
 8
-00:00:33,540 --> 00:00:37,620
-The town now has 12,000 people.
+00:00:30,330 --> 00:00:32,470
+How many people live in the town now?
 
 9
-00:00:37,670 --> 00:00:41,420
-Remember: to find 10 per cent, divide by 10.
+00:00:32,520 --> 00:00:35,770
+Pause the video and work it out.
 
 10
-00:00:41,470 --> 00:00:44,900
-To find 1 per cent, divide by 100.
+00:00:35,820 --> 00:00:39,700
+100 per cent is the whole amount: 8,000 people.
 
 11
-00:00:44,950 --> 00:00:48,740
-You can build other percentages from these.
+00:00:39,750 --> 00:00:43,170
+50 per cent is half of that: 4,000.
 
 12
-00:00:48,790 --> 00:00:55,360
-10 per cent of 320 is 32, so 30 per cent is 3 times 32, which is 96.
+00:00:43,220 --> 00:00:46,500
+150 per cent is 8,000 plus 4,000.
 
 13
-00:00:55,410 --> 00:00:58,080
-100 per cent is the whole amount.
+00:00:46,550 --> 00:00:50,180
+The town now has 12,000 people.
 
 14
-00:00:58,130 --> 00:01:02,670
-More than 100 per cent means more than the whole.
+00:00:50,230 --> 00:00:53,430
+Remember: to find 10 per cent, divide by 10.
 
 15
-00:01:02,720 --> 00:01:05,250
-150 per cent is 1.5 as a decimal.
+00:00:53,480 --> 00:00:56,500
+To find 1 per cent, divide by 100.
 
 16
-00:01:05,300 --> 00:01:09,010
-It means one and a half times the amount.
+00:00:56,550 --> 00:00:59,830
+You can build other percentages from these.
 
 17
-00:01:09,060 --> 00:01:12,520
-200 per cent is 2: double the amount.
+00:00:59,880 --> 00:01:05,640
+10 per cent of 320 is 32, so 30 per cent is 3 times 32, which is 96.
 
 18
-00:01:12,570 --> 00:01:15,340
-And 250 per cent is 2.5.
+00:01:05,690 --> 00:01:07,890
+100 per cent is the whole amount.
 
 19
-00:01:15,390 --> 00:01:21,950
-The rule is the same as before: to change a percentage to a decimal, divide by 100.
+00:01:07,940 --> 00:01:11,800
+More than 100 per cent means more than the whole.
 
 20
-00:01:22,000 --> 00:01:22,710
-Your turn.
+00:01:11,850 --> 00:01:14,000
+150 per cent is 1.5 as a decimal.
 
 21
-00:01:22,760 --> 00:01:25,150
-Write 175 per cent as a decimal.
+00:01:14,050 --> 00:01:17,300
+It means one and a half times the amount.
 
 22
-00:01:25,200 --> 00:01:28,620
-Pause the video and try it.
+00:01:17,350 --> 00:01:20,330
+200 per cent is 2: double the amount.
 
 23
-00:01:28,670 --> 00:01:31,200
-175 divided by 100 is 1.75.
+00:01:20,380 --> 00:01:22,850
+And 250 per cent is 2.5.
 
 24
-00:01:31,250 --> 00:01:35,400
-The digits move 2 places to the right.
+00:01:22,900 --> 00:01:28,750
+The rule is the same as before: to change a percentage to a decimal, divide by 100.
 
 25
-00:01:35,450 --> 00:01:37,930
-A percentage can also be very small.
-
-26
-00:01:37,980 --> 00:01:41,870
-Less than 1 per cent is less than one hundredth.
-
-27
-00:01:41,920 --> 00:01:45,200
-0.5 per cent is half of 1 per cent.
-
-28
-00:01:45,250 --> 00:01:49,760
-As a decimal, 0.5 divided by 100 is 0.005.
-
-29
-00:01:49,810 --> 00:01:54,170
-A bank pays 0.5 per cent interest on 600 dollars.
-
-30
-00:01:54,220 --> 00:01:59,490
-1 per cent of 600 is 6, so 0.5 per cent is 3 dollars.
-
-31
-00:01:59,540 --> 00:02:00,350
+00:01:28,800 --> 00:01:29,420
 Your turn.
 
-32
-00:02:00,400 --> 00:02:02,670
-Find 0.1 per cent of 3,000.
+26
+00:01:29,470 --> 00:01:31,550
+Write 175 per cent as a decimal.
 
-33
-00:02:02,720 --> 00:02:06,390
+27
+00:01:31,600 --> 00:01:34,750
 Pause the video and try it.
 
+28
+00:01:34,800 --> 00:01:37,020
+175 divided by 100 is 1.75.
+
+29
+00:01:37,070 --> 00:01:40,770
+The digits move 2 places to the right.
+
+30
+00:01:40,820 --> 00:01:42,980
+A percentage can also be very small.
+
+31
+00:01:43,030 --> 00:01:46,480
+Less than 1 per cent is less than one hundredth.
+
+32
+00:01:46,530 --> 00:01:49,340
+0.5 per cent is half of 1 per cent.
+
+33
+00:01:49,390 --> 00:01:53,330
+As a decimal, 0.5 divided by 100 is 0.005.
+
 34
-00:02:06,440 --> 00:02:08,730
-1 per cent of 3,000 is 30.
+00:01:53,380 --> 00:01:57,130
+A bank pays 0.5 per cent interest on 600 dollars.
 
 35
-00:02:08,780 --> 00:02:13,410
-0.1 per cent is one tenth of that, which is 3.
+00:01:57,180 --> 00:02:01,790
+1 per cent of 600 is 6, so 0.5 per cent is 3 dollars.
 
 36
-00:02:13,460 --> 00:02:14,880
-Here is the method.
+00:02:01,840 --> 00:02:02,540
+Your turn.
 
 37
-00:02:14,930 --> 00:02:19,210
-Step 1: change the percentage to a decimal and multiply.
+00:02:02,590 --> 00:02:04,560
+Find 0.1 per cent of 3,000.
 
 38
-00:02:19,260 --> 00:02:24,240
-Or build it from 100 per cent, 10 per cent and 1 per cent.
+00:02:04,610 --> 00:02:07,980
+Pause the video and try it.
 
 39
-00:02:24,290 --> 00:02:30,290
-Step 2: more than 100 per cent gives an answer bigger than the amount.
+00:02:08,030 --> 00:02:10,020
+1 per cent of 3,000 is 30.
 
 40
-00:02:30,340 --> 00:02:36,940
-Step 3: less than 1 per cent gives an answer smaller than one hundredth of the amount.
+00:02:10,070 --> 00:02:14,190
+0.1 per cent is one tenth of that, which is 3.
 
 41
-00:02:36,990 --> 00:02:41,380
-Step 4: check that the size of your answer makes sense.
+00:02:14,240 --> 00:02:15,460
+Here is the method.
 
 42
-00:02:41,430 --> 00:02:44,540
-Find 145 per cent of 80.
+00:02:15,510 --> 00:02:19,220
+Step 1: change the percentage to a decimal and multiply.
 
 43
-00:02:44,590 --> 00:02:46,270
-100 per cent is 80.
+00:02:19,270 --> 00:02:23,650
+Or build it from 100 per cent, 10 per cent and 1 per cent.
 
 44
-00:02:46,320 --> 00:02:49,830
-10 per cent is 8, so 40 per cent is 32.
+00:02:23,700 --> 00:02:29,040
+Step 2: more than 100 per cent gives an answer bigger than the amount.
 
 45
-00:02:49,880 --> 00:02:54,940
-And 5 per cent is half of 10 per cent, which is 4.
+00:02:29,090 --> 00:02:34,990
+Step 3: less than 1 per cent gives an answer smaller than one hundredth of the amount.
 
 46
-00:02:54,990 --> 00:02:59,320
-Add them: 80 plus 32 plus 4 is 116.
+00:02:35,040 --> 00:02:38,960
+Step 4: check that the size of your answer makes sense.
 
 47
-00:02:59,370 --> 00:03:00,620
-Check the size.
+00:02:39,010 --> 00:02:41,760
+Find 145 per cent of 80.
 
 48
-00:03:00,670 --> 00:03:05,860
-145 per cent is more than the whole, and 116 is more than 80.
+00:02:41,810 --> 00:02:43,280
+100 per cent is 80.
 
 49
-00:03:05,910 --> 00:03:06,840
-Good.
+00:02:43,330 --> 00:02:46,410
+10 per cent is 8, so 40 per cent is 32.
 
 50
-00:03:06,890 --> 00:03:10,300
-Find 0.4 per cent of 2,500.
+00:02:46,460 --> 00:02:50,980
+And 5 per cent is half of 10 per cent, which is 4.
 
 51
-00:03:10,350 --> 00:03:11,800
-1 per cent is 25.
+00:02:51,030 --> 00:02:54,840
+Add them: 80 plus 32 plus 4 is 116.
 
 52
-00:03:11,850 --> 00:03:15,790
-0.1 per cent is one tenth of that: 2.5.
+00:02:54,890 --> 00:02:55,980
+Check the size.
 
 53
-00:03:15,840 --> 00:03:20,320
-0.4 per cent is 4 times 2.5, which is 10.
+00:02:56,030 --> 00:03:00,590
+145 per cent is more than the whole, and 116 is more than 80.
 
 54
-00:03:20,370 --> 00:03:24,650
-Write 3.6 per cent as a decimal, and as a fraction.
+00:03:00,640 --> 00:03:01,520
+Good.
 
 55
-00:03:24,700 --> 00:03:26,660
-First, the decimal.
+00:03:01,570 --> 00:03:04,700
+Find 0.4 per cent of 2,500.
 
 56
-00:03:26,710 --> 00:03:30,170
-3.6 divided by 100 is 0.036.
+00:03:04,750 --> 00:03:06,030
+1 per cent is 25.
 
 57
-00:03:30,220 --> 00:03:32,420
-0.036 is 36 thousandths.
+00:03:06,080 --> 00:03:09,630
+0.1 per cent is one tenth of that: 2.5.
 
 58
-00:03:32,470 --> 00:03:35,700
-Divide the top and the bottom by 4.
+00:03:09,680 --> 00:03:13,530
+0.4 per cent is 4 times 2.5, which is 10.
 
 59
-00:03:35,750 --> 00:03:38,030
-That is 9 over 250.
+00:03:13,580 --> 00:03:17,340
+Write 3.6 per cent as a decimal, and as a fraction.
 
 60
-00:03:38,080 --> 00:03:40,460
-A kitten weighed 0.8 kilograms.
+00:03:17,390 --> 00:03:19,110
+First, the decimal.
 
 61
-00:03:40,510 --> 00:03:43,210
-Now it weighs 350 per cent of that.
+00:03:19,160 --> 00:03:22,270
+3.6 divided by 100 is 0.036.
 
 62
-00:03:43,260 --> 00:03:45,570
-What does it weigh now?
+00:03:22,320 --> 00:03:24,270
+0.036 is 36 thousandths.
 
 63
-00:03:45,620 --> 00:03:49,170
-350 per cent is 3.5 as a decimal.
+00:03:24,320 --> 00:03:27,190
+Divide the top and the bottom by 4.
 
 64
-00:03:49,220 --> 00:03:51,130
-3.5 times 0.8 is 2.8.
+00:03:27,240 --> 00:03:29,330
+That is 9 over 250.
 
 65
-00:03:51,180 --> 00:03:55,050
-The kitten now weighs 2.8 kilograms.
+00:03:29,380 --> 00:03:31,470
+A kitten weighed 0.8 kilograms.
 
 66
-00:03:55,100 --> 00:03:57,070
-Find 0.3 per cent of 700.
+00:03:31,520 --> 00:03:33,880
+Now it weighs 350 per cent of that.
 
 67
-00:03:57,120 --> 00:03:58,850
-Here is Raj's working.
+00:03:33,930 --> 00:03:36,020
+What does it weigh now?
 
 68
-00:03:58,900 --> 00:04:01,670
-Which line goes wrong first?
+00:03:36,070 --> 00:03:39,300
+350 per cent is 3.5 as a decimal.
 
 69
-00:04:01,720 --> 00:04:03,220
-Line 1 is wrong.
+00:03:39,350 --> 00:03:41,000
+3.5 times 0.8 is 2.8.
 
 70
-00:04:03,270 --> 00:04:08,060
-0.3 per cent means 0.3 out of 100, which is 0.003.
+00:03:41,050 --> 00:03:44,470
+The kitten now weighs 2.8 kilograms.
 
 71
-00:04:08,110 --> 00:04:12,300
-An answer of 210 would be 30 per cent.
+00:03:44,520 --> 00:03:46,240
+Find 0.3 per cent of 700.
 
 72
-00:04:12,350 --> 00:04:14,400
-0.003 times 700 is 2.1.
+00:03:46,290 --> 00:03:47,800
+Here is Raj's working.
 
 73
-00:04:14,450 --> 00:04:19,700
-That is a sensible size for such a small percentage.
+00:03:47,850 --> 00:03:50,340
+Which line goes wrong first?
 
 74
-00:04:19,750 --> 00:04:22,190
-Big percentages describe growth.
+00:03:50,390 --> 00:03:51,660
+Line 1 is wrong.
 
 75
-00:04:22,240 --> 00:04:28,010
-The population of India today is about 400 per cent of what it was in 1950.
+00:03:51,710 --> 00:03:55,780
+0.3 per cent means 0.3 out of 100, which is 0.003.
 
 76
-00:04:28,060 --> 00:04:31,440
-That is about 4 times as many people.
+00:03:55,830 --> 00:03:59,460
+An answer of 210 would be 30 per cent.
 
 77
-00:04:31,490 --> 00:04:33,610
-Small percentages matter too.
+00:03:59,510 --> 00:04:01,260
+0.003 times 700 is 2.1.
 
 78
-00:04:33,660 --> 00:04:38,200
-Carbon dioxide is only about 0.04 per cent of the air.
+00:04:01,310 --> 00:04:05,880
+That is a sensible size for such a small percentage.
 
 79
-00:04:38,250 --> 00:04:40,800
-That is 4 parts in every 10,000.
+00:04:05,930 --> 00:04:08,060
+Big percentages describe growth.
 
 80
-00:04:40,850 --> 00:04:45,960
-But even that small amount helps to keep our planet warm.
+00:04:08,110 --> 00:04:13,180
+The population of India today is about 400 per cent of what it was in 1950.
 
 81
-00:04:46,010 --> 00:04:47,390
-One last question.
+00:04:13,230 --> 00:04:16,250
+That is about 4 times as many people.
 
 82
-00:04:47,440 --> 00:04:49,610
-What is 200 per cent of 7.5?
+00:04:16,300 --> 00:04:18,180
+Small percentages matter too.
 
 83
-00:04:49,660 --> 00:04:53,150
-Pause the video and answer.
+00:04:18,230 --> 00:04:22,310
+Carbon dioxide is only about 0.04 per cent of the air.
 
 84
-00:04:53,200 --> 00:04:55,860
-200 per cent means double.
+00:04:22,360 --> 00:04:24,570
+That is 4 parts in every 10,000.
 
 85
-00:04:55,910 --> 00:04:58,290
-2 times 7.5 is 15.
+00:04:24,620 --> 00:04:29,140
+But even that small amount helps to keep our planet warm.
 
 86
-00:04:58,340 --> 00:05:04,240
-To remember: to change any percentage to a decimal, divide by 100.
+00:04:29,190 --> 00:04:30,430
+One last question.
 
 87
-00:05:04,290 --> 00:05:09,030
-150 per cent is 1.5, and 0.5 per cent is 0.005.
+00:04:30,480 --> 00:04:32,430
+What is 200 per cent of 7.5?
 
 88
-00:05:09,080 --> 00:05:13,150
-Over 100 per cent gives more than the amount.
+00:04:32,480 --> 00:04:35,760
+Pause the video and answer.
 
 89
-00:05:13,200 --> 00:05:17,480
-Under 1 per cent gives less than one hundredth of it.
+00:04:35,810 --> 00:04:38,120
+200 per cent means double.
 
 90
-00:05:17,530 --> 00:05:25,700
-Build percentages from 100 per cent, 10 per cent and 1 per cent, and check the size of your answer.
+00:04:38,170 --> 00:04:40,310
+2 times 7.5 is 15.
 
 91
-00:05:25,750 --> 00:05:31,150
+00:04:40,360 --> 00:04:45,510
+To remember: to change any percentage to a decimal, divide by 100.
+
+92
+00:04:45,560 --> 00:04:49,760
+150 per cent is 1.5, and 0.5 per cent is 0.005.
+
+93
+00:04:49,810 --> 00:04:53,440
+Over 100 per cent gives more than the amount.
+
+94
+00:04:53,490 --> 00:04:57,250
+Under 1 per cent gives less than one hundredth of it.
+
+95
+00:04:57,300 --> 00:05:04,450
+Build percentages from 100 per cent, 10 per cent and 1 per cent, and check the size of your answer.
+
+96
+00:05:04,500 --> 00:05:10,630
 Great work! Now practise lesson 10.2 on Camday.
