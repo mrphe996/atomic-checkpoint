@@ -1,0 +1,247 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 8 Science.
+
+3
+00:00:02,660 --> 00:00:04,980
+Lesson 2.1: The musculoskeletal system.
+
+4
+00:00:05,030 --> 00:00:14,740
+In this lesson, you will learn to describe the jobs of the skeleton, identify ball-and-socket and hinge joints and explain how antagonistic muscles move a joint.
+
+5
+00:00:14,790 --> 00:00:25,020
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:25,070 --> 00:00:28,770
+Welcome to Unit 2: Human Body Systems.
+
+7
+00:00:28,820 --> 00:00:30,890
+When you lift a weight,
+
+8
+00:00:30,940 --> 00:00:33,670
+take a deep breath or feel your heart beating,
+
+9
+00:00:33,720 --> 00:00:36,030
+your body systems are working together.
+
+10
+00:00:36,080 --> 00:00:39,830
+In this unit, we'll explore the bones and muscles that move us,
+
+11
+00:00:39,880 --> 00:00:44,910
+the lungs that bring in oxygen, and the blood that carries it everywhere.
+
+12
+00:00:44,960 --> 00:00:49,470
+Our musculoskeletal system is made of bones, joints and muscles.
+
+13
+00:00:49,520 --> 00:00:51,870
+The bones form the skeleton.
+
+14
+00:00:51,920 --> 00:00:56,550
+The skeleton gives the body support and shape, allows it to move,
+
+15
+00:00:56,600 --> 00:00:58,130
+and protects vital organs.
+
+16
+00:00:58,180 --> 00:01:03,090
+The skull protects the brain, and the ribs protect the heart and lungs.
+
+17
+00:01:03,140 --> 00:01:07,040
+A newborn baby's bones and muscles are soft and weak,
+
+18
+00:01:07,090 --> 00:01:09,650
+but they grow harder and stronger with age.
+
+19
+00:01:09,700 --> 00:01:12,140
+Human bone is almost five times as strong
+
+20
+00:01:12,190 --> 00:01:14,080
+as a steel bar of the same mass!
+
+21
+00:01:14,130 --> 00:01:17,600
+In old age, bones and muscles may weaken again.
+
+22
+00:01:17,650 --> 00:01:20,400
+Bones can't bend. A joint is a place
+
+23
+00:01:20,450 --> 00:01:23,340
+where two or more bones meet, allowing movement.
+
+24
+00:01:23,390 --> 00:01:26,530
+Some joints, like those in the skull and the pelvis,
+
+25
+00:01:26,580 --> 00:01:27,630
+don't move at all.
+
+26
+00:01:27,680 --> 00:01:29,620
+They are fixed joints.
+
+27
+00:01:29,670 --> 00:01:33,200
+Moveable joints include ball-and-socket joints.
+
+28
+00:01:33,250 --> 00:01:36,410
+A ball-shaped bone end fits into a cup-shaped socket,
+
+29
+00:01:36,460 --> 00:01:40,220
+so the bone can move in many directions, even in a full circle.
+
+30
+00:01:40,270 --> 00:01:43,840
+Your shoulder and hip are ball-and-socket joints.
+
+31
+00:01:43,890 --> 00:01:48,630
+A hinge joint allows movement back and forth in one direction only,
+
+32
+00:01:48,680 --> 00:01:51,660
+like a door hinge: the door just opens and closes.
+
+33
+00:01:51,710 --> 00:01:53,900
+That comparison is called an analogy.
+
+34
+00:01:53,950 --> 00:01:57,750
+Your elbow, knee, fingers and toes have hinge joints.
+
+35
+00:01:57,800 --> 00:02:02,860
+This model arm has two card bones joined by a paper fastener at the elbow,
+
+36
+00:02:02,910 --> 00:02:05,110
+and a strip of elastic as the biceps.
+
+37
+00:02:05,160 --> 00:02:08,150
+Predict: will the arm bend if we push the elastic,
+
+38
+00:02:08,200 --> 00:02:09,490
+or only if we pull it?
+
+39
+00:02:09,540 --> 00:02:11,190
+Pause and decide.
+
+40
+00:02:11,240 --> 00:02:15,100
+Watch. First we push the elastic towards the elbow.
+
+41
+00:02:15,150 --> 00:02:17,760
+It just bends and nothing moves.
+
+42
+00:02:17,810 --> 00:02:20,990
+Then we pull the elastic, shortening it.
+
+43
+00:02:21,040 --> 00:02:24,130
+The lower arm lifts and the elbow bends.
+
+44
+00:02:24,180 --> 00:02:26,140
+Explain what you saw.
+
+45
+00:02:26,190 --> 00:02:30,800
+Like the elastic, a muscle can only pull, by contracting and getting shorter.
+
+46
+00:02:30,850 --> 00:02:33,640
+It cannot push. So muscles work in antagonistic
+
+47
+00:02:33,690 --> 00:02:36,060
+pairs: the biceps pulls to bend the arm,
+
+48
+00:02:36,110 --> 00:02:38,780
+and the triceps pulls to straighten it again.
+
+49
+00:02:38,830 --> 00:02:41,790
+Pause and explain it in your own words.
+
+50
+00:02:41,840 --> 00:02:44,200
+We have more than 600 muscles.
+
+51
+00:02:44,250 --> 00:02:48,350
+Skeletal muscles are attached to bones by tough cords called tendons.
+
+52
+00:02:48,400 --> 00:02:49,790
+When a muscle contracts,
+
+53
+00:02:49,840 --> 00:02:52,740
+it gets shorter and fatter and pulls on the bone.
+
+54
+00:02:52,790 --> 00:02:55,750
+When it relaxes, it returns to its original shape.
+
+55
+00:02:55,800 --> 00:02:58,280
+Muscles can pull, but they can never push!
+
+56
+00:02:58,330 --> 00:03:03,580
+So they work in pairs that pull in opposite directions: antagonistic muscles.
+
+57
+00:03:03,630 --> 00:03:08,020
+In your arm, the biceps and triceps are an antagonistic pair.
+
+58
+00:03:08,070 --> 00:03:12,040
+To bend your arm, the biceps contracts and pulls the lower arm up,
+
+59
+00:03:12,090 --> 00:03:14,300
+while the triceps relaxes.
+
+60
+00:03:14,350 --> 00:03:19,580
+To straighten your arm, the triceps contracts and pulls the lower arm down,
+
+61
+00:03:19,630 --> 00:03:21,090
+while the biceps relaxes.
+
+62
+00:03:21,140 --> 00:03:25,665
+Your thigh muscles work the same way to bend and straighten your leg.

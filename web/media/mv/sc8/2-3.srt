@@ -1,0 +1,243 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 8 Science.
+
+3
+00:00:02,660 --> 00:00:04,720
+Lesson 2.3: The circulatory system.
+
+4
+00:00:04,770 --> 00:00:11,130
+In this lesson, you will learn to describe the heart, blood vessels and the parts of blood and their jobs.
+
+5
+00:00:11,180 --> 00:00:21,390
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,440 --> 00:00:24,670
+Think of the circulatory system as a transport system,
+
+7
+00:00:24,720 --> 00:00:28,070
+like roads and railways carrying goods around a country.
+
+8
+00:00:28,120 --> 00:00:31,900
+It has three parts: the heart, the blood vessels and the blood.
+
+9
+00:00:31,950 --> 00:00:33,540
+The heart is a double pump:
+
+10
+00:00:33,590 --> 00:00:36,760
+the right side pumps deoxygenated blood to the lungs,
+
+11
+00:00:36,810 --> 00:00:41,380
+and the left side pumps oxygenated blood to the rest of the body.
+
+12
+00:00:41,430 --> 00:00:45,310
+Arteries carry oxygenated blood away from the heart.
+
+13
+00:00:45,360 --> 00:00:48,310
+Veins carry deoxygenated blood back to the heart.
+
+14
+00:00:48,360 --> 00:00:50,150
+Tiny capillaries connect them,
+
+15
+00:00:50,200 --> 00:00:55,890
+delivering oxygen and nutrients to cells and taking away waste like carbon dioxide.
+
+16
+00:00:55,940 --> 00:01:00,280
+When blood is spun in a centrifuge, it separates into layers.
+
+17
+00:01:00,330 --> 00:01:04,050
+Here are the approximate percentages of each part.
+
+18
+00:01:04,100 --> 00:01:07,930
+More than half of blood is plasma, a yellow liquid.
+
+19
+00:01:07,980 --> 00:01:10,340
+Almost all the rest is red blood cells.
+
+20
+00:01:10,390 --> 00:01:14,770
+White blood cells and platelets make up only about 1 percent.
+
+21
+00:01:14,820 --> 00:01:20,470
+Pause and decide: which part of the blood transports glucose and carbon dioxide,
+
+22
+00:01:20,520 --> 00:01:22,990
+and which part carries oxygen?
+
+23
+00:01:23,040 --> 00:01:26,040
+An adult has about five litres of blood.
+
+24
+00:01:26,090 --> 00:01:29,650
+Spin it fast in a centrifuge, and it separates into layers:
+
+25
+00:01:29,700 --> 00:01:33,940
+about 55 percent is pale yellow plasma, 41 percent is red blood cells,
+
+26
+00:01:33,990 --> 00:01:37,800
+and a thin layer of white blood cells and platelets.
+
+27
+00:01:37,850 --> 00:01:40,310
+Red blood cells carry oxygen.
+
+28
+00:01:40,360 --> 00:01:42,200
+Their red pigment, haemoglobin,
+
+29
+00:01:42,250 --> 00:01:46,310
+joins with oxygen in the lungs and releases it where oxygen is low.
+
+30
+00:01:46,360 --> 00:01:49,740
+They have no nucleus, leaving more room for haemoglobin,
+
+31
+00:01:49,790 --> 00:01:52,740
+and their biconcave disc shape gives them a large
+
+32
+00:01:52,790 --> 00:01:56,530
+surface area to take in and release oxygen quickly.
+
+33
+00:01:56,580 --> 00:01:59,360
+White blood cells defend the body.
+
+34
+00:01:59,410 --> 00:02:03,920
+Some wrap around pathogens and destroy them, which is called phagocytosis.
+
+35
+00:02:03,970 --> 00:02:07,730
+Others make antibodies that disable microorganisms.
+
+36
+00:02:07,780 --> 00:02:12,970
+Platelets are bits of cells that help blood clot and form scabs over cuts,
+
+37
+00:02:13,020 --> 00:02:20,410
+keeping pathogens out. And plasma transports blood cells, plus dissolved glucose, nutrients and carbon dioxide.
+
+38
+00:02:20,460 --> 00:02:22,680
+Donating blood saves lives.
+
+39
+00:02:22,730 --> 00:02:27,310
+We have different blood types, based partly on the antibodies in our blood.
+
+40
+00:02:27,360 --> 00:02:29,840
+The main blood groups are A, B, AB and O,
+
+41
+00:02:29,890 --> 00:02:32,530
+each either positive or negative.
+
+42
+00:02:32,580 --> 00:02:36,350
+People with O negative blood are universal donors:
+
+43
+00:02:36,400 --> 00:02:38,930
+their blood can be given safely to anyone,
+
+44
+00:02:38,980 --> 00:02:41,330
+so it's in high demand for emergencies.
+
+45
+00:02:41,380 --> 00:02:44,720
+People with AB positive blood are universal recipients:
+
+46
+00:02:44,770 --> 00:02:47,360
+they can receive any blood type.
+
+47
+00:02:47,410 --> 00:02:49,780
+Now it is your turn to shine!
+
+48
+00:02:49,830 --> 00:02:54,390
+Pause the video after each question and try to answer it first.
+
+49
+00:02:54,440 --> 00:02:57,900
+Question 1: What type of joint is the elbow,
+
+50
+00:02:57,950 --> 00:02:59,920
+and what movement does it allow?
+
+51
+00:02:59,970 --> 00:03:01,840
+Pause the video now.
+
+52
+00:03:01,890 --> 00:03:06,750
+Answer: A hinge joint – back and forth in one direction.
+
+53
+00:03:06,800 --> 00:03:10,910
+Question 2: Why do muscles work in antagonistic pairs?
+
+54
+00:03:10,960 --> 00:03:12,860
+Pause the video now.
+
+55
+00:03:12,910 --> 00:03:16,880
+Answer: Muscles can only pull, not push.
+
+56
+00:03:16,930 --> 00:03:21,410
+Question 3: Write the word equation for aerobic respiration.
+
+57
+00:03:21,460 --> 00:03:23,330
+Pause the video now.
+
+58
+00:03:23,380 --> 00:03:28,720
+Answer: glucose + oxygen → carbon dioxide + water.
+
+59
+00:03:28,770 --> 00:03:32,760
+Question 4: What is the function of red blood cells?
+
+60
+00:03:32,810 --> 00:03:34,700
+Pause the video now.
+
+61
+00:03:34,750 --> 00:03:38,554
+Answer: To carry oxygen around the body.
