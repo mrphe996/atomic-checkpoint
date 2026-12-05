@@ -380609,6 +380609,1026 @@
    "up": true,
    "burned": true,
    "reframed": true
+  },
+  "14.1": {
+   "src": "media/mv/sc7/14-1.mp4?v=12340311",
+   "poster": "media/mv/sc7/14-1_poster.jpg",
+   "srt": "media/mv/sc7/14-1.srt",
+   "dur": 269.33,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Science."
+    ],
+    [
+     2.65,
+     "Lesson 14.1: The Solar System."
+    ],
+    [
+     4.46,
+     "In this lesson, you will learn to describe the Solar System, how planets stay in orbit, days, years and seasons, and how stars and planets form from dust and gas."
+    ],
+    [
+     14.23,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.45,
+     "Welcome to Unit 14: Earth and Beyond."
+    ],
+    [
+     28.15,
+     "Have you ever looked up at the night sky"
+    ],
+    [
+     31.32,
+     "and wondered how far away the stars are,"
+    ],
+    [
+     33.75,
+     "or how our Solar System formed?"
+    ],
+    [
+     35.64,
+     "Rockets carry satellites and probes into space to help astronomers answer these questions."
+    ],
+    [
+     41.13,
+     "Let's explore the Earth and what lies beyond it."
+    ],
+    [
+     44.72,
+     "Our Solar System is the Sun, the planets and their moons,"
+    ],
+    [
+     48.78,
+     "and everything else that orbits the Sun."
+    ],
+    [
+     51.21,
+     "The four inner planets, Mercury, Venus, Earth and Mars,"
+    ],
+    [
+     54.55,
+     "are made mainly of rock."
+    ],
+    [
+     56.01,
+     "They're separated from the outer planets by the asteroid belt:"
+    ],
+    [
+     59.78,
+     "countless pieces of rock, from pebbles to rocks many kilometres wide."
+    ],
+    [
+     64.61,
+     "The four outer planets, Jupiter, Saturn, Uranus and Neptune, are gas giants,"
+    ],
+    [
+     69.98,
+     "made of substances like hydrogen, helium and methane."
+    ],
+    [
+     73.2,
+     "The name 'solar system' comes from 'sol', the Latin word for Sun."
+    ],
+    [
+     77.83,
+     "Our Sun is a star: a giant sphere of very hot, glowing gas."
+    ],
+    [
+     82.08,
+     "Stars aren't star-shaped; they're round, like balls."
+    ],
+    [
+     85.94,
+     "A planet is a large ball of rock or gas that orbits a star."
+    ],
+    [
+     90.29,
+     "Planets move around the Sun in stretched circles called elliptical orbits."
+    ],
+    [
+     95.48,
+     "Planets don't give off their own light or heat."
+    ],
+    [
+     99.1,
+     "We see them shining because they reflect sunlight."
+    ],
+    [
+     102.18,
+     "On a clear night, you can see Venus,"
+    ],
+    [
+     104.39,
+     "Mars and Jupiter without a telescope!"
+    ],
+    [
+     107.33,
+     "These are the times the first five planets take to orbit the Sun once,"
+    ],
+    [
+     112.22,
+     "in Earth days. The values come from NASA's planetary fact sheet."
+    ],
+    [
+     116.81,
+     "Mercury, closest to the Sun, takes only 88 days."
+    ],
+    [
+     120.53,
+     "Earth takes 365 days."
+    ],
+    [
+     121.83,
+     "Jupiter takes 4331 days: almost 12 Earth years!"
+    ],
+    [
+     125.41,
+     "Pause and decide: what is the pattern between a planet's"
+    ],
+    [
+     129.62,
+     "distance from the Sun and the length of its year?"
+    ],
+    [
+     133.32,
+     "The Solar System is like a giant merry-go-round,"
+    ],
+    [
+     136.86,
+     "with planets racing around the Sun."
+    ],
+    [
+     139.0,
+     "What holds them in place?"
+    ],
+    [
+     140.53,
+     "The Sun has more than 99 percent of all the mass in the Solar System,"
+    ],
+    [
+     144.76,
+     "so its gravitational force is enormous."
+    ],
+    [
+     147.82,
+     "A planet stays in orbit because of a balance between gravity and its speed."
+    ],
+    [
+     153.11,
+     "If it moved too slowly, it would fall into the Sun."
+    ],
+    [
+     156.2,
+     "Too fast, and it would escape into space."
+    ],
+    [
+     158.7,
+     "You can model this with marbles rolling on a cloth stretched over a hoop,"
+    ],
+    [
+     163.13,
+     "with a heavy ball in the middle."
+    ],
+    [
+     165.73,
+     "All the planets except Mercury and Venus have moons."
+    ],
+    [
+     169.48,
+     "Anything that orbits a planet is a satellite:"
+    ],
+    [
+     172.21,
+     "a moon is a natural satellite, and spacecraft we launch are artificial satellites."
+    ],
+    [
+     177.18,
+     "Saturn has the most known moons, and astronomers keep finding more."
+    ],
+    [
+     181.23,
+     "Its largest, Titan, is bigger than the planet Mercury!"
+    ],
+    [
+     185.17,
+     "Each planet spins on its own axis."
+    ],
+    [
+     187.99,
+     "One complete spin, or rotation, is one day on that planet."
+    ],
+    [
+     191.53,
+     "One complete orbit, or revolution, of the Sun is one year."
+    ],
+    [
+     195.08,
+     "Earth rotates once in 24 hours,"
+    ],
+    [
+     196.97,
+     "and orbits the Sun in 365 and a quarter days."
+    ],
+    [
+     200.38,
+     "Earth's axis is tilted."
+    ],
+    [
+     202.53,
+     "As we orbit the Sun,"
+    ],
+    [
+     203.77,
+     "our part of the Earth points towards the Sun for part of the year,"
+    ],
+    [
+     207.85,
+     "and away from it for another part."
+    ],
+    [
+     209.96,
+     "This gives us the seasons."
+    ],
+    [
+     212.23,
+     "How do stars and planets form?"
+    ],
+    [
+     214.72,
+     "It starts with a nebula:"
+    ],
+    [
+     216.23,
+     "a giant cloud of gas and dust in space."
+    ],
+    [
+     219.35,
+     "Gravity pulls the gas and dust towards the centre,"
+    ],
+    [
+     223.15,
+     "and the cloud starts to spin."
+    ],
+    [
+     224.92,
+     "It speeds up and flattens into a disk."
+    ],
+    [
+     227.24,
+     "As more material falls to the centre, it gets denser and hotter,"
+    ],
+    [
+     231.15,
+     "forming a ball of hot gas called a protostar."
+    ],
+    [
+     234.56,
+     "If the temperature gets high enough, atoms fuse together into larger atoms."
+    ],
+    [
+     239.89,
+     "This is nuclear fusion, and it releases enormous amounts of energy."
+    ],
+    [
+     244.0,
+     "A star is born!"
+    ],
+    [
+     245.59,
+     "The leftover dust and gas orbiting the star cool and clump together."
+    ],
+    [
+     250.43,
+     "The clumps collide, grow, and their gravity pulls in even more material,"
+    ],
+    [
+     254.77,
+     "forming planets. Rocky planets form close to the star, and gas giants further away,"
+    ],
+    [
+     259.78,
+     "where it's colder. Our Solar System formed this way about 4.6 billion years ago."
+    ]
+   ],
+   "times": {
+    "s7u14v1k1": 77.46,
+    "s7u14v1k2": 106.96,
+    "s7u14v1k3": 132.96,
+    "s7u14v1k4": 165.46,
+    "s7u14v1k5": 194.86,
+    "s7u14v1k6": 211.86,
+    "s7u14v1k7": 264.76
+   },
+   "chapters": [
+    [
+     24.45,
+     "Earth and Beyond"
+    ],
+    [
+     44.72,
+     "Our Solar System"
+    ],
+    [
+     77.83,
+     "Stars, planets and orbits"
+    ],
+    [
+     107.33,
+     "Real data: how long is a year on each planet?"
+    ],
+    [
+     133.32,
+     "What keeps planets in orbit?"
+    ],
+    [
+     165.73,
+     "Moons, days and years"
+    ],
+    [
+     212.23,
+     "How stars and planets form"
+    ]
+   ],
+   "rev": {
+    "s7u14v1k1": 44.724,
+    "s7u14v1k2": 77.834,
+    "s7u14v1k3": 107.334,
+    "s7u14v1k4": 133.324,
+    "s7u14v1k5": 165.734,
+    "s7u14v1k6": 165.734,
+    "s7u14v1k7": 212.234
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "14.2": {
+   "src": "media/mv/sc7/14-2.mp4?v=5211865",
+   "poster": "media/mv/sc7/14-2_poster.jpg",
+   "srt": "media/mv/sc7/14-2.srt",
+   "dur": 132.4,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Science."
+    ],
+    [
+     2.66,
+     "Lesson 14.2: Gravity and tides."
+    ],
+    [
+     4.55,
+     "In this lesson, you will learn to explain tides, including spring and neap tides, using the gravity of the Moon and Sun."
+    ],
+    [
+     11.83,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.13,
+     "At the beach, the sea level rises and falls during the day."
+    ],
+    [
+     25.65,
+     "These are tides. The Moon orbits Earth because of Earth's gravity,"
+    ],
+    [
+     29.58,
+     "but the Moon's gravity also pulls on Earth, including its oceans."
+    ],
+    [
+     33.46,
+     "The ocean on the side facing the Moon bulges towards it."
+    ],
+    [
+     37.47,
+     "There's also a bulge on the opposite side,"
+    ],
+    [
+     40.73,
+     "because Earth's rotation makes the ocean fly outwards,"
+    ],
+    [
+     43.98,
+     "like water swinging in a glass."
+    ],
+    [
+     45.84,
+     "As Earth turns once every 24 hours, each place passes through two bulges,"
+    ],
+    [
+     50.23,
+     "giving two high tides and two low tides each day."
+    ],
+    [
+     53.85,
+     "A tide gauge in a harbour records the height"
+    ],
+    [
+     57.18,
+     "of the sea every few hours for one day."
+    ],
+    [
+     60.26,
+     "The sea rises to a high tide just after 6 in the morning,"
+    ],
+    [
+     64.47,
+     "falls to a low tide around midday, then rises again."
+    ],
+    [
+     68.31,
+     "The time from one high tide to the"
+    ],
+    [
+     71.18,
+     "next is about 12 and a half hours."
+    ],
+    [
+     73.99,
+     "Pause and decide: what is the difference in height"
+    ],
+    [
+     77.78,
+     "between high tide and low tide on this day?"
+    ],
+    [
+     80.41,
+     "This is called the tidal range."
+    ],
+    [
+     82.98,
+     "The Sun's gravity affects tides too, but less than the Moon's,"
+    ],
+    [
+     87.31,
+     "because the Sun is so much further away."
+    ],
+    [
+     89.71,
+     "When the Sun and Moon are in line, their pulls combine,"
+    ],
+    [
+     93.02,
+     "giving very high and very low tides called spring tides."
+    ],
+    [
+     96.38,
+     "They happen twice every 28 days,"
+    ],
+    [
+     98.31,
+     "the time the Moon takes to orbit Earth."
+    ],
+    [
+     101.31,
+     "When the Moon is at right angles to the Sun,"
+    ],
+    [
+     104.73,
+     "their pulls partly cancel out,"
+    ],
+    [
+     106.56,
+     "so the difference between high and low tide is smaller."
+    ],
+    [
+     109.92,
+     "These are neap tides."
+    ],
+    [
+     111.86,
+     "Tides matter! Huge ships can only enter some ports at high tide,"
+    ],
+    [
+     116.44,
+     "so every port has a tide table."
+    ],
+    [
+     118.3,
+     "And with sea levels rising due to climate change,"
+    ],
+    [
+     121.25,
+     "people in coastal areas need to know when very high tides are coming,"
+    ],
+    [
+     125.4,
+     "to protect their homes from flooding."
+    ]
+   ],
+   "times": {
+    "s7u14v2k1": 45.63,
+    "s7u14v2k2": 53.53,
+    "s7u14v2k3": 73.83,
+    "s7u14v2k4": 82.63,
+    "s7u14v2k5": 89.53,
+    "s7u14v2k6": 111.63,
+    "s7u14v2k7": 128.03
+   },
+   "chapters": [
+    [
+     22.13,
+     "What causes tides?"
+    ],
+    [
+     53.85,
+     "Real data: sea level at a harbour over one day"
+    ],
+    [
+     82.98,
+     "Spring tides and neap tides"
+    ]
+   ],
+   "rev": {
+    "s7u14v2k1": 22.126,
+    "s7u14v2k2": 22.126,
+    "s7u14v2k3": 53.846000000000004,
+    "s7u14v2k4": 53.846000000000004,
+    "s7u14v2k5": 82.976,
+    "s7u14v2k6": 82.976,
+    "s7u14v2k7": 82.976
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "14.3": {
+   "src": "media/mv/sc7/14-3.mp4?v=4159408",
+   "poster": "media/mv/sc7/14-3_poster.jpg",
+   "srt": "media/mv/sc7/14-3.srt",
+   "dur": 118.55,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.71,
+     "Stage 7 Science."
+    ],
+    [
+     2.69,
+     "Lesson 14.3: Eclipses."
+    ],
+    [
+     4.04,
+     "In this lesson, you will learn to explain solar and lunar eclipses, including umbra and penumbra."
+    ],
+    [
+     10.01,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     20.42,
+     "A torch shines like the Sun on a big ball, the Earth."
+    ],
+    [
+     23.57,
+     "A small ball, the Moon, is moved into the space between them."
+    ],
+    [
+     27.19,
+     "Predict: what will you see on the Earth ball?"
+    ],
+    [
+     29.86,
+     "Pause and decide."
+    ],
+    [
+     31.53,
+     "Watch. The Moon ball moves into a straight line between the torch and the Earth."
+    ],
+    [
+     37.76,
+     "A small, dark shadow falls on one part of the Earth ball."
+    ],
+    [
+     41.99,
+     "The rest is still lit."
+    ],
+    [
+     43.99,
+     "Explain what you saw."
+    ],
+    [
+     45.96,
+     "Light travels in straight lines,"
+    ],
+    [
+     47.85,
+     "so the Moon blocks some of the light and casts a shadow on Earth."
+    ],
+    [
+     51.69,
+     "People standing in the darkest part of the shadow would see a total solar eclipse;"
+    ],
+    [
+     56.54,
+     "people nearby would see a partial one."
+    ],
+    [
+     58.78,
+     "This is why a solar eclipse can only be seen from some places on Earth."
+    ],
+    [
+     62.98,
+     "Pause and explain it in your own words."
+    ],
+    [
+     65.94,
+     "Light travels in straight lines, so when an object blocks it,"
+    ],
+    [
+     70.19,
+     "a shadow forms. A solar eclipse happens when"
+    ],
+    [
+     72.82,
+     "the Moon passes between the Sun and Earth,"
+    ],
+    [
+     75.33,
+     "casting its shadow on Earth."
+    ],
+    [
+     77.68,
+     "The darkest part of the shadow is the umbra; stand there,"
+    ],
+    [
+     81.79,
+     "and you see a total eclipse."
+    ],
+    [
+     83.45,
+     "In the lighter penumbra, you see a partial eclipse."
+    ],
+    [
+     86.47,
+     "Never look directly at the Sun, even during an eclipse:"
+    ],
+    [
+     89.73,
+     "it can permanently damage your eyes!"
+    ],
+    [
+     91.86,
+     "During a total eclipse, scientists can study the Sun's faint outer atmosphere,"
+    ],
+    [
+     96.49,
+     "the corona."
+    ],
+    [
+     97.8,
+     "A lunar eclipse happens when the Moon passes through Earth's shadow."
+    ],
+    [
+     103.36,
+     "During a lunar eclipse, the Moon often looks red."
+    ],
+    [
+     107.01,
+     "Earth's atmosphere bends some sunlight onto the Moon,"
+    ],
+    [
+     110.17,
+     "and removes most of the blue light, leaving red light behind."
+    ]
+   ],
+   "times": {
+    "s7u14v3k1": 31.22,
+    "s7u14v3k2": 43.82,
+    "s7u14v3k3": 65.62,
+    "s7u14v3k4": 77.52,
+    "s7u14v3k5": 91.72,
+    "s7u14v3k6": 103.22,
+    "s7u14v3k7": 114.02
+   },
+   "chapters": [
+    [
+     20.42,
+     "Predict, watch, explain: modelling a solar eclipse"
+    ],
+    [
+     65.94,
+     "Solar and lunar eclipses"
+    ]
+   ],
+   "rev": {
+    "s7u14v3k1": 20.418,
+    "s7u14v3k2": 20.418,
+    "s7u14v3k3": 20.418,
+    "s7u14v3k4": 65.938,
+    "s7u14v3k5": 65.938,
+    "s7u14v3k6": 65.938,
+    "s7u14v3k7": 65.938
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "14.4": {
+   "src": "media/mv/sc7/14-4.mp4?v=8201916",
+   "poster": "media/mv/sc7/14-4_poster.jpg",
+   "srt": "media/mv/sc7/14-4.srt",
+   "dur": 234.83,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.68,
+     "Lesson 14.4: Developing models of space."
+    ],
+    [
+     5.12,
+     "In this lesson, you will learn to describe how models of the Solar System and Universe developed as new evidence appeared."
+    ],
+    [
+     12.58,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.93,
+     "People once believed the Earth was flat,"
+    ],
+    [
+     25.44,
+     "and at the centre of the Universe."
+    ],
+    [
+     27.56,
+     "Around 100 CE, Ptolemy built a geocentric model,"
+    ],
+    [
+     30.57,
+     "with Earth at the centre and everything orbiting it."
+    ],
+    [
+     33.83,
+     "He also gave us longitude and latitude."
+    ],
+    [
+     36.92,
+     "Ancient Chinese astronomers could predict solar eclipses around 2300 BCE."
+    ],
+    [
+     42.21,
+     "Later, scientists in the Islamic world improved Ptolemy's ideas: in the 10th century,"
+    ],
+    [
+     47.51,
+     "Al-Sijzi suggested that Earth rotates, and in 1261,"
+    ],
+    [
+     50.69,
+     "al-Tusi listed 16 problems with Ptolemy's model."
+    ],
+    [
+     54.34,
+     "Building on their work, Nicolaus Copernicus proposed a heliocentric model,"
+    ],
+    [
+     59.73,
+     "with the Sun at the centre."
+    ],
+    [
+     61.42,
+     "Earth's spin explains why the Sun and stars appear to rise and set."
+    ],
+    [
+     66.3,
+     "Galileo's telescopes revealed moons orbiting Jupiter and phases of Venus:"
+    ],
+    [
+     71.62,
+     "evidence that not everything orbits Earth."
+    ],
+    [
+     74.26,
+     "But many people rejected the new model,"
+    ],
+    [
+     76.71,
+     "choosing only the evidence that suited their opinion."
+    ],
+    [
+     80.04,
+     "That's called bias."
+    ],
+    [
+     81.91,
+     "Our understanding kept growing."
+    ],
+    [
+     84.45,
+     "Isaac Newton's laws of gravity explained how planets stay in orbit."
+    ],
+    [
+     88.63,
+     "William Herschel built better telescopes and found Uranus,"
+    ],
+    [
+     92.25,
+     "while his sister Caroline discovered comets and created a catalogue system still used today."
+    ],
+    [
+     98.67,
+     "In 1846, scientists used Newton's laws to predict a new planet, Neptune,"
+    ],
+    [
+     103.93,
+     "and then found it!"
+    ],
+    [
+     105.06,
+     "Edwin Hubble showed that there are other galaxies beyond the Milky Way,"
+    ],
+    [
+     109.53,
+     "and that the Universe is expanding."
+    ],
+    [
+     112.38,
+     "Stephen Hawking showed that black holes give off radiation,"
+    ],
+    [
+     116.84,
+     "and Jocelyn Bell Burnell discovered pulsars:"
+    ],
+    [
+     119.62,
+     "spinning remains of stars that give off radio waves."
+    ],
+    [
+     123.56,
+     "Old ideas are replaced or updated when new evidence comes along."
+    ],
+    [
+     128.33,
+     "That's how science works: it's an ongoing adventure of discovery!"
+    ],
+    [
+     133.1,
+     "Scientists still test models of space with new evidence."
+    ],
+    [
+     137.31,
+     "Here are four tools they use."
+    ],
+    [
+     139.84,
+     "Space telescopes orbit above the atmosphere,"
+    ],
+    [
+     143.37,
+     "so they can see very distant galaxies clearly"
+    ],
+    [
+     146.23,
+     "and test ideas about how the Universe began."
+    ],
+    [
+     149.67,
+     "Space probes travel to other planets and moons and send back close-up photographs and measurements."
+    ],
+    [
+     157.32,
+     "Radio telescopes detect radio waves from space."
+    ],
+    [
+     161.06,
+     "Jocelyn Bell Burnell used one to discover pulsars."
+    ],
+    [
+     164.91,
+     "Satellites orbiting Earth measure the Sun, the Moon and our own planet,"
+    ],
+    [
+     170.15,
+     "giving data that we can compare with our models."
+    ],
+    [
+     173.86,
+     "Pause and decide: why did Galileo's view of moons"
+    ],
+    [
+     177.72,
+     "orbiting Jupiter not fit the old Earth-centred model?"
+    ],
+    [
+     181.76,
+     "Now it is your turn to shine!"
+    ],
+    [
+     184.22,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     188.92,
+     "Question 1: What keeps the planets in orbit around the Sun?"
+    ],
+    [
+     193.47,
+     "Pause the video now."
+    ],
+    [
+     195.41,
+     "Answer: The Sun's gravity, balanced by each planet's speed."
+    ],
+    [
+     200.63,
+     "Question 2: How long does Earth take to orbit the Sun once?"
+    ],
+    [
+     205.18,
+     "Pause the video now."
+    ],
+    [
+     207.12,
+     "Answer: About 365.25 days – one year."
+    ],
+    [
+     210.95,
+     "Question 3: When do spring tides happen?"
+    ],
+    [
+     214.33,
+     "Pause the video now."
+    ],
+    [
+     216.3,
+     "Answer: When the Sun and Moon are in line."
+    ],
+    [
+     220.48,
+     "Question 4: What happens during a lunar eclipse?"
+    ],
+    [
+     224.36,
+     "Pause the video now."
+    ],
+    [
+     226.33,
+     "Answer: The Moon passes through Earth's shadow."
+    ]
+   ],
+   "times": {
+    "s7u14v4k1": 54.13,
+    "s7u14v4k2": 81.53,
+    "s7u14v4k3": 112.03,
+    "s7u14v4k4": 132.93,
+    "s7u14v4k5": 181.43,
+    "s7u14v4k6": 193.33,
+    "s7u14v4k7": 205.03
+   },
+   "chapters": [
+    [
+     22.93,
+     "From Earth-centred to Sun-centred"
+    ],
+    [
+     81.91,
+     "Science keeps building"
+    ],
+    [
+     133.1,
+     "Real life: testing our models of space today"
+    ],
+    [
+     181.76,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s7u14v4k1": 22.927,
+    "s7u14v4k2": 22.927,
+    "s7u14v4k3": 81.907,
+    "s7u14v4k4": 81.907,
+    "s7u14v4k5": 133.097,
+    "s7u14v4k6": 181.757,
+    "s7u14v4k7": 181.757
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  }
 }
