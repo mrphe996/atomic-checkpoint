@@ -1,243 +1,259 @@
 1
-00:00:05,510 --> 00:00:09,790
-Pure gold is so soft that you can mark it with a fingernail.
+00:00:00,600 --> 00:00:01,790
+Welcome to Camday.
 
 2
-00:00:09,840 --> 00:00:16,420
-Most gold rings are 18 carat or 22 carat: gold mixed with a little copper or silver.
+00:00:01,840 --> 00:00:02,890
+Stage 7 Science.
 
 3
-00:00:16,470 --> 00:00:20,580
-Why would a jeweller mix something into such a valuable metal?
+00:00:02,940 --> 00:00:07,750
+Lesson 7.4: Alloys.
 
 4
-00:00:20,630 --> 00:00:27,020
-By the end of this lesson you will explain it, with a model of the atoms.
+00:00:07,800 --> 00:00:11,530
+Pure gold is so soft that you can mark it with a fingernail.
 
 5
-00:00:27,070 --> 00:00:31,850
-In a pure metal, all the atoms are the same size, packed in neat layers.
+00:00:11,580 --> 00:00:17,380
+Most gold rings are 18 carat or 22 carat: gold mixed with a little copper or silver.
 
 6
-00:00:31,900 --> 00:00:35,410
-When you push hard, the layers slide over each other.
+00:00:17,430 --> 00:00:21,020
+Why would a jeweller mix something into such a valuable metal?
 
 7
-00:00:35,460 --> 00:00:40,390
-That is why pure metals are malleable and ductile, but quite soft.
+00:00:21,070 --> 00:00:26,850
+By the end of this lesson you will explain it, with a model of the atoms.
 
 8
-00:00:40,440 --> 00:00:41,100
-Your turn.
+00:00:26,900 --> 00:00:31,050
+In a pure metal, all the atoms are the same size, packed in neat layers.
 
 9
-00:00:41,150 --> 00:00:43,930
-Complete the sentence about pure metals.
+00:00:31,100 --> 00:00:34,130
+When you push hard, the layers slide over each other.
 
 10
-00:00:43,980 --> 00:00:48,380
-Pause the video and type the missing words.
+00:00:34,180 --> 00:00:38,530
+That is why pure metals are malleable and ductile, but quite soft.
 
 11
-00:00:48,430 --> 00:00:51,830
-An alloy is a mixture of a metal with other elements.
+00:00:38,580 --> 00:00:39,130
+Your turn.
 
 12
-00:00:51,880 --> 00:00:56,290
-Here, some bigger atoms of another metal sit among the rows.
+00:00:39,180 --> 00:00:41,550
+Complete the sentence about pure metals.
 
 13
-00:00:56,340 --> 00:00:56,830
-Predict.
+00:00:41,600 --> 00:00:45,550
+Pause the video and type the missing words.
 
 14
-00:00:56,880 --> 00:01:00,240
-When we push just as hard, what will the layers do?
-
-15
-00:01:00,290 --> 00:01:03,440
-Pause the video and choose.
-
-16
-00:01:03,490 --> 00:01:03,860
-Watch.
-
-17
-00:01:03,910 --> 00:01:05,450
-The layers hardly move.
-
-18
-00:01:05,500 --> 00:01:10,710
-The different-sized atoms make the rows uneven, so they cannot slide easily.
-
-19
-00:01:10,760 --> 00:01:15,560
-So alloys are usually harder and stronger than the pure metal.
-
-20
-00:01:15,610 --> 00:01:17,590
-You can model this with books.
-
-21
-00:01:17,640 --> 00:01:21,240
-Push a stack of same-sized books and it slides easily.
-
-22
-00:01:21,290 --> 00:01:25,310
-Put a few thick books into the stack, and it sticks.
-
-23
-00:01:25,360 --> 00:01:26,870
-Every model has limits.
-
-24
-00:01:26,920 --> 00:01:34,880
-Books are not atoms, and real atoms are not neat stacks: but the model shows why uneven layers resist sliding.
-
-25
-00:01:34,930 --> 00:01:35,560
-Your turn.
-
-26
-00:01:35,610 --> 00:01:39,060
-Match each part of the model to what it represents.
-
-27
-00:01:39,110 --> 00:01:42,580
-Pause the video and match them.
-
-28
-00:01:42,630 --> 00:01:46,540
-Alloys can be designed with exactly the properties we need.
-
-29
-00:01:46,590 --> 00:01:51,900
-Bronze, copper and tin, is strong and resists corrosion: statues and ship parts.
-
-30
-00:01:51,950 --> 00:01:57,810
-Brass, copper and zinc, is hard and does not rust: taps and musical instruments.
-
-31
-00:01:57,860 --> 00:02:02,720
-Steel is iron with a little carbon: very strong, for buildings and cars.
-
-32
-00:02:02,770 --> 00:02:09,610
-Stainless steel adds chromium and nickel, so it does not rust: perfect for cutlery and sinks.
-
-33
-00:02:09,660 --> 00:02:10,300
-Your turn.
-
-34
-00:02:10,350 --> 00:02:11,340
-Read the table.
-
-35
-00:02:11,390 --> 00:02:15,220
-Pause the video and type the answer.
-
-36
-00:02:15,270 --> 00:02:19,270
-A designer must choose a metal for kitchen knives and forks.
-
-37
-00:02:19,320 --> 00:02:23,120
-They will be washed in water every day for years.
-
-38
-00:02:23,170 --> 00:02:23,690
-Predict.
-
-39
-00:02:23,740 --> 00:02:25,330
-Which material is best?
-
-40
-00:02:25,380 --> 00:02:28,650
-Pause the video and choose.
-
-41
-00:02:28,700 --> 00:02:29,750
-Stainless steel.
-
-42
-00:02:29,800 --> 00:02:35,430
-It is strong, and the chromium and nickel stop it rusting, even when wet every day.
-
-43
-00:02:35,480 --> 00:02:40,500
-Pure iron would rust, and pure gold is too soft and too expensive.
-
-44
-00:02:40,550 --> 00:02:42,430
-An alloy is not a compound.
-
-45
-00:02:42,480 --> 00:02:52,260
-The metals are mixed, not chemically joined, and the amounts can vary: 18 carat and 22 carat gold are different mixes of the same metals.
-
-46
-00:02:52,310 --> 00:02:54,390
-An alloy is a mixture.
-
-47
-00:02:54,440 --> 00:02:55,090
-Your turn.
-
-48
-00:02:55,140 --> 00:02:56,630
-Complete the sentence.
-
-49
-00:02:56,680 --> 00:03:00,980
-Pause the video and type the missing word.
-
-50
-00:03:01,030 --> 00:03:02,430
-Go back to the start.
-
-51
-00:03:02,480 --> 00:03:06,910
-Explain to yourself why jewellers mix copper or silver into gold.
-
-52
-00:03:06,960 --> 00:03:12,290
-Then listen.
-
-53
-00:03:12,340 --> 00:03:18,600
-Pure gold has same-sized atoms in layers that slide easily, so it is soft and gets scratched.
-
-54
-00:03:18,650 --> 00:03:26,350
-The added atoms are a different size, so the layers cannot slide, and the ring is harder and lasts longer.
-
-55
-00:03:26,400 --> 00:03:26,960
-Remember.
-
-56
-00:03:27,010 --> 00:03:30,570
+00:00:45,600 --> 00:00:48,590
 An alloy is a mixture of a metal with other elements.
 
-57
-00:03:30,620 --> 00:03:39,160
-Atoms of different sizes stop the layers sliding, so alloys are harder and stronger, and can be designed for each job.
+15
+00:00:48,640 --> 00:00:52,590
+Here, some bigger atoms of another metal sit among the rows.
 
-58
-00:03:39,210 --> 00:03:39,840
+16
+00:00:52,640 --> 00:00:53,070
+Predict.
+
+17
+00:00:53,120 --> 00:00:56,100
+When we push just as hard, what will the layers do?
+
+18
+00:00:56,150 --> 00:00:59,100
+Pause the video and choose.
+
+19
+00:00:59,150 --> 00:00:59,460
+Watch.
+
+20
+00:00:59,510 --> 00:01:00,850
+The layers hardly move.
+
+21
+00:01:00,900 --> 00:01:05,420
+The different-sized atoms make the rows uneven, so they cannot slide easily.
+
+22
+00:01:05,470 --> 00:01:09,700
+So alloys are usually harder and stronger than the pure metal.
+
+23
+00:01:09,750 --> 00:01:11,450
+You can model this with books.
+
+24
+00:01:11,500 --> 00:01:14,610
+Push a stack of same-sized books and it slides easily.
+
+25
+00:01:14,660 --> 00:01:18,200
+Put a few thick books into the stack, and it sticks.
+
+26
+00:01:18,250 --> 00:01:19,550
+Every model has limits.
+
+27
+00:01:19,600 --> 00:01:26,580
+Books are not atoms, and real atoms are not neat stacks: but the model shows why uneven layers resist sliding.
+
+28
+00:01:26,630 --> 00:01:27,180
 Your turn.
 
-59
-00:03:39,890 --> 00:03:41,630
-Match each alloy to a use.
+29
+00:01:27,230 --> 00:01:30,200
+Match each part of the model to what it represents.
 
-60
-00:03:41,680 --> 00:03:45,150
+30
+00:01:30,250 --> 00:01:33,440
 Pause the video and match them.
 
+31
+00:01:33,490 --> 00:01:36,940
+Alloys can be designed with exactly the properties we need.
+
+32
+00:01:36,990 --> 00:01:41,690
+Bronze, copper and tin, is strong and resists corrosion: statues and ship parts.
+
+33
+00:01:41,740 --> 00:01:46,980
+Brass, copper and zinc, is hard and does not rust: taps and musical instruments.
+
+34
+00:01:47,030 --> 00:01:51,270
+Steel is iron with a little carbon: very strong, for buildings and cars.
+
+35
+00:01:51,320 --> 00:01:57,350
+Stainless steel adds chromium and nickel, so it does not rust: perfect for cutlery and sinks.
+
+36
+00:01:57,400 --> 00:01:57,960
+Your turn.
+
+37
+00:01:58,010 --> 00:01:58,860
+Read the table.
+
+38
+00:01:58,910 --> 00:02:02,440
+Pause the video and type the answer.
+
+39
+00:02:02,490 --> 00:02:05,830
+A designer must choose a metal for kitchen knives and forks.
+
+40
+00:02:05,880 --> 00:02:09,160
+They will be washed in water every day for years.
+
+41
+00:02:09,210 --> 00:02:09,650
+Predict.
+
+42
+00:02:09,700 --> 00:02:11,080
+Which material is best?
+
+43
+00:02:11,130 --> 00:02:14,160
+Pause the video and choose.
+
+44
+00:02:14,210 --> 00:02:15,100
+Stainless steel.
+
+45
+00:02:15,150 --> 00:02:19,980
+It is strong, and the chromium and nickel stop it rusting, even when wet every day.
+
+46
+00:02:20,030 --> 00:02:24,410
+Pure iron would rust, and pure gold is too soft and too expensive.
+
+47
+00:02:24,460 --> 00:02:26,890
+So is an alloy a compound, or a mixture?
+
+48
+00:02:26,940 --> 00:02:28,200
+Here is the evidence.
+
+49
+00:02:28,250 --> 00:02:37,610
+In an alloy, the metals are not chemically joined, and the amounts can vary: 18 carat and 22 carat gold are different mixes of the same metals.
+
+50
+00:02:37,660 --> 00:02:38,210
+Your turn.
+
+51
+00:02:38,260 --> 00:02:39,210
+Use the evidence.
+
+52
+00:02:39,260 --> 00:02:41,350
+Is an alloy a mixture or a compound?
+
+53
+00:02:41,400 --> 00:02:44,890
+Pause the video and type the answer.
+
+54
+00:02:44,940 --> 00:02:46,150
+Go back to the start.
+
+55
+00:02:46,200 --> 00:02:50,050
+Explain to yourself why jewellers mix copper or silver into gold.
+
+56
+00:02:50,100 --> 00:02:55,320
+Then listen.
+
+57
+00:02:55,370 --> 00:03:00,740
+Pure gold has same-sized atoms in layers that slide easily, so it is soft and gets scratched.
+
+58
+00:03:00,790 --> 00:03:07,470
+The added atoms are a different size, so the layers cannot slide, and the ring is harder and lasts longer.
+
+59
+00:03:07,520 --> 00:03:08,000
+Remember.
+
+60
+00:03:08,050 --> 00:03:11,120
+An alloy is a mixture of a metal with other elements.
+
 61
-00:03:45,200 --> 00:03:50,350
+00:03:11,170 --> 00:03:18,620
+Atoms of different sizes stop the layers sliding, so alloys are harder and stronger, and can be designed for each job.
+
+62
+00:03:18,670 --> 00:03:19,220
+Your turn.
+
+63
+00:03:19,270 --> 00:03:20,780
+Match each alloy to a use.
+
+64
+00:03:20,830 --> 00:03:24,040
+Pause the video and match them.
+
+65
+00:03:24,090 --> 00:03:30,070
 Great work! Now practise lesson 7.4 on Camday.

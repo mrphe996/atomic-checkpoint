@@ -359453,397 +359453,414 @@
    "up": true
   },
   "6.2": {
-   "src": "media/mv/sc7/6-2.mp4?v=13059138",
+   "src": "media/mv/sc7/6-2.mp4?v=15053541",
    "poster": "media/mv/sc7/6-2_poster.jpg",
    "srt": "media/mv/sc7/6-2.srt",
-   "dur": 284.4,
+   "dur": 257.28,
    "captions": [
     [
-     6.37,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.83,
+     "Stage 7 Science."
+    ],
+    [
+     2.92,
+     "Lesson 6.2: Changes of state."
+    ],
+    [
+     7.8,
      "Put some ice in a beaker over a flame, with a thermometer in it."
     ],
     [
-     10.69,
+     11.54,
      "The flame heats it all the time."
     ],
     [
-     12.86,
+     13.42,
      "So the temperature should keep going up."
     ],
     [
-     15.56,
+     15.76,
      "Should it?"
     ],
     [
-     16.79,
+     16.89,
      "By the end of this lesson you will read the graph of what really happens, and explain it with particles."
     ],
     [
-     25.31,
+     24.54,
      "A change of state is when a substance changes between solid, liquid and gas."
     ],
     [
-     30.39,
+     28.8,
      "It is still the same substance: ice, water and steam are all water."
     ],
     [
-     35.42,
+     33.1,
      "Solid to liquid is melting."
     ],
     [
-     37.3,
+     34.73,
      "Liquid back to solid is freezing."
     ],
     [
-     39.6,
+     36.72,
      "Liquid to gas is boiling, or evaporating."
     ],
     [
-     42.46,
+     39.2,
      "And gas back to liquid is condensing."
     ],
     [
-     45.58,
+     41.98,
      "Your turn."
     ],
     [
-     46.28,
+     42.59,
      "Match each change of state to what happens."
     ],
     [
-     49.27,
+     45.19,
      "Pause the video and match them."
     ],
     [
-     52.83,
+     48.46,
      "Heating gives the particles more energy."
     ],
     [
-     55.6,
+     50.84,
      "In a solid they vibrate harder and harder, until they break out of their fixed pattern and start to slide past each other."
     ],
     [
-     64.07,
+     58.07,
      "The solid melts."
     ],
     [
-     65.73,
+     59.57,
      "Heat the liquid more, and the particles move fast enough to escape from it and spread out as a gas."
     ],
     [
-     72.91,
+     65.82,
      "Evaporating happens only at the surface, at any temperature: that is how a puddle dries."
     ],
     [
-     78.94,
+     71.1,
      "Boiling happens all through the liquid, at one temperature, the boiling point."
     ],
     [
-     84.82,
+     76.34,
      "Your turn."
     ],
     [
-     85.53,
-     "Complete the sentence about melting."
+     76.93,
+     "Chocolate melts in your warm hand."
     ],
     [
-     88.06,
-     "Pause the video and type the missing words."
+     78.97,
+     "Where do its particles get the energy to break out of their pattern?"
     ],
     [
-     92.49,
-     "Back to the ice."
-    ],
-    [
-     93.65,
-     "It starts at minus 20 degrees."
-    ],
-    [
-     95.82,
-     "Watch the thermometer and the graph as the ice warms up."
-    ],
-    [
-     101.42,
-     "Now the ice reaches 0 degrees and begins to melt."
-    ],
-    [
-     104.89,
-     "The flame keeps heating it."
-    ],
-    [
-     107.35,
-     "Predict."
-    ],
-    [
-     107.9,
-     "What will the thermometer show while the ice is melting?"
-    ],
-    [
-     111.75,
-     "Pause the video and choose."
-    ],
-    [
-     115.0,
-     "Watch."
-    ],
-    [
-     115.42,
-     "The line is flat."
-    ],
-    [
-     116.61,
-     "The temperature stays at 0 degrees until all the ice has melted."
-    ],
-    [
-     121.07,
-     "Then the water warms up again."
-    ],
-    [
-     124.72,
-     "At 100 degrees the water boils."
-    ],
-    [
-     127.0,
-     "Once more the line is flat, while the water turns into steam."
-    ],
-    [
-     133.05,
-     "Here is my thinking about the flat parts."
-    ],
-    [
-     135.82,
-     "The flame still gives energy, but the particles do not move faster, so the temperature does not rise."
-    ],
-    [
-     142.65,
-     "The energy is used to pull the particles apart, out of their pattern, or out of the liquid."
-    ],
-    [
-     149.36,
-     "So each flat part tells you a temperature."
-    ],
-    [
-     152.43,
-     "The first is the melting point, 0 degrees for water."
-    ],
-    [
-     156.24,
-     "The second is the boiling point, 100 degrees."
-    ],
-    [
-     160.08,
-     "Your turn."
-    ],
-    [
-     160.77,
-     "Read the graph."
-    ],
-    [
-     161.8,
+     83.05,
      "Pause the video and type the answer."
     ],
     [
-     165.67,
-     "Fill a glass with iced water and leave it on the table."
+     86.6,
+     "Back to the ice."
     ],
     [
-     169.38,
-     "After a few minutes, its outside is covered in tiny drops of water."
+     87.59,
+     "It starts at minus 20 degrees."
     ],
     [
-     173.91,
-     "The glass was dry, and water cannot leak through glass."
+     89.44,
+     "Watch the thermometer and the graph as the ice warms up."
     ],
     [
-     178.18,
+     94.45,
+     "Now the ice reaches 0 degrees and begins to melt."
+    ],
+    [
+     97.47,
+     "The flame keeps heating it."
+    ],
+    [
+     99.68,
      "Predict."
     ],
     [
-     178.72,
-     "Where did the drops come from?"
+     100.15,
+     "What will the thermometer show while the ice is melting?"
     ],
     [
-     180.78,
+     103.44,
      "Pause the video and choose."
     ],
     [
-     184.04,
+     106.43,
+     "Watch."
+    ],
+    [
+     106.79,
+     "The line is flat."
+    ],
+    [
+     107.81,
+     "The temperature stays at 0 degrees until all the ice has melted."
+    ],
+    [
+     111.67,
+     "Then the water warms up again."
+    ],
+    [
+     115.03,
+     "At 100 degrees the water boils."
+    ],
+    [
+     116.94,
+     "Once more the line is flat, while the water turns into steam."
+    ],
+    [
+     122.25,
+     "Here is my thinking about the flat parts."
+    ],
+    [
+     124.63,
+     "The flame still gives energy, but the particles do not move faster, so the temperature does not rise."
+    ],
+    [
+     130.5,
+     "The energy is used to pull the particles apart, out of their pattern, or out of the liquid."
+    ],
+    [
+     136.34,
+     "So each flat part tells you a temperature."
+    ],
+    [
+     138.99,
+     "The first is the melting point, 0 degrees for water."
+    ],
+    [
+     142.27,
+     "The second is the boiling point, 100 degrees."
+    ],
+    [
+     145.66,
+     "Your turn."
+    ],
+    [
+     146.27,
+     "Read the graph."
+    ],
+    [
+     147.18,
+     "Pause the video and type the answer."
+    ],
+    [
+     150.76,
+     "Fill a glass with iced water and leave it on the table."
+    ],
+    [
+     153.94,
+     "After a few minutes, its outside is covered in tiny drops of water."
+    ],
+    [
+     157.82,
+     "The glass was dry, and water cannot leak through glass."
+    ],
+    [
+     161.55,
+     "Predict."
+    ],
+    [
+     162.03,
+     "Where did the drops come from?"
+    ],
+    [
+     163.8,
+     "Pause the video and choose."
+    ],
+    [
+     166.8,
      "The air around us always holds some water vapour, a gas."
     ],
     [
-     187.85,
+     170.1,
      "When it touches the cold glass, its particles slow down and come together as a liquid."
     ],
     [
-     193.69,
+     175.17,
      "The water vapour condenses."
     ],
     [
-     196.08,
+     177.31,
      "Look at a boiling kettle."
     ],
     [
-     197.75,
+     178.77,
      "Many people say the white cloud is steam."
     ],
     [
-     200.48,
+     181.17,
      "Look closer: just above the spout there is a small gap where you see nothing at all."
     ],
     [
-     206.63,
+     186.64,
      "Your turn."
     ],
     [
-     207.32,
+     187.26,
      "Complete the sentences about the kettle."
     ],
     [
-     210.07,
+     189.72,
      "Pause the video and type the missing words."
     ],
     [
-     214.42,
+     193.77,
      "Steam is an invisible gas."
     ],
     [
-     216.16,
+     195.32,
      "As it meets the cooler air, it condenses into tiny drops of liquid water."
     ],
     [
-     221.07,
+     199.66,
      "That is the white cloud you see."
     ],
     [
-     223.77,
+     202.11,
      "Changes of state are everywhere."
     ],
     [
-     225.94,
+     203.98,
      "A puddle dries in the sun."
     ],
     [
-     227.7,
+     205.5,
      "A window mists up on a cold morning."
     ],
     [
-     230.14,
+     207.61,
      "An ice lolly drips on a hot day."
     ],
     [
-     232.31,
+     209.48,
      "A pond freezes in winter."
     ],
     [
-     234.55,
+     211.5,
      "Your turn."
     ],
     [
-     235.24,
+     212.11,
      "Match each observation to its change of state."
     ],
     [
-     238.42,
+     214.92,
      "Pause the video and match them."
     ],
     [
-     241.97,
+     218.22,
      "Go back to the start."
     ],
     [
-     243.42,
+     219.48,
      "Explain to yourself why the temperature stopped rising, even though the flame was on."
     ],
     [
-     249.28,
+     224.56,
      "Then listen."
     ],
     [
-     254.66,
+     229.83,
      "While a substance melts or boils, the energy is used to pull its particles apart, not to make them move faster."
     ],
     [
-     262.14,
+     236.36,
      "So the temperature stays the same, and the heating curve is flat."
     ],
     [
-     267.08,
+     240.74,
      "Remember."
     ],
     [
-     267.71,
+     241.28,
      "Melting, freezing, boiling or evaporating, and condensing."
     ],
     [
-     271.75,
+     244.78,
      "Particles gain energy when a substance is heated, and lose it when it cools."
     ],
     [
-     277.05,
+     249.36,
      "And steam is invisible."
     ],
     [
-     279.2,
+     251.3,
      "Great work! Now practise lesson 6.2 on Camday."
     ]
    ],
    "times": {
-    "s7u06v2k1": 51.78,
-    "s7u06v2k2": 91.44,
-    "s7u06v2k3": 113.95,
-    "s7u06v2k4": 164.62,
-    "s7u06v2k5": 182.99,
-    "s7u06v2k6": 213.37,
-    "s7u06v2k7": 240.92
+    "s7u06v2k1": 47.41,
+    "s7u06v2k2": 85.55,
+    "s7u06v2k3": 105.38,
+    "s7u06v2k4": 149.71,
+    "s7u06v2k5": 165.75,
+    "s7u06v2k6": 192.72,
+    "s7u06v2k7": 217.17
    },
    "chapters": [
     [
-     6.12,
+     7.55,
      "Heating, but no warmer"
     ],
     [
-     25.06,
+     24.29,
      "Four changes of state"
     ],
     [
-     52.58,
+     48.21,
      "What the particles do"
     ],
     [
-     92.24,
+     86.35,
      "Predict, then watch the heating curve"
     ],
     [
-     132.8,
+     122.0,
      "Read the graph: where does the energy go?"
     ],
     [
-     165.42,
+     150.51,
      "New situation: a cold glass"
     ],
     [
-     195.83,
+     177.06,
      "Common mistake: can you see steam?"
     ],
     [
-     223.52,
+     201.86,
      "Changes of state around you"
     ],
     [
-     241.72,
+     217.97,
      "Back to the ice"
     ]
    ],
    "rev": {
-    "s7u06v2k1": 25.06,
-    "s7u06v2k2": 52.58,
-    "s7u06v2k3": 92.24,
-    "s7u06v2k4": 132.8,
-    "s7u06v2k5": 165.42,
-    "s7u06v2k6": 195.83,
-    "s7u06v2k7": 223.52
+    "s7u06v2k1": 24.29,
+    "s7u06v2k2": 48.21,
+    "s7u06v2k3": 86.35,
+    "s7u06v2k4": 122.0,
+    "s7u06v2k5": 150.51,
+    "s7u06v2k6": 177.06,
+    "s7u06v2k7": 201.86
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "6.3": {
    "src": "media/mv/sc7/6-3.mp4?v=8991465",
@@ -361422,1268 +361439,1344 @@
    "up": true
   },
   "7.1": {
-   "src": "media/mv/sc7/7-1.mp4?v=7946890",
+   "src": "media/mv/sc7/7-1.mp4?v=10239263",
    "poster": "media/mv/sc7/7-1_poster.jpg",
    "srt": "media/mv/sc7/7-1.srt",
-   "dur": 239.36,
+   "dur": 221.92,
    "captions": [
     [
-     6.65,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.85,
+     "Stage 7 Science."
+    ],
+    [
+     2.96,
+     "Lesson 7.1: Physical properties."
+    ],
+    [
+     7.8,
      "Why are bicycle frames made of metal, not glass?"
     ],
     [
-     9.86,
+     10.65,
      "Why do cooking pans have metal bases, but plastic handles?"
     ],
     [
-     14.29,
+     14.64,
      "Every choice depends on the properties of the material."
     ],
     [
-     18.11,
+     17.96,
      "By the end of this lesson, you will choose materials like an engineer."
     ],
     [
-     24.52,
+     23.73,
      "A property is the way a material looks or behaves."
     ],
     [
-     28.03,
+     26.76,
      "Physical properties can be observed or measured without changing the substance: strength, hardness, melting point, conductivity, density."
     ],
     [
-     38.18,
+     35.61,
      "Chemical properties are only seen when the substance reacts and becomes something new, like burning or rusting."
     ],
     [
-     45.97,
+     42.27,
      "That is the next lesson."
     ],
     [
-     48.21,
+     44.26,
      "Your turn."
     ],
     [
-     48.92,
-     "Complete the sentence about physical properties."
+     44.91,
+     "Iron melts at 1,538 degrees Celsius."
     ],
     [
-     52.35,
-     "Pause the video and type the missing words."
+     47.26,
+     "Is that a physical or a chemical property?"
     ],
     [
-     56.81,
-     "Strength is how well a material stands up to a force without breaking."
-    ],
-    [
-     61.51,
-     "Drop a glass cup and a steel cup: the glass breaks, so steel is stronger."
-    ],
-    [
-     66.95,
-     "Hardness is how well a material resists being scratched."
-    ],
-    [
-     70.98,
-     "The Mohs scale ranks minerals from 1, talc, the softest, to 10, diamond, the hardest."
-    ],
-    [
-     77.09,
-     "A harder material scratches a softer one."
-    ],
-    [
-     80.59,
-     "Your turn."
-    ],
-    [
-     81.28,
-     "Use the Mohs scale."
-    ],
-    [
-     82.59,
+     50.01,
      "Pause the video and type the answer."
     ],
     [
-     86.47,
+     53.76,
+     "Strength is how well a material stands up to a force without breaking."
+    ],
+    [
+     57.84,
+     "Drop a glass cup and a steel cup: the glass breaks, so steel is stronger."
+    ],
+    [
+     62.64,
+     "Hardness is how well a material resists being scratched."
+    ],
+    [
+     66.1,
+     "The Mohs scale ranks minerals from 1, talc, the softest, to 10, diamond, the hardest."
+    ],
+    [
+     71.37,
+     "A harder material scratches a softer one."
+    ],
+    [
+     74.46,
+     "Your turn."
+    ],
+    [
+     75.06,
+     "Use the Mohs scale."
+    ],
+    [
+     76.2,
+     "Pause the video and type the answer."
+    ],
+    [
+     79.76,
      "Here is a copper coin, Mohs number about 3, and a piece of window glass, about 5.5."
     ],
     [
-     92.37,
+     84.83,
      "We try to scratch each with the other."
     ],
     [
-     95.63,
+     87.71,
      "Predict."
     ],
     [
-     96.2,
+     88.22,
      "Which one gets scratched?"
     ],
     [
-     97.98,
+     89.8,
      "Pause the video and choose."
     ],
     [
-     101.31,
+     92.91,
      "The coin gets scratched."
     ],
     [
-     102.97,
+     94.33,
      "Glass is harder, so it scratches the softer coin."
     ],
     [
-     106.37,
+     97.24,
      "The coin cannot scratch the glass."
     ],
     [
-     109.28,
+     99.81,
      "Ductile materials can be pulled into wires, like copper."
     ],
     [
-     113.22,
+     103.2,
      "Malleable materials can be hammered into shapes, like gold leaf."
     ],
     [
-     117.71,
+     107.07,
      "Brittle materials shatter instead, like glass."
     ],
     [
-     121.49,
+     110.41,
      "Conductors let heat or electricity pass through easily, like metals."
     ],
     [
-     126.14,
+     114.45,
      "Insulators do not, like plastic and wood."
     ],
     [
-     128.94,
+     116.88,
      "That is why a pan has a metal base and a plastic handle."
     ],
     [
-     133.31,
+     120.76,
      "Your turn."
     ],
     [
-     134.01,
-     "Match each property to its meaning."
+     121.36,
+     "Choose the property that makes each material right for its job."
     ],
     [
-     136.47,
+     125.15,
      "Pause the video and match them."
     ],
     [
-     140.04,
+     128.41,
      "An engineer needs a material for electric cables."
     ],
     [
-     143.43,
+     131.32,
      "It must conduct electricity well and bend into long thin wires."
     ],
     [
-     147.79,
+     135.06,
      "The choices are copper, glass, rubber and wood."
     ],
     [
-     151.59,
+     138.4,
      "Predict."
     ],
     [
-     152.15,
+     138.89,
      "Which material is best for the wire?"
     ],
     [
-     154.65,
+     141.1,
      "Pause the video and choose."
     ],
     [
-     157.92,
+     144.16,
      "Copper."
     ],
     [
-     158.39,
+     144.57,
      "It is a good conductor of electricity, and it is ductile, so it can be drawn into thin wires."
     ],
     [
-     164.56,
+     150.04,
      "The plastic or rubber coat around it is an insulator, which keeps people safe."
     ],
     [
-     170.29,
+     155.17,
      "Many students think hard means strong."
     ],
     [
-     172.94,
+     157.45,
      "But glass is hard: it is difficult to scratch."
     ],
     [
-     176.14,
+     160.21,
      "Yet it is not strong: it shatters when dropped."
     ],
     [
-     179.4,
+     163.03,
      "Hardness and strength are different properties."
     ],
     [
-     183.22,
+     166.4,
      "Your turn."
     ],
     [
-     183.91,
-     "Complete the sentences."
+     166.98,
+     "A diamond scratches steel, but it can shatter when hit with a hammer."
     ],
     [
-     185.48,
-     "Pause the video and type the missing words."
+     171.02,
+     "Is diamond hard, strong, or both?"
     ],
     [
-     189.81,
+     172.95,
+     "Pause the video and type the answer."
+    ],
+    [
+     176.45,
      "Go back to the start."
     ],
     [
-     191.24,
+     177.68,
      "Explain to yourself why a bicycle frame is metal and a pan handle is plastic."
     ],
     [
-     196.48,
+     182.19,
      "Then listen."
     ],
     [
-     201.84,
+     187.45,
      "Metal is strong, so the frame does not break, while glass would shatter."
     ],
     [
-     206.66,
+     191.66,
      "The pan base is metal, a good conductor, to let heat through."
     ],
     [
-     210.74,
+     195.23,
      "The handle is plastic, an insulator, so it stays cool."
     ],
     [
-     214.9,
+     198.94,
      "Remember."
     ],
     [
-     215.55,
+     199.49,
      "Physical properties include strength, hardness, ductility, malleability, conductivity and melting point."
     ],
     [
-     222.99,
+     205.94,
      "We choose each material for its properties."
     ],
     [
-     226.62,
+     209.16,
      "Your turn."
     ],
     [
-     227.31,
+     209.76,
      "Match each object to the property it needs most."
     ],
     [
-     230.62,
+     212.66,
      "Pause the video and match them."
     ],
     [
-     234.16,
+     215.94,
      "Great work! Now practise lesson 7.1 on Camday."
     ]
    ],
    "times": {
-    "s7u07v1k1": 55.76,
-    "s7u07v1k2": 85.42,
-    "s7u07v1k3": 100.26,
-    "s7u07v1k4": 138.99,
-    "s7u07v1k5": 156.87,
-    "s7u07v1k6": 188.76,
-    "s7u07v1k7": 233.11
+    "s7u07v1k1": 52.71,
+    "s7u07v1k2": 78.71,
+    "s7u07v1k3": 91.86,
+    "s7u07v1k4": 127.36,
+    "s7u07v1k5": 143.11,
+    "s7u07v1k6": 175.4,
+    "s7u07v1k7": 214.89
    },
    "chapters": [
     [
-     6.4,
+     7.55,
      "The right material for the job"
     ],
     [
-     24.27,
+     23.48,
      "Physical and chemical properties"
     ],
     [
-     56.56,
+     53.51,
      "Strength and hardness"
     ],
     [
-     86.22,
+     79.51,
      "Predict, watch, explain: the scratch test"
     ],
     [
-     109.03,
+     99.56,
      "More physical properties"
     ],
     [
-     139.79,
+     128.16,
      "New situation: choose a material"
     ],
     [
-     170.04,
+     154.92,
      "Common mistake: hard means strong?"
     ],
     [
-     189.56,
+     176.2,
      "Back to the bicycle and the pan"
     ]
    ],
    "rev": {
-    "s7u07v1k1": 24.27,
-    "s7u07v1k2": 56.56,
-    "s7u07v1k3": 86.22,
-    "s7u07v1k4": 109.03,
-    "s7u07v1k5": 139.79,
-    "s7u07v1k6": 170.04,
-    "s7u07v1k7": 189.56
+    "s7u07v1k1": 23.48,
+    "s7u07v1k2": 53.51,
+    "s7u07v1k3": 79.51,
+    "s7u07v1k4": 99.56,
+    "s7u07v1k5": 128.16,
+    "s7u07v1k6": 154.92,
+    "s7u07v1k7": 176.2
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "7.2": {
-   "src": "media/mv/sc7/7-2.mp4?v=7395088",
+   "src": "media/mv/sc7/7-2.mp4?v=9567010",
    "poster": "media/mv/sc7/7-2_poster.jpg",
    "srt": "media/mv/sc7/7-2.srt",
-   "dur": 234.08,
+   "dur": 214.24,
    "captions": [
     [
-     6.64,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.86,
+     "Stage 7 Science."
+    ],
+    [
+     2.97,
+     "Lesson 7.2: Chemical properties."
+    ],
+    [
+     7.8,
      "A shiny new bicycle is left outside in the rain all winter."
     ],
     [
-     10.65,
+     11.2,
      "By spring, it has orange-brown patches that flake off."
     ],
     [
-     14.87,
+     14.86,
      "What has happened to the metal?"
     ],
     [
-     16.92,
+     16.67,
      "Is it a physical change or a chemical change?"
     ],
     [
-     19.89,
+     19.29,
      "By the end of this lesson you will know, and know how to stop it."
     ],
     [
-     25.74,
+     24.62,
      "A chemical property describes how a substance reacts to form new substances."
     ],
     [
-     31.03,
+     29.14,
      "Reactivity is how easily it reacts."
     ],
     [
-     34.01,
+     31.78,
      "Potassium and sodium are very reactive: they fizz violently in water."
     ],
     [
-     38.73,
+     35.9,
      "Iron is fairly reactive: it slowly rusts."
     ],
     [
-     41.54,
+     38.35,
      "Gold and platinum are very unreactive, or inert: they stay shiny for thousands of years."
     ],
     [
-     48.12,
+     44.16,
      "Your turn."
     ],
     [
-     48.81,
-     "Complete the sentence about reactivity."
+     44.75,
+     "Use the table."
     ],
     [
-     51.53,
-     "Pause the video and type the missing words."
+     45.58,
+     "Which metal would make a ring that stays shiny for years: potassium, iron or gold?"
     ],
     [
-     55.93,
-     "Three iron nails are left for a week."
-    ],
-    [
-     58.38,
-     "Nail A has air and water."
-    ],
-    [
-     60.03,
-     "Nail B has air, but no water: a drying powder soaks up any moisture."
-    ],
-    [
-     64.53,
-     "Nail C has water, but no air: the water was boiled to remove dissolved air, and a layer of oil stops more getting in."
-    ],
-    [
-     72.81,
-     "Predict."
-    ],
-    [
-     73.38,
-     "Which nails will rust?"
-    ],
-    [
-     74.95,
-     "Pause the video and choose."
-    ],
-    [
-     78.27,
-     "Watch."
-    ],
-    [
-     78.67,
-     "After a week, only nail A has rusted."
-    ],
-    [
-     81.17,
-     "Iron needs both oxygen from the air and water to rust."
-    ],
-    [
-     84.81,
-     "Rust is iron oxide, a new substance: a chemical change."
-    ],
-    [
-     89.06,
-     "Flammability is how easily a substance burns."
-    ],
-    [
-     92.2,
-     "Acidity tells you whether a substance is an acid."
-    ],
-    [
-     95.62,
-     "A corrosive substance attacks and destroys other materials, such as skin."
-    ],
-    [
-     100.71,
-     "A toxic substance is poisonous."
-    ],
-    [
-     103.42,
-     "These hazards are shown by warning symbols on containers, so people handle them safely."
-    ],
-    [
-     110.03,
-     "Your turn."
-    ],
-    [
-     110.73,
-     "Match each chemical property to its meaning."
-    ],
-    [
-     113.82,
-     "Pause the video and match them."
-    ],
-    [
-     117.39,
-     "A bicycle owner wants to stop her bike chain and frame from rusting."
-    ],
-    [
-     121.93,
-     "She could paint the frame, oil the chain, or store the bike in a dry shed."
-    ],
-    [
-     127.43,
-     "Predict."
-    ],
-    [
-     127.98,
-     "Why do paint and oil stop rusting?"
-    ],
-    [
-     130.36,
-     "Pause the video and choose."
-    ],
-    [
-     133.64,
-     "They form a barrier."
-    ],
-    [
-     135.01,
-     "Paint and oil keep air and water away from the iron."
-    ],
-    [
-     138.56,
-     "Without both oxygen and water, the iron cannot rust."
-    ],
-    [
-     142.12,
-     "Keeping the bike dry works for the same reason."
-    ],
-    [
-     145.88,
-     "A student says rusting is a physical change, like ice melting."
-    ],
-    [
-     150.08,
-     "But melting can be reversed, and the ice is still water."
-    ],
-    [
-     153.87,
-     "Rust is a new substance, iron oxide, with new properties: it is orange-brown and flaky, not shiny and strong."
-    ],
-    [
-     161.79,
-     "Your turn."
-    ],
-    [
-     162.48,
-     "Use the evidence."
-    ],
-    [
-     163.66,
+     50.42,
      "Pause the video and type the answer."
     ],
     [
-     167.56,
-     "Unreactive substances are useful too."
+     53.95,
+     "Three iron nails are left for a week."
     ],
     [
-     170.09,
-     "Argon is an inert gas."
+     56.07,
+     "Nail A has air and water."
     ],
     [
-     171.6,
-     "It is used inside some lamps and when welding, to stop the hot metal reacting with oxygen in the air."
+     57.5,
+     "Nail B has air, but no water: a drying powder soaks up any moisture."
     ],
     [
-     179.07,
+     61.4,
+     "Nail C has water, but no air: the water was boiled to remove dissolved air, and a layer of oil stops more getting in."
+    ],
+    [
+     68.65,
+     "Predict."
+    ],
+    [
+     69.15,
+     "Which nails will rust?"
+    ],
+    [
+     70.53,
+     "Pause the video and choose."
+    ],
+    [
+     73.62,
+     "Watch."
+    ],
+    [
+     73.97,
+     "After a week, only nail A has rusted."
+    ],
+    [
+     76.1,
+     "Iron needs both oxygen from the air and water to rust."
+    ],
+    [
+     79.21,
+     "Rust is iron oxide, a new substance: a chemical change."
+    ],
+    [
+     82.92,
+     "Flammability is how easily a substance burns."
+    ],
+    [
+     85.65,
+     "Acidity tells you whether a substance is an acid."
+    ],
+    [
+     88.62,
+     "A corrosive substance attacks and destroys other materials, such as skin."
+    ],
+    [
+     93.05,
+     "A toxic substance is poisonous."
+    ],
+    [
+     95.48,
+     "These hazards are shown by warning symbols on containers, so people handle them safely."
+    ],
+    [
+     101.13,
      "Your turn."
     ],
     [
-     179.78,
-     "Complete the sentence."
+     101.72,
+     "Match each substance to its hazard, and how to stay safe."
     ],
     [
-     181.32,
-     "Pause the video and type the missing word."
-    ],
-    [
-     185.68,
-     "Go back to the start."
-    ],
-    [
-     187.12,
-     "Explain to yourself what happened to the bicycle, and whether it was a physical or a chemical change."
-    ],
-    [
-     194.04,
-     "Then listen."
-    ],
-    [
-     199.41,
-     "The iron reacted with oxygen and water to make rust, iron oxide."
-    ],
-    [
-     203.75,
-     "That is a new substance, so it is a chemical change."
-    ],
-    [
-     207.28,
-     "Rusting is a chemical property of iron."
-    ],
-    [
-     210.47,
-     "Remember."
-    ],
-    [
-     211.1,
-     "Chemical properties are seen when a substance reacts: reactivity, flammability, acidity, corrosiveness and toxicity."
-    ],
-    [
-     219.29,
-     "Iron needs oxygen and water to rust."
-    ],
-    [
-     222.38,
-     "Your turn."
-    ],
-    [
-     223.07,
-     "Match each nail to what happened."
-    ],
-    [
-     225.34,
+     105.11,
      "Pause the video and match them."
     ],
     [
-     228.88,
+     108.35,
+     "A bicycle owner wants to stop her bike chain and frame from rusting."
+    ],
+    [
+     112.27,
+     "She could paint the frame, oil the chain, or store the bike in a dry shed."
+    ],
+    [
+     117.09,
+     "Predict."
+    ],
+    [
+     117.57,
+     "Why do paint and oil stop rusting?"
+    ],
+    [
+     119.64,
+     "Pause the video and choose."
+    ],
+    [
+     122.68,
+     "They form a barrier."
+    ],
+    [
+     123.86,
+     "Paint and oil keep air and water away from the iron."
+    ],
+    [
+     126.95,
+     "Without both oxygen and water, the iron cannot rust."
+    ],
+    [
+     130.03,
+     "Keeping the bike dry works for the same reason."
+    ],
+    [
+     133.37,
+     "A student says rusting is a physical change, like ice melting."
+    ],
+    [
+     137.01,
+     "But melting can be reversed, and the ice is still water."
+    ],
+    [
+     140.29,
+     "Rust is a new substance, iron oxide, with new properties: it is orange-brown and flaky, not shiny and strong."
+    ],
+    [
+     147.24,
+     "Your turn."
+    ],
+    [
+     147.85,
+     "Use the evidence."
+    ],
+    [
+     148.89,
+     "Pause the video and type the answer."
+    ],
+    [
+     152.5,
+     "Unreactive substances are useful too."
+    ],
+    [
+     154.69,
+     "Argon is an inert gas."
+    ],
+    [
+     156.0,
+     "It is used inside some lamps and when welding, to stop the hot metal reacting with oxygen in the air."
+    ],
+    [
+     162.53,
+     "Your turn."
+    ],
+    [
+     163.1,
+     "Why is argon, and not air, put inside some light bulbs?"
+    ],
+    [
+     166.29,
+     "Pause the video and type the answer."
+    ],
+    [
+     169.77,
+     "Go back to the start."
+    ],
+    [
+     171.01,
+     "Explain to yourself what happened to the bicycle, and whether it was a physical or a chemical change."
+    ],
+    [
+     176.98,
+     "Then listen."
+    ],
+    [
+     182.24,
+     "The iron reacted with oxygen and water to make rust, iron oxide."
+    ],
+    [
+     185.98,
+     "That is a new substance, so it is a chemical change."
+    ],
+    [
+     189.02,
+     "Rusting is a chemical property of iron."
+    ],
+    [
+     191.85,
+     "Remember."
+    ],
+    [
+     192.4,
+     "Chemical properties are seen when a substance reacts: reactivity, flammability, acidity, corrosiveness and toxicity."
+    ],
+    [
+     199.53,
+     "Iron needs oxygen and water to rust."
+    ],
+    [
+     202.29,
+     "Your turn."
+    ],
+    [
+     202.9,
+     "Match each nail to what happened."
+    ],
+    [
+     204.91,
+     "Pause the video and match them."
+    ],
+    [
+     208.2,
      "Great work! Now practise lesson 7.2 on Camday."
     ]
    ],
    "times": {
-    "s7u07v2k1": 54.88,
-    "s7u07v2k2": 77.22,
-    "s7u07v2k3": 116.34,
-    "s7u07v2k4": 132.59,
-    "s7u07v2k5": 166.51,
-    "s7u07v2k6": 184.63,
-    "s7u07v2k7": 227.83
+    "s7u07v2k1": 52.9,
+    "s7u07v2k2": 72.57,
+    "s7u07v2k3": 107.3,
+    "s7u07v2k4": 121.63,
+    "s7u07v2k5": 151.45,
+    "s7u07v2k6": 168.72,
+    "s7u07v2k7": 207.15
    },
    "chapters": [
     [
-     6.39,
+     7.55,
      "The orange bicycle"
     ],
     [
-     25.49,
+     24.37,
      "Reactivity"
     ],
     [
-     55.69,
+     53.7,
      "Predict, watch, explain: what makes iron rust?"
     ],
     [
-     88.81,
+     82.67,
      "More chemical properties"
     ],
     [
-     117.14,
+     108.1,
      "New situation: protecting a bicycle"
     ],
     [
-     145.63,
+     133.12,
      "Common mistake: is rusting physical?"
     ],
     [
-     167.31,
+     152.25,
      "Unreactive gases at work"
     ],
     [
-     185.43,
+     169.52,
      "Back to the orange bicycle"
     ]
    ],
    "rev": {
-    "s7u07v2k1": 25.49,
-    "s7u07v2k2": 55.69,
-    "s7u07v2k3": 88.81,
-    "s7u07v2k4": 117.14,
-    "s7u07v2k5": 145.63,
-    "s7u07v2k6": 167.31,
-    "s7u07v2k7": 185.43
+    "s7u07v2k1": 24.37,
+    "s7u07v2k2": 53.7,
+    "s7u07v2k3": 82.67,
+    "s7u07v2k4": 108.1,
+    "s7u07v2k5": 133.12,
+    "s7u07v2k6": 152.25,
+    "s7u07v2k7": 169.52
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "7.3": {
-   "src": "media/mv/sc7/7-3.mp4?v=7164202",
+   "src": "media/mv/sc7/7-3.mp4?v=9313854",
    "poster": "media/mv/sc7/7-3_poster.jpg",
    "srt": "media/mv/sc7/7-3.srt",
-   "dur": 213.16,
+   "dur": 198.24,
    "captions": [
     [
-     6.68,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.84,
+     "Stage 7 Science."
+    ],
+    [
+     2.95,
+     "Lesson 7.3: Metals and non-metals."
+    ],
+    [
+     7.8,
      "A pencil lead is soft and leaves a grey mark."
     ],
     [
-     9.69,
+     10.42,
      "A diamond is the hardest natural material, and it sparkles in the light."
     ],
     [
-     15.06,
+     15.17,
      "Both are made of exactly the same element: carbon."
     ],
     [
-     18.46,
+     18.12,
      "How can that be?"
     ],
     [
-     19.55,
+     19.07,
      "By the end of this lesson, you will compare metals and non-metals, and meet some surprising exceptions."
     ],
     [
-     28.11,
+     26.7,
      "About three quarters of the elements are metals."
     ],
     [
-     31.41,
+     29.61,
      "Their physical properties are very different from those of non-metals."
     ],
     [
-     36.76,
+     34.41,
      "Your turn."
     ],
     [
-     37.45,
+     35.01,
      "Match each property to metals or non-metals."
     ],
     [
-     40.49,
+     37.68,
      "Pause the video and match them."
     ],
     [
-     44.03,
+     40.95,
      "A dull, yellow solid is tested."
     ],
     [
-     46.13,
+     42.8,
      "Does it conduct electricity?"
     ],
     [
-     48.03,
+     44.46,
      "We connect it into a circuit with a bulb."
     ],
     [
-     51.35,
+     47.45,
      "Predict."
     ],
     [
-     51.93,
+     47.96,
      "Will the bulb light?"
     ],
     [
-     53.37,
+     49.22,
      "Pause the video and choose."
     ],
     [
-     56.71,
+     52.32,
      "The bulb stays off."
     ],
     [
-     57.98,
+     53.42,
      "The solid is an insulator."
     ],
     [
-     59.72,
+     54.92,
      "Dull, and not conducting: it is a non-metal."
     ],
     [
-     62.66,
+     57.47,
      "In fact it is sulfur."
     ],
     [
-     64.62,
+     59.24,
      "Carbon is a non-metal, but two of its forms break the rules."
     ],
     [
-     68.68,
+     62.74,
      "Diamond is the hardest natural material, with a very high melting point."
     ],
     [
-     73.55,
+     66.93,
      "Graphite is soft, because its layers slide off, and it conducts electricity, which is very unusual for a non-metal."
     ],
     [
-     81.89,
+     74.18,
      "Mercury is an exception among the metals: it is a liquid at room temperature."
     ],
     [
-     87.2,
+     78.79,
      "The difference between diamond and graphite is the way the carbon atoms are arranged."
     ],
     [
-     93.62,
+     84.42,
      "Your turn."
     ],
     [
-     94.32,
-     "Complete the sentence about graphite."
+     85.02,
+     "You need a non-metal rod to carry electricity in a circuit."
     ],
     [
-     96.9,
-     "Pause the video and type the missing words."
+     88.55,
+     "Graphite or sulfur?"
     ],
     [
-     101.31,
-     "Here is how I decide."
-    ],
-    [
-     102.75,
-     "An element is shiny, bends without breaking, and conducts electricity."
-    ],
-    [
-     107.57,
-     "Three metal properties, so I say: a metal."
-    ],
-    [
-     110.46,
-     "But one property alone can mislead."
-    ],
-    [
-     112.87,
-     "Graphite conducts, but it is a non-metal."
-    ],
-    [
-     115.7,
-     "So I look at several properties together."
-    ],
-    [
-     119.07,
-     "Your turn."
-    ],
-    [
-     119.77,
-     "Use the evidence."
-    ],
-    [
-     120.96,
+     89.69,
      "Pause the video and type the answer."
     ],
     [
-     124.87,
+     93.25,
+     "Here is how I decide."
+    ],
+    [
+     94.5,
+     "An element is shiny, bends without breaking, and conducts electricity."
+    ],
+    [
+     98.68,
+     "Three metal properties, so I say: a metal."
+    ],
+    [
+     101.19,
+     "But one property alone can mislead."
+    ],
+    [
+     103.28,
+     "Graphite conducts, but it is a non-metal."
+    ],
+    [
+     105.72,
+     "So I look at several properties together."
+    ],
+    [
+     108.72,
+     "Your turn."
+    ],
+    [
+     109.33,
+     "Use the evidence."
+    ],
+    [
+     110.37,
+     "Pause the video and type the answer."
+    ],
+    [
+     113.97,
      "A student draws a thick line with a soft pencil on paper, and connects each end of the line into a circuit with a small buzzer."
     ],
     [
-     133.83,
+     121.81,
      "Predict."
     ],
     [
-     134.38,
+     122.31,
      "Will the buzzer sound?"
     ],
     [
-     135.9,
+     123.71,
      "Pause the video and choose."
     ],
     [
-     139.17,
+     126.81,
      "Yes, quietly."
     ],
     [
-     140.08,
+     127.6,
      "Pencil lead is graphite, and graphite conducts electricity, even though carbon is a non-metal."
     ],
     [
-     147.18,
+     133.84,
      "Many non-metals are gases, like oxygen and nitrogen."
     ],
     [
-     150.75,
+     136.94,
      "But not all."
     ],
     [
-     151.57,
+     137.66,
      "Carbon and sulfur are solids, and bromine is a liquid at room temperature."
     ],
     [
-     157.19,
+     142.62,
      "Your turn."
     ],
     [
-     157.88,
-     "Complete the sentence."
+     143.22,
+     "An element is a liquid at room temperature and conducts electricity well."
     ],
     [
-     159.41,
-     "Pause the video and type the missing word."
+     147.61,
+     "Which element could it be?"
     ],
     [
-     163.73,
+     149.18,
+     "Pause the video and type the answer."
+    ],
+    [
+     152.74,
      "Go back to the start."
     ],
     [
-     165.15,
+     153.99,
      "Explain to yourself how a soft pencil and a hard diamond can both be carbon."
     ],
     [
-     170.26,
+     158.49,
      "Then listen."
     ],
     [
-     175.62,
+     163.75,
      "Both are pure carbon, but the atoms are arranged differently."
     ],
     [
-     179.73,
+     167.32,
      "In graphite they form layers that slide, so it is soft."
     ],
     [
-     183.43,
+     170.54,
      "In diamond, every atom is locked to its neighbours, so it is very hard."
     ],
     [
-     188.76,
+     175.24,
      "Remember."
     ],
     [
-     189.4,
+     175.8,
      "Metals are usually shiny, strong, conductors and malleable."
     ],
     [
-     193.58,
+     179.45,
      "Non-metals are usually dull, brittle insulators."
     ],
     [
-     196.99,
+     182.43,
      "Watch for exceptions: mercury, graphite and diamond."
     ],
     [
-     201.23,
+     186.2,
      "Your turn."
     ],
     [
-     201.92,
+     186.8,
      "Match each element to its exception."
     ],
     [
-     204.43,
+     188.99,
      "Pause the video and match them."
     ],
     [
-     207.99,
+     192.27,
      "Great work! Now practise lesson 7.3 on Camday."
     ]
    ],
    "times": {
-    "s7u07v3k1": 42.98,
-    "s7u07v3k2": 55.66,
-    "s7u07v3k3": 100.26,
-    "s7u07v3k4": 123.82,
-    "s7u07v3k5": 138.12,
-    "s7u07v3k6": 162.68,
-    "s7u07v3k7": 206.94
+    "s7u07v3k1": 39.9,
+    "s7u07v3k2": 51.27,
+    "s7u07v3k3": 92.2,
+    "s7u07v3k4": 112.92,
+    "s7u07v3k5": 125.76,
+    "s7u07v3k6": 151.69,
+    "s7u07v3k7": 191.22
    },
    "chapters": [
     [
-     6.43,
+     7.55,
      "Both are carbon"
     ],
     [
-     27.86,
+     26.45,
      "Comparing metals and non-metals"
     ],
     [
-     43.78,
+     40.7,
      "Predict, watch, explain: testing an unknown solid"
     ],
     [
-     64.37,
+     58.99,
      "Exceptions: two forms of carbon"
     ],
     [
-     101.06,
+     93.0,
      "Use the evidence: is it a metal?"
     ],
     [
-     124.62,
+     113.72,
      "New situation: pencil circuit"
     ],
     [
-     146.94,
+     133.59,
      "Common mistake: all non-metals are gases?"
     ],
     [
-     163.48,
+     152.5,
      "Back to the pencil and the diamond"
     ]
    ],
    "rev": {
-    "s7u07v3k1": 27.86,
-    "s7u07v3k2": 43.78,
-    "s7u07v3k3": 64.37,
-    "s7u07v3k4": 101.06,
-    "s7u07v3k5": 124.62,
-    "s7u07v3k6": 146.94,
-    "s7u07v3k7": 163.48
+    "s7u07v3k1": 26.45,
+    "s7u07v3k2": 40.7,
+    "s7u07v3k3": 58.99,
+    "s7u07v3k4": 93.0,
+    "s7u07v3k5": 113.72,
+    "s7u07v3k6": 133.59,
+    "s7u07v3k7": 152.5
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "7.4": {
-   "src": "media/mv/sc7/7-4.mp4?v=7715736",
+   "src": "media/mv/sc7/7-4.mp4?v=10012668",
    "poster": "media/mv/sc7/7-4_poster.jpg",
    "srt": "media/mv/sc7/7-4.srt",
-   "dur": 230.4,
+   "dur": 210.12,
    "captions": [
     [
-     5.51,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.84,
+     "Stage 7 Science."
+    ],
+    [
+     2.94,
+     "Lesson 7.4: Alloys."
+    ],
+    [
+     7.8,
      "Pure gold is so soft that you can mark it with a fingernail."
     ],
     [
-     9.84,
+     11.58,
      "Most gold rings are 18 carat or 22 carat: gold mixed with a little copper or silver."
     ],
     [
-     16.47,
+     17.43,
      "Why would a jeweller mix something into such a valuable metal?"
     ],
     [
-     20.63,
+     21.07,
      "By the end of this lesson you will explain it, with a model of the atoms."
     ],
     [
-     27.07,
+     26.9,
      "In a pure metal, all the atoms are the same size, packed in neat layers."
     ],
     [
-     31.9,
+     31.1,
      "When you push hard, the layers slide over each other."
     ],
     [
-     35.46,
+     34.18,
      "That is why pure metals are malleable and ductile, but quite soft."
     ],
     [
-     40.44,
+     38.58,
      "Your turn."
     ],
     [
-     41.15,
+     39.18,
      "Complete the sentence about pure metals."
     ],
     [
-     43.98,
+     41.6,
      "Pause the video and type the missing words."
     ],
     [
-     48.43,
+     45.6,
      "An alloy is a mixture of a metal with other elements."
     ],
     [
-     51.88,
+     48.64,
      "Here, some bigger atoms of another metal sit among the rows."
     ],
     [
-     56.34,
+     52.64,
      "Predict."
     ],
     [
-     56.88,
+     53.12,
      "When we push just as hard, what will the layers do?"
     ],
     [
-     60.29,
+     56.15,
      "Pause the video and choose."
     ],
     [
-     63.49,
+     59.15,
      "Watch."
     ],
     [
-     63.91,
+     59.51,
      "The layers hardly move."
     ],
     [
-     65.5,
+     60.9,
      "The different-sized atoms make the rows uneven, so they cannot slide easily."
     ],
     [
-     70.76,
+     65.47,
      "So alloys are usually harder and stronger than the pure metal."
     ],
     [
-     75.61,
+     69.75,
      "You can model this with books."
     ],
     [
-     77.64,
+     71.5,
      "Push a stack of same-sized books and it slides easily."
     ],
     [
-     81.29,
+     74.66,
      "Put a few thick books into the stack, and it sticks."
     ],
     [
-     85.36,
+     78.25,
      "Every model has limits."
     ],
     [
-     86.92,
+     79.6,
      "Books are not atoms, and real atoms are not neat stacks: but the model shows why uneven layers resist sliding."
     ],
     [
-     94.93,
+     86.63,
      "Your turn."
     ],
     [
-     95.61,
+     87.23,
      "Match each part of the model to what it represents."
     ],
     [
-     99.11,
+     90.25,
      "Pause the video and match them."
     ],
     [
-     102.63,
+     93.49,
      "Alloys can be designed with exactly the properties we need."
     ],
     [
-     106.59,
+     96.99,
      "Bronze, copper and tin, is strong and resists corrosion: statues and ship parts."
     ],
     [
-     111.95,
+     101.74,
      "Brass, copper and zinc, is hard and does not rust: taps and musical instruments."
     ],
     [
-     117.86,
+     107.03,
      "Steel is iron with a little carbon: very strong, for buildings and cars."
     ],
     [
-     122.77,
+     111.32,
      "Stainless steel adds chromium and nickel, so it does not rust: perfect for cutlery and sinks."
     ],
     [
-     129.66,
+     117.4,
      "Your turn."
     ],
     [
-     130.35,
+     118.01,
      "Read the table."
     ],
     [
-     131.39,
+     118.91,
      "Pause the video and type the answer."
     ],
     [
-     135.27,
+     122.49,
      "A designer must choose a metal for kitchen knives and forks."
     ],
     [
-     139.32,
+     125.88,
      "They will be washed in water every day for years."
     ],
     [
-     143.17,
+     129.21,
      "Predict."
     ],
     [
-     143.74,
+     129.7,
      "Which material is best?"
     ],
     [
-     145.38,
+     131.13,
      "Pause the video and choose."
     ],
     [
-     148.7,
+     134.21,
      "Stainless steel."
     ],
     [
-     149.8,
+     135.15,
      "It is strong, and the chromium and nickel stop it rusting, even when wet every day."
     ],
     [
-     155.48,
+     140.03,
      "Pure iron would rust, and pure gold is too soft and too expensive."
     ],
     [
-     160.55,
-     "An alloy is not a compound."
+     144.46,
+     "So is an alloy a compound, or a mixture?"
     ],
     [
-     162.48,
-     "The metals are mixed, not chemically joined, and the amounts can vary: 18 carat and 22 carat gold are different mixes of the same metals."
+     146.94,
+     "Here is the evidence."
     ],
     [
-     172.31,
-     "An alloy is a mixture."
+     148.25,
+     "In an alloy, the metals are not chemically joined, and the amounts can vary: 18 carat and 22 carat gold are different mixes of the same metals."
     ],
     [
-     174.44,
+     157.66,
      "Your turn."
     ],
     [
-     175.14,
-     "Complete the sentence."
+     158.26,
+     "Use the evidence."
     ],
     [
-     176.68,
-     "Pause the video and type the missing word."
+     159.26,
+     "Is an alloy a mixture or a compound?"
     ],
     [
-     181.03,
+     161.4,
+     "Pause the video and type the answer."
+    ],
+    [
+     164.94,
      "Go back to the start."
     ],
     [
-     182.48,
+     166.2,
      "Explain to yourself why jewellers mix copper or silver into gold."
     ],
     [
-     186.96,
+     170.1,
      "Then listen."
     ],
     [
-     192.34,
+     175.37,
      "Pure gold has same-sized atoms in layers that slide easily, so it is soft and gets scratched."
     ],
     [
-     198.65,
+     180.79,
      "The added atoms are a different size, so the layers cannot slide, and the ring is harder and lasts longer."
     ],
     [
-     206.4,
+     187.52,
      "Remember."
     ],
     [
-     207.01,
+     188.05,
      "An alloy is a mixture of a metal with other elements."
     ],
     [
-     210.62,
+     191.17,
      "Atoms of different sizes stop the layers sliding, so alloys are harder and stronger, and can be designed for each job."
     ],
     [
-     219.21,
+     198.67,
      "Your turn."
     ],
     [
-     219.89,
+     199.27,
      "Match each alloy to a use."
     ],
     [
-     221.68,
+     200.83,
      "Pause the video and match them."
     ],
     [
-     225.2,
+     204.09,
      "Great work! Now practise lesson 7.4 on Camday."
     ]
    ],
    "times": {
-    "s7u07v4k1": 47.38,
-    "s7u07v4k2": 62.44,
-    "s7u07v4k3": 101.58,
-    "s7u07v4k4": 134.22,
-    "s7u07v4k5": 147.65,
-    "s7u07v4k6": 179.98,
-    "s7u07v4k7": 224.15
+    "s7u07v4k1": 44.55,
+    "s7u07v4k2": 58.1,
+    "s7u07v4k3": 92.44,
+    "s7u07v4k4": 121.44,
+    "s7u07v4k5": 133.16,
+    "s7u07v4k6": 163.89,
+    "s7u07v4k7": 203.04
    },
    "chapters": [
     [
-     5.26,
+     7.55,
      "Why not pure gold?"
     ],
     [
-     26.82,
+     26.65,
      "Inside a pure metal"
     ],
     [
-     48.18,
+     45.34,
      "Predict, watch, explain: the alloy"
     ],
     [
-     75.36,
+     69.5,
      "A model you can hold"
     ],
     [
-     102.38,
+     93.24,
      "Useful alloys"
     ],
     [
-     135.02,
+     122.23,
      "New situation: kitchen cutlery"
     ],
     [
-     160.3,
+     144.21,
      "Common mistake: an alloy is a compound?"
     ],
     [
-     180.78,
+     164.69,
      "Back to the gold ring"
     ]
    ],
    "rev": {
-    "s7u07v4k1": 26.82,
-    "s7u07v4k2": 48.18,
-    "s7u07v4k3": 75.36,
-    "s7u07v4k4": 102.38,
-    "s7u07v4k5": 135.02,
-    "s7u07v4k6": 160.3,
-    "s7u07v4k7": 180.78
+    "s7u07v4k1": 26.65,
+    "s7u07v4k2": 45.34,
+    "s7u07v4k3": 69.5,
+    "s7u07v4k4": 93.24,
+    "s7u07v4k5": 122.23,
+    "s7u07v4k6": 144.21,
+    "s7u07v4k7": 164.69
    },
-   "up": true
+   "up": true,
+   "burned": true
   }
  }
 }

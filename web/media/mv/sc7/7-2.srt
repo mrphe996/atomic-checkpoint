@@ -1,263 +1,279 @@
 1
-00:00:06,640 --> 00:00:10,600
-A shiny new bicycle is left outside in the rain all winter.
+00:00:00,600 --> 00:00:01,810
+Welcome to Camday.
 
 2
-00:00:10,650 --> 00:00:14,820
-By spring, it has orange-brown patches that flake off.
+00:00:01,860 --> 00:00:02,920
+Stage 7 Science.
 
 3
-00:00:14,870 --> 00:00:16,870
-What has happened to the metal?
+00:00:02,970 --> 00:00:07,750
+Lesson 7.2: Chemical properties.
 
 4
-00:00:16,920 --> 00:00:19,840
-Is it a physical change or a chemical change?
+00:00:07,800 --> 00:00:11,150
+A shiny new bicycle is left outside in the rain all winter.
 
 5
-00:00:19,890 --> 00:00:25,690
-By the end of this lesson you will know, and know how to stop it.
+00:00:11,200 --> 00:00:14,810
+By spring, it has orange-brown patches that flake off.
 
 6
-00:00:25,740 --> 00:00:30,980
-A chemical property describes how a substance reacts to form new substances.
+00:00:14,860 --> 00:00:16,620
+What has happened to the metal?
 
 7
-00:00:31,030 --> 00:00:33,960
-Reactivity is how easily it reacts.
+00:00:16,670 --> 00:00:19,240
+Is it a physical change or a chemical change?
 
 8
-00:00:34,010 --> 00:00:38,680
-Potassium and sodium are very reactive: they fizz violently in water.
+00:00:19,290 --> 00:00:24,570
+By the end of this lesson you will know, and know how to stop it.
 
 9
-00:00:38,730 --> 00:00:41,490
-Iron is fairly reactive: it slowly rusts.
+00:00:24,620 --> 00:00:29,090
+A chemical property describes how a substance reacts to form new substances.
 
 10
-00:00:41,540 --> 00:00:48,070
-Gold and platinum are very unreactive, or inert: they stay shiny for thousands of years.
+00:00:29,140 --> 00:00:31,730
+Reactivity is how easily it reacts.
 
 11
-00:00:48,120 --> 00:00:48,760
-Your turn.
+00:00:31,780 --> 00:00:35,850
+Potassium and sodium are very reactive: they fizz violently in water.
 
 12
-00:00:48,810 --> 00:00:51,480
-Complete the sentence about reactivity.
+00:00:35,900 --> 00:00:38,300
+Iron is fairly reactive: it slowly rusts.
 
 13
-00:00:51,530 --> 00:00:55,880
-Pause the video and type the missing words.
+00:00:38,350 --> 00:00:44,110
+Gold and platinum are very unreactive, or inert: they stay shiny for thousands of years.
 
 14
-00:00:55,930 --> 00:00:58,330
-Three iron nails are left for a week.
+00:00:44,160 --> 00:00:44,700
+Your turn.
 
 15
-00:00:58,380 --> 00:00:59,980
-Nail A has air and water.
+00:00:44,750 --> 00:00:45,530
+Use the table.
 
 16
-00:01:00,030 --> 00:01:04,480
-Nail B has air, but no water: a drying powder soaks up any moisture.
+00:00:45,580 --> 00:00:50,370
+Which metal would make a ring that stays shiny for years: potassium, iron or gold?
 
 17
-00:01:04,530 --> 00:01:12,760
-Nail C has water, but no air: the water was boiled to remove dissolved air, and a layer of oil stops more getting in.
-
-18
-00:01:12,810 --> 00:01:13,330
-Predict.
-
-19
-00:01:13,380 --> 00:01:14,900
-Which nails will rust?
-
-20
-00:01:14,950 --> 00:01:18,220
-Pause the video and choose.
-
-21
-00:01:18,270 --> 00:01:18,620
-Watch.
-
-22
-00:01:18,670 --> 00:01:21,120
-After a week, only nail A has rusted.
-
-23
-00:01:21,170 --> 00:01:24,760
-Iron needs both oxygen from the air and water to rust.
-
-24
-00:01:24,810 --> 00:01:29,010
-Rust is iron oxide, a new substance: a chemical change.
-
-25
-00:01:29,060 --> 00:01:32,150
-Flammability is how easily a substance burns.
-
-26
-00:01:32,200 --> 00:01:35,570
-Acidity tells you whether a substance is an acid.
-
-27
-00:01:35,620 --> 00:01:40,660
-A corrosive substance attacks and destroys other materials, such as skin.
-
-28
-00:01:40,710 --> 00:01:43,370
-A toxic substance is poisonous.
-
-29
-00:01:43,420 --> 00:01:49,980
-These hazards are shown by warning symbols on containers, so people handle them safely.
-
-30
-00:01:50,030 --> 00:01:50,680
-Your turn.
-
-31
-00:01:50,730 --> 00:01:53,770
-Match each chemical property to its meaning.
-
-32
-00:01:53,820 --> 00:01:57,340
-Pause the video and match them.
-
-33
-00:01:57,390 --> 00:02:01,880
-A bicycle owner wants to stop her bike chain and frame from rusting.
-
-34
-00:02:01,930 --> 00:02:07,380
-She could paint the frame, oil the chain, or store the bike in a dry shed.
-
-35
-00:02:07,430 --> 00:02:07,930
-Predict.
-
-36
-00:02:07,980 --> 00:02:10,310
-Why do paint and oil stop rusting?
-
-37
-00:02:10,360 --> 00:02:13,590
-Pause the video and choose.
-
-38
-00:02:13,640 --> 00:02:14,960
-They form a barrier.
-
-39
-00:02:15,010 --> 00:02:18,510
-Paint and oil keep air and water away from the iron.
-
-40
-00:02:18,560 --> 00:02:22,070
-Without both oxygen and water, the iron cannot rust.
-
-41
-00:02:22,120 --> 00:02:25,830
-Keeping the bike dry works for the same reason.
-
-42
-00:02:25,880 --> 00:02:30,030
-A student says rusting is a physical change, like ice melting.
-
-43
-00:02:30,080 --> 00:02:33,820
-But melting can be reversed, and the ice is still water.
-
-44
-00:02:33,870 --> 00:02:41,740
-Rust is a new substance, iron oxide, with new properties: it is orange-brown and flaky, not shiny and strong.
-
-45
-00:02:41,790 --> 00:02:42,430
-Your turn.
-
-46
-00:02:42,480 --> 00:02:43,610
-Use the evidence.
-
-47
-00:02:43,660 --> 00:02:47,510
+00:00:50,420 --> 00:00:53,900
 Pause the video and type the answer.
 
-48
-00:02:47,560 --> 00:02:50,040
-Unreactive substances are useful too.
+18
+00:00:53,950 --> 00:00:56,020
+Three iron nails are left for a week.
 
-49
-00:02:50,090 --> 00:02:51,550
-Argon is an inert gas.
+19
+00:00:56,070 --> 00:00:57,450
+Nail A has air and water.
 
-50
-00:02:51,600 --> 00:02:59,020
-It is used inside some lamps and when welding, to stop the hot metal reacting with oxygen in the air.
+20
+00:00:57,500 --> 00:01:01,350
+Nail B has air, but no water: a drying powder soaks up any moisture.
 
-51
-00:02:59,070 --> 00:02:59,730
+21
+00:01:01,400 --> 00:01:08,600
+Nail C has water, but no air: the water was boiled to remove dissolved air, and a layer of oil stops more getting in.
+
+22
+00:01:08,650 --> 00:01:09,100
+Predict.
+
+23
+00:01:09,150 --> 00:01:10,480
+Which nails will rust?
+
+24
+00:01:10,530 --> 00:01:13,570
+Pause the video and choose.
+
+25
+00:01:13,620 --> 00:01:13,920
+Watch.
+
+26
+00:01:13,970 --> 00:01:16,050
+After a week, only nail A has rusted.
+
+27
+00:01:16,100 --> 00:01:19,160
+Iron needs both oxygen from the air and water to rust.
+
+28
+00:01:19,210 --> 00:01:22,870
+Rust is iron oxide, a new substance: a chemical change.
+
+29
+00:01:22,920 --> 00:01:25,600
+Flammability is how easily a substance burns.
+
+30
+00:01:25,650 --> 00:01:28,570
+Acidity tells you whether a substance is an acid.
+
+31
+00:01:28,620 --> 00:01:33,000
+A corrosive substance attacks and destroys other materials, such as skin.
+
+32
+00:01:33,050 --> 00:01:35,430
+A toxic substance is poisonous.
+
+33
+00:01:35,480 --> 00:01:41,080
+These hazards are shown by warning symbols on containers, so people handle them safely.
+
+34
+00:01:41,130 --> 00:01:41,670
 Your turn.
 
-52
-00:02:59,780 --> 00:03:01,270
-Complete the sentence.
+35
+00:01:41,720 --> 00:01:45,060
+Match each substance to its hazard, and how to stay safe.
 
-53
-00:03:01,320 --> 00:03:05,630
-Pause the video and type the missing word.
-
-54
-00:03:05,680 --> 00:03:07,070
-Go back to the start.
-
-55
-00:03:07,120 --> 00:03:13,990
-Explain to yourself what happened to the bicycle, and whether it was a physical or a chemical change.
-
-56
-00:03:14,040 --> 00:03:19,360
-Then listen.
-
-57
-00:03:19,410 --> 00:03:23,700
-The iron reacted with oxygen and water to make rust, iron oxide.
-
-58
-00:03:23,750 --> 00:03:27,230
-That is a new substance, so it is a chemical change.
-
-59
-00:03:27,280 --> 00:03:30,420
-Rusting is a chemical property of iron.
-
-60
-00:03:30,470 --> 00:03:31,050
-Remember.
-
-61
-00:03:31,100 --> 00:03:39,240
-Chemical properties are seen when a substance reacts: reactivity, flammability, acidity, corrosiveness and toxicity.
-
-62
-00:03:39,290 --> 00:03:42,330
-Iron needs oxygen and water to rust.
-
-63
-00:03:42,380 --> 00:03:43,020
-Your turn.
-
-64
-00:03:43,070 --> 00:03:45,290
-Match each nail to what happened.
-
-65
-00:03:45,340 --> 00:03:48,830
+36
+00:01:45,110 --> 00:01:48,300
 Pause the video and match them.
 
+37
+00:01:48,350 --> 00:01:52,220
+A bicycle owner wants to stop her bike chain and frame from rusting.
+
+38
+00:01:52,270 --> 00:01:57,040
+She could paint the frame, oil the chain, or store the bike in a dry shed.
+
+39
+00:01:57,090 --> 00:01:57,520
+Predict.
+
+40
+00:01:57,570 --> 00:01:59,590
+Why do paint and oil stop rusting?
+
+41
+00:01:59,640 --> 00:02:02,630
+Pause the video and choose.
+
+42
+00:02:02,680 --> 00:02:03,810
+They form a barrier.
+
+43
+00:02:03,860 --> 00:02:06,900
+Paint and oil keep air and water away from the iron.
+
+44
+00:02:06,950 --> 00:02:09,980
+Without both oxygen and water, the iron cannot rust.
+
+45
+00:02:10,030 --> 00:02:13,320
+Keeping the bike dry works for the same reason.
+
+46
+00:02:13,370 --> 00:02:16,960
+A student says rusting is a physical change, like ice melting.
+
+47
+00:02:17,010 --> 00:02:20,240
+But melting can be reversed, and the ice is still water.
+
+48
+00:02:20,290 --> 00:02:27,190
+Rust is a new substance, iron oxide, with new properties: it is orange-brown and flaky, not shiny and strong.
+
+49
+00:02:27,240 --> 00:02:27,800
+Your turn.
+
+50
+00:02:27,850 --> 00:02:28,840
+Use the evidence.
+
+51
+00:02:28,890 --> 00:02:32,450
+Pause the video and type the answer.
+
+52
+00:02:32,500 --> 00:02:34,640
+Unreactive substances are useful too.
+
+53
+00:02:34,690 --> 00:02:35,950
+Argon is an inert gas.
+
+54
+00:02:36,000 --> 00:02:42,480
+It is used inside some lamps and when welding, to stop the hot metal reacting with oxygen in the air.
+
+55
+00:02:42,530 --> 00:02:43,050
+Your turn.
+
+56
+00:02:43,100 --> 00:02:46,240
+Why is argon, and not air, put inside some light bulbs?
+
+57
+00:02:46,290 --> 00:02:49,720
+Pause the video and type the answer.
+
+58
+00:02:49,770 --> 00:02:50,960
+Go back to the start.
+
+59
+00:02:51,010 --> 00:02:56,930
+Explain to yourself what happened to the bicycle, and whether it was a physical or a chemical change.
+
+60
+00:02:56,980 --> 00:03:02,190
+Then listen.
+
+61
+00:03:02,240 --> 00:03:05,930
+The iron reacted with oxygen and water to make rust, iron oxide.
+
+62
+00:03:05,980 --> 00:03:08,970
+That is a new substance, so it is a chemical change.
+
+63
+00:03:09,020 --> 00:03:11,800
+Rusting is a chemical property of iron.
+
+64
+00:03:11,850 --> 00:03:12,350
+Remember.
+
+65
+00:03:12,400 --> 00:03:19,480
+Chemical properties are seen when a substance reacts: reactivity, flammability, acidity, corrosiveness and toxicity.
+
 66
-00:03:48,880 --> 00:03:54,030
+00:03:19,530 --> 00:03:22,240
+Iron needs oxygen and water to rust.
+
+67
+00:03:22,290 --> 00:03:22,850
+Your turn.
+
+68
+00:03:22,900 --> 00:03:24,860
+Match each nail to what happened.
+
+69
+00:03:24,910 --> 00:03:28,150
+Pause the video and match them.
+
+70
+00:03:28,200 --> 00:03:34,190
 Great work! Now practise lesson 7.2 on Camday.
