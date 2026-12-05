@@ -5552,1177 +5552,1444 @@
    "up": true
   },
   "3.1": {
-   "src": "media/mv/s7/3-1.mp4",
+   "src": "media/mv/s7/3-1.mp4?v=11469553",
    "poster": "media/mv/s7/3-1_poster.jpg",
    "srt": "media/mv/s7/3-1.srt",
-   "dur": 310.72,
+   "dur": 292.36,
    "captions": [
     [
-     8.24,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.77,
+     "Stage 7 Maths."
+    ],
+    [
+     2.69,
+     "Lesson 3.1: Multiplying and dividing by powers of 10."
+    ],
+    [
+     6.14,
+     "In this lesson, you will learn to multiply and divide integers and decimals by 10, 100 and 1000, using place value."
+    ],
+    [
+     13.65,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     23.56,
      "A factory packs 1000 screws in every box."
     ],
     [
-     11.72,
+     26.6,
      "Each screw has a mass of 2.35 grams."
     ],
     [
-     15.33,
+     29.83,
      "What is the mass of all the screws in one box?"
     ],
     [
-     18.42,
+     32.42,
      "Pause the video and work it out."
     ],
     [
-     21.96,
+     35.63,
      "We need 2.35 times 1000."
     ],
     [
-     24.16,
+     37.53,
      "Watch what happens to the digits."
     ],
     [
-     27.74,
+     40.71,
      "Multiplying by 1000 moves every digit 3 places to the left."
     ],
     [
-     32.4,
+     44.58,
      "The 2 moves from the ones to the thousands."
     ],
     [
-     36.34,
+     47.95,
      "The answer is 2,350 grams."
     ],
     [
-     38.49,
+     49.82,
      "That is more than 2 kilograms of screws."
     ],
     [
-     42.35,
+     53.24,
      "Remember place value."
     ],
     [
-     44.19,
+     54.81,
      "In 4.07, the 4 is worth 4 ones."
     ],
     [
-     47.45,
+     57.68,
      "The 0 is worth 0 tenths, and the 7 is worth 7 hundredths."
     ],
     [
-     52.42,
+     62.08,
      "10, 100, 1000 and 10,000 are called powers of 10."
     ],
     [
-     59.38,
+     68.17,
      "We can write them with an index."
     ],
     [
-     62.27,
+     70.67,
      "100 is 10 times 10, so it is 10 to the power 2."
     ],
     [
-     67.06,
+     74.89,
      "1000 is 10 to the power 3, and 10,000 is 10 to the power 4."
     ],
     [
-     73.7,
+     81.26,
      "Notice the pattern."
     ],
     [
-     74.97,
+     82.4,
      "The index is the same as the number of zeros."
     ],
     [
-     78.53,
+     85.63,
      "When you multiply by 10, every digit moves one place to the left."
     ],
     [
-     83.38,
+     89.85,
      "It becomes worth 10 times as much."
     ],
     [
-     86.47,
+     92.61,
      "Multiply by 100, and the digits move 2 places to the left."
     ],
     [
-     91.9,
+     97.34,
      "2.35 becomes 235."
     ],
     [
-     94.04,
+     99.28,
      "Dividing by 10 moves every digit one place to the right."
     ],
     [
-     99.18,
+     103.69,
      "2.35 becomes 0.235."
     ],
     [
-     101.48,
+     105.73,
      "The decimal point never moves."
     ],
     [
-     103.58,
+     107.58,
      "Only the digits move."
     ],
     [
-     105.6,
+     109.43,
      "Your turn."
     ],
     [
-     106.41,
+     110.12,
      "Work out 7.1 times 10 to the power 3."
     ],
     [
-     109.4,
+     112.7,
      "Pause the video and try it."
     ],
     [
-     112.97,
+     115.98,
      "10 to the power 3 is 1000, so the digits move 3 places to the left."
     ],
     [
-     118.75,
+     121.02,
      "We fill the gaps with zeros."
     ],
     [
-     121.17,
+     123.12,
      "The answer is 7,100."
     ],
     [
-     123.44,
+     125.18,
      "Here is the method."
     ],
     [
-     124.9,
+     126.44,
      "Step 1: count the zeros, or read the index."
     ],
     [
-     128.21,
+     129.31,
      "10 to the power 3 means 3 places."
     ],
     [
-     131.3,
+     132.06,
      "Step 2: to multiply, move the digits left."
     ],
     [
-     134.26,
+     134.61,
      "To divide, move the digits right."
     ],
     [
-     137.15,
+     137.16,
      "Step 3: fill any gaps with zeros."
     ],
     [
-     140.21,
+     139.91,
      "Step 4: check."
     ],
     [
-     141.21,
+     140.81,
      "Multiplying makes the number bigger."
     ],
     [
-     143.8,
+     143.12,
      "Dividing makes it smaller."
     ],
     [
-     146.22,
+     145.34,
      "Work out 56 divided by 1000."
     ],
     [
-     149.88,
+     148.59,
      "1000 has 3 zeros, so the digits move 3 places to the right."
     ],
     [
-     155.51,
+     153.58,
      "56 becomes 5.6, then 0.56, then 0.056."
     ],
     [
-     160.7,
+     158.22,
      "A zero fills the empty tenths place."
     ],
     [
-     163.53,
+     160.71,
      "The answer is 0.056."
     ],
     [
-     165.66,
+     162.64,
      "Your turn."
     ],
     [
-     166.46,
+     163.34,
      "Work out 85 divided by 10 to the power 4."
     ],
     [
-     169.77,
+     166.22,
      "Pause and work it out."
     ],
     [
-     172.95,
+     169.17,
      "10 to the power 4 is 10,000."
     ],
     [
-     175.89,
+     171.73,
      "Move the digits 4 places to the right."
     ],
     [
-     179.88,
+     175.2,
      "85 becomes 0.0085."
     ],
     [
-     182.32,
+     177.4,
      "Fill the gap."
     ],
     [
-     183.54,
+     178.44,
      "9.2 times something equals 920."
     ],
     [
-     187.01,
+     181.48,
      "The 9 has moved from the ones to the hundreds."
     ],
     [
-     190.25,
+     184.34,
      "That is 2 places to the left."
     ],
     [
-     192.84,
+     186.69,
      "2 places means 10 to the power 2, which is 100."
     ],
     [
-     197.75,
+     191.05,
      "A sheet of paper is 0.09 millimetres thick."
     ],
     [
-     201.0,
+     194.14,
      "How thick is a pile of 1000 sheets, in centimetres?"
     ],
     [
-     205.41,
+     198.35,
      "0.09 times 1000: move the digits 3 places left."
     ],
     [
-     209.96,
+     202.23,
      "That is 90 millimetres."
     ],
     [
-     212.74,
+     204.68,
      "There are 10 millimetres in a centimetre."
     ],
     [
-     216.01,
+     207.63,
      "90 divided by 10 is 9."
     ],
     [
-     217.77,
+     209.21,
      "The pile is 9 centimetres thick."
     ],
     [
-     220.87,
+     212.07,
      "Noor works out 6.8 times 10."
     ],
     [
-     223.16,
+     214.06,
      "Which line goes wrong first?"
     ],
     [
-     226.0,
+     216.61,
      "Line 1 is wrong."
     ],
     [
-     227.25,
+     217.67,
      "Adding a zero only works for whole numbers."
     ],
     [
-     230.61,
+     220.53,
      "6.80 is the same as 6.8, so nothing has changed."
     ],
     [
-     234.91,
+     224.26,
      "The digits must move one place to the left."
     ],
     [
-     238.6,
+     227.42,
      "6.8 times 10 is 68."
     ],
     [
-     240.78,
+     229.36,
      "Powers of 10 are built into the metric system."
     ],
     [
-     245.1,
+     233.08,
      "Kilo means 1000."
     ],
     [
-     246.6,
+     234.37,
      "So 1 kilometre is 1000 metres, and 1 kilogram is 1000 grams."
     ],
     [
-     252.79,
+     239.78,
      "A 5 kilometre run is 5 times 1000, which is 5000 metres."
     ],
     [
-     258.93,
+     245.28,
      "Milli means divide by 1000."
     ],
     [
-     261.64,
+     247.58,
      "A 250 millilitre glass of juice is 250 divided by 1000, which is 0.25 litres."
     ],
     [
-     269.94,
+     254.72,
      "One last question."
     ],
     [
-     271.25,
+     255.88,
      "Which calculation is equal to 0.6?"
     ],
     [
-     273.73,
+     258.09,
      "Pause the video and choose."
     ],
     [
-     277.1,
+     261.24,
      "60 divided by 100."
     ],
     [
-     278.85,
+     262.75,
      "The digits move 2 places to the right."
     ],
     [
-     282.55,
+     265.94,
      "60 becomes 0.60, which is 0.6."
     ],
     [
-     286.02,
+     269.01,
      "To remember: the index of a power of 10 tells you the number of zeros."
     ],
     [
-     291.61,
+     274.0,
      "To multiply, digits move left."
     ],
     [
-     293.69,
+     275.82,
      "To divide, digits move right."
     ],
     [
-     296.25,
+     278.14,
      "Fill gaps with zeros."
     ],
     [
-     297.72,
+     279.41,
      "The decimal point does not move."
     ],
     [
-     300.5,
+     281.9,
      "And check: multiplying makes it bigger, dividing makes it smaller."
     ],
     [
-     305.6,
+     286.37,
      "Great work! Now practise lesson 3.1 on Camday."
     ]
    ],
    "times": {
-    "3.1-k1": 20.91,
-    "3.1-k2": 111.92,
-    "3.1-k3": 171.9,
-    "3.1-k4": 276.05
+    "3.1-k1": 34.58,
+    "3.1-k2": 114.93,
+    "3.1-k3": 168.12,
+    "3.1-k4": 260.19
    },
-   "up": true
+   "chapters": [
+    [
+     23.31,
+     "A box of screws"
+    ],
+    [
+     35.38,
+     "1000 times as heavy"
+    ],
+    [
+     52.99,
+     "Place value"
+    ],
+    [
+     61.83,
+     "Powers of 10"
+    ],
+    [
+     85.38,
+     "Digits move, the point stays"
+    ],
+    [
+     115.73,
+     "Check: 7.1 × 10³"
+    ],
+    [
+     124.93,
+     "Multiplying and dividing by a power of 10"
+    ],
+    [
+     145.09,
+     "Dividing a whole number"
+    ],
+    [
+     168.92,
+     "Check: 85 ÷ 10⁴"
+    ],
+    [
+     177.15,
+     "The missing power"
+    ],
+    [
+     190.8,
+     "A pile of paper"
+    ],
+    [
+     211.82,
+     "Spot the mistake"
+    ],
+    [
+     229.11,
+     "Kilo and milli"
+    ],
+    [
+     254.47,
+     "Quick check"
+    ],
+    [
+     268.76,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "3.1-k1": 23.31,
+    "3.1-k2": 85.38,
+    "3.1-k3": 145.09,
+    "3.1-k4": 229.11
+   },
+   "up": true,
+   "burned": true
   },
   "3.2": {
-   "src": "media/mv/s7/3-2.mp4",
+   "src": "media/mv/s7/3-2.mp4?v=11426144",
    "poster": "media/mv/s7/3-2_poster.jpg",
    "srt": "media/mv/s7/3-2.srt",
-   "dur": 322.8,
+   "dur": 301.24,
    "captions": [
     [
-     5.7,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.77,
+     "Stage 7 Maths."
+    ],
+    [
+     2.68,
+     "Lesson 3.2: Rounding."
+    ],
+    [
+     4.05,
+     "In this lesson, you will learn to round numbers to the nearest 10, 100 or 1000 and to a given number of decimal places."
+    ],
+    [
+     11.8,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.69,
      "A sprinter crosses the line."
     ],
     [
-     8.03,
+     23.71,
      "The timing system measures 10.386 seconds."
     ],
     [
-     12.08,
+     27.28,
      "But the big screen only shows 10.4 seconds."
     ],
     [
-     15.33,
+     30.14,
      "It has been rounded."
     ],
     [
-     17.39,
+     32.03,
      "What would the screen show with 2 digits after the point?"
     ],
     [
-     21.39,
+     35.52,
      "Pause the video and work it out."
     ],
     [
-     25.04,
+     38.88,
      "Keep 2 digits after the point: 10.38."
     ],
     [
-     28.3,
+     41.62,
      "The next digit is 6."
     ],
     [
-     30.61,
+     43.65,
      "6 is 5 or more, so we round up."
     ],
     [
-     33.24,
+     45.95,
      "The 8 becomes 9."
     ],
     [
-     34.6,
+     47.14,
      "The screen would show 10.39 seconds."
     ],
     [
-     38.22,
+     50.36,
      "On a number line, 10.386 is past the halfway point, so it is closer to 10.39."
     ],
     [
-     45.52,
+     56.8,
      "You already know how to round whole numbers."
     ],
     [
-     49.01,
+     59.77,
      "Round 3,748 to the nearest hundred."
     ],
     [
-     52.34,
+     62.69,
      "It lies between 3,700 and 3,800."
     ],
     [
-     55.28,
+     65.2,
      "The tens digit is 4, which is less than 5."
     ],
     [
-     59.14,
+     68.5,
      "So it rounds down, to 3,700."
     ],
     [
-     62.26,
+     71.25,
      "You are always told how accurate the answer must be."
     ],
     [
-     65.77,
+     74.23,
      "This is the degree of accuracy."
     ],
     [
-     68.4,
+     76.56,
      "It might be the nearest whole number, 1 decimal place, or 2 decimal places."
     ],
     [
-     73.69,
+     81.18,
      "We write d p for decimal places."
     ],
     [
-     76.5,
+     83.69,
      "The rule is always the same."
     ],
     [
-     78.35,
+     85.33,
      "First, find the last digit you are keeping."
     ],
     [
-     81.73,
+     88.39,
      "Then look at the next digit."
     ],
     [
-     83.63,
+     90.03,
      "We call it the decider."
     ],
     [
-     85.73,
+     91.93,
      "If the decider is 5 or more, round up."
     ],
     [
-     88.37,
+     94.22,
      "If it is less than 5, leave the digit as it is."
     ],
     [
-     92.17,
+     97.6,
      "Round 10.386 to 1 decimal place."
     ],
     [
-     95.02,
+     100.08,
      "Keep the 3."
     ],
     [
-     96.0,
+     100.93,
      "The decider is 8, so round up."
     ],
     [
-     98.66,
+     103.26,
      "The answer is 10.4."
     ],
     [
-     100.9,
+     105.28,
      "Now to 2 decimal places."
     ],
     [
-     102.89,
+     106.99,
      "Keep the 8."
     ],
     [
-     103.79,
+     107.77,
      "The decider is 6, so round up."
     ],
     [
-     106.27,
+     109.91,
      "The answer is 10.39."
     ],
     [
-     108.47,
+     111.88,
      "Your turn."
     ],
     [
-     109.31,
+     112.6,
      "Round 12.75 to 1 decimal place."
     ],
     [
-     111.89,
+     114.81,
      "Pause the video and try it."
     ],
     [
-     115.53,
+     118.14,
      "Keep 1 digit after the point: 12.7."
     ],
     [
-     118.52,
+     120.72,
      "The decider is 5."
     ],
     [
-     119.97,
+     121.98,
      "5 or more means round up."
     ],
     [
-     122.1,
+     123.82,
      "The answer is 12.8."
     ],
     [
-     124.27,
+     125.77,
      "Here is the method."
     ],
     [
-     125.59,
+     126.91,
      "Step 1: count that many digits after the decimal point, and draw a line after the last one."
     ],
     [
-     132.45,
+     132.92,
      "Step 2: look at the digit just after the line."
     ],
     [
-     136.3,
+     136.35,
      "Step 3: if it is 5 or more, add 1 to the last digit you kept."
     ],
     [
-     140.69,
+     140.18,
      "If it is under 5, leave it."
     ],
     [
-     143.18,
+     142.43,
      "Step 4: write exactly the number of decimal places asked for."
     ],
     [
-     148.08,
+     146.85,
      "Round 27.649 to 1 decimal place."
     ],
     [
-     152.05,
+     150.35,
      "Keep 1 digit after the point, and draw the line."
     ],
     [
-     156.05,
+     153.88,
      "The decider is 4."
     ],
     [
-     157.45,
+     155.06,
      "That is less than 5, so the 6 stays."
     ],
     [
-     160.42,
+     157.56,
      "The answer is 27.6."
     ],
     [
-     162.54,
+     159.43,
      "Do not look at the 9."
     ],
     [
-     163.92,
+     160.72,
      "Only the digit straight after the line matters."
     ],
     [
-     167.56,
+     164.16,
      "Round 3.596 to 2 decimal places."
     ],
     [
-     171.27,
+     167.45,
      "Keep 2 digits: 3.59."
     ],
     [
-     173.01,
+     168.96,
      "The decider is 6, so we add 1 to the 9."
     ],
     [
-     176.96,
+     172.47,
      "3.59 plus 0.01 is 3.60."
     ],
     [
-     179.28,
+     174.42,
      "The 9 becomes 0, and 1 is carried to the tenths."
     ],
     [
-     184.66,
+     179.06,
      "Write 3.60."
     ],
     [
-     185.56,
+     179.81,
      "Keep the final zero."
     ],
     [
-     187.2,
+     181.16,
      "It shows that the number is given to 2 decimal places."
     ],
     [
-     192.19,
+     185.38,
      "Your turn."
     ],
     [
-     193.06,
+     186.15,
      "Round 0.0458 to 2 decimal places."
     ],
     [
-     195.93,
+     188.67,
      "Pause and work it out."
     ],
     [
-     199.24,
+     191.75,
      "Keep 2 digits after the point: 0.04."
     ],
     [
-     202.31,
+     194.44,
      "The decider is 5, so round up."
     ],
     [
-     204.87,
+     196.67,
      "The answer is 0.05."
     ],
     [
-     207.04,
+     198.64,
      "Three friends share a 25 dollar bill equally."
     ],
     [
-     210.3,
+     201.46,
      "How much does each pay, to the nearest cent?"
     ],
     [
-     214.04,
+     204.78,
      "25 divided by 3 is 8.3333, and the threes go on for ever."
     ],
     [
-     219.86,
+     209.88,
      "Cents need 2 decimal places."
     ],
     [
-     222.21,
+     211.92,
      "Keep 8.33."
     ],
     [
-     223.05,
+     212.64,
      "The decider is 3, so round down."
     ],
     [
-     225.74,
+     214.98,
      "Each friend pays 8 dollars 33."
     ],
     [
-     228.81,
+     217.71,
      "Eli rounds 8.2471 to 1 decimal place."
     ],
     [
-     231.97,
+     220.51,
      "Which line goes wrong first?"
     ],
     [
-     234.91,
+     223.18,
      "Line 1 is wrong."
     ],
     [
-     236.02,
+     224.15,
      "Eli started from the last digit and rounded again and again."
     ],
     [
-     240.19,
+     227.81,
      "Only the digit straight after the kept place matters."
     ],
     [
-     244.42,
+     231.59,
      "Keep 8.2."
     ],
     [
-     245.15,
+     232.21,
      "The decider is 4, so the 2 stays."
     ],
     [
-     247.81,
+     234.51,
      "The answer is 8.2."
     ],
     [
-     249.27,
+     235.76,
      "Always round in one step."
     ],
     [
-     251.84,
+     238.05,
      "Sprint times are recorded to 2 decimal places."
     ],
     [
-     255.77,
+     241.46,
      "The men's 100 metres world record is 9.58 seconds, set by Usain Bolt in 2009."
     ],
     [
-     262.89,
+     247.71,
      "To the nearest whole number, that is 10 seconds."
     ],
     [
-     266.71,
+     250.99,
      "To 1 decimal place, it is 9.6 seconds."
     ],
     [
-     270.29,
+     254.13,
      "The more decimal places you keep, the more accurate the number is."
     ],
     [
-     274.79,
+     258.04,
      "That is why races use hundredths of a second."
     ],
     [
-     278.41,
+     261.26,
      "One last question."
     ],
     [
-     279.82,
+     262.48,
      "Round 6.997 to 2 decimal places, and write all the digits."
     ],
     [
-     284.36,
+     266.41,
      "Pause the video and answer."
     ],
     [
-     287.87,
+     269.64,
      "Keep 6.99."
     ],
     [
-     288.96,
+     270.51,
      "The decider is 7, so add 1 hundredth."
     ],
     [
-     292.99,
+     273.76,
      "6.99 plus 0.01 is 7.00."
     ],
     [
-     295.5,
+     275.78,
      "Write 7.00, with both zeros."
     ],
     [
-     299.1,
+     278.79,
      "To remember: find the last digit to keep, then look at the next digit, the decider."
     ],
     [
-     305.12,
+     284.14,
      "5 or more, round up."
     ],
     [
-     306.63,
+     285.5,
      "Under 5, keep."
     ],
     [
-     308.24,
+     287.0,
      "Round in one step, from the original number."
     ],
     [
-     311.8,
+     290.16,
      "Give exactly the number of decimal places asked for, and keep any final zero."
     ],
     [
-     317.62,
+     295.26,
      "Great work! Now practise lesson 3.2 on Camday."
     ]
    ],
    "times": {
-    "3.2-k1": 23.99,
-    "3.2-k2": 114.48,
-    "3.2-k3": 198.19,
-    "3.2-k4": 286.82
+    "3.2-k1": 37.83,
+    "3.2-k2": 117.09,
+    "3.2-k3": 190.7,
+    "3.2-k4": 268.59
    },
-   "up": true
-  },
-  "4.1": {
-   "src": "media/mv/s7/4-1.mp4",
-   "poster": "media/mv/s7/4-1_poster.jpg",
-   "srt": "media/mv/s7/4-1.srt",
-   "dur": 314.76,
-   "captions": [
+   "chapters": [
     [
-     6.43,
-     "Four swimmers finish a race."
+     21.44,
+     "How fast?"
     ],
     [
-     9.16,
-     "Their times are 58.4 seconds, 58.39 seconds, 58.04 seconds, and 58.415 seconds."
+     38.63,
+     "Two digits after the point"
     ],
     [
-     17.43,
-     "The smallest time wins."
+     56.55,
+     "Rounding whole numbers"
     ],
     [
-     19.03,
-     "Which time won?"
+     71.0,
+     "Degree of accuracy"
     ],
     [
-     20.08,
-     "Pause the video and decide."
+     97.35,
+     "Rounding to decimal places"
     ],
     [
-     23.36,
-     "Every time starts with 58, so look at the tenths."
+     117.89,
+     "Check: 12.75 to 1 d.p."
     ],
     [
-     27.46,
-     "58.04 has 0 tenths."
-    ],
-    [
-     29.05,
-     "The others have 3 or 4 tenths."
-    ],
-    [
-     32.1,
-     "So 58.04 seconds is the smallest time."
-    ],
-    [
-     35.3,
-     "That swimmer won."
-    ],
-    [
-     37.28,
-     "Remember these signs."
-    ],
-    [
-     38.77,
-     "Less than, and greater than."
-    ],
-    [
-     41.29,
-     "Equal to, and not equal to."
-    ],
-    [
-     43.87,
-     "0.5 is equal to 0.50."
-    ],
-    [
-     45.56,
-     "A zero at the end of a decimal does not change its value."
-    ],
-    [
-     50.72,
-     "To compare decimals, start with the whole-number parts."
-    ],
-    [
-     54.5,
-     "If they are the same, compare the tenths."
-    ],
-    [
-     57.86,
-     "Compare 58.4 and 58.39."
-    ],
-    [
-     60.06,
-     "The whole numbers match."
-    ],
-    [
-     62.36,
-     "The tenths are 4 and 3."
-    ],
-    [
-     64.56,
-     "4 is bigger, so 58.4 is greater than 58.39."
-    ],
-    [
-     69.22,
-     "You only move on to the hundredths when the tenths are the same."
-    ],
-    [
-     74.09,
-     "Here is a useful trick."
-    ],
-    [
-     75.65,
-     "Write zeros at the end, so that every number has the same number of decimal places."
-    ],
-    [
-     81.85,
-     "Now compare them like whole numbers: 400, 390, 40 and 415."
-    ],
-    [
-     88.45,
-     "In order, smallest first: 58.04, 58.39, 58.4, 58.415."
-    ],
-    [
-     95.55,
-     "Be careful."
-    ],
-    [
-     96.51,
-     "A longer number is not always bigger."
-    ],
-    [
-     99.74,
-     "0.7 is greater than 0.6999."
-    ],
-    [
-     102.64,
-     "Your turn."
-    ],
-    [
-     103.33,
-     "Which of these numbers is the largest?"
-    ],
-    [
-     105.97,
-     "Pause the video and choose."
-    ],
-    [
-     109.25,
-     "The answer is 0.6."
-    ],
-    [
-     110.57,
-     "It has 6 tenths."
-    ],
-    [
-     111.74,
-     "The other numbers have fewer tenths, even though they have more digits."
-    ],
-    [
-     117.49,
-     "Here is the method."
-    ],
-    [
-     118.84,
-     "Step 1: line the numbers up by the decimal point."
-    ],
-    [
-     122.86,
-     "Step 2: fill empty places with zeros, so they all have the same number of decimal places."
-    ],
-    [
-     129.61,
-     "Step 3: compare the whole numbers, then the tenths, then the hundredths, and so on."
-    ],
-    [
-     135.84,
-     "Step 4: write the original numbers in order."
-    ],
-    [
-     139.57,
-     "Write these in order, smallest first: 6.2, 6.05, 6.199 and 6.21."
+     125.52,
+     "How do I round to decimal places?"
     ],
     [
      146.6,
-     "Give them all 3 decimal places."
+     "Round to 1 d.p."
     ],
     [
-     149.45,
-     "Compare 200, 50, 199 and 210."
+     163.91,
+     "A 9 that rolls over"
     ],
     [
-     152.93,
-     "The smallest is 50, then 199, then 200, then 210."
+     191.5,
+     "Check: 0.0458 to 2 d.p."
     ],
     [
-     159.36,
-     "So the order is 6.05, 6.199, 6.2, 6.21."
+     198.39,
+     "Sharing a bill"
     ],
     [
-     164.76,
-     "Which is smaller: negative 1.4, or negative 1.35?"
+     217.46,
+     "Spot the mistake"
     ],
     [
-     169.61,
-     "Without the signs, 1.40 is bigger than 1.35."
+     237.8,
+     "The world record"
     ],
     [
-     174.6,
-     "So negative 1.4 is further from zero."
+     261.01,
+     "Quick check"
     ],
     [
-     177.21,
-     "It is further left on the number line, which makes it smaller."
+     278.54,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "3.2-k1": 21.44,
+    "3.2-k2": 97.35,
+    "3.2-k3": 163.91,
+    "3.2-k4": 237.8
+   },
+   "up": true,
+   "burned": true
+  },
+  "4.1": {
+   "src": "media/mv/s7/4-1.mp4?v=11504950",
+   "poster": "media/mv/s7/4-1_poster.jpg",
+   "srt": "media/mv/s7/4-1.srt",
+   "dur": 292.6,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
     ],
     [
-     182.13,
-     "Negative 1.4 is less than negative 1.35."
+     1.69,
+     "Stage 7 Maths."
     ],
     [
-     186.32,
+     2.53,
+     "Lesson 4.1: Ordering decimals."
+    ],
+    [
+     4.35,
+     "In this lesson, you will learn to compare and order decimals using equals, is not equal to, less than and greater than."
+    ],
+    [
+     11.54,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     20.83,
+     "Four swimmers finish a race."
+    ],
+    [
+     23.2,
+     "Their times are 58.4 seconds, 58.39 seconds, 58.04 seconds, and 58.415 seconds."
+    ],
+    [
+     30.45,
+     "The smallest time wins."
+    ],
+    [
+     31.85,
+     "Which time won?"
+    ],
+    [
+     32.77,
+     "Pause the video and decide."
+    ],
+    [
+     35.82,
+     "Every time starts with 58, so look at the tenths."
+    ],
+    [
+     39.43,
+     "58.04 has 0 tenths."
+    ],
+    [
+     40.84,
+     "The others have 3 or 4 tenths."
+    ],
+    [
+     43.6,
+     "So 58.04 seconds is the smallest time."
+    ],
+    [
+     46.39,
+     "That swimmer won."
+    ],
+    [
+     48.18,
+     "Remember these signs."
+    ],
+    [
+     49.5,
+     "Less than, and greater than."
+    ],
+    [
+     51.81,
+     "Equal to, and not equal to."
+    ],
+    [
+     54.16,
+     "0.5 is equal to 0.50."
+    ],
+    [
+     55.59,
+     "A zero at the end of a decimal does not change its value."
+    ],
+    [
+     60.04,
+     "To compare decimals, start with the whole-number parts."
+    ],
+    [
+     63.26,
+     "If they are the same, compare the tenths."
+    ],
+    [
+     66.21,
+     "Compare 58.4 and 58.39."
+    ],
+    [
+     68.15,
+     "The whole numbers match."
+    ],
+    [
+     70.17,
+     "The tenths are 4 and 3."
+    ],
+    [
+     72.1,
+     "4 is bigger, so 58.4 is greater than 58.39."
+    ],
+    [
+     76.27,
+     "You only move on to the hundredths when the tenths are the same."
+    ],
+    [
+     80.62,
+     "Here is a useful trick."
+    ],
+    [
+     81.93,
+     "Write zeros at the end, so that every number has the same number of decimal places."
+    ],
+    [
+     87.23,
+     "Now compare them like whole numbers: 400, 390, 40 and 415."
+    ],
+    [
+     93.07,
+     "In order, smallest first: 58.04, 58.39, 58.4, 58.415."
+    ],
+    [
+     99.39,
+     "Be careful."
+    ],
+    [
+     100.21,
+     "A longer number is not always bigger."
+    ],
+    [
+     102.97,
+     "0.7 is greater than 0.6999."
+    ],
+    [
+     105.53,
      "Your turn."
     ],
     [
-     187.13,
+     106.14,
+     "Which of these numbers is the largest?"
+    ],
+    [
+     108.46,
+     "Pause the video and choose."
+    ],
+    [
+     111.5,
+     "The answer is 0.6."
+    ],
+    [
+     112.61,
+     "It has 6 tenths."
+    ],
+    [
+     113.6,
+     "The other numbers have fewer tenths, even though they have more digits."
+    ],
+    [
+     118.54,
+     "Here is the method."
+    ],
+    [
+     119.71,
+     "Step 1: line the numbers up by the decimal point."
+    ],
+    [
+     123.25,
+     "Step 2: fill empty places with zeros, so they all have the same number of decimal places."
+    ],
+    [
+     129.21,
+     "Step 3: compare the whole numbers, then the tenths, then the hundredths, and so on."
+    ],
+    [
+     134.79,
+     "Step 4: write the original numbers in order."
+    ],
+    [
+     138.18,
+     "Write these in order, smallest first: 6.2, 6.05, 6.199 and 6.21."
+    ],
+    [
+     144.31,
+     "Give them all 3 decimal places."
+    ],
+    [
+     146.92,
+     "Compare 200, 50, 199 and 210."
+    ],
+    [
+     149.98,
+     "The smallest is 50, then 199, then 200, then 210."
+    ],
+    [
+     155.7,
+     "So the order is 6.05, 6.199, 6.2, 6.21."
+    ],
+    [
+     160.4,
+     "Which is smaller: negative 1.4, or negative 1.35?"
+    ],
+    [
+     164.68,
+     "Without the signs, 1.40 is bigger than 1.35."
+    ],
+    [
+     168.86,
+     "So negative 1.4 is further from zero."
+    ],
+    [
+     171.17,
+     "It is further left on the number line, which makes it smaller."
+    ],
+    [
+     175.58,
+     "Negative 1.4 is less than negative 1.35."
+    ],
+    [
+     179.36,
+     "Your turn."
+    ],
+    [
+     180.07,
      "Which is smaller: negative 0.3, or negative 0.25?"
     ],
     [
-     191.12,
+     183.56,
      "Pause and decide."
     ],
     [
-     193.91,
+     186.17,
      "0.30 is bigger than 0.25."
     ],
     [
-     196.12,
+     187.99,
      "So negative 0.3 is further from zero, and it is the smaller number."
     ],
     [
-     202.61,
+     193.41,
      "Is 4.30 equal to 4.3?"
     ],
     [
-     204.8,
+     195.12,
      "Yes."
     ],
     [
-     205.22,
+     195.45,
      "4.30 has 3 tenths and 0 hundredths."
     ],
     [
-     208.87,
+     198.29,
      "That is the same as 4.3."
     ],
     [
-     211.92,
+     200.79,
      "Is 0.09 equal to 0.9?"
     ],
     [
-     214.0,
+     202.64,
      "No."
     ],
     [
-     214.29,
+     202.9,
      "0.09 is 9 hundredths, but 0.9 is 9 tenths."
     ],
     [
-     218.99,
+     207.14,
      "Ivy puts 0.8, 0.75 and 0.125 in order, smallest first."
     ],
     [
-     223.78,
+     211.27,
      "Which line goes wrong first?"
     ],
     [
-     226.81,
+     213.95,
      "Line 1 is wrong."
     ],
     [
-     228.0,
+     214.96,
      "The number of digits does not tell you the size."
     ],
     [
-     231.56,
+     218.0,
      "Compare the tenths: 8, 7 and 1."
     ],
     [
-     234.4,
+     220.5,
      "The correct order, smallest first, is 0.125, 0.75, 0.8."
     ],
     [
-     240.32,
+     225.7,
      "Ordering decimals decides who gets the gold medal."
     ],
     [
-     244.41,
+     229.36,
      "At the 2008 Olympic Games, Michael Phelps won the 100 metres butterfly in 50.58 seconds."
     ],
     [
-     252.16,
+     236.35,
      "The swimmer in second place took 50.59 seconds."
     ],
     [
-     256.79,
+     240.44,
      "The tenths are the same."
     ],
     [
-     258.44,
+     241.86,
      "Only the hundredths are different."
     ],
     [
-     260.78,
+     243.88,
      "He won by just one hundredth of a second!"
     ],
     [
-     264.15,
+     246.85,
      "One last question."
     ],
     [
-     265.82,
+     248.29,
      "How many of these numbers are greater than 1.1?"
     ],
     [
-     270.17,
+     252.04,
      "1.5, 1.05, 1.505 and 1.055."
     ],
     [
-     272.68,
+     254.19,
      "Pause the video and count."
     ],
     [
-     276.49,
+     257.67,
      "Compare the tenths with 1.1."
     ],
     [
-     279.04,
+     259.84,
      "1.5 and 1.505 have 5 tenths, so they are greater."
     ],
     [
-     283.51,
+     263.63,
      "1.05 and 1.055 have 0 tenths, so they are smaller."
     ],
     [
-     288.06,
+     267.51,
      "The answer is 2."
     ],
     [
-     290.07,
+     269.3,
      "To remember: compare the whole numbers, then the tenths, then the hundredths, in turn."
     ],
     [
-     296.51,
+     274.96,
      "Add zeros at the end, so the numbers have the same number of decimal places."
     ],
     [
-     302.1,
+     279.91,
      "More digits does not mean bigger."
     ],
     [
-     304.94,
+     282.46,
      "With negative numbers, the one further from zero is smaller."
     ],
     [
-     309.56,
+     286.64,
      "Great work! Now practise lesson 4.1 on Camday."
     ]
    ],
    "times": {
-    "4.1-k1": 22.31,
-    "4.1-k2": 108.2,
-    "4.1-k3": 192.86,
-    "4.1-k4": 275.44
+    "4.1-k1": 34.77,
+    "4.1-k2": 110.45,
+    "4.1-k3": 185.12,
+    "4.1-k4": 256.62
    },
-   "up": true
+   "chapters": [
+    [
+     20.58,
+     "Photo finish"
+    ],
+    [
+     35.57,
+     "Who won?"
+    ],
+    [
+     47.93,
+     "Comparison signs"
+    ],
+    [
+     59.79,
+     "Compare place by place"
+    ],
+    [
+     80.37,
+     "Fill the gaps with zeros"
+    ],
+    [
+     111.25,
+     "Check: the largest"
+    ],
+    [
+     118.29,
+     "How do I order decimals?"
+    ],
+    [
+     137.94,
+     "Ordering four decimals"
+    ],
+    [
+     160.15,
+     "Negative decimals"
+    ],
+    [
+     185.92,
+     "Check: −0.3 or −0.25"
+    ],
+    [
+     193.16,
+     "Equal or not equal?"
+    ],
+    [
+     206.89,
+     "Spot the mistake"
+    ],
+    [
+     225.45,
+     "One hundredth of a second"
+    ],
+    [
+     246.6,
+     "Quick check"
+    ],
+    [
+     269.05,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "4.1-k1": 20.58,
+    "4.1-k2": 80.37,
+    "4.1-k3": 160.15,
+    "4.1-k4": 225.45
+   },
+   "up": true,
+   "burned": true
   },
   "4.2": {
    "src": "media/mv/s7/4-2.mp4",

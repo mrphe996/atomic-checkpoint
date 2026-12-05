@@ -1,415 +1,435 @@
 1
-00:00:05,700 --> 00:00:07,980
-A sprinter crosses the line.
+00:00:00,600 --> 00:00:01,720
+Welcome to Camday.
 
 2
-00:00:08,030 --> 00:00:12,030
-The timing system measures 10.386 seconds.
+00:00:01,770 --> 00:00:02,630
+Stage 7 Maths.
 
 3
-00:00:12,080 --> 00:00:15,280
-But the big screen only shows 10.4 seconds.
+00:00:02,680 --> 00:00:04,000
+Lesson 3.2: Rounding.
 
 4
-00:00:15,330 --> 00:00:17,340
-It has been rounded.
+00:00:04,050 --> 00:00:11,750
+In this lesson, you will learn to round numbers to the nearest 10, 100 or 1000 and to a given number of decimal places.
 
 5
-00:00:17,390 --> 00:00:21,340
-What would the screen show with 2 digits after the point?
+00:00:11,800 --> 00:00:21,640
+We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.
 
 6
-00:00:21,390 --> 00:00:24,990
-Pause the video and work it out.
+00:00:21,690 --> 00:00:23,660
+A sprinter crosses the line.
 
 7
-00:00:25,040 --> 00:00:28,250
-Keep 2 digits after the point: 10.38.
+00:00:23,710 --> 00:00:27,230
+The timing system measures 10.386 seconds.
 
 8
-00:00:28,300 --> 00:00:30,560
-The next digit is 6.
+00:00:27,280 --> 00:00:30,090
+But the big screen only shows 10.4 seconds.
 
 9
-00:00:30,610 --> 00:00:33,190
-6 is 5 or more, so we round up.
+00:00:30,140 --> 00:00:31,980
+It has been rounded.
 
 10
-00:00:33,240 --> 00:00:34,550
-The 8 becomes 9.
+00:00:32,030 --> 00:00:35,470
+What would the screen show with 2 digits after the point?
 
 11
-00:00:34,600 --> 00:00:38,170
-The screen would show 10.39 seconds.
+00:00:35,520 --> 00:00:38,830
+Pause the video and work it out.
 
 12
-00:00:38,220 --> 00:00:45,470
-On a number line, 10.386 is past the halfway point, so it is closer to 10.39.
+00:00:38,880 --> 00:00:41,570
+Keep 2 digits after the point: 10.38.
 
 13
-00:00:45,520 --> 00:00:48,960
-You already know how to round whole numbers.
+00:00:41,620 --> 00:00:43,600
+The next digit is 6.
 
 14
-00:00:49,010 --> 00:00:52,290
-Round 3,748 to the nearest hundred.
+00:00:43,650 --> 00:00:45,900
+6 is 5 or more, so we round up.
 
 15
-00:00:52,340 --> 00:00:55,230
-It lies between 3,700 and 3,800.
+00:00:45,950 --> 00:00:47,090
+The 8 becomes 9.
 
 16
-00:00:55,280 --> 00:00:59,090
-The tens digit is 4, which is less than 5.
+00:00:47,140 --> 00:00:50,310
+The screen would show 10.39 seconds.
 
 17
-00:00:59,140 --> 00:01:02,210
-So it rounds down, to 3,700.
+00:00:50,360 --> 00:00:56,750
+On a number line, 10.386 is past the halfway point, so it is closer to 10.39.
 
 18
-00:01:02,260 --> 00:01:05,720
-You are always told how accurate the answer must be.
+00:00:56,800 --> 00:00:59,720
+You already know how to round whole numbers.
 
 19
-00:01:05,770 --> 00:01:08,350
-This is the degree of accuracy.
+00:00:59,770 --> 00:01:02,640
+Round 3,748 to the nearest hundred.
 
 20
-00:01:08,400 --> 00:01:13,640
-It might be the nearest whole number, 1 decimal place, or 2 decimal places.
+00:01:02,690 --> 00:01:05,150
+It lies between 3,700 and 3,800.
 
 21
-00:01:13,690 --> 00:01:16,450
-We write d p for decimal places.
+00:01:05,200 --> 00:01:08,450
+The tens digit is 4, which is less than 5.
 
 22
-00:01:16,500 --> 00:01:18,300
-The rule is always the same.
+00:01:08,500 --> 00:01:11,200
+So it rounds down, to 3,700.
 
 23
-00:01:18,350 --> 00:01:21,680
-First, find the last digit you are keeping.
+00:01:11,250 --> 00:01:14,180
+You are always told how accurate the answer must be.
 
 24
-00:01:21,730 --> 00:01:23,580
-Then look at the next digit.
+00:01:14,230 --> 00:01:16,510
+This is the degree of accuracy.
 
 25
-00:01:23,630 --> 00:01:25,680
-We call it the decider.
+00:01:16,560 --> 00:01:21,130
+It might be the nearest whole number, 1 decimal place, or 2 decimal places.
 
 26
-00:01:25,730 --> 00:01:28,320
-If the decider is 5 or more, round up.
+00:01:21,180 --> 00:01:23,640
+We write d p for decimal places.
 
 27
-00:01:28,370 --> 00:01:32,120
-If it is less than 5, leave the digit as it is.
+00:01:23,690 --> 00:01:25,280
+The rule is always the same.
 
 28
-00:01:32,170 --> 00:01:34,970
-Round 10.386 to 1 decimal place.
+00:01:25,330 --> 00:01:28,340
+First, find the last digit you are keeping.
 
 29
-00:01:35,020 --> 00:01:35,950
-Keep the 3.
+00:01:28,390 --> 00:01:29,980
+Then look at the next digit.
 
 30
-00:01:36,000 --> 00:01:38,610
-The decider is 8, so round up.
+00:01:30,030 --> 00:01:31,880
+We call it the decider.
 
 31
-00:01:38,660 --> 00:01:40,850
-The answer is 10.4.
+00:01:31,930 --> 00:01:34,170
+If the decider is 5 or more, round up.
 
 32
-00:01:40,900 --> 00:01:42,840
-Now to 2 decimal places.
+00:01:34,220 --> 00:01:37,550
+If it is less than 5, leave the digit as it is.
 
 33
-00:01:42,890 --> 00:01:43,740
-Keep the 8.
+00:01:37,600 --> 00:01:40,030
+Round 10.386 to 1 decimal place.
 
 34
-00:01:43,790 --> 00:01:46,220
-The decider is 6, so round up.
+00:01:40,080 --> 00:01:40,880
+Keep the 3.
 
 35
-00:01:46,270 --> 00:01:48,420
-The answer is 10.39.
+00:01:40,930 --> 00:01:43,210
+The decider is 8, so round up.
 
 36
-00:01:48,470 --> 00:01:49,260
-Your turn.
+00:01:43,260 --> 00:01:45,230
+The answer is 10.4.
 
 37
-00:01:49,310 --> 00:01:51,840
-Round 12.75 to 1 decimal place.
+00:01:45,280 --> 00:01:46,940
+Now to 2 decimal places.
 
 38
-00:01:51,890 --> 00:01:55,480
-Pause the video and try it.
+00:01:46,990 --> 00:01:47,720
+Keep the 8.
 
 39
-00:01:55,530 --> 00:01:58,470
-Keep 1 digit after the point: 12.7.
+00:01:47,770 --> 00:01:49,860
+The decider is 6, so round up.
 
 40
-00:01:58,520 --> 00:01:59,920
-The decider is 5.
+00:01:49,910 --> 00:01:51,830
+The answer is 10.39.
 
 41
-00:01:59,970 --> 00:02:02,050
-5 or more means round up.
-
-42
-00:02:02,100 --> 00:02:04,220
-The answer is 12.8.
-
-43
-00:02:04,270 --> 00:02:05,540
-Here is the method.
-
-44
-00:02:05,590 --> 00:02:12,400
-Step 1: count that many digits after the decimal point, and draw a line after the last one.
-
-45
-00:02:12,450 --> 00:02:16,250
-Step 2: look at the digit just after the line.
-
-46
-00:02:16,300 --> 00:02:20,640
-Step 3: if it is 5 or more, add 1 to the last digit you kept.
-
-47
-00:02:20,690 --> 00:02:23,130
-If it is under 5, leave it.
-
-48
-00:02:23,180 --> 00:02:28,030
-Step 4: write exactly the number of decimal places asked for.
-
-49
-00:02:28,080 --> 00:02:32,000
-Round 27.649 to 1 decimal place.
-
-50
-00:02:32,050 --> 00:02:36,000
-Keep 1 digit after the point, and draw the line.
-
-51
-00:02:36,050 --> 00:02:37,400
-The decider is 4.
-
-52
-00:02:37,450 --> 00:02:40,370
-That is less than 5, so the 6 stays.
-
-53
-00:02:40,420 --> 00:02:42,490
-The answer is 27.6.
-
-54
-00:02:42,540 --> 00:02:43,870
-Do not look at the 9.
-
-55
-00:02:43,920 --> 00:02:47,510
-Only the digit straight after the line matters.
-
-56
-00:02:47,560 --> 00:02:51,220
-Round 3.596 to 2 decimal places.
-
-57
-00:02:51,270 --> 00:02:52,960
-Keep 2 digits: 3.59.
-
-58
-00:02:53,010 --> 00:02:56,910
-The decider is 6, so we add 1 to the 9.
-
-59
-00:02:56,960 --> 00:02:59,230
-3.59 plus 0.01 is 3.60.
-
-60
-00:02:59,280 --> 00:03:04,610
-The 9 becomes 0, and 1 is carried to the tenths.
-
-61
-00:03:04,660 --> 00:03:05,510
-Write 3.60.
-
-62
-00:03:05,560 --> 00:03:07,150
-Keep the final zero.
-
-63
-00:03:07,200 --> 00:03:12,140
-It shows that the number is given to 2 decimal places.
-
-64
-00:03:12,190 --> 00:03:13,010
+00:01:51,880 --> 00:01:52,550
 Your turn.
 
+42
+00:01:52,600 --> 00:01:54,760
+Round 12.75 to 1 decimal place.
+
+43
+00:01:54,810 --> 00:01:58,090
+Pause the video and try it.
+
+44
+00:01:58,140 --> 00:02:00,670
+Keep 1 digit after the point: 12.7.
+
+45
+00:02:00,720 --> 00:02:01,930
+The decider is 5.
+
+46
+00:02:01,980 --> 00:02:03,770
+5 or more means round up.
+
+47
+00:02:03,820 --> 00:02:05,720
+The answer is 12.8.
+
+48
+00:02:05,770 --> 00:02:06,860
+Here is the method.
+
+49
+00:02:06,910 --> 00:02:12,870
+Step 1: count that many digits after the decimal point, and draw a line after the last one.
+
+50
+00:02:12,920 --> 00:02:16,300
+Step 2: look at the digit just after the line.
+
+51
+00:02:16,350 --> 00:02:20,130
+Step 3: if it is 5 or more, add 1 to the last digit you kept.
+
+52
+00:02:20,180 --> 00:02:22,380
+If it is under 5, leave it.
+
+53
+00:02:22,430 --> 00:02:26,800
+Step 4: write exactly the number of decimal places asked for.
+
+54
+00:02:26,850 --> 00:02:30,300
+Round 27.649 to 1 decimal place.
+
+55
+00:02:30,350 --> 00:02:33,830
+Keep 1 digit after the point, and draw the line.
+
+56
+00:02:33,880 --> 00:02:35,010
+The decider is 4.
+
+57
+00:02:35,060 --> 00:02:37,510
+That is less than 5, so the 6 stays.
+
+58
+00:02:37,560 --> 00:02:39,380
+The answer is 27.6.
+
+59
+00:02:39,430 --> 00:02:40,670
+Do not look at the 9.
+
+60
+00:02:40,720 --> 00:02:44,110
+Only the digit straight after the line matters.
+
+61
+00:02:44,160 --> 00:02:47,400
+Round 3.596 to 2 decimal places.
+
+62
+00:02:47,450 --> 00:02:48,910
+Keep 2 digits: 3.59.
+
+63
+00:02:48,960 --> 00:02:52,420
+The decider is 6, so we add 1 to the 9.
+
+64
+00:02:52,470 --> 00:02:54,370
+3.59 plus 0.01 is 3.60.
+
 65
-00:03:13,060 --> 00:03:15,880
-Round 0.0458 to 2 decimal places.
+00:02:54,420 --> 00:02:59,010
+The 9 becomes 0, and 1 is carried to the tenths.
 
 66
-00:03:15,930 --> 00:03:19,190
-Pause and work it out.
+00:02:59,060 --> 00:02:59,760
+Write 3.60.
 
 67
-00:03:19,240 --> 00:03:22,260
-Keep 2 digits after the point: 0.04.
+00:02:59,810 --> 00:03:01,110
+Keep the final zero.
 
 68
-00:03:22,310 --> 00:03:24,820
-The decider is 5, so round up.
+00:03:01,160 --> 00:03:05,330
+It shows that the number is given to 2 decimal places.
 
 69
-00:03:24,870 --> 00:03:26,990
-The answer is 0.05.
+00:03:05,380 --> 00:03:06,100
+Your turn.
 
 70
-00:03:27,040 --> 00:03:30,250
-Three friends share a 25 dollar bill equally.
+00:03:06,150 --> 00:03:08,620
+Round 0.0458 to 2 decimal places.
 
 71
-00:03:30,300 --> 00:03:33,990
-How much does each pay, to the nearest cent?
+00:03:08,670 --> 00:03:11,700
+Pause and work it out.
 
 72
-00:03:34,040 --> 00:03:39,810
-25 divided by 3 is 8.3333, and the threes go on for ever.
+00:03:11,750 --> 00:03:14,390
+Keep 2 digits after the point: 0.04.
 
 73
-00:03:39,860 --> 00:03:42,160
-Cents need 2 decimal places.
+00:03:14,440 --> 00:03:16,620
+The decider is 5, so round up.
 
 74
-00:03:42,210 --> 00:03:43,000
-Keep 8.33.
+00:03:16,670 --> 00:03:18,590
+The answer is 0.05.
 
 75
-00:03:43,050 --> 00:03:45,690
-The decider is 3, so round down.
+00:03:18,640 --> 00:03:21,410
+Three friends share a 25 dollar bill equally.
 
 76
-00:03:45,740 --> 00:03:48,760
-Each friend pays 8 dollars 33.
+00:03:21,460 --> 00:03:24,730
+How much does each pay, to the nearest cent?
 
 77
-00:03:48,810 --> 00:03:51,920
-Eli rounds 8.2471 to 1 decimal place.
+00:03:24,780 --> 00:03:29,830
+25 divided by 3 is 8.3333, and the threes go on for ever.
 
 78
-00:03:51,970 --> 00:03:54,860
-Which line goes wrong first?
+00:03:29,880 --> 00:03:31,870
+Cents need 2 decimal places.
 
 79
-00:03:54,910 --> 00:03:55,970
-Line 1 is wrong.
+00:03:31,920 --> 00:03:32,590
+Keep 8.33.
 
 80
-00:03:56,020 --> 00:04:00,140
-Eli started from the last digit and rounded again and again.
+00:03:32,640 --> 00:03:34,930
+The decider is 3, so round down.
 
 81
-00:04:00,190 --> 00:04:04,370
-Only the digit straight after the kept place matters.
+00:03:34,980 --> 00:03:37,660
+Each friend pays 8 dollars 33.
 
 82
-00:04:04,420 --> 00:04:05,100
-Keep 8.2.
+00:03:37,710 --> 00:03:40,460
+Eli rounds 8.2471 to 1 decimal place.
 
 83
-00:04:05,150 --> 00:04:07,760
-The decider is 4, so the 2 stays.
+00:03:40,510 --> 00:03:43,130
+Which line goes wrong first?
 
 84
-00:04:07,810 --> 00:04:09,220
-The answer is 8.2.
+00:03:43,180 --> 00:03:44,100
+Line 1 is wrong.
 
 85
-00:04:09,270 --> 00:04:11,790
-Always round in one step.
+00:03:44,150 --> 00:03:47,760
+Eli started from the last digit and rounded again and again.
 
 86
-00:04:11,840 --> 00:04:15,720
-Sprint times are recorded to 2 decimal places.
+00:03:47,810 --> 00:03:51,540
+Only the digit straight after the kept place matters.
 
 87
-00:04:15,770 --> 00:04:22,840
-The men's 100 metres world record is 9.58 seconds, set by Usain Bolt in 2009.
+00:03:51,590 --> 00:03:52,160
+Keep 8.2.
 
 88
-00:04:22,890 --> 00:04:26,660
-To the nearest whole number, that is 10 seconds.
+00:03:52,210 --> 00:03:54,460
+The decider is 4, so the 2 stays.
 
 89
-00:04:26,710 --> 00:04:30,240
-To 1 decimal place, it is 9.6 seconds.
+00:03:54,510 --> 00:03:55,710
+The answer is 8.2.
 
 90
-00:04:30,290 --> 00:04:34,740
-The more decimal places you keep, the more accurate the number is.
+00:03:55,760 --> 00:03:58,000
+Always round in one step.
 
 91
-00:04:34,790 --> 00:04:38,360
-That is why races use hundredths of a second.
+00:03:58,050 --> 00:04:01,410
+Sprint times are recorded to 2 decimal places.
 
 92
-00:04:38,410 --> 00:04:39,770
-One last question.
+00:04:01,460 --> 00:04:07,660
+The men's 100 metres world record is 9.58 seconds, set by Usain Bolt in 2009.
 
 93
-00:04:39,820 --> 00:04:44,310
-Round 6.997 to 2 decimal places, and write all the digits.
+00:04:07,710 --> 00:04:10,940
+To the nearest whole number, that is 10 seconds.
 
 94
-00:04:44,360 --> 00:04:47,820
-Pause the video and answer.
+00:04:10,990 --> 00:04:14,080
+To 1 decimal place, it is 9.6 seconds.
 
 95
-00:04:47,870 --> 00:04:48,910
-Keep 6.99.
+00:04:14,130 --> 00:04:17,990
+The more decimal places you keep, the more accurate the number is.
 
 96
-00:04:48,960 --> 00:04:52,940
-The decider is 7, so add 1 hundredth.
+00:04:18,040 --> 00:04:21,210
+That is why races use hundredths of a second.
 
 97
-00:04:52,990 --> 00:04:55,450
-6.99 plus 0.01 is 7.00.
+00:04:21,260 --> 00:04:22,430
+One last question.
 
 98
-00:04:55,500 --> 00:04:59,050
-Write 7.00, with both zeros.
+00:04:22,480 --> 00:04:26,360
+Round 6.997 to 2 decimal places, and write all the digits.
 
 99
-00:04:59,100 --> 00:05:05,070
-To remember: find the last digit to keep, then look at the next digit, the decider.
+00:04:26,410 --> 00:04:29,590
+Pause the video and answer.
 
 100
-00:05:05,120 --> 00:05:06,580
-5 or more, round up.
+00:04:29,640 --> 00:04:30,460
+Keep 6.99.
 
 101
-00:05:06,630 --> 00:05:08,190
-Under 5, keep.
+00:04:30,510 --> 00:04:33,710
+The decider is 7, so add 1 hundredth.
 
 102
-00:05:08,240 --> 00:05:11,750
-Round in one step, from the original number.
+00:04:33,760 --> 00:04:35,730
+6.99 plus 0.01 is 7.00.
 
 103
-00:05:11,800 --> 00:05:17,570
-Give exactly the number of decimal places asked for, and keep any final zero.
+00:04:35,780 --> 00:04:38,740
+Write 7.00, with both zeros.
 
 104
-00:05:17,620 --> 00:05:22,750
+00:04:38,790 --> 00:04:44,090
+To remember: find the last digit to keep, then look at the next digit, the decider.
+
+105
+00:04:44,140 --> 00:04:45,450
+5 or more, round up.
+
+106
+00:04:45,500 --> 00:04:46,950
+Under 5, keep.
+
+107
+00:04:47,000 --> 00:04:50,110
+Round in one step, from the original number.
+
+108
+00:04:50,160 --> 00:04:55,210
+Give exactly the number of decimal places asked for, and keep any final zero.
+
+109
+00:04:55,260 --> 00:05:01,190
 Great work! Now practise lesson 3.2 on Camday.

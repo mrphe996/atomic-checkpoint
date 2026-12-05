@@ -1,363 +1,383 @@
 1
-00:00:08,240 --> 00:00:11,670
-A factory packs 1000 screws in every box.
+00:00:00,600 --> 00:00:01,720
+Welcome to Camday.
 
 2
-00:00:11,720 --> 00:00:15,280
-Each screw has a mass of 2.35 grams.
+00:00:01,770 --> 00:00:02,640
+Stage 7 Maths.
 
 3
-00:00:15,330 --> 00:00:18,370
-What is the mass of all the screws in one box?
+00:00:02,690 --> 00:00:06,090
+Lesson 3.1: Multiplying and dividing by powers of 10.
 
 4
-00:00:18,420 --> 00:00:21,910
-Pause the video and work it out.
+00:00:06,140 --> 00:00:13,600
+In this lesson, you will learn to multiply and divide integers and decimals by 10, 100 and 1000, using place value.
 
 5
-00:00:21,960 --> 00:00:24,110
-We need 2.35 times 1000.
+00:00:13,650 --> 00:00:23,510
+We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.
 
 6
-00:00:24,160 --> 00:00:27,690
-Watch what happens to the digits.
+00:00:23,560 --> 00:00:26,550
+A factory packs 1000 screws in every box.
 
 7
-00:00:27,740 --> 00:00:32,350
-Multiplying by 1000 moves every digit 3 places to the left.
+00:00:26,600 --> 00:00:29,780
+Each screw has a mass of 2.35 grams.
 
 8
-00:00:32,400 --> 00:00:36,290
-The 2 moves from the ones to the thousands.
+00:00:29,830 --> 00:00:32,370
+What is the mass of all the screws in one box?
 
 9
-00:00:36,340 --> 00:00:38,440
-The answer is 2,350 grams.
+00:00:32,420 --> 00:00:35,580
+Pause the video and work it out.
 
 10
-00:00:38,490 --> 00:00:42,300
-That is more than 2 kilograms of screws.
+00:00:35,630 --> 00:00:37,480
+We need 2.35 times 1000.
 
 11
-00:00:42,350 --> 00:00:44,140
-Remember place value.
+00:00:37,530 --> 00:00:40,660
+Watch what happens to the digits.
 
 12
-00:00:44,190 --> 00:00:47,400
-In 4.07, the 4 is worth 4 ones.
+00:00:40,710 --> 00:00:44,530
+Multiplying by 1000 moves every digit 3 places to the left.
 
 13
-00:00:47,450 --> 00:00:52,370
-The 0 is worth 0 tenths, and the 7 is worth 7 hundredths.
+00:00:44,580 --> 00:00:47,900
+The 2 moves from the ones to the thousands.
 
 14
-00:00:52,420 --> 00:00:59,330
-10, 100, 1000 and 10,000 are called powers of 10.
+00:00:47,950 --> 00:00:49,770
+The answer is 2,350 grams.
 
 15
-00:00:59,380 --> 00:01:02,220
-We can write them with an index.
+00:00:49,820 --> 00:00:53,190
+That is more than 2 kilograms of screws.
 
 16
-00:01:02,270 --> 00:01:07,010
-100 is 10 times 10, so it is 10 to the power 2.
+00:00:53,240 --> 00:00:54,760
+Remember place value.
 
 17
-00:01:07,060 --> 00:01:13,650
-1000 is 10 to the power 3, and 10,000 is 10 to the power 4.
+00:00:54,810 --> 00:00:57,630
+In 4.07, the 4 is worth 4 ones.
 
 18
-00:01:13,700 --> 00:01:14,920
-Notice the pattern.
+00:00:57,680 --> 00:01:02,030
+The 0 is worth 0 tenths, and the 7 is worth 7 hundredths.
 
 19
-00:01:14,970 --> 00:01:18,480
-The index is the same as the number of zeros.
+00:01:02,080 --> 00:01:08,120
+10, 100, 1000 and 10,000 are called powers of 10.
 
 20
-00:01:18,530 --> 00:01:23,330
-When you multiply by 10, every digit moves one place to the left.
+00:01:08,170 --> 00:01:10,620
+We can write them with an index.
 
 21
-00:01:23,380 --> 00:01:26,420
-It becomes worth 10 times as much.
+00:01:10,670 --> 00:01:14,840
+100 is 10 times 10, so it is 10 to the power 2.
 
 22
-00:01:26,470 --> 00:01:31,850
-Multiply by 100, and the digits move 2 places to the left.
+00:01:14,890 --> 00:01:21,210
+1000 is 10 to the power 3, and 10,000 is 10 to the power 4.
 
 23
-00:01:31,900 --> 00:01:33,990
-2.35 becomes 235.
+00:01:21,260 --> 00:01:22,350
+Notice the pattern.
 
 24
-00:01:34,040 --> 00:01:39,130
-Dividing by 10 moves every digit one place to the right.
+00:01:22,400 --> 00:01:25,580
+The index is the same as the number of zeros.
 
 25
-00:01:39,180 --> 00:01:41,430
-2.35 becomes 0.235.
+00:01:25,630 --> 00:01:29,800
+When you multiply by 10, every digit moves one place to the left.
 
 26
-00:01:41,480 --> 00:01:43,530
-The decimal point never moves.
+00:01:29,850 --> 00:01:32,560
+It becomes worth 10 times as much.
 
 27
-00:01:43,580 --> 00:01:45,550
-Only the digits move.
+00:01:32,610 --> 00:01:37,290
+Multiply by 100, and the digits move 2 places to the left.
 
 28
-00:01:45,600 --> 00:01:46,360
-Your turn.
+00:01:37,340 --> 00:01:39,230
+2.35 becomes 235.
 
 29
-00:01:46,410 --> 00:01:49,350
-Work out 7.1 times 10 to the power 3.
+00:01:39,280 --> 00:01:43,640
+Dividing by 10 moves every digit one place to the right.
 
 30
-00:01:49,400 --> 00:01:52,920
-Pause the video and try it.
+00:01:43,690 --> 00:01:45,680
+2.35 becomes 0.235.
 
 31
-00:01:52,970 --> 00:01:58,700
-10 to the power 3 is 1000, so the digits move 3 places to the left.
+00:01:45,730 --> 00:01:47,530
+The decimal point never moves.
 
 32
-00:01:58,750 --> 00:02:01,120
-We fill the gaps with zeros.
+00:01:47,580 --> 00:01:49,380
+Only the digits move.
 
 33
-00:02:01,170 --> 00:02:03,390
-The answer is 7,100.
-
-34
-00:02:03,440 --> 00:02:04,850
-Here is the method.
-
-35
-00:02:04,900 --> 00:02:08,160
-Step 1: count the zeros, or read the index.
-
-36
-00:02:08,210 --> 00:02:11,250
-10 to the power 3 means 3 places.
-
-37
-00:02:11,300 --> 00:02:14,210
-Step 2: to multiply, move the digits left.
-
-38
-00:02:14,260 --> 00:02:17,100
-To divide, move the digits right.
-
-39
-00:02:17,150 --> 00:02:20,160
-Step 3: fill any gaps with zeros.
-
-40
-00:02:20,210 --> 00:02:21,160
-Step 4: check.
-
-41
-00:02:21,210 --> 00:02:23,750
-Multiplying makes the number bigger.
-
-42
-00:02:23,800 --> 00:02:26,170
-Dividing makes it smaller.
-
-43
-00:02:26,220 --> 00:02:29,830
-Work out 56 divided by 1000.
-
-44
-00:02:29,880 --> 00:02:35,460
-1000 has 3 zeros, so the digits move 3 places to the right.
-
-45
-00:02:35,510 --> 00:02:40,650
-56 becomes 5.6, then 0.56, then 0.056.
-
-46
-00:02:40,700 --> 00:02:43,480
-A zero fills the empty tenths place.
-
-47
-00:02:43,530 --> 00:02:45,610
-The answer is 0.056.
-
-48
-00:02:45,660 --> 00:02:46,410
+00:01:49,430 --> 00:01:50,070
 Your turn.
 
+34
+00:01:50,120 --> 00:01:52,650
+Work out 7.1 times 10 to the power 3.
+
+35
+00:01:52,700 --> 00:01:55,930
+Pause the video and try it.
+
+36
+00:01:55,980 --> 00:02:00,970
+10 to the power 3 is 1000, so the digits move 3 places to the left.
+
+37
+00:02:01,020 --> 00:02:03,070
+We fill the gaps with zeros.
+
+38
+00:02:03,120 --> 00:02:05,130
+The answer is 7,100.
+
+39
+00:02:05,180 --> 00:02:06,390
+Here is the method.
+
+40
+00:02:06,440 --> 00:02:09,260
+Step 1: count the zeros, or read the index.
+
+41
+00:02:09,310 --> 00:02:12,010
+10 to the power 3 means 3 places.
+
+42
+00:02:12,060 --> 00:02:14,560
+Step 2: to multiply, move the digits left.
+
+43
+00:02:14,610 --> 00:02:17,110
+To divide, move the digits right.
+
+44
+00:02:17,160 --> 00:02:19,860
+Step 3: fill any gaps with zeros.
+
+45
+00:02:19,910 --> 00:02:20,760
+Step 4: check.
+
+46
+00:02:20,810 --> 00:02:23,070
+Multiplying makes the number bigger.
+
+47
+00:02:23,120 --> 00:02:25,290
+Dividing makes it smaller.
+
+48
+00:02:25,340 --> 00:02:28,540
+Work out 56 divided by 1000.
+
 49
-00:02:46,460 --> 00:02:49,720
-Work out 85 divided by 10 to the power 4.
+00:02:28,590 --> 00:02:33,530
+1000 has 3 zeros, so the digits move 3 places to the right.
 
 50
-00:02:49,770 --> 00:02:52,900
-Pause and work it out.
+00:02:33,580 --> 00:02:38,170
+56 becomes 5.6, then 0.56, then 0.056.
 
 51
-00:02:52,950 --> 00:02:55,840
-10 to the power 4 is 10,000.
+00:02:38,220 --> 00:02:40,660
+A zero fills the empty tenths place.
 
 52
-00:02:55,890 --> 00:02:59,830
-Move the digits 4 places to the right.
+00:02:40,710 --> 00:02:42,590
+The answer is 0.056.
 
 53
-00:02:59,880 --> 00:03:02,270
-85 becomes 0.0085.
+00:02:42,640 --> 00:02:43,290
+Your turn.
 
 54
-00:03:02,320 --> 00:03:03,490
-Fill the gap.
+00:02:43,340 --> 00:02:46,170
+Work out 85 divided by 10 to the power 4.
 
 55
-00:03:03,540 --> 00:03:06,960
-9.2 times something equals 920.
+00:02:46,220 --> 00:02:49,120
+Pause and work it out.
 
 56
-00:03:07,010 --> 00:03:10,200
-The 9 has moved from the ones to the hundreds.
+00:02:49,170 --> 00:02:51,680
+10 to the power 4 is 10,000.
 
 57
-00:03:10,250 --> 00:03:12,790
-That is 2 places to the left.
+00:02:51,730 --> 00:02:55,150
+Move the digits 4 places to the right.
 
 58
-00:03:12,840 --> 00:03:17,700
-2 places means 10 to the power 2, which is 100.
+00:02:55,200 --> 00:02:57,350
+85 becomes 0.0085.
 
 59
-00:03:17,750 --> 00:03:20,950
-A sheet of paper is 0.09 millimetres thick.
+00:02:57,400 --> 00:02:58,390
+Fill the gap.
 
 60
-00:03:21,000 --> 00:03:25,360
-How thick is a pile of 1000 sheets, in centimetres?
+00:02:58,440 --> 00:03:01,430
+9.2 times something equals 920.
 
 61
-00:03:25,410 --> 00:03:29,910
-0.09 times 1000: move the digits 3 places left.
+00:03:01,480 --> 00:03:04,290
+The 9 has moved from the ones to the hundreds.
 
 62
-00:03:29,960 --> 00:03:32,690
-That is 90 millimetres.
+00:03:04,340 --> 00:03:06,640
+That is 2 places to the left.
 
 63
-00:03:32,740 --> 00:03:35,960
-There are 10 millimetres in a centimetre.
+00:03:06,690 --> 00:03:11,000
+2 places means 10 to the power 2, which is 100.
 
 64
-00:03:36,010 --> 00:03:37,720
-90 divided by 10 is 9.
+00:03:11,050 --> 00:03:14,090
+A sheet of paper is 0.09 millimetres thick.
 
 65
-00:03:37,770 --> 00:03:40,820
-The pile is 9 centimetres thick.
+00:03:14,140 --> 00:03:18,300
+How thick is a pile of 1000 sheets, in centimetres?
 
 66
-00:03:40,870 --> 00:03:43,110
-Noor works out 6.8 times 10.
+00:03:18,350 --> 00:03:22,180
+0.09 times 1000: move the digits 3 places left.
 
 67
-00:03:43,160 --> 00:03:45,950
-Which line goes wrong first?
+00:03:22,230 --> 00:03:24,630
+That is 90 millimetres.
 
 68
-00:03:46,000 --> 00:03:47,200
-Line 1 is wrong.
+00:03:24,680 --> 00:03:27,580
+There are 10 millimetres in a centimetre.
 
 69
-00:03:47,250 --> 00:03:50,560
-Adding a zero only works for whole numbers.
+00:03:27,630 --> 00:03:29,160
+90 divided by 10 is 9.
 
 70
-00:03:50,610 --> 00:03:54,860
-6.80 is the same as 6.8, so nothing has changed.
+00:03:29,210 --> 00:03:32,020
+The pile is 9 centimetres thick.
 
 71
-00:03:54,910 --> 00:03:58,550
-The digits must move one place to the left.
+00:03:32,070 --> 00:03:34,010
+Noor works out 6.8 times 10.
 
 72
-00:03:58,600 --> 00:04:00,730
-6.8 times 10 is 68.
+00:03:34,060 --> 00:03:36,560
+Which line goes wrong first?
 
 73
-00:04:00,780 --> 00:04:05,050
-Powers of 10 are built into the metric system.
+00:03:36,610 --> 00:03:37,620
+Line 1 is wrong.
 
 74
-00:04:05,100 --> 00:04:06,550
-Kilo means 1000.
+00:03:37,670 --> 00:03:40,480
+Adding a zero only works for whole numbers.
 
 75
-00:04:06,600 --> 00:04:12,740
-So 1 kilometre is 1000 metres, and 1 kilogram is 1000 grams.
+00:03:40,530 --> 00:03:44,210
+6.80 is the same as 6.8, so nothing has changed.
 
 76
-00:04:12,790 --> 00:04:18,880
-A 5 kilometre run is 5 times 1000, which is 5000 metres.
+00:03:44,260 --> 00:03:47,370
+The digits must move one place to the left.
 
 77
-00:04:18,930 --> 00:04:21,590
-Milli means divide by 1000.
+00:03:47,420 --> 00:03:49,310
+6.8 times 10 is 68.
 
 78
-00:04:21,640 --> 00:04:29,890
-A 250 millilitre glass of juice is 250 divided by 1000, which is 0.25 litres.
+00:03:49,360 --> 00:03:53,030
+Powers of 10 are built into the metric system.
 
 79
-00:04:29,940 --> 00:04:31,200
-One last question.
+00:03:53,080 --> 00:03:54,320
+Kilo means 1000.
 
 80
-00:04:31,250 --> 00:04:33,680
-Which calculation is equal to 0.6?
+00:03:54,370 --> 00:03:59,730
+So 1 kilometre is 1000 metres, and 1 kilogram is 1000 grams.
 
 81
-00:04:33,730 --> 00:04:37,050
-Pause the video and choose.
+00:03:59,780 --> 00:04:05,230
+A 5 kilometre run is 5 times 1000, which is 5000 metres.
 
 82
-00:04:37,100 --> 00:04:38,800
-60 divided by 100.
+00:04:05,280 --> 00:04:07,530
+Milli means divide by 1000.
 
 83
-00:04:38,850 --> 00:04:42,500
-The digits move 2 places to the right.
+00:04:07,580 --> 00:04:14,670
+A 250 millilitre glass of juice is 250 divided by 1000, which is 0.25 litres.
 
 84
-00:04:42,550 --> 00:04:45,970
-60 becomes 0.60, which is 0.6.
+00:04:14,720 --> 00:04:15,830
+One last question.
 
 85
-00:04:46,020 --> 00:04:51,560
-To remember: the index of a power of 10 tells you the number of zeros.
+00:04:15,880 --> 00:04:18,040
+Which calculation is equal to 0.6?
 
 86
-00:04:51,610 --> 00:04:53,640
-To multiply, digits move left.
+00:04:18,090 --> 00:04:21,190
+Pause the video and choose.
 
 87
-00:04:53,690 --> 00:04:56,200
-To divide, digits move right.
+00:04:21,240 --> 00:04:22,700
+60 divided by 100.
 
 88
-00:04:56,250 --> 00:04:57,670
-Fill gaps with zeros.
+00:04:22,750 --> 00:04:25,890
+The digits move 2 places to the right.
 
 89
-00:04:57,720 --> 00:05:00,450
-The decimal point does not move.
+00:04:25,940 --> 00:04:28,960
+60 becomes 0.60, which is 0.6.
 
 90
-00:05:00,500 --> 00:05:05,550
-And check: multiplying makes it bigger, dividing makes it smaller.
+00:04:29,010 --> 00:04:33,950
+To remember: the index of a power of 10 tells you the number of zeros.
 
 91
-00:05:05,600 --> 00:05:10,670
+00:04:34,000 --> 00:04:35,770
+To multiply, digits move left.
+
+92
+00:04:35,820 --> 00:04:38,090
+To divide, digits move right.
+
+93
+00:04:38,140 --> 00:04:39,360
+Fill gaps with zeros.
+
+94
+00:04:39,410 --> 00:04:41,850
+The decimal point does not move.
+
+95
+00:04:41,900 --> 00:04:46,320
+And check: multiplying makes it bigger, dividing makes it smaller.
+
+96
+00:04:46,370 --> 00:04:52,310
 Great work! Now practise lesson 3.1 on Camday.
