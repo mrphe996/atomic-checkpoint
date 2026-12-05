@@ -1,0 +1,103 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 9 Science.
+
+3
+00:00:02,680 --> 00:00:05,020
+Lesson 11.2: Sound waves and waveforms.
+
+4
+00:00:05,070 --> 00:00:12,110
+In this lesson, you will learn to identify crest, trough, amplitude and wavelength on a waveform and draw waveforms.
+
+5
+00:00:12,160 --> 00:00:22,480
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,530 --> 00:00:25,320
+An oscilloscope displays sound as a waveform.
+
+7
+00:00:25,370 --> 00:00:28,720
+The highest point is the crest, the lowest the trough.
+
+8
+00:00:28,770 --> 00:00:32,820
+The amplitude is the height from the equilibrium line to a crest,
+
+9
+00:00:32,870 --> 00:00:36,380
+and the wavelength is the length of one cycle.
+
+10
+00:00:36,430 --> 00:00:41,160
+To draw a waveform graph, label the axes and choose even scales.
+
+11
+00:00:41,210 --> 00:00:46,150
+Mark the amplitude above and below the equilibrium line, mark one cycle's time,
+
+12
+00:00:46,200 --> 00:00:50,360
+then draw a smooth curve through the crests and troughs.
+
+13
+00:00:50,410 --> 00:00:54,650
+The bigger the amplitude, the more energy a sound carries,
+
+14
+00:00:54,700 --> 00:00:56,250
+and the louder it sounds.
+
+15
+00:00:56,300 --> 00:00:58,920
+Loudness is measured on the decibel scale,
+
+16
+00:00:58,970 --> 00:01:01,530
+from rustling leaves to a jet taking off.
+
+17
+00:01:01,580 --> 00:01:05,310
+Too much noise can cause stress and hearing loss.
+
+18
+00:01:05,360 --> 00:01:10,030
+Frequency is the number of waves per second, measured in hertz.
+
+19
+00:01:10,080 --> 00:01:14,910
+Higher frequency means higher pitch: a violin sounds high, a bass guitar low.
+
+20
+00:01:14,960 --> 00:01:18,550
+Humans hear from about 20 to 20 thousand hertz.
+
+21
+00:01:18,600 --> 00:01:25,580
+US health agencies publish typical sound levels for everyday noises, measured in decibels.
+
+22
+00:01:25,630 --> 00:01:30,370
+A whisper is about 30 decibels and normal conversation about 60.
+
+23
+00:01:30,420 --> 00:01:33,860
+A lawnmower reaches about 90, a loud concert about 105,
+
+24
+00:01:33,910 --> 00:01:38,380
+an emergency siren about 120, and a jet taking off about 140.
+
+25
+00:01:38,430 --> 00:01:42,360
+Pause and decide: which of these could damage your
+
+26
+00:01:42,410 --> 00:01:45,443
+hearing if you listened for a long time?
