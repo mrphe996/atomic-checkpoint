@@ -1,0 +1,243 @@
+1
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
+
+2
+00:00:01,710 --> 00:00:02,640
+Stage 8 Science.
+
+3
+00:00:02,690 --> 00:00:04,670
+Lesson 13.1: Climate and weather.
+
+4
+00:00:04,720 --> 00:00:11,860
+In this lesson, you will learn to distinguish weather from climate and describe how weather is measured and forecast.
+
+5
+00:00:11,910 --> 00:00:22,260
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,310 --> 00:00:26,120
+Welcome to Unit 13: Weather and Climate.
+
+7
+00:00:26,170 --> 00:00:30,970
+Twenty thousand years ago, ice covered about a quarter of the Earth.
+
+8
+00:00:31,020 --> 00:00:36,010
+Ice cores drilled from ancient ice show that Earth has warmed and cooled naturally.
+
+9
+00:00:36,060 --> 00:00:38,190
+But today it's warming very quickly,
+
+10
+00:00:38,240 --> 00:00:41,830
+and the evidence shows that humans are the cause.
+
+11
+00:00:41,880 --> 00:00:46,560
+Weather is the temporary state of the atmosphere in a specific area.
+
+12
+00:00:46,610 --> 00:00:51,980
+It includes temperature, wind, cloud cover, and precipitation: rain, snow, sleet or hail.
+
+13
+00:00:52,030 --> 00:00:54,450
+It can change from day to day.
+
+14
+00:00:54,500 --> 00:01:01,300
+Meteorologists forecast the weather using data from satellites, weather stations, balloons and buoys.
+
+15
+00:01:01,350 --> 00:01:05,840
+Their tools include a thermometer, a rain gauge, a hygrometer for humidity,
+
+16
+00:01:05,890 --> 00:01:09,230
+a wind vane and an anemometer for wind speed.
+
+17
+00:01:09,280 --> 00:01:12,880
+A very hot day in the cold season is just weather.
+
+18
+00:01:12,930 --> 00:01:16,900
+Climate is the usual weather pattern of a region over a long time,
+
+19
+00:01:16,950 --> 00:01:21,030
+based on averages of readings taken over several decades.
+
+20
+00:01:21,080 --> 00:01:25,760
+Earth is divided into climate zones, areas with a similar climate.
+
+21
+00:01:25,810 --> 00:01:30,180
+They're arranged in bands depending on how far they are from the equator:
+
+22
+00:01:30,230 --> 00:01:35,860
+equatorial, sub-equatorial, tropical, sub-tropical, temperate, sub-polar and polar.
+
+23
+00:01:35,910 --> 00:01:39,930
+Equatorial regions are warm all year with lots of rain.
+
+24
+00:01:39,980 --> 00:01:42,120
+Tropical regions are clear and warm.
+
+25
+00:01:42,170 --> 00:01:46,680
+Temperate regions have four seasons, with rain all year and snow in winter.
+
+26
+00:01:46,730 --> 00:01:50,680
+Polar regions are freezing, and their snow never melts.
+
+27
+00:01:50,730 --> 00:01:55,040
+A climate graph shows the average temperature for each month,
+
+28
+00:01:55,090 --> 00:01:58,720
+worked out from readings taken over thirty years.
+
+29
+00:01:58,770 --> 00:02:03,130
+In this temperate city, January averages 4 degrees Celsius,
+
+30
+00:02:03,180 --> 00:02:05,710
+and July and August average 19.
+
+31
+00:02:05,760 --> 00:02:10,930
+The line rises through spring, peaks in summer and falls through autumn:
+
+32
+00:02:10,980 --> 00:02:12,780
+four clear seasons.
+
+33
+00:02:12,830 --> 00:02:17,170
+Pause and decide: if one day in January reached 15 degrees,
+
+34
+00:02:17,220 --> 00:02:20,500
+would that change the climate of this city?
+
+35
+00:02:20,550 --> 00:02:25,250
+Two identical torches shine on squared paper from the same distance.
+
+36
+00:02:25,300 --> 00:02:28,800
+One points straight down; the other is tilted at an angle.
+
+37
+00:02:28,850 --> 00:02:31,670
+Predict: which patch of light will be brighter?
+
+38
+00:02:31,720 --> 00:02:33,360
+Pause and decide.
+
+39
+00:02:33,410 --> 00:02:37,120
+Watch. Both torches are switched on.
+
+40
+00:02:37,170 --> 00:02:41,050
+The straight-down torch makes a small, bright patch.
+
+41
+00:02:41,100 --> 00:02:46,180
+The tilted torch spreads the same light over a much larger, dimmer patch.
+
+42
+00:02:46,230 --> 00:02:48,200
+Explain what you saw.
+
+43
+00:02:48,250 --> 00:02:52,640
+The same energy is spread over a bigger area when it arrives at an angle,
+
+44
+00:02:52,690 --> 00:02:54,160
+so each square gets less.
+
+45
+00:02:54,210 --> 00:02:57,810
+Near the equator the Sun's rays arrive almost straight down,
+
+46
+00:02:57,860 --> 00:02:59,270
+so places there are hot.
+
+47
+00:02:59,320 --> 00:03:01,830
+Near the poles they arrive at a low angle,
+
+48
+00:03:01,880 --> 00:03:04,440
+so the energy is spread out and it is cold.
+
+49
+00:03:04,490 --> 00:03:07,460
+Pause and explain it in your own words.
+
+50
+00:03:07,510 --> 00:03:09,150
+Earth is a sphere,
+
+51
+00:03:09,200 --> 00:03:13,720
+so near the equator the Sun's rays hit almost head-on and are concentrated.
+
+52
+00:03:13,770 --> 00:03:17,970
+Further from the equator, the same rays are spread over a larger area,
+
+53
+00:03:18,020 --> 00:03:19,680
+so the ground heats up less.
+
+54
+00:03:19,730 --> 00:03:23,560
+The further from the equator, the cooler the climate.
+
+55
+00:03:23,610 --> 00:03:26,920
+Four main factors affect climate: latitude,
+
+56
+00:03:26,970 --> 00:03:30,700
+how far a place is from the equator; altitude, how high it is;
+
+57
+00:03:30,750 --> 00:03:34,000
+relief, how flat or mountainous it is; and water mass,
+
+58
+00:03:34,050 --> 00:03:37,090
+whether it's near a large body of water.
+
+59
+00:03:37,140 --> 00:03:42,860
+Death Valley in the USA holds the record for the hottest temperature ever measured:
+
+60
+00:03:42,910 --> 00:03:45,650
+56.7 degrees Celsius. It lies below sea level,
+
+61
+00:03:45,700 --> 00:03:50,456
+surrounded by mountains that trap the hot air rising from the valley.
