@@ -6992,1612 +6992,1972 @@
    "burned": true
   },
   "4.2": {
-   "src": "media/mv/s7/4-2.mp4",
+   "src": "media/mv/s7/4-2.mp4?v=10316652",
    "poster": "media/mv/s7/4-2_poster.jpg",
    "srt": "media/mv/s7/4-2.srt",
-   "dur": 296.08,
+   "dur": 275.76,
    "captions": [
     [
-     7.3,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.54,
+     "Lesson 4.2: Adding and subtracting decimals."
+    ],
+    [
+     5.22,
+     "In this lesson, you will learn to add and subtract decimals, lining up the decimal points."
+    ],
+    [
+     10.68,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     20.0,
      "Lena buys a book for 7 dollars 85, and a pen for 2 dollars 40."
     ],
     [
-     12.41,
+     24.45,
      "She pays with a 20 dollar note."
     ],
     [
-     15.51,
+     27.22,
      "How much change should she get?"
     ],
     [
-     17.64,
+     29.1,
      "Pause the video and work it out."
     ],
     [
-     21.23,
+     32.43,
      "First add the prices."
     ],
     [
-     23.44,
+     34.49,
      "7.85 plus 2.40 is 10.25."
     ],
     [
-     26.51,
+     37.38,
      "Then take that away from 20."
     ],
     [
-     29.32,
+     39.86,
      "20 minus 10.25 is 9.75."
     ],
     [
-     31.63,
+     41.89,
      "Lena gets 9 dollars 75 change."
     ],
     [
-     35.2,
+     45.1,
      "Remember column addition."
     ],
     [
-     37.23,
+     46.87,
      "Line up ones under ones, and tens under tens."
     ],
     [
-     40.89,
+     50.06,
      "476 plus 58."
     ],
     [
-     42.41,
+     51.46,
      "Carry when a column adds up to 10 or more."
     ],
     [
-     45.83,
+     54.51,
      "The answer is 534."
     ],
     [
-     47.85,
+     56.37,
      "With decimals, the rule is: line up the decimal points."
     ],
     [
-     51.53,
+     59.6,
      "Then every digit sits under a digit with the same place value."
     ],
     [
-     56.22,
+     63.8,
      "7.85 plus 2.4."
     ],
     [
-     57.75,
+     65.02,
      "Write 2.4 as 2.40, so there are no gaps."
     ],
     [
-     62.66,
+     69.07,
      "Add from the right."
     ],
     [
-     64.45,
+     70.62,
      "5 plus 0 is 5."
     ],
     [
-     65.77,
+     71.76,
      "8 plus 4 is 12: write 2, carry 1."
     ],
     [
-     68.89,
+     74.46,
      "7 plus 2 plus 1 is 10."
     ],
     [
-     71.51,
+     76.81,
      "The decimal point in the answer goes straight under the other points."
     ],
     [
-     76.87,
+     81.4,
      "The total is 10.25."
     ],
     [
-     78.89,
+     83.21,
      "Your turn."
     ],
     [
-     79.72,
+     83.94,
      "Work out 0.9 plus 0.35."
     ],
     [
-     81.62,
+     85.61,
      "Pause the video and try it."
     ],
     [
-     85.25,
+     88.97,
      "Write 0.9 as 0.90."
     ],
     [
-     87.17,
+     90.5,
      "90 hundredths plus 35 hundredths is 125 hundredths."
     ],
     [
-     92.61,
+     94.85,
      "The answer is 1.25."
     ],
     [
-     95.18,
+     97.02,
      "Subtracting works the same way."
     ],
     [
-     98.66,
+     99.91,
      "20 minus 10.25."
     ],
     [
-     100.34,
+     101.31,
      "Write 20 as 20.00."
     ],
     [
-     102.91,
+     103.53,
      "Subtract column by column from the right, exchanging when you need to."
     ],
     [
-     108.21,
+     108.15,
      "The answer is 9.75."
     ],
     [
-     110.19,
+     109.96,
      "Check by adding back."
     ],
     [
-     112.53,
+     111.97,
      "9.75 plus 10.25 is 20."
     ],
     [
-     115.52,
+     114.63,
      "With negative numbers, use the integer rules."
     ],
     [
-     119.42,
+     117.99,
      "4.2 minus negative 1.3 is 4.2 plus 1.3, which is 5.5."
     ],
     [
-     124.55,
+     122.51,
      "Here is the method."
     ],
     [
-     125.94,
+     123.71,
      "Step 1: estimate first, by rounding."
     ],
     [
-     129.13,
+     126.54,
      "Step 2: write the numbers with the decimal points lined up, and fill the gaps with zeros."
     ],
     [
-     135.86,
+     132.41,
      "Step 3: add or subtract column by column, from the right."
     ],
     [
-     140.45,
+     136.44,
      "Step 4: put the decimal point in the answer, under the others."
     ],
     [
-     144.83,
+     140.24,
      "Then compare with your estimate."
     ],
     [
-     147.63,
+     142.75,
      "Work out 4.7 plus 0.36 plus 12.05."
     ],
     [
-     151.09,
+     145.79,
      "First estimate: 5 plus 0 plus 12 is about 17."
     ],
     [
-     156.22,
+     150.36,
      "Line up the points."
     ],
     [
-     158.15,
+     152.22,
      "Hundredths: 0 plus 6 plus 5 is 11."
     ],
     [
-     161.4,
+     155.01,
      "Write 1, carry 1."
     ],
     [
-     163.02,
+     156.4,
      "Tenths: 7 plus 3 plus 0 plus 1 is 11."
     ],
     [
-     166.55,
+     159.44,
      "Write 1, carry 1."
     ],
     [
-     168.18,
+     160.84,
      "The answer is 17.11."
     ],
     [
-     170.64,
+     163.03,
      "Work out 8 minus 2.374."
     ],
     [
-     172.83,
+     164.88,
      "Write 8 with 3 decimal places."
     ],
     [
-     176.23,
+     167.85,
      "Exchange: 8 ones become 7 ones, 9 tenths, 9 hundredths and 10 thousandths."
     ],
     [
-     182.71,
+     173.79,
      "Now subtract."
     ],
     [
-     183.93,
+     174.84,
      "The answer is 5.626."
     ],
     [
-     186.35,
+     177.02,
      "Your turn."
     ],
     [
-     187.15,
+     177.72,
      "Work out 2.5 minus negative 0.7."
     ],
     [
-     189.73,
+     179.98,
      "Pause and work it out."
     ],
     [
-     192.91,
+     182.93,
      "Subtracting a negative is the same as adding."
     ],
     [
-     196.76,
+     186.31,
      "2.5 plus 0.7 is 3.2."
     ],
     [
-     199.03,
+     188.36,
      "A recipe needs 0.75 kilograms of flour."
     ],
     [
-     202.03,
+     190.99,
      "Ama has 2.1 kilograms."
     ],
     [
-     203.73,
+     192.47,
      "She makes the recipe twice."
     ],
     [
-     205.81,
+     194.3,
      "How much flour is left?"
     ],
     [
-     208.13,
+     196.4,
      "She uses 0.75 plus 0.75, which is 1.5 kilograms."
     ],
     [
-     213.45,
+     201.07,
      "2.10 minus 1.50 is 0.6."
     ],
     [
-     215.64,
+     203.16,
      "She has 0.6 kilograms left."
     ],
     [
-     218.76,
+     206.17,
      "Raj works out 3.6 plus 1.25 like this."
     ],
     [
-     221.68,
+     208.78,
      "He lined up the digits on the right."
     ],
     [
-     224.45,
+     211.25,
      "What went wrong?"
     ],
     [
-     226.23,
+     212.9,
      "The 6 tenths were added to 5 hundredths."
     ],
     [
-     229.13,
+     215.4,
      "The decimal points are not in a line."
     ],
     [
-     232.38,
+     218.26,
      "Line up the points and fill in a zero."
     ],
     [
-     236.14,
+     221.39,
      "3.60 plus 1.25 is 4.85."
     ],
     [
-     238.97,
+     223.84,
      "Doctors add and subtract decimals every day."
     ],
     [
-     242.29,
+     226.66,
      "Normal body temperature is about 37 degrees Celsius."
     ],
     [
-     246.77,
+     230.55,
      "Suppose a thermometer reads 38.6 degrees."
     ],
     [
-     249.99,
+     233.37,
      "How far above normal is that?"
     ],
     [
-     252.82,
+     235.91,
      "38.6 minus 37.0 is 1.6."
     ],
     [
-     254.8,
+     237.75,
      "The temperature is 1.6 degrees above normal."
     ],
     [
-     258.58,
+     241.29,
      "That is a fever."
     ],
     [
-     260.51,
+     243.12,
      "One last question."
     ],
     [
-     261.99,
+     244.42,
      "What is 10 minus 0.01?"
     ],
     [
-     263.81,
+     246.02,
      "Pause the video and answer."
     ],
     [
-     267.44,
+     249.37,
      "Write 10 as 10.00."
     ],
     [
-     269.42,
+     250.92,
      "Take away 1 hundredth."
     ],
     [
-     271.84,
+     252.81,
      "The answer is 9.99."
     ],
     [
-     274.48,
+     254.99,
      "To remember: line up the decimal points, and fill gaps with zeros."
     ],
     [
-     279.5,
+     259.48,
      "Add or subtract as you do with whole numbers."
     ],
     [
-     283.1,
+     262.65,
      "Use the integer rules for negative decimals."
     ],
     [
-     286.64,
+     265.95,
      "Estimate first, and check with the inverse operation."
     ],
     [
-     290.88,
+     269.73,
      "Great work! Now practise lesson 4.2 on Camday."
     ]
    ],
    "times": {
-    "4.2-k1": 20.18,
-    "4.2-k2": 84.2,
-    "4.2-k3": 191.86,
-    "4.2-k4": 266.39
+    "4.2-k1": 31.38,
+    "4.2-k2": 87.92,
+    "4.2-k3": 181.88,
+    "4.2-k4": 248.32
    },
-   "up": true
+   "chapters": [
+    [
+     19.75,
+     "Shopping receipt"
+    ],
+    [
+     32.18,
+     "Add, then subtract"
+    ],
+    [
+     44.85,
+     "Column addition"
+    ],
+    [
+     56.12,
+     "Line up the decimal points"
+    ],
+    [
+     88.72,
+     "Check: 0.9 + 0.35"
+    ],
+    [
+     96.77,
+     "Subtracting"
+    ],
+    [
+     122.26,
+     "How do I add or subtract decimals?"
+    ],
+    [
+     142.5,
+     "Adding three decimals"
+    ],
+    [
+     162.78,
+     "Subtracting with zeros"
+    ],
+    [
+     182.68,
+     "Check: 2.5 − (−0.7)"
+    ],
+    [
+     188.11,
+     "Flour for a recipe"
+    ],
+    [
+     205.92,
+     "Spot the mistake"
+    ],
+    [
+     223.59,
+     "Body temperature"
+    ],
+    [
+     242.87,
+     "Quick check"
+    ],
+    [
+     254.75,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "4.2-k1": 19.75,
+    "4.2-k2": 56.12,
+    "4.2-k3": 162.78,
+    "4.2-k4": 223.59
+   },
+   "up": true,
+   "burned": true
   },
   "4.3": {
-   "src": "media/mv/s7/4-3.mp4",
+   "src": "media/mv/s7/4-3.mp4?v=10197031",
    "poster": "media/mv/s7/4-3_poster.jpg",
    "srt": "media/mv/s7/4-3.srt",
-   "dur": 287.52,
+   "dur": 268.16,
    "captions": [
     [
-     6.42,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.56,
+     "Lesson 4.3: Multiplying decimals."
+    ],
+    [
+     4.57,
+     "In this lesson, you will learn to multiply decimals by whole numbers and by decimals."
+    ],
+    [
+     9.77,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     19.13,
      "Petrol costs 1 dollar 36 for each litre."
     ],
     [
-     9.69,
+     21.92,
      "A car's tank takes 42 litres."
     ],
     [
-     12.61,
+     24.49,
      "Estimate the cost of a full tank, by working out 40 times 1.4."
     ],
     [
-     17.27,
+     28.51,
      "Pause the video and try it."
     ],
     [
-     20.69,
+     31.65,
      "4 times 14 is 56, so 40 times 1.4 is also 56."
     ],
     [
-     25.05,
+     35.49,
      "A full tank costs about 56 dollars."
     ],
     [
-     28.99,
+     39.03,
      "Now let's find the exact cost: 1.36 times 42."
     ],
     [
-     33.53,
+     43.06,
      "First, remember how to multiply whole numbers."
     ],
     [
-     37.53,
+     46.55,
      "136 times 42."
     ],
     [
-     39.21,
+     48.09,
      "136 times 40 is 5,440."
     ],
     [
-     42.2,
+     50.7,
      "136 times 2 is 272."
     ],
     [
-     44.78,
+     52.96,
      "Add them: 5,712."
     ],
     [
-     47.5,
+     55.4,
      "To multiply a decimal, first multiply as if there were no decimal point."
     ],
     [
-     53.76,
+     60.86,
      "136 times 42 is 5,712."
     ],
     [
-     56.22,
+     63.08,
      "Then count the decimal places in the question."
     ],
     [
-     59.85,
+     66.22,
      "1.36 has 2 decimal places."
     ],
     [
-     62.45,
+     68.55,
      "The answer must have 2 decimal places as well."
     ],
     [
-     66.32,
+     71.83,
      "So it is 57.12."
     ],
     [
-     68.13,
+     73.45,
      "A full tank costs 57 dollars 12."
     ],
     [
-     70.57,
+     75.57,
      "That is close to our estimate of 56, so the point is in the right place."
     ],
     [
-     76.62,
+     80.9,
      "Your turn."
     ],
     [
-     77.38,
+     81.58,
      "Work out 2.7 times 3."
     ],
     [
-     78.97,
+     83.01,
      "Pause the video and try it."
     ],
     [
-     82.41,
+     86.24,
      "27 times 3 is 81."
     ],
     [
-     83.89,
+     87.52,
      "The question has 1 decimal place, so the answer is 8.1."
     ],
     [
-     89.24,
+     92.22,
      "The same idea works with two decimals."
     ],
     [
-     91.84,
+     94.32,
      "Count the decimal places in both numbers."
     ],
     [
-     95.2,
+     97.14,
      "0.3 times 0.2."
     ],
     [
-     96.44,
+     98.21,
      "3 times 2 is 6."
     ],
     [
-     97.76,
+     99.35,
      "There is 1 decimal place in each number, so 2 altogether."
     ],
     [
-     102.8,
+     103.71,
      "The answer is 0.06."
     ],
     [
-     105.03,
+     105.71,
      "Notice something."
     ],
     [
-     106.22,
+     106.74,
      "Multiplying by a number less than 1 makes the answer smaller."
     ],
     [
-     111.05,
+     110.98,
      "Here is the method."
     ],
     [
-     112.43,
+     112.15,
      "Step 1: estimate, by rounding."
     ],
     [
-     115.15,
+     114.55,
      "Step 2: multiply the numbers as if there were no decimal points."
     ],
     [
-     120.24,
+     119.1,
      "Step 3: count the total number of decimal places in the question."
     ],
     [
-     125.43,
+     123.72,
      "Step 4: put the point in, so the answer has that many decimal places."
     ],
     [
-     130.27,
+     127.86,
      "Check with your estimate."
     ],
     [
-     132.58,
+     129.91,
      "Work out 23.8 times 6."
     ],
     [
-     134.79,
+     131.85,
      "Estimate first: 24 times 6 is 144."
     ],
     [
-     138.75,
+     135.39,
      "Without the point: 238 times 6."
     ],
     [
-     142.36,
+     138.48,
      "200 times 6 is 1,200."
     ],
     [
-     144.8,
+     140.58,
      "30 times 6 is 180."
     ],
     [
-     146.89,
+     142.37,
      "8 times 6 is 48."
     ],
     [
-     148.75,
+     143.97,
      "Altogether, 1,428."
     ],
     [
-     151.39,
+     146.32,
      "The question has 1 decimal place."
     ],
     [
-     154.13,
+     148.77,
      "So the answer is 142.8."
     ],
     [
-     156.58,
+     151.04,
      "Work out 1.5 times 0.4."
     ],
     [
-     159.41,
+     153.63,
      "15 times 4 is 60."
     ],
     [
-     161.94,
+     156.09,
      "There are 2 decimal places in the question."
     ],
     [
-     165.56,
+     159.15,
      "So the answer is 0.60, which is 0.6."
     ],
     [
-     169.15,
+     162.27,
      "Your turn."
     ],
     [
-     169.95,
+     162.99,
      "Work out 0.9 times 0.9."
     ],
     [
-     171.8,
+     164.64,
      "Pause and work it out."
     ],
     [
-     174.96,
+     167.61,
      "9 times 9 is 81."
     ],
     [
-     176.36,
+     168.8,
      "There are 2 decimal places in the question."
     ],
     [
-     180.11,
+     172.0,
      "The answer is 0.81."
     ],
     [
-     182.32,
+     173.96,
      "Fabric costs 4 dollars 65 for each metre."
     ],
     [
-     185.78,
+     177.0,
      "How much do 3.2 metres cost?"
     ],
     [
-     188.14,
+     179.08,
      "Estimate: 5 times 3 is 15."
     ],
     [
-     190.88,
+     181.56,
      "Without the points: 465 times 32 is 14,880."
     ],
     [
-     196.17,
+     186.42,
      "There are 2 plus 1, so 3 decimal places."
     ],
     [
-     200.1,
+     189.68,
      "That gives 14.880."
     ],
     [
-     201.87,
+     191.15,
      "The fabric costs 14 dollars 88."
     ],
     [
-     205.46,
+     194.24,
      "Zoe works out 0.2 times 0.3."
     ],
     [
-     207.84,
+     196.24,
      "Which line is wrong?"
     ],
     [
-     210.09,
+     198.23,
      "Line 2 is wrong."
     ],
     [
-     211.27,
+     199.25,
      "The question has 2 decimal places altogether, so the answer needs 2 as well."
     ],
     [
-     217.46,
+     204.67,
      "The answer is 0.06."
     ],
     [
-     219.05,
+     206.04,
      "That makes sense: a part of 0.3 must be less than 0.3."
     ],
     [
-     224.1,
+     210.49,
      "Here is a trick for a stormy day."
     ],
     [
-     226.62,
+     212.63,
      "Sound travels about 0.34 kilometres every second."
     ],
     [
-     230.91,
+     216.36,
      "You see lightning, and count 6 seconds until the thunder."
     ],
     [
-     235.59,
+     220.46,
      "0.34 times 6."
     ],
     [
-     236.81,
+     221.51,
      "34 times 6 is 204, and there are 2 decimal places."
     ],
     [
-     241.49,
+     225.54,
      "The storm is about 2.04 kilometres away."
     ],
     [
-     245.79,
+     229.31,
      "One last question."
     ],
     [
-     247.05,
+     230.48,
      "Which of these answers is smaller than 12?"
     ],
     [
-     250.0,
+     233.19,
      "Pause the video and choose."
     ],
     [
-     253.29,
+     236.33,
      "12 times 0.8."
     ],
     [
-     254.48,
+     237.36,
      "Multiplying by a number less than 1 makes the answer smaller."
     ],
     [
-     260.06,
+     242.2,
      "12 times 0.8 is 9.6."
     ],
     [
-     262.44,
+     244.33,
      "To remember: multiply without the points, then count the decimal places in the question."
     ],
     [
-     269.15,
+     250.16,
      "The answer has the same total number of decimal places."
     ],
     [
-     273.42,
+     253.94,
      "Multiplying by a number between 0 and 1 makes the answer smaller."
     ],
     [
-     278.67,
+     258.78,
      "Always estimate, to check where the point goes."
     ],
     [
-     282.26,
+     262.13,
      "Great work! Now practise lesson 4.3 on Camday."
     ]
    ],
    "times": {
-    "4.3-k1": 19.64,
-    "4.3-k2": 81.36,
-    "4.3-k3": 173.91,
-    "4.3-k4": 252.24
+    "4.3-k1": 30.6,
+    "4.3-k2": 85.19,
+    "4.3-k3": 166.56,
+    "4.3-k4": 235.28
    },
-   "up": true
+   "chapters": [
+    [
+     18.88,
+     "Filling the tank"
+    ],
+    [
+     31.4,
+     "About $56"
+    ],
+    [
+     42.81,
+     "Whole-number multiplying"
+    ],
+    [
+     55.16,
+     "Ignore the point, then put it back"
+    ],
+    [
+     85.99,
+     "Check: 2.7 × 3"
+    ],
+    [
+     91.97,
+     "Decimal × decimal"
+    ],
+    [
+     110.73,
+     "How do I multiply decimals?"
+    ],
+    [
+     129.66,
+     "Written method"
+    ],
+    [
+     150.78,
+     "Two decimals"
+    ],
+    [
+     167.36,
+     "Check: 0.9 × 0.9"
+    ],
+    [
+     173.71,
+     "Buying fabric"
+    ],
+    [
+     193.99,
+     "Spot the mistake"
+    ],
+    [
+     210.24,
+     "How far away is the storm?"
+    ],
+    [
+     229.06,
+     "Quick check"
+    ],
+    [
+     244.08,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "4.3-k1": 18.88,
+    "4.3-k2": 55.16,
+    "4.3-k3": 150.78,
+    "4.3-k4": 210.24
+   },
+   "up": true,
+   "burned": true
   },
   "4.4": {
-   "src": "media/mv/s7/4-4.mp4",
+   "src": "media/mv/s7/4-4.mp4?v=10750214",
    "poster": "media/mv/s7/4-4_poster.jpg",
    "srt": "media/mv/s7/4-4.srt",
-   "dur": 312.24,
+   "dur": 289.64,
    "captions": [
     [
-     6.35,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.54,
+     "Lesson 4.4: Dividing decimals."
+    ],
+    [
+     4.36,
+     "In this lesson, you will learn to divide decimals by whole numbers."
+    ],
+    [
+     8.43,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     17.75,
      "Six friends share a pizza bill."
     ],
     [
-     8.73,
+     19.82,
      "The bill is 38 dollars 70, and they split it equally."
     ],
     [
-     13.34,
+     23.9,
      "How much does each friend pay?"
     ],
     [
-     15.39,
+     25.71,
      "Pause the video and work it out."
     ],
     [
-     18.97,
+     29.04,
      "We need 38.70 divided by 6."
     ],
     [
-     21.13,
+     31.02,
      "Estimate first: 36 divided by 6 is 6, so the answer is a bit more than 6."
     ],
     [
-     27.54,
+     36.91,
      "The exact answer is 6.45."
     ],
     [
-     29.57,
+     38.67,
      "Each friend pays 6 dollars 45."
     ],
     [
-     32.01,
+     40.77,
      "Let's see how to work that out."
     ],
     [
-     35.08,
+     43.5,
      "Remember short division."
     ],
     [
-     37.24,
+     45.44,
      "774 divided by 6."
     ],
     [
-     39.32,
+     47.36,
      "7 divided by 6 is 1, remainder 1."
     ],
     [
-     42.32,
+     49.94,
      "Carry the 1 to make 17."
     ],
     [
-     44.96,
+     52.29,
      "17 divided by 6 is 2, remainder 5."
     ],
     [
-     48.28,
+     55.15,
      "Carry the 5 to make 54."
     ],
     [
-     50.53,
+     57.09,
      "54 divided by 6 is 9."
     ],
     [
-     52.58,
+     58.85,
      "The answer is 129."
     ],
     [
-     54.88,
+     60.92,
      "To divide a decimal by a whole number, use short division."
     ],
     [
-     58.79,
+     64.33,
      "Write the decimal point in the answer directly above the point in the question."
     ],
     [
-     64.66,
+     69.54,
      "38.70 divided by 6."
     ],
     [
-     66.47,
+     71.16,
      "3 divided by 6 is 0, so look at 38."
     ],
     [
-     69.81,
+     74.16,
      "38 divided by 6 is 6, remainder 2."
     ],
     [
-     73.6,
+     77.62,
      "Now we reach the decimal point, so put a point in the answer."
     ],
     [
-     78.12,
+     81.73,
      "Carry the 2 to make 27."
     ],
     [
-     80.26,
+     83.6,
      "27 divided by 6 is 4, remainder 3."
     ],
     [
-     83.44,
+     86.38,
      "Then 30 divided by 6 is 5."
     ],
     [
-     86.41,
+     89.05,
      "The answer is 6.45."
     ],
     [
-     89.01,
+     91.45,
      "Your turn."
     ],
     [
-     89.78,
+     92.13,
      "Work out 8.4 divided by 2."
     ],
     [
-     91.77,
+     93.88,
      "Pause the video and try it."
     ],
     [
-     95.24,
+     97.11,
      "8 divided by 2 is 4."
     ],
     [
-     96.97,
+     98.61,
      "Write the point."
     ],
     [
-     98.35,
+     99.82,
      "4 divided by 2 is 2."
     ],
     [
-     100.08,
+     101.33,
      "The answer is 4.2."
     ],
     [
-     102.18,
+     103.23,
      "Sometimes there is a remainder at the end."
     ],
     [
-     105.08,
+     105.76,
      "Then write extra zeros after the decimal point, and keep dividing."
     ],
     [
-     110.18,
+     110.27,
      "7.3 divided by 4."
     ],
     [
-     112.37,
+     112.02,
      "Write 7.3 as 7.300."
     ],
     [
-     115.37,
+     114.52,
      "7 divided by 4 is 1, remainder 3."
     ],
     [
-     118.49,
+     117.21,
      "33 divided by 4 is 8, remainder 1."
     ],
     [
-     121.71,
+     119.99,
      "10 divided by 4 is 2, remainder 2."
     ],
     [
-     124.92,
+     122.76,
      "20 divided by 4 is 5."
     ],
     [
-     127.46,
+     125.03,
      "The answer is 1.825."
     ],
     [
-     130.2,
+     127.51,
      "Here is the method."
     ],
     [
-     131.6,
+     128.76,
      "Step 1: estimate first."
     ],
     [
-     133.84,
+     130.82,
      "Step 2: set out short division."
     ],
     [
-     136.02,
+     132.7,
      "Write the point in the answer above the point in the question."
     ],
     [
-     140.95,
+     137.01,
      "Step 3: divide digit by digit, carrying the remainders."
     ],
     [
-     145.43,
+     141.05,
      "Step 4: if there is a remainder at the end, add zeros and carry on."
     ],
     [
-     150.06,
+     145.04,
      "Then check by multiplying."
     ],
     [
-     152.41,
+     147.14,
      "Work out 14.56 divided by 4."
     ],
     [
-     155.1,
+     149.5,
      "Estimate: 16 divided by 4 is 4."
     ],
     [
-     158.63,
+     152.67,
      "14 divided by 4 is 3, remainder 2."
     ],
     [
-     161.58,
+     155.21,
      "Write 3, then the point."
     ],
     [
-     164.2,
+     157.56,
      "25 divided by 4 is 6, remainder 1."
     ],
     [
-     167.52,
+     160.45,
      "16 divided by 4 is 4."
     ],
     [
-     170.11,
+     162.78,
      "The answer is 3.64."
     ],
     [
-     171.67,
+     164.08,
      "That is close to the estimate of 4."
     ],
     [
-     175.07,
+     167.01,
      "Your turn."
     ],
     [
-     175.79,
+     167.64,
      "Work out 3 divided by 8."
     ],
     [
-     177.52,
+     169.15,
      "You will need to add zeros."
     ],
     [
-     179.46,
+     170.85,
      "Pause and work it out."
     ],
     [
-     182.44,
+     173.63,
      "Write 3 as 3.000."
     ],
     [
-     184.21,
+     175.13,
      "30 divided by 8 is 3, remainder 6."
     ],
     [
-     187.75,
+     178.12,
      "60 divided by 8 is 7, remainder 4."
     ],
     [
-     191.29,
+     181.12,
      "40 divided by 8 is 5."
     ],
     [
-     193.48,
+     182.97,
      "The answer is 0.375."
     ],
     [
-     196.12,
+     185.28,
      "Work out 52.8 divided by 16."
     ],
     [
-     198.93,
+     187.69,
      "Estimate: 48 divided by 16 is 3."
     ],
     [
-     202.69,
+     191.0,
      "It helps to list the multiples of 16: 16, 32, 48, 64."
     ],
     [
-     208.52,
+     196.16,
      "52 divided by 16 is 3, remainder 4."
     ],
     [
-     211.81,
+     198.98,
      "Write the point."
     ],
     [
-     213.31,
+     200.28,
      "Then 48 divided by 16 is 3."
     ],
     [
-     215.84,
+     202.46,
      "The answer is 3.3."
     ],
     [
-     218.07,
+     204.46,
      "A plank is 2.85 metres long."
     ],
     [
-     220.2,
+     206.29,
      "It is cut into 5 equal pieces."
     ],
     [
-     222.47,
+     208.24,
      "How long is each piece, in centimetres?"
     ],
     [
-     225.98,
+     211.34,
      "2.85 divided by 5 is 0.57 metres."
     ],
     [
-     230.14,
+     214.95,
      "Multiply by 100 to change metres to centimetres."
     ],
     [
-     234.12,
+     218.35,
      "Each piece is 57 centimetres long."
     ],
     [
-     237.48,
+     221.31,
      "Max works out 7.2 divided by 3."
     ],
     [
-     239.93,
+     223.48,
      "Which line is wrong?"
     ],
     [
-     242.06,
+     225.42,
      "Line 3 is wrong."
     ],
     [
-     243.16,
+     226.44,
      "Max forgot the decimal point."
     ],
     [
-     245.15,
+     228.28,
      "It goes in the answer, straight above the point in 7.2."
     ],
     [
-     249.47,
+     232.31,
      "The answer is 2.4."
     ],
     [
-     250.9,
+     233.58,
      "An estimate helps: 7 divided by 3 is about 2, so 24 is far too big."
     ],
     [
-     256.77,
+     238.84,
      "A marathon is a very exact distance: 42.195 kilometres."
     ],
     [
-     262.01,
+     243.58,
      "A half marathon is that distance divided by 2."
     ],
     [
-     265.88,
+     247.06,
      "42 divided by 2 is 21, and 0.195 divided by 2 is 0.0975."
     ],
     [
-     271.76,
+     252.19,
      "A half marathon is 21.0975 kilometres."
     ],
     [
-     275.76,
+     255.68,
      "That is about 21.1 kilometres."
     ],
     [
-     279.46,
+     258.98,
      "One last question."
     ],
     [
-     280.84,
+     260.19,
      "What is 0.9 divided by 3?"
     ],
     [
-     282.76,
+     261.88,
      "Pause the video and answer."
     ],
     [
-     286.23,
+     265.09,
      "9 tenths divided by 3 is 3 tenths."
     ],
     [
-     289.09,
+     267.61,
      "The answer is 0.3."
     ],
     [
-     291.16,
+     269.49,
      "To remember: put the point in the answer, above the point in the question."
     ],
     [
-     296.7,
+     274.37,
      "Divide digit by digit, carrying remainders."
     ],
     [
-     300.31,
+     277.57,
      "Add zeros after the point to keep dividing."
     ],
     [
-     303.73,
+     280.66,
      "Estimate first, and check by multiplying."
     ],
     [
-     307.14,
+     283.7,
      "Great work! Now practise lesson 4.4 on Camday."
     ]
    ],
    "times": {
-    "4.4-k1": 17.92,
-    "4.4-k2": 94.19,
-    "4.4-k3": 181.39,
-    "4.4-k4": 285.18
+    "4.4-k1": 27.99,
+    "4.4-k2": 96.06,
+    "4.4-k3": 172.58,
+    "4.4-k4": 264.04
    },
-   "up": true
+   "chapters": [
+    [
+     17.5,
+     "Sharing the bill"
+    ],
+    [
+     28.79,
+     "38.70 ÷ 6"
+    ],
+    [
+     43.25,
+     "Short division"
+    ],
+    [
+     60.67,
+     "Keep the point in line"
+    ],
+    [
+     96.86,
+     "Check: 8.4 ÷ 2"
+    ],
+    [
+     102.98,
+     "When it doesn't divide exactly"
+    ],
+    [
+     127.26,
+     "How do I divide a decimal?"
+    ],
+    [
+     146.89,
+     "Simple division"
+    ],
+    [
+     173.38,
+     "Check: 3 ÷ 8"
+    ],
+    [
+     185.03,
+     "A two-digit divisor"
+    ],
+    [
+     204.21,
+     "Cutting a plank"
+    ],
+    [
+     221.06,
+     "Spot the mistake"
+    ],
+    [
+     238.59,
+     "Half a marathon"
+    ],
+    [
+     258.73,
+     "Quick check"
+    ],
+    [
+     269.24,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "4.4-k1": 17.5,
+    "4.4-k2": 60.67,
+    "4.4-k3": 146.89,
+    "4.4-k4": 238.59
+   },
+   "up": true,
+   "burned": true
   },
   "4.5": {
-   "src": "media/mv/s7/4-5.mp4",
+   "src": "media/mv/s7/4-5.mp4?v=11083518",
    "poster": "media/mv/s7/4-5_poster.jpg",
    "srt": "media/mv/s7/4-5.srt",
-   "dur": 310.24,
+   "dur": 292.08,
    "captions": [
     [
-     7.52,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.54,
+     "Lesson 4.5: Making decimal calculations easier."
+    ],
+    [
+     5.39,
+     "In this lesson, you will learn to use place value and the laws of arithmetic to make decimal calculations easier."
+    ],
+    [
+     12.23,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.53,
      "A market seller sells 9 boxes of mangoes."
     ],
     [
-     10.81,
+     24.33,
      "Each box costs 6 dollars 80."
     ],
     [
-     13.6,
+     26.8,
      "Can you work out the total in your head?"
     ],
     [
-     16.29,
+     29.09,
      "Pause the video and try."
     ],
     [
-     19.31,
+     31.87,
      "9 is nearly 10."
     ],
     [
-     20.74,
+     33.2,
      "And 10 boxes are easy: 10 times 6.80 is 68 dollars."
     ],
     [
-     26.16,
+     38.24,
      "That is one box too many."
     ],
     [
-     28.25,
+     40.19,
      "So take one box off."
     ],
     [
-     29.92,
+     41.76,
      "68 minus 6.80 is 61.20."
     ],
     [
-     32.4,
+     44.1,
      "9 boxes cost 61 dollars 20."
     ],
     [
-     34.71,
+     45.95,
      "This trick is called compensation."
     ],
     [
-     38.17,
+     48.83,
      "Remember three useful laws."
     ],
     [
-     40.0,
+     50.61,
      "You can multiply in any order."
     ],
     [
-     42.03,
+     52.59,
      "3 times 7 is the same as 7 times 3."
     ],
     [
-     44.95,
+     55.45,
      "You can group in any way."
     ],
     [
-     46.91,
+     57.17,
      "2 times 5, times 9, is the same as 2, times 5 times 9."
     ],
     [
-     51.7,
+     61.42,
      "And you can split a number."
     ],
     [
-     54.07,
+     63.46,
      "6 times 14 is 6 times 10, plus 6 times 4."
     ],
     [
-     58.22,
+     67.1,
      "Compensation means: use a nearby round number, then adjust."
     ],
     [
-     62.79,
+     71.2,
      "9 times a number is 10 times the number, minus the number."
     ],
     [
-     67.76,
+     75.53,
      "So 9 times 6.8 is 68 minus 6.8, which is 61.2."
     ],
     [
-     73.26,
+     80.34,
      "It works for 99 as well."
     ],
     [
-     75.24,
+     82.07,
      "99 times a number is 100 times the number, minus the number."
     ],
     [
-     80.73,
+     86.95,
      "Here are three more strategies."
     ],
     [
-     83.33,
+     89.23,
      "First: a decimal is a division."
     ],
     [
-     85.93,
+     91.5,
      "0.06 is 6 divided by 100."
     ],
     [
-     88.58,
+     93.89,
      "So 0.06 times 3,500 is 6 times 35, which is 210."
     ],
     [
-     94.74,
+     99.41,
      "Second: split the divisor."
     ],
     [
-     97.1,
+     101.47,
      "Dividing by 40 is the same as dividing by 4, then by 10."
     ],
     [
-     102.2,
+     105.92,
      "13.6 divided by 4 is 3.4, and 3.4 divided by 10 is 0.34."
     ],
     [
-     107.84,
+     110.91,
      "Third: re-order, to use an easy pair."
     ],
     [
-     110.91,
+     113.58,
      "0.25 times 4 is exactly 1."
     ],
     [
-     113.62,
+     116.01,
      "Your turn."
     ],
     [
-     114.41,
+     116.7,
      "Work out 0.5 times 4.6 times 2 in your head."
     ],
     [
-     117.89,
+     119.73,
      "Pause the video and try it."
     ],
     [
-     121.43,
+     122.99,
      "Do the easy pair first."
     ],
     [
-     123.54,
+     124.86,
      "0.5 times 2 is 1."
     ],
     [
-     125.1,
+     126.24,
      "Then 1 times 4.6 is 4.6."
     ],
     [
-     127.85,
+     128.73,
      "Here is the method."
     ],
     [
-     129.33,
+     130.02,
      "Step 1: look at the numbers."
     ],
     [
-     131.51,
+     131.92,
      "Is one close to a round number?"
     ],
     [
-     133.92,
+     134.02,
      "Is there a pair that makes 1, 10 or 100?"
     ],
     [
-     137.59,
+     137.28,
      "Step 2: choose a strategy."
     ],
     [
-     139.42,
+     138.87,
      "Compensate, split, re-order, or write the decimal as a division."
     ],
     [
-     144.5,
+     143.33,
      "Step 3: write down the steps, so you do not lose track."
     ],
     [
-     148.84,
+     147.04,
      "Step 4: check with an estimate."
     ],
     [
-     151.81,
+     149.68,
      "Work out 0.25 times 9.7 times 4."
     ],
     [
-     155.58,
+     153.03,
      "Re-order it."
     ],
     [
-     156.66,
+     153.98,
      "Do 0.25 times 4 first."
     ],
     [
-     158.63,
+     155.73,
      "That is 1."
     ],
     [
-     160.08,
+     157.08,
      "1 times 9.7 is 9.7."
     ],
     [
-     161.72,
+     158.51,
      "Done, with no written multiplication."
     ],
     [
-     165.47,
+     161.85,
      "Work out 0.08 times 450."
     ],
     [
-     168.76,
+     164.78,
      "0.08 is 8 divided by 100."
     ],
     [
-     172.43,
+     168.0,
      "8 times 450 is 3,600."
     ],
     [
-     174.85,
+     170.14,
      "Divide by 100."
     ],
     [
-     176.47,
+     171.57,
      "The answer is 36."
     ],
     [
-     178.98,
+     173.86,
      "Work out 7.2 divided by 30."
     ],
     [
-     182.05,
+     176.67,
      "Dividing by 30 is dividing by 3, then by 10."
     ],
     [
-     186.45,
+     180.55,
      "7.2 divided by 3 is 2.4."
     ],
     [
-     189.05,
+     182.8,
      "Then 2.4 divided by 10 is 0.24."
     ],
     [
-     192.95,
+     186.26,
      "Your turn."
     ],
     [
-     193.75,
+     186.97,
      "Work out 8.4 divided by 20."
     ],
     [
-     195.93,
+     188.87,
      "Pause and work it out."
     ],
     [
-     199.11,
+     191.83,
      "Divide by 2, then by 10."
     ],
     [
-     201.54,
+     193.93,
      "8.4 divided by 2 is 4.2."
     ],
     [
-     203.98,
+     196.03,
      "Then 4.2 divided by 10 is 0.42."
     ],
     [
-     207.68,
+     199.29,
      "A ticket costs 11 dollars 95."
     ],
     [
-     210.17,
+     201.45,
      "How much do 6 tickets cost?"
     ],
     [
-     213.04,
+     204.0,
      "Round up to 12 dollars."
     ],
     [
-     215.32,
+     206.06,
      "6 times 12 is 72."
     ],
     [
-     217.56,
+     208.13,
      "Each ticket was 5 cents too much."
     ],
     [
-     220.24,
+     210.53,
      "6 times 5 cents is 30 cents."
     ],
     [
-     223.05,
+     213.11,
      "Take that off."
     ],
     [
-     224.44,
+     214.39,
      "72 minus 0.30 is 71.70."
     ],
     [
-     226.71,
+     216.51,
      "The tickets cost 71 dollars 70."
     ],
     [
-     230.32,
+     219.91,
      "Sam works out 9 times 3.4, using 10 times 3.4."
     ],
     [
-     234.23,
+     223.32,
      "Which line goes wrong first?"
     ],
     [
-     237.15,
+     225.95,
      "Line 2 is wrong."
     ],
     [
-     238.54,
+     227.15,
      "9 lots is one lot of 3.4 less than 10 lots."
     ],
     [
-     242.26,
+     230.39,
      "So subtract 3.4, not 1."
     ],
     [
-     244.8,
+     232.66,
      "34 minus 3.4 is 30.6."
     ],
     [
-     248.05,
+     235.66,
      "Shops love prices that end in 99."
     ],
     [
-     250.69,
+     237.94,
      "Compensation makes them easy."
     ],
     [
-     253.01,
+     239.94,
      "Suppose you buy 5 drinks at 3 dollars 99 each."
     ],
     [
-     257.23,
+     243.66,
      "Pretend each one costs 4 dollars."
     ],
     [
-     260.14,
+     246.2,
      "5 times 4 is 20."
     ],
     [
-     262.11,
+     247.98,
      "Each price was 1 cent too much, so take off 5 cents."
     ],
     [
-     266.24,
+     251.67,
      "The total is 19 dollars 95."
     ],
     [
-     268.94,
+     254.14,
      "One last question."
     ],
     [
-     270.37,
+     255.4,
      "What is 99 times 0.3?"
     ],
     [
-     272.04,
+     256.88,
      "Pause the video and answer."
     ],
     [
-     275.59,
+     260.17,
      "100 times 0.3 is 30."
     ],
     [
-     277.74,
+     262.05,
      "That is one lot of 0.3 too many."
     ],
     [
-     281.19,
+     265.04,
      "30 minus 0.3 is 29.7."
     ],
     [
-     284.01,
+     267.56,
      "To remember: compensation means round, calculate, then adjust."
     ],
     [
-     289.0,
+     271.89,
      "Split numbers or divisors."
     ],
     [
-     291.14,
+     273.75,
      "Dividing by 40 is dividing by 4, then by 10."
     ],
     [
-     295.31,
+     277.44,
      "Re-order to use easy pairs, like 0.25 times 4."
     ],
     [
-     299.7,
+     281.29,
      "And a decimal is a division."
     ],
     [
-     302.26,
+     283.55,
      "0.06 is 6 divided by 100."
     ],
     [
-     305.09,
+     286.11,
      "Great work! Now practise lesson 4.5 on Camday."
     ]
    ],
    "times": {
-    "4.5-k1": 18.26,
-    "4.5-k2": 120.38,
-    "4.5-k3": 198.06,
-    "4.5-k4": 274.54
+    "4.5-k1": 30.82,
+    "4.5-k2": 121.94,
+    "4.5-k3": 190.78,
+    "4.5-k4": 259.12
    },
-   "up": true
+   "chapters": [
+    [
+     21.28,
+     "Mental shortcut"
+    ],
+    [
+     31.62,
+     "Ten boxes, then take one away"
+    ],
+    [
+     48.58,
+     "Laws of arithmetic"
+    ],
+    [
+     66.85,
+     "Compensation"
+    ],
+    [
+     86.7,
+     "Place value and factors"
+    ],
+    [
+     122.74,
+     "Check: 0.5 × 4.6 × 2"
+    ],
+    [
+     128.49,
+     "How do I make it easier?"
+    ],
+    [
+     149.43,
+     "Re-ordering"
+    ],
+    [
+     161.6,
+     "A decimal as a division"
+    ],
+    [
+     173.61,
+     "Splitting the divisor"
+    ],
+    [
+     191.58,
+     "Check: 8.4 ÷ 20"
+    ],
+    [
+     199.04,
+     "Compensation with money"
+    ],
+    [
+     219.66,
+     "Spot the mistake"
+    ],
+    [
+     235.41,
+     "Prices that end in 99"
+    ],
+    [
+     253.89,
+     "Quick check"
+    ],
+    [
+     267.31,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "4.5-k1": 21.28,
+    "4.5-k2": 86.7,
+    "4.5-k3": 173.61,
+    "4.5-k4": 235.41
+   },
+   "up": true,
+   "burned": true
   },
   "5.1": {
    "src": "media/mv/s7/5-1.mp4",
