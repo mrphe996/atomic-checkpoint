@@ -1,0 +1,123 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 9 Science.
+
+3
+00:00:02,670 --> 00:00:05,120
+Lesson 13.1: Movement of tectonic plates.
+
+4
+00:00:05,170 --> 00:00:13,590
+In this lesson, you will learn to explain how convection currents in the mantle move tectonic plates, and what happens at plate boundaries.
+
+5
+00:00:13,640 --> 00:00:23,910
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,960 --> 00:00:28,060
+Welcome to Unit 13: Earth and Climate Change.
+
+7
+00:00:28,110 --> 00:00:33,490
+Over millions of years, Earth's surface has changed as tectonic plates moved.
+
+8
+00:00:33,540 --> 00:00:36,950
+Today, the climate is changing in ways never seen before,
+
+9
+00:00:37,000 --> 00:00:40,220
+and rising seas are eating away coastlines.
+
+10
+00:00:40,270 --> 00:00:44,300
+A purple crystal of potassium manganate(VII) is placed at
+
+11
+00:00:44,350 --> 00:00:46,620
+the bottom of a large beaker of water,
+
+12
+00:00:46,670 --> 00:00:50,400
+at one side. The beaker is heated gently under that side only.
+
+13
+00:00:50,450 --> 00:00:52,900
+Predict: where will the purple colour go?
+
+14
+00:00:52,950 --> 00:00:54,600
+Pause and decide.
+
+15
+00:00:54,650 --> 00:01:00,660
+Watch. A purple stream rises straight up from the crystal, above the flame.
+
+16
+00:01:00,710 --> 00:01:03,070
+At the top it moves across,
+
+17
+00:01:03,120 --> 00:01:07,700
+sinks down the far side and flows back along the bottom: a loop.
+
+18
+00:01:07,750 --> 00:01:09,710
+Explain what you saw.
+
+19
+00:01:09,760 --> 00:01:13,050
+The heated water expands, becomes less dense and rises.
+
+20
+00:01:13,100 --> 00:01:15,840
+At the top it cools, becomes denser and sinks,
+
+21
+00:01:15,890 --> 00:01:19,300
+so the water moves round in a loop: a convection current.
+
+22
+00:01:19,350 --> 00:01:23,060
+Hot rock in Earth's mantle moves in the same way, very slowly,
+
+23
+00:01:23,110 --> 00:01:25,300
+carrying the tectonic plates with it.
+
+24
+00:01:25,350 --> 00:01:28,330
+Pause and explain it in your own words.
+
+25
+00:01:28,380 --> 00:01:32,100
+Earth's crust is made of huge rigid tectonic plates.
+
+26
+00:01:32,150 --> 00:01:35,760
+Below, in the mantle, hot magma rises, cools near the crust,
+
+27
+00:01:35,810 --> 00:01:38,080
+and sinks again: a convection current.
+
+28
+00:01:38,130 --> 00:01:41,410
+These currents drag the plates slowly along.
+
+29
+00:01:41,460 --> 00:01:46,210
+Where plates push together, rocks fold upwards into fold mountains.
+
+30
+00:01:46,260 --> 00:01:50,150
+Where they pull apart or slide under one another, volcanoes form.
+
+31
+00:01:50,200 --> 00:01:54,606
+And where they suddenly slip past each other, we get earthquakes.

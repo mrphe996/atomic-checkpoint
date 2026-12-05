@@ -1,0 +1,75 @@
+1
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
+
+2
+00:00:01,710 --> 00:00:02,640
+Stage 9 Science.
+
+3
+00:00:02,690 --> 00:00:05,220
+Lesson 13.2: Evidence for tectonic plates.
+
+4
+00:00:05,270 --> 00:00:10,380
+In this lesson, you will learn to describe the evidence for tectonic plate movement.
+
+5
+00:00:10,430 --> 00:00:20,780
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:20,830 --> 00:00:23,890
+For a long time, people didn't believe plates move.
+
+7
+00:00:23,940 --> 00:00:28,820
+One clue: the coasts of South America and Africa fit together like jigsaw pieces.
+
+8
+00:00:28,870 --> 00:00:34,240
+Scientists suggested there was once a single giant continent that broke apart.
+
+9
+00:00:34,290 --> 00:00:38,830
+Volcanoes and earthquakes occur mainly along plate boundaries,
+
+10
+00:00:38,880 --> 00:00:43,090
+such as the Pacific Ring of Fire, where plates are moving.
+
+11
+00:00:43,140 --> 00:00:47,170
+Identical fossils of Mesosaurus, a freshwater reptile,
+
+12
+00:00:47,220 --> 00:00:49,830
+are found in both South America and Africa.
+
+13
+00:00:49,880 --> 00:00:52,190
+It couldn't have swum across an ocean,
+
+14
+00:00:52,240 --> 00:00:55,340
+so the lands must once have been joined.
+
+15
+00:00:55,390 --> 00:00:57,690
+At the Mid-Atlantic Ridge,
+
+16
+00:00:57,740 --> 00:01:01,720
+rising magma cools into rock that records Earth's magnetic field,
+
+17
+00:01:01,770 --> 00:01:03,510
+which has flipped many times.
+
+18
+00:01:03,560 --> 00:01:07,230
+Matching stripes on both sides show the plates moving apart,
+
+19
+00:01:07,280 --> 00:01:09,180
+2.5 centimetres a year.
