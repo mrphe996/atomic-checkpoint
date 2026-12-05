@@ -351505,5 +351505,1398 @@
    ],
    "up": true
   }
+ },
+ "sc8": {
+  "8.2": {
+   "src": "media/mv/sc8/8-2.mp4?v=13669556",
+   "poster": "media/mv/sc8/8-2_poster.jpg",
+   "srt": "media/mv/sc8/8-2.srt",
+   "dur": 403.72,
+   "captions": [
+    [
+     6.66,
+     "Here is a line on a graph."
+    ],
+    [
+     8.38,
+     "It tells the whole story of a car journey, without a single word."
+    ],
+    [
+     13.23,
+     "Somewhere in this line, the car speeds along."
+    ],
+    [
+     16.36,
+     "Somewhere, it stops completely."
+    ],
+    [
+     18.52,
+     "Can you tell where?"
+    ],
+    [
+     22.4,
+     "By the end of this lesson, you will read the story from the line alone."
+    ],
+    [
+     27.31,
+     "A distance–time graph shows how far something is from its starting point at each moment."
+    ],
+    [
+     33.91,
+     "Time always goes along the bottom, on the horizontal axis."
+    ],
+    [
+     37.84,
+     "Distance goes up the side, on the vertical axis."
+    ],
+    [
+     41.64,
+     "Your turn."
+    ],
+    [
+     42.34,
+     "Complete the sentence about the two axes."
+    ],
+    [
+     45.19,
+     "Pause the video and type your answers."
+    ],
+    [
+     49.23,
+     "Watch the car."
+    ],
+    [
+     50.37,
+     "Every 10 seconds, it travels another 100 metres."
+    ],
+    [
+     59.84,
+     "Here is what we observe: equal distances in equal times."
+    ],
+    [
+     63.64,
+     "And here is what the graph shows: a straight line that goes up evenly."
+    ],
+    [
+     68.95,
+     "A straight sloping line means a constant speed."
+    ],
+    [
+     72.15,
+     "To find the speed, divide the distance by the time."
+    ],
+    [
+     76.18,
+     "400 metres in 40 seconds."
+    ],
+    [
+     78.68,
+     "400 divided by 40 is 10."
+    ],
+    [
+     81.08,
+     "So the speed is 10 metres per second."
+    ],
+    [
+     85.34,
+     "Now a red car joins the blue one."
+    ],
+    [
+     87.63,
+     "The red car goes twice as fast: 20 metres every second."
+    ],
+    [
+     92.01,
+     "Predict."
+    ],
+    [
+     92.54,
+     "How will the red car's line look, compared with the blue car's line?"
+    ],
+    [
+     97.03,
+     "Pause the video and choose."
+    ],
+    [
+     100.22,
+     "Let's race them and see."
+    ],
+    [
+     109.24,
+     "Compare the two readings at 10 seconds."
+    ],
+    [
+     112.4,
+     "The blue car is 100 metres from the start."
+    ],
+    [
+     115.8,
+     "The red car is already 200 metres away."
+    ],
+    [
+     119.51,
+     "The red line is steeper."
+    ],
+    [
+     121.12,
+     "The steeper the line, the faster the car."
+    ],
+    [
+     123.88,
+     "The steepness of the line, its gradient, is the speed."
+    ],
+    [
+     128.06,
+     "This car drives for 20 seconds, then stops at a red traffic light."
+    ],
+    [
+     133.41,
+     "Watch the stopwatch."
+    ],
+    [
+     134.78,
+     "It keeps running while the car waits."
+    ],
+    [
+     137.32,
+     "The time goes up, but the car does not move."
+    ],
+    [
+     140.89,
+     "The line is flat from 20 to 40 seconds."
+    ],
+    [
+     143.78,
+     "Why does the time go up while the distance stays the same?"
+    ],
+    [
+     148.07,
+     "Pause the video and complete the sentence."
+    ],
+    [
+     152.57,
+     "Look at the distance reading at the start and end of this part: 200 metres, and still 200 metres."
+    ],
+    [
+     159.77,
+     "The time goes up, but the distance stays the same."
+    ],
+    [
+     163.48,
+     "The car is stationary."
+    ],
+    [
+     165.66,
+     "When the light turns green, the car moves off again, and the line slopes up once more."
+    ],
+    [
+     171.92,
+     "Your turn."
+    ],
+    [
+     172.6,
+     "Match each shape of line to what the object is doing."
+    ],
+    [
+     176.2,
+     "Pause the video and match them."
+    ],
+    [
+     179.71,
+     "Tom walks 3 kilometres in the first hour."
+    ],
+    [
+     182.55,
+     "He rests for half an hour."
+    ],
+    [
+     184.36,
+     "Then he walks 3 more kilometres in one and a half hours."
+    ],
+    [
+     188.24,
+     "Let's draw his journey."
+    ],
+    [
+     190.38,
+     "Point A is the start."
+    ],
+    [
+     191.87,
+     "After 1 hour he is 3 kilometres away: point B."
+    ],
+    [
+     195.14,
+     "We join them with a straight line."
+    ],
+    [
+     198.1,
+     "Speed from A to B: 3 kilometres divided by 1 hour is 3 kilometres per hour."
+    ],
+    [
+     204.21,
+     "He rests for half an hour."
+    ],
+    [
+     205.94,
+     "Time goes on, distance stays at 3 kilometres, so the line from B to C is flat."
+    ],
+    [
+     211.68,
+     "From C to D he walks 3 kilometres in one and a half hours."
+    ],
+    [
+     216.07,
+     "3 divided by 1.5 is 2 kilometres per hour."
+    ],
+    [
+     219.8,
+     "2 kilometres per hour is slower than 3, so the line from C to D is less steep."
+    ],
+    [
+     225.22,
+     "The numbers and the picture agree."
+    ],
+    [
+     228.13,
+     "A cyclist rides to school."
+    ],
+    [
+     230.02,
+     "This graph shows her distance from home every 20 seconds."
+    ],
+    [
+     234.7,
+     "Use the graph."
+    ],
+    [
+     235.73,
+     "What was her speed from 0 to 40 seconds, in metres per second?"
+    ],
+    [
+     240.26,
+     "Pause the video and type your answer."
+    ],
+    [
+     244.37,
+     "From 0 to 40 seconds she rides 200 metres."
+    ],
+    [
+     248.26,
+     "200 divided by 40 is 5."
+    ],
+    [
+     250.39,
+     "Her speed was 5 metres per second."
+    ],
+    [
+     254.09,
+     "Now match each part of her journey to what she was doing."
+    ],
+    [
+     257.95,
+     "Pause the video and match them."
+    ],
+    [
+     261.45,
+     "From 40 to 60 seconds the line is flat: she waited at the traffic lights."
+    ],
+    [
+     267.63,
+     "From 60 to 120 seconds she rode 180 metres in 60 seconds: 3 metres per second, slower than before."
+    ],
+    [
+     276.48,
+     "A cheetah and a runner start together."
+    ],
+    [
+     279.33,
+     "The cheetah sprints 400 metres in 20 seconds, then stops to rest."
+    ],
+    [
+     284.19,
+     "The runner keeps going at a steady 5 metres per second."
+    ],
+    [
+     288.86,
+     "Predict."
+    ],
+    [
+     289.48,
+     "After 160 seconds, who is further from the start?"
+    ],
+    [
+     293.27,
+     "Pause the video and choose."
+    ],
+    [
+     296.76,
+     "Let's run it."
+    ],
+    [
+     309.33,
+     "At first the cheetah's line is very steep."
+    ],
+    [
+     312.14,
+     "Then it is flat: the cheetah has stopped."
+    ],
+    [
+     314.89,
+     "The runner's line is less steep, but it keeps rising."
+    ],
+    [
+     319.0,
+     "Where the lines cross, at 80 seconds, the runner overtakes."
+    ],
+    [
+     323.92,
+     "After 160 seconds the runner is 800 metres from the start, and the cheetah only 400."
+    ],
+    [
+     331.48,
+     "Two students explain a flat part of a distance–time graph."
+    ],
+    [
+     335.37,
+     "Aisha says: the car is moving at a steady speed along a flat road."
+    ],
+    [
+     339.79,
+     "Ben says: the car is not moving."
+    ],
+    [
+     342.48,
+     "Which detail decides?"
+    ],
+    [
+     343.91,
+     "The distance readings at the start and the end of the flat part."
+    ],
+    [
+     350.33,
+     "Both are 200 metres."
+    ],
+    [
+     351.74,
+     "The distance did not change, so the car did not move."
+    ],
+    [
+     355.48,
+     "Ben is right."
+    ],
+    [
+     356.4,
+     "The graph is not a picture of the road: it shows distance against time."
+    ],
+    [
+     361.95,
+     "Now look again at the line from the start of the lesson."
+    ],
+    [
+     365.72,
+     "Tell yourself the story of the journey before I do."
+    ],
+    [
+     373.7,
+     "For 20 seconds the car moved at a steady 10 metres per second."
+    ],
+    [
+     378.43,
+     "Then the line is flat: it stopped for 20 seconds."
+    ],
+    [
+     382.16,
+     "Then the line is steeper: it went faster, 20 metres per second."
+    ],
+    [
+     387.51,
+     "Remember."
+    ],
+    [
+     388.15,
+     "A sloping straight line means a constant speed."
+    ],
+    [
+     391.5,
+     "Steeper means faster."
+    ],
+    [
+     392.99,
+     "A flat line means stationary."
+    ],
+    [
+     395.06,
+     "And speed equals distance divided by time."
+    ],
+    [
+     398.6,
+     "Great work! Now practise lesson 8.2 on Camday."
+    ]
+   ],
+   "times": {
+    "s8u08v2k1": 48.18,
+    "s8u08v2k3": 99.17,
+    "s8u08v2k4": 151.52,
+    "s8u08v2k2": 178.66,
+    "s8u08v2k5": 243.32,
+    "s8u08v2k6": 260.4,
+    "s8u08v2k7": 295.71
+   },
+   "chapters": [
+    [
+     6.41,
+     "A line that tells a story"
+    ],
+    [
+     27.06,
+     "Distance and time"
+    ],
+    [
+     48.98,
+     "A steady speed makes a straight line"
+    ],
+    [
+     85.08,
+     "Faster means steeper"
+    ],
+    [
+     127.81,
+     "When the car stops"
+    ],
+    [
+     179.46,
+     "Worked example: Tom's walk"
+    ],
+    [
+     227.88,
+     "Your turn: the cyclist"
+    ],
+    [
+     276.23,
+     "New situation: the cheetah and the runner"
+    ],
+    [
+     331.23,
+     "Common mistake: a flat line"
+    ],
+    [
+     361.7,
+     "Back to the story"
+    ]
+   ],
+   "rev": {
+    "s8u08v2k1": 27.06,
+    "s8u08v2k3": 85.08,
+    "s8u08v2k4": 127.81,
+    "s8u08v2k2": 127.81,
+    "s8u08v2k5": 227.88,
+    "s8u08v2k6": 227.88,
+    "s8u08v2k7": 276.23
+   },
+   "up": true
+  }
+ },
+ "sc9": {
+  "8.3": {
+   "src": "media/mv/sc9/8-3.mp4?v=14940825",
+   "poster": "media/mv/sc9/8-3_poster.jpg",
+   "srt": "media/mv/sc9/8-3.srt",
+   "dur": 373.84,
+   "captions": [
+    [
+     8.01,
+     "A lump of coal burns slowly in a fire."
+    ],
+    [
+     10.45,
+     "But fine coal dust floating in the air of a mine can explode in a flash."
+    ],
+    [
+     15.61,
+     "Both are coal."
+    ],
+    [
+     16.57,
+     "The same substance, reacting with the same oxygen."
+    ],
+    [
+     19.96,
+     "So why is the dust so much more dangerous?"
+    ],
+    [
+     22.81,
+     "Hold that question: you will answer it at the end."
+    ],
+    [
+     28.25,
+     "The rate of a reaction tells us how fast the products are made."
+    ],
+    [
+     32.41,
+     "When a reaction gives off a gas, we can collect the gas in a gas syringe, and read its volume every 20 seconds."
+    ],
+    [
+     40.27,
+     "Your turn."
+    ],
+    [
+     40.97,
+     "Which piece of apparatus collects and measures the gas?"
+    ],
+    [
+     44.8,
+     "Pause the video and type its name."
+    ],
+    [
+     48.56,
+     "Two tablets of the same mass react with equal volumes of water, at the same temperature."
+    ],
+    [
+     54.57,
+     "Tablet A is crushed into a powder."
+    ],
+    [
+     56.89,
+     "Tablet B is whole."
+    ],
+    [
+     58.12,
+     "Everything else is kept the same: only the surface area changes."
+    ],
+    [
+     63.03,
+     "Predict."
+    ],
+    [
+     63.59,
+     "How will the two lines on the graph compare?"
+    ],
+    [
+     66.65,
+     "Pause the video and choose."
+    ],
+    [
+     69.92,
+     "Let's run both experiments, side by side."
+    ],
+    [
+     85.24,
+     "Line A is steeper at the start, and it levels off sooner."
+    ],
+    [
+     89.09,
+     "The crushed tablet reacts faster."
+    ],
+    [
+     91.32,
+     "But look at the end: both lines finish at about the same height, close to 56 cubic centimetres."
+    ],
+    [
+     98.29,
+     "Read the graph."
+    ],
+    [
+     99.36,
+     "What volume of gas had tablet A made after 20 seconds?"
+    ],
+    [
+     103.22,
+     "Pause the video and type your answer with its unit."
+    ],
+    [
+     108.27,
+     "Go up from 20 seconds to line A, then across to the axis: 36 cubic centimetres."
+    ],
+    [
+     114.34,
+     "Tablet B had made only 16 by then."
+    ],
+    [
+     117.5,
+     "Your turn."
+    ],
+    [
+     118.18,
+     "Match each feature of a rate graph to what it tells you."
+    ],
+    [
+     121.97,
+     "Pause the video and match them."
+    ],
+    [
+     125.48,
+     "To react, particles must collide with each other, hard enough."
+    ],
+    [
+     129.75,
+     "This is collision theory."
+    ],
+    [
+     131.48,
+     "Water particles can only hit the particles on the outside of the tablet."
+    ],
+    [
+     137.0,
+     "In this flat drawing, one lump has 4 edges of 160 units: 640 units of surface."
+    ],
+    [
+     143.42,
+     "Cut it into 16 small pieces: each has 160 units, so 2560 in total."
+    ],
+    [
+     148.86,
+     "Four times as much surface for the water to hit."
+    ],
+    [
+     153.36,
+     "More surface means more collisions every second, so a faster reaction."
+    ],
+    [
+     158.01,
+     "The mass is the same, so the total amount of gas is the same."
+    ],
+    [
+     162.61,
+     "Temperature works in a different way."
+    ],
+    [
+     165.17,
+     "In hot water, the particles move faster."
+    ],
+    [
+     167.94,
+     "They collide more often, and with more energy, so more collisions are hard enough to react."
+    ],
+    [
+     174.79,
+     "Concentration means how many reactant particles are in the same volume."
+    ],
+    [
+     179.76,
+     "In a concentrated solution there are more particles to collide with, so more collisions each second."
+    ],
+    [
+     187.31,
+     "Your turn."
+    ],
+    [
+     188.0,
+     "Match each change to the reason it makes the reaction faster."
+    ],
+    [
+     192.23,
+     "Pause the video and match them."
+    ],
+    [
+     195.78,
+     "A class timed how long whole tablets took to stop fizzing, in water at four temperatures."
+    ],
+    [
+     201.76,
+     "Each test was done three times."
+    ],
+    [
+     204.39,
+     "Look along each row."
+    ],
+    [
+     205.7,
+     "Repeated results should be close to each other."
+    ],
+    [
+     208.79,
+     "Is there one result that does not fit the pattern?"
+    ],
+    [
+     214.12,
+     "Find the anomalous result."
+    ],
+    [
+     215.91,
+     "Pause the video and type the time that does not fit, in seconds."
+    ],
+    [
+     221.71,
+     "At 40 degrees, 31 and 33 seconds are close, but 47 seconds is far away."
+    ],
+    [
+     227.03,
+     "It is anomalous."
+    ],
+    [
+     228.23,
+     "Perhaps the tablet was not fully in the water, or the timer started late."
+    ],
+    [
+     233.71,
+     "We leave it out, or repeat that test."
+    ],
+    [
+     237.03,
+     "The mean of the two good results is 31 plus 33, divided by 2: 32 seconds."
+    ],
+    [
+     243.0,
+     "The means are 95, 62, 32 and 18 seconds: the hotter the water, the shorter the time, so the faster the reaction."
+    ],
+    [
+     252.7,
+     "Ana looks at the means and writes a conclusion: doubling the temperature always halves the time taken."
+    ],
+    [
+     259.64,
+     "Evaluate."
+    ],
+    [
+     260.27,
+     "Is Ana's conclusion supported by the data?"
+    ],
+    [
+     263.21,
+     "Pause the video and choose."
+    ],
+    [
+     266.51,
+     "Check each doubling."
+    ],
+    [
+     268.12,
+     "From 20 to 40 degrees, the time goes from 62 to 32: about half."
+    ],
+    [
+     273.22,
+     "But from 10 to 20 degrees, it goes from 95 to 62: not half."
+    ],
+    [
+     277.99,
+     "So the data support the trend, hotter is faster, but not the word always."
+    ],
+    [
+     284.44,
+     "There are limits too."
+    ],
+    [
+     285.88,
+     "Only four temperatures were tested, and judging when fizzing stops by eye is hard to do exactly."
+    ],
+    [
+     292.47,
+     "A gas syringe would give more precise data."
+    ],
+    [
+     295.97,
+     "Two students look at lines A and B."
+    ],
+    [
+     298.33,
+     "Zara says: the crushed tablet reacted faster, so it made more gas."
+    ],
+    [
+     302.77,
+     "Omar says: it reacted faster, but made the same amount of gas."
+    ],
+    [
+     307.49,
+     "The deciding detail is the end of each line."
+    ],
+    [
+     310.64,
+     "A finishes at 56 cubic centimetres, B at 55."
+    ],
+    [
+     313.78,
+     "Within the accuracy of the measurement, they are the same."
+    ],
+    [
+     317.92,
+     "The same mass of tablet can only make the same amount of gas."
+    ],
+    [
+     322.28,
+     "Omar is right."
+    ],
+    [
+     323.83,
+     "Now answer the opening question yourself."
+    ],
+    [
+     326.68,
+     "Why does coal dust explode, when a lump of coal only burns slowly?"
+    ],
+    [
+     331.27,
+     "Think about collisions."
+    ],
+    [
+     337.42,
+     "Coal dust has a huge surface area."
+    ],
+    [
+     339.74,
+     "Oxygen particles can collide with far more coal particles every second, so the reaction is so fast that it is an explosion."
+    ],
+    [
+     348.66,
+     "Remember."
+    ],
+    [
+     349.29,
+     "Higher temperature, higher concentration and larger surface area all make a reaction faster, because they cause more successful collisions every second."
+    ],
+    [
+     359.9,
+     "A faster reaction gives a steeper graph, but the same amount of product."
+    ],
+    [
+     364.92,
+     "And check any anomalous result by repeating it."
+    ],
+    [
+     368.75,
+     "Great work! Now practise lesson 8.3 on Camday."
+    ]
+   ],
+   "times": {
+    "s9u08v3k1": 47.51,
+    "s9u08v3k2": 68.87,
+    "s9u08v3k3": 107.22,
+    "s9u08v3k6": 124.43,
+    "s9u08v3k4": 194.73,
+    "s9u08v3k5": 220.66,
+    "s9u08v3k7": 265.46
+   },
+   "chapters": [
+    [
+     7.76,
+     "Powder danger"
+    ],
+    [
+     28.0,
+     "Measuring a rate"
+    ],
+    [
+     48.31,
+     "Predict, watch, explain: crushed or whole?"
+    ],
+    [
+     125.23,
+     "Why? Collisions and surface area"
+    ],
+    [
+     162.36,
+     "Temperature and concentration"
+    ],
+    [
+     195.53,
+     "Class data: an anomalous result"
+    ],
+    [
+     252.45,
+     "New situation: evaluate a conclusion"
+    ],
+    [
+     295.72,
+     "Common mistake: faster means more?"
+    ],
+    [
+     323.58,
+     "Back to the coal dust"
+    ]
+   ],
+   "rev": {
+    "s9u08v3k1": 28.0,
+    "s9u08v3k2": 48.31,
+    "s9u08v3k3": 48.31,
+    "s9u08v3k6": 48.31,
+    "s9u08v3k4": 162.36,
+    "s9u08v3k5": 195.53,
+    "s9u08v3k7": 252.45
+   },
+   "up": true
+  }
+ },
+ "sc7": {
+  "6.1": {
+   "src": "media/mv/sc7/6-1.mp4?v=18055824",
+   "poster": "media/mv/sc7/6-1_poster.jpg",
+   "srt": "media/mv/sc7/6-1.srt",
+   "dur": 366.52,
+   "captions": [
+    [
+     7.02,
+     "You can squeeze a football."
+    ],
+    [
+     8.84,
+     "Try to squash a bottle filled right to the top with water, and nothing happens."
+    ],
+    [
+     14.15,
+     "Press on a brick as hard as you like: it keeps its shape."
+    ],
+    [
+     18.53,
+     "A gas, a liquid and a solid."
+    ],
+    [
+     20.37,
+     "Why do they behave so differently?"
+    ],
+    [
+     22.61,
+     "By the end of this lesson you will explain it, using a model of tiny particles."
+    ],
+    [
+     29.86,
+     "Matter is anything that has mass and takes up space."
+    ],
+    [
+     33.37,
+     "It comes in three states: solid, liquid and gas."
+    ],
+    [
+     37.17,
+     "Look at how each state behaves."
+    ],
+    [
+     39.25,
+     "A solid keeps its shape and its volume."
+    ],
+    [
+     41.88,
+     "A liquid flows and takes the shape of its container, but keeps its volume."
+    ],
+    [
+     46.85,
+     "A gas flows and spreads out to fill the whole container."
+    ],
+    [
+     51.17,
+     "Your turn."
+    ],
+    [
+     51.87,
+     "Complete the sentence: what is matter?"
+    ],
+    [
+     54.55,
+     "Pause the video and type the missing words."
+    ],
+    [
+     58.97,
+     "We cannot see why from the outside."
+    ],
+    [
+     61.33,
+     "So scientists use a model: all matter is made of tiny particles that are always moving."
+    ],
+    [
+     67.18,
+     "We cannot see the particles."
+    ],
+    [
+     69.06,
+     "The model is an idea that explains what we can see."
+    ],
+    [
+     73.05,
+     "In a solid, the particles are packed close together in a regular pattern."
+    ],
+    [
+     78.04,
+     "They vibrate, but they stay in their places."
+    ],
+    [
+     81.04,
+     "Strong forces hold them together."
+    ],
+    [
+     83.85,
+     "In a liquid, the particles are still close and touching, but there is no pattern."
+    ],
+    [
+     89.09,
+     "They slide past each other."
+    ],
+    [
+     90.83,
+     "That is why a liquid can flow."
+    ],
+    [
+     93.32,
+     "In a gas, the particles are far apart."
+    ],
+    [
+     95.91,
+     "They move fast, in all directions, and there are almost no forces between them."
+    ],
+    [
+     101.83,
+     "Your turn."
+    ],
+    [
+     102.52,
+     "Match each state to the way its particles behave."
+    ],
+    [
+     105.92,
+     "Pause the video and match them."
+    ],
+    [
+     109.46,
+     "Here are three syringes."
+    ],
+    [
+     111.1,
+     "Each one is sealed at the end."
+    ],
+    [
+     113.14,
+     "One holds air, one holds water, and one holds tightly packed sand."
+    ],
+    [
+     117.64,
+     "We will push each plunger hard."
+    ],
+    [
+     120.3,
+     "Predict."
+    ],
+    [
+     120.87,
+     "Which plungers will move in?"
+    ],
+    [
+     122.84,
+     "Pause the video and choose."
+    ],
+    [
+     126.15,
+     "Let's push."
+    ],
+    [
+     126.9,
+     "The air squashes into a smaller volume."
+    ],
+    [
+     129.54,
+     "The water and the sand do not move at all."
+    ],
+    [
+     132.94,
+     "Now use the model."
+    ],
+    [
+     134.16,
+     "In the air, the particles are far apart, with empty space between them."
+    ],
+    [
+     139.0,
+     "The push moves them closer together."
+    ],
+    [
+     141.45,
+     "In the water and the sand, the particles are already touching: there is no space to squash."
+    ],
+    [
+     148.2,
+     "Explain the result."
+    ],
+    [
+     149.52,
+     "Complete the sentence about the air."
+    ],
+    [
+     152.03,
+     "Pause the video and type the missing words."
+    ],
+    [
+     156.43,
+     "Car brakes use this idea."
+    ],
+    [
+     158.11,
+     "The driver pushes the pedal."
+    ],
+    [
+     159.99,
+     "The pedal pushes a liquid along a pipe, and the liquid pushes the brake pad against the wheel."
+    ],
+    [
+     166.86,
+     "Here is my thinking."
+    ],
+    [
+     168.22,
+     "A liquid cannot be squashed."
+    ],
+    [
+     170.12,
+     "So when the pedal moves, every bit of the liquid moves too, and the push reaches the brakes at once."
+    ],
+    [
+     177.48,
+     "Now a bubble of air gets into the brake pipe."
+    ],
+    [
+     180.52,
+     "The driver presses the pedal in exactly the same way."
+    ],
+    [
+     184.66,
+     "Predict."
+    ],
+    [
+     185.21,
+     "What will happen to the brake pad this time?"
+    ],
+    [
+     188.24,
+     "Pause the video and choose."
+    ],
+    [
+     191.51,
+     "Watch."
+    ],
+    [
+     191.92,
+     "The pedal goes down, but the air bubble squashes."
+    ],
+    [
+     195.3,
+     "The brake pad hardly moves, so the brakes feel soft and weak."
+    ],
+    [
+     199.5,
+     "That is why mechanics remove air from brake pipes."
+    ],
+    [
+     203.5,
+     "The particle model was built up over more than 2000 years."
+    ],
+    [
+     208.03,
+     "About 2400 years ago, Democritus said that everything is made of tiny pieces, but he had no evidence."
+    ],
+    [
+     216.47,
+     "Around 1800, John Dalton said that elements are made of atoms, and all the atoms of one element are alike."
+    ],
+    [
+     225.0,
+     "In 1827, Robert Brown looked at pollen grains in water under a microscope."
+    ],
+    [
+     230.19,
+     "They jiggled about, all the time, in random directions."
+    ],
+    [
+     234.6,
+     "In 1905, Albert Einstein explained it: fast, invisible water particles keep hitting the grains from all sides."
+    ],
+    [
+     243.12,
+     "And in 1908, Jean Perrin's experiments matched Einstein's predictions."
+    ],
+    [
+     248.54,
+     "Strong evidence that particles are real."
+    ],
+    [
+     252.19,
+     "Your turn."
+    ],
+    [
+     252.89,
+     "Match each scientist to their idea or evidence."
+    ],
+    [
+     256.18,
+     "Pause the video and match them."
+    ],
+    [
+     259.75,
+     "Every model has strengths and limitations."
+    ],
+    [
+     262.64,
+     "The particle model explains shape, flow and squashing, and later it will explain melting and dissolving too."
+    ],
+    [
+     270.06,
+     "It is simple to draw and to use."
+    ],
+    [
+     272.81,
+     "But it draws every particle as the same little ball."
+    ],
+    [
+     276.36,
+     "Real particles differ in size and shape, the model does not show the forces between them, and particles are not really coloured spheres."
+    ],
+    [
+     286.19,
+     "When water boils, the steam takes up much more space."
+    ],
+    [
+     289.83,
+     "Two students explain why."
+    ],
+    [
+     291.55,
+     "Ravi says: the particles get bigger."
+    ],
+    [
+     294.02,
+     "Mei says: the particles stay the same size, but they move further apart."
+    ],
+    [
+     299.52,
+     "Look closely."
+    ],
+    [
+     300.41,
+     "Compare one particle in the liquid with one particle in the steam."
+    ],
+    [
+     306.99,
+     "Your turn."
+    ],
+    [
+     307.69,
+     "Complete the sentence about boiling water."
+    ],
+    [
+     310.65,
+     "Pause the video and type the missing words."
+    ],
+    [
+     315.07,
+     "They are exactly the same size."
+    ],
+    [
+     317.2,
+     "Only the spaces between them have changed."
+    ],
+    [
+     320.08,
+     "Mei is right."
+    ],
+    [
+     321.53,
+     "Now go back to the start."
+    ],
+    [
+     323.24,
+     "Explain to yourself why the football squashes but the brick does not."
+    ],
+    [
+     327.98,
+     "Then listen."
+    ],
+    [
+     333.35,
+     "The football is full of air, a gas."
+    ],
+    [
+     335.66,
+     "Its particles are far apart, so a squeeze pushes them closer."
+    ],
+    [
+     339.67,
+     "In the brick, a solid, the particles are packed together in fixed places, so there is no space to squash."
+    ],
+    [
+     347.14,
+     "Remember."
+    ],
+    [
+     347.76,
+     "Solids, liquids and gases are made of moving particles."
+    ],
+    [
+     351.56,
+     "Solid: close, in a pattern, vibrating."
+    ],
+    [
+     354.18,
+     "Liquid: close, sliding past each other."
+    ],
+    [
+     356.88,
+     "Gas: far apart and fast."
+    ],
+    [
+     358.54,
+     "The particles never change size."
+    ],
+    [
+     361.3,
+     "Great work! Now practise lesson 6.1 on Camday."
+    ]
+   ],
+   "times": {
+    "s7u06v1k1": 57.92,
+    "s7u06v1k2": 108.41,
+    "s7u06v1k3": 125.1,
+    "s7u06v1k4": 155.38,
+    "s7u06v1k5": 190.46,
+    "s7u06v1k6": 258.7,
+    "s7u06v1k7": 314.02
+   },
+   "chapters": [
+    [
+     6.77,
+     "Squash it?"
+    ],
+    [
+     29.61,
+     "Three states of matter"
+    ],
+    [
+     58.72,
+     "The particle model"
+    ],
+    [
+     109.21,
+     "Predict: which syringe squashes?"
+    ],
+    [
+     156.18,
+     "Use it: car brakes"
+    ],
+    [
+     177.23,
+     "New situation: a bubble in the brakes"
+    ],
+    [
+     203.25,
+     "How the model was built"
+    ],
+    [
+     259.5,
+     "How good is the model?"
+    ],
+    [
+     285.94,
+     "Common mistake: bigger particles?"
+    ],
+    [
+     321.28,
+     "Back to the football and the brick"
+    ]
+   ],
+   "rev": {
+    "s7u06v1k1": 29.61,
+    "s7u06v1k2": 58.72,
+    "s7u06v1k3": 109.21,
+    "s7u06v1k4": 109.21,
+    "s7u06v1k5": 177.23,
+    "s7u06v1k6": 203.25,
+    "s7u06v1k7": 285.94
+   },
+   "up": true
+  }
  }
 }

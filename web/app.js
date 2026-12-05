@@ -595,7 +595,7 @@
     let s = Core.sec(sid); const m = $main(); if (!s) return go('home');
     if (s.lesson && !s.lv) return viewLesson(sid);   // a Maths lesson with a video opens on the video, the lesson to read under it (like Science)
     // a Maths lesson's video: the same check questions, asked as pause questions at the video's own times
-    if (s.lv) s = Object.assign({}, s, { lesson: null, read: s.read || s.lesson, video: Object.assign({}, s.lv, { src: CFG_VIDEO ? CFG_VIDEO + s.lv.src.replace('media/mv/', '') : s.lv.src }), captions: s.lv.captions, chapters: s.lv.chapters || s.chapters, stops: s.stops.map(x => Object.assign({}, x, { t: s.lv.times[x.id], review: [0, s.lv.times[x.id]] })) });   // Science lessons with a new video use it too
+    if (s.lv) s = Object.assign({}, s, { lesson: null, read: s.read || s.lesson, video: Object.assign({}, s.lv, { src: CFG_VIDEO ? CFG_VIDEO + s.lv.src.replace('media/mv/', '') : s.lv.src }), captions: s.lv.captions, chapters: s.lv.chapters || s.chapters, stops: s.stops.map(x => Object.assign({}, x, { t: s.lv.times[x.id], review: [(s.lv.rev || {})[x.id] || 0, s.lv.times[x.id]] })) });   // Science lessons with a new video use it too
     const lock = Core.secLock(st, s);
     subbar('', el('a', { class: 'back', href: '#u-' + Core.UNO }, `← Unit ${Core.UNO}: ${C.unit.title}`), el('span', { class: 'sep' }), el('span', { class: 'ttl' }, `Lesson ${s.id} · ${s.title}`));
     if (lock) { m.append(bar(`Section ${s.id} · Video`), lockScreen(`Section ${s.id} is locked`, lock.reason, [lock])); return; }
@@ -674,7 +674,7 @@
       const rec = (vs.stops[x.id] = vs.stops[x.id] || { tries: 0 });
       const box = el('section', { class: 'card stop' + (Core.IS_PRIMARY ? ' kid' : '') }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, `${Core.IS_PRIMARY ? '🤔' : '⏸'} QUESTION ${i + 1} OF ${s.stops.length}`),
         el('span', { class: 'sbtns' }, ('speechSynthesis' in window) ? el('button', { class: 'btn small ghost readme', type: 'button', onclick: () => readAloud(x.q) }, '🔊 Read to me') : null,
-          el('button', { class: 'btn small ghost', type: 'button', onclick: () => { closeQ(); segEnd = null; v.currentTime = x.review[0]; v.play().catch(() => { }); } }, '↺ Watch again'))));
+          el('button', { class: 'btn small ghost', type: 'button', onclick: () => { closeQ(); openStop = null; segEnd = null; v.currentTime = x.review[0]; v.play().catch(() => { }); } }, '↺ Watch again'))));
       const qh = el('div'); box.append(qh); qlayer.innerHTML = ''; qlayer.append(box); qlayer.hidden = false; player.classList.add('qopen'); setTimeout(watchQ, 0);
       if (again && rec.done) {
         QE.practice(x.q, qh, { rec: {}, seed: st.id, save: () => { }, onDone: () => { } });

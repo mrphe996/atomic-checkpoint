@@ -147,8 +147,13 @@
         // Unit Test papers reach the browser without their keys: they carry lefts / rights instead of pairs
         resp = resp || {}; const lefts = q.pairs ? q.pairs.map(p => ({ l: p.l })) : (q.lefts || []).map(l => ({ l })); const rights = q.pairs ? shuffle(q.pairs.map(p => p.r), seed) : (q.rights || []).slice();
         const tb = el('div', { class: 'match' });
-        lefts.forEach(p => { const s = el('select', { 'aria-label': p.l }, el('option', { value: '' }, '— choose —'), ...rights.map(r => el('option', { value: r }, r))); s.value = resp[p.l] || ''; s.onchange = () => { resp[p.l] = s.value; changed(); }; tb.append(el('div', { class: 'mrow' }, el('b', {}, p.l), s)); });
-        W.append(tb); break;
+        // two ways to match: choose from the list, or tap a left item and then its partner below (easier on a phone)
+        let pick = null; const rows = []; const mark = () => rows.forEach(x => { x.b.classList.toggle('on', x.l === pick); x.b.setAttribute('aria-pressed', String(x.l === pick)); });
+        lefts.forEach(p => { const s = el('select', { 'aria-label': p.l }, el('option', { value: '' }, '— choose —'), ...rights.map(r => el('option', { value: r }, r))); s.value = resp[p.l] || ''; s.onchange = () => { resp[p.l] = s.value; changed(); };
+          const b = el('button', { type: 'button', class: 'mleft', 'aria-pressed': 'false', onclick: () => { pick = pick === p.l ? null : p.l; mark(); } }, p.l); rows.push({ l: p.l, b, s }); tb.append(el('div', { class: 'mrow' }, b, s)); });
+        const chips = el('div', { class: 'mchips', 'aria-label': 'Tap an item on the left, then its match here' }, ...rights.map(r => el('button', { type: 'button', class: 'mchip', onclick: () => {
+          const R = rows.find(x => x.l === pick) || rows.find(x => !x.s.value); if (!R) return; R.s.value = r; resp[R.l] = r; pick = null; mark(); changed(); } }, r)));
+        W.append(tb, el('p', { class: 'muted mhint' }, 'Tap an item on the left, then tap its match – or choose from the list.'), chips); break;
       }
       case 'short': {
         const inp = el('input', { type: 'text', class: 'shortin', 'aria-label': 'Your answer', autocomplete: 'off', spellcheck: 'false', placeholder: 'Type your answer', value: resp || '' });

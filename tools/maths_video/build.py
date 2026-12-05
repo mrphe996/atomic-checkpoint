@@ -32,6 +32,7 @@ def lesson(stage, unit, sec):
     m = importlib.import_module(f"maths_video.{TAG(stage)}_u{unit:02d}")
     meta = json.load(open(os.path.join(WEB, "content", f"stage{CKEY(stage)}-unit{unit:02d}.json")))
     s = next(x for x in meta["sections"] if x["id"] == sec)
+    if sec in getattr(m, "QS", {}): s = dict(s, stops=[{"id": k} for k in m.QS[sec]])   # Science 7–9: the pause questions are written with the video (sci_apply.py puts them in the lesson)
     return m.VIDEOS[sec], s
 
 
@@ -46,12 +47,13 @@ VOICE = {1: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 2: ("sd9c06~209533299589186"
          14: ("Nggzl2QAXh3OijoXD116", "elevenlabs"), 15: ("sd9c06~209533299589203", "minimax"), 16: ("Ke48uAiVVsH3M4p3eph9", "elevenlabs"),
          22: ("sd9c06~209533299589203", "minimax"), 23: ("tapn1QwocNXk3viVSowa", "elevenlabs"), 24: ("H8BjWxFjrzNszTO74noq", "elevenlabs"),
          25: ("sd9c06~253001138888768", "minimax"), 26: ("CqSwFbfWKBt9DQkSW9UV", "elevenlabs"),
+         7: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 8: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 9: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"),   # Lower Secondary Science: Alice too (user choice, 5 Dec)
          27: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 28: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 29: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs")}   # Lower Secondary English: Alice (user choice, 2 Dec)   # English guides matched to web/media/isles/s22-s26 by pitch and timbre (/tmp/q/vmatch.py): closest timbre among voices of similar pitch (real speech samples): Wally Teen Boy pitch +4, Hop Sparkles for Kids, Mango Myriam, Comet Sweet Girl pitch +1, Bao Belle B
 # (VoiceZuno speed, extra slow-down after download): talking pace ~145 wpm S1–2, ~155 S3–4, ~165 S5–6 (pauses not counted)
-SPEED = {1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.8, 1)}
+SPEED = {1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.8, 1), 7: (0.95, 1), 8: (0.95, 1), 9: (0.95, 1)}
 KEY = lambda stage: CKEY(stage) if ESL(stage) else LV(stage) if SCI(stage) else 10 + stage
 MINIMAX = lambda stage: VOICE[KEY(stage)][1] == "minimax"   # MiniMax pause tag <#s#>, ElevenLabs <break>
-assert len(VOICE) == 20 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
+assert len(VOICE) == 23 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
 
 
 def paragraphs(stage, unit, sec):
@@ -136,9 +138,10 @@ def timeline(stage, unit, sec):
                     w = next((w for w in re.findall(r"[A-Za-z']{4,}|\d+", re.sub(r"<[^>]+>|\*\*", "", a["html"])) if re.search(r"\b" + re.escape(w.lower()) + r"\b", st["say"].lower())), None)
                     if w: a["on"] = w
                 sync(a, st["say"], dur[k])
+                if "span" in a: a["dur"] = round(max(0.5, dur[k] * a.pop("span") - a.get("at", 0.15)), 2)   # span=1: lasts as long as the sentence
             steps.append(dict(st, start=round(start, 3), dur=dur[k])); k += 1
         for a, b in zip(steps, steps[1:]): a["next"] = b["start"]
-        out.append(dict(sc, steps=steps, start=steps[0]["start"] - 0.25, end=steps[-1]["start"] + steps[-1]["dur"] + GAP))
+        out.append(dict(sc, steps=steps, start=steps[0]["start"] - 0.25, end=steps[-1]["start"] + steps[-1]["dur"] + (PAUSE_GAP if steps[-1].get("pause") else GAP)))   # a closing pause card stays until the video stops on it
     for sc in out:   # thermometer moves are written as [step number in the scene, value]: turn them into seconds
         for st in sc["steps"]:
             for a in st.get("do", []):
@@ -251,6 +254,67 @@ def cmd_remix(stage, unit, sec):
     os.replace(tmp, mp4); print("remixed", mp4)
 
 
+def shoot(pg, stage_el, i0, i1, out):
+    """photograph frames i0 … i1-1 into the ffmpeg pipe `out`; returns how many were really photographed"""
+    shot = None; fresh = 0; gb = pg.evaluate("(g => g && (r => [r.x, r.y, r.width, r.height])(g.getBoundingClientRect()))(document.querySelector('.guide'))")
+    for i in range(i0, i1):   # a still picture is photographed twice a second, not 25 times: ~3× faster renders
+        if shot is None or i % 12 == 0 or os.environ.get("EVERY_FRAME") or pg.evaluate(f"busy({i / FPS})"):
+            pg.evaluate(f"seek({i / FPS})"); shot = stage_el.screenshot(type="jpeg", quality=97); fresh += 1; full = None
+        elif gb and pg.evaluate(f"gbusy({i / FPS})"):   # only the talking guide moves: photograph its corner and paste it on the last frame
+            from PIL import Image; import io
+            pg.evaluate(f"seek({i / FPS})"); full = full or Image.open(io.BytesIO(shot)).convert("RGB")
+            part = Image.open(io.BytesIO(pg.screenshot(type="png", clip=dict(x=gb[0], y=gb[1], width=gb[2], height=gb[3]))))
+            frame = full.copy(); frame.paste(part.convert("RGB"), (round(gb[0] * 1.5), round(gb[1] * 1.5))); b = io.BytesIO(); frame.save(b, "JPEG", quality=95)
+            out.write(b.getvalue()); continue
+        out.write(shot)
+    return fresh
+
+
+ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]
+scene_cuts = lambda spec: [round(sc["start"] * FPS) for sc in spec["scenes"]]   # frame where each scene starts: a key frame, so one scene can be rendered again and spliced in
+
+
+def review(spec):
+    """for each pause, where "Watch again" starts: the start of its scene (of the scene before, if the pause opens its scene)"""
+    sc, out = spec["scenes"], {}
+    for i, c in enumerate(sc):
+        for j, st in enumerate(c["steps"]):
+            if st.get("pause"): out[st["pause"]] = round(max(0, sc[i - 1 if j == 0 and i else i]["start"]), 2)
+    return out
+
+
+def cmd_scene(stage, unit, sec, n):
+    """render scene n (0 = the first) again and put it into the finished mp4 in place of the old one: for changes to pictures only
+    (same narration, same timing); only that scene is photographed again, the rest is copied frame for frame"""
+    from playwright.sync_api import sync_playwright
+    spec, *_ = timeline(stage, unit, sec); d = work(stage, sec)
+    mp4 = os.path.join(WEB, "media", "mv", TAG(stage), sec.replace(".", "-") + ".mp4")
+    probe = lambda f: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+    real = probe(mp4); assert abs(real - spec["total"]) < 0.3, f"{mp4} is {real:.2f}s but the script now gives {spec['total']:.2f}s: render the whole video again"
+    cuts = scene_cuts(spec) + [int(real * FPS)]; f0, f1 = cuts[n], cuts[n + 1]
+    hp = os.path.join(d, "page.html"); open(hp, "w").write(page(spec)); part = os.path.join(d, "part.mp4")
+    with sync_playwright() as p:
+        br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5)
+        errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.goto("file://" + hp); pg.wait_for_timeout(800)
+        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-", *ENC, part], stdin=subprocess.PIPE)
+        shoot(pg, pg.query_selector("#stage"), f0, f1, ff.stdin); ff.stdin.close(); ff.wait(); br.close(); assert not errs, errs
+    run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
+    pieces = []   # exact frames: the old video before and after the scene (re-encoded one at a time, so nothing waits in memory), the new scene between
+    if f0: run("-i", mp4, "-an", "-vf", f"trim=end_frame={f0},setpts=PTS-STARTPTS", *ENC, os.path.join(d, "a.mp4")); pieces.append("a.mp4")
+    pieces.append("part.mp4")
+    if f1 < cuts[-1]: run("-ss", f"{max(0, f1 / FPS - 2):.3f}", "-i", mp4, "-an", "-vf", f"trim=start={min(2, f1 / FPS):.3f},setpts=PTS-STARTPTS", *ENC, os.path.join(d, "c.mp4")); pieces.append("c.mp4")
+    open(os.path.join(d, "cat.txt"), "w").write("".join(f"file '{x}'\n" for x in pieces))
+    tmp = mp4 + ".tmp.mp4"
+    run("-f", "concat", "-safe", "0", "-i", os.path.join(d, "cat.txt"), "-i", mp4, "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", tmp)
+    nf = lambda f: int(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+    assert nf(tmp) == nf(mp4), f"the new video has {nf(tmp)} frames, the old one {nf(mp4)}"
+    os.replace(tmp, mp4); idx_p = os.path.join(WEB, "media", "mv", "index.json")
+    with open("/tmp/mv/index.lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX); idx = json.load(open(idx_p)); e = idx[TAG(stage)][sec]
+        e["src"] = e["src"].split("?")[0] + f"?v={os.path.getsize(mp4)}"; e["up"] = False; json.dump(idx, open(idx_p, "w"), ensure_ascii=False, indent=1)
+    print(f"scene {n} ({spec['scenes'][n]['title']}) rendered again: frames {f0}–{f1}")
+
+
 def cmd_render(stage, unit, sec, preview=None):
     from playwright.sync_api import sync_playwright
     spec, pieces, caps, stops, s = timeline(stage, unit, sec); d = work(stage, sec)
@@ -267,20 +331,10 @@ def cmd_render(stage, unit, sec, preview=None):
         pg.goto("file://" + hp); pg.wait_for_timeout(800)
         assert not errs, errs
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-", "-i", os.path.join(d, "audio.wav"),
-                               "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
+                               *ENC, "-force_key_frames", ",".join(f"{f / FPS:.3f}" for f in scene_cuts(spec)), "-c:a", "aac", "-b:a", "96k",
                                "-shortest", "-movflags", "+faststart", mp4], stdin=subprocess.PIPE)
         stage_el = pg.query_selector("#stage")
-        shot = None; fresh = 0; gb = pg.evaluate("(g => g && (r => [r.x, r.y, r.width, r.height])(g.getBoundingClientRect()))(document.querySelector('.guide'))")
-        for i in range(frames):   # a still picture is photographed twice a second, not 25 times: ~3× faster renders
-            if shot is None or i % 12 == 0 or os.environ.get("EVERY_FRAME") or pg.evaluate(f"busy({i / FPS})"):
-                pg.evaluate(f"seek({i / FPS})"); shot = stage_el.screenshot(type="jpeg", quality=97); fresh += 1; full = None
-            elif gb and pg.evaluate(f"gbusy({i / FPS})"):   # only the talking guide moves: photograph its corner and paste it on the last frame
-                from PIL import Image; import io
-                pg.evaluate(f"seek({i / FPS})"); full = full or Image.open(io.BytesIO(shot)).convert("RGB")
-                part = Image.open(io.BytesIO(pg.screenshot(type="png", clip=dict(x=gb[0], y=gb[1], width=gb[2], height=gb[3]))))
-                frame = full.copy(); frame.paste(part.convert("RGB"), (round(gb[0] * 1.5), round(gb[1] * 1.5))); b = io.BytesIO(); frame.save(b, "JPEG", quality=95)
-                ff.stdin.write(b.getvalue()); continue
-            ff.stdin.write(shot)
+        fresh = shoot(pg, stage_el, 0, frames, ff.stdin)
         print(f"{fresh} of {frames} frames photographed")
         pg.evaluate(f"seek({spec['introEnd'] + 6})"); poster = os.path.join(out_dir, base + "_poster.jpg")
         stage_el.screenshot(path=poster, type="jpeg", quality=85)
@@ -295,7 +349,7 @@ def cmd_render(stage, unit, sec, preview=None):
         fcntl.flock(lk, fcntl.LOCK_EX); idx = json.load(open(idx_p)) if os.path.exists(idx_p) else {}
         idx.setdefault(TAG(stage) if stage > 100 else str(stage), {})[sec] = {"src": f"media/mv/{TAG(stage)}/{base}.mp4?v={os.path.getsize(mp4)}",   # a new render gets a new address, so no browser keeps playing a cached old one
                                              "poster": f"media/mv/{TAG(stage)}/{base}_poster.jpg", "srt": f"media/mv/{TAG(stage)}/{base}.srt",
-                                             "dur": round(real, 2), "captions": caps, "times": stops, "chapters": [[round(sc["start"], 2), sc["title"]] for sc in spec["scenes"]], "up": False, **({"burned": True} if LV(stage) <= 6 else {})}   # set "up": true once the mp4 is in the video storage
+                                             "dur": round(real, 2), "captions": caps, "times": stops, "chapters": [[round(sc["start"], 2), sc["title"]] for sc in spec["scenes"]], "rev": review(spec), "up": False, **({"burned": True} if LV(stage) <= 6 else {})}   # set "up": true once the mp4 is in the video storage
         json.dump(idx, open(idx_p, "w"), ensure_ascii=False, indent=1)
     print(f"{mp4}: {real:.1f}s, {len(caps)} captions, pauses {stops}")
 
@@ -306,4 +360,5 @@ if __name__ == "__main__":
     elif c == "audio": cmd_audio(st, un, sec, sys.argv[5:])
     elif c == "audio1": cmd_audio1(st, un, sec, sys.argv[5])
     elif c == "remix": cmd_remix(st, un, sec)
+    elif c == "scene": cmd_scene(st, un, sec, int(sys.argv[5]))
     elif c == "render": cmd_render(st, un, sec, float(sys.argv[5]) if len(sys.argv) > 5 else None)

@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Science 7–9 new videos: check every lesson written in content/authoring/maths_video/sc{7,8,9}_uNN.py.
+  - the video asks the pause questions of QS, in the same order, and at least 7 of them:
+    ≥ 3 typed (fill in), ≥ 2 match, ≥ 2 others (predict, read, explain)
+  - Practice has ≥ 4 typed, ≥ 2 match and ≥ 3 others; every question has a hint and a reason or model answer
+  - every question's own model answer is marked correct by shared/grade-core.js (the marker the site uses)
+  - once rendered (web/media/mv/index.json): a pause time for every question, inside the video, in order, with a "Watch again" start before it
+Usage: python3 tests/check_sci_video.py [sc8_u08 …]"""
+import glob, importlib, json, os, subprocess, sys
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.join(ROOT, "content", "authoring"))
+mods = sys.argv[1:] or sorted(os.path.basename(f)[:-3] for f in glob.glob(os.path.join(ROOT, "content", "authoring", "maths_video", "sc[789]_u*.py")))
+idx = json.load(open(os.path.join(ROOT, "web", "media", "mv", "index.json")))
+TYPED = ("short", "cloze")
+bad, allq, n = [], [], 0
+for name in mods:
+    M = importlib.import_module(f"maths_video.{name}"); tag = name.split("_")[0]
+    for sec, scenes in M.VIDEOS.items():
+        n += 1; L = f"{tag} {sec}"; qs = M.QS.get(sec, {}); pr = M.PRAC.get(sec, [])
+        asked = [st["pause"] for sc in scenes for st in sc["steps"] if st.get("pause")]
+        if asked != list(qs): bad.append(f"{L}: the video asks {asked}, QS has {list(qs)}")
+        kinds = [q["type"] for q in qs.values()]
+        t, m = sum(k in TYPED for k in kinds), kinds.count("match")
+        if len(kinds) < 7 or t < 3 or m < 2 or len(kinds) - t - m < 2: bad.append(f"{L}: pauses {len(kinds)} (typed {t}, match {m}, other {len(kinds) - t - m})")
+        pk = [q["type"] for q in pr]; t, m = sum(k in TYPED for k in pk), pk.count("match")
+        if t < 4 or m < 2 or len(pk) - t - m < 3: bad.append(f"{L}: new Practice typed {t}, match {m}, other {len(pk) - t - m}")
+        for q in list(qs.values()) + pr:
+            if not q.get("hint") or not (q.get("reason") or q.get("model")): bad.append(f"{L} {q['id']}: needs a hint and a reason")
+            allq.append([L, q])
+        v = idx.get(tag, {}).get(sec)
+        if v:
+            ts = [v["times"].get(k) for k in qs]
+            if None in ts or ts != sorted(ts) or max(ts) > v["dur"] - 2: bad.append(f"{L}: pause times {ts} (video {v['dur']} s)")
+            if any(v.get("rev", {}).get(k, 0) >= v["times"][k] for k in qs if k in v["times"]): bad.append(f"{L}: a Watch again start is not before its pause")
+js = r"""
+const G = require(process.argv[1] + '/shared/grade-core.js'); const L = JSON.parse(require('fs').readFileSync(0, 'utf8')); let bad = 0;
+const right = q => { switch (q.type) { case 'mcq': return q.options.findIndex(o => o.ok); case 'multi': return q.options.map((o, i) => o.ok ? i : -1).filter(i => i >= 0);
+  case 'num': return { v: String(q.answer), u: q.unit }; case 'match': return Object.fromEntries(q.pairs.map(p => [p.l, p.r])); case 'explain': return q.model; case 'order': return q.items.slice();
+  case 'grid': return q.rows.map(r => r.a.slice()); case 'short': return G.answerText(q); case 'cloze': return q.blanks.map(b => b.find(a => !(a[0] === '/' && a.lastIndexOf('/') > 0)) || ''); } return null; };
+for (const [l, q] of L) { const r = G.grade(q, right(q)); if (!r.ok && !(q.type === 'explain' && r.frac >= 0.99)) { bad++; console.log(`✗ ${l} ${q.id} (${q.type}): its model answer is not marked correct ${JSON.stringify(r.fb || '')}`); } }
+console.log(`${L.length} questions marked with their own model answers, ${bad} failed`); process.exit(bad ? 1 : 0);"""
+r = subprocess.run(["node", "-e", js, ROOT], input=json.dumps(allq), capture_output=True, text=True)
+print(r.stdout.strip() or r.stderr.strip())
+for b in bad: print("✗", b)
+print(f"{n} lessons checked, {len(bad)} problems")
+sys.exit(1 if bad or r.returncode else 0)
