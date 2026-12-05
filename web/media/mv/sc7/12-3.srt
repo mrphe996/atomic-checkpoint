@@ -1,0 +1,107 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:04,520
+Lesson 12.3: Measuring current.
+
+4
+00:00:04,570 --> 00:00:14,100
+In this lesson, you will learn to measure current in amperes with an ammeter in series and recognise that current is the same everywhere in a series circuit.
+
+5
+00:00:14,150 --> 00:00:24,440
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,490 --> 00:00:29,090
+Electric current is the flow of charge carried by electrons around a circuit.
+
+7
+00:00:29,140 --> 00:00:33,430
+It's measured in amperes, or amps for short, symbol A, using an ammeter.
+
+8
+00:00:33,480 --> 00:00:38,260
+The current tells us how much charge flows past a point every second.
+
+9
+00:00:38,310 --> 00:00:40,710
+Which way does current flow?
+
+10
+00:00:40,760 --> 00:00:45,460
+Early scientists thought it flowed from the positive terminal to the negative,
+
+11
+00:00:45,510 --> 00:00:48,140
+and we still call this conventional current.
+
+12
+00:00:48,190 --> 00:00:52,830
+But when electrons were discovered, they turned out to flow the opposite way:
+
+13
+00:00:52,880 --> 00:00:55,080
+from negative to positive!
+
+14
+00:00:55,130 --> 00:01:00,330
+A student puts three ammeters in a series circuit with a cell and two lamps:
+
+15
+00:01:00,380 --> 00:01:05,160
+before the first lamp, between the lamps, and after the second lamp.
+
+16
+00:01:05,210 --> 00:01:08,820
+All three ammeters read 0.30 amps.
+
+17
+00:01:08,870 --> 00:01:14,490
+Pause and decide: what does this tell you about the current in a series circuit?
+
+18
+00:01:14,540 --> 00:01:17,380
+Is any current used up by the lamps?
+
+19
+00:01:17,430 --> 00:01:22,480
+To measure the current through a component, connect the ammeter in series:
+
+20
+00:01:22,530 --> 00:01:25,450
+in one continuous line with it, with no branches.
+
+21
+00:01:25,500 --> 00:01:31,460
+The red, positive terminal of the ammeter connects towards the positive end of the cell.
+
+22
+00:01:31,510 --> 00:01:36,660
+Put ammeters at different points in a series circuit with several lamps,
+
+23
+00:01:36,710 --> 00:01:39,490
+and they all show the same reading!
+
+24
+00:01:39,540 --> 00:01:43,600
+The current is the same everywhere in a series circuit.
+
+25
+00:01:43,650 --> 00:01:46,480
+It isn't used up as it flows through each lamp.
+
+26
+00:01:46,530 --> 00:01:49,980
+The energy is transferred to the lamps as light and heat,
+
+27
+00:01:50,030 --> 00:01:52,273
+but the charge keeps flowing.

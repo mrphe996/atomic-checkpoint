@@ -378777,6 +378777,882 @@
    "up": true,
    "burned": true,
    "reframed": true
+  },
+  "12.1": {
+   "src": "media/mv/sc7/12-1.mp4?v=8159364",
+   "poster": "media/mv/sc7/12-1_poster.jpg",
+   "srt": "media/mv/sc7/12-1.srt",
+   "dur": 194.97,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.71,
+     "Stage 7 Science."
+    ],
+    [
+     2.69,
+     "Lesson 12.1: Conductors and insulators."
+    ],
+    [
+     5.09,
+     "In this lesson, you will learn to describe electricity as a flow of electrons and classify materials as conductors or insulators."
+    ],
+    [
+     13.02,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.43,
+     "Welcome to Unit 12: Electricity."
+    ],
+    [
+     26.82,
+     "Electricity carries energy to our homes, schools and even cars."
+    ],
+    [
+     31.36,
+     "Every time you press a switch, you close an electrical circuit."
+    ],
+    [
+     35.16,
+     "How do circuits work, and how can we use electricity without wasting it?"
+    ],
+    [
+     39.51,
+     "Let's find out."
+    ],
+    [
+     41.09,
+     "All matter is made of atoms, and atoms contain even smaller particles: protons,"
+    ],
+    [
+     46.49,
+     "neutrons and electrons. Electrons have a negative charge."
+    ],
+    [
+     50.61,
+     "In some materials, like metals,"
+    ],
+    [
+     53.24,
+     "some electrons are free to leave their atoms and move between them."
+    ],
+    [
+     57.32,
+     "They can be made to flow in one direction,"
+    ],
+    [
+     59.88,
+     "carrying their charge with them."
+    ],
+    [
+     62.48,
+     "This flow of electrons is electricity."
+    ],
+    [
+     66.36,
+     "A steel coin, a plastic ruler,"
+    ],
+    [
+     68.78,
+     "the graphite 'lead' of a pencil and a rubber eraser are placed,"
+    ],
+    [
+     72.62,
+     "one at a time, in the gap of a simple circuit."
+    ],
+    [
+     75.41,
+     "Predict: which ones will make the lamp light?"
+    ],
+    [
+     78.15,
+     "Pause and decide."
+    ],
+    [
+     79.85,
+     "Watch. Each material is clipped into the gap in turn."
+    ],
+    [
+     84.59,
+     "The lamp lights with the coin, and glows dimly with the graphite."
+    ],
+    [
+     89.28,
+     "It stays off with the plastic ruler and the rubber eraser."
+    ],
+    [
+     93.48,
+     "Explain what you saw."
+    ],
+    [
+     95.49,
+     "The steel coin is a metal, a good conductor with free electrons,"
+    ],
+    [
+     99.35,
+     "so current flows and the lamp lights."
+    ],
+    [
+     101.58,
+     "Graphite is a non-metal, but it is unusual: it conducts,"
+    ],
+    [
+     104.96,
+     "though not as well as a metal."
+    ],
+    [
+     106.77,
+     "Plastic and rubber are insulators: their electrons are not free to move,"
+    ],
+    [
+     111.12,
+     "so no current flows."
+    ],
+    [
+     112.32,
+     "Pause and explain it in your own words."
+    ],
+    [
+     115.34,
+     "Materials that let electrons flow through them freely are electrical conductors."
+    ],
+    [
+     120.78,
+     "Metals such as copper,"
+    ],
+    [
+     122.12,
+     "gold and iron are good conductors because they have many free electrons."
+    ],
+    [
+     127.12,
+     "In electrical insulators, like plastic, glass and rubber,"
+    ],
+    [
+     131.29,
+     "electrons are not free to move, so they stop electricity flowing."
+    ],
+    [
+     135.2,
+     "On electricity pylons, glass insulators stop the current flowing"
+    ],
+    [
+     139.06,
+     "from the cables down into the metal poles."
+    ],
+    [
+     142.25,
+     "To test a material, place it in a gap in a simple circuit."
+    ],
+    [
+     146.52,
+     "If the lamp lights up, the material has completed the circuit,"
+    ],
+    [
+     150.29,
+     "so it is a conductor."
+    ],
+    [
+     151.57,
+     "Here, a metal coin lights the lamp."
+    ],
+    [
+     154.36,
+     "An electric kettle's plug and cord have metal inside to carry the current,"
+    ],
+    [
+     159.46,
+     "but they are covered in plastic, an insulator."
+    ],
+    [
+     162.25,
+     "That's why we can touch them safely."
+    ],
+    [
+     165.12,
+     "People who work with electricity wear insulating rubber gloves and shoes with rubber soles,"
+    ],
+    [
+     171.38,
+     "because rubber doesn't conduct electricity."
+    ],
+    [
+     174.66,
+     "If we touch an exposed wire,"
+    ],
+    [
+     177.09,
+     "electrons can flow through our body into the ground,"
+    ],
+    [
+     180.24,
+     "giving us an electric shock."
+    ],
+    [
+     181.94,
+     "Copper is one of the best conductors,"
+    ],
+    [
+     184.18,
+     "so it's used for wiring in buildings."
+    ],
+    [
+     186.42,
+     "Long overhead cables use aluminium, which is cheaper and lighter."
+    ]
+   ],
+   "times": {
+    "s7u12v1k1": 62.34,
+    "s7u12v1k2": 79.54,
+    "s7u12v1k3": 115.04,
+    "s7u12v1k4": 135.04,
+    "s7u12v1k5": 154.14,
+    "s7u12v1k6": 174.44,
+    "s7u12v1k7": 190.54
+   },
+   "chapters": [
+    [
+     23.43,
+     "Electricity"
+    ],
+    [
+     41.09,
+     "What is electricity?"
+    ],
+    [
+     66.36,
+     "Predict, watch, explain: which materials conduct?"
+    ],
+    [
+     115.34,
+     "Conductors and insulators"
+    ],
+    [
+     154.36,
+     "Staying safe with electricity"
+    ]
+   ],
+   "rev": {
+    "s7u12v1k1": 41.086,
+    "s7u12v1k2": 66.356,
+    "s7u12v1k3": 66.356,
+    "s7u12v1k4": 115.336,
+    "s7u12v1k5": 115.336,
+    "s7u12v1k6": 154.356,
+    "s7u12v1k7": 154.356
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "12.2": {
+   "src": "media/mv/sc7/12-2.mp4?v=6084568",
+   "poster": "media/mv/sc7/12-2_poster.jpg",
+   "srt": "media/mv/sc7/12-2.srt",
+   "dur": 159.07,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.68,
+     "Lesson 12.2: Electrical circuits."
+    ],
+    [
+     4.71,
+     "In this lesson, you will learn to explain open and closed circuits and draw circuit diagrams using standard symbols."
+    ],
+    [
+     11.81,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.19,
+     "An electrical circuit is a complete path that electrons can flow around."
+    ],
+    [
+     26.45,
+     "Energy stored in the cell is transferred electrically through the wires to the lamp."
+    ],
+    [
+     31.43,
+     "When there is a continuous path, it's a closed circuit,"
+    ],
+    [
+     34.68,
+     "and the lamp lights up."
+    ],
+    [
+     36.71,
+     "If there's a gap or break, electrons can't flow."
+    ],
+    [
+     40.34,
+     "It's an open circuit, and the lamp goes out."
+    ],
+    [
+     42.99,
+     "Flipping a light switch to off opens the circuit."
+    ],
+    [
+     46.61,
+     "The cell drives the electrons,"
+    ],
+    [
+     49.15,
+     "and two or more cells joined together make a battery."
+    ],
+    [
+     52.35,
+     "A switch lets us open or close the circuit whenever we want."
+    ],
+    [
+     56.63,
+     "Every switch opens or closes a circuit."
+    ],
+    [
+     59.65,
+     "Here are four you might use today."
+    ],
+    [
+     62.42,
+     "In a torch, sliding the switch closes the circuit,"
+    ],
+    [
+     66.2,
+     "so current flows from the cells through the lamp."
+    ],
+    [
+     69.85,
+     "A doorbell button is a push switch."
+    ],
+    [
+     72.72,
+     "Pressing it closes the circuit and the bell rings;"
+    ],
+    [
+     75.77,
+     "letting go opens it again."
+    ],
+    [
+     78.02,
+     "A fridge has a small switch in the door frame."
+    ],
+    [
+     81.54,
+     "Opening the door closes the circuit and the light comes on."
+    ],
+    [
+     85.78,
+     "Traffic lights use automatic switches, controlled by a timer,"
+    ],
+    [
+     90.21,
+     "to open and close the circuit for each coloured lamp."
+    ],
+    [
+     94.08,
+     "Pause and decide: when the fridge door is shut,"
+    ],
+    [
+     97.7,
+     "is the light's circuit open or closed?"
+    ],
+    [
+     100.69,
+     "Instead of drawing real pictures, scientists draw circuit diagrams using symbols."
+    ],
+    [
+     106.16,
+     "Here are the electrical cell, a battery of cells, a lamp,"
+    ],
+    [
+     109.58,
+     "and an open switch."
+    ],
+    [
+     111.4,
+     "And here are a closed switch, an ammeter, a buzzer and a wire."
+    ],
+    [
+     116.62,
+     "In the cell symbol, the long line is the positive terminal,"
+    ],
+    [
+     120.92,
+     "and the short line is the negative terminal."
+    ],
+    [
+     123.58,
+     "Wires are drawn as straight lines."
+    ],
+    [
+     126.28,
+     "Let's try a worked example."
+    ],
+    [
+     128.52,
+     "A student builds a doorbell with a cell, wires and a buzzer."
+    ],
+    [
+     132.17,
+     "What else should the circuit have?"
+    ],
+    [
+     134.89,
+     "A switch! Nobody wants a doorbell that never stops ringing."
+    ],
+    [
+     139.95,
+     "Now draw the circuit diagram: start with the cell,"
+    ],
+    [
+     143.67,
+     "then add the buzzer and a closed switch, in any order,"
+    ],
+    [
+     146.91,
+     "and join them with straight wires."
+    ],
+    [
+     148.94,
+     "Electricity travels incredibly fast,"
+    ],
+    [
+     151.1,
+     "so the buzzer sounds the moment you press the switch!"
+    ]
+   ],
+   "times": {
+    "s7u12v2k1": 42.79,
+    "s7u12v2k2": 52.19,
+    "s7u12v2k3": 93.89,
+    "s7u12v2k4": 100.39,
+    "s7u12v2k5": 123.39,
+    "s7u12v2k6": 139.79,
+    "s7u12v2k7": 154.59
+   },
+   "chapters": [
+    [
+     22.19,
+     "Open and closed circuits"
+    ],
+    [
+     56.63,
+     "Real life: switches all around us"
+    ],
+    [
+     100.69,
+     "Circuit symbols"
+    ],
+    [
+     126.28,
+     "Worked example: a doorbell circuit"
+    ]
+   ],
+   "rev": {
+    "s7u12v2k1": 22.19,
+    "s7u12v2k2": 22.19,
+    "s7u12v2k3": 56.629999999999995,
+    "s7u12v2k4": 56.629999999999995,
+    "s7u12v2k5": 100.69,
+    "s7u12v2k6": 126.28,
+    "s7u12v2k7": 126.28
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "12.3": {
+   "src": "media/mv/sc7/12-3.mp4?v=5237232",
+   "poster": "media/mv/sc7/12-3_poster.jpg",
+   "srt": "media/mv/sc7/12-3.srt",
+   "dur": 116.52,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.68,
+     "Lesson 12.3: Measuring current."
+    ],
+    [
+     4.57,
+     "In this lesson, you will learn to measure current in amperes with an ammeter in series and recognise that current is the same everywhere in a series circuit."
+    ],
+    [
+     14.15,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.49,
+     "Electric current is the flow of charge carried by electrons around a circuit."
+    ],
+    [
+     29.14,
+     "It's measured in amperes, or amps for short, symbol A, using an ammeter."
+    ],
+    [
+     33.48,
+     "The current tells us how much charge flows past a point every second."
+    ],
+    [
+     38.31,
+     "Which way does current flow?"
+    ],
+    [
+     40.76,
+     "Early scientists thought it flowed from the positive terminal to the negative,"
+    ],
+    [
+     45.51,
+     "and we still call this conventional current."
+    ],
+    [
+     48.19,
+     "But when electrons were discovered, they turned out to flow the opposite way:"
+    ],
+    [
+     52.88,
+     "from negative to positive!"
+    ],
+    [
+     55.13,
+     "A student puts three ammeters in a series circuit with a cell and two lamps:"
+    ],
+    [
+     60.38,
+     "before the first lamp, between the lamps, and after the second lamp."
+    ],
+    [
+     65.21,
+     "All three ammeters read 0.30 amps."
+    ],
+    [
+     68.87,
+     "Pause and decide: what does this tell you about the current in a series circuit?"
+    ],
+    [
+     74.54,
+     "Is any current used up by the lamps?"
+    ],
+    [
+     77.43,
+     "To measure the current through a component, connect the ammeter in series:"
+    ],
+    [
+     82.53,
+     "in one continuous line with it, with no branches."
+    ],
+    [
+     85.5,
+     "The red, positive terminal of the ammeter connects towards the positive end of the cell."
+    ],
+    [
+     91.51,
+     "Put ammeters at different points in a series circuit with several lamps,"
+    ],
+    [
+     96.71,
+     "and they all show the same reading!"
+    ],
+    [
+     99.54,
+     "The current is the same everywhere in a series circuit."
+    ],
+    [
+     103.65,
+     "It isn't used up as it flows through each lamp."
+    ],
+    [
+     106.53,
+     "The energy is transferred to the lamps as light and heat,"
+    ],
+    [
+     110.03,
+     "but the charge keeps flowing."
+    ]
+   ],
+   "times": {
+    "s7u12v3k1": 38.19,
+    "s7u12v3k2": 47.99,
+    "s7u12v3k3": 54.79,
+    "s7u12v3k4": 68.69,
+    "s7u12v3k5": 77.09,
+    "s7u12v3k6": 91.29,
+    "s7u12v3k7": 111.89
+   },
+   "chapters": [
+    [
+     24.49,
+     "Electric current"
+    ],
+    [
+     55.13,
+     "Real data: ammeters around a series circuit"
+    ],
+    [
+     77.43,
+     "Connecting an ammeter"
+    ]
+   ],
+   "rev": {
+    "s7u12v3k1": 24.49,
+    "s7u12v3k2": 24.49,
+    "s7u12v3k3": 24.49,
+    "s7u12v3k4": 55.129999999999995,
+    "s7u12v3k5": 55.129999999999995,
+    "s7u12v3k6": 77.42999999999999,
+    "s7u12v3k7": 77.42999999999999
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "12.4": {
+   "src": "media/mv/sc7/12-4.mp4?v=6315840",
+   "poster": "media/mv/sc7/12-4_poster.jpg",
+   "srt": "media/mv/sc7/12-4.srt",
+   "dur": 171.47,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.68,
+     "Lesson 12.4: Changing the current."
+    ],
+    [
+     4.76,
+     "In this lesson, you will learn to predict how adding cells or lamps in series changes the current and lamp brightness."
+    ],
+    [
+     11.97,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.33,
+     "Cells provide the push that moves charges around a circuit."
+    ],
+    [
+     25.95,
+     "Add a second cell in series, and the push is bigger,"
+    ],
+    [
+     29.14,
+     "so more current flows and the lamp shines more brightly."
+    ],
+    [
+     32.58,
+     "But careful: too many cells can damage a lamp!"
+    ],
+    [
+     36.06,
+     "Now add a second lamp in series."
+    ],
+    [
+     38.78,
+     "Lamps make it harder for electrons to flow."
+    ],
+    [
+     41.46,
+     "We call this resistance."
+    ],
+    [
+     42.95,
+     "Two lamps give more resistance, so less current flows,"
+    ],
+    [
+     46.31,
+     "and each lamp is dimmer than a single lamp."
+    ],
+    [
+     49.66,
+     "The same cell is used each time, and one, two,"
+    ],
+    [
+     53.14,
+     "then three identical lamps are connected in series."
+    ],
+    [
+     56.33,
+     "The current is measured each time."
+    ],
+    [
+     59.11,
+     "With one lamp the current is 0.40 amps."
+    ],
+    [
+     62.29,
+     "With two lamps it falls to about 0.21 amps,"
+    ],
+    [
+     64.99,
+     "and with three lamps to 0.14 amps."
+    ],
+    [
+     67.12,
+     "The lamps also get dimmer."
+    ],
+    [
+     69.42,
+     "Pause and decide: why does adding lamps make the current smaller?"
+    ],
+    [
+     74.95,
+     "On the International Space Station,"
+    ],
+    [
+     77.71,
+     "every room is packed with electrical circuits controlling life support and communication."
+    ],
+    [
+     83.2,
+     "Huge solar cells absorb energy from sunlight to power them all."
+    ],
+    [
+     87.75,
+     "Without gravity, astronauts' muscles lose strength,"
+    ],
+    [
+     91.61,
+     "so they must exercise for hours every day."
+    ],
+    [
+     94.19,
+     "Scientists are testing electrical muscle stimulation:"
+    ],
+    [
+     97.44,
+     "controlled electric currents that make muscles work and grow stronger."
+    ],
+    [
+     101.74,
+     "Doctors already use it to help injured and elderly patients."
+    ],
+    [
+     105.42,
+     "Electric current can do far more than light a lamp!"
+    ],
+    [
+     109.22,
+     "Now it is your turn to shine!"
+    ],
+    [
+     111.65,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     116.3,
+     "Question 1: Why are metals good electrical conductors?"
+    ],
+    [
+     120.49,
+     "Pause the video now."
+    ],
+    [
+     122.43,
+     "Answer: They have free electrons that can move between atoms."
+    ],
+    [
+     127.72,
+     "Question 2: What is the difference between an open and a closed circuit?"
+    ],
+    [
+     133.01,
+     "Pause the video now."
+    ],
+    [
+     134.94,
+     "Answer: A closed circuit is a complete path so current flows;"
+    ],
+    [
+     139.53,
+     "an open circuit has a gap."
+    ],
+    [
+     141.84,
+     "Question 3: How must an ammeter be connected?"
+    ],
+    [
+     145.48,
+     "Pause the video now."
+    ],
+    [
+     147.42,
+     "Answer: In series, with its positive terminal towards the + end of the cell."
+    ],
+    [
+     153.79,
+     "Question 4: What happens to the current if you add more lamps in series?"
+    ],
+    [
+     159.07,
+     "Pause the video now."
+    ],
+    [
+     161.0,
+     "Answer: Resistance increases, so the current decreases and the lamps are dimmer."
+    ]
+   ],
+   "times": {
+    "s7u12v4k1": 32.43,
+    "s7u12v4k2": 41.33,
+    "s7u12v4k3": 49.33,
+    "s7u12v4k4": 74.63,
+    "s7u12v4k5": 108.83,
+    "s7u12v4k6": 120.33,
+    "s7u12v4k7": 158.93
+   },
+   "chapters": [
+    [
+     22.33,
+     "Adding cells and lamps"
+    ],
+    [
+     49.66,
+     "Real data: adding lamps in series"
+    ],
+    [
+     74.95,
+     "Wired for space"
+    ],
+    [
+     109.22,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s7u12v4k1": 22.327,
+    "s7u12v4k2": 22.327,
+    "s7u12v4k3": 22.327,
+    "s7u12v4k4": 49.657,
+    "s7u12v4k5": 74.947,
+    "s7u12v4k6": 109.217,
+    "s7u12v4k7": 109.217
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  }
 }
