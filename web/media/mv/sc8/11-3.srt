@@ -1,0 +1,183 @@
+1
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
+
+2
+00:00:01,710 --> 00:00:02,640
+Stage 8 Science.
+
+3
+00:00:02,690 --> 00:00:04,850
+Lesson 11.3: Uses of electromagnets.
+
+4
+00:00:04,900 --> 00:00:10,870
+In this lesson, you will learn to describe uses of electromagnets in homes, industry and medicine.
+
+5
+00:00:10,920 --> 00:00:21,280
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,330 --> 00:00:25,650
+Electromagnets are everywhere. A loudspeaker has a coil behind its cone:
+
+7
+00:00:25,700 --> 00:00:30,690
+changing current makes a changing magnetic field that moves the cone, making sound.
+
+8
+00:00:30,740 --> 00:00:33,360
+Electric bells, motors in blenders and fans,
+
+9
+00:00:33,410 --> 00:00:36,930
+and computer hard drives all use electromagnets.
+
+10
+00:00:36,980 --> 00:00:41,930
+In industry, giant electromagnets on cranes lift scrap iron and steel,
+
+11
+00:00:41,980 --> 00:00:43,580
+then switch off to drop it.
+
+12
+00:00:43,630 --> 00:00:47,800
+Recycling plants use them to pull magnetic metals out of mixed waste.
+
+13
+00:00:47,850 --> 00:00:53,090
+Power station generators use spinning electromagnets to produce electricity.
+
+14
+00:00:53,140 --> 00:00:56,530
+In hospitals, MRI scanners use a huge magnet
+
+15
+00:00:56,580 --> 00:00:58,910
+to line up hydrogen atoms in your body.
+
+16
+00:00:58,960 --> 00:01:02,220
+Radio waves knock them out of line; as they flip back,
+
+17
+00:01:02,270 --> 00:01:07,890
+they release energy, which the scanner uses to build detailed pictures inside you.
+
+18
+00:01:07,940 --> 00:01:11,920
+Electromagnets are hidden inside many everyday things.
+
+19
+00:01:11,970 --> 00:01:13,960
+Here are four of them.
+
+20
+00:01:14,010 --> 00:01:19,260
+In an electric doorbell, pressing the button switches on an electromagnet.
+
+21
+00:01:19,310 --> 00:01:23,550
+It pulls a metal striker onto the bell, and the bell rings.
+
+22
+00:01:23,600 --> 00:01:27,650
+Some security doors are held shut by an electromagnet.
+
+23
+00:01:27,700 --> 00:01:29,150
+When a card is accepted,
+
+24
+00:01:29,200 --> 00:01:32,730
+the current is switched off and the door opens.
+
+25
+00:01:32,780 --> 00:01:35,150
+In speakers and headphones,
+
+26
+00:01:35,200 --> 00:01:38,960
+a changing current in a coil makes a changing magnetic field,
+
+27
+00:01:39,010 --> 00:01:41,790
+which moves a cone and makes sound.
+
+28
+00:01:41,840 --> 00:01:47,310
+At recycling centres, an electromagnet lifts steel cans out of mixed rubbish,
+
+29
+00:01:47,360 --> 00:01:50,090
+leaving the aluminium cans behind.
+
+30
+00:01:50,140 --> 00:01:55,130
+All of these work because an electromagnet can be switched on and off,
+
+31
+00:01:55,180 --> 00:01:57,290
+and its strength can be controlled.
+
+32
+00:01:57,340 --> 00:02:01,290
+Pause and think of one more device that might use one.
+
+33
+00:02:01,340 --> 00:02:03,710
+Now it is your turn to shine!
+
+34
+00:02:03,760 --> 00:02:08,320
+Pause the video after each question and try to answer it first.
+
+35
+00:02:08,370 --> 00:02:13,270
+Question 1: What happens when two North poles are brought together?
+
+36
+00:02:13,320 --> 00:02:15,190
+Pause the video now.
+
+37
+00:02:15,240 --> 00:02:17,970
+Answer: They repel.
+
+38
+00:02:18,020 --> 00:02:21,400
+Question 2: Name three magnetic materials.
+
+39
+00:02:21,450 --> 00:02:23,360
+Pause the video now.
+
+40
+00:02:23,410 --> 00:02:27,670
+Answer: Iron, nickel and cobalt (also steel).
+
+41
+00:02:27,720 --> 00:02:32,200
+Question 3: Give two ways to make an electromagnet stronger.
+
+42
+00:02:32,250 --> 00:02:34,110
+Pause the video now.
+
+43
+00:02:34,160 --> 00:02:38,730
+Answer: More turns, more current, or an iron core.
+
+44
+00:02:38,780 --> 00:02:44,650
+Question 4: Why are electromagnets used in scrapyards instead of permanent magnets?
+
+45
+00:02:44,700 --> 00:02:46,550
+Pause the video now.
+
+46
+00:02:46,600 --> 00:02:51,010
+Answer: They can be switched off to drop the metal.

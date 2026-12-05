@@ -1,0 +1,143 @@
+1
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
+
+2
+00:00:01,710 --> 00:00:02,640
+Stage 8 Science.
+
+3
+00:00:02,690 --> 00:00:04,360
+Lesson 11.2: Electromagnets.
+
+4
+00:00:04,410 --> 00:00:12,040
+In this lesson, you will learn to describe how to make an electromagnet and investigate the factors that change its strength.
+
+5
+00:00:12,090 --> 00:00:22,440
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,490 --> 00:00:26,440
+The Danish scientist Hans Christian Ørsted noticed that a compass
+
+7
+00:00:26,490 --> 00:00:29,950
+needle moved whenever he switched on an electric current.
+
+8
+00:00:30,000 --> 00:00:32,110
+Electricity and magnetism interact!
+
+9
+00:00:32,160 --> 00:00:36,410
+Any wire carrying a current has a magnetic field around it.
+
+10
+00:00:36,460 --> 00:00:40,370
+Wind insulated wire into a coil around an iron nail,
+
+11
+00:00:40,420 --> 00:00:42,720
+and connect it to a cell and a switch.
+
+12
+00:00:42,770 --> 00:00:46,380
+Close the switch: current flows, the coil becomes a magnet,
+
+13
+00:00:46,430 --> 00:00:50,290
+the iron core is magnetised, and it picks up steel paper clips.
+
+14
+00:00:50,340 --> 00:00:52,500
+This is an electromagnet.
+
+15
+00:00:52,550 --> 00:00:58,250
+Open the switch: the current stops, the magnetism disappears, and the clips drop.
+
+16
+00:00:58,300 --> 00:01:02,830
+That's what makes electromagnets so useful: we can switch them on and off.
+
+17
+00:01:02,880 --> 00:01:05,310
+But don't leave the current on too long,
+
+18
+00:01:05,360 --> 00:01:07,470
+as the wire can get hot.
+
+19
+00:01:07,520 --> 00:01:10,720
+How can we make an electromagnet stronger?
+
+20
+00:01:10,770 --> 00:01:12,860
+First, add more turns to the coil.
+
+21
+00:01:12,910 --> 00:01:16,350
+Each turn adds to the overall magnetic field.
+
+22
+00:01:16,400 --> 00:01:20,470
+Second, increase the current flowing through the coil,
+
+23
+00:01:20,520 --> 00:01:22,540
+for example by adding more cells.
+
+24
+00:01:22,590 --> 00:01:26,150
+The bigger the current, the stronger the field.
+
+25
+00:01:26,200 --> 00:01:31,710
+Third, use an iron or steel core, which concentrates the magnetic field lines.
+
+26
+00:01:31,760 --> 00:01:35,660
+To test a factor fairly, change only one at a time: for example,
+
+27
+00:01:35,710 --> 00:01:39,180
+count the paper clips picked up with 10, 20 and 30 turns,
+
+28
+00:01:39,230 --> 00:01:42,200
+keeping the current and core the same.
+
+29
+00:01:42,250 --> 00:01:45,860
+A class makes an electromagnet with an iron nail,
+
+30
+00:01:45,910 --> 00:01:47,730
+using the same cell each time.
+
+31
+00:01:47,780 --> 00:01:53,120
+They count how many paper clips it picks up with different numbers of turns.
+
+32
+00:01:53,170 --> 00:01:56,020
+With 10 turns it picks up 3 clips.
+
+33
+00:01:56,070 --> 00:01:59,870
+With 20 turns it picks up 6, and with 30 turns, 9.
+
+34
+00:01:59,920 --> 00:02:05,910
+The points rise in an almost straight line: more turns, more paper clips.
+
+35
+00:02:05,960 --> 00:02:09,870
+Pause and decide: what is the independent variable,
+
+36
+00:02:09,920 --> 00:02:13,540
+and how many clips would you expect with 60 turns?
