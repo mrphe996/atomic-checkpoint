@@ -1,0 +1,475 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 7 Science.
+
+3
+00:00:02,650 --> 00:00:04,590
+Lesson 1.2: How do we do science?
+
+4
+00:00:04,640 --> 00:00:11,650
+In this lesson, you will learn to follow the steps of scientific enquiry and decide whether a hypothesis is testable.
+
+5
+00:00:11,700 --> 00:00:21,890
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,940 --> 00:00:25,200
+To practise science well, we need the right attitudes.
+
+7
+00:00:25,250 --> 00:00:28,380
+Curiosity makes us want to find out how things work.
+
+8
+00:00:28,430 --> 00:00:32,640
+Perseverance means we keep going when things get difficult.
+
+9
+00:00:32,690 --> 00:00:36,940
+Open-mindedness means listening to other people's ideas,
+
+10
+00:00:36,990 --> 00:00:40,890
+and being co-operative means working well in a team.
+
+11
+00:00:40,940 --> 00:00:45,500
+Flexibility lets us change our plans when there is a better way.
+
+12
+00:00:45,550 --> 00:00:50,720
+Being objective and fair means accepting a result even if we don't like it.
+
+13
+00:00:50,770 --> 00:00:56,680
+Healthy scepticism means asking questions instead of believing everything we hear.
+
+14
+00:00:56,730 --> 00:01:01,170
+And integrity means always being truthful about our results.
+
+15
+00:01:01,220 --> 00:01:05,450
+Scientists work in a special way called scientific enquiry.
+
+16
+00:01:05,500 --> 00:01:08,990
+Let's follow an example about frozen ice pops.
+
+17
+00:01:09,040 --> 00:01:11,640
+It starts with an observation:
+
+18
+00:01:11,690 --> 00:01:15,610
+ice pops take longer to freeze than plain ice cubes.
+
+19
+00:01:15,660 --> 00:01:17,920
+This leads to a question:
+
+20
+00:01:17,970 --> 00:01:21,690
+why do ice pops take longer to freeze than water?
+
+21
+00:01:21,740 --> 00:01:25,270
+A hypothesis is an idea that might explain it:
+
+22
+00:01:25,320 --> 00:01:29,700
+the speed of freezing depends on how much sugar is dissolved.
+
+23
+00:01:29,750 --> 00:01:33,060
+From the hypothesis we make a prediction:
+
+24
+00:01:33,110 --> 00:01:37,130
+solutions with more sugar will take longer to freeze.
+
+25
+00:01:37,180 --> 00:01:41,500
+Then we test it with an investigation: five identical bags,
+
+26
+00:01:41,550 --> 00:01:44,840
+the same volume of liquid, different amounts of sugar,
+
+27
+00:01:44,890 --> 00:01:46,980
+all in the same freezer.
+
+28
+00:01:47,030 --> 00:01:50,640
+The bags with more sugar took longer to freeze.
+
+29
+00:01:50,690 --> 00:01:55,250
+The evidence supports the hypothesis, so we reach a conclusion.
+
+30
+00:01:55,300 --> 00:01:58,480
+If the results had not been as expected,
+
+31
+00:01:58,530 --> 00:02:00,730
+the hypothesis would need to change.
+
+32
+00:02:00,780 --> 00:02:02,580
+Science is a cycle!
+
+33
+00:02:02,630 --> 00:02:05,370
+A good hypothesis must be testable.
+
+34
+00:02:05,420 --> 00:02:09,780
+That means an experiment can support it or show it is wrong.
+
+35
+00:02:09,830 --> 00:02:14,760
+Plants grow faster under blue light than red light: this is testable.
+
+36
+00:02:14,810 --> 00:02:19,300
+We can grow plants under each colour and measure their heights.
+
+37
+00:02:19,350 --> 00:02:23,610
+Plants are happier under blue light: this is not testable,
+
+38
+00:02:23,660 --> 00:02:27,670
+because there is no way to measure a plant's happiness.
+
+39
+00:02:27,720 --> 00:02:31,280
+Testable hypotheses often link two variables.
+
+40
+00:02:31,330 --> 00:02:34,450
+A variable is anything that can change.
+
+41
+00:02:34,500 --> 00:02:38,460
+The independent variable is the one we change on purpose,
+
+42
+00:02:38,510 --> 00:02:41,420
+for example how long we heat some water.
+
+43
+00:02:41,470 --> 00:02:45,850
+The dependent variable is the one that changes as a result,
+
+44
+00:02:45,900 --> 00:02:49,090
+for example the temperature of the water.
+
+45
+00:02:49,140 --> 00:02:53,100
+That's why hypotheses often use the words depends on:
+
+46
+00:02:53,150 --> 00:02:57,600
+the temperature of the water depends on how long it is heated.
+
+47
+00:02:57,650 --> 00:03:01,500
+Scientists often use models to explain their ideas.
+
+48
+00:03:01,550 --> 00:03:05,330
+Models make difficult ideas easier to understand.
+
+49
+00:03:05,380 --> 00:03:09,290
+The particle model pictures matter as tiny particles.
+
+50
+00:03:09,340 --> 00:03:11,300
+In a solid they vibrate in place,
+
+51
+00:03:11,350 --> 00:03:13,680
+in a liquid they slide past each other,
+
+52
+00:03:13,730 --> 00:03:16,160
+and in a gas they move freely.
+
+53
+00:03:16,210 --> 00:03:20,640
+Models can be ideas we imagine, physical models we can touch,
+
+54
+00:03:20,690 --> 00:03:26,620
+or computer models. Computer models of the atmosphere are used to forecast the weather.
+
+55
+00:03:26,670 --> 00:03:30,070
+But remember: every model has limitations.
+
+56
+00:03:30,120 --> 00:03:33,710
+No model represents the real world completely.
+
+57
+00:03:33,760 --> 00:03:36,900
+To test a hypothesis, we make a prediction,
+
+58
+00:03:36,950 --> 00:03:38,950
+often using the words if and then.
+
+59
+00:03:39,000 --> 00:03:43,050
+If we heat the water for longer, then it will get hotter.
+
+60
+00:03:43,100 --> 00:03:48,060
+We must make sure only the independent variable can affect the result.
+
+61
+00:03:48,110 --> 00:03:52,270
+All the other variables, called control variables, are kept the same:
+
+62
+00:03:52,320 --> 00:03:55,610
+the volume of water, the beaker, the burner.
+
+63
+00:03:55,660 --> 00:04:01,190
+When only the independent variable changes, we call it a fair test.
+
+64
+00:04:01,240 --> 00:04:04,310
+Not every investigation is a fair test.
+
+65
+00:04:04,360 --> 00:04:07,900
+Some questions, like how an animal burrows into the ground,
+
+66
+00:04:07,950 --> 00:04:10,760
+are answered by careful observation.
+
+67
+00:04:10,810 --> 00:04:13,910
+Here is a real question from winter roads:
+
+68
+00:04:13,960 --> 00:04:15,790
+does salt make ice melt faster?
+
+69
+00:04:15,840 --> 00:04:19,490
+Predict: which beaker will have more water after ten minutes,
+
+70
+00:04:19,540 --> 00:04:21,800
+A with plain ice or B with salted ice?
+
+71
+00:04:21,850 --> 00:04:23,480
+Pause and decide.
+
+72
+00:04:23,530 --> 00:04:27,970
+Watch. One spoon of salt is sprinkled on the ice in beaker B.
+
+73
+00:04:28,020 --> 00:04:30,000
+Beaker A gets nothing.
+
+74
+00:04:30,050 --> 00:04:33,650
+After ten minutes, beaker B holds mostly water,
+
+75
+00:04:33,700 --> 00:04:36,490
+while beaker A is still mostly ice.
+
+76
+00:04:36,540 --> 00:04:40,540
+To make it a fair test, we kept the number of ice cubes,
+
+77
+00:04:40,590 --> 00:04:43,140
+the beakers, the room and the time the same.
+
+78
+00:04:43,190 --> 00:04:45,100
+Only the salt changed.
+
+79
+00:04:45,150 --> 00:04:47,100
+Explain what you saw.
+
+80
+00:04:47,150 --> 00:04:49,390
+The independent variable was the salt.
+
+81
+00:04:49,440 --> 00:04:52,220
+The dependent variable was how much ice melted.
+
+82
+00:04:52,270 --> 00:04:54,690
+Salt dissolves in the thin layer of water
+
+83
+00:04:54,740 --> 00:04:57,160
+on the ice and lowers its freezing point,
+
+84
+00:04:57,210 --> 00:04:58,610
+so the ice melts faster.
+
+85
+00:04:58,660 --> 00:05:01,020
+That is why salt is spread on icy roads.
+
+86
+00:05:01,070 --> 00:05:04,020
+Pause and explain it in your own words.
+
+87
+00:05:04,070 --> 00:05:09,670
+Scientists use instruments to observe and measure: a thermometer for temperature,
+
+88
+00:05:09,720 --> 00:05:12,360
+a microscope or hand lens for tiny objects,
+
+89
+00:05:12,410 --> 00:05:16,570
+a telescope for faraway objects and a stopwatch for time.
+
+90
+00:05:16,620 --> 00:05:21,350
+A measurement is accurate when it is very close to the true value.
+
+91
+00:05:21,400 --> 00:05:27,700
+Scientists repeat measurements, and when the results are all close together they are precise.
+
+92
+00:05:27,750 --> 00:05:32,630
+Results can be precise but not accurate: they agree with each other,
+
+93
+00:05:32,680 --> 00:05:35,820
+but they are all far from the true value.
+
+94
+00:05:35,870 --> 00:05:40,970
+Accurate and precise results let us make conclusions we can be sure of.
+
+95
+00:05:41,020 --> 00:05:44,930
+Precise, repeatable results are also called reliable.
+
+96
+00:05:44,980 --> 00:05:49,540
+After collecting data, scientists analyse it by putting results
+
+97
+00:05:49,590 --> 00:05:52,020
+into a form that is easy to understand.
+
+98
+00:05:52,070 --> 00:05:56,660
+Huan is training for a 100 metre race and records his time for six races.
+
+99
+00:05:56,710 --> 00:05:59,480
+A table lists the results clearly.
+
+100
+00:05:59,530 --> 00:06:03,980
+A bar chart lets us compare the races at a glance.
+
+101
+00:06:04,030 --> 00:06:08,700
+A line graph shows the pattern, or trend, over time.
+
+102
+00:06:08,750 --> 00:06:14,050
+The pattern is clear: his time fell from 21 seconds to 15 seconds.
+
+103
+00:06:14,100 --> 00:06:16,320
+Huan is getting faster!
+
+104
+00:06:16,370 --> 00:06:20,260
+The conclusion is the final result of an investigation.
+
+105
+00:06:20,310 --> 00:06:25,220
+Huan's hypothesis was that race time depends on the amount of training.
+
+106
+00:06:25,270 --> 00:06:27,420
+What did we observe?
+
+107
+00:06:27,470 --> 00:06:31,620
+His time improved from 21 seconds to 15 seconds.
+
+108
+00:06:31,670 --> 00:06:36,720
+So the conclusion is: training leads to faster race times.
+
+109
+00:06:36,770 --> 00:06:42,400
+A good conclusion must answer the scientific question, be based on the results,
+
+110
+00:06:42,450 --> 00:06:45,490
+and support or disprove the hypothesis.
+
+111
+00:06:45,540 --> 00:06:48,780
+Now you can plan your own investigations.
+
+112
+00:06:48,830 --> 00:06:51,010
+Follow these five steps.
+
+113
+00:06:51,060 --> 00:06:55,320
+First, ask a question and make a hypothesis.
+
+114
+00:06:55,370 --> 00:06:59,690
+Second, identify the variables: which one will you change,
+
+115
+00:06:59,740 --> 00:07:02,730
+and which ones will you keep the same?
+
+116
+00:07:02,780 --> 00:07:06,430
+Third, decide what you will observe or measure,
+
+117
+00:07:06,480 --> 00:07:08,790
+and how you will record it.
+
+118
+00:07:08,840 --> 00:07:13,630
+Fourth, choose the materials and equipment you need.
+
+119
+00:07:13,680 --> 00:07:22,088
+Finally, decide how you will analyse your data to see if your hypothesis is correct.
