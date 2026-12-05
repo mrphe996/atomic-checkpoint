@@ -1,0 +1,59 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,640
+Stage 9 Science.
+
+3
+00:00:02,690 --> 00:00:04,660
+Lesson 10.2: Energy conservation.
+
+4
+00:00:04,710 --> 00:00:11,040
+In this lesson, you will learn to use the law of conservation of energy, energy diagrams and efficiency.
+
+5
+00:00:11,090 --> 00:00:21,420
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,470 --> 00:00:26,230
+The Law of Conservation of Energy says energy can't be created or destroyed,
+
+7
+00:00:26,280 --> 00:00:30,780
+only transferred from one store to another, so the total stays the same.
+
+8
+00:00:30,830 --> 00:00:35,170
+A pendulum swaps potential and kinetic energy as it swings.
+
+9
+00:00:35,220 --> 00:00:37,580
+Energy diagrams show this.
+
+10
+00:00:37,630 --> 00:00:39,500
+For every 100 joules supplied,
+
+11
+00:00:39,550 --> 00:00:44,440
+an old incandescent lamp gives only 10 joules of light and 90 joules of heat.
+
+12
+00:00:44,490 --> 00:00:48,750
+An LED lamp gives 75 joules of light and only 25 of heat.
+
+13
+00:00:48,800 --> 00:00:54,310
+The 'lost' energy hasn't vanished; it has gone to stores that aren't useful,
+
+14
+00:00:54,360 --> 00:00:59,640
+mostly heat. Efficiency measures how much of the input energy becomes useful output.
+
+15
+00:00:59,690 --> 00:01:04,291
+Efficient devices waste less, which helps protect the environment.

@@ -1,0 +1,95 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 9 Science.
+
+3
+00:00:02,680 --> 00:00:04,460
+Lesson 10.3: Heat dissipation.
+
+4
+00:00:04,510 --> 00:00:11,660
+In this lesson, you will learn to describe heat dissipation from hotter to cooler regions and how insulation slows it.
+
+5
+00:00:11,710 --> 00:00:22,000
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,050 --> 00:00:27,040
+Heat dissipation is thermal energy spreading from a hotter region to a cooler one.
+
+7
+00:00:27,090 --> 00:00:30,950
+A freshly baked pie cools as its heat flows into the cooler air.
+
+8
+00:00:31,000 --> 00:00:34,790
+An ice pack on an injury absorbs heat from the skin.
+
+9
+00:00:34,840 --> 00:00:39,870
+An open system exchanges both energy and matter with its surroundings;
+
+10
+00:00:39,920 --> 00:00:42,220
+a closed system exchanges only energy.
+
+11
+00:00:42,270 --> 00:00:45,760
+Insulation, as in a vacuum flask, slows the flow of heat,
+
+12
+00:00:45,810 --> 00:00:48,780
+keeping drinks hot or cold for longer.
+
+13
+00:00:48,830 --> 00:00:51,250
+Nature uses dissipation too.
+
+14
+00:00:51,300 --> 00:00:55,220
+An African elephant's huge, thin ears give a large surface area,
+
+15
+00:00:55,270 --> 00:00:56,650
+so blood cools quickly.
+
+16
+00:00:56,700 --> 00:01:02,080
+And phones and laptops are designed to dissipate heat so they don't overheat.
+
+17
+00:01:02,130 --> 00:01:04,950
+A cup of freshly made tea is left on
+
+18
+00:01:05,000 --> 00:01:07,470
+a table in a room at 22 degrees Celsius.
+
+19
+00:01:07,520 --> 00:01:11,010
+Its temperature is measured every few minutes.
+
+20
+00:01:11,060 --> 00:01:15,140
+In the first five minutes the tea cools by 16 degrees.
+
+21
+00:01:15,190 --> 00:01:19,110
+Between 30 and 40 minutes it cools by only 5 degrees.
+
+22
+00:01:19,160 --> 00:01:24,890
+The curve gets less steep as the tea gets closer to room temperature.
+
+23
+00:01:24,940 --> 00:01:29,890
+Pause and decide: why does the tea cool more slowly as time goes on,
+
+24
+00:01:29,940 --> 00:01:33,038
+and what temperature will it finally reach?

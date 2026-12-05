@@ -375625,6 +375625,689 @@
    "up": true,
    "burned": true,
    "reframed": true
+  },
+  "10.1": {
+   "src": "media/mv/sc9/10-1.mp4?v=3745872",
+   "poster": "media/mv/sc9/10-1_poster.jpg",
+   "srt": "media/mv/sc9/10-1.srt",
+   "dur": 94.55,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 9 Science."
+    ],
+    [
+     2.69,
+     "Lesson 10.1: Heat and temperature."
+    ],
+    [
+     4.77,
+     "In this lesson, you will learn to distinguish between heat (thermal energy transferred) and temperature (average kinetic energy of particles)."
+    ],
+    [
+     13.49,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.88,
+     "Welcome to Unit 10: Transfer of Thermal Energy."
+    ],
+    [
+     28.22,
+     "The Sun is our planet's main source of thermal energy:"
+    ],
+    [
+     32.3,
+     "the energy of moving, vibrating particles."
+    ],
+    [
+     34.91,
+     "Understanding how it moves explains why we feel hot or cold,"
+    ],
+    [
+     38.63,
+     "how we keep homes comfortable, and how many gadgets work."
+    ],
+    [
+     42.83,
+     "Thermal energy is the total kinetic and potential energy of all the particles in something."
+    ],
+    [
+     49.04,
+     "A bathtub and a cup of water at room temperature feel the same,"
+    ],
+    [
+     52.93,
+     "but the bathtub holds far more thermal energy: it has far more particles."
+    ],
+    [
+     58.09,
+     "Heat is thermal energy flowing from a hotter object to a cooler one,"
+    ],
+    [
+     63.04,
+     "until both reach the same temperature."
+    ],
+    [
+     65.4,
+     "It's measured in joules."
+    ],
+    [
+     66.89,
+     "In the 1790s, Count Rumford noticed drilling cannons made endless heat,"
+    ],
+    [
+     71.3,
+     "showing that heat is a form of energy."
+    ],
+    [
+     74.33,
+     "Temperature measures how hot or cold something is:"
+    ],
+    [
+     78.17,
+     "the average kinetic energy of its particles."
+    ],
+    [
+     80.9,
+     "Heat a kettle, and the particles move faster,"
+    ],
+    [
+     83.69,
+     "so the temperature rises until the water boils."
+    ],
+    [
+     86.61,
+     "It's measured in degrees Celsius with a thermometer."
+    ]
+   ],
+   "times": {
+    "s9u10v1k1": 42.62,
+    "s9u10v1k2": 57.82,
+    "s9u10v1k3": 65.22,
+    "s9u10v1k4": 66.72,
+    "s9u10v1k5": 74.12,
+    "s9u10v1k6": 86.42,
+    "s9u10v1k7": 90.12
+   },
+   "chapters": [
+    [
+     23.88,
+     "Transfer of Thermal Energy"
+    ],
+    [
+     42.83,
+     "Heat and temperature"
+    ]
+   ],
+   "rev": {
+    "s9u10v1k1": 23.878,
+    "s9u10v1k2": 42.828,
+    "s9u10v1k3": 42.828,
+    "s9u10v1k4": 42.828,
+    "s9u10v1k5": 42.828,
+    "s9u10v1k6": 42.828,
+    "s9u10v1k7": 42.828
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "10.2": {
+   "src": "media/mv/sc9/10-2.mp4?v=2493804",
+   "poster": "media/mv/sc9/10-2_poster.jpg",
+   "srt": "media/mv/sc9/10-2.srt",
+   "dur": 68.54,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 9 Science."
+    ],
+    [
+     2.69,
+     "Lesson 10.2: Energy conservation."
+    ],
+    [
+     4.71,
+     "In this lesson, you will learn to use the law of conservation of energy, energy diagrams and efficiency."
+    ],
+    [
+     11.09,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     21.47,
+     "The Law of Conservation of Energy says energy can't be created or destroyed,"
+    ],
+    [
+     26.28,
+     "only transferred from one store to another, so the total stays the same."
+    ],
+    [
+     30.83,
+     "A pendulum swaps potential and kinetic energy as it swings."
+    ],
+    [
+     35.22,
+     "Energy diagrams show this."
+    ],
+    [
+     37.63,
+     "For every 100 joules supplied,"
+    ],
+    [
+     39.55,
+     "an old incandescent lamp gives only 10 joules of light and 90 joules of heat."
+    ],
+    [
+     44.49,
+     "An LED lamp gives 75 joules of light and only 25 of heat."
+    ],
+    [
+     48.8,
+     "The 'lost' energy hasn't vanished; it has gone to stores that aren't useful,"
+    ],
+    [
+     54.36,
+     "mostly heat. Efficiency measures how much of the input energy becomes useful output."
+    ],
+    [
+     59.69,
+     "Efficient devices waste less, which helps protect the environment."
+    ]
+   ],
+   "times": {
+    "s9u10v2k1": 26.17,
+    "s9u10v2k2": 30.67,
+    "s9u10v2k3": 35.07,
+    "s9u10v2k4": 44.37,
+    "s9u10v2k5": 48.47,
+    "s9u10v2k6": 54.17,
+    "s9u10v2k7": 64.07
+   },
+   "chapters": [
+    [
+     21.47,
+     "Energy is conserved"
+    ]
+   ],
+   "rev": {
+    "s9u10v2k1": 21.474,
+    "s9u10v2k2": 21.474,
+    "s9u10v2k3": 21.474,
+    "s9u10v2k4": 21.474,
+    "s9u10v2k5": 21.474,
+    "s9u10v2k6": 21.474,
+    "s9u10v2k7": 21.474
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "10.3": {
+   "src": "media/mv/sc9/10-3.mp4?v=3462458",
+   "poster": "media/mv/sc9/10-3_poster.jpg",
+   "srt": "media/mv/sc9/10-3.srt",
+   "dur": 97.29,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 9 Science."
+    ],
+    [
+     2.68,
+     "Lesson 10.3: Heat dissipation."
+    ],
+    [
+     4.51,
+     "In this lesson, you will learn to describe heat dissipation from hotter to cooler regions and how insulation slows it."
+    ],
+    [
+     11.71,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.05,
+     "Heat dissipation is thermal energy spreading from a hotter region to a cooler one."
+    ],
+    [
+     27.09,
+     "A freshly baked pie cools as its heat flows into the cooler air."
+    ],
+    [
+     31.0,
+     "An ice pack on an injury absorbs heat from the skin."
+    ],
+    [
+     34.84,
+     "An open system exchanges both energy and matter with its surroundings;"
+    ],
+    [
+     39.92,
+     "a closed system exchanges only energy."
+    ],
+    [
+     42.27,
+     "Insulation, as in a vacuum flask, slows the flow of heat,"
+    ],
+    [
+     45.81,
+     "keeping drinks hot or cold for longer."
+    ],
+    [
+     48.83,
+     "Nature uses dissipation too."
+    ],
+    [
+     51.3,
+     "An African elephant's huge, thin ears give a large surface area,"
+    ],
+    [
+     55.27,
+     "so blood cools quickly."
+    ],
+    [
+     56.7,
+     "And phones and laptops are designed to dissipate heat so they don't overheat."
+    ],
+    [
+     62.13,
+     "A cup of freshly made tea is left on"
+    ],
+    [
+     65.0,
+     "a table in a room at 22 degrees Celsius."
+    ],
+    [
+     67.52,
+     "Its temperature is measured every few minutes."
+    ],
+    [
+     71.06,
+     "In the first five minutes the tea cools by 16 degrees."
+    ],
+    [
+     75.19,
+     "Between 30 and 40 minutes it cools by only 5 degrees."
+    ],
+    [
+     79.16,
+     "The curve gets less steep as the tea gets closer to room temperature."
+    ],
+    [
+     84.94,
+     "Pause and decide: why does the tea cool more slowly as time goes on,"
+    ],
+    [
+     89.94,
+     "and what temperature will it finally reach?"
+    ]
+   ],
+   "times": {
+    "s9u10v3k1": 30.86,
+    "s9u10v3k2": 42.16,
+    "s9u10v3k3": 48.66,
+    "s9u10v3k4": 61.95,
+    "s9u10v3k5": 74.95,
+    "s9u10v3k6": 84.75,
+    "s9u10v3k7": 92.75
+   },
+   "chapters": [
+    [
+     22.05,
+     "Heat dissipation"
+    ],
+    [
+     62.13,
+     "Class data: a cup of tea cooling"
+    ]
+   ],
+   "rev": {
+    "s9u10v3k1": 22.055,
+    "s9u10v3k2": 22.055,
+    "s9u10v3k3": 22.055,
+    "s9u10v3k4": 22.055,
+    "s9u10v3k5": 62.135,
+    "s9u10v3k6": 62.135,
+    "s9u10v3k7": 62.135
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "10.4": {
+   "src": "media/mv/sc9/10-4.mp4?v=4489233",
+   "poster": "media/mv/sc9/10-4_poster.jpg",
+   "srt": "media/mv/sc9/10-4.srt",
+   "dur": 115.42,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 9 Science."
+    ],
+    [
+     2.68,
+     "Lesson 10.4: How is thermal energy transferred?"
+    ],
+    [
+     5.56,
+     "In this lesson, you will learn to explain conduction, convection and radiation using the particle model and waves."
+    ],
+    [
+     12.53,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.89,
+     "Rods of copper, steel and glass, all the same size,"
+    ],
+    [
+     25.99,
+     "are heated at one end."
+    ],
+    [
+     27.33,
+     "A metal pin is stuck to the far"
+    ],
+    [
+     29.21,
+     "end of each rod with a little wax."
+    ],
+    [
+     31.28,
+     "Predict: on which rod will the pin fall off first?"
+    ],
+    [
+     34.32,
+     "Pause and decide."
+    ],
+    [
+     36.02,
+     "Watch. After about 40 seconds the wax on"
+    ],
+    [
+     39.25,
+     "the copper rod melts and its pin falls."
+    ],
+    [
+     42.34,
+     "The steel pin falls after about 3 minutes."
+    ],
+    [
+     45.69,
+     "The pin on the glass rod is still in place."
+    ],
+    [
+     49.03,
+     "Explain what you saw."
+    ],
+    [
+     51.03,
+     "Heat travels along the rods by conduction."
+    ],
+    [
+     53.56,
+     "Particles at the hot end vibrate faster and pass the vibrations along."
+    ],
+    [
+     57.78,
+     "Metals like copper also have free electrons that carry energy quickly,"
+    ],
+    [
+     62.0,
+     "so copper is the best conductor."
+    ],
+    [
+     63.93,
+     "Glass has no free electrons, so it is a poor conductor: an insulator."
+    ],
+    [
+     68.09,
+     "Pause and explain it in your own words."
+    ],
+    [
+     71.1,
+     "Conduction transfers heat through direct contact, mainly in solids:"
+    ],
+    [
+     75.74,
+     "particles at the hot end of a spoon vibrate faster and pass the vibrations along."
+    ],
+    [
+     80.62,
+     "Metals conduct well; plastic, wood, wool and air are insulators."
+    ],
+    [
+     85.14,
+     "Convection happens in liquids and gases."
+    ],
+    [
+     88.3,
+     "Heated fluid becomes less dense and rises; cooler,"
+    ],
+    [
+     91.34,
+     "denser fluid sinks to take its place, making a convection current."
+    ],
+    [
+     95.35,
+     "That's how a heater warms a whole room."
+    ],
+    [
+     98.38,
+     "Radiation transfers heat by infrared waves, with no medium needed:"
+    ],
+    [
+     103.12,
+     "that's how the Sun's heat crosses space."
+    ],
+    [
+     105.55,
+     "Dull black surfaces absorb and emit it best;"
+    ],
+    [
+     108.23,
+     "shiny white or silver surfaces reflect it."
+    ]
+   ],
+   "times": {
+    "s9u10v4k1": 35.69,
+    "s9u10v4k2": 70.79,
+    "s9u10v4k3": 84.79,
+    "s9u10v4k4": 95.19,
+    "s9u10v4k5": 102.99,
+    "s9u10v4k6": 105.39,
+    "s9u10v4k7": 110.89
+   },
+   "chapters": [
+    [
+     22.89,
+     "Predict, watch, explain: which rod conducts heat best?"
+    ],
+    [
+     71.1,
+     "Conduction, convection and radiation"
+    ]
+   ],
+   "rev": {
+    "s9u10v4k1": 22.89,
+    "s9u10v4k2": 22.89,
+    "s9u10v4k3": 71.1,
+    "s9u10v4k4": 71.1,
+    "s9u10v4k5": 71.1,
+    "s9u10v4k6": 71.1,
+    "s9u10v4k7": 71.1
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "10.5": {
+   "src": "media/mv/sc9/10-5.mp4?v=3555962",
+   "poster": "media/mv/sc9/10-5_poster.jpg",
+   "srt": "media/mv/sc9/10-5.srt",
+   "dur": 101.89,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 9 Science."
+    ],
+    [
+     2.69,
+     "Lesson 10.5: Cooling by evaporation."
+    ],
+    [
+     4.89,
+     "In this lesson, you will learn to explain cooling by evaporation and the factors that affect the rate of evaporation."
+    ],
+    [
+     12.07,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.45,
+     "Even below boiling point,"
+    ],
+    [
+     23.97,
+     "the fastest particles near a liquid's surface escape as vapour."
+    ],
+    [
+     27.79,
+     "The particles left behind have less energy on average,"
+    ],
+    [
+     31.07,
+     "so the liquid's temperature drops."
+    ],
+    [
+     33.13,
+     "This is cooling by evaporation."
+    ],
+    [
+     35.67,
+     "That's why sweating cools you down:"
+    ],
+    [
+     38.55,
+     "evaporating sweat carries heat away from your skin."
+    ],
+    [
+     41.66,
+     "Evaporation is faster at higher temperatures, in wind, in dry air,"
+    ],
+    [
+     45.69,
+     "and with a larger surface area."
+    ],
+    [
+     48.24,
+     "Now it is your turn to shine!"
+    ],
+    [
+     50.64,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     55.22,
+     "Question 1: What is the difference between heat and temperature?"
+    ],
+    [
+     59.96,
+     "Pause the video now."
+    ],
+    [
+     61.86,
+     "Answer: Heat is energy transferred; temperature is average kinetic energy."
+    ],
+    [
+     67.85,
+     "Question 2: Can energy be created or destroyed?"
+    ],
+    [
+     71.56,
+     "Pause the video now."
+    ],
+    [
+     73.5,
+     "Answer: No, it can only be transferred."
+    ],
+    [
+     77.45,
+     "Question 3: How does heat travel from the Sun to the Earth?"
+    ],
+    [
+     81.89,
+     "Pause the video now."
+    ],
+    [
+     83.8,
+     "Answer: By radiation."
+    ],
+    [
+     86.7,
+     "Question 4: Why does sweating cool you down?"
+    ],
+    [
+     90.23,
+     "Pause the video now."
+    ],
+    [
+     92.16,
+     "Answer: The fastest particles evaporate, leaving cooler sweat behind."
+    ]
+   ],
+   "times": {
+    "s9u10v5k1": 32.95,
+    "s9u10v5k2": 35.55,
+    "s9u10v5k3": 41.55,
+    "s9u10v5k4": 47.95,
+    "s9u10v5k5": 59.85,
+    "s9u10v5k6": 81.75,
+    "s9u10v5k7": 90.05
+   },
+   "chapters": [
+    [
+     22.45,
+     "Cooling by evaporation"
+    ],
+    [
+     48.24,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s9u10v5k1": 22.454,
+    "s9u10v5k2": 22.454,
+    "s9u10v5k3": 22.454,
+    "s9u10v5k4": 22.454,
+    "s9u10v5k5": 48.244,
+    "s9u10v5k6": 48.244,
+    "s9u10v5k7": 48.244
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  },
  "sc7": {

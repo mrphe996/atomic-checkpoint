@@ -1,0 +1,111 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,640
+Stage 9 Science.
+
+3
+00:00:02,690 --> 00:00:04,840
+Lesson 10.5: Cooling by evaporation.
+
+4
+00:00:04,890 --> 00:00:12,020
+In this lesson, you will learn to explain cooling by evaporation and the factors that affect the rate of evaporation.
+
+5
+00:00:12,070 --> 00:00:22,400
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,450 --> 00:00:23,920
+Even below boiling point,
+
+7
+00:00:23,970 --> 00:00:27,740
+the fastest particles near a liquid's surface escape as vapour.
+
+8
+00:00:27,790 --> 00:00:31,020
+The particles left behind have less energy on average,
+
+9
+00:00:31,070 --> 00:00:33,080
+so the liquid's temperature drops.
+
+10
+00:00:33,130 --> 00:00:35,620
+This is cooling by evaporation.
+
+11
+00:00:35,670 --> 00:00:38,500
+That's why sweating cools you down:
+
+12
+00:00:38,550 --> 00:00:41,610
+evaporating sweat carries heat away from your skin.
+
+13
+00:00:41,660 --> 00:00:45,640
+Evaporation is faster at higher temperatures, in wind, in dry air,
+
+14
+00:00:45,690 --> 00:00:48,190
+and with a larger surface area.
+
+15
+00:00:48,240 --> 00:00:50,590
+Now it is your turn to shine!
+
+16
+00:00:50,640 --> 00:00:55,170
+Pause the video after each question and try to answer it first.
+
+17
+00:00:55,220 --> 00:00:59,910
+Question 1: What is the difference between heat and temperature?
+
+18
+00:00:59,960 --> 00:01:01,810
+Pause the video now.
+
+19
+00:01:01,860 --> 00:01:07,800
+Answer: Heat is energy transferred; temperature is average kinetic energy.
+
+20
+00:01:07,850 --> 00:01:11,510
+Question 2: Can energy be created or destroyed?
+
+21
+00:01:11,560 --> 00:01:13,450
+Pause the video now.
+
+22
+00:01:13,500 --> 00:01:17,400
+Answer: No, it can only be transferred.
+
+23
+00:01:17,450 --> 00:01:21,840
+Question 3: How does heat travel from the Sun to the Earth?
+
+24
+00:01:21,890 --> 00:01:23,750
+Pause the video now.
+
+25
+00:01:23,800 --> 00:01:26,650
+Answer: By radiation.
+
+26
+00:01:26,700 --> 00:01:30,180
+Question 4: Why does sweating cool you down?
+
+27
+00:01:30,230 --> 00:01:32,110
+Pause the video now.
+
+28
+00:01:32,160 --> 00:01:37,637
+Answer: The fastest particles evaporate, leaving cooler sweat behind.

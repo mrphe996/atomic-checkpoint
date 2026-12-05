@@ -1,0 +1,91 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,640
+Stage 9 Science.
+
+3
+00:00:02,690 --> 00:00:04,720
+Lesson 10.1: Heat and temperature.
+
+4
+00:00:04,770 --> 00:00:13,440
+In this lesson, you will learn to distinguish between heat (thermal energy transferred) and temperature (average kinetic energy of particles).
+
+5
+00:00:13,490 --> 00:00:23,830
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,880 --> 00:00:28,170
+Welcome to Unit 10: Transfer of Thermal Energy.
+
+7
+00:00:28,220 --> 00:00:32,250
+The Sun is our planet's main source of thermal energy:
+
+8
+00:00:32,300 --> 00:00:34,860
+the energy of moving, vibrating particles.
+
+9
+00:00:34,910 --> 00:00:38,580
+Understanding how it moves explains why we feel hot or cold,
+
+10
+00:00:38,630 --> 00:00:42,780
+how we keep homes comfortable, and how many gadgets work.
+
+11
+00:00:42,830 --> 00:00:48,990
+Thermal energy is the total kinetic and potential energy of all the particles in something.
+
+12
+00:00:49,040 --> 00:00:52,880
+A bathtub and a cup of water at room temperature feel the same,
+
+13
+00:00:52,930 --> 00:00:58,040
+but the bathtub holds far more thermal energy: it has far more particles.
+
+14
+00:00:58,090 --> 00:01:02,990
+Heat is thermal energy flowing from a hotter object to a cooler one,
+
+15
+00:01:03,040 --> 00:01:05,350
+until both reach the same temperature.
+
+16
+00:01:05,400 --> 00:01:06,840
+It's measured in joules.
+
+17
+00:01:06,890 --> 00:01:11,250
+In the 1790s, Count Rumford noticed drilling cannons made endless heat,
+
+18
+00:01:11,300 --> 00:01:14,280
+showing that heat is a form of energy.
+
+19
+00:01:14,330 --> 00:01:18,120
+Temperature measures how hot or cold something is:
+
+20
+00:01:18,170 --> 00:01:20,850
+the average kinetic energy of its particles.
+
+21
+00:01:20,900 --> 00:01:23,640
+Heat a kettle, and the particles move faster,
+
+22
+00:01:23,690 --> 00:01:26,560
+so the temperature rises until the water boils.
+
+23
+00:01:26,610 --> 00:01:30,301
+It's measured in degrees Celsius with a thermometer.
