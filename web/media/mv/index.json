@@ -376925,6 +376925,950 @@
    "up": true,
    "burned": true,
    "reframed": true
+  },
+  "10.1": {
+   "src": "media/mv/sc7/10-1.mp4?v=8277664",
+   "poster": "media/mv/sc7/10-1_poster.jpg",
+   "srt": "media/mv/sc7/10-1.srt",
+   "dur": 217.57,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.68,
+     "Lesson 10.1: Forces around us."
+    ],
+    [
+     4.52,
+     "In this lesson, you will learn to identify contact and non-contact forces, draw force diagrams and measure forces in newtons."
+    ],
+    [
+     12.16,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.53,
+     "Welcome to Unit 10: Forces."
+    ],
+    [
+     25.65,
+     "When you ride a bicycle, forces are working all the time."
+    ],
+    [
+     29.86,
+     "You push the pedals, friction stops the wheels skidding,"
+    ],
+    [
+     33.28,
+     "and the air pushes against you."
+    ],
+    [
+     35.18,
+     "Why do cyclists pedal harder into the wind?"
+    ],
+    [
+     37.8,
+     "Let's find out about the forces around us."
+    ],
+    [
+     41.02,
+     "A force is a push or a pull."
+    ],
+    [
+     43.38,
+     "You can push a trolley in front of you,"
+    ],
+    [
+     45.83,
+     "or pull it along behind you."
+    ],
+    [
+     48.25,
+     "Forces can make a still object start moving,"
+    ],
+    [
+     51.67,
+     "or make a moving object stop."
+    ],
+    [
+     53.44,
+     "They can change an object's speed, its direction, or its shape."
+    ],
+    [
+     57.28,
+     "Forces always act in pairs, and always involve at least two objects."
+    ],
+    [
+     62.11,
+     "Some forces only act when objects touch."
+    ],
+    [
+     65.17,
+     "These are contact forces."
+    ],
+    [
+     66.71,
+     "When a box rests on a floor,"
+    ],
+    [
+     68.43,
+     "the floor pushes up on it with a normal force."
+    ],
+    [
+     71.27,
+     "When you push the box, you exert an applied force."
+    ],
+    [
+     75.0,
+     "As the box slides, the floor exerts a frictional force."
+    ],
+    [
+     79.1,
+     "Friction opposes motion, acting against the applied force, and slows things down."
+    ],
+    [
+     84.73,
+     "A stretched or squashed spring exerts a spring force."
+    ],
+    [
+     88.7,
+     "And a rope pulled tight from both ends has a tension force in it."
+    ],
+    [
+     92.68,
+     "If the pulls at each end are equal, nothing moves."
+    ],
+    [
+     96.41,
+     "The same wooden block is pulled slowly across glass,"
+    ],
+    [
+     100.2,
+     "wood and sandpaper with a force meter."
+    ],
+    [
+     102.53,
+     "Predict: on which surface will the force meter show the biggest reading?"
+    ],
+    [
+     106.95,
+     "Pause and decide."
+    ],
+    [
+     108.65,
+     "Watch. Each time, the block is pulled at a slow, steady speed."
+    ],
+    [
+     113.96,
+     "The readings are 1.0 newtons on glass, 2.5 newtons on wood,"
+    ],
+    [
+     118.39,
+     "and 6.0 newtons on sandpaper."
+    ],
+    [
+     120.87,
+     "Explain what you saw."
+    ],
+    [
+     122.88,
+     "Friction acts against the motion."
+    ],
+    [
+     124.89,
+     "Rough surfaces grip each other more, so the friction is bigger,"
+    ],
+    [
+     128.73,
+     "and a bigger pull is needed to keep the block moving."
+    ],
+    [
+     131.96,
+     "Sandpaper is the roughest, so it has the most friction."
+    ],
+    [
+     135.31,
+     "Glass is the smoothest, so it has the least."
+    ],
+    [
+     137.99,
+     "Pause and explain it in your own words."
+    ],
+    [
+     141.01,
+     "Other forces act at a distance, without touching."
+    ],
+    [
+     144.61,
+     "Gravitational force, or gravity, attracts objects towards each other."
+    ],
+    [
+     148.84,
+     "It's why an apple falls from a tree,"
+    ],
+    [
+     151.04,
+     "and it gives objects their weight."
+    ],
+    [
+     153.78,
+     "Electrical force acts between charged objects: opposite charges attract, and like charges repel."
+    ],
+    [
+     160.36,
+     "Magnetic force attracts some metals, and can push other magnets away."
+    ],
+    [
+     165.22,
+     "So: normal, applied, friction, spring and tension forces are contact forces."
+    ],
+    [
+     170.6,
+     "Gravitational, electrical and magnetic forces act at a distance."
+    ],
+    [
+     175.17,
+     "We show forces using a force diagram."
+    ],
+    [
+     178.04,
+     "On a windsurfer, the wind in the sail gives forward thrust,"
+    ],
+    [
+     181.66,
+     "drag acts backwards, lift pushes up, and gravity pulls down."
+    ],
+    [
+     185.99,
+     "Each arrow shows the direction of a force,"
+    ],
+    [
+     189.31,
+     "and the length of the arrow shows its size."
+    ],
+    [
+     191.96,
+     "Force is measured in newtons, symbol N,"
+    ],
+    [
+     194.36,
+     "named after the scientist Sir Isaac Newton."
+    ],
+    [
+     197.67,
+     "We measure force with a force meter, also called a newton meter."
+    ],
+    [
+     202.31,
+     "Its spring stretches when a force is applied,"
+    ],
+    [
+     205.05,
+     "moving a pointer along a scale."
+    ],
+    [
+     206.94,
+     "An apple with a mass of about 100 grams is pulled"
+    ],
+    [
+     209.93,
+     "down by gravity with a force of about 1 newton."
+    ]
+   ],
+   "times": {
+    "s7u10v1k1": 61.94,
+    "s7u10v1k2": 96.24,
+    "s7u10v1k3": 108.34,
+    "s7u10v1k4": 140.64,
+    "s7u10v1k5": 174.94,
+    "s7u10v1k6": 197.34,
+    "s7u10v1k7": 213.14
+   },
+   "chapters": [
+    [
+     22.53,
+     "Forces"
+    ],
+    [
+     41.02,
+     "What is a force?"
+    ],
+    [
+     62.11,
+     "Contact forces"
+    ],
+    [
+     96.41,
+     "Predict, watch, explain: which surface has the most friction?"
+    ],
+    [
+     141.01,
+     "Forces that act at a distance"
+    ],
+    [
+     175.17,
+     "Force diagrams and measuring force"
+    ]
+   ],
+   "rev": {
+    "s7u10v1k1": 41.016000000000005,
+    "s7u10v1k2": 62.105999999999995,
+    "s7u10v1k3": 96.406,
+    "s7u10v1k4": 96.406,
+    "s7u10v1k5": 141.006,
+    "s7u10v1k6": 175.166,
+    "s7u10v1k7": 175.166
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "10.2": {
+   "src": "media/mv/sc7/10-2.mp4?v=3893980",
+   "poster": "media/mv/sc7/10-2_poster.jpg",
+   "srt": "media/mv/sc7/10-2.srt",
+   "dur": 114.07,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.67,
+     "Lesson 10.2: Gravity."
+    ],
+    [
+     3.95,
+     "In this lesson, you will learn to describe gravity as an attraction that depends on mass and distance and keeps objects in orbit."
+    ],
+    [
+     11.82,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.15,
+     "Gravity is a force of attraction between objects."
+    ],
+    [
+     25.07,
+     "It keeps the planets in orbit around the Sun,"
+    ],
+    [
+     27.75,
+     "the Moon in orbit around the Earth, and keeps us on the ground."
+    ],
+    [
+     31.5,
+     "Why doesn't the Moon fall down?"
+    ],
+    [
+     33.35,
+     "It's moving sideways, so as Earth pulls it in, Earth's surface curves away."
+    ],
+    [
+     37.81,
+     "The Moon keeps falling around the Earth, in an orbit!"
+    ],
+    [
+     41.64,
+     "The size of the gravitational force depends on mass."
+    ],
+    [
+     45.52,
+     "Objects with larger masses pull with a greater force,"
+    ],
+    [
+     48.72,
+     "which is why we notice Earth's gravity so easily."
+    ],
+    [
+     52.36,
+     "It also depends on distance."
+    ],
+    [
+     54.78,
+     "The further apart two objects are, the weaker the gravitational force between them."
+    ],
+    [
+     59.78,
+     "That's why astronauts far out in space feel almost weightless."
+    ],
+    [
+     64.18,
+     "Gravity is at work everywhere, from a raindrop to the whole Solar System."
+    ],
+    [
+     69.94,
+     "Rain falls because Earth's gravity pulls every raindrop towards the centre of the Earth."
+    ],
+    [
+     76.69,
+     "Gravity holds the atmosphere around our planet."
+    ],
+    [
+     80.32,
+     "Without it, the air would drift away into space."
+    ],
+    [
+     83.93,
+     "The Moon's gravity pulls on Earth's oceans,"
+    ],
+    [
+     87.31,
+     "making the sea rise and fall twice a day."
+    ],
+    [
+     89.84,
+     "These are the tides."
+    ],
+    [
+     91.74,
+     "Satellites stay in orbit because Earth's gravity keeps pulling them round,"
+    ],
+    [
+     96.96,
+     "instead of letting them fly off in a straight line."
+    ],
+    [
+     100.71,
+     "Pause and decide: the Moon is smaller than the Earth."
+    ],
+    [
+     104.67,
+     "Why does it pull on the oceans much"
+    ],
+    [
+     106.8,
+     "less strongly than the Earth pulls on you?"
+    ]
+   ],
+   "times": {
+    "s7u10v2k1": 31.35,
+    "s7u10v2k2": 41.45,
+    "s7u10v2k3": 52.15,
+    "s7u10v2k4": 63.85,
+    "s7u10v2k5": 76.55,
+    "s7u10v2k6": 91.55,
+    "s7u10v2k7": 109.45
+   },
+   "chapters": [
+    [
+     22.15,
+     "Gravity: a force of attraction"
+    ],
+    [
+     64.18,
+     "Real life: gravity at work"
+    ]
+   ],
+   "rev": {
+    "s7u10v2k1": 22.154,
+    "s7u10v2k2": 22.154,
+    "s7u10v2k3": 22.154,
+    "s7u10v2k4": 22.154,
+    "s7u10v2k5": 64.184,
+    "s7u10v2k6": 64.184,
+    "s7u10v2k7": 64.184
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "10.3": {
+   "src": "media/mv/sc7/10-3.mp4?v=3610111",
+   "poster": "media/mv/sc7/10-3_poster.jpg",
+   "srt": "media/mv/sc7/10-3.srt",
+   "dur": 105.14,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Science."
+    ],
+    [
+     2.65,
+     "Lesson 10.3: Mass and weight."
+    ],
+    [
+     4.4,
+     "In this lesson, you will learn to distinguish mass (kg) from weight (N) and explain why weight changes from place to place."
+    ],
+    [
+     11.83,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.07,
+     "People often mix up mass and weight."
+    ],
+    [
+     24.36,
+     "Imagine an object with a mass of 10 kilograms."
+    ],
+    [
+     27.28,
+     "On Earth, gravity pulls on it with a force of about 98 newtons."
+    ],
+    [
+     31.28,
+     "That's its weight."
+    ],
+    [
+     33.09,
+     "Take the same object to the Moon."
+    ],
+    [
+     35.92,
+     "It still contains the same amount of matter,"
+    ],
+    [
+     38.73,
+     "so its mass is still 10 kilograms."
+    ],
+    [
+     40.89,
+     "But the Moon's gravity is weaker, so it weighs only about 16 newtons."
+    ],
+    [
+     45.94,
+     "In outer space, far from any planet, there is almost no gravity,"
+    ],
+    [
+     50.78,
+     "so its weight is about 0 newtons."
+    ],
+    [
+     52.89,
+     "But its mass is still 10 kilograms!"
+    ],
+    [
+     55.79,
+     "So, mass is the amount of matter in an object,"
+    ],
+    [
+     59.45,
+     "measured in kilograms or grams, and it's the same everywhere."
+    ],
+    [
+     63.32,
+     "Weight is the pull of gravity, measured in newtons,"
+    ],
+    [
+     66.56,
+     "and it changes depending on where you are."
+    ],
+    [
+     69.89,
+     "The mass of this object is 10 kilograms everywhere."
+    ],
+    [
+     73.72,
+     "But its weight depends on the gravity where it is."
+    ],
+    [
+     76.9,
+     "These values use the gravity of each world from NASA's planetary fact sheet."
+    ],
+    [
+     82.37,
+     "On the Moon it weighs only 16 newtons, on Mars 37,"
+    ],
+    [
+     86.31,
+     "and on Earth 98 newtons."
+    ],
+    [
+     87.85,
+     "On Jupiter, the biggest planet, it would weigh about 231 newtons!"
+    ],
+    [
+     92.66,
+     "Pause and decide: an astronaut has a mass of 70 kilograms."
+    ],
+    [
+     97.15,
+     "Does her mass change on Mars?"
+    ],
+    [
+     99.02,
+     "Does her weight change?"
+    ]
+   ],
+   "times": {
+    "s7u10v3k1": 31.17,
+    "s7u10v3k2": 40.77,
+    "s7u10v3k3": 52.77,
+    "s7u10v3k4": 55.67,
+    "s7u10v3k5": 69.57,
+    "s7u10v3k6": 92.47,
+    "s7u10v3k7": 100.67
+   },
+   "chapters": [
+    [
+     22.07,
+     "Mass and weight"
+    ],
+    [
+     69.89,
+     "Real data: the weight of a 10 kg mass"
+    ]
+   ],
+   "rev": {
+    "s7u10v3k1": 22.074,
+    "s7u10v3k2": 22.074,
+    "s7u10v3k3": 22.074,
+    "s7u10v3k4": 22.074,
+    "s7u10v3k5": 22.074,
+    "s7u10v3k6": 69.894,
+    "s7u10v3k7": 69.894
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "10.4": {
+   "src": "media/mv/sc7/10-4.mp4?v=8262918",
+   "poster": "media/mv/sc7/10-4_poster.jpg",
+   "srt": "media/mv/sc7/10-4.srt",
+   "dur": 243.62,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.67,
+     "Lesson 10.4: Air resistance."
+    ],
+    [
+     4.37,
+     "In this lesson, you will learn to explain air resistance, why there is none in a vacuum, and how ideas about gravity developed."
+    ],
+    [
+     12.11,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.42,
+     "Cycling into a strong wind is hard work, because of air resistance,"
+    ],
+    [
+     26.47,
+     "also called drag. It acts against an object moving through the air."
+    ],
+    [
+     30.52,
+     "When a skydiver jumps, gravity pulls him down, and air resistance pushes up."
+    ],
+    [
+     35.11,
+     "His surface area is small,"
+    ],
+    [
+     36.68,
+     "so the drag is small and he falls fast."
+    ],
+    [
+     39.7,
+     "When the parachute opens, its large surface area greatly increases the air resistance."
+    ],
+    [
+     45.71,
+     "The skydiver slows down and can land safely."
+    ],
+    [
+     49.07,
+     "Racing cyclists crouch low over the handlebars to reduce drag."
+    ],
+    [
+     53.61,
+     "Engineers test vehicles in wind tunnels:"
+    ],
+    [
+     56.07,
+     "a vehicle with less drag needs less fuel,"
+    ],
+    [
+     58.58,
+     "which is better for the environment."
+    ],
+    [
+     61.45,
+     "Two identical sheets of paper have the same mass."
+    ],
+    [
+     65.06,
+     "One stays flat; the other is crumpled into a tight ball."
+    ],
+    [
+     68.49,
+     "Both are dropped from the same height at the same time."
+    ],
+    [
+     71.86,
+     "Predict: which lands first?"
+    ],
+    [
+     73.52,
+     "Pause and decide."
+    ],
+    [
+     75.22,
+     "Watch. Both are let go at exactly the same moment."
+    ],
+    [
+     79.82,
+     "The crumpled ball lands first."
+    ],
+    [
+     82.47,
+     "The flat sheet drifts slowly down."
+    ],
+    [
+     85.31,
+     "Explain what you saw."
+    ],
+    [
+     87.32,
+     "Both have the same mass and the same weight,"
+    ],
+    [
+     90.02,
+     "so gravity pulls them equally."
+    ],
+    [
+     91.85,
+     "But the flat sheet has a much larger surface area,"
+    ],
+    [
+     94.91,
+     "so it pushes against much more air and has much more air resistance."
+    ],
+    [
+     99.07,
+     "That slows it down."
+    ],
+    [
+     100.23,
+     "Pause and explain it in your own words."
+    ],
+    [
+     103.27,
+     "Drop a ball and a feather from the same height."
+    ],
+    [
+     106.76,
+     "The ball lands first."
+    ],
+    [
+     108.05,
+     "The feather's shape and large surface area mean the air pushes against it much more,"
+    ],
+    [
+     113.22,
+     "slowing it down."
+    ],
+    [
+     114.86,
+     "Galileo found that objects of the same shape and"
+    ],
+    [
+     118.53,
+     "size but different weights hit the ground together."
+    ],
+    [
+     121.64,
+     "In a vacuum, a space with no matter, not even air,"
+    ],
+    [
+     124.68,
+     "there is no air resistance at all,"
+    ],
+    [
+     126.76,
+     "so even a feather and a bowling ball fall at the same rate!"
+    ],
+    [
+     131.0,
+     "Outer space is almost a vacuum."
+    ],
+    [
+     133.64,
+     "Once a spacecraft leaves the atmosphere, there's no air resistance to slow it,"
+    ],
+    [
+     138.41,
+     "so if it switches off its engine,"
+    ],
+    [
+     140.43,
+     "it just keeps moving forward at the same speed."
+    ],
+    [
+     143.98,
+     "Our ideas about gravity grew over many centuries."
+    ],
+    [
+     147.57,
+     "In India, the mathematician and astronomer Brahmagupta was the first"
+    ],
+    [
+     151.71,
+     "to describe objects falling because of Earth's force of attraction."
+    ],
+    [
+     156.46,
+     "Later, Galileo Galilei experimented with falling objects and showed that objects"
+    ],
+    [
+     162.1,
+     "of the same shape and size fall at the same rate,"
+    ],
+    [
+     165.11,
+     "whatever their weight."
+    ],
+    [
+     167.13,
+     "About a thousand years after Brahmagupta, in 1687,"
+    ],
+    [
+     170.9,
+     "Isaac Newton published his Law of Universal Gravitation."
+    ],
+    [
+     174.31,
+     "He said that he could see further only by standing on the shoulders of giants:"
+    ],
+    [
+     179.05,
+     "he built on the work of scientists before him."
+    ],
+    [
+     182.5,
+     "Now it is your turn to shine!"
+    ],
+    [
+     184.91,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     189.51,
+     "Question 1: Name one force that acts only when objects touch,"
+    ],
+    [
+     194.04,
+     "and one that acts at a distance."
+    ],
+    [
+     196.03,
+     "Pause the video now."
+    ],
+    [
+     197.95,
+     "Answer: e.g. friction (contact); gravity or magnetism (at a distance)."
+    ],
+    [
+     204.13,
+     "Question 2: An astronaut has a mass of 70 kg on Earth."
+    ],
+    [
+     208.66,
+     "What is her mass on the Moon?"
+    ],
+    [
+     210.47,
+     "Pause the video now."
+    ],
+    [
+     212.37,
+     "Answer: Still 70 kg – mass doesn't change; only weight does."
+    ],
+    [
+     217.91,
+     "Question 3: How does a parachute slow a skydiver down?"
+    ],
+    [
+     222.05,
+     "Pause the video now."
+    ],
+    [
+     223.97,
+     "Answer: Its large surface area increases air resistance."
+    ],
+    [
+     228.92,
+     "Question 4: Why is there no air resistance in outer space?"
+    ],
+    [
+     233.31,
+     "Pause the video now."
+    ],
+    [
+     235.23,
+     "Answer: It is almost a vacuum – there is no air."
+    ]
+   ],
+   "times": {
+    "s7u10v4k1": 48.92,
+    "s7u10v4k2": 61.12,
+    "s7u10v4k3": 74.92,
+    "s7u10v4k4": 102.92,
+    "s7u10v4k5": 143.62,
+    "s7u10v4k6": 182.12,
+    "s7u10v4k7": 210.32
+   },
+   "chapters": [
+    [
+     22.42,
+     "Air resistance (drag)"
+    ],
+    [
+     61.45,
+     "Predict, watch, explain: flat sheet or crumpled ball?"
+    ],
+    [
+     103.27,
+     "Falling objects and the vacuum"
+    ],
+    [
+     143.98,
+     "Standing on the shoulders of giants"
+    ],
+    [
+     182.5,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s7u10v4k1": 22.419,
+    "s7u10v4k2": 22.419,
+    "s7u10v4k3": 61.449,
+    "s7u10v4k4": 61.449,
+    "s7u10v4k5": 103.26899999999999,
+    "s7u10v4k6": 143.979,
+    "s7u10v4k7": 182.49900000000002
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  }
 }

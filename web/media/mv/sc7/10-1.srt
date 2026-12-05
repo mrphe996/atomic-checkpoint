@@ -1,0 +1,247 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:04,470
+Lesson 10.1: Forces around us.
+
+4
+00:00:04,520 --> 00:00:12,110
+In this lesson, you will learn to identify contact and non-contact forces, draw force diagrams and measure forces in newtons.
+
+5
+00:00:12,160 --> 00:00:22,480
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,530 --> 00:00:25,600
+Welcome to Unit 10: Forces.
+
+7
+00:00:25,650 --> 00:00:29,810
+When you ride a bicycle, forces are working all the time.
+
+8
+00:00:29,860 --> 00:00:33,230
+You push the pedals, friction stops the wheels skidding,
+
+9
+00:00:33,280 --> 00:00:35,130
+and the air pushes against you.
+
+10
+00:00:35,180 --> 00:00:37,750
+Why do cyclists pedal harder into the wind?
+
+11
+00:00:37,800 --> 00:00:40,970
+Let's find out about the forces around us.
+
+12
+00:00:41,020 --> 00:00:43,330
+A force is a push or a pull.
+
+13
+00:00:43,380 --> 00:00:45,780
+You can push a trolley in front of you,
+
+14
+00:00:45,830 --> 00:00:48,200
+or pull it along behind you.
+
+15
+00:00:48,250 --> 00:00:51,620
+Forces can make a still object start moving,
+
+16
+00:00:51,670 --> 00:00:53,390
+or make a moving object stop.
+
+17
+00:00:53,440 --> 00:00:57,230
+They can change an object's speed, its direction, or its shape.
+
+18
+00:00:57,280 --> 00:01:02,060
+Forces always act in pairs, and always involve at least two objects.
+
+19
+00:01:02,110 --> 00:01:05,120
+Some forces only act when objects touch.
+
+20
+00:01:05,170 --> 00:01:06,660
+These are contact forces.
+
+21
+00:01:06,710 --> 00:01:08,380
+When a box rests on a floor,
+
+22
+00:01:08,430 --> 00:01:11,220
+the floor pushes up on it with a normal force.
+
+23
+00:01:11,270 --> 00:01:14,950
+When you push the box, you exert an applied force.
+
+24
+00:01:15,000 --> 00:01:19,050
+As the box slides, the floor exerts a frictional force.
+
+25
+00:01:19,100 --> 00:01:24,680
+Friction opposes motion, acting against the applied force, and slows things down.
+
+26
+00:01:24,730 --> 00:01:28,650
+A stretched or squashed spring exerts a spring force.
+
+27
+00:01:28,700 --> 00:01:32,630
+And a rope pulled tight from both ends has a tension force in it.
+
+28
+00:01:32,680 --> 00:01:36,360
+If the pulls at each end are equal, nothing moves.
+
+29
+00:01:36,410 --> 00:01:40,150
+The same wooden block is pulled slowly across glass,
+
+30
+00:01:40,200 --> 00:01:42,480
+wood and sandpaper with a force meter.
+
+31
+00:01:42,530 --> 00:01:46,900
+Predict: on which surface will the force meter show the biggest reading?
+
+32
+00:01:46,950 --> 00:01:48,600
+Pause and decide.
+
+33
+00:01:48,650 --> 00:01:53,910
+Watch. Each time, the block is pulled at a slow, steady speed.
+
+34
+00:01:53,960 --> 00:01:58,340
+The readings are 1.0 newtons on glass, 2.5 newtons on wood,
+
+35
+00:01:58,390 --> 00:02:00,820
+and 6.0 newtons on sandpaper.
+
+36
+00:02:00,870 --> 00:02:02,830
+Explain what you saw.
+
+37
+00:02:02,880 --> 00:02:04,840
+Friction acts against the motion.
+
+38
+00:02:04,890 --> 00:02:08,680
+Rough surfaces grip each other more, so the friction is bigger,
+
+39
+00:02:08,730 --> 00:02:11,910
+and a bigger pull is needed to keep the block moving.
+
+40
+00:02:11,960 --> 00:02:15,260
+Sandpaper is the roughest, so it has the most friction.
+
+41
+00:02:15,310 --> 00:02:17,940
+Glass is the smoothest, so it has the least.
+
+42
+00:02:17,990 --> 00:02:20,960
+Pause and explain it in your own words.
+
+43
+00:02:21,010 --> 00:02:24,560
+Other forces act at a distance, without touching.
+
+44
+00:02:24,610 --> 00:02:28,790
+Gravitational force, or gravity, attracts objects towards each other.
+
+45
+00:02:28,840 --> 00:02:30,990
+It's why an apple falls from a tree,
+
+46
+00:02:31,040 --> 00:02:33,730
+and it gives objects their weight.
+
+47
+00:02:33,780 --> 00:02:40,310
+Electrical force acts between charged objects: opposite charges attract, and like charges repel.
+
+48
+00:02:40,360 --> 00:02:45,170
+Magnetic force attracts some metals, and can push other magnets away.
+
+49
+00:02:45,220 --> 00:02:50,550
+So: normal, applied, friction, spring and tension forces are contact forces.
+
+50
+00:02:50,600 --> 00:02:55,120
+Gravitational, electrical and magnetic forces act at a distance.
+
+51
+00:02:55,170 --> 00:02:57,990
+We show forces using a force diagram.
+
+52
+00:02:58,040 --> 00:03:01,610
+On a windsurfer, the wind in the sail gives forward thrust,
+
+53
+00:03:01,660 --> 00:03:05,940
+drag acts backwards, lift pushes up, and gravity pulls down.
+
+54
+00:03:05,990 --> 00:03:09,260
+Each arrow shows the direction of a force,
+
+55
+00:03:09,310 --> 00:03:11,910
+and the length of the arrow shows its size.
+
+56
+00:03:11,960 --> 00:03:14,310
+Force is measured in newtons, symbol N,
+
+57
+00:03:14,360 --> 00:03:17,620
+named after the scientist Sir Isaac Newton.
+
+58
+00:03:17,670 --> 00:03:22,260
+We measure force with a force meter, also called a newton meter.
+
+59
+00:03:22,310 --> 00:03:25,000
+Its spring stretches when a force is applied,
+
+60
+00:03:25,050 --> 00:03:26,890
+moving a pointer along a scale.
+
+61
+00:03:26,940 --> 00:03:29,880
+An apple with a mass of about 100 grams is pulled
+
+62
+00:03:29,930 --> 00:03:33,319
+down by gravity with a force of about 1 newton.

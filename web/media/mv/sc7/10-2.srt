@@ -1,0 +1,115 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:03,900
+Lesson 10.2: Gravity.
+
+4
+00:00:03,950 --> 00:00:11,770
+In this lesson, you will learn to describe gravity as an attraction that depends on mass and distance and keeps objects in orbit.
+
+5
+00:00:11,820 --> 00:00:22,100
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,150 --> 00:00:25,020
+Gravity is a force of attraction between objects.
+
+7
+00:00:25,070 --> 00:00:27,700
+It keeps the planets in orbit around the Sun,
+
+8
+00:00:27,750 --> 00:00:31,450
+the Moon in orbit around the Earth, and keeps us on the ground.
+
+9
+00:00:31,500 --> 00:00:33,300
+Why doesn't the Moon fall down?
+
+10
+00:00:33,350 --> 00:00:37,760
+It's moving sideways, so as Earth pulls it in, Earth's surface curves away.
+
+11
+00:00:37,810 --> 00:00:41,590
+The Moon keeps falling around the Earth, in an orbit!
+
+12
+00:00:41,640 --> 00:00:45,470
+The size of the gravitational force depends on mass.
+
+13
+00:00:45,520 --> 00:00:48,670
+Objects with larger masses pull with a greater force,
+
+14
+00:00:48,720 --> 00:00:52,310
+which is why we notice Earth's gravity so easily.
+
+15
+00:00:52,360 --> 00:00:54,730
+It also depends on distance.
+
+16
+00:00:54,780 --> 00:00:59,730
+The further apart two objects are, the weaker the gravitational force between them.
+
+17
+00:00:59,780 --> 00:01:04,130
+That's why astronauts far out in space feel almost weightless.
+
+18
+00:01:04,180 --> 00:01:09,890
+Gravity is at work everywhere, from a raindrop to the whole Solar System.
+
+19
+00:01:09,940 --> 00:01:16,640
+Rain falls because Earth's gravity pulls every raindrop towards the centre of the Earth.
+
+20
+00:01:16,690 --> 00:01:20,270
+Gravity holds the atmosphere around our planet.
+
+21
+00:01:20,320 --> 00:01:23,880
+Without it, the air would drift away into space.
+
+22
+00:01:23,930 --> 00:01:27,260
+The Moon's gravity pulls on Earth's oceans,
+
+23
+00:01:27,310 --> 00:01:29,790
+making the sea rise and fall twice a day.
+
+24
+00:01:29,840 --> 00:01:31,690
+These are the tides.
+
+25
+00:01:31,740 --> 00:01:36,910
+Satellites stay in orbit because Earth's gravity keeps pulling them round,
+
+26
+00:01:36,960 --> 00:01:40,660
+instead of letting them fly off in a straight line.
+
+27
+00:01:40,710 --> 00:01:44,620
+Pause and decide: the Moon is smaller than the Earth.
+
+28
+00:01:44,670 --> 00:01:46,750
+Why does it pull on the oceans much
+
+29
+00:01:46,800 --> 00:01:49,804
+less strongly than the Earth pulls on you?
