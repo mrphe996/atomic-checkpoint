@@ -30,7 +30,9 @@
     const tt = div('ititle', `Lesson ${spec.lessonId}<br>${spec.lessonTitle}`); box.append(tt); appear(tt, 1.5, 0.7);
     if (spec.toc) {   // 7–9: the chapters of this video, one by one
       const l = div('itoc'); box.append(l);
-      spec.toc.forEach((c, i) => { const r = div('', `<b>${i + 1}</b>${c}`); l.append(r); appear(r, 2.3 + i * 0.35 * 6 / spec.toc.length, 0.4); });
+      const t0 = spec.tocAt || 2.3, step = spec.tocAt ? Math.min(0.6, (spec.introEnd - 1.2 - t0) / spec.toc.length) : 0.35 * 6 / spec.toc.length;   // the plan: chapters come in while it is spoken
+      spec.toc.forEach((c, i) => { const r = div('', `<b>${i + 1}</b>${c}`); l.append(r); appear(r, t0 + i * step, 0.4); });
+      if (spec.goal) { const g = div('igoal', `<b>In this lesson you will learn to</b> ${spec.goal.charAt(0).toLowerCase() + spec.goal.slice(1)}`); box.insertBefore(g, l); appear(g, spec.goalAt || 3, 0.5); }
     }
     hide(box, spec.introEnd - 0.4, 0.4);
   }

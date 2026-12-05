@@ -48,12 +48,33 @@ VOICE = {1: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 2: ("sd9c06~209533299589186"
          22: ("sd9c06~209533299589203", "minimax"), 23: ("tapn1QwocNXk3viVSowa", "elevenlabs"), 24: ("H8BjWxFjrzNszTO74noq", "elevenlabs"),
          25: ("sd9c06~253001138888768", "minimax"), 26: ("CqSwFbfWKBt9DQkSW9UV", "elevenlabs"),
          7: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 8: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 9: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"),   # Lower Secondary Science: Alice too (user choice, 5 Dec)
+         17: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 18: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 19: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"),   # Maths 7–9: Alice, the voice of their first videos (27–28 Nov)
          27: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 28: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 29: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs")}   # Lower Secondary English: Alice (user choice, 2 Dec)   # English guides matched to web/media/isles/s22-s26 by pitch and timbre (/tmp/q/vmatch.py): closest timbre among voices of similar pitch (real speech samples): Wally Teen Boy pitch +4, Hop Sparkles for Kids, Mango Myriam, Comet Sweet Girl pitch +1, Bao Belle B
 # (VoiceZuno speed, extra slow-down after download): talking pace ~145 wpm S1–2, ~155 S3–4, ~165 S5–6 (pauses not counted)
-SPEED = {1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.8, 1), 7: (0.95, 1), 8: (0.95, 1), 9: (0.95, 1)}
+SPEED = {1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.8, 1), 7: (0.95, 1), 8: (0.95, 1), 9: (0.95, 1), 17: (0.95, 1), 18: (0.95, 1), 19: (0.95, 1)}
 KEY = lambda stage: CKEY(stage) if ESL(stage) else LV(stage) if SCI(stage) else 10 + stage
 MINIMAX = lambda stage: VOICE[KEY(stage)][1] == "minimax"   # MiniMax pause tag <#s#>, ElevenLabs <break>
-assert len(VOICE) == 23 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
+assert len(VOICE) == 26 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
+
+
+SAY_SYM = [("10⁻", "10 to the power minus "), ("²", " squared"), ("³", " cubed"), ("×", " times "), ("÷", " divided by "), ("≈", " is about "), ("≠", " is not equal to "), ("≤", " is at most "), ("≥", " is at least "),
+           ("<", " less than "), (">", " greater than "), ("=", " equals "), ("−", " minus "), ("–", " to "), ("+", " plus "), ("%", " percent"), ("½", " a half"), ("°", " degrees"), ("π", " pi"), ("/", " or ")]
+ROAD = {"Maths": "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.",
+        "Science": "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."}
+
+
+def goal(stage, unit, sec):
+    """7–9 Maths and Science: the lesson's learning objective from its unit file, for the spoken introduction (None for ESL and primary)"""
+    if LV(stage) <= 6 or ESL(stage): return None
+    f = os.path.join(WEB, "content", f"stage{LV(stage) if SCI(stage) else 10 + LV(stage)}-unit{unit:02d}.json")
+    o = next((o["t"].strip() for o in json.load(open(f)).get("objectives", {}).values() if o.get("sec") == sec), None) if os.path.exists(f) else None
+    return o and (o if o[-1] in ".!?" else o + ".")
+
+
+def goal_say(g):
+    w = g.split(" ", 1); g = (w[0].lower() if w[0][1:2].islower() else w[0]) + (" " + w[1] if len(w) > 1 else "")
+    for k, v in SAY_SYM: g = g.replace(k, v)
+    return re.sub(r"\s+", " ", g).replace(" .", ".").replace(" ,", ",").strip()
 
 
 def paragraphs(stage, unit, sec):
@@ -63,6 +84,8 @@ def paragraphs(stage, unit, sec):
         outro = f"Well done, shining star! Now practise lesson {sec} on Camday."
     else:
         intro = f"Welcome to Camday. Stage {LV(stage)} {SUBJ(stage)}. Lesson {sec}: {s['title']}{'' if s['title'][-1] in '?!.' else '.'}"
+        g = goal(stage, unit, sec)
+        if g: intro += f" In this lesson, you will learn to {goal_say(g)} {ROAD['Science' if SCI(stage) else 'Maths']}"   # a short spoken introduction: the goal, then the plan
         outro = f"Great work! Now practise lesson {sec} on Camday."
     return [intro] + [st["say"] for sc in scenes for st in sc["steps"]] + [outro]
 
@@ -124,7 +147,7 @@ def timeline(stage, unit, sec):
     def put(i, gap):
         nonlocal t
         pieces.append((t, clips[i])); start = t; t += dur[i] + gap; return start
-    put(0, 0.2); caps = split_caption(paragraphs(stage, unit, sec)[0], 0.6, dur[0]); intro_end = max(4.2 if LV(stage) <= 6 else 7.5, t + 0.3); t = intro_end + 0.3   # 7–9: time to read the chapter list
+    put(0, 0.2); caps = split_caption(paragraphs(stage, unit, sec)[0], 0.6, dur[0]); intro_end = max(4.2 if LV(stage) <= 6 else 7.5, t + 0.8); t = intro_end + 0.3   # 7–9: time to read the chapter list
     k, stops, out = 1, {}, []
     for sc in scenes:
         steps = []
@@ -152,7 +175,7 @@ def timeline(stage, unit, sec):
     caps.append([round(outro_start, 2), paragraphs(stage, unit, sec)[-1]])
     spec = dict(stageLabel=f"Stage {LV(stage)} {'Mathematics' if SUBJ(stage) == 'Maths' else SUBJ(stage)}", lessonId=sec, lessonTitle=s["title"], introEnd=intro_end, outroStart=outro_start - 0.3,
                 total=total, scenes=out, guide=CKEY(stage) if LV(stage) <= 6 else None, pointer=LV(stage) <= 6, talk=[[round(t0, 3), loudness(c)] for t0, c in pieces] if LV(stage) <= 6 else [],
-                hello="You are a shining star! ⭐" if LV(stage) <= 6 else None, caps=caps, toc=[sc["title"] for sc in out] if LV(stage) > 6 else None, bye="Well done, shining star!" if LV(stage) <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
+                hello="You are a shining star! ⭐" if LV(stage) <= 6 else None, caps=caps, goal=goal(stage, unit, sec), goalAt=next((c[0] for c in caps if c[1].startswith("In this lesson")), None), tocAt=next((c[0] for c in caps if c[1].startswith("We will start")), None), toc=[sc["title"] for sc in out] if LV(stage) > 6 else None, bye="Well done, shining star!" if LV(stage) <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
     return spec, pieces, caps, stops, s
 
 
