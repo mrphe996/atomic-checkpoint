@@ -1,0 +1,211 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 9 Science.
+
+3
+00:00:02,660 --> 00:00:06,490
+Lesson 1.2: Absorption and transport of water and mineral salts.
+
+4
+00:00:06,540 --> 00:00:11,830
+In this lesson, you will learn to explain why plants need water, nitrates and magnesium.
+
+5
+00:00:11,880 --> 00:00:22,100
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,150 --> 00:00:23,660
+Water is vital for plants.
+
+7
+00:00:23,710 --> 00:00:28,180
+It carries dissolved mineral salts, it's a raw material for photosynthesis,
+
+8
+00:00:28,230 --> 00:00:33,840
+it helps control temperature through transpiration, and seeds need it to germinate.
+
+9
+00:00:33,890 --> 00:00:36,640
+Water also keeps plant cells firm.
+
+10
+00:00:36,690 --> 00:00:40,420
+When water fills the vacuole, it pushes against the cell wall,
+
+11
+00:00:40,470 --> 00:00:41,820
+making the cell turgid.
+
+12
+00:00:41,870 --> 00:00:46,570
+Without enough water, the cell becomes flaccid and the plant wilts.
+
+13
+00:00:46,620 --> 00:00:49,180
+Plants also need mineral salts.
+
+14
+00:00:49,230 --> 00:00:54,390
+Nitrates are used to make proteins and chlorophyll, and magnesium to make chlorophyll.
+
+15
+00:00:54,440 --> 00:00:59,470
+Without nitrates, leaves turn pale or yellow, so farmers add fertilisers.
+
+16
+00:00:59,520 --> 00:01:04,890
+A stalk of celery with leaves stands in water coloured with red food colouring,
+
+17
+00:01:04,940 --> 00:01:08,250
+for one day. Predict: where will the red colour end up?
+
+18
+00:01:08,300 --> 00:01:09,960
+Pause and decide.
+
+19
+00:01:10,010 --> 00:01:15,710
+Watch. After a few hours, the red colour starts to climb up the stalk.
+
+20
+00:01:15,760 --> 00:01:18,790
+After a day the leaves have red veins.
+
+21
+00:01:18,840 --> 00:01:20,590
+When the stalk is cut across,
+
+22
+00:01:20,640 --> 00:01:24,100
+the red shows up only as a ring of small dots.
+
+23
+00:01:24,150 --> 00:01:26,100
+Explain what you saw.
+
+24
+00:01:26,150 --> 00:01:29,600
+The red water travelled up the stalk in the xylem vessels,
+
+25
+00:01:29,650 --> 00:01:34,070
+the tubes that carry water and mineral salts from the roots to the leaves.
+
+26
+00:01:34,120 --> 00:01:38,900
+Water evaporating from the leaves, transpiration, pulls more water up behind it.
+
+27
+00:01:38,950 --> 00:01:41,920
+Pause and explain it in your own words.
+
+28
+00:01:41,970 --> 00:01:44,940
+Roots anchor the plant and absorb water.
+
+29
+00:01:44,990 --> 00:01:47,430
+Tiny root hairs give a huge surface area.
+
+30
+00:01:47,480 --> 00:01:50,220
+Water moves into root hair cells when the soil
+
+31
+00:01:50,270 --> 00:01:53,120
+has a higher water concentration than the cells,
+
+32
+00:01:53,170 --> 00:01:57,970
+carrying dissolved mineral salts like nitrates and magnesium with it.
+
+33
+00:01:58,020 --> 00:02:02,160
+Water and mineral salts travel up the plant in the xylem.
+
+34
+00:02:02,210 --> 00:02:07,070
+Xylem vessels are made of dead cells that have lost their contents and end walls,
+
+35
+00:02:07,120 --> 00:02:10,760
+forming long hollow tubes with thick, stiff walls.
+
+36
+00:02:10,810 --> 00:02:12,950
+What pulls the water up?
+
+37
+00:02:13,000 --> 00:02:17,700
+Transpiration: water evaporates in the leaves and escapes through the stomata,
+
+38
+00:02:17,750 --> 00:02:22,190
+pulling more water up the xylem, like drinking through a straw.
+
+39
+00:02:22,240 --> 00:02:24,590
+Now it is your turn to shine!
+
+40
+00:02:24,640 --> 00:02:29,150
+Pause the video after each question and try to answer it first.
+
+41
+00:02:29,200 --> 00:02:33,350
+Question 1: Write the word equation for photosynthesis.
+
+42
+00:02:33,400 --> 00:02:35,260
+Pause the video now.
+
+43
+00:02:35,310 --> 00:02:40,240
+Answer: Carbon dioxide and water make glucose and oxygen.
+
+44
+00:02:40,290 --> 00:02:44,850
+Question 2: What colour does iodine turn if starch is present?
+
+45
+00:02:44,900 --> 00:02:46,760
+Pause the video now.
+
+46
+00:02:46,810 --> 00:02:49,530
+Answer: Blue-black.
+
+47
+00:02:49,580 --> 00:02:52,830
+Question 3: Why do plants need nitrates?
+
+48
+00:02:52,880 --> 00:02:54,760
+Pause the video now.
+
+49
+00:02:54,810 --> 00:02:58,800
+Answer: To make proteins and chlorophyll.
+
+50
+00:02:58,850 --> 00:03:02,660
+Question 4: Which tissue carries water up a plant,
+
+51
+00:03:02,710 --> 00:03:04,280
+and what process pulls it?
+
+52
+00:03:04,330 --> 00:03:06,210
+Pause the video now.
+
+53
+00:03:06,260 --> 00:03:10,204
+Answer: The xylem, pulled by transpiration.

@@ -371615,6 +371615,568 @@
    },
    "up": true,
    "burned": true
+  },
+  "1.1": {
+   "src": "media/mv/sc9/1-1.mp4?v=10403784",
+   "poster": "media/mv/sc9/1-1_poster.jpg",
+   "srt": "media/mv/sc9/1-1.srt",
+   "dur": 241.03,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 9 Science."
+    ],
+    [
+     2.67,
+     "Lesson 1.1: Photosynthesis."
+    ],
+    [
+     4.32,
+     "In this lesson, you will learn to describe photosynthesis using its word equation and explain where the energy in food chains comes from."
+    ],
+    [
+     12.67,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.99,
+     "Welcome to Stage 9, Unit 1: Photosynthesis and Transport in Plants."
+    ],
+    [
+     28.54,
+     "Deforestation is destroying forests full of life."
+    ],
+    [
+     32.31,
+     "Plants are producers: they make their own food by photosynthesis,"
+    ],
+    [
+     36.33,
+     "which uses carbon dioxide."
+    ],
+    [
+     37.94,
+     "So how does cutting down trees affect us, besides reducing our food supply?"
+    ],
+    [
+     43.24,
+     "Plants make their own food by photosynthesis."
+    ],
+    [
+     46.66,
+     "They use energy from light to turn carbon dioxide from"
+    ],
+    [
+     50.04,
+     "the air and water from the soil into glucose,"
+    ],
+    [
+     52.85,
+     "a sugar, and oxygen."
+    ],
+    [
+     54.76,
+     "We can summarise it with a word equation: carbon dioxide plus water,"
+    ],
+    [
+     59.72,
+     "in the presence of light and chlorophyll, makes glucose plus oxygen."
+    ],
+    [
+     64.61,
+     "'Photo' means from light, and 'synthesis' means putting together."
+    ],
+    [
+     69.39,
+     "The glucose lets plants form new cells and tissues, which we call biomass."
+    ],
+    [
+     74.66,
+     "Two pieces of pondweed are placed in water."
+    ],
+    [
+     77.93,
+     "One lamp is 10 centimetres away from the first beaker;"
+    ],
+    [
+     81.29,
+     "another lamp is 50 centimetres away from the second."
+    ],
+    [
+     84.52,
+     "Predict: which pondweed will give off more bubbles of gas?"
+    ],
+    [
+     88.12,
+     "Pause and decide."
+    ],
+    [
+     89.83,
+     "Watch. Bubbles start to rise from both pieces of pondweed."
+    ],
+    [
+     94.95,
+     "The pondweed close to the lamp gives off about 40 bubbles a minute;"
+    ],
+    [
+     99.89,
+     "the one far away gives off only about 6."
+    ],
+    [
+     103.08,
+     "Explain what you saw."
+    ],
+    [
+     105.11,
+     "The bubbles are oxygen, made by photosynthesis."
+    ],
+    [
+     108.03,
+     "The closer lamp gives the pondweed more light energy,"
+    ],
+    [
+     111.31,
+     "so it photosynthesises faster and makes more oxygen."
+    ],
+    [
+     114.54,
+     "Light is needed for photosynthesis, and more light means a faster rate,"
+    ],
+    [
+     118.94,
+     "up to a limit."
+    ],
+    [
+     119.81,
+     "Pause and explain it in your own words."
+    ],
+    [
+     122.89,
+     "A student counts the bubbles given off by pondweed in one minute,"
+    ],
+    [
+     127.58,
+     "with the lamp at five different distances."
+    ],
+    [
+     130.88,
+     "At 10 centimetres there are 40 bubbles a minute."
+    ],
+    [
+     134.63,
+     "At 20 centimetres there are 26, and at 30 centimetres, 15."
+    ],
+    [
+     138.93,
+     "The further away the lamp, the fewer the bubbles,"
+    ],
+    [
+     142.77,
+     "but the line is a curve, not a straight line."
+    ],
+    [
+     146.27,
+     "Pause and decide: what is the independent variable,"
+    ],
+    [
+     150.2,
+     "and why should the student keep the water temperature the same?"
+    ],
+    [
+     154.8,
+     "Plants are well adapted for photosynthesis."
+    ],
+    [
+     158.07,
+     "Leaves have a large surface area to capture sunlight, and they're thin,"
+    ],
+    [
+     162.47,
+     "so gases diffuse in and out quickly."
+    ],
+    [
+     164.71,
+     "Tiny openings called stomata, mostly on the underside of leaves,"
+    ],
+    [
+     168.68,
+     "let gases in and out."
+    ],
+    [
+     170.64,
+     "Photosynthesis happens in chloroplasts, which contain the green pigment chlorophyll that absorbs light."
+    ],
+    [
+     177.74,
+     "Root hairs give roots a huge surface area for absorbing water."
+    ],
+    [
+     182.25,
+     "Some oxygen is used for respiration; the rest escapes through the stomata."
+    ],
+    [
+     187.55,
+     "Glucose gives the plant energy, and extra glucose is stored as starch,"
+    ],
+    [
+     191.88,
+     "in leaves, roots, stems and fruits."
+    ],
+    [
+     194.04,
+     "So the energy in every food chain comes from the Sun!"
+    ],
+    [
+     197.98,
+     "If a leaf has photosynthesised, it contains starch."
+    ],
+    [
+     201.74,
+     "To test it, boil the leaf in water to stop all reactions,"
+    ],
+    [
+     205.27,
+     "then in ethanol, heated in hot water, to remove the green chlorophyll."
+    ],
+    [
+     209.61,
+     "Careful: ethanol is flammable!"
+    ],
+    [
+     211.47,
+     "Then soften the leaf in hot water."
+    ],
+    [
+     214.23,
+     "Add a few drops of iodine solution."
+    ],
+    [
+     217.16,
+     "Iodine is normally brown, but turns blue-black when starch is present."
+    ],
+    [
+     222.23,
+     "Keep a plant in the dark for 48 hours so it uses up its starch."
+    ],
+    [
+     226.85,
+     "Cover half a leaf with black paper and put the plant in bright sunlight."
+    ],
+    [
+     231.29,
+     "Only the uncovered half turns blue-black, showing that photosynthesis needs light."
+    ]
+   ],
+   "times": {
+    "s9u01v1k1": 64.26,
+    "s9u01v1k2": 89.46,
+    "s9u01v1k3": 122.56,
+    "s9u01v1k4": 154.46,
+    "s9u01v1k5": 181.86,
+    "s9u01v1k6": 197.76,
+    "s9u01v1k7": 236.56
+   },
+   "chapters": [
+    [
+     22.99,
+     "Photosynthesis and Transport in Plants"
+    ],
+    [
+     43.24,
+     "What is photosynthesis?"
+    ],
+    [
+     74.66,
+     "Predict, watch, explain: pondweed and light"
+    ],
+    [
+     122.89,
+     "Data: bubbles of oxygen and distance from the lamp"
+    ],
+    [
+     154.8,
+     "Adaptations for photosynthesis"
+    ],
+    [
+     197.98,
+     "Testing a leaf for starch"
+    ]
+   ],
+   "rev": {
+    "s9u01v1k1": 43.241,
+    "s9u01v1k2": 74.661,
+    "s9u01v1k3": 74.661,
+    "s9u01v1k4": 122.891,
+    "s9u01v1k5": 154.801,
+    "s9u01v1k6": 154.801,
+    "s9u01v1k7": 197.981
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "1.2": {
+   "src": "media/mv/sc9/1-2.mp4?v=6708678",
+   "poster": "media/mv/sc9/1-2_poster.jpg",
+   "srt": "media/mv/sc9/1-2.srt",
+   "dur": 194.47,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 9 Science."
+    ],
+    [
+     2.66,
+     "Lesson 1.2: Absorption and transport of water and mineral salts."
+    ],
+    [
+     6.54,
+     "In this lesson, you will learn to explain why plants need water, nitrates and magnesium."
+    ],
+    [
+     11.88,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.15,
+     "Water is vital for plants."
+    ],
+    [
+     23.71,
+     "It carries dissolved mineral salts, it's a raw material for photosynthesis,"
+    ],
+    [
+     28.23,
+     "it helps control temperature through transpiration, and seeds need it to germinate."
+    ],
+    [
+     33.89,
+     "Water also keeps plant cells firm."
+    ],
+    [
+     36.69,
+     "When water fills the vacuole, it pushes against the cell wall,"
+    ],
+    [
+     40.47,
+     "making the cell turgid."
+    ],
+    [
+     41.87,
+     "Without enough water, the cell becomes flaccid and the plant wilts."
+    ],
+    [
+     46.62,
+     "Plants also need mineral salts."
+    ],
+    [
+     49.23,
+     "Nitrates are used to make proteins and chlorophyll, and magnesium to make chlorophyll."
+    ],
+    [
+     54.44,
+     "Without nitrates, leaves turn pale or yellow, so farmers add fertilisers."
+    ],
+    [
+     59.52,
+     "A stalk of celery with leaves stands in water coloured with red food colouring,"
+    ],
+    [
+     64.94,
+     "for one day. Predict: where will the red colour end up?"
+    ],
+    [
+     68.3,
+     "Pause and decide."
+    ],
+    [
+     70.01,
+     "Watch. After a few hours, the red colour starts to climb up the stalk."
+    ],
+    [
+     75.76,
+     "After a day the leaves have red veins."
+    ],
+    [
+     78.84,
+     "When the stalk is cut across,"
+    ],
+    [
+     80.64,
+     "the red shows up only as a ring of small dots."
+    ],
+    [
+     84.15,
+     "Explain what you saw."
+    ],
+    [
+     86.15,
+     "The red water travelled up the stalk in the xylem vessels,"
+    ],
+    [
+     89.65,
+     "the tubes that carry water and mineral salts from the roots to the leaves."
+    ],
+    [
+     94.12,
+     "Water evaporating from the leaves, transpiration, pulls more water up behind it."
+    ],
+    [
+     98.95,
+     "Pause and explain it in your own words."
+    ],
+    [
+     101.97,
+     "Roots anchor the plant and absorb water."
+    ],
+    [
+     104.99,
+     "Tiny root hairs give a huge surface area."
+    ],
+    [
+     107.48,
+     "Water moves into root hair cells when the soil"
+    ],
+    [
+     110.27,
+     "has a higher water concentration than the cells,"
+    ],
+    [
+     113.17,
+     "carrying dissolved mineral salts like nitrates and magnesium with it."
+    ],
+    [
+     118.02,
+     "Water and mineral salts travel up the plant in the xylem."
+    ],
+    [
+     122.21,
+     "Xylem vessels are made of dead cells that have lost their contents and end walls,"
+    ],
+    [
+     127.12,
+     "forming long hollow tubes with thick, stiff walls."
+    ],
+    [
+     130.81,
+     "What pulls the water up?"
+    ],
+    [
+     133.0,
+     "Transpiration: water evaporates in the leaves and escapes through the stomata,"
+    ],
+    [
+     137.75,
+     "pulling more water up the xylem, like drinking through a straw."
+    ],
+    [
+     142.24,
+     "Now it is your turn to shine!"
+    ],
+    [
+     144.64,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     149.2,
+     "Question 1: Write the word equation for photosynthesis."
+    ],
+    [
+     153.4,
+     "Pause the video now."
+    ],
+    [
+     155.31,
+     "Answer: Carbon dioxide and water make glucose and oxygen."
+    ],
+    [
+     160.29,
+     "Question 2: What colour does iodine turn if starch is present?"
+    ],
+    [
+     164.9,
+     "Pause the video now."
+    ],
+    [
+     166.81,
+     "Answer: Blue-black."
+    ],
+    [
+     169.58,
+     "Question 3: Why do plants need nitrates?"
+    ],
+    [
+     172.88,
+     "Pause the video now."
+    ],
+    [
+     174.81,
+     "Answer: To make proteins and chlorophyll."
+    ],
+    [
+     178.85,
+     "Question 4: Which tissue carries water up a plant,"
+    ],
+    [
+     182.71,
+     "and what process pulls it?"
+    ],
+    [
+     184.33,
+     "Pause the video now."
+    ],
+    [
+     186.26,
+     "Answer: The xylem, pulled by transpiration."
+    ]
+   ],
+   "times": {
+    "s9u01v2k1": 33.75,
+    "s9u01v2k2": 46.45,
+    "s9u01v2k3": 59.15,
+    "s9u01v2k4": 69.65,
+    "s9u01v2k5": 101.65,
+    "s9u01v2k6": 130.65,
+    "s9u01v2k7": 142.05
+   },
+   "chapters": [
+    [
+     22.15,
+     "Why plants need water and mineral salts"
+    ],
+    [
+     59.52,
+     "Predict, watch, explain: celery in coloured water"
+    ],
+    [
+     101.97,
+     "From roots to leaves"
+    ],
+    [
+     142.24,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s9u01v2k1": 22.154,
+    "s9u01v2k2": 22.154,
+    "s9u01v2k3": 22.154,
+    "s9u01v2k4": 59.524,
+    "s9u01v2k5": 59.524,
+    "s9u01v2k6": 101.97399999999999,
+    "s9u01v2k7": 101.97399999999999
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  },
  "sc7": {
