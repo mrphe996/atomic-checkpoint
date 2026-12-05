@@ -1,0 +1,343 @@
+1
+00:00:06,450 --> 00:00:14,730
+In 1869, a Russian chemist, Dmitri Mendeleev, wrote each known element on a card and arranged the cards in a table.
+
+2
+00:00:14,780 --> 00:00:18,110
+Where no element fitted, he left a gap.
+
+3
+00:00:18,160 --> 00:00:19,900
+Then he did something bold.
+
+4
+00:00:19,950 --> 00:00:25,330
+He described the elements that should fill his gaps, before anyone had found them.
+
+5
+00:00:25,380 --> 00:00:31,360
+How could he describe a substance that nobody had ever seen?
+
+6
+00:00:31,410 --> 00:00:34,570
+This is the start of the modern Periodic Table.
+
+7
+00:00:34,620 --> 00:00:37,910
+The elements are placed in order, along the rows.
+
+8
+00:00:37,960 --> 00:00:40,370
+Each row is called a period.
+
+9
+00:00:40,420 --> 00:00:42,520
+Each column is called a group.
+
+10
+00:00:42,570 --> 00:00:47,770
+Here is the key idea: elements in the same group have similar properties.
+
+11
+00:00:47,820 --> 00:00:50,930
+Group 1 metals all react quickly with water.
+
+12
+00:00:50,980 --> 00:00:54,000
+Group 18 gases hardly react at all.
+
+13
+00:00:54,050 --> 00:00:54,700
+Your turn.
+
+14
+00:00:54,750 --> 00:00:58,090
+Complete the sentences about the Periodic Table.
+
+15
+00:00:58,140 --> 00:01:02,530
+Pause the video and type the missing words.
+
+16
+00:01:02,580 --> 00:01:06,310
+A zigzag line, like a staircase, splits the table in two.
+
+17
+00:01:06,360 --> 00:01:08,900
+The metals are on the left of the line.
+
+18
+00:01:08,950 --> 00:01:11,570
+The non-metals are on the right.
+
+19
+00:01:11,620 --> 00:01:18,230
+Most metals are shiny, conduct heat and electricity well, and can be bent or hammered into shape.
+
+20
+00:01:18,280 --> 00:01:23,310
+Most non-metals are dull, are poor conductors, and are brittle when solid.
+
+21
+00:01:23,360 --> 00:01:25,640
+Many non-metals are gases.
+
+22
+00:01:25,690 --> 00:01:27,380
+There are a few exceptions.
+
+23
+00:01:27,430 --> 00:01:29,900
+Mercury is a metal, but it is a liquid.
+
+24
+00:01:29,950 --> 00:01:34,720
+And carbon, as graphite, is a non-metal that conducts electricity.
+
+25
+00:01:34,770 --> 00:01:35,410
+Your turn.
+
+26
+00:01:35,460 --> 00:01:38,040
+Match each element to its description.
+
+27
+00:01:38,090 --> 00:01:41,580
+Pause the video and match them.
+
+28
+00:01:41,630 --> 00:01:43,280
+Back to Mendeleev's gap.
+
+29
+00:01:43,330 --> 00:01:45,740
+It sits in group 14, under silicon.
+
+30
+00:01:45,790 --> 00:01:51,030
+Silicon is a grey, shiny, brittle solid that conducts electricity a little.
+
+31
+00:01:51,080 --> 00:01:53,700
+Below the gap is tin, a metal.
+
+32
+00:01:53,750 --> 00:01:54,260
+Predict.
+
+33
+00:01:54,310 --> 00:01:57,880
+What would Mendeleev say about the missing element?
+
+34
+00:01:57,930 --> 00:02:01,190
+Pause the video and choose.
+
+35
+00:02:01,240 --> 00:02:06,660
+Mendeleev predicted a grey solid, with properties between silicon and tin.
+
+36
+00:02:06,710 --> 00:02:09,030
+In 1886 it was found: germanium.
+
+37
+00:02:09,080 --> 00:02:12,500
+Its properties matched his predictions closely.
+
+38
+00:02:12,550 --> 00:02:16,530
+That was strong evidence that his table worked.
+
+39
+00:02:16,580 --> 00:02:18,430
+Here is how I use the table.
+
+40
+00:02:18,480 --> 00:02:20,130
+Is calcium, C a, a metal?
+
+41
+00:02:20,180 --> 00:02:22,100
+I find it: group 2, period 4.
+
+42
+00:02:22,150 --> 00:02:24,480
+It is on the left of the staircase.
+
+43
+00:02:24,530 --> 00:02:26,530
+So calcium is a metal.
+
+44
+00:02:26,580 --> 00:02:28,250
+What about bromine, B r?
+
+45
+00:02:28,300 --> 00:02:29,610
+Group 17, period 4.
+
+46
+00:02:29,660 --> 00:02:31,840
+It is on the right of the line.
+
+47
+00:02:31,890 --> 00:02:34,250
+So bromine is a non-metal.
+
+48
+00:02:34,300 --> 00:02:34,940
+Your turn.
+
+49
+00:02:34,990 --> 00:02:35,920
+Use the table.
+
+50
+00:02:35,970 --> 00:02:39,810
+Pause the video and type the answer.
+
+51
+00:02:39,860 --> 00:02:42,000
+A lab tests an unknown element.
+
+52
+00:02:42,050 --> 00:02:42,840
+It is shiny.
+
+53
+00:02:42,890 --> 00:02:44,890
+It conducts electricity well.
+
+54
+00:02:44,940 --> 00:02:47,980
+A thin piece bends without breaking.
+
+55
+00:02:48,030 --> 00:02:48,530
+Predict.
+
+56
+00:02:48,580 --> 00:02:52,050
+Where in the Periodic Table should this element be?
+
+57
+00:02:52,100 --> 00:02:55,310
+Pause the video and choose.
+
+58
+00:02:55,360 --> 00:02:58,030
+All three properties are typical of a metal.
+
+59
+00:02:58,080 --> 00:03:02,420
+So it belongs on the left of the zigzag line, with the metals.
+
+60
+00:03:02,470 --> 00:03:05,440
+A student says: all metals stick to a magnet.
+
+61
+00:03:05,490 --> 00:03:06,850
+Let's test some cans.
+
+62
+00:03:06,900 --> 00:03:08,130
+A steel can sticks.
+
+63
+00:03:08,180 --> 00:03:10,340
+An aluminium drinks can does not.
+
+64
+00:03:10,390 --> 00:03:12,440
+A copper coin does not.
+
+65
+00:03:12,490 --> 00:03:13,140
+Your turn.
+
+66
+00:03:13,190 --> 00:03:16,240
+Complete the sentence about magnetic metals.
+
+67
+00:03:16,290 --> 00:03:20,660
+Pause the video and type the missing words.
+
+68
+00:03:20,710 --> 00:03:26,530
+Only a few metals are magnetic: iron, nickel and cobalt, and steel, which is mostly iron.
+
+69
+00:03:26,580 --> 00:03:29,790
+Being magnetic is not a test for a metal.
+
+70
+00:03:29,840 --> 00:03:31,250
+Let's check the words.
+
+71
+00:03:31,300 --> 00:03:35,460
+A row, a column, the zigzag line, and Mendeleev's gaps.
+
+72
+00:03:35,510 --> 00:03:36,150
+Your turn.
+
+73
+00:03:36,200 --> 00:03:39,820
+Match each part of the Periodic Table to its meaning.
+
+74
+00:03:39,870 --> 00:03:43,370
+Pause the video and match them.
+
+75
+00:03:43,420 --> 00:03:44,830
+Go back to the start.
+
+76
+00:03:44,880 --> 00:03:50,490
+Explain to yourself how Mendeleev could describe an element that nobody had seen.
+
+77
+00:03:50,540 --> 00:03:55,880
+Then listen.
+
+78
+00:03:55,930 --> 00:03:59,380
+Elements in the same group have similar properties.
+
+79
+00:03:59,430 --> 00:04:06,120
+So the element in the gap had to be like its neighbours in the group, silicon above and tin below.
+
+80
+00:04:06,170 --> 00:04:09,140
+The pattern told him what to expect.
+
+81
+00:04:09,190 --> 00:04:09,760
+Remember.
+
+82
+00:04:09,810 --> 00:04:12,320
+Rows are periods, columns are groups.
+
+83
+00:04:12,370 --> 00:04:16,120
+Metals are left of the staircase, non-metals are right.
+
+84
+00:04:16,170 --> 00:04:18,880
+Metals are shiny, conduct well and bend.
+
+85
+00:04:18,930 --> 00:04:23,030
+Non-metals are dull, conduct poorly and are brittle.
+
+86
+00:04:23,080 --> 00:04:28,190
+Great work! Now practise lesson 6.4 on Camday.

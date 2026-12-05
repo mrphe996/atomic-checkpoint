@@ -21,7 +21,7 @@ VIDEOS["9.1"] = [
        S("You can rearrange it too. Force equals pressure times area. Area equals force divided by pressure.", T("F = p × A · A = F ÷ p", x=700, y=330, w=520, on="rearrange")),
        ASK("s8u09v1k1", "Your turn. Complete the equation for pressure. Pause the video and type the missing words.", "Complete the equation for pressure.")),
     SC("ido", "Worked example: a crate",
-       S("A crate weighing 3600 newtons rests on an area of 0.9 square metres. What pressure does it exert?", EMO("📦", 960, 300, 170), T("0.9 m² on the floor", x=860, y=420, w=300, on="0.9"), T("F = 3600 N · A = 0.9 m²", x=60, y=160, w=640, on="3600")),
+       S("A crate weighing 3600 newtons rests on an area of 0.9 square metres. What pressure does it exert?", EMO("📦", 960, 300, 170), T("0.9 m² on the floor", x=860, y=490, w=300, on="0.9"), T("F = 3600 N · A = 0.9 m²", x=60, y=160, w=640, on="3600")),
        S("Step 1: write the equation. Pressure equals force divided by area. Step 2: put in the numbers, force in newtons and area in square metres: 3600 divided by 0.9. Step 3: calculate. The pressure is 4000 newtons per square metre.",
          T("1. p = F ÷ A", x=60, y=240, w=640, on="Step 1"), T("2. = 3600 ÷ 0.9", x=60, y=300, w=640, on="Step 2"), T("3. = **4000 N/m²**", x=60, y=360, w=640, color=GREEN, on="Step 3")),
        ASK("s8u09v1k2", "Your turn. Calculate the pressure. Pause the video and type the answer.", "A box weighing 600 N rests on an area of 2 m². What pressure does it exert, in N/m²?")),

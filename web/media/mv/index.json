@@ -353248,7 +353248,7 @@
    "up": true
   },
   "9.1": {
-   "src": "media/mv/sc8/9-1.mp4?v=8016160",
+   "src": "media/mv/sc8/9-1.mp4?v=8072315",
    "poster": "media/mv/sc8/9-1_poster.jpg",
    "srt": "media/mv/sc8/9-1.srt",
    "dur": 265.64,
@@ -353593,6 +353593,323 @@
     "s8u09v1k5": 145.89,
     "s8u09v1k6": 190.36,
     "s8u09v1k7": 220.26
+   },
+   "up": false
+  },
+  "9.2": {
+   "src": "media/mv/sc8/9-2.mp4?v=10577374",
+   "poster": "media/mv/sc8/9-2_poster.jpg",
+   "srt": "media/mv/sc8/9-2.srt",
+   "dur": 225.68,
+   "captions": [
+    [
+     6.58,
+     "Swim to the bottom of a deep pool and your ears start to hurt."
+    ],
+    [
+     10.72,
+     "The deeper you go, the worse it gets."
+    ],
+    [
+     13.19,
+     "What is pushing on them?"
+    ],
+    [
+     15.35,
+     "By the end of this lesson, you will explain it with particles, and read a graph of real data from a diver."
+    ],
+    [
+     23.85,
+     "Liquid particles are always moving, bumping into each other and into every surface they touch."
+    ],
+    [
+     30.3,
+     "Each bump is a tiny push."
+    ],
+    [
+     32.01,
+     "Together, they make pressure, and it acts in all directions."
+    ],
+    [
+     36.67,
+     "The deeper you go, the more liquid there is above you, pressing down."
+    ],
+    [
+     41.4,
+     "So the pressure increases with depth."
+    ],
+    [
+     44.49,
+     "Your turn."
+    ],
+    [
+     45.18,
+     "Complete the sentences about pressure in a liquid."
+    ],
+    [
+     48.66,
+     "Pause the video and type the missing words."
+    ],
+    [
+     53.05,
+     "Here is a tall bottle of water with three small holes, one above the other."
+    ],
+    [
+     58.07,
+     "We take the tape off all three at the same time."
+    ],
+    [
+     61.84,
+     "Predict."
+    ],
+    [
+     62.39,
+     "Which hole will the water spurt furthest from?"
+    ],
+    [
+     65.59,
+     "Pause the video and choose."
+    ],
+    [
+     68.87,
+     "Watch."
+    ],
+    [
+     69.28,
+     "The water from the lowest hole spurts furthest."
+    ],
+    [
+     72.49,
+     "There is the most water above that hole, so the pressure there is greatest, and it pushes the water out hardest."
+    ],
+    [
+     80.69,
+     "A diver's gauge measured the extra pressure from the water above her, at different depths."
+    ],
+    [
+     86.85,
+     "Here are her results."
+    ],
+    [
+     88.84,
+     "Here is how I read it."
+    ],
+    [
+     90.43,
+     "The points make a straight line through zero."
+    ],
+    [
+     93.67,
+     "So pressure is proportional to depth: double the depth, double the pressure."
+    ],
+    [
+     99.15,
+     "At 20 metres, I go up to the line and across: 200 kilonewtons per square metre."
+    ],
+    [
+     105.39,
+     "Your turn."
+    ],
+    [
+     106.08,
+     "Read the graph."
+    ],
+    [
+     107.11,
+     "Pause the video and type the answer."
+    ],
+    [
+     110.98,
+     "Engineers design for this."
+    ],
+    [
+     112.75,
+     "A dam is built much thicker at the bottom than at the top, because the water pressure is greatest at the bottom."
+    ],
+    [
+     120.4,
+     "Submarines have strong, thick hulls."
+    ],
+    [
+     122.86,
+     "Deep-sea divers must come up slowly."
+    ],
+    [
+     125.87,
+     "Your turn."
+    ],
+    [
+     126.55,
+     "Match each design to the reason for it."
+    ],
+    [
+     129.21,
+     "Pause the video and match them."
+    ],
+    [
+     132.72,
+     "A fish tank is 0.5 metres deep."
+    ],
+    [
+     134.88,
+     "A small crack appears in the glass."
+    ],
+    [
+     137.32,
+     "It could be near the top, the middle or the bottom."
+    ],
+    [
+     141.42,
+     "Predict."
+    ],
+    [
+     141.98,
+     "Where would a crack be most dangerous?"
+    ],
+    [
+     144.68,
+     "Pause the video and choose."
+    ],
+    [
+     147.99,
+     "At the bottom."
+    ],
+    [
+     148.93,
+     "There is the most water above it, so the pressure pushing out through the crack is greatest."
+    ],
+    [
+     155.1,
+     "Water would gush out fastest there."
+    ],
+    [
+     158.0,
+     "Many students think water pressure only pushes downwards."
+    ],
+    [
+     161.9,
+     "But a diver's ears hurt from the side, and a ball held under water is pushed up."
+    ],
+    [
+     167.91,
+     "Particles move in all directions, so they hit surfaces from every side."
+    ],
+    [
+     172.84,
+     "Liquid pressure acts in all directions: down, sideways and up."
+    ],
+    [
+     177.69,
+     "Your turn."
+    ],
+    [
+     178.38,
+     "Use the graph rule."
+    ],
+    [
+     179.7,
+     "Pause the video and type the answer."
+    ],
+    [
+     183.59,
+     "Go back to the start."
+    ],
+    [
+     185.01,
+     "Explain to yourself why your ears hurt more in deeper water."
+    ],
+    [
+     189.07,
+     "Then listen."
+    ],
+    [
+     194.43,
+     "Deeper down, there is more water above you, so more particles push on your ears."
+    ],
+    [
+     199.87,
+     "The pressure increases with depth, and acts in all directions."
+    ],
+    [
+     204.63,
+     "Remember."
+    ],
+    [
+     205.26,
+     "Pressure in a liquid comes from moving particles."
+    ],
+    [
+     208.65,
+     "It acts in all directions, and it is proportional to depth."
+    ],
+    [
+     213.29,
+     "Your turn."
+    ],
+    [
+     213.99,
+     "Match each observation to its explanation."
+    ],
+    [
+     216.96,
+     "Pause the video and match them."
+    ],
+    [
+     220.54,
+     "Great work! Now practise lesson 9.2 on Camday."
+    ]
+   ],
+   "times": {
+    "s8u09v2k1": 52.0,
+    "s8u09v2k2": 67.82,
+    "s8u09v2k3": 109.93,
+    "s8u09v2k4": 131.67,
+    "s8u09v2k5": 146.94,
+    "s8u09v2k6": 182.54,
+    "s8u09v2k7": 219.49
+   },
+   "chapters": [
+    [
+     6.33,
+     "Why do your ears hurt?"
+    ],
+    [
+     23.61,
+     "Pressure in a liquid"
+    ],
+    [
+     52.8,
+     "Predict, watch, explain: three holes"
+    ],
+    [
+     80.44,
+     "Real data: a diver's gauge"
+    ],
+    [
+     110.72,
+     "Living and working under pressure"
+    ],
+    [
+     132.47,
+     "New situation: a fish tank"
+    ],
+    [
+     157.75,
+     "Common mistake: pressure only pushes down?"
+    ],
+    [
+     183.34,
+     "Back to the deep pool"
+    ]
+   ],
+   "rev": {
+    "s8u09v2k1": 23.61,
+    "s8u09v2k2": 52.8,
+    "s8u09v2k3": 80.44,
+    "s8u09v2k4": 110.72,
+    "s8u09v2k5": 132.47,
+    "s8u09v2k6": 157.75,
+    "s8u09v2k7": 183.34
    },
    "up": false
   }
@@ -356389,7 +356706,7 @@
     "s7u06v4k6": 182.22,
     "s7u06v4k7": 209.59
    },
-   "up": false
+   "up": true
   },
   "6.5": {
    "src": "media/mv/sc7/6-5.mp4?v=9244383",
@@ -356762,7 +357079,7 @@
     "s7u06v5k6": 166.84,
     "s7u06v5k7": 206.28
    },
-   "up": false
+   "up": true
   },
   "6.6": {
    "src": "media/mv/sc7/6-6.mp4?v=9781447",
@@ -357143,7 +357460,7 @@
     "s7u06v6k6": 163.1,
     "s7u06v6k7": 206.9
    },
-   "up": false
+   "up": true
   }
  }
 }
