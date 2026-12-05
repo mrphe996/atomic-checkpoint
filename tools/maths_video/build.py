@@ -71,8 +71,14 @@ def goal(stage, unit, sec):
     return o and (o if o[-1] in ".!?" else o + ".")
 
 
+def goal_phrase(g):
+    """'Add and subtract …' → 'learn to add and subtract …'; 'Know squares …' → 'learn squares …'"""
+    w = g.split(" ", 1); v = w[0].lower() if w[0][1:2].islower() else w[0]; rest = " " + w[1] if len(w) > 1 else ""
+    return ("learn" + rest) if v in ("know", "learn") else "learn to " + v + rest
+
+
 def goal_say(g):
-    w = g.split(" ", 1); g = (w[0].lower() if w[0][1:2].islower() else w[0]) + (" " + w[1] if len(w) > 1 else "")
+    g = goal_phrase(g)
     for k, v in SAY_SYM: g = g.replace(k, v)
     return re.sub(r"\s+", " ", g).replace(" .", ".").replace(" ,", ",").strip()
 
@@ -85,7 +91,7 @@ def paragraphs(stage, unit, sec):
     else:
         intro = f"Welcome to Camday. Stage {LV(stage)} {SUBJ(stage)}. Lesson {sec}: {s['title']}{'' if s['title'][-1] in '?!.' else '.'}"
         g = goal(stage, unit, sec)
-        if g: intro += f" In this lesson, you will learn to {goal_say(g)} {ROAD['Science' if SCI(stage) else 'Maths']}"   # a short spoken introduction: the goal, then the plan
+        if g: intro += f" In this lesson, you will {goal_say(g)} {ROAD['Science' if SCI(stage) else 'Maths']}"   # a short spoken introduction: the goal, then the plan
         outro = f"Great work! Now practise lesson {sec} on Camday."
     return [intro] + [st["say"] for sc in scenes for st in sc["steps"]] + [outro]
 
@@ -175,7 +181,7 @@ def timeline(stage, unit, sec):
     caps.append([round(outro_start, 2), paragraphs(stage, unit, sec)[-1]])
     spec = dict(stageLabel=f"Stage {LV(stage)} {'Mathematics' if SUBJ(stage) == 'Maths' else SUBJ(stage)}", lessonId=sec, lessonTitle=s["title"], introEnd=intro_end, outroStart=outro_start - 0.3,
                 total=total, scenes=out, guide=CKEY(stage) if LV(stage) <= 6 else None, pointer=LV(stage) <= 6, talk=[[round(t0, 3), loudness(c)] for t0, c in pieces] if LV(stage) <= 6 else [],
-                hello="You are a shining star! ⭐" if LV(stage) <= 6 else None, caps=caps, goal=goal(stage, unit, sec), goalAt=next((c[0] for c in caps if c[1].startswith("In this lesson")), None), tocAt=next((c[0] for c in caps if c[1].startswith("We will start")), None), toc=[sc["title"] for sc in out] if LV(stage) > 6 else None, bye="Well done, shining star!" if LV(stage) <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
+                hello="You are a shining star! ⭐" if LV(stage) <= 6 else None, caps=caps, goal=goal(stage, unit, sec) and goal_phrase(goal(stage, unit, sec)), goalAt=next((c[0] for c in caps if c[1].startswith("In this lesson")), None), tocAt=next((c[0] for c in caps if c[1].startswith("We will start")), None), toc=[sc["title"] for sc in out] if LV(stage) > 6 else None, bye="Well done, shining star!" if LV(stage) <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
     return spec, pieces, caps, stops, s
 
 
