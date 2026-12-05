@@ -15049,367 +15049,460 @@
    "burned": true
   },
   "11.2": {
-   "src": "media/mv/s7/11-2.mp4",
+   "src": "media/mv/s7/11-2.mp4?v=11115579",
    "poster": "media/mv/s7/11-2_poster.jpg",
    "srt": "media/mv/s7/11-2.srt",
-   "dur": 280.32,
+   "dur": 262.68,
    "captions": [
     [
-     6.7,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.68,
+     "Stage 7 Maths."
+    ],
+    [
+     2.52,
+     "Lesson 11.2: Graphs of functions."
+    ],
+    [
+     4.51,
+     "In this lesson, you will learn to complete a table of values and plot the graph of a linear function."
+    ],
+    [
+     10.58,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     19.82,
      "A water tank already holds 4 litres."
     ],
     [
-     9.34,
+     22.09,
      "A tap adds 2 litres every minute."
     ],
     [
-     12.31,
+     24.72,
      "How much water is in the tank after 3 minutes?"
     ],
     [
-     15.54,
+     27.52,
      "Pause the video and work it out."
     ],
     [
-     19.18,
+     30.87,
      "After 1 minute there are 6 litres."
     ],
     [
-     22.03,
+     33.29,
      "After 2 minutes, 8 litres."
     ],
     [
-     24.21,
+     35.14,
      "After 3 minutes, 10 litres."
     ],
     [
-     27.03,
+     37.61,
      "As a function: y equals 2 x plus 4."
     ],
     [
-     29.44,
+     39.78,
      "y is the number of litres, after x minutes."
     ],
     [
-     32.95,
+     42.99,
      "Remember: the point 3, 5 means 3 across, then 5 up."
     ],
     [
-     36.83,
+     46.35,
      "The x coordinate always comes first."
     ],
     [
-     40.11,
+     49.27,
      "Let's draw the tank function."
     ],
     [
-     42.18,
+     51.06,
      "First make a table of values for y equals 2 x plus 4."
     ],
     [
-     46.5,
+     54.88,
      "Each pair is a point."
     ],
     [
-     48.19,
+     56.37,
      "Plot 0, 4."
     ],
     [
-     48.99,
+     57.08,
      "Then 1, 6."
     ],
     [
-     49.8,
+     57.79,
      "Then 2, 8, and so on."
     ],
     [
-     52.04,
+     59.84,
      "The points lie on a straight line."
     ],
     [
-     54.31,
+     61.86,
      "Join them with a ruler."
     ],
     [
-     55.84,
+     63.22,
      "A function with a straight line graph is called a linear function."
     ],
     [
-     60.8,
+     67.69,
      "Look at the graph."
     ],
     [
-     62.03,
+     68.76,
      "Where does the line cross the y axis?"
     ],
     [
-     64.55,
+     70.94,
      "Pause the video and decide."
     ],
     [
-     67.79,
+     73.94,
      "The line crosses the y axis at 4."
     ],
     [
-     70.14,
+     75.97,
      "That is where x is 0."
     ],
     [
-     71.63,
+     77.27,
      "It is the starting amount: the 4 litres already in the tank."
     ],
     [
-     76.45,
+     81.52,
      "The number that multiplies x tells you how steep the line is."
     ],
     [
-     80.59,
+     85.13,
      "A bigger multiplier makes a steeper line."
     ],
     [
-     83.93,
+     88.1,
      "y equals 2 x plus 4 goes up 2 for every 1 across."
     ],
     [
-     87.65,
+     91.26,
      "It is steeper than y equals x plus 4."
     ],
     [
-     91.01,
+     94.19,
      "A negative multiplier makes the line slope down, from left to right."
     ],
     [
-     96.26,
+     98.76,
      "Your turn."
     ],
     [
-     96.99,
+     99.39,
      "Which line is the steepest: y equals 5 x plus 1, y equals 2 x plus 5, or y equals x plus 9?"
     ],
     [
-     103.62,
+     105.12,
      "Pause the video and decide."
     ],
     [
-     106.99,
+     108.22,
      "Look at the number that multiplies x: 5, 2 and 1."
     ],
     [
-     110.64,
+     111.29,
      "The biggest is 5."
     ],
     [
-     111.91,
+     112.35,
      "So y equals 5 x plus 1 is the steepest."
     ],
     [
-     115.36,
+     115.35,
      "Here is the method."
     ],
     [
-     116.71,
+     116.51,
      "Step 1: make a table of values, with at least 3 values of x."
     ],
     [
-     121.52,
+     120.76,
      "Step 2: work out y for each x."
     ],
     [
-     124.29,
+     123.24,
      "Step 3: plot the points carefully."
     ],
     [
-     127.29,
+     126.05,
      "Step 4: join them with a ruler."
     ],
     [
-     129.42,
+     127.89,
      "If one point is not on the line, check your working."
     ],
     [
-     133.55,
+     131.52,
      "Draw the graph of y equals x minus 3, for x from negative 1 to 4."
     ],
     [
-     138.83,
+     136.27,
      "Subtract 3 from each value of x."
     ],
     [
-     141.41,
+     138.51,
      "That gives negative 4, negative 3, negative 2, negative 1, 0 and 1."
     ],
     [
-     147.38,
+     143.74,
      "Plot the points and join them."
     ],
     [
-     149.51,
+     145.55,
      "The line crosses the y axis at negative 3."
     ],
     [
-     153.04,
+     148.64,
      "Make a table for y equals 6 minus 2 x, for x from 0 to 3."
     ],
     [
-     157.86,
+     152.93,
      "When x is 0, y is 6."
     ],
     [
-     159.5,
+     154.35,
      "When x is 1, y is 4."
     ],
     [
-     161.13,
+     155.77,
      "Then 2, and then 0."
     ],
     [
-     163.23,
+     157.67,
      "y goes down by 2 each time."
     ],
     [
-     165.15,
+     159.34,
      "So the line slopes down."
     ],
     [
-     167.41,
+     161.38,
      "Is the point 7, 19 on the line y equals 2 x plus 4?"
     ],
     [
-     172.17,
+     165.54,
      "Substitute x equals 7."
     ],
     [
-     174.26,
+     167.36,
      "2 times 7 plus 4 is 18."
     ],
     [
-     176.98,
+     169.81,
      "18 is not 19."
     ],
     [
-     178.06,
+     170.74,
      "So the point is not on the line."
     ],
     [
-     181.25,
+     173.57,
      "Use the tank graph to find when the tank holds 12 litres."
     ],
     [
-     185.99,
+     177.77,
      "Go across from 12 on the y axis to the line."
     ],
     [
-     189.13,
+     180.53,
      "Then go down to the x axis."
     ],
     [
-     191.05,
+     182.22,
      "You reach 4."
     ],
     [
-     192.46,
+     183.53,
      "So the tank holds 12 litres after 4 minutes."
     ],
     [
-     196.35,
+     186.89,
      "Check: 2 times 4 plus 4 is 12."
     ],
     [
-     199.55,
+     189.73,
      "Here is Finn's table for y equals 3 x plus 1, with x from 0 to 3."
     ],
     [
-     204.36,
+     193.9,
      "Which line goes wrong first?"
     ],
     [
-     206.98,
+     196.25,
      "Line 1 is wrong."
     ],
     [
-     208.2,
+     197.31,
      "When x is 3, y is 3 times 3 plus 1, which is 10, not 9."
     ],
     [
-     212.4,
+     200.95,
      "A linear function goes up by the same amount every time."
     ],
     [
-     217.23,
+     205.21,
      "The values are 1, 4, 7, 10."
     ],
     [
-     219.3,
+     207.03,
      "And the points make a straight line, not a curve."
     ],
     [
-     223.61,
+     210.88,
      "Straight line graphs describe steady change."
     ],
     [
-     226.56,
+     213.47,
      "If you save the same amount every week, the graph of your savings is a line going up."
     ],
     [
-     232.82,
+     219.04,
      "A candle burns down steadily, so the graph of its height is a line sloping down."
     ],
     [
-     238.72,
+     224.18,
      "And the steeper the line, the faster the change."
     ],
     [
-     242.23,
+     227.5,
      "One last question."
     ],
     [
-     243.48,
+     228.57,
      "Does the line y equals 7 minus x slope up, or slope down?"
     ],
     [
-     247.45,
+     231.97,
      "Pause the video and answer."
     ],
     [
-     250.72,
+     234.98,
      "It slopes down."
     ],
     [
-     251.72,
+     235.86,
      "As x gets bigger, we subtract more, so y gets smaller."
     ],
     [
-     255.84,
+     239.56,
      "To remember: make a table of values, plot the points, and join them with a ruler."
     ],
     [
-     261.74,
+     244.74,
      "A linear function gives a straight line."
     ],
     [
-     264.99,
+     247.67,
      "A bigger multiplier of x is steeper."
     ],
     [
-     267.46,
+     249.83,
      "A negative multiplier slopes down."
     ],
     [
-     270.35,
+     252.43,
      "A point is on the line if its coordinates fit the equation."
     ],
     [
-     274.91,
+     256.48,
      "Great work! Now practise lesson 11.2 on Camday."
     ]
    ],
    "times": {
-    "11.2-k1": 18.13,
-    "11.2-k2": 66.74,
-    "11.2-k3": 105.94,
-    "11.2-k4": 249.67
+    "11.2-k1": 29.82,
+    "11.2-k2": 72.89,
+    "11.2-k3": 107.17,
+    "11.2-k4": 233.93
    },
-   "up": true
+   "chapters": [
+    [
+     19.57,
+     "Filling a tank"
+    ],
+    [
+     30.62,
+     "Minute by minute"
+    ],
+    [
+     42.74,
+     "Plotting coordinates"
+    ],
+    [
+     49.02,
+     "From a function to a graph"
+    ],
+    [
+     73.69,
+     "Check: crossing the y-axis"
+    ],
+    [
+     81.27,
+     "How steep?"
+    ],
+    [
+     107.97,
+     "Check: the steepest line"
+    ],
+    [
+     115.09,
+     "How do I draw the graph of a linear function?"
+    ],
+    [
+     131.27,
+     "Plotting y = x − 3"
+    ],
+    [
+     148.39,
+     "A line that slopes down"
+    ],
+    [
+     161.12,
+     "Is the point on the line?"
+    ],
+    [
+     173.32,
+     "Using the graph"
+    ],
+    [
+     189.48,
+     "Spot the mistake"
+    ],
+    [
+     210.63,
+     "Lines that tell a story"
+    ],
+    [
+     227.25,
+     "Quick check"
+    ],
+    [
+     239.31,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "11.2-k1": 19.57,
+    "11.2-k2": 49.02,
+    "11.2-k3": 81.27,
+    "11.2-k4": 210.63
+   },
+   "up": true,
+   "burned": true
   },
   "8.4": {
    "src": "media/mv/s7/8-4.mp4?v=12347503",
@@ -15896,363 +15989,452 @@
    "burned": true
   },
   "11.4": {
-   "src": "media/mv/s7/11-4.mp4",
+   "src": "media/mv/s7/11-4.mp4?v=11700273",
    "poster": "media/mv/s7/11-4_poster.jpg",
    "srt": "media/mv/s7/11-4.srt",
-   "dur": 286.4,
+   "dur": 269.32,
    "captions": [
     [
-     6.86,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.71,
+     "Stage 7 Maths."
+    ],
+    [
+     2.58,
+     "Lesson 11.4: Interpreting graphs."
+    ],
+    [
+     4.62,
+     "In this lesson, you will learn to read and interpret graphs of real-life situations, including conversion graphs."
+    ],
+    [
+     11.6,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.06,
      "Before a holiday, Ravi changes dollars into euros."
     ],
     [
-     10.47,
+     24.25,
      "The bank gives 0.9 euros for every dollar."
     ],
     [
-     14.04,
+     27.49,
      "How many euros does Ravi get for 40 dollars?"
     ],
     [
-     17.17,
+     30.32,
      "Pause the video and work it out."
     ],
     [
-     20.85,
+     33.78,
      "40 times 0.9 is 36."
     ],
     [
-     22.93,
+     35.58,
      "Ravi gets 36 euros."
     ],
     [
-     25.57,
+     37.93,
      "But a graph can change any amount quickly, in either direction, with no calculation at all."
     ],
     [
-     32.22,
+     43.8,
      "Remember: before you read a graph, work out what 1 small square is worth."
     ],
     [
-     37.93,
+     48.8,
      "If 5 squares take you from 0 to 10, each square is worth 2."
     ],
     [
-     43.22,
+     53.48,
      "A conversion graph changes one unit into another."
     ],
     [
-     46.87,
+     56.67,
      "It is a straight line through 0, 0, because 0 dollars is 0 euros."
     ],
     [
-     52.26,
+     61.44,
      "To change 40 dollars: find 40 on the dollars axis."
     ],
     [
-     56.11,
+     64.67,
      "Go up to the line."
     ],
     [
-     57.5,
+     65.83,
      "Then go across to the euros axis."
     ],
     [
-     60.04,
+     67.96,
      "You read 36 euros."
     ],
     [
-     61.98,
+     69.67,
      "To go the other way, start on the euros axis."
     ],
     [
-     65.31,
+     72.57,
      "Go across to the line, then down."
     ],
     [
-     67.75,
+     74.69,
      "54 euros is 60 dollars."
     ],
     [
-     70.0,
+     76.72,
      "Your turn."
     ],
     [
-     70.75,
+     77.36,
      "How many dollars is 18 euros?"
     ],
     [
-     72.91,
+     79.23,
      "Pause the video and try it."
     ],
     [
-     76.32,
+     82.36,
      "Find 18 on the euros axis, go across to the line, then down."
     ],
     [
-     81.34,
+     86.72,
      "You reach 20 dollars."
     ],
     [
-     83.1,
+     88.25,
      "Check: 20 times 0.9 is 18."
     ],
     [
-     85.82,
+     90.69,
      "A distance time graph tells the story of a journey."
     ],
     [
-     89.26,
+     93.63,
      "This one shows a cyclist's distance from home."
     ],
     [
-     92.91,
+     96.83,
      "A line going up means moving away from home."
     ],
     [
-     95.92,
+     99.44,
      "A flat line means stopped."
     ],
     [
-     97.7,
+     100.99,
      "A line going down means coming back."
     ],
     [
-     100.71,
+     103.68,
      "And a steeper line means a faster speed."
     ],
     [
-     103.88,
+     106.63,
      "Look at the graph."
     ],
     [
-     105.1,
+     107.68,
      "For how many minutes was the cyclist stopped?"
     ],
     [
-     108.13,
+     110.32,
      "Pause the video and work it out."
     ],
     [
-     111.69,
+     113.59,
      "The flat part of the line goes from 20 minutes to 30 minutes."
     ],
     [
-     116.27,
+     117.77,
      "So the cyclist was stopped for 10 minutes."
     ],
     [
-     119.97,
+     121.2,
      "Here is the method."
     ],
     [
-     121.27,
+     122.34,
      "Step 1: read the title, the axes and the units."
     ],
     [
-     125.03,
+     125.73,
      "Step 2: work out the value of 1 small square on each axis."
     ],
     [
-     129.74,
+     129.98,
      "Step 3: go from the value you know to the line, then across or down to the other axis."
     ],
     [
-     136.16,
+     135.53,
      "Step 4: describe each section."
     ],
     [
-     138.22,
+     137.32,
      "Is it going up, flat, or going down?"
     ],
     [
-     140.69,
+     139.47,
      "Is it steep?"
     ],
     [
-     142.07,
+     140.74,
      "Change 300 dollars into euros."
     ],
     [
-     144.66,
+     142.98,
      "The graph only goes up to 100 dollars."
     ],
     [
-     148.49,
+     146.37,
      "Read 100 dollars from the graph."
     ],
     [
-     151.32,
+     148.84,
      "That is 90 euros."
     ],
     [
-     153.37,
+     150.7,
      "300 dollars is 3 lots of 100 dollars."
     ],
     [
-     157.42,
+     154.14,
      "3 times 90 is 270 euros."
     ],
     [
-     160.6,
+     156.92,
      "How fast did the cyclist ride home, in kilometres per hour?"
     ],
     [
-     165.14,
+     160.91,
      "The line goes down from 30 minutes to 60 minutes."
     ],
     [
-     169.26,
+     164.46,
      "That is 4 kilometres in 30 minutes."
     ],
     [
-     172.76,
+     167.55,
      "30 minutes is half an hour."
     ],
     [
-     174.76,
+     169.29,
      "In a full hour, the cyclist would ride 2 times as far: 8 kilometres."
     ],
     [
-     179.79,
+     173.68,
      "The speed is 8 kilometres per hour."
     ],
     [
-     182.93,
+     176.49,
      "Compare the ride out with the ride back."
     ],
     [
-     185.82,
+     179.0,
      "Both are 4 kilometres."
     ],
     [
-     187.97,
+     180.94,
      "The ride out took 20 minutes."
     ],
     [
-     190.06,
+     182.81,
      "The ride back took 30 minutes."
     ],
     [
-     192.24,
+     184.75,
      "The ride out took less time, so it was faster."
     ],
     [
-     196.12,
+     188.27,
      "You can see it on the graph too."
     ],
     [
-     198.22,
+     190.09,
      "The first part of the line is steeper."
     ],
     [
-     201.26,
+     192.81,
      "On a distance axis, each small square is worth 5 kilometres."
     ],
     [
-     205.64,
+     196.63,
      "A point is 3 squares above 20."
     ],
     [
-     207.82,
+     198.55,
      "Here is Theo's working."
     ],
     [
-     209.5,
+     200.01,
      "Which line goes wrong first?"
     ],
     [
-     212.09,
+     202.35,
      "Line 1 is wrong."
     ],
     [
-     213.37,
+     203.45,
      "Each square is worth 5 kilometres."
     ],
     [
-     216.07,
+     205.8,
      "So 3 squares are worth 15 kilometres."
     ],
     [
-     219.56,
+     208.9,
      "20 plus 15 is 35."
     ],
     [
-     221.33,
+     210.43,
      "The value is 35 kilometres."
     ],
     [
-     224.69,
+     213.41,
      "A fitness watch draws graphs of your day."
     ],
     [
-     227.44,
+     215.8,
      "On a heart rate graph, a flat low line means you are resting."
     ],
     [
-     232.09,
+     219.92,
      "A steep climb means you have started to run."
     ],
     [
-     235.11,
+     222.54,
      "And a slow slope down shows your heart recovering."
     ],
     [
-     239.09,
+     226.07,
      "Weather apps do the same with temperature."
     ],
     [
-     241.94,
+     228.54,
      "One look at the line tells you the story of the whole day."
     ],
     [
-     246.43,
+     232.5,
      "One last question."
     ],
     [
-     247.66,
+     233.56,
      "On a distance time graph, does a steeper line mean faster, or slower?"
     ],
     [
-     252.37,
+     237.64,
      "Pause the video and answer."
     ],
     [
-     255.61,
+     240.64,
      "Faster."
     ],
     [
-     256.08,
+     241.07,
      "A steeper line covers more distance in the same time."
     ],
     [
-     260.2,
+     244.83,
      "To remember: a conversion graph is a straight line through 0, 0."
     ],
     [
-     265.55,
+     249.44,
      "Read up and across, or across and down, using the scale carefully."
     ],
     [
-     270.52,
+     253.88,
      "For values beyond the graph, use multiples."
     ],
     [
-     273.93,
+     256.99,
      "On a distance time graph: up is away, flat is stopped, down is coming back, and steeper is faster."
     ],
     [
-     280.94,
+     263.16,
      "Great work! Now practise lesson 11.4 on Camday."
     ]
    ],
    "times": {
-    "11.4-k1": 19.8,
-    "11.4-k2": 75.27,
-    "11.4-k3": 110.64,
-    "11.4-k4": 254.56
+    "11.4-k1": 32.73,
+    "11.4-k2": 81.31,
+    "11.4-k3": 112.54,
+    "11.4-k4": 239.59
    },
-   "up": true
+   "chapters": [
+    [
+     20.8,
+     "Changing money"
+    ],
+    [
+     33.53,
+     "One calculation, or one graph"
+    ],
+    [
+     43.55,
+     "Reading scales"
+    ],
+    [
+     53.23,
+     "Conversion graphs"
+    ],
+    [
+     82.11,
+     "Check: €18 in dollars"
+    ],
+    [
+     90.44,
+     "Graphs that tell a story"
+    ],
+    [
+     113.34,
+     "Check: the flat part"
+    ],
+    [
+     120.95,
+     "How do I read a real-life graph?"
+    ],
+    [
+     140.49,
+     "Beyond the graph"
+    ],
+    [
+     156.67,
+     "How fast?"
+    ],
+    [
+     176.24,
+     "Which part was faster?"
+    ],
+    [
+     192.56,
+     "Spot the mistake"
+    ],
+    [
+     213.16,
+     "Graphs on your wrist"
+    ],
+    [
+     232.25,
+     "Quick check"
+    ],
+    [
+     244.58,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "11.4-k1": 20.8,
+    "11.4-k2": 53.23,
+    "11.4-k3": 90.44,
+    "11.4-k4": 213.16
+   },
+   "up": true,
+   "burned": true
   },
   "7.5": {
    "src": "media/mv/s7/7-5.mp4?v=10572280",
@@ -16751,443 +16933,536 @@
    "burned": true
   },
   "11.1": {
-   "src": "media/mv/s7/11-1.mp4",
+   "src": "media/mv/s7/11-1.mp4?v=10943125",
    "poster": "media/mv/s7/11-1_poster.jpg",
    "srt": "media/mv/s7/11-1.srt",
-   "dur": 312.44,
+   "dur": 292.16,
    "captions": [
     [
-     6.11,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.54,
+     "Lesson 11.1: Functions."
+    ],
+    [
+     3.93,
+     "In this lesson, you will learn to understand a function as a rule linking an input and an output, written in words or as an equation."
+    ],
+    [
+     11.99,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.28,
      "A taxi company charges 3 dollars for every kilometre, plus a starting fee of 2 dollars."
     ],
     [
-     12.82,
+     26.9,
      "What does a ride of 5 kilometres cost?"
     ],
     [
-     15.49,
+     29.2,
      "Pause the video and work it out."
     ],
     [
-     19.15,
+     32.55,
      "5 kilometres at 3 dollars each is 15 dollars."
     ],
     [
-     22.8,
+     35.69,
      "Add the starting fee of 2 dollars."
     ],
     [
-     25.56,
+     38.07,
      "The ride costs 17 dollars."
     ],
     [
-     28.22,
+     40.44,
      "The same rule works for any distance: multiply the distance by 3, then add 2."
     ],
     [
-     34.29,
+     45.75,
      "Remember: a function machine takes an input, uses a rule, and gives an output."
     ],
     [
-     39.75,
+     50.45,
      "This machine has 2 steps."
     ],
     [
-     42.04,
+     52.5,
      "Put in 4."
     ],
     [
-     42.97,
+     53.29,
      "4 times 3 is 12, and 12 plus 2 is 14."
     ],
     [
-     46.76,
+     56.53,
      "The output is 14."
     ],
     [
-     49.05,
+     58.58,
      "A function links each input to exactly 1 output, using a rule."
     ],
     [
-     53.41,
+     62.39,
      "We can write the taxi rule in words: multiply by 3, then add 2."
     ],
     [
-     58.4,
+     66.81,
      "We can also write it as an equation."
     ],
     [
-     60.87,
+     68.96,
      "y equals 3 x plus 2."
     ],
     [
-     62.24,
+     70.15,
      "Here x is the input, the distance."
     ],
     [
-     64.57,
+     72.18,
      "And y is the output, the cost."
     ],
     [
-     67.17,
+     74.52,
      "Your turn."
     ],
     [
-     67.93,
+     75.18,
      "y equals 3 x plus 2."
     ],
     [
-     69.43,
+     76.51,
      "Find y when x is 10."
     ],
     [
-     70.94,
+     77.83,
      "Pause the video and try it."
     ],
     [
-     74.37,
+     81.01,
      "Replace x with 10."
     ],
     [
-     76.26,
+     82.67,
      "3 times 10 is 30, and 30 plus 2 is 32."
     ],
     [
-     80.24,
+     86.16,
      "So y is 32."
     ],
     [
-     81.94,
+     87.72,
      "A table shows many inputs and outputs together."
     ],
     [
-     85.76,
+     91.03,
      "When x is 0, y is 2."
     ],
     [
-     87.38,
+     92.44,
      "When x is 1, y is 5."
     ],
     [
-     89.0,
+     93.85,
      "Then 8, 11 and 14."
     ],
     [
-     91.02,
+     95.67,
      "Each time x goes up by 1, y goes up by 3."
     ],
     [
-     93.95,
+     98.22,
      "That 3 is the number that multiplies x."
     ],
     [
-     97.3,
+     101.21,
      "And when x is 0, y is 2."
     ],
     [
-     98.99,
+     102.69,
      "That is the number added on."
     ],
     [
-     101.51,
+     104.96,
      "Sometimes you know the output, and you want the input."
     ],
     [
-     105.38,
+     108.3,
      "A taxi ride costs 26 dollars."
     ],
     [
-     107.45,
+     110.1,
      "How far was it?"
     ],
     [
-     109.07,
+     111.58,
      "Work backwards, with inverse operations, in reverse order."
     ],
     [
-     113.72,
+     115.61,
      "First undo the plus 2: 26 minus 2 is 24."
     ],
     [
-     117.47,
+     118.94,
      "Then undo the times 3: 24 divided by 3 is 8."
     ],
     [
-     121.08,
+     122.11,
      "The ride was 8 kilometres."
     ],
     [
-     123.76,
+     124.54,
      "Your turn."
     ],
     [
-     124.49,
+     125.17,
      "y equals 2 x minus 7."
     ],
     [
-     126.01,
+     126.5,
      "Which value of x gives y equals 9?"
     ],
     [
-     128.49,
+     128.66,
      "Pause the video and try it."
     ],
     [
-     131.86,
+     131.77,
      "First undo the minus 7: 9 plus 7 is 16."
     ],
     [
-     135.25,
+     134.74,
      "Then undo the times 2: 16 divided by 2 is 8."
     ],
     [
-     139.09,
+     138.1,
      "So x is 8."
     ],
     [
-     140.51,
+     139.41,
      "Here is the method."
     ],
     [
-     141.8,
+     140.53,
      "Step 1: read the rule, in words or as an equation."
     ],
     [
-     145.74,
+     144.02,
      "Step 2: to find an output, substitute the input, and follow the order of operations."
     ],
     [
-     152.17,
+     149.61,
      "Step 3: to find an input, use inverse operations, in reverse order."
     ],
     [
-     157.39,
+     154.22,
      "Step 4: check by putting your answer back into the rule."
     ],
     [
-     161.93,
+     158.25,
      "The rule is: divide the input by 4, then subtract 1."
     ],
     [
-     165.55,
+     161.47,
      "Write it as an equation."
     ],
     [
-     167.77,
+     163.5,
      "Divide x by 4: that is x over 4."
     ],
     [
-     170.2,
+     165.63,
      "Then subtract 1."
     ],
     [
-     171.97,
+     167.24,
      "So the equation is y equals x over 4, minus 1."
     ],
     [
-     175.94,
+     170.69,
      "Complete a table for y equals 5 x minus 4, for x from 0 to 3."
     ],
     [
-     181.14,
+     175.26,
      "When x is 0: 0 minus 4 is negative 4."
     ],
     [
-     184.32,
+     178.02,
      "When x is 1: 5 minus 4 is 1."
     ],
     [
-     187.28,
+     180.66,
      "When x is 2, y is 6."
     ],
     [
-     188.81,
+     182.0,
      "When x is 3, y is 11."
     ],
     [
-     190.42,
+     183.4,
      "The outputs go up by 5 each time."
     ],
     [
-     193.49,
+     186.16,
      "Here is a table."
     ],
     [
-     194.88,
+     187.35,
      "x is 1, 2, 3, 4."
     ],
     [
-     196.27,
+     188.55,
      "And y is 1, 5, 9, 13."
     ],
     [
-     198.09,
+     190.12,
      "Find the equation."
     ],
     [
-     200.21,
+     192.01,
      "y goes up in fours."
     ],
     [
-     201.56,
+     193.17,
      "So the rule starts with 4 x."
     ],
     [
-     204.09,
+     195.42,
      "Test it with x equals 1."
     ],
     [
-     206.02,
+     197.1,
      "4 times 1 is 4, but y is 1."
     ],
     [
-     208.19,
+     198.99,
      "So we must subtract 3."
     ],
     [
-     210.51,
+     201.08,
      "The equation is y equals 4 x minus 3."
     ],
     [
-     213.46,
+     203.62,
      "Check with x equals 2: 8 minus 3 is 5."
     ],
     [
-     216.49,
+     206.23,
      "Correct."
     ],
     [
-     217.68,
+     207.33,
      "y equals 4 x plus 6."
     ],
     [
-     219.19,
+     208.66,
      "Find x when y is 30."
     ],
     [
-     220.7,
+     209.99,
      "Here is Maya's working."
     ],
     [
-     222.44,
+     211.51,
      "Which line goes wrong first?"
     ],
     [
-     225.1,
+     213.91,
      "Line 1 is wrong."
     ],
     [
-     226.24,
+     214.9,
      "You must undo the steps in reverse order."
     ],
     [
-     229.14,
+     217.41,
      "The plus 6 was done last, so undo it first."
     ],
     [
-     232.73,
+     220.6,
      "30 minus 6 is 24."
     ],
     [
-     234.44,
+     222.1,
      "Then 24 divided by 4 is 6."
     ],
     [
-     237.07,
+     224.39,
      "So x is 6."
     ],
     [
-     238.62,
+     225.81,
      "Here is a function for travellers."
     ],
     [
-     241.03,
+     227.91,
      "To change degrees Celsius into degrees Fahrenheit, a quick rule is: double it, and add 30."
     ],
     [
-     247.95,
+     234.0,
      "So 20 degrees Celsius is about 2 times 20 plus 30, which is 70 degrees Fahrenheit."
     ],
     [
-     255.82,
+     240.83,
      "The exact function is: multiply by 1.8, and add 32."
     ],
     [
-     259.78,
+     244.26,
      "That gives 68."
     ],
     [
-     260.87,
+     245.2,
      "The quick rule is close enough for packing a suitcase."
     ],
     [
-     265.61,
+     249.38,
      "One last question."
     ],
     [
-     267.06,
+     250.64,
      "x is 1, 2, 3."
     ],
     [
-     268.1,
+     251.55,
      "And y is 7, 10, 13."
     ],
     [
-     269.62,
+     252.87,
      "What is the equation?"
     ],
     [
-     271.31,
+     254.34,
      "Pause the video and work it out."
     ],
     [
-     275.27,
+     257.97,
      "y goes up in threes, so start with 3 x."
     ],
     [
-     278.17,
+     260.52,
      "When x is 1, 3 x is 3, but y is 7."
     ],
     [
-     280.7,
+     262.74,
      "So add 4."
     ],
     [
-     281.37,
+     263.33,
      "The equation is y equals 3 x plus 4."
     ],
     [
-     284.59,
+     266.22,
      "To remember: a function turns each input into exactly 1 output, using a rule."
     ],
     [
-     290.56,
+     271.51,
      "Write the rule in words, or as an equation, like y equals 3 x plus 2."
     ],
     [
-     295.9,
+     276.26,
      "Find outputs by substituting."
     ],
     [
-     297.97,
+     278.06,
      "Find inputs with inverse operations, in reverse order."
     ],
     [
-     302.37,
+     281.97,
      "In a table, the step in y gives the number that multiplies x."
     ],
     [
-     306.98,
+     286.0,
      "Great work! Now practise lesson 11.1 on Camday."
     ]
    ],
    "times": {
-    "11.1-k1": 18.1,
-    "11.1-k2": 73.32,
-    "11.1-k3": 130.81,
-    "11.1-k4": 274.22
+    "11.1-k1": 31.5,
+    "11.1-k2": 79.96,
+    "11.1-k3": 130.72,
+    "11.1-k4": 256.92
    },
-   "up": true
+   "chapters": [
+    [
+     21.03,
+     "Taxi fares"
+    ],
+    [
+     32.3,
+     "A rule for any distance"
+    ],
+    [
+     45.5,
+     "Function machines"
+    ],
+    [
+     58.33,
+     "A function is a rule"
+    ],
+    [
+     80.77,
+     "Check: x = 10"
+    ],
+    [
+     87.47,
+     "Tables of inputs and outputs"
+    ],
+    [
+     104.71,
+     "Finding an input"
+    ],
+    [
+     131.52,
+     "Check: y = 2x − 7"
+    ],
+    [
+     139.16,
+     "How do I work with a function?"
+    ],
+    [
+     158.0,
+     "Write the equation"
+    ],
+    [
+     170.44,
+     "A table of values"
+    ],
+    [
+     185.91,
+     "Finding the rule"
+    ],
+    [
+     207.08,
+     "Spot the mistake"
+    ],
+    [
+     225.56,
+     "Hot or cold?"
+    ],
+    [
+     249.13,
+     "Quick check"
+    ],
+    [
+     265.97,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "11.1-k1": 21.03,
+    "11.1-k2": 58.33,
+    "11.1-k3": 104.71,
+    "11.1-k4": 225.56
+   },
+   "up": true,
+   "burned": true
   },
   "10.2": {
    "src": "media/mv/s7/10-2.mp4?v=11845314",
@@ -17662,391 +17937,484 @@
    "burned": true
   },
   "11.3": {
-   "src": "media/mv/s7/11-3.mp4",
+   "src": "media/mv/s7/11-3.mp4?v=11123487",
    "poster": "media/mv/s7/11-3_poster.jpg",
    "srt": "media/mv/s7/11-3.srt",
-   "dur": 282.8,
+   "dur": 267.64,
    "captions": [
     [
-     7.12,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.56,
+     "Lesson 11.3: Lines parallel to the axes."
+    ],
+    [
+     5.02,
+     "In this lesson, you will learn to recognise and draw lines parallel to the axes, such as x equals 3 and y equals minus 2."
+    ],
+    [
+     12.45,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.85,
      "Some cities are built on a grid."
     ],
     [
-     9.33,
+     23.81,
      "Every house on Avenue 3 has an x coordinate of 3, whatever its y coordinate is."
     ],
     [
-     15.31,
+     29.21,
      "Here are 3 houses: 3, 1."
     ],
     [
-     17.46,
+     31.08,
      "And 3, 4."
     ],
     [
-     18.26,
+     31.77,
      "And 3, negative 2."
     ],
     [
-     20.43,
+     33.72,
      "What kind of line do these 3 points make: vertical, horizontal, or sloping?"
     ],
     [
-     25.62,
+     38.3,
      "Pause the video and decide."
     ],
     [
-     28.89,
+     41.35,
      "Plot the points."
     ],
     [
-     30.02,
+     42.33,
      "They are all 3 across, so they sit one above another."
     ],
     [
-     33.75,
+     45.58,
      "They make a vertical line."
     ],
     [
-     36.13,
+     47.73,
      "Remember: x is across."
     ],
     [
-     37.61,
+     49.02,
      "Negative x is to the left."
     ],
     [
-     39.36,
+     50.55,
      "And y is up."
     ],
     [
-     40.16,
+     51.25,
      "Negative y is down."
     ],
     [
-     41.99,
+     52.92,
      "The point negative 2, 3 is 2 to the left, and 3 up."
     ],
     [
-     46.4,
+     56.91,
      "Every point on a vertical line has the same x coordinate."
     ],
     [
-     50.31,
+     60.3,
      "So we name the line by that number."
     ],
     [
-     52.71,
+     62.38,
      "This is the line x equals 3."
     ],
     [
-     55.18,
+     64.59,
      "Now think about the y axis."
     ],
     [
-     57.01,
+     66.14,
      "It is a vertical line too."
     ],
     [
-     58.77,
+     67.63,
      "Is the y axis the line x equals 0, or the line y equals 0?"
     ],
     [
-     62.69,
+     70.96,
      "Pause the video and decide."
     ],
     [
-     65.91,
+     73.91,
      "Every point on the y axis is 0 across."
     ],
     [
-     68.57,
+     76.23,
      "So the y axis is the line x equals 0."
     ],
     [
-     71.71,
+     79.04,
      "Every point on a horizontal line has the same y coordinate."
     ],
     [
-     75.69,
+     82.64,
      "These points all have y equals negative 2."
     ],
     [
-     79.08,
+     85.76,
      "So this is the line y equals negative 2."
     ],
     [
-     81.87,
+     88.2,
      "And the x axis is the line y equals 0."
     ],
     [
-     85.07,
+     91.08,
      "Be careful."
     ],
     [
-     85.82,
+     91.71,
      "The line x equals a number is vertical."
     ],
     [
-     88.45,
+     93.95,
      "It crosses the x axis at that number."
     ],
     [
-     91.49,
+     96.63,
      "Here is the method."
     ],
     [
-     92.83,
+     97.82,
      "Step 1: look at the points."
     ],
     [
-     94.74,
+     99.5,
      "Which coordinate stays the same?"
     ],
     [
-     97.55,
+     102.05,
      "Step 2: the same x means a vertical line, x equals that value."
     ],
     [
-     101.78,
+     105.74,
      "The same y means a horizontal line, y equals that value."
     ],
     [
-     106.15,
+     109.62,
      "Step 3: to draw x equals a, find a on the x axis, and draw straight up and down through it."
     ],
     [
-     112.76,
+     115.45,
      "Step 4: the lines x equals a and y equals b cross at the point a, b."
     ],
     [
-     117.86,
+     119.97,
      "A line passes through negative 4, 6, and negative 4, negative 2."
     ],
     [
-     122.8,
+     124.22,
      "What is its equation?"
     ],
     [
-     124.97,
+     126.16,
      "The x coordinate is negative 4 both times."
     ],
     [
-     127.9,
+     128.74,
      "So it is a vertical line."
     ],
     [
-     130.2,
+     130.82,
      "Its equation is x equals negative 4."
     ],
     [
-     133.35,
+     133.65,
      "Where do the lines x equals 4 and y equals negative 1 cross?"
     ],
     [
-     138.27,
+     138.03,
      "On the first line, every point has x equals 4."
     ],
     [
-     141.53,
+     140.86,
      "On the second, every point has y equals negative 1."
     ],
     [
-     145.15,
+     143.99,
      "The crossing point has both."
     ],
     [
-     147.68,
+     146.26,
      "So they cross at 4, negative 1."
     ],
     [
-     150.7,
+     149.04,
      "Your turn."
     ],
     [
-     151.39,
+     149.66,
      "Where do the lines x equals negative 1 and y equals 6 cross?"
     ],
     [
-     155.52,
+     153.38,
      "Pause the video and try it."
     ],
     [
-     158.78,
+     156.46,
      "The point must have x equals negative 1, and y equals 6."
     ],
     [
-     162.98,
+     160.1,
      "x comes first."
     ],
     [
-     164.02,
+     161.01,
      "They cross at negative 1, 6."
     ],
     [
-     166.67,
+     163.37,
      "The lines x equals 2, x equals 7, y equals 1 and y equals 4 make a rectangle."
     ],
     [
-     172.36,
+     168.27,
      "Find its area."
     ],
     [
-     173.95,
+     169.71,
      "The width is 7 minus 2, which is 5."
     ],
     [
-     176.78,
+     172.14,
      "The height is 4 minus 1, which is 3."
     ],
     [
-     180.24,
+     175.19,
      "The area is 5 times 3, which is 15 square units."
     ],
     [
-     184.68,
+     179.25,
      "Which of these points are on the line y equals negative 3?"
     ],
     [
-     189.3,
+     183.28,
      "Negative 3, 2."
     ],
     [
-     190.41,
+     184.25,
      "Then 5, negative 3."
     ],
     [
-     191.93,
+     185.57,
      "Then 0, negative 3."
     ],
     [
-     193.99,
+     187.43,
      "The y coordinate must be negative 3."
     ],
     [
-     196.51,
+     189.59,
      "In the first point, y is 2, so it is not on the line."
     ],
     [
-     200.23,
+     192.77,
      "The other 2 points are on the line."
     ],
     [
-     203.23,
+     195.41,
      "Draw the line x equals 2."
     ],
     [
-     204.97,
+     196.99,
      "Here is Ivy's working."
     ],
     [
-     206.51,
+     198.37,
      "Which line goes wrong first?"
     ],
     [
-     209.01,
+     200.68,
      "Line 1 is wrong."
     ],
     [
-     210.21,
+     201.73,
      "x equals 2 means every point is 2 across."
     ],
     [
-     213.3,
+     204.41,
      "So find 2 on the x axis."
     ],
     [
-     215.65,
+     206.53,
      "Then draw a vertical line through it."
     ],
     [
-     218.28,
+     208.8,
      "Ivy drew the line y equals 2 by mistake."
     ],
     [
-     221.66,
+     211.8,
      "Much of Manhattan, in New York, is a grid."
     ],
     [
-     224.46,
+     214.23,
      "Avenues run one way, and numbered streets cross them."
     ],
     [
-     227.98,
+     217.29,
      "An address is like a pair of coordinates."
     ],
     [
-     231.26,
+     220.21,
      "On a globe, the equator is the line of latitude 0 degrees."
     ],
     [
-     235.25,
+     223.77,
      "It is like the line y equals 0."
     ],
     [
-     237.93,
+     226.22,
      "And on a chessboard, each column has a letter."
     ],
     [
-     241.03,
+     228.93,
      "All the squares in column e make a vertical line."
     ],
     [
-     244.89,
+     232.36,
      "One last question."
     ],
     [
-     246.15,
+     233.47,
      "Is the line y equals 5 horizontal, or vertical?"
     ],
     [
-     249.46,
+     236.37,
      "Pause the video and answer."
     ],
     [
-     252.75,
+     239.44,
      "It is horizontal."
     ],
     [
-     253.94,
+     240.48,
      "Every point is 5 up, so the line runs straight across."
     ],
     [
-     258.27,
+     244.32,
      "To remember: x equals a is a vertical line."
     ],
     [
-     261.21,
+     246.88,
      "Every point has x coordinate a."
     ],
     [
-     263.88,
+     249.28,
      "y equals b is a horizontal line."
     ],
     [
-     266.03,
+     251.18,
      "Every point has y coordinate b."
     ],
     [
-     268.66,
+     253.58,
      "The y axis is x equals 0, and the x axis is y equals 0."
     ],
     [
-     273.02,
+     257.52,
      "The lines x equals a and y equals b cross at the point a, b."
     ],
     [
-     277.38,
+     261.39,
      "Great work! Now practise lesson 11.3 on Camday."
     ]
    ],
    "times": {
-    "11.3-k1": 27.84,
-    "11.3-k2": 64.86,
-    "11.3-k3": 157.73,
-    "11.3-k4": 251.7
+    "11.3-k1": 40.3,
+    "11.3-k2": 72.86,
+    "11.3-k3": 155.41,
+    "11.3-k4": 238.39
    },
-   "up": true
+   "chapters": [
+    [
+     21.6,
+     "Streets on a grid"
+    ],
+    [
+     41.1,
+     "Straight up and down"
+    ],
+    [
+     47.48,
+     "Four quadrants"
+    ],
+    [
+     56.66,
+     "Vertical lines: x = a"
+    ],
+    [
+     73.66,
+     "Check: the y-axis"
+    ],
+    [
+     78.79,
+     "Horizontal lines: y = b"
+    ],
+    [
+     96.38,
+     "How do I name or draw these lines?"
+    ],
+    [
+     119.72,
+     "Naming a line"
+    ],
+    [
+     133.4,
+     "Where lines cross"
+    ],
+    [
+     156.21,
+     "Check: x = −1 and y = 6"
+    ],
+    [
+     163.12,
+     "A rectangle from four lines"
+    ],
+    [
+     179.0,
+     "Which points are on the line?"
+    ],
+    [
+     195.16,
+     "Spot the mistake"
+    ],
+    [
+     211.55,
+     "Grids around the world"
+    ],
+    [
+     232.11,
+     "Quick check"
+    ],
+    [
+     244.07,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "11.3-k1": 21.6,
+    "11.3-k2": 56.66,
+    "11.3-k3": 133.4,
+    "11.3-k4": 211.55
+   },
+   "up": true,
+   "burned": true
   },
   "9.1": {
    "src": "media/mv/s7/9-1.mp4?v=12592903",
