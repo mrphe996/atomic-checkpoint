@@ -1,351 +1,371 @@
 1
-00:00:07,090 --> 00:00:08,740
-Two teams pull on a rope.
+00:00:00,600 --> 00:00:01,770
+Welcome to Camday.
 
 2
-00:00:08,790 --> 00:00:10,980
-For a whole minute, nobody moves.
+00:00:01,820 --> 00:00:02,850
+Stage 8 Science.
 
 3
-00:00:11,030 --> 00:00:14,450
-Both teams are pulling as hard as they can.
+00:00:02,900 --> 00:00:07,750
+Lesson 8.3: Characteristics of forces.
 
 4
-00:00:14,500 --> 00:00:20,160
-Then suddenly the green team is dragged towards the middle, and the blue team wins.
+00:00:07,800 --> 00:00:09,230
+Two teams pull on a rope.
 
 5
-00:00:20,210 --> 00:00:21,050
-What changed?
+00:00:09,280 --> 00:00:11,180
+For a whole minute, nobody moves.
 
 6
-00:00:21,100 --> 00:00:24,890
-Keep the question in mind.
+00:00:11,230 --> 00:00:14,270
+Both teams are pulling as hard as they can.
 
 7
-00:00:24,940 --> 00:00:27,510
-A lorry drives along a flat road.
+00:00:14,320 --> 00:00:19,260
+Then suddenly the green team is dragged towards the middle, and the blue team wins.
 
 8
-00:00:27,560 --> 00:00:31,330
-Its engine pushes it forwards with 4000 newtons.
+00:00:19,310 --> 00:00:20,040
+What changed?
 
 9
-00:00:31,380 --> 00:00:36,330
-Air resistance and friction push back with 4000 newtons.
+00:00:20,090 --> 00:00:23,650
+Keep the question in mind.
 
 10
-00:00:36,380 --> 00:00:40,110
-The forces are equal in size and opposite in direction.
+00:00:23,700 --> 00:00:25,900
+A lorry drives along a flat road.
 
 11
-00:00:40,160 --> 00:00:45,540
-They are balanced, and the resultant force, the overall force, is zero.
+00:00:25,950 --> 00:00:29,180
+Its engine pushes it forwards with 4000 newtons.
 
 12
-00:00:45,590 --> 00:00:48,350
-Balanced forces do not change the motion.
+00:00:29,230 --> 00:00:33,560
+Air resistance and friction push back with 4000 newtons.
 
 13
-00:00:48,400 --> 00:00:50,210
-A still object stays still.
+00:00:33,610 --> 00:00:36,840
+The forces are equal in size and opposite in direction.
 
 14
-00:00:50,260 --> 00:00:55,020
-A moving object keeps moving at the same speed, in the same direction.
+00:00:36,890 --> 00:00:41,630
+They are balanced, and the resultant force, the overall force, is zero.
 
 15
-00:00:55,070 --> 00:00:58,520
-So this lorry carries on at a steady speed.
+00:00:41,680 --> 00:00:44,060
+Balanced forces do not change the motion.
 
 16
-00:00:58,570 --> 00:00:59,220
-Your turn.
+00:00:44,110 --> 00:00:45,660
+A still object stays still.
 
 17
-00:00:59,270 --> 00:01:02,310
-Complete the sentence about balanced forces.
+00:00:45,710 --> 00:00:49,810
+A moving object keeps moving at the same speed, in the same direction.
 
 18
-00:01:02,360 --> 00:01:06,720
-Pause the video and type the missing words.
+00:00:49,860 --> 00:00:52,910
+So this lorry carries on at a steady speed.
 
 19
-00:01:06,770 --> 00:01:11,030
-Here are two paper cones with the same mass, so the same weight.
+00:00:52,960 --> 00:00:53,550
+Your turn.
 
 20
-00:01:11,080 --> 00:01:13,460
-One is narrow and one is much wider.
+00:00:53,600 --> 00:00:55,990
+Another lorry moves at a steady speed.
 
 21
-00:01:13,510 --> 00:01:15,490
-We drop them together.
+00:00:56,040 --> 00:00:59,070
+Friction and air resistance total 3,500 newtons.
 
 22
-00:01:15,540 --> 00:01:16,050
-Predict.
+00:00:59,120 --> 00:01:01,760
+What is the forward force from its engine?
 
 23
-00:01:16,100 --> 00:01:18,500
-Which cone reaches the floor first?
+00:01:01,810 --> 00:01:05,470
+Pause the video and type the answer.
 
 24
-00:01:18,550 --> 00:01:21,790
-Pause the video and choose.
+00:01:05,520 --> 00:01:09,210
+Here are two paper cones with the same mass, so the same weight.
 
 25
-00:01:21,840 --> 00:01:22,880
-Let's drop them.
+00:01:09,260 --> 00:01:11,320
+One is narrow and one is much wider.
 
 26
-00:01:22,930 --> 00:01:27,320
-The narrow cone lands first.
+00:01:11,370 --> 00:01:13,150
+We drop them together.
 
 27
-00:01:27,370 --> 00:01:31,960
-As each cone speeds up, air resistance pushes up on it more and more.
-
-28
-00:01:32,010 --> 00:01:37,070
-The wide cone has a bigger surface area, so its air resistance grows faster.
-
-29
-00:01:37,120 --> 00:01:42,180
-It balances the weight at a lower speed, so the wide cone falls more slowly.
-
-30
-00:01:42,230 --> 00:01:45,620
-That steady speed is called terminal speed.
-
-31
-00:01:45,670 --> 00:01:50,770
-If the forces do not cancel, they are unbalanced, and the motion changes.
-
-32
-00:01:50,820 --> 00:01:57,590
-A crate is pushed with 15 newtons to the right, and friction pulls 6 newtons to the left.
-
-33
-00:01:57,640 --> 00:02:03,310
-Forces in opposite directions subtract: 15 minus 6 is 9 newtons, to the right.
-
-34
-00:02:03,360 --> 00:02:05,730
-Forces in the same direction add.
-
-35
-00:02:05,780 --> 00:02:10,320
-The object speeds up in the direction of the resultant.
-
-36
-00:02:10,370 --> 00:02:17,230
-A crate has 80 newtons and 45 newtons pushing right, and 150 newtons pushing left.
-
-37
-00:02:17,280 --> 00:02:21,190
-Step one: add the forces in the same direction.
-
-38
-00:02:21,240 --> 00:02:25,020
-80 plus 45 is 125 newtons to the right.
-
-39
-00:02:25,070 --> 00:02:29,140
-Step two: subtract the smaller total from the larger.
-
-40
-00:02:29,190 --> 00:02:31,310
-150 minus 125 is 25 newtons.
-
-41
-00:02:31,360 --> 00:02:38,140
-Step three: the larger total is to the left, so the resultant is 25 newtons to the left.
-
-42
-00:02:38,190 --> 00:02:41,170
-The crate speeds up to the left.
-
-43
-00:02:41,220 --> 00:02:41,920
-Your turn.
-
-44
-00:02:41,970 --> 00:02:46,620
-A box has 30 newtons pushing right and 12 newtons pushing left.
-
-45
-00:02:46,670 --> 00:02:49,610
-What is the resultant force, in newtons?
-
-46
-00:02:49,660 --> 00:02:53,770
-Pause the video and type your answer.
-
-47
-00:02:53,820 --> 00:02:56,970
-Now match each pair of forces to its resultant.
-
-48
-00:02:57,020 --> 00:03:00,470
-Pause the video and match them.
-
-49
-00:03:00,520 --> 00:03:03,180
-An unbalanced force can do three things.
-
-50
-00:03:03,230 --> 00:03:06,960
-It can make an object speed up, like a car accelerating.
-
-51
-00:03:07,010 --> 00:03:10,940
-It can slow it down, like friction stopping a sliding book.
-
-52
-00:03:10,990 --> 00:03:15,410
-Or it can change its direction, like a bat hitting a ball.
-
-53
-00:03:15,460 --> 00:03:16,110
-Your turn.
-
-54
-00:03:16,160 --> 00:03:19,980
-Match each situation to what the unbalanced force does.
-
-55
-00:03:20,030 --> 00:03:23,550
-Pause the video and match them.
-
-56
-00:03:23,600 --> 00:03:25,740
-A skydiver weighs 700 newtons.
-
-57
-00:03:25,790 --> 00:03:33,430
-When she jumps, there is almost no air resistance, so the forces are unbalanced and she speeds up.
-
-58
-00:03:33,480 --> 00:03:41,180
-As she falls faster, air resistance grows, until it equals her weight: 700 newtons up, 700 newtons down.
-
-59
-00:03:41,230 --> 00:03:46,950
-Now the forces are balanced, and she falls at a steady terminal speed.
-
-60
-00:03:47,000 --> 00:03:47,630
-Your turn.
-
-61
-00:03:47,680 --> 00:03:52,030
-What is the resultant force on her at terminal speed, in newtons?
-
-62
-00:03:52,080 --> 00:03:55,940
-Pause the video and type your answer.
-
-63
-00:03:55,990 --> 00:03:56,570
+00:01:13,200 --> 00:01:13,650
 Predict.
 
-64
-00:03:56,620 --> 00:03:58,480
-She opens her parachute.
+28
+00:01:13,700 --> 00:01:15,820
+Which cone reaches the floor first?
 
-65
-00:03:58,530 --> 00:04:03,880
-Air resistance jumps to 1500 newtons, while her weight is still 700.
-
-66
-00:04:03,930 --> 00:04:05,300
-What happens next?
-
-67
-00:04:05,350 --> 00:04:08,850
+29
+00:01:15,870 --> 00:01:18,900
 Pause the video and choose.
 
+30
+00:01:18,950 --> 00:01:19,780
+Let's drop them.
+
+31
+00:01:19,830 --> 00:01:23,880
+The narrow cone lands first.
+
+32
+00:01:23,930 --> 00:01:27,900
+As each cone speeds up, air resistance pushes up on it more and more.
+
+33
+00:01:27,950 --> 00:01:32,330
+The wide cone has a bigger surface area, so its air resistance grows faster.
+
+34
+00:01:32,380 --> 00:01:36,750
+It balances the weight at a lower speed, so the wide cone falls more slowly.
+
+35
+00:01:36,800 --> 00:01:39,810
+That steady speed is called terminal speed.
+
+36
+00:01:39,860 --> 00:01:44,300
+If the forces do not cancel, they are unbalanced, and the motion changes.
+
+37
+00:01:44,350 --> 00:01:50,320
+A crate is pushed with 15 newtons to the right, and friction pulls 6 newtons to the left.
+
+38
+00:01:50,370 --> 00:01:55,260
+Forces in opposite directions subtract: 15 minus 6 is 9 newtons, to the right.
+
+39
+00:01:55,310 --> 00:01:57,350
+Forces in the same direction add.
+
+40
+00:01:57,400 --> 00:02:01,390
+The object speeds up in the direction of the resultant.
+
+41
+00:02:01,440 --> 00:02:07,380
+A crate has 80 newtons and 45 newtons pushing right, and 150 newtons pushing left.
+
+42
+00:02:07,430 --> 00:02:10,810
+Step one: add the forces in the same direction.
+
+43
+00:02:10,860 --> 00:02:14,210
+80 plus 45 is 125 newtons to the right.
+
+44
+00:02:14,260 --> 00:02:17,770
+Step two: subtract the smaller total from the larger.
+
+45
+00:02:17,820 --> 00:02:19,640
+150 minus 125 is 25 newtons.
+
+46
+00:02:19,690 --> 00:02:25,550
+Step three: the larger total is to the left, so the resultant is 25 newtons to the left.
+
+47
+00:02:25,600 --> 00:02:28,240
+The crate speeds up to the left.
+
+48
+00:02:28,290 --> 00:02:28,890
+Your turn.
+
+49
+00:02:28,940 --> 00:02:32,930
+A box has 30 newtons pushing right and 12 newtons pushing left.
+
+50
+00:02:32,980 --> 00:02:35,500
+What is the resultant force, in newtons?
+
+51
+00:02:35,550 --> 00:02:39,280
+Pause the video and type your answer.
+
+52
+00:02:39,330 --> 00:02:42,080
+Now match each pair of forces to its resultant.
+
+53
+00:02:42,130 --> 00:02:45,330
+Pause the video and match them.
+
+54
+00:02:45,380 --> 00:02:47,670
+An unbalanced force can do three things.
+
+55
+00:02:47,720 --> 00:02:50,940
+It can make an object speed up, like a car accelerating.
+
+56
+00:02:50,990 --> 00:02:54,390
+It can slow it down, like friction stopping a sliding book.
+
+57
+00:02:54,440 --> 00:02:58,330
+Or it can change its direction, like a bat hitting a ball.
+
+58
+00:02:58,380 --> 00:02:58,940
+Your turn.
+
+59
+00:02:58,990 --> 00:03:02,290
+Match each situation to what the unbalanced force does.
+
+60
+00:03:02,340 --> 00:03:05,580
+Pause the video and match them.
+
+61
+00:03:05,630 --> 00:03:07,470
+A skydiver weighs 700 newtons.
+
+62
+00:03:07,520 --> 00:03:14,170
+When she jumps, there is almost no air resistance, so the forces are unbalanced and she speeds up.
+
+63
+00:03:14,220 --> 00:03:20,880
+As she falls faster, air resistance grows, until it equals her weight: 700 newtons up, 700 newtons down.
+
+64
+00:03:20,930 --> 00:03:25,940
+Now the forces are balanced, and she falls at a steady terminal speed.
+
+65
+00:03:25,990 --> 00:03:26,530
+Your turn.
+
+66
+00:03:26,580 --> 00:03:30,390
+What is the resultant force on her at terminal speed, in newtons?
+
+67
+00:03:30,440 --> 00:03:33,990
+Pause the video and type your answer.
+
 68
-00:04:08,900 --> 00:04:14,250
-The resultant is 800 newtons upwards, against her motion, so she slows down.
+00:03:34,040 --> 00:03:34,540
+Predict.
 
 69
-00:04:14,300 --> 00:04:21,920
-As she slows, air resistance falls, until it balances her weight again, at a new, much lower terminal speed.
+00:03:34,590 --> 00:03:36,210
+She opens her parachute.
 
 70
-00:04:21,970 --> 00:04:23,540
-A safe landing!
+00:03:36,260 --> 00:03:40,910
+Air resistance jumps to 1500 newtons, while her weight is still 700.
 
 71
-00:04:23,590 --> 00:04:27,510
-Two students talk about the lorry moving at a steady speed.
+00:03:40,960 --> 00:03:42,160
+What happens next?
 
 72
-00:04:27,560 --> 00:04:31,890
-Kai says: it must have a bigger force forwards, or it would stop.
+00:03:42,210 --> 00:03:45,420
+Pause the video and choose.
 
 73
-00:04:31,940 --> 00:04:36,820
-Lena says: the forces are balanced, so its speed does not change.
+00:03:45,470 --> 00:03:50,080
+The resultant is 800 newtons upwards, against her motion, so she slows down.
 
 74
-00:04:36,870 --> 00:04:39,780
-The deciding detail: is the speed changing?
+00:03:50,130 --> 00:03:56,710
+As she slows, air resistance falls, until it balances her weight again, at a new, much lower terminal speed.
 
 75
-00:04:39,830 --> 00:04:39,990
-No.
+00:03:56,760 --> 00:03:58,180
+A safe landing!
 
 76
-00:04:40,040 --> 00:04:43,700
-A bigger forwards force would make the lorry speed up.
+00:03:58,230 --> 00:04:01,600
+Two students talk about the lorry moving at a steady speed.
 
 77
-00:04:43,750 --> 00:04:47,080
-A steady speed means the resultant force is zero.
+00:04:01,650 --> 00:04:05,380
+Kai says: it must have a bigger force forwards, or it would stop.
 
 78
-00:04:47,130 --> 00:04:48,590
-Lena is right.
+00:04:05,430 --> 00:04:09,700
+Lena says: the forces are balanced, so its speed does not change.
 
 79
-00:04:48,640 --> 00:04:51,010
-Now explain the tug of war yourself.
+00:04:09,750 --> 00:04:12,270
+The deciding detail: is the speed changing?
 
 80
-00:04:51,060 --> 00:04:59,860
-Why did nobody move at first, and why did one team suddenly win?
+00:04:12,320 --> 00:04:12,450
+No.
 
 81
-00:04:59,910 --> 00:05:05,070
-At first the two pulls were equal and opposite: balanced, so nothing moved.
+00:04:12,500 --> 00:04:15,680
+A bigger forwards force would make the lorry speed up.
 
 82
-00:05:05,120 --> 00:05:07,010
-Then one team pulled harder.
+00:04:15,730 --> 00:04:18,600
+A steady speed means the resultant force is zero.
 
 83
-00:05:07,060 --> 00:05:13,540
-The forces were unbalanced, and the resultant force pulled everyone in that direction.
+00:04:18,650 --> 00:04:19,990
+Lena is right.
 
 84
-00:05:13,590 --> 00:05:14,170
-Remember.
+00:04:20,040 --> 00:04:22,040
+Now explain the tug of war yourself.
 
 85
-00:05:14,220 --> 00:05:17,040
-Balanced forces give no change in motion.
+00:04:22,090 --> 00:04:30,250
+Why did nobody move at first, and why did one team suddenly win?
 
 86
-00:05:17,090 --> 00:05:22,150
-Unbalanced forces make an object speed up, slow down or change direction.
+00:04:30,300 --> 00:04:34,750
+At first the two pulls were equal and opposite: balanced, so nothing moved.
 
 87
-00:05:22,200 --> 00:05:28,100
-Add forces in the same direction, and subtract forces in opposite directions.
+00:04:34,800 --> 00:04:36,420
+Then one team pulled harder.
 
 88
-00:05:28,150 --> 00:05:33,310
+00:04:36,470 --> 00:04:42,130
+The forces were unbalanced, and the resultant force pulled everyone in that direction.
+
+89
+00:04:42,180 --> 00:04:42,670
+Remember.
+
+90
+00:04:42,720 --> 00:04:45,160
+Balanced forces give no change in motion.
+
+91
+00:04:45,210 --> 00:04:49,580
+Unbalanced forces make an object speed up, slow down or change direction.
+
+92
+00:04:49,630 --> 00:04:54,790
+Add forces in the same direction, and subtract forces in opposite directions.
+
+93
+00:04:54,840 --> 00:05:00,750
 Great work! Now practise lesson 8.3 on Camday.
