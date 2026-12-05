@@ -1,2490 +1,3012 @@
 {
  "7": {
   "1.1": {
-   "src": "media/mv/s7/1-1.mp4",
+   "src": "media/mv/s7/1-1.mp4?v=11684530",
    "poster": "media/mv/s7/1-1_poster.jpg",
    "srt": "media/mv/s7/1-1.srt",
-   "dur": 303.08,
+   "dur": 277.64,
    "captions": [
     [
-     7.48,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.53,
+     "Lesson 1.1: Adding and subtracting integers."
+    ],
+    [
+     5.19,
+     "In this lesson, you will learn to add and subtract positive and negative integers, using a number line."
+    ],
+    [
+     11.4,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     20.66,
      "Here is a puzzle."
     ],
     [
-     8.74,
+     21.73,
      "At 6 in the morning, the temperature on a mountain is negative 4 degrees Celsius."
     ],
     [
-     14.71,
+     26.84,
      "That is 4 degrees below zero."
     ],
     [
-     17.4,
+     29.22,
      "By noon, the sun has warmed it up by 9 degrees."
     ],
     [
-     20.74,
+     32.07,
      "What is the temperature now?"
     ],
     [
-     23.28,
+     34.31,
      "Pause the video and work it out."
     ],
     [
-     26.98,
+     37.63,
      "Let's check."
     ],
     [
-     27.92,
+     38.38,
      "We start at negative 4."
     ],
     [
-     30.28,
+     40.37,
      "Warmer means the red liquid goes up."
     ],
     [
-     32.91,
+     42.62,
      "4 degrees takes us up to zero, and 5 more takes us to 5 degrees."
     ],
     [
-     38.13,
+     47.17,
      "So at noon it is 5 degrees Celsius."
     ],
     [
-     41.34,
+     49.99,
      "In the evening it falls by 12 degrees."
     ],
     [
-     44.18,
+     52.41,
      "The liquid drops down past zero, all the way to negative 7."
     ],
     [
-     49.14,
+     56.71,
      "Numbers like these are called integers: whole numbers, their negatives, and zero."
     ],
     [
-     55.43,
+     62.17,
      "On a number line, numbers get bigger as you move to the right."
     ],
     [
-     60.26,
+     66.28,
      "So negative 2 is bigger than negative 7, because it is further to the right, even though 7 is bigger than 2."
     ],
     [
-     68.91,
+     73.72,
      "To add a positive number, move to the right."
     ],
     [
-     72.55,
+     76.75,
      "Negative 4 plus 9."
     ],
     [
-     74.0,
+     77.97,
      "Start at negative 4 and jump 9 places to the right."
     ],
     [
-     78.09,
+     81.42,
      "We land on 5."
     ],
     [
-     79.69,
+     82.84,
      "To add a negative number, move to the left."
     ],
     [
-     83.25,
+     85.84,
      "3 plus negative 5."
     ],
     [
-     84.69,
+     87.06,
      "Start at 3 and jump 5 places to the left."
     ],
     [
-     87.98,
+     89.85,
      "We land on negative 2."
     ],
     [
-     90.3,
+     91.89,
      "Notice that adding negative 5 gives the same answer as taking away 5."
     ],
     [
-     96.13,
+     96.91,
      "To subtract a positive number, move to the left."
     ],
     [
-     99.88,
+     100.17,
      "5 minus 12: start at 5 and jump 12 places left, past zero, to negative 7."
     ],
     [
-     106.13,
+     105.68,
      "Now the tricky one."
     ],
     [
-     107.64,
+     106.97,
      "What is 2 minus negative 3?"
     ],
     [
-     110.32,
+     109.37,
      "Taking away a negative is the opposite of adding a negative, so it means move right."
     ],
     [
-     116.38,
+     114.42,
      "Subtracting negative 3 is the same as adding 3."
     ],
     [
-     120.32,
+     117.79,
      "Start at 2, jump 3 to the right, and we land on 5."
     ],
     [
-     124.72,
+     121.62,
      "Your turn."
     ],
     [
-     125.48,
+     122.27,
      "Work out negative 2 minus negative 9."
     ],
     [
-     128.29,
+     124.66,
      "Pause the video and try it."
     ],
     [
-     131.74,
+     127.81,
      "Subtracting negative 9 is the same as adding 9."
     ],
     [
-     135.41,
+     130.95,
      "Start at negative 2 and jump 9 to the right."
     ],
     [
-     138.85,
+     133.89,
      "The answer is 7."
     ],
     [
-     140.65,
+     135.5,
      "Here is a method that always works."
     ],
     [
-     143.14,
+     137.65,
      "Step 1: swap any double sign."
     ],
     [
-     145.21,
+     139.43,
      "Subtract a negative becomes add; add a negative becomes subtract."
     ],
     [
-     150.4,
+     143.96,
      "Step 2: start at the first number on a number line, or picture one in your head."
     ],
     [
-     156.57,
+     149.33,
      "Step 3: move right to add and left to subtract."
     ],
     [
-     160.56,
+     152.81,
      "Step 4: check that the answer makes sense."
     ],
     [
-     164.28,
+     156.05,
      "In Oslo it is negative 6 degrees."
     ],
     [
-     166.8,
+     158.19,
      "In Cairo it is 23 degrees."
     ],
     [
-     168.79,
+     159.89,
      "How much warmer is Cairo?"
     ],
     [
-     171.25,
+     162.06,
      "The difference is the higher number minus the lower number: 23 minus negative 6."
     ],
     [
-     178.04,
+     167.96,
      "On the number line, count up from negative 6 to zero."
     ],
     [
-     181.97,
+     171.31,
      "That is 6 degrees."
     ],
     [
-     183.85,
+     173.0,
      "Then from zero up to 23."
     ],
     [
-     186.17,
+     174.91,
      "That is 23 degrees more."
     ],
     [
-     188.48,
+     176.83,
      "6 plus 23 is 29."
     ],
     [
-     190.57,
+     178.66,
      "So Cairo is 29 degrees warmer than Oslo."
     ],
     [
-     194.31,
+     181.91,
      "Your turn."
     ],
     [
-     195.05,
+     182.55,
      "It is 15 degrees in Lima and negative 8 degrees in Moscow."
     ],
     [
-     199.34,
+     186.21,
      "How many degrees warmer is Lima?"
     ],
     [
-     201.71,
+     188.24,
      "Pause and work it out."
     ],
     [
-     204.74,
+     191.03,
      "15 minus negative 8 is 15 plus 8, which is 23."
     ],
     [
-     209.16,
+     194.8,
      "Lima is 23 degrees warmer."
     ],
     [
-     212.2,
+     197.48,
      "Sam worked out negative 5 minus negative 2."
     ],
     [
-     215.44,
+     200.3,
      "Can you spot the mistake?"
     ],
     [
-     217.87,
+     202.48,
      "Line 2 is wrong."
     ],
     [
-     219.13,
+     203.56,
      "Only the minus negative 2 becomes plus 2."
     ],
     [
-     222.35,
+     206.33,
      "The negative 5 does not change."
     ],
     [
-     225.34,
+     208.96,
      "The correct working: negative 5 plus 2 equals negative 3."
     ],
     [
-     230.53,
+     213.39,
      "Negative numbers are everywhere."
     ],
     [
-     233.07,
+     215.57,
      "The coldest temperature ever measured on Earth was about negative 89 degrees, at Vostok Station in Antarctica in 1983."
     ],
     [
-     242.96,
+     224.14,
      "The hottest official air temperature is about 57 degrees, in Death Valley in the USA."
     ],
     [
-     249.73,
+     230.05,
      "So the difference is 57 minus negative 89, which is 57 plus 89: about 146 degrees!"
     ],
     [
-     258.09,
+     237.33,
      "One last question."
     ],
     [
-     259.46,
+     238.47,
      "Work out negative 6 plus negative 7."
     ],
     [
-     262.2,
+     240.74,
      "Pause the video and answer."
     ],
     [
-     265.66,
+     243.85,
      "Adding negative 7 means moving 7 to the left."
     ],
     [
-     269.27,
+     246.92,
      "From negative 6, that takes us to negative 13."
     ],
     [
-     273.51,
+     250.62,
      "To remember: integers are positive and negative whole numbers and zero."
     ],
     [
-     278.52,
+     254.91,
      "Further right on the number line means bigger."
     ],
     [
-     282.32,
+     258.24,
      "Adding a negative is the same as subtracting."
     ],
     [
-     286.09,
+     261.36,
      "Subtracting a negative is the same as adding."
     ],
     [
-     289.88,
+     264.69,
      "And the difference between two numbers is the bigger one minus the smaller one, even when one is negative."
     ],
     [
-     297.82,
+     271.59,
      "Great work! Now practise lesson 1.1 on Camday."
     ]
    ],
    "times": {
-    "1.1-k1": 25.93,
-    "1.1-k2": 130.69,
-    "1.1-k3": 203.69,
-    "1.1-k4": 264.61
+    "1.1-k1": 36.58,
+    "1.1-k2": 126.76,
+    "1.1-k3": 189.98,
+    "1.1-k4": 242.8
    },
-   "up": true
+   "chapters": [
+    [
+     20.41,
+     "Below freezing"
+    ],
+    [
+     37.38,
+     "Watch the thermometer"
+    ],
+    [
+     56.46,
+     "Integers on a number line"
+    ],
+    [
+     73.47,
+     "Adding: move along the line"
+    ],
+    [
+     96.66,
+     "Subtracting a negative"
+    ],
+    [
+     127.56,
+     "Check: −2 − (−9)"
+    ],
+    [
+     135.25,
+     "How to add and subtract integers"
+    ],
+    [
+     155.8,
+     "Difference between two temperatures"
+    ],
+    [
+     190.78,
+     "Check: Lima and Moscow"
+    ],
+    [
+     197.23,
+     "Spot the mistake"
+    ],
+    [
+     213.14,
+     "Negative numbers in real life"
+    ],
+    [
+     237.09,
+     "Quick check"
+    ],
+    [
+     250.37,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "1.1-k1": 20.41,
+    "1.1-k2": 96.66,
+    "1.1-k3": 155.8,
+    "1.1-k4": 213.14
+   },
+   "up": true,
+   "burned": true
   },
   "1.2": {
-   "src": "media/mv/s7/1-2.mp4",
+   "src": "media/mv/s7/1-2.mp4?v=13161911",
    "poster": "media/mv/s7/1-2_poster.jpg",
    "srt": "media/mv/s7/1-2.srt",
-   "dur": 362.84,
+   "dur": 329.2,
    "captions": [
     [
-     7.37,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 1.2: Multiplying and dividing integers."
+    ],
+    [
+     5.34,
+     "In this lesson, you will learn to multiply and divide integers, including negative integers by positive integers."
+    ],
+    [
+     12.21,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.54,
      "Imagine a quiz with a harsh rule."
     ],
     [
-     9.79,
+     23.6,
      "Every wrong answer loses you 3 points."
     ],
     [
-     12.59,
+     25.98,
      "We write that as negative 3."
     ],
     [
-     15.2,
+     28.28,
      "Mia gets 4 answers wrong."
     ],
     [
-     17.96,
+     30.69,
      "How does her score change?"
     ],
     [
-     19.8,
+     32.25,
      "Pause the video and work it out."
     ],
     [
-     23.46,
+     35.56,
      "Let's see it on a number line."
     ],
     [
-     25.53,
+     37.14,
      "Mia starts at zero."
     ],
     [
-     27.39,
+     38.69,
      "Each wrong answer is a jump of 3 to the left."
     ],
     [
-     30.54,
+     41.31,
      "One, two, three, four jumps."
     ],
     [
-     33.05,
+     43.49,
      "She lands on negative 12."
     ],
     [
-     35.23,
+     45.36,
      "Negative 3, added 4 times, makes negative 12."
     ],
     [
-     39.69,
+     49.27,
      "Adding the same number again and again is multiplying."
     ],
     [
-     43.96,
+     52.88,
      "So 4 times negative 3 is negative 12."
     ],
     [
-     47.43,
+     55.91,
      "Remember: 4 times 3 means 4 lots of 3."
     ],
     [
-     51.05,
+     58.97,
      "3 plus 3 plus 3 plus 3 is 12."
     ],
     [
-     54.36,
+     61.86,
      "The answer to a multiplication is called the product."
     ],
     [
-     58.7,
+     65.49,
      "Division undoes multiplication."
     ],
     [
-     61.53,
+     67.91,
      "4 times 3 is 12, so 12 divided by 3 is 4."
     ],
     [
-     65.84,
+     71.66,
      "Look at these three calculations."
     ],
     [
-     68.74,
+     74.11,
      "3 times 4 is 12."
     ],
     [
-     70.7,
+     75.85,
      "Negative 3 times 4 is 4 lots of negative 3, which is negative 12."
     ],
     [
-     76.87,
+     81.2,
      "And 3 times negative 4 is 3 lots of negative 4."
     ],
     [
-     80.87,
+     84.63,
      "That is also negative 12."
     ],
     [
-     83.54,
+     87.0,
      "Here is the rule."
     ],
     [
-     84.74,
+     88.02,
      "When exactly one of the numbers is negative, the product is negative."
     ],
     [
-     90.13,
+     92.72,
      "So find the size first, then put a minus sign in front."
     ],
     [
-     94.39,
+     96.47,
      "Division is the inverse of multiplication."
     ],
     [
-     97.77,
+     99.19,
      "We know negative 3 times 4 is negative 12."
     ],
     [
-     101.69,
+     102.47,
      "So negative 12 divided by 4 must be negative 3."
     ],
     [
-     106.35,
+     106.51,
      "Think of a debt."
     ],
     [
-     107.64,
+     107.6,
      "A group of 5 friends owes 20 dollars."
     ],
     [
-     110.64,
+     110.12,
      "We write that as negative 20."
     ],
     [
-     113.54,
+     112.64,
      "They share it equally."
     ],
     [
-     115.29,
+     114.13,
      "That splits negative 20 into 5 equal jumps."
     ],
     [
-     118.72,
+     117.04,
      "Each jump is negative 4."
     ],
     [
-     121.18,
+     119.21,
      "Negative 20 divided by 5 is negative 4."
     ],
     [
-     124.41,
+     121.86,
      "Each friend has a debt of 4 dollars."
     ],
     [
-     127.94,
+     124.86,
      "Your turn."
     ],
     [
-     128.7,
+     125.49,
      "Work out 6 times negative 4."
     ],
     [
-     130.83,
+     127.25,
      "Pause the video and try it."
     ],
     [
-     134.28,
+     130.34,
      "Size first: 6 times 4 is 24."
     ],
     [
-     136.56,
+     132.28,
      "One of the numbers is negative, so the answer is negative 24."
     ],
     [
-     142.05,
+     137.04,
      "Here is the method."
     ],
     [
-     143.4,
+     138.18,
      "Step 1: ignore the signs and work out the size of the answer."
     ],
     [
-     148.25,
+     142.37,
      "Step 2: count the negative numbers."
     ],
     [
-     150.8,
+     144.55,
      "If exactly one is negative, the answer is negative."
     ],
     [
-     155.05,
+     148.27,
      "Step 3: check with the inverse."
     ],
     [
-     157.31,
+     150.19,
      "Multiply your answer back, or divide it back."
     ],
     [
-     161.14,
+     153.54,
      "Work out 8 times negative 5."
     ],
     [
-     164.13,
+     156.14,
      "Size first."
     ],
     [
-     165.23,
+     157.06,
      "8 times 5 is 40."
     ],
     [
-     167.38,
+     158.95,
      "One number is negative, so the answer is negative 40."
     ],
     [
-     171.93,
+     162.96,
      "Check with the inverse: negative 40 divided by 8 is negative 5."
     ],
     [
-     177.09,
+     167.4,
      "Correct."
     ],
     [
-     178.3,
+     168.51,
      "The order does not matter."
     ],
     [
-     180.51,
+     170.4,
      "Negative 9 times 3: 9 times 3 is 27, one negative, so negative 27."
     ],
     [
-     186.67,
+     175.75,
      "Find the missing number."
     ],
     [
-     188.66,
+     177.43,
      "6 times something equals negative 24."
     ],
     [
-     192.29,
+     180.56,
      "To undo times 6, divide by 6."
     ],
     [
-     194.67,
+     182.59,
      "The missing number is negative 24 divided by 6."
     ],
     [
-     199.09,
+     186.41,
      "24 divided by 6 is 4."
     ],
     [
-     200.75,
+     187.83,
      "A negative divided by a positive is negative."
     ],
     [
-     204.31,
+     190.86,
      "So the missing number is negative 4."
     ],
     [
-     207.7,
+     193.84,
      "Check: 6 times negative 4 is negative 24."
     ],
     [
-     211.27,
+     196.78,
      "It works."
     ],
     [
-     212.61,
+     197.98,
      "Your turn."
     ],
     [
-     213.36,
+     198.62,
      "Something divided by 5 equals negative 3."
     ],
     [
-     216.45,
+     201.28,
      "Find the missing number."
     ],
     [
-     218.25,
+     202.83,
      "Pause and work it out."
     ],
     [
-     221.31,
+     205.66,
      "Undo divide by 5 by multiplying by 5."
     ],
     [
-     224.49,
+     208.36,
      "Negative 3 times 5 is negative 15."
     ],
     [
-     227.4,
+     210.85,
      "Check: negative 15 divided by 5 is negative 3."
     ],
     [
-     231.9,
+     214.77,
      "Work out 4 times, bracket, negative 7 plus 2."
     ],
     [
-     236.13,
+     218.32,
      "Brackets come first."
     ],
     [
-     237.7,
+     219.66,
      "Negative 7 plus 2: start at negative 7 and move 2 to the right."
     ],
     [
-     242.66,
+     223.9,
      "That is negative 5."
     ],
     [
-     244.7,
+     225.72,
      "Now multiply."
     ],
     [
-     245.86,
+     226.69,
      "4 times negative 5 is negative 20."
     ],
     [
-     249.44,
+     229.77,
      "You can check another way: 4 times negative 7 is negative 28, and 4 times 2 is 8."
     ],
     [
-     256.4,
+     235.71,
      "Negative 28 plus 8 is negative 20."
     ],
     [
-     259.32,
+     238.21,
      "Both ways agree."
     ],
     [
-     261.25,
+     239.93,
      "Ravi worked out 5 times, bracket, negative 3 minus 1."
     ],
     [
-     265.33,
+     243.39,
      "Which line goes wrong first?"
     ],
     [
-     268.04,
+     245.77,
      "Line 1 is wrong."
     ],
     [
-     269.32,
+     246.86,
      "Negative 3 minus 1 means start at negative 3 and move 1 further left."
     ],
     [
-     274.86,
+     251.58,
      "That is negative 4, not negative 2."
     ],
     [
-     278.21,
+     254.52,
      "The correct working: negative 3 minus 1 is negative 4, and 5 times negative 4 is negative 20."
     ],
     [
-     286.52,
+     261.67,
      "Negative numbers describe depths too."
     ],
     [
-     289.26,
+     264.02,
      "The shore of the Dead Sea is the lowest land on Earth, about 430 metres below sea level."
     ],
     [
-     296.35,
+     270.15,
      "If you walked down to it in 10 equal stages, each stage would take you down 43 metres."
     ],
     [
-     303.69,
+     276.41,
      "Negative 430 divided by 10 is negative 43."
     ],
     [
-     307.82,
+     280.02,
      "A diver going down 5 metres every minute uses the same idea."
     ],
     [
-     312.56,
+     284.06,
      "After 8 minutes, 8 times negative 5 is negative 40."
     ],
     [
-     316.59,
+     287.49,
      "The diver is 40 metres below the surface."
     ],
     [
-     320.38,
+     290.8,
      "One last question."
     ],
     [
-     321.75,
+     292.0,
      "Work out negative 48 divided by 8."
     ],
     [
-     324.34,
+     294.27,
      "Pause the video and answer."
     ],
     [
-     327.8,
+     297.47,
      "Size first: 48 divided by 8 is 6."
     ],
     [
-     330.37,
+     299.69,
      "A negative divided by a positive is negative."
     ],
     [
-     333.87,
+     302.72,
      "So the answer is negative 6."
     ],
     [
-     336.6,
+     305.15,
      "Check: negative 6 times 8 is negative 48."
     ],
     [
-     340.83,
+     308.82,
      "To remember: a positive times a negative, in either order, is negative."
     ],
     [
-     346.37,
+     313.63,
      "A negative divided by a positive is negative."
     ],
     [
-     350.18,
+     316.87,
      "Find the size first, then decide the sign."
     ],
     [
-     353.74,
+     319.9,
      "Do brackets first, and check with the inverse."
     ],
     [
-     357.59,
+     323.19,
      "Great work! Now practise lesson 1.2 on Camday."
     ]
    ],
    "times": {
-    "1.2-k1": 22.41,
-    "1.2-k2": 133.23,
-    "1.2-k3": 220.26,
-    "1.2-k4": 326.75
+    "1.2-k1": 34.51,
+    "1.2-k2": 129.29,
+    "1.2-k3": 204.61,
+    "1.2-k4": 296.42
    },
-   "up": true
+   "chapters": [
+    [
+     21.29,
+     "Losing points"
+    ],
+    [
+     35.31,
+     "Four lots of −3"
+    ],
+    [
+     55.66,
+     "Multiplying is repeated adding"
+    ],
+    [
+     71.41,
+     "A negative times a positive"
+    ],
+    [
+     96.22,
+     "Dividing a negative by a positive"
+    ],
+    [
+     130.09,
+     "Check: 6 × (−4)"
+    ],
+    [
+     136.79,
+     "One negative number: what do I do?"
+    ],
+    [
+     153.29,
+     "Multiplying"
+    ],
+    [
+     175.5,
+     "Missing numbers"
+    ],
+    [
+     205.41,
+     "Check: ☐ ÷ 5 = −3"
+    ],
+    [
+     214.52,
+     "Brackets first"
+    ],
+    [
+     239.68,
+     "Spot the mistake"
+    ],
+    [
+     261.42,
+     "Below sea level"
+    ],
+    [
+     290.55,
+     "Quick check"
+    ],
+    [
+     308.57,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "1.2-k1": 21.29,
+    "1.2-k2": 96.22,
+    "1.2-k3": 175.5,
+    "1.2-k4": 261.42
+   },
+   "up": true,
+   "burned": true
   },
   "1.3": {
-   "src": "media/mv/s7/1-3.mp4",
+   "src": "media/mv/s7/1-3.mp4?v=12155364",
    "poster": "media/mv/s7/1-3_poster.jpg",
    "srt": "media/mv/s7/1-3.srt",
-   "dur": 320.8,
+   "dur": 298.24,
    "captions": [
     [
-     6.69,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.54,
+     "Lesson 1.3: Lowest common multiples."
+    ],
+    [
+     4.73,
+     "In this lesson, you will learn to find the lowest common multiple of two or more numbers."
+    ],
+    [
+     10.13,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     19.45,
      "Two buses leave the same station."
     ],
     [
-     9.08,
+     21.58,
      "Bus A leaves every 6 minutes."
     ],
     [
-     11.19,
+     23.46,
      "Bus B leaves every 8 minutes."
     ],
     [
-     13.84,
+     25.88,
      "At 9 o'clock they leave together."
     ],
     [
-     16.83,
+     28.49,
      "After how many minutes do they next leave together?"
     ],
     [
-     20.25,
+     31.47,
      "Pause the video and work it out."
     ],
     [
-     23.79,
+     34.75,
      "Let's watch."
     ],
     [
-     24.86,
+     35.7,
      "Bus A leaves after 6, 12, 18, 24 minutes."
     ],
     [
-     29.07,
+     39.53,
      "Bus B leaves after 8, 16, 24 minutes."
     ],
     [
-     32.9,
+     43.04,
      "Both lines land on 24."
     ],
     [
-     34.75,
+     44.64,
      "So the buses next leave together after 24 minutes, at 9:24."
     ],
     [
-     40.26,
+     49.5,
      "The multiples of a number are the answers in its times table."
     ],
     [
-     44.83,
+     53.5,
      "The multiples of 6 are 6, 12, 18, 24, 30, and so on."
     ],
     [
-     49.41,
+     57.55,
      "They go on for ever."
     ],
     [
-     51.72,
+     59.66,
      "The multiples of 8 are 8, 16, 24, 32, 40, and so on."
     ],
     [
-     57.4,
+     64.6,
      "A common multiple of two numbers is a multiple of both."
     ],
     [
-     61.08,
+     67.84,
      "It is in both lists."
     ],
     [
-     62.97,
+     69.56,
      "24 is in both lists."
     ],
     [
-     64.65,
+     71.01,
      "So is 48."
     ],
     [
-     65.4,
+     71.66,
      "These are common multiples of 6 and 8."
     ],
     [
-     69.14,
+     74.97,
      "The smallest one is 24."
     ],
     [
-     70.84,
+     76.42,
      "We call it the lowest common multiple, or LCM."
     ],
     [
-     74.79,
+     79.89,
      "You don't need two full lists."
     ],
     [
-     76.81,
+     81.66,
      "Just list the multiples of the bigger number, and test each one."
     ],
     [
-     81.68,
+     85.99,
      "Find the LCM of 9 and 12."
     ],
     [
-     83.81,
+     87.85,
      "The bigger number is 12."
     ],
     [
-     86.41,
+     90.19,
      "12."
     ],
     [
-     86.74,
+     90.49,
      "Does 9 divide 12?"
     ],
     [
-     88.62,
+     92.22,
      "No."
     ],
     [
-     89.5,
+     93.07,
      "24."
     ],
     [
-     89.84,
+     93.38,
      "Does 9 divide 24?"
     ],
     [
-     91.74,
+     95.1,
      "No."
     ],
     [
-     92.63,
+     95.95,
      "36."
     ],
     [
-     92.94,
+     96.22,
      "36 divided by 9 is 4."
     ],
     [
-     95.1,
+     98.08,
      "Yes!"
     ],
     [
-     95.51,
+     98.43,
      "So the LCM of 9 and 12 is 36."
     ],
     [
-     99.04,
+     101.55,
      "Your turn."
     ],
     [
-     99.81,
+     102.21,
      "Find the LCM of 8 and 12."
     ],
     [
-     101.72,
+     103.88,
      "Pause the video and try it."
     ],
     [
-     105.19,
+     107.07,
      "Multiples of 12: 12."
     ],
     [
-     107.17,
+     108.8,
      "8 does not divide 12."
     ],
     [
-     109.25,
+     110.6,
      "Next, 24."
     ],
     [
-     110.14,
+     111.38,
      "24 divided by 8 is 3."
     ],
     [
-     112.22,
+     113.19,
      "So the LCM is 24."
     ],
     [
-     114.46,
+     115.2,
      "Here is the method."
     ],
     [
-     115.78,
+     116.37,
      "Step 1: write the multiples of the bigger number, in order."
     ],
     [
-     120.45,
+     120.54,
      "Step 2: for each one, test whether the other number divides it."
     ],
     [
-     125.43,
+     124.93,
      "Step 3: the first one that works is the LCM."
     ],
     [
-     129.11,
+     128.2,
      "A useful check: the LCM is never smaller than the bigger number, and never more than the two numbers multiplied together."
     ],
     [
-     137.95,
+     135.75,
      "Find the LCM of 6 and 15."
     ],
     [
-     140.69,
+     138.27,
      "Start with the bigger number."
     ],
     [
-     143.04,
+     140.36,
      "15."
     ],
     [
-     143.28,
+     140.57,
      "15 divided by 6 is not a whole number."
     ],
     [
-     146.91,
+     143.86,
      "Next, 30."
     ],
     [
-     147.71,
+     144.57,
      "30 divided by 6 is 5."
     ],
     [
-     149.59,
+     146.25,
      "That works, so the LCM is 30."
     ],
     [
-     152.73,
+     149.12,
      "Sometimes it is even quicker."
     ],
     [
-     155.1,
+     151.16,
      "The LCM of 7 and 21: 21 is already a multiple of 7, so the LCM is 21."
     ],
     [
-     161.29,
+     156.58,
      "Find the LCM of 4, 6 and 10."
     ],
     [
-     163.45,
+     158.57,
      "Do it in two stages."
     ],
     [
-     165.54,
+     160.55,
      "First, 4 and 6."
     ],
     [
-     166.94,
+     161.78,
      "Multiples of 6: 6, then 12."
     ],
     [
-     169.45,
+     163.99,
      "4 divides 12, so their LCM is 12."
     ],
     [
-     173.07,
+     167.25,
      "Now find the LCM of 12 and 10."
     ],
     [
-     176.38,
+     170.1,
      "Multiples of 12: 12, 24, 36, 48, 60."
     ],
     [
-     180.91,
+     174.07,
      "60 divided by 10 is 6."
     ],
     [
-     183.17,
+     176.02,
      "So the LCM of 4, 6 and 10 is 60."
     ],
     [
-     187.0,
+     179.39,
      "Your turn."
     ],
     [
-     187.75,
+     180.05,
      "Find the LCM of 3, 5 and 6."
     ],
     [
-     189.79,
+     181.81,
      "Pause and work it out."
     ],
     [
-     192.84,
+     184.65,
      "Take 5 and 6 first."
     ],
     [
-     194.81,
+     186.34,
      "Multiples of 6: 6, 12, 18, 24, 30."
     ],
     [
-     198.33,
+     189.37,
      "5 divides 30."
     ],
     [
-     199.67,
+     190.52,
      "And 3 divides 30 too."
     ],
     [
-     201.85,
+     192.39,
      "So the LCM is 30."
     ],
     [
-     204.16,
+     194.45,
      "Hot dogs come in packs of 10."
     ],
     [
-     206.21,
+     196.23,
      "Buns come in packs of 8."
     ],
     [
-     207.91,
+     197.71,
      "What is the smallest number of each you can buy, to have the same number of both?"
     ],
     [
-     214.19,
+     203.23,
      "Equal numbers means a common multiple."
     ],
     [
-     217.04,
+     205.76,
      "The smallest is the LCM of 10 and 8."
     ],
     [
-     220.29,
+     208.7,
      "Multiples of 10: 10, 20, 30, 40."
     ],
     [
-     223.77,
+     211.66,
      "40 divided by 8 is 5."
     ],
     [
-     226.05,
+     213.6,
      "So the LCM is 40."
     ],
     [
-     228.45,
+     215.72,
      "Buy 40 of each."
     ],
     [
-     229.61,
+     216.73,
      "That is 4 packs of hot dogs and 5 packs of buns."
     ],
     [
-     233.87,
+     220.52,
      "Lena wants the LCM of 6 and 9."
     ],
     [
-     236.02,
+     222.39,
      "Which line goes wrong first?"
     ],
     [
-     238.57,
+     224.68,
      "Line 1 is wrong."
     ],
     [
-     239.69,
+     225.64,
      "Multiplying always gives a common multiple, but not always the lowest one."
     ],
     [
-     245.41,
+     230.61,
      "Multiples of 9: 9, then 18."
     ],
     [
-     248.02,
+     232.86,
      "18 divided by 6 is 3."
     ],
     [
-     250.05,
+     234.61,
      "So the LCM is 18, not 54."
     ],
     [
-     253.02,
+     237.25,
      "In North America, some cicadas live underground and come out only once every 13 years."
     ],
     [
-     259.4,
+     242.76,
      "Others come out every 17 years."
     ],
     [
-     262.25,
+     245.29,
      "How often do both kinds come out in the same year?"
     ],
     [
-     266.04,
+     248.58,
      "That is the LCM of 13 and 17."
     ],
     [
-     268.78,
+     251.03,
      "No smaller multiple of 17 works, so here the LCM really is 13 times 17."
     ],
     [
-     274.92,
+     256.34,
      "That is 221."
     ],
     [
-     275.96,
+     257.23,
      "They only meet once every 221 years!"
     ],
     [
-     279.63,
+     260.47,
      "One last question."
     ],
     [
-     281.0,
+     261.64,
      "Find the LCM of 9 and 15."
     ],
     [
-     282.92,
+     263.26,
      "Pause the video and answer."
     ],
     [
-     286.38,
+     266.42,
      "Multiples of 15: 15, no."
     ],
     [
-     288.84,
+     268.57,
      "30, no."
     ],
     [
-     289.55,
+     269.2,
      "45."
     ],
     [
-     289.86,
+     269.47,
      "45 divided by 9 is 5."
     ],
     [
-     292.01,
+     271.36,
      "So the LCM is 45."
     ],
     [
-     294.3,
+     273.43,
      "To remember: a common multiple is in both times tables."
     ],
     [
-     298.01,
+     276.66,
      "The LCM is the smallest one."
     ],
     [
-     300.45,
+     278.86,
      "List the multiples of the bigger number and test each one."
     ],
     [
-     305.03,
+     282.87,
      "The LCM is at least the bigger number, and at most the product."
     ],
     [
-     309.75,
+     287.07,
      "Problems about things happening together again, or equal packs, use the LCM."
     ],
     [
-     315.57,
+     292.25,
      "Great work! Now practise lesson 1.3 on Camday."
     ]
    ],
    "times": {
-    "1.3-k1": 22.74,
-    "1.3-k2": 104.14,
-    "1.3-k3": 191.79,
-    "1.3-k4": 285.33
+    "1.3-k1": 33.7,
+    "1.3-k2": 106.02,
+    "1.3-k3": 183.6,
+    "1.3-k4": 265.37
    },
-   "up": true
+   "chapters": [
+    [
+     19.2,
+     "Two buses"
+    ],
+    [
+     34.5,
+     "When do they meet?"
+    ],
+    [
+     49.25,
+     "Multiples"
+    ],
+    [
+     64.35,
+     "Common multiples and the LCM"
+    ],
+    [
+     79.64,
+     "A quicker method"
+    ],
+    [
+     106.82,
+     "Check: LCM of 8 and 12"
+    ],
+    [
+     114.95,
+     "How do I find the LCM?"
+    ],
+    [
+     135.5,
+     "Two numbers"
+    ],
+    [
+     156.33,
+     "Three numbers"
+    ],
+    [
+     184.41,
+     "Check: LCM of 3, 5 and 6"
+    ],
+    [
+     194.2,
+     "Equal packs"
+    ],
+    [
+     220.27,
+     "Spot the mistake"
+    ],
+    [
+     237.0,
+     "Cicadas and the LCM"
+    ],
+    [
+     260.22,
+     "Quick check"
+    ],
+    [
+     273.19,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "1.3-k1": 19.2,
+    "1.3-k2": 79.64,
+    "1.3-k3": 156.33,
+    "1.3-k4": 237.0
+   },
+   "up": true,
+   "burned": true
   },
   "1.4": {
-   "src": "media/mv/s7/1-4.mp4",
+   "src": "media/mv/s7/1-4.mp4?v=11484786",
    "poster": "media/mv/s7/1-4_poster.jpg",
    "srt": "media/mv/s7/1-4.srt",
-   "dur": 323.92,
+   "dur": 300.56,
    "captions": [
     [
-     6.54,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.53,
+     "Lesson 1.4: Highest common factors."
+    ],
+    [
+     4.64,
+     "In this lesson, you will learn to find the highest common factor of two or more numbers."
+    ],
+    [
+     9.95,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     19.22,
      "Leo is making party bags."
     ],
     [
-     8.56,
+     21.0,
      "He has 24 sweets and 36 stickers."
     ],
     [
-     11.77,
+     23.89,
      "Every bag must be exactly the same, and nothing can be left over."
     ],
     [
-     16.64,
+     28.22,
      "What is the greatest number of bags he can make?"
     ],
     [
-     19.88,
+     31.0,
      "Pause the video and work it out."
     ],
     [
-     23.43,
+     34.25,
      "The number of bags must divide 24 exactly, and it must divide 36 exactly."
     ],
     [
-     29.7,
+     39.72,
      "12 works."
     ],
     [
-     30.63,
+     40.56,
      "24 divided by 12 is 2, and 36 divided by 12 is 3."
     ],
     [
-     36.28,
+     45.65,
      "So Leo can make 12 bags, each with 2 sweets and 3 stickers."
     ],
     [
-     40.81,
+     49.52,
      "No bigger number divides both."
     ],
     [
-     43.66,
+     52.04,
      "A factor of a number divides it exactly."
     ],
     [
-     46.32,
+     54.41,
      "Factors come in pairs."
     ],
     [
-     48.34,
+     56.26,
      "24 is 1 times 24, 2 times 12, 3 times 8, and 4 times 6."
     ],
     [
-     54.61,
+     61.85,
      "So the factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24."
     ],
     [
-     60.7,
+     67.17,
      "A common factor divides both numbers."
     ],
     [
-     63.71,
+     69.74,
      "Compare the factors of 24 and 36."
     ],
     [
-     66.95,
+     72.59,
      "The common factors are 1, 2, 3, 4, 6 and 12."
     ],
     [
-     71.53,
+     76.74,
      "The biggest one is 12."
     ],
     [
-     73.13,
+     78.13,
      "We call it the highest common factor, or HCF."
     ],
     [
-     76.94,
+     81.52,
      "Here is a quicker way."
     ],
     [
-     78.44,
+     82.83,
      "Take the smaller number, and test its factors from the biggest down."
     ],
     [
-     83.64,
+     87.44,
      "Find the HCF of 18 and 45."
     ],
     [
-     85.85,
+     89.35,
      "The smaller number is 18."
     ],
     [
-     87.97,
+     91.18,
      "Its factors from the top are 18, 9, 6, and so on."
     ],
     [
-     92.68,
+     95.34,
      "Does 18 divide 45?"
     ],
     [
-     94.38,
+     96.81,
      "No."
     ],
     [
-     94.67,
+     97.06,
      "Does 9 divide 45?"
     ],
     [
-     96.28,
+     98.45,
      "Yes, 45 divided by 9 is 5."
     ],
     [
-     98.75,
+     100.58,
      "So the HCF is 9."
     ],
     [
-     100.81,
+     102.44,
      "Your turn."
     ],
     [
-     101.59,
+     103.14,
      "Find the HCF of 12 and 18."
     ],
     [
-     103.61,
+     104.97,
      "Pause the video and try it."
     ],
     [
-     107.11,
+     108.26,
      "The smaller number is 12."
     ],
     [
-     109.37,
+     110.21,
      "Does 12 divide 18?"
     ],
     [
-     111.0,
+     111.61,
      "No."
     ],
     [
-     111.27,
+     111.85,
      "Next factor, 6."
     ],
     [
-     112.63,
+     113.02,
      "18 divided by 6 is 3."
     ],
     [
-     114.53,
+     114.66,
      "So the HCF is 6."
     ],
     [
-     116.53,
+     116.45,
      "Here is the method."
     ],
     [
-     117.86,
+     117.65,
      "Step 1: list the factors of the smaller number."
     ],
     [
-     121.7,
+     121.15,
      "Step 2: start with the biggest, and test whether it divides the other number."
     ],
     [
-     127.64,
+     126.43,
      "Step 3: the first one that works is the HCF."
     ],
     [
-     131.3,
+     129.75,
      "Remember, the HCF is never bigger than the smaller number."
     ],
     [
-     135.4,
+     133.33,
      "And if only 1 works, the HCF is 1."
     ],
     [
-     138.35,
+     135.98,
      "Find the HCF of 28 and 42."
     ],
     [
-     141.44,
+     138.77,
      "Use factor pairs for 28: 1 times 28, 2 times 14, 4 times 7."
     ],
     [
-     147.73,
+     144.23,
      "Test from the biggest."
     ],
     [
-     149.8,
+     146.04,
      "28 does not divide 42."
     ],
     [
-     151.86,
+     147.86,
      "14 does: 42 divided by 14 is 3."
     ],
     [
-     154.77,
+     150.41,
      "The HCF is 14."
     ],
     [
-     156.63,
+     152.12,
      "Sometimes the only common factor is 1."
     ],
     [
-     159.91,
+     154.94,
      "For 8 and 15, none of 8, 4 or 2 divides 15."
     ],
     [
-     163.61,
+     158.12,
      "So the HCF is 1."
     ],
     [
-     165.54,
+     159.86,
      "Find the HCF of 30, 45 and 60."
     ],
     [
-     168.18,
+     162.19,
      "Work in two stages."
     ],
     [
-     170.41,
+     164.21,
      "First, 30 and 45."
     ],
     [
-     172.14,
+     165.71,
      "30 does not divide 45, but 15 does."
     ],
     [
-     175.71,
+     168.8,
      "Their HCF is 15."
     ],
     [
-     177.89,
+     170.76,
      "Now 15 and 60."
     ],
     [
-     179.37,
+     172.03,
      "60 divided by 15 is 4, so 15 divides 60 as well."
     ],
     [
-     185.0,
+     176.96,
      "The HCF of 30, 45 and 60 is 15."
     ],
     [
-     189.04,
+     180.57,
      "Your turn."
     ],
     [
-     189.9,
+     181.32,
      "Find the HCF of 20, 30 and 50."
     ],
     [
-     192.47,
+     183.57,
      "Pause and work it out."
     ],
     [
-     195.75,
+     186.63,
      "For 20 and 30: 20 does not divide 30, but 10 does."
     ],
     [
-     200.76,
+     190.99,
      "Then 50 divided by 10 is 5."
     ],
     [
-     203.46,
+     193.34,
      "So the HCF is 10."
     ],
     [
-     205.71,
+     195.37,
      "A floor is 120 centimetres by 84 centimetres."
     ],
     [
-     209.15,
+     198.39,
      "We want equal square tiles, as large as possible, with no cutting."
     ],
     [
-     214.75,
+     203.37,
      "The side of a tile must divide both 120 and 84."
     ],
     [
-     218.43,
+     206.58,
      "As large as possible means the HCF."
     ],
     [
-     221.71,
+     209.53,
      "Test the factors of 84 from the top: 84, 42, 28, 21, 14."
     ],
     [
-     227.61,
+     214.59,
      "None of them divides 120."
     ],
     [
-     230.24,
+     216.85,
      "But 12 does: 120 divided by 12 is 10."
     ],
     [
-     234.69,
+     220.74,
      "So each tile is 12 centimetres wide."
     ],
     [
-     237.51,
+     223.2,
      "The floor takes 10 tiles one way and 7 the other."
     ],
     [
-     241.91,
+     227.11,
      "Omar wants the HCF of 12 and 30."
     ],
     [
-     244.5,
+     229.37,
      "Which line goes wrong first?"
     ],
     [
-     247.31,
+     231.9,
      "Line 2 is wrong."
     ],
     [
-     248.63,
+     233.04,
      "Omar missed 6."
     ],
     [
-     249.78,
+     234.04,
      "30 divided by 6 is 5, so 6 is a common factor too."
     ],
     [
-     254.43,
+     238.14,
      "The common factors are 1, 2, 3 and 6."
     ],
     [
-     257.4,
+     240.8,
      "So the HCF is 6."
     ],
     [
-     259.23,
+     242.5,
      "This video is in Full HD."
     ],
     [
-     261.38,
+     244.35,
      "That means the picture is 1920 pixels wide and 1080 pixels high."
     ],
     [
-     267.44,
+     249.61,
      "The HCF of 1920 and 1080 is 120."
     ],
     [
-     270.77,
+     252.47,
      "Divide both numbers by it."
     ],
     [
-     274.02,
+     255.34,
      "You get 16 and 9."
     ],
     [
-     275.3,
+     256.46,
      "That is why people call this screen shape sixteen by nine."
     ],
     [
-     280.24,
+     260.81,
      "One last question."
     ],
     [
-     281.67,
+     261.97,
      "Find the HCF of 27 and 63."
     ],
     [
-     283.73,
+     263.66,
      "Pause the video and answer."
     ],
     [
-     287.27,
+     266.81,
      "The factors of 27 from the top are 27, then 9."
     ],
     [
-     291.41,
+     270.4,
      "27 does not divide 63."
     ],
     [
-     293.39,
+     272.12,
      "9 does: 63 divided by 9 is 7."
     ],
     [
-     296.0,
+     274.39,
      "So the HCF is 9."
     ],
     [
-     297.98,
+     276.19,
      "To remember: a common factor divides both numbers."
     ],
     [
-     301.44,
+     279.21,
      "The HCF is the biggest one."
     ],
     [
-     303.86,
+     281.4,
      "Test the factors of the smaller number, from the top down."
     ],
     [
-     308.38,
+     285.37,
      "The HCF is at most the smaller number, and at least 1."
     ],
     [
-     312.64,
+     289.17,
      "Problems about the largest equal groups, or the biggest equal tiles, use the HCF."
     ],
     [
-     318.75,
+     294.55,
      "Great work! Now practise lesson 1.4 on Camday."
     ]
    ],
    "times": {
-    "1.4-k1": 22.38,
-    "1.4-k2": 106.06,
-    "1.4-k3": 194.7,
-    "1.4-k4": 286.22
+    "1.4-k1": 33.2,
+    "1.4-k2": 107.21,
+    "1.4-k3": 185.58,
+    "1.4-k4": 265.76
    },
-   "up": true
+   "chapters": [
+    [
+     18.97,
+     "Party bags"
+    ],
+    [
+     34.0,
+     "How many bags?"
+    ],
+    [
+     51.79,
+     "Factors"
+    ],
+    [
+     66.92,
+     "Common factors and the HCF"
+    ],
+    [
+     81.27,
+     "A quicker method"
+    ],
+    [
+     108.01,
+     "Check: HCF of 12 and 18"
+    ],
+    [
+     116.2,
+     "How do I find the HCF?"
+    ],
+    [
+     135.73,
+     "Two numbers"
+    ],
+    [
+     159.6,
+     "Three numbers"
+    ],
+    [
+     186.38,
+     "Check: HCF of 20, 30 and 50"
+    ],
+    [
+     195.12,
+     "The biggest square tile"
+    ],
+    [
+     226.86,
+     "Spot the mistake"
+    ],
+    [
+     242.25,
+     "Why screens are 16 : 9"
+    ],
+    [
+     260.56,
+     "Quick check"
+    ],
+    [
+     275.94,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "1.4-k1": 18.97,
+    "1.4-k2": 81.27,
+    "1.4-k3": 159.6,
+    "1.4-k4": 242.25
+   },
+   "up": true,
+   "burned": true
   },
   "1.6": {
-   "src": "media/mv/s7/1-6.mp4",
+   "src": "media/mv/s7/1-6.mp4?v=11028767",
    "poster": "media/mv/s7/1-6_poster.jpg",
    "srt": "media/mv/s7/1-6.srt",
-   "dur": 307.52,
+   "dur": 290.92,
    "captions": [
     [
-     6.88,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.74,
+     "Stage 7 Maths."
+    ],
+    [
+     2.62,
+     "Lesson 1.6: Square roots and cube roots."
+    ],
+    [
+     5.15,
+     "In this lesson, you will learn squares to 20 times 20 and cubes to 5 times 5 times 5, and find the matching square and cube roots."
+    ],
+    [
+     13.38,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     23.03,
      "A garden is a perfect square."
     ],
     [
-     9.16,
+     25.03,
      "Its area is 169 square metres."
     ],
     [
-     12.07,
+     27.66,
      "How long is each side?"
     ],
     [
-     14.48,
+     29.88,
      "Pause the video and work it out."
     ],
     [
-     18.09,
+     33.26,
      "The area of a square is the side times the side."
     ],
     [
-     21.55,
+     36.28,
      "So we need a number that, multiplied by itself, makes 169."
     ],
     [
-     26.28,
+     40.48,
      "12 times 12 is 144."
     ],
     [
-     28.45,
+     42.38,
      "Too small."
     ],
     [
-     29.6,
+     43.38,
      "13 times 13 is 169."
     ],
     [
-     31.77,
+     45.28,
      "That's it!"
     ],
     [
-     33.46,
+     46.83,
      "Each side of the garden is 13 metres."
     ],
     [
-     36.77,
+     49.89,
      "A square number is a number times itself."
     ],
     [
-     40.18,
+     52.86,
      "7 times 7 is 49."
     ],
     [
-     41.5,
+     54.02,
      "We write 7 squared equals 49."
     ],
     [
-     44.46,
+     56.67,
      "The small 2 is called an index."
     ],
     [
-     47.06,
+     59.24,
      "A cube number is a number used three times in a multiplication."
     ],
     [
-     52.12,
+     63.66,
      "4 times 4 times 4 is 64."
     ],
     [
-     54.06,
+     65.34,
      "We write 4 cubed equals 64."
     ],
     [
-     56.78,
+     67.79,
      "Careful: 7 squared is not 7 times 2."
     ],
     [
-     60.2,
+     70.9,
      "The square root undoes squaring."
     ],
     [
-     63.14,
+     73.37,
      "13 squared is 169, so the square root of 169 is 13."
     ],
     [
-     68.36,
+     77.87,
      "It helps to know the square numbers up to 20 times 20."
     ],
     [
-     72.86,
+     81.8,
      "Here are the ones from 11 to 20."
     ],
     [
-     76.07,
+     84.69,
      "So the square root of 225 is 15, and the square root of 400 is 20."
     ],
     [
-     82.69,
+     90.65,
      "Your turn."
     ],
     [
-     83.46,
+     91.33,
      "Find the square root of 144."
     ],
     [
-     85.63,
+     93.21,
      "Pause the video and try it."
     ],
     [
-     89.12,
+     96.43,
      "12 times 12 is 144."
     ],
     [
-     91.23,
+     98.31,
      "So the square root of 144 is 12."
     ],
     [
-     95.34,
+     102.02,
      "The cube root undoes cubing."
     ],
     [
-     97.62,
+     103.99,
      "4 cubed is 64, so the cube root of 64 is 4."
     ],
     [
-     101.68,
+     107.57,
      "Learn the first five cube numbers: 1, 8, 27, 64 and 125."
     ],
     [
-     107.62,
+     112.69,
      "A cube-shaped box that holds 64 small cubes has 4 small cubes along each edge."
     ],
     [
-     113.97,
+     118.35,
      "What about the square root of 50?"
     ],
     [
-     116.36,
+     120.41,
      "50 is not a square number, so the answer is not a whole number."
     ],
     [
-     121.49,
+     124.88,
      "Find the square numbers on either side."
     ],
     [
-     124.72,
+     127.68,
      "49 is 7 squared, and 64 is 8 squared."
     ],
     [
-     128.33,
+     130.88,
      "50 is between 49 and 64."
     ],
     [
-     130.61,
+     132.87,
      "So the square root of 50 is between 7 and 8."
     ],
     [
-     135.34,
+     137.06,
      "And because 50 is very close to 49, the square root of 50 is only a little more than 7."
     ],
     [
-     142.95,
+     143.75,
      "Here is the method."
     ],
     [
-     144.25,
+     144.88,
      "Step 1: for a square root, ask which number times itself gives the number."
     ],
     [
-     149.32,
+     149.28,
      "For a cube root, ask which number cubed gives it."
     ],
     [
-     153.23,
+     152.74,
      "Step 2: if it is not a square number, find the square numbers just below and just above."
     ],
     [
-     159.84,
+     158.56,
      "Step 3: the root is between their roots."
     ],
     [
-     162.66,
+     160.98,
      "Decide which one it is closer to."
     ],
     [
-     165.53,
+     163.53,
      "Work out the square root of 81, plus the cube root of 8."
     ],
     [
-     170.27,
+     167.79,
      "9 times 9 is 81, so the square root of 81 is 9."
     ],
     [
-     175.04,
+     172.11,
      "2 times 2 times 2 is 8, so the cube root of 8 is 2."
     ],
     [
-     179.77,
+     176.4,
      "9 plus 2 is 11."
     ],
     [
-     182.25,
+     178.75,
      "Your turn."
     ],
     [
-     183.0,
+     179.4,
      "Work out the square root of 49, minus the cube root of 27."
     ],
     [
-     187.37,
+     183.19,
      "Pause and work it out."
     ],
     [
-     190.43,
+     186.03,
      "The square root of 49 is 7."
     ],
     [
-     192.89,
+     188.15,
      "The cube root of 27 is 3."
     ],
     [
-     195.17,
+     190.11,
      "7 minus 3 is 4."
     ],
     [
-     197.09,
+     191.84,
      "Between which two whole numbers is the square root of 90?"
     ],
     [
-     201.24,
+     195.38,
      "And which is it closer to?"
     ],
     [
-     203.68,
+     197.55,
      "81 is 9 squared, and 100 is 10 squared."
     ],
     [
-     207.27,
+     200.69,
      "90 is between them, so the square root of 90 is between 9 and 10."
     ],
     [
-     213.81,
+     206.48,
      "From 81 up to 90 is 9."
     ],
     [
-     216.14,
+     208.5,
      "From 90 up to 100 is 10."
     ],
     [
-     218.69,
+     210.7,
      "So 90 is slightly closer to 81."
     ],
     [
-     222.53,
+     214.1,
      "The square root of 90 is between 9 and 10, a little closer to 9."
     ],
     [
-     228.35,
+     219.2,
      "Zara is finding the square root of 64."
     ],
     [
-     231.22,
+     221.63,
      "Which line goes wrong first?"
     ],
     [
-     233.89,
+     223.98,
      "Line 1 is wrong."
     ],
     [
-     235.05,
+     224.97,
      "A square root is not a half."
     ],
     [
-     237.08,
+     226.72,
      "It is the number that multiplies by itself to make 64."
     ],
     [
-     241.55,
+     230.63,
      "8 times 8 is 64."
     ],
     [
-     243.04,
+     231.95,
      "So the square root of 64 is 8."
     ],
     [
-     246.39,
+     234.98,
      "A chessboard is a square with 64 small squares on it."
     ],
     [
-     250.79,
+     238.93,
      "How many squares are along each side?"
     ],
     [
-     253.62,
+     241.39,
      "The square root of 64 is 8."
     ],
     [
-     255.68,
+     243.19,
      "So the board is 8 squares by 8 squares."
     ],
     [
-     259.21,
+     246.33,
      "And 64 is special."
     ],
     [
-     260.52,
+     247.48,
      "It is a square number and a cube number at the same time: 8 squared and 4 cubed."
     ],
     [
-     266.87,
+     253.14,
      "One last question."
     ],
     [
-     268.17,
+     254.3,
      "Work out the cube root of 64, plus 2 squared."
     ],
     [
-     271.41,
+     257.21,
      "Pause the video and answer."
     ],
     [
-     274.75,
+     260.36,
      "The cube root of 64 is 4."
     ],
     [
-     277.06,
+     262.35,
      "2 squared is 4."
     ],
     [
-     278.45,
+     263.54,
      "4 plus 4 is 8."
     ],
     [
-     280.3,
+     265.2,
      "To remember: a number squared is the number times itself."
     ],
     [
-     284.23,
+     268.66,
      "A number cubed uses the number three times."
     ],
     [
-     287.75,
+     271.81,
      "A square root undoes squaring."
     ],
     [
-     289.82,
+     273.62,
      "A cube root undoes cubing."
     ],
     [
-     292.16,
+     275.74,
      "Learn the squares up to 20 squared and the cubes up to 5 cubed."
     ],
     [
-     297.37,
+     280.5,
      "To estimate a square root, use the square numbers on either side."
     ],
     [
-     302.33,
+     284.84,
      "Great work! Now practise lesson 1.6 on Camday."
     ]
    ],
    "times": {
-    "1.6-k1": 17.04,
-    "1.6-k2": 88.07,
-    "1.6-k3": 189.38,
-    "1.6-k4": 273.7
+    "1.6-k1": 32.21,
+    "1.6-k2": 95.38,
+    "1.6-k3": 184.98,
+    "1.6-k4": 259.31
    },
-   "up": true
+   "chapters": [
+    [
+     22.78,
+     "A square garden"
+    ],
+    [
+     33.01,
+     "Which number times itself?"
+    ],
+    [
+     49.64,
+     "Squares and cubes"
+    ],
+    [
+     70.65,
+     "Square roots"
+    ],
+    [
+     96.18,
+     "Check: √144"
+    ],
+    [
+     101.78,
+     "Cube roots"
+    ],
+    [
+     118.1,
+     "Estimating a square root"
+    ],
+    [
+     143.5,
+     "How do I find or estimate a root?"
+    ],
+    [
+     163.28,
+     "Roots in a calculation"
+    ],
+    [
+     185.78,
+     "Check: √49 − ∛27"
+    ],
+    [
+     191.59,
+     "Estimating"
+    ],
+    [
+     218.95,
+     "Spot the mistake"
+    ],
+    [
+     234.73,
+     "The chessboard"
+    ],
+    [
+     252.89,
+     "Quick check"
+    ],
+    [
+     264.95,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "1.6-k1": 22.78,
+    "1.6-k2": 70.65,
+    "1.6-k3": 163.28,
+    "1.6-k4": 234.73
+   },
+   "up": true,
+   "burned": true
   },
   "1.5": {
-   "src": "media/mv/s7/1-5.mp4",
+   "src": "media/mv/s7/1-5.mp4?v=12182425",
    "poster": "media/mv/s7/1-5_poster.jpg",
    "srt": "media/mv/s7/1-5.srt",
-   "dur": 340.6,
+   "dur": 316.56,
    "captions": [
     [
-     6.64,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.78,
+     "Stage 7 Maths."
+    ],
+    [
+     2.7,
+     "Lesson 1.5: Tests for divisibility."
+    ],
+    [
+     4.99,
+     "In this lesson, you will learn to use tests for divisibility by 2, 3, 4, 5, 6, 8, 9, 10 and 25."
+    ],
+    [
+     11.22,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.17,
      "Here is something to think about."
     ],
     [
-     9.07,
+     23.36,
      "12 can be divided exactly by 3."
     ],
     [
-     11.36,
+     25.41,
      "It can also be divided exactly by 6."
     ],
     [
-     14.56,
+     28.35,
      "So here is the question."
     ],
     [
-     16.28,
+     29.84,
      "If a number is divisible by 3, is it always divisible by 6 as well?"
     ],
     [
-     21.63,
+     34.56,
      "Pause the video and decide."
     ],
     [
-     25.03,
+     37.77,
      "The answer is no."
     ],
     [
-     26.39,
+     38.93,
      "Look at 9."
     ],
     [
-     27.19,
+     39.61,
      "9 divided by 3 is 3, but 9 divided by 6 leaves a remainder."
     ],
     [
-     32.48,
+     44.19,
      "To be divisible by 6, a number must be divisible by 3, and also be even."
     ],
     [
-     37.5,
+     48.55,
      "Today you will learn quick tests like this one."
     ],
     [
-     41.32,
+     51.94,
      "A number is divisible by another if it divides with no remainder."
     ],
     [
-     46.35,
+     55.96,
      "30 is divisible by 5, because 30 divided by 5 is exactly 6."
     ],
     [
-     52.0,
+     61.13,
      "But 30 is not divisible by 4."
     ],
     [
-     54.65,
+     63.4,
      "30 divided by 4 is 7, remainder 2."
     ],
     [
-     58.3,
+     66.62,
      "Some tests only look at the end of the number."
     ],
     [
-     61.44,
+     69.38,
      "For 2, the last digit must be even."
     ],
     [
-     64.38,
+     72.04,
      "For 5, the last digit is 0 or 5."
     ],
     [
-     67.08,
+     74.38,
      "For 10, the last digit is 0."
     ],
     [
-     69.98,
+     76.99,
      "For 4, look at the last two digits."
     ],
     [
-     73.22,
+     79.82,
      "4,716 ends in 16, and 16 is a multiple of 4."
     ],
     [
-     77.3,
+     83.37,
      "So 4,716 is divisible by 4."
     ],
     [
-     80.35,
+     86.1,
      "For 8, use the last three digits."
     ],
     [
-     83.59,
+     88.99,
      "5,120 ends in 120, and 120 divided by 8 is 15."
     ],
     [
-     88.66,
+     93.57,
      "And for 25, the number must end in 0 0, 25, 50 or 75."
     ],
     [
-     94.49,
+     98.73,
      "Your turn."
     ],
     [
-     95.21,
+     99.34,
      "Which of these numbers is divisible by 4?"
     ],
     [
-     98.15,
+     101.85,
      "Pause the video and choose."
     ],
     [
-     101.48,
+     104.9,
      "The answer is 1,316."
     ],
     [
-     103.19,
+     106.38,
      "Its last two digits are 16, and 16 divided by 4 is 4."
     ],
     [
-     107.72,
+     110.32,
      "Only the last two digits matter."
     ],
     [
-     111.01,
+     113.24,
      "For 3 and 9, add up the digits."
     ],
     [
-     114.06,
+     115.88,
      "Take 4,716."
     ],
     [
-     115.14,
+     116.82,
      "4 plus 7 plus 1 plus 6 is 18."
     ],
     [
-     118.55,
+     119.84,
      "If the digit sum is a multiple of 3, the number is divisible by 3."
     ],
     [
-     123.56,
+     124.2,
      "18 is a multiple of 3."
     ],
     [
-     125.24,
+     125.65,
      "Yes."
     ],
     [
-     126.09,
+     126.46,
      "If the digit sum is a multiple of 9, the number is divisible by 9."
     ],
     [
-     130.99,
+     130.83,
      "18 is a multiple of 9."
     ],
     [
-     132.63,
+     132.29,
      "Yes again."
     ],
     [
-     133.92,
+     133.5,
      "For 6, the number must pass two tests: divisible by 2 and by 3."
     ],
     [
-     139.02,
+     137.87,
      "4,716 is even, and its digit sum is 18."
     ],
     [
-     142.18,
+     140.58,
      "So yes."
     ],
     [
-     143.3,
+     141.62,
      "So 4,716 runners could make equal teams of 3, 4, 6 or 9, but not teams of 5 or 10."
     ],
     [
-     151.21,
+     148.57,
      "Here is the method."
     ],
     [
-     152.71,
+     149.89,
      "For 2, 5 and 10, look at the last digit."
     ],
     [
-     156.41,
+     153.22,
      "For 4 and 25, look at the last two digits."
     ],
     [
-     159.67,
+     156.04,
      "For 8, the last three."
     ],
     [
-     161.93,
+     158.07,
      "For 3 and 9, add the digits."
     ],
     [
-     164.59,
+     160.55,
      "For 6, test for 2 and for 3."
     ],
     [
-     167.47,
+     163.16,
      "Test 7,560."
     ],
     [
-     168.46,
+     164.01,
      "The last digit is 0, so it is divisible by 2, by 5 and by 10."
     ],
     [
-     174.48,
+     169.28,
      "The last two digits are 60."
     ],
     [
-     177.15,
+     171.61,
      "60 divided by 4 is 15, so 4 works."
     ],
     [
-     180.51,
+     174.54,
      "But 60 is not 0 0, 25, 50 or 75, so 25 does not."
     ],
     [
-     185.81,
+     179.24,
      "The last three digits are 560."
     ],
     [
-     188.73,
+     181.69,
      "560 divided by 8 is 70, so 8 works."
     ],
     [
-     192.68,
+     185.09,
      "The digit sum is 7 plus 5 plus 6 plus 0, which is 18."
     ],
     [
-     197.05,
+     188.9,
      "So 3 and 9 both work, and so does 6."
     ],
     [
-     200.57,
+     192.03,
      "7,560 is divisible by every number on our list except 25."
     ],
     [
-     206.25,
+     197.04,
      "The number 5, 2, something, is divisible by 3."
     ],
     [
-     209.54,
+     199.99,
      "What could the missing digit be?"
     ],
     [
-     212.38,
+     202.59,
      "The digit sum is 5 plus 2 plus the missing digit."
     ],
     [
-     216.0,
+     205.64,
      "That is 7 plus the missing digit."
     ],
     [
-     218.99,
+     208.24,
      "It must be a multiple of 3."
     ],
     [
-     221.26,
+     210.15,
      "So it could be 9, 12 or 15."
     ],
     [
-     224.08,
+     212.6,
      "That gives 2, 5 or 8 for the missing digit."
     ],
     [
-     228.0,
+     216.04,
      "Your turn."
     ],
     [
-     228.74,
+     216.68,
      "The number 7, 3, something, is divisible by 5 and by 2."
     ],
     [
-     232.83,
+     220.23,
      "What is the missing digit?"
     ],
     [
-     234.76,
+     221.91,
      "Pause and work it out."
     ],
     [
-     237.79,
+     224.73,
      "Divisible by 5 means it ends in 0 or 5."
     ],
     [
-     240.88,
+     227.41,
      "Divisible by 2 means it ends in an even digit."
     ],
     [
-     244.52,
+     230.58,
      "Only 0 does both."
     ],
     [
-     245.87,
+     231.75,
      "The number is 730."
     ],
     [
-     247.84,
+     233.53,
      "Is 3,418 divisible by 4?"
     ],
     [
-     249.83,
+     235.25,
      "Here is Kai's working."
     ],
     [
-     251.65,
+     236.82,
      "Which line goes wrong first?"
     ],
     [
-     254.52,
+     239.37,
      "Line 2 is wrong."
     ],
     [
-     255.68,
+     240.38,
      "Being even only tells you about 2."
     ],
     [
-     258.13,
+     242.54,
      "For 4, you must test the last two digits."
     ],
     [
-     261.64,
+     245.69,
      "The last two digits are 18."
     ],
     [
-     264.1,
+     247.83,
      "18 divided by 4 is 4, remainder 2."
     ],
     [
-     267.2,
+     250.52,
      "So 3,418 is not divisible by 4."
     ],
     [
-     270.58,
+     253.53,
      "You already use a divisibility test in real life."
     ],
     [
-     274.08,
+     256.57,
      "A leap year has an extra day, the 29th of February."
     ],
     [
-     278.28,
+     260.29,
      "Leap years are the years that are divisible by 4."
     ],
     [
-     282.27,
+     263.75,
      "Is 2028 a leap year?"
     ],
     [
-     283.9,
+     265.16,
      "Look at the last two digits."
     ],
     [
-     286.18,
+     267.13,
      "28 divided by 4 is 7."
     ],
     [
-     287.89,
+     268.61,
      "Yes!"
     ],
     [
-     288.77,
+     269.45,
      "What about 2030?"
     ],
     [
-     290.11,
+     270.62,
      "30 divided by 4 leaves a remainder, so 2030 is not a leap year."
     ],
     [
-     295.37,
+     275.23,
      "Years that end in two zeros follow a special rule."
     ],
     [
-     300.1,
+     279.44,
      "One last question."
     ],
     [
-     301.6,
+     280.79,
      "Is 2,475 divisible by 25?"
     ],
     [
-     303.67,
+     282.66,
      "Pause the video and answer."
     ],
     [
-     307.31,
+     286.07,
      "Look at the last two digits."
     ],
     [
-     309.72,
+     288.14,
      "2,475 ends in 75, so yes, it is divisible by 25."
     ],
     [
-     314.39,
+     292.22,
      "To remember: for 2, 5 and 10, use the last digit."
     ],
     [
-     318.33,
+     295.6,
      "For 4 and 25, the last two digits."
     ],
     [
-     321.06,
+     297.95,
      "For 8, the last three."
     ],
     [
-     323.38,
+     300.02,
      "For 3 and 9, use the digit sum."
     ],
     [
-     326.39,
+     302.67,
      "For 6, the number must be divisible by 2 and by 3."
     ],
     [
-     330.81,
+     306.54,
      "Use these tests to find factors and missing digits quickly."
     ],
     [
-     335.44,
+     310.57,
      "Great work! Now practise lesson 1.5 on Camday."
     ]
    ],
    "times": {
-    "1.5-k1": 23.98,
-    "1.5-k2": 100.43,
-    "1.5-k3": 236.74,
-    "1.5-k4": 306.26
+    "1.5-k1": 36.72,
+    "1.5-k2": 103.85,
+    "1.5-k3": 223.68,
+    "1.5-k4": 285.02
    },
-   "up": true
+   "chapters": [
+    [
+     20.92,
+     "Divisible by 3, divisible by 6?"
+    ],
+    [
+     37.52,
+     "One example is enough"
+    ],
+    [
+     51.69,
+     "Divisible"
+    ],
+    [
+     66.37,
+     "Tests using the last digits"
+    ],
+    [
+     104.65,
+     "Check: the last two digits"
+    ],
+    [
+     112.99,
+     "Tests using the digit sum"
+    ],
+    [
+     148.32,
+     "How do I test divisibility?"
+    ],
+    [
+     162.91,
+     "Test one number for everything"
+    ],
+    [
+     196.79,
+     "A missing digit"
+    ],
+    [
+     224.48,
+     "Check: 73☐"
+    ],
+    [
+     233.28,
+     "Spot the mistake"
+    ],
+    [
+     253.28,
+     "Leap years"
+    ],
+    [
+     279.19,
+     "Quick check"
+    ],
+    [
+     291.97,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "1.5-k1": 20.92,
+    "1.5-k2": 66.37,
+    "1.5-k3": 196.79,
+    "1.5-k4": 253.28
+   },
+   "up": true,
+   "burned": true
   },
   "2.3": {
    "src": "media/mv/s7/2-3.mp4",
@@ -3740,467 +4262,556 @@
    "up": true
   },
   "2.5": {
-   "src": "media/mv/s7/2-5.mp4",
+   "src": "media/mv/s7/2-5.mp4?v=10254283",
    "poster": "media/mv/s7/2-5_poster.jpg",
    "srt": "media/mv/s7/2-5.srt",
-   "dur": 284.36,
+   "dur": 267.08,
    "captions": [
     [
-     7.55,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 2.5: Constructing and solving equations."
+    ],
+    [
+     5.4,
+     "In this lesson, you will learn to construct and solve simple linear equations (one or two steps)."
+    ],
+    [
+     11.3,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     20.63,
      "Look at this balance."
     ],
     [
-     9.03,
+     21.93,
      "The left pan holds 2 bags of marbles and 5 loose marbles."
     ],
     [
-     13.06,
+     25.48,
      "Each bag holds the same number, x."
     ],
     [
-     16.01,
+     28.14,
      "The right pan holds 13 marbles."
     ],
     [
-     18.37,
+     30.25,
      "The two pans balance."
     ],
     [
-     20.51,
+     32.23,
      "How many marbles are in each bag?"
     ],
     [
-     22.74,
+     34.14,
      "Pause the video and work it out."
     ],
     [
-     26.3,
+     37.4,
      "Take 5 marbles off both pans."
     ],
     [
-     28.51,
+     39.35,
      "It still balances."
     ],
     [
-     29.88,
+     40.55,
      "Now 2 bags balance 8 marbles."
     ],
     [
-     32.64,
+     43.05,
      "Share both sides into 2 equal parts."
     ],
     [
-     35.38,
+     45.4,
      "One bag balances 4 marbles."
     ],
     [
-     37.43,
+     47.16,
      "So each bag holds 4 marbles."
     ],
     [
-     40.11,
+     49.54,
      "Remember inverse operations."
     ],
     [
-     42.13,
+     51.29,
      "Adding and subtracting undo each other."
     ],
     [
-     45.5,
+     54.29,
      "Multiplying and dividing undo each other."
     ],
     [
-     49.01,
+     57.38,
      "I think of a number, multiply it by 4, and get 36."
     ],
     [
-     52.97,
+     60.76,
      "To find my number, divide 36 by 4."
     ],
     [
-     55.66,
+     63.05,
      "It was 9."
     ],
     [
-     56.93,
+     64.21,
      "An equation says that two things are equal."
     ],
     [
-     60.23,
+     67.07,
      "2 x plus 5 equals 13 is an equation."
     ],
     [
-     63.55,
+     70.02,
      "To solve it means to find the value of x that makes it true."
     ],
     [
-     67.48,
+     73.5,
      "That value is called the solution."
     ],
     [
-     70.25,
+     76.03,
      "An equation is like a balance."
     ],
     [
-     72.11,
+     77.76,
      "Whatever you do to one side, you must do to the other side too."
     ],
     [
-     76.56,
+     81.96,
      "Let's write the working properly."
     ],
     [
-     79.09,
+     84.15,
      "Start with 2 x plus 5 equals 13."
     ],
     [
-     82.09,
+     86.83,
      "Subtract 5 from both sides."
     ],
     [
-     84.67,
+     89.25,
      "That leaves 2 x equals 8."
     ],
     [
-     87.35,
+     91.59,
      "Divide both sides by 2."
     ],
     [
-     89.82,
+     93.9,
      "So x equals 4."
     ],
     [
-     91.04,
+     94.97,
      "Check: 2 times 4, plus 5, is 13."
     ],
     [
-     93.84,
+     97.41,
      "Correct."
     ],
     [
-     95.09,
+     98.57,
      "Your turn."
     ],
     [
-     95.88,
+     99.25,
      "Solve 5 x equals 45."
     ],
     [
-     97.46,
+     100.61,
      "Pause the video and try it."
     ],
     [
-     100.99,
+     103.85,
      "5 x means 5 times x."
     ],
     [
-     102.65,
+     105.29,
      "Undo it by dividing both sides by 5."
     ],
     [
-     105.62,
+     107.89,
      "45 divided by 5 is 9."
     ],
     [
-     107.36,
+     109.41,
      "So x equals 9."
     ],
     [
-     109.06,
+     110.98,
      "Here is the method."
     ],
     [
-     110.35,
+     112.09,
      "Step 1: look at what has been done to the letter, and in what order."
     ],
     [
-     115.52,
+     116.63,
      "Step 2: undo the last operation first."
     ],
     [
-     118.22,
+     118.96,
      "Do the same to both sides."
     ],
     [
-     120.62,
+     121.11,
      "Step 3: keep going until the letter is on its own."
     ],
     [
-     124.71,
+     124.76,
      "Step 4: check, by substituting your answer into the equation you started with."
     ],
     [
-     130.86,
+     130.14,
      "Solve 3 y minus 4 equals 17."
     ],
     [
-     134.09,
+     133.03,
      "The last thing done to y was subtract 4."
     ],
     [
-     137.2,
+     135.71,
      "Undo it: add 4 to both sides."
     ],
     [
-     139.46,
+     137.66,
      "3 y equals 21."
     ],
     [
-     141.1,
+     139.15,
      "Now undo times 3."
     ],
     [
-     142.45,
+     140.33,
      "Divide both sides by 3."
     ],
     [
-     144.28,
+     141.91,
      "y equals 7."
     ],
     [
-     145.71,
+     143.22,
      "Check: 3 times 7 is 21, and 21 minus 4 is 17."
     ],
     [
-     150.85,
+     147.83,
      "Your turn."
     ],
     [
-     151.66,
+     148.52,
      "Solve 2 m plus 7 equals 19."
     ],
     [
-     153.85,
+     150.39,
      "Pause and work it out."
     ],
     [
-     157.03,
+     153.31,
      "Subtract 7 from both sides."
     ],
     [
-     159.29,
+     155.28,
      "2 m equals 12."
     ],
     [
-     160.46,
+     156.31,
      "Divide both sides by 2."
     ],
     [
-     162.39,
+     157.98,
      "m equals 6."
     ],
     [
-     163.86,
+     159.34,
      "I think of a number, double it, and add 9."
     ],
     [
-     166.93,
+     162.0,
      "The answer is 31."
     ],
     [
-     168.18,
+     163.08,
      "What was my number?"
     ],
     [
-     170.12,
+     164.84,
      "Call the number n."
     ],
     [
-     171.6,
+     166.1,
      "Double it and add 9 gives 2 n plus 9."
     ],
     [
-     174.63,
+     168.7,
      "That equals 31."
     ],
     [
-     176.41,
+     170.3,
      "Subtract 9 from both sides."
     ],
     [
-     178.83,
+     172.37,
      "2 n equals 22."
     ],
     [
-     180.63,
+     173.99,
      "Divide both sides by 2."
     ],
     [
-     182.62,
+     175.72,
      "n equals 11."
     ],
     [
-     183.66,
+     176.63,
      "My number was 11."
     ],
     [
-     185.68,
+     178.46,
      "A taxi costs 4 dollars, plus 3 dollars for every kilometre."
     ],
     [
-     190.11,
+     182.31,
      "A ride cost 25 dollars."
     ],
     [
-     191.84,
+     183.82,
      "How far was it?"
     ],
     [
-     193.51,
+     185.35,
      "Call the distance d kilometres."
     ],
     [
-     195.89,
+     187.44,
      "The cost is 3 d plus 4, and that equals 25."
     ],
     [
-     199.74,
+     190.9,
      "Subtract 4."
     ],
     [
-     200.71,
+     191.73,
      "3 d equals 21."
     ],
     [
-     201.94,
+     192.78,
      "Divide by 3."
     ],
     [
-     203.0,
+     193.68,
      "d equals 7."
     ],
     [
-     203.96,
+     194.5,
      "The ride was 7 kilometres."
     ],
     [
-     206.8,
+     197.0,
      "Dan solves 4 x plus 8 equals 20."
     ],
     [
-     209.42,
+     199.24,
      "Which line goes wrong first?"
     ],
     [
-     212.26,
+     201.76,
      "Line 2 is wrong."
     ],
     [
-     213.39,
+     202.76,
      "Dan divided only part of the left side by 4."
     ],
     [
-     216.51,
+     205.52,
      "That breaks the balance."
     ],
     [
-     218.76,
+     207.58,
      "Undo plus 8 first."
     ],
     [
-     220.32,
+     208.92,
      "4 x equals 12."
     ],
     [
-     221.53,
+     209.95,
      "Then divide by 4."
     ],
     [
-     223.0,
+     211.21,
      "x equals 3."
     ],
     [
-     224.5,
+     212.58,
      "Every time a map app tells you when you will arrive, it is solving an equation: distance equals speed times time."
     ],
     [
-     232.63,
+     219.63,
      "Suppose you have 120 kilometres to go, at 60 kilometres an hour."
     ],
     [
-     238.56,
+     224.74,
      "60 t equals 120."
     ],
     [
-     240.6,
+     226.57,
      "Divide both sides by 60."
     ],
     [
-     242.49,
+     228.25,
      "t equals 2."
     ],
     [
-     243.36,
+     229.02,
      "You will arrive in 2 hours."
     ],
     [
-     246.05,
+     231.46,
      "One last question."
     ],
     [
-     247.42,
+     232.64,
      "Solve y over 4, minus 1, equals 5."
     ],
     [
-     250.02,
+     234.86,
      "Pause the video and answer."
     ],
     [
-     253.48,
+     238.03,
      "Add 1 to both sides."
     ],
     [
-     255.11,
+     239.47,
      "y over 4 equals 6."
     ],
     [
-     256.58,
+     240.76,
      "Multiply both sides by 4."
     ],
     [
-     258.63,
+     242.56,
      "y equals 24."
     ],
     [
-     260.16,
+     243.97,
      "To remember: an equation is a balance."
     ],
     [
-     262.78,
+     246.29,
      "The solution makes both sides equal."
     ],
     [
-     265.81,
+     249.03,
      "Do the same to both sides."
     ],
     [
-     267.53,
+     250.58,
      "Undo the operations in reverse order."
     ],
     [
-     270.51,
+     253.35,
      "Write each step on a new line."
     ],
     [
-     273.13,
+     255.71,
      "To make an equation from words, choose a letter for the unknown."
     ],
     [
-     277.48,
+     259.54,
      "And always check."
     ],
     [
-     279.19,
+     261.11,
      "Great work! Now practise lesson 2.5 on Camday."
     ]
    ],
    "times": {
-    "2.5-k1": 25.25,
-    "2.5-k2": 99.94,
-    "2.5-k3": 155.98,
-    "2.5-k4": 252.43
+    "2.5-k1": 36.35,
+    "2.5-k2": 102.8,
+    "2.5-k3": 152.26,
+    "2.5-k4": 236.98
    },
-   "up": true
+   "chapters": [
+    [
+     20.38,
+     "A balancing act"
+    ],
+    [
+     37.15,
+     "Keep it balanced"
+    ],
+    [
+     49.29,
+     "Inverse operations"
+    ],
+    [
+     63.96,
+     "Equations and solutions"
+    ],
+    [
+     81.71,
+     "Solving step by step"
+    ],
+    [
+     103.6,
+     "Check: 5x = 45"
+    ],
+    [
+     110.72,
+     "How do I solve an equation?"
+    ],
+    [
+     129.89,
+     "Two steps"
+    ],
+    [
+     153.06,
+     "Check: 2m + 7 = 19"
+    ],
+    [
+     159.09,
+     "Think of a number"
+    ],
+    [
+     178.21,
+     "A taxi ride"
+    ],
+    [
+     196.75,
+     "Spot the mistake"
+    ],
+    [
+     212.32,
+     "Equations run the world"
+    ],
+    [
+     231.21,
+     "Quick check"
+    ],
+    [
+     243.72,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "2.5-k1": 20.38,
+    "2.5-k2": 81.71,
+    "2.5-k3": 129.89,
+    "2.5-k4": 212.32
+   },
+   "up": true,
+   "burned": true
   },
   "2.6": {
    "src": "media/mv/s7/2-6.mp4",
