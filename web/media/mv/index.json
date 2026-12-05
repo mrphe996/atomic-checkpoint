@@ -373527,6 +373527,552 @@
    "up": true,
    "burned": true,
    "reframed": true
+  },
+  "4.1": {
+   "src": "media/mv/sc9/4-1.mp4?v=10112385",
+   "poster": "media/mv/sc9/4-1_poster.jpg",
+   "srt": "media/mv/sc9/4-1.srt",
+   "dur": 204.7,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 9 Science."
+    ],
+    [
+     2.65,
+     "Lesson 4.1: The Periodic Table."
+    ],
+    [
+     4.52,
+     "In this lesson, you will learn to describe the nuclear model of the atom and use atomic and mass numbers to find protons, neutrons and electrons."
+    ],
+    [
+     13.27,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.51,
+     "Welcome to Unit 4: The Structure of the Atom and the Periodic Table."
+    ],
+    [
+     29.15,
+     "Hydrogen fuel burns cleanly, releasing only water vapour and heat,"
+    ],
+    [
+     34.03,
+     "so it could help replace fossil fuels."
+    ],
+    [
+     36.41,
+     "The uses of each element depend on its properties."
+    ],
+    [
+     39.55,
+     "So how do scientists study elements systematically?"
+    ],
+    [
+     43.4,
+     "Scientists once thought atoms were like a plum pudding:"
+    ],
+    [
+     47.45,
+     "positive and negative charges spread evenly."
+    ],
+    [
+     50.2,
+     "Then Ernest Rutherford fired alpha particles at thin gold foil."
+    ],
+    [
+     54.15,
+     "Most passed through, but some bounced back!"
+    ],
+    [
+     56.84,
+     "Atoms must have a tiny, dense nucleus."
+    ],
+    [
+     59.89,
+     "Today's model: the nucleus contains positive protons and neutral neutrons,"
+    ],
+    [
+     65.24,
+     "and negative electrons orbit around it in shells."
+    ],
+    [
+     68.3,
+     "Most of the atom is empty space."
+    ],
+    [
+     70.3,
+     "An atom has equal numbers of protons and electrons, so it's electrically neutral."
+    ],
+    [
+     76.03,
+     "Every element's use depends on its properties,"
+    ],
+    [
+     79.57,
+     "which come from the structure of its atoms."
+    ],
+    [
+     82.32,
+     "Here are four examples."
+    ],
+    [
+     84.45,
+     "Helium is much less dense than air and does not react,"
+    ],
+    [
+     88.63,
+     "so it is used safely in balloons and airships."
+    ],
+    [
+     92.22,
+     "Lithium is the lightest metal and gives up its one outer electron easily,"
+    ],
+    [
+     97.54,
+     "which makes it ideal for rechargeable batteries in phones and cars."
+    ],
+    [
+     102.41,
+     "Silicon conducts electricity only a little,"
+    ],
+    [
+     105.88,
+     "so it is used to make the tiny switches inside computer chips."
+    ],
+    [
+     110.48,
+     "Hydrogen burns with oxygen to make only water,"
+    ],
+    [
+     114.16,
+     "so it can be used as a clean fuel for buses and cars."
+    ],
+    [
+     118.2,
+     "In each case, the structure of the atom decides the properties,"
+    ],
+    [
+     122.91,
+     "and the properties decide the use."
+    ],
+    [
+     125.06,
+     "Pause and think of another element and its use."
+    ],
+    [
+     128.7,
+     "There are over 100 elements,"
+    ],
+    [
+     131.09,
+     "each shown on the Periodic Table with its symbol, name,"
+    ],
+    [
+     134.61,
+     "atomic number and mass number."
+    ],
+    [
+     137.2,
+     "The atomic number is the number of protons,"
+    ],
+    [
+     140.62,
+     "which equals the number of electrons."
+    ],
+    [
+     142.93,
+     "The mass number is protons plus neutrons, together called nucleons."
+    ],
+    [
+     147.12,
+     "Carbon: atomic number 6, mass number 12, so it has 6 protons,"
+    ],
+    [
+     150.94,
+     "6 electrons and 12 minus 6, which is 6 neutrons."
+    ],
+    [
+     154.61,
+     "Atoms are so tiny that we need electron microscopes to see them."
+    ],
+    [
+     159.36,
+     "These scan a beam of electrons across a surface,"
+    ],
+    [
+     162.37,
+     "and a transmission electron microscope can even show individual atoms."
+    ],
+    [
+     167.42,
+     "Electrons move around the nucleus in shells."
+    ],
+    [
+     170.79,
+     "The first shell holds up to 2 electrons."
+    ],
+    [
+     173.3,
+     "The second holds up to 8, and the third is stable with 8."
+    ],
+    [
+     176.88,
+     "We write the arrangement as the electronic structure."
+    ],
+    [
+     180.88,
+     "Carbon has 6 electrons:"
+    ],
+    [
+     183.08,
+     "2 in the first shell and 4 in the second,"
+    ],
+    [
+     185.71,
+     "so its structure is 2, 4."
+    ],
+    [
+     187.32,
+     "Nitrogen, with 7 electrons, is 2, 5."
+    ],
+    [
+     190.28,
+     "Magnesium has 12 electrons: 2, 8, 2."
+    ],
+    [
+     193.3,
+     "Phosphorus has 15: 2, 8, 5."
+    ],
+    [
+     195.02,
+     "Notice the last number:"
+    ],
+    [
+     196.49,
+     "it tells you how many electrons are in the outer shell."
+    ]
+   ],
+   "times": {
+    "s9u04v1k1": 59.56,
+    "s9u04v1k2": 75.66,
+    "s9u04v1k3": 124.86,
+    "s9u04v1k4": 154.26,
+    "s9u04v1k5": 167.16,
+    "s9u04v1k6": 189.96,
+    "s9u04v1k7": 200.26
+   },
+   "chapters": [
+    [
+     23.51,
+     "The Structure of the Atom and the Periodic Table"
+    ],
+    [
+     43.4,
+     "The structure of the atom"
+    ],
+    [
+     76.03,
+     "Real life: elements at work"
+    ],
+    [
+     128.7,
+     "Reading the Periodic Table"
+    ],
+    [
+     167.42,
+     "How are electrons arranged?"
+    ]
+   ],
+   "rev": {
+    "s9u04v1k1": 43.397999999999996,
+    "s9u04v1k2": 43.397999999999996,
+    "s9u04v1k3": 76.02799999999999,
+    "s9u04v1k4": 128.698,
+    "s9u04v1k5": 128.698,
+    "s9u04v1k6": 167.418,
+    "s9u04v1k7": 167.418
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "4.2": {
+   "src": "media/mv/sc9/4-2.mp4?v=7753712",
+   "poster": "media/mv/sc9/4-2_poster.jpg",
+   "srt": "media/mv/sc9/4-2.srt",
+   "dur": 207.5,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 9 Science."
+    ],
+    [
+     2.66,
+     "Lesson 4.2: More about the Periodic Table."
+    ],
+    [
+     5.19,
+     "In this lesson, you will learn to explain that elements in the same group have the same number of outer electrons and similar properties."
+    ],
+    [
+     13.48,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.73,
+     "The Periodic Table arranges elements in rows called periods and columns called groups."
+    ],
+    [
+     29.14,
+     "Elements in the same group have the same number of electrons in their outer shell,"
+    ],
+    [
+     34.29,
+     "so they have similar chemical properties."
+    ],
+    [
+     37.53,
+     "Group 1, the alkali metals, includes lithium, sodium and potassium."
+    ],
+    [
+     42.52,
+     "Lithium is 2, 1; sodium is 2, 8, 1; potassium is 2, 8,"
+    ],
+    [
+     45.96,
+     "8, 1. Each has just one outer electron,"
+    ],
+    [
+     48.44,
+     "and the atoms get bigger down the group."
+    ],
+    [
+     51.66,
+     "Small pieces of lithium, sodium and potassium are dropped into troughs of water,"
+    ],
+    [
+     57.39,
+     "behind a safety screen."
+    ],
+    [
+     58.86,
+     "Predict: which metal will react most violently?"
+    ],
+    [
+     61.87,
+     "Pause and decide."
+    ],
+    [
+     63.61,
+     "Watch. Lithium floats and fizzes gently."
+    ],
+    [
+     66.95,
+     "Sodium whizzes around and melts into a ball."
+    ],
+    [
+     70.48,
+     "Potassium reacts so strongly that the hydrogen catches fire with a lilac flame."
+    ],
+    [
+     77.0,
+     "Explain what you saw."
+    ],
+    [
+     79.07,
+     "All three have one electron in their outer shell,"
+    ],
+    [
+     82.18,
+     "which they lose when they react."
+    ],
+    [
+     84.21,
+     "Going down the group the atoms are bigger,"
+    ],
+    [
+     86.87,
+     "so the outer electron is further from the nucleus and held less strongly."
+    ],
+    [
+     91.5,
+     "It is lost more easily, so potassium reacts most violently."
+    ],
+    [
+     95.24,
+     "Pause and explain it in your own words."
+    ],
+    [
+     98.38,
+     "Alkali metals react with water to form a metal hydroxide and hydrogen gas."
+    ],
+    [
+     103.66,
+     "For sodium: sodium plus water gives sodium hydroxide plus hydrogen."
+    ],
+    [
+     107.89,
+     "Metal hydroxides are alkaline, which is why they're called the alkali metals."
+    ],
+    [
+     113.4,
+     "Look at the trend: lithium fizzes gently, sodium vigorously,"
+    ],
+    [
+     117.94,
+     "and potassium so strongly it makes a lilac flame."
+    ],
+    [
+     121.05,
+     "Reactivity increases down the group, while melting and boiling points decrease."
+    ],
+    [
+     126.73,
+     "These are the melting points of the first five alkali metals,"
+    ],
+    [
+     131.25,
+     "from the Royal Society of Chemistry's Periodic Table."
+    ],
+    [
+     135.32,
+     "Lithium melts at about 181 degrees Celsius,"
+    ],
+    [
+     138.82,
+     "sodium at 98 and potassium at 64."
+    ],
+    [
+     140.93,
+     "Rubidium melts at 39, and caesium at only 28.5 degrees:"
+    ],
+    [
+     144.46,
+     "it would melt on a very warm day."
+    ],
+    [
+     147.24,
+     "Pause and decide: what is the trend in melting point down Group 1,"
+    ],
+    [
+     152.21,
+     "and what would you predict for francium, the next element?"
+    ],
+    [
+     156.57,
+     "Now it is your turn to shine!"
+    ],
+    [
+     159.05,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     163.79,
+     "Question 1: What particles are found in the nucleus?"
+    ],
+    [
+     167.95,
+     "Pause the video now."
+    ],
+    [
+     169.92,
+     "Answer: Protons and neutrons."
+    ],
+    [
+     173.37,
+     "Question 2: An atom has atomic number 11 and mass number 23."
+    ],
+    [
+     177.99,
+     "How many neutrons does it have?"
+    ],
+    [
+     180.0,
+     "Pause the video now."
+    ],
+    [
+     181.98,
+     "Answer: 12 neutrons."
+    ],
+    [
+     184.87,
+     "Question 3: What is the electronic structure of magnesium?"
+    ],
+    [
+     189.4,
+     "Pause the video now."
+    ],
+    [
+     191.39,
+     "Answer: 2, 8, 2."
+    ],
+    [
+     194.12,
+     "Question 4: What happens to reactivity going down Group 1?"
+    ],
+    [
+     198.65,
+     "Pause the video now."
+    ],
+    [
+     200.64,
+     "Answer: It increases."
+    ]
+   ],
+   "times": {
+    "s9u04v2k1": 37.23,
+    "s9u04v2k2": 51.33,
+    "s9u04v2k3": 63.23,
+    "s9u04v2k4": 98.03,
+    "s9u04v2k5": 107.73,
+    "s9u04v2k6": 126.43,
+    "s9u04v2k7": 156.23
+   },
+   "chapters": [
+    [
+     23.73,
+     "Groups and periods"
+    ],
+    [
+     51.66,
+     "Predict, watch, explain: Group 1 metals in water"
+    ],
+    [
+     98.38,
+     "Trends in Group 1"
+    ],
+    [
+     126.73,
+     "Real data: melting points of the Group 1 metals"
+    ],
+    [
+     156.57,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s9u04v2k1": 23.726,
+    "s9u04v2k2": 23.726,
+    "s9u04v2k3": 51.656,
+    "s9u04v2k4": 51.656,
+    "s9u04v2k5": 98.376,
+    "s9u04v2k6": 98.376,
+    "s9u04v2k7": 126.726
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  },
  "sc7": {

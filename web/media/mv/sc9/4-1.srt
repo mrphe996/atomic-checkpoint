@@ -1,0 +1,223 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 9 Science.
+
+3
+00:00:02,650 --> 00:00:04,470
+Lesson 4.1: The Periodic Table.
+
+4
+00:00:04,520 --> 00:00:13,220
+In this lesson, you will learn to describe the nuclear model of the atom and use atomic and mass numbers to find protons, neutrons and electrons.
+
+5
+00:00:13,270 --> 00:00:23,460
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,510 --> 00:00:29,100
+Welcome to Unit 4: The Structure of the Atom and the Periodic Table.
+
+7
+00:00:29,150 --> 00:00:33,980
+Hydrogen fuel burns cleanly, releasing only water vapour and heat,
+
+8
+00:00:34,030 --> 00:00:36,360
+so it could help replace fossil fuels.
+
+9
+00:00:36,410 --> 00:00:39,500
+The uses of each element depend on its properties.
+
+10
+00:00:39,550 --> 00:00:43,350
+So how do scientists study elements systematically?
+
+11
+00:00:43,400 --> 00:00:47,400
+Scientists once thought atoms were like a plum pudding:
+
+12
+00:00:47,450 --> 00:00:50,150
+positive and negative charges spread evenly.
+
+13
+00:00:50,200 --> 00:00:54,100
+Then Ernest Rutherford fired alpha particles at thin gold foil.
+
+14
+00:00:54,150 --> 00:00:56,790
+Most passed through, but some bounced back!
+
+15
+00:00:56,840 --> 00:00:59,840
+Atoms must have a tiny, dense nucleus.
+
+16
+00:00:59,890 --> 00:01:05,190
+Today's model: the nucleus contains positive protons and neutral neutrons,
+
+17
+00:01:05,240 --> 00:01:08,250
+and negative electrons orbit around it in shells.
+
+18
+00:01:08,300 --> 00:01:10,250
+Most of the atom is empty space.
+
+19
+00:01:10,300 --> 00:01:15,980
+An atom has equal numbers of protons and electrons, so it's electrically neutral.
+
+20
+00:01:16,030 --> 00:01:19,520
+Every element's use depends on its properties,
+
+21
+00:01:19,570 --> 00:01:22,270
+which come from the structure of its atoms.
+
+22
+00:01:22,320 --> 00:01:24,400
+Here are four examples.
+
+23
+00:01:24,450 --> 00:01:28,580
+Helium is much less dense than air and does not react,
+
+24
+00:01:28,630 --> 00:01:32,170
+so it is used safely in balloons and airships.
+
+25
+00:01:32,220 --> 00:01:37,490
+Lithium is the lightest metal and gives up its one outer electron easily,
+
+26
+00:01:37,540 --> 00:01:42,360
+which makes it ideal for rechargeable batteries in phones and cars.
+
+27
+00:01:42,410 --> 00:01:45,830
+Silicon conducts electricity only a little,
+
+28
+00:01:45,880 --> 00:01:50,430
+so it is used to make the tiny switches inside computer chips.
+
+29
+00:01:50,480 --> 00:01:54,110
+Hydrogen burns with oxygen to make only water,
+
+30
+00:01:54,160 --> 00:01:58,150
+so it can be used as a clean fuel for buses and cars.
+
+31
+00:01:58,200 --> 00:02:02,860
+In each case, the structure of the atom decides the properties,
+
+32
+00:02:02,910 --> 00:02:05,010
+and the properties decide the use.
+
+33
+00:02:05,060 --> 00:02:08,650
+Pause and think of another element and its use.
+
+34
+00:02:08,700 --> 00:02:11,040
+There are over 100 elements,
+
+35
+00:02:11,090 --> 00:02:14,560
+each shown on the Periodic Table with its symbol, name,
+
+36
+00:02:14,610 --> 00:02:17,150
+atomic number and mass number.
+
+37
+00:02:17,200 --> 00:02:20,570
+The atomic number is the number of protons,
+
+38
+00:02:20,620 --> 00:02:22,880
+which equals the number of electrons.
+
+39
+00:02:22,930 --> 00:02:27,070
+The mass number is protons plus neutrons, together called nucleons.
+
+40
+00:02:27,120 --> 00:02:30,890
+Carbon: atomic number 6, mass number 12, so it has 6 protons,
+
+41
+00:02:30,940 --> 00:02:34,560
+6 electrons and 12 minus 6, which is 6 neutrons.
+
+42
+00:02:34,610 --> 00:02:39,310
+Atoms are so tiny that we need electron microscopes to see them.
+
+43
+00:02:39,360 --> 00:02:42,320
+These scan a beam of electrons across a surface,
+
+44
+00:02:42,370 --> 00:02:47,370
+and a transmission electron microscope can even show individual atoms.
+
+45
+00:02:47,420 --> 00:02:50,740
+Electrons move around the nucleus in shells.
+
+46
+00:02:50,790 --> 00:02:53,250
+The first shell holds up to 2 electrons.
+
+47
+00:02:53,300 --> 00:02:56,830
+The second holds up to 8, and the third is stable with 8.
+
+48
+00:02:56,880 --> 00:03:00,830
+We write the arrangement as the electronic structure.
+
+49
+00:03:00,880 --> 00:03:03,030
+Carbon has 6 electrons:
+
+50
+00:03:03,080 --> 00:03:05,660
+2 in the first shell and 4 in the second,
+
+51
+00:03:05,710 --> 00:03:07,270
+so its structure is 2, 4.
+
+52
+00:03:07,320 --> 00:03:10,230
+Nitrogen, with 7 electrons, is 2, 5.
+
+53
+00:03:10,280 --> 00:03:13,250
+Magnesium has 12 electrons: 2, 8, 2.
+
+54
+00:03:13,300 --> 00:03:14,970
+Phosphorus has 15: 2, 8, 5.
+
+55
+00:03:15,020 --> 00:03:16,440
+Notice the last number:
+
+56
+00:03:16,490 --> 00:03:20,408
+it tells you how many electrons are in the outer shell.
