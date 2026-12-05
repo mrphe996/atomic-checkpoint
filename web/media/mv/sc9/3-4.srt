@@ -1,0 +1,155 @@
+1
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
+
+2
+00:00:01,710 --> 00:00:02,640
+Stage 9 Science.
+
+3
+00:00:02,690 --> 00:00:04,480
+Lesson 3.4: Natural selection.
+
+4
+00:00:04,530 --> 00:00:11,170
+In this lesson, you will learn to explain natural selection, including antibiotic and insecticide resistance.
+
+5
+00:00:11,220 --> 00:00:21,570
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,620 --> 00:00:25,050
+Ten red and ten green paper worms are scattered on grass.
+
+7
+00:00:25,100 --> 00:00:27,680
+Students act as hungry birds and pick up as
+
+8
+00:00:27,730 --> 00:00:29,940
+many worms as they can in one minute.
+
+9
+00:00:29,990 --> 00:00:32,510
+Predict: which colour will survive better?
+
+10
+00:00:32,560 --> 00:00:34,190
+Pause and decide.
+
+11
+00:00:34,240 --> 00:00:38,880
+Watch. After 30 seconds, most of the red worms have been found,
+
+12
+00:00:38,930 --> 00:00:41,050
+but only one green worm.
+
+13
+00:00:41,100 --> 00:00:44,550
+After one minute, just one red worm is left,
+
+14
+00:00:44,600 --> 00:00:47,470
+but eight green worms have survived.
+
+15
+00:00:47,520 --> 00:00:49,480
+Explain what you saw.
+
+16
+00:00:49,530 --> 00:00:52,530
+The green worms are camouflaged against the grass,
+
+17
+00:00:52,580 --> 00:00:54,780
+so the 'birds' find them less easily.
+
+18
+00:00:54,830 --> 00:00:58,750
+In a real population, the better-camouflaged individuals survive,
+
+19
+00:00:58,800 --> 00:01:00,570
+breed and pass on their genes,
+
+20
+00:01:00,620 --> 00:01:04,660
+so over many generations more of the population has that variation.
+
+21
+00:01:04,710 --> 00:01:07,690
+Pause and explain it in your own words.
+
+22
+00:01:07,740 --> 00:01:11,590
+A population of mice has light grey and dark grey fur.
+
+23
+00:01:11,640 --> 00:01:14,950
+Owls hunt at night and spot the light mice more easily.
+
+24
+00:01:15,000 --> 00:01:18,130
+Dark mice survive, breed and pass on their dark fur.
+
+25
+00:01:18,180 --> 00:01:21,000
+Over generations, almost all the mice are dark.
+
+26
+00:01:21,050 --> 00:01:23,240
+This is natural selection.
+
+27
+00:01:23,290 --> 00:01:28,980
+Darwin based this theory on Galápagos finches, whose beaks suited different foods.
+
+28
+00:01:29,030 --> 00:01:32,200
+Individuals vary, and more are born than can survive.
+
+29
+00:01:32,250 --> 00:01:35,740
+Those with favourable variations survive and pass them on.
+
+30
+00:01:35,790 --> 00:01:38,350
+Over time, new species can form.
+
+31
+00:01:38,400 --> 00:01:42,850
+Natural selection can be fast in species that reproduce quickly.
+
+32
+00:01:42,900 --> 00:01:44,550
+In a population of bacteria,
+
+33
+00:01:44,600 --> 00:01:47,780
+one may carry a variation that resists an antibiotic.
+
+34
+00:01:47,830 --> 00:01:53,380
+The antibiotic kills the rest, and the resistant ones multiply into 'super bugs'.
+
+35
+00:01:53,430 --> 00:01:56,010
+Insecticides work the same way.
+
+36
+00:01:56,060 --> 00:02:00,100
+A few mosquitoes have genes to resist them; they survive and breed,
+
+37
+00:02:00,150 --> 00:02:03,890
+so over generations the insecticide on bed nets stops working.
+
+38
+00:02:03,940 --> 00:02:05,970
+That answers our malaria question!
+
+39
+00:02:06,020 --> 00:02:08,601
+New insecticides must be developed.

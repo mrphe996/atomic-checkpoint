@@ -1,0 +1,99 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 9 Science.
+
+3
+00:00:02,680 --> 00:00:04,470
+Lesson 3.3: What is variation?
+
+4
+00:00:04,520 --> 00:00:09,670
+In this lesson, you will learn to distinguish inherited from environmental variation.
+
+5
+00:00:09,720 --> 00:00:20,040
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:20,090 --> 00:00:25,150
+Look around your class: unless there are identical twins, everyone looks different.
+
+7
+00:00:25,200 --> 00:00:29,950
+Variation is the differences between members of the same species, like height,
+
+8
+00:00:30,000 --> 00:00:32,170
+eye colour, earlobes or blood group.
+
+9
+00:00:32,220 --> 00:00:36,100
+Some variation, like blood group, can't even be seen.
+
+10
+00:00:36,150 --> 00:00:40,010
+Individuals of a species share almost the same DNA,
+
+11
+00:00:40,060 --> 00:00:42,820
+but small differences in DNA cause variation.
+
+12
+00:00:42,870 --> 00:00:45,820
+Each gamete carries a different half set of DNA,
+
+13
+00:00:45,870 --> 00:00:48,750
+so every fertilised egg gets a new combination.
+
+14
+00:00:48,800 --> 00:00:51,090
+That's inherited variation.
+
+15
+00:00:51,140 --> 00:00:53,630
+Not all variation is genetic.
+
+16
+00:00:53,680 --> 00:00:56,130
+Climate, nutrition and soil also matter:
+
+17
+00:00:56,180 --> 00:00:59,940
+hydrangeas are blue in acidic soil and pink in alkaline soil,
+
+18
+00:00:59,990 --> 00:01:03,130
+exercise builds muscles, and sunshine darkens skin.
+
+19
+00:01:03,180 --> 00:01:05,710
+That's environmental variation.
+
+20
+00:01:05,760 --> 00:01:09,420
+A class of thirty students measured their heights
+
+21
+00:01:09,470 --> 00:01:13,180
+and grouped them into ranges of five centimetres.
+
+22
+00:01:13,230 --> 00:01:18,450
+Most students are in the middle groups, between 150 and 159 centimetres.
+
+23
+00:01:18,500 --> 00:01:21,570
+Only a few are very short or very tall.
+
+24
+00:01:21,620 --> 00:01:27,300
+Pause and decide: is height an example of continuous or discontinuous variation,
+
+25
+00:01:27,350 --> 00:01:31,008
+and is it caused by genes, the environment, or both?

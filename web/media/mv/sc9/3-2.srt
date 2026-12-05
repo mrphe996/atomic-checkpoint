@@ -1,0 +1,175 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,620
+Stage 9 Science.
+
+3
+00:00:02,670 --> 00:00:05,420
+Lesson 3.2: Inheritance and fetal development.
+
+4
+00:00:05,470 --> 00:00:12,350
+In this lesson, you will learn to describe fertilisation and explain how sex is determined by X and Y chromosomes.
+
+5
+00:00:12,400 --> 00:00:22,660
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,710 --> 00:00:24,760
+Every egg carries an X chromosome.
+
+7
+00:00:24,810 --> 00:00:26,930
+A sperm carries either an X or a Y.
+
+8
+00:00:26,980 --> 00:00:29,530
+We model this by tossing a coin 100 times:
+
+9
+00:00:29,580 --> 00:00:32,130
+heads for an X sperm, tails for a Y sperm.
+
+10
+00:00:32,180 --> 00:00:35,350
+Predict: how many of the 100 'babies' will be girls?
+
+11
+00:00:35,400 --> 00:00:37,060
+Pause and decide.
+
+12
+00:00:37,110 --> 00:00:41,950
+Watch. After 20 tosses, there are 11 girls and 9 boys.
+
+13
+00:00:42,000 --> 00:00:45,820
+After 100 tosses, there are 48 girls and 52 boys:
+
+14
+00:00:45,870 --> 00:00:48,030
+very close to half each.
+
+15
+00:00:48,080 --> 00:00:50,060
+Explain what you saw.
+
+16
+00:00:50,110 --> 00:00:53,040
+Half of all sperm carry an X and half carry a Y,
+
+17
+00:00:53,090 --> 00:00:56,330
+so each baby has an equal chance of being XX, a girl,
+
+18
+00:00:56,380 --> 00:00:57,140
+or XY, a boy.
+
+19
+00:00:57,190 --> 00:00:58,870
+Small samples can be uneven,
+
+20
+00:00:58,920 --> 00:01:02,590
+but with many tosses the result gets close to half and half.
+
+21
+00:01:02,640 --> 00:01:04,770
+The father's sperm decides the sex.
+
+22
+00:01:04,820 --> 00:01:07,840
+Pause and explain it in your own words.
+
+23
+00:01:07,890 --> 00:01:12,340
+Inheritance is the passing of traits from parents to offspring.
+
+24
+00:01:12,390 --> 00:01:15,430
+Sperm and egg cells have only 23 chromosomes each.
+
+25
+00:01:15,480 --> 00:01:17,600
+At fertilisation their nuclei fuse,
+
+26
+00:01:17,650 --> 00:01:21,980
+making a zygote with all 46 and a unique combination of DNA.
+
+27
+00:01:22,030 --> 00:01:27,000
+One pair of chromosomes decides sex: females are XX and males are XY.
+
+28
+00:01:27,050 --> 00:01:28,430
+Every egg carries an X,
+
+29
+00:01:28,480 --> 00:01:30,550
+but a sperm can carry an X or a Y.
+
+30
+00:01:30,600 --> 00:01:34,340
+So the father's sperm decides: X makes a girl, Y makes a boy,
+
+31
+00:01:34,390 --> 00:01:36,130
+about fifty-fifty.
+
+32
+00:01:36,180 --> 00:01:39,340
+The zygote divides into a ball of cells,
+
+33
+00:01:39,390 --> 00:01:41,440
+which implants in the uterus wall.
+
+34
+00:01:41,490 --> 00:01:45,100
+It's called an embryo until about nine weeks, then a fetus.
+
+35
+00:01:45,150 --> 00:01:48,320
+If one zygote splits in two, we get identical twins;
+
+36
+00:01:48,370 --> 00:01:51,650
+two separate eggs give non-identical twins.
+
+37
+00:01:51,700 --> 00:01:55,290
+The fetus grows in the uterus for about 40 weeks.
+
+38
+00:01:55,340 --> 00:01:56,960
+The placenta passes oxygen,
+
+39
+00:01:57,010 --> 00:02:00,870
+nutrients and antibodies from the mother and takes away wastes.
+
+40
+00:02:00,920 --> 00:02:02,920
+The umbilical cord connects them,
+
+41
+00:02:02,970 --> 00:02:06,500
+and the amnion and its fluid cushion the fetus.
+
+42
+00:02:06,550 --> 00:02:11,780
+Harmful substances also cross the placenta, especially in the first weeks,
+
+43
+00:02:11,830 --> 00:02:16,510
+when organs form. A balanced diet with folic acid, iron and calcium is vital.
+
+44
+00:02:16,560 --> 00:02:22,192
+Smoking, alcohol and drugs can cause birth defects, low birth weight or miscarriage.
