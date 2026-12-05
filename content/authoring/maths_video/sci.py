@@ -563,3 +563,26 @@ def ptable(gap=None):
     o.append(f'<g data-p="p3" style="opacity:0"><rect x="{X(0) - 3}" y="{Y(2) - 3}" width="{18 * s + 6}" height="{s + 6}" rx="10" fill="none" stroke="{BLUE}" stroke-width="6"/></g>')
     o += rings
     return svg(1160, 300, "".join(o))
+
+
+def layers(alloy=False, metal="Cu", other="Zn"):
+    """metal atoms in rows (420 × 300); the top two rows are part `top` (slide them with slide()). alloy=True puts bigger atoms of another
+    element among them, so the rows are no longer smooth. A push arrow is part `push` (hidden)."""
+    o = ['<rect x="4" y="4" width="412" height="292" rx="14" fill="#fff" stroke="#1B2433" stroke-width="4"/>']
+    big = {(1, 2), (1, 6), (2, 4)} if alloy else set()
+    rows = []
+    for i in range(5):
+        g = []
+        for j in range(9):
+            x, y = 50 + j * 40, 66 + i * 40
+            g.append(_atom(x, y, other, 26) if (i, j) in big else f'<circle cx="{x}" cy="{y}" r="19" fill="{ACOL[metal]}" stroke="{INK}" stroke-width="2.5"/>')
+        rows.append("".join(g))
+    o.append(f'<g data-p="top">{rows[0]}{rows[1]}</g>' + "".join(rows[2:]))
+    o.append(f'<g data-p="push" style="opacity:0"><path d="M-70 86 L-10 86" stroke="{RED}" stroke-width="10" stroke-linecap="round"/><path d="M-14 72 L6 86 L-14 100 Z" fill="{RED}"/></g>')
+    return f'<svg viewBox="-80 0 500 300" xmlns="http://www.w3.org/2000/svg">{"".join(o)}</svg>'
+
+
+def slide(art, alloy=False, **k):
+    """push the top rows: in a pure metal they slide one atom along; in an alloy the bigger atoms jam them"""
+    f = [{"transform": "translateX(0px)"}, {"transform": "translateX(4px)"}, {"transform": "translateX(9px)"}, {"transform": "translateX(6px)"}] if alloy else [{"transform": "translateX(0px)"}, {"transform": "translateX(40px)"}]
+    return [SHOW(art, "push", **k), PA(art, "top", f, 1.6, fill="forwards", ease="ease-in-out", nopoint=True, **{**k, "at": k.get("at", 0) + 0.4} if "at" in k else k)]

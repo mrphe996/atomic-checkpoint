@@ -354342,7 +354342,7 @@
     "s9u08v2k6": 219.97,
     "s9u08v2k7": 244.31
    },
-   "up": false
+   "up": true
   }
  },
  "sc7": {
@@ -354826,6 +354826,812 @@
     "s7u06v1k7": 285.94
    },
    "up": true
+  },
+  "6.2": {
+   "src": "media/mv/sc7/6-2.mp4?v=13059138",
+   "poster": "media/mv/sc7/6-2_poster.jpg",
+   "srt": "media/mv/sc7/6-2.srt",
+   "dur": 284.4,
+   "captions": [
+    [
+     6.37,
+     "Put some ice in a beaker over a flame, with a thermometer in it."
+    ],
+    [
+     10.69,
+     "The flame heats it all the time."
+    ],
+    [
+     12.86,
+     "So the temperature should keep going up."
+    ],
+    [
+     15.56,
+     "Should it?"
+    ],
+    [
+     16.79,
+     "By the end of this lesson you will read the graph of what really happens, and explain it with particles."
+    ],
+    [
+     25.31,
+     "A change of state is when a substance changes between solid, liquid and gas."
+    ],
+    [
+     30.39,
+     "It is still the same substance: ice, water and steam are all water."
+    ],
+    [
+     35.42,
+     "Solid to liquid is melting."
+    ],
+    [
+     37.3,
+     "Liquid back to solid is freezing."
+    ],
+    [
+     39.6,
+     "Liquid to gas is boiling, or evaporating."
+    ],
+    [
+     42.46,
+     "And gas back to liquid is condensing."
+    ],
+    [
+     45.58,
+     "Your turn."
+    ],
+    [
+     46.28,
+     "Match each change of state to what happens."
+    ],
+    [
+     49.27,
+     "Pause the video and match them."
+    ],
+    [
+     52.83,
+     "Heating gives the particles more energy."
+    ],
+    [
+     55.6,
+     "In a solid they vibrate harder and harder, until they break out of their fixed pattern and start to slide past each other."
+    ],
+    [
+     64.07,
+     "The solid melts."
+    ],
+    [
+     65.73,
+     "Heat the liquid more, and the particles move fast enough to escape from it and spread out as a gas."
+    ],
+    [
+     72.91,
+     "Evaporating happens only at the surface, at any temperature: that is how a puddle dries."
+    ],
+    [
+     78.94,
+     "Boiling happens all through the liquid, at one temperature, the boiling point."
+    ],
+    [
+     84.82,
+     "Your turn."
+    ],
+    [
+     85.53,
+     "Complete the sentence about melting."
+    ],
+    [
+     88.06,
+     "Pause the video and type the missing words."
+    ],
+    [
+     92.49,
+     "Back to the ice."
+    ],
+    [
+     93.65,
+     "It starts at minus 20 degrees."
+    ],
+    [
+     95.82,
+     "Watch the thermometer and the graph as the ice warms up."
+    ],
+    [
+     101.42,
+     "Now the ice reaches 0 degrees and begins to melt."
+    ],
+    [
+     104.89,
+     "The flame keeps heating it."
+    ],
+    [
+     107.35,
+     "Predict."
+    ],
+    [
+     107.9,
+     "What will the thermometer show while the ice is melting?"
+    ],
+    [
+     111.75,
+     "Pause the video and choose."
+    ],
+    [
+     115.0,
+     "Watch."
+    ],
+    [
+     115.42,
+     "The line is flat."
+    ],
+    [
+     116.61,
+     "The temperature stays at 0 degrees until all the ice has melted."
+    ],
+    [
+     121.07,
+     "Then the water warms up again."
+    ],
+    [
+     124.72,
+     "At 100 degrees the water boils."
+    ],
+    [
+     127.0,
+     "Once more the line is flat, while the water turns into steam."
+    ],
+    [
+     133.05,
+     "Here is my thinking about the flat parts."
+    ],
+    [
+     135.82,
+     "The flame still gives energy, but the particles do not move faster, so the temperature does not rise."
+    ],
+    [
+     142.65,
+     "The energy is used to pull the particles apart, out of their pattern, or out of the liquid."
+    ],
+    [
+     149.36,
+     "So each flat part tells you a temperature."
+    ],
+    [
+     152.43,
+     "The first is the melting point, 0 degrees for water."
+    ],
+    [
+     156.24,
+     "The second is the boiling point, 100 degrees."
+    ],
+    [
+     160.08,
+     "Your turn."
+    ],
+    [
+     160.77,
+     "Read the graph."
+    ],
+    [
+     161.8,
+     "Pause the video and type the answer."
+    ],
+    [
+     165.67,
+     "Fill a glass with iced water and leave it on the table."
+    ],
+    [
+     169.38,
+     "After a few minutes, its outside is covered in tiny drops of water."
+    ],
+    [
+     173.91,
+     "The glass was dry, and water cannot leak through glass."
+    ],
+    [
+     178.18,
+     "Predict."
+    ],
+    [
+     178.72,
+     "Where did the drops come from?"
+    ],
+    [
+     180.78,
+     "Pause the video and choose."
+    ],
+    [
+     184.04,
+     "The air around us always holds some water vapour, a gas."
+    ],
+    [
+     187.85,
+     "When it touches the cold glass, its particles slow down and come together as a liquid."
+    ],
+    [
+     193.69,
+     "The water vapour condenses."
+    ],
+    [
+     196.08,
+     "Look at a boiling kettle."
+    ],
+    [
+     197.75,
+     "Many people say the white cloud is steam."
+    ],
+    [
+     200.48,
+     "Look closer: just above the spout there is a small gap where you see nothing at all."
+    ],
+    [
+     206.63,
+     "Your turn."
+    ],
+    [
+     207.32,
+     "Complete the sentences about the kettle."
+    ],
+    [
+     210.07,
+     "Pause the video and type the missing words."
+    ],
+    [
+     214.42,
+     "Steam is an invisible gas."
+    ],
+    [
+     216.16,
+     "As it meets the cooler air, it condenses into tiny drops of liquid water."
+    ],
+    [
+     221.07,
+     "That is the white cloud you see."
+    ],
+    [
+     223.77,
+     "Changes of state are everywhere."
+    ],
+    [
+     225.94,
+     "A puddle dries in the sun."
+    ],
+    [
+     227.7,
+     "A window mists up on a cold morning."
+    ],
+    [
+     230.14,
+     "An ice lolly drips on a hot day."
+    ],
+    [
+     232.31,
+     "A pond freezes in winter."
+    ],
+    [
+     234.55,
+     "Your turn."
+    ],
+    [
+     235.24,
+     "Match each observation to its change of state."
+    ],
+    [
+     238.42,
+     "Pause the video and match them."
+    ],
+    [
+     241.97,
+     "Go back to the start."
+    ],
+    [
+     243.42,
+     "Explain to yourself why the temperature stopped rising, even though the flame was on."
+    ],
+    [
+     249.28,
+     "Then listen."
+    ],
+    [
+     254.66,
+     "While a substance melts or boils, the energy is used to pull its particles apart, not to make them move faster."
+    ],
+    [
+     262.14,
+     "So the temperature stays the same, and the heating curve is flat."
+    ],
+    [
+     267.08,
+     "Remember."
+    ],
+    [
+     267.71,
+     "Melting, freezing, boiling or evaporating, and condensing."
+    ],
+    [
+     271.75,
+     "Particles gain energy when a substance is heated, and lose it when it cools."
+    ],
+    [
+     277.05,
+     "And steam is invisible."
+    ],
+    [
+     279.2,
+     "Great work! Now practise lesson 6.2 on Camday."
+    ]
+   ],
+   "times": {
+    "s7u06v2k1": 51.78,
+    "s7u06v2k2": 91.44,
+    "s7u06v2k3": 113.95,
+    "s7u06v2k4": 164.62,
+    "s7u06v2k5": 182.99,
+    "s7u06v2k6": 213.37,
+    "s7u06v2k7": 240.92
+   },
+   "chapters": [
+    [
+     6.12,
+     "Heating, but no warmer"
+    ],
+    [
+     25.06,
+     "Four changes of state"
+    ],
+    [
+     52.58,
+     "What the particles do"
+    ],
+    [
+     92.24,
+     "Predict, then watch the heating curve"
+    ],
+    [
+     132.8,
+     "Read the graph: where does the energy go?"
+    ],
+    [
+     165.42,
+     "New situation: a cold glass"
+    ],
+    [
+     195.83,
+     "Common mistake: can you see steam?"
+    ],
+    [
+     223.52,
+     "Changes of state around you"
+    ],
+    [
+     241.72,
+     "Back to the ice"
+    ]
+   ],
+   "rev": {
+    "s7u06v2k1": 25.06,
+    "s7u06v2k2": 52.58,
+    "s7u06v2k3": 92.24,
+    "s7u06v2k4": 132.8,
+    "s7u06v2k5": 165.42,
+    "s7u06v2k6": 195.83,
+    "s7u06v2k7": 223.52
+   },
+   "up": true
+  },
+  "6.3": {
+   "src": "media/mv/sc7/6-3.mp4?v=8991465",
+   "poster": "media/mv/sc7/6-3_poster.jpg",
+   "srt": "media/mv/sc7/6-3.srt",
+   "dur": 287.08,
+   "captions": [
+    [
+     7.36,
+     "Think of everything around you: rocks, air, water, plastic, your own body."
+    ],
+    [
+     12.46,
+     "There are millions of different substances."
+    ],
+    [
+     15.98,
+     "Yet they are all built from only about a hundred simple substances."
+    ],
+    [
+     20.47,
+     "How can so few make so many?"
+    ],
+    [
+     22.35,
+     "By the end of this lesson, you will know what those simple substances are, and how to write them in the language of chemistry."
+    ],
+    [
+     32.35,
+     "An element is a substance that cannot be broken down into anything simpler."
+    ],
+    [
+     37.5,
+     "Iron, oxygen, gold and carbon are elements."
+    ],
+    [
+     41.0,
+     "Every element is made of tiny particles called atoms."
+    ],
+    [
+     44.57,
+     "An atom is the smallest particle of an element."
+    ],
+    [
+     47.73,
+     "And here is the key idea: in an element, all the atoms are the same kind."
+    ],
+    [
+     53.2,
+     "Your turn."
+    ],
+    [
+     53.91,
+     "Complete the sentence about elements."
+    ],
+    [
+     56.53,
+     "Pause the video and type the missing words."
+    ],
+    [
+     60.97,
+     "Each element has a symbol, one or two letters, that scientists everywhere understand."
+    ],
+    [
+     66.81,
+     "The first letter is always a capital."
+    ],
+    [
+     69.35,
+     "A second letter is always small."
+    ],
+    [
+     72.1,
+     "Oxygen is O, and carbon is C."
+    ],
+    [
+     74.0,
+     "Calcium is C a, because C is already taken."
+    ],
+    [
+     76.81,
+     "Some symbols come from old Latin names: iron is F e, from ferrum, and sodium is N a, from natrium."
+    ],
+    [
+     83.78,
+     "Your turn."
+    ],
+    [
+     84.48,
+     "Match each element to its symbol."
+    ],
+    [
+     86.79,
+     "Pause the video and match them."
+    ],
+    [
+     90.35,
+     "In some elements, the atoms join together in small groups."
+    ],
+    [
+     94.27,
+     "A group of two or more atoms joined together is called a molecule."
+    ],
+    [
+     99.28,
+     "The oxygen in the air is made of molecules of two oxygen atoms."
+    ],
+    [
+     103.56,
+     "We write this as O 2."
+    ],
+    [
+     104.98,
+     "The small 2, written low down, tells you how many atoms are in one molecule."
+    ],
+    [
+     110.69,
+     "Nitrogen is N 2."
+    ],
+    [
+     111.85,
+     "Phosphorus is P 4."
+    ],
+    [
+     113.16,
+     "And sulfur is S 8: a ring of eight atoms."
+    ],
+    [
+     116.7,
+     "Here is a box of nitrogen gas."
+    ],
+    [
+     118.74,
+     "Every particle is a pair of atoms joined together."
+    ],
+    [
+     122.68,
+     "Predict."
+    ],
+    [
+     123.24,
+     "The atoms are joined in molecules."
+    ],
+    [
+     125.65,
+     "Is nitrogen still an element?"
+    ],
+    [
+     127.7,
+     "Pause the video and choose."
+    ],
+    [
+     131.01,
+     "Yes, it is still an element."
+    ],
+    [
+     132.88,
+     "Look at the atoms: they are all nitrogen atoms."
+    ],
+    [
+     136.0,
+     "Joining them into pairs does not add a new kind of atom."
+    ],
+    [
+     139.73,
+     "Only one kind of atom, so it is an element."
+    ],
+    [
+     143.14,
+     "Here is how I read a formula."
+    ],
+    [
+     145.13,
+     "In S 8, the symbol tells me the element, sulfur."
+    ],
+    [
+     148.41,
+     "The small number tells me how many atoms are in one molecule: 8."
+    ],
+    [
+     153.35,
+     "Now, how many atoms are in three molecules of oxygen?"
+    ],
+    [
+     157.3,
+     "Each O 2 molecule has 2 atoms."
+    ],
+    [
+     159.54,
+     "3 molecules times 2 atoms is 6 atoms."
+    ],
+    [
+     163.85,
+     "Your turn."
+    ],
+    [
+     164.53,
+     "Use the formula."
+    ],
+    [
+     165.62,
+     "Pause the video and type the answer."
+    ],
+    [
+     169.47,
+     "Some light bulbs are filled with argon gas."
+    ],
+    [
+     172.35,
+     "Here are the particles of argon: each one is a single atom, on its own."
+    ],
+    [
+     177.66,
+     "Predict."
+    ],
+    [
+     178.22,
+     "Which statement about argon is correct?"
+    ],
+    [
+     180.91,
+     "Pause the video and choose."
+    ],
+    [
+     184.18,
+     "Argon is an element, because all its atoms are the same kind."
+    ],
+    [
+     188.22,
+     "But it has no molecules: its atoms do not join up."
+    ],
+    [
+     191.54,
+     "So its formula is just its symbol, A r."
+    ],
+    [
+     194.67,
+     "Look carefully at these two."
+    ],
+    [
+     196.51,
+     "C o, with a small o, and C O, with two capitals."
+    ],
+    [
+     199.66,
+     "Many students think they are the same."
+    ],
+    [
+     202.71,
+     "Your turn."
+    ],
+    [
+     203.4,
+     "Complete the sentences about the two symbols."
+    ],
+    [
+     206.54,
+     "Pause the video and type the missing words."
+    ],
+    [
+     210.93,
+     "A capital letter always starts a new symbol."
+    ],
+    [
+     213.88,
+     "C o is one symbol: the metal cobalt, an element."
+    ],
+    [
+     217.1,
+     "C O has two capitals, so two symbols: carbon and oxygen joined."
+    ],
+    [
+     221.32,
+     "That is carbon monoxide, a poisonous gas."
+    ],
+    [
+     224.62,
+     "Let's practise reading formulae."
+    ],
+    [
+     226.88,
+     "One molecule of oxygen, O 2."
+    ],
+    [
+     228.85,
+     "One molecule of phosphorus, P 4."
+    ],
+    [
+     231.11,
+     "One of sulfur, S 8."
+    ],
+    [
+     232.45,
+     "And one atom of helium, H e, on its own."
+    ],
+    [
+     235.82,
+     "Your turn."
+    ],
+    [
+     236.5,
+     "Match each formula to the number of atoms in one particle."
+    ],
+    [
+     240.46,
+     "Pause the video and match them."
+    ],
+    [
+     243.98,
+     "Go back to the start."
+    ],
+    [
+     245.42,
+     "Explain to yourself how millions of substances can come from about a hundred elements."
+    ],
+    [
+     251.36,
+     "Then listen."
+    ],
+    [
+     256.73,
+     "About a hundred elements each have their own kind of atom."
+    ],
+    [
+     260.67,
+     "Atoms of different elements can join in countless ways, like letters making words."
+    ],
+    [
+     266.24,
+     "You will see that in the next lessons."
+    ],
+    [
+     269.37,
+     "Remember."
+    ],
+    [
+     269.98,
+     "An element has only one kind of atom."
+    ],
+    [
+     272.5,
+     "A molecule is two or more atoms joined."
+    ],
+    [
+     275.16,
+     "A symbol starts with a capital letter, and the small number in a formula counts the atoms."
+    ],
+    [
+     281.84,
+     "Great work! Now practise lesson 6.3 on Camday."
+    ]
+   ],
+   "times": {
+    "s7u06v3k1": 59.92,
+    "s7u06v3k2": 89.3,
+    "s7u06v3k3": 129.96,
+    "s7u06v3k4": 168.42,
+    "s7u06v3k5": 183.13,
+    "s7u06v3k6": 209.88,
+    "s7u06v3k7": 242.93
+   },
+   "chapters": [
+    [
+     7.11,
+     "A hundred building blocks"
+    ],
+    [
+     32.1,
+     "Elements and atoms"
+    ],
+    [
+     60.72,
+     "Chemical symbols"
+    ],
+    [
+     90.11,
+     "Molecules and formulae"
+    ],
+    [
+     116.45,
+     "Predict: element or not?"
+    ],
+    [
+     142.89,
+     "Reading a formula"
+    ],
+    [
+     169.22,
+     "New situation: the gas in a light bulb"
+    ],
+    [
+     194.42,
+     "Common mistake: Co or CO?"
+    ],
+    [
+     224.37,
+     "Count the atoms"
+    ],
+    [
+     243.73,
+     "Back to the building blocks"
+    ]
+   ],
+   "rev": {
+    "s7u06v3k1": 32.1,
+    "s7u06v3k2": 60.72,
+    "s7u06v3k3": 116.45,
+    "s7u06v3k4": 142.89,
+    "s7u06v3k5": 169.22,
+    "s7u06v3k6": 194.42,
+    "s7u06v3k7": 224.37
+   },
+   "up": false
   }
  }
 }

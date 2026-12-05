@@ -1,0 +1,327 @@
+1
+00:00:06,370 --> 00:00:10,640
+Put some ice in a beaker over a flame, with a thermometer in it.
+
+2
+00:00:10,690 --> 00:00:12,810
+The flame heats it all the time.
+
+3
+00:00:12,860 --> 00:00:15,510
+So the temperature should keep going up.
+
+4
+00:00:15,560 --> 00:00:16,740
+Should it?
+
+5
+00:00:16,790 --> 00:00:25,260
+By the end of this lesson you will read the graph of what really happens, and explain it with particles.
+
+6
+00:00:25,310 --> 00:00:30,340
+A change of state is when a substance changes between solid, liquid and gas.
+
+7
+00:00:30,390 --> 00:00:35,370
+It is still the same substance: ice, water and steam are all water.
+
+8
+00:00:35,420 --> 00:00:37,250
+Solid to liquid is melting.
+
+9
+00:00:37,300 --> 00:00:39,550
+Liquid back to solid is freezing.
+
+10
+00:00:39,600 --> 00:00:42,410
+Liquid to gas is boiling, or evaporating.
+
+11
+00:00:42,460 --> 00:00:45,530
+And gas back to liquid is condensing.
+
+12
+00:00:45,580 --> 00:00:46,230
+Your turn.
+
+13
+00:00:46,280 --> 00:00:49,220
+Match each change of state to what happens.
+
+14
+00:00:49,270 --> 00:00:52,780
+Pause the video and match them.
+
+15
+00:00:52,830 --> 00:00:55,550
+Heating gives the particles more energy.
+
+16
+00:00:55,600 --> 00:01:04,020
+In a solid they vibrate harder and harder, until they break out of their fixed pattern and start to slide past each other.
+
+17
+00:01:04,070 --> 00:01:05,680
+The solid melts.
+
+18
+00:01:05,730 --> 00:01:12,860
+Heat the liquid more, and the particles move fast enough to escape from it and spread out as a gas.
+
+19
+00:01:12,910 --> 00:01:18,890
+Evaporating happens only at the surface, at any temperature: that is how a puddle dries.
+
+20
+00:01:18,940 --> 00:01:24,770
+Boiling happens all through the liquid, at one temperature, the boiling point.
+
+21
+00:01:24,820 --> 00:01:25,480
+Your turn.
+
+22
+00:01:25,530 --> 00:01:28,010
+Complete the sentence about melting.
+
+23
+00:01:28,060 --> 00:01:32,440
+Pause the video and type the missing words.
+
+24
+00:01:32,490 --> 00:01:33,600
+Back to the ice.
+
+25
+00:01:33,650 --> 00:01:35,770
+It starts at minus 20 degrees.
+
+26
+00:01:35,820 --> 00:01:41,370
+Watch the thermometer and the graph as the ice warms up.
+
+27
+00:01:41,420 --> 00:01:44,840
+Now the ice reaches 0 degrees and begins to melt.
+
+28
+00:01:44,890 --> 00:01:47,300
+The flame keeps heating it.
+
+29
+00:01:47,350 --> 00:01:47,850
+Predict.
+
+30
+00:01:47,900 --> 00:01:51,700
+What will the thermometer show while the ice is melting?
+
+31
+00:01:51,750 --> 00:01:54,950
+Pause the video and choose.
+
+32
+00:01:55,000 --> 00:01:55,370
+Watch.
+
+33
+00:01:55,420 --> 00:01:56,560
+The line is flat.
+
+34
+00:01:56,610 --> 00:02:01,020
+The temperature stays at 0 degrees until all the ice has melted.
+
+35
+00:02:01,070 --> 00:02:04,670
+Then the water warms up again.
+
+36
+00:02:04,720 --> 00:02:06,950
+At 100 degrees the water boils.
+
+37
+00:02:07,000 --> 00:02:13,000
+Once more the line is flat, while the water turns into steam.
+
+38
+00:02:13,050 --> 00:02:15,770
+Here is my thinking about the flat parts.
+
+39
+00:02:15,820 --> 00:02:22,600
+The flame still gives energy, but the particles do not move faster, so the temperature does not rise.
+
+40
+00:02:22,650 --> 00:02:29,310
+The energy is used to pull the particles apart, out of their pattern, or out of the liquid.
+
+41
+00:02:29,360 --> 00:02:32,380
+So each flat part tells you a temperature.
+
+42
+00:02:32,430 --> 00:02:36,190
+The first is the melting point, 0 degrees for water.
+
+43
+00:02:36,240 --> 00:02:40,030
+The second is the boiling point, 100 degrees.
+
+44
+00:02:40,080 --> 00:02:40,720
+Your turn.
+
+45
+00:02:40,770 --> 00:02:41,750
+Read the graph.
+
+46
+00:02:41,800 --> 00:02:45,620
+Pause the video and type the answer.
+
+47
+00:02:45,670 --> 00:02:49,330
+Fill a glass with iced water and leave it on the table.
+
+48
+00:02:49,380 --> 00:02:53,860
+After a few minutes, its outside is covered in tiny drops of water.
+
+49
+00:02:53,910 --> 00:02:58,130
+The glass was dry, and water cannot leak through glass.
+
+50
+00:02:58,180 --> 00:02:58,670
+Predict.
+
+51
+00:02:58,720 --> 00:03:00,730
+Where did the drops come from?
+
+52
+00:03:00,780 --> 00:03:03,990
+Pause the video and choose.
+
+53
+00:03:04,040 --> 00:03:07,800
+The air around us always holds some water vapour, a gas.
+
+54
+00:03:07,850 --> 00:03:13,640
+When it touches the cold glass, its particles slow down and come together as a liquid.
+
+55
+00:03:13,690 --> 00:03:16,030
+The water vapour condenses.
+
+56
+00:03:16,080 --> 00:03:17,700
+Look at a boiling kettle.
+
+57
+00:03:17,750 --> 00:03:20,430
+Many people say the white cloud is steam.
+
+58
+00:03:20,480 --> 00:03:26,580
+Look closer: just above the spout there is a small gap where you see nothing at all.
+
+59
+00:03:26,630 --> 00:03:27,270
+Your turn.
+
+60
+00:03:27,320 --> 00:03:30,020
+Complete the sentences about the kettle.
+
+61
+00:03:30,070 --> 00:03:34,370
+Pause the video and type the missing words.
+
+62
+00:03:34,420 --> 00:03:36,110
+Steam is an invisible gas.
+
+63
+00:03:36,160 --> 00:03:41,020
+As it meets the cooler air, it condenses into tiny drops of liquid water.
+
+64
+00:03:41,070 --> 00:03:43,720
+That is the white cloud you see.
+
+65
+00:03:43,770 --> 00:03:45,890
+Changes of state are everywhere.
+
+66
+00:03:45,940 --> 00:03:47,650
+A puddle dries in the sun.
+
+67
+00:03:47,700 --> 00:03:50,090
+A window mists up on a cold morning.
+
+68
+00:03:50,140 --> 00:03:52,260
+An ice lolly drips on a hot day.
+
+69
+00:03:52,310 --> 00:03:54,500
+A pond freezes in winter.
+
+70
+00:03:54,550 --> 00:03:55,190
+Your turn.
+
+71
+00:03:55,240 --> 00:03:58,370
+Match each observation to its change of state.
+
+72
+00:03:58,420 --> 00:04:01,920
+Pause the video and match them.
+
+73
+00:04:01,970 --> 00:04:03,370
+Go back to the start.
+
+74
+00:04:03,420 --> 00:04:09,230
+Explain to yourself why the temperature stopped rising, even though the flame was on.
+
+75
+00:04:09,280 --> 00:04:14,610
+Then listen.
+
+76
+00:04:14,660 --> 00:04:22,090
+While a substance melts or boils, the energy is used to pull its particles apart, not to make them move faster.
+
+77
+00:04:22,140 --> 00:04:27,030
+So the temperature stays the same, and the heating curve is flat.
+
+78
+00:04:27,080 --> 00:04:27,660
+Remember.
+
+79
+00:04:27,710 --> 00:04:31,700
+Melting, freezing, boiling or evaporating, and condensing.
+
+80
+00:04:31,750 --> 00:04:37,000
+Particles gain energy when a substance is heated, and lose it when it cools.
+
+81
+00:04:37,050 --> 00:04:39,150
+And steam is invisible.
+
+82
+00:04:39,200 --> 00:04:44,350
+Great work! Now practise lesson 6.2 on Camday.
