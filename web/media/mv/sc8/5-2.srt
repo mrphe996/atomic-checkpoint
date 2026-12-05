@@ -1,0 +1,191 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,620
+Stage 8 Science.
+
+3
+00:00:02,670 --> 00:00:04,560
+Lesson 5.2: Separating mixtures.
+
+4
+00:00:04,610 --> 00:00:12,940
+In this lesson, you will learn to choose a method to separate a mixture, and use paper chromatography to separate and identify substances.
+
+5
+00:00:12,990 --> 00:00:23,240
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,290 --> 00:00:27,730
+Because mixtures aren't chemically joined, we can separate them physically.
+
+7
+00:00:27,780 --> 00:00:31,140
+Handpicking removes large pieces by hand or with forceps.
+
+8
+00:00:31,190 --> 00:00:36,540
+Sieving separates large particles from small ones: the small ones fall through.
+
+9
+00:00:36,590 --> 00:00:40,550
+Filtration separates an insoluble solid from a liquid.
+
+10
+00:00:40,600 --> 00:00:44,920
+The liquid passes through filter paper and is collected as the filtrate,
+
+11
+00:00:44,970 --> 00:00:48,240
+while the solid stays behind as the residue.
+
+12
+00:00:48,290 --> 00:00:52,450
+Evaporation separates a dissolved solute from a solution.
+
+13
+00:00:52,500 --> 00:00:56,300
+Heat it, the solvent evaporates, and the solute is left behind,
+
+14
+00:00:56,350 --> 00:00:58,550
+like salt from salt water.
+
+15
+00:00:58,600 --> 00:01:01,330
+Distillation collects the solvent.
+
+16
+00:01:01,380 --> 00:01:06,410
+The mixture is heated; the substance with the lowest boiling point evaporates first,
+
+17
+00:01:06,460 --> 00:01:10,450
+then cools and condenses back into a liquid, called the distillate.
+
+18
+00:01:10,500 --> 00:01:13,580
+This can turn salt water into pure water.
+
+19
+00:01:13,630 --> 00:01:16,560
+A dot of black felt-tip ink is put on a
+
+20
+00:01:16,610 --> 00:01:19,490
+pencil line near the bottom of a strip of paper.
+
+21
+00:01:19,540 --> 00:01:21,450
+The bottom edge stands in water.
+
+22
+00:01:21,500 --> 00:01:23,830
+Predict: will the ink stay as one black
+
+23
+00:01:23,880 --> 00:01:26,090
+spot as the water soaks up the paper?
+
+24
+00:01:26,140 --> 00:01:27,790
+Pause and decide.
+
+25
+00:01:27,840 --> 00:01:33,060
+Watch. The water soaks slowly up the paper, past the ink spot.
+
+26
+00:01:33,110 --> 00:01:38,150
+The black ink separates into three coloured spots at different heights:
+
+27
+00:01:38,200 --> 00:01:41,210
+yellow at the top, then red, then blue.
+
+28
+00:01:41,260 --> 00:01:43,210
+Explain what you saw.
+
+29
+00:01:43,260 --> 00:01:45,100
+Black ink is a mixture of dyes.
+
+30
+00:01:45,150 --> 00:01:47,040
+Each dye dissolves in the water,
+
+31
+00:01:47,090 --> 00:01:51,170
+but travels up the paper at a different speed, so the dyes separate.
+
+32
+00:01:51,220 --> 00:01:52,990
+The yellow dye moved furthest.
+
+33
+00:01:53,040 --> 00:01:55,170
+This method is paper chromatography.
+
+34
+00:01:55,220 --> 00:01:57,720
+A pure substance would give only one spot.
+
+35
+00:01:57,770 --> 00:02:00,760
+Pause and explain it in your own words.
+
+36
+00:02:00,810 --> 00:02:05,610
+Chromatography separates substances that dissolve in the same solvent,
+
+37
+00:02:05,660 --> 00:02:06,880
+like the dyes in ink.
+
+38
+00:02:06,930 --> 00:02:10,040
+Draw a pencil line near the bottom of special paper,
+
+39
+00:02:10,090 --> 00:02:11,070
+add a dot of ink,
+
+40
+00:02:11,120 --> 00:02:14,350
+and dip the end in a solvent such as water or alcohol,
+
+41
+00:02:14,400 --> 00:02:17,130
+keeping the line above the solvent.
+
+42
+00:02:17,180 --> 00:02:21,670
+As the solvent soaks up the paper, it carries the dyes with it.
+
+43
+00:02:21,720 --> 00:02:25,710
+Each dye travels at a different speed, so they separate into spots.
+
+44
+00:02:25,760 --> 00:02:27,890
+The result is called a chromatogram.
+
+45
+00:02:27,940 --> 00:02:32,000
+This brown ink contains three dyes: blue, red and yellow.
+
+46
+00:02:32,050 --> 00:02:36,130
+A pure substance gives just one spot, like this red ink.
+
+47
+00:02:36,180 --> 00:02:41,290
+Chromatography is used to check the nutritional value of food, measure blood glucose,
+
+48
+00:02:41,340 --> 00:02:43,441
+and test water for pollution.
