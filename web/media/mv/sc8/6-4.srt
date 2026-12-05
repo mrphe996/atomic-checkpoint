@@ -1,0 +1,191 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 8 Science.
+
+3
+00:00:02,670 --> 00:00:04,690
+Lesson 6.4: The reactivity series.
+
+4
+00:00:04,740 --> 00:00:13,510
+In this lesson, you will learn to use the reactivity series to predict reactions, and describe uses such as galvanising and catalytic converters.
+
+5
+00:00:13,560 --> 00:00:23,820
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,870 --> 00:00:25,080
+Do you see a pattern?
+
+7
+00:00:25,130 --> 00:00:30,490
+A metal that reacts strongly with oxygen also reacts strongly with water and dilute acids.
+
+8
+00:00:30,540 --> 00:00:35,170
+So we can list metals from most reactive to least reactive: potassium, sodium,
+
+9
+00:00:35,220 --> 00:00:37,450
+calcium, magnesium, zinc...
+
+10
+00:00:37,500 --> 00:00:40,530
+...then iron, copper, silver and gold.
+
+11
+00:00:40,580 --> 00:00:42,680
+This list is the reactivity series,
+
+12
+00:00:42,730 --> 00:00:46,230
+and it helps us predict how a metal will react.
+
+13
+00:00:46,280 --> 00:00:48,180
+We use it every day.
+
+14
+00:00:48,230 --> 00:00:50,810
+Steel is galvanised with a coating of zinc,
+
+15
+00:00:50,860 --> 00:00:56,410
+which forms a protective oxide layer that keeps air and water away from the iron.
+
+16
+00:00:56,460 --> 00:01:01,360
+Catalytic converters use platinum, palladium and rhodium as catalysts:
+
+17
+00:01:01,410 --> 00:01:05,510
+substances that speed up a reaction without being changed themselves.
+
+18
+00:01:05,560 --> 00:01:08,810
+They turn harmful exhaust gases into less harmful ones,
+
+19
+00:01:08,860 --> 00:01:13,370
+but these metals are rare, costly and mined in only a few places.
+
+20
+00:01:13,420 --> 00:01:17,430
+A strip of zinc is put into blue copper sulfate solution.
+
+21
+00:01:17,480 --> 00:01:21,260
+A strip of copper is put into colourless zinc sulfate solution.
+
+22
+00:01:21,310 --> 00:01:24,180
+Predict: in which beaker will a reaction happen?
+
+23
+00:01:24,230 --> 00:01:25,880
+Pause and decide.
+
+24
+00:01:25,930 --> 00:01:30,330
+Watch. Both beakers are left for twenty minutes.
+
+25
+00:01:30,380 --> 00:01:32,300
+In the first beaker,
+
+26
+00:01:32,350 --> 00:01:35,640
+the blue colour fades and brown copper coats the zinc.
+
+27
+00:01:35,690 --> 00:01:38,570
+Nothing happens in the second beaker.
+
+28
+00:01:38,620 --> 00:01:40,580
+Explain what you saw.
+
+29
+00:01:40,630 --> 00:01:42,640
+Zinc is more reactive than copper,
+
+30
+00:01:42,690 --> 00:01:45,070
+so it pushes copper out of its compound:
+
+31
+00:01:45,120 --> 00:01:48,460
+zinc plus copper sulfate gives zinc sulfate plus copper.
+
+32
+00:01:48,510 --> 00:01:50,400
+This is a displacement reaction.
+
+33
+00:01:50,450 --> 00:01:54,150
+Copper is less reactive than zinc, so it cannot displace zinc.
+
+34
+00:01:54,200 --> 00:01:57,160
+Pause and explain it in your own words.
+
+35
+00:01:57,210 --> 00:01:59,550
+Now it is your turn to shine!
+
+36
+00:01:59,600 --> 00:02:04,120
+Pause the video after each question and try to answer it first.
+
+37
+00:02:04,170 --> 00:02:09,080
+Question 1: Write the word equation for magnesium burning in oxygen.
+
+38
+00:02:09,130 --> 00:02:10,980
+Pause the video now.
+
+39
+00:02:11,030 --> 00:02:15,840
+Answer: magnesium + oxygen → magnesium oxide.
+
+40
+00:02:15,890 --> 00:02:20,020
+Question 2: Why are sodium and potassium stored in oil?
+
+41
+00:02:20,070 --> 00:02:21,920
+Pause the video now.
+
+42
+00:02:21,970 --> 00:02:26,790
+Answer: They react very quickly with oxygen in the air.
+
+43
+00:02:26,840 --> 00:02:32,150
+Question 3: What salt forms when zinc reacts with dilute hydrochloric acid?
+
+44
+00:02:32,200 --> 00:02:34,050
+Pause the video now.
+
+45
+00:02:34,100 --> 00:02:38,160
+Answer: Zinc chloride (plus hydrogen gas).
+
+46
+00:02:38,210 --> 00:02:42,410
+Question 4: Which is more reactive: copper or magnesium?
+
+47
+00:02:42,460 --> 00:02:44,320
+Pause the video now.
+
+48
+00:02:44,370 --> 00:02:49,154
+Answer: Magnesium – it is higher in the reactivity series.

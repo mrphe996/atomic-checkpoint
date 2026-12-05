@@ -1,0 +1,95 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 8 Science.
+
+3
+00:00:02,660 --> 00:00:04,790
+Lesson 6.3: Metals and dilute acids.
+
+4
+00:00:04,840 --> 00:00:13,880
+In this lesson, you will learn to describe how metals react with dilute acids to form salts and hydrogen, and explain inert substances and impurities.
+
+5
+00:00:13,930 --> 00:00:24,150
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,200 --> 00:00:28,350
+Metals react with dilute acids to make a metal salt and hydrogen gas.
+
+7
+00:00:28,400 --> 00:00:32,240
+The salt depends on the acid: hydrochloric acid makes chlorides,
+
+8
+00:00:32,290 --> 00:00:35,950
+sulfuric acid makes sulfates, and nitric acid makes nitrates.
+
+9
+00:00:36,000 --> 00:00:41,120
+Sodium and potassium react far too violently with acids to try in the lab!
+
+10
+00:00:41,170 --> 00:00:47,720
+Magnesium fizzes vigorously in dilute hydrochloric acid, making magnesium chloride and hydrogen.
+
+11
+00:00:47,770 --> 00:00:51,200
+Zinc reacts more slowly, and copper doesn't react at all.
+
+12
+00:00:51,250 --> 00:00:56,560
+Even fizzy drinks are acidic, so aluminium cans need a plastic lining inside.
+
+13
+00:00:56,610 --> 00:01:01,160
+Gold and silver don't react with dilute acids, water or oxygen.
+
+14
+00:01:01,210 --> 00:01:05,380
+A substance that doesn't react with other substances is called inert.
+
+15
+00:01:05,430 --> 00:01:09,730
+Sometimes reactions make a mixture of products, and only one is wanted.
+
+16
+00:01:09,780 --> 00:01:12,610
+The rest are impurities, which must be removed,
+
+17
+00:01:12,660 --> 00:01:15,460
+for example from medicines and food.
+
+18
+00:01:15,510 --> 00:01:19,430
+The same mass of four metal powders is added, in turn,
+
+19
+00:01:19,480 --> 00:01:22,350
+to the same volume of dilute hydrochloric acid.
+
+20
+00:01:22,400 --> 00:01:25,060
+The temperature rise is measured.
+
+21
+00:01:25,110 --> 00:01:28,990
+Magnesium makes the acid 18 degrees warmer, zinc 6,
+
+22
+00:01:29,040 --> 00:01:33,210
+iron 3 and copper does not change the temperature at all.
+
+23
+00:01:33,260 --> 00:01:37,030
+Pause and decide: why can the temperature rise be
+
+24
+00:01:37,080 --> 00:01:40,382
+used to put the metals in order of reactivity?

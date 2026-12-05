@@ -366016,6 +366016,758 @@
    "up": true,
    "burned": true,
    "reframed": true
+  },
+  "6.1": {
+   "src": "media/mv/sc8/6-1.mp4?v=7112943",
+   "poster": "media/mv/sc8/6-1_poster.jpg",
+   "srt": "media/mv/sc8/6-1.srt",
+   "dur": 176.88,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 6.1: Metals and oxygen."
+    ],
+    [
+     4.47,
+     "In this lesson, you will learn to describe how metals react with oxygen, write word equations and compare ways of extracting iron."
+    ],
+    [
+     12.34,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.6,
+     "Welcome to Unit 6: Chemical Reactivity."
+    ],
+    [
+     26.42,
+     "Car exhausts release harmful gases like carbon monoxide."
+    ],
+    [
+     30.56,
+     "Catalytic converters use rare, expensive metals to turn them into less harmful ones."
+    ],
+    [
+     35.68,
+     "Why do some metals react so easily, while others hardly react at all?"
+    ],
+    [
+     39.89,
+     "Let's find out."
+    ],
+    [
+     41.45,
+     "Strips of magnesium, copper and gold are each held in a hot flame."
+    ],
+    [
+     46.1,
+     "Predict: which metal will react most strongly with the oxygen in the air,"
+    ],
+    [
+     50.58,
+     "and which will not react at all?"
+    ],
+    [
+     52.54,
+     "Pause and decide."
+    ],
+    [
+     54.24,
+     "Watch. Each metal is held in the flame for the same time."
+    ],
+    [
+     59.25,
+     "The magnesium burns with a dazzling white flame."
+    ],
+    [
+     62.98,
+     "The copper turns black on the surface."
+    ],
+    [
+     65.35,
+     "The gold does not change."
+    ],
+    [
+     67.57,
+     "Explain what you saw."
+    ],
+    [
+     69.58,
+     "Magnesium is very reactive: it burns, forming white magnesium oxide."
+    ],
+    [
+     73.71,
+     "Copper is less reactive: only its surface reacts, forming black copper oxide."
+    ],
+    [
+     78.39,
+     "Gold is unreactive and does not react with oxygen, even when heated."
+    ],
+    [
+     82.53,
+     "Metal plus oxygen gives metal oxide."
+    ],
+    [
+     84.72,
+     "Pause and explain it in your own words."
+    ],
+    [
+     87.74,
+     "Most metals react with oxygen to form a metal oxide:"
+    ],
+    [
+     91.51,
+     "metal plus oxygen gives metal oxide."
+    ],
+    [
+     93.71,
+     "But how fast they react depends on their reactivity."
+    ],
+    [
+     96.88,
+     "Potassium and sodium react so violently with oxygen that they're stored in oil,"
+    ],
+    [
+     101.7,
+     "to keep air away from them."
+    ],
+    [
+     104.01,
+     "Calcium and magnesium are less reactive, but still react well."
+    ],
+    [
+     108.55,
+     "Magnesium burns in oxygen with a dazzling white flame, forming magnesium oxide."
+    ],
+    [
+     114.03,
+     "Iron and zinc react slowly with oxygen."
+    ],
+    [
+     117.18,
+     "That's why rust forms over time."
+    ],
+    [
+     119.15,
+     "Copper is even less reactive: it only reacts when heated,"
+    ],
+    [
+     122.67,
+     "slowly forming black copper oxide."
+    ],
+    [
+     125.42,
+     "Silver and gold don't react with oxygen, even when heated."
+    ],
+    [
+     129.73,
+     "They keep their shine for a very long time,"
+    ],
+    [
+     132.37,
+     "which makes them perfect for jewellery and coins."
+    ],
+    [
+     136.04,
+     "Iron isn't found pure in nature."
+    ],
+    [
+     138.59,
+     "It's in rocks called ores, like haematite, which contains iron oxide."
+    ],
+    [
+     142.79,
+     "In a blast furnace, the ore reacts with carbon monoxide to produce iron,"
+    ],
+    [
+     147.17,
+     "but this releases a lot of carbon dioxide, a greenhouse gas."
+    ],
+    [
+     151.5,
+     "Another method is electrolysis:"
+    ],
+    [
+     154.11,
+     "passing an electric current through molten iron oxide splits it into iron and oxygen."
+    ],
+    [
+     159.25,
+     "It's more expensive and uses lots of electricity,"
+    ],
+    [
+     162.21,
+     "so it's only more sustainable when that electricity comes from renewable sources."
+    ],
+    [
+     167.11,
+     "Very reactive metals like sodium and potassium can only be extracted by electrolysis."
+    ]
+   ],
+   "times": {
+    "s8u06v1k1": 53.91,
+    "s8u06v1k2": 87.41,
+    "s8u06v1k3": 103.71,
+    "s8u06v1k4": 119.01,
+    "s8u06v1k5": 135.71,
+    "s8u06v1k6": 151.31,
+    "s8u06v1k7": 172.41
+   },
+   "chapters": [
+    [
+     22.6,
+     "Chemical Reactivity"
+    ],
+    [
+     41.45,
+     "Predict, watch, explain: heating three metals"
+    ],
+    [
+     87.74,
+     "How do metals react with oxygen?"
+    ],
+    [
+     136.04,
+     "Extracting iron"
+    ]
+   ],
+   "rev": {
+    "s8u06v1k1": 41.449,
+    "s8u06v1k2": 41.449,
+    "s8u06v1k3": 87.739,
+    "s8u06v1k4": 87.739,
+    "s8u06v1k5": 87.739,
+    "s8u06v1k6": 136.03900000000002,
+    "s8u06v1k7": 136.03900000000002
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "6.2": {
+   "src": "media/mv/sc8/6-2.mp4?v=3739890",
+   "poster": "media/mv/sc8/6-2_poster.jpg",
+   "srt": "media/mv/sc8/6-2.srt",
+   "dur": 107.9,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 6.2: Metals and water."
+    ],
+    [
+     4.41,
+     "In this lesson, you will learn to describe how metals react with water to form hydroxides and hydrogen, and spot anomalous results."
+    ],
+    [
+     12.34,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.6,
+     "Many metals react with water to form a metal hydroxide and hydrogen gas."
+    ],
+    [
+     26.99,
+     "Potassium reacts even more violently than sodium:"
+    ],
+    [
+     29.97,
+     "it whizzes around on the water's surface,"
+    ],
+    [
+     32.47,
+     "and the heat can make the hydrogen burn."
+    ],
+    [
+     35.56,
+     "Calcium is less reactive."
+    ],
+    [
+     37.82,
+     "It reacts steadily with water,"
+    ],
+    [
+     39.66,
+     "forming hydrogen bubbles and a milky white precipitate of calcium hydroxide."
+    ],
+    [
+     44.31,
+     "Test the solutions with Universal Indicator, and you'll find they're alkaline."
+    ],
+    [
+     49.76,
+     "Magnesium reacts only slowly with cold water."
+    ],
+    [
+     53.26,
+     "Heated, it reacts with hot water or steam,"
+    ],
+    [
+     55.85,
+     "but forms magnesium oxide instead of the hydroxide, an unexpected result,"
+    ],
+    [
+     60.35,
+     "called an anomaly."
+    ],
+    [
+     62.11,
+     "Zinc and iron only react with hot water, and copper,"
+    ],
+    [
+     66.09,
+     "silver and gold don't react with water at all."
+    ],
+    [
+     69.61,
+     "A small piece of calcium is dropped into cold water,"
+    ],
+    [
+     73.42,
+     "and the hydrogen it gives off is collected and measured every minute."
+    ],
+    [
+     78.34,
+     "The volume rises quickly at first,"
+    ],
+    [
+     81.19,
+     "then levels off at about 80 cubic centimetres when the calcium is used up."
+    ],
+    [
+     86.45,
+     "When the same mass of magnesium ribbon is used instead,"
+    ],
+    [
+     90.57,
+     "only a few bubbles form: less than 1 cubic centimetre in five minutes."
+    ],
+    [
+     95.55,
+     "Pause and decide: which metal is more reactive with water,"
+    ],
+    [
+     99.89,
+     "and what evidence from the data supports your answer?"
+    ]
+   ],
+   "times": {
+    "s8u06v2k1": 35.2,
+    "s8u06v2k2": 44.1,
+    "s8u06v2k3": 49.6,
+    "s8u06v2k4": 61.8,
+    "s8u06v2k5": 69.4,
+    "s8u06v2k6": 86.3,
+    "s8u06v2k7": 103.3
+   },
+   "chapters": [
+    [
+     22.6,
+     "How do metals react with water?"
+    ],
+    [
+     69.61,
+     "Data: hydrogen made by metals in cold water"
+    ]
+   ],
+   "rev": {
+    "s8u06v2k1": 22.599,
+    "s8u06v2k2": 22.599,
+    "s8u06v2k3": 22.599,
+    "s8u06v2k4": 22.599,
+    "s8u06v2k5": 22.599,
+    "s8u06v2k6": 69.609,
+    "s8u06v2k7": 69.609
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "6.3": {
+   "src": "media/mv/sc8/6-3.mp4?v=4034619",
+   "poster": "media/mv/sc8/6-3_poster.jpg",
+   "srt": "media/mv/sc8/6-3.srt",
+   "dur": 104.63,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 6.3: Metals and dilute acids."
+    ],
+    [
+     4.84,
+     "In this lesson, you will learn to describe how metals react with dilute acids to form salts and hydrogen, and explain inert substances and impurities."
+    ],
+    [
+     13.93,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.2,
+     "Metals react with dilute acids to make a metal salt and hydrogen gas."
+    ],
+    [
+     28.4,
+     "The salt depends on the acid: hydrochloric acid makes chlorides,"
+    ],
+    [
+     32.29,
+     "sulfuric acid makes sulfates, and nitric acid makes nitrates."
+    ],
+    [
+     36.0,
+     "Sodium and potassium react far too violently with acids to try in the lab!"
+    ],
+    [
+     41.17,
+     "Magnesium fizzes vigorously in dilute hydrochloric acid, making magnesium chloride and hydrogen."
+    ],
+    [
+     47.77,
+     "Zinc reacts more slowly, and copper doesn't react at all."
+    ],
+    [
+     51.25,
+     "Even fizzy drinks are acidic, so aluminium cans need a plastic lining inside."
+    ],
+    [
+     56.61,
+     "Gold and silver don't react with dilute acids, water or oxygen."
+    ],
+    [
+     61.21,
+     "A substance that doesn't react with other substances is called inert."
+    ],
+    [
+     65.43,
+     "Sometimes reactions make a mixture of products, and only one is wanted."
+    ],
+    [
+     69.78,
+     "The rest are impurities, which must be removed,"
+    ],
+    [
+     72.66,
+     "for example from medicines and food."
+    ],
+    [
+     75.51,
+     "The same mass of four metal powders is added, in turn,"
+    ],
+    [
+     79.48,
+     "to the same volume of dilute hydrochloric acid."
+    ],
+    [
+     82.4,
+     "The temperature rise is measured."
+    ],
+    [
+     85.11,
+     "Magnesium makes the acid 18 degrees warmer, zinc 6,"
+    ],
+    [
+     89.04,
+     "iron 3 and copper does not change the temperature at all."
+    ],
+    [
+     93.26,
+     "Pause and decide: why can the temperature rise be"
+    ],
+    [
+     97.08,
+     "used to put the metals in order of reactivity?"
+    ]
+   ],
+   "times": {
+    "s8u06v3k1": 35.8,
+    "s8u06v3k2": 41.0,
+    "s8u06v3k3": 51.2,
+    "s8u06v3k4": 56.4,
+    "s8u06v3k5": 65.3,
+    "s8u06v3k6": 75.2,
+    "s8u06v3k7": 100.1
+   },
+   "chapters": [
+    [
+     24.2,
+     "How do metals react with dilute acids?"
+    ],
+    [
+     75.51,
+     "Data: temperature rise when metals react with acid"
+    ]
+   ],
+   "rev": {
+    "s8u06v3k1": 24.199,
+    "s8u06v3k2": 24.199,
+    "s8u06v3k3": 24.199,
+    "s8u06v3k4": 24.199,
+    "s8u06v3k5": 24.199,
+    "s8u06v3k6": 24.199,
+    "s8u06v3k7": 75.509
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "6.4": {
+   "src": "media/mv/sc8/6-4.mp4?v=5793482",
+   "poster": "media/mv/sc8/6-4_poster.jpg",
+   "srt": "media/mv/sc8/6-4.srt",
+   "dur": 173.4,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 8 Science."
+    ],
+    [
+     2.67,
+     "Lesson 6.4: The reactivity series."
+    ],
+    [
+     4.74,
+     "In this lesson, you will learn to use the reactivity series to predict reactions, and describe uses such as galvanising and catalytic converters."
+    ],
+    [
+     13.56,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.87,
+     "Do you see a pattern?"
+    ],
+    [
+     25.13,
+     "A metal that reacts strongly with oxygen also reacts strongly with water and dilute acids."
+    ],
+    [
+     30.54,
+     "So we can list metals from most reactive to least reactive: potassium, sodium,"
+    ],
+    [
+     35.22,
+     "calcium, magnesium, zinc..."
+    ],
+    [
+     37.5,
+     "...then iron, copper, silver and gold."
+    ],
+    [
+     40.58,
+     "This list is the reactivity series,"
+    ],
+    [
+     42.73,
+     "and it helps us predict how a metal will react."
+    ],
+    [
+     46.28,
+     "We use it every day."
+    ],
+    [
+     48.23,
+     "Steel is galvanised with a coating of zinc,"
+    ],
+    [
+     50.86,
+     "which forms a protective oxide layer that keeps air and water away from the iron."
+    ],
+    [
+     56.46,
+     "Catalytic converters use platinum, palladium and rhodium as catalysts:"
+    ],
+    [
+     61.41,
+     "substances that speed up a reaction without being changed themselves."
+    ],
+    [
+     65.56,
+     "They turn harmful exhaust gases into less harmful ones,"
+    ],
+    [
+     68.86,
+     "but these metals are rare, costly and mined in only a few places."
+    ],
+    [
+     73.42,
+     "A strip of zinc is put into blue copper sulfate solution."
+    ],
+    [
+     77.48,
+     "A strip of copper is put into colourless zinc sulfate solution."
+    ],
+    [
+     81.31,
+     "Predict: in which beaker will a reaction happen?"
+    ],
+    [
+     84.23,
+     "Pause and decide."
+    ],
+    [
+     85.93,
+     "Watch. Both beakers are left for twenty minutes."
+    ],
+    [
+     90.38,
+     "In the first beaker,"
+    ],
+    [
+     92.35,
+     "the blue colour fades and brown copper coats the zinc."
+    ],
+    [
+     95.69,
+     "Nothing happens in the second beaker."
+    ],
+    [
+     98.62,
+     "Explain what you saw."
+    ],
+    [
+     100.63,
+     "Zinc is more reactive than copper,"
+    ],
+    [
+     102.69,
+     "so it pushes copper out of its compound:"
+    ],
+    [
+     105.12,
+     "zinc plus copper sulfate gives zinc sulfate plus copper."
+    ],
+    [
+     108.51,
+     "This is a displacement reaction."
+    ],
+    [
+     110.45,
+     "Copper is less reactive than zinc, so it cannot displace zinc."
+    ],
+    [
+     114.2,
+     "Pause and explain it in your own words."
+    ],
+    [
+     117.21,
+     "Now it is your turn to shine!"
+    ],
+    [
+     119.6,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     124.17,
+     "Question 1: Write the word equation for magnesium burning in oxygen."
+    ],
+    [
+     129.13,
+     "Pause the video now."
+    ],
+    [
+     131.03,
+     "Answer: magnesium + oxygen → magnesium oxide."
+    ],
+    [
+     135.89,
+     "Question 2: Why are sodium and potassium stored in oil?"
+    ],
+    [
+     140.07,
+     "Pause the video now."
+    ],
+    [
+     141.97,
+     "Answer: They react very quickly with oxygen in the air."
+    ],
+    [
+     146.84,
+     "Question 3: What salt forms when zinc reacts with dilute hydrochloric acid?"
+    ],
+    [
+     152.2,
+     "Pause the video now."
+    ],
+    [
+     154.1,
+     "Answer: Zinc chloride (plus hydrogen gas)."
+    ],
+    [
+     158.21,
+     "Question 4: Which is more reactive: copper or magnesium?"
+    ],
+    [
+     162.46,
+     "Pause the video now."
+    ],
+    [
+     164.37,
+     "Answer: Magnesium – it is higher in the reactivity series."
+    ]
+   ],
+   "times": {
+    "s8u06v4k1": 40.37,
+    "s8u06v4k2": 56.07,
+    "s8u06v4k3": 85.57,
+    "s8u06v4k4": 116.87,
+    "s8u06v4k5": 130.87,
+    "s8u06v4k6": 141.87,
+    "s8u06v4k7": 152.07
+   },
+   "chapters": [
+    [
+     23.87,
+     "The reactivity series"
+    ],
+    [
+     73.42,
+     "Predict, watch, explain: displacement"
+    ],
+    [
+     117.21,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s8u06v4k1": 23.871,
+    "s8u06v4k2": 23.871,
+    "s8u06v4k3": 73.42099999999999,
+    "s8u06v4k4": 73.42099999999999,
+    "s8u06v4k5": 117.211,
+    "s8u06v4k6": 117.211,
+    "s8u06v4k7": 117.211
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  },
  "sc9": {
