@@ -1,0 +1,161 @@
+/* CamDay Visual Library website: catalogue, scene page (player, layers, sheet, reviews), assets, style guide, how-to. Routes: #/ #/scene/<id>@<v> #/assets #/style #/guide */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s), M = $('#main'), esc = CamLib.H.esc;
+  const h = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== false && v != null) n.setAttribute(k, v === true ? '' : v); } kids.flat().forEach(c => n.append(c && c.nodeType ? c : document.createTextNode(c == null ? '' : c))); return n; };
+  const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
+  const groupOf = s => s <= 3 ? '1–3' : s <= 6 ? '4–6' : '7–9';
+  const SHEET = [['place', 'Vị trí trong bài'], ['source', 'Nguồn'], ['task', 'Nhiệm vụ của học sinh'], ['context', 'Bối cảnh'], ['exact', 'Chi tiết phải đúng'], ['order', 'Thứ tự xuất hiện'], ['stage', 'Phù hợp Stage'], ['check', 'Cần kiểm tra']];
+
+  /* ---------- reviews: Supabase when a staff member is signed in on this site, otherwise saved on this computer ---------- */
+  const CFG = window.ATOMIC_CONFIG || {};
+  const session = (() => { try { const s = JSON.parse(localStorage.getItem('atomic.session') || 'null'); return s && s.access_token && (!s.expires_at || s.expires_at * 1000 > Date.now()) ? s : null; } catch (e) { return null; } })();
+  // shortcut: an expired sign-in falls back to demo mode instead of refreshing the token; sign in to the app again to review
+  const LIVE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey && session);
+  const myName = session && session.user ? (session.user.user_metadata && session.user.user_metadata.name) || session.user.email : 'Khách (thử)';
+  const R = {
+    async list(scene, v) {
+      if (!LIVE) { try { return JSON.parse(localStorage.getItem('camlib.reviews') || '[]').filter(r => r.scene === scene && r.v === v); } catch (e) { return []; } }
+      const r = await fetch(`${CFG.supabaseUrl}/rest/v1/lib_reviews?select=*&scene=eq.${encodeURIComponent(scene)}&v=eq.${v}&order=created_at`, { headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + session.access_token } });
+      if (!r.ok) throw new Error('Không tải được nhận xét (' + r.status + ')'); return r.json(); },
+    async add(row) {
+      row = Object.assign({ author_name: myName, created_at: new Date().toISOString() }, row);
+      if (!LIVE) { const all = JSON.parse(localStorage.getItem('camlib.reviews') || '[]'); all.push(row); localStorage.setItem('camlib.reviews', JSON.stringify(all)); return; }
+      const { created_at, ...body } = row;
+      const r = await fetch(`${CFG.supabaseUrl}/rest/v1/lib_reviews`, { method: 'POST', headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'Chỉ giáo viên chấm bài / quản trị mới gửi được nhận xét.' : 'Gửi không được (' + r.status + ')'); },
+    status: rows => { const d = rows.filter(r => r.kind !== 'comment').pop(); return d ? d.kind : 'new'; } };
+  const STATUS = { new: ['Chờ duyệt', 'st-new'], approve: ['Đã duyệt', 'st-ok'], changes: ['Cần sửa', 'st-fix'] };
+  $('#who').textContent = LIVE ? 'Đăng nhập: ' + myName : 'Chế độ thử – nhận xét chỉ lưu trên máy này';
+
+  /* ---------- catalogue ---------- */
+  const scenes = () => Object.values(CamLib.REG);
+  const latest = d => d.versions[d.versions.length - 1];
+  const state = { q: '', subject: '', group: '', status: '' };
+  async function catalogue() {
+    M.innerHTML = '';
+    const subjects = [...new Set(scenes().map(d => d.subject))].sort();
+    const sel = (key, label, opts) => h('label', {}, label, h('select', { onchange: e => { state[key] = e.target.value; draw(); } }, h('option', { value: '' }, 'Tất cả'), ...opts.map(([v, t]) => h('option', { value: v, selected: state[key] === v }, t))));
+    const search = h('input', { type: 'search', placeholder: 'Tìm bằng tiếng Việt hoặc English: phân số, rust, gọng vó…', value: state.q, 'aria-label': 'Tìm cảnh', oninput: e => { state.q = e.target.value; draw(); } });
+    M.append(h('section', { class: 'hero' }, h('h1', {}, 'Thư viện hình ảnh 2D'), h('p', {}, 'Mỗi cảnh là một bản vẽ có tham số, có lớp (layers) và dòng thời gian. Cùng một cảnh dùng lại được ở nhiều bài; số trên hình, chữ và đáp án luôn đi cùng nhau.')),
+      h('div', { class: 'filters' }, search, sel('subject', 'Môn', subjects.map(s => [s, s])), sel('group', 'Stage', [['1–3', 'Stage 1–3'], ['4–6', 'Stage 4–6'], ['7–9', 'Stage 7–9']]),
+        sel('status', 'Trạng thái', [['new', 'Chờ duyệt'], ['approve', 'Đã duyệt'], ['changes', 'Cần sửa'], ['pending', 'Chờ đối chiếu nguồn']])),
+      h('div', { class: 'grid', id: 'grid' }), h('p', { class: 'muted' }, `${scenes().length} cảnh · ${Art.names().length} hình rời · `, h('a', { href: '#/assets' }, 'xem hình rời')));
+    const stat = {}; await Promise.all(scenes().map(async d => { try { stat[d.id] = R.status(await R.list(d.id, latest(d).v)); } catch (e) { stat[d.id] = 'new'; } }));
+    function draw() {
+      const g = $('#grid'); g.innerHTML = ''; const q = fold(state.q).split(/\s+/).filter(Boolean);
+      scenes().filter(d => { const hay = fold([d.id, d.subject, d.activity, d.title.en, d.title.vi, d.keywords.en, d.keywords.vi].join(' '));
+        const V = latest(d), pend = (V.sources || []).some(s => s.pending);
+        return q.every(w => hay.includes(w)) && (!state.subject || d.subject === state.subject) && (!state.group || d.stages.some(s => groupOf(s) === state.group))
+          && (!state.status || (state.status === 'pending' ? pend : stat[d.id] === state.status)); })
+        .forEach(d => { const V = latest(d), th = h('div', { class: 'thumb' }), [st, cls] = STATUS[stat[d.id] || 'new'];
+          g.append(h('a', { class: 'card', href: `#/scene/${d.id}@${V.v}` }, th, h('div', { class: 'meta' }, h('b', {}, d.title.vi), h('span', { class: 'en' }, d.title.en),
+            h('span', { class: 'tags' }, h('i', {}, d.subject), h('i', {}, 'Stage ' + d.stages.join(', ')), h('i', { class: cls }, st), (V.sources || []).some(s => s.pending) ? h('i', { class: 'st-src' }, 'Chờ đối chiếu nguồn') : ''),
+            h('code', {}, `${d.id}@${V.v}`))));
+          const p = CamLib.mount(th, d.id, V.v, { mode: 'teacher', layers: { solution: true } }); p.seek(p.full * 0.7); });
+      if (!g.children.length) g.append(h('p', { class: 'muted' }, 'Không có cảnh nào khớp.'));
+    }
+    draw();
+  }
+
+  /* ---------- scene page ---------- */
+  async function scenePage(id, v) {
+    const d = CamLib.get(id), V = CamLib.version(id, v); M.innerHTML = '';
+    if (!d || !V) { M.append(h('p', {}, `Không có cảnh ${id}@${v}. `, h('a', { href: '#/' }, 'Về thư viện'))); return; }
+    let P = CamLib.params(V), player, opts = { mode: 'teacher', layers: { hint: true, solution: true }, zoom: 1, phone: false };
+    const stage = h('div', { class: 'stagebox' }), frame = h('div', { class: 'frame' }, stage);
+    const playBtn = h('button', { class: 'pri', onclick: () => player.playing ? player.pause() : player.play() }, '▶ Chạy');
+    const seek = h('input', { type: 'range', min: 0, step: 0.05, 'aria-label': 'Tua', oninput: e => player.seek(+e.target.value) }), time = h('span', { class: 'time' });
+    const phaseBar = h('div', { class: 'phases' }), layerBox = h('div', { class: 'layers' }), partSel = h('select', { 'aria-label': 'Thành phần' });
+    function remount() {
+      const t = player ? player.t : 0; if (player) player.destroy();
+      player = CamLib.mount(stage, id, V.v, { params: P, mode: opts.mode, layers: opts.layers, loop: false });
+      seek.max = player.dur; player.on('time', x => { seek.value = x; time.textContent = `${fmt(x)} / ${fmt(player.dur)}${opts.mode === 'student' && player.full > player.dur ? ' (học sinh dừng ở đây)' : ''}`; });
+      player.on('state', on => { playBtn.textContent = on ? '❚❚ Dừng' : '▶ Chạy'; }); player.seek(Math.min(t, player.dur));
+      phaseBar.innerHTML = ''; player.phases().forEach(ph => phaseBar.append(h('button', { class: opts.mode === 'student' && ph.t0 >= player.dur ? 'off' : '', onclick: () => player.seek(ph.t0) }, `${ph.label} · ${fmt(ph.t0)}`)));
+      partSel.innerHTML = ''; partSel.append(h('option', { value: '' }, '— cả cảnh —'), ...player.parts().map(p => h('option', { value: p }, p)));
+      stage.style.width = (opts.zoom * 100) + '%'; frame.classList.toggle('phone', opts.phone);
+    }
+    CamLib.LAYERS.forEach(L => layerBox.append(h('label', {}, h('input', { type: 'checkbox', checked: opts.layers[L] !== false && (L !== 'hint' && L !== 'solution' || opts.layers[L]), onchange: e => { opts.layers[L] = e.target.checked; player.setLayer(L, e.target.checked); } }), ' ', L)));
+    const modeSel = h('div', { class: 'seg', role: 'group', 'aria-label': 'Chế độ xem' }, ...[['student', 'Học sinh'], ['teacher', 'Giáo viên']].map(([m, t]) => h('button', { 'aria-pressed': String(m === opts.mode), onclick: e => { opts.mode = m; [...e.target.parentNode.children].forEach(b => b.setAttribute('aria-pressed', b === e.target)); remount(); } }, t)));
+    const zoomSel = h('select', { 'aria-label': 'Phóng to', onchange: e => { opts.zoom = +e.target.value; stage.style.width = (opts.zoom * 100) + '%'; } }, ...[1, 1.5, 2, 3].map(z => h('option', { value: z }, (z * 100) + '%')));
+    const phoneBox = h('label', {}, h('input', { type: 'checkbox', onchange: e => { opts.phone = e.target.checked; frame.classList.toggle('phone', opts.phone); } }), ' Xem trên điện thoại');
+    const paramBox = h('form', { class: 'params', onsubmit: e => e.preventDefault() }, ...(V.params || []).map(p => h('label', {}, p.label + ' ', p.type === 'choice'
+      ? h('select', { onchange: e => { P[p.k] = e.target.value; remount(); } }, ...p.options.map(o => h('option', { value: o, selected: P[p.k] === o }, o)))
+      : h('input', { type: 'number', min: p.min, max: p.max, value: P[p.k], onchange: e => { P[p.k] = Math.max(p.min, Math.min(p.max, +e.target.value || p.def)); e.target.value = P[p.k]; remount(); } }))));
+    const pend = (V.sources || []).some(s => s.pending);
+    const sheet = h('dl', { class: 'sheet' }, ...SHEET.flatMap(([k, t]) => [h('dt', {}, t), h('dd', { class: k === 'source' && pend ? 'pending' : '' }, V.sheet && V.sheet[k] || '—')]));
+    const srcs = h('ul', { class: 'sources' }, ...(V.sources || []).map(s => h('li', { class: s.pending ? 'pending' : '' }, h('b', {}, s.ref), s.pending ? h('i', { class: 'st-src' }, 'Chờ đối chiếu nguồn') : '', h('div', {}, s.text),
+      s.params ? h('button', { class: 'link', onclick: () => { Object.assign(P, s.params); paramBox.querySelectorAll('input,select').forEach((n, i) => { n.value = P[V.params[i].k]; }); remount(); } }, 'Xem cảnh với số của câu này') : '')));
+    const usage = CamLib.USE.filter(u => u.scene === id);
+    const reviewsBox = h('div', { class: 'reviews' }), body = h('textarea', { rows: 3, placeholder: 'Nhận xét: cụ thể cái gì sai, ở giây nào, sửa thành gì…', 'aria-label': 'Nhận xét' });
+    const atNow = h('input', { type: 'checkbox', checked: true }), msg = h('p', { class: 'msg', role: 'status' });
+    async function send(kind) {
+      if (kind === 'comment' && !body.value.trim()) { msg.textContent = 'Hãy viết nhận xét trước.'; return; }
+      if (kind === 'changes' && !body.value.trim()) { msg.textContent = 'Yêu cầu sửa cần ghi rõ cần sửa gì.'; return; }
+      try { await R.add({ scene: id, v: V.v, kind, at_t: atNow.checked ? +player.t.toFixed(2) : null, part: partSel.value || null, body: body.value.trim() }); body.value = ''; msg.textContent = 'Đã lưu.'; loadReviews(); } catch (e) { msg.textContent = e.message; } }
+    async function loadReviews() {
+      reviewsBox.innerHTML = ''; let rows = []; try { rows = await R.list(id, V.v); } catch (e) { reviewsBox.append(h('p', { class: 'msg' }, e.message)); return; }
+      const [st, cls] = STATUS[R.status(rows)]; $('#status').className = 'badge ' + cls; $('#status').textContent = st;
+      if (!rows.length) reviewsBox.append(h('p', { class: 'muted' }, 'Chưa có nhận xét.'));
+      rows.slice().reverse().forEach(r => reviewsBox.append(h('div', { class: 'rv ' + r.kind }, h('div', { class: 'rvh' }, h('b', {}, r.author_name || '—'), ' · ', new Date(r.created_at).toLocaleString('vi-VN'),
+        r.kind !== 'comment' ? h('i', { class: STATUS[r.kind][1] }, STATUS[r.kind][0]) : '', r.at_t != null ? h('button', { class: 'link', onclick: () => player.seek(+r.at_t) }, '⏱ ' + fmt(+r.at_t)) : '', r.part ? h('i', {}, r.part) : ''), r.body ? h('p', {}, r.body) : ''))); }
+    M.append(h('p', { class: 'crumb' }, h('a', { href: '#/' }, '← Thư viện'), ' · ', h('code', {}, `${id}@${V.v}`), ' ', h('span', { id: 'status', class: 'badge' }, '…'), pend ? h('span', { class: 'badge st-src' }, 'Chờ đối chiếu nguồn') : ''),
+      h('h1', {}, d.title.vi), h('p', { class: 'en' }, d.title.en, ' · ', d.subject, ' Stage ', d.stages.join(', '), ' · ', d.activity),
+      h('div', { class: 'cols' },
+        h('section', { class: 'left' }, frame, h('div', { class: 'ctrl' }, playBtn, seek, time), phaseBar,
+          h('div', { class: 'ctrl wrap' }, modeSel, h('label', {}, 'Phóng to ', zoomSel), phoneBox), h('details', { open: true }, h('summary', {}, 'Lớp (layers)'), layerBox),
+          V.params && V.params.length ? h('details', { open: true }, h('summary', {}, 'Tham số'), paramBox) : '',
+          h('h2', {}, 'Nhận xét & duyệt'), h('div', { class: 'compose' }, body, h('div', { class: 'ctrl wrap' }, h('label', {}, atNow, ' gắn với thời điểm hiện tại'), h('label', {}, 'Thành phần ', partSel)),
+            h('div', { class: 'ctrl wrap' }, h('button', { onclick: () => send('comment') }, 'Gửi nhận xét'), h('button', { class: 'ok', onclick: () => send('approve') }, '✓ Duyệt'), h('button', { class: 'fix', onclick: () => send('changes') }, '✎ Yêu cầu sửa')), msg), reviewsBox),
+        h('section', { class: 'right' }, h('h2', {}, 'Phiếu mô tả cảnh'), sheet, h('h2', {}, 'Nguồn đối chiếu'), srcs,
+          h('h2', {}, 'Phiên bản'), h('ul', {}, ...d.versions.map(x => h('li', {}, x.v === V.v ? h('b', {}, `v${x.v}`) : h('a', { href: `#/scene/${id}@${x.v}` }, `v${x.v}`), ` · ${x.date} · ${x.notes}`))),
+          h('h2', {}, `Bài học dùng cảnh này (${usage.length})`), h('ul', { class: 'usage' }, ...usage.map(u => h('li', {}, h('b', {}, u.lesson), ' v' + u.v, ' · ', u.target.q || (u.target.questions || []).join(', ') || u.target.video || '',
+            u.params ? h('button', { class: 'link', onclick: () => { Object.assign(P, u.params); remount(); } }, ' ' + Object.values(u.params).join(' · ')) : ''))),
+          h('h2', {}, 'Nhúng vào bài'), h('pre', {}, `CamLib.mount(el, '${id}', ${V.v}, {\n  params: ${JSON.stringify(P)},\n  mode: 'student', strip: true, autoplay: true })`))));
+    remount(); loadReviews();
+  }
+
+  /* ---------- assets ---------- */
+  function assets() {
+    M.innerHTML = ''; const q = h('input', { type: 'search', placeholder: 'Tìm hình rời: duck, pencil, mum…', 'aria-label': 'Tìm hình rời', oninput: () => draw() }), g = h('div', { class: 'agrid' });
+    M.append(h('h1', {}, 'Hình rời (assets)'), h('p', {}, 'Hình rời là một nhân vật hay đồ vật dùng lại trong nhiều cảnh (bộ art1: tranh ESL Stage 1, khung 120×120, có chuyển động riêng). Gọi bằng ', h('code', {}, "Art.svg('name', size)"), ' hoặc viết ', h('code', {}, '@name'), ' trong nội dung bài.'), q, g);
+    function draw() { g.innerHTML = ''; Art.names().filter(n => n.includes(fold(q.value))).forEach(n => { const c = h('figure', {}, h('div', { class: 'pic' }), h('figcaption', {}, h('code', {}, 'art1/' + n))); c.firstChild.innerHTML = Art.svg(n, 120); g.append(c); }); }
+    draw();
+  }
+
+  /* ---------- style guide & how-to ---------- */
+  function style() {
+    const P = CamLib.H.PAL; M.innerHTML = '';
+    M.append(h('h1', {}, 'Quy chuẩn hình ảnh CamDay'),
+      h('h2', {}, 'Nét và màu'), h('ul', {}, h('li', {}, 'Một nét viền tối duy nhất (#222), 3 px cho vật, 4 px cho hình toán; đầu nét và góc bo tròn.'), h('li', {}, 'Mảng màu phẳng, không bóng đổ, không gradient (trừ nước và trời rất nhẹ).'), h('li', {}, 'Chữ Lexend đậm 700–800; nhãn luôn có nền trắng viền màu để đọc được trên mọi nền.')),
+      h('div', { class: 'swatches' }, ...Object.entries(P).map(([k, c]) => h('div', {}, h('span', { style: `background:${c}` }), h('code', {}, k), h('small', {}, c)))),
+      h('h2', {}, 'Lớp (layers)'), h('table', {}, h('tbody', {}, ...[['bg', 'Nền'], ['char', 'Nhân vật, con vật'], ['obj', 'Đồ vật, dụng cụ'], ['data', 'Số liệu: phần tô màu, kết quả đo, chỉ số'], ['label', 'Nhãn từ vựng, mũi tên'], ['caption', 'Phụ đề ngắn ở dưới'], ['hint', 'Gợi ý (chỉ giáo viên)'], ['solution', 'Đáp án, giải thích (chỉ giáo viên; trong app bị xoá khỏi trang)']].map(([a, b]) => h('tr', {}, h('td', {}, h('code', {}, a)), h('td', {}, b))))),
+      h('h2', {}, 'Theo nhóm Stage'),
+      h('div', { class: 'groups' },
+        h('div', {}, h('h3', {}, 'Stage 1–3'), h('ul', {}, h('li', {}, 'Hình to, ít chi tiết, tối đa 3–6 vật trên màn hình.'), h('li', {}, 'Đếm thì số hiện cạnh từng vật khi đếm.'), h('li', {}, 'Chuyển động chậm, mỗi lần một việc; mỗi vật có chuyển động “diễn” đúng nghĩa từ.'), h('li', {}, 'Chữ ≥ 26 px trên khung 960.'))),
+        h('div', {}, h('h3', {}, 'Stage 4–6'), h('ul', {}, h('li', {}, 'Cảnh thật có bối cảnh, 2–3 nhãn đúng từ trong bài.'), h('li', {}, 'Chi tiết trả lời câu hỏi nằm ở lớp đáp án, không lộ khi học sinh nghe/đọc.'), h('li', {}, 'Tốc độ đúng thực tế khi tốc độ là kiến thức (cây bắt ruồi đóng < 1 giây).'))),
+        h('div', {}, h('h3', {}, 'Stage 7–9'), h('ul', {}, h('li', {}, 'Sơ đồ thí nghiệm có biến kiểm soát rõ ràng (ống A/B/C).'), h('li', {}, 'Theo trình tự Dự đoán → Quan sát → Giải thích; học sinh dừng trước Giải thích.'), h('li', {}, 'Dữ liệu, phương trình chữ chỉ ở lớp đáp án.'))) ),
+      h('h2', {}, 'Không bao giờ'), h('ul', {}, h('li', {}, 'Không vẽ lại tranh, bìa sách, nhân vật có bản quyền; không chép nguyên văn bài đọc của sách.'), h('li', {}, 'Không có chi tiết nào không có trong nguồn; thiếu nguồn thì ghi “Chờ đối chiếu nguồn”.'), h('li', {}, 'Không để đáp án trong trang của học sinh (dùng strip: true).')));
+  }
+  function guide() {
+    M.innerHTML = '';
+    M.append(h('h1', {}, 'Cách thêm một cảnh'), h('ol', {},
+      h('li', {}, 'Viết phiếu mô tả 8 mục trước (vị trí, nguồn, nhiệm vụ, bối cảnh, chi tiết phải đúng, thứ tự, Stage, cần kiểm tra). Không có nguồn → đánh dấu ', h('code', {}, 'pending: true'), ' ở nguồn đó.'),
+      h('li', {}, 'Tạo ', h('code', {}, 'web/library/scenes/<môn><stage>-<tên>.js'), ' gọi ', h('code', {}, 'CamLib.scene({ id, subject, stages, title:{en,vi}, keywords:{en,vi}, versions:[…] })'), '. Xem mẫu maths-fraction-shape.js (có tham số) và sci7-rust-nails.js (dự đoán/quan sát/giải thích).'),
+      h('li', {}, 'Mỗi phần tử có ', h('code', {}, 'data-layer'), ' và nếu cần nhận xét riêng thì có ', h('code', {}, 'data-part'), '. Đáp án vào lớp solution, gợi ý vào hint. Đặt ', h('code', {}, 'studentEnd'), ' trước lúc lộ đáp án.'),
+      h('li', {}, 'Số liệu tính từ tham số trong ', h('code', {}, 'data(P)'), ' rồi dùng chung cho hình, phụ đề và đáp án – không gõ số hai lần.'),
+      h('li', {}, 'Thêm ', h('code', {}, '<script src="scenes/….js">'), ' vào library/index.html (và vào ../index.html nếu app cần cảnh đó).'),
+      h('li', {}, 'Ghi chỗ dùng trong tools/build-library.mjs rồi chạy ', h('code', {}, 'node tools/build-library.mjs'), ' – nó viết usage.js và catalog.json và tự kiểm tra.'),
+      h('li', {}, 'Mở trang cảnh, xem cả hai chế độ, xem trên khung điện thoại, rồi để người duyệt bấm Duyệt / Yêu cầu sửa.'),
+      h('li', {}, 'Sửa cảnh đã duyệt: thêm phiên bản mới vào ', h('code', {}, 'versions'), ' (v2), không sửa v1; bài học đang dùng v1 vẫn chạy y nguyên cho đến khi chuyển sang v2.')),
+      h('h2', {}, 'Dùng trong app'), h('pre', {}, `// câu hỏi có trong usage.js tự có hình (qengine.js):\nconst u = CamLib.forQuestion(q.id);\nCamLib.mount(box, u.scene, u.v, { params: u.params, strip: true, autoplay: true });`));
+  }
+
+  function route() {
+    const r = location.hash.replace(/^#\/?/, ''), m = /^scene\/([a-z0-9-]+)(?:@(\d+))?/.exec(r);
+    if (m) scenePage(m[1], m[2] ? +m[2] : latest(CamLib.get(m[1]) || { versions: [{ v: 1 }] }).v); else if (r === 'assets') assets(); else if (r === 'style') style(); else if (r === 'guide') guide(); else catalogue();
+    document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + r)); M.focus({ preventScroll: true }); scrollTo(0, 0);
+  }
+  addEventListener('hashchange', route); route();
+})();

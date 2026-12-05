@@ -64,6 +64,7 @@
       if (q.data) cx.append(dataTable(q.data));
       const h = host.querySelector('.qp') || (host.parentNode && host.parentNode.querySelector(':scope > .qp')); if (h) h.before(cx); else W.append(cx);
     } else if (q.fig && typeof q.fig === 'object' && q.type !== 'scale') { W.append(figureBox(q.fig.kind, q.fig).box); }
+    else if (window.CamLib && CamLib.forQuestion(q.id)) { const u = CamLib.forQuestion(q.id), b = el('div', { class: 'fig camscene' }); W.append(b); CamLib.mount(b, u.scene, u.v, { params: u.params, strip: true, autoplay: true }); }   // a picture from the Visual Library
     switch (q.type) {
       case 'mcq': case 'multi': {
         const order = q.fixed ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i), seed); const multi = q.type === 'multi';
@@ -74,7 +75,7 @@
         const list = el('div', { class: 'opts' + (pics ? ' pics n' + q.options.length : ''), role: multi ? 'group' : 'radiogroup' });
         order.forEach((oi, k) => {
           const b = pics ? el('button', { class: 'opt pcard', type: 'button', 'aria-pressed': 'false', 'data-oi': oi, 'aria-label': q.options[oi].t },
-            el('span', { class: 'pe', 'aria-hidden': 'true' }, q.options[oi].e), el('span', { class: 'pt' }, q.options[oi].t))
+            artPic(q.options[oi].e), el('span', { class: 'pt' }, q.options[oi].t))
             : el('button', { class: 'opt', type: 'button', 'aria-pressed': 'false', 'data-oi': oi },
             el('span', { class: 'key' }, String.fromCharCode(65 + k)), el('span', { class: 'ot' }, q.options[oi].t));
           const sync = () => { const on = multi ? resp.includes(oi) : resp === oi; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); };
@@ -280,7 +281,7 @@
   // the pictures a recording talks about (listen.pics / a part's pic): drawn scenes in photo frames, each with a short caption
   function picStrip(P) {
     if (!P || !P.length) return null;
-    return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures for the recording' }, ...P.map(p => el('figure', { class: 'lpic' }, el('span', { class: 'lpe', 'aria-hidden': 'true' }, p.e), el('figcaption', {}, p.t))));
+    return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures for the recording' }, ...P.map(p => el('figure', { class: 'lpic' }, Object.assign(artPic(p.e), { className: 'lpe' + (/^@/.test(p.e) ? ' drawn' : '') }), el('figcaption', {}, p.t))));
   }
   function fbHead(kind, title, sub) { return el('div', { class: 'fbh' }, el('span', { class: 'fbi ' + kind, 'aria-hidden': 'true' }, { ok: '✓', bad: '✗', guide: '💡', warn: '!' }[kind] || '•'), el('div', {}, el('b', {}, title), sub ? el('small', {}, sub) : null)); }
   function practice(q, host, o) {
@@ -435,6 +436,8 @@
   }
 
   // read text aloud (British English voice, a little slower for young children)
+  // a picture card: '@name' is a Camday drawing (art1.js), anything else an emoji
+  function artPic(e) { const sp = el('span', { class: 'pe', 'aria-hidden': 'true' }); if (/^@/.test(e) && window.Art && Art.has(e.slice(1))) { sp.classList.add('drawn'); sp.innerHTML = Art.svg(e.slice(1), 120); } else sp.textContent = e; return sp; }
   function speak(t) { try { const ss = window.speechSynthesis; if (!ss) return; ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; ss.speak(u); } catch (e) { } }
   window.QE = { speak, showIds: false, aiMark: null, lastWrong: null, picStrip, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();

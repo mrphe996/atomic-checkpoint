@@ -1,0 +1,1508 @@
+{
+ "generated": "2026-12-05",
+ "layers": [
+  "bg",
+  "char",
+  "obj",
+  "data",
+  "label",
+  "caption",
+  "hint",
+  "solution"
+ ],
+ "scenes": [
+  {
+   "id": "esl6-sundew-catch",
+   "kind": "scene",
+   "subject": "ESL",
+   "stages": [
+    6
+   ],
+   "activity": "Listening picture (Track 23)",
+   "title": {
+    "en": "How the sundew catches an insect",
+    "vi": "Cây gọng vó bắt côn trùng như thế nào"
+   },
+   "keywords": {
+    "en": "sundew carnivorous plant insect sticky hair leaf listening track 23",
+    "vi": "cây gọng vó cây ăn thịt côn trùng chất dính lông lá bài nghe"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "date": "2026-12-06",
+     "notes": "First version, drawn from the four listening questions; the recording itself is waiting to be matched (timestamps).",
+     "size": [
+      960,
+      540
+     ],
+     "params": [],
+     "dur": 16,
+     "studentEnd": 7.5,
+     "phases": [
+      {
+       "id": "see",
+       "label": "While listening",
+       "t0": 0,
+       "t1": 7.5
+      },
+      {
+       "id": "check",
+       "label": "Checking answers",
+       "t0": 7.5,
+       "t1": 16
+      }
+     ],
+     "pendingSource": true,
+     "ref": "esl6-sundew-catch@1"
+    }
+   ],
+   "usedIn": [
+    {
+     "v": 1,
+     "lesson": "ESL S6 · 3.3",
+     "target": {
+      "questions": [
+       "e6u03s3r02",
+       "e6u03s3r03",
+       "e6u03s3r04",
+       "e6u03s3r05"
+      ],
+      "track": "cup:ge6/track23"
+     }
+    }
+   ]
+  },
+  {
+   "id": "esl6-flytrap-two-touches",
+   "kind": "scene",
+   "subject": "ESL",
+   "stages": [
+    6
+   ],
+   "activity": "Reading picture (flytrap fact card)",
+   "title": {
+    "en": "Why the Venus flytrap needs two touches",
+    "vi": "Vì sao cây bắt ruồi cần hai lần chạm"
+   },
+   "keywords": {
+    "en": "venus flytrap carnivorous plant two touches hairs close raindrop insect reading fact card",
+    "vi": "cây bắt ruồi venus cây ăn thịt hai lần chạm lông đóng lại giọt mưa côn trùng bài đọc thẻ thông tin"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "date": "2026-12-06",
+     "notes": "First version, from the CamDay reading text (the flytrap fact card).",
+     "size": [
+      960,
+      540
+     ],
+     "params": [],
+     "dur": 15,
+     "studentEnd": 15,
+     "phases": [
+      {
+       "id": "drop",
+       "label": "One touch (a raindrop)",
+       "t0": 0,
+       "t1": 6.5
+      },
+      {
+       "id": "ant",
+       "label": "Two touches (an insect)",
+       "t0": 6.5,
+       "t1": 15
+      }
+     ],
+     "pendingSource": false,
+     "ref": "esl6-flytrap-two-touches@1"
+    }
+   ],
+   "usedIn": [
+    {
+     "v": 1,
+     "lesson": "ESL S6 · 3.3",
+     "target": {
+      "questions": [
+       "e6u03s3e04",
+       "e6u03s3e05",
+       "e6u03s3e07"
+      ],
+      "reading": "The sundew and the flytrap (Venus flytrap card)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "maths-fraction-shape",
+   "kind": "scene",
+   "subject": "Maths",
+   "stages": [
+    3,
+    4
+   ],
+   "activity": "Practice question picture",
+   "title": {
+    "en": "Fraction of a shape: equal parts, some shaded",
+    "vi": "Phân số của một hình: các phần bằng nhau, một số phần tô màu"
+   },
+   "keywords": {
+    "en": "fraction shaded equal parts bar circle numerator denominator simplest form",
+    "vi": "phân số tô màu phần bằng nhau thanh hình tròn tử số mẫu số tối giản"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "date": "2026-12-06",
+     "notes": "First version: bar or circle, 2–12 parts, parts counted one by one, answer in simplest form.",
+     "size": [
+      960,
+      540
+     ],
+     "params": [
+      {
+       "k": "n",
+       "label": "Equal parts",
+       "type": "int",
+       "min": 2,
+       "max": 12,
+       "def": 4
+      },
+      {
+       "k": "k",
+       "label": "Shaded parts",
+       "type": "int",
+       "min": 0,
+       "max": 12,
+       "def": 3
+      },
+      {
+       "k": "shape",
+       "label": "Shape",
+       "type": "choice",
+       "options": [
+        "bar",
+        "circle"
+       ],
+       "def": "bar"
+      },
+      {
+       "k": "ask",
+       "label": "The question asks about",
+       "type": "choice",
+       "options": [
+        "shaded",
+        "not shaded"
+       ],
+       "def": "shaded"
+      }
+     ],
+     "dur": 9,
+     "studentEnd": 5.1,
+     "phases": [
+      {
+       "id": "look",
+       "label": "Look",
+       "t0": 0,
+       "t1": 3
+      },
+      {
+       "id": "shade",
+       "label": "Shaded parts",
+       "t0": 3,
+       "t1": 5.1
+      },
+      {
+       "id": "answer",
+       "label": "Answer (teacher)",
+       "t0": 5.1,
+       "t1": 9
+      }
+     ],
+     "pendingSource": false,
+     "ref": "maths-fraction-shape@1"
+    }
+   ],
+   "usedIn": [
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1t02"
+     },
+     "params": {
+      "n": 5,
+      "k": 2,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1t03"
+     },
+     "params": {
+      "n": 5,
+      "k": 1,
+      "shape": "bar",
+      "ask": "not shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1k03"
+     },
+     "params": {
+      "n": 10,
+      "k": 7,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1k04"
+     },
+     "params": {
+      "n": 4,
+      "k": 1,
+      "shape": "bar",
+      "ask": "not shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1r01"
+     },
+     "params": {
+      "n": 2,
+      "k": 1,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1r02"
+     },
+     "params": {
+      "n": 3,
+      "k": 2,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1r03"
+     },
+     "params": {
+      "n": 4,
+      "k": 1,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1r04"
+     },
+     "params": {
+      "n": 5,
+      "k": 3,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1r05"
+     },
+     "params": {
+      "n": 10,
+      "k": 1,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1r08"
+     },
+     "params": {
+      "n": 3,
+      "k": 1,
+      "shape": "bar",
+      "ask": "not shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1p01"
+     },
+     "params": {
+      "n": 8,
+      "k": 3,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1p02"
+     },
+     "params": {
+      "n": 10,
+      "k": 4,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1a03"
+     },
+     "params": {
+      "n": 12,
+      "k": 4,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1m01"
+     },
+     "params": {
+      "n": 2,
+      "k": 1,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1m02"
+     },
+     "params": {
+      "n": 4,
+      "k": 3,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1m03"
+     },
+     "params": {
+      "n": 3,
+      "k": 1,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S3 · 6.1",
+     "target": {
+      "q": "m3u06s1m06"
+     },
+     "params": {
+      "n": 5,
+      "k": 5,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S4 · 7.1",
+     "target": {
+      "q": "m4u07s1t03"
+     },
+     "params": {
+      "n": 10,
+      "k": 7,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S4 · 7.1",
+     "target": {
+      "q": "m4u07s1k03"
+     },
+     "params": {
+      "n": 8,
+      "k": 3,
+      "shape": "bar",
+      "ask": "not shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S4 · 7.1",
+     "target": {
+      "q": "m4u07s1r01"
+     },
+     "params": {
+      "n": 4,
+      "k": 1,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S4 · 7.1",
+     "target": {
+      "q": "m4u07s1r02"
+     },
+     "params": {
+      "n": 3,
+      "k": 2,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S4 · 7.1",
+     "target": {
+      "q": "m4u07s1r03"
+     },
+     "params": {
+      "n": 6,
+      "k": 5,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S4 · 7.1",
+     "target": {
+      "q": "m4u07s1r07"
+     },
+     "params": {
+      "n": 5,
+      "k": 4,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S4 · 7.1",
+     "target": {
+      "q": "m4u07s1m01"
+     },
+     "params": {
+      "n": 2,
+      "k": 1,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S4 · 7.1",
+     "target": {
+      "q": "m4u07s1m02"
+     },
+     "params": {
+      "n": 4,
+      "k": 3,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    },
+    {
+     "v": 1,
+     "lesson": "Maths S4 · 7.1",
+     "target": {
+      "q": "m4u07s1m06"
+     },
+     "params": {
+      "n": 10,
+      "k": 1,
+      "shape": "bar",
+      "ask": "shaded"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sci7-rust-nails",
+   "kind": "scene",
+   "subject": "Science",
+   "stages": [
+    7
+   ],
+   "activity": "Lesson video · predict, observe, explain",
+   "title": {
+    "en": "What makes iron rust? Three nails over a week",
+    "vi": "Điều gì làm sắt bị gỉ? Ba chiếc đinh trong một tuần"
+   },
+   "keywords": {
+    "en": "rust rusting iron nail oxygen water air oil drying agent chemical change test tube week predict observe explain",
+    "vi": "gỉ sét sắt đinh oxi nước không khí dầu chất hút ẩm biến đổi hoá học ống nghiệm dự đoán quan sát giải thích"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "date": "2026-12-06",
+     "notes": "First version: tubes A (air + water), B (air, drying powder), C (boiled water under oil); one week; only A rusts.",
+     "size": [
+      960,
+      600
+     ],
+     "params": [
+      {
+       "k": "days",
+       "label": "Days left",
+       "type": "int",
+       "min": 1,
+       "max": 14,
+       "def": 7
+      }
+     ],
+     "dur": 22,
+     "studentEnd": 6,
+     "phases": [
+      {
+       "id": "predict",
+       "label": "Predict",
+       "t0": 0,
+       "t1": 7
+      },
+      {
+       "id": "observe",
+       "label": "Observe",
+       "t0": 7,
+       "t1": 15
+      },
+      {
+       "id": "explain",
+       "label": "Explain",
+       "t0": 15,
+       "t1": 22
+      }
+     ],
+     "pendingSource": false,
+     "ref": "sci7-rust-nails@1"
+    }
+   ],
+   "usedIn": [
+    {
+     "v": 1,
+     "lesson": "Science S7 · 7.2",
+     "target": {
+      "video": "media/mv/sc7/7-2.mp4",
+      "at": 53.95,
+      "pause": "k2"
+     }
+    }
+   ]
+  }
+ ],
+ "assets": [
+  {
+   "id": "art1/mother",
+   "kind": "asset",
+   "set": "art1",
+   "name": "mother",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('mother', size)"
+  },
+  {
+   "id": "art1/father",
+   "kind": "asset",
+   "set": "art1",
+   "name": "father",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('father', size)"
+  },
+  {
+   "id": "art1/sister",
+   "kind": "asset",
+   "set": "art1",
+   "name": "sister",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sister', size)"
+  },
+  {
+   "id": "art1/brother",
+   "kind": "asset",
+   "set": "art1",
+   "name": "brother",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('brother', size)"
+  },
+  {
+   "id": "art1/grandma",
+   "kind": "asset",
+   "set": "art1",
+   "name": "grandma",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('grandma', size)"
+  },
+  {
+   "id": "art1/baby",
+   "kind": "asset",
+   "set": "art1",
+   "name": "baby",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('baby', size)"
+  },
+  {
+   "id": "art1/pencil",
+   "kind": "asset",
+   "set": "art1",
+   "name": "pencil",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pencil', size)"
+  },
+  {
+   "id": "art1/book",
+   "kind": "asset",
+   "set": "art1",
+   "name": "book",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('book', size)"
+  },
+  {
+   "id": "art1/bag",
+   "kind": "asset",
+   "set": "art1",
+   "name": "bag",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bag', size)"
+  },
+  {
+   "id": "art1/crayon",
+   "kind": "asset",
+   "set": "art1",
+   "name": "crayon",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('crayon', size)"
+  },
+  {
+   "id": "art1/ruler",
+   "kind": "asset",
+   "set": "art1",
+   "name": "ruler",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ruler', size)"
+  },
+  {
+   "id": "art1/hello",
+   "kind": "asset",
+   "set": "art1",
+   "name": "hello",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hello', size)"
+  },
+  {
+   "id": "art1/goodbye",
+   "kind": "asset",
+   "set": "art1",
+   "name": "goodbye",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('goodbye', size)"
+  },
+  {
+   "id": "art1/boy",
+   "kind": "asset",
+   "set": "art1",
+   "name": "boy",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('boy', size)"
+  },
+  {
+   "id": "art1/girl",
+   "kind": "asset",
+   "set": "art1",
+   "name": "girl",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('girl', size)"
+  },
+  {
+   "id": "art1/friend",
+   "kind": "asset",
+   "set": "art1",
+   "name": "friend",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('friend', size)"
+  },
+  {
+   "id": "art1/teacher",
+   "kind": "asset",
+   "set": "art1",
+   "name": "teacher",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('teacher', size)"
+  },
+  {
+   "id": "art1/apple",
+   "kind": "asset",
+   "set": "art1",
+   "name": "apple",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('apple', size)"
+  },
+  {
+   "id": "art1/banana",
+   "kind": "asset",
+   "set": "art1",
+   "name": "banana",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('banana', size)"
+  },
+  {
+   "id": "art1/bread",
+   "kind": "asset",
+   "set": "art1",
+   "name": "bread",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bread', size)"
+  },
+  {
+   "id": "art1/milk",
+   "kind": "asset",
+   "set": "art1",
+   "name": "milk",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('milk', size)"
+  },
+  {
+   "id": "art1/egg",
+   "kind": "asset",
+   "set": "art1",
+   "name": "egg",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('egg', size)"
+  },
+  {
+   "id": "art1/rice",
+   "kind": "asset",
+   "set": "art1",
+   "name": "rice",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rice', size)"
+  },
+  {
+   "id": "art1/ball",
+   "kind": "asset",
+   "set": "art1",
+   "name": "ball",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ball', size)"
+  },
+  {
+   "id": "art1/kite",
+   "kind": "asset",
+   "set": "art1",
+   "name": "kite",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('kite', size)"
+  },
+  {
+   "id": "art1/doll",
+   "kind": "asset",
+   "set": "art1",
+   "name": "doll",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('doll', size)"
+  },
+  {
+   "id": "art1/car",
+   "kind": "asset",
+   "set": "art1",
+   "name": "car",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('car', size)"
+  },
+  {
+   "id": "art1/teddy",
+   "kind": "asset",
+   "set": "art1",
+   "name": "teddy",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('teddy', size)"
+  },
+  {
+   "id": "art1/blocks",
+   "kind": "asset",
+   "set": "art1",
+   "name": "blocks",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('blocks', size)"
+  },
+  {
+   "id": "art1/box",
+   "kind": "asset",
+   "set": "art1",
+   "name": "box",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('box', size)"
+  },
+  {
+   "id": "art1/in",
+   "kind": "asset",
+   "set": "art1",
+   "name": "in",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('in', size)"
+  },
+  {
+   "id": "art1/on",
+   "kind": "asset",
+   "set": "art1",
+   "name": "on",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('on', size)"
+  },
+  {
+   "id": "art1/under",
+   "kind": "asset",
+   "set": "art1",
+   "name": "under",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('under', size)"
+  },
+  {
+   "id": "art1/bed",
+   "kind": "asset",
+   "set": "art1",
+   "name": "bed",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bed', size)"
+  },
+  {
+   "id": "art1/table",
+   "kind": "asset",
+   "set": "art1",
+   "name": "table",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('table', size)"
+  },
+  {
+   "id": "art1/red",
+   "kind": "asset",
+   "set": "art1",
+   "name": "red",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('red', size)"
+  },
+  {
+   "id": "art1/blue",
+   "kind": "asset",
+   "set": "art1",
+   "name": "blue",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('blue', size)"
+  },
+  {
+   "id": "art1/yellow",
+   "kind": "asset",
+   "set": "art1",
+   "name": "yellow",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('yellow', size)"
+  },
+  {
+   "id": "art1/green",
+   "kind": "asset",
+   "set": "art1",
+   "name": "green",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('green', size)"
+  },
+  {
+   "id": "art1/pink",
+   "kind": "asset",
+   "set": "art1",
+   "name": "pink",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pink', size)"
+  },
+  {
+   "id": "art1/orange",
+   "kind": "asset",
+   "set": "art1",
+   "name": "orange",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('orange', size)"
+  },
+  {
+   "id": "art1/hat",
+   "kind": "asset",
+   "set": "art1",
+   "name": "hat",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hat', size)"
+  },
+  {
+   "id": "art1/shoes",
+   "kind": "asset",
+   "set": "art1",
+   "name": "shoes",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('shoes', size)"
+  },
+  {
+   "id": "art1/dress",
+   "kind": "asset",
+   "set": "art1",
+   "name": "dress",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('dress', size)"
+  },
+  {
+   "id": "art1/tshirt",
+   "kind": "asset",
+   "set": "art1",
+   "name": "tshirt",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tshirt', size)"
+  },
+  {
+   "id": "art1/socks",
+   "kind": "asset",
+   "set": "art1",
+   "name": "socks",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('socks', size)"
+  },
+  {
+   "id": "art1/coat",
+   "kind": "asset",
+   "set": "art1",
+   "name": "coat",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('coat', size)"
+  },
+  {
+   "id": "art1/cow",
+   "kind": "asset",
+   "set": "art1",
+   "name": "cow",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cow', size)"
+  },
+  {
+   "id": "art1/hen",
+   "kind": "asset",
+   "set": "art1",
+   "name": "hen",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hen', size)"
+  },
+  {
+   "id": "art1/duck",
+   "kind": "asset",
+   "set": "art1",
+   "name": "duck",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('duck', size)"
+  },
+  {
+   "id": "art1/sheep",
+   "kind": "asset",
+   "set": "art1",
+   "name": "sheep",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sheep', size)"
+  },
+  {
+   "id": "art1/pig",
+   "kind": "asset",
+   "set": "art1",
+   "name": "pig",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pig', size)"
+  },
+  {
+   "id": "art1/horse",
+   "kind": "asset",
+   "set": "art1",
+   "name": "horse",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('horse', size)"
+  },
+  {
+   "id": "art1/run",
+   "kind": "asset",
+   "set": "art1",
+   "name": "run",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('run', size)"
+  },
+  {
+   "id": "art1/jump",
+   "kind": "asset",
+   "set": "art1",
+   "name": "jump",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('jump', size)"
+  },
+  {
+   "id": "art1/swim",
+   "kind": "asset",
+   "set": "art1",
+   "name": "swim",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('swim', size)"
+  },
+  {
+   "id": "art1/fly",
+   "kind": "asset",
+   "set": "art1",
+   "name": "fly",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('fly', size)"
+  },
+  {
+   "id": "art1/eat",
+   "kind": "asset",
+   "set": "art1",
+   "name": "eat",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('eat', size)"
+  },
+  {
+   "id": "art1/sleep",
+   "kind": "asset",
+   "set": "art1",
+   "name": "sleep",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sleep', size)"
+  },
+  {
+   "id": "art1/eyes",
+   "kind": "asset",
+   "set": "art1",
+   "name": "eyes",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('eyes', size)"
+  },
+  {
+   "id": "art1/ears",
+   "kind": "asset",
+   "set": "art1",
+   "name": "ears",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ears', size)"
+  },
+  {
+   "id": "art1/nose",
+   "kind": "asset",
+   "set": "art1",
+   "name": "nose",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('nose', size)"
+  },
+  {
+   "id": "art1/mouth",
+   "kind": "asset",
+   "set": "art1",
+   "name": "mouth",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('mouth', size)"
+  },
+  {
+   "id": "art1/hands",
+   "kind": "asset",
+   "set": "art1",
+   "name": "hands",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hands', size)"
+  },
+  {
+   "id": "art1/feet",
+   "kind": "asset",
+   "set": "art1",
+   "name": "feet",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('feet', size)"
+  },
+  {
+   "id": "art1/big",
+   "kind": "asset",
+   "set": "art1",
+   "name": "big",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('big', size)"
+  },
+  {
+   "id": "art1/small",
+   "kind": "asset",
+   "set": "art1",
+   "name": "small",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('small', size)"
+  },
+  {
+   "id": "art1/hot",
+   "kind": "asset",
+   "set": "art1",
+   "name": "hot",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hot', size)"
+  },
+  {
+   "id": "art1/cold",
+   "kind": "asset",
+   "set": "art1",
+   "name": "cold",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cold', size)"
+  },
+  {
+   "id": "art1/loud",
+   "kind": "asset",
+   "set": "art1",
+   "name": "loud",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('loud', size)"
+  },
+  {
+   "id": "art1/quiet",
+   "kind": "asset",
+   "set": "art1",
+   "name": "quiet",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('quiet', size)"
+  },
+  {
+   "id": "art1/chair",
+   "kind": "asset",
+   "set": "art1",
+   "name": "chair",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('chair', size)"
+  }
+ ]
+}

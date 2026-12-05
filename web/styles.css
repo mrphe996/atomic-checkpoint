@@ -2337,3 +2337,6 @@ body:has(.isle-sea){overflow-x:hidden}
 .rdtext li.ev { background: #FFF3C4; box-shadow: inset 3px 0 0 #E0A800; }
 .rdwords { margin: .4em 0; } .rdq { font-weight: 600; } .rdstat { margin: 8px 0 0; font-weight: 600; } .rdev { margin-top: 8px; }
 @media (max-width: 800px) { .rdgrid { grid-template-columns: 1fr; } .rdleft { position: static; max-height: none; } }
+/* Camday drawings on picture cards (ESL Stage 1): big and clear */
+.opt.pcard .pe.drawn svg{width:150px;height:150px}.lpic .lpe.drawn svg{width:120px;height:120px}
+@media (max-width:720px){.opt.pcard .pe.drawn svg{width:118px;height:118px}}
