@@ -1,0 +1,207 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 9 Science.
+
+3
+00:00:02,670 --> 00:00:06,950
+Lesson 5.4: Structures and properties of covalent and ionic substances.
+
+4
+00:00:07,000 --> 00:00:14,330
+In this lesson, you will learn to relate simple molecular, giant covalent and giant ionic structures to their properties.
+
+5
+00:00:14,380 --> 00:00:24,660
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,710 --> 00:00:28,840
+Electrodes connected to a bulb are dipped into solid salt crystals,
+
+7
+00:00:28,890 --> 00:00:31,210
+a salt solution, and a sugar solution.
+
+8
+00:00:31,260 --> 00:00:33,580
+Predict: in which will the bulb light?
+
+9
+00:00:33,630 --> 00:00:35,320
+Pause and decide.
+
+10
+00:00:35,370 --> 00:00:40,270
+Watch. The circuit is completed in each beaker in turn.
+
+11
+00:00:40,320 --> 00:00:43,510
+Only the salt solution lights the bulb.
+
+12
+00:00:43,560 --> 00:00:46,790
+Solid salt and the sugar solution do not.
+
+13
+00:00:46,840 --> 00:00:48,830
+Explain what you saw.
+
+14
+00:00:48,880 --> 00:00:50,450
+Salt is an ionic compound.
+
+15
+00:00:50,500 --> 00:00:54,310
+In the solid, its ions are fixed in a lattice and cannot move.
+
+16
+00:00:54,360 --> 00:00:58,230
+Dissolved in water, the ions are free to move and carry charge,
+
+17
+00:00:58,280 --> 00:00:59,790
+so the solution conducts.
+
+18
+00:00:59,840 --> 00:01:02,970
+Sugar is made of covalent molecules with no charge,
+
+19
+00:01:03,020 --> 00:01:05,020
+so its solution does not conduct.
+
+20
+00:01:05,070 --> 00:01:08,120
+Pause and explain it in your own words.
+
+21
+00:01:08,170 --> 00:01:14,490
+Substances made of small, separate molecules, like bromine, oxygen, carbon dioxide and water,
+
+22
+00:01:14,540 --> 00:01:16,590
+have a simple molecular structure.
+
+23
+00:01:16,640 --> 00:01:21,000
+They have low melting and boiling points and don't conduct electricity.
+
+24
+00:01:21,050 --> 00:01:24,200
+Bromine boils at just 59 degrees Celsius.
+
+25
+00:01:24,250 --> 00:01:28,970
+In giant covalent structures, atoms form a huge network of bonds.
+
+26
+00:01:29,020 --> 00:01:33,250
+In diamond, each carbon bonds to four others, so it's extremely hard.
+
+27
+00:01:33,300 --> 00:01:36,480
+In graphite, each bonds to three, in sliding layers,
+
+28
+00:01:36,530 --> 00:01:39,500
+so it's soft and conducts electricity.
+
+29
+00:01:39,550 --> 00:01:46,450
+Ionic compounds like sodium chloride form a giant ionic lattice held by strong electrostatic forces,
+
+30
+00:01:46,500 --> 00:01:48,500
+so they have high melting points.
+
+31
+00:01:48,550 --> 00:01:51,920
+They conduct electricity only when melted or dissolved,
+
+32
+00:01:51,970 --> 00:01:54,510
+because then the ions can move.
+
+33
+00:01:54,560 --> 00:02:00,490
+Here are the melting points of four solids, from published chemistry data.
+
+34
+00:02:00,540 --> 00:02:05,400
+Sulfur, made of small molecules, melts at only 115 degrees Celsius.
+
+35
+00:02:05,450 --> 00:02:10,140
+Sodium chloride melts at 801, silicon dioxide, found in sand, at about 1713,
+
+36
+00:02:10,190 --> 00:02:12,550
+and magnesium oxide at 2852.
+
+37
+00:02:12,600 --> 00:02:16,200
+Pause and decide: why does sulfur melt at such
+
+38
+00:02:16,250 --> 00:02:19,910
+a low temperature compared with the other three?
+
+39
+00:02:19,960 --> 00:02:22,360
+Now it is your turn to shine!
+
+40
+00:02:22,410 --> 00:02:27,010
+Pause the video after each question and try to answer it first.
+
+41
+00:02:27,060 --> 00:02:30,050
+Question 1: Why is neon unreactive?
+
+42
+00:02:30,100 --> 00:02:32,040
+Pause the video now.
+
+43
+00:02:32,090 --> 00:02:36,520
+Answer: It has a full outer shell of electrons.
+
+44
+00:02:36,570 --> 00:02:39,620
+Question 2: What is a covalent bond?
+
+45
+00:02:39,670 --> 00:02:41,590
+Pause the video now.
+
+46
+00:02:41,640 --> 00:02:46,790
+Answer: A shared pair of electrons between non-metal atoms.
+
+47
+00:02:46,840 --> 00:02:50,260
+Question 3: What is a negative ion called?
+
+48
+00:02:50,310 --> 00:02:52,230
+Pause the video now.
+
+49
+00:02:52,280 --> 00:02:54,960
+Answer: An anion.
+
+50
+00:02:55,010 --> 00:02:58,930
+Question 4: Why is graphite soft but diamond hard?
+
+51
+00:02:58,980 --> 00:03:00,880
+Pause the video now.
+
+52
+00:03:00,930 --> 00:03:06,991
+Answer: Graphite's layers slide; diamond's atoms each have four strong bonds.

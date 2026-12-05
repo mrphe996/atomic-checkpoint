@@ -1,0 +1,75 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 9 Science.
+
+3
+00:00:02,660 --> 00:00:04,360
+Lesson 5.1: Chemical bonding.
+
+4
+00:00:04,410 --> 00:00:10,040
+In this lesson, you will learn to explain that atoms bond to reach a full, stable outer shell.
+
+5
+00:00:10,090 --> 00:00:20,300
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:20,350 --> 00:00:25,580
+Welcome to Unit 5: Chemical Bonding and Structure of Materials.
+
+7
+00:00:25,630 --> 00:00:28,850
+Diamond and coal are both made of carbon,
+
+8
+00:00:28,900 --> 00:00:32,010
+yet one sparkles and the other is dull and crumbly.
+
+9
+00:00:32,060 --> 00:00:37,760
+The secret is chemical bonding: how atoms are joined changes how materials behave.
+
+10
+00:00:37,810 --> 00:00:41,840
+Electrons orbit the nucleus in shells, or energy levels.
+
+11
+00:00:41,890 --> 00:00:43,640
+The outer shell matters most.
+
+12
+00:00:43,690 --> 00:00:47,740
+Group 18 atoms, like neon, have a full outer shell of 8 electrons:
+
+13
+00:00:47,790 --> 00:00:49,850
+a stable electronic configuration.
+
+14
+00:00:49,900 --> 00:00:52,300
+That's why they hardly react.
+
+15
+00:00:52,350 --> 00:00:57,570
+Other atoms, like sodium with one outer electron or chlorine with seven,
+
+16
+00:00:57,620 --> 00:01:00,120
+are not stable, so they react.
+
+17
+00:01:00,170 --> 00:01:04,270
+To reach a full outer shell, atoms form chemical bonds.
+
+18
+00:01:04,320 --> 00:01:09,310
+They can share outer electrons, making covalent bonds, or lose or gain electrons,
+
+19
+00:01:09,360 --> 00:01:10,919
+making ionic bonds.

@@ -374073,6 +374073,606 @@
    "up": true,
    "burned": true,
    "reframed": true
+  },
+  "5.1": {
+   "src": "media/mv/sc9/5-1.mp4?v=3106795",
+   "poster": "media/mv/sc9/5-1_poster.jpg",
+   "srt": "media/mv/sc9/5-1.srt",
+   "dur": 75.2,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 9 Science."
+    ],
+    [
+     2.66,
+     "Lesson 5.1: Chemical bonding."
+    ],
+    [
+     4.41,
+     "In this lesson, you will learn to explain that atoms bond to reach a full, stable outer shell."
+    ],
+    [
+     10.09,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     20.35,
+     "Welcome to Unit 5: Chemical Bonding and Structure of Materials."
+    ],
+    [
+     25.63,
+     "Diamond and coal are both made of carbon,"
+    ],
+    [
+     28.9,
+     "yet one sparkles and the other is dull and crumbly."
+    ],
+    [
+     32.06,
+     "The secret is chemical bonding: how atoms are joined changes how materials behave."
+    ],
+    [
+     37.81,
+     "Electrons orbit the nucleus in shells, or energy levels."
+    ],
+    [
+     41.89,
+     "The outer shell matters most."
+    ],
+    [
+     43.69,
+     "Group 18 atoms, like neon, have a full outer shell of 8 electrons:"
+    ],
+    [
+     47.79,
+     "a stable electronic configuration."
+    ],
+    [
+     49.9,
+     "That's why they hardly react."
+    ],
+    [
+     52.35,
+     "Other atoms, like sodium with one outer electron or chlorine with seven,"
+    ],
+    [
+     57.62,
+     "are not stable, so they react."
+    ],
+    [
+     60.17,
+     "To reach a full outer shell, atoms form chemical bonds."
+    ],
+    [
+     64.32,
+     "They can share outer electrons, making covalent bonds, or lose or gain electrons,"
+    ],
+    [
+     69.36,
+     "making ionic bonds."
+    ]
+   ],
+   "times": {
+    "s9u05v1k1": 31.94,
+    "s9u05v1k2": 43.54,
+    "s9u05v1k3": 49.74,
+    "s9u05v1k4": 52.04,
+    "s9u05v1k5": 60.04,
+    "s9u05v1k6": 64.14,
+    "s9u05v1k7": 70.64
+   },
+   "chapters": [
+    [
+     20.35,
+     "Chemical Bonding and Structure of Materials"
+    ],
+    [
+     37.81,
+     "Why do atoms bond?"
+    ]
+   ],
+   "rev": {
+    "s9u05v1k1": 20.346,
+    "s9u05v1k2": 37.806,
+    "s9u05v1k3": 37.806,
+    "s9u05v1k4": 37.806,
+    "s9u05v1k5": 37.806,
+    "s9u05v1k6": 37.806,
+    "s9u05v1k7": 37.806
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "5.2": {
+   "src": "media/mv/sc9/5-2.mp4?v=3875575",
+   "poster": "media/mv/sc9/5-2_poster.jpg",
+   "srt": "media/mv/sc9/5-2.srt",
+   "dur": 112.77,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 9 Science."
+    ],
+    [
+     2.65,
+     "Lesson 5.2: Covalent bonding."
+    ],
+    [
+     4.4,
+     "In this lesson, you will learn to describe a covalent bond as a shared pair of electrons and draw dot-and-cross diagrams of simple molecules."
+    ],
+    [
+     12.91,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.14,
+     "In a covalent bond, two non-metal atoms share a pair of electrons,"
+    ],
+    [
+     27.11,
+     "forming a molecule. Two hydrogen atoms share their electrons so both get a full shell."
+    ],
+    [
+     32.29,
+     "Dot-and-cross diagrams show one atom's electrons as dots, the other's as crosses."
+    ],
+    [
+     37.83,
+     "An oxygen atom has 6 outer electrons and needs 2 more."
+    ],
+    [
+     41.88,
+     "It shares one pair with each of two hydrogen atoms,"
+    ],
+    [
+     45.01,
+     "making a water molecule with two covalent bonds."
+    ],
+    [
+     48.62,
+     "Hydrogen chloride has one covalent bond."
+    ],
+    [
+     51.8,
+     "Methane has four, because carbon has four outer electrons to share."
+    ],
+    [
+     55.91,
+     "That's why carbon forms so many different molecules."
+    ],
+    [
+     59.77,
+     "Many substances we meet every day are made of small covalent molecules."
+    ],
+    [
+     64.82,
+     "Here are four."
+    ],
+    [
+     66.34,
+     "Every water molecule has an oxygen atom sharing a"
+    ],
+    [
+     70.12,
+     "pair of electrons with each of two hydrogen atoms."
+    ],
+    [
+     73.89,
+     "The bubbles in fizzy drinks are carbon dioxide:"
+    ],
+    [
+     77.54,
+     "a carbon atom joined to two oxygen atoms by covalent bonds."
+    ],
+    [
+     81.85,
+     "Natural gas for cooking is mostly methane."
+    ],
+    [
+     85.18,
+     "Carbon shares its four outer electrons with four hydrogen atoms."
+    ],
+    [
+     89.81,
+     "The oxygen we breathe is made of O₂ molecules,"
+    ],
+    [
+     93.4,
+     "where two oxygen atoms share two pairs of electrons."
+    ],
+    [
+     97.28,
+     "These small molecules are all gases or liquids at room temperature,"
+    ],
+    [
+     102.12,
+     "because the forces between the molecules are weak."
+    ],
+    [
+     105.18,
+     "Pause and think of one more covalent substance."
+    ]
+   ],
+   "times": {
+    "s9u05v2k1": 32.14,
+    "s9u05v2k2": 37.64,
+    "s9u05v2k3": 48.44,
+    "s9u05v2k4": 55.74,
+    "s9u05v2k5": 59.54,
+    "s9u05v2k6": 89.64,
+    "s9u05v2k7": 105.14
+   },
+   "chapters": [
+    [
+     23.14,
+     "Covalent bonds: sharing electrons"
+    ],
+    [
+     59.77,
+     "Real life: covalent molecules all around us"
+    ]
+   ],
+   "rev": {
+    "s9u05v2k1": 23.14,
+    "s9u05v2k2": 23.14,
+    "s9u05v2k3": 23.14,
+    "s9u05v2k4": 23.14,
+    "s9u05v2k5": 23.14,
+    "s9u05v2k6": 59.77,
+    "s9u05v2k7": 59.77
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "5.3": {
+   "src": "media/mv/sc9/5-3.mp4?v=2043544",
+   "poster": "media/mv/sc9/5-3_poster.jpg",
+   "srt": "media/mv/sc9/5-3.srt",
+   "dur": 54.72,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 9 Science."
+    ],
+    [
+     2.67,
+     "Lesson 5.3: Ionic bonding."
+    ],
+    [
+     4.25,
+     "In this lesson, you will learn to describe how ions form and explain an ionic bond as electrostatic attraction."
+    ],
+    [
+     10.99,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     21.29,
+     "An atom that loses or gains electrons becomes a charged ion."
+    ],
+    [
+     24.95,
+     "Metals lose electrons to form positive ions, or cations: sodium loses one."
+    ],
+    [
+     29.47,
+     "Non-metals gain electrons to form negative ions, or anions: chlorine gains one."
+    ],
+    [
+     34.95,
+     "Opposite charges attract. This electrostatic attraction between oppositely charged ions is an ionic bond,"
+    ],
+    [
+     42.14,
+     "forming sodium chloride: table salt."
+    ],
+    [
+     44.36,
+     "Magnesium loses two electrons,"
+    ],
+    [
+     46.2,
+     "so it bonds with two chloride ions to make magnesium chloride."
+    ]
+   ],
+   "times": {
+    "s9u05v3k1": 24.79,
+    "s9u05v3k2": 29.29,
+    "s9u05v3k3": 34.79,
+    "s9u05v3k4": 41.99,
+    "s9u05v3k5": 44.19,
+    "s9u05v3k6": 46.09,
+    "s9u05v3k7": 50.19
+   },
+   "chapters": [
+    [
+     21.29,
+     "Ionic bonds: losing and gaining electrons"
+    ]
+   ],
+   "rev": {
+    "s9u05v3k1": 21.29,
+    "s9u05v3k2": 21.29,
+    "s9u05v3k3": 21.29,
+    "s9u05v3k4": 21.29,
+    "s9u05v3k5": 21.29,
+    "s9u05v3k6": 21.29,
+    "s9u05v3k7": 21.29
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "5.4": {
+   "src": "media/mv/sc9/5-4.mp4?v=7107156",
+   "poster": "media/mv/sc9/5-4_poster.jpg",
+   "srt": "media/mv/sc9/5-4.srt",
+   "dur": 191.27,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 9 Science."
+    ],
+    [
+     2.67,
+     "Lesson 5.4: Structures and properties of covalent and ionic substances."
+    ],
+    [
+     7.0,
+     "In this lesson, you will learn to relate simple molecular, giant covalent and giant ionic structures to their properties."
+    ],
+    [
+     14.38,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.71,
+     "Electrodes connected to a bulb are dipped into solid salt crystals,"
+    ],
+    [
+     28.89,
+     "a salt solution, and a sugar solution."
+    ],
+    [
+     31.26,
+     "Predict: in which will the bulb light?"
+    ],
+    [
+     33.63,
+     "Pause and decide."
+    ],
+    [
+     35.37,
+     "Watch. The circuit is completed in each beaker in turn."
+    ],
+    [
+     40.32,
+     "Only the salt solution lights the bulb."
+    ],
+    [
+     43.56,
+     "Solid salt and the sugar solution do not."
+    ],
+    [
+     46.84,
+     "Explain what you saw."
+    ],
+    [
+     48.88,
+     "Salt is an ionic compound."
+    ],
+    [
+     50.5,
+     "In the solid, its ions are fixed in a lattice and cannot move."
+    ],
+    [
+     54.36,
+     "Dissolved in water, the ions are free to move and carry charge,"
+    ],
+    [
+     58.28,
+     "so the solution conducts."
+    ],
+    [
+     59.84,
+     "Sugar is made of covalent molecules with no charge,"
+    ],
+    [
+     63.02,
+     "so its solution does not conduct."
+    ],
+    [
+     65.07,
+     "Pause and explain it in your own words."
+    ],
+    [
+     68.17,
+     "Substances made of small, separate molecules, like bromine, oxygen, carbon dioxide and water,"
+    ],
+    [
+     74.54,
+     "have a simple molecular structure."
+    ],
+    [
+     76.64,
+     "They have low melting and boiling points and don't conduct electricity."
+    ],
+    [
+     81.05,
+     "Bromine boils at just 59 degrees Celsius."
+    ],
+    [
+     84.25,
+     "In giant covalent structures, atoms form a huge network of bonds."
+    ],
+    [
+     89.02,
+     "In diamond, each carbon bonds to four others, so it's extremely hard."
+    ],
+    [
+     93.3,
+     "In graphite, each bonds to three, in sliding layers,"
+    ],
+    [
+     96.53,
+     "so it's soft and conducts electricity."
+    ],
+    [
+     99.55,
+     "Ionic compounds like sodium chloride form a giant ionic lattice held by strong electrostatic forces,"
+    ],
+    [
+     106.5,
+     "so they have high melting points."
+    ],
+    [
+     108.55,
+     "They conduct electricity only when melted or dissolved,"
+    ],
+    [
+     111.97,
+     "because then the ions can move."
+    ],
+    [
+     114.56,
+     "Here are the melting points of four solids, from published chemistry data."
+    ],
+    [
+     120.54,
+     "Sulfur, made of small molecules, melts at only 115 degrees Celsius."
+    ],
+    [
+     125.45,
+     "Sodium chloride melts at 801, silicon dioxide, found in sand, at about 1713,"
+    ],
+    [
+     130.19,
+     "and magnesium oxide at 2852."
+    ],
+    [
+     132.6,
+     "Pause and decide: why does sulfur melt at such"
+    ],
+    [
+     136.25,
+     "a low temperature compared with the other three?"
+    ],
+    [
+     139.96,
+     "Now it is your turn to shine!"
+    ],
+    [
+     142.41,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     147.06,
+     "Question 1: Why is neon unreactive?"
+    ],
+    [
+     150.1,
+     "Pause the video now."
+    ],
+    [
+     152.09,
+     "Answer: It has a full outer shell of electrons."
+    ],
+    [
+     156.57,
+     "Question 2: What is a covalent bond?"
+    ],
+    [
+     159.67,
+     "Pause the video now."
+    ],
+    [
+     161.64,
+     "Answer: A shared pair of electrons between non-metal atoms."
+    ],
+    [
+     166.84,
+     "Question 3: What is a negative ion called?"
+    ],
+    [
+     170.31,
+     "Pause the video now."
+    ],
+    [
+     172.28,
+     "Answer: An anion."
+    ],
+    [
+     175.01,
+     "Question 4: Why is graphite soft but diamond hard?"
+    ],
+    [
+     178.98,
+     "Pause the video now."
+    ],
+    [
+     180.93,
+     "Answer: Graphite's layers slide; diamond's atoms each have four strong bonds."
+    ]
+   ],
+   "times": {
+    "s9u05v4k1": 35.01,
+    "s9u05v4k2": 67.81,
+    "s9u05v4k3": 84.11,
+    "s9u05v4k4": 99.21,
+    "s9u05v4k5": 114.21,
+    "s9u05v4k6": 132.41,
+    "s9u05v4k7": 139.61
+   },
+   "chapters": [
+    [
+     24.71,
+     "Predict, watch, explain: which conducts electricity?"
+    ],
+    [
+     68.17,
+     "Structure decides properties"
+    ],
+    [
+     114.56,
+     "Real data: melting points of four solids"
+    ],
+    [
+     139.96,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s9u05v4k1": 24.708,
+    "s9u05v4k2": 24.708,
+    "s9u05v4k3": 68.168,
+    "s9u05v4k4": 68.168,
+    "s9u05v4k5": 68.168,
+    "s9u05v4k6": 114.55799999999999,
+    "s9u05v4k7": 114.55799999999999
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  },
  "sc7": {

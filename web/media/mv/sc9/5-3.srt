@@ -1,0 +1,47 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,620
+Stage 9 Science.
+
+3
+00:00:02,670 --> 00:00:04,200
+Lesson 5.3: Ionic bonding.
+
+4
+00:00:04,250 --> 00:00:10,940
+In this lesson, you will learn to describe how ions form and explain an ionic bond as electrostatic attraction.
+
+5
+00:00:10,990 --> 00:00:21,240
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,290 --> 00:00:24,900
+An atom that loses or gains electrons becomes a charged ion.
+
+7
+00:00:24,950 --> 00:00:29,420
+Metals lose electrons to form positive ions, or cations: sodium loses one.
+
+8
+00:00:29,470 --> 00:00:34,900
+Non-metals gain electrons to form negative ions, or anions: chlorine gains one.
+
+9
+00:00:34,950 --> 00:00:42,090
+Opposite charges attract. This electrostatic attraction between oppositely charged ions is an ionic bond,
+
+10
+00:00:42,140 --> 00:00:44,310
+forming sodium chloride: table salt.
+
+11
+00:00:44,360 --> 00:00:46,150
+Magnesium loses two electrons,
+
+12
+00:00:46,200 --> 00:00:50,473
+so it bonds with two chloride ions to make magnesium chloride.

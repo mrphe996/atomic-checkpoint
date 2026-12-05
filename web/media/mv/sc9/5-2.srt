@@ -1,0 +1,107 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 9 Science.
+
+3
+00:00:02,650 --> 00:00:04,350
+Lesson 5.2: Covalent bonding.
+
+4
+00:00:04,400 --> 00:00:12,860
+In this lesson, you will learn to describe a covalent bond as a shared pair of electrons and draw dot-and-cross diagrams of simple molecules.
+
+5
+00:00:12,910 --> 00:00:23,090
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,140 --> 00:00:27,060
+In a covalent bond, two non-metal atoms share a pair of electrons,
+
+7
+00:00:27,110 --> 00:00:32,240
+forming a molecule. Two hydrogen atoms share their electrons so both get a full shell.
+
+8
+00:00:32,290 --> 00:00:37,780
+Dot-and-cross diagrams show one atom's electrons as dots, the other's as crosses.
+
+9
+00:00:37,830 --> 00:00:41,830
+An oxygen atom has 6 outer electrons and needs 2 more.
+
+10
+00:00:41,880 --> 00:00:44,960
+It shares one pair with each of two hydrogen atoms,
+
+11
+00:00:45,010 --> 00:00:48,570
+making a water molecule with two covalent bonds.
+
+12
+00:00:48,620 --> 00:00:51,750
+Hydrogen chloride has one covalent bond.
+
+13
+00:00:51,800 --> 00:00:55,860
+Methane has four, because carbon has four outer electrons to share.
+
+14
+00:00:55,910 --> 00:00:59,720
+That's why carbon forms so many different molecules.
+
+15
+00:00:59,770 --> 00:01:04,770
+Many substances we meet every day are made of small covalent molecules.
+
+16
+00:01:04,820 --> 00:01:06,290
+Here are four.
+
+17
+00:01:06,340 --> 00:01:10,070
+Every water molecule has an oxygen atom sharing a
+
+18
+00:01:10,120 --> 00:01:13,840
+pair of electrons with each of two hydrogen atoms.
+
+19
+00:01:13,890 --> 00:01:17,490
+The bubbles in fizzy drinks are carbon dioxide:
+
+20
+00:01:17,540 --> 00:01:21,800
+a carbon atom joined to two oxygen atoms by covalent bonds.
+
+21
+00:01:21,850 --> 00:01:25,130
+Natural gas for cooking is mostly methane.
+
+22
+00:01:25,180 --> 00:01:29,760
+Carbon shares its four outer electrons with four hydrogen atoms.
+
+23
+00:01:29,810 --> 00:01:33,350
+The oxygen we breathe is made of O₂ molecules,
+
+24
+00:01:33,400 --> 00:01:37,230
+where two oxygen atoms share two pairs of electrons.
+
+25
+00:01:37,280 --> 00:01:42,070
+These small molecules are all gases or liquids at room temperature,
+
+26
+00:01:42,120 --> 00:01:45,130
+because the forces between the molecules are weak.
+
+27
+00:01:45,180 --> 00:01:48,523
+Pause and think of one more covalent substance.
