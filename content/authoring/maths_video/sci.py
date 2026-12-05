@@ -648,3 +648,57 @@ def ring_tube():
          f'<path data-p="gA" d="M135 105 L640 105" fill="none"/><path data-p="gH" d="M865 105 L650 105" fill="none"/>',
          f'<g data-p="ring" style="opacity:0"><rect x="630" y="72" width="30" height="66" rx="8" fill="#fff" stroke="{INK}" stroke-width="3"/>{label(645, 190, "white ring", size=26)}</g>']
     return svg(1000, 220, "".join(o))
+
+
+# ---------------------------------------------------------------- density: measuring cylinder, floating, layers; rust tubes
+def cylinder(before=45, after=57, top=60, thing="stone"):
+    """a measuring cylinder (500 × 420) holding `before` cm³ of water; drop() lowers the object (part `obj`) in and raises the water to `after`
+    (part `rise`, hidden). Scale 0–top cm³ every 5."""
+    y0, y1 = 380, 60; Y = lambda v: y0 - v / top * (y0 - y1)
+    o = [f'<rect x="150" y="{y1 - 10}" width="140" height="{y0 - y1 + 20}" rx="10" fill="#F3F8FD" {SW}/>',
+         f'<rect x="156" y="{Y(before):.0f}" width="128" height="{y0 - Y(before) + 4:.0f}" fill="#9ED3F2"/>',
+         f'<g data-p="rise" style="opacity:0"><rect x="156" y="{Y(after):.0f}" width="128" height="{Y(before) - Y(after):.0f}" fill="#9ED3F2"/></g>']
+    for v in range(0, top + 1, 5):
+        w = 30 if v % 10 == 0 else 16
+        o.append(f'<line x1="290" y1="{Y(v):.0f}" x2="{290 - w}" y2="{Y(v):.0f}" stroke="{INK}" stroke-width="2"/>' + (label(320, Y(v) + 8, str(v), size=20, anchor="start") if v % 10 == 0 else ""))
+    o.append(label(370, 30, "cm³", size=22))
+    o.append(f'<g data-p="obj"><path d="M195 -40 L245 -45 L258 -10 L230 8 L190 -5 Z" fill="#8A8F99" {SW}/></g>' if thing == "stone" else f'<g data-p="obj"><text x="220" y="0" font-size="50" text-anchor="middle">{thing}</text></g>')
+    return f'<svg viewBox="0 -60 500 480" xmlns="http://www.w3.org/2000/svg">{"".join(o)}</svg>'
+
+
+def drop_in(art, depth=360, **k):
+    return [PA(art, "obj", [{"transform": "translateY(0px)"}, {"transform": f"translateY({depth}px)"}], 1.2, fill="forwards", ease="ease-in", **k), SHOW(art, "rise", **{**k, "at": k.get("at", 0) + 1.0} if "at" in k else k)]
+
+
+def two_glasses(left="tap water", right="very salty water", obj="🥚"):
+    """two glasses of water (900 × 380); the object in each is part oL / oR, drawn at the top, moved with PA (sink: down, float: stays near top)"""
+    o = []
+    for side, x in (("L", 120), ("R", 560)):
+        o.append(f'<path d="M{x} 40 L{x + 20} 340 Q{x + 22} 356 {x + 40} 356 L{x + 200} 356 Q{x + 218} 356 {x + 220} 340 L{x + 240} 40" fill="#EAF4FD" {SW}/><rect x="{x + 14}" y="90" width="212" height="260" fill="#BFE3F7" opacity=".7"/>')
+        o.append(f'<g data-p="o{side}"><text x="{x + 120}" y="112" font-size="64" text-anchor="middle">{obj}</text></g>')
+    o += [label(240, 378, left, size=26), label(680, 378, right, size=26)]
+    return svg(900, 390, "".join(o))
+
+
+def layers_jar():
+    """a jar (420 × 420) with honey, water and oil layers (parts l0 bottom … l2 top, hidden; SHOW them in turn) and things that settle (parts t0–t2, hidden)"""
+    o = [f'<path d="M90 40 L90 380 Q90 400 110 400 L310 400 Q330 400 330 380 L330 40" fill="#FBFDFF" {SW}/>',
+         f'<g data-p="l0" style="opacity:0"><rect x="94" y="300" width="232" height="96" fill="#E7A733"/>{label(380, 355, "honey 1.4", size=22, anchor="start")}</g>',
+         f'<g data-p="l1" style="opacity:0"><rect x="94" y="200" width="232" height="100" fill="#9ED3F2"/>{label(380, 255, "water 1.0", size=22, anchor="start")}</g>',
+         f'<g data-p="l2" style="opacity:0"><rect x="94" y="110" width="232" height="90" fill="#F5E28A"/>{label(380, 160, "oil 0.92", size=22, anchor="start")}</g>']
+    return f'<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg">{"".join(o)}</svg>'
+
+
+def rust_tubes():
+    """three test tubes with an iron nail each (900 × 360): A air + water, B dry air (drying agent), C boiled water under oil.
+    Rust on each nail is part r0, r1, r2 (hidden)."""
+    o = []
+    for i, (x, lab, water, oil, dry) in enumerate(((100, "A: air + water", True, False, False), (400, "B: air, no water", False, False, True), (700, "C: water, no air", True, True, False))):
+        o.append(f'<path d="M{x} 30 L{x} 290 Q{x} 330 {x + 40} 330 Q{x + 80} 330 {x + 80} 290 L{x + 80} 30" fill="#F7FAFD" {SW}/>')
+        if water: o.append(f'<path d="M{x + 4} {170 if not oil else 120} L{x + 76} {170 if not oil else 120} L{x + 76} 290 Q{x + 76} 326 {x + 40} 326 Q{x + 4} 326 {x + 4} 290 Z" fill="#BFE3F7"/>')
+        if oil: o.append(f'<rect x="{x + 4}" y="96" width="72" height="24" fill="#F5E28A"/>')
+        if dry: o.append("".join(f'<circle cx="{x + 18 + (j % 4) * 15}" cy="{300 + (j // 4) * 10}" r="6" fill="#fff" stroke="{INK}" stroke-width="1.5"/>' for j in range(8)))
+        o.append(f'<rect x="{x + 36}" y="60" width="9" height="220" rx="3" fill="#7B828C"/><rect x="{x + 28}" y="56" width="25" height="10" rx="3" fill="#7B828C"/>')
+        o.append(f'<g data-p="r{i}" style="opacity:0">' + "".join(f'<circle cx="{x + 40 + (j % 2) * 6 - 3}" cy="{110 + j * 22}" r="7" fill="#B5541B"/>' for j in range(8)) + '</g>')
+        o.append(label(x + 40, 360, lab, size=22))
+    return svg(900, 375, "".join(o))

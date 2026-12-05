@@ -1,0 +1,255 @@
+1
+00:00:06,580 --> 00:00:10,670
+Swim to the bottom of a deep pool and your ears start to hurt.
+
+2
+00:00:10,720 --> 00:00:13,140
+The deeper you go, the worse it gets.
+
+3
+00:00:13,190 --> 00:00:15,300
+What is pushing on them?
+
+4
+00:00:15,350 --> 00:00:23,800
+By the end of this lesson, you will explain it with particles, and read a graph of real data from a diver.
+
+5
+00:00:23,850 --> 00:00:30,250
+Liquid particles are always moving, bumping into each other and into every surface they touch.
+
+6
+00:00:30,300 --> 00:00:31,960
+Each bump is a tiny push.
+
+7
+00:00:32,010 --> 00:00:36,620
+Together, they make pressure, and it acts in all directions.
+
+8
+00:00:36,670 --> 00:00:41,350
+The deeper you go, the more liquid there is above you, pressing down.
+
+9
+00:00:41,400 --> 00:00:44,440
+So the pressure increases with depth.
+
+10
+00:00:44,490 --> 00:00:45,130
+Your turn.
+
+11
+00:00:45,180 --> 00:00:48,610
+Complete the sentences about pressure in a liquid.
+
+12
+00:00:48,660 --> 00:00:53,000
+Pause the video and type the missing words.
+
+13
+00:00:53,050 --> 00:00:58,020
+Here is a tall bottle of water with three small holes, one above the other.
+
+14
+00:00:58,070 --> 00:01:01,790
+We take the tape off all three at the same time.
+
+15
+00:01:01,840 --> 00:01:02,340
+Predict.
+
+16
+00:01:02,390 --> 00:01:05,540
+Which hole will the water spurt furthest from?
+
+17
+00:01:05,590 --> 00:01:08,820
+Pause the video and choose.
+
+18
+00:01:08,870 --> 00:01:09,230
+Watch.
+
+19
+00:01:09,280 --> 00:01:12,440
+The water from the lowest hole spurts furthest.
+
+20
+00:01:12,490 --> 00:01:20,640
+There is the most water above that hole, so the pressure there is greatest, and it pushes the water out hardest.
+
+21
+00:01:20,690 --> 00:01:26,800
+A diver's gauge measured the extra pressure from the water above her, at different depths.
+
+22
+00:01:26,850 --> 00:01:28,790
+Here are her results.
+
+23
+00:01:28,840 --> 00:01:30,380
+Here is how I read it.
+
+24
+00:01:30,430 --> 00:01:33,620
+The points make a straight line through zero.
+
+25
+00:01:33,670 --> 00:01:39,100
+So pressure is proportional to depth: double the depth, double the pressure.
+
+26
+00:01:39,150 --> 00:01:45,340
+At 20 metres, I go up to the line and across: 200 kilonewtons per square metre.
+
+27
+00:01:45,390 --> 00:01:46,030
+Your turn.
+
+28
+00:01:46,080 --> 00:01:47,060
+Read the graph.
+
+29
+00:01:47,110 --> 00:01:50,930
+Pause the video and type the answer.
+
+30
+00:01:50,980 --> 00:01:52,700
+Engineers design for this.
+
+31
+00:01:52,750 --> 00:02:00,350
+A dam is built much thicker at the bottom than at the top, because the water pressure is greatest at the bottom.
+
+32
+00:02:00,400 --> 00:02:02,810
+Submarines have strong, thick hulls.
+
+33
+00:02:02,860 --> 00:02:05,820
+Deep-sea divers must come up slowly.
+
+34
+00:02:05,870 --> 00:02:06,500
+Your turn.
+
+35
+00:02:06,550 --> 00:02:09,160
+Match each design to the reason for it.
+
+36
+00:02:09,210 --> 00:02:12,670
+Pause the video and match them.
+
+37
+00:02:12,720 --> 00:02:14,830
+A fish tank is 0.5 metres deep.
+
+38
+00:02:14,880 --> 00:02:17,270
+A small crack appears in the glass.
+
+39
+00:02:17,320 --> 00:02:21,370
+It could be near the top, the middle or the bottom.
+
+40
+00:02:21,420 --> 00:02:21,930
+Predict.
+
+41
+00:02:21,980 --> 00:02:24,630
+Where would a crack be most dangerous?
+
+42
+00:02:24,680 --> 00:02:27,940
+Pause the video and choose.
+
+43
+00:02:27,990 --> 00:02:28,880
+At the bottom.
+
+44
+00:02:28,930 --> 00:02:35,050
+There is the most water above it, so the pressure pushing out through the crack is greatest.
+
+45
+00:02:35,100 --> 00:02:37,950
+Water would gush out fastest there.
+
+46
+00:02:38,000 --> 00:02:41,850
+Many students think water pressure only pushes downwards.
+
+47
+00:02:41,900 --> 00:02:47,860
+But a diver's ears hurt from the side, and a ball held under water is pushed up.
+
+48
+00:02:47,910 --> 00:02:52,790
+Particles move in all directions, so they hit surfaces from every side.
+
+49
+00:02:52,840 --> 00:02:57,640
+Liquid pressure acts in all directions: down, sideways and up.
+
+50
+00:02:57,690 --> 00:02:58,330
+Your turn.
+
+51
+00:02:58,380 --> 00:02:59,650
+Use the graph rule.
+
+52
+00:02:59,700 --> 00:03:03,540
+Pause the video and type the answer.
+
+53
+00:03:03,590 --> 00:03:04,960
+Go back to the start.
+
+54
+00:03:05,010 --> 00:03:09,020
+Explain to yourself why your ears hurt more in deeper water.
+
+55
+00:03:09,070 --> 00:03:14,380
+Then listen.
+
+56
+00:03:14,430 --> 00:03:19,820
+Deeper down, there is more water above you, so more particles push on your ears.
+
+57
+00:03:19,870 --> 00:03:24,580
+The pressure increases with depth, and acts in all directions.
+
+58
+00:03:24,630 --> 00:03:25,210
+Remember.
+
+59
+00:03:25,260 --> 00:03:28,600
+Pressure in a liquid comes from moving particles.
+
+60
+00:03:28,650 --> 00:03:33,240
+It acts in all directions, and it is proportional to depth.
+
+61
+00:03:33,290 --> 00:03:33,940
+Your turn.
+
+62
+00:03:33,990 --> 00:03:36,910
+Match each observation to its explanation.
+
+63
+00:03:36,960 --> 00:03:40,490
+Pause the video and match them.
+
+64
+00:03:40,540 --> 00:03:45,630
+Great work! Now practise lesson 9.2 on Camday.
