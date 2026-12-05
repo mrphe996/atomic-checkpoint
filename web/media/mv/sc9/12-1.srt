@@ -1,0 +1,75 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 9 Science.
+
+3
+00:00:02,670 --> 00:00:05,190
+Lesson 12.1: The flow of electric current.
+
+4
+00:00:05,240 --> 00:00:12,510
+In this lesson, you will learn to describe current and voltage, how they are measured, and use standard circuit symbols.
+
+5
+00:00:12,560 --> 00:00:22,840
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,890 --> 00:00:26,760
+Welcome to Unit 12: Electrical Circuits.
+
+7
+00:00:26,810 --> 00:00:31,070
+Every electrical device has a circuit: a path for current,
+
+8
+00:00:31,120 --> 00:00:35,130
+from a power source, through wires and components, and back again.
+
+9
+00:00:35,180 --> 00:00:41,460
+Understanding circuits helps us stay safe at home and design devices that waste less energy.
+
+10
+00:00:41,510 --> 00:00:46,210
+An electric current is a flow of electric charge: moving electrons.
+
+11
+00:00:46,260 --> 00:00:49,060
+Think of it like water flowing through a pipe.
+
+12
+00:00:49,110 --> 00:00:51,980
+Current is measured in amperes with an ammeter,
+
+13
+00:00:52,030 --> 00:00:55,860
+and it only flows around a complete, closed circuit.
+
+14
+00:00:55,910 --> 00:01:00,870
+Voltage, or potential difference, is the push that drives the charge,
+
+15
+00:01:00,920 --> 00:01:04,840
+like water pressure. Cells, batteries and generators provide it.
+
+16
+00:01:04,890 --> 00:01:08,350
+Voltage is measured in volts with a voltmeter.
+
+17
+00:01:08,400 --> 00:01:15,890
+Circuit diagrams use standard symbols that engineers everywhere understand: cells, lamps, switches, resistors,
+
+18
+00:01:15,940 --> 00:01:18,310
+ammeters, voltmeters, buzzers and more.
+
+19
+00:01:18,360 --> 00:01:21,043
+A switch opens or closes the circuit.

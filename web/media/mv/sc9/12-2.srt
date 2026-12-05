@@ -1,0 +1,75 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,640
+Stage 9 Science.
+
+3
+00:00:02,690 --> 00:00:04,420
+Lesson 12.2: Series circuits.
+
+4
+00:00:04,470 --> 00:00:12,090
+In this lesson, you will learn to describe current and voltage in series circuits and how to connect ammeters and voltmeters.
+
+5
+00:00:12,140 --> 00:00:22,480
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,530 --> 00:00:23,680
+In a series circuit,
+
+7
+00:00:23,730 --> 00:00:26,880
+components are connected end to end in a single loop,
+
+8
+00:00:26,930 --> 00:00:28,140
+like a one-lane road.
+
+9
+00:00:28,190 --> 00:00:30,490
+The current is the same at every point,
+
+10
+00:00:30,540 --> 00:00:34,290
+but the voltage from the cell is shared between the components.
+
+11
+00:00:34,340 --> 00:00:37,410
+With two identical lamps, each gets half.
+
+12
+00:00:37,460 --> 00:00:41,350
+Add a third lamp and the voltage is shared even more,
+
+13
+00:00:41,400 --> 00:00:43,050
+so all the lamps get dimmer.
+
+14
+00:00:43,100 --> 00:00:45,960
+And if one lamp breaks, the only path is broken,
+
+15
+00:00:46,010 --> 00:00:47,360
+so every lamp goes out,
+
+16
+00:00:47,410 --> 00:00:51,250
+just like traffic stopping on a closed one-lane road.
+
+17
+00:00:51,300 --> 00:00:54,950
+To measure current, connect an ammeter in series,
+
+18
+00:00:55,000 --> 00:00:56,900
+so the current flows through it.
+
+19
+00:00:56,950 --> 00:01:01,843
+To measure voltage, connect a voltmeter in parallel, across the component.

@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 9 Science.
+
+3
+00:00:02,670 --> 00:00:04,500
+Lesson 12.3: Parallel circuits.
+
+4
+00:00:04,550 --> 00:00:11,620
+In this lesson, you will learn to describe current and voltage in parallel circuits and the limits of circuit models.
+
+5
+00:00:11,670 --> 00:00:21,930
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,980 --> 00:00:25,510
+Two identical lamps are connected in series in one circuit,
+
+7
+00:00:25,560 --> 00:00:27,150
+and in parallel in another.
+
+8
+00:00:27,200 --> 00:00:29,510
+In each circuit, one lamp is unscrewed.
+
+9
+00:00:29,560 --> 00:00:33,150
+Predict: what will happen to the other lamp in each circuit?
+
+10
+00:00:33,200 --> 00:00:34,840
+Pause and decide.
+
+11
+00:00:34,890 --> 00:00:40,660
+Watch. In the series circuit, removing one lamp makes the other go out.
+
+12
+00:00:40,710 --> 00:00:42,900
+In the parallel circuit,
+
+13
+00:00:42,950 --> 00:00:47,300
+removing one lamp leaves the other shining just as brightly.
+
+14
+00:00:47,350 --> 00:00:49,300
+Explain what you saw.
+
+15
+00:00:49,350 --> 00:00:51,300
+In series there is only one path,
+
+16
+00:00:51,350 --> 00:00:54,140
+so a gap anywhere stops the current everywhere.
+
+17
+00:00:54,190 --> 00:00:58,130
+In parallel, each lamp is on its own branch with the full voltage,
+
+18
+00:00:58,180 --> 00:01:01,210
+so the other branch still forms a complete circuit.
+
+19
+00:01:01,260 --> 00:01:05,570
+That is why the lights in a house can be switched on and off separately.
+
+20
+00:01:05,620 --> 00:01:08,600
+Pause and explain it in your own words.
+
+21
+00:01:08,650 --> 00:01:12,790
+In a parallel circuit, components sit on separate branches,
+
+22
+00:01:12,840 --> 00:01:14,250
+like lanes on a highway.
+
+23
+00:01:14,300 --> 00:01:16,320
+Each branch gets the full voltage,
+
+24
+00:01:16,370 --> 00:01:19,420
+so adding identical lamps doesn't make them dimmer.
+
+25
+00:01:19,470 --> 00:01:21,740
+If one lamp fails, the others stay on,
+
+26
+00:01:21,790 --> 00:01:24,900
+which is why homes are wired in parallel.
+
+27
+00:01:24,950 --> 00:01:28,770
+The total current is the sum of the branch currents:
+
+28
+00:01:28,820 --> 00:01:30,590
+three 1-amp lamps draw 3 amps.
+
+29
+00:01:30,640 --> 00:01:35,000
+Road analogies help us picture circuits, but every model has limitations.
+
+30
+00:01:35,050 --> 00:01:40,464
+As scientific understanding grows, scientists develop better models and analogies.
