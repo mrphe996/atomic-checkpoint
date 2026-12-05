@@ -1,0 +1,167 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:04,500
+Lesson 4.4: Plants and animals.
+
+4
+00:00:04,550 --> 00:00:11,260
+In this lesson, you will learn to classify plants and animals into their main groups using observable features.
+
+5
+00:00:11,310 --> 00:00:21,570
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,620 --> 00:00:24,870
+Plants can be classified using their characteristics,
+
+7
+00:00:24,920 --> 00:00:28,190
+such as whether they form seeds or flowers.
+
+8
+00:00:28,240 --> 00:00:32,300
+Some plants do not form seeds, like mosses and ferns.
+
+9
+00:00:32,350 --> 00:00:34,740
+Ferns reproduce from spores.
+
+10
+00:00:34,790 --> 00:00:37,990
+Other plants do form seeds.
+
+11
+00:00:38,040 --> 00:00:43,620
+Seed plants are either flowering plants, with seeds inside fruits, or conifers,
+
+12
+00:00:43,670 --> 00:00:47,940
+non-flowering plants with seeds in cones, like a pine tree.
+
+13
+00:00:47,990 --> 00:00:51,140
+Animals are divided into two main groups.
+
+14
+00:00:51,190 --> 00:00:54,660
+Invertebrates are animals without a backbone.
+
+15
+00:00:54,710 --> 00:00:57,190
+Arthropods have jointed legs.
+
+16
+00:00:57,240 --> 00:01:01,960
+Insects have three body sections and six legs, while arachnids, like spiders,
+
+17
+00:01:02,010 --> 00:01:04,320
+have two body sections and eight legs.
+
+18
+00:01:04,370 --> 00:01:07,700
+Molluscs, like snails, have no jointed legs.
+
+19
+00:01:07,750 --> 00:01:11,750
+Vertebrates are animals with a backbone.
+
+20
+00:01:11,800 --> 00:01:18,410
+There are five groups of vertebrates: fish, amphibians, reptiles, birds and mammals.
+
+21
+00:01:18,460 --> 00:01:22,680
+Some animals are easy to classify, but others can trick us.
+
+22
+00:01:22,730 --> 00:01:27,750
+Predict which of these four are vertebrates before each answer appears.
+
+23
+00:01:27,800 --> 00:01:31,260
+A bat flies like a bird, but it is a mammal.
+
+24
+00:01:31,310 --> 00:01:34,550
+It has a backbone, fur, and feeds its young on milk.
+
+25
+00:01:34,600 --> 00:01:35,900
+Vertebrate.
+
+26
+00:01:35,950 --> 00:01:39,720
+A starfish lives in the sea but it is not a fish.
+
+27
+00:01:39,770 --> 00:01:43,230
+It has no backbone, so it is an invertebrate.
+
+28
+00:01:43,280 --> 00:01:48,070
+A seahorse looks strange, but it is a real fish, with a backbone,
+
+29
+00:01:48,120 --> 00:01:50,440
+gills and fins. Vertebrate.
+
+30
+00:01:50,490 --> 00:01:54,600
+A spider has eight jointed legs and two body sections.
+
+31
+00:01:54,650 --> 00:01:57,460
+It is an arachnid, an invertebrate.
+
+32
+00:01:57,510 --> 00:02:00,570
+So classify an animal by its features,
+
+33
+00:02:00,620 --> 00:02:02,950
+not by where it lives or how it moves.
+
+34
+00:02:03,000 --> 00:02:07,360
+Pause and classify a whale: which vertebrate group is it in?
+
+35
+00:02:07,410 --> 00:02:13,600
+Sadly, human activities have made many vertebrates endangered, or even extinct.
+
+36
+00:02:13,650 --> 00:02:18,580
+Great hammerhead sharks are endangered by overfishing for their fins.
+
+37
+00:02:18,630 --> 00:02:24,040
+Axolotls are endangered because their wetland homes were drained for farms and buildings.
+
+38
+00:02:24,090 --> 00:02:27,290
+The Round Island burrowing boa was last seen in 1975,
+
+39
+00:02:27,340 --> 00:02:30,950
+after people brought cats and rats to its island.
+
+40
+00:02:31,000 --> 00:02:34,590
+The great auk was hunted to extinction by 1844.
+
+41
+00:02:34,640 --> 00:02:39,590
+And in 2019, the Bramble Cay melomys became extinct after rising seas and storms,
+
+42
+00:02:39,640 --> 00:02:43,168
+caused by climate change, flooded its island home.

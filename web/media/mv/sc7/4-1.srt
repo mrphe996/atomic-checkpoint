@@ -1,0 +1,319 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:05,360
+Lesson 4.1: Characteristics of living things.
+
+4
+00:00:05,410 --> 00:00:11,460
+In this lesson, you will learn to describe the seven characteristics of living organisms (MRS GREN).
+
+5
+00:00:11,510 --> 00:00:21,780
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,830 --> 00:00:25,960
+Welcome to Unit 4: Classifying Living Things.
+
+7
+00:00:26,010 --> 00:00:29,630
+We will learn how to tell if something is alive,
+
+8
+00:00:29,680 --> 00:00:33,930
+whether viruses are living, why scientists sort organisms into groups,
+
+9
+00:00:33,980 --> 00:00:36,840
+and how to use keys to identify them.
+
+10
+00:00:36,890 --> 00:00:41,420
+Indonesia is home to around 50,000 species of plants and animals,
+
+11
+00:00:41,470 --> 00:00:45,090
+including 515 kinds of mammals, more than any other country,
+
+12
+00:00:45,140 --> 00:00:46,870
+and over 1500 kinds of birds.
+
+13
+00:00:46,920 --> 00:00:49,610
+We say it has a rich biodiversity.
+
+14
+00:00:49,660 --> 00:00:54,070
+With so many living things, scientists sort them into groups.
+
+15
+00:00:54,120 --> 00:00:55,910
+This is called classification.
+
+16
+00:00:55,960 --> 00:00:57,750
+It makes them easier to study,
+
+17
+00:00:57,800 --> 00:01:02,510
+and it helps us protect endangered animals like the Sumatran tiger.
+
+18
+00:01:02,560 --> 00:01:05,440
+How can we tell if something is alive?
+
+19
+00:01:05,490 --> 00:01:08,560
+All living things, or organisms, are made of cells,
+
+20
+00:01:08,610 --> 00:01:11,260
+and they all carry out seven life processes.
+
+21
+00:01:11,310 --> 00:01:14,990
+A plant is living, but the pot it grows in is not.
+
+22
+00:01:15,040 --> 00:01:18,040
+Remember them with the name MRS GREN.
+
+23
+00:01:18,090 --> 00:01:21,460
+M is for movement, and R is for respiration.
+
+24
+00:01:21,510 --> 00:01:25,580
+S is for sensitivity, and G is for growth.
+
+25
+00:01:25,630 --> 00:01:29,930
+R is for reproduction, and E is for excretion.
+
+26
+00:01:29,980 --> 00:01:32,150
+And N is for nutrition.
+
+27
+00:01:32,200 --> 00:01:35,010
+Every living thing does all seven!
+
+28
+00:01:35,060 --> 00:01:37,610
+All living things show movement.
+
+29
+00:01:37,660 --> 00:01:41,900
+Animals move from place to place: birds fly and frogs hop.
+
+30
+00:01:41,950 --> 00:01:44,360
+Plants move too, but slowly.
+
+31
+00:01:44,410 --> 00:01:49,780
+Climbing plants wind around objects, and some flowers turn to follow the Sun.
+
+32
+00:01:49,830 --> 00:01:52,980
+Nutrition is how living things get food.
+
+33
+00:01:53,030 --> 00:01:57,840
+Plants and algae make their own food by photosynthesis, using the Sun's energy,
+
+34
+00:01:57,890 --> 00:02:00,050
+carbon dioxide and water.
+
+35
+00:02:00,100 --> 00:02:02,940
+Animals cannot make their own food.
+
+36
+00:02:02,990 --> 00:02:06,220
+They feed on plants, animals and other living things,
+
+37
+00:02:06,270 --> 00:02:09,300
+like this chameleon catching an insect.
+
+38
+00:02:09,350 --> 00:02:13,330
+Living things grow. A tadpole grows into an adult frog,
+
+39
+00:02:13,380 --> 00:02:16,240
+and a tulip bulb grows into a plant.
+
+40
+00:02:16,290 --> 00:02:20,810
+Organisms get bigger when the number of their cells increases,
+
+41
+00:02:20,860 --> 00:02:22,730
+or when their cells get bigger.
+
+42
+00:02:22,780 --> 00:02:25,200
+Growth needs food and energy.
+
+43
+00:02:25,250 --> 00:02:29,750
+Mix yeast, sugar and water, and after an hour you see bubbles.
+
+44
+00:02:29,800 --> 00:02:33,930
+The yeast is alive: it respires and releases a waste gas.
+
+45
+00:02:33,980 --> 00:02:39,900
+Respiration is a series of chemical reactions in cells that releases energy from food.
+
+46
+00:02:39,950 --> 00:02:44,720
+Aerobic respiration uses oxygen and takes place in the mitochondria.
+
+47
+00:02:44,770 --> 00:02:47,580
+Yeast is a fungus used to make bread.
+
+48
+00:02:47,630 --> 00:02:50,090
+Bottle A has yeast, warm water and sugar.
+
+49
+00:02:50,140 --> 00:02:52,970
+Bottle B has yeast and warm water but no sugar.
+
+50
+00:02:53,020 --> 00:02:55,420
+A balloon is stretched over each bottle.
+
+51
+00:02:55,470 --> 00:02:58,910
+Predict: what will happen to the balloons after one hour?
+
+52
+00:02:58,960 --> 00:03:00,600
+Pause and decide.
+
+53
+00:03:00,650 --> 00:03:06,980
+Watch. Both bottles are kept warm, at thirty-five degrees Celsius, for one hour.
+
+54
+00:03:07,030 --> 00:03:11,310
+Bottle A is full of bubbles, and its balloon has blown up.
+
+55
+00:03:11,360 --> 00:03:14,650
+The balloon on bottle B has hardly changed.
+
+56
+00:03:14,700 --> 00:03:16,660
+Explain what you saw.
+
+57
+00:03:16,710 --> 00:03:20,180
+The yeast in bottle A used the sugar as food and respired.
+
+58
+00:03:20,230 --> 00:03:24,260
+Respiration released carbon dioxide gas, which blew up the balloon.
+
+59
+00:03:24,310 --> 00:03:27,240
+Without sugar, the yeast in bottle B had no food.
+
+60
+00:03:27,290 --> 00:03:30,520
+So yeast shows nutrition and respiration: it is alive.
+
+61
+00:03:30,570 --> 00:03:33,550
+Pause and explain it in your own words.
+
+62
+00:03:33,600 --> 00:03:38,920
+All living things can sense changes in their environment and respond to them.
+
+63
+00:03:38,970 --> 00:03:41,250
+This is called sensitivity.
+
+64
+00:03:41,300 --> 00:03:43,950
+Earthworms move away from light.
+
+65
+00:03:44,000 --> 00:03:48,630
+Fish have special cells along their sides that sense movements in the water,
+
+66
+00:03:48,680 --> 00:03:50,230
+warning them of predators.
+
+67
+00:03:50,280 --> 00:03:52,690
+And we sweat when we get hot.
+
+68
+00:03:52,740 --> 00:03:54,960
+Plants are sensitive too.
+
+69
+00:03:55,010 --> 00:03:58,900
+The sundew's sticky leaves close over insects that land on them,
+
+70
+00:03:58,950 --> 00:04:02,530
+and the evening primrose opens its flowers as the Sun sets,
+
+71
+00:04:02,580 --> 00:04:04,220
+to attract moths.
+
+72
+00:04:04,270 --> 00:04:07,210
+Reproduction means producing offspring.
+
+73
+00:04:07,260 --> 00:04:11,060
+Lions give birth to live young, ostrich chicks hatch from eggs,
+
+74
+00:04:11,110 --> 00:04:15,570
+and plants make new plants from seeds, spores, roots or leaves.
+
+75
+00:04:15,620 --> 00:04:19,230
+Chemical reactions in cells make waste products,
+
+76
+00:04:19,280 --> 00:04:22,090
+which would harm the organism if they built up.
+
+77
+00:04:22,140 --> 00:04:28,880
+Excretion removes them. Plants release waste gases through tiny holes in their leaves called stomata.
+
+78
+00:04:28,930 --> 00:04:32,550
+Humans excrete carbon dioxide through the lungs.
+
+79
+00:04:32,600 --> 00:04:36,030
+The kidneys make urine, containing water, urea and salts.
+
+80
+00:04:36,080 --> 00:04:40,486
+And our skin releases water, salts and a little urea when we sweat.
