@@ -1,0 +1,163 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:05,110
+Lesson 9.3: Useful and harmful reactions.
+
+4
+00:00:05,160 --> 00:00:14,580
+In this lesson, you will learn to describe useful and harmful chemical reactions, including combustion, acid rain and rusting, and how rusting is prevented.
+
+5
+00:00:14,630 --> 00:00:24,880
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,930 --> 00:00:26,770
+Many reactions are very useful.
+
+7
+00:00:26,820 --> 00:00:32,130
+Burning, or combustion, of fuels like petrol releases a lot of energy to power vehicles.
+
+8
+00:00:32,180 --> 00:00:36,810
+Carbon-containing fuel plus oxygen gives carbon dioxide and water.
+
+9
+00:00:36,860 --> 00:00:42,510
+Combustion and breathing use up oxygen, but photosynthesis in plants restores it.
+
+10
+00:00:42,560 --> 00:00:47,720
+Using light, plants turn carbon dioxide and water into glucose and oxygen.
+
+11
+00:00:47,770 --> 00:00:53,020
+Plastics are made by heating substances refined from crude oil and plants.
+
+12
+00:00:53,070 --> 00:00:55,490
+They are light, cheap and easy to shape,
+
+13
+00:00:55,540 --> 00:00:58,790
+but plastic waste can harm the environment.
+
+14
+00:00:58,840 --> 00:01:03,140
+Nitrogen from the air reacts with hydrogen to make ammonia,
+
+15
+00:01:03,190 --> 00:01:07,780
+the building block of most fertilisers, which help farmers grow enough food.
+
+16
+00:01:07,830 --> 00:01:12,970
+Cooking, digestion and respiration in our bodies are useful reactions too.
+
+17
+00:01:13,020 --> 00:01:15,220
+Some reactions are harmful.
+
+18
+00:01:15,270 --> 00:01:19,690
+Burning fuels makes greenhouse gases and pollutants that cause acid rain.
+
+19
+00:01:19,740 --> 00:01:23,300
+Marble and limestone statues are made of calcium carbonate.
+
+20
+00:01:23,350 --> 00:01:27,950
+Acid rain reacts with it, forming calcium sulfate, carbon dioxide and water,
+
+21
+00:01:28,000 --> 00:01:30,390
+so the stone slowly corrodes.
+
+22
+00:01:30,440 --> 00:01:35,980
+Chalk cliffs, eggshells, and many shells and corals are calcium carbonate too,
+
+23
+00:01:36,030 --> 00:01:38,760
+so they are also damaged by acids.
+
+24
+00:01:38,810 --> 00:01:44,090
+Acid rain also reacts with minerals in the soil and can kill whole forests.
+
+25
+00:01:44,140 --> 00:01:49,670
+To protect them, foresters spread crushed limestone, which neutralises the acid.
+
+26
+00:01:49,720 --> 00:01:52,490
+Rusting is another harmful reaction.
+
+27
+00:01:52,540 --> 00:01:56,860
+Iron reacts with oxygen and water to form hydrated iron oxide, or rust.
+
+28
+00:01:56,910 --> 00:01:59,320
+Rust is flaky and much weaker than iron,
+
+29
+00:01:59,370 --> 00:02:02,940
+so iron bridges must be checked for rust damage.
+
+30
+00:02:02,990 --> 00:02:05,670
+Luckily, we can prevent rusting.
+
+31
+00:02:05,720 --> 00:02:10,820
+Painting steel gives it a protective layer that keeps out air and water.
+
+32
+00:02:10,870 --> 00:02:13,650
+Stainless steel contains chromium,
+
+33
+00:02:13,700 --> 00:02:17,150
+which forms a thin protective oxide layer on the surface.
+
+34
+00:02:17,200 --> 00:02:20,960
+And iron objects, like watering cans, can be coated with zinc:
+
+35
+00:02:21,010 --> 00:02:24,640
+the zinc corrodes instead of the iron underneath.
+
+36
+00:02:24,690 --> 00:02:28,630
+A class left four iron nails in damp air for two weeks.
+
+37
+00:02:28,680 --> 00:02:33,140
+One nail had no protection; the others were oiled, painted or galvanised,
+
+38
+00:02:33,190 --> 00:02:35,580
+which means coated with zinc.
+
+39
+00:02:35,630 --> 00:02:38,970
+The bare nail formed 30 milligrams of rust.
+
+40
+00:02:39,020 --> 00:02:44,640
+All the treatments reduced rusting, and the galvanised nail hardly rusted at all.
+
+41
+00:02:44,690 --> 00:02:50,210
+Pause and decide: why does a layer of paint or oil slow down rusting?

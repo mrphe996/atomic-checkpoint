@@ -375845,6 +375845,1086 @@
    "up": true,
    "burned": true,
    "reframed": true
+  },
+  "9.1": {
+   "src": "media/mv/sc7/9-1.mp4?v=6749823",
+   "poster": "media/mv/sc7/9-1_poster.jpg",
+   "srt": "media/mv/sc7/9-1.srt",
+   "dur": 170.85,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.68,
+     "Lesson 9.1: Physical and chemical changes."
+    ],
+    [
+     5.25,
+     "In this lesson, you will learn to distinguish physical changes from chemical changes."
+    ],
+    [
+     10.45,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     20.82,
+     "Welcome to Unit 9: Chemical Reactions."
+    ],
+    [
+     24.57,
+     "Every farmer wants healthy crops,"
+    ],
+    [
+     27.3,
+     "and most use fertilisers made by chemical reactions in giant factories."
+    ],
+    [
+     31.61,
+     "Chemical reactions are everywhere: in cooking, in our bodies,"
+    ],
+    [
+     35.31,
+     "and in the air around us."
+    ],
+    [
+     36.83,
+     "Let's discover how they work, which help us, and which harm us."
+    ],
+    [
+     41.31,
+     "Matter can change in two important ways."
+    ],
+    [
+     44.34,
+     "In a physical change, energy, transferred by heat, light or electricity,"
+    ],
+    [
+     48.7,
+     "changes the shape or state of matter."
+    ],
+    [
+     50.95,
+     "Melting ice and tearing paper are physical changes: no new substance is made."
+    ],
+    [
+     56.28,
+     "In a chemical change, also called a chemical reaction,"
+    ],
+    [
+     60.32,
+     "substances react to form new substances."
+    ],
+    [
+     62.77,
+     "A burning candle and a rusting padlock are chemical changes."
+    ],
+    [
+     67.1,
+     "Physical changes, like freezing and melting, are often easy to reverse."
+    ],
+    [
+     72.13,
+     "Chemical changes usually aren't: once wood burns to smoke and ash,"
+    ],
+    [
+     76.13,
+     "it can't become wood again."
+    ],
+    [
+     77.77,
+     "A few reactions can be reversed,"
+    ],
+    [
+     79.71,
+     "like the reaction inside a rechargeable battery when you recharge it."
+    ],
+    [
+     84.53,
+     "Let's practise. Sugar dissolving in hot tea, bread being toasted, an iceberg melting,"
+    ],
+    [
+     90.32,
+     "and mould growing on bread."
+    ],
+    [
+     91.97,
+     "Which are physical changes, and which are chemical?"
+    ],
+    [
+     95.74,
+     "Sugar dissolving and an iceberg melting are physical changes."
+    ],
+    [
+     100.22,
+     "The sugar and the water are still the same substances."
+    ],
+    [
+     104.2,
+     "Toasting bread and mould growing are chemical changes."
+    ],
+    [
+     108.25,
+     "New substances form: the brown crust of toast,"
+    ],
+    [
+     111.06,
+     "and the products made as mould feeds on the bread."
+    ],
+    [
+     114.78,
+     "The key question is: has a new substance been made?"
+    ],
+    [
+     118.7,
+     "If yes, it's a chemical change."
+    ],
+    [
+     121.29,
+     "The kitchen is full of changes."
+    ],
+    [
+     123.85,
+     "Decide for each one: physical or chemical?"
+    ],
+    [
+     127.15,
+     "An ice cube melting is a physical change."
+    ],
+    [
+     130.44,
+     "It is still water, and it can be frozen again."
+    ],
+    [
+     133.98,
+     "Sugar dissolving in tea is a physical change."
+    ],
+    [
+     137.5,
+     "The sugar is still sugar;"
+    ],
+    [
+     139.05,
+     "we could get it back by evaporating the water."
+    ],
+    [
+     142.56,
+     "Frying an egg is a chemical change."
+    ],
+    [
+     145.46,
+     "The clear egg white turns solid and white,"
+    ],
+    [
+     148.07,
+     "and it can never become runny again."
+    ],
+    [
+     150.97,
+     "Baking a cake is a chemical change."
+    ],
+    [
+     153.87,
+     "Baking powder makes bubbles of carbon dioxide, and the mixture becomes a new,"
+    ],
+    [
+     158.61,
+     "spongy substance."
+    ],
+    [
+     160.32,
+     "Pause and decide: is milk going sour a physical or a chemical change?"
+    ],
+    [
+     165.38,
+     "Give a reason."
+    ]
+   ],
+   "times": {
+    "s7u09v1k1": 56.08,
+    "s7u09v1k2": 84.18,
+    "s7u09v1k3": 95.38,
+    "s7u09v1k4": 114.58,
+    "s7u09v1k5": 121.08,
+    "s7u09v1k6": 160.18,
+    "s7u09v1k7": 166.38
+   },
+   "chapters": [
+    [
+     20.82,
+     "Chemical Reactions"
+    ],
+    [
+     41.31,
+     "Two ways matter can change"
+    ],
+    [
+     84.53,
+     "Physical or chemical?"
+    ],
+    [
+     121.29,
+     "Real life: changes in the kitchen"
+    ]
+   ],
+   "rev": {
+    "s7u09v1k1": 41.309,
+    "s7u09v1k2": 41.309,
+    "s7u09v1k3": 84.52900000000001,
+    "s7u09v1k4": 84.52900000000001,
+    "s7u09v1k5": 84.52900000000001,
+    "s7u09v1k6": 121.289,
+    "s7u09v1k7": 121.289
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "9.2": {
+   "src": "media/mv/sc7/9-2.mp4?v=7221407",
+   "poster": "media/mv/sc7/9-2_poster.jpg",
+   "srt": "media/mv/sc7/9-2.srt",
+   "dur": 210.23,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Science."
+    ],
+    [
+     2.67,
+     "Lesson 9.2: Simple chemical reactions."
+    ],
+    [
+     4.98,
+     "In this lesson, you will learn to write word equations, identify reactants and products, and use particle models to explain conservation of mass."
+    ],
+    [
+     13.81,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.13,
+     "We describe a reaction using a word equation."
+    ],
+    [
+     26.85,
+     "The starting substances, the reactants, go on the left."
+    ],
+    [
+     30.18,
+     "The new substances, the products, go on the right."
+    ],
+    [
+     33.21,
+     "The arrow shows the direction of the reaction."
+    ],
+    [
+     36.66,
+     "For example, when carbon burns: carbon plus oxygen gives carbon dioxide."
+    ],
+    [
+     42.53,
+     "And you met this one in Unit 8:"
+    ],
+    [
+     45.22,
+     "acid plus alkali gives salt plus water."
+    ],
+    [
+     48.35,
+     "Let's try one. Dilute hydrochloric acid is added"
+    ],
+    [
+     52.0,
+     "to zinc, producing zinc chloride and hydrogen gas."
+    ],
+    [
+     55.03,
+     "The reactants, hydrochloric acid and zinc, go on the left; the products,"
+    ],
+    [
+     59.41,
+     "zinc chloride and hydrogen, go on the right."
+    ],
+    [
+     62.74,
+     "We can use particle models to see what happens in a reaction."
+    ],
+    [
+     67.08,
+     "Here's one carbon atom and one oxygen molecule,"
+    ],
+    [
+     69.95,
+     "made of two oxygen atoms joined together."
+    ],
+    [
+     73.13,
+     "Energy, such as heat, is needed to start the reaction."
+    ],
+    [
+     77.19,
+     "It breaks the oxygen molecule apart into separate atoms."
+    ],
+    [
+     81.3,
+     "The carbon atom then joins with both oxygen atoms,"
+    ],
+    [
+     85.15,
+     "forming one molecule of carbon dioxide."
+    ],
+    [
+     88.23,
+     "So in every reaction, energy breaks the reactants apart,"
+    ],
+    [
+     92.37,
+     "and the atoms rearrange to make new products."
+    ],
+    [
+     95.1,
+     "Sometimes even the warmth of the surroundings is enough to start a reaction."
+    ],
+    [
+     100.39,
+     "A flask of vinegar sits on a balance."
+    ],
+    [
+     103.25,
+     "A balloon full of baking soda is fixed over the top,"
+    ],
+    [
+     106.43,
+     "so nothing can get in or out."
+    ],
+    [
+     108.21,
+     "The reading is 152.4 grams."
+    ],
+    [
+     109.86,
+     "Predict: when the baking soda drops in, will the mass go up,"
+    ],
+    [
+     113.53,
+     "go down or stay the same?"
+    ],
+    [
+     115.06,
+     "Pause and decide."
+    ],
+    [
+     116.75,
+     "Watch. The baking soda falls into the vinegar."
+    ],
+    [
+     120.33,
+     "It fizzes, and the balloon fills with carbon dioxide gas."
+    ],
+    [
+     124.52,
+     "When the fizzing stops, the balance still reads 152.4 grams."
+    ],
+    [
+     129.69,
+     "Explain what you saw."
+    ],
+    [
+     131.71,
+     "A new substance, carbon dioxide gas, was made,"
+    ],
+    [
+     134.5,
+     "so this was a chemical reaction."
+    ],
+    [
+     136.45,
+     "But the atoms were only rearranged."
+    ],
+    [
+     138.57,
+     "None were created or destroyed, and the gas was trapped in the balloon,"
+    ],
+    [
+     142.89,
+     "so the total mass stayed the same: mass is conserved."
+    ],
+    [
+     146.11,
+     "Pause and explain it in your own words."
+    ],
+    [
+     149.12,
+     "Now hydrogen reacts with oxygen."
+    ],
+    [
+     151.69,
+     "Two hydrogen molecules and one oxygen molecule."
+    ],
+    [
+     154.57,
+     "Let's count the atoms: 4 hydrogen atoms and 2 oxygen atoms."
+    ],
+    [
+     158.87,
+     "Each oxygen atom joins two hydrogen atoms, making two water molecules."
+    ],
+    [
+     163.89,
+     "Count again: still 4 hydrogen atoms and 2 oxygen atoms!"
+    ],
+    [
+     167.9,
+     "A chemical reaction only rearranges atoms."
+    ],
+    [
+     171.21,
+     "It can't create or destroy them, or change them into other elements."
+    ],
+    [
+     175.36,
+     "So the total mass stays the same."
+    ],
+    [
+     177.38,
+     "We call this the conservation of mass."
+    ],
+    [
+     180.35,
+     "Now the same kind of reaction happens in an open flask:"
+    ],
+    [
+     184.34,
+     "marble chips in acid, with no balloon."
+    ],
+    [
+     186.69,
+     "The mass is recorded every minute."
+    ],
+    [
+     189.44,
+     "The mass falls quickly at first, then more slowly,"
+    ],
+    [
+     193.29,
+     "and after four minutes it stops changing."
+    ],
+    [
+     196.49,
+     "Altogether the mass fell by 1.3 grams."
+    ],
+    [
+     200.37,
+     "Pause and decide: atoms cannot be destroyed,"
+    ],
+    [
+     203.88,
+     "so why did the mass go down?"
+    ]
+   ],
+   "times": {
+    "s7u09v2k1": 36.43,
+    "s7u09v2k2": 42.43,
+    "s7u09v2k3": 62.53,
+    "s7u09v2k4": 116.43,
+    "s7u09v2k5": 148.73,
+    "s7u09v2k6": 180.03,
+    "s7u09v2k7": 205.83
+   },
+   "chapters": [
+    [
+     24.13,
+     "Word equations"
+    ],
+    [
+     62.74,
+     "Reactions in the particle model"
+    ],
+    [
+     100.39,
+     "Predict, watch, explain: does the mass change?"
+    ],
+    [
+     149.12,
+     "Conservation of mass"
+    ],
+    [
+     180.35,
+     "Real data: an open flask on a balance"
+    ]
+   ],
+   "rev": {
+    "s7u09v2k1": 24.128,
+    "s7u09v2k2": 24.128,
+    "s7u09v2k3": 24.128,
+    "s7u09v2k4": 100.388,
+    "s7u09v2k5": 100.388,
+    "s7u09v2k6": 149.118,
+    "s7u09v2k7": 180.348
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "9.3": {
+   "src": "media/mv/sc7/9-3.mp4?v=6094589",
+   "poster": "media/mv/sc7/9-3_poster.jpg",
+   "srt": "media/mv/sc7/9-3.srt",
+   "dur": 174.47,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Science."
+    ],
+    [
+     2.67,
+     "Lesson 9.3: Useful and harmful reactions."
+    ],
+    [
+     5.16,
+     "In this lesson, you will learn to describe useful and harmful chemical reactions, including combustion, acid rain and rusting, and how rusting is prevented."
+    ],
+    [
+     14.63,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.93,
+     "Many reactions are very useful."
+    ],
+    [
+     26.82,
+     "Burning, or combustion, of fuels like petrol releases a lot of energy to power vehicles."
+    ],
+    [
+     32.18,
+     "Carbon-containing fuel plus oxygen gives carbon dioxide and water."
+    ],
+    [
+     36.86,
+     "Combustion and breathing use up oxygen, but photosynthesis in plants restores it."
+    ],
+    [
+     42.56,
+     "Using light, plants turn carbon dioxide and water into glucose and oxygen."
+    ],
+    [
+     47.77,
+     "Plastics are made by heating substances refined from crude oil and plants."
+    ],
+    [
+     53.07,
+     "They are light, cheap and easy to shape,"
+    ],
+    [
+     55.54,
+     "but plastic waste can harm the environment."
+    ],
+    [
+     58.84,
+     "Nitrogen from the air reacts with hydrogen to make ammonia,"
+    ],
+    [
+     63.19,
+     "the building block of most fertilisers, which help farmers grow enough food."
+    ],
+    [
+     67.83,
+     "Cooking, digestion and respiration in our bodies are useful reactions too."
+    ],
+    [
+     73.02,
+     "Some reactions are harmful."
+    ],
+    [
+     75.27,
+     "Burning fuels makes greenhouse gases and pollutants that cause acid rain."
+    ],
+    [
+     79.74,
+     "Marble and limestone statues are made of calcium carbonate."
+    ],
+    [
+     83.35,
+     "Acid rain reacts with it, forming calcium sulfate, carbon dioxide and water,"
+    ],
+    [
+     88.0,
+     "so the stone slowly corrodes."
+    ],
+    [
+     90.44,
+     "Chalk cliffs, eggshells, and many shells and corals are calcium carbonate too,"
+    ],
+    [
+     96.03,
+     "so they are also damaged by acids."
+    ],
+    [
+     98.81,
+     "Acid rain also reacts with minerals in the soil and can kill whole forests."
+    ],
+    [
+     104.14,
+     "To protect them, foresters spread crushed limestone, which neutralises the acid."
+    ],
+    [
+     109.72,
+     "Rusting is another harmful reaction."
+    ],
+    [
+     112.54,
+     "Iron reacts with oxygen and water to form hydrated iron oxide, or rust."
+    ],
+    [
+     116.91,
+     "Rust is flaky and much weaker than iron,"
+    ],
+    [
+     119.37,
+     "so iron bridges must be checked for rust damage."
+    ],
+    [
+     122.99,
+     "Luckily, we can prevent rusting."
+    ],
+    [
+     125.72,
+     "Painting steel gives it a protective layer that keeps out air and water."
+    ],
+    [
+     130.87,
+     "Stainless steel contains chromium,"
+    ],
+    [
+     133.7,
+     "which forms a thin protective oxide layer on the surface."
+    ],
+    [
+     137.2,
+     "And iron objects, like watering cans, can be coated with zinc:"
+    ],
+    [
+     141.01,
+     "the zinc corrodes instead of the iron underneath."
+    ],
+    [
+     144.69,
+     "A class left four iron nails in damp air for two weeks."
+    ],
+    [
+     148.68,
+     "One nail had no protection; the others were oiled, painted or galvanised,"
+    ],
+    [
+     153.19,
+     "which means coated with zinc."
+    ],
+    [
+     155.63,
+     "The bare nail formed 30 milligrams of rust."
+    ],
+    [
+     159.02,
+     "All the treatments reduced rusting, and the galvanised nail hardly rusted at all."
+    ],
+    [
+     164.69,
+     "Pause and decide: why does a layer of paint or oil slow down rusting?"
+    ]
+   ],
+   "times": {
+    "s7u09v3k1": 36.73,
+    "s7u09v3k2": 42.43,
+    "s7u09v3k3": 67.73,
+    "s7u09v3k4": 109.33,
+    "s7u09v3k5": 122.93,
+    "s7u09v3k6": 144.33,
+    "s7u09v3k7": 169.93
+   },
+   "chapters": [
+    [
+     24.93,
+     "Useful chemical reactions"
+    ],
+    [
+     73.02,
+     "Harmful reactions: acid rain"
+    ],
+    [
+     109.72,
+     "Rusting and how to prevent it"
+    ],
+    [
+     144.69,
+     "Real data: which treatment stops rust best?"
+    ]
+   ],
+   "rev": {
+    "s7u09v3k1": 24.927,
+    "s7u09v3k2": 24.927,
+    "s7u09v3k3": 24.927,
+    "s7u09v3k4": 73.017,
+    "s7u09v3k5": 109.71700000000001,
+    "s7u09v3k6": 109.71700000000001,
+    "s7u09v3k7": 144.687
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "9.4": {
+   "src": "media/mv/sc7/9-4.mp4?v=8581509",
+   "poster": "media/mv/sc7/9-4_poster.jpg",
+   "srt": "media/mv/sc7/9-4.srt",
+   "dur": 253.13,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.67,
+     "Stage 7 Science."
+    ],
+    [
+     2.62,
+     "Lesson 9.4: Has a reaction taken place?"
+    ],
+    [
+     4.95,
+     "In this lesson, you will learn to use evidence (colour change, precipitate, gas, reactants used up) and gas tests to decide whether a reaction has happened."
+    ],
+    [
+     14.23,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.34,
+     "How can we tell that a chemical reaction has happened?"
+    ],
+    [
+     27.64,
+     "New substances form, and we may see some clear signs."
+    ],
+    [
+     30.88,
+     "The first is a change in colour."
+    ],
+    [
+     33.48,
+     "Second, a precipitate may form: a solid that appears in a solution."
+    ],
+    [
+     39.09,
+     "Third, a gas may be given off, and we see bubbles."
+    ],
+    [
+     42.97,
+     "This is called effervescence."
+    ],
+    [
+     45.47,
+     "And fourth, the reactants may seem to disappear."
+    ],
+    [
+     49.13,
+     "For example, mixing colourless sulfuric acid with white sugar produces black carbon."
+    ],
+    [
+     54.27,
+     "The colour change tells us a reaction has happened."
+    ],
+    [
+     58.03,
+     "Green copper carbonate powder is heated strongly in a test tube."
+    ],
+    [
+     62.57,
+     "Any gas is bubbled through limewater."
+    ],
+    [
+     64.84,
+     "Predict: will there be any signs of a chemical reaction?"
+    ],
+    [
+     68.28,
+     "Pause and decide."
+    ],
+    [
+     69.98,
+     "Watch. The powder is heated for two minutes."
+    ],
+    [
+     73.48,
+     "Bubbles pass through the limewater."
+    ],
+    [
+     76.35,
+     "The green powder has turned black, and the limewater has turned milky."
+    ],
+    [
+     82.13,
+     "Explain what you saw."
+    ],
+    [
+     84.14,
+     "There are two signs of a chemical reaction: a colour change,"
+    ],
+    [
+     87.81,
+     "and a gas given off."
+    ],
+    [
+     89.03,
+     "The black powder is a new substance, copper oxide,"
+    ],
+    [
+     92.08,
+     "and the gas that turned limewater milky is carbon dioxide."
+    ],
+    [
+     95.61,
+     "Copper carbonate gives copper oxide plus carbon dioxide."
+    ],
+    [
+     99.03,
+     "Pause and explain it in your own words."
+    ],
+    [
+     102.06,
+     "Place an iron nail in blue copper sulfate solution and wait an hour."
+    ],
+    [
+     106.83,
+     "The solution turns pale green,"
+    ],
+    [
+     108.66,
+     "and a reddish layer of copper coats the nail."
+    ],
+    [
+     111.41,
+     "Iron plus copper sulfate gives iron sulfate plus copper."
+    ],
+    [
+     115.5,
+     "Now mix two clear solutions: silver nitrate and sodium chloride."
+    ],
+    [
+     120.16,
+     "A white solid appears!"
+    ],
+    [
+     121.52,
+     "Silver chloride is insoluble, so it separates out as a precipitate."
+    ],
+    [
+     126.3,
+     "Each common gas has its own test."
+    ],
+    [
+     128.91,
+     "Add magnesium ribbon to dilute hydrochloric acid, and it fizzes, making hydrogen."
+    ],
+    [
+     133.88,
+     "Hold a lighted splint at the mouth of the tube:"
+    ],
+    [
+     136.76,
+     "a squeaky pop means hydrogen."
+    ],
+    [
+     139.2,
+     "React vinegar with baking soda, and carbon dioxide is given off."
+    ],
+    [
+     143.86,
+     "Bubble it through limewater:"
+    ],
+    [
+     145.56,
+     "the limewater turns milky as a white precipitate of calcium carbonate forms."
+    ],
+    [
+     150.88,
+     "For oxygen, light a wooden splint,"
+    ],
+    [
+     153.75,
+     "then blow it out so it's just glowing."
+    ],
+    [
+     156.16,
+     "Put it into the gas..."
+    ],
+    [
+     158.19,
+     "...and it relights, or rekindles!"
+    ],
+    [
+     160.96,
+     "That means oxygen. Oxygen is made in photosynthesis,"
+    ],
+    [
+     164.16,
+     "and when hydrogen peroxide breaks down into oxygen and water."
+    ],
+    [
+     168.57,
+     "When magnesium reacts with hydrochloric acid,"
+    ],
+    [
+     171.97,
+     "the magnesium ribbon slowly gets smaller and seems to disappear."
+    ],
+    [
+     175.94,
+     "Where does it go?"
+    ],
+    [
+     177.65,
+     "The magnesium atoms didn't stop existing!"
+    ],
+    [
+     180.9,
+     "They became part of a product, magnesium chloride."
+    ],
+    [
+     183.96,
+     "The acid supplied the chlorine atoms, and hydrogen gas bubbled away."
+    ],
+    [
+     188.79,
+     "Reactants being used up is evidence of a chemical reaction."
+    ],
+    [
+     193.18,
+     "The atoms are simply rearranged into new substances."
+    ],
+    [
+     197.06,
+     "Now it is your turn to shine!"
+    ],
+    [
+     199.47,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     204.07,
+     "Question 1: Is cooking an egg a physical or a chemical change?"
+    ],
+    [
+     208.71,
+     "Pause the video now."
+    ],
+    [
+     210.62,
+     "Answer: Chemical – new substances form and it can't be reversed."
+    ],
+    [
+     215.97,
+     "Question 2: In the word equation iron + sulfur → iron sulfide,"
+    ],
+    [
+     221.16,
+     "name the product. Pause the video now."
+    ],
+    [
+     224.18,
+     "Answer: Iron sulfide."
+    ],
+    [
+     227.07,
+     "Question 3: Chalk fizzes in vinegar and the mixture gets lighter."
+    ],
+    [
+     231.87,
+     "Have atoms been destroyed?"
+    ],
+    [
+     233.48,
+     "Pause the video now."
+    ],
+    [
+     235.38,
+     "Answer: No – carbon dioxide gas escapes; mass is conserved."
+    ],
+    [
+     240.47,
+     "Question 4: Which gas relights a glowing splint?"
+    ],
+    [
+     244.25,
+     "Pause the video now."
+    ],
+    [
+     246.19,
+     "Answer: Oxygen."
+    ]
+   ],
+   "times": {
+    "s7u09v4k1": 57.84,
+    "s7u09v4k2": 69.64,
+    "s7u09v4k3": 101.75,
+    "s7u09v4k4": 125.94,
+    "s7u09v4k5": 168.25,
+    "s7u09v4k6": 196.75,
+    "s7u09v4k7": 224.04
+   },
+   "chapters": [
+    [
+     24.34,
+     "Signs of a chemical reaction"
+    ],
+    [
+     58.03,
+     "Predict, watch, explain: heating copper carbonate"
+    ],
+    [
+     102.06,
+     "Colour changes and precipitates"
+    ],
+    [
+     126.3,
+     "Testing for gases"
+    ],
+    [
+     168.57,
+     "Where do the reactants go?"
+    ],
+    [
+     197.06,
+     "Quick quiz"
+    ]
+   ],
+   "rev": {
+    "s7u09v4k1": 24.345,
+    "s7u09v4k2": 58.035,
+    "s7u09v4k3": 58.035,
+    "s7u09v4k4": 102.065,
+    "s7u09v4k5": 126.295,
+    "s7u09v4k6": 168.575,
+    "s7u09v4k7": 197.065
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
   }
  }
 }

@@ -1,0 +1,191 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:05,200
+Lesson 9.1: Physical and chemical changes.
+
+4
+00:00:05,250 --> 00:00:10,400
+In this lesson, you will learn to distinguish physical changes from chemical changes.
+
+5
+00:00:10,450 --> 00:00:20,770
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:20,820 --> 00:00:24,520
+Welcome to Unit 9: Chemical Reactions.
+
+7
+00:00:24,570 --> 00:00:27,250
+Every farmer wants healthy crops,
+
+8
+00:00:27,300 --> 00:00:31,560
+and most use fertilisers made by chemical reactions in giant factories.
+
+9
+00:00:31,610 --> 00:00:35,260
+Chemical reactions are everywhere: in cooking, in our bodies,
+
+10
+00:00:35,310 --> 00:00:36,780
+and in the air around us.
+
+11
+00:00:36,830 --> 00:00:41,260
+Let's discover how they work, which help us, and which harm us.
+
+12
+00:00:41,310 --> 00:00:44,290
+Matter can change in two important ways.
+
+13
+00:00:44,340 --> 00:00:48,650
+In a physical change, energy, transferred by heat, light or electricity,
+
+14
+00:00:48,700 --> 00:00:50,900
+changes the shape or state of matter.
+
+15
+00:00:50,950 --> 00:00:56,230
+Melting ice and tearing paper are physical changes: no new substance is made.
+
+16
+00:00:56,280 --> 00:01:00,270
+In a chemical change, also called a chemical reaction,
+
+17
+00:01:00,320 --> 00:01:02,720
+substances react to form new substances.
+
+18
+00:01:02,770 --> 00:01:07,050
+A burning candle and a rusting padlock are chemical changes.
+
+19
+00:01:07,100 --> 00:01:12,080
+Physical changes, like freezing and melting, are often easy to reverse.
+
+20
+00:01:12,130 --> 00:01:16,080
+Chemical changes usually aren't: once wood burns to smoke and ash,
+
+21
+00:01:16,130 --> 00:01:17,720
+it can't become wood again.
+
+22
+00:01:17,770 --> 00:01:19,660
+A few reactions can be reversed,
+
+23
+00:01:19,710 --> 00:01:24,480
+like the reaction inside a rechargeable battery when you recharge it.
+
+24
+00:01:24,530 --> 00:01:30,270
+Let's practise. Sugar dissolving in hot tea, bread being toasted, an iceberg melting,
+
+25
+00:01:30,320 --> 00:01:31,920
+and mould growing on bread.
+
+26
+00:01:31,970 --> 00:01:35,690
+Which are physical changes, and which are chemical?
+
+27
+00:01:35,740 --> 00:01:40,170
+Sugar dissolving and an iceberg melting are physical changes.
+
+28
+00:01:40,220 --> 00:01:44,150
+The sugar and the water are still the same substances.
+
+29
+00:01:44,200 --> 00:01:48,200
+Toasting bread and mould growing are chemical changes.
+
+30
+00:01:48,250 --> 00:01:51,010
+New substances form: the brown crust of toast,
+
+31
+00:01:51,060 --> 00:01:54,730
+and the products made as mould feeds on the bread.
+
+32
+00:01:54,780 --> 00:01:58,650
+The key question is: has a new substance been made?
+
+33
+00:01:58,700 --> 00:02:01,240
+If yes, it's a chemical change.
+
+34
+00:02:01,290 --> 00:02:03,800
+The kitchen is full of changes.
+
+35
+00:02:03,850 --> 00:02:07,100
+Decide for each one: physical or chemical?
+
+36
+00:02:07,150 --> 00:02:10,390
+An ice cube melting is a physical change.
+
+37
+00:02:10,440 --> 00:02:13,930
+It is still water, and it can be frozen again.
+
+38
+00:02:13,980 --> 00:02:17,450
+Sugar dissolving in tea is a physical change.
+
+39
+00:02:17,500 --> 00:02:19,000
+The sugar is still sugar;
+
+40
+00:02:19,050 --> 00:02:22,510
+we could get it back by evaporating the water.
+
+41
+00:02:22,560 --> 00:02:25,410
+Frying an egg is a chemical change.
+
+42
+00:02:25,460 --> 00:02:28,020
+The clear egg white turns solid and white,
+
+43
+00:02:28,070 --> 00:02:30,920
+and it can never become runny again.
+
+44
+00:02:30,970 --> 00:02:33,820
+Baking a cake is a chemical change.
+
+45
+00:02:33,870 --> 00:02:38,560
+Baking powder makes bubbles of carbon dioxide, and the mixture becomes a new,
+
+46
+00:02:38,610 --> 00:02:40,270
+spongy substance.
+
+47
+00:02:40,320 --> 00:02:45,330
+Pause and decide: is milk going sour a physical or a chemical change?
+
+48
+00:02:45,380 --> 00:02:46,596
+Give a reason.
