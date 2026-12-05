@@ -1,263 +1,275 @@
 1
-00:00:07,860 --> 00:00:10,370
-Pumice is a rock that floats on water.
+00:00:00,600 --> 00:00:01,740
+Welcome to Camday.
 
 2
-00:00:10,420 --> 00:00:13,200
-Granite is a rock that sinks like a stone.
+00:00:01,790 --> 00:00:02,800
+Stage 9 Science.
 
 3
-00:00:13,250 --> 00:00:15,100
-Both are solid rock.
+00:00:02,850 --> 00:00:07,750
+Lesson 9.2: Densities of solids, liquids and gases.
 
 4
-00:00:15,150 --> 00:00:17,360
-How can two rocks be so different?
+00:00:07,800 --> 00:00:10,000
+Pumice is a rock that floats on water.
 
 5
-00:00:17,410 --> 00:00:23,030
-By the end of this lesson, you will explain it with particles.
+00:00:10,050 --> 00:00:12,490
+Granite is a rock that sinks like a stone.
 
 6
-00:00:23,080 --> 00:00:27,170
-The particle model explains why density depends on the state.
+00:00:12,540 --> 00:00:14,220
+Both are solid rock.
 
 7
-00:00:27,220 --> 00:00:33,210
-In a solid, the particles are tightly packed, so solids usually have the highest density.
+00:00:14,270 --> 00:00:16,220
+How can two rocks be so different?
 
 8
-00:00:33,260 --> 00:00:35,380
-Liquids are a little less dense.
+00:00:16,270 --> 00:00:21,410
+By the end of this lesson, you will explain it with particles.
 
 9
-00:00:35,430 --> 00:00:40,400
-In a gas, the particles are far apart, so the density is very low.
+00:00:21,460 --> 00:00:24,980
+The particle model explains why density depends on the state.
 
 10
-00:00:40,450 --> 00:00:49,050
-Steam, for example, is about 1600 times less dense than liquid water: the same particles, spread far apart.
+00:00:25,030 --> 00:00:30,180
+In a solid, the particles are tightly packed, so solids usually have the highest density.
 
 11
-00:00:49,100 --> 00:00:49,750
-Your turn.
+00:00:30,230 --> 00:00:32,040
+Liquids are a little less dense.
 
 12
-00:00:49,800 --> 00:00:53,250
-Complete the sentence about density and particles.
+00:00:32,090 --> 00:00:36,450
+In a gas, the particles are far apart, so the density is very low.
 
 13
-00:00:53,300 --> 00:00:57,660
-Pause the video and type the missing words.
+00:00:36,500 --> 00:00:44,060
+Steam, for example, is about 1600 times less dense than liquid water: the same particles, spread far apart.
 
 14
-00:00:57,710 --> 00:01:01,200
-Here are the densities of some common materials.
+00:00:44,110 --> 00:00:44,750
+Your turn.
 
 15
-00:01:01,250 --> 00:01:03,340
-Here is how I read the table.
+00:00:44,800 --> 00:00:46,120
+Use the 1,600 times.
 
 16
-00:01:03,390 --> 00:01:09,010
-Iron is 7.9 grams per cubic centimetre, nearly eight times as dense as water.
-
-17
-00:01:09,060 --> 00:01:10,890
-Cork is only 0.24.
-
-18
-00:01:10,940 --> 00:01:11,690
-Notice ice.
-
-19
-00:01:11,740 --> 00:01:14,890
-At 0.92, it is less dense than liquid water.
-
-20
-00:01:14,940 --> 00:01:18,890
-That is unusual: most substances are densest as solids.
-
-21
-00:01:18,940 --> 00:01:20,970
-It is why ice floats.
-
-22
-00:01:21,020 --> 00:01:21,660
-Your turn.
-
-23
-00:01:21,710 --> 00:01:22,700
-Read the table.
-
-24
-00:01:22,750 --> 00:01:26,580
+00:00:46,170 --> 00:00:49,990
 Pause the video and type the answer.
 
+17
+00:00:50,040 --> 00:00:53,040
+Here are the densities of some common materials.
+
+18
+00:00:53,090 --> 00:00:54,890
+Here is how I read the table.
+
+19
+00:00:54,940 --> 00:00:59,780
+Iron is 7.9 grams per cubic centimetre, nearly eight times as dense as water.
+
+20
+00:00:59,830 --> 00:01:01,480
+Cork is only 0.24.
+
+21
+00:01:01,530 --> 00:01:02,170
+Notice ice.
+
+22
+00:01:02,220 --> 00:01:04,950
+At 0.92, it is less dense than liquid water.
+
+23
+00:01:05,000 --> 00:01:08,420
+That is unusual: most substances are densest as solids.
+
+24
+00:01:08,470 --> 00:01:10,300
+It is why ice floats.
+
 25
-00:01:26,630 --> 00:01:31,230
-When a substance is heated, its particles move faster and spread out.
+00:01:10,350 --> 00:01:10,900
+Your turn.
 
 26
-00:01:31,280 --> 00:01:31,970
-It expands.
+00:01:10,950 --> 00:01:11,790
+Read the table.
 
 27
-00:01:32,020 --> 00:01:37,370
-Now think about the air inside a hot-air balloon when the burner is lit.
+00:01:11,840 --> 00:01:15,330
+Pause the video and type the answer.
 
 28
-00:01:37,420 --> 00:01:37,920
-Predict.
+00:01:15,380 --> 00:01:19,440
+When a substance is heated, its particles move faster and spread out.
 
 29
-00:01:37,970 --> 00:01:41,910
-What happens to the density of the air inside the balloon?
+00:01:19,490 --> 00:01:20,100
+It expands.
 
 30
-00:01:41,960 --> 00:01:45,170
-Pause the video and choose.
+00:01:20,150 --> 00:01:24,940
+Now think about the air inside a hot-air balloon when the burner is lit.
 
 31
-00:01:45,220 --> 00:01:46,650
-Its density decreases.
-
-32
-00:01:46,700 --> 00:01:49,750
-The same mass of air now takes up more volume.
-
-33
-00:01:49,800 --> 00:01:56,100
-Hot air is less dense than the cold air around it, so it rises, and lifts the balloon.
-
-34
-00:01:56,150 --> 00:01:57,140
-Back to pumice.
-
-35
-00:01:57,190 --> 00:02:03,730
-It formed when frothy lava cooled quickly, trapping thousands of tiny bubbles of gas inside it.
-
-36
-00:02:03,780 --> 00:02:08,240
-Granite cooled slowly, deep underground, with no bubbles.
-
-37
-00:02:08,290 --> 00:02:08,800
+00:01:24,990 --> 00:01:25,430
 Predict.
 
-38
-00:02:08,850 --> 00:02:11,710
-Why does pumice float when granite sinks?
+32
+00:01:25,480 --> 00:01:28,930
+What happens to the density of the air inside the balloon?
 
-39
-00:02:11,760 --> 00:02:15,020
+33
+00:01:28,980 --> 00:01:31,960
 Pause the video and choose.
 
+34
+00:01:32,010 --> 00:01:33,240
+Its density decreases.
+
+35
+00:01:33,290 --> 00:01:35,920
+The same mass of air now takes up more volume.
+
+36
+00:01:35,970 --> 00:01:41,490
+Hot air is less dense than the cold air around it, so it rises, and lifts the balloon.
+
+37
+00:01:41,540 --> 00:01:42,390
+Back to pumice.
+
+38
+00:01:42,440 --> 00:01:48,130
+It formed when frothy lava cooled quickly, trapping thousands of tiny bubbles of gas inside it.
+
+39
+00:01:48,180 --> 00:01:52,110
+Granite cooled slowly, deep underground, with no bubbles.
+
 40
-00:02:15,070 --> 00:02:17,650
-The trapped gas has a very low density.
+00:01:52,160 --> 00:01:52,600
+Predict.
 
 41
-00:02:17,700 --> 00:02:22,840
-Pumice is a mix of rock and gas, so its average density is less than water's.
+00:01:52,650 --> 00:01:55,120
+Why does pumice float when granite sinks?
 
 42
-00:02:22,890 --> 00:02:28,250
-Granite has no gas, so its density, about 2.7, is far more than water's.
+00:01:55,170 --> 00:01:58,170
+Pause the video and choose.
 
 43
-00:02:28,300 --> 00:02:32,120
-A student concludes: all metals are denser than water.
+00:01:58,220 --> 00:02:00,470
+The trapped gas has a very low density.
 
 44
-00:02:32,170 --> 00:02:34,990
-Let's test the conclusion with evidence.
+00:02:00,520 --> 00:02:05,010
+Pumice is a mix of rock and gas, so its average density is less than water's.
 
 45
-00:02:35,040 --> 00:02:39,950
-Lithium is a metal with a density of 0.53 grams per cubic centimetre.
+00:02:05,060 --> 00:02:09,810
+Granite has no gas, so its density, about 2.7, is far more than water's.
 
 46
-00:02:40,000 --> 00:02:41,860
-It floats on water!
+00:02:09,860 --> 00:02:13,180
+A student concludes: all metals are denser than water.
 
 47
-00:02:41,910 --> 00:02:46,830
-One counter-example is enough to show that the conclusion is too strong.
+00:02:13,230 --> 00:02:15,670
+Let's test the conclusion with evidence.
 
 48
-00:02:46,880 --> 00:02:51,180
-A better conclusion: most metals are denser than water.
+00:02:15,720 --> 00:02:19,970
+Lithium is a metal with a density of 0.53 grams per cubic centimetre.
 
 49
-00:02:51,230 --> 00:02:51,880
-Your turn.
+00:02:20,020 --> 00:02:21,700
+It floats on water!
 
 50
-00:02:51,930 --> 00:02:54,420
-Complete the sentence about heating.
+00:02:21,750 --> 00:02:26,000
+One counter-example is enough to show that the conclusion is too strong.
 
 51
-00:02:54,470 --> 00:02:58,850
-Pause the video and type the missing words.
+00:02:26,050 --> 00:02:29,840
+A better conclusion: most metals are denser than water.
 
 52
-00:02:58,900 --> 00:03:00,290
-Go back to the start.
-
-53
-00:03:00,340 --> 00:03:04,150
-Explain to yourself why pumice floats and granite sinks.
-
-54
-00:03:04,200 --> 00:03:09,520
-Then listen.
-
-55
-00:03:09,570 --> 00:03:17,250
-Pumice is full of trapped gas, and gas has a very low density, so the pumice's average density is less than water's.
-
-56
-00:03:17,300 --> 00:03:20,800
-Granite has none, so it is denser than water.
-
-57
-00:03:20,850 --> 00:03:21,430
-Remember.
-
-58
-00:03:21,480 --> 00:03:27,710
-Solids are usually densest and gases least dense, because of how the particles are packed.
-
-59
-00:03:27,760 --> 00:03:32,370
-Heating makes a substance expand, so its density decreases.
-
-60
-00:03:32,420 --> 00:03:33,070
+00:02:29,890 --> 00:02:30,450
 Your turn.
 
+53
+00:02:30,500 --> 00:02:31,980
+Find the counter-example.
+
+54
+00:02:32,030 --> 00:02:35,590
+Pause the video and type the answer.
+
+55
+00:02:35,640 --> 00:02:36,850
+Go back to the start.
+
+56
+00:02:36,900 --> 00:02:40,210
+Explain to yourself why pumice floats and granite sinks.
+
+57
+00:02:40,260 --> 00:02:45,480
+Then listen.
+
+58
+00:02:45,530 --> 00:02:52,240
+Pumice is full of trapped gas, and gas has a very low density, so the pumice's average density is less than water's.
+
+59
+00:02:52,290 --> 00:02:55,410
+Granite has none, so it is denser than water.
+
+60
+00:02:55,460 --> 00:02:55,960
+Remember.
+
 61
-00:03:33,120 --> 00:03:36,000
-Match each observation to its explanation.
+00:02:56,010 --> 00:03:01,420
+Solids are usually densest and gases least dense, because of how the particles are packed.
 
 62
-00:03:36,050 --> 00:03:39,560
-Pause the video and match them.
+00:03:01,470 --> 00:03:05,560
+Heating makes a substance expand, so its density decreases.
 
 63
-00:03:39,610 --> 00:03:40,190
-One more.
+00:03:05,610 --> 00:03:06,170
+Your turn.
 
 64
-00:03:40,240 --> 00:03:42,620
-Match each material to its density.
+00:03:06,220 --> 00:03:08,740
+Match each observation to its explanation.
 
 65
-00:03:42,670 --> 00:03:46,180
+00:03:08,790 --> 00:03:12,040
 Pause the video and match them.
 
 66
-00:03:46,230 --> 00:03:51,390
+00:03:12,090 --> 00:03:12,580
+One more.
+
+67
+00:03:12,630 --> 00:03:14,480
+Use the table to find each mass.
+
+68
+00:03:14,530 --> 00:03:17,720
+Pause the video and match them.
+
+69
+00:03:17,770 --> 00:03:23,710
 Great work! Now practise lesson 9.2 on Camday.
