@@ -1,251 +1,611 @@
 1
-00:00:00,600 --> 00:00:02,550
+00:00:00,600 --> 00:00:02,520
 You are a shining star!
 
 2
-00:00:02,600 --> 00:00:03,240
+00:00:02,570 --> 00:00:03,210
 I'm Bao.
 
 3
-00:00:03,290 --> 00:00:04,630
+00:00:03,260 --> 00:00:04,580
 Stage 6 English.
 
 4
-00:00:04,680 --> 00:00:08,380
+00:00:04,630 --> 00:00:08,290
 Lesson 9.2: The rubbish orchestra.
 
 5
-00:00:08,430 --> 00:00:14,770
-In the Art Quarter concert hall, a poster tells the story of a very unusual orchestra.
+00:00:08,340 --> 00:00:15,300
+In this lesson, you will learn to read about an orchestra that plays recycled instruments.
 
 6
-00:00:14,820 --> 00:00:18,810
-Orchestra: a large group of musicians who play together.
+00:00:15,350 --> 00:00:19,980
+You will also tell concrete and abstract nouns apart.
 
 7
-00:00:18,860 --> 00:00:23,040
-Recycled: made from something that was used before.
+00:00:20,030 --> 00:00:24,510
+And you will make abstract nouns from words you know.
 
 8
-00:00:23,090 --> 00:00:27,560
-Instrument: an object you play to make music, like a violin.
+00:00:24,560 --> 00:00:28,510
+Some things we can touch, and some we can only feel.
 
 9
-00:00:27,610 --> 00:00:31,720
-Landfill: a large place where rubbish is buried.
+00:00:28,560 --> 00:00:32,440
+Both kinds of noun help us say what matters.
 
 10
-00:00:31,770 --> 00:00:34,200
-Tune: a series of musical notes.
+00:00:32,490 --> 00:00:37,190
+They made violins from old cake tins and wooden spoons.
 
 11
-00:00:34,250 --> 00:00:38,160
-Hope: a feeling that good things can happen.
+00:00:37,240 --> 00:00:40,080
+They made a cello from an oil can.
 
 12
-00:00:38,210 --> 00:00:42,030
-Pride: the good feeling when you do something well.
+00:00:40,130 --> 00:00:44,460
+The orchestra has given the children more than music.
 
 13
-00:00:42,080 --> 00:00:46,150
-Talent: a natural ability to do something well.
+00:00:44,510 --> 00:00:48,870
+It has given them confidence, friendship and hope.
 
 14
-00:00:46,200 --> 00:00:47,060
-Quick check.
+00:00:48,920 --> 00:00:50,850
+Look at the nouns in bold.
 
 15
-00:00:47,110 --> 00:00:50,500
-Pause the video and choose.
+00:00:50,900 --> 00:00:56,300
+Which ones can you touch?
 
 16
-00:00:50,550 --> 00:00:51,160
-Orchestra!
+00:00:56,350 --> 00:00:59,380
+You can touch violins, tins and a cello.
 
 17
-00:00:51,210 --> 00:00:55,750
-Orchestra means a large group of musicians who play together.
+00:00:59,430 --> 00:01:03,550
+You can't touch confidence, friendship or hope.
 
 18
-00:00:55,800 --> 00:00:58,530
-The orchestra played on the stage.
+00:01:03,600 --> 00:01:06,810
+Pause the video and answer.
 
 19
-00:00:58,580 --> 00:01:01,870
-The violin is made from recycled tins.
+00:01:06,860 --> 00:01:08,740
+The answer is: an oil can.
 
 20
-00:01:01,920 --> 00:01:05,270
-The flute is my favourite instrument.
+00:01:08,790 --> 00:01:11,070
+A cello from an oil can.
 
 21
-00:01:05,320 --> 00:01:08,100
-Families live next to the landfill.
+00:01:11,120 --> 00:01:15,130
+Orchestra: a large group of musicians who play together.
 
 22
-00:01:08,150 --> 00:01:11,420
-She played a happy tune on the flute.
+00:01:15,180 --> 00:01:19,380
+Recycled: made from something that was used before.
 
 23
-00:01:11,470 --> 00:01:13,820
-Music gave the children hope.
+00:01:19,430 --> 00:01:23,940
+Instrument: an object you play to make music, like a violin.
 
 24
-00:01:13,870 --> 00:01:16,920
-The town felt pride in its orchestra.
+00:01:23,990 --> 00:01:28,140
+Landfill: a large place where rubbish is buried.
 
 25
-00:01:16,970 --> 00:01:19,740
-He has a real talent for music.
+00:01:28,190 --> 00:01:30,530
+Tune: a series of musical notes.
 
 26
-00:01:19,790 --> 00:01:20,500
-Your turn.
+00:01:30,580 --> 00:01:34,370
+Hope: a feeling that good things can happen.
 
 27
-00:01:20,550 --> 00:01:29,150
-Pause the video and write your own sentence with tune.
+00:01:34,420 --> 00:01:38,050
+Pride: the good feeling when you do something well.
 
 28
-00:01:29,200 --> 00:01:30,680
-Here is one example.
+00:01:38,100 --> 00:01:41,990
+Talent: a natural ability to do something well.
 
 29
-00:01:30,730 --> 00:01:34,050
-She played a happy tune on the flute.
+00:01:42,040 --> 00:01:44,620
+The orchestra played on the stage.
 
 30
-00:01:34,100 --> 00:01:36,450
-Now write a question with tune.
+00:01:44,670 --> 00:01:48,020
+The violin is made from recycled tins.
 
 31
-00:01:36,500 --> 00:01:42,240
-Pause the video.
+00:01:48,070 --> 00:01:51,590
+The flute is my favourite instrument.
 
 32
-00:01:42,290 --> 00:01:46,130
-For example: Can you hum your favourite tune?
+00:01:51,640 --> 00:01:54,670
+Families live next to the landfill.
 
 33
-00:01:46,180 --> 00:01:50,980
-Near a village in South America there is a huge landfill.
+00:01:54,720 --> 00:01:57,920
+She played a happy tune on the flute.
 
 34
-00:01:51,030 --> 00:01:55,190
-Many families live next to it and collect rubbish to sell.
+00:01:57,970 --> 00:02:00,510
+Music gave the children hope.
 
 35
-00:01:55,240 --> 00:02:03,570
-There was no money for musical instruments, so a music teacher had an idea: why not make them from the rubbish?
+00:02:00,560 --> 00:02:03,820
+The town felt pride in its orchestra.
 
 36
-00:02:03,620 --> 00:02:09,540
-Concrete nouns are things you can see or touch (violin, bottle, stage).
+00:02:03,870 --> 00:02:06,490
+He has a real talent for music.
 
 37
-00:02:09,590 --> 00:02:16,200
-Abstract nouns are ideas and feelings you can't touch (hope, pride, talent, friendship).
+00:02:06,540 --> 00:02:07,280
+Your turn.
 
 38
-00:02:16,250 --> 00:02:21,150
-Many abstract nouns end in -ness, -ship, -ment, -ion or -ity.
+00:02:07,330 --> 00:02:16,090
+Pause the video and write your own sentence with tune.
 
 39
-00:02:21,200 --> 00:02:24,360
-For example: The violin is made from a tin.
+00:02:16,140 --> 00:02:17,540
+Here is one example.
 
 40
-00:02:24,410 --> 00:02:25,730
-(concrete).
+00:02:17,590 --> 00:02:20,780
+She played a happy tune on the flute.
 
 41
-00:02:25,780 --> 00:02:28,120
-Music gives the children hope.
+00:02:20,830 --> 00:02:23,050
+Now write a question with tune.
 
 42
-00:02:28,170 --> 00:02:29,550
-(abstract).
+00:02:23,100 --> 00:02:28,780
+Pause the video.
 
 43
-00:02:29,600 --> 00:02:31,040
-Let's try together.
+00:02:28,830 --> 00:02:32,810
+For example: Can you hum your favourite tune?
 
 44
-00:02:31,090 --> 00:02:36,630
-Blank is an abstract noun.
+00:02:32,860 --> 00:02:36,260
+Pause the video and answer.
 
 45
-00:02:36,680 --> 00:02:37,550
-Friendship!
+00:02:36,310 --> 00:02:37,920
+The answer is: talent.
 
 46
-00:02:37,600 --> 00:02:40,690
-Friendship is an abstract noun.
+00:02:37,970 --> 00:02:40,510
+She has a talent for music.
 
 47
-00:02:40,740 --> 00:02:41,650
-And this one.
+00:02:40,560 --> 00:02:43,980
+Concrete nouns are things you can see or touch.
 
 48
-00:02:41,700 --> 00:02:48,080
-The blank was made from an old oil can.
+00:02:44,030 --> 00:02:48,900
+Abstract nouns are ideas and feelings that you can't touch.
 
 49
-00:02:48,130 --> 00:02:48,530
-Cello!
+00:02:48,950 --> 00:02:52,040
+Concrete: you can see or touch it.
 
 50
-00:02:48,580 --> 00:02:52,010
-The cello was made from an old oil can.
+00:02:52,090 --> 00:02:54,880
+Abstract: an idea or a feeling.
 
 51
-00:02:52,060 --> 00:02:56,260
-Leo writes: The orchestra gave the town a feeling of proud.
+00:02:54,930 --> 00:02:58,240
+Pause the video and answer.
 
 52
-00:02:56,310 --> 00:03:01,600
-Can you spot the mistake?
+00:02:58,290 --> 00:03:01,620
+The answer is: a thing you can see or touch.
 
 53
-00:03:01,650 --> 00:03:02,640
-We need pride.
+00:03:01,670 --> 00:03:03,870
+Violin, bottle, stage.
 
 54
-00:03:02,690 --> 00:03:06,680
-The orchestra gave the town a feeling of pride.
+00:03:03,920 --> 00:03:06,330
+Concrete nouns: things.
 
 55
-00:03:06,730 --> 00:03:09,560
-Now think about Music from the landfill.
+00:03:06,380 --> 00:03:08,970
+Abstract nouns: feelings.
 
 56
-00:03:09,610 --> 00:03:12,910
-Pause the video and choose.
+00:03:09,020 --> 00:03:12,360
+Abstract nouns: ideas and qualities.
 
 57
-00:03:12,960 --> 00:03:14,720
-There was no money for them!
+00:03:12,410 --> 00:03:15,840
+Endings that often make abstract nouns.
 
 58
-00:03:14,770 --> 00:03:18,060
-There was no money for musical instruments.
+00:03:15,890 --> 00:03:17,800
+From a word you know.
 
 59
-00:03:18,110 --> 00:03:19,190
-Let's remember.
+00:03:17,850 --> 00:03:21,110
+Pause the video and answer.
 
 60
-00:03:19,240 --> 00:03:25,090
-Concrete nouns are things you can see or touch (violin, bottle, stage).
+00:03:21,160 --> 00:03:25,050
+The answer is: an idea or a feeling you can't touch.
 
 61
-00:03:25,140 --> 00:03:28,360
-For example: The violin is made from a tin.
+00:03:25,100 --> 00:03:27,420
+Hope, pride, friendship.
 
 62
-00:03:28,410 --> 00:03:29,740
-(concrete).
+00:03:27,470 --> 00:03:28,250
+Example 1.
 
 63
-00:03:29,790 --> 00:03:36,350
+00:03:28,300 --> 00:03:30,410
+Blank is an abstract noun.
+
+64
+00:03:30,460 --> 00:03:32,150
+Friendship or violin?
+
+65
+00:03:32,200 --> 00:03:37,700
+Think first.
+
+66
+00:03:37,750 --> 00:03:39,490
+Friendship is an abstract noun.
+
+67
+00:03:39,540 --> 00:03:40,700
+Friendship or violin?
+
+68
+00:03:40,750 --> 00:03:42,820
+You can't touch friendship.
+
+69
+00:03:42,870 --> 00:03:43,630
+Example 2.
+
+70
+00:03:43,680 --> 00:03:46,810
+The blank was made from an old oil can.
+
+71
+00:03:46,860 --> 00:03:48,600
+Use: a big instrument.
+
+72
+00:03:48,650 --> 00:03:54,130
+Think first.
+
+73
+00:03:54,180 --> 00:03:57,020
+The cello was made from an old oil can.
+
+74
+00:03:57,070 --> 00:04:00,910
+A cello is a concrete noun: you can touch it.
+
+75
+00:04:00,960 --> 00:04:01,740
+Example 3.
+
+76
+00:04:01,790 --> 00:04:05,600
+The orchestra gave the town a feeling of blank.
+
+77
+00:04:05,650 --> 00:04:11,130
+Think first.
+
+78
+00:04:11,180 --> 00:04:14,710
+The orchestra gave the town a feeling of pride.
+
+79
+00:04:14,760 --> 00:04:17,930
+A feeling: pride, an abstract noun.
+
+80
+00:04:17,980 --> 00:04:19,590
+Proud is an adjective.
+
+81
+00:04:19,640 --> 00:04:22,700
+After of, we need the noun: pride.
+
+82
+00:04:22,750 --> 00:04:23,540
+Example 4.
+
+83
+00:04:23,590 --> 00:04:25,900
+Their blank grew every year.
+
+84
+00:04:25,950 --> 00:04:27,160
+Use: confident.
+
+85
+00:04:27,210 --> 00:04:32,720
+Think first.
+
+86
+00:04:32,770 --> 00:04:35,410
+Their confidence grew every year.
+
+87
+00:04:35,460 --> 00:04:39,790
+Confident becomes the abstract noun confidence.
+
+88
+00:04:39,840 --> 00:04:43,040
+Pause the video and answer.
+
+89
+00:04:43,090 --> 00:04:45,040
+The answer is: friendship.
+
+90
+00:04:45,090 --> 00:04:47,660
+You can't touch friendship.
+
+91
+00:04:47,710 --> 00:04:48,500
+Example 5.
+
+92
+00:04:48,550 --> 00:04:51,070
+Music gives the children blank.
+
+93
+00:04:51,120 --> 00:04:54,650
+Use: a feeling that good things can happen.
+
+94
+00:04:54,700 --> 00:05:00,200
+Think first.
+
+95
+00:05:00,250 --> 00:05:02,550
+Music gives the children hope.
+
+96
+00:05:02,600 --> 00:05:04,510
+Hope is a feeling.
+
+97
+00:05:04,560 --> 00:05:05,320
+Example 6.
+
+98
+00:05:05,370 --> 00:05:07,830
+She has a real blank for music.
+
+99
+00:05:07,880 --> 00:05:09,540
+Use: natural ability.
+
+100
+00:05:09,590 --> 00:05:15,060
+Think first.
+
+101
+00:05:15,110 --> 00:05:17,440
+She has a real talent for music.
+
+102
+00:05:17,490 --> 00:05:20,000
+Talent is an abstract noun.
+
+103
+00:05:20,050 --> 00:05:20,830
+Example 7.
+
+104
+00:05:20,880 --> 00:05:23,480
+Make an abstract noun from kind.
+
+105
+00:05:23,530 --> 00:05:29,020
+Think first.
+
+106
+00:05:29,070 --> 00:05:30,450
+Make an abstract noun from kind.
+
+107
+00:05:30,500 --> 00:05:32,260
+Kind plus n e s s: kindness.
+
+108
+00:05:32,310 --> 00:05:33,070
+Example 8.
+
+109
+00:05:33,120 --> 00:05:35,920
+The violin plays a beautiful blank.
+
+110
+00:05:35,970 --> 00:05:37,800
+Use: a series of notes.
+
+111
+00:05:37,850 --> 00:05:43,330
+Think first.
+
+112
+00:05:43,380 --> 00:05:45,980
+The violin plays a beautiful tune.
+
+113
+00:05:46,030 --> 00:05:49,330
+A tune is a series of musical notes.
+
+114
+00:05:49,380 --> 00:05:52,900
+Pause the video and answer.
+
+115
+00:05:52,950 --> 00:05:54,520
+The answer is: pride.
+
+116
+00:05:54,570 --> 00:05:57,460
+A feeling, so an abstract noun.
+
+117
+00:05:57,510 --> 00:05:59,590
+Look at these two sentences.
+
+118
+00:05:59,640 --> 00:06:01,940
+The flute was made from a pipe.
+
+119
+00:06:01,990 --> 00:06:04,700
+And: The children felt pride.
+
+120
+00:06:04,750 --> 00:06:06,610
+Which noun can you touch?
+
+121
+00:06:06,660 --> 00:06:16,130
+Pause and explain it in your own words.
+
+122
+00:06:16,180 --> 00:06:16,600
+Flute.
+
+123
+00:06:16,650 --> 00:06:18,300
+It is a concrete noun.
+
+124
+00:06:18,350 --> 00:06:21,790
+Pride is a feeling, so it is abstract.
+
+125
+00:06:21,840 --> 00:06:23,980
+Look at these two sentences.
+
+126
+00:06:24,030 --> 00:06:25,310
+They are friends.
+
+127
+00:06:25,360 --> 00:06:28,360
+And: Their friendship is strong.
+
+128
+00:06:28,410 --> 00:06:30,050
+What is the difference?
+
+129
+00:06:30,100 --> 00:06:39,470
+Pause and explain it in your own words.
+
+130
+00:06:39,520 --> 00:06:41,780
+Friends are people: concrete.
+
+131
+00:06:41,830 --> 00:06:46,300
+Friendship is the idea of being friends: abstract.
+
+132
+00:06:46,350 --> 00:06:50,800
+A student wrote: The orchestra gave them a lot of confident.
+
+133
+00:06:50,850 --> 00:07:01,380
+Pause the video and fix it.
+
+134
+00:07:01,430 --> 00:07:03,880
+After a lot of, we need a noun.
+
+135
+00:07:03,930 --> 00:07:06,370
+Confident is an adjective.
+
+136
+00:07:06,420 --> 00:07:08,570
+The noun is confidence.
+
+137
+00:07:08,620 --> 00:07:14,700
+So the correct sentence is: The orchestra gave them a lot of confidence.
+
+138
+00:07:14,750 --> 00:07:18,110
+Pause the video and answer.
+
+139
+00:07:18,160 --> 00:07:19,730
+The answer is: -ship.
+
+140
+00:07:19,780 --> 00:07:21,990
+Friend, so friendship.
+
+141
+00:07:22,040 --> 00:07:25,780
+My grandad's old guitar sits by the window.
+
+142
+00:07:25,830 --> 00:07:29,280
+When I play it, I feel happiness and pride.
+
+143
+00:07:29,330 --> 00:07:32,750
+Music has given our family a lot of joy.
+
+144
+00:07:32,800 --> 00:07:36,210
+Now write about something that gives you a good feeling.
+
+145
+00:07:36,260 --> 00:07:39,130
+Let's look back at today's lesson.
+
+146
+00:07:39,180 --> 00:07:44,930
+You can now read about an orchestra that plays recycled instruments.
+
+147
+00:07:44,980 --> 00:07:49,480
+You can now tell concrete and abstract nouns apart.
+
+148
+00:07:49,530 --> 00:07:53,570
+You can now make abstract nouns from words you know.
+
+149
+00:07:53,620 --> 00:07:57,770
+Concrete nouns are things you can see or touch.
+
+150
+00:07:57,820 --> 00:08:01,230
+Abstract nouns are ideas and feelings.
+
+151
+00:08:01,280 --> 00:08:05,800
+Many abstract nouns end in n e s s, s h i p, m e n t, i o n or i t y.
+
+152
+00:08:05,850 --> 00:08:07,610
+Now go to Practice.
+
+153
+00:08:07,660 --> 00:08:14,110
 Well done, shining star! Now practise lesson 9.2 on Camday.

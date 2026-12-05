@@ -1,227 +1,579 @@
 1
-00:00:00,600 --> 00:00:02,570
+00:00:00,600 --> 00:00:02,520
 You are a shining star!
 
 2
-00:00:02,620 --> 00:00:03,270
+00:00:02,570 --> 00:00:03,200
 I'm Bao.
 
 3
-00:00:03,320 --> 00:00:04,680
+00:00:03,250 --> 00:00:04,570
 Stage 6 English.
 
 4
-00:00:04,730 --> 00:00:08,380
+00:00:04,620 --> 00:00:08,200
 Lesson 9.4: Amazing architecture.
 
 5
-00:00:08,430 --> 00:00:16,010
-In the middle of the Art Quarter stands a strange new building, and a poem about it is carved into the steps.
+00:00:08,250 --> 00:00:13,840
+In this lesson, you will learn to read a poem about an amazing building.
 
 6
-00:00:16,060 --> 00:00:18,990
-Architecture: the design of buildings.
+00:00:13,890 --> 00:00:17,580
+You will also write similes with like and as.
 
 7
-00:00:19,040 --> 00:00:22,510
-Simile: a comparison using like or as.
+00:00:17,630 --> 00:00:21,600
+And you will make pictures in the reader's mind.
 
 8
-00:00:22,560 --> 00:00:23,940
-Dome: a round roof.
+00:00:21,650 --> 00:00:24,900
+Writers help readers see things in new ways.
 
 9
-00:00:23,990 --> 00:00:27,580
-Spire: a tall, pointed top of a building.
+00:00:24,950 --> 00:00:28,690
+A good simile makes a picture in your mind.
 
 10
-00:00:27,630 --> 00:00:30,860
-Reflect: to send back light, like a mirror.
+00:00:28,740 --> 00:00:33,130
+It rises from the square like a bottle made of light.
 
 11
-00:00:30,910 --> 00:00:34,000
-Curve: a line that bends smoothly.
+00:00:33,180 --> 00:00:37,000
+As tall as twenty trees and as thin as a kite.
 
 12
-00:00:34,050 --> 00:00:36,420
-Tower: a tall, narrow building.
+00:00:37,050 --> 00:00:41,610
+Its roof curves like a wave that never reaches shore.
 
 13
-00:00:36,470 --> 00:00:40,580
-Glitter: to shine with small flashes of light.
+00:00:41,660 --> 00:00:45,590
+By night it glows like a lantern lifted high.
 
 14
-00:00:40,630 --> 00:00:41,450
-Quick check.
+00:00:45,640 --> 00:00:47,510
+Look at the words in bold.
 
 15
-00:00:41,500 --> 00:00:44,830
-Pause the video and choose.
+00:00:47,560 --> 00:00:52,680
+What does the poet do?
 
 16
-00:00:44,880 --> 00:00:45,790
-Architecture!
+00:00:52,730 --> 00:00:58,950
+The poet compares the building to other things, so we can see a picture in our mind.
 
 17
-00:00:45,840 --> 00:00:49,530
-Architecture means the design of buildings.
+00:00:59,000 --> 00:01:02,380
+Pause the video and answer.
 
 18
-00:00:49,580 --> 00:00:53,110
-The architecture of the city is modern.
+00:01:02,430 --> 00:01:04,550
+The answer is: twenty trees.
 
 19
-00:00:53,160 --> 00:00:55,870
-'As tall as a tree' is a simile.
+00:01:04,600 --> 00:01:06,950
+As tall as twenty trees.
 
 20
-00:00:55,920 --> 00:00:58,630
-The building has a golden dome.
+00:01:07,000 --> 00:01:09,910
+Architecture: the design of buildings.
 
 21
-00:00:58,680 --> 00:01:01,790
-The church spire points to the sky.
+00:01:09,960 --> 00:01:13,430
+Simile: a comparison using like or as.
 
 22
-00:01:01,840 --> 00:01:05,070
-The glass walls reflect the clouds.
+00:01:13,480 --> 00:01:14,850
+Dome: a round roof.
 
 23
-00:01:05,120 --> 00:01:07,880
-The roof has a beautiful curve.
+00:01:14,900 --> 00:01:18,480
+Spire: a tall, pointed top of a building.
 
 24
-00:01:07,930 --> 00:01:11,190
-The tower is as tall as twenty trees.
+00:01:18,530 --> 00:01:21,780
+Reflect: to send back light, like a mirror.
 
 25
-00:01:11,240 --> 00:01:13,920
-The windows glitter at night.
+00:01:21,830 --> 00:01:24,930
+Curve: a line that bends smoothly.
 
 26
-00:01:13,970 --> 00:01:14,710
-Your turn.
+00:01:24,980 --> 00:01:27,330
+Tower: a tall, narrow building.
 
 27
-00:01:14,760 --> 00:01:23,780
-Pause the video and write your own sentence with reflect.
+00:01:27,380 --> 00:01:31,450
+Glitter: to shine with small flashes of light.
 
 28
-00:01:23,830 --> 00:01:25,380
-Here is one example.
+00:01:31,500 --> 00:01:34,820
+The architecture of the city is modern.
 
 29
-00:01:25,430 --> 00:01:28,710
-The glass walls reflect the clouds.
+00:01:34,870 --> 00:01:37,570
+'As tall as a tree' is a simile.
 
 30
-00:01:28,760 --> 00:01:31,360
-Now write a question with reflect.
+00:01:37,620 --> 00:01:40,250
+The building has a golden dome.
 
 31
-00:01:31,410 --> 00:01:37,150
-Pause the video.
+00:01:40,300 --> 00:01:43,400
+The church spire points to the sky.
 
 32
-00:01:37,200 --> 00:01:40,490
-For example: What can reflect light?
+00:01:43,450 --> 00:01:46,630
+The glass walls reflect the clouds.
 
 33
-00:01:40,540 --> 00:01:42,650
-The Glass Lantern.
+00:01:46,680 --> 00:01:49,530
+The roof has a beautiful curve.
 
 34
-00:01:42,700 --> 00:01:52,540
-A simile compares two things to make a picture in the reader's mind: like plus noun, or as plus adjective plus as plus noun.
+00:01:49,580 --> 00:01:52,830
+The tower is as tall as twenty trees.
 
 35
-00:01:52,590 --> 00:01:56,780
-For example: The roof is like the sails of a ship.
+00:01:52,880 --> 00:01:55,680
+The windows glitter at night.
 
 36
-00:01:56,830 --> 00:01:59,780
-The tower is as tall as a mountain.
+00:01:55,730 --> 00:01:56,470
+Your turn.
 
 37
-00:01:59,830 --> 00:02:02,600
-The windows glitter like stars.
+00:01:56,520 --> 00:02:05,520
+Pause the video and write your own sentence with reflect.
 
 38
-00:02:02,650 --> 00:02:04,070
-Let's try together.
+00:02:05,570 --> 00:02:07,010
+Here is one example.
 
 39
-00:02:04,120 --> 00:02:09,860
-The roof curves blank a wave.
+00:02:07,060 --> 00:02:10,150
+The glass walls reflect the clouds.
 
 40
-00:02:09,910 --> 00:02:10,240
-Like!
+00:02:10,200 --> 00:02:12,730
+Now write a question with reflect.
 
 41
-00:02:10,290 --> 00:02:12,890
-The roof curves like a wave.
+00:02:12,780 --> 00:02:18,490
+Pause the video.
 
 42
-00:02:12,940 --> 00:02:13,880
-And this one.
+00:02:18,540 --> 00:02:21,830
+For example: What can reflect light?
 
 43
-00:02:13,930 --> 00:02:20,300
-The tower is as tall blank a mountain.
+00:02:21,880 --> 00:02:25,240
+Pause the video and answer.
 
 44
-00:02:20,350 --> 00:02:20,520
-As!
+00:02:25,290 --> 00:02:26,750
+The answer is: dome.
 
 45
-00:02:20,570 --> 00:02:23,650
-The tower is as tall as a mountain.
+00:02:26,800 --> 00:02:28,510
+A dome is round.
 
 46
-00:02:23,700 --> 00:02:26,730
-Leo writes: The windows shine as diamonds.
+00:02:28,560 --> 00:02:33,500
+A simile compares two things to make a picture in the reader's mind.
 
 47
-00:02:26,780 --> 00:02:32,120
-Can you spot the mistake?
+00:02:33,550 --> 00:02:39,400
+We use like, then a noun, or as, then an adjective, then as, then a noun.
 
 48
-00:02:32,170 --> 00:02:33,130
-We need like.
+00:02:39,450 --> 00:02:41,400
+Like, then a noun.
 
 49
-00:02:33,180 --> 00:02:36,150
-The windows shine like diamonds.
+00:02:41,450 --> 00:02:44,180
+As, adjective, as, then a noun.
 
 50
-00:02:36,200 --> 00:02:38,630
-Now think about The Glass Lantern.
+00:02:44,230 --> 00:02:47,630
+Pause the video and answer.
 
 51
-00:02:38,680 --> 00:02:41,990
-Pause the video and choose.
+00:02:47,680 --> 00:02:50,300
+The answer is: compares two things.
 
 52
-00:02:42,040 --> 00:02:43,400
-The Glass Lantern!
+00:02:50,350 --> 00:02:52,760
+Like the sails of a ship.
 
 53
-00:02:43,450 --> 00:02:45,350
-The Glass Lantern.
+00:02:52,810 --> 00:02:55,530
+A verb, then like, then a noun.
 
 54
-00:02:45,400 --> 00:02:46,470
-Let's remember.
+00:02:55,580 --> 00:02:57,740
+Be like, then a noun.
 
 55
-00:02:46,520 --> 00:02:56,260
-A simile compares two things to make a picture in the reader's mind: like plus noun, or as plus adjective plus as plus noun.
+00:02:57,790 --> 00:03:00,620
+As, then an adjective, then as.
 
 56
-00:02:56,310 --> 00:03:00,410
-For example: The roof is like the sails of a ship.
+00:03:00,670 --> 00:03:03,500
+Choose a surprising picture.
 
 57
-00:03:00,460 --> 00:03:06,950
+00:03:03,550 --> 00:03:07,290
+Similes make poems and stories come alive.
+
+58
+00:03:07,340 --> 00:03:10,630
+Pause the video and answer.
+
+59
+00:03:10,680 --> 00:03:12,750
+The answer is: as plus noun.
+
+60
+00:03:12,800 --> 00:03:14,970
+As tall as a mountain.
+
+61
+00:03:15,020 --> 00:03:15,800
+Example 1.
+
+62
+00:03:15,850 --> 00:03:18,220
+The roof curves blank a wave.
+
+63
+00:03:18,270 --> 00:03:23,770
+Think first.
+
+64
+00:03:23,820 --> 00:03:25,890
+The roof curves like a wave.
+
+65
+00:03:25,940 --> 00:03:27,800
+Like, then a noun.
+
+66
+00:03:27,850 --> 00:03:28,620
+Example 2.
+
+67
+00:03:28,670 --> 00:03:31,700
+The tower is as tall blank a mountain.
+
+68
+00:03:31,750 --> 00:03:37,230
+Think first.
+
+69
+00:03:37,280 --> 00:03:39,760
+The tower is as tall as a mountain.
+
+70
+00:03:39,810 --> 00:03:41,110
+As tall as.
+
+71
+00:03:41,160 --> 00:03:44,900
+As tall like a mountain is a common mistake.
+
+72
+00:03:44,950 --> 00:03:45,750
+Example 3.
+
+73
+00:03:45,800 --> 00:03:48,580
+The windows shine blank diamonds.
+
+74
+00:03:48,630 --> 00:03:54,150
+Think first.
+
+75
+00:03:54,200 --> 00:03:56,730
+The windows shine like diamonds.
+
+76
+00:03:56,780 --> 00:03:58,890
+Shine like diamonds.
+
+77
+00:03:58,940 --> 00:03:59,680
+Example 4.
+
+78
+00:03:59,730 --> 00:04:02,500
+The dome is as round blank the moon.
+
+79
+00:04:02,550 --> 00:04:07,990
+Think first.
+
+80
+00:04:08,040 --> 00:04:10,300
+The dome is as round as the moon.
+
+81
+00:04:10,350 --> 00:04:11,680
+As round as.
+
+82
+00:04:11,730 --> 00:04:15,020
+Pause the video and answer.
+
+83
+00:04:15,070 --> 00:04:16,570
+The answer is: like.
+
+84
+00:04:16,620 --> 00:04:18,290
+Like plus noun.
+
+85
+00:04:18,340 --> 00:04:19,120
+Example 5.
+
+86
+00:04:19,170 --> 00:04:22,020
+The staircase twists blank a shell.
+
+87
+00:04:22,070 --> 00:04:27,560
+Think first.
+
+88
+00:04:27,610 --> 00:04:30,170
+The staircase twists like a shell.
+
+89
+00:04:30,220 --> 00:04:32,260
+Twists like a shell.
+
+90
+00:04:32,310 --> 00:04:33,060
+Example 6.
+
+91
+00:04:33,110 --> 00:04:36,040
+The building is as thin blank a kite.
+
+92
+00:04:36,090 --> 00:04:41,550
+Think first.
+
+93
+00:04:41,600 --> 00:04:44,070
+The building is as thin as a kite.
+
+94
+00:04:44,120 --> 00:04:45,440
+As thin as.
+
+95
+00:04:45,490 --> 00:04:46,260
+Example 7.
+
+96
+00:04:46,310 --> 00:04:49,820
+The glass walls blank the sky like mirrors.
+
+97
+00:04:49,870 --> 00:04:51,560
+Use: send back light.
+
+98
+00:04:51,610 --> 00:04:57,100
+Think first.
+
+99
+00:04:57,150 --> 00:05:00,620
+The glass walls reflect the sky like mirrors.
+
+100
+00:05:00,670 --> 00:05:04,690
+Reflect means send back light, like a mirror.
+
+101
+00:05:04,740 --> 00:05:05,500
+Example 8.
+
+102
+00:05:05,550 --> 00:05:08,510
+The church has a tall, pointed blank.
+
+103
+00:05:08,560 --> 00:05:10,380
+Use: top of a building.
+
+104
+00:05:10,430 --> 00:05:15,910
+Think first.
+
+105
+00:05:15,960 --> 00:05:18,690
+The church has a tall, pointed spire.
+
+106
+00:05:18,740 --> 00:05:21,560
+A spire is a tall, pointed top.
+
+107
+00:05:21,610 --> 00:05:25,020
+Pause the video and answer.
+
+108
+00:05:25,070 --> 00:05:26,280
+The answer is: as.
+
+109
+00:05:26,330 --> 00:05:28,310
+As round as the moon.
+
+110
+00:05:28,360 --> 00:05:30,450
+Look at these two sentences.
+
+111
+00:05:30,500 --> 00:05:32,200
+The tower is very tall.
+
+112
+00:05:32,250 --> 00:05:35,970
+And: The tower is as tall as twenty trees.
+
+113
+00:05:36,020 --> 00:05:39,080
+Which sentence makes a picture in your mind?
+
+114
+00:05:39,130 --> 00:05:48,380
+Pause and explain it in your own words.
+
+115
+00:05:48,430 --> 00:05:49,210
+The second.
+
+116
+00:05:49,260 --> 00:05:52,710
+The simile helps us see how tall it is.
+
+117
+00:05:52,760 --> 00:05:54,830
+Look at these two sentences.
+
+118
+00:05:54,880 --> 00:05:56,650
+It glows like a lantern.
+
+119
+00:05:56,700 --> 00:05:59,540
+And: It is as bright as a moon.
+
+120
+00:05:59,590 --> 00:06:01,990
+How are these two similes different?
+
+121
+00:06:02,040 --> 00:06:11,190
+Pause and explain it in your own words.
+
+122
+00:06:11,240 --> 00:06:13,520
+The first uses like and a noun.
+
+123
+00:06:13,570 --> 00:06:17,820
+The second uses as, an adjective, as, then a noun.
+
+124
+00:06:17,870 --> 00:06:21,880
+A student wrote: The windows are as bright like stars.
+
+125
+00:06:21,930 --> 00:06:32,470
+Pause the video and fix it.
+
+126
+00:06:32,520 --> 00:06:35,510
+The simile starts with as bright.
+
+127
+00:06:35,560 --> 00:06:38,070
+As bright needs as, not like.
+
+128
+00:06:38,120 --> 00:06:40,050
+Like becomes as.
+
+129
+00:06:40,100 --> 00:06:45,250
+So the correct sentence is: The windows are as bright as stars.
+
+130
+00:06:45,300 --> 00:06:48,630
+Pause the video and answer.
+
+131
+00:06:48,680 --> 00:06:52,230
+The answer is: The windows glitter like stars.
+
+132
+00:06:52,280 --> 00:06:55,050
+It compares windows to stars.
+
+133
+00:06:55,100 --> 00:06:59,220
+Our school stands on the hill like a big white ship.
+
+134
+00:06:59,270 --> 00:07:02,450
+Its corridors are as long as a train.
+
+135
+00:07:02,500 --> 00:07:06,370
+At night, its windows glow like little lamps.
+
+136
+00:07:06,420 --> 00:07:10,250
+Now describe a building with your own similes.
+
+137
+00:07:10,300 --> 00:07:13,160
+Let's look back at today's lesson.
+
+138
+00:07:13,210 --> 00:07:17,430
+You can now read a poem about an amazing building.
+
+139
+00:07:17,480 --> 00:07:20,920
+You can now write similes with like and as.
+
+140
+00:07:20,970 --> 00:07:24,740
+You can now make pictures in the reader's mind.
+
+141
+00:07:24,790 --> 00:07:27,500
+A simile compares two things.
+
+142
+00:07:27,550 --> 00:07:31,120
+Use like, then a noun, or as, adjective, as.
+
+143
+00:07:31,170 --> 00:07:34,450
+Choose a picture that surprises the reader.
+
+144
+00:07:34,500 --> 00:07:36,470
+Now go to Practice.
+
+145
+00:07:36,520 --> 00:07:42,990
 Well done, shining star! Now practise lesson 9.4 on Camday.

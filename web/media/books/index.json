@@ -5722,5 +5722,43 @@
     33
    ]
   }
+ },
+ "e6u09": {
+  "title": "Camday English Stage 6 · Unit 9: Art and Creativity",
+  "pages": 33,
+  "dir": "media/books/e6u09/",
+  "ext": "webp",
+  "pdf": "media/books/e6u09.pdf?v=2d773019d2",
+  "v": "2d773019d2",
+  "secs": {
+   "9.1": [
+    2,
+    6
+   ],
+   "9.2": [
+    7,
+    11
+   ],
+   "9.3": [
+    12,
+    16
+   ],
+   "9.4": [
+    17,
+    21
+   ],
+   "9.5": [
+    22,
+    26
+   ],
+   "9.6": [
+    27,
+    31
+   ],
+   "answers": [
+    32,
+    33
+   ]
+  }
  }
 }
