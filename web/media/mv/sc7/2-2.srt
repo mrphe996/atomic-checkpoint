@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:04,390
+Lesson 2.2: Measuring length.
+
+4
+00:00:04,440 --> 00:00:11,400
+In this lesson, you will learn to measure length with suitable instruments, convert units and avoid parallax error.
+
+5
+00:00:11,450 --> 00:00:21,720
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,770 --> 00:00:24,250
+Length is the distance between two points.
+
+7
+00:00:24,300 --> 00:00:26,420
+Height and diameter are lengths too.
+
+8
+00:00:26,470 --> 00:00:29,180
+The SI unit of length is the metre.
+
+9
+00:00:29,230 --> 00:00:33,130
+For very large or very small lengths we use prefixes.
+
+10
+00:00:33,180 --> 00:00:36,700
+Kilo means a thousand, so a kilometre is a thousand metres.
+
+11
+00:00:36,750 --> 00:00:41,650
+Milli means one thousandth, so a millimetre is a thousandth of a metre.
+
+12
+00:00:41,700 --> 00:00:45,580
+To change a big unit into a smaller one, we multiply.
+
+13
+00:00:45,630 --> 00:00:49,370
+To change a small unit into a bigger one, we divide.
+
+14
+00:00:49,420 --> 00:00:55,030
+So: one kilometre is 1000 metres, one metre is 100 centimetres,
+
+15
+00:00:55,080 --> 00:00:58,580
+and one centimetre is 10 millimetres.
+
+16
+00:00:58,630 --> 00:01:01,300
+The instrument must match the job.
+
+17
+00:01:01,350 --> 00:01:05,110
+We use a metre rule for longer lengths, like a piece of wood,
+
+18
+00:01:05,160 --> 00:01:09,760
+and a 30 centimetre rule for small objects like a book or a pen.
+
+19
+00:01:09,810 --> 00:01:14,380
+A soft tape measure wraps around curved things like your waist.
+
+20
+00:01:14,430 --> 00:01:18,250
+A hard tape measure is good for rooms and furniture.
+
+21
+00:01:18,300 --> 00:01:21,690
+Vernier calipers measure very small lengths,
+
+22
+00:01:21,740 --> 00:01:25,360
+such as the width of a pin or the size of a bolt.
+
+23
+00:01:25,410 --> 00:01:29,890
+For big distances we use a measuring wheel for a sports field,
+
+24
+00:01:29,940 --> 00:01:33,620
+an odometer for the distance a car travels, and a theodolite,
+
+25
+00:01:33,670 --> 00:01:37,450
+which surveyors use to measure distances and angles.
+
+26
+00:01:37,500 --> 00:01:39,890
+To measure length with a rule,
+
+27
+00:01:39,940 --> 00:01:43,900
+first line up one end of the object with the zero mark.
+
+28
+00:01:43,950 --> 00:01:48,650
+If you read the scale from an angle, from position A or C,
+
+29
+00:01:48,700 --> 00:01:52,890
+you get the wrong reading: 19.8 or 20.2 centimetres.
+
+30
+00:01:52,940 --> 00:01:57,090
+Put your eye directly above the mark, at position B,
+
+31
+00:01:57,140 --> 00:02:01,020
+and you read the correct value: 20.0 centimetres.
+
+32
+00:02:01,070 --> 00:02:05,270
+Reading from the wrong angle is called a parallax error.
+
+33
+00:02:05,320 --> 00:02:08,450
+Always look vertically down at the mark.
+
+34
+00:02:08,500 --> 00:02:12,660
+A single sheet of paper is too thin to measure with a ruler.
+
+35
+00:02:12,710 --> 00:02:16,030
+Predict: how could you find its thickness using a ruler?
+
+36
+00:02:16,080 --> 00:02:18,380
+Pause and think of a method.
+
+37
+00:02:18,430 --> 00:02:20,840
+Watch. Instead of one sheet,
+
+38
+00:02:20,890 --> 00:02:24,950
+we take one hundred identical sheets from the same book.
+
+39
+00:02:25,000 --> 00:02:29,780
+We press them together and measure the whole stack with a ruler.
+
+40
+00:02:29,830 --> 00:02:32,110
+It is 8 millimetres thick.
+
+41
+00:02:32,160 --> 00:02:39,810
+Now we divide: 8 millimetres divided by 100 gives 0.08 millimetres for one sheet.
+
+42
+00:02:39,860 --> 00:02:43,700
+Explain the method. Measuring many sheets makes the
+
+43
+00:02:43,750 --> 00:02:46,110
+length big enough to read on the ruler,
+
+44
+00:02:46,160 --> 00:02:49,200
+and dividing shares it equally between the sheets.
+
+45
+00:02:49,250 --> 00:02:52,110
+Any small reading error is also divided by 100,
+
+46
+00:02:52,160 --> 00:02:54,030
+so the answer is more accurate.
+
+47
+00:02:54,080 --> 00:02:57,100
+Pause and explain it in your own words.
+
+48
+00:02:57,150 --> 00:03:00,660
+How can you tell if a measurement is accurate?
+
+49
+00:03:00,710 --> 00:03:02,650
+First, ask if it is reasonable.
+
+50
+00:03:02,700 --> 00:03:04,900
+A paper clip 26.8 centimetres long?
+
+51
+00:03:04,950 --> 00:03:08,000
+That can't be right, so measure again.
+
+52
+00:03:08,050 --> 00:03:12,500
+Always repeat measurements. Three measurements are enough if
+
+53
+00:03:12,550 --> 00:03:15,010
+at least two of them are close together.
+
+54
+00:03:15,060 --> 00:03:17,300
+Close results are precise.
+
+55
+00:03:17,350 --> 00:03:23,680
+Leave out any obviously wrong result, called an outlier, and calculate the average.
+
+56
+00:03:23,730 --> 00:03:28,570
+For clip X, 3.2 plus 3.0, divided by 2, gives 3.1 centimetres.
+
+57
+00:03:28,620 --> 00:03:33,380
+If other people repeat the measurement and get the same results,
+
+58
+00:03:33,430 --> 00:03:35,640
+our results are reliable.
+
+59
+00:03:35,690 --> 00:03:38,720
+Accuracy and precision are not the same.
+
+60
+00:03:38,770 --> 00:03:42,380
+Here, every dart is close to the centre and close together:
+
+61
+00:03:42,430 --> 00:03:45,070
+high accuracy and high precision.
+
+62
+00:03:45,120 --> 00:03:49,540
+Here, the darts are close together but far from the centre:
+
+63
+00:03:49,590 --> 00:03:51,780
+precise but not accurate.
+
+64
+00:03:51,830 --> 00:03:54,160
+These darts are spread out.
+
+65
+00:03:54,210 --> 00:03:56,680
+On the left they average near the centre,
+
+66
+00:03:56,730 --> 00:04:00,720
+but on the right they are neither accurate nor precise.
+
+67
+00:04:00,770 --> 00:04:04,460
+Remember: accurate means close to the true value,
+
+68
+00:04:04,510 --> 00:04:06,850
+and precise means close to one another.
+
+69
+00:04:06,900 --> 00:04:11,030
+Darts that land close together but away from the target are precise,
+
+70
+00:04:11,080 --> 00:04:12,656
+but not accurate.

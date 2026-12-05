@@ -1,0 +1,151 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:03,640
+Lesson 2.6: Time.
+
+4
+00:00:03,690 --> 00:00:08,670
+In this lesson, you will learn to measure time intervals and convert units of time.
+
+5
+00:00:08,720 --> 00:00:18,940
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:18,990 --> 00:00:21,110
+The SI unit of time is the second.
+
+7
+00:00:21,160 --> 00:00:24,550
+We also use minutes and hours: one hour is 60 minutes,
+
+8
+00:00:24,600 --> 00:00:27,050
+and one minute is 60 seconds.
+
+9
+00:00:27,100 --> 00:00:31,520
+Over the centuries people have measured time in many ways,
+
+10
+00:00:31,570 --> 00:00:34,890
+for example with sundials and hourglasses.
+
+11
+00:00:34,940 --> 00:00:40,710
+Today clocks, watches and smartphones keep track of the time of day.
+
+12
+00:00:40,760 --> 00:00:43,170
+To measure a time interval,
+
+13
+00:00:43,220 --> 00:00:46,640
+such as how long an object takes to travel a distance,
+
+14
+00:00:46,690 --> 00:00:49,940
+we use a stopwatch or a laboratory timer.
+
+15
+00:00:49,990 --> 00:00:53,920
+A partner holds a ruler and drops it without warning.
+
+16
+00:00:53,970 --> 00:00:55,960
+You catch it as fast as you can.
+
+17
+00:00:56,010 --> 00:01:00,450
+The shorter the distance it falls, the faster your reaction.
+
+18
+00:01:00,500 --> 00:01:05,410
+Here are five trials from one student, in centimetres.
+
+19
+00:01:05,460 --> 00:01:08,640
+Trial 3 is much longer than the others.
+
+20
+00:01:08,690 --> 00:01:09,730
+It is an outlier.
+
+21
+00:01:09,780 --> 00:01:12,040
+Perhaps the student was not looking.
+
+22
+00:01:12,090 --> 00:01:16,100
+Pause and work out the mean of the other four trials.
+
+23
+00:01:16,150 --> 00:01:18,570
+Now it is your turn to shine!
+
+24
+00:01:18,620 --> 00:01:23,300
+Pause the video after each question and try to answer it first.
+
+25
+00:01:23,350 --> 00:01:27,140
+Question 1: Convert 2.5 km into metres.
+
+26
+00:01:27,190 --> 00:01:29,100
+Pause the video now.
+
+27
+00:01:29,150 --> 00:01:33,310
+Answer: 2.5 × 1000 = 2500 m.
+
+28
+00:01:33,360 --> 00:01:38,360
+Question 2: What is the bottom of the curved liquid surface called,
+
+29
+00:01:38,410 --> 00:01:40,600
+and why do we read it at eye level?
+
+30
+00:01:40,650 --> 00:01:42,540
+Pause the video now.
+
+31
+00:01:42,590 --> 00:01:48,290
+Answer: The meniscus – reading at eye level avoids a parallax error.
+
+32
+00:01:48,340 --> 00:01:55,150
+Question 3: Water rises from 30 cm³ to 42 cm³ when a stone is added.
+
+33
+00:01:55,200 --> 00:01:56,880
+What is the stone's volume?
+
+34
+00:01:56,930 --> 00:01:58,820
+Pause the video now.
+
+35
+00:01:58,870 --> 00:02:03,410
+Answer: 42 − 30 = 12 cm³.
+
+36
+00:02:03,460 --> 00:02:08,130
+Question 4: Darts land close together but far from the target.
+
+37
+00:02:08,180 --> 00:02:11,420
+Accurate or precise? Pause the video now.
+
+38
+00:02:11,470 --> 00:02:14,874
+Answer: Precise but not accurate.

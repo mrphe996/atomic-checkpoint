@@ -1,0 +1,163 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:03,760
+Lesson 2.4: Volume.
+
+4
+00:00:03,810 --> 00:00:11,700
+In this lesson, you will learn to measure volume with a measuring cylinder (meniscus) and by displacement; convert units of volume.
+
+5
+00:00:11,750 --> 00:00:21,970
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,020 --> 00:00:26,120
+Volume is the amount of space taken up by an object or a substance.
+
+7
+00:00:26,170 --> 00:00:28,040
+The SI unit is the cubic metre,
+
+8
+00:00:28,090 --> 00:00:30,560
+but a cubic metre is very big!
+
+9
+00:00:30,610 --> 00:00:34,600
+So we often use smaller units: the cubic centimetre,
+
+10
+00:00:34,650 --> 00:00:37,100
+the litre and the millilitre.
+
+11
+00:00:37,150 --> 00:00:40,090
+One litre is a thousand millilitres,
+
+12
+00:00:40,140 --> 00:00:43,210
+which is the same as a thousand cubic centimetres.
+
+13
+00:00:43,260 --> 00:00:46,740
+So one millilitre equals one cubic centimetre.
+
+14
+00:00:46,790 --> 00:00:50,710
+Volumes in everyday life range from tiny to enormous.
+
+15
+00:00:50,760 --> 00:00:53,080
+Let's compare four of them.
+
+16
+00:00:53,130 --> 00:00:56,340
+A medicine spoon holds five millilitres,
+
+17
+00:00:56,390 --> 00:00:59,790
+which is the same as five cubic centimetres.
+
+18
+00:00:59,840 --> 00:01:04,890
+A can of drink holds three hundred and thirty millilitres.
+
+19
+00:01:04,940 --> 00:01:08,720
+A large water bottle holds one and a half litres,
+
+20
+00:01:08,770 --> 00:01:11,720
+which is fifteen hundred millilitres.
+
+21
+00:01:11,770 --> 00:01:16,630
+An Olympic swimming pool holds about two and a half million litres.
+
+22
+00:01:16,680 --> 00:01:20,230
+That is two thousand five hundred cubic metres!
+
+23
+00:01:20,280 --> 00:01:23,830
+Remember: one litre is a thousand millilitres.
+
+24
+00:01:23,880 --> 00:01:25,010
+Pause and work out:
+
+25
+00:01:25,060 --> 00:01:30,220
+how many medicine spoons of five millilitres would fill the large bottle?
+
+26
+00:01:30,270 --> 00:01:34,530
+We measure the volume of a liquid with a measuring cylinder.
+
+27
+00:01:34,580 --> 00:01:39,900
+Look closely: the surface of the water curves up where it touches the glass.
+
+28
+00:01:39,950 --> 00:01:42,840
+If your eye is too high or too low,
+
+29
+00:01:42,890 --> 00:01:47,080
+you will make a parallax error and read the wrong volume.
+
+30
+00:01:47,130 --> 00:01:51,710
+Put your eye level with the surface of the liquid.
+
+31
+00:01:51,760 --> 00:01:55,060
+The curved surface is called the meniscus.
+
+32
+00:01:55,110 --> 00:02:00,100
+For an accurate reading, read the level at the bottom of the meniscus.
+
+33
+00:02:00,150 --> 00:02:04,620
+How do we find the volume of an irregular object, like a stone?
+
+34
+00:02:04,670 --> 00:02:08,880
+We can't use a formula, so we use the displacement method.
+
+35
+00:02:08,930 --> 00:02:14,630
+First, pour some water into a measuring cylinder and record the starting volume:
+
+36
+00:02:14,680 --> 00:02:16,600
+38 cubic centimetres.
+
+37
+00:02:16,650 --> 00:02:20,960
+Then carefully lower the stone into the water on a string.
+
+38
+00:02:21,010 --> 00:02:24,510
+The water level rises to 49 cubic centimetres.
+
+39
+00:02:24,560 --> 00:02:27,240
+Subtract: 49 minus 38 equals 11.
+
+40
+00:02:27,290 --> 00:02:30,240
+The volume of the stone is 11 cubic centimetres,
+
+41
+00:02:30,290 --> 00:02:33,734
+because it pushed aside its own volume of water.

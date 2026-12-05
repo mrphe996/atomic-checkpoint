@@ -1,0 +1,123 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 7 Science.
+
+3
+00:00:02,650 --> 00:00:03,630
+Lesson 2.3: Area.
+
+4
+00:00:03,680 --> 00:00:09,370
+In this lesson, you will learn to calculate area (base times height) and convert units of area.
+
+5
+00:00:09,420 --> 00:00:19,600
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:19,650 --> 00:00:24,270
+Area is the amount of space taken up by a flat, two-dimensional surface.
+
+7
+00:00:24,320 --> 00:00:27,020
+The SI unit is the square metre.
+
+8
+00:00:27,070 --> 00:00:32,300
+This mosaic is made of small tiles, each 1 centimetre by 1 centimetre,
+
+9
+00:00:32,350 --> 00:00:35,090
+so each has an area of 1 square centimetre.
+
+10
+00:00:35,140 --> 00:00:37,490
+Ten rows of ten tiles make 100 tiles,
+
+11
+00:00:37,540 --> 00:00:40,610
+so the area is 100 square centimetres.
+
+12
+00:00:40,660 --> 00:00:45,590
+A tile 12 centimetres long and 7 centimetres high has 12 times 7,
+
+13
+00:00:45,640 --> 00:00:47,610
+which is 84 square centimetres.
+
+14
+00:00:47,660 --> 00:00:51,520
+So for a rectangle, area equals base times height.
+
+15
+00:00:51,570 --> 00:00:55,580
+To convert units of area, square the length factor.
+
+16
+00:00:55,630 --> 00:00:59,880
+Since 1 metre is 100 centimetres, 1 square metre is 100 times 100,
+
+17
+00:00:59,930 --> 00:01:02,820
+which is 10,000 square centimetres.
+
+18
+00:01:02,870 --> 00:01:07,480
+A leaf is not a rectangle, so we cannot use base times height.
+
+19
+00:01:07,530 --> 00:01:11,140
+Predict: how could we find its area using squared paper?
+
+20
+00:01:11,190 --> 00:01:12,900
+Pause and decide.
+
+21
+00:01:12,950 --> 00:01:18,530
+Watch. First we count the squares that are completely covered by the leaf.
+
+22
+00:01:18,580 --> 00:01:20,060
+There are 20.
+
+23
+00:01:20,110 --> 00:01:24,580
+Next we count the squares that are more than half covered.
+
+24
+00:01:24,630 --> 00:01:28,980
+There are 12. Squares less than half covered are ignored.
+
+25
+00:01:29,030 --> 00:01:34,630
+Add them together: 20 plus 12 gives about 32 square centimetres.
+
+26
+00:01:34,680 --> 00:01:36,860
+Explain why this works.
+
+27
+00:01:36,910 --> 00:01:40,020
+Each square has an area of one square centimetre.
+
+28
+00:01:40,070 --> 00:01:43,570
+Counting a square when more than half of it is covered,
+
+29
+00:01:43,620 --> 00:01:48,150
+and ignoring it when less than half is covered, balances out the edges.
+
+30
+00:01:48,200 --> 00:01:51,380
+Smaller squares would give a more accurate answer.
+
+31
+00:01:51,430 --> 00:01:54,404
+Pause and explain it in your own words.
