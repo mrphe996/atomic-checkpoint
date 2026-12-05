@@ -1,0 +1,287 @@
+1
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
+
+2
+00:00:01,710 --> 00:00:02,640
+Stage 8 Science.
+
+3
+00:00:02,690 --> 00:00:05,110
+Lesson 12.3: Renewable energy resources.
+
+4
+00:00:05,160 --> 00:00:12,380
+In this lesson, you will learn to describe renewable energy resources and evaluate their advantages and disadvantages.
+
+5
+00:00:12,430 --> 00:00:22,810
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,860 --> 00:00:27,510
+Renewable energy resources are either in constant supply, like the Sun, wind,
+
+7
+00:00:27,560 --> 00:00:29,340
+moving water and Earth's heat,
+
+8
+00:00:29,390 --> 00:00:32,700
+or can be replaced as fast as we use them, like plants.
+
+9
+00:00:32,750 --> 00:00:35,070
+That makes them sustainable.
+
+10
+00:00:35,120 --> 00:00:38,930
+Solar energy is free and doesn't pollute when used.
+
+11
+00:00:38,980 --> 00:00:42,420
+Photovoltaic panels turn light directly into electricity.
+
+12
+00:00:42,470 --> 00:00:47,070
+Solar thermal plants and solar furnaces use mirrors to focus the Sun's heat,
+
+13
+00:00:47,120 --> 00:00:49,680
+boiling water to drive turbines.
+
+14
+00:00:49,730 --> 00:00:53,860
+Molten salt can store the Sun's heat in insulated tanks,
+
+15
+00:00:53,910 --> 00:00:55,830
+like a battery for solar energy,
+
+16
+00:00:55,880 --> 00:01:00,800
+so electricity can still be generated after sunset or on a cloudy day.
+
+17
+00:01:00,850 --> 00:01:05,640
+But solar panels are expensive, sunlight varies and stops at night,
+
+18
+00:01:05,690 --> 00:01:07,470
+and panels need a lot of land.
+
+19
+00:01:07,520 --> 00:01:11,750
+Some contain lead and cadmium that can leak, the metals must be mined,
+
+20
+00:01:11,800 --> 00:01:15,770
+and birds can crash into panels they mistake for lakes.
+
+21
+00:01:15,820 --> 00:01:20,130
+Two cans hold the same amount of water at 20 degrees Celsius.
+
+22
+00:01:20,180 --> 00:01:23,400
+One is painted matt black; the other is shiny silver.
+
+23
+00:01:23,450 --> 00:01:25,250
+Both stand in bright sunshine.
+
+24
+00:01:25,300 --> 00:01:27,770
+Predict: which water will warm up faster?
+
+25
+00:01:27,820 --> 00:01:29,470
+Pause and decide.
+
+26
+00:01:29,520 --> 00:01:34,450
+Watch. After 15 minutes the water in the black can is at 29 degrees,
+
+27
+00:01:34,500 --> 00:01:37,170
+and in the shiny can it is at 23.
+
+28
+00:01:37,220 --> 00:01:41,300
+After 30 minutes the black can has reached 38 degrees,
+
+29
+00:01:41,350 --> 00:01:43,970
+but the shiny can is only at 26.
+
+30
+00:01:44,020 --> 00:01:45,990
+Explain what you saw.
+
+31
+00:01:46,040 --> 00:01:49,410
+The matt black surface absorbs most of the Sun's energy,
+
+32
+00:01:49,460 --> 00:01:52,410
+while the shiny surface reflects much of it away.
+
+33
+00:01:52,460 --> 00:01:56,620
+That is why solar water heaters on roofs have black pipes and panels.
+
+34
+00:01:56,670 --> 00:02:00,170
+The energy from the Sun is renewable: it will not run out.
+
+35
+00:02:00,220 --> 00:02:03,210
+Pause and explain it in your own words.
+
+36
+00:02:03,260 --> 00:02:08,150
+People have used windmills for centuries to pump water and grind grain.
+
+37
+00:02:08,200 --> 00:02:12,000
+Today, wind turns giant turbine blades connected to generators,
+
+38
+00:02:12,050 --> 00:02:14,620
+converting kinetic energy into electricity.
+
+39
+00:02:14,670 --> 00:02:18,520
+Groups of turbines on land or at sea form wind farms.
+
+40
+00:02:18,570 --> 00:02:23,010
+Wind energy is clean, releasing nothing harmful into the air.
+
+41
+00:02:23,060 --> 00:02:28,160
+But turbines are expensive, the wind isn't constant, spinning blades can kill birds,
+
+42
+00:02:28,210 --> 00:02:30,420
+and turbines can be noisy.
+
+43
+00:02:30,470 --> 00:02:32,930
+Hydropower uses moving water.
+
+44
+00:02:32,980 --> 00:02:36,840
+Water held behind a dam is released through turbines, and tides,
+
+45
+00:02:36,890 --> 00:02:39,720
+waves and ocean currents can turn turbines too.
+
+46
+00:02:39,770 --> 00:02:43,460
+It's clean, but dams are costly, only work in certain places,
+
+47
+00:02:43,510 --> 00:02:46,750
+and flood large areas, destroying habitats.
+
+48
+00:02:46,800 --> 00:02:51,860
+Geothermal energy uses heat from hot rock and magma below Earth's surface.
+
+49
+00:02:51,910 --> 00:02:56,970
+It heats underground water into steam to turn turbines, or warms buildings directly.
+
+50
+00:02:57,020 --> 00:03:01,460
+In Iceland, magma is close to the surface, so it's easy to use.
+
+51
+00:03:01,510 --> 00:03:06,340
+Biomass comes from living things, like wood, crops and animal waste.
+
+52
+00:03:06,390 --> 00:03:10,740
+It can be burnt, turned into biogas, or made into biofuels like ethanol.
+
+53
+00:03:10,790 --> 00:03:12,880
+Burning it releases carbon dioxide,
+
+54
+00:03:12,930 --> 00:03:17,150
+but replanted crops take it back in through photosynthesis.
+
+55
+00:03:17,200 --> 00:03:21,960
+Biomass is only renewable if it's replaced as quickly as it's used.
+
+56
+00:03:22,010 --> 00:03:26,840
+Plants can also replace oil in materials: bioplastics are made from corn starch,
+
+57
+00:03:26,890 --> 00:03:28,180
+seaweed or wood chips.
+
+58
+00:03:28,230 --> 00:03:33,650
+But some companies exaggerate how green they are, which is called greenwashing.
+
+59
+00:03:33,700 --> 00:03:36,070
+Now it is your turn to shine!
+
+60
+00:03:36,120 --> 00:03:40,680
+Pause the video after each question and try to answer it first.
+
+61
+00:03:40,730 --> 00:03:44,840
+Question 1: Why are fossil fuels called non-renewable?
+
+62
+00:03:44,890 --> 00:03:46,760
+Pause the video now.
+
+63
+00:03:46,810 --> 00:03:52,560
+Answer: They take millions of years to form and can only be used once.
+
+64
+00:03:52,610 --> 00:03:55,640
+Question 2: What is nuclear fission?
+
+65
+00:03:55,690 --> 00:03:57,590
+Pause the video now.
+
+66
+00:03:57,640 --> 00:04:03,220
+Answer: Splitting a large nucleus, like uranium, to release energy.
+
+67
+00:04:03,270 --> 00:04:07,140
+Question 3: Name three renewable energy resources.
+
+68
+00:04:07,190 --> 00:04:09,070
+Pause the video now.
+
+69
+00:04:09,120 --> 00:04:14,700
+Answer: For example solar, wind, hydropower, geothermal or biomass.
+
+70
+00:04:14,750 --> 00:04:19,280
+Question 4: Give one environmental drawback of wind turbines.
+
+71
+00:04:19,330 --> 00:04:21,210
+Pause the video now.
+
+72
+00:04:21,260 --> 00:04:26,539
+Answer: Blades can kill birds, or turbines cause noise pollution.
