@@ -1,0 +1,359 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 8 Science.
+
+3
+00:00:02,680 --> 00:00:05,010
+Lesson 3.2: Human impact on ecosystems.
+
+4
+00:00:05,060 --> 00:00:13,380
+In this lesson, you will learn to explain how habitat destruction, overexploitation and invasive species affect organisms and ecosystems.
+
+5
+00:00:13,430 --> 00:00:23,730
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,780 --> 00:00:26,700
+Human activities are destroying natural habitats.
+
+7
+00:00:26,750 --> 00:00:29,730
+Forests are cut down for farms, logging and homes.
+
+8
+00:00:29,780 --> 00:00:35,250
+This is deforestation, and it's destroying the habitats of thousands of species.
+
+9
+00:00:35,300 --> 00:00:39,020
+Taking away one species affects a whole ecosystem.
+
+10
+00:00:39,070 --> 00:00:42,540
+Bats eat the fruit of banyan trees and spread their seeds.
+
+11
+00:00:42,590 --> 00:00:45,280
+Without banyan trees, bat numbers would fall,
+
+12
+00:00:45,330 --> 00:00:48,070
+and so would the owls and hawks that eat bats.
+
+13
+00:00:48,120 --> 00:00:52,390
+Forests are also carbon sinks, absorbing more carbon than they release,
+
+14
+00:00:52,440 --> 00:00:55,470
+so deforestation adds to climate change.
+
+15
+00:00:55,520 --> 00:01:00,590
+Roads, cities and farms can also break large habitats into small pieces.
+
+16
+00:01:00,640 --> 00:01:04,740
+This habitat fragmentation makes it harder for animals to find food,
+
+17
+00:01:04,790 --> 00:01:08,080
+water and shelter, and reduces biodiversity.
+
+18
+00:01:08,130 --> 00:01:12,510
+Overexploitation means removing too many animals from the wild,
+
+19
+00:01:12,560 --> 00:01:15,060
+for example by overfishing or overhunting.
+
+20
+00:01:15,110 --> 00:01:19,310
+When fish are caught faster than they can reproduce, populations fall,
+
+21
+00:01:19,360 --> 00:01:21,500
+and other organisms lose their food.
+
+22
+00:01:21,550 --> 00:01:26,350
+Some modern fishing methods scoop up everything from the ocean floor.
+
+23
+00:01:26,400 --> 00:01:30,840
+Sometimes humans bring a non-native species into an ecosystem.
+
+24
+00:01:30,890 --> 00:01:34,780
+The Nile perch was put into Lake Victoria in East Africa as food,
+
+25
+00:01:34,830 --> 00:01:38,600
+but it's a predator, and it wiped out many native fish species,
+
+26
+00:01:38,650 --> 00:01:41,030
+harming birds and mammals that ate them.
+
+27
+00:01:41,080 --> 00:01:45,750
+A non-native species that causes this much harm is called invasive.
+
+28
+00:01:45,800 --> 00:01:50,070
+Some species arrive by accident, with cargo and travellers.
+
+29
+00:01:50,120 --> 00:01:53,880
+Asian hornets prey on native bees, which are vital pollinators,
+
+30
+00:01:53,930 --> 00:01:57,640
+and rats on ships have driven many native birds to extinction.
+
+31
+00:01:57,690 --> 00:02:03,220
+On the positive side, re-introducing lost species, like wolves in Yellowstone National Park,
+
+32
+00:02:03,270 --> 00:02:05,570
+can help ecosystems recover.
+
+33
+00:02:05,620 --> 00:02:09,900
+Pollution harms ecosystems. Land pollution comes from litter,
+
+34
+00:02:09,950 --> 00:02:12,770
+plastics and chemicals that seep into the soil.
+
+35
+00:02:12,820 --> 00:02:17,640
+Rotting rubbish in landfills even releases methane, a greenhouse gas.
+
+36
+00:02:17,690 --> 00:02:22,170
+Air pollution comes from factory smoke, car exhausts and dust.
+
+37
+00:02:22,220 --> 00:02:26,640
+Sulfur dioxide and nitrogen oxides dissolve in clouds and make acid rain,
+
+38
+00:02:26,690 --> 00:02:29,200
+which harms plants and animals.
+
+39
+00:02:29,250 --> 00:02:35,570
+Water pollution comes from fertilisers, pesticides, factory chemicals, untreated waste water,
+
+40
+00:02:35,620 --> 00:02:36,910
+oil spills and litter.
+
+41
+00:02:36,960 --> 00:02:40,490
+Fertilisers make algae grow out of control, an algal bloom,
+
+42
+00:02:40,540 --> 00:02:42,790
+blocking sunlight so water plants die.
+
+43
+00:02:42,840 --> 00:02:46,500
+Oil sticks to feathers and fur, turtles swallow plastic bags,
+
+44
+00:02:46,550 --> 00:02:50,310
+and tiny microplastics have entered our food chains.
+
+45
+00:02:50,360 --> 00:02:53,200
+Two jars contain the same pond water.
+
+46
+00:02:53,250 --> 00:02:56,540
+A few drops of garden fertiliser are added to one jar.
+
+47
+00:02:56,590 --> 00:02:59,010
+Both are left in sunlight for two weeks.
+
+48
+00:02:59,060 --> 00:03:00,620
+Predict: what will happen?
+
+49
+00:03:00,670 --> 00:03:02,330
+Pause and decide.
+
+50
+00:03:02,380 --> 00:03:07,580
+Watch. Both jars stand in the same sunny place for two weeks.
+
+51
+00:03:07,630 --> 00:03:11,990
+The jar with fertiliser has turned bright green with algae.
+
+52
+00:03:12,040 --> 00:03:14,880
+The other jar is still almost clear.
+
+53
+00:03:14,930 --> 00:03:16,900
+Explain what you saw.
+
+54
+00:03:16,950 --> 00:03:20,670
+Fertiliser contains nutrients that help plants and algae grow.
+
+55
+00:03:20,720 --> 00:03:24,200
+When fertiliser washes off farmland into rivers and lakes,
+
+56
+00:03:24,250 --> 00:03:26,810
+algae grow very fast and cover the surface.
+
+57
+00:03:26,860 --> 00:03:29,000
+They block light, and when they die,
+
+58
+00:03:29,050 --> 00:03:32,650
+bacteria that decompose them use up the oxygen in the water,
+
+59
+00:03:32,700 --> 00:03:36,470
+so fish die. Pause and explain it in your own words.
+
+60
+00:03:36,520 --> 00:03:42,640
+This chart shows typical amounts of mercury in organisms along a polluted lake food chain,
+
+61
+00:03:42,690 --> 00:03:44,610
+in parts per million.
+
+62
+00:03:44,660 --> 00:03:47,570
+Plankton contain only a tiny amount.
+
+63
+00:03:47,620 --> 00:03:50,290
+Small fish have more, large fish more again,
+
+64
+00:03:50,340 --> 00:03:53,980
+and the fish-eating bird at the top has the most.
+
+65
+00:03:54,030 --> 00:03:57,410
+Pause and decide: why does the top predator
+
+66
+00:03:57,460 --> 00:04:00,840
+have so much more mercury than the plankton?
+
+67
+00:04:00,890 --> 00:04:05,470
+Some toxic substances, like mercury from mining and manufacturing,
+
+68
+00:04:05,520 --> 00:04:07,490
+can't be broken down or excreted.
+
+69
+00:04:07,540 --> 00:04:11,220
+When they get into water, tiny plankton absorb small amounts,
+
+70
+00:04:11,270 --> 00:04:12,990
+and it stays in their bodies.
+
+71
+00:04:13,040 --> 00:04:16,390
+This slow build-up is called bioaccumulation.
+
+72
+00:04:16,440 --> 00:04:20,880
+Small fish eat lots of plankton, so they take in more mercury.
+
+73
+00:04:20,930 --> 00:04:24,220
+Larger fish eat many small fish, so they get even more.
+
+74
+00:04:24,270 --> 00:04:27,550
+The amount gets higher and higher along the food chain.
+
+75
+00:04:27,600 --> 00:04:33,610
+This is biomagnification, and people who eat contaminated fish can get mercury poisoning.
+
+76
+00:04:33,660 --> 00:04:36,020
+Now it is your turn to shine!
+
+77
+00:04:36,070 --> 00:04:40,620
+Pause the video after each question and try to answer it first.
+
+78
+00:04:40,670 --> 00:04:45,850
+Question 1: What is the difference between a population and a community?
+
+79
+00:04:45,900 --> 00:04:47,760
+Pause the video now.
+
+80
+00:04:47,810 --> 00:04:50,750
+Answer: A population is one species;
+
+81
+00:04:50,800 --> 00:04:54,300
+a community is all the populations in an area.
+
+82
+00:04:54,350 --> 00:04:58,450
+Question 2: Give one physical adaptation of a dolphin.
+
+83
+00:04:58,500 --> 00:05:00,390
+Pause the video now.
+
+84
+00:05:00,440 --> 00:05:06,040
+Answer: e.g. streamlined body, blowhole, blubber or flippers.
+
+85
+00:05:06,090 --> 00:05:09,340
+Question 3: What is an invasive species?
+
+86
+00:05:09,390 --> 00:05:11,280
+Pause the video now.
+
+87
+00:05:11,330 --> 00:05:16,890
+Answer: A non-native species that causes harm to its new ecosystem.
+
+88
+00:05:16,940 --> 00:05:22,060
+Question 4: Why do top predators have the most mercury in their bodies?
+
+89
+00:05:22,110 --> 00:05:23,960
+Pause the video now.
+
+90
+00:05:24,010 --> 00:05:29,299
+Answer: Biomagnification – mercury builds up along the food chain.
