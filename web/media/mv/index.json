@@ -10393,782 +10393,964 @@
    "burned": true
   },
   "6.1": {
-   "src": "media/mv/s7/6-1.mp4",
+   "src": "media/mv/s7/6-1.mp4?v=12539170",
    "poster": "media/mv/s7/6-1_poster.jpg",
    "srt": "media/mv/s7/6-1.srt",
-   "dur": 316.6,
+   "dur": 299.04,
    "captions": [
     [
-     7.16,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 6.1: Conducting an investigation."
+    ],
+    [
+     4.98,
+     "In this lesson, you will learn to plan an investigation, record data in tally charts and frequency tables, and recognise categorical, discrete and continuous data."
+    ],
+    [
+     14.9,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     24.23,
      "Some students say: the school bus is late more often on rainy days."
     ],
     [
-     11.77,
+     28.23,
      "The head teacher wants evidence before she phones the bus company."
     ],
     [
-     16.86,
+     32.72,
      "Which data would best test this prediction?"
     ],
     [
-     19.83,
+     35.33,
      "Pause the video and choose."
     ],
     [
-     23.1,
+     38.38,
      "You need two facts for every school day: what the weather was, and whether the bus was late."
     ],
     [
-     29.59,
+     44.25,
      "Recording only the rainy days would not be enough."
     ],
     [
-     32.98,
+     47.25,
      "You could not compare them with the dry days."
     ],
     [
-     36.59,
+     50.5,
      "Remember tally marks."
     ],
     [
-     38.04,
+     51.75,
      "They are grouped in fives: four strokes, and a fifth one across them."
     ],
     [
-     43.33,
+     56.41,
      "Two groups of five, and three more, make 13."
     ],
     [
-     47.11,
+     59.89,
      "A statistical question is answered by collecting data, and the answers can vary."
     ],
     [
-     53.17,
+     65.19,
      "How many minutes late is the bus?"
     ],
     [
-     55.42,
+     67.17,
      "That is a statistical question."
     ],
     [
-     57.53,
+     69.04,
      "It changes from day to day."
     ],
     [
-     59.92,
+     71.21,
      "What time is the bus supposed to leave?"
     ],
     [
-     62.53,
+     73.55,
      "That is not statistical."
     ],
     [
-     64.14,
+     74.98,
      "It has one fixed answer."
     ],
     [
-     66.3,
+     76.97,
      "A prediction is a statement you can test with data, such as: the bus is late more often on rainy days."
     ],
     [
-     73.54,
+     83.43,
      "There are three types of data."
     ],
     [
-     75.61,
+     85.21,
      "Categorical data is words or categories, like the weather: sunny, rainy or cloudy."
     ],
     [
-     81.83,
+     90.61,
      "Discrete data is numbers that you count."
     ],
     [
-     84.66,
+     93.04,
      "Only certain values are possible."
     ],
     [
-     86.99,
+     95.05,
      "You cannot have 2 and a half late buses."
     ],
     [
-     90.37,
+     98.03,
      "Continuous data is numbers that you measure, such as time, length or mass."
     ],
     [
-     95.36,
+     102.37,
      "Any value in a range is possible."
     ],
     [
-     98.14,
+     104.85,
      "Your turn."
     ],
     [
-     98.82,
+     105.45,
      "Sort each piece of data into the correct type."
     ],
     [
-     101.97,
+     108.21,
      "Pause the video and try it."
     ],
     [
-     105.21,
+     111.23,
      "Ask yourself: is it a word, a count, or a measurement?"
     ],
     [
-     108.97,
+     114.5,
      "Words are categorical."
     ],
     [
-     110.5,
+     115.83,
      "Counts are discrete."
     ],
     [
-     111.89,
+     117.04,
      "Measurements are continuous."
     ],
     [
-     114.39,
+     119.28,
      "Here is the method."
     ],
     [
-     115.76,
+     120.47,
      "Step 1: write a clear question or prediction."
     ],
     [
-     119.54,
+     123.83,
      "Step 2: decide which data you need, what type it is, and how to collect it."
     ],
     [
-     125.17,
+     128.78,
      "Step 3: design a data collection sheet, and collect the data."
     ],
     [
-     130.1,
+     133.16,
      "Step 4: present the data, and decide whether your prediction was right."
     ],
     [
-     135.74,
+     138.14,
      "Sam counts the people in 20 cars at a crossing."
     ],
     [
-     139.04,
+     141.05,
      "He uses tallies, then writes the total for each number."
     ],
     [
-     142.9,
+     144.46,
      "The total is called the frequency."
     ],
     [
-     145.83,
+     147.11,
      "Check by adding the frequencies."
     ],
     [
-     148.6,
+     149.51,
      "9 plus 6 plus 2 plus 2 plus 1 is 20."
     ],
     [
-     151.71,
+     152.21,
      "That matches the 20 cars."
     ],
     [
-     154.42,
+     154.64,
      "Students time their walk to school in minutes."
     ],
     [
-     157.57,
+     157.2,
      "Time is continuous, so we record it in groups, called classes."
     ],
     [
-     162.38,
+     161.2,
      "The first group is from 0, up to but not including 5."
     ],
     [
-     166.14,
+     164.4,
      "We write it with inequality signs."
     ],
     [
-     169.1,
+     167.0,
      "Then 5 up to 10, then 10 up to 15, and so on."
     ],
     [
-     172.76,
+     170.18,
      "There are no gaps and no overlaps."
     ],
     [
-     176.08,
+     173.13,
      "A time of exactly 5 minutes goes in the second group, because that group starts at 5."
     ],
     [
-     182.27,
+     178.98,
      "Your turn."
     ],
     [
-     182.99,
+     179.62,
      "Which group does a time of 15 minutes go in?"
     ],
     [
-     186.13,
+     182.46,
      "Pause and choose."
     ],
     [
-     188.75,
+     184.95,
      "15 is not less than 15, so it cannot go in 10 up to 15."
     ],
     [
-     193.5,
+     189.19,
      "It goes in the group that starts at 15: 15 up to 20."
     ],
     [
-     198.54,
+     193.76,
      "Choose the right method."
     ],
     [
-     200.2,
+     195.2,
      "To find the favourite school lunch, ask people."
     ],
     [
-     203.45,
+     198.03,
      "That is a survey."
     ],
     [
-     205.18,
+     199.61,
      "To find how high a ball bounces, drop it and measure."
     ],
     [
-     208.76,
+     202.71,
      "That is an experiment."
     ],
     [
-     210.8,
+     204.54,
      "To find last year's rainfall, look it up."
     ],
     [
-     213.61,
+     207.04,
      "That is using existing records."
     ],
     [
-     216.28,
+     209.48,
      "In one month there were 15 dry days, and the bus was late on 6 of them."
     ],
     [
-     221.42,
+     213.88,
      "There were 5 rainy days, and it was late on 3."
     ],
     [
-     224.74,
+     216.73,
      "Here is Tara's conclusion."
     ],
     [
-     226.62,
+     218.34,
      "Which line is wrong?"
     ],
     [
-     228.62,
+     220.13,
      "Line 2 is wrong."
     ],
     [
-     229.72,
+     221.09,
      "There were many more dry days, so comparing the counts is not fair."
     ],
     [
-     234.32,
+     225.08,
      "Compare the fractions."
     ],
     [
-     236.38,
+     226.94,
      "On dry days it was late 6 times out of 15, which is 40 percent."
     ],
     [
-     241.16,
+     231.1,
      "On rainy days, 3 out of 5, which is 60 percent."
     ],
     [
-     244.72,
+     234.2,
      "So the bus really is late more often on rainy days."
     ],
     [
-     249.13,
+     238.11,
      "The biggest investigation of all is a census."
     ],
     [
-     252.23,
+     240.78,
      "A census collects data about every person in a country."
     ],
     [
-     256.57,
+     244.59,
      "Many countries hold one every 10 years."
     ],
     [
-     259.35,
+     246.94,
      "It records categorical data, like the language people speak, and discrete data, like the number of people in each home."
     ],
     [
-     268.38,
+     254.66,
      "Governments use the results to plan new schools, hospitals and roads."
     ],
     [
-     273.6,
+     259.39,
      "One last question."
     ],
     [
-     274.84,
+     260.48,
      "What is the capital of Peru?"
     ],
     [
-     276.76,
+     262.17,
      "Is that a statistical question?"
     ],
     [
-     278.89,
+     264.04,
      "Pause the video and choose."
     ],
     [
-     282.14,
+     267.07,
      "It is not a statistical question."
     ],
     [
-     284.32,
+     269.01,
      "It has one fixed answer, and you do not need to collect data that varies."
     ],
     [
-     289.68,
+     273.84,
      "To remember: a statistical question is answered with data that can vary."
     ],
     [
-     295.21,
+     278.69,
      "Categorical means words."
     ],
     [
-     296.97,
+     280.21,
      "Discrete means counted."
     ],
     [
-     298.67,
+     281.67,
      "Continuous means measured."
     ],
     [
-     301.13,
+     283.86,
      "Plan: question, data, collect, present, conclude."
     ],
     [
-     305.09,
+     287.4,
      "Use tallies and frequency tables, and compare fairly, with fractions or percentages."
     ],
     [
-     311.39,
+     293.03,
      "Great work! Now practise lesson 6.1 on Camday."
     ]
    ],
    "times": {
-    "6.1-k1": 22.05,
-    "6.1-k2": 104.16,
-    "6.1-k3": 187.7,
-    "6.1-k4": 281.09
+    "6.1-k1": 37.33,
+    "6.1-k2": 110.18,
+    "6.1-k3": 183.9,
+    "6.1-k4": 266.02
    },
-   "up": true
+   "chapters": [
+    [
+     23.98,
+     "Is the school bus late?"
+    ],
+    [
+     38.12,
+     "Two things for every day"
+    ],
+    [
+     50.25,
+     "Tally marks"
+    ],
+    [
+     59.64,
+     "Statistical questions"
+    ],
+    [
+     83.18,
+     "Types of data"
+    ],
+    [
+     110.98,
+     "Check: which type?"
+    ],
+    [
+     119.03,
+     "Planning an investigation"
+    ],
+    [
+     137.9,
+     "A frequency table"
+    ],
+    [
+     154.39,
+     "Grouping continuous data"
+    ],
+    [
+     184.7,
+     "Check: 15 minutes"
+    ],
+    [
+     193.51,
+     "How to collect the data"
+    ],
+    [
+     209.23,
+     "Spot the mistake"
+    ],
+    [
+     237.86,
+     "Counting a whole country"
+    ],
+    [
+     259.14,
+     "Quick check"
+    ],
+    [
+     273.59,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "6.1-k1": 23.98,
+    "6.1-k2": 83.18,
+    "6.1-k3": 154.39,
+    "6.1-k4": 237.86
+   },
+   "up": true,
+   "burned": true
   },
   "6.2": {
-   "src": "media/mv/s7/6-2.mp4",
+   "src": "media/mv/s7/6-2.mp4?v=13811388",
    "poster": "media/mv/s7/6-2_poster.jpg",
    "srt": "media/mv/s7/6-2.srt",
-   "dur": 353.32,
+   "dur": 327.52,
    "captions": [
     [
-     6.09,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 6.2: Taking a sample."
+    ],
+    [
+     4.25,
+     "In this lesson, you will learn to understand populations and samples, and choose a sample that represents the population."
+    ],
+    [
+     11.62,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     20.95,
      "A cook makes a huge pot of soup."
     ],
     [
-     8.21,
+     22.8,
      "To check the salt, she does not drink the whole pot."
     ],
     [
-     11.67,
+     25.82,
      "She stirs it, and tastes one spoonful."
     ],
     [
-     14.74,
+     28.57,
      "Why does she stir the soup first?"
     ],
     [
-     17.0,
+     30.51,
      "Pause the video and choose."
     ],
     [
-     20.25,
+     33.51,
      "She stirs so that the spoonful is like the whole pot."
     ],
     [
-     23.79,
+     36.59,
      "If she only tasted the top, the salt might all be at the bottom."
     ],
     [
-     28.6,
+     40.86,
      "The pot of soup is the population."
     ],
     [
-     30.89,
+     42.86,
      "The spoonful is the sample."
     ],
     [
-     33.26,
+     45.0,
      "Remember how to find a fraction of an amount."
     ],
     [
-     37.22,
+     48.36,
      "One tenth of 300 is 300 divided by 10, which is 30."
     ],
     [
-     42.26,
+     52.72,
      "So if a school has 840 students, and a survey asks 1 in every 10, it asks 84 students."
     ],
     [
-     50.03,
+     59.55,
      "The population is everyone, or everything, that your question is about."
     ],
     [
-     55.45,
+     64.41,
      "A sample is the smaller group that you actually collect data from."
     ],
     [
-     60.53,
+     68.92,
      "For example: how do students at our school travel?"
     ],
     [
-     64.15,
+     72.03,
      "The population is all the students."
     ],
     [
-     66.69,
+     74.2,
      "A sample could be 60 of them."
     ],
     [
-     69.34,
+     76.55,
      "A factory wants to know how long its light bulbs last."
     ],
     [
-     73.26,
+     79.98,
      "The population is every bulb."
     ],
     [
-     75.36,
+     81.83,
      "A sample could be 100 bulbs."
     ],
     [
-     77.94,
+     84.15,
      "Your turn."
     ],
     [
-     78.63,
+     84.76,
      "What if the factory tested every single bulb until it failed?"
     ],
     [
-     82.87,
+     88.45,
      "Pause the video and choose."
     ],
     [
-     86.14,
+     91.49,
      "That would be impossible."
     ],
     [
-     87.83,
+     92.95,
      "Every bulb would be used up, so there would be nothing left to sell."
     ],
     [
-     92.43,
+     96.92,
      "That is why we need samples."
     ],
     [
-     94.87,
+     99.11,
      "A sample is only useful if it represents the population."
     ],
     [
-     98.67,
+     102.41,
      "It should be like a mini version of the whole group."
     ],
     [
-     102.74,
+     106.01,
      "A sample is biased if some members are more likely to be chosen than others."
     ],
     [
-     108.41,
+     110.89,
      "For example, if you ask only your friends, the sample is biased."
     ],
     [
-     112.76,
+     114.65,
      "Your friends may be similar to you."
     ],
     [
-     115.7,
+     117.25,
      "The fairest way is a random sample."
     ],
     [
-     118.1,
+     119.31,
      "Everyone has an equal chance of being chosen, like pulling names out of a hat."
     ],
     [
-     123.99,
+     124.46,
      "Here is the method."
     ],
     [
-     125.4,
+     125.68,
      "Step 1: identify the population."
     ],
     [
-     128.33,
+     128.29,
      "Step 2: choose a sample size that is big enough, but practical."
     ],
     [
-     133.33,
+     132.75,
      "Step 3: choose the members randomly, or make sure every group is included fairly."
     ],
     [
-     139.57,
+     138.25,
      "Step 4: check for bias."
     ],
     [
-     141.17,
+     139.61,
      "Ask: is anyone left out, or more likely to be picked?"
     ],
     [
-     145.39,
+     143.3,
      "Amina wants to know how students travel to school."
     ],
     [
-     148.97,
+     146.42,
      "She asks the 30 students waiting at the bus stop."
     ],
     [
-     152.48,
+     149.48,
      "Is her sample biased?"
     ],
     [
-     154.54,
+     151.34,
      "The population is all the students at the school."
     ],
     [
-     157.88,
+     154.2,
      "But everyone in her sample uses the bus."
     ],
     [
-     161.16,
+     157.08,
      "Walkers, cyclists and students who come by car had no chance of being chosen."
     ],
     [
-     166.38,
+     161.64,
      "So yes, the sample is biased."
     ],
     [
-     168.9,
+     163.9,
      "A school has 600 students."
     ],
     [
-     171.1,
+     165.82,
      "For a quick survey, which sample size is most sensible: 6, 60 or 600?"
     ],
     [
-     177.49,
+     171.46,
      "6 is too few."
     ],
     [
-     178.42,
+     172.28,
      "The results could be very different from the whole school."
     ],
     [
-     183.11,
+     176.45,
      "600 is the whole population."
     ],
     [
-     185.2,
+     178.29,
      "That is not a sample, and it would take too long."
     ],
     [
-     189.41,
+     182.04,
      "60 is big enough to be reliable, and small enough to manage."
     ],
     [
-     194.42,
+     186.46,
      "Your turn."
     ],
     [
-     195.13,
+     187.07,
      "Which sample is least biased for finding the favourite sport of Year 8?"
     ],
     [
-     200.16,
+     191.41,
      "Pause and choose."
     ],
     [
-     202.76,
+     193.85,
      "The best choice is 20 Year 8 students picked randomly from the register."
     ],
     [
-     208.14,
+     198.47,
      "Everyone in Year 8 has an equal chance, and nobody outside Year 8 is included."
     ],
     [
-     214.52,
+     204.02,
      "A school has 300 students in Years 7, 8 and 9, with 100 in each year."
     ],
     [
-     220.29,
+     209.02,
      "You want a sample of 30."
     ],
     [
-     222.29,
+     210.76,
      "How many from each year?"
     ],
     [
-     224.85,
+     213.05,
      "30 is one tenth of 300."
     ],
     [
-     226.75,
+     214.75,
      "So take one tenth of each year."
     ],
     [
-     229.87,
+     217.59,
      "One tenth of 100 is 10."
     ],
     [
-     231.91,
+     219.28,
      "Choose 10 students from each year, at random."
     ],
     [
-     236.45,
+     223.12,
      "A coin is flipped 10 times, and lands on heads 7 times."
     ],
     [
-     240.64,
+     226.74,
      "That is 70 percent heads."
     ],
     [
-     242.55,
+     228.38,
      "Is the coin unfair?"
     ],
     [
-     244.54,
+     230.18,
      "Then it is flipped 1000 times, and lands on heads 508 times."
     ],
     [
-     250.07,
+     234.91,
      "That is 50.8 percent."
     ],
     [
-     252.56,
+     237.11,
      "The large sample is very close to 50 percent, so the coin looks fair."
     ],
     [
-     257.37,
+     241.31,
      "A small sample can be misleading, just by chance."
     ],
     [
-     261.34,
+     244.83,
      "Do people in our town want a new sports centre?"
     ],
     [
-     264.47,
+     247.51,
      "Here is Jo's plan."
     ],
     [
-     265.67,
+     248.54,
      "Which line is wrong?"
     ],
     [
-     267.55,
+     250.23,
      "Line 3 is wrong."
     ],
     [
-     268.67,
+     251.19,
      "People at the swimming pool already like sport, so they are more likely to say yes."
     ],
     [
-     274.45,
+     256.19,
      "The sample is biased."
     ],
     [
-     276.46,
+     258.0,
      "A better sample would be 50 people chosen at random from across the whole town."
     ],
     [
-     282.74,
+     263.58,
      "Before an election, opinion polls try to predict the result for a whole country, with millions of voters."
     ],
     [
-     290.43,
+     270.22,
      "They do not ask everyone."
     ],
     [
-     292.14,
+     271.69,
      "A typical poll asks only about one or two thousand people."
     ],
     [
-     296.64,
+     275.65,
      "That works only if the sample is chosen carefully, so that it represents the whole country: young and old, city and countryside."
     ],
     [
-     305.89,
+     283.74,
      "One last question."
     ],
     [
-     307.27,
+     284.95,
      "A school has 250 boys and 250 girls."
     ],
     [
-     310.03,
+     287.38,
      "A sample of 50 should keep the same mix."
     ],
     [
-     313.1,
+     290.07,
      "How many girls should be in it?"
     ],
     [
-     315.48,
+     292.16,
      "Pause the video and answer."
     ],
     [
-     318.95,
+     295.38,
      "Half of the students are girls, so half of the sample should be girls."
     ],
     [
-     324.24,
+     299.99,
      "Half of 50 is 25."
     ],
     [
-     326.08,
+     301.66,
      "To remember: the population is everyone the question is about."
     ],
     [
-     330.36,
+     305.38,
      "The sample is the group you collect data from."
     ],
     [
-     334.08,
+     308.69,
      "A good sample represents the population."
     ],
     [
-     336.88,
+     311.14,
      "A biased sample favours some members."
     ],
     [
-     340.02,
+     313.95,
      "Random sampling gives everyone an equal chance."
     ],
     [
-     343.95,
+     317.44,
      "Larger samples are more reliable, but they take more time."
     ],
     [
-     348.07,
+     321.5,
      "Great work! Now practise lesson 6.2 on Camday."
     ]
    ],
    "times": {
-    "6.2-k1": 19.2,
-    "6.2-k2": 85.09,
-    "6.2-k3": 201.71,
-    "6.2-k4": 317.9
+    "6.2-k1": 32.46,
+    "6.2-k2": 90.44,
+    "6.2-k3": 192.8,
+    "6.2-k4": 294.33
    },
-   "up": true
+   "chapters": [
+    [
+     20.7,
+     "Testing the soup"
+    ],
+    [
+     33.26,
+     "A spoonful like the whole pot"
+    ],
+    [
+     44.75,
+     "Fractions of an amount"
+    ],
+    [
+     59.3,
+     "Population and sample"
+    ],
+    [
+     91.24,
+     "Check: test every bulb?"
+    ],
+    [
+     98.86,
+     "A good sample"
+    ],
+    [
+     124.21,
+     "How do I choose a good sample?"
+    ],
+    [
+     143.05,
+     "Spotting bias"
+    ],
+    [
+     163.65,
+     "Choosing a sample size"
+    ],
+    [
+     193.6,
+     "Check: the least biased sample"
+    ],
+    [
+     203.77,
+     "A fair sample across groups"
+    ],
+    [
+     222.88,
+     "Small sample, large sample"
+    ],
+    [
+     244.59,
+     "Spot the mistake"
+    ],
+    [
+     263.33,
+     "Opinion polls"
+    ],
+    [
+     283.49,
+     "Quick check"
+    ],
+    [
+     301.41,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "6.2-k1": 20.7,
+    "6.2-k2": 59.3,
+    "6.2-k3": 163.65,
+    "6.2-k4": 263.33
+   },
+   "up": true,
+   "burned": true
   },
   "7.1": {
    "src": "media/mv/s7/7-1.mp4",
