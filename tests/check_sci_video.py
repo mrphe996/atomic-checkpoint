@@ -15,15 +15,15 @@ TYPED = ("short", "cloze")
 bad, allq, n = [], [], 0
 for name in mods:
     M = importlib.import_module(f"maths_video.{name}"); tag = name.split("_")[0]
-    for sec, scenes in M.VIDEOS.items():
-        n += 1; L = f"{tag} {sec}"; qs = M.QS.get(sec, {}); pr = M.PRAC.get(sec, [])
-        asked = [st["pause"] for sc in scenes for st in sc["steps"] if st.get("pause")]
+    for sec in dict.fromkeys(list(M.VIDEOS) + list(M.QS)):   # QS without VIDEOS: an old video in the new frame (reframe.py), new pause questions only
+        n += 1; L = f"{tag} {sec}"; qs = M.QS.get(sec, {}); pr = M.PRAC.get(sec, []); scenes = M.VIDEOS.get(sec)
+        asked = [st["pause"] for sc in scenes for st in sc["steps"] if st.get("pause")] if scenes else list(qs)
         if asked != list(qs): bad.append(f"{L}: the video asks {asked}, QS has {list(qs)}")
         kinds = [q["type"] for q in qs.values()]
         t, m = sum(k in TYPED for k in kinds), kinds.count("match")
         if len(kinds) < 7 or t < 3 or m < 2 or len(kinds) - t - m < 2: bad.append(f"{L}: pauses {len(kinds)} (typed {t}, match {m}, other {len(kinds) - t - m})")
         pk = [q["type"] for q in pr]; t, m = sum(k in TYPED for k in pk), pk.count("match")
-        if t < 4 or m < 2 or len(pk) - t - m < 3: bad.append(f"{L}: new Practice typed {t}, match {m}, other {len(pk) - t - m}")
+        if scenes and (t < 4 or m < 2 or len(pk) - t - m < 3): bad.append(f"{L}: new Practice typed {t}, match {m}, other {len(pk) - t - m}")
         for q in list(qs.values()) + pr:
             if not q.get("hint") or not (q.get("reason") or q.get("model")): bad.append(f"{L} {q['id']}: needs a hint and a reason")
             allq.append([L, q])

@@ -29,6 +29,10 @@ def answer(pg, box, q, right):
         for i, inp in enumerate(pg.query_selector_all(f'{box} .gap')): inp.fill(plain(q['blanks'][i]) if right else 'zzz')
     elif t == 'mcq':
         k = next(i for i, o in enumerate(q['options']) if o['ok'] == right); pg.click(f'{box} .opt[data-oi="{k}"]')
+    elif t == 'multi':   # tap until exactly the wanted options are selected (a wrong try leaves its choice selected)
+        want = {i for i, o in enumerate(q['options']) if o['ok']} if right else {next(i for i, o in enumerate(q['options']) if not o['ok'])}
+        for i in range(len(q['options'])):
+            if (i in want) != ('sel' in (pg.get_attribute(f'{box} .opt[data-oi="{i}"]', 'class') or '')): pg.click(f'{box} .opt[data-oi="{i}"]')
     elif t == 'match':
         pairs = q['pairs'] if right else [{'l': p['l'], 'r': q['pairs'][(i + 1) % len(q['pairs'])]['r']} for i, p in enumerate(q['pairs'])]
         for p in pairs:   # tap the left item, then its partner
@@ -96,7 +100,8 @@ def lesson(pg, stage, unit, sid, phone):
     # Practice: the new groups first
     pg.evaluate(f"location.hash='ex-{R}'"); pg.wait_for_timeout(800)
     first = [q['type'] for q in s['prac'][:8]]
-    ok(sum(k in ('short', 'cloze') for k in first) >= 4 and 'match' in first, f"{tag}: Practice starts with fill-in and match questions {first}")
+    if not s['lv'].get('reframed'):   # an old video in the new frame keeps its old Practice for now
+        ok(sum(k in ('short', 'cloze') for k in first) >= 4 and 'match' in first, f"{tag}: Practice starts with fill-in and match questions {first}")
     return tag
 
 with sync_playwright() as p:

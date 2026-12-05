@@ -1,0 +1,359 @@
+1
+00:00:00,600 --> 00:00:01,630
+Welcome to Camday.
+
+2
+00:00:01,680 --> 00:00:02,580
+Stage 8 Science.
+
+3
+00:00:02,630 --> 00:00:04,370
+Lesson 1.1: Nutrients in food.
+
+4
+00:00:04,420 --> 00:00:14,050
+In this lesson, you will learn to identify the nutrients in a balanced diet and the job of each, including vitamins A, C and D, calcium and iron, water and fibre.
+
+5
+00:00:14,100 --> 00:00:24,180
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,230 --> 00:00:28,290
+Welcome to Stage 8, Unit 1: Diet and Growth.
+
+7
+00:00:28,340 --> 00:00:32,140
+The nutrients in our food are like building blocks.
+
+8
+00:00:32,190 --> 00:00:36,160
+They build strong bones and muscles, fuel our brains for learning,
+
+9
+00:00:36,210 --> 00:00:37,870
+and keep our bodies working.
+
+10
+00:00:37,920 --> 00:00:41,840
+What nutrients do we need, and which habits help us stay healthy?
+
+11
+00:00:41,890 --> 00:00:43,430
+Let's find out.
+
+12
+00:00:43,480 --> 00:00:47,690
+Our bodies need nutrients for energy, as building materials,
+
+13
+00:00:47,740 --> 00:00:49,540
+and to control body processes.
+
+14
+00:00:49,590 --> 00:00:50,870
+We get them from food.
+
+15
+00:00:50,920 --> 00:00:55,270
+Carbohydrates give us energy, proteins are needed for growth and repair,
+
+16
+00:00:55,320 --> 00:00:57,830
+and fats and oils store energy.
+
+17
+00:00:57,880 --> 00:01:00,920
+Vitamins help the body work correctly,
+
+18
+00:01:00,970 --> 00:01:04,730
+and minerals help the body grow and work properly.
+
+19
+00:01:04,780 --> 00:01:07,230
+We also need water and fibre.
+
+20
+00:01:07,280 --> 00:01:09,980
+They aren't nutrients, but they're essential.
+
+21
+00:01:10,030 --> 00:01:14,810
+Water is a major part of blood and is needed for the body's chemical reactions.
+
+22
+00:01:14,860 --> 00:01:17,970
+Fibre keeps the digestive system healthy.
+
+23
+00:01:18,020 --> 00:01:22,370
+A drop of orange-brown iodine solution is put on bread, sugar,
+
+24
+00:01:22,420 --> 00:01:26,280
+potato and cheese. Iodine turns blue-black if starch is present.
+
+25
+00:01:26,330 --> 00:01:28,860
+Predict: which foods will turn blue-black?
+
+26
+00:01:28,910 --> 00:01:30,540
+Pause and decide.
+
+27
+00:01:30,590 --> 00:01:35,430
+Watch. One drop of iodine solution goes onto each food.
+
+28
+00:01:35,480 --> 00:01:38,730
+The bread and the potato turn blue-black.
+
+29
+00:01:38,780 --> 00:01:42,090
+The sugar and the cheese stay orange-brown.
+
+30
+00:01:42,140 --> 00:01:44,100
+Explain what you saw.
+
+31
+00:01:44,150 --> 00:01:46,240
+Bread and potato are starchy foods:
+
+32
+00:01:46,290 --> 00:01:49,360
+starch is a complex carbohydrate that plants store.
+
+33
+00:01:49,410 --> 00:01:52,400
+Sugar is a carbohydrate too, but it is not starch,
+
+34
+00:01:52,450 --> 00:01:53,820
+so iodine stays orange.
+
+35
+00:01:53,870 --> 00:01:57,120
+Cheese is mostly protein and fat, so it has no starch.
+
+36
+00:01:57,170 --> 00:02:00,170
+Pause and explain it in your own words.
+
+37
+00:02:00,220 --> 00:02:05,090
+Carbohydrates are like fuel for a car: they give us energy for walking,
+
+38
+00:02:05,140 --> 00:02:06,670
+running and even thinking.
+
+39
+00:02:06,720 --> 00:02:10,510
+Starch is a complex carbohydrate and our main source of energy.
+
+40
+00:02:10,560 --> 00:02:14,680
+It's found in bread, rice, pasta, oats, potatoes and corn.
+
+41
+00:02:14,730 --> 00:02:18,830
+Sugars, found in sweets, sugary drinks, honey and syrup,
+
+42
+00:02:18,880 --> 00:02:22,230
+are absorbed into the blood quickly, giving fast energy.
+
+43
+00:02:22,280 --> 00:02:25,040
+But refined sugars contain no other nutrients,
+
+44
+00:02:25,090 --> 00:02:29,750
+and extra carbohydrates are turned into fat and stored in the body.
+
+45
+00:02:29,800 --> 00:02:34,780
+Fibre is also a carbohydrate, found in fruit, vegetables, whole grains,
+
+46
+00:02:34,830 --> 00:02:38,350
+nuts and seeds. We can't digest it, so it's not a nutrient.
+
+47
+00:02:38,400 --> 00:02:41,730
+But it helps us feel full, adds bulk to undigested food,
+
+48
+00:02:41,780 --> 00:02:47,410
+moves waste through the gut, prevents constipation and slows down sugar absorption.
+
+49
+00:02:47,460 --> 00:02:51,760
+Proteins help the body repair damaged cells and make new ones.
+
+50
+00:02:51,810 --> 00:02:54,730
+They're also needed to make enzymes and hormones.
+
+51
+00:02:54,780 --> 00:02:58,320
+Proteins come from meat, fish, eggs, cheese, nuts and milk.
+
+52
+00:02:58,370 --> 00:03:03,290
+Vegetarians and vegans can get them from plants such as peas and beans.
+
+53
+00:03:03,340 --> 00:03:08,000
+Fats and oils help us absorb some vitamins, build parts of cells,
+
+54
+00:03:08,050 --> 00:03:10,200
+protect our organs and keep us warm.
+
+55
+00:03:10,250 --> 00:03:15,010
+Plant fats, like nuts and olive oil, are healthier than animal fats.
+
+56
+00:03:15,060 --> 00:03:19,980
+Fats and oils have more than double the energy value of carbohydrates,
+
+57
+00:03:20,030 --> 00:03:22,160
+so most of our stored energy is fat.
+
+58
+00:03:22,210 --> 00:03:24,950
+That's how a hibernating bear survives winter!
+
+59
+00:03:25,000 --> 00:03:28,640
+The liver also stores a little carbohydrate, called glycogen.
+
+60
+00:03:28,690 --> 00:03:32,690
+Only when carbohydrates and fats run out does the body use protein,
+
+61
+00:03:32,740 --> 00:03:36,970
+breaking down muscle. So we need a balance of all nutrients.
+
+62
+00:03:37,020 --> 00:03:41,510
+We need only small amounts of vitamins, but each has its own job.
+
+63
+00:03:41,560 --> 00:03:44,250
+Vitamin A, from carrots, spinach and pumpkin,
+
+64
+00:03:44,300 --> 00:03:47,510
+keeps eyes and skin healthy and helps fight infection.
+
+65
+00:03:47,560 --> 00:03:52,790
+Without enough, you may struggle to see in dim light and get ill more often.
+
+66
+00:03:52,840 --> 00:03:57,810
+Vitamin C, from oranges, strawberries and papayas, keeps gums healthy,
+
+67
+00:03:57,860 --> 00:04:00,320
+helps cuts heal and helps us absorb iron.
+
+68
+00:04:00,370 --> 00:04:03,730
+A lack causes bleeding gums and slow healing.
+
+69
+00:04:03,780 --> 00:04:08,190
+Vitamin D helps us absorb calcium for strong bones and teeth.
+
+70
+00:04:08,240 --> 00:04:11,530
+Our skin makes it in sunlight, and we get it from eggs,
+
+71
+00:04:11,580 --> 00:04:14,510
+mushrooms and sardines. A lack causes weak bones.
+
+72
+00:04:14,560 --> 00:04:18,880
+But be careful: too much of some vitamins can be harmful too.
+
+73
+00:04:18,930 --> 00:04:21,770
+We need minerals in small amounts too.
+
+74
+00:04:21,820 --> 00:04:25,230
+Calcium, from milk, yoghurt, cheese and green vegetables,
+
+75
+00:04:25,280 --> 00:04:29,120
+builds strong bones and teeth and helps muscles and nerves work.
+
+76
+00:04:29,170 --> 00:04:33,780
+Iron, from meat, liver, eggs and leafy greens, is needed to make haemoglobin,
+
+77
+00:04:33,830 --> 00:04:36,200
+which carries oxygen in red blood cells.
+
+78
+00:04:36,250 --> 00:04:39,300
+Too little iron makes us tired and weak.
+
+79
+00:04:39,350 --> 00:04:41,680
+Our cells are mostly water,
+
+80
+00:04:41,730 --> 00:04:44,670
+and every chemical reaction in the body needs it.
+
+81
+00:04:44,720 --> 00:04:47,900
+We lose water when we sweat, urinate and breathe out,
+
+82
+00:04:47,950 --> 00:04:50,400
+so we should drink about 1.5 to 2 litres,
+
+83
+00:04:50,450 --> 00:04:52,860
+roughly six to eight glasses, every day,
+
+84
+00:04:52,910 --> 00:04:55,960
+and more on hot days or when exercising.
+
+85
+00:04:56,010 --> 00:05:02,310
+Food labels use these standard values for the energy in one gram of each nutrient.
+
+86
+00:05:02,360 --> 00:05:07,010
+Carbohydrate and protein both give about 17 kilojoules per gram.
+
+87
+00:05:07,060 --> 00:05:08,930
+Fat gives 37: more than double.
+
+88
+00:05:08,980 --> 00:05:11,140
+Fibre gives only about 8.
+
+89
+00:05:11,190 --> 00:05:14,490
+Pause and decide: which gives more energy,
+
+90
+00:05:14,540 --> 00:05:18,828
+10 grams of fat or 10 grams of carbohydrate, and how much more?
