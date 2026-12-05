@@ -1,355 +1,375 @@
 1
-00:00:06,430 --> 00:00:08,110
-A school orders 4 packs.
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
 
 2
-00:00:08,160 --> 00:00:11,180
-Each pack has n pens and 3 pencils.
+00:00:01,690 --> 00:00:02,490
+Stage 7 Maths.
 
 3
-00:00:11,230 --> 00:00:13,540
-How many items is that altogether?
+00:00:02,540 --> 00:00:04,370
+Lesson 2.4: Expanding brackets.
 
 4
-00:00:13,590 --> 00:00:15,830
-Write the total without brackets.
+00:00:04,420 --> 00:00:10,320
+In this lesson, you will learn to multiply a number over a bracket containing a linear expression.
 
 5
-00:00:15,880 --> 00:00:18,900
-Pause the video and try.
+00:00:10,370 --> 00:00:19,630
+We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.
 
 6
-00:00:18,950 --> 00:00:21,120
-One pack holds n plus 3 items.
+00:00:19,680 --> 00:00:21,200
+A school orders 4 packs.
 
 7
-00:00:21,170 --> 00:00:23,710
-So 4 packs hold 4 lots of n plus 3.
+00:00:21,250 --> 00:00:24,040
+Each pack has n pens and 3 pencils.
 
 8
-00:00:23,760 --> 00:00:26,410
-We write that with a bracket.
+00:00:24,090 --> 00:00:26,100
+How many items is that altogether?
 
 9
-00:00:26,460 --> 00:00:30,340
-Count the pens first: 4 packs of n pens is 4 n.
+00:00:26,150 --> 00:00:28,100
+Write the total without brackets.
 
 10
-00:00:30,390 --> 00:00:34,660
-Then the pencils: 4 packs of 3 pencils is 12.
+00:00:28,150 --> 00:00:30,950
+Pause the video and try.
 
 11
-00:00:34,710 --> 00:00:37,080
-Altogether, that is 4 n plus 12.
+00:00:31,000 --> 00:00:32,880
+One pack holds n plus 3 items.
 
 12
-00:00:37,130 --> 00:00:39,970
-Both ways count the same items.
+00:00:32,930 --> 00:00:35,130
+So 4 packs hold 4 lots of n plus 3.
 
 13
-00:00:40,020 --> 00:00:42,720
-This already works with numbers.
+00:00:35,180 --> 00:00:37,550
+We write that with a bracket.
 
 14
-00:00:42,770 --> 00:00:48,100
-4 times, bracket, 10 plus 3, is 4 times 13, which is 52.
+00:00:37,600 --> 00:00:41,080
+Count the pens first: 4 packs of n pens is 4 n.
 
 15
-00:00:48,150 --> 00:00:54,690
-You get the same answer if you multiply each part: 4 times 10, plus 4 times 3.
+00:00:41,130 --> 00:00:44,910
+Then the pencils: 4 packs of 3 pencils is 12.
 
 16
-00:00:54,740 --> 00:00:57,940
-That is 40 plus 12, which is 52.
+00:00:44,960 --> 00:00:47,000
+Altogether, that is 4 n plus 12.
 
 17
-00:00:57,990 --> 00:01:03,920
-To expand a bracket, multiply every term inside the bracket by the term outside.
+00:00:47,050 --> 00:00:49,580
+Both ways count the same items.
 
 18
-00:01:03,970 --> 00:01:07,840
-For 4, bracket, n plus 3: 4 times n is 4 n.
+00:00:49,630 --> 00:00:51,940
+This already works with numbers.
 
 19
-00:01:07,890 --> 00:01:10,540
-And 4 times 3 is 12.
+00:00:51,990 --> 00:00:56,620
+4 times, bracket, 10 plus 3, is 4 times 13, which is 52.
 
 20
-00:01:10,590 --> 00:01:12,460
-A multiplication grid helps.
+00:00:56,670 --> 00:01:02,350
+You get the same answer if you multiply each part: 4 times 10, plus 4 times 3.
 
 21
-00:01:12,510 --> 00:01:17,740
-Put the outside term at the side, and the inside terms along the top.
+00:01:02,400 --> 00:01:05,250
+That is 40 plus 12, which is 52.
 
 22
-00:01:17,790 --> 00:01:22,320
-So 4, bracket, n plus 3, expands to 4 n plus 12.
+00:01:05,300 --> 00:01:10,550
+To expand a bracket, multiply every term inside the bracket by the term outside.
 
 23
-00:01:22,370 --> 00:01:23,030
-Your turn.
+00:01:10,600 --> 00:01:14,090
+For 4, bracket, n plus 3: 4 times n is 4 n.
 
 24
-00:01:23,080 --> 00:01:25,040
-Expand 2, bracket, x plus 9.
+00:01:14,140 --> 00:01:16,380
+And 4 times 3 is 12.
 
 25
-00:01:25,090 --> 00:01:28,370
-Pause the video and try it.
+00:01:16,430 --> 00:01:18,020
+A multiplication grid helps.
 
 26
-00:01:28,420 --> 00:01:29,950
-2 times x is 2 x.
+00:01:18,070 --> 00:01:22,610
+Put the outside term at the side, and the inside terms along the top.
 
 27
-00:01:30,000 --> 00:01:31,430
-2 times 9 is 18.
+00:01:22,660 --> 00:01:26,750
+So 4, bracket, n plus 3, expands to 4 n plus 12.
 
 28
-00:01:31,480 --> 00:01:34,400
-The answer is 2 x plus 18.
-
-29
-00:01:34,450 --> 00:01:36,410
-Keep the sign of each term.
-
-30
-00:01:36,460 --> 00:01:39,120
-Expand 5, bracket, x minus 2.
-
-31
-00:01:39,170 --> 00:01:40,600
-5 times x is 5 x.
-
-32
-00:01:40,650 --> 00:01:43,560
-5 times negative 2 is negative 10.
-
-33
-00:01:43,610 --> 00:01:46,720
-So the answer is 5 x minus 10.
-
-34
-00:01:46,770 --> 00:01:49,250
-The term outside can be a letter too.
-
-35
-00:01:49,300 --> 00:01:50,680
-a, bracket, a plus 4.
-
-36
-00:01:50,730 --> 00:01:54,310
-a times a is a squared, and a times 4 is 4 a.
-
-37
-00:01:54,360 --> 00:01:55,650
-Here is the method.
-
-38
-00:01:55,700 --> 00:02:00,380
-Step 1: multiply the term outside by the first term inside.
-
-39
-00:02:00,430 --> 00:02:05,460
-Step 2: multiply it by the second term inside, and keep its sign.
-
-40
-00:02:05,510 --> 00:02:08,530
-Step 3: write the results with their signs.
-
-41
-00:02:08,580 --> 00:02:11,440
-Simplify if there are like terms.
-
-42
-00:02:11,490 --> 00:02:14,120
-Step 4: check with a number.
-
-43
-00:02:14,170 --> 00:02:17,230
-Expand 6, bracket, 2 k minus 3.
-
-44
-00:02:17,280 --> 00:02:19,930
-6 times 2 k is 12 k.
-
-45
-00:02:19,980 --> 00:02:22,780
-6 times negative 3 is negative 18.
-
-46
-00:02:22,830 --> 00:02:24,590
-Keep the minus.
-
-47
-00:02:24,640 --> 00:02:27,700
-The answer is 12 k minus 18.
-
-48
-00:02:27,750 --> 00:02:29,530
-Check with k equals 2.
-
-49
-00:02:29,580 --> 00:02:32,840
-The bracket gives 6 times 1, which is 6.
-
-50
-00:02:32,890 --> 00:02:37,200
-The answer gives 24 minus 18, which is also 6.
-
-51
-00:02:37,250 --> 00:02:37,940
+00:01:26,800 --> 00:01:27,370
 Your turn.
 
+29
+00:01:27,420 --> 00:01:29,120
+Expand 2, bracket, x plus 9.
+
+30
+00:01:29,170 --> 00:01:32,210
+Pause the video and try it.
+
+31
+00:01:32,260 --> 00:01:33,600
+2 times x is 2 x.
+
+32
+00:01:33,650 --> 00:01:34,910
+2 times 9 is 18.
+
+33
+00:01:34,960 --> 00:01:37,580
+The answer is 2 x plus 18.
+
+34
+00:01:37,630 --> 00:01:39,340
+Keep the sign of each term.
+
+35
+00:01:39,390 --> 00:01:41,790
+Expand 5, bracket, x minus 2.
+
+36
+00:01:41,840 --> 00:01:43,090
+5 times x is 5 x.
+
+37
+00:01:43,140 --> 00:01:45,680
+5 times negative 2 is negative 10.
+
+38
+00:01:45,730 --> 00:01:48,530
+So the answer is 5 x minus 10.
+
+39
+00:01:48,580 --> 00:01:50,740
+The term outside can be a letter too.
+
+40
+00:01:50,790 --> 00:01:52,000
+a, bracket, a plus 4.
+
+41
+00:01:52,050 --> 00:01:55,240
+a times a is a squared, and a times 4 is 4 a.
+
+42
+00:01:55,290 --> 00:01:56,420
+Here is the method.
+
+43
+00:01:56,470 --> 00:02:00,630
+Step 1: multiply the term outside by the first term inside.
+
+44
+00:02:00,680 --> 00:02:05,190
+Step 2: multiply it by the second term inside, and keep its sign.
+
+45
+00:02:05,240 --> 00:02:07,850
+Step 3: write the results with their signs.
+
+46
+00:02:07,900 --> 00:02:10,440
+Simplify if there are like terms.
+
+47
+00:02:10,490 --> 00:02:12,870
+Step 4: check with a number.
+
+48
+00:02:12,920 --> 00:02:15,680
+Expand 6, bracket, 2 k minus 3.
+
+49
+00:02:15,730 --> 00:02:18,100
+6 times 2 k is 12 k.
+
+50
+00:02:18,150 --> 00:02:20,660
+6 times negative 3 is negative 18.
+
+51
+00:02:20,710 --> 00:02:22,340
+Keep the minus.
+
 52
-00:02:37,990 --> 00:02:40,060
-Expand 8, bracket, 3 minus p.
+00:02:22,390 --> 00:02:25,190
+The answer is 12 k minus 18.
 
 53
-00:02:40,110 --> 00:02:43,080
-Pause and work it out.
+00:02:25,240 --> 00:02:26,780
+Check with k equals 2.
 
 54
-00:02:43,130 --> 00:02:44,470
-8 times 3 is 24.
+00:02:26,830 --> 00:02:29,670
+The bracket gives 6 times 1, which is 6.
 
 55
-00:02:44,520 --> 00:02:47,520
-8 times negative p is negative 8 p.
+00:02:29,720 --> 00:02:33,550
+The answer gives 24 minus 18, which is also 6.
 
 56
-00:02:47,570 --> 00:02:50,410
-The answer is 24 minus 8 p.
+00:02:33,600 --> 00:02:34,200
+Your turn.
 
 57
-00:02:50,460 --> 00:02:56,280
-Expand and simplify 2, bracket, x plus 5, plus 3, bracket, x minus 1.
+00:02:34,250 --> 00:02:36,080
+Expand 8, bracket, 3 minus p.
 
 58
-00:02:56,330 --> 00:02:59,720
-The first bracket gives 2 x plus 10.
+00:02:36,130 --> 00:02:38,910
+Pause and work it out.
 
 59
-00:02:59,770 --> 00:03:03,090
-The second bracket gives 3 x minus 3.
+00:02:38,960 --> 00:02:40,130
+8 times 3 is 24.
 
 60
-00:03:03,140 --> 00:03:05,040
-Now collect like terms.
+00:02:40,180 --> 00:02:42,780
+8 times negative p is negative 8 p.
 
 61
-00:03:05,090 --> 00:03:06,730
-2 x plus 3 x is 5 x.
+00:02:42,830 --> 00:02:45,380
+The answer is 24 minus 8 p.
 
 62
-00:03:06,780 --> 00:03:08,080
-10 minus 3 is 7.
+00:02:45,430 --> 00:02:50,540
+Expand and simplify 2, bracket, x plus 5, plus 3, bracket, x minus 1.
 
 63
-00:03:08,130 --> 00:03:10,750
-The answer is 5 x plus 7.
+00:02:50,590 --> 00:02:53,630
+The first bracket gives 2 x plus 10.
 
 64
-00:03:10,800 --> 00:03:13,360
-Aisha expands 5, bracket, n plus 4.
+00:02:53,680 --> 00:02:56,710
+The second bracket gives 3 x minus 3.
 
 65
-00:03:13,410 --> 00:03:15,400
-Which line is wrong?
+00:02:56,760 --> 00:02:58,420
+Now collect like terms.
 
 66
-00:03:15,450 --> 00:03:16,610
-Line 2 is wrong.
+00:02:58,470 --> 00:02:59,910
+2 x plus 3 x is 5 x.
 
 67
-00:03:16,660 --> 00:03:20,040
-The 4 must be multiplied by 5 as well.
+00:02:59,960 --> 00:03:01,100
+10 minus 3 is 7.
 
 68
-00:03:20,090 --> 00:03:21,520
-5 times 4 is 20.
+00:03:01,150 --> 00:03:03,500
+The answer is 5 x plus 7.
 
 69
-00:03:21,570 --> 00:03:24,200
-So the answer is 5 n plus 20.
+00:03:03,550 --> 00:03:05,770
+Aisha expands 5, bracket, n plus 4.
 
 70
-00:03:24,250 --> 00:03:30,210
-Test n equals 1: the bracket gives 25, and 5 plus 20 is 25.
+00:03:05,820 --> 00:03:07,610
+Which line is wrong?
 
 71
-00:03:30,260 --> 00:03:33,670
-You expand brackets in your head when you shop.
+00:03:07,660 --> 00:03:08,690
+Line 2 is wrong.
 
 72
-00:03:33,720 --> 00:03:37,530
-Suppose you buy 6 notebooks at 99 cents each.
+00:03:08,740 --> 00:03:11,780
+The 4 must be multiplied by 5 as well.
 
 73
-00:03:37,580 --> 00:03:39,380
-99 is 100 minus 1.
+00:03:11,830 --> 00:03:13,070
+5 times 4 is 20.
 
 74
-00:03:39,430 --> 00:03:43,920
-So the cost is 6, bracket, 100 minus 1.
+00:03:13,120 --> 00:03:15,420
+So the answer is 5 n plus 20.
 
 75
-00:03:43,970 --> 00:03:47,650
-That is 600 minus 6, which is 594 cents.
+00:03:15,470 --> 00:03:20,740
+Test n equals 1: the bracket gives 25, and 5 plus 20 is 25.
 
 76
-00:03:47,700 --> 00:03:51,650
-Much easier than multiplying 6 by 99.
+00:03:20,790 --> 00:03:23,640
+You expand brackets in your head when you shop.
 
 77
-00:03:51,700 --> 00:03:52,940
-One last question.
+00:03:23,690 --> 00:03:26,970
+Suppose you buy 6 notebooks at 99 cents each.
 
 78
-00:03:52,990 --> 00:03:56,440
-Expand and simplify 3, bracket, y plus 2, plus y.
+00:03:27,020 --> 00:03:28,560
+99 is 100 minus 1.
 
 79
-00:03:56,490 --> 00:03:59,770
-Pause the video and answer.
+00:03:28,610 --> 00:03:32,580
+So the cost is 6, bracket, 100 minus 1.
 
 80
-00:03:59,820 --> 00:04:01,970
-The bracket gives 3 y plus 6.
+00:03:32,630 --> 00:03:35,790
+That is 600 minus 6, which is 594 cents.
 
 81
-00:04:02,020 --> 00:04:02,810
-Then add y.
+00:03:35,840 --> 00:03:39,310
+Much easier than multiplying 6 by 99.
 
 82
-00:04:02,860 --> 00:04:04,170
-3 y plus y is 4 y.
+00:03:39,360 --> 00:03:40,430
+One last question.
 
 83
-00:04:04,220 --> 00:04:06,620
-The answer is 4 y plus 6.
+00:03:40,480 --> 00:03:43,490
+Expand and simplify 3, bracket, y plus 2, plus y.
 
 84
-00:04:06,670 --> 00:04:13,070
-To remember: expand means multiply every term inside the bracket by the term outside.
+00:03:43,540 --> 00:03:46,580
+Pause the video and answer.
 
 85
-00:04:13,120 --> 00:04:14,330
-Keep the signs.
+00:03:46,630 --> 00:03:48,540
+The bracket gives 3 y plus 6.
 
 86
-00:04:14,380 --> 00:04:18,140
-5, bracket, x minus 2, is 5 x minus 10.
+00:03:48,590 --> 00:03:49,290
+Then add y.
 
 87
-00:04:18,190 --> 00:04:21,110
-A letter outside works the same way.
+00:03:49,340 --> 00:03:50,500
+3 y plus y is 4 y.
 
 88
-00:04:21,160 --> 00:04:26,400
-Expand each bracket, then collect like terms, and check with a number.
+00:03:50,550 --> 00:03:52,750
+The answer is 4 y plus 6.
 
 89
-00:04:26,450 --> 00:04:31,590
+00:03:52,800 --> 00:03:58,400
+To remember: expand means multiply every term inside the bracket by the term outside.
+
+90
+00:03:58,450 --> 00:03:59,490
+Keep the signs.
+
+91
+00:03:59,540 --> 00:04:02,880
+5, bracket, x minus 2, is 5 x minus 10.
+
+92
+00:04:02,930 --> 00:04:05,620
+A letter outside works the same way.
+
+93
+00:04:05,670 --> 00:04:10,330
+Expand each bracket, then collect like terms, and check with a number.
+
+94
+00:04:10,380 --> 00:04:16,390
 Great work! Now practise lesson 2.4 on Camday.

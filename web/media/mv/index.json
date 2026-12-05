@@ -3009,1257 +3009,1532 @@
    "burned": true
   },
   "2.3": {
-   "src": "media/mv/s7/2-3.mp4",
+   "src": "media/mv/s7/2-3.mp4?v=10094963",
    "poster": "media/mv/s7/2-3_poster.jpg",
    "srt": "media/mv/s7/2-3.srt",
-   "dur": 291.36,
+   "dur": 272.32,
    "captions": [
     [
-     6.59,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.56,
+     "Lesson 2.3: Collecting like terms."
+    ],
+    [
+     4.63,
+     "In this lesson, you will learn to simplify expressions by collecting like terms."
+    ],
+    [
+     9.52,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     18.88,
      "Red bricks are x centimetres long."
     ],
     [
-     8.99,
+     20.93,
      "Blue bricks are y centimetres long."
     ],
     [
-     12.01,
+     23.58,
      "You join 3 red bricks, then 2 blue bricks, then 1 more red brick."
     ],
     [
-     17.43,
+     28.31,
      "How long is the row?"
     ],
     [
-     18.76,
+     29.47,
      "Write it as simply as you can."
     ],
     [
-     20.77,
+     31.22,
      "Pause the video and try."
     ],
     [
-     23.77,
+     34.01,
      "The row is 3 x, plus 2 y, plus x."
     ],
     [
-     26.69,
+     36.67,
      "Put the red bricks together."
     ],
     [
-     28.79,
+     38.48,
      "3 x and 1 more x make 4 x."
     ],
     [
-     31.29,
+     40.71,
      "The blue bricks are a different length, so they stay separate."
     ],
     [
-     35.68,
+     44.58,
      "The row is 4 x plus 2 y."
     ],
     [
-     37.93,
+     46.63,
      "In the expression 4 x plus 3 y minus 2, the terms are 4 x, 3 y, and negative 2."
     ],
     [
-     44.63,
+     52.53,
      "The sign in front of a term belongs to that term."
     ],
     [
-     48.26,
+     55.87,
      "Like terms have exactly the same letters."
     ],
     [
-     51.14,
+     58.42,
      "3 x and 5 x are like terms."
     ],
     [
-     53.59,
+     60.65,
      "3 x and 3 y are not like terms."
     ],
     [
-     55.93,
+     62.65,
      "The letters are different."
     ],
     [
-     58.44,
+     64.89,
      "x and x squared are not like terms either."
     ],
     [
-     61.3,
+     67.37,
      "The powers are different."
     ],
     [
-     63.55,
+     69.39,
      "You add or subtract like terms by adding or subtracting the numbers in front."
     ],
     [
-     69.11,
+     74.1,
      "3 x plus 2 x is 5 x."
     ],
     [
-     71.1,
+     75.88,
      "Unlike terms stay separate."
     ],
     [
-     73.06,
+     77.57,
      "3 x plus 2 y cannot be made any simpler."
     ],
     [
-     76.5,
+     80.64,
      "To simplify an expression, collect each kind of like term."
     ],
     [
-     80.66,
+     84.23,
      "Try 6 a plus 4 b, minus 2 a, plus b."
     ],
     [
-     83.8,
+     87.01,
      "The a terms are 6 a and minus 2 a."
     ],
     [
-     86.49,
+     89.36,
      "6 a minus 2 a is 4 a."
     ],
     [
-     88.71,
+     91.36,
      "The b terms are 4 b and b."
     ],
     [
-     90.67,
+     93.1,
      "Remember, b means 1 b."
     ],
     [
-     92.33,
+     94.57,
      "4 b plus 1 b is 5 b."
     ],
     [
-     94.39,
+     96.46,
      "So the expression simplifies to 4 a plus 5 b."
     ],
     [
-     98.26,
+     99.92,
      "Your turn."
     ],
     [
-     98.99,
+     100.55,
      "Simplify 7 y, minus 2 y, plus y."
     ],
     [
-     101.3,
+     102.57,
      "Pause the video and try it."
     ],
     [
-     104.65,
+     105.67,
      "They are all y terms."
     ],
     [
-     106.37,
+     107.16,
      "7 minus 2 is 5, and 5 plus 1 is 6."
     ],
     [
-     109.17,
+     109.57,
      "The answer is 6 y."
     ],
     [
-     111.19,
+     111.39,
      "Here is the method."
     ],
     [
-     112.51,
+     112.55,
      "Step 1: mark each kind of like term, together with its sign."
     ],
     [
-     117.22,
+     116.75,
      "Step 2: add or subtract the coefficients of each kind."
     ],
     [
-     121.7,
+     120.68,
      "Step 3: write each kind once."
     ],
     [
-     123.74,
+     122.47,
      "Plain numbers are like terms with each other."
     ],
     [
-     127.45,
+     125.79,
      "Step 4: check by putting a number into both the question and your answer."
     ],
     [
-     133.08,
+     130.84,
      "Simplify 5 x plus 3 y, plus 2 x, minus y."
     ],
     [
-     136.84,
+     134.1,
      "The x terms: 5 x plus 2 x is 7 x."
     ],
     [
-     139.93,
+     136.97,
      "The y terms: 3 y minus y is 2 y."
     ],
     [
-     142.81,
+     139.59,
      "The answer is 7 x plus 2 y."
     ],
     [
-     145.53,
+     142.04,
      "Check with x equals 1 and y equals 1."
     ],
     [
-     148.5,
+     144.62,
      "The question gives 5 plus 3 plus 2 minus 1, which is 9."
     ],
     [
-     152.92,
+     148.44,
      "The answer gives 7 plus 2, which is 9 too."
     ],
     [
-     156.84,
+     151.92,
      "Simplify 8 plus 3 n, minus 5, minus 7 n."
     ],
     [
-     160.76,
+     155.39,
      "The n terms: 3 n minus 7 n is negative 4 n."
     ],
     [
-     163.94,
+     158.16,
      "The minus sign belongs to the 7 n."
     ],
     [
-     167.01,
+     160.91,
      "The plain numbers: 8 minus 5 is 3."
     ],
     [
-     170.43,
+     163.91,
      "So we get negative 4 n plus 3, which is usually written as 3 minus 4 n."
     ],
     [
-     176.4,
+     169.2,
      "Your turn."
     ],
     [
-     177.16,
+     169.87,
      "Simplify 2 a plus 5, plus 3 a, minus 1."
     ],
     [
-     180.15,
+     172.48,
      "Pause and work it out."
     ],
     [
-     183.24,
+     175.35,
      "The a terms: 2 a plus 3 a is 5 a."
     ],
     [
-     185.87,
+     177.65,
      "The numbers: 5 minus 1 is 4."
     ],
     [
-     188.1,
+     179.6,
      "The answer is 5 a plus 4."
     ],
     [
-     190.65,
+     181.9,
      "Simplify 3 x squared, plus 2 x, minus x squared, plus 5 x."
     ],
     [
-     195.63,
+     186.3,
      "The x squared terms: 3 x squared minus x squared is 2 x squared."
     ],
     [
-     200.81,
+     190.91,
      "The x terms: 2 x plus 5 x is 7 x."
     ],
     [
-     203.97,
+     193.46,
      "The answer is 2 x squared plus 7 x."
     ],
     [
-     206.49,
+     195.66,
      "You cannot combine x squared with x."
     ],
     [
-     209.64,
+     198.47,
      "Ben simplifies 4 m plus 3 n plus 2 m."
     ],
     [
-     212.43,
+     200.96,
      "Which line is wrong?"
     ],
     [
-     214.48,
+     202.86,
      "Line 2 is wrong."
     ],
     [
-     215.58,
+     203.83,
      "m and n are unlike terms, so they cannot be added together."
     ],
     [
-     220.17,
+     207.95,
      "Only 4 m and 2 m combine."
     ],
     [
-     222.12,
+     209.66,
      "They make 6 m."
     ],
     [
-     223.21,
+     210.62,
      "The answer is 6 m plus 3 n."
     ],
     [
-     225.87,
+     213.01,
      "You collect like terms every time you shop."
     ],
     [
-     228.98,
+     215.73,
      "Imagine you buy 3 apples and 2 bananas, then go back for 2 more apples."
     ],
     [
-     234.65,
+     220.76,
      "The till does not list them one by one."
     ],
     [
-     237.42,
+     223.17,
      "It collects them: 5 apples and 2 bananas."
     ],
     [
-     240.88,
+     226.26,
      "If an apple costs 40 cents and a banana costs 30 cents, the bill is 5 times 40, plus 2 times 30."
     ],
     [
-     249.25,
+     233.5,
      "That is 260 cents."
     ],
     [
-     251.37,
+     235.41,
      "One last question."
     ],
     [
-     252.72,
+     236.58,
      "Simplify 6 x plus 2 y, minus 4 x, minus 5 y."
     ],
     [
-     256.03,
+     239.42,
      "Pause the video and answer."
     ],
     [
-     259.45,
+     242.57,
      "The x terms: 6 x minus 4 x is 2 x."
     ],
     [
-     262.06,
+     244.85,
      "The y terms: 2 y minus 5 y is negative 3 y."
     ],
     [
-     265.36,
+     247.73,
      "The answer is 2 x minus 3 y."
     ],
     [
-     268.06,
+     250.16,
      "To remember: like terms have the same letters and the same powers."
     ],
     [
-     273.07,
+     254.67,
      "Collect them by adding or subtracting the coefficients."
     ],
     [
-     276.92,
+     257.96,
      "The sign belongs to the term after it."
     ],
     [
-     280.13,
+     260.78,
      "Unlike terms stay separate."
     ],
     [
-     282.65,
+     263.13,
      "Check your answer by substituting a number."
     ],
     [
-     286.19,
+     266.31,
      "Great work! Now practise lesson 2.3 on Camday."
     ]
    ],
    "times": {
-    "2.3-k1": 22.72,
-    "2.3-k2": 103.6,
-    "2.3-k3": 182.19,
-    "2.3-k4": 258.4
+    "2.3-k1": 32.96,
+    "2.3-k2": 104.62,
+    "2.3-k3": 174.3,
+    "2.3-k4": 241.52
    },
-   "up": true
+   "chapters": [
+    [
+     18.63,
+     "Bricks in a row"
+    ],
+    [
+     33.76,
+     "Put the same colours together"
+    ],
+    [
+     46.38,
+     "Terms"
+    ],
+    [
+     55.62,
+     "Like terms"
+    ],
+    [
+     80.39,
+     "Simplifying"
+    ],
+    [
+     105.42,
+     "Check: 7y − 2y + y"
+    ],
+    [
+     111.14,
+     "How do I collect like terms?"
+    ],
+    [
+     130.59,
+     "Two letters"
+    ],
+    [
+     151.67,
+     "With numbers"
+    ],
+    [
+     175.1,
+     "Check: 2a + 5 + 3a − 1"
+    ],
+    [
+     181.65,
+     "Terms with x²"
+    ],
+    [
+     198.22,
+     "Spot the mistake"
+    ],
+    [
+     212.76,
+     "At the shop"
+    ],
+    [
+     235.16,
+     "Quick check"
+    ],
+    [
+     249.91,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "2.3-k1": 18.63,
+    "2.3-k2": 80.39,
+    "2.3-k3": 151.67,
+    "2.3-k4": 212.76
+   },
+   "up": true,
+   "burned": true
   },
   "2.1": {
-   "src": "media/mv/s7/2-1.mp4",
+   "src": "media/mv/s7/2-1.mp4?v=12857965",
    "poster": "media/mv/s7/2-1_poster.jpg",
    "srt": "media/mv/s7/2-1.srt",
-   "dur": 351.48,
+   "dur": 328.84,
    "captions": [
     [
-     6.91,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.56,
+     "Lesson 2.1: Constructing expressions."
+    ],
+    [
+     4.83,
+     "In this lesson, you will learn to understand that letters represent unknown numbers and write expressions from words."
+    ],
+    [
+     12.01,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.42,
      "Here is a box of pencils."
     ],
     [
-     8.56,
+     22.83,
      "We don't know how many pencils are inside, so we call that number n."
     ],
     [
-     13.59,
+     27.24,
      "Sara has 3 full boxes, and 2 loose pencils."
     ],
     [
-     17.47,
+     30.68,
      "How could you write the number of pencils she has, without knowing n?"
     ],
     [
-     22.24,
+     34.79,
      "Pause the video and choose."
     ],
     [
-     25.5,
+     37.8,
      "Each box holds n pencils."
     ],
     [
-     27.26,
+     39.36,
      "So 3 boxes hold n plus n plus n."
     ],
     [
-     29.52,
+     41.36,
      "That is 3 times n."
     ],
     [
-     31.34,
+     43.03,
      "In algebra we write 3 times n as 3 n."
     ],
     [
-     33.92,
+     45.27,
      "The number goes first, and we leave out the times sign."
     ],
     [
-     38.29,
+     49.16,
      "Then add the 2 loose pencils."
     ],
     [
-     40.55,
+     51.13,
      "Sara has 3 n plus 2 pencils."
     ],
     [
-     43.28,
+     53.59,
      "If a box holds 10 pencils, that is 3 times 10, plus 2, which is 32."
     ],
     [
-     48.62,
+     58.29,
      "The same expression works for any box."
     ],
     [
-     52.2,
+     61.51,
      "Remember the order of operations."
     ],
     [
-     54.52,
+     63.57,
      "Multiply and divide before you add and subtract."
     ],
     [
-     58.44,
+     67.11,
      "3 times 4, plus 2, is 12 plus 2, which is 14."
     ],
     [
-     63.34,
+     71.49,
      "But with brackets, the brackets come first."
     ],
     [
-     66.78,
+     74.48,
      "3 times, bracket, 4 plus 2, is 3 times 6, which is 18."
     ],
     [
-     71.65,
+     78.79,
      "A letter that stands for an unknown number is called a variable."
     ],
     [
-     75.86,
+     82.76,
      "3 n plus 2 is called an expression."
     ],
     [
-     78.4,
+     84.91,
      "It has numbers and letters, but no equals sign."
     ],
     [
-     82.35,
+     88.35,
      "The parts that are added are called terms."
     ],
     [
-     85.3,
+     90.91,
      "Here the terms are 3 n, and 2."
     ],
     [
-     87.96,
+     93.29,
      "The number in front of the letter, 3, is the coefficient."
     ],
     [
-     91.88,
+     96.71,
      "A number on its own, like 2, is a constant."
     ],
     [
-     95.39,
+     99.83,
      "Let's turn words into algebra."
     ],
     [
-     97.6,
+     101.77,
      "5 more than n is n plus 5."
     ],
     [
-     100.05,
+     103.99,
      "4 less than n is n minus 4."
     ],
     [
-     102.05,
+     105.77,
      "Start with n, then take 4 away."
     ],
     [
-     104.89,
+     108.36,
      "Double n is 2 n."
     ],
     [
-     106.05,
+     109.36,
      "And n divided by 3 is written as a fraction: n over 3."
     ],
     [
-     110.51,
+     113.28,
      "n times itself is n squared."
     ],
     [
-     113.1,
+     115.65,
      "3 more than double n is 2 n plus 3."
     ],
     [
-     115.68,
+     117.89,
      "But double, bracket, n plus 3, needs brackets, because the adding is done first."
     ],
     [
-     122.12,
+     123.55,
      "Your turn."
     ],
     [
-     122.82,
+     124.17,
      "Which expression means: double y, then add 9?"
     ],
     [
-     126.0,
+     126.95,
      "Pause the video and choose."
     ],
     [
-     129.31,
+     130.03,
      "Double y is 2 y."
     ],
     [
-     130.49,
+     131.05,
      "Then add 9."
     ],
     [
-     131.3,
+     131.75,
      "The expression is 2 y plus 9."
     ],
     [
-     133.44,
+     133.61,
      "No brackets are needed, because the doubling is done first."
     ],
     [
-     138.34,
+     137.94,
      "An expression has no equals sign."
     ],
     [
-     140.69,
+     140.04,
      "4 x plus 1 is an expression."
     ],
     [
-     143.23,
+     142.36,
      "An equation has an equals sign."
     ],
     [
-     145.54,
+     144.36,
      "4 x plus 1 equals 9 is an equation."
     ],
     [
-     148.16,
+     146.62,
      "It is only true when x is 2."
     ],
     [
-     150.8,
+     148.97,
      "Two expressions are equivalent if they are always equal."
     ],
     [
-     154.71,
+     152.36,
      "n plus n plus n is always the same as 3 n."
     ],
     [
-     158.19,
+     155.45,
      "Here is the method."
     ],
     [
-     159.49,
+     156.59,
      "Step 1: choose a letter for the unknown, or use the one you are given."
     ],
     [
-     164.84,
+     161.34,
      "Step 2: find the operations in the words."
     ],
     [
-     167.8,
+     163.88,
      "More means add."
     ],
     [
-     168.88,
+     164.8,
      "Less means subtract."
     ],
     [
-     170.32,
+     166.04,
      "Times or double means multiply."
     ],
     [
-     172.55,
+     167.96,
      "Shared means divide."
     ],
     [
-     174.55,
+     169.74,
      "Step 3: put them in the right order."
     ],
     [
-     177.1,
+     171.95,
      "Use brackets if something must be done first."
     ],
     [
-     180.83,
+     175.26,
      "Step 4: test your expression with an easy number."
     ],
     [
-     184.96,
+     178.93,
      "A cinema ticket costs t dollars."
     ],
     [
-     187.25,
+     180.98,
      "Popcorn costs 4 dollars."
     ],
     [
-     188.97,
+     182.53,
      "Write an expression for 2 tickets and 1 popcorn."
     ],
     [
-     192.96,
+     186.16,
      "2 tickets cost 2 times t, which is 2 t."
     ],
     [
-     196.55,
+     189.39,
      "Add the popcorn."
     ],
     [
-     197.78,
+     190.42,
      "The total is 2 t plus 4 dollars."
     ],
     [
-     200.79,
+     193.04,
      "Test it."
     ],
     [
-     201.43,
+     193.59,
      "If a ticket costs 6 dollars, 2 tickets and popcorn cost 12 plus 4, which is 16 dollars."
     ],
     [
-     208.41,
+     199.53,
      "That makes sense."
     ],
     [
-     210.32,
+     201.25,
      "Compare two instructions."
     ],
     [
-     212.15,
+     202.89,
      "First: add 5 to x, then multiply by 3."
     ],
     [
-     215.47,
+     205.95,
      "The adding is done first, so it goes in brackets."
     ],
     [
-     218.94,
+     208.97,
      "We write 3, bracket, x plus 5."
     ],
     [
-     221.61,
+     211.36,
      "Second: multiply x by 3, then add 5."
     ],
     [
-     225.0,
+     214.42,
      "Multiplying comes first anyway, so no brackets."
     ],
     [
-     228.52,
+     217.5,
      "We write 3 x plus 5."
     ],
     [
-     230.57,
+     219.36,
      "They are different."
     ],
     [
-     232.03,
+     220.63,
      "When x is 1, the first gives 18 and the second gives 8."
     ],
     [
-     236.82,
+     224.88,
      "Your turn."
     ],
     [
-     237.54,
+     225.51,
      "Write an expression for: p shared equally between 4, then add 1."
     ],
     [
-     242.17,
+     229.51,
      "Pause and write it."
     ],
     [
-     244.94,
+     232.1,
      "Shared between 4 means divide by 4."
     ],
     [
-     247.69,
+     234.49,
      "That is p over 4."
     ],
     [
-     249.03,
+     235.65,
      "Then add 1."
     ],
     [
-     249.9,
+     236.4,
      "The expression is p over 4, plus 1."
     ],
     [
-     253.2,
+     239.35,
      "A rectangle is a centimetres long and b centimetres wide."
     ],
     [
-     257.1,
+     242.8,
      "What is its perimeter?"
     ],
     [
-     259.16,
+     244.68,
      "Add all four sides: a plus b plus a plus b."
     ],
     [
-     262.46,
+     247.69,
      "There are two a's and two b's."
     ],
     [
-     264.55,
+     249.51,
      "So the perimeter is 2 a plus 2 b."
     ],
     [
-     267.4,
+     252.05,
      "Tom writes 6 less than p as an expression."
     ],
     [
-     270.4,
+     254.65,
      "Which line goes wrong first?"
     ],
     [
-     272.94,
+     256.92,
      "Line 2 is wrong."
     ],
     [
-     274.07,
+     257.96,
      "6 less than p starts with p, and takes 6 away."
     ],
     [
-     277.85,
+     261.47,
      "The correct expression is p minus 6."
     ],
     [
-     280.88,
+     264.19,
      "Test it with p equals 10."
     ],
     [
-     282.99,
+     266.08,
      "6 less than 10 is 4, and 10 minus 6 is 4."
     ],
     [
-     286.99,
+     269.73,
      "Algebra is very old."
     ],
     [
-     288.45,
+     271.01,
      "About 1,200 years ago, a scholar in Baghdad called al-Khwarizmi wrote a famous book about solving problems with unknown numbers."
     ],
     [
-     298.36,
+     279.76,
      "Part of the book's title was the Arabic word al-jabr."
     ],
     [
-     301.97,
+     282.87,
      "That is where our word algebra comes from."
     ],
     [
-     305.39,
+     285.88,
      "Today, the same idea is used in every spreadsheet and computer program: a name stands for a number that can change."
     ],
     [
-     313.04,
+     293.23,
      "One last question."
     ],
     [
-     314.26,
+     294.34,
      "Which of these is an equation?"
     ],
     [
-     316.28,
+     296.19,
      "Pause the video and choose."
     ],
     [
-     319.51,
+     299.25,
      "An equation has an equals sign."
     ],
     [
-     321.8,
+     301.21,
      "So 2 x plus 1 equals 7 is the equation."
     ],
     [
-     324.68,
+     303.67,
      "The others are expressions."
     ],
     [
-     327.22,
+     305.92,
      "To remember: a letter stands for an unknown number."
     ],
     [
-     330.91,
+     309.13,
      "3 n means 3 times n."
     ],
     [
-     332.91,
+     310.94,
      "An expression has terms, but no equals sign."
     ],
     [
-     336.44,
+     314.06,
      "4 less than n is n minus 4."
     ],
     [
-     338.39,
+     315.81,
      "Brackets show what is done first."
     ],
     [
-     341.33,
+     318.49,
      "Equivalent expressions are equal for every value of the letter."
     ],
     [
-     346.23,
+     322.84,
      "Great work! Now practise lesson 2.1 on Camday."
     ]
    ],
    "times": {
-    "2.1-k1": 24.45,
-    "2.1-k2": 128.26,
-    "2.1-k3": 243.89,
-    "2.1-k4": 318.46
+    "2.1-k1": 36.75,
+    "2.1-k2": 128.98,
+    "2.1-k3": 231.05,
+    "2.1-k4": 298.2
    },
-   "up": true
+   "chapters": [
+    [
+     21.17,
+     "Mystery boxes"
+    ],
+    [
+     37.55,
+     "3 boxes and 2 more"
+    ],
+    [
+     61.26,
+     "Order of operations"
+    ],
+    [
+     78.54,
+     "The words of algebra"
+    ],
+    [
+     99.58,
+     "From words to expressions"
+    ],
+    [
+     129.78,
+     "Check: double y, then add 9"
+    ],
+    [
+     137.69,
+     "Expression or equation?"
+    ],
+    [
+     155.2,
+     "How do I write an expression?"
+    ],
+    [
+     178.68,
+     "Cinema tickets"
+    ],
+    [
+     201.0,
+     "Brackets matter"
+    ],
+    [
+     231.85,
+     "Check: p shared between 4, then add 1"
+    ],
+    [
+     239.1,
+     "Perimeter"
+    ],
+    [
+     251.81,
+     "Spot the mistake"
+    ],
+    [
+     269.48,
+     "Where the word algebra comes from"
+    ],
+    [
+     292.98,
+     "Quick check"
+    ],
+    [
+     305.67,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "2.1-k1": 21.17,
+    "2.1-k2": 99.58,
+    "2.1-k3": 201.0,
+    "2.1-k4": 269.48
+   },
+   "up": true,
+   "burned": true
   },
   "2.2": {
-   "src": "media/mv/s7/2-2.mp4",
+   "src": "media/mv/s7/2-2.mp4?v=10898269",
    "poster": "media/mv/s7/2-2_poster.jpg",
    "srt": "media/mv/s7/2-2.srt",
-   "dur": 313.64,
+   "dur": 293.64,
    "captions": [
     [
-     7.22,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.56,
+     "Lesson 2.2: Using expressions and formulae."
+    ],
+    [
+     5.2,
+     "In this lesson, you will learn to substitute positive integers into expressions and simple formulae."
+    ],
+    [
+     11.33,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     20.73,
      "A phone plan costs 12 dollars a month, plus 10 cents for every text you send."
     ],
     [
-     13.69,
+     26.48,
      "This month you send 50 texts."
     ],
     [
-     16.59,
+     29.19,
      "How much is the bill?"
     ],
     [
-     18.0,
+     30.44,
      "Pause the video and work it out."
     ],
     [
-     21.55,
+     33.74,
      "50 texts at 10 cents each cost 5 dollars."
     ],
     [
-     25.17,
+     36.92,
      "Add the 12 dollars."
     ],
     [
-     26.85,
+     38.4,
      "The bill is 17 dollars."
     ],
     [
-     29.43,
+     40.74,
      "We can write one rule that works for any number of texts."
     ],
     [
-     33.22,
+     44.01,
      "Call the number of texts t, and the cost C."
     ],
     [
-     36.63,
+     47.04,
      "C equals 12 plus 0.1 times t."
     ],
     [
-     38.92,
+     49.01,
      "A rule like this is called a formula."
     ],
     [
-     42.39,
+     52.08,
      "Remember: 3 n means 3 times n."
     ],
     [
-     45.31,
+     54.78,
      "In 2 a plus 5, you multiply a by 2 first, then add 5."
     ],
     [
-     49.97,
+     58.94,
      "To substitute means to replace a letter with a number, and then work out the value."
     ],
     [
-     56.01,
+     64.08,
      "Take 3 a plus 2, when a is 4."
     ],
     [
-     58.52,
+     66.25,
      "Replace a with 4: 3 times 4, plus 2."
     ],
     [
-     61.63,
+     68.94,
      "That is 14."
     ],
     [
-     63.13,
+     70.32,
      "a squared, when a is 4, is 4 times 4, which is 16."
     ],
     [
-     67.46,
+     74.14,
      "When a is 10, it is 100."
     ],
     [
-     70.09,
+     76.52,
      "5, bracket, a minus 1."
     ],
     [
-     71.86,
+     78.07,
      "Do the bracket first."
     ],
     [
-     73.54,
+     79.54,
      "When a is 4, that is 5 times 3, which is 15."
     ],
     [
-     77.62,
+     83.17,
      "Your turn."
     ],
     [
-     78.35,
+     83.8,
      "Find the value of 2 a plus 7, when a is 9."
     ],
     [
-     81.41,
+     86.45,
      "Pause the video and try it."
     ],
     [
-     84.78,
+     89.55,
      "Replace a with 9."
     ],
     [
-     86.5,
+     91.13,
      "2 times 9 is 18."
     ],
     [
-     88.12,
+     92.62,
      "18 plus 7 is 25."
     ],
     [
-     90.29,
+     94.66,
      "A formula is a rule that links two or more quantities."
     ],
     [
-     93.89,
+     97.79,
      "It has an equals sign, and one letter on its own, called the subject."
     ],
     [
-     99.04,
+     102.35,
      "You can write a formula in words, or in letters."
     ],
     [
-     102.27,
+     105.17,
      "Letters are shorter and easier to use."
     ],
     [
-     105.37,
+     107.95,
      "For 200 texts, substitute t equals 200."
     ],
     [
-     109.4,
+     111.46,
      "C is 12 plus 0.1 times 200."
     ],
     [
-     112.19,
+     113.88,
      "That is 12 plus 20, so 32 dollars."
     ],
     [
-     116.26,
+     117.49,
      "Here is the method."
     ],
     [
-     117.6,
+     118.64,
      "Step 1: write the expression again, with each letter replaced by its number."
     ],
     [
-     123.51,
+     123.81,
      "Step 2: put in the times signs that were hidden."
     ],
     [
-     127.12,
+     126.94,
      "3 a becomes 3 times a."
     ],
     [
-     129.33,
+     128.92,
      "Step 3: work it out in the right order: brackets, powers, multiply and divide, then add and subtract."
     ],
     [
-     136.89,
+     135.56,
      "Step 4: write the units, if there are any."
     ],
     [
-     140.37,
+     138.72,
      "Find the value of 3 x plus 2 y, when x is 5 and y is 4."
     ],
     [
-     145.06,
+     142.95,
      "Replace each letter."
     ],
     [
-     146.77,
+     144.44,
      "3 times 5, plus 2 times 4."
     ],
     [
-     149.53,
+     146.92,
      "Multiply first."
     ],
     [
-     150.88,
+     148.22,
      "15 plus 8."
     ],
     [
-     152.34,
+     149.64,
      "The answer is 23."
     ],
     [
-     154.73,
+     151.82,
      "Be careful with squares."
     ],
     [
-     156.46,
+     153.36,
      "Find 2 m squared, when m is 3."
     ],
     [
-     159.16,
+     155.84,
      "Only the m is squared."
     ],
     [
-     161.03,
+     157.44,
      "3 squared is 9, and 2 times 9 is 18."
     ],
     [
-     164.64,
+     160.61,
      "Now find, bracket, 2 m, all squared."
     ],
     [
-     167.42,
+     163.04,
      "This time the bracket comes first."
     ],
     [
-     170.05,
+     165.33,
      "2 times 3 is 6, and 6 squared is 36."
     ],
     [
-     173.38,
+     168.31,
      "Your turn."
     ],
     [
-     174.09,
+     168.94,
      "Find x y minus 5, when x is 3 and y is 7."
     ],
     [
-     177.03,
+     171.5,
      "Pause and work it out."
     ],
     [
-     180.0,
+     174.28,
      "x y means x times y."
     ],
     [
-     181.97,
+     175.97,
      "3 times 7 is 21."
     ],
     [
-     183.54,
+     177.33,
      "21 minus 5 is 16."
     ],
     [
-     185.77,
+     179.33,
      "Tickets cost 9 dollars each, and there is a 3 dollar booking fee for each order."
     ],
     [
-     191.36,
+     184.11,
      "Write a formula for the total cost, T, of n tickets."
     ],
     [
-     195.54,
+     187.76,
      "n tickets cost 9 n."
     ],
     [
-     197.02,
+     189.04,
      "Add the fee."
     ],
     [
-     197.95,
+     189.84,
      "T equals 9 n plus 3."
     ],
     [
-     200.05,
+     191.73,
      "For 6 tickets, T is 9 times 6, plus 3."
     ],
     [
-     203.46,
+     194.62,
      "That is 54 plus 3, so 57 dollars."
     ],
     [
-     206.97,
+     197.69,
      "Find 10 minus 2 k, when k is negative 4."
     ],
     [
-     210.89,
+     201.25,
      "Put the negative number in brackets."
     ],
     [
-     213.78,
+     203.79,
      "10 minus 2 times negative 4."
     ],
     [
-     216.58,
+     206.32,
      "2 times negative 4 is negative 8."
     ],
     [
-     219.44,
+     208.81,
      "So we have 10 minus negative 8."
     ],
     [
-     222.67,
+     211.7,
      "Subtracting negative 8 is the same as adding 8."
     ],
     [
-     226.48,
+     215.05,
      "The answer is 18."
     ],
     [
-     228.4,
+     216.81,
      "Maya finds 3 p squared, when p is 4."
     ],
     [
-     231.06,
+     219.14,
      "Which line goes wrong first?"
     ],
     [
-     233.67,
+     221.5,
      "Line 1 is wrong."
     ],
     [
-     234.82,
+     222.5,
      "The square belongs only to the p, not to the 3."
     ],
     [
-     238.72,
+     225.97,
      "Square p first."
     ],
     [
-     240.17,
+     227.22,
      "4 squared is 16, and 3 times 16 is 48."
     ],
     [
-     244.38,
+     230.93,
      "Formulas are everywhere."
     ],
     [
-     246.1,
+     232.42,
      "Most countries measure temperature in degrees Celsius, but the United States uses degrees Fahrenheit."
     ],
     [
-     253.9,
+     239.24,
      "This formula changes one into the other."
     ],
     [
-     256.92,
+     241.95,
      "F equals 1.8 times C, plus 32."
     ],
     [
-     259.73,
+     244.54,
      "A hot day of 30 degrees Celsius: 1.8 times 30 is 54, plus 32 is 86."
     ],
     [
-     265.99,
+     249.95,
      "So 30 degrees Celsius is 86 degrees Fahrenheit."
     ],
     [
-     270.93,
+     254.3,
      "One last question."
     ],
     [
-     272.22,
+     255.42,
      "Use the formula v equals u plus 10 t, to find v when u is 4 and t is 3."
     ],
     [
-     277.29,
+     259.86,
      "Pause the video and answer."
     ],
     [
-     280.62,
+     262.95,
      "Substitute."
     ],
     [
-     281.63,
+     263.83,
      "v equals 4, plus 10 times 3."
     ],
     [
-     284.19,
+     266.06,
      "That is 4 plus 30, so v is 34."
     ],
     [
-     287.49,
+     269.01,
      "To remember: to substitute, replace each letter by its number, put in the times signs, and follow the order of operations."
     ],
     [
-     296.36,
+     276.76,
      "A formula links quantities, and has a subject."
     ],
     [
-     300.03,
+     280.05,
      "2 m squared squares only the m."
     ],
     [
-     302.92,
+     282.68,
      "To derive a formula, say the rule in words first, then write it in letters."
     ],
     [
-     308.49,
+     287.61,
      "Great work! Now practise lesson 2.2 on Camday."
     ]
    ],
    "times": {
-    "2.2-k1": 20.5,
-    "2.2-k2": 83.73,
-    "2.2-k3": 178.95,
-    "2.2-k4": 279.57
+    "2.2-k1": 32.69,
+    "2.2-k2": 88.5,
+    "2.2-k3": 173.23,
+    "2.2-k4": 261.9
    },
-   "up": true
+   "chapters": [
+    [
+     20.48,
+     "A phone plan"
+    ],
+    [
+     33.49,
+     "A rule for any month"
+    ],
+    [
+     51.83,
+     "Expressions"
+    ],
+    [
+     58.69,
+     "Substitution"
+    ],
+    [
+     89.3,
+     "Check: 2a + 7 when a = 9"
+    ],
+    [
+     94.41,
+     "Formulae"
+    ],
+    [
+     117.24,
+     "How do I substitute?"
+    ],
+    [
+     138.47,
+     "Two letters"
+    ],
+    [
+     151.57,
+     "Powers and brackets"
+    ],
+    [
+     174.03,
+     "Check: xy − 5"
+    ],
+    [
+     179.08,
+     "Deriving a formula"
+    ],
+    [
+     197.44,
+     "A negative number"
+    ],
+    [
+     216.56,
+     "Spot the mistake"
+    ],
+    [
+     230.68,
+     "Celsius and Fahrenheit"
+    ],
+    [
+     254.05,
+     "Quick check"
+    ],
+    [
+     268.76,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "2.2-k1": 20.48,
+    "2.2-k2": 58.69,
+    "2.2-k3": 151.57,
+    "2.2-k4": 230.68
+   },
+   "up": true,
+   "burned": true
   },
   "2.5": {
    "src": "media/mv/s7/2-5.mp4?v=10254283",
@@ -4814,742 +5089,916 @@
    "burned": true
   },
   "2.6": {
-   "src": "media/mv/s7/2-6.mp4",
+   "src": "media/mv/s7/2-6.mp4?v=10987502",
    "poster": "media/mv/s7/2-6_poster.jpg",
    "srt": "media/mv/s7/2-6.srt",
-   "dur": 305.24,
+   "dur": 285.48,
    "captions": [
     [
-     5.98,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 2.6: Inequalities."
+    ],
+    [
+     4.07,
+     "In this lesson, you will learn to understand and use inequality signs, and show simple inequalities on a number line."
+    ],
+    [
+     11.19,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     20.52,
      "A ride at a theme park has a sign."
     ],
     [
-     8.56,
+     22.67,
      "You must be taller than 120 centimetres."
     ],
     [
-     12.14,
+     25.74,
      "Lily is exactly 120 centimetres tall."
     ],
     [
-     15.8,
+     28.76,
      "Can she go on the ride?"
     ],
     [
-     17.35,
+     30.12,
      "Pause the video and decide."
     ],
     [
-     20.58,
+     33.12,
      "The answer is no."
     ],
     [
-     22.1,
+     34.46,
      "Taller than 120 means more than 120."
     ],
     [
-     25.32,
+     37.29,
      "Exactly 120 is not enough."
     ],
     [
-     28.19,
+     39.89,
      "But 120 and a half centimetres is fine."
     ],
     [
-     31.23,
+     42.57,
      "In maths we write the rule like this: h is greater than 120."
     ],
     [
-     36.47,
+     47.23,
      "This sign means is less than."
     ],
     [
-     38.69,
+     49.16,
      "3 is less than 8."
     ],
     [
-     40.55,
+     50.84,
      "This sign means is greater than."
     ],
     [
-     42.9,
+     52.99,
      "8 is greater than 3."
     ],
     [
-     44.91,
+     54.88,
      "The open side always faces the bigger number."
     ],
     [
-     48.17,
+     57.69,
      "With negative numbers, negative 4 is less than negative 1."
     ],
     [
-     52.92,
+     61.87,
      "An inequality like h is greater than 120 describes a whole range of values, not just one."
     ],
     [
-     60.05,
+     68.13,
      "h could be 121, or 130, or 120 and a half."
     ],
     [
-     64.4,
+     71.92,
      "But not 120 itself."
     ],
     [
-     66.92,
+     74.18,
      "On a number line, draw an open circle at 120, because 120 is not included."
     ],
     [
-     73.44,
+     80.01,
      "Then draw an arrow to the right, towards the bigger numbers."
     ],
     [
-     78.06,
+     84.02,
      "Your turn."
     ],
     [
-     78.77,
+     84.63,
      "Which number satisfies x is less than negative 2?"
     ],
     [
-     82.25,
+     87.61,
      "Pause the video and choose."
     ],
     [
-     85.57,
+     90.65,
      "Less than negative 2 means to the left of negative 2 on the number line."
     ],
     [
-     90.9,
+     95.14,
      "Negative 5 is to the left, so negative 5 works."
     ],
     [
-     94.93,
+     98.61,
      "You can join two inequalities."
     ],
     [
-     97.14,
+     100.52,
      "This one says x is greater than negative 1, and less than 4."
     ],
     [
-     101.55,
+     104.35,
      "So x is between negative 1 and 4."
     ],
     [
-     104.53,
+     107.0,
      "Draw open circles at both ends, and join them."
     ],
     [
-     108.2,
+     110.26,
      "If x must be an integer, the possible values are 0, 1, 2 and 3."
     ],
     [
-     113.04,
+     114.45,
      "Negative 1 and 4 are not included."
     ],
     [
-     116.2,
+     117.26,
      "Here is the method."
     ],
     [
-     117.52,
+     118.4,
      "Step 1: decide whether the letter is greater than, or less than, the boundary."
     ],
     [
-     123.46,
+     123.62,
      "Step 2: draw an open circle at the boundary, because it is not included."
     ],
     [
-     129.05,
+     128.61,
      "Step 3: draw the line towards the values that work."
     ],
     [
-     132.51,
+     131.69,
      "Right for greater than, left for less than."
     ],
     [
-     135.98,
+     134.83,
      "Step 4: when you list integers, leave out the boundary values."
     ],
     [
-     140.92,
+     139.26,
      "Write an inequality for this sentence."
     ],
     [
-     143.64,
+     141.59,
      "The temperature, t, was below negative 3 degrees."
     ],
     [
-     147.69,
+     145.14,
      "Below means less than."
     ],
     [
-     149.27,
+     146.51,
      "So t is less than negative 3."
     ],
     [
-     151.91,
+     148.88,
      "Now read a number line."
     ],
     [
-     153.47,
+     150.24,
      "There is an open circle at 1, and an arrow to the right."
     ],
     [
-     157.83,
+     154.11,
      "The open circle means 1 is not included."
     ],
     [
-     160.72,
+     156.6,
      "The arrow points to bigger numbers."
     ],
     [
-     163.24,
+     158.79,
      "So x is greater than 1."
     ],
     [
-     165.45,
+     160.77,
      "List the integers that satisfy negative 3 is less than x, is less than 2."
     ],
     [
-     171.26,
+     165.84,
      "x is greater than negative 3, so start at negative 2."
     ],
     [
-     175.25,
+     169.26,
      "Negative 3 is not included."
     ],
     [
-     177.83,
+     171.56,
      "x is less than 2, so stop at 1."
     ],
     [
-     180.73,
+     174.14,
      "The integers are negative 2, negative 1, 0 and 1."
     ],
     [
-     185.22,
+     178.21,
      "Your turn."
     ],
     [
-     185.93,
+     178.84,
      "How many integers satisfy negative 2 is less than x, is less than 3?"
     ],
     [
-     190.75,
+     183.14,
      "Pause and count them."
     ],
     [
-     193.64,
+     185.87,
      "Start just after negative 2, and stop just before 3."
     ],
     [
-     197.72,
+     189.48,
      "The integers are negative 1, 0, 1 and 2."
     ],
     [
-     200.86,
+     192.25,
      "That is 4 integers."
     ],
     [
-     202.9,
+     194.12,
      "Sometimes the letter is on the right."
     ],
     [
-     205.61,
+     196.54,
      "10 is greater than y."
     ],
     [
-     207.7,
+     198.46,
      "Read it starting from the letter."
     ],
     [
-     210.15,
+     200.6,
      "If 10 is greater than y, then y is less than 10."
     ],
     [
-     213.71,
+     203.7,
      "They mean the same thing."
     ],
     [
-     216.11,
+     205.87,
      "Finn lists the integers that satisfy 4 is less than x, is less than 8."
     ],
     [
-     221.12,
+     210.12,
      "Which line goes wrong first?"
     ],
     [
-     223.67,
+     212.38,
      "Line 2 is wrong."
     ],
     [
-     224.89,
+     213.43,
      "4 is not greater than 4, and 8 is not less than 8."
     ],
     [
-     228.68,
+     216.7,
      "The end values are not included."
     ],
     [
-     231.66,
+     219.34,
      "The integers are 5, 6 and 7."
     ],
     [
-     233.99,
+     221.32,
      "That is 3 integers."
     ],
     [
-     236.11,
+     223.21,
      "Inequalities are all around you."
     ],
     [
-     238.29,
+     225.11,
      "A speed limit sign means your speed must not be more than the number shown."
     ],
     [
-     243.94,
+     230.1,
      "A lift that carries fewer than 8 people: the number of people, p, is less than 8."
     ],
     [
-     250.13,
+     235.53,
      "And water is liquid between its freezing and boiling points."
     ],
     [
-     254.61,
+     239.43,
      "At sea level, that is between 0 and 100 degrees Celsius."
     ],
     [
-     259.34,
+     243.63,
      "One last question."
     ],
     [
-     260.67,
+     244.8,
      "The integer n can be 1, 2, 3 or 4."
     ],
     [
-     263.19,
+     247.0,
      "Which inequality describes it?"
     ],
     [
-     265.42,
+     248.95,
      "Pause the video and choose."
     ],
     [
-     268.82,
+     252.1,
      "n must be greater than 0, so that it starts at 1."
     ],
     [
-     272.38,
+     255.2,
      "And less than 5, so that it stops at 4."
     ],
     [
-     275.22,
+     257.68,
      "The answer is 0 is less than n, is less than 5."
     ],
     [
-     279.18,
+     261.21,
      "To remember: x greater than a, or x less than a."
     ],
     [
-     282.36,
+     264.0,
      "The value a itself is not included."
     ],
     [
-     285.22,
+     266.58,
      "On a number line, draw an open circle at the boundary, and a line towards the values that work."
     ],
     [
-     291.8,
+     272.3,
      "A double inequality means x is between two values."
     ],
     [
-     295.85,
+     275.74,
      "When you list integers, leave out the boundary values."
     ],
     [
-     300.07,
+     279.44,
      "Great work! Now practise lesson 2.6 on Camday."
     ]
    ],
    "times": {
-    "2.6-k1": 19.53,
-    "2.6-k2": 84.52,
-    "2.6-k3": 192.59,
-    "2.6-k4": 267.77
+    "2.6-k1": 32.07,
+    "2.6-k2": 89.6,
+    "2.6-k3": 184.82,
+    "2.6-k4": 251.05
    },
-   "up": true
+   "chapters": [
+    [
+     20.27,
+     "Height limit"
+    ],
+    [
+     32.87,
+     "Taller than 120"
+    ],
+    [
+     46.98,
+     "Inequality signs"
+    ],
+    [
+     61.62,
+     "Inequalities with a letter"
+    ],
+    [
+     90.4,
+     "Check: x < −2"
+    ],
+    [
+     98.36,
+     "Between two values"
+    ],
+    [
+     117.01,
+     "How do I write and show an inequality?"
+    ],
+    [
+     139.01,
+     "From words"
+    ],
+    [
+     160.52,
+     "Integers in a range"
+    ],
+    [
+     185.62,
+     "Check: −2 < x < 3"
+    ],
+    [
+     193.87,
+     "The other way round"
+    ],
+    [
+     205.62,
+     "Spot the mistake"
+    ],
+    [
+     222.96,
+     "Inequalities on signs"
+    ],
+    [
+     243.38,
+     "Quick check"
+    ],
+    [
+     260.96,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "2.6-k1": 20.27,
+    "2.6-k2": 61.62,
+    "2.6-k3": 160.52,
+    "2.6-k4": 222.96
+   },
+   "up": true,
+   "burned": true
   },
   "2.4": {
-   "src": "media/mv/s7/2-4.mp4",
+   "src": "media/mv/s7/2-4.mp4?v=9635230",
    "poster": "media/mv/s7/2-4_poster.jpg",
    "srt": "media/mv/s7/2-4.srt",
-   "dur": 271.64,
+   "dur": 256.44,
    "captions": [
     [
-     6.43,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.54,
+     "Lesson 2.4: Expanding brackets."
+    ],
+    [
+     4.42,
+     "In this lesson, you will learn to multiply a number over a bracket containing a linear expression."
+    ],
+    [
+     10.37,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     19.68,
      "A school orders 4 packs."
     ],
     [
-     8.16,
+     21.25,
      "Each pack has n pens and 3 pencils."
     ],
     [
-     11.23,
+     24.09,
      "How many items is that altogether?"
     ],
     [
-     13.59,
+     26.15,
      "Write the total without brackets."
     ],
     [
-     15.88,
+     28.15,
      "Pause the video and try."
     ],
     [
-     18.95,
+     31.0,
      "One pack holds n plus 3 items."
     ],
     [
-     21.17,
+     32.93,
      "So 4 packs hold 4 lots of n plus 3."
     ],
     [
-     23.76,
+     35.18,
      "We write that with a bracket."
     ],
     [
-     26.46,
+     37.6,
      "Count the pens first: 4 packs of n pens is 4 n."
     ],
     [
-     30.39,
+     41.13,
      "Then the pencils: 4 packs of 3 pencils is 12."
     ],
     [
-     34.71,
+     44.96,
      "Altogether, that is 4 n plus 12."
     ],
     [
-     37.13,
+     47.05,
      "Both ways count the same items."
     ],
     [
-     40.02,
+     49.63,
      "This already works with numbers."
     ],
     [
-     42.77,
+     51.99,
      "4 times, bracket, 10 plus 3, is 4 times 13, which is 52."
     ],
     [
-     48.15,
+     56.67,
      "You get the same answer if you multiply each part: 4 times 10, plus 4 times 3."
     ],
     [
-     54.74,
+     62.4,
      "That is 40 plus 12, which is 52."
     ],
     [
-     57.99,
+     65.3,
      "To expand a bracket, multiply every term inside the bracket by the term outside."
     ],
     [
-     63.97,
+     70.6,
      "For 4, bracket, n plus 3: 4 times n is 4 n."
     ],
     [
-     67.89,
+     74.14,
      "And 4 times 3 is 12."
     ],
     [
-     70.59,
+     76.43,
      "A multiplication grid helps."
     ],
     [
-     72.51,
+     78.07,
      "Put the outside term at the side, and the inside terms along the top."
     ],
     [
-     77.79,
+     82.66,
      "So 4, bracket, n plus 3, expands to 4 n plus 12."
     ],
     [
-     82.37,
+     86.8,
      "Your turn."
     ],
     [
-     83.08,
+     87.42,
      "Expand 2, bracket, x plus 9."
     ],
     [
-     85.09,
+     89.17,
      "Pause the video and try it."
     ],
     [
-     88.42,
+     92.26,
      "2 times x is 2 x."
     ],
     [
-     90.0,
+     93.65,
      "2 times 9 is 18."
     ],
     [
-     91.48,
+     94.96,
      "The answer is 2 x plus 18."
     ],
     [
-     94.45,
+     97.63,
      "Keep the sign of each term."
     ],
     [
-     96.46,
+     99.39,
      "Expand 5, bracket, x minus 2."
     ],
     [
-     99.17,
+     101.84,
      "5 times x is 5 x."
     ],
     [
-     100.65,
+     103.14,
      "5 times negative 2 is negative 10."
     ],
     [
-     103.61,
+     105.73,
      "So the answer is 5 x minus 10."
     ],
     [
-     106.77,
+     108.58,
      "The term outside can be a letter too."
     ],
     [
-     109.3,
+     110.79,
      "a, bracket, a plus 4."
     ],
     [
-     110.73,
+     112.05,
      "a times a is a squared, and a times 4 is 4 a."
     ],
     [
-     114.36,
+     115.29,
      "Here is the method."
     ],
     [
-     115.7,
+     116.47,
      "Step 1: multiply the term outside by the first term inside."
     ],
     [
-     120.43,
+     120.68,
      "Step 2: multiply it by the second term inside, and keep its sign."
     ],
     [
-     125.51,
+     125.24,
      "Step 3: write the results with their signs."
     ],
     [
-     128.58,
+     127.9,
      "Simplify if there are like terms."
     ],
     [
-     131.49,
+     130.49,
      "Step 4: check with a number."
     ],
     [
-     134.17,
+     132.92,
      "Expand 6, bracket, 2 k minus 3."
     ],
     [
-     137.28,
+     135.73,
      "6 times 2 k is 12 k."
     ],
     [
-     139.98,
+     138.15,
      "6 times negative 3 is negative 18."
     ],
     [
-     142.83,
+     140.71,
      "Keep the minus."
     ],
     [
-     144.64,
+     142.39,
      "The answer is 12 k minus 18."
     ],
     [
-     147.75,
+     145.24,
      "Check with k equals 2."
     ],
     [
-     149.58,
+     146.83,
      "The bracket gives 6 times 1, which is 6."
     ],
     [
-     152.89,
+     149.72,
      "The answer gives 24 minus 18, which is also 6."
     ],
     [
-     157.25,
+     153.6,
      "Your turn."
     ],
     [
-     157.99,
+     154.25,
      "Expand 8, bracket, 3 minus p."
     ],
     [
-     160.11,
+     156.13,
      "Pause and work it out."
     ],
     [
-     163.13,
+     158.96,
      "8 times 3 is 24."
     ],
     [
-     164.52,
+     160.18,
      "8 times negative p is negative 8 p."
     ],
     [
-     167.57,
+     162.83,
      "The answer is 24 minus 8 p."
     ],
     [
-     170.46,
+     165.43,
      "Expand and simplify 2, bracket, x plus 5, plus 3, bracket, x minus 1."
     ],
     [
-     176.33,
+     170.59,
      "The first bracket gives 2 x plus 10."
     ],
     [
-     179.77,
+     173.68,
      "The second bracket gives 3 x minus 3."
     ],
     [
-     183.14,
+     176.76,
      "Now collect like terms."
     ],
     [
-     185.09,
+     178.47,
      "2 x plus 3 x is 5 x."
     ],
     [
-     186.78,
+     179.96,
      "10 minus 3 is 7."
     ],
     [
-     188.13,
+     181.15,
      "The answer is 5 x plus 7."
     ],
     [
-     190.8,
+     183.55,
      "Aisha expands 5, bracket, n plus 4."
     ],
     [
-     193.41,
+     185.82,
      "Which line is wrong?"
     ],
     [
-     195.45,
+     187.66,
      "Line 2 is wrong."
     ],
     [
-     196.66,
+     188.74,
      "The 4 must be multiplied by 5 as well."
     ],
     [
-     200.09,
+     191.83,
      "5 times 4 is 20."
     ],
     [
-     201.57,
+     193.12,
      "So the answer is 5 n plus 20."
     ],
     [
-     204.25,
+     195.47,
      "Test n equals 1: the bracket gives 25, and 5 plus 20 is 25."
     ],
     [
-     210.26,
+     200.79,
      "You expand brackets in your head when you shop."
     ],
     [
-     213.72,
+     203.69,
      "Suppose you buy 6 notebooks at 99 cents each."
     ],
     [
-     217.58,
+     207.02,
      "99 is 100 minus 1."
     ],
     [
-     219.43,
+     208.61,
      "So the cost is 6, bracket, 100 minus 1."
     ],
     [
-     223.97,
+     212.63,
      "That is 600 minus 6, which is 594 cents."
     ],
     [
-     227.7,
+     215.84,
      "Much easier than multiplying 6 by 99."
     ],
     [
-     231.7,
+     219.36,
      "One last question."
     ],
     [
-     232.99,
+     220.48,
      "Expand and simplify 3, bracket, y plus 2, plus y."
     ],
     [
-     236.49,
+     223.54,
      "Pause the video and answer."
     ],
     [
-     239.82,
+     226.63,
      "The bracket gives 3 y plus 6."
     ],
     [
-     242.02,
+     228.59,
      "Then add y."
     ],
     [
-     242.86,
+     229.34,
      "3 y plus y is 4 y."
     ],
     [
-     244.22,
+     230.55,
      "The answer is 4 y plus 6."
     ],
     [
-     246.67,
+     232.8,
      "To remember: expand means multiply every term inside the bracket by the term outside."
     ],
     [
-     253.12,
+     238.45,
      "Keep the signs."
     ],
     [
-     254.38,
+     239.54,
      "5, bracket, x minus 2, is 5 x minus 10."
     ],
     [
-     258.19,
+     242.93,
      "A letter outside works the same way."
     ],
     [
-     261.16,
+     245.67,
      "Expand each bracket, then collect like terms, and check with a number."
     ],
     [
-     266.45,
+     250.38,
      "Great work! Now practise lesson 2.4 on Camday."
     ]
    ],
    "times": {
-    "2.4-k1": 17.9,
-    "2.4-k2": 87.37,
-    "2.4-k3": 162.08,
-    "2.4-k4": 238.77
+    "2.4-k1": 29.95,
+    "2.4-k2": 91.21,
+    "2.4-k3": 157.91,
+    "2.4-k4": 225.58
    },
-   "up": true
+   "chapters": [
+    [
+     19.43,
+     "Two ways to count"
+    ],
+    [
+     30.75,
+     "4 lots of (n + 3)"
+    ],
+    [
+     49.38,
+     "Multiplying a sum"
+    ],
+    [
+     65.05,
+     "Expanding a bracket"
+    ],
+    [
+     92.01,
+     "Check: 2(x + 9)"
+    ],
+    [
+     97.38,
+     "Signs inside the bracket"
+    ],
+    [
+     115.04,
+     "How do I expand a bracket?"
+    ],
+    [
+     132.67,
+     "A minus sign inside"
+    ],
+    [
+     158.71,
+     "Check: 8(3 − p)"
+    ],
+    [
+     165.18,
+     "Expand and simplify"
+    ],
+    [
+     183.3,
+     "Spot the mistake"
+    ],
+    [
+     200.54,
+     "Mental maths at the shop"
+    ],
+    [
+     219.11,
+     "Quick check"
+    ],
+    [
+     232.55,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "2.4-k1": 19.43,
+    "2.4-k2": 65.05,
+    "2.4-k3": 132.67,
+    "2.4-k4": 200.54
+   },
+   "up": true,
+   "burned": true
   },
   "3.1": {
    "src": "media/mv/s7/3-1.mp4?v=11469553",

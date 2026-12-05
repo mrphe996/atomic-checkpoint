@@ -1,387 +1,407 @@
 1
-00:00:07,220 --> 00:00:13,640
-A phone plan costs 12 dollars a month, plus 10 cents for every text you send.
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
 
 2
-00:00:13,690 --> 00:00:16,540
-This month you send 50 texts.
+00:00:01,700 --> 00:00:02,510
+Stage 7 Maths.
 
 3
-00:00:16,590 --> 00:00:17,950
-How much is the bill?
+00:00:02,560 --> 00:00:05,150
+Lesson 2.2: Using expressions and formulae.
 
 4
-00:00:18,000 --> 00:00:21,500
-Pause the video and work it out.
+00:00:05,200 --> 00:00:11,280
+In this lesson, you will learn to substitute positive integers into expressions and simple formulae.
 
 5
-00:00:21,550 --> 00:00:25,120
-50 texts at 10 cents each cost 5 dollars.
+00:00:11,330 --> 00:00:20,680
+We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.
 
 6
-00:00:25,170 --> 00:00:26,800
-Add the 12 dollars.
+00:00:20,730 --> 00:00:26,430
+A phone plan costs 12 dollars a month, plus 10 cents for every text you send.
 
 7
-00:00:26,850 --> 00:00:29,380
-The bill is 17 dollars.
+00:00:26,480 --> 00:00:29,140
+This month you send 50 texts.
 
 8
-00:00:29,430 --> 00:00:33,170
-We can write one rule that works for any number of texts.
+00:00:29,190 --> 00:00:30,390
+How much is the bill?
 
 9
-00:00:33,220 --> 00:00:36,580
-Call the number of texts t, and the cost C.
+00:00:30,440 --> 00:00:33,690
+Pause the video and work it out.
 
 10
-00:00:36,630 --> 00:00:38,870
-C equals 12 plus 0.1 times t.
+00:00:33,740 --> 00:00:36,870
+50 texts at 10 cents each cost 5 dollars.
 
 11
-00:00:38,920 --> 00:00:42,340
-A rule like this is called a formula.
+00:00:36,920 --> 00:00:38,350
+Add the 12 dollars.
 
 12
-00:00:42,390 --> 00:00:45,260
-Remember: 3 n means 3 times n.
+00:00:38,400 --> 00:00:40,690
+The bill is 17 dollars.
 
 13
-00:00:45,310 --> 00:00:49,920
-In 2 a plus 5, you multiply a by 2 first, then add 5.
+00:00:40,740 --> 00:00:43,960
+We can write one rule that works for any number of texts.
 
 14
-00:00:49,970 --> 00:00:55,960
-To substitute means to replace a letter with a number, and then work out the value.
+00:00:44,010 --> 00:00:46,990
+Call the number of texts t, and the cost C.
 
 15
-00:00:56,010 --> 00:00:58,470
-Take 3 a plus 2, when a is 4.
+00:00:47,040 --> 00:00:48,960
+C equals 12 plus 0.1 times t.
 
 16
-00:00:58,520 --> 00:01:01,580
-Replace a with 4: 3 times 4, plus 2.
+00:00:49,010 --> 00:00:52,030
+A rule like this is called a formula.
 
 17
-00:01:01,630 --> 00:01:03,080
-That is 14.
+00:00:52,080 --> 00:00:54,730
+Remember: 3 n means 3 times n.
 
 18
-00:01:03,130 --> 00:01:07,410
-a squared, when a is 4, is 4 times 4, which is 16.
+00:00:54,780 --> 00:00:58,890
+In 2 a plus 5, you multiply a by 2 first, then add 5.
 
 19
-00:01:07,460 --> 00:01:10,040
-When a is 10, it is 100.
+00:00:58,940 --> 00:01:04,030
+To substitute means to replace a letter with a number, and then work out the value.
 
 20
-00:01:10,090 --> 00:01:11,810
-5, bracket, a minus 1.
+00:01:04,080 --> 00:01:06,200
+Take 3 a plus 2, when a is 4.
 
 21
-00:01:11,860 --> 00:01:13,490
-Do the bracket first.
+00:01:06,250 --> 00:01:08,890
+Replace a with 4: 3 times 4, plus 2.
 
 22
-00:01:13,540 --> 00:01:17,570
-When a is 4, that is 5 times 3, which is 15.
+00:01:08,940 --> 00:01:10,270
+That is 14.
 
 23
-00:01:17,620 --> 00:01:18,300
-Your turn.
+00:01:10,320 --> 00:01:14,090
+a squared, when a is 4, is 4 times 4, which is 16.
 
 24
-00:01:18,350 --> 00:01:21,360
-Find the value of 2 a plus 7, when a is 9.
+00:01:14,140 --> 00:01:16,470
+When a is 10, it is 100.
 
 25
-00:01:21,410 --> 00:01:24,730
-Pause the video and try it.
+00:01:16,520 --> 00:01:18,020
+5, bracket, a minus 1.
 
 26
-00:01:24,780 --> 00:01:26,450
-Replace a with 9.
+00:01:18,070 --> 00:01:19,490
+Do the bracket first.
 
 27
-00:01:26,500 --> 00:01:28,070
-2 times 9 is 18.
+00:01:19,540 --> 00:01:23,120
+When a is 4, that is 5 times 3, which is 15.
 
 28
-00:01:28,120 --> 00:01:30,240
-18 plus 7 is 25.
-
-29
-00:01:30,290 --> 00:01:33,840
-A formula is a rule that links two or more quantities.
-
-30
-00:01:33,890 --> 00:01:38,990
-It has an equals sign, and one letter on its own, called the subject.
-
-31
-00:01:39,040 --> 00:01:42,220
-You can write a formula in words, or in letters.
-
-32
-00:01:42,270 --> 00:01:45,320
-Letters are shorter and easier to use.
-
-33
-00:01:45,370 --> 00:01:49,350
-For 200 texts, substitute t equals 200.
-
-34
-00:01:49,400 --> 00:01:52,140
-C is 12 plus 0.1 times 200.
-
-35
-00:01:52,190 --> 00:01:56,210
-That is 12 plus 20, so 32 dollars.
-
-36
-00:01:56,260 --> 00:01:57,550
-Here is the method.
-
-37
-00:01:57,600 --> 00:02:03,460
-Step 1: write the expression again, with each letter replaced by its number.
-
-38
-00:02:03,510 --> 00:02:07,070
-Step 2: put in the times signs that were hidden.
-
-39
-00:02:07,120 --> 00:02:09,280
-3 a becomes 3 times a.
-
-40
-00:02:09,330 --> 00:02:16,840
-Step 3: work it out in the right order: brackets, powers, multiply and divide, then add and subtract.
-
-41
-00:02:16,890 --> 00:02:20,320
-Step 4: write the units, if there are any.
-
-42
-00:02:20,370 --> 00:02:25,010
-Find the value of 3 x plus 2 y, when x is 5 and y is 4.
-
-43
-00:02:25,060 --> 00:02:26,720
-Replace each letter.
-
-44
-00:02:26,770 --> 00:02:29,480
-3 times 5, plus 2 times 4.
-
-45
-00:02:29,530 --> 00:02:30,830
-Multiply first.
-
-46
-00:02:30,880 --> 00:02:32,290
-15 plus 8.
-
-47
-00:02:32,340 --> 00:02:34,680
-The answer is 23.
-
-48
-00:02:34,730 --> 00:02:36,410
-Be careful with squares.
-
-49
-00:02:36,460 --> 00:02:39,110
-Find 2 m squared, when m is 3.
-
-50
-00:02:39,160 --> 00:02:40,980
-Only the m is squared.
-
-51
-00:02:41,030 --> 00:02:44,590
-3 squared is 9, and 2 times 9 is 18.
-
-52
-00:02:44,640 --> 00:02:47,370
-Now find, bracket, 2 m, all squared.
-
-53
-00:02:47,420 --> 00:02:50,000
-This time the bracket comes first.
-
-54
-00:02:50,050 --> 00:02:53,330
-2 times 3 is 6, and 6 squared is 36.
-
-55
-00:02:53,380 --> 00:02:54,040
+00:01:23,170 --> 00:01:23,750
 Your turn.
 
+29
+00:01:23,800 --> 00:01:26,400
+Find the value of 2 a plus 7, when a is 9.
+
+30
+00:01:26,450 --> 00:01:29,500
+Pause the video and try it.
+
+31
+00:01:29,550 --> 00:01:31,080
+Replace a with 9.
+
+32
+00:01:31,130 --> 00:01:32,570
+2 times 9 is 18.
+
+33
+00:01:32,620 --> 00:01:34,610
+18 plus 7 is 25.
+
+34
+00:01:34,660 --> 00:01:37,740
+A formula is a rule that links two or more quantities.
+
+35
+00:01:37,790 --> 00:01:42,300
+It has an equals sign, and one letter on its own, called the subject.
+
+36
+00:01:42,350 --> 00:01:45,120
+You can write a formula in words, or in letters.
+
+37
+00:01:45,170 --> 00:01:47,900
+Letters are shorter and easier to use.
+
+38
+00:01:47,950 --> 00:01:51,410
+For 200 texts, substitute t equals 200.
+
+39
+00:01:51,460 --> 00:01:53,830
+C is 12 plus 0.1 times 200.
+
+40
+00:01:53,880 --> 00:01:57,440
+That is 12 plus 20, so 32 dollars.
+
+41
+00:01:57,490 --> 00:01:58,590
+Here is the method.
+
+42
+00:01:58,640 --> 00:02:03,760
+Step 1: write the expression again, with each letter replaced by its number.
+
+43
+00:02:03,810 --> 00:02:06,890
+Step 2: put in the times signs that were hidden.
+
+44
+00:02:06,940 --> 00:02:08,870
+3 a becomes 3 times a.
+
+45
+00:02:08,920 --> 00:02:15,510
+Step 3: work it out in the right order: brackets, powers, multiply and divide, then add and subtract.
+
+46
+00:02:15,560 --> 00:02:18,670
+Step 4: write the units, if there are any.
+
+47
+00:02:18,720 --> 00:02:22,900
+Find the value of 3 x plus 2 y, when x is 5 and y is 4.
+
+48
+00:02:22,950 --> 00:02:24,390
+Replace each letter.
+
+49
+00:02:24,440 --> 00:02:26,870
+3 times 5, plus 2 times 4.
+
+50
+00:02:26,920 --> 00:02:28,170
+Multiply first.
+
+51
+00:02:28,220 --> 00:02:29,590
+15 plus 8.
+
+52
+00:02:29,640 --> 00:02:31,770
+The answer is 23.
+
+53
+00:02:31,820 --> 00:02:33,310
+Be careful with squares.
+
+54
+00:02:33,360 --> 00:02:35,790
+Find 2 m squared, when m is 3.
+
+55
+00:02:35,840 --> 00:02:37,390
+Only the m is squared.
+
 56
-00:02:54,090 --> 00:02:56,980
-Find x y minus 5, when x is 3 and y is 7.
+00:02:37,440 --> 00:02:40,560
+3 squared is 9, and 2 times 9 is 18.
 
 57
-00:02:57,030 --> 00:02:59,950
-Pause and work it out.
+00:02:40,610 --> 00:02:42,990
+Now find, bracket, 2 m, all squared.
 
 58
-00:03:00,000 --> 00:03:01,920
-x y means x times y.
+00:02:43,040 --> 00:02:45,280
+This time the bracket comes first.
 
 59
-00:03:01,970 --> 00:03:03,490
-3 times 7 is 21.
+00:02:45,330 --> 00:02:48,260
+2 times 3 is 6, and 6 squared is 36.
 
 60
-00:03:03,540 --> 00:03:05,720
-21 minus 5 is 16.
+00:02:48,310 --> 00:02:48,890
+Your turn.
 
 61
-00:03:05,770 --> 00:03:11,310
-Tickets cost 9 dollars each, and there is a 3 dollar booking fee for each order.
+00:02:48,940 --> 00:02:51,450
+Find x y minus 5, when x is 3 and y is 7.
 
 62
-00:03:11,360 --> 00:03:15,490
-Write a formula for the total cost, T, of n tickets.
+00:02:51,500 --> 00:02:54,230
+Pause and work it out.
 
 63
-00:03:15,540 --> 00:03:16,970
-n tickets cost 9 n.
+00:02:54,280 --> 00:02:55,920
+x y means x times y.
 
 64
-00:03:17,020 --> 00:03:17,900
-Add the fee.
+00:02:55,970 --> 00:02:57,280
+3 times 7 is 21.
 
 65
-00:03:17,950 --> 00:03:20,000
-T equals 9 n plus 3.
+00:02:57,330 --> 00:02:59,280
+21 minus 5 is 16.
 
 66
-00:03:20,050 --> 00:03:23,410
-For 6 tickets, T is 9 times 6, plus 3.
+00:02:59,330 --> 00:03:04,060
+Tickets cost 9 dollars each, and there is a 3 dollar booking fee for each order.
 
 67
-00:03:23,460 --> 00:03:26,920
-That is 54 plus 3, so 57 dollars.
+00:03:04,110 --> 00:03:07,710
+Write a formula for the total cost, T, of n tickets.
 
 68
-00:03:26,970 --> 00:03:30,840
-Find 10 minus 2 k, when k is negative 4.
+00:03:07,760 --> 00:03:08,990
+n tickets cost 9 n.
 
 69
-00:03:30,890 --> 00:03:33,730
-Put the negative number in brackets.
+00:03:09,040 --> 00:03:09,790
+Add the fee.
 
 70
-00:03:33,780 --> 00:03:36,530
-10 minus 2 times negative 4.
+00:03:09,840 --> 00:03:11,680
+T equals 9 n plus 3.
 
 71
-00:03:36,580 --> 00:03:39,390
-2 times negative 4 is negative 8.
+00:03:11,730 --> 00:03:14,570
+For 6 tickets, T is 9 times 6, plus 3.
 
 72
-00:03:39,440 --> 00:03:42,620
-So we have 10 minus negative 8.
+00:03:14,620 --> 00:03:17,640
+That is 54 plus 3, so 57 dollars.
 
 73
-00:03:42,670 --> 00:03:46,430
-Subtracting negative 8 is the same as adding 8.
+00:03:17,690 --> 00:03:21,200
+Find 10 minus 2 k, when k is negative 4.
 
 74
-00:03:46,480 --> 00:03:48,350
-The answer is 18.
+00:03:21,250 --> 00:03:23,740
+Put the negative number in brackets.
 
 75
-00:03:48,400 --> 00:03:51,010
-Maya finds 3 p squared, when p is 4.
+00:03:23,790 --> 00:03:26,270
+10 minus 2 times negative 4.
 
 76
-00:03:51,060 --> 00:03:53,620
-Which line goes wrong first?
+00:03:26,320 --> 00:03:28,760
+2 times negative 4 is negative 8.
 
 77
-00:03:53,670 --> 00:03:54,770
-Line 1 is wrong.
+00:03:28,810 --> 00:03:31,650
+So we have 10 minus negative 8.
 
 78
-00:03:54,820 --> 00:03:58,670
-The square belongs only to the p, not to the 3.
+00:03:31,700 --> 00:03:35,000
+Subtracting negative 8 is the same as adding 8.
 
 79
-00:03:58,720 --> 00:04:00,120
-Square p first.
+00:03:35,050 --> 00:03:36,760
+The answer is 18.
 
 80
-00:04:00,170 --> 00:04:04,330
-4 squared is 16, and 3 times 16 is 48.
+00:03:36,810 --> 00:03:39,090
+Maya finds 3 p squared, when p is 4.
 
 81
-00:04:04,380 --> 00:04:06,050
-Formulas are everywhere.
+00:03:39,140 --> 00:03:41,450
+Which line goes wrong first?
 
 82
-00:04:06,100 --> 00:04:13,850
-Most countries measure temperature in degrees Celsius, but the United States uses degrees Fahrenheit.
+00:03:41,500 --> 00:03:42,450
+Line 1 is wrong.
 
 83
-00:04:13,900 --> 00:04:16,870
-This formula changes one into the other.
+00:03:42,500 --> 00:03:45,920
+The square belongs only to the p, not to the 3.
 
 84
-00:04:16,920 --> 00:04:19,680
-F equals 1.8 times C, plus 32.
+00:03:45,970 --> 00:03:47,170
+Square p first.
 
 85
-00:04:19,730 --> 00:04:25,940
-A hot day of 30 degrees Celsius: 1.8 times 30 is 54, plus 32 is 86.
+00:03:47,220 --> 00:03:50,880
+4 squared is 16, and 3 times 16 is 48.
 
 86
-00:04:25,990 --> 00:04:30,880
-So 30 degrees Celsius is 86 degrees Fahrenheit.
+00:03:50,930 --> 00:03:52,370
+Formulas are everywhere.
 
 87
-00:04:30,930 --> 00:04:32,170
-One last question.
+00:03:52,420 --> 00:03:59,190
+Most countries measure temperature in degrees Celsius, but the United States uses degrees Fahrenheit.
 
 88
-00:04:32,220 --> 00:04:37,240
-Use the formula v equals u plus 10 t, to find v when u is 4 and t is 3.
+00:03:59,240 --> 00:04:01,900
+This formula changes one into the other.
 
 89
-00:04:37,290 --> 00:04:40,570
-Pause the video and answer.
+00:04:01,950 --> 00:04:04,490
+F equals 1.8 times C, plus 32.
 
 90
-00:04:40,620 --> 00:04:41,580
-Substitute.
+00:04:04,540 --> 00:04:09,900
+A hot day of 30 degrees Celsius: 1.8 times 30 is 54, plus 32 is 86.
 
 91
-00:04:41,630 --> 00:04:44,140
-v equals 4, plus 10 times 3.
+00:04:09,950 --> 00:04:14,250
+So 30 degrees Celsius is 86 degrees Fahrenheit.
 
 92
-00:04:44,190 --> 00:04:47,440
-That is 4 plus 30, so v is 34.
+00:04:14,300 --> 00:04:15,370
+One last question.
 
 93
-00:04:47,490 --> 00:04:56,310
-To remember: to substitute, replace each letter by its number, put in the times signs, and follow the order of operations.
+00:04:15,420 --> 00:04:19,810
+Use the formula v equals u plus 10 t, to find v when u is 4 and t is 3.
 
 94
-00:04:56,360 --> 00:04:59,980
-A formula links quantities, and has a subject.
+00:04:19,860 --> 00:04:22,900
+Pause the video and answer.
 
 95
-00:05:00,030 --> 00:05:02,870
-2 m squared squares only the m.
+00:04:22,950 --> 00:04:23,780
+Substitute.
 
 96
-00:05:02,920 --> 00:05:08,440
-To derive a formula, say the rule in words first, then write it in letters.
+00:04:23,830 --> 00:04:26,010
+v equals 4, plus 10 times 3.
 
 97
-00:05:08,490 --> 00:05:13,590
+00:04:26,060 --> 00:04:28,960
+That is 4 plus 30, so v is 34.
+
+98
+00:04:29,010 --> 00:04:36,710
+To remember: to substitute, replace each letter by its number, put in the times signs, and follow the order of operations.
+
+99
+00:04:36,760 --> 00:04:40,000
+A formula links quantities, and has a subject.
+
+100
+00:04:40,050 --> 00:04:42,630
+2 m squared squares only the m.
+
+101
+00:04:42,680 --> 00:04:47,560
+To derive a formula, say the rule in words first, then write it in letters.
+
+102
+00:04:47,610 --> 00:04:53,590
 Great work! Now practise lesson 2.2 on Camday.
