@@ -1,275 +1,299 @@
 1
-00:00:06,050 --> 00:00:08,570
-In the morning, a football feels soft.
+00:00:00,600 --> 00:00:01,780
+Welcome to Camday.
 
 2
-00:00:08,620 --> 00:00:11,940
-After an afternoon in hot sunshine, it feels hard.
+00:00:01,830 --> 00:00:02,870
+Stage 8 Science.
 
 3
-00:00:11,990 --> 00:00:14,510
-Nobody pumped any air into it.
+00:00:02,920 --> 00:00:07,750
+Lesson 9.3: Gas pressure.
 
 4
-00:00:14,560 --> 00:00:16,690
-So what changed inside the ball?
+00:00:07,800 --> 00:00:09,990
+In the morning, a football feels soft.
 
 5
-00:00:16,740 --> 00:00:22,940
-By the end of this lesson, you will explain it with moving particles.
+00:00:10,040 --> 00:00:12,930
+After an afternoon in hot sunshine, it feels hard.
 
 6
-00:00:22,990 --> 00:00:25,870
-Gas particles move fast, in all directions.
+00:00:12,980 --> 00:00:15,240
+Nobody pumped any air into it.
 
 7
-00:00:25,920 --> 00:00:31,120
-Every time one hits the wall of its container, it gives the wall a tiny push.
+00:00:15,290 --> 00:00:17,160
+So what changed inside the ball?
 
 8
-00:00:31,170 --> 00:00:35,760
-Billions of these collisions every second make gas pressure.
+00:00:17,210 --> 00:00:22,840
+By the end of this lesson, you will explain it with moving particles.
 
 9
-00:00:35,810 --> 00:00:38,620
-Now heat the gas, keeping the same volume.
+00:00:22,890 --> 00:00:25,390
+Gas particles move fast, in all directions.
 
 10
-00:00:38,670 --> 00:00:40,390
-The particles move faster.
+00:00:25,440 --> 00:00:29,960
+Every time one hits the wall of its container, it gives the wall a tiny push.
 
 11
-00:00:40,440 --> 00:00:43,260
-They hit the walls more often, and harder.
+00:00:30,010 --> 00:00:34,070
+Billions of these collisions every second make gas pressure.
 
 12
-00:00:43,310 --> 00:00:45,580
-So the pressure increases.
+00:00:34,120 --> 00:00:36,560
+Now heat the gas, keeping the same volume.
 
 13
-00:00:45,630 --> 00:00:46,280
-Your turn.
+00:00:36,610 --> 00:00:38,110
+The particles move faster.
 
 14
-00:00:46,330 --> 00:00:49,200
-Complete the sentences about gas pressure.
+00:00:38,160 --> 00:00:40,600
+They hit the walls more often, and harder.
 
 15
-00:00:49,250 --> 00:00:53,580
-Pause the video and type the missing words.
+00:00:40,650 --> 00:00:42,700
+So the pressure increases.
 
 16
-00:00:53,630 --> 00:00:57,080
-There are three ways to raise the pressure of a gas.
+00:00:42,750 --> 00:00:43,290
+Your turn.
 
 17
-00:00:57,130 --> 00:00:57,620
-Heat it.
+00:00:43,340 --> 00:00:48,220
+Twice as many air particles are pumped into the same ball, at the same temperature.
 
 18
-00:00:57,670 --> 00:01:02,660
-Squash it into a smaller volume, so the particles hit the walls more often.
+00:00:48,270 --> 00:00:51,790
+What happens to the number of hits on the walls each second?
 
 19
-00:01:02,710 --> 00:01:04,410
-Or add more gas particles.
-
-20
-00:01:04,460 --> 00:01:07,240
-Cooling the gas does the opposite.
-
-21
-00:01:07,290 --> 00:01:07,930
-Your turn.
-
-22
-00:01:07,980 --> 00:01:11,510
-Match each change to its effect on the gas pressure.
-
-23
-00:01:11,560 --> 00:01:15,050
-Pause the video and match them.
-
-24
-00:01:15,100 --> 00:01:19,100
-A syringe is full of air, and its end is sealed with a finger.
-
-25
-00:01:19,150 --> 00:01:21,740
-We push the plunger in, halfway.
-
-26
-00:01:21,790 --> 00:01:22,280
-Predict.
-
-27
-00:01:22,330 --> 00:01:25,380
-What will you feel on your finger as you push?
-
-28
-00:01:25,430 --> 00:01:28,600
-Pause the video and choose.
-
-29
-00:01:28,650 --> 00:01:29,010
-Watch.
-
-30
-00:01:29,060 --> 00:01:31,600
-The air squashes into half the volume.
-
-31
-00:01:31,650 --> 00:01:37,590
-The same particles now have less room, so they hit the walls and your finger more often.
-
-32
-00:01:37,640 --> 00:01:42,290
-The pressure increases, and you feel the push on your finger.
-
-33
-00:01:42,340 --> 00:01:46,810
-The air around us is a gas too, and it presses on everything.
-
-34
-00:01:46,860 --> 00:01:53,430
-This is atmospheric pressure: about 100,000 newtons per square metre at sea level.
-
-35
-00:01:53,480 --> 00:01:57,810
-It is greatest at sea level, where there is the most air above us.
-
-36
-00:01:57,860 --> 00:02:01,800
-Up a mountain, the air is thinner, so the pressure is lower.
-
-37
-00:02:01,850 --> 00:02:06,530
-That is why climbers on very high mountains often carry oxygen.
-
-38
-00:02:06,580 --> 00:02:07,230
-Your turn.
-
-39
-00:02:07,280 --> 00:02:08,420
-Read the numbers.
-
-40
-00:02:08,470 --> 00:02:12,340
+00:00:51,840 --> 00:00:55,320
 Pause the video and type the answer.
 
-41
-00:02:12,390 --> 00:02:18,780
-A climber drinks from a plastic bottle at the top of a mountain, then screws the lid on tightly.
+20
+00:00:55,370 --> 00:00:58,380
+There are three ways to raise the pressure of a gas.
 
-42
-00:02:18,830 --> 00:02:21,750
-Later, she walks down to the valley.
+21
+00:00:58,430 --> 00:00:58,850
+Heat it.
 
-43
-00:02:21,800 --> 00:02:22,300
-Predict.
+22
+00:00:58,900 --> 00:01:03,270
+Squash it into a smaller volume, so the particles hit the walls more often.
 
-44
-00:02:22,350 --> 00:02:25,120
-What happens to the bottle in the valley?
+23
+00:01:03,320 --> 00:01:04,800
+Or add more gas particles.
 
-45
-00:02:25,170 --> 00:02:28,380
-Pause the video and choose.
+24
+00:01:04,850 --> 00:01:07,350
+Cooling the gas does the opposite.
 
-46
-00:02:28,430 --> 00:02:30,140
-The bottle is squashed in.
-
-47
-00:02:30,190 --> 00:02:34,560
-Inside, the air is still at the low pressure of the mountain top.
-
-48
-00:02:34,610 --> 00:02:38,020
-Outside, in the valley, the air pressure is higher.
-
-49
-00:02:38,070 --> 00:02:41,830
-The bigger push from outside crushes the bottle.
-
-50
-00:02:41,880 --> 00:02:47,630
-A student says: the football goes hard because the air particles get bigger in the heat.
-
-51
-00:02:47,680 --> 00:02:49,550
-Particles do not change size.
-
-52
-00:02:49,600 --> 00:02:51,220
-They move faster.
-
-53
-00:02:51,270 --> 00:02:51,920
+25
+00:01:07,400 --> 00:01:07,950
 Your turn.
 
-54
-00:02:51,970 --> 00:02:53,690
-Complete the explanation.
+26
+00:01:08,000 --> 00:01:11,080
+Match each change to its effect on the gas pressure.
 
-55
-00:02:53,740 --> 00:02:58,130
-Pause the video and type the missing words.
-
-56
-00:02:58,180 --> 00:02:59,530
-Go back to the start.
-
-57
-00:02:59,580 --> 00:03:04,670
-Explain to yourself why the football felt hard after an afternoon in the sun.
-
-58
-00:03:04,720 --> 00:03:10,020
-Then listen.
-
-59
-00:03:10,070 --> 00:03:12,350
-The sun heated the air in the ball.
-
-60
-00:03:12,400 --> 00:03:17,750
-Its particles moved faster, and hit the inside of the ball more often and harder.
-
-61
-00:03:17,800 --> 00:03:21,370
-The pressure increased, so the ball felt hard.
-
-62
-00:03:21,420 --> 00:03:22,000
-Remember.
-
-63
-00:03:22,050 --> 00:03:25,620
-Gas pressure comes from particles hitting the walls.
-
-64
-00:03:25,670 --> 00:03:28,820
-Heating, squashing or adding gas increases it.
-
-65
-00:03:28,870 --> 00:03:32,510
-Atmospheric pressure is highest at sea level.
-
-66
-00:03:32,560 --> 00:03:33,210
-Your turn.
-
-67
-00:03:33,260 --> 00:03:36,910
-Match each situation to what happens to the pressure.
-
-68
-00:03:36,960 --> 00:03:40,470
+27
+00:01:11,130 --> 00:01:14,340
 Pause the video and match them.
 
+28
+00:01:14,390 --> 00:01:17,890
+A syringe is full of air, and its end is sealed with a finger.
+
+29
+00:01:17,940 --> 00:01:20,280
+We push the plunger in, halfway.
+
+30
+00:01:20,330 --> 00:01:20,750
+Predict.
+
+31
+00:01:20,800 --> 00:01:23,460
+What will you feel on your finger as you push?
+
+32
+00:01:23,510 --> 00:01:26,460
+Pause the video and choose.
+
+33
+00:01:26,510 --> 00:01:26,810
+Watch.
+
+34
+00:01:26,860 --> 00:01:29,060
+The air squashes into half the volume.
+
+35
+00:01:29,110 --> 00:01:34,270
+The same particles now have less room, so they hit the walls and your finger more often.
+
+36
+00:01:34,320 --> 00:01:38,420
+The pressure increases, and you feel the push on your finger.
+
+37
+00:01:38,470 --> 00:01:42,460
+The air around us is a gas too, and it presses on everything.
+
+38
+00:01:42,510 --> 00:01:48,430
+This is atmospheric pressure: about 100,000 newtons per square metre at sea level.
+
+39
+00:01:48,480 --> 00:01:52,280
+It is greatest at sea level, where there is the most air above us.
+
+40
+00:01:52,330 --> 00:01:55,770
+Up a mountain, the air is thinner, so the pressure is lower.
+
+41
+00:01:55,820 --> 00:01:59,990
+That is why climbers on very high mountains often carry oxygen.
+
+42
+00:02:00,040 --> 00:02:00,600
+Your turn.
+
+43
+00:02:00,650 --> 00:02:01,640
+Read the numbers.
+
+44
+00:02:01,690 --> 00:02:05,230
+Pause the video and type the answer.
+
+45
+00:02:05,280 --> 00:02:10,800
+A climber drinks from a plastic bottle at the top of a mountain, then screws the lid on tightly.
+
+46
+00:02:10,850 --> 00:02:13,440
+Later, she walks down to the valley.
+
+47
+00:02:13,490 --> 00:02:13,930
+Predict.
+
+48
+00:02:13,980 --> 00:02:16,460
+What happens to the bottle in the valley?
+
+49
+00:02:16,510 --> 00:02:19,530
+Pause the video and choose.
+
+50
+00:02:19,580 --> 00:02:21,050
+The bottle is squashed in.
+
+51
+00:02:21,100 --> 00:02:24,840
+Inside, the air is still at the low pressure of the mountain top.
+
+52
+00:02:24,890 --> 00:02:27,820
+Outside, in the valley, the air pressure is higher.
+
+53
+00:02:27,870 --> 00:02:31,170
+The bigger push from outside crushes the bottle.
+
+54
+00:02:31,220 --> 00:02:36,410
+A student says: the football goes hard because the air particles get bigger in the heat.
+
+55
+00:02:36,460 --> 00:02:38,130
+Particles do not change size.
+
+56
+00:02:38,180 --> 00:02:39,700
+They move faster.
+
+57
+00:02:39,750 --> 00:02:40,290
+Your turn.
+
+58
+00:02:40,340 --> 00:02:42,890
+The ball was pumped hard on a hot afternoon.
+
+59
+00:02:42,940 --> 00:02:45,850
+That night it feels softer, but no air leaked out.
+
+60
+00:02:45,900 --> 00:02:48,160
+Did the number of air particles change?
+
+61
+00:02:48,210 --> 00:02:51,640
+Pause the video and type yes or no.
+
+62
+00:02:51,690 --> 00:02:52,890
+Go back to the start.
+
+63
+00:02:52,940 --> 00:02:57,490
+Explain to yourself why the football felt hard after an afternoon in the sun.
+
+64
+00:02:57,540 --> 00:03:02,750
+Then listen.
+
+65
+00:03:02,800 --> 00:03:04,810
+The sun heated the air in the ball.
+
+66
+00:03:04,860 --> 00:03:09,570
+Its particles moved faster, and hit the inside of the ball more often and harder.
+
+67
+00:03:09,620 --> 00:03:12,820
+The pressure increased, so the ball felt hard.
+
+68
+00:03:12,870 --> 00:03:13,370
+Remember.
+
 69
-00:03:40,520 --> 00:03:45,630
+00:03:13,420 --> 00:03:16,570
+Gas pressure comes from particles hitting the walls.
+
+70
+00:03:16,620 --> 00:03:19,400
+Heating, squashing or adding gas increases it.
+
+71
+00:03:19,450 --> 00:03:22,720
+Atmospheric pressure is highest at sea level.
+
+72
+00:03:22,770 --> 00:03:23,320
+Your turn.
+
+73
+00:03:23,370 --> 00:03:26,540
+Match each situation to what happens to the pressure.
+
+74
+00:03:26,590 --> 00:03:29,820
+Pause the video and match them.
+
+75
+00:03:29,870 --> 00:03:35,790
 Great work! Now practise lesson 9.3 on Camday.

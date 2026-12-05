@@ -353316,1665 +353316,1778 @@
    "burned": true
   },
   "9.1": {
-   "src": "media/mv/sc8/9-1.mp4?v=8072315",
+   "src": "media/mv/sc8/9-1.mp4?v=10392422",
    "poster": "media/mv/sc8/9-1_poster.jpg",
    "srt": "media/mv/sc8/9-1.srt",
-   "dur": 265.64,
+   "dur": 244.28,
    "captions": [
     [
-     5.88,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.86,
+     "Stage 8 Science."
+    ],
+    [
+     2.99,
+     "Lesson 9.1: Pressure."
+    ],
+    [
+     7.8,
      "A woman in narrow high heels walks across a lawn, and her heels sink into the soft ground."
     ],
     [
-     11.97,
+     13.07,
      "A heavier man in flat trainers walks across and leaves hardly a mark."
     ],
     [
-     17.19,
+     17.66,
      "How can the lighter person sink further?"
     ],
     [
-     19.91,
+     20.01,
      "By the end of this lesson you will explain it, and work it out with numbers."
     ],
     [
-     26.62,
+     26.04,
      "Pressure is how much force acts on each unit of area."
     ],
     [
-     30.18,
+     29.15,
      "To find it, divide the force by the area."
     ],
     [
-     33.49,
+     32.11,
      "Force is in newtons, and area is in square metres."
     ],
     [
-     36.88,
+     35.04,
      "So pressure is in newtons per square metre, also called pascals."
     ],
     [
-     41.77,
+     39.35,
      "You can rearrange it too."
     ],
     [
-     43.54,
+     40.88,
      "Force equals pressure times area."
     ],
     [
-     45.88,
+     42.92,
      "Area equals force divided by pressure."
     ],
     [
-     49.12,
+     45.8,
      "Your turn."
     ],
     [
-     49.81,
-     "Complete the equation for pressure."
+     46.45,
+     "The same 600 newton crate is turned from its 2 square metre base onto its 0.5 square metre end."
     ],
     [
-     52.23,
-     "Pause the video and type the missing words."
+     52.54,
+     "How many times greater is the pressure now?"
     ],
     [
-     56.59,
+     55.3,
+     "Pause the video and type the answer."
+    ],
+    [
+     59.0,
      "A crate weighing 3600 newtons rests on an area of 0.9 square metres."
     ],
     [
-     62.07,
+     63.76,
      "What pressure does it exert?"
     ],
     [
-     64.88,
+     66.27,
      "Step 1: write the equation."
     ],
     [
-     67.04,
+     68.13,
      "Pressure equals force divided by area."
     ],
     [
-     70.08,
+     70.75,
      "Step 2: put in the numbers, force in newtons and area in square metres: 3600 divided by 0.9."
     ],
     [
-     77.44,
+     77.09,
      "Step 3: calculate."
     ],
     [
-     78.88,
+     78.33,
      "The pressure is 4000 newtons per square metre."
     ],
     [
-     83.11,
+     82.05,
      "Your turn."
     ],
     [
-     83.82,
+     82.67,
      "Calculate the pressure."
     ],
     [
-     85.45,
+     84.1,
      "Pause the video and type the answer."
     ],
     [
-     89.41,
+     87.74,
      "Two blocks have the same weight, 600 newtons."
     ],
     [
-     92.61,
+     90.55,
      "One stands on a small area, the other on a large area."
     ],
     [
-     96.47,
+     93.92,
      "Both stand on soft sand."
     ],
     [
-     98.73,
+     95.97,
      "Predict."
     ],
     [
-     99.29,
+     96.46,
      "Which block sinks further into the sand?"
     ],
     [
-     102.12,
+     98.93,
      "Pause the video and choose."
     ],
     [
-     105.42,
+     101.99,
      "Watch."
     ],
     [
-     105.83,
+     102.35,
      "The block on the small area sinks much deeper."
     ],
     [
-     108.95,
+     105.06,
      "The same force is squeezed onto a smaller area, so the pressure is greater."
     ],
     [
-     114.04,
+     109.47,
      "The smaller the area, the greater the pressure."
     ],
     [
-     117.78,
+     112.79,
      "We use this everywhere."
     ],
     [
-     119.3,
+     114.11,
      "A drawing pin has a tiny point, so a gentle push makes a huge pressure, and it goes into the board."
     ],
     [
-     125.86,
+     119.82,
      "Its wide head spreads the force over your thumb, so it does not hurt."
     ],
     [
-     130.98,
+     124.34,
      "A knife cuts because its edge is thin."
     ],
     [
-     133.52,
+     126.55,
      "Snowshoes and camel's feet are wide, so they do not sink into snow or sand."
     ],
     [
-     139.08,
+     131.45,
      "Your turn."
     ],
     [
-     139.77,
+     132.05,
      "Match each object to the reason it works."
     ],
     [
-     142.6,
+     134.53,
      "Pause the video and match them."
     ],
     [
-     146.14,
+     137.8,
      "An elephant weighs 40,000 newtons and stands on four feet with a total area of 0.4 square metres."
     ],
     [
-     154.19,
+     144.68,
      "A woman weighs 600 newtons and stands on two stiletto heels with a total area of 0.0002 square metres."
     ],
     [
-     163.2,
+     152.46,
      "Predict."
     ],
     [
-     163.76,
+     152.95,
      "Who puts the greater pressure on the floor?"
     ],
     [
-     166.77,
+     155.56,
      "Pause the video and choose."
     ],
     [
-     170.06,
+     158.6,
      "Let's calculate."
     ],
     [
-     171.58,
+     159.9,
      "Elephant: 40,000 divided by 0.4 is 100,000 newtons per square metre."
     ],
     [
-     178.02,
+     165.41,
      "Woman: 600 divided by 0.0002 is 3,000,000 newtons per square metre."
     ],
     [
-     184.37,
+     170.83,
      "The heels make thirty times more pressure than the elephant!"
     ],
     [
-     190.61,
+     176.25,
      "Sam is asked: a 900 newton box rests on 3 square metres."
     ],
     [
-     195.57,
+     180.54,
      "What is the pressure?"
     ],
     [
-     197.43,
+     182.15,
      "Sam multiplies: 900 times 3 is 2700."
     ],
     [
-     201.16,
+     185.46,
      "Check with sense."
     ],
     [
-     202.46,
+     186.57,
      "A bigger area should give a smaller pressure, not a bigger one."
     ],
     [
-     207.25,
+     190.7,
      "Pressure is force divided by area: 900 divided by 3 is 300 newtons per square metre."
     ],
     [
-     214.2,
+     196.76,
      "Your turn."
     ],
     [
-     214.91,
+     197.39,
      "Rearrange the equation."
     ],
     [
-     216.55,
+     198.82,
      "Pause the video and type the answer."
     ],
     [
-     220.51,
+     202.46,
      "Go back to the start."
     ],
     [
-     221.97,
+     203.73,
      "Explain to yourself why the lighter woman sinks further."
     ],
     [
-     225.87,
+     207.14,
      "Then listen."
     ],
     [
-     231.26,
+     212.42,
      "Her weight presses on the tiny area of her heels, so the pressure is very large."
     ],
     [
-     236.62,
+     217.08,
      "The man's weight is spread over the large area of his trainers, so the pressure is small."
     ],
     [
-     243.12,
+     222.82,
      "Remember."
     ],
     [
-     243.74,
+     223.36,
      "Pressure equals force divided by area, in newtons per square metre."
     ],
     [
-     248.35,
+     227.37,
      "For the same force, a smaller area gives a greater pressure."
     ],
     [
-     253.02,
+     231.52,
      "Your turn."
     ],
     [
-     253.7,
+     232.12,
      "Match each change to its effect on the pressure."
     ],
     [
-     256.97,
+     235.02,
      "Pause the video and match them."
     ],
     [
-     260.48,
+     238.29,
      "Great work! Now practise lesson 9.1 on Camday."
     ]
    ],
    "times": {
-    "s8u09v1k1": 55.54,
-    "s8u09v1k2": 88.36,
-    "s8u09v1k3": 104.37,
-    "s8u09v1k4": 145.09,
-    "s8u09v1k5": 169.01,
-    "s8u09v1k6": 219.46,
-    "s8u09v1k7": 259.43
+    "s8u09v1k1": 57.95,
+    "s8u09v1k2": 86.69,
+    "s8u09v1k3": 100.94,
+    "s8u09v1k4": 136.75,
+    "s8u09v1k5": 157.55,
+    "s8u09v1k6": 201.41,
+    "s8u09v1k7": 237.24
    },
    "chapters": [
     [
-     5.63,
+     7.55,
      "Heels in the grass"
     ],
     [
-     26.37,
+     25.79,
      "What is pressure?"
     ],
     [
-     56.34,
+     58.75,
      "Worked example: a crate"
     ],
     [
-     89.16,
+     87.49,
      "Predict: same force, smaller area"
     ],
     [
-     117.53,
+     112.54,
      "Using big and small areas"
     ],
     [
-     145.89,
+     137.55,
      "New situation: the elephant and the shoe"
     ],
     [
-     190.36,
+     176.0,
      "Common mistake: forgetting to divide"
     ],
     [
-     220.26,
+     202.21,
      "Back to the lawn"
     ]
    ],
    "rev": {
-    "s8u09v1k1": 26.37,
-    "s8u09v1k2": 56.34,
-    "s8u09v1k3": 89.16,
-    "s8u09v1k4": 117.53,
-    "s8u09v1k5": 145.89,
-    "s8u09v1k6": 190.36,
-    "s8u09v1k7": 220.26
+    "s8u09v1k1": 25.79,
+    "s8u09v1k2": 58.75,
+    "s8u09v1k3": 87.49,
+    "s8u09v1k4": 112.54,
+    "s8u09v1k5": 137.55,
+    "s8u09v1k6": 176.0,
+    "s8u09v1k7": 202.21
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "9.2": {
-   "src": "media/mv/sc8/9-2.mp4?v=10577374",
+   "src": "media/mv/sc8/9-2.mp4?v=12402053",
    "poster": "media/mv/sc8/9-2_poster.jpg",
    "srt": "media/mv/sc8/9-2.srt",
-   "dur": 225.68,
+   "dur": 206.64,
    "captions": [
     [
-     6.58,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.84,
+     "Stage 8 Science."
+    ],
+    [
+     2.94,
+     "Lesson 9.2: Pressure in liquids."
+    ],
+    [
+     7.8,
      "Swim to the bottom of a deep pool and your ears start to hurt."
     ],
     [
-     10.72,
+     11.37,
      "The deeper you go, the worse it gets."
     ],
     [
-     13.19,
+     13.51,
      "What is pushing on them?"
     ],
     [
-     15.35,
+     15.44,
      "By the end of this lesson, you will explain it with particles, and read a graph of real data from a diver."
     ],
     [
-     23.85,
+     23.1,
      "Liquid particles are always moving, bumping into each other and into every surface they touch."
     ],
     [
-     30.3,
+     28.64,
      "Each bump is a tiny push."
     ],
     [
-     32.01,
+     30.11,
      "Together, they make pressure, and it acts in all directions."
     ],
     [
-     36.67,
+     34.19,
      "The deeper you go, the more liquid there is above you, pressing down."
     ],
     [
-     41.4,
+     38.27,
      "So the pressure increases with depth."
     ],
     [
-     44.49,
+     41.01,
      "Your turn."
     ],
     [
-     45.18,
-     "Complete the sentences about pressure in a liquid."
+     41.61,
+     "Tank A is tall and narrow, with water 2 metres deep."
     ],
     [
-     48.66,
-     "Pause the video and type the missing words."
+     44.73,
+     "Tank B is wide, with water 1 metre deep."
     ],
     [
-     53.05,
+     47.13,
+     "Which has the greater pressure at the bottom?"
+    ],
+    [
+     49.83,
+     "Pause the video and type A or B."
+    ],
+    [
+     53.15,
      "Here is a tall bottle of water with three small holes, one above the other."
     ],
     [
-     58.07,
+     57.53,
      "We take the tape off all three at the same time."
     ],
     [
-     61.84,
+     60.88,
      "Predict."
     ],
     [
-     62.39,
+     61.37,
      "Which hole will the water spurt furthest from?"
     ],
     [
-     65.59,
+     64.2,
      "Pause the video and choose."
     ],
     [
-     68.87,
+     67.26,
      "Watch."
     ],
     [
-     69.28,
+     67.61,
      "The water from the lowest hole spurts furthest."
     ],
     [
-     72.49,
+     70.35,
      "There is the most water above that hole, so the pressure there is greatest, and it pushes the water out hardest."
     ],
     [
-     80.69,
+     77.43,
      "A diver's gauge measured the extra pressure from the water above her, at different depths."
     ],
     [
-     86.85,
+     82.82,
      "Here are her results."
     ],
     [
-     88.84,
+     84.62,
      "Here is how I read it."
     ],
     [
-     90.43,
+     86.0,
      "The points make a straight line through zero."
     ],
     [
-     93.67,
+     88.81,
      "So pressure is proportional to depth: double the depth, double the pressure."
     ],
     [
-     99.15,
+     93.57,
      "At 20 metres, I go up to the line and across: 200 kilonewtons per square metre."
     ],
     [
-     105.39,
+     99.06,
      "Your turn."
     ],
     [
-     106.08,
+     99.66,
      "Read the graph."
     ],
     [
-     107.11,
+     100.56,
      "Pause the video and type the answer."
     ],
     [
-     110.98,
+     104.12,
      "Engineers design for this."
     ],
     [
-     112.75,
+     105.66,
      "A dam is built much thicker at the bottom than at the top, because the water pressure is greatest at the bottom."
     ],
     [
-     120.4,
+     112.29,
      "Submarines have strong, thick hulls."
     ],
     [
-     122.86,
+     114.42,
      "Deep-sea divers must come up slowly."
     ],
     [
-     125.87,
+     117.1,
      "Your turn."
     ],
     [
-     126.55,
+     117.69,
      "Match each design to the reason for it."
     ],
     [
-     129.21,
+     120.01,
      "Pause the video and match them."
     ],
     [
-     132.72,
+     123.26,
      "A fish tank is 0.5 metres deep."
     ],
     [
-     134.88,
+     125.12,
      "A small crack appears in the glass."
     ],
     [
-     137.32,
+     127.22,
      "It could be near the top, the middle or the bottom."
     ],
     [
-     141.42,
+     130.83,
      "Predict."
     ],
     [
-     141.98,
+     131.32,
      "Where would a crack be most dangerous?"
     ],
     [
-     144.68,
+     133.64,
      "Pause the video and choose."
     ],
     [
-     147.99,
+     136.68,
      "At the bottom."
     ],
     [
-     148.93,
+     137.51,
      "There is the most water above it, so the pressure pushing out through the crack is greatest."
     ],
     [
-     155.1,
+     142.93,
      "Water would gush out fastest there."
     ],
     [
-     158.0,
+     145.54,
      "Many students think water pressure only pushes downwards."
     ],
     [
-     161.9,
+     148.66,
      "But a diver's ears hurt from the side, and a ball held under water is pushed up."
     ],
     [
-     167.91,
+     153.59,
      "Particles move in all directions, so they hit surfaces from every side."
     ],
     [
-     172.84,
+     157.87,
      "Liquid pressure acts in all directions: down, sideways and up."
     ],
     [
-     177.69,
+     162.15,
      "Your turn."
     ],
     [
-     178.38,
+     162.75,
      "Use the graph rule."
     ],
     [
-     179.7,
+     163.88,
      "Pause the video and type the answer."
     ],
     [
-     183.59,
+     167.42,
      "Go back to the start."
     ],
     [
-     185.01,
+     168.67,
      "Explain to yourself why your ears hurt more in deeper water."
     ],
     [
-     189.07,
+     172.26,
      "Then listen."
     ],
     [
-     194.43,
+     177.52,
      "Deeper down, there is more water above you, so more particles push on your ears."
     ],
     [
-     199.87,
+     182.27,
      "The pressure increases with depth, and acts in all directions."
     ],
     [
-     204.63,
+     186.51,
      "Remember."
     ],
     [
-     205.26,
+     187.05,
      "Pressure in a liquid comes from moving particles."
     ],
     [
-     208.65,
+     190.03,
      "It acts in all directions, and it is proportional to depth."
     ],
     [
-     213.29,
+     194.16,
      "Your turn."
     ],
     [
-     213.99,
+     194.78,
      "Match each observation to its explanation."
     ],
     [
-     216.96,
+     197.37,
      "Pause the video and match them."
     ],
     [
-     220.54,
+     200.68,
      "Great work! Now practise lesson 9.2 on Camday."
     ]
    ],
    "times": {
-    "s8u09v2k1": 52.0,
-    "s8u09v2k2": 67.82,
-    "s8u09v2k3": 109.93,
-    "s8u09v2k4": 131.67,
-    "s8u09v2k5": 146.94,
-    "s8u09v2k6": 182.54,
-    "s8u09v2k7": 219.49
+    "s8u09v2k1": 52.1,
+    "s8u09v2k2": 66.21,
+    "s8u09v2k3": 103.07,
+    "s8u09v2k4": 122.21,
+    "s8u09v2k5": 135.63,
+    "s8u09v2k6": 166.37,
+    "s8u09v2k7": 199.63
    },
    "chapters": [
     [
-     6.33,
+     7.55,
      "Why do your ears hurt?"
     ],
     [
-     23.61,
+     22.85,
      "Pressure in a liquid"
     ],
     [
-     52.8,
+     52.9,
      "Predict, watch, explain: three holes"
     ],
     [
-     80.44,
+     77.18,
      "Real data: a diver's gauge"
     ],
     [
-     110.72,
+     103.87,
      "Living and working under pressure"
     ],
     [
-     132.47,
+     123.01,
      "New situation: a fish tank"
     ],
     [
-     157.75,
+     145.29,
      "Common mistake: pressure only pushes down?"
     ],
     [
-     183.34,
+     167.17,
      "Back to the deep pool"
     ]
    ],
    "rev": {
-    "s8u09v2k1": 23.61,
-    "s8u09v2k2": 52.8,
-    "s8u09v2k3": 80.44,
-    "s8u09v2k4": 110.72,
-    "s8u09v2k5": 132.47,
-    "s8u09v2k6": 157.75,
-    "s8u09v2k7": 183.34
+    "s8u09v2k1": 22.85,
+    "s8u09v2k2": 52.9,
+    "s8u09v2k3": 77.18,
+    "s8u09v2k4": 103.87,
+    "s8u09v2k5": 123.01,
+    "s8u09v2k6": 145.29,
+    "s8u09v2k7": 167.17
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "9.3": {
-   "src": "media/mv/sc8/9-3.mp4?v=8679608",
+   "src": "media/mv/sc8/9-3.mp4?v=11260023",
    "poster": "media/mv/sc8/9-3_poster.jpg",
    "srt": "media/mv/sc8/9-3.srt",
-   "dur": 225.68,
+   "dur": 215.84,
    "captions": [
     [
-     6.05,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.83,
+     "Stage 8 Science."
+    ],
+    [
+     2.92,
+     "Lesson 9.3: Gas pressure."
+    ],
+    [
+     7.8,
      "In the morning, a football feels soft."
     ],
     [
-     8.62,
+     10.04,
      "After an afternoon in hot sunshine, it feels hard."
     ],
     [
-     11.99,
+     12.98,
      "Nobody pumped any air into it."
     ],
     [
-     14.56,
+     15.29,
      "So what changed inside the ball?"
     ],
     [
-     16.74,
+     17.21,
      "By the end of this lesson, you will explain it with moving particles."
     ],
     [
-     22.99,
+     22.89,
      "Gas particles move fast, in all directions."
     ],
     [
-     25.92,
+     25.44,
      "Every time one hits the wall of its container, it gives the wall a tiny push."
     ],
     [
-     31.17,
+     30.01,
      "Billions of these collisions every second make gas pressure."
     ],
     [
-     35.81,
+     34.12,
      "Now heat the gas, keeping the same volume."
     ],
     [
-     38.67,
+     36.61,
      "The particles move faster."
     ],
     [
-     40.44,
+     38.16,
      "They hit the walls more often, and harder."
     ],
     [
-     43.31,
+     40.65,
      "So the pressure increases."
     ],
     [
-     45.63,
+     42.75,
      "Your turn."
     ],
     [
-     46.33,
-     "Complete the sentences about gas pressure."
+     43.34,
+     "Twice as many air particles are pumped into the same ball, at the same temperature."
     ],
     [
-     49.25,
-     "Pause the video and type the missing words."
+     48.27,
+     "What happens to the number of hits on the walls each second?"
     ],
     [
-     53.63,
-     "There are three ways to raise the pressure of a gas."
-    ],
-    [
-     57.13,
-     "Heat it."
-    ],
-    [
-     57.67,
-     "Squash it into a smaller volume, so the particles hit the walls more often."
-    ],
-    [
-     62.71,
-     "Or add more gas particles."
-    ],
-    [
-     64.46,
-     "Cooling the gas does the opposite."
-    ],
-    [
-     67.29,
-     "Your turn."
-    ],
-    [
-     67.98,
-     "Match each change to its effect on the gas pressure."
-    ],
-    [
-     71.56,
-     "Pause the video and match them."
-    ],
-    [
-     75.1,
-     "A syringe is full of air, and its end is sealed with a finger."
-    ],
-    [
-     79.15,
-     "We push the plunger in, halfway."
-    ],
-    [
-     81.79,
-     "Predict."
-    ],
-    [
-     82.33,
-     "What will you feel on your finger as you push?"
-    ],
-    [
-     85.43,
-     "Pause the video and choose."
-    ],
-    [
-     88.65,
-     "Watch."
-    ],
-    [
-     89.06,
-     "The air squashes into half the volume."
-    ],
-    [
-     91.65,
-     "The same particles now have less room, so they hit the walls and your finger more often."
-    ],
-    [
-     97.64,
-     "The pressure increases, and you feel the push on your finger."
-    ],
-    [
-     102.34,
-     "The air around us is a gas too, and it presses on everything."
-    ],
-    [
-     106.86,
-     "This is atmospheric pressure: about 100,000 newtons per square metre at sea level."
-    ],
-    [
-     113.48,
-     "It is greatest at sea level, where there is the most air above us."
-    ],
-    [
-     117.86,
-     "Up a mountain, the air is thinner, so the pressure is lower."
-    ],
-    [
-     121.85,
-     "That is why climbers on very high mountains often carry oxygen."
-    ],
-    [
-     126.58,
-     "Your turn."
-    ],
-    [
-     127.28,
-     "Read the numbers."
-    ],
-    [
-     128.47,
+     51.84,
      "Pause the video and type the answer."
     ],
     [
-     132.39,
-     "A climber drinks from a plastic bottle at the top of a mountain, then screws the lid on tightly."
+     55.37,
+     "There are three ways to raise the pressure of a gas."
     ],
     [
-     138.83,
-     "Later, she walks down to the valley."
+     58.43,
+     "Heat it."
     ],
     [
-     141.8,
-     "Predict."
+     58.9,
+     "Squash it into a smaller volume, so the particles hit the walls more often."
     ],
     [
-     142.35,
-     "What happens to the bottle in the valley?"
+     63.32,
+     "Or add more gas particles."
     ],
     [
-     145.17,
-     "Pause the video and choose."
+     64.85,
+     "Cooling the gas does the opposite."
     ],
     [
-     148.43,
-     "The bottle is squashed in."
-    ],
-    [
-     150.19,
-     "Inside, the air is still at the low pressure of the mountain top."
-    ],
-    [
-     154.61,
-     "Outside, in the valley, the air pressure is higher."
-    ],
-    [
-     158.07,
-     "The bigger push from outside crushes the bottle."
-    ],
-    [
-     161.88,
-     "A student says: the football goes hard because the air particles get bigger in the heat."
-    ],
-    [
-     167.68,
-     "Particles do not change size."
-    ],
-    [
-     169.6,
-     "They move faster."
-    ],
-    [
-     171.27,
+     67.4,
      "Your turn."
     ],
     [
-     171.97,
-     "Complete the explanation."
+     68.0,
+     "Match each change to its effect on the gas pressure."
     ],
     [
-     173.74,
-     "Pause the video and type the missing words."
-    ],
-    [
-     178.18,
-     "Go back to the start."
-    ],
-    [
-     179.58,
-     "Explain to yourself why the football felt hard after an afternoon in the sun."
-    ],
-    [
-     184.72,
-     "Then listen."
-    ],
-    [
-     190.07,
-     "The sun heated the air in the ball."
-    ],
-    [
-     192.4,
-     "Its particles moved faster, and hit the inside of the ball more often and harder."
-    ],
-    [
-     197.8,
-     "The pressure increased, so the ball felt hard."
-    ],
-    [
-     201.42,
-     "Remember."
-    ],
-    [
-     202.05,
-     "Gas pressure comes from particles hitting the walls."
-    ],
-    [
-     205.67,
-     "Heating, squashing or adding gas increases it."
-    ],
-    [
-     208.87,
-     "Atmospheric pressure is highest at sea level."
-    ],
-    [
-     212.56,
-     "Your turn."
-    ],
-    [
-     213.26,
-     "Match each situation to what happens to the pressure."
-    ],
-    [
-     216.96,
+     71.13,
      "Pause the video and match them."
     ],
     [
-     220.52,
+     74.39,
+     "A syringe is full of air, and its end is sealed with a finger."
+    ],
+    [
+     77.94,
+     "We push the plunger in, halfway."
+    ],
+    [
+     80.33,
+     "Predict."
+    ],
+    [
+     80.8,
+     "What will you feel on your finger as you push?"
+    ],
+    [
+     83.51,
+     "Pause the video and choose."
+    ],
+    [
+     86.51,
+     "Watch."
+    ],
+    [
+     86.86,
+     "The air squashes into half the volume."
+    ],
+    [
+     89.11,
+     "The same particles now have less room, so they hit the walls and your finger more often."
+    ],
+    [
+     94.32,
+     "The pressure increases, and you feel the push on your finger."
+    ],
+    [
+     98.47,
+     "The air around us is a gas too, and it presses on everything."
+    ],
+    [
+     102.51,
+     "This is atmospheric pressure: about 100,000 newtons per square metre at sea level."
+    ],
+    [
+     108.48,
+     "It is greatest at sea level, where there is the most air above us."
+    ],
+    [
+     112.33,
+     "Up a mountain, the air is thinner, so the pressure is lower."
+    ],
+    [
+     115.82,
+     "That is why climbers on very high mountains often carry oxygen."
+    ],
+    [
+     120.04,
+     "Your turn."
+    ],
+    [
+     120.65,
+     "Read the numbers."
+    ],
+    [
+     121.69,
+     "Pause the video and type the answer."
+    ],
+    [
+     125.28,
+     "A climber drinks from a plastic bottle at the top of a mountain, then screws the lid on tightly."
+    ],
+    [
+     130.85,
+     "Later, she walks down to the valley."
+    ],
+    [
+     133.49,
+     "Predict."
+    ],
+    [
+     133.98,
+     "What happens to the bottle in the valley?"
+    ],
+    [
+     136.51,
+     "Pause the video and choose."
+    ],
+    [
+     139.58,
+     "The bottle is squashed in."
+    ],
+    [
+     141.1,
+     "Inside, the air is still at the low pressure of the mountain top."
+    ],
+    [
+     144.89,
+     "Outside, in the valley, the air pressure is higher."
+    ],
+    [
+     147.87,
+     "The bigger push from outside crushes the bottle."
+    ],
+    [
+     151.22,
+     "A student says: the football goes hard because the air particles get bigger in the heat."
+    ],
+    [
+     156.46,
+     "Particles do not change size."
+    ],
+    [
+     158.18,
+     "They move faster."
+    ],
+    [
+     159.75,
+     "Your turn."
+    ],
+    [
+     160.34,
+     "The ball was pumped hard on a hot afternoon."
+    ],
+    [
+     162.94,
+     "That night it feels softer, but no air leaked out."
+    ],
+    [
+     165.9,
+     "Did the number of air particles change?"
+    ],
+    [
+     168.21,
+     "Pause the video and type yes or no."
+    ],
+    [
+     171.69,
+     "Go back to the start."
+    ],
+    [
+     172.94,
+     "Explain to yourself why the football felt hard after an afternoon in the sun."
+    ],
+    [
+     177.54,
+     "Then listen."
+    ],
+    [
+     182.8,
+     "The sun heated the air in the ball."
+    ],
+    [
+     184.86,
+     "Its particles moved faster, and hit the inside of the ball more often and harder."
+    ],
+    [
+     189.62,
+     "The pressure increased, so the ball felt hard."
+    ],
+    [
+     192.87,
+     "Remember."
+    ],
+    [
+     193.42,
+     "Gas pressure comes from particles hitting the walls."
+    ],
+    [
+     196.62,
+     "Heating, squashing or adding gas increases it."
+    ],
+    [
+     199.45,
+     "Atmospheric pressure is highest at sea level."
+    ],
+    [
+     202.77,
+     "Your turn."
+    ],
+    [
+     203.37,
+     "Match each situation to what happens to the pressure."
+    ],
+    [
+     206.59,
+     "Pause the video and match them."
+    ],
+    [
+     209.87,
      "Great work! Now practise lesson 9.3 on Camday."
     ]
    ],
    "times": {
-    "s8u09v3k1": 52.58,
-    "s8u09v3k2": 74.05,
-    "s8u09v3k3": 87.6,
-    "s8u09v3k3b": 131.34,
-    "s8u09v3k4": 147.38,
-    "s8u09v3k5": 177.13,
-    "s8u09v3k6": 219.47
+    "s8u09v3k1": 54.32,
+    "s8u09v3k2": 73.34,
+    "s8u09v3k3": 85.46,
+    "s8u09v3k3b": 124.23,
+    "s8u09v3k4": 138.53,
+    "s8u09v3k5": 170.63,
+    "s8u09v3k6": 208.82
    },
    "chapters": [
     [
-     5.8,
+     7.55,
      "A football in the sun"
     ],
     [
-     22.74,
+     22.64,
      "Where gas pressure comes from"
     ],
     [
-     53.38,
+     55.12,
      "Three ways to change gas pressure"
     ],
     [
-     74.85,
+     74.14,
      "Predict, watch, explain: squashing a syringe"
     ],
     [
-     102.09,
+     98.22,
      "Atmospheric pressure"
     ],
     [
-     132.14,
+     125.03,
      "New situation: a bottle on a mountain"
     ],
     [
-     161.63,
+     150.97,
      "Common mistake: hot particles get bigger?"
     ],
     [
-     177.93,
+     171.44,
      "Back to the football"
     ]
    ],
    "rev": {
-    "s8u09v3k1": 22.74,
-    "s8u09v3k2": 53.38,
-    "s8u09v3k3": 74.85,
-    "s8u09v3k3b": 102.09,
-    "s8u09v3k4": 132.14,
-    "s8u09v3k5": 161.63,
-    "s8u09v3k6": 177.93
+    "s8u09v3k1": 22.64,
+    "s8u09v3k2": 55.12,
+    "s8u09v3k3": 74.14,
+    "s8u09v3k3b": 98.22,
+    "s8u09v3k4": 125.03,
+    "s8u09v3k5": 150.97,
+    "s8u09v3k6": 171.44
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "9.4": {
-   "src": "media/mv/sc8/9-4.mp4?v=9149766",
+   "src": "media/mv/sc8/9-4.mp4?v=11853698",
    "poster": "media/mv/sc8/9-4_poster.jpg",
    "srt": "media/mv/sc8/9-4.srt",
-   "dur": 236.72,
+   "dur": 224.64,
    "captions": [
     [
-     7.38,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.8,
+     "Stage 8 Science."
+    ],
+    [
+     2.87,
+     "Lesson 9.4: The particle model and pressure."
+    ],
+    [
+     7.8,
      "Push the plunger of a sealed syringe full of air, and it moves a long way."
     ],
     [
-     12.23,
+     12.03,
      "Do the same with a syringe full of water, and it hardly moves at all."
     ],
     [
-     17.3,
+     16.52,
      "Why the difference?"
     ],
     [
-     18.56,
+     17.64,
      "By the end of this lesson you will explain it, and some surprising things too: burst pipes, bridge gaps, and even diamonds."
     ],
     [
-     28.27,
+     26.46,
      "The particle model explains it."
     ],
     [
-     30.31,
+     28.26,
      "In a solid, particles are close together in a fixed pattern."
     ],
     [
-     34.27,
+     31.74,
      "In a liquid, they are close, but random."
     ],
     [
-     36.9,
+     34.06,
      "In a gas, they are far apart, with lots of space."
     ],
     [
-     40.68,
+     37.45,
      "So only a gas can be compressed."
     ],
     [
-     42.89,
+     39.35,
      "Its particles have big spaces to move into."
     ],
     [
-     45.86,
+     41.91,
      "In solids and liquids, the particles are already touching."
     ],
     [
-     50.42,
+     45.91,
      "Your turn."
     ],
     [
-     51.13,
-     "Complete the sentence about compression."
+     46.56,
+     "A gas is squashed from 100 cubic centimetres to 25 cubic centimetres."
     ],
     [
-     53.98,
-     "Pause the video and type the missing words."
+     51.04,
+     "Its mass stays the same."
     ],
     [
-     58.44,
-     "Back to the two sealed syringes, air and water."
+     52.6,
+     "By how many times does its density increase?"
     ],
     [
-     61.61,
-     "We push both plungers just as hard."
-    ],
-    [
-     64.53,
-     "Predict."
-    ],
-    [
-     65.08,
-     "Which plunger will move in further?"
-    ],
-    [
-     67.52,
-     "Pause the video and choose."
-    ],
-    [
-     70.79,
-     "Watch."
-    ],
-    [
-     71.21,
-     "The air squashes, so its plunger moves a long way."
-    ],
-    [
-     74.65,
-     "The water barely moves."
-    ],
-    [
-     76.23,
-     "Its particles are already touching, so there is no space to squash into."
-    ],
-    [
-     81.74,
-     "When a substance is heated, its particles gain energy and move faster, so they push further apart."
-    ],
-    [
-     88.51,
-     "The substance expands."
-    ],
-    [
-     90.03,
-     "With enough energy, the particles break free, and it changes state."
-    ],
-    [
-     95.21,
-     "Expansion can make huge forces."
-    ],
-    [
-     97.33,
-     "Bridges have expansion gaps so they do not buckle on hot days."
-    ],
-    [
-     101.59,
-     "And water is unusual: it expands when it freezes."
-    ],
-    [
-     104.95,
-     "That can crack rocks and burst water pipes in winter."
-    ],
-    [
-     109.14,
-     "Your turn."
-    ],
-    [
-     109.84,
-     "Match each observation to its explanation."
-    ],
-    [
-     112.8,
-     "Pause the video and match them."
-    ],
-    [
-     116.38,
-     "Someone puts a full, sealed glass bottle of water in the freezer to cool it quickly, and forgets about it overnight."
-    ],
-    [
-     124.77,
-     "Predict."
-    ],
-    [
-     125.32,
-     "What happens to the bottle?"
-    ],
-    [
-     127.17,
-     "Pause the video and choose."
-    ],
-    [
-     130.42,
-     "The bottle cracks."
-    ],
-    [
-     131.63,
-     "As the water freezes into ice, it expands."
-    ],
-    [
-     134.44,
-     "There is no room, so the ice pushes hard on the glass, and the glass breaks."
-    ],
-    [
-     140.09,
-     "Very high pressure can change substances."
-    ],
-    [
-     142.91,
-     "Deep underground, carbon is squeezed by the huge weight of rock above, and heated."
-    ],
-    [
-     148.57,
-     "Its atoms are forced into a very tight, strong pattern: diamond."
-    ],
-    [
-     153.53,
-     "Diamond and the graphite in a pencil are both pure carbon."
-    ],
-    [
-     157.48,
-     "Only the arrangement of the atoms is different."
-    ],
-    [
-     161.24,
-     "Your turn."
-    ],
-    [
-     161.93,
-     "Read the facts."
-    ],
-    [
-     162.97,
+     55.46,
      "Pause the video and type the answer."
     ],
     [
-     166.87,
-     "Some students think a liquid can be squashed a lot, because it flows."
+     59.2,
+     "Back to the two sealed syringes, air and water."
     ],
     [
-     171.64,
-     "Flowing and squashing are different."
+     61.98,
+     "We push both plungers just as hard."
     ],
     [
-     174.12,
-     "Liquid particles slide past each other, which is why it flows."
+     64.6,
+     "Predict."
     ],
     [
-     178.41,
-     "But they are still touching, so a liquid hardly compresses."
+     65.1,
+     "Which plunger will move in further?"
     ],
     [
-     183.03,
+     67.26,
+     "Pause the video and choose."
+    ],
+    [
+     70.33,
+     "Watch."
+    ],
+    [
+     70.68,
+     "The air squashes, so its plunger moves a long way."
+    ],
+    [
+     73.63,
+     "The water barely moves."
+    ],
+    [
+     74.98,
+     "Its particles are already touching, so there is no space to squash into."
+    ],
+    [
+     79.76,
+     "When a substance is heated, its particles gain energy and move faster, so they push further apart."
+    ],
+    [
+     85.65,
+     "The substance expands."
+    ],
+    [
+     86.97,
+     "With enough energy, the particles break free, and it changes state."
+    ],
+    [
+     91.54,
+     "Expansion can make huge forces."
+    ],
+    [
+     93.38,
+     "Bridges have expansion gaps so they do not buckle on hot days."
+    ],
+    [
+     97.05,
+     "And water is unusual: it expands when it freezes."
+    ],
+    [
+     99.95,
+     "That can crack rocks and burst water pipes in winter."
+    ],
+    [
+     103.64,
      "Your turn."
     ],
     [
-     183.74,
-     "Complete the sentence about liquids."
+     104.25,
+     "Match each observation to its explanation."
     ],
     [
-     186.27,
-     "Pause the video and type the missing words."
-    ],
-    [
-     190.7,
-     "Go back to the start."
-    ],
-    [
-     192.13,
-     "Explain to yourself why the air squashes, but the water does not."
-    ],
-    [
-     196.55,
-     "Then listen."
-    ],
-    [
-     201.92,
-     "Air is a gas: its particles are far apart, so there is space to push them into."
-    ],
-    [
-     207.25,
-     "The water particles are already touching, so the water cannot be squashed."
-    ],
-    [
-     212.79,
-     "Remember."
-    ],
-    [
-     213.43,
-     "Only gases can be compressed."
-    ],
-    [
-     215.5,
-     "Heating makes substances expand."
-    ],
-    [
-     217.78,
-     "Freezing water expands too, and enormous pressure can turn carbon into diamond."
-    ],
-    [
-     223.96,
-     "Your turn."
-    ],
-    [
-     224.65,
-     "Match each state to how it responds to a squeeze."
-    ],
-    [
-     228.0,
+     106.81,
      "Pause the video and match them."
     ],
     [
-     231.52,
+     110.1,
+     "Someone puts a full, sealed glass bottle of water in the freezer to cool it quickly, and forgets about it overnight."
+    ],
+    [
+     117.53,
+     "Predict."
+    ],
+    [
+     118.03,
+     "What happens to the bottle?"
+    ],
+    [
+     119.7,
+     "Pause the video and choose."
+    ],
+    [
+     122.78,
+     "The bottle cracks."
+    ],
+    [
+     123.82,
+     "As the water freezes into ice, it expands."
+    ],
+    [
+     126.24,
+     "There is no room, so the ice pushes hard on the glass, and the glass breaks."
+    ],
+    [
+     131.18,
+     "Very high pressure can change substances."
+    ],
+    [
+     133.65,
+     "Deep underground, carbon is squeezed by the huge weight of rock above, and heated."
+    ],
+    [
+     138.58,
+     "Its atoms are forced into a very tight, strong pattern: diamond."
+    ],
+    [
+     142.98,
+     "Diamond and the graphite in a pencil are both pure carbon."
+    ],
+    [
+     146.24,
+     "Only the arrangement of the atoms is different."
+    ],
+    [
+     149.44,
+     "Your turn."
+    ],
+    [
+     150.04,
+     "A factory turns cheap graphite into diamond."
+    ],
+    [
+     152.69,
+     "What must its machine do to the graphite?"
+    ],
+    [
+     155.16,
+     "Pause the video and type the answer."
+    ],
+    [
+     158.73,
+     "Some students think a liquid can be squashed a lot, because it flows."
+    ],
+    [
+     162.86,
+     "Flowing and squashing are different."
+    ],
+    [
+     165.01,
+     "Liquid particles slide past each other, which is why it flows."
+    ],
+    [
+     168.72,
+     "But they are still touching, so a liquid hardly compresses."
+    ],
+    [
+     172.8,
+     "Your turn."
+    ],
+    [
+     173.4,
+     "Car brakes push a liquid along thin pipes."
+    ],
+    [
+     175.9,
+     "If air gets into the pipes, the brakes feel spongy."
+    ],
+    [
+     178.94,
+     "Why?"
+    ],
+    [
+     179.17,
+     "Pause the video and type the missing word."
+    ],
+    [
+     183.07,
+     "Go back to the start."
+    ],
+    [
+     184.32,
+     "Explain to yourself why the air squashes, but the water does not."
+    ],
+    [
+     188.19,
+     "Then listen."
+    ],
+    [
+     193.46,
+     "Air is a gas: its particles are far apart, so there is space to push them into."
+    ],
+    [
+     198.04,
+     "The water particles are already touching, so the water cannot be squashed."
+    ],
+    [
+     202.89,
+     "Remember."
+    ],
+    [
+     203.44,
+     "Only gases can be compressed."
+    ],
+    [
+     205.23,
+     "Heating makes substances expand."
+    ],
+    [
+     207.2,
+     "Freezing water expands too, and enormous pressure can turn carbon into diamond."
+    ],
+    [
+     212.62,
+     "Your turn."
+    ],
+    [
+     213.24,
+     "Predict what happens in each case."
+    ],
+    [
+     215.34,
+     "Pause the video and match them."
+    ],
+    [
+     218.65,
      "Great work! Now practise lesson 9.4 on Camday."
     ]
    ],
    "times": {
-    "s8u09v4k1": 57.39,
-    "s8u09v4k2": 69.74,
-    "s8u09v4k3": 115.33,
-    "s8u09v4k4": 129.37,
-    "s8u09v4k5": 165.82,
-    "s8u09v4k6": 189.65,
-    "s8u09v4k7": 230.47
+    "s8u09v4k1": 58.15,
+    "s8u09v4k2": 69.28,
+    "s8u09v4k3": 109.05,
+    "s8u09v4k4": 121.73,
+    "s8u09v4k5": 157.68,
+    "s8u09v4k6": 182.02,
+    "s8u09v4k7": 217.6
    },
    "chapters": [
     [
-     7.13,
+     7.55,
      "Squeeze it"
     ],
     [
-     28.02,
+     26.21,
      "The particle model again"
     ],
     [
-     58.19,
+     58.95,
      "Predict, watch, explain: the syringes"
     ],
     [
-     81.49,
+     79.51,
      "Expansion: particles spread out"
     ],
     [
-     116.13,
+     109.85,
      "New situation: a glass bottle in the freezer"
     ],
     [
-     139.84,
+     130.93,
      "Pressure makes diamonds"
     ],
     [
-     166.62,
+     158.48,
      "Common mistake: can you squash a liquid?"
     ],
     [
-     190.45,
+     182.82,
      "Back to the syringes"
     ]
    ],
    "rev": {
-    "s8u09v4k1": 28.02,
-    "s8u09v4k2": 58.19,
-    "s8u09v4k3": 81.49,
-    "s8u09v4k4": 116.13,
-    "s8u09v4k5": 139.84,
-    "s8u09v4k6": 166.62,
-    "s8u09v4k7": 190.45
+    "s8u09v4k1": 26.21,
+    "s8u09v4k2": 58.95,
+    "s8u09v4k3": 79.51,
+    "s8u09v4k4": 109.85,
+    "s8u09v4k5": 130.93,
+    "s8u09v4k6": 158.48,
+    "s8u09v4k7": 182.82
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "9.5": {
-   "src": "media/mv/sc8/9-5.mp4?v=7876303",
+   "src": "media/mv/sc8/9-5.mp4?v=10233706",
    "poster": "media/mv/sc8/9-5_poster.jpg",
    "srt": "media/mv/sc8/9-5.srt",
-   "dur": 249.52,
+   "dur": 226.6,
    "captions": [
     [
-     5.89,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.86,
+     "Stage 8 Science."
+    ],
+    [
+     2.98,
+     "Lesson 9.5: Diffusion."
+    ],
+    [
+     7.8,
      "Someone is cooking onions in the kitchen."
     ],
     [
-     8.69,
+     10.2,
      "A minute later you can smell them in your bedroom, even with the windows closed and no breeze."
     ],
     [
-     15.66,
+     16.26,
      "How did the smell travel?"
     ],
     [
-     17.32,
+     17.73,
      "By the end of this lesson, you will explain it with particles."
     ],
     [
-     22.99,
+     22.93,
      "Here are two beakers of still water, one cold and one hot."
     ],
     [
-     26.83,
+     26.32,
      "We gently add one drop of purple food colouring to the middle of each."
     ],
     [
-     32.02,
+     30.97,
      "Predict."
     ],
     [
-     32.58,
+     31.45,
      "In which beaker will the colour spread out faster?"
     ],
     [
-     36.07,
+     34.47,
      "Pause the video and choose."
     ],
     [
-     39.36,
+     37.5,
      "Watch."
     ],
     [
-     39.77,
+     37.86,
      "In both beakers the colour spreads out on its own, with no stirring."
     ],
     [
-     44.43,
+     41.9,
      "In the hot water it spreads much faster."
     ],
     [
-     47.17,
+     44.28,
      "After a few minutes, the hot water is almost evenly coloured."
     ],
     [
-     51.9,
+     48.45,
      "This spreading is called diffusion."
     ],
     [
-     54.17,
+     50.42,
      "It is the spreading out of the particles of one substance through another, from where there are lots of them, a high concentration, to where there are few, a low concentration."
     ],
     [
-     66.17,
+     60.85,
      "It happens on its own, because particles are always moving and bumping randomly."
     ],
     [
-     71.68,
+     65.58,
      "It happens in liquids and gases, where particles can move about."
     ],
     [
-     76.09,
+     69.37,
      "In hot water the particles move faster, so diffusion is faster."
     ],
     [
-     80.98,
+     73.64,
      "Your turn."
     ],
     [
-     81.68,
-     "Complete the definition of diffusion."
+     74.23,
+     "A drop of ink sits in still water."
     ],
     [
-     84.28,
+     76.23,
+     "Explain which way the ink spreads."
+    ],
+    [
+     78.23,
      "Pause the video and type the missing words."
     ],
     [
-     88.7,
+     82.15,
      "Three things make diffusion faster."
     ],
     [
-     91.13,
+     84.27,
      "A higher temperature, because particles move faster."
     ],
     [
-     94.73,
+     87.42,
      "Lighter particles, because they move faster at the same temperature."
     ],
     [
-     99.45,
+     91.53,
      "And bigger spaces between particles, so diffusion is much faster in a gas than in a liquid."
     ],
     [
-     106.3,
+     97.59,
      "Your turn."
     ],
     [
-     107.0,
+     98.19,
      "Match each change to its effect on diffusion."
     ],
     [
-     110.15,
+     100.91,
      "Pause the video and match them."
     ],
     [
-     113.71,
+     104.18,
      "A long glass tube has cotton wool soaked in ammonia at one end, and cotton wool soaked in hydrogen chloride at the other."
     ],
     [
-     121.86,
+     111.26,
      "Both give off gases."
     ],
     [
-     123.21,
+     112.43,
      "Where the two gases meet, they react and make a white ring."
     ],
     [
-     127.73,
+     116.43,
      "Ammonia particles are lighter than hydrogen chloride particles."
     ],
     [
-     132.76,
+     120.79,
      "Predict."
     ],
     [
-     133.32,
+     121.28,
      "Where will the white ring form?"
     ],
     [
-     135.49,
+     123.2,
      "Pause the video and choose."
     ],
     [
-     138.77,
+     126.27,
      "Watch."
     ],
     [
-     139.19,
+     126.63,
      "The lighter ammonia particles move faster, so they travel further before the gases meet."
     ],
     [
-     145.33,
+     131.96,
      "The ring forms nearer the hydrogen chloride end."
     ],
     [
-     149.23,
+     135.42,
      "Diffusion keeps you alive."
     ],
     [
-     151.01,
+     136.95,
      "In your lungs, there is a high concentration of oxygen in the air sacs, and a low concentration in the blood."
     ],
     [
-     158.48,
+     143.4,
      "So oxygen diffuses into your blood."
     ],
     [
-     160.88,
+     145.47,
      "Carbon dioxide diffuses the other way."
     ],
     [
-     164.04,
+     148.27,
      "A tea bag works the same way: the colour and flavour diffuse out into the hot water."
     ],
     [
-     169.85,
+     153.37,
      "Your turn."
     ],
     [
-     170.54,
+     153.98,
      "Use the idea of concentration."
     ],
     [
-     172.63,
+     155.81,
      "Pause the video and type the answer."
     ],
     [
-     176.54,
+     159.41,
      "A student says a drop of ink spreads through a block of solid ice in the same way."
     ],
     [
-     182.09,
+     164.25,
      "But in a solid, the particles are fixed in place."
     ],
     [
-     185.4,
+     167.14,
      "They only vibrate, so other particles cannot move through."
     ],
     [
-     189.32,
+     170.56,
      "Diffusion happens in liquids and gases."
     ],
     [
-     192.51,
+     173.41,
      "Your turn."
     ],
     [
-     193.2,
-     "Complete the sentence about diffusion."
+     174.0,
+     "Which spreads faster: perfume in warm air, or food colouring in cold water?"
     ],
     [
-     195.81,
-     "Pause the video and type the missing words."
+     178.42,
+     "Pause the video and type the answer."
     ],
     [
-     200.18,
+     181.94,
      "Go back to the start."
     ],
     [
-     201.58,
+     183.18,
      "Explain to yourself how the smell of onions reached the bedroom."
     ],
     [
-     205.86,
+     186.97,
      "Then listen."
     ],
     [
-     211.21,
+     192.23,
      "The onions give off particles into the air."
     ],
     [
-     214.14,
+     194.77,
      "The particles move randomly and spread out, from the kitchen, where there are many, to the bedroom, where there are few."
     ],
     [
-     222.32,
+     201.85,
      "That is diffusion through a gas."
     ],
     [
-     225.05,
+     204.29,
      "Remember."
     ],
     [
-     225.67,
+     204.83,
      "Diffusion is particles spreading from high to low concentration, on their own."
     ],
     [
-     231.05,
+     209.49,
      "It is faster when it is hotter, when particles are lighter, and in gases."
     ],
     [
-     236.63,
+     214.4,
      "Your turn."
     ],
     [
-     237.32,
-     "Match each example to the substance that diffuses."
+     215.01,
+     "Judge each statement about diffusion."
     ],
     [
-     240.78,
+     217.29,
      "Pause the video and match them."
     ],
     [
-     244.32,
+     220.59,
      "Great work! Now practise lesson 9.5 on Camday."
     ]
    ],
    "times": {
-    "s8u09v5k1": 38.31,
-    "s8u09v5k2": 87.65,
-    "s8u09v5k3": 112.66,
-    "s8u09v5k4": 137.72,
-    "s8u09v5k5": 175.49,
-    "s8u09v5k6": 199.13,
-    "s8u09v5k7": 243.27
+    "s8u09v5k1": 36.45,
+    "s8u09v5k2": 81.1,
+    "s8u09v5k3": 103.13,
+    "s8u09v5k4": 125.22,
+    "s8u09v5k5": 158.36,
+    "s8u09v5k6": 180.89,
+    "s8u09v5k7": 219.54
    },
    "chapters": [
     [
-     5.64,
+     7.55,
      "A smell from the kitchen"
     ],
     [
-     22.74,
+     22.68,
      "Predict, watch, explain: a drop of colour"
     ],
     [
-     51.65,
+     48.2,
      "What is diffusion?"
     ],
     [
-     88.45,
+     81.9,
      "What makes diffusion faster?"
     ],
     [
-     113.46,
+     103.93,
      "New situation: the white ring"
     ],
     [
-     148.98,
+     135.16,
      "Diffusion in living things"
     ],
     [
-     176.29,
+     159.16,
      "Common mistake: diffusion in solids?"
     ],
     [
-     199.93,
+     181.69,
      "Back to the kitchen"
     ]
    ],
    "rev": {
-    "s8u09v5k1": 22.74,
-    "s8u09v5k2": 51.65,
-    "s8u09v5k3": 88.45,
-    "s8u09v5k4": 113.46,
-    "s8u09v5k5": 148.98,
-    "s8u09v5k6": 176.29,
-    "s8u09v5k7": 199.93
+    "s8u09v5k1": 22.68,
+    "s8u09v5k2": 48.2,
+    "s8u09v5k3": 81.9,
+    "s8u09v5k4": 103.93,
+    "s8u09v5k5": 135.16,
+    "s8u09v5k6": 159.16,
+    "s8u09v5k7": 181.69
    },
-   "up": true
+   "up": true,
+   "burned": true
   },
   "10.1": {
    "src": "media/mv/sc8/10-1.mp4?v=10510582",

@@ -1,263 +1,279 @@
 1
-00:00:05,890 --> 00:00:08,640
-Someone is cooking onions in the kitchen.
+00:00:00,600 --> 00:00:01,810
+Welcome to Camday.
 
 2
-00:00:08,690 --> 00:00:15,610
-A minute later you can smell them in your bedroom, even with the windows closed and no breeze.
+00:00:01,860 --> 00:00:02,930
+Stage 8 Science.
 
 3
-00:00:15,660 --> 00:00:17,270
-How did the smell travel?
+00:00:02,980 --> 00:00:07,750
+Lesson 9.5: Diffusion.
 
 4
-00:00:17,320 --> 00:00:22,940
-By the end of this lesson, you will explain it with particles.
+00:00:07,800 --> 00:00:10,150
+Someone is cooking onions in the kitchen.
 
 5
-00:00:22,990 --> 00:00:26,780
-Here are two beakers of still water, one cold and one hot.
+00:00:10,200 --> 00:00:16,210
+A minute later you can smell them in your bedroom, even with the windows closed and no breeze.
 
 6
-00:00:26,830 --> 00:00:31,970
-We gently add one drop of purple food colouring to the middle of each.
+00:00:16,260 --> 00:00:17,680
+How did the smell travel?
 
 7
-00:00:32,020 --> 00:00:32,530
-Predict.
+00:00:17,730 --> 00:00:22,880
+By the end of this lesson, you will explain it with particles.
 
 8
-00:00:32,580 --> 00:00:36,020
-In which beaker will the colour spread out faster?
+00:00:22,930 --> 00:00:26,270
+Here are two beakers of still water, one cold and one hot.
 
 9
-00:00:36,070 --> 00:00:39,310
-Pause the video and choose.
+00:00:26,320 --> 00:00:30,920
+We gently add one drop of purple food colouring to the middle of each.
 
 10
-00:00:39,360 --> 00:00:39,720
-Watch.
-
-11
-00:00:39,770 --> 00:00:44,380
-In both beakers the colour spreads out on its own, with no stirring.
-
-12
-00:00:44,430 --> 00:00:47,120
-In the hot water it spreads much faster.
-
-13
-00:00:47,170 --> 00:00:51,850
-After a few minutes, the hot water is almost evenly coloured.
-
-14
-00:00:51,900 --> 00:00:54,120
-This spreading is called diffusion.
-
-15
-00:00:54,170 --> 00:01:06,120
-It is the spreading out of the particles of one substance through another, from where there are lots of them, a high concentration, to where there are few, a low concentration.
-
-16
-00:01:06,170 --> 00:01:11,630
-It happens on its own, because particles are always moving and bumping randomly.
-
-17
-00:01:11,680 --> 00:01:16,040
-It happens in liquids and gases, where particles can move about.
-
-18
-00:01:16,090 --> 00:01:20,930
-In hot water the particles move faster, so diffusion is faster.
-
-19
-00:01:20,980 --> 00:01:21,630
-Your turn.
-
-20
-00:01:21,680 --> 00:01:24,230
-Complete the definition of diffusion.
-
-21
-00:01:24,280 --> 00:01:28,650
-Pause the video and type the missing words.
-
-22
-00:01:28,700 --> 00:01:31,080
-Three things make diffusion faster.
-
-23
-00:01:31,130 --> 00:01:34,680
-A higher temperature, because particles move faster.
-
-24
-00:01:34,730 --> 00:01:39,400
-Lighter particles, because they move faster at the same temperature.
-
-25
-00:01:39,450 --> 00:01:46,250
-And bigger spaces between particles, so diffusion is much faster in a gas than in a liquid.
-
-26
-00:01:46,300 --> 00:01:46,950
-Your turn.
-
-27
-00:01:47,000 --> 00:01:50,100
-Match each change to its effect on diffusion.
-
-28
-00:01:50,150 --> 00:01:53,660
-Pause the video and match them.
-
-29
-00:01:53,710 --> 00:02:01,810
-A long glass tube has cotton wool soaked in ammonia at one end, and cotton wool soaked in hydrogen chloride at the other.
-
-30
-00:02:01,860 --> 00:02:03,160
-Both give off gases.
-
-31
-00:02:03,210 --> 00:02:07,680
-Where the two gases meet, they react and make a white ring.
-
-32
-00:02:07,730 --> 00:02:12,710
-Ammonia particles are lighter than hydrogen chloride particles.
-
-33
-00:02:12,760 --> 00:02:13,270
+00:00:30,970 --> 00:00:31,400
 Predict.
 
-34
-00:02:13,320 --> 00:02:15,440
-Where will the white ring form?
+11
+00:00:31,450 --> 00:00:34,420
+In which beaker will the colour spread out faster?
 
-35
-00:02:15,490 --> 00:02:18,720
+12
+00:00:34,470 --> 00:00:37,450
 Pause the video and choose.
 
-36
-00:02:18,770 --> 00:02:19,140
+13
+00:00:37,500 --> 00:00:37,810
 Watch.
 
-37
-00:02:19,190 --> 00:02:25,280
-The lighter ammonia particles move faster, so they travel further before the gases meet.
+14
+00:00:37,860 --> 00:00:41,850
+In both beakers the colour spreads out on its own, with no stirring.
 
-38
-00:02:25,330 --> 00:02:29,180
-The ring forms nearer the hydrogen chloride end.
+15
+00:00:41,900 --> 00:00:44,230
+In the hot water it spreads much faster.
 
-39
-00:02:29,230 --> 00:02:30,960
-Diffusion keeps you alive.
+16
+00:00:44,280 --> 00:00:48,400
+After a few minutes, the hot water is almost evenly coloured.
 
-40
-00:02:31,010 --> 00:02:38,430
-In your lungs, there is a high concentration of oxygen in the air sacs, and a low concentration in the blood.
+17
+00:00:48,450 --> 00:00:50,370
+This spreading is called diffusion.
 
-41
-00:02:38,480 --> 00:02:40,830
-So oxygen diffuses into your blood.
+18
+00:00:50,420 --> 00:01:00,800
+It is the spreading out of the particles of one substance through another, from where there are lots of them, a high concentration, to where there are few, a low concentration.
 
-42
-00:02:40,880 --> 00:02:43,990
-Carbon dioxide diffuses the other way.
+19
+00:01:00,850 --> 00:01:05,530
+It happens on its own, because particles are always moving and bumping randomly.
 
-43
-00:02:44,040 --> 00:02:49,800
-A tea bag works the same way: the colour and flavour diffuse out into the hot water.
+20
+00:01:05,580 --> 00:01:09,320
+It happens in liquids and gases, where particles can move about.
 
-44
-00:02:49,850 --> 00:02:50,490
+21
+00:01:09,370 --> 00:01:13,590
+In hot water the particles move faster, so diffusion is faster.
+
+22
+00:01:13,640 --> 00:01:14,180
 Your turn.
 
-45
-00:02:50,540 --> 00:02:52,580
-Use the idea of concentration.
+23
+00:01:14,230 --> 00:01:16,180
+A drop of ink sits in still water.
 
-46
-00:02:52,630 --> 00:02:56,490
-Pause the video and type the answer.
+24
+00:01:16,230 --> 00:01:18,180
+Explain which way the ink spreads.
 
-47
-00:02:56,540 --> 00:03:02,040
-A student says a drop of ink spreads through a block of solid ice in the same way.
-
-48
-00:03:02,090 --> 00:03:05,350
-But in a solid, the particles are fixed in place.
-
-49
-00:03:05,400 --> 00:03:09,270
-They only vibrate, so other particles cannot move through.
-
-50
-00:03:09,320 --> 00:03:12,460
-Diffusion happens in liquids and gases.
-
-51
-00:03:12,510 --> 00:03:13,150
-Your turn.
-
-52
-00:03:13,200 --> 00:03:15,760
-Complete the sentence about diffusion.
-
-53
-00:03:15,810 --> 00:03:20,130
+25
+00:01:18,230 --> 00:01:22,100
 Pause the video and type the missing words.
 
-54
-00:03:20,180 --> 00:03:21,530
-Go back to the start.
+26
+00:01:22,150 --> 00:01:24,220
+Three things make diffusion faster.
 
-55
-00:03:21,580 --> 00:03:25,810
-Explain to yourself how the smell of onions reached the bedroom.
+27
+00:01:24,270 --> 00:01:27,370
+A higher temperature, because particles move faster.
 
-56
-00:03:25,860 --> 00:03:31,160
-Then listen.
+28
+00:01:27,420 --> 00:01:31,480
+Lighter particles, because they move faster at the same temperature.
 
-57
-00:03:31,210 --> 00:03:34,090
-The onions give off particles into the air.
+29
+00:01:31,530 --> 00:01:37,540
+And bigger spaces between particles, so diffusion is much faster in a gas than in a liquid.
 
-58
-00:03:34,140 --> 00:03:42,270
-The particles move randomly and spread out, from the kitchen, where there are many, to the bedroom, where there are few.
-
-59
-00:03:42,320 --> 00:03:45,000
-That is diffusion through a gas.
-
-60
-00:03:45,050 --> 00:03:45,620
-Remember.
-
-61
-00:03:45,670 --> 00:03:51,000
-Diffusion is particles spreading from high to low concentration, on their own.
-
-62
-00:03:51,050 --> 00:03:56,580
-It is faster when it is hotter, when particles are lighter, and in gases.
-
-63
-00:03:56,630 --> 00:03:57,270
+30
+00:01:37,590 --> 00:01:38,140
 Your turn.
 
-64
-00:03:57,320 --> 00:04:00,730
-Match each example to the substance that diffuses.
+31
+00:01:38,190 --> 00:01:40,860
+Match each change to its effect on diffusion.
 
-65
-00:04:00,780 --> 00:04:04,270
+32
+00:01:40,910 --> 00:01:44,130
 Pause the video and match them.
 
+33
+00:01:44,180 --> 00:01:51,210
+A long glass tube has cotton wool soaked in ammonia at one end, and cotton wool soaked in hydrogen chloride at the other.
+
+34
+00:01:51,260 --> 00:01:52,380
+Both give off gases.
+
+35
+00:01:52,430 --> 00:01:56,380
+Where the two gases meet, they react and make a white ring.
+
+36
+00:01:56,430 --> 00:02:00,740
+Ammonia particles are lighter than hydrogen chloride particles.
+
+37
+00:02:00,790 --> 00:02:01,230
+Predict.
+
+38
+00:02:01,280 --> 00:02:03,150
+Where will the white ring form?
+
+39
+00:02:03,200 --> 00:02:06,220
+Pause the video and choose.
+
+40
+00:02:06,270 --> 00:02:06,580
+Watch.
+
+41
+00:02:06,630 --> 00:02:11,910
+The lighter ammonia particles move faster, so they travel further before the gases meet.
+
+42
+00:02:11,960 --> 00:02:15,370
+The ring forms nearer the hydrogen chloride end.
+
+43
+00:02:15,420 --> 00:02:16,900
+Diffusion keeps you alive.
+
+44
+00:02:16,950 --> 00:02:23,350
+In your lungs, there is a high concentration of oxygen in the air sacs, and a low concentration in the blood.
+
+45
+00:02:23,400 --> 00:02:25,420
+So oxygen diffuses into your blood.
+
+46
+00:02:25,470 --> 00:02:28,220
+Carbon dioxide diffuses the other way.
+
+47
+00:02:28,270 --> 00:02:33,320
+A tea bag works the same way: the colour and flavour diffuse out into the hot water.
+
+48
+00:02:33,370 --> 00:02:33,930
+Your turn.
+
+49
+00:02:33,980 --> 00:02:35,760
+Use the idea of concentration.
+
+50
+00:02:35,810 --> 00:02:39,360
+Pause the video and type the answer.
+
+51
+00:02:39,410 --> 00:02:44,200
+A student says a drop of ink spreads through a block of solid ice in the same way.
+
+52
+00:02:44,250 --> 00:02:47,090
+But in a solid, the particles are fixed in place.
+
+53
+00:02:47,140 --> 00:02:50,510
+They only vibrate, so other particles cannot move through.
+
+54
+00:02:50,560 --> 00:02:53,360
+Diffusion happens in liquids and gases.
+
+55
+00:02:53,410 --> 00:02:53,950
+Your turn.
+
+56
+00:02:54,000 --> 00:02:58,370
+Which spreads faster: perfume in warm air, or food colouring in cold water?
+
+57
+00:02:58,420 --> 00:03:01,890
+Pause the video and type the answer.
+
+58
+00:03:01,940 --> 00:03:03,130
+Go back to the start.
+
+59
+00:03:03,180 --> 00:03:06,920
+Explain to yourself how the smell of onions reached the bedroom.
+
+60
+00:03:06,970 --> 00:03:12,180
+Then listen.
+
+61
+00:03:12,230 --> 00:03:14,720
+The onions give off particles into the air.
+
+62
+00:03:14,770 --> 00:03:21,800
+The particles move randomly and spread out, from the kitchen, where there are many, to the bedroom, where there are few.
+
+63
+00:03:21,850 --> 00:03:24,240
+That is diffusion through a gas.
+
+64
+00:03:24,290 --> 00:03:24,780
+Remember.
+
+65
+00:03:24,830 --> 00:03:29,440
+Diffusion is particles spreading from high to low concentration, on their own.
+
 66
-00:04:04,320 --> 00:04:09,470
+00:03:29,490 --> 00:03:34,350
+It is faster when it is hotter, when particles are lighter, and in gases.
+
+67
+00:03:34,400 --> 00:03:34,960
+Your turn.
+
+68
+00:03:35,010 --> 00:03:37,240
+Judge each statement about diffusion.
+
+69
+00:03:37,290 --> 00:03:40,540
+Pause the video and match them.
+
+70
+00:03:40,590 --> 00:03:46,550
 Great work! Now practise lesson 9.5 on Camday.

@@ -1,287 +1,303 @@
 1
-00:00:05,880 --> 00:00:11,920
-A woman in narrow high heels walks across a lawn, and her heels sink into the soft ground.
+00:00:00,600 --> 00:00:01,810
+Welcome to Camday.
 
 2
-00:00:11,970 --> 00:00:17,140
-A heavier man in flat trainers walks across and leaves hardly a mark.
+00:00:01,860 --> 00:00:02,940
+Stage 8 Science.
 
 3
-00:00:17,190 --> 00:00:19,860
-How can the lighter person sink further?
+00:00:02,990 --> 00:00:07,750
+Lesson 9.1: Pressure.
 
 4
-00:00:19,910 --> 00:00:26,570
-By the end of this lesson you will explain it, and work it out with numbers.
+00:00:07,800 --> 00:00:13,020
+A woman in narrow high heels walks across a lawn, and her heels sink into the soft ground.
 
 5
-00:00:26,620 --> 00:00:30,130
-Pressure is how much force acts on each unit of area.
+00:00:13,070 --> 00:00:17,610
+A heavier man in flat trainers walks across and leaves hardly a mark.
 
 6
-00:00:30,180 --> 00:00:33,440
-To find it, divide the force by the area.
+00:00:17,660 --> 00:00:19,960
+How can the lighter person sink further?
 
 7
-00:00:33,490 --> 00:00:36,830
-Force is in newtons, and area is in square metres.
+00:00:20,010 --> 00:00:25,990
+By the end of this lesson you will explain it, and work it out with numbers.
 
 8
-00:00:36,880 --> 00:00:41,720
-So pressure is in newtons per square metre, also called pascals.
+00:00:26,040 --> 00:00:29,100
+Pressure is how much force acts on each unit of area.
 
 9
-00:00:41,770 --> 00:00:43,490
-You can rearrange it too.
+00:00:29,150 --> 00:00:32,060
+To find it, divide the force by the area.
 
 10
-00:00:43,540 --> 00:00:45,830
-Force equals pressure times area.
+00:00:32,110 --> 00:00:34,990
+Force is in newtons, and area is in square metres.
 
 11
-00:00:45,880 --> 00:00:49,070
-Area equals force divided by pressure.
+00:00:35,040 --> 00:00:39,300
+So pressure is in newtons per square metre, also called pascals.
 
 12
-00:00:49,120 --> 00:00:49,760
-Your turn.
+00:00:39,350 --> 00:00:40,830
+You can rearrange it too.
 
 13
-00:00:49,810 --> 00:00:52,180
-Complete the equation for pressure.
+00:00:40,880 --> 00:00:42,870
+Force equals pressure times area.
 
 14
-00:00:52,230 --> 00:00:56,540
-Pause the video and type the missing words.
+00:00:42,920 --> 00:00:45,750
+Area equals force divided by pressure.
 
 15
-00:00:56,590 --> 00:01:02,020
-A crate weighing 3600 newtons rests on an area of 0.9 square metres.
+00:00:45,800 --> 00:00:46,400
+Your turn.
 
 16
-00:01:02,070 --> 00:01:04,830
-What pressure does it exert?
+00:00:46,450 --> 00:00:52,490
+The same 600 newton crate is turned from its 2 square metre base onto its 0.5 square metre end.
 
 17
-00:01:04,880 --> 00:01:06,990
-Step 1: write the equation.
+00:00:52,540 --> 00:00:55,250
+How many times greater is the pressure now?
 
 18
-00:01:07,040 --> 00:01:10,030
-Pressure equals force divided by area.
+00:00:55,300 --> 00:00:58,950
+Pause the video and type the answer.
 
 19
-00:01:10,080 --> 00:01:17,390
-Step 2: put in the numbers, force in newtons and area in square metres: 3600 divided by 0.9.
+00:00:59,000 --> 00:01:03,710
+A crate weighing 3600 newtons rests on an area of 0.9 square metres.
 
 20
-00:01:17,440 --> 00:01:18,830
-Step 3: calculate.
+00:01:03,760 --> 00:01:06,220
+What pressure does it exert?
 
 21
-00:01:18,880 --> 00:01:23,060
-The pressure is 4000 newtons per square metre.
+00:01:06,270 --> 00:01:08,080
+Step 1: write the equation.
 
 22
-00:01:23,110 --> 00:01:23,770
-Your turn.
+00:01:08,130 --> 00:01:10,700
+Pressure equals force divided by area.
 
 23
-00:01:23,820 --> 00:01:25,400
-Calculate the pressure.
+00:01:10,750 --> 00:01:17,040
+Step 2: put in the numbers, force in newtons and area in square metres: 3600 divided by 0.9.
 
 24
-00:01:25,450 --> 00:01:29,360
-Pause the video and type the answer.
+00:01:17,090 --> 00:01:18,280
+Step 3: calculate.
 
 25
-00:01:29,410 --> 00:01:32,560
-Two blocks have the same weight, 600 newtons.
+00:01:18,330 --> 00:01:22,000
+The pressure is 4000 newtons per square metre.
 
 26
-00:01:32,610 --> 00:01:36,420
-One stands on a small area, the other on a large area.
+00:01:22,050 --> 00:01:22,620
+Your turn.
 
 27
-00:01:36,470 --> 00:01:38,680
-Both stand on soft sand.
+00:01:22,670 --> 00:01:24,050
+Calculate the pressure.
 
 28
-00:01:38,730 --> 00:01:39,240
-Predict.
-
-29
-00:01:39,290 --> 00:01:42,070
-Which block sinks further into the sand?
-
-30
-00:01:42,120 --> 00:01:45,370
-Pause the video and choose.
-
-31
-00:01:45,420 --> 00:01:45,780
-Watch.
-
-32
-00:01:45,830 --> 00:01:48,900
-The block on the small area sinks much deeper.
-
-33
-00:01:48,950 --> 00:01:53,990
-The same force is squeezed onto a smaller area, so the pressure is greater.
-
-34
-00:01:54,040 --> 00:01:57,730
-The smaller the area, the greater the pressure.
-
-35
-00:01:57,780 --> 00:01:59,250
-We use this everywhere.
-
-36
-00:01:59,300 --> 00:02:05,810
-A drawing pin has a tiny point, so a gentle push makes a huge pressure, and it goes into the board.
-
-37
-00:02:05,860 --> 00:02:10,930
-Its wide head spreads the force over your thumb, so it does not hurt.
-
-38
-00:02:10,980 --> 00:02:13,470
-A knife cuts because its edge is thin.
-
-39
-00:02:13,520 --> 00:02:19,030
-Snowshoes and camel's feet are wide, so they do not sink into snow or sand.
-
-40
-00:02:19,080 --> 00:02:19,720
-Your turn.
-
-41
-00:02:19,770 --> 00:02:22,550
-Match each object to the reason it works.
-
-42
-00:02:22,600 --> 00:02:26,090
-Pause the video and match them.
-
-43
-00:02:26,140 --> 00:02:34,140
-An elephant weighs 40,000 newtons and stands on four feet with a total area of 0.4 square metres.
-
-44
-00:02:34,190 --> 00:02:43,150
-A woman weighs 600 newtons and stands on two stiletto heels with a total area of 0.0002 square metres.
-
-45
-00:02:43,200 --> 00:02:43,710
-Predict.
-
-46
-00:02:43,760 --> 00:02:46,720
-Who puts the greater pressure on the floor?
-
-47
-00:02:46,770 --> 00:02:50,010
-Pause the video and choose.
-
-48
-00:02:50,060 --> 00:02:51,530
-Let's calculate.
-
-49
-00:02:51,580 --> 00:02:57,970
-Elephant: 40,000 divided by 0.4 is 100,000 newtons per square metre.
-
-50
-00:02:58,020 --> 00:03:04,320
-Woman: 600 divided by 0.0002 is 3,000,000 newtons per square metre.
-
-51
-00:03:04,370 --> 00:03:10,560
-The heels make thirty times more pressure than the elephant!
-
-52
-00:03:10,610 --> 00:03:15,520
-Sam is asked: a 900 newton box rests on 3 square metres.
-
-53
-00:03:15,570 --> 00:03:17,380
-What is the pressure?
-
-54
-00:03:17,430 --> 00:03:21,110
-Sam multiplies: 900 times 3 is 2700.
-
-55
-00:03:21,160 --> 00:03:22,410
-Check with sense.
-
-56
-00:03:22,460 --> 00:03:27,200
-A bigger area should give a smaller pressure, not a bigger one.
-
-57
-00:03:27,250 --> 00:03:34,150
-Pressure is force divided by area: 900 divided by 3 is 300 newtons per square metre.
-
-58
-00:03:34,200 --> 00:03:34,860
-Your turn.
-
-59
-00:03:34,910 --> 00:03:36,500
-Rearrange the equation.
-
-60
-00:03:36,550 --> 00:03:40,460
+00:01:24,100 --> 00:01:27,690
 Pause the video and type the answer.
 
-61
-00:03:40,510 --> 00:03:41,920
-Go back to the start.
+29
+00:01:27,740 --> 00:01:30,500
+Two blocks have the same weight, 600 newtons.
 
-62
-00:03:41,970 --> 00:03:45,820
-Explain to yourself why the lighter woman sinks further.
+30
+00:01:30,550 --> 00:01:33,870
+One stands on a small area, the other on a large area.
 
-63
-00:03:45,870 --> 00:03:51,210
-Then listen.
+31
+00:01:33,920 --> 00:01:35,920
+Both stand on soft sand.
 
-64
-00:03:51,260 --> 00:03:56,570
-Her weight presses on the tiny area of her heels, so the pressure is very large.
+32
+00:01:35,970 --> 00:01:36,410
+Predict.
 
-65
-00:03:56,620 --> 00:04:03,070
-The man's weight is spread over the large area of his trainers, so the pressure is small.
+33
+00:01:36,460 --> 00:01:38,880
+Which block sinks further into the sand?
 
-66
-00:04:03,120 --> 00:04:03,690
-Remember.
+34
+00:01:38,930 --> 00:01:41,940
+Pause the video and choose.
 
-67
-00:04:03,740 --> 00:04:08,300
-Pressure equals force divided by area, in newtons per square metre.
+35
+00:01:41,990 --> 00:01:42,300
+Watch.
 
-68
-00:04:08,350 --> 00:04:12,970
-For the same force, a smaller area gives a greater pressure.
+36
+00:01:42,350 --> 00:01:45,010
+The block on the small area sinks much deeper.
 
-69
-00:04:13,020 --> 00:04:13,650
+37
+00:01:45,060 --> 00:01:49,420
+The same force is squeezed onto a smaller area, so the pressure is greater.
+
+38
+00:01:49,470 --> 00:01:52,740
+The smaller the area, the greater the pressure.
+
+39
+00:01:52,790 --> 00:01:54,060
+We use this everywhere.
+
+40
+00:01:54,110 --> 00:01:59,770
+A drawing pin has a tiny point, so a gentle push makes a huge pressure, and it goes into the board.
+
+41
+00:01:59,820 --> 00:02:04,290
+Its wide head spreads the force over your thumb, so it does not hurt.
+
+42
+00:02:04,340 --> 00:02:06,500
+A knife cuts because its edge is thin.
+
+43
+00:02:06,550 --> 00:02:11,400
+Snowshoes and camel's feet are wide, so they do not sink into snow or sand.
+
+44
+00:02:11,450 --> 00:02:12,000
 Your turn.
 
-70
-00:04:13,700 --> 00:04:16,920
-Match each change to its effect on the pressure.
+45
+00:02:12,050 --> 00:02:14,480
+Match each object to the reason it works.
 
-71
-00:04:16,970 --> 00:04:20,430
+46
+00:02:14,530 --> 00:02:17,750
 Pause the video and match them.
 
+47
+00:02:17,800 --> 00:02:24,630
+An elephant weighs 40,000 newtons and stands on four feet with a total area of 0.4 square metres.
+
+48
+00:02:24,680 --> 00:02:32,410
+A woman weighs 600 newtons and stands on two stiletto heels with a total area of 0.0002 square metres.
+
+49
+00:02:32,460 --> 00:02:32,900
+Predict.
+
+50
+00:02:32,950 --> 00:02:35,510
+Who puts the greater pressure on the floor?
+
+51
+00:02:35,560 --> 00:02:38,550
+Pause the video and choose.
+
+52
+00:02:38,600 --> 00:02:39,850
+Let's calculate.
+
+53
+00:02:39,900 --> 00:02:45,360
+Elephant: 40,000 divided by 0.4 is 100,000 newtons per square metre.
+
+54
+00:02:45,410 --> 00:02:50,780
+Woman: 600 divided by 0.0002 is 3,000,000 newtons per square metre.
+
+55
+00:02:50,830 --> 00:02:56,200
+The heels make thirty times more pressure than the elephant!
+
+56
+00:02:56,250 --> 00:03:00,490
+Sam is asked: a 900 newton box rests on 3 square metres.
+
+57
+00:03:00,540 --> 00:03:02,100
+What is the pressure?
+
+58
+00:03:02,150 --> 00:03:05,410
+Sam multiplies: 900 times 3 is 2700.
+
+59
+00:03:05,460 --> 00:03:06,520
+Check with sense.
+
+60
+00:03:06,570 --> 00:03:10,650
+A bigger area should give a smaller pressure, not a bigger one.
+
+61
+00:03:10,700 --> 00:03:16,710
+Pressure is force divided by area: 900 divided by 3 is 300 newtons per square metre.
+
+62
+00:03:16,760 --> 00:03:17,340
+Your turn.
+
+63
+00:03:17,390 --> 00:03:18,770
+Rearrange the equation.
+
+64
+00:03:18,820 --> 00:03:22,410
+Pause the video and type the answer.
+
+65
+00:03:22,460 --> 00:03:23,680
+Go back to the start.
+
+66
+00:03:23,730 --> 00:03:27,090
+Explain to yourself why the lighter woman sinks further.
+
+67
+00:03:27,140 --> 00:03:32,370
+Then listen.
+
+68
+00:03:32,420 --> 00:03:37,030
+Her weight presses on the tiny area of her heels, so the pressure is very large.
+
+69
+00:03:37,080 --> 00:03:42,770
+The man's weight is spread over the large area of his trainers, so the pressure is small.
+
+70
+00:03:42,820 --> 00:03:43,310
+Remember.
+
+71
+00:03:43,360 --> 00:03:47,320
+Pressure equals force divided by area, in newtons per square metre.
+
 72
-00:04:20,480 --> 00:04:25,590
+00:03:47,370 --> 00:03:51,470
+For the same force, a smaller area gives a greater pressure.
+
+73
+00:03:51,520 --> 00:03:52,070
+Your turn.
+
+74
+00:03:52,120 --> 00:03:54,970
+Match each change to its effect on the pressure.
+
+75
+00:03:55,020 --> 00:03:58,240
+Pause the video and match them.
+
+76
+00:03:58,290 --> 00:04:04,230
 Great work! Now practise lesson 9.1 on Camday.

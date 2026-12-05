@@ -1,271 +1,303 @@
 1
-00:00:07,380 --> 00:00:12,180
-Push the plunger of a sealed syringe full of air, and it moves a long way.
+00:00:00,600 --> 00:00:01,750
+Welcome to Camday.
 
 2
-00:00:12,230 --> 00:00:17,250
-Do the same with a syringe full of water, and it hardly moves at all.
+00:00:01,800 --> 00:00:02,820
+Stage 8 Science.
 
 3
-00:00:17,300 --> 00:00:18,510
-Why the difference?
+00:00:02,870 --> 00:00:07,750
+Lesson 9.4: The particle model and pressure.
 
 4
-00:00:18,560 --> 00:00:28,220
-By the end of this lesson you will explain it, and some surprising things too: burst pipes, bridge gaps, and even diamonds.
+00:00:07,800 --> 00:00:11,980
+Push the plunger of a sealed syringe full of air, and it moves a long way.
 
 5
-00:00:28,270 --> 00:00:30,260
-The particle model explains it.
+00:00:12,030 --> 00:00:16,470
+Do the same with a syringe full of water, and it hardly moves at all.
 
 6
-00:00:30,310 --> 00:00:34,220
-In a solid, particles are close together in a fixed pattern.
+00:00:16,520 --> 00:00:17,590
+Why the difference?
 
 7
-00:00:34,270 --> 00:00:36,850
-In a liquid, they are close, but random.
+00:00:17,640 --> 00:00:26,410
+By the end of this lesson you will explain it, and some surprising things too: burst pipes, bridge gaps, and even diamonds.
 
 8
-00:00:36,900 --> 00:00:40,630
-In a gas, they are far apart, with lots of space.
+00:00:26,460 --> 00:00:28,210
+The particle model explains it.
 
 9
-00:00:40,680 --> 00:00:42,840
-So only a gas can be compressed.
+00:00:28,260 --> 00:00:31,690
+In a solid, particles are close together in a fixed pattern.
 
 10
-00:00:42,890 --> 00:00:45,810
-Its particles have big spaces to move into.
+00:00:31,740 --> 00:00:34,010
+In a liquid, they are close, but random.
 
 11
-00:00:45,860 --> 00:00:50,370
-In solids and liquids, the particles are already touching.
+00:00:34,060 --> 00:00:37,400
+In a gas, they are far apart, with lots of space.
 
 12
-00:00:50,420 --> 00:00:51,080
-Your turn.
+00:00:37,450 --> 00:00:39,300
+So only a gas can be compressed.
 
 13
-00:00:51,130 --> 00:00:53,930
-Complete the sentence about compression.
+00:00:39,350 --> 00:00:41,860
+Its particles have big spaces to move into.
 
 14
-00:00:53,980 --> 00:00:58,390
-Pause the video and type the missing words.
+00:00:41,910 --> 00:00:45,860
+In solids and liquids, the particles are already touching.
 
 15
-00:00:58,440 --> 00:01:01,560
-Back to the two sealed syringes, air and water.
+00:00:45,910 --> 00:00:46,510
+Your turn.
 
 16
-00:01:01,610 --> 00:01:04,480
-We push both plungers just as hard.
+00:00:46,560 --> 00:00:50,990
+A gas is squashed from 100 cubic centimetres to 25 cubic centimetres.
 
 17
-00:01:04,530 --> 00:01:05,030
-Predict.
+00:00:51,040 --> 00:00:52,550
+Its mass stays the same.
 
 18
-00:01:05,080 --> 00:01:07,470
-Which plunger will move in further?
+00:00:52,600 --> 00:00:55,410
+By how many times does its density increase?
 
 19
-00:01:07,520 --> 00:01:10,740
-Pause the video and choose.
-
-20
-00:01:10,790 --> 00:01:11,160
-Watch.
-
-21
-00:01:11,210 --> 00:01:14,600
-The air squashes, so its plunger moves a long way.
-
-22
-00:01:14,650 --> 00:01:16,180
-The water barely moves.
-
-23
-00:01:16,230 --> 00:01:21,690
-Its particles are already touching, so there is no space to squash into.
-
-24
-00:01:21,740 --> 00:01:28,460
-When a substance is heated, its particles gain energy and move faster, so they push further apart.
-
-25
-00:01:28,510 --> 00:01:29,980
-The substance expands.
-
-26
-00:01:30,030 --> 00:01:35,160
-With enough energy, the particles break free, and it changes state.
-
-27
-00:01:35,210 --> 00:01:37,280
-Expansion can make huge forces.
-
-28
-00:01:37,330 --> 00:01:41,540
-Bridges have expansion gaps so they do not buckle on hot days.
-
-29
-00:01:41,590 --> 00:01:44,900
-And water is unusual: it expands when it freezes.
-
-30
-00:01:44,950 --> 00:01:49,090
-That can crack rocks and burst water pipes in winter.
-
-31
-00:01:49,140 --> 00:01:49,790
-Your turn.
-
-32
-00:01:49,840 --> 00:01:52,750
-Match each observation to its explanation.
-
-33
-00:01:52,800 --> 00:01:56,330
-Pause the video and match them.
-
-34
-00:01:56,380 --> 00:02:04,720
-Someone puts a full, sealed glass bottle of water in the freezer to cool it quickly, and forgets about it overnight.
-
-35
-00:02:04,770 --> 00:02:05,270
-Predict.
-
-36
-00:02:05,320 --> 00:02:07,120
-What happens to the bottle?
-
-37
-00:02:07,170 --> 00:02:10,370
-Pause the video and choose.
-
-38
-00:02:10,420 --> 00:02:11,580
-The bottle cracks.
-
-39
-00:02:11,630 --> 00:02:14,390
-As the water freezes into ice, it expands.
-
-40
-00:02:14,440 --> 00:02:20,040
-There is no room, so the ice pushes hard on the glass, and the glass breaks.
-
-41
-00:02:20,090 --> 00:02:22,860
-Very high pressure can change substances.
-
-42
-00:02:22,910 --> 00:02:28,520
-Deep underground, carbon is squeezed by the huge weight of rock above, and heated.
-
-43
-00:02:28,570 --> 00:02:33,480
-Its atoms are forced into a very tight, strong pattern: diamond.
-
-44
-00:02:33,530 --> 00:02:37,430
-Diamond and the graphite in a pencil are both pure carbon.
-
-45
-00:02:37,480 --> 00:02:41,190
-Only the arrangement of the atoms is different.
-
-46
-00:02:41,240 --> 00:02:41,880
-Your turn.
-
-47
-00:02:41,930 --> 00:02:42,920
-Read the facts.
-
-48
-00:02:42,970 --> 00:02:46,820
+00:00:55,460 --> 00:00:59,150
 Pause the video and type the answer.
 
-49
-00:02:46,870 --> 00:02:51,590
-Some students think a liquid can be squashed a lot, because it flows.
+20
+00:00:59,200 --> 00:01:01,930
+Back to the two sealed syringes, air and water.
 
-50
-00:02:51,640 --> 00:02:54,070
-Flowing and squashing are different.
+21
+00:01:01,980 --> 00:01:04,550
+We push both plungers just as hard.
 
-51
-00:02:54,120 --> 00:02:58,360
-Liquid particles slide past each other, which is why it flows.
+22
+00:01:04,600 --> 00:01:05,050
+Predict.
 
-52
-00:02:58,410 --> 00:03:02,980
-But they are still touching, so a liquid hardly compresses.
+23
+00:01:05,100 --> 00:01:07,210
+Which plunger will move in further?
 
-53
-00:03:03,030 --> 00:03:03,690
+24
+00:01:07,260 --> 00:01:10,280
+Pause the video and choose.
+
+25
+00:01:10,330 --> 00:01:10,630
+Watch.
+
+26
+00:01:10,680 --> 00:01:13,580
+The air squashes, so its plunger moves a long way.
+
+27
+00:01:13,630 --> 00:01:14,930
+The water barely moves.
+
+28
+00:01:14,980 --> 00:01:19,710
+Its particles are already touching, so there is no space to squash into.
+
+29
+00:01:19,760 --> 00:01:25,600
+When a substance is heated, its particles gain energy and move faster, so they push further apart.
+
+30
+00:01:25,650 --> 00:01:26,920
+The substance expands.
+
+31
+00:01:26,970 --> 00:01:31,490
+With enough energy, the particles break free, and it changes state.
+
+32
+00:01:31,540 --> 00:01:33,330
+Expansion can make huge forces.
+
+33
+00:01:33,380 --> 00:01:37,000
+Bridges have expansion gaps so they do not buckle on hot days.
+
+34
+00:01:37,050 --> 00:01:39,900
+And water is unusual: it expands when it freezes.
+
+35
+00:01:39,950 --> 00:01:43,590
+That can crack rocks and burst water pipes in winter.
+
+36
+00:01:43,640 --> 00:01:44,200
 Your turn.
 
-54
-00:03:03,740 --> 00:03:06,220
-Complete the sentence about liquids.
+37
+00:01:44,250 --> 00:01:46,760
+Match each observation to its explanation.
 
-55
-00:03:06,270 --> 00:03:10,650
-Pause the video and type the missing words.
-
-56
-00:03:10,700 --> 00:03:12,080
-Go back to the start.
-
-57
-00:03:12,130 --> 00:03:16,500
-Explain to yourself why the air squashes, but the water does not.
-
-58
-00:03:16,550 --> 00:03:21,870
-Then listen.
-
-59
-00:03:21,920 --> 00:03:27,200
-Air is a gas: its particles are far apart, so there is space to push them into.
-
-60
-00:03:27,250 --> 00:03:32,740
-The water particles are already touching, so the water cannot be squashed.
-
-61
-00:03:32,790 --> 00:03:33,380
-Remember.
-
-62
-00:03:33,430 --> 00:03:35,450
-Only gases can be compressed.
-
-63
-00:03:35,500 --> 00:03:37,730
-Heating makes substances expand.
-
-64
-00:03:37,780 --> 00:03:43,910
-Freezing water expands too, and enormous pressure can turn carbon into diamond.
-
-65
-00:03:43,960 --> 00:03:44,600
-Your turn.
-
-66
-00:03:44,650 --> 00:03:47,950
-Match each state to how it responds to a squeeze.
-
-67
-00:03:48,000 --> 00:03:51,470
+38
+00:01:46,810 --> 00:01:50,050
 Pause the video and match them.
 
+39
+00:01:50,100 --> 00:01:57,480
+Someone puts a full, sealed glass bottle of water in the freezer to cool it quickly, and forgets about it overnight.
+
+40
+00:01:57,530 --> 00:01:57,980
+Predict.
+
+41
+00:01:58,030 --> 00:01:59,650
+What happens to the bottle?
+
+42
+00:01:59,700 --> 00:02:02,730
+Pause the video and choose.
+
+43
+00:02:02,780 --> 00:02:03,770
+The bottle cracks.
+
+44
+00:02:03,820 --> 00:02:06,190
+As the water freezes into ice, it expands.
+
+45
+00:02:06,240 --> 00:02:11,130
+There is no room, so the ice pushes hard on the glass, and the glass breaks.
+
+46
+00:02:11,180 --> 00:02:13,600
+Very high pressure can change substances.
+
+47
+00:02:13,650 --> 00:02:18,530
+Deep underground, carbon is squeezed by the huge weight of rock above, and heated.
+
+48
+00:02:18,580 --> 00:02:22,930
+Its atoms are forced into a very tight, strong pattern: diamond.
+
+49
+00:02:22,980 --> 00:02:26,190
+Diamond and the graphite in a pencil are both pure carbon.
+
+50
+00:02:26,240 --> 00:02:29,390
+Only the arrangement of the atoms is different.
+
+51
+00:02:29,440 --> 00:02:29,990
+Your turn.
+
+52
+00:02:30,040 --> 00:02:32,640
+A factory turns cheap graphite into diamond.
+
+53
+00:02:32,690 --> 00:02:35,110
+What must its machine do to the graphite?
+
+54
+00:02:35,160 --> 00:02:38,680
+Pause the video and type the answer.
+
+55
+00:02:38,730 --> 00:02:42,810
+Some students think a liquid can be squashed a lot, because it flows.
+
+56
+00:02:42,860 --> 00:02:44,960
+Flowing and squashing are different.
+
+57
+00:02:45,010 --> 00:02:48,670
+Liquid particles slide past each other, which is why it flows.
+
+58
+00:02:48,720 --> 00:02:52,750
+But they are still touching, so a liquid hardly compresses.
+
+59
+00:02:52,800 --> 00:02:53,350
+Your turn.
+
+60
+00:02:53,400 --> 00:02:55,850
+Car brakes push a liquid along thin pipes.
+
+61
+00:02:55,900 --> 00:02:58,890
+If air gets into the pipes, the brakes feel spongy.
+
+62
+00:02:58,940 --> 00:02:59,120
+Why?
+
+63
+00:02:59,170 --> 00:03:03,020
+Pause the video and type the missing word.
+
+64
+00:03:03,070 --> 00:03:04,270
+Go back to the start.
+
+65
+00:03:04,320 --> 00:03:08,140
+Explain to yourself why the air squashes, but the water does not.
+
+66
+00:03:08,190 --> 00:03:13,410
+Then listen.
+
+67
+00:03:13,460 --> 00:03:17,990
+Air is a gas: its particles are far apart, so there is space to push them into.
+
 68
-00:03:51,520 --> 00:03:56,670
+00:03:18,040 --> 00:03:22,840
+The water particles are already touching, so the water cannot be squashed.
+
+69
+00:03:22,890 --> 00:03:23,390
+Remember.
+
+70
+00:03:23,440 --> 00:03:25,180
+Only gases can be compressed.
+
+71
+00:03:25,230 --> 00:03:27,150
+Heating makes substances expand.
+
+72
+00:03:27,200 --> 00:03:32,570
+Freezing water expands too, and enormous pressure can turn carbon into diamond.
+
+73
+00:03:32,620 --> 00:03:33,190
+Your turn.
+
+74
+00:03:33,240 --> 00:03:35,290
+Predict what happens in each case.
+
+75
+00:03:35,340 --> 00:03:38,600
+Pause the video and match them.
+
+76
+00:03:38,650 --> 00:03:44,590
 Great work! Now practise lesson 9.4 on Camday.
