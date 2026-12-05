@@ -13593,750 +13593,932 @@
    "burned": true
   },
   "8.3": {
-   "src": "media/mv/s7/8-3.mp4",
+   "src": "media/mv/s7/8-3.mp4?v=11728399",
    "poster": "media/mv/s7/8-3_poster.jpg",
    "srt": "media/mv/s7/8-3.srt",
-   "dur": 301.64,
+   "dur": 282.8,
    "captions": [
     [
-     7.06,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.56,
+     "Lesson 8.3: Recognising congruent shapes."
+    ],
+    [
+     5.08,
+     "In this lesson, you will learn to recognise congruent shapes and identify corresponding sides and angles."
+    ],
+    [
+     11.52,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     20.92,
      "One floor tile is broken, and a builder needs a new one."
     ],
     [
-     10.67,
+     24.13,
      "The new tile must fit the gap exactly."
     ],
     [
-     13.67,
+     26.86,
      "A tile is the same shape as the old one, but bigger."
     ],
     [
-     17.13,
+     29.89,
      "Will it fit?"
     ],
     [
-     17.93,
+     30.58,
      "Pause the video and decide."
     ],
     [
-     21.12,
+     33.56,
      "No."
     ],
     [
-     21.32,
+     33.73,
      "To fit the gap, the tile must be the same shape, and also the same size."
     ],
     [
-     26.5,
+     38.38,
      "It can be turned round or flipped over, and it will still fit."
     ],
     [
-     31.08,
+     42.49,
      "Remember how we name angles."
     ],
     [
-     32.96,
+     44.15,
      "Angle ABC is the angle at B, the middle letter."
     ],
     [
-     36.12,
+     46.93,
      "It is between the lines BA and BC."
     ],
     [
-     38.95,
+     49.5,
      "Two shapes are congruent if they are exactly the same shape and the same size."
     ],
     [
-     44.02,
+     54.0,
      "One fits exactly on top of the other."
     ],
     [
-     46.98,
+     56.69,
      "You may need to turn it, or flip it over."
     ],
     [
-     49.87,
+     59.25,
      "This second triangle is turned, but its sides are still 3, 4 and 5 centimetres."
     ],
     [
-     55.43,
+     64.18,
      "The triangles are congruent."
     ],
     [
-     57.95,
+     66.47,
      "Shapes that are the same shape, but a different size, are not congruent."
     ],
     [
-     63.43,
+     71.31,
      "Your turn."
     ],
     [
-     64.12,
+     71.91,
      "A shape and its mirror image: are they congruent, or not congruent?"
     ],
     [
-     68.74,
+     75.89,
      "Pause the video and decide."
     ],
     [
-     72.0,
+     78.9,
      "They are congruent."
     ],
     [
-     73.3,
+     80.03,
      "A reflection flips the shape, but it does not change any length or any angle."
     ],
     [
-     79.08,
+     85.16,
      "In congruent shapes, the matching parts are called corresponding sides and corresponding angles."
     ],
     [
-     86.45,
+     91.58,
      "We write the letters in matching order."
     ],
     [
-     89.06,
+     93.87,
      "If triangle ABC is congruent to triangle XYZ, then A matches X, B matches Y, and C matches Z."
     ],
     [
-     95.84,
+     99.87,
      "Corresponding sides are equal: AB equals XY."
     ],
     [
-     98.82,
+     102.49,
      "Corresponding angles are equal: angle B equals angle Y."
     ],
     [
-     103.1,
+     106.31,
      "Your turn."
     ],
     [
-     103.83,
+     106.94,
      "Triangle KLM is congruent to triangle RST."
     ],
     [
-     106.88,
+     109.59,
      "Angle L is 72 degrees."
     ],
     [
-     108.48,
+     110.98,
      "What is angle S?"
     ],
     [
-     109.64,
+     111.99,
      "Pause the video and try it."
     ],
     [
-     113.0,
+     115.09,
      "L and S are both the second letter, so they are corresponding angles."
     ],
     [
-     117.94,
+     119.39,
      "Angle S is 72 degrees."
     ],
     [
-     120.06,
+     121.31,
      "Here is the method."
     ],
     [
-     121.37,
+     122.44,
      "Step 1: check that the shapes are the same type, with the same number of sides."
     ],
     [
-     127.35,
+     127.69,
      "Step 2: match up the corresponding sides and angles."
     ],
     [
-     131.03,
+     130.91,
      "Turn or flip the shape in your head."
     ],
     [
-     134.13,
+     133.68,
      "Step 3: if every matching side and angle is equal, the shapes are congruent."
     ],
     [
-     140.08,
+     138.96,
      "If the shape is the same but the size is different, they are not congruent."
     ],
     [
-     145.67,
+     143.91,
      "Quadrilateral ABCD is congruent to quadrilateral EFGH."
     ],
     [
-     149.75,
+     147.46,
      "AB is 7 centimetres, BC is 5 centimetres, and EH is 4.5 centimetres."
     ],
     [
-     154.89,
+     151.92,
      "Find FG and AD."
     ],
     [
-     156.58,
+     153.45,
      "F matches B, and G matches C."
     ],
     [
-     158.57,
+     155.21,
      "So FG equals BC, which is 5 centimetres."
     ],
     [
-     161.87,
+     158.19,
      "A matches E, and D matches H."
     ],
     [
-     163.92,
+     160.03,
      "So AD equals EH, which is 4.5 centimetres."
     ],
     [
-     167.43,
+     163.24,
      "Triangle PQR is congruent to triangle UVW."
     ],
     [
-     170.67,
+     166.04,
      "Angle P is 45 degrees and angle Q is 75 degrees."
     ],
     [
-     174.37,
+     169.25,
      "Find angle W."
     ],
     [
-     175.92,
+     170.66,
      "W is the third letter, so it matches R."
     ],
     [
-     178.72,
+     173.1,
      "First find angle R."
     ],
     [
-     180.08,
+     174.28,
      "The angles in a triangle add up to 180 degrees."
     ],
     [
-     184.0,
+     177.77,
      "180 minus 45 minus 75 is 60."
     ],
     [
-     186.73,
+     180.14,
      "Angle R is 60 degrees, so angle W is 60 degrees too."
     ],
     [
-     192.35,
+     185.11,
      "Triangle A has sides 5, 12 and 13."
     ],
     [
-     195.5,
+     187.83,
      "Triangle B has sides 12, 13 and 5."
     ],
     [
-     198.64,
+     190.54,
      "Triangle C has sides 10, 24 and 26."
     ],
     [
-     201.88,
+     193.34,
      "Which are congruent?"
     ],
     [
-     204.28,
+     195.49,
      "A and B have the same 3 lengths."
     ],
     [
-     206.43,
+     197.36,
      "The order does not matter, so A and B are congruent."
     ],
     [
-     210.48,
+     200.93,
      "Every side of C is 2 times as long."
     ],
     [
-     212.86,
+     202.99,
      "C is the same shape, but bigger."
     ],
     [
-     215.04,
+     204.87,
      "It is not congruent to the others."
     ],
     [
-     217.91,
+     207.42,
      "Two equilateral triangles have sides of 3 centimetres and 5 centimetres."
     ],
     [
-     223.2,
+     212.05,
      "Are they congruent?"
     ],
     [
-     224.59,
+     213.26,
      "Here is Noor's working."
     ],
     [
-     226.28,
+     214.74,
      "Which line goes wrong first?"
     ],
     [
-     228.89,
+     217.09,
      "Line 2 is wrong."
     ],
     [
-     230.0,
+     218.05,
      "Congruent needs the same shape and the same size."
     ],
     [
-     233.42,
+     221.0,
      "These triangles have different side lengths."
     ],
     [
-     237.04,
+     224.19,
      "So they are not congruent."
     ],
     [
-     239.66,
+     226.53,
      "Factories depend on congruent shapes."
     ],
     [
-     242.17,
+     228.73,
      "Every screen protector for one model of phone is congruent, so it fits any phone of that model."
     ],
     [
-     249.17,
+     234.93,
      "A copy of a key must be congruent to the original."
     ],
     [
-     252.49,
+     237.83,
      "If it is even slightly different, the lock will not open."
     ],
     [
-     256.83,
+     241.69,
      "And in a jigsaw, each piece fits only one hole: the hole that is congruent to it."
     ],
     [
-     262.7,
+     246.85,
      "One last question."
     ],
     [
-     264.03,
+     248.01,
      "One rectangle is 4 by 6."
     ],
     [
-     265.8,
+     249.56,
      "Another is 6 by 4."
     ],
     [
-     267.13,
+     250.72,
      "Are they congruent, or not congruent?"
     ],
     [
-     269.86,
+     253.11,
      "Pause the video and answer."
     ],
     [
-     273.26,
+     256.25,
      "They are congruent."
     ],
     [
-     274.55,
+     257.39,
      "The second rectangle is the first one, turned a quarter turn."
     ],
     [
-     279.25,
+     261.61,
      "To remember: congruent shapes are identical in shape and in size."
     ],
     [
-     284.28,
+     266.1,
      "They may be turned or flipped."
     ],
     [
-     286.94,
+     268.51,
      "Corresponding sides are equal, and corresponding angles are equal."
     ],
     [
-     292.09,
+     272.91,
      "Write the letters of congruent shapes in matching order."
     ],
     [
-     296.57,
+     276.92,
      "Great work! Now practise lesson 8.3 on Camday."
     ]
    ],
    "times": {
-    "8.3-k1": 20.07,
-    "8.3-k2": 70.95,
-    "8.3-k3": 111.95,
-    "8.3-k4": 272.21
+    "8.3-k1": 32.51,
+    "8.3-k2": 77.85,
+    "8.3-k3": 114.04,
+    "8.3-k4": 255.2
    },
-   "up": true
+   "chapters": [
+    [
+     20.67,
+     "A broken tile"
+    ],
+    [
+     33.3,
+     "Same shape and same size"
+    ],
+    [
+     42.24,
+     "Naming angles"
+    ],
+    [
+     49.25,
+     "Congruent shapes"
+    ],
+    [
+     78.65,
+     "Check: a mirror image"
+    ],
+    [
+     84.91,
+     "Corresponding sides and angles"
+    ],
+    [
+     114.84,
+     "Check: KLM and RST"
+    ],
+    [
+     121.06,
+     "How do I decide if shapes are congruent?"
+    ],
+    [
+     143.66,
+     "Finding missing lengths"
+    ],
+    [
+     162.99,
+     "Finding an angle"
+    ],
+    [
+     184.86,
+     "Spot the odd one out"
+    ],
+    [
+     207.18,
+     "Spot the mistake"
+    ],
+    [
+     226.28,
+     "Made to match"
+    ],
+    [
+     246.6,
+     "Quick check"
+    ],
+    [
+     261.36,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "8.3-k1": 20.67,
+    "8.3-k2": 49.25,
+    "8.3-k3": 84.91,
+    "8.3-k4": 226.28
+   },
+   "up": true,
+   "burned": true
   },
   "8.2": {
-   "src": "media/mv/s7/8-2.mp4",
+   "src": "media/mv/s7/8-2.mp4?v=11833151",
    "poster": "media/mv/s7/8-2_poster.jpg",
    "srt": "media/mv/s7/8-2.srt",
-   "dur": 308.96,
+   "dur": 288.6,
    "captions": [
     [
-     6.54,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.54,
+     "Lesson 8.2: Circles and polygons."
+    ],
+    [
+     4.54,
+     "In this lesson, you will learn the parts of a circle and classify polygons, including regular polygons."
+    ],
+    [
+     10.78,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     20.08,
      "Look at a bicycle wheel."
     ],
     [
-     8.14,
+     21.48,
      "There is a hub in the middle."
     ],
     [
-     10.07,
+     23.16,
      "Thin spokes go from the hub out to the rim."
     ],
     [
-     13.48,
+     26.21,
      "A spoke goes from the hub to the rim."
     ],
     [
-     15.9,
+     28.31,
      "Is it most like a radius, a diameter, or a chord?"
     ],
     [
-     19.12,
+     31.09,
      "Pause the video and decide."
     ],
     [
-     22.29,
+     34.02,
      "A spoke is a radius."
     ],
     [
-     23.6,
+     35.11,
      "It goes from the centre of the circle to the edge."
     ],
     [
-     27.41,
+     38.39,
      "The hub is the centre, and the rim is the circumference: the distance all the way round."
     ],
     [
-     33.84,
+     44.08,
      "Remember: the diameter goes right across the circle, through the centre."
     ],
     [
-     38.94,
+     48.53,
      "It is 2 times the radius."
     ],
     [
-     41.26,
+     50.63,
      "If the radius is 8.5 centimetres, the diameter is 2 times 8.5, which is 17 centimetres."
     ],
     [
-     48.97,
+     57.41,
      "Two more words."
     ],
     [
-     50.03,
+     58.33,
      "A chord is a straight line that joins 2 points on the circumference."
     ],
     [
-     55.37,
+     63.05,
      "A tangent is a straight line that touches the circle at exactly 1 point."
     ],
     [
-     60.31,
+     67.17,
      "A flat road is a tangent to a wheel."
     ],
     [
-     63.33,
+     69.77,
      "A diameter is a special chord."
     ],
     [
-     65.35,
+     71.53,
      "It is the chord that goes through the centre."
     ],
     [
-     68.92,
+     74.72,
      "Your turn."
     ],
     [
-     69.59,
+     75.31,
      "The longest chord of a circle is called the what?"
     ],
     [
-     72.88,
+     78.2,
      "Pause the video and decide."
     ],
     [
-     76.09,
+     81.19,
      "The longest chord is the diameter."
     ],
     [
-     78.4,
+     83.2,
      "A chord gets longer as it moves towards the centre, and it is longest when it passes through the centre."
     ],
     [
-     85.99,
+     89.9,
      "A polygon is a closed 2D shape with straight sides."
     ],
     [
-     89.53,
+     92.89,
      "We name a polygon by its number of sides."
     ],
     [
-     92.92,
+     95.85,
      "3 sides: a triangle."
     ],
     [
-     94.46,
+     97.2,
      "4 sides: a quadrilateral."
     ],
     [
-     96.4,
+     98.89,
      "5 sides: a pentagon."
     ],
     [
-     98.49,
+     100.8,
      "6 sides: a hexagon."
     ],
     [
-     100.04,
+     102.12,
      "8 sides: an octagon."
     ],
     [
-     101.68,
+     103.51,
      "10 sides: a decagon."
     ],
     [
-     103.86,
+     105.46,
      "One is missing from the table."
     ],
     [
-     105.95,
+     107.24,
      "What is the name of a polygon with 7 sides?"
     ],
     [
-     108.94,
+     109.8,
      "Pause the video and try it."
     ],
     [
-     112.22,
+     112.81,
      "A polygon with 7 sides is a heptagon."
     ],
     [
-     115.5,
+     115.69,
      "A regular polygon has all its sides equal, and all its angles equal."
     ],
     [
-     120.06,
+     119.74,
      "It needs both."
     ],
     [
-     121.55,
+     121.12,
      "A square is regular: 4 equal sides, and 4 right angles."
     ],
     [
-     126.0,
+     125.13,
      "A rhombus has 4 equal sides, but its angles are not all equal."
     ],
     [
-     130.27,
+     128.86,
      "So it is irregular."
     ],
     [
-     132.12,
+     130.55,
      "A rectangle has 4 equal angles, but its sides are not all equal."
     ],
     [
-     136.54,
+     134.38,
      "It is irregular too."
     ],
     [
-     138.47,
+     136.12,
      "Here is the method."
     ],
     [
-     139.8,
+     137.28,
      "Step 1: count the sides, to name the polygon."
     ],
     [
-     143.48,
+     140.56,
      "Step 2: check whether all the sides, and all the angles, are equal."
     ],
     [
-     148.05,
+     144.55,
      "If so, it is regular."
     ],
     [
-     150.04,
+     146.35,
      "Step 3: for a triangle, compare the sides."
     ],
     [
-     153.04,
+     149.0,
      "3 equal sides is equilateral, 2 equal sides is isosceles, and no equal sides is scalene."
     ],
     [
-     159.87,
+     155.1,
      "Step 4: look for a right angle."
     ],
     [
-     162.68,
+     157.66,
      "A circle has a radius of 7 centimetres."
     ],
     [
-     165.72,
+     160.28,
      "One chord is 10 centimetres long."
     ],
     [
-     168.29,
+     162.5,
      "Could another chord be 15 centimetres long?"
     ],
     [
-     172.19,
+     165.94,
      "The longest chord is the diameter."
     ],
     [
-     174.81,
+     168.26,
      "The diameter is 2 times 7, which is 14 centimetres."
     ],
     [
-     179.29,
+     172.29,
      "15 is more than 14."
     ],
     [
-     180.88,
+     173.66,
      "So no: a chord of 15 centimetres is impossible."
     ],
     [
-     185.38,
+     177.63,
      "A triangle has sides of 6 centimetres, 6 centimetres and 9 centimetres."
     ],
     [
-     190.79,
+     182.38,
      "Name it."
     ],
     [
-     191.95,
+     183.46,
      "2 sides are equal, so it is an isosceles triangle."
     ],
     [
-     196.0,
+     187.12,
      "Another triangle has angles of 90 degrees, 40 degrees and 50 degrees."
     ],
     [
-     201.05,
+     191.68,
      "It has a right angle, and all 3 angles are different."
     ],
     [
-     204.93,
+     195.19,
      "So it is a right-angled scalene triangle."
     ],
     [
-     208.48,
+     198.45,
      "A regular decagon has a perimeter of 45 centimetres."
     ],
     [
-     212.23,
+     201.77,
      "How long is each side?"
     ],
     [
-     214.37,
+     203.73,
      "A decagon has 10 sides, and in a regular polygon they are all equal."
     ],
     [
-     219.96,
+     208.6,
      "45 divided by 10 is 4.5."
     ],
     [
-     221.93,
+     210.33,
      "Each side is 4.5 centimetres."
     ],
     [
-     224.87,
+     212.96,
      "Is a rhombus with sides of 4 centimetres a regular polygon?"
     ],
     [
-     229.04,
+     216.56,
      "Here is Aya's working."
     ],
     [
-     230.6,
+     217.9,
      "Which line goes wrong first?"
     ],
     [
-     233.13,
+     220.16,
      "Line 2 is wrong."
     ],
     [
-     234.22,
+     221.12,
      "Regular means equal sides and equal angles."
     ],
     [
-     237.14,
+     223.7,
      "The angles of a rhombus are not all equal, so it is not regular."
     ],
     [
-     242.05,
+     228.09,
      "Equal sides are not enough."
     ],
     [
-     243.93,
+     229.72,
      "Always check the angles too."
     ],
     [
-     246.43,
+     231.96,
      "You can find polygons everywhere."
     ],
     [
-     248.72,
+     233.91,
      "Bees build their honeycomb from hexagons, which fit together with no gaps."
     ],
     [
-     254.42,
+     238.85,
      "A stop sign is a regular octagon, so drivers can recognise it by its shape alone."
     ],
     [
-     260.41,
+     244.08,
      "And the British 50 pence coin has 7 sides."
     ],
     [
-     263.43,
+     246.73,
      "The sides are slightly curved, so that the coin rolls smoothly inside a machine."
     ],
     [
-     269.71,
+     252.33,
      "One last question."
     ],
     [
-     270.96,
+     253.39,
      "A regular quadrilateral is a square, a rhombus, or a rectangle?"
     ],
     [
-     275.32,
+     257.1,
      "Pause the video and answer."
     ],
     [
-     278.59,
+     260.09,
      "It is a square."
     ],
     [
-     279.65,
+     261.03,
      "Only a square has 4 equal sides and 4 equal angles."
     ],
     [
-     283.79,
+     264.8,
      "To remember: the parts of a circle are the centre, radius, diameter, circumference, chord and tangent."
     ],
     [
-     291.29,
+     271.44,
      "The diameter is 2 times the radius, and it is the longest chord."
     ],
     [
-     296.22,
+     275.9,
      "Polygons are named by their number of sides."
     ],
     [
-     299.64,
+     278.93,
      "Regular means all sides equal, and all angles equal."
     ],
     [
-     303.73,
+     282.6,
      "Great work! Now practise lesson 8.2 on Camday."
     ]
    ],
    "times": {
-    "8.2-k1": 21.24,
-    "8.2-k2": 75.04,
-    "8.2-k3": 111.17,
-    "8.2-k4": 277.54
+    "8.2-k1": 32.97,
+    "8.2-k2": 80.14,
+    "8.2-k3": 111.76,
+    "8.2-k4": 259.04
    },
-   "up": true
+   "chapters": [
+    [
+     19.83,
+     "A bicycle wheel"
+    ],
+    [
+     33.77,
+     "The wheel is a circle"
+    ],
+    [
+     43.83,
+     "Radius and diameter"
+    ],
+    [
+     57.16,
+     "More parts of a circle"
+    ],
+    [
+     80.94,
+     "Check: the longest chord"
+    ],
+    [
+     89.65,
+     "Polygons"
+    ],
+    [
+     112.56,
+     "Check: 7 sides"
+    ],
+    [
+     115.44,
+     "Regular polygons"
+    ],
+    [
+     135.87,
+     "How do I describe a shape?"
+    ],
+    [
+     157.41,
+     "Chords and the diameter"
+    ],
+    [
+     177.38,
+     "Naming triangles"
+    ],
+    [
+     198.2,
+     "A regular decagon"
+    ],
+    [
+     212.71,
+     "Spot the mistake"
+    ],
+    [
+     231.71,
+     "Polygons around you"
+    ],
+    [
+     252.08,
+     "Quick check"
+    ],
+    [
+     264.55,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "8.2-k1": 19.83,
+    "8.2-k2": 57.16,
+    "8.2-k3": 89.65,
+    "8.2-k4": 231.71
+   },
+   "up": true,
+   "burned": true
   },
   "9.3": {
    "src": "media/mv/s7/9-3.mp4",
@@ -15137,395 +15319,488 @@
    "up": true
   },
   "8.4": {
-   "src": "media/mv/s7/8-4.mp4",
+   "src": "media/mv/s7/8-4.mp4?v=12347503",
    "poster": "media/mv/s7/8-4_poster.jpg",
    "srt": "media/mv/s7/8-4.srt",
-   "dur": 319.72,
+   "dur": 298.8,
    "captions": [
     [
-     5.97,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.71,
+     "Stage 7 Maths."
+    ],
+    [
+     2.58,
+     "Lesson 8.4: 3D shapes."
+    ],
+    [
+     3.94,
+     "In this lesson, you will learn to identify and describe 3D shapes, their faces, edges and vertices, and match them to nets."
+    ],
+    [
+     11.56,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.03,
      "Look at packaging in a shop."
     ],
     [
-     7.86,
+     22.69,
      "Cereal comes in a cuboid."
     ],
     [
-     9.55,
+     24.18,
      "Tennis balls come in a cylinder."
     ],
     [
-     11.72,
+     26.07,
      "And some chocolate bars come in a triangular prism."
     ],
     [
-     15.71,
+     29.65,
      "How many faces does a triangular prism have?"
     ],
     [
-     18.78,
+     32.31,
      "Pause the video and count them."
     ],
     [
-     22.34,
+     35.59,
      "There is a triangle at each end."
     ],
     [
-     24.75,
+     37.73,
      "That is 2 faces."
     ],
     [
-     25.95,
+     38.8,
      "Between them there are 3 rectangles."
     ],
     [
-     28.66,
+     41.21,
      "2 plus 3 makes 5 faces."
     ],
     [
-     30.95,
+     43.3,
      "Remember 3 words."
     ],
     [
-     32.14,
+     44.34,
      "A face is a surface of the shape."
     ],
     [
-     34.45,
+     46.35,
      "An edge is a line where 2 faces meet."
     ],
     [
-     37.05,
+     48.61,
      "A vertex is a corner."
     ],
     [
-     39.07,
+     50.45,
      "A cube has 6 faces, 12 edges and 8 vertices."
     ],
     [
-     43.27,
+     54.19,
      "A prism has the same cross-section all the way along."
     ],
     [
-     46.81,
+     57.33,
      "A triangular prism has a triangle at both ends."
     ],
     [
-     50.49,
+     60.67,
      "A pyramid has a flat base, and triangle faces that meet at one point, called the apex."
     ],
     [
-     56.64,
+     66.11,
      "Your turn."
     ],
     [
-     57.34,
+     66.72,
      "How many vertices does a square-based pyramid have?"
     ],
     [
-     60.89,
+     69.8,
      "Pause the video and count them."
     ],
     [
-     64.45,
+     73.08,
      "The square base has 4 corners."
     ],
     [
-     66.77,
+     75.11,
      "Then there is 1 more at the apex."
     ],
     [
-     69.33,
+     77.35,
      "4 plus 1 makes 5 vertices."
     ],
     [
-     71.89,
+     79.66,
      "Here are the numbers for some common shapes."
     ],
     [
-     75.14,
+     82.5,
      "A cuboid has 6 faces, 12 edges and 8 vertices, the same as a cube."
     ],
     [
-     80.56,
+     87.3,
      "A triangular prism has 5 faces, 9 edges and 6 vertices."
     ],
     [
-     84.82,
+     90.99,
      "A square-based pyramid has 5 faces, 8 edges and 5 vertices."
     ],
     [
-     89.95,
+     95.5,
      "A tetrahedron is a pyramid with a triangle base."
     ],
     [
-     93.5,
+     98.63,
      "It has 4 faces, 6 edges and 4 vertices."
     ],
     [
-     96.94,
+     101.72,
      "Here is a check for shapes with flat faces."
     ],
     [
-     100.18,
+     104.55,
      "Faces plus vertices, minus edges, always equals 2."
     ],
     [
-     103.95,
+     107.85,
      "For the cuboid: 6 plus 8 minus 12 is 2."
     ],
     [
-     107.44,
+     110.96,
      "We can draw a 3D shape from different directions: the front view, the side view, and the top view, which is also called the plan."
     ],
     [
-     116.94,
+     119.19,
      "Stand a cylinder upright."
     ],
     [
-     118.65,
+     120.68,
      "From the front it looks like a rectangle."
     ],
     [
-     121.46,
+     123.13,
      "From the top it looks like a circle."
     ],
     [
-     124.48,
+     125.83,
      "Your turn."
     ],
     [
-     125.16,
+     126.43,
      "A cone stands on its base."
     ],
     [
-     126.94,
+     127.98,
      "What does its top view look like?"
     ],
     [
-     129.2,
+     129.95,
      "Pause the video and decide."
     ],
     [
-     132.45,
+     132.96,
      "From above, you see the round base as a circle, and the apex as a dot at the centre."
     ],
     [
-     138.47,
+     138.23,
      "A net is a flat shape that folds up to make a 3D shape."
     ],
     [
-     142.32,
+     141.64,
      "This cross is made of 6 squares."
     ],
     [
-     145.11,
+     144.17,
      "The row of 4 squares wraps round to make 4 sides."
     ],
     [
-     148.52,
+     147.13,
      "The other 2 squares fold over, to make the top and the bottom."
     ],
     [
-     152.85,
+     150.88,
      "It is a net of a cube."
     ],
     [
-     154.93,
+     152.76,
      "Here is the method."
     ],
     [
-     156.22,
+     153.87,
      "Step 1: decide if it is a prism or a pyramid, and name the shape of its base."
     ],
     [
-     162.0,
+     158.93,
      "Step 2: count the faces, then the edges, then the vertices."
     ],
     [
-     166.01,
+     162.45,
      "Work in order: top, bottom, then around the sides."
     ],
     [
-     169.95,
+     165.98,
      "Step 3: check with faces plus vertices minus edges equals 2."
     ],
     [
-     175.02,
+     170.51,
      "Step 4: for a view, imagine looking straight at the shape from that direction."
     ],
     [
-     181.08,
+     175.83,
      "Count the faces, edges and vertices of a pyramid with a hexagon as its base."
     ],
     [
-     186.81,
+     180.78,
      "Faces: 1 hexagon and 6 triangles."
     ],
     [
-     189.51,
+     183.1,
      "That is 7 faces."
     ],
     [
-     191.37,
+     184.77,
      "Edges: 6 around the base, and 6 going up to the apex."
     ],
     [
-     195.4,
+     188.1,
      "That is 12 edges."
     ],
     [
-     197.24,
+     189.72,
      "Vertices: 6 on the base, and 1 apex."
     ],
     [
-     200.03,
+     192.15,
      "That is 7 vertices."
     ],
     [
-     202.06,
+     193.98,
      "Check: 7 plus 7 minus 12 equals 2."
     ],
     [
-     205.23,
+     196.73,
      "Correct."
     ],
     [
-     206.52,
+     197.93,
      "A shape has a triangle as its front view."
     ],
     [
-     209.2,
+     200.25,
      "Its side view is a rectangle, and its top view is a rectangle."
     ],
     [
-     213.26,
+     203.77,
      "What is it?"
     ],
     [
-     214.53,
+     204.94,
      "It is a triangle from one direction, and rectangles from the others."
     ],
     [
-     219.15,
+     208.93,
      "It is a triangular prism, lying on one of its rectangle faces."
     ],
     [
-     223.92,
+     213.11,
      "How many edges does a square-based pyramid have?"
     ],
     [
-     227.27,
+     216.03,
      "Here is Omar's working."
     ],
     [
-     228.87,
+     217.43,
      "Which line goes wrong first?"
     ],
     [
-     231.37,
+     219.69,
      "Line 2 is wrong."
     ],
     [
-     232.5,
+     220.67,
      "There is an edge from every corner of the base up to the apex."
     ],
     [
-     236.86,
+     224.49,
      "That is 4 edges, not 1."
     ],
     [
-     239.04,
+     226.46,
      "4 plus 4 is 8."
     ],
     [
-     240.21,
+     227.45,
      "A square-based pyramid has 8 edges."
     ],
     [
-     243.7,
+     230.49,
      "The Great Pyramid in Egypt is a square-based pyramid."
     ],
     [
-     247.87,
+     234.12,
      "It was built about 4,500 years ago, and it is about 139 metres tall."
     ],
     [
-     253.77,
+     239.33,
      "Drink cans are cylinders."
     ],
     [
-     255.44,
+     240.78,
      "A cylinder is strong, it is easy to hold, and cans stack neatly on top of each other."
     ],
     [
-     261.68,
+     246.26,
      "And a classic football is stitched from 32 flat panels: 12 pentagons and 20 hexagons."
     ],
     [
-     269.11,
+     252.97,
      "One last question."
     ],
     [
-     270.43,
+     254.06,
      "A shape with flat faces has 7 faces and 10 vertices."
     ],
     [
-     274.21,
+     257.22,
      "How many edges does it have?"
     ],
     [
-     276.25,
+     258.92,
      "Pause the video and work it out."
     ],
     [
-     279.99,
+     262.27,
      "Faces plus vertices minus edges equals 2."
     ],
     [
-     283.47,
+     265.3,
      "7 plus 10 is 17, and 17 minus 2 is 15."
     ],
     [
-     286.7,
+     268.11,
      "It has 15 edges."
     ],
     [
-     288.07,
+     269.3,
      "It is a prism with a pentagon at each end."
     ],
     [
-     292.19,
+     272.96,
      "To remember: a prism has the same cross-section all along."
     ],
     [
-     296.12,
+     276.35,
      "A pyramid comes to a point, the apex."
     ],
     [
-     299.19,
+     279.06,
      "Count faces, edges and vertices in order."
     ],
     [
-     302.59,
+     282.14,
      "For flat-faced shapes, faces plus vertices minus edges equals 2."
     ],
     [
-     307.81,
+     286.81,
      "The front, side and top views show a shape from 3 directions, and a net folds up to make it."
     ],
     [
-     314.52,
+     292.75,
      "Great work! Now practise lesson 8.4 on Camday."
     ]
    ],
    "times": {
-    "8.4-k1": 21.29,
-    "8.4-k2": 63.4,
-    "8.4-k3": 131.4,
-    "8.4-k4": 278.94
+    "8.4-k1": 34.54,
+    "8.4-k2": 72.03,
+    "8.4-k3": 131.91,
+    "8.4-k4": 261.22
    },
-   "up": true
+   "chapters": [
+    [
+     20.78,
+     "Boxes and tubes"
+    ],
+    [
+     35.34,
+     "Faces of a triangular prism"
+    ],
+    [
+     43.05,
+     "Faces, edges and vertices"
+    ],
+    [
+     53.94,
+     "Prisms and pyramids"
+    ],
+    [
+     72.83,
+     "Check: vertices of a pyramid"
+    ],
+    [
+     79.41,
+     "Counting faces, edges and vertices"
+    ],
+    [
+     110.71,
+     "Views"
+    ],
+    [
+     132.71,
+     "Check: a cone from above"
+    ],
+    [
+     137.98,
+     "Nets"
+    ],
+    [
+     152.51,
+     "How do I describe a 3D shape?"
+    ],
+    [
+     175.58,
+     "A hexagonal pyramid"
+    ],
+    [
+     197.68,
+     "Which shape is it?"
+    ],
+    [
+     212.86,
+     "Spot the mistake"
+    ],
+    [
+     230.24,
+     "Shapes that work"
+    ],
+    [
+     252.72,
+     "Quick check"
+    ],
+    [
+     272.71,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "8.4-k1": 20.78,
+    "8.4-k2": 53.94,
+    "8.4-k3": 110.71,
+    "8.4-k4": 230.24
+   },
+   "up": true,
+   "burned": true
   },
   "11.4": {
    "src": "media/mv/s7/11-4.mp4",
@@ -19208,371 +19483,460 @@
    "up": true
   },
   "8.1": {
-   "src": "media/mv/s7/8-1.mp4",
+   "src": "media/mv/s7/8-1.mp4?v=12386633",
    "poster": "media/mv/s7/8-1_poster.jpg",
    "srt": "media/mv/s7/8-1.srt",
-   "dur": 319.32,
+   "dur": 298.44,
    "captions": [
     [
-     7.88,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.71,
+     "Stage 7 Maths."
+    ],
+    [
+     2.57,
+     "Lesson 8.1: Identifying the symmetry of 2D shapes."
+    ],
+    [
+     5.65,
+     "In this lesson, you will learn to identify lines of symmetry and the order of rotational symmetry of 2D shapes."
+    ],
+    [
+     12.48,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.91,
      "Many road signs are symmetrical."
     ],
     [
-     9.98,
+     23.81,
      "A stop sign is a regular octagon, and a warning sign is often a triangle."
     ],
     [
-     15.32,
+     28.72,
      "Here is a regular hexagon."
     ],
     [
-     17.19,
+     30.33,
      "All 6 sides are equal, and all 6 angles are equal."
     ],
     [
-     21.33,
+     34.0,
      "How many lines of symmetry does a regular hexagon have?"
     ],
     [
-     25.14,
+     37.3,
      "Pause the video and count them."
     ],
     [
-     28.68,
+     40.57,
      "A line of symmetry is a fold line."
     ],
     [
-     31.1,
+     42.66,
      "3 of them join opposite corners."
     ],
     [
-     33.93,
+     45.17,
      "3 more join the middles of opposite sides."
     ],
     [
-     37.01,
+     47.92,
      "That makes 6 lines of symmetry."
     ],
     [
-     39.83,
+     50.49,
      "Remember: in a reflection, every point and its image are the same distance from the mirror line."
     ],
     [
-     46.87,
+     56.75,
      "The capital letter A has a vertical line of symmetry."
     ],
     [
-     50.43,
+     59.71,
      "The left half is the mirror image of the right half."
     ],
     [
-     54.48,
+     63.16,
      "A shape has line symmetry if a line cuts it into two halves that are mirror images."
     ],
     [
-     59.98,
+     68.03,
      "Fold along the line, and the halves match exactly."
     ],
     [
-     63.85,
+     71.52,
      "This T shape has 1 line of symmetry."
     ],
     [
-     66.24,
+     73.7,
      "We draw it as a dashed line."
     ],
     [
-     68.65,
+     75.95,
      "A rectangle has 2 lines of symmetry: one vertical and one horizontal."
     ],
     [
-     74.13,
+     80.77,
      "Your turn."
     ],
     [
-     74.82,
+     81.37,
      "How many lines of symmetry does an equilateral triangle have?"
     ],
     [
-     79.04,
+     85.03,
      "Pause the video and try it."
     ],
     [
-     82.3,
+     88.05,
      "Each line goes from a corner to the middle of the opposite side."
     ],
     [
-     86.87,
+     91.95,
      "There are 3 corners, so there are 3 lines of symmetry."
     ],
     [
-     91.27,
+     95.78,
      "Now turn a shape about its centre."
     ],
     [
-     93.57,
+     97.8,
      "A shape has rotational symmetry if it looks exactly the same more than once during a full turn."
     ],
     [
-     100.54,
+     103.97,
      "The order of rotational symmetry is the number of times it looks the same in one full turn."
     ],
     [
-     107.23,
+     109.66,
      "Follow the red corner of this square."
     ],
     [
-     109.85,
+     111.94,
      "After each quarter turn, the square looks the same."
     ],
     [
-     113.47,
+     115.07,
      "It fits 4 times, so the order is 4."
     ],
     [
-     116.5,
+     117.77,
      "Your turn."
     ],
     [
-     117.19,
+     118.37,
      "What is the order of rotational symmetry of a rectangle?"
     ],
     [
-     121.06,
+     121.76,
      "Pause the video and think about it."
     ],
     [
-     124.89,
+     125.27,
      "After a quarter turn, the rectangle stands upright, so it does not fit."
     ],
     [
-     129.63,
+     129.32,
      "After a half turn, it fits."
     ],
     [
-     131.43,
+     130.86,
      "After a full turn, it fits again."
     ],
     [
-     134.19,
+     133.29,
      "It fits 2 times in a full turn."
     ],
     [
-     136.47,
+     135.26,
      "The order of rotational symmetry is 2."
     ],
     [
-     139.82,
+     138.24,
      "If a shape only fits once, after the full turn, its order is 1."
     ],
     [
-     144.13,
+     141.99,
      "We say it has no rotational symmetry."
     ],
     [
-     147.22,
+     144.75,
      "Here is the method."
     ],
     [
-     148.59,
+     145.93,
      "Step 1: look for fold lines."
     ],
     [
-     150.62,
+     147.68,
      "Test vertical, horizontal and diagonal lines."
     ],
     [
-     154.43,
+     151.03,
      "Step 2: turn the shape about its centre, and count how many times it fits in a full turn."
     ],
     [
-     161.07,
+     156.91,
      "Step 3: write both answers: the number of lines, and the order."
     ],
     [
-     166.02,
+     161.31,
      "A useful fact: a regular polygon with n sides has n lines of symmetry, and rotational symmetry of order n."
     ],
     [
-     173.71,
+     167.99,
      "Describe the symmetry of a parallelogram."
     ],
     [
-     177.17,
+     171.12,
      "Try folding it."
     ],
     [
-     178.19,
+     172.0,
      "No fold line works, because the slanted sides do not line up."
     ],
     [
-     182.33,
+     175.58,
      "It has no lines of symmetry."
     ],
     [
-     184.78,
+     177.77,
      "Now turn it."
     ],
     [
-     185.6,
+     178.48,
      "After a half turn, it fits onto itself."
     ],
     [
-     188.29,
+     180.78,
      "So it has rotational symmetry of order 2."
     ],
     [
-     191.66,
+     183.75,
      "Describe the symmetry of a kite."
     ],
     [
-     194.18,
+     186.21,
      "A kite has 1 line of symmetry."
     ],
     [
-     196.26,
+     188.0,
      "It goes through the two corners where the equal sides meet."
     ],
     [
-     200.91,
+     192.07,
      "No turn fits it onto itself, except a full turn."
     ],
     [
-     204.22,
+     194.92,
      "So the order is 1: no rotational symmetry."
     ],
     [
-     207.66,
+     197.97,
      "2 squares are shaded on this grid."
     ],
     [
-     210.07,
+     200.05,
      "Shade more squares, so that the pattern has 2 lines of symmetry: the vertical line and the horizontal line."
     ],
     [
-     218.22,
+     207.17,
      "First, reflect each shaded square in the vertical line."
     ],
     [
-     222.07,
+     210.63,
      "That gives 2 new squares."
     ],
     [
-     224.38,
+     212.76,
      "Then reflect all 4 squares in the horizontal line."
     ],
     [
-     228.08,
+     216.0,
      "That gives 4 more."
     ],
     [
-     229.41,
+     217.16,
      "We shaded 6 extra squares."
     ],
     [
-     231.88,
+     219.39,
      "How many lines of symmetry does a rectangle have?"
     ],
     [
-     235.24,
+     222.35,
      "Here is Sam's working."
     ],
     [
-     236.75,
+     223.68,
      "Which line goes wrong first?"
     ],
     [
-     239.22,
+     225.91,
      "Line 2 is wrong."
     ],
     [
-     240.32,
+     226.87,
      "Fold a rectangle along a diagonal, and the corners do not meet."
     ],
     [
-     244.64,
+     230.66,
      "A diagonal is not a line of symmetry."
     ],
     [
-     247.72,
+     233.43,
      "A rectangle has only 2 lines of symmetry."
     ],
     [
-     250.62,
+     235.96,
      "A square is special: it has 4."
     ],
     [
-     253.29,
+     238.36,
      "Nature is full of symmetry."
     ],
     [
-     255.19,
+     240.09,
      "A snowflake has 6 lines of symmetry, and rotational symmetry of order 6."
     ],
     [
-     260.81,
+     245.26,
      "Most starfish have 5 arms, so they have rotational symmetry of order 5."
     ],
     [
-     266.5,
+     250.41,
      "And the recycling symbol has 3 arrows."
     ],
     [
-     269.2,
+     252.73,
      "It has rotational symmetry of order 3, but no lines of symmetry at all."
     ],
     [
-     274.79,
+     257.63,
      "One last question."
     ],
     [
-     276.03,
+     258.71,
      "Which shape has rotational symmetry, but no lines of symmetry: a parallelogram, an isosceles triangle, or a square?"
     ],
     [
-     283.97,
+     265.6,
      "Pause the video and answer."
     ],
     [
-     287.23,
+     268.62,
      "It is the parallelogram."
     ],
     [
-     288.84,
+     270.03,
      "It has no fold lines, but it fits onto itself after a half turn."
     ],
     [
-     293.68,
+     274.36,
      "To remember: a line of symmetry is a fold line."
     ],
     [
-     296.84,
+     277.13,
      "The two halves match exactly."
     ],
     [
-     299.35,
+     279.4,
      "The order of rotational symmetry is the number of times a shape fits in one full turn."
     ],
     [
-     305.76,
+     284.99,
      "Order 1 means no rotational symmetry."
     ],
     [
-     309.05,
+     287.93,
      "A regular polygon with n sides has n lines of symmetry, and order n."
     ],
     [
-     314.11,
+     292.44,
      "Great work! Now practise lesson 8.1 on Camday."
     ]
    ],
    "times": {
-    "8.1-k1": 27.63,
-    "8.1-k2": 81.25,
-    "8.1-k3": 123.84,
-    "8.1-k4": 286.18
+    "8.1-k1": 39.52,
+    "8.1-k2": 87.0,
+    "8.1-k3": 124.22,
+    "8.1-k4": 267.57
    },
-   "up": true
+   "chapters": [
+    [
+     21.66,
+     "Signs and shapes"
+    ],
+    [
+     40.32,
+     "Fold lines of a hexagon"
+    ],
+    [
+     50.24,
+     "Reflection"
+    ],
+    [
+     62.91,
+     "Line symmetry"
+    ],
+    [
+     87.8,
+     "Check: equilateral triangle"
+    ],
+    [
+     95.53,
+     "Rotational symmetry"
+    ],
+    [
+     125.02,
+     "Check: turning a rectangle"
+    ],
+    [
+     144.5,
+     "How do I find the symmetry of a shape?"
+    ],
+    [
+     167.74,
+     "A parallelogram"
+    ],
+    [
+     183.5,
+     "A kite"
+    ],
+    [
+     197.72,
+     "Completing a pattern"
+    ],
+    [
+     219.14,
+     "Spot the mistake"
+    ],
+    [
+     238.11,
+     "Symmetry in nature"
+    ],
+    [
+     257.38,
+     "Quick check"
+    ],
+    [
+     274.11,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "8.1-k1": 21.66,
+    "8.1-k2": 62.91,
+    "8.1-k3": 95.53,
+    "8.1-k4": 238.11
+   },
+   "up": true,
+   "burned": true
   },
   "14.4": {
    "src": "media/mv/s7/14-4.mp4",

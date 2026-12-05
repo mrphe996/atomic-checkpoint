@@ -1,351 +1,371 @@
 1
-00:00:07,880 --> 00:00:09,930
-Many road signs are symmetrical.
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
 
 2
-00:00:09,980 --> 00:00:15,270
-A stop sign is a regular octagon, and a warning sign is often a triangle.
+00:00:01,710 --> 00:00:02,520
+Stage 7 Maths.
 
 3
-00:00:15,320 --> 00:00:17,140
-Here is a regular hexagon.
+00:00:02,570 --> 00:00:05,600
+Lesson 8.1: Identifying the symmetry of 2D shapes.
 
 4
-00:00:17,190 --> 00:00:21,280
-All 6 sides are equal, and all 6 angles are equal.
+00:00:05,650 --> 00:00:12,430
+In this lesson, you will learn to identify lines of symmetry and the order of rotational symmetry of 2D shapes.
 
 5
-00:00:21,330 --> 00:00:25,090
-How many lines of symmetry does a regular hexagon have?
+00:00:12,480 --> 00:00:21,860
+We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.
 
 6
-00:00:25,140 --> 00:00:28,630
-Pause the video and count them.
+00:00:21,910 --> 00:00:23,760
+Many road signs are symmetrical.
 
 7
-00:00:28,680 --> 00:00:31,050
-A line of symmetry is a fold line.
+00:00:23,810 --> 00:00:28,670
+A stop sign is a regular octagon, and a warning sign is often a triangle.
 
 8
-00:00:31,100 --> 00:00:33,880
-3 of them join opposite corners.
+00:00:28,720 --> 00:00:30,280
+Here is a regular hexagon.
 
 9
-00:00:33,930 --> 00:00:36,960
-3 more join the middles of opposite sides.
+00:00:30,330 --> 00:00:33,950
+All 6 sides are equal, and all 6 angles are equal.
 
 10
-00:00:37,010 --> 00:00:39,780
-That makes 6 lines of symmetry.
+00:00:34,000 --> 00:00:37,250
+How many lines of symmetry does a regular hexagon have?
 
 11
-00:00:39,830 --> 00:00:46,820
-Remember: in a reflection, every point and its image are the same distance from the mirror line.
+00:00:37,300 --> 00:00:40,520
+Pause the video and count them.
 
 12
-00:00:46,870 --> 00:00:50,380
-The capital letter A has a vertical line of symmetry.
+00:00:40,570 --> 00:00:42,610
+A line of symmetry is a fold line.
 
 13
-00:00:50,430 --> 00:00:54,430
-The left half is the mirror image of the right half.
+00:00:42,660 --> 00:00:45,120
+3 of them join opposite corners.
 
 14
-00:00:54,480 --> 00:00:59,930
-A shape has line symmetry if a line cuts it into two halves that are mirror images.
+00:00:45,170 --> 00:00:47,870
+3 more join the middles of opposite sides.
 
 15
-00:00:59,980 --> 00:01:03,800
-Fold along the line, and the halves match exactly.
+00:00:47,920 --> 00:00:50,440
+That makes 6 lines of symmetry.
 
 16
-00:01:03,850 --> 00:01:06,190
-This T shape has 1 line of symmetry.
+00:00:50,490 --> 00:00:56,700
+Remember: in a reflection, every point and its image are the same distance from the mirror line.
 
 17
-00:01:06,240 --> 00:01:08,600
-We draw it as a dashed line.
+00:00:56,750 --> 00:00:59,660
+The capital letter A has a vertical line of symmetry.
 
 18
-00:01:08,650 --> 00:01:14,080
-A rectangle has 2 lines of symmetry: one vertical and one horizontal.
+00:00:59,710 --> 00:01:03,110
+The left half is the mirror image of the right half.
 
 19
-00:01:14,130 --> 00:01:14,770
-Your turn.
+00:01:03,160 --> 00:01:07,980
+A shape has line symmetry if a line cuts it into two halves that are mirror images.
 
 20
-00:01:14,820 --> 00:01:18,990
-How many lines of symmetry does an equilateral triangle have?
+00:01:08,030 --> 00:01:11,470
+Fold along the line, and the halves match exactly.
 
 21
-00:01:19,040 --> 00:01:22,250
-Pause the video and try it.
+00:01:11,520 --> 00:01:13,650
+This T shape has 1 line of symmetry.
 
 22
-00:01:22,300 --> 00:01:26,820
-Each line goes from a corner to the middle of the opposite side.
+00:01:13,700 --> 00:01:15,900
+We draw it as a dashed line.
 
 23
-00:01:26,870 --> 00:01:31,220
-There are 3 corners, so there are 3 lines of symmetry.
+00:01:15,950 --> 00:01:20,720
+A rectangle has 2 lines of symmetry: one vertical and one horizontal.
 
 24
-00:01:31,270 --> 00:01:33,520
-Now turn a shape about its centre.
-
-25
-00:01:33,570 --> 00:01:40,490
-A shape has rotational symmetry if it looks exactly the same more than once during a full turn.
-
-26
-00:01:40,540 --> 00:01:47,180
-The order of rotational symmetry is the number of times it looks the same in one full turn.
-
-27
-00:01:47,230 --> 00:01:49,800
-Follow the red corner of this square.
-
-28
-00:01:49,850 --> 00:01:53,420
-After each quarter turn, the square looks the same.
-
-29
-00:01:53,470 --> 00:01:56,450
-It fits 4 times, so the order is 4.
-
-30
-00:01:56,500 --> 00:01:57,140
+00:01:20,770 --> 00:01:21,320
 Your turn.
 
+25
+00:01:21,370 --> 00:01:24,980
+How many lines of symmetry does an equilateral triangle have?
+
+26
+00:01:25,030 --> 00:01:28,000
+Pause the video and try it.
+
+27
+00:01:28,050 --> 00:01:31,900
+Each line goes from a corner to the middle of the opposite side.
+
+28
+00:01:31,950 --> 00:01:35,730
+There are 3 corners, so there are 3 lines of symmetry.
+
+29
+00:01:35,780 --> 00:01:37,750
+Now turn a shape about its centre.
+
+30
+00:01:37,800 --> 00:01:43,920
+A shape has rotational symmetry if it looks exactly the same more than once during a full turn.
+
 31
-00:01:57,190 --> 00:02:01,010
-What is the order of rotational symmetry of a rectangle?
+00:01:43,970 --> 00:01:49,610
+The order of rotational symmetry is the number of times it looks the same in one full turn.
 
 32
-00:02:01,060 --> 00:02:04,840
-Pause the video and think about it.
+00:01:49,660 --> 00:01:51,890
+Follow the red corner of this square.
 
 33
-00:02:04,890 --> 00:02:09,580
-After a quarter turn, the rectangle stands upright, so it does not fit.
+00:01:51,940 --> 00:01:55,020
+After each quarter turn, the square looks the same.
 
 34
-00:02:09,630 --> 00:02:11,380
-After a half turn, it fits.
+00:01:55,070 --> 00:01:57,720
+It fits 4 times, so the order is 4.
 
 35
-00:02:11,430 --> 00:02:14,140
-After a full turn, it fits again.
+00:01:57,770 --> 00:01:58,320
+Your turn.
 
 36
-00:02:14,190 --> 00:02:16,420
-It fits 2 times in a full turn.
+00:01:58,370 --> 00:02:01,710
+What is the order of rotational symmetry of a rectangle?
 
 37
-00:02:16,470 --> 00:02:19,770
-The order of rotational symmetry is 2.
+00:02:01,760 --> 00:02:05,220
+Pause the video and think about it.
 
 38
-00:02:19,820 --> 00:02:24,080
-If a shape only fits once, after the full turn, its order is 1.
+00:02:05,270 --> 00:02:09,270
+After a quarter turn, the rectangle stands upright, so it does not fit.
 
 39
-00:02:24,130 --> 00:02:27,170
-We say it has no rotational symmetry.
+00:02:09,320 --> 00:02:10,810
+After a half turn, it fits.
 
 40
-00:02:27,220 --> 00:02:28,540
-Here is the method.
+00:02:10,860 --> 00:02:13,240
+After a full turn, it fits again.
 
 41
-00:02:28,590 --> 00:02:30,570
-Step 1: look for fold lines.
+00:02:13,290 --> 00:02:15,210
+It fits 2 times in a full turn.
 
 42
-00:02:30,620 --> 00:02:34,380
-Test vertical, horizontal and diagonal lines.
+00:02:15,260 --> 00:02:18,190
+The order of rotational symmetry is 2.
 
 43
-00:02:34,430 --> 00:02:41,020
-Step 2: turn the shape about its centre, and count how many times it fits in a full turn.
+00:02:18,240 --> 00:02:21,940
+If a shape only fits once, after the full turn, its order is 1.
 
 44
-00:02:41,070 --> 00:02:45,970
-Step 3: write both answers: the number of lines, and the order.
+00:02:21,990 --> 00:02:24,700
+We say it has no rotational symmetry.
 
 45
-00:02:46,020 --> 00:02:53,660
-A useful fact: a regular polygon with n sides has n lines of symmetry, and rotational symmetry of order n.
+00:02:24,750 --> 00:02:25,880
+Here is the method.
 
 46
-00:02:53,710 --> 00:02:57,120
-Describe the symmetry of a parallelogram.
+00:02:25,930 --> 00:02:27,630
+Step 1: look for fold lines.
 
 47
-00:02:57,170 --> 00:02:58,140
-Try folding it.
+00:02:27,680 --> 00:02:30,980
+Test vertical, horizontal and diagonal lines.
 
 48
-00:02:58,190 --> 00:03:02,280
-No fold line works, because the slanted sides do not line up.
+00:02:31,030 --> 00:02:36,860
+Step 2: turn the shape about its centre, and count how many times it fits in a full turn.
 
 49
-00:03:02,330 --> 00:03:04,730
-It has no lines of symmetry.
+00:02:36,910 --> 00:02:41,260
+Step 3: write both answers: the number of lines, and the order.
 
 50
-00:03:04,780 --> 00:03:05,550
-Now turn it.
+00:02:41,310 --> 00:02:47,940
+A useful fact: a regular polygon with n sides has n lines of symmetry, and rotational symmetry of order n.
 
 51
-00:03:05,600 --> 00:03:08,240
-After a half turn, it fits onto itself.
+00:02:47,990 --> 00:02:51,070
+Describe the symmetry of a parallelogram.
 
 52
-00:03:08,290 --> 00:03:11,610
-So it has rotational symmetry of order 2.
+00:02:51,120 --> 00:02:51,950
+Try folding it.
 
 53
-00:03:11,660 --> 00:03:14,130
-Describe the symmetry of a kite.
+00:02:52,000 --> 00:02:55,530
+No fold line works, because the slanted sides do not line up.
 
 54
-00:03:14,180 --> 00:03:16,210
-A kite has 1 line of symmetry.
+00:02:55,580 --> 00:02:57,720
+It has no lines of symmetry.
 
 55
-00:03:16,260 --> 00:03:20,860
-It goes through the two corners where the equal sides meet.
+00:02:57,770 --> 00:02:58,430
+Now turn it.
 
 56
-00:03:20,910 --> 00:03:24,170
-No turn fits it onto itself, except a full turn.
+00:02:58,480 --> 00:03:00,730
+After a half turn, it fits onto itself.
 
 57
-00:03:24,220 --> 00:03:27,610
-So the order is 1: no rotational symmetry.
+00:03:00,780 --> 00:03:03,700
+So it has rotational symmetry of order 2.
 
 58
-00:03:27,660 --> 00:03:30,020
-2 squares are shaded on this grid.
+00:03:03,750 --> 00:03:06,160
+Describe the symmetry of a kite.
 
 59
-00:03:30,070 --> 00:03:38,170
-Shade more squares, so that the pattern has 2 lines of symmetry: the vertical line and the horizontal line.
+00:03:06,210 --> 00:03:07,950
+A kite has 1 line of symmetry.
 
 60
-00:03:38,220 --> 00:03:42,020
-First, reflect each shaded square in the vertical line.
+00:03:08,000 --> 00:03:12,020
+It goes through the two corners where the equal sides meet.
 
 61
-00:03:42,070 --> 00:03:44,330
-That gives 2 new squares.
+00:03:12,070 --> 00:03:14,870
+No turn fits it onto itself, except a full turn.
 
 62
-00:03:44,380 --> 00:03:48,030
-Then reflect all 4 squares in the horizontal line.
+00:03:14,920 --> 00:03:17,920
+So the order is 1: no rotational symmetry.
 
 63
-00:03:48,080 --> 00:03:49,360
-That gives 4 more.
+00:03:17,970 --> 00:03:20,000
+2 squares are shaded on this grid.
 
 64
-00:03:49,410 --> 00:03:51,830
-We shaded 6 extra squares.
+00:03:20,050 --> 00:03:27,120
+Shade more squares, so that the pattern has 2 lines of symmetry: the vertical line and the horizontal line.
 
 65
-00:03:51,880 --> 00:03:55,190
-How many lines of symmetry does a rectangle have?
+00:03:27,170 --> 00:03:30,580
+First, reflect each shaded square in the vertical line.
 
 66
-00:03:55,240 --> 00:03:56,700
-Here is Sam's working.
+00:03:30,630 --> 00:03:32,710
+That gives 2 new squares.
 
 67
-00:03:56,750 --> 00:03:59,170
-Which line goes wrong first?
+00:03:32,760 --> 00:03:35,950
+Then reflect all 4 squares in the horizontal line.
 
 68
-00:03:59,220 --> 00:04:00,270
-Line 2 is wrong.
+00:03:36,000 --> 00:03:37,110
+That gives 4 more.
 
 69
-00:04:00,320 --> 00:04:04,590
-Fold a rectangle along a diagonal, and the corners do not meet.
+00:03:37,160 --> 00:03:39,340
+We shaded 6 extra squares.
 
 70
-00:04:04,640 --> 00:04:07,670
-A diagonal is not a line of symmetry.
+00:03:39,390 --> 00:03:42,300
+How many lines of symmetry does a rectangle have?
 
 71
-00:04:07,720 --> 00:04:10,570
-A rectangle has only 2 lines of symmetry.
+00:03:42,350 --> 00:03:43,630
+Here is Sam's working.
 
 72
-00:04:10,620 --> 00:04:13,240
-A square is special: it has 4.
+00:03:43,680 --> 00:03:45,860
+Which line goes wrong first?
 
 73
-00:04:13,290 --> 00:04:15,140
-Nature is full of symmetry.
+00:03:45,910 --> 00:03:46,820
+Line 2 is wrong.
 
 74
-00:04:15,190 --> 00:04:20,760
-A snowflake has 6 lines of symmetry, and rotational symmetry of order 6.
+00:03:46,870 --> 00:03:50,610
+Fold a rectangle along a diagonal, and the corners do not meet.
 
 75
-00:04:20,810 --> 00:04:26,450
-Most starfish have 5 arms, so they have rotational symmetry of order 5.
+00:03:50,660 --> 00:03:53,380
+A diagonal is not a line of symmetry.
 
 76
-00:04:26,500 --> 00:04:29,150
-And the recycling symbol has 3 arrows.
+00:03:53,430 --> 00:03:55,910
+A rectangle has only 2 lines of symmetry.
 
 77
-00:04:29,200 --> 00:04:34,740
-It has rotational symmetry of order 3, but no lines of symmetry at all.
+00:03:55,960 --> 00:03:58,310
+A square is special: it has 4.
 
 78
-00:04:34,790 --> 00:04:35,980
-One last question.
+00:03:58,360 --> 00:04:00,040
+Nature is full of symmetry.
 
 79
-00:04:36,030 --> 00:04:43,920
-Which shape has rotational symmetry, but no lines of symmetry: a parallelogram, an isosceles triangle, or a square?
+00:04:00,090 --> 00:04:05,210
+A snowflake has 6 lines of symmetry, and rotational symmetry of order 6.
 
 80
-00:04:43,970 --> 00:04:47,180
-Pause the video and answer.
+00:04:05,260 --> 00:04:10,360
+Most starfish have 5 arms, so they have rotational symmetry of order 5.
 
 81
-00:04:47,230 --> 00:04:48,790
-It is the parallelogram.
+00:04:10,410 --> 00:04:12,680
+And the recycling symbol has 3 arrows.
 
 82
-00:04:48,840 --> 00:04:53,630
-It has no fold lines, but it fits onto itself after a half turn.
+00:04:12,730 --> 00:04:17,580
+It has rotational symmetry of order 3, but no lines of symmetry at all.
 
 83
-00:04:53,680 --> 00:04:56,790
-To remember: a line of symmetry is a fold line.
+00:04:17,630 --> 00:04:18,660
+One last question.
 
 84
-00:04:56,840 --> 00:04:59,300
-The two halves match exactly.
+00:04:18,710 --> 00:04:25,550
+Which shape has rotational symmetry, but no lines of symmetry: a parallelogram, an isosceles triangle, or a square?
 
 85
-00:04:59,350 --> 00:05:05,710
-The order of rotational symmetry is the number of times a shape fits in one full turn.
+00:04:25,600 --> 00:04:28,570
+Pause the video and answer.
 
 86
-00:05:05,760 --> 00:05:09,000
-Order 1 means no rotational symmetry.
+00:04:28,620 --> 00:04:29,980
+It is the parallelogram.
 
 87
-00:05:09,050 --> 00:05:14,060
-A regular polygon with n sides has n lines of symmetry, and order n.
+00:04:30,030 --> 00:04:34,310
+It has no fold lines, but it fits onto itself after a half turn.
 
 88
-00:05:14,110 --> 00:05:19,270
+00:04:34,360 --> 00:04:37,080
+To remember: a line of symmetry is a fold line.
+
+89
+00:04:37,130 --> 00:04:39,350
+The two halves match exactly.
+
+90
+00:04:39,400 --> 00:04:44,940
+The order of rotational symmetry is the number of times a shape fits in one full turn.
+
+91
+00:04:44,990 --> 00:04:47,880
+Order 1 means no rotational symmetry.
+
+92
+00:04:47,930 --> 00:04:52,390
+A regular polygon with n sides has n lines of symmetry, and order n.
+
+93
+00:04:52,440 --> 00:04:58,390
 Great work! Now practise lesson 8.1 on Camday.
