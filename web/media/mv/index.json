@@ -9409,810 +9409,988 @@
    "burned": true
   },
   "5.1": {
-   "src": "media/mv/s7/5-1.mp4",
+   "src": "media/mv/s7/5-1.mp4?v=11902974",
    "poster": "media/mv/s7/5-1_poster.jpg",
    "srt": "media/mv/s7/5-1.srt",
-   "dur": 315.92,
+   "dur": 294.72,
    "captions": [
     [
-     7.02,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.76,
+     "Stage 7 Maths."
+    ],
+    [
+     2.67,
+     "Lesson 5.1: A sum of 360°."
+    ],
+    [
+     4.35,
+     "In this lesson, you will learn that angles at a point add up to 360 degrees and use this to find missing angles."
+    ],
+    [
+     11.58,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     21.41,
      "A round pizza is cut from the centre into 4 slices."
     ],
     [
-     10.99,
+     24.88,
      "Three of the slices have angles of 95 degrees, 120 degrees and 80 degrees at the centre."
     ],
     [
-     18.4,
+     31.42,
      "What angle does the last slice make?"
     ],
     [
-     20.82,
+     33.56,
      "Pause the video and work it out."
     ],
     [
-     24.38,
+     36.87,
      "All the way round the centre is one full turn."
     ],
     [
-     27.73,
+     39.8,
      "A full turn is 360 degrees."
     ],
     [
-     30.25,
+     42.07,
      "The three slices we know add up to 295 degrees."
     ],
     [
-     34.6,
+     45.86,
      "360 minus 295 is 65."
     ],
     [
-     36.54,
+     47.53,
      "The last slice has an angle of 65 degrees."
     ],
     [
-     41.18,
+     51.59,
      "Remember: angles on a straight line add up to 180 degrees."
     ],
     [
-     45.52,
+     55.4,
      "That is half a turn."
     ],
     [
-     47.56,
+     57.26,
      "If one angle is 128 degrees, the other is 180 minus 128, which is 52 degrees."
     ],
     [
-     55.34,
+     64.14,
      "The angles around a point always add up to 360 degrees."
     ],
     [
-     60.22,
+     68.53,
      "Here, two of the angles are 140 degrees and 85 degrees."
     ],
     [
-     64.72,
+     72.43,
      "Find angle b."
     ],
     [
-     66.34,
+     73.9,
      "140 plus 85 is 225."
     ],
     [
-     68.84,
+     76.06,
      "360 minus 225 is 135."
     ],
     [
-     71.61,
+     78.45,
      "So b is 135 degrees."
     ],
     [
-     74.79,
+     81.27,
      "Your turn."
     ],
     [
-     75.57,
+     81.94,
      "Three angles around a point are 200 degrees, 95 degrees, and y."
     ],
     [
-     80.42,
+     86.17,
      "Find y."
     ],
     [
-     80.96,
+     86.64,
      "Pause the video and try it."
     ],
     [
-     84.45,
+     89.85,
      "200 plus 95 is 295."
     ],
     [
-     86.86,
+     91.98,
      "360 minus 295 is 65."
     ],
     [
-     89.41,
+     94.22,
      "So y is 65 degrees."
     ],
     [
-     92.38,
+     96.9,
      "A quadrilateral is a shape with 4 straight sides."
     ],
     [
-     95.91,
+     99.96,
      "Draw a diagonal, and it splits into 2 triangles."
     ],
     [
-     99.92,
+     103.51,
      "The angles in each triangle add up to 180 degrees."
     ],
     [
-     104.0,
+     107.11,
      "So the angles in a quadrilateral add up to 2 times 180, which is 360 degrees."
     ],
     [
-     110.83,
+     113.21,
      "In this one, 74 plus 106 plus 82 is 262."
     ],
     [
-     115.33,
+     117.09,
      "360 minus 262 is 98."
     ],
     [
-     117.58,
+     119.02,
      "So angle d is 98 degrees."
     ],
     [
-     120.94,
+     122.0,
      "Here is the method."
     ],
     [
-     122.59,
+     123.42,
      "Step 1: decide which fact to use."
     ],
     [
-     125.46,
+     125.89,
      "A straight line is 180."
     ],
     [
-     127.46,
+     127.61,
      "Around a point is 360."
     ],
     [
-     129.37,
+     129.26,
      "A triangle is 180."
     ],
     [
-     130.93,
+     130.6,
      "A quadrilateral is 360."
     ],
     [
-     133.48,
+     132.87,
      "Step 2: add the angles you know."
     ],
     [
-     136.4,
+     135.5,
      "Step 3: subtract from the total."
     ],
     [
-     139.32,
+     138.15,
      "Step 4: check that your answer looks sensible on the diagram."
     ],
     [
-     144.24,
+     142.51,
      "Five equal angles meet at a point."
     ],
     [
-     146.54,
+     144.47,
      "How big is each one?"
     ],
     [
-     148.45,
+     146.17,
      "The total is 360 degrees."
     ],
     [
-     150.72,
+     148.15,
      "Share it equally: 360 divided by 5 is 72."
     ],
     [
-     154.46,
+     151.4,
      "Each angle is 72 degrees."
     ],
     [
-     157.28,
+     153.93,
      "Around a point, the angles are 2 x, 3 x, 100 degrees and 80 degrees."
     ],
     [
-     162.92,
+     158.78,
      "Find x."
     ],
     [
-     164.06,
+     159.83,
      "They add up to 360."
     ],
     [
-     166.07,
+     161.6,
      "2 x plus 3 x plus 100 plus 80 equals 360."
     ],
     [
-     170.97,
+     165.96,
      "Collect like terms: 5 x plus 180 equals 360."
     ],
     [
-     175.58,
+     169.95,
      "Subtract 180: 5 x equals 180."
     ],
     [
-     179.18,
+     173.13,
      "Divide by 5."
     ],
     [
-     180.31,
+     174.11,
      "x equals 36."
     ],
     [
-     181.99,
+     175.65,
      "Your turn."
     ],
     [
-     182.69,
+     176.24,
      "A quadrilateral has three right angles."
     ],
     [
-     185.42,
+     178.57,
      "What is the fourth angle?"
     ],
     [
-     187.17,
+     180.07,
      "Pause and work it out."
     ],
     [
-     190.11,
+     182.78,
      "Three right angles make 3 times 90, which is 270."
     ],
     [
-     194.44,
+     186.56,
      "360 minus 270 is 90."
     ],
     [
-     196.2,
+     188.11,
      "The fourth angle is a right angle too."
     ],
     [
-     199.56,
+     191.04,
      "The shape is a rectangle."
     ],
     [
-     202.32,
+     193.52,
      "What is the smaller angle between the hands of a clock at 4 o'clock?"
     ],
     [
-     207.6,
+     198.22,
      "The 12 hour marks share 360 degrees."
     ],
     [
-     210.91,
+     201.13,
      "360 divided by 12 is 30 degrees between each pair of marks."
     ],
     [
-     216.87,
+     206.43,
      "From 12 to 4 is 4 marks."
     ],
     [
-     219.37,
+     208.62,
      "4 times 30 is 120."
     ],
     [
-     221.25,
+     210.26,
      "The angle is 120 degrees."
     ],
     [
-     224.41,
+     213.09,
      "Three angles around a point are 150 degrees, 90 degrees, and a."
     ],
     [
-     229.26,
+     217.34,
      "Here is Leo's working."
     ],
     [
-     230.95,
+     218.82,
      "Which line goes wrong first?"
     ],
     [
-     233.66,
+     221.26,
      "Line 2 is wrong."
     ],
     [
-     234.96,
+     222.37,
      "Angles around a point add up to 360 degrees, not 180."
     ],
     [
-     239.29,
+     226.06,
      "And an angle cannot be negative."
     ],
     [
-     242.45,
+     228.84,
      "360 minus 240 is 120."
     ],
     [
-     245.06,
+     231.16,
      "So a is 120 degrees."
     ],
     [
-     248.1,
+     233.92,
      "Why are there 360 degrees in a full turn?"
     ],
     [
-     251.27,
+     236.61,
      "The idea is thought to come from ancient Babylon, about 4,000 years ago."
     ],
     [
-     256.84,
+     241.33,
      "The Babylonians counted in sixties."
     ],
     [
-     260.1,
+     244.18,
      "360 is a very handy number."
     ],
     [
-     262.63,
+     246.38,
      "It can be divided exactly by 2, 3, 4, 5, 6, 8, 9, 10 and 12."
     ],
     [
-     268.8,
+     251.82,
      "Skateboarders use the same number."
     ],
     [
-     271.4,
+     254.04,
      "A full spin in the air is called a 360."
     ],
     [
-     274.93,
+     257.14,
      "One last question."
     ],
     [
-     276.19,
+     258.23,
      "6 equal angles meet at a point."
     ],
     [
-     278.37,
+     260.11,
      "How big is each one?"
     ],
     [
-     279.77,
+     261.32,
      "Pause the video and answer."
     ],
     [
-     283.07,
+     264.36,
      "360 divided by 6 is 60."
     ],
     [
-     285.41,
+     266.36,
      "Each angle is 60 degrees."
     ],
     [
-     288.52,
+     269.07,
      "To remember: angles around a point add up to 360 degrees."
     ],
     [
-     293.55,
+     273.61,
      "Angles in a quadrilateral add up to 360 degrees, because it is made of 2 triangles."
     ],
     [
-     300.45,
+     279.59,
      "Angles on a straight line, and in a triangle, add up to 180 degrees."
     ],
     [
-     306.07,
+     284.56,
      "Add the angles you know, subtract from the total, then check."
     ],
     [
-     310.73,
+     288.69,
      "Great work! Now practise lesson 5.1 on Camday."
     ]
    ],
    "times": {
-    "5.1-k1": 23.33,
-    "5.1-k2": 83.4,
-    "5.1-k3": 189.06,
-    "5.1-k4": 282.02
+    "5.1-k1": 35.82,
+    "5.1-k2": 88.8,
+    "5.1-k3": 181.73,
+    "5.1-k4": 263.31
    },
-   "up": true
+   "chapters": [
+    [
+     21.16,
+     "Pizza slices"
+    ],
+    [
+     36.62,
+     "A full turn"
+    ],
+    [
+     51.34,
+     "Angles on a straight line"
+    ],
+    [
+     63.89,
+     "Angles around a point"
+    ],
+    [
+     89.6,
+     "Check: 200°, 95° and y"
+    ],
+    [
+     96.65,
+     "Angles in a quadrilateral"
+    ],
+    [
+     121.75,
+     "How do I find a missing angle?"
+    ],
+    [
+     142.26,
+     "Equal angles around a point"
+    ],
+    [
+     153.68,
+     "Using algebra"
+    ],
+    [
+     182.53,
+     "Check: three right angles"
+    ],
+    [
+     193.27,
+     "A clock"
+    ],
+    [
+     212.84,
+     "Spot the mistake"
+    ],
+    [
+     233.67,
+     "Why 360?"
+    ],
+    [
+     256.89,
+     "Quick check"
+    ],
+    [
+     268.82,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "5.1-k1": 21.16,
+    "5.1-k2": 63.89,
+    "5.1-k3": 153.68,
+    "5.1-k4": 233.67
+   },
+   "up": true,
+   "burned": true
   },
   "5.2": {
-   "src": "media/mv/s7/5-2.mp4",
+   "src": "media/mv/s7/5-2.mp4?v=12480908",
    "poster": "media/mv/s7/5-2_poster.jpg",
    "srt": "media/mv/s7/5-2.srt",
-   "dur": 323.08,
+   "dur": 303.6,
    "captions": [
     [
-     6.48,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 7 Maths."
+    ],
+    [
+     2.54,
+     "Lesson 5.2: Intersecting lines."
+    ],
+    [
+     4.41,
+     "In this lesson, you will learn to recognise angles on a straight line, vertically opposite angles and the angles of a triangle, and find missing angles."
+    ],
+    [
+     13.61,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     22.89,
      "Open a pair of scissors."
     ],
     [
-     8.12,
+     24.35,
      "The two blades cross, and they make 4 angles."
     ],
     [
-     11.76,
+     27.62,
      "Suppose you open the scissors so that one angle is 40 degrees."
     ],
     [
-     16.93,
+     32.16,
      "What is the angle next to it?"
     ],
     [
-     18.87,
+     33.74,
      "Pause the video and work it out."
     ],
     [
-     22.4,
+     36.89,
      "The 40 degree angle and the angle next to it sit on a straight line."
     ],
     [
-     27.59,
+     41.44,
      "So together they make 180 degrees."
     ],
     [
-     30.73,
+     44.27,
      "180 minus 40 is 140."
     ],
     [
-     32.82,
+     46.09,
      "The angle next to it is 140 degrees."
     ],
     [
-     37.13,
+     49.92,
      "And here is the surprise."
     ],
     [
-     39.09,
+     51.63,
      "The other two angles are 40 and 140 again."
     ],
     [
-     42.39,
+     54.5,
      "Let's see why."
     ],
     [
-     44.05,
+     56.0,
      "Remember two facts."
     ],
     [
-     45.52,
+     57.28,
      "Angles on a straight line add up to 180 degrees."
     ],
     [
-     49.79,
+     61.07,
      "And the angles of a triangle add up to 180 degrees."
     ],
     [
-     54.3,
+     64.96,
      "If two angles are 55 and 75, the third is 180 minus 130, which is 50 degrees."
     ],
     [
-     61.66,
+     71.39,
      "When two straight lines cross, we say they intersect."
     ],
     [
-     65.27,
+     74.52,
      "They make 4 angles."
     ],
     [
-     66.57,
+     75.65,
      "Call them a, b, c and d."
     ],
     [
-     68.75,
+     77.62,
      "The angles opposite each other are equal."
     ],
     [
-     71.58,
+     80.04,
      "They are called vertically opposite angles."
     ],
     [
-     74.54,
+     82.59,
      "So a equals c, and b equals d."
     ],
     [
-     77.16,
+     84.92,
      "Why?"
     ],
     [
-     77.45,
+     85.17,
      "a and b make a straight line, so a plus b is 180."
     ],
     [
-     80.99,
+     88.26,
      "b and c also make a straight line, so b plus c is 180."
     ],
     [
-     84.88,
+     91.66,
      "That means a and c must be equal."
     ],
     [
-     87.81,
+     94.28,
      "Your turn."
     ],
     [
-     88.54,
+     94.92,
      "Two lines cross, and one angle is 101 degrees."
     ],
     [
-     91.89,
+     97.82,
      "What is the angle next to it?"
     ],
     [
-     94.01,
+     99.66,
      "Pause the video and try it."
     ],
     [
-     97.38,
+     102.76,
      "Angles next to each other on a straight line add up to 180."
     ],
     [
-     102.78,
+     107.48,
      "180 minus 101 is 79 degrees."
     ],
     [
-     105.89,
+     110.27,
      "Lines that meet at 90 degrees are called perpendicular."
     ],
     [
-     110.12,
+     113.98,
      "All 4 angles are right angles."
     ],
     [
-     112.98,
+     116.55,
      "Parallel lines never meet."
     ],
     [
-     114.74,
+     118.14,
      "On a diagram, they are marked with arrows."
     ],
     [
-     118.15,
+     121.25,
      "A line that crosses parallel lines is called a transversal."
     ],
     [
-     122.33,
+     124.88,
      "It makes 8 angles, but there are only 2 different sizes."
     ],
     [
-     126.85,
+     128.88,
      "Corresponding angles are in matching positions, and they are equal."
     ],
     [
-     131.5,
+     132.89,
      "Alternate angles are on opposite sides of the transversal, between the parallel lines, and they are equal too."
     ],
     [
-     139.68,
+     140.02,
      "Here is the method."
     ],
     [
-     141.03,
+     141.18,
      "Step 1: mark the angles you know on the diagram."
     ],
     [
-     144.97,
+     144.63,
      "Step 2: use these facts."
     ],
     [
-     146.93,
+     146.32,
      "Vertically opposite angles are equal."
     ],
     [
-     149.96,
+     148.93,
      "A straight line is 180."
     ],
     [
-     151.84,
+     150.54,
      "Around a point is 360."
     ],
     [
-     154.19,
+     152.64,
      "Step 3: with parallel lines, corresponding angles and alternate angles are equal."
     ],
     [
-     160.59,
+     158.21,
      "Step 4: write the reason next to each answer."
     ],
     [
-     164.32,
+     161.58,
      "Two lines intersect."
     ],
     [
-     165.93,
+     162.97,
      "One angle is 118 degrees."
     ],
     [
-     167.94,
+     164.71,
      "Find the other three."
     ],
     [
-     170.18,
+     166.73,
      "The angle vertically opposite is equal, so it is 118 degrees."
     ],
     [
-     175.3,
+     171.39,
      "The angle next to it is on a straight line."
     ],
     [
-     179.13,
+     174.7,
      "180 minus 118 is 62 degrees."
     ],
     [
-     182.18,
+     177.4,
      "And the last angle is vertically opposite that one, so it is 62 degrees as well."
     ],
     [
-     188.4,
+     182.95,
      "Two vertically opposite angles are 3 x plus 10, and 70 degrees."
     ],
     [
-     193.45,
+     187.5,
      "Find x."
     ],
     [
-     194.56,
+     188.56,
      "Vertically opposite angles are equal."
     ],
     [
-     197.72,
+     191.32,
      "So 3 x plus 10 equals 70."
     ],
     [
-     200.4,
+     193.73,
      "Subtract 10."
     ],
     [
-     201.61,
+     194.77,
      "3 x equals 60."
     ],
     [
-     203.02,
+     195.99,
      "Divide by 3."
     ],
     [
-     204.22,
+     197.03,
      "x equals 20."
     ],
     [
-     205.98,
+     198.62,
      "Your turn."
     ],
     [
-     206.72,
+     199.27,
      "Two vertically opposite angles are 2 y, and 80 degrees."
     ],
     [
-     210.81,
+     202.82,
      "What is y?"
     ],
     [
-     211.55,
+     203.47,
      "Pause and work it out."
     ],
     [
-     214.58,
+     206.29,
      "They are equal, so 2 y equals 80."
     ],
     [
-     217.42,
+     208.75,
      "Divide by 2."
     ],
     [
-     218.45,
+     209.64,
      "y equals 40."
     ],
     [
-     220.04,
+     211.09,
      "A transversal crosses two parallel lines."
     ],
     [
-     223.14,
+     213.79,
      "One angle is 48 degrees."
     ],
     [
-     225.5,
+     215.91,
      "The alternate angle is equal."
     ],
     [
-     227.69,
+     217.83,
      "So it is also 48 degrees."
     ],
     [
-     230.12,
+     220.03,
      "The angle on a straight line with it is 180 minus 48, which is 132 degrees."
     ],
     [
-     237.17,
+     226.25,
      "Two lines cross."
     ],
     [
-     238.35,
+     227.25,
      "One angle is 35 degrees."
     ],
     [
-     240.13,
+     228.76,
      "Mia wants the angle vertically opposite it."
     ],
     [
-     243.31,
+     231.46,
      "Which line is wrong?"
     ],
     [
-     245.34,
+     233.26,
      "Line 1 is wrong."
     ],
     [
-     246.49,
+     234.3,
      "Vertically opposite angles are equal."
     ],
     [
-     249.16,
+     236.7,
      "It is the angles next to each other that add up to 180."
     ],
     [
-     253.68,
+     240.82,
      "So the vertically opposite angle is 35 degrees."
     ],
     [
-     257.89,
+     244.65,
      "Railway tracks are a famous example of parallel lines."
     ],
     [
-     261.93,
+     248.11,
      "On most of the world's railways, the two rails are exactly 1,435 millimetres apart."
     ],
     [
-     268.68,
+     253.98,
      "If the rails were not parallel, the gap would change, and the train would come off the track."
     ],
     [
-     275.33,
+     259.87,
      "The wooden sleepers under the rails cross them at right angles."
     ],
     [
-     279.69,
+     263.67,
      "They are perpendicular to the rails."
     ],
     [
-     282.74,
+     266.39,
      "One last question."
     ],
     [
-     284.04,
+     267.53,
      "Between two parallel lines, an angle is 57 degrees."
     ],
     [
-     287.73,
+     270.75,
      "What is its alternate angle?"
     ],
     [
-     289.75,
+     272.53,
      "Pause the video and answer."
     ],
     [
-     293.1,
+     275.63,
      "Alternate angles are equal."
     ],
     [
-     295.17,
+     277.41,
      "So the alternate angle is 57 degrees."
     ],
     [
-     298.55,
+     280.38,
      "To remember: vertically opposite angles are equal."
     ],
     [
-     302.63,
+     284.02,
      "Angles on a straight line add up to 180 degrees."
     ],
     [
-     306.41,
+     287.33,
      "Around a point, 360."
     ],
     [
-     308.54,
+     289.26,
      "Perpendicular lines meet at 90 degrees."
     ],
     [
-     312.24,
+     292.64,
      "With parallel lines, corresponding angles and alternate angles are equal."
     ],
     [
-     317.91,
+     297.6,
      "Great work! Now practise lesson 5.2 on Camday."
     ]
    ],
    "times": {
-    "5.2-k1": 21.35,
-    "5.2-k2": 96.33,
-    "5.2-k3": 213.53,
-    "5.2-k4": 292.05
+    "5.2-k1": 35.84,
+    "5.2-k2": 101.71,
+    "5.2-k3": 205.24,
+    "5.2-k4": 274.58
    },
-   "up": true
+   "chapters": [
+    [
+     22.64,
+     "Scissors"
+    ],
+    [
+     36.63,
+     "Next to 40°"
+    ],
+    [
+     55.75,
+     "Straight line and triangle"
+    ],
+    [
+     71.14,
+     "Vertically opposite angles"
+    ],
+    [
+     102.51,
+     "Check: next to 101°"
+    ],
+    [
+     110.02,
+     "Perpendicular and parallel lines"
+    ],
+    [
+     139.78,
+     "Angles where lines cross"
+    ],
+    [
+     161.33,
+     "All four angles"
+    ],
+    [
+     182.7,
+     "Using algebra"
+    ],
+    [
+     206.04,
+     "Check: 2y and 80°"
+    ],
+    [
+     210.84,
+     "Parallel lines"
+    ],
+    [
+     226.0,
+     "Spot the mistake"
+    ],
+    [
+     244.4,
+     "Railway tracks"
+    ],
+    [
+     266.14,
+     "Quick check"
+    ],
+    [
+     280.13,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "5.2-k1": 22.64,
+    "5.2-k2": 71.14,
+    "5.2-k3": 182.7,
+    "5.2-k4": 244.4
+   },
+   "up": true,
+   "burned": true
   },
   "6.1": {
    "src": "media/mv/s7/6-1.mp4",
@@ -11368,339 +11546,424 @@
    "up": true
   },
   "5.3": {
-   "src": "media/mv/s7/5-3.mp4",
+   "src": "media/mv/s7/5-3.mp4?v=12375331",
    "poster": "media/mv/s7/5-3_poster.jpg",
    "srt": "media/mv/s7/5-3.srt",
-   "dur": 317.08,
+   "dur": 298.68,
    "captions": [
     [
-     7.36,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 5.3: Drawing lines and quadrilaterals."
+    ],
+    [
+     5.3,
+     "In this lesson, you will learn to draw parallel and perpendicular lines and construct quadrilaterals accurately with a ruler and protractor."
+    ],
+    [
+     13.85,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     23.22,
      "A gardener wants a rectangular flower bed, 6 metres by 3 and a half metres."
     ],
     [
-     12.59,
+     27.75,
      "She has string, pegs and a tape measure."
     ],
     [
-     15.94,
+     30.72,
      "She measures the 4 sides correctly."
     ],
     [
-     18.49,
+     32.93,
      "But are the corners really right angles?"
     ],
     [
-     21.96,
+     36.0,
      "Which property guarantees that the corners are right angles?"
     ],
     [
-     26.19,
+     39.71,
      "Pause the video and choose."
     ],
     [
-     29.5,
+     42.78,
      "The answer is: the two diagonals are equal."
     ],
     [
-     32.42,
+     45.34,
      "A shape with the correct sides can still lean over, like a parallelogram."
     ],
     [
-     37.93,
+     50.24,
      "But when the two diagonals are the same length, the shape must be a rectangle, with 4 right angles."
     ],
     [
-     45.3,
+     56.74,
      "Remember how to use a protractor."
     ],
     [
-     47.5,
+     58.65,
      "Put its centre on the vertex of the angle."
     ],
     [
-     50.86,
+     61.62,
      "Line up zero with one arm of the angle."
     ],
     [
-     53.93,
+     64.4,
      "Then read from the scale that starts at zero."
     ],
     [
-     57.46,
+     67.46,
      "An acute angle must be less than 90 degrees, so if you read 130 and 50, choose 50."
     ],
     [
-     64.44,
+     73.58,
      "To draw a line perpendicular to another line, use a set square."
     ],
     [
-     68.68,
+     77.19,
      "Put one edge along the line, and draw along the other edge."
     ],
     [
-     73.2,
+     81.11,
      "You can also use a protractor."
     ],
     [
-     75.32,
+     83.03,
      "Put the centre on the point, and mark 90 degrees."
     ],
     [
-     79.33,
+     86.72,
      "To draw parallel lines, slide the set square along a ruler, and draw a line at each position."
     ],
     [
-     85.62,
+     92.22,
      "The lines stay the same distance apart."
     ],
     [
-     88.8,
+     95.07,
      "Your turn."
     ],
     [
-     89.49,
+     95.67,
      "On a diagram, what do lines marked with matching arrows tell you?"
     ],
     [
-     93.97,
+     99.53,
      "Pause the video and choose."
     ],
     [
-     97.24,
+     102.54,
      "Matching arrows mean the lines are parallel."
     ],
     [
-     100.27,
+     105.2,
      "Small squares in a corner mean a right angle, and matching dashes mean equal lengths."
     ],
     [
-     106.69,
+     110.88,
      "To draw a quadrilateral accurately, draw one side first."
     ],
     [
-     110.53,
+     114.2,
      "Then use a protractor for each angle, and a ruler for each length."
     ],
     [
-     115.62,
+     118.67,
      "Take this parallelogram."
     ],
     [
-     117.41,
+     120.24,
      "Draw the base, 6 centimetres long."
     ],
     [
-     120.51,
+     123.01,
      "At the left end, measure an angle of 63 degrees."
     ],
     [
-     124.33,
+     126.26,
      "At the right end, measure 117 degrees."
     ],
     [
-     127.9,
+     129.38,
      "Mark the sloping sides to the same length, and join the top."
     ],
     [
-     132.23,
+     133.15,
      "Notice that the two neighbouring angles add up to 180 degrees."
     ],
     [
-     137.25,
+     137.59,
      "Here is the method."
     ],
     [
-     138.58,
+     138.74,
      "Step 1: make a quick sketch, and label every length and angle you know."
     ],
     [
-     144.07,
+     143.58,
      "Step 2: draw the longest side you know with a ruler."
     ],
     [
-     148.23,
+     147.33,
      "Step 3: measure each angle at its ends with a protractor, and draw the next sides."
     ],
     [
-     154.55,
+     152.85,
      "Step 4: mark the lengths, join up, and check your drawing by measuring."
     ],
     [
-     160.1,
+     157.74,
      "Draw a rectangle 7 centimetres by 4 centimetres."
     ],
     [
-     163.7,
+     160.86,
      "First draw the side A B, 7 centimetres long."
     ],
     [
-     167.56,
+     164.27,
      "At A and at B, draw lines perpendicular to A B."
     ],
     [
-     171.14,
+     167.53,
      "Mark a point 4 centimetres up each line."
     ],
     [
-     173.95,
+     169.97,
      "Call the points D and C."
     ],
     [
-     176.19,
+     171.99,
      "Join D to C."
     ],
     [
-     177.02,
+     172.7,
      "Check: D C should be 7 centimetres long, and the diagonals should be equal."
     ],
     [
-     182.74,
+     177.72,
      "Amir draws a parallelogram with an angle of 50 degrees."
     ],
     [
-     186.71,
+     181.17,
      "What should the other angles be?"
     ],
     [
-     189.56,
+     183.72,
      "In a parallelogram, opposite angles are equal."
     ],
     [
-     192.97,
+     186.64,
      "So the opposite angle is 50 degrees."
     ],
     [
-     196.18,
+     189.47,
      "Neighbouring angles add up to 180 degrees."
     ],
     [
-     200.04,
+     192.97,
      "180 minus 50 is 130."
     ],
     [
-     201.88,
+     194.64,
      "The other two angles are 130 degrees each."
     ],
     [
-     206.28,
+     198.68,
      "Your turn."
     ],
     [
-     207.0,
+     199.3,
      "A parallelogram has an angle of 64 degrees."
     ],
     [
-     210.1,
+     201.97,
      "What is the angle next to it?"
     ],
     [
-     212.19,
+     203.77,
      "Pause and work it out."
     ],
     [
-     215.18,
+     206.54,
      "Neighbouring angles in a parallelogram add up to 180 degrees."
     ],
     [
-     220.58,
+     211.57,
      "180 minus 64 is 116 degrees."
     ],
     [
-     223.61,
+     214.43,
      "Kim draws an angle of 40 degrees at point A."
     ],
     [
-     226.85,
+     217.21,
      "Which line goes wrong first?"
     ],
     [
-     229.46,
+     219.54,
      "Line 2 is wrong."
     ],
     [
-     230.68,
+     220.58,
      "Kim read the wrong scale, so the angle she drew is really 140 degrees."
     ],
     [
-     236.57,
+     225.71,
      "Always use the scale that starts at zero on the arm of the angle."
     ],
     [
-     241.05,
+     229.6,
      "And check: 40 degrees is acute, so it must look smaller than a right angle."
     ],
     [
-     246.76,
+     234.64,
      "Builders need perfect right angles for walls and floors."
     ],
     [
-     250.54,
+     237.98,
      "Here is a trick they still use today."
     ],
     [
-     253.59,
+     240.73,
      "They make a triangle with sides of 3, 4 and 5 units."
     ],
     [
-     257.63,
+     244.24,
      "For example, 3 metres, 4 metres and 5 metres."
     ],
     [
-     261.67,
+     247.82,
      "The corner between the 3 side and the 4 side is always exactly 90 degrees."
     ],
     [
-     267.32,
+     252.76,
      "No protractor needed."
     ],
     [
-     269.48,
+     254.72,
      "One last question."
     ],
     [
-     270.68,
+     255.79,
      "What is true about the angles of a kite?"
     ],
     [
-     273.35,
+     258.17,
      "Pause the video and choose."
     ],
     [
-     276.56,
+     261.18,
      "A kite has one pair of equal opposite angles."
     ],
     [
-     279.42,
+     263.78,
      "It also has two pairs of equal sides next to each other."
     ],
     [
-     283.53,
+     267.57,
      "To remember: perpendicular lines meet at 90 degrees, and parallel lines never meet."
     ],
     [
-     290.25,
+     273.49,
      "Use a set square or a protractor for perpendicular lines, and a sliding set square for parallel lines."
     ],
     [
-     297.78,
+     280.11,
      "To draw a quadrilateral: sketch, draw one side, measure the angles, mark the lengths."
     ],
     [
-     304.08,
+     285.7,
      "Check with what you know: equal diagonals, equal opposite angles, and neighbours that add up to 180."
     ],
     [
-     311.99,
+     292.69,
      "Great work! Now practise lesson 5.3 on Camday."
     ]
    ],
    "times": {
-    "5.3-k1": 28.45,
-    "5.3-k2": 96.19,
-    "5.3-k3": 214.13,
-    "5.3-k4": 275.51
+    "5.3-k1": 41.73,
+    "5.3-k2": 101.49,
+    "5.3-k3": 205.49,
+    "5.3-k4": 260.13
    },
-   "up": true
+   "chapters": [
+    [
+     22.97,
+     "Marking out a garden bed"
+    ],
+    [
+     42.53,
+     "Measure the diagonals"
+    ],
+    [
+     56.49,
+     "Using a protractor"
+    ],
+    [
+     73.33,
+     "Perpendicular and parallel lines"
+    ],
+    [
+     102.29,
+     "Check: matching arrows"
+    ],
+    [
+     110.63,
+     "Drawing quadrilaterals accurately"
+    ],
+    [
+     137.34,
+     "How do I draw a quadrilateral?"
+    ],
+    [
+     157.49,
+     "A rectangle"
+    ],
+    [
+     177.47,
+     "Checking a drawing"
+    ],
+    [
+     206.28,
+     "Check: next to 64°"
+    ],
+    [
+     214.18,
+     "Spot the mistake"
+    ],
+    [
+     234.39,
+     "The builder's 3-4-5 trick"
+    ],
+    [
+     254.47,
+     "Quick check"
+    ],
+    [
+     267.32,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "5.3-k1": 22.97,
+    "5.3-k2": 73.33,
+    "5.3-k3": 177.47,
+    "5.3-k4": 234.39
+   },
+   "up": true,
+   "burned": true
   },
   "7.2": {
    "src": "media/mv/s7/7-2.mp4",
