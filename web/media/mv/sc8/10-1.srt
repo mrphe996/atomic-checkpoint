@@ -1,0 +1,287 @@
+1
+00:00:06,860 --> 00:00:10,140
+In a storm, you see the flash of lightning first.
+
+2
+00:00:10,190 --> 00:00:13,000
+A few seconds later, you hear the thunder.
+
+3
+00:00:13,050 --> 00:00:16,470
+Yet both happen at exactly the same moment.
+
+4
+00:00:16,520 --> 00:00:18,910
+What does this tell you about light?
+
+5
+00:00:18,960 --> 00:00:27,090
+By the end of this lesson, you will know how fast light travels, and how materials let it through.
+
+6
+00:00:27,140 --> 00:00:32,510
+Luminous objects give out their own light: the Sun, lamps, flames and fireflies.
+
+7
+00:00:32,560 --> 00:00:34,880
+Non-luminous objects make no light.
+
+8
+00:00:34,930 --> 00:00:42,060
+We see them only because they reflect light into our eyes, like the Moon, this page, or your face.
+
+9
+00:00:42,110 --> 00:00:44,560
+A beam of light is made of many rays.
+
+10
+00:00:44,610 --> 00:00:46,590
+A laser makes a parallel beam.
+
+11
+00:00:46,640 --> 00:00:49,830
+A torch makes a diverging beam that spreads out.
+
+12
+00:00:49,880 --> 00:00:55,380
+A magnifying glass makes a converging beam that comes together at a focus.
+
+13
+00:00:55,430 --> 00:00:56,050
+Your turn.
+
+14
+00:00:56,100 --> 00:00:59,530
+Match each object to the kind of light source it is.
+
+15
+00:00:59,580 --> 00:01:03,010
+Pause the video and match them.
+
+16
+00:01:03,060 --> 00:01:05,360
+Light travels in straight lines.
+
+17
+00:01:05,410 --> 00:01:10,270
+That is why objects cast shadows: they block light's straight path.
+
+18
+00:01:10,320 --> 00:01:14,450
+And light is fast: about 300,000 kilometres every second.
+
+19
+00:01:14,500 --> 00:01:18,600
+That is nearly a million times faster than sound.
+
+20
+00:01:18,650 --> 00:01:22,760
+Light from the Moon takes about 1.3 seconds to reach us.
+
+21
+00:01:22,810 --> 00:01:26,360
+Light from the Sun takes about 8 minutes.
+
+22
+00:01:26,410 --> 00:01:27,060
+Your turn.
+
+23
+00:01:27,110 --> 00:01:29,460
+Complete the sentence about light.
+
+24
+00:01:29,510 --> 00:01:33,880
+Pause the video and type the missing words.
+
+25
+00:01:33,930 --> 00:01:36,350
+A candle is lit at one end of a table.
+
+26
+00:01:36,400 --> 00:01:44,010
+Three cards, each with a small hole, stand in a line in front of it, so you can see the flame through all three holes.
+
+27
+00:01:44,060 --> 00:01:47,350
+Now one card is moved a little to the side.
+
+28
+00:01:47,400 --> 00:01:47,910
+Predict.
+
+29
+00:01:47,960 --> 00:01:49,850
+Can you still see the flame?
+
+30
+00:01:49,900 --> 00:01:53,130
+Pause the video and choose.
+
+31
+00:01:53,180 --> 00:01:53,330
+No.
+
+32
+00:01:53,380 --> 00:01:54,770
+The flame disappears.
+
+33
+00:01:54,820 --> 00:02:03,120
+Light cannot bend around the card: it travels in straight lines, and the holes are no longer in one straight line.
+
+34
+00:02:03,170 --> 00:02:07,890
+When light hits a material, it can pass through, which is transmitted.
+
+35
+00:02:07,940 --> 00:02:10,470
+It can bounce off, which is reflected.
+
+36
+00:02:10,520 --> 00:02:13,820
+Or it can be absorbed, turning into heat.
+
+37
+00:02:13,870 --> 00:02:20,060
+Transparent materials, like clear glass, let almost all light through, so you see clearly.
+
+38
+00:02:20,110 --> 00:02:25,670
+Translucent materials, like frosted glass, let some light through but scatter it.
+
+39
+00:02:25,720 --> 00:02:30,940
+Opaque materials, like wood, let none through, so they make shadows.
+
+40
+00:02:30,990 --> 00:02:31,630
+Your turn.
+
+41
+00:02:31,680 --> 00:02:34,600
+Match each material to how it treats light.
+
+42
+00:02:34,650 --> 00:02:38,140
+Pause the video and match them.
+
+43
+00:02:38,190 --> 00:02:40,290
+Light arrives almost at once.
+
+44
+00:02:40,340 --> 00:02:43,550
+Sound travels about 340 metres every second.
+
+45
+00:02:43,600 --> 00:02:47,630
+So count the seconds between the flash and the thunder.
+
+46
+00:02:47,680 --> 00:02:50,110
+Here, you count 3 seconds.
+
+47
+00:02:50,160 --> 00:02:50,670
+Predict.
+
+48
+00:02:50,720 --> 00:02:54,570
+Which is the best estimate of the distance to the storm?
+
+49
+00:02:54,620 --> 00:02:57,850
+Pause the video and choose.
+
+50
+00:02:57,900 --> 00:02:59,330
+About 1 kilometre.
+
+51
+00:02:59,380 --> 00:03:01,540
+340 times 3 is 1020 metres.
+
+52
+00:03:01,590 --> 00:03:09,300
+We can ignore light's travel time, because light is so fast it arrives almost instantly.
+
+53
+00:03:09,350 --> 00:03:13,060
+Some people think our eyes send out light to see things.
+
+54
+00:03:13,110 --> 00:03:13,870
+They do not.
+
+55
+00:03:13,920 --> 00:03:20,180
+We see an object when light from a source, or light reflected off the object, enters our eyes.
+
+56
+00:03:20,230 --> 00:03:24,090
+In a completely dark room, you see nothing at all.
+
+57
+00:03:24,140 --> 00:03:24,800
+Your turn.
+
+58
+00:03:24,850 --> 00:03:26,350
+Complete the sentence.
+
+59
+00:03:26,400 --> 00:03:30,730
+Pause the video and type the missing word.
+
+60
+00:03:30,780 --> 00:03:32,180
+Go back to the start.
+
+61
+00:03:32,230 --> 00:03:37,170
+Explain to yourself why the lightning comes first and the thunder later.
+
+62
+00:03:37,220 --> 00:03:42,550
+Then listen.
+
+63
+00:03:42,600 --> 00:03:46,230
+Light travels about a million times faster than sound.
+
+64
+00:03:46,280 --> 00:03:52,650
+The flash reaches you almost instantly, while the sound takes a few seconds to arrive.
+
+65
+00:03:52,700 --> 00:03:53,280
+Remember.
+
+66
+00:03:53,330 --> 00:03:57,930
+Luminous objects give out light; we see others by reflected light.
+
+67
+00:03:57,980 --> 00:04:00,950
+Light travels in straight lines, very fast.
+
+68
+00:04:01,000 --> 00:04:04,950
+Materials are transparent, translucent or opaque.
+
+69
+00:04:05,000 --> 00:04:05,640
+Your turn.
+
+70
+00:04:05,690 --> 00:04:07,200
+Use the speed of sound.
+
+71
+00:04:07,250 --> 00:04:11,060
+Pause the video and type the answer.
+
+72
+00:04:11,110 --> 00:04:16,430
+Great work! Now practise lesson 10.1 on Camday.
