@@ -396256,1382 +396256,6 @@
   }
  },
  "e1": {
-  "6.1": {
-   "src": "media/mv/e1/6-1.mp4?v=20280341",
-   "poster": "media/mv/e1/6-1_poster.jpg",
-   "srt": "media/mv/e1/6-1.srt",
-   "dur": 320.36,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     3.13,
-     "I'm Puddle."
-    ],
-    [
-     4.34,
-     "Stage 1 English."
-    ],
-    [
-     6.1,
-     "Lesson 6.1: My body."
-    ],
-    [
-     9.61,
-     "Hello!"
-    ],
-    [
-     10.21,
-     "Today we learn: My body."
-    ],
-    [
-     13.19,
-     "Listen, look, and say the words with me."
-    ],
-    [
-     17.55,
-     "Look!"
-    ],
-    [
-     18.44,
-     "Eyes."
-    ],
-    [
-     19.88,
-     "Eyes."
-    ],
-    [
-     20.82,
-     "Eyes."
-    ],
-    [
-     22.92,
-     "Say it with me."
-    ],
-    [
-     24.82,
-     "Eyes!"
-    ],
-    [
-     28.21,
-     "Great!"
-    ],
-    [
-     28.85,
-     "You see with them."
-    ],
-    [
-     30.79,
-     "Eyes!"
-    ],
-    [
-     32.48,
-     "Look!"
-    ],
-    [
-     33.45,
-     "Ears."
-    ],
-    [
-     34.97,
-     "Ears."
-    ],
-    [
-     35.97,
-     "Ears."
-    ],
-    [
-     38.13,
-     "Say it with me."
-    ],
-    [
-     39.92,
-     "Ears!"
-    ],
-    [
-     43.27,
-     "Great!"
-    ],
-    [
-     43.86,
-     "You hear with them."
-    ],
-    [
-     45.74,
-     "Ears!"
-    ],
-    [
-     47.39,
-     "Look!"
-    ],
-    [
-     48.22,
-     "A nose."
-    ],
-    [
-     49.94,
-     "Nose."
-    ],
-    [
-     50.95,
-     "Nose."
-    ],
-    [
-     53.1,
-     "Say it with me."
-    ],
-    [
-     55.03,
-     "Nose!"
-    ],
-    [
-     58.42,
-     "Great!"
-    ],
-    [
-     59.03,
-     "You smell with it."
-    ],
-    [
-     60.85,
-     "Nose!"
-    ],
-    [
-     62.5,
-     "Look!"
-    ],
-    [
-     63.24,
-     "A mouth."
-    ],
-    [
-     64.98,
-     "Mouth."
-    ],
-    [
-     65.71,
-     "Mouth."
-    ],
-    [
-     67.59,
-     "Say it with me."
-    ],
-    [
-     69.33,
-     "Mouth!"
-    ],
-    [
-     72.78,
-     "Great!"
-    ],
-    [
-     73.36,
-     "You eat and talk with it."
-    ],
-    [
-     75.76,
-     "Mouth!"
-    ],
-    [
-     77.49,
-     "Look!"
-    ],
-    [
-     78.37,
-     "Hands."
-    ],
-    [
-     79.97,
-     "Hands."
-    ],
-    [
-     81.1,
-     "Hands."
-    ],
-    [
-     83.37,
-     "Say it with me."
-    ],
-    [
-     85.18,
-     "Hands!"
-    ],
-    [
-     88.65,
-     "Great!"
-    ],
-    [
-     89.27,
-     "You hold things and clap with them."
-    ],
-    [
-     92.91,
-     "Hands!"
-    ],
-    [
-     94.69,
-     "Look!"
-    ],
-    [
-     95.67,
-     "Feet."
-    ],
-    [
-     97.2,
-     "Feet."
-    ],
-    [
-     98.18,
-     "Feet."
-    ],
-    [
-     100.31,
-     "Say it with me."
-    ],
-    [
-     102.18,
-     "Feet!"
-    ],
-    [
-     105.55,
-     "Great!"
-    ],
-    [
-     106.16,
-     "You walk and jump on them."
-    ],
-    [
-     108.78,
-     "Feet!"
-    ],
-    [
-     110.43,
-     "Quick check."
-    ],
-    [
-     111.65,
-     "Pause the video and choose."
-    ],
-    [
-     115.8,
-     "Eyes!"
-    ],
-    [
-     116.51,
-     "Well done."
-    ],
-    [
-     118.49,
-     "Now let's make a sentence."
-    ],
-    [
-     121.08,
-     "I hear with my ears."
-    ],
-    [
-     124.42,
-     "I hear with my ears."
-    ],
-    [
-     129.33,
-     "I see with my eyes."
-    ],
-    [
-     132.0,
-     "Your turn."
-    ],
-    [
-     132.94,
-     "I see with my eyes."
-    ],
-    [
-     138.07,
-     "Yes!"
-    ],
-    [
-     138.51,
-     "I see with my eyes."
-    ],
-    [
-     141.54,
-     "I hear with my ears."
-    ],
-    [
-     144.08,
-     "Your turn."
-    ],
-    [
-     145.07,
-     "I hear with my ears."
-    ],
-    [
-     150.41,
-     "Yes!"
-    ],
-    [
-     150.84,
-     "I hear with my ears."
-    ],
-    [
-     153.94,
-     "I smell with my nose."
-    ],
-    [
-     156.83,
-     "Your turn."
-    ],
-    [
-     157.81,
-     "I smell with my nose."
-    ],
-    [
-     163.21,
-     "Yes!"
-    ],
-    [
-     163.65,
-     "I smell with my nose."
-    ],
-    [
-     166.88,
-     "Listen and point."
-    ],
-    [
-     168.62,
-     "Where is the picture?"
-    ],
-    [
-     171.32,
-     "Point to eyes."
-    ],
-    [
-     173.09,
-     "Eyes."
-    ],
-    [
-     175.68,
-     "Here it is!"
-    ],
-    [
-     177.25,
-     "Eyes."
-    ],
-    [
-     178.52,
-     "Point to ears."
-    ],
-    [
-     180.1,
-     "Ears."
-    ],
-    [
-     182.61,
-     "Here it is!"
-    ],
-    [
-     184.17,
-     "Ears."
-    ],
-    [
-     185.43,
-     "Point to the nose."
-    ],
-    [
-     187.16,
-     "The nose."
-    ],
-    [
-     189.97,
-     "Here it is!"
-    ],
-    [
-     191.3,
-     "The nose."
-    ],
-    [
-     192.93,
-     "Point to the mouth."
-    ],
-    [
-     194.8,
-     "The mouth."
-    ],
-    [
-     197.73,
-     "Here it is!"
-    ],
-    [
-     198.93,
-     "The mouth."
-    ],
-    [
-     200.58,
-     "Point to hands."
-    ],
-    [
-     202.4,
-     "Hands."
-    ],
-    [
-     205.08,
-     "Here it is!"
-    ],
-    [
-     206.61,
-     "Hands."
-    ],
-    [
-     207.99,
-     "Point to feet."
-    ],
-    [
-     209.68,
-     "Feet."
-    ],
-    [
-     212.24,
-     "Here it is!"
-    ],
-    [
-     213.82,
-     "Feet."
-    ],
-    [
-     215.09,
-     "Now listen to a little story."
-    ],
-    [
-     217.89,
-     "Clap, clap, clap your hands."
-    ],
-    [
-     221.14,
-     "Say it with me."
-    ],
-    [
-     222.63,
-     "Clap, clap, clap your hands."
-    ],
-    [
-     228.35,
-     "Stamp, stamp, stamp your feet."
-    ],
-    [
-     231.9,
-     "Say it with me."
-    ],
-    [
-     233.3,
-     "Stamp, stamp, stamp your feet."
-    ],
-    [
-     239.07,
-     "Touch your nose and touch your ears."
-    ],
-    [
-     243.09,
-     "Say it with me."
-    ],
-    [
-     244.61,
-     "Touch your nose and touch your ears."
-    ],
-    [
-     251.21,
-     "Open your eyes."
-    ],
-    [
-     252.73,
-     "Now sit down!"
-    ],
-    [
-     254.6,
-     "Say it with me."
-    ],
-    [
-     256.13,
-     "Open your eyes."
-    ],
-    [
-     257.65,
-     "Now sit down!"
-    ],
-    [
-     261.93,
-     "One more question."
-    ],
-    [
-     263.67,
-     "Pause the video and choose."
-    ],
-    [
-     267.68,
-     "Your hands!"
-    ],
-    [
-     269.07,
-     "Well done."
-    ],
-    [
-     270.88,
-     "Let's say all our words again."
-    ],
-    [
-     274.22,
-     "Eyes!"
-    ],
-    [
-     277.12,
-     "Ears!"
-    ],
-    [
-     280.28,
-     "Nose!"
-    ],
-    [
-     283.48,
-     "Mouth!"
-    ],
-    [
-     286.15,
-     "Hands!"
-    ],
-    [
-     289.29,
-     "Feet!"
-    ],
-    [
-     291.9,
-     "What did we learn today?"
-    ],
-    [
-     294.75,
-     "New words: eyes, ears, nose, mouth, hands, feet."
-    ],
-    [
-     299.78,
-     "We said: I hear with my ears."
-    ],
-    [
-     303.02,
-     "And we read: Clap and stamp."
-    ],
-    [
-     306.15,
-     "You did a great job!"
-    ],
-    [
-     308.25,
-     "Goodbye!"
-    ],
-    [
-     309.09,
-     "See you next time!"
-    ],
-    [
-     312.13,
-     "Well done, shining star! Now practise lesson 6.1 on Camday."
-    ]
-   ],
-   "times": {
-    "6.1-k1": 114.75,
-    "6.1-k2": 266.63
-   },
-   "chapters": [
-    [
-     9.36,
-     "My body"
-    ],
-    [
-     17.3,
-     "Eyes"
-    ],
-    [
-     32.23,
-     "Ears"
-    ],
-    [
-     47.14,
-     "Nose"
-    ],
-    [
-     62.25,
-     "Mouth"
-    ],
-    [
-     77.24,
-     "Hands"
-    ],
-    [
-     94.44,
-     "Feet"
-    ],
-    [
-     110.18,
-     "Quick check"
-    ],
-    [
-     118.23,
-     "I see with my eyes"
-    ],
-    [
-     129.08,
-     "Say it with me"
-    ],
-    [
-     141.29,
-     "Say it with me"
-    ],
-    [
-     153.69,
-     "Say it with me"
-    ],
-    [
-     166.63,
-     "Listen and point"
-    ],
-    [
-     214.84,
-     "Clap and stamp"
-    ],
-    [
-     228.1,
-     "Clap and stamp"
-    ],
-    [
-     238.82,
-     "Clap and stamp"
-    ],
-    [
-     250.96,
-     "Clap and stamp"
-    ],
-    [
-     261.68,
-     "Your turn"
-    ],
-    [
-     270.63,
-     "All our words"
-    ],
-    [
-     291.65,
-     "Today we learned"
-    ]
-   ],
-   "rev": {
-    "6.1-k1": 94.44,
-    "6.1-k2": 250.96
-   },
-   "up": true,
-   "burned": true
-  },
-  "6.2": {
-   "src": "media/mv/e1/6-2.mp4?v=21587626",
-   "poster": "media/mv/e1/6-2_poster.jpg",
-   "srt": "media/mv/e1/6-2.srt",
-   "dur": 333.28,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     3.19,
-     "I'm Puddle."
-    ],
-    [
-     4.42,
-     "Stage 1 English."
-    ],
-    [
-     6.22,
-     "Lesson 6.2: Big and small."
-    ],
-    [
-     10.44,
-     "Hello!"
-    ],
-    [
-     11.06,
-     "Today we learn: Big and small."
-    ],
-    [
-     14.71,
-     "Listen, look, and say the words with me."
-    ],
-    [
-     18.94,
-     "Look!"
-    ],
-    [
-     19.92,
-     "Big."
-    ],
-    [
-     21.26,
-     "Big."
-    ],
-    [
-     22.16,
-     "Big."
-    ],
-    [
-     24.21,
-     "Say it with me."
-    ],
-    [
-     26.17,
-     "Big!"
-    ],
-    [
-     29.45,
-     "Great!"
-    ],
-    [
-     30.18,
-     "Not small."
-    ],
-    [
-     31.4,
-     "Big!"
-    ],
-    [
-     33.04,
-     "Look!"
-    ],
-    [
-     33.96,
-     "Small."
-    ],
-    [
-     35.62,
-     "Small."
-    ],
-    [
-     36.73,
-     "Small."
-    ],
-    [
-     38.99,
-     "Say it with me."
-    ],
-    [
-     40.67,
-     "Small!"
-    ],
-    [
-     44.09,
-     "Great!"
-    ],
-    [
-     44.85,
-     "Not big."
-    ],
-    [
-     45.86,
-     "Small!"
-    ],
-    [
-     47.77,
-     "Look!"
-    ],
-    [
-     48.76,
-     "Hot."
-    ],
-    [
-     50.11,
-     "Hot."
-    ],
-    [
-     50.88,
-     "Hot."
-    ],
-    [
-     52.81,
-     "Say it with me."
-    ],
-    [
-     54.77,
-     "Hot!"
-    ],
-    [
-     58.04,
-     "Great!"
-    ],
-    [
-     58.67,
-     "Like the sun in summer."
-    ],
-    [
-     61.05,
-     "Hot!"
-    ],
-    [
-     62.62,
-     "Look!"
-    ],
-    [
-     63.51,
-     "Cold."
-    ],
-    [
-     64.95,
-     "Cold."
-    ],
-    [
-     65.94,
-     "Cold."
-    ],
-    [
-     68.07,
-     "Say it with me."
-    ],
-    [
-     70.05,
-     "Cold!"
-    ],
-    [
-     73.46,
-     "Great!"
-    ],
-    [
-     74.08,
-     "Like ice and snow."
-    ],
-    [
-     75.93,
-     "Cold!"
-    ],
-    [
-     77.6,
-     "Look!"
-    ],
-    [
-     78.63,
-     "Loud."
-    ],
-    [
-     80.21,
-     "Loud."
-    ],
-    [
-     81.18,
-     "Loud."
-    ],
-    [
-     83.29,
-     "Say it with me."
-    ],
-    [
-     85.12,
-     "Loud!"
-    ],
-    [
-     88.49,
-     "Great!"
-    ],
-    [
-     89.08,
-     "A sound that is very easy to hear, like a drum."
-    ],
-    [
-     93.73,
-     "Loud!"
-    ],
-    [
-     95.38,
-     "Look!"
-    ],
-    [
-     96.3,
-     "Quiet."
-    ],
-    [
-     97.96,
-     "Quiet."
-    ],
-    [
-     98.96,
-     "Quiet."
-    ],
-    [
-     101.11,
-     "Say it with me."
-    ],
-    [
-     102.87,
-     "Quiet!"
-    ],
-    [
-     106.32,
-     "Great!"
-    ],
-    [
-     106.94,
-     "A sound that is very soft, like a mouse."
-    ],
-    [
-     111.05,
-     "Quiet!"
-    ],
-    [
-     112.81,
-     "Quick check."
-    ],
-    [
-     114.05,
-     "Pause the video and choose."
-    ],
-    [
-     118.24,
-     "Big!"
-    ],
-    [
-     118.84,
-     "Well done."
-    ],
-    [
-     120.86,
-     "Now let's make a sentence."
-    ],
-    [
-     123.33,
-     "The elephant is big."
-    ],
-    [
-     126.58,
-     "The elephant is big."
-    ],
-    [
-     131.36,
-     "The elephant is big."
-    ],
-    [
-     134.27,
-     "Your turn."
-    ],
-    [
-     135.31,
-     "The elephant is big."
-    ],
-    [
-     140.75,
-     "Yes!"
-    ],
-    [
-     141.16,
-     "The elephant is big."
-    ],
-    [
-     144.17,
-     "The mouse is small."
-    ],
-    [
-     147.09,
-     "Your turn."
-    ],
-    [
-     148.13,
-     "The mouse is small."
-    ],
-    [
-     153.46,
-     "Yes!"
-    ],
-    [
-     153.92,
-     "The mouse is small."
-    ],
-    [
-     157.07,
-     "The ice is cold."
-    ],
-    [
-     159.8,
-     "Your turn."
-    ],
-    [
-     160.87,
-     "The ice is cold."
-    ],
-    [
-     165.94,
-     "Yes!"
-    ],
-    [
-     166.44,
-     "The ice is cold."
-    ],
-    [
-     169.39,
-     "Listen and point."
-    ],
-    [
-     171.11,
-     "Where is the picture?"
-    ],
-    [
-     173.77,
-     "Point to big."
-    ],
-    [
-     175.34,
-     "Big."
-    ],
-    [
-     177.78,
-     "Here it is!"
-    ],
-    [
-     179.35,
-     "Big."
-    ],
-    [
-     180.47,
-     "Point to small."
-    ],
-    [
-     182.21,
-     "Small."
-    ],
-    [
-     184.85,
-     "Here it is!"
-    ],
-    [
-     186.31,
-     "Small."
-    ],
-    [
-     187.65,
-     "Point to hot."
-    ],
-    [
-     189.44,
-     "Hot."
-    ],
-    [
-     191.94,
-     "Here it is!"
-    ],
-    [
-     193.53,
-     "Hot."
-    ],
-    [
-     194.65,
-     "Point to cold."
-    ],
-    [
-     196.4,
-     "Cold."
-    ],
-    [
-     198.97,
-     "Here it is!"
-    ],
-    [
-     200.54,
-     "Cold."
-    ],
-    [
-     201.8,
-     "Point to loud."
-    ],
-    [
-     203.54,
-     "Loud."
-    ],
-    [
-     206.11,
-     "Here it is!"
-    ],
-    [
-     207.67,
-     "Loud."
-    ],
-    [
-     208.93,
-     "Point to quiet."
-    ],
-    [
-     210.63,
-     "Quiet."
-    ],
-    [
-     213.26,
-     "Here it is!"
-    ],
-    [
-     214.73,
-     "Quiet."
-    ],
-    [
-     216.07,
-     "Now listen to a little story."
-    ],
-    [
-     219.08,
-     "Elephant is big."
-    ],
-    [
-     220.74,
-     "Mouse is small."
-    ],
-    [
-     222.85,
-     "Say it with me."
-    ],
-    [
-     224.34,
-     "Elephant is big."
-    ],
-    [
-     225.92,
-     "Mouse is small."
-    ],
-    [
-     230.36,
-     "Elephant is loud."
-    ],
-    [
-     232.08,
-     "STOMP, STOMP!"
-    ],
-    [
-     233.94,
-     "Say it with me."
-    ],
-    [
-     235.51,
-     "Elephant is loud."
-    ],
-    [
-     237.29,
-     "STOMP, STOMP!"
-    ],
-    [
-     241.6,
-     "Mouse is quiet."
-    ],
-    [
-     243.14,
-     "Tip, tip, tip."
-    ],
-    [
-     245.12,
-     "Say it with me."
-    ],
-    [
-     246.65,
-     "Mouse is quiet."
-    ],
-    [
-     248.18,
-     "Tip, tip, tip."
-    ],
-    [
-     252.55,
-     "They are good friends."
-    ],
-    [
-     255.35,
-     "Say it with me."
-    ],
-    [
-     256.81,
-     "They are good friends."
-    ],
-    [
-     261.9,
-     "They eat a cold ice cream on a hot day."
-    ],
-    [
-     266.01,
-     "Say it with me."
-    ],
-    [
-     267.48,
-     "They eat a cold ice cream on a hot day."
-    ],
-    [
-     274.25,
-     "One more question."
-    ],
-    [
-     276.14,
-     "Pause the video and choose."
-    ],
-    [
-     280.36,
-     "Elephant!"
-    ],
-    [
-     281.41,
-     "Well done."
-    ],
-    [
-     283.13,
-     "Let's say all our words again."
-    ],
-    [
-     286.24,
-     "Big!"
-    ],
-    [
-     289.36,
-     "Small!"
-    ],
-    [
-     292.54,
-     "Hot!"
-    ],
-    [
-     295.4,
-     "Cold!"
-    ],
-    [
-     298.33,
-     "Loud!"
-    ],
-    [
-     301.33,
-     "Quiet!"
-    ],
-    [
-     304.25,
-     "What did we learn today?"
-    ],
-    [
-     307.19,
-     "New words: big, small, hot, cold, loud, quiet."
-    ],
-    [
-     312.06,
-     "We said: The elephant is big."
-    ],
-    [
-     315.52,
-     "And we read: Elephant and Mouse."
-    ],
-    [
-     319.13,
-     "You did a great job!"
-    ],
-    [
-     321.18,
-     "Goodbye!"
-    ],
-    [
-     322.0,
-     "See you next time!"
-    ],
-    [
-     325.0,
-     "Well done, shining star! Now practise lesson 6.2 on Camday."
-    ]
-   ],
-   "times": {
-    "6.2-k1": 117.19,
-    "6.2-k2": 279.31
-   },
-   "chapters": [
-    [
-     10.19,
-     "Big and small"
-    ],
-    [
-     18.69,
-     "Big"
-    ],
-    [
-     32.79,
-     "Small"
-    ],
-    [
-     47.52,
-     "Hot"
-    ],
-    [
-     62.37,
-     "Cold"
-    ],
-    [
-     77.35,
-     "Loud"
-    ],
-    [
-     95.13,
-     "Quiet"
-    ],
-    [
-     112.56,
-     "Quick check"
-    ],
-    [
-     120.61,
-     "It is… (big / small / hot / cold)"
-    ],
-    [
-     131.11,
-     "Say it with me"
-    ],
-    [
-     143.92,
-     "Say it with me"
-    ],
-    [
-     156.82,
-     "Say it with me"
-    ],
-    [
-     169.15,
-     "Listen and point"
-    ],
-    [
-     215.82,
-     "Elephant and Mouse"
-    ],
-    [
-     230.11,
-     "Elephant and Mouse"
-    ],
-    [
-     241.35,
-     "Elephant and Mouse"
-    ],
-    [
-     252.3,
-     "Elephant and Mouse"
-    ],
-    [
-     261.65,
-     "Elephant and Mouse"
-    ],
-    [
-     274.0,
-     "Your turn"
-    ],
-    [
-     282.88,
-     "All our words"
-    ],
-    [
-     304.0,
-     "Today we learned"
-    ]
-   ],
-   "rev": {
-    "6.2-k1": 95.13,
-    "6.2-k2": 261.65
-   },
-   "up": true,
-   "burned": true
-  },
   "1.1": {
    "src": "media/mv/e1/1-1.mp4?v=14989087",
    "poster": "media/mv/e1/1-1_poster.jpg",
@@ -403186,6 +401810,2078 @@
     "2.1-k2": 276.26
    },
    "up": true,
+   "burned": true
+  },
+  "2.2": {
+   "src": "media/mv/e1/2-2.mp4?v=16711123",
+   "poster": "media/mv/e1/2-2_poster.jpg",
+   "srt": "media/mv/e1/2-2.srt",
+   "dur": 330.4,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.26,
+     "I'm Puddle."
+    ],
+    [
+     4.53,
+     "Stage 1 English."
+    ],
+    [
+     6.38,
+     "Lesson 2.2: At home."
+    ],
+    [
+     9.99,
+     "Hello!"
+    ],
+    [
+     10.62,
+     "Today we learn: At home."
+    ],
+    [
+     13.69,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     17.77,
+     "Look!"
+    ],
+    [
+     18.85,
+     "Eat."
+    ],
+    [
+     20.26,
+     "Eat."
+    ],
+    [
+     21.2,
+     "Eat."
+    ],
+    [
+     23.29,
+     "Say it with me."
+    ],
+    [
+     25.15,
+     "Eat!"
+    ],
+    [
+     28.4,
+     "Great!"
+    ],
+    [
+     29.03,
+     "Put food in your mouth."
+    ],
+    [
+     31.43,
+     "Eat!"
+    ],
+    [
+     33.0,
+     "Look!"
+    ],
+    [
+     33.97,
+     "Dance."
+    ],
+    [
+     35.67,
+     "Dance."
+    ],
+    [
+     36.79,
+     "Dance."
+    ],
+    [
+     39.06,
+     "Say it with me."
+    ],
+    [
+     40.88,
+     "Dance!"
+    ],
+    [
+     44.35,
+     "Great!"
+    ],
+    [
+     44.98,
+     "Move your body to music."
+    ],
+    [
+     47.52,
+     "Dance!"
+    ],
+    [
+     49.3,
+     "Look!"
+    ],
+    [
+     50.25,
+     "Read."
+    ],
+    [
+     51.75,
+     "Read."
+    ],
+    [
+     52.8,
+     "Read."
+    ],
+    [
+     55.01,
+     "Say it with me."
+    ],
+    [
+     56.96,
+     "Read!"
+    ],
+    [
+     60.35,
+     "Great!"
+    ],
+    [
+     60.99,
+     "Look at a book and understand it."
+    ],
+    [
+     64.45,
+     "Read!"
+    ],
+    [
+     66.13,
+     "Look!"
+    ],
+    [
+     67.05,
+     "Games."
+    ],
+    [
+     68.72,
+     "Games."
+    ],
+    [
+     69.83,
+     "Games."
+    ],
+    [
+     72.09,
+     "Say it with me."
+    ],
+    [
+     73.95,
+     "Games!"
+    ],
+    [
+     77.44,
+     "Great!"
+    ],
+    [
+     78.08,
+     "Things you play with your family and friends."
+    ],
+    [
+     82.94,
+     "Games!"
+    ],
+    [
+     84.74,
+     "Look!"
+    ],
+    [
+     85.76,
+     "A TV."
+    ],
+    [
+     87.32,
+     "TV."
+    ],
+    [
+     88.33,
+     "TV."
+    ],
+    [
+     90.49,
+     "Say it with me."
+    ],
+    [
+     92.43,
+     "TV!"
+    ],
+    [
+     95.56,
+     "Great!"
+    ],
+    [
+     96.19,
+     "A screen at home with shows to watch."
+    ],
+    [
+     100.03,
+     "TV!"
+    ],
+    [
+     101.49,
+     "Look!"
+    ],
+    [
+     102.29,
+     "Sleep."
+    ],
+    [
+     103.79,
+     "Sleep."
+    ],
+    [
+     104.87,
+     "Sleep."
+    ],
+    [
+     107.11,
+     "Say it with me."
+    ],
+    [
+     108.95,
+     "Sleep!"
+    ],
+    [
+     112.43,
+     "Great!"
+    ],
+    [
+     113.07,
+     "Close your eyes and rest at night."
+    ],
+    [
+     116.72,
+     "Sleep!"
+    ],
+    [
+     118.51,
+     "Quick check."
+    ],
+    [
+     119.71,
+     "Pause the video and choose."
+    ],
+    [
+     123.81,
+     "Eat!"
+    ],
+    [
+     124.43,
+     "Well done."
+    ],
+    [
+     126.55,
+     "Now let's make a sentence."
+    ],
+    [
+     129.0,
+     "We eat dinner at home."
+    ],
+    [
+     132.42,
+     "We eat dinner at home."
+    ],
+    [
+     137.33,
+     "We eat dinner at home."
+    ],
+    [
+     140.08,
+     "Your turn."
+    ],
+    [
+     141.09,
+     "We eat dinner at home."
+    ],
+    [
+     146.67,
+     "Yes!"
+    ],
+    [
+     147.11,
+     "We eat dinner at home."
+    ],
+    [
+     150.47,
+     "We play games."
+    ],
+    [
+     152.58,
+     "Your turn."
+    ],
+    [
+     153.58,
+     "We play games."
+    ],
+    [
+     158.33,
+     "Yes!"
+    ],
+    [
+     158.88,
+     "We play games."
+    ],
+    [
+     161.74,
+     "I sleep in my bed."
+    ],
+    [
+     164.46,
+     "Your turn."
+    ],
+    [
+     165.34,
+     "I sleep in my bed."
+    ],
+    [
+     170.29,
+     "Yes!"
+    ],
+    [
+     170.76,
+     "I sleep in my bed."
+    ],
+    [
+     173.81,
+     "Listen and point."
+    ],
+    [
+     175.58,
+     "Where is the picture?"
+    ],
+    [
+     178.32,
+     "Point to eat."
+    ],
+    [
+     179.93,
+     "Eat."
+    ],
+    [
+     182.38,
+     "Here it is!"
+    ],
+    [
+     183.97,
+     "Eat."
+    ],
+    [
+     185.1,
+     "Point to dance."
+    ],
+    [
+     186.83,
+     "Dance."
+    ],
+    [
+     189.48,
+     "Here it is!"
+    ],
+    [
+     191.02,
+     "Dance."
+    ],
+    [
+     192.42,
+     "Point to read."
+    ],
+    [
+     194.09,
+     "Read."
+    ],
+    [
+     196.63,
+     "Here it is!"
+    ],
+    [
+     198.07,
+     "Read."
+    ],
+    [
+     199.27,
+     "Point to games."
+    ],
+    [
+     201.07,
+     "Games."
+    ],
+    [
+     203.73,
+     "Here it is!"
+    ],
+    [
+     205.17,
+     "Games."
+    ],
+    [
+     206.5,
+     "Point to the TV."
+    ],
+    [
+     208.41,
+     "The TV."
+    ],
+    [
+     211.19,
+     "Here it is!"
+    ],
+    [
+     212.71,
+     "The TV."
+    ],
+    [
+     214.23,
+     "Point to sleep."
+    ],
+    [
+     215.98,
+     "Sleep."
+    ],
+    [
+     218.63,
+     "Here it is!"
+    ],
+    [
+     220.11,
+     "Sleep."
+    ],
+    [
+     221.47,
+     "Now listen to a little story."
+    ],
+    [
+     224.2,
+     "I am at home with Dad."
+    ],
+    [
+     226.82,
+     "Say it with me."
+    ],
+    [
+     228.27,
+     "I am at home with Dad."
+    ],
+    [
+     233.34,
+     "We eat dinner."
+    ],
+    [
+     235.69,
+     "Say it with me."
+    ],
+    [
+     237.19,
+     "We eat dinner."
+    ],
+    [
+     241.54,
+     "We play games and we dance."
+    ],
+    [
+     244.67,
+     "Say it with me."
+    ],
+    [
+     246.17,
+     "We play games and we dance."
+    ],
+    [
+     251.82,
+     "Then I read a book."
+    ],
+    [
+     254.74,
+     "Say it with me."
+    ],
+    [
+     256.24,
+     "Then I read a book."
+    ],
+    [
+     261.08,
+     "I sleep in my bed."
+    ],
+    [
+     262.72,
+     "Good night!"
+    ],
+    [
+     264.27,
+     "Say it with me."
+    ],
+    [
+     265.77,
+     "I sleep in my bed."
+    ],
+    [
+     267.57,
+     "Good night!"
+    ],
+    [
+     271.61,
+     "One more question."
+    ],
+    [
+     273.27,
+     "Pause the video and choose."
+    ],
+    [
+     277.16,
+     "Dad!"
+    ],
+    [
+     277.79,
+     "Well done."
+    ],
+    [
+     279.92,
+     "Let's say all our words again."
+    ],
+    [
+     283.44,
+     "Eat!"
+    ],
+    [
+     286.15,
+     "Dance!"
+    ],
+    [
+     289.56,
+     "Read!"
+    ],
+    [
+     292.32,
+     "Games!"
+    ],
+    [
+     295.72,
+     "TV!"
+    ],
+    [
+     298.83,
+     "Sleep!"
+    ],
+    [
+     301.84,
+     "What did we learn today?"
+    ],
+    [
+     304.56,
+     "New words: eat, dance, read, games, TV, sleep."
+    ],
+    [
+     309.8,
+     "We said: We eat dinner at home."
+    ],
+    [
+     313.14,
+     "And we read: At home with Dad."
+    ],
+    [
+     316.44,
+     "You did a great job!"
+    ],
+    [
+     318.46,
+     "Goodbye!"
+    ],
+    [
+     319.26,
+     "See you next time!"
+    ],
+    [
+     322.22,
+     "Well done, shining star! Now practise lesson 2.2 on Camday."
+    ]
+   ],
+   "times": {
+    "2.2-k1": 122.76,
+    "2.2-k2": 276.11
+   },
+   "chapters": [
+    [
+     9.74,
+     "At home"
+    ],
+    [
+     17.52,
+     "Eat"
+    ],
+    [
+     32.75,
+     "Dance"
+    ],
+    [
+     49.05,
+     "Read"
+    ],
+    [
+     65.88,
+     "Games"
+    ],
+    [
+     84.49,
+     "TV"
+    ],
+    [
+     101.24,
+     "Sleep"
+    ],
+    [
+     118.26,
+     "Quick check"
+    ],
+    [
+     126.3,
+     "We… at home."
+    ],
+    [
+     137.08,
+     "Say it with me"
+    ],
+    [
+     150.22,
+     "Say it with me"
+    ],
+    [
+     161.5,
+     "Say it with me"
+    ],
+    [
+     173.56,
+     "Listen and point"
+    ],
+    [
+     221.22,
+     "At home with Dad"
+    ],
+    [
+     233.09,
+     "At home with Dad"
+    ],
+    [
+     241.29,
+     "At home with Dad"
+    ],
+    [
+     251.57,
+     "At home with Dad"
+    ],
+    [
+     260.83,
+     "At home with Dad"
+    ],
+    [
+     271.36,
+     "Your turn"
+    ],
+    [
+     279.67,
+     "All our words"
+    ],
+    [
+     301.59,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "2.2-k1": 101.24,
+    "2.2-k2": 260.83
+   },
+   "up": true,
+   "burned": true
+  },
+  "2.3": {
+   "src": "media/mv/e1/2-3.mp4?v=13215161",
+   "poster": "media/mv/e1/2-3_poster.jpg",
+   "srt": "media/mv/e1/2-3.srt",
+   "dur": 334.8,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.22,
+     "I'm Puddle."
+    ],
+    [
+     4.47,
+     "Stage 1 English."
+    ],
+    [
+     6.29,
+     "Lesson 2.3: Let's count!"
+    ],
+    [
+     10.32,
+     "Hello!"
+    ],
+    [
+     10.91,
+     "Today we learn: Let's count."
+    ],
+    [
+     14.23,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     18.52,
+     "Look!"
+    ],
+    [
+     19.26,
+     "A house."
+    ],
+    [
+     21.0,
+     "House."
+    ],
+    [
+     22.07,
+     "House."
+    ],
+    [
+     24.29,
+     "Say it with me."
+    ],
+    [
+     26.09,
+     "House!"
+    ],
+    [
+     29.56,
+     "Great!"
+    ],
+    [
+     30.21,
+     "A building where a family lives."
+    ],
+    [
+     33.66,
+     "House!"
+    ],
+    [
+     35.46,
+     "Look!"
+    ],
+    [
+     36.3,
+     "A door."
+    ],
+    [
+     38.04,
+     "Door."
+    ],
+    [
+     38.96,
+     "Door."
+    ],
+    [
+     41.03,
+     "Say it with me."
+    ],
+    [
+     42.97,
+     "Door!"
+    ],
+    [
+     46.37,
+     "Great!"
+    ],
+    [
+     46.97,
+     "You open it to go into a room."
+    ],
+    [
+     49.97,
+     "Door!"
+    ],
+    [
+     51.62,
+     "Look!"
+    ],
+    [
+     52.44,
+     "A window."
+    ],
+    [
+     54.46,
+     "Window."
+    ],
+    [
+     55.61,
+     "Window."
+    ],
+    [
+     57.92,
+     "Say it with me."
+    ],
+    [
+     59.69,
+     "Window!"
+    ],
+    [
+     63.27,
+     "Great!"
+    ],
+    [
+     63.85,
+     "You look out of it; it is made of glass."
+    ],
+    [
+     67.69,
+     "Window!"
+    ],
+    [
+     69.51,
+     "Look!"
+    ],
+    [
+     70.39,
+     "A bed."
+    ],
+    [
+     72.0,
+     "Bed."
+    ],
+    [
+     72.83,
+     "Bed."
+    ],
+    [
+     74.82,
+     "Say it with me."
+    ],
+    [
+     76.74,
+     "Bed!"
+    ],
+    [
+     80.01,
+     "Great!"
+    ],
+    [
+     80.63,
+     "You sleep in it."
+    ],
+    [
+     82.3,
+     "Bed!"
+    ],
+    [
+     83.87,
+     "Look!"
+    ],
+    [
+     84.74,
+     "A tree."
+    ],
+    [
+     86.52,
+     "Tree."
+    ],
+    [
+     87.27,
+     "Tree."
+    ],
+    [
+     89.18,
+     "Say it with me."
+    ],
+    [
+     91.05,
+     "Tree!"
+    ],
+    [
+     94.42,
+     "Great!"
+    ],
+    [
+     95.04,
+     "A tall plant with leaves."
+    ],
+    [
+     97.61,
+     "Tree!"
+    ],
+    [
+     99.27,
+     "Look!"
+    ],
+    [
+     100.06,
+     "A flower."
+    ],
+    [
+     102.04,
+     "Flower."
+    ],
+    [
+     103.12,
+     "Flower."
+    ],
+    [
+     105.36,
+     "Say it with me."
+    ],
+    [
+     107.17,
+     "Flower!"
+    ],
+    [
+     110.76,
+     "Great!"
+    ],
+    [
+     111.34,
+     "A pretty plant with colours."
+    ],
+    [
+     114.02,
+     "Flower!"
+    ],
+    [
+     115.84,
+     "Quick check."
+    ],
+    [
+     117.07,
+     "Pause the video and choose."
+    ],
+    [
+     121.25,
+     "House!"
+    ],
+    [
+     121.98,
+     "Well done."
+    ],
+    [
+     123.74,
+     "Now let's make a sentence."
+    ],
+    [
+     126.47,
+     "There is 1 door."
+    ],
+    [
+     129.49,
+     "There is 1 door."
+    ],
+    [
+     134.58,
+     "There is 1 house."
+    ],
+    [
+     137.09,
+     "Your turn."
+    ],
+    [
+     138.23,
+     "There is 1 house."
+    ],
+    [
+     143.54,
+     "Yes!"
+    ],
+    [
+     144.04,
+     "There is 1 house."
+    ],
+    [
+     147.15,
+     "There are 4 windows."
+    ],
+    [
+     150.07,
+     "Your turn."
+    ],
+    [
+     151.1,
+     "There are 4 windows."
+    ],
+    [
+     156.53,
+     "Yes!"
+    ],
+    [
+     156.99,
+     "There are 4 windows."
+    ],
+    [
+     160.26,
+     "There are 2 trees."
+    ],
+    [
+     163.25,
+     "Your turn."
+    ],
+    [
+     164.34,
+     "There are 2 trees."
+    ],
+    [
+     169.66,
+     "Yes!"
+    ],
+    [
+     170.14,
+     "There are 2 trees."
+    ],
+    [
+     173.26,
+     "Listen and point."
+    ],
+    [
+     174.96,
+     "Where is the picture?"
+    ],
+    [
+     177.61,
+     "Point to the house."
+    ],
+    [
+     179.45,
+     "The house."
+    ],
+    [
+     182.36,
+     "Here it is!"
+    ],
+    [
+     183.62,
+     "The house."
+    ],
+    [
+     185.32,
+     "Point to the door."
+    ],
+    [
+     187.05,
+     "The door."
+    ],
+    [
+     189.87,
+     "Here it is!"
+    ],
+    [
+     191.17,
+     "The door."
+    ],
+    [
+     192.79,
+     "Point to the window."
+    ],
+    [
+     194.67,
+     "The window."
+    ],
+    [
+     197.65,
+     "Here it is!"
+    ],
+    [
+     198.95,
+     "The window."
+    ],
+    [
+     200.8,
+     "Point to the bed."
+    ],
+    [
+     202.55,
+     "The bed."
+    ],
+    [
+     205.32,
+     "Here it is!"
+    ],
+    [
+     206.75,
+     "The bed."
+    ],
+    [
+     208.34,
+     "Point to the tree."
+    ],
+    [
+     210.04,
+     "The tree."
+    ],
+    [
+     212.84,
+     "Here it is!"
+    ],
+    [
+     214.24,
+     "The tree."
+    ],
+    [
+     215.93,
+     "Point to the flower."
+    ],
+    [
+     217.92,
+     "The flower."
+    ],
+    [
+     220.97,
+     "Here it is!"
+    ],
+    [
+     222.23,
+     "The flower."
+    ],
+    [
+     224.05,
+     "Now listen to a little story."
+    ],
+    [
+     226.87,
+     "This is my house."
+    ],
+    [
+     229.07,
+     "Say it with me."
+    ],
+    [
+     230.59,
+     "This is my house."
+    ],
+    [
+     235.26,
+     "There is 1 door."
+    ],
+    [
+     238.08,
+     "Say it with me."
+    ],
+    [
+     239.68,
+     "There is 1 door."
+    ],
+    [
+     244.34,
+     "There are 4 windows."
+    ],
+    [
+     247.1,
+     "Say it with me."
+    ],
+    [
+     248.75,
+     "There are 4 windows."
+    ],
+    [
+     253.89,
+     "There are 2 trees and 3 flowers."
+    ],
+    [
+     258.11,
+     "Say it with me."
+    ],
+    [
+     259.78,
+     "There are 2 trees and 3 flowers."
+    ],
+    [
+     266.28,
+     "Can you count them with me?"
+    ],
+    [
+     269.23,
+     "Say it with me."
+    ],
+    [
+     270.68,
+     "Can you count them with me?"
+    ],
+    [
+     276.23,
+     "One more question."
+    ],
+    [
+     278.06,
+     "Pause the video and choose."
+    ],
+    [
+     282.19,
+     "1!"
+    ],
+    [
+     282.58,
+     "Well done."
+    ],
+    [
+     285.05,
+     "Let's say all our words again."
+    ],
+    [
+     288.16,
+     "House!"
+    ],
+    [
+     291.0,
+     "Door!"
+    ],
+    [
+     294.26,
+     "Window!"
+    ],
+    [
+     297.26,
+     "Bed!"
+    ],
+    [
+     300.45,
+     "Tree!"
+    ],
+    [
+     303.4,
+     "Flower!"
+    ],
+    [
+     306.43,
+     "What did we learn today?"
+    ],
+    [
+     309.13,
+     "New words: house, door, window, bed, tree, flower."
+    ],
+    [
+     314.54,
+     "We said: There is 1 door."
+    ],
+    [
+     317.82,
+     "And we read: My house."
+    ],
+    [
+     320.71,
+     "You did a great job!"
+    ],
+    [
+     322.79,
+     "Goodbye!"
+    ],
+    [
+     323.62,
+     "See you next time!"
+    ],
+    [
+     326.64,
+     "Well done, shining star! Now practise lesson 2.3 on Camday."
+    ]
+   ],
+   "times": {
+    "2.3-k1": 120.2,
+    "2.3-k2": 281.14
+   },
+   "chapters": [
+    [
+     10.07,
+     "Let's count!"
+    ],
+    [
+     18.27,
+     "House"
+    ],
+    [
+     35.21,
+     "Door"
+    ],
+    [
+     51.37,
+     "Window"
+    ],
+    [
+     69.26,
+     "Bed"
+    ],
+    [
+     83.62,
+     "Tree"
+    ],
+    [
+     99.02,
+     "Flower"
+    ],
+    [
+     115.59,
+     "Quick check"
+    ],
+    [
+     123.49,
+     "There is… / There are…"
+    ],
+    [
+     134.33,
+     "Say it with me"
+    ],
+    [
+     146.9,
+     "Say it with me"
+    ],
+    [
+     160.01,
+     "Say it with me"
+    ],
+    [
+     173.01,
+     "Listen and point"
+    ],
+    [
+     223.8,
+     "My house"
+    ],
+    [
+     235.01,
+     "My house"
+    ],
+    [
+     244.09,
+     "My house"
+    ],
+    [
+     253.64,
+     "My house"
+    ],
+    [
+     266.03,
+     "My house"
+    ],
+    [
+     275.98,
+     "Your turn"
+    ],
+    [
+     284.8,
+     "All our words"
+    ],
+    [
+     306.18,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "2.3-k1": 99.02,
+    "2.3-k2": 266.03
+   },
+   "up": true,
+   "burned": true
+  },
+  "2.4": {
+   "src": "media/mv/e1/2-4.mp4?v=15312510",
+   "poster": "media/mv/e1/2-4_poster.jpg",
+   "srt": "media/mv/e1/2-4.srt",
+   "dur": 348.47,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.16,
+     "I'm Puddle."
+    ],
+    [
+     4.39,
+     "Stage 1 English."
+    ],
+    [
+     6.17,
+     "Lesson 2.4: What do you eat for breakfast?"
+    ],
+    [
+     12.15,
+     "Hello!"
+    ],
+    [
+     12.76,
+     "Today we learn: What do you eat for breakfast?"
+    ],
+    [
+     17.97,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     22.34,
+     "Look!"
+    ],
+    [
+     23.26,
+     "Rice."
+    ],
+    [
+     24.73,
+     "Rice."
+    ],
+    [
+     25.65,
+     "Rice."
+    ],
+    [
+     27.73,
+     "Say it with me."
+    ],
+    [
+     29.65,
+     "Rice!"
+    ],
+    [
+     33.04,
+     "Great!"
+    ],
+    [
+     33.67,
+     "Small white grains you cook and eat."
+    ],
+    [
+     37.42,
+     "Rice!"
+    ],
+    [
+     39.09,
+     "Look!"
+    ],
+    [
+     39.83,
+     "Bread."
+    ],
+    [
+     41.26,
+     "Bread."
+    ],
+    [
+     42.27,
+     "Bread."
+    ],
+    [
+     44.43,
+     "Say it with me."
+    ],
+    [
+     46.25,
+     "Bread!"
+    ],
+    [
+     49.73,
+     "Great!"
+    ],
+    [
+     50.37,
+     "You make toast and sandwiches with it."
+    ],
+    [
+     54.42,
+     "Bread!"
+    ],
+    [
+     56.21,
+     "Look!"
+    ],
+    [
+     57.04,
+     "An egg."
+    ],
+    [
+     58.75,
+     "Egg."
+    ],
+    [
+     59.61,
+     "Egg."
+    ],
+    [
+     61.62,
+     "Say it with me."
+    ],
+    [
+     63.63,
+     "Egg!"
+    ],
+    [
+     66.92,
+     "Great!"
+    ],
+    [
+     67.51,
+     "A hen lays it; you can cook it."
+    ],
+    [
+     70.54,
+     "Egg!"
+    ],
+    [
+     72.08,
+     "Look!"
+    ],
+    [
+     72.88,
+     "Noodles."
+    ],
+    [
+     74.7,
+     "Noodles."
+    ],
+    [
+     75.68,
+     "Noodles."
+    ],
+    [
+     77.82,
+     "Say it with me."
+    ],
+    [
+     79.51,
+     "Noodles!"
+    ],
+    [
+     83.16,
+     "Great!"
+    ],
+    [
+     83.79,
+     "Long thin food you eat with a fork or chopsticks."
+    ],
+    [
+     88.95,
+     "Noodles!"
+    ],
+    [
+     90.94,
+     "Look!"
+    ],
+    [
+     91.75,
+     "Soup."
+    ],
+    [
+     93.11,
+     "Soup."
+    ],
+    [
+     94.15,
+     "Soup."
+    ],
+    [
+     96.35,
+     "Say it with me."
+    ],
+    [
+     98.12,
+     "Soup!"
+    ],
+    [
+     101.46,
+     "Great!"
+    ],
+    [
+     102.05,
+     "Hot food you eat with a spoon."
+    ],
+    [
+     105.0,
+     "Soup!"
+    ],
+    [
+     106.64,
+     "Look!"
+    ],
+    [
+     107.36,
+     "A banana."
+    ],
+    [
+     109.2,
+     "Banana."
+    ],
+    [
+     110.36,
+     "Banana."
+    ],
+    [
+     112.68,
+     "Say it with me."
+    ],
+    [
+     114.46,
+     "Banana!"
+    ],
+    [
+     118.04,
+     "Great!"
+    ],
+    [
+     118.68,
+     "A long yellow fruit."
+    ],
+    [
+     120.8,
+     "Banana!"
+    ],
+    [
+     122.69,
+     "Quick check."
+    ],
+    [
+     123.91,
+     "Pause the video and choose."
+    ],
+    [
+     128.03,
+     "Rice!"
+    ],
+    [
+     128.7,
+     "Well done."
+    ],
+    [
+     130.59,
+     "Now let's make a sentence."
+    ],
+    [
+     133.16,
+     "I eat rice."
+    ],
+    [
+     135.6,
+     "I eat rice."
+    ],
+    [
+     139.86,
+     "I eat bread for breakfast."
+    ],
+    [
+     142.9,
+     "Your turn."
+    ],
+    [
+     143.91,
+     "I eat bread for breakfast."
+    ],
+    [
+     149.89,
+     "Yes!"
+    ],
+    [
+     150.29,
+     "I eat bread for breakfast."
+    ],
+    [
+     153.87,
+     "I like bananas."
+    ],
+    [
+     156.32,
+     "Your turn."
+    ],
+    [
+     157.4,
+     "I like bananas."
+    ],
+    [
+     162.36,
+     "Yes!"
+    ],
+    [
+     162.88,
+     "I like bananas."
+    ],
+    [
+     165.77,
+     "My brother eats eggs."
+    ],
+    [
+     168.58,
+     "Your turn."
+    ],
+    [
+     169.62,
+     "My brother eats eggs."
+    ],
+    [
+     175.16,
+     "Yes!"
+    ],
+    [
+     175.61,
+     "My brother eats eggs."
+    ],
+    [
+     178.89,
+     "Listen and point."
+    ],
+    [
+     180.62,
+     "Where is the picture?"
+    ],
+    [
+     183.3,
+     "Point to rice."
+    ],
+    [
+     184.84,
+     "Rice."
+    ],
+    [
+     187.34,
+     "Here it is!"
+    ],
+    [
+     188.87,
+     "Rice."
+    ],
+    [
+     190.11,
+     "Point to bread."
+    ],
+    [
+     191.89,
+     "Bread."
+    ],
+    [
+     194.56,
+     "Here it is!"
+    ],
+    [
+     196.12,
+     "Bread."
+    ],
+    [
+     197.52,
+     "Point to the egg."
+    ],
+    [
+     199.29,
+     "The egg."
+    ],
+    [
+     202.07,
+     "Here it is!"
+    ],
+    [
+     203.48,
+     "The egg."
+    ],
+    [
+     205.05,
+     "Point to noodles."
+    ],
+    [
+     206.79,
+     "Noodles."
+    ],
+    [
+     209.55,
+     "Here it is!"
+    ],
+    [
+     210.98,
+     "Noodles."
+    ],
+    [
+     212.56,
+     "Point to soup."
+    ],
+    [
+     214.24,
+     "Soup."
+    ],
+    [
+     216.79,
+     "Here it is!"
+    ],
+    [
+     218.22,
+     "Soup."
+    ],
+    [
+     219.42,
+     "Point to the banana."
+    ],
+    [
+     221.29,
+     "The banana."
+    ],
+    [
+     224.27,
+     "Here it is!"
+    ],
+    [
+     225.59,
+     "The banana."
+    ],
+    [
+     227.47,
+     "Now listen to a little story."
+    ],
+    [
+     230.4,
+     "Mia says: What do you eat for breakfast, Leo?"
+    ],
+    [
+     235.51,
+     "Say it with me."
+    ],
+    [
+     236.97,
+     "What do you eat for breakfast, Leo?"
+    ],
+    [
+     243.33,
+     "Leo says: I eat bread and eggs."
+    ],
+    [
+     246.74,
+     "Say it with me."
+    ],
+    [
+     248.23,
+     "I eat bread and eggs."
+    ],
+    [
+     253.27,
+     "Mia says: I eat noodles."
+    ],
+    [
+     255.72,
+     "Do you like noodles?"
+    ],
+    [
+     258.31,
+     "Say it with me."
+    ],
+    [
+     259.84,
+     "I eat noodles."
+    ],
+    [
+     261.27,
+     "Do you like noodles?"
+    ],
+    [
+     266.27,
+     "Leo says: Yes, I do!"
+    ],
+    [
+     268.26,
+     "Do you like bananas?"
+    ],
+    [
+     270.81,
+     "Say it with me."
+    ],
+    [
+     272.31,
+     "Yes, I do!"
+    ],
+    [
+     273.32,
+     "Do you like bananas?"
+    ],
+    [
+     278.28,
+     "Mia says: No, I don't."
+    ],
+    [
+     280.26,
+     "I like apples."
+    ],
+    [
+     282.07,
+     "Say it with me."
+    ],
+    [
+     283.46,
+     "No, I don't."
+    ],
+    [
+     284.57,
+     "I like apples."
+    ],
+    [
+     288.81,
+     "One more question."
+    ],
+    [
+     290.65,
+     "Pause the video and choose."
+    ],
+    [
+     294.8,
+     "Bread and eggs!"
+    ],
+    [
+     296.46,
+     "Well done."
+    ],
+    [
+     298.11,
+     "Let's say all our words again."
+    ],
+    [
+     301.48,
+     "Rice!"
+    ],
+    [
+     304.44,
+     "Bread!"
+    ],
+    [
+     307.44,
+     "Egg!"
+    ],
+    [
+     310.67,
+     "Noodles!"
+    ],
+    [
+     313.64,
+     "Soup!"
+    ],
+    [
+     316.75,
+     "Banana!"
+    ],
+    [
+     320.02,
+     "What did we learn today?"
+    ],
+    [
+     322.47,
+     "New words: rice, bread, egg, noodles, soup, banana."
+    ],
+    [
+     328.1,
+     "We said: I eat rice."
+    ],
+    [
+     330.94,
+     "And we read: Breakfast time."
+    ],
+    [
+     334.24,
+     "You did a great job!"
+    ],
+    [
+     336.34,
+     "Goodbye!"
+    ],
+    [
+     337.18,
+     "See you next time!"
+    ],
+    [
+     340.23,
+     "Well done, shining star! Now practise lesson 2.4 on Camday."
+    ]
+   ],
+   "times": {
+    "2.4-k1": 126.98,
+    "2.4-k2": 293.75
+   },
+   "chapters": [
+    [
+     11.9,
+     "What do you eat for breakfast?"
+    ],
+    [
+     22.09,
+     "Rice"
+    ],
+    [
+     38.84,
+     "Bread"
+    ],
+    [
+     55.96,
+     "Egg"
+    ],
+    [
+     71.83,
+     "Noodles"
+    ],
+    [
+     90.69,
+     "Soup"
+    ],
+    [
+     106.39,
+     "Banana"
+    ],
+    [
+     122.44,
+     "Quick check"
+    ],
+    [
+     130.34,
+     "I eat… / He eats…"
+    ],
+    [
+     139.61,
+     "Say it with me"
+    ],
+    [
+     153.62,
+     "Say it with me"
+    ],
+    [
+     165.52,
+     "Say it with me"
+    ],
+    [
+     178.64,
+     "Listen and point"
+    ],
+    [
+     227.22,
+     "Breakfast time"
+    ],
+    [
+     243.08,
+     "Breakfast time"
+    ],
+    [
+     253.02,
+     "Breakfast time"
+    ],
+    [
+     266.02,
+     "Breakfast time"
+    ],
+    [
+     278.03,
+     "Breakfast time"
+    ],
+    [
+     288.56,
+     "Your turn"
+    ],
+    [
+     297.87,
+     "All our words"
+    ],
+    [
+     319.77,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "2.4-k1": 106.39,
+    "2.4-k2": 278.03
+   },
+   "up": false,
    "burned": true
   }
  }

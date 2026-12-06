@@ -1483,82 +1483,1159 @@ k Sorry, I'm busy. | duck
 k I am making bread. | bread
 """)),
 
-("Me and My Senses", "Speaking and reading", "Our body, our five senses and words that tell us what things are like.", parse("""
-L 6.1 | My body | Name parts of the body and say ‘I … with my…’.
-W eyes | you see with them | @eyes
-W ears | you hear with them | @ears
-W nose | you smell with it | @nose
-W mouth | you eat and talk with it | @mouth
-W hands | you hold things and clap with them | @hands
-W feet | you walk and jump on them | @feet
-G I see with my eyes | Say what you do and what you do it with: ‘I see with my eyes.’ | I hear with my ears. / I smell with my nose.
-g I see with my ___. | eyes | ears, nose | You see with your eyes.
-g I hear with my ___. | ears | eyes, feet | You hear with your ears.
-g I smell with my ___. | nose | mouth, hands | You smell with your nose.
-g I clap with my ___. | hands | feet, ears | You clap with your hands.
-g I walk on my ___. | feet | hands, eyes | You walk on your feet.
-g I eat with my ___. | mouth | nose, ears | You eat with your mouth.
-g I see ___ my eyes. | with | on, in | I see with my eyes.
-T Clap and stamp | song
-> Clap, clap, clap your hands.
-> Stamp, stamp, stamp your feet.
-> Touch your nose and touch your ears.
-> Open your eyes. Now sit down!
-q What do you clap? | your hands | your feet, your ears | Clap your hands.
-q What do you stamp? | your feet | your hands, your nose | Stamp your feet.
-q What do you touch? | your nose and ears | your feet, your bag | Touch your nose and touch your ears.
-q What do you open? | your eyes | your mouth, the door | Open your eyes.
-q What do you do at the end? | sit down | stand up, run | Now sit down!
-t You stamp your hands. | F | You stamp your feet.
-t You touch your nose. | T | Touch your nose.
-t At the end you sit down. | T | Now sit down!
-o I see with my eyes.
-o Clap your hands.
-o Stamp your feet.
-s eyes | eys, ayes
-s nose | noze, nos
-s mouth | mouf, moth
-s hands | hans, handz
-s feet | fiet, feat
+("My five senses", "Listening and speaking", "Our five senses, the sounds of instruments, how things feel, fruit that is sweet or juicy, the short o sound and the five friends and the elephant.", parse("""
+L 6.1 | How do we use our five senses? | Name our five senses: see, hear, smell, taste and touch.
+W see | you see with your eyes | @eyes
+W hear | you hear with your ears | @ears
+W smell | you smell with your nose | @nose
+W taste | you taste food with your mouth | @mouth
+W touch | you touch with your hands | @hands
+W flower | a pretty plant; many flowers smell nice | @flower
+G I can… with my… | Say what you do and what you use: ‘I can see with my eyes.’ | I can hear with my ears. / I can smell with my nose.
+g I can see with my ___. | eyes | ears, feet | You see with your eyes.
+g I can hear with my ___. | ears | nose, hands | You hear with your ears.
+g I can smell with my ___. | nose | eyes, feet | You smell with your nose.
+g I can taste with my ___. | mouth | ears, hands | You taste with your mouth.
+g I can touch with my ___. | hands | nose, ears | You touch with your hands.
+g I can ___ the music. | hear | see, taste | You hear music.
+g I can ___ the flower. It smells nice! | smell | hear, taste | You smell a flower.
+T In the park | poem
+> I can see the big green trees.
+> I can hear the birds and bees.
+> I can smell a flower, red and sweet.
+> I can taste the apples that we eat.
+> I can touch the grass under my feet!
+q What can you see? | big green trees | a red car, the sea | I can see the big green trees.
+q What can you hear? | birds and bees | a drum, a bus | I can hear the birds and bees.
+q What can you smell? | a flower | the bread, the sea | I can smell a flower.
+q What do we eat? | apples | cake, rice | the apples that we eat.
+q What is under your feet? | the grass | the water, a ball | the grass under my feet!
+t The trees are big and green. | T | I can see the big green trees.
+t The flower is blue. | F | It is red.
+t We eat apples. | T | the apples that we eat.
+o I can see with my eyes.
+o I can hear with my ears.
+o I can smell a flower.
+s see | sea, se
+s hear | here, heer
+s smell | smel, smeel
+s taste | tast, teste
+s touch | tuch, toch
+B track66 | Look at the park and listen.
+b Listen. What can the children see? Tap one thing. | tree | car, bed | Yes! A tree.
+B track67 | Listen, point and say: see, hear, smell, taste, touch.
+b Listen. Tap what you hear with. | ears | eyes, hands | Yes! Your ears.
+b Listen again. Tap what you smell with. | nose | mouth, ears | Yes! Your nose.
+B track68 | A little poem about our eyes, ears, nose and mouth.
+b Listen. Tap what you taste with. | mouth | nose, eyes | Yes! Your mouth.
+r see | eyes | ears, nose
+r smell | nose | hands, mouth
+r I can hear with my ears. | ears | eyes, hands
+k I can see with my eyes. | eyes
+k I can hear with my ears. | ears
+k I can touch with my hands. | hands
 
-L 6.2 | Big and small | Say what things are like: big, small, hot, cold, loud, quiet.
+L 6.2 | What do you hear? | Name instruments and talk about sounds.
+W piano | a big instrument with black and white keys | @piano
+W violin | a small wooden instrument you play with a bow | @violin
+W drum | you hit it and it goes boom | @drum
+W saxophone | a shiny instrument you blow into | @saxophone
+W guitar | an instrument with strings you pluck | @guitar
+W music | the sounds we sing and play | @music
+G I can play the… / Are you playing the…? | Ask and answer about instruments: ‘Are you playing the piano?’ ‘Yes, I am.’ / ‘No, I'm not.’ | I can play the drum. / Are you playing the guitar? Yes, I am.
+g I can play the ___. Boom, boom! | drum | piano, violin | You hit a drum: boom!
+g I can ___ the piano. | play | plays, playing | I can play…
+g Are you ___ the guitar? | playing | play, plays | Are you playing…?
+g Are you playing the violin? Yes, I ___. | am | is, are | Yes, I am.
+g Are you playing the drum? No, I'm ___. | not | no, don't | No, I'm not.
+g You blow into a ___. | saxophone | drum, piano | You blow into a saxophone.
+g The piano has black and white ___. | keys | strings, sticks | A piano has keys.
+T The band in the park | story
+> Five friends play music in the park.
+> Ben plays the piano. Sara plays the violin.
+> Leo hits the drum. Boom, boom!
+> Kim plays the guitar and Max plays the saxophone.
+> We can hear the music. Let's dance!
+q Where do the friends play music? | in the park | at school, at home | Five friends play music in the park.
+q Who plays the piano? | Ben | Sara, Kim | Ben plays the piano.
+q What does Leo hit? | the drum | the piano, the guitar | Leo hits the drum.
+q What does Max play? | the saxophone | the violin, the drum | Max plays the saxophone.
+q What do we do at the end? | dance | sleep, eat | Let's dance!
+t Sara plays the violin. | T | Sara plays the violin.
+t Kim plays the drum. | F | Kim plays the guitar.
+t There are five friends. | T | Five friends play music.
+o I can play the drum.
+o Are you playing the piano?
+o Yes, I am.
+s drum | drom, drumm
+s piano | pianno, peano
+s music | musik, mosic
+s guitar | gitar, guiter
+B track69 | Five musicians playing in the park.
+b Listen. Tap an instrument you hear. | piano | bus, cat | Yes! A piano.
+b Listen again. Tap an instrument you hear. | drum | dog, car | Yes! A drum.
+B track70 | A song about a music man.
+b Listen. What can the music man play? | piano | bike, ball | Yes! The piano.
+r drum | drum | piano, violin
+r guitar | guitar | saxophone, drum
+r I can play the piano. | piano | guitar, violin
+k I can play the drum. | drum
+k Are you playing the guitar? | guitar
+k I like music. | music
+
+L 6.3 | Using your five senses | Say how things feel: soft, hard, round, long.
+W soft | nice to touch, like a pillow | @pillow
+W hard | not soft, like a rock | @rock
+W round | like a ball | @ball
+W long | not short, like a rope | @ropes
+W teddy | a soft toy bear | @teddy
+W bag | you carry things in it | @bag
+G It feels… | Say how something feels: ‘It feels soft.’ ‘It feels hard and round.’ | It feels soft. / Is it a ball? Yes, it is.
+g The pillow feels ___. | soft | hard, long | A pillow is soft.
+g The rock feels ___. | hard | soft, round | A rock is hard.
+g The ball is ___. | round | long, flat | A ball is round.
+g The rope is ___. | long | round, short | A rope is long.
+g It ___ soft. | feels | feel, feeling | It feels soft.
+g Is it a ball? Yes, it ___. | is | am, are | Yes, it is.
+g Is it a rock? No, it ___. | isn't | aren't, not | No, it isn't.
+T What's in the bag? | dialogue
+> Mia: Close your eyes. Put your hand in the bag.
+> Sam: It feels soft. Is it a teddy?
+> Mia: Yes, it is! Now try again.
+> Sam: It feels hard and round. Is it a ball?
+> Mia: No, it isn't. It's an apple!
+q Where does Sam put his hand? | in the bag | in the box, in the water | Put your hand in the bag.
+q How does the teddy feel? | soft | hard, long | It feels soft.
+q How does the next thing feel? | hard and round | soft and long, wet | It feels hard and round.
+q What does Sam say? | Is it a ball? | Is it a rope?, Is it a cat? | Is it a ball?
+q What is it? | an apple | a ball, a rock | It's an apple!
+t Sam closes his eyes. | T | Close your eyes.
+t The teddy feels hard. | F | It feels soft.
+t The last thing is a ball. | F | It's an apple!
+o It feels soft.
+o Is it a ball?
+o No, it isn't.
+s soft | sofft, sorft
+s hard | hart, harrd
+s round | rownd, raund
+s long | lon, lonng
+r soft | pillow | rock, ball
+r hard | rock | pillow, teddy
+r It is long. | ropes | ball, teddy
+r It feels soft. Is it a teddy? | teddy | rock, bag
+k It feels soft. | pillow
+k It feels hard. | rock
+k Is it a ball? Yes, it is. | ball
+
+L 6.4 | Sweet and loud | Use our senses to describe fruit and sounds.
+W lemon | a yellow fruit; it is not sweet | @lemon
+W strawberry | a small red fruit; it is sweet | @strawberry
+W watermelon | a big green fruit; it is red inside | @melon
+W kiwi | a small brown fruit; it is green inside | @kiwi
+W mango | a sweet orange fruit | @mango
+W banana | a long yellow fruit | @banana
+G It's sweet. / It's not sweet. | Say how fruit tastes: ‘Strawberries are sweet.’ ‘A lemon is not sweet.’ | A mango is sweet. / A lemon is not sweet.
+g A strawberry is ___. Yum! | sweet | sour, hard | Strawberries are sweet.
+g A lemon is ___ sweet. | not | no, don't | A lemon is not sweet.
+g A watermelon is green outside and ___ inside. | red | blue, yellow | It is red inside.
+g A kiwi is brown outside and ___ inside. | green | red, white | It is green inside.
+g A banana is ___ outside and white inside. | yellow | green, red | A yellow banana.
+g The drum is ___. Boom! | loud | quiet, sweet | A drum is loud.
+g The mouse is ___. Shh! | quiet | loud, sweet | A mouse is quiet.
+T Fruit is good for you | song
+> Mangos are sweet and juicy too.
+> Strawberries are red, just for you.
+> A lemon is yellow, it is not sweet.
+> A watermelon is a big, cool treat.
+> Yum, yum, yummy! Fruit is good for you!
+q Which fruit is sweet and juicy? | mangos | lemons, rocks | Mangos are sweet and juicy.
+q What colour are strawberries? | red | blue, yellow | Strawberries are red.
+q What colour is a lemon? | yellow | red, green | A lemon is yellow.
+q Is a lemon sweet? | No, it isn't. | Yes, it is., It's loud. | it is not sweet.
+q Which fruit is big? | a watermelon | a strawberry, a kiwi | A watermelon is a big, cool treat.
+t A lemon is sweet. | F | A lemon is not sweet.
+t Strawberries are red. | T | Strawberries are red.
+t Fruit is good for you. | T | Fruit is good for you!
+o A mango is sweet.
+o A lemon is not sweet.
+o The drum is loud.
+s lemon | lemmon, limon
+s sweet | swet, sweat
+s kiwi | kiwy, keewi
+s mango | mangoe, mago
+B track71 | A song about sweet fruit.
+b Listen. Tap a fruit in the song. | strawberry | lemon, carrot | Yes! Strawberries.
+b Listen again. Tap a fruit in the song. | mango | lemon, melon | Yes! Mangos.
+B track72 | Loud and quiet, high and low sounds.
+b Listen. What instrument is it? | guitar | drum, piano | Yes! A guitar.
+r lemon | lemon | mango, kiwi
+r kiwi | kiwi | lemon, strawberry
+r A big watermelon. | melon | kiwi, strawberry
+k A mango is sweet. | mango
+k A lemon is not sweet. | lemon
+k The drum is loud. | drum
+
+L 6.5 | Short o | Say and read words with the short o sound.
+W box | a thing with sides you put things in | @box
+W frog | a small green animal that hops | @frog
+W fox | an orange wild animal with a big tail | @fox
+W log | a big piece of a tree | @log
+W rock | a big hard stone | @rock
+W pot | you cook soup in it | @pot
+G o as in frog | Many short words have the short o sound in the middle: f-r-o-g. | box, fox, log, rock, pot, hot
+g The ___ is green. | frog | frag, frug | f-r-o-g: frog
+g The frog is on a ___. | log | leg, lag | l-o-g: log
+g The ___ is on a rock. | fox | fix, fax | f-o-x: fox
+g The soup is in the ___. | pot | pet, pit | p-o-t: pot
+g The pot is ___! | hot | hat, hit | h-o-t: hot
+g Put it in the ___. | box | bix, bax | b-o-x: box
+g ___ rhymes with log. | frog | fish, pig | log, frog
+T Stop, Fox! | story
+> A frog sits on a log. Hop, hop, hop!
+> A fox sits on a rock. He is hungry.
+> The fox sees a pot. The pot is hot!
+> ‘Stop, Fox! Do not touch the pot!’ says the frog.
+> The fox stops. ‘Thank you, Frog!’
+q Where does the frog sit? | on a log | on a rock, in a box | A frog sits on a log.
+q Where does the fox sit? | on a rock | on a log, in a pot | A fox sits on a rock.
+q What does the fox see? | a pot | a box, a frog | The fox sees a pot.
+q Is the pot hot or cold? | hot | cold, wet | The pot is hot!
+q What does the fox say at the end? | Thank you, Frog! | Hop, hop!, Stop! | ‘Thank you, Frog!’
+t The frog sits on a log. | T | A frog sits on a log.
+t The pot is cold. | F | The pot is hot.
+t The fox touches the pot. | F | The fox stops.
+o The frog is on a log.
+o The fox is on a rock.
+o The pot is hot!
+s frog | frogg, frag
+s fox | fokx, fax
+s log | logg, lag
+s pot | pott, pat
+B track73 | Listen, look and say: words with short o.
+b Listen. Tap a word you hear. | frog | duck, cat | Yes! Frog.
+B track74 | A rhyme about popcorn in a pot.
+b Listen. What do you put the oil in? | pot | box, cup | Yes! The pot.
+B track75 | A story about a frog, a fox and the sound of a clock.
+b Listen. Who hops to the pond? | frog | cow, dog | Yes! The frog.
+b Listen again. Who is Fred? | fox | frog, fish | Yes! A fox.
+r log | log | pot, box
+r fox | fox | frog, dog
+r The frog is on a log. | frog | fox, cat
+k The frog is on a log. | frog
+k The fox is on a rock. | fox
+k The pot is hot! | pot
+
+L 6.6 | Five Friends and the Elephant | Read and talk about a story from India.
+W elephant | a very big grey animal with a long nose | @elephant
+W rope | a long thick string | @ropes
+W wall | the side of a room or a house | @wall
+W tree | a big plant with leaves | @tree
+W snake | a long animal with no legs | @snake
+W fan | you wave it to feel cool | @fan
+G It feels like… | Say what something is like: ‘It feels like a rope.’ | The tail feels like a rope. / The ear feels like a fan.
+g The tail feels ___ a rope. | like | likes, look | It feels like a rope.
+g The ear feels like a ___. | fan | wall, snake | A big ear, like a fan.
+g The side feels like a ___. | wall | rope, fan | A big flat side, like a wall.
+g The leg feels like a ___. | tree | snake, fan | A big strong leg, like a tree.
+g The trunk feels like a ___. | snake | wall, tree | A long trunk, like a snake.
+g The elephant ___ very big. | is | are, am | The elephant is big.
+g The friends ___ the elephant. | touch | touches, touching | They touch…
+T Five friends meet an elephant | story
+> A man comes to the town with an elephant.
+> Five friends can't see, but they can touch.
+> ‘It feels like a rope!’ says the first friend. He touches the tail.
+> ‘It feels like a wall!’ ‘A tree!’ ‘A fan!’ ‘A snake!’ say the others.
+> ‘You are all right,’ says the man. ‘An elephant has many parts!’
+q Who comes to the town? | a man with an elephant | a lion, a farmer | A man comes to the town with an elephant.
+q How do the friends learn about the elephant? | they touch it | they see it, they eat it | they can touch.
+q What does the tail feel like? | a rope | a wall, a fan | It feels like a rope!
+q How many friends are there? | five | two, three | Five friends.
+q What does the man say? | You are all right. | You are wrong., Go home. | ‘You are all right,’ says the man.
+t There are five friends. | T | Five friends.
+t The tail feels like a wall. | F | It feels like a rope.
+t An elephant has many parts. | T | An elephant has many parts!
+o It feels like a rope!
+o It feels like a wall!
+o An elephant has many parts.
+s elephant | elefant, elephent
+s snake | snak, snaik
+s wall | wal, woll
+s rope | roap, rop
+B track76 | A story from India: five friends and the elephant.
+b Listen. Which animal comes with the man? | elephant | horse, lion | Yes! An elephant.
+b Listen again. What does the tail feel like? | ropes | wall, fan | Yes! A rope.
+b Listen again. What does the ear feel like? | fan | snake, tree | Yes! A giant fan.
+r elephant | elephant | lion, horse
+r snake | snake | ropes, tree
+r It feels like a wall! | wall | fan, tree
+k It feels like a rope! | ropes
+k It feels like a fan! | fan
+k An elephant has many parts. | elephant
+""")),
+
+("Let's go!", "Listening and speaking", "Moving at the fun park, vehicles, making a paper plane, size and colour words, the long ee sound and travelling around.", parse("""
+L 7.1 | How do we travel around? | Say what we can do at a fun park.
+W climb | go up using your hands and feet | @climb
+W slide | go down fast on a smooth slope | @slide
+W float | stay on top of the water | @float
+W drive | make a car go | @drive
+W fly | move through the air | @fly
+W bus | a big car for lots of people | @bus
+G We can… | Say what we can do: ‘We can climb.’ ‘We can slide down.’ | We can climb up the wall. / We can drive a little car.
+g We can ___ up the wall. | climb | slide, float | You climb up.
+g We can ___ down the slide. | slide | climb, drive | You slide down.
+g We can ___ on the water. | float | drive, climb | Boats float on water.
+g We can ___ a little car. | drive | float, fly | You drive a car.
+g Birds can ___. | fly | drive, slide | Birds fly in the sky.
+g We ___ climb. | can | cans, is | We can climb.
+g We go to the park by ___. | bus | bed, box | We go by bus.
+T At the fun park | poem
+> We go to the fun park on a big yellow bus.
+> We can climb up, up, up the wall.
+> We can slide down, down, down. Wheee!
+> We can float on the water in a little boat.
+> We can drive a little red car. Beep, beep!
+q How do we go to the fun park? | on a bus | on a bike, in a plane | on a big yellow bus.
+q What colour is the bus? | yellow | red, blue | a big yellow bus.
+q What can we climb? | the wall | the bus, the boat | climb up the wall.
+q Where can we float? | on the water | in the car, on the wall | float on the water.
+q What colour is the little car? | red | yellow, green | a little red car.
+t We go on a bus. | T | on a big yellow bus.
+t We slide up. | F | We slide down.
+t The car is red. | T | a little red car.
+o We can climb.
+o We can slide down.
+o We can drive a little car.
+s climb | clim, clime
+s slide | slid, slyde
+s float | flote, flot
+s drive | driv, drieve
+B track77 | A school trip: a teacher and some children talk about the fun park.
+b Listen. What can the children do at the fun park? | slide | eat, sleep | Yes! They can slide.
+B track78 | Listen, point and say: climb, slide, float, drive, fly.
+b Listen. Tap a word you hear. | climb | read, sing | Yes! Climb.
+B track80 | A little poem about the fun park.
+b Listen. Where can we float? | boat | bed, tree | Yes! In a boat.
+r climb | climb | slide, drive
+r float | float | climb, fly
+r We can drive a little car. | drive | slide, climb
+k We can climb. | climb
+k We can slide down. | slide
+k We can drive a little car. | drive
+
+L 7.2 | Vehicles | Name vehicles and say if they have wheels.
+W bus | a big car for lots of people | @bus
+W boat | it goes on water | @boat
+W train | it goes on a track and has many cars | @train
+W plane | it flies in the sky | @plane
+W motorbike | a bike with a motor | @motorbike
+W snowmobile | it goes on snow and has skis | @snowmobile
+G It has wheels. / It doesn't have wheels. | Say if a vehicle has wheels: ‘A bus has wheels.’ ‘A boat doesn't have wheels.’ | A train has wheels. / A snowmobile doesn't have wheels.
+g A bus ___ wheels. | has | have, is | A bus has wheels.
+g A boat doesn't ___ wheels. | have | has, having | doesn't have
+g A boat ___ have wheels. | doesn't | don't, isn't | A boat doesn't have wheels.
+g A ___ goes on snow. | snowmobile | bus, train | A snowmobile goes on snow.
+g A ___ flies in the sky. | plane | boat, bus | Planes fly.
+g A ___ goes on water. | boat | train, motorbike | Boats go on water.
+g The wheels on the bus go round and ___. | round | up, down | round and round
+T How we go to school | story
+> Children go to school in many ways.
+> Mia goes by bus. The bus has big wheels.
+> Sam goes by boat. A boat doesn't have wheels.
+> Ana lives in the snow. She goes by snowmobile!
+> How do you go to school?
+q How does Mia go to school? | by bus | by boat, by plane | Mia goes by bus.
+q How does Sam go to school? | by boat | by bus, by train | Sam goes by boat.
+q Where does Ana live? | in the snow | in the sea, in a tree | Ana lives in the snow.
+q What has big wheels? | the bus | the boat, the snowmobile | The bus has big wheels.
+q Does a boat have wheels? | No, it doesn't. | Yes, it does., Yes, two. | A boat doesn't have wheels.
+t Mia goes by bus. | T | Mia goes by bus.
+t A boat has wheels. | F | A boat doesn't have wheels.
+t Ana goes by snowmobile. | T | She goes by snowmobile!
+o A bus has wheels.
+o A boat doesn't have wheels.
+o I go to school by bus.
+s bus | buss, bas
+s boat | bote, boot
+s train | trane, tran
+s plane | plain, plan
+B track81 | Take a ride in a snowmobile.
+b Listen. What do children ride in the snow? | snowmobile | train, bike | Yes! A snowmobile.
+B track82 | A song about a bus.
+b Listen. What is the song about? | bus | boat, plane | Yes! The bus.
+b Listen again. What goes round and round? | wheel | hat, cup | Yes! The wheels.
+r train | train | bus, boat
+r plane | plane | boat, train
+r A boat doesn't have wheels. | boat | bus, motorbike
+k A bus has wheels. | bus
+k A boat doesn't have wheels. | boat
+k I go to school by train. | train
+
+L 7.3 | Make a helicopter and a plane | Follow instructions to make a paper plane.
+W paper | thin sheets you write and draw on | @paper
+W fold | bend paper so one part is on top of the other | @fold
+W scissors | you cut paper with them | @scissors
+W helicopter | it flies with big turning blades on top | @helicopter
+W plane | it flies in the sky | @plane
+W fly | move through the air | @fly
+G Take… Fold… Cut… | Give instructions with an action word first: ‘Take some paper.’ ‘Fold it.’ | Take some paper. / Fold it in the middle.
+g ___ some paper. | Take | Takes, Taking | Take some paper.
+g ___ the paper in the middle. | Fold | Folds, Folding | Fold the paper.
+g ___ a helicopter shape. | Cut | Cuts, Cutting | Cut a shape.
+g Cut the paper with ___. | scissors | a ball, a spoon | Scissors cut paper.
+g Now ___ your plane! | fly | flies, flying | Fly your plane!
+g My plane flies far. Hooray! It ___ the winner! | is | am, are | It is the winner.
+g A ___ has turning blades on top. | helicopter | plane, boat | A helicopter.
+T Make a paper plane | instructions
+> Take some paper. Choose your favourite colour.
+> Fold the paper down the middle.
+> Fold the top corners down to the middle.
+> Fold the wings back.
+> Now throw your plane. Fly, plane, fly!
+q What do you take first? | some paper | some scissors, a ball | Take some paper.
+q Where do you fold the paper? | down the middle | in a box, under the table | Fold the paper down the middle.
+q What do you fold back? | the wings | the wheels, the door | Fold the wings back.
+q What do you do at the end? | throw your plane | eat your plane, cut your plane | Now throw your plane.
+q Can you choose the colour? | Yes, you can. | No, you can't., It is red. | Choose your favourite colour.
+t First, you take some paper. | T | Take some paper.
+t You cut the wings. | F | You fold the wings back.
+t At the end you throw the plane. | T | Now throw your plane.
+o Take some paper.
+o Fold it.
+o Fly your plane!
+s paper | papper, payper
+s fold | folde, fould
+s plane | plain, plan
+s fly | fli, flye
+B track83 | Make a paper plane: listen and follow.
+b Listen. What do we make? | plane | hat, cake | Yes! A paper plane.
+b Listen again. What do you fold? | paper | ball, apple | Yes! The paper.
+r paper | paper | scissors, plane
+r helicopter | helicopter | plane, boat
+r Fold the paper. | fold | scissors, helicopter
+k Take some paper. | paper
+k Fold it. | fold
+k Fly your plane! | plane
+
+L 7.4 | Describing things | Describe things using size, colour and number.
+W boat | it goes on water; a sailing boat has sails | @sailboat
+W sea | lots and lots of salty water | @sea
 W big | not small | @big
-W small | not big | @small
+W blue | the colour of the sea | @blue
+W red | the colour of a strawberry | @red
+W green | the colour of grass | @green
+G a big blue boat | Say the size first, then the colour: ‘a big blue boat’, ‘two red cars’. | I can see a big blue boat. / There are two red cars.
+g I can see a ___ blue boat. | big | bigs, bigger | size first: a big blue boat
+g A big ___ boat. | blue | blues, a blue | a big blue boat
+g There are two red ___. | cars | car, a car | two cars
+g There ___ three green buses. | are | is, am | There are three…
+g There ___ one yellow bus. | is | are, am | There is one…
+g The sea is ___. | blue | red, pink | The sea is blue.
+g The grass is ___. | green | blue, red | Grass is green.
+T My little red car | song
+> Jump in, jump in, my little red car!
+> It's little and red, but it goes very far.
+> It has four black wheels that go round and round.
+> Beep, beep! Hear my little car's sound!
+q What colour is the car? | red | blue, green | my little red car!
+q Is the car big or little? | little | big, very big | my little red car.
+q How many wheels does it have? | four | two, three | It has four black wheels.
+q What colour are the wheels? | black | red, white | four black wheels.
+q What sound does the car make? | Beep, beep! | Boom, boom!, Quack! | Beep, beep!
+t The car is blue. | F | It is red.
+t The car has four wheels. | T | four black wheels.
+t The car is little. | T | my little red car.
+o I can see a big blue boat.
+o There are two red cars.
+o The sea is blue.
+s boat | bote, bowt
+s blue | blu, bloo
+s green | gren, grean
+s red | redd, rad
+B track84 | A song about a big blue boat.
+b Listen. What is the song about? | sailboat | car, bus | Yes! A boat.
+b Listen again. What colour is the boat? | blue | green, yellow | Yes! Blue.
+b Listen again. What colour are the sails? | red | green, yellow | Yes! Red.
+r sea | sea | boat, big
+r green | green | blue, red
+r A big blue boat. | sailboat | sea, car
+k I can see a big blue boat. | sailboat
+k There are two red cars. | car
+k The sea is blue. | sea
+
+L 7.5 | Long e spelling ee | Say and read words with the long ee sound.
+W tree | a big plant with leaves | @tree
+W teeth | the white things in your mouth | @teeth
+W knee | the part in the middle of your leg | @knees
+W bee | a small yellow and black insect that makes honey | @bee
+W sheep | a farm animal with soft white wool | @sheep
+W jeep | a strong car that can go on rough roads | @jeep
+G ee as in tree | The letters e and e together say the long e sound: tr-ee. | tree, bee, sheep, jeep, teeth, wheel
+g A ___ makes honey. | bee | bed, bi | b-ee: bee
+g The ___ is under the tree. | sheep | ship, shep | sh-ee-p: sheep
+g I brush my ___. | teeth | teath, tooth | t-ee-th: teeth
+g The bee is in the ___. | tree | tray, try | tr-ee: tree
+g The ___ goes beep beep. | jeep | jep, jip | j-ee-p: jeep
+g A bike has two ___. | wheels | whells, wels | wh-ee-l: wheel
+g ___ rhymes with sheep. | jeep | jump, jam | sheep, jeep
+T Shh! Let me sleep! | story
+> A sheep is sleeping under a tree.
+> Buzz, buzz! A bee comes. ‘Shh! Let me sleep!’ says the sheep.
+> Beep, beep! A jeep comes. ‘Shh! Let me sleep!’
+> The bee and the jeep go away.
+> Now the sheep can sleep. Zzz!
+q Where is the sheep sleeping? | under a tree | in a jeep, in the sea | A sheep is sleeping under a tree.
+q What says buzz, buzz? | a bee | a jeep, a sheep | Buzz, buzz! A bee comes.
+q What says beep, beep? | a jeep | a bee, a tree | Beep, beep! A jeep comes.
+q What does the sheep say? | Shh! Let me sleep! | Hello!, Beep, beep! | ‘Shh! Let me sleep!’
+q What does the sheep do at the end? | sleeps | eats, runs | Now the sheep can sleep.
+t The sheep is under a tree. | T | under a tree.
+t The bee says beep, beep. | F | The jeep says beep, beep.
+t The sheep can sleep at the end. | T | Now the sheep can sleep.
+o A bee is in the tree.
+o The sheep is sleeping.
+o The jeep goes beep, beep!
+s tree | tre, trea
+s bee | be, bea
+s sheep | shep, sheap
+s jeep | jep, jeap
+B track85 | Listen, look and say: words with long ee.
+b Listen. Tap a word you hear. | tree | cat, bus | Yes! Tree.
+B track86 | A story about a sign: please keep out!
+b Listen. Tap an animal in the story. | sheep | cat, dog | Yes! A sheep.
+b Listen again. Tap something in the story. | jeep | duck, bike | Yes! A jeep.
+r bee | bee | tree, sheep
+r teeth | teeth | knees, tree
+r A sheep is under a tree. | sheep | bee, jeep
+k A bee is in the tree. | bee
+k The sheep is sleeping. | sheep
+k The jeep goes beep, beep! | jeep
+
+L 7.6 | Travelling around | Read and talk about different ways to travel.
+W tractor | a farm machine with big wheels | @tractor
+W train | it goes on a track and has many cars | @train
+W bike | it has two wheels and you ride it | @bike
+W truck | a big car that carries heavy things | @truck
+W wheelchair | a chair with wheels | @wheelchair
+W skateboard | a board with four small wheels | @skateboard
+G It has … wheels. | Say how many wheels a vehicle has: ‘A bike has two wheels.’ | A bike has two wheels. / A truck has many wheels.
+g A bike has ___ wheels. | two | one, five | A bike has two wheels.
+g A skateboard has ___ small wheels. | four | one, ten | four small wheels
+g A ___ is a chair with wheels. | wheelchair | tractor, truck | A wheelchair.
+g You can travel on land in a ___. | tractor | boat, plane | A tractor goes on land.
+g You can travel on water in a ___. | boat | bike, truck | Boats go on water.
+g A truck ___ heavy things. | carries | carry, carrying | A truck carries…
+g It ___ fun to ride a bike! | is | are, am | It is fun.
+T Wheels everywhere | information
+> Many vehicles have wheels.
+> A bike has two wheels. A skateboard has four small wheels.
+> A tractor has two big wheels and two small wheels.
+> A big truck has many wheels!
+> A wheelchair has wheels too. Some wheelchairs go very fast in races.
+q How many wheels does a bike have? | two | four, one | A bike has two wheels.
+q What has four small wheels? | a skateboard | a bike, a truck | A skateboard has four small wheels.
+q What has many wheels? | a big truck | a bike, a skateboard | A big truck has many wheels!
+q How many big wheels does a tractor have? | two | four, six | two big wheels
+q What can go very fast in races? | some wheelchairs | tractors, trucks | Some wheelchairs go very fast in races.
+t A bike has two wheels. | T | A bike has two wheels.
+t A skateboard has no wheels. | F | It has four small wheels.
+t A wheelchair has wheels. | T | A wheelchair has wheels too.
+o A bike has two wheels.
+o A truck has many wheels.
+o I like my skateboard.
+s bike | bik, byke
+s truck | truk, trak
+s train | trane, tran
+s wheel | weel, whell
+B track87 | Travelling around: on land, on water and under the ground.
+b Listen. What can you travel in on land? | tractor | horse, cow | Yes! A tractor.
+b Listen again. Tap a vehicle you hear. | train | duck, cat | Yes! A train.
+b Listen again. Tap a vehicle with many wheels. | truck | horse, dog | Yes! A truck.
+r bike | bike | truck, train
+r skateboard | skateboard | bike, wheelchair
+r A truck has many wheels. | truck | bike, skateboard
+k A bike has two wheels. | bike
+k A truck has many wheels. | truck
+k I like my skateboard. | skateboard
+""")),
+
+("City places", "Listening and speaking", "What we see, hear and do in a city, traffic lights and colour patterns, places in a city, this and these, words that end in y, opposites and people in the city.", parse("""
+L 8.1 | What can you see, hear and do? | Talk about things in a city.
+W road | cars and buses drive on it | @road
+W shop | you buy things there | @shop
+W traffic light | red, yellow and green lights for cars | @trafficlight
+W bus stop | you wait for the bus there | @busstop
+W bus | a big car for lots of people | @bus
+W car | it has four wheels and you drive it | @car
+G I can see… / I can hear… | Say what you see and hear: ‘I can see a shop.’ ‘I can hear a car.’ | I can see a red bus. / I can hear the traffic.
+g I can ___ a shop. | see | hear, smell | You see with your eyes.
+g I can ___ the cars. Beep, beep! | hear | see, taste | You hear a sound.
+g We buy bread in a ___. | shop | road, bus stop | You buy things in a shop.
+g Cars drive on the ___. | road | shop, bus stop | Cars go on roads.
+g We wait at the ___. | bus stop | traffic light, shop | You wait for a bus at the bus stop.
+g There ___ lots of shops. | are | is, am | There are lots of…
+g There ___ a bus stop. | is | are, am | There is a…
+T My street | poem
+> I can see a long grey road,
+> With cars and buses, fast and slow.
+> I can see a shop, a bus stop too,
+> And a traffic light, red, yellow, green, for you.
+> I can hear the traffic. Beep, beep, beep! I love my street!
+q What colour is the road? | grey | green, red | a long grey road.
+q What is on the road? | cars and buses | cows and sheep, boats | With cars and buses.
+q What colours is the traffic light? | red, yellow, green | blue, pink, white | red, yellow, green
+q What can you hear? | the traffic | the sea, a bird | I can hear the traffic.
+q Do you love the street? | Yes, I do. | No, I don't., It's a road. | I love my street!
+t The road is grey. | T | a long grey road.
+t There is no bus stop. | F | a bus stop too.
+t You can hear the traffic. | T | I can hear the traffic.
+o I can see a shop.
+o I can hear the traffic.
+o There is a bus stop.
+s road | rode, rod
+s shop | shopp, chop
+s bus | buss, bas
+s car | carr, kar
+B track88 | Paco walks home from school with his mother.
+b Listen. Who walks home with Paco? | mother | horse, duck | Yes! His mother.
+B track89 | Listen, point and say: road, pavement, shops, traffic, traffic light, bus stop.
+b Listen. Tap a word you hear. | shop | bed, cake | Yes! Shops.
+b Listen again. Tap a word you hear. | busstop | cow, tent | Yes! Bus stop.
+B track90 | A little poem about the city.
+b Listen. What are there lots of in the city? | shop | hen, boat | Yes! Lots of shops.
+r road | road | shop, bus
+r shop | shop | road, car
+r I can see a bus stop. | busstop | road, shop
+k I can see a shop. | shop
+k I can hear the traffic. | car
+k There is a bus stop. | busstop
+
+L 8.2 | Around the city | Read about traffic lights and talk about colour patterns.
+W red | the colour of a strawberry | @red
+W green | the colour of grass | @green
+W yellow | the colour of a banana | @yellow
+W stop | do not move; stand still | @stop
+W go | move; start walking | @go
+W door | you open it to go in a house | @door
+G first, second, third | Say the order of things: ‘The first door is red. The second door is yellow.’ | The first door is red. / Red means stop.
+g Red means ___. | stop | go, run | Red means stop.
+g Green means ___. | go | stop, sleep | Green means go.
+g The ___ door is red. | first | one, once | the first door
+g The ___ door is yellow. | second | two, twice | the second door
+g The ___ door is green. | third | three, thirty | the third door
+g ___ means wait. | Yellow | Green, Blue | Yellow means wait.
+g Look at the traffic light ___ you cross the road. | before | after, under | before you cross
+T The traffic light game | story
+> We are at the road. Look at the traffic light!
+> The light is red. Red means stop. We stop.
+> The light is yellow. Yellow means wait. We wait.
+> The light is green. Green means go. We walk across the road.
+> Well done! You are safe.
+q What do you look at? | the traffic light | the sky, the shop | Look at the traffic light!
+q What does red mean? | stop | go, run | Red means stop.
+q What does yellow mean? | wait | go, jump | Yellow means wait.
+q What does green mean? | go | stop, sleep | Green means go.
+q What do they do when it is green? | walk across the road | stop, go home | We walk across the road.
+t Red means go. | F | Red means stop.
+t Yellow means wait. | T | Yellow means wait.
+t Green means go. | T | Green means go.
+o Red means stop.
+o Green means go.
+o The first door is red.
+s stop | stopp, stap
+s green | gren, grean
+s door | dor, dore
+s red | redd, rad
+B track91 | A little poem about the traffic light.
+b Listen. What does red mean? | stop | go, sleep | Yes! Red means stop.
+b Listen again. What does green mean? | go | stop, eat | Yes! Green means go.
+r stop | stop | go, door
+r go | go | stop, red
+r The first door is red. | door | stop, go
+k Red means stop. | stop
+k Green means go. | go
+k The first door is red. | door
+
+L 8.3 | City living | Talk about places in a city.
+W park | a green place with trees and swings | @park
+W bakery | a shop that sells bread and cakes | @bakery
+W library | a place full of books | @library
+W zoo | a place where you see wild animals | @zoo
+W ice cream | a cold sweet food | @icecream
+W bin | you put litter in it | @bin
+G Where can I…? Go to the… | Ask and answer about places: ‘Where can I read a book?’ ‘Go to the library.’ | Where can I buy bread? Go to the bakery.
+g Where can I read a book? Go to the ___. | library | bakery, zoo | You read books at a library.
+g Where can I buy bread? Go to the ___. | bakery | library, park | You buy bread at a bakery.
+g Where can I see a lion? Go to the ___. | zoo | bakery, library | You see animals at a zoo.
+g Where can I play on a swing? Go to the ___. | park | library, bakery | Parks have swings.
+g Put your litter in the ___. | bin | bus, bed | Litter goes in a bin.
+g ___ can I buy an ice cream? | Where | What, Who | Where can I…?
+g Can I have an ice cream, ___? | please | thank, sorry | Ask with ‘please’.
+T I like my city | information
+> I live in a big city. There are tall buildings and small buildings.
+> There is a park with trees, flowers and a pond.
+> There is a library and a bakery near my home.
+> I like eating ice cream in the park.
+> Please put your litter in the bin. Keep our city clean!
+q Is the city big or small? | big | small, tiny | I live in a big city.
+q What is in the park? | trees, flowers and a pond | a bakery, a library | a park with trees, flowers and a pond.
+q What is near my home? | a library and a bakery | a zoo, a farm | a library and a bakery near my home.
+q What do I like eating in the park? | ice cream | bread, soup | I like eating ice cream in the park.
+q Where do you put your litter? | in the bin | in the pond, on the road | put your litter in the bin.
+t There is a park in the city. | T | There is a park.
+t The bakery is far from my home. | F | It is near my home.
+t We must keep our city clean. | T | Keep our city clean!
+o Where can I read a book?
+o Go to the library.
+o Can I have an ice cream, please?
+s park | parc, pak
+s zoo | zu, zooh
+s bin | binn, ben
+s library | libary, liberry
+B track92 | Listen and read: I like living in a city.
+b Listen. What is in the city? | park | cow, sea | Yes! A park.
+b Listen again. Where do you put your litter? | bin | box, cup | Yes! In a bin.
+B track93 | Can I have an ice cream?
+b Listen. What does the girl want? | icecream | cake, apple | Yes! An ice cream.
+b Listen again. Which flavour does she choose? | banana | carrot, egg | Yes! Banana.
+r zoo | zoo | park, bin
+r library | library | bakery, zoo
+r Go to the bakery. | bakery | library, park
+k Where can I read a book? | book
+k Go to the library. | library
+k Can I have an ice cream, please? | icecream
+
+L 8.4 | This or these? | Ask and answer with this, that and these.
+W library | a place full of books | @library
+W bakery | a shop that sells bread and cakes | @bakery
+W school | children go there to learn | @school
+W station | trains stop there | @train
+W clock | it tells you the time | @clock
+W book | it has pages with words and pictures | @book
+G What is this? / What are these? | Use ‘this’ for one thing and ‘these’ for more than one: ‘What is this?’ ‘What are these?’ | What is this? It's a clock. / What are these? They're books.
+g What is ___? It's a clock. | this | these, they | ‘this’ is for one thing.
+g What are ___? They're books. | these | this, it | ‘these’ is for more than one.
+g ___ town has a library. | This | These, Is | This town has…
+g That town ___ a bakery. | has | have, is | That town has…
+g What are these? ___ books. | They're | It's, This | They're books.
+g What is this? ___ a clock. | It's | They're, These | It's a clock.
+g Where is the school? It's next ___ the station. | to | at, of | next to
+T Two towns | dialogue
+> Lin: This town has a library and a school.
+> Ben: That town has a bakery and a station.
+> Lin: Where is the bakery?
+> Ben: It's next to the station.
+> Lin: What are these? Ben: They're books from the library!
+q What does this town have? | a library and a school | a zoo, a farm | This town has a library and a school.
+q What does that town have? | a bakery and a station | a park, a pond | That town has a bakery and a station.
+q Where is the bakery? | next to the station | next to the school, in the park | It's next to the station.
+q What are these? | books | clocks, cakes | They're books from the library!
+q Who asks ‘Where is the bakery?’ | Lin | Ben, the teacher | Lin: Where is the bakery?
+t This town has a school. | T | a library and a school.
+t The bakery is next to the zoo. | F | It's next to the station.
+t The books are from the library. | T | They're books from the library!
+o What is this?
+o What are these?
+o This town has a library.
+s this | thiss, tis
+s these | theese, thes
+s clock | clok, klock
+s book | buk, boock
+B track94 | Two children talk about two towns.
+b Listen. Tap a place you hear. | library | cow, zoo | Yes! A library.
+b Listen again. Tap a place you hear. | bakery | sea, tent | Yes! A bakery.
+B track95 | A song about my city.
+b Listen. Tap a place in the song. | park | cow, sea | Yes! The park.
+r school | school | library, clock
+r clock | clock | book, school
+r What are these? They're books. | book | clock, school
+k What is this? It's a clock. | clock
+k What are these? They're books. | book
+k This town has a library. | library
+
+L 8.5 | -y endings | Read words that end in y and name opposites.
+W baby | a very young child | @baby
+W cry | have tears in your eyes | @cry
+W fly | move through the air | @fly
+W happy | feeling good | @happy
+W sky | it is above us; it is blue on a sunny day | @sky
+W carry | hold something and take it with you | @carry
+G y at the end | A y at the end of a word can sound like long i (my, fly, sky) or long e (baby, happy, carry). | my, fly, sky / baby, happy, carry
+g The ___ is blue today. | sky | ski, skay | sk-y: sky
+g A ___ is very small. | baby | babby, bebe | ba-by: baby
+g Look! I can ___! | fly | flee, flay | fl-y: fly
+g I'm not sad. I'm ___! | happy | hapy, happi | hap-py: happy
+g I ___ when I am sad. | cry | cri, cray | cr-y: cry
+g I can ___ my teddy bears. | carry | cary, carri | car-ry: carry
+g The opposite of hot is ___. | cold | wet, big | hot / cold
+T Up and down | poem
+> The opposite of up is down.
+> The opposite of happy is sad.
+> The opposite of big is small.
+> The opposite of hot is cold.
+> The opposite of noisy is quiet. Shh!
+q What is the opposite of up? | down | big, hot | The opposite of up is down.
+q What is the opposite of happy? | sad | cold, small | The opposite of happy is sad.
+q What is the opposite of big? | small | sad, down | The opposite of big is small.
+q What is the opposite of hot? | cold | quiet, up | The opposite of hot is cold.
+q What is the opposite of noisy? | quiet | down, hot | The opposite of noisy is quiet.
+t The opposite of up is down. | T | up / down
+t The opposite of hot is happy. | F | The opposite of hot is cold.
+t The opposite of noisy is quiet. | T | noisy / quiet
+o The sky is blue.
+o I'm happy!
+o The opposite of big is small.
+s baby | babby, beby
+s happy | hapy, happi
+s sky | skye, ski
+s fly | fli, flie
+B track96 | Listen, say and clap: my city.
+b Listen. What do you hear? | building | cow, sea | Yes! My city.
+B track97 | Words with y at the end: baby, cry, fly, carry, happy, sky.
+b Listen. Tap a word you hear. | baby | cat, bus | Yes! Baby.
+b Listen again. Tap a word you hear. | sky | sea, tree | Yes! Sky.
+B track98 | A poem about opposites.
+b Listen. What is the opposite of hot? | cold | big, loud | Yes! Cold.
+r baby | baby | sky, happy
+r cry | cry | happy, fly
+r I can fly in the sky! | fly | baby, cry
+k The sky is blue. | sky
+k I'm happy! | happy
+k The opposite of big is small. | big
+
+L 8.6 | Sing a Song of People | Read and talk about a poem about people in a city.
+W people | men, women and children | @people
+W bus | a big car for lots of people | @bus
+W taxi | a car you pay to ride in | @taxi
+W umbrella | it keeps you dry in the rain | @umbrella
+W hat | you wear it on your head | @hat
+W building | a house, a shop or a school | @building
+G People in…, people on… | Say where people are: ‘people on the bus’, ‘people in the city’. | People on the bus. / People in the rain.
+g People ___ the bus. | on | at, under | on the bus
+g People ___ the city. | in | on, at | in the city
+g People with ___ in the rain. | umbrellas | hats, buses | Umbrellas keep you dry.
+g People ride in a yellow ___. | taxi | tree, cake | A yellow taxi.
+g People live in tall ___. | buildings | buses, hats | tall buildings
+g People ___ fast and slow. | walk | walks, walking | People walk…
+g People ___ happy and sad. | are | is, am | People are…
+T City people | poem
+> People in the city, walking fast or slow,
+> People on the buses, off to work they go.
+> People in a taxi, people with a hat,
+> People with umbrellas, pitter, pitter, pat!
+> Happy people, busy people, look at them all!
+q Where are the people? | in the city | on a farm, at sea | People in the city.
+q How do the people walk? | fast or slow | up and down, on a bus | walking fast or slow.
+q Where do the people on the buses go? | to work | to bed, to the zoo | off to work they go.
+q What do people have in the rain? | umbrellas | hats, buses | People with umbrellas.
+q What sound does the rain make? | pitter, pat | beep, beep, buzz, buzz | pitter, pitter, pat!
+t People walk fast or slow. | T | walking fast or slow.
+t People on the buses go to bed. | F | They go to work.
+t Some people have umbrellas. | T | People with umbrellas.
+o People on the bus.
+o People with umbrellas.
+o I like the city.
+s people | peeple, pepole
+s taxi | taksi, taxy
+s hat | hatt, het
+s bus | buss, bas
+B track99 | A poem about people in the city.
+b Listen. Tap something in the poem. | bus | cow, boat | Yes! The bus.
+b Listen again. Tap something in the poem. | umbrella | ball, cake | Yes! Umbrellas.
+b Listen again. Tap something in the poem. | taxi | horse, duck | Yes! Taxis.
+r taxi | taxi | bus, umbrella
+r umbrella | umbrella | hat, taxi
+r People on the bus. | bus | taxi, hat
+k People on the bus. | bus
+k People with umbrellas. | umbrella
+k I like the city. | building
+""")),
+
+("Wonderful water", "Listening and speaking", "The weather, things we do every day, why we need water, things that float, the long a sound and the song of the toad.", parse("""
+L 9.1 | Why is water important? | Talk about the weather.
+W sunny | when the sun is out | @sunny
+W rainy | when water falls from the clouds | @rainy
+W cloudy | when there are lots of clouds | @cloudy
+W windy | when the wind blows | @windy
 W hot | like the sun in summer | @hot
 W cold | like ice and snow | @cold
-W loud | a sound that is very easy to hear, like a drum | @loud
-W quiet | a sound that is very soft, like a mouse | @quiet
-G It is… (big / small / hot / cold) | Say ‘It is’ and a describing word. | The elephant is big. / The ice is cold.
-g The elephant is ___. | big | small, quiet | Elephants are big.
-g The mouse is ___. | small | big, loud | Mice are small.
-g The sun is ___. | hot | cold, small | The sun is hot.
-g The ice is ___. | cold | hot, loud | Ice is cold.
-g The drum is ___. | loud | quiet, small | Drums are loud.
-g The mouse is ___. Shh! | quiet | loud, hot | Mice are quiet.
-g The soup ___ hot. | is | am, are | The soup is…
-T Elephant and Mouse | story
-> Elephant is big. Mouse is small.
-> Elephant is loud. STOMP, STOMP!
-> Mouse is quiet. Tip, tip, tip.
-> They are good friends.
-> They eat a cold ice cream on a hot day.
-q Who is big? | Elephant | Mouse, the ice cream | Elephant is big.
-q Who is quiet? | Mouse | Elephant, the drum | Mouse is quiet.
-q What sound does Elephant make? | STOMP, STOMP! | Tip, tip, tip., Shh! | Elephant is loud. STOMP!
-q What do they eat? | a cold ice cream | a hot soup, an apple | a cold ice cream.
-q Are they friends? | Yes, they are. | No, they aren't., I don't know. | They are good friends.
-t Mouse is small. | T | Mouse is small.
-t Elephant is quiet. | F | Elephant is loud.
-t The day is hot. | T | on a hot day.
-o The ice is cold.
-o Elephant is big.
-o The drum is loud.
-s small | smal, smoll
-s cold | coald, colt
-s quiet | quite, qiet
-s loud | lowd, laud
-s big | bigg, bik
-""")),
+G It's… (sunny / rainy) | Say what the weather is like: ‘It's sunny.’ ‘It's rainy and windy.’ | It's cloudy. / It's hot and sunny.
+g Look at the sun! It's ___. | sunny | rainy, cloudy | The sun is out.
+g Take your umbrella. It's ___. | rainy | sunny, hot | Rain falls.
+g The kite can fly. It's ___. | windy | rainy, cold | The wind blows.
+g I can't see the sun. It's ___. | cloudy | sunny, hot | Lots of clouds.
+g It's snowy and ___. | cold | hot, sunny | Snow is cold.
+g It ___ hot and sunny. | is | are, am | It is…
+g What's the weather ___? | like | likes, look | What's the weather like?
+T What's the weather like? | dialogue
+> Mia: What's the weather like today?
+> Dad: Look out of the window. It's rainy and windy.
+> Mia: Oh no! I can't see the sun.
+> Dad: Put on your boots. We can jump in the puddles!
+> Mia: Hooray! Rainy days are fun!
+q What's the weather like? | rainy and windy | hot and sunny, snowy | It's rainy and windy.
+q Can Mia see the sun? | No, she can't. | Yes, she can., It's hot. | I can't see the sun.
+q What does Dad say to put on? | boots | a hat, a coat | Put on your boots.
+q What can they jump in? | puddles | the sea, the pond | jump in the puddles!
+q Does Mia like rainy days? | Yes, she does. | No, she doesn't., It's cold. | Rainy days are fun!
+t It's sunny today. | F | It's rainy and windy.
+t Mia puts on her boots. | T | Put on your boots.
+t Rainy days are fun. | T | Rainy days are fun!
+o It's sunny.
+o It's rainy and windy.
+o What's the weather like?
+s sunny | suny, sunni
+s rainy | rany, rainey
+s windy | windi, wendy
+s cloudy | cloudi, clowdy
+B track100 | A girl and her teacher look out of the window.
+b Listen. What is the weather like today? | rainy | cake, bed | Yes! It's rainy.
+B track101 | Listen, point and say: cloudy, windy, rainy, sunny, hot, cold.
+b Listen. Tap a word you hear. | windy | ball, cat | Yes! Windy.
+b Listen again. Tap a word you hear. | cold | bus, tree | Yes! Cold.
+B track103 | A little poem about a rainy day.
+b Listen. What is the weather like today? | rainy | hot, sunny | Yes! It's rainy.
+r sunny | sunny | rainy, windy
+r cloudy | cloudy | sunny, hot
+r It's rainy and windy. | rainy | sunny, hot
+k It's sunny. | sunny
+k It's rainy and windy. | rainy
+k It's cold. | cold
+
+L 9.2 | Day by day | Talk about things we do every day.
+W boots | big shoes for rain | @boots
+W raincoat | a coat that keeps you dry | @raincoat
+W umbrella | it keeps you dry in the rain | @umbrella
+W morning | the start of the day | @morning
+W night | when it is dark and you sleep | @night
+W wake up | stop sleeping and open your eyes | @wakeup
+G In the morning, I… | Say what you do: ‘In the morning, I wake up.’ ‘At night, I go to sleep.’ | In the morning, I wake up. / At night, I go to sleep.
+g In the ___, I wake up. | morning | night, moon | You wake up in the morning.
+g At ___, I go to sleep. | night | morning, lunch | You sleep at night.
+g Don't forget your ___! It's rainy. | boots | sunglasses, kite | Boots for rain.
+g Put on your ___. | raincoat | rainy, rains | a raincoat
+g I ___ up at seven o'clock. | wake | wakes, waking | I wake up.
+g On Monday, I ___ a song. | sing | sings, singing | I sing…
+g What do you do ___ Tuesday? | on | in, at | on Tuesday
+T My week | story
+> On Monday, I read a book.
+> On Tuesday, I sing a song.
+> On Wednesday, I play with my friends.
+> On Thursday, it's rainy. I put on my boots and my raincoat.
+> On Friday, I paint a picture. At the weekend, I go to the park!
+q What do I do on Monday? | read a book | sing a song, paint | On Monday, I read a book.
+q What do I do on Tuesday? | sing a song | read a book, swim | On Tuesday, I sing a song.
+q What is the weather like on Thursday? | rainy | sunny, hot | On Thursday, it's rainy.
+q What do I put on? | my boots and my raincoat | my hat, my glasses | I put on my boots and my raincoat.
+q Where do I go at the weekend? | to the park | to school, to bed | At the weekend, I go to the park!
+t On Monday, I read a book. | T | On Monday, I read a book.
+t On Friday, I sing a song. | F | On Friday, I paint a picture.
+t At the weekend, I go to the park. | T | I go to the park!
+o In the morning, I wake up.
+o At night, I go to sleep.
+o Don't forget your boots!
+s boots | bots, boos
+s night | nite, nigt
+s morning | mornin, moning
+s raincoat | rancoat, reincoat
+B track104 | A girl and her mother talk before school.
+b Listen. What must the girl not forget? | boots | cake, ball | Yes! Her boots.
+B track105 | Read, listen and join in: rain on the green grass.
+b Listen. Where does the rain fall? | tree | bed, cake | Yes! On the tree.
+r night | night | morning, boots
+r umbrella | umbrella | raincoat, boots
+r In the morning, I wake up. | wakeup | night, umbrella
+k In the morning, I wake up. | wakeup
+k At night, I go to sleep. | night
+k Don't forget your boots! | boots
+
+L 9.3 | Facts about water | Say why plants, animals and people need water.
+W water | a clear drink; it is in rivers and the sea | @water
+W plant | a living thing that grows in the ground | @plant
+W drink | put water or milk in your mouth | @drink
+W crocodile | a big animal with lots of teeth that lives in rivers | @crocodile
+W turtle | an animal with a hard shell that swims | @turtle
+W whale | a very big animal that lives in the sea | @whale
+G We need water to… | Say why we need water: ‘Plants need water to grow.’ ‘We need water to drink.’ | Plants need water to grow. / We need water to wash our hands.
+g Plants ___ water to grow. | need | needs, needing | Plants need water.
+g We need water to ___. | drink | drinks, drinking | to drink
+g A ___ lives in the sea. | whale | cow, hen | Whales live in the sea.
+g A ___ has a hard shell. | turtle | whale, frog | Turtles have shells.
+g Water comes from ___ and snow. | rain | sun, wind | Rain and snow.
+g All living things ___ water. | need | needs, is | All living things need water.
+g We need water to wash our ___. | hands | hats, books | wash our hands
+T We all need water | information
+> All living things need water.
+> Plants need water to grow.
+> Animals need water to drink. Some animals live in water.
+> Fish, turtles and whales live in water.
+> People need water to drink and to wash. Don't waste water!
+q What do all living things need? | water | bread, toys | All living things need water.
+q Why do plants need water? | to grow | to swim, to sing | Plants need water to grow.
+q Which animals live in water? | fish, turtles and whales | cows, hens, dogs | Fish, turtles and whales live in water.
+q Why do people need water? | to drink and to wash | to fly, to read | People need water to drink and to wash.
+q What must we not do? | waste water | drink water, wash | Don't waste water!
+t Plants need water to grow. | T | Plants need water to grow.
+t Whales live on farms. | F | Whales live in water.
+t We need water to wash. | T | to drink and to wash.
+o Plants need water to grow.
+o We need water to drink.
+o A turtle lives in water.
+s water | watter, woter
+s plant | plan, plante
+s drink | drinc, dring
+s whale | wale, whail
+B track107 | Listen and read: we all need water.
+b Listen. What needs water to grow? | plant | car, bus | Yes! Plants.
+b Listen again. What do animals need? | water | cake, ball | Yes! Water.
+r turtle | turtle | whale, crocodile
+r whale | whale | turtle, fish
+r We need water to drink. | drink | plant, whale
+k Plants need water to grow. | plant
+k We need water to drink. | drink
+k A turtle lives in water. | turtle
+
+L 9.4 | Things that float | Find out which things float and which don't.
+W float | stay on top of the water | @floatbowl
+W apple | a round red or green fruit | @apple
+W pear | a green fruit, thin at the top | @pear
+W leaf | a flat green part of a plant | @leaf
+W pencil | you write with it | @pencil
+W paper clip | a small metal clip for paper | @paperclip
+G Does it float? Yes, it does. / No, it doesn't. | Ask and answer about floating: ‘Does the apple float?’ ‘Yes, it does.’ | Does the leaf float? Yes, it does. / The paper clip doesn't float.
+g Does the apple ___? | float | floats, floating | Does it float?
+g Does the leaf float? Yes, it ___. | does | do, is | Yes, it does.
+g Does the paper clip float? No, it ___. | doesn't | don't, isn't | No, it doesn't.
+g The apple ___. | floats | float, floating | The apple floats.
+g The paper clip doesn't ___. | float | floats, floating | doesn't float
+g ___ a pencil float? | Does | Do, Is | Does a pencil float?
+g I ___ think so. | don't | doesn't, not | No, I don't think so.
+T Let's find out! | dialogue
+> Sam: Does the apple float? Let's put it in the water.
+> Mia: Yes, it does! The apple floats.
+> Sam: Does the paper clip float?
+> Mia: No, it doesn't. It goes down, down, down.
+> Sam: Does the leaf float? Mia: Yes, I think so. Look, it floats!
+q What do they put in the water first? | the apple | the leaf, the pencil | Does the apple float?
+q Does the apple float? | Yes, it does. | No, it doesn't., It's red. | The apple floats.
+q Does the paper clip float? | No, it doesn't. | Yes, it does., It's big. | No, it doesn't.
+q Where does the paper clip go? | down | up, home | It goes down, down, down.
+q Does the leaf float? | Yes, it does. | No, it doesn't., It's a tree. | Look, it floats!
+t The apple floats. | T | The apple floats.
+t The paper clip floats. | F | It goes down.
+t The leaf floats. | T | Look, it floats!
+o Does it float?
+o Yes, it does.
+o No, it doesn't.
+s float | flote, flot
+s leaf | leef, lief
+s pear | pair, per
+s apple | aple, appel
+B track108 | A song about rowing a boat.
+b Listen. What is the song about? | boat | car, bus | Yes! A boat.
+b Listen again. Tap an animal in the song. | crocodile | cow, cat | Yes! A crocodile.
+r leaf | leaf | pear, pencil
+r pear | pear | apple, leaf
+r The paper clip doesn't float. | paperclip | apple, leaf
+k Does it float? | floatbowl
+k Yes, it does. | apple
+k No, it doesn't. | paperclip
+
+L 9.5 | Long a spellings ai and ay | Say and read words with the long a sound.
+W rain | water that falls from the clouds | @rainy
+W snail | a small slow animal with a shell | @snail
+W train | it goes on a track and has many cars | @train
+W paint | colour a picture with a brush | @paint
+W play | have fun with toys and games | @games
+W day | the time when it is light | @sunny
+G ai and ay | ai and ay both say the long a sound. We write ai in the middle (rain) and ay at the end (play). | rain, snail, train, paint / day, play, stay
+g Let's ___ with the train. | play | plai, pley | pl-ay: play
+g It's a ___ day. | rainy | rany, reiny | r-ai-ny: rainy
+g Let's ___ a snail. | paint | pant, peint | p-ai-nt: paint
+g The ___ is slow. | snail | snal, snayl | sn-ai-l: snail
+g The ___ is long. | train | tran, trayn | tr-ai-n: train
+g Please ___ and play. | stay | stai, stey | st-ay: stay
+g Rain, rain, go ___. | away | awai, awey | aw-ay: away
+T Little Snail | story
+> It's a rainy day. Little Snail is playing in the rain.
+> ‘Come and play!’ says Little Snail to the frogs.
+> ‘Sorry, we need to go away,’ say the frogs.
+> ‘Come and play!’ says Little Snail to the big snails.
+> ‘Yes! We can play all day!’ Hooray!
+q What is the weather like? | rainy | sunny, windy | It's a rainy day.
+q Who is playing in the rain? | Little Snail | a frog, a duck | Little Snail is playing in the rain.
+q What do the frogs say? | Sorry, we need to go away. | Yes, we can!, Hooray! | ‘Sorry, we need to go away,’
+q Who plays with Little Snail? | the big snails | the frogs, the ducks | ‘Yes! We can play all day!’
+q How long can they play? | all day | one minute, at night | We can play all day!
+t It's a sunny day. | F | It's a rainy day.
+t The frogs go away. | T | we need to go away
+t The big snails play with Little Snail. | T | We can play all day!
+o It's a rainy day.
+o Let's play with the train.
+o The snail is slow.
+s rain | rane, rayn
+s snail | snale, snayl
+s play | plai, pley
+s train | trane, trayn
+B track109 | A little poem about the rain.
+b Listen. What do we say to the rain? | rainy | sunny, hot | Yes! Rain, rain, go away.
+B track110 | A story about a little snail on a rainy day.
+b Listen. Who is the story about? | snail | cat, dog | Yes! Little Snail.
+b Listen again. Tap an animal in the story. | duck | cow, pig | Yes! The ducks.
+r snail | snail | train, paint
+r train | train | snail, rainy
+r Let's paint a snail. | paint | train, games
+k It's a rainy day. | rainy
+k Let's play with the train. | train
+k The snail is slow. | snail
+
+L 9.6 | The Song of the Toad | Read and act out a folktale from Vietnam.
+W toad | an animal like a frog with dry, bumpy skin | @toad
+W rooster | a boy hen that says cock-a-doodle-doo | @rooster
+W tiger | a big orange cat with black stripes | @tiger
+W bees | small insects that buzz | @bee
+W emperor | a very important king | @emperor
+W rain | water that falls from the clouds | @rainy
+G We need… | Say what you need: ‘We need water.’ ‘We need rain.’ | We need water. / Please send us rain.
+g We ___ water. | need | needs, needing | We need water.
+g The river is ___. | dry | wet, rainy | No water: dry.
+g Please send us ___. | rain | sun, wind | Send us rain.
+g The ___ says cock-a-doodle-doo. | rooster | tiger, toad | Roosters crow.
+g The ___ says roar! | tiger | rooster, bees | Tigers roar.
+g The bees ___, buzz, buzz. | buzz | roar, quack | Bees buzz.
+g The toad goes ___ see the Emperor. | to | at, on | goes to see
+T The toad and the rain | story
+> There is no rain. The river is dry. The animals need water.
+> The toad goes to see the Emperor. The rooster, the tiger and the bees go too.
+> ‘Go away!’ say the guards. Buzz! Cock-a-doodle-doo! Roar!
+> ‘Emperor, the land is dry. Please send us rain,’ says the toad.
+> ‘When I hear your song, I will send rain,’ says the Emperor. And it rains!
+q Why do the animals need water? | there is no rain | it is cold, they are sad | There is no rain.
+q Who does the toad go to see? | the Emperor | the farmer, the tiger | The toad goes to see the Emperor.
+q Who goes with the toad? | the rooster, the tiger and the bees | the duck and the cow, the frogs | The rooster, the tiger and the bees go too.
+q What does the toad ask for? | rain | food, a house | Please send us rain.
+q What happens at the end? | it rains | it snows, the sun shines | And it rains!
+t The river is dry. | T | The river is dry.
+t The toad goes alone. | F | The rooster, the tiger and the bees go too.
+t At the end it rains. | T | And it rains!
+o We need water.
+o Please send us rain.
+o The tiger says roar!
+s toad | tode, tod
+s tiger | tigar, tyger
+s rain | rane, rayn
+s dry | dri, drie
+B track111 | A folktale from Vietnam: the song of the toad.
+b Listen. Who is the story about? | toad | cat, dog | Yes! The toad.
+b Listen again. Which animal roars? | tiger | duck, cow | Yes! The tiger.
+b Listen again. What does the toad want? | rainy | sunny, cake | Yes! Rain.
+r toad | toad | tiger, rooster
+r tiger | tiger | toad, bee
+r The rooster says cock-a-doodle-doo. | rooster | tiger, toad
+k We need water. | water
+k Please send us rain. | rainy
+k The tiger says roar! | tiger
+"""))
 ]
 
 # the lesson's sentence pattern said with three pictures in the video (picture, sentence)
@@ -1594,11 +2671,33 @@ PATTERN = {
     "5.4": [("carrot", "Are the carrots in the ground?"), ("potato", "Yes, they are."), ("duck", "The duck says quack.")],
     "5.5": [("fish", "This fish can fix things."), ("ship", "He is fixing a big ship."), ("kick", "I can kick the ball.")],
     "5.6": [("hen", "Can you help me, please?"), ("duck", "Sorry, I'm busy."), ("bread", "I am making bread.")],
-    "6.1": [("eyes", "I see with my eyes."), ("ears", "I hear with my ears."), ("nose", "I smell with my nose.")],
-    "6.2": [("big", "The elephant is big."), ("small", "The mouse is small."), ("cold", "The ice is cold.")],
+    "6.1": [("eyes", "I can see with my eyes."), ("ears", "I can hear with my ears."), ("nose", "I can smell a flower.")],
+    "6.2": [("drum", "I can play the drum."), ("guitar", "Are you playing the guitar?"), ("piano", "Yes, I am.")],
+    "6.3": [("pillow", "It feels soft."), ("rock", "It feels hard."), ("ball", "Is it a ball? Yes, it is.")],
+    "6.4": [("mango", "A mango is sweet."), ("lemon", "A lemon is not sweet."), ("drum", "The drum is loud.")],
+    "6.5": [("frog", "The frog is on a log."), ("fox", "The fox is on a rock."), ("pot", "The pot is hot!")],
+    "6.6": [("ropes", "It feels like a rope!"), ("wall", "It feels like a wall!"), ("elephant", "An elephant has many parts.")],
+    "7.1": [("climb", "We can climb."), ("slide", "We can slide down."), ("drive", "We can drive a little car.")],
+    "7.2": [("bus", "A bus has wheels."), ("boat", "A boat doesn't have wheels."), ("train", "I go to school by train.")],
+    "7.3": [("paper", "Take some paper."), ("fold", "Fold it."), ("plane", "Fly your plane!")],
+    "7.4": [("sailboat", "I can see a big blue boat."), ("car", "There are two red cars."), ("sea", "The sea is blue.")],
+    "7.5": [("bee", "A bee is in the tree."), ("sheep", "The sheep is sleeping."), ("jeep", "The jeep goes beep, beep!")],
+    "7.6": [("bike", "A bike has two wheels."), ("truck", "A truck has many wheels."), ("skateboard", "I like my skateboard.")],
+    "8.1": [("shop", "I can see a shop."), ("car", "I can hear the traffic."), ("busstop", "There is a bus stop.")],
+    "8.2": [("stop", "Red means stop."), ("go", "Green means go."), ("door", "The first door is red.")],
+    "8.3": [("book", "Where can I read a book?"), ("library", "Go to the library."), ("icecream", "Can I have an ice cream, please?")],
+    "8.4": [("clock", "What is this? It's a clock."), ("book", "What are these? They're books."), ("library", "This town has a library.")],
+    "8.5": [("sky", "The sky is blue."), ("happy", "I'm happy!"), ("baby", "A baby can cry.")],
+    "8.6": [("bus", "People on the bus."), ("umbrella", "People with umbrellas."), ("building", "I like the city.")],
+    "9.1": [("sunny", "It's sunny."), ("rainy", "It's rainy and windy."), ("cold", "It's cold.")],
+    "9.2": [("wakeup", "In the morning, I wake up."), ("night", "At night, I go to sleep."), ("boots", "Don't forget your boots!")],
+    "9.3": [("plant", "Plants need water to grow."), ("drink", "We need water to drink."), ("turtle", "A turtle lives in water.")],
+    "9.4": [("floatbowl", "Does it float?"), ("apple", "Yes, it does."), ("paperclip", "No, it doesn't.")],
+    "9.5": [("rainy", "It's a rainy day."), ("train", "Let's play with the train."), ("snail", "The snail is slow.")],
+    "9.6": [("water", "We need water."), ("rainy", "Please send us rain."), ("tiger", "The tiger says roar!")],
 }
 
 # words said with no 'a' or 'the' in the video (greetings, plurals, colours, actions, describing words, in/on/under, food you cannot count)
 BARE = {"hello", "goodbye", "blocks", "in", "on", "under", "red", "blue", "yellow", "green", "pink", "orange", "shoes", "socks",
         "run", "jump", "swim", "fly", "eat", "sleep", "eyes", "ears", "hands", "feet", "big", "small", "hot", "cold", "loud", "quiet",
-        "bread", "milk", "rice", "head", "knees", "toes", "shoulders", "black", "white", "read", "write", "sing", "happy", "surprised", "grass", "eat", "dance", "games", "tv", "sleep", "noodles", "soup", "chicken", "music", "carrot", "throw", "catch", "roll", "hit", "kick", "bounce", "jump", "run", "swim", "fly", "water", "win", "on", "under", "next to", "paper", "scissors", "feed", "pick", "big", "water"}
+        "bread", "milk", "rice", "head", "knees", "toes", "shoulders", "black", "white", "read", "write", "sing", "happy", "surprised", "grass", "eat", "dance", "games", "tv", "sleep", "noodles", "soup", "chicken", "music", "carrot", "throw", "catch", "roll", "hit", "kick", "bounce", "jump", "run", "swim", "fly", "water", "win", "on", "under", "next to", "paper", "scissors", "feed", "pick", "big", "water", "see", "hear", "smell", "taste", "touch", "soft", "hard", "round", "long", "climb", "slide", "float", "drive", "fold", "stop", "go", "cry", "carry", "happy", "sunny", "rainy", "cloudy", "windy", "wake up", "people", "drink", "play", "paint", "rain", "water", "bees", "stay", "day", "morning", "night"}

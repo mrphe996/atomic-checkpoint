@@ -23595,6 +23595,786 @@
    ],
    "animated": true,
    "use": "Art.svg('wheat', size)"
+  },
+  {
+   "id": "art/piano",
+   "kind": "asset",
+   "set": "art",
+   "name": "piano",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('piano', size)"
+  },
+  {
+   "id": "art/violin",
+   "kind": "asset",
+   "set": "art",
+   "name": "violin",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('violin', size)"
+  },
+  {
+   "id": "art/drum",
+   "kind": "asset",
+   "set": "art",
+   "name": "drum",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('drum', size)"
+  },
+  {
+   "id": "art/saxophone",
+   "kind": "asset",
+   "set": "art",
+   "name": "saxophone",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('saxophone', size)"
+  },
+  {
+   "id": "art/guitar",
+   "kind": "asset",
+   "set": "art",
+   "name": "guitar",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('guitar', size)"
+  },
+  {
+   "id": "art/lemon",
+   "kind": "asset",
+   "set": "art",
+   "name": "lemon",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('lemon', size)"
+  },
+  {
+   "id": "art/strawberry",
+   "kind": "asset",
+   "set": "art",
+   "name": "strawberry",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('strawberry', size)"
+  },
+  {
+   "id": "art/melon",
+   "kind": "asset",
+   "set": "art",
+   "name": "melon",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('melon', size)"
+  },
+  {
+   "id": "art/kiwi",
+   "kind": "asset",
+   "set": "art",
+   "name": "kiwi",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('kiwi', size)"
+  },
+  {
+   "id": "art/mango",
+   "kind": "asset",
+   "set": "art",
+   "name": "mango",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('mango', size)"
+  },
+  {
+   "id": "art/pillow",
+   "kind": "asset",
+   "set": "art",
+   "name": "pillow",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pillow', size)"
+  },
+  {
+   "id": "art/fox",
+   "kind": "asset",
+   "set": "art",
+   "name": "fox",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('fox', size)"
+  },
+  {
+   "id": "art/log",
+   "kind": "asset",
+   "set": "art",
+   "name": "log",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('log', size)"
+  },
+  {
+   "id": "art/pot",
+   "kind": "asset",
+   "set": "art",
+   "name": "pot",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pot', size)"
+  },
+  {
+   "id": "art/stick",
+   "kind": "asset",
+   "set": "art",
+   "name": "stick",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('stick', size)"
+  },
+  {
+   "id": "art/elephant",
+   "kind": "asset",
+   "set": "art",
+   "name": "elephant",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('elephant', size)"
+  },
+  {
+   "id": "art/snake",
+   "kind": "asset",
+   "set": "art",
+   "name": "snake",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('snake', size)"
+  },
+  {
+   "id": "art/ropes",
+   "kind": "asset",
+   "set": "art",
+   "name": "ropes",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ropes', size)"
+  },
+  {
+   "id": "art/fan",
+   "kind": "asset",
+   "set": "art",
+   "name": "fan",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('fan', size)"
+  },
+  {
+   "id": "art/wall",
+   "kind": "asset",
+   "set": "art",
+   "name": "wall",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('wall', size)"
+  },
+  {
+   "id": "art/climb",
+   "kind": "asset",
+   "set": "art",
+   "name": "climb",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('climb', size)"
+  },
+  {
+   "id": "art/drive",
+   "kind": "asset",
+   "set": "art",
+   "name": "drive",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('drive', size)"
+  },
+  {
+   "id": "art/plane",
+   "kind": "asset",
+   "set": "art",
+   "name": "plane",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('plane', size)"
+  },
+  {
+   "id": "art/helicopter",
+   "kind": "asset",
+   "set": "art",
+   "name": "helicopter",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('helicopter', size)"
+  },
+  {
+   "id": "art/motorbike",
+   "kind": "asset",
+   "set": "art",
+   "name": "motorbike",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('motorbike', size)"
+  },
+  {
+   "id": "art/snowmobile",
+   "kind": "asset",
+   "set": "art",
+   "name": "snowmobile",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('snowmobile', size)"
+  },
+  {
+   "id": "art/bike",
+   "kind": "asset",
+   "set": "art",
+   "name": "bike",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bike', size)"
+  },
+  {
+   "id": "art/skateboard",
+   "kind": "asset",
+   "set": "art",
+   "name": "skateboard",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('skateboard', size)"
+  },
+  {
+   "id": "art/sailboat",
+   "kind": "asset",
+   "set": "art",
+   "name": "sailboat",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sailboat', size)"
+  },
+  {
+   "id": "art/sea",
+   "kind": "asset",
+   "set": "art",
+   "name": "sea",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sea', size)"
+  },
+  {
+   "id": "art/fold",
+   "kind": "asset",
+   "set": "art",
+   "name": "fold",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('fold', size)"
+  },
+  {
+   "id": "art/teeth",
+   "kind": "asset",
+   "set": "art",
+   "name": "teeth",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('teeth', size)"
+  },
+  {
+   "id": "art/jeep",
+   "kind": "asset",
+   "set": "art",
+   "name": "jeep",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('jeep', size)"
+  },
+  {
+   "id": "art/wheel",
+   "kind": "asset",
+   "set": "art",
+   "name": "wheel",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('wheel', size)"
+  },
+  {
+   "id": "art/road",
+   "kind": "asset",
+   "set": "art",
+   "name": "road",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('road', size)"
+  },
+  {
+   "id": "art/shop",
+   "kind": "asset",
+   "set": "art",
+   "name": "shop",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('shop', size)"
+  },
+  {
+   "id": "art/trafficlight",
+   "kind": "asset",
+   "set": "art",
+   "name": "trafficlight",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('trafficlight', size)"
+  },
+  {
+   "id": "art/busstop",
+   "kind": "asset",
+   "set": "art",
+   "name": "busstop",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('busstop', size)"
+  },
+  {
+   "id": "art/stop",
+   "kind": "asset",
+   "set": "art",
+   "name": "stop",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('stop', size)"
+  },
+  {
+   "id": "art/go",
+   "kind": "asset",
+   "set": "art",
+   "name": "go",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('go', size)"
+  },
+  {
+   "id": "art/park",
+   "kind": "asset",
+   "set": "art",
+   "name": "park",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('park', size)"
+  },
+  {
+   "id": "art/library",
+   "kind": "asset",
+   "set": "art",
+   "name": "library",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('library', size)"
+  },
+  {
+   "id": "art/zoo",
+   "kind": "asset",
+   "set": "art",
+   "name": "zoo",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('zoo', size)"
+  },
+  {
+   "id": "art/icecream",
+   "kind": "asset",
+   "set": "art",
+   "name": "icecream",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('icecream', size)"
+  },
+  {
+   "id": "art/bin",
+   "kind": "asset",
+   "set": "art",
+   "name": "bin",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bin', size)"
+  },
+  {
+   "id": "art/school",
+   "kind": "asset",
+   "set": "art",
+   "name": "school",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('school', size)"
+  },
+  {
+   "id": "art/cry",
+   "kind": "asset",
+   "set": "art",
+   "name": "cry",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cry', size)"
+  },
+  {
+   "id": "art/carry",
+   "kind": "asset",
+   "set": "art",
+   "name": "carry",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('carry', size)"
+  },
+  {
+   "id": "art/people",
+   "kind": "asset",
+   "set": "art",
+   "name": "people",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('people', size)"
+  },
+  {
+   "id": "art/taxi",
+   "kind": "asset",
+   "set": "art",
+   "name": "taxi",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('taxi', size)"
+  },
+  {
+   "id": "art/umbrella",
+   "kind": "asset",
+   "set": "art",
+   "name": "umbrella",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('umbrella', size)"
+  },
+  {
+   "id": "art/building",
+   "kind": "asset",
+   "set": "art",
+   "name": "building",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('building', size)"
+  },
+  {
+   "id": "art/raincoat",
+   "kind": "asset",
+   "set": "art",
+   "name": "raincoat",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('raincoat', size)"
+  },
+  {
+   "id": "art/morning",
+   "kind": "asset",
+   "set": "art",
+   "name": "morning",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('morning', size)"
+  },
+  {
+   "id": "art/night",
+   "kind": "asset",
+   "set": "art",
+   "name": "night",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('night', size)"
+  },
+  {
+   "id": "art/wakeup",
+   "kind": "asset",
+   "set": "art",
+   "name": "wakeup",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('wakeup', size)"
+  },
+  {
+   "id": "art/drink",
+   "kind": "asset",
+   "set": "art",
+   "name": "drink",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('drink', size)"
+  },
+  {
+   "id": "art/turtle",
+   "kind": "asset",
+   "set": "art",
+   "name": "turtle",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('turtle', size)"
+  },
+  {
+   "id": "art/whale",
+   "kind": "asset",
+   "set": "art",
+   "name": "whale",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('whale', size)"
+  },
+  {
+   "id": "art/pear",
+   "kind": "asset",
+   "set": "art",
+   "name": "pear",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pear', size)"
+  },
+  {
+   "id": "art/paperclip",
+   "kind": "asset",
+   "set": "art",
+   "name": "paperclip",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('paperclip', size)"
+  },
+  {
+   "id": "art/floatbowl",
+   "kind": "asset",
+   "set": "art",
+   "name": "floatbowl",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('floatbowl', size)"
+  },
+  {
+   "id": "art/snail",
+   "kind": "asset",
+   "set": "art",
+   "name": "snail",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('snail', size)"
+  },
+  {
+   "id": "art/toad",
+   "kind": "asset",
+   "set": "art",
+   "name": "toad",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('toad', size)"
+  },
+  {
+   "id": "art/tiger",
+   "kind": "asset",
+   "set": "art",
+   "name": "tiger",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tiger', size)"
   }
  ]
 }
