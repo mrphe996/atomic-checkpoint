@@ -2,6 +2,7 @@
  "families": {
   "m-cylinder": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     4,
@@ -18,6 +19,7 @@
   },
   "m-clock": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     1,
@@ -35,6 +37,7 @@
   },
   "s-circuit": {
    "v": 1,
+   "kind": "variant",
    "subject": "Science",
    "stages": [
     4,
@@ -51,6 +54,7 @@
   },
   "e-prepositions": {
    "v": 1,
+   "kind": "variant",
    "subject": "ESL",
    "stages": [
     1,
@@ -67,6 +71,7 @@
   },
   "m-thermometer": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     3,
@@ -85,6 +90,7 @@
   },
   "m-numberline": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     2,
@@ -104,6 +110,7 @@
   },
   "m-fraction": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     2,
@@ -121,6 +128,7 @@
   },
   "m-array": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     2,
@@ -137,6 +145,7 @@
   },
   "m-baseten": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     1,
@@ -153,6 +162,7 @@
   },
   "m-coord": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     5,
@@ -170,6 +180,7 @@
   },
   "m-protractor": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     5,
@@ -186,6 +197,7 @@
   },
   "m-ruler": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     2,
@@ -203,6 +215,7 @@
   },
   "m-scales": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     3,
@@ -219,6 +232,7 @@
   },
   "m-barchart": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     3,
@@ -236,6 +250,7 @@
   },
   "m-polyomino": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     3,
@@ -253,6 +268,7 @@
   },
   "m-translate": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     6,
@@ -269,6 +285,7 @@
   },
   "m-spinner": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     5,
@@ -286,6 +303,7 @@
   },
   "m-linegraph": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     8,
@@ -301,6 +319,7 @@
   },
   "s-wave": {
    "v": 1,
+   "kind": "variant",
    "subject": "Science",
    "stages": [
     7,
@@ -317,6 +336,7 @@
   },
   "s-forcemeter": {
    "v": 1,
+   "kind": "variant",
    "subject": "Science",
    "stages": [
     4,
@@ -333,6 +353,7 @@
   },
   "s-dtgraph": {
    "v": 1,
+   "kind": "variant",
    "subject": "Science",
    "stages": [
     7,
@@ -349,6 +370,7 @@
   },
   "s-foodchain": {
    "v": 1,
+   "kind": "variant",
    "subject": "Science",
    "stages": [
     4,
@@ -366,6 +388,7 @@
   },
   "s-heating": {
    "v": 1,
+   "kind": "variant",
    "subject": "Science",
    "stages": [
     6,
@@ -382,6 +405,7 @@
   },
   "s-moon": {
    "v": 1,
+   "kind": "variant",
    "subject": "Science",
    "stages": [
     5,
@@ -398,6 +422,7 @@
   },
   "e-directions": {
    "v": 1,
+   "kind": "variant",
    "subject": "ESL",
    "stages": [
     3,
@@ -415,6 +440,7 @@
   },
   "e-calendar": {
    "v": 1,
+   "kind": "variant",
    "subject": "ESL",
    "stages": [
     2,
@@ -432,6 +458,7 @@
   },
   "e-prices": {
    "v": 1,
+   "kind": "variant",
    "subject": "ESL",
    "stages": [
     2,
@@ -448,6 +475,7 @@
   },
   "e-describe": {
    "v": 1,
+   "kind": "variant",
    "subject": "ESL",
    "stages": [
     2,
@@ -464,6 +492,7 @@
   },
   "e-howmany": {
    "v": 1,
+   "kind": "variant",
    "subject": "ESL",
    "stages": [
     1,
@@ -479,6 +508,7 @@
   },
   "m-twopoints": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     8,
@@ -494,6 +524,7 @@
   },
   "m-clock24": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     3,
@@ -510,6 +541,7 @@
   },
   "m-estimate": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     3,
@@ -527,6 +559,7 @@
   },
   "m-triangle": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     6,
@@ -543,6 +576,7 @@
   },
   "m-area": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     5,
@@ -559,6 +593,7 @@
   },
   "m-pictogram": {
    "v": 1,
+   "kind": "variant",
    "subject": "Maths",
    "stages": [
     2,
@@ -594,7 +629,8 @@
    "failed": 0,
    "checked": 792,
    "approved": 0,
-   "date": "2026-12-06"
+   "date": "2026-12-06",
+   "hashDigest": "93ddf7b4254784e7"
   },
   "r-object": {
    "v": 1,
@@ -612,7 +648,8 @@
    "failed": 0,
    "checked": 2320,
    "approved": 0,
-   "date": "2026-12-06"
+   "date": "2026-12-06",
+   "hashDigest": "e9577823544b2a31"
   },
   "b-place": {
    "v": 1,
@@ -635,7 +672,8 @@
    "failed": 0,
    "checked": 148,
    "approved": 0,
-   "date": "2026-12-06"
+   "date": "2026-12-06",
+   "hashDigest": "39d5025415c76b2e"
   },
   "c-scene": {
    "v": 1,
@@ -825,18 +863,42 @@
    "checked": 144,
    "approved": 0,
    "date": "2026-12-06"
+  },
+  "r-person": {
+   "v": 1,
+   "kind": "asset",
+   "subject": "Hình rời",
+   "stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "generated": 518400,
+   "rendered": 518400,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 518400,
+   "approved": 0,
+   "date": "2026-12-06",
+   "hashDigest": "7a491a4dfd90bf27"
   }
  },
- "base": 176,
+ "base": 192,
  "base_parts": 47,
- "base_drawings": 129,
+ "base_drawings": 145,
  "scenes": 7,
  "variants": 109872,
  "dupes": 139,
  "failed": 0,
- "checked": 113132,
+ "checked": 109872,
  "approved": 0,
  "goal": 200000,
- "assets": 3260,
+ "assets": 521660,
  "asset_goal": 500000
 }
