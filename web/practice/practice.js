@@ -25,19 +25,19 @@
     ] },
   };
   const main = document.getElementById('pp'), store = 'camday.s1.practice';
+  const VIDEO = ((window.ATOMIC_CONFIG || {}).videoBase || '../media/mv/') + 'e1/';   // same lesson-videos bucket as the app
 
-  /* ---------- voice ---------- */
-  const synth = window.speechSynthesis; let voice = null;
-  const pick = () => { const v = synth.getVoices(); voice = v.find(x => /en-GB/i.test(x.lang) && /female|Libby|Sonia|Serena|Kate|Martha|UK English Female/i.test(x.name)) || v.find(x => /en-GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null; };
-  if (synth) { pick(); synth.addEventListener && synth.addEventListener('voiceschanged', pick); }
-  // shortcut: browser speech (en-GB, slow) for this review build; swap for recorded Stage 1 voice clips once the prompts are approved
-  const say = (t, rate = .75) => new Promise(res => {
-    let done = false; const fin = () => { if (!done) { done = true; res(); } };
-    setTimeout(fin, 1200 + t.length * 110);   // guard: some browsers never fire onend
-    if (!synth) return;
-    const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; if (voice) u.voice = voice; u.rate = rate; u.pitch = 1.05; u.onend = u.onerror = fin; synth.speak(u);
+  /* ---------- voice: recorded clips in the Stage 1 guide voice (same voice as the Stage 1 videos), one file per line ---------- */
+  const clip = t => '../media/practice/s21/' + t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') + '.mp3';
+  let now = null;
+  const hush = () => { if (now) { now.pause(); now.onended = null; now = null; } };
+  const say = t => new Promise(res => {
+    hush(); let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    const a = now = new Audio(clip(t)); a.onended = a.onerror = fin;
+    a.addEventListener('pause', fin);   // a newer line or a tap stopped this one
+    setTimeout(fin, 3000 + t.length * 200);   // guard: a clip that never loads must not stall the turn
+    a.play().catch(fin);
   });
-  const hush = () => synth && synth.cancel();
 
   /* ---------- pictures ---------- */
   const pic = (id, size = 150) => Art.svg(id, size);
@@ -56,6 +56,21 @@
   function home() {
     h(`<div class="pp-home"><p class="pp-meta">${STAGE} · ${UNIT}</p>` + Object.entries(LESSONS).map(([id, L]) =>
       `<a class="pp-lesson" href="#${id}">${pic(L.pic, 120)}<span>${L.name}</span></a>`).join('') + '<a class="pp-link" href="#report">Teacher report</a></div>');
+  }
+
+  // a lesson = 1. Puddle's video, 2. the listen-and-tap practice (the video's end opens the practice)
+  function steps(id) {
+    const L = LESSONS[id], v = id.replace('.', '-');
+    h(`<div class="pp-steps"><p class="pp-meta">${STAGE} · ${UNIT} · ${L.name}</p>
+      <a class="pp-step" href="#${id}/video" aria-label="1. Watch the video"><b>1</b><img src="../media/mv/e1/${v}_poster.jpg" alt=""><i>▶</i></a>
+      <a class="pp-step" href="#${id}/practice" aria-label="2. Listen and tap"><b>2</b>${pic(L.q[1].opts[L.q[1].a], 130)}${pic('pointhand', 90)}</a>
+      <a class="pp-home-btn" href="#" aria-label="All lessons">⌂</a></div>`);
+  }
+  function video(id) {
+    const v = id.replace('.', '-');
+    h(`<div class="pp-video"><video controls playsinline autoplay preload="auto" poster="../media/mv/e1/${v}_poster.jpg" src="${VIDEO}${v}.mp4"></video>
+      <div class="pp-endbtns"><a class="pp-home-btn" href="#${id}" aria-label="Back">←</a><a class="pp-next" href="#${id}/practice" aria-label="Practice">${pic('pointhand', 60)}</a></div></div>`);
+    main.querySelector('video').onended = () => { location.hash = id + '/practice'; };
   }
 
   function lesson(id) {
@@ -99,12 +114,12 @@
       if (i === Q.a) {
         el.classList.add('yes'); target().classList.remove('hint');
         if (scored() && !redo) { rec.push({ n: qi + 1, prompt: Q.say, answer: Q.kind === 'pos' ? 'bag under the chair' : Q.kind === 'scene' ? Q.a : Q.opts[Q.a], got: tries === 0 ? 'first' : hinted ? 'hint' : 'retry', tries: tries + 1 }); save(id, rec); }
-        await say(Q.yes, .8); if (my !== turn) return;
+        await say(Q.yes); if (my !== turn) return;
         await new Promise(r => setTimeout(r, 500)); if (my !== turn) return;
         return next();
       }
       tries++; el.classList.remove('no'); void el.getBoundingClientRect(); el.classList.add('no');
-      await say('Listen again.', .8); if (my !== turn) return;
+      await say('Listen again.'); if (my !== turn) return;
       if (tries >= 2 && !hinted) { hinted = true; target().classList.add('hint'); }
       busy = false; prompt();
     }
@@ -120,7 +135,7 @@
         <div class="pp-endbtns">${help.length ? `<button class="pp-again" type="button" aria-label="Play the hard ones again">${help.map(r => pic(L.q[r.n].kind === 'scene' ? L.q[r.n].a : L.q[r.n].kind === 'pos' ? 'bag' : L.q[r.n].opts[L.q[r.n].a], 64)).join('')}<b>↻</b></button>` : ''}
         <a class="pp-home-btn" href="#" aria-label="All lessons">⌂</a></div></div>`;
       const b = main.querySelector('.pp-again'); if (b) b.onclick = () => { redo = help.map(r => r.n - 1); qi = redo[0]; show(); prompt(); };
-      await say(help.length ? 'Well done! You did it! Let\'s play these again.' : 'Super! You found them all!', .8);
+      await say(help.length ? 'Well done! You did it! Let\'s play these again.' : 'Super! You found them all!');
     }
   }
 
@@ -136,7 +151,9 @@
     }).join('') + '<p><a class="pp-link" href="#">Back</a></p></div>');
   }
 
-  const route = () => { const k = decodeURIComponent(location.hash.slice(1)); if (LESSONS[k]) lesson(k); else if (k === 'report') report(); else home(); };
+  const route = () => { const [k, part] = decodeURIComponent(location.hash.slice(1)).split('/');
+    if (!LESSONS[k]) return k === 'report' ? report() : home();
+    part === 'practice' ? lesson(k) : part === 'video' ? video(k) : steps(k); };
   window.addEventListener('hashchange', route); route();
   window.CamPractice = { LESSONS };
 })();
