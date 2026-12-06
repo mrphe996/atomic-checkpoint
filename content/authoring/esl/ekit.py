@@ -75,7 +75,7 @@ def parse(src):
 
 # Stage 1 words said with no 'the' ("Find red.", "Find hello.")
 BARE_S1 = {"hello", "goodbye", "red", "blue", "yellow", "green", "black", "white", "pink", "orange", "head", "shoulders", "knees", "toes", "read", "write",
-           "sing", "happy", "surprised", "curious", "grass", "eyes", "ears", "hands", "feet", "big", "small", "hot", "cold", "loud", "quiet", "bread", "milk", "rice", "in", "on", "under", "run", "jump", "swim", "fly", "eat", "sleep", "blocks", "shoes", "socks", "eat", "dance", "games", "tv", "TV", "noodles", "soup", "chicken", "music", "milk"}
+           "sing", "happy", "surprised", "curious", "grass", "eyes", "ears", "hands", "feet", "big", "small", "hot", "cold", "loud", "quiet", "bread", "milk", "rice", "in", "on", "under", "run", "jump", "swim", "fly", "eat", "sleep", "blocks", "shoes", "socks", "eat", "dance", "games", "tv", "TV", "noodles", "soup", "chicken", "music", "milk", "throw", "catch", "roll", "hit", "kick", "bounce", "jump", "run", "swim", "fly", "water", "win", "next to", "paper", "scissors", "feed", "pick", "big"}
 
 
 def ctx_of(L):
@@ -253,7 +253,7 @@ class EUnit(YUnit):
                 q["tap"] = {k: t[k] for k in ("part", "say", "show", "yes") if t.get(k)}; q["tap"].setdefault("pic", "@" + t["a"])
                 if t.get("audio"): q["audio"] = t["audio"]
                 return q
-            taps = L["tap"]; test = [next(t for t in reversed(taps) if t["part"] == p) for p in ("listen", "read") if any(t["part"] == p for t in taps)]
+            taps = L["tap"]; test = [next(t for t in reversed(taps) if t["part"] == p) for p in ("listen", "read") if sum(t["part"] == p for t in taps) > 1]   # keep one for Practice
             words = [PIC(f"Tap the picture: “{w[0]}”." if w[0] in BARE_S1 else f"Find the {w[0]}.", w[0], [x[0] for x in L["W"] if x[0] != w[0]][:2], pics={x[0]: x[2] for x in L["W"]}, o=o, reason=f"“{w[0]}” means {w[1]}.") for w in L["W"]]
             for q in words: q["tap"] = {"part": "listen", "say": q["prompt"] if q["prompt"].startswith("Find") else q["_mc"][0][:1].upper() + q["_mc"][0][1:] + ".", "pic": {x[0]: x[2] for x in L["W"]}[q["_mc"][0]]}
             s.pools = {"r": [], "p": [], "a": [], "m": []}

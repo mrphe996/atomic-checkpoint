@@ -624,238 +624,863 @@ k We like to play football. | ball
 k Milk is on the list. | milk
 """)),
 
-("Let's Play", "Speaking and listening", "Toys and games, and where things are: in, on and under.", parse("""
-L 3.1 | My toys | Name toys and ask ‘Is it a…?’.
-W ball | a round toy you kick or throw | @ball
-W kite | it flies in the wind on a long string | @kite
-W doll | a toy that looks like a small person | @doll
-W car | a toy that has four wheels | @car
-W teddy | a soft toy bear | @teddy
-W blocks | you build towers with them | @blocks
-G Is it a…? Yes, it is. / No, it isn't. | Ask ‘Is it a…?’. Say ‘Yes, it is’ or ‘No, it isn't’. | Is it a ball? Yes, it is. / Is it a car? No, it isn't. It's a kite.
-g ___ it a kite? | Is | Are, Am | Is it a…?
-g Is it a ball? Yes, it ___. | is | isn't, are | Yes, it is.
-g Is it a doll? No, it ___. | isn't | is, aren't | No, it isn't.
-g Is ___ a car? | it | he, I | Is it a…?
-g It's a ___. | teddy | teddys, teddies | one teddy: a teddy.
-g Is it ___ ball? | a | an, two | one ball: a ball.
-g No, it isn't. ___ a kite. | It's | Is, Its | It's = it is.
-T What is in the box? | dialogue
-> Dad: Look! A box for you.
-> Ana: Is it a doll?
-> Dad: No, it isn't.
-> Ana: Is it a ball?
-> Dad: No, it isn't. Look!
-> Ana: Oh! It's a kite! Thank you!
-q Who has the box? | Dad | Ana, Grandma | Dad says: a box for you.
-q What does Ana ask first? | Is it a doll? | Is it a ball?, Is it a car? | Her first question: Is it a doll?
-q Is it a ball? | No, it isn't. | Yes, it is., I like it. | Dad says: No, it isn't.
-q What is in the box? | a kite | a doll, a ball | It's a kite!
-q What does Ana say at the end? | Thank you! | Goodbye!, Hello! | Ana says thank you.
-t It is a doll. | F | It is a kite.
-t Ana says thank you. | T | Thank you!
-t The box is for Ana. | T | A box for you.
-o Is it a ball?
-o It's a kite!
-o No, it isn't.
-s ball | bal, boll
-s kite | kit, kyte
-s doll | dol, dool
-s teddy | tedy, teddie
-s blocks | bloks, blokcs
+("Fun and games", "Listening and speaking", "Playing with a ball, saying what we can do, games from around the world, where things are, the short u sound and a play about a scary sound.", parse("""
+L 3.1 | Let's have fun! | Say what we can do with a ball.
+W throw | send a ball through the air with your hand | @throw
+W catch | take a ball in your hands when it comes to you | @catch
+W roll | push a ball so it goes round and round on the floor | @roll
+W hit | touch a ball hard with a bat | @hit
+W kick | hit a ball with your foot | @kick
+W bounce | make a ball go down and up again | @bounce
+G I can… the ball. | Say what you can do: ‘I can kick the ball.’ | I can throw the ball. / I can catch the ball.
+g I ___ kick the ball. | can | cans, canning | I can…
+g I can ___ the ball. | throw | throws, throwing | I can throw…
+g Can you catch ___ ball? | the | a the, an | catch the ball
+g I can ___ the ball to you. | roll | rolls, rolling | I can roll…
+g She can ___ the ball. | bounce | bounces, bouncing | She can bounce…
+g Can you ___ the ball? Yes, I can. | hit | hits, hitting | Can you hit…?
+g He can ___ the ball. | kick | kicks, kicking | He can kick…
+T Ball games | description
+> Look at my red ball!
+> I can throw the ball and I can catch it.
+> I can bounce the ball 4 times.
+> My friend Sam can kick the ball.
+> We roll the ball. It's fun!
+q What colour is the ball? | red | blue, green | Look at my red ball!
+q How many times can I bounce the ball? | 4 | 2, 10 | I can bounce the ball 4 times.
+q Who can kick the ball? | Sam | Max, Lin | My friend Sam can kick the ball.
+q What do we do at the end? | roll the ball | hit the ball, sleep | We roll the ball.
+q Is it fun? | yes | no, it does not say | It's fun!
+t The ball is red. | T | Look at my red ball!
+t I can bounce the ball 10 times. | F | I can bounce it 4 times.
+t Sam can kick the ball. | T | My friend Sam can kick the ball.
+o I can throw the ball.
+o I can catch the ball.
+o Sam can kick the ball.
+s throw | thro, trow
+s catch | cach, kach
+s kick | kik, kickk
+s roll | rol, rool
+B track29 | Listen, point and say: things we do with a ball.
+b Listen. Tap a thing you can do with a ball. | kick | sleep, eat | Yes! Kick.
+b Listen again. Tap a thing you can do with a ball. | bounce | read, sing | Yes! Bounce.
+B track31 | A poem about a ball.
+b Listen to the poem. Tap a thing we do with the ball. | roll | sleep, read | Yes! Roll it.
+r kick | kick | throw, roll
+r catch | catch | hit, bounce
+r I can bounce the ball. | bounce | kick, hit
+k I can throw the ball. | throw
+k I can catch the ball. | catch
+k I can kick the ball. | kick
 
-L 3.2 | Where is the duck? | Say where things are with ‘in’, ‘on’ and ‘under’.
-W in | inside something | @in
+L 3.2 | Can you do it? | Ask and answer: Can you…? Yes, I can. No, I can't.
+W ball | a round toy you play with | @ball
+W box | a thing with sides that you put things in | @box
+W jump | go up into the air from your feet | @jump
+W run | move fast on your feet | @run
+W swim | move in water with your arms and legs | @swim
+W fly | move through the air like a bird | @fly
+G Can you…? | Ask ‘Can you…?’ Answer ‘Yes, I can.’ or ‘No, I can't.’ | Can you swim? Yes, I can. / Can you fly? No, I can't.
+g ___ you swim? | Can | Do, Are | Can you…?
+g Can you fly? No, I ___. | can't | can, don't | No, I can't.
+g Can you run? Yes, I ___. | can | can't, do | Yes, I can.
+g I can ___ very high. | jump | jumps, jumping | I can jump…
+g Can a bird ___? Yes, it can. | fly | flies, flying | Can a bird fly?
+g Put the ball ___ the box. | in | on to, at | in the box
+g A fish can ___. | swim | swims, swimming | A fish can swim.
+T Can you do it? | dialogue
+> Tom: Can you jump, Ana?
+> Ana: Yes, I can! Can you swim, Tom?
+> Tom: Yes, I can. Can you fly?
+> Ana: No, I can't! I am not a bird.
+> Tom: Ha ha! Let's throw the ball into the box.
+q Can Ana jump? | yes | no, she does not say | Yes, I can!
+q Can Tom swim? | yes | no, he does not say | Yes, I can.
+q Can Ana fly? | no | yes, she does not say | No, I can't!
+q Where do they throw the ball? | into the box | into the pond, on the bed | into the box.
+q Why can't Ana fly? | she is not a bird | she is tired, she is small | I am not a bird.
+t Ana can jump. | T | Yes, I can!
+t Ana can fly. | F | No, I can't!
+t Tom can swim. | T | Yes, I can.
+o Can you swim?
+o Yes, I can.
+o No, I can't.
+s jump | jumpe, jamp
+s swim | swimm, swin
+s ball | bal, boll
+s box | boks, bocs
+B track28 | Children having fun in a sports hall.
+b Listen. Tap a thing the children play with. | ball | bed, cake | Yes! A ball.
+r jump | jump | run, swim
+r swim | swim | fly, jump
+r Can a bird fly? | fly | swim, run
+k Can you swim? | swim
+k Yes, I can jump. | jump
+k No, I can't fly. | fly
+
+L 3.3 | Games from around the world | Play a hand game and say who wins.
+W rock | a big hard stone | @rock
+W paper | thin white sheets you write on | @paper
+W scissors | you cut paper with them | @scissors
+W bird | an animal with wings that can fly | @bird
+W water | a clear drink; it is in rivers and the sea | @water
+W win | be the best in a game | @win
+G … wins! | Say who is the winner: ‘Paper wins!’ | Rock wins! / You win! Well played!
+g Paper ___! | wins | win, winning | Paper wins.
+g You ___! Well played! | win | wins, winning | You win!
+g Scissors can ___ paper. | cut | cuts, cutting | Scissors can cut…
+g Paper can cover a ___. | rock | rocks, a rock | cover a rock
+g A bird can ___ water. | drink | drinks, drinking | A bird can drink…
+g Let's ___ again! | play | plays, playing | Let's play again!
+g ___ played! | Well | Good, Fine | Well played!
+T A hand game | dialogue
+> Kim: Let's play! One, two, three, go!
+> Leo: Rock!
+> Kim: Paper! Paper can cover a rock. Paper wins!
+> Leo: Well played, Kim!
+> Kim: Thank you. Let's play again!
+q What does Leo show? | rock | paper, scissors | Rock!
+q What does Kim show? | paper | rock, scissors | Paper!
+q Who wins? | Kim | Leo, nobody | Paper wins!
+q What does Leo say? | Well played, Kim! | I win!, Goodbye! | Well played, Kim!
+q What do they do next? | play again | go home, sleep | Let's play again!
+t Kim shows paper. | T | Paper!
+t Leo wins the game. | F | Kim wins.
+t They play again. | T | Let's play again!
+o Paper wins!
+o Well played!
+o Let's play again!
+s rock | rok, rocc
+s paper | papper, papr
+s water | watter, wotar
+s win | wen, winn
+B track32 | Listen and read: a hand game.
+b Listen. Tap a sign in the game. | rock | cake, bus | Yes! Rock.
+b Listen again. Tap a sign in the game. | scissors | hat, car | Yes! Scissors.
+B track33 | Another hand game: bird, water, rock.
+b Listen. Tap a sign in this game. | water | bed, kite | Yes! Water.
+r rock | rock | paper, scissors
+r paper | paper | water, rock
+r Scissors can cut paper. | scissors | rock, bird
+k Paper wins! | paper
+k Rock wins! | rock
+k You win! Well played! | win
+
+L 3.4 | Where is the duck? | Say where things are: on, under, next to.
+W duck | a bird that swims and says quack | @duck
+W table | you sit at it to eat and work | @table
 W on | on top of something | @on
 W under | below something | @under
-W box | a thing you put toys in | @box
-W bed | you sleep in it | @bed
-W table | you eat and work at it | @table
-G in / on / under | Use ‘in’, ‘on’ and ‘under’ to say where something is. | The duck is in the box. / The cat is under the table.
-g The duck is ___ the box. (inside) | in | on, under | Inside: in.
-g The ball is ___ the bed. (below) | under | in, on | Below: under.
-g The book is ___ the table. (on top) | on | in, under | On top: on.
-g The teddy is ___ the bed. (on top) | on | under, in | On top: on.
-g The cat is ___ the table. (below) | under | on, in | Below: under.
-g The car is ___ the box. (inside) | in | on, under | Inside: in.
-g ___ is the duck? | Where | What, Who | We ask: Where is…?
-T Where is Duck? | story
-> Where is Duck?
-> Is Duck in the box? No.
-> Is Duck on the bed? No.
-> Is Duck under the table? Yes!
-> Hello, Duck!
-q Is Duck in the box? | No | Yes, I don't know | Is Duck in the box? No.
-q Is Duck on the bed? | No | Yes, I don't know | Is Duck on the bed? No.
-q Where is Duck? | under the table | in the box, on the bed | Under the table? Yes!
-q What do we say to Duck? | Hello, Duck! | Goodbye, Duck!, Thank you! | Hello, Duck!
-q Who are we looking for? | Duck | Cat, Teddy | Where is Duck?
-t Duck is in the box. | F | Duck is under the table.
-t Duck is under the table. | T | Yes!
-t Duck is on the bed. | F | Is Duck on the bed? No.
-o The duck is in the box.
+W next to | at the side of something | @nextto
+W box | a thing with sides that you put things in | @box
+G Where is…? It's on / under / next to… | Ask ‘Where is the duck?’ Answer ‘The duck is on the table.’ | The duck is under the table. / The ball is next to the box.
+g Where ___ the duck? | is | are, am | Where is…?
+g The duck is ___ the table. | on | in to, of | on the table
+g The ball is ___ the box. | under | down, below of | under the box
+g The cat is next ___ the box. | to | at, on | next to
+g ___ is the ball? | Where | What, Who | Where is…?
+g The duck is under ___ table. | the | a the, an | under the table
+g The box is ___ to the chair. | next | near, side | next to
+T Where is the duck? | dialogue
+> Mia: Where is my duck?
+> Dad: Is it on the table?
+> Mia: No, it isn't.
+> Dad: Look! It's under the table, next to the box.
+> Mia: Thank you, Dad!
+q What is Mia looking for? | her duck | her ball, her book | Where is my duck?
+q Is the duck on the table? | no | yes, it does not say | No, it isn't.
+q Where is the duck? | under the table | on the table, in the box | It's under the table.
+q What is next to the duck? | the box | the bed, the ball | next to the box.
+q Who helps Mia? | Dad | Mum, Sam | Look! … Thank you, Dad!
+t The duck is on the table. | F | It is under the table.
+t The duck is next to the box. | T | next to the box.
+t Dad helps Mia. | T | Thank you, Dad!
 o Where is the duck?
-o The cat is under the table.
-s under | undr, undar
+o The duck is under the table.
+o It's next to the box.
+s duck | duk, dack
+s under | undr, ander
 s table | tabel, tabl
-s bed | bedd, bad
-s box | boks, bocs
+s next | nekst, nex
+B track34 | A song: point to your body.
+b Listen to the song. Tap a part of the body. | nose | bus, cake | Yes! Nose.
+b Listen again. Tap a part of the body. | toes | hat, ball | Yes! Toes.
+r on | on | under, nextto
+r under | under | on, nextto
+r The duck is next to the table. | nextto | on, under
+k Where is the duck? | duck
+k The duck is on the table. | on
+k The duck is under the table. | under
+
+L 3.5 | Short u | Say and read words with the short u sound.
+W cup | you drink from it | @cup
+W bug | a very small animal with six legs | @bug
+W sun | it is big and hot and shines in the sky | @sun
+W nut | a hard seed from a tree that you can eat | @nut
+W truck | a big car that carries heavy things | @truck
+W rug | a small soft carpet on the floor | @rug
+G u as in sun | Many short words have the short u sound in the middle: s-u-n. | cup, bug, sun, nut, rug
+g I drink from a ___. | cup | cap, cop | c-u-p: cup
+g A ___ is on the rug. | bug | bag, big | b-u-g: bug
+g The ___ is hot. | sun | son, sin | s-u-n: sun
+g The duck is in the ___. | mud | mad, mid | m-u-d: mud
+g A ___ is big and red. | truck | track, trick | t-r-u-ck: truck
+g I sit on the ___. | rug | rag, rig | r-u-g: rug
+g ___ rhymes with bug. | rug | rag, rig | bug, rug
+T Run, little duck! | story
+> A little duck runs in the sun.
+> Oh no! The duck is stuck in the mud.
+> A man comes in a big red truck.
+> He pulls the duck up, up, up!
+> Thank you! Now the duck can run again.
+q Where does the duck run? | in the sun | in the rain, in a cup | A little duck runs in the sun.
+q Where is the duck stuck? | in the mud | in a box, on a rug | stuck in the mud.
+q What does the man come in? | a big red truck | a bus, a boat | a big red truck.
+q What does the man do? | pulls the duck up | eats a nut, sleeps | He pulls the duck up.
+q What can the duck do at the end? | run again | fly, swim | Now the duck can run again.
+t The duck is stuck in the mud. | T | stuck in the mud.
+t The truck is blue. | F | It is a big red truck.
+t The duck can run again. | T | Now the duck can run again.
+o The duck runs in the sun.
+o The duck is in the mud.
+o A big red truck comes.
+s cup | cap, cupp
+s sun | sunn, son
+s bug | bag, bugg
+s truck | truk, trak
+B track35 | Listen, look and say: words with short u.
+b Listen. Tap a word you hear. | bug | bag, bed | Yes! Bug.
+b Listen again. Tap a word you hear. | cup | cap, cat | Yes! Cup.
+B track37 | A story: a duck in the mud.
+b Listen to the story. What helps the duck? | truck | bus, car | Yes! A truck.
+r cup | cup | cap, bug
+r sun | sun | nut, rug
+r A bug is on the rug. | bug | cup, sun
+k The duck runs in the sun. | sun
+k I drink from a cup. | cup
+k A big red truck comes. | truck
+
+L 3.6 | The Ker-PLUNK | Read and act out a play about a scary sound.
+W rabbit | a small animal with long ears | @rabbit
+W duck | a bird that swims and says quack | @duck
+W frog | a small green animal that jumps and swims | @frog
+W lion | a big wild cat; it is brave and wise | @lion
+W nut | a hard seed from a tree | @nut
+W pond | a small lake | @pond
+G It's… / Don't be scared! | Talk about feelings: ‘It's very scary!’ ‘Don't be scared!’ | It's not scary. / Don't be scared, Rabbit!
+g It's very ___! | scary | scare, scared | It's very scary!
+g Don't ___ scared! | be | is, are | Don't be scared!
+g The nut ___ into the pond. | falls | fall, falling | The nut falls…
+g ___, run, run! | Run | Runs, Running | Run, run, run!
+g The rabbit ___ a sound. | hears | hear, hearing | The rabbit hears…
+g It's ___ scary. | not | no, don't | It's not scary.
+g Let's ___ home. | go | goes, going | Let's go home.
+T Splash in the pond | play
+> Rabbit: Help! A big scary sound! Run, run, run!
+> Duck: What's wrong, Rabbit?
+> Frog: Oh no! Jump, jump, jump!
+> Lion: Stop! Look. A nut fell into the pond. Splash!
+> Rabbit: Oh! It's not scary. Let's go home.
+q Who hears the sound first? | Rabbit | Lion, Frog | Help! A big scary sound!
+q What falls into the pond? | a nut | a rock, a ball | A nut fell into the pond.
+q Who says ‘Stop!’? | Lion | Duck, Frog | Stop! Look.
+q What does Frog do? | jumps | flies, sleeps | Jump, jump, jump!
+q Is the sound scary at the end? | no | yes, very | It's not scary.
+t Rabbit hears a sound. | T | Help! A big scary sound!
+t A rock falls into the pond. | F | A nut falls into the pond.
+t Lion is wise. | T | Lion looks and sees the nut.
+o Help! A scary sound!
+o A nut fell into the pond.
+o It's not scary.
+s rabbit | rabit, rabbet
+s frog | frogg, frag
+s lion | lyon, loin
+s pond | pont, pound
+B track38 | A play from China: the Ker-PLUNK.
+b Listen. Who is having a nap? | rabbit | cow, pig | Yes! The rabbit.
+b Listen again. What falls into the pond? | nut | ball, apple | Yes! A nut.
+b Listen again. Who says ‘Stop!’? | lion | frog, duck | Yes! The lion.
+r rabbit | rabbit | frog, lion
+r pond | pond | nut, duck
+r The frog can jump. | frog | rabbit, lion
+k Help! A scary sound! | rabbit
+k A nut fell into the pond. | nut
+k It's not scary. | lion
 """)),
 
-("Colours and Clothes", "Reading and speaking", "Colours all around us and the clothes we wear.", parse("""
-L 4.1 | Colours | Name colours and say ‘It is…’.
-W red | the colour of a strawberry | @red
-W blue | the colour of the sky on a sunny day | @blue
-W yellow | the colour of a banana | @yellow
-W green | the colour of grass | @green
-W pink | a light red colour | @pink
-W orange | the colour of an orange | @orange
-G It is… | Say ‘It is’ and the colour. | The sun is yellow. / It is red.
-g The grass ___ green. | is | am, are | The grass is…
-g It ___ blue. | is | am, are | It is…
-g The banana is ___. | yellow | blue, pink | Bananas are yellow.
-g The sky is ___. | blue | red, orange | The sky is blue.
-g ___ is red. | It | I, My | It is…
-g The leaf is ___. | green | pink, blue | A leaf is green.
-g The orange is ___. | orange | green, blue | An orange is orange!
-T My paints | description
-> I have got six paints.
-> Red, blue and yellow.
-> Green, pink and orange.
-> I paint a big yellow sun.
-> I paint a green tree.
-> Look! It is a picture of my garden.
-q How many paints are there? | six | two, ten | I have got six paints.
-q What colour is the sun? | yellow | red, blue | a big yellow sun.
-q What colour is the tree? | green | pink, orange | a green tree.
-q What is the picture of? | my garden | my school, my bed | It is a picture of my garden.
-q Is the sun big or small? | big | small, long | a big yellow sun.
-t The sun is yellow. | T | a big yellow sun.
-t The tree is pink. | F | It is a green tree.
-t There are six paints. | T | six paints.
-o The sun is yellow.
-o I paint a green tree.
-o It is red.
-s yellow | yelow, yello
-s green | gren, grean
-s blue | blu, bleu
-s orange | orenge, oranje
-s pink | pinc, pnik
-
-L 4.2 | My clothes | Name clothes and say ‘I am wearing…’.
-W hat | you wear it on your head | @hat
+("Making things", "Listening and speaking", "Clothes for a fun day, making puppets, shapes, painting a picture together, the short e sound and a story about a shoemaker.", parse("""
+L 4.1 | What are they wearing? | Name clothes and say what people are wearing.
+W dress | girls and women wear it; it is one piece | @dress
+W skirt | it goes from your waist down over your legs | @skirt
+W jacket | a short coat | @jacket
+W trousers | they cover each of your legs | @trousers
 W shoes | you wear them on your feet | @shoes
-W dress | a girl's clothes in one piece, from top to knees | @dress
-W T-shirt | a top with short arms | @tshirt
-W socks | you wear them on your feet, in your shoes | @socks
-W coat | you wear it over your clothes when it is cold | @coat
-G I am wearing… | Say ‘I am wearing’ and the clothes. | I am wearing a hat. / I am wearing red shoes.
-g I am ___ a coat. | wearing | wear, wears | I am wearing…
-g I ___ wearing a dress. | am | is, are | I am wearing…
-g I am wearing a ___. (on your head) | hat | shoes, socks | You wear a hat on your head.
-g I am wearing ___. (on your feet) | shoes | a hat, a coat | Shoes go on your feet.
-g I am wearing ___ T-shirt. | a | an, two | One T-shirt: a T-shirt.
-g ___ am wearing socks. | I | My, Me | I am wearing…
-g It is cold. I am wearing a ___. | coat | T-shirt, hat | It is cold: a coat.
-T Rain! | story
-> It is raining.
-> Leo is wearing a blue coat.
-> He is wearing a yellow hat.
-> He is wearing big red boots.
-> Splash! Leo loves the rain.
-q What is the weather? | It is raining. | It is sunny., It is snowing. | It is raining.
-q What colour is Leo's coat? | blue | yellow, red | a blue coat.
-q What colour is the hat? | yellow | blue, green | a yellow hat.
-q What colour are the boots? | red | blue, yellow | big red boots.
-q How does Leo feel about the rain? | He loves it. | He is sad., He is cold. | Leo loves the rain.
-t Leo is wearing a blue coat. | T | a blue coat.
-t The hat is red. | F | The hat is yellow.
-t Leo loves the rain. | T | Leo loves the rain.
-o I am wearing a hat.
-o Leo loves the rain.
-o It is raining.
-s shoes | shose, shooz
-s dress | dres, dreas
-s socks | soks, socs
-s coat | cote, caot
-s hat | het, haat
+W glasses | you wear them to see better | @glasses
+G She's wearing… | Say what someone has on: ‘She's wearing a red dress.’ | He's wearing a blue jacket. / I'm wearing glasses.
+g She's ___ a red dress. | wearing | wear, wears | She's wearing…
+g He's wearing a blue ___. | jacket | jackets, a jacket | a blue jacket
+g I'm wearing ___. | glasses | glass, a glasses | I'm wearing glasses.
+g She's wearing ___ skirt. | a | an, two | a skirt
+g He's wearing black ___. | trousers | trouser, a trousers | black trousers
+g I'm wearing new ___. | shoes | shoe, a shoes | new shoes
+g ___ wearing a hat. | He's | He, His | He's wearing…
+T The fun day | description
+> Today is the fun day!
+> Lucy is wearing a red dress and a crown.
+> Grandpa is wearing a blue jacket and glasses.
+> Mum is wearing a white hat. She is a cook.
+> What are you wearing?
+q What is Lucy wearing? | a red dress | a blue jacket, a white hat | Lucy is wearing a red dress.
+q Who is wearing glasses? | Grandpa | Lucy, Mum | Grandpa is wearing … glasses.
+q What colour is Grandpa's jacket? | blue | red, white | a blue jacket
+q Who is a cook? | Mum | Lucy, Grandpa | She is a cook.
+q What is on Lucy's head? | a crown | a hat, glasses | a red dress and a crown.
+t Lucy is wearing a red dress. | T | Lucy is wearing a red dress.
+t Grandpa is wearing a red jacket. | F | It is blue.
+t Mum is wearing a white hat. | T | Mum is wearing a white hat.
+o She's wearing a red dress.
+o He's wearing a blue jacket.
+o I'm wearing glasses.
+s dress | dres, drass
+s skirt | skert, skrit
+s jacket | jaket, jackit
+s shoes | shooes, shose
+B track40 | Listen, point and say: clothes.
+b Listen. Tap a thing you hear. | dress | cat, bus | Yes! A dress.
+b Listen again. Tap a thing you hear. | glasses | cake, kite | Yes! Glasses.
+B track41 | A poem: who am I?
+b Listen to the poem. What colour are the glasses? | yellow | blue, red | Yes! Yellow glasses.
+r skirt | skirt | dress, jacket
+r trousers | trousers | shoes, skirt
+r He's wearing a jacket. | jacket | dress, glasses
+k She's wearing a red dress. | dress
+k He's wearing a blue jacket. | jacket
+k I'm wearing glasses. | glasses
+
+L 4.2 | Making puppets | Say what I am making for my puppet.
+W puppet | a toy person you move with your hand | @puppet
+W socks | you wear them on your feet in your shoes | @socks
+W glove | you wear it on your hand | @glove
+W spoon | you eat soup with it | @spoon
+W crown | a king or queen wears it on their head | @crown
+W hat | you wear it on your head | @hat
+G I'm making… for my puppet. | Say what you are making: ‘I'm making a crown for my puppet.’ | I'm making a hat. / What are you making?
+g I'm ___ a crown. | making | make, makes | I'm making…
+g What ___ you making? | are | is, am | What are you making?
+g I'm making a hat ___ my puppet. | for | to, of | for my puppet
+g ___ making a puppet. | I'm | I, I is | I'm making…
+g I'm making a puppet from a ___. | sock | socks, a sock | from a sock
+g He's making ___ puppet. | a | an, two | a puppet
+g I'm making a ___ for my puppet. | crown | crowns, a crown | a crown
+T Puppet day | dialogue
+> Ben: What are you making, Zoe?
+> Zoe: I'm making a puppet from a sock.
+> Ben: I'm making a puppet from a big spoon.
+> Zoe: Look! I'm making a crown for my puppet.
+> Ben: Great! My puppet has a hat.
+q What is Zoe making? | a puppet from a sock | a hat, a crown from a glove | I'm making a puppet from a sock.
+q What is Ben using? | a big spoon | a sock, a glove | from a big spoon.
+q What is Zoe making for her puppet? | a crown | glasses, a skirt | I'm making a crown for my puppet.
+q What does Ben's puppet have? | a hat | a crown, glasses | My puppet has a hat.
+q Who asks the first question? | Ben | Zoe, the teacher | What are you making, Zoe?
+t Zoe is making a puppet from a sock. | T | from a sock.
+t Ben is using a glove. | F | He is using a big spoon.
+t Ben's puppet has a hat. | T | My puppet has a hat.
+o I'm making a puppet.
+o I'm making a crown for my puppet.
+o What are you making?
+s puppet | pupet, puppit
+s glove | gluv, glov
+s spoon | spon, spune
+s crown | crowne, croun
+B track42 | Families making puppets.
+b Listen. What are the families making? | puppet | cake, kite | Yes! Puppets.
+b Listen again. Tap a thing they use. | spoon | ball, car | Yes! Spoons.
+B track43 | Look at the pictures: things for a puppet.
+b Listen. Tap a thing for the puppet. | crown | bed, bus | Yes! A crown.
+r puppet | puppet | spoon, glove
+r crown | crown | hat, socks
+r I'm making a glove puppet. | glove | spoon, crown
+k I'm making a puppet. | puppet
+k I'm making a crown for my puppet. | crown
+k I'm making a hat. | hat
+
+L 4.3 | Colourful quilts with shapes | Name shapes and count them.
+W circle | a round shape | @circle
+W square | a shape with four sides the same | @square
+W triangle | a shape with three sides | @triangle
+W rectangle | a long shape with four sides | @rectangle
+W diamond | a shape like a square standing on a corner | @diamond
+W star | a shape with five points | @star
+G How many…? I can see… | Ask ‘How many triangles can you see?’ Answer ‘I can see 5 triangles.’ | How many circles? I can see 3 circles.
+g How ___ squares can you see? | many | much, more | How many…?
+g I can see 4 ___. | triangles | triangle, a triangle | More than one: triangles.
+g I'm cutting red ___. | squares | square, a squares | red squares
+g She likes red ___ white. | and | or, with | red and white
+g I can see ___ circle. | a | an, two | a circle
+g He's cutting ___ triangles. | green | greens, a green | green triangles
+g How many ___ can you see? | stars | star, a star | How many stars?
+T Our quilt | description
+> We are making a quilt.
+> Mei is cutting red squares.
+> Kim is cutting green triangles.
+> I am cutting blue circles.
+> How many shapes can you see?
+q What are we making? | a quilt | a puppet, a hat | We are making a quilt.
+q What is Mei cutting? | red squares | green triangles, blue circles | Mei is cutting red squares.
+q What colour are Kim's triangles? | green | red, blue | green triangles.
+q What am I cutting? | blue circles | red squares, stars | I am cutting blue circles.
+q What shape is red? | square | circle, triangle | red squares.
+t Mei is cutting red squares. | T | Mei is cutting red squares.
+t Kim is cutting blue circles. | F | Kim is cutting green triangles.
+t We are making a quilt. | T | We are making a quilt.
+o I can see 3 triangles.
+o She's cutting red squares.
+o How many circles can you see?
+s circle | sircle, circel
+s square | sqare, squere
+s triangle | triangel, tryangle
+s star | starr, ster
+B track44 | Read and listen: two children making pictures.
+b Listen. What shape is the girl cutting? | square | circle, star | Yes! Squares.
+b Listen. What shape is the boy cutting? | triangle | circle, diamond | Yes! Triangles.
+r circle | circle | square, triangle
+r diamond | diamond | star, rectangle
+r I can see a rectangle. | rectangle | circle, star
+k I can see 3 triangles. | triangle
+k She's cutting red squares. | square
+k I can see a star. | star
+
+L 4.4 | Painting a mural | Say what people are doing.
+W paint | you put colour on a picture with it | @paint
+W jet | a very fast plane | @jet
+W bridge | it goes over a river so you can cross | @bridge
+W star | a shape with five points | @star
+W house | a building where a family lives | @house
+W teacher | the person who helps you learn | @teacher
+G is …ing / are …ing | One person: ‘Liz is painting.’ More: ‘They are painting.’ | Liz is painting a jet. / The children are painting a picture.
+g Liz ___ painting a jet. | is | are, am | One person: is.
+g The children ___ painting. | are | is, am | More than one: are.
+g Tom is ___ stars. | cutting | cut, cuts | is cutting
+g They are painting ___ bridge. | a | an, two | a bridge
+g The teacher ___ painting too. | is | are, am | One person: is.
+g We ___ painting our school. | are | is, am | We are…
+g She is painting a red ___. | jet | jets, a jet | a red jet
+T Our big picture | description
+> The children are painting a picture on the wall.
+> Liz is painting a red jet.
+> Emma and Ava are painting a gold bridge.
+> Tom is cutting silver stars.
+> The teacher is painting too!
+q What is Liz painting? | a red jet | a bridge, stars | Liz is painting a red jet.
+q Who is painting a bridge? | Emma and Ava | Liz, Tom | Emma and Ava are painting a gold bridge.
+q What colour is the bridge? | gold | silver, red | a gold bridge.
+q What is Tom doing? | cutting stars | painting a jet, sleeping | Tom is cutting silver stars.
+q Is the teacher painting? | yes | no, it does not say | The teacher is painting too!
+t Liz is painting a red jet. | T | Liz is painting a red jet.
+t Tom is painting a bridge. | F | Tom is cutting stars.
+t The teacher is painting too. | T | The teacher is painting too!
+o Liz is painting a jet.
+o They are painting a bridge.
+o Tom is cutting stars.
+s paint | pant, peint
+s jet | jett, gat
+s bridge | brige, bridj
+s house | hous, howse
+B track45 | Look and listen: children painting a picture.
+b Listen. Tap what Liz is painting. | jet | bus, boat | Yes! A jet.
+b Listen again. Tap what two girls are painting. | bridge | house, car | Yes! A bridge.
+B track46 | A song about a bridge.
+b Listen to the song. What is falling down? | bridge | boat, tree | Yes! The bridge.
+r jet | jet | bridge, star
+r paint | paint | jet, house
+r They are painting a bridge. | bridge | jet, star
+k Liz is painting a jet. | jet
+k They are painting a bridge. | bridge
+k Tom is cutting stars. | star
+
+L 4.5 | Short e | Say and read words with the short e sound.
+W egg | a hen lays it | @egg
+W pen | you write with it | @pen
+W hen | a bird on a farm that lays eggs | @hen
+W bed | you sleep in it | @bed
+W tent | a little house made of cloth | @tent
+W jet | a very fast plane | @jet
+G e as in hen | Many short words have the short e sound in the middle: h-e-n. | egg, pen, hen, bed, tent, ten
+g The ___ has a pen. | hen | hat, hit | h-e-n: hen
+g Meg has an ___. | egg | agg, ogg | e-g-g: egg
+g I write with a ___. | pen | pan, pin | p-e-n: pen
+g I sleep in my ___. | bed | bad, bid | b-e-d: bed
+g Let's make a ___. | tent | tant, tint | t-e-n-t: tent
+g I can count to ___. | ten | tan, tin | t-e-n: ten
+g ___ rhymes with hen. | pen | pan, pin | hen, pen
+T The red tent | story
+> Let's make a tent!
+> Look! A red tent next to the bed.
+> Let's put the teddy in the tent.
+> Let's put ten pens in the tent.
+> This tent is the best!
+q What do the children make? | a tent | a bed, a puppet | Let's make a tent!
+q What colour is the tent? | red | blue, green | A red tent.
+q Where is the tent? | next to the bed | under the table, in the garden | next to the bed.
+q How many pens? | ten | two, five | ten pens.
+q What goes in the tent first? | the teddy | the pens, the bed | Let's put the teddy in the tent.
+t The tent is red. | T | A red tent.
+t There are two pens. | F | There are ten pens.
+t The tent is next to the bed. | T | next to the bed.
+o Let's make a tent.
+o The hen has a pen.
+o This tent is the best!
+s egg | eg, agg
+s pen | pan, penn
+s hen | han, henn
+s tent | tant, tente
+B track47 | Listen, look and say: words with short e.
+b Listen. Tap a word you hear. | pen | cup, cap | Yes! Pen.
+b Listen again. Tap a word you hear. | egg | bag, bug | Yes! Egg.
+B track49 | A story: the tent.
+b Listen to the story. What do the children make? | tent | cake, house | Yes! A tent.
+b Listen again. What goes in the tent? | teddy | cat, dog | Yes! The teddy.
+r pen | pen | hen, egg
+r tent | tent | bed, jet
+r The hen has a pen. | hen | egg, bed
+k The hen has a pen. | hen
+k Let's make a tent. | tent
+k I sleep in my bed. | bed
+
+L 4.6 | The Elves and the Shoemaker | Read and talk about a story.
+W shoemaker | a person who makes shoes | @shoemaker
+W elf | a very small magic person in stories | @elf
+W shoes | you wear them on your feet | @shoes
+W boots | big shoes that cover your feet and legs | @boots
+W jacket | a short coat | @jacket
+W sleep | close your eyes and rest at night | @sleep
+G is making / are working | Say what people are doing in the story: ‘The elves are working.’ | The shoemaker is sleeping. / The elves are making shoes.
+g The shoemaker ___ sleeping. | is | are, am | One person: is.
+g The elves ___ working. | are | is, am | More than one: are.
+g He ___ very tired. | is | are, am | He is tired.
+g The elves are making ___. | shoes | shoe, a shoes | making shoes
+g The shoemaker is ___ the shoes. | selling | sell, sells | is selling
+g Thank ___, elves! | you | your, yours | Thank you!
+g The elves ___ happy. | are | is, am | The elves are happy.
+T The little helpers | story
+> An old shoemaker is very tired.
+> At night he is sleeping. Two little elves come in.
+> The elves are making red shoes!
+> In the morning, a lady buys the shoes.
+> The shoemaker makes new jackets for the elves. Thank you!
+q Who is tired? | the shoemaker | the elves, the lady | An old shoemaker is very tired.
+q Who comes in at night? | two little elves | a cat, the lady | Two little elves come in.
+q What colour are the shoes? | red | blue, black | red shoes!
+q Who buys the shoes? | a lady | the elves, a boy | a lady buys the shoes.
+q What does the shoemaker make for the elves? | new jackets | boots, hats | new jackets for the elves.
+t The shoemaker is tired. | T | very tired.
+t The elves make blue shoes. | F | They make red shoes.
+t The shoemaker makes jackets for the elves. | T | new jackets for the elves.
+o The shoemaker is sleeping.
+o The elves are making shoes.
+o Thank you, elves!
+s shoes | shoos, shose
+s boots | botes, buts
+s elf | elff, alf
+s sleep | slep, sleap
+B track50 | A story from Germany: the elves and the shoemaker.
+b Listen. Who makes shoes? | shoemaker | teacher, baby | Yes! The shoemaker.
+b Listen again. Who helps the shoemaker? | elf | lion, rabbit | Yes! The elves.
+b Listen again. What colour are the shoes the lady likes? | red | blue, green | Yes! Red shoes.
+r elf | elf | shoemaker, boots
+r boots | boots | shoes, jacket
+r The shoemaker is sleeping. | sleep | elf, shoes
+k The shoemaker is sleeping. | sleep
+k The elves are making shoes. | elf
+k Thank you, elves! | elf
 """)),
 
-("On the Farm", "Listening and reading", "Animals on the farm, the sounds they make and what they can do.", parse("""
-L 5.1 | Farm animals | Name farm animals and say ‘It's a…’.
+("On the farm", "Listening and speaking", "Animals and machines on a farm, farm work, how plants and animals grow, vegetables and animal sounds, the short i sound and the little red hen.", parse("""
+L 5.1 | What can you find on a farm? | Name animals and things on a farm.
+W tractor | a strong farm machine with big wheels | @tractor
 W cow | a big farm animal that gives us milk | @cow
+W sheep | a farm animal with soft white wool | @sheep
+W hen | a farm bird that lays eggs | @hen
+W horse | a big animal you can ride | @horse
+W goat | a farm animal with horns and a beard | @goat
+G This is… / That's… | Near you: ‘This is my horse.’ Far away: ‘That's a cow.’ | This is a hen. / That's a tractor.
+g ___ is my horse. | This | These, Those | This is…
+g That's ___ cow. | a | an, two | That's a cow.
+g This is ___ apple for you. | an | a, two | an apple
+g Hello to the ___ on his tractor. | farmer | farmers, a farmer | the farmer
+g I can see three ___. | sheep | sheeps, a sheep | one sheep, three sheep
+g The ___ is in the field. | goat | goats, a goat | The goat is…
+g That's ___ big tractor. | a | an, two | a big tractor
+T A day on the farm | description
+> This is our farm.
+> Dad is on the red tractor.
+> I give my horse an apple.
+> The hens are next to the barn.
+> The sheep and the goats are under the tree.
+q Who is on the tractor? | Dad | Mum, the horse | Dad is on the red tractor.
+q What colour is the tractor? | red | blue, green | the red tractor.
+q What do I give my horse? | an apple | milk, an egg | I give my horse an apple.
+q Where are the hens? | next to the barn | under the tree, on the tractor | next to the barn.
+q Where are the sheep? | under the tree | in the house, on the tractor | under the tree.
+t Dad is on the tractor. | T | Dad is on the red tractor.
+t The tractor is blue. | F | It is red.
+t The sheep are under the tree. | T | under the tree.
+o This is my horse.
+o That's a tractor.
+o The hens are next to the barn.
+s cow | cou, kow
+s sheep | sheap, shep
+s horse | hors, horce
+s goat | gote, goet
+B track52 | Listen, point and say: things on a farm.
+b Listen. Tap a farm animal you hear. | cow | bus, kite | Yes! A cow.
+b Listen again. Tap a farm animal you hear. | horse | car, boat | Yes! A horse.
+B track55 | A poem: hello to the farm.
+b Listen to the poem. What is the farmer on? | tractor | bus, bicycle | Yes! A tractor.
+r tractor | tractor | cow, goat
+r sheep | sheep | hen, horse
+r That's a goat. | goat | cow, sheep
+k This is my horse. | horse
+k That's a tractor. | tractor
+k Hello, hens! | hen
+
+L 5.2 | Living on the farm | Say what people are doing on a farm.
+W farmer | a person who works on a farm | @farmer
+W feed | give food to an animal | @feed
+W pick | take fruit off a plant or tree | @pick
+W plant | a living thing that grows in the ground | @plant
+W seed | a small thing a plant grows from | @seed
+W water | a clear drink; plants need it too | @water
+G Are you…ing? Yes, I am. / No, I'm not. | Ask ‘Are you picking apples?’ Answer ‘Yes, I am.’ or ‘No, I'm not.’ | Are you feeding the hens? Yes, I am.
+g Are you ___ apples? | picking | pick, picks | Are you picking…?
+g Are you feeding the hens? Yes, I ___. | am | is, are | Yes, I am.
+g Are you planting seeds? No, I'm ___. | not | no, don't | No, I'm not.
+g They are planting ___. | seeds | seed, a seeds | planting seeds
+g She is ___ the hens. | feeding | feed, feeds | is feeding
+g Plants need ___ to grow. | water | waters, a water | need water
+g He is driving ___ tractor. | a | an, two | a tractor
+T Farm helpers | description
+> Grandpa and I are planting seeds.
+> My sister is feeding the hens.
+> Dad is driving the tractor.
+> Mum is picking strawberries.
+> Plants need water and sun to grow.
+q What are Grandpa and I doing? | planting seeds | feeding the hens, driving | planting seeds.
+q Who is feeding the hens? | my sister | Dad, Mum | My sister is feeding the hens.
+q What is Dad driving? | the tractor | a bus, a car | Dad is driving the tractor.
+q What is Mum picking? | strawberries | apples, seeds | Mum is picking strawberries.
+q What do plants need? | water and sun | milk, eggs | Plants need water and sun.
+t Grandpa is planting seeds. | T | Grandpa and I are planting seeds.
+t Mum is driving the tractor. | F | Dad is driving the tractor.
+t Plants need water. | T | Plants need water and sun.
+o Are you picking apples?
+o Yes, I am.
+o She is feeding the hens.
+s farmer | farmr, fermer
+s feed | fead, fed
+s plant | plent, plan
+s seed | sead, sed
+B track56 | Interviews with farm families.
+b Listen. Tap a thing the families are doing. | feed | sleep, swim | Yes! Feeding the animals.
+b Listen again. What is one family driving? | tractor | boat, jet | Yes! A tractor.
+B track57 | Read and listen: living things.
+b Listen. Tap a living thing. | plant | rock, computer | Yes! A plant is a living thing.
+r farmer | farmer | feed, pick
+r seed | seed | plant, water
+r She is feeding the hens. | feed | pick, seed
+k Are you picking apples? | pick
+k Yes, I am. | farmer
+k She is feeding the hens. | feed
+
+L 5.3 | Life cycles | Say how a plant and a hen grow.
+W seed | a small thing a plant grows from | @seed
+W bean | a long green vegetable with seeds inside | @bean
+W plant | a living thing that grows in the ground | @plant
+W egg | a hen lays it | @egg
+W chick | a baby hen | @chick
+W hen | a farm bird that lays eggs | @hen
+G First… then… | Say what happens in order: ‘First a seed, then a plant.’ | The chick grows. Then it becomes a hen.
+g The seed ___ into a plant. | grows | grow, growing | The seed grows…
+g A chick ___ inside the egg. | grows | grow, growing | A chick grows…
+g The chick ___ out of the egg. | comes | come, coming | The chick comes out…
+g The chick becomes ___ hen. | a | an, two | a hen
+g The hen ___ an egg. | lays | lay, laying | The hen lays…
+g A bean grows ___ the plant. | on | in to, at | on the plant
+g ___, a seed is planted. | First | One, Firstly of | First, …
+T The life of a hen | description
+> First, there is an egg.
+> A tiny chick grows inside the egg.
+> Then the chick comes out of the egg.
+> The yellow chick eats and grows.
+> The chick becomes a hen. The hen lays an egg!
+q What is there first? | an egg | a chick, a hen | First, there is an egg.
+q What grows inside the egg? | a chick | a seed, a bean | A tiny chick grows inside the egg.
+q What colour is the chick? | yellow | red, black | The yellow chick
+q What does the chick become? | a hen | a duck, a cow | The chick becomes a hen.
+q What does the hen lay? | an egg | a seed, a bean | The hen lays an egg!
+t A chick grows inside the egg. | T | A tiny chick grows inside the egg.
+t The chick is red. | F | The chick is yellow.
+t The hen lays an egg. | T | The hen lays an egg!
+o First, there is an egg.
+o The chick becomes a hen.
+o The seed grows into a plant.
+s seed | sead, sed
+s bean | been, bene
+s chick | chik, chikk
+s egg | eg, eeg
+B track58 | Listen and read: the life of a bean.
+b Listen. Tap what is planted in the ground. | seed | rock, ball | Yes! A seed.
+B track59 | Listen and read: the life of a hen.
+b Listen. Tap what comes out of the egg. | chick | cat, dog | Yes! A chick.
+b Listen again. Tap what the hen lays. | egg | ball, apple | Yes! An egg.
+r bean | bean | seed, plant
+r chick | chick | hen, egg
+r The hen lays an egg. | egg | chick, seed
+k First, there is an egg. | egg
+k The chick becomes a hen. | hen
+k The seed grows into a plant. | plant
+
+L 5.4 | What is happening on the farm? | Ask and answer about vegetables and animals.
+W carrot | a long orange vegetable | @carrot
+W potato | a vegetable that grows under the ground | @potato
+W onion | a round vegetable with many layers | @onion
+W pepper | a red, green or yellow vegetable | @pepper
+W tomato | a round red fruit we eat like a vegetable | @tomato
+W duck | a bird that swims and says quack | @duck
+G Is it…? / Are they…? Yes, … No, … | Ask ‘Are the carrots in the ground?’ Answer ‘Yes, they are.’ | Is the duck saying quack? Yes, it is.
+g Are the carrots in the ground? Yes, they ___. | are | is, am | Yes, they are.
+g Is the girl picking peppers? Yes, she ___. | is | are, am | Yes, she is.
+g ___ the potatoes under the ground? | Are | Is, Am | Are they…?
+g The cow says ___. | moo | quack, baa | A cow says moo.
+g The duck says ___. | quack | moo, woof | A duck says quack.
+g ___ the duck swimming? Yes, it is. | Is | Are, Am | Is it…?
+g Tomatoes grow ___ the ground. | above | upper, top | above the ground
+T The vegetable garden | dialogue
+> Sam: Are the carrots in the ground?
+> Nana: Yes, they are. The potatoes are in the ground too.
+> Sam: Are the tomatoes in the ground?
+> Nana: No, they're not. They grow above the ground.
+> Sam: Listen! The duck is saying quack!
+q Where are the carrots? | in the ground | above the ground, in a bag | Yes, they are … in the ground.
+q Are the potatoes in the ground? | yes | no, it does not say | The potatoes are in the ground too.
+q Where do tomatoes grow? | above the ground | in the ground, in water | They grow above the ground.
+q What is the duck saying? | quack | moo, woof | The duck is saying quack!
+q Who answers Sam? | Nana | Dad, the duck | Nana: Yes, they are.
+t Carrots grow in the ground. | T | Yes, they are.
+t Tomatoes grow in the ground. | F | They grow above the ground.
+t The duck says quack. | T | The duck is saying quack!
+o Are the carrots in the ground?
+o Yes, they are.
+o The duck says quack.
+s carrot | carot, carrut
+s potato | potatoe, poteto
+s onion | onoin, oneon
+s tomato | tomatoe, tomoto
+B track60 | Listen to the animals.
+b Listen. Which animal says moo? | cow | duck, cat | Yes! A cow says moo.
+b Listen again. Which animal says quack? | duck | cow, dog | Yes! A duck says quack.
+B track61 | A song about a farm.
+b Listen to the song. Tap the animal in the song. | cow | lion, fish | Yes! A cow.
+r potato | potato | onion, carrot
+r pepper | pepper | tomato, onion
+r The carrots are in the ground. | carrot | pepper, tomato
+k Are the carrots in the ground? | carrot
+k Yes, they are. | potato
+k The duck says quack. | duck
+
+L 5.5 | Short i | Say and read words with the short i sound.
+W pig | a pink farm animal | @pig
+W fish | an animal that lives and swims in water | @fish
+W ship | a very big boat | @ship
+W chick | a baby hen | @chick
+W big | not small | @big
+W kick | hit a ball with your foot | @kick
+G i as in pig | Many short words have the short i sound in the middle: p-i-g. | pig, big, fish, ship, kick
+g A ___ pig! | big | bag, bug | b-i-g: big
+g The ___ can swim. | fish | fash, fush | f-i-sh: fish
+g The fish is fixing a ___. | ship | shop, shap | sh-i-p: ship
+g The ___ is yellow. | chick | check, chuck | ch-i-ck: chick
+g I can ___ the ball. | kick | keck, kack | k-i-ck: kick
+g The ___ is pink. | pig | peg, pag | p-i-g: pig
+g ___ rhymes with big. | pig | peg, pug | big, pig
+T Fix-It Fish | story
+> This fish can fix things.
+> He is fixing a big ship.
+> He is fixing a swing for the little fish.
+> Can you fix my wing, please? Yes, I can!
+> Thank you, Fix-It Fish! You're welcome!
+q What can the fish do? | fix things | fly, sing | This fish can fix things.
+q What is he fixing first? | a big ship | a swing, a wing | He is fixing a big ship.
+q Who is the swing for? | the little fish | the bird, the pig | a swing for the little fish.
+q What does the bird say at the end? | Thank you | Goodbye, Help | Thank you, Fix-It Fish!
+q Is the ship big or little? | big | little, tiny | a big ship.
+t The fish can fix things. | T | This fish can fix things.
+t The ship is little. | F | It is a big ship.
+t The fish fixes a swing. | T | He is fixing a swing.
+o This fish can fix things.
+o He is fixing a big ship.
+o Thank you, Fix-It Fish!
+s pig | pigg, peg
+s fish | fesh, fich
+s ship | shipp, sheep
+s big | bigg, beg
+B track62 | Listen, look and say: words with short i.
+b Listen. Tap a word you hear. | chick | duck, cat | Yes! Chick.
+b Listen again. Tap a word you hear. | big | small, hot | Yes! Big.
+r fish | fish | ship, pig
+r chick | chick | pig, fish
+r A big pig. | pig | chick, ship
+k This fish can fix things. | fish
+k He is fixing a big ship. | ship
+k I can kick the ball. | kick
+
+L 5.6 | The Little Red Hen | Read and act out a story about helping.
 W hen | a farm bird that lays eggs | @hen
 W duck | a bird that swims and says quack | @duck
-W sheep | a farm animal with soft wool | @sheep
-W pig | a pink farm animal with a curly tail | @pig
-W horse | a big animal you can ride | @horse
-G What is it? It's a… | Ask ‘What is it?’. Say ‘It's a’ and the animal. | What is it? It's a cow. / It's a pig.
-g ___ is it? | What | Who, Where | What is it?
-g What is it? It's ___ hen. | a | an, two | one hen: a hen.
-g It's a ___. (it says moo) | cow | pig, duck | A cow says moo.
-g It's a ___. (it says quack) | duck | hen, sheep | A duck says quack.
-g It's a ___. (it says oink) | pig | cow, horse | A pig says oink.
-g What ___ it? | is | are, am | What is it?
-g ___ a sheep. | It's | Its, Is | It's = it is.
-T Who says moo? | poem
-> Who says moo? The cow!
-> Who says quack? The duck!
-> Who says oink? The pig!
-> Who says baa? The sheep!
-> And who says cock-a-doodle-doo? Not me!
-q Who says moo? | the cow | the pig, the duck | The cow says moo.
-q Who says quack? | the duck | the hen, the sheep | The duck says quack.
-q Who says baa? | the sheep | the cow, the horse | The sheep says baa.
-q What does the pig say? | oink | baa, moo | Who says oink? The pig!
-q How many animal sounds are in the poem? | five | two, ten | moo, quack, oink, baa, cock-a-doodle-doo.
-t The cow says moo. | T | Who says moo? The cow!
-t The duck says baa. | F | The duck says quack.
-t The pig says oink. | T | Who says oink? The pig!
-o It's a cow.
-o What is it?
-o The duck says quack.
-s sheep | shep, sheap
-s horse | hors, horce
-s duck | duk, dukc
-s pig | pigg, pik
-s cow | caw, kow
-
-L 5.2 | Animals can… | Say what animals can and can't do.
-W run | move fast on your legs | @run
-W jump | go up into the air from the ground | @jump
-W swim | move in water | @swim
-W fly | move in the air, like a bird | @fly
+W chick | a baby hen | @chick
+W wheat | a plant we make flour and bread from | @wheat
+W bread | food made from flour; you make toast with it | @bread
 W eat | put food in your mouth | @eat
-W sleep | close your eyes and rest at night | @sleep
-G can / can't | Say ‘can’ when an animal is able to do it. Say ‘can't’ when it is not able to do it. | A duck can swim. / A pig can't fly.
-g A duck ___ swim. | can | can't, cans | Ducks swim.
-g A pig ___ fly. | can't | can, cans | Pigs do not fly.
-g A horse can ___. | run | fly, swims | Horses run fast.
-g A bird ___ fly. | can | can't, cans | Birds fly.
-g A cow ___ jump very high. | can't | can, cans | Cows do not jump high.
-g A fish can ___. | swim | fly, run | Fish swim.
-g I ___ jump! | can | cans, cant | I can jump.
-T Duck can swim | story
-> Hen can run, but she can't swim.
-> Pig can eat, but he can't fly.
-> Duck can run.
-> Duck can fly.
-> And Duck can swim. Splash!
-q Can Hen swim? | No, she can't. | Yes, she can., She can fly. | Hen can't swim.
-q What can Pig do? | eat | fly, swim | Pig can eat.
-q Can Pig fly? | No, he can't. | Yes, he can., He can swim. | Pig can't fly.
-q Who can swim? | Duck | Hen, Pig | Duck can swim.
-q What sound does the water make? | Splash! | Moo!, Quack! | Splash!
-t Duck can fly. | T | Duck can fly.
-t Hen can swim. | F | She can't swim.
-t Pig can eat. | T | Pig can eat.
-o A duck can swim.
-o A pig can't fly.
-o I can jump.
-s jump | jamp, jumpe
-s swim | swimm, swin
-s sleep | slep, sleap
-s run | runn, ran
+G Can you help me…? / Sorry, I'm busy. | Ask for help: ‘Can you help me, please?’ | Can you help me pick the wheat? Sorry, I'm busy.
+g Can you ___ me, please? | help | helps, helping | Can you help me?
+g Sorry, I'm ___. | busy | bussy, a busy | Sorry, I'm busy.
+g I am ___ bread today. | making | make, makes | I am making…
+g I am picking the wheat ___. | myself | me, my | myself
+g Can we ___ your bread? | eat | eats, eating | Can we eat…?
+g Thank you. You are very ___. | helpful | help, helps | You are very helpful.
+g The hen ___ the bread. | makes | make, making | The hen makes…
+T The Little Red Hen | story
+> Little Red Hen finds some wheat.
+> "Can you help me pick the wheat?" "Sorry, I'm busy," say Duck and Chick.
+> So Little Red Hen picks the wheat herself.
+> She makes bread. It smells good!
+> "Can we eat the bread?" "Yes, but now you can help me wash the dishes!"
+q What does Little Red Hen find? | wheat | an egg, a fish | Little Red Hen finds some wheat.
+q Who says ‘Sorry, I'm busy’? | Duck and Chick | the farmer, the cow | say Duck and Chick.
+q Who picks the wheat? | Little Red Hen | Duck, Chick | picks the wheat herself.
+q What does she make? | bread | cake, soup | She makes bread.
+q What must Duck and Chick do at the end? | wash the dishes | pick wheat, sleep | help me wash the dishes!
+t Duck and Chick help pick the wheat. | F | They say they are busy.
+t Little Red Hen makes bread. | T | She makes bread.
+t The bread smells good. | T | It smells good!
+o Can you help me, please?
+o Sorry, I'm busy.
+o I am making bread.
+s wheat | weat, wheet
+s bread | bred, braed
+s duck | duk, dack
+s chick | chik, chek
+B track65 | A story told in many countries: the little red hen.
+b Listen. Who is making bread? | hen | cow, lion | Yes! The little red hen.
+b Listen again. What does the hen pick? | wheat | apple, flower | Yes! The wheat.
+b Listen again. What do they all eat at the end? | bread | cake, rice | Yes! The bread.
+r wheat | wheat | bread, hen
+r duck | duck | chick, hen
+r I am making bread. | bread | wheat, duck
+k Can you help me, please? | hen
+k Sorry, I'm busy. | duck
+k I am making bread. | bread
 """)),
 
 ("Me and My Senses", "Speaking and reading", "Our body, our five senses and words that tell us what things are like.", parse("""
@@ -951,12 +1576,24 @@ PATTERN = {
     "2.4": [("bread", "I eat bread for breakfast."), ("banana", "I like bananas."), ("egg", "My brother eats eggs.")],
     "2.5": [("hat", "A cat has a hat."), ("map", "The cat has a map."), ("bag", "I have a bag.")],
     "2.6": [("sing", "We like to sing."), ("ball", "We like to play football."), ("milk", "Milk is on the list.")],
-    "3.1": [("ball", "Is it a ball? Yes, it is."), ("car", "Is it a kite? No, it isn't. It's a car."), ("teddy", "Is it a teddy? Yes, it is.")],
-    "3.2": [("in", "The duck is in the box."), ("on", "The duck is on the box."), ("under", "The duck is under the table.")],
-    "4.1": [("red", "It is red."), ("blue", "It is blue."), ("yellow", "It is yellow.")],
-    "4.2": [("hat", "I am wearing a hat."), ("coat", "I am wearing a coat."), ("shoes", "I am wearing shoes.")],
-    "5.1": [("cow", "What is it? It's a cow."), ("pig", "What is it? It's a pig."), ("sheep", "What is it? It's a sheep.")],
-    "5.2": [("swim", "A duck can swim."), ("fly", "A bird can fly."), ("jump", "I can jump!")],
+    "3.1": [("throw", "I can throw the ball."), ("catch", "I can catch the ball."), ("kick", "I can kick the ball.")],
+    "3.2": [("swim", "Can you swim? Yes, I can."), ("jump", "I can jump."), ("fly", "No, I can't fly.")],
+    "3.3": [("paper", "Paper wins!"), ("rock", "Rock wins!"), ("win", "You win! Well played!")],
+    "3.4": [("on", "The duck is on the table."), ("under", "The duck is under the table."), ("nextto", "The duck is next to the table.")],
+    "3.5": [("sun", "The duck runs in the sun."), ("cup", "I drink from a cup."), ("truck", "A big red truck comes.")],
+    "3.6": [("rabbit", "Help! A scary sound!"), ("nut", "A nut fell into the pond."), ("lion", "It's not scary.")],
+    "4.1": [("dress", "She's wearing a red dress."), ("jacket", "He's wearing a blue jacket."), ("glasses", "I'm wearing glasses.")],
+    "4.2": [("puppet", "I'm making a puppet."), ("crown", "I'm making a crown for my puppet."), ("hat", "I'm making a hat.")],
+    "4.3": [("triangle", "I can see 3 triangles."), ("square", "She's cutting red squares."), ("star", "I can see a star.")],
+    "4.4": [("jet", "Liz is painting a jet."), ("bridge", "They are painting a bridge."), ("star", "Tom is cutting stars.")],
+    "4.5": [("hen", "The hen has a pen."), ("tent", "Let's make a tent."), ("bed", "I sleep in my bed.")],
+    "4.6": [("sleep", "The shoemaker is sleeping."), ("elf", "The elves are making shoes."), ("shoes", "Thank you, elves!")],
+    "5.1": [("horse", "This is my horse."), ("tractor", "That's a tractor."), ("hen", "Hello, hens!")],
+    "5.2": [("pick", "Are you picking apples?"), ("farmer", "Yes, I am."), ("feed", "She is feeding the hens.")],
+    "5.3": [("egg", "First, there is an egg."), ("hen", "The chick becomes a hen."), ("plant", "The seed grows into a plant.")],
+    "5.4": [("carrot", "Are the carrots in the ground?"), ("potato", "Yes, they are."), ("duck", "The duck says quack.")],
+    "5.5": [("fish", "This fish can fix things."), ("ship", "He is fixing a big ship."), ("kick", "I can kick the ball.")],
+    "5.6": [("hen", "Can you help me, please?"), ("duck", "Sorry, I'm busy."), ("bread", "I am making bread.")],
     "6.1": [("eyes", "I see with my eyes."), ("ears", "I hear with my ears."), ("nose", "I smell with my nose.")],
     "6.2": [("big", "The elephant is big."), ("small", "The mouse is small."), ("cold", "The ice is cold.")],
 }
@@ -964,4 +1601,4 @@ PATTERN = {
 # words said with no 'a' or 'the' in the video (greetings, plurals, colours, actions, describing words, in/on/under, food you cannot count)
 BARE = {"hello", "goodbye", "blocks", "in", "on", "under", "red", "blue", "yellow", "green", "pink", "orange", "shoes", "socks",
         "run", "jump", "swim", "fly", "eat", "sleep", "eyes", "ears", "hands", "feet", "big", "small", "hot", "cold", "loud", "quiet",
-        "bread", "milk", "rice", "head", "knees", "toes", "shoulders", "black", "white", "read", "write", "sing", "happy", "surprised", "grass", "eat", "dance", "games", "tv", "sleep", "noodles", "soup", "chicken", "music", "carrot"}
+        "bread", "milk", "rice", "head", "knees", "toes", "shoulders", "black", "white", "read", "write", "sing", "happy", "surprised", "grass", "eat", "dance", "games", "tv", "sleep", "noodles", "soup", "chicken", "music", "carrot", "throw", "catch", "roll", "hit", "kick", "bounce", "jump", "run", "swim", "fly", "water", "win", "on", "under", "next to", "paper", "scissors", "feed", "pick", "big", "water"}
