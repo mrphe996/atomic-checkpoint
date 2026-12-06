@@ -9,7 +9,7 @@ import json, os, sys, time
 from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 WEB = os.path.join(ROOT, "web"); OUT = os.path.join(WEB, "library", "kho")
-SCRIPTS = ["art1.js", "art2.js", "art3.js", "library/fam/rig.js", "library/lib.js", "library/scenes/maths-fraction-shape.js", "library/scenes/sci7-rust-nails.js", "library/scenes/esl6-carnivorous-plants.js", "library/scenes/clips.js", "library/kho.js", "library/fam/maths.js", "library/fam/science.js", "library/fam/esl.js", "library/fam/people.js", "library/fam/animals.js", "library/fam/objects.js", "library/fam/places.js", "library/fam/lab.js", "library/fam/diagrams.js"]
+SCRIPTS = ["art1.js", "art2.js", "art3.js", "art-terms1.js", "library/fam/rig.js", "library/lib.js", "library/scenes/maths-fraction-shape.js", "library/scenes/sci7-rust-nails.js", "library/scenes/esl6-carnivorous-plants.js", "library/scenes/clips.js", "library/kho.js", "library/fam/maths.js", "library/fam/science.js", "library/fam/esl.js", "library/fam/people.js", "library/fam/animals.js", "library/fam/objects.js", "library/fam/places.js", "library/fam/lab.js", "library/fam/diagrams.js"]
 JS = r"""async ([id, from, to]) => {
   CamKho.STILL = true; const f = CamKho.FAM[id], out = [], cv = document.createElement('canvas'); cv.width = 160; cv.height = 120; const cx = cv.getContext('2d', { willReadFrequently: true });
   const one = async (i) => { const p = CamKho.at(id, i); let s; try { s = CamKho.svg(id, p, 'teacher'); } catch (e) { return [i, 'ERR ' + e.message]; }

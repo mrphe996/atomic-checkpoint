@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import vm from 'node:vm';
 const W = 'web/library/', read = f => fs.readFileSync(f, 'utf8');
 globalThis.window = globalThis;
-vm.runInThisContext(read(W + 'lib.js')); for (const a of ['art1', 'art2', 'art3']) vm.runInThisContext(read(`web/${a}.js`));
+vm.runInThisContext(read(W + 'lib.js')); for (const a of ['art1', 'art2', 'art3', 'art-terms1']) vm.runInThisContext(read(`web/${a}.js`));
 const SCENES = fs.readdirSync(W + 'scenes').filter(f => f.endsWith('.js')).sort();
 SCENES.forEach(f => vm.runInThisContext(read(W + 'scenes/' + f), { filename: f }));
 
