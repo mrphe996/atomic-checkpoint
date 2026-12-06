@@ -106,6 +106,8 @@ window.KhoUI = (function () {
   function termMatch(t) {
     const w = t.word.toLowerCase().trim(), sing = w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1');
     if (t.art && Art.has(t.art)) return { kind: 'art', name: t.art, how: 'vẽ riêng cho từ này' };
+    if (t.art && t.art.startsWith('fam:')) { const [, id, key] = t.art.split(':'), f = CamKho.FAM[id];   // a picture chosen by hand from a family
+      if (f) { const p = f.dims ? f.at(f.index(Object.fromEntries(f.dims.map((d, k) => [d.k, d.values.find(v => String(v.v) === key.split('.')[k])?.v])))) : CamKho.list(id).find(x => f.key(x) === key); if (p) return { kind: 'fam', id, p, how: 'chọn cho từ này: ' + (f.describe ? f.describe(p) : f.purpose(p)) }; } }
     const at = /^@([a-z0-9]+)$/.exec(t.current); if (at && Art.has(at[1])) return { kind: 'art', name: at[1], how: 'bài đã dùng hình CamDay' };
     for (const n of [w, sing, w.replace(/ /g, '')]) if (Art.has(n)) return { kind: 'art', name: n, how: 'hình vẽ CamDay cùng tên' };
     for (const id of ['r-animal', 'r-object', 'r-person']) { const f = CamKho.FAM[id]; if (!f || !f.match) continue; const p = f.match(w) || f.match(sing); if (p) return { kind: 'fam', id, p, how: 'ghép từ hình rời: ' + f.describe(p) }; }

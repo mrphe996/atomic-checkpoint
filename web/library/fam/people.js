@@ -18,7 +18,7 @@
     const D = k => DIMS.find(d => d.k === k).values.find(x => x.v === p[k])[lang];
     if (lang === 'vi') return `${D('role')}, ${D('hair')}, ${D('hairc')}, ${D('face')}, đang ${D('act')}, ${D('top')}${p.extra !== 'none' ? ', ' + D('extra') : ''}`;
     const first = s => s.split(' ')[0], act = { stand: 'standing', wave: 'waving', point: 'pointing', walk: 'walking', run: 'running', jump: 'jumping', sit: 'sitting', raise: 'raising a hand', clap: 'clapping', read: 'reading a book', write: 'writing', eat: 'eating', drink: 'drinking', tray: 'carrying a tray', phone: 'on the phone' }[p.act];
-    return `A ${first(D('face'))} ${p.role} with ${p.hair === 'ponytail' || p.hair === 'bun' ? `${p.hairc} hair in a ${p.hair}` : `${p.hair} ${p.hairc} hair`}, ${act}, in a ${p.top} top${p.extra === 'glasses' ? ', with glasses' : p.extra === 'hat' ? ', with a hat' : p.extra === 'backpack' ? ', with a backpack' : ''}.`; };
+    return `${/^[aeiou]/.test(first(D("face"))) ? "An" : "A"} ${first(D("face"))} ${p.role} with ${p.hair === 'ponytail' || p.hair === 'bun' ? `${p.hairc} hair in a ${p.hair}` : `${p.hair} ${p.hairc} hair`}, ${act}, in a ${p.top} top${p.extra === 'glasses' ? ', with glasses' : p.extra === 'hat' ? ', with a hat' : p.extra === 'backpack' ? ', with a backpack' : ''}.`; };
   family({ id: 'r-person', kind: 'asset', subject: 'Hình rời', stages: [1, 2, 3, 4, 5, 6, 7, 8, 9], w: 200, h: 240, dims: DIMS,
     title: { en: 'People', vi: 'Người' }, context: { en: 'people in any scene', vi: 'người trong mọi cảnh' }, action: { en: 'describe, find, place in a scene', vi: 'mô tả, tìm, đặt vào cảnh' }, topic: 'people describing appearance feelings actions',
     alt: p => describe(p), purpose: p => describe(p), describe,
