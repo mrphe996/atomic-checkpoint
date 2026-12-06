@@ -44,5 +44,7 @@
  "shout": "fam:r-person:boy.spiky.red.laughing.wave.yellow.none",
  "gasp": "fam:r-person:woman.curly.brown.surprised.stand.orange.none",
  "stretch": "fam:r-person:girl.ponytail.blonde.happy.raise.green.none",
- "cold-blooded": "coldblooded"
+ "cold-blooded": "coldblooded",
+ "hard-working": "hardworking",
+ "multi-word verb": "multiwordverb"
 }
