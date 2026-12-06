@@ -15399,6 +15399,1566 @@
    ],
    "animated": true,
    "use": "Art.svg('pattern', size)"
+  },
+  {
+   "id": "art/detail",
+   "kind": "asset",
+   "set": "art",
+   "name": "detail",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('detail', size)"
+  },
+  {
+   "id": "art/workofart",
+   "kind": "asset",
+   "set": "art",
+   "name": "workofart",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('workofart', size)"
+  },
+  {
+   "id": "art/checkout",
+   "kind": "asset",
+   "set": "art",
+   "name": "checkout",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('checkout', size)"
+  },
+  {
+   "id": "art/trolley",
+   "kind": "asset",
+   "set": "art",
+   "name": "trolley",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('trolley', size)"
+  },
+  {
+   "id": "art/aisle",
+   "kind": "asset",
+   "set": "art",
+   "name": "aisle",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('aisle', size)"
+  },
+  {
+   "id": "art/essentials",
+   "kind": "asset",
+   "set": "art",
+   "name": "essentials",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('essentials', size)"
+  },
+  {
+   "id": "art/tempting",
+   "kind": "asset",
+   "set": "art",
+   "name": "tempting",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tempting', size)"
+  },
+  {
+   "id": "art/resist",
+   "kind": "asset",
+   "set": "art",
+   "name": "resist",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('resist', size)"
+  },
+  {
+   "id": "art/deserve",
+   "kind": "asset",
+   "set": "art",
+   "name": "deserve",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('deserve', size)"
+  },
+  {
+   "id": "art/squashed",
+   "kind": "asset",
+   "set": "art",
+   "name": "squashed",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('squashed', size)"
+  },
+  {
+   "id": "art/gointobusiness",
+   "kind": "asset",
+   "set": "art",
+   "name": "gointobusiness",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('gointobusiness', size)"
+  },
+  {
+   "id": "art/manufacture",
+   "kind": "asset",
+   "set": "art",
+   "name": "manufacture",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('manufacture', size)"
+  },
+  {
+   "id": "art/marketingcampaign",
+   "kind": "asset",
+   "set": "art",
+   "name": "marketingcampaign",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('marketingcampaign', size)"
+  },
+  {
+   "id": "art/globalbrand",
+   "kind": "asset",
+   "set": "art",
+   "name": "globalbrand",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('globalbrand', size)"
+  },
+  {
+   "id": "art/exclusive",
+   "kind": "asset",
+   "set": "art",
+   "name": "exclusive",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('exclusive', size)"
+  },
+  {
+   "id": "art/createasensation",
+   "kind": "asset",
+   "set": "art",
+   "name": "createasensation",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('createasensation', size)"
+  },
+  {
+   "id": "art/forsale",
+   "kind": "asset",
+   "set": "art",
+   "name": "forsale",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('forsale', size)"
+  },
+  {
+   "id": "art/condition",
+   "kind": "asset",
+   "set": "art",
+   "name": "condition",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('condition', size)"
+  },
+  {
+   "id": "art/hardlyused",
+   "kind": "asset",
+   "set": "art",
+   "name": "hardlyused",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hardlyused', size)"
+  },
+  {
+   "id": "art/reasonforsale",
+   "kind": "asset",
+   "set": "art",
+   "name": "reasonforsale",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('reasonforsale', size)"
+  },
+  {
+   "id": "art/inoriginalbox",
+   "kind": "asset",
+   "set": "art",
+   "name": "inoriginalbox",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('inoriginalbox', size)"
+  },
+  {
+   "id": "art/noticeboard",
+   "kind": "asset",
+   "set": "art",
+   "name": "noticeboard",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('noticeboard', size)"
+  },
+  {
+   "id": "art/swap",
+   "kind": "asset",
+   "set": "art",
+   "name": "swap",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('swap', size)"
+  },
+  {
+   "id": "art/exaggerate",
+   "kind": "asset",
+   "set": "art",
+   "name": "exaggerate",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('exaggerate', size)"
+  },
+  {
+   "id": "art/superlative",
+   "kind": "asset",
+   "set": "art",
+   "name": "superlative",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('superlative', size)"
+  },
+  {
+   "id": "art/emotive",
+   "kind": "asset",
+   "set": "art",
+   "name": "emotive",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('emotive', size)"
+  },
+  {
+   "id": "art/awardwinning",
+   "kind": "asset",
+   "set": "art",
+   "name": "awardwinning",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('awardwinning', size)"
+  },
+  {
+   "id": "art/refreshing",
+   "kind": "asset",
+   "set": "art",
+   "name": "refreshing",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('refreshing', size)"
+  },
+  {
+   "id": "art/sour",
+   "kind": "asset",
+   "set": "art",
+   "name": "sour",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sour', size)"
+  },
+  {
+   "id": "art/sign",
+   "kind": "asset",
+   "set": "art",
+   "name": "sign",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sign', size)"
+  },
+  {
+   "id": "art/queue",
+   "kind": "asset",
+   "set": "art",
+   "name": "queue",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('queue', size)"
+  },
+  {
+   "id": "art/grin",
+   "kind": "asset",
+   "set": "art",
+   "name": "grin",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('grin', size)"
+  },
+  {
+   "id": "art/dare",
+   "kind": "asset",
+   "set": "art",
+   "name": "dare",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('dare', size)"
+  },
+  {
+   "id": "art/sellout",
+   "kind": "asset",
+   "set": "art",
+   "name": "sellout",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sellout', size)"
+  },
+  {
+   "id": "art/naturalresources",
+   "kind": "asset",
+   "set": "art",
+   "name": "naturalresources",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('naturalresources', size)"
+  },
+  {
+   "id": "art/renewable",
+   "kind": "asset",
+   "set": "art",
+   "name": "renewable",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('renewable', size)"
+  },
+  {
+   "id": "art/carbonneutral",
+   "kind": "asset",
+   "set": "art",
+   "name": "carbonneutral",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('carbonneutral', size)"
+  },
+  {
+   "id": "art/emissions",
+   "kind": "asset",
+   "set": "art",
+   "name": "emissions",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('emissions', size)"
+  },
+  {
+   "id": "art/ecologist",
+   "kind": "asset",
+   "set": "art",
+   "name": "ecologist",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ecologist', size)"
+  },
+  {
+   "id": "art/biodiversity",
+   "kind": "asset",
+   "set": "art",
+   "name": "biodiversity",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('biodiversity', size)"
+  },
+  {
+   "id": "art/species",
+   "kind": "asset",
+   "set": "art",
+   "name": "species",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('species', size)"
+  },
+  {
+   "id": "art/ecofriendly",
+   "kind": "asset",
+   "set": "art",
+   "name": "ecofriendly",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ecofriendly', size)"
+  },
+  {
+   "id": "art/fossilfuels",
+   "kind": "asset",
+   "set": "art",
+   "name": "fossilfuels",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('fossilfuels', size)"
+  },
+  {
+   "id": "art/windturbine",
+   "kind": "asset",
+   "set": "art",
+   "name": "windturbine",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('windturbine', size)"
+  },
+  {
+   "id": "art/hydroelectric",
+   "kind": "asset",
+   "set": "art",
+   "name": "hydroelectric",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hydroelectric', size)"
+  },
+  {
+   "id": "art/geothermal",
+   "kind": "asset",
+   "set": "art",
+   "name": "geothermal",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('geothermal', size)"
+  },
+  {
+   "id": "art/generate",
+   "kind": "asset",
+   "set": "art",
+   "name": "generate",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('generate', size)"
+  },
+  {
+   "id": "art/phaseout",
+   "kind": "asset",
+   "set": "art",
+   "name": "phaseout",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('phaseout', size)"
+  },
+  {
+   "id": "art/finite",
+   "kind": "asset",
+   "set": "art",
+   "name": "finite",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('finite', size)"
+  },
+  {
+   "id": "art/ecoaware",
+   "kind": "asset",
+   "set": "art",
+   "name": "ecoaware",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ecoaware', size)"
+  },
+  {
+   "id": "art/energyefficient",
+   "kind": "asset",
+   "set": "art",
+   "name": "energyefficient",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('energyefficient', size)"
+  },
+  {
+   "id": "art/solarpowered",
+   "kind": "asset",
+   "set": "art",
+   "name": "solarpowered",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('solarpowered', size)"
+  },
+  {
+   "id": "art/sleepmode",
+   "kind": "asset",
+   "set": "art",
+   "name": "sleepmode",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sleepmode', size)"
+  },
+  {
+   "id": "art/switchoff",
+   "kind": "asset",
+   "set": "art",
+   "name": "switchoff",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('switchoff', size)"
+  },
+  {
+   "id": "art/carbonfootprint",
+   "kind": "asset",
+   "set": "art",
+   "name": "carbonfootprint",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('carbonfootprint', size)"
+  },
+  {
+   "id": "art/freshwater",
+   "kind": "asset",
+   "set": "art",
+   "name": "freshwater",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('freshwater', size)"
+  },
+  {
+   "id": "art/drought",
+   "kind": "asset",
+   "set": "art",
+   "name": "drought",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('drought', size)"
+  },
+  {
+   "id": "art/irrigation",
+   "kind": "asset",
+   "set": "art",
+   "name": "irrigation",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('irrigation', size)"
+  },
+  {
+   "id": "art/rainfall",
+   "kind": "asset",
+   "set": "art",
+   "name": "rainfall",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rainfall', size)"
+  },
+  {
+   "id": "art/well",
+   "kind": "asset",
+   "set": "art",
+   "name": "well",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('well', size)"
+  },
+  {
+   "id": "art/desalinationplant",
+   "kind": "asset",
+   "set": "art",
+   "name": "desalinationplant",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('desalinationplant', size)"
+  },
+  {
+   "id": "art/scarce",
+   "kind": "asset",
+   "set": "art",
+   "name": "scarce",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('scarce', size)"
+  },
+  {
+   "id": "art/photosynthesis",
+   "kind": "asset",
+   "set": "art",
+   "name": "photosynthesis",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('photosynthesis', size)"
+  },
+  {
+   "id": "art/oxygen",
+   "kind": "asset",
+   "set": "art",
+   "name": "oxygen",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('oxygen', size)"
+  },
+  {
+   "id": "art/carbondioxide",
+   "kind": "asset",
+   "set": "art",
+   "name": "carbondioxide",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('carbondioxide', size)"
+  },
+  {
+   "id": "art/glucose",
+   "kind": "asset",
+   "set": "art",
+   "name": "glucose",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('glucose', size)"
+  },
+  {
+   "id": "art/release",
+   "kind": "asset",
+   "set": "art",
+   "name": "release",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('release', size)"
+  },
+  {
+   "id": "art/convert",
+   "kind": "asset",
+   "set": "art",
+   "name": "convert",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('convert', size)"
+  },
+  {
+   "id": "art/dependon",
+   "kind": "asset",
+   "set": "art",
+   "name": "dependon",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('dependon', size)"
+  },
+  {
+   "id": "art/debate",
+   "kind": "asset",
+   "set": "art",
+   "name": "debate",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('debate', size)"
+  },
+  {
+   "id": "art/politician",
+   "kind": "asset",
+   "set": "art",
+   "name": "politician",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('politician', size)"
+  },
+  {
+   "id": "art/deforestation",
+   "kind": "asset",
+   "set": "art",
+   "name": "deforestation",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('deforestation', size)"
+  },
+  {
+   "id": "art/airquality",
+   "kind": "asset",
+   "set": "art",
+   "name": "airquality",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('airquality', size)"
+  },
+  {
+   "id": "art/pedestrianstreet",
+   "kind": "asset",
+   "set": "art",
+   "name": "pedestrianstreet",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pedestrianstreet', size)"
+  },
+  {
+   "id": "art/invest",
+   "kind": "asset",
+   "set": "art",
+   "name": "invest",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('invest', size)"
+  },
+  {
+   "id": "art/inconsistency",
+   "kind": "asset",
+   "set": "art",
+   "name": "inconsistency",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('inconsistency', size)"
+  },
+  {
+   "id": "art/regret",
+   "kind": "asset",
+   "set": "art",
+   "name": "regret",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('regret', size)"
+  },
+  {
+   "id": "art/entirely",
+   "kind": "asset",
+   "set": "art",
+   "name": "entirely",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('entirely', size)"
+  },
+  {
+   "id": "art/curriculum",
+   "kind": "asset",
+   "set": "art",
+   "name": "curriculum",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('curriculum', size)"
+  },
+  {
+   "id": "art/suchas",
+   "kind": "asset",
+   "set": "art",
+   "name": "suchas",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('suchas', size)"
+  },
+  {
+   "id": "art/vary",
+   "kind": "asset",
+   "set": "art",
+   "name": "vary",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('vary', size)"
+  },
+  {
+   "id": "art/campaigner",
+   "kind": "asset",
+   "set": "art",
+   "name": "campaigner",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('campaigner', size)"
+  },
+  {
+   "id": "art/speech",
+   "kind": "asset",
+   "set": "art",
+   "name": "speech",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('speech', size)"
+  },
+  {
+   "id": "art/rhetoricalquestion",
+   "kind": "asset",
+   "set": "art",
+   "name": "rhetoricalquestion",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rhetoricalquestion', size)"
+  },
+  {
+   "id": "art/pledge",
+   "kind": "asset",
+   "set": "art",
+   "name": "pledge",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pledge', size)"
+  },
+  {
+   "id": "art/act",
+   "kind": "asset",
+   "set": "art",
+   "name": "act",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('act', size)"
+  },
+  {
+   "id": "art/futuregenerations",
+   "kind": "asset",
+   "set": "art",
+   "name": "futuregenerations",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('futuregenerations', size)"
+  },
+  {
+   "id": "art/peak",
+   "kind": "asset",
+   "set": "art",
+   "name": "peak",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('peak', size)"
+  },
+  {
+   "id": "art/trench",
+   "kind": "asset",
+   "set": "art",
+   "name": "trench",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('trench', size)"
+  },
+  {
+   "id": "art/narrow",
+   "kind": "asset",
+   "set": "art",
+   "name": "narrow",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('narrow', size)"
+  },
+  {
+   "id": "art/activevolcano",
+   "kind": "asset",
+   "set": "art",
+   "name": "activevolcano",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('activevolcano', size)"
+  },
+  {
+   "id": "art/extensive",
+   "kind": "asset",
+   "set": "art",
+   "name": "extensive",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('extensive', size)"
+  },
+  {
+   "id": "art/range",
+   "kind": "asset",
+   "set": "art",
+   "name": "range",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('range', size)"
+  },
+  {
+   "id": "art/delta",
+   "kind": "asset",
+   "set": "art",
+   "name": "delta",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('delta', size)"
+  },
+  {
+   "id": "art/limestone",
+   "kind": "asset",
+   "set": "art",
+   "name": "limestone",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('limestone', size)"
+  },
+  {
+   "id": "art/bioluminescence",
+   "kind": "asset",
+   "set": "art",
+   "name": "bioluminescence",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bioluminescence', size)"
+  },
+  {
+   "id": "art/glow",
+   "kind": "asset",
+   "set": "art",
+   "name": "glow",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('glow', size)"
+  },
+  {
+   "id": "art/firefly",
+   "kind": "asset",
+   "set": "art",
+   "name": "firefly",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('firefly', size)"
+  },
+  {
+   "id": "art/chemicalreaction",
+   "kind": "asset",
+   "set": "art",
+   "name": "chemicalreaction",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('chemicalreaction', size)"
+  },
+  {
+   "id": "art/emit",
+   "kind": "asset",
+   "set": "art",
+   "name": "emit",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('emit', size)"
+  },
+  {
+   "id": "art/organism",
+   "kind": "asset",
+   "set": "art",
+   "name": "organism",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('organism', size)"
+  },
+  {
+   "id": "art/rockformation",
+   "kind": "asset",
+   "set": "art",
+   "name": "rockformation",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rockformation', size)"
+  },
+  {
+   "id": "art/erode",
+   "kind": "asset",
+   "set": "art",
+   "name": "erode",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('erode', size)"
+  },
+  {
+   "id": "art/eruption",
+   "kind": "asset",
+   "set": "art",
+   "name": "eruption",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('eruption', size)"
+  },
+  {
+   "id": "art/carve",
+   "kind": "asset",
+   "set": "art",
+   "name": "carve",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('carve', size)"
+  },
+  {
+   "id": "art/enemy",
+   "kind": "asset",
+   "set": "art",
+   "name": "enemy",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('enemy', size)"
+  },
+  {
+   "id": "art/column",
+   "kind": "asset",
+   "set": "art",
+   "name": "column",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('column', size)"
+  },
+  {
+   "id": "art/cheetah",
+   "kind": "asset",
+   "set": "art",
+   "name": "cheetah",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cheetah', size)"
+  },
+  {
+   "id": "art/antelope",
+   "kind": "asset",
+   "set": "art",
+   "name": "antelope",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('antelope', size)"
+  },
+  {
+   "id": "art/hummingbird",
+   "kind": "asset",
+   "set": "art",
+   "name": "hummingbird",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hummingbird', size)"
+  },
+  {
+   "id": "art/koala",
+   "kind": "asset",
+   "set": "art",
+   "name": "koala",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('koala', size)"
+  },
+  {
+   "id": "art/recognise",
+   "kind": "asset",
+   "set": "art",
+   "name": "recognise",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('recognise', size)"
+  },
+  {
+   "id": "art/brain",
+   "kind": "asset",
+   "set": "art",
+   "name": "brain",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('brain', size)"
+  },
+  {
+   "id": "art/neuron",
+   "kind": "asset",
+   "set": "art",
+   "name": "neuron",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('neuron', size)"
+  },
+  {
+   "id": "art/organ",
+   "kind": "asset",
+   "set": "art",
+   "name": "organ",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('organ', size)"
+  },
+  {
+   "id": "art/spinalcord",
+   "kind": "asset",
+   "set": "art",
+   "name": "spinalcord",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('spinalcord', size)"
+  },
+  {
+   "id": "art/cell",
+   "kind": "asset",
+   "set": "art",
+   "name": "cell",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cell', size)"
+  },
+  {
+   "id": "art/signal",
+   "kind": "asset",
+   "set": "art",
+   "name": "signal",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('signal', size)"
+  },
+  {
+   "id": "art/phonein",
+   "kind": "asset",
+   "set": "art",
+   "name": "phonein",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('phonein', size)"
+  },
+  {
+   "id": "art/habit",
+   "kind": "asset",
+   "set": "art",
+   "name": "habit",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('habit', size)"
+  },
+  {
+   "id": "art/concentrate",
+   "kind": "asset",
+   "set": "art",
+   "name": "concentrate",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('concentrate', size)"
+  },
+  {
+   "id": "art/knockoneffect",
+   "kind": "asset",
+   "set": "art",
+   "name": "knockoneffect",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('knockoneffect', size)"
+  },
+  {
+   "id": "art/overcome",
+   "kind": "asset",
+   "set": "art",
+   "name": "overcome",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('overcome', size)"
+  },
+  {
+   "id": "art/rational",
+   "kind": "asset",
+   "set": "art",
+   "name": "rational",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rational', size)"
+  },
+  {
+   "id": "art/worldheritagesite",
+   "kind": "asset",
+   "set": "art",
+   "name": "worldheritagesite",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('worldheritagesite', size)"
+  },
+  {
+   "id": "art/unspoilt",
+   "kind": "asset",
+   "set": "art",
+   "name": "unspoilt",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('unspoilt', size)"
+  },
+  {
+   "id": "art/limestonekarst",
+   "kind": "asset",
+   "set": "art",
+   "name": "limestonekarst",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('limestonekarst', size)"
+  },
+  {
+   "id": "art/boattrip",
+   "kind": "asset",
+   "set": "art",
+   "name": "boattrip",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('boattrip', size)"
+  },
+  {
+   "id": "art/dolphin",
+   "kind": "asset",
+   "set": "art",
+   "name": "dolphin",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('dolphin', size)"
+  },
+  {
+   "id": "art/stranded",
+   "kind": "asset",
+   "set": "art",
+   "name": "stranded",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('stranded', size)"
   }
  ]
 }
