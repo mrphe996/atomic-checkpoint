@@ -35,6 +35,19 @@ with sync_playwright() as p:
     ok(pg.query_selector('.tp-room') is None and pg.evaluate('location.hash') == '#u-1', 'S4 The home button leaves the room')
     t = pg.evaluate("""(async()=>{ const c = await fetch('content/stage21-unit01.json').then(r => r.json()); return [c.sections.length, JSON.stringify(c.tests || {}).includes('"ok":true')]; })()""")
     ok(t[0] == 7 and not t[1], f'S5 Unit 1 follows the book (Starter + 1.1–1.6) and the Unit Test answers stay off the page')
+    # Unit Test: the Stage 1 question card (pictures, the guide's voice, one tap, next question by itself)
+    pg.evaluate("location.hash='test'"); pg.wait_for_timeout(1500)
+    for sel in ['#startTest']:
+        b0 = pg.query_selector(sel)
+        if b0: b0.click(); break
+    pg.wait_for_timeout(2000)
+    n = pg.evaluate("Core.C.tests.A.length"); pics = words = 0
+    for k in range(n):
+        pg.wait_for_selector('.tp-test .opt', timeout=8000)
+        if k in (0, 6, 12, 14): pg.screenshot(path=f'/tmp/pp/kt{k}.png', full_page=False)
+        pics += len(pg.query_selector_all('.tp-test .opt svg')) > 0; words += len(pg.query_selector_all('.tp-test .opt.word')) > 0
+        pg.query_selector_all('.tp-test .opt')[0].click(); pg.wait_for_timeout(1300)
+    ok(pics >= 8 and words >= 2, f'S7 Unit Test: picture cards on {pics} questions, word buttons on {words}, every question tap-only')
     ok(not errs, 'S6 No page errors' + (': ' + errs[0] if errs else ''))
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]

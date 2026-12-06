@@ -261,7 +261,18 @@ class EUnit(YUnit):
             for q in words if taps else words[4:]: s.add("p", q)
             self.tpl = [x for x in self.tpl if x[0] != L["id"]]   # the Unit Test keeps to tap-the-picture too
             for t in test: self.ttpl(L["id"], (lambda q: lambda r: dict(q))(tq(t)))
-            self.ttpl(L["id"], tpl_mean(L, o, True, young=True))
+            W = {w[0]: w[2] for w in L["W"]}; say1 = lambda w: f"Find the {w}." if w not in BARE_S1 else w.capitalize() + "."
+            def hear(r):   # Puddle says a word, tap its picture
+                w, *x = r.sample(list(W), 3); q = PIC("Listen and tap.", w, x, pics=W, o=o, skill="Listening")
+                q["tap"] = {"part": "hear", "say": say1(w)}; return q
+            def look(r):   # look at a picture, tap its word (reading)
+                w, *x = r.sample(list(W), 3); q = MC("Look. Tap the word.", w, x, o=o, skill="Reading")
+                q["pic"] = W[w]; q["tap"] = {"part": "look"}; return q
+            def sent(r):   # read a sentence, tap its picture
+                k = r.choice([t for t in taps if t["part"] == "speak"]); x = r.sample([w for w in W if w != k["a"]], 2)
+                q = PIC(f"Read and tap: “{k['show']}”", k["a"], x, pics={**W, k["a"]: "@" + k["a"]}, o=o, skill="Reading")
+                q["tap"] = {"part": "read", "show": k["show"]}; return q
+            self.ttpl(L["id"], hear, look, *([sent] if any(t["part"] == "speak" for t in taps) else []))
             self.lessons.append(L)
             return s
         # test-only items

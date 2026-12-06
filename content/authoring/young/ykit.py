@@ -137,8 +137,13 @@ class YUnit(kit.Unit):
                 t = by_sec[sid][(i // len(secs)) % len(by_sec[sid])]
                 q = t(rng)
                 if q is None or key(q) in banned or q["type"] not in TAP: continue
-                banned.add(key(q)); q = dict(q); q["prompt"] = q["prompt"].replace("* Advanced. ", "")
-                q = finish(q, f"{self.pre}t{P}q{len(items) + 1:02d}"); q["pts"] = 2; items.append(q)
+                banned.add(key(q)); q = dict(q); q["prompt"] = q["prompt"].replace("* Advanced. ", ""); items.append(q)
+            if all(q.get("tap") for q in items):   # ESL Stage 1: the paper in parts, like a young learners' test
+                PART = {"listen": "1 · Listen to the book", "hear": "2 · Listen and tap", "read": "3 · Read and tap", "look": "4 · Look and read"}
+                items.sort(key=lambda q: list(PART).index(q["tap"]["part"]))
+                for q in items: q["sec"] = PART[q["tap"]["part"]]
+            items = [finish(q, f"{self.pre}t{P}q{n + 1:02d}") for n, q in enumerate(items)]
+            for q in items: q["pts"] = 2
             assert len(items) == 15, (self.pre, P, len(items))
             if not any(x["type"] in ("grid", "match") or x.get("fig") or x.get("pic") or any(o.get("e") for o in x.get("options", [])) for x in items):
                 raise AssertionError(f"{self.pre}{P}: no picture question")

@@ -265,8 +265,10 @@
   function stripKeys(q) {
     const s = { id: q.id, type: q.type, prompt: q.prompt, diff: q.diff, obj: q.obj, skill: q.skill };
     if (q.pts != null) s.pts = q.pts; if (q.teacher) s.teacher = true; if (q.fig) s.fig = q.fig; if (q.ctx) s.ctx = q.ctx; if (q.fixed) s.fixed = true; if (q.data) s.data = q.data; if (q.sec) s.sec = q.sec; if (q.listen && q.listen.audio) s.listen = { title: q.listen.title, set: q.listen.set, audio: q.listen.audio, pics: q.listen.pics };   // the recording, never its words
+    if (q.audio) s.audio = q.audio; if (q.pic) s.pic = q.pic;   // a recording or picture to answer from (ESL Stage 1)
+    if (q.tap) s.tap = { part: q.tap.part, say: q.tap.say, show: q.tap.show };   // what the guide says or the child reads; never the answer picture
     switch (q.type) {
-      case 'mcq': case 'multi': s.options = q.options.map(o => ({ t: o.t })); break;
+      case 'mcq': case 'multi': s.options = q.options.map(o => (o.e ? { t: o.t, e: o.e } : { t: o.t })); break;   // a picture card keeps its picture
       case 'num': case 'scale': s.unit = q.unit; s.units = q.units; if (q.bare) s.bare = true; break;
       case 'label': s.anchors = Object.keys(q.spots); s.labels = shuffle(Object.values(q.spots), 'k' + q.id); break;
       case 'order': { let it = shuffle(q.items, 'k' + q.id); if (it.join() === q.items.join()) it = it.slice().reverse(); s.items = it; break; }

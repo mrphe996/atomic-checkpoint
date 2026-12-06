@@ -65,3 +65,12 @@
 .tp-room .tp-again b{font-size:40px;color:#E08A00}
 .tp-room .pp-home-btn{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#fff;border:5px solid #E3D9C6;font-size:38px;color:#222;text-decoration:none}
 
+/* Stage 1 Unit Test question (CamTap.testCard inside the exam room) */
+.kidq .qp{font-size:28px!important;text-align:center}
+.tp-room.tp-test{position:static;inset:auto;z-index:auto;background:transparent;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.tp-room.tp-test .bar{padding-right:0;justify-content:center}
+.tp-room.tp-test .tp-big{align-self:center}
+.tp-room.tp-test .opts{flex:none;min-height:0;height:auto}
+.tp-room.tp-test .opt{aspect-ratio:1;min-height:150px}
+.tp-room.tp-test .opt.sel{border-color:#2EAD6B;box-shadow:0 0 0 6px #2EAD6B55,0 6px 0 #1E7A4A;transform:translateY(-3px)}
+.tp-room.tp-test .opt.word{aspect-ratio:auto;min-height:96px;font-size:clamp(28px,5vw,44px);font-weight:700;color:#222}
