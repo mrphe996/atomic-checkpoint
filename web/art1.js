@@ -141,7 +141,7 @@
       <path ${o} fill="none" d="M70 68q-6 14 4 22t-2 20"/><path fill="#3E7BD6" d="M66 84l8 2-6 4zM70 96l8 2-6 4z"/></g><path ${K('#888', 2)} fill="none" d="M70 68Q40 90 18 112"/><circle ${O} fill="${SKIN[1]}" cx="16" cy="112" r="5"/>`,
     doll: () => `<g ${A('artWobble', 1.8, '50% 100%')}>${person({ h: 80, skin: 0, hair: 2, style: 'bunches', top: '#F49AC1', dress: true, act: 'wave' })}</g>`,
     car: () => `<g ${A('artDrive', 2.4)}><path ${O} fill="#3E7BD6" d="M14 82V66l12-4 12-18h40l14 18 14 4v16z"/><path ${O} fill="#BFE8FF" d="M44 48h14v14H34zM64 48h12l10 14H64z"/>
-      ${[36, 86].map(x => `<g ${A('artSpin', .8, '50% 50%', 0, 'linear')} style><circle ${O} fill="#333" cx="${x}" cy="84" r="11"/><circle fill="#ccc" cx="${x}" cy="84" r="4"/><path ${K('#ccc', 2)} d="M${x} 75v18"/></g>`).join('')}</g>
+      ${[36, 86].map(x => `<g ${A('artSpin', .8, '50% 50%', 0, 'linear')}><circle ${O} fill="#333" cx="${x}" cy="84" r="11"/><circle fill="#ccc" cx="${x}" cy="84" r="4"/><path ${K('#ccc', 2)} d="M${x} 75v18"/></g>`).join('')}</g>
       <path ${o} fill="none" d="M6 98h108"/>`,
     teddy: () => `<circle ${O} fill="#C98B2B" cx="38" cy="26" r="10"/><circle ${O} fill="#C98B2B" cx="82" cy="26" r="10"/><ellipse ${O} fill="#C98B2B" cx="60" cy="86" rx="28" ry="26"/>
       <circle ${O} fill="#C98B2B" cx="60" cy="44" r="24"/><ellipse fill="#F6DFA6" cx="60" cy="52" rx="10" ry="8"/><circle fill="#222" cx="60" cy="48" r="3"/><circle fill="#222" cx="51" cy="40" r="2.5"/><circle fill="#222" cx="69" cy="40" r="2.5"/>

@@ -1,0 +1,587 @@
+{
+ "families": {
+  "m-cylinder": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    4,
+    5,
+    6
+   ],
+   "generated": 525,
+   "rendered": 525,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 525,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-clock": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "generated": 1440,
+   "rendered": 1440,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 1440,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "s-circuit": {
+   "v": 1,
+   "subject": "Science",
+   "stages": [
+    4,
+    6,
+    8
+   ],
+   "generated": 852,
+   "rendered": 852,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 852,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "e-prepositions": {
+   "v": 1,
+   "subject": "ESL",
+   "stages": [
+    1,
+    2,
+    3
+   ],
+   "generated": 400,
+   "rendered": 400,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 400,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-thermometer": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "generated": 364,
+   "rendered": 364,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 364,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-numberline": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "generated": 1428,
+   "rendered": 1428,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 1428,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-fraction": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "generated": 285,
+   "rendered": 285,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 285,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-array": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    2,
+    3,
+    4
+   ],
+   "generated": 936,
+   "rendered": 936,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 936,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-baseten": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    1,
+    2,
+    3
+   ],
+   "generated": 999,
+   "rendered": 999,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 999,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-coord": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "generated": 2517,
+   "rendered": 2517,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 2517,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-protractor": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    5,
+    6,
+    7
+   ],
+   "generated": 358,
+   "rendered": 358,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 358,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-ruler": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "generated": 484,
+   "rendered": 484,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 484,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-scales": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    3,
+    4,
+    5
+   ],
+   "generated": 385,
+   "rendered": 385,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 385,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-barchart": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "generated": 2000,
+   "rendered": 2000,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 2000,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-polyomino": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "generated": 1066,
+   "rendered": 1066,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 1066,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-translate": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    6,
+    7,
+    8
+   ],
+   "generated": 1054,
+   "rendered": 1054,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 1054,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-spinner": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "generated": 418,
+   "rendered": 418,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 418,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-linegraph": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    8,
+    9
+   ],
+   "generated": 81,
+   "rendered": 81,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 81,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "s-wave": {
+   "v": 1,
+   "subject": "Science",
+   "stages": [
+    7,
+    8,
+    9
+   ],
+   "generated": 1111,
+   "rendered": 1111,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 1111,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "s-forcemeter": {
+   "v": 1,
+   "subject": "Science",
+   "stages": [
+    4,
+    5,
+    7
+   ],
+   "generated": 280,
+   "rendered": 280,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 280,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "s-dtgraph": {
+   "v": 1,
+   "subject": "Science",
+   "stages": [
+    7,
+    8,
+    9
+   ],
+   "generated": 2457,
+   "rendered": 2391,
+   "dupes": 66,
+   "failed": 0,
+   "checked": 2391,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "s-foodchain": {
+   "v": 1,
+   "subject": "Science",
+   "stages": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "generated": 432,
+   "rendered": 432,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 432,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "s-heating": {
+   "v": 1,
+   "subject": "Science",
+   "stages": [
+    6,
+    7,
+    8
+   ],
+   "generated": 168,
+   "rendered": 168,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 168,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "s-moon": {
+   "v": 1,
+   "subject": "Science",
+   "stages": [
+    5,
+    6,
+    7
+   ],
+   "generated": 16,
+   "rendered": 16,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 16,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "e-directions": {
+   "v": 1,
+   "subject": "ESL",
+   "stages": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "generated": 50000,
+   "rendered": 50000,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 50000,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "e-calendar": {
+   "v": 1,
+   "subject": "ESL",
+   "stages": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "generated": 2555,
+   "rendered": 2555,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 2555,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "e-prices": {
+   "v": 1,
+   "subject": "ESL",
+   "stages": [
+    2,
+    3,
+    4
+   ],
+   "generated": 2000,
+   "rendered": 2000,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 2000,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "e-describe": {
+   "v": 1,
+   "subject": "ESL",
+   "stages": [
+    2,
+    3,
+    4
+   ],
+   "generated": 2360,
+   "rendered": 2359,
+   "dupes": 1,
+   "failed": 0,
+   "checked": 2359,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "e-howmany": {
+   "v": 1,
+   "subject": "ESL",
+   "stages": [
+    1,
+    2
+   ],
+   "generated": 200,
+   "rendered": 200,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 200,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-twopoints": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    8,
+    9
+   ],
+   "generated": 12168,
+   "rendered": 12168,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 12168,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-clock24": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    3,
+    4,
+    5
+   ],
+   "generated": 288,
+   "rendered": 288,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 288,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-estimate": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "generated": 860,
+   "rendered": 860,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 860,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-triangle": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    6,
+    7,
+    8
+   ],
+   "generated": 325,
+   "rendered": 325,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 325,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-area": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    5,
+    6,
+    7
+   ],
+   "generated": 1144,
+   "rendered": 1144,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 1144,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-pictogram": {
+   "v": 1,
+   "subject": "Maths",
+   "stages": [
+    2,
+    3,
+    4
+   ],
+   "generated": 1200,
+   "rendered": 1184,
+   "dupes": 16,
+   "failed": 0,
+   "checked": 1184,
+   "approved": 0,
+   "date": "2026-12-06"
+  }
+ },
+ "base": 117,
+ "base_parts": 24,
+ "base_drawings": 93,
+ "scenes": 4,
+ "variants": 93073,
+ "dupes": 83,
+ "failed": 0,
+ "checked": 93073,
+ "approved": 0,
+ "goal": 200000
+}

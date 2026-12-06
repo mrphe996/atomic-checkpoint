@@ -151,6 +151,11 @@
       h('li', {}, 'Ghi chỗ dùng trong tools/build-library.mjs rồi chạy ', h('code', {}, 'node tools/build-library.mjs'), ' – nó viết usage.js và catalog.json và tự kiểm tra.'),
       h('li', {}, 'Mở trang cảnh, xem cả hai chế độ, xem trên khung điện thoại, rồi để người duyệt bấm Duyệt / Yêu cầu sửa.'),
       h('li', {}, 'Sửa cảnh đã duyệt: thêm phiên bản mới vào ', h('code', {}, 'versions'), ' (v2), không sửa v1; bài học đang dùng v1 vẫn chạy y nguyên cho đến khi chuyển sang v2.')),
+      h('h2', {}, 'Thêm một nhóm biến thể vào kho'), h('ol', {},
+        h('li', {}, 'Viết CamKho.family({...}) trong library/fam/<môn>.js: space() liệt kê mọi bộ tham số có ý nghĩa (mỗi tham số phải đổi điều học sinh nhìn, tính hoặc làm), key(), draw(), purpose(), và interact (thao tác được phép + dữ liệu chấm).'),
+        h('li', {}, 'Đáp án vẽ trong CamKho.ANS(...) để chế độ học sinh bỏ hẳn lớp này. Vật chạm được gắn data-tap.'),
+        h('li', {}, 'Chạy python3 tools/library_render.py <id>: render từng biến thể, băm điểm ảnh, loại bản trùng, kiểm tra lớp đáp án; chỉ bản đạt mới được tính.'),
+        h('li', {}, 'Không tính: bản trùng điểm ảnh, đổi kích thước, đổi màu trang trí, từng khung của một chuyển động, tổ hợp chưa render.')),
       h('h2', {}, 'Dùng trong app'), h('pre', {}, `// câu hỏi có trong usage.js tự có hình (qengine.js):\nconst u = CamLib.forQuestion(q.id);\nCamLib.mount(box, u.scene, u.v, { params: u.params, strip: true, autoplay: true });`));
   }
 
@@ -161,7 +166,7 @@
   const ST_VI = { open: ['Chưa xử lý', 'st-fix'], replaced: ['Đã thay, chờ xuất', 'st-new'], verified: ['Đã kiểm tra trong bản xuất', 'st-ok'] };
   const covState = { area: '', q: '', glyph: '', status: '', page: 0 };
   async function coverage() {
-    M.innerHTML = ''; const S = await (await fetch('inv/summary.json', { cache: 'no-store' })).json();
+    M.innerHTML = ''; const S = await (await fetch('inv/summary.json', { cache: 'no-store' })).json(), KS = await (await fetch('kho/summary.json', { cache: 'no-store' })).json(), go = st => () => { location.hash = '#/kho'; };
     const keys = Object.keys(S.areas), vid = keys.filter(k => k.startsWith('videos-')), sum = (ks, f) => ks.reduce((n, k) => n + f(S.areas[k]), 0);
     const st = (ks, s) => sum(ks, a => (a.status || {})[s] || 0);
     const card = (label, n, sub, area) => h('button', { class: 'stat', onclick: () => { covState.area = area || ''; covState.page = 0; table(); } }, h('b', {}, n.toLocaleString('vi-VN')), h('span', {}, label), sub ? h('small', {}, sub) : '');
@@ -173,7 +178,7 @@
         card('chưa xử lý (video)', st(vid, 'open'), '', vid[0]), card('đã thay, chờ xuất lại', st(vid, 'replaced'), '', vid[0]), card('đã kiểm tra trong video xuất', st(vid, 'verified'), `${S.videos.verified || 0} / ${S.videos.total} video đã kiểm tra`, vid[0]),
         card('lượt trong nội dung bài', S.areas.content.uses, '', 'content'), card('lượt trong giao diện', S.areas.ui.uses, '', 'ui'), card('lượt trong template video', S.areas.template.uses, 'sinh icon cho mọi video', 'template'), card('tệp ảnh cần phân loại', S.areas.files.uses, '', 'files')),
       h('h2', {}, 'Tiêu chí 2 – kho hình CamDay'),
-      h('div', { class: 'stats' }, card('hình gốc', S.library ? S.library.base : Art.names().length), card('cảnh hoàn chỉnh', S.library ? S.library.scenes : Object.keys(CamLib.REG).length), card('biến thể đã render', S.library ? S.library.variants : 0), card('trùng bị loại', S.library ? S.library.dupes : 0), card('đã duyệt học thuật', S.library ? S.library.approved : 0), h('div', { class: 'stat goal' }, h('b', {}, '200.000'), h('span', {}, 'mốc nghiệm thu'))),
+      h('div', { class: 'stats' }, ...[['hình gốc', KS.base], ['cảnh hoàn chỉnh', KS.scenes], ['biến thể đã render', KS.variants], ['trùng bị loại', KS.dupes], ['đã kiểm tra (máy)', KS.checked], ['đã duyệt học thuật', KS.approved]].map(([l, n]) => h('a', { class: 'stat', href: '#/kho' }, h('b', {}, (n || 0).toLocaleString('vi-VN')), h('span', {}, l))), h('div', { class: 'stat goal' }, h('b', {}, `${Math.round(100 * KS.variants / KS.goal)}%`), h('span', {}, 'của mốc 200.000'))),
       h('h2', {}, 'Danh sách theo khu vực'), h('div', { class: 'filters', id: 'covf' }), h('div', { id: 'covt' }));
     const f = $('#covf');
     f.append(h('label', {}, 'Khu vực', h('select', { onchange: e => { covState.area = e.target.value; covState.page = 0; table(); } }, ...keys.map(k => h('option', { value: k, selected: k === covState.area }, `${areaName(k)} (${S.areas[k].uses})`)))),
@@ -235,7 +240,8 @@
 
   function route() {
     const r = location.hash.replace(/^#\/?/, ''), m = /^scene\/([a-z0-9-]+)(?:@(\d+))?/.exec(r), cm = /^compare(?:\/([a-z0-9]+\/[0-9-]+)(?:@([\d.]+))?)?/.exec(r);
-    if (cm) compare(cm[1], cm[2] != null ? +cm[2] : null); else if (m) scenePage(m[1], m[2] ? +m[2] : latest(CamLib.get(m[1]) || { versions: [{ v: 1 }] }).v); else if (r === 'assets') assets(); else if (r === 'style') style(); else if (r === 'guide') guide(); else if (r === 'coverage') coverage(); else catalogue();
+    const kv = /^v\/(.+)$/.exec(r), kt = /^try(?:\/(.+))?$/.exec(r), H = { h, fold, M };
+    if (r === 'kho') KhoUI.store(H); else if (kv) KhoUI.variant(H, decodeURIComponent(kv[1])); else if (kt) KhoUI.tryIt(H, kt[1] && decodeURIComponent(kt[1])); else if (cm) compare(cm[1], cm[2] != null ? +cm[2] : null); else if (m) scenePage(m[1], m[2] ? +m[2] : latest(CamLib.get(m[1]) || { versions: [{ v: 1 }] }).v); else if (r === 'assets') assets(); else if (r === 'style') style(); else if (r === 'guide') guide(); else if (r === 'coverage') coverage(); else catalogue();
     document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + r)); M.focus({ preventScroll: true }); scrollTo(0, 0);
   }
   addEventListener('hashchange', route); route();
