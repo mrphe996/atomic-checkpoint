@@ -11,6 +11,8 @@ with sync_playwright() as p:
     pg.evaluate("""(async()=>{ await Backend.signUp({email:'s1@example.com',password:'password123',name:'Kit Kid',birthYear:2020,grade:'Year 1',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.switchStage(21); })()""")
     pg.wait_for_timeout(3000)
     pg.evaluate("location.hash='profile'"); pg.wait_for_timeout(1200); pg.click('#simAll'); pg.wait_for_timeout(800)
+    pg.evaluate("location.hash='v-1-1'"); pg.wait_for_timeout(1500)
+    ok(pg.query_selector('#wordPractice') is None, 'S0 The Watch page has no write-the-word practice (Stage 1 practises by tapping)')
     pg.evaluate("(async()=>{ if (Core.STAGE !== 21) await Core.switchStage(21); Core.sec('1.0').req.forEach(q => delete Core.cur().items[q.id]); location.hash='ex-1-0'; })()"); pg.wait_for_timeout(2500)
     ok(pg.query_selector('.tp-room .tp-play') is not None and pg.query_selector('.froom') is None, 'S1 Practise opens the listen-and-tap room')
     req = pg.evaluate("Core.sec('1.0').req.map(q => ({part: q.tap.part, ok: (q.options||[]).findIndex(o => o.ok), audio: q.audio || ''}))")

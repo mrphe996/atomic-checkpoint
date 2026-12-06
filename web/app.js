@@ -639,7 +639,7 @@
       el('div', { class: 'btnrow' }, el('a', { class: 'btn small', href: '#map' }, '🧠 Mind map'), el('a', { class: 'btn small', href: '#ws-' + R(sid) }, '📄 Worksheet'), s.read && hasNotes() && !Core.sec(sid).read ? el('button', { class: 'btn small', type: 'button', id: 'readNotes', onclick: () => openReader(sid) }, '📖 Unit notes') : null),
       el('div', { class: 'goal' }, el('span', { class: 'gi' }, svgI(I.bulb, 16, '#1C2A3A', 2)), el('span', {}, el('b', {}, 'Daily goal: '), `this video lasts ${fmt(s.video.dur)} with ${s.stops.length} pause questions – finish it to keep your streak going.`)));
     m.append(bar(`Unit ${Core.UNO} › ${s.id} › Video`), tocBtn(), el('div', { class: 'lesson' }, lessonMain, side));
-    if (Core.IS_ESL && (s.vocab || []).length) m.append(wordPractice(s, st));   // English: write, use and ask with the lesson's new words
+    if (Core.IS_ESL && Core.STAGE !== 21 && (s.vocab || []).length) m.append(wordPractice(s, st));   // English (not Stage 1, which practises in the tap room): write, use and ask with the lesson's new words
     if (s.read) m.append(sciRead(s, vs)); else if (s.pdf && s.pdf.length && s.pdf[0].kind === 'revision') m.append(docPanel(s));   // ESL 7–9: the Revision Note under the video   // under the video and its chapters, transcript, words and notes
     const drawSide = () => {
       tabsBox.innerHTML = ''; [['chapters', 'Chapters'], ['transcript', 'Transcript'], ['words', '⭐ Words'], ['notes', 'My notes']].forEach(([k, t]) => tabsBox.append(el('button', { type: 'button', role: 'tab', 'aria-selected': String(UI.side === k), class: UI.side === k ? 'on' : '', onclick: () => { UI.side = k; drawSide(); } }, t)));
