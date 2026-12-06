@@ -79,8 +79,10 @@ export function validate(c) {
     const n = s.req.length + s.prac.length + s.adv.length + (s.more || []).length;
     // sections with a More practice pool keep ONE question of each kind in Practice (no copy-the-steps repeats), so 27 is enough
     const minQ = (s.more || []).length ? 27 : 30;
-    if (n < minQ) errs.push(`section ${s.id}: ${n} questions (minimum ${minQ})`);
-    if (s.req.length !== 8) errs.push(`section ${s.id}: needs 8 Core questions (has ${s.req.length})`);
+    const s1 = c.unit && c.unit.esl && c.unit.tiny;   // ESL Stage 1: one short listen-and-tap round per lesson (book audio, read, say)
+    if (s1) { if (s.req.length < 4) errs.push(`section ${s.id}: needs 4+ Core questions`); }
+    else if (n < minQ) errs.push(`section ${s.id}: ${n} questions (minimum ${minQ})`);
+    if (!s1 && s.req.length !== 8) errs.push(`section ${s.id}: needs 8 Core questions (has ${s.req.length})`);
     const fig = s.req.filter(q => ['label', 'scale', 'grid', 'table', 'graph', 'sim'].includes(q.type) || q.skill === 'Data' || q.skill === 'Figure').length;
     if (c.unit && c.unit.primary) {
       // Primary: Core is the word check that unlocks the next lesson – listening and saying the key words
@@ -113,7 +115,7 @@ export function validate(c) {
       if (!s.vocab || s.vocab.length < 6) errs.push(`section ${s.id}: ESL lesson needs a word bank (6+ words)`);
       if (![2, 7].includes((s.stops || []).length)) errs.push(`section ${s.id}: ESL lesson video needs 2 pause questions (7 in rebuilt Stage 7–9 units)`);
       if (!s.video || !s.video.src) warn.push(`section ${s.id}: no lesson video yet`);
-      if (![...s.req, ...s.prac].some(q => q.ctx)) errs.push(`section ${s.id}: ESL needs reading questions on the lesson text`);
+      if (!(c.unit.tiny) && ![...s.req, ...s.prac].some(q => q.ctx)) errs.push(`section ${s.id}: ESL needs reading questions on the lesson text`);
       if ((c.unit.stage - 20) <= 3) [...s.req, ...s.prac, ...s.adv, ...(s.more || [])].filter(q => !['mcq', 'multi', 'grid', 'match', 'order'].includes(q.type)).forEach(q => errs.push(`section ${s.id} ${q.id}: ESL Stages 2–3 are tap-only`));
     } else if (c.unit && c.unit.tiny) {
       // Stages 1–2 (ages 5–7): picture lessons; every answer is tapped and most answers are pictures

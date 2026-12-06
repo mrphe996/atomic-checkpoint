@@ -186,7 +186,7 @@
       const link = (r, label, ok) => el('a', { href: '#' + r, class: route === r ? 'on' : '' }, el('span', { class: 'st' + (ok ? ' ok' : '') }, ok ? '✓' : ''), label);
       if (lock && lock.paywall) sn.append(el('div', { class: 'why' }, lock.reason));
       else if (lock) sn.append(el('div', { class: 'why' }, lock.reason), link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id)));
-      else sn.append(...[link('v-' + R(s.id), Core.isRead(s) ? 'Read' : 'Watch', vd), link('ex-' + R(s.id), `Practise · ${s.req.length - rl}/${s.req.length} Core`, rl === 0), Core.STAGE === 21 ? el('a', { href: 'practice/#' + s.id + '/practice' }, el('span', { class: 'st' }, ''), 'Listen and tap') : null, s.lab ? link('lab-' + R(s.id), '🧪 Experiment', !!((ss.labs || {})[s.id] || {}).v && !!(((ss.labs || {})[s.id] || {}).v || {}).done) : null, secGameWords(s).length ? link('gm-' + R(s.id), '🎮 Word games', !!((ss.games || {})[s.id])) : null, link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id))].filter(Boolean));
+      else sn.append(...[link('v-' + R(s.id), Core.isRead(s) ? 'Read' : 'Watch', vd), link('ex-' + R(s.id), `Practise · ${s.req.length - rl}/${s.req.length} Core`, rl === 0), s.lab ? link('lab-' + R(s.id), '🧪 Experiment', !!((ss.labs || {})[s.id] || {}).v && !!(((ss.labs || {})[s.id] || {}).v || {}).done) : null, secGameWords(s).length ? link('gm-' + R(s.id), '🎮 Word games', !!((ss.games || {})[s.id])) : null, link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id))].filter(Boolean));
     });
     const passed = !!(st.results || {})[Core.unitId(n)];
     sn.append(el('a', { href: here ? '#test' : '#u-' + n, class: route === 'test' && here ? 'on' : '', onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('test')); } }, el('span', { class: 'st' + (passed ? ' ok' : '') }, passed ? '✓' : '★'), `Unit Test ${n} · 45 min`));
@@ -1201,7 +1201,19 @@
     F.body.append(el('section', { class: 'card fdone' }, el('div', { class: 'fbig', 'aria-hidden': 'true' }, '🎉'), el('h2', {}, title), el('p', {}, text),
       el('div', { class: 'fchoices' }, ...btns.map(b => el('button', { type: 'button', class: 'btn big ' + (b.cls || ''), id: b.id || null, onclick: b.on }, b.t)))));
   }
+  function viewTapRoom(s) {
+    const route = 'ex-' + R(s.id), left = () => Core.reqLeft(st, s).length;
+    const items = left() ? s.req : s.prac.length ? s.prac : s.req;   // Core first; once it is done, the lesson's word pictures
+    st.last = { route }; Core.persist(); focusOn(route, left, 'practice');
+    const inner = el('div', { class: 'tp-in' }), x = el('button', { type: 'button', class: 'tp-x', 'aria-label': 'Back to the lesson' });
+    x.innerHTML = '<svg viewBox="0 0 48 48" width="34" height="34"><path d="M8 24 24 9l16 15M13 20v19h22V20" stroke="#222" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+    $main().append(el('div', { class: 'tp-room', role: 'dialog', 'aria-modal': 'true', 'aria-label': `${s.id} ${s.title}` }, x, inner));
+    let T = null; const leave = () => { T.stop(); focusOff(); go('u-' + Core.UNO); };   // answers are saved as they are given
+    x.onclick = leave; addEventListener('hashchange', () => T.stop(), { once: true });
+    T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), save: () => Core.persist(), back: leave });
+  }
   function viewFocusPractice(s) {
+    if (Core.STAGE === 21 && window.CamTap) return viewTapRoom(s);   // ESL Stage 1: one listen-and-tap room (book audio, read, say)
     // full-screen practice room: choose Easy (Core), Medium (Practice) or Hard (Challenge) and any question, like a worksheet task.
     // The room closes only when the Core questions are done (then "Exit task" opens).
     const route = 'ex-' + R(s.id); UI.fl = UI.fl || {}; const key = `${Core.STAGE}:${Core.UNO}:${route}`;

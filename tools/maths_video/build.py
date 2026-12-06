@@ -12,8 +12,8 @@ import fcntl, importlib, json, os, re, subprocess, sys, wave
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 WEB = os.path.join(ROOT, "web")
 sys.path.insert(0, os.path.join(ROOT, "content", "authoring"))
-RATE, FPS, GAP, PAUSE_GAP = 24000, 25, 0.55, 1.4
-FIGS = ["figures.js", "figures2.js", "figures3.js", "figures4.js", "figures5.js", "figures6.js", "art1.js", "art2.js", "art3.js", "art-terms1.js", "art-s1.js"]
+RATE, FPS, GAP, PAUSE_GAP = 24000, int(os.environ.get("VID_FPS", 25)), 0.55, 1.4   # VID_FPS=15 for Stage 1: its drawings move in every frame, so fewer frames = a faster render
+FIGS = ["figures.js", "figures2.js", "figures3.js", "figures4.js", "figures5.js", "figures6.js", "art1.js", "art2.js", "art3.js", "art-terms1.js", "art-s1.js", "art-kho1.js", "art-s1b.js"]
 
 
 ESL = lambda stage: stage > 200   # English (ESL) stage N is passed as 200 + N (scripts e{N}_uNN.py, content stage2N, videos media/mv/e{N})
@@ -95,8 +95,8 @@ def goal_say(g):
 def paragraphs(stage, unit, sec):
     scenes, s = lesson(stage, unit, sec)
     if LV(stage) <= 6:   # primary: every video opens with the same praise line, spoken by the stage's guide
-        intro = f"You are a shining star! I'm {(EGUIDE if ESL(stage) else SGUIDE if SCI(stage) else GUIDE)[LV(stage)]}. Stage {LV(stage)} {SUBJ(stage)}. Lesson {sec}: {s['title'].replace('×', ' times')}{'' if s['title'][-1] in '?!.' else '.'}"
-        outro = f"Well done, shining star! Now practise lesson {sec} on Camday."
+        intro = f"You are a shining star! I'm {(EGUIDE if ESL(stage) else SGUIDE if SCI(stage) else GUIDE)[LV(stage)]}. Stage {LV(stage)} {SUBJ(stage)}. {"Starter" if sec.endswith(".0") else "Lesson " + sec}: {s['title'].replace('×', ' times')}{'' if s['title'][-1] in '?!.' else '.'}"
+        outro = f"Well done, shining star! Now practise {"the Starter" if sec.endswith(".0") else "lesson " + sec} on Camday."
     else:
         intro = f"Welcome to Camday. Stage {LV(stage)} {SUBJ(stage)}. Lesson {sec}: {s['title']}{'' if s['title'][-1] in '?!.' else '.'}"
         g = goal(stage, unit, sec)

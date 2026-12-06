@@ -22527,6 +22527,378 @@
    ],
    "animated": true,
    "use": "Art.svg('toyduck', size)"
+  },
+  {
+   "id": "art/dog",
+   "kind": "asset",
+   "set": "art",
+   "name": "dog",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('dog', size)"
+  },
+  {
+   "id": "art/fish",
+   "kind": "asset",
+   "set": "art",
+   "name": "fish",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('fish', size)"
+  },
+  {
+   "id": "art/bird",
+   "kind": "asset",
+   "set": "art",
+   "name": "bird",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bird', size)"
+  },
+  {
+   "id": "art/flower",
+   "kind": "asset",
+   "set": "art",
+   "name": "flower",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('flower', size)"
+  },
+  {
+   "id": "art/bicycle",
+   "kind": "asset",
+   "set": "art",
+   "name": "bicycle",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bicycle', size)"
+  },
+  {
+   "id": "art/walk",
+   "kind": "asset",
+   "set": "art",
+   "name": "walk",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('walk', size)"
+  },
+  {
+   "id": "art/cat",
+   "kind": "asset",
+   "set": "art",
+   "name": "cat",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cat', size)"
+  },
+  {
+   "id": "art/cake",
+   "kind": "asset",
+   "set": "art",
+   "name": "cake",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cake', size)"
+  },
+  {
+   "id": "art/head",
+   "kind": "asset",
+   "set": "art",
+   "name": "head",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('head', size)"
+  },
+  {
+   "id": "art/shoulders",
+   "kind": "asset",
+   "set": "art",
+   "name": "shoulders",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('shoulders', size)"
+  },
+  {
+   "id": "art/knees",
+   "kind": "asset",
+   "set": "art",
+   "name": "knees",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('knees', size)"
+  },
+  {
+   "id": "art/toes",
+   "kind": "asset",
+   "set": "art",
+   "name": "toes",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('toes', size)"
+  },
+  {
+   "id": "art/black",
+   "kind": "asset",
+   "set": "art",
+   "name": "black",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('black', size)"
+  },
+  {
+   "id": "art/white",
+   "kind": "asset",
+   "set": "art",
+   "name": "white",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('white', size)"
+  },
+  {
+   "id": "art/purple",
+   "kind": "asset",
+   "set": "art",
+   "name": "purple",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('purple', size)"
+  },
+  {
+   "id": "art/brown",
+   "kind": "asset",
+   "set": "art",
+   "name": "brown",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('brown', size)"
+  },
+  {
+   "id": "art/computer",
+   "kind": "asset",
+   "set": "art",
+   "name": "computer",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('computer', size)"
+  },
+  {
+   "id": "art/whiteboard",
+   "kind": "asset",
+   "set": "art",
+   "name": "whiteboard",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('whiteboard', size)"
+  },
+  {
+   "id": "art/clock",
+   "kind": "asset",
+   "set": "art",
+   "name": "clock",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('clock', size)"
+  },
+  {
+   "id": "art/sing",
+   "kind": "asset",
+   "set": "art",
+   "name": "sing",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sing', size)"
+  },
+  {
+   "id": "art/maths",
+   "kind": "asset",
+   "set": "art",
+   "name": "maths",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('maths', size)"
+  },
+  {
+   "id": "art/bus",
+   "kind": "asset",
+   "set": "art",
+   "name": "bus",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bus', size)"
+  },
+  {
+   "id": "art/boat",
+   "kind": "asset",
+   "set": "art",
+   "name": "boat",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('boat', size)"
+  },
+  {
+   "id": "art/tree",
+   "kind": "asset",
+   "set": "art",
+   "name": "tree",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tree', size)"
+  },
+  {
+   "id": "art/grass",
+   "kind": "asset",
+   "set": "art",
+   "name": "grass",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('grass', size)"
+  },
+  {
+   "id": "art/leaf",
+   "kind": "asset",
+   "set": "art",
+   "name": "leaf",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('leaf', size)"
+  },
+  {
+   "id": "art/lizard",
+   "kind": "asset",
+   "set": "art",
+   "name": "lizard",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('lizard', size)"
+  },
+  {
+   "id": "art/sky",
+   "kind": "asset",
+   "set": "art",
+   "name": "sky",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sky', size)"
+  },
+  {
+   "id": "art/happy",
+   "kind": "asset",
+   "set": "art",
+   "name": "happy",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('happy', size)"
+  },
+  {
+   "id": "art/surprised",
+   "kind": "asset",
+   "set": "art",
+   "name": "surprised",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('surprised', size)"
+  },
+  {
+   "id": "art/curious",
+   "kind": "asset",
+   "set": "art",
+   "name": "curious",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('curious', size)"
   }
  ]
 }

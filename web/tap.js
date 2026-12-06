@@ -1,0 +1,110 @@
+/* CamDay ESL Stage 1 practice room: listen, read and say, every answer one tap. Used by the app's Practise for Stage 1 (course 21).
+   q.tap = {part: listen|read|speak, say, show, yes, pic}; listen items play the book recording (q.audio, cup:...) through Primary.play.
+   Prompts are spoken in the Stage 1 guide voice (recorded clips in media/practice/s21/, one per line); pictures are Art ids only. */
+(function () {
+  const CLIPS = 'media/practice/s21/';
+  const slug = t => t.toLowerCase().replace(/[‘’“”]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+  let now = null;
+  const hush = () => { if (now) { now.pause(); now.onended = null; now = null; } if (window.Primary) Primary.stop(); };
+  const say = t => new Promise(res => {
+    hush(); let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    const a = now = new Audio(CLIPS + slug(t) + '.mp3'); a.onended = a.onerror = fin; a.addEventListener('pause', fin);
+    setTimeout(fin, 3000 + t.length * 200);   // a clip that never loads must not stall the turn
+    a.play().catch(fin);
+  });
+  const pic = (e, size = 150) => Art.svg(String(e || '').replace(/^@/, ''), size);
+  const I = {   // drawn buttons (no emoji, no text symbols)
+    spk: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M8 18h8l11-9v30l-11-9H8z" fill="#fff"/><path d="M32 16q6 8 0 16M37 11q11 13 0 26" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+    book: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M17 34V12l20-5v22" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><ellipse cx="12" cy="34" rx="6" ry="5" fill="#fff"/><ellipse cx="32" cy="29" rx="6" ry="5" fill="#fff"/></svg>',
+    mic: '<svg viewBox="0 0 48 48" width="56" height="56"><rect x="17" y="6" width="14" height="24" rx="7" fill="#fff"/><path d="M11 23q0 12 13 12t13-12M24 35v7M17 42h14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+    ear: '<svg viewBox="0 0 48 48" width="56" height="56"><path d="M8 18h8l11-9v30l-11-9H8z" fill="#fff"/><path d="M33 18q4 6 0 12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+    home: '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M8 24 24 9l16 15M13 20v19h22V20" stroke="#222" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+    again: '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M37 24a13 13 0 1 1-4-9.4M34 6v9h-9" stroke="#E08A00" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    star: '<svg viewBox="0 0 48 48" width="64" height="64"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z" fill="#FFC83D" stroke="#C79400" stroke-width="2"/></svg>',
+  };
+  const btn = (cls, label, svg) => `<button class="${cls}" type="button" aria-label="${label}">${svg}</button>`;
+
+  // host: element to fill; items: the lesson's questions; o: {rec(q), save(), back()}
+  function run(host, items, o) {
+    let qi = 0, tries = 0, hinted = false, busy = false, turn = 0, hand = null, list = items.map((_, i) => i), firstRound = true;
+    const H = s => { hush(); dropHand(); host.innerHTML = s; };
+    const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.' };
+    const Q = () => items[list[qi]];
+    const dots = () => list.map((n, i) => `<i class="dot${i < qi ? ' done' : i === qi ? ' on' : ''}"></i>`).join('');
+    H(`<div class="tp-start">${btn('tp-play', 'Start', '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>')}</div>`);
+    host.querySelector('.tp-play').onclick = () => show(true);
+
+    function show(first) {
+      const q = Q(), t = q.tap || {}; tries = 0; hinted = false; busy = false;
+      const top = `<div class="bar"><div class="dots">${dots()}</div>${btn('spk', 'Listen again', I.spk)}${q.audio ? btn('spk bk', 'Play the recording', I.book) : ''}</div>`;
+      if (t.part === 'speak') {
+        H(`<div class="tp-q speak">${top}<div class="tp-say"><div class="tp-big">${pic(t.pic, 220)}</div><p class="tp-words">${t.show}</p>
+          <div class="tp-acts">${btn('tp-mic', 'Say it', I.mic)}${btn('tp-me', 'Hear me', I.ear)}${btn('tp-star', 'I said it', I.star)}</div></div></div>`);
+        host.querySelector('.tp-mic').onclick = record; host.querySelector('.tp-me').onclick = () => mine && (hush(), (now = new Audio(mine)).play());
+        host.querySelector('.tp-star').onclick = () => right(host.querySelector('.tp-star'));
+        host.querySelector('.tp-me').hidden = true; host.querySelector('.tp-star').hidden = !!navigator.mediaDevices;   // no microphone: say it, then tap the star
+      } else {
+        const opts = q.options.map((x, i) => `<button class="opt" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`).join('');
+        H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words">${t.show}</p>` : ''}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
+        host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
+      }
+      host.querySelector('.spk').onclick = () => { if (!busy) prompt(); };
+      const bk = host.querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };
+      mine = null; prompt(first);
+    }
+    let mine = null, recr = null;
+    async function prompt(first) {
+      const my = ++turn, q = Q(), t = q.tap || {};
+      if (first || qi === 0 || (items[list[qi - 1]].tap || {}).part !== t.part) { await say(intro[t.part] || intro.listen); if (my !== turn) return; }
+      if (t.part === 'read') return;   // reading: the child reads the word; it is said only as a hint
+      await say(t.part === 'speak' ? t.show : t.say); if (my !== turn) return;
+      if (q.audio && t.part === 'listen') Primary.play(q.audio);
+      if (t.part === 'speak' && !navigator.mediaDevices) host.querySelector('.tp-star').hidden = false;
+    }
+    async function record() {
+      if (busy) return; const b = host.querySelector('.tp-mic');
+      try {
+        hush(); const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const chunks = [];
+        recr = new MediaRecorder(stream); recr.ondataavailable = e => chunks.push(e.data);
+        recr.onstop = () => { stream.getTracks().forEach(x => x.stop()); b.classList.remove('on'); mine = URL.createObjectURL(new Blob(chunks, { type: recr.mimeType }));
+          const me = host.querySelector('.tp-me'), s = host.querySelector('.tp-star'); if (!me) return; me.hidden = false; s.hidden = false;
+          (now = new Audio(mine)).play().catch(() => { }); };
+        b.classList.add('on'); recr.start(); setTimeout(() => recr.state === 'recording' && recr.stop(), 4000);   // short phrases: 4 s is enough
+      } catch (e) { host.querySelector('.tp-star').hidden = false; }   // microphone blocked: saying it aloud still counts
+    }
+    function rec(q) { const r = o.rec(q); r.tries = r.tries || 0; return r; }
+    async function right(el) {
+      if (busy) return; busy = true; const my = ++turn, q = Q(), t = q.tap || {}; hush(); dropHand(); el.classList.add('yes');
+      const r = rec(q); if (!r.done) { r.tries = tries + 1; r.done = true; r.ok = true; r.score = tries === 0 ? 1 : 0.5; r.hint = hinted; o.save(); }
+      await say(t.part === 'speak' ? 'Well done!' : t.yes || 'Yes!'); if (my !== turn) return;
+      await new Promise(x => setTimeout(x, 400)); if (my !== turn) return;
+      if (qi < list.length - 1) { qi++; show(); } else end();
+    }
+    async function tap(i, el) {
+      if (busy) return; const q = Q();
+      if (q.options[i].ok) return right(el);
+      busy = true; const my = ++turn; hush(); tries++; rec(q).tries = tries; el.classList.remove('no'); void el.getBoundingClientRect(); el.classList.add('no');
+      await say(q.tap.part === 'read' ? 'Try again.' : 'Listen again.'); if (my !== turn) return;
+      if (tries >= 2 && !hinted) { hinted = true; const k = q.options.findIndex(x => x.ok); const g = host.querySelectorAll('.opt')[k]; g.classList.add('hint'); pointAt(g); }
+      busy = false;
+      if (q.tap.part === 'read') { if (hinted) say(q.tap.show); } else prompt();
+    }
+    function pointAt(el) {
+      dropHand(); const r = el.getBoundingClientRect(), s = host.querySelector('.spk').getBoundingClientRect();
+      hand = document.createElement('div'); hand.className = 'tp-hand'; hand.innerHTML = pic('pointhand', 96); document.body.append(hand);
+      const at = (x, y) => hand.style.transform = `translate(${x - 48 + scrollX}px,${y - 11 + scrollY}px)`;
+      at(s.left + s.width / 2, s.bottom); requestAnimationFrame(() => requestAnimationFrame(() => { hand.classList.add('go'); at(r.left + r.width / 2, r.top + r.height / 2); }));
+    }
+    function dropHand() { if (hand) hand.remove(); hand = null; }
+    async function end() {
+      const r = items.map(q => o.rec(q)), help = items.map((q, i) => i).filter(i => r[i].score !== 1 && items[i].tap.part !== 'speak');
+      H(`<div class="tp-end">${pic('chestopen', 220)}<div class="stars">${r.map(x => `<i class="st ${x.score === 1 ? '' : x.hint ? 'hint' : 'retry'}"></i>`).join('')}</div>
+        <div class="tp-endbtns">${help.length && firstRound ? btn('tp-again', 'Play the hard ones again', I.again + help.map(i => pic((items[i].tap || {}).pic, 56)).join('')) : ''}${btn('tp-home', 'Back to the lesson', I.home)}</div></div>`);
+      const a = host.querySelector('.tp-again'); if (a) a.onclick = () => { firstRound = false; list = help; qi = 0; show(); };
+      host.querySelector('.tp-home').onclick = () => { hush(); o.back(); };
+      await say(help.length && firstRound ? 'Well done! You did it! Let\'s play these again.' : 'Super! You found them all!');
+    }
+    return { stop: () => { turn++; hush(); dropHand(); if (recr && recr.state === 'recording') recr.stop(); } };
+  }
+  window.CamTap = { run, say, hush };
+})();

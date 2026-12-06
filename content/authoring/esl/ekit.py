@@ -36,7 +36,7 @@ def parse(src):
         tag, _, rest = line.strip().partition(" ")
         f = [x.strip() for x in rest.split("|")]
         if tag == "L":
-            cur = {"id": f[0], "title": f[1], "obj": f[2], "W": [], "g": [], "q": [], "t": [], "o": [], "s": [], "text": [], "G": None, "T": None, "A": None, "l": [], "P": None}; out.append(cur)
+            cur = {"id": f[0], "title": f[1], "obj": f[2], "W": [], "g": [], "q": [], "t": [], "o": [], "s": [], "text": [], "G": None, "T": None, "A": None, "l": [], "P": None, "tap": [], "B": None}; out.append(cur)
         # listening (optional):  A title | setting   then   a Speaker: words   and   l question | right | wrong, wrong | why
         elif tag == "A": cur["A"] = {"title": f[0], "set": f[1] if len(f) > 1 else "", "lines": []}
         elif tag == "a": who, _, said = rest.partition(":"); cur["A"]["lines"].append([who.strip(), said.strip()])
@@ -45,6 +45,12 @@ def parse(src):
         elif tag == "P": lo, _, hi = f[3].partition("-"); cur["P"] = {"task": f[0], "reader": f[1], "purpose": f[2], "sent": [int(lo), int(hi or lo)], "words": int(f[4]), "pts": [], "model": ""}
         elif tag == "p": pt, _, kws = rest.partition(" | "); cur["P"]["pts"].append((pt.strip(), "|".join(k.strip() for k in kws.split(";"))))
         elif tag == "M": cur["P"]["model"] = rest.strip()
+        # Stage 1 tap practice:  B book-track | what it is   then   b spoken prompt | right pic | wrong, wrong | praise
+        #                        r word shown | right pic | wrong, wrong      k phrase to say | pic   (listen, say, hear yourself)
+        elif tag == "B": cur["B"] = {"track": f[0], "about": f[1] if len(f) > 1 else ""}
+        elif tag == "b": cur["tap"].append({"part": "listen", "audio": "cup:ge1/" + cur["B"]["track"], "say": f[0], "a": f[1], "w": [w.strip() for w in f[2].split(",")], "yes": f[3] if len(f) > 3 else ""})
+        elif tag == "r": cur["tap"].append({"part": "read", "show": f[0], "a": f[1], "w": [w.strip() for w in f[2].split(",")]})
+        elif tag == "k": cur["tap"].append({"part": "speak", "show": f[0], "a": f[1]})
         elif tag == "x": pass   # a weak example for the author's own check; not shown
         elif tag == "W": cur["W"].append((f[0], f[1], f[2] if len(f) > 2 else "📘"))
         elif tag == "G": cur["G"] = {"name": f[0], "rule": f[1], "ex": [e.strip() for e in f[2].split(" / ")]}
@@ -65,6 +71,11 @@ def parse(src):
         if L["A"]: assert len(L["A"]["lines"]) >= 4 and len(L["l"]) >= 4, f"{L['id']}: a listening needs 4+ lines and 4+ questions"
         if L["P"]: assert len(L["P"]["pts"]) >= 3 and L["P"]["model"], f"{L['id']}: a writing task needs 3+ mark-scheme points and a model"
     return out
+
+
+# Stage 1 words said with no 'the' ("Find red.", "Find hello.")
+BARE_S1 = {"hello", "goodbye", "red", "blue", "yellow", "green", "black", "white", "pink", "orange", "head", "shoulders", "knees", "toes", "read", "write",
+           "sing", "happy", "surprised", "curious", "grass", "eyes", "ears", "hands", "feet", "big", "small", "hot", "cold", "loud", "quiet", "bread", "milk", "rice", "in", "on", "under", "run", "jump", "swim", "fly", "eat", "sleep", "blocks", "shoes", "socks"}
 
 
 def ctx_of(L):
@@ -234,6 +245,25 @@ class EUnit(YUnit):
                 for q in qs: s.add(k, q)
             kw = bk.BANK_KEEP_WRITING.get(L["id"])
             if kw and L["P"]: s.add(kw, writing(L, o))
+        if st == 1:   # Stage 1: Practice is one listen-and-tap round (book audio, read a word, say it); no gap-fills, spelling or word order at 5–6
+            pics_of = {w: "@" + w for w in {x for t in L["tap"] for x in [t["a"]] + t.get("w", [])}}
+            def tq(t):
+                if t["part"] == "speak": q = MC(f"Say: “{t['show']}”", t["show"], [], o=o, skill="Speaking")
+                else: q = PIC(t["say"] if t["part"] == "listen" else f"Read and tap: “{t['show']}”", t["a"], t["w"], pics=pics_of, o=o, skill={"listen": "Listening", "read": "Reading"}[t["part"]], reason=t.get("yes", ""))
+                q["tap"] = {k: t[k] for k in ("part", "say", "show", "yes") if t.get(k)}; q["tap"].setdefault("pic", "@" + t["a"])
+                if t.get("audio"): q["audio"] = t["audio"]
+                return q
+            taps = L["tap"]; test = [next(t for t in reversed(taps) if t["part"] == p) for p in ("listen", "read") if any(t["part"] == p for t in taps)]
+            words = [PIC(f"Tap the picture: “{w[0]}”." if w[0] in BARE_S1 else f"Find the {w[0]}.", w[0], [x[0] for x in L["W"] if x[0] != w[0]][:2], pics={x[0]: x[2] for x in L["W"]}, o=o, reason=f"“{w[0]}” means {w[1]}.") for w in L["W"]]
+            for q in words: q["tap"] = {"part": "listen", "say": q["prompt"] if q["prompt"].startswith("Find") else q["_mc"][0].capitalize() + ".", "pic": "@" + q["_mc"][0]}
+            s.pools = {"r": [], "p": [], "a": [], "m": []}
+            for q in [tq(t) for t in taps if t not in test] or words[:4]: s.add("r", q)
+            for q in words if taps else words[4:]: s.add("p", q)
+            self.tpl = [x for x in self.tpl if x[0] != L["id"]]   # the Unit Test keeps to tap-the-picture too
+            for t in test: self.ttpl(L["id"], (lambda q: lambda r: dict(q))(tq(t)))
+            self.ttpl(L["id"], tpl_mean(L, o, True, young=True))
+            self.lessons.append(L)
+            return s
         # test-only items
         self.ttpl(L["id"], tpl_gram(g_res, o), tpl_read(L, q_res, o), tpl_tf(L, t_res, o), tpl_spell(s_res, o))
         if st >= 6:

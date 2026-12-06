@@ -5,83 +5,339 @@ listening and tap-the-picture questions; the app reads every question aloud for 
 from ekit import parse
 
 UNITS = [
-("Hello, School!", "Listening and speaking", "Saying hello, our names, and the things in our classroom.", parse("""
-L 1.1 | Hello, friends! | Say hello and goodbye, and say your name.
+("Welcome to school", "Listening and speaking", "Hello and goodbye, our body, the things in our classroom, colours, what we do at school, friends and the alphabet.", parse("""
+L 1.0 | Hello! | Say hello and goodbye, and name parts of the body.
 W hello | what you say when you meet someone | @hello
 W goodbye | what you say when you go | @goodbye
+W head | the top part of your body | @head
+W shoulders | the parts of your body next to your neck | @shoulders
+W knees | the parts in the middle of your legs | @knees
+W toes | the small parts at the end of your feet | @toes
+G Touch your… | Say ‘Touch your’ and a part of the body. | Touch your head. / Touch your knees.
+g ___ your head. | Touch | Touches, Touching | Touch your…
+g Touch ___ toes. | your | you, yours | Touch your…
+g Touch your ___. | knees | knee's, kneees | Touch your knees.
+g Hello! I ___ Puddle. | am | is, are | I am…
+g ___! See you soon. | Goodbye | Hello, Good | We say goodbye when we go.
+g Touch your ___. | shoulders | shoulder's, shoulderes | Touch your shoulders.
+g ___ your toes. | Touch | Touches, Touched | Touch your…
+T Hello, Puddle! | dialogue
+> Puddle: Hello! I am Puddle.
+> Sam: Hello, Puddle! I am Sam.
+> Puddle: Touch your head, Sam!
+> Sam: Head! Now touch your toes!
+> Puddle: Goodbye, Sam!
+q Who is the duck? | Puddle | Sam, Ben | Hello! I am Puddle.
+q What does Sam touch first? | his head | his toes, his knees | Touch your head, Sam!
+q What does Puddle say at the end? | Goodbye! | Hello!, Thank you! | Goodbye, Sam!
+q Who says ‘Now touch your toes’? | Sam | Puddle, the teacher | Head! Now touch your toes!
+q What does Puddle say first? | Hello! | Goodbye!, Yes! | Hello! I am Puddle.
+t The duck is Puddle. | T | Hello! I am Puddle.
+t Sam touches his knees first. | F | He touches his head.
+t Puddle says goodbye. | T | Goodbye, Sam!
+o Touch your head.
+o Hello, I am Sam.
+o Touch your toes.
+s hello | helo, hallo
+s head | hed, haed
+s knees | nees, kness
+s toes | tose, tows
+B starter-d | A song about our body.
+b Listen to the song. Tap a part of the body in the song. | head | cake, bed | Yes! Head!
+b Listen again. Tap a part of the body in the song. | knees | hat, ball | Yes! Knees!
+B starter-f | Sami makes a paper hat.
+b Listen. What colour is Sami's hat? | blue | red, green | Yes! A blue hat.
+r hello | hello | goodbye, toes
+r head | head | knees, toes
+r toes | toes | head, shoulders
+k Hello! | hello
+k Touch your head. | head
+k Touch your toes. | toes
+
+L 1.1 | What do we do at school? | Name the things in our classroom.
+W table | you sit at it to work and eat | @table
+W computer | a machine with a screen that helps you learn | @computer
+W whiteboard | the big white board the teacher writes on | @whiteboard
+W chair | you sit on it | @chair
+W crayon | you colour pictures with it | @crayon
+W book | it has pages with words and pictures | @book
+G a… / …s | One thing: ‘a table’. More than one: add s: ‘chairs’. | a table and two chairs / a book and three books
+g I can see ___ table. | a | an, two | One table: a table.
+g I can see two ___. | chairs | chair, a chair | More than one: chairs.
+g I have a ___. | crayon | crayons, two crayon | One crayon: a crayon.
+g We read ___. | books | book, a books | More than one: books.
+g ___ computer is on the table. | A | An, Two | One computer: a computer.
+g There are three ___. | crayons | crayon, a crayon | More than one: crayons.
+g The teacher writes on the ___. | whiteboard | whiteboards, a whiteboards | One whiteboard: the whiteboard.
+T Our classroom | description
+> Here is our classroom.
+> We have a big table and six chairs.
+> We have a computer and a whiteboard.
+> I have a box of crayons.
+> We read our books. Hello, school!
+q How many chairs are there? | six | two, ten | a big table and six chairs.
+q What do they read? | books | crayons, the whiteboard | We read our books.
+q What is in the box? | crayons | books, chairs | a box of crayons.
+q Is the table big or small? | big | small, long | a big table.
+q Where are we? | in the classroom | at home, in the garden | Here is our classroom.
+t They have a computer. | T | We have a computer and a whiteboard.
+t There are two chairs. | F | There are six chairs.
+t The table is big. | T | a big table.
+o We have a big table.
+o I have a crayon.
+o We read our books.
+s table | tabel, tabl
+s chair | chare, chiar
+s book | bok, buk
+s crayon | crayen, creyon
+B track02 | Listen and point to the things in a classroom.
+b Listen. Tap a thing you hear. | computer | bed, ball | Yes! A computer.
+b Listen again. Tap a thing you hear. | whiteboard | kite, cake | Yes! A whiteboard.
+B track03 | A poem about school.
+b Listen to the poem. Tap a thing in the poem. | table | car, apple | Yes! A table.
+b Listen again. Tap a thing in the poem. | crayon | hat, duck | Yes! Crayons.
+r table | table | chair, book
+r computer | computer | whiteboard, crayon
+r a book and a crayon | book | table, chair
+k a table | table
+k a computer | computer
+k I can see two chairs. | chair
+
+L 1.2 | In the classroom | Name colours and say my favourite colour.
+W red | the colour of a strawberry | @red
+W blue | the colour of the sky on a sunny day | @blue
+W yellow | the colour of a banana | @yellow
+W green | the colour of grass | @green
+W black | the colour of the night | @black
+W white | the colour of snow | @white
+G My favourite colour is… | Say ‘My favourite colour is’ and the colour. | My favourite colour is red. / What's your favourite colour?
+g My favourite colour ___ blue. | is | are, am | My favourite colour is…
+g What's ___ favourite colour? | your | you, yours | your favourite colour
+g I have a ___ ruler. | red | reds, a red | The colour comes before the thing: a red ruler.
+g My ___ colour is green. | favourite | favourites, favourit | My favourite colour…
+g The grass is ___. | green | greens, a green | The grass is green.
+g Snow is ___. | white | whites, a white | Snow is white.
+g I have a ___ book. | blue | blues, a blue | a blue book
+T My favourite colour | dialogue
+> Lena: What's your favourite colour, Ben?
+> Ben: My favourite colour is blue.
+> Lena: I like blue too!
+> Ben: What's your favourite colour?
+> Lena: My favourite colour is yellow.
+q What is Ben's favourite colour? | blue | yellow, red | My favourite colour is blue.
+q What is Lena's favourite colour? | yellow | blue, green | My favourite colour is yellow.
+q Who asks first? | Lena | Ben, the teacher | What's your favourite colour, Ben?
+q Does Lena like blue? | yes | no, she does not say | I like blue too!
+q What do they talk about? | colours | books, chairs | favourite colour
+t Ben likes blue. | T | My favourite colour is blue.
+t Lena's favourite colour is red. | F | It is yellow.
+t Lena likes blue too. | T | I like blue too!
+o My favourite colour is red.
+o I have a blue book.
+o The grass is green.
+s red | rad, redd
+s blue | blu, bleu
+s green | gren, grene
+s black | blak, blck
+B starter-g | A song about colours.
+b Listen to the song. Tap a colour. | red | dog, bus | Yes! Red.
+B track05 | Matteo looks for things in his classroom.
+b Listen. Tap a thing on Matteo's list. | clock | bed, duck | Yes! A clock.
+b Listen again. Tap a thing on Matteo's list. | computer | kite, boat | Yes! A computer.
+r red | red | blue, green
+r black | black | white, yellow
+r a white chair | white | black, red
+k red | red
+k My favourite colour is blue. | blue
+k a yellow book | yellow
+
+L 1.3 | Children around the world | Say what we do at school and how we go to school.
+W read | look at words and understand them | @read
+W write | put words on paper | @write
+W sing | make music with your voice | @sing
+W bus | a big car that takes lots of people | @bus
+W boat | it takes people on water | @boat
+W bicycle | it has two wheels; you ride it | @bicycle
+G I… at school. / I go by… | Say what you do: ‘I read at school.’ Say how you go: ‘I go by bus.’ | I sing at school. / I go by bicycle.
+g I ___ at school. | read | reads, reading | I read at school.
+g I go ___ bus. | by | in, on | I go by bus.
+g We ___ at school. | sing | sings, singing | We sing at school.
+g I go by ___. | boat | boats, a boat | I go by boat.
+g I ___ to school. | walk | walks, walking | I walk to school.
+g She ___ at school. | writes | write, writing | She writes at school.
+g They go by ___. | bicycle | bicycles, a bicycle | They go by bicycle.
+T Lily and Max | description
+> My name is Lily. I am six.
+> I read and sing at school.
+> I go to school by bus.
+> My friend Max is seven.
+> He goes to school by bicycle.
+q How old is Lily? | six | seven, five | I am six.
+q How does Lily go to school? | by bus | by boat, by bicycle | I go to school by bus.
+q How does Max go to school? | by bicycle | by bus, by car | He goes to school by bicycle.
+q What does Lily do at school? | read and sing | write and draw, play football | I read and sing at school.
+q How old is Max? | seven | six, eight | My friend Max is seven.
+t Lily is six. | T | I am six.
+t Max goes to school by bus. | F | He goes by bicycle.
+t Lily sings at school. | T | I read and sing at school.
+o I go to school by bus.
+o I read at school.
+o He goes by bicycle.
+s read | reed, rid
+s sing | sang, seng
+s bus | bas, buss
+s boat | bot, bote
+B track06 | Three children say what they do at school.
+b Listen. What does Marat do at school? | read | sing, bus | Yes! He reads.
+b Listen. What does Zak do at school? | maths | sing, boat | Yes! He does maths.
+B track07 | How do children go to school?
+b Listen. Tap a way to go to school. | bus | kite, cake | Yes! By bus.
+b Listen again. Tap a way to go to school. | boat | bed, apple | Yes! By boat.
+r bus | bus | boat, bicycle
+r I read at school. | read | sing, write
+r I go by boat. | boat | bus, bicycle
+k I read at school. | read
+k I go by bus. | bus
+k I sing at school. | sing
+
+L 1.4 | This is my friend | Introduce a friend: name, age and favourite colour.
+W friend | someone you like to play with | @friend
 W boy | a young child who will be a man | @boy
 W girl | a young child who will be a woman | @girl
-W friend | someone you like to play with | @friend
 W teacher | the person who helps you learn at school | @teacher
-G I am… / My name is… | Say ‘I am’ or ‘my name is’ and then your name. | I am Ali. / My name is Mia.
-g I ___ Sam. | am | is, are | I am…
-g My ___ is Zara. | name | names, nam | My name is…
-g ___ am Leo. | I | My, Me | I am…
-g ___ name is Ana. | My | I, Me | My name is…
-g Hello! I ___ Kim. | am | is, are | I am…
-g I am a ___. | girl | girls, a girl | One girl: a girl.
-g I am a ___. | boy | boys, an boy | One boy: a boy.
-T Hello, Ben! | dialogue
-> Mia: Hello! My name is Mia.
-> Ben: Hello, Mia! I am Ben.
-> Mia: Is she your teacher?
-> Ben: Yes. She is Miss Rose.
-> Mia: Goodbye, Ben!
-> Ben: Goodbye, Mia!
-q What is the girl's name? | Mia | Ben, Rose | My name is Mia.
-q What is the boy's name? | Ben | Mia, Sam | I am Ben.
-q Who is Miss Rose? | the teacher | a girl, a friend | She is Miss Rose, the teacher.
-q What do they say at the end? | Goodbye! | Hello!, Thank you! | They say goodbye.
-q What does Mia say first? | Hello! | Goodbye!, Yes. | Mia says hello.
-t The boy is Ben. | T | I am Ben.
-t Miss Rose is a girl in the class. | F | She is the teacher.
-t Mia says goodbye at the end. | T | Goodbye, Ben!
-o My name is Mia.
-o I am Ben.
-o Hello, Mia!
-s hello | helo, hallo
-s girl | gril, gerl
-s boy | bou, boi
+W happy | feeling good | @happy
+W sing | make music with your voice | @sing
+G He is… / She is… | Say ‘he’ for a boy and ‘she’ for a girl. His name… Her name… | This is my friend. He is a boy. / Her name is Rosa.
+g This is my friend. ___ is a boy. | He | She, His | A boy: he.
+g This is my friend. ___ is a girl. | She | He, Her | A girl: she.
+g ___ name is Tom. | His | He, Her | A boy's name: his name.
+g ___ name is Rosa. | Her | She, His | A girl's name: her name.
+g He ___ seven. | is | am, are | He is seven.
+g She ___ happy. | is | am, are | She is happy.
+g His favourite colour ___ green. | is | are, am | His favourite colour is green.
+T This is Tom | description
+> This is my friend.
+> He is a boy.
+> His name is Tom.
+> He is seven.
+> His favourite colour is green.
+q What is the boy's name? | Tom | Ben, Sam | His name is Tom.
+q How old is Tom? | seven | six, eight | He is seven.
+q What is his favourite colour? | green | blue, red | His favourite colour is green.
+q Is Tom a boy or a girl? | a boy | a girl, a teacher | He is a boy.
+q Who is Tom? | my friend | my teacher, my brother | This is my friend.
+t Tom is a boy. | T | He is a boy.
+t Tom is six. | F | He is seven.
+t Tom likes green. | T | His favourite colour is green.
+o This is my friend.
+o His name is Tom.
+o She is happy.
 s friend | frend, freind
-s teacher | techer, teecher
+s boy | bou, boi
+s girl | gril, gerl
+s happy | hapy, happi
+B track08 | A song: we sing together.
+b Listen to the song. Who sings first? | boy | girl, teacher | Yes! He sings first.
+b Listen again. Then who sings? | girl | boy, teacher | Yes! She sings.
+r a boy | boy | girl, teacher
+r She is a girl. | girl | boy, teacher
+r He is happy. | happy | sing, boy
+k This is my friend. | friend
+k He is a boy. | boy
+k She is happy. | happy
 
-L 1.2 | My classroom | Name things in the classroom and say ‘I can see a…’.
-W pencil | you write and draw with it | @pencil
-W book | it has pages with words and pictures | @book
-W bag | you carry your things in it | @bag
-W crayon | you colour pictures with it | @crayon
-W ruler | you draw straight lines with it | @ruler
-W chair | you sit on it | @chair
-G I can see a… | Say ‘I can see a’ and the thing you see. | I can see a book. / I can see a red crayon.
-g I can ___ a pencil. | see | sees, seeing | I can see…
-g I ___ see a bag. | can | cans, is | I can see…
-g I can see ___ chair. | a | an, two | One chair: a chair.
-g I can see a ___. | ruler | rulers, ruler's | One thing: a ruler.
-g ___ can see a book. | I | My, Me | I can see…
-g I can see a blue ___. | bag | bags, bages | a blue bag.
-g I can see ___ book. | a | an, the books | One book: a book.
-T In my classroom | description
-> This is my classroom.
-> I can see a big table.
-> I can see a red chair.
-> I can see a book and a pencil.
-> My bag is green.
-q What colour is the chair? | red | green, blue | I can see a red chair.
-q Is the table big or small? | big | small, long | I can see a big table.
-q What colour is the bag? | green | red, yellow | My bag is green.
-q What can you see with the book? | a pencil | a crayon, a ruler | a book and a pencil.
-q Where are we? | in the classroom | in the garden, at home | This is my classroom.
-t The bag is green. | T | My bag is green.
-t The chair is blue. | F | It is a red chair.
-t I can see a pencil. | T | a book and a pencil.
-o I can see a book.
-o My bag is green.
-o This is my classroom.
-s pencil | pensil, pencel
-s book | bok, buk
-s chair | chare, chiar
-s ruler | ruller, rular
-s crayon | crayen, creyon
+L 1.5 | The alphabet | Say the letters and find words that start with them.
+W apple | A is for apple | @apple
+W book | B is for book | @book
+W cat | C is for cat | @cat
+W duck | D is for duck | @duck
+W egg | E is for egg | @egg
+W fish | F is for fish | @fish
+G A is for apple. | Say the letter and a word that starts with it. | A is for apple. / B is for book.
+g A is for ___. | apple | book, cat | Apple starts with A.
+g B is ___ book. | for | to, of | B is for book.
+g C is for ___. | cat | duck, egg | Cat starts with C.
+g ___ is for duck. | D | B, E | Duck starts with D.
+g E is for ___. | egg | apple, fish | Egg starts with E.
+g F is for ___. | fish | cat, book | Fish starts with F.
+g ___ is for book. | B | D, F | Book starts with B.
+T Our word wall | description
+> We make a word wall.
+> A is for apple. B is for book.
+> C is for cat. D is for duck.
+> E is for egg. F is for fish.
+> Can you find your letter?
+q What is A for? | apple | egg, cat | A is for apple.
+q What is D for? | duck | book, fish | D is for duck.
+q What do they make? | a word wall | a book, a cake | We make a word wall.
+q What is F for? | fish | egg, duck | F is for fish.
+q What is C for? | cat | apple, book | C is for cat.
+t B is for book. | T | B is for book.
+t E is for apple. | F | E is for egg.
+t C is for cat. | T | C is for cat.
+o A is for apple.
+o C is for cat.
+o We make a word wall.
+s apple | aple, appel
+s cat | kat, catt
+s duck | duk, dack
+s fish | fsh, fich
+B track09 | A poem with the letters A to Z.
+b Listen to the poem. Then tap your head! | head | toes, knees | Yes! Hands on your head!
+B track10 | A spelling song about a farmer's dog.
+b Listen to the song. What is Bingo? | dog | cat, duck | Yes! Bingo is a dog.
+r A is for apple. | apple | egg, fish
+r D is for duck. | duck | cat, book
+r F is for fish. | fish | duck, egg
+k A is for apple. | apple
+k B is for book. | book
+k C is for cat. | cat
+
+L 1.6 | What do you see? | Read a poem and say what we see and how we feel.
+W flower | a pretty plant with colours | @flower
+W bird | an animal with wings that can fly | @bird
+W tree | a tall plant with a trunk and leaves | @tree
+W grass | the green plant on the ground | @grass
+W lizard | a small animal with four legs and a long tail | @lizard
+W surprised | how you feel when you see something you did not know | @surprised
+G I see… | Say ‘I see’ and the thing. | I see a bird. / I see a lizard on the wall.
+g I ___ a bird. | see | sees, seeing | I see…
+g I see ___ lizard. | a | an, two | One lizard: a lizard.
+g I see two ___. | birds | bird, a birds | More than one: birds.
+g The grass ___ green. | is | are, am | The grass is green.
+g I see a bird ___ the tree. | in | at, of | in the tree
+g I feel ___. | surprised | surprise, surprises | I feel surprised.
+g I see a ___ flower. | red | reds, a red | a red flower
+T On the way to school | poem
+> Look left, look right,
+> what do I see?
+> A bird in the tree,
+> a lizard on the wall,
+> I feel surprised! What a walk!
+q What is in the tree? | a bird | a lizard, a flower | A bird in the tree.
+q Where is the lizard? | on the wall | in the tree, on the grass | a lizard on the wall.
+q How does the child feel? | surprised | sad, angry | I feel surprised!
+q Where is the child going? | to school | to the park, home | On the way to school
+q What do you do first? | look left | look up, sit down | Look left, look right.
+t There is a bird in the tree. | T | A bird in the tree.
+t The lizard is in the tree. | F | It is on the wall.
+t The child feels surprised. | T | I feel surprised!
+o I see a bird.
+o I see a lizard on the wall.
+o I feel surprised.
+s bird | brid, burd
+s tree | tre, trea
+s grass | gras, grase
+s flower | flowr, flouer
+B track11 | A poem about the way to school.
+b Listen to the poem. What is on the wall? | lizard | bird, cat | Yes! A lizard.
+b Listen again. What is in the sky and on the tree? | bird | lizard, fish | Yes! Birds.
+r a bird | bird | tree, flower
+r I see a lizard. | lizard | bird, grass
+r green grass | grass | tree, flower
+k I see a bird. | bird
+k I see a tree. | tree
+k I feel surprised. | surprised
 """)),
 
 ("My Family", "Listening and reading", "The people in our family and the food we like to eat at home.", parse("""
@@ -477,8 +733,13 @@ s big | bigg, bik
 
 # the lesson's sentence pattern said with three pictures in the video (picture, sentence)
 PATTERN = {
-    "1.1": [("boy", "Hello! I am Ben."), ("girl", "Hello! My name is Mia."), ("teacher", "Hello! I am Miss Rose.")],
-    "1.2": [("pencil", "I can see a pencil."), ("bag", "I can see a bag."), ("chair", "I can see a chair.")],
+    "1.0": [("head", "Touch your head."), ("knees", "Touch your knees."), ("toes", "Touch your toes.")],
+    "1.1": [("table", "I can see a table."), ("computer", "I can see a computer."), ("chair", "I can see two chairs.")],
+    "1.2": [("red", "My favourite colour is red."), ("blue", "My favourite colour is blue."), ("yellow", "My favourite colour is yellow.")],
+    "1.3": [("read", "I read at school."), ("sing", "I sing at school."), ("bus", "I go to school by bus.")],
+    "1.4": [("boy", "This is my friend. He is a boy."), ("girl", "This is my friend. She is a girl."), ("happy", "She is happy.")],
+    "1.5": [("apple", "A is for apple."), ("book", "B is for book."), ("cat", "C is for cat.")],
+    "1.6": [("bird", "I see a bird."), ("tree", "I see a tree."), ("lizard", "I see a lizard on the wall.")],
     "2.1": [("mother", "This is my mother."), ("father", "This is my father."), ("baby", "This is my baby brother.")],
     "2.2": [("apple", "I like apples."), ("banana", "I like bananas."), ("egg", "I don't like eggs.")],
     "3.1": [("ball", "Is it a ball? Yes, it is."), ("car", "Is it a kite? No, it isn't. It's a car."), ("teddy", "Is it a teddy? Yes, it is.")],
@@ -494,4 +755,4 @@ PATTERN = {
 # words said with no 'a' or 'the' in the video (greetings, plurals, colours, actions, describing words, in/on/under, food you cannot count)
 BARE = {"hello", "goodbye", "blocks", "in", "on", "under", "red", "blue", "yellow", "green", "pink", "orange", "shoes", "socks",
         "run", "jump", "swim", "fly", "eat", "sleep", "eyes", "ears", "hands", "feet", "big", "small", "hot", "cold", "loud", "quiet",
-        "bread", "milk", "rice"}
+        "bread", "milk", "rice", "head", "knees", "toes", "shoulders", "black", "white", "read", "write", "sing", "happy", "surprised", "grass"}

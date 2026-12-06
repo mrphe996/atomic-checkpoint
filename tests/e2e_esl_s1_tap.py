@@ -1,0 +1,35 @@
+"""ESL Stage 1 (course 21): Practise is one listen-and-tap room (book audio, read, say) and the Unit Test is tap-only."""
+import os
+from playwright.sync_api import sync_playwright
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
+with sync_playwright() as p:
+    b = p.chromium.launch(args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'])
+    pg = b.new_page(viewport={'width': 1024, 'height': 720}); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
+    pg.evaluate("""(async()=>{ await Backend.signUp({email:'s1@example.com',password:'password123',name:'Kit Kid',birthYear:2020,grade:'Year 1',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.switchStage(21); })()""")
+    pg.wait_for_timeout(3000)
+    pg.evaluate("location.hash='profile'"); pg.wait_for_timeout(1200); pg.click('#simAll'); pg.wait_for_timeout(800)
+    pg.evaluate("(async()=>{ if (Core.STAGE !== 21) await Core.switchStage(21); Core.sec('1.0').req.forEach(q => delete Core.cur().items[q.id]); location.hash='ex-1-0'; })()"); pg.wait_for_timeout(2500)
+    ok(pg.query_selector('.tp-room .tp-play') is not None and pg.query_selector('.froom') is None, 'S1 Practise opens the listen-and-tap room')
+    req = pg.evaluate("Core.sec('1.0').req.map(q => ({part: q.tap.part, ok: (q.options||[]).findIndex(o => o.ok), audio: q.audio || ''}))")
+    ok({r['part'] for r in req} == {'listen', 'read', 'speak'} and all(r['audio'].startswith('cup:ge1/') for r in req if r['part'] == 'listen'), f'S2 The round has listen (book audio), read and say items ({len(req)})')
+    pg.click('.tp-play'); pg.wait_for_timeout(500)
+    for i, r in enumerate(req):
+        if r['part'] == 'speak':
+            pg.click('.tp-mic'); pg.wait_for_selector('.tp-star:not([hidden])', timeout=9000); pg.click('.tp-star')
+        else:
+            pg.click(f'.opt[data-i="{r["ok"]}"]')
+        pg.wait_for_function(f"document.querySelectorAll('.tp-room .dot.done').length > {i} || !!document.querySelector('.tp-end')", timeout=20000)
+        pg.wait_for_timeout(300)
+    left = pg.evaluate("Core.reqLeft(Core.cur(), Core.sec('1.0')).length")
+    ok(left == 0 and pg.query_selector('.tp-end') is not None, f'S3 Every answer is saved and the round ends with stars ({left} left)')
+    pg.click('.tp-home'); pg.wait_for_timeout(1200)
+    ok(pg.query_selector('.tp-room') is None and pg.evaluate('location.hash') == '#u-1', 'S4 The home button leaves the room')
+    t = pg.evaluate("""(async()=>{ const c = await fetch('content/stage21-unit01.json').then(r => r.json()); return [c.sections.length, JSON.stringify(c.tests || {}).includes('"ok":true')]; })()""")
+    ok(t[0] == 7 and not t[1], f'S5 Unit 1 follows the book (Starter + 1.1–1.6) and the Unit Test answers stay off the page')
+    ok(not errs, 'S6 No page errors' + (': ' + errs[0] if errs else ''))
+    b.close()
+fails = [l for l in LOG if l.startswith('FAIL')]
+print(f'{len(LOG) - len(fails)}/{len(LOG)} passed')
