@@ -10,7 +10,7 @@
 import { readRaw, db, env } from './_lib/supa.js';
 
 const MAX_SKEW_S = 300;
-const VALID = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 27, 28, 29]);
+const VALID = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29]);
 export const coursesFor = () => ({ [env('PADDLE_PRICE_COURSE', 'pri_course')]: 1, [env('PADDLE_PRICE_PAIR', 'pri_pair')]: 2, [env('PADDLE_PRICE_BUNDLE', 'pri_bundle')]: 3 });
 
 async function hmacHex(secret, data) {

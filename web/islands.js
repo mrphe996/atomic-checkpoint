@@ -238,8 +238,12 @@ window.Islands = (function () {
       <ellipse ${I} fill="#FFFFFF" cx="0" cy="-2" rx="17" ry="13"/><circle fill="#222" cx="-12" cy="-38" r="6"/><circle fill="#222" cx="12" cy="-38" r="6"/><circle ${I} fill="#FFFFFF" cx="0" cy="-25" r="15"/>
       <ellipse fill="#222" cx="-6" cy="-27" rx="4.5" ry="5.5" transform="rotate(-20 -6 -27)"/><ellipse fill="#222" cx="6" cy="-27" rx="4.5" ry="5.5" transform="rotate(20 6 -27)"/>
       <g class="g-eye"><circle fill="#FFFFFF" cx="-6" cy="-27" r="1.8"/><circle fill="#FFFFFF" cx="6" cy="-27" r="1.8"/></g><ellipse fill="#222" cx="0" cy="-20" rx="3" ry="2"/><ellipse class="g-mouth" cx="0" cy="-14" rx="3.5" ry="3" fill="#7A2E2E"/>`,
+    duckling: `<ellipse cx="0" cy="12" rx="26" ry="5" fill="#000" opacity=".12"/><path ${I2} fill="none" stroke="#F28C28" d="M-6 6v6h-4M6 6v6h4"/>
+      <path ${I} fill="#FFD84D" class="g-wag" d="M-22-6l-10-8 2 12z"/><ellipse ${I} fill="#FFD84D" cx="-2" cy="-2" rx="19" ry="13"/><path ${I} fill="#F7C531" class="g-flap" d="M-10-6c-2 10 8 12 14 6c-4-2-8-6-14-6z"/>
+      <circle ${I} fill="#FFD84D" cx="6" cy="-24" r="14"/><path ${I2} fill="none" d="M4-38c0-6 4-8 6-4"/><path ${I} fill="#F28C28" class="g-mouth" d="M16-24l12 3-12 4z"/>
+      <g class="g-eye"><circle fill="#222" cx="3" cy="-27" r="2.5"/><circle fill="#222" cx="12" cy="-28" r="2.5"/></g><circle fill="#F3A6C8" cx="0" cy="-20" r="2.5"/>`,
   };
-  const GUIDE_OF = { owl: 'owl', octopus: 'octopus', 'mountain goat': 'goat', 'robot astronaut': 'robot', 'city fox': 'fox', hedgehog: 'hedgehog', 'hermit crab': 'crab', penguin: 'penguin', parrot: 'parrot', 'space alien': 'alien', 'city cat': 'cat', whale: 'whale', rabbit: 'rabbit', monkey: 'monkey', 'shooting star': 'star', panda: 'panda' };
+  const GUIDE_OF = { owl: 'owl', octopus: 'octopus', 'mountain goat': 'goat', 'robot astronaut': 'robot', 'city fox': 'fox', hedgehog: 'hedgehog', 'hermit crab': 'crab', penguin: 'penguin', parrot: 'parrot', 'space alien': 'alien', 'city cat': 'cat', whale: 'whale', rabbit: 'rabbit', monkey: 'monkey', 'shooting star': 'star', panda: 'panda', duckling: 'duckling' };
   // colours as rgb(): the site theme turns #hex orange into lemon and blue into grey, and the guides must keep theirs (as in figures6.js)
   const rgb = t => t.replace(/#([0-9a-fA-F]{6})\b/g, (m, h) => `rgb(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4), 16)})`);
   const guide = (T, s = 1) => GUIDE_OF[T.kind] ? rgb(`<g transform="scale(${s})"><g transform="translate(0 4) scale(.88)">${GUIDES[GUIDE_OF[T.kind]]}</g></g>`) : turtle(s);
@@ -445,9 +449,9 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
   const GUIDE_FOR = {
     11: { guide: 'Spike', kind: 'hedgehog', hi: 'Sniff sniff!' }, 12: { guide: 'Clawdia', kind: 'hermit crab', hi: 'Click click!' }, 13: { guide: 'Waddles', kind: 'penguin', hi: 'Brrr, hello!' },
     14: { guide: 'Polly', kind: 'parrot', hi: 'Squawk, hello!' }, 15: { guide: 'Zib', kind: 'space alien', hi: 'Zib zab!' }, 16: { guide: 'Turbo', kind: 'city cat', hi: 'Purr-fect!' },
-    22: { guide: 'Wally', kind: 'whale', hi: 'Hello from the deep!' }, 23: { guide: 'Hop', kind: 'rabbit', hi: 'Hop hop!' }, 24: { guide: 'Mango', kind: 'monkey', hi: 'Ooh ooh!' },
+    21: { guide: 'Puddle', kind: 'duckling', hi: 'Quack, hello!' }, 22: { guide: 'Wally', kind: 'whale', hi: 'Hello from the deep!' }, 23: { guide: 'Hop', kind: 'rabbit', hi: 'Hop hop!' }, 24: { guide: 'Mango', kind: 'monkey', hi: 'Ooh ooh!' },
     25: { guide: 'Comet', kind: 'shooting star', hi: 'Twinkle twinkle!' }, 26: { guide: 'Bao', kind: 'panda', hi: 'Hi there, friend!' } };
-  const SUBJECT_OF = k => (k >= 11 && k <= 16 ? 'maths' : k >= 22 && k <= 26 ? 'esl' : null);
+  const SUBJECT_OF = k => (k >= 11 && k <= 16 ? 'maths' : k >= 21 && k <= 26 ? 'esl' : null);
   const world = k => { const sb = SUBJECT_OF(k), lv = sb ? k % 10 : k;
     const w = sb ? { key: k, level: lv, subject: sb, auto: true, title: THEMES[lv].title.replace('Science', sb === 'maths' ? 'Maths' : 'English'), missions: [] } : WORLDS[k] || (TITLES[k] ? { key: k, level: k, auto: true, title: TITLES[k], missions: [] } : null);
     if (w) w.theme = Object.assign({}, THEMES[lv], GUIDE_FOR[k] || {}); return w; };

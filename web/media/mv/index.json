@@ -396257,57 +396257,57 @@
  },
  "e1": {
   "1.2": {
-   "src": "media/mv/e1/1-2.mp4?v=17883078",
+   "src": "media/mv/e1/1-2.mp4?v=18713631",
    "poster": "media/mv/e1/1-2_poster.jpg",
    "srt": "media/mv/e1/1-2.srt",
-   "dur": 311.84,
+   "dur": 329.68,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.23,
+     3.27,
      "I'm Puddle."
     ],
     [
-     4.49,
+     4.55,
      "Stage 1 English."
     ],
     [
-     6.32,
+     6.4,
      "Lesson 1.2: My classroom."
     ],
     [
-     10.49,
+     10.6,
      "Hello!"
     ],
     [
-     11.12,
+     11.21,
      "Today we learn: My classroom."
     ],
     [
-     14.76,
+     14.67,
      "Listen, look, and say the words with me."
     ],
     [
-     19.24,
+     18.92,
      "Look!"
     ],
     [
-     19.92,
+     19.7,
      "A pencil."
     ],
     [
-     21.7,
+     21.66,
      "Pencil."
     ],
     [
-     22.81,
+     22.79,
      "Pencil."
     ],
     [
-     25.06,
+     25.07,
      "Say it with me."
     ],
     [
@@ -396315,608 +396315,5672 @@
      "Pencil!"
     ],
     [
-     30.46,
+     30.45,
      "Great!"
     ],
     [
-     31.08,
+     31.09,
      "You write and draw with it."
     ],
     [
-     33.87,
+     33.96,
      "Pencil!"
     ],
     [
-     35.75,
+     35.86,
      "Look!"
     ],
     [
-     36.53,
+     36.66,
      "A book."
     ],
     [
-     38.18,
+     38.34,
      "Book."
     ],
     [
-     39.16,
+     39.12,
      "Book."
     ],
     [
-     41.29,
+     41.05,
      "Say it with me."
     ],
     [
-     43.2,
+     42.88,
      "Book!"
     ],
     [
-     46.59,
+     46.24,
      "Great!"
     ],
     [
-     47.17,
+     46.89,
      "It has pages with words and pictures."
     ],
     [
-     50.77,
+     50.85,
      "Book!"
     ],
     [
-     52.4,
+     52.54,
      "Look!"
     ],
     [
-     53.32,
+     53.36,
      "A bag."
     ],
     [
-     54.96,
+     54.89,
      "Bag."
     ],
     [
-     55.88,
+     55.8,
      "Bag."
     ],
     [
-     57.94,
+     57.86,
      "Say it with me."
     ],
     [
-     59.91,
+     59.84,
      "Bag!"
     ],
     [
-     63.18,
+     63.11,
      "Great!"
     ],
     [
-     63.8,
+     63.75,
      "You carry your things in it."
     ],
     [
-     66.66,
+     66.7,
      "Bag!"
+    ],
+    [
+     68.27,
+     "Look!"
+    ],
+    [
+     69.01,
+     "A crayon."
+    ],
+    [
+     70.91,
+     "Crayon."
+    ],
+    [
+     72.0,
+     "Crayon."
+    ],
+    [
+     74.24,
+     "Say it with me."
+    ],
+    [
+     75.91,
+     "Crayon!"
+    ],
+    [
+     79.44,
+     "Great!"
+    ],
+    [
+     80.09,
+     "You colour pictures with it."
+    ],
+    [
+     83.15,
+     "Crayon!"
+    ],
+    [
+     85.07,
+     "Look!"
+    ],
+    [
+     85.78,
+     "A ruler."
+    ],
+    [
+     87.46,
+     "Ruler."
+    ],
+    [
+     88.52,
+     "Ruler."
+    ],
+    [
+     90.73,
+     "Say it with me."
+    ],
+    [
+     92.54,
+     "Ruler!"
+    ],
+    [
+     96.01,
+     "Great!"
+    ],
+    [
+     96.63,
+     "You draw straight lines with it."
+    ],
+    [
+     99.94,
+     "Ruler!"
+    ],
+    [
+     101.71,
+     "Look!"
+    ],
+    [
+     102.44,
+     "A chair."
+    ],
+    [
+     104.16,
+     "Chair."
+    ],
+    [
+     105.21,
+     "Chair."
+    ],
+    [
+     107.41,
+     "Say it with me."
+    ],
+    [
+     109.19,
+     "Chair!"
+    ],
+    [
+     112.65,
+     "Great!"
+    ],
+    [
+     113.27,
+     "You sit on it."
+    ],
+    [
+     114.72,
+     "Chair!"
+    ],
+    [
+     116.48,
+     "Quick check."
+    ],
+    [
+     117.64,
+     "Pause the video and choose."
+    ],
+    [
+     121.64,
+     "Pencil!"
+    ],
+    [
+     122.58,
+     "Well done."
+    ],
+    [
+     124.47,
+     "Now let's make a sentence."
+    ],
+    [
+     126.91,
+     "I can see a book."
+    ],
+    [
+     129.86,
+     "I can see a book."
+    ],
+    [
+     134.3,
+     "I can see a pencil."
+    ],
+    [
+     136.77,
+     "Your turn."
+    ],
+    [
+     137.77,
+     "I can see a pencil."
+    ],
+    [
+     143.04,
+     "Yes!"
+    ],
+    [
+     143.49,
+     "I can see a pencil."
+    ],
+    [
+     146.59,
+     "I can see a bag."
+    ],
+    [
+     149.07,
+     "Your turn."
+    ],
+    [
+     150.13,
+     "I can see a bag."
+    ],
+    [
+     155.18,
+     "Yes!"
+    ],
+    [
+     155.65,
+     "I can see a bag."
+    ],
+    [
+     158.47,
+     "I can see a chair."
+    ],
+    [
+     160.85,
+     "Your turn."
+    ],
+    [
+     161.86,
+     "I can see a chair."
+    ],
+    [
+     167.02,
+     "Yes!"
+    ],
+    [
+     167.49,
+     "I can see a chair."
+    ],
+    [
+     170.53,
+     "Listen and point."
+    ],
+    [
+     172.21,
+     "Where is the picture?"
+    ],
+    [
+     174.83,
+     "Point to the pencil."
+    ],
+    [
+     176.77,
+     "The pencil."
+    ],
+    [
+     179.79,
+     "Here it is!"
+    ],
+    [
+     181.11,
+     "The pencil."
+    ],
+    [
+     182.99,
+     "Point to the book."
+    ],
+    [
+     184.71,
+     "The book."
+    ],
+    [
+     187.52,
+     "Here it is!"
+    ],
+    [
+     188.81,
+     "The book."
+    ],
+    [
+     190.42,
+     "Point to the bag."
+    ],
+    [
+     192.06,
+     "The bag."
+    ],
+    [
+     194.78,
+     "Here it is!"
+    ],
+    [
+     196.14,
+     "The bag."
+    ],
+    [
+     197.67,
+     "Point to the crayon."
+    ],
+    [
+     199.63,
+     "The crayon."
+    ],
+    [
+     202.65,
+     "Here it is!"
+    ],
+    [
+     203.92,
+     "The crayon."
+    ],
+    [
+     205.74,
+     "Point to the ruler."
+    ],
+    [
+     207.61,
+     "The ruler."
+    ],
+    [
+     210.55,
+     "Here it is!"
+    ],
+    [
+     211.89,
+     "The ruler."
+    ],
+    [
+     213.65,
+     "Point to the chair."
+    ],
+    [
+     215.52,
+     "The chair."
+    ],
+    [
+     218.46,
+     "Here it is!"
+    ],
+    [
+     219.74,
+     "The chair."
+    ],
+    [
+     221.46,
+     "Now listen to a little story."
+    ],
+    [
+     224.44,
+     "This is my classroom."
+    ],
+    [
+     227.15,
+     "Say it with me."
+    ],
+    [
+     228.71,
+     "This is my classroom."
+    ],
+    [
+     233.83,
+     "I can see a big table."
+    ],
+    [
+     236.92,
+     "Say it with me."
+    ],
+    [
+     238.39,
+     "I can see a big table."
+    ],
+    [
+     243.49,
+     "I can see a red chair."
+    ],
+    [
+     246.33,
+     "Say it with me."
+    ],
+    [
+     247.75,
+     "I can see a red chair."
+    ],
+    [
+     252.79,
+     "I can see a book and a pencil."
+    ],
+    [
+     255.88,
+     "Say it with me."
+    ],
+    [
+     257.35,
+     "I can see a book and a pencil."
+    ],
+    [
+     263.23,
+     "My bag is green."
+    ],
+    [
+     265.82,
+     "Say it with me."
+    ],
+    [
+     267.31,
+     "My bag is green."
+    ],
+    [
+     271.84,
+     "One more question."
+    ],
+    [
+     273.58,
+     "Pause the video and choose."
+    ],
+    [
+     277.59,
+     "Red!"
+    ],
+    [
+     278.14,
+     "Well done."
+    ],
+    [
+     280.09,
+     "Let's say all our words again."
+    ],
+    [
+     283.32,
+     "Pencil!"
+    ],
+    [
+     286.09,
+     "Book!"
+    ],
+    [
+     288.64,
+     "Bag!"
+    ],
+    [
+     291.37,
+     "Crayon!"
+    ],
+    [
+     294.56,
+     "Ruler!"
+    ],
+    [
+     297.55,
+     "Chair!"
+    ],
+    [
+     300.65,
+     "What did we learn today?"
+    ],
+    [
+     303.54,
+     "New words: pencil, book, bag, crayon, ruler, chair."
+    ],
+    [
+     309.09,
+     "We said: I can see a book."
+    ],
+    [
+     312.14,
+     "And we read: In my classroom."
+    ],
+    [
+     315.61,
+     "You did a great job!"
+    ],
+    [
+     317.62,
+     "Goodbye!"
+    ],
+    [
+     318.42,
+     "See you next time!"
+    ],
+    [
+     321.38,
+     "Well done, shining star! Now practise lesson 1.2 on Camday."
+    ]
+   ],
+   "times": {
+    "1.2-k1": 120.59,
+    "1.2-k2": 276.54
+   },
+   "chapters": [
+    [
+     10.35,
+     "My classroom"
+    ],
+    [
+     18.67,
+     "Pencil"
+    ],
+    [
+     35.61,
+     "Book"
+    ],
+    [
+     52.29,
+     "Bag"
+    ],
+    [
+     68.02,
+     "Crayon"
+    ],
+    [
+     84.82,
+     "Ruler"
+    ],
+    [
+     101.46,
+     "Chair"
+    ],
+    [
+     116.23,
+     "Quick check"
+    ],
+    [
+     124.22,
+     "I can see a…"
+    ],
+    [
+     134.05,
+     "Say it with me"
+    ],
+    [
+     146.34,
+     "Say it with me"
+    ],
+    [
+     158.22,
+     "Say it with me"
+    ],
+    [
+     170.28,
+     "Listen and point"
+    ],
+    [
+     221.21,
+     "In my classroom"
+    ],
+    [
+     233.58,
+     "In my classroom"
+    ],
+    [
+     243.24,
+     "In my classroom"
+    ],
+    [
+     252.54,
+     "In my classroom"
+    ],
+    [
+     262.98,
+     "In my classroom"
+    ],
+    [
+     271.59,
+     "Your turn"
+    ],
+    [
+     279.84,
+     "All our words"
+    ],
+    [
+     300.4,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "1.2-k1": 101.46,
+    "1.2-k2": 262.98
+   },
+   "up": true,
+   "burned": true
+  },
+  "1.1": {
+   "src": "media/mv/e1/1-1.mp4?v=18962130",
+   "poster": "media/mv/e1/1-1_poster.jpg",
+   "srt": "media/mv/e1/1-1.srt",
+   "dur": 345.68,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.15,
+     "I'm Puddle."
+    ],
+    [
+     4.37,
+     "Stage 1 English."
+    ],
+    [
+     6.15,
+     "Lesson 1.1: Hello, friends!"
+    ],
+    [
+     10.45,
+     "Hello!"
+    ],
+    [
+     11.05,
+     "Today we learn: Hello, friends."
+    ],
+    [
+     14.69,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     19.05,
+     "Look!"
+    ],
+    [
+     20.03,
+     "Hello."
+    ],
+    [
+     21.75,
+     "Hello."
+    ],
+    [
+     22.78,
+     "Hello."
+    ],
+    [
+     24.96,
+     "Say it with me."
+    ],
+    [
+     26.8,
+     "Hello!"
+    ],
+    [
+     30.28,
+     "Great!"
+    ],
+    [
+     30.92,
+     "What you say when you meet someone."
+    ],
+    [
+     34.65,
+     "Hello!"
+    ],
+    [
+     36.44,
+     "Look!"
+    ],
+    [
+     37.2,
+     "Goodbye."
+    ],
+    [
+     38.95,
+     "Goodbye."
+    ],
+    [
+     40.16,
+     "Goodbye."
+    ],
+    [
+     42.52,
+     "Say it with me."
+    ],
+    [
+     44.24,
+     "Goodbye!"
+    ],
+    [
+     47.9,
+     "Great!"
+    ],
+    [
+     48.55,
+     "What you say when you go."
+    ],
+    [
+     51.22,
+     "Goodbye!"
+    ],
+    [
+     53.23,
+     "Look!"
+    ],
+    [
+     54.14,
+     "A boy."
+    ],
+    [
+     55.79,
+     "Boy."
+    ],
+    [
+     56.73,
+     "Boy."
+    ],
+    [
+     58.81,
+     "Say it with me."
+    ],
+    [
+     60.75,
+     "Boy!"
+    ],
+    [
+     64.01,
+     "Great!"
+    ],
+    [
+     64.55,
+     "A young child who will be a man."
+    ],
+    [
+     67.42,
+     "Boy!"
+    ],
+    [
+     68.93,
+     "Look!"
+    ],
+    [
+     69.72,
+     "A girl."
+    ],
+    [
+     71.39,
+     "Girl."
+    ],
+    [
+     72.42,
+     "Girl."
+    ],
+    [
+     74.59,
+     "Say it with me."
+    ],
+    [
+     76.36,
+     "Girl!"
+    ],
+    [
+     79.69,
+     "Great!"
+    ],
+    [
+     80.32,
+     "A young child who will be a woman."
+    ],
+    [
+     83.84,
+     "Girl!"
+    ],
+    [
+     85.5,
+     "Look!"
+    ],
+    [
+     86.23,
+     "A friend."
+    ],
+    [
+     88.08,
+     "Friend."
+    ],
+    [
+     89.25,
+     "Friend."
+    ],
+    [
+     91.57,
+     "Say it with me."
+    ],
+    [
+     93.36,
+     "Friend!"
+    ],
+    [
+     96.94,
+     "Great!"
+    ],
+    [
+     97.58,
+     "Someone you like to play with."
+    ],
+    [
+     100.76,
+     "Friend!"
+    ],
+    [
+     102.65,
+     "Look!"
+    ],
+    [
+     103.38,
+     "A teacher."
+    ],
+    [
+     105.4,
+     "Teacher."
+    ],
+    [
+     106.59,
+     "Teacher."
+    ],
+    [
+     108.93,
+     "Say it with me."
+    ],
+    [
+     110.62,
+     "Teacher!"
+    ],
+    [
+     114.27,
+     "Great!"
+    ],
+    [
+     114.91,
+     "The person who helps you learn at school."
+    ],
+    [
+     119.26,
+     "Teacher!"
+    ],
+    [
+     121.27,
+     "Quick check."
+    ],
+    [
+     122.48,
+     "Pause the video and choose."
+    ],
+    [
+     126.61,
+     "Hello!"
+    ],
+    [
+     127.51,
+     "Well done."
+    ],
+    [
+     129.55,
+     "Now let's make a sentence."
+    ],
+    [
+     132.1,
+     "I am Ali."
+    ],
+    [
+     134.33,
+     "I am Ali."
+    ],
+    [
+     138.51,
+     "Hello!"
+    ],
+    [
+     139.42,
+     "I am Ben."
+    ],
+    [
+     141.34,
+     "Your turn."
+    ],
+    [
+     142.42,
+     "Hello!"
+    ],
+    [
+     143.06,
+     "I am Ben."
+    ],
+    [
+     147.38,
+     "Yes!"
+    ],
+    [
+     147.91,
+     "Hello!"
+    ],
+    [
+     148.7,
+     "I am Ben."
+    ],
+    [
+     150.83,
+     "Hello!"
+    ],
+    [
+     151.53,
+     "My name is Mia."
+    ],
+    [
+     153.83,
+     "Your turn."
+    ],
+    [
+     154.84,
+     "Hello!"
+    ],
+    [
+     155.45,
+     "My name is Mia."
+    ],
+    [
+     160.31,
+     "Yes!"
+    ],
+    [
+     160.73,
+     "Hello!"
+    ],
+    [
+     161.35,
+     "My name is Mia."
+    ],
+    [
+     163.85,
+     "Hello!"
+    ],
+    [
+     164.51,
+     "I am Miss Rose."
+    ],
+    [
+     166.71,
+     "Your turn."
+    ],
+    [
+     167.74,
+     "Hello!"
+    ],
+    [
+     168.36,
+     "I am Miss Rose."
+    ],
+    [
+     173.25,
+     "Yes!"
+    ],
+    [
+     173.66,
+     "Hello!"
+    ],
+    [
+     174.27,
+     "I am Miss Rose."
+    ],
+    [
+     176.74,
+     "Listen and point."
+    ],
+    [
+     178.36,
+     "Where is the picture?"
+    ],
+    [
+     180.91,
+     "Point to hello."
+    ],
+    [
+     182.58,
+     "Hello."
+    ],
+    [
+     185.2,
+     "Here it is!"
+    ],
+    [
+     186.73,
+     "Hello."
+    ],
+    [
+     188.12,
+     "Point to goodbye."
+    ],
+    [
+     189.93,
+     "Goodbye."
+    ],
+    [
+     192.73,
+     "Here it is!"
+    ],
+    [
+     194.15,
+     "Goodbye."
+    ],
+    [
+     195.74,
+     "Point to the boy."
+    ],
+    [
+     197.42,
+     "The boy."
+    ],
+    [
+     200.17,
+     "Here it is!"
+    ],
+    [
+     201.6,
+     "The boy."
+    ],
+    [
+     203.2,
+     "Point to the girl."
+    ],
+    [
+     204.87,
+     "The girl."
+    ],
+    [
+     207.66,
+     "Here it is!"
+    ],
+    [
+     208.9,
+     "The girl."
+    ],
+    [
+     210.46,
+     "Point to the friend."
+    ],
+    [
+     212.42,
+     "The friend."
+    ],
+    [
+     215.45,
+     "Here it is!"
+    ],
+    [
+     216.63,
+     "The friend."
+    ],
+    [
+     218.35,
+     "Point to the teacher."
+    ],
+    [
+     220.54,
+     "The teacher."
+    ],
+    [
+     223.75,
+     "Here it is!"
+    ],
+    [
+     225.01,
+     "The teacher."
+    ],
+    [
+     226.94,
+     "Now listen to a little story."
+    ],
+    [
+     229.79,
+     "Mia says: Hello!"
+    ],
+    [
+     231.37,
+     "My name is Mia."
+    ],
+    [
+     233.4,
+     "Say it with me."
+    ],
+    [
+     234.91,
+     "Hello!"
+    ],
+    [
+     235.51,
+     "My name is Mia."
+    ],
+    [
+     239.98,
+     "Ben says: Hello, Mia!"
+    ],
+    [
+     241.98,
+     "I am Ben."
+    ],
+    [
+     243.39,
+     "Say it with me."
+    ],
+    [
+     244.89,
+     "Hello, Mia!"
+    ],
+    [
+     245.99,
+     "I am Ben."
+    ],
+    [
+     249.84,
+     "Mia says: Is she your teacher?"
+    ],
+    [
+     253.08,
+     "Say it with me."
+    ],
+    [
+     254.5,
+     "Is she your teacher?"
+    ],
+    [
+     259.35,
+     "Ben says: Yes."
+    ],
+    [
+     260.76,
+     "She is Miss Rose."
+    ],
+    [
+     263.02,
+     "Say it with me."
+    ],
+    [
+     264.49,
+     "Yes."
+    ],
+    [
+     264.89,
+     "She is Miss Rose."
+    ],
+    [
+     269.51,
+     "Mia says: Goodbye, Ben!"
+    ],
+    [
+     272.33,
+     "Say it with me."
+    ],
+    [
+     273.89,
+     "Goodbye, Ben!"
+    ],
+    [
+     278.2,
+     "Ben says: Goodbye, Mia!"
+    ],
+    [
+     281.45,
+     "Say it with me."
+    ],
+    [
+     283.0,
+     "Goodbye, Mia!"
+    ],
+    [
+     287.29,
+     "One more question."
+    ],
+    [
+     288.97,
+     "Pause the video and choose."
+    ],
+    [
+     292.9,
+     "Mia!"
+    ],
+    [
+     293.51,
+     "Well done."
+    ],
+    [
+     295.57,
+     "Let's say all our words again."
+    ],
+    [
+     298.92,
+     "Hello!"
+    ],
+    [
+     301.89,
+     "Goodbye!"
+    ],
+    [
+     304.85,
+     "Boy!"
+    ],
+    [
+     308.04,
+     "Girl!"
+    ],
+    [
+     310.95,
+     "Friend!"
+    ],
+    [
+     314.44,
+     "Teacher!"
+    ],
+    [
+     317.32,
+     "What did we learn today?"
+    ],
+    [
+     319.83,
+     "New words: hello, goodbye, boy, girl, friend, teacher."
+    ],
+    [
+     325.62,
+     "We said: I am Ali."
+    ],
+    [
+     328.49,
+     "And we read: Hello, Ben."
+    ],
+    [
+     331.49,
+     "You did a great job!"
+    ],
+    [
+     333.55,
+     "Goodbye!"
+    ],
+    [
+     334.37,
+     "See you next time!"
+    ],
+    [
+     337.38,
+     "Well done, shining star! Now practise lesson 1.1 on Camday."
+    ]
+   ],
+   "times": {
+    "1.1-k1": 125.56,
+    "1.1-k2": 291.85
+   },
+   "chapters": [
+    [
+     10.2,
+     "Hello, friends!"
+    ],
+    [
+     18.8,
+     "Hello"
+    ],
+    [
+     36.2,
+     "Goodbye"
+    ],
+    [
+     52.98,
+     "Boy"
+    ],
+    [
+     68.68,
+     "Girl"
+    ],
+    [
+     85.25,
+     "Friend"
+    ],
+    [
+     102.4,
+     "Teacher"
+    ],
+    [
+     121.02,
+     "Quick check"
+    ],
+    [
+     129.3,
+     "I am… / My name is…"
+    ],
+    [
+     138.26,
+     "Say it with me"
+    ],
+    [
+     150.58,
+     "Say it with me"
+    ],
+    [
+     163.6,
+     "Say it with me"
+    ],
+    [
+     176.49,
+     "Listen and point"
+    ],
+    [
+     226.69,
+     "Hello, Ben!"
+    ],
+    [
+     239.72,
+     "Hello, Ben!"
+    ],
+    [
+     249.59,
+     "Hello, Ben!"
+    ],
+    [
+     259.1,
+     "Hello, Ben!"
+    ],
+    [
+     269.26,
+     "Hello, Ben!"
+    ],
+    [
+     277.95,
+     "Hello, Ben!"
+    ],
+    [
+     287.04,
+     "Your turn"
+    ],
+    [
+     295.32,
+     "All our words"
+    ],
+    [
+     317.07,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "1.1-k1": 102.4,
+    "1.1-k2": 277.95
+   },
+   "up": true,
+   "burned": true
+  },
+  "2.1": {
+   "src": "media/mv/e1/2-1.mp4?v=21217187",
+   "poster": "media/mv/e1/2-1_poster.jpg",
+   "srt": "media/mv/e1/2-1.srt",
+   "dur": 337.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.24,
+     "I'm Puddle."
+    ],
+    [
+     4.5,
+     "Stage 1 English."
+    ],
+    [
+     6.33,
+     "Lesson 2.1: My family."
+    ],
+    [
+     10.15,
+     "Hello!"
+    ],
+    [
+     10.76,
+     "Today we learn: My family."
+    ],
+    [
+     13.95,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     18.2,
+     "Look!"
+    ],
+    [
+     18.98,
+     "A mother."
+    ],
+    [
+     20.94,
+     "Mother."
+    ],
+    [
+     22.03,
+     "Mother."
+    ],
+    [
+     24.27,
+     "Say it with me."
+    ],
+    [
+     25.95,
+     "Mother!"
+    ],
+    [
+     29.48,
+     "Great!"
+    ],
+    [
+     30.15,
+     "Your mum."
+    ],
+    [
+     31.17,
+     "Mother!"
+    ],
+    [
+     33.11,
+     "Look!"
+    ],
+    [
+     33.86,
+     "A father."
+    ],
+    [
+     35.75,
+     "Father."
+    ],
+    [
+     36.86,
+     "Father."
+    ],
+    [
+     39.12,
+     "Say it with me."
+    ],
+    [
+     40.87,
+     "Father!"
+    ],
+    [
+     44.44,
+     "Great!"
+    ],
+    [
+     45.13,
+     "Your dad."
+    ],
+    [
+     46.17,
+     "Father!"
+    ],
+    [
+     48.13,
+     "Look!"
+    ],
+    [
+     48.85,
+     "A sister."
+    ],
+    [
+     50.69,
+     "Sister."
+    ],
+    [
+     51.83,
+     "Sister."
+    ],
+    [
+     54.13,
+     "Say it with me."
+    ],
+    [
+     55.96,
+     "Sister!"
+    ],
+    [
+     59.57,
+     "Great!"
+    ],
+    [
+     60.18,
+     "A girl in your family."
+    ],
+    [
+     62.4,
+     "Sister!"
+    ],
+    [
+     64.26,
+     "Look!"
+    ],
+    [
+     64.91,
+     "A brother."
+    ],
+    [
+     66.77,
+     "Brother."
+    ],
+    [
+     67.99,
+     "Brother."
+    ],
+    [
+     70.35,
+     "Say it with me."
+    ],
+    [
+     72.01,
+     "Brother!"
+    ],
+    [
+     75.64,
+     "Great!"
+    ],
+    [
+     76.24,
+     "A boy in your family."
+    ],
+    [
+     78.34,
+     "Brother!"
+    ],
+    [
+     80.29,
+     "Look!"
+    ],
+    [
+     81.04,
+     "A baby."
+    ],
+    [
+     82.63,
+     "Baby."
+    ],
+    [
+     83.68,
+     "Baby."
+    ],
+    [
+     85.88,
+     "Say it with me."
+    ],
+    [
+     87.68,
+     "Baby!"
+    ],
+    [
+     91.03,
+     "Great!"
+    ],
+    [
+     91.68,
+     "A very small child."
+    ],
+    [
+     93.72,
+     "Baby!"
+    ],
+    [
+     95.41,
+     "Look!"
+    ],
+    [
+     96.07,
+     "A grandma."
+    ],
+    [
+     97.94,
+     "Grandma."
+    ],
+    [
+     99.19,
+     "Grandma."
+    ],
+    [
+     101.58,
+     "Say it with me."
+    ],
+    [
+     103.36,
+     "Grandma!"
+    ],
+    [
+     107.05,
+     "Great!"
+    ],
+    [
+     107.56,
+     "Your mum's or dad's mum."
+    ],
+    [
+     109.58,
+     "Grandma!"
+    ],
+    [
+     111.41,
+     "Quick check."
+    ],
+    [
+     112.59,
+     "Pause the video and choose."
+    ],
+    [
+     116.66,
+     "Mother!"
+    ],
+    [
+     117.6,
+     "Well done."
+    ],
+    [
+     119.49,
+     "Now let's make a sentence."
+    ],
+    [
+     121.9,
+     "This is my mother."
+    ],
+    [
+     124.91,
+     "This is my mother."
+    ],
+    [
+     129.62,
+     "This is my mother."
+    ],
+    [
+     132.5,
+     "Your turn."
+    ],
+    [
+     133.47,
+     "This is my mother."
+    ],
+    [
+     138.56,
+     "Yes!"
+    ],
+    [
+     139.03,
+     "This is my mother."
+    ],
+    [
+     142.1,
+     "This is my father."
+    ],
+    [
+     144.78,
+     "Your turn."
+    ],
+    [
+     145.82,
+     "This is my father."
+    ],
+    [
+     151.05,
+     "Yes!"
+    ],
+    [
+     151.52,
+     "This is my father."
+    ],
+    [
+     154.6,
+     "This is my baby brother."
+    ],
+    [
+     157.71,
+     "Your turn."
+    ],
+    [
+     158.69,
+     "This is my baby brother."
+    ],
+    [
+     164.39,
+     "Yes!"
+    ],
+    [
+     164.81,
+     "This is my baby brother."
+    ],
+    [
+     168.28,
+     "Listen and point."
+    ],
+    [
+     169.97,
+     "Where is the picture?"
+    ],
+    [
+     172.61,
+     "Point to the mother."
+    ],
+    [
+     174.59,
+     "The mother."
+    ],
+    [
+     177.63,
+     "Here it is!"
+    ],
+    [
+     178.9,
+     "The mother."
+    ],
+    [
+     180.71,
+     "Point to the father."
+    ],
+    [
+     182.69,
+     "The father."
+    ],
+    [
+     185.73,
+     "Here it is!"
+    ],
+    [
+     187.05,
+     "The father."
+    ],
+    [
+     188.92,
+     "Point to the sister."
+    ],
+    [
+     190.81,
+     "The sister."
+    ],
+    [
+     193.8,
+     "Here it is!"
+    ],
+    [
+     195.06,
+     "The sister."
+    ],
+    [
+     196.87,
+     "Point to the brother."
+    ],
+    [
+     198.72,
+     "The brother."
+    ],
+    [
+     201.73,
+     "Here it is!"
+    ],
+    [
+     202.91,
+     "The brother."
+    ],
+    [
+     204.75,
+     "Point to the baby."
+    ],
+    [
+     206.39,
+     "The baby."
+    ],
+    [
+     209.16,
+     "Here it is!"
+    ],
+    [
+     210.5,
+     "The baby."
+    ],
+    [
+     212.15,
+     "Point to the grandma."
+    ],
+    [
+     214.26,
+     "The grandma."
+    ],
+    [
+     217.41,
+     "Here it is!"
+    ],
+    [
+     218.67,
+     "The grandma."
+    ],
+    [
+     220.6,
+     "Now listen to a little story."
+    ],
+    [
+     223.61,
+     "This is my family."
+    ],
+    [
+     226.02,
+     "Say it with me."
+    ],
+    [
+     227.54,
+     "This is my family."
+    ],
+    [
+     232.31,
+     "This is my mother."
+    ],
+    [
+     234.13,
+     "She is tall."
+    ],
+    [
+     235.89,
+     "Say it with me."
+    ],
+    [
+     237.41,
+     "This is my mother."
+    ],
+    [
+     239.23,
+     "She is tall."
+    ],
+    [
+     243.4,
+     "This is my father."
+    ],
+    [
+     245.13,
+     "He is funny."
+    ],
+    [
+     246.83,
+     "Say it with me."
+    ],
+    [
+     248.31,
+     "This is my father."
+    ],
+    [
+     250.08,
+     "He is funny."
+    ],
+    [
+     254.21,
+     "This is my sister, Lily."
+    ],
+    [
+     257.25,
+     "Say it with me."
+    ],
+    [
+     258.73,
+     "This is my sister, Lily."
+    ],
+    [
+     264.05,
+     "And this is our baby."
+    ],
+    [
+     266.03,
+     "He is sleeping."
+    ],
+    [
+     267.99,
+     "Say it with me."
+    ],
+    [
+     269.41,
+     "And this is our baby."
+    ],
+    [
+     271.4,
+     "He is sleeping."
+    ],
+    [
+     275.77,
+     "One more question."
+    ],
+    [
+     277.66,
+     "Pause the video and choose."
+    ],
+    [
+     281.91,
+     "The mother!"
+    ],
+    [
+     283.23,
+     "Well done."
+    ],
+    [
+     284.98,
+     "Let's say all our words again."
+    ],
+    [
+     288.37,
+     "Mother!"
+    ],
+    [
+     291.58,
+     "Father!"
+    ],
+    [
+     294.5,
+     "Sister!"
+    ],
+    [
+     298.11,
+     "Brother!"
+    ],
+    [
+     301.05,
+     "Baby!"
+    ],
+    [
+     303.93,
+     "Grandma!"
+    ],
+    [
+     307.36,
+     "What did we learn today?"
+    ],
+    [
+     310.12,
+     "New words: mother, father, sister, brother, baby, grandma."
+    ],
+    [
+     316.34,
+     "We said: This is my mother."
+    ],
+    [
+     319.58,
+     "And we read: My family."
+    ],
+    [
+     322.69,
+     "You did a great job!"
+    ],
+    [
+     324.78,
+     "Goodbye!"
+    ],
+    [
+     325.61,
+     "See you next time!"
+    ],
+    [
+     328.65,
+     "Well done, shining star! Now practise lesson 2.1 on Camday."
+    ]
+   ],
+   "times": {
+    "2.1-k1": 115.61,
+    "2.1-k2": 280.86
+   },
+   "chapters": [
+    [
+     9.9,
+     "My family"
+    ],
+    [
+     17.95,
+     "Mother"
+    ],
+    [
+     32.86,
+     "Father"
+    ],
+    [
+     47.88,
+     "Sister"
+    ],
+    [
+     64.01,
+     "Brother"
+    ],
+    [
+     80.04,
+     "Baby"
+    ],
+    [
+     95.16,
+     "Grandma"
+    ],
+    [
+     111.16,
+     "Quick check"
+    ],
+    [
+     119.24,
+     "This is my…"
+    ],
+    [
+     129.37,
+     "Say it with me"
+    ],
+    [
+     141.85,
+     "Say it with me"
+    ],
+    [
+     154.35,
+     "Say it with me"
+    ],
+    [
+     168.03,
+     "Listen and point"
+    ],
+    [
+     220.35,
+     "My family"
+    ],
+    [
+     232.06,
+     "My family"
+    ],
+    [
+     243.15,
+     "My family"
+    ],
+    [
+     253.96,
+     "My family"
+    ],
+    [
+     263.8,
+     "My family"
+    ],
+    [
+     275.52,
+     "Your turn"
+    ],
+    [
+     284.73,
+     "All our words"
+    ],
+    [
+     307.11,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "2.1-k1": 95.16,
+    "2.1-k2": 263.8
+   },
+   "up": true,
+   "burned": true
+  },
+  "2.2": {
+   "src": "media/mv/e1/2-2.mp4?v=18679624",
+   "poster": "media/mv/e1/2-2_poster.jpg",
+   "srt": "media/mv/e1/2-2.srt",
+   "dur": 337.96,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.24,
+     "I'm Puddle."
+    ],
+    [
+     4.5,
+     "Stage 1 English."
+    ],
+    [
+     6.33,
+     "Lesson 2.2: Food at home."
+    ],
+    [
+     10.5,
+     "Hello!"
+    ],
+    [
+     11.12,
+     "Today we learn: Food at home."
+    ],
+    [
+     14.67,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     18.96,
+     "Look!"
+    ],
+    [
+     19.71,
+     "An apple."
+    ],
+    [
+     21.6,
+     "Apple."
+    ],
+    [
+     22.6,
+     "Apple."
+    ],
+    [
+     24.74,
+     "Say it with me."
+    ],
+    [
+     26.47,
+     "Apple!"
+    ],
+    [
+     29.91,
+     "Great!"
+    ],
+    [
+     30.52,
+     "A round fruit, red or green."
+    ],
+    [
+     33.38,
+     "Apple!"
+    ],
+    [
+     35.14,
+     "Look!"
+    ],
+    [
+     35.83,
+     "A banana."
+    ],
+    [
+     37.62,
+     "Banana."
+    ],
+    [
+     38.74,
+     "Banana."
+    ],
+    [
+     41.0,
+     "Say it with me."
+    ],
+    [
+     42.76,
+     "Banana!"
+    ],
+    [
+     46.33,
+     "Great!"
+    ],
+    [
+     47.01,
+     "A long yellow fruit."
+    ],
+    [
+     49.24,
+     "Banana!"
+    ],
+    [
+     51.18,
+     "Look!"
+    ],
+    [
+     52.04,
+     "Bread."
+    ],
+    [
+     53.63,
+     "Bread."
+    ],
+    [
+     54.65,
+     "Bread."
+    ],
+    [
+     56.83,
+     "Say it with me."
+    ],
+    [
+     58.7,
+     "Bread!"
+    ],
+    [
+     62.2,
+     "Great!"
+    ],
+    [
+     62.81,
+     "You make toast and sandwiches with it."
+    ],
+    [
+     66.69,
+     "Bread!"
+    ],
+    [
+     68.45,
+     "Look!"
+    ],
+    [
+     69.42,
+     "Milk."
+    ],
+    [
+     70.94,
+     "Milk."
+    ],
+    [
+     71.92,
+     "Milk."
+    ],
+    [
+     74.05,
+     "Say it with me."
+    ],
+    [
+     75.88,
+     "Milk!"
+    ],
+    [
+     79.24,
+     "Great!"
+    ],
+    [
+     79.87,
+     "A white drink from cows."
+    ],
+    [
+     82.35,
+     "Milk!"
+    ],
+    [
+     84.02,
+     "Look!"
+    ],
+    [
+     84.82,
+     "An egg."
+    ],
+    [
+     86.5,
+     "Egg."
+    ],
+    [
+     87.42,
+     "Egg."
+    ],
+    [
+     89.5,
+     "Say it with me."
+    ],
+    [
+     91.52,
+     "Egg!"
+    ],
+    [
+     94.8,
+     "Great!"
+    ],
+    [
+     95.38,
+     "Hens lay it; you can cook it."
+    ],
+    [
+     98.15,
+     "Egg!"
+    ],
+    [
+     99.68,
+     "Look!"
+    ],
+    [
+     100.68,
+     "Rice."
+    ],
+    [
+     102.22,
+     "Rice."
+    ],
+    [
+     103.2,
+     "Rice."
+    ],
+    [
+     105.32,
+     "Say it with me."
+    ],
+    [
+     107.2,
+     "Rice!"
+    ],
+    [
+     110.57,
+     "Great!"
+    ],
+    [
+     111.2,
+     "Small white grains you cook and eat."
+    ],
+    [
+     114.95,
+     "Rice!"
+    ],
+    [
+     116.62,
+     "Quick check."
+    ],
+    [
+     117.82,
+     "Pause the video and choose."
+    ],
+    [
+     121.94,
+     "Apple!"
+    ],
+    [
+     122.82,
+     "Well done."
+    ],
+    [
+     124.84,
+     "Now let's make a sentence."
+    ],
+    [
+     127.45,
+     "I like apples."
+    ],
+    [
+     130.2,
+     "I like apples."
+    ],
+    [
+     134.77,
+     "I like apples."
+    ],
+    [
+     137.03,
+     "Your turn."
+    ],
+    [
+     138.16,
+     "I like apples."
+    ],
+    [
+     143.09,
+     "Yes!"
+    ],
+    [
+     143.64,
+     "I like apples."
+    ],
+    [
+     146.5,
+     "I like bananas."
+    ],
+    [
+     148.82,
+     "Your turn."
+    ],
+    [
+     149.92,
+     "I like bananas."
+    ],
+    [
+     154.91,
+     "Yes!"
+    ],
+    [
+     155.43,
+     "I like bananas."
+    ],
+    [
+     158.33,
+     "I don't like eggs."
+    ],
+    [
+     161.04,
+     "Your turn."
+    ],
+    [
+     162.07,
+     "I don't like eggs."
+    ],
+    [
+     167.27,
+     "Yes!"
+    ],
+    [
+     167.74,
+     "I don't like eggs."
+    ],
+    [
+     170.79,
+     "Listen and point."
+    ],
+    [
+     172.6,
+     "Where is the picture?"
+    ],
+    [
+     175.4,
+     "Point to the apple."
+    ],
+    [
+     177.32,
+     "The apple."
+    ],
+    [
+     180.28,
+     "Here it is!"
+    ],
+    [
+     181.61,
+     "The apple."
+    ],
+    [
+     183.36,
+     "Point to the banana."
+    ],
+    [
+     185.46,
+     "The banana."
+    ],
+    [
+     188.56,
+     "Here it is!"
+    ],
+    [
+     189.86,
+     "The banana."
+    ],
+    [
+     191.7,
+     "Point to bread."
+    ],
+    [
+     193.42,
+     "Bread."
+    ],
+    [
+     196.06,
+     "Here it is!"
+    ],
+    [
+     197.46,
+     "Bread."
+    ],
+    [
+     198.78,
+     "Point to milk."
+    ],
+    [
+     200.55,
+     "Milk."
+    ],
+    [
+     203.14,
+     "Here it is!"
+    ],
+    [
+     204.51,
+     "Milk."
+    ],
+    [
+     205.68,
+     "Point to the egg."
+    ],
+    [
+     207.44,
+     "The egg."
+    ],
+    [
+     210.21,
+     "Here it is!"
+    ],
+    [
+     211.6,
+     "The egg."
+    ],
+    [
+     213.16,
+     "Point to rice."
+    ],
+    [
+     214.83,
+     "Rice."
+    ],
+    [
+     217.38,
+     "Here it is!"
+    ],
+    [
+     218.8,
+     "Rice."
+    ],
+    [
+     219.99,
+     "Now listen to a little story."
+    ],
+    [
+     222.8,
+     "It is lunch time."
+    ],
+    [
+     225.0,
+     "Say it with me."
+    ],
+    [
+     226.53,
+     "It is lunch time."
+    ],
+    [
+     231.22,
+     "Grandma has rice and eggs."
+    ],
+    [
+     234.43,
+     "Say it with me."
+    ],
+    [
+     235.97,
+     "Grandma has rice and eggs."
+    ],
+    [
+     241.59,
+     "Sam likes rice."
+    ],
+    [
+     244.18,
+     "Say it with me."
+    ],
+    [
+     245.75,
+     "Sam likes rice."
+    ],
+    [
+     250.27,
+     "Sam does not like eggs."
+    ],
+    [
+     253.47,
+     "Say it with me."
+    ],
+    [
+     254.99,
+     "Sam does not like eggs."
+    ],
+    [
+     260.27,
+     "He has a banana and a cup of milk."
+    ],
+    [
+     264.04,
+     "Say it with me."
+    ],
+    [
+     265.51,
+     "He has a banana and a cup of milk."
+    ],
+    [
+     271.8,
+     "Yum!"
+    ],
+    [
+     273.62,
+     "Say it with me."
+    ],
+    [
+     275.63,
+     "Yum!"
+    ],
+    [
+     279.12,
+     "One more question."
+    ],
+    [
+     280.94,
+     "Pause the video and choose."
+    ],
+    [
+     285.07,
+     "Lunch time!"
+    ],
+    [
+     286.28,
+     "Well done."
+    ],
+    [
+     287.93,
+     "Let's say all our words again."
+    ],
+    [
+     291.28,
+     "Apple!"
+    ],
+    [
+     294.03,
+     "Banana!"
+    ],
+    [
+     297.38,
+     "Bread!"
+    ],
+    [
+     300.27,
+     "Milk!"
+    ],
+    [
+     303.29,
+     "Egg!"
+    ],
+    [
+     305.97,
+     "Rice!"
+    ],
+    [
+     308.93,
+     "What did we learn today?"
+    ],
+    [
+     311.67,
+     "New words: apple, banana, bread, milk, egg, rice."
+    ],
+    [
+     317.04,
+     "We said: I like apples."
+    ],
+    [
+     319.96,
+     "And we read: Lunch with Grandma."
+    ],
+    [
+     323.69,
+     "You did a great job!"
+    ],
+    [
+     325.78,
+     "Goodbye!"
+    ],
+    [
+     326.61,
+     "See you next time!"
+    ],
+    [
+     329.64,
+     "Well done, shining star! Now practise lesson 2.2 on Camday."
+    ]
+   ],
+   "times": {
+    "2.2-k1": 120.89,
+    "2.2-k2": 284.02
+   },
+   "chapters": [
+    [
+     10.25,
+     "Food at home"
+    ],
+    [
+     18.71,
+     "Apple"
+    ],
+    [
+     34.89,
+     "Banana"
+    ],
+    [
+     50.93,
+     "Bread"
+    ],
+    [
+     68.2,
+     "Milk"
+    ],
+    [
+     83.77,
+     "Egg"
+    ],
+    [
+     99.44,
+     "Rice"
+    ],
+    [
+     116.37,
+     "Quick check"
+    ],
+    [
+     124.59,
+     "I like… / I don't like…"
+    ],
+    [
+     134.52,
+     "Say it with me"
+    ],
+    [
+     146.25,
+     "Say it with me"
+    ],
+    [
+     158.08,
+     "Say it with me"
+    ],
+    [
+     170.54,
+     "Listen and point"
+    ],
+    [
+     219.74,
+     "Lunch with Grandma"
+    ],
+    [
+     230.97,
+     "Lunch with Grandma"
+    ],
+    [
+     241.34,
+     "Lunch with Grandma"
+    ],
+    [
+     250.02,
+     "Lunch with Grandma"
+    ],
+    [
+     260.02,
+     "Lunch with Grandma"
+    ],
+    [
+     271.55,
+     "Lunch with Grandma"
+    ],
+    [
+     278.87,
+     "Your turn"
+    ],
+    [
+     287.69,
+     "All our words"
+    ],
+    [
+     308.68,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "2.2-k1": 99.44,
+    "2.2-k2": 271.55
+   },
+   "up": true,
+   "burned": true
+  },
+  "3.1": {
+   "src": "media/mv/e1/3-1.mp4?v=22669906",
+   "poster": "media/mv/e1/3-1_poster.jpg",
+   "srt": "media/mv/e1/3-1.srt",
+   "dur": 344.76,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.24,
+     "I'm Puddle."
+    ],
+    [
+     4.51,
+     "Stage 1 English."
+    ],
+    [
+     6.35,
+     "Lesson 3.1: My toys."
+    ],
+    [
+     9.95,
+     "Hello!"
+    ],
+    [
+     10.53,
+     "Today we learn: My toys."
+    ],
+    [
+     13.4,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     17.64,
+     "Look!"
+    ],
+    [
+     18.41,
+     "A ball."
+    ],
+    [
+     20.04,
+     "Ball."
+    ],
+    [
+     20.95,
+     "Ball."
+    ],
+    [
+     23.0,
+     "Say it with me."
+    ],
+    [
+     24.96,
+     "Ball!"
+    ],
+    [
+     28.36,
+     "Great!"
+    ],
+    [
+     28.94,
+     "A round toy you kick or throw."
+    ],
+    [
+     31.86,
+     "Ball!"
+    ],
+    [
+     33.5,
+     "Look!"
+    ],
+    [
+     34.39,
+     "A kite."
+    ],
+    [
+     36.18,
+     "Kite."
+    ],
+    [
+     37.23,
+     "Kite."
+    ],
+    [
+     39.42,
+     "Say it with me."
+    ],
+    [
+     41.35,
+     "Kite!"
+    ],
+    [
+     44.75,
+     "Great!"
+    ],
+    [
+     45.36,
+     "It flies in the wind on a long string."
+    ],
+    [
+     49.21,
+     "Kite!"
+    ],
+    [
+     50.87,
+     "Look!"
+    ],
+    [
+     51.73,
+     "A doll."
+    ],
+    [
+     53.48,
+     "Doll."
+    ],
+    [
+     54.54,
+     "Doll."
+    ],
+    [
+     56.74,
+     "Say it with me."
+    ],
+    [
+     58.66,
+     "Doll!"
+    ],
+    [
+     62.05,
+     "Great!"
+    ],
+    [
+     62.68,
+     "A toy that looks like a small person."
+    ],
+    [
+     66.55,
+     "Doll!"
+    ],
+    [
+     68.23,
+     "Look!"
+    ],
+    [
+     69.11,
+     "A car."
+    ],
+    [
+     70.71,
+     "Car."
+    ],
+    [
+     71.3,
+     "Car."
+    ],
+    [
+     73.04,
+     "Say it with me."
+    ],
+    [
+     75.01,
+     "Car!"
+    ],
+    [
+     78.29,
+     "Great!"
+    ],
+    [
+     78.85,
+     "A toy that has four wheels."
+    ],
+    [
+     81.37,
+     "Car!"
+    ],
+    [
+     82.89,
+     "Look!"
+    ],
+    [
+     83.67,
+     "A teddy."
+    ],
+    [
+     85.47,
+     "Teddy."
+    ],
+    [
+     86.42,
+     "Teddy."
+    ],
+    [
+     88.51,
+     "Say it with me."
+    ],
+    [
+     90.17,
+     "Teddy!"
+    ],
+    [
+     93.58,
+     "Great!"
+    ],
+    [
+     94.2,
+     "A soft toy bear."
+    ],
+    [
+     95.85,
+     "Teddy!"
+    ],
+    [
+     97.62,
+     "Look!"
+    ],
+    [
+     98.52,
+     "Blocks."
+    ],
+    [
+     100.33,
+     "Blocks."
+    ],
+    [
+     101.35,
+     "Blocks."
+    ],
+    [
+     103.53,
+     "Say it with me."
+    ],
+    [
+     105.3,
+     "Blocks!"
+    ],
+    [
+     108.89,
+     "Great!"
+    ],
+    [
+     109.53,
+     "You build towers with them."
+    ],
+    [
+     112.42,
+     "Blocks!"
+    ],
+    [
+     114.32,
+     "Quick check."
+    ],
+    [
+     115.5,
+     "Pause the video and choose."
+    ],
+    [
+     119.56,
+     "Ball!"
+    ],
+    [
+     120.25,
+     "Well done."
+    ],
+    [
+     122.16,
+     "Now let's make a sentence."
+    ],
+    [
+     124.69,
+     "Is it a ball?"
+    ],
+    [
+     125.95,
+     "Yes, it is."
+    ],
+    [
+     128.37,
+     "Is it a ball?"
+    ],
+    [
+     129.8,
+     "Yes, it is."
+    ],
+    [
+     133.75,
+     "Is it a ball?"
+    ],
+    [
+     135.1,
+     "Yes, it is."
+    ],
+    [
+     136.78,
+     "Your turn."
+    ],
+    [
+     137.73,
+     "Is it a ball?"
+    ],
+    [
+     138.96,
+     "Yes, it is."
+    ],
+    [
+     143.35,
+     "Yes!"
+    ],
+    [
+     143.72,
+     "Is it a ball?"
+    ],
+    [
+     144.9,
+     "Yes, it is."
+    ],
+    [
+     146.86,
+     "Is it a kite?"
+    ],
+    [
+     148.11,
+     "No, it isn't."
+    ],
+    [
+     149.37,
+     "It's a car."
+    ],
+    [
+     150.98,
+     "Your turn."
+    ],
+    [
+     151.96,
+     "Is it a kite?"
+    ],
+    [
+     153.23,
+     "No, it isn't."
+    ],
+    [
+     154.5,
+     "It's a car."
+    ],
+    [
+     158.93,
+     "Yes!"
+    ],
+    [
+     159.3,
+     "Is it a kite?"
+    ],
+    [
+     160.5,
+     "No, it isn't."
+    ],
+    [
+     161.7,
+     "It's a car."
+    ],
+    [
+     163.66,
+     "Is it a teddy?"
+    ],
+    [
+     165.07,
+     "Yes, it is."
+    ],
+    [
+     166.73,
+     "Your turn."
+    ],
+    [
+     167.7,
+     "Is it a teddy?"
+    ],
+    [
+     169.07,
+     "Yes, it is."
+    ],
+    [
+     173.49,
+     "Yes!"
+    ],
+    [
+     173.86,
+     "Is it a teddy?"
+    ],
+    [
+     175.16,
+     "Yes, it is."
+    ],
+    [
+     177.13,
+     "Listen and point."
+    ],
+    [
+     178.86,
+     "Where is the picture?"
+    ],
+    [
+     181.55,
+     "Point to the ball."
+    ],
+    [
+     183.18,
+     "The ball."
+    ],
+    [
+     185.95,
+     "Here it is!"
+    ],
+    [
+     187.19,
+     "The ball."
+    ],
+    [
+     188.76,
+     "Point to the kite."
+    ],
+    [
+     190.49,
+     "The kite."
+    ],
+    [
+     193.31,
+     "Here it is!"
+    ],
+    [
+     194.63,
+     "The kite."
+    ],
+    [
+     196.26,
+     "Point to the doll."
+    ],
+    [
+     198.02,
+     "The doll."
+    ],
+    [
+     200.84,
+     "Here it is!"
+    ],
+    [
+     202.2,
+     "The doll."
+    ],
+    [
+     203.85,
+     "Point to the car."
+    ],
+    [
+     205.67,
+     "The car."
+    ],
+    [
+     208.47,
+     "Here it is!"
+    ],
+    [
+     209.88,
+     "The car."
+    ],
+    [
+     211.45,
+     "Point to the teddy."
+    ],
+    [
+     213.3,
+     "The teddy."
+    ],
+    [
+     216.22,
+     "Here it is!"
+    ],
+    [
+     217.45,
+     "The teddy."
+    ],
+    [
+     219.12,
+     "Point to blocks."
+    ],
+    [
+     220.98,
+     "Blocks."
+    ],
+    [
+     223.75,
+     "Here it is!"
+    ],
+    [
+     225.17,
+     "Blocks."
+    ],
+    [
+     226.62,
+     "Now listen to a little story."
+    ],
+    [
+     229.47,
+     "Dad says: Look!"
+    ],
+    [
+     230.95,
+     "A box for you."
+    ],
+    [
+     232.87,
+     "Say it with me."
+    ],
+    [
+     234.33,
+     "Look!"
+    ],
+    [
+     234.81,
+     "A box for you."
+    ],
+    [
+     239.12,
+     "Ana says: Is it a doll?"
+    ],
+    [
+     242.05,
+     "Say it with me."
+    ],
+    [
+     243.51,
+     "Is it a doll?"
+    ],
+    [
+     247.72,
+     "Dad says: No, it isn't."
+    ],
+    [
+     250.77,
+     "Say it with me."
+    ],
+    [
+     252.25,
+     "No, it isn't."
+    ],
+    [
+     256.48,
+     "Ana says: Is it a ball?"
+    ],
+    [
+     259.38,
+     "Say it with me."
+    ],
+    [
+     260.84,
+     "Is it a ball?"
+    ],
+    [
+     265.06,
+     "Dad says: No, it isn't."
+    ],
+    [
+     267.17,
+     "Look!"
+    ],
+    [
+     268.18,
+     "Say it with me."
+    ],
+    [
+     269.68,
+     "No, it isn't."
+    ],
+    [
+     270.98,
+     "Look!"
+    ],
+    [
+     274.43,
+     "Ana says: Oh!"
+    ],
+    [
+     275.6,
+     "It's a kite!"
+    ],
+    [
+     276.68,
+     "Thank you!"
+    ],
+    [
+     278.12,
+     "Say it with me."
+    ],
+    [
+     279.65,
+     "Oh!"
+    ],
+    [
+     279.95,
+     "It's a kite!"
+    ],
+    [
+     281.17,
+     "Thank you!"
+    ],
+    [
+     285.14,
+     "One more question."
+    ],
+    [
+     286.97,
+     "Pause the video and choose."
+    ],
+    [
+     291.12,
+     "Dad!"
+    ],
+    [
+     291.75,
+     "Well done."
+    ],
+    [
+     293.87,
+     "Let's say all our words again."
+    ],
+    [
+     297.31,
+     "Ball!"
+    ],
+    [
+     300.24,
+     "Kite!"
+    ],
+    [
+     303.05,
+     "Doll!"
+    ],
+    [
+     306.06,
+     "Car!"
+    ],
+    [
+     309.09,
+     "Teddy!"
+    ],
+    [
+     312.09,
+     "Blocks!"
+    ],
+    [
+     315.4,
+     "What did we learn today?"
+    ],
+    [
+     318.16,
+     "New words: ball, kite, doll, car, teddy, blocks."
+    ],
+    [
+     323.47,
+     "We said: Is it a ball?"
+    ],
+    [
+     325.5,
+     "Yes, it is."
+    ],
+    [
+     327.07,
+     "And we read: What is in the box."
+    ],
+    [
+     330.59,
+     "You did a great job!"
+    ],
+    [
+     332.67,
+     "Goodbye!"
+    ],
+    [
+     333.5,
+     "See you next time!"
+    ],
+    [
+     336.53,
+     "Well done, shining star! Now practise lesson 3.1 on Camday."
+    ]
+   ],
+   "times": {
+    "3.1-k1": 118.51,
+    "3.1-k2": 290.07
+   },
+   "chapters": [
+    [
+     9.7,
+     "My toys"
+    ],
+    [
+     17.39,
+     "Ball"
+    ],
+    [
+     33.25,
+     "Kite"
+    ],
+    [
+     50.62,
+     "Doll"
+    ],
+    [
+     67.98,
+     "Car"
+    ],
+    [
+     82.64,
+     "Teddy"
+    ],
+    [
+     97.37,
+     "Blocks"
+    ],
+    [
+     114.07,
+     "Quick check"
+    ],
+    [
+     121.91,
+     "Is it a…? Yes, it is. / No, it isn't."
+    ],
+    [
+     133.5,
+     "Say it with me"
+    ],
+    [
+     146.61,
+     "Say it with me"
+    ],
+    [
+     163.41,
+     "Say it with me"
+    ],
+    [
+     176.88,
+     "Listen and point"
+    ],
+    [
+     226.37,
+     "What is in the box?"
+    ],
+    [
+     238.87,
+     "What is in the box?"
+    ],
+    [
+     247.47,
+     "What is in the box?"
+    ],
+    [
+     256.23,
+     "What is in the box?"
+    ],
+    [
+     264.81,
+     "What is in the box?"
+    ],
+    [
+     274.18,
+     "What is in the box?"
+    ],
+    [
+     284.89,
+     "Your turn"
+    ],
+    [
+     293.62,
+     "All our words"
+    ],
+    [
+     315.15,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "3.1-k1": 97.37,
+    "3.1-k2": 274.18
+   },
+   "up": true,
+   "burned": true
+  },
+  "3.2": {
+   "src": "media/mv/e1/3-2.mp4?v=14946481",
+   "poster": "media/mv/e1/3-2_poster.jpg",
+   "srt": "media/mv/e1/3-2.srt",
+   "dur": 321.92,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.17,
+     "I'm Puddle."
+    ],
+    [
+     4.4,
+     "Stage 1 English."
+    ],
+    [
+     6.18,
+     "Lesson 3.2: Where is the duck?"
+    ],
+    [
+     10.83,
+     "Hello!"
+    ],
+    [
+     11.43,
+     "Today we learn: Where is the duck?"
+    ],
+    [
+     15.39,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     19.77,
+     "Look!"
+    ],
+    [
+     20.82,
+     "In."
+    ],
+    [
+     22.0,
+     "In."
+    ],
+    [
+     22.84,
+     "In."
+    ],
+    [
+     24.82,
+     "Say it with me."
+    ],
+    [
+     26.89,
+     "In!"
+    ],
+    [
+     30.05,
+     "Great!"
+    ],
+    [
+     30.74,
+     "Inside something."
+    ],
+    [
+     32.67,
+     "In!"
+    ],
+    [
+     34.16,
+     "Look!"
+    ],
+    [
+     35.17,
+     "On."
+    ],
+    [
+     36.33,
+     "On."
+    ],
+    [
+     36.79,
+     "On."
+    ],
+    [
+     38.4,
+     "Say it with me."
+    ],
+    [
+     40.36,
+     "On!"
+    ],
+    [
+     43.51,
+     "Great!"
+    ],
+    [
+     44.16,
+     "On top of something."
+    ],
+    [
+     46.32,
+     "On!"
+    ],
+    [
+     47.8,
+     "Look!"
+    ],
+    [
+     48.52,
+     "Under."
+    ],
+    [
+     49.94,
+     "Under."
+    ],
+    [
+     50.83,
+     "Under."
+    ],
+    [
+     52.87,
+     "Say it with me."
+    ],
+    [
+     54.66,
+     "Under!"
+    ],
+    [
+     58.12,
+     "Great!"
+    ],
+    [
+     58.8,
+     "Below something."
+    ],
+    [
+     60.6,
+     "Under!"
+    ],
+    [
+     62.43,
+     "Look!"
+    ],
+    [
+     63.31,
+     "A box."
+    ],
+    [
+     64.92,
+     "Box."
+    ],
+    [
+     65.88,
+     "Box."
+    ],
+    [
+     67.99,
+     "Say it with me."
+    ],
+    [
+     69.78,
+     "Box!"
+    ],
+    [
+     73.01,
+     "Great!"
+    ],
+    [
+     73.63,
+     "A thing you put toys in."
+    ],
+    [
+     76.11,
+     "Box!"
+    ],
+    [
+     77.67,
+     "Look!"
+    ],
+    [
+     78.56,
+     "A bed."
+    ],
+    [
+     80.17,
+     "Bed."
+    ],
+    [
+     81.03,
+     "Bed."
+    ],
+    [
+     83.03,
+     "Say it with me."
+    ],
+    [
+     85.05,
+     "Bed!"
+    ],
+    [
+     88.34,
+     "Great!"
+    ],
+    [
+     88.98,
+     "You sleep in it."
+    ],
+    [
+     90.71,
+     "Bed!"
+    ],
+    [
+     92.3,
+     "Look!"
+    ],
+    [
+     93.1,
+     "A table."
+    ],
+    [
+     94.94,
+     "Table."
+    ],
+    [
+     95.95,
+     "Table."
+    ],
+    [
+     98.12,
+     "Say it with me."
+    ],
+    [
+     99.93,
+     "Table!"
+    ],
+    [
+     103.41,
+     "Great!"
+    ],
+    [
+     104.03,
+     "You eat and work at it."
+    ],
+    [
+     106.39,
+     "Table!"
+    ],
+    [
+     108.16,
+     "Quick check."
+    ],
+    [
+     109.35,
+     "Pause the video and choose."
+    ],
+    [
+     113.44,
+     "In!"
+    ],
+    [
+     113.94,
+     "Well done."
+    ],
+    [
+     116.16,
+     "Now let's make a sentence."
+    ],
+    [
+     118.6,
+     "The duck is in the box."
+    ],
+    [
+     122.11,
+     "The duck is in the box."
+    ],
+    [
+     127.26,
+     "The duck is in the box."
+    ],
+    [
+     130.23,
+     "Your turn."
+    ],
+    [
+     131.23,
+     "The duck is in the box."
+    ],
+    [
+     136.88,
+     "Yes!"
+    ],
+    [
+     137.29,
+     "The duck is in the box."
+    ],
+    [
+     140.61,
+     "The duck is on the box."
+    ],
+    [
+     143.57,
+     "Your turn."
+    ],
+    [
+     144.55,
+     "The duck is on the box."
+    ],
+    [
+     150.14,
+     "Yes!"
+    ],
+    [
+     150.54,
+     "The duck is on the box."
+    ],
+    [
+     153.82,
+     "The duck is under the table."
+    ],
+    [
+     157.03,
+     "Your turn."
+    ],
+    [
+     158.05,
+     "The duck is under the table."
+    ],
+    [
+     164.24,
+     "Yes!"
+    ],
+    [
+     164.63,
+     "The duck is under the table."
+    ],
+    [
+     168.3,
+     "Listen and point."
+    ],
+    [
+     170.0,
+     "Where is the picture?"
+    ],
+    [
+     172.64,
+     "Point to in."
+    ],
+    [
+     174.37,
+     "In."
+    ],
+    [
+     176.75,
+     "Here it is!"
+    ],
+    [
+     178.37,
+     "In."
+    ],
+    [
+     179.36,
+     "Point to on."
+    ],
+    [
+     180.87,
+     "On."
+    ],
+    [
+     183.2,
+     "Here it is!"
+    ],
+    [
+     184.89,
+     "On."
+    ],
+    [
+     185.9,
+     "Point to under."
+    ],
+    [
+     187.73,
+     "Under."
+    ],
+    [
+     190.42,
+     "Here it is!"
+    ],
+    [
+     191.88,
+     "Under."
+    ],
+    [
+     193.22,
+     "Point to the box."
+    ],
+    [
+     195.03,
+     "The box."
+    ],
+    [
+     197.83,
+     "Here it is!"
+    ],
+    [
+     199.25,
+     "The box."
+    ],
+    [
+     200.83,
+     "Point to the bed."
+    ],
+    [
+     202.3,
+     "The bed."
+    ],
+    [
+     204.94,
+     "Here it is!"
+    ],
+    [
+     206.34,
+     "The bed."
+    ],
+    [
+     207.91,
+     "Point to the table."
+    ],
+    [
+     209.86,
+     "The table."
+    ],
+    [
+     212.83,
+     "Here it is!"
+    ],
+    [
+     214.11,
+     "The table."
+    ],
+    [
+     215.83,
+     "Now listen to a little story."
+    ],
+    [
+     218.71,
+     "Where is Duck?"
+    ],
+    [
+     220.66,
+     "Say it with me."
+    ],
+    [
+     222.16,
+     "Where is Duck?"
+    ],
+    [
+     226.51,
+     "Is Duck in the box?"
+    ],
+    [
+     228.7,
+     "No."
+    ],
+    [
+     229.6,
+     "Say it with me."
+    ],
+    [
+     231.12,
+     "Is Duck in the box?"
+    ],
+    [
+     233.05,
+     "No."
+    ],
+    [
+     236.31,
+     "Is Duck on the bed?"
+    ],
+    [
+     238.63,
+     "No."
+    ],
+    [
+     239.55,
+     "Say it with me."
+    ],
+    [
+     241.02,
+     "Is Duck on the bed?"
+    ],
+    [
+     242.89,
+     "No."
+    ],
+    [
+     246.14,
+     "Is Duck under the table?"
+    ],
+    [
+     248.59,
+     "Yes!"
+    ],
+    [
+     249.55,
+     "Say it with me."
+    ],
+    [
+     251.04,
+     "Is Duck under the table?"
+    ],
+    [
+     253.42,
+     "Yes!"
+    ],
+    [
+     256.77,
+     "Hello, Duck!"
+    ],
+    [
+     258.95,
+     "Say it with me."
+    ],
+    [
+     260.48,
+     "Hello, Duck!"
+    ],
+    [
+     264.66,
+     "One more question."
+    ],
+    [
+     266.35,
+     "Pause the video and choose."
+    ],
+    [
+     270.3,
+     "No!"
+    ],
+    [
+     270.82,
+     "Well done."
+    ],
+    [
+     273.1,
+     "Let's say all our words again."
+    ],
+    [
+     276.29,
+     "In!"
+    ],
+    [
+     279.19,
+     "On!"
+    ],
+    [
+     281.92,
+     "Under!"
+    ],
+    [
+     284.75,
+     "Box!"
+    ],
+    [
+     287.79,
+     "Bed!"
+    ],
+    [
+     290.59,
+     "Table!"
+    ],
+    [
+     293.94,
+     "What did we learn today?"
+    ],
+    [
+     296.73,
+     "New words: in, on, under, box, bed, table."
+    ],
+    [
+     301.21,
+     "We said: The duck is in the box."
+    ],
+    [
+     304.63,
+     "And we read: Where is Duck."
+    ],
+    [
+     307.74,
+     "You did a great job!"
+    ],
+    [
+     309.78,
+     "Goodbye!"
+    ],
+    [
+     310.6,
+     "See you next time!"
+    ],
+    [
+     313.58,
+     "Well done, shining star! Now practise lesson 3.2 on Camday."
+    ]
+   ],
+   "times": {
+    "3.2-k1": 112.39,
+    "3.2-k2": 269.25
+   },
+   "chapters": [
+    [
+     10.58,
+     "Where is the duck?"
+    ],
+    [
+     19.52,
+     "In"
+    ],
+    [
+     33.91,
+     "On"
+    ],
+    [
+     47.55,
+     "Under"
+    ],
+    [
+     62.18,
+     "Box"
+    ],
+    [
+     77.42,
+     "Bed"
+    ],
+    [
+     92.05,
+     "Table"
+    ],
+    [
+     107.91,
+     "Quick check"
+    ],
+    [
+     115.91,
+     "in / on / under"
+    ],
+    [
+     127.01,
+     "Say it with me"
+    ],
+    [
+     140.36,
+     "Say it with me"
+    ],
+    [
+     153.57,
+     "Say it with me"
+    ],
+    [
+     168.05,
+     "Listen and point"
+    ],
+    [
+     215.58,
+     "Where is Duck?"
+    ],
+    [
+     226.26,
+     "Where is Duck?"
+    ],
+    [
+     236.06,
+     "Where is Duck?"
+    ],
+    [
+     245.88,
+     "Where is Duck?"
+    ],
+    [
+     256.52,
+     "Where is Duck?"
+    ],
+    [
+     264.4,
+     "Your turn"
+    ],
+    [
+     272.85,
+     "All our words"
+    ],
+    [
+     293.69,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "3.2-k1": 92.05,
+    "3.2-k2": 256.52
+   },
+   "up": true,
+   "burned": true
+  },
+  "4.1": {
+   "src": "media/mv/e1/4-1.mp4?v=21565923",
+   "poster": "media/mv/e1/4-1_poster.jpg",
+   "srt": "media/mv/e1/4-1.srt",
+   "dur": 335.48,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.24,
+     "I'm Puddle."
+    ],
+    [
+     4.5,
+     "Stage 1 English."
+    ],
+    [
+     6.33,
+     "Lesson 4.1: Colours."
+    ],
+    [
+     9.92,
+     "Hello!"
+    ],
+    [
+     10.55,
+     "Today we learn: Colours."
+    ],
+    [
+     13.61,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     17.87,
+     "Look!"
+    ],
+    [
+     18.92,
+     "Red."
+    ],
+    [
+     20.3,
+     "Red."
+    ],
+    [
+     21.24,
+     "Red."
+    ],
+    [
+     23.33,
+     "Say it with me."
+    ],
+    [
+     25.37,
+     "Red!"
+    ],
+    [
+     28.66,
+     "Great!"
+    ],
+    [
+     29.29,
+     "The colour of a strawberry."
+    ],
+    [
+     32.11,
+     "Red!"
+    ],
+    [
+     33.68,
+     "Look!"
+    ],
+    [
+     34.58,
+     "Blue."
+    ],
+    [
+     36.03,
+     "Blue."
+    ],
+    [
+     37.1,
+     "Blue."
+    ],
+    [
+     39.31,
+     "Say it with me."
+    ],
+    [
+     41.23,
+     "Blue!"
+    ],
+    [
+     44.62,
+     "Great!"
+    ],
+    [
+     45.22,
+     "The colour of the sky on a sunny day."
+    ],
+    [
+     48.94,
+     "Blue!"
+    ],
+    [
+     50.6,
+     "Look!"
+    ],
+    [
+     51.44,
+     "Yellow."
+    ],
+    [
+     53.18,
+     "Yellow."
+    ],
+    [
+     54.35,
+     "Yellow."
+    ],
+    [
+     56.68,
+     "Say it with me."
+    ],
+    [
+     58.37,
+     "Yellow!"
+    ],
+    [
+     61.91,
+     "Great!"
+    ],
+    [
+     62.52,
+     "The colour of a banana."
+    ],
+    [
+     64.86,
+     "Yellow!"
+    ],
+    [
+     66.72,
+     "Look!"
+    ],
+    [
+     67.55,
+     "Green."
+    ],
+    [
+     69.1,
+     "Green."
+    ],
+    [
+     70.24,
+     "Green."
+    ],
+    [
+     72.53,
+     "Say it with me."
+    ],
+    [
+     74.4,
+     "Green!"
+    ],
+    [
+     77.9,
+     "Great!"
+    ],
+    [
+     78.55,
+     "The colour of grass."
+    ],
+    [
+     80.74,
+     "Green!"
+    ],
+    [
+     82.54,
+     "Look!"
+    ],
+    [
+     83.35,
+     "Pink."
+    ],
+    [
+     84.7,
+     "Pink."
+    ],
+    [
+     85.63,
+     "Pink."
+    ],
+    [
+     87.7,
+     "Say it with me."
+    ],
+    [
+     89.55,
+     "Pink!"
+    ],
+    [
+     92.92,
+     "Great!"
+    ],
+    [
+     93.55,
+     "A light red colour."
+    ],
+    [
+     95.55,
+     "Pink!"
+    ],
+    [
+     97.23,
+     "Look!"
+    ],
+    [
+     98.09,
+     "Orange."
+    ],
+    [
+     99.84,
+     "Orange."
+    ],
+    [
+     100.91,
+     "Orange."
+    ],
+    [
+     103.14,
+     "Say it with me."
+    ],
+    [
+     104.96,
+     "Orange!"
+    ],
+    [
+     108.56,
+     "Great!"
+    ],
+    [
+     109.21,
+     "The colour of an orange."
+    ],
+    [
+     111.81,
+     "Orange!"
+    ],
+    [
+     113.71,
+     "Quick check."
+    ],
+    [
+     114.96,
+     "Pause the video and choose."
+    ],
+    [
+     119.15,
+     "Red!"
+    ],
+    [
+     119.81,
+     "Well done."
+    ],
+    [
+     122.03,
+     "Now let's make a sentence."
+    ],
+    [
+     124.55,
+     "The sun is yellow."
+    ],
+    [
+     127.65,
+     "The sun is yellow."
+    ],
+    [
+     132.54,
+     "It is red."
+    ],
+    [
+     134.82,
+     "Your turn."
+    ],
+    [
+     136.06,
+     "It is red."
+    ],
+    [
+     140.64,
+     "Yes!"
+    ],
+    [
+     141.28,
+     "It is red."
+    ],
+    [
+     143.82,
+     "It is blue."
+    ],
+    [
+     146.01,
+     "Your turn."
+    ],
+    [
+     147.2,
+     "It is blue."
+    ],
+    [
+     151.86,
+     "Yes!"
+    ],
+    [
+     152.44,
+     "It is blue."
+    ],
+    [
+     154.97,
+     "It is yellow."
+    ],
+    [
+     157.62,
+     "Your turn."
+    ],
+    [
+     158.77,
+     "It is yellow."
+    ],
+    [
+     163.62,
+     "Yes!"
+    ],
+    [
+     164.18,
+     "It is yellow."
+    ],
+    [
+     166.95,
+     "Listen and point."
+    ],
+    [
+     168.69,
+     "Where is the picture?"
+    ],
+    [
+     171.39,
+     "Point to red."
+    ],
+    [
+     173.21,
+     "Red."
+    ],
+    [
+     175.72,
+     "Here it is!"
+    ],
+    [
+     177.17,
+     "Red."
+    ],
+    [
+     178.25,
+     "Point to blue."
+    ],
+    [
+     179.92,
+     "Blue."
+    ],
+    [
+     182.46,
+     "Here it is!"
+    ],
+    [
+     183.94,
+     "Blue."
+    ],
+    [
+     185.16,
+     "Point to yellow."
+    ],
+    [
+     186.94,
+     "Yellow."
+    ],
+    [
+     189.67,
+     "Here it is!"
+    ],
+    [
+     191.16,
+     "Yellow."
+    ],
+    [
+     192.66,
+     "Point to green."
+    ],
+    [
+     194.28,
+     "Green."
+    ],
+    [
+     196.87,
+     "Here it is!"
+    ],
+    [
+     198.35,
+     "Green."
+    ],
+    [
+     199.7,
+     "Point to pink."
+    ],
+    [
+     201.47,
+     "Pink."
+    ],
+    [
+     204.05,
+     "Here it is!"
+    ],
+    [
+     205.5,
+     "Pink."
+    ],
+    [
+     206.71,
+     "Point to orange."
+    ],
+    [
+     208.56,
+     "Orange."
+    ],
+    [
+     211.31,
+     "Here it is!"
+    ],
+    [
+     212.78,
+     "Orange."
+    ],
+    [
+     214.26,
+     "Now listen to a little story."
+    ],
+    [
+     217.16,
+     "I have got six paints."
+    ],
+    [
+     219.91,
+     "Say it with me."
+    ],
+    [
+     221.45,
+     "I have got six paints."
+    ],
+    [
+     226.66,
+     "Red, blue and yellow."
+    ],
+    [
+     229.68,
+     "Say it with me."
+    ],
+    [
+     231.1,
+     "Red, blue and yellow."
+    ],
+    [
+     236.03,
+     "Green, pink and orange."
+    ],
+    [
+     239.26,
+     "Say it with me."
+    ],
+    [
+     240.76,
+     "Green, pink and orange."
+    ],
+    [
+     246.0,
+     "I paint a big yellow sun."
+    ],
+    [
+     249.2,
+     "Say it with me."
+    ],
+    [
+     250.72,
+     "I paint a big yellow sun."
+    ],
+    [
+     256.21,
+     "I paint a green tree."
+    ],
+    [
+     258.88,
+     "Say it with me."
+    ],
+    [
+     260.4,
+     "I paint a green tree."
+    ],
+    [
+     265.47,
+     "Look!"
+    ],
+    [
+     265.92,
+     "It is a picture of my garden."
+    ],
+    [
+     269.13,
+     "Say it with me."
+    ],
+    [
+     270.63,
+     "Look!"
+    ],
+    [
+     271.13,
+     "It is a picture of my garden."
+    ],
+    [
+     276.99,
+     "One more question."
+    ],
+    [
+     278.89,
+     "Pause the video and choose."
+    ],
+    [
+     283.13,
+     "Six!"
+    ],
+    [
+     283.78,
+     "Well done."
+    ],
+    [
+     285.96,
+     "Let's say all our words again."
+    ],
+    [
+     289.28,
+     "Red!"
+    ],
+    [
+     292.27,
+     "Blue!"
+    ],
+    [
+     295.09,
+     "Yellow!"
+    ],
+    [
+     298.0,
+     "Green!"
+    ],
+    [
+     300.86,
+     "Pink!"
+    ],
+    [
+     303.67,
+     "Orange!"
+    ],
+    [
+     306.72,
+     "What did we learn today?"
+    ],
+    [
+     309.65,
+     "New words: red, blue, yellow, green, pink, orange."
+    ],
+    [
+     315.12,
+     "We said: The sun is yellow."
+    ],
+    [
+     318.39,
+     "And we read: My paints."
+    ],
+    [
+     321.48,
+     "You did a great job!"
+    ],
+    [
+     323.53,
+     "Goodbye!"
+    ],
+    [
+     324.34,
+     "See you next time!"
+    ],
+    [
+     327.33,
+     "Well done, shining star! Now practise lesson 4.1 on Camday."
+    ]
+   ],
+   "times": {
+    "4.1-k1": 118.1,
+    "4.1-k2": 282.08
+   },
+   "chapters": [
+    [
+     9.67,
+     "Colours"
+    ],
+    [
+     17.62,
+     "Red"
+    ],
+    [
+     33.43,
+     "Blue"
+    ],
+    [
+     50.34,
+     "Yellow"
+    ],
+    [
+     66.47,
+     "Green"
+    ],
+    [
+     82.29,
+     "Pink"
+    ],
+    [
+     96.98,
+     "Orange"
+    ],
+    [
+     113.47,
+     "Quick check"
+    ],
+    [
+     121.78,
+     "It is…"
+    ],
+    [
+     132.29,
+     "Say it with me"
+    ],
+    [
+     143.57,
+     "Say it with me"
+    ],
+    [
+     154.72,
+     "Say it with me"
+    ],
+    [
+     166.7,
+     "Listen and point"
+    ],
+    [
+     214.01,
+     "My paints"
+    ],
+    [
+     226.41,
+     "My paints"
+    ],
+    [
+     235.78,
+     "My paints"
+    ],
+    [
+     245.75,
+     "My paints"
+    ],
+    [
+     255.96,
+     "My paints"
+    ],
+    [
+     265.22,
+     "My paints"
+    ],
+    [
+     276.74,
+     "Your turn"
+    ],
+    [
+     285.71,
+     "All our words"
+    ],
+    [
+     306.47,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "4.1-k1": 96.98,
+    "4.1-k2": 265.22
+   },
+   "up": true,
+   "burned": true
+  },
+  "4.2": {
+   "src": "media/mv/e1/4-2.mp4?v=24229815",
+   "poster": "media/mv/e1/4-2_poster.jpg",
+   "srt": "media/mv/e1/4-2.srt",
+   "dur": 335.72,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.2,
+     "I'm Puddle."
+    ],
+    [
+     4.45,
+     "Stage 1 English."
+    ],
+    [
+     6.26,
+     "Lesson 4.2: My clothes."
+    ],
+    [
+     10.16,
+     "Hello!"
+    ],
+    [
+     10.77,
+     "Today we learn: My clothes."
+    ],
+    [
+     14.06,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     18.53,
+     "Look!"
+    ],
+    [
+     19.31,
+     "A hat."
+    ],
+    [
+     20.8,
+     "Hat."
+    ],
+    [
+     21.75,
+     "Hat."
+    ],
+    [
+     23.84,
+     "Say it with me."
+    ],
+    [
+     25.81,
+     "Hat!"
+    ],
+    [
+     29.09,
+     "Great!"
+    ],
+    [
+     29.69,
+     "You wear it on your head."
+    ],
+    [
+     32.2,
+     "Hat!"
+    ],
+    [
+     33.76,
+     "Look!"
+    ],
+    [
+     34.66,
+     "Shoes."
+    ],
+    [
+     36.3,
+     "Shoes."
+    ],
+    [
+     37.3,
+     "Shoes."
+    ],
+    [
+     39.45,
+     "Say it with me."
+    ],
+    [
+     41.22,
+     "Shoes!"
+    ],
+    [
+     44.68,
+     "Great!"
+    ],
+    [
+     45.31,
+     "You wear them on your feet."
+    ],
+    [
+     48.13,
+     "Shoes!"
+    ],
+    [
+     49.9,
+     "Look!"
+    ],
+    [
+     50.66,
+     "A dress."
+    ],
+    [
+     52.43,
+     "Dress."
+    ],
+    [
+     53.48,
+     "Dress."
+    ],
+    [
+     55.68,
+     "Say it with me."
+    ],
+    [
+     57.5,
+     "Dress!"
+    ],
+    [
+     60.97,
+     "Great!"
+    ],
+    [
+     61.57,
+     "A girl's clothes in one piece, from top to knees."
+    ],
+    [
+     66.47,
+     "Dress!"
     ],
     [
      68.22,
      "Look!"
     ],
     [
-     68.97,
-     "A crayon."
+     69.0,
+     "A T-shirt."
     ],
     [
-     70.87,
-     "Crayon."
+     71.11,
+     "T-shirt."
     ],
     [
-     71.78,
-     "Crayon."
+     72.28,
+     "T-shirt."
     ],
     [
-     73.84,
+     74.6,
      "Say it with me."
     ],
     [
-     75.6,
-     "Crayon!"
+     76.28,
+     "T-shirt!"
     ],
     [
-     79.18,
+     79.93,
      "Great!"
     ],
     [
-     79.79,
-     "You colour pictures with it."
+     80.54,
+     "A top with short arms."
     ],
     [
-     82.66,
-     "Crayon!"
+     82.79,
+     "T-shirt!"
     ],
     [
-     84.53,
+     84.76,
      "Look!"
     ],
     [
-     85.32,
-     "A ruler."
+     85.69,
+     "Socks."
     ],
     [
-     87.15,
-     "Ruler."
+     87.36,
+     "Socks."
     ],
     [
-     88.21,
-     "Ruler."
+     88.46,
+     "Socks."
     ],
     [
-     90.43,
+     90.72,
      "Say it with me."
     ],
     [
-     92.25,
-     "Ruler!"
+     92.52,
+     "Socks!"
     ],
     [
-     95.73,
+     95.99,
      "Great!"
     ],
     [
-     96.37,
-     "You draw straight lines with it."
+     96.58,
+     "You wear them on your feet, in your shoes."
     ],
     [
-     99.79,
-     "Ruler!"
+     100.71,
+     "Socks!"
     ],
     [
-     101.58,
+     102.45,
      "Look!"
     ],
     [
-     102.3,
-     "A chair."
+     103.25,
+     "A coat."
     ],
     [
-     103.99,
-     "Chair."
+     104.93,
+     "Coat."
     ],
     [
-     105.04,
-     "Chair."
+     105.88,
+     "Coat."
     ],
     [
-     107.23,
+     107.98,
      "Say it with me."
     ],
     [
-     109.02,
-     "Chair!"
+     109.94,
+     "Coat!"
     ],
     [
-     112.49,
+     113.34,
      "Great!"
     ],
     [
-     113.1,
-     "You sit on it."
+     113.95,
+     "You wear it over your clothes when it is cold."
     ],
     [
-     114.54,
-     "Chair!"
+     118.64,
+     "Coat!"
     ],
     [
-     116.31,
+     120.3,
      "Quick check."
     ],
     [
-     117.5,
+     121.4,
      "Pause the video and choose."
     ],
     [
-     121.58,
-     "Pencil!"
+     125.29,
+     "Hat!"
     ],
     [
-     122.55,
+     125.94,
      "Well done."
     ],
     [
-     124.5,
+     128.14,
      "Now let's make a sentence."
     ],
     [
-     126.85,
-     "I can see a book."
+     130.59,
+     "I am wearing a hat."
     ],
     [
-     129.74,
-     "I can see a book."
+     133.73,
+     "I am wearing a hat."
     ],
     [
-     134.65,
-     "I can see a pencil."
+     138.59,
+     "I am wearing a hat."
     ],
     [
-     137.3,
+     141.15,
      "Your turn."
     ],
     [
-     138.27,
-     "I can see a pencil."
+     142.14,
+     "I am wearing a hat."
     ],
     [
-     143.25,
+     147.36,
      "Yes!"
     ],
     [
-     143.71,
-     "I can see a pencil."
+     147.76,
+     "I am wearing a hat."
     ],
     [
-     146.85,
-     "I can see a bag."
+     150.62,
+     "I am wearing a coat."
     ],
     [
-     149.47,
+     153.15,
      "Your turn."
     ],
     [
-     150.52,
-     "I can see a bag."
+     154.14,
+     "I am wearing a coat."
     ],
     [
-     155.35,
+     159.46,
      "Yes!"
     ],
     [
-     155.83,
-     "I can see a bag."
+     159.88,
+     "I am wearing a coat."
     ],
     [
-     158.7,
-     "I can see a book."
+     162.93,
+     "I am wearing shoes."
     ],
     [
-     161.23,
+     165.57,
      "Your turn."
     ],
     [
-     162.24,
-     "I can see a book."
+     166.61,
+     "I am wearing shoes."
     ],
     [
-     167.1,
+     171.94,
      "Yes!"
     ],
     [
-     167.59,
-     "I can see a book."
+     172.39,
+     "I am wearing shoes."
     ],
     [
-     170.61,
+     175.49,
      "Listen and point."
     ],
     [
-     172.31,
+     177.14,
      "Where is the picture?"
     ],
     [
-     174.96,
-     "Point to the pencil."
+     179.73,
+     "Point to the hat."
     ],
     [
-     176.8,
-     "The pencil."
+     181.41,
+     "The hat."
     ],
     [
-     179.76,
+     184.15,
      "Here it is!"
     ],
     [
-     180.98,
-     "The pencil."
+     185.37,
+     "The hat."
     ],
     [
-     182.75,
-     "Point to the book."
+     186.8,
+     "Point to shoes."
     ],
     [
-     184.38,
-     "The book."
+     188.35,
+     "Shoes."
     ],
     [
-     187.15,
+     190.92,
      "Here it is!"
     ],
     [
-     188.55,
-     "The book."
+     192.33,
+     "Shoes."
     ],
     [
-     190.26,
-     "Point to the bag."
+     193.64,
+     "Point to the dress."
     ],
     [
-     191.89,
-     "The bag."
+     195.36,
+     "The dress."
     ],
     [
-     194.61,
+     198.22,
      "Here it is!"
     ],
     [
-     196.03,
-     "The bag."
+     199.37,
+     "The dress."
     ],
     [
-     197.62,
-     "Point to the crayon."
+     200.97,
+     "Point to the T-shirt."
     ],
     [
-     199.44,
-     "The crayon."
+     203.02,
+     "The T-shirt."
     ],
     [
-     202.4,
+     206.14,
      "Here it is!"
     ],
     [
-     203.68,
-     "The crayon."
+     207.21,
+     "The T-shirt."
     ],
     [
-     205.5,
-     "Point to the ruler."
+     208.92,
+     "Point to socks."
     ],
     [
-     207.32,
-     "The ruler."
+     210.71,
+     "Socks."
     ],
     [
-     210.22,
+     213.38,
      "Here it is!"
     ],
     [
-     211.56,
-     "The ruler."
+     214.93,
+     "Socks."
     ],
     [
-     213.32,
-     "Point to the chair."
+     216.32,
+     "Point to the coat."
     ],
     [
-     215.12,
-     "The chair."
+     218.07,
+     "The coat."
     ],
     [
-     218.02,
+     220.9,
      "Here it is!"
     ],
     [
-     219.38,
-     "The chair."
+     222.23,
+     "The coat."
     ],
     [
-     221.17,
+     223.88,
      "Now listen to a little story."
     ],
     [
-     224.04,
-     "This is my classroom."
+     226.79,
+     "It is raining."
     ],
     [
-     226.67,
+     228.74,
      "Say it with me."
     ],
     [
-     228.2,
-     "This is my classroom."
+     230.21,
+     "It is raining."
     ],
     [
-     233.3,
-     "I can see a big table."
+     234.53,
+     "Leo is wearing a blue coat."
     ],
     [
-     235.95,
+     237.81,
      "Say it with me."
     ],
     [
-     237.43,
-     "I can see a big table."
+     239.3,
+     "Leo is wearing a blue coat."
     ],
     [
-     242.55,
-     "I can see a red chair."
+     244.93,
+     "He is wearing a yellow hat."
     ],
     [
-     245.4,
+     247.78,
      "Say it with me."
     ],
     [
-     246.89,
-     "I can see a red chair."
+     249.25,
+     "He is wearing a yellow hat."
     ],
     [
-     252.03,
-     "I can see a book and a pencil."
+     254.83,
+     "He is wearing big red boots."
     ],
     [
-     255.25,
+     258.2,
      "Say it with me."
     ],
     [
-     256.68,
-     "I can see a book and a pencil."
+     259.71,
+     "He is wearing big red boots."
     ],
     [
-     262.5,
-     "My bag is green."
+     265.47,
+     "Splash!"
     ],
     [
-     265.14,
+     266.23,
+     "Leo loves the rain."
+    ],
+    [
+     268.84,
      "Say it with me."
     ],
     [
-     266.64,
-     "My bag is green."
+     270.42,
+     "Splash!"
     ],
     [
-     271.2,
+     271.16,
+     "Leo loves the rain."
+    ],
+    [
+     276.11,
      "One more question."
     ],
     [
-     273.11,
+     278.01,
      "Pause the video and choose."
     ],
     [
-     277.38,
-     "Red!"
+     282.25,
+     "It is raining!"
     ],
     [
-     278.01,
+     283.82,
      "Well done."
     ],
     [
-     280.13,
+     285.48,
      "Let's say all our words again."
     ],
     [
-     283.48,
-     "Pencil!"
+     288.87,
+     "Hat!"
     ],
     [
-     286.44,
-     "Book!"
+     291.79,
+     "Shoes!"
     ],
     [
-     288.93,
-     "Bag!"
-    ],
-    [
-     291.73,
-     "Crayon!"
-    ],
-    [
-     294.77,
-     "Ruler!"
+     295.29,
+     "Dress!"
     ],
     [
      298.06,
-     "Chair!"
+     "T-shirt!"
     ],
     [
-     300.76,
-     "Fantastic!"
+     301.4,
+     "Socks!"
     ],
     [
-     302.1,
+     304.94,
+     "Coat!"
+    ],
+    [
+     307.56,
+     "What did we learn today?"
+    ],
+    [
+     310.2,
+     "New words: hat, shoes, dress, T-shirt, socks, coat."
+    ],
+    [
+     315.63,
+     "We said: I am wearing a hat."
+    ],
+    [
+     318.91,
+     "And we read: Rain."
+    ],
+    [
+     321.61,
+     "You did a great job!"
+    ],
+    [
+     323.68,
      "Goodbye!"
     ],
     [
-     303.71,
-     "Well done, shining star! Now practise lesson 1.2 on Camday."
+     324.51,
+     "See you next time!"
+    ],
+    [
+     327.52,
+     "Well done, shining star! Now practise lesson 4.2 on Camday."
     ]
    ],
    "times": {
-    "1.2-k1": 120.53,
-    "1.2-k2": 276.33
+    "4.2-k1": 124.24,
+    "4.2-k2": 281.2
    },
    "chapters": [
     [
-     10.24,
-     "My classroom"
+     9.91,
+     "My clothes"
     ],
     [
-     18.99,
-     "Pencil"
+     18.28,
+     "Hat"
     ],
     [
-     35.5,
-     "Book"
+     33.51,
+     "Shoes"
     ],
     [
-     52.16,
-     "Bag"
+     49.65,
+     "Dress"
     ],
     [
      67.97,
-     "Crayon"
+     "T-shirt"
     ],
     [
-     84.28,
-     "Ruler"
+     84.51,
+     "Socks"
     ],
     [
-     101.33,
-     "Chair"
+     102.2,
+     "Coat"
     ],
     [
-     116.06,
+     120.05,
      "Quick check"
     ],
     [
-     124.25,
-     "I can see a…"
+     127.89,
+     "I am wearing…"
     ],
     [
-     134.4,
+     138.34,
      "Say it with me"
     ],
     [
-     146.6,
+     150.38,
      "Say it with me"
     ],
     [
-     158.45,
+     162.68,
      "Say it with me"
     ],
     [
-     170.35,
+     175.24,
      "Listen and point"
     ],
     [
-     220.92,
-     "In my classroom"
+     223.63,
+     "Rain!"
     ],
     [
-     233.05,
-     "In my classroom"
+     234.28,
+     "Rain!"
     ],
     [
-     242.3,
-     "In my classroom"
+     244.68,
+     "Rain!"
     ],
     [
-     251.78,
-     "In my classroom"
+     254.59,
+     "Rain!"
     ],
     [
-     262.25,
-     "In my classroom"
+     265.22,
+     "Rain!"
     ],
     [
-     270.95,
+     275.86,
      "Your turn"
     ],
     [
-     279.88,
+     285.24,
      "All our words"
+    ],
+    [
+     307.31,
+     "Today we learned"
     ]
    ],
    "rev": {
-    "1.2-k1": 101.33,
-    "1.2-k2": 262.25
+    "4.2-k1": 102.2,
+    "4.2-k2": 265.22
    },
-   "up": false,
+   "up": true,
    "burned": true
   },
-  "1.1": {
-   "src": "media/mv/e1/1-1.mp4?v=21311804",
-   "poster": "media/mv/e1/1-1_poster.jpg",
-   "srt": "media/mv/e1/1-1.srt",
-   "dur": 345.44,
+  "5.1": {
+   "src": "media/mv/e1/5-1.mp4?v=21108595",
+   "poster": "media/mv/e1/5-1_poster.jpg",
+   "srt": "media/mv/e1/5-1.srt",
+   "dur": 336.52,
    "captions": [
     [
      0.6,
@@ -396927,745 +401991,2821 @@
      "I'm Puddle."
     ],
     [
-     4.48,
+     4.47,
      "Stage 1 English."
     ],
     [
-     6.3,
-     "Lesson 1.1: Hello, friends!"
+     6.29,
+     "Lesson 5.1: Farm animals."
     ],
     [
-     10.68,
+     10.44,
      "Hello!"
     ],
     [
-     11.3,
-     "Today we learn: Hello, friends."
+     11.05,
+     "Today we learn: Farm animals."
     ],
     [
-     15.04,
+     14.59,
      "Listen, look, and say the words with me."
     ],
     [
-     19.33,
+     18.86,
      "Look!"
     ],
     [
-     20.22,
-     "Hello."
+     19.75,
+     "A cow."
     ],
     [
-     21.84,
-     "Hello."
+     21.36,
+     "Cow."
     ],
     [
-     22.86,
-     "Hello."
+     22.28,
+     "Cow."
     ],
     [
-     25.02,
+     24.36,
      "Say it with me."
     ],
     [
-     26.9,
-     "Hello!"
+     26.36,
+     "Cow!"
     ],
     [
-     30.4,
+     29.65,
      "Great!"
     ],
     [
-     31.02,
-     "What you say when you meet someone."
+     30.28,
+     "A big farm animal that gives us milk."
     ],
     [
-     34.63,
-     "Hello!"
+     34.17,
+     "Cow!"
     ],
     [
-     36.4,
+     35.74,
      "Look!"
     ],
     [
-     37.2,
-     "Goodbye."
+     36.56,
+     "A hen."
     ],
     [
-     39.03,
-     "Goodbye."
+     38.1,
+     "Hen."
     ],
     [
-     40.22,
-     "Goodbye."
+     39.05,
+     "Hen."
     ],
     [
-     42.57,
+     41.16,
      "Say it with me."
     ],
     [
-     44.22,
-     "Goodbye!"
+     43.09,
+     "Hen!"
     ],
     [
-     47.86,
+     46.36,
      "Great!"
     ],
     [
-     48.4,
-     "What you say when you go."
+     46.99,
+     "A farm bird that lays eggs."
     ],
     [
-     50.65,
-     "Goodbye!"
+     49.84,
+     "Hen!"
     ],
     [
-     52.52,
+     51.41,
      "Look!"
     ],
     [
-     53.44,
-     "A boy."
+     52.23,
+     "A duck."
     ],
     [
-     55.09,
-     "Boy."
+     53.94,
+     "Duck."
     ],
     [
-     56.03,
-     "Boy."
+     54.97,
+     "Duck."
     ],
     [
-     58.11,
+     57.16,
      "Say it with me."
     ],
     [
-     59.95,
-     "Boy!"
+     59.0,
+     "Duck!"
     ],
     [
-     63.19,
+     62.36,
      "Great!"
     ],
     [
-     63.81,
-     "A young child who will be a man."
+     62.98,
+     "A bird that swims and says quack."
     ],
     [
-     67.08,
-     "Boy!"
+     66.39,
+     "Duck!"
     ],
     [
-     68.64,
+     68.05,
      "Look!"
     ],
     [
-     69.53,
-     "A girl."
+     68.86,
+     "A sheep."
     ],
     [
-     71.32,
-     "Girl."
+     70.71,
+     "Sheep."
     ],
     [
-     72.34,
-     "Girl."
+     71.78,
+     "Sheep."
     ],
     [
-     74.51,
+     73.99,
      "Say it with me."
     ],
     [
-     76.36,
-     "Girl!"
+     75.86,
+     "Sheep!"
     ],
     [
-     79.73,
+     79.35,
      "Great!"
     ],
     [
-     80.35,
-     "A young child who will be a woman."
+     79.9,
+     "A farm animal with soft wool."
     ],
     [
-     83.83,
-     "Girl!"
+     82.53,
+     "Sheep!"
     ],
     [
-     85.49,
+     84.22,
      "Look!"
     ],
     [
-     86.19,
-     "A friend."
+     85.02,
+     "A pig."
     ],
     [
-     88.01,
-     "Friend."
+     86.54,
+     "Pig."
     ],
     [
-     89.13,
-     "Friend."
+     87.27,
+     "Pig."
     ],
     [
-     91.41,
+     89.16,
      "Say it with me."
     ],
     [
-     93.17,
-     "Friend!"
+     90.99,
+     "Pig!"
     ],
     [
-     96.74,
+     94.23,
      "Great!"
     ],
     [
-     97.36,
-     "Someone you like to play with."
+     94.85,
+     "A pink farm animal with a curly tail."
     ],
     [
-     100.44,
-     "Friend!"
+     98.64,
+     "Pig!"
     ],
     [
-     102.3,
+     100.2,
      "Look!"
     ],
     [
-     103.05,
-     "A teacher."
+     101.0,
+     "A horse."
     ],
     [
-     105.09,
-     "Teacher."
+     102.83,
+     "Horse."
     ],
     [
-     106.26,
-     "Teacher."
+     103.83,
+     "Horse."
     ],
     [
-     108.59,
+     105.98,
      "Say it with me."
     ],
     [
-     110.22,
-     "Teacher!"
+     107.85,
+     "Horse!"
     ],
     [
-     113.84,
+     111.34,
      "Great!"
     ],
     [
-     114.45,
-     "The person who helps you learn at school."
+     111.96,
+     "A big animal you can ride."
     ],
     [
-     118.62,
-     "Teacher!"
+     114.63,
+     "Horse!"
     ],
     [
-     120.59,
+     116.4,
      "Quick check."
     ],
     [
-     121.83,
+     117.63,
      "Pause the video and choose."
     ],
     [
-     126.03,
-     "Hello!"
+     121.79,
+     "Cow!"
     ],
     [
-     126.82,
+     122.43,
      "Well done."
     ],
     [
-     128.71,
+     124.56,
      "Now let's make a sentence."
     ],
     [
-     131.1,
-     "I am Ali."
+     127.01,
+     "What is it?"
     ],
     [
-     133.28,
-     "I am Ali."
+     128.04,
+     "It's a cow."
     ],
     [
-     137.5,
-     "Hello!"
+     130.43,
+     "What is it?"
     ],
     [
-     138.37,
-     "I am Ben."
+     131.67,
+     "It's a cow."
     ],
     [
-     140.22,
+     135.66,
+     "What is it?"
+    ],
+    [
+     136.93,
+     "It's a cow."
+    ],
+    [
+     138.75,
      "Your turn."
     ],
     [
-     141.33,
-     "Hello!"
+     139.72,
+     "What is it?"
     ],
     [
-     141.99,
-     "I am Ben."
+     140.79,
+     "It's a cow."
     ],
     [
-     146.34,
+     145.21,
      "Yes!"
     ],
     [
-     146.86,
-     "Hello!"
+     145.63,
+     "What is it?"
     ],
     [
-     147.66,
-     "I am Ben."
+     146.8,
+     "It's a cow."
     ],
     [
-     149.8,
-     "Hello!"
+     148.91,
+     "What is it?"
     ],
     [
-     150.54,
-     "My name is Mia."
+     150.17,
+     "It's a pig."
     ],
     [
-     152.95,
+     151.99,
      "Your turn."
     ],
     [
-     153.98,
-     "Hello!"
+     152.96,
+     "What is it?"
     ],
     [
-     154.6,
-     "My name is Mia."
+     154.02,
+     "It's a pig."
     ],
     [
-     159.49,
+     158.43,
      "Yes!"
     ],
     [
-     159.88,
-     "Hello!"
+     158.8,
+     "What is it?"
     ],
     [
-     160.47,
-     "My name is Mia."
+     159.81,
+     "It's a pig."
     ],
     [
-     162.88,
-     "Hello!"
+     161.78,
+     "What is it?"
     ],
     [
-     163.62,
-     "I am Miss Rose."
+     162.93,
+     "It's a sheep."
     ],
     [
-     166.01,
+     164.84,
      "Your turn."
     ],
     [
-     167.06,
-     "Hello!"
+     165.83,
+     "What is it?"
     ],
     [
-     167.69,
-     "I am Miss Rose."
+     166.91,
+     "It's a sheep."
     ],
     [
-     172.61,
+     171.54,
      "Yes!"
     ],
     [
-     173.04,
-     "Hello!"
+     171.93,
+     "What is it?"
     ],
     [
-     173.68,
-     "I am Miss Rose."
+     172.99,
+     "It's a sheep."
     ],
     [
-     176.23,
+     175.19,
      "Listen and point."
     ],
     [
-     177.89,
+     176.76,
      "Where is the picture?"
     ],
     [
-     180.5,
-     "Point to hello."
+     179.25,
+     "Point to the cow."
     ],
     [
-     182.0,
-     "Hello."
+     181.07,
+     "The cow."
     ],
     [
-     184.55,
+     183.87,
      "Here it is!"
     ],
     [
-     186.07,
-     "Hello."
+     185.35,
+     "The cow."
     ],
     [
-     187.45,
-     "Point to goodbye."
+     186.97,
+     "Point to the hen."
     ],
     [
-     189.27,
-     "Goodbye."
+     188.62,
+     "The hen."
     ],
     [
-     192.08,
+     191.34,
      "Here it is!"
     ],
     [
-     193.54,
-     "Goodbye."
+     192.8,
+     "The hen."
     ],
     [
-     195.15,
-     "Point to the boy."
+     194.42,
+     "Point to the duck."
     ],
     [
-     196.79,
-     "The boy."
+     196.19,
+     "The duck."
     ],
     [
-     199.51,
+     199.03,
      "Here it is!"
     ],
     [
-     200.95,
-     "The boy."
+     200.36,
+     "The duck."
     ],
     [
-     202.55,
-     "Point to the girl."
+     202.01,
+     "Point to the sheep."
     ],
     [
-     204.37,
-     "The girl."
+     203.81,
+     "The sheep."
     ],
     [
-     207.24,
+     206.72,
      "Here it is!"
     ],
     [
-     208.47,
-     "The girl."
+     208.06,
+     "The sheep."
     ],
     [
-     210.03,
-     "Point to the friend."
+     209.83,
+     "Point to the pig."
     ],
     [
-     212.08,
-     "The friend."
+     211.57,
+     "The pig."
     ],
     [
-     215.15,
+     214.33,
      "Here it is!"
     ],
     [
-     216.39,
-     "The friend."
+     215.65,
+     "The pig."
     ],
     [
-     218.17,
-     "Point to the teacher."
+     217.16,
+     "Point to the horse."
     ],
     [
-     219.97,
-     "The teacher."
+     218.95,
+     "The horse."
     ],
     [
-     222.95,
+     221.85,
      "Here it is!"
     ],
     [
-     224.13,
-     "The teacher."
+     223.17,
+     "The horse."
     ],
     [
-     225.98,
+     224.93,
      "Now listen to a little story."
     ],
     [
-     228.92,
-     "Mia says: Hello!"
+     227.88,
+     "Who says moo?"
     ],
     [
-     230.55,
-     "My name is Mia."
+     229.2,
+     "The cow!"
     ],
     [
-     232.62,
+     230.57,
      "Say it with me."
     ],
     [
-     234.13,
-     "Hello!"
+     232.1,
+     "Who says moo?"
     ],
     [
-     234.73,
-     "My name is Mia."
+     233.43,
+     "The cow!"
     ],
     [
-     239.19,
-     "Ben says: Hello, Mia!"
+     237.2,
+     "Who says quack?"
     ],
     [
-     241.26,
-     "I am Ben."
+     238.77,
+     "The duck!"
     ],
     [
-     242.7,
+     240.26,
      "Say it with me."
     ],
     [
-     244.17,
-     "Hello, Mia!"
+     241.76,
+     "Who says quack?"
     ],
     [
-     245.25,
-     "I am Ben."
+     243.27,
+     "The duck!"
     ],
     [
-     249.08,
-     "Mia says: Is she your teacher?"
+     247.12,
+     "Who says oink?"
     ],
     [
-     252.52,
+     248.71,
+     "The pig!"
+    ],
+    [
+     250.17,
      "Say it with me."
     ],
     [
-     253.99,
-     "Is she your teacher?"
+     251.69,
+     "Who says oink?"
     ],
     [
-     258.89,
-     "Ben says: Yes."
+     253.12,
+     "The pig!"
     ],
     [
-     260.25,
-     "She is Miss Rose."
+     256.89,
+     "Who says baa?"
     ],
     [
-     262.46,
+     258.28,
+     "The sheep!"
+    ],
+    [
+     259.9,
      "Say it with me."
     ],
     [
-     263.99,
-     "Yes."
+     261.42,
+     "Who says baa?"
     ],
     [
-     264.4,
-     "She is Miss Rose."
+     262.73,
+     "The sheep!"
     ],
     [
-     269.08,
-     "Mia says: Goodbye, Ben!"
+     266.7,
+     "And who says cock-a-doodle-doo?"
     ],
     [
-     272.07,
+     269.78,
+     "Not me!"
+    ],
+    [
+     271.03,
      "Say it with me."
     ],
     [
-     273.52,
-     "Goodbye, Ben!"
+     272.55,
+     "And who says cock-a-doodle-doo?"
     ],
     [
-     277.73,
-     "Ben says: Goodbye, Mia!"
+     275.7,
+     "Not me!"
     ],
     [
-     280.74,
-     "Say it with me."
-    ],
-    [
-     282.27,
-     "Goodbye, Mia!"
-    ],
-    [
-     286.54,
+     279.36,
      "One more question."
     ],
     [
-     288.4,
+     281.21,
      "Pause the video and choose."
     ],
     [
-     292.58,
-     "Mia!"
+     285.39,
+     "The cow!"
     ],
     [
-     293.17,
+     286.48,
      "Well done."
     ],
     [
-     295.22,
+     288.39,
      "Let's say all our words again."
     ],
     [
-     298.29,
-     "Hello!"
+     291.49,
+     "Cow!"
     ],
     [
-     301.2,
-     "Goodbye!"
+     294.69,
+     "Hen!"
     ],
     [
-     304.51,
-     "Boy!"
+     297.89,
+     "Duck!"
     ],
     [
-     307.65,
-     "Girl!"
+     300.35,
+     "Sheep!"
     ],
     [
-     310.59,
-     "Friend!"
+     303.19,
+     "Pig!"
     ],
     [
-     313.61,
-     "Teacher!"
+     305.63,
+     "Horse!"
     ],
     [
-     316.64,
+     308.7,
      "What did we learn today?"
     ],
     [
-     319.33,
-     "New words: hello, goodbye, boy, girl, friend, teacher."
+     311.41,
+     "New words: cow, hen, duck, sheep, pig, horse."
     ],
     [
-     325.26,
-     "We said: I am Ali."
+     316.0,
+     "We said: What is it?"
     ],
     [
-     328.13,
-     "And we read: Hello, Ben."
+     317.9,
+     "It's a cow."
     ],
     [
-     331.32,
+     319.49,
+     "And we read: Who says moo."
+    ],
+    [
+     322.76,
      "You did a great job!"
     ],
     [
-     333.41,
+     324.8,
      "Goodbye!"
     ],
     [
-     334.25,
+     325.61,
      "See you next time!"
     ],
     [
-     337.28,
-     "Well done, shining star! Now practise lesson 1.1 on Camday."
+     328.6,
+     "Well done, shining star! Now practise lesson 5.1 on Camday."
     ]
    ],
    "times": {
-    "1.1-k1": 124.98,
-    "1.1-k2": 291.53
+    "5.1-k1": 120.74,
+    "5.1-k2": 284.34
    },
    "chapters": [
     [
-     10.43,
-     "Hello, friends!"
+     10.19,
+     "Farm animals"
     ],
     [
-     19.08,
-     "Hello"
+     18.61,
+     "Cow"
     ],
     [
-     36.15,
-     "Goodbye"
+     35.49,
+     "Hen"
     ],
     [
-     52.27,
-     "Boy"
+     51.16,
+     "Duck"
     ],
     [
-     68.39,
-     "Girl"
+     67.81,
+     "Sheep"
     ],
     [
-     85.24,
-     "Friend"
+     83.97,
+     "Pig"
     ],
     [
-     102.06,
-     "Teacher"
+     99.95,
+     "Horse"
     ],
     [
-     120.34,
+     116.15,
      "Quick check"
     ],
     [
-     128.46,
-     "I am… / My name is…"
+     124.31,
+     "What is it? It's a…"
     ],
     [
-     137.25,
+     135.41,
      "Say it with me"
     ],
     [
-     149.55,
+     148.66,
      "Say it with me"
     ],
     [
-     162.63,
+     161.53,
      "Say it with me"
     ],
     [
-     175.98,
+     174.94,
      "Listen and point"
     ],
     [
-     225.73,
-     "Hello, Ben!"
+     224.68,
+     "Who says moo?"
     ],
     [
-     238.94,
-     "Hello, Ben!"
+     236.96,
+     "Who says moo?"
     ],
     [
-     248.84,
-     "Hello, Ben!"
+     246.87,
+     "Who says moo?"
     ],
     [
-     258.64,
-     "Hello, Ben!"
+     256.64,
+     "Who says moo?"
     ],
     [
-     268.83,
-     "Hello, Ben!"
+     266.45,
+     "Who says moo?"
     ],
     [
-     277.48,
-     "Hello, Ben!"
-    ],
-    [
-     286.3,
+     279.11,
      "Your turn"
     ],
     [
-     294.97,
+     288.14,
      "All our words"
     ],
     [
-     316.39,
+     308.45,
      "Today we learned"
     ]
    ],
    "rev": {
-    "1.1-k1": 102.06,
-    "1.1-k2": 277.48
+    "5.1-k1": 99.95,
+    "5.1-k2": 266.45
    },
-   "up": false,
+   "up": true,
+   "burned": true
+  },
+  "5.2": {
+   "src": "media/mv/e1/5-2.mp4?v=19175239",
+   "poster": "media/mv/e1/5-2_poster.jpg",
+   "srt": "media/mv/e1/5-2.srt",
+   "dur": 322.44,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.2,
+     "I'm Puddle."
+    ],
+    [
+     4.45,
+     "Stage 1 English."
+    ],
+    [
+     6.26,
+     "Lesson 5.2: Animals can…."
+    ],
+    [
+     10.39,
+     "Hello!"
+    ],
+    [
+     10.97,
+     "Today we learn: Animals can…."
+    ],
+    [
+     14.36,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     18.71,
+     "Look!"
+    ],
+    [
+     19.75,
+     "Run."
+    ],
+    [
+     21.12,
+     "Run."
+    ],
+    [
+     22.07,
+     "Run."
+    ],
+    [
+     24.17,
+     "Say it with me."
+    ],
+    [
+     26.1,
+     "Run!"
+    ],
+    [
+     29.37,
+     "Great!"
+    ],
+    [
+     30.01,
+     "Move fast on your legs."
+    ],
+    [
+     32.45,
+     "Run!"
+    ],
+    [
+     34.02,
+     "Look!"
+    ],
+    [
+     34.84,
+     "Jump."
+    ],
+    [
+     36.21,
+     "Jump."
+    ],
+    [
+     37.2,
+     "Jump."
+    ],
+    [
+     39.34,
+     "Say it with me."
+    ],
+    [
+     41.29,
+     "Jump!"
+    ],
+    [
+     44.69,
+     "Great!"
+    ],
+    [
+     45.31,
+     "Go up into the air from the ground."
+    ],
+    [
+     48.97,
+     "Jump!"
+    ],
+    [
+     50.65,
+     "Look!"
+    ],
+    [
+     51.56,
+     "Swim."
+    ],
+    [
+     53.02,
+     "Swim."
+    ],
+    [
+     54.03,
+     "Swim."
+    ],
+    [
+     56.18,
+     "Say it with me."
+    ],
+    [
+     58.11,
+     "Swim!"
+    ],
+    [
+     61.51,
+     "Great!"
+    ],
+    [
+     62.18,
+     "Move in water."
+    ],
+    [
+     63.73,
+     "Swim!"
+    ],
+    [
+     65.44,
+     "Look!"
+    ],
+    [
+     66.42,
+     "Fly."
+    ],
+    [
+     67.76,
+     "Fly."
+    ],
+    [
+     68.73,
+     "Fly."
+    ],
+    [
+     70.85,
+     "Say it with me."
+    ],
+    [
+     72.73,
+     "Fly!"
+    ],
+    [
+     75.98,
+     "Great!"
+    ],
+    [
+     76.57,
+     "Move in the air, like a bird."
+    ],
+    [
+     79.42,
+     "Fly!"
+    ],
+    [
+     80.97,
+     "Look!"
+    ],
+    [
+     81.9,
+     "Eat."
+    ],
+    [
+     83.2,
+     "Eat."
+    ],
+    [
+     84.12,
+     "Eat."
+    ],
+    [
+     86.18,
+     "Say it with me."
+    ],
+    [
+     88.13,
+     "Eat!"
+    ],
+    [
+     91.4,
+     "Great!"
+    ],
+    [
+     92.02,
+     "Put food in your mouth."
+    ],
+    [
+     94.41,
+     "Eat!"
+    ],
+    [
+     95.98,
+     "Look!"
+    ],
+    [
+     96.87,
+     "Sleep."
+    ],
+    [
+     98.49,
+     "Sleep."
+    ],
+    [
+     99.54,
+     "Sleep."
+    ],
+    [
+     101.74,
+     "Say it with me."
+    ],
+    [
+     103.54,
+     "Sleep!"
+    ],
+    [
+     107.02,
+     "Great!"
+    ],
+    [
+     107.64,
+     "Close your eyes and rest at night."
+    ],
+    [
+     111.18,
+     "Sleep!"
+    ],
+    [
+     112.95,
+     "Quick check."
+    ],
+    [
+     114.19,
+     "Pause the video and choose."
+    ],
+    [
+     118.38,
+     "Run!"
+    ],
+    [
+     119.01,
+     "Well done."
+    ],
+    [
+     121.13,
+     "Now let's make a sentence."
+    ],
+    [
+     123.78,
+     "A duck can swim."
+    ],
+    [
+     126.77,
+     "A duck can swim."
+    ],
+    [
+     131.66,
+     "A duck can swim."
+    ],
+    [
+     134.21,
+     "Your turn."
+    ],
+    [
+     135.27,
+     "A duck can swim."
+    ],
+    [
+     140.33,
+     "Yes!"
+    ],
+    [
+     140.78,
+     "A duck can swim."
+    ],
+    [
+     143.53,
+     "A bird can fly."
+    ],
+    [
+     146.04,
+     "Your turn."
+    ],
+    [
+     147.09,
+     "A bird can fly."
+    ],
+    [
+     152.02,
+     "Yes!"
+    ],
+    [
+     152.55,
+     "A bird can fly."
+    ],
+    [
+     155.48,
+     "I can jump!"
+    ],
+    [
+     157.48,
+     "Your turn."
+    ],
+    [
+     158.66,
+     "I can jump!"
+    ],
+    [
+     163.31,
+     "Yes!"
+    ],
+    [
+     163.9,
+     "I can jump!"
+    ],
+    [
+     166.48,
+     "Listen and point."
+    ],
+    [
+     168.13,
+     "Where is the picture?"
+    ],
+    [
+     170.71,
+     "Point to run."
+    ],
+    [
+     172.38,
+     "Run."
+    ],
+    [
+     174.85,
+     "Here it is!"
+    ],
+    [
+     176.47,
+     "Run."
+    ],
+    [
+     177.61,
+     "Point to jump."
+    ],
+    [
+     179.43,
+     "Jump."
+    ],
+    [
+     182.04,
+     "Here it is!"
+    ],
+    [
+     183.66,
+     "Jump."
+    ],
+    [
+     184.94,
+     "Point to swim."
+    ],
+    [
+     186.66,
+     "Swim."
+    ],
+    [
+     189.22,
+     "Here it is!"
+    ],
+    [
+     190.78,
+     "Swim."
+    ],
+    [
+     192.03,
+     "Point to fly."
+    ],
+    [
+     193.78,
+     "Fly."
+    ],
+    [
+     196.27,
+     "Here it is!"
+    ],
+    [
+     197.9,
+     "Fly."
+    ],
+    [
+     199.04,
+     "Point to eat."
+    ],
+    [
+     200.66,
+     "Eat."
+    ],
+    [
+     203.11,
+     "Here it is!"
+    ],
+    [
+     204.76,
+     "Eat."
+    ],
+    [
+     205.91,
+     "Point to sleep."
+    ],
+    [
+     207.61,
+     "Sleep."
+    ],
+    [
+     210.24,
+     "Here it is!"
+    ],
+    [
+     211.75,
+     "Sleep."
+    ],
+    [
+     213.12,
+     "Now listen to a little story."
+    ],
+    [
+     215.96,
+     "Hen can run, but she can't swim."
+    ],
+    [
+     219.63,
+     "Say it with me."
+    ],
+    [
+     221.12,
+     "Hen can run, but she can't swim."
+    ],
+    [
+     227.23,
+     "Pig can eat, but he can't fly."
+    ],
+    [
+     230.51,
+     "Say it with me."
+    ],
+    [
+     231.96,
+     "Pig can eat, but he can't fly."
+    ],
+    [
+     237.83,
+     "Duck can run."
+    ],
+    [
+     240.26,
+     "Say it with me."
+    ],
+    [
+     241.81,
+     "Duck can run."
+    ],
+    [
+     246.1,
+     "Duck can fly."
+    ],
+    [
+     248.81,
+     "Say it with me."
+    ],
+    [
+     250.21,
+     "Duck can fly."
+    ],
+    [
+     254.37,
+     "And Duck can swim."
+    ],
+    [
+     256.29,
+     "Splash!"
+    ],
+    [
+     257.58,
+     "Say it with me."
+    ],
+    [
+     259.13,
+     "And Duck can swim."
+    ],
+    [
+     260.98,
+     "Splash!"
+    ],
+    [
+     264.65,
+     "One more question."
+    ],
+    [
+     266.51,
+     "Pause the video and choose."
+    ],
+    [
+     270.7,
+     "No, she can't!"
+    ],
+    [
+     272.16,
+     "Well done."
+    ],
+    [
+     273.75,
+     "Let's say all our words again."
+    ],
+    [
+     276.91,
+     "Run!"
+    ],
+    [
+     280.12,
+     "Jump!"
+    ],
+    [
+     282.76,
+     "Swim!"
+    ],
+    [
+     285.96,
+     "Fly!"
+    ],
+    [
+     289.17,
+     "Eat!"
+    ],
+    [
+     292.05,
+     "Sleep!"
+    ],
+    [
+     294.88,
+     "What did we learn today?"
+    ],
+    [
+     297.68,
+     "New words: run, jump, swim, fly, eat, sleep."
+    ],
+    [
+     302.15,
+     "We said: A duck can swim."
+    ],
+    [
+     305.36,
+     "And we read: Duck can swim."
+    ],
+    [
+     308.55,
+     "You did a great job!"
+    ],
+    [
+     310.63,
+     "Goodbye!"
+    ],
+    [
+     311.46,
+     "See you next time!"
+    ],
+    [
+     314.48,
+     "Well done, shining star! Now practise lesson 5.2 on Camday."
+    ]
+   ],
+   "times": {
+    "5.2-k1": 117.33,
+    "5.2-k2": 269.65
+   },
+   "chapters": [
+    [
+     10.14,
+     "Animals can…"
+    ],
+    [
+     18.46,
+     "Run"
+    ],
+    [
+     33.77,
+     "Jump"
+    ],
+    [
+     50.4,
+     "Swim"
+    ],
+    [
+     65.19,
+     "Fly"
+    ],
+    [
+     80.72,
+     "Eat"
+    ],
+    [
+     95.73,
+     "Sleep"
+    ],
+    [
+     112.7,
+     "Quick check"
+    ],
+    [
+     120.88,
+     "can / can't"
+    ],
+    [
+     131.41,
+     "Say it with me"
+    ],
+    [
+     143.28,
+     "Say it with me"
+    ],
+    [
+     155.23,
+     "Say it with me"
+    ],
+    [
+     166.23,
+     "Listen and point"
+    ],
+    [
+     212.88,
+     "Duck can swim"
+    ],
+    [
+     226.98,
+     "Duck can swim"
+    ],
+    [
+     237.58,
+     "Duck can swim"
+    ],
+    [
+     245.85,
+     "Duck can swim"
+    ],
+    [
+     254.12,
+     "Duck can swim"
+    ],
+    [
+     264.4,
+     "Your turn"
+    ],
+    [
+     273.5,
+     "All our words"
+    ],
+    [
+     294.63,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "5.2-k1": 95.73,
+    "5.2-k2": 254.12
+   },
+   "up": true,
+   "burned": true
+  },
+  "6.1": {
+   "src": "media/mv/e1/6-1.mp4?v=20280341",
+   "poster": "media/mv/e1/6-1_poster.jpg",
+   "srt": "media/mv/e1/6-1.srt",
+   "dur": 320.36,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.13,
+     "I'm Puddle."
+    ],
+    [
+     4.34,
+     "Stage 1 English."
+    ],
+    [
+     6.1,
+     "Lesson 6.1: My body."
+    ],
+    [
+     9.61,
+     "Hello!"
+    ],
+    [
+     10.21,
+     "Today we learn: My body."
+    ],
+    [
+     13.19,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     17.55,
+     "Look!"
+    ],
+    [
+     18.44,
+     "Eyes."
+    ],
+    [
+     19.88,
+     "Eyes."
+    ],
+    [
+     20.82,
+     "Eyes."
+    ],
+    [
+     22.92,
+     "Say it with me."
+    ],
+    [
+     24.82,
+     "Eyes!"
+    ],
+    [
+     28.21,
+     "Great!"
+    ],
+    [
+     28.85,
+     "You see with them."
+    ],
+    [
+     30.79,
+     "Eyes!"
+    ],
+    [
+     32.48,
+     "Look!"
+    ],
+    [
+     33.45,
+     "Ears."
+    ],
+    [
+     34.97,
+     "Ears."
+    ],
+    [
+     35.97,
+     "Ears."
+    ],
+    [
+     38.13,
+     "Say it with me."
+    ],
+    [
+     39.92,
+     "Ears!"
+    ],
+    [
+     43.27,
+     "Great!"
+    ],
+    [
+     43.86,
+     "You hear with them."
+    ],
+    [
+     45.74,
+     "Ears!"
+    ],
+    [
+     47.39,
+     "Look!"
+    ],
+    [
+     48.22,
+     "A nose."
+    ],
+    [
+     49.94,
+     "Nose."
+    ],
+    [
+     50.95,
+     "Nose."
+    ],
+    [
+     53.1,
+     "Say it with me."
+    ],
+    [
+     55.03,
+     "Nose!"
+    ],
+    [
+     58.42,
+     "Great!"
+    ],
+    [
+     59.03,
+     "You smell with it."
+    ],
+    [
+     60.85,
+     "Nose!"
+    ],
+    [
+     62.5,
+     "Look!"
+    ],
+    [
+     63.24,
+     "A mouth."
+    ],
+    [
+     64.98,
+     "Mouth."
+    ],
+    [
+     65.71,
+     "Mouth."
+    ],
+    [
+     67.59,
+     "Say it with me."
+    ],
+    [
+     69.33,
+     "Mouth!"
+    ],
+    [
+     72.78,
+     "Great!"
+    ],
+    [
+     73.36,
+     "You eat and talk with it."
+    ],
+    [
+     75.76,
+     "Mouth!"
+    ],
+    [
+     77.49,
+     "Look!"
+    ],
+    [
+     78.37,
+     "Hands."
+    ],
+    [
+     79.97,
+     "Hands."
+    ],
+    [
+     81.1,
+     "Hands."
+    ],
+    [
+     83.37,
+     "Say it with me."
+    ],
+    [
+     85.18,
+     "Hands!"
+    ],
+    [
+     88.65,
+     "Great!"
+    ],
+    [
+     89.27,
+     "You hold things and clap with them."
+    ],
+    [
+     92.91,
+     "Hands!"
+    ],
+    [
+     94.69,
+     "Look!"
+    ],
+    [
+     95.67,
+     "Feet."
+    ],
+    [
+     97.2,
+     "Feet."
+    ],
+    [
+     98.18,
+     "Feet."
+    ],
+    [
+     100.31,
+     "Say it with me."
+    ],
+    [
+     102.18,
+     "Feet!"
+    ],
+    [
+     105.55,
+     "Great!"
+    ],
+    [
+     106.16,
+     "You walk and jump on them."
+    ],
+    [
+     108.78,
+     "Feet!"
+    ],
+    [
+     110.43,
+     "Quick check."
+    ],
+    [
+     111.65,
+     "Pause the video and choose."
+    ],
+    [
+     115.8,
+     "Eyes!"
+    ],
+    [
+     116.51,
+     "Well done."
+    ],
+    [
+     118.49,
+     "Now let's make a sentence."
+    ],
+    [
+     121.08,
+     "I hear with my ears."
+    ],
+    [
+     124.42,
+     "I hear with my ears."
+    ],
+    [
+     129.33,
+     "I see with my eyes."
+    ],
+    [
+     132.0,
+     "Your turn."
+    ],
+    [
+     132.94,
+     "I see with my eyes."
+    ],
+    [
+     138.07,
+     "Yes!"
+    ],
+    [
+     138.51,
+     "I see with my eyes."
+    ],
+    [
+     141.54,
+     "I hear with my ears."
+    ],
+    [
+     144.08,
+     "Your turn."
+    ],
+    [
+     145.07,
+     "I hear with my ears."
+    ],
+    [
+     150.41,
+     "Yes!"
+    ],
+    [
+     150.84,
+     "I hear with my ears."
+    ],
+    [
+     153.94,
+     "I smell with my nose."
+    ],
+    [
+     156.83,
+     "Your turn."
+    ],
+    [
+     157.81,
+     "I smell with my nose."
+    ],
+    [
+     163.21,
+     "Yes!"
+    ],
+    [
+     163.65,
+     "I smell with my nose."
+    ],
+    [
+     166.88,
+     "Listen and point."
+    ],
+    [
+     168.62,
+     "Where is the picture?"
+    ],
+    [
+     171.32,
+     "Point to eyes."
+    ],
+    [
+     173.09,
+     "Eyes."
+    ],
+    [
+     175.68,
+     "Here it is!"
+    ],
+    [
+     177.25,
+     "Eyes."
+    ],
+    [
+     178.52,
+     "Point to ears."
+    ],
+    [
+     180.1,
+     "Ears."
+    ],
+    [
+     182.61,
+     "Here it is!"
+    ],
+    [
+     184.17,
+     "Ears."
+    ],
+    [
+     185.43,
+     "Point to the nose."
+    ],
+    [
+     187.16,
+     "The nose."
+    ],
+    [
+     189.97,
+     "Here it is!"
+    ],
+    [
+     191.3,
+     "The nose."
+    ],
+    [
+     192.93,
+     "Point to the mouth."
+    ],
+    [
+     194.8,
+     "The mouth."
+    ],
+    [
+     197.73,
+     "Here it is!"
+    ],
+    [
+     198.93,
+     "The mouth."
+    ],
+    [
+     200.58,
+     "Point to hands."
+    ],
+    [
+     202.4,
+     "Hands."
+    ],
+    [
+     205.08,
+     "Here it is!"
+    ],
+    [
+     206.61,
+     "Hands."
+    ],
+    [
+     207.99,
+     "Point to feet."
+    ],
+    [
+     209.68,
+     "Feet."
+    ],
+    [
+     212.24,
+     "Here it is!"
+    ],
+    [
+     213.82,
+     "Feet."
+    ],
+    [
+     215.09,
+     "Now listen to a little story."
+    ],
+    [
+     217.89,
+     "Clap, clap, clap your hands."
+    ],
+    [
+     221.14,
+     "Say it with me."
+    ],
+    [
+     222.63,
+     "Clap, clap, clap your hands."
+    ],
+    [
+     228.35,
+     "Stamp, stamp, stamp your feet."
+    ],
+    [
+     231.9,
+     "Say it with me."
+    ],
+    [
+     233.3,
+     "Stamp, stamp, stamp your feet."
+    ],
+    [
+     239.07,
+     "Touch your nose and touch your ears."
+    ],
+    [
+     243.09,
+     "Say it with me."
+    ],
+    [
+     244.61,
+     "Touch your nose and touch your ears."
+    ],
+    [
+     251.21,
+     "Open your eyes."
+    ],
+    [
+     252.73,
+     "Now sit down!"
+    ],
+    [
+     254.6,
+     "Say it with me."
+    ],
+    [
+     256.13,
+     "Open your eyes."
+    ],
+    [
+     257.65,
+     "Now sit down!"
+    ],
+    [
+     261.93,
+     "One more question."
+    ],
+    [
+     263.67,
+     "Pause the video and choose."
+    ],
+    [
+     267.68,
+     "Your hands!"
+    ],
+    [
+     269.07,
+     "Well done."
+    ],
+    [
+     270.88,
+     "Let's say all our words again."
+    ],
+    [
+     274.22,
+     "Eyes!"
+    ],
+    [
+     277.12,
+     "Ears!"
+    ],
+    [
+     280.28,
+     "Nose!"
+    ],
+    [
+     283.48,
+     "Mouth!"
+    ],
+    [
+     286.15,
+     "Hands!"
+    ],
+    [
+     289.29,
+     "Feet!"
+    ],
+    [
+     291.9,
+     "What did we learn today?"
+    ],
+    [
+     294.75,
+     "New words: eyes, ears, nose, mouth, hands, feet."
+    ],
+    [
+     299.78,
+     "We said: I hear with my ears."
+    ],
+    [
+     303.02,
+     "And we read: Clap and stamp."
+    ],
+    [
+     306.15,
+     "You did a great job!"
+    ],
+    [
+     308.25,
+     "Goodbye!"
+    ],
+    [
+     309.09,
+     "See you next time!"
+    ],
+    [
+     312.13,
+     "Well done, shining star! Now practise lesson 6.1 on Camday."
+    ]
+   ],
+   "times": {
+    "6.1-k1": 114.75,
+    "6.1-k2": 266.63
+   },
+   "chapters": [
+    [
+     9.36,
+     "My body"
+    ],
+    [
+     17.3,
+     "Eyes"
+    ],
+    [
+     32.23,
+     "Ears"
+    ],
+    [
+     47.14,
+     "Nose"
+    ],
+    [
+     62.25,
+     "Mouth"
+    ],
+    [
+     77.24,
+     "Hands"
+    ],
+    [
+     94.44,
+     "Feet"
+    ],
+    [
+     110.18,
+     "Quick check"
+    ],
+    [
+     118.23,
+     "I see with my eyes"
+    ],
+    [
+     129.08,
+     "Say it with me"
+    ],
+    [
+     141.29,
+     "Say it with me"
+    ],
+    [
+     153.69,
+     "Say it with me"
+    ],
+    [
+     166.63,
+     "Listen and point"
+    ],
+    [
+     214.84,
+     "Clap and stamp"
+    ],
+    [
+     228.1,
+     "Clap and stamp"
+    ],
+    [
+     238.82,
+     "Clap and stamp"
+    ],
+    [
+     250.96,
+     "Clap and stamp"
+    ],
+    [
+     261.68,
+     "Your turn"
+    ],
+    [
+     270.63,
+     "All our words"
+    ],
+    [
+     291.65,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "6.1-k1": 94.44,
+    "6.1-k2": 250.96
+   },
+   "up": true,
+   "burned": true
+  },
+  "6.2": {
+   "src": "media/mv/e1/6-2.mp4?v=21587626",
+   "poster": "media/mv/e1/6-2_poster.jpg",
+   "srt": "media/mv/e1/6-2.srt",
+   "dur": 333.28,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.19,
+     "I'm Puddle."
+    ],
+    [
+     4.42,
+     "Stage 1 English."
+    ],
+    [
+     6.22,
+     "Lesson 6.2: Big and small."
+    ],
+    [
+     10.44,
+     "Hello!"
+    ],
+    [
+     11.06,
+     "Today we learn: Big and small."
+    ],
+    [
+     14.71,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     18.94,
+     "Look!"
+    ],
+    [
+     19.92,
+     "Big."
+    ],
+    [
+     21.26,
+     "Big."
+    ],
+    [
+     22.16,
+     "Big."
+    ],
+    [
+     24.21,
+     "Say it with me."
+    ],
+    [
+     26.17,
+     "Big!"
+    ],
+    [
+     29.45,
+     "Great!"
+    ],
+    [
+     30.18,
+     "Not small."
+    ],
+    [
+     31.4,
+     "Big!"
+    ],
+    [
+     33.04,
+     "Look!"
+    ],
+    [
+     33.96,
+     "Small."
+    ],
+    [
+     35.62,
+     "Small."
+    ],
+    [
+     36.73,
+     "Small."
+    ],
+    [
+     38.99,
+     "Say it with me."
+    ],
+    [
+     40.67,
+     "Small!"
+    ],
+    [
+     44.09,
+     "Great!"
+    ],
+    [
+     44.85,
+     "Not big."
+    ],
+    [
+     45.86,
+     "Small!"
+    ],
+    [
+     47.77,
+     "Look!"
+    ],
+    [
+     48.76,
+     "Hot."
+    ],
+    [
+     50.11,
+     "Hot."
+    ],
+    [
+     50.88,
+     "Hot."
+    ],
+    [
+     52.81,
+     "Say it with me."
+    ],
+    [
+     54.77,
+     "Hot!"
+    ],
+    [
+     58.04,
+     "Great!"
+    ],
+    [
+     58.67,
+     "Like the sun in summer."
+    ],
+    [
+     61.05,
+     "Hot!"
+    ],
+    [
+     62.62,
+     "Look!"
+    ],
+    [
+     63.51,
+     "Cold."
+    ],
+    [
+     64.95,
+     "Cold."
+    ],
+    [
+     65.94,
+     "Cold."
+    ],
+    [
+     68.07,
+     "Say it with me."
+    ],
+    [
+     70.05,
+     "Cold!"
+    ],
+    [
+     73.46,
+     "Great!"
+    ],
+    [
+     74.08,
+     "Like ice and snow."
+    ],
+    [
+     75.93,
+     "Cold!"
+    ],
+    [
+     77.6,
+     "Look!"
+    ],
+    [
+     78.63,
+     "Loud."
+    ],
+    [
+     80.21,
+     "Loud."
+    ],
+    [
+     81.18,
+     "Loud."
+    ],
+    [
+     83.29,
+     "Say it with me."
+    ],
+    [
+     85.12,
+     "Loud!"
+    ],
+    [
+     88.49,
+     "Great!"
+    ],
+    [
+     89.08,
+     "A sound that is very easy to hear, like a drum."
+    ],
+    [
+     93.73,
+     "Loud!"
+    ],
+    [
+     95.38,
+     "Look!"
+    ],
+    [
+     96.3,
+     "Quiet."
+    ],
+    [
+     97.96,
+     "Quiet."
+    ],
+    [
+     98.96,
+     "Quiet."
+    ],
+    [
+     101.11,
+     "Say it with me."
+    ],
+    [
+     102.87,
+     "Quiet!"
+    ],
+    [
+     106.32,
+     "Great!"
+    ],
+    [
+     106.94,
+     "A sound that is very soft, like a mouse."
+    ],
+    [
+     111.05,
+     "Quiet!"
+    ],
+    [
+     112.81,
+     "Quick check."
+    ],
+    [
+     114.05,
+     "Pause the video and choose."
+    ],
+    [
+     118.24,
+     "Big!"
+    ],
+    [
+     118.84,
+     "Well done."
+    ],
+    [
+     120.86,
+     "Now let's make a sentence."
+    ],
+    [
+     123.33,
+     "The elephant is big."
+    ],
+    [
+     126.58,
+     "The elephant is big."
+    ],
+    [
+     131.36,
+     "The elephant is big."
+    ],
+    [
+     134.27,
+     "Your turn."
+    ],
+    [
+     135.31,
+     "The elephant is big."
+    ],
+    [
+     140.75,
+     "Yes!"
+    ],
+    [
+     141.16,
+     "The elephant is big."
+    ],
+    [
+     144.17,
+     "The mouse is small."
+    ],
+    [
+     147.09,
+     "Your turn."
+    ],
+    [
+     148.13,
+     "The mouse is small."
+    ],
+    [
+     153.46,
+     "Yes!"
+    ],
+    [
+     153.92,
+     "The mouse is small."
+    ],
+    [
+     157.07,
+     "The ice is cold."
+    ],
+    [
+     159.8,
+     "Your turn."
+    ],
+    [
+     160.87,
+     "The ice is cold."
+    ],
+    [
+     165.94,
+     "Yes!"
+    ],
+    [
+     166.44,
+     "The ice is cold."
+    ],
+    [
+     169.39,
+     "Listen and point."
+    ],
+    [
+     171.11,
+     "Where is the picture?"
+    ],
+    [
+     173.77,
+     "Point to big."
+    ],
+    [
+     175.34,
+     "Big."
+    ],
+    [
+     177.78,
+     "Here it is!"
+    ],
+    [
+     179.35,
+     "Big."
+    ],
+    [
+     180.47,
+     "Point to small."
+    ],
+    [
+     182.21,
+     "Small."
+    ],
+    [
+     184.85,
+     "Here it is!"
+    ],
+    [
+     186.31,
+     "Small."
+    ],
+    [
+     187.65,
+     "Point to hot."
+    ],
+    [
+     189.44,
+     "Hot."
+    ],
+    [
+     191.94,
+     "Here it is!"
+    ],
+    [
+     193.53,
+     "Hot."
+    ],
+    [
+     194.65,
+     "Point to cold."
+    ],
+    [
+     196.4,
+     "Cold."
+    ],
+    [
+     198.97,
+     "Here it is!"
+    ],
+    [
+     200.54,
+     "Cold."
+    ],
+    [
+     201.8,
+     "Point to loud."
+    ],
+    [
+     203.54,
+     "Loud."
+    ],
+    [
+     206.11,
+     "Here it is!"
+    ],
+    [
+     207.67,
+     "Loud."
+    ],
+    [
+     208.93,
+     "Point to quiet."
+    ],
+    [
+     210.63,
+     "Quiet."
+    ],
+    [
+     213.26,
+     "Here it is!"
+    ],
+    [
+     214.73,
+     "Quiet."
+    ],
+    [
+     216.07,
+     "Now listen to a little story."
+    ],
+    [
+     219.08,
+     "Elephant is big."
+    ],
+    [
+     220.74,
+     "Mouse is small."
+    ],
+    [
+     222.85,
+     "Say it with me."
+    ],
+    [
+     224.34,
+     "Elephant is big."
+    ],
+    [
+     225.92,
+     "Mouse is small."
+    ],
+    [
+     230.36,
+     "Elephant is loud."
+    ],
+    [
+     232.08,
+     "STOMP, STOMP!"
+    ],
+    [
+     233.94,
+     "Say it with me."
+    ],
+    [
+     235.51,
+     "Elephant is loud."
+    ],
+    [
+     237.29,
+     "STOMP, STOMP!"
+    ],
+    [
+     241.6,
+     "Mouse is quiet."
+    ],
+    [
+     243.14,
+     "Tip, tip, tip."
+    ],
+    [
+     245.12,
+     "Say it with me."
+    ],
+    [
+     246.65,
+     "Mouse is quiet."
+    ],
+    [
+     248.18,
+     "Tip, tip, tip."
+    ],
+    [
+     252.55,
+     "They are good friends."
+    ],
+    [
+     255.35,
+     "Say it with me."
+    ],
+    [
+     256.81,
+     "They are good friends."
+    ],
+    [
+     261.9,
+     "They eat a cold ice cream on a hot day."
+    ],
+    [
+     266.01,
+     "Say it with me."
+    ],
+    [
+     267.48,
+     "They eat a cold ice cream on a hot day."
+    ],
+    [
+     274.25,
+     "One more question."
+    ],
+    [
+     276.14,
+     "Pause the video and choose."
+    ],
+    [
+     280.36,
+     "Elephant!"
+    ],
+    [
+     281.41,
+     "Well done."
+    ],
+    [
+     283.13,
+     "Let's say all our words again."
+    ],
+    [
+     286.24,
+     "Big!"
+    ],
+    [
+     289.36,
+     "Small!"
+    ],
+    [
+     292.54,
+     "Hot!"
+    ],
+    [
+     295.4,
+     "Cold!"
+    ],
+    [
+     298.33,
+     "Loud!"
+    ],
+    [
+     301.33,
+     "Quiet!"
+    ],
+    [
+     304.25,
+     "What did we learn today?"
+    ],
+    [
+     307.19,
+     "New words: big, small, hot, cold, loud, quiet."
+    ],
+    [
+     312.06,
+     "We said: The elephant is big."
+    ],
+    [
+     315.52,
+     "And we read: Elephant and Mouse."
+    ],
+    [
+     319.13,
+     "You did a great job!"
+    ],
+    [
+     321.18,
+     "Goodbye!"
+    ],
+    [
+     322.0,
+     "See you next time!"
+    ],
+    [
+     325.0,
+     "Well done, shining star! Now practise lesson 6.2 on Camday."
+    ]
+   ],
+   "times": {
+    "6.2-k1": 117.19,
+    "6.2-k2": 279.31
+   },
+   "chapters": [
+    [
+     10.19,
+     "Big and small"
+    ],
+    [
+     18.69,
+     "Big"
+    ],
+    [
+     32.79,
+     "Small"
+    ],
+    [
+     47.52,
+     "Hot"
+    ],
+    [
+     62.37,
+     "Cold"
+    ],
+    [
+     77.35,
+     "Loud"
+    ],
+    [
+     95.13,
+     "Quiet"
+    ],
+    [
+     112.56,
+     "Quick check"
+    ],
+    [
+     120.61,
+     "It is… (big / small / hot / cold)"
+    ],
+    [
+     131.11,
+     "Say it with me"
+    ],
+    [
+     143.92,
+     "Say it with me"
+    ],
+    [
+     156.82,
+     "Say it with me"
+    ],
+    [
+     169.15,
+     "Listen and point"
+    ],
+    [
+     215.82,
+     "Elephant and Mouse"
+    ],
+    [
+     230.11,
+     "Elephant and Mouse"
+    ],
+    [
+     241.35,
+     "Elephant and Mouse"
+    ],
+    [
+     252.3,
+     "Elephant and Mouse"
+    ],
+    [
+     261.65,
+     "Elephant and Mouse"
+    ],
+    [
+     274.0,
+     "Your turn"
+    ],
+    [
+     282.88,
+     "All our words"
+    ],
+    [
+     304.0,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "6.2-k1": 95.13,
+    "6.2-k2": 261.65
+   },
+   "up": true,
    "burned": true
   }
  }

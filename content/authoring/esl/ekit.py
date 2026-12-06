@@ -72,11 +72,11 @@ def ctx_of(L):
 
 
 # ------------------------------------------------------------------ question templates (from one lesson)
-def tpl_mean(L, o, pics):
+def tpl_mean(L, o, pics, young=False):
     W = L["W"]
     def t(r):
         w = pick(r, W); ws = r.sample([x for x in W if x[0] != w[0]], 2)
-        return PIC(f"Which word means “{w[1]}”?", w[0], [(x[0], f"“{x[0]}” means {x[1]}.") for x in ws], pics={x[0]: x[2] for x in [w] + ws} if pics else None, o=o, reason=f"“{w[0]}” means {w[1]}.")
+        return PIC(f"Tap the picture: “{w[0]}”." if young else f"Which word means “{w[1]}”?", w[0], [(x[0], f"“{x[0]}” means {x[1]}.") for x in ws], pics={x[0]: x[2] for x in [w] + ws} if pics else None, o=o, reason=f"“{w[0]}” means {w[1]}.")
     return t
 
 
@@ -207,12 +207,12 @@ class EUnit(YUnit):
         own = getattr(bank(st), "STOPS", {}).get(L["id"]) if bank(st) else None   # Stage 7+: seven pause questions written for the video
         for q in own or []: s.check(dict(q))
         w0 = L["W"][0]; ws = L["W"][1:3]
-        if not own: s.check(PIC(f"Which word means “{w0[1]}”?", w0[0], [(x[0], f"“{x[0]}” means {x[1]}.") for x in ws], pics={x[0]: x[2] for x in [w0] + ws} if pics else None, o=o, reason=f"“{w0[0]}” means {w0[1]}."))
+        if not own: s.check(PIC(f"Tap the picture: “{w0[0]}”." if st == 1 else f"Which word means “{w0[1]}”?", w0[0], [(x[0], f"“{x[0]}” means {x[1]}.") for x in ws], pics={x[0]: x[2] for x in [w0] + ws} if pics else None, o=o, reason=f"“{w0[0]}” means {w0[1]}."))
         q, right, wr, why = q_pool[0]
         if not own: s.check(MC(f"{q}", right, [(w, why or "Listen to the text again.") for w in wr], o=o, reason=why))
         q_pool = q_pool[1:]
-        T = [tpl_mean(L, o, pics), tpl_match(L, o), tpl_gram(g_pool, o), tpl_read(L, q_pool, o), tpl_spell(s_pool, o)]
-        deep = [tpl_tf(L, t_pool, o), tpl_order(L["o"], o), tpl_who(L, o), tpl_gram(g_pool, o, d="H")]
+        T = [tpl_mean(L, o, pics, young=st == 1), tpl_match(L, o), tpl_gram(g_pool, o), tpl_read(L, q_pool, o), tpl_spell(s_pool, o)]
+        deep = [tpl_tf(L, t_pool, o), tpl_order(L["o"], o)] + [tpl_mean(L, o, pics, young=True) if st == 1 else tpl_who(L, o)] + [tpl_gram(g_pool, o, d="H")]   # Stage 1: no 'is X right about this meaning?' items
         if st >= 6:
             tt = tpl_type(g_pool, o)
             if tt: deep.append(tt)
@@ -280,7 +280,7 @@ class EUnit(YUnit):
         fw = f"Cambridge {lvl} English as a Second Language ({'0057' if prim else '0876'}), Stage {st}"
         return {"course": {"id": f"s{20 + st}", "title": f"Camday – Cambridge {lvl} English as a Second Language — Stage {st}", "units": [{"n": i + 1, "t": t} for i, t in enumerate(titles)]},
                 "unit": {"n": self.n, "stage": 20 + st, "title": self.title, "strandShort": self.strand, "blurb": self.blurb, "strand": self.strand,
-                         "framework": fw, "subject": "esl", "esl": True, "young": st <= 4},
+                         "framework": fw, "subject": "esl", "esl": True, "young": st <= 4, **({"tiny": True} if st == 1 else {})},   # Stage 1: big cards, questions read aloud
                 "objectives": self.objectives, "sections": secs, "segments": segs, "sources": [],
                 "tests": {"A": tests[0], "B": tests[1], "pass": 0.7},
                 "mindmap": {"id": "root", "t": self.title, "sec": None, "kids": [{"id": f"k{i}", "t": L["title"], "d": L["obj"], "obj": "O" + L["id"].split(".")[1], "sec": L["id"]} for i, L in enumerate(self.lessons)]}}
