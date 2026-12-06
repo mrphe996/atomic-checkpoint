@@ -75,7 +75,7 @@ def parse(src):
 
 # Stage 1 words said with no 'the' ("Find red.", "Find hello.")
 BARE_S1 = {"hello", "goodbye", "red", "blue", "yellow", "green", "black", "white", "pink", "orange", "head", "shoulders", "knees", "toes", "read", "write",
-           "sing", "happy", "surprised", "curious", "grass", "eyes", "ears", "hands", "feet", "big", "small", "hot", "cold", "loud", "quiet", "bread", "milk", "rice", "in", "on", "under", "run", "jump", "swim", "fly", "eat", "sleep", "blocks", "shoes", "socks"}
+           "sing", "happy", "surprised", "curious", "grass", "eyes", "ears", "hands", "feet", "big", "small", "hot", "cold", "loud", "quiet", "bread", "milk", "rice", "in", "on", "under", "run", "jump", "swim", "fly", "eat", "sleep", "blocks", "shoes", "socks", "eat", "dance", "games", "tv", "TV", "noodles", "soup", "chicken", "music", "milk"}
 
 
 def ctx_of(L):
@@ -255,13 +255,13 @@ class EUnit(YUnit):
                 return q
             taps = L["tap"]; test = [next(t for t in reversed(taps) if t["part"] == p) for p in ("listen", "read") if any(t["part"] == p for t in taps)]
             words = [PIC(f"Tap the picture: “{w[0]}”." if w[0] in BARE_S1 else f"Find the {w[0]}.", w[0], [x[0] for x in L["W"] if x[0] != w[0]][:2], pics={x[0]: x[2] for x in L["W"]}, o=o, reason=f"“{w[0]}” means {w[1]}.") for w in L["W"]]
-            for q in words: q["tap"] = {"part": "listen", "say": q["prompt"] if q["prompt"].startswith("Find") else q["_mc"][0].capitalize() + ".", "pic": "@" + q["_mc"][0]}
+            for q in words: q["tap"] = {"part": "listen", "say": q["prompt"] if q["prompt"].startswith("Find") else q["_mc"][0][:1].upper() + q["_mc"][0][1:] + ".", "pic": {x[0]: x[2] for x in L["W"]}[q["_mc"][0]]}
             s.pools = {"r": [], "p": [], "a": [], "m": []}
             for q in [tq(t) for t in taps if t not in test] or words[:4]: s.add("r", q)
             for q in words if taps else words[4:]: s.add("p", q)
             self.tpl = [x for x in self.tpl if x[0] != L["id"]]   # the Unit Test keeps to tap-the-picture too
             for t in test: self.ttpl(L["id"], (lambda q: lambda r: dict(q))(tq(t)))
-            W = {w[0]: w[2] for w in L["W"]}; say1 = lambda w: f"Find the {w}." if w not in BARE_S1 else w.capitalize() + "."
+            W = {w[0]: w[2] for w in L["W"]}; say1 = lambda w: f"Find the {w}." if w not in BARE_S1 else w[:1].upper() + w[1:] + "."
             def hear(r):   # Puddle says a word, tap its picture
                 w, *x = r.sample(list(W), 3); q = PIC("Listen and tap.", w, x, pics=W, o=o, skill="Listening")
                 q["tap"] = {"part": "hear", "say": say1(w)}; return q

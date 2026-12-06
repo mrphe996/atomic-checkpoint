@@ -145,6 +145,9 @@ def lesson_video(stage, unit, L):
     return V
 
 
+cap1 = lambda s: s[:1].upper() + s[1:]   # "TV" stays "TV"
+
+
 def young_video(stage, unit, L):
     """Stage 1 (ages 5–6): one big moving drawing at a time (web/art1.js), every word said slowly three times with time to
     say it back, the lesson pattern said with three pictures, listen-and-point, the text line by line with repeating, two
@@ -154,20 +157,20 @@ def young_video(stage, unit, L):
     big = lambda w, y=250: T(f"<span style='font-size:110px;font-weight:800;letter-spacing:2px'>{w}</span>", x=560, y=y, w=480)
     bare = getattr(importlib.import_module(f"stage{stage}"), "BARE", set())
     an = lambda w: "an" if w[0] in "aeiou" else "a"
-    look = lambda w: f"Look! {w.capitalize()}." if w in bare else f"Look! {an(w).capitalize()} {w}."
+    look = lambda w: f"Look! {cap1(w)}." if w in bare else f"Look! {cap1(an(w))} {w}."
     the = lambda w: w if w in bare else f"the {w}"
     V.append(SC("hook", L["title"],
                 S(f"Hello! Today we learn: {L['title'].rstrip('!.')}" + ("" if L["title"].endswith("?") else "."), *[PICT(a, 70 + 300 * i, 190, 260, nopoint=True) for i, (_, _, a) in enumerate(words[:3])]),
                 S("Listen, look, and say the words with me.")))
     for w, mean, a in words:
-        V.append(SC("idea", w.capitalize(),
+        V.append(SC("idea", cap1(w),
                     S(look(w), PICT(a, 80, 140, 420, nopoint=True), big(w)),
-                    S(f"{w.capitalize()}. {w.capitalize()}.", wait=0.6),
-                    S(f"Say it with me. {w.capitalize()}!", wait=2.2),
-                    S(f"Great! {mean[0].upper() + mean[1:]}. {w.capitalize()}!", T(mean, x=560, y=400, w=480, color=GREY), wait=0.6)))
+                    S(f"{cap1(w)}. {cap1(w)}.", wait=0.6),
+                    S(f"Say it with me. {cap1(w)}!", wait=2.2),
+                    S(f"Great! {mean[0].upper() + mean[1:]}. {cap1(w)}!", T(mean, x=560, y=400, w=480, color=GREY), wait=0.6)))
     V.append(SC("pause", "Quick check",
                 S("Quick check. Pause the video and choose.", pause=f"{sec}-k1", do=[PAUSE(p1)]),
-                S(f"{a1.capitalize()}! Well done.", *([PICT(next(x[2] for x in words if x[0] == a1), 80, 160, 360)] if any(x[0] == a1 for x in words) else []), PICT("greentick", 560, 250, 110, nopoint=True), B(a1, x=690, y=300, color=GREEN))))
+                S(f"{cap1(a1)}! Well done.", *([PICT(next(x[2] for x in words if x[0] == a1), 80, 160, 360)] if any(x[0] == a1 for x in words) else []), PICT("greentick", 560, 250, 110, nopoint=True), B(a1, x=690, y=300, color=GREEN))))
     # the lesson pattern with three pictures (stage1.PATTERN): model, learner says it, model again
     ex = G["ex"][0]; patt = importlib.import_module(f"stage{stage}").PATTERN[sec]
     V.append(SC("idea", G["name"], S(f"Now let's make a sentence. {ex}", T(f"<b style='font-size:54px'>{ex}</b>", x=80, y=200, w=900), wait=0.8), S(ex, wait=2.2)))
@@ -195,7 +198,7 @@ def young_video(stage, unit, L):
     six = [PICT(a, 70 + 310 * (i % 3), 130 + 230 * (i // 3), 210, nopoint=True) for i, (_, _, a) in enumerate(words[:6])]
     V.append(SC("summary", "All our words",
                 S("Let's say all our words again.", *six),
-                *[S(f"{w.capitalize()}!", wait=1.2) for w, _, _ in words[:6]]))
+                *[S(f"{cap1(w)}!", wait=1.2) for w, _, _ in words[:6]]))
     # what we learned today, then goodbye
     V.append(SC("summary", "Today we learned",
                 S("What did we learn today?", T("<b style='font-size:46px'>Today we learned</b>", x=80, y=150, w=900)),

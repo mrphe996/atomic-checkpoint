@@ -22625,6 +22625,30 @@
    "use": "Art.svg('cake', size)"
   },
   {
+   "id": "art/grandpa",
+   "kind": "asset",
+   "set": "art",
+   "name": "grandpa",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('grandpa', size)"
+  },
+  {
+   "id": "art/door",
+   "kind": "asset",
+   "set": "art",
+   "name": "door",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('door', size)"
+  },
+  {
    "id": "art/head",
    "kind": "asset",
    "set": "art",
@@ -22899,6 +22923,102 @@
    ],
    "animated": true,
    "use": "Art.svg('curious', size)"
+  },
+  {
+   "id": "art/dance",
+   "kind": "asset",
+   "set": "art",
+   "name": "dance",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('dance', size)"
+  },
+  {
+   "id": "art/tv",
+   "kind": "asset",
+   "set": "art",
+   "name": "tv",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tv', size)"
+  },
+  {
+   "id": "art/games",
+   "kind": "asset",
+   "set": "art",
+   "name": "games",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('games', size)"
+  },
+  {
+   "id": "art/house",
+   "kind": "asset",
+   "set": "art",
+   "name": "house",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('house', size)"
+  },
+  {
+   "id": "art/map",
+   "kind": "asset",
+   "set": "art",
+   "name": "map",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('map', size)"
+  },
+  {
+   "id": "art/cap",
+   "kind": "asset",
+   "set": "art",
+   "name": "cap",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cap', size)"
+  },
+  {
+   "id": "art/chicken",
+   "kind": "asset",
+   "set": "art",
+   "name": "chicken",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('chicken', size)"
+  },
+  {
+   "id": "art/music",
+   "kind": "asset",
+   "set": "art",
+   "name": "music",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('music', size)"
   }
  ]
 }

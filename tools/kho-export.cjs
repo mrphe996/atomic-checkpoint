@@ -1,6 +1,6 @@
-// Export Visual Library (Kho) drawings as Art names: node tools/kho-export.js web/library name:family:word ... >> web/art-kho1.js (before the closing line)
+// Export Visual Library (Kho) drawings as Art names: node tools/kho-export.cjs web/library name:family:word ... >> web/art-kho1.js (before the closing line)
 global.window=global; const fs=require('fs'); const d=process.argv[2];
-for (const f of ['kho.js','fam/animals.js','fam/objects.js','fam/people.js']) eval(fs.readFileSync(d+'/'+f,'utf8'));
+for (const f of ['kho.js','fam/rig.js','fam/animals.js','fam/objects.js','fam/people.js']) eval(fs.readFileSync(d+'/'+f,'utf8'));
 const out=[];
 for (const a of process.argv.slice(3)) { const [name,fam,word]=a.split(':');
   const p=CamKho.FAM[fam].match(word); if(!p) throw new Error('no '+word);

@@ -340,83 +340,288 @@ k I see a tree. | tree
 k I feel surprised. | surprised
 """)),
 
-("My Family", "Listening and reading", "The people in our family and the food we like to eat at home.", parse("""
-L 2.1 | My family | Name family members and say ‘This is my…’.
-W mother | your mum | @mother
-W father | your dad | @father
-W sister | a girl in your family | @sister
+("Family time", "Listening and speaking", "The people in our family, what we do at home, counting, breakfast food, the short a sound and what families do together.", parse("""
+L 2.1 | What do families do together? | Name the people in a family.
+W mother | the woman who looks after you; your mum | @mother
+W father | the man who looks after you; your dad | @father
 W brother | a boy in your family | @brother
-W baby | a very small child | @baby
-W grandma | your mum's or dad's mum | @grandma
+W sister | a girl in your family | @sister
+W grandma | your mum's or dad's mother | @grandma
+W baby | a very young child | @baby
 G This is my… | Say ‘This is my’ and the person. | This is my mother. / This is my baby brother.
-g This ___ my sister. | is | am, are | This is…
-g ___ is my father. | This | These, I | This is…
-g This is ___ grandma. | my | I, me | This is my…
-g This is my ___. | brother | brothers, bruther | one brother.
-g ___ is my baby. | This | My, I | This is…
-g This is my ___. (your mum) | mother | father, brother | Your mum is your mother.
-g This is my ___. (your dad) | father | mother, sister | Your dad is your father.
-T My family | description
+g This ___ my sister. | is | are, am | This is my…
+g This is ___ father. | my | me, I | This is my…
+g ___ is my grandma. | This | These, That's | This is my…
+g This is my baby ___. | brother | brothers, a brother | my baby brother
+g This is my ___. | mother | mothers, a mother | This is my mother.
+g I ___ a sister. | have | has, having | I have a sister.
+g This is my ___ sister. | big | bigs, a big | my big sister
+T Max and his family | description
 > This is my family.
-> This is my mother. She is tall.
-> This is my father. He is funny.
-> This is my sister, Lily.
-> And this is our baby. He is sleeping.
-q Who is tall? | the mother | the father, the baby | My mother is tall.
-q Who is funny? | the father | the mother, Lily | My father is funny.
-q What is the sister's name? | Lily | Mia, Rose | This is my sister, Lily.
-q What is the baby doing? | sleeping | eating, running | He is sleeping.
-q Who do we meet? | a family | a class, a teacher | This is my family.
-t The father is funny. | T | He is funny.
-t The sister is called Lily. | T | My sister, Lily.
-t The baby is running. | F | The baby is sleeping.
+> This is my mother and this is my father.
+> This is my big sister, Lin.
+> This is my grandma. She makes cakes.
+> And this is me, Max!
+q Who is Lin? | Max's sister | Max's mother, Max's grandma | This is my big sister, Lin.
+q Who makes cakes? | grandma | father, Lin | This is my grandma. She makes cakes.
+q Who is talking? | Max | Lin, grandma | And this is me, Max!
+q Is Lin big or little? | big | little, a baby | my big sister, Lin.
+q What does grandma make? | cakes | soup, hats | She makes cakes.
+t Lin is Max's sister. | T | This is my big sister, Lin.
+t Max's father makes cakes. | F | His grandma makes cakes.
+t Max has a big sister. | T | my big sister, Lin.
 o This is my mother.
-o This is my sister.
-o He is funny.
+o This is my baby brother.
+o This is my family.
 s mother | muther, mothr
 s father | farther, fathr
-s sister | sistor, sisster
-s baby | babby, bayby
-s brother | bruther, brothr
+s sister | sistr, sistar
+s baby | babey, bayby
+B track13 | Listen, point and say: the people in a family.
+b Listen. Tap a person you hear. | grandma | teacher, cat | Yes! Grandma.
+b Listen again. Tap a person you hear. | baby | dog, teacher | Yes! Baby.
+B track14 | A poem about a family.
+b Listen to the poem. Tap the little baby. | baby | grandma, teacher | Yes! My little baby brother.
+r mother | mother | father, baby
+r sister | sister | brother, grandma
+r my baby brother | baby | father, sister
+k This is my mother. | mother
+k This is my father. | father
+k This is my baby brother. | baby
 
-L 2.2 | Food at home | Name food and say ‘I like…’ and ‘I don't like…’.
-W apple | a round fruit, red or green | @apple
-W banana | a long yellow fruit | @banana
-W bread | you make toast and sandwiches with it | @bread
-W milk | a white drink from cows | @milk
-W egg | hens lay it; you can cook it | @egg
+L 2.2 | At home | Say what we do at home with our family.
+W eat | put food in your mouth | @eat
+W dance | move your body to music | @dance
+W read | look at a book and understand it | @read
+W games | things you play with your family and friends | @games
+W TV | a screen at home with shows to watch | @tv
+W sleep | close your eyes and rest at night | @sleep
+G We… at home. | Say what we do: ‘We dance at home.’ | We eat dinner at home. / We play games at home.
+g We ___ dinner at home. | eat | eats, eating | We eat dinner.
+g We play ___ at home. | games | game, a games | We play games.
+g We ___ TV. | watch | watches, watching | We watch TV.
+g I ___ in my bed. | sleep | sleeps, sleeping | I sleep in my bed.
+g We ___ books. | read | reads, reading | We read books.
+g Do you dance? Yes, I ___. | do | does, am | Yes, I do.
+g We dance ___ home. | at | in, on | at home
+T At home with Dad | description
+> I am at home with Dad.
+> We eat dinner.
+> We play games and we dance.
+> Then I read a book.
+> I sleep in my bed. Good night!
+q Who is at home with me? | Dad | Mum, Grandma | I am at home with Dad.
+q What do they eat? | dinner | cake, breakfast | We eat dinner.
+q What do I read? | a book | the TV, a map | Then I read a book.
+q Where do I sleep? | in my bed | on a chair, at school | I sleep in my bed.
+q What do they play? | games | football, music | We play games.
+t They eat dinner. | T | We eat dinner.
+t They watch TV. | F | They play games and dance.
+t I sleep in my bed. | T | I sleep in my bed.
+o We eat dinner at home.
+o We play games.
+o I sleep in my bed.
+s eat | eet, ate
+s dance | danse, dans
+s read | reed, red
+s sleep | slep, sleap
+B track15 | Listen, point and say: things we do at home.
+b Listen. Tap a thing we do at home. | dance | bus, kite | Yes! Dance.
+b Listen again. Tap a thing we do at home. | tv | boat, car | Yes! Watch TV.
+r dance | dance | sleep, eat
+r games | games | tv, read
+r We watch TV. | tv | games, dance
+k We eat dinner at home. | eat
+k We play games. | games
+k I sleep in my bed. | sleep
+
+L 2.3 | Let's count! | Count things in a house and say how many.
+W house | a building where a family lives | @house
+W door | you open it to go into a room | @door
+W window | you look out of it; it is made of glass | @window
+W bed | you sleep in it | @bed
+W tree | a tall plant with leaves | @tree
+W flower | a pretty plant with colours | @flower
+G There is… / There are… | One thing: ‘There is 1 house.’ More: ‘There are 4 windows.’ | There is 1 door. / There are 2 beds.
+g There ___ 1 house. | is | are, am | One thing: there is.
+g There ___ 4 windows. | are | is, am | More than one: there are.
+g There are 2 ___. | beds | bed, a bed | More than one: beds.
+g There is 1 ___. | door | doors, a door | One thing: 1 door.
+g How ___ trees are there? | many | much, more | How many…?
+g There are 3 ___. | flowers | flower, a flower | More than one: flowers.
+g ___ are 5 windows. | There | They, Their | There are…
+T My house | description
+> This is my house.
+> There is 1 door.
+> There are 4 windows.
+> There are 2 trees and 3 flowers.
+> Can you count them with me?
+q How many doors are there? | 1 | 2, 4 | There is 1 door.
+q How many windows are there? | 4 | 1, 3 | There are 4 windows.
+q How many trees are there? | 2 | 3, 5 | There are 2 trees.
+q How many flowers are there? | 3 | 2, 4 | 3 flowers.
+q What is this text about? | my house | my school, my bed | This is my house.
+t There is 1 door. | T | There is 1 door.
+t There are 2 windows. | F | There are 4 windows.
+t There are 3 flowers. | T | 3 flowers.
+o There is 1 house.
+o There are 4 windows.
+o How many trees are there?
+s house | hous, howse
+s door | dor, dore
+s window | windo, windou
+s flower | flowr, flouer
+B track17 | A counting song about a bed.
+b Listen to the song. Tap where they are. | bed | boat, bus | Yes! In the bed.
+b Listen again. Count with the song, then tap the bed. | bed | chair, table | Yes! The bed.
+r house | house | door, tree
+r window | window | door, bed
+r There are 3 flowers. | flower | tree, house
+k There is 1 house. | house
+k There are 4 windows. | window
+k There are 2 trees. | tree
+
+L 2.4 | What do you eat for breakfast? | Say what I eat and what I like.
 W rice | small white grains you cook and eat | @rice
-G I like… / I don't like… | Say ‘I like’ for food you enjoy. Say ‘I don't like’ for food you do not enjoy. | I like apples. / I don't like eggs.
-g I ___ bananas. 😀 | like | likes, liking | I like…
-g I ___ like milk. 🙁 | don't | not, no | I don't like…
-g I like ___. | apples | apple, an apples | Many apples: apples.
-g ___ like bread. | I | My, Me | I like…
-g I don't ___ eggs. | like | likes, liked | I don't like…
-g I ___ rice. 😀 | like | don't like, likes | A happy face: I like.
-g I ___ bananas. 🙁 | don't like | like, likes | A sad face: I don't like.
-T Lunch with Grandma | story
-> It is lunch time.
-> Grandma has rice and eggs.
-> Sam likes rice.
-> Sam does not like eggs.
-> He has a banana and a cup of milk.
-> Yum!
-q What time is it? | lunch time | bed time, play time | It is lunch time.
-q What does Grandma have? | rice and eggs | bread and milk, apples | Grandma has rice and eggs.
-q What does Sam not like? | eggs | rice, bananas | Sam does not like eggs.
-q What fruit does Sam have? | a banana | an apple, a pear | He has a banana.
-q What does Sam drink? | milk | water, juice | a cup of milk.
-t Sam likes rice. | T | Sam likes rice.
-t Sam likes eggs. | F | Sam does not like eggs.
-t Sam has a cup of milk. | T | a cup of milk.
-o I like apples.
-o I don't like eggs.
-o Sam likes rice.
-s apple | aple, appel
-s banana | bananna, banan
+W bread | you make toast and sandwiches with it | @bread
+W egg | a hen lays it; you can cook it | @egg
+W noodles | long thin food you eat with a fork or chopsticks | @noodles
+W soup | hot food you eat with a spoon | @soup
+W banana | a long yellow fruit | @banana
+G I eat… / He eats… | I eat bread. My brother eats eggs. With he or she, add s. | I eat rice. / She eats noodles.
+g I ___ bread for breakfast. | eat | eats, eating | I eat…
+g My brother ___ eggs. | eats | eat, eating | He eats…
+g Do you like bananas? Yes, I ___. | do | does, am | Yes, I do.
+g Do you like soup? No, I ___. | don't | doesn't, not | No, I don't.
+g She ___ noodles. | eats | eat, eating | She eats…
+g I eat ___ for breakfast. | rice | rices, a rice | I eat rice.
+g I like ___. | bananas | banana, a bananas | I like bananas.
+T Breakfast time | dialogue
+> Mia: What do you eat for breakfast, Leo?
+> Leo: I eat bread and eggs.
+> Mia: I eat noodles. Do you like noodles?
+> Leo: Yes, I do! Do you like bananas?
+> Mia: No, I don't. I like apples.
+q What does Leo eat for breakfast? | bread and eggs | rice and soup, noodles | I eat bread and eggs.
+q What does Mia eat? | noodles | eggs, bread | I eat noodles.
+q Does Leo like noodles? | yes | no, he does not say | Yes, I do!
+q Does Mia like bananas? | no | yes, she does not say | No, I don't.
+q What fruit does Mia like? | apples | bananas, oranges | I like apples.
+t Leo eats bread and eggs. | T | I eat bread and eggs.
+t Mia likes bananas. | F | She likes apples.
+t Leo likes noodles. | T | Yes, I do!
+o I eat bread for breakfast.
+o My brother eats eggs.
+o Do you like bananas?
+s rice | rise, rais
 s bread | bred, braed
-s milk | milc, mlik
-s egg | eg, egk
+s egg | eg, eeg
+s soup | sup, soop
+B track19 | Listen, point and say: breakfast food.
+b Listen. Tap a food you hear. | rice | car, ball | Yes! Rice.
+b Listen again. Tap a food you hear. | egg | kite, hat | Yes! Eggs.
+B track20 | Fruit names.
+b Listen. Tap a fruit you hear. | banana | bus, cat | Yes! Bananas.
+r bread | bread | rice, egg
+r noodles | noodles | soup, banana
+r I eat eggs. | egg | bread, soup
+k I eat bread for breakfast. | bread
+k I like bananas. | banana
+k My brother eats eggs. | egg
+
+L 2.5 | Short a | Say and read words with the short a sound.
+W cat | a small furry pet that says miaow | @cat
+W hat | you wear it on your head | @hat
+W map | a picture that shows where places are | @map
+W cap | a small hat with a peak at the front | @cap
+W apple | a round fruit, red or green | @apple
+W bag | you carry things in it | @bag
+G a as in cat | Many short words have the short a sound in the middle: c-a-t. | cat, hat, map, cap
+g The cat has a ___. | hat | hut, hit | h-a-t: hat
+g The ___ has a map. | cat | cot, cut | c-a-t: cat
+g I have a red ___. | cap | cup, cop | c-a-p: cap
+g Look at the ___! | map | mop, mup | m-a-p: map
+g An ___ is a fruit. | apple | eple, opple | a-p-p-l-e
+g My ___ is blue. | bag | bug, big | b-a-g: bag
+g ___ rhymes with cat. | hat | hot, hit | cat, hat
+T The cat and the hat | story
+> A cat has a hat.
+> The cat has a map too.
+> Look! The map is in a bag.
+> The cat claps and claps.
+> Now the cat has a nap.
+q What does the cat have on? | a hat | a cap, a bag | A cat has a hat.
+q Where is the map? | in a bag | on the hat, in a box | The map is in a bag.
+q What does the cat do? | claps | sings, reads | The cat claps and claps.
+q What does the cat do at the end? | has a nap | eats, runs | Now the cat has a nap.
+q Who is the story about? | a cat | a dog, a duck | A cat has a hat.
+t The cat has a hat. | T | A cat has a hat.
+t The map is in a box. | F | It is in a bag.
+t The cat has a nap. | T | Now the cat has a nap.
+o A cat has a hat.
+o The map is in a bag.
+o The cat has a nap.
+s cat | kat, cet
+s hat | het, hatt
+s map | mep, mapp
+s bag | beg, bagg
+B track22 | Listen, look and say: words with short a.
+b Listen. Tap a word you hear. | cat | dog, duck | Yes! Cat.
+B track24 | A story about a cat.
+b Listen to the story. What does the cat have on its head? | hat | bag, ball | Yes! A hat.
+b Listen again. What does the cat have? | map | book, cake | Yes! A map.
+r cat | cat | hat, cap
+r map | map | bag, apple
+r The cat has a hat. | hat | map, bag
+k A cat has a hat. | hat
+k The cat has a map. | map
+k I have a bag. | bag
+
+L 2.6 | Three families | Read about what families do and make a shopping list.
+W milk | a white drink from cows | @milk
+W carrot | a long orange vegetable | @carrot
+W orange | a round orange fruit | @orange
+W chicken | meat from a hen that we cook | @chicken
+W music | sounds you sing or play | @music
+W ball | a round toy you kick or throw | @ball
+G We like to… | Say what your family likes to do: ‘We like to sing.’ | We like to play games. / We like to eat chicken.
+g We like ___ sing. | to | too, two | We like to…
+g We ___ to play music. | like | likes, liking | We like to…
+g Dad ___ milk. | buys | buy, buying | He buys…
+g We like to ___ football. | play | plays, playing | We like to play…
+g There are ___ on the list. | carrots | carrot, a carrots | More than one: carrots.
+g I want ___ orange. | an | a, two | an orange
+g We like ___ eat chicken. | to | too, two | We like to…
+T Our shopping list | description
+> Today we go shopping with Grandpa.
+> I read the list: milk, carrots and oranges.
+> My sister puts chicken in the bag.
+> At home, Mum plays music.
+> We like to dance and sing!
+q Who goes shopping with us? | Grandpa | Mum, Dad | We go shopping with Grandpa.
+q What is on the list? | milk, carrots and oranges | rice and soup, bread and eggs | milk, carrots and oranges.
+q Who puts chicken in the bag? | my sister | Grandpa, Mum | My sister puts chicken in the bag.
+q What does Mum do at home? | plays music | cooks rice, reads | Mum plays music.
+q What do we like to do? | dance and sing | sleep, watch TV | We like to dance and sing!
+t Milk is on the list. | T | milk, carrots and oranges.
+t Grandpa plays music. | F | Mum plays music.
+t We like to sing. | T | We like to dance and sing!
+o We like to sing.
+o Milk is on the list.
+o Mum plays music.
+s milk | mlik, milc
+s carrot | carot, carrut
+s orange | orang, ornage
+s music | musik, musc
+B track25 | A story about three families.
+b Listen. Tap a thing on the shopping list. | milk | ball, hat | Yes! Milk.
+b Listen again. Tap a thing on the shopping list. | carrot | kite, bus | Yes! Carrots.
+r milk | milk | orange, carrot
+r chicken | chicken | milk, ball
+r Mum plays music. | music | ball, chicken
+k We like to sing. | sing
+k We like to play football. | ball
+k Milk is on the list. | milk
 """)),
 
 ("Let's Play", "Speaking and listening", "Toys and games, and where things are: in, on and under.", parse("""
@@ -741,7 +946,11 @@ PATTERN = {
     "1.5": [("apple", "A is for apple."), ("book", "B is for book."), ("cat", "C is for cat.")],
     "1.6": [("bird", "I see a bird."), ("tree", "I see a tree."), ("lizard", "I see a lizard on the wall.")],
     "2.1": [("mother", "This is my mother."), ("father", "This is my father."), ("baby", "This is my baby brother.")],
-    "2.2": [("apple", "I like apples."), ("banana", "I like bananas."), ("egg", "I don't like eggs.")],
+    "2.2": [("eat", "We eat dinner at home."), ("games", "We play games."), ("sleep", "I sleep in my bed.")],
+    "2.3": [("house", "There is 1 house."), ("window", "There are 4 windows."), ("tree", "There are 2 trees.")],
+    "2.4": [("bread", "I eat bread for breakfast."), ("banana", "I like bananas."), ("egg", "My brother eats eggs.")],
+    "2.5": [("hat", "A cat has a hat."), ("map", "The cat has a map."), ("bag", "I have a bag.")],
+    "2.6": [("sing", "We like to sing."), ("ball", "We like to play football."), ("milk", "Milk is on the list.")],
     "3.1": [("ball", "Is it a ball? Yes, it is."), ("car", "Is it a kite? No, it isn't. It's a car."), ("teddy", "Is it a teddy? Yes, it is.")],
     "3.2": [("in", "The duck is in the box."), ("on", "The duck is on the box."), ("under", "The duck is under the table.")],
     "4.1": [("red", "It is red."), ("blue", "It is blue."), ("yellow", "It is yellow.")],
@@ -755,4 +964,4 @@ PATTERN = {
 # words said with no 'a' or 'the' in the video (greetings, plurals, colours, actions, describing words, in/on/under, food you cannot count)
 BARE = {"hello", "goodbye", "blocks", "in", "on", "under", "red", "blue", "yellow", "green", "pink", "orange", "shoes", "socks",
         "run", "jump", "swim", "fly", "eat", "sleep", "eyes", "ears", "hands", "feet", "big", "small", "hot", "cold", "loud", "quiet",
-        "bread", "milk", "rice", "head", "knees", "toes", "shoulders", "black", "white", "read", "write", "sing", "happy", "surprised", "grass"}
+        "bread", "milk", "rice", "head", "knees", "toes", "shoulders", "black", "white", "read", "write", "sing", "happy", "surprised", "grass", "eat", "dance", "games", "tv", "sleep", "noodles", "soup", "chicken", "music", "carrot"}
