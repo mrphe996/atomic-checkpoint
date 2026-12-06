@@ -39,3 +39,10 @@
   if (!Art.has('talkbubble')) Art.add('talkbubble', () => `<g class="tk">${bubble(14, 22, 92, 62, `<circle cx="40" cy="53" r="6" fill="${C.blue}"/><circle cx="60" cy="53" r="6" fill="${C.blue}"/><circle cx="80" cy="53" r="6" fill="${C.blue}"/>`)}</g>`);
   if (!Art.has('greentick')) Art.add('greentick', () => `<g class="tk"><circle ${O} fill="#DDF5E8" cx="60" cy="60" r="44"/>${tick(56, 62, 22, C.green)}</g>`);
 })();
+/* a toy duck that sits on things (no water), for in / on / under */
+(function () {
+  if (typeof window === 'undefined' || !window.Art || !window.CamTermKit) return;
+  const { O, o, C } = window.CamTermKit;
+  if (!Art.has('toyduck')) Art.add('toyduck', () => `<g class="tk"><path ${O} fill="${C.yellow}" d="M18 82q0 -28 34 -28h20q6 -22 26 -18q14 4 12 18q-2 10 -12 12q14 6 14 22q0 20 -34 22h-30q-30 0 -30 -28z"/>`
+    + `<path ${o} fill="${C.orange}" d="M110 50l12 2 -10 6z"/><circle cx="100" cy="46" r="3.4" fill="#222"/><path ${o} fill="none" d="M40 84q14 12 34 0"/></g>`);
+})();

@@ -22515,6 +22515,18 @@
    ],
    "animated": true,
    "use": "Art.svg('greentick', size)"
+  },
+  {
+   "id": "art/toyduck",
+   "kind": "asset",
+   "set": "art",
+   "name": "toyduck",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('toyduck', size)"
   }
  ]
 }
