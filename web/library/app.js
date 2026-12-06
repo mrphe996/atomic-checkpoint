@@ -241,7 +241,7 @@
   function route() {
     const r = location.hash.replace(/^#\/?/, ''), m = /^scene\/([a-z0-9-]+)(?:@(\d+))?/.exec(r), cm = /^compare(?:\/([a-z0-9]+\/[0-9-]+)(?:@([\d.]+))?)?/.exec(r);
     const kv = /^v\/(.+)$/.exec(r), kt = /^try(?:\/(.+))?$/.exec(r), H = { h, fold, M };
-    if (r === 'kho') KhoUI.store(H); else if (kv) KhoUI.variant(H, decodeURIComponent(kv[1])); else if (kt) KhoUI.tryIt(H, kt[1] && decodeURIComponent(kt[1])); else if (cm) compare(cm[1], cm[2] != null ? +cm[2] : null); else if (m) scenePage(m[1], m[2] ? +m[2] : latest(CamLib.get(m[1]) || { versions: [{ v: 1 }] }).v); else if (r === 'assets') assets(); else if (r === 'style') style(); else if (r === 'guide') guide(); else if (r === 'coverage') coverage(); else catalogue();
+    if (r === 'kho') KhoUI.store(H); else if (r === 'terms') KhoUI.terms(H); else if (kv) KhoUI.variant(H, decodeURIComponent(kv[1])); else if (kt) KhoUI.tryIt(H, kt[1] && decodeURIComponent(kt[1])); else if (cm) compare(cm[1], cm[2] != null ? +cm[2] : null); else if (m) scenePage(m[1], m[2] ? +m[2] : latest(CamLib.get(m[1]) || { versions: [{ v: 1 }] }).v); else if (r === 'assets') KhoUI.assets(H); else if (r === 'style') style(); else if (r === 'guide') guide(); else if (r === 'coverage') coverage(); else catalogue();
     document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + r)); M.focus({ preventScroll: true }); scrollTo(0, 0);
   }
   addEventListener('hashchange', route); route();

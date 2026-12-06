@@ -572,16 +572,271 @@
    "checked": 1184,
    "approved": 0,
    "date": "2026-12-06"
+  },
+  "r-animal": {
+   "v": 1,
+   "kind": "asset",
+   "subject": "Hình rời",
+   "stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "generated": 839,
+   "rendered": 792,
+   "dupes": 47,
+   "failed": 0,
+   "checked": 792,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "r-object": {
+   "v": 1,
+   "kind": "asset",
+   "subject": "Hình rời",
+   "stages": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "generated": 2320,
+   "rendered": 2320,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 2320,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "b-place": {
+   "v": 1,
+   "kind": "asset",
+   "subject": "Bối cảnh",
+   "stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "generated": 148,
+   "rendered": 148,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 148,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "c-scene": {
+   "v": 1,
+   "kind": "variant",
+   "subject": "ESL",
+   "stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "generated": 15600,
+   "rendered": 15600,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 15600,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "l-separate": {
+   "v": 1,
+   "kind": "variant",
+   "subject": "Science",
+   "stages": [
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "generated": 32,
+   "rendered": 31,
+   "dupes": 1,
+   "failed": 0,
+   "checked": 31,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "l-indicator": {
+   "v": 1,
+   "kind": "variant",
+   "subject": "Science",
+   "stages": [
+    7,
+    8,
+    9
+   ],
+   "generated": 48,
+   "rendered": 48,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 48,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "l-rate": {
+   "v": 1,
+   "kind": "variant",
+   "subject": "Science",
+   "stages": [
+    9
+   ],
+   "generated": 351,
+   "rendered": 351,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 351,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "l-density": {
+   "v": 1,
+   "kind": "variant",
+   "subject": "Science",
+   "stages": [
+    8,
+    9
+   ],
+   "generated": 151,
+   "rendered": 151,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 151,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "l-dissolve": {
+   "v": 1,
+   "kind": "variant",
+   "subject": "Science",
+   "stages": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "generated": 72,
+   "rendered": 72,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 72,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "d-ray": {
+   "v": 1,
+   "kind": "variant",
+   "subject": "Science",
+   "stages": [
+    3,
+    8
+   ],
+   "generated": 96,
+   "rendered": 96,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 96,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "d-shadow": {
+   "v": 1,
+   "kind": "variant",
+   "subject": "Science",
+   "stages": [
+    2,
+    3,
+    6
+   ],
+   "generated": 196,
+   "rendered": 196,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 196,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "d-spring": {
+   "v": 1,
+   "kind": "variant",
+   "subject": "Science",
+   "stages": [
+    5,
+    7,
+    9
+   ],
+   "generated": 70,
+   "rendered": 62,
+   "dupes": 8,
+   "failed": 0,
+   "checked": 62,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "d-particles": {
+   "v": 1,
+   "kind": "variant",
+   "subject": "Science",
+   "stages": [
+    5,
+    7,
+    8
+   ],
+   "generated": 48,
+   "rendered": 48,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 48,
+   "approved": 0,
+   "date": "2026-12-06"
+  },
+  "m-cubenet": {
+   "v": 1,
+   "kind": "variant",
+   "subject": "Maths",
+   "stages": [
+    4,
+    5,
+    6
+   ],
+   "generated": 144,
+   "rendered": 144,
+   "dupes": 0,
+   "failed": 0,
+   "checked": 144,
+   "approved": 0,
+   "date": "2026-12-06"
   }
  },
- "base": 117,
- "base_parts": 24,
- "base_drawings": 93,
- "scenes": 4,
- "variants": 93073,
- "dupes": 83,
+ "base": 176,
+ "base_parts": 47,
+ "base_drawings": 129,
+ "scenes": 7,
+ "variants": 109872,
+ "dupes": 139,
  "failed": 0,
- "checked": 93073,
+ "checked": 113132,
  "approved": 0,
- "goal": 200000
+ "goal": 200000,
+ "assets": 3260,
+ "asset_goal": 500000
 }

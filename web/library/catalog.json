@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "layers": [
   "bg",
   "char",
@@ -11,6 +11,186 @@
   "solution"
  ],
  "scenes": [
+  {
+   "id": "clip-water-cycle",
+   "kind": "clip",
+   "subject": "Science",
+   "stages": [
+    4,
+    5,
+    6,
+    8
+   ],
+   "activity": "Animation",
+   "title": {
+    "en": "The water cycle",
+    "vi": "Vòng tuần hoàn của nước"
+   },
+   "keywords": {
+    "en": "water cycle evaporation condensation precipitation collection cloud rain sea river sun",
+    "vi": "vòng tuần hoàn nước bay hơi ngưng tụ mưa mây biển sông mặt trời"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "date": "2026-12-06",
+     "notes": "First version.",
+     "size": [
+      960,
+      540
+     ],
+     "params": [],
+     "dur": 20,
+     "studentEnd": 20,
+     "phases": [
+      {
+       "id": "evap",
+       "label": "Evaporation",
+       "t0": 0,
+       "t1": 7.5
+      },
+      {
+       "id": "cond",
+       "label": "Condensation",
+       "t0": 7.5,
+       "t1": 11.5
+      },
+      {
+       "id": "prec",
+       "label": "Precipitation",
+       "t0": 11.5,
+       "t1": 15.5
+      },
+      {
+       "id": "coll",
+       "label": "Collection",
+       "t0": 15.5,
+       "t1": 20
+      }
+     ],
+     "pendingSource": false,
+     "ref": "clip-water-cycle@1"
+    }
+   ],
+   "usedIn": []
+  },
+  {
+   "id": "clip-plant-life-cycle",
+   "kind": "clip",
+   "subject": "Science",
+   "stages": [
+    3,
+    5
+   ],
+   "activity": "Animation",
+   "title": {
+    "en": "Life cycle of a flowering plant",
+    "vi": "Vòng đời của cây có hoa"
+   },
+   "keywords": {
+    "en": "life cycle seed germination seedling flower pollination fruit seed dispersal bee",
+    "vi": "vòng đời hạt nảy mầm cây con hoa thụ phấn quả phát tán hạt ong"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "date": "2026-12-06",
+     "notes": "First version.",
+     "size": [
+      960,
+      540
+     ],
+     "params": [],
+     "dur": 22,
+     "studentEnd": 22,
+     "phases": [
+      {
+       "id": "g",
+       "label": "Germination",
+       "t0": 0,
+       "t1": 6.5
+      },
+      {
+       "id": "grow",
+       "label": "Growth",
+       "t0": 6.5,
+       "t1": 10
+      },
+      {
+       "id": "f",
+       "label": "Flowering & pollination",
+       "t0": 10,
+       "t1": 16
+      },
+      {
+       "id": "fr",
+       "label": "Fruit & seed dispersal",
+       "t0": 16,
+       "t1": 22
+      }
+     ],
+     "pendingSource": false,
+     "ref": "clip-plant-life-cycle@1"
+    }
+   ],
+   "usedIn": []
+  },
+  {
+   "id": "clip-day-night",
+   "kind": "clip",
+   "subject": "Science",
+   "stages": [
+    3,
+    6,
+    7
+   ],
+   "activity": "Animation",
+   "title": {
+    "en": "Day and night: the Earth spins",
+    "vi": "Ngày và đêm: Trái Đất tự quay"
+   },
+   "keywords": {
+    "en": "day night earth spin rotate axis sun light dark 24 hours",
+    "vi": "ngày đêm trái đất tự quay trục mặt trời sáng tối 24 giờ"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "date": "2026-12-06",
+     "notes": "First version.",
+     "size": [
+      960,
+      540
+     ],
+     "params": [],
+     "dur": 16,
+     "studentEnd": 16,
+     "phases": [
+      {
+       "id": "day",
+       "label": "Day",
+       "t0": 0,
+       "t1": 6.3
+      },
+      {
+       "id": "night",
+       "label": "Night",
+       "t0": 6.3,
+       "t1": 12.8
+      },
+      {
+       "id": "morning",
+       "label": "Morning",
+       "t0": 12.8,
+       "t1": 16
+      }
+     ],
+     "pendingSource": false,
+     "ref": "clip-day-night@1"
+    }
+   ],
+   "usedIn": []
+  },
   {
    "id": "esl6-sundew-catch",
    "kind": "scene",
@@ -641,9 +821,9 @@
  ],
  "assets": [
   {
-   "id": "art1/mother",
+   "id": "art/mother",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "mother",
    "size": [
     120,
@@ -653,9 +833,9 @@
    "use": "Art.svg('mother', size)"
   },
   {
-   "id": "art1/father",
+   "id": "art/father",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "father",
    "size": [
     120,
@@ -665,9 +845,9 @@
    "use": "Art.svg('father', size)"
   },
   {
-   "id": "art1/sister",
+   "id": "art/sister",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "sister",
    "size": [
     120,
@@ -677,9 +857,9 @@
    "use": "Art.svg('sister', size)"
   },
   {
-   "id": "art1/brother",
+   "id": "art/brother",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "brother",
    "size": [
     120,
@@ -689,9 +869,9 @@
    "use": "Art.svg('brother', size)"
   },
   {
-   "id": "art1/grandma",
+   "id": "art/grandma",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "grandma",
    "size": [
     120,
@@ -701,9 +881,9 @@
    "use": "Art.svg('grandma', size)"
   },
   {
-   "id": "art1/baby",
+   "id": "art/baby",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "baby",
    "size": [
     120,
@@ -713,9 +893,9 @@
    "use": "Art.svg('baby', size)"
   },
   {
-   "id": "art1/pencil",
+   "id": "art/pencil",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "pencil",
    "size": [
     120,
@@ -725,9 +905,9 @@
    "use": "Art.svg('pencil', size)"
   },
   {
-   "id": "art1/book",
+   "id": "art/book",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "book",
    "size": [
     120,
@@ -737,9 +917,9 @@
    "use": "Art.svg('book', size)"
   },
   {
-   "id": "art1/bag",
+   "id": "art/bag",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "bag",
    "size": [
     120,
@@ -749,9 +929,9 @@
    "use": "Art.svg('bag', size)"
   },
   {
-   "id": "art1/crayon",
+   "id": "art/crayon",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "crayon",
    "size": [
     120,
@@ -761,9 +941,9 @@
    "use": "Art.svg('crayon', size)"
   },
   {
-   "id": "art1/ruler",
+   "id": "art/ruler",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "ruler",
    "size": [
     120,
@@ -773,9 +953,9 @@
    "use": "Art.svg('ruler', size)"
   },
   {
-   "id": "art1/hello",
+   "id": "art/hello",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "hello",
    "size": [
     120,
@@ -785,9 +965,9 @@
    "use": "Art.svg('hello', size)"
   },
   {
-   "id": "art1/goodbye",
+   "id": "art/goodbye",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "goodbye",
    "size": [
     120,
@@ -797,9 +977,9 @@
    "use": "Art.svg('goodbye', size)"
   },
   {
-   "id": "art1/boy",
+   "id": "art/boy",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "boy",
    "size": [
     120,
@@ -809,9 +989,9 @@
    "use": "Art.svg('boy', size)"
   },
   {
-   "id": "art1/girl",
+   "id": "art/girl",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "girl",
    "size": [
     120,
@@ -821,9 +1001,9 @@
    "use": "Art.svg('girl', size)"
   },
   {
-   "id": "art1/friend",
+   "id": "art/friend",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "friend",
    "size": [
     120,
@@ -833,9 +1013,9 @@
    "use": "Art.svg('friend', size)"
   },
   {
-   "id": "art1/teacher",
+   "id": "art/teacher",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "teacher",
    "size": [
     120,
@@ -845,9 +1025,9 @@
    "use": "Art.svg('teacher', size)"
   },
   {
-   "id": "art1/apple",
+   "id": "art/apple",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "apple",
    "size": [
     120,
@@ -857,9 +1037,9 @@
    "use": "Art.svg('apple', size)"
   },
   {
-   "id": "art1/banana",
+   "id": "art/banana",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "banana",
    "size": [
     120,
@@ -869,9 +1049,9 @@
    "use": "Art.svg('banana', size)"
   },
   {
-   "id": "art1/bread",
+   "id": "art/bread",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "bread",
    "size": [
     120,
@@ -881,9 +1061,9 @@
    "use": "Art.svg('bread', size)"
   },
   {
-   "id": "art1/milk",
+   "id": "art/milk",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "milk",
    "size": [
     120,
@@ -893,9 +1073,9 @@
    "use": "Art.svg('milk', size)"
   },
   {
-   "id": "art1/egg",
+   "id": "art/egg",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "egg",
    "size": [
     120,
@@ -905,9 +1085,9 @@
    "use": "Art.svg('egg', size)"
   },
   {
-   "id": "art1/rice",
+   "id": "art/rice",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "rice",
    "size": [
     120,
@@ -917,9 +1097,9 @@
    "use": "Art.svg('rice', size)"
   },
   {
-   "id": "art1/ball",
+   "id": "art/ball",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "ball",
    "size": [
     120,
@@ -929,9 +1109,9 @@
    "use": "Art.svg('ball', size)"
   },
   {
-   "id": "art1/kite",
+   "id": "art/kite",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "kite",
    "size": [
     120,
@@ -941,9 +1121,9 @@
    "use": "Art.svg('kite', size)"
   },
   {
-   "id": "art1/doll",
+   "id": "art/doll",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "doll",
    "size": [
     120,
@@ -953,9 +1133,9 @@
    "use": "Art.svg('doll', size)"
   },
   {
-   "id": "art1/car",
+   "id": "art/car",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "car",
    "size": [
     120,
@@ -965,9 +1145,9 @@
    "use": "Art.svg('car', size)"
   },
   {
-   "id": "art1/teddy",
+   "id": "art/teddy",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "teddy",
    "size": [
     120,
@@ -977,9 +1157,9 @@
    "use": "Art.svg('teddy', size)"
   },
   {
-   "id": "art1/blocks",
+   "id": "art/blocks",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "blocks",
    "size": [
     120,
@@ -989,9 +1169,9 @@
    "use": "Art.svg('blocks', size)"
   },
   {
-   "id": "art1/box",
+   "id": "art/box",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "box",
    "size": [
     120,
@@ -1001,9 +1181,9 @@
    "use": "Art.svg('box', size)"
   },
   {
-   "id": "art1/in",
+   "id": "art/in",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "in",
    "size": [
     120,
@@ -1013,9 +1193,9 @@
    "use": "Art.svg('in', size)"
   },
   {
-   "id": "art1/on",
+   "id": "art/on",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "on",
    "size": [
     120,
@@ -1025,9 +1205,9 @@
    "use": "Art.svg('on', size)"
   },
   {
-   "id": "art1/under",
+   "id": "art/under",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "under",
    "size": [
     120,
@@ -1037,9 +1217,9 @@
    "use": "Art.svg('under', size)"
   },
   {
-   "id": "art1/bed",
+   "id": "art/bed",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "bed",
    "size": [
     120,
@@ -1049,9 +1229,9 @@
    "use": "Art.svg('bed', size)"
   },
   {
-   "id": "art1/table",
+   "id": "art/table",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "table",
    "size": [
     120,
@@ -1061,9 +1241,9 @@
    "use": "Art.svg('table', size)"
   },
   {
-   "id": "art1/red",
+   "id": "art/red",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "red",
    "size": [
     120,
@@ -1073,9 +1253,9 @@
    "use": "Art.svg('red', size)"
   },
   {
-   "id": "art1/blue",
+   "id": "art/blue",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "blue",
    "size": [
     120,
@@ -1085,9 +1265,9 @@
    "use": "Art.svg('blue', size)"
   },
   {
-   "id": "art1/yellow",
+   "id": "art/yellow",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "yellow",
    "size": [
     120,
@@ -1097,9 +1277,9 @@
    "use": "Art.svg('yellow', size)"
   },
   {
-   "id": "art1/green",
+   "id": "art/green",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "green",
    "size": [
     120,
@@ -1109,9 +1289,9 @@
    "use": "Art.svg('green', size)"
   },
   {
-   "id": "art1/pink",
+   "id": "art/pink",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "pink",
    "size": [
     120,
@@ -1121,9 +1301,9 @@
    "use": "Art.svg('pink', size)"
   },
   {
-   "id": "art1/orange",
+   "id": "art/orange",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "orange",
    "size": [
     120,
@@ -1133,9 +1313,9 @@
    "use": "Art.svg('orange', size)"
   },
   {
-   "id": "art1/hat",
+   "id": "art/hat",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "hat",
    "size": [
     120,
@@ -1145,9 +1325,9 @@
    "use": "Art.svg('hat', size)"
   },
   {
-   "id": "art1/shoes",
+   "id": "art/shoes",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "shoes",
    "size": [
     120,
@@ -1157,9 +1337,9 @@
    "use": "Art.svg('shoes', size)"
   },
   {
-   "id": "art1/dress",
+   "id": "art/dress",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "dress",
    "size": [
     120,
@@ -1169,9 +1349,9 @@
    "use": "Art.svg('dress', size)"
   },
   {
-   "id": "art1/tshirt",
+   "id": "art/tshirt",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "tshirt",
    "size": [
     120,
@@ -1181,9 +1361,9 @@
    "use": "Art.svg('tshirt', size)"
   },
   {
-   "id": "art1/socks",
+   "id": "art/socks",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "socks",
    "size": [
     120,
@@ -1193,9 +1373,9 @@
    "use": "Art.svg('socks', size)"
   },
   {
-   "id": "art1/coat",
+   "id": "art/coat",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "coat",
    "size": [
     120,
@@ -1205,9 +1385,9 @@
    "use": "Art.svg('coat', size)"
   },
   {
-   "id": "art1/cow",
+   "id": "art/cow",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "cow",
    "size": [
     120,
@@ -1217,9 +1397,9 @@
    "use": "Art.svg('cow', size)"
   },
   {
-   "id": "art1/hen",
+   "id": "art/hen",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "hen",
    "size": [
     120,
@@ -1229,9 +1409,9 @@
    "use": "Art.svg('hen', size)"
   },
   {
-   "id": "art1/duck",
+   "id": "art/duck",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "duck",
    "size": [
     120,
@@ -1241,9 +1421,9 @@
    "use": "Art.svg('duck', size)"
   },
   {
-   "id": "art1/sheep",
+   "id": "art/sheep",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "sheep",
    "size": [
     120,
@@ -1253,9 +1433,9 @@
    "use": "Art.svg('sheep', size)"
   },
   {
-   "id": "art1/pig",
+   "id": "art/pig",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "pig",
    "size": [
     120,
@@ -1265,9 +1445,9 @@
    "use": "Art.svg('pig', size)"
   },
   {
-   "id": "art1/horse",
+   "id": "art/horse",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "horse",
    "size": [
     120,
@@ -1277,9 +1457,9 @@
    "use": "Art.svg('horse', size)"
   },
   {
-   "id": "art1/run",
+   "id": "art/run",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "run",
    "size": [
     120,
@@ -1289,9 +1469,9 @@
    "use": "Art.svg('run', size)"
   },
   {
-   "id": "art1/jump",
+   "id": "art/jump",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "jump",
    "size": [
     120,
@@ -1301,9 +1481,9 @@
    "use": "Art.svg('jump', size)"
   },
   {
-   "id": "art1/swim",
+   "id": "art/swim",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "swim",
    "size": [
     120,
@@ -1313,9 +1493,9 @@
    "use": "Art.svg('swim', size)"
   },
   {
-   "id": "art1/fly",
+   "id": "art/fly",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "fly",
    "size": [
     120,
@@ -1325,9 +1505,9 @@
    "use": "Art.svg('fly', size)"
   },
   {
-   "id": "art1/eat",
+   "id": "art/eat",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "eat",
    "size": [
     120,
@@ -1337,9 +1517,9 @@
    "use": "Art.svg('eat', size)"
   },
   {
-   "id": "art1/sleep",
+   "id": "art/sleep",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "sleep",
    "size": [
     120,
@@ -1349,9 +1529,9 @@
    "use": "Art.svg('sleep', size)"
   },
   {
-   "id": "art1/eyes",
+   "id": "art/eyes",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "eyes",
    "size": [
     120,
@@ -1361,9 +1541,9 @@
    "use": "Art.svg('eyes', size)"
   },
   {
-   "id": "art1/ears",
+   "id": "art/ears",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "ears",
    "size": [
     120,
@@ -1373,9 +1553,9 @@
    "use": "Art.svg('ears', size)"
   },
   {
-   "id": "art1/nose",
+   "id": "art/nose",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "nose",
    "size": [
     120,
@@ -1385,9 +1565,9 @@
    "use": "Art.svg('nose', size)"
   },
   {
-   "id": "art1/mouth",
+   "id": "art/mouth",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "mouth",
    "size": [
     120,
@@ -1397,9 +1577,9 @@
    "use": "Art.svg('mouth', size)"
   },
   {
-   "id": "art1/hands",
+   "id": "art/hands",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "hands",
    "size": [
     120,
@@ -1409,9 +1589,9 @@
    "use": "Art.svg('hands', size)"
   },
   {
-   "id": "art1/feet",
+   "id": "art/feet",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "feet",
    "size": [
     120,
@@ -1421,9 +1601,9 @@
    "use": "Art.svg('feet', size)"
   },
   {
-   "id": "art1/big",
+   "id": "art/big",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "big",
    "size": [
     120,
@@ -1433,9 +1613,9 @@
    "use": "Art.svg('big', size)"
   },
   {
-   "id": "art1/small",
+   "id": "art/small",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "small",
    "size": [
     120,
@@ -1445,9 +1625,9 @@
    "use": "Art.svg('small', size)"
   },
   {
-   "id": "art1/hot",
+   "id": "art/hot",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "hot",
    "size": [
     120,
@@ -1457,9 +1637,9 @@
    "use": "Art.svg('hot', size)"
   },
   {
-   "id": "art1/cold",
+   "id": "art/cold",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "cold",
    "size": [
     120,
@@ -1469,9 +1649,9 @@
    "use": "Art.svg('cold', size)"
   },
   {
-   "id": "art1/loud",
+   "id": "art/loud",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "loud",
    "size": [
     120,
@@ -1481,9 +1661,9 @@
    "use": "Art.svg('loud', size)"
   },
   {
-   "id": "art1/quiet",
+   "id": "art/quiet",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "quiet",
    "size": [
     120,
@@ -1493,9 +1673,9 @@
    "use": "Art.svg('quiet', size)"
   },
   {
-   "id": "art1/chair",
+   "id": "art/chair",
    "kind": "asset",
-   "set": "art1",
+   "set": "art",
    "name": "chair",
    "size": [
     120,
@@ -1503,6 +1683,690 @@
    ],
    "animated": true,
    "use": "Art.svg('chair', size)"
+  },
+  {
+   "id": "art/deliveryrobot",
+   "kind": "asset",
+   "set": "art",
+   "name": "deliveryrobot",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('deliveryrobot', size)"
+  },
+  {
+   "id": "art/lift",
+   "kind": "asset",
+   "set": "art",
+   "name": "lift",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('lift', size)"
+  },
+  {
+   "id": "art/chessrook",
+   "kind": "asset",
+   "set": "art",
+   "name": "chessrook",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('chessrook', size)"
+  },
+  {
+   "id": "art/citygrid",
+   "kind": "asset",
+   "set": "art",
+   "name": "citygrid",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('citygrid', size)"
+  },
+  {
+   "id": "art/sofaplan",
+   "kind": "asset",
+   "set": "art",
+   "name": "sofaplan",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sofaplan', size)"
+  },
+  {
+   "id": "art/gamescreen",
+   "kind": "asset",
+   "set": "art",
+   "name": "gamescreen",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('gamescreen', size)"
+  },
+  {
+   "id": "art/tilepattern",
+   "kind": "asset",
+   "set": "art",
+   "name": "tilepattern",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tilepattern', size)"
+  },
+  {
+   "id": "art/rubber",
+   "kind": "asset",
+   "set": "art",
+   "name": "rubber",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rubber', size)"
+  },
+  {
+   "id": "art/bagblue",
+   "kind": "asset",
+   "set": "art",
+   "name": "bagblue",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bagblue', size)"
+  },
+  {
+   "id": "art/desk",
+   "kind": "asset",
+   "set": "art",
+   "name": "desk",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('desk', size)"
+  },
+  {
+   "id": "art/catdrawing",
+   "kind": "asset",
+   "set": "art",
+   "name": "catdrawing",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('catdrawing', size)"
+  },
+  {
+   "id": "art/dogbook",
+   "kind": "asset",
+   "set": "art",
+   "name": "dogbook",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('dogbook', size)"
+  },
+  {
+   "id": "art/symtick",
+   "kind": "asset",
+   "set": "art",
+   "name": "symtick",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('symtick', size)"
+  },
+  {
+   "id": "art/symcross",
+   "kind": "asset",
+   "set": "art",
+   "name": "symcross",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('symcross', size)"
+  },
+  {
+   "id": "art/symarrow",
+   "kind": "asset",
+   "set": "art",
+   "name": "symarrow",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('symarrow', size)"
+  },
+  {
+   "id": "art/symboth",
+   "kind": "asset",
+   "set": "art",
+   "name": "symboth",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('symboth', size)"
+  },
+  {
+   "id": "art/symask",
+   "kind": "asset",
+   "set": "art",
+   "name": "symask",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('symask', size)"
+  },
+  {
+   "id": "art/sympause",
+   "kind": "asset",
+   "set": "art",
+   "name": "sympause",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sympause', size)"
+  },
+  {
+   "id": "art/symstar",
+   "kind": "asset",
+   "set": "art",
+   "name": "symstar",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('symstar', size)"
+  },
+  {
+   "id": "art/sympoint",
+   "kind": "asset",
+   "set": "art",
+   "name": "sympoint",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sympoint', size)"
+  },
+  {
+   "id": "art/symwrite",
+   "kind": "asset",
+   "set": "art",
+   "name": "symwrite",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('symwrite', size)"
+  },
+  {
+   "id": "art/kitchen",
+   "kind": "asset",
+   "set": "art",
+   "name": "kitchen",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('kitchen', size)"
+  },
+  {
+   "id": "art/bedroom",
+   "kind": "asset",
+   "set": "art",
+   "name": "bedroom",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bedroom', size)"
+  },
+  {
+   "id": "art/bathroom",
+   "kind": "asset",
+   "set": "art",
+   "name": "bathroom",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bathroom', size)"
+  },
+  {
+   "id": "art/garden",
+   "kind": "asset",
+   "set": "art",
+   "name": "garden",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('garden', size)"
+  },
+  {
+   "id": "art/window",
+   "kind": "asset",
+   "set": "art",
+   "name": "window",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('window', size)"
+  },
+  {
+   "id": "art/lunch",
+   "kind": "asset",
+   "set": "art",
+   "name": "lunch",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('lunch', size)"
+  },
+  {
+   "id": "art/playground",
+   "kind": "asset",
+   "set": "art",
+   "name": "playground",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('playground', size)"
+  },
+  {
+   "id": "art/read",
+   "kind": "asset",
+   "set": "art",
+   "name": "read",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('read', size)"
+  },
+  {
+   "id": "art/write",
+   "kind": "asset",
+   "set": "art",
+   "name": "write",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('write', size)"
+  },
+  {
+   "id": "art/tortoise",
+   "kind": "asset",
+   "set": "art",
+   "name": "tortoise",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tortoise', size)"
+  },
+  {
+   "id": "art/hamster",
+   "kind": "asset",
+   "set": "art",
+   "name": "hamster",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hamster', size)"
+  },
+  {
+   "id": "art/fur",
+   "kind": "asset",
+   "set": "art",
+   "name": "fur",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('fur', size)"
+  },
+  {
+   "id": "art/cage",
+   "kind": "asset",
+   "set": "art",
+   "name": "cage",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cage', size)"
+  },
+  {
+   "id": "art/monkey",
+   "kind": "asset",
+   "set": "art",
+   "name": "monkey",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('monkey', size)"
+  },
+  {
+   "id": "art/crocodile",
+   "kind": "asset",
+   "set": "art",
+   "name": "crocodile",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('crocodile', size)"
+  },
+  {
+   "id": "art/tall",
+   "kind": "asset",
+   "set": "art",
+   "name": "tall",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tall', size)"
+  },
+  {
+   "id": "art/strong",
+   "kind": "asset",
+   "set": "art",
+   "name": "strong",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('strong', size)"
+  },
+  {
+   "id": "art/carrot",
+   "kind": "asset",
+   "set": "art",
+   "name": "carrot",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('carrot', size)"
+  },
+  {
+   "id": "art/soup",
+   "kind": "asset",
+   "set": "art",
+   "name": "soup",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('soup', size)"
+  },
+  {
+   "id": "art/market",
+   "kind": "asset",
+   "set": "art",
+   "name": "market",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('market', size)"
+  },
+  {
+   "id": "art/tomato",
+   "kind": "asset",
+   "set": "art",
+   "name": "tomato",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tomato', size)"
+  },
+  {
+   "id": "art/buy",
+   "kind": "asset",
+   "set": "art",
+   "name": "buy",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('buy', size)"
+  },
+  {
+   "id": "art/please",
+   "kind": "asset",
+   "set": "art",
+   "name": "please",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('please', size)"
+  },
+  {
+   "id": "art/sunny",
+   "kind": "asset",
+   "set": "art",
+   "name": "sunny",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sunny', size)"
+  },
+  {
+   "id": "art/rainy",
+   "kind": "asset",
+   "set": "art",
+   "name": "rainy",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rainy', size)"
+  },
+  {
+   "id": "art/windy",
+   "kind": "asset",
+   "set": "art",
+   "name": "windy",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('windy', size)"
+  },
+  {
+   "id": "art/cloudy",
+   "kind": "asset",
+   "set": "art",
+   "name": "cloudy",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cloudy', size)"
+  },
+  {
+   "id": "art/boots",
+   "kind": "asset",
+   "set": "art",
+   "name": "boots",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('boots', size)"
+  },
+  {
+   "id": "art/shorts",
+   "kind": "asset",
+   "set": "art",
+   "name": "shorts",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('shorts', size)"
+  },
+  {
+   "id": "art/train",
+   "kind": "asset",
+   "set": "art",
+   "name": "train",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('train', size)"
+  },
+  {
+   "id": "art/robot",
+   "kind": "asset",
+   "set": "art",
+   "name": "robot",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('robot', size)"
+  },
+  {
+   "id": "art/puzzle",
+   "kind": "asset",
+   "set": "art",
+   "name": "puzzle",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('puzzle', size)"
+  },
+  {
+   "id": "art/throw",
+   "kind": "asset",
+   "set": "art",
+   "name": "throw",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('throw', size)"
+  },
+  {
+   "id": "art/catch",
+   "kind": "asset",
+   "set": "art",
+   "name": "catch",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('catch', size)"
+  },
+  {
+   "id": "art/turn",
+   "kind": "asset",
+   "set": "art",
+   "name": "turn",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('turn', size)"
+  },
+  {
+   "id": "art/win",
+   "kind": "asset",
+   "set": "art",
+   "name": "win",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('win', size)"
   }
  ]
 }

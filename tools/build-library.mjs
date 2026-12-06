@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import vm from 'node:vm';
 const W = 'web/library/', read = f => fs.readFileSync(f, 'utf8');
 globalThis.window = globalThis;
-vm.runInThisContext(read(W + 'lib.js')); vm.runInThisContext(read('web/art1.js'));
+vm.runInThisContext(read(W + 'lib.js')); for (const a of ['art1', 'art2', 'art3']) vm.runInThisContext(read(`web/${a}.js`));
 const SCENES = fs.readdirSync(W + 'scenes').filter(f => f.endsWith('.js')).sort();
 SCENES.forEach(f => vm.runInThisContext(read(W + 'scenes/' + f), { filename: f }));
 
@@ -27,7 +27,7 @@ const cat = { generated: new Date().toISOString().slice(0, 10), layers: CamLib.L
     versions: d.versions.map(V => { const P = CamLib.params(V); return { v: V.v, date: V.date, notes: V.notes, size: [V.w || 960, V.h || 540], params: V.params || [], dur: V.dur(P), studentEnd: V.studentEnd ? V.studentEnd(P) : V.dur(P),
       phases: (V.phases || []).map(p => ({ id: p.id, label: p.label, t0: p.t0(P), t1: p.t1(P) })), pendingSource: (V.sources || []).some(s => s.pending), ref: `${d.id}@${V.v}` }; }),
     usedIn: use.filter(u => u.scene === d.id).map(u => ({ v: u.v, lesson: u.lesson, target: u.target, params: u.params })) })),
-  assets: Art.names().map(n => ({ id: 'art1/' + n, kind: 'asset', set: 'art1', name: n, size: [120, 120], animated: true, use: `Art.svg('${n}', size)` })) };
+  assets: Art.names().map(n => ({ id: 'art/' + n, kind: 'asset', set: 'art', name: n, size: [120, 120], animated: true, use: `Art.svg('${n}', size)` })) };
 fs.writeFileSync(W + 'catalog.json', JSON.stringify(cat, null, 1) + '\n');
 // self-check: every usage points at a real scene version, and every scene version draws with its default params
 for (const u of use) if (!CamLib.version(u.scene, u.v)) throw new Error('usage points at missing ' + u.scene + '@' + u.v);

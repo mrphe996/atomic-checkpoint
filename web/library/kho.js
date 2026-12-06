@@ -14,8 +14,16 @@
   const num = v => { const r = Math.round(v * 1000) / 1000; return (r < 0 ? '−' : '') + String(Math.abs(r)); };
   // the parts a family is drawn from (hình gốc): counted and shown on their own
   const part = (id, def) => { PARTS[id] = def; };
-  function family(def) { FAM[def.id] = def; def.v = def.v || 1; return def; }
-  const list = id => { const f = FAM[id]; if (!f._all) f._all = [...f.space()]; return f._all; };
+  // a family lists its variants either with space() (a generator; kept in memory) or with dims (every combination of named
+  // values, mixed radix: nothing is kept, variant i is worked out when asked – for families of hundreds of thousands)
+  function family(def) { FAM[def.id] = def; def.v = def.v || 1;
+    if (def.dims) { def.count = def.dims.reduce((n, d) => n * d.values.length, 1);
+      def.at = i => { const p = {}; for (let k = def.dims.length - 1; k >= 0; k--) { const d = def.dims[k], n = d.values.length; p[d.k] = d.values[i % n].v; i = Math.floor(i / n); } return p; };
+      def.index = p => def.dims.reduce((i, d) => i * d.values.length + d.values.findIndex(x => x.v === p[d.k]), 0);
+      def.key = def.key || (p => def.dims.map(d => p[d.k]).join('.')); }
+    return def; }
+  const list = id => { const f = FAM[id]; if (f.dims) throw new Error(id + ' has dims: use count/at'); if (!f._all) f._all = [...f.space()]; return f._all; };
+  const count = id => FAM[id].dims ? FAM[id].count : list(id).length, at = (id, i) => FAM[id].dims ? FAM[id].at(i) : list(id)[i];
   const vid = (f, p) => `${f.id}@${f.v}:${f.key(p)}`;
   // one variant as a whole <svg>; mode 'student' hides the answer layer, 'teacher' shows it
   function svg(id, p, mode = 'teacher', size) {
@@ -25,6 +33,9 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}"${size ? ` width="${size}" height="${Math.round(size * Hh / W)}"` : ''} role="img" aria-label="${(f.alt ? f.alt(p) : f.title.en).replace(/"/g, '&quot;')}"><rect width="${W}" height="${Hh}" fill="#FFFDF6"/>${body}</svg>`;
   }
   // the answer layer must be wrapped exactly like this so student mode can drop it from the page
+  // a small movement that acts out the picture (SMIL, so it plays inside <img> and inline SVG alike); none when STILL
+  // (the counting render draws every picture still, so the same picture always gives the same pixels)
+  const anim = (type, values, dur = 1.2, extra = '') => window.CamKho && CamKho.STILL ? '' : `<animateTransform attributeName="transform" type="${type}" values="${values}" dur="${dur}s" repeatCount="indefinite" additive="sum"${extra}/>`;
   const ANS = inner => `<g data-layer="answer">${inner}</g><!--/answer-->`;
-  window.CamKho = { family, part, FAM, PARTS, list, vid, svg, ANS, K, T, num };
+  window.CamKho = { family, part, FAM, PARTS, list, count, at, vid, svg, ANS, K, T, num, anim, STILL: false };
 })();
