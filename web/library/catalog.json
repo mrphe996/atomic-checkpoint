@@ -18399,6 +18399,1506 @@
    ],
    "animated": true,
    "use": "Art.svg('lend', size)"
+  },
+  {
+   "id": "art/interrupt",
+   "kind": "asset",
+   "set": "art",
+   "name": "interrupt",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('interrupt', size)"
+  },
+  {
+   "id": "art/telloff",
+   "kind": "asset",
+   "set": "art",
+   "name": "telloff",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('telloff', size)"
+  },
+  {
+   "id": "art/classmate",
+   "kind": "asset",
+   "set": "art",
+   "name": "classmate",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('classmate', size)"
+  },
+  {
+   "id": "art/creativity",
+   "kind": "asset",
+   "set": "art",
+   "name": "creativity",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('creativity', size)"
+  },
+  {
+   "id": "art/problemsolving",
+   "kind": "asset",
+   "set": "art",
+   "name": "problemsolving",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('problemsolving', size)"
+  },
+  {
+   "id": "art/sensible",
+   "kind": "asset",
+   "set": "art",
+   "name": "sensible",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sensible', size)"
+  },
+  {
+   "id": "art/stereotype",
+   "kind": "asset",
+   "set": "art",
+   "name": "stereotype",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('stereotype', size)"
+  },
+  {
+   "id": "art/celebrity",
+   "kind": "asset",
+   "set": "art",
+   "name": "celebrity",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('celebrity', size)"
+  },
+  {
+   "id": "art/influential",
+   "kind": "asset",
+   "set": "art",
+   "name": "influential",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('influential', size)"
+  },
+  {
+   "id": "art/saveupfor",
+   "kind": "asset",
+   "set": "art",
+   "name": "saveupfor",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('saveupfor', size)"
+  },
+  {
+   "id": "art/beobsessedby",
+   "kind": "asset",
+   "set": "art",
+   "name": "beobsessedby",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('beobsessedby', size)"
+  },
+  {
+   "id": "art/rebellious",
+   "kind": "asset",
+   "set": "art",
+   "name": "rebellious",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rebellious', size)"
+  },
+  {
+   "id": "art/disrespectful",
+   "kind": "asset",
+   "set": "art",
+   "name": "disrespectful",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('disrespectful', size)"
+  },
+  {
+   "id": "art/rude",
+   "kind": "asset",
+   "set": "art",
+   "name": "rude",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rude', size)"
+  },
+  {
+   "id": "art/defiant",
+   "kind": "asset",
+   "set": "art",
+   "name": "defiant",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('defiant', size)"
+  },
+  {
+   "id": "art/considerate",
+   "kind": "asset",
+   "set": "art",
+   "name": "considerate",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('considerate', size)"
+  },
+  {
+   "id": "art/badmannered",
+   "kind": "asset",
+   "set": "art",
+   "name": "badmannered",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('badmannered', size)"
+  },
+  {
+   "id": "art/attitude",
+   "kind": "asset",
+   "set": "art",
+   "name": "attitude",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('attitude', size)"
+  },
+  {
+   "id": "art/bias",
+   "kind": "asset",
+   "set": "art",
+   "name": "bias",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bias', size)"
+  },
+  {
+   "id": "art/involve",
+   "kind": "asset",
+   "set": "art",
+   "name": "involve",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('involve', size)"
+  },
+  {
+   "id": "art/visuals",
+   "kind": "asset",
+   "set": "art",
+   "name": "visuals",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('visuals', size)"
+  },
+  {
+   "id": "art/interpret",
+   "kind": "asset",
+   "set": "art",
+   "name": "interpret",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('interpret', size)"
+  },
+  {
+   "id": "art/speculate",
+   "kind": "asset",
+   "set": "art",
+   "name": "speculate",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('speculate', size)"
+  },
+  {
+   "id": "art/obviously",
+   "kind": "asset",
+   "set": "art",
+   "name": "obviously",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('obviously', size)"
+  },
+  {
+   "id": "art/stubborn",
+   "kind": "asset",
+   "set": "art",
+   "name": "stubborn",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('stubborn', size)"
+  },
+  {
+   "id": "art/patience",
+   "kind": "asset",
+   "set": "art",
+   "name": "patience",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('patience', size)"
+  },
+  {
+   "id": "art/balanceddiet",
+   "kind": "asset",
+   "set": "art",
+   "name": "balanceddiet",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('balanceddiet', size)"
+  },
+  {
+   "id": "art/nutrition",
+   "kind": "asset",
+   "set": "art",
+   "name": "nutrition",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('nutrition', size)"
+  },
+  {
+   "id": "art/malnutrition",
+   "kind": "asset",
+   "set": "art",
+   "name": "malnutrition",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('malnutrition', size)"
+  },
+  {
+   "id": "art/obesity",
+   "kind": "asset",
+   "set": "art",
+   "name": "obesity",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('obesity', size)"
+  },
+  {
+   "id": "art/junkfood",
+   "kind": "asset",
+   "set": "art",
+   "name": "junkfood",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('junkfood', size)"
+  },
+  {
+   "id": "art/poverty",
+   "kind": "asset",
+   "set": "art",
+   "name": "poverty",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('poverty', size)"
+  },
+  {
+   "id": "art/immunesystem",
+   "kind": "asset",
+   "set": "art",
+   "name": "immunesystem",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('immunesystem', size)"
+  },
+  {
+   "id": "art/moderate",
+   "kind": "asset",
+   "set": "art",
+   "name": "moderate",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('moderate', size)"
+  },
+  {
+   "id": "art/recover",
+   "kind": "asset",
+   "set": "art",
+   "name": "recover",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('recover', size)"
+  },
+  {
+   "id": "art/infection",
+   "kind": "asset",
+   "set": "art",
+   "name": "infection",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('infection', size)"
+  },
+  {
+   "id": "art/circulate",
+   "kind": "asset",
+   "set": "art",
+   "name": "circulate",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('circulate', size)"
+  },
+  {
+   "id": "art/susceptible",
+   "kind": "asset",
+   "set": "art",
+   "name": "susceptible",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('susceptible', size)"
+  },
+  {
+   "id": "art/regularly",
+   "kind": "asset",
+   "set": "art",
+   "name": "regularly",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('regularly', size)"
+  },
+  {
+   "id": "art/active",
+   "kind": "asset",
+   "set": "art",
+   "name": "active",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('active', size)"
+  },
+  {
+   "id": "art/stressed",
+   "kind": "asset",
+   "set": "art",
+   "name": "stressed",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('stressed', size)"
+  },
+  {
+   "id": "art/anxiety",
+   "kind": "asset",
+   "set": "art",
+   "name": "anxiety",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('anxiety', size)"
+  },
+  {
+   "id": "art/nap",
+   "kind": "asset",
+   "set": "art",
+   "name": "nap",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('nap', size)"
+  },
+  {
+   "id": "art/alert",
+   "kind": "asset",
+   "set": "art",
+   "name": "alert",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('alert', size)"
+  },
+  {
+   "id": "art/furious",
+   "kind": "asset",
+   "set": "art",
+   "name": "furious",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('furious', size)"
+  },
+  {
+   "id": "art/down",
+   "kind": "asset",
+   "set": "art",
+   "name": "down",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('down', size)"
+  },
+  {
+   "id": "art/delighted",
+   "kind": "asset",
+   "set": "art",
+   "name": "delighted",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('delighted', size)"
+  },
+  {
+   "id": "art/optimistic",
+   "kind": "asset",
+   "set": "art",
+   "name": "optimistic",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('optimistic', size)"
+  },
+  {
+   "id": "art/annoyed",
+   "kind": "asset",
+   "set": "art",
+   "name": "annoyed",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('annoyed', size)"
+  },
+  {
+   "id": "art/scold",
+   "kind": "asset",
+   "set": "art",
+   "name": "scold",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('scold', size)"
+  },
+  {
+   "id": "art/react",
+   "kind": "asset",
+   "set": "art",
+   "name": "react",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('react', size)"
+  },
+  {
+   "id": "art/tantrum",
+   "kind": "asset",
+   "set": "art",
+   "name": "tantrum",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tantrum', size)"
+  },
+  {
+   "id": "art/absolutely",
+   "kind": "asset",
+   "set": "art",
+   "name": "absolutely",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('absolutely', size)"
+  },
+  {
+   "id": "art/supportive",
+   "kind": "asset",
+   "set": "art",
+   "name": "supportive",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('supportive', size)"
+  },
+  {
+   "id": "art/bullying",
+   "kind": "asset",
+   "set": "art",
+   "name": "bullying",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bullying', size)"
+  },
+  {
+   "id": "art/involved",
+   "kind": "asset",
+   "set": "art",
+   "name": "involved",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('involved', size)"
+  },
+  {
+   "id": "art/combination",
+   "kind": "asset",
+   "set": "art",
+   "name": "combination",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('combination', size)"
+  },
+  {
+   "id": "art/getonwith",
+   "kind": "asset",
+   "set": "art",
+   "name": "getonwith",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('getonwith', size)"
+  },
+  {
+   "id": "art/routine",
+   "kind": "asset",
+   "set": "art",
+   "name": "routine",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('routine', size)"
+  },
+  {
+   "id": "art/caffeine",
+   "kind": "asset",
+   "set": "art",
+   "name": "caffeine",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('caffeine', size)"
+  },
+  {
+   "id": "art/bedtime",
+   "kind": "asset",
+   "set": "art",
+   "name": "bedtime",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bedtime', size)"
+  },
+  {
+   "id": "art/tip",
+   "kind": "asset",
+   "set": "art",
+   "name": "tip",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tip', size)"
+  },
+  {
+   "id": "art/judge",
+   "kind": "asset",
+   "set": "art",
+   "name": "judge",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('judge', size)"
+  },
+  {
+   "id": "art/smell",
+   "kind": "asset",
+   "set": "art",
+   "name": "smell",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('smell', size)"
+  },
+  {
+   "id": "art/coin",
+   "kind": "asset",
+   "set": "art",
+   "name": "coin",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('coin', size)"
+  },
+  {
+   "id": "art/demand",
+   "kind": "asset",
+   "set": "art",
+   "name": "demand",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('demand', size)"
+  },
+  {
+   "id": "art/wisely",
+   "kind": "asset",
+   "set": "art",
+   "name": "wisely",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('wisely', size)"
+  },
+  {
+   "id": "art/daytrip",
+   "kind": "asset",
+   "set": "art",
+   "name": "daytrip",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('daytrip', size)"
+  },
+  {
+   "id": "art/campsite",
+   "kind": "asset",
+   "set": "art",
+   "name": "campsite",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('campsite', size)"
+  },
+  {
+   "id": "art/themepark",
+   "kind": "asset",
+   "set": "art",
+   "name": "themepark",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('themepark', size)"
+  },
+  {
+   "id": "art/watersports",
+   "kind": "asset",
+   "set": "art",
+   "name": "watersports",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('watersports', size)"
+  },
+  {
+   "id": "art/hotsprings",
+   "kind": "asset",
+   "set": "art",
+   "name": "hotsprings",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hotsprings', size)"
+  },
+  {
+   "id": "art/sightseeing",
+   "kind": "asset",
+   "set": "art",
+   "name": "sightseeing",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sightseeing', size)"
+  },
+  {
+   "id": "art/catchupwith",
+   "kind": "asset",
+   "set": "art",
+   "name": "catchupwith",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('catchupwith', size)"
+  },
+  {
+   "id": "art/endup",
+   "kind": "asset",
+   "set": "art",
+   "name": "endup",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('endup', size)"
+  },
+  {
+   "id": "art/tomb",
+   "kind": "asset",
+   "set": "art",
+   "name": "tomb",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('tomb', size)"
+  },
+  {
+   "id": "art/citadel",
+   "kind": "asset",
+   "set": "art",
+   "name": "citadel",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('citadel', size)"
+  },
+  {
+   "id": "art/gate",
+   "kind": "asset",
+   "set": "art",
+   "name": "gate",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('gate', size)"
+  },
+  {
+   "id": "art/pagoda",
+   "kind": "asset",
+   "set": "art",
+   "name": "pagoda",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pagoda', size)"
+  },
+  {
+   "id": "art/carving",
+   "kind": "asset",
+   "set": "art",
+   "name": "carving",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('carving', size)"
+  },
+  {
+   "id": "art/ceiling",
+   "kind": "asset",
+   "set": "art",
+   "name": "ceiling",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ceiling', size)"
+  },
+  {
+   "id": "art/dynasty",
+   "kind": "asset",
+   "set": "art",
+   "name": "dynasty",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('dynasty', size)"
+  },
+  {
+   "id": "art/getofftoabadstart",
+   "kind": "asset",
+   "set": "art",
+   "name": "getofftoabadstart",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('getofftoabadstart', size)"
+  },
+  {
+   "id": "art/turnup",
+   "kind": "asset",
+   "set": "art",
+   "name": "turnup",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('turnup', size)"
+  },
+  {
+   "id": "art/oversleep",
+   "kind": "asset",
+   "set": "art",
+   "name": "oversleep",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('oversleep', size)"
+  },
+  {
+   "id": "art/refuel",
+   "kind": "asset",
+   "set": "art",
+   "name": "refuel",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('refuel', size)"
+  },
+  {
+   "id": "art/runway",
+   "kind": "asset",
+   "set": "art",
+   "name": "runway",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('runway', size)"
+  },
+  {
+   "id": "art/wildfire",
+   "kind": "asset",
+   "set": "art",
+   "name": "wildfire",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('wildfire', size)"
+  },
+  {
+   "id": "art/breakdown",
+   "kind": "asset",
+   "set": "art",
+   "name": "breakdown",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('breakdown', size)"
+  },
+  {
+   "id": "art/localeconomy",
+   "kind": "asset",
+   "set": "art",
+   "name": "localeconomy",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('localeconomy', size)"
+  },
+  {
+   "id": "art/produce",
+   "kind": "asset",
+   "set": "art",
+   "name": "produce",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('produce', size)"
+  },
+  {
+   "id": "art/souvenir",
+   "kind": "asset",
+   "set": "art",
+   "name": "souvenir",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('souvenir', size)"
+  },
+  {
+   "id": "art/resource",
+   "kind": "asset",
+   "set": "art",
+   "name": "resource",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('resource', size)"
+  },
+  {
+   "id": "art/openminded",
+   "kind": "asset",
+   "set": "art",
+   "name": "openminded",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('openminded', size)"
+  },
+  {
+   "id": "art/handmade",
+   "kind": "asset",
+   "set": "art",
+   "name": "handmade",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('handmade', size)"
+  },
+  {
+   "id": "art/hatchling",
+   "kind": "asset",
+   "set": "art",
+   "name": "hatchling",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hatchling', size)"
+  },
+  {
+   "id": "art/rewarding",
+   "kind": "asset",
+   "set": "art",
+   "name": "rewarding",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rewarding', size)"
+  },
+  {
+   "id": "art/motion",
+   "kind": "asset",
+   "set": "art",
+   "name": "motion",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('motion', size)"
+  },
+  {
+   "id": "art/infrastructure",
+   "kind": "asset",
+   "set": "art",
+   "name": "infrastructure",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('infrastructure', size)"
+  },
+  {
+   "id": "art/identity",
+   "kind": "asset",
+   "set": "art",
+   "name": "identity",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('identity', size)"
+  },
+  {
+   "id": "art/infavourof",
+   "kind": "asset",
+   "set": "art",
+   "name": "infavourof",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('infavourof', size)"
+  },
+  {
+   "id": "art/blog",
+   "kind": "asset",
+   "set": "art",
+   "name": "blog",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('blog', size)"
+  },
+  {
+   "id": "art/accommodation",
+   "kind": "asset",
+   "set": "art",
+   "name": "accommodation",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('accommodation', size)"
+  },
+  {
+   "id": "art/highlight",
+   "kind": "asset",
+   "set": "art",
+   "name": "highlight",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('highlight', size)"
+  },
+  {
+   "id": "art/scenery",
+   "kind": "asset",
+   "set": "art",
+   "name": "scenery",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('scenery', size)"
+  },
+  {
+   "id": "art/headfor",
+   "kind": "asset",
+   "set": "art",
+   "name": "headfor",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('headfor', size)"
+  },
+  {
+   "id": "art/setoff",
+   "kind": "asset",
+   "set": "art",
+   "name": "setoff",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('setoff', size)"
+  },
+  {
+   "id": "art/mist",
+   "kind": "asset",
+   "set": "art",
+   "name": "mist",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('mist', size)"
+  },
+  {
+   "id": "art/shallow",
+   "kind": "asset",
+   "set": "art",
+   "name": "shallow",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('shallow', size)"
+  },
+  {
+   "id": "art/rope",
+   "kind": "asset",
+   "set": "art",
+   "name": "rope",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rope', size)"
+  },
+  {
+   "id": "art/glance",
+   "kind": "asset",
+   "set": "art",
+   "name": "glance",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('glance', size)"
+  },
+  {
+   "id": "art/retina",
+   "kind": "asset",
+   "set": "art",
+   "name": "retina",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('retina', size)"
+  },
+  {
+   "id": "art/receptor",
+   "kind": "asset",
+   "set": "art",
+   "name": "receptor",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('receptor', size)"
+  },
+  {
+   "id": "art/wavelength",
+   "kind": "asset",
+   "set": "art",
+   "name": "wavelength",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('wavelength', size)"
+  },
+  {
+   "id": "art/colourblind",
+   "kind": "asset",
+   "set": "art",
+   "name": "colourblind",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('colourblind', size)"
+  },
+  {
+   "id": "art/shade",
+   "kind": "asset",
+   "set": "art",
+   "name": "shade",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('shade', size)"
+  },
+  {
+   "id": "art/pale",
+   "kind": "asset",
+   "set": "art",
+   "name": "pale",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pale', size)"
+  },
+  {
+   "id": "art/detect",
+   "kind": "asset",
+   "set": "art",
+   "name": "detect",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('detect', size)"
+  },
+  {
+   "id": "art/disease",
+   "kind": "asset",
+   "set": "art",
+   "name": "disease",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('disease', size)"
+  },
+  {
+   "id": "art/vaccine",
+   "kind": "asset",
+   "set": "art",
+   "name": "vaccine",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('vaccine', size)"
+  },
+  {
+   "id": "art/epidemic",
+   "kind": "asset",
+   "set": "art",
+   "name": "epidemic",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('epidemic', size)"
+  },
+  {
+   "id": "art/infectious",
+   "kind": "asset",
+   "set": "art",
+   "name": "infectious",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('infectious', size)"
+  },
+  {
+   "id": "art/quarantine",
+   "kind": "asset",
+   "set": "art",
+   "name": "quarantine",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('quarantine', size)"
+  },
+  {
+   "id": "art/antibiotic",
+   "kind": "asset",
+   "set": "art",
+   "name": "antibiotic",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('antibiotic', size)"
+  },
+  {
+   "id": "art/eradicate",
+   "kind": "asset",
+   "set": "art",
+   "name": "eradicate",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('eradicate', size)"
   }
  ]
 }
