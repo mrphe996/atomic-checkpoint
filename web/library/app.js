@@ -152,9 +152,61 @@
       h('h2', {}, 'Dùng trong app'), h('pre', {}, `// câu hỏi có trong usage.js tự có hình (qengine.js):\nconst u = CamLib.forQuestion(q.id);\nCamLib.mount(box, u.scene, u.v, { params: u.params, strip: true, autoplay: true });`));
   }
 
+
+  /* ---------- coverage: every ready-made picture use found in CamDay (tools/library_inventory.py → library/inv/) ---------- */
+  const AREA_VI = { template: 'Template video (sinh icon cho mọi video)', content: 'Nội dung bài (câu hỏi, thẻ tranh, bài đọc)', ui: 'Giao diện website / app', files: 'Tệp ảnh trong web/', old: 'Video cũ dựng lại' };
+  const areaName = k => k.startsWith('videos-') ? 'Video ' + ({ e: 'ESL', s: 'Maths', sc: 'Science' }[k.slice(7).replace(/\d+$/, '')] || '') + ' ' + k.replace(/\D/g, '') : AREA_VI[k] || k;
+  const ST_VI = { open: ['Chưa xử lý', 'st-fix'], replaced: ['Đã thay, chờ xuất', 'st-new'], verified: ['Đã kiểm tra trong bản xuất', 'st-ok'] };
+  const covState = { area: '', q: '', glyph: '', status: '', page: 0 };
+  async function coverage() {
+    M.innerHTML = ''; const S = await (await fetch('inv/summary.json', { cache: 'no-store' })).json();
+    const keys = Object.keys(S.areas), vid = keys.filter(k => k.startsWith('videos-')), sum = (ks, f) => ks.reduce((n, k) => n + f(S.areas[k]), 0);
+    const st = (ks, s) => sum(ks, a => (a.status || {})[s] || 0);
+    const card = (label, n, sub, area) => h('button', { class: 'stat', onclick: () => { covState.area = area || ''; covState.page = 0; table(); } }, h('b', {}, n.toLocaleString('vi-VN')), h('span', {}, label), sub ? h('small', {}, sub) : '');
+    M.append(h('h1', {}, 'Độ phủ: hình lấy sẵn → hình CamDay'),
+      h('p', { class: 'muted' }, `Kiểm kê ngày ${S.generated || ''}. Mỗi dòng là một lần xuất hiện, có vị trí, câu thoại / câu hỏi tại đó và trạng thái. Nhấn một ô số để mở danh sách.`),
+      h('h2', {}, 'Tiêu chí 1 – thay thế'),
+      h('div', { class: 'stats' },
+        card('lượt trong video', sum(vid, a => a.uses), `${S.videos.with_uses} / ${S.videos.total} video có hình lấy sẵn`, vid[0]),
+        card('chưa xử lý (video)', st(vid, 'open'), '', vid[0]), card('đã thay, chờ xuất lại', st(vid, 'replaced'), '', vid[0]), card('đã kiểm tra trong video xuất', st(vid, 'verified'), `${S.videos.verified || 0} / ${S.videos.total} video đã kiểm tra`, vid[0]),
+        card('lượt trong nội dung bài', S.areas.content.uses, '', 'content'), card('lượt trong giao diện', S.areas.ui.uses, '', 'ui'), card('lượt trong template video', S.areas.template.uses, 'sinh icon cho mọi video', 'template'), card('tệp ảnh cần phân loại', S.areas.files.uses, '', 'files')),
+      h('h2', {}, 'Tiêu chí 2 – kho hình CamDay'),
+      h('div', { class: 'stats' }, card('hình gốc', S.library ? S.library.base : Art.names().length), card('cảnh hoàn chỉnh', S.library ? S.library.scenes : Object.keys(CamLib.REG).length), card('biến thể đã render', S.library ? S.library.variants : 0), card('trùng bị loại', S.library ? S.library.dupes : 0), card('đã duyệt học thuật', S.library ? S.library.approved : 0), h('div', { class: 'stat goal' }, h('b', {}, '200.000'), h('span', {}, 'mốc nghiệm thu'))),
+      h('h2', {}, 'Danh sách theo khu vực'), h('div', { class: 'filters', id: 'covf' }), h('div', { id: 'covt' }));
+    const f = $('#covf');
+    f.append(h('label', {}, 'Khu vực', h('select', { onchange: e => { covState.area = e.target.value; covState.page = 0; table(); } }, ...keys.map(k => h('option', { value: k, selected: k === covState.area }, `${areaName(k)} (${S.areas[k].uses})`)))),
+      h('input', { type: 'search', placeholder: 'Tìm trong câu thoại / câu hỏi / bài…', value: covState.q, oninput: e => { covState.q = e.target.value; covState.page = 0; table(); } }),
+      h('label', {}, 'Hình', h('input', { size: 4, value: covState.glyph, 'aria-label': 'Lọc theo hình', oninput: e => { covState.glyph = e.target.value.trim(); covState.page = 0; table(); } })),
+      h('label', {}, 'Trạng thái', h('select', { onchange: e => { covState.status = e.target.value; covState.page = 0; table(); } }, h('option', { value: '' }, 'Tất cả'), ...Object.entries(ST_VI).map(([k, [t]]) => h('option', { value: k }, t)))));
+    if (!covState.area) covState.area = vid[0] || keys[0];
+    f.querySelector('select').value = covState.area; table();
+  }
+  const covCache = {};
+  async function table() {
+    const T = $('#covt'); if (!T) return; T.innerHTML = 'Đang tải…'; const k = covState.area; $('#covf select').value = k;
+    const rows = covCache[k] = covCache[k] || await (await fetch(`inv/${k}.json`, { cache: 'no-store' })).json();
+    const q = fold(covState.q), list = rows.filter(r => (!covState.status || r.status === covState.status) && (!covState.glyph || r.current === covState.glyph) && (!q || fold([r.say, r.text, r.prompt, r.scene, r.lesson, r.file, r.q].join(' ')).includes(q)));
+    const glyphs = {}; list.forEach(r => { glyphs[r.current] = (glyphs[r.current] || 0) + 1; });
+    const top = Object.entries(glyphs).sort((a, b) => b[1] - a[1]).slice(0, 40), N = 50, pages = Math.ceil(list.length / N), P = Math.min(covState.page, Math.max(0, pages - 1));
+    const vb = (CFG.videoBase || '../');
+    T.innerHTML = '';
+    T.append(h('p', {}, `${list.length.toLocaleString('vi-VN')} lượt · ${Object.keys(glyphs).length} hình khác nhau. Hay gặp nhất: `),
+      h('div', { class: 'glyphs' }, ...top.map(([g, n]) => h('button', { class: covState.glyph === g ? 'on' : '', onclick: () => { covState.glyph = covState.glyph === g ? '' : g; covState.page = 0; coverageKeep(); } }, h('span', { class: 'g' }, g), ' ', n))),
+      h('table', { class: 'inv' }, h('thead', {}, h('tr', {}, ...['Bài học', 'Vị trí', 'Hình hiện tại', 'Ngữ cảnh tại vị trí đó', 'Hình thay thế', 'Trạng thái'].map(x => h('th', {}, x)))),
+        h('tbody', {}, ...list.slice(P * N, P * N + N).map(r => h('tr', {},
+          h('td', {}, r.subject ? `${r.subject} S${r.stage} · U${r.unit} · ${r.lesson || r.q || ''}` : (r.file || r.where || ''), r.activity ? h('div', { class: 'muted' }, r.activity) : ''),
+          h('td', {}, r.video ? h('a', { href: vb + r.video + (r.t != null ? '#t=' + r.t : ''), target: '_blank', rel: 'noopener' }, r.t != null ? fmt(r.t) : '?') : r.line ? `dòng ${r.line}` : (r.field || ''), r.scene ? h('div', { class: 'muted' }, r.scene) : '', r.t_note ? h('div', { class: 'msg' }, r.t_note) : ''),
+          h('td', { class: 'cur' }, h('span', { class: 'g' }, r.current || ''), h('div', { class: 'muted' }, r.how || r.field || '')),
+          h('td', {}, r.say || r.prompt || r.text || ''),
+          h('td', {}, r.replacement ? h('a', { href: `#/scene/${r.replacement.scene}@${r.replacement.v}` }, `${r.replacement.scene}@${r.replacement.v}`) : '—', r.replacement && r.replacement.why ? h('div', { class: 'muted' }, r.replacement.why) : ''),
+          h('td', {}, h('i', { class: 'badge ' + (ST_VI[r.status] || ST_VI.open)[1] }, (ST_VI[r.status] || ST_VI.open)[0])))))),
+      h('div', { class: 'ctrl' }, h('button', { disabled: P === 0, onclick: () => { covState.page = P - 1; table(); } }, '← Trước'), h('span', {}, `Trang ${P + 1} / ${Math.max(1, pages)}`), h('button', { disabled: P >= pages - 1, onclick: () => { covState.page = P + 1; table(); } }, 'Sau →')));
+  }
+  const coverageKeep = () => { const g = document.querySelector('#covf input[aria-label="Lọc theo hình"]'); if (g) g.value = covState.glyph; table(); };
+
   function route() {
     const r = location.hash.replace(/^#\/?/, ''), m = /^scene\/([a-z0-9-]+)(?:@(\d+))?/.exec(r);
-    if (m) scenePage(m[1], m[2] ? +m[2] : latest(CamLib.get(m[1]) || { versions: [{ v: 1 }] }).v); else if (r === 'assets') assets(); else if (r === 'style') style(); else if (r === 'guide') guide(); else catalogue();
+    if (m) scenePage(m[1], m[2] ? +m[2] : latest(CamLib.get(m[1]) || { versions: [{ v: 1 }] }).v); else if (r === 'assets') assets(); else if (r === 'style') style(); else if (r === 'guide') guide(); else if (r === 'coverage') coverage(); else catalogue();
     document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + r)); M.focus({ preventScroll: true }); scrollTo(0, 0);
   }
   addEventListener('hashchange', route); route();

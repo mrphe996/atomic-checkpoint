@@ -52,3 +52,7 @@ details summary { cursor: pointer; font-weight: 700; margin-top: 8px; }
 .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; } .groups > div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px; }
 table { border-collapse: collapse; background: #fff; } td { border: 1px solid var(--line); padding: 6px 10px; }
 @media (prefers-reduced-motion: reduce) { .thumb * { animation: none !important; } }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.stat { display: grid; text-align: left; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; } .stat b { font-size: 26px; } .stat small { color: var(--mut); font-weight: 500; } .stat.goal { background: #FFF3C4; }
+.glyphs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; } .glyphs button { padding: 3px 8px; } .glyphs button.on { background: var(--ink); color: #fff; } .g { font-size: 22px; }
+table.inv { width: 100%; font-size: 13.5px; } table.inv th { text-align: left; background: #eef1f6; padding: 6px 8px; } table.inv td { vertical-align: top; } td.cur .g { font-size: 34px; }
