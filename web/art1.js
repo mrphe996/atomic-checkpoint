@@ -231,7 +231,7 @@
   // colours as rgb(): the site theme recolours #hex orange and blue (as islands.js and figures6.js do)
   const rgb = t => t.replace(/#([0-9a-fA-F]{6})\b/g, (m, h) => `rgb(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4), 16)})`);
   const svg = (name, size = 96, label) => ART[name] ? `<svg class="art art-${name}" viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="${label || name}">${rgb(ART[name]())}</svg>` : '';
-  const api = { svg, has: n => !!ART[n], names: () => Object.keys(ART), CSS };
+  const api = { svg, has: n => !!ART[n], names: () => Object.keys(ART), CSS, add: (n, f) => { ART[n] = f; } };   // add: more CamDay drawings (art2.js …)
   if (typeof window !== 'undefined') window.Art = api;
   // anywhere in the app a word's picture is '@name' (word cards, games, search), show the drawing instead, sized like the emoji it replaces
   // shortcut: one observer for every screen instead of changing each place that prints v.emoji; upgrade if it ever shows in a profile

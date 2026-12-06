@@ -5,8 +5,10 @@
   const NS = 'http://www.w3.org/2000/svg';
   const stage = document.getElementById('stage');
   const anims = [];
+  const arts = [];   // drawn pictures on screen: [{n, t0, t1}]
   const anim = (node, frames, start, dur, opt) => { const a = node.animate(frames, Object.assign({ delay: start * 1000, duration: Math.max(1, dur * 1000), fill: 'both', easing: 'cubic-bezier(.22,.8,.3,1)' }, opt || {})); a.pause(); anims.push(a); return a; };
-  const div = (cls, html, css) => { const d = document.createElement('div'); if (cls) d.className = cls; if (html != null) d.innerHTML = html; if (css) Object.assign(d.style, css); return d; };
+  // div(): text goes through CamSym.fix (web/art2.js) so CamDay symbols and drawings show, never the device's emoji font
+  const div = (cls, html, css) => { const d = document.createElement('div'); if (cls) d.className = cls; if (html != null) d.innerHTML = window.CamSym ? CamSym.fix(String(html)) : html; if (css) Object.assign(d.style, css); return d; };
   const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
   const tex = s => s.replace(/\$\$(.+?)\$\$/g, (_, t) => katex.renderToString(t, { throwOnError: false })).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   // appear: fade + rise; hide: fade out
@@ -224,10 +226,14 @@
       else if (a.a === 'pausecard') { const bd = div('backdrop'); box.append(bd); anim(bd, [{ opacity: 0 }, { opacity: 1 }], t, 0.4); const n = div('pausecard', `<div class="pc-ic">⏸</div><div><b>Your turn</b><p>${tex(a.html)}</p><small>The video stops so you can answer.</small></div>`); box.append(n); appear(n, t, 0.6, 'scale(.85)'); if (st.next) { hide(n, st.next - 0.3); hide(bd, st.next - 0.3); } }
       else if (a.a === 'emoji') {
         const n = div('emoji', '', { left: a.x + 'px', top: a.y + 'px', fontSize: (a.size || 90) + 'px' }); box.append(n);
-        const sps = [...new Intl.Segmenter().segment(a.html)].map(x => x.segment).filter(x => x.trim()).map(g => { const sp = div('one', g); n.append(sp); return sp; });
+        const sps = (/@[a-z]/.test(a.html) ? a.html.trim().split(/\s+/) : [...new Intl.Segmenter().segment(a.html)].map(x => x.segment)).filter(x => x.trim()).map(g => { const sp = div('one', g); n.append(sp); return sp; });
         if (!a.seq) { anim(n, [{ opacity: 0, transform: 'scale(.3) rotate(-20deg)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: 1, transform: 'scale(1)' }], t, 0.7); S.pts.push([t, n]); }
         else { n.style.opacity = 1; countUp(S, sps, a, t, true); }   // one at a time, as the narration counts them
         if (a.id) S.items[a.id] = n; if (a.out) hide(n, t + a.out); }
+      else if (a.a === 'pict') {   // a drawn picture (web/art1.js) whose own movement plays while it is on screen
+        const n = div('artpic', window.Art ? Art.svg(a.name, a.size || 160) : '', { position: 'absolute', left: a.x + 'px', top: a.y + 'px', lineHeight: 0 }); box.append(n);
+        appear(n, t, 0.6, 'scale(.5)'); if (!a.nopoint) S.pts.push([t, n]); if (a.id) S.items[a.id] = n; if (a.out) hide(n, t + a.out);
+        arts.push({ n, t0: t, t1: a.out ? t + a.out : S.end }); }
       else if (a.a === 'tf') tf(S, a, t);
       else if (a.a === 'tfill') { const T = S.tf[a.id]; countUp(S, T.dots.slice(T.n, T.n + a.n), a, t, true); T.n += a.n; }
       else if (a.a === 'tcount') countUp(S, S.tf[a.id].dots.slice(a.from || 0, a.to || S.tf[a.id].n), a, t, false);
@@ -402,7 +408,8 @@
   window.buildVideo = spec => { intro(spec); spec.scenes.forEach(sc => scene(spec, sc)); header(spec); outro(spec); guide(spec); captions(spec); window.seek(0); return anims.length; };
   // is anything moving at time t? (the progress bar is the only long animation; shortcut: it then advances in half-second steps, fine at 4 px/s)
   const on = (a, t) => { const e = a.effect.getTiming(); return t * 1000 >= e.delay - 80 && t * 1000 <= a.effect.getComputedTiming().endTime + 80; };   // endTime counts every repeat
-  window.busy = t => anims.some(a => !a._bg && on(a, t));
+  window.busy = t => anims.some(a => !a._bg && on(a, t)) || arts.some(r => t >= r.t0 - 0.1 && t <= r.t1 + 0.1);
   window.gbusy = t => ganims.some(a => on(a, t));
-  window.seek = t => { for (const a of anims.concat(ganims)) a.currentTime = t * 1000; };
+  window.seek = t => { for (const a of anims.concat(ganims)) a.currentTime = t * 1000;
+    for (const r of arts) for (const x of r.n.getAnimations({ subtree: true })) { if (anims.includes(x)) continue; x.pause(); x.currentTime = Math.max(0, t - r.t0) * 1000; } };
 })();

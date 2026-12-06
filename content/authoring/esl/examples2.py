@@ -25,12 +25,12 @@ door | Please open the door. | Is the door open? | 🚪🔑
 window | The cat is at the window. | What can you see from the window? | 🪟🐱
 """)
 put("2.1", """
-pencil | I draw a cat with my pencil. | Have you got a pencil? | ✏️🐱
-ruler | I draw a line with my ruler. | Is your ruler long? | 📏✏️
-rubber | My rubber is in my bag. | Can I use your rubber, please? | 🧽✏️
-bag | My bag is blue. | What is in your bag? | 🎒📕
-book | I read a book about dogs. | What is your book about? | 📕🐶
-desk | My book is on my desk. | Where is your desk? | 🪑📕
+pencil | I draw a cat with my pencil. | Have you got a pencil? | @catdrawing
+ruler | I draw a line with my ruler. | Is your ruler long? | @ruler @pencil
+rubber | My rubber is in my bag. | Can I use your rubber, please? | @rubber @bag
+bag | My bag is blue. | What is in your bag? | @bagblue
+book | I read a book about dogs. | What is your book about? | @dogbook
+desk | My book is on my desk. | Where is your desk? | @desk
 """)
 put("2.2", """
 teacher | My teacher is very kind. | What is your teacher's name? | 🧑‍🏫😊

@@ -56,3 +56,6 @@ table { border-collapse: collapse; background: #fff; } td { border: 1px solid va
 .stat { display: grid; text-align: left; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; } .stat b { font-size: 26px; } .stat small { color: var(--mut); font-weight: 500; } .stat.goal { background: #FFF3C4; }
 .glyphs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; } .glyphs button { padding: 3px 8px; } .glyphs button.on { background: var(--ink); color: #fff; } .g { font-size: 22px; }
 table.inv { width: 100%; font-size: 13.5px; } table.inv th { text-align: left; background: #eef1f6; padding: 6px 8px; } table.inv td { vertical-align: top; } td.cur .g { font-size: 34px; }
+.rpic svg { width: 56px; height: 56px; vertical-align: middle; } .rpic { display: inline-block; margin-right: 6px; }
+.pair { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 14px 0; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two figure { margin: 0; } .two img { width: 100%; border-radius: 8px; border: 1px solid var(--line); } .two figcaption { font-size: 13px; color: var(--mut); } .say { font-style: italic; }

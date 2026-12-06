@@ -82,12 +82,12 @@ s bedroom | bedrom, bedroome
 """),),
 ("At School", "Speaking and reading", "Classroom things, numbers, ‘a’ and ‘an’, ‘I have got…’ and a school day.", parse("""
 L 2.1 | My classroom | Name classroom things and use ‘a’ and ‘an’.
-W pencil | you write and draw with it | ✏️
-W ruler | you draw straight lines with it | 📏
-W rubber | it takes away pencil marks | 🧽
-W bag | you carry your books in it | 🎒
-W book | it has pages to read | 📕
-W desk | a table where you work at school | 🪑
+W pencil | you write and draw with it | @pencil
+W ruler | you draw straight lines with it | @ruler
+W rubber | it takes away pencil marks | @rubber
+W bag | you carry your books in it | @bag
+W book | it has pages to read | @book
+W desk | a table where you work at school | @desk
 G a / an | Use ‘an’ before a, e, i, o, u sounds. Use ‘a’ before other sounds. | a pencil / an eraser
 g I have got ___ apple. | an | a, the | Apple starts with a: an apple.
 g This is ___ ruler. | a | an, two | Ruler starts with r: a ruler.

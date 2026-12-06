@@ -121,15 +121,25 @@ if __name__ == "__main__":
     V = videos(); areas = {}
     for tag, rows in V.items(): areas[f"videos-{tag}"] = rows
     areas["template"] = template(); areas["content"] = content(); areas["ui"] = ui(); areas["files"] = files(); areas["old"] = old_footage()
-    summ = {"generated": datetime.date.today().isoformat(), "areas": {}, "videos": {"total": sum(len(v) for v in INDEX.values()), "with_uses": len({(r["video"]) for rows in V.values() for r in rows})}}
+    vstat = json.load(open(os.path.join(OUT, "videos.json"))) if os.path.exists(os.path.join(OUT, "videos.json")) else {}
+    summ = {"generated": datetime.date.today().isoformat(), "areas": {}, "videos": {"total": sum(len(v) for v in INDEX.values()), "with_uses": len({(r["video"]) for rows in V.values() for r in rows}), "verified": sum(1 for v in vstat.values() if v.get("status") == "verified")}}
+    SYM = {"→": "symarrow", "➡": "symarrow", "↔": "symboth", "✓": "symtick", "✔": "symtick", "✅": "symtick", "☑": "symtick", "✗": "symcross", "✘": "symcross", "❌": "symcross", "❓": "symask", "⏸": "sympause", "✍": "symwrite", "⭐": "symstar", "🌟": "symstar", "👆": "sympoint"}   # web/art2.js CamSym.SYM
     for k, rows in areas.items():
+        # a use found once stays on the list: when its source is fixed it is no longer in the scan, but the published video still has it until it is exported again
+        old = os.path.join(OUT, k + ".json"); seen = {r["id"] for r in rows}
+        if os.path.exists(old): rows += [dict(r, source_fixed=True) for r in json.load(open(old)) if r["id"] not in seen]
         for r in rows:
-            rp = REPL.get(r["id"]); r["status"] = rp["status"] if rp else "open"
-            if rp: r["replacement"] = rp
+            r.pop("replacement", None); rp = REPL.get(r["id"]); sym = SYM.get(str(r.get("current", "")).replace("\ufe0f", ""))
+            if rp: r["status"] = rp["status"]; r["replacement"] = rp
+            elif sym and k.startswith(("videos-", "template")): r["status"] = "replaced"; r["replacement"] = dict(asset=sym, why="CamDay symbol, drawn by the video template (CamSym) in every new export")
+            elif r.get("source_fixed"): r["status"] = "replaced"
+            else: r["status"] = "open"
+        areas[k] = rows
         json.dump(rows, open(os.path.join(OUT, k + ".json"), "w"), ensure_ascii=False, separators=(",", ":"))
         st = {}
         for r in rows: st[r["status"]] = st.get(r["status"], 0) + 1
         summ["areas"][k] = dict(uses=len(rows), status=st, distinct=len({r.get("current") for r in rows}))
+    summ["videos"]["with_uses"] = len({r["video"] for k, rows in areas.items() if k.startswith("videos-") for r in rows})
     json.dump(summ, open(os.path.join(OUT, "summary.json"), "w"), ensure_ascii=False, indent=1)
     tot = sum(a["uses"] for k, a in summ["areas"].items() if k.startswith("videos-"))
     print("video uses", tot, "in", summ["videos"]["with_uses"], "of", summ["videos"]["total"], "videos")

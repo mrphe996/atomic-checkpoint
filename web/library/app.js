@@ -3,6 +3,8 @@
   const $ = (s, r = document) => r.querySelector(s), M = $('#main'), esc = CamLib.H.esc;
   const h = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== false && v != null) n.setAttribute(k, v === true ? '' : v); } kids.flat().forEach(c => n.append(c && c.nodeType ? c : document.createTextNode(c == null ? '' : c))); return n; };
   const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  // a lesson video's address: the video storage on the live site (keys without media/mv/), the local file elsewhere
+  const vurl = (src, t) => ((window.ATOMIC_CONFIG || {}).videoBase ? ATOMIC_CONFIG.videoBase + src.replace(/^media\/mv\//, '') : '../' + src) + (t != null ? '#t=' + t : '');
   const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
   const groupOf = s => s <= 3 ? '1–3' : s <= 6 ? '4–6' : '7–9';
   const SHEET = [['place', 'Vị trí trong bài'], ['source', 'Nguồn'], ['task', 'Nhiệm vụ của học sinh'], ['context', 'Bối cảnh'], ['exact', 'Chi tiết phải đúng'], ['order', 'Thứ tự xuất hiện'], ['stage', 'Phù hợp Stage'], ['check', 'Cần kiểm tra']];
@@ -64,14 +66,14 @@
     if (!d || !V) { M.append(h('p', {}, `Không có cảnh ${id}@${v}. `, h('a', { href: '#/' }, 'Về thư viện'))); return; }
     let P = CamLib.params(V), player, opts = { mode: 'teacher', layers: { hint: true, solution: true }, zoom: 1, phone: false };
     const stage = h('div', { class: 'stagebox' }), frame = h('div', { class: 'frame' }, stage);
-    const playBtn = h('button', { class: 'pri', onclick: () => player.playing ? player.pause() : player.play() }, '▶ Chạy');
+    const playBtn = h('button', { class: 'pri', onclick: () => player.playing ? player.pause() : player.play() }, 'Chạy');
     const seek = h('input', { type: 'range', min: 0, step: 0.05, 'aria-label': 'Tua', oninput: e => player.seek(+e.target.value) }), time = h('span', { class: 'time' });
     const phaseBar = h('div', { class: 'phases' }), layerBox = h('div', { class: 'layers' }), partSel = h('select', { 'aria-label': 'Thành phần' });
     function remount() {
       const t = player ? player.t : 0; if (player) player.destroy();
       player = CamLib.mount(stage, id, V.v, { params: P, mode: opts.mode, layers: opts.layers, loop: false });
       seek.max = player.dur; player.on('time', x => { seek.value = x; time.textContent = `${fmt(x)} / ${fmt(player.dur)}${opts.mode === 'student' && player.full > player.dur ? ' (học sinh dừng ở đây)' : ''}`; });
-      player.on('state', on => { playBtn.textContent = on ? '❚❚ Dừng' : '▶ Chạy'; }); player.seek(Math.min(t, player.dur));
+      player.on('state', on => { playBtn.textContent = on ? 'Dừng' : 'Chạy'; }); player.seek(Math.min(t, player.dur));
       phaseBar.innerHTML = ''; player.phases().forEach(ph => phaseBar.append(h('button', { class: opts.mode === 'student' && ph.t0 >= player.dur ? 'off' : '', onclick: () => player.seek(ph.t0) }, `${ph.label} · ${fmt(ph.t0)}`)));
       partSel.innerHTML = ''; partSel.append(h('option', { value: '' }, '— cả cảnh —'), ...player.parts().map(p => h('option', { value: p }, p)));
       stage.style.width = (opts.zoom * 100) + '%'; frame.classList.toggle('phone', opts.phone);
@@ -99,15 +101,15 @@
       const [st, cls] = STATUS[R.status(rows)]; $('#status').className = 'badge ' + cls; $('#status').textContent = st;
       if (!rows.length) reviewsBox.append(h('p', { class: 'muted' }, 'Chưa có nhận xét.'));
       rows.slice().reverse().forEach(r => reviewsBox.append(h('div', { class: 'rv ' + r.kind }, h('div', { class: 'rvh' }, h('b', {}, r.author_name || '—'), ' · ', new Date(r.created_at).toLocaleString('vi-VN'),
-        r.kind !== 'comment' ? h('i', { class: STATUS[r.kind][1] }, STATUS[r.kind][0]) : '', r.at_t != null ? h('button', { class: 'link', onclick: () => player.seek(+r.at_t) }, '⏱ ' + fmt(+r.at_t)) : '', r.part ? h('i', {}, r.part) : ''), r.body ? h('p', {}, r.body) : ''))); }
-    M.append(h('p', { class: 'crumb' }, h('a', { href: '#/' }, '← Thư viện'), ' · ', h('code', {}, `${id}@${V.v}`), ' ', h('span', { id: 'status', class: 'badge' }, '…'), pend ? h('span', { class: 'badge st-src' }, 'Chờ đối chiếu nguồn') : ''),
+        r.kind !== 'comment' ? h('i', { class: STATUS[r.kind][1] }, STATUS[r.kind][0]) : '', r.at_t != null ? h('button', { class: 'link', onclick: () => player.seek(+r.at_t) }, 'lúc ' + fmt(+r.at_t)) : '', r.part ? h('i', {}, r.part) : ''), r.body ? h('p', {}, r.body) : ''))); }
+    M.append(h('p', { class: 'crumb' }, h('a', { href: '#/' }, 'Về thư viện'), ' · ', h('code', {}, `${id}@${V.v}`), ' ', h('span', { id: 'status', class: 'badge' }, '…'), pend ? h('span', { class: 'badge st-src' }, 'Chờ đối chiếu nguồn') : ''),
       h('h1', {}, d.title.vi), h('p', { class: 'en' }, d.title.en, ' · ', d.subject, ' Stage ', d.stages.join(', '), ' · ', d.activity),
       h('div', { class: 'cols' },
         h('section', { class: 'left' }, frame, h('div', { class: 'ctrl' }, playBtn, seek, time), phaseBar,
           h('div', { class: 'ctrl wrap' }, modeSel, h('label', {}, 'Phóng to ', zoomSel), phoneBox), h('details', { open: true }, h('summary', {}, 'Lớp (layers)'), layerBox),
           V.params && V.params.length ? h('details', { open: true }, h('summary', {}, 'Tham số'), paramBox) : '',
           h('h2', {}, 'Nhận xét & duyệt'), h('div', { class: 'compose' }, body, h('div', { class: 'ctrl wrap' }, h('label', {}, atNow, ' gắn với thời điểm hiện tại'), h('label', {}, 'Thành phần ', partSel)),
-            h('div', { class: 'ctrl wrap' }, h('button', { onclick: () => send('comment') }, 'Gửi nhận xét'), h('button', { class: 'ok', onclick: () => send('approve') }, '✓ Duyệt'), h('button', { class: 'fix', onclick: () => send('changes') }, '✎ Yêu cầu sửa')), msg), reviewsBox),
+            h('div', { class: 'ctrl wrap' }, h('button', { onclick: () => send('comment') }, 'Gửi nhận xét'), h('button', { class: 'ok', onclick: () => send('approve') }, 'Duyệt'), h('button', { class: 'fix', onclick: () => send('changes') }, 'Yêu cầu sửa')), msg), reviewsBox),
         h('section', { class: 'right' }, h('h2', {}, 'Phiếu mô tả cảnh'), sheet, h('h2', {}, 'Nguồn đối chiếu'), srcs,
           h('h2', {}, 'Phiên bản'), h('ul', {}, ...d.versions.map(x => h('li', {}, x.v === V.v ? h('b', {}, `v${x.v}`) : h('a', { href: `#/scene/${id}@${x.v}` }, `v${x.v}`), ` · ${x.date} · ${x.notes}`))),
           h('h2', {}, `Bài học dùng cảnh này (${usage.length})`), h('ul', { class: 'usage' }, ...usage.map(u => h('li', {}, h('b', {}, u.lesson), ' v' + u.v, ' · ', u.target.q || (u.target.questions || []).join(', ') || u.target.video || '',
@@ -163,7 +165,7 @@
     const keys = Object.keys(S.areas), vid = keys.filter(k => k.startsWith('videos-')), sum = (ks, f) => ks.reduce((n, k) => n + f(S.areas[k]), 0);
     const st = (ks, s) => sum(ks, a => (a.status || {})[s] || 0);
     const card = (label, n, sub, area) => h('button', { class: 'stat', onclick: () => { covState.area = area || ''; covState.page = 0; table(); } }, h('b', {}, n.toLocaleString('vi-VN')), h('span', {}, label), sub ? h('small', {}, sub) : '');
-    M.append(h('h1', {}, 'Độ phủ: hình lấy sẵn → hình CamDay'),
+    M.append(h('h1', {}, 'Độ phủ: thay hình lấy sẵn bằng hình CamDay'),
       h('p', { class: 'muted' }, `Kiểm kê ngày ${S.generated || ''}. Mỗi dòng là một lần xuất hiện, có vị trí, câu thoại / câu hỏi tại đó và trạng thái. Nhấn một ô số để mở danh sách.`),
       h('h2', {}, 'Tiêu chí 1 – thay thế'),
       h('div', { class: 'stats' },
@@ -188,25 +190,52 @@
     const q = fold(covState.q), list = rows.filter(r => (!covState.status || r.status === covState.status) && (!covState.glyph || r.current === covState.glyph) && (!q || fold([r.say, r.text, r.prompt, r.scene, r.lesson, r.file, r.q].join(' ')).includes(q)));
     const glyphs = {}; list.forEach(r => { glyphs[r.current] = (glyphs[r.current] || 0) + 1; });
     const top = Object.entries(glyphs).sort((a, b) => b[1] - a[1]).slice(0, 40), N = 50, pages = Math.ceil(list.length / N), P = Math.min(covState.page, Math.max(0, pages - 1));
-    const vb = (CFG.videoBase || '../');
     T.innerHTML = '';
     T.append(h('p', {}, `${list.length.toLocaleString('vi-VN')} lượt · ${Object.keys(glyphs).length} hình khác nhau. Hay gặp nhất: `),
       h('div', { class: 'glyphs' }, ...top.map(([g, n]) => h('button', { class: covState.glyph === g ? 'on' : '', onclick: () => { covState.glyph = covState.glyph === g ? '' : g; covState.page = 0; coverageKeep(); } }, h('span', { class: 'g' }, g), ' ', n))),
       h('table', { class: 'inv' }, h('thead', {}, h('tr', {}, ...['Bài học', 'Vị trí', 'Hình hiện tại', 'Ngữ cảnh tại vị trí đó', 'Hình thay thế', 'Trạng thái'].map(x => h('th', {}, x)))),
         h('tbody', {}, ...list.slice(P * N, P * N + N).map(r => h('tr', {},
           h('td', {}, r.subject ? `${r.subject} S${r.stage} · U${r.unit} · ${r.lesson || r.q || ''}` : (r.file || r.where || ''), r.activity ? h('div', { class: 'muted' }, r.activity) : ''),
-          h('td', {}, r.video ? h('a', { href: vb + r.video + (r.t != null ? '#t=' + r.t : ''), target: '_blank', rel: 'noopener' }, r.t != null ? fmt(r.t) : '?') : r.line ? `dòng ${r.line}` : (r.field || ''), r.scene ? h('div', { class: 'muted' }, r.scene) : '', r.t_note ? h('div', { class: 'msg' }, r.t_note) : ''),
+          h('td', {}, r.video ? h('a', { href: vurl(r.video, r.t), target: '_blank', rel: 'noopener' }, r.t != null ? fmt(r.t) : '?') : r.line ? `dòng ${r.line}` : (r.field || ''), r.scene ? h('div', { class: 'muted' }, r.scene) : '', r.t_note ? h('div', { class: 'msg' }, r.t_note) : ''),
           h('td', { class: 'cur' }, h('span', { class: 'g' }, r.current || ''), h('div', { class: 'muted' }, r.how || r.field || '')),
           h('td', {}, r.say || r.prompt || r.text || ''),
-          h('td', {}, r.replacement ? h('a', { href: `#/scene/${r.replacement.scene}@${r.replacement.v}` }, `${r.replacement.scene}@${r.replacement.v}`) : '—', r.replacement && r.replacement.why ? h('div', { class: 'muted' }, r.replacement.why) : ''),
+          h('td', {}, repCell(r)),
           h('td', {}, h('i', { class: 'badge ' + (ST_VI[r.status] || ST_VI.open)[1] }, (ST_VI[r.status] || ST_VI.open)[0])))))),
-      h('div', { class: 'ctrl' }, h('button', { disabled: P === 0, onclick: () => { covState.page = P - 1; table(); } }, '← Trước'), h('span', {}, `Trang ${P + 1} / ${Math.max(1, pages)}`), h('button', { disabled: P >= pages - 1, onclick: () => { covState.page = P + 1; table(); } }, 'Sau →')));
+      h('div', { class: 'ctrl' }, h('button', { disabled: P === 0, onclick: () => { covState.page = P - 1; table(); } }, 'Trang trước'), h('span', {}, `Trang ${P + 1} / ${Math.max(1, pages)}`), h('button', { disabled: P >= pages - 1, onclick: () => { covState.page = P + 1; table(); } }, 'Trang sau')));
+  }
+  // the CamDay picture that replaced a use: drawing preview, why it fits, and the before / after frames of the export
+  function repCell(r) {
+    const R = r.replacement; if (!R) return '—';
+    const pic = h('span', { class: 'rpic' }); if (R.asset && Art.has(R.asset)) pic.innerHTML = Art.svg(R.asset, 56);
+    const vid = r.video ? r.video.replace(/^media\/mv\//, '').replace(/\.mp4$/, '') : '';
+    return h('div', {}, pic, h('code', {}, R.asset ? 'art/' + R.asset : (R.scene || '')), R.why ? h('div', { class: 'muted' }, R.why) : '',
+      R.before ? h('a', { href: `#/compare/${vid}@${r.t}` }, 'Trước / sau') : '');
   }
   const coverageKeep = () => { const g = document.querySelector('#covf input[aria-label="Lọc theo hình"]'); if (g) g.value = covState.glyph; table(); };
 
+
+  /* ---------- before / after: old export next to the new one, at the same moment, with what is said there ---------- */
+  async function compare(vid, at) {
+    M.innerHTML = ''; const V = await (await fetch('inv/videos.json', { cache: 'no-store' })).json(), list = Object.keys(V);
+    vid = vid || list[0]; const tag = (vid || '').split('/')[0];
+    const pick = h('select', { 'aria-label': 'Video', onchange: e => { location.hash = '#/compare/' + e.target.value; } }, ...list.map(v => h('option', { value: v, selected: v === vid }, `${v} · ${V[v].uses} lượt`)));
+    M.append(h('h1', {}, 'So sánh trước và sau'), h('p', { class: 'muted' }, 'Khung hình bên trái lấy từ video đã xuất trước đây, bên phải là cùng thời điểm trong video xuất mới. Lời thoại tại thời điểm đó ở dưới mỗi cặp.'), h('div', { class: 'filters' }, h('label', {}, 'Video', pick)));
+    if (!vid) { M.append(h('p', {}, 'Chưa có video nào xuất lại.')); return; }
+    const rows = (covCache['videos-' + tag] = covCache['videos-' + tag] || await (await fetch(`inv/videos-${tag}.json`, { cache: 'no-store' })).json()).filter(r => r.video === `media/mv/${vid}.mp4` && r.replacement && r.replacement.before);
+    const byT = {}; rows.forEach(r => (byT[r.t] = byT[r.t] || []).push(r));
+    M.append(h('p', {}, `${V[vid].uses} lượt đã thay và kiểm tra · bản xuất `, h('code', {}, V[vid].export)));
+    Object.keys(byT).map(Number).sort((a, b) => a - b).forEach(t => { const rs = byT[t], R = rs[0].replacement;
+      const box = h('section', { class: 'pair', id: 't' + t }, h('div', { class: 'ph' }, h('a', { href: vurl(`media/mv/${vid}.mp4`, t), target: '_blank', rel: 'noopener' }, 'Mở video lúc ' + fmt(t)), ' ', h('b', {}, rs[0].scene || '')),
+        h('div', { class: 'two' }, h('figure', {}, h('img', { src: R.before, alt: 'Trước', loading: 'lazy' }), h('figcaption', {}, 'Trước')), h('figure', {}, h('img', { src: R.after, alt: 'Sau', loading: 'lazy' }), h('figcaption', {}, 'Sau'))),
+        h('p', { class: 'say' }, '“' + rs[0].say + '”'),
+        h('ul', {}, ...rs.map(r => h('li', {}, h('span', { class: 'g' }, r.current), ' thay bằng ', h('code', {}, 'art/' + r.replacement.asset), ' · ', r.replacement.why))));
+      M.append(box); });
+    if (at != null) { const e = document.getElementById('t' + at); if (e) e.scrollIntoView(); }
+  }
+
   function route() {
-    const r = location.hash.replace(/^#\/?/, ''), m = /^scene\/([a-z0-9-]+)(?:@(\d+))?/.exec(r);
-    if (m) scenePage(m[1], m[2] ? +m[2] : latest(CamLib.get(m[1]) || { versions: [{ v: 1 }] }).v); else if (r === 'assets') assets(); else if (r === 'style') style(); else if (r === 'guide') guide(); else if (r === 'coverage') coverage(); else catalogue();
+    const r = location.hash.replace(/^#\/?/, ''), m = /^scene\/([a-z0-9-]+)(?:@(\d+))?/.exec(r), cm = /^compare(?:\/([a-z0-9]+\/[0-9-]+)(?:@([\d.]+))?)?/.exec(r);
+    if (cm) compare(cm[1], cm[2] != null ? +cm[2] : null); else if (m) scenePage(m[1], m[2] ? +m[2] : latest(CamLib.get(m[1]) || { versions: [{ v: 1 }] }).v); else if (r === 'assets') assets(); else if (r === 'style') style(); else if (r === 'guide') guide(); else if (r === 'coverage') coverage(); else catalogue();
     document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + r)); M.focus({ preventScroll: true }); scrollTo(0, 0);
   }
   addEventListener('hashchange', route); route();

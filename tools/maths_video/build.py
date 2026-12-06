@@ -13,7 +13,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 WEB = os.path.join(ROOT, "web")
 sys.path.insert(0, os.path.join(ROOT, "content", "authoring"))
 RATE, FPS, GAP, PAUSE_GAP = 24000, 25, 0.55, 1.4
-FIGS = ["figures.js", "figures2.js", "figures3.js", "figures4.js", "figures5.js", "figures6.js"]
+FIGS = ["figures.js", "figures2.js", "figures3.js", "figures4.js", "figures5.js", "figures6.js", "art1.js", "art2.js"]
 
 
 ESL = lambda stage: stage > 200   # English (ESL) stage N is passed as 200 + N (scripts e{N}_uNN.py, content stage2N, videos media/mv/e{N})
@@ -28,6 +28,15 @@ def work(stage, sec):
     d = f"/tmp/mv/{stage}_{sec}"; os.makedirs(d, exist_ok=True); return d
 
 
+def old_voice(stage, unit, sec):
+    """Science 7–9 redesigned on the old narration: (old mp4 path, old captions) when the unit file lists the lesson in OLD, else None"""
+    m = importlib.import_module(f"maths_video.{TAG(stage)}_u{unit:02d}")
+    src = getattr(m, "OLD", {}).get(sec)
+    if not src: return None
+    meta = json.load(open(os.path.join(WEB, "content", f"stage{CKEY(stage)}-unit{unit:02d}.json")))
+    return src, next(x for x in meta["sections"] if x["id"] == sec)["captions"]
+
+
 def lesson(stage, unit, sec):
     m = importlib.import_module(f"maths_video.{TAG(stage)}_u{unit:02d}")
     meta = json.load(open(os.path.join(WEB, "content", f"stage{CKEY(stage)}-unit{unit:02d}.json")))
@@ -37,7 +46,7 @@ def lesson(stage, unit, sec):
 
 
 GUIDE = {1: "Spike", 2: "Clawdia", 3: "Waddles", 4: "Polly", 5: "Zib", 6: "Turbo"}   # the Maths guide of each primary stage (web/islands.js GUIDE_FOR, world key 10 + stage)
-EGUIDE = {2: "Wally", 3: "Hop", 4: "Mango", 5: "Comet", 6: "Bao"}   # the English guide of each stage (web/islands.js GUIDE_FOR 22–26)
+EGUIDE = {1: "Puddle", 2: "Wally", 3: "Hop", 4: "Mango", 5: "Comet", 6: "Bao"}   # the English guide of each stage (web/islands.js GUIDE_FOR 22–26)
 SGUIDE = {1: "Ranger Hoot", 2: "Captain Pearl", 3: "Kiko", 4: "Captain Shelly", 5: "Astro", 6: "Pip"}   # the Science guide of each primary world (web/islands.js THEMES)
 # the guide's voice = the voice of its island clips (web/media/isles/s<key>), key = Science stage or 10 + Maths stage;
 # speed: VoiceZuno speed that gives ~105 wpm (S1–2), ~115 (S3–4), ~125 (S5–6) over the whole recording, pauses included
@@ -45,16 +54,16 @@ VOICE = {1: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 2: ("sd9c06~209533299589186"
          4: ("ocZQ262SsZb9RIxcQBOj", "elevenlabs"), 5: ("2PcKQDwPdAJsnWVOpEhO", "elevenlabs"), 6: ("sd9c06~299389034430530", "minimax"),
          11: ("sd9c06~273587280617673", "minimax"), 12: ("sd9c06~253001138888768", "minimax"), 13: ("loY1uopAz31XyhAEhNSa", "elevenlabs"),
          14: ("Nggzl2QAXh3OijoXD116", "elevenlabs"), 15: ("sd9c06~209533299589203", "minimax"), 16: ("Ke48uAiVVsH3M4p3eph9", "elevenlabs"),
-         22: ("sd9c06~209533299589203", "minimax"), 23: ("tapn1QwocNXk3viVSowa", "elevenlabs"), 24: ("H8BjWxFjrzNszTO74noq", "elevenlabs"),
+         21: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 22: ("sd9c06~209533299589203", "minimax"), 23: ("tapn1QwocNXk3viVSowa", "elevenlabs"), 24: ("H8BjWxFjrzNszTO74noq", "elevenlabs"),
          25: ("sd9c06~253001138888768", "minimax"), 26: ("CqSwFbfWKBt9DQkSW9UV", "elevenlabs"),
          7: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 8: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 9: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"),   # Lower Secondary Science: Alice too (user choice, 5 Dec)
          17: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 18: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 19: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"),   # Maths 7–9: Alice, the voice of their first videos (27–28 Nov)
          27: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 28: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 29: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs")}   # Lower Secondary English: Alice (user choice, 2 Dec)   # English guides matched to web/media/isles/s22-s26 by pitch and timbre (/tmp/q/vmatch.py): closest timbre among voices of similar pitch (real speech samples): Wally Teen Boy pitch +4, Hop Sparkles for Kids, Mango Myriam, Comet Sweet Girl pitch +1, Bao Belle B
 # (VoiceZuno speed, extra slow-down after download): talking pace ~145 wpm S1–2, ~155 S3–4, ~165 S5–6 (pauses not counted)
-SPEED = {1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.8, 1), 7: (0.95, 1), 8: (0.95, 1), 9: (0.95, 1), 17: (0.95, 1), 18: (0.95, 1), 19: (0.95, 1)}
+SPEED = {21: (0.72, 1), 1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.8, 1), 7: (0.95, 1), 8: (0.95, 1), 9: (0.95, 1), 17: (0.95, 1), 18: (0.95, 1), 19: (0.95, 1)}
 KEY = lambda stage: CKEY(stage) if ESL(stage) else LV(stage) if SCI(stage) else 10 + stage
 MINIMAX = lambda stage: VOICE[KEY(stage)][1] == "minimax"   # MiniMax pause tag <#s#>, ElevenLabs <break>
-assert len(VOICE) == 26 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
+assert len(VOICE) == 27 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
 
 
 SAY_SYM = [("10⁻", "10 to the power minus "), ("²", " squared"), ("³", " cubed"), ("×", " times "), ("÷", " divided by "), ("≈", " is about "), ("≠", " is not equal to "), ("≤", " is at most "), ("≥", " is at least "),
@@ -93,7 +102,23 @@ def paragraphs(stage, unit, sec):
         g = goal(stage, unit, sec)
         if g: intro += f" In this lesson, you will {goal_say(g)} {ROAD['Science' if SCI(stage) else 'Maths']}"   # a short spoken introduction: the goal, then the plan
         outro = f"Great work! Now practise lesson {sec} on Camday."
-    return [intro] + [st["say"] for sc in scenes for st in sc["steps"]] + [outro]
+    says = [st["say"] for sc in scenes for st in sc["steps"]]
+    old = old_voice(stage, unit, sec)
+    if old:   # the old recording: its opening words are the spoken introduction; no new voice is added, so the closing card is silent
+        full, first = " ".join(t for _, t in old[1]), next(x for x in says if x)
+        intro, outro = full[:_norm_find(full, first)].strip(), ""
+    return [intro] + says + [outro]
+
+
+def _norm(x): return re.sub(r"[^a-z0-9]", "", x.lower())
+
+
+def _norm_find(full, part):
+    """character index in full where part starts, ignoring case, spaces and punctuation"""
+    n, k = _norm(part), 0
+    idx = [i for i, ch in enumerate(full) if re.match(r"[A-Za-z0-9]", ch)]
+    j = _norm(full).find(n); assert j >= 0, part[:80]
+    return idx[j]
 
 
 def cmd_text(stage, unit, sec):
@@ -144,16 +169,77 @@ def cmd_audio(stage, unit, sec, urls):
     print("downloaded", len(urls), "files")
 
 
+def cmd_oldaudio(stage, unit, sec):
+    """cut the old recording into one clip per paragraph at its caption times; every caption is used once, in order.
+    A paragraph with no words (a new pause question that is not spoken) gets a short silence; so does the silent closing card."""
+    src, caps = old_voice(stage, unit, sec); p = paragraphs(stage, unit, sec); d = work(stage, sec)
+    whole = os.path.join(d, "old.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(WEB, src), "-vn", "-ac", "1", "-ar", str(RATE), whole], check=True)
+    pc = pcm(whole); total = len(pc) / 2 / RATE; cn = [_norm(t) for _, t in caps]; k = 0
+    for i, text in enumerate(p):
+        f = os.path.join(d, f"p{i:03d}.wav")
+        for e in (".mp3",):
+            if os.path.exists(f[:-4] + e): os.remove(f[:-4] + e)
+        if not _norm(text):
+            _wav(f, bytes(int(1.2 * RATE) * 2)); continue
+        n, acc, j = _norm(text), "", k
+        while j < len(caps) and len(acc) < len(n): acc += cn[j]; j += 1
+        assert acc == n, f"paragraph {i} does not match captions {k}–{j - 1}: {text[:70]!r} vs {' '.join(t for _, t in caps[k:j])[:70]!r}"
+        a, b = max(0, caps[k][0] - 0.05), (caps[j][0] - 0.05 if j < len(caps) else total)
+        clip = pc[int(a * RATE) * 2:int(b * RATE) * 2]
+        v = [abs(int.from_bytes(clip[q:q + 2], "little", signed=True)) for q in range(0, len(clip), 2)]
+        end = next((q for q in range(len(v) - 1, -1, -1) if v[q] > 600), len(v) - 1)   # trim the silence after the words
+        _wav(f, clip[:min(len(clip), (end + int(0.12 * RATE)) * 2)]); k = j
+    assert k == len(caps), f"{len(caps) - k} captions at the end are not used by any paragraph"
+    print("cut into", len(p), "clips from", src)
+
+
+def _wav(f, data):
+    with wave.open(f, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(data)
+
+
+REPIC_AT = {}
+
+
+def repic_clips(stage, unit, sec, scenes, d):
+    """REPIC=<published mp4>: the narration clips cut back out of the published video, at the times its captions give.
+    Each paragraph's length is the gap to the next one minus the pause the build put after it; the result is checked by
+    rebuilding the captions (timeline) against the published ones (cmd_render). audio.wav becomes the published sound."""
+    src = os.environ["REPIC"]; full = os.path.join(d, "audio.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", str(RATE), "-c:a", "pcm_s16le", full], check=True)
+    raw = pcm(full); total = len(raw) / 2 / RATE
+    caps = json.load(open(os.path.join(WEB, "media", "mv", "index.json")))[TAG(stage) if ESL(stage) or SCI(stage) else str(stage)][sec]["captions"]
+    paras = paragraphs(stage, unit, sec); steps = [st for sc in scenes for st in sc["steps"]]
+    n = lambda text: max(1, len([p for p in re.split(r"(?<![ap]\.m\.)(?<=[.!?])\s+", text.strip()) if p]))
+    starts, i = [], 0
+    for k, p in enumerate(paras[:-1]): starts.append(caps[i][0]); i += n(p if k == 0 else steps[k - 1]["say"])
+    outro = caps[-1][0] if paras[-1] else None
+    gap = lambda k: (PAUSE_GAP if steps[k - 1].get("pause") else GAP) + steps[k - 1].get("wait", 0)
+    dur = [0.0] * len(paras)
+    for k in range(1, len(paras) - 1): dur[k] = (starts[k + 1] if k + 1 < len(starts) else outro) - starts[k] - gap(k)
+    floor = 4.2 if LV(stage) <= 6 else 7.5
+    p0 = [p for p in re.split(r"(?<![ap]\.m\.)(?<=[.!?])\s+", paras[0].strip()) if p]
+    # the intro's own length from how its sentences were spread; where the next paragraph starts is taken as published (older builds spaced the intro differently)
+    dur[0] = (caps[1][0] - caps[0][0]) * sum(map(len, p0)) / len(p0[0]) if len(p0) > 1 else starts[1] - 1.9
+    REPIC_AT["intro_end"] = starts[1] - 0.3
+    dur[-1] = total - (1.2 if LV(stage) <= 6 else 2.5) - 0.4 - outro
+    assert min(dur) > 0, ("narration lengths from the captions do not add up", dur)
+    at = [0.6] + starts[1:] + [outro]
+    return [raw[int(t * RATE) * 2: int(t * RATE) * 2 + int(x * RATE) * 2] for t, x in zip(at, dur)]
+
+
 def timeline(stage, unit, sec):
     """seconds for every step from the real audio lengths; returns spec + the audio pieces in order"""
     scenes, s = lesson(stage, unit, sec); d = work(stage, sec)
-    clips = [pcm(next(f for f in (os.path.join(d, f"p{i:03d}{e}") for e in (".wav", ".mp3")) if os.path.exists(f))) for i in range(len(paragraphs(stage, unit, sec)))]
+    if os.environ.get("REPIC"): clips = repic_clips(stage, unit, sec, scenes, d)   # new pictures on the published narration (Visual Library)
+    else: clips = [pcm(next(f for f in (os.path.join(d, f"p{i:03d}{e}") for e in (".wav", ".mp3")) if os.path.exists(f))) for i in range(len(paragraphs(stage, unit, sec)))]
     dur = [len(c) / 2 / RATE for c in clips]
     pieces, t = [], 0.6
     def put(i, gap):
         nonlocal t
         pieces.append((t, clips[i])); start = t; t += dur[i] + gap; return start
-    put(0, 0.2); caps = split_caption(paragraphs(stage, unit, sec)[0], 0.6, dur[0]); intro_end = max(4.2 if LV(stage) <= 6 else 7.5, t + 0.8); t = intro_end + 0.3   # 7–9: time to read the chapter list
+    put(0, 0.2); caps = split_caption(paragraphs(stage, unit, sec)[0], 0.6, dur[0]); intro_end = REPIC_AT.get("intro_end") or max(4.2 if LV(stage) <= 6 else 7.5, t + 0.8); t = intro_end + 0.3   # 7–9: time to read the chapter list
     k, stops, out = 1, {}, []
     for sc in scenes:
         steps = []
@@ -178,7 +264,7 @@ def timeline(stage, unit, sec):
                     t0 = st["start"] + a.get("at", 0.15)
                     a["seq"] = [[round(sc["steps"][j]["start"] + 0.2 - t0, 3) if j else 0, v] for j, v in a["seq"]]
     outro_start = t; put(k, 0.4); total = round(t + (1.2 if LV(stage) <= 6 else 2.5), 2)
-    caps.append([round(outro_start, 2), paragraphs(stage, unit, sec)[-1]])
+    if paragraphs(stage, unit, sec)[-1]: caps.append([round(outro_start, 2), paragraphs(stage, unit, sec)[-1]])
     spec = dict(stageLabel=f"Stage {LV(stage)} {'Mathematics' if SUBJ(stage) == 'Maths' else SUBJ(stage)}", lessonId=sec, lessonTitle=s["title"], introEnd=intro_end, outroStart=outro_start - 0.3,
                 total=total, scenes=out, guide=CKEY(stage) if LV(stage) <= 6 else None, pointer=LV(stage) <= 6, talk=[[round(t0, 3), loudness(c)] for t0, c in pieces] if LV(stage) <= 6 else [],
                 hello="You are a shining star! ⭐" if LV(stage) <= 6 else None, caps=caps, goal=goal(stage, unit, sec) and goal_phrase(goal(stage, unit, sec)), goalAt=next((c[0] for c in caps if c[1].startswith("In this lesson")), None), tocAt=next((c[0] for c in caps if c[1].startswith("We will start")), None), toc=[sc["title"] for sc in out] if LV(stage) > 6 else None, bye="Well done, shining star!" if LV(stage) <= 6 else None, logo="file://" + os.path.join(WEB, "camday_logo.svg"), icon="file://" + os.path.join(WEB, "camday_icon.svg"))
@@ -244,6 +330,7 @@ def loudness(c):
 def split_caption(text, start, dur):
     """one caption per sentence, timed by its share of the characters"""
     parts = [p for p in re.split(r"(?<![ap]\.m\.)(?<=[.!?])\s+", text.strip()) if p]   # "a.m." and "p.m." do not end a sentence
+    if not parts: return []
     tot, out, t = sum(map(len, parts)), [], start
     for p in parts:
         out.append([round(t, 2), p]); t += dur * len(p) / tot
@@ -349,7 +436,11 @@ def cmd_render(stage, unit, sec, preview=None):
     spec, pieces, caps, stops, s = timeline(stage, unit, sec); d = work(stage, sec)
     missing = [x["id"] for x in s["stops"] if x["id"] not in stops]
     assert not missing, f"every check question needs a pause step: {missing}"
-    write_audio(stage, spec, pieces, d)
+    if os.environ.get("REPIC"):   # same narration as the published video: its captions must come out the same, to the frame
+        old = json.load(open(os.path.join(WEB, "media", "mv", "index.json")))[TAG(stage) if ESL(stage) or SCI(stage) else str(stage)][sec]["captions"]
+        bad = [(a, b) for a, b in zip(old, caps) if a[1] != b[1] or abs(a[0] - b[0]) > 0.05]
+        assert len(old) == len(caps) and not bad, ("timing does not match the published video", len(old), len(caps), bad[:3])
+    else: write_audio(stage, spec, pieces, d)
     hp = os.path.join(d, "page.html"); open(hp, "w").write(page(spec))
     out_dir = os.path.join(WEB, "media", "mv", TAG(stage)); os.makedirs(out_dir, exist_ok=True)
     base = sec.replace(".", "-"); mp4 = os.path.join(out_dir, base + ".mp4") if not preview else os.path.join(d, "preview.mp4")
@@ -359,6 +450,8 @@ def cmd_render(stage, unit, sec, preview=None):
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto("file://" + hp); pg.wait_for_timeout(800)
         assert not errs, errs
+        miss = pg.evaluate("window.CamSym ? CamSym.missing() : []")   # a picture CamDay has not drawn yet: say what to draw, do not let an emoji font fill it
+        if miss and os.environ.get("CAMDAY_STRICT"): raise SystemExit("CamDay drawing needed for: " + " ".join(miss))
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-", "-i", os.path.join(d, "audio.wav"),
                                *ENC, "-force_key_frames", ",".join(f"{f / FPS:.3f}" for f in scene_cuts(spec)), "-c:a", "aac", "-b:a", "96k",
                                "-shortest", "-movflags", "+faststart", mp4], stdin=subprocess.PIPE)
@@ -388,6 +481,7 @@ if __name__ == "__main__":
     if c == "text": cmd_text(st, un, sec)
     elif c == "audio": cmd_audio(st, un, sec, sys.argv[5:])
     elif c == "audio1": cmd_audio1(st, un, sec, sys.argv[5])
+    elif c == "oldaudio": cmd_oldaudio(st, un, sec)
     elif c == "remix": cmd_remix(st, un, sec)
     elif c == "scene": cmd_scene(st, un, sec, int(sys.argv[5]))
     elif c == "render": cmd_render(st, un, sec, float(sys.argv[5]) if len(sys.argv) > 5 else None)

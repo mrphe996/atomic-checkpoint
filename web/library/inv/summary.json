@@ -4,196 +4,225 @@
   "videos-e1": {
    "uses": 10,
    "status": {
-    "open": 10
+    "replaced": 4,
+    "open": 6
    },
    "distinct": 4
   },
   "videos-e2": {
    "uses": 354,
    "status": {
-    "open": 354
+    "open": 265,
+    "replaced": 60,
+    "verified": 29
    },
    "distinct": 114
   },
   "videos-e3": {
    "uses": 365,
    "status": {
-    "open": 365
+    "open": 277,
+    "replaced": 88
    },
    "distinct": 130
   },
   "videos-e4": {
    "uses": 371,
    "status": {
-    "open": 371
+    "open": 294,
+    "replaced": 77
    },
    "distinct": 129
   },
   "videos-e5": {
    "uses": 386,
    "status": {
-    "open": 386
+    "open": 290,
+    "replaced": 96
    },
    "distinct": 133
   },
   "videos-e6": {
    "uses": 2933,
    "status": {
-    "open": 2933
+    "open": 1579,
+    "replaced": 1354
    },
    "distinct": 449
   },
   "videos-e7": {
    "uses": 2596,
    "status": {
-    "open": 2596
+    "open": 844,
+    "replaced": 1752
    },
    "distinct": 345
   },
   "videos-e8": {
    "uses": 2316,
    "status": {
-    "open": 2316
+    "open": 845,
+    "replaced": 1471
    },
    "distinct": 311
   },
   "videos-e9": {
    "uses": 2310,
    "status": {
-    "open": 2310
+    "open": 842,
+    "replaced": 1468
    },
    "distinct": 305
   },
   "videos-s1": {
    "uses": 568,
    "status": {
-    "open": 568
+    "open": 539,
+    "replaced": 29
    },
    "distinct": 105
   },
   "videos-s2": {
    "uses": 581,
    "status": {
-    "open": 581
+    "open": 566,
+    "replaced": 15
    },
    "distinct": 75
   },
   "videos-s3": {
    "uses": 1285,
    "status": {
-    "open": 1285
+    "open": 1142,
+    "replaced": 143
    },
    "distinct": 206
   },
   "videos-s4": {
    "uses": 953,
    "status": {
-    "open": 953
+    "open": 834,
+    "replaced": 119
    },
    "distinct": 180
   },
   "videos-s5": {
    "uses": 543,
    "status": {
-    "open": 543
+    "open": 424,
+    "replaced": 119
    },
    "distinct": 152
   },
   "videos-s6": {
    "uses": 290,
    "status": {
-    "open": 290
+    "open": 191,
+    "replaced": 99
    },
    "distinct": 110
   },
   "videos-s7": {
    "uses": 951,
    "status": {
-    "open": 951
+    "open": 403,
+    "replaced": 548
    },
    "distinct": 204
   },
   "videos-s8": {
    "uses": 451,
    "status": {
-    "open": 451
+    "open": 151,
+    "replaced": 300
    },
    "distinct": 128
   },
   "videos-s9": {
    "uses": 430,
    "status": {
-    "open": 430
+    "open": 115,
+    "replaced": 315
    },
    "distinct": 99
   },
   "videos-sc1": {
    "uses": 318,
    "status": {
-    "open": 318
+    "open": 313,
+    "replaced": 5
    },
    "distinct": 122
   },
   "videos-sc2": {
    "uses": 339,
    "status": {
-    "open": 339
+    "open": 325,
+    "replaced": 14
    },
    "distinct": 155
   },
   "videos-sc3": {
    "uses": 512,
    "status": {
-    "open": 512
+    "open": 472,
+    "replaced": 40
    },
    "distinct": 167
   },
   "videos-sc4": {
    "uses": 458,
    "status": {
-    "open": 458
+    "open": 404,
+    "replaced": 54
    },
    "distinct": 160
   },
   "videos-sc5": {
    "uses": 419,
    "status": {
-    "open": 419
+    "open": 329,
+    "replaced": 90
    },
    "distinct": 147
   },
   "videos-sc6": {
    "uses": 353,
    "status": {
-    "open": 353
+    "open": 231,
+    "replaced": 122
    },
    "distinct": 97
   },
   "videos-sc7": {
    "uses": 129,
    "status": {
-    "open": 129
+    "open": 64,
+    "replaced": 65
    },
    "distinct": 43
   },
   "videos-sc8": {
    "uses": 203,
    "status": {
-    "open": 203
+    "replaced": 134,
+    "open": 69
    },
    "distinct": 56
   },
   "videos-sc9": {
    "uses": 94,
    "status": {
-    "open": 94
+    "open": 33,
+    "replaced": 61
    },
    "distinct": 21
   },
   "template": {
-   "uses": 6,
+   "uses": 11,
    "status": {
-    "open": 6
+    "replaced": 10,
+    "open": 1
    },
    "distinct": 5
   },
@@ -205,11 +234,11 @@
    "distinct": 952
   },
   "ui": {
-   "uses": 1015,
+   "uses": 1050,
    "status": {
-    "open": 1015
+    "open": 1050
    },
-   "distinct": 245
+   "distinct": 261
   },
   "files": {
    "uses": 4442,
@@ -226,6 +255,7 @@
  },
  "videos": {
   "total": 962,
-  "with_uses": 845
+  "with_uses": 845,
+  "verified": 1
  }
 }

@@ -10,11 +10,16 @@ from maths_video.prim import *
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "content", "authoring", "esl"))
 # The voice of each stage = its English island guide (user rule, 1 Dec); younger learners hear it slower.
-VOICE = {2: ("minimax", "sd9c06~209533299589203", 0.9, 4), 3: ("elevenlabs", "tapn1QwocNXk3viVSowa", 1.0, 0), 4: ("elevenlabs", "H8BjWxFjrzNszTO74noq", 1.05, 0),
+VOICE = {1: ("elevenlabs", "XjGYkUkzth8BPs29fmcV", 0.72, 0), 2: ("minimax", "sd9c06~209533299589203", 0.9, 4), 3: ("elevenlabs", "tapn1QwocNXk3viVSowa", 1.0, 0), 4: ("elevenlabs", "H8BjWxFjrzNszTO74noq", 1.05, 0),
          5: ("minimax", "sd9c06~253001138888768", 1.0, 1), 6: ("elevenlabs", "CqSwFbfWKBt9DQkSW9UV", 1.2, 0)}   # (provider, voice id, speed, MiniMax pitch): each stage's English island guide (closest timbre to web/media/isles/s2N among voices of similar pitch), slower for younger learners
 X, W = 100, 880          # text column: clear of the guide (x > 1000, y > 540) and the caption bar (y > 600)
 TOP, BOTTOM = 190, 560
 FRIEND = ["Noor", "Leo"]
+
+
+def pics_of(scene):
+    """the pictures of an example: CamDay drawings written as '@name @name', or (not yet replaced) emoji graphemes"""
+    return scene.split()[:3] if "@" in scene else regex.findall(r"\X", scene)[:3]
 
 
 def lines(s, size=30):
@@ -61,14 +66,14 @@ def words_in_action(stage, L):
     for j in range(0, len(ws), 2):
         steps = []
         for i, (w, (sent, ask, scene)) in enumerate(ws[j:j + 2]):
-            y = TOP + 200 * i; pics = regex.findall(r"\X", scene)[:3]; ids = [f"a{j}{i}{k}" for k in range(len(pics))]
+            y = TOP + 200 * i; pics = pics_of(scene); ids = [f"a{j}{i}{k}" for k in range(len(pics))]
             do = [EMO(e, 1300, y - 8, 88, id=ids[k]) for k, e in enumerate(pics)] + [MOVE(ids[k], -1300 + X + 100 * k, 0, dur=0.9, at=0.15 + 0.3 * k) for k in range(len(pics))]
             do += [T(bold(sent, w), x=X + 300, y=y + 10, w=W - 300)]
             steps.append(S(sent, *do))
         out.append(SC("idea", "Words in action", *steps))
     if ws:
         w, (sent, ask, scene) = ws[len(ws) // 2]
-        pics = regex.findall(r"\X", scene)[:3]
+        pics = pics_of(scene)
         out.append(SC("youtry", "Your turn to write",
                       S(f"Your turn. Pause the video and write your own sentence with {w}.", *[EMO(e, X + 90 * k, TOP, 64) for k, e in enumerate(pics)],
                         T(f"✍️ Write a sentence with **{w}**.", x=X + 300, y=TOP + 10, w=W - 300), wait=4),
@@ -128,7 +133,7 @@ def lesson_video(stage, unit, L):
     if g:
         say, show, full, fullb, wrong = gap(g)
         V.append(SC("error", "Spot the mistake",
-                    S(f"{who} writes: {wrong[0]} Can you spot the mistake?", EMO("🧒" if who == "Noor" else "👦", X, TOP, 80), T(wrong[0], x=X + 110, y=TOP + 14, w=W - 110, id="bad"), wait=3),
+                    S(f"{who} writes: {wrong[0]} Can you spot the mistake?", EMO("@girl" if who == "Noor" else "@boy", X, TOP, 80), T(wrong[0], x=X + 110, y=TOP + 14, w=W - 110, id="bad"), wait=3),
                     S(f"We need {g[1]}. {full}", CROSS("bad"), B(fullb, x=X, y=TOP + 130, color=GREEN, w=W), T(g[3], x=X, y=TOP + 136 + lines(fullb, 46) * 62, w=W, color=GREY))))
     V.append(SC("youtry", "Your turn",
                 S(f"Now think about {L['T']['title'].rstrip('?!.')}. Pause the video and choose.", pause=f"{sec}-k2", do=[PAUSE(p2)]),
@@ -137,6 +142,67 @@ def lesson_video(stage, unit, L):
     V.append(SC("summary", "Remember",
                 S(f"Let's remember. {r0}", T(f"**{G['name']}**", x=X, y=TOP, w=W), T(r0, x=X, y=TOP + 60, w=W)),
                 *([S(f"For example: {exs[0]}", T(f"• {exs[0]}", x=X, y=TOP + 80 + 41 * lines(r0), w=W, color=BLUE))] if exs else [])))
+    return V
+
+
+def young_video(stage, unit, L):
+    """Stage 1 (ages 5–6): one big moving drawing at a time (web/art1.js), every word said slowly three times with time to
+    say it back, the lesson pattern said with three pictures, listen-and-point, the text line by line with repeating, two
+    pause questions, and all the words once more at the end."""
+    sec = L["id"]; p1, a1 = stop(stage, unit, sec, 1); p2, a2 = stop(stage, unit, sec, 2)
+    words = [(w, m, e[1:]) for w, m, e in L["W"]]; G = L["G"]; V = []
+    big = lambda w, y=250: T(f"<span style='font-size:110px;font-weight:800;letter-spacing:2px'>{w}</span>", x=560, y=y, w=480)
+    bare = getattr(importlib.import_module(f"stage{stage}"), "BARE", set())
+    an = lambda w: "an" if w[0] in "aeiou" else "a"
+    look = lambda w: f"Look! {w.capitalize()}." if w in bare else f"Look! {an(w).capitalize()} {w}."
+    the = lambda w: w if w in bare else f"the {w}"
+    V.append(SC("hook", L["title"],
+                S(f"Hello! Today we learn: {L['title'].rstrip('!.')}" + ("" if L["title"].endswith("?") else "."), *[PICT(a, 70 + 300 * i, 190, 260, nopoint=True) for i, (_, _, a) in enumerate(words[:3])]),
+                S("Listen, look, and say the words with me.")))
+    for w, mean, a in words:
+        V.append(SC("idea", w.capitalize(),
+                    S(look(w), PICT(a, 80, 140, 420, nopoint=True), big(w)),
+                    S(f"{w.capitalize()}. {w.capitalize()}.", wait=0.6),
+                    S(f"Say it with me. {w.capitalize()}!", wait=2.2),
+                    S(f"Great! {mean[0].upper() + mean[1:]}. {w.capitalize()}!", T(mean, x=560, y=400, w=480, color=GREY), wait=0.6)))
+    V.append(SC("pause", "Quick check",
+                S("Quick check. Pause the video and choose.", pause=f"{sec}-k1", do=[PAUSE(p1)]),
+                S(f"{a1.capitalize()}! Well done.", *([PICT(next(x[2] for x in words if x[0] == a1), 80, 160, 360)] if any(x[0] == a1 for x in words) else []), B(f"✔ {a1}", x=560, y=300, color=GREEN))))
+    # the lesson pattern with three pictures (stage1.PATTERN): model, learner says it, model again
+    ex = G["ex"][0]; patt = importlib.import_module(f"stage{stage}").PATTERN[sec]
+    V.append(SC("idea", G["name"], S(f"Now let's make a sentence. {ex}", T(f"<b style='font-size:54px'>{ex}</b>", x=80, y=200, w=900), wait=0.8), S(ex, wait=2.2)))
+    for a, sent in patt:
+        V.append(SC("wedo", "Say it with me",
+                    S(sent, PICT(a, 80, 150, 360, nopoint=True), T(f"<b style='font-size:46px'>{sent}</b>", x=480, y=240, w=580)),
+                    S(f"Your turn. {sent}", wait=2.8),
+                    S(f"Yes! {sent}", wait=0.4)))
+    # listen and point: all the pictures, each word said twice
+    gx = lambda i: (70 + 310 * (i % 3), 130 + 230 * (i // 3))
+    grid = [PICT(a, *gx(i), 210, id=f"g{i}", nopoint=True) for i, (_, _, a) in enumerate(words[:6])]
+    pts = [S("Listen and point. Where is the picture?", *grid)]
+    for i, (w, _, a) in enumerate(words[:6]):
+        pts += [S(f"Point to {the(w)}. {the(w)[0].upper() + the(w)[1:]}.", wait=1.4), S(f"Here it is! {the(w)[0].upper() + the(w)[1:]}.", RING(x=gx(i)[0], y=gx(i)[1], w=210, h=210, color=GREEN))]
+    V.append(SC("youtry", "Listen and point", *pts))
+    # the text, line by line: listen, then say it
+    for i, line in enumerate(L["paras"][:6]):
+        who, _, said = line.partition(": ") if re.match(r"^[A-Z][a-z]+(?: [A-Z][a-z]+)?: ", line) else ("", "", line)   # a dialogue line: the speaker is named, not read as part of it
+        V.append(SC("story", L["T"]["title"],
+                    S(("Now listen to a little story. " if i == 0 else "") + (f"{who} says: {said}" if who else said), T(f"<b style='font-size:52px'>{line}</b>", x=80, y=220, w=900)),
+                    S(f"Say it with me. {said}", wait=2.4)))
+    V.append(SC("youtry", "Your turn",
+                S("One more question. Pause the video and choose.", pause=f"{sec}-k2", do=[PAUSE(p2)]),
+                S(f"{a2[0].upper() + a2[1:].rstrip('.!')}! Well done.", B(f"✔ {a2}", x=80, y=260, color=GREEN, w=900))))
+    six = [PICT(a, 70 + 310 * (i % 3), 130 + 230 * (i // 3), 210, nopoint=True) for i, (_, _, a) in enumerate(words[:6])]
+    V.append(SC("summary", "All our words",
+                S("Let's say all our words again.", *six),
+                *[S(f"{w.capitalize()}!", wait=1.2) for w, _, _ in words[:6]]))
+    # what we learned today, then goodbye
+    V.append(SC("summary", "Today we learned",
+                S("What did we learn today?", T("<b style='font-size:46px'>Today we learned</b>", x=80, y=150, w=900)),
+                S("New words: " + ", ".join(w for w, _, _ in words[:6]) + ".", T("🔤 " + ", ".join(w for w, _, _ in words[:6]), x=80, y=240, w=900)),
+                S(f"We said: {ex}", T(f"💬 {ex}", x=80, y=330, w=900, color=BLUE)),
+                S(f"And we read: {L['T']['title'].rstrip('!?.')}.", T(f"📖 {L['T']['title']}", x=80, y=420, w=900)),
+                S("You did a great job! Goodbye! See you next time!", PICT(words[0][2], 760, 360, 200, nopoint=True), wait=0.6)))
     return V
 
 
@@ -153,7 +219,7 @@ def videos(stage, unit, skip=()):
     mod = importlib.import_module(f"stage{stage}")
     ls = [L for x in mod.UNITS[unit - 1][3:] for L in (ekit.parse(x) if isinstance(x, str) else x)]   # Stages 2-5 keep lesson text unparsed
     for L in ls: ekit.extend(stage, L)
-    V = {L["id"]: lesson_video(stage, unit, L) for L in ls if L["id"] not in skip}
+    V = {L["id"]: (young_video if stage == 1 else lesson_video)(stage, unit, L) for L in ls if L["id"] not in skip}
     for st in (st for v in V.values() for sc in v for st in sc["steps"]): st["say"] = speak(st["say"])
     return V
 

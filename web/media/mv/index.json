@@ -22305,383 +22305,472 @@
    "burned": true
   },
   "14.1": {
-   "src": "media/mv/s7/14-1.mp4",
+   "src": "media/mv/s7/14-1.mp4?v=11412935",
    "poster": "media/mv/s7/14-1_poster.jpg",
    "srt": "media/mv/s7/14-1.srt",
-   "dur": 324.72,
+   "dur": 300.8,
    "captions": [
     [
-     6.27,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 7 Maths."
+    ],
+    [
+     2.55,
+     "Lesson 14.1: Maps and plans."
+    ],
+    [
+     4.26,
+     "In this lesson, you will learn to use scales on maps and plans to find real distances."
+    ],
+    [
+     9.51,
+     "We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember."
+    ],
+    [
+     18.86,
      "On a hiking map, the scale is 1 to 25,000."
     ],
     [
-     9.61,
+     21.78,
      "The path from the car park to a waterfall measures 12 centimetres on the map."
     ],
     [
-     16.28,
+     27.67,
      "How far is the real walk, in kilometres?"
     ],
     [
-     18.98,
+     30.03,
      "Pause the video and work it out."
     ],
     [
-     22.54,
+     33.31,
      "Every 1 centimetre on the map is 25,000 centimetres on the ground."
     ],
     [
-     29.24,
+     39.18,
      "12 times 25,000 is 300,000 centimetres."
     ],
     [
-     33.76,
+     43.2,
      "Divide by 100 to get metres: 3,000 metres."
     ],
     [
-     37.7,
+     46.57,
      "Divide by 1,000 to get kilometres: 3 kilometres."
     ],
     [
-     42.76,
+     50.98,
      "Remember: 100 centimetres make 1 metre, and 1,000 metres make 1 kilometre."
     ],
     [
-     49.94,
+     57.2,
      "So 100,000 centimetres make 1 kilometre."
     ],
     [
-     54.38,
+     61.12,
      "A scale tells you how distances on a map compare with real distances."
     ],
     [
-     59.19,
+     65.23,
      "You can write a scale in 2 ways."
     ],
     [
-     61.98,
+     67.69,
      "In words: 1 centimetre represents 2 kilometres."
     ],
     [
-     66.29,
+     71.45,
      "Or as a ratio: 1 to 200,000."
     ],
     [
-     68.72,
+     73.49,
      "A ratio has no units."
     ],
     [
-     70.55,
+     75.03,
      "It means 1 of any unit on the map is 200,000 of the same unit in real life."
     ],
     [
-     77.62,
+     81.06,
      "Your turn."
     ],
     [
-     78.38,
+     81.72,
      "1 centimetre represents 4 kilometres."
     ],
     [
-     81.22,
+     84.17,
      "What does 9 centimetres represent?"
     ],
     [
-     83.83,
+     86.41,
      "Pause the video and try it."
     ],
     [
-     87.3,
+     89.6,
      "Each centimetre is 4 kilometres."
     ],
     [
-     90.08,
+     92.0,
      "9 times 4 is 36 kilometres."
     ],
     [
-     92.97,
+     94.58,
      "Architects draw plans of rooms and buildings to scale."
     ],
     [
-     97.08,
+     98.17,
      "A common scale is 1 to 50."
     ],
     [
-     99.06,
+     99.9,
      "1 centimetre on the plan is 50 centimetres in real life."
     ],
     [
-     103.87,
+     104.17,
      "A room is 8 centimetres by 6 centimetres on the plan."
     ],
     [
-     108.33,
+     108.03,
      "Multiply by 50: it is 400 centimetres by 300 centimetres."
     ],
     [
-     113.13,
+     112.18,
      "That is 4 metres by 3 metres."
     ],
     [
-     116.12,
+     114.85,
      "Your turn."
     ],
     [
-     116.86,
+     115.48,
      "A plan has a scale of 1 to 100."
     ],
     [
-     119.16,
+     117.46,
      "A wall is 3.6 centimetres long on the plan."
     ],
     [
-     122.36,
+     120.2,
      "How long is the real wall, in metres?"
     ],
     [
-     125.11,
+     122.56,
      "Pause the video and try it."
     ],
     [
-     128.51,
+     125.68,
      "3.6 times 100 is 360 centimetres."
     ],
     [
-     131.97,
+     128.74,
      "That is 3.6 metres."
     ],
     [
-     134.51,
+     131.05,
      "Here is the method."
     ],
     [
-     135.88,
+     132.24,
      "Step 1: measure accurately on the map."
     ],
     [
-     139.15,
+     135.18,
      "Step 2: from the map to real life, multiply by the scale."
     ],
     [
-     143.07,
+     138.59,
      "From real life to the map, divide."
     ],
     [
-     145.95,
+     141.17,
      "Step 3: with a ratio scale, the answer is in the same units as you started with."
     ],
     [
-     151.47,
+     145.98,
      "Then convert it."
     ],
     [
-     153.12,
+     147.49,
      "Step 4: check that your answer is sensible."
     ],
     [
-     156.84,
+     150.78,
      "The scale is 1 to 40,000."
     ],
     [
-     158.89,
+     152.54,
      "A road is 9 centimetres long on the map."
     ],
     [
-     162.17,
+     155.35,
      "How long is the real road?"
     ],
     [
-     164.85,
+     157.73,
      "9 times 40,000 is 360,000 centimetres."
     ],
     [
-     169.77,
+     162.3,
      "Divide by 100,000 to change centimetres to kilometres."
     ],
     [
-     174.55,
+     166.41,
      "The road is 3.6 kilometres long."
     ],
     [
-     177.93,
+     169.39,
      "A lake is 800 metres long."
     ],
     [
-     180.2,
+     171.34,
      "How long is it on a map with a scale of 1 to 20,000?"
     ],
     [
-     185.28,
+     175.81,
      "First change to centimetres."
     ],
     [
-     188.01,
+     178.19,
      "800 metres is 80,000 centimetres."
     ],
     [
-     191.78,
+     181.55,
      "From real life to the map, divide."
     ],
     [
-     194.79,
+     184.19,
      "80,000 divided by 20,000 is 4."
     ],
     [
-     197.43,
+     186.53,
      "The lake is 4 centimetres long on the map."
     ],
     [
-     201.69,
+     190.34,
      "A road is 3 kilometres long."
     ],
     [
-     203.7,
+     192.09,
      "It measures 6 centimetres on a map."
     ],
     [
-     206.21,
+     194.27,
      "Write the scale as a ratio."
     ],
     [
-     208.69,
+     196.51,
      "Use the same units."
     ],
     [
-     210.61,
+     198.19,
      "3 kilometres is 300,000 centimetres."
     ],
     [
-     214.25,
+     201.38,
      "So the ratio is 6 to 300,000."
     ],
     [
-     217.72,
+     204.5,
      "Divide both parts by 6."
     ],
     [
-     219.91,
+     206.41,
      "The scale is 1 to 50,000."
     ],
     [
-     222.84,
+     209.04,
      "The scale is 1 to 30,000."
     ],
     [
-     224.77,
+     210.73,
      "A path is 4 centimetres on the map."
     ],
     [
-     227.48,
+     213.1,
      "Find the real distance."
     ],
     [
-     229.26,
+     214.65,
      "Here is Bea's working."
     ],
     [
-     230.96,
+     216.14,
      "Which line goes wrong first?"
     ],
     [
-     233.67,
+     218.59,
      "Line 2 is wrong."
     ],
     [
-     234.78,
+     219.55,
      "With a ratio scale, the answer is in the units you started with: centimetres, not kilometres."
     ],
     [
-     241.79,
+     225.69,
      "120,000 centimetres is 1.2 kilometres."
     ],
     [
-     244.99,
+     228.66,
      "That is a sensible length for a path."
     ],
     [
-     248.65,
+     232.1,
      "Many model railways use a scale of 1 to 87."
     ],
     [
-     252.02,
+     234.94,
      "A real locomotive, 20 metres long, becomes a model about 23 centimetres long."
     ],
     [
-     258.6,
+     240.56,
      "When you zoom in on a map on your phone, the scale changes."
     ],
     [
-     262.86,
+     244.28,
      "1 centimetre on the screen might be 5 kilometres, or only 50 metres."
     ],
     [
-     268.32,
+     249.11,
      "That is why digital maps show a small scale bar, which changes as you zoom."
     ],
     [
-     273.96,
+     254.1,
      "One last question."
     ],
     [
-     275.36,
+     255.33,
      "The scale is 1 to 50,000."
     ],
     [
-     277.31,
+     257.04,
      "A real distance is 2.5 kilometres."
     ],
     [
-     279.96,
+     259.36,
      "How many centimetres is that on the map?"
     ],
     [
-     283.08,
+     262.09,
      "Pause the video and work it out."
     ],
     [
-     286.98,
+     265.67,
      "2.5 kilometres is 250,000 centimetres."
     ],
     [
-     290.67,
+     268.94,
      "Divide by 50,000."
     ],
     [
-     292.33,
+     270.4,
      "It is 5 centimetres on the map."
     ],
     [
-     295.89,
+     273.62,
      "To remember: from the map to real life, multiply by the scale."
     ],
     [
-     300.0,
+     277.24,
      "From real life to the map, divide."
     ],
     [
-     302.8,
+     279.77,
      "A ratio scale, like 1 to 50,000, uses the same unit on both sides."
     ],
     [
-     308.82,
+     284.99,
      "100 centimetres is 1 metre, and 100,000 centimetres is 1 kilometre."
     ],
     [
-     315.88,
+     291.42,
      "Always check that your answer is sensible."
     ],
     [
-     319.31,
+     294.58,
      "Great work! Now practise lesson 14.1 on Camday."
     ]
    ],
    "times": {
-    "14.1-k1": 21.49,
-    "14.1-k2": 86.25,
-    "14.1-k3": 127.46,
-    "14.1-k4": 285.93
+    "14.1-k1": 32.26,
+    "14.1-k2": 88.55,
+    "14.1-k3": 124.63,
+    "14.1-k4": 264.62
    },
-   "up": true
+   "chapters": [
+    [
+     18.61,
+     "Planning a walk"
+    ],
+    [
+     33.06,
+     "From the map to the ground"
+    ],
+    [
+     50.73,
+     "Converting lengths"
+    ],
+    [
+     60.87,
+     "Scales"
+    ],
+    [
+     89.35,
+     "Check: 9 cm on the map"
+    ],
+    [
+     94.33,
+     "Plans"
+    ],
+    [
+     125.43,
+     "Check: the wall"
+    ],
+    [
+     130.8,
+     "How do I use a scale?"
+    ],
+    [
+     150.53,
+     "A ratio scale"
+    ],
+    [
+     169.14,
+     "From real life to the map"
+    ],
+    [
+     190.09,
+     "Finding the scale"
+    ],
+    [
+     208.79,
+     "Spot the mistake"
+    ],
+    [
+     231.85,
+     "Scales all around"
+    ],
+    [
+     253.85,
+     "Quick check"
+    ],
+    [
+     273.37,
+     "What to remember"
+    ]
+   ],
+   "rev": {
+    "14.1-k1": 18.61,
+    "14.1-k2": 60.87,
+    "14.1-k3": 94.33,
+    "14.1-k4": 231.85
+   },
+   "up": false,
+   "burned": true
   },
   "15.1": {
    "src": "media/mv/s7/15-1.mp4",
@@ -200377,10 +200466,10 @@
    "burned": true
   },
   "2.1": {
-   "src": "media/mv/e2/2-1.mp4?v=7517341",
+   "src": "media/mv/e2/2-1.mp4?v=7915349",
    "poster": "media/mv/e2/2-1_poster.jpg",
    "srt": "media/mv/e2/2-1.srt",
-   "dur": 159.2,
+   "dur": 159.16,
    "captions": [
     [
      0.6,
@@ -200395,7 +200484,7 @@
      "Stage 2 English."
     ],
     [
-     6.49,
+     6.5,
      "Lesson 2.1: My classroom."
     ],
     [
@@ -200415,7 +200504,7 @@
      "Rubber: it takes away pencil marks."
     ],
     [
-     21.12,
+     21.13,
      "Bag: you carry your books in it."
     ],
     [
@@ -200423,7 +200512,7 @@
      "Book: it has pages to read."
     ],
     [
-     26.64,
+     26.65,
      "Desk: a table where you work at school."
     ],
     [
@@ -200439,7 +200528,7 @@
      "Pencil!"
     ],
     [
-     35.35,
+     35.36,
      "Pencil means you write and draw with it."
     ],
     [
@@ -200471,7 +200560,7 @@
      "Your turn."
     ],
     [
-     54.25,
+     54.24,
      "Pause the video and write your own sentence with bag."
     ],
     [
@@ -200579,7 +200668,7 @@
      "Red and blue!"
     ],
     [
-     139.16,
+     139.15,
      "A red pencil and a blue pencil."
     ],
     [
@@ -200617,7 +200706,7 @@
      "More new words"
     ],
     [
-     29.95,
+     29.96,
      "Quick check"
     ],
     [
@@ -200661,6 +200750,10 @@
      "Remember"
     ]
    ],
+   "rev": {
+    "2.1-k1": 24.31,
+    "2.1-k2": 119.14
+   },
    "up": true,
    "burned": true
   },
@@ -366252,153 +366345,6 @@
    "burned": true,
    "reframed": true
   },
-  "6.2": {
-   "src": "media/mv/sc8/6-2.mp4?v=3739890",
-   "poster": "media/mv/sc8/6-2_poster.jpg",
-   "srt": "media/mv/sc8/6-2.srt",
-   "dur": 107.9,
-   "captions": [
-    [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.69,
-     "Stage 8 Science."
-    ],
-    [
-     2.66,
-     "Lesson 6.2: Metals and water."
-    ],
-    [
-     4.41,
-     "In this lesson, you will learn to describe how metals react with water to form hydroxides and hydrogen, and spot anomalous results."
-    ],
-    [
-     12.34,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.6,
-     "Many metals react with water to form a metal hydroxide and hydrogen gas."
-    ],
-    [
-     26.99,
-     "Potassium reacts even more violently than sodium:"
-    ],
-    [
-     29.97,
-     "it whizzes around on the water's surface,"
-    ],
-    [
-     32.47,
-     "and the heat can make the hydrogen burn."
-    ],
-    [
-     35.56,
-     "Calcium is less reactive."
-    ],
-    [
-     37.82,
-     "It reacts steadily with water,"
-    ],
-    [
-     39.66,
-     "forming hydrogen bubbles and a milky white precipitate of calcium hydroxide."
-    ],
-    [
-     44.31,
-     "Test the solutions with Universal Indicator, and you'll find they're alkaline."
-    ],
-    [
-     49.76,
-     "Magnesium reacts only slowly with cold water."
-    ],
-    [
-     53.26,
-     "Heated, it reacts with hot water or steam,"
-    ],
-    [
-     55.85,
-     "but forms magnesium oxide instead of the hydroxide, an unexpected result,"
-    ],
-    [
-     60.35,
-     "called an anomaly."
-    ],
-    [
-     62.11,
-     "Zinc and iron only react with hot water, and copper,"
-    ],
-    [
-     66.09,
-     "silver and gold don't react with water at all."
-    ],
-    [
-     69.61,
-     "A small piece of calcium is dropped into cold water,"
-    ],
-    [
-     73.42,
-     "and the hydrogen it gives off is collected and measured every minute."
-    ],
-    [
-     78.34,
-     "The volume rises quickly at first,"
-    ],
-    [
-     81.19,
-     "then levels off at about 80 cubic centimetres when the calcium is used up."
-    ],
-    [
-     86.45,
-     "When the same mass of magnesium ribbon is used instead,"
-    ],
-    [
-     90.57,
-     "only a few bubbles form: less than 1 cubic centimetre in five minutes."
-    ],
-    [
-     95.55,
-     "Pause and decide: which metal is more reactive with water,"
-    ],
-    [
-     99.89,
-     "and what evidence from the data supports your answer?"
-    ]
-   ],
-   "times": {
-    "s8u06v2k1": 35.2,
-    "s8u06v2k2": 44.1,
-    "s8u06v2k3": 49.6,
-    "s8u06v2k4": 61.8,
-    "s8u06v2k5": 69.4,
-    "s8u06v2k6": 86.3,
-    "s8u06v2k7": 103.3
-   },
-   "chapters": [
-    [
-     22.6,
-     "How do metals react with water?"
-    ],
-    [
-     69.61,
-     "Data: hydrogen made by metals in cold water"
-    ]
-   ],
-   "rev": {
-    "s8u06v2k1": 22.599,
-    "s8u06v2k2": 22.599,
-    "s8u06v2k3": 22.599,
-    "s8u06v2k4": 22.599,
-    "s8u06v2k5": 22.599,
-    "s8u06v2k6": 69.609,
-    "s8u06v2k7": 69.609
-   },
-   "up": true,
-   "burned": true,
-   "reframed": true
-  },
   "6.3": {
    "src": "media/mv/sc8/6-3.mp4?v=4034619",
    "poster": "media/mv/sc8/6-3_poster.jpg",
@@ -366764,6 +366710,153 @@
     "s8u06v4k5": 117.211,
     "s8u06v4k6": 117.211,
     "s8u06v4k7": 117.211
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "6.2": {
+   "src": "media/mv/sc8/6-2.mp4?v=3739890",
+   "poster": "media/mv/sc8/6-2_poster.jpg",
+   "srt": "media/mv/sc8/6-2.srt",
+   "dur": 107.9,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 6.2: Metals and water."
+    ],
+    [
+     4.41,
+     "In this lesson, you will learn to describe how metals react with water to form hydroxides and hydrogen, and spot anomalous results."
+    ],
+    [
+     12.34,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.6,
+     "Many metals react with water to form a metal hydroxide and hydrogen gas."
+    ],
+    [
+     26.99,
+     "Potassium reacts even more violently than sodium:"
+    ],
+    [
+     29.97,
+     "it whizzes around on the water's surface,"
+    ],
+    [
+     32.47,
+     "and the heat can make the hydrogen burn."
+    ],
+    [
+     35.56,
+     "Calcium is less reactive."
+    ],
+    [
+     37.82,
+     "It reacts steadily with water,"
+    ],
+    [
+     39.66,
+     "forming hydrogen bubbles and a milky white precipitate of calcium hydroxide."
+    ],
+    [
+     44.31,
+     "Test the solutions with Universal Indicator, and you'll find they're alkaline."
+    ],
+    [
+     49.76,
+     "Magnesium reacts only slowly with cold water."
+    ],
+    [
+     53.26,
+     "Heated, it reacts with hot water or steam,"
+    ],
+    [
+     55.85,
+     "but forms magnesium oxide instead of the hydroxide, an unexpected result,"
+    ],
+    [
+     60.35,
+     "called an anomaly."
+    ],
+    [
+     62.11,
+     "Zinc and iron only react with hot water, and copper,"
+    ],
+    [
+     66.09,
+     "silver and gold don't react with water at all."
+    ],
+    [
+     69.61,
+     "A small piece of calcium is dropped into cold water,"
+    ],
+    [
+     73.42,
+     "and the hydrogen it gives off is collected and measured every minute."
+    ],
+    [
+     78.34,
+     "The volume rises quickly at first,"
+    ],
+    [
+     81.19,
+     "then levels off at about 80 cubic centimetres when the calcium is used up."
+    ],
+    [
+     86.45,
+     "When the same mass of magnesium ribbon is used instead,"
+    ],
+    [
+     90.57,
+     "only a few bubbles form: less than 1 cubic centimetre in five minutes."
+    ],
+    [
+     95.55,
+     "Pause and decide: which metal is more reactive with water,"
+    ],
+    [
+     99.89,
+     "and what evidence from the data supports your answer?"
+    ]
+   ],
+   "times": {
+    "s8u06v2k1": 35.2,
+    "s8u06v2k2": 44.1,
+    "s8u06v2k3": 49.6,
+    "s8u06v2k4": 61.8,
+    "s8u06v2k5": 69.4,
+    "s8u06v2k6": 86.3,
+    "s8u06v2k7": 103.3
+   },
+   "chapters": [
+    [
+     22.6,
+     "How do metals react with water?"
+    ],
+    [
+     69.61,
+     "Data: hydrogen made by metals in cold water"
+    ]
+   ],
+   "rev": {
+    "s8u06v2k1": 22.599,
+    "s8u06v2k2": 22.599,
+    "s8u06v2k3": 22.599,
+    "s8u06v2k4": 22.599,
+    "s8u06v2k5": 22.599,
+    "s8u06v2k6": 69.609,
+    "s8u06v2k7": 69.609
    },
    "up": true,
    "burned": true,
@@ -368203,305 +368296,6 @@
    "burned": true,
    "reframed": true
   },
-  "13.1": {
-   "src": "media/mv/sc8/13-1.mp4?v=10033927",
-   "poster": "media/mv/sc8/13-1_poster.jpg",
-   "srt": "media/mv/sc8/13-1.srt",
-   "dur": 234.73,
-   "captions": [
-    [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.71,
-     "Stage 8 Science."
-    ],
-    [
-     2.69,
-     "Lesson 13.1: Climate and weather."
-    ],
-    [
-     4.72,
-     "In this lesson, you will learn to distinguish weather from climate and describe how weather is measured and forecast."
-    ],
-    [
-     11.91,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.31,
-     "Welcome to Unit 13: Weather and Climate."
-    ],
-    [
-     26.17,
-     "Twenty thousand years ago, ice covered about a quarter of the Earth."
-    ],
-    [
-     31.02,
-     "Ice cores drilled from ancient ice show that Earth has warmed and cooled naturally."
-    ],
-    [
-     36.06,
-     "But today it's warming very quickly,"
-    ],
-    [
-     38.24,
-     "and the evidence shows that humans are the cause."
-    ],
-    [
-     41.88,
-     "Weather is the temporary state of the atmosphere in a specific area."
-    ],
-    [
-     46.61,
-     "It includes temperature, wind, cloud cover, and precipitation: rain, snow, sleet or hail."
-    ],
-    [
-     52.03,
-     "It can change from day to day."
-    ],
-    [
-     54.5,
-     "Meteorologists forecast the weather using data from satellites, weather stations, balloons and buoys."
-    ],
-    [
-     61.35,
-     "Their tools include a thermometer, a rain gauge, a hygrometer for humidity,"
-    ],
-    [
-     65.89,
-     "a wind vane and an anemometer for wind speed."
-    ],
-    [
-     69.28,
-     "A very hot day in the cold season is just weather."
-    ],
-    [
-     72.93,
-     "Climate is the usual weather pattern of a region over a long time,"
-    ],
-    [
-     76.95,
-     "based on averages of readings taken over several decades."
-    ],
-    [
-     81.08,
-     "Earth is divided into climate zones, areas with a similar climate."
-    ],
-    [
-     85.81,
-     "They're arranged in bands depending on how far they are from the equator:"
-    ],
-    [
-     90.23,
-     "equatorial, sub-equatorial, tropical, sub-tropical, temperate, sub-polar and polar."
-    ],
-    [
-     95.91,
-     "Equatorial regions are warm all year with lots of rain."
-    ],
-    [
-     99.98,
-     "Tropical regions are clear and warm."
-    ],
-    [
-     102.17,
-     "Temperate regions have four seasons, with rain all year and snow in winter."
-    ],
-    [
-     106.73,
-     "Polar regions are freezing, and their snow never melts."
-    ],
-    [
-     110.73,
-     "A climate graph shows the average temperature for each month,"
-    ],
-    [
-     115.09,
-     "worked out from readings taken over thirty years."
-    ],
-    [
-     118.77,
-     "In this temperate city, January averages 4 degrees Celsius,"
-    ],
-    [
-     123.18,
-     "and July and August average 19."
-    ],
-    [
-     125.76,
-     "The line rises through spring, peaks in summer and falls through autumn:"
-    ],
-    [
-     130.98,
-     "four clear seasons."
-    ],
-    [
-     132.83,
-     "Pause and decide: if one day in January reached 15 degrees,"
-    ],
-    [
-     137.22,
-     "would that change the climate of this city?"
-    ],
-    [
-     140.55,
-     "Two identical torches shine on squared paper from the same distance."
-    ],
-    [
-     145.3,
-     "One points straight down; the other is tilted at an angle."
-    ],
-    [
-     148.85,
-     "Predict: which patch of light will be brighter?"
-    ],
-    [
-     151.72,
-     "Pause and decide."
-    ],
-    [
-     153.41,
-     "Watch. Both torches are switched on."
-    ],
-    [
-     157.17,
-     "The straight-down torch makes a small, bright patch."
-    ],
-    [
-     161.1,
-     "The tilted torch spreads the same light over a much larger, dimmer patch."
-    ],
-    [
-     166.23,
-     "Explain what you saw."
-    ],
-    [
-     168.25,
-     "The same energy is spread over a bigger area when it arrives at an angle,"
-    ],
-    [
-     172.69,
-     "so each square gets less."
-    ],
-    [
-     174.21,
-     "Near the equator the Sun's rays arrive almost straight down,"
-    ],
-    [
-     177.86,
-     "so places there are hot."
-    ],
-    [
-     179.32,
-     "Near the poles they arrive at a low angle,"
-    ],
-    [
-     181.88,
-     "so the energy is spread out and it is cold."
-    ],
-    [
-     184.49,
-     "Pause and explain it in your own words."
-    ],
-    [
-     187.51,
-     "Earth is a sphere,"
-    ],
-    [
-     189.2,
-     "so near the equator the Sun's rays hit almost head-on and are concentrated."
-    ],
-    [
-     193.77,
-     "Further from the equator, the same rays are spread over a larger area,"
-    ],
-    [
-     198.02,
-     "so the ground heats up less."
-    ],
-    [
-     199.73,
-     "The further from the equator, the cooler the climate."
-    ],
-    [
-     203.61,
-     "Four main factors affect climate: latitude,"
-    ],
-    [
-     206.97,
-     "how far a place is from the equator; altitude, how high it is;"
-    ],
-    [
-     210.75,
-     "relief, how flat or mountainous it is; and water mass,"
-    ],
-    [
-     214.05,
-     "whether it's near a large body of water."
-    ],
-    [
-     217.14,
-     "Death Valley in the USA holds the record for the hottest temperature ever measured:"
-    ],
-    [
-     222.91,
-     "56.7 degrees Celsius. It lies below sea level,"
-    ],
-    [
-     225.7,
-     "surrounded by mountains that trap the hot air rising from the valley."
-    ]
-   ],
-   "times": {
-    "s8u13v1k1": 54.14,
-    "s8u13v1k2": 68.94,
-    "s8u13v1k3": 110.54,
-    "s8u13v1k4": 140.24,
-    "s8u13v1k5": 187.14,
-    "s8u13v1k6": 203.24,
-    "s8u13v1k7": 230.04
-   },
-   "chapters": [
-    [
-     22.31,
-     "Weather and Climate"
-    ],
-    [
-     41.88,
-     "What is weather?"
-    ],
-    [
-     69.28,
-     "Climate and climate zones"
-    ],
-    [
-     110.73,
-     "Data: average monthly temperature in a temperate city"
-    ],
-    [
-     140.55,
-     "Predict, watch, explain: torch beams and latitude"
-    ],
-    [
-     187.51,
-     "What affects climate?"
-    ]
-   ],
-   "rev": {
-    "s8u13v1k1": 41.879000000000005,
-    "s8u13v1k2": 41.879000000000005,
-    "s8u13v1k3": 69.279,
-    "s8u13v1k4": 110.729,
-    "s8u13v1k5": 140.549,
-    "s8u13v1k6": 187.509,
-    "s8u13v1k7": 187.509
-   },
-   "up": true,
-   "burned": true,
-   "reframed": true
-  },
   "13.2": {
    "src": "media/mv/sc8/13-2.mp4?v=9771376",
    "poster": "media/mv/sc8/13-2_poster.jpg",
@@ -369063,6 +368857,305 @@
     "s8u14v1k5": 68.881,
     "s8u14v1k6": 108.821,
     "s8u14v1k7": 108.821
+   },
+   "up": true,
+   "burned": true,
+   "reframed": true
+  },
+  "13.1": {
+   "src": "media/mv/sc8/13-1.mp4?v=10033927",
+   "poster": "media/mv/sc8/13-1_poster.jpg",
+   "srt": "media/mv/sc8/13-1.srt",
+   "dur": 234.73,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.71,
+     "Stage 8 Science."
+    ],
+    [
+     2.69,
+     "Lesson 13.1: Climate and weather."
+    ],
+    [
+     4.72,
+     "In this lesson, you will learn to distinguish weather from climate and describe how weather is measured and forecast."
+    ],
+    [
+     11.91,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.31,
+     "Welcome to Unit 13: Weather and Climate."
+    ],
+    [
+     26.17,
+     "Twenty thousand years ago, ice covered about a quarter of the Earth."
+    ],
+    [
+     31.02,
+     "Ice cores drilled from ancient ice show that Earth has warmed and cooled naturally."
+    ],
+    [
+     36.06,
+     "But today it's warming very quickly,"
+    ],
+    [
+     38.24,
+     "and the evidence shows that humans are the cause."
+    ],
+    [
+     41.88,
+     "Weather is the temporary state of the atmosphere in a specific area."
+    ],
+    [
+     46.61,
+     "It includes temperature, wind, cloud cover, and precipitation: rain, snow, sleet or hail."
+    ],
+    [
+     52.03,
+     "It can change from day to day."
+    ],
+    [
+     54.5,
+     "Meteorologists forecast the weather using data from satellites, weather stations, balloons and buoys."
+    ],
+    [
+     61.35,
+     "Their tools include a thermometer, a rain gauge, a hygrometer for humidity,"
+    ],
+    [
+     65.89,
+     "a wind vane and an anemometer for wind speed."
+    ],
+    [
+     69.28,
+     "A very hot day in the cold season is just weather."
+    ],
+    [
+     72.93,
+     "Climate is the usual weather pattern of a region over a long time,"
+    ],
+    [
+     76.95,
+     "based on averages of readings taken over several decades."
+    ],
+    [
+     81.08,
+     "Earth is divided into climate zones, areas with a similar climate."
+    ],
+    [
+     85.81,
+     "They're arranged in bands depending on how far they are from the equator:"
+    ],
+    [
+     90.23,
+     "equatorial, sub-equatorial, tropical, sub-tropical, temperate, sub-polar and polar."
+    ],
+    [
+     95.91,
+     "Equatorial regions are warm all year with lots of rain."
+    ],
+    [
+     99.98,
+     "Tropical regions are clear and warm."
+    ],
+    [
+     102.17,
+     "Temperate regions have four seasons, with rain all year and snow in winter."
+    ],
+    [
+     106.73,
+     "Polar regions are freezing, and their snow never melts."
+    ],
+    [
+     110.73,
+     "A climate graph shows the average temperature for each month,"
+    ],
+    [
+     115.09,
+     "worked out from readings taken over thirty years."
+    ],
+    [
+     118.77,
+     "In this temperate city, January averages 4 degrees Celsius,"
+    ],
+    [
+     123.18,
+     "and July and August average 19."
+    ],
+    [
+     125.76,
+     "The line rises through spring, peaks in summer and falls through autumn:"
+    ],
+    [
+     130.98,
+     "four clear seasons."
+    ],
+    [
+     132.83,
+     "Pause and decide: if one day in January reached 15 degrees,"
+    ],
+    [
+     137.22,
+     "would that change the climate of this city?"
+    ],
+    [
+     140.55,
+     "Two identical torches shine on squared paper from the same distance."
+    ],
+    [
+     145.3,
+     "One points straight down; the other is tilted at an angle."
+    ],
+    [
+     148.85,
+     "Predict: which patch of light will be brighter?"
+    ],
+    [
+     151.72,
+     "Pause and decide."
+    ],
+    [
+     153.41,
+     "Watch. Both torches are switched on."
+    ],
+    [
+     157.17,
+     "The straight-down torch makes a small, bright patch."
+    ],
+    [
+     161.1,
+     "The tilted torch spreads the same light over a much larger, dimmer patch."
+    ],
+    [
+     166.23,
+     "Explain what you saw."
+    ],
+    [
+     168.25,
+     "The same energy is spread over a bigger area when it arrives at an angle,"
+    ],
+    [
+     172.69,
+     "so each square gets less."
+    ],
+    [
+     174.21,
+     "Near the equator the Sun's rays arrive almost straight down,"
+    ],
+    [
+     177.86,
+     "so places there are hot."
+    ],
+    [
+     179.32,
+     "Near the poles they arrive at a low angle,"
+    ],
+    [
+     181.88,
+     "so the energy is spread out and it is cold."
+    ],
+    [
+     184.49,
+     "Pause and explain it in your own words."
+    ],
+    [
+     187.51,
+     "Earth is a sphere,"
+    ],
+    [
+     189.2,
+     "so near the equator the Sun's rays hit almost head-on and are concentrated."
+    ],
+    [
+     193.77,
+     "Further from the equator, the same rays are spread over a larger area,"
+    ],
+    [
+     198.02,
+     "so the ground heats up less."
+    ],
+    [
+     199.73,
+     "The further from the equator, the cooler the climate."
+    ],
+    [
+     203.61,
+     "Four main factors affect climate: latitude,"
+    ],
+    [
+     206.97,
+     "how far a place is from the equator; altitude, how high it is;"
+    ],
+    [
+     210.75,
+     "relief, how flat or mountainous it is; and water mass,"
+    ],
+    [
+     214.05,
+     "whether it's near a large body of water."
+    ],
+    [
+     217.14,
+     "Death Valley in the USA holds the record for the hottest temperature ever measured:"
+    ],
+    [
+     222.91,
+     "56.7 degrees Celsius. It lies below sea level,"
+    ],
+    [
+     225.7,
+     "surrounded by mountains that trap the hot air rising from the valley."
+    ]
+   ],
+   "times": {
+    "s8u13v1k1": 54.14,
+    "s8u13v1k2": 68.94,
+    "s8u13v1k3": 110.54,
+    "s8u13v1k4": 140.24,
+    "s8u13v1k5": 187.14,
+    "s8u13v1k6": 203.24,
+    "s8u13v1k7": 230.04
+   },
+   "chapters": [
+    [
+     22.31,
+     "Weather and Climate"
+    ],
+    [
+     41.88,
+     "What is weather?"
+    ],
+    [
+     69.28,
+     "Climate and climate zones"
+    ],
+    [
+     110.73,
+     "Data: average monthly temperature in a temperate city"
+    ],
+    [
+     140.55,
+     "Predict, watch, explain: torch beams and latitude"
+    ],
+    [
+     187.51,
+     "What affects climate?"
+    ]
+   ],
+   "rev": {
+    "s8u13v1k1": 41.879000000000005,
+    "s8u13v1k2": 41.879000000000005,
+    "s8u13v1k3": 69.279,
+    "s8u13v1k4": 110.729,
+    "s8u13v1k5": 140.549,
+    "s8u13v1k6": 187.509,
+    "s8u13v1k7": 187.509
    },
    "up": true,
    "burned": true,
@@ -396160,6 +396253,1420 @@
    "up": true,
    "burned": true,
    "reframed": true
+  }
+ },
+ "e1": {
+  "1.2": {
+   "src": "media/mv/e1/1-2.mp4?v=17883078",
+   "poster": "media/mv/e1/1-2_poster.jpg",
+   "srt": "media/mv/e1/1-2.srt",
+   "dur": 311.84,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.23,
+     "I'm Puddle."
+    ],
+    [
+     4.49,
+     "Stage 1 English."
+    ],
+    [
+     6.32,
+     "Lesson 1.2: My classroom."
+    ],
+    [
+     10.49,
+     "Hello!"
+    ],
+    [
+     11.12,
+     "Today we learn: My classroom."
+    ],
+    [
+     14.76,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     19.24,
+     "Look!"
+    ],
+    [
+     19.92,
+     "A pencil."
+    ],
+    [
+     21.7,
+     "Pencil."
+    ],
+    [
+     22.81,
+     "Pencil."
+    ],
+    [
+     25.06,
+     "Say it with me."
+    ],
+    [
+     26.87,
+     "Pencil!"
+    ],
+    [
+     30.46,
+     "Great!"
+    ],
+    [
+     31.08,
+     "You write and draw with it."
+    ],
+    [
+     33.87,
+     "Pencil!"
+    ],
+    [
+     35.75,
+     "Look!"
+    ],
+    [
+     36.53,
+     "A book."
+    ],
+    [
+     38.18,
+     "Book."
+    ],
+    [
+     39.16,
+     "Book."
+    ],
+    [
+     41.29,
+     "Say it with me."
+    ],
+    [
+     43.2,
+     "Book!"
+    ],
+    [
+     46.59,
+     "Great!"
+    ],
+    [
+     47.17,
+     "It has pages with words and pictures."
+    ],
+    [
+     50.77,
+     "Book!"
+    ],
+    [
+     52.4,
+     "Look!"
+    ],
+    [
+     53.32,
+     "A bag."
+    ],
+    [
+     54.96,
+     "Bag."
+    ],
+    [
+     55.88,
+     "Bag."
+    ],
+    [
+     57.94,
+     "Say it with me."
+    ],
+    [
+     59.91,
+     "Bag!"
+    ],
+    [
+     63.18,
+     "Great!"
+    ],
+    [
+     63.8,
+     "You carry your things in it."
+    ],
+    [
+     66.66,
+     "Bag!"
+    ],
+    [
+     68.22,
+     "Look!"
+    ],
+    [
+     68.97,
+     "A crayon."
+    ],
+    [
+     70.87,
+     "Crayon."
+    ],
+    [
+     71.78,
+     "Crayon."
+    ],
+    [
+     73.84,
+     "Say it with me."
+    ],
+    [
+     75.6,
+     "Crayon!"
+    ],
+    [
+     79.18,
+     "Great!"
+    ],
+    [
+     79.79,
+     "You colour pictures with it."
+    ],
+    [
+     82.66,
+     "Crayon!"
+    ],
+    [
+     84.53,
+     "Look!"
+    ],
+    [
+     85.32,
+     "A ruler."
+    ],
+    [
+     87.15,
+     "Ruler."
+    ],
+    [
+     88.21,
+     "Ruler."
+    ],
+    [
+     90.43,
+     "Say it with me."
+    ],
+    [
+     92.25,
+     "Ruler!"
+    ],
+    [
+     95.73,
+     "Great!"
+    ],
+    [
+     96.37,
+     "You draw straight lines with it."
+    ],
+    [
+     99.79,
+     "Ruler!"
+    ],
+    [
+     101.58,
+     "Look!"
+    ],
+    [
+     102.3,
+     "A chair."
+    ],
+    [
+     103.99,
+     "Chair."
+    ],
+    [
+     105.04,
+     "Chair."
+    ],
+    [
+     107.23,
+     "Say it with me."
+    ],
+    [
+     109.02,
+     "Chair!"
+    ],
+    [
+     112.49,
+     "Great!"
+    ],
+    [
+     113.1,
+     "You sit on it."
+    ],
+    [
+     114.54,
+     "Chair!"
+    ],
+    [
+     116.31,
+     "Quick check."
+    ],
+    [
+     117.5,
+     "Pause the video and choose."
+    ],
+    [
+     121.58,
+     "Pencil!"
+    ],
+    [
+     122.55,
+     "Well done."
+    ],
+    [
+     124.5,
+     "Now let's make a sentence."
+    ],
+    [
+     126.85,
+     "I can see a book."
+    ],
+    [
+     129.74,
+     "I can see a book."
+    ],
+    [
+     134.65,
+     "I can see a pencil."
+    ],
+    [
+     137.3,
+     "Your turn."
+    ],
+    [
+     138.27,
+     "I can see a pencil."
+    ],
+    [
+     143.25,
+     "Yes!"
+    ],
+    [
+     143.71,
+     "I can see a pencil."
+    ],
+    [
+     146.85,
+     "I can see a bag."
+    ],
+    [
+     149.47,
+     "Your turn."
+    ],
+    [
+     150.52,
+     "I can see a bag."
+    ],
+    [
+     155.35,
+     "Yes!"
+    ],
+    [
+     155.83,
+     "I can see a bag."
+    ],
+    [
+     158.7,
+     "I can see a book."
+    ],
+    [
+     161.23,
+     "Your turn."
+    ],
+    [
+     162.24,
+     "I can see a book."
+    ],
+    [
+     167.1,
+     "Yes!"
+    ],
+    [
+     167.59,
+     "I can see a book."
+    ],
+    [
+     170.61,
+     "Listen and point."
+    ],
+    [
+     172.31,
+     "Where is the picture?"
+    ],
+    [
+     174.96,
+     "Point to the pencil."
+    ],
+    [
+     176.8,
+     "The pencil."
+    ],
+    [
+     179.76,
+     "Here it is!"
+    ],
+    [
+     180.98,
+     "The pencil."
+    ],
+    [
+     182.75,
+     "Point to the book."
+    ],
+    [
+     184.38,
+     "The book."
+    ],
+    [
+     187.15,
+     "Here it is!"
+    ],
+    [
+     188.55,
+     "The book."
+    ],
+    [
+     190.26,
+     "Point to the bag."
+    ],
+    [
+     191.89,
+     "The bag."
+    ],
+    [
+     194.61,
+     "Here it is!"
+    ],
+    [
+     196.03,
+     "The bag."
+    ],
+    [
+     197.62,
+     "Point to the crayon."
+    ],
+    [
+     199.44,
+     "The crayon."
+    ],
+    [
+     202.4,
+     "Here it is!"
+    ],
+    [
+     203.68,
+     "The crayon."
+    ],
+    [
+     205.5,
+     "Point to the ruler."
+    ],
+    [
+     207.32,
+     "The ruler."
+    ],
+    [
+     210.22,
+     "Here it is!"
+    ],
+    [
+     211.56,
+     "The ruler."
+    ],
+    [
+     213.32,
+     "Point to the chair."
+    ],
+    [
+     215.12,
+     "The chair."
+    ],
+    [
+     218.02,
+     "Here it is!"
+    ],
+    [
+     219.38,
+     "The chair."
+    ],
+    [
+     221.17,
+     "Now listen to a little story."
+    ],
+    [
+     224.04,
+     "This is my classroom."
+    ],
+    [
+     226.67,
+     "Say it with me."
+    ],
+    [
+     228.2,
+     "This is my classroom."
+    ],
+    [
+     233.3,
+     "I can see a big table."
+    ],
+    [
+     235.95,
+     "Say it with me."
+    ],
+    [
+     237.43,
+     "I can see a big table."
+    ],
+    [
+     242.55,
+     "I can see a red chair."
+    ],
+    [
+     245.4,
+     "Say it with me."
+    ],
+    [
+     246.89,
+     "I can see a red chair."
+    ],
+    [
+     252.03,
+     "I can see a book and a pencil."
+    ],
+    [
+     255.25,
+     "Say it with me."
+    ],
+    [
+     256.68,
+     "I can see a book and a pencil."
+    ],
+    [
+     262.5,
+     "My bag is green."
+    ],
+    [
+     265.14,
+     "Say it with me."
+    ],
+    [
+     266.64,
+     "My bag is green."
+    ],
+    [
+     271.2,
+     "One more question."
+    ],
+    [
+     273.11,
+     "Pause the video and choose."
+    ],
+    [
+     277.38,
+     "Red!"
+    ],
+    [
+     278.01,
+     "Well done."
+    ],
+    [
+     280.13,
+     "Let's say all our words again."
+    ],
+    [
+     283.48,
+     "Pencil!"
+    ],
+    [
+     286.44,
+     "Book!"
+    ],
+    [
+     288.93,
+     "Bag!"
+    ],
+    [
+     291.73,
+     "Crayon!"
+    ],
+    [
+     294.77,
+     "Ruler!"
+    ],
+    [
+     298.06,
+     "Chair!"
+    ],
+    [
+     300.76,
+     "Fantastic!"
+    ],
+    [
+     302.1,
+     "Goodbye!"
+    ],
+    [
+     303.71,
+     "Well done, shining star! Now practise lesson 1.2 on Camday."
+    ]
+   ],
+   "times": {
+    "1.2-k1": 120.53,
+    "1.2-k2": 276.33
+   },
+   "chapters": [
+    [
+     10.24,
+     "My classroom"
+    ],
+    [
+     18.99,
+     "Pencil"
+    ],
+    [
+     35.5,
+     "Book"
+    ],
+    [
+     52.16,
+     "Bag"
+    ],
+    [
+     67.97,
+     "Crayon"
+    ],
+    [
+     84.28,
+     "Ruler"
+    ],
+    [
+     101.33,
+     "Chair"
+    ],
+    [
+     116.06,
+     "Quick check"
+    ],
+    [
+     124.25,
+     "I can see a…"
+    ],
+    [
+     134.4,
+     "Say it with me"
+    ],
+    [
+     146.6,
+     "Say it with me"
+    ],
+    [
+     158.45,
+     "Say it with me"
+    ],
+    [
+     170.35,
+     "Listen and point"
+    ],
+    [
+     220.92,
+     "In my classroom"
+    ],
+    [
+     233.05,
+     "In my classroom"
+    ],
+    [
+     242.3,
+     "In my classroom"
+    ],
+    [
+     251.78,
+     "In my classroom"
+    ],
+    [
+     262.25,
+     "In my classroom"
+    ],
+    [
+     270.95,
+     "Your turn"
+    ],
+    [
+     279.88,
+     "All our words"
+    ]
+   ],
+   "rev": {
+    "1.2-k1": 101.33,
+    "1.2-k2": 262.25
+   },
+   "up": false,
+   "burned": true
+  },
+  "1.1": {
+   "src": "media/mv/e1/1-1.mp4?v=21311804",
+   "poster": "media/mv/e1/1-1_poster.jpg",
+   "srt": "media/mv/e1/1-1.srt",
+   "dur": 345.44,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.22,
+     "I'm Puddle."
+    ],
+    [
+     4.48,
+     "Stage 1 English."
+    ],
+    [
+     6.3,
+     "Lesson 1.1: Hello, friends!"
+    ],
+    [
+     10.68,
+     "Hello!"
+    ],
+    [
+     11.3,
+     "Today we learn: Hello, friends."
+    ],
+    [
+     15.04,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     19.33,
+     "Look!"
+    ],
+    [
+     20.22,
+     "Hello."
+    ],
+    [
+     21.84,
+     "Hello."
+    ],
+    [
+     22.86,
+     "Hello."
+    ],
+    [
+     25.02,
+     "Say it with me."
+    ],
+    [
+     26.9,
+     "Hello!"
+    ],
+    [
+     30.4,
+     "Great!"
+    ],
+    [
+     31.02,
+     "What you say when you meet someone."
+    ],
+    [
+     34.63,
+     "Hello!"
+    ],
+    [
+     36.4,
+     "Look!"
+    ],
+    [
+     37.2,
+     "Goodbye."
+    ],
+    [
+     39.03,
+     "Goodbye."
+    ],
+    [
+     40.22,
+     "Goodbye."
+    ],
+    [
+     42.57,
+     "Say it with me."
+    ],
+    [
+     44.22,
+     "Goodbye!"
+    ],
+    [
+     47.86,
+     "Great!"
+    ],
+    [
+     48.4,
+     "What you say when you go."
+    ],
+    [
+     50.65,
+     "Goodbye!"
+    ],
+    [
+     52.52,
+     "Look!"
+    ],
+    [
+     53.44,
+     "A boy."
+    ],
+    [
+     55.09,
+     "Boy."
+    ],
+    [
+     56.03,
+     "Boy."
+    ],
+    [
+     58.11,
+     "Say it with me."
+    ],
+    [
+     59.95,
+     "Boy!"
+    ],
+    [
+     63.19,
+     "Great!"
+    ],
+    [
+     63.81,
+     "A young child who will be a man."
+    ],
+    [
+     67.08,
+     "Boy!"
+    ],
+    [
+     68.64,
+     "Look!"
+    ],
+    [
+     69.53,
+     "A girl."
+    ],
+    [
+     71.32,
+     "Girl."
+    ],
+    [
+     72.34,
+     "Girl."
+    ],
+    [
+     74.51,
+     "Say it with me."
+    ],
+    [
+     76.36,
+     "Girl!"
+    ],
+    [
+     79.73,
+     "Great!"
+    ],
+    [
+     80.35,
+     "A young child who will be a woman."
+    ],
+    [
+     83.83,
+     "Girl!"
+    ],
+    [
+     85.49,
+     "Look!"
+    ],
+    [
+     86.19,
+     "A friend."
+    ],
+    [
+     88.01,
+     "Friend."
+    ],
+    [
+     89.13,
+     "Friend."
+    ],
+    [
+     91.41,
+     "Say it with me."
+    ],
+    [
+     93.17,
+     "Friend!"
+    ],
+    [
+     96.74,
+     "Great!"
+    ],
+    [
+     97.36,
+     "Someone you like to play with."
+    ],
+    [
+     100.44,
+     "Friend!"
+    ],
+    [
+     102.3,
+     "Look!"
+    ],
+    [
+     103.05,
+     "A teacher."
+    ],
+    [
+     105.09,
+     "Teacher."
+    ],
+    [
+     106.26,
+     "Teacher."
+    ],
+    [
+     108.59,
+     "Say it with me."
+    ],
+    [
+     110.22,
+     "Teacher!"
+    ],
+    [
+     113.84,
+     "Great!"
+    ],
+    [
+     114.45,
+     "The person who helps you learn at school."
+    ],
+    [
+     118.62,
+     "Teacher!"
+    ],
+    [
+     120.59,
+     "Quick check."
+    ],
+    [
+     121.83,
+     "Pause the video and choose."
+    ],
+    [
+     126.03,
+     "Hello!"
+    ],
+    [
+     126.82,
+     "Well done."
+    ],
+    [
+     128.71,
+     "Now let's make a sentence."
+    ],
+    [
+     131.1,
+     "I am Ali."
+    ],
+    [
+     133.28,
+     "I am Ali."
+    ],
+    [
+     137.5,
+     "Hello!"
+    ],
+    [
+     138.37,
+     "I am Ben."
+    ],
+    [
+     140.22,
+     "Your turn."
+    ],
+    [
+     141.33,
+     "Hello!"
+    ],
+    [
+     141.99,
+     "I am Ben."
+    ],
+    [
+     146.34,
+     "Yes!"
+    ],
+    [
+     146.86,
+     "Hello!"
+    ],
+    [
+     147.66,
+     "I am Ben."
+    ],
+    [
+     149.8,
+     "Hello!"
+    ],
+    [
+     150.54,
+     "My name is Mia."
+    ],
+    [
+     152.95,
+     "Your turn."
+    ],
+    [
+     153.98,
+     "Hello!"
+    ],
+    [
+     154.6,
+     "My name is Mia."
+    ],
+    [
+     159.49,
+     "Yes!"
+    ],
+    [
+     159.88,
+     "Hello!"
+    ],
+    [
+     160.47,
+     "My name is Mia."
+    ],
+    [
+     162.88,
+     "Hello!"
+    ],
+    [
+     163.62,
+     "I am Miss Rose."
+    ],
+    [
+     166.01,
+     "Your turn."
+    ],
+    [
+     167.06,
+     "Hello!"
+    ],
+    [
+     167.69,
+     "I am Miss Rose."
+    ],
+    [
+     172.61,
+     "Yes!"
+    ],
+    [
+     173.04,
+     "Hello!"
+    ],
+    [
+     173.68,
+     "I am Miss Rose."
+    ],
+    [
+     176.23,
+     "Listen and point."
+    ],
+    [
+     177.89,
+     "Where is the picture?"
+    ],
+    [
+     180.5,
+     "Point to hello."
+    ],
+    [
+     182.0,
+     "Hello."
+    ],
+    [
+     184.55,
+     "Here it is!"
+    ],
+    [
+     186.07,
+     "Hello."
+    ],
+    [
+     187.45,
+     "Point to goodbye."
+    ],
+    [
+     189.27,
+     "Goodbye."
+    ],
+    [
+     192.08,
+     "Here it is!"
+    ],
+    [
+     193.54,
+     "Goodbye."
+    ],
+    [
+     195.15,
+     "Point to the boy."
+    ],
+    [
+     196.79,
+     "The boy."
+    ],
+    [
+     199.51,
+     "Here it is!"
+    ],
+    [
+     200.95,
+     "The boy."
+    ],
+    [
+     202.55,
+     "Point to the girl."
+    ],
+    [
+     204.37,
+     "The girl."
+    ],
+    [
+     207.24,
+     "Here it is!"
+    ],
+    [
+     208.47,
+     "The girl."
+    ],
+    [
+     210.03,
+     "Point to the friend."
+    ],
+    [
+     212.08,
+     "The friend."
+    ],
+    [
+     215.15,
+     "Here it is!"
+    ],
+    [
+     216.39,
+     "The friend."
+    ],
+    [
+     218.17,
+     "Point to the teacher."
+    ],
+    [
+     219.97,
+     "The teacher."
+    ],
+    [
+     222.95,
+     "Here it is!"
+    ],
+    [
+     224.13,
+     "The teacher."
+    ],
+    [
+     225.98,
+     "Now listen to a little story."
+    ],
+    [
+     228.92,
+     "Mia says: Hello!"
+    ],
+    [
+     230.55,
+     "My name is Mia."
+    ],
+    [
+     232.62,
+     "Say it with me."
+    ],
+    [
+     234.13,
+     "Hello!"
+    ],
+    [
+     234.73,
+     "My name is Mia."
+    ],
+    [
+     239.19,
+     "Ben says: Hello, Mia!"
+    ],
+    [
+     241.26,
+     "I am Ben."
+    ],
+    [
+     242.7,
+     "Say it with me."
+    ],
+    [
+     244.17,
+     "Hello, Mia!"
+    ],
+    [
+     245.25,
+     "I am Ben."
+    ],
+    [
+     249.08,
+     "Mia says: Is she your teacher?"
+    ],
+    [
+     252.52,
+     "Say it with me."
+    ],
+    [
+     253.99,
+     "Is she your teacher?"
+    ],
+    [
+     258.89,
+     "Ben says: Yes."
+    ],
+    [
+     260.25,
+     "She is Miss Rose."
+    ],
+    [
+     262.46,
+     "Say it with me."
+    ],
+    [
+     263.99,
+     "Yes."
+    ],
+    [
+     264.4,
+     "She is Miss Rose."
+    ],
+    [
+     269.08,
+     "Mia says: Goodbye, Ben!"
+    ],
+    [
+     272.07,
+     "Say it with me."
+    ],
+    [
+     273.52,
+     "Goodbye, Ben!"
+    ],
+    [
+     277.73,
+     "Ben says: Goodbye, Mia!"
+    ],
+    [
+     280.74,
+     "Say it with me."
+    ],
+    [
+     282.27,
+     "Goodbye, Mia!"
+    ],
+    [
+     286.54,
+     "One more question."
+    ],
+    [
+     288.4,
+     "Pause the video and choose."
+    ],
+    [
+     292.58,
+     "Mia!"
+    ],
+    [
+     293.17,
+     "Well done."
+    ],
+    [
+     295.22,
+     "Let's say all our words again."
+    ],
+    [
+     298.29,
+     "Hello!"
+    ],
+    [
+     301.2,
+     "Goodbye!"
+    ],
+    [
+     304.51,
+     "Boy!"
+    ],
+    [
+     307.65,
+     "Girl!"
+    ],
+    [
+     310.59,
+     "Friend!"
+    ],
+    [
+     313.61,
+     "Teacher!"
+    ],
+    [
+     316.64,
+     "What did we learn today?"
+    ],
+    [
+     319.33,
+     "New words: hello, goodbye, boy, girl, friend, teacher."
+    ],
+    [
+     325.26,
+     "We said: I am Ali."
+    ],
+    [
+     328.13,
+     "And we read: Hello, Ben."
+    ],
+    [
+     331.32,
+     "You did a great job!"
+    ],
+    [
+     333.41,
+     "Goodbye!"
+    ],
+    [
+     334.25,
+     "See you next time!"
+    ],
+    [
+     337.28,
+     "Well done, shining star! Now practise lesson 1.1 on Camday."
+    ]
+   ],
+   "times": {
+    "1.1-k1": 124.98,
+    "1.1-k2": 291.53
+   },
+   "chapters": [
+    [
+     10.43,
+     "Hello, friends!"
+    ],
+    [
+     19.08,
+     "Hello"
+    ],
+    [
+     36.15,
+     "Goodbye"
+    ],
+    [
+     52.27,
+     "Boy"
+    ],
+    [
+     68.39,
+     "Girl"
+    ],
+    [
+     85.24,
+     "Friend"
+    ],
+    [
+     102.06,
+     "Teacher"
+    ],
+    [
+     120.34,
+     "Quick check"
+    ],
+    [
+     128.46,
+     "I am… / My name is…"
+    ],
+    [
+     137.25,
+     "Say it with me"
+    ],
+    [
+     149.55,
+     "Say it with me"
+    ],
+    [
+     162.63,
+     "Say it with me"
+    ],
+    [
+     175.98,
+     "Listen and point"
+    ],
+    [
+     225.73,
+     "Hello, Ben!"
+    ],
+    [
+     238.94,
+     "Hello, Ben!"
+    ],
+    [
+     248.84,
+     "Hello, Ben!"
+    ],
+    [
+     258.64,
+     "Hello, Ben!"
+    ],
+    [
+     268.83,
+     "Hello, Ben!"
+    ],
+    [
+     277.48,
+     "Hello, Ben!"
+    ],
+    [
+     286.3,
+     "Your turn"
+    ],
+    [
+     294.97,
+     "All our words"
+    ],
+    [
+     316.39,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "1.1-k1": 102.06,
+    "1.1-k2": 277.48
+   },
+   "up": false,
+   "burned": true
   }
  }
 }
