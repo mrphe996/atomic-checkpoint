@@ -2181,8 +2181,8 @@
       if (left <= 0 && !done) { done = true; clearInterval(timer); finish(true); } };
     clearInterval(timer); timer = setInterval(tick, 1000); tick();
     const saved = el('span', { class: 'muted', 'aria-live': 'polite' });
-    const card = el('section', { class: 'card qcard', style: 'flex:999 1 600px;min-width:0' },
-      el('div', { class: 'btnrow between', style: 'margin:0' }, el('span', { class: 'lex', style: 'font-weight:700;color:#556377' }, `Question ${i + 1} of ${qs.length} · ${q.pts} mark${q.pts > 1 ? 's' : ''}${q.teacher ? (q.type === 'para' ? ' · written paragraph: checked against the mark scheme, a teacher marks it if needed' : ' · marked by an Camday marker') : ''}`),
+    const card = el('section', { class: 'card qcard exq', style: 'flex:999 1 600px;min-width:0' },
+      el('div', { class: 'btnrow between exhead', style: 'margin:0' }, el('span', { class: 'lex exqn' }, el('b', {}, `${i + 1}`), ` / ${qs.length}`), el('span', { class: 'lex exmk' }, `${q.pts} mark${q.pts > 1 ? 's' : ''}${q.teacher ? (q.type === 'para' ? ' · written paragraph: checked against the mark scheme, a teacher marks it if needed' : ' · marked by an Camday marker') : ''}`),
         el('button', { class: 'chip' + (UI.flags[q.id] ? ' on' : ''), type: 'button', 'aria-pressed': String(!!UI.flags[q.id]), onclick: () => { UI.flags[q.id] = !UI.flags[q.id]; render(); } }, svgI(I.flag, 14), UI.flags[q.id] ? 'Flagged' : 'Flag')),
       el('h2', { class: 'qp', style: 'font-size:24px' }, q.prompt));
     if (q.sec) card.insertBefore(el('div', { class: 'examsec', id: 'examSec' }, el('b', {}, `Section ${q.sec.split(' · ')[0]}`), ' · ' + (q.sec.split(' · ')[1] || '')), card.firstChild);
@@ -2202,7 +2202,7 @@
     card.append(el('div', { class: 'btnrow between', style: 'padding-top:16px;border-top:1px solid #E6EEF8' }, el('button', { class: 'btn small', type: 'button', disabled: i === 0, onclick: () => { UI.testIdx = i - 1; render(); } }, '← Previous'), saved,
       i < qs.length - 1 ? el('button', { class: 'btn primary', type: 'button', id: 'testNext', onclick: () => { UI.testIdx = i + 1; render(); } }, 'Next question', el('span', { class: 'arr' }, '→')) : el('button', { class: 'btn navy', type: 'button', onclick: () => finish(false) }, 'Finish')));
     const nav = el('div', { class: 'navgrid' });
-    const drawNav = () => { nav.innerHTML = ''; qs.forEach((x, k) => (x.sec && (k === 0 || qs[k - 1].sec !== x.sec) ? nav.append(el('span', { class: 'navsec' }, 'Section ' + x.sec.split(' · ')[0])) : null, nav.append(el('button', { type: 'button', class: (UI.flags[x.id] ? 'flag' : answered(x) ? 'ans' : '') + (k === i ? ' on' : ''), 'aria-label': `Question ${k + 1}${answered(x) ? ', answered' : ''}${UI.flags[x.id] ? ', flagged' : ''}`, onclick: () => { UI.testIdx = k; render(); } }, String(k + 1))))); };
+    let drawNav = () => { nav.innerHTML = ''; qs.forEach((x, k) => (x.sec && (k === 0 || qs[k - 1].sec !== x.sec) ? nav.append(el('span', { class: 'navsec' }, 'Section ' + x.sec.split(' · ')[0])) : null, nav.append(el('button', { type: 'button', class: (UI.flags[x.id] ? 'flag' : answered(x) ? 'ans' : '') + (k === i ? ' on' : ''), 'aria-label': `Question ${k + 1}${answered(x) ? ', answered' : ''}${UI.flags[x.id] ? ', flagged' : ''}`, onclick: () => { UI.testIdx = k; render(); } }, String(k + 1))))); };
     drawNav();
     async function send(reason) {
       if (UI.submitting) return true; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
@@ -2217,28 +2217,35 @@
       const blank = qs.filter(x => !answered(x)).length;
       modal('Submit your paper?', blank ? `You have ${blank} unanswered question(s) and ${mmss(X.deadline - Date.now())} left. Submit now?` : 'After you submit you will see your score and the solutions.', [{ t: 'Go back', cls: 'ghost' }, { t: 'Submit', cls: 'primary', on: send }]);
     }
-    m.append(el('div', { style: 'display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start' }, card,
-      el('aside', { class: 'card', style: 'flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:14px' }, el('b', { class: 'lex' }, 'Questions'), nav,
-        el('div', { class: 'legend' }, el('span', {}, el('i', { style: 'background:#0149AF' }), 'Answered'), el('span', {}, el('i', { style: 'background:#F3BF69' }), 'Flagged'), el('span', {}, el('i', { style: 'border:2px solid #D3E0F4' }), 'Not answered')),
+    const prog = el('div', { class: 'exprog', role: 'progressbar', 'aria-label': 'Questions answered', 'aria-valuemin': '0', 'aria-valuemax': String(qs.length) }, el('i'), el('span'));
+    const drawProg = () => { const n = qs.filter(answered).length; prog.firstChild.style.width = (n / qs.length * 100) + '%'; prog.lastChild.textContent = `${n} of ${qs.length} answered`; prog.setAttribute('aria-valuenow', String(n)); };
+    const drawNav0 = drawNav; drawNav = () => { drawNav0(); drawProg(); }; drawProg();
+    m.append(prog, el('div', { class: 'exroom', style: 'display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start' }, card,
+      el('aside', { class: 'card exnav', style: 'flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:14px' }, el('b', { class: 'lex' }, 'Your paper'), nav,
+        el('div', { class: 'legend' }, el('span', {}, el('i', { class: 'lg-ans' }), 'Answered'), el('span', {}, el('i', { class: 'lg-flag' }), 'Flagged'), el('span', {}, el('i', { class: 'lg-no' }), 'Not answered')),
         el('p', { class: 'muted', style: 'margin:0;font-size:13px' }, `When the clock reaches 0:00 your paper is submitted automatically. ${X.max} marks in total.`),
-        el('button', { class: 'btn navy small', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and submit'))));
+        el('button', { class: 'btn primary exsubmit', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and hand in'))));
   }
   function paperSecs(qs) {   // sections of a paper: [{name, from, to, marks}] (question numbers are 1-based)
     const out = []; (qs || []).forEach((q, k) => { if (!q.sec) return; const l = out[out.length - 1];
       if (l && l.name === 'Section ' + q.sec) { l.to = k + 1; l.marks += q.pts || 0; } else out.push({ name: 'Section ' + q.sec, from: k + 1, to: k + 1, marks: q.pts || 0 }); });
     return out;
   }
-  function examIntro(t) {   // the "before you start" card
-    return el('section', { class: 'card', style: 'max-width:760px;margin:0 auto;padding:40px;border-radius:28px;display:flex;flex-direction:column;gap:16px' },
-      el('span', { class: 'eyebrow' }, 'EXAM ROOM · BEFORE YOU START'), el('h1', { style: 'margin:0;font-size:34px' }, t.title),
-      el('div', { class: 'stats3' }, el('div', {}, el('b', {}, String(t.n)), el('br'), el('small', { class: 'muted' }, 'questions')), el('div', {}, el('b', {}, String(t.max)), el('br'), el('small', { class: 'muted' }, 'marks')),
-        el('div', {}, el('b', {}, t.minutes + ' min'), el('br'), el('small', { class: 'muted' }, 'time allowed')), el('div', {}, el('b', {}, t.passTxt), el('br'), el('small', { class: 'muted' }, 'to pass'))),
-      el('ul', { style: 'margin:0;padding-left:20px;color:#3A4B63' }, el('li', {}, `The clock starts when you press Start and keeps running if you leave the page or close the browser. At 0:00 your answers are submitted automatically.`),
-        el('li', {}, 'No hints or videos during the paper. You can flag a question and come back to it; answers are saved as you go.'),
-        el('li', {}, el('b', {}, 'Exam conditions: '), `the paper opens full screen and the rest of the site is closed. Leaving the exam room (another tab or app, leaving full screen, Back or reload) is recorded. After ${EXAM_MAX_LEAVES - 1} warnings, the ${EXAM_MAX_LEAVES === 3 ? 'third' : EXAM_MAX_LEAVES + 'th'} time you leave hands your paper in automatically.`), ...(t.extra || []).map(x => el('li', {}, x))),
-      t.secs && t.secs.length ? el('table', { class: 'examsecs', id: 'examSecs' }, el('tr', {}, el('th', {}, 'Section'), el('th', {}, 'Questions'), el('th', {}, 'Marks')), ...t.secs.map(x => el('tr', {}, el('td', {}, x.name), el('td', {}, x.from === x.to ? String(x.from) : `${x.from}–${x.to}`), el('td', {}, String(x.marks))))) : null,
+  function examIntro(t) {   // the "before you start" card (every stage): what the paper is, the rules, one big Start
+    const ic = (n, c) => el('span', { class: 'exi', html: AtomicIcons.html(n, { size: 26, color: c }) });
+    const stat = (icon, c, v, l) => el('div', { class: 'exstat' }, ic(icon, c), el('b', {}, v), el('small', {}, l));
+    const rule = (icon, c, h, d) => el('li', { class: 'exrule' }, ic(icon, c), el('span', {}, el('b', {}, h), el('br'), d));
+    return el('section', { class: 'card exintro' },
+      el('div', { class: 'exhero' }, el('div', {}, el('span', { class: 'eyebrow' }, 'EXAM ROOM · BEFORE YOU START'), el('h1', {}, t.title),
+        el('p', {}, 'Read the rules, take a breath, then start when you are ready.')), el('span', { class: 'exhero-art', html: window.Art && Art.has('clock') ? Art.svg('clock', 84) : AtomicIcons.html('clock', { size: 56, color: '#222' }) })),
+      el('div', { class: 'exstats' }, stat('list-numbers', '#3E7BD6', String(t.n), 'questions'), stat('star', '#E0A800', String(t.max), 'marks'), stat('clock', '#2EAD6B', t.minutes + ' min', 'time allowed'), stat('target-arrow', '#E5484D', t.passTxt, 'to pass')),
+      t.secs && t.secs.length ? el('div', { class: 'exsecs', id: 'examSecs' }, ...t.secs.map(x => el('span', { class: 'exsec' }, el('b', {}, x.name), ` · Q${x.from === x.to ? x.from : `${x.from}–${x.to}`} · ${x.marks} marks`))) : null,
+      el('ul', { class: 'exrules' }, rule('clock', '#2EAD6B', 'The clock keeps running', 'It starts when you press Start, even if you leave the page. At 0:00 your answers are handed in.'),
+        rule('flag', '#E0A800', 'Flag and come back', 'No hints or videos during the paper. Answers are saved as you go.'),
+        rule('help-circle', '#E5484D', 'Exam conditions', `The paper opens full screen and the rest of the site is closed. After ${EXAM_MAX_LEAVES - 1} warnings for leaving, the ${EXAM_MAX_LEAVES === 3 ? 'third' : EXAM_MAX_LEAVES + 'th'} time hands your paper in.`),
+        ...(t.extra || []).map(x => rule('trophy', '#9B5DE5', 'Marking', x))),
       t.resume ? el('div', { class: 'banner info', id: 'draftNote' }, 'This paper is already running – carry on where you stopped. The clock has not stopped.') : null,
-      el('button', { class: 'btn primary big shine', type: 'button', id: 'startTest', style: 'align-self:flex-start', onclick: ev => { fsOn(); t.start(ev); } }, t.resume ? 'Back to the exam room' : 'Start – the clock begins', el('span', { class: 'arr' }, '→')));
+      el('button', { class: 'btn primary big shine exstart', type: 'button', id: 'startTest', onclick: ev => { fsOn(); t.start(ev); } }, t.resume ? 'Back to the exam room' : 'Start – the clock begins', el('span', { class: 'arr' }, '→')));
   }
 
   /* ---------- Unit Test ---------- */
