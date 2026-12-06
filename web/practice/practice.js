@@ -68,7 +68,7 @@
   }
   function video(id) {
     const v = id.replace('.', '-');
-    h(`<div class="pp-video"><video controls playsinline autoplay preload="auto" poster="../media/mv/e1/${v}_poster.jpg" src="${VIDEO}${v}.mp4"></video>
+    h(`<div class="pp-video"><video controls playsinline autoplay preload="auto" poster="../media/mv/e1/${v}_poster.jpg" src="${VIDEO}${v}.mp4?v=${(window.ATOMIC_CONFIG || {}).release || 1}"></video>
       <div class="pp-endbtns"><a class="pp-home-btn" href="#${id}" aria-label="Back">←</a><a class="pp-next" href="#${id}/practice" aria-label="Practice">${pic('pointhand', 60)}</a></div></div>`);
     main.querySelector('video').onended = () => { location.hash = id + '/practice'; };
   }

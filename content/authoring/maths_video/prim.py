@@ -7,6 +7,7 @@ MATH = lambda html, **k: dict(a="math", html=html, **k)
 F = lambda a, b: f"<span class='fr'>$$\\tfrac{{{a}}}{{{b}}}$$</span>"   # an inline fraction, a little larger than KaTeX's text size
 BAR = lambda n, k, y, **o: dict(a="bar", n=n, k=k, x=o.pop("x", 300), y=y, w=o.pop("w", 600), h=o.pop("h", 66), **o)
 EMO = lambda e, x, y, size=90, **k: dict(a="emoji", html=e, x=x, y=y, size=size, **k)
+PICT = lambda name, x, y, size=160, **k: dict(a="pict", name=name, x=x, y=y, size=size, **k)   # a Camday drawing that moves (web/art1.js)
 PAUSE = lambda html: dict(a="pausecard", html=html, at=0.2)
 TICK = lambda i, **k: dict(a="tick", id=i, **k)
 CROSS = lambda i, **k: dict(a="cross", id=i, **k)

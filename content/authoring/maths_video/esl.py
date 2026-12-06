@@ -167,7 +167,7 @@ def young_video(stage, unit, L):
                     S(f"Great! {mean[0].upper() + mean[1:]}. {w.capitalize()}!", T(mean, x=560, y=400, w=480, color=GREY), wait=0.6)))
     V.append(SC("pause", "Quick check",
                 S("Quick check. Pause the video and choose.", pause=f"{sec}-k1", do=[PAUSE(p1)]),
-                S(f"{a1.capitalize()}! Well done.", *([PICT(next(x[2] for x in words if x[0] == a1), 80, 160, 360)] if any(x[0] == a1 for x in words) else []), B(f"✔ {a1}", x=560, y=300, color=GREEN))))
+                S(f"{a1.capitalize()}! Well done.", *([PICT(next(x[2] for x in words if x[0] == a1), 80, 160, 360)] if any(x[0] == a1 for x in words) else []), PICT("greentick", 560, 250, 110, nopoint=True), B(a1, x=690, y=300, color=GREEN))))
     # the lesson pattern with three pictures (stage1.PATTERN): model, learner says it, model again
     ex = G["ex"][0]; patt = importlib.import_module(f"stage{stage}").PATTERN[sec]
     V.append(SC("idea", G["name"], S(f"Now let's make a sentence. {ex}", T(f"<b style='font-size:54px'>{ex}</b>", x=80, y=200, w=900), wait=0.8), S(ex, wait=2.2)))
@@ -191,7 +191,7 @@ def young_video(stage, unit, L):
                     S(f"Say it with me. {said}", wait=2.4)))
     V.append(SC("youtry", "Your turn",
                 S("One more question. Pause the video and choose.", pause=f"{sec}-k2", do=[PAUSE(p2)]),
-                S(f"{a2[0].upper() + a2[1:].rstrip('.!')}! Well done.", B(f"✔ {a2}", x=80, y=260, color=GREEN, w=900))))
+                S(f"{a2[0].upper() + a2[1:].rstrip('.!')}! Well done.", PICT("greentick", 80, 220, 110, nopoint=True), B(a2, x=210, y=260, color=GREEN, w=800))))
     six = [PICT(a, 70 + 310 * (i % 3), 130 + 230 * (i // 3), 210, nopoint=True) for i, (_, _, a) in enumerate(words[:6])]
     V.append(SC("summary", "All our words",
                 S("Let's say all our words again.", *six),
@@ -199,9 +199,9 @@ def young_video(stage, unit, L):
     # what we learned today, then goodbye
     V.append(SC("summary", "Today we learned",
                 S("What did we learn today?", T("<b style='font-size:46px'>Today we learned</b>", x=80, y=150, w=900)),
-                S("New words: " + ", ".join(w for w, _, _ in words[:6]) + ".", T("🔤 " + ", ".join(w for w, _, _ in words[:6]), x=80, y=240, w=900)),
-                S(f"We said: {ex}", T(f"💬 {ex}", x=80, y=330, w=900, color=BLUE)),
-                S(f"And we read: {L['T']['title'].rstrip('!?.')}.", T(f"📖 {L['T']['title']}", x=80, y=420, w=900)),
+                S("New words: " + ", ".join(w for w, _, _ in words[:6]) + ".", PICT("abcblocks", 80, 222, 80, nopoint=True), T(", ".join(w for w, _, _ in words[:6]), x=180, y=240, w=820)),
+                S(f"We said: {ex}", PICT("talkbubble", 80, 312, 80, nopoint=True), T(ex, x=180, y=330, w=820, color=BLUE)),
+                S(f"And we read: {L['T']['title'].rstrip('!?.')}.", PICT("book", 80, 402, 80, nopoint=True), T(L['T']['title'], x=180, y=420, w=820)),
                 S("You did a great job! Goodbye! See you next time!", PICT(words[0][2], 760, 360, 200, nopoint=True), wait=0.6)))
     return V
 

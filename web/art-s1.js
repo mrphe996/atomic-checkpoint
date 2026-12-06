@@ -25,3 +25,17 @@
     + `<rect ${O} fill="${C.brown}" x="18" y="60" width="84" height="44" rx="4"/><path ${K('#FFC83D', 5)} d="M18 74h84"/><rect ${o} fill="#FFC83D" x="54" y="68" width="12" height="14" rx="2"/>`
     + `<path ${o} fill="#fff" d="M30 22l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></path><path ${o} fill="#fff" d="M92 18l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>`);
 })();
+/* letter blocks for "new words" in the Stage 1 video summary */
+(function () {
+  if (typeof window === 'undefined' || !window.Art || !window.CamTermKit) return;
+  const { O, C, T } = window.CamTermKit;
+  const blk = (x, y, c, l, r = 0) => `<g transform="rotate(${r} ${x + 17} ${y + 17})"><rect ${O} fill="${c}" x="${x}" y="${y}" width="34" height="34" rx="5"/>${T(x + 17, y + 26, l, 24, '#fff')}</g>`;
+  if (!Art.has('abcblocks')) Art.add('abcblocks', () => `<g class="tk">${blk(12, 70, C.red, 'A', -6)}${blk(43, 70, C.blue, 'B')}${blk(74, 70, C.green, 'C', 6)}${blk(28, 37, C.orange, 'D', 4)}${blk(59, 37, C.purple, 'E', -4)}</g>`);
+})();
+/* a speech bubble and a green tick for the Stage 1 videos (no emoji or text symbols) */
+(function () {
+  if (typeof window === 'undefined' || !window.Art || !window.CamTermKit) return;
+  const { O, K, C, bubble, tick } = window.CamTermKit;
+  if (!Art.has('talkbubble')) Art.add('talkbubble', () => `<g class="tk">${bubble(14, 22, 92, 62, `<circle cx="40" cy="53" r="6" fill="${C.blue}"/><circle cx="60" cy="53" r="6" fill="${C.blue}"/><circle cx="80" cy="53" r="6" fill="${C.blue}"/>`)}</g>`);
+  if (!Art.has('greentick')) Art.add('greentick', () => `<g class="tk"><circle ${O} fill="#DDF5E8" cx="60" cy="60" r="44"/>${tick(56, 62, 22, C.green)}</g>`);
+})();

@@ -377,7 +377,7 @@
     const pts = S.pts.filter(p => p[0] < sc.end - 0.6).sort((a, b) => a[0] - b[0]).filter((p, i, A) => !i || p[0] - A[i - 1][0] > 0.25 || p[2]);
     if (!pts.length) return;
     const at = (el, t) => { let [x, y, w, h] = el._hand ? handBox(S, el, t) : pos(el); for (let e = el; e && e !== S.box; e = e.parentNode) { const m = (e._mv || []).filter(v => v[0] <= t + 0.2).pop(); if (m) { x += m[1][0]; y += m[1][1]; } } const cx = x + Math.min(w, 600) / 2; const dy = el.classList.contains('one') ? 34 : 0; return y + h + dy + 60 < 610 ? [cx - 22, y + h - 4 + dy] : [x - 66, y + h / 2 - 30, 1]; };
-    const p = div('ptr', '👆'); S.box.append(p); let [x0, y0] = at(pts[0][1], pts[0][0]); Object.assign(p.style, { left: x0 + 'px', top: y0 + 'px' });
+    const p = div('ptr', window.Art && Art.has('pointhand') ? Art.svg('pointhand', 64) : '👆'); S.box.append(p); let [x0, y0] = at(pts[0][1], pts[0][0]); Object.assign(p.style, { left: x0 + 'px', top: y0 + 'px' });
     anim(p, [{ opacity: 0 }, { opacity: 1 }], pts[0][0], 0.3);
     pts.forEach(([t, el], i) => {
       const [x, y, side] = at(el, t);

@@ -22479,6 +22479,42 @@
    ],
    "animated": true,
    "use": "Art.svg('chestopen', size)"
+  },
+  {
+   "id": "art/abcblocks",
+   "kind": "asset",
+   "set": "art",
+   "name": "abcblocks",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('abcblocks', size)"
+  },
+  {
+   "id": "art/talkbubble",
+   "kind": "asset",
+   "set": "art",
+   "name": "talkbubble",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('talkbubble', size)"
+  },
+  {
+   "id": "art/greentick",
+   "kind": "asset",
+   "set": "art",
+   "name": "greentick",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('greentick', size)"
   }
  ]
 }
