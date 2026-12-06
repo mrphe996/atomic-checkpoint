@@ -22407,6 +22407,78 @@
    ],
    "animated": true,
    "use": "Art.svg('secretly', size)"
+  },
+  {
+   "id": "art/benwave",
+   "kind": "asset",
+   "set": "art",
+   "name": "benwave",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('benwave', size)"
+  },
+  {
+   "id": "art/benjump",
+   "kind": "asset",
+   "set": "art",
+   "name": "benjump",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('benjump', size)"
+  },
+  {
+   "id": "art/bendraw",
+   "kind": "asset",
+   "set": "art",
+   "name": "bendraw",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bendraw', size)"
+  },
+  {
+   "id": "art/benread",
+   "kind": "asset",
+   "set": "art",
+   "name": "benread",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('benread', size)"
+  },
+  {
+   "id": "art/pointhand",
+   "kind": "asset",
+   "set": "art",
+   "name": "pointhand",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pointhand', size)"
+  },
+  {
+   "id": "art/chestopen",
+   "kind": "asset",
+   "set": "art",
+   "name": "chestopen",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('chestopen', size)"
   }
  ]
 }
