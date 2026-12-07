@@ -78,6 +78,11 @@ def parse(src):
 BARE_S1 = {"hello", "goodbye", "red", "blue", "yellow", "green", "black", "white", "pink", "orange", "head", "shoulders", "knees", "toes", "read", "write",
            "sing", "happy", "surprised", "curious", "grass", "eyes", "ears", "hands", "feet", "big", "small", "hot", "cold", "loud", "quiet", "bread", "milk", "rice", "in", "on", "under", "run", "jump", "swim", "fly", "eat", "sleep", "blocks", "shoes", "socks", "eat", "dance", "games", "tv", "TV", "noodles", "soup", "chicken", "music", "milk", "throw", "catch", "roll", "hit", "kick", "bounce", "jump", "run", "swim", "fly", "water", "win", "next to", "paper", "scissors", "feed", "pick", "big", "see", "hear", "smell", "taste", "touch", "soft", "hard", "round", "long", "climb", "slide", "float", "drive", "fold", "stop", "go", "cry", "carry", "happy", "sunny", "rainy", "cloudy", "windy", "wake up", "people", "drink", "play", "paint", "rain", "water", "bees", "stay", "day", "morning", "night"}
 
+# Stage 2 words said with no 'the' in the Unit Test (actions, places-words, numbers, describing words)
+BARE_S1 |= {"next to", "between", "opposite", "behind", "in front of", "wave", "hop", "nod", "clap", "ride a bike", "balance", "cheer", "sad", "race", "clever",
+            "fast", "dark", "bright", "travel", "walk", "one", "two", "three", "four", "five", "six", "eight", "ten", "count", "tall", "short", "won", "ate",
+            "brave", "strong", "recycle", "today", "tomorrow", "cook", "Earth", "wings", "nuts", "roots", "women"}
+
 
 def ctx_of(L):
     return f"{L['T']['title']}\n" + "\n".join(L["paras"])
