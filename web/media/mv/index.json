@@ -423649,6 +423649,866 @@
    },
    "up": true,
    "burned": true
+  },
+  "6.4": {
+   "src": "media/mv/e2/6-4.mp4?v=19832286",
+   "poster": "media/mv/e2/6-4_poster.jpg",
+   "srt": "media/mv/e2/6-4.srt",
+   "dur": 365.4,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.52,
+     "I'm Wally."
+    ],
+    [
+     3.36,
+     "Stage 2 English."
+    ],
+    [
+     4.7,
+     "Lesson 6.4: Questions about insects."
+    ],
+    [
+     9.01,
+     "Hello!"
+    ],
+    [
+     9.47,
+     "Today we learn: Questions about insects."
+    ],
+    [
+     13.12,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     16.55,
+     "Look!"
+    ],
+    [
+     17.27,
+     "Honey."
+    ],
+    [
+     18.69,
+     "Honey."
+    ],
+    [
+     19.3,
+     "Honey."
+    ],
+    [
+     19.91,
+     "Honey."
+    ],
+    [
+     21.68,
+     "Say it with me."
+    ],
+    [
+     22.95,
+     "Honey!"
+    ],
+    [
+     26.21,
+     "Again!"
+    ],
+    [
+     27.07,
+     "Honey!"
+    ],
+    [
+     30.67,
+     "Great!"
+    ],
+    [
+     31.13,
+     "A sweet food that bees make."
+    ],
+    [
+     33.28,
+     "Honey!"
+    ],
+    [
+     34.89,
+     "Look!"
+    ],
+    [
+     35.59,
+     "A hive."
+    ],
+    [
+     37.13,
+     "Hive."
+    ],
+    [
+     37.76,
+     "Hive."
+    ],
+    [
+     38.39,
+     "Hive."
+    ],
+    [
+     40.17,
+     "Say it with me."
+    ],
+    [
+     41.67,
+     "Hive!"
+    ],
+    [
+     44.93,
+     "Again!"
+    ],
+    [
+     45.85,
+     "Hive!"
+    ],
+    [
+     49.37,
+     "Great!"
+    ],
+    [
+     49.85,
+     "A home for bees."
+    ],
+    [
+     51.14,
+     "Hive!"
+    ],
+    [
+     52.69,
+     "Look!"
+    ],
+    [
+     53.33,
+     "A flower."
+    ],
+    [
+     55.02,
+     "Flower."
+    ],
+    [
+     55.74,
+     "Flower."
+    ],
+    [
+     56.45,
+     "Flower."
+    ],
+    [
+     58.32,
+     "Say it with me."
+    ],
+    [
+     59.72,
+     "Flower!"
+    ],
+    [
+     63.12,
+     "Again!"
+    ],
+    [
+     63.93,
+     "Flower!"
+    ],
+    [
+     67.62,
+     "Great!"
+    ],
+    [
+     68.08,
+     "The pretty part of a plant."
+    ],
+    [
+     70.15,
+     "Flower!"
+    ],
+    [
+     71.84,
+     "Let's say them again."
+    ],
+    [
+     74.08,
+     "Honey!"
+    ],
+    [
+     76.96,
+     "Hive!"
+    ],
+    [
+     79.96,
+     "Flower!"
+    ],
+    [
+     82.86,
+     "Look!"
+    ],
+    [
+     83.69,
+     "Feet."
+    ],
+    [
+     85.06,
+     "Feet."
+    ],
+    [
+     85.65,
+     "Feet."
+    ],
+    [
+     86.24,
+     "Feet."
+    ],
+    [
+     87.98,
+     "Say it with me."
+    ],
+    [
+     89.46,
+     "Feet!"
+    ],
+    [
+     92.71,
+     "Again!"
+    ],
+    [
+     93.64,
+     "Feet!"
+    ],
+    [
+     97.16,
+     "Great!"
+    ],
+    [
+     97.62,
+     "The parts at the end of your legs."
+    ],
+    [
+     100.19,
+     "Feet!"
+    ],
+    [
+     101.71,
+     "Look!"
+    ],
+    [
+     102.53,
+     "Ears."
+    ],
+    [
+     103.89,
+     "Ears."
+    ],
+    [
+     104.53,
+     "Ears."
+    ],
+    [
+     105.17,
+     "Ears."
+    ],
+    [
+     106.95,
+     "Say it with me."
+    ],
+    [
+     108.49,
+     "Ears!"
+    ],
+    [
+     111.75,
+     "Again!"
+    ],
+    [
+     112.69,
+     "Ears!"
+    ],
+    [
+     116.22,
+     "Great!"
+    ],
+    [
+     116.68,
+     "You hear with them."
+    ],
+    [
+     118.13,
+     "Ears!"
+    ],
+    [
+     119.66,
+     "Look!"
+    ],
+    [
+     120.38,
+     "Taste."
+    ],
+    [
+     121.8,
+     "Taste."
+    ],
+    [
+     122.45,
+     "Taste."
+    ],
+    [
+     123.11,
+     "Taste."
+    ],
+    [
+     124.92,
+     "Say it with me."
+    ],
+    [
+     126.38,
+     "Taste!"
+    ],
+    [
+     129.72,
+     "Again!"
+    ],
+    [
+     130.61,
+     "Taste!"
+    ],
+    [
+     134.25,
+     "Great!"
+    ],
+    [
+     134.71,
+     "Find out how food is."
+    ],
+    [
+     136.33,
+     "Taste!"
+    ],
+    [
+     137.94,
+     "Let's say them again."
+    ],
+    [
+     140.04,
+     "Feet!"
+    ],
+    [
+     142.76,
+     "Ears!"
+    ],
+    [
+     145.57,
+     "Taste!"
+    ],
+    [
+     148.56,
+     "Quick check."
+    ],
+    [
+     149.48,
+     "Pause the video and choose."
+    ],
+    [
+     152.96,
+     "Honey!"
+    ],
+    [
+     153.65,
+     "Well done."
+    ],
+    [
+     155.36,
+     "Now let's make a sentence."
+    ],
+    [
+     157.32,
+     "Bees make honey."
+    ],
+    [
+     159.88,
+     "Bees make honey."
+    ],
+    [
+     164.17,
+     "What do bees make?"
+    ],
+    [
+     166.23,
+     "Your turn."
+    ],
+    [
+     167.04,
+     "What do bees make?"
+    ],
+    [
+     171.83,
+     "Yes!"
+    ],
+    [
+     172.2,
+     "What do bees make?"
+    ],
+    [
+     174.82,
+     "Where do bees live?"
+    ],
+    [
+     176.83,
+     "Your turn."
+    ],
+    [
+     177.6,
+     "Where do bees live?"
+    ],
+    [
+     182.42,
+     "Yes!"
+    ],
+    [
+     182.79,
+     "Where do bees live?"
+    ],
+    [
+     185.49,
+     "Yes, they do."
+    ],
+    [
+     187.68,
+     "Your turn."
+    ],
+    [
+     188.55,
+     "Yes, they do."
+    ],
+    [
+     193.04,
+     "Yes!"
+    ],
+    [
+     193.49,
+     "Yes, they do."
+    ],
+    [
+     195.89,
+     "Listen and point."
+    ],
+    [
+     197.2,
+     "Where is the picture?"
+    ],
+    [
+     199.37,
+     "Point to honey."
+    ],
+    [
+     200.89,
+     "Honey."
+    ],
+    [
+     203.45,
+     "Here it is!"
+    ],
+    [
+     204.52,
+     "Honey."
+    ],
+    [
+     205.66,
+     "Point to the hive."
+    ],
+    [
+     207.13,
+     "The hive."
+    ],
+    [
+     209.81,
+     "Here it is!"
+    ],
+    [
+     210.89,
+     "The hive."
+    ],
+    [
+     212.32,
+     "Point to the flower."
+    ],
+    [
+     213.84,
+     "The flower."
+    ],
+    [
+     216.63,
+     "Here it is!"
+    ],
+    [
+     217.56,
+     "The flower."
+    ],
+    [
+     219.05,
+     "Point to feet."
+    ],
+    [
+     220.49,
+     "Feet."
+    ],
+    [
+     222.95,
+     "Here it is!"
+    ],
+    [
+     224.15,
+     "Feet."
+    ],
+    [
+     225.25,
+     "Point to ears."
+    ],
+    [
+     226.73,
+     "Ears."
+    ],
+    [
+     229.21,
+     "Here it is!"
+    ],
+    [
+     230.5,
+     "Ears."
+    ],
+    [
+     231.63,
+     "Point to taste."
+    ],
+    [
+     233.14,
+     "Taste."
+    ],
+    [
+     235.69,
+     "Here it is!"
+    ],
+    [
+     236.85,
+     "Taste."
+    ],
+    [
+     238.04,
+     "Now listen to a little story."
+    ],
+    [
+     240.21,
+     "What do bees make?"
+    ],
+    [
+     241.55,
+     "Bees make honey from flowers."
+    ],
+    [
+     244.27,
+     "Say it with me."
+    ],
+    [
+     245.4,
+     "What do bees make?"
+    ],
+    [
+     246.74,
+     "Bees make honey from flowers."
+    ],
+    [
+     251.86,
+     "Where do bees live?"
+    ],
+    [
+     253.27,
+     "They live in a hive."
+    ],
+    [
+     255.31,
+     "Say it with me."
+    ],
+    [
+     256.41,
+     "Where do bees live?"
+    ],
+    [
+     257.81,
+     "They live in a hive."
+    ],
+    [
+     262.23,
+     "Do butterflies taste with their feet?"
+    ],
+    [
+     265.07,
+     "Yes, they do!"
+    ],
+    [
+     266.62,
+     "Say it with me."
+    ],
+    [
+     267.74,
+     "Do butterflies taste with their feet?"
+    ],
+    [
+     270.51,
+     "Yes, they do!"
+    ],
+    [
+     274.43,
+     "Where are a cricket's ears?"
+    ],
+    [
+     276.43,
+     "They are on its legs!"
+    ],
+    [
+     278.54,
+     "Say it with me."
+    ],
+    [
+     279.64,
+     "Where are a cricket's ears?"
+    ],
+    [
+     281.63,
+     "They are on its legs!"
+    ],
+    [
+     286.13,
+     "Insects are amazing."
+    ],
+    [
+     287.67,
+     "What other questions can you ask?"
+    ],
+    [
+     290.76,
+     "Say it with me."
+    ],
+    [
+     291.91,
+     "Insects are amazing."
+    ],
+    [
+     293.43,
+     "What other questions can you ask?"
+    ],
+    [
+     298.9,
+     "One more question."
+    ],
+    [
+     300.3,
+     "Pause the video and choose."
+    ],
+    [
+     303.79,
+     "Honey!"
+    ],
+    [
+     304.5,
+     "Well done."
+    ],
+    [
+     306.24,
+     "Let's say all our words again."
+    ],
+    [
+     309.06,
+     "Honey!"
+    ],
+    [
+     311.61,
+     "Hive!"
+    ],
+    [
+     314.31,
+     "Flower!"
+    ],
+    [
+     317.11,
+     "Feet!"
+    ],
+    [
+     319.79,
+     "Ears!"
+    ],
+    [
+     322.52,
+     "Taste!"
+    ],
+    [
+     325.31,
+     "One more time!"
+    ],
+    [
+     327.21,
+     "Honey!"
+    ],
+    [
+     329.54,
+     "Hive!"
+    ],
+    [
+     332.05,
+     "Flower!"
+    ],
+    [
+     334.53,
+     "Feet!"
+    ],
+    [
+     336.95,
+     "Ears!"
+    ],
+    [
+     339.58,
+     "Taste!"
+    ],
+    [
+     342.18,
+     "What did we learn today?"
+    ],
+    [
+     344.41,
+     "New words: honey, hive, flower, feet, ears, taste."
+    ],
+    [
+     348.53,
+     "We said: Bees make honey."
+    ],
+    [
+     351.22,
+     "And we read: Amazing insect facts."
+    ],
+    [
+     354.3,
+     "You did a great job!"
+    ],
+    [
+     355.8,
+     "Goodbye!"
+    ],
+    [
+     356.41,
+     "See you next time!"
+    ],
+    [
+     358.91,
+     "Well done, shining star! Now practise lesson 6.4 on Camday."
+    ]
+   ],
+   "times": {
+    "6.4-k1": 151.91,
+    "6.4-k2": 302.74
+   },
+   "chapters": [
+    [
+     8.76,
+     "Questions about insects"
+    ],
+    [
+     16.3,
+     "Honey"
+    ],
+    [
+     34.64,
+     "Hive"
+    ],
+    [
+     52.44,
+     "Flower"
+    ],
+    [
+     71.59,
+     "Say them again"
+    ],
+    [
+     82.61,
+     "Feet"
+    ],
+    [
+     101.47,
+     "Ears"
+    ],
+    [
+     119.41,
+     "Taste"
+    ],
+    [
+     137.69,
+     "Say them again"
+    ],
+    [
+     148.31,
+     "Quick check"
+    ],
+    [
+     155.11,
+     "What? Where? How? Do…?"
+    ],
+    [
+     163.92,
+     "Say it with me"
+    ],
+    [
+     174.57,
+     "Say it with me"
+    ],
+    [
+     185.24,
+     "Say it with me"
+    ],
+    [
+     195.64,
+     "Listen and point"
+    ],
+    [
+     237.79,
+     "Amazing insect facts"
+    ],
+    [
+     251.61,
+     "Amazing insect facts"
+    ],
+    [
+     261.98,
+     "Amazing insect facts"
+    ],
+    [
+     274.18,
+     "Amazing insect facts"
+    ],
+    [
+     285.88,
+     "Amazing insect facts"
+    ],
+    [
+     298.65,
+     "Your turn"
+    ],
+    [
+     305.99,
+     "All our words"
+    ],
+    [
+     341.93,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "6.4-k1": 137.69,
+    "6.4-k2": 285.88
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
