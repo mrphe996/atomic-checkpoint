@@ -31,6 +31,11 @@ with sync_playwright() as p:
     has = pg.evaluate("(async()=>{ const ids=[]; for (const n of [1,3,6,9]) { const d = await (await fetch('content/stage22-unit0'+n+'.json')).json(); ids.push(...d.sections.map(s => s.id)); } return ids; })()")
     ok(all(x in has for x in ('1.0', '3.7', '6.7', '9.7')), 'T5 Starter (1.0) and Check your progress 1-3 (3.7, 6.7, 9.7) are lessons')
     ok(pg.evaluate("Core.sec('3.5').req.concat(Core.sec('3.5').prac).some(q => q.tap && q.tap.scene && q.tap.scene.length)"), 'T6 Listening items carry a scene from the drawing library')
+    # the journey moment, as in Stage 1: a lesson with its video and practice done opens the map by itself; Wally hops there and pins the stars
+    pg.evaluate("(async()=>{ await Core.switchUnit(1); location.hash='v-1-1'; })()"); pg.wait_for_timeout(2500); pg.evaluate("location.hash='home'"); pg.wait_for_timeout(1200)
+    pg.evaluate("""(()=>{ const st=Core.cur(); localStorage.setItem('camday.isleStory.22.'+st.id,'1'); const hk='camday.isleHop.22.'+st.id, H=JSON.parse(localStorage.getItem(hk)); H.l['1.2']=0; localStorage.setItem(hk, JSON.stringify(H)); const s=Core.sec('1.2'); Core.vstate(st,'1.2').completed=true; s.stops=[]; s.req.forEach(q=>{ st.items[q.id]={done:true,ok:true,tries:1,score:1}; }); Core.persist(); location.hash='u-1'; })()""")
+    pg.wait_for_timeout(1500); h = pg.evaluate('location.hash'); pg.wait_for_timeout(3500)
+    ok(h == '#stage-22' and pg.query_selector('.hopper') is not None and pg.query_selector('#isle-1-2 .starpop') is not None, f'T7 A finished lesson opens the map by itself: Wally hops to it and pins its stars ({h})')
     ok(not errs, f'T4 No page errors {errs[:2]}')
     b.close()
 print(f"{sum(l.startswith('PASS') for l in LOG)}/{len(LOG)} passed")

@@ -43,7 +43,7 @@ def flow(kind, title, items):
 
 
 def stop(stage, unit, sec, k):
-    d = json.load(open(os.path.join(ROOT, "web", "content", f"stage{20 + stage}-unit{unit:02d}.json")))
+    d = json.load(open(os.path.join(ROOT, "content", "src", f"stage{20 + stage}-unit{unit:02d}.json")))   # the lesson's own questions (web/content may hold a reused video's)
     s = next(x for x in d["sections"] if x["id"] == sec)
     q = next(x for x in s["stops"] if x["id"] == f"{sec}-k{k}")["q"]
     return q["prompt"], next(o["t"] for o in q["options"] if o["ok"])
@@ -253,7 +253,7 @@ def timeline(marks):
 
 def stopq(stage, unit, sec, k):
     """pause question k of a lesson: prompt, right answer, reason (web/content)"""
-    d = json.load(open(os.path.join(ROOT, "web", "content", f"stage{20 + stage}-unit{unit:02d}.json")))
+    d = json.load(open(os.path.join(ROOT, "content", "src", f"stage{20 + stage}-unit{unit:02d}.json")))   # the lesson's own questions (web/content may hold a reused video's)
     q = next(x for x in next(x for x in d["sections"] if x["id"] == sec)["stops"] if x["id"] == f"{sec}-k{k}")["q"]
     return q["prompt"], next(o["t"] for o in q["options"] if o["ok"]), q.get("reason", "")
 
