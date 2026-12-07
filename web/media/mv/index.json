@@ -434617,6 +434617,842 @@
    },
    "up": true,
    "burned": true
+  },
+  "8.3": {
+   "src": "media/mv/e2/8-3.mp4?v=19590719",
+   "poster": "media/mv/e2/8-3_poster.jpg",
+   "srt": "media/mv/e2/8-3.srt",
+   "dur": 379.27,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.49,
+     "I'm Wally."
+    ],
+    [
+     3.32,
+     "Stage 2 English."
+    ],
+    [
+     4.64,
+     "Lesson 8.3: Homes around the world."
+    ],
+    [
+     8.82,
+     "Hello!"
+    ],
+    [
+     9.26,
+     "Today we learn: Homes around the world."
+    ],
+    [
+     12.7,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     16.14,
+     "Look!"
+    ],
+    [
+     16.85,
+     "A cave."
+    ],
+    [
+     18.41,
+     "Cave."
+    ],
+    [
+     19.03,
+     "Cave."
+    ],
+    [
+     19.65,
+     "Cave."
+    ],
+    [
+     21.43,
+     "Say it with me."
+    ],
+    [
+     22.94,
+     "Cave!"
+    ],
+    [
+     26.19,
+     "Again!"
+    ],
+    [
+     27.14,
+     "Cave!"
+    ],
+    [
+     30.67,
+     "Great!"
+    ],
+    [
+     31.12,
+     "A big hole in a rock or a hill."
+    ],
+    [
+     33.4,
+     "Cave!"
+    ],
+    [
+     34.92,
+     "Look!"
+    ],
+    [
+     35.49,
+     "A building."
+    ],
+    [
+     37.29,
+     "Building."
+    ],
+    [
+     38.02,
+     "Building."
+    ],
+    [
+     38.75,
+     "Building."
+    ],
+    [
+     40.64,
+     "Say it with me."
+    ],
+    [
+     42.02,
+     "Building!"
+    ],
+    [
+     45.61,
+     "Again!"
+    ],
+    [
+     46.34,
+     "Building!"
+    ],
+    [
+     50.19,
+     "Great!"
+    ],
+    [
+     50.66,
+     "A very tall house with many homes."
+    ],
+    [
+     53.31,
+     "Building!"
+    ],
+    [
+     55.17,
+     "Look!"
+    ],
+    [
+     55.98,
+     "Hot."
+    ],
+    [
+     57.18,
+     "Hot."
+    ],
+    [
+     57.71,
+     "Hot."
+    ],
+    [
+     58.24,
+     "Hot."
+    ],
+    [
+     59.91,
+     "Say it with me."
+    ],
+    [
+     61.47,
+     "Hot!"
+    ],
+    [
+     64.64,
+     "Again!"
+    ],
+    [
+     65.61,
+     "Hot!"
+    ],
+    [
+     69.01,
+     "Great!"
+    ],
+    [
+     69.61,
+     "Very warm."
+    ],
+    [
+     70.61,
+     "Hot!"
+    ],
+    [
+     72.16,
+     "Let's say them again."
+    ],
+    [
+     74.5,
+     "Cave!"
+    ],
+    [
+     77.46,
+     "Building!"
+    ],
+    [
+     80.42,
+     "Hot!"
+    ],
+    [
+     83.17,
+     "Look!"
+    ],
+    [
+     83.94,
+     "Cold."
+    ],
+    [
+     85.25,
+     "Cold."
+    ],
+    [
+     85.88,
+     "Cold."
+    ],
+    [
+     86.51,
+     "Cold."
+    ],
+    [
+     88.3,
+     "Say it with me."
+    ],
+    [
+     89.74,
+     "Cold!"
+    ],
+    [
+     92.97,
+     "Again!"
+    ],
+    [
+     93.85,
+     "Cold!"
+    ],
+    [
+     97.34,
+     "Great!"
+    ],
+    [
+     97.96,
+     "Not warm."
+    ],
+    [
+     98.88,
+     "Cold!"
+    ],
+    [
+     100.55,
+     "Look!"
+    ],
+    [
+     101.25,
+     "A boat."
+    ],
+    [
+     102.78,
+     "Boat."
+    ],
+    [
+     103.21,
+     "Boat."
+    ],
+    [
+     103.64,
+     "Boat."
+    ],
+    [
+     105.22,
+     "Say it with me."
+    ],
+    [
+     106.7,
+     "Boat!"
+    ],
+    [
+     109.95,
+     "Again!"
+    ],
+    [
+     110.75,
+     "Boat!"
+    ],
+    [
+     114.17,
+     "Great!"
+    ],
+    [
+     114.63,
+     "It floats on the water."
+    ],
+    [
+     116.39,
+     "Boat!"
+    ],
+    [
+     117.92,
+     "Look!"
+    ],
+    [
+     118.74,
+     "Snow."
+    ],
+    [
+     120.1,
+     "Snow."
+    ],
+    [
+     120.75,
+     "Snow."
+    ],
+    [
+     121.4,
+     "Snow."
+    ],
+    [
+     123.19,
+     "Say it with me."
+    ],
+    [
+     124.71,
+     "Snow!"
+    ],
+    [
+     127.97,
+     "Again!"
+    ],
+    [
+     128.89,
+     "Snow!"
+    ],
+    [
+     132.41,
+     "Great!"
+    ],
+    [
+     132.87,
+     "Soft white ice that falls in winter."
+    ],
+    [
+     135.65,
+     "Snow!"
+    ],
+    [
+     137.18,
+     "Let's say them again."
+    ],
+    [
+     139.23,
+     "Cold!"
+    ],
+    [
+     142.16,
+     "Boat!"
+    ],
+    [
+     145.11,
+     "Snow!"
+    ],
+    [
+     148.37,
+     "Quick check."
+    ],
+    [
+     149.31,
+     "Pause the video and choose."
+    ],
+    [
+     152.84,
+     "Cave!"
+    ],
+    [
+     153.45,
+     "Well done."
+    ],
+    [
+     155.22,
+     "Now let's make a sentence."
+    ],
+    [
+     157.16,
+     "Some people live in caves."
+    ],
+    [
+     160.44,
+     "Some people live in caves."
+    ],
+    [
+     165.37,
+     "Some people live in caves."
+    ],
+    [
+     168.13,
+     "Your turn."
+    ],
+    [
+     168.89,
+     "Some people live in caves."
+    ],
+    [
+     174.2,
+     "Yes!"
+    ],
+    [
+     174.51,
+     "Some people live in caves."
+    ],
+    [
+     177.54,
+     "Mud homes stay cool."
+    ],
+    [
+     180.14,
+     "Your turn."
+    ],
+    [
+     180.89,
+     "Mud homes stay cool."
+    ],
+    [
+     185.74,
+     "Yes!"
+    ],
+    [
+     186.11,
+     "Mud homes stay cool."
+    ],
+    [
+     188.89,
+     "A skyscraper is very tall."
+    ],
+    [
+     191.67,
+     "Your turn."
+    ],
+    [
+     192.42,
+     "A skyscraper is very tall."
+    ],
+    [
+     197.73,
+     "Yes!"
+    ],
+    [
+     198.03,
+     "A skyscraper is very tall."
+    ],
+    [
+     200.98,
+     "Listen and point."
+    ],
+    [
+     202.27,
+     "Where is the picture?"
+    ],
+    [
+     204.41,
+     "Point to the cave."
+    ],
+    [
+     205.92,
+     "The cave."
+    ],
+    [
+     208.62,
+     "Here it is!"
+    ],
+    [
+     209.63,
+     "The cave."
+    ],
+    [
+     211.0,
+     "Point to the building."
+    ],
+    [
+     212.73,
+     "The building."
+    ],
+    [
+     215.69,
+     "Here it is!"
+    ],
+    [
+     216.64,
+     "The building."
+    ],
+    [
+     218.3,
+     "Point to hot."
+    ],
+    [
+     219.75,
+     "Hot."
+    ],
+    [
+     222.14,
+     "Here it is!"
+    ],
+    [
+     223.43,
+     "Hot."
+    ],
+    [
+     224.44,
+     "Point to cold."
+    ],
+    [
+     225.89,
+     "Cold."
+    ],
+    [
+     228.36,
+     "Here it is!"
+    ],
+    [
+     229.59,
+     "Cold."
+    ],
+    [
+     230.69,
+     "Point to the boat."
+    ],
+    [
+     232.15,
+     "The boat."
+    ],
+    [
+     234.82,
+     "Here it is!"
+    ],
+    [
+     235.89,
+     "The boat."
+    ],
+    [
+     237.32,
+     "Point to snow."
+    ],
+    [
+     238.78,
+     "Snow."
+    ],
+    [
+     241.25,
+     "Here it is!"
+    ],
+    [
+     242.48,
+     "Snow."
+    ],
+    [
+     243.59,
+     "Now listen to a little story."
+    ],
+    [
+     245.75,
+     "People live in many kinds of homes."
+    ],
+    [
+     248.91,
+     "Say it with me."
+    ],
+    [
+     250.02,
+     "People live in many kinds of homes."
+    ],
+    [
+     255.57,
+     "In hot places, some homes are made of mud."
+    ],
+    [
+     258.69,
+     "Mud homes stay cool inside."
+    ],
+    [
+     261.24,
+     "Say it with me."
+    ],
+    [
+     262.36,
+     "In hot places, some homes are made of mud."
+    ],
+    [
+     265.48,
+     "Mud homes stay cool inside."
+    ],
+    [
+     270.44,
+     "Some homes are on stilts, above the water."
+    ],
+    [
+     274.14,
+     "Say it with me."
+    ],
+    [
+     275.22,
+     "Some homes are on stilts, above the water."
+    ],
+    [
+     281.19,
+     "Some people live in caves."
+    ],
+    [
+     283.16,
+     "Caves are cool in summer and warm in winter."
+    ],
+    [
+     287.04,
+     "Say it with me."
+    ],
+    [
+     288.17,
+     "Some people live in caves."
+    ],
+    [
+     290.13,
+     "Caves are cool in summer and warm in winter."
+    ],
+    [
+     296.39,
+     "In big cities, a lot of people live in tall buildings called skyscrapers."
+    ],
+    [
+     302.4,
+     "Say it with me."
+    ],
+    [
+     303.53,
+     "In big cities, a lot of people live in tall buildings called skyscrapers."
+    ],
+    [
+     311.94,
+     "One more question."
+    ],
+    [
+     313.34,
+     "Pause the video and choose."
+    ],
+    [
+     316.83,
+     "They stay cool!"
+    ],
+    [
+     318.16,
+     "Well done."
+    ],
+    [
+     319.6,
+     "Let's say all our words again."
+    ],
+    [
+     322.42,
+     "Cave!"
+    ],
+    [
+     325.15,
+     "Building!"
+    ],
+    [
+     327.86,
+     "Hot!"
+    ],
+    [
+     330.46,
+     "Cold!"
+    ],
+    [
+     333.23,
+     "Boat!"
+    ],
+    [
+     335.94,
+     "Snow!"
+    ],
+    [
+     338.72,
+     "One more time!"
+    ],
+    [
+     340.64,
+     "Cave!"
+    ],
+    [
+     343.23,
+     "Building!"
+    ],
+    [
+     345.76,
+     "Hot!"
+    ],
+    [
+     348.07,
+     "Cold!"
+    ],
+    [
+     350.62,
+     "Boat!"
+    ],
+    [
+     353.14,
+     "Snow!"
+    ],
+    [
+     355.8,
+     "What did we learn today?"
+    ],
+    [
+     357.97,
+     "New words: cave, building, hot, cold, boat, snow."
+    ],
+    [
+     362.1,
+     "We said: Some people live in caves."
+    ],
+    [
+     365.01,
+     "And we read: Homes around the world."
+    ],
+    [
+     368.23,
+     "You did a great job!"
+    ],
+    [
+     369.72,
+     "Goodbye!"
+    ],
+    [
+     370.32,
+     "See you next time!"
+    ],
+    [
+     372.82,
+     "Well done, shining star! Now practise lesson 8.3 on Camday."
+    ]
+   ],
+   "times": {
+    "8.3-k1": 151.79,
+    "8.3-k2": 315.78
+   },
+   "chapters": [
+    [
+     8.57,
+     "Homes around the world"
+    ],
+    [
+     15.89,
+     "Cave"
+    ],
+    [
+     34.67,
+     "Building"
+    ],
+    [
+     54.91,
+     "Hot"
+    ],
+    [
+     71.91,
+     "Say them again"
+    ],
+    [
+     82.92,
+     "Cold"
+    ],
+    [
+     100.3,
+     "Boat"
+    ],
+    [
+     117.67,
+     "Snow"
+    ],
+    [
+     136.93,
+     "Say them again"
+    ],
+    [
+     148.12,
+     "Quick check"
+    ],
+    [
+     154.97,
+     "hot, warm, cool, cold"
+    ],
+    [
+     165.12,
+     "Say it with me"
+    ],
+    [
+     177.29,
+     "Say it with me"
+    ],
+    [
+     188.64,
+     "Say it with me"
+    ],
+    [
+     200.73,
+     "Listen and point"
+    ],
+    [
+     243.34,
+     "Homes around the world"
+    ],
+    [
+     255.32,
+     "Homes around the world"
+    ],
+    [
+     270.19,
+     "Homes around the world"
+    ],
+    [
+     280.94,
+     "Homes around the world"
+    ],
+    [
+     296.14,
+     "Homes around the world"
+    ],
+    [
+     311.69,
+     "Your turn"
+    ],
+    [
+     319.35,
+     "All our words"
+    ],
+    [
+     355.55,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "8.3-k1": 136.93,
+    "8.3-k2": 296.14
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
