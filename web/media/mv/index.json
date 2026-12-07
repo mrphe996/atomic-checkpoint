@@ -440533,6 +440533,842 @@
    },
    "up": true,
    "burned": true
+  },
+  "9.4": {
+   "src": "media/mv/e2/9-4.mp4?v=16678188",
+   "poster": "media/mv/e2/9-4_poster.jpg",
+   "srt": "media/mv/e2/9-4.srt",
+   "dur": 383.07,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.5,
+     "I'm Wally."
+    ],
+    [
+     3.33,
+     "Stage 2 English."
+    ],
+    [
+     4.65,
+     "Lesson 9.4: Yesterday, today, tomorrow."
+    ],
+    [
+     9.17,
+     "Hello!"
+    ],
+    [
+     9.64,
+     "Today we learn: Yesterday, today, tomorrow."
+    ],
+    [
+     13.53,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     17.02,
+     "Look!"
+    ],
+    [
+     17.57,
+     "A skateboard."
+    ],
+    [
+     19.54,
+     "Skateboard."
+    ],
+    [
+     20.47,
+     "Skateboard."
+    ],
+    [
+     21.39,
+     "Skateboard."
+    ],
+    [
+     23.47,
+     "Say it with me."
+    ],
+    [
+     24.75,
+     "Skateboard!"
+    ],
+    [
+     28.44,
+     "Again!"
+    ],
+    [
+     29.12,
+     "Skateboard!"
+    ],
+    [
+     33.13,
+     "Great!"
+    ],
+    [
+     33.6,
+     "A board with wheels you ride."
+    ],
+    [
+     35.83,
+     "Skateboard!"
+    ],
+    [
+     37.83,
+     "Look!"
+    ],
+    [
+     38.42,
+     "A puppet."
+    ],
+    [
+     40.05,
+     "Puppet."
+    ],
+    [
+     40.7,
+     "Puppet."
+    ],
+    [
+     41.36,
+     "Puppet."
+    ],
+    [
+     43.17,
+     "Say it with me."
+    ],
+    [
+     44.62,
+     "Puppet!"
+    ],
+    [
+     48.05,
+     "Again!"
+    ],
+    [
+     48.84,
+     "Puppet!"
+    ],
+    [
+     52.51,
+     "Great!"
+    ],
+    [
+     52.96,
+     "A toy you move with your hand or strings."
+    ],
+    [
+     56.06,
+     "Puppet!"
+    ],
+    [
+     57.74,
+     "Look!"
+    ],
+    [
+     58.35,
+     "A dolphin."
+    ],
+    [
+     60.14,
+     "Dolphin."
+    ],
+    [
+     60.88,
+     "Dolphin."
+    ],
+    [
+     61.62,
+     "Dolphin."
+    ],
+    [
+     63.51,
+     "Say it with me."
+    ],
+    [
+     64.89,
+     "Dolphin!"
+    ],
+    [
+     68.37,
+     "Again!"
+    ],
+    [
+     69.17,
+     "Dolphin!"
+    ],
+    [
+     72.99,
+     "Great!"
+    ],
+    [
+     73.45,
+     "A clever sea animal that jumps."
+    ],
+    [
+     75.82,
+     "Dolphin!"
+    ],
+    [
+     77.59,
+     "Let's say them again."
+    ],
+    [
+     79.59,
+     "Skateboard!"
+    ],
+    [
+     82.8,
+     "Puppet!"
+    ],
+    [
+     85.6,
+     "Dolphin!"
+    ],
+    [
+     88.55,
+     "Look!"
+    ],
+    [
+     89.42,
+     "Zoo."
+    ],
+    [
+     90.67,
+     "Zoo."
+    ],
+    [
+     91.26,
+     "Zoo."
+    ],
+    [
+     91.85,
+     "Zoo."
+    ],
+    [
+     93.59,
+     "Say it with me."
+    ],
+    [
+     95.16,
+     "Zoo!"
+    ],
+    [
+     98.33,
+     "Again!"
+    ],
+    [
+     99.28,
+     "Zoo!"
+    ],
+    [
+     102.66,
+     "Great!"
+    ],
+    [
+     103.11,
+     "A place where you see wild animals."
+    ],
+    [
+     105.73,
+     "Zoo!"
+    ],
+    [
+     107.18,
+     "Look!"
+    ],
+    [
+     107.96,
+     "Today."
+    ],
+    [
+     109.45,
+     "Today."
+    ],
+    [
+     110.09,
+     "Today."
+    ],
+    [
+     110.73,
+     "Today."
+    ],
+    [
+     112.52,
+     "Say it with me."
+    ],
+    [
+     113.98,
+     "Today!"
+    ],
+    [
+     117.31,
+     "Again!"
+    ],
+    [
+     118.19,
+     "Today!"
+    ],
+    [
+     121.82,
+     "Great!"
+    ],
+    [
+     122.41,
+     "This day."
+    ],
+    [
+     123.29,
+     "Today!"
+    ],
+    [
+     125.02,
+     "Look!"
+    ],
+    [
+     125.57,
+     "Tomorrow."
+    ],
+    [
+     127.1,
+     "Tomorrow."
+    ],
+    [
+     127.87,
+     "Tomorrow."
+    ],
+    [
+     128.64,
+     "Tomorrow."
+    ],
+    [
+     130.56,
+     "Say it with me."
+    ],
+    [
+     131.91,
+     "Tomorrow!"
+    ],
+    [
+     135.48,
+     "Again!"
+    ],
+    [
+     136.24,
+     "Tomorrow!"
+    ],
+    [
+     140.14,
+     "Great!"
+    ],
+    [
+     140.62,
+     "The day after today."
+    ],
+    [
+     142.22,
+     "Tomorrow!"
+    ],
+    [
+     144.08,
+     "Let's say them again."
+    ],
+    [
+     146.17,
+     "Zoo!"
+    ],
+    [
+     149.35,
+     "Today!"
+    ],
+    [
+     152.25,
+     "Tomorrow!"
+    ],
+    [
+     155.21,
+     "Quick check."
+    ],
+    [
+     156.13,
+     "Pause the video and choose."
+    ],
+    [
+     159.62,
+     "Skateboard!"
+    ],
+    [
+     160.75,
+     "Well done."
+    ],
+    [
+     162.32,
+     "Now let's make a sentence."
+    ],
+    [
+     164.15,
+     "Tomorrow, I will go to the dolphin show."
+    ],
+    [
+     168.31,
+     "Tomorrow, I will go to the dolphin show."
+    ],
+    [
+     173.87,
+     "Yesterday, we went to the zoo."
+    ],
+    [
+     176.72,
+     "Your turn."
+    ],
+    [
+     177.44,
+     "Yesterday, we went to the zoo."
+    ],
+    [
+     182.97,
+     "Yes!"
+    ],
+    [
+     183.26,
+     "Yesterday, we went to the zoo."
+    ],
+    [
+     186.41,
+     "Today, we are skateboarding."
+    ],
+    [
+     189.2,
+     "Your turn."
+    ],
+    [
+     189.98,
+     "Today, we are skateboarding."
+    ],
+    [
+     195.49,
+     "Yes!"
+    ],
+    [
+     195.8,
+     "Today, we are skateboarding."
+    ],
+    [
+     198.88,
+     "Tomorrow, we will see a show."
+    ],
+    [
+     201.72,
+     "Your turn."
+    ],
+    [
+     202.43,
+     "Tomorrow, we will see a show."
+    ],
+    [
+     207.85,
+     "Yes!"
+    ],
+    [
+     208.15,
+     "Tomorrow, we will see a show."
+    ],
+    [
+     211.29,
+     "Listen and point."
+    ],
+    [
+     212.59,
+     "Where is the picture?"
+    ],
+    [
+     214.75,
+     "Point to the skateboard."
+    ],
+    [
+     216.64,
+     "The skateboard."
+    ],
+    [
+     219.77,
+     "Here it is!"
+    ],
+    [
+     220.7,
+     "The skateboard."
+    ],
+    [
+     222.53,
+     "Point to the puppet."
+    ],
+    [
+     223.98,
+     "The puppet."
+    ],
+    [
+     226.73,
+     "Here it is!"
+    ],
+    [
+     227.71,
+     "The puppet."
+    ],
+    [
+     229.23,
+     "Point to the dolphin."
+    ],
+    [
+     230.84,
+     "The dolphin."
+    ],
+    [
+     233.7,
+     "Here it is!"
+    ],
+    [
+     234.68,
+     "The dolphin."
+    ],
+    [
+     236.3,
+     "Point to zoo."
+    ],
+    [
+     237.76,
+     "Zoo."
+    ],
+    [
+     240.16,
+     "Here it is!"
+    ],
+    [
+     241.45,
+     "Zoo."
+    ],
+    [
+     242.46,
+     "Point to today."
+    ],
+    [
+     243.89,
+     "Today."
+    ],
+    [
+     246.41,
+     "Here it is!"
+    ],
+    [
+     247.6,
+     "Today."
+    ],
+    [
+     248.8,
+     "Point to tomorrow."
+    ],
+    [
+     250.34,
+     "Tomorrow."
+    ],
+    [
+     253.07,
+     "Here it is!"
+    ],
+    [
+     254.13,
+     "Tomorrow."
+    ],
+    [
+     255.56,
+     "Now listen to a little story."
+    ],
+    [
+     257.69,
+     "Yesterday, my brother and I went to the zoo."
+    ],
+    [
+     260.92,
+     "We saw a lion!"
+    ],
+    [
+     262.5,
+     "Say it with me."
+    ],
+    [
+     263.6,
+     "Yesterday, my brother and I went to the zoo."
+    ],
+    [
+     266.85,
+     "We saw a lion!"
+    ],
+    [
+     270.83,
+     "Today, we are skateboarding in the skate park."
+    ],
+    [
+     274.29,
+     "It's fun!"
+    ],
+    [
+     275.52,
+     "Say it with me."
+    ],
+    [
+     276.64,
+     "Today, we are skateboarding in the skate park."
+    ],
+    [
+     280.09,
+     "It's fun!"
+    ],
+    [
+     283.71,
+     "Tomorrow, we will see a puppet show."
+    ],
+    [
+     286.85,
+     "Say it with me."
+    ],
+    [
+     287.92,
+     "Tomorrow, we will see a puppet show."
+    ],
+    [
+     293.44,
+     "Then we will go to the dolphin show by the river."
+    ],
+    [
+     297.35,
+     "Say it with me."
+    ],
+    [
+     298.38,
+     "Then we will go to the dolphin show by the river."
+    ],
+    [
+     304.7,
+     "What will you do tomorrow?"
+    ],
+    [
+     307.14,
+     "Say it with me."
+    ],
+    [
+     308.26,
+     "What will you do tomorrow?"
+    ],
+    [
+     313.14,
+     "One more question."
+    ],
+    [
+     314.55,
+     "Pause the video and choose."
+    ],
+    [
+     318.05,
+     "To the zoo!"
+    ],
+    [
+     319.1,
+     "Well done."
+    ],
+    [
+     320.6,
+     "Let's say all our words again."
+    ],
+    [
+     323.47,
+     "Skateboard!"
+    ],
+    [
+     326.48,
+     "Puppet!"
+    ],
+    [
+     329.08,
+     "Dolphin!"
+    ],
+    [
+     332.03,
+     "Zoo!"
+    ],
+    [
+     334.8,
+     "Today!"
+    ],
+    [
+     337.54,
+     "Tomorrow!"
+    ],
+    [
+     340.33,
+     "One more time!"
+    ],
+    [
+     342.16,
+     "Skateboard!"
+    ],
+    [
+     344.92,
+     "Puppet!"
+    ],
+    [
+     347.36,
+     "Dolphin!"
+    ],
+    [
+     350.03,
+     "Zoo!"
+    ],
+    [
+     352.72,
+     "Today!"
+    ],
+    [
+     355.25,
+     "Tomorrow!"
+    ],
+    [
+     357.78,
+     "What did we learn today?"
+    ],
+    [
+     360.09,
+     "New words: skateboard, puppet, dolphin, zoo, today, tomorrow."
+    ],
+    [
+     365.24,
+     "We said: Tomorrow, I will go to the dolphin show."
+    ],
+    [
+     369.25,
+     "And we read: Our city holiday."
+    ],
+    [
+     372.05,
+     "You did a great job!"
+    ],
+    [
+     373.52,
+     "Goodbye!"
+    ],
+    [
+     374.11,
+     "See you next time!"
+    ],
+    [
+     376.6,
+     "Well done, shining star! Now practise lesson 9.4 on Camday."
+    ]
+   ],
+   "times": {
+    "9.4-k1": 158.57,
+    "9.4-k2": 317.0
+   },
+   "chapters": [
+    [
+     8.92,
+     "Yesterday, today, tomorrow"
+    ],
+    [
+     16.77,
+     "Skateboard"
+    ],
+    [
+     37.58,
+     "Puppet"
+    ],
+    [
+     57.48,
+     "Dolphin"
+    ],
+    [
+     77.34,
+     "Say them again"
+    ],
+    [
+     88.3,
+     "Zoo"
+    ],
+    [
+     106.93,
+     "Today"
+    ],
+    [
+     124.77,
+     "Tomorrow"
+    ],
+    [
+     143.83,
+     "Say them again"
+    ],
+    [
+     154.96,
+     "Quick check"
+    ],
+    [
+     162.07,
+     "went / is going / will go"
+    ],
+    [
+     173.62,
+     "Say it with me"
+    ],
+    [
+     186.16,
+     "Say it with me"
+    ],
+    [
+     198.63,
+     "Say it with me"
+    ],
+    [
+     211.04,
+     "Listen and point"
+    ],
+    [
+     255.31,
+     "Our city holiday"
+    ],
+    [
+     270.58,
+     "Our city holiday"
+    ],
+    [
+     283.46,
+     "Our city holiday"
+    ],
+    [
+     293.19,
+     "Our city holiday"
+    ],
+    [
+     304.45,
+     "Our city holiday"
+    ],
+    [
+     312.89,
+     "Your turn"
+    ],
+    [
+     320.35,
+     "All our words"
+    ],
+    [
+     357.53,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "9.4-k1": 143.83,
+    "9.4-k2": 304.45
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
