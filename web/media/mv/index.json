@@ -417781,6 +417781,842 @@
    },
    "up": true,
    "burned": true
+  },
+  "4.3": {
+   "src": "media/mv/e2/4-3.mp4?v=21326113",
+   "poster": "media/mv/e2/4-3_poster.jpg",
+   "srt": "media/mv/e2/4-3.srt",
+   "dur": 366.33,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.45,
+     "I'm Wally."
+    ],
+    [
+     3.25,
+     "Stage 2 English."
+    ],
+    [
+     4.54,
+     "Lesson 4.3: The Sun, Earth and Moon."
+    ],
+    [
+     8.74,
+     "Hello!"
+    ],
+    [
+     9.18,
+     "Today we learn: The Sun, Earth and Moon."
+    ],
+    [
+     12.69,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     16.15,
+     "Look!"
+    ],
+    [
+     16.91,
+     "Earth."
+    ],
+    [
+     18.38,
+     "Earth."
+    ],
+    [
+     19.01,
+     "Earth."
+    ],
+    [
+     19.64,
+     "Earth."
+    ],
+    [
+     21.43,
+     "Say it with me."
+    ],
+    [
+     22.9,
+     "Earth!"
+    ],
+    [
+     26.24,
+     "Again!"
+    ],
+    [
+     27.07,
+     "Earth!"
+    ],
+    [
+     30.64,
+     "Great!"
+    ],
+    [
+     31.1,
+     "The planet we live on."
+    ],
+    [
+     32.79,
+     "Earth!"
+    ],
+    [
+     34.4,
+     "Look!"
+    ],
+    [
+     35.03,
+     "The moon."
+    ],
+    [
+     36.72,
+     "Moon."
+    ],
+    [
+     37.32,
+     "Moon."
+    ],
+    [
+     37.91,
+     "Moon."
+    ],
+    [
+     39.65,
+     "Say it with me."
+    ],
+    [
+     41.17,
+     "Moon!"
+    ],
+    [
+     44.43,
+     "Again!"
+    ],
+    [
+     45.32,
+     "Moon!"
+    ],
+    [
+     48.81,
+     "Great!"
+    ],
+    [
+     49.27,
+     "It shines in the sky at night."
+    ],
+    [
+     51.58,
+     "Moon!"
+    ],
+    [
+     53.12,
+     "Look!"
+    ],
+    [
+     53.81,
+     "A star."
+    ],
+    [
+     55.33,
+     "Star."
+    ],
+    [
+     55.98,
+     "Star."
+    ],
+    [
+     56.63,
+     "Star."
+    ],
+    [
+     58.43,
+     "Say it with me."
+    ],
+    [
+     59.95,
+     "Star!"
+    ],
+    [
+     63.21,
+     "Again!"
+    ],
+    [
+     64.12,
+     "Star!"
+    ],
+    [
+     67.63,
+     "Great!"
+    ],
+    [
+     68.06,
+     "A small bright light in the night sky."
+    ],
+    [
+     70.75,
+     "Star!"
+    ],
+    [
+     72.26,
+     "Let's say them again."
+    ],
+    [
+     74.64,
+     "Earth!"
+    ],
+    [
+     77.36,
+     "Moon!"
+    ],
+    [
+     80.31,
+     "Star!"
+    ],
+    [
+     83.35,
+     "Look!"
+    ],
+    [
+     83.97,
+     "A planet."
+    ],
+    [
+     85.64,
+     "Planet."
+    ],
+    [
+     86.31,
+     "Planet."
+    ],
+    [
+     86.98,
+     "Planet."
+    ],
+    [
+     88.8,
+     "Say it with me."
+    ],
+    [
+     90.22,
+     "Planet!"
+    ],
+    [
+     93.63,
+     "Again!"
+    ],
+    [
+     94.44,
+     "Planet!"
+    ],
+    [
+     98.13,
+     "Great!"
+    ],
+    [
+     98.59,
+     "A big round world that goes around the Sun."
+    ],
+    [
+     101.86,
+     "Planet!"
+    ],
+    [
+     103.54,
+     "Look!"
+    ],
+    [
+     104.4,
+     "Day."
+    ],
+    [
+     105.64,
+     "Day."
+    ],
+    [
+     106.24,
+     "Day."
+    ],
+    [
+     106.83,
+     "Day."
+    ],
+    [
+     108.58,
+     "Say it with me."
+    ],
+    [
+     110.17,
+     "Day!"
+    ],
+    [
+     113.35,
+     "Again!"
+    ],
+    [
+     114.33,
+     "Day!"
+    ],
+    [
+     117.73,
+     "Great!"
+    ],
+    [
+     118.19,
+     "When it is light outside."
+    ],
+    [
+     120.1,
+     "Day!"
+    ],
+    [
+     121.56,
+     "Look!"
+    ],
+    [
+     122.15,
+     "A rocket."
+    ],
+    [
+     123.78,
+     "Rocket."
+    ],
+    [
+     124.45,
+     "Rocket."
+    ],
+    [
+     125.13,
+     "Rocket."
+    ],
+    [
+     126.96,
+     "Say it with me."
+    ],
+    [
+     128.35,
+     "Rocket!"
+    ],
+    [
+     131.75,
+     "Again!"
+    ],
+    [
+     132.56,
+     "Rocket!"
+    ],
+    [
+     136.26,
+     "Great!"
+    ],
+    [
+     136.73,
+     "It takes people into space."
+    ],
+    [
+     138.84,
+     "Rocket!"
+    ],
+    [
+     140.54,
+     "Let's say them again."
+    ],
+    [
+     142.64,
+     "Planet!"
+    ],
+    [
+     145.53,
+     "Day!"
+    ],
+    [
+     148.3,
+     "Rocket!"
+    ],
+    [
+     151.17,
+     "Quick check."
+    ],
+    [
+     152.09,
+     "Pause the video and choose."
+    ],
+    [
+     155.58,
+     "Earth!"
+    ],
+    [
+     156.24,
+     "Well done."
+    ],
+    [
+     157.89,
+     "Now let's make a sentence."
+    ],
+    [
+     159.51,
+     "We see the Moon at night."
+    ],
+    [
+     162.42,
+     "We see the Moon at night."
+    ],
+    [
+     167.2,
+     "The Earth goes around the Sun."
+    ],
+    [
+     170.08,
+     "Your turn."
+    ],
+    [
+     170.8,
+     "The Earth goes around the Sun."
+    ],
+    [
+     176.3,
+     "Yes!"
+    ],
+    [
+     176.58,
+     "The Earth goes around the Sun."
+    ],
+    [
+     179.6,
+     "We see the Moon at night."
+    ],
+    [
+     182.29,
+     "Your turn."
+    ],
+    [
+     183.01,
+     "We see the Moon at night."
+    ],
+    [
+     188.14,
+     "Yes!"
+    ],
+    [
+     188.43,
+     "We see the Moon at night."
+    ],
+    [
+     191.23,
+     "The Sun is a star."
+    ],
+    [
+     193.6,
+     "Your turn."
+    ],
+    [
+     194.41,
+     "The Sun is a star."
+    ],
+    [
+     199.22,
+     "Yes!"
+    ],
+    [
+     199.6,
+     "The Sun is a star."
+    ],
+    [
+     202.26,
+     "Listen and point."
+    ],
+    [
+     203.55,
+     "Where is the picture?"
+    ],
+    [
+     205.7,
+     "Point to Earth."
+    ],
+    [
+     207.2,
+     "Earth."
+    ],
+    [
+     209.75,
+     "Here it is!"
+    ],
+    [
+     210.88,
+     "Earth."
+    ],
+    [
+     212.04,
+     "Point to the moon."
+    ],
+    [
+     213.52,
+     "The moon."
+    ],
+    [
+     216.21,
+     "Here it is!"
+    ],
+    [
+     217.24,
+     "The moon."
+    ],
+    [
+     218.63,
+     "Point to the star."
+    ],
+    [
+     220.12,
+     "The star."
+    ],
+    [
+     222.81,
+     "Here it is!"
+    ],
+    [
+     223.87,
+     "The star."
+    ],
+    [
+     225.28,
+     "Point to the planet."
+    ],
+    [
+     226.73,
+     "The planet."
+    ],
+    [
+     229.48,
+     "Here it is!"
+    ],
+    [
+     230.49,
+     "The planet."
+    ],
+    [
+     232.04,
+     "Point to day."
+    ],
+    [
+     233.42,
+     "Day."
+    ],
+    [
+     235.8,
+     "Here it is!"
+    ],
+    [
+     236.99,
+     "Day."
+    ],
+    [
+     237.97,
+     "Point to the rocket."
+    ],
+    [
+     239.49,
+     "The rocket."
+    ],
+    [
+     242.27,
+     "Here it is!"
+    ],
+    [
+     243.3,
+     "The rocket."
+    ],
+    [
+     244.88,
+     "Now listen to a little story."
+    ],
+    [
+     247.03,
+     "We live on planet Earth."
+    ],
+    [
+     249.36,
+     "Say it with me."
+    ],
+    [
+     250.44,
+     "We live on planet Earth."
+    ],
+    [
+     255.14,
+     "The Earth goes around the Sun."
+    ],
+    [
+     257.36,
+     "The Sun is a star."
+    ],
+    [
+     259.24,
+     "Say it with me."
+    ],
+    [
+     260.35,
+     "The Earth goes around the Sun."
+    ],
+    [
+     262.56,
+     "The Sun is a star."
+    ],
+    [
+     266.83,
+     "The Moon goes around the Earth."
+    ],
+    [
+     269.62,
+     "Say it with me."
+    ],
+    [
+     270.71,
+     "The Moon goes around the Earth."
+    ],
+    [
+     275.9,
+     "In the day, we see the Sun."
+    ],
+    [
+     277.81,
+     "At night, we see the Moon and the stars."
+    ],
+    [
+     281.19,
+     "Say it with me."
+    ],
+    [
+     282.26,
+     "In the day, we see the Sun."
+    ],
+    [
+     284.2,
+     "At night, we see the Moon and the stars."
+    ],
+    [
+     290.01,
+     "Space is big and amazing!"
+    ],
+    [
+     292.8,
+     "Say it with me."
+    ],
+    [
+     293.91,
+     "Space is big and amazing!"
+    ],
+    [
+     298.73,
+     "One more question."
+    ],
+    [
+     300.12,
+     "Pause the video and choose."
+    ],
+    [
+     303.6,
+     "On planet Earth!"
+    ],
+    [
+     304.99,
+     "Well done."
+    ],
+    [
+     306.41,
+     "Let's say all our words again."
+    ],
+    [
+     309.13,
+     "Earth!"
+    ],
+    [
+     311.69,
+     "Moon!"
+    ],
+    [
+     314.44,
+     "Star!"
+    ],
+    [
+     317.5,
+     "Planet!"
+    ],
+    [
+     320.26,
+     "Day!"
+    ],
+    [
+     322.83,
+     "Rocket!"
+    ],
+    [
+     325.62,
+     "One more time!"
+    ],
+    [
+     327.54,
+     "Earth!"
+    ],
+    [
+     329.92,
+     "Moon!"
+    ],
+    [
+     332.55,
+     "Star!"
+    ],
+    [
+     335.39,
+     "Planet!"
+    ],
+    [
+     337.99,
+     "Day!"
+    ],
+    [
+     340.43,
+     "Rocket!"
+    ],
+    [
+     342.92,
+     "What did we learn today?"
+    ],
+    [
+     345.41,
+     "New words: Earth, moon, star, planet, day, rocket."
+    ],
+    [
+     349.5,
+     "We said: We see the Moon at night."
+    ],
+    [
+     352.43,
+     "And we read: Our home in space."
+    ],
+    [
+     355.36,
+     "You did a great job!"
+    ],
+    [
+     356.83,
+     "Goodbye!"
+    ],
+    [
+     357.41,
+     "See you next time!"
+    ],
+    [
+     359.89,
+     "Well done, shining star! Now practise lesson 4.3 on Camday."
+    ]
+   ],
+   "times": {
+    "4.3-k1": 154.53,
+    "4.3-k2": 302.55
+   },
+   "chapters": [
+    [
+     8.49,
+     "The Sun, Earth and Moon"
+    ],
+    [
+     15.9,
+     "Earth"
+    ],
+    [
+     34.15,
+     "Moon"
+    ],
+    [
+     52.87,
+     "Star"
+    ],
+    [
+     72.01,
+     "Say them again"
+    ],
+    [
+     83.1,
+     "Planet"
+    ],
+    [
+     103.29,
+     "Day"
+    ],
+    [
+     121.31,
+     "Rocket"
+    ],
+    [
+     140.28,
+     "Say them again"
+    ],
+    [
+     150.92,
+     "Quick check"
+    ],
+    [
+     157.64,
+     "The Earth goes around…"
+    ],
+    [
+     166.95,
+     "Say it with me"
+    ],
+    [
+     179.35,
+     "Say it with me"
+    ],
+    [
+     190.98,
+     "Say it with me"
+    ],
+    [
+     202.01,
+     "Listen and point"
+    ],
+    [
+     244.63,
+     "Our home in space"
+    ],
+    [
+     254.89,
+     "Our home in space"
+    ],
+    [
+     266.58,
+     "Our home in space"
+    ],
+    [
+     275.65,
+     "Our home in space"
+    ],
+    [
+     289.76,
+     "Our home in space"
+    ],
+    [
+     298.48,
+     "Your turn"
+    ],
+    [
+     306.16,
+     "All our words"
+    ],
+    [
+     342.67,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "4.3-k1": 140.28,
+    "4.3-k2": 289.76
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
