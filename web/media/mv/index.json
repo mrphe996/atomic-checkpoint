@@ -432913,6 +432913,850 @@
    },
    "up": true,
    "burned": true
+  },
+  "5.2": {
+   "src": "media/mv/e2/5-2.mp4?v=15801368",
+   "poster": "media/mv/e2/5-2_poster.jpg",
+   "srt": "media/mv/e2/5-2.srt",
+   "dur": 376.27,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.56,
+     "I'm Wally."
+    ],
+    [
+     3.42,
+     "Stage 2 English."
+    ],
+    [
+     4.78,
+     "Lesson 5.2: Shapes."
+    ],
+    [
+     7.7,
+     "Hello!"
+    ],
+    [
+     8.19,
+     "Today we learn: Shapes."
+    ],
+    [
+     10.59,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     13.88,
+     "Look!"
+    ],
+    [
+     14.52,
+     "A circle."
+    ],
+    [
+     16.22,
+     "Circle."
+    ],
+    [
+     16.94,
+     "Circle."
+    ],
+    [
+     17.67,
+     "Circle."
+    ],
+    [
+     19.54,
+     "Say it with me."
+    ],
+    [
+     20.94,
+     "Circle!"
+    ],
+    [
+     24.35,
+     "Again!"
+    ],
+    [
+     25.13,
+     "Circle!"
+    ],
+    [
+     28.78,
+     "Great!"
+    ],
+    [
+     29.27,
+     "A round shape."
+    ],
+    [
+     30.42,
+     "Circle!"
+    ],
+    [
+     32.14,
+     "Look!"
+    ],
+    [
+     32.77,
+     "A square."
+    ],
+    [
+     34.45,
+     "Square."
+    ],
+    [
+     35.16,
+     "Square."
+    ],
+    [
+     35.87,
+     "Square."
+    ],
+    [
+     37.74,
+     "Say it with me."
+    ],
+    [
+     39.19,
+     "Square!"
+    ],
+    [
+     42.61,
+     "Again!"
+    ],
+    [
+     43.43,
+     "Square!"
+    ],
+    [
+     47.14,
+     "Great!"
+    ],
+    [
+     47.6,
+     "A shape with four sides the same."
+    ],
+    [
+     50.14,
+     "Square!"
+    ],
+    [
+     51.83,
+     "Look!"
+    ],
+    [
+     52.42,
+     "A triangle."
+    ],
+    [
+     54.26,
+     "Triangle."
+    ],
+    [
+     55.03,
+     "Triangle."
+    ],
+    [
+     55.81,
+     "Triangle."
+    ],
+    [
+     57.73,
+     "Say it with me."
+    ],
+    [
+     59.11,
+     "Triangle!"
+    ],
+    [
+     62.69,
+     "Again!"
+    ],
+    [
+     63.45,
+     "Triangle!"
+    ],
+    [
+     67.34,
+     "Great!"
+    ],
+    [
+     67.8,
+     "A shape with three sides."
+    ],
+    [
+     69.7,
+     "Triangle!"
+    ],
+    [
+     71.54,
+     "Let's say them again."
+    ],
+    [
+     73.54,
+     "Circle!"
+    ],
+    [
+     76.42,
+     "Square!"
+    ],
+    [
+     79.71,
+     "Triangle!"
+    ],
+    [
+     82.78,
+     "Look!"
+    ],
+    [
+     83.32,
+     "A rectangle."
+    ],
+    [
+     85.18,
+     "Rectangle."
+    ],
+    [
+     86.02,
+     "Rectangle."
+    ],
+    [
+     86.87,
+     "Rectangle."
+    ],
+    [
+     88.86,
+     "Say it with me."
+    ],
+    [
+     90.17,
+     "Rectangle!"
+    ],
+    [
+     93.79,
+     "Again!"
+    ],
+    [
+     94.5,
+     "Rectangle!"
+    ],
+    [
+     98.44,
+     "Great!"
+    ],
+    [
+     98.89,
+     "A shape with two long and two short sides."
+    ],
+    [
+     102.06,
+     "Rectangle!"
+    ],
+    [
+     103.96,
+     "Look!"
+    ],
+    [
+     104.63,
+     "A heart."
+    ],
+    [
+     106.26,
+     "Heart."
+    ],
+    [
+     106.91,
+     "Heart."
+    ],
+    [
+     107.56,
+     "Heart."
+    ],
+    [
+     109.36,
+     "Say it with me."
+    ],
+    [
+     110.82,
+     "Heart!"
+    ],
+    [
+     114.15,
+     "Again!"
+    ],
+    [
+     115.0,
+     "Heart!"
+    ],
+    [
+     118.61,
+     "Great!"
+    ],
+    [
+     119.09,
+     "A shape for love."
+    ],
+    [
+     120.46,
+     "Heart!"
+    ],
+    [
+     122.09,
+     "Look!"
+    ],
+    [
+     122.78,
+     "A star."
+    ],
+    [
+     124.29,
+     "Star."
+    ],
+    [
+     124.92,
+     "Star."
+    ],
+    [
+     125.56,
+     "Star."
+    ],
+    [
+     127.35,
+     "Say it with me."
+    ],
+    [
+     128.7,
+     "Star!"
+    ],
+    [
+     131.91,
+     "Again!"
+    ],
+    [
+     132.82,
+     "Star!"
+    ],
+    [
+     136.34,
+     "Great!"
+    ],
+    [
+     136.8,
+     "A shape with five points."
+    ],
+    [
+     138.72,
+     "Star!"
+    ],
+    [
+     140.26,
+     "Let's say them again."
+    ],
+    [
+     142.25,
+     "Rectangle!"
+    ],
+    [
+     145.51,
+     "Heart!"
+    ],
+    [
+     148.31,
+     "Star!"
+    ],
+    [
+     151.46,
+     "Quick check."
+    ],
+    [
+     152.38,
+     "Pause the video and choose."
+    ],
+    [
+     155.86,
+     "Circle!"
+    ],
+    [
+     156.65,
+     "Well done."
+    ],
+    [
+     158.33,
+     "Now let's make a sentence."
+    ],
+    [
+     160.22,
+     "I can see a small yellow star."
+    ],
+    [
+     163.75,
+     "I can see a small yellow star."
+    ],
+    [
+     168.77,
+     "It's a big red circle."
+    ],
+    [
+     171.28,
+     "Your turn."
+    ],
+    [
+     172.02,
+     "It's a big red circle."
+    ],
+    [
+     177.0,
+     "Yes!"
+    ],
+    [
+     177.33,
+     "It's a big red circle."
+    ],
+    [
+     180.12,
+     "A triangle has three sides."
+    ],
+    [
+     182.9,
+     "Your turn."
+    ],
+    [
+     183.63,
+     "A triangle has three sides."
+    ],
+    [
+     188.96,
+     "Yes!"
+    ],
+    [
+     189.26,
+     "A triangle has three sides."
+    ],
+    [
+     192.29,
+     "What shape is it?"
+    ],
+    [
+     194.3,
+     "Your turn."
+    ],
+    [
+     195.08,
+     "What shape is it?"
+    ],
+    [
+     199.76,
+     "Yes!"
+    ],
+    [
+     200.12,
+     "What shape is it?"
+    ],
+    [
+     202.61,
+     "Listen and point."
+    ],
+    [
+     203.88,
+     "Where is the picture?"
+    ],
+    [
+     206.0,
+     "Point to the circle."
+    ],
+    [
+     207.53,
+     "The circle."
+    ],
+    [
+     210.32,
+     "Here it is!"
+    ],
+    [
+     211.32,
+     "The circle."
+    ],
+    [
+     212.87,
+     "Point to the square."
+    ],
+    [
+     214.4,
+     "The square."
+    ],
+    [
+     217.2,
+     "Here it is!"
+    ],
+    [
+     218.2,
+     "The square."
+    ],
+    [
+     219.75,
+     "Point to the triangle."
+    ],
+    [
+     221.44,
+     "The triangle."
+    ],
+    [
+     224.39,
+     "Here it is!"
+    ],
+    [
+     225.39,
+     "The triangle."
+    ],
+    [
+     227.12,
+     "Point to the rectangle."
+    ],
+    [
+     228.89,
+     "The rectangle."
+    ],
+    [
+     231.91,
+     "Here it is!"
+    ],
+    [
+     232.81,
+     "The rectangle."
+    ],
+    [
+     234.49,
+     "Point to the heart."
+    ],
+    [
+     235.98,
+     "The heart."
+    ],
+    [
+     238.71,
+     "Here it is!"
+    ],
+    [
+     239.68,
+     "The heart."
+    ],
+    [
+     241.12,
+     "Point to the star."
+    ],
+    [
+     242.61,
+     "The star."
+    ],
+    [
+     245.31,
+     "Here it is!"
+    ],
+    [
+     246.33,
+     "The star."
+    ],
+    [
+     247.71,
+     "Now listen to a little story."
+    ],
+    [
+     249.87,
+     "Look at my shape monster!"
+    ],
+    [
+     252.29,
+     "Say it with me."
+    ],
+    [
+     253.41,
+     "Look at my shape monster!"
+    ],
+    [
+     258.23,
+     "His head is a big red circle."
+    ],
+    [
+     260.37,
+     "His eyes are two small blue circles."
+    ],
+    [
+     263.58,
+     "Say it with me."
+    ],
+    [
+     264.69,
+     "His head is a big red circle."
+    ],
+    [
+     266.83,
+     "His eyes are two small blue circles."
+    ],
+    [
+     272.45,
+     "His nose is a small yellow triangle."
+    ],
+    [
+     275.19,
+     "His body is a big green rectangle."
+    ],
+    [
+     278.34,
+     "Say it with me."
+    ],
+    [
+     279.46,
+     "His nose is a small yellow triangle."
+    ],
+    [
+     282.17,
+     "His body is a big green rectangle."
+    ],
+    [
+     287.68,
+     "He has a pink heart on his body."
+    ],
+    [
+     290.43,
+     "Say it with me."
+    ],
+    [
+     291.49,
+     "He has a pink heart on his body."
+    ],
+    [
+     296.69,
+     "He is not scary."
+    ],
+    [
+     297.95,
+     "He is funny!"
+    ],
+    [
+     299.45,
+     "Say it with me."
+    ],
+    [
+     300.54,
+     "He is not scary."
+    ],
+    [
+     301.7,
+     "He is funny!"
+    ],
+    [
+     305.52,
+     "One more question."
+    ],
+    [
+     306.9,
+     "Pause the video and choose."
+    ],
+    [
+     310.39,
+     "A big red circle!"
+    ],
+    [
+     311.79,
+     "Well done."
+    ],
+    [
+     313.17,
+     "Let's say all our words again."
+    ],
+    [
+     316.0,
+     "Circle!"
+    ],
+    [
+     318.77,
+     "Square!"
+    ],
+    [
+     321.71,
+     "Triangle!"
+    ],
+    [
+     324.76,
+     "Rectangle!"
+    ],
+    [
+     327.79,
+     "Heart!"
+    ],
+    [
+     330.48,
+     "Star!"
+    ],
+    [
+     333.64,
+     "One more time!"
+    ],
+    [
+     335.54,
+     "Circle!"
+    ],
+    [
+     338.11,
+     "Square!"
+    ],
+    [
+     340.84,
+     "Triangle!"
+    ],
+    [
+     343.53,
+     "Rectangle!"
+    ],
+    [
+     346.27,
+     "Heart!"
+    ],
+    [
+     348.69,
+     "Star!"
+    ],
+    [
+     351.73,
+     "What did we learn today?"
+    ],
+    [
+     354.02,
+     "New words: circle, square, triangle, rectangle, heart, star."
+    ],
+    [
+     359.04,
+     "We said: I can see a small yellow star."
+    ],
+    [
+     362.37,
+     "And we read: Shape monster."
+    ],
+    [
+     365.13,
+     "You did a great job!"
+    ],
+    [
+     366.63,
+     "Goodbye!"
+    ],
+    [
+     367.24,
+     "See you next time!"
+    ],
+    [
+     369.74,
+     "Well done, shining star! Now practise lesson 5.2 on Camday."
+    ]
+   ],
+   "times": {
+    "5.2-k1": 154.81,
+    "5.2-k2": 309.34
+   },
+   "chapters": [
+    [
+     7.46,
+     "Shapes"
+    ],
+    [
+     13.63,
+     "Circle"
+    ],
+    [
+     31.89,
+     "Square"
+    ],
+    [
+     51.58,
+     "Triangle"
+    ],
+    [
+     71.28,
+     "Say them again"
+    ],
+    [
+     82.53,
+     "Rectangle"
+    ],
+    [
+     103.71,
+     "Heart"
+    ],
+    [
+     121.84,
+     "Star"
+    ],
+    [
+     140.01,
+     "Say them again"
+    ],
+    [
+     151.21,
+     "Quick check"
+    ],
+    [
+     158.08,
+     "big red circle"
+    ],
+    [
+     168.52,
+     "Say it with me"
+    ],
+    [
+     179.87,
+     "Say it with me"
+    ],
+    [
+     192.04,
+     "Say it with me"
+    ],
+    [
+     202.36,
+     "Listen and point"
+    ],
+    [
+     247.46,
+     "Shape monster"
+    ],
+    [
+     257.98,
+     "Shape monster"
+    ],
+    [
+     272.2,
+     "Shape monster"
+    ],
+    [
+     287.43,
+     "Shape monster"
+    ],
+    [
+     296.44,
+     "Shape monster"
+    ],
+    [
+     305.27,
+     "Your turn"
+    ],
+    [
+     312.92,
+     "All our words"
+    ],
+    [
+     351.48,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "5.2-k1": 140.01,
+    "5.2-k2": 296.44
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
