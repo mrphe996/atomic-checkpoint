@@ -7,7 +7,7 @@ from ekit import parse
 REBUILT = True
 UNITS = [
 ("A day at school", "Listening and speaking", "Making friends, the calendar, things in our classroom, what we do every day, parts of a book, whose things these are, short vowel sounds and our school.", parse("""
-L 1.0 | Starter: Welcome! | Greet and introduce friends, spell your name, and say the date and your birthday.
+L 1.0 | Welcome! | Greet and introduce friends, spell your name, and say the date and your birthday.
 W hello | what you say when you meet someone | @hello
 W goodbye | what you say when you go | @goodbye
 W friend | a person you like and play with | @friend
@@ -2927,4 +2927,4 @@ PATTERN = {
     "9.7": [("pear", "These pears are green."), ("slide", "Will it slide? Yes, it will."), ("museum", "I went to the museum.")],
 }
 # words said with no 'a' or 'the' in the video
-BARE = {"sing", "read", "paint", "write", "music", "ice cream", "sunglasses", "boots", "gloves", "fire", "next to", "between", "opposite", "behind", "in front of", "under", "grandpa", "world", "wave", "hop", "nod", "clap", "toes", "run", "dance", "ride a bike", "milk", "fly", "swim", "climb", "kick", "balance", "win", "cheer", "jump", "happy", "sad", "clever", "fast", "race", "Earth", "dark", "bright", "hands", "travel", "walk", "float", "sunglasses", "one", "two", "three", "four", "five", "eight", "ten", "count", "steps", "tall", "short", "won", "ate", "brave", "zoo", "day", "six", "eight", "wings", "grass", "home", "strong", "honey", "feet", "ears", "taste", "knees", "tea", "windy", "water", "recycle", "paper", "roots", "fruit", "nuts", "wood", "snow", "toes", "women", "hot", "cold", "cook", "today", "tomorrow", "stop", "go", "countryside"}
+BARE = {"hello", "goodbye", "sing", "read", "paint", "write", "music", "ice cream", "sunglasses", "boots", "gloves", "fire", "next to", "between", "opposite", "behind", "in front of", "under", "grandpa", "world", "wave", "hop", "nod", "clap", "toes", "run", "dance", "ride a bike", "milk", "fly", "swim", "climb", "kick", "balance", "win", "cheer", "jump", "happy", "sad", "clever", "fast", "race", "Earth", "dark", "bright", "hands", "travel", "walk", "float", "sunglasses", "one", "two", "three", "four", "five", "eight", "ten", "count", "steps", "tall", "short", "won", "ate", "brave", "zoo", "day", "six", "eight", "wings", "grass", "home", "strong", "honey", "feet", "ears", "taste", "knees", "tea", "windy", "water", "recycle", "paper", "roots", "fruit", "nuts", "wood", "snow", "toes", "women", "hot", "cold", "cook", "today", "tomorrow", "stop", "go", "countryside"}
