@@ -419445,6 +419445,842 @@
    },
    "up": true,
    "burned": true
+  },
+  "4.6": {
+   "src": "media/mv/e2/4-6.mp4?v=19770097",
+   "poster": "media/mv/e2/4-6_poster.jpg",
+   "srt": "media/mv/e2/4-6.srt",
+   "dur": 387.4,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.42,
+     "I'm Wally."
+    ],
+    [
+     3.21,
+     "Stage 2 English."
+    ],
+    [
+     4.47,
+     "Lesson 4.6: Our trip to the Moon."
+    ],
+    [
+     8.38,
+     "Hello!"
+    ],
+    [
+     8.83,
+     "Today we learn: Our trip to the Moon."
+    ],
+    [
+     12.12,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.31,
+     "Look!"
+    ],
+    [
+     15.97,
+     "The moon."
+    ],
+    [
+     17.72,
+     "Moon."
+    ],
+    [
+     18.36,
+     "Moon."
+    ],
+    [
+     18.99,
+     "Moon."
+    ],
+    [
+     20.77,
+     "Say it with me."
+    ],
+    [
+     22.29,
+     "Moon!"
+    ],
+    [
+     25.55,
+     "Again!"
+    ],
+    [
+     26.47,
+     "Moon!"
+    ],
+    [
+     29.99,
+     "Great!"
+    ],
+    [
+     30.46,
+     "It shines in the sky at night."
+    ],
+    [
+     32.77,
+     "Moon!"
+    ],
+    [
+     34.31,
+     "Look!"
+    ],
+    [
+     34.94,
+     "A rocket."
+    ],
+    [
+     36.63,
+     "Rocket."
+    ],
+    [
+     37.29,
+     "Rocket."
+    ],
+    [
+     37.94,
+     "Rocket."
+    ],
+    [
+     39.74,
+     "Say it with me."
+    ],
+    [
+     41.1,
+     "Rocket!"
+    ],
+    [
+     44.48,
+     "Again!"
+    ],
+    [
+     45.29,
+     "Rocket!"
+    ],
+    [
+     48.99,
+     "Great!"
+    ],
+    [
+     49.47,
+     "It takes people into space."
+    ],
+    [
+     51.62,
+     "Rocket!"
+    ],
+    [
+     53.33,
+     "Look!"
+    ],
+    [
+     53.86,
+     "An astronaut."
+    ],
+    [
+     55.79,
+     "Astronaut."
+    ],
+    [
+     56.63,
+     "Astronaut."
+    ],
+    [
+     57.48,
+     "Astronaut."
+    ],
+    [
+     59.48,
+     "Say it with me."
+    ],
+    [
+     60.79,
+     "Astronaut!"
+    ],
+    [
+     64.42,
+     "Again!"
+    ],
+    [
+     65.15,
+     "Astronaut!"
+    ],
+    [
+     69.1,
+     "Great!"
+    ],
+    [
+     69.57,
+     "A person who travels into space."
+    ],
+    [
+     72.07,
+     "Astronaut!"
+    ],
+    [
+     74.0,
+     "Let's say them again."
+    ],
+    [
+     76.08,
+     "Moon!"
+    ],
+    [
+     78.95,
+     "Rocket!"
+    ],
+    [
+     81.98,
+     "Astronaut!"
+    ],
+    [
+     85.07,
+     "Look!"
+    ],
+    [
+     85.77,
+     "A rock."
+    ],
+    [
+     87.3,
+     "Rock."
+    ],
+    [
+     87.83,
+     "Rock."
+    ],
+    [
+     88.36,
+     "Rock."
+    ],
+    [
+     90.03,
+     "Say it with me."
+    ],
+    [
+     91.52,
+     "Rock!"
+    ],
+    [
+     94.76,
+     "Again!"
+    ],
+    [
+     95.64,
+     "Rock!"
+    ],
+    [
+     99.12,
+     "Great!"
+    ],
+    [
+     99.57,
+     "A hard piece of stone."
+    ],
+    [
+     101.25,
+     "Rock!"
+    ],
+    [
+     102.78,
+     "Look!"
+    ],
+    [
+     103.57,
+     "Float."
+    ],
+    [
+     105.07,
+     "Float."
+    ],
+    [
+     105.75,
+     "Float."
+    ],
+    [
+     106.43,
+     "Float."
+    ],
+    [
+     108.26,
+     "Say it with me."
+    ],
+    [
+     109.72,
+     "Float!"
+    ],
+    [
+     113.06,
+     "Again!"
+    ],
+    [
+     113.93,
+     "Float!"
+    ],
+    [
+     117.56,
+     "Great!"
+    ],
+    [
+     117.99,
+     "Stay up in the air."
+    ],
+    [
+     119.36,
+     "Float!"
+    ],
+    [
+     120.94,
+     "Look!"
+    ],
+    [
+     121.61,
+     "A star."
+    ],
+    [
+     123.1,
+     "Star."
+    ],
+    [
+     123.73,
+     "Star."
+    ],
+    [
+     124.36,
+     "Star."
+    ],
+    [
+     126.13,
+     "Say it with me."
+    ],
+    [
+     127.63,
+     "Star!"
+    ],
+    [
+     130.88,
+     "Again!"
+    ],
+    [
+     131.77,
+     "Star!"
+    ],
+    [
+     135.26,
+     "Great!"
+    ],
+    [
+     135.72,
+     "A small bright light in the night sky."
+    ],
+    [
+     138.61,
+     "Star!"
+    ],
+    [
+     140.14,
+     "Let's say them again."
+    ],
+    [
+     142.4,
+     "Rock!"
+    ],
+    [
+     145.23,
+     "Float!"
+    ],
+    [
+     148.0,
+     "Star!"
+    ],
+    [
+     151.0,
+     "Quick check."
+    ],
+    [
+     151.94,
+     "Pause the video and choose."
+    ],
+    [
+     155.44,
+     "Moon!"
+    ],
+    [
+     156.06,
+     "Well done."
+    ],
+    [
+     157.84,
+     "Now let's make a sentence."
+    ],
+    [
+     159.76,
+     "Next, we jumped on the Moon."
+    ],
+    [
+     163.18,
+     "Next, we jumped on the Moon."
+    ],
+    [
+     168.15,
+     "First, we got into the rocket."
+    ],
+    [
+     170.92,
+     "Your turn."
+    ],
+    [
+     171.65,
+     "First, we got into the rocket."
+    ],
+    [
+     177.17,
+     "Yes!"
+    ],
+    [
+     177.46,
+     "First, we got into the rocket."
+    ],
+    [
+     180.57,
+     "Then we flew to the Moon."
+    ],
+    [
+     183.24,
+     "Your turn."
+    ],
+    [
+     183.98,
+     "Then we flew to the Moon."
+    ],
+    [
+     189.16,
+     "Yes!"
+    ],
+    [
+     189.47,
+     "Then we flew to the Moon."
+    ],
+    [
+     192.37,
+     "We collected some rocks."
+    ],
+    [
+     194.94,
+     "Your turn."
+    ],
+    [
+     195.68,
+     "We collected some rocks."
+    ],
+    [
+     200.81,
+     "Yes!"
+    ],
+    [
+     201.14,
+     "We collected some rocks."
+    ],
+    [
+     204.05,
+     "Listen and point."
+    ],
+    [
+     205.35,
+     "Where is the picture?"
+    ],
+    [
+     207.51,
+     "Point to the moon."
+    ],
+    [
+     208.99,
+     "The moon."
+    ],
+    [
+     211.68,
+     "Here it is!"
+    ],
+    [
+     212.75,
+     "The moon."
+    ],
+    [
+     214.18,
+     "Point to the rocket."
+    ],
+    [
+     215.7,
+     "The rocket."
+    ],
+    [
+     218.48,
+     "Here it is!"
+    ],
+    [
+     219.49,
+     "The rocket."
+    ],
+    [
+     221.05,
+     "Point to the astronaut."
+    ],
+    [
+     222.87,
+     "The astronaut."
+    ],
+    [
+     225.93,
+     "Here it is!"
+    ],
+    [
+     226.85,
+     "The astronaut."
+    ],
+    [
+     228.57,
+     "Point to the rock."
+    ],
+    [
+     229.99,
+     "The rock."
+    ],
+    [
+     232.64,
+     "Here it is!"
+    ],
+    [
+     233.69,
+     "The rock."
+    ],
+    [
+     235.1,
+     "Point to float."
+    ],
+    [
+     236.56,
+     "Float."
+    ],
+    [
+     239.1,
+     "Here it is!"
+    ],
+    [
+     240.3,
+     "Float."
+    ],
+    [
+     241.51,
+     "Point to the star."
+    ],
+    [
+     242.98,
+     "The star."
+    ],
+    [
+     245.66,
+     "Here it is!"
+    ],
+    [
+     246.74,
+     "The star."
+    ],
+    [
+     248.18,
+     "Now listen to a little story."
+    ],
+    [
+     250.35,
+     "First, Mia and Leo put on their spacesuits and climbed into the rocket."
+    ],
+    [
+     256.22,
+     "Say it with me."
+    ],
+    [
+     257.33,
+     "First, Mia and Leo put on their spacesuits and climbed into the rocket."
+    ],
+    [
+     265.55,
+     "Then the rocket zoomed up into the sky."
+    ],
+    [
+     268.46,
+     "Mia and Leo floated in the rocket!"
+    ],
+    [
+     271.54,
+     "Say it with me."
+    ],
+    [
+     272.66,
+     "Then the rocket zoomed up into the sky."
+    ],
+    [
+     275.57,
+     "Mia and Leo floated in the rocket!"
+    ],
+    [
+     281.05,
+     "Next, they landed on the Moon."
+    ],
+    [
+     283.25,
+     "It was grey and rocky."
+    ],
+    [
+     285.41,
+     "Say it with me."
+    ],
+    [
+     286.5,
+     "Next, they landed on the Moon."
+    ],
+    [
+     288.69,
+     "It was grey and rocky."
+    ],
+    [
+     293.25,
+     "They jumped very high and collected some rocks."
+    ],
+    [
+     297.34,
+     "Say it with me."
+    ],
+    [
+     298.48,
+     "They jumped very high and collected some rocks."
+    ],
+    [
+     305.03,
+     "At the end, they looked at the Earth and said, ‘Let's go home!’"
+    ],
+    [
+     309.7,
+     "Say it with me."
+    ],
+    [
+     310.79,
+     "At the end, they looked at the Earth and said, ‘Let's go home!’"
+    ],
+    [
+     318.28,
+     "One more question."
+    ],
+    [
+     319.69,
+     "Pause the video and choose."
+    ],
+    [
+     323.21,
+     "Their spacesuits!"
+    ],
+    [
+     324.64,
+     "Well done."
+    ],
+    [
+     326.04,
+     "Let's say all our words again."
+    ],
+    [
+     328.85,
+     "Moon!"
+    ],
+    [
+     331.56,
+     "Rocket!"
+    ],
+    [
+     334.31,
+     "Astronaut!"
+    ],
+    [
+     337.27,
+     "Rock!"
+    ],
+    [
+     339.98,
+     "Float!"
+    ],
+    [
+     342.65,
+     "Star!"
+    ],
+    [
+     345.65,
+     "One more time!"
+    ],
+    [
+     347.88,
+     "Moon!"
+    ],
+    [
+     350.47,
+     "Rocket!"
+    ],
+    [
+     352.97,
+     "Astronaut!"
+    ],
+    [
+     355.73,
+     "Rock!"
+    ],
+    [
+     358.14,
+     "Float!"
+    ],
+    [
+     360.69,
+     "Star!"
+    ],
+    [
+     363.43,
+     "What did we learn today?"
+    ],
+    [
+     365.61,
+     "New words: moon, rocket, astronaut, rock, float, star."
+    ],
+    [
+     370.09,
+     "We said: Next, we jumped on the Moon."
+    ],
+    [
+     373.28,
+     "And we read: Our trip to the Moon."
+    ],
+    [
+     376.32,
+     "You did a great job!"
+    ],
+    [
+     377.83,
+     "Goodbye!"
+    ],
+    [
+     378.43,
+     "See you next time!"
+    ],
+    [
+     380.95,
+     "Well done, shining star! Now practise lesson 4.6 on Camday."
+    ]
+   ],
+   "times": {
+    "4.6-k1": 154.39,
+    "4.6-k2": 322.16
+   },
+   "chapters": [
+    [
+     8.13,
+     "Our trip to the Moon"
+    ],
+    [
+     15.06,
+     "Moon"
+    ],
+    [
+     34.05,
+     "Rocket"
+    ],
+    [
+     53.08,
+     "Astronaut"
+    ],
+    [
+     73.75,
+     "Say them again"
+    ],
+    [
+     84.82,
+     "Rock"
+    ],
+    [
+     102.53,
+     "Float"
+    ],
+    [
+     120.69,
+     "Star"
+    ],
+    [
+     139.89,
+     "Say them again"
+    ],
+    [
+     150.75,
+     "Quick check"
+    ],
+    [
+     157.59,
+     "First, then, next, at the end"
+    ],
+    [
+     167.9,
+     "Say it with me"
+    ],
+    [
+     180.32,
+     "Say it with me"
+    ],
+    [
+     192.12,
+     "Say it with me"
+    ],
+    [
+     203.8,
+     "Listen and point"
+    ],
+    [
+     247.93,
+     "Our trip to the Moon"
+    ],
+    [
+     265.3,
+     "Our trip to the Moon"
+    ],
+    [
+     280.8,
+     "Our trip to the Moon"
+    ],
+    [
+     293.0,
+     "Our trip to the Moon"
+    ],
+    [
+     304.78,
+     "Our trip to the Moon"
+    ],
+    [
+     318.03,
+     "Your turn"
+    ],
+    [
+     325.79,
+     "All our words"
+    ],
+    [
+     363.18,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "4.6-k1": 139.89,
+    "4.6-k2": 304.78
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
