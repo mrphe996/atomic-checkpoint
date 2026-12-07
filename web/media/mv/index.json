@@ -407597,6 +407597,910 @@
    },
    "up": true,
    "burned": true
+  },
+  "1.0": {
+   "src": "media/mv/e2/1-0.mp4?v=18318531",
+   "poster": "media/mv/e2/1-0_poster.jpg",
+   "srt": "media/mv/e2/1-0.srt",
+   "dur": 378.07,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.42,
+     "I'm Wally."
+    ],
+    [
+     3.22,
+     "Stage 2 English."
+    ],
+    [
+     4.49,
+     "Starter: Welcome!"
+    ],
+    [
+     7.13,
+     "Hello!"
+    ],
+    [
+     7.6,
+     "Today we learn: Welcome."
+    ],
+    [
+     10.01,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     13.44,
+     "Look!"
+    ],
+    [
+     14.2,
+     "Hello."
+    ],
+    [
+     15.67,
+     "Hello."
+    ],
+    [
+     16.34,
+     "Hello."
+    ],
+    [
+     17.0,
+     "Hello."
+    ],
+    [
+     18.82,
+     "Say it with me."
+    ],
+    [
+     20.27,
+     "Hello!"
+    ],
+    [
+     23.6,
+     "Again!"
+    ],
+    [
+     24.5,
+     "Hello!"
+    ],
+    [
+     28.14,
+     "Great!"
+    ],
+    [
+     28.6,
+     "What you say when you meet someone."
+    ],
+    [
+     31.29,
+     "Hello!"
+    ],
+    [
+     32.9,
+     "Look!"
+    ],
+    [
+     33.54,
+     "Goodbye."
+    ],
+    [
+     35.11,
+     "Goodbye."
+    ],
+    [
+     35.83,
+     "Goodbye."
+    ],
+    [
+     36.54,
+     "Goodbye."
+    ],
+    [
+     38.41,
+     "Say it with me."
+    ],
+    [
+     39.78,
+     "Goodbye!"
+    ],
+    [
+     43.27,
+     "Again!"
+    ],
+    [
+     44.05,
+     "Goodbye!"
+    ],
+    [
+     47.85,
+     "Great!"
+    ],
+    [
+     48.3,
+     "What you say when you go."
+    ],
+    [
+     50.19,
+     "Goodbye!"
+    ],
+    [
+     51.94,
+     "Look!"
+    ],
+    [
+     52.56,
+     "A friend."
+    ],
+    [
+     54.22,
+     "Friend."
+    ],
+    [
+     54.93,
+     "Friend."
+    ],
+    [
+     55.64,
+     "Friend."
+    ],
+    [
+     57.49,
+     "Say it with me."
+    ],
+    [
+     58.79,
+     "Friend!"
+    ],
+    [
+     62.15,
+     "Again!"
+    ],
+    [
+     62.94,
+     "Friend!"
+    ],
+    [
+     66.62,
+     "Great!"
+    ],
+    [
+     67.07,
+     "A person you like and play with."
+    ],
+    [
+     69.49,
+     "Friend!"
+    ],
+    [
+     71.17,
+     "Let's say them again."
+    ],
+    [
+     73.11,
+     "Hello!"
+    ],
+    [
+     75.94,
+     "Goodbye!"
+    ],
+    [
+     78.94,
+     "Friend!"
+    ],
+    [
+     81.84,
+     "Look!"
+    ],
+    [
+     82.32,
+     "A calendar."
+    ],
+    [
+     83.92,
+     "Calendar."
+    ],
+    [
+     84.7,
+     "Calendar."
+    ],
+    [
+     85.48,
+     "Calendar."
+    ],
+    [
+     87.41,
+     "Say it with me."
+    ],
+    [
+     88.79,
+     "Calendar!"
+    ],
+    [
+     92.36,
+     "Again!"
+    ],
+    [
+     93.1,
+     "Calendar!"
+    ],
+    [
+     96.95,
+     "Great!"
+    ],
+    [
+     97.41,
+     "It shows the days and months."
+    ],
+    [
+     99.63,
+     "Calendar!"
+    ],
+    [
+     101.47,
+     "Look!"
+    ],
+    [
+     102.11,
+     "A cake."
+    ],
+    [
+     103.56,
+     "Cake."
+    ],
+    [
+     104.22,
+     "Cake."
+    ],
+    [
+     104.88,
+     "Cake."
+    ],
+    [
+     106.68,
+     "Say it with me."
+    ],
+    [
+     108.11,
+     "Cake!"
+    ],
+    [
+     111.33,
+     "Again!"
+    ],
+    [
+     112.24,
+     "Cake!"
+    ],
+    [
+     115.75,
+     "Great!"
+    ],
+    [
+     116.19,
+     "A sweet food for a birthday."
+    ],
+    [
+     118.26,
+     "Cake!"
+    ],
+    [
+     119.78,
+     "Look!"
+    ],
+    [
+     120.45,
+     "A phone."
+    ],
+    [
+     122.07,
+     "Phone."
+    ],
+    [
+     122.73,
+     "Phone."
+    ],
+    [
+     123.39,
+     "Phone."
+    ],
+    [
+     125.2,
+     "Say it with me."
+    ],
+    [
+     126.69,
+     "Phone!"
+    ],
+    [
+     130.04,
+     "Again!"
+    ],
+    [
+     130.93,
+     "Phone!"
+    ],
+    [
+     134.57,
+     "Great!"
+    ],
+    [
+     135.04,
+     "You talk to people with it."
+    ],
+    [
+     137.14,
+     "Phone!"
+    ],
+    [
+     138.76,
+     "Let's say them again."
+    ],
+    [
+     141.01,
+     "Calendar!"
+    ],
+    [
+     144.03,
+     "Cake!"
+    ],
+    [
+     146.89,
+     "Phone!"
+    ],
+    [
+     149.77,
+     "Quick check."
+    ],
+    [
+     150.69,
+     "Pause the video and choose."
+    ],
+    [
+     154.18,
+     "Hello!"
+    ],
+    [
+     154.84,
+     "Well done."
+    ],
+    [
+     156.51,
+     "Now let's make a sentence."
+    ],
+    [
+     158.47,
+     "This is my friend."
+    ],
+    [
+     159.83,
+     "Her name is Ana."
+    ],
+    [
+     161.03,
+     "She likes flowers."
+    ],
+    [
+     163.74,
+     "This is my friend."
+    ],
+    [
+     165.1,
+     "Her name is Ana."
+    ],
+    [
+     166.3,
+     "She likes flowers."
+    ],
+    [
+     170.4,
+     "This is my friend."
+    ],
+    [
+     172.84,
+     "Your turn."
+    ],
+    [
+     173.65,
+     "This is my friend."
+    ],
+    [
+     178.45,
+     "Yes!"
+    ],
+    [
+     178.84,
+     "This is my friend."
+    ],
+    [
+     181.51,
+     "Hello!"
+    ],
+    [
+     182.26,
+     "Goodbye!"
+    ],
+    [
+     183.82,
+     "Your turn."
+    ],
+    [
+     184.73,
+     "Hello!"
+    ],
+    [
+     185.28,
+     "Goodbye!"
+    ],
+    [
+     189.36,
+     "Yes!"
+    ],
+    [
+     189.8,
+     "Hello!"
+    ],
+    [
+     190.46,
+     "Goodbye!"
+    ],
+    [
+     192.29,
+     "My birthday is on the 3rd of May."
+    ],
+    [
+     195.42,
+     "Your turn."
+    ],
+    [
+     196.21,
+     "My birthday is on the 3rd of May."
+    ],
+    [
+     202.19,
+     "Yes!"
+    ],
+    [
+     202.49,
+     "My birthday is on the 3rd of May."
+    ],
+    [
+     205.96,
+     "Listen and point."
+    ],
+    [
+     207.26,
+     "Where is the picture?"
+    ],
+    [
+     209.41,
+     "Point to hello."
+    ],
+    [
+     210.9,
+     "Hello."
+    ],
+    [
+     213.45,
+     "Here it is!"
+    ],
+    [
+     214.65,
+     "Hello."
+    ],
+    [
+     215.86,
+     "Point to goodbye."
+    ],
+    [
+     217.36,
+     "Goodbye."
+    ],
+    [
+     220.02,
+     "Here it is!"
+    ],
+    [
+     221.12,
+     "Goodbye."
+    ],
+    [
+     222.47,
+     "Point to the friend."
+    ],
+    [
+     223.96,
+     "The friend."
+    ],
+    [
+     226.73,
+     "Here it is!"
+    ],
+    [
+     227.71,
+     "The friend."
+    ],
+    [
+     229.23,
+     "Point to the calendar."
+    ],
+    [
+     230.92,
+     "The calendar."
+    ],
+    [
+     233.87,
+     "Here it is!"
+    ],
+    [
+     234.82,
+     "The calendar."
+    ],
+    [
+     236.5,
+     "Point to the cake."
+    ],
+    [
+     237.99,
+     "The cake."
+    ],
+    [
+     240.68,
+     "Here it is!"
+    ],
+    [
+     241.75,
+     "The cake."
+    ],
+    [
+     243.18,
+     "Point to the phone."
+    ],
+    [
+     244.64,
+     "The phone."
+    ],
+    [
+     247.37,
+     "Here it is!"
+    ],
+    [
+     248.39,
+     "The phone."
+    ],
+    [
+     249.88,
+     "Now listen to a little story."
+    ],
+    [
+     252.02,
+     "Amara says: Hello!"
+    ],
+    [
+     253.35,
+     "This is my friend."
+    ],
+    [
+     254.68,
+     "Her name is Rani."
+    ],
+    [
+     255.94,
+     "R-A-N-I."
+    ],
+    [
+     257.08,
+     "Say it with me."
+    ],
+    [
+     258.18,
+     "Hello!"
+    ],
+    [
+     258.62,
+     "This is my friend."
+    ],
+    [
+     259.95,
+     "Her name is Rani."
+    ],
+    [
+     261.2,
+     "R-A-N-I."
+    ],
+    [
+     264.74,
+     "Rani says: Hello!"
+    ],
+    [
+     266.01,
+     "I like flowers and trees."
+    ],
+    [
+     268.43,
+     "Say it with me."
+    ],
+    [
+     269.53,
+     "Hello!"
+    ],
+    [
+     269.98,
+     "I like flowers and trees."
+    ],
+    [
+     274.77,
+     "Amara says: I like football and ice cream."
+    ],
+    [
+     278.48,
+     "Say it with me."
+    ],
+    [
+     279.6,
+     "I like football and ice cream."
+    ],
+    [
+     284.79,
+     "Rani says: My birthday is on the 3rd of May."
+    ],
+    [
+     288.16,
+     "I love birthday cake!"
+    ],
+    [
+     290.32,
+     "Say it with me."
+    ],
+    [
+     291.47,
+     "My birthday is on the 3rd of May."
+    ],
+    [
+     294.0,
+     "I love birthday cake!"
+    ],
+    [
+     298.56,
+     "Amara says: Goodbye, Rani!"
+    ],
+    [
+     300.53,
+     "See you tomorrow."
+    ],
+    [
+     302.36,
+     "Say it with me."
+    ],
+    [
+     303.5,
+     "Goodbye, Rani!"
+    ],
+    [
+     304.57,
+     "See you tomorrow."
+    ],
+    [
+     308.82,
+     "One more question."
+    ],
+    [
+     310.2,
+     "Pause the video and choose."
+    ],
+    [
+     313.68,
+     "Rani!"
+    ],
+    [
+     314.26,
+     "Well done."
+    ],
+    [
+     315.98,
+     "Let's say all our words again."
+    ],
+    [
+     318.77,
+     "Hello!"
+    ],
+    [
+     321.45,
+     "Goodbye!"
+    ],
+    [
+     324.31,
+     "Friend!"
+    ],
+    [
+     327.04,
+     "Calendar!"
+    ],
+    [
+     329.88,
+     "Cake!"
+    ],
+    [
+     332.63,
+     "Phone!"
+    ],
+    [
+     335.34,
+     "One more time!"
+    ],
+    [
+     337.18,
+     "Hello!"
+    ],
+    [
+     339.56,
+     "Goodbye!"
+    ],
+    [
+     342.21,
+     "Friend!"
+    ],
+    [
+     344.75,
+     "Calendar!"
+    ],
+    [
+     347.31,
+     "Cake!"
+    ],
+    [
+     349.77,
+     "Phone!"
+    ],
+    [
+     352.19,
+     "What did we learn today?"
+    ],
+    [
+     354.76,
+     "New words: hello, goodbye, friend, calendar, cake, phone."
+    ],
+    [
+     359.56,
+     "We said: This is my friend."
+    ],
+    [
+     361.57,
+     "Her name is Ana."
+    ],
+    [
+     362.75,
+     "She likes flowers."
+    ],
+    [
+     364.64,
+     "And we read: Meet my friend."
+    ],
+    [
+     367.45,
+     "You did a great job!"
+    ],
+    [
+     368.86,
+     "Goodbye!"
+    ],
+    [
+     369.43,
+     "See you next time!"
+    ],
+    [
+     371.86,
+     "Well done, shining star! Now practise the Starter on Camday."
+    ]
+   ],
+   "times": {
+    "1.0-k1": 153.13,
+    "1.0-k2": 312.63
+   },
+   "chapters": [
+    [
+     6.88,
+     "Welcome!"
+    ],
+    [
+     13.19,
+     "Hello"
+    ],
+    [
+     32.65,
+     "Goodbye"
+    ],
+    [
+     51.69,
+     "Friend"
+    ],
+    [
+     70.92,
+     "Say them again"
+    ],
+    [
+     81.59,
+     "Calendar"
+    ],
+    [
+     101.22,
+     "Cake"
+    ],
+    [
+     119.53,
+     "Phone"
+    ],
+    [
+     138.51,
+     "Say them again"
+    ],
+    [
+     149.51,
+     "Quick check"
+    ],
+    [
+     156.26,
+     "Her name is… / My birthday is on…"
+    ],
+    [
+     170.15,
+     "Say it with me"
+    ],
+    [
+     181.26,
+     "Say it with me"
+    ],
+    [
+     192.04,
+     "Say it with me"
+    ],
+    [
+     205.71,
+     "Listen and point"
+    ],
+    [
+     249.63,
+     "Meet my friend"
+    ],
+    [
+     264.49,
+     "Meet my friend"
+    ],
+    [
+     274.52,
+     "Meet my friend"
+    ],
+    [
+     284.54,
+     "Meet my friend"
+    ],
+    [
+     298.31,
+     "Meet my friend"
+    ],
+    [
+     308.57,
+     "Your turn"
+    ],
+    [
+     315.73,
+     "All our words"
+    ],
+    [
+     351.94,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "1.0-k1": 138.51,
+    "1.0-k2": 298.31
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
