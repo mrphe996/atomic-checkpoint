@@ -414341,6 +414341,894 @@
    },
    "up": true,
    "burned": true
+  },
+  "3.6": {
+   "src": "media/mv/e2/3-6.mp4?v=19129269",
+   "poster": "media/mv/e2/3-6_poster.jpg",
+   "srt": "media/mv/e2/3-6.srt",
+   "dur": 367.73,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.51,
+     "I'm Wally."
+    ],
+    [
+     3.33,
+     "Stage 2 English."
+    ],
+    [
+     4.66,
+     "Lesson 3.6: Bear and Turtle."
+    ],
+    [
+     8.28,
+     "Hello!"
+    ],
+    [
+     8.74,
+     "Today we learn: Bear and Turtle."
+    ],
+    [
+     11.72,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.19,
+     "Look!"
+    ],
+    [
+     15.9,
+     "A bear."
+    ],
+    [
+     17.45,
+     "Bear."
+    ],
+    [
+     18.04,
+     "Bear."
+    ],
+    [
+     18.63,
+     "Bear."
+    ],
+    [
+     20.37,
+     "Say it with me."
+    ],
+    [
+     21.86,
+     "Bear!"
+    ],
+    [
+     25.11,
+     "Again!"
+    ],
+    [
+     26.01,
+     "Bear!"
+    ],
+    [
+     29.52,
+     "Great!"
+    ],
+    [
+     29.98,
+     "A big strong animal with brown fur."
+    ],
+    [
+     32.66,
+     "Bear!"
+    ],
+    [
+     34.19,
+     "Look!"
+    ],
+    [
+     34.76,
+     "A turtle."
+    ],
+    [
+     36.33,
+     "Turtle."
+    ],
+    [
+     37.04,
+     "Turtle."
+    ],
+    [
+     37.76,
+     "Turtle."
+    ],
+    [
+     39.62,
+     "Say it with me."
+    ],
+    [
+     41.05,
+     "Turtle!"
+    ],
+    [
+     44.46,
+     "Again!"
+    ],
+    [
+     45.25,
+     "Turtle!"
+    ],
+    [
+     48.92,
+     "Great!"
+    ],
+    [
+     49.37,
+     "A slow animal with a hard shell."
+    ],
+    [
+     51.78,
+     "Turtle!"
+    ],
+    [
+     53.46,
+     "Look!"
+    ],
+    [
+     54.19,
+     "Race."
+    ],
+    [
+     55.47,
+     "Race."
+    ],
+    [
+     56.1,
+     "Race."
+    ],
+    [
+     56.73,
+     "Race."
+    ],
+    [
+     58.51,
+     "Say it with me."
+    ],
+    [
+     60.02,
+     "Race!"
+    ],
+    [
+     63.27,
+     "Again!"
+    ],
+    [
+     64.22,
+     "Race!"
+    ],
+    [
+     67.76,
+     "Great!"
+    ],
+    [
+     68.21,
+     "See who is the fastest."
+    ],
+    [
+     69.96,
+     "Race!"
+    ],
+    [
+     71.49,
+     "Let's say them again."
+    ],
+    [
+     73.48,
+     "Bear!"
+    ],
+    [
+     76.4,
+     "Turtle!"
+    ],
+    [
+     79.37,
+     "Race!"
+    ],
+    [
+     82.43,
+     "Look!"
+    ],
+    [
+     83.13,
+     "A pond."
+    ],
+    [
+     84.68,
+     "Pond."
+    ],
+    [
+     85.33,
+     "Pond."
+    ],
+    [
+     85.98,
+     "Pond."
+    ],
+    [
+     87.79,
+     "Say it with me."
+    ],
+    [
+     89.27,
+     "Pond!"
+    ],
+    [
+     92.51,
+     "Again!"
+    ],
+    [
+     93.44,
+     "Pond!"
+    ],
+    [
+     96.97,
+     "Great!"
+    ],
+    [
+     97.51,
+     "A small lake."
+    ],
+    [
+     98.69,
+     "Pond!"
+    ],
+    [
+     100.29,
+     "Look!"
+    ],
+    [
+     101.0,
+     "Clever."
+    ],
+    [
+     102.55,
+     "Clever."
+    ],
+    [
+     103.23,
+     "Clever."
+    ],
+    [
+     103.9,
+     "Clever."
+    ],
+    [
+     105.73,
+     "Say it with me."
+    ],
+    [
+     107.16,
+     "Clever!"
+    ],
+    [
+     110.57,
+     "Again!"
+    ],
+    [
+     111.34,
+     "Clever!"
+    ],
+    [
+     114.97,
+     "Great!"
+    ],
+    [
+     115.44,
+     "Good at thinking."
+    ],
+    [
+     116.78,
+     "Clever!"
+    ],
+    [
+     118.48,
+     "Look!"
+    ],
+    [
+     119.31,
+     "Fast."
+    ],
+    [
+     120.7,
+     "Fast."
+    ],
+    [
+     121.33,
+     "Fast."
+    ],
+    [
+     121.97,
+     "Fast."
+    ],
+    [
+     123.75,
+     "Say it with me."
+    ],
+    [
+     125.22,
+     "Fast!"
+    ],
+    [
+     128.46,
+     "Again!"
+    ],
+    [
+     129.38,
+     "Fast!"
+    ],
+    [
+     132.9,
+     "Great!"
+    ],
+    [
+     133.4,
+     "Quick, not slow."
+    ],
+    [
+     134.74,
+     "Fast!"
+    ],
+    [
+     136.31,
+     "Let's say them again."
+    ],
+    [
+     138.31,
+     "Pond!"
+    ],
+    [
+     141.22,
+     "Clever!"
+    ],
+    [
+     144.19,
+     "Fast!"
+    ],
+    [
+     147.13,
+     "Quick check."
+    ],
+    [
+     148.07,
+     "Pause the video and choose."
+    ],
+    [
+     151.59,
+     "Bear!"
+    ],
+    [
+     152.22,
+     "Well done."
+    ],
+    [
+     154.04,
+     "Now let's make a sentence."
+    ],
+    [
+     155.99,
+     "Bear is big."
+    ],
+    [
+     156.89,
+     "Turtle is clever."
+    ],
+    [
+     159.52,
+     "Bear is big."
+    ],
+    [
+     160.49,
+     "Turtle is clever."
+    ],
+    [
+     164.6,
+     "Let's have a race!"
+    ],
+    [
+     166.9,
+     "Your turn."
+    ],
+    [
+     167.63,
+     "Let's have a race!"
+    ],
+    [
+     172.3,
+     "Yes!"
+    ],
+    [
+     172.64,
+     "Let's have a race!"
+    ],
+    [
+     175.15,
+     "I'm faster than you!"
+    ],
+    [
+     177.63,
+     "Your turn."
+    ],
+    [
+     178.42,
+     "I'm faster than you!"
+    ],
+    [
+     183.34,
+     "Yes!"
+    ],
+    [
+     183.7,
+     "I'm faster than you!"
+    ],
+    [
+     186.46,
+     "Turtle is slow, but clever."
+    ],
+    [
+     189.08,
+     "Your turn."
+    ],
+    [
+     189.83,
+     "Turtle is slow, but clever."
+    ],
+    [
+     195.2,
+     "Yes!"
+    ],
+    [
+     195.5,
+     "Turtle is slow, but clever."
+    ],
+    [
+     198.46,
+     "Listen and point."
+    ],
+    [
+     199.74,
+     "Where is the picture?"
+    ],
+    [
+     201.86,
+     "Point to the bear."
+    ],
+    [
+     203.32,
+     "The bear."
+    ],
+    [
+     206.0,
+     "Here it is!"
+    ],
+    [
+     207.05,
+     "The bear."
+    ],
+    [
+     208.46,
+     "Point to the turtle."
+    ],
+    [
+     209.99,
+     "The turtle."
+    ],
+    [
+     212.78,
+     "Here it is!"
+    ],
+    [
+     213.8,
+     "The turtle."
+    ],
+    [
+     215.38,
+     "Point to race."
+    ],
+    [
+     216.83,
+     "Race."
+    ],
+    [
+     219.3,
+     "Here it is!"
+    ],
+    [
+     220.57,
+     "Race."
+    ],
+    [
+     221.69,
+     "Point to the pond."
+    ],
+    [
+     223.2,
+     "The pond."
+    ],
+    [
+     225.9,
+     "Here it is!"
+    ],
+    [
+     226.96,
+     "The pond."
+    ],
+    [
+     228.37,
+     "Point to clever."
+    ],
+    [
+     229.79,
+     "Clever."
+    ],
+    [
+     232.36,
+     "Here it is!"
+    ],
+    [
+     233.47,
+     "Clever."
+    ],
+    [
+     234.73,
+     "Point to fast."
+    ],
+    [
+     236.16,
+     "Fast."
+    ],
+    [
+     238.62,
+     "Here it is!"
+    ],
+    [
+     239.9,
+     "Fast."
+    ],
+    [
+     241.03,
+     "Now listen to a little story."
+    ],
+    [
+     243.14,
+     "Bear says: I am big and fast."
+    ],
+    [
+     245.26,
+     "Let's have a race, Turtle!"
+    ],
+    [
+     247.7,
+     "Say it with me."
+    ],
+    [
+     248.76,
+     "I am big and fast."
+    ],
+    [
+     250.04,
+     "Let's have a race, Turtle!"
+    ],
+    [
+     254.84,
+     "Turtle says: Okay, Bear."
+    ],
+    [
+     256.6,
+     "Let's race to the pond."
+    ],
+    [
+     258.84,
+     "Say it with me."
+    ],
+    [
+     259.9,
+     "Okay, Bear."
+    ],
+    [
+     260.68,
+     "Let's race to the pond."
+    ],
+    [
+     265.25,
+     "Bear says: Ha!"
+    ],
+    [
+     266.25,
+     "You are so slow."
+    ],
+    [
+     267.4,
+     "I can stop and have a sleep."
+    ],
+    [
+     269.96,
+     "Say it with me."
+    ],
+    [
+     271.06,
+     "Ha!"
+    ],
+    [
+     271.27,
+     "You are so slow."
+    ],
+    [
+     272.44,
+     "I can stop and have a sleep."
+    ],
+    [
+     277.44,
+     "Turtle says: I am slow, but I don't stop."
+    ],
+    [
+     280.36,
+     "Step, step, step."
+    ],
+    [
+     282.13,
+     "Say it with me."
+    ],
+    [
+     283.2,
+     "I am slow, but I don't stop."
+    ],
+    [
+     285.2,
+     "Step, step, step."
+    ],
+    [
+     289.37,
+     "Animals say: Look!"
+    ],
+    [
+     290.72,
+     "Turtle is at the pond."
+    ],
+    [
+     292.38,
+     "Turtle wins!"
+    ],
+    [
+     293.84,
+     "Say it with me."
+    ],
+    [
+     294.96,
+     "Look!"
+    ],
+    [
+     295.33,
+     "Turtle is at the pond."
+    ],
+    [
+     296.97,
+     "Turtle wins!"
+    ],
+    [
+     300.81,
+     "One more question."
+    ],
+    [
+     302.18,
+     "Pause the video and choose."
+    ],
+    [
+     305.63,
+     "Bear!"
+    ],
+    [
+     306.25,
+     "Well done."
+    ],
+    [
+     308.03,
+     "Let's say all our words again."
+    ],
+    [
+     310.87,
+     "Bear!"
+    ],
+    [
+     313.7,
+     "Turtle!"
+    ],
+    [
+     316.39,
+     "Race!"
+    ],
+    [
+     319.0,
+     "Pond!"
+    ],
+    [
+     321.76,
+     "Clever!"
+    ],
+    [
+     324.38,
+     "Fast!"
+    ],
+    [
+     327.13,
+     "One more time!"
+    ],
+    [
+     328.94,
+     "Bear!"
+    ],
+    [
+     331.5,
+     "Turtle!"
+    ],
+    [
+     333.95,
+     "Race!"
+    ],
+    [
+     336.64,
+     "Pond!"
+    ],
+    [
+     339.2,
+     "Clever!"
+    ],
+    [
+     341.63,
+     "Fast!"
+    ],
+    [
+     344.25,
+     "What did we learn today?"
+    ],
+    [
+     346.59,
+     "New words: bear, turtle, race, pond, clever, fast."
+    ],
+    [
+     350.73,
+     "We said: Bear is big."
+    ],
+    [
+     352.25,
+     "Turtle is clever."
+    ],
+    [
+     354.02,
+     "And we read: The big race."
+    ],
+    [
+     356.79,
+     "You did a great job!"
+    ],
+    [
+     358.29,
+     "Goodbye!"
+    ],
+    [
+     358.89,
+     "See you next time!"
+    ],
+    [
+     361.39,
+     "Well done, shining star! Now practise lesson 3.6 on Camday."
+    ]
+   ],
+   "times": {
+    "3.6-k1": 150.54,
+    "3.6-k2": 304.58
+   },
+   "chapters": [
+    [
+     8.03,
+     "Bear and Turtle"
+    ],
+    [
+     14.94,
+     "Bear"
+    ],
+    [
+     33.94,
+     "Turtle"
+    ],
+    [
+     53.21,
+     "Race"
+    ],
+    [
+     71.24,
+     "Say them again"
+    ],
+    [
+     82.18,
+     "Pond"
+    ],
+    [
+     100.04,
+     "Clever"
+    ],
+    [
+     118.23,
+     "Fast"
+    ],
+    [
+     136.06,
+     "Say them again"
+    ],
+    [
+     146.88,
+     "Quick check"
+    ],
+    [
+     153.79,
+     "Let's… / I'm faster than you!"
+    ],
+    [
+     164.35,
+     "Say it with me"
+    ],
+    [
+     174.91,
+     "Say it with me"
+    ],
+    [
+     186.21,
+     "Say it with me"
+    ],
+    [
+     198.21,
+     "Listen and point"
+    ],
+    [
+     240.78,
+     "The big race"
+    ],
+    [
+     254.59,
+     "The big race"
+    ],
+    [
+     265.0,
+     "The big race"
+    ],
+    [
+     277.19,
+     "The big race"
+    ],
+    [
+     289.12,
+     "The big race"
+    ],
+    [
+     300.56,
+     "Your turn"
+    ],
+    [
+     307.78,
+     "All our words"
+    ],
+    [
+     344.0,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "3.6-k1": 136.06,
+    "3.6-k2": 289.12
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
