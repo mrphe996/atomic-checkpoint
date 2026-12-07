@@ -409337,6 +409337,874 @@
    },
    "up": true,
    "burned": true
+  },
+  "2.4": {
+   "src": "media/mv/e2/2-4.mp4?v=15142532",
+   "poster": "media/mv/e2/2-4_poster.jpg",
+   "srt": "media/mv/e2/2-4.srt",
+   "dur": 381.4,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.49,
+     "I'm Wally."
+    ],
+    [
+     3.31,
+     "Stage 2 English."
+    ],
+    [
+     4.62,
+     "Lesson 2.4: Saying where things are."
+    ],
+    [
+     8.88,
+     "Hello!"
+    ],
+    [
+     9.34,
+     "Today we learn: Saying where things are."
+    ],
+    [
+     12.95,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     16.33,
+     "Look!"
+    ],
+    [
+     16.95,
+     "Next to."
+    ],
+    [
+     18.5,
+     "Next to."
+    ],
+    [
+     19.21,
+     "Next to."
+    ],
+    [
+     19.92,
+     "Next to."
+    ],
+    [
+     21.78,
+     "Say it with me."
+    ],
+    [
+     23.16,
+     "Next to!"
+    ],
+    [
+     26.65,
+     "Again!"
+    ],
+    [
+     27.44,
+     "Next to!"
+    ],
+    [
+     31.24,
+     "Great!"
+    ],
+    [
+     31.7,
+     "At the side of something."
+    ],
+    [
+     33.6,
+     "Next to!"
+    ],
+    [
+     35.36,
+     "Look!"
+    ],
+    [
+     36.05,
+     "Between."
+    ],
+    [
+     37.7,
+     "Between."
+    ],
+    [
+     38.46,
+     "Between."
+    ],
+    [
+     39.22,
+     "Between."
+    ],
+    [
+     41.13,
+     "Say it with me."
+    ],
+    [
+     42.52,
+     "Between!"
+    ],
+    [
+     46.01,
+     "Again!"
+    ],
+    [
+     46.8,
+     "Between!"
+    ],
+    [
+     50.6,
+     "Great!"
+    ],
+    [
+     51.07,
+     "In the middle of two things."
+    ],
+    [
+     53.24,
+     "Between!"
+    ],
+    [
+     55.01,
+     "Look!"
+    ],
+    [
+     55.66,
+     "Opposite."
+    ],
+    [
+     57.39,
+     "Opposite."
+    ],
+    [
+     58.13,
+     "Opposite."
+    ],
+    [
+     58.86,
+     "Opposite."
+    ],
+    [
+     60.75,
+     "Say it with me."
+    ],
+    [
+     62.04,
+     "Opposite!"
+    ],
+    [
+     65.55,
+     "Again!"
+    ],
+    [
+     66.29,
+     "Opposite!"
+    ],
+    [
+     70.13,
+     "Great!"
+    ],
+    [
+     70.6,
+     "On the other side, facing it."
+    ],
+    [
+     72.86,
+     "Opposite!"
+    ],
+    [
+     74.71,
+     "Let's say them again."
+    ],
+    [
+     76.67,
+     "Next to!"
+    ],
+    [
+     79.7,
+     "Between!"
+    ],
+    [
+     82.77,
+     "Opposite!"
+    ],
+    [
+     85.65,
+     "Look!"
+    ],
+    [
+     86.37,
+     "Behind."
+    ],
+    [
+     87.94,
+     "Behind."
+    ],
+    [
+     88.64,
+     "Behind."
+    ],
+    [
+     89.35,
+     "Behind."
+    ],
+    [
+     91.2,
+     "Say it with me."
+    ],
+    [
+     92.63,
+     "Behind!"
+    ],
+    [
+     96.04,
+     "Again!"
+    ],
+    [
+     96.89,
+     "Behind!"
+    ],
+    [
+     100.62,
+     "Great!"
+    ],
+    [
+     101.07,
+     "At the back of something."
+    ],
+    [
+     102.97,
+     "Behind!"
+    ],
+    [
+     104.65,
+     "Look!"
+    ],
+    [
+     105.2,
+     "In front of."
+    ],
+    [
+     107.05,
+     "In front of."
+    ],
+    [
+     107.93,
+     "In front of."
+    ],
+    [
+     108.81,
+     "In front of."
+    ],
+    [
+     110.84,
+     "Say it with me."
+    ],
+    [
+     112.03,
+     "In front of!"
+    ],
+    [
+     115.74,
+     "Again!"
+    ],
+    [
+     116.38,
+     "In front of!"
+    ],
+    [
+     120.41,
+     "Great!"
+    ],
+    [
+     120.87,
+     "Before something, facing you."
+    ],
+    [
+     123.11,
+     "In front of!"
+    ],
+    [
+     125.18,
+     "Look!"
+    ],
+    [
+     125.91,
+     "Under."
+    ],
+    [
+     127.34,
+     "Under."
+    ],
+    [
+     128.01,
+     "Under."
+    ],
+    [
+     128.68,
+     "Under."
+    ],
+    [
+     130.5,
+     "Say it with me."
+    ],
+    [
+     131.89,
+     "Under!"
+    ],
+    [
+     135.2,
+     "Again!"
+    ],
+    [
+     136.03,
+     "Under!"
+    ],
+    [
+     139.61,
+     "Great!"
+    ],
+    [
+     140.08,
+     "Below something."
+    ],
+    [
+     141.34,
+     "Under!"
+    ],
+    [
+     142.96,
+     "Let's say them again."
+    ],
+    [
+     145.08,
+     "Behind!"
+    ],
+    [
+     148.23,
+     "In front of!"
+    ],
+    [
+     151.5,
+     "Under!"
+    ],
+    [
+     154.33,
+     "Quick check."
+    ],
+    [
+     155.25,
+     "Pause the video and choose."
+    ],
+    [
+     158.74,
+     "Next to!"
+    ],
+    [
+     159.61,
+     "Well done."
+    ],
+    [
+     161.25,
+     "Now let's make a sentence."
+    ],
+    [
+     163.0,
+     "It's between the bookshop and the sweet shop."
+    ],
+    [
+     167.37,
+     "It's between the bookshop and the sweet shop."
+    ],
+    [
+     173.33,
+     "Where is the gift shop?"
+    ],
+    [
+     175.55,
+     "Your turn."
+    ],
+    [
+     176.29,
+     "Where is the gift shop?"
+    ],
+    [
+     181.34,
+     "Yes!"
+    ],
+    [
+     181.67,
+     "Where is the gift shop?"
+    ],
+    [
+     184.48,
+     "It's next to the bookshop."
+    ],
+    [
+     187.2,
+     "Your turn."
+    ],
+    [
+     187.91,
+     "It's next to the bookshop."
+    ],
+    [
+     193.11,
+     "Yes!"
+    ],
+    [
+     193.4,
+     "It's next to the bookshop."
+    ],
+    [
+     196.22,
+     "Look behind the door."
+    ],
+    [
+     198.39,
+     "Your turn."
+    ],
+    [
+     199.1,
+     "Look behind the door."
+    ],
+    [
+     203.94,
+     "Yes!"
+    ],
+    [
+     204.29,
+     "Look behind the door."
+    ],
+    [
+     207.04,
+     "Listen and point."
+    ],
+    [
+     208.32,
+     "Where is the picture?"
+    ],
+    [
+     210.46,
+     "Point to next to."
+    ],
+    [
+     211.96,
+     "Next to."
+    ],
+    [
+     214.62,
+     "Here it is!"
+    ],
+    [
+     215.76,
+     "Next to."
+    ],
+    [
+     217.14,
+     "Point to between."
+    ],
+    [
+     218.68,
+     "Between."
+    ],
+    [
+     221.35,
+     "Here it is!"
+    ],
+    [
+     222.49,
+     "Between."
+    ],
+    [
+     223.87,
+     "Point to opposite."
+    ],
+    [
+     225.38,
+     "Opposite."
+    ],
+    [
+     228.09,
+     "Here it is!"
+    ],
+    [
+     229.19,
+     "Opposite."
+    ],
+    [
+     230.63,
+     "Point to behind."
+    ],
+    [
+     232.1,
+     "Behind."
+    ],
+    [
+     234.69,
+     "Here it is!"
+    ],
+    [
+     235.87,
+     "Behind."
+    ],
+    [
+     237.18,
+     "Point to in front of."
+    ],
+    [
+     238.7,
+     "In front of."
+    ],
+    [
+     241.53,
+     "Here it is!"
+    ],
+    [
+     242.52,
+     "In front of."
+    ],
+    [
+     244.15,
+     "Point to under."
+    ],
+    [
+     245.59,
+     "Under."
+    ],
+    [
+     248.11,
+     "Here it is!"
+    ],
+    [
+     249.28,
+     "Under."
+    ],
+    [
+     250.47,
+     "Now listen to a little story."
+    ],
+    [
+     252.68,
+     "Let's find the treasure!"
+    ],
+    [
+     254.51,
+     "Here is clue one."
+    ],
+    [
+     256.35,
+     "Say it with me."
+    ],
+    [
+     257.44,
+     "Let's find the treasure!"
+    ],
+    [
+     259.18,
+     "Here is clue one."
+    ],
+    [
+     263.37,
+     "Look under the teacher's chair."
+    ],
+    [
+     265.55,
+     "There is clue two!"
+    ],
+    [
+     267.37,
+     "Say it with me."
+    ],
+    [
+     268.51,
+     "Look under the teacher's chair."
+    ],
+    [
+     270.86,
+     "There is clue two!"
+    ],
+    [
+     275.17,
+     "Look in a red book."
+    ],
+    [
+     276.55,
+     "There is clue three!"
+    ],
+    [
+     278.55,
+     "Say it with me."
+    ],
+    [
+     279.67,
+     "Look in a red book."
+    ],
+    [
+     281.07,
+     "There is clue three!"
+    ],
+    [
+     285.5,
+     "Look behind the door."
+    ],
+    [
+     287.04,
+     "There is clue four!"
+    ],
+    [
+     288.99,
+     "Say it with me."
+    ],
+    [
+     290.11,
+     "Look behind the door."
+    ],
+    [
+     291.69,
+     "There is clue four!"
+    ],
+    [
+     296.06,
+     "Look in front of the window."
+    ],
+    [
+     298.18,
+     "The treasure is there."
+    ],
+    [
+     299.85,
+     "Hooray!"
+    ],
+    [
+     300.93,
+     "Say it with me."
+    ],
+    [
+     302.07,
+     "Look in front of the window."
+    ],
+    [
+     304.19,
+     "The treasure is there."
+    ],
+    [
+     305.87,
+     "Hooray!"
+    ],
+    [
+     309.35,
+     "One more question."
+    ],
+    [
+     310.72,
+     "Pause the video and choose."
+    ],
+    [
+     314.18,
+     "Under the teacher's chair!"
+    ],
+    [
+     316.19,
+     "Well done."
+    ],
+    [
+     317.52,
+     "Let's say all our words again."
+    ],
+    [
+     320.24,
+     "Next to!"
+    ],
+    [
+     323.21,
+     "Between!"
+    ],
+    [
+     326.06,
+     "Opposite!"
+    ],
+    [
+     328.88,
+     "Behind!"
+    ],
+    [
+     331.68,
+     "In front of!"
+    ],
+    [
+     334.69,
+     "Under!"
+    ],
+    [
+     337.33,
+     "One more time!"
+    ],
+    [
+     339.33,
+     "Next to!"
+    ],
+    [
+     341.94,
+     "Between!"
+    ],
+    [
+     344.56,
+     "Opposite!"
+    ],
+    [
+     347.18,
+     "Behind!"
+    ],
+    [
+     349.91,
+     "In front of!"
+    ],
+    [
+     352.96,
+     "Under!"
+    ],
+    [
+     355.39,
+     "What did we learn today?"
+    ],
+    [
+     357.68,
+     "New words: next to, between, opposite, behind, in front of, under."
+    ],
+    [
+     363.0,
+     "We said: It's between the bookshop and the sweet shop."
+    ],
+    [
+     367.54,
+     "And we read: The treasure hunt."
+    ],
+    [
+     370.35,
+     "You did a great job!"
+    ],
+    [
+     371.81,
+     "Goodbye!"
+    ],
+    [
+     372.39,
+     "See you next time!"
+    ],
+    [
+     374.86,
+     "Well done, shining star! Now practise lesson 2.4 on Camday."
+    ]
+   ],
+   "times": {
+    "2.4-k1": 157.69,
+    "2.4-k2": 313.13
+   },
+   "chapters": [
+    [
+     8.63,
+     "Saying where things are"
+    ],
+    [
+     16.08,
+     "Next to"
+    ],
+    [
+     35.11,
+     "Between"
+    ],
+    [
+     54.76,
+     "Opposite"
+    ],
+    [
+     74.46,
+     "Say them again"
+    ],
+    [
+     85.4,
+     "Behind"
+    ],
+    [
+     104.4,
+     "In front of"
+    ],
+    [
+     124.93,
+     "Under"
+    ],
+    [
+     142.71,
+     "Say them again"
+    ],
+    [
+     154.08,
+     "Quick check"
+    ],
+    [
+     161.0,
+     "Where is…? It's next to…"
+    ],
+    [
+     173.08,
+     "Say it with me"
+    ],
+    [
+     184.23,
+     "Say it with me"
+    ],
+    [
+     195.97,
+     "Say it with me"
+    ],
+    [
+     206.79,
+     "Listen and point"
+    ],
+    [
+     250.22,
+     "The treasure hunt"
+    ],
+    [
+     263.12,
+     "The treasure hunt"
+    ],
+    [
+     274.92,
+     "The treasure hunt"
+    ],
+    [
+     285.25,
+     "The treasure hunt"
+    ],
+    [
+     295.81,
+     "The treasure hunt"
+    ],
+    [
+     309.1,
+     "Your turn"
+    ],
+    [
+     317.27,
+     "All our words"
+    ],
+    [
+     355.14,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "2.4-k1": 142.71,
+    "2.4-k2": 295.81
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
