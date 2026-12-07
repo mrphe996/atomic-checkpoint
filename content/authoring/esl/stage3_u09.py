@@ -82,7 +82,7 @@ W banana | a long yellow fruit | @banana
 G Count and no-count nouns | You can count some things: one banana, two bananas. Ask How many…? You cannot count other things: rice, soup, water, milk, bread. They have no -s and no a. Ask How much…? Use some with both. | How many bananas would you like? / How much rice is there? / I'd like some soup.
 g How ___ bananas would you like? | many | much, some | You can count bananas: How many.
 g How ___ rice is in the bowl? | much | many, a | You cannot count rice: How much.
-g I'd like some ___, please. | water | waters, a water | Water has no -s and no a.
+g I'd like some ___, please. | water | waters, watering | Water has no -s and no a.
 g There are three ___ on the plate. | eggs | egg, some egg | You can count eggs: three eggs.
 g How ___ soup do you want? | much | many, a few | You cannot count soup: How much.
 g Can I have ___ apple, please? | an | some, much | One apple: an apple.

@@ -81,7 +81,7 @@ W carrot | a long orange vegetable | @carrot
 W bedtime | the time when you go to bed | @bedtime
 G will, won't; before and after | Use will + verb when you decide now. Will + not = won't. Short answers: Yes, I will. No, I won't. Use before for earlier and after for later. | I'll have an apple, please. / I won't eat sweets before dinner. / Wash your hands after you play.
 g I'm thirsty. I ___ drink some water. | will | won't, am | A decision now: will.
-g Sweets are bad for my teeth. I ___ eat any today. | won't | will, willn't | will + not = won't.
+g Sweets are bad for my teeth. I ___ eat any today. | won't | will, can | will + not = won't.
 g Will you go to bed early? Yes, I ___. | will | do, am | Yes, I will.
 g Wash your hands ___ you eat. Clean hands first! | before | after, never | Earlier: before.
 g Brush your teeth ___ breakfast. Food first, then teeth! | after | before, on | Later: after.
@@ -196,7 +196,7 @@ g ___ I colour the cover for you? | Shall | Do, Am | An offer: Shall I…?
 g Tomorrow we ___ finish the last page. | will | did, are | Future: will.
 g Your heart is ___ your body. | inside | outside, before | In your body: inside.
 g We always wash our hands ___ lunch, not after it. | before | after, inside | Earlier: before.
-g I ___ forget to drink water. I promise! | won't | will, willn't | will + not = won't.
+g I ___ forget to drink water. I promise! | won't | will, can | will + not = won't.
 T Five pages for five senses | text
 > Our class is making a book about the body. There are five teams and five senses.
 > ‘Shall I draw the eyes and ears?’ asked Linh. ‘Yes, please. I'll write about the nose,’ said Omar.
