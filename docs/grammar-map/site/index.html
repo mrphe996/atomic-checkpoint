@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CamDay ESL Grammar Map – Stage 1–9</title>
+<meta name="claude:search" content="Bảng Grammar Map của CamDay ESL cho Stage 1 đến 9 theo Cambridge Global English: mỗi dòng là một mục tiêu ngữ pháp theo Stage, Unit, Lesson, kèm nguồn trang sách và trạng thái học liệu. Người xem lọc theo stage, unit, vai trò và các mục còn thiếu video, Practice hoặc End of Unit. Một trang bảng có bộ lọc và bảng tổng hợp theo stage.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2430;--mut:#667085;--line:#e4e1d8;--card:#fff;--ok:#1f7a4d;--no:#b4432a;--warn:#8a6100;--acc:#2f5fd0}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e6e1;--mut:#9aa3b2;--line:#2b2f37;--card:#1b1e24;--ok:#58c08a;--no:#f08a6e;--warn:#e0b450;--acc:#8fb0ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}p.lead{color:var(--mut);margin:0 0 16px;max-width:900px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>CamDay ESL Grammar Map · Stage 1–9</h1>
+<p class="lead">Mỗi dòng là một mục tiêu ngữ pháp học sinh cần làm được, đối chiếu với Cambridge Global English Learner’s Book (2nd edition) của từng stage. Cột học liệu cho biết CamDay đã có gì cho mục tiêu đó. Lập ngày 8/12/2026.</p>
+
+<style>
+.sum{overflow-x:auto;margin:0 0 18px}.sum table{border-collapse:collapse;min-width:720px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sum th,.sum td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.sum th:first-child,.sum td:first-child{text-align:left}
+.sum th{font-size:12px;color:var(--mut);font-weight:600}.sum tr:last-child td{border-bottom:0;font-weight:700}
+</style>
+<div class="sum"><table id="sum"><thead><tr><th>Stage</th><th>Mục tiêu</th><th>Học mới / mở rộng</th><th>Có video Grammar</th><th>Có Practice</th><th>Có câu End of Unit</th><th>Chưa có bài CamDay</th></tr></thead><tbody></tbody></table></div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.bar select,.bar input[type=search]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.bar input[type=search]{flex:1;min-width:180px}.bar label{display:flex;gap:5px;align-items:center;font-size:14px;white-space:nowrap}
+#count{color:var(--mut);font-size:13px;margin:0 0 6px}
+</style>
+<div class="bar">
+<select id="fs" aria-label="Stage"><option value="">Mọi stage</option></select>
+<select id="fu" aria-label="Unit"><option value="">Mọi unit</option></select>
+<select id="fr" aria-label="Vai trò"><option value="">Mọi vai trò</option><option>Học mới</option><option>Mở rộng</option><option>Ôn lại</option></select>
+<label><input type="checkbox" id="mv"> Thiếu video</label>
+<label><input type="checkbox" id="mp"> Thiếu Practice</label>
+<label><input type="checkbox" id="me"> Thiếu End of Unit</label>
+<input type="search" id="q" placeholder="Tìm mẫu câu, ví dụ: present perfect" aria-label="Tìm">
+</div>
+<p id="count"></p>
+
+<style>
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+#t{border-collapse:collapse;width:100%;min-width:1250px}#t th{position:sticky;top:0;background:var(--card);font-size:12px;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+#t td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}#t td.n{white-space:nowrap}
+#t td.p{font-weight:600;min-width:240px}#t td.s{font-size:13px;color:var(--mut);min-width:220px}
+.ok{color:var(--ok)}.no{color:var(--no);font-weight:600}.wn{color:var(--warn)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+</style>
+<div class="wrap"><table id="t"><thead><tr><th>Stage</th><th>Unit</th><th>Lesson</th><th>Chủ điểm và mẫu câu</th><th>Học sinh cần làm được gì</th><th>Mức yêu cầu</th><th>Vai trò</th><th>Nguồn đối chiếu</th><th>Video Grammar mới</th><th>Bài CamDay</th><th>Practice</th><th>End of Unit</th></tr></thead><tbody></tbody></table></div>
+
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const cls=v=>v.startsWith('Có –')?'ok':v.startsWith('Thiếu')||v==='Chưa có'?'no':'wn';
+let R=[];
+function draw(){
+  const s=$('fs').value,u=$('fu').value,r=$('fr').value,q=$('q').value.toLowerCase();
+  const rows=R.filter(x=>(!s||String(x[0])===s)&&(!u||x[1]===u)&&(!r||x[7]===r)&&(!$('mv').checked||!x[9].startsWith('Có'))&&(!$('mp').checked||!x[11].startsWith('Có –'))&&(!$('me').checked||!x[12].startsWith('Có –'))&&(!q||x.join(' ').toLowerCase().includes(q)));
+  $('count').textContent=rows.length+' / '+R.length+' mục tiêu';
+  $('t').tBodies[0].innerHTML=rows.map(x=>`<tr><td class="n">${x[0]}</td><td>${esc(x[1])}${x[2]&&x[2]!==x[1]?' · '+esc(x[2]):''}</td><td class="n">${esc(x[3])}</td><td class="p">${esc(x[4])}</td><td>${esc(x[5])}</td><td>${esc(x[6])}</td><td><span class="tag">${esc(x[7])}</span></td><td class="s">${esc(x[8])}</td><td class="${cls(x[9])}">${esc(x[9])}</td><td class="s">${esc(x[10])}</td><td class="${cls(x[11])}">${esc(x[11])}</td><td class="${cls(x[12])}">${esc(x[12])}</td></tr>`).join('');
+}
+fetch('data.json').then(r=>r.json()).then(d=>{R=d;
+  const st=[...new Set(R.map(x=>x[0]))];$('fs').innerHTML+=st.map(s=>`<option value="${s}">Stage ${s}</option>`).join('');
+  $('fu').innerHTML+=['Starter',1,2,3,4,5,6,7,8,9].map(u=>`<option value="${u}">${u==='Starter'?u:'Unit '+u}</option>`).join('');
+  const c=f=>st.map(s=>R.filter(x=>x[0]===s&&f(x)).length),T=a=>a.reduce((x,y)=>x+y,0);
+  const cols=[c(x=>1),c(x=>x[7]!=='Ôn lại'),c(x=>x[9].startsWith('Có')),c(x=>x[11].startsWith('Có –')),c(x=>x[12].startsWith('Có –')),c(x=>x[10]==='Chưa có')];
+  $('sum').tBodies[0].innerHTML=st.map((s,i)=>`<tr><td>Stage ${s}</td>${cols.map(k=>`<td>${k[i]}</td>`).join('')}</tr>`).join('')+`<tr><td>Tổng</td>${cols.map(k=>`<td>${T(k)}</td>`).join('')}</tr>`;
+  ['fs','fu','fr','mv','mp','me'].forEach(i=>$(i).onchange=draw);$('q').oninput=draw;draw();
+}).catch(()=>{$('count').textContent='Không tải được dữ liệu.'});
+</script>
+</main></body></html>
