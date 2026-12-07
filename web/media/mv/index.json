@@ -416101,6 +416101,842 @@
    },
    "up": true,
    "burned": true
+  },
+  "4.1": {
+   "src": "media/mv/e2/4-1.mp4?v=16130769",
+   "poster": "media/mv/e2/4-1_poster.jpg",
+   "srt": "media/mv/e2/4-1.srt",
+   "dur": 368.13,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.53,
+     "I'm Wally."
+    ],
+    [
+     3.37,
+     "Stage 2 English."
+    ],
+    [
+     4.72,
+     "Lesson 4.1: Shadows."
+    ],
+    [
+     7.7,
+     "Hello!"
+    ],
+    [
+     8.16,
+     "Today we learn: Shadows."
+    ],
+    [
+     10.58,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     14.06,
+     "Look!"
+    ],
+    [
+     14.69,
+     "A shadow."
+    ],
+    [
+     16.38,
+     "Shadow."
+    ],
+    [
+     17.08,
+     "Shadow."
+    ],
+    [
+     17.79,
+     "Shadow."
+    ],
+    [
+     19.65,
+     "Say it with me."
+    ],
+    [
+     20.89,
+     "Shadow!"
+    ],
+    [
+     24.21,
+     "Again!"
+    ],
+    [
+     25.05,
+     "Shadow!"
+    ],
+    [
+     28.78,
+     "Great!"
+    ],
+    [
+     29.23,
+     "A dark shape made when you block the light."
+    ],
+    [
+     32.45,
+     "Shadow!"
+    ],
+    [
+     34.13,
+     "Look!"
+    ],
+    [
+     34.8,
+     "The sun."
+    ],
+    [
+     36.42,
+     "Sun."
+    ],
+    [
+     37.02,
+     "Sun."
+    ],
+    [
+     37.63,
+     "Sun."
+    ],
+    [
+     39.38,
+     "Say it with me."
+    ],
+    [
+     41.02,
+     "Sun!"
+    ],
+    [
+     44.21,
+     "Again!"
+    ],
+    [
+     45.18,
+     "Sun!"
+    ],
+    [
+     48.58,
+     "Great!"
+    ],
+    [
+     49.03,
+     "The big bright star in our sky."
+    ],
+    [
+     51.33,
+     "Sun!"
+    ],
+    [
+     52.77,
+     "Look!"
+    ],
+    [
+     53.44,
+     "The sky."
+    ],
+    [
+     55.07,
+     "Sky."
+    ],
+    [
+     55.67,
+     "Sky."
+    ],
+    [
+     56.27,
+     "Sky."
+    ],
+    [
+     58.02,
+     "Say it with me."
+    ],
+    [
+     59.61,
+     "Sky!"
+    ],
+    [
+     62.78,
+     "Again!"
+    ],
+    [
+     63.77,
+     "Sky!"
+    ],
+    [
+     67.19,
+     "Great!"
+    ],
+    [
+     67.64,
+     "Where you see the sun and clouds."
+    ],
+    [
+     70.09,
+     "Sky!"
+    ],
+    [
+     71.54,
+     "Let's say them again."
+    ],
+    [
+     73.45,
+     "Shadow!"
+    ],
+    [
+     76.45,
+     "Sun!"
+    ],
+    [
+     79.35,
+     "Sky!"
+    ],
+    [
+     82.51,
+     "Look!"
+    ],
+    [
+     82.98,
+     "The morning."
+    ],
+    [
+     84.64,
+     "Morning."
+    ],
+    [
+     85.4,
+     "Morning."
+    ],
+    [
+     86.16,
+     "Morning."
+    ],
+    [
+     88.06,
+     "Say it with me."
+    ],
+    [
+     89.47,
+     "Morning!"
+    ],
+    [
+     92.97,
+     "Again!"
+    ],
+    [
+     93.77,
+     "Morning!"
+    ],
+    [
+     97.58,
+     "Great!"
+    ],
+    [
+     98.02,
+     "The start of the day."
+    ],
+    [
+     99.57,
+     "Morning!"
+    ],
+    [
+     101.32,
+     "Look!"
+    ],
+    [
+     101.89,
+     "The night."
+    ],
+    [
+     103.6,
+     "Night."
+    ],
+    [
+     104.26,
+     "Night."
+    ],
+    [
+     104.91,
+     "Night."
+    ],
+    [
+     106.72,
+     "Say it with me."
+    ],
+    [
+     108.2,
+     "Night!"
+    ],
+    [
+     111.54,
+     "Again!"
+    ],
+    [
+     112.41,
+     "Night!"
+    ],
+    [
+     116.03,
+     "Great!"
+    ],
+    [
+     116.48,
+     "When it is dark and we sleep."
+    ],
+    [
+     118.67,
+     "Night!"
+    ],
+    [
+     120.27,
+     "Look!"
+    ],
+    [
+     120.97,
+     "A tree."
+    ],
+    [
+     122.5,
+     "Tree."
+    ],
+    [
+     123.12,
+     "Tree."
+    ],
+    [
+     123.75,
+     "Tree."
+    ],
+    [
+     125.53,
+     "Say it with me."
+    ],
+    [
+     126.97,
+     "Tree!"
+    ],
+    [
+     130.2,
+     "Again!"
+    ],
+    [
+     131.16,
+     "Tree!"
+    ],
+    [
+     134.72,
+     "Great!"
+    ],
+    [
+     135.17,
+     "A tall plant with a trunk and leaves."
+    ],
+    [
+     137.98,
+     "Tree!"
+    ],
+    [
+     139.51,
+     "Let's say them again."
+    ],
+    [
+     141.54,
+     "Morning!"
+    ],
+    [
+     144.42,
+     "Night!"
+    ],
+    [
+     147.25,
+     "Tree!"
+    ],
+    [
+     150.15,
+     "Quick check."
+    ],
+    [
+     151.07,
+     "Pause the video and choose."
+    ],
+    [
+     154.54,
+     "Shadow!"
+    ],
+    [
+     155.34,
+     "Well done."
+    ],
+    [
+     157.04,
+     "Now let's make a sentence."
+    ],
+    [
+     158.96,
+     "The sun is high."
+    ],
+    [
+     161.49,
+     "The sun is high."
+    ],
+    [
+     166.0,
+     "My shadow is long."
+    ],
+    [
+     168.45,
+     "Your turn."
+    ],
+    [
+     169.26,
+     "My shadow is long."
+    ],
+    [
+     174.09,
+     "Yes!"
+    ],
+    [
+     174.46,
+     "My shadow is long."
+    ],
+    [
+     177.12,
+     "The sun is high."
+    ],
+    [
+     179.49,
+     "Your turn."
+    ],
+    [
+     180.32,
+     "The sun is high."
+    ],
+    [
+     185.02,
+     "Yes!"
+    ],
+    [
+     185.41,
+     "The sun is high."
+    ],
+    [
+     187.94,
+     "I can see my shadow."
+    ],
+    [
+     190.46,
+     "Your turn."
+    ],
+    [
+     191.23,
+     "I can see my shadow."
+    ],
+    [
+     196.13,
+     "Yes!"
+    ],
+    [
+     196.48,
+     "I can see my shadow."
+    ],
+    [
+     199.21,
+     "Listen and point."
+    ],
+    [
+     200.52,
+     "Where is the picture?"
+    ],
+    [
+     202.68,
+     "Point to the shadow."
+    ],
+    [
+     204.19,
+     "The shadow."
+    ],
+    [
+     206.97,
+     "Here it is!"
+    ],
+    [
+     208.0,
+     "The shadow."
+    ],
+    [
+     209.58,
+     "Point to the sun."
+    ],
+    [
+     211.06,
+     "The sun."
+    ],
+    [
+     213.71,
+     "Here it is!"
+    ],
+    [
+     214.84,
+     "The sun."
+    ],
+    [
+     216.21,
+     "Point to the sky."
+    ],
+    [
+     217.73,
+     "The sky."
+    ],
+    [
+     220.39,
+     "Here it is!"
+    ],
+    [
+     221.5,
+     "The sky."
+    ],
+    [
+     222.86,
+     "Point to the morning."
+    ],
+    [
+     224.48,
+     "The morning."
+    ],
+    [
+     227.35,
+     "Here it is!"
+    ],
+    [
+     228.32,
+     "The morning."
+    ],
+    [
+     229.93,
+     "Point to the night."
+    ],
+    [
+     231.4,
+     "The night."
+    ],
+    [
+     234.12,
+     "Here it is!"
+    ],
+    [
+     235.14,
+     "The night."
+    ],
+    [
+     236.61,
+     "Point to the tree."
+    ],
+    [
+     238.09,
+     "The tree."
+    ],
+    [
+     240.78,
+     "Here it is!"
+    ],
+    [
+     241.64,
+     "The tree."
+    ],
+    [
+     242.9,
+     "Now listen to a little story."
+    ],
+    [
+     245.05,
+     "I have a shadow."
+    ],
+    [
+     246.23,
+     "It goes everywhere with me."
+    ],
+    [
+     248.79,
+     "Say it with me."
+    ],
+    [
+     249.91,
+     "I have a shadow."
+    ],
+    [
+     251.1,
+     "It goes everywhere with me."
+    ],
+    [
+     256.06,
+     "In the morning, the sun is low and my shadow is long."
+    ],
+    [
+     260.33,
+     "Say it with me."
+    ],
+    [
+     261.42,
+     "In the morning, the sun is low and my shadow is long."
+    ],
+    [
+     268.22,
+     "At midday, the sun is high and my shadow is short."
+    ],
+    [
+     272.4,
+     "Say it with me."
+    ],
+    [
+     273.48,
+     "At midday, the sun is high and my shadow is short."
+    ],
+    [
+     280.07,
+     "At night, there is no sun."
+    ],
+    [
+     281.99,
+     "Where is my shadow?"
+    ],
+    [
+     283.94,
+     "Say it with me."
+    ],
+    [
+     285.04,
+     "At night, there is no sun."
+    ],
+    [
+     286.95,
+     "Where is my shadow?"
+    ],
+    [
+     291.29,
+     "It is sleeping, just like me!"
+    ],
+    [
+     294.11,
+     "Say it with me."
+    ],
+    [
+     295.22,
+     "It is sleeping, just like me!"
+    ],
+    [
+     300.32,
+     "One more question."
+    ],
+    [
+     301.7,
+     "Pause the video and choose."
+    ],
+    [
+     305.19,
+     "In the morning!"
+    ],
+    [
+     306.48,
+     "Well done."
+    ],
+    [
+     307.89,
+     "Let's say all our words again."
+    ],
+    [
+     310.53,
+     "Shadow!"
+    ],
+    [
+     313.31,
+     "Sun!"
+    ],
+    [
+     316.45,
+     "Sky!"
+    ],
+    [
+     319.44,
+     "Morning!"
+    ],
+    [
+     322.25,
+     "Night!"
+    ],
+    [
+     324.96,
+     "Tree!"
+    ],
+    [
+     327.64,
+     "One more time!"
+    ],
+    [
+     329.4,
+     "Shadow!"
+    ],
+    [
+     332.02,
+     "Sun!"
+    ],
+    [
+     334.82,
+     "Sky!"
+    ],
+    [
+     337.64,
+     "Morning!"
+    ],
+    [
+     340.09,
+     "Night!"
+    ],
+    [
+     342.61,
+     "Tree!"
+    ],
+    [
+     345.15,
+     "What did we learn today?"
+    ],
+    [
+     347.36,
+     "New words: shadow, sun, sky, morning, night, tree."
+    ],
+    [
+     351.47,
+     "We said: The sun is high."
+    ],
+    [
+     354.17,
+     "And we read: My shadow and me."
+    ],
+    [
+     356.98,
+     "You did a great job!"
+    ],
+    [
+     358.5,
+     "Goodbye!"
+    ],
+    [
+     359.11,
+     "See you next time!"
+    ],
+    [
+     361.63,
+     "Well done, shining star! Now practise lesson 4.1 on Camday."
+    ]
+   ],
+   "times": {
+    "4.1-k1": 153.49,
+    "4.1-k2": 304.14
+   },
+   "chapters": [
+    [
+     7.45,
+     "Shadows"
+    ],
+    [
+     13.81,
+     "Shadow"
+    ],
+    [
+     33.88,
+     "Sun"
+    ],
+    [
+     52.52,
+     "Sky"
+    ],
+    [
+     71.29,
+     "Say them again"
+    ],
+    [
+     82.26,
+     "Morning"
+    ],
+    [
+     101.07,
+     "Night"
+    ],
+    [
+     120.02,
+     "Tree"
+    ],
+    [
+     139.25,
+     "Say them again"
+    ],
+    [
+     149.9,
+     "Quick check"
+    ],
+    [
+     156.79,
+     "long / short, high / low"
+    ],
+    [
+     165.75,
+     "Say it with me"
+    ],
+    [
+     176.87,
+     "Say it with me"
+    ],
+    [
+     187.69,
+     "Say it with me"
+    ],
+    [
+     198.96,
+     "Listen and point"
+    ],
+    [
+     242.65,
+     "My shadow and me"
+    ],
+    [
+     255.81,
+     "My shadow and me"
+    ],
+    [
+     267.97,
+     "My shadow and me"
+    ],
+    [
+     279.82,
+     "My shadow and me"
+    ],
+    [
+     291.04,
+     "My shadow and me"
+    ],
+    [
+     300.06,
+     "Your turn"
+    ],
+    [
+     307.64,
+     "All our words"
+    ],
+    [
+     344.89,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "4.1-k1": 139.25,
+    "4.1-k2": 291.04
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
