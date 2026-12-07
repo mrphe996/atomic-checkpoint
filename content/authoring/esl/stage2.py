@@ -7,55 +7,63 @@ from ekit import parse
 REBUILT = True
 UNITS = [
 ("A day at school", "Listening and speaking", "Making friends, the calendar, things in our classroom, what we do every day, parts of a book, whose things these are, short vowel sounds and our school.", parse("""
-L 1.0 | Welcome! | Say your name, spell it and say what you like.
+L 1.0 | Starter: Welcome! | Greet and introduce friends, spell your name, and say the date and your birthday.
+W hello | what you say when you meet someone | @hello
+W goodbye | what you say when you go | @goodbye
 W friend | a person you like and play with | @friend
-W ice cream | a cold sweet food | @icecream
-W ball | a round toy you kick or throw | @ball
-W flower | a pretty plant with petals | @flower
-W cake | a sweet food for a birthday | @cake
 W calendar | it shows the days and months | @calendar
-G He likes… / She likes… | Say what a friend likes: ‘He likes football.’ ‘She likes flowers.’ | This is my friend. Her name is Ana. She likes flowers.
+W cake | a sweet food for a birthday | @cake
+W phone | you talk to people with it | @phone
+G Her name is… / My birthday is on… | Introduce a friend and say dates: ‘This is my friend. Her name is Ana.’ ‘My birthday is on the 12th of May.’ First, second, third… | This is my friend. Her name is Ana. She likes flowers.
 g This is my friend. ___ name is Ana. | Her | She, His | A girl: her name.
 g This is Tom. ___ name is Tom. | His | Her, He | A boy: his name.
 g She ___ flowers. | likes | like, liking | She likes…
-g He likes ___. | ice cream | ice creams cone, a ice cream | He likes ice cream.
-g My birthday is in ___. | May | Monday, morning | Months: January, February… May.
 g How do you ___ your name? | spell | spells, spelling | How do you spell…?
-g I like cake ___ ice cream. | and | but, or | I like cake and ice cream.
+g My birthday is ___ May. | in | on, at | in + month
+g My birthday is ___ the 12th of May. | on | in, at | on + date
+g 1st = first, 2nd = second, 3rd = ___ | third | three, thirty | 1st first, 2nd second, 3rd third
 T Meet my friend | dialogue
-> Amara: Hello! This is my friend. Her name is Rani.
+> Amara: Hello! This is my friend. Her name is Rani. R-A-N-I.
 > Rani: Hello! I like flowers and trees.
 > Amara: I like football and ice cream.
-> Rani: My birthday is in May. I love birthday cake!
+> Rani: My birthday is on the 3rd of May. I love birthday cake!
 > Amara: Goodbye, Rani! See you tomorrow.
 q What is Amara's friend's name? | Rani | Amara, May | Her name is Rani.
 q What does Rani like? | flowers and trees | football, cake and milk | I like flowers and trees.
 q What does Amara like? | football and ice cream | flowers, trees | I like football and ice cream.
-q When is Rani's birthday? | in May | in June, today | My birthday is in May.
+q When is Rani's birthday? | on the 3rd of May | on the 12th of June, today | My birthday is on the 3rd of May.
 q What does Amara say at the end? | Goodbye, Rani! | Hello!, Thank you! | Goodbye, Rani!
 t Rani likes flowers. | T | I like flowers and trees.
 t Amara likes trees. | F | Amara likes football and ice cream.
-t Rani's birthday is in May. | T | My birthday is in May.
+t Rani's birthday is in May. | T | on the 3rd of May.
 o This is my friend.
 o Her name is Rani.
-o She likes flowers.
+o My birthday is in May.
+s hello | helo, hallo
 s friend | freind, frend
-s flower | flowr, flawer
 s cake | caik, kake
-s ball | bal, boll
+s phone | fone, phon
 e cake | cake
-e ball | ball
-B ge2/track01 | A girl introduces her new friend.
+e hello | hello
+B ge2/track00 | A boy says and spells his name. | boy, abcblocks
+b Listen. What does the boy say first? | hello | goodbye, cake | Yes! Hello!
+B ge2/track01 | A girl introduces her new friend. | girl, friend
 b Listen. What does the friend like? | tree | car, bed | Yes! She likes trees.
-B ge2/track03 | A hello and goodbye chant.
+B ge2/track02 | Children introduce a partner. | boy, girl
+b Listen. Who do they talk about? | friend | cow, bus | Yes! A friend.
+B ge2/track03 | A hello and goodbye chant. | music, girl
 b Listen. What food do you hear? | bread | cake, apple | Yes! Bread and butter.
-B ge2/track05 | A song about the months of the year.
+B ge2/track04 | Listen to the dates. | girl, cake
+b Listen. What shows the dates? | calendar | ball, phone | Yes! A calendar.
+B ge2/track05 | A song about the months of the year. | music, star
 b Listen. What is the song about? | calendar | ball, cow | Yes! The months of the year.
-r friend | friend | ball, cake
-r calendar | calendar | flower, icecream
-r She likes flowers. | flower | ball, cake
+B ge2/track06 | Two ways to find a word. | book, girl
+b Listen. What can you use to find a word? | phone | cake, ball | Yes! A phone, or a dictionary.
+r goodbye | goodbye | hello, cake
+r calendar | calendar | phone, friend
+r This is my friend. | friend | cake, phone
 k This is my friend. | friend
-k She likes flowers. | flower
+k Hello! Goodbye! | hello
 k My birthday is in May. | cake
 
 L 1.1 | Words around us | Name things in the classroom and the days of the week.
@@ -98,9 +106,9 @@ e map | map
 e book | book
 B ge2/track09 | Listen, point and say: book, map, calendar, clock, tablet.
 b Listen. Tap a word you hear. | clock | cat, bed | Yes! Clock.
-B ge2/track08 | A song about the days of the week.
+B ge2/track08 | A song about the days of the week. | music, school
 b Listen. What is the song about? | calendar | ball, fish | Yes! The days of the week.
-B ge2/track10 | A poem about opening a book.
+B ge2/track10 | A poem about opening a book. | book, girl
 b Listen. Tap something in the poem. | train | cake, bed | Yes! Trains.
 r tablet | tablet | book, clock
 r clock | clock | map, train
@@ -147,7 +155,7 @@ s write | rite, wright
 s paint | pant, paynt
 e sing | sing
 e paint | paint
-B ge2/track11 | Marco does different things on different days.
+B ge2/track11 | Marco does different things on different days. | boy, school
 b Listen. Tap something Marco does. | sing | sleep, swim | Yes! He sings.
 r paint | paint | sing, read
 r write | write | paint, music
@@ -239,7 +247,7 @@ s jumper | jumpar, jamper
 s pencil | pensil, pencel
 e key | key
 e phone | phone
-B ge2/track12 | Children on a trip find their backpacks.
+B ge2/track12 | Children on a trip find their backpacks. | bus, teacher
 b Listen. What is mixed up? | backpack | cow, cake | Yes! The backpacks.
 r jumper | jumper | key, phone
 r sunglasses | sunglasses | pencil, backpack
@@ -286,7 +294,7 @@ s ship | shipp, chip
 s umbrella | umbrela, ambrella
 e egg | egg
 e ship | ship
-B ge2/track13 | A song about the alphabet.
+B ge2/track13 | A song about the alphabet. | music, school
 b Listen. What is the song about? | abcblocks | cake, car | Yes! The alphabet.
 B ge2/track14 | Listen, point and say: insect, umbrella, egg, octopus, apple.
 b Listen. Tap a word you hear. | umbrella | cake, bus | Yes! Umbrella.
@@ -337,7 +345,7 @@ s window | windo, windaw
 s jacket | jaket, jackit
 e desk | desk
 e school | school
-B ge2/track16 | A boy writes a book about his school.
+B ge2/track16 | A boy writes a book about his school. | boy, school, book
 b Listen. What is on the wall? | map | cow, boat | Yes! A map of the world.
 b Listen again. What does he put on to go home? | jacket | skirt, crown | Yes! His jacket.
 r window | window | desk, map
@@ -390,7 +398,7 @@ e grandpa | grandpa
 B ge2/track18 | Listen, point and say: window cleaner, police officer, reporter, nurse, bus driver.
 b Listen. Tap a person you hear. | nurse | cow, cake | Yes! A nurse.
 b Listen again. Tap a person you hear. | police | duck, bed | Yes! A police officer.
-B ge2/track19 | A poem about people in my neighbourhood.
+B ge2/track19 | A poem about people in my neighbourhood. | house, building
 b Listen. Who lives in my neighbourhood? | grandpa | lion, robot | Yes! Grandmas and grandpas.
 r nurse | nurse | police, reporter
 r bus driver | busdriver | nurse, windowcleaner
@@ -437,10 +445,10 @@ s boots | bootes, buts
 s gloves | gloofs, glovs
 e fire | campfire
 e boots | boots
-B ge2/track20 | Read and listen: what firefighters do and wear.
+B ge2/track20 | Read and listen: what firefighters do and wear. | fireengine, building
 b Listen. What do firefighters put out? | campfire | cake, ball | Yes! Fires.
 b Listen again. What do firefighters wear on their heads? | helmet | crown, sunglasses | Yes! Helmets.
-B ge2/track21 | A boy interviews a firefighter.
+B ge2/track21 | A boy interviews a firefighter. | boy, reporter
 b Listen. Who does the boy talk to? | firefighter | nurse, teacher | Yes! A firefighter.
 r helmet | helmet | boots, glove
 r fire engine | fireengine | campfire, helmet
@@ -487,7 +495,7 @@ s letter | leter, lettar
 s lift | lif, lyft
 e lift | lift
 e map | map
-B ge2/track23 | A letter from a girl in Mexico.
+B ge2/track23 | A letter from a girl in Mexico. | girl, envelope
 b Listen. Where does the girl live? | building | cow, tent | Yes! In an apartment.
 r map | map | lift, envelope
 r continent | globe | map, building
@@ -534,11 +542,11 @@ s between | betwen, betwean
 s opposite | oposite, opposit
 e under | under
 e behind | behind
-B ge2/track24 | Listen and follow the directions in the shopping centre.
+B ge2/track24 | Listen and follow the directions in the shopping centre. | boy, girl, map
 b Listen. Where are the children? | shop | cow, sea | Yes! At the shops.
 B ge2/track25 | Listen and follow: behind, in front of, in, on, under.
 b Listen. Tap a word you hear. | behind | cake, bus | Yes! Behind.
-B ge2/track26 | Two children on a treasure hunt.
+B ge2/track26 | Two children on a treasure hunt. | boy, girl, map
 b Listen. What are the children looking for? | treasure | cake, ball | Yes! The treasure.
 r between | between | nextto, under
 r opposite | opposite | behind, under
@@ -589,7 +597,7 @@ B ge2/track27 | Jobs that end in -er and -or.
 b Listen. Tap a job you hear. | sing | cow, bus | Yes! A singer.
 B ge2/track28 | Read and listen: sounds of vowels followed by r.
 b Listen. Tap a word you hear. | sailboat | cake, dog | Yes! A sailboat.
-B ge2/track29 | A song about lots of jobs.
+B ge2/track29 | A song about lots of jobs. | music, nurse
 b Listen. What is the song about? | teacher | cake, ball | Yes! Jobs.
 r painter | paint | bakery, act
 r baker | bakery | sing, teacher
@@ -636,9 +644,9 @@ s country | contry, cuntry
 s friend | freind, frend
 e kid | kid
 e street | street
-B ge2/track30 | A poem about a lot of kids.
+B ge2/track30 | A poem about a lot of kids. | building, house
 b Listen. What is the poem about? | friend | cake, car | Yes! A lot of kids.
-B ge2/track31 | A song about the whole world.
+B ge2/track31 | A song about the whole world. | music, friend
 b Listen. What is the song about? | globe | ball, hat | Yes! The whole world.
 r building | building | road, globe
 r world | globe | building, road
@@ -686,12 +694,12 @@ s clap | klap, clapp
 s toes | tose, toez
 e hop | hop
 e nod | nod
-B ge2/track32 | Listen: Julia gets up and moves all day.
+B ge2/track32 | Listen: Julia gets up and moves all day. | girl, sun
 b Listen. What does Julia do? | jump | sleep, bus | Yes! She moves and jumps.
 B ge2/track33 | Listen, point and say: wave, stand, hop, nod, wiggle.
 b Listen. Tap an action you hear. | wave | cake, bus | Yes! Wave.
 b Listen again. Tap an action you hear. | hop | cow, bed | Yes! Hop.
-B ge2/track34 | A poem: Reach for the sky.
+B ge2/track34 | A poem: Reach for the sky. | girl, music
 b Listen. What do you reach for? | sky | sea, bed | Yes! The sky.
 r hop | hop | wave, nod
 r clap | clap | hop, wave
@@ -738,7 +746,7 @@ s dance | danse, dans
 s carrot | carot, carrut
 e run | run
 e milk | milk
-B ge2/track35 | Listen and do: balance on one foot.
+B ge2/track35 | Listen and do: balance on one foot. | boy
 b Listen. What do you stand on? | feet | head, bed | Yes! One foot.
 r carrot | carrot | apple, milk
 r ride a bike | bicycle | run, dance
@@ -785,7 +793,7 @@ s wings | wins, wingz
 s fly | fli, flie
 e bird | bird
 e fly | fly
-B ge2/track36 | Read and listen: Amazing birds.
+B ge2/track36 | Read and listen: Amazing birds. | book, tree
 b Listen. What is it about? | bird | cake, cow | Yes! Birds.
 b Listen again. Which bird can swim? | penguin | kiwi, hummingbird | Yes! A penguin.
 r penguin | penguin | kiwi, hummingbird
@@ -833,9 +841,9 @@ s jump | jamp, jumpe
 s cheer | chear, cheir
 e kick | kick
 e jump | jump
-B ge2/track37 | Listen: sports day at school.
+B ge2/track37 | Listen: sports day at school. | school, ball
 b Listen. Tap an action you hear. | climb | cake, bed | Yes! Climbing.
-B ge2/track38 | Listen: who is the mystery boy?
+B ge2/track38 | Listen: who is the mystery boy? | boy, school
 b Listen. What is the boy doing? | climb | sleep, cake | Yes! He is climbing.
 r balance | balance | kick, climb
 r cheer | cheer | win, jump
@@ -886,9 +894,9 @@ B ge2/track39 | Read and listen: words with a long vowel sound.
 b Listen. Tap a word you hear. | kite | cow, bed | Yes! A kite.
 B ge2/track40 | Listen: Tim and time, Sam and same.
 b Listen. Tap a word you hear. | clock | cow, kite | Yes! Time.
-B ge2/track41 | Listen: how are they feeling?
+B ge2/track41 | Listen: how are they feeling? | boy, girl
 b Listen. Tap a feeling you hear. | happy | cake, bus | Yes! Happy.
-B ge2/track42 | A song: If you're happy.
+B ge2/track42 | A song: If you're happy. | music, girl
 b Listen. What do you do if you're happy? | clap | sleep, cake | Yes! Clap your hands.
 r rope | rope | kite, bike
 r sad | sad | happy, cake
@@ -935,7 +943,7 @@ s pond | pund, ponde
 s fast | fasst, fest
 e bear | bear
 e pond | pond
-B ge2/track43 | A play: Bear and Turtle have a race.
+B ge2/track43 | A play: Bear and Turtle have a race. | stage, bear
 b Listen. Who has a race? | turtle | cow, duck | Yes! Bear and Turtle.
 b Listen again. Where is the end of the race? | pond | school, bed | Yes! The pond.
 r turtle | turtle | bear, pond
@@ -944,6 +952,51 @@ r Turtle wins the race! | turtle | bear, pond
 k Let's have a race! | run
 k I'm faster than you! | bear
 k Turtle is slow, but clever. | turtle
+
+L 3.7 | Check your progress 1 | Play a treasure hunt game and review Units 1–3.
+W treasure | a box of gold and special things | @treasure
+W map | a picture that shows where places are | @map
+W calendar | it shows the days and months | @calendar
+W firefighter | a person who puts out fires | @firefighter
+W penguin | a black and white bird that swims | @penguin
+W kite | it flies in the wind on a string | @kite
+G Review: Units 1–3 | Use what you learned: ‘There is a map on the wall.’ ‘She is a nurse.’ ‘He is climbing.’ ‘Penguins can swim.’ | Where is the treasure? It's behind the tree.
+g There ___ a map on the wall. | is | are, am | There is…
+g There ___ three books. | are | is, am | There are…
+g This backpack is ___. It's my backpack. | mine | my, me | mine
+g The ball is ___ the box. | behind | between, sad | behind
+g He is ___ the tree. | climbing | climb, climbs | is climbing
+g Penguins ___ fly. | can't | can, cans | can't fly
+g I like apples ___ carrots. | and | but, or | and
+T The treasure hunt game | text
+> Let's play! Take a card and move your marker.
+> Card 1: What day is it today? Say the day.
+> Card 2: Name three things in your classroom.
+> Card 3: Where is the treasure? It's behind the tree!
+> Card 4: Can you hop on one foot? Hop five times. You win!
+q What do you take at the start? | a card | a ball, a book | Take a card and move your marker.
+q What do you say for card 1? | the day | your name, a colour | What day is it today? Say the day.
+q How many classroom things do you name? | three | two, ten | Name three things in your classroom.
+q Where is the treasure? | behind the tree | under the bed, in the sea | It's behind the tree!
+q How many times do you hop? | five | one, ten | Hop five times.
+t You take a card. | T | Take a card.
+t The treasure is under the bed. | F | It's behind the tree.
+t You hop on one foot. | T | Can you hop on one foot?
+o There is a map on the wall.
+o Where is the treasure?
+o Penguins can swim.
+s treasure | treshure, tresure
+s map | mapp, mop
+s kite | kight, kit
+s nurse | nerse, nurce
+e map | map
+e kite | kite
+r firefighter | firefighter | nurse, penguin
+r penguin | penguin | kite, bird
+r It's behind the tree. | treasure | kite, calendar
+k There is a map on the wall. | map
+k She is a firefighter. | firefighter
+k Penguins can swim. | penguin
 """)),
 ("The big sky", "Reading and writing", "Shadows, light, the Sun, Earth and Moon, a trip into space in the past, long i sounds, and a story about a trip to the Moon.", parse("""
 L 4.1 | Shadows | Talk about our shadows in the morning, at midday and in the evening.
@@ -984,11 +1037,11 @@ s night | nite, nigt
 s morning | mornin, morening
 e sun | sun
 e sky | sky
-B ge2/track44 | Listen: Sally and her shadow.
+B ge2/track44 | Listen: Sally and her shadow. | girl, sun
 b Listen. What does Sally see? | shadow | cake, bus | Yes! Her shadow.
-B ge2/track45 | Listen: the sky, low and high, long and short.
+B ge2/track45 | Listen: the sky, low and high, long and short. | girl, tree
 b Listen. What is in the sky? | sun | cow, bed | Yes! The sun.
-B ge2/track46 | A poem about a shadow.
+B ge2/track46 | A poem about a shadow. | boy, sun
 b Listen. What is the poem about? | shadow | cake, bus | Yes! A shadow.
 r shadow | shadow | sun, tree
 r morning | morning | night, sky
@@ -1080,7 +1133,7 @@ s planet | planit, plannet
 s Earth | Erth, Earht
 e moon | moon
 e star | star
-B ge2/track47 | Read and listen: the Sun, the Earth and the Moon.
+B ge2/track47 | Read and listen: the Sun, the Earth and the Moon. | book, globe
 b Listen. What do we see at night? | moon | sun, cake | Yes! The Moon.
 b Listen again. What is the Earth? | planet | star, moon | Yes! A planet.
 r moon | moon | star, globe
@@ -1128,9 +1181,9 @@ s jumped | jumpt, jumpped
 s climbed | climed, clymbed
 e float | float
 e wave | wave
-B ge2/track48 | A poem about a trip into outer space.
+B ge2/track48 | A poem about a trip into outer space. | rocket, astronaut
 b Listen. Where does the trip go? | moon | cow, zoo | Yes! Into space.
-B ge2/track49 | Listen: what Paco does now and what he did.
+B ge2/track49 | Listen: what Paco does now and what he did. | boy, calendar
 b Listen. Tap an action you hear. | walk | cake, cow | Yes! Walk.
 r astronaut | astronaut | rocket, moon
 r float | float | walk, climb
@@ -1181,7 +1234,7 @@ B ge2/track50 | Read and listen: words with a long i sound.
 b Listen. Tap a word you hear. | kite | cake, cow | Yes! A kite.
 B ge2/track51 | Listen and spell the long i words.
 b Listen. Tap a word you hear. | night | cake, bus | Yes! Night.
-B ge2/track52 | A song about the sky.
+B ge2/track52 | A song about the sky. | music, kite
 b Listen. What is the song about? | sky | cake, cow | Yes! The sky.
 r raincoat | raincoat | sunglasses, sailboat
 r sailboat | sailboat | kite, raincoat
@@ -1228,7 +1281,7 @@ s moon | mune, moun
 s float | flote, flowt
 e rock | rock
 e rocket | rocket
-B ge2/track53 | Read and listen: a trip to the Moon.
+B ge2/track53 | Read and listen: a trip to the Moon. | boy, girl, astronaut
 b Listen. Where do the children go? | moon | zoo, cow | Yes! To the Moon.
 b Listen again. How do they get there? | rocket | bus, bike | Yes! In a rocket.
 r rock | rock | moon, star
@@ -1277,11 +1330,11 @@ s ten | tenn, tan
 s two | tow, tu
 e ten | ten
 e one | one
-B ge2/track54 | Listen: numbers in our class.
+B ge2/track54 | Listen: numbers in our class. | school, teacher
 b Listen. How many? | ten | one, three | Yes! Ten.
 B ge2/track55 | Listen and count in tens to one hundred.
 b Listen. Tap the number you hear first. | ten | two, five | Yes! Ten.
-B ge2/track56 | A song about ten little fingers.
+B ge2/track56 | A song about ten little fingers. | music, boy
 b Listen. What do we count? | hands | cake, cow | Yes! Fingers.
 r three | three | one, five
 r five | five | two, ten
@@ -1421,10 +1474,10 @@ s monkey | munkey, monky
 s elephant | elefant, elephent
 e zoo | zoo
 e lion | lion
-B ge2/track58 | Listen: a trip to the zoo.
+B ge2/track58 | Listen: a trip to the zoo. | bus, boy, girl
 b Listen. Where did they go? | zoo | school, sea | Yes! To the zoo.
 b Listen again. Tap an animal you hear. | lion | cow, duck | Yes! A lion.
-B ge2/track59 | A story: Clever Birbal.
+B ge2/track59 | A story: Clever Birbal. | stage, book
 b Listen. What kind of man is Birbal? | clever | sad, tall | Yes! He is clever.
 r cheetah | cheetah | lion, monkey
 r antelope | antelope | elephant, cheetah
@@ -1473,9 +1526,9 @@ e two | two
 e four | four
 B ge2/track60 | Read and listen: one and won, two and too, four and for, eight and ate.
 b Listen. Tap a number you hear. | one | three, ten | Yes! One.
-B ge2/track61 | A rhyme about a racehorse.
+B ge2/track61 | A rhyme about a racehorse. | music, win
 b Listen. What animal is it about? | horse | cow, duck | Yes! A horse.
-B ge2/track62 | Listen: clever, fast and heavy animals.
+B ge2/track62 | Listen: clever, fast and heavy animals. | book, zoo
 b Listen. Which animal is fast? | cheetah | turtle, elephant | Yes! A cheetah.
 B ge2/track63 | Listen and count in twos.
 b Listen. Tap the number you hear first. | two | one, three | Yes! Two.
@@ -1524,7 +1577,7 @@ s king | kink, keng
 s count | cownt, cont
 e brave | brave
 e six | six
-B ge2/track64 | A story: many ways to count to ten.
+B ge2/track64 | A story: many ways to count to ten. | book, sun
 b Listen. Who is the king? | cheetah | lion, cow | Yes! King Leopard.
 b Listen again. Who wins? | antelope | elephant, monkey | Yes! Antelope.
 r leopard | cheetah | elephant, monkey
@@ -1573,12 +1626,12 @@ s worm | wurm, werm
 s spider | spyder, spidar
 e ant | ant
 e bee | bee
-B ge2/track65 | Listen and look at the big picture: animals in the garden.
+B ge2/track65 | Listen and look at the big picture: animals in the garden. | boy, girl
 b Listen. Where are the animals? | garden | sea, school | Yes! In the garden.
 B ge2/track66 | Listen, point and say: butterfly, bee, cricket, ant, worm, spider.
 b Listen. Tap a bug you hear. | butterfly | cow, cake | Yes! A butterfly.
 b Listen again. Tap a bug you hear. | spider | duck, bus | Yes! A spider.
-B ge2/track67 | A poem: one, two, three, a bug on me.
+B ge2/track67 | A poem: one, two, three, a bug on me. | boy, music
 b Listen. Where is the bug? | spider | cake, bed | Yes! On me!
 r cricket | cricket | ant, bee
 r worm | worm | spider, butterfly
@@ -1625,9 +1678,9 @@ s wings | wins, wingz
 s leaf | leef, lief
 e six | six
 e leaf | leaf
-B ge2/track68 | Listen: what is an insect?
+B ge2/track68 | Listen: what is an insect? | book, butterfly
 b Listen. How many legs does an insect have? | six | eight, four | Yes! Six.
-B ge2/track69 | Listen: Maylin and her grandpa talk about a pet cricket.
+B ge2/track69 | Listen: Maylin and her grandpa talk about a pet cricket. | girl, grandpa
 b Listen. What is the pet? | cricket | cat, dog | Yes! A cricket.
 r insect | cricket | spider, worm
 r six | six | eight, four
@@ -1674,9 +1727,9 @@ s nest | nesst, neist
 s strong | strang, srong
 e web | web
 e nest | nest
-B ge2/track70 | Read and listen: ants.
+B ge2/track70 | Read and listen: ants. | book, leaf
 b Listen. What is it about? | ant | cow, cat | Yes! Ants.
-B ge2/track71 | Read and listen: spiders.
+B ge2/track71 | Read and listen: spiders. | book, spider
 b Listen. What does a spider make? | web | nest, cake | Yes! A web.
 r web | web | nest, ant
 r eight | eight | six, ten
@@ -1770,7 +1823,7 @@ e tree | tree
 e feet | feet
 B ge2/track72 | Read and listen: words with ee and ea.
 b Listen. Tap a word you hear. | bee | cow, cake | Yes! A bee.
-B ge2/track73 | A song: there's a cricket on the floor.
+B ge2/track73 | A song: there's a cricket on the floor. | music, boy
 b Listen. Where is the cricket? | cricket | cake, bus | Yes! On the floor.
 B ge2/track74 | A poem with ee and ea words.
 b Listen. Tap a word you hear. | tree | bus, cow | Yes! Tree.
@@ -1819,7 +1872,7 @@ s chase | chace, chais
 s dog | dogg, dug
 e mouse | mouse
 e dog | dog
-B ge2/track75 | A folktale from Mexico: Little Ant.
+B ge2/track75 | A folktale from Mexico: Little Ant. | windy, book
 b Listen. Who is the story about? | ant | cow, duck | Yes! Little Ant.
 b Listen again. What fell on Little Ant? | leaf | cake, ball | Yes! A leaf.
 r mouse | mouse | cat, dog
@@ -1828,6 +1881,51 @@ r The cat chases the mouse. | cat | dog, ant
 k The wind is stronger than the leaf. | windy
 k The cat chases the mouse. | mouse
 k Little Ant is brave. | ant
+
+L 6.7 | Check your progress 2 | Play a board game and review Units 4–6.
+W moon | it shines in the sky at night | @moon
+W shadow | a dark shape made when you block the light | @shadow
+W circle | a round shape | @circle
+W elephant | a very big grey animal with a long nose | @elephant
+W spider | a small animal with eight legs | @spider
+W bee | an insect that makes honey | @bee
+G Review: Units 4–6 | Use what you learned: ‘Yesterday I walked to school.’ ‘I saw a lion.’ ‘A spider has eight legs.’ ‘Bees make honey.’ | Where were you last night? I was at home.
+g Yesterday, I ___ to school. | walked | walk, walks | past -ed
+g Last year, I ___ a lion at the zoo. | saw | see, seed | see → saw
+g Where ___ you last night? | were | was, are | were (past)
+g I ___ at home. | was | were, am | was (past)
+g A spider has ___ legs. | eight | six, two | 8 legs
+g Bees ___ honey. | make | makes, making | They make…
+g A circle is ___. | round | square, long | round
+T Last night and yesterday | text
+> Let's play! Count your steps and move.
+> Card 12: Find an animal with eight legs. It's a spider!
+> Card 13: Find a heavy animal. It's an elephant!
+> Card 14: Where were you last night? I was at home. I looked at the moon.
+> Card 15: What did you do yesterday? I played with my shadow. You win!
+q What animal has eight legs? | a spider | a bee, an elephant | It's a spider!
+q What is the heavy animal? | an elephant | a spider, a bee | It's an elephant!
+q Where were you last night? | at home | at the zoo, on the Moon | I was at home.
+q What did you look at? | the moon | a book, a spider | I looked at the moon.
+q What did you play with yesterday? | my shadow | a ball, a kite | I played with my shadow.
+t A spider has eight legs. | T | an animal with eight legs … a spider.
+t An elephant is light. | F | An elephant is heavy.
+t I was at home last night. | T | I was at home.
+o Where were you last night?
+o I was at home.
+o A spider has eight legs.
+s moon | mune, mon
+s shadow | shadou, shaddow
+s circle | sircle, circel
+s spider | spyder, spidar
+e bee | bee
+e moon | moon
+r elephant | elephant | spider, bee
+r shadow | shadow | moon, circle
+r Bees make honey. | bee | spider, elephant
+k I was at home. | moon
+k I saw an elephant. | elephant
+k A spider has eight legs. | spider
 """)),
 ("The world around us", "Listening and speaking", "Caring for our planet, parts of a plant, gifts from trees, this, these, that and those, long o sounds, and the story of a woman who planted trees.", parse("""
 L 7.1 | Caring for planet Earth | Talk about ways to care for our planet.
@@ -1868,11 +1966,11 @@ s paper | papper, payper
 s recycle | recicle, recycel
 e bin | bin
 e plant | plant
-B ge2/track77 | Listen: Su Lyn and Earth Day.
+B ge2/track77 | Listen: Su Lyn and Earth Day. | girl, grandma
 b Listen. What day is it? | planet | cake, bus | Yes! Earth Day.
-B ge2/track78 | Listen: planting, watering, picking up rubbish and recycling.
+B ge2/track78 | Listen: planting, watering, picking up rubbish and recycling. | boy, plant
 b Listen. Tap an action you hear. | water | cow, cake | Yes! Watering.
-B ge2/track79 | A poem about the blue sky and our planet.
+B ge2/track79 | A poem about the blue sky and our planet. | music, globe
 b Listen. What colour is the sky? | sky | cake, cow | Yes! Blue.
 r recycle | recycle | bin, plant
 r bin | bin | water, paper
@@ -1919,7 +2017,7 @@ s flower | flour, flowr
 s grow | groe, gro
 e seed | seed
 e sun | sun
-B ge2/track80 | A poem: Mother Earth, the roots, the stem, the leaf and the flower.
+B ge2/track80 | A poem: Mother Earth, the roots, the stem, the leaf and the flower. | globe, sun
 b Listen. Tap a part of a plant you hear. | flower | cake, cow | Yes! A flower.
 r seed | seed | flower, leaf
 r roots | plant | sun, tree
@@ -1966,7 +2064,7 @@ s nuts | nutz, nats
 s nest | nesst, neast
 e nest | nest
 e nut | nut
-B ge2/track81 | Read and listen: gifts from trees.
+B ge2/track81 | Read and listen: gifts from trees. | book, tree
 b Listen. What do trees give us? | apple | cake, car | Yes! Fruit.
 r nuts | nut | paper, log
 r wood | log | nut, nest
@@ -2013,9 +2111,9 @@ s pear | pare, peer
 s mango | mangoe, mungo
 e pear | pear
 e mango | mango
-B ge2/track82 | Listen: choosing a plant and planting it.
+B ge2/track82 | Listen: choosing a plant and planting it. | girl, shop
 b Listen. What do they plant? | plant | cake, bus | Yes! A plant.
-B ge2/track83 | Listen: at the fruit stand.
+B ge2/track83 | Listen: at the fruit stand. | boy, shop
 b Listen. Tap a fruit you hear. | mango | bread, cake | Yes! Mangoes.
 b Listen again. Tap a fruit you hear. | pear | cow, bus | Yes! Pears.
 r onion | onion | potato, pear
@@ -2063,11 +2161,11 @@ s bowl | bole, bowel
 s rope | roap, rop
 e boat | boat
 e snow | snow
-B ge2/track84 | A song: holding hands in the snow.
+B ge2/track84 | A song: holding hands in the snow. | music, friend
 b Listen. What is falling? | snow | cake, ball | Yes! Snow.
 B ge2/track85 | Listen and write words with a long o.
 b Listen. Tap a word you hear. | boat | cake, cow | Yes! A boat.
-B ge2/track86 | A poem: five little seeds.
+B ge2/track86 | A poem: five little seeds. | seed, sun
 b Listen. What do the seeds grow into? | flower | cake, car | Yes! Plants and flowers.
 r crow | crow | boat, bowl
 r bowl | bowl | snow, rope
@@ -2114,7 +2212,7 @@ s plant | plent, plannt
 s Kenya | Kenia, Kenyia
 e tree | tree
 e seed | seed
-B ge2/track87 | Read and listen: Wangari Maathai.
+B ge2/track87 | Read and listen: Wangari Maathai. | book, seed
 b Listen. What did Wangari plant? | tree | cake, car | Yes! Trees.
 b Listen again. Where did she live? | globe | moon, sea | Yes! In Kenya, in Africa.
 r seed | seed | tree, water
@@ -2163,11 +2261,11 @@ s cave | caev, kave
 s ladder | lader, laddar
 e cave | cave
 e hive | hive
-B ge2/track88 | Listen: Mia's tree house.
+B ge2/track88 | Listen: Mia's tree house. | girl, ladder
 b Listen. Where is Mia's house? | tree | sea, bus | Yes! In a tree.
 B ge2/track89 | Listen, point and say: roof, wall, stairs, ladder, basket.
 b Listen. Tap a word you hear. | ladder | cake, cow | Yes! A ladder.
-B ge2/track90 | A poem about homes.
+B ge2/track90 | A poem about homes. | house, music
 b Listen. Who lives in a nest? | bird | bee, cow | Yes! A bird.
 r hive | hive | nest, cave
 r cave | cave | house, hive
@@ -2214,9 +2312,9 @@ s table | tabel, taible
 s sink | sinc, sinck
 e bed | bed
 e sink | sink
-B ge2/track91 | Listen: Kevin's home.
+B ge2/track91 | Listen: Kevin's home. | boy, house
 b Listen. Tap a room you hear. | kitchen | cake, cow | Yes! The kitchen.
-B ge2/track92 | Listen: Loni helps at home.
+B ge2/track92 | Listen: Loni helps at home. | girl, house
 b Listen. What does Loni make? | bed | cake, kite | Yes! Her bed.
 r bathroom | bathroom | kitchen, bedroom
 r sink | sink | table, bed
@@ -2263,7 +2361,7 @@ s cool | cule, kool
 s mud | mudd, mad
 e hot | hot
 e cold | cold
-B ge2/track93 | Read and listen: homes around the world.
+B ge2/track93 | Read and listen: homes around the world. | globe, book
 b Listen. Where do some people live? | cave | bus, cake | Yes! In caves.
 b Listen again. What is very tall? | building | boat, cave | Yes! A skyscraper.
 r cold | cold | hot, cave
@@ -2311,7 +2409,7 @@ s bridge | brige, bridj
 s ladder | lader, laddar
 e swing | swing
 e ball | ball
-B ge2/track94 | Listen: at the playground.
+B ge2/track94 | Listen: at the playground. | boy, girl, ball
 b Listen. Tap a word you hear. | slide | cow, cake | Yes! A slide.
 b Listen again. Tap a word you hear. | swing | bus, bed | Yes! The swings.
 r swing | swing | slide, ladder
@@ -2359,11 +2457,11 @@ s blue | bloo, blew
 s cook | cuk, kook
 e moon | moon
 e book | book
-B ge2/track95 | Read and listen: a cool house.
+B ge2/track95 | Read and listen: a cool house. | house, boy
 b Listen. What is in the sky? | moon | cake, cow | Yes! The moon.
 B ge2/track96 | Listen: two oo sounds, moon and book.
 b Listen. Tap a word you hear. | book | cake, bus | Yes! A book.
-B ge2/track97 | A song: let's build a house.
+B ge2/track97 | A song: let's build a house. | music, ladder
 b Listen. What are they building? | house | cake, boat | Yes! A house.
 r book | book | moon, zoo
 r boot | boots | book, feet
@@ -2410,7 +2508,7 @@ s hole | hol, whole
 s mud | mudd, mad
 e pond | pond
 e bird | bird
-B ge2/track98 | Read and listen: animal homes.
+B ge2/track98 | Read and listen: animal homes. | book, nest
 b Listen. Who digs holes? | rabbit | bird, bee | Yes! Rabbits.
 b Listen again. Where do beavers build? | pond | tree, cave | Yes! In a pond.
 r pond | pond | rabbit, bee
@@ -2459,12 +2557,12 @@ s ferry | fery, ferrie
 s bus | buss, bas
 e bus | bus
 e taxi | taxi
-B ge2/track99 | Listen: Malik's helicopter ride over the city.
+B ge2/track99 | Listen: Malik's helicopter ride over the city. | boy, building
 b Listen. What does Malik ride in? | helicopter | bus, boat | Yes! A helicopter.
 B ge2/track100 | Listen and say: traffic, helicopter, ferry, musicians, underground train.
 b Listen. Tap a word you hear. | ferry | cake, cow | Yes! A ferry.
 b Listen again. Tap a word you hear. | train | bed, cake | Yes! A train.
-B ge2/track101 | A poem about the zebra crossing.
+B ge2/track101 | A poem about the zebra crossing. | boy, bus
 b Listen. Where do you wait? | trafficlight | sea, bed | Yes! At the crossing.
 r ferry | ferry | train, taxi
 r traffic light | trafficlight | taxi, bus
@@ -2511,10 +2609,10 @@ s dolphin | dolfin, dolphine
 s octopus | octapus, octopos
 e fish | fish
 e hat | hat
-B ge2/track102 | Listen: an announcement at the aquarium.
+B ge2/track102 | Listen: an announcement at the aquarium. | fish, girl
 b Listen. Tap an animal you hear. | octopus | cow, duck | Yes! An octopus.
 b Listen again. Tap an animal you hear. | penguin | lion, cat | Yes! A penguin.
-B ge2/track103 | Listen: at the aquarium shop.
+B ge2/track103 | Listen: at the aquarium shop. | girl, shop
 b Listen. What does the girl want? | hat | cake, bus | Yes! That hat.
 r dolphin | dolphin | turtle, fish
 r octopus | octopus | penguin, dolphin
@@ -2561,12 +2659,12 @@ s bridge | brige, bridj
 s river | rivar, rever
 e map | map
 e river | riverbank
-B ge2/track104 | Listen and follow the directions on the map.
+B ge2/track104 | Listen and follow the directions on the map. | boy, girl
 b Listen. What do they look at? | map | cake, cow | Yes! A map.
-B ge2/track105 | Listen: where are you?
+B ge2/track105 | Listen: where are you? | girl, phone
 b Listen. Tap a place you hear. | market | sea, bed | Yes! The market.
 b Listen again. Tap a place you hear. | museum | cow, sea | Yes! The museum.
-B ge2/track106 | Listen: ordering at the Riverside Cafe.
+B ge2/track106 | Listen: ordering at the Riverside Cafe. | boy, girl
 b Listen. Where are they eating? | shop | bus, bed | Yes! At the cafe.
 r museum | museum | market, map
 r river | riverbank | bridge, museum
@@ -2613,7 +2711,7 @@ s zoo | zu, zooh
 s show | sho, shoe
 e zoo | zoo
 e puppet | puppet
-B ge2/track107 | Listen: a brother and sister in the city today and tomorrow.
+B ge2/track107 | Listen: a brother and sister in the city today and tomorrow. | boy, girl, calendar
 b Listen. What are they doing today? | skateboard | cake, bed | Yes! Skateboarding.
 b Listen again. What will they see? | puppet | cow, bus | Yes! A puppet show.
 r skateboard | skateboard | puppet, dolphin
@@ -2661,9 +2759,9 @@ s happy | hapy, happi
 s slowly | slowley, slowy
 e stop | stop
 e go | go
-B ge2/track108 | A song about opposites.
+B ge2/track108 | A song about opposites. | music, happy
 b Listen. Tap a word you hear. | night | cake, cow | Yes! Night.
-B ge2/track109 | Listen: words that end in -ly.
+B ge2/track109 | Listen: words that end in -ly. | cheetah
 b Listen. Tap a word you hear. | turtle | cake, bed | Yes! The turtle walks slowly.
 r stop | stop | go, sad
 r sad | sad | happy, night
@@ -2710,7 +2808,7 @@ s quiet | quite, quiyet
 s taxi | taxy, taksi
 e mouse | mouse
 e cat | cat
-B ge2/track110 | A play: City Mouse and Country Mouse.
+B ge2/track110 | A play: City Mouse and Country Mouse. | stage, building, countryside
 b Listen. Who is the play about? | mouse | cow, duck | Yes! Two mice.
 b Listen again. What chases them in the city? | cat | dog, bus | Yes! A cat.
 r countryside | countryside | building, taxi
@@ -2719,12 +2817,57 @@ r There are a lot of stars. | star | taxi, cat
 k I prefer the countryside. | countryside
 k There are a lot of stars. | star
 k Home is the best place. | house
+
+L 9.7 | Check your progress 3 | Play a board game and review Units 7–9.
+W plant | a living thing that grows in the ground | @plant
+W flower | the pretty part of a plant | @flower
+W kitchen | the room where you cook | @kitchen
+W slide | you go down it at the playground | @slide
+W train | it runs on a track | @train
+W museum | a building with old and special things | @museum
+G Review: Units 7–9 | Use what you learned: ‘These pears are green.’ ‘Will it slide? Yes, it will.’ ‘Yesterday I went to the museum.’ | Name the parts of a plant. / Spell a three-letter word.
+g ___ pears are green. They are here. | These | This, That | near, many
+g Will it slide? Yes, it ___. | will | won't, is | Yes, it will.
+g Tomorrow, we ___ go to the museum. | will | did, are | future: will
+g Yesterday, we ___ to the park. | went | go, will go | past
+g The roots are ___ the ground. | under | on, above | under
+g We cook in the ___. | kitchen | bedroom, bathroom | kitchen
+g The turtle walks ___. | slowly | slow, slowed | slowly
+T The city board game | text
+> Let's play! Count and move along the city streets.
+> Card 12: Spell a three-letter word. B-U-S, bus!
+> Card 13: Name three things in a house: a kitchen, a bed and a sink.
+> Card 15: Name the parts of a plant: roots, a stem, leaves and a flower.
+> Card 16: Say something you did yesterday. I went to the museum. You win!
+q What word do you spell? | bus | cat, map | B-U-S, bus!
+q What things in a house do you name? | a kitchen, a bed and a sink | a slide and a swing, a train | a kitchen, a bed and a sink.
+q What part of a plant grows under the ground? | the roots | the flower, the leaves | roots, a stem, leaves and a flower.
+q What did I do yesterday? | went to the museum | went to the zoo, played football | I went to the museum.
+q Where do you move? | along the city streets | in the sea, up a tree | move along the city streets.
+t Bus has three letters. | T | B-U-S.
+t A slide is in a house. | F | A kitchen, a bed and a sink are in a house.
+t I went to the museum yesterday. | T | I went to the museum.
+o These pears are green.
+o Will it slide? Yes, it will.
+o I went to the museum.
+s plant | plent, plannt
+s flower | flour, flowr
+s kitchen | kichen, kitchin
+s museum | musium, mewseum
+e bus | bus
+e plant | plant
+r slide | slide | train, kitchen
+r museum | museum | train, plant
+r Will it slide? | slide | kitchen, flower
+k These pears are green. | pear
+k Will it slide? | slide
+k I went to the museum. | museum
 """)),
 ]
 
 # the lesson pattern in the video: three pictures, three sentences (esl.young_video)
 PATTERN = {
-    "1.0": [("friend", "This is my friend."), ("flower", "She likes flowers."), ("cake", "My birthday is in May.")],
+    "1.0": [("friend", "This is my friend."), ("hello", "Hello! Goodbye!"), ("cake", "My birthday is on the 3rd of May.")],
     "1.1": [("clock", "There is one clock."), ("book", "There are three books."), ("calendar", "Today is Monday.")],
     "1.2": [("sing", "Marco sings."), ("read", "The children read."), ("clock", "It's three o'clock.")],
     "1.3": [("title", "What is the title?"), ("author", "Who is the author?"), ("book", "Turn to page six.")],
@@ -2779,6 +2922,9 @@ PATTERN = {
     "9.4": [("zoo", "Yesterday, we went to the zoo."), ("skateboard", "Today, we are skateboarding."), ("puppet", "Tomorrow, we will see a show.")],
     "9.5": [("night", "Day and night."), ("stop", "Stop and go."), ("turtle", "The turtle walks slowly.")],
     "9.6": [("countryside", "I prefer the countryside."), ("star", "There are a lot of stars."), ("house", "Home is the best place.")],
+    "3.7": [("map", "There is a map on the wall."), ("treasure", "Where is the treasure?"), ("penguin", "Penguins can swim.")],
+    "6.7": [("moon", "Where were you last night?"), ("moon", "I was at home."), ("spider", "A spider has eight legs.")],
+    "9.7": [("pear", "These pears are green."), ("slide", "Will it slide? Yes, it will."), ("museum", "I went to the museum.")],
 }
 # words said with no 'a' or 'the' in the video
 BARE = {"sing", "read", "paint", "write", "music", "ice cream", "sunglasses", "boots", "gloves", "fire", "next to", "between", "opposite", "behind", "in front of", "under", "grandpa", "world", "wave", "hop", "nod", "clap", "toes", "run", "dance", "ride a bike", "milk", "fly", "swim", "climb", "kick", "balance", "win", "cheer", "jump", "happy", "sad", "clever", "fast", "race", "Earth", "dark", "bright", "hands", "travel", "walk", "float", "sunglasses", "one", "two", "three", "four", "five", "eight", "ten", "count", "steps", "tall", "short", "won", "ate", "brave", "zoo", "day", "six", "eight", "wings", "grass", "home", "strong", "honey", "feet", "ears", "taste", "knees", "tea", "windy", "water", "recycle", "paper", "roots", "fruit", "nuts", "wood", "snow", "toes", "women", "hot", "cold", "cook", "today", "tomorrow", "stop", "go", "countryside"}

@@ -47,8 +47,8 @@ def parse(src):
         elif tag == "M": cur["P"]["model"] = rest.strip()
         # Stage 1 tap practice:  B book-track | what it is   then   b spoken prompt | right pic | wrong, wrong | praise
         #                        r word shown | right pic | wrong, wrong      k phrase to say | pic   (listen, say, hear yourself)
-        elif tag == "B": cur["B"] = {"track": f[0], "about": f[1] if len(f) > 1 else ""}
-        elif tag == "b": cur["tap"].append({"part": "listen", "audio": "cup:" + (cur["B"]["track"] if "/" in cur["B"]["track"] else "ge1/" + cur["B"]["track"]), "say": f[0], "a": f[1], "w": [w.strip() for w in f[2].split(",")], "yes": f[3] if len(f) > 3 else ""})
+        elif tag == "B": cur["B"] = {"track": f[0], "about": f[1] if len(f) > 1 else "", "scene": [x.strip() for x in f[2].split(",")] if len(f) > 2 else []}   # scene: library pictures that set the scene of the recording
+        elif tag == "b": cur["tap"].append({"part": "listen", "audio": "cup:" + (cur["B"]["track"] if "/" in cur["B"]["track"] else "ge1/" + cur["B"]["track"]), "say": f[0], "a": f[1], "w": [w.strip() for w in f[2].split(",")], "yes": f[3] if len(f) > 3 else "", "scene": cur["B"]["scene"]})
         elif tag == "r": cur["tap"].append({"part": "read", "show": f[0], "a": f[1], "w": [w.strip() for w in f[2].split(",")]})
         elif tag == "k": cur["tap"].append({"part": "speak", "show": f[0], "a": f[1]})
         elif tag == "e": cur["tap"].append({"part": "spell", "show": f[0], "a": f[1] if len(f) > 1 else f[0]})   # Stage 2: tap the letters to spell the word
@@ -257,7 +257,7 @@ class EUnit(YUnit):
                 if t["part"] == "speak": q = MC(f"Say: “{t['show']}”", t["show"], [], o=o, skill="Speaking")
                 elif t["part"] == "spell": t = {**t, "say": t["show"][:1].upper() + t["show"][1:] + "."}; q = MC(f"Spell: “{t['show']}”", t["show"], [], o=o, skill="Writing")
                 else: q = PIC(t["say"] if t["part"] == "listen" else f"Read and tap: “{t['show']}”", t["a"], t["w"], pics=pics_of, o=o, skill={"listen": "Listening", "read": "Reading"}[t["part"]], reason=t.get("yes", ""))
-                q["tap"] = {k: t[k] for k in ("part", "say", "show", "yes") if t.get(k)}; q["tap"].setdefault("pic", {x[0]: x[2] for x in L["W"]}.get(t["a"], "@" + t["a"]) if t["part"] == "spell" else "@" + t["a"])
+                q["tap"] = {k: t[k] for k in ("part", "say", "show", "yes", "scene") if t.get(k)}; q["tap"].setdefault("pic", {x[0]: x[2] for x in L["W"]}.get(t["a"], "@" + t["a"]) if t["part"] == "spell" else "@" + t["a"])
                 if t.get("audio"): q["audio"] = t["audio"]
                 return q
             taps = L["tap"]; test = [next(t for t in reversed(taps) if t["part"] == p) for p in ("listen", "read") if sum(t["part"] == p for t in taps) > 1]   # keep one for Practice

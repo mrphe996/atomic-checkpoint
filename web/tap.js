@@ -14,6 +14,8 @@
     a.play().catch(fin);
   });
   const pic = (e, size = 150) => Art.svg(String(e || '').replace(/^@/, ''), size);
+  // the scene of a recording (who is talking, where): library pictures on a little stage above the answers; never the answer itself
+  const scene = t => t.scene && t.scene.length ? `<div class="tp-scene" aria-hidden="true"><span class="tp-ear">${pic("headphones", 48)}</span><div class="tp-cast">${t.scene.map(n => pic(n, 110)).join('')}</div></div>` : '';
   const I = {   // drawn buttons (no emoji, no text symbols)
     spk: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M8 18h8l11-9v30l-11-9H8z" fill="#fff"/><path d="M32 16q6 8 0 16M37 11q11 13 0 26" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
     book: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M17 34V12l20-5v22" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><ellipse cx="12" cy="34" rx="6" ry="5" fill="#fff"/><ellipse cx="32" cy="29" rx="6" ry="5" fill="#fff"/></svg>',
@@ -67,7 +69,7 @@
         host.querySelectorAll('.tile').forEach(b => b.onclick = () => spellTap(b));
       } else {
         const opts = q.options.map((x, i) => `<button class="opt" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`).join('');
-        H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words">${t.show}</p>` : ''}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
+        H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words">${t.show}</p>` : scene(t)}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       }
       host.querySelector('.spk').onclick = () => { if (!busy) prompt(); };
@@ -195,7 +197,7 @@
     const big = t.part === 'look' && q.pic ? `<div class="tp-big">${pic(q.pic, 220)}</div>` : '';
     const opts = q.options.map((x, i) => x.e ? `<button class="opt${resp === i ? ' sel' : ''}" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`
       : `<button class="opt word${resp === i ? ' sel' : ''}" type="button" data-i="${i}">${x.t}</button>`).join('');
-    box.innerHTML = `${top}${words}${big}<div class="opts" style="--n:${q.options.length}">${opts}</div>`;
+    box.innerHTML = `${top}${words}${big}${t.part === 'listen' ? scene(t) : ''}<div class="opts" style="--n:${q.options.length}">${opts}</div>`;
     const speak = async () => { await say(TEST_SAY[t.part] || TEST_SAY.hear); if (t.part === 'hear' && t.say) await say(t.say); if (t.part === 'listen' && t.say) { await say(t.say); if (q.audio) Primary.play(q.audio); } };
     box.querySelector('.spk').onclick = speak;
     const bk = box.querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };
