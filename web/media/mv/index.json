@@ -426181,6 +426181,894 @@
    },
    "up": true,
    "burned": true
+  },
+  "6.7": {
+   "src": "media/mv/e2/6-7.mp4?v=19482261",
+   "poster": "media/mv/e2/6-7_poster.jpg",
+   "srt": "media/mv/e2/6-7.srt",
+   "dur": 393.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.57,
+     "I'm Wally."
+    ],
+    [
+     3.43,
+     "Stage 2 English."
+    ],
+    [
+     4.8,
+     "Lesson 6.7: Check your progress 2."
+    ],
+    [
+     9.02,
+     "Hello!"
+    ],
+    [
+     9.5,
+     "Today we learn: Check your progress 2."
+    ],
+    [
+     13.11,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     16.53,
+     "Look!"
+    ],
+    [
+     17.15,
+     "The moon."
+    ],
+    [
+     18.83,
+     "Moon."
+    ],
+    [
+     19.46,
+     "Moon."
+    ],
+    [
+     20.1,
+     "Moon."
+    ],
+    [
+     21.88,
+     "Say it with me."
+    ],
+    [
+     23.4,
+     "Moon!"
+    ],
+    [
+     26.65,
+     "Again!"
+    ],
+    [
+     27.57,
+     "Moon!"
+    ],
+    [
+     31.09,
+     "Great!"
+    ],
+    [
+     31.56,
+     "It shines in the sky at night."
+    ],
+    [
+     33.9,
+     "Moon!"
+    ],
+    [
+     35.44,
+     "Look!"
+    ],
+    [
+     36.09,
+     "A shadow."
+    ],
+    [
+     37.82,
+     "Shadow."
+    ],
+    [
+     38.55,
+     "Shadow."
+    ],
+    [
+     39.28,
+     "Shadow."
+    ],
+    [
+     41.16,
+     "Say it with me."
+    ],
+    [
+     42.62,
+     "Shadow!"
+    ],
+    [
+     46.05,
+     "Again!"
+    ],
+    [
+     46.89,
+     "Shadow!"
+    ],
+    [
+     50.63,
+     "Great!"
+    ],
+    [
+     51.08,
+     "A dark shape made when you block the light."
+    ],
+    [
+     54.29,
+     "Shadow!"
+    ],
+    [
+     55.97,
+     "Look!"
+    ],
+    [
+     56.6,
+     "A circle."
+    ],
+    [
+     58.28,
+     "Circle."
+    ],
+    [
+     59.0,
+     "Circle."
+    ],
+    [
+     59.71,
+     "Circle."
+    ],
+    [
+     61.58,
+     "Say it with me."
+    ],
+    [
+     62.99,
+     "Circle!"
+    ],
+    [
+     66.4,
+     "Again!"
+    ],
+    [
+     67.22,
+     "Circle!"
+    ],
+    [
+     70.93,
+     "Great!"
+    ],
+    [
+     71.43,
+     "A round shape."
+    ],
+    [
+     72.59,
+     "Circle!"
+    ],
+    [
+     74.32,
+     "Let's say them again."
+    ],
+    [
+     76.91,
+     "Moon!"
+    ],
+    [
+     79.89,
+     "Shadow!"
+    ],
+    [
+     82.94,
+     "Circle!"
+    ],
+    [
+     85.78,
+     "Look!"
+    ],
+    [
+     86.35,
+     "An elephant."
+    ],
+    [
+     88.26,
+     "Elephant."
+    ],
+    [
+     89.04,
+     "Elephant."
+    ],
+    [
+     89.82,
+     "Elephant."
+    ],
+    [
+     91.74,
+     "Say it with me."
+    ],
+    [
+     93.12,
+     "Elephant!"
+    ],
+    [
+     96.7,
+     "Again!"
+    ],
+    [
+     97.46,
+     "Elephant!"
+    ],
+    [
+     101.34,
+     "Great!"
+    ],
+    [
+     101.8,
+     "A very big grey animal with a long nose."
+    ],
+    [
+     104.88,
+     "Elephant!"
+    ],
+    [
+     106.73,
+     "Look!"
+    ],
+    [
+     107.37,
+     "A spider."
+    ],
+    [
+     109.08,
+     "Spider."
+    ],
+    [
+     109.77,
+     "Spider."
+    ],
+    [
+     110.47,
+     "Spider."
+    ],
+    [
+     112.32,
+     "Say it with me."
+    ],
+    [
+     113.74,
+     "Spider!"
+    ],
+    [
+     117.15,
+     "Again!"
+    ],
+    [
+     117.98,
+     "Spider!"
+    ],
+    [
+     121.7,
+     "Great!"
+    ],
+    [
+     122.16,
+     "A small animal with eight legs."
+    ],
+    [
+     124.54,
+     "Spider!"
+    ],
+    [
+     126.23,
+     "Look!"
+    ],
+    [
+     126.95,
+     "A bee."
+    ],
+    [
+     128.37,
+     "Bee."
+    ],
+    [
+     128.96,
+     "Bee."
+    ],
+    [
+     129.56,
+     "Bee."
+    ],
+    [
+     131.3,
+     "Say it with me."
+    ],
+    [
+     132.87,
+     "Bee!"
+    ],
+    [
+     136.03,
+     "Again!"
+    ],
+    [
+     136.97,
+     "Bee!"
+    ],
+    [
+     140.34,
+     "Great!"
+    ],
+    [
+     140.82,
+     "An insect that makes honey."
+    ],
+    [
+     142.94,
+     "Bee!"
+    ],
+    [
+     144.4,
+     "Let's say them again."
+    ],
+    [
+     146.53,
+     "Elephant!"
+    ],
+    [
+     149.56,
+     "Spider!"
+    ],
+    [
+     152.82,
+     "Bee!"
+    ],
+    [
+     155.81,
+     "Quick check."
+    ],
+    [
+     156.75,
+     "Pause the video and choose."
+    ],
+    [
+     160.27,
+     "Moon!"
+    ],
+    [
+     160.9,
+     "Well done."
+    ],
+    [
+     162.7,
+     "Now let's make a sentence."
+    ],
+    [
+     164.64,
+     "Where were you last night?"
+    ],
+    [
+     166.58,
+     "I was at home."
+    ],
+    [
+     168.98,
+     "Where were you last night?"
+    ],
+    [
+     170.92,
+     "I was at home."
+    ],
+    [
+     174.71,
+     "Where were you last night?"
+    ],
+    [
+     177.04,
+     "Your turn."
+    ],
+    [
+     177.77,
+     "Where were you last night?"
+    ],
+    [
+     183.01,
+     "Yes!"
+    ],
+    [
+     183.32,
+     "Where were you last night?"
+    ],
+    [
+     186.3,
+     "I was at home."
+    ],
+    [
+     188.54,
+     "Your turn."
+    ],
+    [
+     189.4,
+     "I was at home."
+    ],
+    [
+     193.95,
+     "Yes!"
+    ],
+    [
+     194.37,
+     "I was at home."
+    ],
+    [
+     196.79,
+     "A spider has eight legs."
+    ],
+    [
+     199.45,
+     "Your turn."
+    ],
+    [
+     200.21,
+     "A spider has eight legs."
+    ],
+    [
+     205.39,
+     "Yes!"
+    ],
+    [
+     205.72,
+     "A spider has eight legs."
+    ],
+    [
+     208.65,
+     "Listen and point."
+    ],
+    [
+     209.92,
+     "Where is the picture?"
+    ],
+    [
+     212.05,
+     "Point to the moon."
+    ],
+    [
+     213.54,
+     "The moon."
+    ],
+    [
+     216.23,
+     "Here it is!"
+    ],
+    [
+     217.31,
+     "The moon."
+    ],
+    [
+     218.74,
+     "Point to the shadow."
+    ],
+    [
+     220.28,
+     "The shadow."
+    ],
+    [
+     223.07,
+     "Here it is!"
+    ],
+    [
+     224.06,
+     "The shadow."
+    ],
+    [
+     225.61,
+     "Point to the circle."
+    ],
+    [
+     227.13,
+     "The circle."
+    ],
+    [
+     229.91,
+     "Here it is!"
+    ],
+    [
+     230.91,
+     "The circle."
+    ],
+    [
+     232.45,
+     "Point to the elephant."
+    ],
+    [
+     234.17,
+     "The elephant."
+    ],
+    [
+     237.14,
+     "Here it is!"
+    ],
+    [
+     238.1,
+     "The elephant."
+    ],
+    [
+     239.78,
+     "Point to the spider."
+    ],
+    [
+     241.31,
+     "The spider."
+    ],
+    [
+     244.09,
+     "Here it is!"
+    ],
+    [
+     245.09,
+     "The spider."
+    ],
+    [
+     246.63,
+     "Point to the bee."
+    ],
+    [
+     248.07,
+     "The bee."
+    ],
+    [
+     250.69,
+     "Here it is!"
+    ],
+    [
+     251.77,
+     "The bee."
+    ],
+    [
+     253.1,
+     "Now listen to a little story."
+    ],
+    [
+     255.3,
+     "Let's play!"
+    ],
+    [
+     256.13,
+     "Count your steps and move."
+    ],
+    [
+     258.64,
+     "Say it with me."
+    ],
+    [
+     259.77,
+     "Let's play!"
+    ],
+    [
+     260.59,
+     "Count your steps and move."
+    ],
+    [
+     265.49,
+     "Card 12: Find an animal with eight legs."
+    ],
+    [
+     268.72,
+     "It's a spider!"
+    ],
+    [
+     270.4,
+     "Say it with me."
+    ],
+    [
+     271.6,
+     "Card 12: Find an animal with eight legs."
+    ],
+    [
+     274.8,
+     "It's a spider!"
+    ],
+    [
+     278.88,
+     "Card 13: Find a heavy animal."
+    ],
+    [
+     281.31,
+     "It's an elephant!"
+    ],
+    [
+     283.29,
+     "Say it with me."
+    ],
+    [
+     284.51,
+     "Card 13: Find a heavy animal."
+    ],
+    [
+     286.87,
+     "It's an elephant!"
+    ],
+    [
+     291.21,
+     "Card 14: Where were you last night?"
+    ],
+    [
+     293.99,
+     "I was at home."
+    ],
+    [
+     295.1,
+     "I looked at the moon."
+    ],
+    [
+     297.32,
+     "Say it with me."
+    ],
+    [
+     298.46,
+     "Card 14: Where were you last night?"
+    ],
+    [
+     301.11,
+     "I was at home."
+    ],
+    [
+     302.17,
+     "I looked at the moon."
+    ],
+    [
+     306.72,
+     "Card 15: What did you do yesterday?"
+    ],
+    [
+     309.56,
+     "I played with my shadow."
+    ],
+    [
+     311.51,
+     "You win!"
+    ],
+    [
+     312.71,
+     "Say it with me."
+    ],
+    [
+     313.9,
+     "Card 15: What did you do yesterday?"
+    ],
+    [
+     316.69,
+     "I played with my shadow."
+    ],
+    [
+     318.59,
+     "You win!"
+    ],
+    [
+     322.18,
+     "One more question."
+    ],
+    [
+     323.6,
+     "Pause the video and choose."
+    ],
+    [
+     327.14,
+     "A spider!"
+    ],
+    [
+     328.1,
+     "Well done."
+    ],
+    [
+     329.72,
+     "Let's say all our words again."
+    ],
+    [
+     332.57,
+     "Moon!"
+    ],
+    [
+     335.49,
+     "Shadow!"
+    ],
+    [
+     338.35,
+     "Circle!"
+    ],
+    [
+     341.16,
+     "Elephant!"
+    ],
+    [
+     344.01,
+     "Spider!"
+    ],
+    [
+     347.02,
+     "Bee!"
+    ],
+    [
+     349.74,
+     "One more time!"
+    ],
+    [
+     351.51,
+     "Moon!"
+    ],
+    [
+     354.05,
+     "Shadow!"
+    ],
+    [
+     356.74,
+     "Circle!"
+    ],
+    [
+     359.42,
+     "Elephant!"
+    ],
+    [
+     362.11,
+     "Spider!"
+    ],
+    [
+     364.77,
+     "Bee!"
+    ],
+    [
+     367.26,
+     "What did we learn today?"
+    ],
+    [
+     369.89,
+     "New words: moon, shadow, circle, elephant, spider, bee."
+    ],
+    [
+     374.51,
+     "We said: Where were you last night?"
+    ],
+    [
+     377.08,
+     "I was at home."
+    ],
+    [
+     378.65,
+     "And we read: Last night and yesterday."
+    ],
+    [
+     382.06,
+     "You did a great job!"
+    ],
+    [
+     383.5,
+     "Goodbye!"
+    ],
+    [
+     384.07,
+     "See you next time!"
+    ],
+    [
+     386.52,
+     "Well done, shining star! Now practise lesson 6.7 on Camday."
+    ]
+   ],
+   "times": {
+    "6.7-k1": 159.22,
+    "6.7-k2": 326.09
+   },
+   "chapters": [
+    [
+     8.77,
+     "Check your progress 2"
+    ],
+    [
+     16.28,
+     "Moon"
+    ],
+    [
+     35.19,
+     "Shadow"
+    ],
+    [
+     55.72,
+     "Circle"
+    ],
+    [
+     74.07,
+     "Say them again"
+    ],
+    [
+     85.53,
+     "Elephant"
+    ],
+    [
+     106.48,
+     "Spider"
+    ],
+    [
+     125.98,
+     "Bee"
+    ],
+    [
+     144.15,
+     "Say them again"
+    ],
+    [
+     155.56,
+     "Quick check"
+    ],
+    [
+     162.45,
+     "Review: Units 4–6"
+    ],
+    [
+     174.46,
+     "Say it with me"
+    ],
+    [
+     186.05,
+     "Say it with me"
+    ],
+    [
+     196.54,
+     "Say it with me"
+    ],
+    [
+     208.4,
+     "Listen and point"
+    ],
+    [
+     252.85,
+     "Last night and yesterday"
+    ],
+    [
+     265.24,
+     "Last night and yesterday"
+    ],
+    [
+     278.63,
+     "Last night and yesterday"
+    ],
+    [
+     290.96,
+     "Last night and yesterday"
+    ],
+    [
+     306.47,
+     "Last night and yesterday"
+    ],
+    [
+     321.93,
+     "Your turn"
+    ],
+    [
+     329.47,
+     "All our words"
+    ],
+    [
+     367.01,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "6.7-k1": 144.15,
+    "6.7-k2": 306.47
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
