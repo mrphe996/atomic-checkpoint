@@ -48,9 +48,10 @@ def parse(src):
         # Stage 1 tap practice:  B book-track | what it is   then   b spoken prompt | right pic | wrong, wrong | praise
         #                        r word shown | right pic | wrong, wrong      k phrase to say | pic   (listen, say, hear yourself)
         elif tag == "B": cur["B"] = {"track": f[0], "about": f[1] if len(f) > 1 else ""}
-        elif tag == "b": cur["tap"].append({"part": "listen", "audio": "cup:ge1/" + cur["B"]["track"], "say": f[0], "a": f[1], "w": [w.strip() for w in f[2].split(",")], "yes": f[3] if len(f) > 3 else ""})
+        elif tag == "b": cur["tap"].append({"part": "listen", "audio": "cup:" + (cur["B"]["track"] if "/" in cur["B"]["track"] else "ge1/" + cur["B"]["track"]), "say": f[0], "a": f[1], "w": [w.strip() for w in f[2].split(",")], "yes": f[3] if len(f) > 3 else ""})
         elif tag == "r": cur["tap"].append({"part": "read", "show": f[0], "a": f[1], "w": [w.strip() for w in f[2].split(",")]})
         elif tag == "k": cur["tap"].append({"part": "speak", "show": f[0], "a": f[1]})
+        elif tag == "e": cur["tap"].append({"part": "spell", "show": f[0], "a": f[1] if len(f) > 1 else f[0]})   # Stage 2: tap the letters to spell the word
         elif tag == "x": pass   # a weak example for the author's own check; not shown
         elif tag == "W": cur["W"].append((f[0], f[1], f[2] if len(f) > 2 else "📘"))
         elif tag == "G": cur["G"] = {"name": f[0], "rule": f[1], "ex": [e.strip() for e in f[2].split(" / ")]}
@@ -218,12 +219,12 @@ class EUnit(YUnit):
         own = getattr(bank(st), "STOPS", {}).get(L["id"]) if bank(st) else None   # Stage 7+: seven pause questions written for the video
         for q in own or []: s.check(dict(q))
         w0 = L["W"][0]; ws = L["W"][1:3]
-        if not own: s.check(PIC(f"Tap the picture: “{w0[0]}”." if st == 1 else f"Which word means “{w0[1]}”?", w0[0], [(x[0], f"“{x[0]}” means {x[1]}.") for x in ws], pics={x[0]: x[2] for x in [w0] + ws} if pics else None, o=o, reason=f"“{w0[0]}” means {w0[1]}."))
+        if not own: s.check(PIC(f"Tap the picture: “{w0[0]}”." if st <= 2 else f"Which word means “{w0[1]}”?", w0[0], [(x[0], f"“{x[0]}” means {x[1]}.") for x in ws], pics={x[0]: x[2] for x in [w0] + ws} if pics else None, o=o, reason=f"“{w0[0]}” means {w0[1]}."))
         q, right, wr, why = q_pool[0]
         if not own: s.check(MC(f"{q}", right, [(w, why or "Listen to the text again.") for w in wr], o=o, reason=why))
         q_pool = q_pool[1:]
-        T = [tpl_mean(L, o, pics, young=st == 1), tpl_match(L, o), tpl_gram(g_pool, o), tpl_read(L, q_pool, o), tpl_spell(s_pool, o)]
-        deep = [tpl_tf(L, t_pool, o), tpl_order(L["o"], o)] + [tpl_mean(L, o, pics, young=True) if st == 1 else tpl_who(L, o)] + [tpl_gram(g_pool, o, d="H")]   # Stage 1: no 'is X right about this meaning?' items
+        T = [tpl_mean(L, o, pics, young=st <= 2), tpl_match(L, o), tpl_gram(g_pool, o), tpl_read(L, q_pool, o), tpl_spell(s_pool, o)]
+        deep = [tpl_tf(L, t_pool, o), tpl_order(L["o"], o)] + [tpl_mean(L, o, pics, young=True) if st <= 2 else tpl_who(L, o)] + [tpl_gram(g_pool, o, d="H")]   # Stage 1: no 'is X right about this meaning?' items
         if st >= 6:
             tt = tpl_type(g_pool, o)
             if tt: deep.append(tt)
@@ -245,19 +246,21 @@ class EUnit(YUnit):
                 for q in qs: s.add(k, q)
             kw = bk.BANK_KEEP_WRITING.get(L["id"])
             if kw and L["P"]: s.add(kw, writing(L, o))
-        if st == 1:   # Stage 1: Practice is one listen-and-tap round (book audio, read a word, say it); no gap-fills, spelling or word order at 5–6
+        if st in (1, 2):   # Stages 1–2: Practice is one listen-and-tap round (book audio, read a word, say it; Stage 2 also spells by tapping letters); no typing
             pics_of = {w: "@" + w for w in {x for t in L["tap"] for x in [t["a"]] + t.get("w", [])}}
             def tq(t):
                 if t["part"] == "speak": q = MC(f"Say: “{t['show']}”", t["show"], [], o=o, skill="Speaking")
+                elif t["part"] == "spell": t = {**t, "say": t["show"][:1].upper() + t["show"][1:] + "."}; q = MC(f"Spell: “{t['show']}”", t["show"], [], o=o, skill="Writing")
                 else: q = PIC(t["say"] if t["part"] == "listen" else f"Read and tap: “{t['show']}”", t["a"], t["w"], pics=pics_of, o=o, skill={"listen": "Listening", "read": "Reading"}[t["part"]], reason=t.get("yes", ""))
-                q["tap"] = {k: t[k] for k in ("part", "say", "show", "yes") if t.get(k)}; q["tap"].setdefault("pic", "@" + t["a"])
+                q["tap"] = {k: t[k] for k in ("part", "say", "show", "yes") if t.get(k)}; q["tap"].setdefault("pic", {x[0]: x[2] for x in L["W"]}.get(t["a"], "@" + t["a"]) if t["part"] == "spell" else "@" + t["a"])
                 if t.get("audio"): q["audio"] = t["audio"]
                 return q
             taps = L["tap"]; test = [next(t for t in reversed(taps) if t["part"] == p) for p in ("listen", "read") if sum(t["part"] == p for t in taps) > 1]   # keep one for Practice
             words = [PIC(f"Tap the picture: “{w[0]}”." if w[0] in BARE_S1 else f"Find the {w[0]}.", w[0], [x[0] for x in L["W"] if x[0] != w[0]][:2], pics={x[0]: x[2] for x in L["W"]}, o=o, reason=f"“{w[0]}” means {w[1]}.") for w in L["W"]]
             for q in words: q["tap"] = {"part": "listen", "say": q["prompt"] if q["prompt"].startswith("Find") else q["_mc"][0][:1].upper() + q["_mc"][0][1:] + ".", "pic": {x[0]: x[2] for x in L["W"]}[q["_mc"][0]]}
             s.pools = {"r": [], "p": [], "a": [], "m": []}
-            for q in [tq(t) for t in taps if t not in test] or words[:4]: s.add("r", q)
+            order = ["listen", "read", "spell", "speak"]
+            for q in [tq(t) for t in sorted((t for t in taps if t not in test), key=lambda t: order.index(t["part"]))] or words[:4]: s.add("r", q)
             for q in words if taps else words[4:]: s.add("p", q)
             self.tpl = [x for x in self.tpl if x[0] != L["id"]]   # the Unit Test keeps to tap-the-picture too
             for t in test: self.ttpl(L["id"], (lambda q: lambda r: dict(q))(tq(t)))
@@ -272,7 +275,11 @@ class EUnit(YUnit):
                 k = r.choice([t for t in taps if t["part"] == "speak"]); x = r.sample([w for w in W if w != k["a"]], 2)
                 q = PIC(f"Read and tap: “{k['show']}”", k["a"], x, pics={**W, k["a"]: "@" + k["a"]}, o=o, skill="Reading")
                 q["tap"] = {"part": "read", "show": k["show"]}; return q
-            self.ttpl(L["id"], hear, look, *([sent] if any(t["part"] == "speak" for t in taps) else []))
+            sp = [x for x in L["s"] if x[0] in W] if st == 2 else []
+            def spellT(r):   # look at a picture, tap the right spelling
+                w, wrong = r.choice(sp)[:2]; q = MC("Look. Tap the right spelling.", w, list(wrong)[:2], o=o, skill="Writing")
+                q["pic"] = W[w]; q["tap"] = {"part": "look"}; return q
+            self.ttpl(L["id"], hear, look, *([sent] if any(t["part"] == "speak" for t in taps) else []), *([spellT] if sp else []))
             self.lessons.append(L)
             return s
         # test-only items
@@ -321,7 +328,7 @@ class EUnit(YUnit):
         fw = f"Cambridge {lvl} English as a Second Language ({'0057' if prim else '0876'}), Stage {st}"
         return {"course": {"id": f"s{20 + st}", "title": f"Camday – Cambridge {lvl} English as a Second Language — Stage {st}", "units": [{"n": i + 1, "t": t} for i, t in enumerate(titles)]},
                 "unit": {"n": self.n, "stage": 20 + st, "title": self.title, "strandShort": self.strand, "blurb": self.blurb, "strand": self.strand,
-                         "framework": fw, "subject": "esl", "esl": True, "young": st <= 4, **({"tiny": True} if st == 1 else {})},   # Stage 1: big cards, questions read aloud
+                         "framework": fw, "subject": "esl", "esl": True, "young": st <= 4, **({"tiny": True} if st <= 2 else {})},   # Stage 1: big cards, questions read aloud
                 "objectives": self.objectives, "sections": secs, "segments": segs, "sources": [],
                 "tests": {"A": tests[0], "B": tests[1], "pass": 0.7},
                 "mindmap": {"id": "root", "t": self.title, "sec": None, "kids": [{"id": f"k{i}", "t": L["title"], "d": L["obj"], "obj": "O" + L["id"].split(".")[1], "sec": L["id"]} for i, L in enumerate(self.lessons)]}}

@@ -1,0 +1,33 @@
+"""ESL Stage 2 (course 22, Global English 2): the same tap room as Stage 1, plus spelling by tapping letters."""
+import os
+from playwright.sync_api import sync_playwright
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
+with sync_playwright() as p:
+    b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+    pg = b.new_page(viewport={'width': 1024, 'height': 720}); errs = []
+    pg.add_init_script("""window.__heard = ''; window.SpeechRecognition = class { start() { setTimeout(() => { if (window.__heard) this.onresult && this.onresult({ results: [[{ transcript: window.__heard }]] }); this.onend && this.onend(); }, 250); } stop() {} };""")
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
+    pg.evaluate("""(async()=>{ await Backend.signUp({email:'s2@example.com',password:'password123',name:'Kit Kid',birthYear:2019,grade:'Year 2',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.switchStage(22); })()""")
+    pg.wait_for_timeout(3000)
+    ok(pg.evaluate('Core.TAP && Core.STAGE === 22'), 'T0 Stage 2 uses the tap room')
+    titles = pg.evaluate("Core.C.course.units.slice(0, 3).map(u => u.t)")
+    ok(titles == ['A day at school', 'Good neighbours', 'Ready, steady, go!'], f'T1 Units follow Global English 2 ({titles})')
+    pg.evaluate("(async()=>{ await Core.loadUnit && Core.loadUnit(3); location.hash='ex-3-5'; })()"); pg.wait_for_timeout(3000)
+    req = pg.evaluate("Core.sec('3.5').req.map(q => ({part: q.tap.part, ok: (q.options||[]).findIndex(o => o.ok), audio: q.audio || '', show: q.tap.show || ''}))")
+    ok({'listen', 'read', 'spell', 'speak'} <= {r['part'] for r in req} and all(r['audio'].startswith('cup:ge2/') for r in req if r['part'] == 'listen'), f'T2 Lesson 3.5 has listen (ge2 audio), read, spell and say ({len(req)})')
+    pg.click('.tp-play'); pg.wait_for_timeout(500)
+    for i, r in enumerate(req):
+        if r['part'] == 'speak':
+            pg.evaluate(f"window.__heard = {r['show']!r}"); pg.click('.tp-mic')
+        elif r['part'] == 'spell':
+            for c in r['show'].lower().replace(' ', ''):
+                pg.click(f'.tile[data-c="{c}"]:not(.used)'); pg.wait_for_timeout(120)
+        else:
+            pg.click(f'.opt[data-i="{r["ok"]}"]')
+        pg.wait_for_function(f"document.querySelectorAll('.tp-room .dot.done').length > {i} || !!document.querySelector('.tp-end')", timeout=20000)
+    ok(pg.wait_for_selector('.tp-end', timeout=20000) is not None, 'T3 The whole round (with spelling) can be finished')
+    ok(not errs, f'T4 No page errors {errs[:2]}')
+    b.close()
+print(f"{sum(l.startswith('PASS') for l in LOG)}/{len(LOG)} passed")

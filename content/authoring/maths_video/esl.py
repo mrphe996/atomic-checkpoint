@@ -149,8 +149,8 @@ cap1 = lambda s: s[:1].upper() + s[1:]   # "TV" stays "TV"
 
 
 def young_video(stage, unit, L):
-    """Stage 1 (ages 5–6): one big moving drawing at a time (web/art1.js), every word said slowly three times with time to
-    say it back, the lesson pattern said with three pictures, listen-and-point, the text line by line with repeating, two
+    """Stage 1–2 (ages 5–7): one big moving drawing at a time, every word said three times to listen and twice together, a review
+    after every three words, then the lesson pattern said with three pictures, listen-and-point, the text line by line with repeating, two
     pause questions, and all the words once more at the end."""
     sec = L["id"]; p1, a1 = stop(stage, unit, sec, 1); p2, a2 = stop(stage, unit, sec, 2)
     words = [(w, m, e[1:]) for w, m, e in L["W"]]; G = L["G"]; V = []
@@ -162,12 +162,20 @@ def young_video(stage, unit, L):
     V.append(SC("hook", L["title"],
                 S(f"Hello! Today we learn: {L['title'].rstrip('!.')}" + ("" if L["title"].endswith("?") else "."), *[PICT(a, 70 + 300 * i, 190, 260, nopoint=True) for i, (_, _, a) in enumerate(words[:3])]),
                 S("Listen, look, and say the words with me.")))
-    for w, mean, a in words:
+    # every new word many times: three times to listen, twice to say together, then a short review after every three words
+    six = lambda ws: [PICT(a, 70 + 310 * (i % 3), 130 + 230 * (i // 3), 210, nopoint=True) for i, (_, _, a) in enumerate(ws)]
+    for i, (w, mean, a) in enumerate(words):
         V.append(SC("idea", cap1(w),
                     S(look(w), PICT(a, 80, 140, 420, nopoint=True), big(w)),
-                    S(f"{cap1(w)}. {cap1(w)}.", wait=0.6),
+                    S(f"{cap1(w)}. {cap1(w)}. {cap1(w)}.", wait=0.6),
                     S(f"Say it with me. {cap1(w)}!", wait=2.2),
+                    S(f"Again! {cap1(w)}!", wait=2.2),
                     S(f"Great! {mean[0].upper() + mean[1:]}. {cap1(w)}!", T(mean, x=560, y=400, w=480, color=GREY), wait=0.6)))
+        if i % 3 == 2 or i == len(words) - 1:
+            grp = words[i - i % 3:i + 1]
+            V.append(SC("wedo", "Say them again",
+                        S("Let's say them again.", *six(grp)),
+                        *[S(f"{cap1(x)}!", RING(x=70 + 310 * k, y=130, w=210, h=210, color=GREEN), wait=1.6) for k, (x, _, _) in enumerate(grp)]))
     V.append(SC("pause", "Quick check",
                 S("Quick check. Pause the video and choose.", pause=f"{sec}-k1", do=[PAUSE(p1)]),
                 S(f"{cap1(a1)}! Well done.", *([PICT(next(x[2] for x in words if x[0] == a1), 80, 160, 360)] if any(x[0] == a1 for x in words) else []), PICT("greentick", 560, 250, 110, nopoint=True), B(a1, x=690, y=300, color=GREEN))))
@@ -195,9 +203,10 @@ def young_video(stage, unit, L):
     V.append(SC("youtry", "Your turn",
                 S("One more question. Pause the video and choose.", pause=f"{sec}-k2", do=[PAUSE(p2)]),
                 S(f"{a2[0].upper() + a2[1:].rstrip('.!')}! Well done.", PICT("greentick", 80, 220, 110, nopoint=True), B(a2, x=210, y=260, color=GREEN, w=800))))
-    six = [PICT(a, 70 + 310 * (i % 3), 130 + 230 * (i // 3), 210, nopoint=True) for i, (_, _, a) in enumerate(words[:6])]
     V.append(SC("summary", "All our words",
-                S("Let's say all our words again.", *six),
+                S("Let's say all our words again.", *six(words[:6])),
+                *[S(f"{cap1(w)}!", wait=1.4) for w, _, _ in words[:6]],
+                S("One more time!"),
                 *[S(f"{cap1(w)}!", wait=1.2) for w, _, _ in words[:6]]))
     # what we learned today, then goodbye
     V.append(SC("summary", "Today we learned",
@@ -222,7 +231,7 @@ def videos(stage, unit, skip=()):
     mod = importlib.import_module(f"stage{stage}")
     ls = [L for x in mod.UNITS[unit - 1][3:] for L in (ekit.parse(x) if isinstance(x, str) else x)]   # Stages 2-5 keep lesson text unparsed
     for L in ls: ekit.extend(stage, L)
-    V = {L["id"]: (young_video if stage == 1 else lesson_video)(stage, unit, L) for L in ls if L["id"] not in skip}
+    V = {L["id"]: (young_video if stage <= 2 else lesson_video)(stage, unit, L) for L in ls if L["id"] not in skip}
     for st in (st for v in V.values() for sc in v for st in sc["steps"]): st["say"] = speak(st["say"])
     return V
 

@@ -2,7 +2,7 @@
    q.tap = {part: listen|read|speak, say, show, yes, pic}; listen items play the book recording (q.audio, cup:...) through Primary.play.
    Prompts are spoken in the Stage 1 guide voice (recorded clips in media/practice/s21/, one per line); pictures are Art ids only. */
 (function () {
-  const CLIPS = 'media/practice/s21/';
+  const CLIPS = 'media/practice/s' + (window.Core && Core.STAGE === 22 ? 22 : 21) + '/';   // each stage's guide has its own voice
   let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const slug = t => t.toLowerCase().replace(/[‘’“”]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   let now = null;
@@ -42,7 +42,7 @@
     const mb = tools.querySelector('.tp-music');
     const drawMusic = () => { if (!mb) return; mb.innerHTML = o.music.on ? I.musicOn : I.musicOff; mb.setAttribute('aria-pressed', String(o.music.on)); mb.classList.toggle('on', o.music.on); };
     if (mb) { mb.onclick = () => { o.music.toggle(); drawMusic(); }; drawMusic(); }
-    const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.' };
+    const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.', spell: 'Listen, and spell the word.' };
     const Q = () => items[list[qi]];
     const dots = () => list.map((n, i) => `<i class="dot${i < qi ? ' done' : i === qi ? ' on' : ''}"></i>`).join('');
     H(`<div class="tp-start">${btn('tp-play', 'Start', '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>')}</div>`);
@@ -58,6 +58,13 @@
         host.querySelector('.tp-star').onclick = () => right(host.querySelector('.tp-star'));
         host.querySelector('.tp-me').hidden = true; host.querySelector('.tp-star').hidden = !!navigator.mediaDevices;   // no microphone: say it, then tap the star
         host.querySelector('.tp-star').dataset.self = SR ? '' : '1';
+      } else if (t.part === 'spell') {   // Stage 2: tap the letters in order to spell the word under its picture
+        const word = t.show.toLowerCase(), need = [...word].filter(c => c !== ' '), extra = 'aeiourstnlm'.split('').filter(c => !need.includes(c));
+        const tiles = need.concat(extra.sort(() => Math.random() - .5).slice(0, 2)).sort(() => Math.random() - .5);
+        H(`<div class="tp-q spell">${top}<div class="tp-say"><div class="tp-big">${pic(t.pic, 200)}</div>
+          <div class="tp-slots">${[...word].map(c => c === ' ' ? '<b class="gap"></b>' : '<i></i>').join('')}</div>
+          <div class="tp-tiles">${tiles.map((c, i) => `<button class="tile" type="button" data-c="${c}" data-i="${i}">${c}</button>`).join('')}</div></div></div>`);
+        host.querySelectorAll('.tile').forEach(b => b.onclick = () => spellTap(b));
       } else {
         const opts = q.options.map((x, i) => `<button class="opt" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`).join('');
         H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words">${t.show}</p>` : ''}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
@@ -139,10 +146,22 @@
       busy = false;
       if (q.tap.part === 'read') { if (hinted) say(q.tap.show); } else prompt();
     }
+    function nextTile() { const q = Q(), need = [...q.tap.show.toLowerCase()].filter(c => c !== ' '), k = host.querySelectorAll('.tp-slots i.on').length;
+      return [...host.querySelectorAll('.tile:not([disabled])')].find(b => b.dataset.c === need[k]); }
+    async function spellTap(b) {
+      if (busy) return; const q = Q(), need = [...q.tap.show.toLowerCase()].filter(c => c !== ' '), slots = host.querySelectorAll('.tp-slots i'), k = host.querySelectorAll('.tp-slots i.on').length;
+      if (b.dataset.c === need[k]) { dropHand(); b.disabled = true; b.classList.add('used'); slots[k].textContent = b.dataset.c; slots[k].classList.add('on');
+        host.querySelectorAll('.tile.hint').forEach(x => x.classList.remove('hint'));
+        if (k + 1 === need.length) { host.querySelector('.tp-slots').classList.add('yes'); return right(host.querySelector('.tp-slots')); } return; }
+      busy = true; const my = ++turn; tries++; rec(q).tries = tries; b.classList.remove('no'); void b.getBoundingClientRect(); b.classList.add('no');
+      await say('Try again.'); busy = false; if (my !== turn) return;
+      if (tries >= 2) { hinted = true; const g = nextTile(); if (g) { g.classList.add('hint'); pointAt(g); } }
+    }
     // Hint button: say it again and show the right picture (the star turns pale, as after two wrong taps); speaking: hear the words again
     async function giveHint() {
       const q = Q(), t = q.tap || {}; if (busy || !q) return;
       if (t.part === 'speak') { const my = ++turn; await say(t.show); return my; }
+      if (t.part === 'spell') { const g = nextTile(); if (!g) return; hinted = true; g.classList.add('hint'); pointAt(g); say(t.say); return; }
       const k = q.options.findIndex(x => x.ok), g = host.querySelectorAll('.opt')[k]; if (!g) return;
       hinted = true; g.classList.add('hint'); pointAt(g);
       if (t.part === 'read') say(t.show); else prompt();
