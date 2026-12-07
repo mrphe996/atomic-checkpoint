@@ -411857,6 +411857,826 @@
    },
    "up": true,
    "burned": true
+  },
+  "3.1": {
+   "src": "media/mv/e2/3-1.mp4?v=19654958",
+   "poster": "media/mv/e2/3-1_poster.jpg",
+   "srt": "media/mv/e2/3-1.srt",
+   "dur": 347.6,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.51,
+     "I'm Wally."
+    ],
+    [
+     3.34,
+     "Stage 2 English."
+    ],
+    [
+     4.67,
+     "Lesson 3.1: Ways to move."
+    ],
+    [
+     8.05,
+     "Hello!"
+    ],
+    [
+     8.49,
+     "Today we learn: Ways to move."
+    ],
+    [
+     11.2,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     14.67,
+     "Look!"
+    ],
+    [
+     15.5,
+     "Wave."
+    ],
+    [
+     16.87,
+     "Wave."
+    ],
+    [
+     17.46,
+     "Wave."
+    ],
+    [
+     18.04,
+     "Wave."
+    ],
+    [
+     19.77,
+     "Say it with me."
+    ],
+    [
+     21.29,
+     "Wave!"
+    ],
+    [
+     24.55,
+     "Again!"
+    ],
+    [
+     25.45,
+     "Wave!"
+    ],
+    [
+     28.95,
+     "Great!"
+    ],
+    [
+     29.41,
+     "Move your hand to say hello."
+    ],
+    [
+     31.57,
+     "Wave!"
+    ],
+    [
+     33.1,
+     "Look!"
+    ],
+    [
+     33.89,
+     "Hop."
+    ],
+    [
+     35.07,
+     "Hop."
+    ],
+    [
+     35.63,
+     "Hop."
+    ],
+    [
+     36.19,
+     "Hop."
+    ],
+    [
+     37.9,
+     "Say it with me."
+    ],
+    [
+     39.53,
+     "Hop!"
+    ],
+    [
+     42.72,
+     "Again!"
+    ],
+    [
+     43.61,
+     "Hop!"
+    ],
+    [
+     46.96,
+     "Great!"
+    ],
+    [
+     47.44,
+     "Jump on one foot."
+    ],
+    [
+     48.81,
+     "Hop!"
+    ],
+    [
+     50.28,
+     "Look!"
+    ],
+    [
+     51.13,
+     "Nod."
+    ],
+    [
+     52.36,
+     "Nod."
+    ],
+    [
+     52.94,
+     "Nod."
+    ],
+    [
+     53.52,
+     "Nod."
+    ],
+    [
+     55.25,
+     "Say it with me."
+    ],
+    [
+     56.82,
+     "Nod!"
+    ],
+    [
+     59.99,
+     "Again!"
+    ],
+    [
+     60.94,
+     "Nod!"
+    ],
+    [
+     64.32,
+     "Great!"
+    ],
+    [
+     64.76,
+     "Move your head up and down."
+    ],
+    [
+     66.71,
+     "Nod!"
+    ],
+    [
+     68.15,
+     "Let's say them again."
+    ],
+    [
+     70.13,
+     "Wave!"
+    ],
+    [
+     73.24,
+     "Hop!"
+    ],
+    [
+     75.84,
+     "Nod!"
+    ],
+    [
+     78.68,
+     "Look!"
+    ],
+    [
+     79.5,
+     "Clap."
+    ],
+    [
+     80.87,
+     "Clap."
+    ],
+    [
+     81.47,
+     "Clap."
+    ],
+    [
+     82.06,
+     "Clap."
+    ],
+    [
+     83.81,
+     "Say it with me."
+    ],
+    [
+     85.22,
+     "Clap!"
+    ],
+    [
+     88.44,
+     "Again!"
+    ],
+    [
+     89.33,
+     "Clap!"
+    ],
+    [
+     92.83,
+     "Great!"
+    ],
+    [
+     93.3,
+     "Hit your hands together."
+    ],
+    [
+     95.19,
+     "Clap!"
+    ],
+    [
+     96.74,
+     "Look!"
+    ],
+    [
+     97.42,
+     "A head."
+    ],
+    [
+     98.91,
+     "Head."
+    ],
+    [
+     99.53,
+     "Head."
+    ],
+    [
+     100.14,
+     "Head."
+    ],
+    [
+     101.9,
+     "Say it with me."
+    ],
+    [
+     103.36,
+     "Head!"
+    ],
+    [
+     106.6,
+     "Again!"
+    ],
+    [
+     107.53,
+     "Head!"
+    ],
+    [
+     111.05,
+     "Great!"
+    ],
+    [
+     111.5,
+     "The top part of your body."
+    ],
+    [
+     113.45,
+     "Head!"
+    ],
+    [
+     114.98,
+     "Look!"
+    ],
+    [
+     115.76,
+     "Toes."
+    ],
+    [
+     117.1,
+     "Toes."
+    ],
+    [
+     117.71,
+     "Toes."
+    ],
+    [
+     118.32,
+     "Toes."
+    ],
+    [
+     120.08,
+     "Say it with me."
+    ],
+    [
+     121.62,
+     "Toes!"
+    ],
+    [
+     124.89,
+     "Again!"
+    ],
+    [
+     125.8,
+     "Toes!"
+    ],
+    [
+     129.31,
+     "Great!"
+    ],
+    [
+     129.77,
+     "The small parts at the end of your foot."
+    ],
+    [
+     132.78,
+     "Toes!"
+    ],
+    [
+     134.31,
+     "Let's say them again."
+    ],
+    [
+     136.34,
+     "Clap!"
+    ],
+    [
+     139.15,
+     "Head!"
+    ],
+    [
+     141.88,
+     "Toes!"
+    ],
+    [
+     144.96,
+     "Quick check."
+    ],
+    [
+     145.9,
+     "Pause the video and choose."
+    ],
+    [
+     149.4,
+     "Wave!"
+    ],
+    [
+     150.01,
+     "Well done."
+    ],
+    [
+     151.78,
+     "Now let's make a sentence."
+    ],
+    [
+     153.75,
+     "Nod your head."
+    ],
+    [
+     156.15,
+     "Nod your head."
+    ],
+    [
+     160.12,
+     "Nod your head."
+    ],
+    [
+     162.08,
+     "Your turn."
+    ],
+    [
+     162.95,
+     "Nod your head."
+    ],
+    [
+     167.51,
+     "Yes!"
+    ],
+    [
+     167.94,
+     "Nod your head."
+    ],
+    [
+     170.39,
+     "Touch your toes."
+    ],
+    [
+     172.44,
+     "Your turn."
+    ],
+    [
+     173.29,
+     "Touch your toes."
+    ],
+    [
+     178.02,
+     "Yes!"
+    ],
+    [
+     178.43,
+     "Touch your toes."
+    ],
+    [
+     181.02,
+     "Wave your hand."
+    ],
+    [
+     183.05,
+     "Your turn."
+    ],
+    [
+     183.92,
+     "Wave your hand."
+    ],
+    [
+     188.59,
+     "Yes!"
+    ],
+    [
+     189.02,
+     "Wave your hand."
+    ],
+    [
+     191.6,
+     "Listen and point."
+    ],
+    [
+     192.83,
+     "Where is the picture?"
+    ],
+    [
+     194.9,
+     "Point to wave."
+    ],
+    [
+     196.36,
+     "Wave."
+    ],
+    [
+     198.84,
+     "Here it is!"
+    ],
+    [
+     200.1,
+     "Wave."
+    ],
+    [
+     201.22,
+     "Point to hop."
+    ],
+    [
+     202.65,
+     "Hop."
+    ],
+    [
+     205.04,
+     "Here it is!"
+    ],
+    [
+     206.28,
+     "Hop."
+    ],
+    [
+     207.28,
+     "Point to nod."
+    ],
+    [
+     208.71,
+     "Nod."
+    ],
+    [
+     211.1,
+     "Here it is!"
+    ],
+    [
+     212.39,
+     "Nod."
+    ],
+    [
+     213.41,
+     "Point to clap."
+    ],
+    [
+     214.87,
+     "Clap."
+    ],
+    [
+     217.34,
+     "Here it is!"
+    ],
+    [
+     218.52,
+     "Clap."
+    ],
+    [
+     219.61,
+     "Point to the head."
+    ],
+    [
+     221.04,
+     "The head."
+    ],
+    [
+     223.71,
+     "Here it is!"
+    ],
+    [
+     224.77,
+     "The head."
+    ],
+    [
+     226.2,
+     "Point to toes."
+    ],
+    [
+     227.65,
+     "Toes."
+    ],
+    [
+     230.12,
+     "Here it is!"
+    ],
+    [
+     231.41,
+     "Toes."
+    ],
+    [
+     232.54,
+     "Now listen to a little story."
+    ],
+    [
+     234.73,
+     "Stand up tall and reach up high."
+    ],
+    [
+     237.68,
+     "Say it with me."
+    ],
+    [
+     238.78,
+     "Stand up tall and reach up high."
+    ],
+    [
+     244.08,
+     "Wave your hands up to the sky."
+    ],
+    [
+     246.86,
+     "Say it with me."
+    ],
+    [
+     247.94,
+     "Wave your hands up to the sky."
+    ],
+    [
+     253.06,
+     "Nod your head and touch your nose."
+    ],
+    [
+     256.13,
+     "Say it with me."
+    ],
+    [
+     257.25,
+     "Nod your head and touch your nose."
+    ],
+    [
+     262.74,
+     "Hop, hop, hop, then touch your toes."
+    ],
+    [
+     265.81,
+     "Say it with me."
+    ],
+    [
+     266.9,
+     "Hop, hop, hop, then touch your toes."
+    ],
+    [
+     272.45,
+     "Clap, clap, clap and sit back down!"
+    ],
+    [
+     275.54,
+     "Say it with me."
+    ],
+    [
+     276.64,
+     "Clap, clap, clap and sit back down!"
+    ],
+    [
+     282.18,
+     "One more question."
+    ],
+    [
+     283.55,
+     "Pause the video and choose."
+    ],
+    [
+     287.0,
+     "Your hands!"
+    ],
+    [
+     288.09,
+     "Well done."
+    ],
+    [
+     289.63,
+     "Let's say all our words again."
+    ],
+    [
+     292.47,
+     "Wave!"
+    ],
+    [
+     295.31,
+     "Hop!"
+    ],
+    [
+     297.8,
+     "Nod!"
+    ],
+    [
+     300.43,
+     "Clap!"
+    ],
+    [
+     303.0,
+     "Head!"
+    ],
+    [
+     305.48,
+     "Toes!"
+    ],
+    [
+     308.38,
+     "One more time!"
+    ],
+    [
+     310.28,
+     "Wave!"
+    ],
+    [
+     312.98,
+     "Hop!"
+    ],
+    [
+     315.18,
+     "Nod!"
+    ],
+    [
+     317.56,
+     "Clap!"
+    ],
+    [
+     320.03,
+     "Head!"
+    ],
+    [
+     322.33,
+     "Toes!"
+    ],
+    [
+     325.08,
+     "What did we learn today?"
+    ],
+    [
+     327.44,
+     "New words: wave, hop, nod, clap, head, toes."
+    ],
+    [
+     331.05,
+     "We said: Nod your head."
+    ],
+    [
+     333.67,
+     "And we read: Move with me."
+    ],
+    [
+     336.37,
+     "You did a great job!"
+    ],
+    [
+     337.91,
+     "Goodbye!"
+    ],
+    [
+     338.52,
+     "See you next time!"
+    ],
+    [
+     341.06,
+     "Well done, shining star! Now practise lesson 3.1 on Camday."
+    ]
+   ],
+   "times": {
+    "3.1-k1": 148.35,
+    "3.1-k2": 285.95
+   },
+   "chapters": [
+    [
+     7.8,
+     "Ways to move"
+    ],
+    [
+     14.42,
+     "Wave"
+    ],
+    [
+     32.85,
+     "Hop"
+    ],
+    [
+     50.03,
+     "Nod"
+    ],
+    [
+     67.9,
+     "Say them again"
+    ],
+    [
+     78.44,
+     "Clap"
+    ],
+    [
+     96.49,
+     "Head"
+    ],
+    [
+     114.73,
+     "Toes"
+    ],
+    [
+     134.06,
+     "Say them again"
+    ],
+    [
+     144.71,
+     "Quick check"
+    ],
+    [
+     151.53,
+     "Wave your… Touch your…"
+    ],
+    [
+     159.87,
+     "Say it with me"
+    ],
+    [
+     170.14,
+     "Say it with me"
+    ],
+    [
+     180.77,
+     "Say it with me"
+    ],
+    [
+     191.35,
+     "Listen and point"
+    ],
+    [
+     232.29,
+     "Move with me"
+    ],
+    [
+     243.83,
+     "Move with me"
+    ],
+    [
+     252.81,
+     "Move with me"
+    ],
+    [
+     262.49,
+     "Move with me"
+    ],
+    [
+     272.2,
+     "Move with me"
+    ],
+    [
+     281.93,
+     "Your turn"
+    ],
+    [
+     289.38,
+     "All our words"
+    ],
+    [
+     324.83,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "3.1-k1": 134.06,
+    "3.1-k2": 272.2
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
