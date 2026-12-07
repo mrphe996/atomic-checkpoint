@@ -441369,6 +441369,826 @@
    },
    "up": true,
    "burned": true
+  },
+  "9.5": {
+   "src": "media/mv/e2/9-5.mp4?v=14556980",
+   "poster": "media/mv/e2/9-5_poster.jpg",
+   "srt": "media/mv/e2/9-5.srt",
+   "dur": 344.73,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.55,
+     "I'm Wally."
+    ],
+    [
+     3.39,
+     "Stage 2 English."
+    ],
+    [
+     4.74,
+     "Lesson 9.5: Opposites."
+    ],
+    [
+     7.9,
+     "Hello!"
+    ],
+    [
+     8.37,
+     "Today we learn: Opposites."
+    ],
+    [
+     10.93,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     14.29,
+     "Look!"
+    ],
+    [
+     15.14,
+     "Day."
+    ],
+    [
+     16.38,
+     "Day."
+    ],
+    [
+     16.97,
+     "Day."
+    ],
+    [
+     17.56,
+     "Day."
+    ],
+    [
+     19.29,
+     "Say it with me."
+    ],
+    [
+     20.84,
+     "Day!"
+    ],
+    [
+     24.0,
+     "Again!"
+    ],
+    [
+     25.01,
+     "Day!"
+    ],
+    [
+     28.44,
+     "Great!"
+    ],
+    [
+     28.9,
+     "When it is light outside."
+    ],
+    [
+     30.81,
+     "Day!"
+    ],
+    [
+     32.26,
+     "Look!"
+    ],
+    [
+     32.85,
+     "The night."
+    ],
+    [
+     34.58,
+     "Night."
+    ],
+    [
+     35.24,
+     "Night."
+    ],
+    [
+     35.9,
+     "Night."
+    ],
+    [
+     37.71,
+     "Say it with me."
+    ],
+    [
+     39.03,
+     "Night!"
+    ],
+    [
+     42.31,
+     "Again!"
+    ],
+    [
+     43.18,
+     "Night!"
+    ],
+    [
+     46.8,
+     "Great!"
+    ],
+    [
+     47.27,
+     "When it is dark."
+    ],
+    [
+     48.53,
+     "Night!"
+    ],
+    [
+     50.16,
+     "Look!"
+    ],
+    [
+     50.96,
+     "Stop."
+    ],
+    [
+     52.32,
+     "Stop."
+    ],
+    [
+     52.95,
+     "Stop."
+    ],
+    [
+     53.58,
+     "Stop."
+    ],
+    [
+     55.36,
+     "Say it with me."
+    ],
+    [
+     56.85,
+     "Stop!"
+    ],
+    [
+     60.1,
+     "Again!"
+    ],
+    [
+     61.03,
+     "Stop!"
+    ],
+    [
+     64.56,
+     "Great!"
+    ],
+    [
+     65.16,
+     "Don't move."
+    ],
+    [
+     66.25,
+     "Stop!"
+    ],
+    [
+     67.89,
+     "Let's say them again."
+    ],
+    [
+     69.8,
+     "Day!"
+    ],
+    [
+     72.71,
+     "Night!"
+    ],
+    [
+     75.61,
+     "Stop!"
+    ],
+    [
+     78.46,
+     "Look!"
+    ],
+    [
+     79.39,
+     "Go."
+    ],
+    [
+     80.49,
+     "Go."
+    ],
+    [
+     80.99,
+     "Go."
+    ],
+    [
+     81.48,
+     "Go."
+    ],
+    [
+     83.13,
+     "Say it with me."
+    ],
+    [
+     84.7,
+     "Go!"
+    ],
+    [
+     87.77,
+     "Again!"
+    ],
+    [
+     88.82,
+     "Go!"
+    ],
+    [
+     92.1,
+     "Great!"
+    ],
+    [
+     92.66,
+     "Start to move."
+    ],
+    [
+     93.96,
+     "Go!"
+    ],
+    [
+     95.39,
+     "Look!"
+    ],
+    [
+     96.12,
+     "Happy."
+    ],
+    [
+     97.54,
+     "Happy."
+    ],
+    [
+     98.17,
+     "Happy."
+    ],
+    [
+     98.81,
+     "Happy."
+    ],
+    [
+     100.59,
+     "Say it with me."
+    ],
+    [
+     102.03,
+     "Happy!"
+    ],
+    [
+     105.35,
+     "Again!"
+    ],
+    [
+     106.14,
+     "Happy!"
+    ],
+    [
+     109.68,
+     "Great!"
+    ],
+    [
+     110.17,
+     "Feeling good."
+    ],
+    [
+     111.24,
+     "Happy!"
+    ],
+    [
+     112.88,
+     "Look!"
+    ],
+    [
+     113.72,
+     "Sad."
+    ],
+    [
+     114.94,
+     "Sad."
+    ],
+    [
+     115.54,
+     "Sad."
+    ],
+    [
+     116.14,
+     "Sad."
+    ],
+    [
+     117.88,
+     "Say it with me."
+    ],
+    [
+     119.3,
+     "Sad!"
+    ],
+    [
+     122.43,
+     "Again!"
+    ],
+    [
+     123.42,
+     "Sad!"
+    ],
+    [
+     126.83,
+     "Great!"
+    ],
+    [
+     127.41,
+     "Feeling bad."
+    ],
+    [
+     128.58,
+     "Sad!"
+    ],
+    [
+     130.12,
+     "Let's say them again."
+    ],
+    [
+     132.08,
+     "Go!"
+    ],
+    [
+     134.89,
+     "Happy!"
+    ],
+    [
+     137.65,
+     "Sad!"
+    ],
+    [
+     140.96,
+     "Quick check."
+    ],
+    [
+     141.89,
+     "Pause the video and choose."
+    ],
+    [
+     145.38,
+     "Day!"
+    ],
+    [
+     145.91,
+     "Well done."
+    ],
+    [
+     147.79,
+     "Now let's make a sentence."
+    ],
+    [
+     149.7,
+     "The turtle walks slowly."
+    ],
+    [
+     152.82,
+     "The turtle walks slowly."
+    ],
+    [
+     157.57,
+     "Day and night."
+    ],
+    [
+     159.82,
+     "Your turn."
+    ],
+    [
+     160.71,
+     "Day and night."
+    ],
+    [
+     165.32,
+     "Yes!"
+    ],
+    [
+     165.74,
+     "Day and night."
+    ],
+    [
+     168.15,
+     "Stop and go."
+    ],
+    [
+     170.34,
+     "Your turn."
+    ],
+    [
+     171.31,
+     "Stop and go."
+    ],
+    [
+     175.82,
+     "Yes!"
+    ],
+    [
+     176.29,
+     "Stop and go."
+    ],
+    [
+     178.63,
+     "The turtle walks slowly."
+    ],
+    [
+     181.36,
+     "Your turn."
+    ],
+    [
+     182.08,
+     "The turtle walks slowly."
+    ],
+    [
+     187.16,
+     "Yes!"
+    ],
+    [
+     187.48,
+     "The turtle walks slowly."
+    ],
+    [
+     190.32,
+     "Listen and point."
+    ],
+    [
+     191.62,
+     "Where is the picture?"
+    ],
+    [
+     193.77,
+     "Point to day."
+    ],
+    [
+     195.23,
+     "Day."
+    ],
+    [
+     197.62,
+     "Here it is!"
+    ],
+    [
+     198.86,
+     "Day."
+    ],
+    [
+     199.86,
+     "Point to the night."
+    ],
+    [
+     201.34,
+     "The night."
+    ],
+    [
+     204.06,
+     "Here it is!"
+    ],
+    [
+     205.03,
+     "The night."
+    ],
+    [
+     206.46,
+     "Point to stop."
+    ],
+    [
+     207.92,
+     "Stop."
+    ],
+    [
+     210.39,
+     "Here it is!"
+    ],
+    [
+     211.56,
+     "Stop."
+    ],
+    [
+     212.63,
+     "Point to go."
+    ],
+    [
+     214.06,
+     "Go."
+    ],
+    [
+     216.37,
+     "Here it is!"
+    ],
+    [
+     217.71,
+     "Go."
+    ],
+    [
+     218.62,
+     "Point to happy."
+    ],
+    [
+     220.09,
+     "Happy."
+    ],
+    [
+     222.62,
+     "Here it is!"
+    ],
+    [
+     223.6,
+     "Happy."
+    ],
+    [
+     224.68,
+     "Point to sad."
+    ],
+    [
+     226.14,
+     "Sad."
+    ],
+    [
+     228.54,
+     "Here it is!"
+    ],
+    [
+     229.83,
+     "Sad."
+    ],
+    [
+     230.85,
+     "Now listen to a little story."
+    ],
+    [
+     233.01,
+     "Day and night, left and right."
+    ],
+    [
+     235.8,
+     "Say it with me."
+    ],
+    [
+     236.91,
+     "Day and night, left and right."
+    ],
+    [
+     242.1,
+     "Stop and go, high and low."
+    ],
+    [
+     244.89,
+     "Say it with me."
+    ],
+    [
+     245.96,
+     "Stop and go, high and low."
+    ],
+    [
+     250.76,
+     "Happy, sad, up and down."
+    ],
+    [
+     253.34,
+     "Say it with me."
+    ],
+    [
+     254.42,
+     "Happy, sad, up and down."
+    ],
+    [
+     259.1,
+     "A big smile and a little frown."
+    ],
+    [
+     262.01,
+     "Say it with me."
+    ],
+    [
+     263.12,
+     "A big smile and a little frown."
+    ],
+    [
+     268.36,
+     "Opposites are everywhere, look around!"
+    ],
+    [
+     271.82,
+     "Say it with me."
+    ],
+    [
+     272.98,
+     "Opposites are everywhere, look around!"
+    ],
+    [
+     278.87,
+     "One more question."
+    ],
+    [
+     280.28,
+     "Pause the video and choose."
+    ],
+    [
+     283.8,
+     "Night!"
+    ],
+    [
+     284.52,
+     "Well done."
+    ],
+    [
+     286.27,
+     "Let's say all our words again."
+    ],
+    [
+     289.11,
+     "Day!"
+    ],
+    [
+     291.82,
+     "Night!"
+    ],
+    [
+     294.47,
+     "Stop!"
+    ],
+    [
+     297.2,
+     "Go!"
+    ],
+    [
+     299.91,
+     "Happy!"
+    ],
+    [
+     302.47,
+     "Sad!"
+    ],
+    [
+     305.48,
+     "One more time!"
+    ],
+    [
+     307.18,
+     "Day!"
+    ],
+    [
+     309.74,
+     "Night!"
+    ],
+    [
+     312.18,
+     "Stop!"
+    ],
+    [
+     314.64,
+     "Go!"
+    ],
+    [
+     316.96,
+     "Happy!"
+    ],
+    [
+     319.35,
+     "Sad!"
+    ],
+    [
+     321.89,
+     "What did we learn today?"
+    ],
+    [
+     324.18,
+     "New words: day, night, stop, go, happy, sad."
+    ],
+    [
+     327.89,
+     "We said: The turtle walks slowly."
+    ],
+    [
+     330.9,
+     "And we read: The opposites song."
+    ],
+    [
+     333.81,
+     "You did a great job!"
+    ],
+    [
+     335.25,
+     "Goodbye!"
+    ],
+    [
+     335.83,
+     "See you next time!"
+    ],
+    [
+     338.28,
+     "Well done, shining star! Now practise lesson 9.5 on Camday."
+    ]
+   ],
+   "times": {
+    "9.5-k1": 144.33,
+    "9.5-k2": 282.75
+   },
+   "chapters": [
+    [
+     7.66,
+     "Opposites"
+    ],
+    [
+     14.04,
+     "Day"
+    ],
+    [
+     32.01,
+     "Night"
+    ],
+    [
+     49.91,
+     "Stop"
+    ],
+    [
+     67.64,
+     "Say them again"
+    ],
+    [
+     78.21,
+     "Go"
+    ],
+    [
+     95.14,
+     "Happy"
+    ],
+    [
+     112.64,
+     "Sad"
+    ],
+    [
+     129.87,
+     "Say them again"
+    ],
+    [
+     140.71,
+     "Quick check"
+    ],
+    [
+     147.54,
+     "Opposites and -ly"
+    ],
+    [
+     157.32,
+     "Say it with me"
+    ],
+    [
+     167.9,
+     "Say it with me"
+    ],
+    [
+     178.38,
+     "Say it with me"
+    ],
+    [
+     190.07,
+     "Listen and point"
+    ],
+    [
+     230.6,
+     "The opposites song"
+    ],
+    [
+     241.85,
+     "The opposites song"
+    ],
+    [
+     250.51,
+     "The opposites song"
+    ],
+    [
+     258.85,
+     "The opposites song"
+    ],
+    [
+     268.11,
+     "The opposites song"
+    ],
+    [
+     278.62,
+     "Your turn"
+    ],
+    [
+     286.02,
+     "All our words"
+    ],
+    [
+     321.64,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "9.5-k1": 129.87,
+    "9.5-k2": 268.11
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
