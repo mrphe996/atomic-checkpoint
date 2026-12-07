@@ -156,7 +156,7 @@ def young_video(stage, unit, L):
     words = [(w, m, e[1:]) for w, m, e in L["W"]]; G = L["G"]; V = []
     big = lambda w, y=250: T(f"<span style='font-size:110px;font-weight:800;letter-spacing:2px'>{w}</span>", x=560, y=y, w=480)
     bare = getattr(importlib.import_module(f"stage{stage}"), "BARE", set())
-    an = lambda w: "an" if w[0] in "aeiou" else "a"
+    an = lambda w: "an" if w[0] in "aeiou" and not w.startswith(("uni", "use", "eu")) else "a"   # a uniform, a useful …
     look = lambda w: f"Look! {cap1(w)}." if w in bare else f"Look! {cap1(an(w))} {w}."
     the = lambda w: w if w in bare else f"the {w}"
     V.append(SC("hook", L["title"],
