@@ -427069,6 +427069,842 @@
    },
    "up": true,
    "burned": true
+  },
+  "7.1": {
+   "src": "media/mv/e2/7-1.mp4?v=13537271",
+   "poster": "media/mv/e2/7-1_poster.jpg",
+   "srt": "media/mv/e2/7-1.srt",
+   "dur": 378.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.49,
+     "I'm Wally."
+    ],
+    [
+     3.31,
+     "Stage 2 English."
+    ],
+    [
+     4.63,
+     "Lesson 7.1: Caring for planet Earth."
+    ],
+    [
+     8.89,
+     "Hello!"
+    ],
+    [
+     9.34,
+     "Today we learn: Caring for planet Earth."
+    ],
+    [
+     12.89,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     16.35,
+     "Look!"
+    ],
+    [
+     17.0,
+     "A plant."
+    ],
+    [
+     18.58,
+     "Plant."
+    ],
+    [
+     19.25,
+     "Plant."
+    ],
+    [
+     19.92,
+     "Plant."
+    ],
+    [
+     21.75,
+     "Say it with me."
+    ],
+    [
+     23.21,
+     "Plant!"
+    ],
+    [
+     26.54,
+     "Again!"
+    ],
+    [
+     27.41,
+     "Plant!"
+    ],
+    [
+     31.04,
+     "Great!"
+    ],
+    [
+     31.49,
+     "A living thing that grows in the ground."
+    ],
+    [
+     34.54,
+     "Plant!"
+    ],
+    [
+     36.15,
+     "Look!"
+    ],
+    [
+     36.93,
+     "Water."
+    ],
+    [
+     38.42,
+     "Water."
+    ],
+    [
+     39.05,
+     "Water."
+    ],
+    [
+     39.68,
+     "Water."
+    ],
+    [
+     41.46,
+     "Say it with me."
+    ],
+    [
+     42.92,
+     "Water!"
+    ],
+    [
+     46.25,
+     "Again!"
+    ],
+    [
+     47.12,
+     "Water!"
+    ],
+    [
+     50.73,
+     "Great!"
+    ],
+    [
+     51.19,
+     "The plants need it to grow."
+    ],
+    [
+     53.27,
+     "Water!"
+    ],
+    [
+     54.89,
+     "Look!"
+    ],
+    [
+     55.63,
+     "A bin."
+    ],
+    [
+     57.08,
+     "Bin."
+    ],
+    [
+     57.68,
+     "Bin."
+    ],
+    [
+     58.27,
+     "Bin."
+    ],
+    [
+     60.02,
+     "Say it with me."
+    ],
+    [
+     61.64,
+     "Bin!"
+    ],
+    [
+     64.82,
+     "Again!"
+    ],
+    [
+     65.81,
+     "Bin!"
+    ],
+    [
+     69.22,
+     "Great!"
+    ],
+    [
+     69.69,
+     "You put rubbish in it."
+    ],
+    [
+     71.38,
+     "Bin!"
+    ],
+    [
+     72.84,
+     "Let's say them again."
+    ],
+    [
+     74.9,
+     "Plant!"
+    ],
+    [
+     77.84,
+     "Water!"
+    ],
+    [
+     80.8,
+     "Bin!"
+    ],
+    [
+     83.67,
+     "Look!"
+    ],
+    [
+     84.36,
+     "Recycle."
+    ],
+    [
+     86.0,
+     "Recycle."
+    ],
+    [
+     86.74,
+     "Recycle."
+    ],
+    [
+     87.47,
+     "Recycle."
+    ],
+    [
+     89.36,
+     "Say it with me."
+    ],
+    [
+     90.78,
+     "Recycle!"
+    ],
+    [
+     94.29,
+     "Again!"
+    ],
+    [
+     95.05,
+     "Recycle!"
+    ],
+    [
+     98.82,
+     "Great!"
+    ],
+    [
+     99.28,
+     "Use old things again to make new things."
+    ],
+    [
+     102.36,
+     "Recycle!"
+    ],
+    [
+     104.12,
+     "Look!"
+    ],
+    [
+     104.85,
+     "Paper."
+    ],
+    [
+     106.27,
+     "Paper."
+    ],
+    [
+     106.89,
+     "Paper."
+    ],
+    [
+     107.52,
+     "Paper."
+    ],
+    [
+     109.29,
+     "Say it with me."
+    ],
+    [
+     110.59,
+     "Paper!"
+    ],
+    [
+     113.86,
+     "Again!"
+    ],
+    [
+     114.71,
+     "Paper!"
+    ],
+    [
+     118.3,
+     "Great!"
+    ],
+    [
+     118.75,
+     "You write and draw on it."
+    ],
+    [
+     120.64,
+     "Paper!"
+    ],
+    [
+     122.24,
+     "Look!"
+    ],
+    [
+     122.85,
+     "A planet."
+    ],
+    [
+     124.48,
+     "Planet."
+    ],
+    [
+     125.16,
+     "Planet."
+    ],
+    [
+     125.84,
+     "Planet."
+    ],
+    [
+     127.67,
+     "Say it with me."
+    ],
+    [
+     129.06,
+     "Planet!"
+    ],
+    [
+     132.45,
+     "Again!"
+    ],
+    [
+     133.27,
+     "Planet!"
+    ],
+    [
+     136.97,
+     "Great!"
+    ],
+    [
+     137.43,
+     "A big round world, like Earth."
+    ],
+    [
+     139.73,
+     "Planet!"
+    ],
+    [
+     141.41,
+     "Let's say them again."
+    ],
+    [
+     143.49,
+     "Recycle!"
+    ],
+    [
+     146.58,
+     "Paper!"
+    ],
+    [
+     149.4,
+     "Planet!"
+    ],
+    [
+     152.39,
+     "Quick check."
+    ],
+    [
+     153.32,
+     "Pause the video and choose."
+    ],
+    [
+     156.82,
+     "Plant!"
+    ],
+    [
+     157.52,
+     "Well done."
+    ],
+    [
+     159.24,
+     "Now let's make a sentence."
+    ],
+    [
+     161.21,
+     "We are watering the plants."
+    ],
+    [
+     164.61,
+     "We are watering the plants."
+    ],
+    [
+     169.62,
+     "We are watering the plants."
+    ],
+    [
+     172.23,
+     "Your turn."
+    ],
+    [
+     172.98,
+     "We are watering the plants."
+    ],
+    [
+     178.38,
+     "Yes!"
+    ],
+    [
+     178.69,
+     "We are watering the plants."
+    ],
+    [
+     181.68,
+     "Put the rubbish in the bin."
+    ],
+    [
+     184.45,
+     "Your turn."
+    ],
+    [
+     185.18,
+     "Put the rubbish in the bin."
+    ],
+    [
+     190.51,
+     "Yes!"
+    ],
+    [
+     190.81,
+     "Put the rubbish in the bin."
+    ],
+    [
+     193.82,
+     "Let's care for our planet!"
+    ],
+    [
+     196.49,
+     "Your turn."
+    ],
+    [
+     197.22,
+     "Let's care for our planet!"
+    ],
+    [
+     202.46,
+     "Yes!"
+    ],
+    [
+     202.76,
+     "Let's care for our planet!"
+    ],
+    [
+     205.64,
+     "Listen and point."
+    ],
+    [
+     206.96,
+     "Where is the picture?"
+    ],
+    [
+     209.13,
+     "Point to the plant."
+    ],
+    [
+     210.63,
+     "The plant."
+    ],
+    [
+     213.38,
+     "Here it is!"
+    ],
+    [
+     214.4,
+     "The plant."
+    ],
+    [
+     215.88,
+     "Point to water."
+    ],
+    [
+     217.29,
+     "Water."
+    ],
+    [
+     219.8,
+     "Here it is!"
+    ],
+    [
+     220.99,
+     "Water."
+    ],
+    [
+     222.19,
+     "Point to the bin."
+    ],
+    [
+     223.62,
+     "The bin."
+    ],
+    [
+     226.24,
+     "Here it is!"
+    ],
+    [
+     227.35,
+     "The bin."
+    ],
+    [
+     228.71,
+     "Point to recycle."
+    ],
+    [
+     230.23,
+     "Recycle."
+    ],
+    [
+     232.89,
+     "Here it is!"
+    ],
+    [
+     234.01,
+     "Recycle."
+    ],
+    [
+     235.37,
+     "Point to paper."
+    ],
+    [
+     236.8,
+     "Paper."
+    ],
+    [
+     239.33,
+     "Here it is!"
+    ],
+    [
+     240.51,
+     "Paper."
+    ],
+    [
+     241.71,
+     "Point to the planet."
+    ],
+    [
+     243.23,
+     "The planet."
+    ],
+    [
+     246.01,
+     "Here it is!"
+    ],
+    [
+     246.98,
+     "The planet."
+    ],
+    [
+     248.49,
+     "Now listen to a little story."
+    ],
+    [
+     250.68,
+     "Today is Earth Day."
+    ],
+    [
+     252.12,
+     "Su Lyn and her friends are helping our planet."
+    ],
+    [
+     256.15,
+     "Say it with me."
+    ],
+    [
+     257.27,
+     "Today is Earth Day."
+    ],
+    [
+     258.69,
+     "Su Lyn and her friends are helping our planet."
+    ],
+    [
+     265.08,
+     "Su Lyn is planting a tree with her grandma."
+    ],
+    [
+     268.74,
+     "Say it with me."
+    ],
+    [
+     269.83,
+     "Su Lyn is planting a tree with her grandma."
+    ],
+    [
+     275.91,
+     "Tom is watering the plants with his uncle."
+    ],
+    [
+     279.24,
+     "Say it with me."
+    ],
+    [
+     280.36,
+     "Tom is watering the plants with his uncle."
+    ],
+    [
+     286.43,
+     "Mia is picking up rubbish and putting it in the bin."
+    ],
+    [
+     290.82,
+     "Say it with me."
+    ],
+    [
+     291.92,
+     "Mia is picking up rubbish and putting it in the bin."
+    ],
+    [
+     298.69,
+     "Everyone is recycling paper."
+    ],
+    [
+     300.88,
+     "Thank you, helpers!"
+    ],
+    [
+     302.92,
+     "Say it with me."
+    ],
+    [
+     304.08,
+     "Everyone is recycling paper."
+    ],
+    [
+     306.25,
+     "Thank you, helpers!"
+    ],
+    [
+     310.67,
+     "One more question."
+    ],
+    [
+     312.08,
+     "Pause the video and choose."
+    ],
+    [
+     315.6,
+     "Earth Day!"
+    ],
+    [
+     316.62,
+     "Well done."
+    ],
+    [
+     318.19,
+     "Let's say all our words again."
+    ],
+    [
+     320.89,
+     "Plant!"
+    ],
+    [
+     323.59,
+     "Water!"
+    ],
+    [
+     326.31,
+     "Bin!"
+    ],
+    [
+     329.01,
+     "Recycle!"
+    ],
+    [
+     331.84,
+     "Paper!"
+    ],
+    [
+     334.49,
+     "Planet!"
+    ],
+    [
+     337.23,
+     "One more time!"
+    ],
+    [
+     339.11,
+     "Plant!"
+    ],
+    [
+     341.6,
+     "Water!"
+    ],
+    [
+     344.13,
+     "Bin!"
+    ],
+    [
+     346.55,
+     "Recycle!"
+    ],
+    [
+     349.31,
+     "Paper!"
+    ],
+    [
+     351.74,
+     "Planet!"
+    ],
+    [
+     354.22,
+     "What did we learn today?"
+    ],
+    [
+     356.74,
+     "New words: plant, water, bin, recycle, paper, planet."
+    ],
+    [
+     361.12,
+     "We said: We are watering the plants."
+    ],
+    [
+     364.32,
+     "And we read: Earth Day."
+    ],
+    [
+     366.87,
+     "You did a great job!"
+    ],
+    [
+     368.38,
+     "Goodbye!"
+    ],
+    [
+     368.98,
+     "See you next time!"
+    ],
+    [
+     371.49,
+     "Well done, shining star! Now practise lesson 7.1 on Camday."
+    ]
+   ],
+   "times": {
+    "7.1-k1": 155.77,
+    "7.1-k2": 314.55
+   },
+   "chapters": [
+    [
+     8.64,
+     "Caring for planet Earth"
+    ],
+    [
+     16.1,
+     "Plant"
+    ],
+    [
+     35.9,
+     "Water"
+    ],
+    [
+     54.64,
+     "Bin"
+    ],
+    [
+     72.59,
+     "Say them again"
+    ],
+    [
+     83.42,
+     "Recycle"
+    ],
+    [
+     103.87,
+     "Paper"
+    ],
+    [
+     121.99,
+     "Planet"
+    ],
+    [
+     141.16,
+     "Say them again"
+    ],
+    [
+     152.14,
+     "Quick check"
+    ],
+    [
+     158.99,
+     "He is …ing with…"
+    ],
+    [
+     169.37,
+     "Say it with me"
+    ],
+    [
+     181.43,
+     "Say it with me"
+    ],
+    [
+     193.57,
+     "Say it with me"
+    ],
+    [
+     205.4,
+     "Listen and point"
+    ],
+    [
+     248.24,
+     "Earth Day"
+    ],
+    [
+     264.83,
+     "Earth Day"
+    ],
+    [
+     275.66,
+     "Earth Day"
+    ],
+    [
+     286.18,
+     "Earth Day"
+    ],
+    [
+     298.44,
+     "Earth Day"
+    ],
+    [
+     310.42,
+     "Your turn"
+    ],
+    [
+     317.94,
+     "All our words"
+    ],
+    [
+     353.97,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "7.1-k1": 141.16,
+    "7.1-k2": 298.44
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
