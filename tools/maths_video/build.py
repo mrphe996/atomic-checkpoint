@@ -54,13 +54,13 @@ VOICE = {1: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 2: ("sd9c06~209533299589186"
          4: ("ocZQ262SsZb9RIxcQBOj", "elevenlabs"), 5: ("2PcKQDwPdAJsnWVOpEhO", "elevenlabs"), 6: ("sd9c06~299389034430530", "minimax"),
          11: ("sd9c06~273587280617673", "minimax"), 12: ("sd9c06~253001138888768", "minimax"), 13: ("loY1uopAz31XyhAEhNSa", "elevenlabs"),
          14: ("Nggzl2QAXh3OijoXD116", "elevenlabs"), 15: ("sd9c06~209533299589203", "minimax"), 16: ("Ke48uAiVVsH3M4p3eph9", "elevenlabs"),
-         21: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 22: ("sd9c06~209533299589203", "minimax"), 23: ("tapn1QwocNXk3viVSowa", "elevenlabs"), 24: ("H8BjWxFjrzNszTO74noq", "elevenlabs"),
+         21: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 22: ("K0bIiKPgMpdKDTcUCgjq", "elevenlabs"), 23: ("tapn1QwocNXk3viVSowa", "elevenlabs"), 24: ("H8BjWxFjrzNszTO74noq", "elevenlabs"),
          25: ("sd9c06~253001138888768", "minimax"), 26: ("CqSwFbfWKBt9DQkSW9UV", "elevenlabs"),
          7: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 8: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 9: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"),   # Lower Secondary Science: Alice too (user choice, 5 Dec)
          17: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 18: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 19: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"),   # Maths 7–9: Alice, the voice of their first videos (27–28 Nov)
          27: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 28: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 29: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs")}   # Lower Secondary English: Alice (user choice, 2 Dec)   # English guides matched to web/media/isles/s22-s26 by pitch and timbre (/tmp/q/vmatch.py): closest timbre among voices of similar pitch (real speech samples): Wally Teen Boy pitch +4, Hop Sparkles for Kids, Mango Myriam, Comet Sweet Girl pitch +1, Bao Belle B
 # (VoiceZuno speed, extra slow-down after download): talking pace ~145 wpm S1–2, ~155 S3–4, ~165 S5–6 (pauses not counted)
-SPEED = {21: (0.72, 1), 1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.8, 1), 7: (0.95, 1), 8: (0.95, 1), 9: (0.95, 1), 17: (0.95, 1), 18: (0.95, 1), 19: (0.95, 1)}
+SPEED = {21: (0.72, 1), 22: (0.85, 1), 1: (0.75, 1), 2: (0.73, 1), 3: (0.7, 0.88), 4: (0.8, 1), 5: (1.2, 1), 6: (0.8, 1), 7: (0.95, 1), 8: (0.95, 1), 9: (0.95, 1), 17: (0.95, 1), 18: (0.95, 1), 19: (0.95, 1)}
 KEY = lambda stage: CKEY(stage) if ESL(stage) else LV(stage) if SCI(stage) else 10 + stage
 MINIMAX = lambda stage: VOICE[KEY(stage)][1] == "minimax"   # MiniMax pause tag <#s#>, ElevenLabs <break>
 assert len(VOICE) == 27 and not MINIMAX(101) and MINIMAX(102) and MINIMAX(1)   # Science S1 ElevenLabs, S2 MiniMax, Maths S1 MiniMax
