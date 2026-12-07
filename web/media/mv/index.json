@@ -432069,6 +432069,850 @@
    },
    "up": true,
    "burned": true
+  },
+  "5.1": {
+   "src": "media/mv/e2/5-1.mp4?v=20623885",
+   "poster": "media/mv/e2/5-1_poster.jpg",
+   "srt": "media/mv/e2/5-1.srt",
+   "dur": 362.73,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.51,
+     "I'm Wally."
+    ],
+    [
+     3.35,
+     "Stage 2 English."
+    ],
+    [
+     4.68,
+     "Lesson 5.1: Using numbers."
+    ],
+    [
+     8.14,
+     "Hello!"
+    ],
+    [
+     8.6,
+     "Today we learn: Using numbers."
+    ],
+    [
+     11.41,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     14.76,
+     "Look!"
+    ],
+    [
+     15.61,
+     "One."
+    ],
+    [
+     16.83,
+     "One."
+    ],
+    [
+     17.43,
+     "One."
+    ],
+    [
+     18.02,
+     "One."
+    ],
+    [
+     19.76,
+     "Say it with me."
+    ],
+    [
+     21.37,
+     "One!"
+    ],
+    [
+     24.55,
+     "Again!"
+    ],
+    [
+     25.52,
+     "One!"
+    ],
+    [
+     28.92,
+     "Great!"
+    ],
+    [
+     29.49,
+     "The number 1."
+    ],
+    [
+     30.72,
+     "One!"
+    ],
+    [
+     32.25,
+     "Look!"
+    ],
+    [
+     33.1,
+     "Two."
+    ],
+    [
+     34.33,
+     "Two."
+    ],
+    [
+     34.92,
+     "Two."
+    ],
+    [
+     35.51,
+     "Two."
+    ],
+    [
+     37.24,
+     "Say it with me."
+    ],
+    [
+     38.79,
+     "Two!"
+    ],
+    [
+     41.95,
+     "Again!"
+    ],
+    [
+     42.94,
+     "Two!"
+    ],
+    [
+     46.35,
+     "Great!"
+    ],
+    [
+     46.94,
+     "The number 2."
+    ],
+    [
+     48.23,
+     "Two!"
+    ],
+    [
+     49.78,
+     "Look!"
+    ],
+    [
+     50.47,
+     "Three."
+    ],
+    [
+     51.86,
+     "Three."
+    ],
+    [
+     52.51,
+     "Three."
+    ],
+    [
+     53.17,
+     "Three."
+    ],
+    [
+     54.98,
+     "Say it with me."
+    ],
+    [
+     56.46,
+     "Three!"
+    ],
+    [
+     59.81,
+     "Again!"
+    ],
+    [
+     60.63,
+     "Three!"
+    ],
+    [
+     64.21,
+     "Great!"
+    ],
+    [
+     64.76,
+     "The number 3."
+    ],
+    [
+     65.95,
+     "Three!"
+    ],
+    [
+     67.64,
+     "Let's say them again."
+    ],
+    [
+     69.86,
+     "One!"
+    ],
+    [
+     72.69,
+     "Two!"
+    ],
+    [
+     75.5,
+     "Three!"
+    ],
+    [
+     78.43,
+     "Look!"
+    ],
+    [
+     79.22,
+     "Five."
+    ],
+    [
+     80.56,
+     "Five."
+    ],
+    [
+     81.18,
+     "Five."
+    ],
+    [
+     81.8,
+     "Five."
+    ],
+    [
+     83.57,
+     "Say it with me."
+    ],
+    [
+     85.11,
+     "Five!"
+    ],
+    [
+     88.37,
+     "Again!"
+    ],
+    [
+     89.32,
+     "Five!"
+    ],
+    [
+     92.87,
+     "Great!"
+    ],
+    [
+     93.44,
+     "The number 5."
+    ],
+    [
+     94.69,
+     "Five!"
+    ],
+    [
+     96.32,
+     "Look!"
+    ],
+    [
+     97.19,
+     "Ten."
+    ],
+    [
+     98.44,
+     "Ten."
+    ],
+    [
+     99.03,
+     "Ten."
+    ],
+    [
+     99.61,
+     "Ten."
+    ],
+    [
+     101.35,
+     "Say it with me."
+    ],
+    [
+     102.89,
+     "Ten!"
+    ],
+    [
+     106.05,
+     "Again!"
+    ],
+    [
+     107.05,
+     "Ten!"
+    ],
+    [
+     110.47,
+     "Great!"
+    ],
+    [
+     111.05,
+     "The number 10."
+    ],
+    [
+     112.4,
+     "Ten!"
+    ],
+    [
+     113.93,
+     "Look!"
+    ],
+    [
+     114.68,
+     "Count."
+    ],
+    [
+     116.12,
+     "Count."
+    ],
+    [
+     116.78,
+     "Count."
+    ],
+    [
+     117.43,
+     "Count."
+    ],
+    [
+     119.23,
+     "Say it with me."
+    ],
+    [
+     120.7,
+     "Count!"
+    ],
+    [
+     124.04,
+     "Again!"
+    ],
+    [
+     124.92,
+     "Count!"
+    ],
+    [
+     128.55,
+     "Great!"
+    ],
+    [
+     129.04,
+     "Say numbers in order."
+    ],
+    [
+     130.73,
+     "Count!"
+    ],
+    [
+     132.36,
+     "Let's say them again."
+    ],
+    [
+     134.56,
+     "Five!"
+    ],
+    [
+     137.45,
+     "Ten!"
+    ],
+    [
+     140.3,
+     "Count!"
+    ],
+    [
+     143.12,
+     "Quick check."
+    ],
+    [
+     144.06,
+     "Pause the video and choose."
+    ],
+    [
+     147.57,
+     "One!"
+    ],
+    [
+     148.08,
+     "Well done."
+    ],
+    [
+     149.91,
+     "Now let's make a sentence."
+    ],
+    [
+     151.88,
+     "How many pencils are there?"
+    ],
+    [
+     155.26,
+     "How many pencils are there?"
+    ],
+    [
+     159.82,
+     "How many children are there?"
+    ],
+    [
+     162.12,
+     "Your turn."
+    ],
+    [
+     162.89,
+     "How many children are there?"
+    ],
+    [
+     168.38,
+     "Yes!"
+    ],
+    [
+     168.68,
+     "How many children are there?"
+    ],
+    [
+     171.73,
+     "There are twenty."
+    ],
+    [
+     173.57,
+     "Your turn."
+    ],
+    [
+     174.34,
+     "There are twenty."
+    ],
+    [
+     178.99,
+     "Yes!"
+    ],
+    [
+     179.36,
+     "There are twenty."
+    ],
+    [
+     181.88,
+     "Ten, twenty, thirty, forty."
+    ],
+    [
+     184.68,
+     "Your turn."
+    ],
+    [
+     185.43,
+     "Ten, twenty, thirty, forty."
+    ],
+    [
+     190.81,
+     "Yes!"
+    ],
+    [
+     191.11,
+     "Ten, twenty, thirty, forty."
+    ],
+    [
+     194.06,
+     "Listen and point."
+    ],
+    [
+     195.39,
+     "Where is the picture?"
+    ],
+    [
+     197.58,
+     "Point to one."
+    ],
+    [
+     199.04,
+     "One."
+    ],
+    [
+     201.43,
+     "Here it is!"
+    ],
+    [
+     202.79,
+     "One."
+    ],
+    [
+     203.83,
+     "Point to two."
+    ],
+    [
+     205.27,
+     "Two."
+    ],
+    [
+     207.67,
+     "Here it is!"
+    ],
+    [
+     208.91,
+     "Two."
+    ],
+    [
+     209.92,
+     "Point to three."
+    ],
+    [
+     211.38,
+     "Three."
+    ],
+    [
+     213.91,
+     "Here it is!"
+    ],
+    [
+     215.07,
+     "Three."
+    ],
+    [
+     216.25,
+     "Point to five."
+    ],
+    [
+     217.75,
+     "Five."
+    ],
+    [
+     220.23,
+     "Here it is!"
+    ],
+    [
+     221.47,
+     "Five."
+    ],
+    [
+     222.58,
+     "Point to ten."
+    ],
+    [
+     224.05,
+     "Ten."
+    ],
+    [
+     226.45,
+     "Here it is!"
+    ],
+    [
+     227.72,
+     "Ten."
+    ],
+    [
+     228.73,
+     "Point to count."
+    ],
+    [
+     230.25,
+     "Count."
+    ],
+    [
+     232.8,
+     "Here it is!"
+    ],
+    [
+     233.98,
+     "Count."
+    ],
+    [
+     235.17,
+     "Now listen to a little story."
+    ],
+    [
+     237.35,
+     "How many children are there in our class?"
+    ],
+    [
+     240.43,
+     "Let's count!"
+    ],
+    [
+     241.88,
+     "Say it with me."
+    ],
+    [
+     243.01,
+     "How many children are there in our class?"
+    ],
+    [
+     246.09,
+     "Let's count!"
+    ],
+    [
+     249.95,
+     "There are ten boys and ten girls."
+    ],
+    [
+     252.44,
+     "That's twenty children."
+    ],
+    [
+     254.72,
+     "Say it with me."
+    ],
+    [
+     255.86,
+     "There are ten boys and ten girls."
+    ],
+    [
+     258.36,
+     "That's twenty children."
+    ],
+    [
+     263.05,
+     "There is one teacher."
+    ],
+    [
+     264.59,
+     "Her name is Miss Lee."
+    ],
+    [
+     266.67,
+     "Say it with me."
+    ],
+    [
+     267.8,
+     "There is one teacher."
+    ],
+    [
+     269.38,
+     "Her name is Miss Lee."
+    ],
+    [
+     273.91,
+     "We have thirty pencils and forty books."
+    ],
+    [
+     277.44,
+     "Say it with me."
+    ],
+    [
+     278.58,
+     "We have thirty pencils and forty books."
+    ],
+    [
+     284.49,
+     "We count in tens every morning: ten, twenty, thirty…."
+    ],
+    [
+     288.96,
+     "Say it with me."
+    ],
+    [
+     290.05,
+     "We count in tens every morning: ten, twenty, thirty…."
+    ],
+    [
+     296.84,
+     "One more question."
+    ],
+    [
+     298.23,
+     "Pause the video and choose."
+    ],
+    [
+     301.72,
+     "Ten!"
+    ],
+    [
+     302.23,
+     "Well done."
+    ],
+    [
+     304.07,
+     "Let's say all our words again."
+    ],
+    [
+     306.89,
+     "One!"
+    ],
+    [
+     309.56,
+     "Two!"
+    ],
+    [
+     312.23,
+     "Three!"
+    ],
+    [
+     314.89,
+     "Five!"
+    ],
+    [
+     317.64,
+     "Ten!"
+    ],
+    [
+     320.22,
+     "Count!"
+    ],
+    [
+     322.96,
+     "One more time!"
+    ],
+    [
+     324.78,
+     "One!"
+    ],
+    [
+     327.26,
+     "Two!"
+    ],
+    [
+     329.63,
+     "Three!"
+    ],
+    [
+     332.13,
+     "Five!"
+    ],
+    [
+     335.02,
+     "Ten!"
+    ],
+    [
+     337.44,
+     "Count!"
+    ],
+    [
+     339.95,
+     "What did we learn today?"
+    ],
+    [
+     342.31,
+     "New words: one, two, three, five, ten, count."
+    ],
+    [
+     346.01,
+     "We said: How many pencils are there?"
+    ],
+    [
+     349.23,
+     "And we read: Our class."
+    ],
+    [
+     351.86,
+     "You did a great job!"
+    ],
+    [
+     353.26,
+     "Goodbye!"
+    ],
+    [
+     353.82,
+     "See you next time!"
+    ],
+    [
+     356.23,
+     "Well done, shining star! Now practise lesson 5.1 on Camday."
+    ]
+   ],
+   "times": {
+    "5.1-k1": 146.52,
+    "5.1-k2": 300.67
+   },
+   "chapters": [
+    [
+     7.89,
+     "Using numbers"
+    ],
+    [
+     14.51,
+     "One"
+    ],
+    [
+     32.0,
+     "Two"
+    ],
+    [
+     49.53,
+     "Three"
+    ],
+    [
+     67.39,
+     "Say them again"
+    ],
+    [
+     78.17,
+     "Five"
+    ],
+    [
+     96.07,
+     "Ten"
+    ],
+    [
+     113.68,
+     "Count"
+    ],
+    [
+     132.11,
+     "Say them again"
+    ],
+    [
+     142.87,
+     "Quick check"
+    ],
+    [
+     149.66,
+     "How many…? There are…"
+    ],
+    [
+     159.57,
+     "Say it with me"
+    ],
+    [
+     171.48,
+     "Say it with me"
+    ],
+    [
+     181.63,
+     "Say it with me"
+    ],
+    [
+     193.81,
+     "Listen and point"
+    ],
+    [
+     234.92,
+     "Our class"
+    ],
+    [
+     249.7,
+     "Our class"
+    ],
+    [
+     262.81,
+     "Our class"
+    ],
+    [
+     273.66,
+     "Our class"
+    ],
+    [
+     284.24,
+     "Our class"
+    ],
+    [
+     296.59,
+     "Your turn"
+    ],
+    [
+     303.82,
+     "All our words"
+    ],
+    [
+     339.7,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "5.1-k1": 132.11,
+    "5.1-k2": 284.24
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
