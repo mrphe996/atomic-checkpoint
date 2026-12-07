@@ -437157,6 +437157,834 @@
    },
    "up": true,
    "burned": true
+  },
+  "8.6": {
+   "src": "media/mv/e2/8-6.mp4?v=16452509",
+   "poster": "media/mv/e2/8-6_poster.jpg",
+   "srt": "media/mv/e2/8-6.srt",
+   "dur": 369.07,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.5,
+     "I'm Wally."
+    ],
+    [
+     3.33,
+     "Stage 2 English."
+    ],
+    [
+     4.65,
+     "Lesson 8.6: Animal homes."
+    ],
+    [
+     8.01,
+     "Hello!"
+    ],
+    [
+     8.48,
+     "Today we learn: Animal homes."
+    ],
+    [
+     11.27,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     14.67,
+     "Look!"
+    ],
+    [
+     15.27,
+     "A rabbit."
+    ],
+    [
+     16.9,
+     "Rabbit."
+    ],
+    [
+     17.52,
+     "Rabbit."
+    ],
+    [
+     18.14,
+     "Rabbit."
+    ],
+    [
+     19.91,
+     "Say it with me."
+    ],
+    [
+     21.32,
+     "Rabbit!"
+    ],
+    [
+     24.72,
+     "Again!"
+    ],
+    [
+     25.57,
+     "Rabbit!"
+    ],
+    [
+     29.3,
+     "Great!"
+    ],
+    [
+     29.76,
+     "An animal with long ears."
+    ],
+    [
+     31.68,
+     "Rabbit!"
+    ],
+    [
+     33.37,
+     "Look!"
+    ],
+    [
+     34.07,
+     "A bird."
+    ],
+    [
+     35.61,
+     "Bird."
+    ],
+    [
+     36.22,
+     "Bird."
+    ],
+    [
+     36.82,
+     "Bird."
+    ],
+    [
+     38.58,
+     "Say it with me."
+    ],
+    [
+     40.03,
+     "Bird!"
+    ],
+    [
+     43.27,
+     "Again!"
+    ],
+    [
+     44.14,
+     "Bird!"
+    ],
+    [
+     47.61,
+     "Great!"
+    ],
+    [
+     48.08,
+     "An animal with wings and feathers."
+    ],
+    [
+     50.75,
+     "Bird!"
+    ],
+    [
+     52.29,
+     "Look!"
+    ],
+    [
+     53.01,
+     "A bee."
+    ],
+    [
+     54.43,
+     "Bee."
+    ],
+    [
+     54.96,
+     "Bee."
+    ],
+    [
+     55.5,
+     "Bee."
+    ],
+    [
+     57.18,
+     "Say it with me."
+    ],
+    [
+     58.75,
+     "Bee!"
+    ],
+    [
+     61.91,
+     "Again!"
+    ],
+    [
+     62.9,
+     "Bee!"
+    ],
+    [
+     66.31,
+     "Great!"
+    ],
+    [
+     66.79,
+     "An insect that makes honey."
+    ],
+    [
+     68.97,
+     "Bee!"
+    ],
+    [
+     70.44,
+     "Let's say them again."
+    ],
+    [
+     72.43,
+     "Rabbit!"
+    ],
+    [
+     75.33,
+     "Bird!"
+    ],
+    [
+     78.35,
+     "Bee!"
+    ],
+    [
+     81.18,
+     "Look!"
+    ],
+    [
+     81.84,
+     "An ant."
+    ],
+    [
+     83.31,
+     "Ant."
+    ],
+    [
+     83.87,
+     "Ant."
+    ],
+    [
+     84.43,
+     "Ant."
+    ],
+    [
+     86.14,
+     "Say it with me."
+    ],
+    [
+     87.67,
+     "Ant!"
+    ],
+    [
+     90.82,
+     "Again!"
+    ],
+    [
+     91.81,
+     "Ant!"
+    ],
+    [
+     95.22,
+     "Great!"
+    ],
+    [
+     95.67,
+     "A very small insect."
+    ],
+    [
+     97.18,
+     "Ant!"
+    ],
+    [
+     98.63,
+     "Look!"
+    ],
+    [
+     99.32,
+     "A pond."
+    ],
+    [
+     100.84,
+     "Pond."
+    ],
+    [
+     101.47,
+     "Pond."
+    ],
+    [
+     102.11,
+     "Pond."
+    ],
+    [
+     103.89,
+     "Say it with me."
+    ],
+    [
+     105.2,
+     "Pond!"
+    ],
+    [
+     108.38,
+     "Again!"
+    ],
+    [
+     109.29,
+     "Pond!"
+    ],
+    [
+     112.79,
+     "Great!"
+    ],
+    [
+     113.34,
+     "A small lake."
+    ],
+    [
+     114.53,
+     "Pond!"
+    ],
+    [
+     116.14,
+     "Look!"
+    ],
+    [
+     116.83,
+     "A tree."
+    ],
+    [
+     118.34,
+     "Tree."
+    ],
+    [
+     118.97,
+     "Tree."
+    ],
+    [
+     119.6,
+     "Tree."
+    ],
+    [
+     121.37,
+     "Say it with me."
+    ],
+    [
+     122.85,
+     "Tree!"
+    ],
+    [
+     126.09,
+     "Again!"
+    ],
+    [
+     127.01,
+     "Tree!"
+    ],
+    [
+     130.54,
+     "Great!"
+    ],
+    [
+     131.04,
+     "A very big plant."
+    ],
+    [
+     132.45,
+     "Tree!"
+    ],
+    [
+     134.02,
+     "Let's say them again."
+    ],
+    [
+     136.06,
+     "Ant!"
+    ],
+    [
+     138.98,
+     "Pond!"
+    ],
+    [
+     141.94,
+     "Tree!"
+    ],
+    [
+     144.92,
+     "Quick check."
+    ],
+    [
+     145.85,
+     "Pause the video and choose."
+    ],
+    [
+     149.34,
+     "Rabbit!"
+    ],
+    [
+     150.14,
+     "Well done."
+    ],
+    [
+     151.83,
+     "Now let's make a sentence."
+    ],
+    [
+     153.79,
+     "Bees make hives."
+    ],
+    [
+     156.34,
+     "Bees make hives."
+    ],
+    [
+     161.0,
+     "Rabbits dig holes."
+    ],
+    [
+     163.55,
+     "Your turn."
+    ],
+    [
+     164.35,
+     "Rabbits dig holes."
+    ],
+    [
+     169.14,
+     "Yes!"
+    ],
+    [
+     169.54,
+     "Rabbits dig holes."
+    ],
+    [
+     172.26,
+     "Bees make hives."
+    ],
+    [
+     174.62,
+     "Your turn."
+    ],
+    [
+     175.48,
+     "Bees make hives."
+    ],
+    [
+     180.19,
+     "Yes!"
+    ],
+    [
+     180.6,
+     "Bees make hives."
+    ],
+    [
+     183.18,
+     "Birds build nests in trees."
+    ],
+    [
+     185.9,
+     "Your turn."
+    ],
+    [
+     186.66,
+     "Birds build nests in trees."
+    ],
+    [
+     192.07,
+     "Yes!"
+    ],
+    [
+     192.38,
+     "Birds build nests in trees."
+    ],
+    [
+     195.41,
+     "Listen and point."
+    ],
+    [
+     196.71,
+     "Where is the picture?"
+    ],
+    [
+     198.86,
+     "Point to the rabbit."
+    ],
+    [
+     200.38,
+     "The rabbit."
+    ],
+    [
+     203.17,
+     "Here it is!"
+    ],
+    [
+     204.15,
+     "The rabbit."
+    ],
+    [
+     205.69,
+     "Point to the bird."
+    ],
+    [
+     207.16,
+     "The bird."
+    ],
+    [
+     209.85,
+     "Here it is!"
+    ],
+    [
+     210.93,
+     "The bird."
+    ],
+    [
+     212.36,
+     "Point to the bee."
+    ],
+    [
+     213.85,
+     "The bee."
+    ],
+    [
+     216.5,
+     "Here it is!"
+    ],
+    [
+     217.57,
+     "The bee."
+    ],
+    [
+     218.89,
+     "Point to the ant."
+    ],
+    [
+     220.33,
+     "The ant."
+    ],
+    [
+     222.96,
+     "Here it is!"
+    ],
+    [
+     223.81,
+     "The ant."
+    ],
+    [
+     224.98,
+     "Point to the pond."
+    ],
+    [
+     226.43,
+     "The pond."
+    ],
+    [
+     229.1,
+     "Here it is!"
+    ],
+    [
+     230.19,
+     "The pond."
+    ],
+    [
+     231.62,
+     "Point to the tree."
+    ],
+    [
+     233.12,
+     "The tree."
+    ],
+    [
+     235.81,
+     "Here it is!"
+    ],
+    [
+     236.87,
+     "The tree."
+    ],
+    [
+     238.28,
+     "Now listen to a little story."
+    ],
+    [
+     240.47,
+     "Some animals are great builders!"
+    ],
+    [
+     243.44,
+     "Say it with me."
+    ],
+    [
+     244.59,
+     "Some animals are great builders!"
+    ],
+    [
+     249.97,
+     "Rabbits dig long tunnels and holes under the ground."
+    ],
+    [
+     254.39,
+     "Say it with me."
+    ],
+    [
+     255.53,
+     "Rabbits dig long tunnels and holes under the ground."
+    ],
+    [
+     262.41,
+     "Beavers build homes in a pond with branches and mud."
+    ],
+    [
+     266.86,
+     "Say it with me."
+    ],
+    [
+     267.97,
+     "Beavers build homes in a pond with branches and mud."
+    ],
+    [
+     274.78,
+     "Termites are tiny insects, but they build very tall towers from mud."
+    ],
+    [
+     280.55,
+     "Say it with me."
+    ],
+    [
+     281.67,
+     "Termites are tiny insects, but they build very tall towers from mud."
+    ],
+    [
+     289.7,
+     "Birds build nests in trees."
+    ],
+    [
+     291.75,
+     "What a lot of clever builders!"
+    ],
+    [
+     294.58,
+     "Say it with me."
+    ],
+    [
+     295.71,
+     "Birds build nests in trees."
+    ],
+    [
+     297.73,
+     "What a lot of clever builders!"
+    ],
+    [
+     302.93,
+     "One more question."
+    ],
+    [
+     304.33,
+     "Pause the video and choose."
+    ],
+    [
+     307.82,
+     "Tunnels and holes!"
+    ],
+    [
+     309.31,
+     "Well done."
+    ],
+    [
+     310.69,
+     "Let's say all our words again."
+    ],
+    [
+     313.49,
+     "Rabbit!"
+    ],
+    [
+     316.17,
+     "Bird!"
+    ],
+    [
+     318.94,
+     "Bee!"
+    ],
+    [
+     321.73,
+     "Ant!"
+    ],
+    [
+     324.36,
+     "Pond!"
+    ],
+    [
+     327.03,
+     "Tree!"
+    ],
+    [
+     329.74,
+     "One more time!"
+    ],
+    [
+     331.59,
+     "Rabbit!"
+    ],
+    [
+     334.2,
+     "Bird!"
+    ],
+    [
+     336.77,
+     "Bee!"
+    ],
+    [
+     339.2,
+     "Ant!"
+    ],
+    [
+     341.56,
+     "Pond!"
+    ],
+    [
+     344.03,
+     "Tree!"
+    ],
+    [
+     346.56,
+     "What did we learn today?"
+    ],
+    [
+     348.7,
+     "New words: rabbit, bird, bee, ant, pond, tree."
+    ],
+    [
+     352.53,
+     "We said: Bees make hives."
+    ],
+    [
+     355.23,
+     "And we read: Animal builders."
+    ],
+    [
+     358.07,
+     "You did a great job!"
+    ],
+    [
+     359.55,
+     "Goodbye!"
+    ],
+    [
+     360.14,
+     "See you next time!"
+    ],
+    [
+     362.62,
+     "Well done, shining star! Now practise lesson 8.6 on Camday."
+    ]
+   ],
+   "times": {
+    "8.6-k1": 148.29,
+    "8.6-k2": 306.77
+   },
+   "chapters": [
+    [
+     7.76,
+     "Animal homes"
+    ],
+    [
+     14.42,
+     "Rabbit"
+    ],
+    [
+     33.12,
+     "Bird"
+    ],
+    [
+     52.04,
+     "Bee"
+    ],
+    [
+     70.19,
+     "Say them again"
+    ],
+    [
+     80.94,
+     "Ant"
+    ],
+    [
+     98.38,
+     "Pond"
+    ],
+    [
+     115.89,
+     "Tree"
+    ],
+    [
+     133.77,
+     "Say them again"
+    ],
+    [
+     144.67,
+     "Quick check"
+    ],
+    [
+     151.58,
+     "They build… with…"
+    ],
+    [
+     160.75,
+     "Say it with me"
+    ],
+    [
+     172.01,
+     "Say it with me"
+    ],
+    [
+     182.93,
+     "Say it with me"
+    ],
+    [
+     195.16,
+     "Listen and point"
+    ],
+    [
+     238.03,
+     "Animal builders"
+    ],
+    [
+     249.72,
+     "Animal builders"
+    ],
+    [
+     262.16,
+     "Animal builders"
+    ],
+    [
+     274.53,
+     "Animal builders"
+    ],
+    [
+     289.45,
+     "Animal builders"
+    ],
+    [
+     302.68,
+     "Your turn"
+    ],
+    [
+     310.44,
+     "All our words"
+    ],
+    [
+     346.31,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "8.6-k1": 133.77,
+    "8.6-k2": 289.45
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
