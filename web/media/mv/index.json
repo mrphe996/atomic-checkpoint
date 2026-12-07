@@ -436329,6 +436329,834 @@
    },
    "up": true,
    "burned": true
+  },
+  "8.5": {
+   "src": "media/mv/e2/8-5.mp4?v=14246509",
+   "poster": "media/mv/e2/8-5_poster.jpg",
+   "srt": "media/mv/e2/8-5.srt",
+   "dur": 353.73,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.49,
+     "I'm Wally."
+    ],
+    [
+     3.31,
+     "Stage 2 English."
+    ],
+    [
+     4.62,
+     "Lesson 8.5: Long u and oo sounds."
+    ],
+    [
+     8.62,
+     "Hello!"
+    ],
+    [
+     9.06,
+     "Today we learn: Long u and oo sounds."
+    ],
+    [
+     12.32,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.79,
+     "Look!"
+    ],
+    [
+     16.63,
+     "Zoo."
+    ],
+    [
+     17.85,
+     "Zoo."
+    ],
+    [
+     18.45,
+     "Zoo."
+    ],
+    [
+     19.05,
+     "Zoo."
+    ],
+    [
+     20.81,
+     "Say it with me."
+    ],
+    [
+     22.41,
+     "Zoo!"
+    ],
+    [
+     25.59,
+     "Again!"
+    ],
+    [
+     26.59,
+     "Zoo!"
+    ],
+    [
+     30.0,
+     "Great!"
+    ],
+    [
+     30.47,
+     "A place where you see wild animals."
+    ],
+    [
+     33.18,
+     "Zoo!"
+    ],
+    [
+     34.64,
+     "Look!"
+    ],
+    [
+     35.29,
+     "The moon."
+    ],
+    [
+     37.01,
+     "Moon."
+    ],
+    [
+     37.65,
+     "Moon."
+    ],
+    [
+     38.29,
+     "Moon."
+    ],
+    [
+     40.07,
+     "Say it with me."
+    ],
+    [
+     41.59,
+     "Moon!"
+    ],
+    [
+     44.85,
+     "Again!"
+    ],
+    [
+     45.79,
+     "Moon!"
+    ],
+    [
+     49.33,
+     "Great!"
+    ],
+    [
+     49.78,
+     "It shines in the sky at night."
+    ],
+    [
+     52.07,
+     "Moon!"
+    ],
+    [
+     53.6,
+     "Look!"
+    ],
+    [
+     54.24,
+     "A book."
+    ],
+    [
+     55.68,
+     "Book."
+    ],
+    [
+     56.32,
+     "Book."
+    ],
+    [
+     56.96,
+     "Book."
+    ],
+    [
+     58.75,
+     "Say it with me."
+    ],
+    [
+     60.27,
+     "Book!"
+    ],
+    [
+     63.52,
+     "Again!"
+    ],
+    [
+     64.45,
+     "Book!"
+    ],
+    [
+     67.97,
+     "Great!"
+    ],
+    [
+     68.52,
+     "You read it."
+    ],
+    [
+     69.62,
+     "Book!"
+    ],
+    [
+     71.23,
+     "Let's say them again."
+    ],
+    [
+     73.31,
+     "Zoo!"
+    ],
+    [
+     76.34,
+     "Moon!"
+    ],
+    [
+     79.34,
+     "Book!"
+    ],
+    [
+     82.21,
+     "Look!"
+    ],
+    [
+     82.77,
+     "A boot."
+    ],
+    [
+     84.1,
+     "Boot."
+    ],
+    [
+     84.74,
+     "Boot."
+    ],
+    [
+     85.38,
+     "Boot."
+    ],
+    [
+     87.17,
+     "Say it with me."
+    ],
+    [
+     88.5,
+     "Boot!"
+    ],
+    [
+     91.69,
+     "Again!"
+    ],
+    [
+     92.61,
+     "Boot!"
+    ],
+    [
+     96.13,
+     "Great!"
+    ],
+    [
+     96.7,
+     "A big shoe."
+    ],
+    [
+     97.73,
+     "Boot!"
+    ],
+    [
+     99.35,
+     "Look!"
+    ],
+    [
+     100.1,
+     "Feet."
+    ],
+    [
+     101.39,
+     "Feet."
+    ],
+    [
+     102.02,
+     "Feet."
+    ],
+    [
+     102.64,
+     "Feet."
+    ],
+    [
+     104.41,
+     "Say it with me."
+    ],
+    [
+     105.9,
+     "Feet!"
+    ],
+    [
+     109.15,
+     "Again!"
+    ],
+    [
+     110.0,
+     "Feet!"
+    ],
+    [
+     113.47,
+     "Great!"
+    ],
+    [
+     113.92,
+     "The parts at the end of your legs."
+    ],
+    [
+     116.46,
+     "Feet!"
+    ],
+    [
+     117.99,
+     "Look!"
+    ],
+    [
+     118.72,
+     "Cook."
+    ],
+    [
+     119.99,
+     "Cook."
+    ],
+    [
+     120.61,
+     "Cook."
+    ],
+    [
+     121.23,
+     "Cook."
+    ],
+    [
+     123.0,
+     "Say it with me."
+    ],
+    [
+     124.52,
+     "Cook!"
+    ],
+    [
+     127.77,
+     "Again!"
+    ],
+    [
+     128.72,
+     "Cook!"
+    ],
+    [
+     132.27,
+     "Great!"
+    ],
+    [
+     132.85,
+     "Make food."
+    ],
+    [
+     133.83,
+     "Cook!"
+    ],
+    [
+     135.47,
+     "Let's say them again."
+    ],
+    [
+     137.44,
+     "Boot!"
+    ],
+    [
+     140.2,
+     "Feet!"
+    ],
+    [
+     142.99,
+     "Cook!"
+    ],
+    [
+     145.73,
+     "Quick check."
+    ],
+    [
+     146.66,
+     "Pause the video and choose."
+    ],
+    [
+     150.15,
+     "Zoo!"
+    ],
+    [
+     150.66,
+     "Well done."
+    ],
+    [
+     152.51,
+     "Now let's make a sentence."
+    ],
+    [
+     154.43,
+     "Look at the moon!"
+    ],
+    [
+     157.03,
+     "Look at the moon!"
+    ],
+    [
+     161.04,
+     "Look at the moon!"
+    ],
+    [
+     163.18,
+     "Your turn."
+    ],
+    [
+     164.01,
+     "Look at the moon!"
+    ],
+    [
+     168.78,
+     "Yes!"
+    ],
+    [
+     169.14,
+     "Look at the moon!"
+    ],
+    [
+     171.66,
+     "I have new blue boots."
+    ],
+    [
+     174.17,
+     "Your turn."
+    ],
+    [
+     174.92,
+     "I have new blue boots."
+    ],
+    [
+     179.91,
+     "Yes!"
+    ],
+    [
+     180.24,
+     "I have new blue boots."
+    ],
+    [
+     183.0,
+     "I read a book."
+    ],
+    [
+     184.88,
+     "Your turn."
+    ],
+    [
+     185.67,
+     "I read a book."
+    ],
+    [
+     190.13,
+     "Yes!"
+    ],
+    [
+     190.55,
+     "I read a book."
+    ],
+    [
+     192.98,
+     "Listen and point."
+    ],
+    [
+     194.29,
+     "Where is the picture?"
+    ],
+    [
+     196.45,
+     "Point to zoo."
+    ],
+    [
+     197.88,
+     "Zoo."
+    ],
+    [
+     200.27,
+     "Here it is!"
+    ],
+    [
+     201.56,
+     "Zoo."
+    ],
+    [
+     202.58,
+     "Point to the moon."
+    ],
+    [
+     204.1,
+     "The moon."
+    ],
+    [
+     206.81,
+     "Here it is!"
+    ],
+    [
+     207.89,
+     "The moon."
+    ],
+    [
+     209.33,
+     "Point to the book."
+    ],
+    [
+     210.79,
+     "The book."
+    ],
+    [
+     213.46,
+     "Here it is!"
+    ],
+    [
+     214.51,
+     "The book."
+    ],
+    [
+     215.91,
+     "Point to the boot."
+    ],
+    [
+     217.37,
+     "The boot."
+    ],
+    [
+     220.06,
+     "Here it is!"
+    ],
+    [
+     221.11,
+     "The boot."
+    ],
+    [
+     222.52,
+     "Point to feet."
+    ],
+    [
+     224.01,
+     "Feet."
+    ],
+    [
+     226.49,
+     "Here it is!"
+    ],
+    [
+     227.69,
+     "Feet."
+    ],
+    [
+     228.78,
+     "Point to cook."
+    ],
+    [
+     230.27,
+     "Cook."
+    ],
+    [
+     232.75,
+     "Here it is!"
+    ],
+    [
+     233.98,
+     "Cook."
+    ],
+    [
+     235.09,
+     "Now listen to a little story."
+    ],
+    [
+     237.27,
+     "I'll build a cool house under the moon."
+    ],
+    [
+     240.75,
+     "Say it with me."
+    ],
+    [
+     241.86,
+     "I'll build a cool house under the moon."
+    ],
+    [
+     247.7,
+     "With a blue front door and a big round room."
+    ],
+    [
+     251.47,
+     "Say it with me."
+    ],
+    [
+     252.58,
+     "With a blue front door and a big round room."
+    ],
+    [
+     258.79,
+     "I'll put new books on a wooden shelf."
+    ],
+    [
+     261.88,
+     "Say it with me."
+    ],
+    [
+     262.98,
+     "I'll put new books on a wooden shelf."
+    ],
+    [
+     268.64,
+     "And cook my food all by myself."
+    ],
+    [
+     271.49,
+     "Say it with me."
+    ],
+    [
+     272.59,
+     "And cook my food all by myself."
+    ],
+    [
+     277.81,
+     "Come to my house soon."
+    ],
+    [
+     279.45,
+     "Look, it's cool!"
+    ],
+    [
+     281.19,
+     "Say it with me."
+    ],
+    [
+     282.29,
+     "Come to my house soon."
+    ],
+    [
+     283.9,
+     "Look, it's cool!"
+    ],
+    [
+     288.02,
+     "One more question."
+    ],
+    [
+     289.41,
+     "Pause the video and choose."
+    ],
+    [
+     292.91,
+     "Under the moon!"
+    ],
+    [
+     294.16,
+     "Well done."
+    ],
+    [
+     295.54,
+     "Let's say all our words again."
+    ],
+    [
+     298.36,
+     "Zoo!"
+    ],
+    [
+     301.04,
+     "Moon!"
+    ],
+    [
+     303.91,
+     "Book!"
+    ],
+    [
+     306.46,
+     "Boot!"
+    ],
+    [
+     309.21,
+     "Feet!"
+    ],
+    [
+     311.73,
+     "Cook!"
+    ],
+    [
+     314.36,
+     "One more time!"
+    ],
+    [
+     316.26,
+     "Zoo!"
+    ],
+    [
+     318.87,
+     "Moon!"
+    ],
+    [
+     321.35,
+     "Book!"
+    ],
+    [
+     323.78,
+     "Boot!"
+    ],
+    [
+     326.28,
+     "Feet!"
+    ],
+    [
+     328.72,
+     "Cook!"
+    ],
+    [
+     331.1,
+     "What did we learn today?"
+    ],
+    [
+     333.49,
+     "New words: zoo, moon, book, boot, feet, cook."
+    ],
+    [
+     337.2,
+     "We said: Look at the moon!"
+    ],
+    [
+     339.93,
+     "And we read: A cool house."
+    ],
+    [
+     342.64,
+     "You did a great job!"
+    ],
+    [
+     344.13,
+     "Goodbye!"
+    ],
+    [
+     344.72,
+     "See you next time!"
+    ],
+    [
+     347.21,
+     "Well done, shining star! Now practise lesson 8.5 on Camday."
+    ]
+   ],
+   "times": {
+    "8.5-k1": 149.1,
+    "8.5-k2": 291.86
+   },
+   "chapters": [
+    [
+     8.37,
+     "Long u and oo sounds"
+    ],
+    [
+     15.54,
+     "Zoo"
+    ],
+    [
+     34.39,
+     "Moon"
+    ],
+    [
+     53.35,
+     "Book"
+    ],
+    [
+     70.98,
+     "Say them again"
+    ],
+    [
+     81.96,
+     "Boot"
+    ],
+    [
+     99.1,
+     "Feet"
+    ],
+    [
+     117.74,
+     "Cook"
+    ],
+    [
+     135.22,
+     "Say them again"
+    ],
+    [
+     145.48,
+     "Quick check"
+    ],
+    [
+     152.26,
+     "oo, ue, ew"
+    ],
+    [
+     160.79,
+     "Say it with me"
+    ],
+    [
+     171.41,
+     "Say it with me"
+    ],
+    [
+     182.75,
+     "Say it with me"
+    ],
+    [
+     192.73,
+     "Listen and point"
+    ],
+    [
+     234.84,
+     "A cool house"
+    ],
+    [
+     247.45,
+     "A cool house"
+    ],
+    [
+     258.54,
+     "A cool house"
+    ],
+    [
+     268.39,
+     "A cool house"
+    ],
+    [
+     277.56,
+     "A cool house"
+    ],
+    [
+     287.76,
+     "Your turn"
+    ],
+    [
+     295.29,
+     "All our words"
+    ],
+    [
+     330.85,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "8.5-k1": 135.22,
+    "8.5-k2": 277.56
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
