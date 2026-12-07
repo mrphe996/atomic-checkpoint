@@ -435453,6 +435453,882 @@
    },
    "up": true,
    "burned": true
+  },
+  "8.4": {
+   "src": "media/mv/e2/8-4.mp4?v=16015979",
+   "poster": "media/mv/e2/8-4_poster.jpg",
+   "srt": "media/mv/e2/8-4.srt",
+   "dur": 377.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.51,
+     "I'm Wally."
+    ],
+    [
+     3.34,
+     "Stage 2 English."
+    ],
+    [
+     4.67,
+     "Lesson 8.4: At the playground."
+    ],
+    [
+     8.45,
+     "Hello!"
+    ],
+    [
+     8.91,
+     "Today we learn: At the playground."
+    ],
+    [
+     12.02,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.48,
+     "Look!"
+    ],
+    [
+     16.15,
+     "A slide."
+    ],
+    [
+     17.76,
+     "Slide."
+    ],
+    [
+     18.42,
+     "Slide."
+    ],
+    [
+     19.07,
+     "Slide."
+    ],
+    [
+     20.88,
+     "Say it with me."
+    ],
+    [
+     22.37,
+     "Slide!"
+    ],
+    [
+     25.72,
+     "Again!"
+    ],
+    [
+     26.56,
+     "Slide!"
+    ],
+    [
+     30.15,
+     "Great!"
+    ],
+    [
+     30.61,
+     "You go down it at the playground."
+    ],
+    [
+     33.11,
+     "Slide!"
+    ],
+    [
+     34.72,
+     "Look!"
+    ],
+    [
+     35.4,
+     "A swing."
+    ],
+    [
+     37.03,
+     "Swing."
+    ],
+    [
+     37.71,
+     "Swing."
+    ],
+    [
+     38.38,
+     "Swing."
+    ],
+    [
+     40.21,
+     "Say it with me."
+    ],
+    [
+     41.68,
+     "Swing!"
+    ],
+    [
+     45.02,
+     "Again!"
+    ],
+    [
+     45.91,
+     "Swing!"
+    ],
+    [
+     49.56,
+     "Great!"
+    ],
+    [
+     50.0,
+     "You sit on it and go up and down."
+    ],
+    [
+     52.44,
+     "Swing!"
+    ],
+    [
+     54.03,
+     "Look!"
+    ],
+    [
+     54.68,
+     "A ladder."
+    ],
+    [
+     56.4,
+     "Ladder."
+    ],
+    [
+     57.12,
+     "Ladder."
+    ],
+    [
+     57.83,
+     "Ladder."
+    ],
+    [
+     59.69,
+     "Say it with me."
+    ],
+    [
+     61.12,
+     "Ladder!"
+    ],
+    [
+     64.54,
+     "Again!"
+    ],
+    [
+     65.34,
+     "Ladder!"
+    ],
+    [
+     69.04,
+     "Great!"
+    ],
+    [
+     69.49,
+     "You climb it to go up."
+    ],
+    [
+     71.15,
+     "Ladder!"
+    ],
+    [
+     72.83,
+     "Let's say them again."
+    ],
+    [
+     74.8,
+     "Slide!"
+    ],
+    [
+     77.89,
+     "Swing!"
+    ],
+    [
+     81.04,
+     "Ladder!"
+    ],
+    [
+     83.95,
+     "Look!"
+    ],
+    [
+     84.59,
+     "A bridge."
+    ],
+    [
+     86.27,
+     "Bridge."
+    ],
+    [
+     86.97,
+     "Bridge."
+    ],
+    [
+     87.67,
+     "Bridge."
+    ],
+    [
+     89.53,
+     "Say it with me."
+    ],
+    [
+     90.96,
+     "Bridge!"
+    ],
+    [
+     94.38,
+     "Again!"
+    ],
+    [
+     95.21,
+     "Bridge!"
+    ],
+    [
+     98.93,
+     "Great!"
+    ],
+    [
+     99.37,
+     "It goes over a river or a road."
+    ],
+    [
+     101.66,
+     "Bridge!"
+    ],
+    [
+     103.33,
+     "Look!"
+    ],
+    [
+     104.04,
+     "A ball."
+    ],
+    [
+     105.59,
+     "Ball."
+    ],
+    [
+     106.22,
+     "Ball."
+    ],
+    [
+     106.84,
+     "Ball."
+    ],
+    [
+     108.62,
+     "Say it with me."
+    ],
+    [
+     110.1,
+     "Ball!"
+    ],
+    [
+     113.34,
+     "Again!"
+    ],
+    [
+     114.23,
+     "Ball!"
+    ],
+    [
+     117.73,
+     "Great!"
+    ],
+    [
+     118.3,
+     "A round toy."
+    ],
+    [
+     119.46,
+     "Ball!"
+    ],
+    [
+     121.08,
+     "Look!"
+    ],
+    [
+     121.62,
+     "A playground."
+    ],
+    [
+     123.56,
+     "Playground."
+    ],
+    [
+     124.47,
+     "Playground."
+    ],
+    [
+     125.38,
+     "Playground."
+    ],
+    [
+     127.43,
+     "Say it with me."
+    ],
+    [
+     128.72,
+     "Playground!"
+    ],
+    [
+     132.42,
+     "Again!"
+    ],
+    [
+     133.1,
+     "Playground!"
+    ],
+    [
+     137.09,
+     "Great!"
+    ],
+    [
+     137.58,
+     "A place outside where children play."
+    ],
+    [
+     140.47,
+     "Playground!"
+    ],
+    [
+     142.5,
+     "Let's say them again."
+    ],
+    [
+     144.79,
+     "Bridge!"
+    ],
+    [
+     147.81,
+     "Ball!"
+    ],
+    [
+     150.7,
+     "Playground!"
+    ],
+    [
+     153.87,
+     "Quick check."
+    ],
+    [
+     154.8,
+     "Pause the video and choose."
+    ],
+    [
+     158.3,
+     "Slide!"
+    ],
+    [
+     159.02,
+     "Well done."
+    ],
+    [
+     160.78,
+     "Now let's make a sentence."
+    ],
+    [
+     162.68,
+     "I will go on the swings."
+    ],
+    [
+     165.78,
+     "I will go on the swings."
+    ],
+    [
+     170.58,
+     "Will it slide?"
+    ],
+    [
+     172.32,
+     "Your turn."
+    ],
+    [
+     173.21,
+     "Will it slide?"
+    ],
+    [
+     177.82,
+     "Yes!"
+    ],
+    [
+     178.25,
+     "Will it slide?"
+    ],
+    [
+     180.72,
+     "Yes, it will."
+    ],
+    [
+     182.98,
+     "Your turn."
+    ],
+    [
+     183.86,
+     "Yes, it will."
+    ],
+    [
+     188.37,
+     "Yes!"
+    ],
+    [
+     188.82,
+     "Yes, it will."
+    ],
+    [
+     191.22,
+     "No, it won't."
+    ],
+    [
+     193.41,
+     "Your turn."
+    ],
+    [
+     194.3,
+     "No, it won't."
+    ],
+    [
+     198.8,
+     "Yes!"
+    ],
+    [
+     199.21,
+     "No, it won't."
+    ],
+    [
+     201.48,
+     "Listen and point."
+    ],
+    [
+     202.8,
+     "Where is the picture?"
+    ],
+    [
+     204.97,
+     "Point to the slide."
+    ],
+    [
+     206.45,
+     "The slide."
+    ],
+    [
+     209.18,
+     "Here it is!"
+    ],
+    [
+     210.09,
+     "The slide."
+    ],
+    [
+     211.47,
+     "Point to the swing."
+    ],
+    [
+     212.98,
+     "The swing."
+    ],
+    [
+     215.72,
+     "Here it is!"
+    ],
+    [
+     216.8,
+     "The swing."
+    ],
+    [
+     218.32,
+     "Point to the ladder."
+    ],
+    [
+     219.81,
+     "The ladder."
+    ],
+    [
+     222.57,
+     "Here it is!"
+    ],
+    [
+     223.57,
+     "The ladder."
+    ],
+    [
+     225.11,
+     "Point to the bridge."
+    ],
+    [
+     226.58,
+     "The bridge."
+    ],
+    [
+     229.34,
+     "Here it is!"
+    ],
+    [
+     230.37,
+     "The bridge."
+    ],
+    [
+     231.95,
+     "Point to the ball."
+    ],
+    [
+     233.41,
+     "The ball."
+    ],
+    [
+     236.09,
+     "Here it is!"
+    ],
+    [
+     237.1,
+     "The ball."
+    ],
+    [
+     238.48,
+     "Point to the playground."
+    ],
+    [
+     240.37,
+     "The playground."
+    ],
+    [
+     243.5,
+     "Here it is!"
+    ],
+    [
+     244.44,
+     "The playground."
+    ],
+    [
+     246.28,
+     "Now listen to a little story."
+    ],
+    [
+     248.42,
+     "We are at the playground."
+    ],
+    [
+     250.27,
+     "Let's do a test!"
+    ],
+    [
+     252.0,
+     "Say it with me."
+    ],
+    [
+     253.1,
+     "We are at the playground."
+    ],
+    [
+     254.95,
+     "Let's do a test!"
+    ],
+    [
+     259.07,
+     "Will the ball slide down the slide?"
+    ],
+    [
+     261.72,
+     "Yes, it will."
+    ],
+    [
+     262.7,
+     "Whoosh!"
+    ],
+    [
+     263.78,
+     "Say it with me."
+    ],
+    [
+     264.92,
+     "Will the ball slide down the slide?"
+    ],
+    [
+     267.59,
+     "Yes, it will."
+    ],
+    [
+     268.58,
+     "Whoosh!"
+    ],
+    [
+     272.06,
+     "Will the book slide down?"
+    ],
+    [
+     273.88,
+     "Yes, it will, but slowly."
+    ],
+    [
+     276.26,
+     "Say it with me."
+    ],
+    [
+     277.33,
+     "Will the book slide down?"
+    ],
+    [
+     279.13,
+     "Yes, it will, but slowly."
+    ],
+    [
+     283.88,
+     "Will the sticky toy slide down?"
+    ],
+    [
+     286.15,
+     "No, it won't."
+    ],
+    [
+     287.11,
+     "It stays at the top!"
+    ],
+    [
+     289.12,
+     "Say it with me."
+    ],
+    [
+     290.23,
+     "Will the sticky toy slide down?"
+    ],
+    [
+     292.52,
+     "No, it won't."
+    ],
+    [
+     293.48,
+     "It stays at the top!"
+    ],
+    [
+     297.91,
+     "Now I will go down the slide."
+    ],
+    [
+     300.07,
+     "Wheee!"
+    ],
+    [
+     301.07,
+     "Say it with me."
+    ],
+    [
+     302.17,
+     "Now I will go down the slide."
+    ],
+    [
+     304.31,
+     "Wheee!"
+    ],
+    [
+     307.7,
+     "One more question."
+    ],
+    [
+     309.08,
+     "Pause the video and choose."
+    ],
+    [
+     312.54,
+     "At the playground!"
+    ],
+    [
+     314.01,
+     "Well done."
+    ],
+    [
+     315.37,
+     "Let's say all our words again."
+    ],
+    [
+     318.18,
+     "Slide!"
+    ],
+    [
+     321.43,
+     "Swing!"
+    ],
+    [
+     324.76,
+     "Ladder!"
+    ],
+    [
+     327.41,
+     "Bridge!"
+    ],
+    [
+     330.15,
+     "Ball!"
+    ],
+    [
+     332.93,
+     "Playground!"
+    ],
+    [
+     335.81,
+     "One more time!"
+    ],
+    [
+     337.63,
+     "Slide!"
+    ],
+    [
+     340.37,
+     "Swing!"
+    ],
+    [
+     343.12,
+     "Ladder!"
+    ],
+    [
+     345.73,
+     "Bridge!"
+    ],
+    [
+     348.26,
+     "Ball!"
+    ],
+    [
+     350.63,
+     "Playground!"
+    ],
+    [
+     353.37,
+     "What did we learn today?"
+    ],
+    [
+     355.54,
+     "New words: slide, swing, ladder, bridge, ball, playground."
+    ],
+    [
+     360.39,
+     "We said: I will go on the swings."
+    ],
+    [
+     363.25,
+     "And we read: Will it slide."
+    ],
+    [
+     366.0,
+     "You did a great job!"
+    ],
+    [
+     367.49,
+     "Goodbye!"
+    ],
+    [
+     368.09,
+     "See you next time!"
+    ],
+    [
+     370.58,
+     "Well done, shining star! Now practise lesson 8.4 on Camday."
+    ]
+   ],
+   "times": {
+    "8.4-k1": 157.25,
+    "8.4-k2": 311.49
+   },
+   "chapters": [
+    [
+     8.21,
+     "At the playground"
+    ],
+    [
+     15.23,
+     "Slide"
+    ],
+    [
+     34.47,
+     "Swing"
+    ],
+    [
+     53.78,
+     "Ladder"
+    ],
+    [
+     72.58,
+     "Say them again"
+    ],
+    [
+     83.7,
+     "Bridge"
+    ],
+    [
+     103.08,
+     "Ball"
+    ],
+    [
+     120.83,
+     "Playground"
+    ],
+    [
+     142.25,
+     "Say them again"
+    ],
+    [
+     153.62,
+     "Quick check"
+    ],
+    [
+     160.53,
+     "Will it…? Yes, it will. / No, it won't."
+    ],
+    [
+     170.33,
+     "Say it with me"
+    ],
+    [
+     180.47,
+     "Say it with me"
+    ],
+    [
+     190.97,
+     "Say it with me"
+    ],
+    [
+     201.23,
+     "Listen and point"
+    ],
+    [
+     246.03,
+     "Will it slide?"
+    ],
+    [
+     258.82,
+     "Will it slide?"
+    ],
+    [
+     271.81,
+     "Will it slide?"
+    ],
+    [
+     283.63,
+     "Will it slide?"
+    ],
+    [
+     297.66,
+     "Will it slide?"
+    ],
+    [
+     307.45,
+     "Your turn"
+    ],
+    [
+     315.12,
+     "All our words"
+    ],
+    [
+     353.12,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "8.4-k1": 142.25,
+    "8.4-k2": 297.66
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
