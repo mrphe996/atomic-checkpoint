@@ -501,7 +501,7 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
         ${star(-26, p.stars > 0)}${star(0, p.stars > 1)}${star(26, p.stars > 2)}</g>
         <g class="isle-peek" data-peek="${p.id}" tabindex="0" role="button" aria-label="Peek inside lesson ${p.id}: summary and words"><rect x="-96" y="76" width="192" height="30" rx="8" fill="#FFFFFF" ${I2}/>
           <text x="-8" y="96" text-anchor="middle" class="isle-name">${p.id} ${esc(f.label)}</text><circle cx="80" cy="91" r="10" fill="#FFE555" ${I2}/><text x="80" y="96" text-anchor="middle" class="isle-i">i</text></g>
-        ${p.here ? `<g transform="translate(${p.x < W / 2 ? 104 : -104} 26)">${marker(T)}</g>` : ''}</g>`; });
+        ${p.here ? `<g class="herechar" transform="translate(0 -40)"><g class="is-bob">${guide(T, 1.25)}</g></g>` : ''}</g>`; });
     G.exp.forEach(e => { const u = units.find(x => x.n === e.unit);
       s += `<g class="isle exp" id="exp-${e.unit}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : ''}" transform="translate(${e.x} ${e.y})">${vehicle(T)}
         <rect x="-128" y="38" width="256" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}Unit ${e.unit} expedition · Unit Test</text>

@@ -2391,3 +2391,4 @@ body:has(.isle-sea){overflow-x:hidden}
 .isle-map .starpop{animation:starPop .6s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
 @keyframes starPop{0%{scale:.2}60%{scale:1.6}100%{scale:1}}
 @media (prefers-reduced-motion:reduce){.hopper.land .hopbody,.isle-map .starpop{animation:none}}
+.herechar{pointer-events:none}

@@ -1814,6 +1814,7 @@
       let pos = (first && at(isl(first))) || (ev[0].L ? at(isl(ev[0].L)) : at('#exp-' + ev[0].u.n));
       const hop = document.createElementNS('http://www.w3.org/2000/svg', 'g'); hop.setAttribute('class', 'hopper'); hop.innerHTML = `<g class="hopbody">${Islands.turtle(1.25, W)}</g>`;
       const put = p => hop.setAttribute('transform', `translate(${p[0]} ${p[1]})`); put(pos); svg.append(hop);
+      const stay = sea.querySelector('.herechar'); if (stay) stay.style.visibility = 'hidden';   // the guide waiting on the next lesson is the one that hops
       const jump = async to => { if (!to) return; centre(`.hopper`); await wait(350);
         const [x0, y0] = pos, [x1, y1] = to, top = Math.min(y0, y1) - 110, n = 24, ms = quick ? 0 : 900;
         if (ms) await new Promise(res => { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms), x = x0 + (x1 - x0) * k, y = (1 - k) * (1 - k) * y0 + 2 * (1 - k) * k * top + k * k * y1; put([x, y]); if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
@@ -1825,7 +1826,10 @@
         else { centre('#exp-' + e.u.n); await wait(500); await jump(at('#exp-' + e.u.n)); sea.querySelector('#exp-' + e.u.n).classList.add('starpop'); chime(); await wait(900);
           if (e.next) { const L0 = e.next.lessons[0]; centre(isl(L0)); await wait(500); await jump(at(isl(L0))); await wait(500); report(e.next); } }
       }
-      const nx = here && !treasure.claimed ? here : null; if (nx && !ev.some(e => e.u)) { centre(isl(nx)); }
+      // then on to the next lesson, and the guide stays there (the map always shows it on the lesson to do next)
+      const nx = here && !treasure.claimed ? here : null;
+      if (nx && at(isl(nx)) && String(at(isl(nx))) !== String(pos)) { centre(isl(nx)); await wait(500); await jump(at(isl(nx))); }
+      await wait(450); hop.remove(); if (stay) stay.style.visibility = '';
     }
     function chime() { try { const AC = window.AudioContext || window.webkitAudioContext; const a = chime.ctx = chime.ctx || new AC(), t = a.currentTime;
       [880, 1320].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(0.0001, t + i * .08); g.gain.exponentialRampToValueAtTime(0.18, t + i * .08 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * .08 + .45); o.connect(g); g.connect(a.destination); o.start(t + i * .08); o.stop(t + i * .08 + .5); }); } catch (e) { } }
