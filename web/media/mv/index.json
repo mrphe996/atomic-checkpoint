@@ -411037,6 +411037,826 @@
    },
    "up": true,
    "burned": true
+  },
+  "2.6": {
+   "src": "media/mv/e2/2-6.mp4?v=17958363",
+   "poster": "media/mv/e2/2-6_poster.jpg",
+   "srt": "media/mv/e2/2-6.srt",
+   "dur": 370.6,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.36,
+     "I'm Wally."
+    ],
+    [
+     3.12,
+     "Stage 2 English."
+    ],
+    [
+     4.34,
+     "Lesson 2.6: A lot of kids."
+    ],
+    [
+     7.63,
+     "Hello!"
+    ],
+    [
+     8.06,
+     "Today we learn: A lot of kids."
+    ],
+    [
+     10.8,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     14.25,
+     "Look!"
+    ],
+    [
+     15.01,
+     "A kid."
+    ],
+    [
+     16.46,
+     "Kid."
+    ],
+    [
+     17.04,
+     "Kid."
+    ],
+    [
+     17.62,
+     "Kid."
+    ],
+    [
+     19.34,
+     "Say it with me."
+    ],
+    [
+     20.91,
+     "Kid!"
+    ],
+    [
+     24.08,
+     "Again!"
+    ],
+    [
+     25.06,
+     "Kid!"
+    ],
+    [
+     28.45,
+     "Great!"
+    ],
+    [
+     29.04,
+     "A child."
+    ],
+    [
+     29.83,
+     "Kid!"
+    ],
+    [
+     31.37,
+     "Look!"
+    ],
+    [
+     31.95,
+     "A building."
+    ],
+    [
+     33.79,
+     "Building."
+    ],
+    [
+     34.58,
+     "Building."
+    ],
+    [
+     35.37,
+     "Building."
+    ],
+    [
+     37.3,
+     "Say it with me."
+    ],
+    [
+     38.67,
+     "Building!"
+    ],
+    [
+     42.25,
+     "Again!"
+    ],
+    [
+     43.01,
+     "Building!"
+    ],
+    [
+     46.91,
+     "Great!"
+    ],
+    [
+     47.36,
+     "A house, a shop or a school."
+    ],
+    [
+     49.46,
+     "Building!"
+    ],
+    [
+     51.29,
+     "Look!"
+    ],
+    [
+     51.9,
+     "A street."
+    ],
+    [
+     53.57,
+     "Street."
+    ],
+    [
+     54.26,
+     "Street."
+    ],
+    [
+     54.95,
+     "Street."
+    ],
+    [
+     56.79,
+     "Say it with me."
+    ],
+    [
+     58.18,
+     "Street!"
+    ],
+    [
+     61.58,
+     "Again!"
+    ],
+    [
+     62.4,
+     "Street!"
+    ],
+    [
+     66.11,
+     "Great!"
+    ],
+    [
+     66.57,
+     "A road in a town with houses."
+    ],
+    [
+     68.76,
+     "Street!"
+    ],
+    [
+     70.44,
+     "Let's say them again."
+    ],
+    [
+     72.59,
+     "Kid!"
+    ],
+    [
+     75.49,
+     "Building!"
+    ],
+    [
+     78.4,
+     "Street!"
+    ],
+    [
+     81.28,
+     "Look!"
+    ],
+    [
+     81.86,
+     "A country."
+    ],
+    [
+     83.57,
+     "Country."
+    ],
+    [
+     84.31,
+     "Country."
+    ],
+    [
+     85.06,
+     "Country."
+    ],
+    [
+     86.95,
+     "Say it with me."
+    ],
+    [
+     88.3,
+     "Country!"
+    ],
+    [
+     91.77,
+     "Again!"
+    ],
+    [
+     92.56,
+     "Country!"
+    ],
+    [
+     96.36,
+     "Great!"
+    ],
+    [
+     96.8,
+     "A land with its own people, like Kenya or Mexico."
+    ],
+    [
+     100.4,
+     "Country!"
+    ],
+    [
+     102.13,
+     "Look!"
+    ],
+    [
+     102.91,
+     "World."
+    ],
+    [
+     104.39,
+     "World."
+    ],
+    [
+     105.08,
+     "World."
+    ],
+    [
+     105.78,
+     "World."
+    ],
+    [
+     107.62,
+     "Say it with me."
+    ],
+    [
+     109.01,
+     "World!"
+    ],
+    [
+     112.32,
+     "Again!"
+    ],
+    [
+     113.18,
+     "World!"
+    ],
+    [
+     116.8,
+     "Great!"
+    ],
+    [
+     117.25,
+     "The Earth and all the people on it."
+    ],
+    [
+     119.88,
+     "World!"
+    ],
+    [
+     121.48,
+     "Look!"
+    ],
+    [
+     122.08,
+     "A friend."
+    ],
+    [
+     123.71,
+     "Friend."
+    ],
+    [
+     124.42,
+     "Friend."
+    ],
+    [
+     125.14,
+     "Friend."
+    ],
+    [
+     127.0,
+     "Say it with me."
+    ],
+    [
+     128.39,
+     "Friend!"
+    ],
+    [
+     131.78,
+     "Again!"
+    ],
+    [
+     132.59,
+     "Friend!"
+    ],
+    [
+     136.29,
+     "Great!"
+    ],
+    [
+     136.72,
+     "A person you like and play with."
+    ],
+    [
+     139.01,
+     "Friend!"
+    ],
+    [
+     140.67,
+     "Let's say them again."
+    ],
+    [
+     142.57,
+     "Country!"
+    ],
+    [
+     145.49,
+     "World!"
+    ],
+    [
+     148.4,
+     "Friend!"
+    ],
+    [
+     151.29,
+     "Quick check."
+    ],
+    [
+     152.22,
+     "Pause the video and choose."
+    ],
+    [
+     155.71,
+     "Kid!"
+    ],
+    [
+     156.21,
+     "Well done."
+    ],
+    [
+     158.0,
+     "Now let's make a sentence."
+    ],
+    [
+     159.86,
+     "There are a lot of buildings on my street."
+    ],
+    [
+     164.22,
+     "There are a lot of buildings on my street."
+    ],
+    [
+     169.89,
+     "There are a lot of kids."
+    ],
+    [
+     172.43,
+     "Your turn."
+    ],
+    [
+     173.16,
+     "There are a lot of kids."
+    ],
+    [
+     178.28,
+     "Yes!"
+    ],
+    [
+     178.58,
+     "There are a lot of kids."
+    ],
+    [
+     181.38,
+     "There are a lot of buildings."
+    ],
+    [
+     183.86,
+     "Your turn."
+    ],
+    [
+     184.58,
+     "There are a lot of buildings."
+    ],
+    [
+     189.99,
+     "Yes!"
+    ],
+    [
+     190.3,
+     "There are a lot of buildings."
+    ],
+    [
+     193.46,
+     "Maybe we can be friends."
+    ],
+    [
+     196.22,
+     "Your turn."
+    ],
+    [
+     196.97,
+     "Maybe we can be friends."
+    ],
+    [
+     202.13,
+     "Yes!"
+    ],
+    [
+     202.46,
+     "Maybe we can be friends."
+    ],
+    [
+     205.39,
+     "Listen and point."
+    ],
+    [
+     206.72,
+     "Where is the picture?"
+    ],
+    [
+     208.93,
+     "Point to the kid."
+    ],
+    [
+     210.41,
+     "The kid."
+    ],
+    [
+     213.06,
+     "Here it is!"
+    ],
+    [
+     214.14,
+     "The kid."
+    ],
+    [
+     215.49,
+     "Point to the building."
+    ],
+    [
+     217.22,
+     "The building."
+    ],
+    [
+     220.2,
+     "Here it is!"
+    ],
+    [
+     221.11,
+     "The building."
+    ],
+    [
+     222.74,
+     "Point to the street."
+    ],
+    [
+     224.27,
+     "The street."
+    ],
+    [
+     227.06,
+     "Here it is!"
+    ],
+    [
+     227.99,
+     "The street."
+    ],
+    [
+     229.47,
+     "Point to the country."
+    ],
+    [
+     231.06,
+     "The country."
+    ],
+    [
+     233.91,
+     "Here it is!"
+    ],
+    [
+     234.85,
+     "The country."
+    ],
+    [
+     236.42,
+     "Point to world."
+    ],
+    [
+     237.87,
+     "World."
+    ],
+    [
+     240.4,
+     "Here it is!"
+    ],
+    [
+     241.6,
+     "World."
+    ],
+    [
+     242.8,
+     "Point to the friend."
+    ],
+    [
+     244.32,
+     "The friend."
+    ],
+    [
+     247.11,
+     "Here it is!"
+    ],
+    [
+     248.02,
+     "The friend."
+    ],
+    [
+     249.49,
+     "Now listen to a little story."
+    ],
+    [
+     251.64,
+     "There are a lot of kids in my building."
+    ],
+    [
+     255.07,
+     "Say it with me."
+    ],
+    [
+     256.09,
+     "There are a lot of kids in my building."
+    ],
+    [
+     261.69,
+     "There are a lot of buildings on my street."
+    ],
+    [
+     264.8,
+     "Say it with me."
+    ],
+    [
+     265.92,
+     "There are a lot of buildings on my street."
+    ],
+    [
+     271.97,
+     "There are a lot of streets in my city."
+    ],
+    [
+     275.19,
+     "Say it with me."
+    ],
+    [
+     276.27,
+     "There are a lot of streets in my city."
+    ],
+    [
+     281.95,
+     "And a lot of kids in the world I could meet."
+    ],
+    [
+     285.51,
+     "Say it with me."
+    ],
+    [
+     286.57,
+     "And a lot of kids in the world I could meet."
+    ],
+    [
+     292.63,
+     "Maybe one day we can be friends!"
+    ],
+    [
+     295.56,
+     "Say it with me."
+    ],
+    [
+     296.68,
+     "Maybe one day we can be friends!"
+    ],
+    [
+     302.02,
+     "One more question."
+    ],
+    [
+     303.4,
+     "Pause the video and choose."
+    ],
+    [
+     306.87,
+     "In my building!"
+    ],
+    [
+     308.19,
+     "Well done."
+    ],
+    [
+     309.62,
+     "Let's say all our words again."
+    ],
+    [
+     312.45,
+     "Kid!"
+    ],
+    [
+     315.01,
+     "Building!"
+    ],
+    [
+     317.75,
+     "Street!"
+    ],
+    [
+     320.55,
+     "Country!"
+    ],
+    [
+     323.27,
+     "World!"
+    ],
+    [
+     326.0,
+     "Friend!"
+    ],
+    [
+     328.76,
+     "One more time!"
+    ],
+    [
+     330.56,
+     "Kid!"
+    ],
+    [
+     332.94,
+     "Building!"
+    ],
+    [
+     335.47,
+     "Street!"
+    ],
+    [
+     338.07,
+     "Country!"
+    ],
+    [
+     340.71,
+     "World!"
+    ],
+    [
+     343.24,
+     "Friend!"
+    ],
+    [
+     345.78,
+     "What did we learn today?"
+    ],
+    [
+     347.99,
+     "New words: kid, building, street, country, world, friend."
+    ],
+    [
+     352.77,
+     "We said: There are a lot of buildings on my street."
+    ],
+    [
+     357.02,
+     "And we read: Kids everywhere."
+    ],
+    [
+     359.82,
+     "You did a great job!"
+    ],
+    [
+     361.2,
+     "Goodbye!"
+    ],
+    [
+     361.75,
+     "See you next time!"
+    ],
+    [
+     364.14,
+     "Well done, shining star! Now practise lesson 2.6 on Camday."
+    ]
+   ],
+   "times": {
+    "2.6-k1": 154.66,
+    "2.6-k2": 305.82
+   },
+   "chapters": [
+    [
+     7.38,
+     "A lot of kids"
+    ],
+    [
+     14.0,
+     "Kid"
+    ],
+    [
+     31.12,
+     "Building"
+    ],
+    [
+     51.04,
+     "Street"
+    ],
+    [
+     70.19,
+     "Say them again"
+    ],
+    [
+     81.03,
+     "Country"
+    ],
+    [
+     101.88,
+     "World"
+    ],
+    [
+     121.23,
+     "Friend"
+    ],
+    [
+     140.42,
+     "Say them again"
+    ],
+    [
+     151.04,
+     "Quick check"
+    ],
+    [
+     157.75,
+     "There are a lot of…"
+    ],
+    [
+     169.64,
+     "Say it with me"
+    ],
+    [
+     181.13,
+     "Say it with me"
+    ],
+    [
+     193.22,
+     "Say it with me"
+    ],
+    [
+     205.14,
+     "Listen and point"
+    ],
+    [
+     249.24,
+     "Kids everywhere"
+    ],
+    [
+     261.44,
+     "Kids everywhere"
+    ],
+    [
+     271.73,
+     "Kids everywhere"
+    ],
+    [
+     281.7,
+     "Kids everywhere"
+    ],
+    [
+     292.38,
+     "Kids everywhere"
+    ],
+    [
+     301.77,
+     "Your turn"
+    ],
+    [
+     309.37,
+     "All our words"
+    ],
+    [
+     345.53,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "2.6-k1": 140.42,
+    "2.6-k2": 292.38
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
