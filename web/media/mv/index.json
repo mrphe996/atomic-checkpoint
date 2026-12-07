@@ -428749,6 +428749,842 @@
    },
    "up": true,
    "burned": true
+  },
+  "7.3": {
+   "src": "media/mv/e2/7-3.mp4?v=15039083",
+   "poster": "media/mv/e2/7-3_poster.jpg",
+   "srt": "media/mv/e2/7-3.srt",
+   "dur": 366.8,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.5,
+     "I'm Wally."
+    ],
+    [
+     3.32,
+     "Stage 2 English."
+    ],
+    [
+     4.64,
+     "Lesson 7.3: Gifts from trees."
+    ],
+    [
+     8.33,
+     "Hello!"
+    ],
+    [
+     8.8,
+     "Today we learn: Gifts from trees."
+    ],
+    [
+     11.9,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.3,
+     "Look!"
+    ],
+    [
+     16.08,
+     "Fruit."
+    ],
+    [
+     17.57,
+     "Fruit."
+    ],
+    [
+     18.24,
+     "Fruit."
+    ],
+    [
+     18.92,
+     "Fruit."
+    ],
+    [
+     20.75,
+     "Say it with me."
+    ],
+    [
+     22.21,
+     "Fruit!"
+    ],
+    [
+     25.55,
+     "Again!"
+    ],
+    [
+     26.42,
+     "Fruit!"
+    ],
+    [
+     30.05,
+     "Great!"
+    ],
+    [
+     30.49,
+     "The sweet part of a plant you can eat."
+    ],
+    [
+     33.31,
+     "Fruit!"
+    ],
+    [
+     34.9,
+     "Look!"
+    ],
+    [
+     35.72,
+     "Nuts."
+    ],
+    [
+     37.08,
+     "Nuts."
+    ],
+    [
+     37.73,
+     "Nuts."
+    ],
+    [
+     38.38,
+     "Nuts."
+    ],
+    [
+     40.18,
+     "Say it with me."
+    ],
+    [
+     41.68,
+     "Nuts!"
+    ],
+    [
+     44.92,
+     "Again!"
+    ],
+    [
+     45.78,
+     "Nuts!"
+    ],
+    [
+     49.24,
+     "Great!"
+    ],
+    [
+     49.71,
+     "Hard seeds you can eat."
+    ],
+    [
+     51.49,
+     "Nuts!"
+    ],
+    [
+     53.03,
+     "Look!"
+    ],
+    [
+     53.84,
+     "Wood."
+    ],
+    [
+     55.2,
+     "Wood."
+    ],
+    [
+     55.83,
+     "Wood."
+    ],
+    [
+     56.46,
+     "Wood."
+    ],
+    [
+     58.24,
+     "Say it with me."
+    ],
+    [
+     59.75,
+     "Wood!"
+    ],
+    [
+     63.01,
+     "Again!"
+    ],
+    [
+     63.95,
+     "Wood!"
+    ],
+    [
+     67.48,
+     "Great!"
+    ],
+    [
+     67.94,
+     "The hard part of a tree."
+    ],
+    [
+     69.81,
+     "Wood!"
+    ],
+    [
+     71.35,
+     "Let's say them again."
+    ],
+    [
+     73.66,
+     "Fruit!"
+    ],
+    [
+     76.5,
+     "Nuts!"
+    ],
+    [
+     79.62,
+     "Wood!"
+    ],
+    [
+     82.56,
+     "Look!"
+    ],
+    [
+     83.32,
+     "Paper."
+    ],
+    [
+     84.78,
+     "Paper."
+    ],
+    [
+     85.4,
+     "Paper."
+    ],
+    [
+     86.02,
+     "Paper."
+    ],
+    [
+     87.79,
+     "Say it with me."
+    ],
+    [
+     89.13,
+     "Paper!"
+    ],
+    [
+     92.41,
+     "Again!"
+    ],
+    [
+     93.22,
+     "Paper!"
+    ],
+    [
+     96.78,
+     "Great!"
+    ],
+    [
+     97.21,
+     "You write and draw on it."
+    ],
+    [
+     99.02,
+     "Paper!"
+    ],
+    [
+     100.6,
+     "Look!"
+    ],
+    [
+     101.31,
+     "A nest."
+    ],
+    [
+     102.86,
+     "Nest."
+    ],
+    [
+     103.5,
+     "Nest."
+    ],
+    [
+     104.14,
+     "Nest."
+    ],
+    [
+     105.94,
+     "Say it with me."
+    ],
+    [
+     107.4,
+     "Nest!"
+    ],
+    [
+     110.64,
+     "Again!"
+    ],
+    [
+     111.59,
+     "Nest!"
+    ],
+    [
+     115.13,
+     "Great!"
+    ],
+    [
+     115.62,
+     "A home for birds."
+    ],
+    [
+     116.99,
+     "Nest!"
+    ],
+    [
+     118.55,
+     "Look!"
+    ],
+    [
+     119.21,
+     "A tree."
+    ],
+    [
+     120.69,
+     "Tree."
+    ],
+    [
+     121.33,
+     "Tree."
+    ],
+    [
+     121.96,
+     "Tree."
+    ],
+    [
+     123.75,
+     "Say it with me."
+    ],
+    [
+     125.25,
+     "Tree!"
+    ],
+    [
+     128.51,
+     "Again!"
+    ],
+    [
+     129.44,
+     "Tree!"
+    ],
+    [
+     132.96,
+     "Great!"
+    ],
+    [
+     133.46,
+     "A very big plant."
+    ],
+    [
+     134.87,
+     "Tree!"
+    ],
+    [
+     136.44,
+     "Let's say them again."
+    ],
+    [
+     138.43,
+     "Paper!"
+    ],
+    [
+     141.25,
+     "Nest!"
+    ],
+    [
+     144.17,
+     "Tree!"
+    ],
+    [
+     147.11,
+     "Quick check."
+    ],
+    [
+     148.0,
+     "Pause the video and choose."
+    ],
+    [
+     151.42,
+     "Fruit!"
+    ],
+    [
+     152.15,
+     "Well done."
+    ],
+    [
+     153.9,
+     "Now let's make a sentence."
+    ],
+    [
+     155.88,
+     "Birds make nests in trees."
+    ],
+    [
+     159.21,
+     "Birds make nests in trees."
+    ],
+    [
+     164.17,
+     "Trees give us fruit."
+    ],
+    [
+     166.68,
+     "Your turn."
+    ],
+    [
+     167.4,
+     "Trees give us fruit."
+    ],
+    [
+     172.17,
+     "Yes!"
+    ],
+    [
+     172.52,
+     "Trees give us fruit."
+    ],
+    [
+     175.22,
+     "Paper comes from trees."
+    ],
+    [
+     177.77,
+     "Your turn."
+    ],
+    [
+     178.53,
+     "Paper comes from trees."
+    ],
+    [
+     183.64,
+     "Yes!"
+    ],
+    [
+     183.97,
+     "Paper comes from trees."
+    ],
+    [
+     186.86,
+     "We can recycle paper."
+    ],
+    [
+     189.22,
+     "Your turn."
+    ],
+    [
+     189.98,
+     "We can recycle paper."
+    ],
+    [
+     194.93,
+     "Yes!"
+    ],
+    [
+     195.27,
+     "We can recycle paper."
+    ],
+    [
+     198.01,
+     "Listen and point."
+    ],
+    [
+     199.31,
+     "Where is the picture?"
+    ],
+    [
+     201.46,
+     "Point to fruit."
+    ],
+    [
+     202.94,
+     "Fruit."
+    ],
+    [
+     205.49,
+     "Here it is!"
+    ],
+    [
+     206.66,
+     "Fruit."
+    ],
+    [
+     207.85,
+     "Point to nuts."
+    ],
+    [
+     209.33,
+     "Nuts."
+    ],
+    [
+     211.81,
+     "Here it is!"
+    ],
+    [
+     213.04,
+     "Nuts."
+    ],
+    [
+     214.15,
+     "Point to wood."
+    ],
+    [
+     215.62,
+     "Wood."
+    ],
+    [
+     218.09,
+     "Here it is!"
+    ],
+    [
+     219.32,
+     "Wood."
+    ],
+    [
+     220.42,
+     "Point to paper."
+    ],
+    [
+     221.93,
+     "Paper."
+    ],
+    [
+     224.49,
+     "Here it is!"
+    ],
+    [
+     225.59,
+     "Paper."
+    ],
+    [
+     226.74,
+     "Point to the nest."
+    ],
+    [
+     228.24,
+     "The nest."
+    ],
+    [
+     230.94,
+     "Here it is!"
+    ],
+    [
+     232.03,
+     "The nest."
+    ],
+    [
+     233.47,
+     "Point to the tree."
+    ],
+    [
+     234.96,
+     "The tree."
+    ],
+    [
+     237.65,
+     "Here it is!"
+    ],
+    [
+     238.71,
+     "The tree."
+    ],
+    [
+     240.12,
+     "Now listen to a little story."
+    ],
+    [
+     242.31,
+     "Trees give us a lot of gifts."
+    ],
+    [
+     245.05,
+     "Say it with me."
+    ],
+    [
+     246.15,
+     "Trees give us a lot of gifts."
+    ],
+    [
+     251.22,
+     "We eat fruit and nuts from trees."
+    ],
+    [
+     254.26,
+     "Say it with me."
+    ],
+    [
+     255.37,
+     "We eat fruit and nuts from trees."
+    ],
+    [
+     260.75,
+     "Trees are homes for birds, insects and monkeys."
+    ],
+    [
+     264.81,
+     "Say it with me."
+    ],
+    [
+     265.95,
+     "Trees are homes for birds, insects and monkeys."
+    ],
+    [
+     272.44,
+     "We use wood to make tables and chairs."
+    ],
+    [
+     275.31,
+     "Paper comes from trees too."
+    ],
+    [
+     277.9,
+     "Say it with me."
+    ],
+    [
+     279.02,
+     "We use wood to make tables and chairs."
+    ],
+    [
+     281.87,
+     "Paper comes from trees too."
+    ],
+    [
+     286.84,
+     "We can recycle paper to save trees."
+    ],
+    [
+     289.44,
+     "Thank you, trees!"
+    ],
+    [
+     291.25,
+     "Say it with me."
+    ],
+    [
+     292.37,
+     "We can recycle paper to save trees."
+    ],
+    [
+     295.0,
+     "Thank you, trees!"
+    ],
+    [
+     299.22,
+     "One more question."
+    ],
+    [
+     300.6,
+     "Pause the video and choose."
+    ],
+    [
+     304.07,
+     "Fruit and nuts!"
+    ],
+    [
+     305.41,
+     "Well done."
+    ],
+    [
+     306.85,
+     "Let's say all our words again."
+    ],
+    [
+     309.67,
+     "Fruit!"
+    ],
+    [
+     312.34,
+     "Nuts!"
+    ],
+    [
+     315.2,
+     "Wood!"
+    ],
+    [
+     317.83,
+     "Paper!"
+    ],
+    [
+     320.46,
+     "Nest!"
+    ],
+    [
+     323.24,
+     "Tree!"
+    ],
+    [
+     326.05,
+     "One more time!"
+    ],
+    [
+     327.92,
+     "Fruit!"
+    ],
+    [
+     330.33,
+     "Nuts!"
+    ],
+    [
+     333.21,
+     "Wood!"
+    ],
+    [
+     335.59,
+     "Paper!"
+    ],
+    [
+     338.02,
+     "Nest!"
+    ],
+    [
+     340.59,
+     "Tree!"
+    ],
+    [
+     343.12,
+     "What did we learn today?"
+    ],
+    [
+     345.72,
+     "New words: fruit, nuts, wood, paper, nest, tree."
+    ],
+    [
+     349.78,
+     "We said: Birds make nests in trees."
+    ],
+    [
+     352.9,
+     "And we read: Gifts from trees."
+    ],
+    [
+     355.74,
+     "You did a great job!"
+    ],
+    [
+     357.24,
+     "Goodbye!"
+    ],
+    [
+     357.84,
+     "See you next time!"
+    ],
+    [
+     360.33,
+     "Well done, shining star! Now practise lesson 7.3 on Camday."
+    ]
+   ],
+   "times": {
+    "7.3-k1": 150.37,
+    "7.3-k2": 303.02
+   },
+   "chapters": [
+    [
+     8.08,
+     "Gifts from trees"
+    ],
+    [
+     15.05,
+     "Fruit"
+    ],
+    [
+     34.65,
+     "Nuts"
+    ],
+    [
+     52.78,
+     "Wood"
+    ],
+    [
+     71.1,
+     "Say them again"
+    ],
+    [
+     82.31,
+     "Paper"
+    ],
+    [
+     100.35,
+     "Nest"
+    ],
+    [
+     118.3,
+     "Tree"
+    ],
+    [
+     136.19,
+     "Say them again"
+    ],
+    [
+     146.86,
+     "Quick check"
+    ],
+    [
+     153.65,
+     "Trees give us…"
+    ],
+    [
+     163.91,
+     "Say it with me"
+    ],
+    [
+     174.97,
+     "Say it with me"
+    ],
+    [
+     186.61,
+     "Say it with me"
+    ],
+    [
+     197.76,
+     "Listen and point"
+    ],
+    [
+     239.87,
+     "Gifts from trees"
+    ],
+    [
+     250.97,
+     "Gifts from trees"
+    ],
+    [
+     260.5,
+     "Gifts from trees"
+    ],
+    [
+     272.19,
+     "Gifts from trees"
+    ],
+    [
+     286.59,
+     "Gifts from trees"
+    ],
+    [
+     298.97,
+     "Your turn"
+    ],
+    [
+     306.6,
+     "All our words"
+    ],
+    [
+     342.87,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "7.3-k1": 136.19,
+    "7.3-k2": 286.59
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
