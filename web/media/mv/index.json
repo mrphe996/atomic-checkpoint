@@ -408501,6 +408501,842 @@
    },
    "up": true,
    "burned": true
+  },
+  "2.3": {
+   "src": "media/mv/e2/2-3.mp4?v=15770613",
+   "poster": "media/mv/e2/2-3_poster.jpg",
+   "srt": "media/mv/e2/2-3.srt",
+   "dur": 379.93,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.46,
+     "I'm Wally."
+    ],
+    [
+     3.26,
+     "Stage 2 English."
+    ],
+    [
+     4.55,
+     "Lesson 2.3: Where do you live?"
+    ],
+    [
+     8.27,
+     "Hello!"
+    ],
+    [
+     8.71,
+     "Today we learn: Where do you live?"
+    ],
+    [
+     11.76,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.17,
+     "Look!"
+    ],
+    [
+     15.83,
+     "A city."
+    ],
+    [
+     17.31,
+     "City."
+    ],
+    [
+     17.96,
+     "City."
+    ],
+    [
+     18.61,
+     "City."
+    ],
+    [
+     20.4,
+     "Say it with me."
+    ],
+    [
+     21.85,
+     "City!"
+    ],
+    [
+     25.08,
+     "Again!"
+    ],
+    [
+     26.0,
+     "City!"
+    ],
+    [
+     29.52,
+     "Great!"
+    ],
+    [
+     29.99,
+     "A very big town with lots of buildings."
+    ],
+    [
+     32.99,
+     "City!"
+    ],
+    [
+     34.52,
+     "Look!"
+    ],
+    [
+     35.07,
+     "An apartment."
+    ],
+    [
+     37.04,
+     "Apartment."
+    ],
+    [
+     37.9,
+     "Apartment."
+    ],
+    [
+     38.76,
+     "Apartment."
+    ],
+    [
+     40.76,
+     "Say it with me."
+    ],
+    [
+     42.1,
+     "Apartment!"
+    ],
+    [
+     45.74,
+     "Again!"
+    ],
+    [
+     46.45,
+     "Apartment!"
+    ],
+    [
+     50.4,
+     "Great!"
+    ],
+    [
+     50.84,
+     "A home in a tall building."
+    ],
+    [
+     52.76,
+     "Apartment!"
+    ],
+    [
+     54.65,
+     "Look!"
+    ],
+    [
+     55.39,
+     "A map."
+    ],
+    [
+     56.83,
+     "Map."
+    ],
+    [
+     57.43,
+     "Map."
+    ],
+    [
+     58.04,
+     "Map."
+    ],
+    [
+     59.79,
+     "Say it with me."
+    ],
+    [
+     61.37,
+     "Map!"
+    ],
+    [
+     64.54,
+     "Again!"
+    ],
+    [
+     65.52,
+     "Map!"
+    ],
+    [
+     68.93,
+     "Great!"
+    ],
+    [
+     69.38,
+     "A picture of the world or a place."
+    ],
+    [
+     71.94,
+     "Map!"
+    ],
+    [
+     73.39,
+     "Let's say them again."
+    ],
+    [
+     75.59,
+     "City!"
+    ],
+    [
+     78.48,
+     "Apartment!"
+    ],
+    [
+     81.63,
+     "Map!"
+    ],
+    [
+     84.49,
+     "Look!"
+    ],
+    [
+     85.16,
+     "A lift."
+    ],
+    [
+     86.64,
+     "Lift."
+    ],
+    [
+     87.28,
+     "Lift."
+    ],
+    [
+     87.92,
+     "Lift."
+    ],
+    [
+     89.7,
+     "Say it with me."
+    ],
+    [
+     91.23,
+     "Lift!"
+    ],
+    [
+     94.49,
+     "Again!"
+    ],
+    [
+     95.44,
+     "Lift!"
+    ],
+    [
+     98.98,
+     "Great!"
+    ],
+    [
+     99.43,
+     "It takes you up and down in a tall building."
+    ],
+    [
+     102.76,
+     "Lift!"
+    ],
+    [
+     104.29,
+     "Look!"
+    ],
+    [
+     104.91,
+     "A letter."
+    ],
+    [
+     106.58,
+     "Letter."
+    ],
+    [
+     107.25,
+     "Letter."
+    ],
+    [
+     107.92,
+     "Letter."
+    ],
+    [
+     109.75,
+     "Say it with me."
+    ],
+    [
+     111.17,
+     "Letter!"
+    ],
+    [
+     114.58,
+     "Again!"
+    ],
+    [
+     115.4,
+     "Letter!"
+    ],
+    [
+     119.1,
+     "Great!"
+    ],
+    [
+     119.55,
+     "Words you write and send to a friend."
+    ],
+    [
+     122.33,
+     "Letter!"
+    ],
+    [
+     124.0,
+     "Look!"
+    ],
+    [
+     124.56,
+     "A continent."
+    ],
+    [
+     126.46,
+     "Continent."
+    ],
+    [
+     127.31,
+     "Continent."
+    ],
+    [
+     128.15,
+     "Continent."
+    ],
+    [
+     130.15,
+     "Say it with me."
+    ],
+    [
+     131.4,
+     "Continent!"
+    ],
+    [
+     134.99,
+     "Again!"
+    ],
+    [
+     135.73,
+     "Continent!"
+    ],
+    [
+     139.71,
+     "Great!"
+    ],
+    [
+     140.17,
+     "A very big piece of land, like Africa or Asia."
+    ],
+    [
+     143.69,
+     "Continent!"
+    ],
+    [
+     145.61,
+     "Let's say them again."
+    ],
+    [
+     147.63,
+     "Lift!"
+    ],
+    [
+     150.54,
+     "Letter!"
+    ],
+    [
+     153.4,
+     "Continent!"
+    ],
+    [
+     156.44,
+     "Quick check."
+    ],
+    [
+     157.37,
+     "Pause the video and choose."
+    ],
+    [
+     160.85,
+     "City!"
+    ],
+    [
+     161.47,
+     "Well done."
+    ],
+    [
+     163.27,
+     "Now let's make a sentence."
+    ],
+    [
+     165.18,
+     "I live on the second floor."
+    ],
+    [
+     168.51,
+     "I live on the second floor."
+    ],
+    [
+     173.29,
+     "I live in a city."
+    ],
+    [
+     175.73,
+     "Your turn."
+    ],
+    [
+     176.54,
+     "I live in a city."
+    ],
+    [
+     181.26,
+     "Yes!"
+    ],
+    [
+     181.64,
+     "I live in a city."
+    ],
+    [
+     184.18,
+     "I live on the second floor."
+    ],
+    [
+     186.79,
+     "Your turn."
+    ],
+    [
+     187.52,
+     "I live on the second floor."
+    ],
+    [
+     192.81,
+     "Yes!"
+    ],
+    [
+     193.11,
+     "I live on the second floor."
+    ],
+    [
+     196.1,
+     "Africa is a continent."
+    ],
+    [
+     198.65,
+     "Your turn."
+    ],
+    [
+     199.4,
+     "Africa is a continent."
+    ],
+    [
+     204.39,
+     "Yes!"
+    ],
+    [
+     204.74,
+     "Africa is a continent."
+    ],
+    [
+     207.61,
+     "Listen and point."
+    ],
+    [
+     208.9,
+     "Where is the picture?"
+    ],
+    [
+     211.05,
+     "Point to the city."
+    ],
+    [
+     212.56,
+     "The city."
+    ],
+    [
+     215.27,
+     "Here it is!"
+    ],
+    [
+     216.37,
+     "The city."
+    ],
+    [
+     217.81,
+     "Point to the apartment."
+    ],
+    [
+     219.62,
+     "The apartment."
+    ],
+    [
+     222.68,
+     "Here it is!"
+    ],
+    [
+     223.55,
+     "The apartment."
+    ],
+    [
+     225.22,
+     "Point to the map."
+    ],
+    [
+     226.7,
+     "The map."
+    ],
+    [
+     229.34,
+     "Here it is!"
+    ],
+    [
+     230.48,
+     "The map."
+    ],
+    [
+     231.85,
+     "Point to the lift."
+    ],
+    [
+     233.32,
+     "The lift."
+    ],
+    [
+     236.0,
+     "Here it is!"
+    ],
+    [
+     237.07,
+     "The lift."
+    ],
+    [
+     238.5,
+     "Point to the letter."
+    ],
+    [
+     240.0,
+     "The letter."
+    ],
+    [
+     242.78,
+     "Here it is!"
+    ],
+    [
+     243.69,
+     "The letter."
+    ],
+    [
+     245.15,
+     "Point to the continent."
+    ],
+    [
+     246.83,
+     "The continent."
+    ],
+    [
+     249.8,
+     "Here it is!"
+    ],
+    [
+     250.68,
+     "The continent."
+    ],
+    [
+     252.35,
+     "Now listen to a little story."
+    ],
+    [
+     254.51,
+     "Dear new friend, my name is Silvia."
+    ],
+    [
+     257.11,
+     "I am eight."
+    ],
+    [
+     258.47,
+     "Say it with me."
+    ],
+    [
+     259.58,
+     "Dear new friend, my name is Silvia."
+    ],
+    [
+     262.17,
+     "I am eight."
+    ],
+    [
+     265.93,
+     "I live in an apartment in a city in Mexico."
+    ],
+    [
+     269.58,
+     "Say it with me."
+    ],
+    [
+     270.67,
+     "I live in an apartment in a city in Mexico."
+    ],
+    [
+     276.77,
+     "My family lives on the second floor."
+    ],
+    [
+     279.99,
+     "Say it with me."
+    ],
+    [
+     281.09,
+     "My family lives on the second floor."
+    ],
+    [
+     286.69,
+     "My grandparents live in a tall building."
+    ],
+    [
+     289.74,
+     "I love pressing the buttons in the lift!"
+    ],
+    [
+     293.33,
+     "Say it with me."
+    ],
+    [
+     294.46,
+     "My grandparents live in a tall building."
+    ],
+    [
+     297.47,
+     "I love pressing the buttons in the lift!"
+    ],
+    [
+     303.42,
+     "Your friend, Silvia."
+    ],
+    [
+     305.99,
+     "Say it with me."
+    ],
+    [
+     307.12,
+     "Your friend, Silvia."
+    ],
+    [
+     311.58,
+     "One more question."
+    ],
+    [
+     312.98,
+     "Pause the video and choose."
+    ],
+    [
+     316.46,
+     "Eight!"
+    ],
+    [
+     317.14,
+     "Well done."
+    ],
+    [
+     318.81,
+     "Let's say all our words again."
+    ],
+    [
+     321.67,
+     "City!"
+    ],
+    [
+     324.55,
+     "Apartment!"
+    ],
+    [
+     327.5,
+     "Map!"
+    ],
+    [
+     330.14,
+     "Lift!"
+    ],
+    [
+     332.93,
+     "Letter!"
+    ],
+    [
+     335.5,
+     "Continent!"
+    ],
+    [
+     338.35,
+     "One more time!"
+    ],
+    [
+     340.17,
+     "City!"
+    ],
+    [
+     342.8,
+     "Apartment!"
+    ],
+    [
+     345.53,
+     "Map!"
+    ],
+    [
+     347.95,
+     "Lift!"
+    ],
+    [
+     350.42,
+     "Letter!"
+    ],
+    [
+     352.92,
+     "Continent!"
+    ],
+    [
+     355.48,
+     "What did we learn today?"
+    ],
+    [
+     357.89,
+     "New words: city, apartment, map, lift, letter, continent."
+    ],
+    [
+     362.69,
+     "We said: I live on the second floor."
+    ],
+    [
+     365.86,
+     "And we read: A letter from Silvia."
+    ],
+    [
+     368.92,
+     "You did a great job!"
+    ],
+    [
+     370.38,
+     "Goodbye!"
+    ],
+    [
+     370.96,
+     "See you next time!"
+    ],
+    [
+     373.43,
+     "Well done, shining star! Now practise lesson 2.3 on Camday."
+    ]
+   ],
+   "times": {
+    "2.3-k1": 159.8,
+    "2.3-k2": 315.41
+   },
+   "chapters": [
+    [
+     8.02,
+     "Where do you live?"
+    ],
+    [
+     14.92,
+     "City"
+    ],
+    [
+     34.27,
+     "Apartment"
+    ],
+    [
+     54.4,
+     "Map"
+    ],
+    [
+     73.14,
+     "Say them again"
+    ],
+    [
+     84.23,
+     "Lift"
+    ],
+    [
+     104.04,
+     "Letter"
+    ],
+    [
+     123.75,
+     "Continent"
+    ],
+    [
+     145.36,
+     "Say them again"
+    ],
+    [
+     156.19,
+     "Quick check"
+    ],
+    [
+     163.02,
+     "first, second, third…"
+    ],
+    [
+     173.04,
+     "Say it with me"
+    ],
+    [
+     183.93,
+     "Say it with me"
+    ],
+    [
+     195.85,
+     "Say it with me"
+    ],
+    [
+     207.35,
+     "Listen and point"
+    ],
+    [
+     252.1,
+     "A letter from Silvia"
+    ],
+    [
+     265.68,
+     "A letter from Silvia"
+    ],
+    [
+     276.51,
+     "A letter from Silvia"
+    ],
+    [
+     286.44,
+     "A letter from Silvia"
+    ],
+    [
+     303.17,
+     "A letter from Silvia"
+    ],
+    [
+     311.33,
+     "Your turn"
+    ],
+    [
+     318.56,
+     "All our words"
+    ],
+    [
+     355.23,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "2.3-k1": 145.36,
+    "2.3-k2": 303.17
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
