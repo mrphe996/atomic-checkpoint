@@ -51,7 +51,7 @@
     const fb = el('div', { class: 'fb', 'aria-live': 'polite' }); const typed = el('div');
     const note = el('p', { class: 'muted small' }, 'Your browser listens to check your word. Camday does not record or keep your voice.');
     host.append(card, hear, el('div', { class: 'sayrow' }, mic, tries), typed, fb, note);
-    const drawTries = () => { tries.innerHTML = ''; for (let i = 0; i < MAX; i++) tries.append(el('i', { class: i < rec.tries ? (rec.ok && i === rec.tries - 1 ? 'ok' : 'bad') : '' })); };
+    const drawTries = () => { tries.innerHTML = ''; for (let i = 0; i < Math.max(MAX, rec.tries); i++) tries.append(el('i', { class: i < rec.tries ? (rec.ok && i === rec.tries - 1 ? 'ok' : 'bad') : '' })); };
     const finish = () => { mic.disabled = true; mic.classList.remove('on'); o.save(rec); o.onDone && o.onDone(rec); };
     function result(ok, heard) {
       rec.tries++; if (heard != null) rec.heard.push(heard); rec.resp = { ok, tries: rec.tries };
@@ -59,9 +59,10 @@
       fb.innerHTML = '';
       if (ok) { rec.ok = true; rec.done = true; rec.score = rec.tries === 1 ? 1 : rec.tries === 2 ? 0.5 : 0.25; fb.className = 'fb ok'; fb.append(el('b', {}, rec.tries === 1 ? '✓ Perfect! You said it clearly.' : '✓ Well done – you said it!')); drawTries(); finish(); return; }
       rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; drawTries();
-      if (rec.tries >= MAX) { rec.done = true; rec.ok = false; rec.assisted = true; rec.score = 0; fb.className = 'fb guide';
-        fb.append(el('b', {}, 'Let\'s listen together.'), el('p', {}, `Listen slowly to “${q.word}” and say it with the teacher. You can carry on now, and practise this word again later.`)); play(q.audio, 0.75); finish(); return; }
-      fb.className = 'fb bad'; fb.append(el('b', {}, heard ? `I heard “${heard}”.` : 'Not quite.'), el('p', {}, `Listen again, then say “${q.word}”. ${MAX - rec.tries} ${MAX - rec.tries === 1 ? 'try' : 'tries'} left.`)); play(q.audio, 0.85); o.save(rec);
+      // the word must be said right before moving on: after three tries the teacher says it slowly and the learner keeps trying
+      if (rec.tries >= MAX) { rec.assisted = true; fb.className = 'fb guide';
+        fb.append(el('b', {}, heard ? `I heard “${heard}”. Let's listen together.` : 'Let\'s listen together.'), el('p', {}, `Listen slowly to “${q.word}”, then tap the microphone and say it again.`)); play(q.audio, 0.75); o.save(rec); return; }
+      fb.className = 'fb bad'; fb.append(el('b', {}, heard ? `I heard “${heard}”.` : 'Not quite.'), el('p', {}, `Listen again, then say “${q.word}”.`)); play(q.audio, 0.85); o.save(rec);
     }
     // no microphone or no speech recognition in this browser: listen and type the word instead
     function typeMode(why) {

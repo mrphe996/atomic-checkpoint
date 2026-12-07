@@ -80,3 +80,7 @@
 .tp-room.tp-test .opt{aspect-ratio:1;min-height:150px}
 .tp-room.tp-test .opt.sel{border-color:#2EAD6B;box-shadow:0 0 0 6px #2EAD6B55,0 6px 0 #1E7A4A;transform:translateY(-3px)}
 .tp-room.tp-test .opt.word{aspect-ratio:auto;min-height:96px;font-size:clamp(28px,5vw,44px);font-weight:700;color:#222}
+/* reading aloud: each word turns green when heard, red when it needs another try */
+.tp-room .tp-words span{border-radius:10px;padding:0 4px;transition:background .2s,color .2s}
+.tp-room .tp-words span.ok{background:#D8F5E3;color:#1E7A4A}
+.tp-room .tp-words span.miss{background:#FFE1E1;color:#C0282D;text-decoration:underline wavy #E5484D 2px;text-underline-offset:6px}

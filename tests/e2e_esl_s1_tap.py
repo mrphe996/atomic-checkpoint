@@ -6,6 +6,8 @@ def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'])
     pg = b.new_page(viewport={'width': 1024, 'height': 720}); errs = []
+    # a stand-in speech recogniser: it "hears" whatever the test puts in window.__heard
+    pg.add_init_script("""window.__heard = ''; window.SpeechRecognition = class { start() { setTimeout(() => { if (window.__heard) this.onresult && this.onresult({ results: [[{ transcript: window.__heard }]] }); this.onend && this.onend(); }, 250); } stop() {} };""")
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
     pg.evaluate("""(async()=>{ await Backend.signUp({email:'s1@example.com',password:'password123',name:'Kit Kid',birthYear:2020,grade:'Year 1',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.switchStage(21); })()""")
@@ -19,7 +21,7 @@ with sync_playwright() as p:
     ok(pg.query_selector('#wordPractice') is None, 'S0 The Watch page has no write-the-word practice (Stage 1 practises by tapping)')
     pg.evaluate("(async()=>{ if (Core.STAGE !== 21) await Core.switchStage(21); Core.sec('1.0').req.forEach(q => delete Core.cur().items[q.id]); location.hash='ex-1-0'; })()"); pg.wait_for_timeout(2500)
     ok(pg.query_selector('.tp-room .tp-play') is not None and pg.query_selector('.froom') is None, 'S1 Practise opens the listen-and-tap room')
-    req = pg.evaluate("Core.sec('1.0').req.map(q => ({part: q.tap.part, ok: (q.options||[]).findIndex(o => o.ok), audio: q.audio || ''}))")
+    req = pg.evaluate("Core.sec('1.0').req.map(q => ({part: q.tap.part, ok: (q.options||[]).findIndex(o => o.ok), audio: q.audio || '', show: q.tap.show || ''}))")
     ok({r['part'] for r in req} == {'listen', 'read', 'speak'} and all(r['audio'].startswith('cup:ge1/') for r in req if r['part'] == 'listen'), f'S2 The round has listen (book audio), read and say items ({len(req)})')
     ok(pg.query_selector('.tp-tools .tp-x') is not None and pg.query_selector('.tp-tools .tp-music') is not None and pg.is_hidden('.tp-hint'), 'S8a The room has X and music buttons; no hint before the start')
     pg.click('.tp-music'); pg.wait_for_timeout(300)
@@ -30,9 +32,14 @@ with sync_playwright() as p:
     if k0 == 0:
         pg.click('.tp-hint'); pg.wait_for_timeout(400)
         ok(pg.query_selector(f'.opt[data-i="{req[0]["ok"]}"].hint') is not None and pg.query_selector('.tp-hand') is not None, 'S8c The hint button shows the right picture')
+    said_wrong = False
     for i, r in enumerate(req):
         if r['part'] == 'speak':
-            pg.click('.tp-mic'); pg.wait_for_selector('.tp-star:not([hidden])', timeout=9000); pg.click('.tp-star')
+            if not said_wrong:
+                said_wrong = True; pg.evaluate("window.__heard = 'banana'"); pg.click('.tp-mic'); pg.wait_for_selector('.tp-words span.miss', timeout=9000)
+                ok(pg.is_hidden('.tp-star') and pg.query_selector('.tp-words span.ok') is None, 'S10 Reading aloud: a wrong reading turns the words red and does not move on')
+                pg.wait_for_timeout(4000)
+            pg.evaluate(f"window.__heard = {r['show']!r}"); pg.click('.tp-mic')
         else:
             pg.click(f'.opt[data-i="{r["ok"]}"]')
         pg.wait_for_function(f"document.querySelectorAll('.tp-room .dot.done').length > {i} || !!document.querySelector('.tp-end')", timeout=20000)

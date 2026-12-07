@@ -69,11 +69,14 @@ with sync_playwright() as p:
     ok(pg.query_selector('.micbtn') is not None and pg.inner_text('.sayword') == w, f'P11 Say-the-word shows the word “{w}” and a microphone button')
     pg.click('.micbtn'); pg.wait_for_timeout(400)
     ok(pg.evaluate("(Core.cur().items[Core.C.sections[0].req[4].id]||{}).ok === true") and 'Perfect' in pg.inner_text('.qcard .fb'), 'P12 Saying the word correctly passes it')
-    # wrong three times: the teacher reads it slowly, then the learner may carry on
+    # wrong three times: the teacher reads it slowly, and the learner keeps trying until it is right
     pg.click('#nextQ'); pg.wait_for_timeout(500); pg.evaluate("window.__heard = 'banana'")
     for _ in range(3): pg.click('.micbtn'); pg.wait_for_timeout(400)
     r = pg.evaluate("Core.cur().items[Core.C.sections[0].req[5].id]")
-    ok(r['done'] and not r['ok'] and r.get('assisted') and r['tries'] == 3 and 'Listen' in pg.inner_text('.qcard .fb'), 'P13 After 3 tries the word is read slowly and the learner can carry on (marked as helped)')
+    ok(not r.get('done') and r.get('assisted') and r['tries'] == 3 and 'Listen' in pg.inner_text('.qcard .fb') and pg.query_selector('.micbtn:not([disabled])') is not None, 'P13 After 3 tries the word is read slowly and the learner must say it again')
+    pg.evaluate("window.__heard = Core.C.sections[0].req[5].word"); pg.click('.micbtn'); pg.wait_for_timeout(400)
+    r = pg.evaluate("Core.cur().items[Core.C.sections[0].req[5].id]")
+    ok(r['done'] and r['ok'] and r['score'] == 0.25, 'P13b Saying it right at last passes it (a quarter mark)')
     # no speech recognition: listen and type instead
     pg.evaluate("delete window.webkitSpeechRecognition; delete window.SpeechRecognition"); pg.click('#nextQ'); pg.wait_for_timeout(500)
     w7 = pg.evaluate("Core.C.sections[0].req[6].word")
