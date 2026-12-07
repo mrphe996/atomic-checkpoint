@@ -197,9 +197,10 @@ def young_video(stage, unit, L):
     V.append(SC("youtry", "Listen and point", *pts))
     # the text, line by line: listen, then say it
     for i, line in enumerate(L["paras"][:6]):
-        who, _, said = line.partition(": ") if re.match(r"^[A-Z][a-z]+(?: [A-Z][a-z]+)?: ", line) else ("", "", line)   # a dialogue line: the speaker is named, not read as part of it
+        who, _, said = line.partition(": ") if re.match(r"^[A-Z][a-z]+(?: (?:and )?[A-Z][a-z]+)*(?: \([^)]*\))?: ", line) else ("", "", line)   # a dialogue line: the speaker is named, not read as part of it
+        who = re.sub(r" \(.*\)$", "", who)   # "Callie (City Mouse)" is spoken as "Callie"
         V.append(SC("story", L["T"]["title"],
-                    S(("Now listen to a little story. " if i == 0 else "") + (f"{who} {'say' if who.endswith('s') and not who.endswith('ss') else 'says'}: {said}" if who else said), T(f"<b style='font-size:52px'>{line}</b>", x=80, y=220, w=900)),
+                    S(("Now listen to a little story. " if i == 0 else "") + (f"{who} {'say' if ' and ' in who or (who.endswith('s') and not who.endswith('ss')) else 'says'}: {said}" if who else said), T(f"<b style='font-size:52px'>{line}</b>", x=80, y=220, w=900)),
                     S(f"Say it with me. {said}", wait=2.4)))
     V.append(SC("youtry", "Your turn",
                 S("One more question. Pause the video and choose.", pause=f"{sec}-k2", do=[PAUSE(p2)]),
