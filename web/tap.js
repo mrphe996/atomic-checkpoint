@@ -1,5 +1,5 @@
 /* CamDay ESL Stage 1 practice room: listen, read and say, every answer one tap. Used by the app's Practise for Stage 1 (course 21).
-   q.tap = {part: listen|read|speak, say, show, yes, pic}; listen items play the book recording (q.audio, cup:...) through Primary.play.
+   q.tap = {part: listen|read|speak|spell|gram, say, show, yes, pic, rule, ex}; listen items play the book recording (q.audio, cup:...) through Primary.play.
    Prompts are spoken in the Stage 1 guide voice (recorded clips in media/practice/s21/, one per line); pictures are Art ids only. */
 (function () {
   const CLIPS = 'media/practice/s' + (window.Core && Core.STAGE === 22 ? 22 : 21) + '/';   // each stage's guide has its own voice
@@ -29,6 +29,7 @@
     musicOff: '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M6 18h7l9-8v28l-9-8H6z" fill="#B9AE98"/><path d="M29 18l12 12M41 18 29 30" stroke="#E5484D" stroke-width="4.5" stroke-linecap="round"/></svg>',
     star: '<svg viewBox="0 0 48 48" width="64" height="64"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z" fill="#FFC83D" stroke="#C79400" stroke-width="2"/></svg>',
   };
+  const gap = s => String(s).replace('___', '<b class="tp-gap">?</b>');
   const btn = (cls, label, svg) => `<button class="${cls}" type="button" aria-label="${label}">${svg}</button>`;
 
   // host: element to fill; items: the lesson's questions; o: {rec(q), save(), back(), music?: {on, toggle()}}
@@ -44,7 +45,7 @@
     const mb = tools.querySelector('.tp-music');
     const drawMusic = () => { if (!mb) return; mb.innerHTML = o.music.on ? I.musicOn : I.musicOff; mb.setAttribute('aria-pressed', String(o.music.on)); mb.classList.toggle('on', o.music.on); };
     if (mb) { mb.onclick = () => { o.music.toggle(); drawMusic(); }; drawMusic(); }
-    const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.', spell: 'Listen, and spell the word.' };
+    const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.', spell: 'Listen, and spell the word.', gram: 'Look, and tap the word.' };
     const Q = () => items[list[qi]];
     const dots = () => list.map((n, i) => `<i class="dot${i < qi ? ' done' : i === qi ? ' on' : ''}"></i>`).join('');
     H(`<div class="tp-start">${btn('tp-play', 'Start', '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>')}</div>`);
@@ -67,6 +68,10 @@
           <div class="tp-slots">${[...word].map(c => c === ' ' ? '<b class="gap"></b>' : '<i></i>').join('')}</div>
           <div class="tp-tiles">${tiles.map((c, i) => `<button class="tile" type="button" data-c="${c}" data-i="${i}">${c}</button>`).join('')}</div></div></div>`);
         host.querySelectorAll('.tile').forEach(b => b.onclick = () => spellTap(b));
+      } else if (t.part === 'gram') {   // grammar (Use of English): the rule and an example above, then the sentence with a gap and word buttons
+        const opts = q.options.map((x, i) => `<button class="opt word" type="button" data-i="${i}">${x.t}</button>`).join('');
+        H(`<div class="tp-q gram">${top}<div class="tp-rule"><b>${t.rule}</b>${t.ex ? `<span>${t.ex}</span>` : ''}</div><p class="tp-words">${gap(t.show)}</p><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
+        host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       } else {
         const opts = q.options.map((x, i) => `<button class="opt" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`).join('');
         H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words">${t.show}</p>` : scene(t)}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
@@ -80,7 +85,7 @@
     async function prompt(first) {
       const my = ++turn, q = Q(), t = q.tap || {};
       if (first || qi === 0 || (items[list[qi - 1]].tap || {}).part !== t.part) { await say(intro[t.part] || intro.listen); if (my !== turn) return; }
-      if (t.part === 'read') return;   // reading: the child reads the word; it is said only as a hint
+      if (t.part === 'read' || t.part === 'gram') return;   // reading: the child reads the word; it is said only as a hint
       await say(t.part === 'speak' ? t.show : t.say); if (my !== turn) return;
       if (q.audio && t.part === 'listen') Primary.play(q.audio);
       if (t.part === 'speak' && !navigator.mediaDevices) host.querySelector('.tp-star').hidden = false;
@@ -134,6 +139,7 @@
     function rec(q) { const r = o.rec(q); r.tries = r.tries || 0; return r; }
     async function right(el) {
       if (busy) return; busy = true; const my = ++turn, q = Q(), t = q.tap || {}; hush(); dropHand(); el.classList.add('yes');
+      if (t.part === 'gram') { const g = host.querySelector('.tp-gap'); if (g) { g.textContent = q.options.find(x => x.ok).t; g.classList.add('on'); } }
       const r = rec(q); if (!r.done) { r.tries = tries + 1; r.done = true; r.ok = true; r.score = tries === 0 && !hinted ? 1 : 0.5; r.hint = hinted; o.save(); }
       await say(t.part === 'speak' ? 'Well done!' : t.yes || 'Yes!'); if (my !== turn) return;
       await new Promise(x => setTimeout(x, 400)); if (my !== turn) return;
@@ -143,9 +149,10 @@
       if (busy) return; const q = Q();
       if (q.options[i].ok) return right(el);
       busy = true; const my = ++turn; hush(); tries++; rec(q).tries = tries; el.classList.remove('no'); void el.getBoundingClientRect(); el.classList.add('no');
-      await say(q.tap.part === 'read' ? 'Try again.' : 'Listen again.'); if (my !== turn) return;
+      await say(q.tap.part === 'read' || q.tap.part === 'gram' ? 'Try again.' : 'Listen again.'); if (my !== turn) return;
       if (tries >= 2 && !hinted) { hinted = true; const k = q.options.findIndex(x => x.ok); const g = host.querySelectorAll('.opt')[k]; g.classList.add('hint'); pointAt(g); }
       busy = false;
+      if (q.tap.part === 'gram') return;
       if (q.tap.part === 'read') { if (hinted) say(q.tap.show); } else prompt();
     }
     function nextTile() { const q = Q(), need = [...q.tap.show.toLowerCase()].filter(c => c !== ' '), k = host.querySelectorAll('.tp-slots i.on').length;
@@ -166,7 +173,7 @@
       if (t.part === 'spell') { const g = nextTile(); if (!g) return; hinted = true; g.classList.add('hint'); pointAt(g); say(t.say); return; }
       const k = q.options.findIndex(x => x.ok), g = host.querySelectorAll('.opt')[k]; if (!g) return;
       hinted = true; g.classList.add('hint'); pointAt(g);
-      if (t.part === 'read') say(t.show); else prompt();
+      if (t.part === 'read') say(t.show); else if (t.part !== 'gram') prompt();
     }
     function pointAt(el) {
       dropHand(); const r = el.getBoundingClientRect(), s = host.querySelector('.spk').getBoundingClientRect();
@@ -189,11 +196,11 @@
   }
   // One Unit Test question for Stage 1, in the same look as the practice room (no marking here: the choice is saved and the paper is marked on the server).
   // q.tap.part: listen (book recording), hear (the guide says a word), read (read the words, tap the picture), look (look at the picture, tap the word)
-  const TEST_SAY = { listen: 'Listen, and tap the picture.', hear: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', look: 'Look, and tap the word.' };
+  const TEST_SAY = { listen: 'Listen, and tap the picture.', hear: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', look: 'Look, and tap the word.', gram: 'Look, and tap the word.' };
   function testCard(q, resp, pick) {
     const t = q.tap || {}, box = document.createElement('div'); box.className = 'tp-room tp-test';
     const top = `<div class="bar">${btn('spk', 'Listen again', I.spk)}${q.audio ? btn('spk bk', 'Play the recording', I.book) : ''}</div>`;
-    const words = t.part === 'read' && t.show ? `<p class="tp-words">${t.show}</p>` : '';
+    const words = (t.part === 'read' || t.part === 'gram') && t.show ? `<p class="tp-words">${t.part === 'gram' ? gap(t.show) : t.show}</p>` : '';
     const big = t.part === 'look' && q.pic ? `<div class="tp-big">${pic(q.pic, 220)}</div>` : '';
     const opts = q.options.map((x, i) => x.e ? `<button class="opt${resp === i ? ' sel' : ''}" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`
       : `<button class="opt word${resp === i ? ' sel' : ''}" type="button" data-i="${i}">${x.t}</button>`).join('');

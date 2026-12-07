@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.evaluate("(async()=>{ if (Core.STAGE !== 21) await Core.switchStage(21); Core.sec('1.0').req.forEach(q => delete Core.cur().items[q.id]); location.hash='ex-1-0'; })()"); pg.wait_for_timeout(2500)
     ok(pg.query_selector('.tp-room .tp-play') is not None and pg.query_selector('.froom') is None, 'S1 Practise opens the listen-and-tap room')
     req = pg.evaluate("Core.sec('1.0').req.map(q => ({part: q.tap.part, ok: (q.options||[]).findIndex(o => o.ok), audio: q.audio || '', show: q.tap.show || ''}))")
-    ok({r['part'] for r in req} == {'listen', 'read', 'speak'} and all(r['audio'].startswith('cup:ge1/') for r in req if r['part'] == 'listen'), f'S2 The round has listen (book audio), read and say items ({len(req)})')
+    ok({r['part'] for r in req} == {'listen', 'read', 'gram', 'speak'} and all(r['audio'].startswith('cup:ge1/') for r in req if r['part'] == 'listen'), f'S2 The round has listen (book audio), read, grammar and say items ({len(req)})')
     ok(pg.query_selector('.tp-tools .tp-x') is not None and pg.query_selector('.tp-tools .tp-music') is not None and pg.is_hidden('.tp-hint'), 'S8a The room has X and music buttons; no hint before the start')
     pg.click('.tp-music'); pg.wait_for_timeout(300)
     ok(pg.get_attribute('.tp-music', 'aria-pressed') == 'true' and pg.evaluate('Islands.music.on'), 'S8b The music button turns the music on')

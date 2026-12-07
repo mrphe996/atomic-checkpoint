@@ -260,12 +260,18 @@ class EUnit(YUnit):
                 q["tap"] = {k: t[k] for k in ("part", "say", "show", "yes", "scene") if t.get(k)}; q["tap"].setdefault("pic", {x[0]: x[2] for x in L["W"]}.get(t["a"], "@" + t["a"]) if t["part"] == "spell" else "@" + t["a"])
                 if t.get("audio"): q["audio"] = t["audio"]
                 return q
-            taps = L["tap"]; test = [next(t for t in reversed(taps) if t["part"] == p) for p in ("listen", "read") if sum(t["part"] == p for t in taps) > 1]   # keep one for Practice
+            def gq(g):   # grammar (the book's Use of English): read the sentence, tap the word that fits the gap; the rule sits above it
+                q = MC(f"Read and tap the word: {g[0]}", g[1], [(w, g[3] or "Check the rule again.") for w in g[2][:2]], o=o, skill="Use of English", reason=g[3] or f"The answer is “{g[1]}”.")
+                q["tap"] = {"part": "gram", "show": g[0], "pic": "@detective", "rule": L["G"]["name"], "ex": L["G"]["ex"][0] if L["G"]["ex"] else ""}; return q
+            taps = L["tap"]; test =[next(t for t in reversed(taps) if t["part"] == p) for p in ("listen", "read") if sum(t["part"] == p for t in taps) > 1]   # keep one for Practice
             words = [PIC(f"Tap the picture: “{w[0]}”." if w[0] in BARE_S1 else f"Find the {w[0]}.", w[0], [x[0] for x in L["W"] if x[0] != w[0]][:2], pics={x[0]: x[2] for x in L["W"]}, o=o, reason=f"“{w[0]}” means {w[1]}.") for w in L["W"]]
             for q in words: q["tap"] = {"part": "listen", "say": q["prompt"] if q["prompt"].startswith("Find") else q["_mc"][0][:1].upper() + q["_mc"][0][1:] + ".", "pic": {x[0]: x[2] for x in L["W"]}[q["_mc"][0]]}
             s.pools = {"r": [], "p": [], "a": [], "m": []}
             order = ["listen", "read", "spell", "speak"]
-            for q in [tq(t) for t in sorted((t for t in taps if t not in test), key=lambda t: order.index(t["part"]))] or words[:4]: s.add("r", q)
+            core = [tq(t) for t in sorted((t for t in taps if t not in test), key=lambda t: order.index(t["part"]))] or words[:4]
+            k = next((i for i, q in enumerate(core) if q.get("tap", {}).get("part") in ("spell", "speak")), len(core))
+            core[k:k] = [gq(g) for g in g_pool[:2]]   # two grammar taps after listening and reading
+            for q in core: s.add("r", q)
             for q in words if taps else words[4:]: s.add("p", q)
             self.tpl = [x for x in self.tpl if x[0] != L["id"]]   # the Unit Test keeps to tap-the-picture too
             for t in test: self.ttpl(L["id"], (lambda q: lambda r: dict(q))(tq(t)))
@@ -284,7 +290,8 @@ class EUnit(YUnit):
             def spellT(r):   # look at a picture, tap the right spelling
                 w, wrong = r.choice(sp)[:2]; q = MC("Look. Tap the right spelling.", w, list(wrong)[:2], o=o, skill="Writing")
                 q["pic"] = W[w]; q["tap"] = {"part": "look"}; return q
-            self.ttpl(L["id"], hear, look, *([sent] if any(t["part"] == "speak" for t in taps) else []), *([spellT] if sp else []))
+            gt = lambda r: gq(pick(r, g_res))   # grammar is weighted twice: every paper tests Use of English
+            self.ttpl(L["id"], gt, hear, gt, look, *([sent] if any(t["part"] == "speak" for t in taps) else []), *([spellT] if sp else []))
             self.lessons.append(L)
             return s
         # test-only items

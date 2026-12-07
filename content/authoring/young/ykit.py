@@ -139,7 +139,7 @@ class YUnit(kit.Unit):
                 if q is None or key(q) in banned or q["type"] not in TAP: continue
                 banned.add(key(q)); q = dict(q); q["prompt"] = q["prompt"].replace("* Advanced. ", ""); items.append(q)
             if all(q.get("tap") for q in items):   # ESL Stage 1: the paper in parts, like a young learners' test
-                PART = {"listen": "1 · Listen to the book", "hear": "2 · Listen and tap", "read": "3 · Read and tap", "look": "4 · Look and read"}
+                PART = {"listen": "1 · Listen to the book", "hear": "2 · Listen and tap", "read": "3 · Read and tap", "look": "4 · Look and read", "gram": "5 · Use of English"}
                 items.sort(key=lambda q: list(PART).index(q["tap"]["part"]))
                 for q in items: q["sec"] = PART[q["tap"]["part"]]
             items = [finish(q, f"{self.pre}t{P}q{n + 1:02d}") for n, q in enumerate(items)]
