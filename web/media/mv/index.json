@@ -418617,6 +418617,834 @@
    },
    "up": true,
    "burned": true
+  },
+  "4.4": {
+   "src": "media/mv/e2/4-4.mp4?v=20053775",
+   "poster": "media/mv/e2/4-4_poster.jpg",
+   "srt": "media/mv/e2/4-4.srt",
+   "dur": 362.6,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.5,
+     "I'm Wally."
+    ],
+    [
+     3.32,
+     "Stage 2 English."
+    ],
+    [
+     4.64,
+     "Lesson 4.4: A trip into space."
+    ],
+    [
+     8.42,
+     "Hello!"
+    ],
+    [
+     8.87,
+     "Today we learn: A trip into space."
+    ],
+    [
+     11.95,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.35,
+     "Look!"
+    ],
+    [
+     15.91,
+     "An astronaut."
+    ],
+    [
+     17.9,
+     "Astronaut."
+    ],
+    [
+     18.76,
+     "Astronaut."
+    ],
+    [
+     19.62,
+     "Astronaut."
+    ],
+    [
+     21.63,
+     "Say it with me."
+    ],
+    [
+     22.9,
+     "Astronaut!"
+    ],
+    [
+     26.49,
+     "Again!"
+    ],
+    [
+     27.17,
+     "Astronaut!"
+    ],
+    [
+     31.04,
+     "Great!"
+    ],
+    [
+     31.51,
+     "A person who travels into space."
+    ],
+    [
+     34.04,
+     "Astronaut!"
+    ],
+    [
+     35.98,
+     "Look!"
+    ],
+    [
+     36.72,
+     "Float."
+    ],
+    [
+     38.17,
+     "Float."
+    ],
+    [
+     38.84,
+     "Float."
+    ],
+    [
+     39.52,
+     "Float."
+    ],
+    [
+     41.34,
+     "Say it with me."
+    ],
+    [
+     42.78,
+     "Float!"
+    ],
+    [
+     46.1,
+     "Again!"
+    ],
+    [
+     46.97,
+     "Float!"
+    ],
+    [
+     50.59,
+     "Great!"
+    ],
+    [
+     51.04,
+     "Stay up in the air or water."
+    ],
+    [
+     53.15,
+     "Float!"
+    ],
+    [
+     54.75,
+     "Look!"
+    ],
+    [
+     55.44,
+     "Travel."
+    ],
+    [
+     56.96,
+     "Travel."
+    ],
+    [
+     57.66,
+     "Travel."
+    ],
+    [
+     58.35,
+     "Travel."
+    ],
+    [
+     60.2,
+     "Say it with me."
+    ],
+    [
+     61.63,
+     "Travel!"
+    ],
+    [
+     65.04,
+     "Again!"
+    ],
+    [
+     65.82,
+     "Travel!"
+    ],
+    [
+     69.47,
+     "Great!"
+    ],
+    [
+     69.93,
+     "Go to a place far away."
+    ],
+    [
+     71.66,
+     "Travel!"
+    ],
+    [
+     73.34,
+     "Let's say them again."
+    ],
+    [
+     75.36,
+     "Astronaut!"
+    ],
+    [
+     78.41,
+     "Float!"
+    ],
+    [
+     81.32,
+     "Travel!"
+    ],
+    [
+     84.27,
+     "Look!"
+    ],
+    [
+     85.11,
+     "Wave."
+    ],
+    [
+     86.5,
+     "Wave."
+    ],
+    [
+     87.13,
+     "Wave."
+    ],
+    [
+     87.77,
+     "Wave."
+    ],
+    [
+     89.56,
+     "Say it with me."
+    ],
+    [
+     91.07,
+     "Wave!"
+    ],
+    [
+     94.32,
+     "Again!"
+    ],
+    [
+     95.26,
+     "Wave!"
+    ],
+    [
+     98.79,
+     "Great!"
+    ],
+    [
+     99.25,
+     "Move your hand to say hello or goodbye."
+    ],
+    [
+     102.25,
+     "Wave!"
+    ],
+    [
+     103.78,
+     "Look!"
+    ],
+    [
+     104.52,
+     "Climb."
+    ],
+    [
+     105.95,
+     "Climb."
+    ],
+    [
+     106.62,
+     "Climb."
+    ],
+    [
+     107.28,
+     "Climb."
+    ],
+    [
+     109.09,
+     "Say it with me."
+    ],
+    [
+     110.59,
+     "Climb!"
+    ],
+    [
+     113.94,
+     "Again!"
+    ],
+    [
+     114.83,
+     "Climb!"
+    ],
+    [
+     118.46,
+     "Great!"
+    ],
+    [
+     119.13,
+     "Go up."
+    ],
+    [
+     119.79,
+     "Climb!"
+    ],
+    [
+     121.6,
+     "Look!"
+    ],
+    [
+     122.4,
+     "Walk."
+    ],
+    [
+     123.75,
+     "Walk."
+    ],
+    [
+     124.4,
+     "Walk."
+    ],
+    [
+     125.04,
+     "Walk."
+    ],
+    [
+     126.84,
+     "Say it with me."
+    ],
+    [
+     128.32,
+     "Walk!"
+    ],
+    [
+     131.56,
+     "Again!"
+    ],
+    [
+     132.49,
+     "Walk!"
+    ],
+    [
+     136.02,
+     "Great!"
+    ],
+    [
+     136.51,
+     "Move on your feet."
+    ],
+    [
+     137.99,
+     "Walk!"
+    ],
+    [
+     139.55,
+     "Let's say them again."
+    ],
+    [
+     141.59,
+     "Wave!"
+    ],
+    [
+     144.62,
+     "Climb!"
+    ],
+    [
+     147.69,
+     "Walk!"
+    ],
+    [
+     150.57,
+     "Quick check."
+    ],
+    [
+     151.51,
+     "Pause the video and choose."
+    ],
+    [
+     155.01,
+     "Astronaut!"
+    ],
+    [
+     156.06,
+     "Well done."
+    ],
+    [
+     157.66,
+     "Now let's make a sentence."
+    ],
+    [
+     159.58,
+     "Yesterday, I climbed a tree."
+    ],
+    [
+     162.99,
+     "Yesterday, I climbed a tree."
+    ],
+    [
+     168.01,
+     "I climbed into my rocket."
+    ],
+    [
+     170.72,
+     "Your turn."
+    ],
+    [
+     171.47,
+     "I climbed into my rocket."
+    ],
+    [
+     176.69,
+     "Yes!"
+    ],
+    [
+     177.0,
+     "I climbed into my rocket."
+    ],
+    [
+     179.89,
+     "I waved goodbye."
+    ],
+    [
+     182.15,
+     "Your turn."
+    ],
+    [
+     182.97,
+     "I waved goodbye."
+    ],
+    [
+     187.62,
+     "Yes!"
+    ],
+    [
+     188.03,
+     "I waved goodbye."
+    ],
+    [
+     190.61,
+     "I walked on the Moon."
+    ],
+    [
+     192.68,
+     "Your turn."
+    ],
+    [
+     193.42,
+     "I walked on the Moon."
+    ],
+    [
+     198.32,
+     "Yes!"
+    ],
+    [
+     198.66,
+     "I walked on the Moon."
+    ],
+    [
+     201.45,
+     "Listen and point."
+    ],
+    [
+     202.62,
+     "Where is the picture?"
+    ],
+    [
+     204.62,
+     "Point to the astronaut."
+    ],
+    [
+     206.43,
+     "The astronaut."
+    ],
+    [
+     209.47,
+     "Here it is!"
+    ],
+    [
+     210.4,
+     "The astronaut."
+    ],
+    [
+     212.14,
+     "Point to float."
+    ],
+    [
+     213.61,
+     "Float."
+    ],
+    [
+     216.15,
+     "Here it is!"
+    ],
+    [
+     217.31,
+     "Float."
+    ],
+    [
+     218.5,
+     "Point to travel."
+    ],
+    [
+     219.99,
+     "Travel."
+    ],
+    [
+     222.6,
+     "Here it is!"
+    ],
+    [
+     223.74,
+     "Travel."
+    ],
+    [
+     225.02,
+     "Point to wave."
+    ],
+    [
+     226.52,
+     "Wave."
+    ],
+    [
+     229.0,
+     "Here it is!"
+    ],
+    [
+     230.21,
+     "Wave."
+    ],
+    [
+     231.31,
+     "Point to climb."
+    ],
+    [
+     232.74,
+     "Climb."
+    ],
+    [
+     235.26,
+     "Here it is!"
+    ],
+    [
+     236.5,
+     "Climb."
+    ],
+    [
+     237.72,
+     "Point to walk."
+    ],
+    [
+     239.2,
+     "Walk."
+    ],
+    [
+     241.67,
+     "Here it is!"
+    ],
+    [
+     242.9,
+     "Walk."
+    ],
+    [
+     244.01,
+     "Now listen to a little story."
+    ],
+    [
+     246.17,
+     "Last night I climbed into my rocket."
+    ],
+    [
+     249.42,
+     "Say it with me."
+    ],
+    [
+     250.44,
+     "Last night I climbed into my rocket."
+    ],
+    [
+     255.84,
+     "I waved goodbye and up I flew."
+    ],
+    [
+     258.64,
+     "Say it with me."
+    ],
+    [
+     259.72,
+     "I waved goodbye and up I flew."
+    ],
+    [
+     264.85,
+     "I travelled past the shining stars."
+    ],
+    [
+     268.08,
+     "Say it with me."
+    ],
+    [
+     269.22,
+     "I travelled past the shining stars."
+    ],
+    [
+     274.83,
+     "I walked on the Moon and floated too!"
+    ],
+    [
+     278.14,
+     "Say it with me."
+    ],
+    [
+     279.25,
+     "I walked on the Moon and floated too!"
+    ],
+    [
+     284.92,
+     "Then I woke up in my bed."
+    ],
+    [
+     286.7,
+     "It was a dream!"
+    ],
+    [
+     288.32,
+     "Say it with me."
+    ],
+    [
+     289.39,
+     "Then I woke up in my bed."
+    ],
+    [
+     291.18,
+     "It was a dream!"
+    ],
+    [
+     295.2,
+     "One more question."
+    ],
+    [
+     296.52,
+     "Pause the video and choose."
+    ],
+    [
+     299.9,
+     "My rocket!"
+    ],
+    [
+     300.82,
+     "Well done."
+    ],
+    [
+     302.28,
+     "Let's say all our words again."
+    ],
+    [
+     305.11,
+     "Astronaut!"
+    ],
+    [
+     308.04,
+     "Float!"
+    ],
+    [
+     310.78,
+     "Travel!"
+    ],
+    [
+     313.45,
+     "Wave!"
+    ],
+    [
+     316.23,
+     "Climb!"
+    ],
+    [
+     319.04,
+     "Walk!"
+    ],
+    [
+     321.73,
+     "One more time!"
+    ],
+    [
+     323.63,
+     "Astronaut!"
+    ],
+    [
+     326.45,
+     "Float!"
+    ],
+    [
+     328.89,
+     "Travel!"
+    ],
+    [
+     331.39,
+     "Wave!"
+    ],
+    [
+     333.98,
+     "Climb!"
+    ],
+    [
+     336.49,
+     "Walk!"
+    ],
+    [
+     339.01,
+     "What did we learn today?"
+    ],
+    [
+     341.14,
+     "New words: astronaut, float, travel, wave, climb, walk."
+    ],
+    [
+     345.69,
+     "We said: Yesterday, I climbed a tree."
+    ],
+    [
+     348.87,
+     "And we read: My trip to space."
+    ],
+    [
+     351.69,
+     "You did a great job!"
+    ],
+    [
+     353.19,
+     "Goodbye!"
+    ],
+    [
+     353.79,
+     "See you next time!"
+    ],
+    [
+     356.29,
+     "Well done, shining star! Now practise lesson 4.4 on Camday."
+    ]
+   ],
+   "times": {
+    "4.4-k1": 153.96,
+    "4.4-k2": 298.85
+   },
+   "chapters": [
+    [
+     8.17,
+     "A trip into space"
+    ],
+    [
+     15.1,
+     "Astronaut"
+    ],
+    [
+     35.73,
+     "Float"
+    ],
+    [
+     54.5,
+     "Travel"
+    ],
+    [
+     73.09,
+     "Say them again"
+    ],
+    [
+     84.02,
+     "Wave"
+    ],
+    [
+     103.53,
+     "Climb"
+    ],
+    [
+     121.35,
+     "Walk"
+    ],
+    [
+     139.3,
+     "Say them again"
+    ],
+    [
+     150.32,
+     "Quick check"
+    ],
+    [
+     157.41,
+     "Past: -ed"
+    ],
+    [
+     167.76,
+     "Say it with me"
+    ],
+    [
+     179.64,
+     "Say it with me"
+    ],
+    [
+     190.36,
+     "Say it with me"
+    ],
+    [
+     201.2,
+     "Listen and point"
+    ],
+    [
+     243.76,
+     "My trip to space"
+    ],
+    [
+     255.59,
+     "My trip to space"
+    ],
+    [
+     264.6,
+     "My trip to space"
+    ],
+    [
+     274.58,
+     "My trip to space"
+    ],
+    [
+     284.67,
+     "My trip to space"
+    ],
+    [
+     294.95,
+     "Your turn"
+    ],
+    [
+     302.03,
+     "All our words"
+    ],
+    [
+     338.76,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "4.4-k1": 139.3,
+    "4.4-k2": 284.67
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
