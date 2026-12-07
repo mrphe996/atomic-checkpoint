@@ -437985,6 +437985,834 @@
    },
    "up": true,
    "burned": true
+  },
+  "9.1": {
+   "src": "media/mv/e2/9-1.mp4?v=20679285",
+   "poster": "media/mv/e2/9-1_poster.jpg",
+   "srt": "media/mv/e2/9-1.srt",
+   "dur": 371.87,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.49,
+     "I'm Wally."
+    ],
+    [
+     3.31,
+     "Stage 2 English."
+    ],
+    [
+     4.63,
+     "Lesson 9.1: Things in a city."
+    ],
+    [
+     8.31,
+     "Hello!"
+    ],
+    [
+     8.76,
+     "Today we learn: Things in a city."
+    ],
+    [
+     11.76,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.15,
+     "Look!"
+    ],
+    [
+     15.66,
+     "A helicopter."
+    ],
+    [
+     17.55,
+     "Helicopter."
+    ],
+    [
+     18.42,
+     "Helicopter."
+    ],
+    [
+     19.3,
+     "Helicopter."
+    ],
+    [
+     21.32,
+     "Say it with me."
+    ],
+    [
+     22.6,
+     "Helicopter!"
+    ],
+    [
+     26.28,
+     "Again!"
+    ],
+    [
+     26.95,
+     "Helicopter!"
+    ],
+    [
+     30.92,
+     "Great!"
+    ],
+    [
+     31.39,
+     "It flies with big turning blades."
+    ],
+    [
+     33.98,
+     "Helicopter!"
+    ],
+    [
+     36.0,
+     "Look!"
+    ],
+    [
+     36.66,
+     "A ferry."
+    ],
+    [
+     38.27,
+     "Ferry."
+    ],
+    [
+     38.92,
+     "Ferry."
+    ],
+    [
+     39.57,
+     "Ferry."
+    ],
+    [
+     41.37,
+     "Say it with me."
+    ],
+    [
+     42.6,
+     "Ferry!"
+    ],
+    [
+     45.84,
+     "Again!"
+    ],
+    [
+     46.7,
+     "Ferry!"
+    ],
+    [
+     50.32,
+     "Great!"
+    ],
+    [
+     50.79,
+     "A boat that carries people across water."
+    ],
+    [
+     53.92,
+     "Ferry!"
+    ],
+    [
+     55.54,
+     "Look!"
+    ],
+    [
+     56.23,
+     "A train."
+    ],
+    [
+     57.88,
+     "Train."
+    ],
+    [
+     58.55,
+     "Train."
+    ],
+    [
+     59.23,
+     "Train."
+    ],
+    [
+     61.05,
+     "Say it with me."
+    ],
+    [
+     62.53,
+     "Train!"
+    ],
+    [
+     65.87,
+     "Again!"
+    ],
+    [
+     66.76,
+     "Train!"
+    ],
+    [
+     70.39,
+     "Great!"
+    ],
+    [
+     70.85,
+     "It runs on a track."
+    ],
+    [
+     72.31,
+     "Train!"
+    ],
+    [
+     73.92,
+     "Let's say them again."
+    ],
+    [
+     75.83,
+     "Helicopter!"
+    ],
+    [
+     78.89,
+     "Ferry!"
+    ],
+    [
+     82.24,
+     "Train!"
+    ],
+    [
+     85.2,
+     "Look!"
+    ],
+    [
+     85.85,
+     "A taxi."
+    ],
+    [
+     87.32,
+     "Taxi."
+    ],
+    [
+     87.93,
+     "Taxi."
+    ],
+    [
+     88.54,
+     "Taxi."
+    ],
+    [
+     90.31,
+     "Say it with me."
+    ],
+    [
+     91.67,
+     "Taxi!"
+    ],
+    [
+     94.88,
+     "Again!"
+    ],
+    [
+     95.8,
+     "Taxi!"
+    ],
+    [
+     99.31,
+     "Great!"
+    ],
+    [
+     99.75,
+     "A car you pay to ride in."
+    ],
+    [
+     101.56,
+     "Taxi!"
+    ],
+    [
+     103.07,
+     "Look!"
+    ],
+    [
+     103.8,
+     "A bus."
+    ],
+    [
+     105.23,
+     "Bus."
+    ],
+    [
+     105.81,
+     "Bus."
+    ],
+    [
+     106.4,
+     "Bus."
+    ],
+    [
+     108.13,
+     "Say it with me."
+    ],
+    [
+     109.66,
+     "Bus!"
+    ],
+    [
+     112.82,
+     "Again!"
+    ],
+    [
+     113.81,
+     "Bus!"
+    ],
+    [
+     117.22,
+     "Great!"
+    ],
+    [
+     117.67,
+     "A big car for a lot of people."
+    ],
+    [
+     119.92,
+     "Bus!"
+    ],
+    [
+     121.37,
+     "Look!"
+    ],
+    [
+     121.86,
+     "A traffic light."
+    ],
+    [
+     123.99,
+     "Traffic light."
+    ],
+    [
+     125.1,
+     "Traffic light."
+    ],
+    [
+     126.2,
+     "Traffic light."
+    ],
+    [
+     128.45,
+     "Say it with me."
+    ],
+    [
+     129.64,
+     "Traffic light!"
+    ],
+    [
+     133.51,
+     "Again!"
+    ],
+    [
+     134.11,
+     "Traffic light!"
+    ],
+    [
+     138.26,
+     "Great!"
+    ],
+    [
+     138.72,
+     "Red means stop and green means go."
+    ],
+    [
+     141.29,
+     "Traffic light!"
+    ],
+    [
+     143.5,
+     "Let's say them again."
+    ],
+    [
+     145.54,
+     "Taxi!"
+    ],
+    [
+     148.51,
+     "Bus!"
+    ],
+    [
+     151.46,
+     "Traffic light!"
+    ],
+    [
+     154.75,
+     "Quick check."
+    ],
+    [
+     155.68,
+     "Pause the video and choose."
+    ],
+    [
+     159.19,
+     "Helicopter!"
+    ],
+    [
+     160.31,
+     "Well done."
+    ],
+    [
+     161.89,
+     "Now let's make a sentence."
+    ],
+    [
+     163.81,
+     "Wait for the green light."
+    ],
+    [
+     167.0,
+     "Wait for the green light."
+    ],
+    [
+     171.51,
+     "I like trains."
+    ],
+    [
+     173.82,
+     "Your turn."
+    ],
+    [
+     174.7,
+     "I like trains."
+    ],
+    [
+     179.28,
+     "Yes!"
+    ],
+    [
+     179.71,
+     "I like trains."
+    ],
+    [
+     182.16,
+     "I do too!"
+    ],
+    [
+     184.14,
+     "Your turn."
+    ],
+    [
+     185.12,
+     "I do too!"
+    ],
+    [
+     189.35,
+     "Yes!"
+    ],
+    [
+     189.89,
+     "I do too!"
+    ],
+    [
+     192.04,
+     "Wait for the green light."
+    ],
+    [
+     194.45,
+     "Your turn."
+    ],
+    [
+     195.19,
+     "Wait for the green light."
+    ],
+    [
+     200.38,
+     "Yes!"
+    ],
+    [
+     200.69,
+     "Wait for the green light."
+    ],
+    [
+     203.57,
+     "Listen and point."
+    ],
+    [
+     204.84,
+     "Where is the picture?"
+    ],
+    [
+     206.97,
+     "Point to the helicopter."
+    ],
+    [
+     208.77,
+     "The helicopter."
+    ],
+    [
+     211.85,
+     "Here it is!"
+    ],
+    [
+     212.77,
+     "The helicopter."
+    ],
+    [
+     214.58,
+     "Point to the ferry."
+    ],
+    [
+     216.07,
+     "The ferry."
+    ],
+    [
+     218.8,
+     "Here it is!"
+    ],
+    [
+     219.76,
+     "The ferry."
+    ],
+    [
+     221.19,
+     "Point to the train."
+    ],
+    [
+     222.69,
+     "The train."
+    ],
+    [
+     225.44,
+     "Here it is!"
+    ],
+    [
+     226.48,
+     "The train."
+    ],
+    [
+     227.97,
+     "Point to the taxi."
+    ],
+    [
+     229.46,
+     "The taxi."
+    ],
+    [
+     232.15,
+     "Here it is!"
+    ],
+    [
+     233.24,
+     "The taxi."
+    ],
+    [
+     234.67,
+     "Point to the bus."
+    ],
+    [
+     236.08,
+     "The bus."
+    ],
+    [
+     238.69,
+     "Here it is!"
+    ],
+    [
+     239.77,
+     "The bus."
+    ],
+    [
+     241.11,
+     "Point to the traffic light."
+    ],
+    [
+     243.05,
+     "The traffic light."
+    ],
+    [
+     246.29,
+     "Here it is!"
+    ],
+    [
+     247.05,
+     "The traffic light."
+    ],
+    [
+     248.85,
+     "Now listen to a little story."
+    ],
+    [
+     251.0,
+     "At the crossing, stop and wait."
+    ],
+    [
+     253.84,
+     "Say it with me."
+    ],
+    [
+     254.94,
+     "At the crossing, stop and wait."
+    ],
+    [
+     260.17,
+     "The traffic light is red, don't be late!"
+    ],
+    [
+     263.59,
+     "Say it with me."
+    ],
+    [
+     264.69,
+     "The traffic light is red, don't be late!"
+    ],
+    [
+     270.56,
+     "Cars and taxis, buses too."
+    ],
+    [
+     273.36,
+     "Say it with me."
+    ],
+    [
+     274.49,
+     "Cars and taxis, buses too."
+    ],
+    [
+     279.39,
+     "Wait until the light turns green for you."
+    ],
+    [
+     283.02,
+     "Say it with me."
+    ],
+    [
+     284.15,
+     "Wait until the light turns green for you."
+    ],
+    [
+     290.17,
+     "Look left, look right, then cross the road."
+    ],
+    [
+     293.32,
+     "Off we go!"
+    ],
+    [
+     294.61,
+     "Say it with me."
+    ],
+    [
+     295.7,
+     "Look left, look right, then cross the road."
+    ],
+    [
+     298.84,
+     "Off we go!"
+    ],
+    [
+     302.52,
+     "One more question."
+    ],
+    [
+     303.81,
+     "Pause the video and choose."
+    ],
+    [
+     307.15,
+     "At the crossing!"
+    ],
+    [
+     308.51,
+     "Well done."
+    ],
+    [
+     309.92,
+     "Let's say all our words again."
+    ],
+    [
+     312.7,
+     "Helicopter!"
+    ],
+    [
+     315.58,
+     "Ferry!"
+    ],
+    [
+     318.27,
+     "Train!"
+    ],
+    [
+     321.06,
+     "Taxi!"
+    ],
+    [
+     323.9,
+     "Bus!"
+    ],
+    [
+     326.79,
+     "Traffic light!"
+    ],
+    [
+     329.9,
+     "One more time!"
+    ],
+    [
+     331.69,
+     "Helicopter!"
+    ],
+    [
+     334.39,
+     "Ferry!"
+    ],
+    [
+     336.82,
+     "Train!"
+    ],
+    [
+     339.48,
+     "Taxi!"
+    ],
+    [
+     342.06,
+     "Bus!"
+    ],
+    [
+     344.64,
+     "Traffic light!"
+    ],
+    [
+     347.52,
+     "What did we learn today?"
+    ],
+    [
+     349.82,
+     "New words: helicopter, ferry, train, taxi, bus, traffic light."
+    ],
+    [
+     355.04,
+     "We said: Wait for the green light."
+    ],
+    [
+     358.04,
+     "And we read: At the crossing."
+    ],
+    [
+     360.86,
+     "You did a great job!"
+    ],
+    [
+     362.32,
+     "Goodbye!"
+    ],
+    [
+     362.91,
+     "See you next time!"
+    ],
+    [
+     365.38,
+     "Well done, shining star! Now practise lesson 9.1 on Camday."
+    ]
+   ],
+   "times": {
+    "9.1-k1": 158.14,
+    "9.1-k2": 306.1
+   },
+   "chapters": [
+    [
+     8.06,
+     "Things in a city"
+    ],
+    [
+     14.9,
+     "Helicopter"
+    ],
+    [
+     35.75,
+     "Ferry"
+    ],
+    [
+     55.29,
+     "Train"
+    ],
+    [
+     73.67,
+     "Say them again"
+    ],
+    [
+     84.94,
+     "Taxi"
+    ],
+    [
+     102.82,
+     "Bus"
+    ],
+    [
+     121.12,
+     "Traffic light"
+    ],
+    [
+     143.25,
+     "Say them again"
+    ],
+    [
+     154.5,
+     "Quick check"
+    ],
+    [
+     161.64,
+     "I do too. / I don't."
+    ],
+    [
+     171.26,
+     "Say it with me"
+    ],
+    [
+     181.91,
+     "Say it with me"
+    ],
+    [
+     191.79,
+     "Say it with me"
+    ],
+    [
+     203.32,
+     "Listen and point"
+    ],
+    [
+     248.6,
+     "At the crossing"
+    ],
+    [
+     259.92,
+     "At the crossing"
+    ],
+    [
+     270.31,
+     "At the crossing"
+    ],
+    [
+     279.14,
+     "At the crossing"
+    ],
+    [
+     289.92,
+     "At the crossing"
+    ],
+    [
+     302.27,
+     "Your turn"
+    ],
+    [
+     309.67,
+     "All our words"
+    ],
+    [
+     347.27,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "9.1-k1": 143.25,
+    "9.1-k2": 289.92
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
