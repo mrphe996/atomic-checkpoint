@@ -270,7 +270,7 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
     return [
     ['sea', sub ? `Hello, explorer! I'm ${T.guide}, the ${T.kind}. Welcome to the ${sub === 'maths' ? 'maths' : 'English'} journey through ${placeName(world)}!` : `Hello, explorer! I'm ${T.guide}, the ${T.kind}. Welcome to ${placeName(world)}!`],
     ['map', `Long ago, ${pr[0]} hid a treasure at the very end of ${T.end}.`],
-    ['groups', `To reach it, we ${T.go} through ${units.length} ${T.groups}: ${units.length > 8 ? `starting with ${units[0].title} and ending with ${units[units.length - 1].title}` : units.map(u => u.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`],
+    ['groups', `To reach it, we ${T.go} through ${units.length} ${T.groups}: ${units.length > 8 ? `starting with ${units[0].title} and ending with ${units[units.length - 1].title.replace(/[.!?]$/, '')}` : units.map(u => u.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`],
     ['stars', `${sub ? T.hi + ' ' : ''}You can visit any ${P} you like. Tap ${T.a} ${P}'s name and I will tell you all about it, or tap its picture to start. Each ${P} has up to 3 stars: Discover, Investigate and Apply.`],
     ['notebook', `Every ${P} ${pr[2]}. Write ${sub === 'esl' ? 'them' : 'it'} in your Explorer's notebook and collect ${pr[3]} for your cabinet!`],
     ['chest', `At the end of each group, an expedition (the Unit Test) is waiting. Finish all ${units.length} expeditions to win the ${subjName(world)} Stage ${world.level || world.key} badge and ${pr[1]}'s treasure. Let's ${T.letsGo}!`],
