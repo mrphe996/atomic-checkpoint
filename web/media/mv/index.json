@@ -410205,6 +410205,838 @@
    },
    "up": true,
    "burned": true
+  },
+  "2.5": {
+   "src": "media/mv/e2/2-5.mp4?v=16978558",
+   "poster": "media/mv/e2/2-5_poster.jpg",
+   "srt": "media/mv/e2/2-5.srt",
+   "dur": 357.67,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.49,
+     "I'm Wally."
+    ],
+    [
+     3.31,
+     "Stage 2 English."
+    ],
+    [
+     4.62,
+     "Lesson 2.5: Vowels followed by r."
+    ],
+    [
+     8.63,
+     "Hello!"
+    ],
+    [
+     9.08,
+     "Today we learn: Vowels followed by r."
+    ],
+    [
+     12.44,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.89,
+     "Look!"
+    ],
+    [
+     16.44,
+     "A singer."
+    ],
+    [
+     18.0,
+     "Singer."
+    ],
+    [
+     18.72,
+     "Singer."
+    ],
+    [
+     19.43,
+     "Singer."
+    ],
+    [
+     21.3,
+     "Say it with me."
+    ],
+    [
+     22.58,
+     "Singer!"
+    ],
+    [
+     25.92,
+     "Again!"
+    ],
+    [
+     26.72,
+     "Singer!"
+    ],
+    [
+     30.39,
+     "Great!"
+    ],
+    [
+     30.85,
+     "A person who sings."
+    ],
+    [
+     32.29,
+     "Singer!"
+    ],
+    [
+     33.97,
+     "Look!"
+    ],
+    [
+     34.59,
+     "A teacher."
+    ],
+    [
+     36.37,
+     "Teacher."
+    ],
+    [
+     37.12,
+     "Teacher."
+    ],
+    [
+     37.86,
+     "Teacher."
+    ],
+    [
+     39.76,
+     "Say it with me."
+    ],
+    [
+     41.15,
+     "Teacher!"
+    ],
+    [
+     44.65,
+     "Again!"
+    ],
+    [
+     45.44,
+     "Teacher!"
+    ],
+    [
+     49.24,
+     "Great!"
+    ],
+    [
+     49.71,
+     "A person who helps children learn."
+    ],
+    [
+     52.34,
+     "Teacher!"
+    ],
+    [
+     54.11,
+     "Look!"
+    ],
+    [
+     54.76,
+     "An actor."
+    ],
+    [
+     56.49,
+     "Actor."
+    ],
+    [
+     57.16,
+     "Actor."
+    ],
+    [
+     57.82,
+     "Actor."
+    ],
+    [
+     59.64,
+     "Say it with me."
+    ],
+    [
+     61.09,
+     "Actor!"
+    ],
+    [
+     64.42,
+     "Again!"
+    ],
+    [
+     65.28,
+     "Actor!"
+    ],
+    [
+     68.89,
+     "Great!"
+    ],
+    [
+     69.33,
+     "A person who acts in a play or a film."
+    ],
+    [
+     72.12,
+     "Actor!"
+    ],
+    [
+     73.71,
+     "Let's say them again."
+    ],
+    [
+     75.71,
+     "Singer!"
+    ],
+    [
+     78.66,
+     "Teacher!"
+    ],
+    [
+     81.5,
+     "Actor!"
+    ],
+    [
+     84.44,
+     "Look!"
+    ],
+    [
+     85.05,
+     "A painter."
+    ],
+    [
+     86.8,
+     "Painter."
+    ],
+    [
+     87.51,
+     "Painter."
+    ],
+    [
+     88.22,
+     "Painter."
+    ],
+    [
+     90.08,
+     "Say it with me."
+    ],
+    [
+     91.45,
+     "Painter!"
+    ],
+    [
+     94.93,
+     "Again!"
+    ],
+    [
+     95.69,
+     "Painter!"
+    ],
+    [
+     99.47,
+     "Great!"
+    ],
+    [
+     99.94,
+     "A person who paints."
+    ],
+    [
+     101.52,
+     "Painter!"
+    ],
+    [
+     103.3,
+     "Look!"
+    ],
+    [
+     103.97,
+     "A baker."
+    ],
+    [
+     105.59,
+     "Baker."
+    ],
+    [
+     106.27,
+     "Baker."
+    ],
+    [
+     106.94,
+     "Baker."
+    ],
+    [
+     108.77,
+     "Say it with me."
+    ],
+    [
+     110.21,
+     "Baker!"
+    ],
+    [
+     113.54,
+     "Again!"
+    ],
+    [
+     114.4,
+     "Baker!"
+    ],
+    [
+     118.01,
+     "Great!"
+    ],
+    [
+     118.48,
+     "A person who makes bread."
+    ],
+    [
+     120.42,
+     "Baker!"
+    ],
+    [
+     122.04,
+     "Look!"
+    ],
+    [
+     122.62,
+     "A sailor."
+    ],
+    [
+     124.23,
+     "Sailor."
+    ],
+    [
+     124.94,
+     "Sailor."
+    ],
+    [
+     125.65,
+     "Sailor."
+    ],
+    [
+     127.52,
+     "Say it with me."
+    ],
+    [
+     128.95,
+     "Sailor!"
+    ],
+    [
+     132.37,
+     "Again!"
+    ],
+    [
+     133.16,
+     "Sailor!"
+    ],
+    [
+     136.84,
+     "Great!"
+    ],
+    [
+     137.29,
+     "A person who sails a boat."
+    ],
+    [
+     139.26,
+     "Sailor!"
+    ],
+    [
+     140.94,
+     "Let's say them again."
+    ],
+    [
+     142.96,
+     "Painter!"
+    ],
+    [
+     145.82,
+     "Baker!"
+    ],
+    [
+     148.82,
+     "Sailor!"
+    ],
+    [
+     151.83,
+     "Quick check."
+    ],
+    [
+     152.77,
+     "Pause the video and choose."
+    ],
+    [
+     156.28,
+     "Singer!"
+    ],
+    [
+     157.08,
+     "Well done."
+    ],
+    [
+     158.76,
+     "Now let's make a sentence."
+    ],
+    [
+     160.61,
+     "I sing."
+    ],
+    [
+     161.1,
+     "I'm a singer."
+    ],
+    [
+     163.37,
+     "I sing."
+    ],
+    [
+     164.04,
+     "I'm a singer."
+    ],
+    [
+     168.03,
+     "I'm a singer."
+    ],
+    [
+     169.51,
+     "Your turn."
+    ],
+    [
+     170.35,
+     "I'm a singer."
+    ],
+    [
+     174.79,
+     "Yes!"
+    ],
+    [
+     175.21,
+     "I'm a singer."
+    ],
+    [
+     177.54,
+     "I'm an actor."
+    ],
+    [
+     179.08,
+     "Your turn."
+    ],
+    [
+     179.95,
+     "I'm an actor."
+    ],
+    [
+     184.43,
+     "Yes!"
+    ],
+    [
+     184.84,
+     "I'm an actor."
+    ],
+    [
+     187.12,
+     "What do you want to be?"
+    ],
+    [
+     189.08,
+     "Your turn."
+    ],
+    [
+     189.74,
+     "What do you want to be?"
+    ],
+    [
+     194.59,
+     "Yes!"
+    ],
+    [
+     194.91,
+     "What do you want to be?"
+    ],
+    [
+     197.73,
+     "Listen and point."
+    ],
+    [
+     198.99,
+     "Where is the picture?"
+    ],
+    [
+     201.1,
+     "Point to the singer."
+    ],
+    [
+     202.57,
+     "The singer."
+    ],
+    [
+     205.33,
+     "Here it is!"
+    ],
+    [
+     206.27,
+     "The singer."
+    ],
+    [
+     207.76,
+     "Point to the teacher."
+    ],
+    [
+     209.39,
+     "The teacher."
+    ],
+    [
+     212.27,
+     "Here it is!"
+    ],
+    [
+     213.22,
+     "The teacher."
+    ],
+    [
+     214.81,
+     "Point to the actor."
+    ],
+    [
+     216.27,
+     "The actor."
+    ],
+    [
+     218.99,
+     "Here it is!"
+    ],
+    [
+     220.0,
+     "The actor."
+    ],
+    [
+     221.47,
+     "Point to the painter."
+    ],
+    [
+     223.07,
+     "The painter."
+    ],
+    [
+     225.93,
+     "Here it is!"
+    ],
+    [
+     226.94,
+     "The painter."
+    ],
+    [
+     228.6,
+     "Point to the baker."
+    ],
+    [
+     230.09,
+     "The baker."
+    ],
+    [
+     232.82,
+     "Here it is!"
+    ],
+    [
+     233.81,
+     "The baker."
+    ],
+    [
+     235.26,
+     "Point to the sailor."
+    ],
+    [
+     236.79,
+     "The sailor."
+    ],
+    [
+     239.58,
+     "Here it is!"
+    ],
+    [
+     240.6,
+     "The sailor."
+    ],
+    [
+     242.17,
+     "Now listen to a little story."
+    ],
+    [
+     244.32,
+     "Look at all the jobs around the town."
+    ],
+    [
+     247.62,
+     "Say it with me."
+    ],
+    [
+     248.74,
+     "Look at all the jobs around the town."
+    ],
+    [
+     254.44,
+     "A singer sings, a baker bakes."
+    ],
+    [
+     257.27,
+     "Say it with me."
+    ],
+    [
+     258.37,
+     "A singer sings, a baker bakes."
+    ],
+    [
+     263.53,
+     "A painter paints, a sailor sails."
+    ],
+    [
+     266.53,
+     "Say it with me."
+    ],
+    [
+     267.66,
+     "A painter paints, a sailor sails."
+    ],
+    [
+     273.1,
+     "An actor acts on a big stage."
+    ],
+    [
+     275.84,
+     "Say it with me."
+    ],
+    [
+     276.92,
+     "An actor acts on a big stage."
+    ],
+    [
+     281.96,
+     "What do you want to be one day?"
+    ],
+    [
+     284.42,
+     "Say it with me."
+    ],
+    [
+     285.49,
+     "What do you want to be one day?"
+    ],
+    [
+     290.65,
+     "One more question."
+    ],
+    [
+     292.03,
+     "Pause the video and choose."
+    ],
+    [
+     295.51,
+     "Bakes!"
+    ],
+    [
+     296.23,
+     "Well done."
+    ],
+    [
+     297.98,
+     "Let's say all our words again."
+    ],
+    [
+     300.78,
+     "Singer!"
+    ],
+    [
+     303.44,
+     "Teacher!"
+    ],
+    [
+     306.05,
+     "Actor!"
+    ],
+    [
+     308.8,
+     "Painter!"
+    ],
+    [
+     311.5,
+     "Baker!"
+    ],
+    [
+     314.3,
+     "Sailor!"
+    ],
+    [
+     317.11,
+     "One more time!"
+    ],
+    [
+     319.05,
+     "Singer!"
+    ],
+    [
+     321.56,
+     "Teacher!"
+    ],
+    [
+     324.06,
+     "Actor!"
+    ],
+    [
+     326.49,
+     "Painter!"
+    ],
+    [
+     328.95,
+     "Baker!"
+    ],
+    [
+     331.39,
+     "Sailor!"
+    ],
+    [
+     333.89,
+     "What did we learn today?"
+    ],
+    [
+     335.9,
+     "New words: singer, teacher, actor, painter, baker, sailor."
+    ],
+    [
+     340.78,
+     "We said: I sing."
+    ],
+    [
+     342.01,
+     "I'm a singer."
+    ],
+    [
+     343.56,
+     "And we read: What do you want to be."
+    ],
+    [
+     346.61,
+     "You did a great job!"
+    ],
+    [
+     348.13,
+     "Goodbye!"
+    ],
+    [
+     348.74,
+     "See you next time!"
+    ],
+    [
+     351.26,
+     "Well done, shining star! Now practise lesson 2.5 on Camday."
+    ]
+   ],
+   "times": {
+    "2.5-k1": 155.23,
+    "2.5-k2": 294.46
+   },
+   "chapters": [
+    [
+     8.38,
+     "Vowels followed by r"
+    ],
+    [
+     15.63,
+     "Singer"
+    ],
+    [
+     33.72,
+     "Teacher"
+    ],
+    [
+     53.86,
+     "Actor"
+    ],
+    [
+     73.46,
+     "Say them again"
+    ],
+    [
+     84.19,
+     "Painter"
+    ],
+    [
+     103.05,
+     "Baker"
+    ],
+    [
+     121.79,
+     "Sailor"
+    ],
+    [
+     140.69,
+     "Say them again"
+    ],
+    [
+     151.58,
+     "Quick check"
+    ],
+    [
+     158.51,
+     "-er and -or"
+    ],
+    [
+     167.78,
+     "Say it with me"
+    ],
+    [
+     177.29,
+     "Say it with me"
+    ],
+    [
+     186.87,
+     "Say it with me"
+    ],
+    [
+     197.49,
+     "Listen and point"
+    ],
+    [
+     241.92,
+     "What do you want to be?"
+    ],
+    [
+     254.19,
+     "What do you want to be?"
+    ],
+    [
+     263.28,
+     "What do you want to be?"
+    ],
+    [
+     272.85,
+     "What do you want to be?"
+    ],
+    [
+     281.71,
+     "What do you want to be?"
+    ],
+    [
+     290.4,
+     "Your turn"
+    ],
+    [
+     297.73,
+     "All our words"
+    ],
+    [
+     333.64,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "2.5-k1": 140.69,
+    "2.5-k2": 281.71
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
