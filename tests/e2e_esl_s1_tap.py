@@ -21,7 +21,15 @@ with sync_playwright() as p:
     ok(pg.query_selector('.tp-room .tp-play') is not None and pg.query_selector('.froom') is None, 'S1 Practise opens the listen-and-tap room')
     req = pg.evaluate("Core.sec('1.0').req.map(q => ({part: q.tap.part, ok: (q.options||[]).findIndex(o => o.ok), audio: q.audio || ''}))")
     ok({r['part'] for r in req} == {'listen', 'read', 'speak'} and all(r['audio'].startswith('cup:ge1/') for r in req if r['part'] == 'listen'), f'S2 The round has listen (book audio), read and say items ({len(req)})')
+    ok(pg.query_selector('.tp-tools .tp-x') is not None and pg.query_selector('.tp-tools .tp-music') is not None and pg.is_hidden('.tp-hint'), 'S8a The room has X and music buttons; no hint before the start')
+    pg.click('.tp-music'); pg.wait_for_timeout(300)
+    ok(pg.get_attribute('.tp-music', 'aria-pressed') == 'true' and pg.evaluate('Islands.music.on'), 'S8b The music button turns the music on')
+    pg.click('.tp-music'); pg.wait_for_timeout(200)
     pg.click('.tp-play'); pg.wait_for_timeout(500)
+    k0 = next(i for i, r in enumerate(req) if r['part'] != 'speak')
+    if k0 == 0:
+        pg.click('.tp-hint'); pg.wait_for_timeout(400)
+        ok(pg.query_selector(f'.opt[data-i="{req[0]["ok"]}"].hint') is not None and pg.query_selector('.tp-hand') is not None, 'S8c The hint button shows the right picture')
     for i, r in enumerate(req):
         if r['part'] == 'speak':
             pg.click('.tp-mic'); pg.wait_for_selector('.tp-star:not([hidden])', timeout=9000); pg.click('.tp-star')
@@ -31,8 +39,11 @@ with sync_playwright() as p:
         pg.wait_for_timeout(300)
     left = pg.evaluate("Core.reqLeft(Core.cur(), Core.sec('1.0')).length")
     ok(left == 0 and pg.query_selector('.tp-end') is not None, f'S3 Every answer is saved and the round ends with stars ({left} left)')
+    if k0 == 0: ok(pg.evaluate("Core.cur().items[Core.sec('1.0').req[0].id].score") == 0.5, 'S8d A hinted answer earns a pale star (score 0.5)')
     pg.click('.tp-home'); pg.wait_for_timeout(1200)
     ok(pg.query_selector('.tp-room') is None and pg.evaluate('location.hash') == '#u-1', 'S4 The home button leaves the room')
+    pg.evaluate("location.hash='ex-1-1'"); pg.wait_for_timeout(2000); pg.click('.tp-x'); pg.wait_for_timeout(1200)
+    ok(pg.query_selector('.tp-room') is None and pg.evaluate('location.hash') == '#u-1', 'S8e The X button leaves the lesson')
     t = pg.evaluate("""(async()=>{ const c = await fetch('content/stage21-unit01.json').then(r => r.json()); return [c.sections.length, JSON.stringify(c.tests || {}).includes('"ok":true')]; })()""")
     ok(t[0] == 7 and not t[1], f'S5 Unit 1 follows the book (Starter + 1.1–1.6) and the Unit Test answers stay off the page')
     # Unit Test: the Stage 1 question card (pictures, the guide's voice, one tap, next question by itself)

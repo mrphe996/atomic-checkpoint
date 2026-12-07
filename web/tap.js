@@ -20,19 +20,32 @@
     ear: '<svg viewBox="0 0 48 48" width="56" height="56"><path d="M8 18h8l11-9v30l-11-9H8z" fill="#fff"/><path d="M33 18q4 6 0 12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
     home: '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M8 24 24 9l16 15M13 20v19h22V20" stroke="#222" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>',
     again: '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M37 24a13 13 0 1 1-4-9.4M34 6v9h-9" stroke="#E08A00" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    x: '<svg viewBox="0 0 48 48" width="34" height="34"><path d="M13 13l22 22M35 13 13 35" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>',
+    hint: '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M24 5a14 14 0 0 0-8 25.5V35h16v-4.5A14 14 0 0 0 24 5z" fill="#FFC83D" stroke="#C79400" stroke-width="2.5"/><path d="M18 40h12M20 44h8" stroke="#8A6A00" stroke-width="4" stroke-linecap="round"/></svg>',
+    musicOn: '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M6 18h7l9-8v28l-9-8H6z" fill="#2EAD6B"/><path d="M28 30v-6M34 33V19M40 36V14" stroke="#2EAD6B" stroke-width="4.5" stroke-linecap="round"/></svg>',
+    musicOff: '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M6 18h7l9-8v28l-9-8H6z" fill="#B9AE98"/><path d="M29 18l12 12M41 18 29 30" stroke="#E5484D" stroke-width="4.5" stroke-linecap="round"/></svg>',
     star: '<svg viewBox="0 0 48 48" width="64" height="64"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z" fill="#FFC83D" stroke="#C79400" stroke-width="2"/></svg>',
   };
   const btn = (cls, label, svg) => `<button class="${cls}" type="button" aria-label="${label}">${svg}</button>`;
 
-  // host: element to fill; items: the lesson's questions; o: {rec(q), save(), back()}
+  // host: element to fill; items: the lesson's questions; o: {rec(q), save(), back(), music?: {on, toggle()}}
   function run(host, items, o) {
     let qi = 0, tries = 0, hinted = false, busy = false, turn = 0, hand = null, list = items.map((_, i) => i), firstRound = true;
-    const H = s => { hush(); dropHand(); host.innerHTML = s; };
+    const H = s => { hush(); dropHand(); host.innerHTML = s; tools.querySelector('.tp-hint').hidden = !host.querySelector('.tp-q'); };
+    // the room's own buttons, always in the same place: X (leave), hint, music on/off
+    const tools = document.createElement('div'); tools.className = 'tp-tools';
+    tools.innerHTML = btn('tp-x', 'Leave the lesson', I.x) + '<span></span>' + btn('tp-hint', 'Help me', I.hint) + (o.music ? btn('tp-music', 'Music on or off', '') : '');
+    host.before(tools);
+    tools.querySelector('.tp-x').onclick = () => { stop(); o.back(); };
+    tools.querySelector('.tp-hint').onclick = () => giveHint();
+    const mb = tools.querySelector('.tp-music');
+    const drawMusic = () => { if (!mb) return; mb.innerHTML = o.music.on ? I.musicOn : I.musicOff; mb.setAttribute('aria-pressed', String(o.music.on)); mb.classList.toggle('on', o.music.on); };
+    if (mb) { mb.onclick = () => { o.music.toggle(); drawMusic(); }; drawMusic(); }
     const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.' };
     const Q = () => items[list[qi]];
     const dots = () => list.map((n, i) => `<i class="dot${i < qi ? ' done' : i === qi ? ' on' : ''}"></i>`).join('');
     H(`<div class="tp-start">${btn('tp-play', 'Start', '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>')}</div>`);
-    host.querySelector('.tp-play').onclick = () => show(true);
+    host.querySelector('.tp-play').onclick = () => { if (o.music && o.music.auto) { o.music.auto(); drawMusic(); } show(true); };
 
     function show(first) {
       const q = Q(), t = q.tap || {}; tries = 0; hinted = false; busy = false;
@@ -75,7 +88,7 @@
     function rec(q) { const r = o.rec(q); r.tries = r.tries || 0; return r; }
     async function right(el) {
       if (busy) return; busy = true; const my = ++turn, q = Q(), t = q.tap || {}; hush(); dropHand(); el.classList.add('yes');
-      const r = rec(q); if (!r.done) { r.tries = tries + 1; r.done = true; r.ok = true; r.score = tries === 0 ? 1 : 0.5; r.hint = hinted; o.save(); }
+      const r = rec(q); if (!r.done) { r.tries = tries + 1; r.done = true; r.ok = true; r.score = tries === 0 && !hinted ? 1 : 0.5; r.hint = hinted; o.save(); }
       await say(t.part === 'speak' ? 'Well done!' : t.yes || 'Yes!'); if (my !== turn) return;
       await new Promise(x => setTimeout(x, 400)); if (my !== turn) return;
       if (qi < list.length - 1) { qi++; show(); } else end();
@@ -88,6 +101,14 @@
       if (tries >= 2 && !hinted) { hinted = true; const k = q.options.findIndex(x => x.ok); const g = host.querySelectorAll('.opt')[k]; g.classList.add('hint'); pointAt(g); }
       busy = false;
       if (q.tap.part === 'read') { if (hinted) say(q.tap.show); } else prompt();
+    }
+    // Hint button: say it again and show the right picture (the star turns pale, as after two wrong taps); speaking: hear the words again
+    async function giveHint() {
+      const q = Q(), t = q.tap || {}; if (busy || !q) return;
+      if (t.part === 'speak') { const my = ++turn; await say(t.show); return my; }
+      const k = q.options.findIndex(x => x.ok), g = host.querySelectorAll('.opt')[k]; if (!g) return;
+      hinted = true; g.classList.add('hint'); pointAt(g);
+      if (t.part === 'read') say(t.show); else prompt();
     }
     function pointAt(el) {
       dropHand(); const r = el.getBoundingClientRect(), s = host.querySelector('.spk').getBoundingClientRect();
@@ -104,7 +125,8 @@
       host.querySelector('.tp-home').onclick = () => { hush(); o.back(); };
       await say(help.length && firstRound ? 'Well done! You did it! Let\'s play these again.' : 'Super! You found them all!');
     }
-    return { stop: () => { turn++; hush(); dropHand(); if (recr && recr.state === 'recording') recr.stop(); } };
+    function stop() { turn++; hush(); dropHand(); if (recr && recr.state === 'recording') recr.stop(); }
+    return { stop };
   }
   // One Unit Test question for Stage 1, in the same look as the practice room (no marking here: the choice is saved and the paper is marked on the server).
   // q.tap.part: listen (book recording), hear (the guide says a word), read (read the words, tap the picture), look (look at the picture, tap the word)

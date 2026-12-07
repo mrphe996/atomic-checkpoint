@@ -1205,12 +1205,14 @@
     const route = 'ex-' + R(s.id), left = () => Core.reqLeft(st, s).length;
     const items = left() ? s.req : s.prac.length ? s.prac : s.req;   // Core first; once it is done, the lesson's word pictures
     st.last = { route }; Core.persist(); focusOn(route, left, 'practice');
-    const inner = el('div', { class: 'tp-in' }), x = el('button', { type: 'button', class: 'tp-x', 'aria-label': 'Back to the lesson' });
-    x.innerHTML = '<svg viewBox="0 0 48 48" width="34" height="34"><path d="M8 24 24 9l16 15M13 20v19h22V20" stroke="#222" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-    $main().append(el('div', { class: 'tp-room', role: 'dialog', 'aria-modal': 'true', 'aria-label': `${s.id} ${s.title}` }, x, inner));
+    const inner = el('div', { class: 'tp-in' });
+    $main().append(el('div', { class: 'tp-room', role: 'dialog', 'aria-modal': 'true', 'aria-label': `${s.id} ${s.title}` }, inner));
     let T = null; const leave = () => { T.stop(); focusOff(); go('u-' + Core.UNO); };   // answers are saved as they are given
-    x.onclick = leave; addEventListener('hashchange', () => T.stop(), { once: true });
-    T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), save: () => Core.persist(), back: leave });
+    addEventListener('hashchange', () => T.stop(), { once: true });
+    // background music (the app's own generated music), kept quiet under Puddle and the book recordings; it stops when the room is left
+    const M = window.Islands && Islands.music, music = M && { get on() { return M.on; },
+      toggle() { if (M.on) M.stop(); else if (M.start()) M.duck(true); setMusicPref(M.on); }, auto() { if (musicPref() && !M.on && M.start()) M.duck(true); } };
+    T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), save: () => Core.persist(), back: leave, music });
   }
   function viewFocusPractice(s) {
     if (Core.STAGE === 21 && window.CamTap) return viewTapRoom(s);   // ESL Stage 1: one listen-and-tap room (book audio, read, say)
