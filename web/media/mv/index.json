@@ -443049,6 +443049,870 @@
    },
    "up": true,
    "burned": true
+  },
+  "9.7": {
+   "src": "media/mv/e2/9-7.mp4?v=17153359",
+   "poster": "media/mv/e2/9-7_poster.jpg",
+   "srt": "media/mv/e2/9-7.srt",
+   "dur": 391.47,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.57,
+     "I'm Wally."
+    ],
+    [
+     3.43,
+     "Stage 2 English."
+    ],
+    [
+     4.81,
+     "Lesson 9.7: Check your progress 3."
+    ],
+    [
+     9.03,
+     "Hello!"
+    ],
+    [
+     9.51,
+     "Today we learn: Check your progress 3."
+    ],
+    [
+     13.11,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     16.49,
+     "Look!"
+    ],
+    [
+     17.16,
+     "A plant."
+    ],
+    [
+     18.78,
+     "Plant."
+    ],
+    [
+     19.43,
+     "Plant."
+    ],
+    [
+     20.08,
+     "Plant."
+    ],
+    [
+     21.88,
+     "Say it with me."
+    ],
+    [
+     23.34,
+     "Plant!"
+    ],
+    [
+     26.68,
+     "Again!"
+    ],
+    [
+     27.53,
+     "Plant!"
+    ],
+    [
+     31.12,
+     "Great!"
+    ],
+    [
+     31.58,
+     "A living thing that grows in the ground."
+    ],
+    [
+     34.6,
+     "Plant!"
+    ],
+    [
+     36.2,
+     "Look!"
+    ],
+    [
+     36.83,
+     "A flower."
+    ],
+    [
+     38.52,
+     "Flower."
+    ],
+    [
+     39.22,
+     "Flower."
+    ],
+    [
+     39.91,
+     "Flower."
+    ],
+    [
+     41.76,
+     "Say it with me."
+    ],
+    [
+     43.16,
+     "Flower!"
+    ],
+    [
+     46.57,
+     "Again!"
+    ],
+    [
+     47.39,
+     "Flower!"
+    ],
+    [
+     51.1,
+     "Great!"
+    ],
+    [
+     51.56,
+     "The pretty part of a plant."
+    ],
+    [
+     53.64,
+     "Flower!"
+    ],
+    [
+     55.32,
+     "Look!"
+    ],
+    [
+     55.94,
+     "A kitchen."
+    ],
+    [
+     57.71,
+     "Kitchen."
+    ],
+    [
+     58.48,
+     "Kitchen."
+    ],
+    [
+     59.24,
+     "Kitchen."
+    ],
+    [
+     61.15,
+     "Say it with me."
+    ],
+    [
+     62.57,
+     "Kitchen!"
+    ],
+    [
+     66.08,
+     "Again!"
+    ],
+    [
+     66.87,
+     "Kitchen!"
+    ],
+    [
+     70.67,
+     "Great!"
+    ],
+    [
+     71.13,
+     "The room where you cook."
+    ],
+    [
+     73.0,
+     "Kitchen!"
+    ],
+    [
+     74.78,
+     "Let's say them again."
+    ],
+    [
+     76.76,
+     "Plant!"
+    ],
+    [
+     79.66,
+     "Flower!"
+    ],
+    [
+     82.53,
+     "Kitchen!"
+    ],
+    [
+     85.49,
+     "Look!"
+    ],
+    [
+     86.13,
+     "A slide."
+    ],
+    [
+     87.7,
+     "Slide."
+    ],
+    [
+     88.33,
+     "Slide."
+    ],
+    [
+     88.95,
+     "Slide."
+    ],
+    [
+     90.73,
+     "Say it with me."
+    ],
+    [
+     92.24,
+     "Slide!"
+    ],
+    [
+     95.59,
+     "Again!"
+    ],
+    [
+     96.46,
+     "Slide!"
+    ],
+    [
+     100.08,
+     "Great!"
+    ],
+    [
+     100.53,
+     "You go down it at the playground."
+    ],
+    [
+     103.0,
+     "Slide!"
+    ],
+    [
+     104.6,
+     "Look!"
+    ],
+    [
+     105.28,
+     "A train."
+    ],
+    [
+     106.9,
+     "Train."
+    ],
+    [
+     107.51,
+     "Train."
+    ],
+    [
+     108.11,
+     "Train."
+    ],
+    [
+     109.87,
+     "Say it with me."
+    ],
+    [
+     111.35,
+     "Train!"
+    ],
+    [
+     114.69,
+     "Again!"
+    ],
+    [
+     115.56,
+     "Train!"
+    ],
+    [
+     119.18,
+     "Great!"
+    ],
+    [
+     119.65,
+     "It runs on a track."
+    ],
+    [
+     121.13,
+     "Train!"
+    ],
+    [
+     122.75,
+     "Look!"
+    ],
+    [
+     123.41,
+     "A museum."
+    ],
+    [
+     125.14,
+     "Museum."
+    ],
+    [
+     125.87,
+     "Museum."
+    ],
+    [
+     126.59,
+     "Museum."
+    ],
+    [
+     128.47,
+     "Say it with me."
+    ],
+    [
+     129.92,
+     "Museum!"
+    ],
+    [
+     133.34,
+     "Again!"
+    ],
+    [
+     134.17,
+     "Museum!"
+    ],
+    [
+     137.89,
+     "Great!"
+    ],
+    [
+     138.36,
+     "A building with old and special things."
+    ],
+    [
+     141.38,
+     "Museum!"
+    ],
+    [
+     143.07,
+     "Let's say them again."
+    ],
+    [
+     145.18,
+     "Slide!"
+    ],
+    [
+     148.21,
+     "Train!"
+    ],
+    [
+     151.23,
+     "Museum!"
+    ],
+    [
+     154.27,
+     "Quick check."
+    ],
+    [
+     155.22,
+     "Pause the video and choose."
+    ],
+    [
+     158.74,
+     "Plant!"
+    ],
+    [
+     159.43,
+     "Well done."
+    ],
+    [
+     161.15,
+     "Now let's make a sentence."
+    ],
+    [
+     163.04,
+     "Name the parts of a plant."
+    ],
+    [
+     166.28,
+     "Name the parts of a plant."
+    ],
+    [
+     171.19,
+     "These pears are green."
+    ],
+    [
+     173.82,
+     "Your turn."
+    ],
+    [
+     174.59,
+     "These pears are green."
+    ],
+    [
+     179.64,
+     "Yes!"
+    ],
+    [
+     179.99,
+     "These pears are green."
+    ],
+    [
+     182.87,
+     "Will it slide?"
+    ],
+    [
+     184.0,
+     "Yes, it will."
+    ],
+    [
+     185.61,
+     "Your turn."
+    ],
+    [
+     186.37,
+     "Will it slide?"
+    ],
+    [
+     187.43,
+     "Yes, it will."
+    ],
+    [
+     191.77,
+     "Yes!"
+    ],
+    [
+     192.07,
+     "Will it slide?"
+    ],
+    [
+     193.12,
+     "Yes, it will."
+    ],
+    [
+     195.04,
+     "I went to the museum."
+    ],
+    [
+     197.31,
+     "Your turn."
+    ],
+    [
+     198.05,
+     "I went to the museum."
+    ],
+    [
+     202.97,
+     "Yes!"
+    ],
+    [
+     203.29,
+     "I went to the museum."
+    ],
+    [
+     205.96,
+     "Listen and point."
+    ],
+    [
+     207.23,
+     "Where is the picture?"
+    ],
+    [
+     209.34,
+     "Point to the plant."
+    ],
+    [
+     210.77,
+     "The plant."
+    ],
+    [
+     213.48,
+     "Here it is!"
+    ],
+    [
+     214.5,
+     "The plant."
+    ],
+    [
+     215.99,
+     "Point to the flower."
+    ],
+    [
+     217.39,
+     "The flower."
+    ],
+    [
+     220.11,
+     "Here it is!"
+    ],
+    [
+     221.07,
+     "The flower."
+    ],
+    [
+     222.59,
+     "Point to the kitchen."
+    ],
+    [
+     224.26,
+     "The kitchen."
+    ],
+    [
+     227.16,
+     "Here it is!"
+    ],
+    [
+     228.18,
+     "The kitchen."
+    ],
+    [
+     229.84,
+     "Point to the slide."
+    ],
+    [
+     231.32,
+     "The slide."
+    ],
+    [
+     234.05,
+     "Here it is!"
+    ],
+    [
+     235.06,
+     "The slide."
+    ],
+    [
+     236.52,
+     "Point to the train."
+    ],
+    [
+     238.01,
+     "The train."
+    ],
+    [
+     240.75,
+     "Here it is!"
+    ],
+    [
+     241.82,
+     "The train."
+    ],
+    [
+     243.34,
+     "Point to the museum."
+    ],
+    [
+     244.88,
+     "The museum."
+    ],
+    [
+     247.67,
+     "Here it is!"
+    ],
+    [
+     248.73,
+     "The museum."
+    ],
+    [
+     250.34,
+     "Now listen to a little story."
+    ],
+    [
+     252.53,
+     "Let's play!"
+    ],
+    [
+     253.36,
+     "Count and move along the city streets."
+    ],
+    [
+     256.77,
+     "Say it with me."
+    ],
+    [
+     257.9,
+     "Let's play!"
+    ],
+    [
+     258.73,
+     "Count and move along the city streets."
+    ],
+    [
+     264.54,
+     "Card 12: Spell a three-letter word."
+    ],
+    [
+     267.38,
+     "B-U-S, bus!"
+    ],
+    [
+     268.82,
+     "Say it with me."
+    ],
+    [
+     270.02,
+     "Card 12: Spell a three-letter word."
+    ],
+    [
+     272.81,
+     "B-U-S, bus!"
+    ],
+    [
+     276.64,
+     "Card 13: Name three things in a house: a kitchen, a bed and a sink."
+    ],
+    [
+     282.46,
+     "Say it with me."
+    ],
+    [
+     283.62,
+     "Card 13: Name three things in a house: a kitchen, a bed and a sink."
+    ],
+    [
+     291.73,
+     "Card 15: Name the parts of a plant: roots, a stem, leaves and a flower."
+    ],
+    [
+     297.78,
+     "Say it with me."
+    ],
+    [
+     298.93,
+     "Card 15: Name the parts of a plant: roots, a stem, leaves and a flower."
+    ],
+    [
+     307.3,
+     "Card 16: Say something you did yesterday."
+    ],
+    [
+     310.64,
+     "I went to the museum."
+    ],
+    [
+     312.34,
+     "You win!"
+    ],
+    [
+     313.55,
+     "Say it with me."
+    ],
+    [
+     314.75,
+     "Card 16: Say something you did yesterday."
+    ],
+    [
+     318.04,
+     "I went to the museum."
+    ],
+    [
+     319.73,
+     "You win!"
+    ],
+    [
+     323.32,
+     "One more question."
+    ],
+    [
+     324.68,
+     "Pause the video and choose."
+    ],
+    [
+     328.1,
+     "Bus!"
+    ],
+    [
+     328.62,
+     "Well done."
+    ],
+    [
+     330.47,
+     "Let's say all our words again."
+    ],
+    [
+     333.3,
+     "Plant!"
+    ],
+    [
+     336.1,
+     "Flower!"
+    ],
+    [
+     338.83,
+     "Kitchen!"
+    ],
+    [
+     341.49,
+     "Slide!"
+    ],
+    [
+     344.4,
+     "Train!"
+    ],
+    [
+     347.13,
+     "Museum!"
+    ],
+    [
+     350.01,
+     "One more time!"
+    ],
+    [
+     351.82,
+     "Plant!"
+    ],
+    [
+     354.44,
+     "Flower!"
+    ],
+    [
+     356.93,
+     "Kitchen!"
+    ],
+    [
+     359.41,
+     "Slide!"
+    ],
+    [
+     362.16,
+     "Train!"
+    ],
+    [
+     364.72,
+     "Museum!"
+    ],
+    [
+     367.41,
+     "What did we learn today?"
+    ],
+    [
+     369.56,
+     "New words: plant, flower, kitchen, slide, train, museum."
+    ],
+    [
+     374.31,
+     "We said: Name the parts of a plant."
+    ],
+    [
+     377.4,
+     "And we read: The city board game."
+    ],
+    [
+     380.42,
+     "You did a great job!"
+    ],
+    [
+     381.91,
+     "Goodbye!"
+    ],
+    [
+     382.51,
+     "See you next time!"
+    ],
+    [
+     385.01,
+     "Well done, shining star! Now practise lesson 9.7 on Camday."
+    ]
+   ],
+   "times": {
+    "9.7-k1": 157.69,
+    "9.7-k2": 327.05
+   },
+   "chapters": [
+    [
+     8.78,
+     "Check your progress 3"
+    ],
+    [
+     16.24,
+     "Plant"
+    ],
+    [
+     35.95,
+     "Flower"
+    ],
+    [
+     55.07,
+     "Kitchen"
+    ],
+    [
+     74.53,
+     "Say them again"
+    ],
+    [
+     85.24,
+     "Slide"
+    ],
+    [
+     104.35,
+     "Train"
+    ],
+    [
+     122.5,
+     "Museum"
+    ],
+    [
+     142.82,
+     "Say them again"
+    ],
+    [
+     154.02,
+     "Quick check"
+    ],
+    [
+     160.9,
+     "Review: Units 7–9"
+    ],
+    [
+     170.94,
+     "Say it with me"
+    ],
+    [
+     182.62,
+     "Say it with me"
+    ],
+    [
+     194.79,
+     "Say it with me"
+    ],
+    [
+     205.71,
+     "Listen and point"
+    ],
+    [
+     250.09,
+     "The city board game"
+    ],
+    [
+     264.29,
+     "The city board game"
+    ],
+    [
+     276.39,
+     "The city board game"
+    ],
+    [
+     291.48,
+     "The city board game"
+    ],
+    [
+     307.05,
+     "The city board game"
+    ],
+    [
+     323.07,
+     "Your turn"
+    ],
+    [
+     330.22,
+     "All our words"
+    ],
+    [
+     367.16,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "9.7-k1": 142.82,
+    "9.7-k2": 307.05
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
