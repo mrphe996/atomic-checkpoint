@@ -421117,6 +421117,842 @@
    },
    "up": true,
    "burned": true
+  },
+  "5.5": {
+   "src": "media/mv/e2/5-5.mp4?v=16951419",
+   "poster": "media/mv/e2/5-5_poster.jpg",
+   "srt": "media/mv/e2/5-5.srt",
+   "dur": 347.93,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.51,
+     "I'm Wally."
+    ],
+    [
+     3.33,
+     "Stage 2 English."
+    ],
+    [
+     4.66,
+     "Lesson 5.5: Words that sound the same."
+    ],
+    [
+     9.11,
+     "Hello!"
+    ],
+    [
+     9.57,
+     "Today we learn: Words that sound the same."
+    ],
+    [
+     13.31,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     16.77,
+     "Look!"
+    ],
+    [
+     17.61,
+     "One."
+    ],
+    [
+     18.84,
+     "One."
+    ],
+    [
+     19.44,
+     "One."
+    ],
+    [
+     20.04,
+     "One."
+    ],
+    [
+     21.8,
+     "Say it with me."
+    ],
+    [
+     23.38,
+     "One!"
+    ],
+    [
+     26.55,
+     "Again!"
+    ],
+    [
+     27.55,
+     "One!"
+    ],
+    [
+     30.97,
+     "Great!"
+    ],
+    [
+     31.56,
+     "The number 1."
+    ],
+    [
+     32.84,
+     "One!"
+    ],
+    [
+     34.38,
+     "Look!"
+    ],
+    [
+     35.23,
+     "Won."
+    ],
+    [
+     36.46,
+     "Won."
+    ],
+    [
+     37.05,
+     "Won."
+    ],
+    [
+     37.63,
+     "Won."
+    ],
+    [
+     39.37,
+     "Say it with me."
+    ],
+    [
+     40.96,
+     "Won!"
+    ],
+    [
+     44.13,
+     "Again!"
+    ],
+    [
+     45.07,
+     "Won!"
+    ],
+    [
+     48.45,
+     "Great!"
+    ],
+    [
+     48.99,
+     "Was the winner."
+    ],
+    [
+     50.35,
+     "Won!"
+    ],
+    [
+     51.87,
+     "Look!"
+    ],
+    [
+     52.58,
+     "Two."
+    ],
+    [
+     53.71,
+     "Two."
+    ],
+    [
+     54.31,
+     "Two."
+    ],
+    [
+     54.91,
+     "Two."
+    ],
+    [
+     56.66,
+     "Say it with me."
+    ],
+    [
+     58.2,
+     "Two!"
+    ],
+    [
+     61.36,
+     "Again!"
+    ],
+    [
+     62.35,
+     "Two!"
+    ],
+    [
+     65.75,
+     "Great!"
+    ],
+    [
+     66.31,
+     "The number 2."
+    ],
+    [
+     67.51,
+     "Two!"
+    ],
+    [
+     69.02,
+     "Let's say them again."
+    ],
+    [
+     71.53,
+     "One!"
+    ],
+    [
+     74.29,
+     "Won!"
+    ],
+    [
+     77.24,
+     "Two!"
+    ],
+    [
+     80.06,
+     "Look!"
+    ],
+    [
+     80.81,
+     "Four."
+    ],
+    [
+     82.11,
+     "Four."
+    ],
+    [
+     82.74,
+     "Four."
+    ],
+    [
+     83.36,
+     "Four."
+    ],
+    [
+     85.14,
+     "Say it with me."
+    ],
+    [
+     86.57,
+     "Four!"
+    ],
+    [
+     89.8,
+     "Again!"
+    ],
+    [
+     90.7,
+     "Four!"
+    ],
+    [
+     94.19,
+     "Great!"
+    ],
+    [
+     94.76,
+     "The number 4."
+    ],
+    [
+     95.97,
+     "Four!"
+    ],
+    [
+     97.59,
+     "Look!"
+    ],
+    [
+     98.34,
+     "Eight."
+    ],
+    [
+     99.79,
+     "Eight."
+    ],
+    [
+     100.42,
+     "Eight."
+    ],
+    [
+     101.06,
+     "Eight."
+    ],
+    [
+     102.85,
+     "Say it with me."
+    ],
+    [
+     104.27,
+     "Eight!"
+    ],
+    [
+     107.59,
+     "Again!"
+    ],
+    [
+     108.46,
+     "Eight!"
+    ],
+    [
+     112.07,
+     "Great!"
+    ],
+    [
+     112.61,
+     "The number 8."
+    ],
+    [
+     113.78,
+     "Eight!"
+    ],
+    [
+     115.47,
+     "Look!"
+    ],
+    [
+     116.3,
+     "Ate."
+    ],
+    [
+     117.51,
+     "Ate."
+    ],
+    [
+     118.09,
+     "Ate."
+    ],
+    [
+     118.67,
+     "Ate."
+    ],
+    [
+     120.4,
+     "Say it with me."
+    ],
+    [
+     122.0,
+     "Ate!"
+    ],
+    [
+     125.18,
+     "Again!"
+    ],
+    [
+     126.16,
+     "Ate!"
+    ],
+    [
+     129.56,
+     "Great!"
+    ],
+    [
+     130.02,
+     "Had food (past of eat)."
+    ],
+    [
+     131.78,
+     "Ate!"
+    ],
+    [
+     133.24,
+     "Let's say them again."
+    ],
+    [
+     135.41,
+     "Four!"
+    ],
+    [
+     138.2,
+     "Eight!"
+    ],
+    [
+     140.89,
+     "Ate!"
+    ],
+    [
+     143.64,
+     "Quick check."
+    ],
+    [
+     144.56,
+     "Pause the video and choose."
+    ],
+    [
+     148.03,
+     "One!"
+    ],
+    [
+     148.55,
+     "Well done."
+    ],
+    [
+     150.39,
+     "Now let's make a sentence."
+    ],
+    [
+     152.31,
+     "I ate eight apples."
+    ],
+    [
+     155.07,
+     "I ate eight apples."
+    ],
+    [
+     159.77,
+     "I won the race."
+    ],
+    [
+     161.83,
+     "Your turn."
+    ],
+    [
+     162.66,
+     "I won the race."
+    ],
+    [
+     167.25,
+     "Yes!"
+    ],
+    [
+     167.67,
+     "I won the race."
+    ],
+    [
+     170.2,
+     "I ate eight apples."
+    ],
+    [
+     172.69,
+     "Your turn."
+    ],
+    [
+     173.46,
+     "I ate eight apples."
+    ],
+    [
+     178.27,
+     "Yes!"
+    ],
+    [
+     178.64,
+     "I ate eight apples."
+    ],
+    [
+     181.35,
+     "This is for you."
+    ],
+    [
+     183.8,
+     "Your turn."
+    ],
+    [
+     184.59,
+     "This is for you."
+    ],
+    [
+     189.21,
+     "Yes!"
+    ],
+    [
+     189.6,
+     "This is for you."
+    ],
+    [
+     192.13,
+     "Listen and point."
+    ],
+    [
+     193.44,
+     "Where is the picture?"
+    ],
+    [
+     195.61,
+     "Point to one."
+    ],
+    [
+     197.08,
+     "One."
+    ],
+    [
+     199.48,
+     "Here it is!"
+    ],
+    [
+     200.5,
+     "One."
+    ],
+    [
+     201.43,
+     "Point to won."
+    ],
+    [
+     202.9,
+     "Won."
+    ],
+    [
+     205.3,
+     "Here it is!"
+    ],
+    [
+     206.62,
+     "Won."
+    ],
+    [
+     207.65,
+     "Point to two."
+    ],
+    [
+     209.11,
+     "Two."
+    ],
+    [
+     211.51,
+     "Here it is!"
+    ],
+    [
+     212.82,
+     "Two."
+    ],
+    [
+     213.84,
+     "Point to four."
+    ],
+    [
+     215.21,
+     "Four."
+    ],
+    [
+     217.65,
+     "Here it is!"
+    ],
+    [
+     218.78,
+     "Four."
+    ],
+    [
+     219.85,
+     "Point to eight."
+    ],
+    [
+     221.27,
+     "Eight."
+    ],
+    [
+     223.79,
+     "Here it is!"
+    ],
+    [
+     224.97,
+     "Eight."
+    ],
+    [
+     226.17,
+     "Point to ate."
+    ],
+    [
+     227.61,
+     "Ate."
+    ],
+    [
+     230.01,
+     "Here it is!"
+    ],
+    [
+     231.26,
+     "Ate."
+    ],
+    [
+     232.26,
+     "Now listen to a little story."
+    ],
+    [
+     234.43,
+     "One fast horse ran in a race."
+    ],
+    [
+     237.15,
+     "Say it with me."
+    ],
+    [
+     238.24,
+     "One fast horse ran in a race."
+    ],
+    [
+     243.3,
+     "He won the race and took first place!"
+    ],
+    [
+     246.56,
+     "Say it with me."
+    ],
+    [
+     247.65,
+     "He won the race and took first place!"
+    ],
+    [
+     253.3,
+     "He ate eight apples, one, two, three…."
+    ],
+    [
+     256.48,
+     "Say it with me."
+    ],
+    [
+     257.54,
+     "He ate eight apples, one, two, three…."
+    ],
+    [
+     263.17,
+     "He ate four carrots, one for me!"
+    ],
+    [
+     265.97,
+     "Say it with me."
+    ],
+    [
+     267.04,
+     "He ate four carrots, one for me!"
+    ],
+    [
+     272.26,
+     "Two fast horses?"
+    ],
+    [
+     273.44,
+     "No, just one."
+    ],
+    [
+     274.4,
+     "Hooray, he won!"
+    ],
+    [
+     276.06,
+     "Say it with me."
+    ],
+    [
+     277.17,
+     "Two fast horses?"
+    ],
+    [
+     278.36,
+     "No, just one."
+    ],
+    [
+     279.32,
+     "Hooray, he won!"
+    ],
+    [
+     283.39,
+     "One more question."
+    ],
+    [
+     284.63,
+     "Pause the video and choose."
+    ],
+    [
+     287.91,
+     "One!"
+    ],
+    [
+     288.43,
+     "Well done."
+    ],
+    [
+     290.28,
+     "Let's say all our words again."
+    ],
+    [
+     292.83,
+     "One!"
+    ],
+    [
+     295.87,
+     "Won!"
+    ],
+    [
+     298.54,
+     "Two!"
+    ],
+    [
+     301.19,
+     "Four!"
+    ],
+    [
+     303.98,
+     "Eight!"
+    ],
+    [
+     306.55,
+     "Ate!"
+    ],
+    [
+     309.1,
+     "One more time!"
+    ],
+    [
+     310.91,
+     "One!"
+    ],
+    [
+     313.45,
+     "Won!"
+    ],
+    [
+     315.91,
+     "Two!"
+    ],
+    [
+     318.32,
+     "Four!"
+    ],
+    [
+     320.86,
+     "Eight!"
+    ],
+    [
+     323.18,
+     "Ate!"
+    ],
+    [
+     325.59,
+     "What did we learn today?"
+    ],
+    [
+     327.88,
+     "New words: one, won, two, four, eight, ate."
+    ],
+    [
+     331.43,
+     "We said: I ate eight apples."
+    ],
+    [
+     334.15,
+     "And we read: The racehorse."
+    ],
+    [
+     336.99,
+     "You did a great job!"
+    ],
+    [
+     338.45,
+     "Goodbye!"
+    ],
+    [
+     339.03,
+     "See you next time!"
+    ],
+    [
+     341.5,
+     "Well done, shining star! Now practise lesson 5.5 on Camday."
+    ]
+   ],
+   "times": {
+    "5.5-k1": 146.98,
+    "5.5-k2": 286.86
+   },
+   "chapters": [
+    [
+     8.86,
+     "Words that sound the same"
+    ],
+    [
+     16.52,
+     "One"
+    ],
+    [
+     34.13,
+     "Won"
+    ],
+    [
+     51.62,
+     "Two"
+    ],
+    [
+     68.77,
+     "Say them again"
+    ],
+    [
+     79.81,
+     "Four"
+    ],
+    [
+     97.34,
+     "Eight"
+    ],
+    [
+     115.22,
+     "Ate"
+    ],
+    [
+     132.99,
+     "Say them again"
+    ],
+    [
+     143.39,
+     "Quick check"
+    ],
+    [
+     150.14,
+     "Sound the same, spell different"
+    ],
+    [
+     159.52,
+     "Say it with me"
+    ],
+    [
+     169.95,
+     "Say it with me"
+    ],
+    [
+     181.1,
+     "Say it with me"
+    ],
+    [
+     191.88,
+     "Listen and point"
+    ],
+    [
+     232.01,
+     "The racehorse"
+    ],
+    [
+     243.05,
+     "The racehorse"
+    ],
+    [
+     253.04,
+     "The racehorse"
+    ],
+    [
+     262.92,
+     "The racehorse"
+    ],
+    [
+     272.01,
+     "The racehorse"
+    ],
+    [
+     283.14,
+     "Your turn"
+    ],
+    [
+     290.03,
+     "All our words"
+    ],
+    [
+     325.34,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "5.5-k1": 132.99,
+    "5.5-k2": 272.01
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
