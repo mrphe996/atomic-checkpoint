@@ -420281,6 +420281,842 @@
    },
    "up": true,
    "burned": true
+  },
+  "5.3": {
+   "src": "media/mv/e2/5-3.mp4?v=17423408",
+   "poster": "media/mv/e2/5-3_poster.jpg",
+   "srt": "media/mv/e2/5-3.srt",
+   "dur": 368.53,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.48,
+     "I'm Wally."
+    ],
+    [
+     3.3,
+     "Stage 2 English."
+    ],
+    [
+     4.61,
+     "Lesson 5.3: How long is it?"
+    ],
+    [
+     8.11,
+     "Hello!"
+    ],
+    [
+     8.53,
+     "Today we learn: How long is it?"
+    ],
+    [
+     11.25,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     14.52,
+     "Look!"
+    ],
+    [
+     15.2,
+     "A ruler."
+    ],
+    [
+     16.84,
+     "Ruler."
+    ],
+    [
+     17.5,
+     "Ruler."
+    ],
+    [
+     18.15,
+     "Ruler."
+    ],
+    [
+     19.96,
+     "Say it with me."
+    ],
+    [
+     21.43,
+     "Ruler!"
+    ],
+    [
+     24.76,
+     "Again!"
+    ],
+    [
+     25.6,
+     "Ruler!"
+    ],
+    [
+     29.2,
+     "Great!"
+    ],
+    [
+     29.67,
+     "A long flat stick for measuring."
+    ],
+    [
+     32.18,
+     "Ruler!"
+    ],
+    [
+     33.8,
+     "Look!"
+    ],
+    [
+     34.53,
+     "Hands."
+    ],
+    [
+     35.97,
+     "Hands."
+    ],
+    [
+     36.63,
+     "Hands."
+    ],
+    [
+     37.3,
+     "Hands."
+    ],
+    [
+     39.11,
+     "Say it with me."
+    ],
+    [
+     40.58,
+     "Hands!"
+    ],
+    [
+     43.91,
+     "Again!"
+    ],
+    [
+     44.79,
+     "Hands!"
+    ],
+    [
+     48.42,
+     "Great!"
+    ],
+    [
+     48.87,
+     "The parts at the end of your arms."
+    ],
+    [
+     51.41,
+     "Hands!"
+    ],
+    [
+     53.0,
+     "Look!"
+    ],
+    [
+     53.75,
+     "Feet."
+    ],
+    [
+     55.05,
+     "Feet."
+    ],
+    [
+     55.67,
+     "Feet."
+    ],
+    [
+     56.3,
+     "Feet."
+    ],
+    [
+     58.07,
+     "Say it with me."
+    ],
+    [
+     59.49,
+     "Feet!"
+    ],
+    [
+     62.71,
+     "Again!"
+    ],
+    [
+     63.62,
+     "Feet!"
+    ],
+    [
+     67.12,
+     "Great!"
+    ],
+    [
+     67.56,
+     "The parts at the end of your legs."
+    ],
+    [
+     70.09,
+     "Feet!"
+    ],
+    [
+     71.61,
+     "Let's say them again."
+    ],
+    [
+     73.88,
+     "Ruler!"
+    ],
+    [
+     76.75,
+     "Hands!"
+    ],
+    [
+     79.68,
+     "Feet!"
+    ],
+    [
+     82.47,
+     "Look!"
+    ],
+    [
+     83.17,
+     "Steps."
+    ],
+    [
+     84.56,
+     "Steps."
+    ],
+    [
+     85.24,
+     "Steps."
+    ],
+    [
+     85.92,
+     "Steps."
+    ],
+    [
+     87.76,
+     "Say it with me."
+    ],
+    [
+     89.26,
+     "Steps!"
+    ],
+    [
+     92.61,
+     "Again!"
+    ],
+    [
+     93.49,
+     "Steps!"
+    ],
+    [
+     97.11,
+     "Great!"
+    ],
+    [
+     97.57,
+     "How far you go when you walk."
+    ],
+    [
+     99.79,
+     "Steps!"
+    ],
+    [
+     101.4,
+     "Look!"
+    ],
+    [
+     102.11,
+     "Tall."
+    ],
+    [
+     103.37,
+     "Tall."
+    ],
+    [
+     104.01,
+     "Tall."
+    ],
+    [
+     104.66,
+     "Tall."
+    ],
+    [
+     106.45,
+     "Say it with me."
+    ],
+    [
+     107.95,
+     "Tall!"
+    ],
+    [
+     111.2,
+     "Again!"
+    ],
+    [
+     112.13,
+     "Tall!"
+    ],
+    [
+     115.66,
+     "Great!"
+    ],
+    [
+     116.13,
+     "Long from top to bottom."
+    ],
+    [
+     118.02,
+     "Tall!"
+    ],
+    [
+     119.57,
+     "Look!"
+    ],
+    [
+     120.31,
+     "Short."
+    ],
+    [
+     121.75,
+     "Short."
+    ],
+    [
+     122.41,
+     "Short."
+    ],
+    [
+     123.07,
+     "Short."
+    ],
+    [
+     124.88,
+     "Say it with me."
+    ],
+    [
+     126.33,
+     "Short!"
+    ],
+    [
+     129.67,
+     "Again!"
+    ],
+    [
+     130.51,
+     "Short!"
+    ],
+    [
+     134.09,
+     "Great!"
+    ],
+    [
+     134.55,
+     "Not long or not tall."
+    ],
+    [
+     136.15,
+     "Short!"
+    ],
+    [
+     137.76,
+     "Let's say them again."
+    ],
+    [
+     139.69,
+     "Steps!"
+    ],
+    [
+     142.88,
+     "Tall!"
+    ],
+    [
+     145.76,
+     "Short!"
+    ],
+    [
+     148.74,
+     "Quick check."
+    ],
+    [
+     149.68,
+     "Pause the video and choose."
+    ],
+    [
+     153.19,
+     "Ruler!"
+    ],
+    [
+     153.86,
+     "Well done."
+    ],
+    [
+     155.54,
+     "Now let's make a sentence."
+    ],
+    [
+     157.5,
+     "The door is tall."
+    ],
+    [
+     160.13,
+     "The door is tall."
+    ],
+    [
+     164.53,
+     "How long is the table?"
+    ],
+    [
+     166.84,
+     "Your turn."
+    ],
+    [
+     167.58,
+     "How long is the table?"
+    ],
+    [
+     172.57,
+     "Yes!"
+    ],
+    [
+     172.9,
+     "How long is the table?"
+    ],
+    [
+     175.68,
+     "It's six hands long."
+    ],
+    [
+     178.23,
+     "Your turn."
+    ],
+    [
+     179.01,
+     "It's six hands long."
+    ],
+    [
+     183.92,
+     "Yes!"
+    ],
+    [
+     184.28,
+     "It's six hands long."
+    ],
+    [
+     187.03,
+     "I use a ruler."
+    ],
+    [
+     188.99,
+     "Your turn."
+    ],
+    [
+     189.85,
+     "I use a ruler."
+    ],
+    [
+     194.4,
+     "Yes!"
+    ],
+    [
+     194.83,
+     "I use a ruler."
+    ],
+    [
+     197.3,
+     "Listen and point."
+    ],
+    [
+     198.54,
+     "Where is the picture?"
+    ],
+    [
+     200.63,
+     "Point to the ruler."
+    ],
+    [
+     202.11,
+     "The ruler."
+    ],
+    [
+     204.84,
+     "Here it is!"
+    ],
+    [
+     205.82,
+     "The ruler."
+    ],
+    [
+     207.26,
+     "Point to hands."
+    ],
+    [
+     208.77,
+     "Hands."
+    ],
+    [
+     211.32,
+     "Here it is!"
+    ],
+    [
+     212.57,
+     "Hands."
+    ],
+    [
+     213.8,
+     "Point to feet."
+    ],
+    [
+     215.24,
+     "Feet."
+    ],
+    [
+     217.7,
+     "Here it is!"
+    ],
+    [
+     218.94,
+     "Feet."
+    ],
+    [
+     220.05,
+     "Point to steps."
+    ],
+    [
+     221.55,
+     "Steps."
+    ],
+    [
+     224.11,
+     "Here it is!"
+    ],
+    [
+     225.31,
+     "Steps."
+    ],
+    [
+     226.52,
+     "Point to tall."
+    ],
+    [
+     227.92,
+     "Tall."
+    ],
+    [
+     230.37,
+     "Here it is!"
+    ],
+    [
+     231.59,
+     "Tall."
+    ],
+    [
+     232.7,
+     "Point to short."
+    ],
+    [
+     234.15,
+     "Short."
+    ],
+    [
+     236.69,
+     "Here it is!"
+    ],
+    [
+     237.86,
+     "Short."
+    ],
+    [
+     239.05,
+     "Now listen to a little story."
+    ],
+    [
+     241.21,
+     "Long ago, people didn't have rulers."
+    ],
+    [
+     244.45,
+     "Say it with me."
+    ],
+    [
+     245.57,
+     "Long ago, people didn't have rulers."
+    ],
+    [
+     251.2,
+     "They measured with their hands and feet."
+    ],
+    [
+     254.31,
+     "Say it with me."
+    ],
+    [
+     255.45,
+     "They measured with their hands and feet."
+    ],
+    [
+     261.43,
+     "A horse was ‘fifteen hands’ tall."
+    ],
+    [
+     263.84,
+     "A room was ‘ten steps’ long."
+    ],
+    [
+     266.43,
+     "Say it with me."
+    ],
+    [
+     267.52,
+     "A horse was ‘fifteen hands’ tall."
+    ],
+    [
+     269.92,
+     "A room was ‘ten steps’ long."
+    ],
+    [
+     274.91,
+     "But big people have big hands, and small people have small hands!"
+    ],
+    [
+     280.39,
+     "Say it with me."
+    ],
+    [
+     281.5,
+     "But big people have big hands, and small people have small hands!"
+    ],
+    [
+     289.26,
+     "Now we use rulers."
+    ],
+    [
+     290.61,
+     "A ruler is the same for everyone."
+    ],
+    [
+     293.62,
+     "Say it with me."
+    ],
+    [
+     294.75,
+     "Now we use rulers."
+    ],
+    [
+     296.1,
+     "A ruler is the same for everyone."
+    ],
+    [
+     301.54,
+     "One more question."
+    ],
+    [
+     302.93,
+     "Pause the video and choose."
+    ],
+    [
+     306.42,
+     "Rulers!"
+    ],
+    [
+     307.22,
+     "Well done."
+    ],
+    [
+     308.9,
+     "Let's say all our words again."
+    ],
+    [
+     311.48,
+     "Ruler!"
+    ],
+    [
+     314.17,
+     "Hands!"
+    ],
+    [
+     317.0,
+     "Feet!"
+    ],
+    [
+     319.6,
+     "Steps!"
+    ],
+    [
+     322.37,
+     "Tall!"
+    ],
+    [
+     325.1,
+     "Short!"
+    ],
+    [
+     327.81,
+     "One more time!"
+    ],
+    [
+     329.69,
+     "Ruler!"
+    ],
+    [
+     332.29,
+     "Hands!"
+    ],
+    [
+     334.82,
+     "Feet!"
+    ],
+    [
+     337.22,
+     "Steps!"
+    ],
+    [
+     340.17,
+     "Tall!"
+    ],
+    [
+     343.06,
+     "Short!"
+    ],
+    [
+     345.56,
+     "What did we learn today?"
+    ],
+    [
+     347.83,
+     "New words: ruler, hands, feet, steps, tall, short."
+    ],
+    [
+     351.93,
+     "We said: The door is tall."
+    ],
+    [
+     354.66,
+     "And we read: Measuring long ago."
+    ],
+    [
+     357.57,
+     "You did a great job!"
+    ],
+    [
+     359.03,
+     "Goodbye!"
+    ],
+    [
+     359.61,
+     "See you next time!"
+    ],
+    [
+     362.07,
+     "Well done, shining star! Now practise lesson 5.3 on Camday."
+    ]
+   ],
+   "times": {
+    "5.3-k1": 152.14,
+    "5.3-k2": 305.37
+   },
+   "chapters": [
+    [
+     7.86,
+     "How long is it?"
+    ],
+    [
+     14.27,
+     "Ruler"
+    ],
+    [
+     33.55,
+     "Hands"
+    ],
+    [
+     52.75,
+     "Feet"
+    ],
+    [
+     71.36,
+     "Say them again"
+    ],
+    [
+     82.22,
+     "Steps"
+    ],
+    [
+     101.15,
+     "Tall"
+    ],
+    [
+     119.32,
+     "Short"
+    ],
+    [
+     137.51,
+     "Say them again"
+    ],
+    [
+     148.49,
+     "Quick check"
+    ],
+    [
+     155.29,
+     "How long is…? It's … long."
+    ],
+    [
+     164.28,
+     "Say it with me"
+    ],
+    [
+     175.43,
+     "Say it with me"
+    ],
+    [
+     186.78,
+     "Say it with me"
+    ],
+    [
+     197.05,
+     "Listen and point"
+    ],
+    [
+     238.8,
+     "Measuring long ago"
+    ],
+    [
+     250.95,
+     "Measuring long ago"
+    ],
+    [
+     261.18,
+     "Measuring long ago"
+    ],
+    [
+     274.66,
+     "Measuring long ago"
+    ],
+    [
+     289.01,
+     "Measuring long ago"
+    ],
+    [
+     301.29,
+     "Your turn"
+    ],
+    [
+     308.65,
+     "All our words"
+    ],
+    [
+     345.31,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "5.3-k1": 137.51,
+    "5.3-k2": 289.01
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
