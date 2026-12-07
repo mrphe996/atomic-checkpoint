@@ -427905,6 +427905,850 @@
    },
    "up": true,
    "burned": true
+  },
+  "7.2": {
+   "src": "media/mv/e2/7-2.mp4?v=18359369",
+   "poster": "media/mv/e2/7-2_poster.jpg",
+   "srt": "media/mv/e2/7-2.srt",
+   "dur": 370.47,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.55,
+     "I'm Wally."
+    ],
+    [
+     3.4,
+     "Stage 2 English."
+    ],
+    [
+     4.75,
+     "Lesson 7.2: Plants."
+    ],
+    [
+     7.66,
+     "Hello!"
+    ],
+    [
+     8.15,
+     "Today we learn: Plants."
+    ],
+    [
+     10.55,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     14.01,
+     "Look!"
+    ],
+    [
+     14.7,
+     "A seed."
+    ],
+    [
+     16.22,
+     "Seed."
+    ],
+    [
+     16.86,
+     "Seed."
+    ],
+    [
+     17.49,
+     "Seed."
+    ],
+    [
+     19.28,
+     "Say it with me."
+    ],
+    [
+     20.78,
+     "Seed!"
+    ],
+    [
+     24.04,
+     "Again!"
+    ],
+    [
+     24.96,
+     "Seed!"
+    ],
+    [
+     28.48,
+     "Great!"
+    ],
+    [
+     28.93,
+     "A small thing that grows into a plant."
+    ],
+    [
+     31.76,
+     "Seed!"
+    ],
+    [
+     33.28,
+     "Look!"
+    ],
+    [
+     34.04,
+     "Roots."
+    ],
+    [
+     35.51,
+     "Roots."
+    ],
+    [
+     36.17,
+     "Roots."
+    ],
+    [
+     36.83,
+     "Roots."
+    ],
+    [
+     38.64,
+     "Say it with me."
+    ],
+    [
+     40.09,
+     "Roots!"
+    ],
+    [
+     43.42,
+     "Again!"
+    ],
+    [
+     44.27,
+     "Roots!"
+    ],
+    [
+     47.87,
+     "Great!"
+    ],
+    [
+     48.33,
+     "The parts of a plant under the ground."
+    ],
+    [
+     51.25,
+     "Roots!"
+    ],
+    [
+     52.87,
+     "Look!"
+    ],
+    [
+     53.53,
+     "A leaf."
+    ],
+    [
+     55.0,
+     "Leaf."
+    ],
+    [
+     55.52,
+     "Leaf."
+    ],
+    [
+     56.03,
+     "Leaf."
+    ],
+    [
+     57.69,
+     "Say it with me."
+    ],
+    [
+     59.15,
+     "Leaf!"
+    ],
+    [
+     62.39,
+     "Again!"
+    ],
+    [
+     63.34,
+     "Leaf!"
+    ],
+    [
+     66.88,
+     "Great!"
+    ],
+    [
+     67.34,
+     "A flat green part of a plant."
+    ],
+    [
+     69.55,
+     "Leaf!"
+    ],
+    [
+     71.08,
+     "Let's say them again."
+    ],
+    [
+     73.32,
+     "Seed!"
+    ],
+    [
+     76.38,
+     "Roots!"
+    ],
+    [
+     79.38,
+     "Leaf!"
+    ],
+    [
+     82.4,
+     "Look!"
+    ],
+    [
+     83.02,
+     "A flower."
+    ],
+    [
+     84.69,
+     "Flower."
+    ],
+    [
+     85.41,
+     "Flower."
+    ],
+    [
+     86.13,
+     "Flower."
+    ],
+    [
+     87.99,
+     "Say it with me."
+    ],
+    [
+     89.39,
+     "Flower!"
+    ],
+    [
+     92.79,
+     "Again!"
+    ],
+    [
+     93.62,
+     "Flower!"
+    ],
+    [
+     97.32,
+     "Great!"
+    ],
+    [
+     97.79,
+     "The pretty part of a plant."
+    ],
+    [
+     99.86,
+     "Flower!"
+    ],
+    [
+     101.55,
+     "Look!"
+    ],
+    [
+     102.26,
+     "A tree."
+    ],
+    [
+     103.8,
+     "Tree."
+    ],
+    [
+     104.44,
+     "Tree."
+    ],
+    [
+     105.08,
+     "Tree."
+    ],
+    [
+     106.88,
+     "Say it with me."
+    ],
+    [
+     108.34,
+     "Tree!"
+    ],
+    [
+     111.58,
+     "Again!"
+    ],
+    [
+     112.5,
+     "Tree!"
+    ],
+    [
+     116.02,
+     "Great!"
+    ],
+    [
+     116.51,
+     "A very big plant."
+    ],
+    [
+     117.89,
+     "Tree!"
+    ],
+    [
+     119.45,
+     "Look!"
+    ],
+    [
+     120.06,
+     "The sun."
+    ],
+    [
+     121.58,
+     "Sun."
+    ],
+    [
+     122.19,
+     "Sun."
+    ],
+    [
+     122.79,
+     "Sun."
+    ],
+    [
+     124.54,
+     "Say it with me."
+    ],
+    [
+     126.12,
+     "Sun!"
+    ],
+    [
+     129.29,
+     "Again!"
+    ],
+    [
+     130.29,
+     "Sun!"
+    ],
+    [
+     133.7,
+     "Great!"
+    ],
+    [
+     134.19,
+     "It gives plants light."
+    ],
+    [
+     135.99,
+     "Sun!"
+    ],
+    [
+     137.46,
+     "Let's say them again."
+    ],
+    [
+     139.71,
+     "Flower!"
+    ],
+    [
+     142.61,
+     "Tree!"
+    ],
+    [
+     145.58,
+     "Sun!"
+    ],
+    [
+     148.43,
+     "Quick check."
+    ],
+    [
+     149.39,
+     "Pause the video and choose."
+    ],
+    [
+     152.94,
+     "Seed!"
+    ],
+    [
+     153.57,
+     "Well done."
+    ],
+    [
+     155.37,
+     "Now let's make a sentence."
+    ],
+    [
+     157.31,
+     "A seed grows into a plant."
+    ],
+    [
+     160.59,
+     "A seed grows into a plant."
+    ],
+    [
+     165.51,
+     "Plants need water and sun."
+    ],
+    [
+     168.31,
+     "Your turn."
+    ],
+    [
+     169.07,
+     "Plants need water and sun."
+    ],
+    [
+     174.39,
+     "Yes!"
+    ],
+    [
+     174.7,
+     "Plants need water and sun."
+    ],
+    [
+     177.66,
+     "A seed grows into a plant."
+    ],
+    [
+     180.32,
+     "Your turn."
+    ],
+    [
+     181.06,
+     "A seed grows into a plant."
+    ],
+    [
+     186.34,
+     "Yes!"
+    ],
+    [
+     186.65,
+     "A seed grows into a plant."
+    ],
+    [
+     189.57,
+     "The roots drink water."
+    ],
+    [
+     192.23,
+     "Your turn."
+    ],
+    [
+     192.95,
+     "The roots drink water."
+    ],
+    [
+     197.9,
+     "Yes!"
+    ],
+    [
+     198.22,
+     "The roots drink water."
+    ],
+    [
+     200.94,
+     "Listen and point."
+    ],
+    [
+     202.22,
+     "Where is the picture?"
+    ],
+    [
+     204.36,
+     "Point to the seed."
+    ],
+    [
+     205.84,
+     "The seed."
+    ],
+    [
+     208.53,
+     "Here it is!"
+    ],
+    [
+     209.56,
+     "The seed."
+    ],
+    [
+     210.95,
+     "Point to roots."
+    ],
+    [
+     212.46,
+     "Roots."
+    ],
+    [
+     215.02,
+     "Here it is!"
+    ],
+    [
+     216.23,
+     "Roots."
+    ],
+    [
+     217.45,
+     "Point to the leaf."
+    ],
+    [
+     218.85,
+     "The leaf."
+    ],
+    [
+     221.5,
+     "Here it is!"
+    ],
+    [
+     222.5,
+     "The leaf."
+    ],
+    [
+     223.86,
+     "Point to the flower."
+    ],
+    [
+     225.35,
+     "The flower."
+    ],
+    [
+     228.12,
+     "Here it is!"
+    ],
+    [
+     229.11,
+     "The flower."
+    ],
+    [
+     230.64,
+     "Point to the tree."
+    ],
+    [
+     232.12,
+     "The tree."
+    ],
+    [
+     234.81,
+     "Here it is!"
+    ],
+    [
+     235.86,
+     "The tree."
+    ],
+    [
+     237.27,
+     "Point to the sun."
+    ],
+    [
+     238.78,
+     "The sun."
+    ],
+    [
+     241.43,
+     "Here it is!"
+    ],
+    [
+     242.52,
+     "The sun."
+    ],
+    [
+     243.86,
+     "Now listen to a little story."
+    ],
+    [
+     245.96,
+     "First, I put a little seed in the soil."
+    ],
+    [
+     249.34,
+     "Say it with me."
+    ],
+    [
+     250.42,
+     "First, I put a little seed in the soil."
+    ],
+    [
+     256.17,
+     "I give it water every day."
+    ],
+    [
+     258.06,
+     "The sun shines on it."
+    ],
+    [
+     260.14,
+     "Say it with me."
+    ],
+    [
+     261.24,
+     "I give it water every day."
+    ],
+    [
+     263.13,
+     "The sun shines on it."
+    ],
+    [
+     267.61,
+     "The roots grow down under the ground."
+    ],
+    [
+     270.46,
+     "They drink water."
+    ],
+    [
+     272.32,
+     "Say it with me."
+    ],
+    [
+     273.45,
+     "The roots grow down under the ground."
+    ],
+    [
+     276.25,
+     "They drink water."
+    ],
+    [
+     280.49,
+     "A green stem grows up, and then some leaves."
+    ],
+    [
+     284.24,
+     "Say it with me."
+    ],
+    [
+     285.32,
+     "A green stem grows up, and then some leaves."
+    ],
+    [
+     291.43,
+     "At the end, a pretty flower opens."
+    ],
+    [
+     293.89,
+     "Hello, flower!"
+    ],
+    [
+     295.45,
+     "Say it with me."
+    ],
+    [
+     296.55,
+     "At the end, a pretty flower opens."
+    ],
+    [
+     299.06,
+     "Hello, flower!"
+    ],
+    [
+     303.04,
+     "One more question."
+    ],
+    [
+     304.44,
+     "Pause the video and choose."
+    ],
+    [
+     307.95,
+     "In the soil!"
+    ],
+    [
+     309.04,
+     "Well done."
+    ],
+    [
+     310.5,
+     "Let's say all our words again."
+    ],
+    [
+     313.2,
+     "Seed!"
+    ],
+    [
+     316.02,
+     "Roots!"
+    ],
+    [
+     318.87,
+     "Leaf!"
+    ],
+    [
+     321.64,
+     "Flower!"
+    ],
+    [
+     324.38,
+     "Tree!"
+    ],
+    [
+     327.09,
+     "Sun!"
+    ],
+    [
+     329.79,
+     "One more time!"
+    ],
+    [
+     331.62,
+     "Seed!"
+    ],
+    [
+     334.2,
+     "Roots!"
+    ],
+    [
+     336.85,
+     "Leaf!"
+    ],
+    [
+     339.29,
+     "Flower!"
+    ],
+    [
+     341.85,
+     "Tree!"
+    ],
+    [
+     344.33,
+     "Sun!"
+    ],
+    [
+     347.1,
+     "What did we learn today?"
+    ],
+    [
+     349.58,
+     "New words: seed, roots, leaf, flower, tree, sun."
+    ],
+    [
+     353.56,
+     "We said: A seed grows into a plant."
+    ],
+    [
+     356.61,
+     "And we read: How a plant grows."
+    ],
+    [
+     359.44,
+     "You did a great job!"
+    ],
+    [
+     360.94,
+     "Goodbye!"
+    ],
+    [
+     361.54,
+     "See you next time!"
+    ],
+    [
+     364.05,
+     "Well done, shining star! Now practise lesson 7.2 on Camday."
+    ]
+   ],
+   "times": {
+    "7.2-k1": 151.89,
+    "7.2-k2": 306.9
+   },
+   "chapters": [
+    [
+     7.42,
+     "Plants"
+    ],
+    [
+     13.76,
+     "Seed"
+    ],
+    [
+     33.03,
+     "Roots"
+    ],
+    [
+     52.62,
+     "Leaf"
+    ],
+    [
+     70.83,
+     "Say them again"
+    ],
+    [
+     82.15,
+     "Flower"
+    ],
+    [
+     101.3,
+     "Tree"
+    ],
+    [
+     119.2,
+     "Sun"
+    ],
+    [
+     137.21,
+     "Say them again"
+    ],
+    [
+     148.19,
+     "Quick check"
+    ],
+    [
+     155.12,
+     "Plants need…"
+    ],
+    [
+     165.26,
+     "Say it with me"
+    ],
+    [
+     177.41,
+     "Say it with me"
+    ],
+    [
+     189.32,
+     "Say it with me"
+    ],
+    [
+     200.69,
+     "Listen and point"
+    ],
+    [
+     243.61,
+     "How a plant grows"
+    ],
+    [
+     255.92,
+     "How a plant grows"
+    ],
+    [
+     267.37,
+     "How a plant grows"
+    ],
+    [
+     280.24,
+     "How a plant grows"
+    ],
+    [
+     291.19,
+     "How a plant grows"
+    ],
+    [
+     302.79,
+     "Your turn"
+    ],
+    [
+     310.25,
+     "All our words"
+    ],
+    [
+     346.86,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "7.2-k1": 137.21,
+    "7.2-k2": 291.19
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
