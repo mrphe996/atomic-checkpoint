@@ -1212,7 +1212,7 @@
     // background music (the app's own generated music), kept quiet under Puddle and the book recordings; it stops when the room is left
     const M = window.Islands && Islands.music, music = M && { get on() { return M.on; },
       toggle() { if (M.on) M.stop(); else if (M.start()) M.duck(true); setMusicPref(M.on); }, auto() { if (musicPref() && !M.on && M.start()) M.duck(true); } };
-    T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), save: () => Core.persist(), back: leave, music });
+    T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), save: () => Core.persist(), back: leave, music, finished: () => { if (journeyDue('unit')) leave(); } });
   }
   function viewFocusPractice(s) {
     if (Core.STAGE === 21 && window.CamTap) return viewTapRoom(s);   // ESL Stage 1: one listen-and-tap room (book audio, read, say)
@@ -1720,6 +1720,21 @@
      Mission islands keep their stars in the lesson's own saved state (video[sid].game), so they follow the learner like any other progress. */
   const isleKey = n => Core.unitId(n);
   const unitState = n => n === Core.UNO ? st : Object.assign({ video: {}, items: {}, stopsWrong: {} }, (Core.S.states || {})[isleKey(n)] || {});
+  // The journey moment (world-map stages 1–6): once a lesson's video and practice are done (2 stars; games do not count) or a Unit Test is passed,
+  // the map opens by itself and the guide hops to the island and pins its stars. hopStore = what the map has already shown.
+  const hopKey = () => `camday.isleHop.${Core.STAGE}.${st && st.id}`;
+  const hopStore = () => { try { return JSON.parse(localStorage.getItem(hopKey()) || 'null'); } catch (e) { return null; } };
+  const saveHop = S => { try { localStorage.setItem(hopKey(), JSON.stringify(S)); } catch (e) { } };
+  const hopSnap = units => ({ l: Object.fromEntries(units.flatMap(u => u.lessons).map(l => [l.id, l.stars])), t: Object.fromEntries(units.filter(u => u.testDone).map(u => [u.n, 1])) });
+  function journeyDue(r) {
+    const W = window.Islands && st && !isGuest() && Islands.world(Core.STAGE); if (!W || !C || !C.sections) return false;
+    const S = hopStore(), us = unitState(Core.UNO);
+    const stars = s => lessonStars(W, s, us).v.filter(Boolean).length;
+    if (!S) { if (/^(v|ex)-/.test(r)) saveHop({ l: Object.fromEntries(C.sections.map(s => [s.id, stars(s)])), t: (st.results || {})[isleKey(Core.UNO)] ? { [Core.UNO]: 1 } : {} }); return false; }   // first lesson visit: start counting from here
+    if (!['unit', 'home', 'result'].includes(r) && !/^v-/.test(r)) return false;
+    if ((st.results || {})[isleKey(Core.UNO)] && !S.t[Core.UNO]) return true;
+    return C.sections.some(s => !W.missions.includes(s.id) && stars(s) >= 2 && (S.l[s.id] || 0) < 2);
+  }
   function lessonStars(W, s, us) {
     if (W.missions.includes(s.id)) { const g = ((us.video || {})[s.id] || {}).game || {}; const v = (g.s || [0, 0, 0]).map(Boolean); return { v, mission: true, g }; }
     const v = [Core.videoDone(us, s), !Core.reqLeft(us, s).length, (s.adv || []).length ? s.adv.every(q => ((us.items || {})[q.id] || {}).done) : !(s.prac || []).some(q => !((us.items || {})[q.id] || {}).done)];
@@ -1784,6 +1799,36 @@
     sea.querySelectorAll('[data-treasure]').forEach(g => onKey(g, () => treasure.claimed ? celebrate() : openTreasure()));
     sea.querySelectorAll('.clu').forEach(g => onKey(g, () => report(units.find(u => u.n === +g.dataset.unit))));
     requestAnimationFrame(() => { if (treasure.claimed) centre('#treasure', 'auto'); else if (here && got) centre('#isle-' + here.id.replace('.', '-'), 'auto'); });
+    // the journey moment: the guide hops to each island finished since the map last showed it and pins the new stars; a passed Unit Test sails on to the next unit's introduction
+    { const S = hopStore(); saveHop(hopSnap(units));
+      const ev = []; if (S) units.forEach((u, ui) => { u.lessons.forEach(l => { if (!l.mission && l.stars > (S.l[l.id] || 0)) ev.push({ L: l, from: S.l[l.id] || 0 }); }); if (u.testDone && !S.t[u.n]) ev.push({ u, next: units[ui + 1] }); });
+      if (ev.length) setTimeout(() => hopAlong(ev), 500); }
+    async function hopAlong(ev) {
+      while (document.querySelector('.storyov')) await new Promise(r => setTimeout(r, 400));   // after the world's story or a dialog
+      if (!sea.isConnected) return;
+      const svg = sea.querySelector('svg'), quick = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = ms => new Promise(r => setTimeout(r, quick ? 0 : ms));
+      const at = sel => { const g = sea.querySelector(sel), m0 = g && /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(g.getAttribute('transform')); return m0 ? [+m0[1], +m0[2] - 40] : null; };
+      const isl = l => '#isle-' + l.id.replace('.', '-');
+      ev.forEach(e => { if (e.L) for (let k = e.from; k < e.L.stars; k++) { const p = sea.querySelector(`${isl(e.L)} .isle-pic path[transform="translate(${[-26, 0, 26][k]} 58)"]`); if (p) { p.setAttribute('fill', '#FFFFFF'); p.classList.add('hopstar'); } } });   // new stars wait to be pinned
+      const first = ev[0].L ? all[all.indexOf(ev[0].L) - 1] : null;
+      let pos = (first && at(isl(first))) || (ev[0].L ? at(isl(ev[0].L)) : at('#exp-' + ev[0].u.n));
+      const hop = document.createElementNS('http://www.w3.org/2000/svg', 'g'); hop.setAttribute('class', 'hopper'); hop.innerHTML = `<g class="hopbody">${Islands.turtle(1.25, W)}</g>`;
+      const put = p => hop.setAttribute('transform', `translate(${p[0]} ${p[1]})`); put(pos); svg.append(hop);
+      const jump = async to => { if (!to) return; centre(`.hopper`); await wait(350);
+        const [x0, y0] = pos, [x1, y1] = to, top = Math.min(y0, y1) - 110, n = 24, ms = quick ? 0 : 900;
+        if (ms) await new Promise(res => { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms), x = x0 + (x1 - x0) * k, y = (1 - k) * (1 - k) * y0 + 2 * (1 - k) * k * top + k * k * y1; put([x, y]); if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+        pos = to; put(pos); hop.classList.remove('land'); void hop.getBBox(); hop.classList.add('land'); };
+      for (const e of ev) {
+        if (e.L) { centre(isl(e.L)); await wait(500); await jump(at(isl(e.L)));
+          for (const p of sea.querySelectorAll(`${isl(e.L)} .hopstar`)) { p.setAttribute('fill', '#FFE555'); p.classList.remove('hopstar'); p.classList.add('starpop'); chime(); await wait(380); }
+          await wait(400); }
+        else { centre('#exp-' + e.u.n); await wait(500); await jump(at('#exp-' + e.u.n)); sea.querySelector('#exp-' + e.u.n).classList.add('starpop'); chime(); await wait(900);
+          if (e.next) { const L0 = e.next.lessons[0]; centre(isl(L0)); await wait(500); await jump(at(isl(L0))); await wait(500); report(e.next); } }
+      }
+      const nx = here && !treasure.claimed ? here : null; if (nx && !ev.some(e => e.u)) { centre(isl(nx)); }
+    }
+    function chime() { try { const AC = window.AudioContext || window.webkitAudioContext; const a = chime.ctx = chime.ctx || new AC(), t = a.currentTime;
+      [880, 1320].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(0.0001, t + i * .08); g.gain.exponentialRampToValueAtTime(0.18, t + i * .08 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * .08 + .45); o.connect(g); g.connect(a.destination); o.start(t + i * .08); o.stop(t + i * .08 + .5); }); } catch (e) { } }
     m.append(el('details', { class: 'card isle-list' }, el('summary', {}, 'Course details: every unit, time and Unit Test result'), await stageTable()));
     Core.loadFinal().then(F => { if (F) m.append(finalCard(F, Core.levelInfo())); });
     // tap a picture = start learning: a mission island opens its mission, any other island opens the lesson (or its practice once the lesson is done)
@@ -2642,7 +2687,7 @@
   function journeyResult(m) {
     const W = window.Islands && Islands.world(Core.STAGE); if (!W) return;
     const us = Core.INDEX.units.filter(u => u.ready), i = us.findIndex(u => u.n === Core.UNO), all = us.every(u => (st.results || {})[Core.unitId(u.n)]);
-    if (!all) return;
+    if (!all) { setTimeout(() => { if (location.hash === '#result' && journeyDue('result')) go('stage-' + Core.STAGE); }, 4000); return; }   // the map: the guide sails on to the next unit
     let seen = false; try { seen = localStorage.getItem(`camday.isleWin.${Core.STAGE}.${st.id}`) === '1'; } catch (e) { }
     m.append(el('section', { class: 'card done bdnew', id: 'journeyEnd' }, el('span', { html: Islands.journeyBadge(W, true) }),
       el('div', {}, el('span', { class: 'eyebrow' }, `JOURNEY COMPLETE · ${Islands.subjName(W).toUpperCase()} STAGE ${Core.stageNo(Core.STAGE)} BADGE`), el('h2', { style: 'margin:2px 0 6px' }, W.title.replace(/^\w+ Explorers: /, '')), el('p', { style: 'margin:0 0 10px' }, seen ? 'You finished every expedition and found the treasure.' : 'You finished every expedition! Your guide is waiting at the treasure…'),
@@ -3396,6 +3441,7 @@
     const um = r.match(/^u-(\d+)$/) || r.match(/^(?:v|ex|ws|lab|gm|isle)-(\d+)-\d+$/);
     if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { location.replace('#home'); return; } if (seq !== renderSeq) return; }
     C = Core.C; st = Core.cur(); if (/^u-\d+$/.test(r)) r = 'unit';
+    if (journeyDue(r)) { location.replace('#stage-' + Core.STAGE); return; }   // a finished lesson or Unit Test: the map shows it first
     document.body.classList.toggle('young', !!(C && C.unit && C.unit.young));
     document.body.classList.toggle('tiny', !!(C && C.unit && C.unit.tiny));   // Stages 1–2: picture lessons, questions read aloud   // Stages 3–4: bigger, simpler question cards
     if (r !== 'test' && !/^(fx|cpx|chx)-/.test(r)) UI.testOn = false;

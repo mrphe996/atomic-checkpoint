@@ -2384,3 +2384,10 @@ body:has(.isle-sea){overflow-x:hidden}
 .exsubmit{min-height:52px;justify-content:center}
 @media (max-width:720px){.exstats{grid-template-columns:repeat(2,minmax(0,1fr))}.exintro>*:not(.exhero){margin-left:18px;margin-right:18px}.exhero{padding:24px 18px}.exhero-art{display:none}.exstart{margin:20px 18px 26px!important}.exnav{position:static}}
 .exi svg{width:24px;height:24px}.exhero-art svg{max-width:84px;max-height:84px}
+/* the journey moment on the world map: the guide hops island to island and pins the new stars */
+.hopper{pointer-events:none}
+.hopper.land .hopbody{animation:hopLand .45s ease-out}
+@keyframes hopLand{0%{transform:scale(1.15,.8)}60%{transform:scale(.95,1.08)}100%{transform:scale(1)}}
+.isle-map .starpop{animation:starPop .6s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+@keyframes starPop{0%{scale:.2}60%{scale:1.6}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){.hopper.land .hopbody,.isle-map .starpop{animation:none}}

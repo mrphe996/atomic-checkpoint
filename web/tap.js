@@ -124,6 +124,7 @@
       const a = host.querySelector('.tp-again'); if (a) a.onclick = () => { firstRound = false; list = help; qi = 0; show(); };
       host.querySelector('.tp-home').onclick = () => { hush(); o.back(); };
       await say(help.length && firstRound ? 'Well done! You did it! Let\'s play these again.' : 'Super! You found them all!');
+      if (o.finished && host.querySelector('.tp-end')) setTimeout(() => host.querySelector('.tp-end') && o.finished(), 1200);   // a finished lesson: on to the map
     }
     function stop() { turn++; hush(); dropHand(); if (recr && recr.state === 'recording') recr.stop(); }
     return { stop };

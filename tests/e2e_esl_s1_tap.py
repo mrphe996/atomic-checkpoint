@@ -44,6 +44,13 @@ with sync_playwright() as p:
     ok(pg.query_selector('.tp-room') is None and pg.evaluate('location.hash') == '#u-1', 'S4 The home button leaves the room')
     pg.evaluate("location.hash='ex-1-1'"); pg.wait_for_timeout(2000); pg.click('.tp-x'); pg.wait_for_timeout(1200)
     ok(pg.query_selector('.tp-room') is None and pg.evaluate('location.hash') == '#u-1', 'S8e The X button leaves the lesson')
+    # the journey moment: a lesson with its video and practice done opens the map by itself; Puddle hops there and pins the stars
+    pg.evaluate("location.hash='home'"); pg.wait_for_timeout(1200)
+    pg.evaluate("""(()=>{ const st=Core.cur(); localStorage.setItem('camday.isleStory.21.'+st.id,'1'); const hk='camday.isleHop.21.'+st.id, H=JSON.parse(localStorage.getItem(hk)); H.l['1.2']=0; localStorage.setItem(hk, JSON.stringify(H)); const s=Core.sec('1.2'); Core.vstate(st,'1.2').completed=true; s.stops=[]; s.req.forEach(q=>{ st.items[q.id]={done:true,ok:true,tries:1,score:1}; }); Core.persist(); location.hash='u-1'; })()""")
+    pg.wait_for_timeout(1500); h = pg.evaluate('location.hash'); pg.wait_for_timeout(3500)
+    ok(h == '#stage-21' and pg.query_selector('.hopper') is not None and pg.query_selector('#isle-1-2 .starpop') is not None, f'S9 A finished lesson opens the map by itself: the guide hops to it and pins its stars ({h})')
+    pg.evaluate("location.hash='u-1'"); pg.wait_for_timeout(1500)
+    ok(pg.evaluate('location.hash') == '#u-1', 'S9b It shows once: the unit page opens normally afterwards')
     t = pg.evaluate("""(async()=>{ const c = await fetch('content/stage21-unit01.json').then(r => r.json()); return [c.sections.length, JSON.stringify(c.tests || {}).includes('"ok":true')]; })()""")
     ok(t[0] == 7 and not t[1], f'S5 Unit 1 follows the book (Starter + 1.1–1.6) and the Unit Test answers stay off the page')
     # Unit Test: the Stage 1 question card (pictures, the guide's voice, one tap, next question by itself)

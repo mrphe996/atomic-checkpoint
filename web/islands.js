@@ -442,7 +442,7 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
     return s;
   }
   const TITLES = Object.fromEntries([1, 2, 3, 5, 6].map(k => [k, THEMES[k].title]));
-  const talkOf = (world, u) => world.key === 4 ? TALK[u.n] : `${themeOf(world).hi} Welcome to ${u.title}. ${u.blurb || ''}`;
+  const talkOf = (world, u) => world.key === 4 ? TALK[u.n] : `${themeOf(world).hi} Welcome to ${u.title}${/[.!?]$/.test(u.title) ? '' : '.'} ${u.blurb || ''}`;
   const WORLDS = { 4: { key: 4, title: THEMES[4].title, missions: ['5.2', '5.3', '5.6'] } };
   // Maths 11–16 and English 22–26 use the world of their stage level (Stage 3 Maths = the Crystal Mountains), with their own title, treasure and voice clips
   // Maths and English have their own guides (Science keeps the owl, octopus, goat, turtle, robot and fox)
