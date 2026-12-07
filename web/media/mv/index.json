@@ -425329,6 +425329,858 @@
    },
    "up": true,
    "burned": true
+  },
+  "6.6": {
+   "src": "media/mv/e2/6-6.mp4?v=22176499",
+   "poster": "media/mv/e2/6-6_poster.jpg",
+   "srt": "media/mv/e2/6-6.srt",
+   "dur": 379.8,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.55,
+     "I'm Wally."
+    ],
+    [
+     3.4,
+     "Stage 2 English."
+    ],
+    [
+     4.76,
+     "Lesson 6.6: Little Ant."
+    ],
+    [
+     8.02,
+     "Hello!"
+    ],
+    [
+     8.46,
+     "Today we learn: Little Ant."
+    ],
+    [
+     11.01,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     14.2,
+     "Look!"
+    ],
+    [
+     14.9,
+     "An ant."
+    ],
+    [
+     16.42,
+     "Ant."
+    ],
+    [
+     17.0,
+     "Ant."
+    ],
+    [
+     17.58,
+     "Ant."
+    ],
+    [
+     19.31,
+     "Say it with me."
+    ],
+    [
+     20.89,
+     "Ant!"
+    ],
+    [
+     24.07,
+     "Again!"
+    ],
+    [
+     25.08,
+     "Ant!"
+    ],
+    [
+     28.51,
+     "Great!"
+    ],
+    [
+     28.96,
+     "A very small insect."
+    ],
+    [
+     30.47,
+     "Ant!"
+    ],
+    [
+     31.92,
+     "Look!"
+    ],
+    [
+     32.64,
+     "A leaf."
+    ],
+    [
+     34.2,
+     "Leaf."
+    ],
+    [
+     34.81,
+     "Leaf."
+    ],
+    [
+     35.41,
+     "Leaf."
+    ],
+    [
+     37.17,
+     "Say it with me."
+    ],
+    [
+     38.62,
+     "Leaf!"
+    ],
+    [
+     41.86,
+     "Again!"
+    ],
+    [
+     42.78,
+     "Leaf!"
+    ],
+    [
+     46.3,
+     "Great!"
+    ],
+    [
+     46.74,
+     "A flat green part of a plant."
+    ],
+    [
+     48.88,
+     "Leaf!"
+    ],
+    [
+     50.4,
+     "Look!"
+    ],
+    [
+     51.13,
+     "Windy."
+    ],
+    [
+     52.56,
+     "Windy."
+    ],
+    [
+     53.23,
+     "Windy."
+    ],
+    [
+     53.9,
+     "Windy."
+    ],
+    [
+     55.73,
+     "Say it with me."
+    ],
+    [
+     57.16,
+     "Windy!"
+    ],
+    [
+     60.49,
+     "Again!"
+    ],
+    [
+     61.36,
+     "Windy!"
+    ],
+    [
+     64.98,
+     "Great!"
+    ],
+    [
+     65.44,
+     "When the wind blows hard."
+    ],
+    [
+     67.39,
+     "Windy!"
+    ],
+    [
+     69.01,
+     "Let's say them again."
+    ],
+    [
+     71.21,
+     "Ant!"
+    ],
+    [
+     74.01,
+     "Leaf!"
+    ],
+    [
+     76.86,
+     "Windy!"
+    ],
+    [
+     79.76,
+     "Look!"
+    ],
+    [
+     80.42,
+     "A mouse."
+    ],
+    [
+     82.03,
+     "Mouse."
+    ],
+    [
+     82.59,
+     "Mouse."
+    ],
+    [
+     83.16,
+     "Mouse."
+    ],
+    [
+     84.87,
+     "Say it with me."
+    ],
+    [
+     86.1,
+     "Mouse!"
+    ],
+    [
+     89.35,
+     "Again!"
+    ],
+    [
+     90.22,
+     "Mouse!"
+    ],
+    [
+     93.83,
+     "Great!"
+    ],
+    [
+     94.29,
+     "A small grey animal with a long tail."
+    ],
+    [
+     97.12,
+     "Mouse!"
+    ],
+    [
+     98.73,
+     "Look!"
+    ],
+    [
+     99.42,
+     "A cat."
+    ],
+    [
+     100.79,
+     "Cat."
+    ],
+    [
+     101.37,
+     "Cat."
+    ],
+    [
+     101.95,
+     "Cat."
+    ],
+    [
+     103.68,
+     "Say it with me."
+    ],
+    [
+     105.26,
+     "Cat!"
+    ],
+    [
+     108.43,
+     "Again!"
+    ],
+    [
+     109.42,
+     "Cat!"
+    ],
+    [
+     112.83,
+     "Great!"
+    ],
+    [
+     113.28,
+     "A small animal with soft fur."
+    ],
+    [
+     115.46,
+     "Cat!"
+    ],
+    [
+     116.91,
+     "Look!"
+    ],
+    [
+     117.65,
+     "A dog."
+    ],
+    [
+     119.09,
+     "Dog."
+    ],
+    [
+     119.6,
+     "Dog."
+    ],
+    [
+     120.12,
+     "Dog."
+    ],
+    [
+     121.79,
+     "Say it with me."
+    ],
+    [
+     123.22,
+     "Dog!"
+    ],
+    [
+     126.35,
+     "Again!"
+    ],
+    [
+     127.33,
+     "Dog!"
+    ],
+    [
+     130.73,
+     "Great!"
+    ],
+    [
+     131.2,
+     "An animal that barks."
+    ],
+    [
+     132.85,
+     "Dog!"
+    ],
+    [
+     134.32,
+     "Let's say them again."
+    ],
+    [
+     136.57,
+     "Mouse!"
+    ],
+    [
+     139.71,
+     "Cat!"
+    ],
+    [
+     142.56,
+     "Dog!"
+    ],
+    [
+     145.34,
+     "Quick check."
+    ],
+    [
+     146.26,
+     "Pause the video and choose."
+    ],
+    [
+     149.75,
+     "Ant!"
+    ],
+    [
+     150.26,
+     "Well done."
+    ],
+    [
+     152.08,
+     "Now let's make a sentence."
+    ],
+    [
+     153.99,
+     "The cat is stronger than the mouse."
+    ],
+    [
+     157.91,
+     "The cat is stronger than the mouse."
+    ],
+    [
+     163.18,
+     "The wind is stronger than the leaf."
+    ],
+    [
+     166.19,
+     "Your turn."
+    ],
+    [
+     166.93,
+     "The wind is stronger than the leaf."
+    ],
+    [
+     172.86,
+     "Yes!"
+    ],
+    [
+     173.15,
+     "The wind is stronger than the leaf."
+    ],
+    [
+     176.68,
+     "The cat chases the mouse."
+    ],
+    [
+     179.36,
+     "Your turn."
+    ],
+    [
+     180.12,
+     "The cat chases the mouse."
+    ],
+    [
+     185.38,
+     "Yes!"
+    ],
+    [
+     185.69,
+     "The cat chases the mouse."
+    ],
+    [
+     188.63,
+     "Little Ant is brave."
+    ],
+    [
+     191.21,
+     "Your turn."
+    ],
+    [
+     191.94,
+     "Little Ant is brave."
+    ],
+    [
+     196.77,
+     "Yes!"
+    ],
+    [
+     197.13,
+     "Little Ant is brave."
+    ],
+    [
+     199.9,
+     "Listen and point."
+    ],
+    [
+     201.21,
+     "Where is the picture?"
+    ],
+    [
+     203.38,
+     "Point to the ant."
+    ],
+    [
+     204.87,
+     "The ant."
+    ],
+    [
+     207.53,
+     "Here it is!"
+    ],
+    [
+     208.54,
+     "The ant."
+    ],
+    [
+     209.82,
+     "Point to the leaf."
+    ],
+    [
+     211.31,
+     "The leaf."
+    ],
+    [
+     214.0,
+     "Here it is!"
+    ],
+    [
+     215.02,
+     "The leaf."
+    ],
+    [
+     216.41,
+     "Point to windy."
+    ],
+    [
+     217.86,
+     "Windy."
+    ],
+    [
+     220.4,
+     "Here it is!"
+    ],
+    [
+     221.64,
+     "Windy."
+    ],
+    [
+     222.86,
+     "Point to the mouse."
+    ],
+    [
+     224.36,
+     "The mouse."
+    ],
+    [
+     227.1,
+     "Here it is!"
+    ],
+    [
+     228.14,
+     "The mouse."
+    ],
+    [
+     229.64,
+     "Point to the cat."
+    ],
+    [
+     231.06,
+     "The cat."
+    ],
+    [
+     233.68,
+     "Here it is!"
+    ],
+    [
+     234.75,
+     "The cat."
+    ],
+    [
+     236.09,
+     "Point to the dog."
+    ],
+    [
+     237.52,
+     "The dog."
+    ],
+    [
+     240.15,
+     "Here it is!"
+    ],
+    [
+     241.27,
+     "The dog."
+    ],
+    [
+     242.64,
+     "Now listen to a little story."
+    ],
+    [
+     244.76,
+     "On a chilly autumn day, a leaf fell on Little Ant's foot."
+    ],
+    [
+     249.47,
+     "Say it with me."
+    ],
+    [
+     250.53,
+     "On a chilly autumn day, a leaf fell on Little Ant's foot."
+    ],
+    [
+     257.48,
+     "Little Ant asked the wind, ‘Are you strong?"
+    ],
+    [
+     260.57,
+     "Please blow the leaf away!’"
+    ],
+    [
+     263.07,
+     "Say it with me."
+    ],
+    [
+     264.17,
+     "Little Ant asked the wind, ‘Are you strong?"
+    ],
+    [
+     267.33,
+     "Please blow the leaf away!’"
+    ],
+    [
+     272.27,
+     "The wind blew and blew."
+    ],
+    [
+     273.97,
+     "The leaf flew away."
+    ],
+    [
+     275.92,
+     "Say it with me."
+    ],
+    [
+     277.04,
+     "The wind blew and blew."
+    ],
+    [
+     278.76,
+     "The leaf flew away."
+    ],
+    [
+     283.13,
+     "But a mouse said, ‘I am strong!’ And a cat said, ‘I am stronger."
+    ],
+    [
+     287.59,
+     "I chase mice!’"
+    ],
+    [
+     289.12,
+     "Say it with me."
+    ],
+    [
+     290.19,
+     "But a mouse said, ‘I am strong!’ And a cat said, ‘I am stronger."
+    ],
+    [
+     294.75,
+     "I chase mice!’"
+    ],
+    [
+     298.69,
+     "Little Ant laughed."
+    ],
+    [
+     300.14,
+     "‘We are all strong in different ways!’"
+    ],
+    [
+     303.57,
+     "Say it with me."
+    ],
+    [
+     304.63,
+     "Little Ant laughed."
+    ],
+    [
+     305.98,
+     "‘We are all strong in different ways!’"
+    ],
+    [
+     311.63,
+     "One more question."
+    ],
+    [
+     313.04,
+     "Pause the video and choose."
+    ],
+    [
+     316.55,
+     "A leaf!"
+    ],
+    [
+     317.36,
+     "Well done."
+    ],
+    [
+     319.05,
+     "Let's say all our words again."
+    ],
+    [
+     321.9,
+     "Ant!"
+    ],
+    [
+     324.52,
+     "Leaf!"
+    ],
+    [
+     327.22,
+     "Windy!"
+    ],
+    [
+     329.97,
+     "Mouse!"
+    ],
+    [
+     332.91,
+     "Cat!"
+    ],
+    [
+     335.55,
+     "Dog!"
+    ],
+    [
+     338.28,
+     "One more time!"
+    ],
+    [
+     340.1,
+     "Ant!"
+    ],
+    [
+     342.56,
+     "Leaf!"
+    ],
+    [
+     345.06,
+     "Windy!"
+    ],
+    [
+     347.59,
+     "Mouse!"
+    ],
+    [
+     350.46,
+     "Cat!"
+    ],
+    [
+     352.9,
+     "Dog!"
+    ],
+    [
+     355.28,
+     "What did we learn today?"
+    ],
+    [
+     357.95,
+     "New words: ant, leaf, windy, mouse, cat, dog."
+    ],
+    [
+     361.7,
+     "We said: The cat is stronger than the mouse."
+    ],
+    [
+     365.5,
+     "And we read: Little Ant and the wind."
+    ],
+    [
+     368.69,
+     "You did a great job!"
+    ],
+    [
+     370.18,
+     "Goodbye!"
+    ],
+    [
+     370.78,
+     "See you next time!"
+    ],
+    [
+     373.27,
+     "Well done, shining star! Now practise lesson 6.6 on Camday."
+    ]
+   ],
+   "times": {
+    "6.6-k1": 148.7,
+    "6.6-k2": 315.5
+   },
+   "chapters": [
+    [
+     7.77,
+     "Little Ant"
+    ],
+    [
+     13.95,
+     "Ant"
+    ],
+    [
+     31.67,
+     "Leaf"
+    ],
+    [
+     50.15,
+     "Windy"
+    ],
+    [
+     68.76,
+     "Say them again"
+    ],
+    [
+     79.51,
+     "Mouse"
+    ],
+    [
+     98.48,
+     "Cat"
+    ],
+    [
+     116.66,
+     "Dog"
+    ],
+    [
+     134.07,
+     "Say them again"
+    ],
+    [
+     145.09,
+     "Quick check"
+    ],
+    [
+     151.83,
+     "Who is stronger?"
+    ],
+    [
+     162.93,
+     "Say it with me"
+    ],
+    [
+     176.43,
+     "Say it with me"
+    ],
+    [
+     188.38,
+     "Say it with me"
+    ],
+    [
+     199.65,
+     "Listen and point"
+    ],
+    [
+     242.39,
+     "Little Ant and the wind"
+    ],
+    [
+     257.23,
+     "Little Ant and the wind"
+    ],
+    [
+     272.02,
+     "Little Ant and the wind"
+    ],
+    [
+     282.88,
+     "Little Ant and the wind"
+    ],
+    [
+     298.44,
+     "Little Ant and the wind"
+    ],
+    [
+     311.38,
+     "Your turn"
+    ],
+    [
+     318.8,
+     "All our words"
+    ],
+    [
+     355.03,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "6.6-k1": 134.07,
+    "6.6-k2": 298.44
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
