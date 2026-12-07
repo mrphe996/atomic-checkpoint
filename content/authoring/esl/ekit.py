@@ -13,7 +13,7 @@ ykit.TAP.update({"cloze", "repeat"})   # typed gap fills and listen-and-repeat (
 ykit.TAP.add("para")        # the writing task of a lesson: the learner writes their own sentences
 
 NAMES = ["Ali", "Mia", "Sam", "Zara", "Leo", "Ana", "Kim", "Ben", "Noor", "Tom", "Lina", "Omar"]
-TF = {"True": "👍", "False": "👎"}
+TF = {"True": "@symtick", "False": "@symcross"}   # library pictures, not emoji
 
 
 # ------------------------------------------------------------------ lesson format
