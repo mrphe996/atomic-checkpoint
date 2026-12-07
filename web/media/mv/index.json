@@ -401314,9 +401314,9 @@
    "from": "old Stage 2 lesson 2.1: My classroom"
   },
   "1.4": {
-   "src": "media/mv/e2/6-1.mp4?v=8057206",
-   "poster": "media/mv/e2/6-1_poster.jpg",
-   "srt": "media/mv/e2/6-1.srt",
+   "src": "media/mv/e2/0-8.mp4?v=8057206",
+   "poster": "media/mv/e2/0-8_poster.jpg",
+   "srt": "media/mv/e2/0-8.srt",
    "dur": 162.32,
    "captions": [
     [
@@ -402272,9 +402272,9 @@
    "from": "old Stage 2 lesson 1.1: My family"
   },
   "2.2": {
-   "src": "media/mv/e2/5-2.mp4?v=8258723",
-   "poster": "media/mv/e2/5-2_poster.jpg",
-   "srt": "media/mv/e2/5-2.srt",
+   "src": "media/mv/e2/0-7.mp4?v=8258723",
+   "poster": "media/mv/e2/0-7_poster.jpg",
+   "srt": "media/mv/e2/0-7.srt",
    "dur": 164.64,
    "captions": [
     [
@@ -402633,9 +402633,9 @@
    "from": "old Stage 2 lesson 5.2: What are you wearing?"
   },
   "3.2": {
-   "src": "media/mv/e2/4-1.mp4?v=8405972",
-   "poster": "media/mv/e2/4-1_poster.jpg",
-   "srt": "media/mv/e2/4-1.srt",
+   "src": "media/mv/e2/0-4.mp4?v=8405972",
+   "poster": "media/mv/e2/0-4_poster.jpg",
+   "srt": "media/mv/e2/0-4.srt",
    "dur": 175.48,
    "captions": [
     [
@@ -403411,9 +403411,9 @@
    "from": "old Stage 2 lesson 6.2: Let's play a game!"
   },
   "4.5": {
-   "src": "media/mv/e2/5-1.mp4?v=7842753",
-   "poster": "media/mv/e2/5-1_poster.jpg",
-   "srt": "media/mv/e2/5-1.srt",
+   "src": "media/mv/e2/0-6.mp4?v=7842753",
+   "poster": "media/mv/e2/0-6_poster.jpg",
+   "srt": "media/mv/e2/0-6.srt",
    "dur": 161.8,
    "captions": [
     [
@@ -404165,9 +404165,9 @@
    "from": "old Stage 2 lesson 3.2: Wild animals"
   },
   "6.2": {
-   "src": "media/mv/e2/3-1.mp4?v=8088060",
-   "poster": "media/mv/e2/3-1_poster.jpg",
-   "srt": "media/mv/e2/3-1.srt",
+   "src": "media/mv/e2/0-3.mp4?v=8088060",
+   "poster": "media/mv/e2/0-3_poster.jpg",
+   "srt": "media/mv/e2/0-3.srt",
    "dur": 165.6,
    "captions": [
     [
@@ -404534,9 +404534,9 @@
    "from": "old Stage 2 lesson 3.1: Pets"
   },
   "7.4": {
-   "src": "media/mv/e2/4-2.mp4?v=8143800",
-   "poster": "media/mv/e2/4-2_poster.jpg",
-   "srt": "media/mv/e2/4-2.srt",
+   "src": "media/mv/e2/0-5.mp4?v=8143800",
+   "poster": "media/mv/e2/0-5_poster.jpg",
+   "srt": "media/mv/e2/0-5.srt",
    "dur": 163.72,
    "captions": [
     [
@@ -416934,6 +416934,850 @@
    "rev": {
     "4.1-k1": 139.25,
     "4.1-k2": 291.04
+   },
+   "up": true,
+   "burned": true
+  },
+  "4.2": {
+   "src": "media/mv/e2/4-2.mp4?v=18136141",
+   "poster": "media/mv/e2/4-2_poster.jpg",
+   "srt": "media/mv/e2/4-2.srt",
+   "dur": 362.73,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.51,
+     "I'm Wally."
+    ],
+    [
+     3.35,
+     "Stage 2 English."
+    ],
+    [
+     4.68,
+     "Lesson 4.2: Light and shadow."
+    ],
+    [
+     8.39,
+     "Hello!"
+    ],
+    [
+     8.86,
+     "Today we learn: Light and shadow."
+    ],
+    [
+     11.98,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.33,
+     "Look!"
+    ],
+    [
+     15.99,
+     "A torch."
+    ],
+    [
+     17.59,
+     "Torch."
+    ],
+    [
+     18.25,
+     "Torch."
+    ],
+    [
+     18.9,
+     "Torch."
+    ],
+    [
+     20.71,
+     "Say it with me."
+    ],
+    [
+     22.18,
+     "Torch!"
+    ],
+    [
+     25.52,
+     "Again!"
+    ],
+    [
+     26.4,
+     "Torch!"
+    ],
+    [
+     30.03,
+     "Great!"
+    ],
+    [
+     30.51,
+     "A small light you carry."
+    ],
+    [
+     32.41,
+     "Torch!"
+    ],
+    [
+     34.03,
+     "Look!"
+    ],
+    [
+     34.68,
+     "A lamp."
+    ],
+    [
+     36.15,
+     "Lamp."
+    ],
+    [
+     36.77,
+     "Lamp."
+    ],
+    [
+     37.39,
+     "Lamp."
+    ],
+    [
+     39.16,
+     "Say it with me."
+    ],
+    [
+     40.67,
+     "Lamp!"
+    ],
+    [
+     43.93,
+     "Again!"
+    ],
+    [
+     44.83,
+     "Lamp!"
+    ],
+    [
+     48.34,
+     "Great!"
+    ],
+    [
+     48.81,
+     "A light in your home."
+    ],
+    [
+     50.44,
+     "Lamp!"
+    ],
+    [
+     51.97,
+     "Look!"
+    ],
+    [
+     52.77,
+     "Dark."
+    ],
+    [
+     54.11,
+     "Dark."
+    ],
+    [
+     54.71,
+     "Dark."
+    ],
+    [
+     55.31,
+     "Dark."
+    ],
+    [
+     57.06,
+     "Say it with me."
+    ],
+    [
+     58.54,
+     "Dark!"
+    ],
+    [
+     61.78,
+     "Again!"
+    ],
+    [
+     62.57,
+     "Dark!"
+    ],
+    [
+     65.98,
+     "Great!"
+    ],
+    [
+     66.59,
+     "No light."
+    ],
+    [
+     67.5,
+     "Dark!"
+    ],
+    [
+     69.16,
+     "Let's say them again."
+    ],
+    [
+     71.33,
+     "Torch!"
+    ],
+    [
+     74.33,
+     "Lamp!"
+    ],
+    [
+     77.19,
+     "Dark!"
+    ],
+    [
+     80.03,
+     "Look!"
+    ],
+    [
+     80.74,
+     "Bright."
+    ],
+    [
+     82.29,
+     "Bright."
+    ],
+    [
+     82.94,
+     "Bright."
+    ],
+    [
+     83.6,
+     "Bright."
+    ],
+    [
+     85.41,
+     "Say it with me."
+    ],
+    [
+     86.85,
+     "Bright!"
+    ],
+    [
+     90.28,
+     "Again!"
+    ],
+    [
+     91.06,
+     "Bright!"
+    ],
+    [
+     94.72,
+     "Great!"
+    ],
+    [
+     95.22,
+     "Full of light."
+    ],
+    [
+     96.4,
+     "Bright!"
+    ],
+    [
+     98.14,
+     "Look!"
+    ],
+    [
+     98.85,
+     "Hands."
+    ],
+    [
+     100.26,
+     "Hands."
+    ],
+    [
+     100.91,
+     "Hands."
+    ],
+    [
+     101.56,
+     "Hands."
+    ],
+    [
+     103.36,
+     "Say it with me."
+    ],
+    [
+     104.84,
+     "Hands!"
+    ],
+    [
+     108.18,
+     "Again!"
+    ],
+    [
+     109.06,
+     "Hands!"
+    ],
+    [
+     112.69,
+     "Great!"
+    ],
+    [
+     113.15,
+     "You have two of them."
+    ],
+    [
+     114.78,
+     "Hands!"
+    ],
+    [
+     116.4,
+     "Look!"
+    ],
+    [
+     117.1,
+     "A wall."
+    ],
+    [
+     118.62,
+     "Wall."
+    ],
+    [
+     119.26,
+     "Wall."
+    ],
+    [
+     119.89,
+     "Wall."
+    ],
+    [
+     121.67,
+     "Say it with me."
+    ],
+    [
+     123.13,
+     "Wall!"
+    ],
+    [
+     126.36,
+     "Again!"
+    ],
+    [
+     127.28,
+     "Wall!"
+    ],
+    [
+     130.79,
+     "Great!"
+    ],
+    [
+     131.24,
+     "The side of a room."
+    ],
+    [
+     132.65,
+     "Wall!"
+    ],
+    [
+     134.17,
+     "Let's say them again."
+    ],
+    [
+     136.11,
+     "Bright!"
+    ],
+    [
+     139.04,
+     "Hands!"
+    ],
+    [
+     142.07,
+     "Wall!"
+    ],
+    [
+     144.93,
+     "Quick check."
+    ],
+    [
+     145.86,
+     "Pause the video and choose."
+    ],
+    [
+     149.37,
+     "Torch!"
+    ],
+    [
+     150.02,
+     "Well done."
+    ],
+    [
+     151.65,
+     "Now let's make a sentence."
+    ],
+    [
+     153.6,
+     "Hold your hands in front of the light."
+    ],
+    [
+     157.79,
+     "Hold your hands in front of the light."
+    ],
+    [
+     163.17,
+     "Turn on the torch."
+    ],
+    [
+     165.29,
+     "Your turn."
+    ],
+    [
+     166.09,
+     "Turn on the torch."
+    ],
+    [
+     170.89,
+     "Yes!"
+    ],
+    [
+     171.27,
+     "Turn on the torch."
+    ],
+    [
+     173.91,
+     "Look at the wall."
+    ],
+    [
+     175.79,
+     "Your turn."
+    ],
+    [
+     176.6,
+     "Look at the wall."
+    ],
+    [
+     181.32,
+     "Yes!"
+    ],
+    [
+     181.71,
+     "Look at the wall."
+    ],
+    [
+     184.3,
+     "It is dark."
+    ],
+    [
+     185.99,
+     "Your turn."
+    ],
+    [
+     186.88,
+     "It is dark."
+    ],
+    [
+     191.21,
+     "Yes!"
+    ],
+    [
+     191.7,
+     "It is dark."
+    ],
+    [
+     193.97,
+     "Listen and point."
+    ],
+    [
+     195.19,
+     "Where is the picture?"
+    ],
+    [
+     197.25,
+     "Point to the torch."
+    ],
+    [
+     198.7,
+     "The torch."
+    ],
+    [
+     201.42,
+     "Here it is!"
+    ],
+    [
+     202.47,
+     "The torch."
+    ],
+    [
+     203.99,
+     "Point to the lamp."
+    ],
+    [
+     205.49,
+     "The lamp."
+    ],
+    [
+     208.19,
+     "Here it is!"
+    ],
+    [
+     209.28,
+     "The lamp."
+    ],
+    [
+     210.72,
+     "Point to dark."
+    ],
+    [
+     212.08,
+     "Dark."
+    ],
+    [
+     214.51,
+     "Here it is!"
+    ],
+    [
+     215.75,
+     "Dark."
+    ],
+    [
+     216.86,
+     "Point to bright."
+    ],
+    [
+     218.35,
+     "Bright."
+    ],
+    [
+     220.96,
+     "Here it is!"
+    ],
+    [
+     222.08,
+     "Bright."
+    ],
+    [
+     223.35,
+     "Point to hands."
+    ],
+    [
+     224.81,
+     "Hands."
+    ],
+    [
+     227.34,
+     "Here it is!"
+    ],
+    [
+     228.53,
+     "Hands."
+    ],
+    [
+     229.72,
+     "Point to the wall."
+    ],
+    [
+     231.21,
+     "The wall."
+    ],
+    [
+     233.9,
+     "Here it is!"
+    ],
+    [
+     234.95,
+     "The wall."
+    ],
+    [
+     236.36,
+     "Now listen to a little story."
+    ],
+    [
+     238.49,
+     "It is dark in my bedroom."
+    ],
+    [
+     240.32,
+     "I turn on the torch."
+    ],
+    [
+     242.34,
+     "Say it with me."
+    ],
+    [
+     243.43,
+     "It is dark in my bedroom."
+    ],
+    [
+     245.24,
+     "I turn on the torch."
+    ],
+    [
+     249.64,
+     "I hold my hands in front of the light."
+    ],
+    [
+     252.87,
+     "Say it with me."
+    ],
+    [
+     253.97,
+     "I hold my hands in front of the light."
+    ],
+    [
+     259.69,
+     "Look at the wall!"
+    ],
+    [
+     260.94,
+     "There is a rabbit with long ears."
+    ],
+    [
+     263.92,
+     "Say it with me."
+    ],
+    [
+     265.04,
+     "Look at the wall!"
+    ],
+    [
+     266.31,
+     "There is a rabbit with long ears."
+    ],
+    [
+     271.73,
+     "Now there is a bird."
+    ],
+    [
+     273.23,
+     "It is flapping its wings."
+    ],
+    [
+     275.65,
+     "Say it with me."
+    ],
+    [
+     276.77,
+     "Now there is a bird."
+    ],
+    [
+     278.27,
+     "It is flapping its wings."
+    ],
+    [
+     283.1,
+     "I turn off the torch, and the animals go to sleep."
+    ],
+    [
+     287.27,
+     "Say it with me."
+    ],
+    [
+     288.35,
+     "I turn off the torch, and the animals go to sleep."
+    ],
+    [
+     294.92,
+     "One more question."
+    ],
+    [
+     296.31,
+     "Pause the video and choose."
+    ],
+    [
+     299.81,
+     "Dark!"
+    ],
+    [
+     300.43,
+     "Well done."
+    ],
+    [
+     302.23,
+     "Let's say all our words again."
+    ],
+    [
+     305.0,
+     "Torch!"
+    ],
+    [
+     307.9,
+     "Lamp!"
+    ],
+    [
+     310.61,
+     "Dark!"
+    ],
+    [
+     313.29,
+     "Bright!"
+    ],
+    [
+     316.0,
+     "Hands!"
+    ],
+    [
+     318.81,
+     "Wall!"
+    ],
+    [
+     321.49,
+     "One more time!"
+    ],
+    [
+     323.31,
+     "Torch!"
+    ],
+    [
+     325.89,
+     "Lamp!"
+    ],
+    [
+     328.32,
+     "Dark!"
+    ],
+    [
+     330.87,
+     "Bright!"
+    ],
+    [
+     333.23,
+     "Hands!"
+    ],
+    [
+     335.94,
+     "Wall!"
+    ],
+    [
+     338.47,
+     "What did we learn today?"
+    ],
+    [
+     340.77,
+     "New words: torch, lamp, dark, bright, hands, wall."
+    ],
+    [
+     344.95,
+     "We said: Hold your hands in front of the light."
+    ],
+    [
+     348.89,
+     "And we read: Shadow animals."
+    ],
+    [
+     351.73,
+     "You did a great job!"
+    ],
+    [
+     353.2,
+     "Goodbye!"
+    ],
+    [
+     353.78,
+     "See you next time!"
+    ],
+    [
+     356.26,
+     "Well done, shining star! Now practise lesson 4.2 on Camday."
+    ]
+   ],
+   "times": {
+    "4.2-k1": 148.32,
+    "4.2-k2": 298.76
+   },
+   "chapters": [
+    [
+     8.14,
+     "Light and shadow"
+    ],
+    [
+     15.08,
+     "Torch"
+    ],
+    [
+     33.78,
+     "Lamp"
+    ],
+    [
+     51.73,
+     "Dark"
+    ],
+    [
+     68.91,
+     "Say them again"
+    ],
+    [
+     79.78,
+     "Bright"
+    ],
+    [
+     97.89,
+     "Hands"
+    ],
+    [
+     116.15,
+     "Wall"
+    ],
+    [
+     133.92,
+     "Say them again"
+    ],
+    [
+     144.68,
+     "Quick check"
+    ],
+    [
+     151.4,
+     "Turn on… Turn off…"
+    ],
+    [
+     162.92,
+     "Say it with me"
+    ],
+    [
+     173.66,
+     "Say it with me"
+    ],
+    [
+     184.05,
+     "Say it with me"
+    ],
+    [
+     193.72,
+     "Listen and point"
+    ],
+    [
+     236.11,
+     "Shadow animals"
+    ],
+    [
+     249.39,
+     "Shadow animals"
+    ],
+    [
+     259.44,
+     "Shadow animals"
+    ],
+    [
+     271.48,
+     "Shadow animals"
+    ],
+    [
+     282.85,
+     "Shadow animals"
+    ],
+    [
+     294.67,
+     "Your turn"
+    ],
+    [
+     301.98,
+     "All our words"
+    ],
+    [
+     338.22,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "4.2-k1": 133.92,
+    "4.2-k2": 282.85
    },
    "up": true,
    "burned": true
