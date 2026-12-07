@@ -400948,5897 +400948,4171 @@
   }
  },
  "e2": {
-  "1.0": {
-   "src": "media/mv/e2/1-0.mp4?v=18001970",
-   "poster": "media/mv/e2/1-0_poster.jpg",
-   "srt": "media/mv/e2/1-0.srt",
-   "dur": 373.87,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.44,
-     "I'm Wally."
-    ],
-    [
-     3.24,
-     "Stage 2 English."
-    ],
-    [
-     4.52,
-     "Starter: Welcome!"
-    ],
-    [
-     7.19,
-     "Hello!"
-    ],
-    [
-     7.66,
-     "Today we learn: Welcome."
-    ],
-    [
-     10.11,
-     "Listen, look, and say the words with me."
-    ],
-    [
-     13.52,
-     "Look!"
-    ],
-    [
-     14.15,
-     "A friend."
-    ],
-    [
-     15.84,
-     "Friend."
-    ],
-    [
-     16.55,
-     "Friend."
-    ],
-    [
-     17.26,
-     "Friend."
-    ],
-    [
-     19.12,
-     "Say it with me."
-    ],
-    [
-     20.54,
-     "Friend!"
-    ],
-    [
-     23.95,
-     "Again!"
-    ],
-    [
-     24.66,
-     "Friend!"
-    ],
-    [
-     28.23,
-     "Great!"
-    ],
-    [
-     28.69,
-     "A person you like and play with."
-    ],
-    [
-     31.14,
-     "Friend!"
-    ],
-    [
-     32.83,
-     "Look!"
-    ],
-    [
-     33.44,
-     "Ice cream."
-    ],
-    [
-     35.21,
-     "Ice cream."
-    ],
-    [
-     35.96,
-     "Ice cream."
-    ],
-    [
-     36.7,
-     "Ice cream."
-    ],
-    [
-     38.6,
-     "Say it with me."
-    ],
-    [
-     39.93,
-     "Ice cream!"
-    ],
-    [
-     43.56,
-     "Again!"
-    ],
-    [
-     44.27,
-     "Ice cream!"
-    ],
-    [
-     48.18,
-     "Great!"
-    ],
-    [
-     48.65,
-     "A cold sweet food."
-    ],
-    [
-     50.05,
-     "Ice cream!"
-    ],
-    [
-     51.97,
-     "Look!"
-    ],
-    [
-     52.69,
-     "A ball."
-    ],
-    [
-     54.24,
-     "Ball."
-    ],
-    [
-     54.87,
-     "Ball."
-    ],
-    [
-     55.5,
-     "Ball."
-    ],
-    [
-     57.28,
-     "Say it with me."
-    ],
-    [
-     58.62,
-     "Ball!"
-    ],
-    [
-     61.82,
-     "Again!"
-    ],
-    [
-     62.74,
-     "Ball!"
-    ],
-    [
-     66.25,
-     "Great!"
-    ],
-    [
-     66.71,
-     "A round toy you kick or throw."
-    ],
-    [
-     68.98,
-     "Ball!"
-    ],
-    [
-     70.51,
-     "Let's say them again."
-    ],
-    [
-     72.61,
-     "Friend!"
-    ],
-    [
-     75.5,
-     "Ice cream!"
-    ],
-    [
-     78.74,
-     "Ball!"
-    ],
-    [
-     81.64,
-     "Look!"
-    ],
-    [
-     82.23,
-     "A flower."
-    ],
-    [
-     83.85,
-     "Flower."
-    ],
-    [
-     84.55,
-     "Flower."
-    ],
-    [
-     85.24,
-     "Flower."
-    ],
-    [
-     87.09,
-     "Say it with me."
-    ],
-    [
-     88.5,
-     "Flower!"
-    ],
-    [
-     91.91,
-     "Again!"
-    ],
-    [
-     92.7,
-     "Flower!"
-    ],
-    [
-     96.38,
-     "Great!"
-    ],
-    [
-     96.85,
-     "A pretty plant with petals."
-    ],
-    [
-     98.98,
-     "Flower!"
-    ],
-    [
-     100.69,
-     "Look!"
-    ],
-    [
-     101.36,
-     "A cake."
-    ],
-    [
-     102.86,
-     "Cake."
-    ],
-    [
-     103.49,
-     "Cake."
-    ],
-    [
-     104.13,
-     "Cake."
-    ],
-    [
-     105.91,
-     "Say it with me."
-    ],
-    [
-     107.41,
-     "Cake!"
-    ],
-    [
-     110.66,
-     "Again!"
-    ],
-    [
-     111.54,
-     "Cake!"
-    ],
-    [
-     115.02,
-     "Great!"
-    ],
-    [
-     115.47,
-     "A sweet food for a birthday."
-    ],
-    [
-     117.58,
-     "Cake!"
-    ],
-    [
-     119.1,
-     "Look!"
-    ],
-    [
-     119.69,
-     "A calendar."
-    ],
-    [
-     121.53,
-     "Calendar."
-    ],
-    [
-     122.29,
-     "Calendar."
-    ],
-    [
-     123.06,
-     "Calendar."
-    ],
-    [
-     124.97,
-     "Say it with me."
-    ],
-    [
-     126.3,
-     "Calendar!"
-    ],
-    [
-     129.84,
-     "Again!"
-    ],
-    [
-     130.56,
-     "Calendar!"
-    ],
-    [
-     134.38,
-     "Great!"
-    ],
-    [
-     134.84,
-     "It shows the days and months."
-    ],
-    [
-     137.07,
-     "Calendar!"
-    ],
-    [
-     138.91,
-     "Let's say them again."
-    ],
-    [
-     140.84,
-     "Flower!"
-    ],
-    [
-     143.75,
-     "Cake!"
-    ],
-    [
-     146.63,
-     "Calendar!"
-    ],
-    [
-     149.63,
-     "Quick check."
-    ],
-    [
-     150.54,
-     "Pause the video and choose."
-    ],
-    [
-     153.99,
-     "Friend!"
-    ],
-    [
-     154.79,
-     "Well done."
-    ],
-    [
-     156.49,
-     "Now let's make a sentence."
-    ],
-    [
-     158.44,
-     "This is my friend."
-    ],
-    [
-     159.79,
-     "Her name is Ana."
-    ],
-    [
-     161.0,
-     "She likes flowers."
-    ],
-    [
-     163.7,
-     "This is my friend."
-    ],
-    [
-     165.05,
-     "Her name is Ana."
-    ],
-    [
-     166.26,
-     "She likes flowers."
-    ],
-    [
-     170.36,
-     "This is my friend."
-    ],
-    [
-     172.86,
-     "Your turn."
-    ],
-    [
-     173.65,
-     "This is my friend."
-    ],
-    [
-     178.42,
-     "Yes!"
-    ],
-    [
-     178.79,
-     "This is my friend."
-    ],
-    [
-     181.42,
-     "She likes flowers."
-    ],
-    [
-     183.5,
-     "Your turn."
-    ],
-    [
-     184.33,
-     "She likes flowers."
-    ],
-    [
-     189.15,
-     "Yes!"
-    ],
-    [
-     189.55,
-     "She likes flowers."
-    ],
-    [
-     192.27,
-     "My birthday is in May."
-    ],
-    [
-     194.8,
-     "Your turn."
-    ],
-    [
-     195.53,
-     "My birthday is in May."
-    ],
-    [
-     200.51,
-     "Yes!"
-    ],
-    [
-     200.85,
-     "My birthday is in May."
-    ],
-    [
-     203.68,
-     "Listen and point."
-    ],
-    [
-     204.96,
-     "Where is the picture?"
-    ],
-    [
-     207.1,
-     "Point to the friend."
-    ],
-    [
-     208.62,
-     "The friend."
-    ],
-    [
-     211.4,
-     "Here it is!"
-    ],
-    [
-     212.43,
-     "The friend."
-    ],
-    [
-     214.02,
-     "Point to ice cream."
-    ],
-    [
-     215.55,
-     "Ice cream."
-    ],
-    [
-     218.3,
-     "Here it is!"
-    ],
-    [
-     219.37,
-     "Ice cream."
-    ],
-    [
-     220.9,
-     "Point to the ball."
-    ],
-    [
-     222.42,
-     "The ball."
-    ],
-    [
-     225.13,
-     "Here it is!"
-    ],
-    [
-     226.14,
-     "The ball."
-    ],
-    [
-     227.52,
-     "Point to the flower."
-    ],
-    [
-     229.01,
-     "The flower."
-    ],
-    [
-     231.78,
-     "Here it is!"
-    ],
-    [
-     232.62,
-     "The flower."
-    ],
-    [
-     234.01,
-     "Point to the cake."
-    ],
-    [
-     235.47,
-     "The cake."
-    ],
-    [
-     238.14,
-     "Here it is!"
-    ],
-    [
-     239.15,
-     "The cake."
-    ],
-    [
-     240.53,
-     "Point to the calendar."
-    ],
-    [
-     242.26,
-     "The calendar."
-    ],
-    [
-     245.23,
-     "Here it is!"
-    ],
-    [
-     246.2,
-     "The calendar."
-    ],
-    [
-     247.91,
-     "Now listen to a little story."
-    ],
-    [
-     250.07,
-     "Amara says: Hello!"
-    ],
-    [
-     251.42,
-     "This is my friend."
-    ],
-    [
-     252.76,
-     "Her name is Rani."
-    ],
-    [
-     254.58,
-     "Say it with me."
-    ],
-    [
-     255.71,
-     "Hello!"
-    ],
-    [
-     256.16,
-     "This is my friend."
-    ],
-    [
-     257.52,
-     "Her name is Rani."
-    ],
-    [
-     261.74,
-     "Rani says: Hello!"
-    ],
-    [
-     263.04,
-     "I like flowers and trees."
-    ],
-    [
-     265.49,
-     "Say it with me."
-    ],
-    [
-     266.62,
-     "Hello!"
-    ],
-    [
-     267.07,
-     "I like flowers and trees."
-    ],
-    [
-     271.9,
-     "Amara says: I like football and ice cream."
-    ],
-    [
-     275.63,
-     "Say it with me."
-    ],
-    [
-     276.75,
-     "I like football and ice cream."
-    ],
-    [
-     281.95,
-     "Rani says: My birthday is in May."
-    ],
-    [
-     284.39,
-     "I love birthday cake!"
-    ],
-    [
-     286.5,
-     "Say it with me."
-    ],
-    [
-     287.59,
-     "My birthday is in May."
-    ],
-    [
-     289.2,
-     "I love birthday cake!"
-    ],
-    [
-     293.69,
-     "Amara says: Goodbye, Rani!"
-    ],
-    [
-     295.66,
-     "See you tomorrow."
-    ],
-    [
-     297.49,
-     "Say it with me."
-    ],
-    [
-     298.62,
-     "Goodbye, Rani!"
-    ],
-    [
-     299.68,
-     "See you tomorrow."
-    ],
-    [
-     303.91,
-     "One more question."
-    ],
-    [
-     305.29,
-     "Pause the video and choose."
-    ],
-    [
-     308.78,
-     "Rani!"
-    ],
-    [
-     309.4,
-     "Well done."
-    ],
-    [
-     311.2,
-     "Let's say all our words again."
-    ],
-    [
-     314.0,
-     "Friend!"
-    ],
-    [
-     316.77,
-     "Ice cream!"
-    ],
-    [
-     319.94,
-     "Ball!"
-    ],
-    [
-     322.66,
-     "Flower!"
-    ],
-    [
-     325.37,
-     "Cake!"
-    ],
-    [
-     328.0,
-     "Calendar!"
-    ],
-    [
-     330.79,
-     "One more time!"
-    ],
-    [
-     332.6,
-     "Friend!"
-    ],
-    [
-     335.05,
-     "Ice cream!"
-    ],
-    [
-     337.88,
-     "Ball!"
-    ],
-    [
-     340.47,
-     "Flower!"
-    ],
-    [
-     343.01,
-     "Cake!"
-    ],
-    [
-     345.47,
-     "Calendar!"
-    ],
-    [
-     348.05,
-     "What did we learn today?"
-    ],
-    [
-     350.44,
-     "New words: friend, ice cream, ball, flower, cake, calendar."
-    ],
-    [
-     355.33,
-     "We said: This is my friend."
-    ],
-    [
-     357.33,
-     "Her name is Ana."
-    ],
-    [
-     358.51,
-     "She likes flowers."
-    ],
-    [
-     360.4,
-     "And we read: Meet my friend."
-    ],
-    [
-     363.1,
-     "You did a great job!"
-    ],
-    [
-     364.58,
-     "Goodbye!"
-    ],
-    [
-     365.18,
-     "See you next time!"
-    ],
-    [
-     367.67,
-     "Well done, shining star! Now practise the Starter on Camday."
-    ]
-   ],
-   "times": {
-    "1.0-k1": 152.94,
-    "1.0-k2": 307.73
-   },
-   "chapters": [
-    [
-     6.94,
-     "Welcome!"
-    ],
-    [
-     13.27,
-     "Friend"
-    ],
-    [
-     32.58,
-     "Ice cream"
-    ],
-    [
-     51.72,
-     "Ball"
-    ],
-    [
-     70.26,
-     "Say them again"
-    ],
-    [
-     81.39,
-     "Flower"
-    ],
-    [
-     100.44,
-     "Cake"
-    ],
-    [
-     118.85,
-     "Calendar"
-    ],
-    [
-     138.66,
-     "Say them again"
-    ],
-    [
-     149.38,
-     "Quick check"
-    ],
-    [
-     156.24,
-     "He likes… / She likes…"
-    ],
-    [
-     170.11,
-     "Say it with me"
-    ],
-    [
-     181.16,
-     "Say it with me"
-    ],
-    [
-     192.02,
-     "Say it with me"
-    ],
-    [
-     203.43,
-     "Listen and point"
-    ],
-    [
-     247.66,
-     "Meet my friend"
-    ],
-    [
-     261.49,
-     "Meet my friend"
-    ],
-    [
-     271.65,
-     "Meet my friend"
-    ],
-    [
-     281.7,
-     "Meet my friend"
-    ],
-    [
-     293.44,
-     "Meet my friend"
-    ],
-    [
-     303.66,
-     "Your turn"
-    ],
-    [
-     310.95,
-     "All our words"
-    ],
-    [
-     347.8,
-     "Today we learned"
-    ]
-   ],
-   "rev": {
-    "1.0-k1": 138.66,
-    "1.0-k2": 293.44
-   },
-   "up": true,
-   "burned": true
-  },
   "1.1": {
-   "src": "media/mv/e2/1-1.mp4?v=15113588",
-   "poster": "media/mv/e2/1-1_poster.jpg",
-   "srt": "media/mv/e2/1-1.srt",
-   "dur": 363.07,
+   "src": "media/mv/e2/2-1.mp4?v=7915349",
+   "poster": "media/mv/e2/2-1_poster.jpg",
+   "srt": "media/mv/e2/2-1.srt",
+   "dur": 159.16,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.48,
+     3.37,
      "I'm Wally."
     ],
     [
-     3.29,
+     4.57,
      "Stage 2 English."
     ],
     [
-     4.59,
-     "Lesson 1.1: Words around us."
+     6.5,
+     "Lesson 2.1: My classroom."
     ],
     [
-     8.18,
-     "Hello!"
+     10.3,
+     "Look in my school bag!"
     ],
     [
-     8.63,
-     "Today we learn: Words around us."
+     12.16,
+     "Pencil: you write and draw with it."
     ],
     [
-     11.62,
-     "Listen, look, and say the words with me."
+     14.65,
+     "Ruler: you draw straight lines with it."
     ],
     [
-     14.97,
-     "Look!"
+     17.97,
+     "Rubber: it takes away pencil marks."
     ],
     [
-     15.66,
-     "A book."
+     21.13,
+     "Bag: you carry your books in it."
     ],
     [
-     17.18,
-     "Book."
+     24.56,
+     "Book: it has pages to read."
     ],
     [
-     17.81,
-     "Book."
+     26.65,
+     "Desk: a table where you work at school."
     ],
     [
-     18.43,
-     "Book."
-    ],
-    [
-     20.2,
-     "Say it with me."
-    ],
-    [
-     21.69,
-     "Book!"
-    ],
-    [
-     24.94,
-     "Again!"
-    ],
-    [
-     25.87,
-     "Book!"
-    ],
-    [
-     29.4,
-     "Great!"
-    ],
-    [
-     29.87,
-     "It has pages with words and pictures."
-    ],
-    [
-     32.73,
-     "Book!"
-    ],
-    [
-     34.27,
-     "Look!"
-    ],
-    [
-     34.92,
-     "A map."
-    ],
-    [
-     36.26,
-     "Map."
-    ],
-    [
-     36.85,
-     "Map."
-    ],
-    [
-     37.44,
-     "Map."
-    ],
-    [
-     39.18,
-     "Say it with me."
-    ],
-    [
-     40.73,
-     "Map!"
-    ],
-    [
-     43.89,
-     "Again!"
-    ],
-    [
-     44.86,
-     "Map!"
-    ],
-    [
-     48.26,
-     "Great!"
-    ],
-    [
-     48.7,
-     "A picture of the world or a place."
-    ],
-    [
-     51.2,
-     "Map!"
-    ],
-    [
-     52.64,
-     "Look!"
-    ],
-    [
-     53.22,
-     "A calendar."
-    ],
-    [
-     55.04,
-     "Calendar."
-    ],
-    [
-     55.8,
-     "Calendar."
-    ],
-    [
-     56.57,
-     "Calendar."
-    ],
-    [
-     58.49,
-     "Say it with me."
-    ],
-    [
-     59.83,
-     "Calendar!"
-    ],
-    [
-     63.38,
-     "Again!"
-    ],
-    [
-     64.12,
-     "Calendar!"
-    ],
-    [
-     67.98,
-     "Great!"
-    ],
-    [
-     68.45,
-     "It shows the days and months."
-    ],
-    [
-     70.72,
-     "Calendar!"
-    ],
-    [
-     72.58,
-     "Let's say them again."
-    ],
-    [
-     75.06,
-     "Book!"
-    ],
-    [
-     77.8,
-     "Map!"
-    ],
-    [
-     80.56,
-     "Calendar!"
-    ],
-    [
-     83.58,
-     "Look!"
-    ],
-    [
-     84.22,
-     "A clock."
-    ],
-    [
-     85.79,
-     "Clock."
-    ],
-    [
-     86.45,
-     "Clock."
-    ],
-    [
-     87.1,
-     "Clock."
-    ],
-    [
-     88.9,
-     "Say it with me."
-    ],
-    [
-     90.38,
-     "Clock!"
-    ],
-    [
-     93.72,
-     "Again!"
-    ],
-    [
-     94.58,
-     "Clock!"
-    ],
-    [
-     98.18,
-     "Great!"
-    ],
-    [
-     98.61,
-     "It tells you the time."
-    ],
-    [
-     100.19,
-     "Clock!"
-    ],
-    [
-     101.77,
-     "Look!"
-    ],
-    [
-     102.33,
-     "A tablet."
-    ],
-    [
-     103.89,
-     "Tablet."
-    ],
-    [
-     104.6,
-     "Tablet."
-    ],
-    [
-     105.31,
-     "Tablet."
-    ],
-    [
-     107.17,
-     "Say it with me."
-    ],
-    [
-     108.58,
-     "Tablet!"
-    ],
-    [
-     111.99,
-     "Again!"
-    ],
-    [
-     112.81,
-     "Tablet!"
-    ],
-    [
-     116.51,
-     "Great!"
-    ],
-    [
-     116.97,
-     "A small flat computer you touch."
-    ],
-    [
-     119.4,
-     "Tablet!"
-    ],
-    [
-     121.08,
-     "Look!"
-    ],
-    [
-     121.77,
-     "A train."
-    ],
-    [
-     123.42,
-     "Train."
-    ],
-    [
-     124.09,
-     "Train."
-    ],
-    [
-     124.77,
-     "Train."
-    ],
-    [
-     126.59,
-     "Say it with me."
-    ],
-    [
-     128.06,
-     "Train!"
-    ],
-    [
-     131.4,
-     "Again!"
-    ],
-    [
-     132.27,
-     "Train!"
-    ],
-    [
-     135.88,
-     "Great!"
-    ],
-    [
-     136.33,
-     "It goes on a track and has many cars."
-    ],
-    [
-     139.11,
-     "Train!"
-    ],
-    [
-     140.71,
-     "Let's say them again."
-    ],
-    [
-     142.78,
-     "Clock!"
-    ],
-    [
-     145.62,
-     "Tablet!"
-    ],
-    [
-     148.55,
-     "Train!"
-    ],
-    [
-     151.52,
+     30.21,
      "Quick check."
     ],
     [
-     152.46,
+     31.19,
      "Pause the video and choose."
     ],
     [
-     155.98,
-     "Book!"
+     34.81,
+     "Pencil!"
     ],
     [
-     156.6,
-     "Well done."
-    ],
-    [
-     158.4,
-     "Now let's make a sentence."
-    ],
-    [
-     160.19,
-     "There is one clock."
-    ],
-    [
-     162.86,
-     "There is one clock."
-    ],
-    [
-     167.56,
-     "There is one clock."
-    ],
-    [
-     169.55,
-     "Your turn."
-    ],
-    [
-     170.31,
-     "There is one clock."
-    ],
-    [
-     175.12,
-     "Yes!"
-    ],
-    [
-     175.49,
-     "There is one clock."
-    ],
-    [
-     178.21,
-     "There are three books."
-    ],
-    [
-     180.29,
-     "Your turn."
-    ],
-    [
-     181.06,
-     "There are three books."
-    ],
-    [
-     186.11,
-     "Yes!"
-    ],
-    [
-     186.44,
-     "There are three books."
-    ],
-    [
-     189.23,
-     "Today is Monday."
-    ],
-    [
-     191.61,
-     "Your turn."
-    ],
-    [
-     192.44,
-     "Today is Monday."
-    ],
-    [
-     197.12,
-     "Yes!"
-    ],
-    [
-     197.52,
-     "Today is Monday."
-    ],
-    [
-     200.1,
-     "Listen and point."
-    ],
-    [
-     201.37,
-     "Where is the picture?"
-    ],
-    [
-     203.49,
-     "Point to the book."
-    ],
-    [
-     204.94,
-     "The book."
-    ],
-    [
-     207.61,
-     "Here it is!"
-    ],
-    [
-     208.57,
-     "The book."
-    ],
-    [
-     209.9,
-     "Point to the map."
-    ],
-    [
-     211.38,
-     "The map."
-    ],
-    [
-     214.02,
-     "Here it is!"
-    ],
-    [
-     215.12,
-     "The map."
-    ],
-    [
-     216.46,
-     "Point to the calendar."
-    ],
-    [
-     218.17,
-     "The calendar."
-    ],
-    [
-     221.14,
-     "Here it is!"
-    ],
-    [
-     222.08,
-     "The calendar."
-    ],
-    [
-     223.75,
-     "Point to the clock."
-    ],
-    [
-     225.21,
-     "The clock."
-    ],
-    [
-     227.93,
-     "Here it is!"
-    ],
-    [
-     228.98,
-     "The clock."
-    ],
-    [
-     230.48,
-     "Point to the tablet."
-    ],
-    [
-     231.98,
-     "The tablet."
-    ],
-    [
-     234.75,
-     "Here it is!"
-    ],
-    [
-     235.74,
-     "The tablet."
-    ],
-    [
-     237.28,
-     "Point to the train."
-    ],
-    [
-     238.77,
-     "The train."
-    ],
-    [
-     241.51,
-     "Here it is!"
-    ],
-    [
-     242.55,
-     "The train."
-    ],
-    [
-     244.05,
-     "Now listen to a little story."
-    ],
-    [
-     246.17,
-     "Open a book and what do you see?"
-    ],
-    [
-     249.07,
-     "Say it with me."
-    ],
-    [
-     250.15,
-     "Open a book and what do you see?"
-    ],
-    [
-     255.4,
-     "Lions and trains and a big green tree."
-    ],
-    [
-     258.77,
-     "Say it with me."
-    ],
-    [
-     259.88,
-     "Lions and trains and a big green tree."
-    ],
-    [
-     265.62,
-     "Maps of the world and a clock on the wall."
-    ],
-    [
-     269.17,
-     "Say it with me."
-    ],
-    [
-     270.25,
-     "Maps of the world and a clock on the wall."
-    ],
-    [
-     276.22,
-     "Kings and queens and a football ball."
-    ],
-    [
-     279.45,
-     "Say it with me."
-    ],
-    [
-     280.58,
-     "Kings and queens and a football ball."
-    ],
-    [
-     286.32,
-     "Open a book."
-    ],
-    [
-     287.2,
-     "Come and read with me!"
-    ],
-    [
-     289.37,
-     "Say it with me."
-    ],
-    [
-     290.47,
-     "Open a book."
-    ],
-    [
-     291.36,
-     "Come and read with me!"
-    ],
-    [
-     295.93,
-     "One more question."
-    ],
-    [
-     297.33,
-     "Pause the video and choose."
-    ],
-    [
-     300.84,
-     "Lions and trains!"
-    ],
-    [
-     302.26,
-     "Well done."
-    ],
-    [
-     303.65,
-     "Let's say all our words again."
-    ],
-    [
-     306.46,
-     "Book!"
-    ],
-    [
-     308.98,
-     "Map!"
-    ],
-    [
-     311.6,
-     "Calendar!"
-    ],
-    [
-     314.4,
-     "Clock!"
-    ],
-    [
-     317.04,
-     "Tablet!"
-    ],
-    [
-     319.83,
-     "Train!"
-    ],
-    [
-     322.84,
-     "One more time!"
-    ],
-    [
-     324.87,
-     "Book!"
-    ],
-    [
-     327.29,
-     "Map!"
-    ],
-    [
-     329.69,
-     "Calendar!"
-    ],
-    [
-     332.25,
-     "Clock!"
-    ],
-    [
-     334.66,
-     "Tablet!"
-    ],
-    [
-     337.21,
-     "Train!"
-    ],
-    [
-     339.89,
-     "What did we learn today?"
-    ],
-    [
-     342.19,
-     "New words: book, map, calendar, clock, tablet, train."
-    ],
-    [
-     346.61,
-     "We said: There is one clock."
-    ],
-    [
-     349.29,
-     "And we read: Open a book."
-    ],
-    [
-     351.95,
-     "You did a great job!"
-    ],
-    [
-     353.46,
-     "Goodbye!"
-    ],
-    [
-     354.06,
-     "See you next time!"
-    ],
-    [
-     356.56,
-     "Well done, shining star! Now practise lesson 1.1 on Camday."
-    ]
-   ],
-   "times": {
-    "1.1-k1": 154.93,
-    "1.1-k2": 299.79
-   },
-   "chapters": [
-    [
-     7.93,
-     "Words around us"
-    ],
-    [
-     14.72,
-     "Book"
-    ],
-    [
-     34.02,
-     "Map"
-    ],
-    [
-     52.39,
-     "Calendar"
-    ],
-    [
-     72.33,
-     "Say them again"
-    ],
-    [
-     83.33,
-     "Clock"
-    ],
-    [
-     101.52,
-     "Tablet"
-    ],
-    [
-     120.83,
-     "Train"
-    ],
-    [
-     140.46,
-     "Say them again"
-    ],
-    [
-     151.26,
-     "Quick check"
-    ],
-    [
-     158.15,
-     "How many…? There is… / There are…"
-    ],
-    [
-     167.31,
-     "Say it with me"
-    ],
-    [
-     177.96,
-     "Say it with me"
-    ],
-    [
-     188.98,
-     "Say it with me"
-    ],
-    [
-     199.85,
-     "Listen and point"
-    ],
-    [
-     243.8,
-     "Open a book"
-    ],
-    [
-     255.15,
-     "Open a book"
-    ],
-    [
-     265.37,
-     "Open a book"
-    ],
-    [
-     275.97,
-     "Open a book"
-    ],
-    [
-     286.07,
-     "Open a book"
-    ],
-    [
-     295.68,
-     "Your turn"
-    ],
-    [
-     303.39,
-     "All our words"
-    ],
-    [
-     339.64,
-     "Today we learned"
-    ]
-   ],
-   "rev": {
-    "1.1-k1": 140.46,
-    "1.1-k2": 286.07
-   },
-   "up": true,
-   "burned": true
-  },
-  "1.2": {
-   "src": "media/mv/e2/1-2.mp4?v=17500204",
-   "poster": "media/mv/e2/1-2_poster.jpg",
-   "srt": "media/mv/e2/1-2.srt",
-   "dur": 360.33,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.45,
-     "I'm Wally."
-    ],
-    [
-     3.25,
-     "Stage 2 English."
-    ],
-    [
-     4.53,
-     "Lesson 1.2: Our busy classroom."
-    ],
-    [
-     8.32,
-     "Hello!"
-    ],
-    [
-     8.79,
-     "Today we learn: Our busy classroom."
-    ],
-    [
-     12.07,
-     "Listen, look, and say the words with me."
-    ],
-    [
-     15.51,
-     "Look!"
-    ],
-    [
-     16.28,
-     "Sing."
-    ],
-    [
-     17.59,
-     "Sing."
-    ],
-    [
-     18.23,
-     "Sing."
-    ],
-    [
-     18.87,
-     "Sing."
-    ],
-    [
-     20.66,
-     "Say it with me."
-    ],
-    [
-     22.09,
-     "Sing!"
-    ],
-    [
-     25.32,
-     "Again!"
-    ],
-    [
-     26.26,
-     "Sing!"
-    ],
-    [
-     29.79,
-     "Great!"
-    ],
-    [
-     30.26,
-     "Make music with your voice."
-    ],
-    [
-     32.34,
-     "Sing!"
-    ],
-    [
-     33.88,
-     "Look!"
-    ],
-    [
-     34.66,
-     "Read."
-    ],
-    [
-     35.99,
-     "Read."
-    ],
-    [
-     36.62,
-     "Read."
-    ],
-    [
-     37.25,
-     "Read."
+     35.36,
+     "Pencil means you write and draw with it."
     ],
     [
      39.02,
-     "Say it with me."
+     "I draw a cat with my pencil."
     ],
     [
-     40.42,
-     "Read!"
+     41.88,
+     "I draw a line with my ruler."
     ],
     [
-     43.63,
-     "Again!"
+     44.54,
+     "My rubber is in my bag."
     ],
     [
-     44.53,
-     "Read!"
+     46.82,
+     "My bag is blue."
     ],
     [
-     48.02,
-     "Great!"
-    ],
-    [
-     48.49,
-     "Look at words and understand them."
+     48.79,
+     "I read a book about dogs."
     ],
     [
      51.14,
-     "Read!"
+     "My book is on my desk."
     ],
     [
-     52.68,
-     "Look!"
+     53.48,
+     "Your turn."
     ],
     [
-     53.39,
-     "Paint."
+     54.24,
+     "Pause the video and write your own sentence with bag."
     ],
     [
-     54.8,
-     "Paint."
+     62.83,
+     "Here is one example."
     ],
     [
-     55.47,
-     "Paint."
+     64.65,
+     "My bag is blue."
     ],
     [
-     56.15,
-     "Paint."
+     66.56,
+     "Now write a question with bag."
     ],
     [
-     57.97,
-     "Say it with me."
+     68.86,
+     "Pause the video."
     ],
     [
-     59.42,
-     "Paint!"
+     74.64,
+     "For example: What is in your bag?"
     ],
     [
-     62.75,
-     "Again!"
+     77.97,
+     "I have got a red pencil and a blue pencil."
     ],
     [
-     63.63,
-     "Paint!"
+     81.56,
+     "Use ‘an’ before a, e, i, o, u sounds."
     ],
     [
-     67.25,
-     "Great!"
+     88.13,
+     "Use ‘a’ before other sounds."
     ],
     [
-     67.71,
-     "Colour a picture with a brush."
+     91.55,
+     "Listen to the first sound: an apple, an egg, but a bag, a book."
     ],
     [
-     70.04,
-     "Paint!"
+     97.47,
+     "For example: a pencil."
     ],
     [
-     71.66,
-     "Let's say them again."
+     99.77,
+     "An eraser."
     ],
     [
-     73.52,
-     "Sing!"
+     101.26,
+     "Let's try together."
     ],
     [
-     76.48,
-     "Read!"
+     102.67,
+     "I have got blank apple."
     ],
     [
-     79.23,
-     "Paint!"
+     107.93,
+     "An!"
     ],
     [
-     82.07,
-     "Look!"
+     108.24,
+     "I have got an apple."
     ],
     [
-     82.85,
-     "Write."
+     110.85,
+     "And this one."
     ],
     [
-     84.33,
-     "Write."
+     111.79,
+     "This is blank ruler."
     ],
     [
-     84.97,
-     "Write."
+     116.78,
+     "A!"
     ],
     [
-     85.6,
-     "Write."
+     117.01,
+     "This is a ruler."
     ],
     [
-     87.39,
-     "Say it with me."
+     119.39,
+     "Noor writes: It is a orange pencil."
     ],
     [
-     88.83,
-     "Write!"
+     122.25,
+     "Can you spot the mistake?"
     ],
     [
-     92.15,
-     "Again!"
+     127.84,
+     "We need an."
     ],
     [
-     93.05,
-     "Write!"
+     128.68,
+     "It is an orange pencil."
     ],
     [
-     96.69,
-     "Great!"
+     130.98,
+     "Now think about My bag."
     ],
     [
-     97.15,
-     "Put words on paper with a pencil."
-    ],
-    [
-     99.68,
-     "Write!"
-    ],
-    [
-     101.29,
-     "Look!"
-    ],
-    [
-     101.99,
-     "Music."
-    ],
-    [
-     103.38,
-     "Music."
-    ],
-    [
-     104.04,
-     "Music."
-    ],
-    [
-     104.7,
-     "Music."
-    ],
-    [
-     106.52,
-     "Say it with me."
-    ],
-    [
-     107.97,
-     "Music!"
-    ],
-    [
-     111.3,
-     "Again!"
-    ],
-    [
-     112.12,
-     "Music!"
-    ],
-    [
-     115.69,
-     "Great!"
-    ],
-    [
-     116.14,
-     "The sounds we sing and play."
-    ],
-    [
-     118.25,
-     "Music!"
-    ],
-    [
-     119.86,
-     "Look!"
-    ],
-    [
-     120.54,
-     "A clock."
-    ],
-    [
-     122.19,
-     "Clock."
-    ],
-    [
-     122.83,
-     "Clock."
-    ],
-    [
-     123.47,
-     "Clock."
-    ],
-    [
-     125.26,
-     "Say it with me."
-    ],
-    [
-     126.74,
-     "Clock!"
-    ],
-    [
-     130.08,
-     "Again!"
-    ],
-    [
-     130.94,
-     "Clock!"
-    ],
-    [
-     134.54,
-     "Great!"
-    ],
-    [
-     135.0,
-     "It tells you the time."
-    ],
-    [
-     136.67,
-     "Clock!"
-    ],
-    [
-     138.28,
-     "Let's say them again."
-    ],
-    [
-     140.28,
-     "Write!"
-    ],
-    [
-     143.14,
-     "Music!"
-    ],
-    [
-     146.04,
-     "Clock!"
-    ],
-    [
-     148.92,
-     "Quick check."
-    ],
-    [
-     149.84,
+     133.5,
      "Pause the video and choose."
     ],
     [
-     153.32,
-     "Sing!"
+     137.86,
+     "Red and blue!"
     ],
     [
-     153.95,
-     "Well done."
+     139.15,
+     "A red pencil and a blue pencil."
     ],
     [
-     155.77,
-     "Now let's make a sentence."
+     142.79,
+     "Let's remember."
     ],
     [
-     157.59,
-     "On Monday, Marco sings."
+     144.66,
+     "Use ‘an’ before a, e, i, o, u sounds."
     ],
     [
-     160.55,
-     "On Monday, Marco sings."
+     149.81,
+     "For example: a pencil."
     ],
     [
-     165.31,
-     "Marco sings."
-    ],
-    [
-     167.3,
-     "Your turn."
-    ],
-    [
-     168.24,
-     "Marco sings."
-    ],
-    [
-     172.72,
-     "Yes!"
-    ],
-    [
-     173.19,
-     "Marco sings."
-    ],
-    [
-     175.56,
-     "The children read."
-    ],
-    [
-     177.36,
-     "Your turn."
-    ],
-    [
-     178.11,
-     "The children read."
-    ],
-    [
-     182.81,
-     "Yes!"
-    ],
-    [
-     183.17,
-     "The children read."
-    ],
-    [
-     185.73,
-     "It's three o'clock."
-    ],
-    [
-     188.21,
-     "Your turn."
-    ],
-    [
-     188.93,
-     "It's three o'clock."
-    ],
-    [
-     193.65,
-     "Yes!"
-    ],
-    [
-     194.0,
-     "It's three o'clock."
-    ],
-    [
-     196.65,
-     "Listen and point."
-    ],
-    [
-     197.94,
-     "Where is the picture?"
-    ],
-    [
-     200.08,
-     "Point to sing."
-    ],
-    [
-     201.55,
-     "Sing."
-    ],
-    [
-     204.03,
-     "Here it is!"
-    ],
-    [
-     205.24,
-     "Sing."
-    ],
-    [
-     206.34,
-     "Point to read."
-    ],
-    [
-     207.74,
-     "Read."
-    ],
-    [
-     210.2,
-     "Here it is!"
-    ],
-    [
-     211.44,
-     "Read."
-    ],
-    [
-     212.56,
-     "Point to paint."
-    ],
-    [
-     213.95,
-     "Paint."
-    ],
-    [
-     216.46,
-     "Here it is!"
-    ],
-    [
-     217.65,
-     "Paint."
-    ],
-    [
-     218.85,
-     "Point to write."
-    ],
-    [
-     220.33,
-     "Write."
-    ],
-    [
-     222.87,
-     "Here it is!"
-    ],
-    [
-     224.12,
-     "Write."
-    ],
-    [
-     225.35,
-     "Point to music."
-    ],
-    [
-     226.81,
-     "Music."
-    ],
-    [
-     229.35,
-     "Here it is!"
-    ],
-    [
-     230.48,
-     "Music."
-    ],
-    [
-     231.64,
-     "Point to the clock."
-    ],
-    [
-     233.11,
-     "The clock."
-    ],
-    [
-     235.84,
-     "Here it is!"
-    ],
-    [
-     236.87,
-     "The clock."
-    ],
-    [
-     238.36,
-     "Now listen to a little story."
-    ],
-    [
-     240.56,
-     "On Monday, Marco sings in music class."
-    ],
-    [
-     243.99,
-     "Say it with me."
-    ],
-    [
-     245.1,
-     "On Monday, Marco sings in music class."
-    ],
-    [
-     250.84,
-     "On Tuesday, he reads a book about trains."
-    ],
-    [
-     254.43,
-     "Say it with me."
-    ],
-    [
-     255.54,
-     "On Tuesday, he reads a book about trains."
-    ],
-    [
-     261.53,
-     "On Wednesday, he paints a big red sun."
-    ],
-    [
-     264.91,
-     "Say it with me."
-    ],
-    [
-     266.01,
-     "On Wednesday, he paints a big red sun."
-    ],
-    [
-     271.78,
-     "On Thursday, he writes his name in a card."
-    ],
-    [
-     275.36,
-     "Say it with me."
-    ],
-    [
-     276.45,
-     "On Thursday, he writes his name in a card."
-    ],
-    [
-     282.48,
-     "On Friday at three o'clock, he goes home and plays!"
-    ],
-    [
-     286.75,
-     "Say it with me."
-    ],
-    [
-     287.84,
-     "On Friday at three o'clock, he goes home and plays!"
-    ],
-    [
-     294.5,
-     "One more question."
-    ],
-    [
-     295.83,
-     "Pause the video and choose."
-    ],
-    [
-     299.22,
-     "He sings!"
-    ],
-    [
-     300.11,
-     "Well done."
-    ],
-    [
-     301.64,
-     "Let's say all our words again."
-    ],
-    [
-     304.34,
-     "Sing!"
-    ],
-    [
-     307.07,
-     "Read!"
-    ],
-    [
-     309.62,
-     "Paint!"
-    ],
-    [
-     312.23,
-     "Write!"
-    ],
-    [
-     315.02,
-     "Music!"
-    ],
-    [
-     317.82,
-     "Clock!"
-    ],
-    [
-     320.52,
-     "One more time!"
-    ],
-    [
-     322.43,
-     "Sing!"
-    ],
-    [
-     324.9,
-     "Read!"
-    ],
-    [
-     327.32,
-     "Paint!"
-    ],
-    [
-     329.72,
-     "Write!"
-    ],
-    [
-     332.13,
-     "Music!"
-    ],
-    [
-     334.72,
-     "Clock!"
-    ],
-    [
-     337.21,
-     "What did we learn today?"
-    ],
-    [
-     339.47,
-     "New words: sing, read, paint, write, music, clock."
-    ],
-    [
-     343.61,
-     "We said: On Monday, Marco sings."
-    ],
-    [
-     346.5,
-     "And we read: Marco's week."
-    ],
-    [
-     349.24,
-     "You did a great job!"
-    ],
-    [
-     350.72,
-     "Goodbye!"
-    ],
-    [
-     351.32,
-     "See you next time!"
-    ],
-    [
-     353.8,
-     "Well done, shining star! Now practise lesson 1.2 on Camday."
+     152.31,
+     "Well done, shining star! Now practise lesson 2.1 on Camday."
     ]
    ],
    "times": {
-    "1.2-k1": 152.27,
-    "1.2-k2": 298.17
+    "2.1-k1": 33.76,
+    "2.1-k2": 136.81
    },
    "chapters": [
     [
-     8.07,
-     "Our busy classroom"
+     10.05,
+     "My bag"
     ],
     [
-     15.26,
-     "Sing"
+     11.91,
+     "New words"
     ],
     [
-     33.63,
-     "Read"
+     24.31,
+     "More new words"
     ],
     [
-     52.43,
-     "Paint"
-    ],
-    [
-     71.41,
-     "Say them again"
-    ],
-    [
-     81.82,
-     "Write"
-    ],
-    [
-     101.04,
-     "Music"
-    ],
-    [
-     119.61,
-     "Clock"
-    ],
-    [
-     138.03,
-     "Say them again"
-    ],
-    [
-     148.67,
+     29.96,
      "Quick check"
     ],
     [
-     155.51,
-     "He sings. / They sing."
+     38.77,
+     "Words in action"
     ],
     [
-     165.06,
-     "Say it with me"
+     44.29,
+     "Words in action"
     ],
     [
-     175.31,
-     "Say it with me"
+     48.54,
+     "Words in action"
     ],
     [
-     185.48,
-     "Say it with me"
+     53.23,
+     "Your turn to write"
     ],
     [
-     196.4,
-     "Listen and point"
+     77.72,
+     "Read along: My bag"
     ],
     [
-     238.1,
-     "Marco's week"
+     81.31,
+     "a / an"
     ],
     [
-     250.59,
-     "Marco's week"
+     101.01,
+     "Together"
     ],
     [
-     261.28,
-     "Marco's week"
+     119.14,
+     "Spot the mistake"
     ],
     [
-     271.53,
-     "Marco's week"
-    ],
-    [
-     282.23,
-     "Marco's week"
-    ],
-    [
-     294.25,
+     130.73,
      "Your turn"
     ],
     [
-     301.39,
-     "All our words"
-    ],
-    [
-     336.96,
-     "Today we learned"
+     142.54,
+     "Remember"
     ]
    ],
    "rev": {
-    "1.2-k1": 138.03,
-    "1.2-k2": 282.23
+    "2.1-k1": 24.31,
+    "2.1-k2": 119.14
    },
    "up": true,
-   "burned": true
-  },
-  "1.3": {
-   "src": "media/mv/e2/1-3.mp4?v=16467638",
-   "poster": "media/mv/e2/1-3_poster.jpg",
-   "srt": "media/mv/e2/1-3.srt",
-   "dur": 375.0,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.52,
-     "I'm Wally."
-    ],
-    [
-     3.36,
-     "Stage 2 English."
-    ],
-    [
-     4.7,
-     "Lesson 1.3: Inside a book."
-    ],
-    [
-     8.17,
-     "Hello!"
-    ],
-    [
-     8.62,
-     "Today we learn: Inside a book."
-    ],
-    [
-     11.38,
-     "Listen, look, and say the words with me."
-    ],
-    [
-     14.84,
-     "Look!"
-    ],
-    [
-     15.46,
-     "A title."
-    ],
-    [
-     17.0,
-     "Title."
-    ],
-    [
-     17.66,
-     "Title."
-    ],
-    [
-     18.31,
-     "Title."
-    ],
-    [
-     20.11,
-     "Say it with me."
-    ],
-    [
-     21.59,
-     "Title!"
-    ],
-    [
-     24.93,
-     "Again!"
-    ],
-    [
-     25.73,
-     "Title!"
-    ],
-    [
-     29.29,
-     "Great!"
-    ],
-    [
-     29.74,
-     "The name of a book or a story."
-    ],
-    [
-     31.96,
-     "Title!"
-    ],
-    [
-     33.55,
-     "Look!"
-    ],
-    [
-     34.13,
-     "An author."
-    ],
-    [
-     35.84,
-     "Author."
-    ],
-    [
-     36.54,
-     "Author."
-    ],
-    [
-     37.24,
-     "Author."
-    ],
-    [
-     39.1,
-     "Say it with me."
-    ],
-    [
-     40.48,
-     "Author!"
-    ],
-    [
-     43.87,
-     "Again!"
-    ],
-    [
-     44.68,
-     "Author!"
-    ],
-    [
-     48.37,
-     "Great!"
-    ],
-    [
-     48.82,
-     "The person who writes a book."
-    ],
-    [
-     51.02,
-     "Author!"
-    ],
-    [
-     52.7,
-     "Look!"
-    ],
-    [
-     53.4,
-     "A page."
-    ],
-    [
-     54.93,
-     "Page."
-    ],
-    [
-     55.56,
-     "Page."
-    ],
-    [
-     56.18,
-     "Page."
-    ],
-    [
-     57.96,
-     "Say it with me."
-    ],
-    [
-     59.45,
-     "Page!"
-    ],
-    [
-     62.7,
-     "Again!"
-    ],
-    [
-     63.6,
-     "Page!"
-    ],
-    [
-     67.09,
-     "Great!"
-    ],
-    [
-     67.54,
-     "One side of the paper in a book."
-    ],
-    [
-     69.88,
-     "Page!"
-    ],
-    [
-     71.4,
-     "Let's say them again."
-    ],
-    [
-     73.35,
-     "Title!"
-    ],
-    [
-     76.22,
-     "Author!"
-    ],
-    [
-     79.04,
-     "Page!"
-    ],
-    [
-     82.24,
-     "Look!"
-    ],
-    [
-     82.89,
-     "A crayon."
-    ],
-    [
-     84.62,
-     "Crayon."
-    ],
-    [
-     85.34,
-     "Crayon."
-    ],
-    [
-     86.05,
-     "Crayon."
-    ],
-    [
-     87.92,
-     "Say it with me."
-    ],
-    [
-     89.35,
-     "Crayon!"
-    ],
-    [
-     92.77,
-     "Again!"
-    ],
-    [
-     93.59,
-     "Crayon!"
-    ],
-    [
-     97.31,
-     "Great!"
-    ],
-    [
-     97.77,
-     "You colour pictures with it."
-    ],
-    [
-     99.93,
-     "Crayon!"
-    ],
-    [
-     101.62,
-     "Look!"
-    ],
-    [
-     102.38,
-     "Paint."
-    ],
-    [
-     103.83,
-     "Paint."
-    ],
-    [
-     104.49,
-     "Paint."
-    ],
-    [
-     105.14,
-     "Paint."
-    ],
-    [
-     106.94,
-     "Say it with me."
-    ],
-    [
-     108.43,
-     "Paint!"
-    ],
-    [
-     111.77,
-     "Again!"
-    ],
-    [
-     112.56,
-     "Paint!"
-    ],
-    [
-     116.1,
-     "Great!"
-    ],
-    [
-     116.56,
-     "Colour a picture with a brush."
-    ],
-    [
-     118.85,
-     "Paint!"
-    ],
-    [
-     120.46,
-     "Look!"
-    ],
-    [
-     121.08,
-     "A uniform."
-    ],
-    [
-     122.88,
-     "Uniform."
-    ],
-    [
-     123.62,
-     "Uniform."
-    ],
-    [
-     124.36,
-     "Uniform."
-    ],
-    [
-     126.25,
-     "Say it with me."
-    ],
-    [
-     127.68,
-     "Uniform!"
-    ],
-    [
-     131.19,
-     "Again!"
-    ],
-    [
-     132.0,
-     "Uniform!"
-    ],
-    [
-     135.83,
-     "Great!"
-    ],
-    [
-     136.28,
-     "The same clothes all the children wear at school."
-    ],
-    [
-     139.96,
-     "Uniform!"
-    ],
-    [
-     141.71,
-     "Let's say them again."
-    ],
-    [
-     143.89,
-     "Crayon!"
-    ],
-    [
-     146.94,
-     "Paint!"
-    ],
-    [
-     149.84,
-     "Uniform!"
-    ],
-    [
-     152.99,
-     "Quick check."
-    ],
-    [
-     153.9,
-     "Pause the video and choose."
-    ],
-    [
-     157.36,
-     "Title!"
-    ],
-    [
-     158.09,
-     "Well done."
-    ],
-    [
-     159.85,
-     "Now let's make a sentence."
-    ],
-    [
-     161.73,
-     "The title is ‘My School’."
-    ],
-    [
-     164.89,
-     "The title is ‘My School’."
-    ],
-    [
-     169.74,
-     "What is the title?"
-    ],
-    [
-     171.7,
-     "Your turn."
-    ],
-    [
-     172.5,
-     "What is the title?"
-    ],
-    [
-     177.28,
-     "Yes!"
-    ],
-    [
-     177.66,
-     "What is the title?"
-    ],
-    [
-     180.3,
-     "Who is the author?"
-    ],
-    [
-     182.16,
-     "Your turn."
-    ],
-    [
-     182.96,
-     "Who is the author?"
-    ],
-    [
-     187.75,
-     "Yes!"
-    ],
-    [
-     188.11,
-     "Who is the author?"
-    ],
-    [
-     190.7,
-     "Turn to page six."
-    ],
-    [
-     192.99,
-     "Your turn."
-    ],
-    [
-     193.82,
-     "Turn to page six."
-    ],
-    [
-     198.58,
-     "Yes!"
-    ],
-    [
-     198.97,
-     "Turn to page six."
-    ],
-    [
-     201.57,
-     "Listen and point."
-    ],
-    [
-     202.84,
-     "Where is the picture?"
-    ],
-    [
-     204.96,
-     "Point to the title."
-    ],
-    [
-     206.46,
-     "The title."
-    ],
-    [
-     209.19,
-     "Here it is!"
-    ],
-    [
-     210.21,
-     "The title."
-    ],
-    [
-     211.68,
-     "Point to the author."
-    ],
-    [
-     213.21,
-     "The author."
-    ],
-    [
-     216.01,
-     "Here it is!"
-    ],
-    [
-     216.9,
-     "The author."
-    ],
-    [
-     218.34,
-     "Point to the page."
-    ],
-    [
-     219.81,
-     "The page."
-    ],
-    [
-     222.49,
-     "Here it is!"
-    ],
-    [
-     223.55,
-     "The page."
-    ],
-    [
-     224.97,
-     "Point to the crayon."
-    ],
-    [
-     226.48,
-     "The crayon."
-    ],
-    [
-     229.26,
-     "Here it is!"
-    ],
-    [
-     230.3,
-     "The crayon."
-    ],
-    [
-     231.89,
-     "Point to paint."
-    ],
-    [
-     233.37,
-     "Paint."
-    ],
-    [
-     235.9,
-     "Here it is!"
-    ],
-    [
-     237.12,
-     "Paint."
-    ],
-    [
-     238.33,
-     "Point to the uniform."
-    ],
-    [
-     239.99,
-     "The uniform."
-    ],
-    [
-     242.89,
-     "Here it is!"
-    ],
-    [
-     243.9,
-     "The uniform."
-    ],
-    [
-     245.56,
-     "Now listen to a little story."
-    ],
-    [
-     247.68,
-     "This book is called ‘Our Art Class’."
-    ],
-    [
-     250.32,
-     "The author is Mr Lee."
-    ],
-    [
-     252.41,
-     "Say it with me."
-    ],
-    [
-     253.52,
-     "This book is called ‘Our Art Class’."
-    ],
-    [
-     256.17,
-     "The author is Mr Lee."
-    ],
-    [
-     260.66,
-     "On page two, the children wear blue uniforms."
-    ],
-    [
-     264.63,
-     "Say it with me."
-    ],
-    [
-     265.75,
-     "On page two, the children wear blue uniforms."
-    ],
-    [
-     272.07,
-     "On page four, they paint big flowers."
-    ],
-    [
-     275.35,
-     "Say it with me."
-    ],
-    [
-     276.47,
-     "On page four, they paint big flowers."
-    ],
-    [
-     282.16,
-     "On page six, Li Na colours a cat with her crayons."
-    ],
-    [
-     286.37,
-     "Say it with me."
-    ],
-    [
-     287.45,
-     "On page six, Li Na colours a cat with her crayons."
-    ],
-    [
-     294.03,
-     "On page eight, everyone shows their pictures."
-    ],
-    [
-     297.44,
-     "Well done!"
-    ],
-    [
-     298.75,
-     "Say it with me."
-    ],
-    [
-     299.9,
-     "On page eight, everyone shows their pictures."
-    ],
-    [
-     303.35,
-     "Well done!"
-    ],
-    [
-     307.07,
-     "One more question."
-    ],
-    [
-     308.45,
-     "Pause the video and choose."
-    ],
-    [
-     311.91,
-     "Our Art Class!"
-    ],
-    [
-     313.17,
-     "Well done."
-    ],
-    [
-     314.62,
-     "Let's say all our words again."
-    ],
-    [
-     317.46,
-     "Title!"
-    ],
-    [
-     320.07,
-     "Author!"
-    ],
-    [
-     322.8,
-     "Page!"
-    ],
-    [
-     325.53,
-     "Crayon!"
-    ],
-    [
-     328.31,
-     "Paint!"
-    ],
-    [
-     330.92,
-     "Uniform!"
-    ],
-    [
-     333.89,
-     "One more time!"
-    ],
-    [
-     335.71,
-     "Title!"
-    ],
-    [
-     338.16,
-     "Author!"
-    ],
-    [
-     340.57,
-     "Page!"
-    ],
-    [
-     343.33,
-     "Crayon!"
-    ],
-    [
-     345.99,
-     "Paint!"
-    ],
-    [
-     348.41,
-     "Uniform!"
-    ],
-    [
-     351.11,
-     "What did we learn today?"
-    ],
-    [
-     353.54,
-     "New words: title, author, page, crayon, paint, uniform."
-    ],
-    [
-     358.18,
-     "We said: The title is ‘My School’."
-    ],
-    [
-     361.18,
-     "And we read: Our art class."
-    ],
-    [
-     363.94,
-     "You did a great job!"
-    ],
-    [
-     365.44,
-     "Goodbye!"
-    ],
-    [
-     366.05,
-     "See you next time!"
-    ],
-    [
-     368.55,
-     "Well done, shining star! Now practise lesson 1.3 on Camday."
-    ]
+   "burned": true,
+   "stops": [
+    {
+     "id": "2.1-k1",
+     "t": 49.11,
+     "review": [
+      9.77,
+      41.7
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u02s1k01",
+      "type": "mcq",
+      "prompt": "Which word means “you write and draw with it”?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "“pencil” means you write and draw with it.",
+      "options": [
+       {
+        "t": "pencil",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "rubber",
+        "ok": false,
+        "fb": "“rubber” means it takes away pencil marks."
+       },
+       {
+        "t": "ruler",
+        "ok": false,
+        "fb": "“ruler” means you draw straight lines with it."
+       }
+      ]
+     }
+    },
+    {
+     "id": "2.1-k2",
+     "t": 82.83,
+     "review": [
+      49.26,
+      76.92
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u02s1k02",
+      "type": "mcq",
+      "prompt": "What colour are the pencils?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "a red pencil and a blue pencil",
+      "options": [
+       {
+        "t": "red and blue",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "red and yellow",
+        "ok": false,
+        "fb": "a red pencil and a blue pencil"
+       },
+       {
+        "t": "green and blue",
+        "ok": false,
+        "fb": "a red pencil and a blue pencil"
+       }
+      ]
+     }
+    }
    ],
-   "times": {
-    "1.3-k1": 156.31,
-    "1.3-k2": 310.86
-   },
-   "chapters": [
-    [
-     7.92,
-     "Inside a book"
-    ],
-    [
-     14.59,
-     "Title"
-    ],
-    [
-     33.3,
-     "Author"
-    ],
-    [
-     52.45,
-     "Page"
-    ],
-    [
-     71.15,
-     "Say them again"
-    ],
-    [
-     81.99,
-     "Crayon"
-    ],
-    [
-     101.37,
-     "Paint"
-    ],
-    [
-     120.21,
-     "Uniform"
-    ],
-    [
-     141.46,
-     "Say them again"
-    ],
-    [
-     152.74,
-     "Quick check"
-    ],
-    [
-     159.6,
-     "What is the title? Who is the author?"
-    ],
-    [
-     169.49,
-     "Say it with me"
-    ],
-    [
-     180.05,
-     "Say it with me"
-    ],
-    [
-     190.45,
-     "Say it with me"
-    ],
-    [
-     201.32,
-     "Listen and point"
-    ],
-    [
-     245.31,
-     "Our art class"
-    ],
-    [
-     260.42,
-     "Our art class"
-    ],
-    [
-     271.82,
-     "Our art class"
-    ],
-    [
-     281.91,
-     "Our art class"
-    ],
-    [
-     293.78,
-     "Our art class"
-    ],
-    [
-     306.82,
-     "Your turn"
-    ],
-    [
-     314.38,
-     "All our words"
-    ],
-    [
-     350.86,
-     "Today we learned"
-    ]
-   ],
-   "rev": {
-    "1.3-k1": 141.46,
-    "1.3-k2": 293.78
-   },
-   "up": true,
-   "burned": true
+   "from": "old Stage 2 lesson 2.1: My classroom"
   },
   "1.4": {
-   "src": "media/mv/e2/1-4.mp4?v=22669725",
-   "poster": "media/mv/e2/1-4_poster.jpg",
-   "srt": "media/mv/e2/1-4.srt",
-   "dur": 378.4,
+   "src": "media/mv/e2/6-1.mp4?v=8057206",
+   "poster": "media/mv/e2/6-1_poster.jpg",
+   "srt": "media/mv/e2/6-1.srt",
+   "dur": 162.32,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.52,
+     3.49,
      "I'm Wally."
     ],
     [
-     3.36,
+     4.75,
      "Stage 2 English."
     ],
     [
-     4.69,
-     "Lesson 1.4: Talking about possessions."
+     6.76,
+     "Lesson 6.1: My toys."
     ],
     [
-     9.16,
-     "Hello!"
+     10.08,
+     "Leo and his sister Noor open the toy box."
     ],
     [
-     9.64,
-     "Today we learn: Talking about possessions."
+     13.75,
+     "Kite: a toy that flies in the wind."
     ],
     [
-     13.51,
-     "Listen, look, and say the words with me."
+     16.48,
+     "Doll: a toy that looks like a person."
     ],
     [
-     16.88,
-     "Look!"
+     19.91,
+     "Ball: a round toy you kick or throw."
     ],
     [
-     17.43,
-     "A backpack."
+     22.78,
+     "Train: a toy with carriages on a track."
     ],
     [
-     19.2,
-     "Backpack."
+     26.45,
+     "Robot: a machine toy that can move."
     ],
     [
-     19.98,
-     "Backpack."
+     29.03,
+     "Puzzle: a game where you put pieces together."
     ],
     [
-     20.76,
-     "Backpack."
-    ],
-    [
-     22.69,
-     "Say it with me."
-    ],
-    [
-     24.02,
-     "Backpack!"
-    ],
-    [
-     27.57,
-     "Again!"
-    ],
-    [
-     28.29,
-     "Backpack!"
-    ],
-    [
-     32.12,
-     "Great!"
-    ],
-    [
-     32.58,
-     "A bag you carry on your back."
-    ],
-    [
-     34.8,
-     "Backpack!"
-    ],
-    [
-     36.64,
-     "Look!"
-    ],
-    [
-     37.28,
-     "A phone."
-    ],
-    [
-     38.86,
-     "Phone."
-    ],
-    [
-     39.54,
-     "Phone."
-    ],
-    [
-     40.21,
-     "Phone."
-    ],
-    [
-     42.03,
-     "Say it with me."
-    ],
-    [
-     43.54,
-     "Phone!"
-    ],
-    [
-     46.89,
-     "Again!"
-    ],
-    [
-     47.78,
-     "Phone!"
-    ],
-    [
-     51.41,
-     "Great!"
-    ],
-    [
-     51.88,
-     "You talk to people with it."
-    ],
-    [
-     53.97,
-     "Phone!"
-    ],
-    [
-     55.58,
-     "Look!"
-    ],
-    [
-     56.22,
-     "A jumper."
-    ],
-    [
-     57.92,
-     "Jumper."
-    ],
-    [
-     58.62,
-     "Jumper."
-    ],
-    [
-     59.31,
-     "Jumper."
-    ],
-    [
-     61.16,
-     "Say it with me."
-    ],
-    [
-     62.53,
-     "Jumper!"
-    ],
-    [
-     65.92,
-     "Again!"
-    ],
-    [
-     66.75,
-     "Jumper!"
-    ],
-    [
-     70.46,
-     "Great!"
-    ],
-    [
-     70.9,
-     "A warm top you wear."
-    ],
-    [
-     72.37,
-     "Jumper!"
-    ],
-    [
-     74.03,
-     "Let's say them again."
-    ],
-    [
-     76.02,
-     "Backpack!"
-    ],
-    [
-     78.99,
-     "Phone!"
-    ],
-    [
-     82.03,
-     "Jumper!"
-    ],
-    [
-     84.95,
-     "Look!"
-    ],
-    [
-     85.64,
-     "A key."
-    ],
-    [
-     87.01,
-     "Key."
-    ],
-    [
-     87.59,
-     "Key."
-    ],
-    [
-     88.17,
-     "Key."
-    ],
-    [
-     89.91,
-     "Say it with me."
-    ],
-    [
-     91.51,
-     "Key!"
-    ],
-    [
-     94.69,
-     "Again!"
-    ],
-    [
-     95.68,
-     "Key!"
-    ],
-    [
-     99.09,
-     "Great!"
-    ],
-    [
-     99.5,
-     "You open a door with it."
-    ],
-    [
-     101.17,
-     "Key!"
-    ],
-    [
-     102.6,
-     "Look!"
-    ],
-    [
-     103.19,
-     "Sunglasses."
-    ],
-    [
-     105.06,
-     "Sunglasses."
-    ],
-    [
-     105.99,
-     "Sunglasses."
-    ],
-    [
-     106.91,
-     "Sunglasses."
-    ],
-    [
-     108.99,
-     "Say it with me."
-    ],
-    [
-     110.3,
-     "Sunglasses!"
-    ],
-    [
-     114.0,
-     "Again!"
-    ],
-    [
-     114.69,
-     "Sunglasses!"
-    ],
-    [
-     118.71,
-     "Great!"
-    ],
-    [
-     119.17,
-     "Dark glasses for the sun."
-    ],
-    [
-     121.12,
-     "Sunglasses!"
-    ],
-    [
-     123.13,
-     "Look!"
-    ],
-    [
-     123.74,
-     "A pencil."
-    ],
-    [
-     125.39,
-     "Pencil."
-    ],
-    [
-     126.08,
-     "Pencil."
-    ],
-    [
-     126.77,
-     "Pencil."
-    ],
-    [
-     128.6,
-     "Say it with me."
-    ],
-    [
-     130.01,
-     "Pencil!"
-    ],
-    [
-     133.41,
-     "Again!"
-    ],
-    [
-     134.24,
-     "Pencil!"
-    ],
-    [
-     137.95,
-     "Great!"
-    ],
-    [
-     138.4,
-     "You write with it."
-    ],
-    [
-     139.77,
-     "Pencil!"
-    ],
-    [
-     141.45,
-     "Let's say them again."
-    ],
-    [
-     143.68,
-     "Key!"
-    ],
-    [
-     146.5,
-     "Sunglasses!"
-    ],
-    [
-     150.01,
-     "Pencil!"
-    ],
-    [
-     152.93,
+     32.91,
      "Quick check."
     ],
     [
-     153.86,
+     33.88,
      "Pause the video and choose."
     ],
     [
-     157.35,
-     "Backpack!"
+     37.47,
+     "Kite!"
     ],
     [
-     158.3,
-     "Well done."
+     37.84,
+     "Kite means a toy that flies in the wind."
     ],
     [
-     159.9,
-     "Now let's make a sentence."
+     41.34,
+     "My kite is in the sky."
     ],
     [
-     161.85,
-     "This is Jack's jumper."
+     44.05,
+     "Her doll has got long hair."
     ],
     [
-     164.85,
-     "This is Jack's jumper."
+     46.42,
+     "Kick the ball to me!"
     ],
     [
-     169.6,
-     "Is this yours?"
+     48.2,
+     "My toy train is very fast."
     ],
     [
-     171.52,
+     50.96,
+     "His robot can walk."
+    ],
+    [
+     53.03,
+     "We do a puzzle together."
+    ],
+    [
+     55.39,
      "Your turn."
     ],
     [
-     172.36,
-     "Is this yours?"
+     56.17,
+     "Pause the video and write your own sentence with train."
     ],
     [
-     176.89,
-     "Yes!"
+     64.99,
+     "Here is one example."
     ],
     [
-     177.3,
-     "Is this yours?"
+     66.92,
+     "My toy train is very fast."
     ],
     [
-     179.68,
-     "Yes, it's mine."
+     69.99,
+     "Now write a question with train."
     ],
     [
-     181.85,
-     "Your turn."
+     72.07,
+     "Pause the video."
     ],
     [
-     182.75,
-     "Yes, it's mine."
+     77.66,
+     "For example: Is your train long?"
     ],
     [
-     187.45,
-     "Yes!"
+     80.72,
+     "‘Here is my robot!’ says Leo."
     ],
     [
-     187.85,
-     "Yes, it's mine."
+     83.82,
+     "His robot can walk and talk."
     ],
     [
-     190.33,
-     "This is Lucy's backpack."
+     86.41,
+     "These words say who something belongs to."
     ],
     [
-     192.94,
-     "Your turn."
+     89.67,
+     "My is for me, your is for you, his is for a boy and her is for a girl."
     ],
     [
-     193.7,
-     "This is Lucy's backpack."
+     95.21,
+     "For example: This is my kite."
     ],
     [
-     198.88,
-     "Yes!"
+     98.41,
+     "That is her doll."
     ],
     [
-     199.2,
-     "This is Lucy's backpack."
+     100.19,
+     "Let's try together."
     ],
     [
-     202.07,
-     "Listen and point."
-    ],
-    [
-     203.31,
-     "Where is the picture?"
-    ],
-    [
-     205.4,
-     "Point to the backpack."
-    ],
-    [
-     207.06,
-     "The backpack."
-    ],
-    [
-     209.99,
-     "Here it is!"
-    ],
-    [
-     210.92,
-     "The backpack."
-    ],
-    [
-     212.57,
-     "Point to the phone."
-    ],
-    [
-     214.02,
-     "The phone."
-    ],
-    [
-     216.73,
-     "Here it is!"
-    ],
-    [
-     217.73,
-     "The phone."
-    ],
-    [
-     219.19,
-     "Point to the jumper."
-    ],
-    [
-     220.69,
-     "The jumper."
-    ],
-    [
-     223.47,
-     "Here it is!"
-    ],
-    [
-     224.42,
-     "The jumper."
-    ],
-    [
-     225.93,
-     "Point to the key."
-    ],
-    [
-     227.41,
-     "The key."
-    ],
-    [
-     230.06,
-     "Here it is!"
-    ],
-    [
-     231.2,
-     "The key."
-    ],
-    [
-     232.58,
-     "Point to sunglasses."
-    ],
-    [
-     234.21,
-     "Sunglasses."
-    ],
-    [
-     237.06,
-     "Here it is!"
-    ],
-    [
-     238.07,
-     "Sunglasses."
-    ],
-    [
-     239.63,
-     "Point to the pencil."
-    ],
-    [
-     241.13,
-     "The pencil."
-    ],
-    [
-     243.9,
-     "Here it is!"
-    ],
-    [
-     244.9,
-     "The pencil."
-    ],
-    [
-     246.46,
-     "Now listen to a little story."
-    ],
-    [
-     248.6,
-     "Teacher says: Oh no!"
-    ],
-    [
-     250.08,
-     "The backpacks are all mixed up!"
-    ],
-    [
-     252.93,
-     "Say it with me."
-    ],
-    [
-     254.04,
-     "Oh no!"
-    ],
-    [
-     254.48,
-     "The backpacks are all mixed up!"
-    ],
-    [
-     259.73,
-     "Jill says: Is this backpack yours, Jing?"
-    ],
-    [
-     263.37,
-     "Say it with me."
-    ],
-    [
-     264.49,
-     "Is this backpack yours, Jing?"
-    ],
-    [
-     269.62,
-     "Jing says: No, it isn't."
-    ],
-    [
-     271.35,
-     "Mine is blue with white stars."
-    ],
-    [
-     274.07,
-     "Say it with me."
-    ],
-    [
-     275.18,
-     "No, it isn't."
-    ],
-    [
-     276.15,
-     "Mine is blue with white stars."
-    ],
-    [
-     281.33,
-     "Jill says: This red one is mine."
-    ],
-    [
-     283.68,
-     "It has my phone and my sunglasses."
-    ],
-    [
-     286.73,
-     "Say it with me."
-    ],
-    [
-     287.85,
-     "This red one is mine."
-    ],
-    [
-     289.4,
-     "It has my phone and my sunglasses."
-    ],
-    [
-     294.88,
-     "Jing says: Look!"
-    ],
-    [
-     296.08,
-     "A blue backpack with stars."
-    ],
-    [
-     298.1,
-     "It's mine!"
-    ],
-    [
-     298.85,
-     "Thank you!"
-    ],
-    [
-     300.15,
-     "Say it with me."
-    ],
-    [
-     301.29,
-     "Look!"
-    ],
-    [
-     301.67,
-     "A blue backpack with stars."
-    ],
-    [
-     303.72,
-     "It's mine!"
-    ],
-    [
-     304.47,
-     "Thank you!"
-    ],
-    [
-     308.18,
-     "One more question."
-    ],
-    [
-     309.59,
-     "Pause the video and choose."
-    ],
-    [
-     313.09,
-     "The backpacks are mixed up!"
-    ],
-    [
-     315.16,
-     "Well done."
-    ],
-    [
-     316.48,
-     "Let's say all our words again."
-    ],
-    [
-     319.28,
-     "Backpack!"
-    ],
-    [
-     322.01,
-     "Phone!"
-    ],
-    [
-     324.79,
-     "Jumper!"
-    ],
-    [
-     327.5,
-     "Key!"
-    ],
-    [
-     330.17,
-     "Sunglasses!"
-    ],
-    [
-     333.58,
-     "Pencil!"
-    ],
-    [
-     336.24,
-     "One more time!"
-    ],
-    [
-     338.15,
-     "Backpack!"
-    ],
-    [
-     340.97,
-     "Phone!"
-    ],
-    [
-     343.55,
-     "Jumper!"
-    ],
-    [
-     346.05,
-     "Key!"
-    ],
-    [
-     348.57,
-     "Sunglasses!"
-    ],
-    [
-     351.51,
-     "Pencil!"
-    ],
-    [
-     354.03,
-     "What did we learn today?"
-    ],
-    [
-     356.23,
-     "New words: backpack, phone, jumper, key, sunglasses, pencil."
-    ],
-    [
-     361.27,
-     "We said: This is Jack's jumper."
-    ],
-    [
-     364.1,
-     "And we read: The mixed-up backpacks."
-    ],
-    [
-     367.37,
-     "You did a great job!"
-    ],
-    [
-     368.84,
-     "Goodbye!"
-    ],
-    [
-     369.43,
-     "See you next time!"
-    ],
-    [
-     371.91,
-     "Well done, shining star! Now practise lesson 1.4 on Camday."
-    ]
-   ],
-   "times": {
-    "1.4-k1": 156.3,
-    "1.4-k2": 312.04
-   },
-   "chapters": [
-    [
-     8.91,
-     "Talking about possessions"
-    ],
-    [
-     16.63,
-     "Backpack"
-    ],
-    [
-     36.39,
-     "Phone"
-    ],
-    [
-     55.33,
-     "Jumper"
-    ],
-    [
-     73.78,
-     "Say them again"
-    ],
-    [
-     84.7,
-     "Key"
-    ],
-    [
-     102.35,
-     "Sunglasses"
-    ],
-    [
-     122.88,
-     "Pencil"
-    ],
-    [
-     141.2,
-     "Say them again"
-    ],
-    [
-     152.69,
-     "Quick check"
-    ],
-    [
-     159.65,
-     "Lucy's… / mine / yours"
-    ],
-    [
-     169.35,
-     "Say it with me"
-    ],
-    [
-     179.43,
-     "Say it with me"
-    ],
-    [
-     190.08,
-     "Say it with me"
-    ],
-    [
-     201.82,
-     "Listen and point"
-    ],
-    [
-     246.21,
-     "The mixed-up backpacks"
-    ],
-    [
-     259.49,
-     "The mixed-up backpacks"
-    ],
-    [
-     269.37,
-     "The mixed-up backpacks"
-    ],
-    [
-     281.08,
-     "The mixed-up backpacks"
-    ],
-    [
-     294.63,
-     "The mixed-up backpacks"
-    ],
-    [
-     307.93,
-     "Your turn"
-    ],
-    [
-     316.23,
-     "All our words"
-    ],
-    [
-     353.78,
-     "Today we learned"
-    ]
-   ],
-   "rev": {
-    "1.4-k1": 141.2,
-    "1.4-k2": 294.63
-   },
-   "up": true,
-   "burned": true
-  },
-  "1.5": {
-   "src": "media/mv/e2/1-5.mp4?v=22671401",
-   "poster": "media/mv/e2/1-5_poster.jpg",
-   "srt": "media/mv/e2/1-5.srt",
-   "dur": 360.0,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.49,
-     "I'm Wally."
-    ],
-    [
-     3.31,
-     "Stage 2 English."
-    ],
-    [
-     4.63,
-     "Lesson 1.5: Review of short vowels."
-    ],
-    [
-     8.81,
-     "Hello!"
-    ],
-    [
-     9.26,
-     "Today we learn: Review of short vowels."
-    ],
-    [
-     12.75,
-     "Listen, look, and say the words with me."
-    ],
-    [
-     16.21,
-     "Look!"
-    ],
-    [
-     16.81,
-     "An apple."
-    ],
-    [
-     18.45,
-     "Apple."
-    ],
-    [
-     19.11,
-     "Apple."
-    ],
-    [
-     19.77,
-     "Apple."
-    ],
-    [
-     21.57,
-     "Say it with me."
-    ],
-    [
-     22.82,
-     "Apple!"
-    ],
-    [
-     26.07,
-     "Again!"
-    ],
-    [
-     26.92,
-     "Apple!"
-    ],
-    [
-     30.52,
-     "Great!"
-    ],
-    [
-     30.97,
-     "A round red or green fruit."
-    ],
-    [
-     32.98,
-     "Apple!"
-    ],
-    [
-     34.57,
-     "Look!"
-    ],
-    [
-     35.27,
-     "An egg."
-    ],
-    [
-     36.79,
-     "Egg."
-    ],
-    [
-     37.35,
-     "Egg."
-    ],
-    [
-     37.9,
-     "Egg."
-    ],
-    [
-     39.61,
-     "Say it with me."
-    ],
-    [
-     41.15,
-     "Egg!"
-    ],
-    [
-     44.32,
-     "Again!"
-    ],
-    [
-     45.26,
-     "Egg!"
-    ],
-    [
-     48.64,
-     "Great!"
-    ],
-    [
-     49.18,
-     "A hen lays it."
-    ],
-    [
-     50.42,
-     "Egg!"
-    ],
-    [
-     51.92,
-     "Look!"
-    ],
-    [
-     52.52,
-     "An insect."
-    ],
-    [
-     54.27,
-     "Insect."
-    ],
-    [
-     54.96,
-     "Insect."
-    ],
-    [
-     55.65,
-     "Insect."
-    ],
-    [
-     57.49,
-     "Say it with me."
-    ],
-    [
-     58.86,
-     "Insect!"
-    ],
-    [
-     62.24,
-     "Again!"
-    ],
-    [
-     63.07,
-     "Insect!"
-    ],
-    [
-     66.79,
-     "Great!"
-    ],
-    [
-     67.26,
-     "A small animal with six legs."
-    ],
-    [
-     69.51,
-     "Insect!"
-    ],
-    [
-     71.21,
-     "Let's say them again."
-    ],
-    [
-     73.22,
-     "Apple!"
-    ],
-    [
-     76.07,
-     "Egg!"
-    ],
-    [
-     78.79,
-     "Insect!"
-    ],
-    [
-     81.87,
-     "Look!"
-    ],
-    [
-     82.43,
-     "An octopus."
-    ],
-    [
-     84.22,
-     "Octopus."
-    ],
-    [
-     84.95,
-     "Octopus."
-    ],
-    [
-     85.69,
-     "Octopus."
-    ],
-    [
-     87.58,
-     "Say it with me."
-    ],
-    [
-     88.98,
-     "Octopus!"
-    ],
-    [
-     92.48,
-     "Again!"
-    ],
-    [
-     93.27,
-     "Octopus!"
-    ],
-    [
-     97.07,
-     "Great!"
-    ],
-    [
-     97.55,
-     "A sea animal with eight arms."
-    ],
-    [
-     99.84,
-     "Octopus!"
-    ],
-    [
-     101.62,
-     "Look!"
-    ],
-    [
-     102.19,
-     "An umbrella."
-    ],
-    [
-     104.11,
-     "Umbrella."
-    ],
-    [
-     104.85,
-     "Umbrella."
-    ],
-    [
-     105.6,
-     "Umbrella."
-    ],
-    [
-     107.49,
-     "Say it with me."
-    ],
-    [
-     108.86,
-     "Umbrella!"
-    ],
-    [
-     112.43,
-     "Again!"
-    ],
-    [
-     113.17,
-     "Umbrella!"
-    ],
-    [
-     117.03,
-     "Great!"
-    ],
-    [
-     117.48,
-     "It keeps you dry in the rain."
-    ],
-    [
-     119.67,
-     "Umbrella!"
-    ],
-    [
-     121.49,
-     "Look!"
-    ],
-    [
-     122.13,
-     "A ship."
-    ],
-    [
-     123.58,
-     "Ship."
-    ],
-    [
-     124.23,
-     "Ship."
-    ],
-    [
-     124.88,
-     "Ship."
-    ],
-    [
-     126.68,
-     "Say it with me."
-    ],
-    [
-     128.14,
-     "Ship!"
-    ],
-    [
-     131.38,
-     "Again!"
-    ],
-    [
-     132.31,
-     "Ship!"
-    ],
-    [
-     135.83,
-     "Great!"
-    ],
-    [
-     136.4,
-     "A big boat."
-    ],
-    [
-     137.44,
-     "Ship!"
-    ],
-    [
-     139.06,
-     "Let's say them again."
-    ],
-    [
-     141.22,
-     "Octopus!"
-    ],
-    [
-     144.35,
-     "Umbrella!"
-    ],
-    [
-     147.39,
-     "Ship!"
-    ],
-    [
-     150.14,
-     "Quick check."
-    ],
-    [
-     151.07,
-     "Pause the video and choose."
-    ],
-    [
-     154.55,
-     "Apple!"
-    ],
-    [
-     155.26,
-     "Well done."
-    ],
-    [
-     157.0,
-     "Now let's make a sentence."
-    ],
-    [
-     158.85,
-     "Cat, hen, fish, box, duck."
-    ],
-    [
-     162.05,
-     "Cat, hen, fish, box, duck."
-    ],
-    [
-     166.92,
-     "A is for apple."
-    ],
-    [
-     169.28,
-     "Your turn."
-    ],
-    [
-     170.11,
-     "A is for apple."
-    ],
-    [
-     174.69,
-     "Yes!"
-    ],
-    [
-     175.11,
-     "A is for apple."
-    ],
-    [
-     177.64,
-     "E is for egg."
-    ],
-    [
-     179.81,
-     "Your turn."
-    ],
-    [
-     180.65,
-     "E is for egg."
-    ],
-    [
-     185.09,
-     "Yes!"
-    ],
-    [
-     185.53,
-     "E is for egg."
-    ],
-    [
-     187.92,
-     "U is for umbrella."
-    ],
-    [
-     190.31,
-     "Your turn."
-    ],
-    [
-     191.11,
-     "U is for umbrella."
-    ],
-    [
-     195.9,
-     "Yes!"
-    ],
-    [
-     196.27,
-     "U is for umbrella."
-    ],
-    [
-     198.93,
-     "Listen and point."
-    ],
-    [
-     200.22,
-     "Where is the picture?"
-    ],
-    [
-     202.36,
-     "Point to the apple."
-    ],
-    [
-     203.83,
-     "The apple."
-    ],
-    [
-     206.55,
-     "Here it is!"
-    ],
-    [
-     207.63,
-     "The apple."
-    ],
-    [
-     209.15,
-     "Point to the egg."
-    ],
-    [
-     210.59,
-     "The egg."
-    ],
-    [
-     213.22,
-     "Here it is!"
-    ],
-    [
-     214.27,
-     "The egg."
-    ],
-    [
-     215.58,
-     "Point to the insect."
-    ],
-    [
-     217.06,
-     "The insect."
-    ],
-    [
-     219.82,
-     "Here it is!"
-    ],
-    [
-     220.85,
-     "The insect."
-    ],
-    [
-     222.42,
-     "Point to the octopus."
-    ],
-    [
-     224.06,
-     "The octopus."
-    ],
-    [
-     226.94,
-     "Here it is!"
-    ],
-    [
-     227.88,
-     "The octopus."
-    ],
-    [
-     229.46,
-     "Point to the umbrella."
-    ],
-    [
-     231.14,
-     "The umbrella."
-    ],
-    [
-     234.08,
-     "Here it is!"
-    ],
-    [
-     235.05,
-     "The umbrella."
-    ],
-    [
-     236.74,
-     "Point to the ship."
-    ],
-    [
-     238.22,
-     "The ship."
-    ],
-    [
-     240.91,
-     "Here it is!"
-    ],
-    [
-     241.97,
-     "The ship."
-    ],
-    [
-     243.39,
-     "Now listen to a little story."
-    ],
-    [
-     245.5,
-     "A is for apple, red and round."
-    ],
-    [
-     248.24,
-     "Say it with me."
-    ],
-    [
-     249.31,
-     "A is for apple, red and round."
-    ],
-    [
-     254.4,
-     "E is for egg, white on the ground."
-    ],
-    [
-     257.35,
-     "Say it with me."
-    ],
-    [
-     258.42,
-     "E is for egg, white on the ground."
-    ],
-    [
-     263.79,
-     "I is for insect, small and quick."
-    ],
-    [
-     266.7,
-     "Say it with me."
-    ],
-    [
-     267.78,
-     "I is for insect, small and quick."
-    ],
-    [
-     273.12,
-     "O is for octopus, eight arms that stick."
-    ],
-    [
-     276.56,
-     "Say it with me."
-    ],
-    [
-     277.65,
-     "O is for octopus, eight arms that stick."
-    ],
-    [
-     283.51,
-     "U is for umbrella."
-    ],
-    [
-     284.84,
-     "Rain, go away!"
-    ],
-    [
-     286.42,
-     "Say it with me."
-    ],
-    [
-     287.52,
-     "U is for umbrella."
-    ],
-    [
-     288.85,
-     "Rain, go away!"
-    ],
-    [
-     292.83,
-     "One more question."
-    ],
-    [
-     294.23,
-     "Pause the video and choose."
-    ],
-    [
-     297.72,
-     "The apple!"
-    ],
-    [
-     298.76,
-     "Well done."
-    ],
-    [
-     300.35,
-     "Let's say all our words again."
-    ],
-    [
-     303.15,
-     "Apple!"
-    ],
-    [
-     305.73,
-     "Egg!"
-    ],
-    [
-     308.39,
-     "Insect!"
-    ],
-    [
-     311.19,
-     "Octopus!"
-    ],
-    [
-     314.11,
-     "Umbrella!"
-    ],
-    [
-     316.95,
-     "Ship!"
-    ],
-    [
-     319.53,
-     "One more time!"
-    ],
-    [
-     321.28,
-     "Apple!"
-    ],
-    [
-     323.67,
-     "Egg!"
-    ],
-    [
-     326.04,
-     "Insect!"
-    ],
-    [
-     328.68,
-     "Octopus!"
-    ],
-    [
-     331.57,
-     "Umbrella!"
-    ],
-    [
-     334.18,
-     "Ship!"
-    ],
-    [
-     336.47,
-     "What did we learn today?"
-    ],
-    [
-     338.65,
-     "New words: apple, egg, insect, octopus, umbrella, ship."
-    ],
-    [
-     343.27,
-     "We said: cat, hen, fish, box, duck."
-    ],
-    [
-     346.23,
-     "And we read: A, E, I, O, U."
-    ],
-    [
-     348.87,
-     "You did a great job!"
-    ],
-    [
-     350.39,
-     "Goodbye!"
-    ],
-    [
-     350.99,
-     "See you next time!"
-    ],
-    [
-     353.5,
-     "Well done, shining star! Now practise lesson 1.5 on Camday."
-    ]
-   ],
-   "times": {
-    "1.5-k1": 153.5,
-    "1.5-k2": 296.67
-   },
-   "chapters": [
-    [
-     8.56,
-     "Review of short vowels"
-    ],
-    [
-     15.96,
-     "Apple"
-    ],
-    [
-     34.32,
-     "Egg"
-    ],
-    [
-     51.67,
-     "Insect"
-    ],
-    [
-     70.96,
-     "Say them again"
-    ],
-    [
-     81.62,
-     "Octopus"
-    ],
-    [
-     101.37,
-     "Umbrella"
-    ],
-    [
-     121.24,
-     "Ship"
-    ],
-    [
-     138.81,
-     "Say them again"
-    ],
-    [
-     149.89,
-     "Quick check"
-    ],
-    [
-     156.75,
-     "a, e, i, o, u"
-    ],
-    [
-     166.67,
-     "Say it with me"
-    ],
-    [
-     177.38,
-     "Say it with me"
-    ],
-    [
-     187.67,
-     "Say it with me"
-    ],
-    [
-     198.68,
-     "Listen and point"
-    ],
-    [
-     243.13,
-     "A, E, I, O, U"
-    ],
-    [
-     254.15,
-     "A, E, I, O, U"
-    ],
-    [
-     263.54,
-     "A, E, I, O, U"
-    ],
-    [
-     272.87,
-     "A, E, I, O, U"
-    ],
-    [
-     283.26,
-     "A, E, I, O, U"
-    ],
-    [
-     292.58,
-     "Your turn"
-    ],
-    [
-     300.1,
-     "All our words"
-    ],
-    [
-     336.22,
-     "Today we learned"
-    ]
-   ],
-   "rev": {
-    "1.5-k1": 138.81,
-    "1.5-k2": 283.26
-   },
-   "up": true,
-   "burned": true
-  },
-  "1.6": {
-   "src": "media/mv/e2/1-6.mp4?v=15885948",
-   "poster": "media/mv/e2/1-6_poster.jpg",
-   "srt": "media/mv/e2/1-6.srt",
-   "dur": 368.2,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.51,
-     "I'm Wally."
-    ],
-    [
-     3.34,
-     "Stage 2 English."
-    ],
-    [
-     4.67,
-     "Lesson 1.6: My school."
-    ],
-    [
-     7.8,
-     "Hello!"
-    ],
-    [
-     8.25,
-     "Today we learn: My school."
-    ],
-    [
-     10.77,
-     "Listen, look, and say the words with me."
-    ],
-    [
-     14.19,
-     "Look!"
-    ],
-    [
-     14.82,
-     "A school."
-    ],
-    [
-     16.5,
-     "School."
-    ],
-    [
-     17.22,
-     "School."
-    ],
-    [
-     17.93,
-     "School."
-    ],
-    [
-     19.8,
-     "Say it with me."
-    ],
-    [
-     21.22,
-     "School!"
-    ],
-    [
-     24.64,
-     "Again!"
-    ],
-    [
-     25.46,
-     "School!"
-    ],
-    [
-     29.16,
-     "Great!"
-    ],
-    [
-     29.63,
-     "A place where children learn."
-    ],
-    [
-     31.91,
-     "School!"
-    ],
-    [
-     33.61,
-     "Look!"
-    ],
-    [
-     34.28,
-     "A desk."
-    ],
-    [
-     35.77,
-     "Desk."
-    ],
-    [
-     36.42,
-     "Desk."
-    ],
-    [
-     37.06,
-     "Desk."
-    ],
-    [
-     38.85,
-     "Say it with me."
-    ],
-    [
-     40.16,
-     "Desk!"
-    ],
-    [
-     43.34,
-     "Again!"
-    ],
-    [
-     44.22,
-     "Desk!"
-    ],
-    [
-     47.71,
-     "Great!"
-    ],
-    [
-     48.16,
-     "A table where you work at school."
-    ],
-    [
-     50.67,
-     "Desk!"
-    ],
-    [
-     52.2,
-     "Look!"
-    ],
-    [
-     52.82,
-     "A window."
-    ],
-    [
-     54.5,
-     "Window."
-    ],
-    [
-     55.23,
-     "Window."
-    ],
-    [
-     55.96,
-     "Window."
-    ],
-    [
-     57.84,
-     "Say it with me."
-    ],
-    [
-     59.23,
-     "Window!"
-    ],
-    [
-     62.63,
-     "Again!"
-    ],
-    [
-     63.45,
-     "Window!"
-    ],
-    [
-     67.15,
-     "Great!"
-    ],
-    [
-     67.63,
-     "You look outside through it."
-    ],
-    [
-     69.85,
-     "Window!"
-    ],
-    [
-     71.56,
-     "Let's say them again."
-    ],
-    [
-     73.64,
-     "School!"
-    ],
-    [
-     76.61,
-     "Desk!"
-    ],
-    [
-     79.42,
-     "Window!"
-    ],
-    [
-     82.47,
-     "Look!"
-    ],
-    [
-     83.2,
-     "A map."
-    ],
-    [
-     84.63,
-     "Map."
-    ],
-    [
-     85.21,
-     "Map."
-    ],
-    [
-     85.8,
-     "Map."
-    ],
-    [
-     87.53,
-     "Say it with me."
-    ],
-    [
-     89.1,
-     "Map!"
-    ],
-    [
-     92.27,
-     "Again!"
-    ],
-    [
-     93.26,
-     "Map!"
-    ],
-    [
-     96.67,
-     "Great!"
-    ],
-    [
-     97.12,
-     "A picture of the world or a place."
-    ],
-    [
-     99.68,
-     "Map!"
-    ],
-    [
-     101.13,
-     "Look!"
-    ],
-    [
-     101.74,
-     "A jacket."
+     101.75,
+     "Ben has got a train."
     ],
     [
      103.4,
-     "Jacket."
+     "It's blank train."
     ],
     [
-     104.12,
-     "Jacket."
+     108.35,
+     "His!"
     ],
     [
-     104.83,
-     "Jacket."
+     108.75,
+     "Ben has got a train."
     ],
     [
-     106.7,
-     "Say it with me."
+     110.76,
+     "It's his train."
     ],
     [
-     108.09,
-     "Jacket!"
+     112.82,
+     "And this one."
     ],
     [
-     111.49,
-     "Again!"
+     113.86,
+     "Lina has got a doll."
     ],
     [
-     112.29,
-     "Jacket!"
+     115.48,
+     "It's blank doll."
     ],
     [
-     115.97,
-     "Great!"
+     120.32,
+     "Her!"
     ],
     [
-     116.48,
-     "A short coat."
+     120.69,
+     "Lina has got a doll."
     ],
     [
-     117.56,
-     "Jacket!"
+     122.53,
+     "It's her doll."
     ],
     [
-     119.3,
-     "Look!"
+     124.37,
+     "Noor writes: I have got a robot."
     ],
     [
-     119.85,
-     "A notebook."
+     126.91,
+     "It's your robot."
     ],
     [
-     121.61,
-     "Notebook."
+     128.18,
+     "Can you spot the mistake?"
     ],
     [
-     122.38,
-     "Notebook."
+     133.71,
+     "We need my."
     ],
     [
-     123.16,
-     "Notebook."
+     135.06,
+     "I have got a robot."
     ],
     [
-     125.09,
-     "Say it with me."
+     137.39,
+     "It's my robot."
     ],
     [
-     126.45,
-     "Notebook!"
+     139.65,
+     "Now think about The toy box."
     ],
     [
-     130.01,
-     "Again!"
-    ],
-    [
-     130.76,
-     "Notebook!"
-    ],
-    [
-     134.65,
-     "Great!"
-    ],
-    [
-     135.11,
-     "A small book you write in."
-    ],
-    [
-     137.11,
-     "Notebook!"
-    ],
-    [
-     138.95,
-     "Let's say them again."
-    ],
-    [
-     140.88,
-     "Map!"
-    ],
-    [
-     143.7,
-     "Jacket!"
-    ],
-    [
-     146.55,
-     "Notebook!"
-    ],
-    [
-     149.67,
-     "Quick check."
-    ],
-    [
-     150.6,
+     141.87,
      "Pause the video and choose."
     ],
     [
-     154.08,
-     "School!"
+     145.42,
+     "Noor!"
     ],
     [
-     154.85,
-     "Well done."
+     145.95,
+     "His sister Noor."
     ],
     [
-     156.5,
-     "Now let's make a sentence."
+     148.22,
+     "Let's remember."
     ],
     [
-     158.36,
-     "I am in the second grade."
+     149.35,
+     "These words say who something belongs to."
     ],
     [
-     161.49,
-     "I am in the second grade."
+     152.97,
+     "For example: This is my kite."
     ],
     [
-     166.32,
-     "I go to school."
-    ],
-    [
-     168.18,
-     "Your turn."
-    ],
-    [
-     169.04,
-     "I go to school."
-    ],
-    [
-     173.68,
-     "Yes!"
-    ],
-    [
-     174.09,
-     "I go to school."
-    ],
-    [
-     176.57,
-     "We play outside."
-    ],
-    [
-     178.67,
-     "Your turn."
-    ],
-    [
-     179.52,
-     "We play outside."
-    ],
-    [
-     184.23,
-     "Yes!"
-    ],
-    [
-     184.64,
-     "We play outside."
-    ],
-    [
-     187.22,
-     "There is a map on the wall."
-    ],
-    [
-     189.9,
-     "Your turn."
-    ],
-    [
-     190.61,
-     "There is a map on the wall."
-    ],
-    [
-     195.86,
-     "Yes!"
-    ],
-    [
-     196.16,
-     "There is a map on the wall."
-    ],
-    [
-     199.1,
-     "Listen and point."
-    ],
-    [
-     200.4,
-     "Where is the picture?"
-    ],
-    [
-     202.54,
-     "Point to the school."
-    ],
-    [
-     204.05,
-     "The school."
-    ],
-    [
-     206.82,
-     "Here it is!"
-    ],
-    [
-     207.81,
-     "The school."
-    ],
-    [
-     209.34,
-     "Point to the desk."
-    ],
-    [
-     210.79,
-     "The desk."
-    ],
-    [
-     213.47,
-     "Here it is!"
-    ],
-    [
-     214.52,
-     "The desk."
-    ],
-    [
-     215.92,
-     "Point to the window."
-    ],
-    [
-     217.43,
-     "The window."
-    ],
-    [
-     220.21,
-     "Here it is!"
-    ],
-    [
-     221.2,
-     "The window."
-    ],
-    [
-     222.74,
-     "Point to the map."
-    ],
-    [
-     224.17,
-     "The map."
-    ],
-    [
-     226.79,
-     "Here it is!"
-    ],
-    [
-     227.92,
-     "The map."
-    ],
-    [
-     229.29,
-     "Point to the jacket."
-    ],
-    [
-     230.78,
-     "The jacket."
-    ],
-    [
-     233.55,
-     "Here it is!"
-    ],
-    [
-     234.46,
-     "The jacket."
-    ],
-    [
-     235.92,
-     "Point to the notebook."
-    ],
-    [
-     237.62,
-     "The notebook."
-    ],
-    [
-     240.57,
-     "Here it is!"
-    ],
-    [
-     241.51,
-     "The notebook."
-    ],
-    [
-     243.16,
-     "Now listen to a little story."
-    ],
-    [
-     245.31,
-     "My name is Leo."
-    ],
-    [
-     246.43,
-     "I am in the second grade."
-    ],
-    [
-     248.83,
-     "Say it with me."
-    ],
-    [
-     249.91,
-     "My name is Leo."
-    ],
-    [
-     250.99,
-     "I am in the second grade."
-    ],
-    [
-     255.74,
-     "In my classroom there are desks and big windows."
-    ],
-    [
-     259.88,
-     "Say it with me."
-    ],
-    [
-     261.0,
-     "In my classroom there are desks and big windows."
-    ],
-    [
-     267.52,
-     "There is a map of the world on the wall."
-    ],
-    [
-     270.5,
-     "Say it with me."
-    ],
-    [
-     271.55,
-     "There is a map of the world on the wall."
-    ],
-    [
-     277.3,
-     "At break time we play outside and eat a snack."
-    ],
-    [
-     281.23,
-     "Say it with me."
-    ],
-    [
-     282.32,
-     "At break time we play outside and eat a snack."
-    ],
-    [
-     288.61,
-     "At three o'clock, I put on my jacket and go home."
-    ],
-    [
-     292.67,
-     "Say it with me."
-    ],
-    [
-     293.72,
-     "At three o'clock, I put on my jacket and go home."
-    ],
-    [
-     300.13,
-     "One more question."
-    ],
-    [
-     301.54,
-     "Pause the video and choose."
-    ],
-    [
-     305.05,
-     "The second grade!"
-    ],
-    [
-     306.49,
-     "Well done."
-    ],
-    [
-     307.88,
-     "Let's say all our words again."
-    ],
-    [
-     310.61,
-     "School!"
-    ],
-    [
-     313.45,
-     "Desk!"
-    ],
-    [
-     316.15,
-     "Window!"
-    ],
-    [
-     318.87,
-     "Map!"
-    ],
-    [
-     321.51,
-     "Jacket!"
-    ],
-    [
-     324.24,
-     "Notebook!"
-    ],
-    [
-     327.13,
-     "One more time!"
-    ],
-    [
-     329.16,
-     "School!"
-    ],
-    [
-     331.87,
-     "Desk!"
-    ],
-    [
-     334.34,
-     "Window!"
-    ],
-    [
-     336.8,
-     "Map!"
-    ],
-    [
-     339.2,
-     "Jacket!"
-    ],
-    [
-     341.76,
-     "Notebook!"
-    ],
-    [
-     344.43,
-     "What did we learn today?"
-    ],
-    [
-     346.77,
-     "New words: school, desk, window, map, jacket, notebook."
-    ],
-    [
-     351.43,
-     "We said: I am in the second grade."
-    ],
-    [
-     354.37,
-     "And we read: Our school day."
-    ],
-    [
-     357.13,
-     "You did a great job!"
-    ],
-    [
-     358.62,
-     "Goodbye!"
-    ],
-    [
-     359.22,
-     "See you next time!"
-    ],
-    [
-     361.71,
-     "Well done, shining star! Now practise lesson 1.6 on Camday."
+     155.89,
+     "Well done, shining star! Now practise lesson 6.1 on Camday."
     ]
    ],
    "times": {
-    "1.6-k1": 153.03,
-    "1.6-k2": 304.0
+    "6.1-k1": 36.42,
+    "6.1-k2": 144.37
    },
    "chapters": [
     [
-     7.55,
-     "My school"
+     9.83,
+     "The toy box"
     ],
     [
-     13.94,
-     "School"
+     13.5,
+     "New words"
     ],
     [
-     33.36,
-     "Desk"
+     26.2,
+     "More new words"
     ],
     [
-     51.95,
-     "Window"
-    ],
-    [
-     71.31,
-     "Say them again"
-    ],
-    [
-     82.22,
-     "Map"
-    ],
-    [
-     100.88,
-     "Jacket"
-    ],
-    [
-     119.05,
-     "Notebook"
-    ],
-    [
-     138.7,
-     "Say them again"
-    ],
-    [
-     149.42,
+     32.66,
      "Quick check"
     ],
     [
-     156.25,
-     "I… / We…"
+     41.09,
+     "Words in action"
     ],
     [
-     166.07,
-     "Say it with me"
+     46.16,
+     "Words in action"
     ],
     [
-     176.32,
-     "Say it with me"
+     50.71,
+     "Words in action"
     ],
     [
-     186.97,
-     "Say it with me"
+     55.14,
+     "Your turn to write"
     ],
     [
-     198.85,
-     "Listen and point"
+     80.47,
+     "Read along: The toy box"
     ],
     [
-     242.91,
-     "Our school day"
+     86.16,
+     "my / your / his / her"
     ],
     [
-     255.49,
-     "Our school day"
+     99.94,
+     "Together"
     ],
     [
-     267.27,
-     "Our school day"
+     124.12,
+     "Spot the mistake"
     ],
     [
-     277.05,
-     "Our school day"
-    ],
-    [
-     288.36,
-     "Our school day"
-    ],
-    [
-     299.88,
+     139.4,
      "Your turn"
     ],
     [
-     307.63,
-     "All our words"
-    ],
-    [
-     344.19,
-     "Today we learned"
+     147.97,
+     "Remember"
     ]
    ],
-   "rev": {
-    "1.6-k1": 138.7,
-    "1.6-k2": 288.36
-   },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "6.1-k1",
+     "t": 51.85,
+     "review": [
+      10.77,
+      44.27
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u06s1k01",
+      "type": "mcq",
+      "prompt": "Which word means “a toy that flies in the wind”?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "“kite” means a toy that flies in the wind.",
+      "options": [
+       {
+        "t": "ball",
+        "ok": false,
+        "fb": "“ball” means a round toy you kick or throw."
+       },
+       {
+        "t": "kite",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "doll",
+        "ok": false,
+        "fb": "“doll” means a toy that looks like a person."
+       }
+      ]
+     }
+    },
+    {
+     "id": "6.1-k2",
+     "t": 93.15,
+     "review": [
+      52,
+      87.81
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u06s1k02",
+      "type": "mcq",
+      "prompt": "Who is Leo's sister?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "his sister Noor",
+      "options": [
+       {
+        "t": "Lina",
+        "ok": false,
+        "fb": "his sister Noor"
+       },
+       {
+        "t": "Mia",
+        "ok": false,
+        "fb": "his sister Noor"
+       },
+       {
+        "t": "Noor",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ]
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 6.1: My toys"
+  },
+  "1.6": {
+   "src": "media/mv/e2/2-2.mp4?v=8302209",
+   "poster": "media/mv/e2/2-2_poster.jpg",
+   "srt": "media/mv/e2/2-2.srt",
+   "dur": 159.2,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.13,
+     "I'm Wally."
+    ],
+    [
+     4.22,
+     "Stage 2 English."
+    ],
+    [
+     5.98,
+     "Lesson 2.2: My school day."
+    ],
+    [
+     9.64,
+     "Ana goes to school at eight o'clock."
+    ],
+    [
+     12.27,
+     "Teacher: the person who helps you learn."
+    ],
+    [
+     14.83,
+     "Friend: a person you like to play with."
+    ],
+    [
+     17.88,
+     "Lunch: the meal in the middle of the day."
+    ],
+    [
+     20.93,
+     "Playground: a place outside to play at school."
+    ],
+    [
+     24.9,
+     "Read: look at words and understand them."
+    ],
+    [
+     28.36,
+     "Write: put words on paper."
+    ],
+    [
+     31.16,
+     "Quick check."
+    ],
+    [
+     32.15,
+     "Pause the video and choose."
+    ],
+    [
+     35.77,
+     "Teacher!"
+    ],
+    [
+     36.55,
+     "Teacher means the person who helps you learn."
+    ],
+    [
+     41.45,
+     "My teacher is very kind."
+    ],
+    [
+     44.03,
+     "Ana is my best friend."
+    ],
+    [
+     46.61,
+     "I eat lunch at twelve o'clock."
+    ],
+    [
+     49.18,
+     "We run in the playground."
+    ],
+    [
+     51.19,
+     "I read with my dad every day."
+    ],
+    [
+     53.87,
+     "I write my name on the paper."
+    ],
+    [
+     56.46,
+     "Your turn."
+    ],
+    [
+     57.15,
+     "Pause the video and write your own sentence with playground."
+    ],
+    [
+     65.8,
+     "Here is one example."
+    ],
+    [
+     67.29,
+     "We run in the playground."
+    ],
+    [
+     69.7,
+     "Now write a question with playground."
+    ],
+    [
+     72.29,
+     "Pause the video."
+    ],
+    [
+     77.97,
+     "For example: Is your playground big?"
+    ],
+    [
+     81.52,
+     "First, she reads a book with her teacher."
+    ],
+    [
+     84.65,
+     "Say ‘I have got’ for things you own."
+    ],
+    [
+     87.54,
+     "Say ‘I haven't got’ for things you do not own."
+    ],
+    [
+     91.26,
+     "We often say I've got and I haven't got."
+    ],
+    [
+     94.82,
+     "For he and she, say has got and hasn't got."
+    ],
+    [
+     99.12,
+     "For example: I have got a sister."
+    ],
+    [
+     101.92,
+     "I haven't got a dog."
+    ],
+    [
+     103.7,
+     "Let's try together."
+    ],
+    [
+     105.21,
+     "I blank got a new bag."
+    ],
+    [
+     110.51,
+     "Have!"
+    ],
+    [
+     111.04,
+     "I have got a new bag."
+    ],
+    [
+     113.79,
+     "And this one."
+    ],
+    [
+     114.84,
+     "She blank got a pet cat."
+    ],
+    [
+     120.33,
+     "Has!"
+    ],
+    [
+     120.77,
+     "She has got a pet cat."
+    ],
+    [
+     123.74,
+     "Noor writes: We has got a big playground."
+    ],
+    [
+     126.83,
+     "Can you spot the mistake?"
+    ],
+    [
+     132.26,
+     "We need have."
+    ],
+    [
+     133.34,
+     "We have got a big playground."
+    ],
+    [
+     136.28,
+     "Now think about Ana's school day."
+    ],
+    [
+     138.8,
+     "Pause the video and choose."
+    ],
+    [
+     142.26,
+     "At eight o'clock!"
+    ],
+    [
+     143.55,
+     "At eight o'clock."
+    ],
+    [
+     145.38,
+     "Let's remember."
+    ],
+    [
+     146.46,
+     "Say ‘I have got’ for things you own."
+    ],
+    [
+     149.62,
+     "For example: I have got a sister."
+    ],
+    [
+     152.6,
+     "Well done, shining star! Now practise lesson 2.2 on Camday."
+    ]
+   ],
+   "times": {
+    "2.2-k1": 34.72,
+    "2.2-k2": 141.21
+   },
+   "chapters": [
+    [
+     9.38,
+     "Ana's school day"
+    ],
+    [
+     12.02,
+     "New words"
+    ],
+    [
+     24.65,
+     "More new words"
+    ],
+    [
+     30.91,
+     "Quick check"
+    ],
+    [
+     41.2,
+     "Words in action"
+    ],
+    [
+     46.36,
+     "Words in action"
+    ],
+    [
+     50.94,
+     "Words in action"
+    ],
+    [
+     56.21,
+     "Your turn to write"
+    ],
+    [
+     81.28,
+     "Read along: Ana's school day"
+    ],
+    [
+     84.4,
+     "have got / haven't got"
+    ],
+    [
+     103.45,
+     "Together"
+    ],
+    [
+     123.49,
+     "Spot the mistake"
+    ],
+    [
+     136.03,
+     "Your turn"
+    ],
+    [
+     145.13,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "2.2-k1",
+     "t": 52.52,
+     "review": [
+      10.35,
+      44.81
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u02s2k01",
+      "type": "mcq",
+      "prompt": "Which word means “the person who helps you learn”?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "“teacher” means the person who helps you learn.",
+      "options": [
+       {
+        "t": "lunch",
+        "ok": false,
+        "fb": "“lunch” means the meal in the middle of the day."
+       },
+       {
+        "t": "friend",
+        "ok": false,
+        "fb": "“friend” means a person you like to play with."
+       },
+       {
+        "t": "teacher",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ]
+     }
+    },
+    {
+     "id": "2.2-k2",
+     "t": 95.79,
+     "review": [
+      52.67,
+      89.94
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u02s2k02",
+      "type": "mcq",
+      "prompt": "When does Ana go to school?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "at eight o'clock",
+      "options": [
+       {
+        "t": "at ten o'clock",
+        "ok": false,
+        "fb": "at eight o'clock"
+       },
+       {
+        "t": "at twelve o'clock",
+        "ok": false,
+        "fb": "at eight o'clock"
+       },
+       {
+        "t": "at eight o'clock",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ]
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 2.2: My school day"
+  },
+  "2.1": {
+   "src": "media/mv/e2/0-1.mp4?v=1261922",
+   "poster": "media/mv/e2/0-1_poster.jpg",
+   "srt": "media/mv/e2/0-1.srt",
+   "dur": 103.374,
+   "captions": [
+    [
+     0,
+     "Hello, and welcome to Atomic English, Stage 2. In this lesson: My family."
+    ],
+    [
+     5.49,
+     "Name family members and say who they are."
+    ],
+    [
+     9.61,
+     "Here are some new words. Mother. The woman who is your mum. Father."
+    ],
+    [
+     14.66,
+     "The man who is your dad. Sister. A girl in your family, like you. Listen and say them."
+    ],
+    [
+     21.12,
+     "mother"
+    ],
+    [
+     22.76,
+     "father"
+    ],
+    [
+     24.48,
+     "sister."
+    ],
+    [
+     26.15,
+     "And some more words. Brother. A boy in your family, like you. Baby."
+    ],
+    [
+     31.2,
+     "A very young child. Grandma. Your mum's or dad's mother. Listen and say them. brother"
+    ],
+    [
+     38.71,
+     "baby"
+    ],
+    [
+     40.28,
+     "grandma."
+    ],
+    [
+     42.02,
+     "Time for a question. The video will stop. Which word means: the woman who is your mum?"
+    ],
+    [
+     49.48,
+     "Now some grammar: This is and These are."
+    ],
+    [
+     52.52,
+     "Use ‘this is’ for one person and ‘these are’ for two or more people."
+    ],
+    [
+     57.65,
+     "For example: This is my sister. For example: These are my brothers."
+    ],
+    [
+     63.69,
+     "Now listen, and read along. Meet Lin's family. Hello! I am Lin. I am six."
+    ],
+    [
+     69.19,
+     "This is my mother. She is a teacher. This is my father. He is a cook."
+    ],
+    [
+     74.38,
+     "These are my brothers, Tao and Ben. They are eight. This is our baby, Mei."
+    ],
+    [
+     79.95,
+     "She is very small!"
+    ],
+    [
+     82.36,
+     "Another question. The video will stop. How old is Lin?"
+    ],
+    [
+     87.44,
+     "Well done! Today you learned new words, like mother, father, sister."
+    ],
+    [
+     92.57,
+     "You practised this is and these are. And you read Meet Lin's family."
+    ],
+    [
+     97.69,
+     "Now try the practice questions. See you next time!"
+    ]
+   ],
+   "times": {
+    "1.1-k1": 49.08,
+    "1.1-k2": 87.04
+   },
+   "chapters": [
+    [
+     0,
+     "Introduction"
+    ],
+    [
+     9.36,
+     "New words"
+    ],
+    [
+     41.77,
+     "Question"
+    ],
+    [
+     49.23,
+     "Grammar"
+    ],
+    [
+     63.44,
+     "Reading"
+    ],
+    [
+     82.11,
+     "Question"
+    ],
+    [
+     87.19,
+     "What we learned"
+    ]
+   ],
+   "up": true,
+   "stops": [
+    {
+     "id": "1.1-k1",
+     "t": 49.08,
+     "review": [
+      9.36,
+      41.77
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u01s1k01",
+      "type": "mcq",
+      "prompt": "Which word means “the woman who is your mum”?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "“mother” means the woman who is your mum.",
+      "options": [
+       {
+        "t": "mother",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "sister",
+        "ok": false,
+        "fb": "“sister” means a girl in your family, like you."
+       },
+       {
+        "t": "father",
+        "ok": false,
+        "fb": "“father” means the man who is your dad."
+       }
+      ]
+     }
+    },
+    {
+     "id": "1.1-k2",
+     "t": 87.04,
+     "review": [
+      49.23,
+      82.11
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u01s1k02",
+      "type": "mcq",
+      "prompt": "How old is Lin?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "Lin says: I am six.",
+      "options": [
+       {
+        "t": "seven",
+        "ok": false,
+        "fb": "Lin says: I am six."
+       },
+       {
+        "t": "eight",
+        "ok": false,
+        "fb": "Lin says: I am six."
+       },
+       {
+        "t": "six",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ]
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 1.1: My family"
+  },
+  "2.2": {
+   "src": "media/mv/e2/5-2.mp4?v=8258723",
+   "poster": "media/mv/e2/5-2_poster.jpg",
+   "srt": "media/mv/e2/5-2.srt",
+   "dur": 164.64,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.76,
+     "I'm Wally."
+    ],
+    [
+     3.7,
+     "Stage 2 English."
+    ],
+    [
+     5.2,
+     "Lesson 5.2: What are you wearing?"
+    ],
+    [
+     9.1,
+     "Dear Grandpa."
+    ],
+    [
+     10.82,
+     "Coat: a warm thing you wear outside."
+    ],
+    [
+     13.67,
+     "Hat: you wear it on your head."
+    ],
+    [
+     16.59,
+     "Boots: strong shoes for rain or snow."
+    ],
+    [
+     19.68,
+     "Scarf: you wear it round your neck."
+    ],
+    [
+     23.14,
+     "Dress: a girl's or woman's clothes in one piece."
+    ],
+    [
+     27.47,
+     "Shorts: short trousers for hot days."
+    ],
+    [
+     31.27,
+     "Quick check."
+    ],
+    [
+     32.3,
+     "Pause the video and choose."
+    ],
+    [
+     36.01,
+     "Coat!"
+    ],
+    [
+     36.41,
+     "Coat means a warm thing you wear outside."
+    ],
+    [
+     40.16,
+     "I am wearing a warm coat."
+    ],
+    [
+     42.46,
+     "Tom is wearing a big hat."
+    ],
+    [
+     45.04,
+     "I wear boots in the rain."
+    ],
+    [
+     47.18,
+     "My scarf is long and red."
+    ],
+    [
+     49.97,
+     "My sister is wearing a pink dress."
+    ],
+    [
+     53.16,
+     "I wear shorts on hot days."
+    ],
+    [
+     55.51,
+     "Your turn."
+    ],
+    [
+     56.27,
+     "Pause the video and write your own sentence with scarf."
+    ],
+    [
+     65.0,
+     "Here is one example."
+    ],
+    [
+     66.74,
+     "My scarf is long and red."
+    ],
+    [
+     69.46,
+     "Now write a question with scarf."
+    ],
+    [
+     71.6,
+     "Pause the video."
+    ],
+    [
+     77.22,
+     "For example: Are you wearing a scarf?"
+    ],
+    [
+     80.28,
+     "We are in the mountains."
+    ],
+    [
+     82.53,
+     "It is snowing!"
+    ],
+    [
+     84.27,
+     "Use am or is or are plus a verb with -ing for things happening now."
+    ],
+    [
+     91.92,
+     "I am wearing, you are wearing, he is wearing, they are wearing: the verb ends in -ing."
+    ],
+    [
+     99.93,
+     "For example: I am wearing a hat."
+    ],
+    [
+     102.91,
+     "She is wearing boots."
+    ],
+    [
+     105.17,
+     "Let's try together."
+    ],
+    [
+     106.79,
+     "I blank wearing a coat."
+    ],
+    [
+     112.3,
+     "Am!"
+    ],
+    [
+     112.59,
+     "I am wearing a coat."
+    ],
+    [
+     115.1,
+     "And this one."
+    ],
+    [
+     116.23,
+     "She blank wearing a red dress."
+    ],
+    [
+     122.38,
+     "Is!"
+    ],
+    [
+     122.61,
+     "She is wearing a red dress."
+    ],
+    [
+     125.18,
+     "Leo writes: They is wearing boots."
+    ],
+    [
+     127.82,
+     "Can you spot the mistake?"
+    ],
+    [
+     133.31,
+     "We need are."
+    ],
+    [
+     134.29,
+     "They are wearing boots."
+    ],
+    [
+     136.73,
+     "Now think about A postcard from the mountains."
+    ],
+    [
+     139.91,
+     "Pause the video and choose."
+    ],
+    [
+     143.18,
+     "Grandpa!"
+    ],
+    [
+     144.09,
+     "Dear Grandpa."
+    ],
+    [
+     146.11,
+     "Let's remember."
+    ],
+    [
+     147.47,
+     "Use am or is or are plus a verb with -ing for things happening now."
+    ],
+    [
+     154.06,
+     "For example: I am wearing a hat."
+    ],
+    [
+     157.7,
+     "Well done, shining star! Now practise lesson 5.2 on Camday."
+    ]
+   ],
+   "times": {
+    "5.2-k1": 34.96,
+    "5.2-k2": 142.13
+   },
+   "chapters": [
+    [
+     8.85,
+     "A postcard from the mountains"
+    ],
+    [
+     10.57,
+     "New words"
+    ],
+    [
+     22.89,
+     "More new words"
+    ],
+    [
+     31.02,
+     "Quick check"
+    ],
+    [
+     39.91,
+     "Words in action"
+    ],
+    [
+     44.79,
+     "Words in action"
+    ],
+    [
+     49.72,
+     "Words in action"
+    ],
+    [
+     55.26,
+     "Your turn to write"
+    ],
+    [
+     80.03,
+     "Read along: A postcard from the mountains"
+    ],
+    [
+     84.02,
+     "I am wearing… (present continuous)"
+    ],
+    [
+     104.92,
+     "Together"
+    ],
+    [
+     124.92,
+     "Spot the mistake"
+    ],
+    [
+     136.48,
+     "Your turn"
+    ],
+    [
+     145.86,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "5.2-k1",
+     "t": 51.82,
+     "review": [
+      11.16,
+      44.19
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u05s2k01",
+      "type": "mcq",
+      "prompt": "Which word means “a warm thing you wear outside”?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "“coat” means a warm thing you wear outside.",
+      "options": [
+       {
+        "t": "coat",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "boots",
+        "ok": false,
+        "fb": "“boots” means strong shoes for rain or snow."
+       },
+       {
+        "t": "hat",
+        "ok": false,
+        "fb": "“hat” means you wear it on your head."
+       }
+      ]
+     }
+    },
+    {
+     "id": "5.2-k2",
+     "t": 90.95,
+     "review": [
+      51.97,
+      85.33
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u05s2k02",
+      "type": "mcq",
+      "prompt": "Who is the postcard to?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "Dear Grandpa",
+      "options": [
+       {
+        "t": "Mum",
+        "ok": false,
+        "fb": "Dear Grandpa"
+       },
+       {
+        "t": "Grandpa",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "Zara",
+        "ok": false,
+        "fb": "Dear Grandpa"
+       }
+      ]
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 5.2: What are you wearing?"
+  },
+  "3.2": {
+   "src": "media/mv/e2/4-1.mp4?v=8405972",
+   "poster": "media/mv/e2/4-1_poster.jpg",
+   "srt": "media/mv/e2/4-1.srt",
+   "dur": 175.48,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.07,
+     "I'm Wally."
+    ],
+    [
+     4.14,
+     "Stage 2 English."
+    ],
+    [
+     5.85,
+     "Lesson 4.1: Food I like."
+    ],
+    [
+     9.23,
+     "It is Sunday."
+    ],
+    [
+     10.34,
+     "Tom and Mia have breakfast at Grandma's house."
+    ],
+    [
+     14.81,
+     "Bread: food made from flour, often for sandwiches."
+    ],
+    [
+     19.01,
+     "Rice: small white grains you cook and eat."
+    ],
+    [
+     23.08,
+     "Egg: hens lay them; you can boil or fry them."
+    ],
+    [
+     26.78,
+     "Banana: a long yellow fruit."
+    ],
+    [
+     29.63,
+     "Carrot: an orange vegetable."
+    ],
+    [
+     32.12,
+     "Soup: hot food you eat with a spoon."
+    ],
+    [
+     35.87,
+     "Quick check."
+    ],
+    [
+     36.78,
+     "Pause the video and choose."
+    ],
+    [
+     40.23,
+     "Bread!"
+    ],
+    [
+     40.71,
+     "Bread means food made from flour, often for sandwiches."
+    ],
+    [
+     45.63,
+     "I eat bread with jam."
+    ],
+    [
+     47.7,
+     "We eat rice for dinner."
+    ],
+    [
+     49.74,
+     "Grandma cooks an egg for me."
+    ],
+    [
+     52.19,
+     "The monkey likes bananas."
+    ],
+    [
+     54.93,
+     "The rabbit eats a carrot."
+    ],
+    [
+     57.02,
+     "The soup is hot."
+    ],
+    [
+     58.89,
+     "Your turn."
+    ],
+    [
+     59.75,
+     "Pause the video and write your own sentence with banana."
+    ],
+    [
+     69.16,
+     "Here is one example."
+    ],
+    [
+     70.85,
+     "The monkey likes bananas."
+    ],
+    [
+     73.52,
+     "Now write a question with banana."
+    ],
+    [
+     76.27,
+     "Pause the video."
+    ],
+    [
+     82.15,
+     "For example: Is a banana yellow?"
+    ],
+    [
+     85.42,
+     "Tom likes eggs and bread."
+    ],
+    [
+     87.76,
+     "Mia doesn't like eggs."
+    ],
+    [
+     89.95,
+     "Say ‘I like’ and ‘I don't like’."
+    ],
+    [
+     93.79,
+     "For he and she, say ‘likes’ and ‘doesn't like’."
+    ],
+    [
+     98.83,
+     "Add s for he and she: Tom likes rice."
+    ],
+    [
+     103.43,
+     "Use doesn't like for no: Mia doesn't like soup."
+    ],
+    [
+     107.55,
+     "For example: I like rice."
+    ],
+    [
+     110.34,
+     "She doesn't like eggs."
+    ],
+    [
+     112.33,
+     "Let's try together."
+    ],
+    [
+     113.81,
+     "I blank bananas."
+    ],
+    [
+     115.06,
+     "They are yummy!"
+    ],
+    [
+     119.78,
+     "Like!"
+    ],
+    [
+     120.31,
+     "I like bananas."
+    ],
+    [
+     121.89,
+     "They are yummy!"
+    ],
+    [
+     124.01,
+     "And this one."
+    ],
+    [
+     125.0,
+     "She blank carrots."
+    ],
+    [
+     126.36,
+     "She eats them every day."
+    ],
+    [
+     131.73,
+     "Likes!"
+    ],
+    [
+     132.32,
+     "She likes carrots."
+    ],
+    [
+     134.06,
+     "She eats them every day."
+    ],
+    [
+     136.94,
+     "Noor writes: I doesn't like soup."
+    ],
+    [
+     139.55,
+     "It's too hot!"
+    ],
+    [
+     140.58,
+     "Can you spot the mistake?"
+    ],
+    [
+     146.11,
+     "We need don't."
+    ],
+    [
+     147.13,
+     "I don't like soup."
+    ],
+    [
+     148.43,
+     "It's too hot!"
+    ],
+    [
+     149.92,
+     "Now think about Breakfast at Grandma's."
+    ],
+    [
+     152.91,
+     "Pause the video and choose."
+    ],
+    [
+     156.38,
+     "At Grandma's house!"
+    ],
+    [
+     158.12,
+     "At Grandma's house."
+    ],
+    [
+     160.41,
+     "Let's remember."
+    ],
+    [
+     161.94,
+     "Say ‘I like’ and ‘I don't like’."
+    ],
+    [
+     165.74,
+     "For example: I like rice."
+    ],
+    [
+     169.09,
+     "Well done, shining star! Now practise lesson 4.1 on Camday."
+    ]
+   ],
+   "times": {
+    "4.1-k1": 39.18,
+    "4.1-k2": 155.33
+   },
+   "chapters": [
+    [
+     8.98,
+     "Breakfast at Grandma's"
+    ],
+    [
+     14.56,
+     "New words"
+    ],
+    [
+     29.38,
+     "More new words"
+    ],
+    [
+     35.62,
+     "Quick check"
+    ],
+    [
+     45.38,
+     "Words in action"
+    ],
+    [
+     49.49,
+     "Words in action"
+    ],
+    [
+     54.67,
+     "Words in action"
+    ],
+    [
+     58.64,
+     "Your turn to write"
+    ],
+    [
+     85.17,
+     "Read along: Breakfast at Grandma's"
+    ],
+    [
+     89.7,
+     "like / don't like / likes"
+    ],
+    [
+     112.08,
+     "Together"
+    ],
+    [
+     136.69,
+     "Spot the mistake"
+    ],
+    [
+     149.67,
+     "Your turn"
+    ],
+    [
+     160.16,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "4.1-k1",
+     "t": 51.33,
+     "review": [
+      9.29,
+      42.76
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u04s1k01",
+      "type": "mcq",
+      "prompt": "Which word means “food made from flour, often for sandwiches”?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "“bread” means food made from flour, often for sandwiches.",
+      "options": [
+       {
+        "t": "rice",
+        "ok": false,
+        "fb": "“rice” means small white grains you cook and eat."
+       },
+       {
+        "t": "bread",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "egg",
+        "ok": false,
+        "fb": "“egg” means hens lay them; you can boil or fry them."
+       }
+      ]
+     }
+    },
+    {
+     "id": "4.1-k2",
+     "t": 93.03,
+     "review": [
+      51.48,
+      86.53
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u04s1k02",
+      "type": "mcq",
+      "prompt": "Where do Tom and Mia have breakfast?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "at Grandma's house",
+      "options": [
+       {
+        "t": "at a café",
+        "ok": false,
+        "fb": "at Grandma's house"
+       },
+       {
+        "t": "at Grandma's house",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "at school",
+        "ok": false,
+        "fb": "at Grandma's house"
+       }
+      ]
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 4.1: Food I like"
+  },
+  "3.4": {
+   "src": "media/mv/e2/6-2.mp4?v=7796625",
+   "poster": "media/mv/e2/6-2_poster.jpg",
+   "srt": "media/mv/e2/6-2.srt",
+   "dur": 158.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.42,
+     "I'm Wally."
+    ],
+    [
+     4.65,
+     "Stage 2 English."
+    ],
+    [
+     6.62,
+     "Lesson 6.2: Let's play a game!"
+    ],
+    [
+     11.1,
+     "You need: music and three or more friends."
+    ],
+    [
+     15.18,
+     "Jump: push off the ground with your legs."
+    ],
+    [
+     18.62,
+     "Run: move very fast on your legs."
+    ],
+    [
+     21.93,
+     "Throw: send something through the air with your hand."
+    ],
+    [
+     25.35,
+     "Catch: take something that is flying in the air."
+    ],
+    [
+     29.01,
+     "Turn: it is your time to play."
+    ],
+    [
+     31.52,
+     "Win: be the best in a game."
+    ],
+    [
+     34.34,
+     "Quick check."
+    ],
+    [
+     35.39,
+     "Pause the video and choose."
+    ],
+    [
+     39.15,
+     "Jump!"
+    ],
+    [
+     39.5,
+     "Jump means push off the ground with your legs."
+    ],
+    [
+     43.27,
+     "Frogs can jump high."
+    ],
+    [
+     45.31,
+     "I run in the park."
+    ],
+    [
+     47.2,
+     "Throw the ball to Sam."
+    ],
+    [
+     49.32,
+     "Catch the ball!"
+    ],
+    [
+     50.93,
+     "It is your turn now."
+    ],
+    [
+     52.96,
+     "I want to win the game."
+    ],
+    [
+     54.98,
+     "Your turn."
+    ],
+    [
+     55.74,
+     "Pause the video and write your own sentence with catch."
+    ],
+    [
+     64.47,
+     "Here is one example."
+    ],
+    [
+     66.07,
+     "Catch the ball!"
+    ],
+    [
+     67.83,
+     "Now write a question with catch."
+    ],
+    [
+     70.1,
+     "Pause the video."
+    ],
+    [
+     75.78,
+     "For example: Can you catch a ball?"
+    ],
+    [
+     78.93,
+     "1."
+    ],
+    [
+     80.22,
+     "Play some music."
+    ],
+    [
+     81.92,
+     "Instructions start with a doing word (verb)."
+    ],
+    [
+     85.18,
+     "We use ‘Let's’ to make a suggestion."
+    ],
+    [
+     88.29,
+     "Start with the doing word: Jump!"
+    ],
+    [
+     91.32,
+     "Run!"
+    ],
+    [
+     92.5,
+     "Stop!"
+    ],
+    [
+     93.79,
+     "Say Let's when everyone does it together."
+    ],
+    [
+     96.82,
+     "For example: Throw the ball."
+    ],
+    [
+     99.79,
+     "Let's play!"
+    ],
+    [
+     101.31,
+     "Let's try together."
+    ],
+    [
+     102.68,
+     "Blank the ball to me!"
+    ],
+    [
+     107.75,
+     "Throw!"
+    ],
+    [
+     108.25,
+     "Throw the ball to me!"
+    ],
+    [
+     110.57,
+     "And this one."
+    ],
+    [
+     111.81,
+     "Blank play a game!"
+    ],
+    [
+     117.09,
+     "Let's!"
+    ],
+    [
+     117.68,
+     "Let's play a game!"
+    ],
+    [
+     120.0,
+     "Noor writes: Jumps three times."
+    ],
+    [
+     122.47,
+     "Can you spot the mistake?"
+    ],
+    [
+     128.02,
+     "We need Jump."
+    ],
+    [
+     129.15,
+     "Jump three times."
+    ],
+    [
+     131.19,
+     "Now think about How to play ‘Animal Statues’."
+    ],
+    [
+     135.48,
+     "Pause the video and choose."
+    ],
+    [
+     139.45,
+     "Music and friends!"
+    ],
+    [
+     140.7,
+     "Music and three or more friends."
+    ],
+    [
+     143.48,
+     "Let's remember."
+    ],
+    [
+     144.6,
+     "Instructions start with a doing word (verb)."
+    ],
+    [
+     148.46,
+     "For example: Throw the ball."
+    ],
+    [
+     151.13,
+     "Well done, shining star! Now practise lesson 6.2 on Camday."
+    ]
+   ],
+   "times": {
+    "6.2-k1": 38.1,
+    "6.2-k2": 138.4
+   },
+   "chapters": [
+    [
+     10.85,
+     "How to play ‘Animal Statues’"
+    ],
+    [
+     14.94,
+     "New words"
+    ],
+    [
+     28.75,
+     "More new words"
+    ],
+    [
+     34.09,
+     "Quick check"
+    ],
+    [
+     43.02,
+     "Words in action"
+    ],
+    [
+     46.95,
+     "Words in action"
+    ],
+    [
+     50.68,
+     "Words in action"
+    ],
+    [
+     54.73,
+     "Your turn to write"
+    ],
+    [
+     78.68,
+     "Read along: How to play ‘Animal Statues’"
+    ],
+    [
+     81.67,
+     "Instructions"
+    ],
+    [
+     96.57,
+     "Instructions"
+    ],
+    [
+     101.06,
+     "Together"
+    ],
+    [
+     119.75,
+     "Spot the mistake"
+    ],
+    [
+     130.94,
+     "Your turn"
+    ],
+    [
+     143.23,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "6.2-k1",
+     "t": 51.61,
+     "review": [
+      10,
+      43.58
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u06s2k01",
+      "type": "mcq",
+      "prompt": "Which word means “push off the ground with your legs”?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "“jump” means push off the ground with your legs.",
+      "options": [
+       {
+        "t": "jump",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "run",
+        "ok": false,
+        "fb": "“run” means move very fast on your legs."
+       },
+       {
+        "t": "throw",
+        "ok": false,
+        "fb": "“throw” means send something through the air with your hand."
+       }
+      ]
+     }
+    },
+    {
+     "id": "6.2-k2",
+     "t": 94.32,
+     "review": [
+      51.76,
+      89.2
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u06s2k02",
+      "type": "mcq",
+      "prompt": "What do you need?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "music and three or more friends",
+      "options": [
+       {
+        "t": "music and friends",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "a ball and a bat",
+        "ok": false,
+        "fb": "music and three or more friends"
+       },
+       {
+        "t": "a kite",
+        "ok": false,
+        "fb": "music and three or more friends"
+       }
+      ]
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 6.2: Let's play a game!"
+  },
+  "4.5": {
+   "src": "media/mv/e2/5-1.mp4?v=7842753",
+   "poster": "media/mv/e2/5-1_poster.jpg",
+   "srt": "media/mv/e2/5-1.srt",
+   "dur": 161.8,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.11,
+     "I'm Wally."
+    ],
+    [
+     4.2,
+     "Stage 2 English."
+    ],
+    [
+     5.94,
+     "Lesson 5.1: What's the weather like?"
+    ],
+    [
+     10.66,
+     "On Monday it is sunny and hot."
+    ],
+    [
+     13.05,
+     "We go to the beach."
+    ],
+    [
+     15.11,
+     "Sunny: the sun is shining."
+    ],
+    [
+     17.19,
+     "Rainy: water falls from the clouds."
+    ],
+    [
+     20.54,
+     "Windy: the air is moving fast."
+    ],
+    [
+     23.1,
+     "Cloudy: there are lots of clouds."
+    ],
+    [
+     26.47,
+     "Hot: very warm."
+    ],
+    [
+     28.08,
+     "Cold: not warm at all."
+    ],
+    [
+     31.0,
+     "Quick check."
+    ],
+    [
+     32.06,
+     "Pause the video and choose."
+    ],
+    [
+     35.85,
+     "Sunny!"
+    ],
+    [
+     36.42,
+     "Sunny means the sun is shining."
+    ],
+    [
+     39.91,
+     "It is sunny today."
+    ],
+    [
+     41.7,
+     "It is rainy, so I take my umbrella."
+    ],
+    [
+     44.84,
+     "It is windy, so we fly a kite."
+    ],
+    [
+     48.05,
+     "It is cloudy and grey."
+    ],
+    [
+     50.15,
+     "It is hot at the beach."
+    ],
+    [
+     52.37,
+     "It is cold in winter."
+    ],
+    [
+     54.5,
+     "Your turn."
+    ],
+    [
+     55.23,
+     "Pause the video and write your own sentence with cloudy."
+    ],
+    [
+     63.87,
+     "Here is one example."
+    ],
+    [
+     65.45,
+     "It is cloudy and grey."
+    ],
+    [
+     67.74,
+     "Now write a question with cloudy."
+    ],
+    [
+     70.37,
+     "Pause the video."
+    ],
+    [
+     76.19,
+     "For example: Is the sky cloudy?"
+    ],
+    [
+     79.35,
+     "On Tuesday it is rainy."
+    ],
+    [
+     82.08,
+     "We play inside."
+    ],
+    [
+     84.08,
+     "We talk about the weather with ‘It is’ (It's) and ‘It isn't’."
+    ],
+    [
+     89.26,
+     "It's is short for it is."
+    ],
+    [
+     92.49,
+     "It isn't is short for it is not."
+    ],
+    [
+     96.1,
+     "For example: It is sunny today."
+    ],
+    [
+     99.32,
+     "It isn't cold."
+    ],
+    [
+     100.97,
+     "Let's try together."
+    ],
+    [
+     102.42,
+     "Blank sunny today."
+    ],
+    [
+     107.35,
+     "It's!"
+    ],
+    [
+     107.83,
+     "It's sunny today."
+    ],
+    [
+     109.99,
+     "And this one."
+    ],
+    [
+     111.11,
+     "It blank raining."
+    ],
+    [
+     112.56,
+     "Take your umbrella!"
+    ],
+    [
+     117.74,
+     "Is!"
+    ],
+    [
+     118.02,
+     "It is raining."
+    ],
+    [
+     119.32,
+     "Take your umbrella!"
+    ],
+    [
+     121.62,
+     "Leo writes: It is cold."
+    ],
+    [
+     123.52,
+     "Wear a T-shirt."
+    ],
+    [
+     124.76,
+     "Can you spot the mistake?"
+    ],
+    [
+     130.38,
+     "We need isn't."
+    ],
+    [
+     131.59,
+     "It isn't cold."
+    ],
+    [
+     132.8,
+     "Wear a T-shirt."
+    ],
+    [
+     134.64,
+     "Now think about The weather this week."
+    ],
+    [
+     137.56,
+     "Pause the video and choose."
+    ],
+    [
+     141.04,
+     "Sunny and hot!"
+    ],
+    [
+     142.32,
+     "On Monday it is sunny and hot."
+    ],
+    [
+     145.63,
+     "Let's remember."
+    ],
+    [
+     146.75,
+     "We talk about the weather with ‘It is’ (It's) and ‘It isn't’."
+    ],
+    [
+     151.84,
+     "For example: It is sunny today."
+    ],
+    [
+     154.81,
+     "Well done, shining star! Now practise lesson 5.1 on Camday."
+    ]
+   ],
+   "times": {
+    "5.1-k1": 34.8,
+    "5.1-k2": 139.99
+   },
+   "chapters": [
+    [
+     10.41,
+     "The weather this week"
+    ],
+    [
+     14.86,
+     "New words"
+    ],
+    [
+     26.22,
+     "More new words"
+    ],
+    [
+     30.75,
+     "Quick check"
+    ],
+    [
+     39.66,
+     "Words in action"
+    ],
+    [
+     44.59,
+     "Words in action"
+    ],
+    [
+     49.9,
+     "Words in action"
+    ],
+    [
+     54.25,
+     "Your turn to write"
+    ],
+    [
+     79.1,
+     "Read along: The weather this week"
+    ],
+    [
+     83.83,
+     "It is… / It isn't…"
+    ],
+    [
+     100.72,
+     "Together"
+    ],
+    [
+     121.37,
+     "Spot the mistake"
+    ],
+    [
+     134.39,
+     "Your turn"
+    ],
+    [
+     145.38,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "5.1-k1",
+     "t": 45.65,
+     "review": [
+      10.36,
+      38.84
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u05s1k01",
+      "type": "mcq",
+      "prompt": "Which word means “the sun is shining”?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "“sunny” means the sun is shining.",
+      "options": [
+       {
+        "t": "windy",
+        "ok": false,
+        "fb": "“windy” means the air is moving fast."
+       },
+       {
+        "t": "sunny",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "rainy",
+        "ok": false,
+        "fb": "“rainy” means water falls from the clouds."
+       }
+      ]
+     }
+    },
+    {
+     "id": "5.1-k2",
+     "t": 84.72,
+     "review": [
+      45.8,
+      78.28
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u05s1k02",
+      "type": "mcq",
+      "prompt": "What is the weather like on Monday?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "On Monday it is sunny and hot.",
+      "options": [
+       {
+        "t": "windy",
+        "ok": false,
+        "fb": "On Monday it is sunny and hot."
+       },
+       {
+        "t": "sunny and hot",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "rainy",
+        "ok": false,
+        "fb": "On Monday it is sunny and hot."
+       }
+      ]
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 5.1: What's the weather like?"
+  },
+  "5.4": {
+   "src": "media/mv/e2/3-2.mp4?v=8340442",
+   "poster": "media/mv/e2/3-2_poster.jpg",
+   "srt": "media/mv/e2/3-2.srt",
+   "dur": 165.04,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.11,
+     "I'm Wally."
+    ],
+    [
+     4.2,
+     "Stage 2 English."
+    ],
+    [
+     5.95,
+     "Lesson 3.2: Wild animals."
+    ],
+    [
+     9.48,
+     "I am very big and grey."
+    ],
+    [
+     11.05,
+     "I have got big ears and a long trunk."
+    ],
+    [
+     13.58,
+     "Who am I?"
+    ],
+    [
+     14.74,
+     "Lion: a big wild cat that roars."
+    ],
+    [
+     17.78,
+     "Elephant: a very big animal with a long trunk."
+    ],
+    [
+     22.69,
+     "Monkey: an animal that climbs trees."
+    ],
+    [
+     25.35,
+     "Crocodile: a long animal with big teeth that lives in rivers."
+    ],
+    [
+     30.41,
+     "Tall: very high from the bottom to the top."
+    ],
+    [
+     34.05,
+     "Strong: able to lift heavy things."
+    ],
+    [
+     37.47,
+     "Quick check."
+    ],
+    [
+     38.41,
+     "Pause the video and choose."
+    ],
+    [
+     41.9,
+     "Lion!"
+    ],
+    [
+     42.4,
+     "Lion means a big wild cat that roars."
+    ],
+    [
+     46.63,
+     "The lion can roar."
+    ],
+    [
+     48.88,
+     "The elephant has a long trunk."
+    ],
+    [
+     51.37,
+     "The monkey climbs a tree."
+    ],
+    [
+     53.81,
+     "The crocodile lives in the river."
+    ],
+    [
+     56.58,
+     "The giraffe is very tall."
+    ],
+    [
+     59.16,
+     "The elephant is very strong."
+    ],
+    [
+     61.51,
+     "Your turn."
+    ],
+    [
+     62.16,
+     "Pause the video and write your own sentence with crocodile."
+    ],
+    [
+     70.48,
+     "Here is one example."
+    ],
+    [
+     71.84,
+     "The crocodile lives in the river."
+    ],
+    [
+     74.63,
+     "Now write a question with crocodile."
+    ],
+    [
+     77.1,
+     "Pause the video."
+    ],
+    [
+     82.75,
+     "For example: Has a crocodile got big teeth?"
+    ],
+    [
+     86.26,
+     "I am an elephant!"
+    ],
+    [
+     88.53,
+     "Describing words tell us more about a noun."
+    ],
+    [
+     92.14,
+     "They usually go before the noun."
+    ],
+    [
+     95.0,
+     "Say the describing word first, then the animal: a big lion, a long snake."
+    ],
+    [
+     101.27,
+     "For example: a big elephant."
+    ],
+    [
+     104.09,
+     "A tall giraffe."
+    ],
+    [
+     105.89,
+     "Let's try together."
+    ],
+    [
+     107.29,
+     "A giraffe has got a blank neck."
+    ],
+    [
+     113.11,
+     "Long!"
+    ],
+    [
+     113.63,
+     "A giraffe has got a long neck."
+    ],
+    [
+     117.3,
+     "And this one."
+    ],
+    [
+     118.31,
+     "An elephant is a blank animal."
+    ],
+    [
+     124.21,
+     "Big!"
+    ],
+    [
+     124.57,
+     "An elephant is a big animal."
+    ],
+    [
+     127.59,
+     "Leo writes: A mouse is a big animal."
+    ],
+    [
+     130.25,
+     "Can you spot the mistake?"
+    ],
+    [
+     135.64,
+     "We need small."
+    ],
+    [
+     136.84,
+     "A mouse is a small animal."
+    ],
+    [
+     139.61,
+     "Now think about Who am I."
+    ],
+    [
+     141.81,
+     "Pause the video and choose."
+    ],
+    [
+     145.59,
+     "Elephant!"
+    ],
+    [
+     146.35,
+     "Big and grey, with a long trunk."
+    ],
+    [
+     149.63,
+     "Let's remember."
+    ],
+    [
+     150.94,
+     "Describing words tell us more about a noun."
+    ],
+    [
+     155.24,
+     "For example: a big elephant."
+    ],
+    [
+     158.13,
+     "Well done, shining star! Now practise lesson 3.2 on Camday."
+    ]
+   ],
+   "times": {
+    "3.2-k1": 40.85,
+    "3.2-k2": 144.54
+   },
+   "chapters": [
+    [
+     9.23,
+     "Who am I?"
+    ],
+    [
+     14.49,
+     "New words"
+    ],
+    [
+     30.16,
+     "More new words"
+    ],
+    [
+     37.22,
+     "Quick check"
+    ],
+    [
+     46.38,
+     "Words in action"
+    ],
+    [
+     51.12,
+     "Words in action"
+    ],
+    [
+     56.33,
+     "Words in action"
+    ],
+    [
+     61.27,
+     "Your turn to write"
+    ],
+    [
+     86.01,
+     "Read along: Who am I?"
+    ],
+    [
+     88.28,
+     "Describing words (adjectives)"
+    ],
+    [
+     105.64,
+     "Together"
+    ],
+    [
+     127.34,
+     "Spot the mistake"
+    ],
+    [
+     139.35,
+     "Your turn"
+    ],
+    [
+     149.38,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "3.2-k1",
+     "t": 53.92,
+     "review": [
+      11.05,
+      46.66
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u03s2k01",
+      "type": "mcq",
+      "prompt": "Which word means “a big wild cat that roars”?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "“lion” means a big wild cat that roars.",
+      "options": [
+       {
+        "t": "monkey",
+        "ok": false,
+        "fb": "“monkey” means an animal that climbs trees."
+       },
+       {
+        "t": "lion",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "elephant",
+        "ok": false,
+        "fb": "“elephant” means a very big animal with a long trunk."
+       }
+      ]
+     }
+    },
+    {
+     "id": "3.2-k2",
+     "t": 98.41,
+     "review": [
+      54.07,
+      92.47
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u03s2k02",
+      "type": "mcq",
+      "prompt": "Which animal is big and grey?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "big and grey, with a long trunk",
+      "options": [
+       {
+        "t": "monkey",
+        "ok": false,
+        "fb": "big and grey, with a long trunk"
+       },
+       {
+        "t": "crocodile",
+        "ok": false,
+        "fb": "big and grey, with a long trunk"
+       },
+       {
+        "t": "elephant",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ]
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 3.2: Wild animals"
+  },
+  "6.2": {
+   "src": "media/mv/e2/3-1.mp4?v=8088060",
+   "poster": "media/mv/e2/3-1_poster.jpg",
+   "srt": "media/mv/e2/3-1.srt",
+   "dur": 165.6,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.34,
+     "I'm Wally."
+    ],
+    [
+     4.53,
+     "Stage 2 English."
+    ],
+    [
+     6.43,
+     "Lesson 3.1: Pets."
+    ],
+    [
+     9.25,
+     "Kim has got three pets."
+    ],
+    [
+     11.36,
+     "Rabbit: a small animal with long ears."
+    ],
+    [
+     14.53,
+     "Parrot: a bird that can copy words."
+    ],
+    [
+     18.01,
+     "Tortoise: a slow animal with a hard shell."
+    ],
+    [
+     21.51,
+     "Hamster: a small furry pet that lives in a cage."
+    ],
+    [
+     26.06,
+     "Fur: the soft hair on an animal."
+    ],
+    [
+     28.73,
+     "Cage: a box with bars for a pet."
+    ],
+    [
+     31.96,
+     "Quick check."
+    ],
+    [
+     33.05,
+     "Pause the video and choose."
+    ],
+    [
+     36.91,
+     "Rabbit!"
+    ],
+    [
+     37.49,
+     "Rabbit means a small animal with long ears."
+    ],
+    [
+     41.59,
+     "The rabbit has long ears."
+    ],
+    [
+     43.97,
+     "The parrot can say hello."
+    ],
+    [
+     46.56,
+     "The tortoise is very slow."
+    ],
+    [
+     48.87,
+     "My hamster eats seeds."
+    ],
+    [
+     51.32,
+     "The cat has soft fur."
+    ],
+    [
+     53.64,
+     "The hamster sleeps in its cage."
+    ],
+    [
+     56.29,
+     "Your turn."
+    ],
+    [
+     57.08,
+     "Pause the video and write your own sentence with hamster."
+    ],
+    [
+     66.19,
+     "Here is one example."
+    ],
+    [
+     68.16,
+     "My hamster eats seeds."
+    ],
+    [
+     70.87,
+     "Now write a question with hamster."
+    ],
+    [
+     73.2,
+     "Pause the video."
+    ],
+    [
+     78.85,
+     "For example: What does a hamster eat?"
+    ],
+    [
+     82.05,
+     "Pip is a parrot."
+    ],
+    [
+     84.16,
+     "He is green."
+    ],
+    [
+     85.74,
+     "He can fly and he can say ‘Hello!’"
+    ],
+    [
+     89.14,
+     "Use ‘can’ when someone is able to do something."
+    ],
+    [
+     93.02,
+     "Use ‘can't’ (cannot) when they are not able to."
+    ],
+    [
+     97.17,
+     "After can and can't, the verb does not change: she can swim, not she can swims."
+    ],
+    [
+     104.22,
+     "For example: A bird can fly."
+    ],
+    [
+     107.18,
+     "A fish can't walk."
+    ],
+    [
+     109.28,
+     "Let's try together."
+    ],
+    [
+     111.09,
+     "A parrot blank fly."
+    ],
+    [
+     116.45,
+     "Can!"
+    ],
+    [
+     117.04,
+     "A parrot can fly."
+    ],
+    [
+     120.1,
+     "And this one."
+    ],
+    [
+     121.34,
+     "A tortoise blank run fast."
+    ],
+    [
+     127.37,
+     "Can't!"
+    ],
+    [
+     127.94,
+     "A tortoise can't run fast."
+    ],
+    [
+     130.98,
+     "Leo writes: A fish can't swim."
+    ],
+    [
+     133.27,
+     "Can you spot the mistake?"
+    ],
+    [
+     138.73,
+     "We need can."
+    ],
+    [
+     139.88,
+     "A fish can swim."
+    ],
+    [
+     141.97,
+     "Now think about Kim's pets."
+    ],
+    [
+     143.88,
+     "Pause the video and choose."
+    ],
+    [
+     147.19,
+     "Three!"
+    ],
+    [
+     147.67,
+     "Kim has got three pets."
+    ],
+    [
+     150.06,
+     "Let's remember."
+    ],
+    [
+     151.26,
+     "Use ‘can’ when someone is able to do something."
+    ],
+    [
+     155.59,
+     "For example: A bird can fly."
+    ],
+    [
+     158.58,
+     "Well done, shining star! Now practise lesson 3.1 on Camday."
+    ]
+   ],
+   "times": {
+    "3.1-k1": 35.86,
+    "3.1-k2": 146.14
+   },
+   "chapters": [
+    [
+     9.0,
+     "Kim's pets"
+    ],
+    [
+     11.11,
+     "New words"
+    ],
+    [
+     25.8,
+     "More new words"
+    ],
+    [
+     31.71,
+     "Quick check"
+    ],
+    [
+     41.34,
+     "Words in action"
+    ],
+    [
+     46.31,
+     "Words in action"
+    ],
+    [
+     51.07,
+     "Words in action"
+    ],
+    [
+     56.04,
+     "Your turn to write"
+    ],
+    [
+     81.8,
+     "Read along: Kim's pets"
+    ],
+    [
+     88.89,
+     "can / can't"
+    ],
+    [
+     109.03,
+     "Together"
+    ],
+    [
+     130.73,
+     "Spot the mistake"
+    ],
+    [
+     141.72,
+     "Your turn"
+    ],
+    [
+     149.81,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "3.1-k1",
+     "t": 50.33,
+     "review": [
+      9.22,
+      42.77
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u03s1k01",
+      "type": "mcq",
+      "prompt": "Which word means “a small animal with long ears”?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "“rabbit” means a small animal with long ears.",
+      "options": [
+       {
+        "t": "parrot",
+        "ok": false,
+        "fb": "“parrot” means a bird that can copy words."
+       },
+       {
+        "t": "rabbit",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "tortoise",
+        "ok": false,
+        "fb": "“tortoise” means a slow animal with a hard shell."
+       }
+      ]
+     }
+    },
+    {
+     "id": "3.1-k2",
+     "t": 91.94,
+     "review": [
+      50.48,
+      86.23
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u03s1k02",
+      "type": "mcq",
+      "prompt": "How many pets has Kim got?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "Kim has got three pets.",
+      "options": [
+       {
+        "t": "four",
+        "ok": false,
+        "fb": "Kim has got three pets."
+       },
+       {
+        "t": "two",
+        "ok": false,
+        "fb": "Kim has got three pets."
+       },
+       {
+        "t": "three",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ]
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 3.1: Pets"
+  },
+  "7.4": {
+   "src": "media/mv/e2/4-2.mp4?v=8143800",
+   "poster": "media/mv/e2/4-2_poster.jpg",
+   "srt": "media/mv/e2/4-2.srt",
+   "dur": 163.72,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.16,
+     "I'm Wally."
+    ],
+    [
+     4.27,
+     "Stage 2 English."
+    ],
+    [
+     6.06,
+     "Lesson 4.2: At the market."
+    ],
+    [
+     9.75,
+     "Mum: Good morning!"
+    ],
+    [
+     11.27,
+     "Have you got any tomatoes?"
+    ],
+    [
+     14.02,
+     "Market: a place where people buy and sell food."
+    ],
+    [
+     18.62,
+     "Apples: round fruit, red or green."
+    ],
+    [
+     22.5,
+     "Tomato: a red fruit we eat in salads."
+    ],
+    [
+     25.51,
+     "Fish: an animal that lives in water; we can eat it."
+    ],
+    [
+     30.2,
+     "Buy: get something with money."
+    ],
+    [
+     32.64,
+     "Please: a kind word when you ask for something."
+    ],
+    [
+     37.01,
+     "Quick check."
+    ],
+    [
+     37.95,
+     "Pause the video and choose."
+    ],
+    [
+     41.47,
+     "Market!"
+    ],
+    [
+     42.05,
+     "Market means a place where people buy and sell food."
+    ],
+    [
+     46.89,
+     "We buy fruit at the market."
+    ],
+    [
+     49.27,
+     "I have got some red apples."
+    ],
+    [
+     52.12,
+     "The tomato is red."
+    ],
+    [
+     54.28,
+     "Dad buys a big fish."
+    ],
+    [
+     56.48,
+     "I want to buy some bananas."
+    ],
+    [
+     58.86,
+     "Two apples, please."
+    ],
+    [
+     61.11,
+     "Your turn."
+    ],
+    [
+     61.86,
+     "Pause the video and write your own sentence with fish."
+    ],
+    [
+     70.46,
+     "Here is one example."
+    ],
+    [
+     72.24,
+     "Dad buys a big fish."
+    ],
+    [
+     74.57,
+     "Now write a question with fish."
+    ],
+    [
+     76.85,
+     "Pause the video."
+    ],
+    [
+     82.58,
+     "For example: Do you eat fish?"
+    ],
+    [
+     85.51,
+     "Seller: Yes, I have."
+    ],
+    [
+     87.85,
+     "They are very red today."
+    ],
+    [
+     90.09,
+     "Use ‘some’ in sentences."
+    ],
+    [
+     92.56,
+     "Use ‘any’ in questions and with ‘not’."
+    ],
+    [
+     96.37,
+     "Some means a few or a little."
+    ],
+    [
+     99.06,
+     "We ask with any: Have you got any milk?"
+    ],
+    [
+     102.3,
+     "For example: I've got some apples."
+    ],
+    [
+     105.63,
+     "Have you got any eggs?"
+    ],
+    [
+     107.71,
+     "Let's try together."
+    ],
+    [
+     109.14,
+     "I've got blank tomatoes."
+    ],
+    [
+     114.5,
+     "Some!"
+    ],
+    [
+     114.96,
+     "I've got some tomatoes."
+    ],
+    [
+     117.65,
+     "And this one."
+    ],
+    [
+     118.6,
+     "Have you got blank apples?"
+    ],
+    [
+     124.05,
+     "Any!"
+    ],
+    [
+     124.38,
+     "Have you got any apples?"
+    ],
+    [
+     126.9,
+     "Noor writes: I haven't got some bread."
+    ],
+    [
+     129.49,
+     "Can you spot the mistake?"
+    ],
+    [
+     134.75,
+     "We need any."
+    ],
+    [
+     135.8,
+     "I haven't got any bread."
+    ],
+    [
+     138.45,
+     "Now think about At the market."
+    ],
+    [
+     140.77,
+     "Pause the video and choose."
+    ],
+    [
+     144.26,
+     "Tomatoes!"
+    ],
+    [
+     145.03,
+     "Have you got any tomatoes?"
+    ],
+    [
+     147.78,
+     "Let's remember."
+    ],
+    [
+     149.36,
+     "Use ‘some’ in sentences."
+    ],
+    [
+     152.43,
+     "For example: I've got some apples."
+    ],
+    [
+     155.69,
+     "Well done, shining star! Now practise lesson 4.2 on Camday."
+    ]
+   ],
+   "times": {
+    "4.2-k1": 40.42,
+    "4.2-k2": 143.21
+   },
+   "chapters": [
+    [
+     9.5,
+     "At the market"
+    ],
+    [
+     13.77,
+     "New words"
+    ],
+    [
+     29.95,
+     "More new words"
+    ],
+    [
+     36.76,
+     "Quick check"
+    ],
+    [
+     46.64,
+     "Words in action"
+    ],
+    [
+     51.87,
+     "Words in action"
+    ],
+    [
+     56.23,
+     "Words in action"
+    ],
+    [
+     60.86,
+     "Your turn to write"
+    ],
+    [
+     85.26,
+     "Read along: At the market"
+    ],
+    [
+     89.84,
+     "some / any"
+    ],
+    [
+     107.46,
+     "Together"
+    ],
+    [
+     126.65,
+     "Spot the mistake"
+    ],
+    [
+     138.2,
+     "Your turn"
+    ],
+    [
+     147.53,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "4.2-k1",
+     "t": 53.91,
+     "review": [
+      10.68,
+      45.63
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u04s2k01",
+      "type": "mcq",
+      "prompt": "Which word means “a place where people buy and sell food”?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "“market” means a place where people buy and sell food.",
+      "options": [
+       {
+        "t": "tomato",
+        "ok": false,
+        "fb": "“tomato” means a red fruit we eat in salads."
+       },
+       {
+        "t": "apples",
+        "ok": false,
+        "fb": "“apples” means round fruit, red or green."
+       },
+       {
+        "t": "market",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ]
+     }
+    },
+    {
+     "id": "4.2-k2",
+     "t": 98.8,
+     "review": [
+      54.06,
+      93.2
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u04s2k02",
+      "type": "mcq",
+      "prompt": "What does Mum buy first?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "Have you got any tomatoes?",
+      "options": [
+       {
+        "t": "fish",
+        "ok": false,
+        "fb": "Have you got any tomatoes?"
+       },
+       {
+        "t": "tomatoes",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "apples",
+        "ok": false,
+        "fb": "Have you got any tomatoes?"
+       }
+      ]
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 4.2: At the market"
+  },
+  "8.2": {
+   "src": "media/mv/e2/0-2.mp4?v=1318840",
+   "poster": "media/mv/e2/0-2_poster.jpg",
+   "srt": "media/mv/e2/0-2.srt",
+   "dur": 102.493,
+   "captions": [
+    [
+     0.35,
+     "Hello, and welcome to Atomic English, Stage 2. In this lesson: Rooms in my home."
+    ],
+    [
+     6.36,
+     "Name rooms and things at home and say where things are."
+    ],
+    [
+     11.52,
+     "Here are some new words. Kitchen. The room where you cook. Bedroom."
+    ],
+    [
+     16.57,
+     "The room where you sleep. Bathroom. The room where you wash. Listen and say them."
+    ],
+    [
+     22.66,
+     "kitchen"
+    ],
+    [
+     24.38,
+     "bedroom"
+    ],
+    [
+     26.17,
+     "bathroom."
+    ],
+    [
+     27.99,
+     "And some more words. Garden. A place outside with grass and flowers. Door."
+    ],
+    [
+     33.55,
+     "You open it to go into a room. Window. Glass in a wall – you can see out."
+    ],
+    [
+     39.05,
+     "Listen and say them. garden"
+    ],
+    [
+     42.25,
+     "door"
+    ],
+    [
+     43.82,
+     "window."
+    ],
+    [
+     45.49,
+     "Time for a question. The video will stop. Which word means: the room where you cook?"
+    ],
+    [
+     52.8,
+     "Now some grammar: in and on and under."
+    ],
+    [
+     55.7,
+     "Use ‘in’, ‘on’ and ‘under’ to say where something is."
+    ],
+    [
+     59.7,
+     "For example: The cat is on the bed. For example: The ball is under the table."
+    ],
+    [
+     66.49,
+     "Now listen, and read along. Where is Teddy? Sam can't find Teddy."
+    ],
+    [
+     71.39,
+     "Is Teddy in the kitchen? No. Is Teddy in the bathroom? No. Sam goes into the bedroom."
+    ],
+    [
+     77.78,
+     "Teddy is under the bed! Now Teddy is on the bed with Sam."
+    ],
+    [
+     83.08,
+     "Another question. The video will stop. Who can't find Teddy?"
+    ],
+    [
+     88.61,
+     "Well done! Today you learned new words, like kitchen, bedroom, bathroom."
+    ],
+    [
+     94.03,
+     "You practised in and on and under. And you read Where is Teddy?"
+    ],
+    [
+     98.78,
+     "Now try the practice questions. See you next time!"
+    ]
+   ],
+   "times": {
+    "1.2-k1": 52.4,
+    "1.2-k2": 88.21
+   },
+   "chapters": [
+    [
+     0.1,
+     "Introduction"
+    ],
+    [
+     11.27,
+     "New words"
+    ],
+    [
+     45.24,
+     "Question"
+    ],
+    [
+     52.55,
+     "Grammar"
+    ],
+    [
+     66.24,
+     "Reading"
+    ],
+    [
+     82.83,
+     "Question"
+    ],
+    [
+     88.36,
+     "What we learned"
+    ]
+   ],
+   "up": true,
+   "stops": [
+    {
+     "id": "1.2-k1",
+     "t": 52.4,
+     "review": [
+      11.27,
+      45.24
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u01s2k01",
+      "type": "mcq",
+      "prompt": "Which word means “the room where you cook”?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "“kitchen” means the room where you cook.",
+      "options": [
+       {
+        "t": "kitchen",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "bathroom",
+        "ok": false,
+        "fb": "“bathroom” means the room where you wash."
+       },
+       {
+        "t": "bedroom",
+        "ok": false,
+        "fb": "“bedroom” means the room where you sleep."
+       }
+      ]
+     }
+    },
+    {
+     "id": "1.2-k2",
+     "t": 88.21,
+     "review": [
+      52.55,
+      82.83
+     ],
+     "note": "Pause question",
+     "q": {
+      "id": "e2u01s2k02",
+      "type": "mcq",
+      "prompt": "Who can't find Teddy?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "reason": "Sam can't find Teddy.",
+      "options": [
+       {
+        "t": "Teddy",
+        "ok": false,
+        "fb": "Sam can't find Teddy."
+       },
+       {
+        "t": "Sam",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "Mum",
+        "ok": false,
+        "fb": "Sam can't find Teddy."
+       }
+      ]
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 1.2: Rooms in my home"
   }
  }
 }
