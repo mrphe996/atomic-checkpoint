@@ -433757,6 +433757,866 @@
    },
    "up": true,
    "burned": true
+  },
+  "6.1": {
+   "src": "media/mv/e2/6-1.mp4?v=23761032",
+   "poster": "media/mv/e2/6-1_poster.jpg",
+   "srt": "media/mv/e2/6-1.srt",
+   "dur": 385.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.5,
+     "I'm Wally."
+    ],
+    [
+     3.33,
+     "Stage 2 English."
+    ],
+    [
+     4.65,
+     "Lesson 6.1: Bugs in the garden."
+    ],
+    [
+     8.52,
+     "Hello!"
+    ],
+    [
+     8.95,
+     "Today we learn: Bugs in the garden."
+    ],
+    [
+     12.05,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.46,
+     "Look!"
+    ],
+    [
+     16.0,
+     "A butterfly."
+    ],
+    [
+     17.85,
+     "Butterfly."
+    ],
+    [
+     18.7,
+     "Butterfly."
+    ],
+    [
+     19.55,
+     "Butterfly."
+    ],
+    [
+     21.56,
+     "Say it with me."
+    ],
+    [
+     22.88,
+     "Butterfly!"
+    ],
+    [
+     26.51,
+     "Again!"
+    ],
+    [
+     27.17,
+     "Butterfly!"
+    ],
+    [
+     31.03,
+     "Great!"
+    ],
+    [
+     31.49,
+     "An insect with big bright wings."
+    ],
+    [
+     34.0,
+     "Butterfly!"
+    ],
+    [
+     35.93,
+     "Look!"
+    ],
+    [
+     36.61,
+     "A bee."
+    ],
+    [
+     37.98,
+     "Bee."
+    ],
+    [
+     38.58,
+     "Bee."
+    ],
+    [
+     39.18,
+     "Bee."
+    ],
+    [
+     40.93,
+     "Say it with me."
+    ],
+    [
+     42.51,
+     "Bee!"
+    ],
+    [
+     45.68,
+     "Again!"
+    ],
+    [
+     46.67,
+     "Bee!"
+    ],
+    [
+     50.08,
+     "Great!"
+    ],
+    [
+     50.54,
+     "An insect that makes honey."
+    ],
+    [
+     52.63,
+     "Bee!"
+    ],
+    [
+     54.09,
+     "Look!"
+    ],
+    [
+     54.69,
+     "A cricket."
+    ],
+    [
+     56.45,
+     "Cricket."
+    ],
+    [
+     57.19,
+     "Cricket."
+    ],
+    [
+     57.93,
+     "Cricket."
+    ],
+    [
+     59.82,
+     "Say it with me."
+    ],
+    [
+     61.2,
+     "Cricket!"
+    ],
+    [
+     64.7,
+     "Again!"
+    ],
+    [
+     65.46,
+     "Cricket!"
+    ],
+    [
+     69.24,
+     "Great!"
+    ],
+    [
+     69.69,
+     "A green insect that jumps and sings."
+    ],
+    [
+     72.38,
+     "Cricket!"
+    ],
+    [
+     74.13,
+     "Let's say them again."
+    ],
+    [
+     76.41,
+     "Butterfly!"
+    ],
+    [
+     79.62,
+     "Bee!"
+    ],
+    [
+     82.58,
+     "Cricket!"
+    ],
+    [
+     85.55,
+     "Look!"
+    ],
+    [
+     86.25,
+     "An ant."
+    ],
+    [
+     87.78,
+     "Ant."
+    ],
+    [
+     88.34,
+     "Ant."
+    ],
+    [
+     88.91,
+     "Ant."
+    ],
+    [
+     90.62,
+     "Say it with me."
+    ],
+    [
+     92.18,
+     "Ant!"
+    ],
+    [
+     95.35,
+     "Again!"
+    ],
+    [
+     96.32,
+     "Ant!"
+    ],
+    [
+     99.72,
+     "Great!"
+    ],
+    [
+     100.19,
+     "A very small insect that lives with lots of others."
+    ],
+    [
+     104.12,
+     "Ant!"
+    ],
+    [
+     105.58,
+     "Look!"
+    ],
+    [
+     106.27,
+     "A worm."
+    ],
+    [
+     107.77,
+     "Worm."
+    ],
+    [
+     108.42,
+     "Worm."
+    ],
+    [
+     109.06,
+     "Worm."
+    ],
+    [
+     110.86,
+     "Say it with me."
+    ],
+    [
+     112.38,
+     "Worm!"
+    ],
+    [
+     115.64,
+     "Again!"
+    ],
+    [
+     116.56,
+     "Worm!"
+    ],
+    [
+     120.08,
+     "Great!"
+    ],
+    [
+     120.54,
+     "A long thin animal that lives in the soil."
+    ],
+    [
+     123.76,
+     "Worm!"
+    ],
+    [
+     125.29,
+     "Look!"
+    ],
+    [
+     125.94,
+     "A spider."
+    ],
+    [
+     127.66,
+     "Spider."
+    ],
+    [
+     128.37,
+     "Spider."
+    ],
+    [
+     129.09,
+     "Spider."
+    ],
+    [
+     130.95,
+     "Say it with me."
+    ],
+    [
+     132.38,
+     "Spider!"
+    ],
+    [
+     135.79,
+     "Again!"
+    ],
+    [
+     136.65,
+     "Spider!"
+    ],
+    [
+     140.4,
+     "Great!"
+    ],
+    [
+     140.87,
+     "A small animal with eight legs."
+    ],
+    [
+     143.29,
+     "Spider!"
+    ],
+    [
+     144.98,
+     "Let's say them again."
+    ],
+    [
+     147.11,
+     "Ant!"
+    ],
+    [
+     149.96,
+     "Worm!"
+    ],
+    [
+     153.01,
+     "Spider!"
+    ],
+    [
+     156.06,
+     "Quick check."
+    ],
+    [
+     156.98,
+     "Pause the video and choose."
+    ],
+    [
+     160.46,
+     "Butterfly!"
+    ],
+    [
+     161.5,
+     "Well done."
+    ],
+    [
+     163.1,
+     "Now let's make a sentence."
+    ],
+    [
+     165.06,
+     "The butterfly is above the flower."
+    ],
+    [
+     168.98,
+     "The butterfly is above the flower."
+    ],
+    [
+     174.29,
+     "The bee is on the flower."
+    ],
+    [
+     176.87,
+     "Your turn."
+    ],
+    [
+     177.6,
+     "The bee is on the flower."
+    ],
+    [
+     182.77,
+     "Yes!"
+    ],
+    [
+     183.06,
+     "The bee is on the flower."
+    ],
+    [
+     185.86,
+     "The worm is under the leaf."
+    ],
+    [
+     188.57,
+     "Your turn."
+    ],
+    [
+     189.28,
+     "The worm is under the leaf."
+    ],
+    [
+     194.55,
+     "Yes!"
+    ],
+    [
+     194.86,
+     "The worm is under the leaf."
+    ],
+    [
+     197.86,
+     "There's a bug on me!"
+    ],
+    [
+     199.88,
+     "Your turn."
+    ],
+    [
+     200.6,
+     "There's a bug on me!"
+    ],
+    [
+     205.39,
+     "Yes!"
+    ],
+    [
+     205.74,
+     "There's a bug on me!"
+    ],
+    [
+     208.4,
+     "Listen and point."
+    ],
+    [
+     209.72,
+     "Where is the picture?"
+    ],
+    [
+     211.9,
+     "Point to the butterfly."
+    ],
+    [
+     213.72,
+     "The butterfly."
+    ],
+    [
+     216.78,
+     "Here it is!"
+    ],
+    [
+     217.72,
+     "The butterfly."
+    ],
+    [
+     219.47,
+     "Point to the bee."
+    ],
+    [
+     220.96,
+     "The bee."
+    ],
+    [
+     223.61,
+     "Here it is!"
+    ],
+    [
+     224.73,
+     "The bee."
+    ],
+    [
+     226.09,
+     "Point to the cricket."
+    ],
+    [
+     227.7,
+     "The cricket."
+    ],
+    [
+     230.57,
+     "Here it is!"
+    ],
+    [
+     231.53,
+     "The cricket."
+    ],
+    [
+     233.12,
+     "Point to the ant."
+    ],
+    [
+     234.62,
+     "The ant."
+    ],
+    [
+     237.27,
+     "Here it is!"
+    ],
+    [
+     238.35,
+     "The ant."
+    ],
+    [
+     239.68,
+     "Point to the worm."
+    ],
+    [
+     241.17,
+     "The worm."
+    ],
+    [
+     243.86,
+     "Here it is!"
+    ],
+    [
+     244.93,
+     "The worm."
+    ],
+    [
+     246.35,
+     "Point to the spider."
+    ],
+    [
+     247.87,
+     "The spider."
+    ],
+    [
+     250.65,
+     "Here it is!"
+    ],
+    [
+     251.65,
+     "The spider."
+    ],
+    [
+     253.2,
+     "Now listen to a little story."
+    ],
+    [
+     255.34,
+     "Come and look in my garden."
+    ],
+    [
+     257.34,
+     "There are a lot of bugs!"
+    ],
+    [
+     259.66,
+     "Say it with me."
+    ],
+    [
+     260.75,
+     "Come and look in my garden."
+    ],
+    [
+     262.73,
+     "There are a lot of bugs!"
+    ],
+    [
+     267.43,
+     "A bee is on a yellow flower."
+    ],
+    [
+     269.49,
+     "A butterfly is above the flower."
+    ],
+    [
+     272.4,
+     "Say it with me."
+    ],
+    [
+     273.52,
+     "A bee is on a yellow flower."
+    ],
+    [
+     275.6,
+     "A butterfly is above the flower."
+    ],
+    [
+     280.94,
+     "A worm is under a leaf."
+    ],
+    [
+     282.62,
+     "An ant is between two stones."
+    ],
+    [
+     285.29,
+     "Say it with me."
+    ],
+    [
+     286.39,
+     "A worm is under a leaf."
+    ],
+    [
+     288.07,
+     "An ant is between two stones."
+    ],
+    [
+     293.15,
+     "A cricket is singing in the grass."
+    ],
+    [
+     296.2,
+     "Say it with me."
+    ],
+    [
+     297.32,
+     "A cricket is singing in the grass."
+    ],
+    [
+     302.81,
+     "Oh!"
+    ],
+    [
+     303.03,
+     "There's a spider on my arm!"
+    ],
+    [
+     305.03,
+     "Hello, little spider!"
+    ],
+    [
+     307.13,
+     "Say it with me."
+    ],
+    [
+     308.25,
+     "Oh!"
+    ],
+    [
+     308.47,
+     "There's a spider on my arm!"
+    ],
+    [
+     310.48,
+     "Hello, little spider!"
+    ],
+    [
+     315.0,
+     "One more question."
+    ],
+    [
+     316.37,
+     "Pause the video and choose."
+    ],
+    [
+     319.84,
+     "On a yellow flower!"
+    ],
+    [
+     321.3,
+     "Well done."
+    ],
+    [
+     322.62,
+     "Let's say all our words again."
+    ],
+    [
+     325.42,
+     "Butterfly!"
+    ],
+    [
+     328.25,
+     "Bee!"
+    ],
+    [
+     330.94,
+     "Cricket!"
+    ],
+    [
+     333.74,
+     "Ant!"
+    ],
+    [
+     336.31,
+     "Worm!"
+    ],
+    [
+     339.17,
+     "Spider!"
+    ],
+    [
+     342.22,
+     "One more time!"
+    ],
+    [
+     344.06,
+     "Butterfly!"
+    ],
+    [
+     346.94,
+     "Bee!"
+    ],
+    [
+     349.58,
+     "Cricket!"
+    ],
+    [
+     352.03,
+     "Ant!"
+    ],
+    [
+     354.44,
+     "Worm!"
+    ],
+    [
+     357.1,
+     "Spider!"
+    ],
+    [
+     360.26,
+     "What did we learn today?"
+    ],
+    [
+     362.66,
+     "New words: butterfly, bee, cricket, ant, worm, spider."
+    ],
+    [
+     367.24,
+     "We said: The butterfly is above the flower."
+    ],
+    [
+     371.01,
+     "And we read: Bugs in my garden."
+    ],
+    [
+     373.89,
+     "You did a great job!"
+    ],
+    [
+     375.39,
+     "Goodbye!"
+    ],
+    [
+     375.99,
+     "See you next time!"
+    ],
+    [
+     378.48,
+     "Well done, shining star! Now practise lesson 6.1 on Camday."
+    ]
+   ],
+   "times": {
+    "6.1-k1": 159.41,
+    "6.1-k2": 318.79
+   },
+   "chapters": [
+    [
+     8.27,
+     "Bugs in the garden"
+    ],
+    [
+     15.21,
+     "Butterfly"
+    ],
+    [
+     35.68,
+     "Bee"
+    ],
+    [
+     53.84,
+     "Cricket"
+    ],
+    [
+     73.88,
+     "Say them again"
+    ],
+    [
+     85.3,
+     "Ant"
+    ],
+    [
+     105.33,
+     "Worm"
+    ],
+    [
+     125.04,
+     "Spider"
+    ],
+    [
+     144.73,
+     "Say them again"
+    ],
+    [
+     155.81,
+     "Quick check"
+    ],
+    [
+     162.85,
+     "on, under, above, between"
+    ],
+    [
+     174.04,
+     "Say it with me"
+    ],
+    [
+     185.6,
+     "Say it with me"
+    ],
+    [
+     197.61,
+     "Say it with me"
+    ],
+    [
+     208.15,
+     "Listen and point"
+    ],
+    [
+     252.95,
+     "Bugs in my garden"
+    ],
+    [
+     267.18,
+     "Bugs in my garden"
+    ],
+    [
+     280.69,
+     "Bugs in my garden"
+    ],
+    [
+     292.9,
+     "Bugs in my garden"
+    ],
+    [
+     302.56,
+     "Bugs in my garden"
+    ],
+    [
+     314.75,
+     "Your turn"
+    ],
+    [
+     322.37,
+     "All our words"
+    ],
+    [
+     360.0,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "6.1-k1": 144.73,
+    "6.1-k2": 302.56
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
