@@ -438813,6 +438813,858 @@
    },
    "up": true,
    "burned": true
+  },
+  "9.2": {
+   "src": "media/mv/e2/9-2.mp4?v=21839572",
+   "poster": "media/mv/e2/9-2_poster.jpg",
+   "srt": "media/mv/e2/9-2.srt",
+   "dur": 381.6,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.51,
+     "I'm Wally."
+    ],
+    [
+     3.35,
+     "Stage 2 English."
+    ],
+    [
+     4.68,
+     "Lesson 9.2: At the aquarium."
+    ],
+    [
+     8.31,
+     "Hello!"
+    ],
+    [
+     8.76,
+     "Today we learn: At the aquarium."
+    ],
+    [
+     11.74,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.15,
+     "Look!"
+    ],
+    [
+     15.74,
+     "An octopus."
+    ],
+    [
+     17.58,
+     "Octopus."
+    ],
+    [
+     18.32,
+     "Octopus."
+    ],
+    [
+     19.07,
+     "Octopus."
+    ],
+    [
+     20.96,
+     "Say it with me."
+    ],
+    [
+     22.31,
+     "Octopus!"
+    ],
+    [
+     25.78,
+     "Again!"
+    ],
+    [
+     26.55,
+     "Octopus!"
+    ],
+    [
+     30.33,
+     "Great!"
+    ],
+    [
+     30.8,
+     "A sea animal with eight arms."
+    ],
+    [
+     33.05,
+     "Octopus!"
+    ],
+    [
+     34.83,
+     "Look!"
+    ],
+    [
+     35.44,
+     "A penguin."
+    ],
+    [
+     37.22,
+     "Penguin."
+    ],
+    [
+     37.96,
+     "Penguin."
+    ],
+    [
+     38.69,
+     "Penguin."
+    ],
+    [
+     40.58,
+     "Say it with me."
+    ],
+    [
+     41.9,
+     "Penguin!"
+    ],
+    [
+     45.35,
+     "Again!"
+    ],
+    [
+     46.15,
+     "Penguin!"
+    ],
+    [
+     49.96,
+     "Great!"
+    ],
+    [
+     50.41,
+     "A black and white bird that swims."
+    ],
+    [
+     52.97,
+     "Penguin!"
+    ],
+    [
+     54.72,
+     "Look!"
+    ],
+    [
+     55.34,
+     "A turtle."
+    ],
+    [
+     57.02,
+     "Turtle."
+    ],
+    [
+     57.68,
+     "Turtle."
+    ],
+    [
+     58.35,
+     "Turtle."
+    ],
+    [
+     60.16,
+     "Say it with me."
+    ],
+    [
+     61.42,
+     "Turtle!"
+    ],
+    [
+     64.76,
+     "Again!"
+    ],
+    [
+     65.51,
+     "Turtle!"
+    ],
+    [
+     69.13,
+     "Great!"
+    ],
+    [
+     69.59,
+     "An animal with a hard shell."
+    ],
+    [
+     71.69,
+     "Turtle!"
+    ],
+    [
+     73.37,
+     "Let's say them again."
+    ],
+    [
+     75.78,
+     "Octopus!"
+    ],
+    [
+     78.96,
+     "Penguin!"
+    ],
+    [
+     82.02,
+     "Turtle!"
+    ],
+    [
+     84.91,
+     "Look!"
+    ],
+    [
+     85.4,
+     "A dolphin."
+    ],
+    [
+     86.93,
+     "Dolphin."
+    ],
+    [
+     87.68,
+     "Dolphin."
+    ],
+    [
+     88.42,
+     "Dolphin."
+    ],
+    [
+     90.32,
+     "Say it with me."
+    ],
+    [
+     91.63,
+     "Dolphin!"
+    ],
+    [
+     95.07,
+     "Again!"
+    ],
+    [
+     95.86,
+     "Dolphin!"
+    ],
+    [
+     99.66,
+     "Great!"
+    ],
+    [
+     100.13,
+     "A clever sea animal that jumps."
+    ],
+    [
+     102.55,
+     "Dolphin!"
+    ],
+    [
+     104.33,
+     "Look!"
+    ],
+    [
+     105.06,
+     "A fish."
+    ],
+    [
+     106.63,
+     "Fish."
+    ],
+    [
+     107.28,
+     "Fish."
+    ],
+    [
+     107.93,
+     "Fish."
+    ],
+    [
+     109.73,
+     "Say it with me."
+    ],
+    [
+     111.24,
+     "Fish!"
+    ],
+    [
+     114.5,
+     "Again!"
+    ],
+    [
+     115.44,
+     "Fish!"
+    ],
+    [
+     118.98,
+     "Great!"
+    ],
+    [
+     119.44,
+     "An animal that lives in water."
+    ],
+    [
+     121.74,
+     "Fish!"
+    ],
+    [
+     123.27,
+     "Look!"
+    ],
+    [
+     123.92,
+     "A hat."
+    ],
+    [
+     125.24,
+     "Hat."
+    ],
+    [
+     125.79,
+     "Hat."
+    ],
+    [
+     126.33,
+     "Hat."
+    ],
+    [
+     128.03,
+     "Say it with me."
+    ],
+    [
+     129.6,
+     "Hat!"
+    ],
+    [
+     132.77,
+     "Again!"
+    ],
+    [
+     133.76,
+     "Hat!"
+    ],
+    [
+     137.17,
+     "Great!"
+    ],
+    [
+     137.63,
+     "You wear it on your head."
+    ],
+    [
+     139.52,
+     "Hat!"
+    ],
+    [
+     140.97,
+     "Let's say them again."
+    ],
+    [
+     143.03,
+     "Dolphin!"
+    ],
+    [
+     146.18,
+     "Fish!"
+    ],
+    [
+     149.22,
+     "Hat!"
+    ],
+    [
+     151.97,
+     "Quick check."
+    ],
+    [
+     152.92,
+     "Pause the video and choose."
+    ],
+    [
+     156.44,
+     "Octopus!"
+    ],
+    [
+     157.34,
+     "Well done."
+    ],
+    [
+     159.02,
+     "Now let's make a sentence."
+    ],
+    [
+     161.0,
+     "The dolphin is fast."
+    ],
+    [
+     163.87,
+     "The dolphin is fast."
+    ],
+    [
+     168.66,
+     "The octopus is clever."
+    ],
+    [
+     171.16,
+     "Your turn."
+    ],
+    [
+     171.91,
+     "The octopus is clever."
+    ],
+    [
+     176.9,
+     "Yes!"
+    ],
+    [
+     177.25,
+     "The octopus is clever."
+    ],
+    [
+     180.09,
+     "The penguins are cute."
+    ],
+    [
+     182.27,
+     "Your turn."
+    ],
+    [
+     183.01,
+     "The penguins are cute."
+    ],
+    [
+     187.98,
+     "Yes!"
+    ],
+    [
+     188.29,
+     "The penguins are cute."
+    ],
+    [
+     190.96,
+     "I want that hat."
+    ],
+    [
+     192.98,
+     "Your turn."
+    ],
+    [
+     193.81,
+     "I want that hat."
+    ],
+    [
+     198.47,
+     "Yes!"
+    ],
+    [
+     198.86,
+     "I want that hat."
+    ],
+    [
+     201.4,
+     "Listen and point."
+    ],
+    [
+     202.62,
+     "Where is the picture?"
+    ],
+    [
+     204.68,
+     "Point to the octopus."
+    ],
+    [
+     206.28,
+     "The octopus."
+    ],
+    [
+     209.15,
+     "Here it is!"
+    ],
+    [
+     210.17,
+     "The octopus."
+    ],
+    [
+     211.83,
+     "Point to the penguin."
+    ],
+    [
+     213.45,
+     "The penguin."
+    ],
+    [
+     216.33,
+     "Here it is!"
+    ],
+    [
+     217.3,
+     "The penguin."
+    ],
+    [
+     218.92,
+     "Point to the turtle."
+    ],
+    [
+     220.43,
+     "The turtle."
+    ],
+    [
+     223.21,
+     "Here it is!"
+    ],
+    [
+     224.2,
+     "The turtle."
+    ],
+    [
+     225.74,
+     "Point to the dolphin."
+    ],
+    [
+     227.38,
+     "The dolphin."
+    ],
+    [
+     230.27,
+     "Here it is!"
+    ],
+    [
+     231.27,
+     "The dolphin."
+    ],
+    [
+     232.9,
+     "Point to the fish."
+    ],
+    [
+     234.38,
+     "The fish."
+    ],
+    [
+     237.07,
+     "Here it is!"
+    ],
+    [
+     238.14,
+     "The fish."
+    ],
+    [
+     239.57,
+     "Point to the hat."
+    ],
+    [
+     241.02,
+     "The hat."
+    ],
+    [
+     243.66,
+     "Here it is!"
+    ],
+    [
+     244.8,
+     "The hat."
+    ],
+    [
+     246.18,
+     "Now listen to a little story."
+    ],
+    [
+     248.4,
+     "Welcome to the city aquarium!"
+    ],
+    [
+     250.61,
+     "Here are our amazing animals."
+    ],
+    [
+     253.37,
+     "Say it with me."
+    ],
+    [
+     254.51,
+     "Welcome to the city aquarium!"
+    ],
+    [
+     256.71,
+     "Here are our amazing animals."
+    ],
+    [
+     261.85,
+     "Our octopus is very clever."
+    ],
+    [
+     263.82,
+     "It can open a jar!"
+    ],
+    [
+     265.68,
+     "Say it with me."
+    ],
+    [
+     266.79,
+     "Our octopus is very clever."
+    ],
+    [
+     268.79,
+     "It can open a jar!"
+    ],
+    [
+     273.07,
+     "The penguins are cute, but they are clumsy when they walk."
+    ],
+    [
+     277.89,
+     "Say it with me."
+    ],
+    [
+     278.99,
+     "The penguins are cute, but they are clumsy when they walk."
+    ],
+    [
+     286.23,
+     "The sea turtle is big and gentle."
+    ],
+    [
+     288.67,
+     "It swims slowly."
+    ],
+    [
+     290.41,
+     "Say it with me."
+    ],
+    [
+     291.52,
+     "The sea turtle is big and gentle."
+    ],
+    [
+     293.97,
+     "It swims slowly."
+    ],
+    [
+     298.11,
+     "Don't miss the dolphin show at three o'clock!"
+    ],
+    [
+     301.52,
+     "The dolphins are very fast."
+    ],
+    [
+     304.11,
+     "Say it with me."
+    ],
+    [
+     305.23,
+     "Don't miss the dolphin show at three o'clock!"
+    ],
+    [
+     308.58,
+     "The dolphins are very fast."
+    ],
+    [
+     313.54,
+     "One more question."
+    ],
+    [
+     314.93,
+     "Pause the video and choose."
+    ],
+    [
+     318.42,
+     "Open a jar!"
+    ],
+    [
+     319.48,
+     "Well done."
+    ],
+    [
+     320.99,
+     "Let's say all our words again."
+    ],
+    [
+     323.79,
+     "Octopus!"
+    ],
+    [
+     326.77,
+     "Penguin!"
+    ],
+    [
+     329.58,
+     "Turtle!"
+    ],
+    [
+     332.16,
+     "Dolphin!"
+    ],
+    [
+     334.85,
+     "Fish!"
+    ],
+    [
+     337.64,
+     "Hat!"
+    ],
+    [
+     340.24,
+     "One more time!"
+    ],
+    [
+     342.1,
+     "Octopus!"
+    ],
+    [
+     345.17,
+     "Penguin!"
+    ],
+    [
+     347.8,
+     "Turtle!"
+    ],
+    [
+     350.27,
+     "Dolphin!"
+    ],
+    [
+     352.78,
+     "Fish!"
+    ],
+    [
+     355.24,
+     "Hat!"
+    ],
+    [
+     357.61,
+     "What did we learn today?"
+    ],
+    [
+     359.88,
+     "New words: octopus, penguin, turtle, dolphin, fish, hat."
+    ],
+    [
+     364.51,
+     "We said: The dolphin is fast."
+    ],
+    [
+     367.39,
+     "And we read: A day at the aquarium."
+    ],
+    [
+     370.42,
+     "You did a great job!"
+    ],
+    [
+     371.94,
+     "Goodbye!"
+    ],
+    [
+     372.54,
+     "See you next time!"
+    ],
+    [
+     375.05,
+     "Well done, shining star! Now practise lesson 9.2 on Camday."
+    ]
+   ],
+   "times": {
+    "9.2-k1": 155.39,
+    "9.2-k2": 317.37
+   },
+   "chapters": [
+    [
+     8.06,
+     "At the aquarium"
+    ],
+    [
+     14.9,
+     "Octopus"
+    ],
+    [
+     34.58,
+     "Penguin"
+    ],
+    [
+     54.47,
+     "Turtle"
+    ],
+    [
+     73.12,
+     "Say them again"
+    ],
+    [
+     84.66,
+     "Dolphin"
+    ],
+    [
+     104.08,
+     "Fish"
+    ],
+    [
+     123.02,
+     "Hat"
+    ],
+    [
+     140.72,
+     "Say them again"
+    ],
+    [
+     151.72,
+     "Quick check"
+    ],
+    [
+     158.77,
+     "It's… / They're…"
+    ],
+    [
+     168.41,
+     "Say it with me"
+    ],
+    [
+     179.84,
+     "Say it with me"
+    ],
+    [
+     190.72,
+     "Say it with me"
+    ],
+    [
+     201.15,
+     "Listen and point"
+    ],
+    [
+     245.93,
+     "A day at the aquarium"
+    ],
+    [
+     261.6,
+     "A day at the aquarium"
+    ],
+    [
+     272.82,
+     "A day at the aquarium"
+    ],
+    [
+     285.98,
+     "A day at the aquarium"
+    ],
+    [
+     297.87,
+     "A day at the aquarium"
+    ],
+    [
+     313.29,
+     "Your turn"
+    ],
+    [
+     320.74,
+     "All our words"
+    ],
+    [
+     357.36,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "9.2-k1": 140.72,
+    "9.2-k2": 297.87
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
