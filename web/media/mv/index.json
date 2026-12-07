@@ -415229,6 +415229,878 @@
    },
    "up": true,
    "burned": true
+  },
+  "3.7": {
+   "src": "media/mv/e2/3-7.mp4?v=18195044",
+   "poster": "media/mv/e2/3-7_poster.jpg",
+   "srt": "media/mv/e2/3-7.srt",
+   "dur": 386.93,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.55,
+     "I'm Wally."
+    ],
+    [
+     3.4,
+     "Stage 2 English."
+    ],
+    [
+     4.76,
+     "Lesson 3.7: Check your progress 1."
+    ],
+    [
+     8.94,
+     "Hello!"
+    ],
+    [
+     9.41,
+     "Today we learn: Check your progress 1."
+    ],
+    [
+     12.94,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     16.38,
+     "Look!"
+    ],
+    [
+     16.96,
+     "A treasure."
+    ],
+    [
+     18.77,
+     "Treasure."
+    ],
+    [
+     19.52,
+     "Treasure."
+    ],
+    [
+     20.26,
+     "Treasure."
+    ],
+    [
+     22.16,
+     "Say it with me."
+    ],
+    [
+     23.21,
+     "Treasure!"
+    ],
+    [
+     26.6,
+     "Again!"
+    ],
+    [
+     27.34,
+     "Treasure!"
+    ],
+    [
+     31.2,
+     "Great!"
+    ],
+    [
+     31.65,
+     "A box of gold and special things."
+    ],
+    [
+     34.13,
+     "Treasure!"
+    ],
+    [
+     35.96,
+     "Look!"
+    ],
+    [
+     36.69,
+     "A map."
+    ],
+    [
+     38.13,
+     "Map."
+    ],
+    [
+     38.72,
+     "Map."
+    ],
+    [
+     39.31,
+     "Map."
+    ],
+    [
+     41.05,
+     "Say it with me."
+    ],
+    [
+     42.58,
+     "Map!"
+    ],
+    [
+     45.74,
+     "Again!"
+    ],
+    [
+     46.72,
+     "Map!"
+    ],
+    [
+     50.12,
+     "Great!"
+    ],
+    [
+     50.58,
+     "A picture that shows where places are."
+    ],
+    [
+     53.49,
+     "Map!"
+    ],
+    [
+     54.95,
+     "Look!"
+    ],
+    [
+     55.49,
+     "A calendar."
+    ],
+    [
+     57.25,
+     "Calendar."
+    ],
+    [
+     58.02,
+     "Calendar."
+    ],
+    [
+     58.79,
+     "Calendar."
+    ],
+    [
+     60.72,
+     "Say it with me."
+    ],
+    [
+     62.1,
+     "Calendar!"
+    ],
+    [
+     65.67,
+     "Again!"
+    ],
+    [
+     66.44,
+     "Calendar!"
+    ],
+    [
+     70.33,
+     "Great!"
+    ],
+    [
+     70.79,
+     "It shows the days and months."
+    ],
+    [
+     73.01,
+     "Calendar!"
+    ],
+    [
+     74.85,
+     "Let's say them again."
+    ],
+    [
+     76.94,
+     "Treasure!"
+    ],
+    [
+     79.81,
+     "Map!"
+    ],
+    [
+     82.56,
+     "Calendar!"
+    ],
+    [
+     85.6,
+     "Look!"
+    ],
+    [
+     86.14,
+     "A firefighter."
+    ],
+    [
+     88.2,
+     "Firefighter."
+    ],
+    [
+     89.23,
+     "Firefighter."
+    ],
+    [
+     90.26,
+     "Firefighter."
+    ],
+    [
+     92.44,
+     "Say it with me."
+    ],
+    [
+     93.67,
+     "Firefighter!"
+    ],
+    [
+     97.41,
+     "Again!"
+    ],
+    [
+     98.06,
+     "Firefighter!"
+    ],
+    [
+     102.12,
+     "Great!"
+    ],
+    [
+     102.59,
+     "A person who puts out fires."
+    ],
+    [
+     104.79,
+     "Firefighter!"
+    ],
+    [
+     106.88,
+     "Look!"
+    ],
+    [
+     107.47,
+     "A penguin."
+    ],
+    [
+     109.21,
+     "Penguin."
+    ],
+    [
+     109.92,
+     "Penguin."
+    ],
+    [
+     110.63,
+     "Penguin."
+    ],
+    [
+     112.49,
+     "Say it with me."
+    ],
+    [
+     113.74,
+     "Penguin!"
+    ],
+    [
+     117.16,
+     "Again!"
+    ],
+    [
+     117.95,
+     "Penguin!"
+    ],
+    [
+     121.76,
+     "Great!"
+    ],
+    [
+     122.23,
+     "A black and white bird that swims."
+    ],
+    [
+     124.88,
+     "Penguin!"
+    ],
+    [
+     126.66,
+     "Look!"
+    ],
+    [
+     127.36,
+     "A kite."
+    ],
+    [
+     128.88,
+     "Kite."
+    ],
+    [
+     129.4,
+     "Kite."
+    ],
+    [
+     129.91,
+     "Kite."
+    ],
+    [
+     131.58,
+     "Say it with me."
+    ],
+    [
+     133.02,
+     "Kite!"
+    ],
+    [
+     136.25,
+     "Again!"
+    ],
+    [
+     137.11,
+     "Kite!"
+    ],
+    [
+     140.58,
+     "Great!"
+    ],
+    [
+     141.03,
+     "It flies in the wind on a string."
+    ],
+    [
+     143.5,
+     "Kite!"
+    ],
+    [
+     145.02,
+     "Let's say them again."
+    ],
+    [
+     147.05,
+     "Firefighter!"
+    ],
+    [
+     150.26,
+     "Penguin!"
+    ],
+    [
+     153.39,
+     "Kite!"
+    ],
+    [
+     156.26,
+     "Quick check."
+    ],
+    [
+     157.2,
+     "Pause the video and choose."
+    ],
+    [
+     160.71,
+     "Treasure!"
+    ],
+    [
+     161.62,
+     "Well done."
+    ],
+    [
+     163.18,
+     "Now let's make a sentence."
+    ],
+    [
+     165.15,
+     "Where is the treasure?"
+    ],
+    [
+     166.81,
+     "It's behind the tree."
+    ],
+    [
+     169.74,
+     "Where is the treasure?"
+    ],
+    [
+     171.38,
+     "It's behind the tree."
+    ],
+    [
+     175.7,
+     "There is a map on the wall."
+    ],
+    [
+     178.39,
+     "Your turn."
+    ],
+    [
+     179.09,
+     "There is a map on the wall."
+    ],
+    [
+     184.32,
+     "Yes!"
+    ],
+    [
+     184.62,
+     "There is a map on the wall."
+    ],
+    [
+     187.61,
+     "Where is the treasure?"
+    ],
+    [
+     189.44,
+     "Your turn."
+    ],
+    [
+     190.2,
+     "Where is the treasure?"
+    ],
+    [
+     195.22,
+     "Yes!"
+    ],
+    [
+     195.55,
+     "Where is the treasure?"
+    ],
+    [
+     198.3,
+     "Penguins can swim."
+    ],
+    [
+     200.83,
+     "Your turn."
+    ],
+    [
+     201.65,
+     "Penguins can swim."
+    ],
+    [
+     206.48,
+     "Yes!"
+    ],
+    [
+     206.86,
+     "Penguins can swim."
+    ],
+    [
+     209.55,
+     "Listen and point."
+    ],
+    [
+     210.84,
+     "Where is the picture?"
+    ],
+    [
+     213.0,
+     "Point to the treasure."
+    ],
+    [
+     214.72,
+     "The treasure."
+    ],
+    [
+     217.69,
+     "Here it is!"
+    ],
+    [
+     218.68,
+     "The treasure."
+    ],
+    [
+     220.39,
+     "Point to the map."
+    ],
+    [
+     221.88,
+     "The map."
+    ],
+    [
+     224.54,
+     "Here it is!"
+    ],
+    [
+     225.6,
+     "The map."
+    ],
+    [
+     226.92,
+     "Point to the calendar."
+    ],
+    [
+     228.5,
+     "The calendar."
+    ],
+    [
+     231.38,
+     "Here it is!"
+    ],
+    [
+     232.28,
+     "The calendar."
+    ],
+    [
+     233.9,
+     "Point to the firefighter."
+    ],
+    [
+     235.88,
+     "The firefighter."
+    ],
+    [
+     239.1,
+     "Here it is!"
+    ],
+    [
+     239.94,
+     "The firefighter."
+    ],
+    [
+     241.72,
+     "Point to the penguin."
+    ],
+    [
+     243.33,
+     "The penguin."
+    ],
+    [
+     246.2,
+     "Here it is!"
+    ],
+    [
+     247.15,
+     "The penguin."
+    ],
+    [
+     248.74,
+     "Point to the kite."
+    ],
+    [
+     250.17,
+     "The kite."
+    ],
+    [
+     252.84,
+     "Here it is!"
+    ],
+    [
+     253.85,
+     "The kite."
+    ],
+    [
+     255.22,
+     "Now listen to a little story."
+    ],
+    [
+     257.39,
+     "Let's play!"
+    ],
+    [
+     258.22,
+     "Take a card and move your marker."
+    ],
+    [
+     261.24,
+     "Say it with me."
+    ],
+    [
+     262.34,
+     "Let's play!"
+    ],
+    [
+     263.15,
+     "Take a card and move your marker."
+    ],
+    [
+     268.53,
+     "Card 1: What day is it today?"
+    ],
+    [
+     270.67,
+     "Say the day."
+    ],
+    [
+     272.11,
+     "Say it with me."
+    ],
+    [
+     273.25,
+     "Card 1: What day is it today?"
+    ],
+    [
+     275.45,
+     "Say the day."
+    ],
+    [
+     279.31,
+     "Card 2: Name three things in your classroom."
+    ],
+    [
+     283.37,
+     "Say it with me."
+    ],
+    [
+     284.56,
+     "Card 2: Name three things in your classroom."
+    ],
+    [
+     290.99,
+     "Card 3: Where is the treasure?"
+    ],
+    [
+     293.32,
+     "It's behind the tree!"
+    ],
+    [
+     295.5,
+     "Say it with me."
+    ],
+    [
+     296.65,
+     "Card 3: Where is the treasure?"
+    ],
+    [
+     298.97,
+     "It's behind the tree!"
+    ],
+    [
+     303.53,
+     "Card 4: Can you hop on one foot?"
+    ],
+    [
+     306.0,
+     "Hop five times."
+    ],
+    [
+     307.16,
+     "You win!"
+    ],
+    [
+     308.32,
+     "Say it with me."
+    ],
+    [
+     309.47,
+     "Card 4: Can you hop on one foot?"
+    ],
+    [
+     311.91,
+     "Hop five times."
+    ],
+    [
+     313.05,
+     "You win!"
+    ],
+    [
+     316.61,
+     "One more question."
+    ],
+    [
+     317.98,
+     "Pause the video and choose."
+    ],
+    [
+     321.44,
+     "A card!"
+    ],
+    [
+     322.23,
+     "Well done."
+    ],
+    [
+     323.92,
+     "Let's say all our words again."
+    ],
+    [
+     326.49,
+     "Treasure!"
+    ],
+    [
+     329.41,
+     "Map!"
+    ],
+    [
+     332.04,
+     "Calendar!"
+    ],
+    [
+     334.73,
+     "Firefighter!"
+    ],
+    [
+     337.83,
+     "Penguin!"
+    ],
+    [
+     340.67,
+     "Kite!"
+    ],
+    [
+     343.35,
+     "One more time!"
+    ],
+    [
+     345.1,
+     "Treasure!"
+    ],
+    [
+     347.67,
+     "Map!"
+    ],
+    [
+     350.04,
+     "Calendar!"
+    ],
+    [
+     352.63,
+     "Firefighter!"
+    ],
+    [
+     355.54,
+     "Penguin!"
+    ],
+    [
+     358.12,
+     "Kite!"
+    ],
+    [
+     360.51,
+     "What did we learn today?"
+    ],
+    [
+     362.9,
+     "New words: treasure, map, calendar, firefighter, penguin, kite."
+    ],
+    [
+     368.17,
+     "We said: Where is the treasure?"
+    ],
+    [
+     370.47,
+     "It's behind the tree."
+    ],
+    [
+     372.57,
+     "And we read: The treasure hunt game."
+    ],
+    [
+     375.83,
+     "You did a great job!"
+    ],
+    [
+     377.33,
+     "Goodbye!"
+    ],
+    [
+     377.94,
+     "See you next time!"
+    ],
+    [
+     380.44,
+     "Well done, shining star! Now practise lesson 3.7 on Camday."
+    ]
+   ],
+   "times": {
+    "3.7-k1": 159.66,
+    "3.7-k2": 320.39
+   },
+   "chapters": [
+    [
+     8.69,
+     "Check your progress 1"
+    ],
+    [
+     16.13,
+     "Treasure"
+    ],
+    [
+     35.71,
+     "Map"
+    ],
+    [
+     54.7,
+     "Calendar"
+    ],
+    [
+     74.6,
+     "Say them again"
+    ],
+    [
+     85.36,
+     "Firefighter"
+    ],
+    [
+     106.63,
+     "Penguin"
+    ],
+    [
+     126.41,
+     "Kite"
+    ],
+    [
+     144.77,
+     "Say them again"
+    ],
+    [
+     156.01,
+     "Quick check"
+    ],
+    [
+     162.93,
+     "Review: Units 1–3"
+    ],
+    [
+     175.45,
+     "Say it with me"
+    ],
+    [
+     187.36,
+     "Say it with me"
+    ],
+    [
+     198.05,
+     "Say it with me"
+    ],
+    [
+     209.3,
+     "Listen and point"
+    ],
+    [
+     254.97,
+     "The treasure hunt game"
+    ],
+    [
+     268.28,
+     "The treasure hunt game"
+    ],
+    [
+     279.06,
+     "The treasure hunt game"
+    ],
+    [
+     290.74,
+     "The treasure hunt game"
+    ],
+    [
+     303.28,
+     "The treasure hunt game"
+    ],
+    [
+     316.36,
+     "Your turn"
+    ],
+    [
+     323.67,
+     "All our words"
+    ],
+    [
+     360.26,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "3.7-k1": 144.77,
+    "3.7-k2": 303.28
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
