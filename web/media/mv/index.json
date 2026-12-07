@@ -413521,6 +413521,826 @@
    },
    "up": true,
    "burned": true
+  },
+  "3.5": {
+   "src": "media/mv/e2/3-5.mp4?v=16072456",
+   "poster": "media/mv/e2/3-5_poster.jpg",
+   "srt": "media/mv/e2/3-5.srt",
+   "dur": 354.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.52,
+     "I'm Wally."
+    ],
+    [
+     3.35,
+     "Stage 2 English."
+    ],
+    [
+     4.68,
+     "Lesson 3.5: Long vowel sounds."
+    ],
+    [
+     8.49,
+     "Hello!"
+    ],
+    [
+     8.94,
+     "Today we learn: Long vowel sounds."
+    ],
+    [
+     12.08,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.21,
+     "Look!"
+    ],
+    [
+     15.89,
+     "A cake."
+    ],
+    [
+     17.38,
+     "Cake."
+    ],
+    [
+     18.01,
+     "Cake."
+    ],
+    [
+     18.64,
+     "Cake."
+    ],
+    [
+     20.42,
+     "Say it with me."
+    ],
+    [
+     21.82,
+     "Cake!"
+    ],
+    [
+     25.03,
+     "Again!"
+    ],
+    [
+     25.9,
+     "Cake!"
+    ],
+    [
+     29.37,
+     "Great!"
+    ],
+    [
+     29.84,
+     "A sweet food for birthdays."
+    ],
+    [
+     31.98,
+     "Cake!"
+    ],
+    [
+     33.52,
+     "Look!"
+    ],
+    [
+     34.2,
+     "A kite."
+    ],
+    [
+     35.7,
+     "Kite."
+    ],
+    [
+     36.3,
+     "Kite."
+    ],
+    [
+     36.9,
+     "Kite."
+    ],
+    [
+     38.65,
+     "Say it with me."
+    ],
+    [
+     40.1,
+     "Kite!"
+    ],
+    [
+     43.33,
+     "Again!"
+    ],
+    [
+     44.24,
+     "Kite!"
+    ],
+    [
+     47.75,
+     "Great!"
+    ],
+    [
+     48.19,
+     "It flies in the wind on a string."
+    ],
+    [
+     50.61,
+     "Kite!"
+    ],
+    [
+     52.13,
+     "Look!"
+    ],
+    [
+     52.82,
+     "A bike."
+    ],
+    [
+     54.34,
+     "Bike."
+    ],
+    [
+     54.97,
+     "Bike."
+    ],
+    [
+     55.61,
+     "Bike."
+    ],
+    [
+     57.4,
+     "Say it with me."
+    ],
+    [
+     58.88,
+     "Bike!"
+    ],
+    [
+     62.12,
+     "Again!"
+    ],
+    [
+     63.03,
+     "Bike!"
+    ],
+    [
+     66.53,
+     "Great!"
+    ],
+    [
+     66.97,
+     "It has two wheels and you ride it."
+    ],
+    [
+     69.49,
+     "Bike!"
+    ],
+    [
+     71.01,
+     "Let's say them again."
+    ],
+    [
+     73.03,
+     "Cake!"
+    ],
+    [
+     75.82,
+     "Kite!"
+    ],
+    [
+     78.57,
+     "Bike!"
+    ],
+    [
+     81.47,
+     "Look!"
+    ],
+    [
+     82.08,
+     "A rope."
+    ],
+    [
+     83.48,
+     "Rope."
+    ],
+    [
+     84.11,
+     "Rope."
+    ],
+    [
+     84.74,
+     "Rope."
+    ],
+    [
+     86.53,
+     "Say it with me."
+    ],
+    [
+     87.98,
+     "Rope!"
+    ],
+    [
+     91.22,
+     "Again!"
+    ],
+    [
+     92.14,
+     "Rope!"
+    ],
+    [
+     95.66,
+     "Great!"
+    ],
+    [
+     96.13,
+     "A long thick string."
+    ],
+    [
+     97.68,
+     "Rope!"
+    ],
+    [
+     99.22,
+     "Look!"
+    ],
+    [
+     99.97,
+     "Happy."
+    ],
+    [
+     101.41,
+     "Happy."
+    ],
+    [
+     102.08,
+     "Happy."
+    ],
+    [
+     102.74,
+     "Happy."
+    ],
+    [
+     104.56,
+     "Say it with me."
+    ],
+    [
+     105.98,
+     "Happy!"
+    ],
+    [
+     109.3,
+     "Again!"
+    ],
+    [
+     110.16,
+     "Happy!"
+    ],
+    [
+     113.76,
+     "Great!"
+    ],
+    [
+     114.3,
+     "Feeling good."
+    ],
+    [
+     115.45,
+     "Happy!"
+    ],
+    [
+     117.13,
+     "Look!"
+    ],
+    [
+     117.98,
+     "Sad."
+    ],
+    [
+     119.2,
+     "Sad."
+    ],
+    [
+     119.79,
+     "Sad."
+    ],
+    [
+     120.38,
+     "Sad."
+    ],
+    [
+     122.12,
+     "Say it with me."
+    ],
+    [
+     123.69,
+     "Sad!"
+    ],
+    [
+     126.85,
+     "Again!"
+    ],
+    [
+     127.88,
+     "Sad!"
+    ],
+    [
+     131.31,
+     "Great!"
+    ],
+    [
+     131.76,
+     "Feeling bad, you may cry."
+    ],
+    [
+     133.65,
+     "Sad!"
+    ],
+    [
+     135.1,
+     "Let's say them again."
+    ],
+    [
+     136.98,
+     "Rope!"
+    ],
+    [
+     139.74,
+     "Happy!"
+    ],
+    [
+     142.56,
+     "Sad!"
+    ],
+    [
+     145.64,
+     "Quick check."
+    ],
+    [
+     146.57,
+     "Pause the video and choose."
+    ],
+    [
+     150.07,
+     "Cake!"
+    ],
+    [
+     150.68,
+     "Well done."
+    ],
+    [
+     152.47,
+     "Now let's make a sentence."
+    ],
+    [
+     154.33,
+     "I can fly a kite."
+    ],
+    [
+     156.89,
+     "I can fly a kite."
+    ],
+    [
+     161.46,
+     "I can fly a kite."
+    ],
+    [
+     163.75,
+     "Your turn."
+    ],
+    [
+     164.55,
+     "I can fly a kite."
+    ],
+    [
+     169.26,
+     "Yes!"
+    ],
+    [
+     169.64,
+     "I can fly a kite."
+    ],
+    [
+     172.2,
+     "I feel happy today."
+    ],
+    [
+     174.69,
+     "Your turn."
+    ],
+    [
+     175.39,
+     "I feel happy today."
+    ],
+    [
+     180.07,
+     "Yes!"
+    ],
+    [
+     180.43,
+     "I feel happy today."
+    ],
+    [
+     183.06,
+     "I ride my bike."
+    ],
+    [
+     185.26,
+     "Your turn."
+    ],
+    [
+     186.13,
+     "I ride my bike."
+    ],
+    [
+     190.77,
+     "Yes!"
+    ],
+    [
+     191.18,
+     "I ride my bike."
+    ],
+    [
+     193.67,
+     "Listen and point."
+    ],
+    [
+     194.9,
+     "Where is the picture?"
+    ],
+    [
+     196.97,
+     "Point to the cake."
+    ],
+    [
+     198.45,
+     "The cake."
+    ],
+    [
+     201.14,
+     "Here it is!"
+    ],
+    [
+     202.21,
+     "The cake."
+    ],
+    [
+     203.64,
+     "Point to the kite."
+    ],
+    [
+     205.08,
+     "The kite."
+    ],
+    [
+     207.75,
+     "Here it is!"
+    ],
+    [
+     208.83,
+     "The kite."
+    ],
+    [
+     210.26,
+     "Point to the bike."
+    ],
+    [
+     211.6,
+     "The bike."
+    ],
+    [
+     214.22,
+     "Here it is!"
+    ],
+    [
+     215.22,
+     "The bike."
+    ],
+    [
+     216.59,
+     "Point to the rope."
+    ],
+    [
+     218.04,
+     "The rope."
+    ],
+    [
+     220.71,
+     "Here it is!"
+    ],
+    [
+     221.75,
+     "The rope."
+    ],
+    [
+     223.15,
+     "Point to happy."
+    ],
+    [
+     224.6,
+     "Happy."
+    ],
+    [
+     227.13,
+     "Here it is!"
+    ],
+    [
+     228.28,
+     "Happy."
+    ],
+    [
+     229.46,
+     "Point to sad."
+    ],
+    [
+     230.88,
+     "Sad."
+    ],
+    [
+     233.27,
+     "Here it is!"
+    ],
+    [
+     234.55,
+     "Sad."
+    ],
+    [
+     235.57,
+     "Now listen to a little story."
+    ],
+    [
+     237.7,
+     "If you're happy, happy, happy, clap your hands."
+    ],
+    [
+     241.72,
+     "Say it with me."
+    ],
+    [
+     242.82,
+     "If you're happy, happy, happy, clap your hands."
+    ],
+    [
+     249.22,
+     "If you're sad, sad, sad, give a hug."
+    ],
+    [
+     252.2,
+     "Say it with me."
+    ],
+    [
+     253.22,
+     "If you're sad, sad, sad, give a hug."
+    ],
+    [
+     258.63,
+     "If you're tired, tired, tired, go to bed."
+    ],
+    [
+     262.07,
+     "Say it with me."
+    ],
+    [
+     263.13,
+     "If you're tired, tired, tired, go to bed."
+    ],
+    [
+     268.99,
+     "If you're excited, jump up high!"
+    ],
+    [
+     271.87,
+     "Say it with me."
+    ],
+    [
+     272.94,
+     "If you're excited, jump up high!"
+    ],
+    [
+     278.16,
+     "Feelings change, and that's okay."
+    ],
+    [
+     281.21,
+     "Say it with me."
+    ],
+    [
+     282.33,
+     "Feelings change, and that's okay."
+    ],
+    [
+     287.75,
+     "One more question."
+    ],
+    [
+     289.12,
+     "Pause the video and choose."
+    ],
+    [
+     292.57,
+     "Clap your hands!"
+    ],
+    [
+     293.95,
+     "Well done."
+    ],
+    [
+     295.36,
+     "Let's say all our words again."
+    ],
+    [
+     298.22,
+     "Cake!"
+    ],
+    [
+     300.75,
+     "Kite!"
+    ],
+    [
+     303.43,
+     "Bike!"
+    ],
+    [
+     306.2,
+     "Rope!"
+    ],
+    [
+     308.81,
+     "Happy!"
+    ],
+    [
+     311.38,
+     "Sad!"
+    ],
+    [
+     314.4,
+     "One more time!"
+    ],
+    [
+     316.23,
+     "Cake!"
+    ],
+    [
+     318.67,
+     "Kite!"
+    ],
+    [
+     321.21,
+     "Bike!"
+    ],
+    [
+     323.61,
+     "Rope!"
+    ],
+    [
+     326.02,
+     "Happy!"
+    ],
+    [
+     328.44,
+     "Sad!"
+    ],
+    [
+     331.04,
+     "What did we learn today?"
+    ],
+    [
+     333.7,
+     "New words: cake, kite, bike, rope, happy, sad."
+    ],
+    [
+     337.47,
+     "We said: I can fly a kite."
+    ],
+    [
+     340.15,
+     "And we read: If you're happy."
+    ],
+    [
+     342.93,
+     "You did a great job!"
+    ],
+    [
+     344.43,
+     "Goodbye!"
+    ],
+    [
+     345.03,
+     "See you next time!"
+    ],
+    [
+     347.52,
+     "Well done, shining star! Now practise lesson 3.5 on Camday."
+    ]
+   ],
+   "times": {
+    "3.5-k1": 149.02,
+    "3.5-k2": 291.52
+   },
+   "chapters": [
+    [
+     8.23,
+     "Long vowel sounds"
+    ],
+    [
+     14.96,
+     "Cake"
+    ],
+    [
+     33.27,
+     "Kite"
+    ],
+    [
+     51.88,
+     "Bike"
+    ],
+    [
+     70.76,
+     "Say them again"
+    ],
+    [
+     81.22,
+     "Rope"
+    ],
+    [
+     98.97,
+     "Happy"
+    ],
+    [
+     116.88,
+     "Sad"
+    ],
+    [
+     134.85,
+     "Say them again"
+    ],
+    [
+     145.38,
+     "Quick check"
+    ],
+    [
+     152.22,
+     "Magic e"
+    ],
+    [
+     161.21,
+     "Say it with me"
+    ],
+    [
+     171.95,
+     "Say it with me"
+    ],
+    [
+     182.81,
+     "Say it with me"
+    ],
+    [
+     193.42,
+     "Listen and point"
+    ],
+    [
+     235.32,
+     "If you're happy"
+    ],
+    [
+     248.97,
+     "If you're happy"
+    ],
+    [
+     258.38,
+     "If you're happy"
+    ],
+    [
+     268.74,
+     "If you're happy"
+    ],
+    [
+     277.91,
+     "If you're happy"
+    ],
+    [
+     287.5,
+     "Your turn"
+    ],
+    [
+     295.11,
+     "All our words"
+    ],
+    [
+     330.79,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "3.5-k1": 134.85,
+    "3.5-k2": 277.91
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
