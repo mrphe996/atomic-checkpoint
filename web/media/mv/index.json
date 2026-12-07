@@ -412677,6 +412677,850 @@
    },
    "up": true,
    "burned": true
+  },
+  "3.3": {
+   "src": "media/mv/e2/3-3.mp4?v=21362855",
+   "poster": "media/mv/e2/3-3_poster.jpg",
+   "srt": "media/mv/e2/3-3.srt",
+   "dur": 374.73,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.52,
+     "I'm Wally."
+    ],
+    [
+     3.36,
+     "Stage 2 English."
+    ],
+    [
+     4.69,
+     "Lesson 3.3: What can birds do?"
+    ],
+    [
+     8.5,
+     "Hello!"
+    ],
+    [
+     8.95,
+     "Today we learn: What can birds do?"
+    ],
+    [
+     12.01,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     15.5,
+     "Look!"
+    ],
+    [
+     16.17,
+     "A bird."
+    ],
+    [
+     17.65,
+     "Bird."
+    ],
+    [
+     18.26,
+     "Bird."
+    ],
+    [
+     18.87,
+     "Bird."
+    ],
+    [
+     20.63,
+     "Say it with me."
+    ],
+    [
+     22.02,
+     "Bird!"
+    ],
+    [
+     25.24,
+     "Again!"
+    ],
+    [
+     26.13,
+     "Bird!"
+    ],
+    [
+     29.63,
+     "Great!"
+    ],
+    [
+     30.1,
+     "An animal with wings and feathers."
+    ],
+    [
+     32.76,
+     "Bird!"
+    ],
+    [
+     34.3,
+     "Look!"
+    ],
+    [
+     35.13,
+     "Fly."
+    ],
+    [
+     36.34,
+     "Fly."
+    ],
+    [
+     36.92,
+     "Fly."
+    ],
+    [
+     37.5,
+     "Fly."
+    ],
+    [
+     39.23,
+     "Say it with me."
+    ],
+    [
+     40.84,
+     "Fly!"
+    ],
+    [
+     44.01,
+     "Again!"
+    ],
+    [
+     45.01,
+     "Fly!"
+    ],
+    [
+     48.42,
+     "Great!"
+    ],
+    [
+     48.88,
+     "Move in the sky with wings."
+    ],
+    [
+     50.94,
+     "Fly!"
+    ],
+    [
+     52.39,
+     "Look!"
+    ],
+    [
+     53.19,
+     "Swim."
+    ],
+    [
+     54.55,
+     "Swim."
+    ],
+    [
+     55.16,
+     "Swim."
+    ],
+    [
+     55.78,
+     "Swim."
+    ],
+    [
+     57.55,
+     "Say it with me."
+    ],
+    [
+     59.07,
+     "Swim!"
+    ],
+    [
+     62.33,
+     "Again!"
+    ],
+    [
+     63.27,
+     "Swim!"
+    ],
+    [
+     66.8,
+     "Great!"
+    ],
+    [
+     67.29,
+     "Move in the water."
+    ],
+    [
+     68.78,
+     "Swim!"
+    ],
+    [
+     70.34,
+     "Let's say them again."
+    ],
+    [
+     72.45,
+     "Bird!"
+    ],
+    [
+     75.35,
+     "Fly!"
+    ],
+    [
+     78.53,
+     "Swim!"
+    ],
+    [
+     82.02,
+     "Look!"
+    ],
+    [
+     82.6,
+     "A penguin."
+    ],
+    [
+     84.33,
+     "Penguin."
+    ],
+    [
+     85.07,
+     "Penguin."
+    ],
+    [
+     85.8,
+     "Penguin."
+    ],
+    [
+     87.69,
+     "Say it with me."
+    ],
+    [
+     89.09,
+     "Penguin!"
+    ],
+    [
+     92.58,
+     "Again!"
+    ],
+    [
+     93.33,
+     "Penguin!"
+    ],
+    [
+     97.08,
+     "Great!"
+    ],
+    [
+     97.55,
+     "A black and white bird that swims."
+    ],
+    [
+     100.24,
+     "Penguin!"
+    ],
+    [
+     102.02,
+     "Look!"
+    ],
+    [
+     102.53,
+     "A hummingbird."
+    ],
+    [
+     104.5,
+     "Hummingbird."
+    ],
+    [
+     105.54,
+     "Hummingbird."
+    ],
+    [
+     106.57,
+     "Hummingbird."
+    ],
+    [
+     108.75,
+     "Say it with me."
+    ],
+    [
+     110.03,
+     "Hummingbird!"
+    ],
+    [
+     113.8,
+     "Again!"
+    ],
+    [
+     114.44,
+     "Hummingbird!"
+    ],
+    [
+     118.49,
+     "Great!"
+    ],
+    [
+     118.96,
+     "A very small bird that flies fast."
+    ],
+    [
+     121.61,
+     "Hummingbird!"
+    ],
+    [
+     123.69,
+     "Look!"
+    ],
+    [
+     124.4,
+     "A kiwi."
+    ],
+    [
+     125.95,
+     "Kiwi."
+    ],
+    [
+     126.58,
+     "Kiwi."
+    ],
+    [
+     127.21,
+     "Kiwi."
+    ],
+    [
+     128.98,
+     "Say it with me."
+    ],
+    [
+     130.44,
+     "Kiwi!"
+    ],
+    [
+     133.68,
+     "Again!"
+    ],
+    [
+     134.59,
+     "Kiwi!"
+    ],
+    [
+     138.1,
+     "Great!"
+    ],
+    [
+     138.54,
+     "A small brown bird that can't fly."
+    ],
+    [
+     141.04,
+     "Kiwi!"
+    ],
+    [
+     142.56,
+     "Let's say them again."
+    ],
+    [
+     144.62,
+     "Penguin!"
+    ],
+    [
+     147.61,
+     "Hummingbird!"
+    ],
+    [
+     150.85,
+     "Kiwi!"
+    ],
+    [
+     153.8,
+     "Quick check."
+    ],
+    [
+     154.73,
+     "Pause the video and choose."
+    ],
+    [
+     158.23,
+     "Bird!"
+    ],
+    [
+     158.86,
+     "Well done."
+    ],
+    [
+     160.67,
+     "Now let's make a sentence."
+    ],
+    [
+     162.6,
+     "All birds have wings."
+    ],
+    [
+     165.51,
+     "All birds have wings."
+    ],
+    [
+     170.25,
+     "Penguins can swim."
+    ],
+    [
+     172.36,
+     "Your turn."
+    ],
+    [
+     173.17,
+     "Penguins can swim."
+    ],
+    [
+     177.97,
+     "Yes!"
+    ],
+    [
+     178.35,
+     "Penguins can swim."
+    ],
+    [
+     181.01,
+     "Penguins can't fly."
+    ],
+    [
+     183.52,
+     "Your turn."
+    ],
+    [
+     184.34,
+     "Penguins can't fly."
+    ],
+    [
+     189.24,
+     "Yes!"
+    ],
+    [
+     189.61,
+     "Penguins can't fly."
+    ],
+    [
+     192.31,
+     "Most birds can fly."
+    ],
+    [
+     194.82,
+     "Your turn."
+    ],
+    [
+     195.59,
+     "Most birds can fly."
+    ],
+    [
+     200.41,
+     "Yes!"
+    ],
+    [
+     200.77,
+     "Most birds can fly."
+    ],
+    [
+     203.43,
+     "Listen and point."
+    ],
+    [
+     204.67,
+     "Where is the picture?"
+    ],
+    [
+     206.76,
+     "Point to the bird."
+    ],
+    [
+     208.21,
+     "The bird."
+    ],
+    [
+     210.89,
+     "Here it is!"
+    ],
+    [
+     211.9,
+     "The bird."
+    ],
+    [
+     213.28,
+     "Point to fly."
+    ],
+    [
+     214.72,
+     "Fly."
+    ],
+    [
+     217.12,
+     "Here it is!"
+    ],
+    [
+     218.44,
+     "Fly."
+    ],
+    [
+     219.46,
+     "Point to swim."
+    ],
+    [
+     221.0,
+     "Swim."
+    ],
+    [
+     223.5,
+     "Here it is!"
+    ],
+    [
+     224.78,
+     "Swim."
+    ],
+    [
+     225.91,
+     "Point to the penguin."
+    ],
+    [
+     227.5,
+     "The penguin."
+    ],
+    [
+     230.37,
+     "Here it is!"
+    ],
+    [
+     231.4,
+     "The penguin."
+    ],
+    [
+     233.07,
+     "Point to the hummingbird."
+    ],
+    [
+     235.05,
+     "The hummingbird."
+    ],
+    [
+     238.27,
+     "Here it is!"
+    ],
+    [
+     239.13,
+     "The hummingbird."
+    ],
+    [
+     240.93,
+     "Point to the kiwi."
+    ],
+    [
+     242.4,
+     "The kiwi."
+    ],
+    [
+     245.08,
+     "Here it is!"
+    ],
+    [
+     246.15,
+     "The kiwi."
+    ],
+    [
+     247.57,
+     "Now listen to a little story."
+    ],
+    [
+     249.77,
+     "All birds have wings and feathers."
+    ],
+    [
+     252.36,
+     "Most birds can fly."
+    ],
+    [
+     254.36,
+     "Say it with me."
+    ],
+    [
+     255.48,
+     "All birds have wings and feathers."
+    ],
+    [
+     258.01,
+     "Most birds can fly."
+    ],
+    [
+     262.37,
+     "A hummingbird is very small."
+    ],
+    [
+     264.47,
+     "It can fly very fast."
+    ],
+    [
+     266.58,
+     "Say it with me."
+    ],
+    [
+     267.71,
+     "A hummingbird is very small."
+    ],
+    [
+     269.81,
+     "It can fly very fast."
+    ],
+    [
+     274.34,
+     "A penguin can't fly, but it can swim very well."
+    ],
+    [
+     278.33,
+     "Say it with me."
+    ],
+    [
+     279.42,
+     "A penguin can't fly, but it can swim very well."
+    ],
+    [
+     285.81,
+     "A kiwi can't fly."
+    ],
+    [
+     287.07,
+     "It walks on the ground at night."
+    ],
+    [
+     289.99,
+     "Say it with me."
+    ],
+    [
+     291.07,
+     "A kiwi can't fly."
+    ],
+    [
+     292.3,
+     "It walks on the ground at night."
+    ],
+    [
+     297.56,
+     "Birds are amazing!"
+    ],
+    [
+     300.06,
+     "Say it with me."
+    ],
+    [
+     301.24,
+     "Birds are amazing!"
+    ],
+    [
+     305.6,
+     "One more question."
+    ],
+    [
+     306.97,
+     "Pause the video and choose."
+    ],
+    [
+     310.44,
+     "Wings and feathers!"
+    ],
+    [
+     311.95,
+     "Well done."
+    ],
+    [
+     313.29,
+     "Let's say all our words again."
+    ],
+    [
+     316.08,
+     "Bird!"
+    ],
+    [
+     318.74,
+     "Fly!"
+    ],
+    [
+     321.73,
+     "Swim!"
+    ],
+    [
+     324.75,
+     "Penguin!"
+    ],
+    [
+     327.61,
+     "Hummingbird!"
+    ],
+    [
+     330.75,
+     "Kiwi!"
+    ],
+    [
+     333.51,
+     "One more time!"
+    ],
+    [
+     335.35,
+     "Bird!"
+    ],
+    [
+     337.75,
+     "Fly!"
+    ],
+    [
+     340.43,
+     "Swim!"
+    ],
+    [
+     343.46,
+     "Penguin!"
+    ],
+    [
+     346.11,
+     "Hummingbird!"
+    ],
+    [
+     348.88,
+     "Kiwi!"
+    ],
+    [
+     351.35,
+     "What did we learn today?"
+    ],
+    [
+     353.68,
+     "New words: bird, fly, swim, penguin, hummingbird, kiwi."
+    ],
+    [
+     358.28,
+     "We said: All birds have wings."
+    ],
+    [
+     361.01,
+     "And we read: Amazing birds."
+    ],
+    [
+     363.7,
+     "You did a great job!"
+    ],
+    [
+     365.18,
+     "Goodbye!"
+    ],
+    [
+     365.77,
+     "See you next time!"
+    ],
+    [
+     368.26,
+     "Well done, shining star! Now practise lesson 3.3 on Camday."
+    ]
+   ],
+   "times": {
+    "3.3-k1": 157.18,
+    "3.3-k2": 309.39
+   },
+   "chapters": [
+    [
+     8.25,
+     "What can birds do?"
+    ],
+    [
+     15.25,
+     "Bird"
+    ],
+    [
+     34.05,
+     "Fly"
+    ],
+    [
+     52.14,
+     "Swim"
+    ],
+    [
+     70.09,
+     "Say them again"
+    ],
+    [
+     81.77,
+     "Penguin"
+    ],
+    [
+     101.77,
+     "Hummingbird"
+    ],
+    [
+     123.44,
+     "Kiwi"
+    ],
+    [
+     142.31,
+     "Say them again"
+    ],
+    [
+     153.55,
+     "Quick check"
+    ],
+    [
+     160.42,
+     "can / can't, all / most / some"
+    ],
+    [
+     170.0,
+     "Say it with me"
+    ],
+    [
+     180.76,
+     "Say it with me"
+    ],
+    [
+     192.06,
+     "Say it with me"
+    ],
+    [
+     203.18,
+     "Listen and point"
+    ],
+    [
+     247.32,
+     "Amazing birds"
+    ],
+    [
+     262.12,
+     "Amazing birds"
+    ],
+    [
+     274.09,
+     "Amazing birds"
+    ],
+    [
+     285.56,
+     "Amazing birds"
+    ],
+    [
+     297.31,
+     "Amazing birds"
+    ],
+    [
+     305.35,
+     "Your turn"
+    ],
+    [
+     313.04,
+     "All our words"
+    ],
+    [
+     351.1,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "3.3-k1": 142.31,
+    "3.3-k2": 297.31
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
