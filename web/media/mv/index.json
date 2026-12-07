@@ -442189,6 +442189,866 @@
    },
    "up": true,
    "burned": true
+  },
+  "9.6": {
+   "src": "media/mv/e2/9-6.mp4?v=20210685",
+   "poster": "media/mv/e2/9-6_poster.jpg",
+   "srt": "media/mv/e2/9-6.srt",
+   "dur": 391.6,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.49,
+     "I'm Wally."
+    ],
+    [
+     3.31,
+     "Stage 2 English."
+    ],
+    [
+     4.62,
+     "Lesson 9.6: City Mouse and Country Mouse."
+    ],
+    [
+     9.29,
+     "Hello!"
+    ],
+    [
+     9.74,
+     "Today we learn: City Mouse and Country Mouse."
+    ],
+    [
+     13.67,
+     "Listen, look, and say the words with me."
+    ],
+    [
+     17.08,
+     "Look!"
+    ],
+    [
+     17.77,
+     "A mouse."
+    ],
+    [
+     19.43,
+     "Mouse."
+    ],
+    [
+     20.08,
+     "Mouse."
+    ],
+    [
+     20.72,
+     "Mouse."
+    ],
+    [
+     22.52,
+     "Say it with me."
+    ],
+    [
+     23.98,
+     "Mouse!"
+    ],
+    [
+     27.32,
+     "Again!"
+    ],
+    [
+     28.18,
+     "Mouse!"
+    ],
+    [
+     31.79,
+     "Great!"
+    ],
+    [
+     32.24,
+     "A small grey animal with a long tail."
+    ],
+    [
+     34.98,
+     "Mouse!"
+    ],
+    [
+     36.57,
+     "Look!"
+    ],
+    [
+     37.25,
+     "A city."
+    ],
+    [
+     38.75,
+     "City."
+    ],
+    [
+     39.39,
+     "City."
+    ],
+    [
+     40.03,
+     "City."
+    ],
+    [
+     41.82,
+     "Say it with me."
+    ],
+    [
+     43.26,
+     "City!"
+    ],
+    [
+     46.49,
+     "Again!"
+    ],
+    [
+     47.37,
+     "City!"
+    ],
+    [
+     50.85,
+     "Great!"
+    ],
+    [
+     51.35,
+     "A very big town."
+    ],
+    [
+     52.67,
+     "City!"
+    ],
+    [
+     54.23,
+     "Look!"
+    ],
+    [
+     54.81,
+     "Countryside."
+    ],
+    [
+     56.76,
+     "Countryside."
+    ],
+    [
+     57.78,
+     "Countryside."
+    ],
+    [
+     58.79,
+     "Countryside."
+    ],
+    [
+     60.96,
+     "Say it with me."
+    ],
+    [
+     62.24,
+     "Countryside!"
+    ],
+    [
+     66.01,
+     "Again!"
+    ],
+    [
+     66.66,
+     "Countryside!"
+    ],
+    [
+     70.73,
+     "Great!"
+    ],
+    [
+     71.21,
+     "Land with fields and trees, away from towns."
+    ],
+    [
+     74.7,
+     "Countryside!"
+    ],
+    [
+     76.81,
+     "Let's say them again."
+    ],
+    [
+     79.4,
+     "Mouse!"
+    ],
+    [
+     82.5,
+     "City!"
+    ],
+    [
+     85.46,
+     "Countryside!"
+    ],
+    [
+     88.61,
+     "Look!"
+    ],
+    [
+     89.28,
+     "A taxi."
+    ],
+    [
+     90.78,
+     "Taxi."
+    ],
+    [
+     91.4,
+     "Taxi."
+    ],
+    [
+     92.02,
+     "Taxi."
+    ],
+    [
+     93.79,
+     "Say it with me."
+    ],
+    [
+     95.28,
+     "Taxi!"
+    ],
+    [
+     98.53,
+     "Again!"
+    ],
+    [
+     99.45,
+     "Taxi!"
+    ],
+    [
+     102.97,
+     "Great!"
+    ],
+    [
+     103.4,
+     "A car you pay to ride in."
+    ],
+    [
+     105.19,
+     "Taxi!"
+    ],
+    [
+     106.7,
+     "Look!"
+    ],
+    [
+     107.39,
+     "A cat."
+    ],
+    [
+     108.77,
+     "Cat."
+    ],
+    [
+     109.36,
+     "Cat."
+    ],
+    [
+     109.94,
+     "Cat."
+    ],
+    [
+     111.68,
+     "Say it with me."
+    ],
+    [
+     113.22,
+     "Cat!"
+    ],
+    [
+     116.39,
+     "Again!"
+    ],
+    [
+     117.36,
+     "Cat!"
+    ],
+    [
+     120.76,
+     "Great!"
+    ],
+    [
+     121.21,
+     "A small animal with soft fur."
+    ],
+    [
+     123.38,
+     "Cat!"
+    ],
+    [
+     124.83,
+     "Look!"
+    ],
+    [
+     125.53,
+     "A star."
+    ],
+    [
+     127.06,
+     "Star."
+    ],
+    [
+     127.7,
+     "Star."
+    ],
+    [
+     128.33,
+     "Star."
+    ],
+    [
+     130.12,
+     "Say it with me."
+    ],
+    [
+     131.62,
+     "Star!"
+    ],
+    [
+     134.87,
+     "Again!"
+    ],
+    [
+     135.79,
+     "Star!"
+    ],
+    [
+     139.31,
+     "Great!"
+    ],
+    [
+     139.77,
+     "A small bright light in the night sky."
+    ],
+    [
+     142.7,
+     "Star!"
+    ],
+    [
+     144.24,
+     "Let's say them again."
+    ],
+    [
+     146.21,
+     "Taxi!"
+    ],
+    [
+     149.69,
+     "Cat!"
+    ],
+    [
+     152.45,
+     "Star!"
+    ],
+    [
+     155.6,
+     "Quick check."
+    ],
+    [
+     156.53,
+     "Pause the video and choose."
+    ],
+    [
+     160.02,
+     "Mouse!"
+    ],
+    [
+     160.69,
+     "Well done."
+    ],
+    [
+     162.35,
+     "Now let's make a sentence."
+    ],
+    [
+     164.26,
+     "There are a lot of stars."
+    ],
+    [
+     167.44,
+     "There are a lot of stars."
+    ],
+    [
+     172.26,
+     "I prefer the countryside."
+    ],
+    [
+     174.88,
+     "Your turn."
+    ],
+    [
+     175.65,
+     "I prefer the countryside."
+    ],
+    [
+     180.92,
+     "Yes!"
+    ],
+    [
+     181.24,
+     "I prefer the countryside."
+    ],
+    [
+     184.18,
+     "There are a lot of stars."
+    ],
+    [
+     186.54,
+     "Your turn."
+    ],
+    [
+     187.25,
+     "There are a lot of stars."
+    ],
+    [
+     192.39,
+     "Yes!"
+    ],
+    [
+     192.7,
+     "There are a lot of stars."
+    ],
+    [
+     195.59,
+     "Home is the best place."
+    ],
+    [
+     198.13,
+     "Your turn."
+    ],
+    [
+     198.88,
+     "Home is the best place."
+    ],
+    [
+     203.96,
+     "Yes!"
+    ],
+    [
+     204.29,
+     "Home is the best place."
+    ],
+    [
+     207.15,
+     "Listen and point."
+    ],
+    [
+     208.42,
+     "Where is the picture?"
+    ],
+    [
+     210.53,
+     "Point to the mouse."
+    ],
+    [
+     212.01,
+     "The mouse."
+    ],
+    [
+     214.74,
+     "Here it is!"
+    ],
+    [
+     215.76,
+     "The mouse."
+    ],
+    [
+     217.23,
+     "Point to the city."
+    ],
+    [
+     218.71,
+     "The city."
+    ],
+    [
+     221.4,
+     "Here it is!"
+    ],
+    [
+     222.45,
+     "The city."
+    ],
+    [
+     223.86,
+     "Point to countryside."
+    ],
+    [
+     225.54,
+     "Countryside."
+    ],
+    [
+     228.45,
+     "Here it is!"
+    ],
+    [
+     229.46,
+     "Countryside."
+    ],
+    [
+     231.13,
+     "Point to the taxi."
+    ],
+    [
+     232.62,
+     "The taxi."
+    ],
+    [
+     235.32,
+     "Here it is!"
+    ],
+    [
+     236.28,
+     "The taxi."
+    ],
+    [
+     237.62,
+     "Point to the cat."
+    ],
+    [
+     239.11,
+     "The cat."
+    ],
+    [
+     241.76,
+     "Here it is!"
+    ],
+    [
+     242.88,
+     "The cat."
+    ],
+    [
+     244.24,
+     "Point to the star."
+    ],
+    [
+     245.74,
+     "The star."
+    ],
+    [
+     248.44,
+     "Here it is!"
+    ],
+    [
+     249.48,
+     "The star."
+    ],
+    [
+     250.89,
+     "Now listen to a little story."
+    ],
+    [
+     253.05,
+     "Callie says: Come to the city, Cindy!"
+    ],
+    [
+     255.81,
+     "There are bright lights and parties!"
+    ],
+    [
+     259.04,
+     "Say it with me."
+    ],
+    [
+     260.16,
+     "Come to the city, Cindy!"
+    ],
+    [
+     261.94,
+     "There are bright lights and parties!"
+    ],
+    [
+     267.57,
+     "Cindy says: Okay!"
+    ],
+    [
+     268.83,
+     "Wow, look at the tall buildings and the taxis."
+    ],
+    [
+     272.8,
+     "Say it with me."
+    ],
+    [
+     273.91,
+     "Okay!"
+    ],
+    [
+     274.28,
+     "Wow, look at the tall buildings and the taxis."
+    ],
+    [
+     280.63,
+     "Callie says: Oh no, a big cat!"
+    ],
+    [
+     282.78,
+     "Run!"
+    ],
+    [
+     283.61,
+     "Say it with me."
+    ],
+    [
+     284.7,
+     "Oh no, a big cat!"
+    ],
+    [
+     285.92,
+     "Run!"
+    ],
+    [
+     289.16,
+     "Cindy says: The city is too noisy for me."
+    ],
+    [
+     292.24,
+     "I prefer the quiet countryside, with berries and stars."
+    ],
+    [
+     296.93,
+     "Say it with me."
+    ],
+    [
+     298.05,
+     "The city is too noisy for me."
+    ],
+    [
+     300.21,
+     "I prefer the quiet countryside, with berries and stars."
+    ],
+    [
+     307.25,
+     "Callie and Cindy say: We are different, but we are friends."
+    ],
+    [
+     311.54,
+     "Home is the best place!"
+    ],
+    [
+     313.76,
+     "Say it with me."
+    ],
+    [
+     314.86,
+     "We are different, but we are friends."
+    ],
+    [
+     317.58,
+     "Home is the best place!"
+    ],
+    [
+     322.22,
+     "One more question."
+    ],
+    [
+     323.62,
+     "Pause the video and choose."
+    ],
+    [
+     327.12,
+     "Callie!"
+    ],
+    [
+     327.86,
+     "Well done."
+    ],
+    [
+     329.47,
+     "Let's say all our words again."
+    ],
+    [
+     332.26,
+     "Mouse!"
+    ],
+    [
+     335.12,
+     "City!"
+    ],
+    [
+     337.79,
+     "Countryside!"
+    ],
+    [
+     340.71,
+     "Taxi!"
+    ],
+    [
+     343.59,
+     "Cat!"
+    ],
+    [
+     346.22,
+     "Star!"
+    ],
+    [
+     349.04,
+     "One more time!"
+    ],
+    [
+     351.07,
+     "Mouse!"
+    ],
+    [
+     353.7,
+     "City!"
+    ],
+    [
+     356.13,
+     "Countryside!"
+    ],
+    [
+     359.17,
+     "Taxi!"
+    ],
+    [
+     361.78,
+     "Cat!"
+    ],
+    [
+     364.19,
+     "Star!"
+    ],
+    [
+     367.17,
+     "What did we learn today?"
+    ],
+    [
+     369.47,
+     "New words: mouse, city, countryside, taxi, cat, star."
+    ],
+    [
+     373.91,
+     "We said: There are a lot of stars."
+    ],
+    [
+     376.88,
+     "And we read: City Mouse and Country Mouse."
+    ],
+    [
+     380.54,
+     "You did a great job!"
+    ],
+    [
+     381.99,
+     "Goodbye!"
+    ],
+    [
+     382.57,
+     "See you next time!"
+    ],
+    [
+     385.03,
+     "Well done, shining star! Now practise lesson 9.6 on Camday."
+    ]
+   ],
+   "times": {
+    "9.6-k1": 158.97,
+    "9.6-k2": 326.07
+   },
+   "chapters": [
+    [
+     9.04,
+     "City Mouse and Country Mouse"
+    ],
+    [
+     16.83,
+     "Mouse"
+    ],
+    [
+     36.32,
+     "City"
+    ],
+    [
+     53.98,
+     "Countryside"
+    ],
+    [
+     76.56,
+     "Say them again"
+    ],
+    [
+     88.36,
+     "Taxi"
+    ],
+    [
+     106.45,
+     "Cat"
+    ],
+    [
+     124.58,
+     "Star"
+    ],
+    [
+     143.99,
+     "Say them again"
+    ],
+    [
+     155.35,
+     "Quick check"
+    ],
+    [
+     162.1,
+     "I prefer…"
+    ],
+    [
+     172.01,
+     "Say it with me"
+    ],
+    [
+     183.93,
+     "Say it with me"
+    ],
+    [
+     195.34,
+     "Say it with me"
+    ],
+    [
+     206.9,
+     "Listen and point"
+    ],
+    [
+     250.64,
+     "City Mouse and Country Mouse"
+    ],
+    [
+     267.32,
+     "City Mouse and Country Mouse"
+    ],
+    [
+     280.38,
+     "City Mouse and Country Mouse"
+    ],
+    [
+     288.91,
+     "City Mouse and Country Mouse"
+    ],
+    [
+     307.0,
+     "City Mouse and Country Mouse"
+    ],
+    [
+     321.97,
+     "Your turn"
+    ],
+    [
+     329.22,
+     "All our words"
+    ],
+    [
+     366.92,
+     "Today we learned"
+    ]
+   ],
+   "rev": {
+    "9.6-k1": 143.99,
+    "9.6-k2": 307.0
+   },
+   "up": true,
+   "burned": true
   }
  }
 }
