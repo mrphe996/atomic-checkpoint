@@ -11,7 +11,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")
 sys.path.insert(0, os.path.join(ROOT, "content", "authoring", "esl"))
 # The voice of each stage = its English island guide (user rule, 1 Dec); younger learners hear it slower.
 VOICE = {1: ("elevenlabs", "XjGYkUkzth8BPs29fmcV", 0.72, 0), 2: ("minimax", "sd9c06~209533299589203", 0.9, 4), 3: ("elevenlabs", "tapn1QwocNXk3viVSowa", 1.0, 0), 4: ("elevenlabs", "H8BjWxFjrzNszTO74noq", 1.05, 0),
-         5: ("minimax", "sd9c06~253001138888768", 1.0, 1), 6: ("elevenlabs", "CqSwFbfWKBt9DQkSW9UV", 1.2, 0)}   # (provider, voice id, speed, MiniMax pitch): each stage's English island guide (closest timbre to web/media/isles/s2N among voices of similar pitch), slower for younger learners
+         5: ("minimax", "s757bb~minimax_253001138888768", 1.0, 1), 6: ("elevenlabs", "CqSwFbfWKBt9DQkSW9UV", 1.2, 0)}   # (provider, voice id, speed, MiniMax pitch): each stage's English island guide (closest timbre to web/media/isles/s2N among voices of similar pitch), slower for younger learners
 X, W = 100, 880          # text column: clear of the guide (x > 1000, y > 540) and the caption bar (y > 600)
 TOP, BOTTOM = 190, 560
 FRIEND = ["Noor", "Leo"]
