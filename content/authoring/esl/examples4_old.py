@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Old Stage 4 course (stage4_old.py) only: renamed so the rebuilt Stage 4 lessons do not pick up its word examples and extra grammar lines.
 """English Stage 4: one example sentence, one example question and a small picture scene (2-3 emojis) for every new word,
 plus one more line of grammar help for each lesson (GX). Camday's own sentences for ages 8-9.
 EX[lesson][word] = (sentence, question, scene)"""
