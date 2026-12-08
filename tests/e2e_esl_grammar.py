@@ -1,6 +1,6 @@
-"""ESL Grammar card: every lesson with a grammar target shows a Grammar tile next to Practice; the Grammar page gives the rule,
-plays the explanation that is already inside the lesson video (a segment, no new video) and opens the lesson's grammar questions
-as their own level in the practice room. Phone and tablet. Usage: python3 tests/e2e_esl_grammar.py (needs npm run dev)."""
+"""ESL Grammar: a Grammar link next to Practice in the left sidebar and a Grammar tile on the unit page; the Grammar page plays
+the grammar part of the lesson video on the page (no new video for Stages 2, 4–9) with the rule, and its practice opens the
+practice room on the Grammar level, with the same video above the questions. Phone and tablet. Needs npm run dev."""
 import os
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
@@ -15,24 +15,23 @@ with sync_playwright() as p:
             pg.evaluate(f"(async()=>{{ await Backend.signUp({{email:'gr{dev}{stg}@example.com',password:'password123',name:'Gia Test',birthYear:2014,grade:'Year 6',country:'VN',schoolOther:'Camday',tester:true}}); await Core.boot(Core.C); }})()")
             pg.wait_for_timeout(1500)
             pg.evaluate(f"(async()=>{{ await Core.switchStage({stg}); await Core.switchUnit(1); }})()"); pg.wait_for_timeout(1500)
+            pg.evaluate("Core.C.sections.forEach(s => { const vs = Core.vstate(Core.cur(), s.id); vs.completed = true; s.stops.forEach(x => vs.stops[x.id] = { done: true, ok: true, tries: 1 }); }); Core.persist()")
             pg.evaluate("location.hash = 'home'"); pg.wait_for_timeout(600); pg.evaluate("location.hash = 'u-1'"); pg.wait_for_timeout(1500)
             tiles = pg.evaluate("[...document.querySelectorAll('a.u4tile')].filter(a => /^Grammar/.test(a.innerText.trim())).length"); n = pg.evaluate("Core.C.sections.length")
             ok(tiles == n, f'{dev} stage {stg - 20}: Grammar tile on {tiles}/{n} lessons')
-            if not tiles: continue
-            sid = pg.evaluate("Core.C.sections[0].id")
-            pg.evaluate("Core.C.sections.forEach(s => { const vs = Core.vstate(Core.cur(), s.id); vs.completed = true; s.stops.forEach(x => vs.stops[x.id] = { done: true, ok: true, tries: 1 }); }); Core.persist()")
-            pg.evaluate(f"location.hash = 'gr-{sid.replace('.', '-')}'"); pg.wait_for_timeout(1000)
-            card = pg.query_selector('#grammarCard'); ok(card is not None and len(card.inner_text()) > 20, f'{dev} stage {stg - 20}: Grammar page for {sid} shows the rule')
-            if pg.query_selector('#watchGrammar'):
-                pg.click('#watchGrammar'); pg.wait_for_timeout(2500)
-                r = pg.evaluate("({ h: location.hash, b: (document.querySelector('#segBanner') || {}).textContent || '', loaded: (document.querySelector('video') || {}).readyState > 0, t: (document.querySelector('video') || {}).currentTime || 0 })")
-                ok(r['h'].startswith('#v-') and 'Grammar' in r['b'] and (not r['loaded'] or r['t'] > 5), f'{dev} stage {stg - 20}: the lesson video opens on its grammar part ({r["b"][:60]!r}, video loaded here: {r["loaded"]})')
-                pg.click('#practiseGrammar')
-            else:
-                ok(stg == 23, f'{dev} stage {stg - 20}: no video segment (only Stage 3 has no lesson videos)'); pg.click('#practiseGrammar')
-            pg.wait_for_timeout(1500)
-            on = pg.evaluate("(document.querySelector('.flv.on b') || document.querySelector('.tp-room, .taproom') || {}).textContent || ''")
-            ok('Grammar' in on or stg == 22, f'{dev} stage {stg - 20}: practice opens on the Grammar level ({on[:20]!r})')
+            sid = pg.evaluate("Core.C.sections[0].id"); r = sid.replace('.', '-')
+            pg.evaluate(f"location.hash = 'gr-{r}'"); pg.wait_for_timeout(1200)
+            side = pg.evaluate(f"!!document.querySelector('.secnav a[href=\"#gr-{r}\"]')")
+            ok(side, f'{dev} stage {stg - 20}: the left sidebar lists Grammar for {sid}')
+            vid = pg.query_selector('#grammarCard video')
+            ok(pg.query_selector('#grammarCard') is not None and (vid is not None or stg == 23), f'{dev} stage {stg - 20}: Grammar page shows the rule' + (' and the grammar video on the page' if vid else ' (no video yet)'))
+            if vid:
+                info = pg.evaluate("(v => ({ src: v.getAttribute('src') || v.src, ready: v.readyState, t: v.currentTime }))(document.querySelector('#grammarCard video'))")
+                ok('#t=' in info['src'], f'{dev} stage {stg - 20}: the video plays only its grammar part ({info["src"].split("#")[-1]}, loaded here: {info["ready"] > 0})')
+            pg.click('#practiceGrammar'); pg.wait_for_timeout(1500)
+            on = pg.evaluate("(document.querySelector('.flv.on b') || {}).textContent || ''")
+            pv = pg.query_selector('#grPanel video')
+            ok(('Grammar' in on and (pv is not None or stg == 23)) or stg == 22, f'{dev} stage {stg - 20}: practice opens on the Grammar level with the video above the questions ({on[:12]!r}, video: {pv is not None})')
             pg.context.close()
         ok(not errs, f'{dev}: no page errors {errs[:1]}')
     b.close()

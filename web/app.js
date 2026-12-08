@@ -186,7 +186,7 @@
       const link = (r, label, ok) => el('a', { href: '#' + r, class: route === r ? 'on' : '' }, el('span', { class: 'st' + (ok ? ' ok' : '') }, ok ? '✓' : ''), label);
       if (lock && lock.paywall) sn.append(el('div', { class: 'why' }, lock.reason));
       else if (lock) sn.append(el('div', { class: 'why' }, lock.reason), Core.TAP ? '' : link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id)));
-      else sn.append(...[link('v-' + R(s.id), Core.isRead(s) ? 'Read' : 'Watch', vd), link('ex-' + R(s.id), `Practice · ${s.req.length - rl}/${s.req.length} Core`, rl === 0), s.lab ? link('lab-' + R(s.id), '🧪 Experiment', !!((ss.labs || {})[s.id] || {}).v && !!(((ss.labs || {})[s.id] || {}).v || {}).done) : null, secGameWords(s).length ? link('gm-' + R(s.id), '🎮 Word games', !!((ss.games || {})[s.id])) : null, Core.TAP ? null : link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id))].filter(Boolean));   // no worksheets in ESL Stage 1
+      else sn.append(...[link('v-' + R(s.id), Core.isRead(s) ? 'Read' : 'Watch', vd), link('ex-' + R(s.id), `Practice · ${s.req.length - rl}/${s.req.length} Core`, rl === 0), (g => g ? link('gr-' + R(s.id), `Grammar · ${g.name}`, g.qs.every(q => ((ss.items || {})[q.id] || {}).done)) : null)(gramOf(s)), s.lab ? link('lab-' + R(s.id), '🧪 Experiment', !!((ss.labs || {})[s.id] || {}).v && !!(((ss.labs || {})[s.id] || {}).v || {}).done) : null, secGameWords(s).length ? link('gm-' + R(s.id), '🎮 Word games', !!((ss.games || {})[s.id])) : null, Core.TAP ? null : link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id))].filter(Boolean));   // no worksheets in ESL Stage 1
     });
     const passed = !!(st.results || {})[Core.unitId(n)];
     sn.append(el('a', { href: here ? '#test' : '#u-' + n, class: route === 'test' && here ? 'on' : '', onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('test')); } }, el('span', { class: 'st' + (passed ? ' ok' : '') }, passed ? '✓' : '★'), `Unit Test ${n} · 45 min`));
@@ -518,6 +518,25 @@
     if (!name || !qs.length) return null;
     return { name, rule: mb ? mb.p[0] : '', ex: mb ? mb.p.slice(1).map(x => x.replace(/^Example:\s*/, '')) : [], from: i >= 0 ? ch[i][0] : null, to: i >= 0 ? (j >= 0 ? ch[j][0] : s.lv.dur) : null, qs };
   }
+  // the grammar part of the lesson video, played on the page from its start to its end; the place is remembered per lesson
+  function gramVideo(s, g) {
+    const src = CFG_VIDEO ? CFG_VIDEO + s.lv.src.replace('media/mv/', '') : s.lv.src; st.grpos = st.grpos || {};
+    const v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster: s.lv.poster || null, 'aria-label': `Grammar video: ${g.name}`, style: 'width:100%;border-radius:12px;background:#000' });
+    const cap = el('p', { class: 'cap', style: 'margin:6px 0 0' }); let last = 0;
+    v.src = `${src}#t=${g.from},${g.to}`;
+    v.addEventListener('loadedmetadata', () => { const p = st.grpos[s.id]; v.currentTime = p > g.from && p < g.to - 1 ? p : g.from; });
+    v.addEventListener('timeupdate', () => { const t = v.currentTime;
+      if (t >= g.to) { v.pause(); v.currentTime = g.from; st.grpos[s.id] = g.from; Core.persist(); return; }
+      if (Math.abs(t - last) > 3) { last = t; st.grpos[s.id] = t; Core.persist(); }
+      const c = (s.lv.captions || []).filter(x => x[0] <= t + 0.05).pop(); cap.textContent = s.lv.burned || !c || c[0] < g.from ? '' : c[1]; });
+    return el('div', { class: 'grvid' }, v, cap, el('small', { class: 'muted' }, `From the lesson ${s.id} video · ${fmt(g.from)}–${fmt(g.to)}`));
+  }
+  function gramPanel(s, g, open) {
+    return el('details', { class: 'card rdbox grbox', id: 'grPanel', open: open ? '' : null }, el('summary', {}, el('b', {}, `Grammar · ${g.name}`)),
+      g.from != null ? gramVideo(s, g) : null,
+      g.rule ? el('p', { style: 'font-size:17px;margin:10px 0 6px' }, g.rule) : null,
+      g.ex.length ? el('ul', { style: 'margin:0 0 6px;padding-left:20px' }, ...g.ex.map(x => el('li', {}, x))) : null);
+  }
   function learningPath() {
     const box = el('div', { class: 'path4', style: 'display:flex;flex-direction:column;gap:16px' }); box.append(el('span', { class: 'pathtab' }, el('b', {}, String(C.sections.length)), ` topic${C.sections.length === 1 ? '' : 's'} in unit`));
     C.sections.forEach(s => {
@@ -750,7 +769,7 @@
     // a review clip or the lesson's grammar part (Grammar page): the banner shows at once, the video jumps there when it has loaded
     const seek0 = UI.seek && UI.seek.sec === sid ? UI.seek : null; UI.seek = null;
     if (seek0) lessonMain.insertBefore(el('div', { class: 'banner info', id: 'segBanner' }, seek0.gram ? `▶ Grammar · ${seek0.gram}: ${fmt(seek0.from)}–${fmt(seek0.to)} – press play to watch. ` : `▶ Review clip ${fmt(seek0.from)}–${fmt(seek0.to)} – press play to watch.`,
-      seek0.gram ? el('button', { class: 'btn small primary', type: 'button', id: 'practiseGrammar', onclick: () => { UI.grTab = sid; go('ex-' + R(sid)); } }, 'Practice this grammar', el('span', { class: 'arr' }, ' →')) : null), panel);
+      seek0.gram ? el('button', { class: 'btn small primary', type: 'button', id: 'practiceGrammar', onclick: () => { UI.grTab = sid; go('ex-' + R(sid)); } }, 'Practice this grammar', el('span', { class: 'arr' }, ' →')) : null), panel);
     v.addEventListener('loadedmetadata', () => {
       v.playbackRate = UI.speed; let t0 = vs.pos || 0;
       if (seek0) { t0 = seek0.from; segEnd = seek0.to; }
@@ -1303,6 +1322,7 @@
       drawTop(); F.body.innerHTML = ''; F.foot.innerHTML = '';
       const qs = list(); P.i = Math.min(Math.max(0, P.i), qs.length - 1); const q = qs[P.i]; const rec = st.items[q.id] = st.items[q.id] || { tries: 0 };
       let mark = () => {};
+      if (P.tab === 'grq') { const g = gramOf(s); if (g) F.body.append(gramPanel(s, g, P.i === 0)); }
       if (P.tab === 'rdq') {   // the text stays above every reading question; the evidence paragraph lights up after an answer
         const X = s.rd, paras = el('ol', { class: 'rdtext' }, ...X.paras.map((p, i) => el('li', { 'data-n': i + 1 }, p)));
         mark = n => paras.querySelectorAll('li').forEach(li => li.classList.toggle('ev', +li.dataset.n === n));
@@ -1352,22 +1372,20 @@
       el('p', { class: 'muted', style: 'margin:0' }, 'Work like a scientist: predict, change one thing, measure, record and conclude. Do the virtual lab here, then try the real experiment at home with an adult.')),
       Primary.labRoom(s, st, { tab: UI.labTab[sid] || 'v', setTab: k => { UI.labTab[sid] = k; render(); }, persist: () => { Core.persist(); xpTick(); refreshToc(); }, toast, onLeave: f => { labStop = f; } }));
   }
-  function viewGrammar(sid) {   // ESL: the lesson's grammar – rule, examples, the explanation in the lesson video, then its practice
+  function viewGrammar(sid) {   // ESL: the lesson's grammar – its video part (from the lesson video), rule and examples, then its practice
     const s = Core.sec(sid), m = $main(), g = gramOf(s); if (!g) return go(s ? 'v-' + R(sid) : 'home');
     const lock = Core.secLock(st, s);
     subbar('', el('a', { class: 'back', href: '#u-' + Core.UNO }, `← Unit ${Core.UNO}: ${C.unit.title}`), el('span', { class: 'sep' }), el('span', { class: 'ttl' }, `Lesson ${s.id} · Grammar`));
     if (lock) { m.append(bar(`Section ${s.id} · Grammar`), lockScreen(`Section ${s.id} is locked`, lock.reason, [lock])); return; }
     st.last = { route: 'gr-' + R(sid) }; Core.persist();
     const d = g.qs.filter(q => (st.items[q.id] || {}).done).length;
-    const watch = g.from != null ? el('button', { class: 'btn big', type: 'button', id: 'watchGrammar', onclick: () => { UI.seek = { sec: sid, from: g.from, to: g.to, gram: g.name }; go('v-' + R(sid)); } },
-      svgI(I.play, 16, '#1C2A3A', 2.4), ` Watch the explanation (${fmt(g.from)}–${fmt(g.to)})`) : null;
-    m.append(bar(`Unit ${Core.UNO} › ${s.id} › Grammar`), el('section', { class: 'card', id: 'grammarCard', style: 'padding:22px 24px;max-width:760px;margin:0 auto' },
-      el('p', { class: 'eyebrow', style: 'margin:0' }, `Grammar · Lesson ${s.id}`), el('h2', { style: 'margin:4px 0 10px' }, g.name),
-      g.rule ? el('p', { style: 'font-size:17px;margin:0 0 10px' }, g.rule) : null,
+    m.append(bar(`Unit ${Core.UNO} › ${s.id} › Grammar`), tocBtn(), el('section', { class: 'card', id: 'grammarCard', style: 'padding:22px 24px;max-width:860px;margin:0 auto' },
+      el('p', { class: 'eyebrow', style: 'margin:0' }, `Grammar · Lesson ${s.id}`), el('h2', { style: 'margin:4px 0 12px' }, g.name),
+      g.from != null ? gramVideo(s, g) : el('p', { class: 'muted' }, 'The video for this lesson is being made. Read the rule and try the questions.'),
+      g.rule ? el('p', { style: 'font-size:17px;margin:14px 0 10px' }, g.rule) : null,
       g.ex.length ? el('ul', { style: 'margin:0 0 14px;padding-left:20px;font-size:16px' }, ...g.ex.map(x => el('li', {}, x))) : null,
-      el('p', { class: 'muted', style: 'margin:0 0 14px' }, g.from != null ? 'The explanation is part of this lesson\'s video: watch it, then try the questions.' : `${g.qs.length} questions practice this grammar.`),
-      el('div', { class: 'btnrow' }, watch, el('button', { class: 'btn big primary shine', type: 'button', id: 'practiseGrammar', onclick: () => { UI.grTab = sid; go('ex-' + R(sid)); } },
-        d ? `Continue · ${d}/${g.qs.length}` : `Start · ${g.qs.length} questions`, el('span', { class: 'arr' }, ' →')))));
+      el('div', { class: 'btnrow' }, el('button', { class: 'btn big primary shine', type: 'button', id: 'practiceGrammar', onclick: () => { UI.grTab = sid; go('ex-' + R(sid)); } },
+        d ? `Continue practice · ${d}/${g.qs.length}` : `Practice this grammar · ${g.qs.length} questions`, el('span', { class: 'arr' }, ' →')))));
   }
   function viewExercises(sid) {
     const s = Core.sec(sid), m = $main(); if (!s) return go('home'); const route = 'ex-' + R(sid);
@@ -3450,7 +3468,7 @@
   }
 
   /* ---------- router ---------- */
-  const TOC_ROUTES = r => r.startsWith('v-') || r.startsWith('rd-') || r.startsWith('sp-') || r.startsWith('ex-') || r.startsWith('ws-') || r.startsWith('lab-') || /^u-\d+$/.test(r) || ['map', 'result', 'remedial', 'topic', 'drill', 'cert', 'unit', 'words'].includes(r);
+  const TOC_ROUTES = r => r.startsWith('v-') || r.startsWith('gr-') || r.startsWith('rd-') || r.startsWith('sp-') || r.startsWith('ex-') || r.startsWith('ws-') || r.startsWith('lab-') || /^u-\d+$/.test(r) || ['map', 'result', 'remedial', 'topic', 'drill', 'cert', 'unit', 'words'].includes(r);
   const PUBLIC = { news: viewNews, home: () => viewHome(), signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: viewPrivacy, 'privacy-kids': viewKidsPrivacy, terms: viewTerms, cookies: viewCookies, verify: viewVerify, challenge: viewChallenge, games: viewGames };
   const viewAdmin = window.AtomicAdmin ? window.AtomicAdmin({ modal, toast, errText: e => errText(e), $main, render: () => render() }) : null;
   const ACCOUNT = { staff: viewStaff, teacher: viewStaff, admin: () => viewAdmin && viewAdmin() };
