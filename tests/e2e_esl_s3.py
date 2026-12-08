@@ -1,5 +1,5 @@
 """ESL Stage 3 (Global English 3, 9 units) on a phone and a tablet: every unit has 6 lessons with 8 Core questions and two papers
-(Units 1–2: 40 marks with Listening; Units 3–9: 30 marks); a typed practice question takes an answer and marks it; the book
+(40 marks with Listening: book tracks in Units 1–2, Hop's Camday recordings in Units 3–9); a typed practice question takes an answer and marks it; the book
 recordings play; no page errors. Usage: python3 tests/e2e_esl_s3.py (needs npm run dev)."""
 import os
 from playwright.sync_api import sync_playwright
@@ -19,12 +19,12 @@ with sync_playwright() as p:
             r = pg.evaluate(f"""(async () => {{ await Core.switchUnit({u}); const C = Core.C, T = C.tests;
               const qs = C.sections.flatMap(s => ['req','prac','adv','more'].flatMap(k => s[k] || [])).concat(T.A, T.B);
               const srcs = [...new Set(qs.map(q => q.listen && q.listen.audio).filter(Boolean))];
-              const st = await Promise.all(srcs.map(async s => (await fetch(await Backend.audioUrl(s.slice(4)))).status));
+              const st = await Promise.all(srcs.map(async s => (await fetch(s.startsWith('cup:') ? await Backend.audioUrl(s.slice(4)) : s)).status));
               return {{ stage: C.unit.stage, n: C.sections.length, core: C.sections.every(s => s.req.length === 8),
                         papers: ['A','B'].map(f => T[f].reduce((a, q) => a + q.pts, 0)), tracks: srcs.length, play: st.every(x => x === 200) }}; }})()""")
-            want = 40 if u <= 2 else 30
-            ok(r['stage'] == 23 and r['n'] == 6 and r['core'] and r['papers'] == [want, want] and r['play'] and (r['tracks'] > 0) == (u <= 2),
-               f"{dev} U{u}: {r['n']} lessons, Core 8, papers {r['papers']}, {r['tracks']} book tracks play")
+            want = 40
+            ok(r['stage'] == 23 and r['n'] == 6 and r['core'] and r['papers'] == [want, want] and r['play'] and r['tracks'] >= 2,
+               f"{dev} U{u}: {r['n']} lessons, Core 8, papers {r['papers']}, {r['tracks']} recordings play")
         pg.evaluate("(async()=>{ await Core.switchUnit(1); })()"); pg.wait_for_timeout(1200)
         pg.evaluate("location.hash = 'ex-1-1'"); pg.wait_for_timeout(1500); pg.click('#lv-req'); pg.wait_for_timeout(400)
         li = pg.evaluate("Core.sec('1.1').req.findIndex(q => q.listen)"); pg.locator('.fqs .fq').nth(li).click(); pg.wait_for_timeout(600)

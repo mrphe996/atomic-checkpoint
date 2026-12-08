@@ -2,7 +2,7 @@
 """Camday ESL Stage 3: typed practice in rounds and four-section Unit Tests, built from each lesson's own lines (stage3_uNN.py)
 so the practice always matches the lesson. Grammar items g[0..4] go to practice; g[5..6] are kept for the Unit Test.
 Per lesson: 10 typed grammar tasks (fill the gap, fix the mistake), 6 typed words, 3 typed sentences, 5 reading + 3 true/false choices.
-Listening uses the licensed Global English 3 recordings where a usable copy exists (Units 1–2; the other tracks on file are empty)."""
+Listening: the licensed Global English 3 recordings for Units 1–2; Camday recordings read by Hop for Units 3–9 (the book's tracks are empty in every copy found)."""
 import importlib, random
 from ekit import MC, parse
 from bank6 import F, W, A, P, LIS, REA, USE, WRI
@@ -77,6 +77,15 @@ LISTEN = {
             LQ("Listen again. Which month are all the birthdays in? Type the month.", "October", "Look at the calendar.", "All four birthdays are in October.", T14, "O4")]}
 
 
+# Units 3–9: Camday recordings read by Hop (bank3_listen.py) – the book's tracks for these units are not available.
+# Track A: practice in lesson x.2 and the Listening part of paper A; track B: lesson x.5 and paper B (different questions).
+from bank3_listen import L as HOP
+HOPT = {}
+for _n, _v in HOP.items():
+    for _k, (_t, _set, _pics, _txt, _prac, _test) in _v.items():
+        HOPT[(_n, _k)] = {"title": f"Hop · {_t}", "set": _set, "audio": f"media/practice/s23/listen-u{_n:02d}-{_k.lower()}.mp3", "lines": [], "pics": [{"e": e, "t": t} for e, t in _pics]}
+        LISTEN[f"{_n}.{2 if _k == 'A' else 5}"] = [LQ(("Listen. " if i == 0 else "Listen again. ") + p, a, "Listen to the recording again.", w, HOPT[(_n, _k)], f"O{2 if _k == 'A' else 5}") for i, (p, a, w) in enumerate(_prac)]
+
 BANK, BANK_KEEP_WRITING = {}, {}
 for n, Ls in LESSONS.items():
     for L in Ls:
@@ -103,6 +112,8 @@ TLIS = {1: ((T04, T05), [("How many mats are the boys carrying? Type a word or a
                          ("When is Magda's birthday? The ___ of October.", "first|1st", T14), ("When is Sander's birthday? The ___ of October.", "fifth|5th", T14)],
                         [("Who does the boy introduce? His ___.", "uncle", T12), ("Complete: I'm pleased to ___ you.", "meet", T12),
                          ("When is Kevin's birthday? The ___ of October.", "second|2nd", T14), ("Whose birthday is on the first of October? Type the name.", "Magda", T14)])}
+
+for _n in HOP: TLIS[_n] = ((HOPT[(_n, "A")], HOPT[(_n, "B")]), [(p, a, HOPT[(_n, "A")]) for p, a, _ in HOP[_n]["A"][5]], [(p, a, HOPT[(_n, "B")]) for p, a, _ in HOP[_n]["B"][5]])
 
 
 def rq(x, text):
