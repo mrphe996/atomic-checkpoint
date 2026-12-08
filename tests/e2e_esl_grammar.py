@@ -9,7 +9,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for dev, vp in (('phone', {'width': 390, 'height': 844}), ('tablet', {'width': 820, 'height': 1180})):
         errs = []
-        for stg in (22, 23, 24, 25, 26, 27, 28, 29):   # a fresh learner per stage: the practice room keeps a learner inside until Core is done
+        for stg in (23, 24, 25, 26, 27, 28, 29):   # Stages 1-2 use the kids grammar game (e2e_esl_grammar_kids.py); a fresh learner per stage: the practice room keeps a learner inside until Core is done
             pg = b.new_context(viewport=vp, has_touch=True).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
             pg.evaluate(f"(async()=>{{ await Backend.signUp({{email:'gr{dev}{stg}@example.com',password:'password123',name:'Gia Test',birthYear:2014,grade:'Year 6',country:'VN',schoolOther:'Camday',tester:true}}); await Core.boot(Core.C); }})()")
@@ -31,7 +31,7 @@ with sync_playwright() as p:
             pg.click('#practiceGrammar'); pg.wait_for_timeout(1500)
             on = pg.evaluate("(document.querySelector('.flv.on b') || {}).textContent || ''")
             pv = pg.query_selector('#grPanel video')
-            ok(('Grammar' in on and (pv is not None or stg == 23)) or stg == 22, f'{dev} stage {stg - 20}: practice opens on the Grammar level with the video above the questions ({on[:12]!r}, video: {pv is not None})')
+            ok(('Grammar' in on and (pv is not None or stg == 23)), f'{dev} stage {stg - 20}: practice opens on the Grammar level with the video above the questions ({on[:12]!r}, video: {pv is not None})')
             pg.context.close()
         ok(not errs, f'{dev}: no page errors {errs[:1]}')
     b.close()
