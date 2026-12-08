@@ -80,11 +80,11 @@ W sun | it gives us light and heat | @sun
 W tomato | a round red fruit we eat as a vegetable | @tomato
 W carrot | a long orange vegetable | @carrot
 G Connectives of order | Use first, then, next, after that, before and when to put steps in order. Before you start, … When the plant is tall, … Finally, … | First, fill the pot with soil. / When the seeds start to grow, put the pot in the sun.
-g ___ , fill a pot with soil. | First | Finally, After | The first step: First.
+g ___, fill a pot with soil. | First | Finally, After | The first step: First.
 g ___ you start, wash your hands. | Before | After that, Then | Before you start.
-g Put the seeds in the soil. ___ , give them some water. | Then | Before, First | The next step: Then.
+g Put the seeds in the soil. ___, give them some water. | Then | Before, First | The next step: Then.
 g ___ the plants are tall, put them in a bigger pot. | When | Before, First | When + something happens.
-g ___ , pick your tomatoes and eat them! | Finally | First, Before | The last step: Finally.
+g ___, pick your tomatoes and eat them! | Finally | First, Before | The last step: Finally.
 g Water the seeds. ___ that, put the pot by the window. | After | Before, When | After that.
 g ___ step is to make small holes in the soil. | The next | Next the, Then | The next step.
 T How to grow tomatoes | instructions
@@ -193,10 +193,10 @@ W spoon | you eat soup with it | @spoon
 G Unit 4 language | some / any. The present passive (is made, are mixed). First, then, after that, finally. a few / a little / a lot of. Adverbs of manner (slowly, carefully). | Is there any honey? / The fruit is cut into pieces. / First, peel the banana. / Add a little honey. / Stir it carefully.
 g Is there ___ milk in the fridge? | any | some, a | Question: any.
 g The bananas ___ cut into small pieces. | are | is, be | Plural: are cut.
-g ___ , peel two bananas. | First | Finally, After | The first step: First.
+g ___, peel two bananas. | First | Finally, After | The first step: First.
 g Add ___ honey – only one spoonful. | a little | a few, many | Can't count: a little.
 g Mix everything ___. | carefully | careful, carefuly | How? careful → carefully.
-g ___ , put the bowl in the freezer. | Finally | First, Before | The last step: Finally.
+g ___, put the bowl in the freezer. | Finally | First, Before | The last step: Finally.
 g We need ___ strawberries – about five. | a few | a little, much | Can count: a few.
 T Banana Snow | recipe
 > Banana Snow is a cold, healthy treat. It is made from frozen bananas, so you don't need any sugar.

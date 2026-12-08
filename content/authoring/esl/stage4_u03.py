@@ -15,7 +15,7 @@ g ___ you like to have a balcony? | Would | Do, Are | Question: Would you like �
 g She ___ like to share a bedroom. | wouldn't | doesn't, isn't | Negative: wouldn't like.
 g We would like ___ a garden. | to have | having, has | would like + to + verb.
 g Would you like to live in a tent? Yes, I ___. | would | like, do | Short answer: Yes, I would.
-g My brother ___ like to live on a boat. | 'd | 's, 're | He would → he'd.
+g My brother ___ like to live on a boat. | would | will, does | would like to + verb.
 g They'd like to ___ near their school. | live | living, lives | to + verb.
 T Where would you like to live? | interviews
 > Ana, Brazil: 'I live in an apartment block on the eighteenth floor. Our flat has three bedrooms and a balcony with lots of plants. I'd like to live in a house with a garden one day.'
@@ -57,7 +57,7 @@ T A home made from rubbish | article
 > The family collected bottles for two years to build their home. Their friends and neighbours helped them too.
 > There are solar panels on the roof to make electricity, and a big tank to collect rainwater. They use the rainwater to water their vegetable garden.
 > 'Our house is warm in winter and cool in summer,' says the mum. 'And it helps the planet, because we didn't waste anything.'
-q Where is the house? | in Argentina | in Brazil, in Ghana | This house in Argentina …
+q Where is the house? | in Argentina | in Brazil, in Ghana | This house is in Argentina.
 q What are the walls made of? | old plastic bottles filled with sand | wood and straw, glass and metal | made of thousands of old plastic bottles filled with sand
 q How long did the family collect bottles? | two years | two months, ten years | for two years
 q Why are there solar panels on the roof? | to make electricity | to collect rainwater, to keep the house cool | solar panels on the roof to make electricity
@@ -117,7 +117,7 @@ W visitor | a person who comes to see a place | @ticket
 G Paragraphs and time phrases | An article has paragraphs. Each paragraph has one main idea: where it is, its history, what you can see, why to visit. Use past phrases for history: in 1889, more than 500 years ago, a long time ago. | The tower was built in 1889. / More than 500 years ago, people climbed these steps.
 g The bridge was finished ___ 1937. | in | on, at | Years: in 1937.
 g The pyramid is ___ than 4,000 years old. | more | most, much | more than + number.
-g ___ a long time ago, people walked here. | A | The, An | a long time ago.
+g ___ long time ago, people walked here. | A | The, An | a long time ago.
 g Every year, millions of ___ visit the temple. | tourists | tourist, touristes | Plural: tourists.
 g The tower ___ built more than a hundred years ago. | was | is, were | The tower (one thing, past): was built.
 g You can see the whole city ___ the top. | from | of, in | from the top.

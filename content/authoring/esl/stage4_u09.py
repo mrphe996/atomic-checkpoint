@@ -45,7 +45,7 @@ W paint | colours you use to make pictures | @paint
 W music | sounds you sing or play | @music
 W computer | a machine you use to write, play and find information | @computer
 G going to for plans | Use am / is / are + going to + verb for plans and intentions: We're going to sleep in tents. Negative: I'm not going to … Questions: Are you going to …? | I'm going to learn to code. / She isn't going to go to camp. / What are you going to do?
-g We ___ going to sleep in tents by the lake. | 're | 's, 'm | We are → we're going to.
+g We ___ going to sleep in tents by the lake. | are | is, am | We + are going to.
 g My sister ___ going to join the art camp. | is | are, am | She: is going to.
 g I'm going ___ learn to make a game. | to | for, at | going to + verb.
 g ___ you going to try canoeing? | Are | Is, Do | Question with you: Are …?
@@ -119,7 +119,7 @@ g ___ you like to come to our end-of-year show? | Would | Do, Are | Invitation: 
 g We'd like ___ invite you to our party. | to | for, at | would like + to + verb.
 g Would you like to come? Yes, I'd ___ to! | love | loving, loved | Yes, I'd love to.
 g I'd like to come, ___ I'm going on holiday. | but | so, and | Saying no politely: but.
-g Would your parents like ___ some cake? | some | any, a | An offer: some.
+g Would your parents like ___ cake? | some | any, a | An offer: some.
 g ___ like to thank all our teachers. | We'd | We're, We's | We would → we'd.
 g Please let us ___ if you can come. | know | knowing, to know | let us know.
 T You're invited! | invitation
@@ -127,7 +127,7 @@ T You're invited! | invitation
 > We'd like to show you what we learned this year. There will be songs, a short play and a dance. Every child is going to get a certificate.
 > After the show, would you like to stay for tea and cake? We are making the cakes ourselves!
 > Please let us know if you can come by Monday 16th June. We would love to see you there! From Class 4B
-q Who is the invitation from? | Class 4B | the head teacher, Class 4A | Class 4B would like to invite you …
+q Who is the invitation from? | Class 4B | the head teacher, Class 4A | Class 4B would like to invite the families.
 q When is the celebration? | Friday 20th June at 2 p.m. | Monday 16th June, Friday 20th July | on Friday 20th June at 2 p.m.
 q Where is it? | in the school hall | in the park, in the classroom | in the school hall
 q What will every child get? | a certificate | a cake, a ticket | Every child is going to get a certificate.

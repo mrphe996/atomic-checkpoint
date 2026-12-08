@@ -15,7 +15,7 @@ g Don't worry – it ___ rain at the picnic. | won't | will not to, doesn't | Ne
 g ___ it be windy at the beach? | Will | Does, Is | Question: Will …?
 g I think it'll ___ sunny on Saturday. | be | is, being | will + be.
 g There will ___ a big storm tonight. | be | is, being | will + be.
-g It ___ be cold, so take a jacket. | 'll | 's, 'd | it will → it'll.
+g It ___ be cold, so take a jacket. | will | is, does | will + verb.
 g Will the river flood? No, it ___. | won't | will, doesn't | Short answer: No, it won't.
 T The weather report | weather report
 > Good morning! Here is the weather for today. In the north, it will be very hot and sunny, with temperatures of up to forty degrees. Drink lots of water and stay in the shade.
@@ -115,7 +115,7 @@ W map | a picture that shows where places are | @map
 W sea | a big area of salty water | @sea
 W blog | a web page where someone writes about their life | @blog
 G Present continuous for future plans | Use am / is / are + verb-ing for plans that are already arranged, often with a time: We're flying to Sydney on Monday. What are you doing at the weekend? | We're visiting Uluru next week. / My cousin is meeting us at the airport.
-g We ___ flying to Perth next Friday. | 're | 's, 'm | We are → we're.
+g We ___ flying to Perth next Friday. | are | is, am | We + are + verb-ing.
 g My aunt ___ meeting us at the airport. | is | are, am | My aunt (one person): is.
 g What ___ you doing this weekend? | are | is, do | Question with you: What are you doing?
 g I'm ___ snorkelling on Tuesday. | going | go, goes | am + verb-ing.
@@ -194,7 +194,7 @@ G Unit 7 language | will / won't for predictions. the with oceans and reefs. The
 g ___ you ever seen a sea turtle? | Have | Did, Has | Present perfect question: Have you ever …?
 g Sea turtles swim in ___ Pacific Ocean. | the | a, an | Oceans: the.
 g If we don't help, there ___ be fewer turtles. | will | wills, is | Prediction: will.
-g We ___ visiting the turtle centre next Friday. | 're | 's, 'm | Plan: we're visiting.
+g We ___ visiting the turtle centre next Friday. | are | is, am | Plan: we are visiting.
 g Did you ___ that turtles are very old animals? | know | knew, knows | did + verb.
 g I've ___ seen a turtle egg. | never | ever, not | Negative experience: never.
 g A mother turtle ___ lay one hundred eggs. | can | cans, is | can + verb.

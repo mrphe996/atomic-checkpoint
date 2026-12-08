@@ -22,7 +22,7 @@ T Two very different places | article
 > Greenland is a huge island in the north. Most of it is covered by thick ice. The ice in some glaciers is more than three kilometres deep!
 > The desert is drier and sunnier than Greenland, but Greenland is bigger and much colder. Both places have very few people.
 > Scientists love both places. In the desert, the sky is so clear that it is perfect for big telescopes. In Greenland, the ice tells scientists about the weather of the past.
-q Where is the Atacama Desert? | in Chile | in Greenland, in Iceland | The Atacama Desert in Chile …
+q Where is the Atacama Desert? | in Chile | in Greenland, in Iceland | The Atacama Desert is in Chile.
 q What is the desert like at night? | much colder | hotter, wetter | At night it is much colder.
 q What covers most of Greenland? | thick ice | sand, forests | Most of it is covered by thick ice.
 q Which place is bigger? | Greenland | the Atacama Desert, They are the same. | Greenland is bigger and much colder.
@@ -85,8 +85,8 @@ g Grandpa ___ smiling at the sky. | is | are, am | Grandpa (one person): is.
 g I ___ taking a photo right now. | am | is, are | I am.
 g We are ___ on a hill at night. | sitting | siting, sit | sit → sitting (double t).
 g Grandpa is pouring tea ___ I am taking photos. | while | when, than | Two actions at the same time: while.
-g It ___ snowing a little. | 's | 're, 'm | It is → it's.
-g They ___ watching the sky now. | 're | 's, 'm | They are → they're.
+g It ___ snowing a little. | is | are, am | It + is.
+g They ___ watching the sky now. | are | is, am | They + are.
 T Green curtains in the sky | blog
 > It's ten o'clock at night and Grandpa and I are sitting on a hill above his village in the north of Norway. It's freezing and the snow is soft under our boots. Grandpa is pouring hot chocolate while I am looking at the dark sky.
 > Suddenly, a thin green line is appearing over the sea. Now it is growing and moving like a curtain in the wind. Grandpa is smiling – he has seen the Northern Lights hundreds of times.

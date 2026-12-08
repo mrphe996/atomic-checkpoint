@@ -11,7 +11,7 @@ W explorer | a person who travels to find new places | @explorer
 W map | a picture that shows where places are | @map
 G have got / has got | Use have got with I, you, we and they: I've got a map. Use has got with he, she and it: She's got a torch. Negative: hasn't got / haven't got. Question: Has she got …? Have they got …? | The hero has got a magic key. / The villain hasn't got any friends. / Have you got a plan?
 g The hero ___ got a red cape. | has | have, is | He / she: has got.
-g I ___ got a great idea for a story! | 've | 's, 'm | I have got → I've got.
+g We ___ got a great idea for a story! | have | has, is | We + have got.
 g The villain ___ got a kind heart. | hasn't | haven't, isn't | Negative with he: hasn't got.
 g ___ the explorers got a map? | Have | Has, Do | Question with they: Have …?
 g Has the detective got a torch? Yes, she ___. | has | have, is | Short answer: Yes, she has.
@@ -47,10 +47,10 @@ W kind | friendly and nice to other people | @kind
 G Instructions | Start an instruction with the verb: Draw a circle. Use Don't + verb to say what not to do: Don't press too hard. Use sequence words to make the order clear: First, Next, Then, Finally. | Draw a circle for the head. / Don't use a pen. / Next, add the cape.
 g ___ a big circle for the head. | Draw | Draws, Drawing | Instruction: start with the verb.
 g ___ press too hard with your pencil. | Don't | Not, No | Negative instruction: Don't + verb.
-g ___ , add two long arms. | Next | Finally, Before | The next step.
+g ___, add two long arms. | Next | Finally, Before | The next step.
 g Don't ___ a pen – use a pencil. | use | using, uses | Don't + verb.
 g ___ your hero a name. | Give | Gives, Giving | Instruction: Give.
-g ___ , colour the cape red. | Finally | First, Next | The last step.
+g ___, colour the cape red. | Finally | First, Next | The last step.
 g Draw a line ___ the middle of the body. | down | on, at | down the middle.
 T How to draw a superhero | instructions
 > You need a pencil, an eraser, some paper and coloured pencils. Don't use a pen, because you can't rub it out!

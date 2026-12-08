@@ -80,7 +80,7 @@ W garden | a place where flowers and vegetables grow | @garden
 W leaf | a flat green part of a plant | @leaf
 W promise | when you say you will really do something | @promise
 G will for promises | Use will + verb to make a promise: I will turn off the lights. Short form: I'll. Negative: won't. Use I promise + will to make it stronger. | I promise I'll ride my bike more. / We won't waste water. / I'll plant a tree.
-g I promise I ___ turn off the tap. | 'll | 'm, 's | Promise: I will → I'll.
+g I promise I ___ turn off the tap. | will | am, do | Promise: I will.
 g We ___ waste food any more. | won't | don't will, willn't | Negative promise: won't.
 g I'll ___ my bike to school. | ride | riding, rides | will + verb.
 g ___ you help me plant the tree? | Will | Do, Are | Question / request: Will you …?
@@ -92,7 +92,7 @@ T How green are you? | quiz and promises
 > Max got mostly B answers. 'I'm not very green,' he said. 'But I'll change. Here are my promises.'
 > 'I promise I'll turn off the lights. I'll turn off the tap when I brush my teeth. I'll ride my bike to school twice a week instead of going by car.'
 > 'And I won't throw food away. We'll put old fruit and vegetables in the compost bin. Then we'll use the compost in Grandma's garden!'
-q How many questions are in the quiz? | three | two, ten | Question 1 … Question 2 … Question 3
+q How many questions are in the quiz? | three | two, ten | There are three questions.
 q What answers did Max get? | mostly B answers | mostly A answers, all C answers | Max got mostly B answers.
 q How often will Max ride his bike to school? | twice a week | every day, once a month | twice a week instead of going by car
 q What will Max's family put in the compost bin? | old fruit and vegetables | plastic bags, old clothes | We'll put old fruit and vegetables in the compost bin.
@@ -119,8 +119,8 @@ g ___ the morning, we met at the river. | In | On, At | In the morning.
 g First, we ___ gloves and big bags. | put on | putted on, puts on | put → put (irregular).
 g ___ that, we picked up the litter. | After | Before, Then | After that.
 g We ___ more than two hundred bottles! | found | finded, find | find → found.
-g ___ , we had a picnic under the trees. | Later | Before, First | Later.
-g In the ___ , we felt very proud. | end | finish, last | In the end.
+g ___, we had a picnic under the trees. | Later | Before, First | Later.
+g In the ___, we felt very proud. | end | finish, last | In the end.
 g The river ___ much cleaner. | looked | look, lookt | look → looked.
 T The day we cleaned the river | recount
 > Last Saturday, our class went to the river near our school for a clean-up day. In the morning, we met our teacher and twenty volunteers at the bridge.

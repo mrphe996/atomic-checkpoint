@@ -279,9 +279,12 @@ def gvideos(stage, unit, only=None):
 def speak(t):
     """what the voice reads (the picture keeps / and +): whole sentences, no symbols"""
     t = re.sub(r"\s*\+\s*", " plus ", t.replace("• ", "").replace(" → ", " becomes ").replace(" = ", " means ").replace(" / ", " or ").replace(" – ", ", ").replace(" - ", ", ")).strip()
-    t = re.sub(r"(^|[.!?] )([a-z])", lambda m: m.group(1) + m.group(2).upper(), t)
+    t = re.sub(r"(^|(?<![ap]\.m)[.!?] )([a-z])", lambda m: m.group(1) + m.group(2).upper(), t)   # not after a.m. / p.m.
     t = t.rstrip(",;")
     return t if t[-1] in ".!?" or t[-2:-1] in ".!?" else t + "."
+
+
+assert speak("at 2 p.m. in the hall. come!") == "At 2 p.m. in the hall. Come!"
 
 
 def videos(stage, unit, skip=()):
