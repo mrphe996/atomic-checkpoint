@@ -328,4 +328,4 @@ In a reaction atoms are rearranged, so the total mass stays the same.
 
 83
 00:04:09,940 --> 00:04:15,870
-Great work! Now practise lesson 6.5 on Camday.
+Great work! Now practice lesson 6.5 on Camday.

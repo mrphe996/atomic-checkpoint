@@ -268,4 +268,4 @@ You can turn a multiplier back into a percentage change.
 
 68
 00:04:12,300 --> 00:04:17,630
-Great work! Now practise lesson 10.2 on Camday.
+Great work! Now practice lesson 10.2 on Camday.

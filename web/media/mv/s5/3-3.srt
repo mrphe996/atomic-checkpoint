@@ -288,4 +288,4 @@ Test by dividing by small primes.
 
 73
 00:03:48,460 --> 00:03:55,790
-Well done, shining star! Now practise lesson 3.3 on Camday.
+Well done, shining star! Now practice lesson 3.3 on Camday.

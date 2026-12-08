@@ -452,4 +452,4 @@ To find a rule, test it on every pair.
 
 114
 00:04:28,630 --> 00:04:34,550
-Great work! Now practise lesson 9.4 on Camday.
+Great work! Now practice lesson 9.4 on Camday.

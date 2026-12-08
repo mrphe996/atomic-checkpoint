@@ -80,7 +80,7 @@ Audience: the people who watch or listen.
 
 21
 00:01:07,750 --> 00:01:10,960
-Rehearse: practise before a performance.
+Rehearse: practice before a performance.
 
 22
 00:01:11,010 --> 00:01:13,150
@@ -524,4 +524,4 @@ Now go to Practice.
 
 132
 00:06:11,110 --> 00:06:16,230
-Great work! Now practise lesson 1.6 on Camday.
+Great work! Now practice lesson 1.6 on Camday.

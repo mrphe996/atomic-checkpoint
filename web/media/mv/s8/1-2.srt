@@ -348,4 +348,4 @@ Negative 5 squared, without brackets, is negative.
 
 88
 00:05:26,090 --> 00:05:31,190
-Great work! Now practise lesson 1.2 on Camday.
+Great work! Now practice lesson 1.2 on Camday.

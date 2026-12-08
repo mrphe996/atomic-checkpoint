@@ -288,4 +288,4 @@ Check by multiplying, then adding the remainder.
 
 73
 00:02:21,470 --> 00:02:25,750
-Well done, shining star! Now practise lesson 9.2 on Camday.
+Well done, shining star! Now practice lesson 9.2 on Camday.

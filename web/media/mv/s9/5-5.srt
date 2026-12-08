@@ -236,4 +236,4 @@ If A squared plus B squared equals C squared, the angle is 90 degrees.
 
 60
 00:03:25,640 --> 00:03:30,830
-Great work! Now practise lesson 5.5 on Camday.
+Great work! Now practice lesson 5.5 on Camday.

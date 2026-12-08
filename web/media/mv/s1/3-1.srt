@@ -192,4 +192,4 @@ Start at the bigger number and count on.
 
 49
 00:02:10,020 --> 00:02:17,630
-Well done, shining star! Now practise lesson 3.1 on Camday.
+Well done, shining star! Now practice lesson 3.1 on Camday.

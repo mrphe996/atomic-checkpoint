@@ -364,4 +364,4 @@ With negative numbers, the one further from zero is smaller.
 
 92
 00:04:46,640 --> 00:04:52,550
-Great work! Now practise lesson 4.1 on Camday.
+Great work! Now practice lesson 4.1 on Camday.

@@ -192,4 +192,4 @@ Spot misleading features.
 
 49
 00:03:13,690 --> 00:03:19,070
-Great work! Now practise lesson 15.5 on Camday.
+Great work! Now practice lesson 15.5 on Camday.

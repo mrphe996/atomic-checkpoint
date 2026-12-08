@@ -380,4 +380,4 @@ Build percentages from 100 per cent, 10 per cent and 1 per cent, and check the s
 
 96
 00:05:04,500 --> 00:05:10,630
-Great work! Now practise lesson 10.2 on Camday.
+Great work! Now practice lesson 10.2 on Camday.

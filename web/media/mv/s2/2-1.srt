@@ -164,4 +164,4 @@ Use facts you know: 7 plus 3 helps with 70 plus 30.
 
 42
 00:02:06,810 --> 00:02:13,430
-Well done, shining star! Now practise lesson 2.1 on Camday.
+Well done, shining star! Now practice lesson 2.1 on Camday.

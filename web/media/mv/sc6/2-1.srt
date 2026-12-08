@@ -264,4 +264,4 @@ Evaporation happens at the surface, at any temperature.
 
 67
 00:03:41,490 --> 00:03:48,670
-Well done, shining star! Now practise lesson 2.1 on Camday.
+Well done, shining star! Now practice lesson 2.1 on Camday.

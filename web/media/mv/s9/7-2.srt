@@ -236,4 +236,4 @@ Estimate to check.
 
 60
 00:03:29,500 --> 00:03:34,630
-Great work! Now practise lesson 7.2 on Camday.
+Great work! Now practice lesson 7.2 on Camday.

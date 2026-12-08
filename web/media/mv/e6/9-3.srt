@@ -92,7 +92,7 @@ Exhibition: a show of art or objects for the public.
 
 24
 00:01:20,830 --> 00:01:25,010
-Workshop: a class where you make or practise something.
+Workshop: a class where you make or practice something.
 
 25
 00:01:25,060 --> 00:01:29,170
@@ -596,4 +596,4 @@ Now go to Practice.
 
 150
 00:08:16,730 --> 00:08:23,310
-Well done, shining star! Now practise lesson 9.3 on Camday.
+Well done, shining star! Now practice lesson 9.3 on Camday.

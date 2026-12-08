@@ -284,7 +284,7 @@ That is carbon monoxide, a poisonous gas.
 
 72
 00:03:20,410 --> 00:03:22,300
-Let's practise reading formulae.
+Let's practice reading formulae.
 
 73
 00:03:22,350 --> 00:03:24,000
@@ -356,4 +356,4 @@ A symbol starts with a capital letter, and the small number in a formula counts 
 
 90
 00:04:11,190 --> 00:04:17,150
-Great work! Now practise lesson 6.3 on Camday.
+Great work! Now practice lesson 6.3 on Camday.

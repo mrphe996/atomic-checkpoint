@@ -356,4 +356,4 @@ Check by expanding, and check that nothing else is common.
 
 90
 00:04:41,400 --> 00:04:46,550
-Great work! Now practise lesson 2.4 on Camday.
+Great work! Now practice lesson 2.4 on Camday.

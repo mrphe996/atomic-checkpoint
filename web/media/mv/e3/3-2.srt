@@ -224,4 +224,4 @@ For example: A horse is faster than a cow.
 
 57
 00:02:33,230 --> 00:02:39,070
-Well done, shining star! Now practise lesson 3.2 on Camday.
+Well done, shining star! Now practice lesson 3.2 on Camday.

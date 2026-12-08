@@ -288,4 +288,4 @@ For unit fractions, a bigger bottom number means a smaller fraction.
 
 73
 00:02:27,430 --> 00:02:31,830
-Well done, shining star! Now practise lesson 11.1 on Camday.
+Well done, shining star! Now practice lesson 11.1 on Camday.

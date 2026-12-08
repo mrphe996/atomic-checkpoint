@@ -106,7 +106,7 @@ VIDEOS["4.3"] = [
        S("Kiko said: in an earthquake, run outside fast! Can you spot the mistake?", T("run outside fast?", x=80, y=200, id="bad", at=0.3), wait=3),
        S("Running can make you fall, and things can drop on you. Drop, cover and hold on!", CROSS("bad", on="Running"), ART(PL, plates(), 520, 160, 460), HIDE(PL, "lP"), *quake(PL, on="fall"))),
     SC("life", "In real life",
-       S("In some countries, buildings are made to sway safely in earthquakes, and schools practise earthquake drills.", EMO("🏢", 90, 190, 80, id="bd", on="buildings"), MOVE("bd", 0, 0, rot=5, on="sway", dur=0.5), EMO("🏫", 210, 190, 80, on="schools"))),
+       S("In some countries, buildings are made to sway safely in earthquakes, and schools practice earthquake drills.", EMO("🏢", 90, 190, 80, id="bd", on="buildings"), MOVE("bd", 0, 0, rot=5, on="sway", dur=0.5), EMO("🏫", 210, 190, 80, on="schools"))),
     SC("story", "Back to the town",
        S("So the plates under the town slipped, and made an earthquake. Everyone dropped, took cover and held on!", ART(PL, plates(), 520, 160, 460), *quake(PL, on="slipped"))),
     SC("summary", "Remember",

@@ -300,4 +300,4 @@ Describe a rule with its start and its step.
 
 76
 00:02:32,700 --> 00:02:36,990
-Well done, shining star! Now practise lesson 1.1 on Camday.
+Well done, shining star! Now practice lesson 1.1 on Camday.

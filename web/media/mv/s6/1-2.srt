@@ -276,4 +276,4 @@ Different accuracies give different answers.
 
 70
 00:03:43,740 --> 00:03:50,310
-Well done, shining star! Now practise lesson 1.2 on Camday.
+Well done, shining star! Now practice lesson 1.2 on Camday.

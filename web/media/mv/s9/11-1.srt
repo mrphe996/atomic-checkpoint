@@ -232,4 +232,4 @@ A ratio gives fractions of the total.
 
 59
 00:03:10,450 --> 00:03:15,790
-Great work! Now practise lesson 11.1 on Camday.
+Great work! Now practice lesson 11.1 on Camday.

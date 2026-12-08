@@ -236,4 +236,4 @@ Check the accuracy carefully.
 
 60
 00:03:18,850 --> 00:03:23,910
-Great work! Now practise lesson 3.4 on Camday.
+Great work! Now practice lesson 3.4 on Camday.

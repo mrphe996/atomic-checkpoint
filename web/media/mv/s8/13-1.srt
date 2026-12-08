@@ -260,4 +260,4 @@ Outcomes that cannot happen together add up to 1.
 
 66
 00:04:24,500 --> 00:04:29,870
-Great work! Now practise lesson 13.1 on Camday.
+Great work! Now practice lesson 13.1 on Camday.

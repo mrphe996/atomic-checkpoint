@@ -380,4 +380,4 @@ And check: multiplying makes it bigger, dividing makes it smaller.
 
 96
 00:04:46,370 --> 00:04:52,310
-Great work! Now practise lesson 3.1 on Camday.
+Great work! Now practice lesson 3.1 on Camday.

@@ -28,12 +28,12 @@ T Should students talk in class? | school magazine
 > Linh thinks talking is useful. 'If I'm stuck, I ask the person next to me instead of interrupting the teacher. Explaining something to a friend helps me understand it better too.'
 > Nam disagrees. 'Chatting distracts me from getting on with my work. When people keep talking, I can't concentrate on a hard maths problem.'
 > Huong sees both sides. 'Our teacher doesn't mind us talking quietly, as long as it's about the lesson. But I've got into trouble for chatting about football!'
-> Duy had the last word. 'Talking is part of learning. In English lessons, practising speaking is the whole point!'
+> Duy had the last word. 'Talking is part of learning. In English lessons, practicing speaking is the whole point!'
 q Why does Linh ask the person next to her? | so she doesn't interrupt the teacher | to chat about football, to copy answers | instead of interrupting the teacher
 q What helps Linh understand things better? | explaining something to a friend | reading alone, asking the teacher | Explaining something to a friend helps me understand
 q Why does Nam disagree? | chatting distracts him from his work | he is shy, he is always tired | Chatting distracts me from getting on with my work
 q What does Huong's teacher allow? | talking quietly about the lesson | talking about football, using phones | talking quietly, as long as it's about the lesson
-q Why does Duy think talking is important in English lessons? | you need to practise speaking | it is fun, the lessons are long | practising speaking is the whole point
+q Why does Duy think talking is important in English lessons? | you need to practice speaking | it is fun, the lessons are long | practicing speaking is the whole point
 t Nam finds it hard to concentrate when people keep talking. | T | I can't concentrate
 t Huong has never got into trouble for chatting. | F | I've got into trouble for chatting
 t Linh thinks explaining things helps her learn. | T | helps me understand it better
@@ -214,7 +214,7 @@ L 1.6 | Giving a presentation | Discuss what makes a good presentation and use t
 W presentation | a talk to a group of people about a subject | 📊
 W slide | one page of a computer presentation | 🖼️
 W audience | the people who watch or listen | 👥
-W rehearse | practise before a performance | 🔁
+W rehearse | practice before a performance | 🔁
 W involve | make someone take part | 🙋
 W nervous | a little afraid | 😬
 W visuals | pictures, charts and objects you can see | 👁️

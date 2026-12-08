@@ -192,4 +192,4 @@ Parallel: separate branches.
 
 49
 00:02:59,210 --> 00:03:06,710
-Well done, shining star! Now practise lesson 5.4 on Camday.
+Well done, shining star! Now practice lesson 5.4 on Camday.

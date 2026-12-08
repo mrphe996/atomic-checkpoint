@@ -284,4 +284,4 @@ A translation slides a shape, with no turning.
 
 72
 00:02:14,370 --> 00:02:18,790
-Well done, shining star! Now practise lesson 18.1 on Camday.
+Well done, shining star! Now practice lesson 18.1 on Camday.

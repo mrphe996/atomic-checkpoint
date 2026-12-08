@@ -404,4 +404,4 @@ Larger samples are more reliable, but they take more time.
 
 102
 00:05:21,500 --> 00:05:27,470
-Great work! Now practise lesson 6.2 on Camday.
+Great work! Now practice lesson 6.2 on Camday.

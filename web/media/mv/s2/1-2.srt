@@ -156,4 +156,4 @@ We can count in 2s, 5s and 10s.
 
 40
 00:02:01,370 --> 00:02:08,070
-Well done, shining star! Now practise lesson 1.2 on Camday.
+Well done, shining star! Now practice lesson 1.2 on Camday.

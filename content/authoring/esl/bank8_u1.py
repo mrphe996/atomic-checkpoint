@@ -73,7 +73,7 @@ P12 = [F("Example: Although he is only twelve, he speaks four languages.\nNow yo
        F("Type the words: your first language. (two words)", "mother tongue|first language", "m… t…", "mother tongue", sk="Vocabulary"),
        C("Complete the text.", "{0} Vietnamese is the official language, many people speak another language at home. Some languages have millions of speakers, {1} others have only a few hundred. {2} many young people move to cities, they still want to {3} their heritage.",
          ["Although", "whereas|while", "Although|While", "preserve|keep"], "although / whereas", "Although / whereas / Although / preserve", sk=CT, d="H"),
-       F("Practice: ___ he practises every day, he still finds the tones difficult.", "Although|While", "", "Although", sk=CT),
+       F("Practice: ___ he practices every day, he still finds the tones difficult.", "Although|While", "", "Although", sk=CT),
        F("Practice: I prefer reading, ___ my brother prefers games. (compare)", "whereas|while", "", "whereas", sk=CT),
        # Advanced
        F("Join with although: 'Tay is not an official language. Over a million people speak it.' Start: Although …", "/^although tay is not an official language,? (over )?(more than )?a million people speak it\\.?$/i", "Although …,", "Although Tay is not an official language, over a million people speak it.", sk=CT, d="H",
@@ -103,7 +103,7 @@ P13 = [F("Example: Learning languages is fun.\nNow you: ___ to someone in their 
        F("Learning new words ___ easier with songs. (be)", "is", "", "-ing subject + is", (("are", "An -ing subject takes a singular verb."),), sk=GE),
        F("I really enjoy ___ films with subtitles. (watch)", "watching", "", "enjoy + -ing", sk=GE),
        F("___ a language takes time. (learn)", "Learning", "", "Learning", sk=GE),
-       F("She practises ___ English every day. (speak)", "speaking", "", "practise + -ing", sk=GE),
+       F("She practices ___ English every day. (speak)", "speaking", "", "practice + -ing", sk=GE),
        F("Do you mind ___ in front of the class? (talk)", "talking", "", "mind + -ing", sk=GE),
        F("Type the word: a good point about something.", "advantage|an advantage", "a…", "advantage", sk="Vocabulary"),
        # Practice
@@ -122,9 +122,9 @@ P13 = [F("Example: Learning languages is fun.\nNow you: ___ to someone in their 
        F("Write one sentence that starts with an -ing form about learning English.", "/^[A-Z][a-z]+ing\\b[\\s\\S]*\\b(is|helps|makes|takes|can|was)\\b/", "Reading …", "Reading English comics helps me learn new words.", sk=GE, d="H",
          ans="Reading English comics helps me learn new words"),
        F("Write one sentence with enjoy + -ing.", "/\\benjoys? \\w+ing\\b/i", "I enjoy …", "I enjoy listening to English podcasts.", sk=GE, d="H", ans="I enjoy listening to English podcasts"),
-       W("Why is it useful to learn another language? Write 3–4 sentences. Use at least one -ing form as a subject and one after a verb like enjoy, love or practise.",
-         [("uses an -ing form as subject", "(^|[.!?]\\s+)[A-Z][a-z]+ing\\b"), ("uses a verb + -ing", "\\b(enjoy|enjoys|love|loves|like|likes|practise|practises|practice|mind|avoid|finish|spend)\\b[^.!?]*\\b\\w+ing\\b")],
-         "Speaking another language helps you make friends. I enjoy chatting with tourists in Hoi An. Learning English also gives you more choices for your future job. I practise speaking every day.",
+       W("Why is it useful to learn another language? Write 3–4 sentences. Use at least one -ing form as a subject and one after a verb like enjoy, love or practice.",
+         [("uses an -ing form as subject", "(^|[.!?]\\s+)[A-Z][a-z]+ing\\b"), ("uses a verb + -ing", "\\b(enjoy|enjoys|love|loves|like|likes|practice|practices|practice|mind|avoid|finish|spend)\\b[^.!?]*\\b\\w+ing\\b")],
+         "Speaking another language helps you make friends. I enjoy chatting with tourists in Hoi An. Learning English also gives you more choices for your future job. I practice speaking every day.",
          words=30, sent=(3, 5), sk="Writing", d="VH"),
        F("Review: ___ English songs is fun. (sing)", "Singing", "", "Singing", sk=GE),
        F("Review: She hates ___ late. (be)", "being", "", "hate + -ing", sk=GE),
@@ -160,7 +160,7 @@ P14 = [F("Example: I'm laughing a lot.\nNow you: Look! I ___ on the beach. (sit)
          ["'m sitting|am sitting", "'s raining|is raining", "'m feeling|am feeling|feel", "think"], "present continuous / state verbs", "'m sitting / 's raining / 'm feeling / think", sk=PC, d="H"),
        F("Practice: What ___ you doing at the moment?", "are", "", "are", sk=PC),
        # Advanced
-       F("Describe what you are doing now in one sentence.", "/\\b(i'm|i am) \\w+ing\\b/i", "I'm …ing …", "I'm sitting at my desk and practising English.", sk=PC, d="H", ans="I'm sitting at my desk and practising English"),
+       F("Describe what you are doing now in one sentence.", "/\\b(i'm|i am) \\w+ing\\b/i", "I'm …ing …", "I'm sitting at my desk and practicing English.", sk=PC, d="H", ans="I'm sitting at my desk and practicing English"),
        F("Write one sentence about how you are feeling today.", "/\\b(i'm|i am) (feeling|not feeling)\\b/i", "I'm feeling …", "I'm feeling a bit tired but happy.", sk=PC, d="H", ans="I'm feeling a bit tired but happy"),
        W("Write a short message (3–4 sentences) to a friend about what you are doing right now, how you are feeling and your opinion of something. Add emojis if you like!",
          [("uses the present continuous", "\\b(am|is|are|'m|'s|'re)\\s+(not\\s+)?\\w+ing\\b"), ("uses think or know for an opinion", "\\b(think|know|believe|love|like)\\b")],
@@ -429,7 +429,7 @@ LA1 = [MC("What is 'thank you' in Tok Pisin?", "Tenkyu", ["Plis", "Gutbai"], rea
        C("Complete the summary. (2 marks)", "Many Tok Pisin words sound like English words. For example, 'Plis' means '{0}' and 'Skius' means 'excuse {1}'.", ["please", "me"], "", "please / me", sk=LI)]
 LA2 = [MC("Why can't the girl say what time the next bus comes?", "there's no timetable", ["she has no watch", "the bus is broken"], reason="there's no timetable, so it's anybody's guess"),
        MC("Why is it a good job that they didn't go camping?", "there was a terrible storm", ["it was too hot", "they were ill"], reason="That storm at the weekend was really terrible."),
-       MC("What does the boy think about practising piano for three hours every night?", "it's too much", ["it's not enough", "it's perfect"], reason="That's OTT. I'm sure you don't need to do that much."),
+       MC("What does the boy think about practicing piano for three hours every night?", "it's too much", ["it's not enough", "it's perfect"], reason="That's OTT. I'm sure you don't need to do that much."),
        C("Complete the summary. (2 marks)", "The ice cream is 'out of this {0}'. The dad will 'not in a million {1}' go to New Zealand for a bungee jump.", ["world", "years"], "", "world / years", sk=LI)]
 LB1 = [MC("What did Suzanne say is good when you visit another country?", "being able to say 'hello' and 'thank you'", ["having a big dictionary", "speaking perfectly"], reason="Being able to say 'hello' and 'thank you' in the language of that country is good."),
        MC("Why does Elliot understand French TV series?", "he watches them with subtitles", ["his mother is French", "he lived in France"], reason="I watch with subtitles, which really helps."),
@@ -441,7 +441,7 @@ LB2 = [MC("According to the professor, why is it useful to click on an emoji?", 
        C("Complete the summary. (2 marks)", "Emojis add a {0} feeling to a message. Some people are quite {1} with them.", ["friendly", "creative"], "", "friendly / creative", sk=LI)]
 TXA = """The Girl Who Speaks Five Languages
 Thu is fourteen and lives in Lao Cai, near the border with China. She speaks five languages: Hmong at home, Vietnamese at school, Chinese with traders at the market, and English and French with tourists.
-Although she has never travelled abroad, she started learning English when she was eight. She listened to tourists, practised with them every day and wrote new words in a small notebook. 'Speaking to visitors is the best lesson,' she says.
+Although she has never travelled abroad, she started learning English when she was eight. She listened to tourists, practiced with them every day and wrote new words in a small notebook. 'Speaking to visitors is the best lesson,' she says.
 Last year, a travel company asked her to work as a guide at weekends. Whereas most guides speak only one or two languages, Thu can talk to almost every visitor.
 Learning five languages has not always been easy. 'Every so often I mix up words,' she laughs. 'But people are always patient with me. Making mistakes is part of learning.'"""
 TXB = """Talking with Your Hands
@@ -452,7 +452,7 @@ Hoa, a student in Hai Phong, is learning to sign so that she can talk to her dea
 RA = [MC("Where does Thu live?", "in Lao Cai", ["in Ha Noi", "in China"], reason="lives in Lao Cai, near the border with China"),
       MC("Which language does Thu speak at home?", "Hmong", ["Chinese", "English"], reason="Hmong at home"),
       F("How old was Thu when she started learning English? Type a number.", "8|eight", "", "she started learning English when she was eight", sk=RD),
-      MC("How did Thu learn English?", "by talking to tourists and writing new words down", ["at a language school abroad", "by watching films"], reason="She listened to tourists, practised with them every day and wrote new words in a small notebook."),
+      MC("How did Thu learn English?", "by talking to tourists and writing new words down", ["at a language school abroad", "by watching films"], reason="She listened to tourists, practiced with them every day and wrote new words in a small notebook."),
       MC("What does Thu do at weekends?", "she works as a guide", ["she goes to school", "she sells food"], reason="asked her to work as a guide at weekends"),
       F("In paragraph 4, which word means 'sometimes'? Type three words.", "every so often", "", "Every so often", sk=RD),
       C("Evidence (2 marks): has Thu been to other countries? Type yes or no, then copy the words that show it.", EV, ["no", "/she has never travelled abroad/i || she has never travelled abroad"], "", "no – “she has never travelled abroad”.", sk=RD),
@@ -473,7 +473,7 @@ GA = [F("Use of English: Who ___ in Da Nang? (live; subject)", "lives", "", "liv
       MC("Use of English: Choose the correct sentence.", "Who speaks Chinese?", ["Who does speak Chinese?", "Who do speaks Chinese?"], reason="subject question")]
 GB = [F("Use of English: Whose father ___ Arabic? (speak; subject)", "speaks", "", "speaks", sk=SQ), F("Use of English: Who ___ you talk to in English? (object)", "do", "", "do", sk=SQ),
       F("Use of English: ___ it was raining, we went out. (surprising contrast)", "Although", "", "Although", sk=CT), F("Use of English: Learning new words ___ easier with songs. (be)", "is", "", "is", sk=GE),
-      F("Use of English: She practises ___ every day. (speak)", "speaking", "", "speaking", sk=GE), F("Use of English: I ___ emojis are useful. (think – opinion)", "think", "", "think", sk=PC),
+      F("Use of English: She practices ___ every day. (speak)", "speaking", "", "speaking", sk=GE), F("Use of English: I ___ emojis are useful. (think – opinion)", "think", "", "think", sk=PC),
       F("Use of English: She ___ very tired today. (feel)", "is feeling|'s feeling", "", "is feeling", sk=PC), F("Use of English: honest → ___", "honesty", "", "honesty", sk=AN),
       F("Use of English: They were over the ___ when they won.", "moon", "", "moon", sk=ID),
       MC("Use of English: Choose the correct sentence.", "Although I was tired, I finished my homework.", ["Although I was tired, but I finished my homework.", "Although I was tired. I finished my homework."], reason="no but")]

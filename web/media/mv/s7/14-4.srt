@@ -360,4 +360,4 @@ Points on the mirror line do not move.
 
 91
 00:05:05,560 --> 00:05:10,950
-Great work! Now practise lesson 14.4 on Camday.
+Great work! Now practice lesson 14.4 on Camday.

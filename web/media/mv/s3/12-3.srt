@@ -272,4 +272,4 @@ Water freezes at 0 degrees.
 
 69
 00:03:12,880 --> 00:03:19,110
-Well done, shining star! Now practise lesson 12.3 on Camday.
+Well done, shining star! Now practice lesson 12.3 on Camday.

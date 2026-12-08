@@ -248,4 +248,4 @@ Rearrange to find a missing length.
 
 63
 00:03:44,230 --> 00:03:49,550
-Great work! Now practise lesson 15.2 on Camday.
+Great work! Now practice lesson 15.2 on Camday.

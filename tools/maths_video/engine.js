@@ -389,7 +389,7 @@
   function outro(spec) {
     const box = div('intro'); stage.append(box); anim(box, [{ opacity: 0 }, { opacity: 1 }], spec.outroStart, 0.5);
     const logo = div('ilogo', `<img src="${spec.logo}">`); box.append(logo); appear(logo, spec.outroStart + 0.2, 0.6, 'scale(.8)');
-    const t = div('ititle', (spec.bye || 'Great work!') + '<br><span style="font-size:30px;font-weight:500">Now practise Lesson ' + spec.lessonId + ' on Camday.</span>'); box.append(t); appear(t, spec.outroStart + 0.6, 0.6);
+    const t = div('ititle', (spec.bye || 'Great work!') + '<br><span style="font-size:30px;font-weight:500">Now practice Lesson ' + spec.lessonId + ' on Camday.</span>'); box.append(t); appear(t, spec.outroStart + 0.6, 0.6);
     if (spec.toc) {   // 7–9: tick off what the video covered
       const l = div('itoc'); box.append(l);
       spec.toc.forEach((c, i) => { const r = div('', `<b>✓</b>${c}`); l.append(r); appear(r, spec.outroStart + 1.1 + i * 0.15, 0.3); });

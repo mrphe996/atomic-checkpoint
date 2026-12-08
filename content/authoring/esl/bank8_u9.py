@@ -86,7 +86,7 @@ P93 = [F("Example: What I love is the melody.\nNow you: ___ I've noticed is that
          [("uses What … is/was", "\\bwhat\\b[^.?!]*\\b(is|was)\\b"), ("uses what twice", "(\\bwhat\\b[\\s\\S]*){2}")],
          "Music helps me a lot when I feel stressed. What I usually do is put on some calm piano music. What surprised me was how quickly I relaxed. My grandmother says music helps her remember what she did when she was young.",
          words=30, sent=(3, 5), sk="Writing", d="VH"),
-       F("Review: ___ I need is more time to practise.", "What", "", "what = the thing that", sk=WH),
+       F("Review: ___ I need is more time to practice.", "What", "", "what = the thing that", sk=WH),
        F("Review: What I love about it ___ the melody.", "is", "", "What … is", sk=WH),
        MC("Review: which sentence is correct?", "What I really like is the rhythm.", ["That I really like is the rhythm.", "Which I really like is the rhythm."], o="O3", skill=WH, reason="what = the thing that."),
        ]
@@ -191,11 +191,11 @@ T69 = L("Track 69 · An autobiography: the prologue", "You will hear the beginni
 L99 = lis([MC("Listen to Track 69. How old was the writer when his life was going to change?", "nine", ["five", "fifteen"], o="O9", skill=AB, reason="I was only nine years old"),
            MC("Listen again. Where was he going?", "to Beijing", ["to Shenyang", "to London"], o="O9", skill=LI, reason="the train to take us to Beijing, my new home"),
            MC("Listen again. How many children would he compete against?", "three thousand", ["fifteen", "eight"], o="O9", skill=LI, reason="I would be competing against three thousand boys and girls")], T69)
-P99 = [F("I had never ___ so many people. (see)", "seen", "", "had never seen", sk=AB), F("I had been ___ since I was four. (practise)", "practising", "", "had been + -ing", sk=AB),
+P99 = [F("I had never ___ so many people. (see)", "seen", "", "had never seen", sk=AB), F("I had been ___ since I was four. (practice)", "practicing", "", "had been + -ing", sk=AB),
        F("An autobiography is written in the ___ person.", "first", "", "first person", sk=AB), F("Type the word: the person who leads an orchestra.", "conductor|a conductor|the conductor", "c…", "conductor", sk="Vocabulary"),
        W("Write the opening of your own autobiography (6–8 sentences): an important moment in your life. Use the past simple, the past perfect and the past perfect continuous.",
          [("uses the past perfect", "\\bhad (never |already |just )?\\w+(ed|en|n|t|ne)\\b"), ("uses the past perfect continuous", "\\bhad been \\w+ing\\b")],
-         "I was ten when I walked onto the stage for my first school concert. I had never sung in front of so many people. For weeks, I had been practising the song in my bedroom every evening. My little brother had heard it so many times that he knew all the words. When the music started, my legs were shaking. Then I saw my grandmother smiling in the front row. I took a deep breath and began to sing. From that night on, I knew music would always be part of my life.",
+         "I was ten when I walked onto the stage for my first school concert. I had never sung in front of so many people. For weeks, I had been practicing the song in my bedroom every evening. My little brother had heard it so many times that he knew all the words. When the music started, my legs were shaking. Then I saw my grandmother smiling in the front row. I took a deep breath and began to sing. From that night on, I knew music would always be part of my life.",
          words=50, sent=(6, 10), sk="Writing", d="VH")]
 BANK_99 = {"r": L99 + P99[:4], "p": P99[4:]}
 
@@ -309,7 +309,7 @@ READ = {
              [F("Paragraph 2: “I had ___ drumming on his old plastic buckets since I was four”. Type one word.", "been", "", "had been + -ing", sk=AB),
               F("Paragraph 1: “I had never ___ so many red seats”. Type one word.", "seen", "", "had never seen", sk=AB)],
              W2("Read to write: write two sentences about something you had never done before an important day.", [("uses had never", "\\bhad never\\b"), ("writes two sentences", "[.!?][\\s\\S]*[.!?]")],
-                "Before my first swimming race, I had never swum in a big pool. I had been practising in the river near my house.")),
+                "Before my first swimming race, I had never swum in a big pool. I had been practicing in the river near my house.")),
 }
 
 STOPS = {
@@ -427,7 +427,7 @@ GA = [F("Use of English: I'm not so keen ___ classical music.", "on", "", "on", 
 GB = [F("Use of English: I prefer folk music ___ pop.", "to", "", "to", sk=LD), F("Use of English: Her parents are proud ___ her.", "of", "", "of", sk=AP),
       F("Use of English: Music helps you say ___ you feel.", "what", "", "what", sk=WH), F("Use of English: 'I don't like it.' '___ do I.'", "Neither", "", "Neither", sk=PS),
       F("Use of English: The study ___ that people recognised lullabies. (find)", "found", "", "found", sk=RR), F("Use of English: I wonder why they ___ black. (wear)", "wear", "", "wear", sk=IQ),
-      F("Use of English: Calm music helps me ___ concentrate.", "to", "", "to", sk=PW), F("Use of English: I had been ___ for years. (practise)", "practising", "", "practising", sk=AB),
+      F("Use of English: Calm music helps me ___ concentrate.", "to", "", "to", sk=PW), F("Use of English: I had been ___ for years. (practice)", "practicing", "", "practicing", sk=AB),
       F("Use of English: Do you know ___ she plays the piano? (yes/no)", "if|whether", "", "if", sk=IQ),
       MC("Use of English: Choose the correct sentence.", "I don't mind listening to jazz.", ["I don't mind listen to jazz.", "I don't mind to listening jazz."], reason="don't mind + -ing")]
 

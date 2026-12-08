@@ -140,7 +140,7 @@ The first ride on the roller coaster was terrifying.
 
 36
 00:02:12,280 --> 00:02:16,780
-If you practise every day, you will achieve your goal.
+If you practice every day, you will achieve your goal.
 
 37
 00:02:16,830 --> 00:02:17,570
@@ -640,4 +640,4 @@ Now go to Practice.
 
 161
 00:08:50,830 --> 00:08:57,390
-Well done, shining star! Now practise lesson 1.4 on Camday.
+Well done, shining star! Now practice lesson 1.4 on Camday.

@@ -220,4 +220,4 @@ A pull moves something towards you.
 
 56
 00:02:01,990 --> 00:02:08,990
-Well done, shining star! Now practise lesson 4.1 on Camday.
+Well done, shining star! Now practice lesson 4.1 on Camday.

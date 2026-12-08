@@ -252,4 +252,4 @@ The diagonals of a parallelogram cross at their midpoints.
 
 64
 00:03:26,210 --> 00:03:31,590
-Great work! Now practise lesson 14.2 on Camday.
+Great work! Now practice lesson 14.2 on Camday.

@@ -74,14 +74,14 @@ with sync_playwright() as p:
     go(pg, 'test'); ok(h(pg) == '#signin', '1f Unit Test needs an account when logged out')
 
     # ---------- 1g. guest mode ----------
-    go(pg, 'home'); pg.click('[data-step="practise"]'); pg.click('.lp-qb .lp-opt >> nth=2'); pg.wait_for_timeout(200)
+    go(pg, 'home'); pg.click('[data-step="practice"]'); pg.click('.lp-qb .lp-opt >> nth=2'); pg.wait_for_timeout(200)
     ok('Correct' in pg.inner_text('.lp-fbbox'), '1f2 Visitors can answer demo questions on the home page without signing in')
     pg.click('[data-step="test"]'); pg.click('#demoStartTest')
     for i in [1, 2, 0]: pg.click(f'.lp-test .lp-opt >> nth={i}'); pg.click('#demoTNext'); pg.wait_for_timeout(150)
     ok(pg.inner_text('#demoScore') == '100%', '1f3 Mini test in the demo box gives a score')
     pg.click('#heroGuest'); pg.wait_for_function("location.hash==='#v-3-1'"); pg.wait_for_timeout(400)
     ok(pg.evaluate('Core.S.guest') and pg.query_selector('#signUpLink') is not None, '1g Guest starts topic 3.1 straight away with a Sign-up button in the header')
-    go(pg, 'ex-3-1'); ok(pg.query_selector('#guestWall') is None and 'part of the full' not in txt(pg), '1h Guest can practise 3.1')
+    go(pg, 'ex-3-1'); ok(pg.query_selector('#guestWall') is None and 'part of the full' not in txt(pg), '1h Guest can practice 3.1')
     pg.evaluate("(()=>{const st=Core.cur(); const q=Core.sec('3.1').req[0]; st.items[q.id]={done:true,ok:true,tries:1,score:1}; Core.persist(); Core.flush();})()"); pg.wait_for_timeout(300)
     ok(pg.evaluate('Core.streak(Core.cur())') == 1, '1i Guest activity starts a 1-day streak')
     ok(pg.evaluate("!!localStorage.getItem('atomic.guest.v1')"), '1j Guest progress is kept in this browser')
@@ -130,7 +130,7 @@ with sync_playwright() as p:
     go(pg, 'plans'); pg.wait_for_selector('#plans [data-course="7"]'); pg.click('#plans [data-course="7"]'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(600)
     ok(not pg.evaluate('Core.freeMode()') and pg.evaluate('Core.C.sections[0].prac.length') > 0, '3e Buying again opens everything')
     ok(not pg.evaluate("Core.secLock(Core.cur(), Core.sec('3.2')) && Core.secLock(Core.cur(), Core.sec('3.2')).paywall"), '3f No paywall on a bought course')
-    go(pg, 'profile'); pg.click('#sim3-1'); pg.wait_for_timeout(800)   # tester tool: section 3.1 watched and done (the next steps practise in it)
+    go(pg, 'profile'); pg.click('#sim3-1'); pg.wait_for_timeout(800)   # tester tool: section 3.1 watched and done (the next steps practice in it)
 
     # ---------- 4. report a problem ----------
     go(pg, 'ex-3-1'); pg.click('#reportQ'); pg.fill('.modal textarea', 'The diagram label looks wrong'); pg.click('.modal .btn.primary'); pg.wait_for_timeout(500)

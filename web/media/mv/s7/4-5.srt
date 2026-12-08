@@ -424,4 +424,4 @@ And a decimal is a division.
 
 107
 00:04:46,110 --> 00:04:52,030
-Great work! Now practise lesson 4.5 on Camday.
+Great work! Now practice lesson 4.5 on Camday.

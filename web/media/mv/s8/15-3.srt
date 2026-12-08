@@ -232,4 +232,4 @@ Rearrange to find a missing length.
 
 59
 00:03:48,840 --> 00:03:54,230
-Great work! Now practise lesson 15.3 on Camday.
+Great work! Now practice lesson 15.3 on Camday.

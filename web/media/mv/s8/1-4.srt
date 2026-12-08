@@ -336,4 +336,4 @@ And the rules only work when the bases are the same.
 
 85
 00:04:45,060 --> 00:04:50,190
-Great work! Now practise lesson 1.4 on Camday.
+Great work! Now practice lesson 1.4 on Camday.

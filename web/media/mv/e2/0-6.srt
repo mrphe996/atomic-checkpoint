@@ -236,4 +236,4 @@ For example: It is sunny today.
 
 60
 00:02:34,810 --> 00:02:41,750
-Well done, shining star! Now practise lesson 5.1 on Camday.
+Well done, shining star! Now practice lesson 5.1 on Camday.

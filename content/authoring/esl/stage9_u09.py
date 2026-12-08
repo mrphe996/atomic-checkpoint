@@ -312,7 +312,7 @@ g Minh ___ at his plate and said nothing. (look for a long time) | stared | stai
 g Father ___ and put down his chopsticks. (breathe out loudly) | sighed | sigh, signed | sigh
 g “Cooking is not a real job,” he ___ quietly. | said | told, say | said
 g A professional cook is a ___. | chef | chief, chefe | chef
-g He practised cooking ___, without his parents knowing. | secretly | secretely, secretley | secretly
+g He practiced cooking ___, without his parents knowing. | secretly | secretely, secretley | secretly
 g Grandma ___ him to follow his dream. | encouraged | encouradged, encourage | encourage
 g He felt ___ when his father didn't taste the soup. | disappointed | dissapointed, disapointed | disappointed
 g A person who designs bridges is an ___. | engineer | enginer, engeneer | engineer

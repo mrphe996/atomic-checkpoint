@@ -208,4 +208,4 @@ For example: A dog rescued a boy from the river.
 
 53
 00:03:19,630 --> 00:03:26,830
-Well done, shining star! Now practise lesson 4.1 on Camday.
+Well done, shining star! Now practice lesson 4.1 on Camday.

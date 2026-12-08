@@ -436,7 +436,7 @@ GB = [F("Use of English: Birds look for food ___ they are flying.", "while", "",
 def writing_set():
     q27 = W("Q27 (2 marks). Write ONE sentence about something you have been doing this week. Use the present perfect continuous.",
             [("uses have / has been + -ing", "\\b(have|has|'ve|'s) been \\w+ing\\b"), ("adds detail", "\\b\\w+\\b[\\s\\S]{15,}")],
-            "I've been practising the guitar every evening this week.", words=6, sent=(1, 1), o="O3", hint="I've been … -ing …")
+            "I've been practicing the guitar every evening this week.", words=6, sent=(1, 1), o="O3", hint="I've been … -ing …")
     q28 = W("Q28 (2 marks). Write TWO sentences about zoos: one with a verb + preposition (approve of, suffer from, specialise in …) and one with whereas or however.",
             [("verb + preposition", "\\b(approve of|agree with|suffer from|depend on|specialise in|succeed in|protect \\w+ from|respond to)\\b"), ("contrast word", "\\b(whereas|however|while|on the other hand)\\b")],
             "Some zoos specialise in breeding rare animals. However, many animals suffer from boredom in small cages.", words=14, sent=(2, 2), o="O6", hint="… specialise in … · However, …")

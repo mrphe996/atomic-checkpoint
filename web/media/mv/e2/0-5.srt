@@ -224,4 +224,4 @@ For example: I've got some apples.
 
 57
 00:02:35,690 --> 00:02:43,670
-Well done, shining star! Now practise lesson 4.2 on Camday.
+Well done, shining star! Now practice lesson 4.2 on Camday.

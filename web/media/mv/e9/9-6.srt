@@ -496,7 +496,7 @@ About, with, from, to.
 
 125
 00:06:00,610 --> 00:06:02,000
-No rule, so practise.
+No rule, so practice.
 
 126
 00:06:02,050 --> 00:06:03,860
@@ -504,4 +504,4 @@ Now go to Practice.
 
 127
 00:06:03,910 --> 00:06:09,030
-Great work! Now practise lesson 9.6 on Camday.
+Great work! Now practice lesson 9.6 on Camday.

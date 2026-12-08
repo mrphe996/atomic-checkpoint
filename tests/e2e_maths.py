@@ -39,7 +39,7 @@ with sync_playwright() as p:
     pg.click('#readerClose')
     # practice: a typed answer survives opening the notes
     pg.evaluate("location.hash='ex-2-3'"); pg.wait_for_timeout(1500)
-    pg.click('#lv-prac'); pg.wait_for_timeout(500)   # Maths practises in the full-screen practice room
+    pg.click('#lv-prac'); pg.wait_for_timeout(500)   # Maths practices in the full-screen practice room
     ok(pg.query_selector('#lv-more') is not None, 'M12 Maths practice room has a More practice level')
     i = pg.evaluate("Core.sec('2.3').prac.findIndex(q => q.type === 'expr')")
     pg.locator('.fqs .fq').nth(i).click(); pg.wait_for_timeout(400)

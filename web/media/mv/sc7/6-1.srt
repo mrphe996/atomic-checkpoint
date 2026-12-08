@@ -424,4 +424,4 @@ The particles never change size.
 
 107
 00:05:23,260 --> 00:05:29,190
-Great work! Now practise lesson 6.1 on Camday.
+Great work! Now practice lesson 6.1 on Camday.

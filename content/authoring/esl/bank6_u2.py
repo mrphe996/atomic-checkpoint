@@ -25,7 +25,7 @@ L21 = [PIC("Listen to Track 11. Which sport does speaker 1 talk about?", "footba
 I1 = C("Example: If you train, you'll win. Now you:", "If you {0} (eat) well, you {1} (have) more energy.", ["eat", "will have"],
        "if + present simple, then will + verb.", "If you eat well, you will (you'll) have more energy.", (("will eat", "After if we use the present simple, not will."), ("have", "The result needs will: you will have.")), sk=IF, o="O2")
 I2 = F("If it ___ (rain), the match will stop.", "rains", "it → present simple with -s.", "If it rains, … : if + present simple.", (("will rain", "After if we use the present simple, not will."), ("rain", "it rains: he/she/it + s.")), sk=IF, o="O2")
-I3 = F("You ___ (not / win) unless you practise.", "will not win", "The result is negative: will not / won't + verb.", "You won't win unless you practise.", (("do not win|don't win", "This is the result in the future: won't + verb."),), sk=IF, o="O2")
+I3 = F("You ___ (not / win) unless you practice.", "will not win", "The result is negative: will not / won't + verb.", "You won't win unless you practice.", (("do not win|don't win", "This is the result in the future: won't + verb."),), sk=IF, o="O2")
 I4 = F("___ you drink water, you'll get tired. (= if you don't)", "unless", "Which word means 'if … not'?", "Unless you drink water, you'll get tired.", (("if", "With if the sentence says water makes you tired! Which word means if not?"),), sk=IF, o="O2")
 I5 = C("Complete.", "If Leo {0} (miss) the bus, he {1} (be) late for the race.", ["misses", "will be"], "if + present simple (he → -es); result: will + verb.", "If Leo misses the bus, he will be late.", (("will miss", "After if use the present simple."),), sk=IF, o="O2")
 I6 = F("Find the mistake. Type the whole sentence correctly: “If she will train hard, she will win.”", "If she trains hard, she will win|If she trains hard she will win", "Look at the verb after if.", "If she trains hard, she will win.", sk=IF, o="O2", d="H")
@@ -117,7 +117,7 @@ RB = [MC("When do Omar and Lina go swimming?", "on Tuesdays at six in the mornin
 GA = [F("If you ___ (train) every day, you'll get faster.", "train", "", "if + present simple", sk=IF, o="O2"),
       F("Unless she ___ (eat) breakfast, she'll feel weak.", "eats", "", "unless + present simple", sk=IF, o="O2"),
       F("If it snows, the race ___ (not / start) on time.", "will not start", "", "won't start", sk=IF, o="O2"),
-      F("Type the whole sentence correctly: “If you will practise, you will win.”", "If you practise, you will win|If you practise you will win|If you practise, you'll win", "", "If you practise, you will win.", sk=IF, o="O2"),
+      F("Type the whole sentence correctly: “If you will practice, you will win.”", "If you practice, you will win|If you practice you will win|If you practice, you'll win", "", "If you practice, you will win.", sk=IF, o="O2"),
       F("You ___ to wear a helmet on your bike. (it is necessary)", "need", "", "need to", sk=ADV, o="O3"),
       F("You ___ eat a big meal before you swim. (strong advice: don't!)", "mustn't|must not", "", "mustn't", sk=ADV, o="O3"),
       F("Type the whole sentence correctly: “You should to drink water.”", "You should drink water", "", "should + verb", sk=ADV, o="O3"),
@@ -125,7 +125,7 @@ GA = [F("If you ___ (train) every day, you'll get faster.", "train", "", "if + p
       MC("Choose the correct sentence.", "He has played for City since 2020.", ["He played for City since 2020.", "He has played for City in 2020."], o="O4", reason="since + present perfect"),
       MC("Choose the correct sentence.", "Unless you hurry, you'll miss the bus.", ["Unless you don't hurry, you'll miss the bus.", "Unless you will hurry, you miss the bus."], o="O2", reason="unless = if not")]
 GB = [F("If you ___ (stretch) after exercise, your muscles won't hurt.", "stretch", "", "if + present simple", sk=IF, o="O2"),
-      F("Unless he ___ (practise), he won't get into the team.", "practises|practices", "", "unless + present simple, he + -s", sk=IF, o="O2"),
+      F("Unless he ___ (practice), he won't get into the team.", "practices|practices", "", "unless + present simple, he + -s", sk=IF, o="O2"),
       F("If we win today, we ___ (play) in the final.", "will play", "", "will + verb", sk=IF, o="O2"),
       F("Type the whole sentence correctly: “You won't win unless you don't train.”", "You won't win unless you train|You will not win unless you train", "", "unless = if not", sk=IF, o="O2"),
       F("You ___ bring a water bottle. (it's a good idea)", "should", "", "should", sk=ADV, o="O3"),
@@ -138,7 +138,7 @@ GB = [F("If you ___ (stretch) after exercise, your muscles won't hurt.", "stretc
 
 def WS():
     return [W("Q27 (2 marks). Give a friend advice before a big match: write ONE sentence with should or need to.",
-              [("advice with should + verb or need to + verb", "\\bshould\\s+(?!to\\b)\\w+|\\bneed(s)?\\s+to\\s+\\w+"), ("the advice makes sense for a match", "sleep|eat|drink|warm|stretch|train|practise|practice|rest|water|early|kit|boots|shoes|ball")],
+              [("advice with should + verb or need to + verb", "\\bshould\\s+(?!to\\b)\\w+|\\bneed(s)?\\s+to\\s+\\w+"), ("the advice makes sense for a match", "sleep|eat|drink|warm|stretch|train|practice|practice|rest|water|early|kit|boots|shoes|ball")],
               "You should go to bed early the night before the match.", words=5, sent=(1, 1), o="O3"),
             W("Q28 (2 marks). Write ONE sentence about training with unless.",
               [("uses unless + present simple", "\\bunless\\s+\\w+\\s+(?!will\\b)\\w+"), ("the result uses will / won't", "\\b(will|won['’]t|'ll)\\b")],

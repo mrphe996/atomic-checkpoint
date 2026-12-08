@@ -320,4 +320,4 @@ Use known facts, and move the decimal point.
 
 81
 00:04:34,220 --> 00:04:39,270
-Great work! Now practise lesson 4.2 on Camday.
+Great work! Now practice lesson 4.2 on Camday.

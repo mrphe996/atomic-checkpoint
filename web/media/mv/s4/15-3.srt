@@ -296,4 +296,4 @@ A number can pass lots of tests!
 
 75
 00:02:15,020 --> 00:02:19,390
-Well done, shining star! Now practise lesson 15.3 on Camday.
+Well done, shining star! Now practice lesson 15.3 on Camday.

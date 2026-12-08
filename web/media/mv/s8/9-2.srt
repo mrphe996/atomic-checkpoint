@@ -300,4 +300,4 @@ Link the rule to the pattern.
 
 76
 00:03:50,330 --> 00:03:55,470
-Great work! Now practise lesson 9.2 on Camday.
+Great work! Now practice lesson 9.2 on Camday.

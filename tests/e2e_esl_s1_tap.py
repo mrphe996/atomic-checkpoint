@@ -1,4 +1,4 @@
-"""ESL Stage 1 (course 21): Practise is one listen-and-tap room (book audio, read, say) and the Unit Test is tap-only."""
+"""ESL Stage 1 (course 21): Practice is one listen-and-tap room (book audio, read, say) and the Unit Test is tap-only."""
 import os
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
@@ -18,9 +18,9 @@ with sync_playwright() as p:
     home_ws = pg.query_selector_all('a[href^="#ws-"]')
     pg.evaluate("location.hash='v-1-1'"); pg.wait_for_timeout(1500)
     ok(not home_ws and not pg.query_selector_all('a[href^="#ws-"]'), 'S0b No Worksheet links in Stage 1 (dashboard, lesson page)')
-    ok(pg.query_selector('#wordPractice') is None, 'S0 The Watch page has no write-the-word practice (Stage 1 practises by tapping)')
+    ok(pg.query_selector('#wordPractice') is None, 'S0 The Watch page has no write-the-word practice (Stage 1 practices by tapping)')
     pg.evaluate("(async()=>{ if (Core.STAGE !== 21) await Core.switchStage(21); Core.sec('1.0').req.forEach(q => delete Core.cur().items[q.id]); location.hash='ex-1-0'; })()"); pg.wait_for_timeout(2500)
-    ok(pg.query_selector('.tp-room .tp-play') is not None and pg.query_selector('.froom') is None, 'S1 Practise opens the listen-and-tap room')
+    ok(pg.query_selector('.tp-room .tp-play') is not None and pg.query_selector('.froom') is None, 'S1 Practice opens the listen-and-tap room')
     req = pg.evaluate("Core.sec('1.0').req.map(q => ({part: q.tap.part, ok: (q.options||[]).findIndex(o => o.ok), audio: q.audio || '', show: q.tap.show || ''}))")
     ok({r['part'] for r in req} == {'listen', 'read', 'gram', 'speak'} and all(r['audio'].startswith('cup:ge1/') for r in req if r['part'] == 'listen'), f'S2 The round has listen (book audio), read, grammar and say items ({len(req)})')
     ok(pg.query_selector('.tp-tools .tp-x') is not None and pg.query_selector('.tp-tools .tp-music') is not None and pg.is_hidden('.tp-hint'), 'S8a The room has X and music buttons; no hint before the start')

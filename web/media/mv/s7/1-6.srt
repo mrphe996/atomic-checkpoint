@@ -376,4 +376,4 @@ To estimate a square root, use the square numbers on either side.
 
 95
 00:04:44,840 --> 00:04:50,870
-Great work! Now practise lesson 1.6 on Camday.
+Great work! Now practice lesson 1.6 on Camday.

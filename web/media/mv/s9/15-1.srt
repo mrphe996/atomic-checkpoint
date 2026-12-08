@@ -188,4 +188,4 @@ Use the same axes, and a key.
 
 48
 00:02:41,920 --> 00:02:47,270
-Great work! Now practise lesson 15.1 on Camday.
+Great work! Now practice lesson 15.1 on Camday.

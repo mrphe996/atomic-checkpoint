@@ -288,4 +288,4 @@ Don't subtract times like normal numbers.
 
 73
 00:04:16,460 --> 00:04:23,950
-Well done, shining star! Now practise lesson 16.1 on Camday.
+Well done, shining star! Now practice lesson 16.1 on Camday.

@@ -216,4 +216,4 @@ In the x-axis, the y number changes sign.
 
 55
 00:02:47,490 --> 00:02:54,270
-Well done, shining star! Now practise lesson 17.2 on Camday.
+Well done, shining star! Now practice lesson 17.2 on Camday.

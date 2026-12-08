@@ -290,7 +290,7 @@ VIDEOS["6.3"] = [
        S("A capital letter always starts a new symbol. C o is one symbol: the metal cobalt, an element. C O has two capitals, so two symbols: carbon and oxygen joined. That is carbon monoxide, a poisonous gas.",
          T("one symbol: **cobalt**, an element", x=200, y=290, w=440, color=GREEN, on="cobalt"), T("two symbols: **carbon + oxygen**", x=760, y=290, w=440, color=RED, on="carbon and oxygen"), T("a capital letter starts a new symbol", x=200, y=420, w=900, on="capital letter always"))),
     SC("idea", "Count the atoms",
-       S("Let's practise reading formulae. One molecule of oxygen, O 2. One molecule of phosphorus, P 4. One of sulfur, S 8. And one atom of helium, H e, on its own.",
+       S("Let's practice reading formulae. One molecule of oxygen, O 2. One molecule of phosphorus, P 4. One of sulfur, S 8. And one atom of helium, H e, on its own.",
          *BX("c1", ["O2"], 60, 170, w=260, n=2, title="O₂"), *BX("c2", ["P4"], 360, 170, w=260, n=2, title="P₄", at=3.0), *BX("c3", ["S8"], 660, 170, w=260, n=2, title="S₈", at=6.0), *BX("c4", ["He"], 960, 170, w=260, n=2, title="He", at=9.5)),
        ASK("s7u06v3k7", "Your turn. Match each formula to the number of atoms in one particle. Pause the video and match them.", "Match each formula to the number of atoms in one particle.")),
     SC("summary", "Back to the building blocks",

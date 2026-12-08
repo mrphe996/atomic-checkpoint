@@ -224,4 +224,4 @@ For example: There is a library.
 
 57
 00:02:38,090 --> 00:02:44,070
-Well done, shining star! Now practise lesson 2.1 on Camday.
+Well done, shining star! Now practice lesson 2.1 on Camday.

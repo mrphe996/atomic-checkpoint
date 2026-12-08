@@ -196,4 +196,4 @@ Count back, and do not count the start number.
 
 50
 00:02:15,320 --> 00:02:23,190
-Well done, shining star! Now practise lesson 4.1 on Camday.
+Well done, shining star! Now practice lesson 4.1 on Camday.

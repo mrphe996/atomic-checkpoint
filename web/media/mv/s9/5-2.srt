@@ -216,4 +216,4 @@ Rearrange to find N.
 
 55
 00:03:17,800 --> 00:03:22,870
-Great work! Now practise lesson 5.2 on Camday.
+Great work! Now practice lesson 5.2 on Camday.

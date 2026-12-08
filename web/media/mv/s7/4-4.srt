@@ -424,4 +424,4 @@ Estimate first, and check by multiplying.
 
 107
 00:04:43,700 --> 00:04:49,590
-Great work! Now practise lesson 4.4 on Camday.
+Great work! Now practice lesson 4.4 on Camday.

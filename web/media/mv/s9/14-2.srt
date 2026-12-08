@@ -216,4 +216,4 @@ Check for open faces.
 
 55
 00:03:03,060 --> 00:03:08,390
-Great work! Now practise lesson 14.2 on Camday.
+Great work! Now practice lesson 14.2 on Camday.

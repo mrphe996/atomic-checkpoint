@@ -280,4 +280,4 @@ A large difference over many trials suggests bias.
 
 71
 00:04:52,280 --> 00:04:57,670
-Great work! Now practise lesson 13.2 on Camday.
+Great work! Now practice lesson 13.2 on Camday.

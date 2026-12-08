@@ -356,4 +356,4 @@ On a grid, multiply both the across move and the up move.
 
 90
 00:05:13,850 --> 00:05:19,190
-Great work! Now practise lesson 14.6 on Camday.
+Great work! Now practice lesson 14.6 on Camday.

@@ -388,4 +388,4 @@ The lines x equals a and y equals b cross at the point a, b.
 
 98
 00:04:21,390 --> 00:04:27,590
-Great work! Now practise lesson 11.3 on Camday.
+Great work! Now practice lesson 11.3 on Camday.

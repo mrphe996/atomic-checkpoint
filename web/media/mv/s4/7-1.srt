@@ -308,4 +308,4 @@ And a divided by b is a over b.
 
 78
 00:02:25,380 --> 00:02:29,590
-Well done, shining star! Now practise lesson 7.1 on Camday.
+Well done, shining star! Now practice lesson 7.1 on Camday.

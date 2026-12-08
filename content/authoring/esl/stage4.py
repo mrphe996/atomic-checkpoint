@@ -314,7 +314,7 @@ W script | the written words of a play | 📜
 W scene | one part of a play in one place | 🎬
 W stage directions | words in brackets telling actors what to do | ↪️
 W audience | the people who watch a play | 👥
-W rehearse | practise a play before the show | 🔁
+W rehearse | practice a play before the show | 🔁
 W costume | the clothes an actor wears in a play | 🎭
 G must / mustn't | Use ‘must’ for things that are necessary. Use ‘mustn't’ for things that are not allowed. | Actors must learn their lines. / You mustn't talk during the show.
 g Actors ___ learn their lines before the show. | must | mustn't, musts | Necessary: must.

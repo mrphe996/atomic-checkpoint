@@ -380,4 +380,4 @@ Always count between matching corners.
 
 96
 00:05:04,010 --> 00:05:09,390
-Great work! Now practise lesson 14.3 on Camday.
+Great work! Now practice lesson 14.3 on Camday.

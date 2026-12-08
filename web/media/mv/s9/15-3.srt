@@ -196,4 +196,4 @@ Compare medians and ranges.
 
 50
 00:02:57,980 --> 00:03:03,390
-Great work! Now practise lesson 15.3 on Camday.
+Great work! Now practice lesson 15.3 on Camday.

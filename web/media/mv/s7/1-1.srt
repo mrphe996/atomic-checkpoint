@@ -340,4 +340,4 @@ And the difference between two numbers is the bigger one minus the smaller one, 
 
 86
 00:04:31,590 --> 00:04:37,590
-Great work! Now practise lesson 1.1 on Camday.
+Great work! Now practice lesson 1.1 on Camday.

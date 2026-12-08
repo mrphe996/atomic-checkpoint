@@ -212,4 +212,4 @@ At least one is 1 minus P of none.
 
 54
 00:02:56,560 --> 00:03:01,990
-Great work! Now practise lesson 12.3 on Camday.
+Great work! Now practice lesson 12.3 on Camday.

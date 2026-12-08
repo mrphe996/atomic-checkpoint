@@ -208,4 +208,4 @@ Food, fuel and batteries store energy.
 
 53
 00:02:40,390 --> 00:02:48,030
-Well done, shining star! Now practise lesson 2.2 on Camday.
+Well done, shining star! Now practice lesson 2.2 on Camday.

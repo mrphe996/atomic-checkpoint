@@ -317,7 +317,7 @@ READ = {
              [["novel", "a long story in a book"], ["violin", "a musical instrument with strings"], ["monitor", "a student with a special job in class"], ["welcome", "happy to see someone"]],
              "As you read, find where the writer uses quite.",
              MC("What is the purpose of the profile?", "to introduce the writer for a school interview", ["to sell a violin", "to describe a holiday"], o="O7", skill=RD, reason="It's a personal profile."),
-             [ev(MC("How does the writer practise English?", "by reading short novels", ["by watching cartoons", "with a private teacher"], o="O7", skill=RD, reason="Paragraph 1."), 1),
+             [ev(MC("How does the writer practice English?", "by reading short novels", ["by watching cartoons", "with a private teacher"], o="O7", skill=RD, reason="Paragraph 1."), 1),
               EVQ("Which paragraph is about a responsibility?", 3, 5, "Paragraph 3."),
               ev(MC("Why is the writer proud of being class monitor?", "they help new students feel welcome", ["they can leave early", "they get a prize"], o="O7", skill=RD, reason="Paragraph 3."), 3),
               ev(MC("What job might the writer do?", "doctor", ["architect", "musician"], o="O7", skill=RD, reason="Paragraph 5."), 5)],

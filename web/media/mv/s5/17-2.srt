@@ -276,4 +276,4 @@ They don't work for subtract or divide.
 
 70
 00:04:03,660 --> 00:04:10,710
-Well done, shining star! Now practise lesson 17.2 on Camday.
+Well done, shining star! Now practice lesson 17.2 on Camday.

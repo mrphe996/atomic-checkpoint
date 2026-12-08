@@ -220,4 +220,4 @@ Negative y is down.
 
 56
 00:02:42,660 --> 00:02:49,230
-Well done, shining star! Now practise lesson 17.1 on Camday.
+Well done, shining star! Now practice lesson 17.1 on Camday.

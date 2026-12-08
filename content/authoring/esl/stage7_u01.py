@@ -316,7 +316,7 @@ p subjects and homework | subject; science; maths; english; history; homework
 p progress and marks | marks; done well; progress; good marks; haven't done so well
 p after-school activities | joined; club; team; band; played
 p a conclusion | all in all; to sum up; i've enjoyed; i've learned
-M My first few weeks at Oak Park School have gone well. At first, I was nervous and I got lost twice, but now I know my way around. My favourite subject is geography, because we've studied volcanoes and we've made a model of one. We've had quite a lot of homework in maths, but not much in music. I've had good marks in English and science. I haven't done so well in French yet, so I'm practising new words every evening. I've joined the drama club and I've played table tennis at lunchtime. All in all, I've enjoyed my first term. I've learned a lot and I've made some good friends.
+M My first few weeks at Oak Park School have gone well. At first, I was nervous and I got lost twice, but now I know my way around. My favourite subject is geography, because we've studied volcanoes and we've made a model of one. We've had quite a lot of homework in maths, but not much in music. I've had good marks in English and science. I haven't done so well in French yet, so I'm practicing new words every evening. I've joined the drama club and I've played table tennis at lunchtime. All in all, I've enjoyed my first term. I've learned a lot and I've made some good friends.
 
 L 1.9 | Fiction: a story about giving | Read a traditional-style story, follow time expressions and repeated actions, and explain its moral.
 W generous | happy to give money, time or help to others | 💝

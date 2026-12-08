@@ -276,4 +276,4 @@ Pause the video and match them.
 
 70
 00:03:40,590 --> 00:03:46,550
-Great work! Now practise lesson 9.5 on Camday.
+Great work! Now practice lesson 9.5 on Camday.

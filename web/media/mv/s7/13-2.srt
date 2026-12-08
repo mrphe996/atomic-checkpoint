@@ -344,4 +344,4 @@ The probability of not A is 1 minus the probability of A.
 
 87
 00:04:40,090 --> 00:04:46,270
-Great work! Now practise lesson 13.2 on Camday.
+Great work! Now practice lesson 13.2 on Camday.

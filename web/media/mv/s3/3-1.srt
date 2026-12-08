@@ -300,4 +300,4 @@ And 3 times 4 is 12 tells us 12 divided by 3 is 4.
 
 76
 00:03:14,490 --> 00:03:20,470
-Well done, shining star! Now practise lesson 3.1 on Camday.
+Well done, shining star! Now practice lesson 3.1 on Camday.

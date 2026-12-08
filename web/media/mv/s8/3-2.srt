@@ -332,4 +332,4 @@ Round to 1 significant figure to estimate.
 
 84
 00:04:57,140 --> 00:05:02,270
-Great work! Now practise lesson 3.2 on Camday.
+Great work! Now practice lesson 3.2 on Camday.

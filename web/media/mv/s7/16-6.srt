@@ -416,4 +416,4 @@ Choose the median when there are extreme values.
 
 105
 00:05:07,890 --> 00:05:13,190
-Great work! Now practise lesson 16.6 on Camday.
+Great work! Now practice lesson 16.6 on Camday.

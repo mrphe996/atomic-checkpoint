@@ -227,7 +227,7 @@ BANK_27 = {"r": P27[:7], "p": P27[7:]}
 T18 = L("Track 18 · A history of pictures", "You will hear part of a book about pictures for young people.", "cup:ge8/track18",
         [{"e": "🖌️", "t": "Brushes"}, {"e": "🐦", "t": "A bird"}, {"e": "🍐", "t": "Fruit"}])
 L29 = lis([MC("Listen to Track 18. According to the artist, what makes a mark interesting?", "movement", ["colour", "size"], o="O9", skill=LI, reason="I think it's movement"),
-           MC("Listen again. How did Chinese painters practise?", "by drawing the same images again and again", ["by copying photographs", "by painting with their fingers"], o="O9", skill=LI, reason="by drawing the same images over and over again"),
+           MC("Listen again. How did Chinese painters practice?", "by drawing the same images again and again", ["by copying photographs", "by painting with their fingers"], o="O9", skill=LI, reason="by drawing the same images over and over again"),
            MC("Listen again. What did Muqi paint in the 13th century?", "six pieces of fruit", ["a bird", "a mountain"], o="O9", skill=LI, reason="six pieces of fruit with ink on silk")], T18)
 P29 = [F("The picture ___ a mouse wedding.", "shows", "", "shows", sk=DP), F("___ the centre, there is a mouse on a horse.", "In", "", "in the centre", sk=DP),
        F("In the ___, there are some trees. (behind the main things)", "background", "", "background", sk=DP), F("Type the word: a powder that gives colour.", "pigment|a pigment", "p…", "pigment", sk="Vocabulary"),

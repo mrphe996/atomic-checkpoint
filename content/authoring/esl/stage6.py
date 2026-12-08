@@ -154,13 +154,13 @@ T How to build a talk | advice
 > In the first part, tell your audience the purpose of your talk and catch their attention. You can ask a question, give a surprising fact or show a picture.
 > In the second part, give the background: the person's early life, their work and why they are famous. Put the events in order and use phrases like 'By this time' and 'Since then'.
 > In the last part, explain why you chose this person. Then sum up your talk in one sentence and thank your audience.
-> Before you speak, practise with a partner. Speak slowly, look up from your notes, and remember the ending of words like education and decision: we say 'shun' and 'zhun'.
+> Before you speak, practice with a partner. Speak slowly, look up from your notes, and remember the ending of words like education and decision: we say 'shun' and 'zhun'.
 q How many parts do the best talks have? | three | two, five | The best talks have three clear parts.
 q What should you do in the first part? | give the purpose and catch attention | thank the audience, explain your choice | tell your audience the purpose of your talk and catch their attention
 q Which is a good way to catch attention? | give a surprising fact | read very fast, look at your notes | ask a question, give a surprising fact or show a picture
 q Where does the person's early life belong? | in the second part | in the first part, in the last part | In the second part, give the background
 q What do you do at the very end? | sum up and thank the audience | ask a question, show a picture | sum up your talk in one sentence and thank your audience
-q What should you do before you speak? | practise with a partner | write a longer talk, learn it in one minute | Before you speak, practise with a partner.
+q What should you do before you speak? | practice with a partner | write a longer talk, learn it in one minute | Before you speak, practice with a partner.
 t 'To sum up' belongs at the beginning of a talk. | F | It belongs at the end.
 t A question can catch the attention of an audience. | T | It is one of three ways in the text.
 t The ending of 'education' sounds like 'shun'. | T | -tion is said 'shun'.
@@ -2775,7 +2775,7 @@ M You need an empty plastic bottle, some dry rice, tape and coloured paper. Firs
 L 9.3 | A day out for the arts | Follow a conversation about plans and use present tenses with a future meaning.
 W itinerary | a plan of a journey or a day out | 🗺️
 W exhibition | a show of art or objects for the public | 🖼️
-W workshop | a class where you make or practise something | 🛠️
+W workshop | a class where you make or practice something | 🛠️
 W performance | a show of music, dance or theatre | 🎭
 W gallery | a building where art is shown | 🏛️
 W arrangement | a plan for something to happen | 📋
@@ -2993,7 +2993,7 @@ s challenge | chalenge, challange
 s memorable | memorible, memmorable
 P Write a letter to the next explorers who will start the journey through the Future City. Tell them what you have learned, the best or hardest moment, one piece of advice, and one goal you have for next year. | the next group of explorers | to help and encourage them on their journey | 7-10 | 80
 p opens like a letter | dear
-p says what the writer has learned with the present perfect | (i have|i've) (learned|learnt|improved|become|written|read|discovered|practised)
+p says what the writer has learned with the present perfect | (i have|i've) (learned|learnt|improved|become|written|read|discovered|practiced)
 p describes a moment in the past simple | (the best|the hardest|my favourite) (moment|part|lesson) was; when (i|we)
 p gives advice | you should; don't; remember to; try to; my advice
 p gives a goal for the future | (i'm|i am) going to; i will; i'll; next year; my goal

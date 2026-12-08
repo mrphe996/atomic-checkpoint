@@ -232,4 +232,4 @@ Parallel lines have equal gradients.
 
 59
 00:03:16,850 --> 00:03:22,270
-Great work! Now practise lesson 10.3 on Camday.
+Great work! Now practice lesson 10.3 on Camday.

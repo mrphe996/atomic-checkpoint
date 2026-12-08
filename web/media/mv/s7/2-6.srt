@@ -368,4 +368,4 @@ When you list integers, leave out the boundary values.
 
 93
 00:04:39,440 --> 00:04:45,430
-Great work! Now practise lesson 2.6 on Camday.
+Great work! Now practice lesson 2.6 on Camday.

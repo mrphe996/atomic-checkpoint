@@ -279,7 +279,7 @@ PLAN = {
         ("I've studied English ___ I was six.", "since", "Since plus a point in time.", None),
         ("This year, I've been involved ___ the school play.", "in", "Involved in.", None),
         ("I'd like ___ medicine at university. (study)", "to study", "I'd like to.", None),
-        ("My parents encourage me ___ the piano. (practise)", "to practise", "Encourage plus person plus to.", None),
+        ("My parents encourage me ___ the piano. (practice)", "to practice", "Encourage plus person plus to.", None),
         ("I'm ___ a sociable person.", "quite", "Quite a plus adjective plus noun.", None),
         ("I don't mind ___ after the class plants. (look)", "looking", "Don't mind plus i n g.", None)],
     pairs=[("I'm the **best** at maths.", "I'm **quite good** at maths.", "Which sounds better in a profile?", "B. It sounds modest and polite."),

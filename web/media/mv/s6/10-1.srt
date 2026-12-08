@@ -256,4 +256,4 @@ For a 2-digit number, split it into tens and ones, then add.
 
 65
 00:03:26,010 --> 00:03:32,870
-Well done, shining star! Now practise lesson 10.1 on Camday.
+Well done, shining star! Now practice lesson 10.1 on Camday.

@@ -384,4 +384,4 @@ And always check your units.
 
 97
 00:05:13,020 --> 00:05:18,950
-Great work! Now practise lesson 8.1 on Camday.
+Great work! Now practice lesson 8.1 on Camday.

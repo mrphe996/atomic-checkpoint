@@ -67,12 +67,12 @@ T What makes a champion? | magazine interviews
 > We asked three young athletes from our city what you need to get to the top in their sport.
 > Kim, 14, gymnastics: 'You need agility and strength, of course. But the most important thing is confidence. On the beam, you have to believe you won't fall.'
 > Duc, 15, long-distance running: 'Running ten kilometres takes stamina, but determination is just as important. When your legs hurt, your mind has to keep you going.'
-> Sara, 13, table tennis: 'The ball moves so fast that you need quick reactions and excellent coordination. You also need self-discipline to practise the same shot a hundred times.'
+> Sara, 13, table tennis: 'The ball moves so fast that you need quick reactions and excellent coordination. You also need self-discipline to practice the same shot a hundred times.'
 > All three agreed on one thing: enthusiasm. 'If you don't love your sport,' said Duc, 'you'll never train hard enough to be the best.'
 q What is the most important thing for Kim? | confidence | strength, speed | the most important thing is confidence
 q What does Duc's sport need as well as stamina? | determination | courage, coordination | determination is just as important
 q Why does Sara need quick reactions? | the ball moves very fast | the table is big, she plays outside | The ball moves so fast
-q What helps Sara practise the same shot many times? | self-discipline | enthusiasm, strength | You also need self-discipline
+q What helps Sara practice the same shot many times? | self-discipline | enthusiasm, strength | You also need self-discipline
 q What did all three agree on? | enthusiasm | stamina, courage | All three agreed on one thing: enthusiasm.
 t Kim does gymnastics. | T | Kim, 14, gymnastics
 t Duc runs short sprints. | F | long-distance running

@@ -140,4 +140,4 @@ First, next, then and last tell us the order.
 
 36
 00:01:30,180 --> 00:01:37,790
-Well done, shining star! Now practise lesson 7.1 on Camday.
+Well done, shining star! Now practice lesson 7.1 on Camday.

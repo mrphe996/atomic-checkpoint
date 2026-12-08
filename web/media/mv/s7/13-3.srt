@@ -372,4 +372,4 @@ Over many trials, results far from the expected number suggest bias.
 
 94
 00:05:06,400 --> 00:05:12,550
-Great work! Now practise lesson 13.3 on Camday.
+Great work! Now practice lesson 13.3 on Camday.

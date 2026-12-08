@@ -276,4 +276,4 @@ Use the rule forwards or backwards.
 
 70
 00:04:25,280 --> 00:04:33,030
-Well done, shining star! Now practise lesson 3.1 on Camday.
+Well done, shining star! Now practice lesson 3.1 on Camday.

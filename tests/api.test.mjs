@@ -321,7 +321,7 @@ test('challenge: practice marks one question with its solution, keeps the first 
   const ck = JSON.parse(fs.readFileSync(new URL('../server/private/ch-junior.tests.json', import.meta.url))).papers;
   const q = ck['02'][0], good = q.options.findIndex(o => o.ok), bad = q.options.findIndex(o => !o.ok);
   const call = (b, tok = 'tA') => challenge.handle(req('POST', tok, { learnerId: KID, unit: 'ch-junior', ...b }), f);
-  assert.equal((await call({ action: 'check', form: '02', qid: q.id, answer: good }, 'tB'))[0], 403, 'another parent cannot practise for this child');
+  assert.equal((await call({ action: 'check', form: '02', qid: q.id, answer: good }, 'tB'))[0], 403, 'another parent cannot practice for this child');
   assert.equal((await challenge.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', action: 'state' }), f))[0], 400, 'only challenge papers');
   assert.equal((await call({ action: 'check', form: '01', qid: q.id, answer: good }))[0], 400, 'question must be on that paper');
   const [s1, r1] = await call({ action: 'check', form: '02', qid: q.id, answer: bad });
@@ -331,7 +331,7 @@ test('challenge: practice marks one question with its solution, keeps the first 
   const [, st] = await call({ action: 'state' }); assert.equal(st.done.length, 1); assert.ok(st.solutions[q.id]);
   assert.equal((await call({ action: 'solutions', form: '02' }))[1].error, 'not_taken', 'all solutions only after sitting the paper');
   const sub = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'ch-junior', form: '02', answers: {}, clientKey: 'c1' }), f);
-  assert.equal(sub[0], 409); assert.equal(sub[1].error, 'practised');
+  assert.equal(sub[0], 409); assert.equal(sub[1].error, 'practiced');
   const all = Object.fromEntries(ck['01'].map(x => [x.id, x.options.findIndex(o => o.ok)]));
   const [s3, r3] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'ch-junior', form: '01', answers: all, clientKey: 'c2' }), f);
   assert.equal(s3, 201); assert.equal(r3.attempt.score, 135); assert.equal(T.unit_results.length, 0);

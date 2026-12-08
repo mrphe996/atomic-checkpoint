@@ -95,12 +95,12 @@ W skill | the ability to do something well | 🛠️
 W vocabulary | all the words you know | 📚
 W memory | the ability to remember things | 🧠
 W confident | sure that you can do something | 💪
-G -ing forms as subjects and objects | An -ing form (gerund) can be the subject of a sentence (Learning languages is fun) and then takes a singular verb. It can also be the object after verbs like enjoy, like, love, hate, mind, practise, avoid, finish and spend time. | Speaking another language makes people feel at ease. · Learning new words is easier with songs. · I really enjoy watching French films. · She practises speaking every day.
+G -ing forms as subjects and objects | An -ing form (gerund) can be the subject of a sentence (Learning languages is fun) and then takes a singular verb. It can also be the object after verbs like enjoy, like, love, hate, mind, practice, avoid, finish and spend time. | Speaking another language makes people feel at ease. · Learning new words is easier with songs. · I really enjoy watching French films. · She practices speaking every day.
 g ___ to someone in their own language makes them happy. (speak) | Speaking | Speak, To speaks | -ing as subject
 g Learning new words ___ easier with songs. (be) | is | are, be | -ing subject + singular verb
 g I really enjoy ___ films with subtitles. (watch) | watching | to watch, watch | enjoy + -ing
 g ___ a language takes time. (learn) | Learning | Learn, Learns | -ing as subject
-g She practises ___ English every day. (speak) | speaking | speak, to speak | practise + -ing
+g She practices ___ English every day. (speak) | speaking | speak, to speak | practice + -ing
 g Do you mind ___ in front of the class? (talk) | talking | to talk, talk | mind + -ing
 g ___ music from other countries helps my listening. (listen to) | Listening to | Listen to, To listening | -ing as subject
 g He finished ___ his essay at midnight. (write) | writing | to write, write | finish + -ing

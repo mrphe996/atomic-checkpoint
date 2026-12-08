@@ -160,4 +160,4 @@ A double adds a number to itself.
 
 41
 00:01:45,070 --> 00:01:52,030
-Well done, shining star! Now practise lesson 3.2 on Camday.
+Well done, shining star! Now practice lesson 3.2 on Camday.

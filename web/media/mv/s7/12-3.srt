@@ -360,4 +360,4 @@ A fixed fee means the quantities are not in direct proportion.
 
 91
 00:04:50,860 --> 00:04:57,070
-Great work! Now practise lesson 12.3 on Camday.
+Great work! Now practice lesson 12.3 on Camday.

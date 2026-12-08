@@ -96,12 +96,12 @@ def paragraphs(stage, unit, sec):
     scenes, s = lesson(stage, unit, sec)
     if LV(stage) <= 6:   # primary: every video opens with the same praise line, spoken by the stage's guide
         intro = f"You are a shining star! I'm {(EGUIDE if ESL(stage) else SGUIDE if SCI(stage) else GUIDE)[LV(stage)]}. Stage {LV(stage)} {SUBJ(stage)}. {"Starter" if sec.endswith(".0") else "Lesson " + sec}: {s['title'].replace('×', ' times')}{'' if s['title'][-1] in '?!.' else '.'}"
-        outro = f"Well done, shining star! Now practise {"the Starter" if sec.endswith(".0") else "lesson " + sec} on Camday."
+        outro = f"Well done, shining star! Now practice {"the Starter" if sec.endswith(".0") else "lesson " + sec} on Camday."
     else:
         intro = f"Welcome to Camday. Stage {LV(stage)} {SUBJ(stage)}. Lesson {sec}: {s['title']}{'' if s['title'][-1] in '?!.' else '.'}"
         g = goal(stage, unit, sec)
         if g: intro += f" In this lesson, you will {goal_say(g)} {ROAD['Science' if SCI(stage) else 'Maths']}"   # a short spoken introduction: the goal, then the plan
-        outro = f"Great work! Now practise lesson {sec} on Camday."
+        outro = f"Great work! Now practice lesson {sec} on Camday."
     says = [st["say"] for sc in scenes for st in sc["steps"]]
     old = old_voice(stage, unit, sec)
     if old:   # the old recording: its opening words are the spoken introduction; no new voice is added, so the closing card is silent

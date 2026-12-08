@@ -304,4 +304,4 @@ Name the most specific shape that fits.
 
 77
 00:04:06,070 --> 00:04:11,190
-Great work! Now practise lesson 8.1 on Camday.
+Great work! Now practice lesson 8.1 on Camday.

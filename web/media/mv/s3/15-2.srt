@@ -304,4 +304,4 @@ A Carroll diagram uses a grid with a rule and its not.
 
 77
 00:03:12,130 --> 00:03:18,310
-Well done, shining star! Now practise lesson 15.2 on Camday.
+Well done, shining star! Now practice lesson 15.2 on Camday.

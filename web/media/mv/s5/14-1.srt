@@ -260,4 +260,4 @@ Find missing sides first in compound shapes.
 
 66
 00:03:30,920 --> 00:03:38,310
-Well done, shining star! Now practise lesson 14.1 on Camday.
+Well done, shining star! Now practice lesson 14.1 on Camday.

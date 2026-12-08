@@ -264,4 +264,4 @@ Estimate, and check by adding back.
 
 67
 00:04:06,320 --> 00:04:11,470
-Great work! Now practise lesson 7.3 on Camday.
+Great work! Now practice lesson 7.3 on Camday.

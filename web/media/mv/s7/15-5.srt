@@ -372,4 +372,4 @@ The units are square units.
 
 94
 00:05:34,030 --> 00:05:39,430
-Great work! Now practise lesson 15.5 on Camday.
+Great work! Now practice lesson 15.5 on Camday.

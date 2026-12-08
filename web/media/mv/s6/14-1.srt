@@ -232,4 +232,4 @@ Multiply without the point, then put back the same number of decimal places.
 
 59
 00:02:56,170 --> 00:03:03,070
-Well done, shining star! Now practise lesson 14.1 on Camday.
+Well done, shining star! Now practice lesson 14.1 on Camday.

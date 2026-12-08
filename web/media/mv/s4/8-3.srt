@@ -276,4 +276,4 @@ And clock hours are 30 degrees apart.
 
 70
 00:02:21,640 --> 00:02:25,830
-Well done, shining star! Now practise lesson 8.3 on Camday.
+Well done, shining star! Now practice lesson 8.3 on Camday.

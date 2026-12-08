@@ -352,4 +352,4 @@ Always work out the area in square metres first.
 
 89
 00:05:20,440 --> 00:05:25,830
-Great work! Now practise lesson 15.2 on Camday.
+Great work! Now practice lesson 15.2 on Camday.

@@ -41,7 +41,7 @@ PLAN = {
     finale=dict(title="Use it: why I love my sport", lines=[
         "I love basketball **because** it is fast and exciting.",
         "You **need** a ball and a court, but you **can** play with only two people.",
-        "I practise every evening, **so** I am getting better.",
+        "I practice every evening, **so** I am getting better.",
         "Now say why you love your sport. Use because and so."]),
     recap=[("Because gives a reason, and so gives a result.", "because = why · so = what happens"),
            ("As long as means only if.", "as long as there is space"),

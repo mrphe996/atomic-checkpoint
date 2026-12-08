@@ -308,4 +308,4 @@ Use inequalities to find the first term over a value.
 
 78
 00:04:14,110 --> 00:04:19,150
-Great work! Now practise lesson 9.3 on Camday.
+Great work! Now practice lesson 9.3 on Camday.

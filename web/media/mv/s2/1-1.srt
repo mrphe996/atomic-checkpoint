@@ -180,4 +180,4 @@ In a two-digit number, the first digit is the tens and the second is the ones.
 
 46
 00:01:58,710 --> 00:02:05,430
-Well done, shining star! Now practise lesson 1.1 on Camday.
+Well done, shining star! Now practice lesson 1.1 on Camday.

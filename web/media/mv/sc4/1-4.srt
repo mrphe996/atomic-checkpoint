@@ -204,4 +204,4 @@ Some have a shell or an outside skeleton.
 
 52
 00:02:34,710 --> 00:02:42,190
-Well done, shining star! Now practise lesson 1.4 on Camday.
+Well done, shining star! Now practice lesson 1.4 on Camday.

@@ -308,4 +308,4 @@ Use short division, and watch for a remainder that comes back.
 
 78
 00:04:22,270 --> 00:04:27,430
-Great work! Now practise lesson 7.1 on Camday.
+Great work! Now practice lesson 7.1 on Camday.

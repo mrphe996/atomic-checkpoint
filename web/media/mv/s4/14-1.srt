@@ -284,4 +284,4 @@ Shapes with the same area can have different perimeters!
 
 72
 00:02:33,000 --> 00:02:37,390
-Well done, shining star! Now practise lesson 14.1 on Camday.
+Well done, shining star! Now practice lesson 14.1 on Camday.

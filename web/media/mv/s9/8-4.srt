@@ -204,4 +204,4 @@ Dividing by a fraction less than 1 makes the answer bigger.
 
 52
 00:02:56,320 --> 00:03:01,430
-Great work! Now practise lesson 8.4 on Camday.
+Great work! Now practice lesson 8.4 on Camday.

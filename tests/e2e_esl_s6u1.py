@@ -1,5 +1,5 @@
 """Stage 6 Unit 1 pilot through the student UI: strict typed grammar marking with targeted feedback, listen-and-repeat with no microphone,
-writing drafts that survive a reload, practice by skill with "Practise again", and the four-section Unit Test (29 items, 40 marks)."""
+writing drafts that survive a reload, practice by skill with "Practice again", and the four-section Unit Test (29 items, 40 marks)."""
 import os
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
@@ -84,12 +84,12 @@ with sync_playwright() as p:
         # --- reflection brings back the learner's own wrong answer
         open_q(pg, '1.6', 'more', "q => q.reflect")
         ok('Earlier you wrote' in pg.inner_text('.qcard'), f'F1 {name}: the reflection task shows a sentence the learner got wrong earlier')
-        # --- practice by skill + Practise again
+        # --- practice by skill + Practice again
         reload(pg); pg.evaluate("location.hash='result'"); pg.wait_for_timeout(1500)
         sk = pg.inner_text('#skills') if pg.query_selector('#skills') else ''
         ok('Present perfect' in sk and 'After help' in sk and 'Needs practice' in sk, f'S1 {name}: results show practice by skill (on my own / after help / needs practice)')
         pg.click('#skills button[data-skill="Present perfect"]'); pg.wait_for_timeout(1500)
-        ok(pg.evaluate("location.hash") == '#ex-1-1' and 'has' in pg.inner_text('.qcard'), f'S2 {name}: Practise again opens lesson 1.1 at a present perfect question')
+        ok(pg.evaluate("location.hash") == '#ex-1-1' and 'has' in pg.inner_text('.qcard'), f'S2 {name}: Practice again opens lesson 1.1 at a present perfect question')
         # --- the four-section Unit Test
         reload(pg); pg.evaluate("location.hash='profile'"); pg.wait_for_timeout(1500); pg.click('#simAll'); pg.wait_for_timeout(800)
         pg.evaluate("location.hash='test'"); pg.wait_for_timeout(1500)

@@ -376,4 +376,4 @@ A bigger denominator does not mean a bigger fraction.
 
 95
 00:04:59,630 --> 00:05:05,550
-Great work! Now practise lesson 7.1 on Camday.
+Great work! Now practice lesson 7.1 on Camday.

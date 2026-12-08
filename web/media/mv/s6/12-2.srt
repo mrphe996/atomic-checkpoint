@@ -212,4 +212,4 @@ Find the amount for 1, then multiply.
 
 54
 00:02:41,560 --> 00:02:48,510
-Well done, shining star! Now practise lesson 12.2 on Camday.
+Well done, shining star! Now practice lesson 12.2 on Camday.

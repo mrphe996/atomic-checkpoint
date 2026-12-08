@@ -94,9 +94,9 @@ def topic(c, s, d, objs):
     desc = ' '.join(objs[o]['t'] for o in s['objs'])
     v = f'{fmt(s["video"]["dur"])} · {len(s["stops"])} pause questions'
     tiles = {
-        'done': [('ok', '▶', 'Watch', v + ' ✓'), ('ok', '✓', 'Practise', '30/30 · 8/8 Core'), ('ok', '🖨', 'Worksheet', 'Printed')],
-        'go': [('ok', '▶', 'Watch', v + ' ✓'), ('go', '✎', 'Practise', '12/30 · 5/8 Core<span class="mini"><i style="width:40%"></i></span>'), ('', '🖨', 'Worksheet', 'Print only')],
-        'new': [('', '▶', 'Watch', v), ('', '✎', 'Practise', '0/30 · 0/8 Core'), ('', '🖨', 'Worksheet', 'Print only')],
+        'done': [('ok', '▶', 'Watch', v + ' ✓'), ('ok', '✓', 'Practice', '30/30 · 8/8 Core'), ('ok', '🖨', 'Worksheet', 'Printed')],
+        'go': [('ok', '▶', 'Watch', v + ' ✓'), ('go', '✎', 'Practice', '12/30 · 5/8 Core<span class="mini"><i style="width:40%"></i></span>'), ('', '🖨', 'Worksheet', 'Print only')],
+        'new': [('', '▶', 'Watch', v), ('', '✎', 'Practice', '0/30 · 0/8 Core'), ('', '🖨', 'Worksheet', 'Print only')],
     }[st]
     t = ''.join(f'<a class="tile {k}" href="#"><i>{ic}</i><span><b>{nm}</b><small>{sub}</small></span></a>' for k, ic, nm, sub in tiles)
     btn = {'done': f'<a class="btn sm ghost" href="#">Review {s["id"]}</a>', 'go': '<a class="btn sm blue" href="#">Continue practice →</a>',
@@ -126,7 +126,7 @@ def page(n):
     objs_html = ''.join(f'<li class="{"ok" if (d["state"] == "done" or any(k in s["objs"] and d["secs"].get(s["id"]) == "done" for s in secs)) else ""}">{E(o["t"])}</li>' for k, o in objs.items())
     if d['score']:
         exam = (f'<section class="exam"><div><p class="eyebrow light">Final step · passed</p><h3>Unit Test {n} — {E(u["title"])}</h3>'
-                f'<p style="margin:0">You passed this Unit Test. You can sit it again to practise — your first pass is what counts for the certificate.</p>'
+                f'<p style="margin:0">You passed this Unit Test. You can sit it again to practice — your first pass is what counts for the certificate.</p>'
                 f'<div class="facts"><div><b>{d["score"]}%</b><span>your score</span></div><div><b>{marks}</b><span>marks</span></div><div><b>45 min</b><span>time allowed</span></div><div><b>+100 XP</b><span>earned</span></div></div></div>'
                 f'<div class="clk"><div style="color:#7FD3A1">✓ Passed</div><br><a class="btn gold" href="#">Review my answers</a></div></section>')
     else:
@@ -184,7 +184,7 @@ def page(n):
   </aside>
   <div>
     <div class="phead"><div><p class="eyebrow">Cambridge Stage 7 · Unit {n}</p><h2>Your learning path</h2></div>
-      <div class="steps"><span>1 Watch</span><span>2 Practise</span><span>3 Worksheet</span><span>4 Unit Test</span></div></div>
+      <div class="steps"><span>1 Watch</span><span>2 Practice</span><span>3 Worksheet</span><span>4 Unit Test</span></div></div>
     {''.join(topic(c, s, d, objs) for s in secs)}
     {exam}
     <div class="two">

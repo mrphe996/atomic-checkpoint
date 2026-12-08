@@ -224,4 +224,4 @@ Multiply by the number of tries to predict.
 
 57
 00:03:05,540 --> 00:03:11,870
-Well done, shining star! Now practise lesson 9.1 on Camday.
+Well done, shining star! Now practice lesson 9.1 on Camday.

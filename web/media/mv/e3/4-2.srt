@@ -220,4 +220,4 @@ For example: go becomes went.
 
 56
 00:02:21,680 --> 00:02:27,670
-Well done, shining star! Now practise lesson 4.2 on Camday.
+Well done, shining star! Now practice lesson 4.2 on Camday.

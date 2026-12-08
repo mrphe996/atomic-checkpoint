@@ -95,7 +95,7 @@ with sync_playwright() as p:
     # word games inside the course (Stage 5 Science, topic 1.1) – a step like Practice
     pg.evaluate("Core.switchStage(5)"); pg.wait_for_timeout(2500); pg.evaluate("location.hash='profile'"); pg.wait_for_timeout(1500); pg.click('#simAll'); pg.wait_for_timeout(800)
     pg.evaluate("location.hash='u-1'"); pg.wait_for_timeout(2000)
-    ok(pg.query_selector('a.u4tile[href="#gm-1-1"]') is not None and pg.query_selector('.secnav a[href="#gm-1-1"]') is not None and 'null' not in pg.inner_text('.u4head'), 'G19 Each topic has a "Word games" step in the course, next to Practise')
+    ok(pg.query_selector('a.u4tile[href="#gm-1-1"]') is not None and pg.query_selector('.secnav a[href="#gm-1-1"]') is not None and 'null' not in pg.inner_text('.u4head'), 'G19 Each topic has a "Word games" step in the course, next to Practice')
     pg.evaluate("location.hash='gm-1-1'"); pg.wait_for_timeout(1500)
     ok(len(pg.query_selector_all('#gamesPick .gg')) == 5 and 'words from this lesson' in pg.inner_text('#gamesPick'), 'G20 The topic\'s game page offers five games with that lesson\'s words')
     pg.click('#gPick-memory'); pg.wait_for_timeout(1200)

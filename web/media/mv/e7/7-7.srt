@@ -324,7 +324,7 @@ My parents encourage me blank the piano.
 
 82
 00:03:48,550 --> 00:03:49,530
-Use: practise.
+Use: practice.
 
 83
 00:03:49,580 --> 00:03:54,970
@@ -332,7 +332,7 @@ Think first.
 
 84
 00:03:55,020 --> 00:03:58,140
-My parents encourage me to practise the piano.
+My parents encourage me to practice the piano.
 
 85
 00:03:58,190 --> 00:04:00,760
@@ -540,4 +540,4 @@ Now go to Practice.
 
 136
 00:06:28,550 --> 00:06:33,710
-Great work! Now practise lesson 7.7 on Camday.
+Great work! Now practice lesson 7.7 on Camday.

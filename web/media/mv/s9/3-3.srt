@@ -240,4 +240,4 @@ Round at the end.
 
 61
 00:03:43,660 --> 00:03:48,750
-Great work! Now practise lesson 3.3 on Camday.
+Great work! Now practice lesson 3.3 on Camday.

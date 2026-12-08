@@ -168,4 +168,4 @@ Find the part that repeats.
 
 43
 00:01:44,790 --> 00:01:52,870
-Well done, shining star! Now practise lesson 8.1 on Camday.
+Well done, shining star! Now practice lesson 8.1 on Camday.

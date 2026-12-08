@@ -280,4 +280,4 @@ Tessellate means no gaps and no overlaps.
 
 71
 00:02:15,410 --> 00:02:19,750
-Well done, shining star! Now practise lesson 6.1 on Camday.
+Well done, shining star! Now practice lesson 6.1 on Camday.

@@ -152,4 +152,4 @@ First, second, third, fourth, fifth tell us the order.
 
 39
 00:01:40,810 --> 00:01:47,870
-Well done, shining star! Now practise lesson 2.2 on Camday.
+Well done, shining star! Now practice lesson 2.2 on Camday.

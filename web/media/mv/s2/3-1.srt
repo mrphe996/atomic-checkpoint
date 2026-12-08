@@ -164,4 +164,4 @@ Count in steps to find the answer.
 
 42
 00:01:54,370 --> 00:02:01,390
-Well done, shining star! Now practise lesson 3.1 on Camday.
+Well done, shining star! Now practice lesson 3.1 on Camday.

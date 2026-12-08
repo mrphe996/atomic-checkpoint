@@ -228,4 +228,4 @@ Surface area is the total area of all the faces.
 
 58
 00:03:04,950 --> 00:03:11,870
-Well done, shining star! Now practise lesson 11.1 on Camday.
+Well done, shining star! Now practice lesson 11.1 on Camday.

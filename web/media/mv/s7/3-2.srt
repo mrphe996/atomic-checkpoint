@@ -432,4 +432,4 @@ Give exactly the number of decimal places asked for, and keep any final zero.
 
 109
 00:04:55,260 --> 00:05:01,190
-Great work! Now practise lesson 3.2 on Camday.
+Great work! Now practice lesson 3.2 on Camday.

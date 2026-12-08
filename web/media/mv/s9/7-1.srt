@@ -232,4 +232,4 @@ For exact answers, leave pi in.
 
 59
 00:03:19,750 --> 00:03:24,950
-Great work! Now practise lesson 7.1 on Camday.
+Great work! Now practice lesson 7.1 on Camday.

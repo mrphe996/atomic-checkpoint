@@ -12,20 +12,20 @@ PLAN = {
     context=dict(title="My first judo class", lines=[
         "Before I joined the club, I **had never worn** a judo belt.",
         "I**'d been feeling** nervous all week.",
-        "We **had been practising** for twenty minutes when I fell for the first time.",
+        "We **had been practicing** for twenty minutes when I fell for the first time.",
         "By the end of the class, I **had made** two new friends."]),
-    notice=("Look at the words in bold. Which ones use been plus I N G?", "'d been feeling · had been practising",
+    notice=("Look at the words in bold. Which ones use been plus I N G?", "'d been feeling · had been practicing",
             "Had been plus ing shows an action in progress up to a time in the past. Had plus past participle shows an action before another past action.", "two past perfect forms"),
     meaning="We use the past perfect simple, had plus past participle, for an action that happened before another past action. We use the past perfect continuous, had been plus ing, for an action that was in progress up to a time in the past.",
     cues=[("Finished before.", "I **had never worn** a belt."),
           ("In progress up to then.", "I**'d been feeling** nervous.")],
-    timeline=dict(marks=[(0.2, "had been practising", "#2F6FEB", "dot"), (0.6, "fell", "#E8590C", "dot")], say=[
-        ("An action in progress for some time: we had been practising.", "We had been practising for twenty minutes …"),
+    timeline=dict(marks=[(0.2, "had been practicing", "#2F6FEB", "dot"), (0.6, "fell", "#E8590C", "dot")], say=[
+        ("An action in progress for some time: we had been practicing.", "We had been practicing for twenty minutes …"),
         ("Then a past event: I fell.", "… when I fell.")]),
     form=[("Had plus past participle.", "I **had** never **worn** a belt."),
           ("Had been plus ing.", "I **had been feeling** nervous."),
           ("Short forms.", "**I'd** been · **she'd** made"),
-          ("With when.", "We had been practising **when** I fell."),
+          ("With when.", "We had been practicing **when** I fell."),
           ("With by.", "**By** the end, I had made two friends.")],
     examples=[
         ("Before that day, she had never ___ a wall. (climb)", "climbed", "Climbed.", None),
@@ -301,7 +301,7 @@ PLAN = {
     context=dict(title="The boy who loved chess", lines=[
         "**In 2005**, a boy was born in a small village.",
         "**When he was six**, his grandfather taught him chess.",
-        "He was **patient** and **determined**, and he practised every night.",
+        "He was **patient** and **determined**, and he practiced every night.",
         "**Ten years later**, he became the youngest champion in his province."]),
     notice=("Look at the words in bold. Which ones tell us when? Which ones tell us what he was like?", "In 2005 · When he was six · Ten years later · patient · determined",
             "Time phrases tell us when. Character words tell us what the person was like.", "biography language"),

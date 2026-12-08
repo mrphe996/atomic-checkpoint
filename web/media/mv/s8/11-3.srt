@@ -288,4 +288,4 @@ Rearrange to y equals something, to read m and c.
 
 73
 00:03:53,110 --> 00:03:58,470
-Great work! Now practise lesson 11.3 on Camday.
+Great work! Now practice lesson 11.3 on Camday.

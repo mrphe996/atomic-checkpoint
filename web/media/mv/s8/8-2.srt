@@ -260,4 +260,4 @@ Round sensibly, and estimate with 3 times the diameter.
 
 66
 00:04:10,340 --> 00:04:15,390
-Great work! Now practise lesson 8.2 on Camday.
+Great work! Now practice lesson 8.2 on Camday.

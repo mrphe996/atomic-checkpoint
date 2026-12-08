@@ -76,8 +76,8 @@ P52 = [F("Example: Trees produce oxygen. (a fact)\nNow you: Look! A squirrel ___
        F("Practice: How often ___ you go to the park?", "do", "", "do", sk=PS),
        F("Practice: At the moment, I ___ for my exams. (study)", "'m studying|am studying", "", "am studying", sk=PS),
        # Advanced
-       F("Write one sentence about what you are doing right now. Use the present continuous.", "/\\b(am|'m|is|are)\\s+\\w+ing\\b/i", "I'm …", "I'm sitting at my desk and practising English.", sk=PS, d="H",
-         ans="I'm sitting at my desk and practising English"),
+       F("Write one sentence about what you are doing right now. Use the present continuous.", "/\\b(am|'m|is|are)\\s+\\w+ing\\b/i", "I'm …", "I'm sitting at my desk and practicing English.", sk=PS, d="H",
+         ans="I'm sitting at my desk and practicing English"),
        F("Write one sentence about something you do every weekend. Use the present simple.", "/\\b(every|usually|always|often|on)\\b/i", "Every weekend, I …", "Every weekend, I play football with my cousins.", sk=PS, d="H",
          ans="Every weekend, I play football with my cousins"),
        W("Describe a place in nature you like (3–4 sentences). Say what usually happens there (present simple) and imagine what is happening right now (present continuous).",

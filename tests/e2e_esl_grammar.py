@@ -1,4 +1,4 @@
-"""ESL Grammar card: every lesson with a grammar target shows a Grammar tile next to Practise; the Grammar page gives the rule,
+"""ESL Grammar card: every lesson with a grammar target shows a Grammar tile next to Practice; the Grammar page gives the rule,
 plays the explanation that is already inside the lesson video (a segment, no new video) and opens the lesson's grammar questions
 as their own level in the practice room. Phone and tablet. Usage: python3 tests/e2e_esl_grammar.py (needs npm run dev)."""
 import os

@@ -252,7 +252,7 @@ PLAN = {
         "Now write three sentences about yourself."]),
     recap=[("Learn them together.", "proud of · good at"),
            ("About, with, from, to.", "nervous about · fed up with · grateful to"),
-           ("No rule, so practise. Now go to Practice.", "interested in → now go to Practice")]),
+           ("No rule, so practice. Now go to Practice.", "interested in → now go to Practice")]),
 "9.7": dict(
     name="Writing an informal letter to your future self",
     context=dict(title="Dear Me at 21", lines=[
@@ -319,7 +319,7 @@ PLAN = {
         ("“Cooking is not a real job,” he ___ quietly.", "said", "Said.", None),
         ("A professional cook is a ___.", "chef", "Chef.",
          ("Chief is a different word. It means a leader. A professional cook is a chef.", "chief ✗ · chef ✓")),
-        ("He practised cooking ___, without his parents knowing.", "secretly", "Secretly.", None),
+        ("He practiced cooking ___, without his parents knowing.", "secretly", "Secretly.", None),
         ("Grandma ___ him to follow his dream.", "encouraged", "Encouraged.", None),
         ("He felt ___ when his father didn't taste the soup.", "disappointed", "Disappointed.", None),
         ("A person who designs bridges is an ___.", "engineer", "Engineer.", None)],

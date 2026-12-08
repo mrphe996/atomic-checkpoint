@@ -224,4 +224,4 @@ Check with an extra point.
 
 57
 00:03:04,900 --> 00:03:10,310
-Great work! Now practise lesson 10.2 on Camday.
+Great work! Now practice lesson 10.2 on Camday.

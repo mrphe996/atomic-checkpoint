@@ -228,4 +228,4 @@ For example: Have you ever used a 3D printer?
 
 58
 00:02:59,860 --> 00:03:06,350
-Well done, shining star! Now practise lesson 2.1 on Camday.
+Well done, shining star! Now practice lesson 2.1 on Camday.

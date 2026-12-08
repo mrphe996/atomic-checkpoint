@@ -288,4 +288,4 @@ Clock hands turn clockwise.
 
 73
 00:03:11,110 --> 00:03:17,350
-Well done, shining star! Now practise lesson 14.1 on Camday.
+Well done, shining star! Now practice lesson 14.1 on Camday.

@@ -260,4 +260,4 @@ Where two lines cross, they have the same value.
 
 66
 00:03:26,600 --> 00:03:31,950
-Great work! Now practise lesson 11.2 on Camday.
+Great work! Now practice lesson 11.2 on Camday.

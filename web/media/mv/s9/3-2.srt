@@ -228,4 +228,4 @@ Dividing by a number less than 1 makes a positive number bigger.
 
 58
 00:03:26,920 --> 00:03:32,030
-Great work! Now practise lesson 3.2 on Camday.
+Great work! Now practice lesson 3.2 on Camday.

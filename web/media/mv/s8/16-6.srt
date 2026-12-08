@@ -256,4 +256,4 @@ Write your conclusion in context, with numbers.
 
 65
 00:03:20,340 --> 00:03:25,710
-Great work! Now practise lesson 16.6 on Camday.
+Great work! Now practice lesson 16.6 on Camday.

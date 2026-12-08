@@ -240,4 +240,4 @@ Speeds convert in the same way.
 
 61
 00:03:40,670 --> 00:03:46,030
-Great work! Now practise lesson 15.1 on Camday.
+Great work! Now practice lesson 15.1 on Camday.

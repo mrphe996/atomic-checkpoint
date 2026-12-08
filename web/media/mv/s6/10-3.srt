@@ -236,4 +236,4 @@ For 6, check 2 and 3.
 
 60
 00:02:52,320 --> 00:02:59,270
-Well done, shining star! Now practise lesson 10.3 on Camday.
+Well done, shining star! Now practice lesson 10.3 on Camday.

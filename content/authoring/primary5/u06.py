@@ -156,7 +156,7 @@ s.prac(
 s.adv(
  EX('Explain how a chameleon\'s colour change helps it to survive.', [('it matches its surroundings / camouflage', ['match', 'camouflage', 'blend']), ('predators cannot see it easily', ['predator', 'see', 'hide']), ('it can also sneak up on insects to eat', ['insect', 'prey', 'catch', 'food'])], 'By changing colour to match its surroundings, the chameleon is camouflaged: predators cannot see it easily, and it can sneak up on insects to eat.', o='O5', d='H'),
  GR('Plot the worm hunt results.', {'label': 'Colour (1 green, 2 red)', 'min': 0, 'max': 3, 'step': 1}, {'label': 'Worms found', 'min': 0, 'max': 20, 'step': 4}, [[1, 4], [2, 16]], o='O5', d='H', table_rows=[[1, 4], [2, 16]]),
- MC('A predator and its prey both get faster over many, many years. Why?', 'Faster predators catch more food, and faster prey escape more often', [('They practise every day', 'It happens over generations.'), ('The weather gets warmer', 'It is about survival.')], o='O5', d='VH'),
+ MC('A predator and its prey both get faster over many, many years. Why?', 'Faster predators catch more food, and faster prey escape more often', [('They practice every day', 'It happens over generations.'), ('The weather gets warmer', 'It is about survival.')], o='O5', d='VH'),
  MC('Why is it useful for a poison frog to be easy to see?', 'Predators learn to avoid it, so it is not attacked', [('So it can find food', 'It is a warning.'), ('So it can hide', 'It wants to be seen.')], o='O5', d='H'),
 )
 s.labs('Camouflage lab',

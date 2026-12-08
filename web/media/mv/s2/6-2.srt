@@ -148,4 +148,4 @@ Capacity is measured in millilitres and litres.
 
 38
 00:01:38,550 --> 00:01:45,750
-Well done, shining star! Now practise lesson 6.2 on Camday.
+Well done, shining star! Now practice lesson 6.2 on Camday.

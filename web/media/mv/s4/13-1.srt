@@ -316,4 +316,4 @@ Use columns for harder sums, and estimate to check.
 
 80
 00:02:38,660 --> 00:02:43,030
-Well done, shining star! Now practise lesson 13.1 on Camday.
+Well done, shining star! Now practice lesson 13.1 on Camday.

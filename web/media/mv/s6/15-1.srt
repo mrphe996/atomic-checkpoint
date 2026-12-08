@@ -220,4 +220,4 @@ Percentage: divide by the total, then multiply by 100.
 
 56
 00:02:57,330 --> 00:03:04,310
-Well done, shining star! Now practise lesson 15.1 on Camday.
+Well done, shining star! Now practice lesson 15.1 on Camday.

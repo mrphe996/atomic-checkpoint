@@ -304,4 +304,4 @@ And a zero holds an empty place, like in 508.
 
 77
 00:03:41,130 --> 00:03:46,950
-Well done, shining star! Now practise lesson 1.1 on Camday.
+Well done, shining star! Now practice lesson 1.1 on Camday.

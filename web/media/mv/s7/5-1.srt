@@ -392,4 +392,4 @@ Add the angles you know, subtract from the total, then check.
 
 99
 00:04:48,690 --> 00:04:54,670
-Great work! Now practise lesson 5.1 on Camday.
+Great work! Now practice lesson 5.1 on Camday.

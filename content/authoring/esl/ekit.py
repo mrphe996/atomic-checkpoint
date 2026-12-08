@@ -402,5 +402,5 @@ def script(L, stage, unit_title):
     q0 = L["q"][0]
     sc.append({"k": "pause", "n": 2, "say": ["Another question. The video will stop.", q0[0]]})
     sc.append({"k": "recap", "head": "What we learned", "items": [f"New words: " + ", ".join(w for w, _, _ in W[:6]), f"{G['name']}: {G['ex'][0]}", f"We read: {T['title']}"],
-               "say": ["Well done!", "Today you learned new words, like " + ", ".join(w for w, _, _ in W[:3]) + ".", f"You practised {_lc(_sp(G['name']))}.", f"And you read {_end(T['title'])}", "Now try the practice questions. See you next time!"]})
+               "say": ["Well done!", "Today you learned new words, like " + ", ".join(w for w, _, _ in W[:3]) + ".", f"You practiced {_lc(_sp(G['name']))}.", f"And you read {_end(T['title'])}", "Now try the practice questions. See you next time!"]})
     return sc

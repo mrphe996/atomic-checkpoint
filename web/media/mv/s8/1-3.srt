@@ -364,4 +364,4 @@ Natural numbers, integers and rational numbers are sets of numbers, each one ins
 
 92
 00:05:20,870 --> 00:05:25,990
-Great work! Now practise lesson 1.3 on Camday.
+Great work! Now practice lesson 1.3 on Camday.

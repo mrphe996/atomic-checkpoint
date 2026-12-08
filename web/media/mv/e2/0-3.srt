@@ -220,4 +220,4 @@ For example: A bird can fly.
 
 56
 00:02:38,580 --> 00:02:45,550
-Well done, shining star! Now practise lesson 3.1 on Camday.
+Well done, shining star! Now practice lesson 3.1 on Camday.

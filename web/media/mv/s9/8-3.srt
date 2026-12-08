@@ -220,4 +220,4 @@ Estimate to check.
 
 56
 00:03:11,060 --> 00:03:16,230
-Great work! Now practise lesson 8.3 on Camday.
+Great work! Now practice lesson 8.3 on Camday.

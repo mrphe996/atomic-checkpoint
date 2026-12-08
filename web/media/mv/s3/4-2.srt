@@ -276,4 +276,4 @@ A cube has 6 faces, 12 edges and 8 vertices.
 
 70
 00:03:01,830 --> 00:03:07,790
-Well done, shining star! Now practise lesson 4.2 on Camday.
+Well done, shining star! Now practice lesson 4.2 on Camday.

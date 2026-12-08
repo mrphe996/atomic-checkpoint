@@ -372,4 +372,4 @@ A half turn about 0, 0 changes the sign of both coordinates.
 
 94
 00:05:20,480 --> 00:05:25,830
-Great work! Now practise lesson 14.5 on Camday.
+Great work! Now practice lesson 14.5 on Camday.

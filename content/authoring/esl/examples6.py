@@ -46,7 +46,7 @@ bravery | The firefighter got a medal for her bravery. | Who has shown bravery i
 satisfaction | He smiled with satisfaction at his finished model. | What gives you satisfaction? | 😌🛠️
 excitement | The children jumped up and down with excitement. | What fills you with excitement? | 🤸🎉
 terrifying | The first ride on the roller coaster was terrifying. | What is the most terrifying ride you know? | 🎢😱
-achieve | If you practise every day, you will achieve your goal. | What do you want to achieve this year? | 🎯🏆
+achieve | If you practice every day, you will achieve your goal. | What do you want to achieve this year? | 🎯🏆
 """)
 put("1.5", """
 inherit | River inherited his grey eyes from his dad. | What did you inherit from your parents? | 👀👨‍👦

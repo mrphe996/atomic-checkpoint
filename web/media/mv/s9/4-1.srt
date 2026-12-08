@@ -256,4 +256,4 @@ Check in the original problem.
 
 65
 00:03:41,270 --> 00:03:46,470
-Great work! Now practise lesson 4.1 on Camday.
+Great work! Now practice lesson 4.1 on Camday.

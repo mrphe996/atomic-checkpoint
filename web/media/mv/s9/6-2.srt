@@ -236,4 +236,4 @@ A big sample can still be biased.
 
 60
 00:03:25,930 --> 00:03:30,990
-Great work! Now practise lesson 6.2 on Camday.
+Great work! Now practice lesson 6.2 on Camday.

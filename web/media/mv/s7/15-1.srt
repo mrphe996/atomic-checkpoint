@@ -344,4 +344,4 @@ Make the units the same before you multiply lengths.
 
 87
 00:05:06,590 --> 00:05:11,950
-Great work! Now practise lesson 15.1 on Camday.
+Great work! Now practice lesson 15.1 on Camday.

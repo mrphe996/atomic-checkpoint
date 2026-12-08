@@ -284,4 +284,4 @@ Turning a shape doesn't change its name.
 
 72
 00:03:52,210 --> 00:03:58,870
-Well done, shining star! Now practise lesson 5.1 on Camday.
+Well done, shining star! Now practice lesson 5.1 on Camday.

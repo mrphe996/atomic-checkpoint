@@ -228,4 +228,4 @@ Check the answer makes sense.
 
 58
 00:03:07,120 --> 00:03:12,390
-Great work! Now practise lesson 11.2 on Camday.
+Great work! Now practice lesson 11.2 on Camday.

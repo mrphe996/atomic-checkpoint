@@ -396,4 +396,4 @@ Estimate first, and check with the inverse operation.
 
 100
 00:04:29,730 --> 00:04:35,710
-Great work! Now practise lesson 4.2 on Camday.
+Great work! Now practice lesson 4.2 on Camday.

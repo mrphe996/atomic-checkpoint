@@ -272,4 +272,4 @@ A coin lands heads about half the time.
 
 69
 00:03:05,360 --> 00:03:11,510
-Well done, shining star! Now practise lesson 16.2 on Camday.
+Well done, shining star! Now practice lesson 16.2 on Camday.

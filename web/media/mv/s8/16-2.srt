@@ -196,4 +196,4 @@ Values in between, and in the future, are only estimates.
 
 50
 00:03:10,840 --> 00:03:16,270
-Great work! Now practise lesson 16.2 on Camday.
+Great work! Now practice lesson 16.2 on Camday.

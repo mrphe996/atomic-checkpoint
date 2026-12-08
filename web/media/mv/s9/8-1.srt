@@ -260,4 +260,4 @@ Check with a calculator.
 
 66
 00:03:29,810 --> 00:03:34,990
-Great work! Now practise lesson 8.1 on Camday.
+Great work! Now practice lesson 8.1 on Camday.

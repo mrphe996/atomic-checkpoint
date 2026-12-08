@@ -68,7 +68,7 @@ L83 = lis([MC("Listen to Track 56. What kind of stories did Yousef like?", "a li
            MC("Listen again. Which words does Nadya still remember?", "Who's been sleeping in my bed?", ["Once upon a time", "The end"], o="O3", skill=PC, reason="'Who's been sleeping in my bed?'")], T56)
 P83 = [F("Example: I've been reading the story to my brother.\nNow you: We've been ___ about our favourite books. (talk)", "talking", "", "been + -ing", sk=PC),
        F("Who's been ___ in my chair? (sit)", "sitting", "", "sitting", sk=PC), F("How long ___ you been learning English?", "have", "", "have you been", sk=PC),
-       F("She ___ been practising the piano all morning.", "has", "", "has been", sk=PC), F("They've been ___ for an hour. (wait)", "waiting", "", "been waiting", sk=PC),
+       F("She ___ been practicing the piano all morning.", "has", "", "has been", sk=PC), F("They've been ___ for an hour. (wait)", "waiting", "", "been waiting", sk=PC),
        F("I've been ___ about this all week. (think)", "thinking", "", "been thinking", sk=PC),
        F("Type the words: from memory, without looking. (two words)", "by heart", "b… h…", "by heart", sk="Vocabulary"),
        # Practice
@@ -236,7 +236,7 @@ READ = {
               F("Line 3: “I haven't finished it ___.” Type one word.", "yet", "", "yet", sk=PA)],
              W2("Read to write: write two sentences about a book you are reading. Use still and yet.", [("uses still", "\\bstill\\b"), ("uses yet", "\\byet\\b")],
                 "I'm reading a mystery story. I still don't know who the thief is, and I haven't finished it yet.")),
-    "8.2": R("Magazine article", "Read about storytelling traditions and practise summarising.", "Lesson 8.2 (LB pp. 180–181)", "Stories are told all over the world.",
+    "8.2": R("Magazine article", "Read about storytelling traditions and practice summarising.", "Lesson 8.2 (LB pp. 180–181)", "Stories are told all over the world.",
              [["aloud", "so that people can hear"], ["stringed instrument", "an instrument with strings, like a guitar"], ["crowd", "a large group of people"], ["reward", "give something good for good behaviour"]],
              "As you read, underline one key idea in each paragraph.",
              MC("What is the main idea of the article?", "stories have always been important all over the world", ["griots are musicians", "children prefer films"], o="O2", skill=SU, reason="The whole text."),
@@ -259,7 +259,7 @@ READ = {
              [F("Paragraph 4: “I've ___ reading the story to my little cousin”. Type one word.", "been", "", "have been reading", sk=PC),
               F("Paragraph 5: “Who's been ___ my story?” Type one word.", "hiding", "", "been hiding", sk=PC)],
              W2("Read to write: write two sentences about something you've been doing this week.", [("uses the present perfect continuous", "\\b(have|has|'ve|'s) been \\w+ing\\b"), ("writes at least two sentences", "[.!?][\\s\\S]*[.!?]")],
-                "This week, I've been practising for a piano exam. My brother has been helping me.")),
+                "This week, I've been practicing for a piano exam. My brother has been helping me.")),
     "8.4": R("Short story", "Read a short story and notice prepositions with nouns.", "Lesson 8.4 (LB pp. 184–185)", "Two children go to a night market.",
              [["straw hat", "a hat made of dried grass"], ["grilled", "cooked over a fire"], ["grab", "take quickly"], ["shoulder", "where your arm joins your body"]],
              "As you read, find the time, the place and the surprise.",

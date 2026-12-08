@@ -248,4 +248,4 @@ One counter-example proves a statement is false.
 
 63
 00:03:50,990 --> 00:03:56,110
-Great work! Now practise lesson 2.1 on Camday.
+Great work! Now practice lesson 2.1 on Camday.

@@ -272,4 +272,4 @@ Pause the video and choose the best explanation.
 
 69
 00:04:18,510 --> 00:04:24,470
-Great work! Now practise lesson 8.2 on Camday.
+Great work! Now practice lesson 8.2 on Camday.

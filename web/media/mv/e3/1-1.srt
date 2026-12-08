@@ -232,4 +232,4 @@ For example: I am happy because it is my birthday.
 
 59
 00:02:35,940 --> 00:02:41,830
-Well done, shining star! Now practise lesson 1.1 on Camday.
+Well done, shining star! Now practice lesson 1.1 on Camday.

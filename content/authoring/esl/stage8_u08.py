@@ -101,7 +101,7 @@ g I've ___ reading the story to my brother recently. | been | be, being | have b
 g We've been ___ about our favourite books. (talk) | talking | talked, talk | been + -ing
 g Who's been ___ in my chair? (sit) | sitting | sat, siting | sitting
 g How long ___ you been learning English? | have | has, did | have you been
-g She ___ been practising the piano all morning. | has | have, is | she has been
+g She ___ been practicing the piano all morning. | has | have, is | she has been
 g They've been ___ for an hour. (wait) | waiting | waited, wait | been waiting
 g I've been ___ about this all week. (think) | thinking | thought, think | been thinking
 g It ___ been raining since lunchtime. | has | have, is | it has been

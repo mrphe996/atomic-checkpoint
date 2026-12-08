@@ -280,4 +280,4 @@ Use several views together to identify a solid.
 
 71
 00:03:54,440 --> 00:03:59,470
-Great work! Now practise lesson 8.3 on Camday.
+Great work! Now practice lesson 8.3 on Camday.

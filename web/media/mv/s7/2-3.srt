@@ -380,4 +380,4 @@ Check your answer by substituting a number.
 
 96
 00:04:26,310 --> 00:04:32,270
-Great work! Now practise lesson 2.3 on Camday.
+Great work! Now practice lesson 2.3 on Camday.

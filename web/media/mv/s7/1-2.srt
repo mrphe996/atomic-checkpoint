@@ -444,4 +444,4 @@ Do brackets first, and check with the inverse.
 
 112
 00:05:23,190 --> 00:05:29,150
-Great work! Now practise lesson 1.2 on Camday.
+Great work! Now practice lesson 1.2 on Camday.

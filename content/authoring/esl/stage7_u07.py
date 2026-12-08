@@ -264,12 +264,12 @@ g I'm particularly interested ___ science. | in | on, at | interested in
 g I've studied English ___ I was six. | since | for, from | since + a point in time
 g This year, I've been involved ___ the school play. | in | on, with | involved in
 g I'd like ___ medicine at university. (study) | to study | studying, study | I'd like + to
-g My parents encourage me ___ the piano. (practise) | to practise | practising, practise | encourage + object + to
+g My parents encourage me ___ the piano. (practice) | to practice | practicing, practice | encourage + object + to
 g I'm ___ a sociable person. | quite | quiet, quit | quite a + adjective + noun
 g I don't mind ___ after the class plants. (look) | looking | to look, look | don't mind + -ing
 T My personal profile | personal profile (model)
 > I enjoy all my subjects, but I'm particularly interested in science and English. I think I'm quite good at English. I've studied it since I was six, and now I read short novels in English.
-> I'm also quite good at music. I play the violin in the school orchestra, and my parents encourage me to practise every day, which I don't mind doing because I love it.
+> I'm also quite good at music. I play the violin in the school orchestra, and my parents encourage me to practice every day, which I don't mind doing because I love it.
 > Last year, my teacher asked me to be a class monitor. I'm proud of this responsibility because I help new students feel welcome.
 > In my free time, I enjoy swimming and drawing. I think I'm quite a sociable person, but I'm also independent and hard-working.
 > I'm not sure what I want to do in the future, but I'd like to study science at university. Maybe I'll become a doctor.
@@ -279,7 +279,7 @@ q What instrument does the writer play? | the violin | the piano, the flute | I 
 q What responsibility does the writer have? | class monitor | team captain, school librarian | asked me to be a class monitor
 q What would the writer like to study at university? | science | law, art | I'd like to study science at university.
 t The writer uses quite to sound modest. | T | I'm quite good at English.
-t The writer doesn't like practising the violin. | F | which I don't mind doing because I love it
+t The writer doesn't like practicing the violin. | F | which I don't mind doing because I love it
 t The writer knows exactly what job they want. | F | I'm not sure what I want to do in the future
 o I'm quite good at English.
 o I'm particularly interested in science.
@@ -319,11 +319,11 @@ T The river | autobiography (Camday)
 > One evening, Grandpa found me there. 'You're afraid of the water,' he said. It wasn't a question.
 > 'I'm not afraid,' I said. 'I just don't like it.' He smiled and said nothing.
 > The next evening, he took me to a quiet place where the current was slow. 'Lie back,' he said. 'The water will hold you.' I didn't believe him, but I tried. For the first time in my life, I floated.
-> Every evening for a month, we practised. On the last day of the summer, I took a deep breath, kicked my legs and swam all the way across. When I looked back, Grandpa was waving from the other bank. I have never felt so proud.
+> Every evening for a month, we practiced. On the last day of the summer, I took a deep breath, kicked my legs and swam all the way across. When I looked back, Grandpa was waving from the other bank. I have never felt so proud.
 q How old was the writer? | eleven | eight, fifteen | I was eleven
 q What did the writer do when friends jumped in? | sat on the bank | swam across, went home | I sat on the bank and pretended I didn't want to.
 q Where did Grandpa take the writer? | to a quiet place with a slow current | to a swimming pool, to the sea | a quiet place where the current was slow
-q How long did they practise? | a month | a day, a year | Every evening for a month
+q How long did they practice? | a month | a day, a year | Every evening for a month
 q What did the writer do on the last day of summer? | swam across the river | fell in, gave up | swam all the way across
 t The writer admitted being afraid at first. | F | 'I'm not afraid,' I said.
 t Grandpa taught the writer to float. | T | 'Lie back,' he said … I floated.

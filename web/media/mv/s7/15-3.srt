@@ -352,4 +352,4 @@ Work backwards to find a missing base or height.
 
 89
 00:05:03,230 --> 00:05:08,630
-Great work! Now practise lesson 15.3 on Camday.
+Great work! Now practice lesson 15.3 on Camday.

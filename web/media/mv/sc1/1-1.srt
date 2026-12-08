@@ -276,4 +276,4 @@ Plants are alive too!
 
 70
 00:03:01,250 --> 00:03:09,150
-Well done, shining star! Now practise lesson 1.1 on Camday.
+Well done, shining star! Now practice lesson 1.1 on Camday.

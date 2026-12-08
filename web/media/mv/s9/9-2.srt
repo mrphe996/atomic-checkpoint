@@ -240,4 +240,4 @@ Solve an equation to test if a number is in the sequence.
 
 61
 00:03:16,550 --> 00:03:21,710
-Great work! Now practise lesson 9.2 on Camday.
+Great work! Now practice lesson 9.2 on Camday.

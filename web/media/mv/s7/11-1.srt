@@ -440,4 +440,4 @@ In a table, the step in y gives the number that multiplies x.
 
 111
 00:04:46,000 --> 00:04:52,110
-Great work! Now practise lesson 11.1 on Camday.
+Great work! Now practice lesson 11.1 on Camday.

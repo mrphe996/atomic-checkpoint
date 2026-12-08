@@ -292,4 +292,4 @@ In a bar chart, read the end of each bar against the scale.
 
 74
 00:03:01,670 --> 00:03:07,830
-Well done, shining star! Now practise lesson 15.1 on Camday.
+Well done, shining star! Now practice lesson 15.1 on Camday.

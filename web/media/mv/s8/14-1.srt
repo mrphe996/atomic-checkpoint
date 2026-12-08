@@ -248,4 +248,4 @@ Use a protractor and a scale for drawings.
 
 63
 00:03:50,440 --> 00:03:55,830
-Great work! Now practise lesson 14.1 on Camday.
+Great work! Now practice lesson 14.1 on Camday.

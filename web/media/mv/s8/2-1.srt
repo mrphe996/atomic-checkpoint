@@ -324,4 +324,4 @@ Equivalent expressions are equal for every value of the letter.
 
 82
 00:05:09,430 --> 00:05:14,550
-Great work! Now practise lesson 2.1 on Camday.
+Great work! Now practice lesson 2.1 on Camday.

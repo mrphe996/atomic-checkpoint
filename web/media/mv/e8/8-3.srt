@@ -284,7 +284,7 @@ Example 5.
 
 72
 00:03:20,810 --> 00:03:24,220
-She blank been practising the piano all morning.
+She blank been practicing the piano all morning.
 
 73
 00:03:24,270 --> 00:03:29,640
@@ -292,7 +292,7 @@ Think first.
 
 74
 00:03:29,690 --> 00:03:32,870
-She has been practising the piano all morning.
+She has been practicing the piano all morning.
 
 75
 00:03:32,920 --> 00:03:34,050
@@ -528,4 +528,4 @@ Now go to Practice.
 
 133
 00:06:20,750 --> 00:06:25,910
-Great work! Now practise lesson 8.3 on Camday.
+Great work! Now practice lesson 8.3 on Camday.

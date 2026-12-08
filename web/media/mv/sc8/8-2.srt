@@ -428,4 +428,4 @@ And speed equals distance divided by time.
 
 108
 00:05:56,690 --> 00:06:02,590
-Great work! Now practise lesson 8.2 on Camday.
+Great work! Now practice lesson 8.2 on Camday.

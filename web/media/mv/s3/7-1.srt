@@ -256,4 +256,4 @@ Count the groups in fives, then the single lines.
 
 65
 00:02:55,710 --> 00:03:01,590
-Well done, shining star! Now practise lesson 7.1 on Camday.
+Well done, shining star! Now practice lesson 7.1 on Camday.

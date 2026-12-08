@@ -288,4 +288,4 @@ The same rule can be words, a machine, a table, a graph or an equation.
 
 73
 00:04:05,180 --> 00:04:10,510
-Great work! Now practise lesson 11.1 on Camday.
+Great work! Now practice lesson 11.1 on Camday.

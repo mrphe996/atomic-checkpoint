@@ -304,4 +304,4 @@ For bigger numbers, compare from the left.
 
 77
 00:02:27,680 --> 00:02:31,990
-Well done, shining star! Now practise lesson 15.1 on Camday.
+Well done, shining star! Now practice lesson 15.1 on Camday.

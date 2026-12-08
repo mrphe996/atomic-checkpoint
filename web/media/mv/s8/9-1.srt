@@ -316,4 +316,4 @@ Use position-to-term rules for terms far along the sequence.
 
 80
 00:04:20,570 --> 00:04:25,710
-Great work! Now practise lesson 9.1 on Camday.
+Great work! Now practice lesson 9.1 on Camday.

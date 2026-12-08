@@ -236,4 +236,4 @@ For example: This is my kite.
 
 60
 00:02:35,890 --> 00:02:42,270
-Well done, shining star! Now practise lesson 6.1 on Camday.
+Well done, shining star! Now practice lesson 6.1 on Camday.

@@ -228,4 +228,4 @@ Check with a value.
 
 58
 00:03:11,350 --> 00:03:16,430
-Great work! Now practise lesson 4.3 on Camday.
+Great work! Now practice lesson 4.3 on Camday.

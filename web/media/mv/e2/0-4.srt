@@ -248,4 +248,4 @@ For example: I like rice.
 
 63
 00:02:49,090 --> 00:02:55,430
-Well done, shining star! Now practise lesson 4.1 on Camday.
+Well done, shining star! Now practice lesson 4.1 on Camday.

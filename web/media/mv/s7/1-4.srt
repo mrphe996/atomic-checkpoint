@@ -424,4 +424,4 @@ Problems about the largest equal groups, or the biggest equal tiles, use the HCF
 
 107
 00:04:54,550 --> 00:05:00,510
-Great work! Now practise lesson 1.4 on Camday.
+Great work! Now practice lesson 1.4 on Camday.

@@ -43,7 +43,7 @@ with sync_playwright() as p:
     ok(p2.inner_text('#main').count('Solution:') == 25, 'C8 Solutions come back from the server in a new tab'); p2.close()
     # practice mode on paper 02
     pg.evaluate("location.hash='chp-junior-02'"); pg.wait_for_timeout(1200)
-    ok(pg.query_selector('#chPracGate') is not None, 'C9 Practising first explains that the paper then cannot be sat for an award')
+    ok(pg.query_selector('#chPracGate') is not None, 'C9 Practicing first explains that the paper then cannot be sat for an award')
     pg.click('#chPracGo'); pg.wait_for_timeout(900)
     q = KEYS['papers']['02'][0]; wrong = next(j for j, o in enumerate(q['options']) if not o['ok'])
     pg.click(f'.qcard .opt[data-oi="{wrong}"]'); pg.click('#chCheck'); pg.wait_for_timeout(900)
@@ -54,11 +54,11 @@ with sync_playwright() as p:
     pg.click(f'.qcard .opt[data-oi="{right2}"]'); pg.click('#chCheck'); pg.wait_for_timeout(900)
     ok('Right' in pg.inner_text('#chFb') and pg.query_selector('.navgrid button.okq') is not None and pg.query_selector('.navgrid button.noq') is not None, 'C11 Right and wrong answers are coloured in the question grid')
     pg.evaluate("location.hash='chl-junior'"); pg.wait_for_timeout(1200)
-    ok('Practising · 1/2 right' in pg.inner_text('#chPapers'), 'C12 Practice progress is saved')
+    ok('Practicing · 1/2 right' in pg.inner_text('#chPapers'), 'C12 Practice progress is saved')
     pg.evaluate("location.hash='chx-junior-02'"); pg.wait_for_timeout(1200)
-    ok('You have practised this paper' in pg.inner_text('#main'), 'C13 A practised paper cannot be opened as a timed paper')
+    ok('You have practiced this paper' in pg.inner_text('#main'), 'C13 A practiced paper cannot be opened as a timed paper')
     err = pg.evaluate("""(async()=>{ try { await Backend.startTest({ learnerId: Core.cur().id, unit: 'ch-junior', form: '02' }); await Backend.submitTest({ learnerId: Core.cur().id, unit: 'ch-junior', form: '02', answers: {}, clientKey: 'x1', meta: {} }); return 'none'; } catch (e) { return e.code; } })()""")
-    ok(err == 'practised', f'C14 The server refuses a timed attempt after practice ({err})')
+    ok(err == 'practiced', f'C14 The server refuses a timed attempt after practice ({err})')
     # Kangaroo: typed whole-number answers
     pg.evaluate("location.hash='chp-kangaroo-01'"); pg.wait_for_timeout(1200); pg.click('#chPracGo'); pg.wait_for_timeout(800)
     kq = KANG['papers']['01'][0]

@@ -236,4 +236,4 @@ Coins and dice have no memory.
 
 60
 00:03:10,240 --> 00:03:15,630
-Great work! Now practise lesson 12.2 on Camday.
+Great work! Now practice lesson 12.2 on Camday.

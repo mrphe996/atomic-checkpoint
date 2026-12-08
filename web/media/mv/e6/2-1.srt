@@ -528,7 +528,7 @@ You need a ball and a court, but you can play with only two people.
 
 133
 00:07:47,740 --> 00:07:51,670
-I practise every evening, so I am getting better.
+I practice every evening, so I am getting better.
 
 134
 00:07:51,720 --> 00:07:54,070
@@ -576,4 +576,4 @@ Now go to Practice.
 
 145
 00:08:26,080 --> 00:08:32,590
-Well done, shining star! Now practise lesson 2.1 on Camday.
+Well done, shining star! Now practice lesson 2.1 on Camday.

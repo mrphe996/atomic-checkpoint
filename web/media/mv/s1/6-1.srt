@@ -148,4 +148,4 @@ Count each cube once.
 
 38
 00:01:39,330 --> 00:01:47,030
-Well done, shining star! Now practise lesson 6.1 on Camday.
+Well done, shining star! Now practice lesson 6.1 on Camday.

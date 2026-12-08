@@ -324,4 +324,4 @@ A good chart has a title, labels, units, a key and a fair scale.
 
 82
 00:04:27,960 --> 00:04:33,390
-Great work! Now practise lesson 16.5 on Camday.
+Great work! Now practice lesson 16.5 on Camday.

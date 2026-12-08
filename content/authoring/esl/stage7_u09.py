@@ -270,7 +270,7 @@ g ___, digital devices help us in many ways. (to end) | To sum up | Firstly, For
 T Learning with screens | presentation (model)
 > Learning with screens. Can a tablet be a better teacher than a textbook?
 > Digital devices can help students learn. This is what teachers at a secondary school in Hai Phong discovered when they gave every Year 7 student a tablet for one year.
-> Students used apps to practise maths and English, and they watched short science videos at home. For example, they could pause and replay a video as many times as they needed.
+> Students used apps to practice maths and English, and they watched short science videos at home. For example, they could pause and replay a video as many times as they needed.
 > The results were impressive. At the end of the year, 78% of the students said they understood lessons better, and their average test score went up by 12%.
 > However, the teachers also set a rule: no screens after 9 p.m. So, devices can be great for learning – but only if we use them wisely.
 q Where did the teachers do the project? | in a secondary school in Hai Phong | in a primary school in Hue, at a university | a secondary school in Hai Phong

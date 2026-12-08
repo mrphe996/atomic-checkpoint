@@ -216,4 +216,4 @@ Find the median, mode and range straight from the diagram.
 
 55
 00:03:25,490 --> 00:03:30,830
-Great work! Now practise lesson 16.3 on Camday.
+Great work! Now practice lesson 16.3 on Camday.

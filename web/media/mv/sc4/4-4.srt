@@ -204,4 +204,4 @@ It gives food, water and shelter.
 
 52
 00:02:41,880 --> 00:02:49,190
-Well done, shining star! Now practise lesson 4.4 on Camday.
+Well done, shining star! Now practice lesson 4.4 on Camday.

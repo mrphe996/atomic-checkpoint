@@ -216,4 +216,4 @@ Correlation is not causation.
 
 55
 00:03:07,150 --> 00:03:12,550
-Great work! Now practise lesson 15.2 on Camday.
+Great work! Now practice lesson 15.2 on Camday.

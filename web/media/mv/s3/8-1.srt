@@ -320,4 +320,4 @@ a.m. is morning, and p.m. is afternoon and evening.
 
 81
 00:03:16,260 --> 00:03:22,230
-Well done, shining star! Now practise lesson 8.1 on Camday.
+Well done, shining star! Now practice lesson 8.1 on Camday.

@@ -120,8 +120,8 @@ P74 = [F("Example: Her kite had been chosen as the best.\nNow you: The winner __
        F("Report this: 'I have been chosen for the team.' Start with She said …", "/^she said (that )?she had been chosen for the team\\b/i", "She said she had been …", "She said she had been chosen for the team.", sk=PA, d="H",
          ans="She said she had been chosen for the team."),
        W("Write a short news report (3–4 sentences) about a competition at your school. Use the past perfect active and the past perfect passive at least once each.",
-         [("uses the past perfect passive", "\\bhad been \\w+(ed|en|wn|ne|ht|ung|ade|ept|ost|ound)\\b"), ("uses the past perfect active", "\\b(had|'d) (never |already |just )?(\\w+ed|won|done|made|taken|given|written|practised|trained|entered)\\b")],
-         "Last Friday, our school held a singing contest. Fifty students had entered, and ten had been chosen for the final. The winner, Lan, had practised every day for a month. She said she had been helped by her music teacher.",
+         [("uses the past perfect passive", "\\bhad been \\w+(ed|en|wn|ne|ht|ung|ade|ept|ost|ound)\\b"), ("uses the past perfect active", "\\b(had|'d) (never |already |just )?(\\w+ed|won|done|made|taken|given|written|practiced|trained|entered)\\b")],
+         "Last Friday, our school held a singing contest. Fifty students had entered, and ten had been chosen for the final. The winner, Lan, had practiced every day for a month. She said she had been helped by her music teacher.",
          words=30, sent=(3, 5), sk="Writing", d="VH"),
        F("Review: The winner ___ been announced before we arrived.", "had", "", "past perfect passive", sk=PA),
        F("Review: He said he had been ___ by his coach. (help)", "helped", "", "past participle", sk=PA),
@@ -401,7 +401,7 @@ Last month, they reached the final of the provincial championship. Nobody had ex
 TXB = """The Spelling Champion
 Every year, the English Club at Tran Phu School holds a spelling competition. This year, 120 students had entered, and after three qualifying rounds only eight were left for the final.
 The final was held in the school hall in front of 500 students and parents. Each contestant had to spell words such as 'rhythm', 'necessary' and 'exaggerate'. One mistake, and you were out.
-The winner was Khoa, 12, the youngest finalist. He had been practising for two months with his older sister, who had won the title three years before. 'She tested me every night at dinner,' he laughed.
+The winner was Khoa, 12, the youngest finalist. He had been practicing for two months with his older sister, who had won the title three years before. 'She tested me every night at dinner,' he laughed.
 When he was asked how he felt, Khoa said he had been helped by everyone in his family. 'My grandmother even made me a cake shaped like a dictionary,' he said."""
 RA = [MC("Where is the school?", "in Lao Cai", ["in Hanoi", "in Can Tho"], reason="a small school in Lao Cai"),
       MC("How many girls wanted to play?", "fourteen", ["eleven", "six"], reason="Fourteen girls put up their hands."),
@@ -414,7 +414,7 @@ RA = [MC("Where is the school?", "in Lao Cai", ["in Hanoi", "in Can Tho"], reaso
 RB = [MC("Who organises the competition?", "the English Club", ["the head teacher", "a TV company"], reason="the English Club at Tran Phu School holds a spelling competition"),
       MC("How many students had entered this year?", "120", ["eight", "500"], reason="This year, 120 students had entered"),
       MC("How many students were in the final?", "eight", ["three", "twelve"], reason="only eight were left for the final"),
-      MC("Who helped Khoa practise?", "his older sister", ["his teacher", "his grandmother"], reason="He had been practising for two months with his older sister"),
+      MC("Who helped Khoa practice?", "his older sister", ["his teacher", "his grandmother"], reason="He had been practicing for two months with his older sister"),
       MC("What did his grandmother make?", "a cake shaped like a dictionary", ["a trophy", "a new school bag"], reason="made me a cake shaped like a dictionary"),
       F("In paragraph 2, which word means 'a person who takes part in a competition'? Type it.", "contestant", "", "contestant", sk=RD),
       C("Evidence (2 marks): was Khoa the oldest finalist? Type yes or no, then copy the words that show it.", EV, ["no", "/the youngest finalist/i || the youngest finalist"], "", "no – “the youngest finalist”.", sk=RD),

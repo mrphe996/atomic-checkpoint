@@ -204,4 +204,4 @@ Find the median class from running totals.
 
 52
 00:03:12,410 --> 00:03:17,750
-Great work! Now practise lesson 15.4 on Camday.
+Great work! Now practice lesson 15.4 on Camday.

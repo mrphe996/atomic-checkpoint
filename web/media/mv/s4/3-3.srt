@@ -360,4 +360,4 @@ One counter-example breaks it.
 
 91
 00:02:27,760 --> 00:02:32,030
-Well done, shining star! Now practise lesson 3.3 on Camday.
+Well done, shining star! Now practice lesson 3.3 on Camday.

@@ -300,4 +300,4 @@ Test each item against both rules.
 
 76
 00:02:23,400 --> 00:02:27,750
-Well done, shining star! Now practise lesson 10.2 on Camday.
+Well done, shining star! Now practice lesson 10.2 on Camday.

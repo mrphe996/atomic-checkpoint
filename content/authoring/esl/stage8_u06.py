@@ -191,7 +191,7 @@ T Your amazing brain | science magazine article
 > Inside your head is an organ that weighs only about 1.4 kilograms, but it controls everything you do. It helps you think, learn and feel, and it controls every heartbeat and every breath. It's your brain!
 > Imagine a football is flying towards your face. Your eyes send a signal to your brain. In less than a second, your brain works out where the ball is going and tells your muscles to move. You catch it!
 > Your brain contains about 86 billion nerve cells called neurons. Messages travel between them along tiny pathways, sometimes at more than 400 kilometres an hour.
-> When you learn something new, like playing the dan bau, your brain forms new connections. The more you practise, the stronger they become.
+> When you learn something new, like playing the dan bau, your brain forms new connections. The more you practice, the stronger they become.
 > Scientists have also found that exercise helps your brain. After a run or a game of badminton, your brain is more ready to learn. So if your homework is difficult, take a short walk first!
 q How much does the brain weigh? | about 1.4 kilograms | about 14 kilograms, about 140 grams | weighs only about 1.4 kilograms
 q What happens when a ball flies towards you? | your eyes send a signal to your brain | your ears hear it first, nothing | Your eyes send a signal to your brain
@@ -200,7 +200,7 @@ q What happens when you learn something new? | your brain forms new connections 
 q What does the writer suggest before difficult homework? | take a short walk | sleep for an hour, eat sweets | take a short walk first!
 t The brain controls every breath. | T | it controls every heartbeat and every breath
 t Messages in the brain travel very slowly. | F | at more than 400 kilometres an hour
-t Practising makes brain connections stronger. | T | The more you practise, the stronger they become
+t Practicing makes brain connections stronger. | T | The more you practice, the stronger they become
 o Your eyes send a signal to your brain.
 o Then your brain tells your muscles to move.
 o Exercise helps your brain.

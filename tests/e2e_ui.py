@@ -69,9 +69,9 @@ with sync_playwright() as p:
     if pg.query_selector('#bankMore'): pg.click('#bankMore'); pg.wait_for_timeout(300)
     ok(rows <= 40 and len(pg.query_selector_all('#bankTable .lbrow[data-q]')) > rows or n0 <= 40, 'U18 Long lists load 40 at a time with Show more')
     pg.check('#bankTable .lbrow[data-q] input >> nth=0'); pg.check('#bankTable .lbrow[data-q] input >> nth=1'); pg.wait_for_timeout(150)
-    ok('(2)' in pg.inner_text('#bankPick') and not pg.eval_on_selector('#bankPick', 'e=>e.disabled'), 'U19 Ticking questions enables “Practise ticked (2)”')
+    ok('(2)' in pg.inner_text('#bankPick') and not pg.eval_on_selector('#bankPick', 'e=>e.disabled'), 'U19 Ticking questions enables “Practice ticked (2)”')
     pg.click('#bankPick'); pg.wait_for_timeout(800)
-    ok(pg.evaluate("location.hash") == '#drill', 'U20 Practise ticked opens a drill with the chosen questions')
+    ok(pg.evaluate("location.hash") == '#drill', 'U20 Practice ticked opens a drill with the chosen questions')
     # mobile: the switcher scrolls and the filters can be folded
     pg.set_viewport_size({'width': 390, 'height': 800}); pg.evaluate("location.hash='bank'"); pg.wait_for_timeout(800)
     fold = pg.query_selector('.qbfold'); ok(fold is not None and fold.is_visible(), 'U21 On a phone the filters can be hidden')

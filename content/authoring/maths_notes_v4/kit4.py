@@ -3,7 +3,7 @@
 Order: Start here (a situation to try) → Remember (the prior knowledge it needs, with a quick try) → Key ideas (from examples
 to the general rule, terms and symbols, why the method works) → Method → Worked examples (what we know / need / plan,
 every step with its reason, a check) → Your turn (live questions, hints, worked solution) → Spot the mistake → Key points.
-Then Read the PDF (course book pages) and Practise. British English, no Vietnamese text (content checker).
+Then Read the PDF (course book pages) and Practice. British English, no Vietnamese text (content checker).
 Helpers return the lesson blocks the site knows; v3 helpers (Q, M, X, T) are reused."""
 from maths_notes_v3.kit import Q, M, X, T  # noqa: F401
 

@@ -384,4 +384,4 @@ To compare, put everything in the same form.
 
 97
 00:04:46,510 --> 00:04:52,710
-Great work! Now practise lesson 10.1 on Camday.
+Great work! Now practice lesson 10.1 on Camday.

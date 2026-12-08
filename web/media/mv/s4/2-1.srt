@@ -296,4 +296,4 @@ For 24-hour time, add 12 to p.m. hours.
 
 75
 00:02:31,270 --> 00:02:35,510
-Well done, shining star! Now practise lesson 2.1 on Camday.
+Well done, shining star! Now practice lesson 2.1 on Camday.

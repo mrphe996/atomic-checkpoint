@@ -1,4 +1,4 @@
-/* CamDay ESL Stage 1 practice room: listen, read and say, every answer one tap. Used by the app's Practise for Stage 1 (course 21).
+/* CamDay ESL Stage 1 practice room: listen, read and say, every answer one tap. Used by the app's Practice for Stage 1 (course 21).
    q.tap = {part: listen|read|speak|spell|gram, say, show, yes, pic, rule, ex}; listen items play the book recording (q.audio, cup:...) through Primary.play.
    Prompts are spoken in the Stage 1 guide voice (recorded clips in media/practice/s21/, one per line); pictures are Art ids only. */
 (function () {

@@ -44,7 +44,7 @@ Audience: the people who watch a play.
 
 12
 00:00:34,770 --> 00:00:38,470
-Rehearse: practise a play before the show.
+Rehearse: practice a play before the show.
 
 13
 00:00:38,520 --> 00:00:43,120
@@ -228,4 +228,4 @@ For example: Actors must learn their lines.
 
 58
 00:03:20,980 --> 00:03:28,070
-Well done, shining star! Now practise lesson 5.1 on Camday.
+Well done, shining star! Now practice lesson 5.1 on Camday.

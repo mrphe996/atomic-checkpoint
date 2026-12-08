@@ -220,4 +220,4 @@ For example: (angrily) Give it back!
 
 56
 00:03:04,870 --> 00:03:11,870
-Well done, shining star! Now practise lesson 5.2 on Camday.
+Well done, shining star! Now practice lesson 5.2 on Camday.

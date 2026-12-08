@@ -220,4 +220,4 @@ For example: cat becomes cats.
 
 56
 00:02:25,750 --> 00:02:31,750
-Well done, shining star! Now practise lesson 5.1 on Camday.
+Well done, shining star! Now practice lesson 5.1 on Camday.

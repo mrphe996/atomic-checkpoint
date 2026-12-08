@@ -324,4 +324,4 @@ To order numbers, find the smallest first, then the next.
 
 82
 00:04:04,400 --> 00:04:10,350
-Well done, shining star! Now practise lesson 1.2 on Camday.
+Well done, shining star! Now practice lesson 1.2 on Camday.

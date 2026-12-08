@@ -364,4 +364,4 @@ Dividing by a proper fraction gives a bigger answer.
 
 92
 00:04:11,710 --> 00:04:17,630
-Great work! Now practise lesson 7.4 on Camday.
+Great work! Now practice lesson 7.4 on Camday.

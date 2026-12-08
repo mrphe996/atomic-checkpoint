@@ -136,4 +136,4 @@ Long hand on 9 is quarter to the next hour.
 
 35
 00:01:33,410 --> 00:01:41,230
-Well done, shining star! Now practise lesson 7.1 on Camday.
+Well done, shining star! Now practice lesson 7.1 on Camday.

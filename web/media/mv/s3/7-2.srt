@@ -264,4 +264,4 @@ Use it to find the most, the least and the total.
 
 67
 00:02:52,360 --> 00:02:58,270
-Well done, shining star! Now practise lesson 7.2 on Camday.
+Well done, shining star! Now practice lesson 7.2 on Camday.

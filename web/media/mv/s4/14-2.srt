@@ -288,4 +288,4 @@ For a square, the area is side times side, and the perimeter is 4 times the side
 
 73
 00:02:22,640 --> 00:02:27,030
-Well done, shining star! Now practise lesson 14.2 on Camday.
+Well done, shining star! Now practice lesson 14.2 on Camday.

@@ -144,4 +144,4 @@ Full, half full and empty.
 
 37
 00:01:35,280 --> 00:01:42,710
-Well done, shining star! Now practise lesson 6.2 on Camday.
+Well done, shining star! Now practice lesson 6.2 on Camday.

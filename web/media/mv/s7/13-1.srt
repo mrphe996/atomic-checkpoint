@@ -400,4 +400,4 @@ A probability is never below 0, and never above 1.
 
 101
 00:04:38,100 --> 00:04:44,270
-Great work! Now practise lesson 13.1 on Camday.
+Great work! Now practice lesson 13.1 on Camday.

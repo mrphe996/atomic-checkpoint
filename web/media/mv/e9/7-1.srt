@@ -36,7 +36,7 @@ I'd been feeling nervous all week.
 
 10
 00:00:34,760 --> 00:00:40,130
-We had been practising for twenty minutes when I fell for the first time.
+We had been practicing for twenty minutes when I fell for the first time.
 
 11
 00:00:40,180 --> 00:00:44,040
@@ -132,7 +132,7 @@ In progress up to then.
 
 34
 00:02:06,630 --> 00:02:11,000
-An action in progress for some time: we had been practising.
+An action in progress for some time: we had been practicing.
 
 35
 00:02:11,050 --> 00:02:13,600
@@ -532,4 +532,4 @@ Now go to Practice.
 
 134
 00:06:57,450 --> 00:07:02,590
-Great work! Now practise lesson 7.1 on Camday.
+Great work! Now practice lesson 7.1 on Camday.

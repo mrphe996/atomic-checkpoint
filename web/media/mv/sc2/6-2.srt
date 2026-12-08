@@ -192,4 +192,4 @@ We measure the weather with a thermometer and a rain gauge.
 
 49
 00:02:17,000 --> 00:02:24,990
-Well done, shining star! Now practise lesson 6.2 on Camday.
+Well done, shining star! Now practice lesson 6.2 on Camday.

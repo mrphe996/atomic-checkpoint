@@ -272,4 +272,4 @@ The best buy has the lowest price per unit.
 
 69
 00:04:10,850 --> 00:04:16,190
-Great work! Now practise lesson 12.3 on Camday.
+Great work! Now practice lesson 12.3 on Camday.

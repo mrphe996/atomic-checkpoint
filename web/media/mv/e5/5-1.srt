@@ -224,4 +224,4 @@ For example: When we arrived, the film had started.
 
 57
 00:02:56,000 --> 00:03:02,630
-Well done, shining star! Now practise lesson 5.1 on Camday.
+Well done, shining star! Now practice lesson 5.1 on Camday.

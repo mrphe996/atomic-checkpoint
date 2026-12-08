@@ -52,7 +52,7 @@ W gifted | very talented | 🎁
 W competition | an event in which people try to win | 🏆
 W perform | play music in front of people | 🎤
 W audience | the people who watch or listen | 👥
-W practise | do something again and again to get better | 🔁
+W practice | do something again and again to get better | 🔁
 W professional | doing something as a job | 💼
 W passionate | having very strong feelings about something | ❤️
 G Adjectives with prepositions | Many adjectives that describe people are followed by a fixed preposition: good at, passionate about, famous for, proud of, interested in, nervous about. After a preposition, use a noun or the -ing form. | She is good at playing the dan bau. · He is passionate about traditional music. · The village is famous for its musicians. · Her parents are proud of her.
@@ -66,13 +66,13 @@ g I'm worried ___ the concert. | about | for, of | worried about
 g They were surprised ___ her talent. | by | of, for | surprised by
 T The girl with the singing string | magazine profile
 > When fourteen-year-old Nguyen Bao Chau walked onto the stage at the National Young Musician Competition, the audience went silent. She sat down, picked up her dan bau and played a single note that seemed to float through the hall.
-> Chau comes from a village near Hue that is famous for its musicians. Her grandfather taught her to play when she was six, and she has practised for at least two hours every day since then.
+> Chau comes from a village near Hue that is famous for its musicians. Her grandfather taught her to play when she was six, and she has practiced for at least two hours every day since then.
 > 'Just playing the right notes is boring,' she says. 'I want every song to tell a story.' Judges said she was the most gifted player they had heard in years.
 > Chau won first prize, but she isn't interested in becoming famous. She's passionate about teaching the dan bau to children in her village so that the tradition doesn't die.
 > 'Being a professional musician isn't only about talent,' she explains. 'It's about hard work – and loving what you do.'
 q What instrument does Chau play? | the dan bau | the piano, the violin | picked up her dan bau
 q Who taught her to play? | her grandfather | her mother, a famous teacher | Her grandfather taught her
-q How long does she practise every day? | at least two hours | ten minutes, all day | at least two hours every day
+q How long does she practice every day? | at least two hours | ten minutes, all day | at least two hours every day
 q What does Chau want every song to do? | tell a story | be very fast, be very loud | I want every song to tell a story
 q What is she passionate about? | teaching the dan bau to children | becoming famous, travelling abroad | passionate about teaching the dan bau to children
 t Chau's village is famous for its musicians. | T | famous for its musicians
@@ -306,19 +306,19 @@ W stage | where people perform in a theatre | 🎭
 W lend | give something to someone for a short time | 🤝
 W nervous | a little afraid | 😬
 W determined | not giving up | 💪
-G Telling your own life story | An autobiography is written in the first person (I, my, me). Writers use the past simple for events, the past perfect for earlier events (I had never seen …) and the past perfect continuous for actions that had continued up to a past moment (I had been practising for years). | I was thirteen when I played my first concert. · I had never seen so many red seats. · I had been drumming since I was four. · My mother used to say I could find a rhythm in anything.
+G Telling your own life story | An autobiography is written in the first person (I, my, me). Writers use the past simple for events, the past perfect for earlier events (I had never seen …) and the past perfect continuous for actions that had continued up to a past moment (I had been practicing for years). | I was thirteen when I played my first concert. · I had never seen so many red seats. · I had been drumming since I was four. · My mother used to say I could find a rhythm in anything.
 g I ___ thirteen when I played my first concert. | was | were, had | past simple
 g I had never ___ so many red seats. (see) | seen | saw, see | had never seen
 g I had ___ drumming since I was four. | been | be, being | had been + -ing
 g I realised I had ___ my sticks on the bus. (leave) | left | leave, leaved | had left
 g An autobiography is written in the ___ person. | first | third, one | first person
-g I ___ been practising alone for years. | had | have, was | had been
+g I ___ been practicing alone for years. | had | have, was | had been
 g A violinist ___ me a pair of chopsticks. (lend) | lent | lended, lend | lent
 g My mother ___ to say I could find a rhythm in anything. | used | use, was | used to
 T The night I almost didn't play | autobiography extract (Camday)
 > I was thirteen when I played my first concert at the Ha Noi Opera House. I had never seen so many red seats, and I had never felt so small.
 > My story began in a fishing village near Hoi An. My father mended nets, and I had been drumming on his old plastic buckets since I was four. My mother used to say I could find a rhythm in anything – rain, footsteps, even the clock on the wall.
-> When a youth orchestra visited our town, the conductor heard me playing on the beach and offered me a place. I had been practising alone for years, but I had never played with other musicians.
+> When a youth orchestra visited our town, the conductor heard me playing on the beach and offered me a place. I had been practicing alone for years, but I had never played with other musicians.
 > On the night of the concert, my hands were shaking. Ten minutes before we went on stage, I realised I had left my sticks on the bus. A violinist lent me a pair of chopsticks from her lunch box – and I played the whole concert with them.
 > Nobody in the audience noticed. But I have kept those chopsticks ever since.
 q How old was the writer at the first concert? | thirteen | four, twenty | I was thirteen

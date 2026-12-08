@@ -224,4 +224,4 @@ Check answers make sense.
 
 57
 00:03:08,030 --> 00:03:13,390
-Great work! Now practise lesson 10.1 on Camday.
+Great work! Now practice lesson 10.1 on Camday.

@@ -236,4 +236,4 @@ For example: How many eggs?
 
 60
 00:03:03,940 --> 00:03:11,190
-Well done, shining star! Now practise lesson 6.2 on Camday.
+Well done, shining star! Now practice lesson 6.2 on Camday.

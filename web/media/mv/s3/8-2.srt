@@ -284,4 +284,4 @@ Months have 28 to 31 days.
 
 72
 00:03:06,510 --> 00:03:12,510
-Well done, shining star! Now practise lesson 8.2 on Camday.
+Well done, shining star! Now practice lesson 8.2 on Camday.

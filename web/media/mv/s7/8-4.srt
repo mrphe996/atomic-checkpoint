@@ -392,4 +392,4 @@ The front, side and top views show a shape from 3 directions, and a net folds up
 
 99
 00:04:52,750 --> 00:04:58,750
-Great work! Now practise lesson 8.4 on Camday.
+Great work! Now practice lesson 8.4 on Camday.

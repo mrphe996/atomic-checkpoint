@@ -67,7 +67,7 @@
       host.innerHTML = '';
       if (i >= qs.length) {
         host.append(el('div', { class: 'wgame done' }, el('div', { class: 'big' }, score === qs.length ? '🏆' : score >= qs.length / 2 ? '🌟' : '💪'),
-          el('h3', {}, `You got ${score} out of ${qs.length}!`), el('p', { class: 'muted' }, score === qs.length ? 'Amazing! You know all these words.' : 'Practise again to remember them even better.'),
+          el('h3', {}, `You got ${score} out of ${qs.length}!`), el('p', { class: 'muted' }, score === qs.length ? 'Amazing! You know all these words.' : 'Practice again to remember them even better.'),
           el('div', { class: 'btnrow' }, el('button', { type: 'button', class: 'btn primary big', onclick: () => { i = 0; score = 0; next(); } }, '🔁 Play again'), el('button', { type: 'button', class: 'btn big', onclick: () => onEnd && onEnd() }, 'Back to my words'))));
         return;
       }

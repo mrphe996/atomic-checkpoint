@@ -440,4 +440,4 @@ Check the totals before you compare 2 charts.
 
 111
 00:05:39,760 --> 00:05:45,110
-Great work! Now practise lesson 16.3 on Camday.
+Great work! Now practice lesson 16.3 on Camday.

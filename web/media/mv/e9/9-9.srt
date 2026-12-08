@@ -300,7 +300,7 @@ Example 5.
 
 76
 00:03:28,850 --> 00:03:32,880
-He practised cooking blank, without his parents knowing.
+He practiced cooking blank, without his parents knowing.
 
 77
 00:03:32,930 --> 00:03:38,310
@@ -308,7 +308,7 @@ Think first.
 
 78
 00:03:38,360 --> 00:03:42,550
-He practised cooking secretly, without his parents knowing.
+He practiced cooking secretly, without his parents knowing.
 
 79
 00:03:42,600 --> 00:03:43,750
@@ -536,4 +536,4 @@ Now go to Practice.
 
 135
 00:06:15,750 --> 00:06:20,870
-Great work! Now practise lesson 9.9 on Camday.
+Great work! Now practice lesson 9.9 on Camday.

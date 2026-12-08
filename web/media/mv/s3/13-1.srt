@@ -292,4 +292,4 @@ And there are 60 minutes in an hour.
 
 74
 00:03:42,140 --> 00:03:48,230
-Well done, shining star! Now practise lesson 13.1 on Camday.
+Well done, shining star! Now practice lesson 13.1 on Camday.

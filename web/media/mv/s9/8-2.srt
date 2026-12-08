@@ -224,4 +224,4 @@ Estimate to check.
 
 57
 00:03:16,950 --> 00:03:22,110
-Great work! Now practise lesson 8.2 on Camday.
+Great work! Now practice lesson 8.2 on Camday.

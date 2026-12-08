@@ -144,4 +144,4 @@ A Carroll diagram sorts things by a rule.
 
 37
 00:01:34,730 --> 00:01:41,790
-Well done, shining star! Now practise lesson 8.2 on Camday.
+Well done, shining star! Now practice lesson 8.2 on Camday.

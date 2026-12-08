@@ -106,7 +106,7 @@ P43 = [F("Example: The more you look, the more you see.\nNow you: The longer you
        F("The ___ the colours, the more striking the poster. (bright)", "brighter", "", "the brighter", sk=TT),
        F("Type the words: a picture that tricks your eyes. (two words)", "optical illusion|an optical illusion", "o… i…", "optical illusion", sk="Vocabulary"),
        # Practice
-       F("The ___ you practise, the better you get. (much)", "more", "", "the more", sk=TT),
+       F("The ___ you practice, the better you get. (much)", "more", "", "the more", sk=TT),
        F("The older I get, the ___ I understand. (much)", "more", "", "the more", sk=TT),
        F("The hotter it is, the ___ ice cream we sell. (much)", "more", "", "the more", sk=TT),
        F("Find the mistake. Type the whole sentence correctly: “More you look, more you see.”", "The more you look, the more you see", "", "the … the …", sk=TT, d="H"),
@@ -118,8 +118,8 @@ P43 = [F("Example: The more you look, the more you see.\nNow you: The longer you
          ["longer", "more", "simpler", "better"], "the … the …", "longer / more / simpler / better", sk=TT, d="H"),
        F("Practice: The earlier we leave, the ___ we'll arrive. (soon)", "sooner", "", "the sooner", sk=TT),
        # Advanced
-       F("Finish the sentence: The more you practise English, …", "/^the more you practi[sc]e english,?\\s+the\\s+\\w+/i", "… the …er …", "The more you practise English, the more confident you become.", sk=TT, d="H",
-         ans="The more you practise English, the more confident you become."),
+       F("Finish the sentence: The more you practice English, …", "/^the more you practi[sc]e english,?\\s+the\\s+\\w+/i", "… the …er …", "The more you practice English, the more confident you become.", sk=TT, d="H",
+         ans="The more you practice English, the more confident you become."),
        F("Write one sentence about adverts with the … the …", "/^the\\s+\\w+(er)?\\b[^,]*,\\s*the\\s+\\w+/i", "The … , the …", "The funnier an advert is, the more people remember it.", sk=TT, d="H",
          ans="The funnier an advert is, the more people remember it."),
        W("Describe an advert or poster you have seen (3–4 sentences). Say what it shows and why it is effective. Use the … the … and two describing adjectives.",

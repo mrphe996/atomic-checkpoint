@@ -152,4 +152,4 @@ A square and a rectangle have 4 sides.
 
 39
 00:01:45,500 --> 00:01:55,070
-Well done, shining star! Now practise lesson 5.1 on Camday.
+Well done, shining star! Now practice lesson 5.1 on Camday.

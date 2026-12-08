@@ -300,4 +300,4 @@ Pause the video and type the answer.
 
 76
 00:03:46,570 --> 00:03:52,710
-Great work! Now practise lesson 10.1 on Camday.
+Great work! Now practice lesson 10.1 on Camday.

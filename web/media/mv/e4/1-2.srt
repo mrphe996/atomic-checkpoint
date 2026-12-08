@@ -228,4 +228,4 @@ For example: ‘Who's there?’ whispered Lucy.
 
 58
 00:03:07,570 --> 00:03:14,950
-Well done, shining star! Now practise lesson 1.2 on Camday.
+Well done, shining star! Now practice lesson 1.2 on Camday.

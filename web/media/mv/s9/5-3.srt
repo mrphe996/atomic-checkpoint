@@ -212,4 +212,4 @@ N is 360 divided by the exterior angle.
 
 54
 00:03:26,100 --> 00:03:31,230
-Great work! Now practise lesson 5.3 on Camday.
+Great work! Now practice lesson 5.3 on Camday.

@@ -364,4 +364,4 @@ A point is on the line if its coordinates fit the equation.
 
 92
 00:04:16,480 --> 00:04:22,630
-Great work! Now practise lesson 11.2 on Camday.
+Great work! Now practice lesson 11.2 on Camday.

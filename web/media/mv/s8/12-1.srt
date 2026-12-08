@@ -292,4 +292,4 @@ Keep the order of the parts.
 
 74
 00:03:59,800 --> 00:04:05,190
-Great work! Now practise lesson 12.1 on Camday.
+Great work! Now practice lesson 12.1 on Camday.

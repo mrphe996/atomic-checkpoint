@@ -232,4 +232,4 @@ Test your expression with a number.
 
 59
 00:03:16,220 --> 00:03:21,390
-Great work! Now practise lesson 2.2 on Camday.
+Great work! Now practice lesson 2.2 on Camday.

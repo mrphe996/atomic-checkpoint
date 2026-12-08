@@ -440,4 +440,4 @@ Use these tests to find factors and missing digits quickly.
 
 111
 00:05:10,570 --> 00:05:16,510
-Great work! Now practise lesson 1.5 on Camday.
+Great work! Now practice lesson 1.5 on Camday.

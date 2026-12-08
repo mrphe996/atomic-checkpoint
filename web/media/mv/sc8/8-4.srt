@@ -340,4 +340,4 @@ When they are equal, the object balances: the principle of moments.
 
 86
 00:04:20,290 --> 00:04:26,190
-Great work! Now practise lesson 8.4 on Camday.
+Great work! Now practice lesson 8.4 on Camday.

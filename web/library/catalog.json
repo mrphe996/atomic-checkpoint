@@ -18077,16 +18077,16 @@
    "use": "Art.svg('competition', size)"
   },
   {
-   "id": "art/practise",
+   "id": "art/practice",
    "kind": "asset",
    "set": "art",
-   "name": "practise",
+   "name": "practice",
    "size": [
     120,
     120
    ],
    "animated": true,
-   "use": "Art.svg('practise', size)"
+   "use": "Art.svg('practice', size)"
   },
   {
    "id": "art/professional",

@@ -224,4 +224,4 @@ Halve the diameter.
 
 57
 00:03:33,100 --> 00:03:38,510
-Great work! Now practise lesson 14.1 on Camday.
+Great work! Now practice lesson 14.1 on Camday.

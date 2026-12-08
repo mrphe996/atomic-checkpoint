@@ -208,4 +208,4 @@ Opaque materials let no light through.
 
 53
 00:02:08,850 --> 00:02:14,750
-Well done, shining star! Now practise lesson 3.3 on Camday.
+Well done, shining star! Now practice lesson 3.3 on Camday.

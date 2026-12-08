@@ -188,4 +188,4 @@ A surface pushes back up with the normal force.
 
 48
 00:02:14,120 --> 00:02:20,790
-Well done, shining star! Now practise lesson 5.1 on Camday.
+Well done, shining star! Now practice lesson 5.1 on Camday.

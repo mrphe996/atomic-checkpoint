@@ -416,4 +416,4 @@ With parallel lines, corresponding angles and alternate angles are equal.
 
 105
 00:04:57,600 --> 00:05:03,550
-Great work! Now practise lesson 5.2 on Camday.
+Great work! Now practice lesson 5.2 on Camday.

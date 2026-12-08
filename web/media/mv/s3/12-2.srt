@@ -288,4 +288,4 @@ Small amounts in millilitres, bigger amounts in litres.
 
 73
 00:03:26,900 --> 00:03:33,110
-Well done, shining star! Now practise lesson 12.2 on Camday.
+Well done, shining star! Now practice lesson 12.2 on Camday.

@@ -332,4 +332,4 @@ Dividing by a number less than 1 makes the answer bigger.
 
 84
 00:04:40,350 --> 00:04:45,470
-Great work! Now practise lesson 3.1 on Camday.
+Great work! Now practice lesson 3.1 on Camday.

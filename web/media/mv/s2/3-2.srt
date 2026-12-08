@@ -164,4 +164,4 @@ Odd numbers have 1 left over.
 
 42
 00:01:48,520 --> 00:01:55,310
-Well done, shining star! Now practise lesson 3.2 on Camday.
+Well done, shining star! Now practice lesson 3.2 on Camday.

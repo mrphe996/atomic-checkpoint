@@ -272,4 +272,4 @@ Rectangles have 2 long sides and 2 short sides.
 
 69
 00:03:15,580 --> 00:03:21,550
-Well done, shining star! Now practise lesson 5.2 on Camday.
+Well done, shining star! Now practice lesson 5.2 on Camday.

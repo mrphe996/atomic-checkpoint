@@ -336,4 +336,4 @@ And look for pairs that make 100!
 
 85
 00:03:51,110 --> 00:03:57,110
-Well done, shining star! Now practise lesson 9.1 on Camday.
+Well done, shining star! Now practice lesson 9.1 on Camday.

@@ -220,4 +220,4 @@ For example: I walk to school every day.
 
 56
 00:02:30,230 --> 00:02:36,190
-Well done, shining star! Now practise lesson 1.2 on Camday.
+Well done, shining star! Now practice lesson 1.2 on Camday.

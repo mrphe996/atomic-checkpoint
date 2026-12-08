@@ -348,4 +348,4 @@ For a stacked section, take the top minus the bottom.
 
 88
 00:04:53,490 --> 00:04:58,830
-Great work! Now practise lesson 16.2 on Camday.
+Great work! Now practice lesson 16.2 on Camday.

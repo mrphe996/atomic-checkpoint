@@ -224,4 +224,4 @@ For example: Fact: The bike weighs 9 kg.
 
 57
 00:02:54,970 --> 00:03:01,790
-Well done, shining star! Now practise lesson 4.2 on Camday.
+Well done, shining star! Now practice lesson 4.2 on Camday.

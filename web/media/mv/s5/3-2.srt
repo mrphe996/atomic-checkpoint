@@ -272,4 +272,4 @@ For triangular numbers, add 1, then 2, then 3.
 
 69
 00:04:09,180 --> 00:04:16,070
-Well done, shining star! Now practise lesson 3.2 on Camday.
+Well done, shining star! Now practice lesson 3.2 on Camday.

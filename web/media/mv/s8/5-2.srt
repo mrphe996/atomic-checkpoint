@@ -280,4 +280,4 @@ You can prove it with the angle sum of a triangle, and a straight line.
 
 71
 00:04:46,030 --> 00:04:51,190
-Great work! Now practise lesson 5.2 on Camday.
+Great work! Now practice lesson 5.2 on Camday.

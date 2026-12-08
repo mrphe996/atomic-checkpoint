@@ -87,7 +87,7 @@ READ = {
                 "I live in Da Nang, in Vietnam. My school is on Tran Phu Street, next to the river.")),
     "1.3": R("Advice text", "Learn how to organise a short talk in three parts.", "Unit 1, Lesson 1.3",
              "In the Hall of Voices, every explorer gives a talk. Read the advice first.",
-             [["purpose", "the reason for doing something"], ["attention", "when people watch and listen carefully"], ["background", "the facts that explain a story"], ["practise", "do something again and again to get better"]],
+             [["purpose", "the reason for doing something"], ["attention", "when people watch and listen carefully"], ["background", "the facts that explain a story"], ["practice", "do something again and again to get better"]],
              "As you read, find what goes in each part of a talk.",
              MC("What is the text mainly about?", "how to give a good talk", ["the life of a famous activist", "how to write a poem"], o="O3", skill=RD, reason="Each paragraph gives advice about a talk."),
              [ev(MC("How can you catch your audience's attention?", "ask a question or give a surprising fact", ["speak very fast", "read every word"], o="O3", skill=RD, reason="Paragraph 2."), 2),

@@ -312,7 +312,7 @@ Example 6.
 
 79
 00:03:35,010 --> 00:03:37,920
-I blank been practising alone for years.
+I blank been practicing alone for years.
 
 80
 00:03:37,970 --> 00:03:43,370
@@ -320,7 +320,7 @@ Think first.
 
 81
 00:03:43,420 --> 00:03:45,930
-I had been practising alone for years.
+I had been practicing alone for years.
 
 82
 00:03:45,980 --> 00:03:47,090
@@ -440,7 +440,7 @@ It's in the first person.
 
 111
 00:05:03,350 --> 00:05:08,440
-A student wrote: I had never saw a big stage, and I been practising for years.
+A student wrote: I had never saw a big stage, and I been practicing for years.
 
 112
 00:05:08,490 --> 00:05:18,780
@@ -452,7 +452,7 @@ Had never seen.
 
 114
 00:05:20,990 --> 00:05:23,350
-Had been practising.
+Had been practicing.
 
 115
 00:05:23,400 --> 00:05:25,520
@@ -460,7 +460,7 @@ Read it again.
 
 116
 00:05:25,570 --> 00:05:32,290
-So the correct sentence is: I had never seen a big stage, and I had been practising for years.
+So the correct sentence is: I had never seen a big stage, and I had been practicing for years.
 
 117
 00:05:32,340 --> 00:05:35,680
@@ -484,7 +484,7 @@ I had never sung in front of so many people.
 
 122
 00:05:46,340 --> 00:05:49,000
-I had been practising for weeks.
+I had been practicing for weeks.
 
 123
 00:05:49,050 --> 00:05:52,630
@@ -524,4 +524,4 @@ Now go to Practice.
 
 132
 00:06:17,210 --> 00:06:22,350
-Great work! Now practise lesson 9.9 on Camday.
+Great work! Now practice lesson 9.9 on Camday.

@@ -212,4 +212,4 @@ For example: It was raining when we left.
 
 54
 00:03:37,550 --> 00:03:45,030
-Well done, shining star! Now practise lesson 1.1 on Camday.
+Well done, shining star! Now practice lesson 1.1 on Camday.

@@ -216,4 +216,4 @@ The arrow means is eaten by.
 
 55
 00:02:01,540 --> 00:02:07,510
-Well done, shining star! Now practise lesson 4.3 on Camday.
+Well done, shining star! Now practice lesson 4.3 on Camday.

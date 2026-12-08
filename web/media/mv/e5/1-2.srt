@@ -252,4 +252,4 @@ For example: It might be the gardener.
 
 64
 00:02:48,380 --> 00:02:54,870
-Well done, shining star! Now practise lesson 1.2 on Camday.
+Well done, shining star! Now practice lesson 1.2 on Camday.

@@ -252,4 +252,4 @@ Check the size of the answer.
 
 64
 00:04:06,020 --> 00:04:11,070
-Great work! Now practise lesson 3.1 on Camday.
+Great work! Now practice lesson 3.1 on Camday.

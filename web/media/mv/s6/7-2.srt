@@ -264,4 +264,4 @@ To go back, divide the minutes by 60.
 
 67
 00:03:31,650 --> 00:03:38,190
-Well done, shining star! Now practise lesson 7.2 on Camday.
+Well done, shining star! Now practice lesson 7.2 on Camday.
