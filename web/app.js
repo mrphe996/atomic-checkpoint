@@ -370,7 +370,7 @@
       el('ul', { class: 'misslist' }, ...items.map(m => el('li', {}, el('span', {}, 'You still need to do ', el('b', {}, m.what)), el('button', { class: 'btn small primary', type: 'button', onclick: () => goNext(m) }, 'Go there', el('span', { class: 'arr' }, ' →'))))));
   }
   function subbar(cls, ...kids) { const s = document.getElementById('sub'); s.className = 'subbar ' + (cls || ''); s.append(el('div', { class: 'subbar-in' }, ...kids)); }
-  const secPct = s => ((Core.videoDone(st, s) ? 1 : 0) * 0.3 + (8 - Core.reqLeft(st, s).length) / 8 * 0.7) * 100;
+  const secPct = s => { const n = s.req.length || 1; return ((Core.videoDone(st, s) ? 1 : 0) * 0.3 + (n - Math.min(n, Core.reqLeft(st, s).length)) / n * 0.7) * 100; };   // Core has 8–15 questions by stage
   const unitPct = () => { const p = C.sections.reduce((a, s) => a + secPct(s), 0) / C.sections.length; return Math.round(Core.passed(st) ? 100 : p * 0.9); };
   const objSecure = o => { const qs = C.sections.flatMap(s => s.req).filter(q => q.obj === o); return qs.length && qs.every(q => (st.items[q.id] || {}).ok); };
 
@@ -508,6 +508,11 @@
   const GR_END = /^(What we learned today|Key points|Remember|Your turn|Listen and point|All our words|Today we learned)/;
   function gramOf(s) {
     if (!Core.IS_ESL || !s) return null;
+    if (Core.TAP && (s.grq || []).length) {   // Stages 1–2: the grammar round of the lesson, its own grammar video (gv), else the lesson video's grammar part
+      const t = s.grq[0].tap || {}, mb2 = (Array.isArray(s.lesson) ? s.lesson : []).find(b => b.k === 'method'), ch2 = (s.lv && s.lv.chapters) || [];
+      const i2 = s.gv ? -1 : mb2 ? ch2.findIndex(c => c[1] === mb2.t) : -1, j2 = i2 >= 0 ? ch2.findIndex((c, k) => k > i2 && GR_END.test(c[1])) : -1;
+      return { name: t.rule, rule: t.why || '', ex: t.ex ? [t.ex] : [], v: s.gv || s.lv, from: s.gv ? 0 : i2 >= 0 ? ch2[i2][0] : null, to: s.gv ? s.gv.dur : i2 >= 0 ? (j2 >= 0 ? ch2[j2][0] : s.lv.dur) : null, qs: s.grq, kid: true };
+    }
     const mb = (Array.isArray(s.lesson) ? s.lesson : []).find(b => b.k === 'method'), ch = (s.lv && s.lv.chapters) || [];
     let i = ch.findIndex(c => c[1] === 'What it means');   // Stages 6–9
     if (i < 0 && mb) i = ch.findIndex(c => c[1] === mb.t);   // Stage 2: the chapter named after the pattern
@@ -520,16 +525,16 @@
   }
   // the grammar part of the lesson video, played on the page from its start to its end; the place is remembered per lesson
   function gramVideo(s, g) {
-    const src = CFG_VIDEO ? CFG_VIDEO + s.lv.src.replace('media/mv/', '') : s.lv.src; st.grpos = st.grpos || {};
-    const v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster: s.lv.poster || null, 'aria-label': `Grammar video: ${g.name}`, style: 'width:100%;border-radius:12px;background:#000' });
+    const V = g.v || s.lv, src = CFG_VIDEO ? CFG_VIDEO + V.src.replace('media/mv/', '') : V.src; st.grpos = st.grpos || {};
+    const v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster: V.poster || null, 'aria-label': `Grammar video: ${g.name}`, style: 'width:100%;border-radius:12px;background:#000' });
     const cap = el('p', { class: 'cap', style: 'margin:6px 0 0' }); let last = 0;
     v.src = `${src}#t=${g.from},${g.to}`;
     v.addEventListener('loadedmetadata', () => { const p = st.grpos[s.id]; v.currentTime = p > g.from && p < g.to - 1 ? p : g.from; });
     v.addEventListener('timeupdate', () => { const t = v.currentTime;
       if (t >= g.to) { v.pause(); v.currentTime = g.from; st.grpos[s.id] = g.from; Core.persist(); return; }
       if (Math.abs(t - last) > 3) { last = t; st.grpos[s.id] = t; Core.persist(); }
-      const c = (s.lv.captions || []).filter(x => x[0] <= t + 0.05).pop(); cap.textContent = s.lv.burned || !c || c[0] < g.from ? '' : c[1]; });
-    return el('div', { class: 'grvid' }, v, cap, el('small', { class: 'muted' }, `From the lesson ${s.id} video · ${fmt(g.from)}–${fmt(g.to)}`));
+      const c = (V.captions || []).filter(x => x[0] <= t + 0.05).pop(); cap.textContent = V.burned || !c || c[0] < g.from ? '' : c[1]; });
+    return el('div', { class: 'grvid' }, v, cap, g.kid ? null : el('small', { class: 'muted' }, `From the lesson ${s.id} video · ${fmt(g.from)}–${fmt(g.to)}`));
   }
   function gramPanel(s, g, open) {
     return el('details', { class: 'card rdbox grbox', id: 'grPanel', open: open ? '' : null }, el('summary', {}, el('b', {}, `Grammar · ${g.name}`)),
@@ -1241,10 +1246,10 @@
     F.body.append(el('section', { class: 'card fdone' }, el('div', { class: 'fbig', 'aria-hidden': 'true' }, '🎉'), el('h2', {}, title), el('p', {}, text),
       el('div', { class: 'fchoices' }, ...btns.map(b => el('button', { type: 'button', class: 'btn big ' + (b.cls || ''), id: b.id || null, onclick: b.on }, b.t)))));
   }
-  function viewTapRoom(s) {
-    const route = 'ex-' + R(s.id), left = () => Core.reqLeft(st, s).length;
-    const items = left() ? s.req : s.prac.length ? s.prac : s.req;   // Core first; once it is done, the lesson's word pictures
-    st.last = { route }; Core.persist(); focusOn(route, left, 'practice');
+  function viewTapRoom(s, gram) {
+    const route = (gram ? 'gr-' : 'ex-') + R(s.id), left = () => Core.reqLeft(st, s).length, g = gramOf(s);
+    const items = gram ? s.grq : left() ? s.req : s.prac.length ? s.prac : s.req;   // Core first; once it is done, the lesson's word pictures; the grammar room plays the grammar round
+    st.last = { route }; Core.persist(); focusOn(route, gram ? () => 0 : left, 'practice');
     const inner = el('div', { class: 'tp-in' });
     $main().append(el('div', { class: 'tp-room', role: 'dialog', 'aria-modal': 'true', 'aria-label': `${s.id} ${s.title}` }, inner));
     let T = null; const leave = () => { T.stop(); focusOff(); go('u-' + Core.UNO); };   // answers are saved as they are given
@@ -1252,7 +1257,9 @@
     // background music (the app's own generated music), kept quiet under Puddle and the book recordings; it stops when the room is left
     const M = window.Islands && Islands.music, music = M && { get on() { return M.on; },
       toggle() { if (M.on) M.stop(); else if (M.start()) M.duck(true); setMusicPref(M.on); }, auto() { if (musicPref() && !M.on && M.start()) M.duck(true); } };
-    T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), save: () => Core.persist(), back: leave, music, finished: () => { if (journeyDue('unit')) leave(); } });
+    T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), save: () => Core.persist(), back: leave, music, finished: () => { if (!gram && journeyDue('unit')) leave(); },
+      gram: gram && g ? { video: g.from != null ? () => gramVideo(s, g) : null, rule: g.name, ex: g.ex[0] || '' } : null,
+      toGram: !gram && g ? () => { T.stop(); focusOff(); document.querySelector('.tp-room') && document.querySelector('.tp-room').remove(); viewTapRoom(s, true); } : null });
   }
   function viewFocusPractice(s) {
     if (Core.TAP && window.CamTap) return viewTapRoom(s);   // ESL Stage 1: one listen-and-tap room (book audio, read, say)
@@ -1375,6 +1382,7 @@
   function viewGrammar(sid) {   // ESL: the lesson's grammar – its video part (from the lesson video), rule and examples, then its practice
     const s = Core.sec(sid), m = $main(), g = gramOf(s); if (!g) return go(s ? 'v-' + R(sid) : 'home');
     const lock = Core.secLock(st, s);
+    if (g.kid && !lock && window.CamTap) return viewTapRoom(s, true);   // Stages 1–2: the grammar room – the video, then the grammar game
     subbar('', el('a', { class: 'back', href: '#u-' + Core.UNO }, `← Unit ${Core.UNO}: ${C.unit.title}`), el('span', { class: 'sep' }), el('span', { class: 'ttl' }, `Lesson ${s.id} · Grammar`));
     if (lock) { m.append(bar(`Section ${s.id} · Grammar`), lockScreen(`Section ${s.id} is locked`, lock.reason, [lock])); return; }
     st.last = { route: 'gr-' + R(sid) }; Core.persist();

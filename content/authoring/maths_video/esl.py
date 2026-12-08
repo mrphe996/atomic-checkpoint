@@ -220,6 +220,62 @@ def young_video(stage, unit, L):
     return V
 
 
+def young_grammar(stage, unit, L):
+    """Stage 1–2 grammar video (about 1½ minutes): hear it with a picture → the rule in small steps → say it three times with pictures →
+    two 'which word?' choices (think, then the answer and why) → remember it, then the grammar game in Practice. No pause questions."""
+    sec, G = L["id"], L["G"]; V = []
+    patt = importlib.import_module(f"stage{stage}").PATTERN[sec]
+    big = lambda s, size=50, y=230, x=480, w=600, col=None: T(f"<b style='font-size:{size}px'>{s}</b>", x=x, y=y, w=w, **({"color": col} if col else {}))
+    a0, s0 = patt[0]
+    V.append(SC("hook", "Grammar time", S("Now it's grammar time! Let's learn how to say it.", PICT("talkbubble", 80, 170, 300, nopoint=True), big(G["name"], 56, 240)),
+                S(f"Look and listen. {s0}", PICT(a0, 80, 150, 360, nopoint=True), big(s0, 52, 240)), S(f"Listen again. {s0}", wait=0.6)))
+    steps, y = [], 160
+    rs = [r for r in sentences(G["rule"]) if not r.rstrip(".").endswith("…")] or sentences(G["rule"])[:1]   # 'His name… Her name…' is shown by the examples, not read as a sentence
+    for r in rs:
+        steps.append(S(r, T(f"<span style='font-size:38px'>{r}</span>", x=80, y=y, w=1000))); y += 64 * max(1, math.ceil(len(r) / 42)) + 20
+    for e in (G.get("ex") or [])[:2]:
+        if y > 480: break
+        steps.append(S(e, T(f"<b style='font-size:40px'>{e}</b>", x=80, y=y, w=1000, color=BLUE))); y += 74
+    V.append(SC("idea", "How it works", *steps))
+    for a, sent in patt:
+        V.append(SC("wedo", "Say it with me",
+                    S(sent, PICT(a, 80, 150, 360, nopoint=True), big(sent, 46)),
+                    S(f"Your turn. {sent}", wait=2.6),
+                    S(f"Yes! {sent}", wait=0.3)))
+    snd = lambda w: re.sub(r"(.)\1+", r"\1", re.sub(r"y\b", "i", re.sub(r"[^a-z ]", "", w.lower()).replace("ea", "ee")))
+    same = {frozenset(x) for x in (("son", "sun"), ("to", "two"), ("two", "too"), ("for", "four"), ("there", "their"), ("hear", "here"), ("see", "sea"), ("right", "write"), ("one", "won"), ("eight", "ate"), ("by", "buy"), ("no", "know"))}
+    heard = lambda w, a: snd(w) != snd(a) and frozenset((w.lower(), a.lower())) not in same   # a misspelling ('hapy', 'happi') sounds like the answer: not a spoken choice
+    gs = [g for g in L["g"] if g[0].count("___") == 1 and re.search("[A-Za-z]", g[1]) and [w for w in g[2] if w.strip() not in ("-", "") and heard(w, g[1])]]
+    for i, g in enumerate((gs[2:4] if len(gs) >= 4 else gs[:2])):
+        sent, ans, wrong = g[0], g[1], next(w for w in g[2] if w.strip() not in ("-", "") and heard(w, g[1]))
+        pair = [ans, wrong] if i % 2 else [wrong, ans]
+        show = sent.replace("___", "<span style='display:inline-block;min-width:120px;padding:0 18px;border:5px dashed #E08A00;border-radius:16px;color:#E08A00;text-align:center'>?</span>")
+        full = sent.replace("___", ans); fullb = sent.replace("___", f"<span style='color:#2EAD6B'>{ans}</span>")
+        why = g[3] or ""; why = "" if why.endswith("…") or snd(why) in snd(full) else why   # no half rule ('I am…') and no second copy of the sentence
+        chip = lambda w, c: f"<span style='display:block;box-sizing:border-box;width:300px;text-align:center;padding:12px 10px;border:6px solid {c};border-radius:999px;background:#fff;font-size:50px;font-weight:800'>{w}</span>"
+        chips = [T(chip(w, ("#E5484D", "#3E7BD6")[k]), x=150 + 430 * k, y=360, w=300, id=f"c{i}{k}") for k, w in enumerate(pair)]
+        V.append(SC("youtry", "Which word?",
+                    S(f"Which word goes here? {sent.replace('___', 'hmm')}", big(show, 50, 180, 80, 1000), *chips, wait=0.4),
+                    S(f"{cap1(pair[0])}, or {pair[1]}? You choose!", wait=3),
+                    S(f"{cap1(ans)}! {full} {why}".strip(), RING(x=134 + 430 * pair.index(ans), y=344, w=332, h=128, color=GREEN), CROSS(f"c{i}{pair.index(wrong)}"), big(fullb, 46, 520, 80, 1000))))
+    r0 = sentences(G["rule"])[0]
+    V.append(SC("summary", "Remember",
+                S(f"Remember! {r0}", big(G["name"], 54, 170, 80, 1000), T(f"<span style='font-size:36px'>{r0}</span>", x=80, y=270, w=1000)),
+                S(s0, PICT(a0, 80, 360, 200, nopoint=True), big(s0, 44, 410, 320, 760, BLUE)),
+                S("Now let's play the grammar game!", PICT("star", 900, 150, 140, nopoint=True), wait=0.4)))
+    return V
+
+
+def gvideos(stage, unit, only=None):
+    """Stage 1–2 grammar videos of a unit (young_grammar), keyed by lesson id"""
+    import ekit
+    mod = importlib.import_module(f"stage{stage}")
+    ls = [L for x in mod.UNITS[unit - 1][3:] for L in (ekit.parse(x) if isinstance(x, str) else x)]
+    V = {L["id"]: young_grammar(stage, unit, L) for L in ls if only is None or L["id"] in only}
+    for st in (st for v in V.values() for sc in v for st in sc["steps"]): st["say"] = speak(st["say"])
+    return V
+
+
 def speak(t):
     """what the voice reads (the picture keeps / and +): whole sentences, no symbols"""
     t = re.sub(r"\s*\+\s*", " plus ", t.replace("• ", "").replace(" → ", " becomes ").replace(" = ", " means ").replace(" / ", " or ").replace(" – ", ", ").replace(" - ", ", ")).strip()

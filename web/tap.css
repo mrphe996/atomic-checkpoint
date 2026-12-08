@@ -111,3 +111,41 @@
 .tp-room .tp-gap{display:inline-block;min-width:3.2em;border-bottom:5px solid #F1C84B;color:#B9AE98;text-align:center}
 .tp-room .tp-gap.on{color:#1E7A4A;border-color:#2EAD6B}
 .tp-room .opt.word{aspect-ratio:auto;min-height:96px;font-size:clamp(28px,5vw,44px);font-weight:700;color:#222}
+/* the grammar room (Stages 1–2): the video first, then the grammar game — a sentence train and word balloons */
+.tp-room .tp-startbtns{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tp-room .tp-gbtn{width:min(40vw,170px);height:min(40vw,170px);grid-template-rows:1fr auto;padding:14px 6px 12px;font-weight:800;font-size:20px;color:#5A3D00;border-radius:36px;border:0;background:#FFC83D;box-shadow:0 9px 0 #C79400;display:grid;place-items:center}
+.tp-room .tp-gbtn:active{transform:translateY(6px);box-shadow:0 3px 0 #C79400}
+.tp-room .tp-start.gstart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:10px}
+.tp-room .gstart .gvid{width:100%;max-width:760px}
+.tp-room .gstart .gvid video{width:100%;max-height:52vh;border-radius:22px;background:#000;border:5px solid #FFC83D;display:block}
+.tp-room .gstart .tp-play{width:min(36vw,150px);height:min(36vw,150px)}
+.tp-room .gplay{flex:1;display:flex;flex-direction:column;min-height:0;background:linear-gradient(#E9F6FF 0,#E9F6FF 62%,#DFF3D6 62%);border-radius:28px;margin-top:8px;padding:10px 12px 14px}
+.tp-room .gtrain{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:8px 6px;font-size:clamp(26px,5vw,44px);font-weight:700}
+.tp-room .gtrain .engine svg{width:clamp(70px,12vw,110px);height:auto;display:block}
+.tp-room .gtrain .car{position:relative;background:#fff;border:4px solid #3E7BD6;border-radius:14px 14px 8px 8px;padding:6px 14px 14px;line-height:1.1}
+.tp-room .gtrain .car::before,.tp-room .gtrain .car::after{content:"";position:absolute;bottom:-12px;width:18px;height:18px;border-radius:50%;background:#333;border:3px solid #999}
+.tp-room .gtrain .car::before{left:10px}.tp-room .gtrain .car::after{right:10px}
+.tp-room .gtrain .gapcar{border-color:#E08A00;border-style:dashed;animation:gBob 1.4s ease-in-out infinite;background:#FFF6D6}
+.tp-room .gtrain .tp-gap{border:0;min-width:2.4em;color:#E08A00}
+.tp-room .gtrain .tp-gap.on{color:#1E7A4A}
+.tp-room .gtrain.go{animation:gGo 1.2s ease-in-out}
+.tp-room .gtrain.go .gapcar{animation:none;border-style:solid;border-color:#2EAD6B;background:#EAF8EF}
+.tp-room .gplay .opts{margin-top:26px;grid-auto-rows:minmax(84px,190px);align-content:center}
+.tp-room .gplay .opt.balloon{width:100%;max-width:300px;justify-self:center;position:relative}
+.tp-room .opt.balloon::after{content:"";position:absolute;left:50%;bottom:-18px;width:3px;height:18px;background:#8A94A6}
+@media (orientation:portrait){.tp-room .gplay .opts{grid-auto-rows:minmax(70px,104px);gap:22px}.tp-room .gplay .opt.balloon{max-width:260px;min-height:70px}}
+.tp-room .opt.balloon{min-height:110px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;border:0;color:#fff;font-size:clamp(28px,5vw,46px);font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:inset -10px -12px 0 rgba(0,0,0,.12),0 8px 0 rgba(0,0,0,.12);animation:gFloat 3s ease-in-out infinite}
+.tp-room .opt.balloon.b0{background:#E5484D}.tp-room .opt.balloon.b1{background:#3E7BD6;animation-delay:.6s}.tp-room .opt.balloon.b2{background:#9B5DE5;animation-delay:1.2s}.tp-room .opt.balloon.b3{background:#2EAD6B}
+.tp-room .opt.balloon.yes{background:#2EAD6B;animation:ppYes .9s ease-in-out}
+.tp-room .opt.balloon.no{animation:ppNo .35s ease-in-out;opacity:.55}
+.tp-room .opt.balloon.hint{outline:6px solid #FFC83D;outline-offset:4px}
+.tp-room .spk.tv{background:#E08A00;box-shadow:0 6px 0 #A86400}
+.tp-room .tp-ov{position:absolute;inset:0;z-index:5;background:rgba(14,27,61,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.tp-room .tp-ov .grvid,.tp-room .tp-ov video{width:min(100%,880px)}
+.tp-room .tp-ov video{max-height:78vh;border-radius:18px;background:#000}
+.tp-room .tp-ov .tp-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px}
+@keyframes gBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes gGo{0%{transform:translateX(0)}35%{transform:translateX(-10px)}100%{transform:translateX(0)}}
+@keyframes gFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.tp-room .opt.balloon,.tp-room .gtrain .gapcar,.tp-room .gtrain.go{animation:none}}
+.tp-room .gstart .tp-rule{margin:0;width:100%;max-width:760px;box-sizing:border-box}

@@ -27,6 +27,8 @@
     hint: '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M24 5a14 14 0 0 0-8 25.5V35h16v-4.5A14 14 0 0 0 24 5z" fill="#FFC83D" stroke="#C79400" stroke-width="2.5"/><path d="M18 40h12M20 44h8" stroke="#8A6A00" stroke-width="4" stroke-linecap="round"/></svg>',
     musicOn: '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M6 18h7l9-8v28l-9-8H6z" fill="#2EAD6B"/><path d="M28 30v-6M34 33V19M40 36V14" stroke="#2EAD6B" stroke-width="4.5" stroke-linecap="round"/></svg>',
     musicOff: '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M6 18h7l9-8v28l-9-8H6z" fill="#B9AE98"/><path d="M29 18l12 12M41 18 29 30" stroke="#E5484D" stroke-width="4.5" stroke-linecap="round"/></svg>',
+    tv: '<svg viewBox="0 0 48 48" width="44" height="44"><rect x="5" y="10" width="38" height="27" rx="6" fill="#fff"/><path d="M20 17v13l11-6.5z" fill="#E08A00"/><path d="M17 42h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+    abc: '<svg viewBox="0 0 64 64" width="92" height="92"><rect x="4" y="18" width="24" height="24" rx="5" fill="#E5484D"/><rect x="20" y="30" width="24" height="24" rx="5" fill="#3E7BD6"/><rect x="36" y="10" width="24" height="24" rx="5" fill="#2EAD6B"/><path d="M11 36l5-12 5 12M13 32h6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 36v12h6a3 3 0 0 0 0-6h-6m0 0h5a3 3 0 0 0 0-6h-5" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M53 17a6 6 0 1 0 0 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
     star: '<svg viewBox="0 0 48 48" width="64" height="64"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z" fill="#FFC83D" stroke="#C79400" stroke-width="2"/></svg>',
   };
   const gap = s => String(s).replace('___', '<b class="tp-gap">?</b>');
@@ -48,12 +50,14 @@
     const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.', spell: 'Listen, and spell the word.', gram: 'Look, and tap the word.' };
     const Q = () => items[list[qi]];
     const dots = () => list.map((n, i) => `<i class="dot${i < qi ? ' done' : i === qi ? ' on' : ''}"></i>`).join('');
-    H(`<div class="tp-start">${btn('tp-play', 'Start', '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>')}</div>`);
+    H(`<div class="tp-start${o.gram ? ' gstart' : ''}">${o.gram ? `<div class="gvid"></div>${o.gram.rule ? `<div class="tp-rule"><b>${o.gram.rule}</b>${o.gram.ex ? `<span>${o.gram.ex}</span>` : ''}</div>` : ''}` : ''}<div class="tp-startbtns">${btn('tp-play', o.gram ? 'Play the grammar game' : 'Start', '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>')}${o.toGram ? btn('tp-gbtn', 'Grammar game', I.abc + '<span>Grammar</span>') : ''}</div></div>`);
+    if (o.gram && o.gram.video) host.querySelector('.gvid').append(o.gram.video());
     host.querySelector('.tp-play').onclick = () => { if (o.music && o.music.auto) { o.music.auto(); drawMusic(); } show(true); };
+    const gb = host.querySelector('.tp-gbtn'); if (gb) gb.onclick = () => { stop(); tools.remove(); o.toGram(); };
 
     function show(first) {
       const q = Q(), t = q.tap || {}; tries = 0; hinted = false; busy = false;
-      const top = `<div class="bar"><div class="dots">${dots()}</div>${btn('spk', 'Listen again', I.spk)}${q.audio ? btn('spk bk', 'Play the recording', I.book) : ''}</div>`;
+      const top = `<div class="bar"><div class="dots">${dots()}</div>${o.gram && o.gram.video ? btn('spk tv', 'Watch the grammar video', I.tv) : ''}${btn('spk', 'Listen again', I.spk)}${q.audio ? btn('spk bk', 'Play the recording', I.book) : ''}</div>`;
       if (t.part === 'speak') {
         H(`<div class="tp-q speak">${top}<div class="tp-say"><div class="tp-big">${pic(t.pic, 220)}</div><p class="tp-words">${t.show.split(/\s+/).map((w, i) => `<span data-w="${i}">${w}</span>`).join(' ')}</p>
           <div class="tp-acts">${btn('tp-mic', 'Say it', I.mic)}${btn('tp-me', 'Hear me', I.ear)}${btn('tp-star', 'I said it', I.star)}</div></div></div>`);
@@ -68,6 +72,11 @@
           <div class="tp-slots">${[...word].map(c => c === ' ' ? '<b class="gap"></b>' : '<i></i>').join('')}</div>
           <div class="tp-tiles">${tiles.map((c, i) => `<button class="tile" type="button" data-c="${c}" data-i="${i}">${c}</button>`).join('')}</div></div></div>`);
         host.querySelectorAll('.tile').forEach(b => b.onclick = () => spellTap(b));
+      } else if (t.part === 'gram' && o.gram) {   // the grammar game: the sentence is a little train, the gap is an empty wagon, the words are balloons
+        const cars = t.show.split(/\s+/).map(w => `<span class="car${w.includes('___') ? ' gapcar' : ''}">${gap(w)}</span>`).join('');
+        const opts = q.options.map((x, i) => `<button class="opt balloon b${i % 4}" type="button" data-i="${i}">${x.t}</button>`).join('');
+        H(`<div class="tp-q gram gplay">${top}<div class="gtrain"><span class="engine">${pic('train', 110)}</span>${cars}</div><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
+        host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       } else if (t.part === 'gram') {   // grammar (Use of English): the rule and an example above, then the sentence with a gap and word buttons
         const opts = q.options.map((x, i) => `<button class="opt word" type="button" data-i="${i}">${x.t}</button>`).join('');
         H(`<div class="tp-q gram">${top}<div class="tp-rule"><b>${t.rule}</b>${t.ex ? `<span>${t.ex}</span>` : ''}</div><p class="tp-words">${gap(t.show)}</p><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
@@ -77,7 +86,8 @@
         H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words">${t.show}</p>` : scene(t)}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       }
-      host.querySelector('.spk').onclick = () => { if (!busy) prompt(); };
+      host.querySelector('.spk:not(.tv)').onclick = () => { if (!busy) prompt(); };
+      const tv = host.querySelector('.spk.tv'); if (tv) tv.onclick = () => watch();
       const bk = host.querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };
       mine = null; prompt(first);
     }
@@ -139,9 +149,9 @@
     function rec(q) { const r = o.rec(q); r.tries = r.tries || 0; return r; }
     async function right(el) {
       if (busy) return; busy = true; const my = ++turn, q = Q(), t = q.tap || {}; hush(); dropHand(); el.classList.add('yes');
-      if (t.part === 'gram') { const g = host.querySelector('.tp-gap'); if (g) { g.textContent = q.options.find(x => x.ok).t; g.classList.add('on'); } }
+      if (t.part === 'gram') { const g = host.querySelector('.tp-gap'); if (g) { g.textContent = q.options.find(x => x.ok).t; g.classList.add('on'); } const tr = host.querySelector('.gtrain'); if (tr) tr.classList.add('go'); }
       const r = rec(q); if (!r.done) { r.tries = tries + 1; r.done = true; r.ok = true; r.score = tries === 0 && !hinted ? 1 : 0.5; r.hint = hinted; o.save(); }
-      await say(t.part === 'speak' ? 'Well done!' : t.yes || 'Yes!'); if (my !== turn) return;
+      await say(t.part === 'speak' ? 'Well done!' : o.gram && t.full ? t.full : t.yes || 'Yes!'); if (my !== turn) return;
       await new Promise(x => setTimeout(x, 400)); if (my !== turn) return;
       if (qi < list.length - 1) { qi++; show(); } else end();
     }
@@ -174,6 +184,12 @@
       const k = q.options.findIndex(x => x.ok), g = host.querySelectorAll('.opt')[k]; if (!g) return;
       hinted = true; g.classList.add('hint'); pointAt(g);
       if (t.part === 'read') say(t.show); else if (t.part !== 'gram') prompt();
+    }
+    function watch() {
+      stop(); const ov = document.createElement('div'); ov.className = 'tp-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Grammar video');
+      ov.innerHTML = btn('tp-x', 'Close the video', I.x); const v = o.gram.video(); ov.append(v); host.closest('.tp-room').append(ov);
+      ov.querySelector('.tp-x').onclick = () => { const vid = ov.querySelector('video'); if (vid) vid.pause(); ov.remove(); };
+      const vid = ov.querySelector('video'); if (vid) vid.play().catch(() => { });
     }
     function pointAt(el) {
       dropHand(); const r = el.getBoundingClientRect(), s = host.querySelector('.spk').getBoundingClientRect();

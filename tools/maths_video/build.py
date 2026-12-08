@@ -19,13 +19,14 @@ FIGS = ["figures.js", "figures2.js", "figures3.js", "figures4.js", "figures5.js"
 ESL = lambda stage: stage > 200   # English (ESL) stage N is passed as 200 + N (scripts e{N}_uNN.py, content stage2N, videos media/mv/e{N})
 SCI = lambda stage: 100 < stage < 200   # Science primary stage N is passed as 100 + N (scripts sc{N}_uNN.py, content stageN, videos media/mv/sc{N})
 LV = lambda stage: stage % 100
-TAG = lambda stage: f"e{LV(stage)}" if ESL(stage) else f"sc{LV(stage)}" if SCI(stage) else f"s{stage}"
+GR = os.environ.get("GR") == "1"   # ESL Stage 1–2 grammar videos (esl.py young_grammar): scripts e{N}g_uNN.py, videos media/mv/e{N}g, index key e{N}g, no pause questions
+TAG = lambda stage: f"e{LV(stage)}{'g' if GR else ''}" if ESL(stage) else f"sc{LV(stage)}" if SCI(stage) else f"s{stage}"
 SUBJ = lambda stage: "English" if ESL(stage) else "Science" if SCI(stage) else "Maths"
 CKEY = lambda stage: 20 + LV(stage) if ESL(stage) else LV(stage) if SCI(stage) else 10 + stage   # content file stage number = islands world key
 
 
 def work(stage, sec):
-    d = f"/tmp/mv/{stage}_{sec}"; os.makedirs(d, exist_ok=True); return d
+    d = f"/tmp/mv/{stage}{'g' if GR else ''}_{sec}"; os.makedirs(d, exist_ok=True); return d
 
 
 def old_voice(stage, unit, sec):
@@ -435,7 +436,7 @@ def cmd_render(stage, unit, sec, preview=None):
     from playwright.sync_api import sync_playwright
     spec, pieces, caps, stops, s = timeline(stage, unit, sec); d = work(stage, sec)
     missing = [x["id"] for x in s["stops"] if x["id"] not in stops]
-    assert not missing, f"every check question needs a pause step: {missing}"
+    assert GR or not missing, f"every check question needs a pause step: {missing}"
     if os.environ.get("REPIC"):   # same narration as the published video: its captions must come out the same, to the frame
         old = json.load(open(os.path.join(WEB, "media", "mv", "index.json")))[TAG(stage) if ESL(stage) or SCI(stage) else str(stage)][sec]["captions"]
         bad = [(a, b) for a, b in zip(old, caps) if a[1] != b[1] or abs(a[0] - b[0]) > 0.05]
