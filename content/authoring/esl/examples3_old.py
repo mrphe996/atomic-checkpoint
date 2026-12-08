@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Old Stage 3 course (stage3_old.py) only: renamed so the rebuilt Stage 3 lessons do not pick up its word examples and extra grammar lines.
 """English Stage 3: one example sentence, one example question and a small picture scene (2-3 emojis) for every new word,
 plus one more line of grammar help for each lesson (GX). Camday's own sentences for ages 7-8.
 EX[lesson][word] = (sentence, question, scene)"""
