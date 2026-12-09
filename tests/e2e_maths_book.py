@@ -1,20 +1,21 @@
-"""Maths Stages 1 and 2 (courses 11, 12) rebuilt on the Learner's Books: the units in the book's order, practice in the tap room (one tap, CamDay drawings,
+"""Maths and Science Stages 1 and 2 (courses 11, 12, 1, 2) rebuilt on the Learner's Books: the units in the book's order, practice in the tap room (one tap, CamDay drawings,
 no emoji), tap-only Unit Test, and the island journey after a finished lesson. Usage: python3 tests/e2e_maths_book.py (needs npm run dev)."""
 import glob, json, os, re
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-for K, NU, NLES, (TU, TS, TT), SECS in ((11, 16, 31, (12, 3, 'Money'), ('1-1', '6-1', '14-1')), (12, 15, 30, (9, 1, 'Connecting addition and subtraction'), ('1-1', '11-2', '14-1'))):
+for K, NU, NLES, (TU, TS, TT), SECS in ((11, 16, 31, (12, 3, 'Money'), ('1-1', '6-1', '14-1')), (12, 15, 30, (9, 1, 'Connecting addition and subtraction'), ('1-1', '11-2', '14-1')),
+                                           (1, 6, 24, (4, 1, 'Our amazing senses'), ('1-1', '3-2', '6-5')), (2, 6, 25, (3, 3, 'Keeping healthy'), ('1-1', '3-4', '6-3'))):   # Science 1 and 2 are built the same way
     files = sorted(glob.glob(os.path.join(ROOT, 'web', 'content', f'stage{K}-unit*.json'))); units = [json.load(open(f)) for f in files]
-    ok(len(units) == NU and sum(len(u['sections']) for u in units) == NLES, f"M1 Stage {K - 10}: {NU} units and {NLES} lessons, as in the book ({len(units)}, {sum(len(u['sections']) for u in units)})")
+    ok(len(units) == NU and sum(len(u['sections']) for u in units) == NLES, f"M1 course {K}: {NU} units and {NLES} lessons, as in the book ({len(units)}, {sum(len(u['sections']) for u in units)})")
     ok([u['sections'][0]['id'] for u in units] == [f'{n}.1' for n in range(1, NU + 1)] and units[TU]['sections'][TS]['title'] == TT, f'M2 lesson numbers and titles follow the book ({TT})')
     text = ''.join(open(f).read() for f in files)
     ok(not re.search('[\U0001F000-\U0001FAFF☀-➿]', text), 'M3 no emoji anywhere in the content')
     qs = [q for u in units for s in u['sections'] for q in s['req'] + s['prac']] + [q for u in units for f in 'AB' for q in u['tests'][f]]
     ok(all(q['type'] == 'mcq' and q.get('tap', {}).get('part') == 'look' for q in qs), f'M4 every practice and test question is one tap ({len(qs)} questions)')
     ok(all(len(u['tests'][f]) == 15 and sum(q['pts'] for q in u['tests'][f]) == 30 for u in units for f in 'AB'), 'M5 every unit has two Unit Test papers of 15 questions, 30 marks')
-    ok(all(x.get('lv', {}).get('src') for u in units for x in u['sections']) and not re.search(r'[\U0001F000-\U0001FAFF]', json.dumps([x['stops'] for u in units for x in u['sections']], ensure_ascii=False)), 'M6 every lesson has its video, and no pause question has an emoji')
+    ok((K < 10 or all(x.get('lv', {}).get('src') for u in units for x in u['sections'])) and not re.search(r'[\U0001F000-\U0001FAFF]', json.dumps([x['stops'] for u in units for x in u['sections']], ensure_ascii=False)), 'M6 every Maths lesson has its video, and no pause question has an emoji')
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); pg = b.new_page(viewport={'width': 1024, 'height': 720}); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -31,8 +32,8 @@ for K, NU, NLES, (TU, TS, TT), SECS in ((11, 16, 31, (12, 3, 'Money'), ('1-1', '
             pg.click('.tp-play'); pg.wait_for_timeout(700)
             n = pg.evaluate(f"Core.sec('{sid}').req.length"); figs = 0
             for i in range(n):
-                q = pg.evaluate(f"(q => ({{k: q.options.findIndex(o => o.ok), fig: !!q.fig}}))(Core.sec('{sid}').req[{i}])")
-                if q['fig'] and pg.query_selector('.tp-fig svg'): figs += 1
+                q = pg.evaluate(f"(q => ({{k: q.options.findIndex(o => o.ok), fig: !!(q.fig || q.pic || q.options.every(o => o.e))}}))(Core.sec('{sid}').req[{i}])")
+                if q['fig'] and pg.query_selector('.tp-fig svg, .tp-q .opt svg'): figs += 1
                 if i == 0:   # a wrong tap first: the card stays, then the right one
                     pg.click(f'.opt[data-i="{(q["k"] + 1) % 2}"]'); pg.wait_for_timeout(500)
                     ok(pg.query_selector('.opt.no') is not None, f'A3 {sid} a wrong tap is marked and the question stays')

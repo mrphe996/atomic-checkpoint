@@ -130645,9 +130645,800 @@
     ]
    ],
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "1.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u01s1k01",
+      "type": "mcq",
+      "prompt": "Look at the picture. Is a tree alive?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "hint": "Does a tree grow?",
+      "pic": "@tree",
+      "options": [
+       {
+        "t": "No, it is not alive",
+        "ok": false,
+        "fb": "A tree grows and needs water, so it is alive.",
+        "e": "@symcross"
+       },
+       {
+        "t": "Yes, it is alive",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@symtick"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Look at the picture. Is a tree alive?"
+      }
+     }
+    },
+    {
+     "id": "1.1-k2",
+     "t": 2,
+     "after": 3,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u01s1k02",
+      "type": "mcq",
+      "prompt": "Which one is NOT alive?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "flower",
+        "ok": false,
+        "fb": "A flower grows and needs water.",
+        "e": "@flower"
+       },
+       {
+        "t": "car",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@car"
+       },
+       {
+        "t": "cat",
+        "ok": false,
+        "fb": "A cat eats and grows.",
+        "e": "@cat"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which one is NOT alive?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 1.1: Alive or not alive?"
   },
-  "2.2": {
+  "1.2": {
+   "src": "media/mv/sc1/1-2.mp4?v=7150639",
+   "poster": "media/mv/sc1/1-2_poster.jpg",
+   "srt": "media/mv/sc1/1-2.srt",
+   "dur": 148.32,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.92,
+     "I'm Ranger Hoot."
+    ],
+    [
+     4.53,
+     "Stage 1 Science."
+    ],
+    [
+     6.14,
+     "Lesson 1.2: Parts of a plant."
+    ],
+    [
+     9.86,
+     "Sam plants a sunflower seed."
+    ],
+    [
+     11.98,
+     "It grows and grows, taller than Sam!"
+    ],
+    [
+     15.26,
+     "What are the parts of a plant?"
+    ],
+    [
+     17.31,
+     "Let's look."
+    ],
+    [
+     18.62,
+     "Let's remember."
+    ],
+    [
+     19.87,
+     "Plants are alive."
+    ],
+    [
+     21.3,
+     "They need water and light."
+    ],
+    [
+     24.02,
+     "Quick question."
+    ],
+    [
+     25.19,
+     "Does a plant grow?"
+    ],
+    [
+     30.13,
+     "Yes!"
+    ],
+    [
+     31.46,
+     "A plant has four main parts."
+    ],
+    [
+     33.54,
+     "Let's start at the bottom."
+    ],
+    [
+     36.03,
+     "The roots grow under the soil."
+    ],
+    [
+     38.25,
+     "They take in water."
+    ],
+    [
+     40.22,
+     "The stem holds the plant up."
+    ],
+    [
+     42.52,
+     "The leaves use sunlight to make food."
+    ],
+    [
+     45.5,
+     "And the flower makes seeds."
+    ],
+    [
+     47.82,
+     "Watch me find the parts of a tree."
+    ],
+    [
+     50.44,
+     "The roots are under the ground."
+    ],
+    [
+     52.83,
+     "The trunk is a big, strong stem."
+    ],
+    [
+     55.85,
+     "And the leaves are high up, near the sunlight."
+    ],
+    [
+     59.48,
+     "Let's think together."
+    ],
+    [
+     61.12,
+     "Which part holds the plant up?"
+    ],
+    [
+     63.45,
+     "Think with me."
+    ],
+    [
+     68.09,
+     "The stem!"
+    ],
+    [
+     69.47,
+     "Your turn."
+    ],
+    [
+     70.4,
+     "Which part of a plant is under the soil?"
+    ],
+    [
+     74.13,
+     "A flower, a root, or a leaf?"
+    ],
+    [
+     76.74,
+     "Pause the video and choose."
+    ],
+    [
+     80.65,
+     "The root!"
+    ],
+    [
+     81.34,
+     "Roots take in water from the soil."
+    ],
+    [
+     84.5,
+     "One more."
+    ],
+    [
+     85.3,
+     "Which part makes seeds?"
+    ],
+    [
+     87.33,
+     "Pause the video and choose."
+    ],
+    [
+     91.11,
+     "The flower!"
+    ],
+    [
+     92.17,
+     "The flower makes seeds."
+    ],
+    [
+     94.93,
+     "Kiko said: grass is not a plant, because it has no big flowers."
+    ],
+    [
+     99.49,
+     "Can you spot the mistake?"
+    ],
+    [
+     104.84,
+     "Grass is a plant!"
+    ],
+    [
+     106.48,
+     "It has roots, a stem and leaves, and tiny flowers."
+    ],
+    [
+     111.83,
+     "We eat lots of plant parts!"
+    ],
+    [
+     114.23,
+     "A carrot is a root."
+    ],
+    [
+     116.46,
+     "Lettuce is leaves, and an apple grows from a flower."
+    ],
+    [
+     120.45,
+     "So Sam's sunflower has roots, a stem, leaves and a big flower."
+    ],
+    [
+     125.55,
+     "The flower makes lots of seeds!"
+    ],
+    [
+     128.66,
+     "Plant them, and they grow again!"
+    ],
+    [
+     131.4,
+     "Let's remember."
+    ],
+    [
+     132.63,
+     "Roots take in water."
+    ],
+    [
+     134.82,
+     "The stem holds the plant up."
+    ],
+    [
+     137.26,
+     "Leaves make food, and the flower makes seeds."
+    ],
+    [
+     141.05,
+     "Well done, shining star! Now practice lesson 1.2 on Camday."
+    ]
+   ],
+   "times": {
+    "1.2-k1": 79.6,
+    "1.2-k2": 90.06
+   },
+   "chapters": [
+    [
+     9.61,
+     "Sam's sunflower"
+    ],
+    [
+     18.36,
+     "Plants are alive"
+    ],
+    [
+     31.21,
+     "A plant has parts"
+    ],
+    [
+     47.57,
+     "Watch me"
+    ],
+    [
+     59.23,
+     "Together"
+    ],
+    [
+     69.22,
+     "Your turn"
+    ],
+    [
+     94.68,
+     "Spot the mistake"
+    ],
+    [
+     111.58,
+     "In real life"
+    ],
+    [
+     120.2,
+     "Back to the sunflower"
+    ],
+    [
+     131.16,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "1.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u01s2k01",
+      "type": "mcq",
+      "prompt": "Which part of a plant is under the soil?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "flower",
+        "ok": false,
+        "fb": "The flower is at the top.",
+        "e": "@flower"
+       },
+       {
+        "t": "root",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@root"
+       },
+       {
+        "t": "leaf",
+        "ok": false,
+        "fb": "Leaves grow in the light.",
+        "e": "@leaf"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which part of a plant is under the soil?"
+      }
+     }
+    },
+    {
+     "id": "1.2-k2",
+     "t": 2,
+     "after": 2,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u01s2k02",
+      "type": "mcq",
+      "prompt": "Which part makes seeds?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "stem",
+        "ok": false,
+        "fb": "The stem holds the plant up.",
+        "e": "@plant"
+       },
+       {
+        "t": "root",
+        "ok": false,
+        "fb": "Roots take in water.",
+        "e": "@root"
+       },
+       {
+        "t": "flower",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@flower"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which part makes seeds?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 1.2: Parts of a plant"
+  },
+  "5.1": {
+   "src": "media/mv/sc1/2-1.mp4?v=6357539",
+   "poster": "media/mv/sc1/2-1_poster.jpg",
+   "srt": "media/mv/sc1/2-1.srt",
+   "dur": 131.88,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.21,
+     "I'm Ranger Hoot."
+    ],
+    [
+     5.03,
+     "Stage 1 Science."
+    ],
+    [
+     6.84,
+     "Lesson 2.1: My body."
+    ],
+    [
+     9.91,
+     "Leo loves to dance."
+    ],
+    [
+     11.4,
+     "He waves his arms, bends his knees and jumps!"
+    ],
+    [
+     15.48,
+     "Which body parts does he use?"
+    ],
+    [
+     17.76,
+     "Let's find out."
+    ],
+    [
+     19.49,
+     "Let's remember."
+    ],
+    [
+     20.71,
+     "We are living things."
+    ],
+    [
+     22.42,
+     "We grow bigger every year."
+    ],
+    [
+     25.08,
+     "Quick question."
+    ],
+    [
+     26.46,
+     "Do people grow?"
+    ],
+    [
+     31.39,
+     "Yes!"
+    ],
+    [
+     32.73,
+     "We all have a head, two arms and two hands."
+    ],
+    [
+     36.18,
+     "We have two legs and two feet."
+    ],
+    [
+     39.18,
+     "Our arms bend at the elbows."
+    ],
+    [
+     41.46,
+     "Our legs bend at the knees."
+    ],
+    [
+     44.21,
+     "Watch me count in pairs."
+    ],
+    [
+     46.55,
+     "Two eyes."
+    ],
+    [
+     47.43,
+     "Two ears."
+    ],
+    [
+     48.31,
+     "Two arms."
+    ],
+    [
+     49.19,
+     "Two legs."
+    ],
+    [
+     50.07,
+     "Lots of body parts come in twos!"
+    ],
+    [
+     53.74,
+     "Let's think together."
+    ],
+    [
+     55.29,
+     "Which part do we use to hold a cup?"
+    ],
+    [
+     57.88,
+     "Think with me."
+    ],
+    [
+     62.46,
+     "Our hands!"
+    ],
+    [
+     64.09,
+     "Your turn."
+    ],
+    [
+     64.98,
+     "Which part do you stand on?"
+    ],
+    [
+     67.41,
+     "Your foot, your head, or your hand?"
+    ],
+    [
+     70.56,
+     "Pause the video and choose."
+    ],
+    [
+     74.38,
+     "Your feet!"
+    ],
+    [
+     75.28,
+     "We stand and walk on our feet."
+    ],
+    [
+     78.52,
+     "One more."
+    ],
+    [
+     79.2,
+     "How many legs do you have?"
+    ],
+    [
+     81.15,
+     "Pause the video and choose."
+    ],
+    [
+     84.57,
+     "2 legs!"
+    ],
+    [
+     86.02,
+     "Kiko said: our legs bend at the elbows."
+    ],
+    [
+     88.76,
+     "Can you spot the mistake?"
+    ],
+    [
+     94.08,
+     "Legs bend at the knees!"
+    ],
+    [
+     95.95,
+     "Arms bend at the elbows."
+    ],
+    [
+     98.47,
+     "We use our bodies all day."
+    ],
+    [
+     100.77,
+     "Legs to run, hands to write, and arms to hug!"
+    ],
+    [
+     105.32,
+     "So Leo uses his arms, his knees and his legs."
+    ],
+    [
+     108.9,
+     "Body parts help us dance!"
+    ],
+    [
+     111.44,
+     "Let's remember."
+    ],
+    [
+     112.92,
+     "We have a head, arms, hands, legs and feet."
+    ],
+    [
+     117.71,
+     "Many body parts come in twos."
+    ],
+    [
+     120.56,
+     "Arms bend at the elbows, and legs bend at the knees."
+    ],
+    [
+     124.67,
+     "Well done, shining star! Now practice lesson 2.1 on Camday."
+    ]
+   ],
+   "times": {
+    "2.1-k1": 73.33,
+    "2.1-k2": 83.52
+   },
+   "chapters": [
+    [
+     9.66,
+     "Dance time"
+    ],
+    [
+     19.24,
+     "Look at me"
+    ],
+    [
+     32.48,
+     "Parts of the body"
+    ],
+    [
+     43.96,
+     "Watch me"
+    ],
+    [
+     53.49,
+     "Together"
+    ],
+    [
+     63.84,
+     "Your turn"
+    ],
+    [
+     85.77,
+     "Spot the mistake"
+    ],
+    [
+     98.22,
+     "In real life"
+    ],
+    [
+     105.07,
+     "Back to the dance"
+    ],
+    [
+     111.19,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "2.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u05s1k01",
+      "type": "mcq",
+      "prompt": "Which part do you stand on?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "foot",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@feet"
+       },
+       {
+        "t": "head",
+        "ok": false,
+        "fb": "Your head is at the top.",
+        "e": "@head"
+       },
+       {
+        "t": "hand",
+        "ok": false,
+        "fb": "You hold things with your hands.",
+        "e": "@hands"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which part do you stand on?"
+      }
+     }
+    },
+    {
+     "id": "2.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u05s1k02",
+      "type": "mcq",
+      "prompt": "How many legs do you have?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "pic": "@leg",
+      "options": [
+       {
+        "t": "1",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "2",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "4",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "How many legs do you have?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 2.1: My body"
+  },
+  "5.2": {
    "src": "media/mv/sc1/2-2.mp4?v=6591624",
    "poster": "media/mv/sc1/2-2_poster.jpg",
    "srt": "media/mv/sc1/2-2.srt",
@@ -130925,9 +131716,427 @@
     ]
    ],
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "2.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u05s2k01",
+      "type": "mcq",
+      "prompt": "Which body part do you use to hear?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "ears",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@ears"
+       },
+       {
+        "t": "eyes",
+        "ok": false,
+        "fb": "Eyes are for seeing.",
+        "e": "@eyes"
+       },
+       {
+        "t": "tongue",
+        "ok": false,
+        "fb": "The tongue is for tasting.",
+        "e": "@tongue"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which body part do you use to hear?"
+      }
+     }
+    },
+    {
+     "id": "2.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u05s2k02",
+      "type": "mcq",
+      "prompt": "You eat a lemon. Which sense tells you it is sour?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "hear",
+        "ok": false,
+        "fb": "Lemons make no sound.",
+        "e": "@ears"
+       },
+       {
+        "t": "see",
+        "ok": false,
+        "fb": "You cannot see sourness.",
+        "e": "@eyes"
+       },
+       {
+        "t": "taste",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@tongue"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "You eat a lemon. Which sense tells you it is sour?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 2.2: My five senses"
   },
-  "3.2": {
+  "3.1": {
+   "src": "media/mv/sc1/3-1.mp4?v=6473979",
+   "poster": "media/mv/sc1/3-1_poster.jpg",
+   "srt": "media/mv/sc1/3-1.srt",
+   "dur": 138.72,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.97,
+     "I'm Ranger Hoot."
+    ],
+    [
+     4.62,
+     "Stage 1 Science."
+    ],
+    [
+     6.27,
+     "Lesson 3.1: What is it made of?"
+    ],
+    [
+     10.26,
+     "At lunch, Ben has a metal spoon, a glass cup and a wooden table."
+    ],
+    [
+     15.64,
+     "What is each thing made of?"
+    ],
+    [
+     17.92,
+     "Let's find out."
+    ],
+    [
+     19.74,
+     "Let's remember."
+    ],
+    [
+     20.83,
+     "We can look at things, and touch them, to find out about them."
+    ],
+    [
+     25.87,
+     "Quick question."
+    ],
+    [
+     26.97,
+     "Which sense tells you a stone is hard?"
+    ],
+    [
+     33.32,
+     "Touch!"
+    ],
+    [
+     34.52,
+     "An object is a thing, like a spoon."
+    ],
+    [
+     36.87,
+     "The material is what it is made of."
+    ],
+    [
+     39.78,
+     "A spoon can be made of metal, wood or plastic."
+    ],
+    [
+     43.62,
+     "Other materials are glass, like a mirror, and fabric, like a T-shirt."
+    ],
+    [
+     49.07,
+     "Watch me look at a chair."
+    ],
+    [
+     51.01,
+     "It has wooden legs, and a fabric seat."
+    ],
+    [
+     53.96,
+     "One object can have two materials!"
+    ],
+    [
+     57.15,
+     "Let's think together."
+    ],
+    [
+     58.77,
+     "What is a key made of?"
+    ],
+    [
+     60.47,
+     "Think with me."
+    ],
+    [
+     65.11,
+     "Metal!"
+    ],
+    [
+     66.8,
+     "Your turn."
+    ],
+    [
+     67.63,
+     "What is a window made of?"
+    ],
+    [
+     69.68,
+     "Pause the video and choose."
+    ],
+    [
+     73.31,
+     "Glass!"
+    ],
+    [
+     73.86,
+     "We can see through it."
+    ],
+    [
+     76.45,
+     "One more."
+    ],
+    [
+     77.23,
+     "Which object is made of fabric?"
+    ],
+    [
+     79.9,
+     "A sock, a key, or a pencil?"
+    ],
+    [
+     82.24,
+     "Pause the video and choose."
+    ],
+    [
+     85.97,
+     "The sock!"
+    ],
+    [
+     87.4,
+     "Kiko said: all chairs are made of wood."
+    ],
+    [
+     90.4,
+     "Can you spot the mistake?"
+    ],
+    [
+     95.88,
+     "Chairs can be wood, metal or plastic!"
+    ],
+    [
+     98.85,
+     "Look closely, and feel it if you can."
+    ],
+    [
+     102.37,
+     "Builders choose materials."
+    ],
+    [
+     104.62,
+     "Glass for windows, so we can see out."
+    ],
+    [
+     107.83,
+     "Bricks for walls, to keep us safe."
+    ],
+    [
+     111.32,
+     "So Ben's spoon is metal, his cup is glass, and his table is wood."
+    ],
+    [
+     116.26,
+     "Lots of materials at lunch!"
+    ],
+    [
+     118.87,
+     "Let's remember."
+    ],
+    [
+     120.06,
+     "An object is a thing."
+    ],
+    [
+     121.73,
+     "A material is what it is made of."
+    ],
+    [
+     124.91,
+     "Materials include metal, wood, plastic, glass and fabric."
+    ],
+    [
+     130.67,
+     "Well done, shining star! Now practice lesson 3.1 on Camday."
+    ]
+   ],
+   "times": {
+    "3.1-k1": 72.26,
+    "3.1-k2": 84.92
+   },
+   "chapters": [
+    [
+     10.01,
+     "Lunch time"
+    ],
+    [
+     19.49,
+     "Using our senses"
+    ],
+    [
+     34.27,
+     "Objects and materials"
+    ],
+    [
+     48.82,
+     "Watch me"
+    ],
+    [
+     56.9,
+     "Together"
+    ],
+    [
+     66.55,
+     "Your turn"
+    ],
+    [
+     87.15,
+     "Spot the mistake"
+    ],
+    [
+     102.12,
+     "In real life"
+    ],
+    [
+     111.07,
+     "Back to lunch"
+    ],
+    [
+     118.62,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "3.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u03s1k01",
+      "type": "mcq",
+      "prompt": "What is a window made of?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "glass",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@window"
+       },
+       {
+        "t": "wood",
+        "ok": false,
+        "fb": "Wood is not see-through.",
+        "e": "@log"
+       },
+       {
+        "t": "fabric",
+        "ok": false,
+        "fb": "Fabric is soft cloth.",
+        "e": "@tshirt"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What is a window made of?"
+      }
+     }
+    },
+    {
+     "id": "3.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u03s1k02",
+      "type": "mcq",
+      "prompt": "Which object is made of fabric?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "sock",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@socks"
+       },
+       {
+        "t": "key",
+        "ok": false,
+        "fb": "A key is metal.",
+        "e": "@key"
+       },
+       {
+        "t": "pencil",
+        "ok": false,
+        "fb": "A pencil is mostly wood.",
+        "e": "@pencil"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which object is made of fabric?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 3.1: What is it made of?"
+  },
+  "3.3": {
    "src": "media/mv/sc1/3-2.mp4?v=6620935",
    "poster": "media/mv/sc1/3-2_poster.jpg",
    "srt": "media/mv/sc1/3-2.srt",
@@ -131185,9 +132394,90 @@
     ]
    ],
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "3.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u03s3k01",
+      "type": "mcq",
+      "prompt": "Which one is soft?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "rock",
+        "ok": false,
+        "fb": "A rock is hard.",
+        "e": "@rock"
+       },
+       {
+        "t": "pillow",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@bed"
+       },
+       {
+        "t": "key",
+        "ok": false,
+        "fb": "A key is hard metal.",
+        "e": "@key"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which one is soft?"
+      }
+     }
+    },
+    {
+     "id": "3.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u03s3k02",
+      "type": "mcq",
+      "prompt": "You press a brick and it does not squash. The brick is…",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "hard",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@brick"
+       },
+       {
+        "t": "soft",
+        "ok": false,
+        "fb": "Soft things squash when you press them.",
+        "e": "@cloud"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "You press a brick and it does not squash. The brick is…"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 3.2: Sorting materials"
   },
-  "4.1": {
+  "6.2": {
    "src": "media/mv/sc1/4-1.mp4?v=5916393",
    "poster": "media/mv/sc1/4-1_poster.jpg",
    "srt": "media/mv/sc1/4-1.srt",
@@ -131465,1309 +132755,86 @@
     ]
    ],
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "4.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u06s2k01",
+      "type": "mcq",
+      "prompt": "You kick a ball. Is that a push or a pull?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "pic": "@ball",
+      "options": [
+       {
+        "t": "pull",
+        "ok": false,
+        "fb": "Kicking moves the ball away from you.",
+        "e": "@rope"
+       },
+       {
+        "t": "push",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@trolley"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "You kick a ball. Is that a push or a pull?"
+      }
+     }
+    },
+    {
+     "id": "4.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u06s2k02",
+      "type": "mcq",
+      "prompt": "You open a drawer. Is that a push or a pull?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "pic": "@desk",
+      "options": [
+       {
+        "t": "push",
+        "ok": false,
+        "fb": "The drawer comes towards you.",
+        "e": "@trolley"
+       },
+       {
+        "t": "pull",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@rope"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "You open a drawer. Is that a push or a pull?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 4.1: Push or pull?"
   },
-  "1.2": {
-   "src": "media/mv/sc1/1-2.mp4?v=7150639",
-   "poster": "media/mv/sc1/1-2_poster.jpg",
-   "srt": "media/mv/sc1/1-2.srt",
-   "dur": 148.32,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.92,
-     "I'm Ranger Hoot."
-    ],
-    [
-     4.53,
-     "Stage 1 Science."
-    ],
-    [
-     6.14,
-     "Lesson 1.2: Parts of a plant."
-    ],
-    [
-     9.86,
-     "Sam plants a sunflower seed."
-    ],
-    [
-     11.98,
-     "It grows and grows, taller than Sam!"
-    ],
-    [
-     15.26,
-     "What are the parts of a plant?"
-    ],
-    [
-     17.31,
-     "Let's look."
-    ],
-    [
-     18.62,
-     "Let's remember."
-    ],
-    [
-     19.87,
-     "Plants are alive."
-    ],
-    [
-     21.3,
-     "They need water and light."
-    ],
-    [
-     24.02,
-     "Quick question."
-    ],
-    [
-     25.19,
-     "Does a plant grow?"
-    ],
-    [
-     30.13,
-     "Yes!"
-    ],
-    [
-     31.46,
-     "A plant has four main parts."
-    ],
-    [
-     33.54,
-     "Let's start at the bottom."
-    ],
-    [
-     36.03,
-     "The roots grow under the soil."
-    ],
-    [
-     38.25,
-     "They take in water."
-    ],
-    [
-     40.22,
-     "The stem holds the plant up."
-    ],
-    [
-     42.52,
-     "The leaves use sunlight to make food."
-    ],
-    [
-     45.5,
-     "And the flower makes seeds."
-    ],
-    [
-     47.82,
-     "Watch me find the parts of a tree."
-    ],
-    [
-     50.44,
-     "The roots are under the ground."
-    ],
-    [
-     52.83,
-     "The trunk is a big, strong stem."
-    ],
-    [
-     55.85,
-     "And the leaves are high up, near the sunlight."
-    ],
-    [
-     59.48,
-     "Let's think together."
-    ],
-    [
-     61.12,
-     "Which part holds the plant up?"
-    ],
-    [
-     63.45,
-     "Think with me."
-    ],
-    [
-     68.09,
-     "The stem!"
-    ],
-    [
-     69.47,
-     "Your turn."
-    ],
-    [
-     70.4,
-     "Which part of a plant is under the soil?"
-    ],
-    [
-     74.13,
-     "A flower, a root, or a leaf?"
-    ],
-    [
-     76.74,
-     "Pause the video and choose."
-    ],
-    [
-     80.65,
-     "The root!"
-    ],
-    [
-     81.34,
-     "Roots take in water from the soil."
-    ],
-    [
-     84.5,
-     "One more."
-    ],
-    [
-     85.3,
-     "Which part makes seeds?"
-    ],
-    [
-     87.33,
-     "Pause the video and choose."
-    ],
-    [
-     91.11,
-     "The flower!"
-    ],
-    [
-     92.17,
-     "The flower makes seeds."
-    ],
-    [
-     94.93,
-     "Kiko said: grass is not a plant, because it has no big flowers."
-    ],
-    [
-     99.49,
-     "Can you spot the mistake?"
-    ],
-    [
-     104.84,
-     "Grass is a plant!"
-    ],
-    [
-     106.48,
-     "It has roots, a stem and leaves, and tiny flowers."
-    ],
-    [
-     111.83,
-     "We eat lots of plant parts!"
-    ],
-    [
-     114.23,
-     "A carrot is a root."
-    ],
-    [
-     116.46,
-     "Lettuce is leaves, and an apple grows from a flower."
-    ],
-    [
-     120.45,
-     "So Sam's sunflower has roots, a stem, leaves and a big flower."
-    ],
-    [
-     125.55,
-     "The flower makes lots of seeds!"
-    ],
-    [
-     128.66,
-     "Plant them, and they grow again!"
-    ],
-    [
-     131.4,
-     "Let's remember."
-    ],
-    [
-     132.63,
-     "Roots take in water."
-    ],
-    [
-     134.82,
-     "The stem holds the plant up."
-    ],
-    [
-     137.26,
-     "Leaves make food, and the flower makes seeds."
-    ],
-    [
-     141.05,
-     "Well done, shining star! Now practice lesson 1.2 on Camday."
-    ]
-   ],
-   "times": {
-    "1.2-k1": 79.6,
-    "1.2-k2": 90.06
-   },
-   "chapters": [
-    [
-     9.61,
-     "Sam's sunflower"
-    ],
-    [
-     18.36,
-     "Plants are alive"
-    ],
-    [
-     31.21,
-     "A plant has parts"
-    ],
-    [
-     47.57,
-     "Watch me"
-    ],
-    [
-     59.23,
-     "Together"
-    ],
-    [
-     69.22,
-     "Your turn"
-    ],
-    [
-     94.68,
-     "Spot the mistake"
-    ],
-    [
-     111.58,
-     "In real life"
-    ],
-    [
-     120.2,
-     "Back to the sunflower"
-    ],
-    [
-     131.16,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "2.1": {
-   "src": "media/mv/sc1/2-1.mp4?v=6357539",
-   "poster": "media/mv/sc1/2-1_poster.jpg",
-   "srt": "media/mv/sc1/2-1.srt",
-   "dur": 131.88,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     3.21,
-     "I'm Ranger Hoot."
-    ],
-    [
-     5.03,
-     "Stage 1 Science."
-    ],
-    [
-     6.84,
-     "Lesson 2.1: My body."
-    ],
-    [
-     9.91,
-     "Leo loves to dance."
-    ],
-    [
-     11.4,
-     "He waves his arms, bends his knees and jumps!"
-    ],
-    [
-     15.48,
-     "Which body parts does he use?"
-    ],
-    [
-     17.76,
-     "Let's find out."
-    ],
-    [
-     19.49,
-     "Let's remember."
-    ],
-    [
-     20.71,
-     "We are living things."
-    ],
-    [
-     22.42,
-     "We grow bigger every year."
-    ],
-    [
-     25.08,
-     "Quick question."
-    ],
-    [
-     26.46,
-     "Do people grow?"
-    ],
-    [
-     31.39,
-     "Yes!"
-    ],
-    [
-     32.73,
-     "We all have a head, two arms and two hands."
-    ],
-    [
-     36.18,
-     "We have two legs and two feet."
-    ],
-    [
-     39.18,
-     "Our arms bend at the elbows."
-    ],
-    [
-     41.46,
-     "Our legs bend at the knees."
-    ],
-    [
-     44.21,
-     "Watch me count in pairs."
-    ],
-    [
-     46.55,
-     "Two eyes."
-    ],
-    [
-     47.43,
-     "Two ears."
-    ],
-    [
-     48.31,
-     "Two arms."
-    ],
-    [
-     49.19,
-     "Two legs."
-    ],
-    [
-     50.07,
-     "Lots of body parts come in twos!"
-    ],
-    [
-     53.74,
-     "Let's think together."
-    ],
-    [
-     55.29,
-     "Which part do we use to hold a cup?"
-    ],
-    [
-     57.88,
-     "Think with me."
-    ],
-    [
-     62.46,
-     "Our hands!"
-    ],
-    [
-     64.09,
-     "Your turn."
-    ],
-    [
-     64.98,
-     "Which part do you stand on?"
-    ],
-    [
-     67.41,
-     "Your foot, your head, or your hand?"
-    ],
-    [
-     70.56,
-     "Pause the video and choose."
-    ],
-    [
-     74.38,
-     "Your feet!"
-    ],
-    [
-     75.28,
-     "We stand and walk on our feet."
-    ],
-    [
-     78.52,
-     "One more."
-    ],
-    [
-     79.2,
-     "How many legs do you have?"
-    ],
-    [
-     81.15,
-     "Pause the video and choose."
-    ],
-    [
-     84.57,
-     "2 legs!"
-    ],
-    [
-     86.02,
-     "Kiko said: our legs bend at the elbows."
-    ],
-    [
-     88.76,
-     "Can you spot the mistake?"
-    ],
-    [
-     94.08,
-     "Legs bend at the knees!"
-    ],
-    [
-     95.95,
-     "Arms bend at the elbows."
-    ],
-    [
-     98.47,
-     "We use our bodies all day."
-    ],
-    [
-     100.77,
-     "Legs to run, hands to write, and arms to hug!"
-    ],
-    [
-     105.32,
-     "So Leo uses his arms, his knees and his legs."
-    ],
-    [
-     108.9,
-     "Body parts help us dance!"
-    ],
-    [
-     111.44,
-     "Let's remember."
-    ],
-    [
-     112.92,
-     "We have a head, arms, hands, legs and feet."
-    ],
-    [
-     117.71,
-     "Many body parts come in twos."
-    ],
-    [
-     120.56,
-     "Arms bend at the elbows, and legs bend at the knees."
-    ],
-    [
-     124.67,
-     "Well done, shining star! Now practice lesson 2.1 on Camday."
-    ]
-   ],
-   "times": {
-    "2.1-k1": 73.33,
-    "2.1-k2": 83.52
-   },
-   "chapters": [
-    [
-     9.66,
-     "Dance time"
-    ],
-    [
-     19.24,
-     "Look at me"
-    ],
-    [
-     32.48,
-     "Parts of the body"
-    ],
-    [
-     43.96,
-     "Watch me"
-    ],
-    [
-     53.49,
-     "Together"
-    ],
-    [
-     63.84,
-     "Your turn"
-    ],
-    [
-     85.77,
-     "Spot the mistake"
-    ],
-    [
-     98.22,
-     "In real life"
-    ],
-    [
-     105.07,
-     "Back to the dance"
-    ],
-    [
-     111.19,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "5.2": {
-   "src": "media/mv/sc1/5-2.mp4?v=9090199",
-   "poster": "media/mv/sc1/5-2_poster.jpg",
-   "srt": "media/mv/sc1/5-2.srt",
-   "dur": 134.44,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     3.29,
-     "I'm Ranger Hoot."
-    ],
-    [
-     5.16,
-     "Stage 1 Science."
-    ],
-    [
-     7.03,
-     "Lesson 5.2: Loud and quiet."
-    ],
-    [
-     10.99,
-     "Baby Kai is sleeping."
-    ],
-    [
-     12.77,
-     "Dad whispers."
-    ],
-    [
-     13.87,
-     "But then thunder goes BOOM!"
-    ],
-    [
-     16.71,
-     "Why do some sounds wake us up?"
-    ],
-    [
-     19.18,
-     "Let's find out."
-    ],
-    [
-     20.96,
-     "Let's remember."
-    ],
-    [
-     22.09,
-     "We hear sounds with our ears."
-    ],
-    [
-     24.82,
-     "Quick question."
-    ],
-    [
-     26.08,
-     "Does a clock make a sound?"
-    ],
-    [
-     31.82,
-     "Yes!"
-    ],
-    [
-     32.44,
-     "Tick, tock."
-    ],
-    [
-     34.72,
-     "Some sounds are loud, like a drum, or a fire engine."
-    ],
-    [
-     39.25,
-     "Some sounds are quiet, like a whisper."
-    ],
-    [
-     42.72,
-     "The same sound is quieter when you are further away from it."
-    ],
-    [
-     46.93,
-     "Watch me walk away from a bell."
-    ],
-    [
-     49.4,
-     "Near the bell, it is loud."
-    ],
-    [
-     51.48,
-     "Far away, it is quiet."
-    ],
-    [
-     53.79,
-     "Let's think together."
-    ],
-    [
-     55.71,
-     "A mouse squeaks."
-    ],
-    [
-     57.17,
-     "Is that loud, or quiet?"
-    ],
-    [
-     59.27,
-     "Think with me."
-    ],
-    [
-     64.1,
-     "Quiet!"
-    ],
-    [
-     65.49,
-     "Your turn."
-    ],
-    [
-     66.4,
-     "Which sound is loud?"
-    ],
-    [
-     68.22,
-     "Thunder, a cat purring, or a whisper?"
-    ],
-    [
-     71.59,
-     "Pause the video and choose."
-    ],
-    [
-     75.44,
-     "Thunder!"
-    ],
-    [
-     76.61,
-     "One more."
-    ],
-    [
-     77.36,
-     "You walk away from a radio."
-    ],
-    [
-     79.62,
-     "Does the sound get louder, quieter, or stay the same?"
-    ],
-    [
-     84.04,
-     "Pause the video and choose."
-    ],
-    [
-     87.7,
-     "Quieter!"
-    ],
-    [
-     89.1,
-     "Kiko said: a sound gets louder when you walk away."
-    ],
-    [
-     92.39,
-     "Can you spot the mistake?"
-    ],
-    [
-     97.59,
-     "Walking away makes a sound quieter."
-    ],
-    [
-     100.66,
-     "Walking closer makes it louder!"
-    ],
-    [
-     103.93,
-     "We whisper in a library."
-    ],
-    [
-     105.72,
-     "We shout to a friend far away."
-    ],
-    [
-     107.95,
-     "Loud sounds can hurt our ears, so we cover them!"
-    ],
-    [
-     112.07,
-     "So the whisper was quiet, but the thunder was loud."
-    ],
-    [
-     115.69,
-     "That is why baby Kai woke up!"
-    ],
-    [
-     118.29,
-     "Let's remember."
-    ],
-    [
-     119.56,
-     "Some sounds are loud, and some are quiet."
-    ],
-    [
-     123.58,
-     "A sound is quieter when you are further away."
-    ],
-    [
-     126.99,
-     "Well done, shining star! Now practice lesson 5.2 on Camday."
-    ]
-   ],
-   "times": {
-    "5.2-k1": 74.39,
-    "5.2-k2": 86.65
-   },
-   "chapters": [
-    [
-     10.74,
-     "Shh, baby is sleeping"
-    ],
-    [
-     20.71,
-     "Sounds around us"
-    ],
-    [
-     34.47,
-     "Loud and quiet"
-    ],
-    [
-     46.68,
-     "Watch me"
-    ],
-    [
-     53.54,
-     "Together"
-    ],
-    [
-     65.25,
-     "Your turn"
-    ],
-    [
-     88.86,
-     "Spot the mistake"
-    ],
-    [
-     103.68,
-     "In real life"
-    ],
-    [
-     111.82,
-     "Back to the baby"
-    ],
-    [
-     118.04,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "6.1": {
-   "src": "media/mv/sc1/6-1.mp4?v=6579225",
-   "poster": "media/mv/sc1/6-1_poster.jpg",
-   "srt": "media/mv/sc1/6-1.srt",
-   "dur": 131.44,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.92,
-     "I'm Ranger Hoot."
-    ],
-    [
-     4.54,
-     "Stage 1 Science."
-    ],
-    [
-     6.15,
-     "Lesson 6.1: Weather."
-    ],
-    [
-     8.97,
-     "Each morning, Ella looks out of the window."
-    ],
-    [
-     12.14,
-     "Yesterday it was sunny."
-    ],
-    [
-     13.84,
-     "Today the sky is grey."
-    ],
-    [
-     16.02,
-     "What should she wear today?"
-    ],
-    [
-     18.13,
-     "Let's find out."
-    ],
-    [
-     19.85,
-     "Let's remember."
-    ],
-    [
-     21.11,
-     "We use our eyes to see what is outside."
-    ],
-    [
-     24.92,
-     "Quick question."
-    ],
-    [
-     26.0,
-     "Which sense tells you the wind is cold?"
-    ],
-    [
-     32.33,
-     "Touch!"
-    ],
-    [
-     32.84,
-     "We feel it on our skin."
-    ],
-    [
-     35.32,
-     "The weather can be sunny, rainy, cloudy, windy or snowy."
-    ],
-    [
-     40.28,
-     "The weather changes from day to day."
-    ],
-    [
-     42.66,
-     "So we choose clothes to match."
-    ],
-    [
-     45.19,
-     "Watch me get ready."
-    ],
-    [
-     46.74,
-     "It is snowy."
-    ],
-    [
-     47.71,
-     "I need a warm coat, gloves and boots!"
-    ],
-    [
-     51.28,
-     "Let's think together."
-    ],
-    [
-     52.84,
-     "It is hot and sunny."
-    ],
-    [
-     54.33,
-     "Should you wear a sun hat, or a woolly hat?"
-    ],
-    [
-     57.53,
-     "Think with me."
-    ],
-    [
-     62.12,
-     "A sun hat!"
-    ],
-    [
-     63.8,
-     "Your turn."
-    ],
-    [
-     64.62,
-     "It is raining."
-    ],
-    [
-     65.78,
-     "What should you take outside?"
-    ],
-    [
-     68.18,
-     "Pause the video and choose."
-    ],
-    [
-     71.82,
-     "An umbrella!"
-    ],
-    [
-     73.38,
-     "One more."
-    ],
-    [
-     74.11,
-     "Which picture shows windy weather?"
-    ],
-    [
-     76.83,
-     "Pause the video and choose."
-    ],
-    [
-     80.39,
-     "This one!"
-    ],
-    [
-     81.25,
-     "The wind blows the trees."
-    ],
-    [
-     84.21,
-     "Kiko said: the weather is the same every day."
-    ],
-    [
-     87.81,
-     "Can you spot the mistake?"
-    ],
-    [
-     93.36,
-     "The weather changes!"
-    ],
-    [
-     95.0,
-     "Sunny one day, rainy the next."
-    ],
-    [
-     98.0,
-     "Farmers watch the weather for their crops."
-    ],
-    [
-     100.93,
-     "Pilots check it before they fly."
-    ],
-    [
-     103.17,
-     "You can draw a weather chart every day!"
-    ],
-    [
-     106.44,
-     "So the sky is grey, and it starts to rain."
-    ],
-    [
-     109.81,
-     "Ella takes her umbrella and her boots!"
-    ],
-    [
-     113.4,
-     "Let's remember."
-    ],
-    [
-     114.68,
-     "Weather can be sunny, rainy, cloudy, windy or snowy."
-    ],
-    [
-     119.68,
-     "It changes, so we choose clothes to match."
-    ],
-    [
-     123.82,
-     "Well done, shining star! Now practice lesson 6.1 on Camday."
-    ]
-   ],
-   "times": {
-    "6.1-k1": 70.77,
-    "6.1-k2": 79.34
-   },
-   "chapters": [
-    [
-     8.72,
-     "What shall I wear?"
-    ],
-    [
-     19.6,
-     "Look outside"
-    ],
-    [
-     35.07,
-     "What is the weather like?"
-    ],
-    [
-     44.94,
-     "Watch me"
-    ],
-    [
-     51.03,
-     "Together"
-    ],
-    [
-     63.55,
-     "Your turn"
-    ],
-    [
-     83.96,
-     "Spot the mistake"
-    ],
-    [
-     97.75,
-     "In real life"
-    ],
-    [
-     106.19,
-     "Back to Ella"
-    ],
-    [
-     113.15,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "6.2": {
-   "src": "media/mv/sc1/6-2.mp4?v=8010211",
-   "poster": "media/mv/sc1/6-2_poster.jpg",
-   "srt": "media/mv/sc1/6-2.srt",
-   "dur": 142.6,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     3.12,
-     "I'm Ranger Hoot."
-    ],
-    [
-     4.88,
-     "Stage 1 Science."
-    ],
-    [
-     6.64,
-     "Lesson 6.2: Day and night."
-    ],
-    [
-     10.29,
-     "In the day, Omar plays outside in the light."
-    ],
-    [
-     13.77,
-     "At night, it is dark, and he goes to bed."
-    ],
-    [
-     17.56,
-     "Why is it light in the day, and dark at night?"
-    ],
-    [
-     21.12,
-     "Let's find out."
-    ],
-    [
-     22.83,
-     "Let's remember."
-    ],
-    [
-     24.09,
-     "On a sunny day, the sky is bright."
-    ],
-    [
-     27.51,
-     "Quick question."
-    ],
-    [
-     28.6,
-     "What should you wear on a hot, sunny day?"
-    ],
-    [
-     35.15,
-     "A sun hat!"
-    ],
-    [
-     36.87,
-     "The Sun is a star."
-    ],
-    [
-     38.44,
-     "It gives us light, and warmth."
-    ],
-    [
-     41.59,
-     "In the day, our part of the Earth faces the Sun."
-    ],
-    [
-     45.79,
-     "So it is light."
-    ],
-    [
-     47.65,
-     "At night, our part faces away from the Sun."
-    ],
-    [
-     51.85,
-     "So it is dark."
-    ],
-    [
-     53.77,
-     "Watch me look at the sky at bedtime."
-    ],
-    [
-     56.5,
-     "The Sun has gone."
-    ],
-    [
-     57.79,
-     "It is dark, and I can see the Moon."
-    ],
-    [
-     61.0,
-     "Let's think together."
-    ],
-    [
-     62.88,
-     "When do we have breakfast: in the day, or at night?"
-    ],
-    [
-     67.46,
-     "Think with me."
-    ],
-    [
-     72.27,
-     "In the day!"
-    ],
-    [
-     73.1,
-     "In the morning."
-    ],
-    [
-     74.78,
-     "Your turn."
-    ],
-    [
-     75.61,
-     "What gives us light in the daytime?"
-    ],
-    [
-     78.5,
-     "The Moon, a torch, or the Sun?"
-    ],
-    [
-     80.97,
-     "Pause the video and choose."
-    ],
-    [
-     84.6,
-     "The Sun!"
-    ],
-    [
-     86.08,
-     "One more."
-    ],
-    [
-     86.77,
-     "When can you usually see the stars?"
-    ],
-    [
-     89.46,
-     "Pause the video and choose."
-    ],
-    [
-     92.93,
-     "At night!"
-    ],
-    [
-     94.36,
-     "Kiko wanted to look straight at the Sun, to see it better."
-    ],
-    [
-     98.33,
-     "Can you spot the mistake?"
-    ],
-    [
-     103.6,
-     "Never look at the Sun!"
-    ],
-    [
-     105.3,
-     "It is so bright, it can hurt your eyes."
-    ],
-    [
-     108.86,
-     "Owls and bats wake up at night."
-    ],
-    [
-     111.32,
-     "Most people sleep at night, and wake up in the day."
-    ],
-    [
-     115.92,
-     "So in the day, Omar's part of the Earth faces the Sun."
-    ],
-    [
-     120.14,
-     "At night, it faces away."
-    ],
-    [
-     122.02,
-     "Good night, Omar!"
-    ],
-    [
-     123.89,
-     "Let's remember."
-    ],
-    [
-     124.93,
-     "The Sun gives us light and warmth."
-    ],
-    [
-     127.83,
-     "Day is when we face the Sun."
-    ],
-    [
-     129.85,
-     "Night is when we face away."
-    ],
-    [
-     132.35,
-     "Never look straight at the Sun."
-    ],
-    [
-     134.71,
-     "Well done, shining star! Now practice lesson 6.2 on Camday."
-    ]
-   ],
-   "times": {
-    "6.2-k1": 83.55,
-    "6.2-k2": 91.88
-   },
-   "chapters": [
-    [
-     10.04,
-     "Bedtime"
-    ],
-    [
-     22.57,
-     "Weather"
-    ],
-    [
-     36.62,
-     "The Sun gives us light"
-    ],
-    [
-     53.52,
-     "Watch me"
-    ],
-    [
-     60.75,
-     "Together"
-    ],
-    [
-     74.53,
-     "Your turn"
-    ],
-    [
-     94.11,
-     "Spot the mistake"
-    ],
-    [
-     108.61,
-     "In real life"
-    ],
-    [
-     115.67,
-     "Back to bedtime"
-    ],
-    [
-     123.64,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "4.2": {
+  "6.3": {
    "src": "media/mv/sc1/4-2.mp4?v=6997029",
    "poster": "media/mv/sc1/4-2_poster.jpg",
    "srt": "media/mv/sc1/4-2.srt",
@@ -133009,9 +133076,91 @@
     ]
    ],
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "4.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u06s3k01",
+      "type": "mcq",
+      "prompt": "Which push makes a toy car go further: a gentle push or a big push?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "they are the same",
+        "ok": false,
+        "fb": "A bigger push makes it go further."
+       },
+       {
+        "t": "a gentle push",
+        "ok": false,
+        "fb": "A gentle push only moves it a little."
+       },
+       {
+        "t": "a big push",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which push makes a toy car go further: a gentle push or a big push?"
+      }
+     }
+    },
+    {
+     "id": "4.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u06s3k02",
+      "type": "mcq",
+      "prompt": "A goalkeeper stops a ball. What did the push do?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "pic": "@catch",
+      "options": [
+       {
+        "t": "made it faster",
+        "ok": false,
+        "fb": "The goalkeeper pushed against it."
+       },
+       {
+        "t": "stopped it",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "made it bigger",
+        "ok": false,
+        "fb": "A push cannot change the size of a ball."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "A goalkeeper stops a ball. What did the push do?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 4.2: Faster, slower, turn"
   },
-  "5.1": {
+  "2.1": {
    "src": "media/mv/sc1/5-1.mp4?v=10879399",
    "poster": "media/mv/sc1/5-1_poster.jpg",
    "srt": "media/mv/sc1/5-1.srt",
@@ -133277,2350 +133426,774 @@
     ]
    ],
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "5.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u02s1k01",
+      "type": "mcq",
+      "prompt": "Which body part do we use to hear sounds?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "nose",
+        "ok": false,
+        "fb": "Noses smell.",
+        "e": "@nose"
+       },
+       {
+        "t": "ears",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@ears"
+       },
+       {
+        "t": "eyes",
+        "ok": false,
+        "fb": "Eyes see.",
+        "e": "@eyes"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which body part do we use to hear sounds?"
+      }
+     }
+    },
+    {
+     "id": "5.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u02s1k02",
+      "type": "mcq",
+      "prompt": "Which one makes a sound you can hear?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "picture",
+        "ok": false,
+        "fb": "A picture does not make sound.",
+        "e": "@catdrawing"
+       },
+       {
+        "t": "bell",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@bell"
+       },
+       {
+        "t": "rainbow",
+        "ok": false,
+        "fb": "A rainbow is silent.",
+        "e": "@rainbow"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which one makes a sound you can hear?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 5.1: Sounds around us"
   },
-  "3.1": {
-   "src": "media/mv/sc1/3-1.mp4?v=6473979",
-   "poster": "media/mv/sc1/3-1_poster.jpg",
-   "srt": "media/mv/sc1/3-1.srt",
-   "dur": 138.72,
+  "2.2": {
+   "src": "media/mv/sc1/5-2.mp4?v=9090199",
+   "poster": "media/mv/sc1/5-2_poster.jpg",
+   "srt": "media/mv/sc1/5-2.srt",
+   "dur": 134.44,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.97,
+     3.29,
      "I'm Ranger Hoot."
     ],
     [
-     4.62,
+     5.16,
      "Stage 1 Science."
     ],
     [
-     6.27,
-     "Lesson 3.1: What is it made of?"
+     7.03,
+     "Lesson 5.2: Loud and quiet."
     ],
     [
-     10.26,
-     "At lunch, Ben has a metal spoon, a glass cup and a wooden table."
+     10.99,
+     "Baby Kai is sleeping."
     ],
     [
-     15.64,
-     "What is each thing made of?"
+     12.77,
+     "Dad whispers."
     ],
     [
-     17.92,
+     13.87,
+     "But then thunder goes BOOM!"
+    ],
+    [
+     16.71,
+     "Why do some sounds wake us up?"
+    ],
+    [
+     19.18,
      "Let's find out."
     ],
     [
-     19.74,
+     20.96,
      "Let's remember."
     ],
     [
-     20.83,
-     "We can look at things, and touch them, to find out about them."
+     22.09,
+     "We hear sounds with our ears."
     ],
     [
-     25.87,
+     24.82,
      "Quick question."
     ],
     [
-     26.97,
-     "Which sense tells you a stone is hard?"
+     26.08,
+     "Does a clock make a sound?"
     ],
     [
-     33.32,
-     "Touch!"
-    ],
-    [
-     34.52,
-     "An object is a thing, like a spoon."
-    ],
-    [
-     36.87,
-     "The material is what it is made of."
-    ],
-    [
-     39.78,
-     "A spoon can be made of metal, wood or plastic."
-    ],
-    [
-     43.62,
-     "Other materials are glass, like a mirror, and fabric, like a T-shirt."
-    ],
-    [
-     49.07,
-     "Watch me look at a chair."
-    ],
-    [
-     51.01,
-     "It has wooden legs, and a fabric seat."
-    ],
-    [
-     53.96,
-     "One object can have two materials!"
-    ],
-    [
-     57.15,
-     "Let's think together."
-    ],
-    [
-     58.77,
-     "What is a key made of?"
-    ],
-    [
-     60.47,
-     "Think with me."
-    ],
-    [
-     65.11,
-     "Metal!"
-    ],
-    [
-     66.8,
-     "Your turn."
-    ],
-    [
-     67.63,
-     "What is a window made of?"
-    ],
-    [
-     69.68,
-     "Pause the video and choose."
-    ],
-    [
-     73.31,
-     "Glass!"
-    ],
-    [
-     73.86,
-     "We can see through it."
-    ],
-    [
-     76.45,
-     "One more."
-    ],
-    [
-     77.23,
-     "Which object is made of fabric?"
-    ],
-    [
-     79.9,
-     "A sock, a key, or a pencil?"
-    ],
-    [
-     82.24,
-     "Pause the video and choose."
-    ],
-    [
-     85.97,
-     "The sock!"
-    ],
-    [
-     87.4,
-     "Kiko said: all chairs are made of wood."
-    ],
-    [
-     90.4,
-     "Can you spot the mistake?"
-    ],
-    [
-     95.88,
-     "Chairs can be wood, metal or plastic!"
-    ],
-    [
-     98.85,
-     "Look closely, and feel it if you can."
-    ],
-    [
-     102.37,
-     "Builders choose materials."
-    ],
-    [
-     104.62,
-     "Glass for windows, so we can see out."
-    ],
-    [
-     107.83,
-     "Bricks for walls, to keep us safe."
-    ],
-    [
-     111.32,
-     "So Ben's spoon is metal, his cup is glass, and his table is wood."
-    ],
-    [
-     116.26,
-     "Lots of materials at lunch!"
-    ],
-    [
-     118.87,
-     "Let's remember."
-    ],
-    [
-     120.06,
-     "An object is a thing."
-    ],
-    [
-     121.73,
-     "A material is what it is made of."
-    ],
-    [
-     124.91,
-     "Materials include metal, wood, plastic, glass and fabric."
-    ],
-    [
-     130.67,
-     "Well done, shining star! Now practice lesson 3.1 on Camday."
-    ]
-   ],
-   "times": {
-    "3.1-k1": 72.26,
-    "3.1-k2": 84.92
-   },
-   "chapters": [
-    [
-     10.01,
-     "Lunch time"
-    ],
-    [
-     19.49,
-     "Using our senses"
-    ],
-    [
-     34.27,
-     "Objects and materials"
-    ],
-    [
-     48.82,
-     "Watch me"
-    ],
-    [
-     56.9,
-     "Together"
-    ],
-    [
-     66.55,
-     "Your turn"
-    ],
-    [
-     87.15,
-     "Spot the mistake"
-    ],
-    [
-     102.12,
-     "In real life"
-    ],
-    [
-     111.07,
-     "Back to lunch"
-    ],
-    [
-     118.62,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  }
- },
- "sc2": {
-  "4.1": {
-   "src": "media/mv/sc2/4-1.mp4?v=8071753",
-   "poster": "media/mv/sc2/4-1_poster.jpg",
-   "srt": "media/mv/sc2/4-1.srt",
-   "dur": 128.88,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.96,
-     "I'm Captain Pearl."
-    ],
-    [
-     4.81,
-     "Stage 2 Science."
-    ],
-    [
-     6.45,
-     "Lesson 4.1: Light sources."
-    ],
-    [
-     9.92,
-     "One evening, the lights go out at Leila's house."
-    ],
-    [
-     13.68,
-     "It is very dark!"
-    ],
-    [
-     14.94,
-     "She cannot see her toys."
-    ],
-    [
-     17.37,
-     "What can she use to see?"
-    ],
-    [
-     19.23,
-     "Let's find out."
-    ],
-    [
-     20.95,
-     "Let's remember."
-    ],
-    [
-     22.07,
-     "In the day, the Sun gives us light."
-    ],
-    [
-     25.25,
-     "Quick question."
-    ],
-    [
-     26.33,
-     "Is it light or dark at night?"
-    ],
-    [
-     31.98,
-     "Dark!"
-    ],
-    [
-     33.26,
-     "A light source gives out its own light."
-    ],
-    [
-     36.2,
-     "The Sun, a candle and a lamp are light sources."
-    ],
-    [
-     40.11,
-     "Light from a light source helps our eyes to see things."
-    ],
-    [
-     44.0,
-     "Watch me test a shiny spoon in a dark box."
-    ],
-    [
-     47.2,
-     "It does not shine!"
-    ],
-    [
-     48.57,
-     "It only bounces light from somewhere else."
-    ],
-    [
-     51.78,
-     "So it is not a light source."
-    ],
-    [
-     54.46,
-     "Let's think together."
-    ],
-    [
-     55.97,
-     "A fire gives out light."
-    ],
-    [
-     57.62,
-     "Is it a light source?"
-    ],
-    [
-     59.13,
-     "Think with me."
-    ],
-    [
-     63.68,
+     31.82,
      "Yes!"
     ],
     [
-     65.04,
-     "Your turn."
+     32.44,
+     "Tick, tock."
     ],
     [
-     65.85,
-     "Which one is a light source?"
+     34.72,
+     "Some sounds are loud, like a drum, or a fire engine."
     ],
     [
-     68.12,
-     "A mirror, a torch, or a book?"
+     39.25,
+     "Some sounds are quiet, like a whisper."
     ],
     [
-     70.47,
-     "Pause the video and choose."
+     42.72,
+     "The same sound is quieter when you are further away from it."
     ],
     [
-     74.06,
-     "The torch!"
+     46.93,
+     "Watch me walk away from a bell."
     ],
     [
-     75.62,
-     "One more."
+     49.4,
+     "Near the bell, it is loud."
     ],
     [
-     76.27,
-     "In a room with no light at all, what can you see?"
+     51.48,
+     "Far away, it is quiet."
     ],
     [
-     79.78,
-     "Pause the video and choose."
-    ],
-    [
-     83.12,
-     "Nothing!"
-    ],
-    [
-     83.75,
-     "We need light to see."
-    ],
-    [
-     85.95,
-     "Kiko said: the Moon is a light source, because it is bright."
-    ],
-    [
-     90.2,
-     "Can you spot the mistake?"
-    ],
-    [
-     95.53,
-     "The Moon does not make its own light."
-    ],
-    [
-     98.03,
-     "It bounces back light from the Sun!"
-    ],
-    [
-     100.95,
-     "Lighthouses shine at night, so ships stay safe."
-    ],
-    [
-     104.3,
-     "Bike lights help drivers see you."
-    ],
-    [
-     107.2,
-     "So Leila switches on a torch."
-    ],
-    [
-     109.43,
-     "It is a light source."
-    ],
-    [
-     111.04,
-     "Now she can see!"
-    ],
-    [
-     112.82,
-     "Let's remember."
-    ],
-    [
-     113.94,
-     "A light source makes its own light."
-    ],
-    [
-     117.09,
-     "We need light to see."
-    ],
-    [
-     118.47,
-     "Shiny things only bounce light back."
-    ],
-    [
-     121.38,
-     "Well done, shining star! Now practice lesson 4.1 on Camday."
-    ]
-   ],
-   "times": {
-    "4.1-k1": 73.01,
-    "4.1-k2": 82.07
-   },
-   "chapters": [
-    [
-     9.67,
-     "Power cut"
-    ],
-    [
-     20.7,
-     "Day and night"
-    ],
-    [
-     33.01,
-     "Light sources make light"
-    ],
-    [
-     43.75,
-     "Watch me"
-    ],
-    [
-     54.21,
-     "Together"
-    ],
-    [
-     64.79,
-     "Your turn"
-    ],
-    [
-     85.7,
-     "Spot the mistake"
-    ],
-    [
-     100.7,
-     "In real life"
-    ],
-    [
-     106.95,
-     "Back to Leila"
-    ],
-    [
-     112.57,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "4.2": {
-   "src": "media/mv/sc2/4-2.mp4?v=7622703",
-   "poster": "media/mv/sc2/4-2_poster.jpg",
-   "srt": "media/mv/sc2/4-2.srt",
-   "dur": 131.96,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     3.11,
-     "I'm Captain Pearl."
-    ],
-    [
-     5.07,
-     "Stage 2 Science."
-    ],
-    [
-     6.81,
-     "Lesson 4.2: Shadows."
-    ],
-    [
-     9.79,
-     "At bedtime, Ben sees a big dark shape on the wall."
-    ],
-    [
-     13.63,
-     "Is it a monster?"
-    ],
-    [
-     15.41,
-     "What makes the dark shape?"
-    ],
-    [
-     17.18,
-     "Let's find out."
-    ],
-    [
-     18.76,
-     "Let's remember."
-    ],
-    [
-     19.87,
-     "A torch is a light source."
-    ],
-    [
-     21.8,
-     "It makes its own light."
-    ],
-    [
-     24.06,
-     "Quick question."
-    ],
-    [
-     25.25,
-     "Is a lamp a light source?"
-    ],
-    [
-     30.77,
-     "Yes!"
-    ],
-    [
-     32.02,
-     "Light travels from a light source."
-    ],
-    [
-     34.54,
-     "When something blocks the light, a dark shadow forms behind it."
-    ],
-    [
-     39.75,
-     "Your body makes a shadow on a sunny day."
-    ],
-    [
-     42.83,
-     "Watch me make a shadow puppet."
-    ],
-    [
-     44.91,
-     "I put my hands between the torch and the wall."
-    ],
-    [
-     48.11,
-     "A rabbit shadow!"
-    ],
-    [
-     49.78,
+     53.79,
      "Let's think together."
     ],
     [
-     51.34,
-     "On a sunny day, where is your shadow?"
+     55.71,
+     "A mouse squeaks."
     ],
     [
-     54.09,
-     "On the side away from the Sun, or towards it?"
+     57.17,
+     "Is that loud, or quiet?"
     ],
     [
-     57.43,
+     59.27,
      "Think with me."
     ],
     [
-     62.02,
-     "Away from the Sun!"
+     64.1,
+     "Quiet!"
     ],
     [
-     63.34,
-     "The shadow is behind you."
-    ],
-    [
-     65.72,
+     65.49,
      "Your turn."
     ],
     [
-     66.42,
-     "What do you need to make a shadow?"
+     66.4,
+     "Which sound is loud?"
     ],
     [
-     68.78,
+     68.22,
+     "Thunder, a cat purring, or a whisper?"
+    ],
+    [
+     71.59,
      "Pause the video and choose."
     ],
     [
-     72.06,
-     "Light, and an object to block it!"
+     75.44,
+     "Thunder!"
     ],
     [
-     75.16,
+     76.61,
      "One more."
     ],
     [
-     75.83,
-     "Which object will make the darkest shadow?"
+     77.36,
+     "You walk away from a radio."
     ],
     [
-     78.92,
-     "A thin tissue, a wooden block, or clear glass?"
+     79.62,
+     "Does the sound get louder, quieter, or stay the same?"
     ],
     [
-     82.31,
+     84.04,
      "Pause the video and choose."
     ],
     [
-     85.7,
-     "The wooden block!"
+     87.7,
+     "Quieter!"
     ],
     [
-     86.88,
-     "It blocks all the light."
+     89.1,
+     "Kiko said: a sound gets louder when you walk away."
     ],
     [
-     89.08,
-     "Kiko said: clear glass makes a very dark shadow."
-    ],
-    [
-     92.55,
+     92.39,
      "Can you spot the mistake?"
     ],
     [
-     97.91,
-     "Light goes through clear glass."
+     97.59,
+     "Walking away makes a sound quieter."
     ],
     [
-     100.13,
-     "So it makes almost no shadow!"
+     100.66,
+     "Walking closer makes it louder!"
     ],
     [
-     102.75,
-     "Trees give shade on hot days."
+     103.93,
+     "We whisper in a library."
     ],
     [
-     104.91,
-     "People long ago used shadows from sticks to tell the time!"
+     105.72,
+     "We shout to a friend far away."
     ],
     [
-     109.77,
-     "So the monster was a shadow of Ben's teddy, in front of the lamp."
+     107.95,
+     "Loud sounds can hurt our ears, so we cover them!"
     ],
     [
-     114.27,
-     "No monster after all!"
+     112.07,
+     "So the whisper was quiet, but the thunder was loud."
     ],
     [
-     116.27,
+     115.69,
+     "That is why baby Kai woke up!"
+    ],
+    [
+     118.29,
      "Let's remember."
     ],
     [
-     117.31,
-     "A shadow forms when something blocks light."
+     119.56,
+     "Some sounds are loud, and some are quiet."
     ],
     [
-     120.83,
-     "Things that block all the light make the darkest shadows."
+     123.58,
+     "A sound is quieter when you are further away."
     ],
     [
-     124.72,
-     "Well done, shining star! Now practice lesson 4.2 on Camday."
-    ]
-   ],
-   "times": {
-    "4.2-k1": 71.01,
-    "4.2-k2": 84.65
-   },
-   "chapters": [
-    [
-     9.54,
-     "Shadow monster"
-    ],
-    [
-     18.51,
-     "Light sources"
-    ],
-    [
-     31.77,
-     "Blocking the light"
-    ],
-    [
-     42.58,
-     "Watch me"
-    ],
-    [
-     49.53,
-     "Together"
-    ],
-    [
-     65.47,
-     "Your turn"
-    ],
-    [
-     88.83,
-     "Spot the mistake"
-    ],
-    [
-     102.5,
-     "In real life"
-    ],
-    [
-     109.52,
-     "Back to Ben"
-    ],
-    [
-     116.02,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "5.1": {
-   "src": "media/mv/sc2/5-1.mp4?v=8896086",
-   "poster": "media/mv/sc2/5-1_poster.jpg",
-   "srt": "media/mv/sc2/5-1.srt",
-   "dur": 150.84,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     3.07,
-     "I'm Captain Pearl."
-    ],
-    [
-     5.0,
-     "Stage 2 Science."
-    ],
-    [
-     6.72,
-     "Lesson 5.1: Using electricity safely."
-    ],
-    [
-     11.5,
-     "In Grandma's kitchen, the fridge hums, the kettle boils, and the radio plays music."
-    ],
-    [
-     17.77,
-     "What makes all these things work?"
-    ],
-    [
-     20.24,
-     "Let's find out."
-    ],
-    [
-     21.92,
-     "Let's remember."
-    ],
-    [
-     23.08,
-     "A lamp is a light source."
-    ],
-    [
-     25.02,
-     "It makes its own light."
-    ],
-    [
-     27.36,
-     "Quick question."
-    ],
-    [
-     28.54,
-     "Is a candle a light source?"
-    ],
-    [
-     34.21,
-     "Yes!"
-    ],
-    [
-     35.51,
-     "Electricity makes many things work: lights, fridges and computers."
-    ],
-    [
-     41.93,
-     "Some things get electricity from the mains: a plug in the wall."
-    ],
-    [
-     46.45,
-     "Some get it from a battery, like a toy car or a torch."
-    ],
-    [
-     50.97,
-     "Mains electricity is very strong."
-    ],
-    [
-     53.66,
-     "It can badly hurt you."
-    ],
-    [
-     56.01,
-     "Never put anything into a plug socket."
-    ],
-    [
-     58.73,
-     "Never touch plugs with wet hands."
-    ],
-    [
-     61.64,
-     "Watch me sort."
-    ],
-    [
-     62.91,
-     "A lamp uses electricity."
-    ],
-    [
-     65.07,
-     "A pencil does not."
-    ],
-    [
-     66.69,
-     "A fridge uses electricity!"
-    ],
-    [
-     69.59,
-     "Let's think together."
-    ],
-    [
-     71.08,
-     "Does a skipping rope need electricity?"
-    ],
-    [
-     73.78,
-     "Think with me."
-    ],
-    [
-     78.32,
-     "No!"
-    ],
-    [
-     78.63,
-     "We use our own muscles."
-    ],
-    [
-     81.52,
-     "Your turn."
-    ],
-    [
-     82.36,
-     "Which one uses electricity?"
-    ],
-    [
-     84.61,
-     "A TV, a book, or a bicycle?"
-    ],
-    [
-     86.86,
-     "Pause the video and choose."
-    ],
-    [
-     90.51,
-     "The TV!"
-    ],
-    [
-     92.03,
-     "One more."
-    ],
-    [
-     92.77,
-     "Which one is safe?"
-    ],
-    [
-     94.24,
-     "Pause the video, read the three answers, and choose."
-    ],
-    [
-     99.9,
-     "Asking an adult to plug things in!"
-    ],
-    [
-     102.74,
-     "Kiko came out of the bath, and reached for the hair dryer plug with wet hands."
-    ],
-    [
-     107.73,
-     "Can you spot the mistake?"
-    ],
-    [
-     112.88,
-     "Stop!"
-    ],
-    [
-     113.27,
-     "Never touch plugs with wet hands."
-    ],
-    [
-     115.82,
-     "Dry your hands, and ask an adult."
-    ],
-    [
-     118.92,
-     "Electricians are trained to work safely with mains electricity."
-    ],
-    [
-     122.91,
-     "Phones use batteries, so we can carry them anywhere."
-    ],
-    [
-     126.74,
-     "So the fridge, kettle and radio all use electricity from the mains."
-    ],
-    [
-     131.02,
-     "Grandma is careful with the plugs!"
-    ],
-    [
-     133.74,
-     "Let's remember."
-    ],
-    [
-     134.91,
-     "Electricity makes many things work."
-    ],
-    [
-     138.17,
-     "It comes from the mains, or a battery."
-    ],
-    [
-     140.89,
-     "Mains electricity is dangerous."
-    ],
-    [
-     143.65,
-     "Well done, shining star! Now practice lesson 5.1 on Camday."
-    ]
-   ],
-   "times": {
-    "5.1-k1": 89.46,
-    "5.1-k2": 98.85
-   },
-   "chapters": [
-    [
-     11.25,
-     "A busy kitchen"
-    ],
-    [
-     21.67,
-     "Light sources"
-    ],
-    [
-     35.27,
-     "Electricity makes things work"
-    ],
-    [
-     50.72,
-     "Mains electricity is dangerous"
-    ],
-    [
-     61.39,
-     "Watch me"
-    ],
-    [
-     69.34,
-     "Together"
-    ],
-    [
-     81.28,
-     "Your turn"
-    ],
-    [
-     102.49,
-     "Spot the mistake"
-    ],
-    [
-     118.67,
-     "In real life"
-    ],
-    [
-     126.49,
-     "Back to the kitchen"
-    ],
-    [
-     133.5,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "5.2": {
-   "src": "media/mv/sc2/5-2.mp4?v=7928726",
-   "poster": "media/mv/sc2/5-2_poster.jpg",
-   "srt": "media/mv/sc2/5-2.srt",
-   "dur": 136.28,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.92,
-     "I'm Captain Pearl."
-    ],
-    [
-     4.74,
-     "Stage 2 Science."
-    ],
-    [
-     6.36,
-     "Lesson 5.2: Making a circuit."
-    ],
-    [
-     10.09,
-     "Kai's torch will not light up."
-    ],
-    [
-     12.34,
-     "He opens it."
-    ],
-    [
-     13.24,
-     "The wire has come loose!"
-    ],
-    [
-     15.59,
-     "Why does the torch need the wire?"
-    ],
-    [
-     17.85,
-     "Let's find out."
-    ],
-    [
-     19.43,
-     "Let's remember."
-    ],
-    [
-     20.64,
-     "A torch gets electricity from a battery."
-    ],
-    [
-     24.42,
-     "Quick question."
-    ],
-    [
-     25.45,
-     "Is mains electricity safe to play with?"
-    ],
-    [
-     31.69,
-     "No!"
-    ],
-    [
-     32.03,
-     "It is dangerous."
-    ],
-    [
-     34.38,
-     "A circuit is a loop."
-    ],
-    [
-     35.84,
-     "Electricity flows from the battery, along a wire, through the bulb, and back to the battery."
-    ],
-    [
-     43.08,
-     "Electricity can only flow all the way round a complete loop."
-    ],
-    [
-     47.79,
-     "Watch me follow the loop."
-    ],
-    [
-     49.55,
-     "I put my finger on the battery, and follow the wires."
-    ],
-    [
-     53.28,
-     "I get back to the battery with no gap."
-    ],
-    [
-     55.96,
-     "It's complete!"
-    ],
-    [
-     57.49,
-     "Let's think together."
-    ],
-    [
-     59.01,
-     "The bulb is lit."
-    ],
-    [
-     60.17,
-     "Is the circuit complete?"
-    ],
-    [
-     61.91,
-     "Think with me."
-    ],
-    [
-     66.47,
-     "Yes!"
-    ],
-    [
-     66.89,
-     "The loop has no gaps."
-    ],
-    [
-     69.66,
-     "Your turn."
-    ],
-    [
-     70.37,
-     "Will the bulb light if there is a gap in the circuit?"
-    ],
-    [
-     74.13,
-     "Pause the video and choose."
-    ],
-    [
-     77.44,
-     "No!"
-    ],
-    [
-     78.8,
-     "One more."
-    ],
-    [
-     79.43,
-     "Which part pushes electricity round the circuit?"
-    ],
-    [
-     82.78,
-     "The wire, the bulb, or the battery?"
-    ],
-    [
-     85.22,
-     "Pause the video and choose."
-    ],
-    [
-     88.51,
-     "The battery!"
-    ],
-    [
-     89.94,
-     "Kiko joined a battery and a bulb with only one wire."
-    ],
-    [
-     93.62,
-     "The bulb did not light."
-    ],
-    [
-     95.24,
-     "He said the bulb is broken."
-    ],
-    [
-     97.15,
-     "Can you spot the mistake?"
-    ],
-    [
-     102.47,
-     "There is a gap!"
-    ],
-    [
-     103.65,
-     "He needs two wires, to make a complete loop."
-    ],
-    [
-     107.65,
-     "Every torch, toy and phone has a circuit inside."
-    ],
-    [
-     111.08,
-     "A switch makes a gap, to turn things off!"
-    ],
-    [
-     114.57,
-     "So Kai fixes the loose wire."
-    ],
-    [
-     116.65,
-     "The loop is complete, and the torch lights up!"
-    ],
-    [
-     120.61,
-     "Let's remember."
-    ],
-    [
-     121.7,
-     "A circuit is a complete loop."
-    ],
-    [
-     124.35,
-     "Battery, wires and bulb."
-    ],
-    [
-     126.55,
-     "A gap means no light."
-    ],
-    [
-     129.02,
+     126.99,
      "Well done, shining star! Now practice lesson 5.2 on Camday."
     ]
    ],
    "times": {
-    "5.2-k1": 76.39,
-    "5.2-k2": 87.46
+    "5.2-k1": 74.39,
+    "5.2-k2": 86.65
    },
    "chapters": [
     [
-     9.84,
-     "The broken torch"
+     10.74,
+     "Shh, baby is sleeping"
     ],
     [
-     19.18,
-     "Electricity"
+     20.71,
+     "Sounds around us"
     ],
     [
-     34.13,
-     "A complete loop"
+     34.47,
+     "Loud and quiet"
     ],
     [
-     47.54,
+     46.68,
      "Watch me"
     ],
     [
-     57.24,
+     53.54,
      "Together"
     ],
     [
-     69.41,
+     65.25,
      "Your turn"
     ],
     [
-     89.69,
+     88.86,
      "Spot the mistake"
     ],
     [
-     107.4,
+     103.68,
      "In real life"
     ],
     [
-     114.32,
-     "Back to the torch"
+     111.82,
+     "Back to the baby"
     ],
     [
-     120.36,
+     118.04,
      "Remember"
     ]
    ],
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "5.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u02s2k01",
+      "type": "mcq",
+      "prompt": "Which sound is LOUD?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "thunder",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@thunder"
+       },
+       {
+        "t": "cat purring",
+        "ok": false,
+        "fb": "Purring is quiet.",
+        "e": "@cat"
+       },
+       {
+        "t": "whisper",
+        "ok": false,
+        "fb": "A whisper is quiet.",
+        "e": "@quiet"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which sound is LOUD?"
+      }
+     }
+    },
+    {
+     "id": "5.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u02s2k02",
+      "type": "mcq",
+      "prompt": "You walk away from a radio. The sound gets…",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "louder",
+        "ok": false,
+        "fb": "Sounds get quieter further away."
+       },
+       {
+        "t": "quieter",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "the same",
+        "ok": false,
+        "fb": "Distance changes how loud it is."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "You walk away from a radio. The sound gets…"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 5.2: Loud and quiet"
   },
-  "6.1": {
-   "src": "media/mv/sc2/6-1.mp4?v=7842422",
-   "poster": "media/mv/sc2/6-1_poster.jpg",
-   "srt": "media/mv/sc2/6-1.srt",
-   "dur": 136.96,
+  "4.2": {
+   "src": "media/mv/sc1/6-2.mp4?v=8010211",
+   "poster": "media/mv/sc1/6-2_poster.jpg",
+   "srt": "media/mv/sc1/6-2.srt",
+   "dur": 142.6,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.81,
-     "I'm Captain Pearl."
+     3.12,
+     "I'm Ranger Hoot."
     ],
     [
-     4.53,
-     "Stage 2 Science."
+     4.88,
+     "Stage 1 Science."
     ],
     [
-     6.07,
-     "Lesson 6.1: Rocks and soil."
+     6.64,
+     "Lesson 6.2: Day and night."
     ],
     [
-     9.46,
-     "At the beach, Mei finds smooth pebbles, rough rocks and soft sand."
+     10.29,
+     "In the day, Omar plays outside in the light."
     ],
     [
-     15.78,
-     "Where do rocks and soil come from?"
+     13.77,
+     "At night, it is dark, and he goes to bed."
     ],
     [
-     18.1,
+     17.56,
+     "Why is it light in the day, and dark at night?"
+    ],
+    [
+     21.12,
      "Let's find out."
     ],
     [
-     19.67,
+     22.83,
      "Let's remember."
     ],
     [
-     20.98,
-     "Materials can be hard or soft, rough or smooth."
+     24.09,
+     "On a sunny day, the sky is bright."
     ],
     [
-     25.66,
+     27.51,
      "Quick question."
     ],
     [
-     26.94,
-     "Is a brick hard or soft?"
+     28.6,
+     "What should you wear on a hot, sunny day?"
     ],
     [
-     32.55,
-     "Hard!"
+     35.15,
+     "A sun hat!"
     ],
     [
-     33.84,
-     "Rocks are hard, natural materials from the ground."
+     36.87,
+     "The Sun is a star."
     ],
     [
-     37.56,
-     "Some are rough, some are smooth."
+     38.44,
+     "It gives us light, and warmth."
     ],
     [
-     40.49,
-     "We use rock to build houses and walls."
+     41.59,
+     "In the day, our part of the Earth faces the Sun."
     ],
     [
-     43.77,
-     "Soil is made of tiny bits of rock, mixed with bits of dead plants."
+     45.79,
+     "So it is light."
     ],
     [
-     48.97,
-     "Worms help to mix the soil."
+     47.65,
+     "At night, our part faces away from the Sun."
     ],
     [
-     51.66,
-     "Watch me look closely at soil with a magnifying glass."
+     51.85,
+     "So it is dark."
     ],
     [
-     55.4,
-     "I see tiny grains of rock, and bits of old leaves!"
+     53.77,
+     "Watch me look at the sky at bedtime."
     ],
     [
-     59.42,
-     "Let's think together."
-    ],
-    [
-     60.94,
-     "Sand on a beach is made of tiny bits of what?"
-    ],
-    [
-     64.2,
-     "Think with me."
-    ],
-    [
-     68.76,
-     "Rock!"
-    ],
-    [
-     69.22,
-     "Sand is tiny bits of rock."
-    ],
-    [
-     72.15,
-     "Your turn."
-    ],
-    [
-     72.93,
-     "Which is made from rock?"
-    ],
-    [
-     74.78,
-     "A teddy, a T-shirt, or a statue?"
-    ],
-    [
-     77.25,
-     "Pause the video and choose."
-    ],
-    [
-     80.73,
-     "The statue!"
-    ],
-    [
-     82.41,
-     "One more."
-    ],
-    [
-     83.21,
-     "What do plants grow in?"
-    ],
-    [
-     85.27,
-     "Rock, soil, or glass?"
-    ],
-    [
-     87.15,
-     "Pause the video and choose."
-    ],
-    [
-     90.96,
-     "Soil!"
-    ],
-    [
-     92.39,
-     "Kiko said: soil is just dirt, with nothing in it."
-    ],
-    [
-     95.93,
-     "Can you spot the mistake?"
-    ],
-    [
-     101.29,
-     "Soil has tiny bits of rock, bits of dead plants, and tiny animals like worms!"
-    ],
-    [
-     107.99,
-     "Farmers need good soil to grow food."
-    ],
-    [
-     110.59,
-     "Builders use rock like granite and marble."
-    ],
-    [
-     114.17,
-     "So Mei's pebbles and rocks came from the ground."
-    ],
-    [
-     117.4,
-     "And the sand is tiny bits of rock!"
-    ],
-    [
-     120.24,
-     "Let's remember."
-    ],
-    [
-     121.56,
-     "Rocks are hard, natural materials."
-    ],
-    [
-     125.1,
-     "Soil is tiny bits of rock and dead plants."
-    ],
-    [
-     128.2,
-     "Plants grow in it."
-    ],
-    [
-     130.08,
-     "Well done, shining star! Now practice lesson 6.1 on Camday."
-    ]
-   ],
-   "times": {
-    "6.1-k1": 79.68,
-    "6.1-k2": 89.91
-   },
-   "chapters": [
-    [
-     9.21,
-     "Rock hunt"
-    ],
-    [
-     19.42,
-     "Materials"
-    ],
-    [
-     33.59,
-     "Rocks are everywhere"
-    ],
-    [
-     43.52,
-     "Soil"
-    ],
-    [
-     51.41,
-     "Watch me"
-    ],
-    [
-     59.17,
-     "Together"
-    ],
-    [
-     71.9,
-     "Your turn"
-    ],
-    [
-     92.14,
-     "Spot the mistake"
-    ],
-    [
-     107.74,
-     "In real life"
-    ],
-    [
-     113.92,
-     "Back to the beach"
-    ],
-    [
-     119.99,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "1.2": {
-   "src": "media/mv/sc2/1-2.mp4?v=8723484",
-   "poster": "media/mv/sc2/1-2_poster.jpg",
-   "srt": "media/mv/sc2/1-2.srt",
-   "dur": 151.52,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.76,
-     "I'm Captain Pearl."
-    ],
-    [
-     4.46,
-     "Stage 2 Science."
-    ],
-    [
-     5.96,
-     "Lesson 1.2: Animal groups and food."
-    ],
-    [
-     10.06,
-     "At the zoo, Ali sees a parrot, a snake, a goldfish and a monkey."
-    ],
-    [
-     15.48,
-     "They all look so different!"
-    ],
-    [
-     18.32,
-     "How can we sort animals into groups?"
-    ],
-    [
-     20.74,
-     "Let's find out."
-    ],
-    [
-     22.31,
-     "Let's remember."
-    ],
-    [
-     23.53,
-     "A habitat gives an animal food, water and shelter."
-    ],
-    [
-     28.16,
-     "Quick question."
-    ],
-    [
-     29.27,
-     "Where does a camel live?"
-    ],
-    [
-     34.59,
-     "The desert!"
-    ],
-    [
-     36.03,
-     "Mammals have hair or fur."
-    ],
-    [
-     37.94,
-     "They feed their babies milk."
-    ],
-    [
-     40.63,
-     "Birds have feathers and lay eggs."
-    ],
-    [
-     43.35,
-     "Fish have scales and fins, and live in water."
-    ],
-    [
-     47.13,
-     "Reptiles have dry, scaly skin, like a lizard."
-    ],
-    [
-     51.16,
-     "Some animals eat only meat, like lions."
-    ],
-    [
-     54.28,
-     "Some eat plants and meat, like bears."
+     56.5,
+     "The Sun has gone."
     ],
     [
      57.79,
-     "And some eat only plants."
+     "It is dark, and I can see the Moon."
     ],
     [
-     59.91,
-     "Like a cow, eating grass all day!"
-    ],
-    [
-     63.25,
-     "Watch me sort a cat."
-    ],
-    [
-     64.74,
-     "It has fur, and feeds its kittens milk."
-    ],
-    [
-     67.65,
-     "So a cat is a mammal!"
-    ],
-    [
-     69.76,
-     "Let's sort together."
-    ],
-    [
-     71.27,
-     "A shark has fins and lives in the sea."
-    ],
-    [
-     74.13,
-     "Which group?"
-    ],
-    [
-     75.03,
-     "Think with me."
-    ],
-    [
-     79.63,
-     "Fish!"
-    ],
-    [
-     80.99,
-     "Your turn."
-    ],
-    [
-     81.88,
-     "Which animal has feathers?"
-    ],
-    [
-     84.2,
-     "A dog, a parrot, or a snake?"
-    ],
-    [
-     86.69,
-     "Pause the video and choose."
-    ],
-    [
-     90.49,
-     "The parrot!"
-    ],
-    [
-     91.62,
-     "It is a bird."
-    ],
-    [
-     93.5,
-     "One more."
-    ],
-    [
-     94.21,
-     "What does a rabbit eat?"
-    ],
-    [
-     96.01,
-     "Stones, meat, or plants?"
-    ],
-    [
-     97.88,
-     "Pause the video and choose."
-    ],
-    [
-     101.4,
-     "Plants!"
-    ],
-    [
-     102.07,
-     "Carrots, grass and leaves."
-    ],
-    [
-     105.13,
-     "Kiko said: a whale lives in water, so it is a fish."
-    ],
-    [
-     109.04,
-     "Can you spot the mistake?"
-    ],
-    [
-     114.5,
-     "A whale breathes air, and feeds its baby milk."
-    ],
-    [
-     118.05,
-     "So it is a mammal!"
-    ],
-    [
-     119.98,
-     "Zoo keepers know each animal's group and food."
-    ],
-    [
-     123.23,
-     "They give lions meat, and give zebras grass."
-    ],
-    [
-     126.88,
-     "So the parrot is a bird, the snake is a reptile, the goldfish is a fish, and the monkey is a mammal!"
-    ],
-    [
-     134.84,
-     "Let's remember."
-    ],
-    [
-     136.07,
-     "Mammals, birds, fish and reptiles are animal groups."
-    ],
-    [
-     140.87,
-     "Animals eat plants, meat, or both."
-    ],
-    [
-     144.4,
-     "Well done, shining star! Now practice lesson 1.2 on Camday."
-    ]
-   ],
-   "times": {
-    "1.2-k1": 89.44,
-    "1.2-k2": 100.35
-   },
-   "chapters": [
-    [
-     9.81,
-     "Zoo trip"
-    ],
-    [
-     22.06,
-     "Habitats"
-    ],
-    [
-     35.78,
-     "Groups of animals"
-    ],
-    [
-     50.91,
-     "What do animals eat?"
-    ],
-    [
-     63.0,
-     "Watch me"
-    ],
-    [
-     69.51,
-     "Together"
-    ],
-    [
-     80.74,
-     "Your turn"
-    ],
-    [
-     104.88,
-     "Spot the mistake"
-    ],
-    [
-     119.73,
-     "In real life"
-    ],
-    [
-     126.63,
-     "Back to the zoo"
-    ],
-    [
-     134.59,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
-  "2.1": {
-   "src": "media/mv/sc2/2-1.mp4?v=7912538",
-   "poster": "media/mv/sc2/2-1_poster.jpg",
-   "srt": "media/mv/sc2/2-1.srt",
-   "dur": 140.0,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.86,
-     "I'm Captain Pearl."
-    ],
-    [
-     4.63,
-     "Stage 2 Science."
-    ],
-    [
-     6.2,
-     "Lesson 2.1: Young and adults."
-    ],
-    [
-     9.84,
-     "Lucy looks at old photos."
-    ],
-    [
-     12.0,
-     "There she is as a baby!"
-    ],
-    [
-     13.98,
-     "Now she is 7 years old."
-    ],
-    [
-     16.52,
-     "How do living things change as they grow?"
-    ],
-    [
-     19.43,
-     "Let's find out."
-    ],
-    [
-     21.04,
-     "Let's remember."
-    ],
-    [
-     22.13,
-     "All living things grow."
-    ],
-    [
-     24.35,
-     "Quick question."
-    ],
-    [
-     25.61,
-     "Does a rock grow?"
-    ],
-    [
-     30.6,
-     "No!"
-    ],
-    [
-     30.92,
-     "A rock is not alive."
-    ],
-    [
-     33.59,
-     "Animals have young."
-    ],
-    [
-     35.03,
-     "The young grow into adults."
-    ],
-    [
-     37.64,
-     "A puppy grows into a dog."
-    ],
-    [
-     39.71,
-     "A chick grows into a hen."
-    ],
-    [
-     42.32,
-     "A baby grows into a child, then a teenager, then an adult."
-    ],
-    [
-     47.74,
-     "Some young do not look like their parents at first."
-    ],
-    [
-     50.99,
-     "A caterpillar becomes a butterfly!"
-    ],
-    [
-     53.71,
-     "It changes its whole body shape as it grows."
-    ],
-    [
-     57.38,
-     "Watch me match a lamb to its adult."
-    ],
-    [
-     60.04,
-     "A lamb has woolly fur, and says baa."
-    ],
-    [
-     62.79,
-     "It grows into a sheep!"
-    ],
-    [
-     65.01,
+     61.0,
      "Let's think together."
     ],
     [
-     66.65,
-     "A calf grows into which adult?"
+     62.88,
+     "When do we have breakfast: in the day, or at night?"
     ],
     [
-     68.98,
-     "A cow, or a horse?"
-    ],
-    [
-     70.38,
+     67.46,
      "Think with me."
     ],
     [
-     75.02,
-     "A cow!"
+     72.27,
+     "In the day!"
     ],
     [
-     76.51,
+     73.1,
+     "In the morning."
+    ],
+    [
+     74.78,
      "Your turn."
     ],
     [
-     77.38,
-     "What does a kitten grow into?"
+     75.61,
+     "What gives us light in the daytime?"
     ],
     [
-     79.89,
-     "A dog, a hen, or a cat?"
+     78.5,
+     "The Moon, a torch, or the Sun?"
     ],
     [
-     81.88,
+     80.97,
      "Pause the video and choose."
     ],
     [
-     85.61,
-     "A cat!"
+     84.6,
+     "The Sun!"
     ],
     [
-     87.04,
+     86.08,
      "One more."
     ],
     [
-     87.8,
-     "A tadpole lives in a pond."
+     86.77,
+     "When can you usually see the stars?"
     ],
     [
-     89.98,
-     "It grows legs, and loses its tail."
-    ],
-    [
-     92.83,
-     "What does it grow into?"
-    ],
-    [
-     94.75,
+     89.46,
      "Pause the video and choose."
     ],
     [
-     98.42,
-     "A frog!"
+     92.93,
+     "At night!"
     ],
     [
-     99.94,
-     "Kiko said: a caterpillar grows into a bigger caterpillar."
+     94.36,
+     "Kiko wanted to look straight at the Sun, to see it better."
     ],
     [
-     103.95,
+     98.33,
      "Can you spot the mistake?"
     ],
     [
-     109.26,
-     "A caterpillar changes into a butterfly!"
+     103.6,
+     "Never look at the Sun!"
     ],
     [
-     112.52,
-     "Farmers watch their animals grow."
+     105.3,
+     "It is so bright, it can hurt your eyes."
     ],
     [
-     114.71,
-     "Doctors measure babies, to check they are growing well."
+     108.86,
+     "Owls and bats wake up at night."
     ],
     [
-     118.92,
-     "So Lucy was a baby."
+     111.32,
+     "Most people sleep at night, and wake up in the day."
     ],
     [
-     120.46,
-     "Now she is a child."
+     115.92,
+     "So in the day, Omar's part of the Earth faces the Sun."
     ],
     [
-     122.01,
-     "One day she will be an adult!"
+     120.14,
+     "At night, it faces away."
     ],
     [
-     124.92,
+     122.02,
+     "Good night, Omar!"
+    ],
+    [
+     123.89,
      "Let's remember."
     ],
     [
-     126.22,
-     "Young animals grow into adults."
+     124.93,
+     "The Sun gives us light and warmth."
     ],
     [
-     129.45,
-     "Some young look very different from their parents."
+     127.83,
+     "Day is when we face the Sun."
     ],
     [
-     133.01,
-     "Well done, shining star! Now practice lesson 2.1 on Camday."
+     129.85,
+     "Night is when we face away."
+    ],
+    [
+     132.35,
+     "Never look straight at the Sun."
+    ],
+    [
+     134.71,
+     "Well done, shining star! Now practice lesson 6.2 on Camday."
     ]
    ],
    "times": {
-    "2.1-k1": 84.56,
-    "2.1-k2": 97.37
+    "6.2-k1": 83.55,
+    "6.2-k2": 91.88
    },
    "chapters": [
     [
-     9.59,
-     "Baby photos"
+     10.04,
+     "Bedtime"
     ],
     [
-     20.79,
-     "Living things grow"
+     22.57,
+     "Weather"
     ],
     [
-     33.34,
-     "Growing up"
+     36.62,
+     "The Sun gives us light"
     ],
     [
-     47.49,
-     "Some young look different"
-    ],
-    [
-     57.13,
+     53.52,
      "Watch me"
     ],
     [
-     64.76,
+     60.75,
      "Together"
     ],
     [
-     76.26,
+     74.53,
      "Your turn"
     ],
     [
-     99.69,
+     94.11,
      "Spot the mistake"
     ],
     [
-     112.27,
+     108.61,
      "In real life"
     ],
     [
-     118.67,
-     "Back to the photos"
+     115.67,
+     "Back to bedtime"
     ],
     [
-     124.67,
+     123.64,
      "Remember"
     ]
    ],
    "up": true,
-   "burned": true
-  },
-  "3.2": {
-   "src": "media/mv/sc2/3-2.mp4?v=7869820",
-   "poster": "media/mv/sc2/3-2_poster.jpg",
-   "srt": "media/mv/sc2/3-2.srt",
-   "dur": 137.2,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.8,
-     "I'm Captain Pearl."
-    ],
-    [
-     4.52,
-     "Stage 2 Science."
-    ],
-    [
-     6.06,
-     "Lesson 3.2: Changing shape."
-    ],
-    [
-     9.44,
-     "Rosa has play dough."
-    ],
-    [
-     10.86,
-     "She rolls it into a snake, then squashes it flat like a pancake!"
-    ],
-    [
-     15.94,
-     "How can we change the shape of materials?"
-    ],
-    [
-     19.0,
-     "Let's find out."
-    ],
-    [
-     20.66,
-     "Let's remember."
-    ],
-    [
-     21.89,
-     "A raincoat must be waterproof."
-    ],
-    [
-     24.88,
-     "Quick question."
-    ],
-    [
-     26.02,
-     "A towel soaks up water."
-    ],
-    [
-     27.77,
-     "What is that word?"
-    ],
-    [
-     32.69,
-     "Absorbent!"
-    ],
-    [
-     34.37,
-     "We can change the shape of some materials."
-    ],
-    [
-     37.18,
-     "We can squash play dough."
-    ],
-    [
-     39.4,
-     "We can bend a straw."
-    ],
-    [
-     41.33,
-     "We can twist a towel."
-    ],
-    [
-     43.38,
-     "And we can stretch a balloon when we blow it up."
-    ],
-    [
-     46.38,
-     "It gets bigger!"
-    ],
-    [
-     47.87,
-     "Watch me bend a metal spoon?"
-    ],
-    [
-     50.26,
-     "No!"
-    ],
-    [
-     50.52,
-     "It is too strong for my hands."
-    ],
-    [
-     53.08,
-     "Not every material changes shape easily."
-    ],
-    [
-     57.06,
-     "Let's think together."
-    ],
-    [
-     58.42,
-     "You turn a wet cloth round and round to squeeze out water."
-    ],
-    [
-     62.19,
-     "What are you doing?"
-    ],
-    [
-     63.43,
-     "Think with me."
-    ],
-    [
-     67.89,
-     "Twisting!"
-    ],
-    [
-     69.3,
-     "Your turn."
-    ],
-    [
-     70.06,
-     "You pull an elastic band so it gets longer."
-    ],
-    [
-     73.36,
-     "What are you doing?"
-    ],
-    [
-     74.82,
-     "Pause the video and choose."
-    ],
-    [
-     78.29,
-     "Stretching!"
-    ],
-    [
-     79.87,
-     "One more."
-    ],
-    [
-     80.58,
-     "Which one can you squash easily?"
-    ],
-    [
-     83.11,
-     "A spoon, a rock, or a sponge?"
-    ],
-    [
-     85.4,
-     "Pause the video and choose."
-    ],
-    [
-     88.93,
-     "The sponge!"
-    ],
-    [
-     90.59,
-     "Kiko tried to bend a glass, to make it a new shape."
-    ],
-    [
-     94.1,
-     "Can you spot the mistake?"
-    ],
-    [
-     99.37,
-     "Glass does not bend."
-    ],
-    [
-     100.98,
-     "If you push hard, it can break!"
-    ],
-    [
-     103.47,
-     "Be careful."
-    ],
-    [
-     104.9,
-     "Bakers squash and stretch dough to make bread."
-    ],
-    [
-     107.87,
-     "Hair bands stretch to hold our hair."
-    ],
-    [
-     110.74,
-     "So Rosa squashed, rolled and stretched her play dough."
-    ],
-    [
-     114.89,
-     "It changes shape easily!"
-    ],
-    [
-     117.29,
-     "Let's remember."
-    ],
-    [
-     118.5,
-     "We can squash, bend, twist and stretch some materials."
-    ],
-    [
-     123.43,
-     "Some materials, like stone and glass, do not change shape."
-    ],
-    [
-     128.07,
-     "They may break."
-    ],
-    [
-     129.82,
-     "Well done, shining star! Now practice lesson 3.2 on Camday."
-    ]
+   "burned": true,
+   "stops": [
+    {
+     "id": "6.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u04s2k01",
+      "type": "mcq",
+      "prompt": "What gives us light in the daytime?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "the Moon",
+        "ok": false,
+        "fb": "The Moon shines at night but is much dimmer.",
+        "e": "@moon"
+       },
+       {
+        "t": "a torch",
+        "ok": false,
+        "fb": "A torch is small; the Sun lights up the whole sky.",
+        "e": "@torch"
+       },
+       {
+        "t": "the Sun",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@sun"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What gives us light in the daytime?"
+      }
+     }
+    },
+    {
+     "id": "6.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y1u04s2k02",
+      "type": "mcq",
+      "prompt": "When can you usually see the stars?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "at night",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@moon"
+       },
+       {
+        "t": "in the day",
+        "ok": false,
+        "fb": "The Sun is too bright in the day.",
+        "e": "@sun"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "When can you usually see the stars?"
+      }
+     }
+    }
    ],
-   "times": {
-    "3.2-k1": 77.24,
-    "3.2-k2": 87.88
-   },
-   "chapters": [
-    [
-     9.19,
-     "Play dough day"
-    ],
-    [
-     20.41,
-     "Materials do jobs"
-    ],
-    [
-     34.12,
-     "Squash, bend, twist, stretch"
-    ],
-    [
-     47.62,
-     "Watch me"
-    ],
-    [
-     56.81,
-     "Together"
-    ],
-    [
-     69.05,
-     "Your turn"
-    ],
-    [
-     90.34,
-     "Spot the mistake"
-    ],
-    [
-     104.65,
-     "In real life"
-    ],
-    [
-     110.49,
-     "Back to Rosa"
-    ],
-    [
-     117.04,
-     "Remember"
-    ]
-   ],
-   "up": true,
-   "burned": true
-  },
+   "from": "old Stage 1 lesson 6.2: Day and night"
+  }
+ },
+ "sc2": {
   "1.1": {
    "src": "media/mv/sc2/1-1.mp4?v=9050731",
    "poster": "media/mv/sc2/1-1_poster.jpg",
@@ -135915,9 +134488,821 @@
     ]
    ],
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "1.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u01s1k01",
+      "type": "mcq",
+      "prompt": "Where does a fish live?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "pic": "@fish",
+      "options": [
+       {
+        "t": "up a tree",
+        "ok": false,
+        "fb": "A fish cannot breathe in air.",
+        "e": "@tree"
+       },
+       {
+        "t": "in water",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@sea"
+       },
+       {
+        "t": "in a desert",
+        "ok": false,
+        "fb": "A fish needs water to breathe.",
+        "e": "@desert"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Where does a fish live?"
+      }
+     }
+    },
+    {
+     "id": "1.1-k2",
+     "t": 2,
+     "after": 2,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u01s1k02",
+      "type": "mcq",
+      "prompt": "Which animal is best suited to the cold ice?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "monkey",
+        "ok": false,
+        "fb": "Monkeys live in warm forests.",
+        "e": "@monkey"
+       },
+       {
+        "t": "camel",
+        "ok": false,
+        "fb": "Camels live in hot deserts.",
+        "e": "@camel"
+       },
+       {
+        "t": "penguin",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@penguin"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which animal is best suited to the cold ice?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 1.1: Habitats"
   },
-  "2.2": {
+  "4.1": {
+   "src": "media/mv/sc2/1-2.mp4?v=8723484",
+   "poster": "media/mv/sc2/1-2_poster.jpg",
+   "srt": "media/mv/sc2/1-2.srt",
+   "dur": 151.52,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.76,
+     "I'm Captain Pearl."
+    ],
+    [
+     4.46,
+     "Stage 2 Science."
+    ],
+    [
+     5.96,
+     "Lesson 1.2: Animal groups and food."
+    ],
+    [
+     10.06,
+     "At the zoo, Ali sees a parrot, a snake, a goldfish and a monkey."
+    ],
+    [
+     15.48,
+     "They all look so different!"
+    ],
+    [
+     18.32,
+     "How can we sort animals into groups?"
+    ],
+    [
+     20.74,
+     "Let's find out."
+    ],
+    [
+     22.31,
+     "Let's remember."
+    ],
+    [
+     23.53,
+     "A habitat gives an animal food, water and shelter."
+    ],
+    [
+     28.16,
+     "Quick question."
+    ],
+    [
+     29.27,
+     "Where does a camel live?"
+    ],
+    [
+     34.59,
+     "The desert!"
+    ],
+    [
+     36.03,
+     "Mammals have hair or fur."
+    ],
+    [
+     37.94,
+     "They feed their babies milk."
+    ],
+    [
+     40.63,
+     "Birds have feathers and lay eggs."
+    ],
+    [
+     43.35,
+     "Fish have scales and fins, and live in water."
+    ],
+    [
+     47.13,
+     "Reptiles have dry, scaly skin, like a lizard."
+    ],
+    [
+     51.16,
+     "Some animals eat only meat, like lions."
+    ],
+    [
+     54.28,
+     "Some eat plants and meat, like bears."
+    ],
+    [
+     57.79,
+     "And some eat only plants."
+    ],
+    [
+     59.91,
+     "Like a cow, eating grass all day!"
+    ],
+    [
+     63.25,
+     "Watch me sort a cat."
+    ],
+    [
+     64.74,
+     "It has fur, and feeds its kittens milk."
+    ],
+    [
+     67.65,
+     "So a cat is a mammal!"
+    ],
+    [
+     69.76,
+     "Let's sort together."
+    ],
+    [
+     71.27,
+     "A shark has fins and lives in the sea."
+    ],
+    [
+     74.13,
+     "Which group?"
+    ],
+    [
+     75.03,
+     "Think with me."
+    ],
+    [
+     79.63,
+     "Fish!"
+    ],
+    [
+     80.99,
+     "Your turn."
+    ],
+    [
+     81.88,
+     "Which animal has feathers?"
+    ],
+    [
+     84.2,
+     "A dog, a parrot, or a snake?"
+    ],
+    [
+     86.69,
+     "Pause the video and choose."
+    ],
+    [
+     90.49,
+     "The parrot!"
+    ],
+    [
+     91.62,
+     "It is a bird."
+    ],
+    [
+     93.5,
+     "One more."
+    ],
+    [
+     94.21,
+     "What does a rabbit eat?"
+    ],
+    [
+     96.01,
+     "Stones, meat, or plants?"
+    ],
+    [
+     97.88,
+     "Pause the video and choose."
+    ],
+    [
+     101.4,
+     "Plants!"
+    ],
+    [
+     102.07,
+     "Carrots, grass and leaves."
+    ],
+    [
+     105.13,
+     "Kiko said: a whale lives in water, so it is a fish."
+    ],
+    [
+     109.04,
+     "Can you spot the mistake?"
+    ],
+    [
+     114.5,
+     "A whale breathes air, and feeds its baby milk."
+    ],
+    [
+     118.05,
+     "So it is a mammal!"
+    ],
+    [
+     119.98,
+     "Zoo keepers know each animal's group and food."
+    ],
+    [
+     123.23,
+     "They give lions meat, and give zebras grass."
+    ],
+    [
+     126.88,
+     "So the parrot is a bird, the snake is a reptile, the goldfish is a fish, and the monkey is a mammal!"
+    ],
+    [
+     134.84,
+     "Let's remember."
+    ],
+    [
+     136.07,
+     "Mammals, birds, fish and reptiles are animal groups."
+    ],
+    [
+     140.87,
+     "Animals eat plants, meat, or both."
+    ],
+    [
+     144.4,
+     "Well done, shining star! Now practice lesson 1.2 on Camday."
+    ]
+   ],
+   "times": {
+    "1.2-k1": 89.44,
+    "1.2-k2": 100.35
+   },
+   "chapters": [
+    [
+     9.81,
+     "Zoo trip"
+    ],
+    [
+     22.06,
+     "Habitats"
+    ],
+    [
+     35.78,
+     "Groups of animals"
+    ],
+    [
+     50.91,
+     "What do animals eat?"
+    ],
+    [
+     63.0,
+     "Watch me"
+    ],
+    [
+     69.51,
+     "Together"
+    ],
+    [
+     80.74,
+     "Your turn"
+    ],
+    [
+     104.88,
+     "Spot the mistake"
+    ],
+    [
+     119.73,
+     "In real life"
+    ],
+    [
+     126.63,
+     "Back to the zoo"
+    ],
+    [
+     134.59,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "1.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u04s1k01",
+      "type": "mcq",
+      "prompt": "Which animal has feathers?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "dog",
+        "ok": false,
+        "fb": "A dog has fur.",
+        "e": "@dog"
+       },
+       {
+        "t": "parrot",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@bird"
+       },
+       {
+        "t": "snake",
+        "ok": false,
+        "fb": "A snake has scales.",
+        "e": "@snake"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which animal has feathers?"
+      }
+     }
+    },
+    {
+     "id": "1.2-k2",
+     "t": 2,
+     "after": 2,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u04s1k02",
+      "type": "mcq",
+      "prompt": "What does a rabbit eat?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "pic": "@rabbit",
+      "options": [
+       {
+        "t": "stones",
+        "ok": false,
+        "fb": "Stones are not food.",
+        "e": "@rock"
+       },
+       {
+        "t": "meat",
+        "ok": false,
+        "fb": "Rabbits do not eat other animals.",
+        "e": "@chicken"
+       },
+       {
+        "t": "plants",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@carrot"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What does a rabbit eat?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 1.2: Animal groups and food"
+  },
+  "4.2": {
+   "src": "media/mv/sc2/2-1.mp4?v=7912538",
+   "poster": "media/mv/sc2/2-1_poster.jpg",
+   "srt": "media/mv/sc2/2-1.srt",
+   "dur": 140.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.86,
+     "I'm Captain Pearl."
+    ],
+    [
+     4.63,
+     "Stage 2 Science."
+    ],
+    [
+     6.2,
+     "Lesson 2.1: Young and adults."
+    ],
+    [
+     9.84,
+     "Lucy looks at old photos."
+    ],
+    [
+     12.0,
+     "There she is as a baby!"
+    ],
+    [
+     13.98,
+     "Now she is 7 years old."
+    ],
+    [
+     16.52,
+     "How do living things change as they grow?"
+    ],
+    [
+     19.43,
+     "Let's find out."
+    ],
+    [
+     21.04,
+     "Let's remember."
+    ],
+    [
+     22.13,
+     "All living things grow."
+    ],
+    [
+     24.35,
+     "Quick question."
+    ],
+    [
+     25.61,
+     "Does a rock grow?"
+    ],
+    [
+     30.6,
+     "No!"
+    ],
+    [
+     30.92,
+     "A rock is not alive."
+    ],
+    [
+     33.59,
+     "Animals have young."
+    ],
+    [
+     35.03,
+     "The young grow into adults."
+    ],
+    [
+     37.64,
+     "A puppy grows into a dog."
+    ],
+    [
+     39.71,
+     "A chick grows into a hen."
+    ],
+    [
+     42.32,
+     "A baby grows into a child, then a teenager, then an adult."
+    ],
+    [
+     47.74,
+     "Some young do not look like their parents at first."
+    ],
+    [
+     50.99,
+     "A caterpillar becomes a butterfly!"
+    ],
+    [
+     53.71,
+     "It changes its whole body shape as it grows."
+    ],
+    [
+     57.38,
+     "Watch me match a lamb to its adult."
+    ],
+    [
+     60.04,
+     "A lamb has woolly fur, and says baa."
+    ],
+    [
+     62.79,
+     "It grows into a sheep!"
+    ],
+    [
+     65.01,
+     "Let's think together."
+    ],
+    [
+     66.65,
+     "A calf grows into which adult?"
+    ],
+    [
+     68.98,
+     "A cow, or a horse?"
+    ],
+    [
+     70.38,
+     "Think with me."
+    ],
+    [
+     75.02,
+     "A cow!"
+    ],
+    [
+     76.51,
+     "Your turn."
+    ],
+    [
+     77.38,
+     "What does a kitten grow into?"
+    ],
+    [
+     79.89,
+     "A dog, a hen, or a cat?"
+    ],
+    [
+     81.88,
+     "Pause the video and choose."
+    ],
+    [
+     85.61,
+     "A cat!"
+    ],
+    [
+     87.04,
+     "One more."
+    ],
+    [
+     87.8,
+     "A tadpole lives in a pond."
+    ],
+    [
+     89.98,
+     "It grows legs, and loses its tail."
+    ],
+    [
+     92.83,
+     "What does it grow into?"
+    ],
+    [
+     94.75,
+     "Pause the video and choose."
+    ],
+    [
+     98.42,
+     "A frog!"
+    ],
+    [
+     99.94,
+     "Kiko said: a caterpillar grows into a bigger caterpillar."
+    ],
+    [
+     103.95,
+     "Can you spot the mistake?"
+    ],
+    [
+     109.26,
+     "A caterpillar changes into a butterfly!"
+    ],
+    [
+     112.52,
+     "Farmers watch their animals grow."
+    ],
+    [
+     114.71,
+     "Doctors measure babies, to check they are growing well."
+    ],
+    [
+     118.92,
+     "So Lucy was a baby."
+    ],
+    [
+     120.46,
+     "Now she is a child."
+    ],
+    [
+     122.01,
+     "One day she will be an adult!"
+    ],
+    [
+     124.92,
+     "Let's remember."
+    ],
+    [
+     126.22,
+     "Young animals grow into adults."
+    ],
+    [
+     129.45,
+     "Some young look very different from their parents."
+    ],
+    [
+     133.01,
+     "Well done, shining star! Now practice lesson 2.1 on Camday."
+    ]
+   ],
+   "times": {
+    "2.1-k1": 84.56,
+    "2.1-k2": 97.37
+   },
+   "chapters": [
+    [
+     9.59,
+     "Baby photos"
+    ],
+    [
+     20.79,
+     "Living things grow"
+    ],
+    [
+     33.34,
+     "Growing up"
+    ],
+    [
+     47.49,
+     "Some young look different"
+    ],
+    [
+     57.13,
+     "Watch me"
+    ],
+    [
+     64.76,
+     "Together"
+    ],
+    [
+     76.26,
+     "Your turn"
+    ],
+    [
+     99.69,
+     "Spot the mistake"
+    ],
+    [
+     112.27,
+     "In real life"
+    ],
+    [
+     118.67,
+     "Back to the photos"
+    ],
+    [
+     124.67,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "2.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u04s2k01",
+      "type": "mcq",
+      "prompt": "What does a kitten grow into?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "pic": "@cat",
+      "options": [
+       {
+        "t": "dog",
+        "ok": false,
+        "fb": "A puppy grows into a dog.",
+        "e": "@dog"
+       },
+       {
+        "t": "hen",
+        "ok": false,
+        "fb": "A chick grows into a hen.",
+        "e": "@hen"
+       },
+       {
+        "t": "cat",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@cat"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What does a kitten grow into?"
+      }
+     }
+    },
+    {
+     "id": "2.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u04s2k02",
+      "type": "mcq",
+      "prompt": "What does a tadpole grow into?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "snake",
+        "ok": false,
+        "fb": "Snakes hatch from eggs as small snakes.",
+        "e": "@snake"
+       },
+       {
+        "t": "frog",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@frog"
+       },
+       {
+        "t": "fish",
+        "ok": false,
+        "fb": "A tadpole looks a bit like a fish but becomes a frog.",
+        "e": "@fish"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What does a tadpole grow into?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 2.1: Young and adults"
+  },
+  "4.4": {
    "src": "media/mv/sc2/2-2.mp4?v=8859184",
    "poster": "media/mv/sc2/2-2_poster.jpg",
    "srt": "media/mv/sc2/2-2.srt",
@@ -136171,9 +135556,93 @@
     ]
    ],
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "2.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u04s4k01",
+      "type": "mcq",
+      "prompt": "Which drink is best for you every day?",
+      "diff": "M",
+      "obj": "O4",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "water",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@water"
+       },
+       {
+        "t": "fizzy drink",
+        "ok": false,
+        "fb": "Fizzy drinks have lots of sugar.",
+        "e": "@cup"
+       },
+       {
+        "t": "milkshake",
+        "ok": false,
+        "fb": "Milkshake is a treat.",
+        "e": "@milk"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which drink is best for you every day?"
+      }
+     }
+    },
+    {
+     "id": "2.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u04s4k02",
+      "type": "mcq",
+      "prompt": "Why do we wash our hands before eating?",
+      "diff": "M",
+      "obj": "O4",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "to make them warm",
+        "ok": false,
+        "fb": "It is about germs, not warmth."
+       },
+       {
+        "t": "to wash away germs",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "to make them wet",
+        "ok": false,
+        "fb": "Water alone is not the point – soap removes germs."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Why do we wash our hands before eating?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 2.2: Staying healthy"
   },
-  "3.1": {
+  "3.3": {
    "src": "media/mv/sc2/3-1.mp4?v=9113991",
    "poster": "media/mv/sc2/3-1_poster.jpg",
    "srt": "media/mv/sc2/3-1.srt",
@@ -136447,263 +135916,2142 @@
     ]
    ],
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "3.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u03s3k01",
+      "type": "mcq",
+      "prompt": "Which material is best for a raincoat?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "paper",
+        "ok": false,
+        "fb": "Paper gets soggy and tears.",
+        "e": "@paper"
+       },
+       {
+        "t": "wool",
+        "ok": false,
+        "fb": "Wool soaks up the rain.",
+        "e": "@wool"
+       },
+       {
+        "t": "plastic",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@coat"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which material is best for a raincoat?"
+      }
+     }
+    },
+    {
+     "id": "3.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u03s3k02",
+      "type": "mcq",
+      "prompt": "Why is a window made of glass?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "it bends easily",
+        "ok": false,
+        "fb": "Glass does not bend."
+       },
+       {
+        "t": "you can see through it",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "it is soft",
+        "ok": false,
+        "fb": "Glass is hard."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Why is a window made of glass?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 3.1: The right material for the job"
   },
-  "6.2": {
-   "src": "media/mv/sc2/6-2.mp4?v=8583063",
-   "poster": "media/mv/sc2/6-2_poster.jpg",
-   "srt": "media/mv/sc2/6-2.srt",
-   "dur": 145.04,
+  "3.5": {
+   "src": "media/mv/sc2/3-2.mp4?v=7869820",
+   "poster": "media/mv/sc2/3-2_poster.jpg",
+   "srt": "media/mv/sc2/3-2.srt",
+   "dur": 137.2,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.09,
+     2.8,
      "I'm Captain Pearl."
     ],
     [
-     5.04,
+     4.52,
      "Stage 2 Science."
     ],
     [
-     6.77,
-     "Lesson 6.2: Weather and seasons."
+     6.06,
+     "Lesson 3.2: Changing shape."
     ],
     [
-     11.04,
-     "Ravi visits the same tree all year."
+     9.44,
+     "Rosa has play dough."
     ],
     [
-     13.69,
-     "Sometimes it has flowers."
+     10.86,
+     "She rolls it into a snake, then squashes it flat like a pancake!"
     ],
     [
-     15.59,
-     "Sometimes it is bare."
+     15.94,
+     "How can we change the shape of materials?"
     ],
     [
-     17.73,
-     "Why does the tree change?"
-    ],
-    [
-     19.79,
+     19.0,
      "Let's find out."
     ],
     [
-     21.57,
+     20.66,
      "Let's remember."
     ],
     [
-     22.76,
-     "The weather can be sunny, rainy, windy or snowy."
+     21.89,
+     "A raincoat must be waterproof."
     ],
     [
-     27.1,
+     24.88,
      "Quick question."
     ],
     [
-     28.13,
-     "What do you wear on a snowy day?"
+     26.02,
+     "A towel soaks up water."
     ],
     [
-     33.89,
-     "A warm coat!"
+     27.77,
+     "What is that word?"
     ],
     [
-     35.57,
-     "In many places there are four seasons."
+     32.69,
+     "Absorbent!"
     ],
     [
-     38.71,
-     "Spring, summer, autumn and winter."
+     34.37,
+     "We can change the shape of some materials."
     ],
     [
-     42.07,
-     "Summer is usually warmest."
+     37.18,
+     "We can squash play dough."
     ],
     [
-     44.11,
-     "Winter is usually coldest."
+     39.4,
+     "We can bend a straw."
     ],
     [
-     46.71,
-     "Some countries have a rainy season, and a dry season."
+     41.33,
+     "We can twist a towel."
     ],
     [
-     50.65,
-     "A thermometer is a weather tool."
+     43.38,
+     "And we can stretch a balloon when we blow it up."
     ],
     [
-     53.02,
-     "A rain gauge collects rain, so we can see how much fell."
+     46.38,
+     "It gets bigger!"
     ],
     [
-     57.73,
-     "Watch me read a rain gauge."
+     47.87,
+     "Watch me bend a metal spoon?"
     ],
     [
-     59.85,
-     "On Monday it rained a little."
+     50.26,
+     "No!"
     ],
     [
-     62.13,
-     "On Tuesday, a lot!"
+     50.52,
+     "It is too strong for my hands."
     ],
     [
-     63.54,
-     "The water is higher."
+     53.08,
+     "Not every material changes shape easily."
     ],
     [
-     65.66,
+     57.06,
      "Let's think together."
     ],
     [
-     67.19,
-     "Flowers start to grow, and baby lambs are born."
+     58.42,
+     "You turn a wet cloth round and round to squeeze out water."
     ],
     [
-     70.62,
-     "Which season is it?"
+     62.19,
+     "What are you doing?"
     ],
     [
-     72.0,
+     63.43,
      "Think with me."
     ],
     [
-     76.57,
-     "Spring!"
+     67.89,
+     "Twisting!"
     ],
     [
-     78.03,
+     69.3,
      "Your turn."
     ],
     [
-     78.77,
-     "In which season do leaves fall from many trees?"
+     70.06,
+     "You pull an elastic band so it gets longer."
     ],
     [
-     82.24,
+     73.36,
+     "What are you doing?"
+    ],
+    [
+     74.82,
      "Pause the video and choose."
     ],
     [
-     85.63,
-     "Autumn!"
+     78.29,
+     "Stretching!"
     ],
     [
-     86.95,
+     79.87,
      "One more."
     ],
     [
-     87.57,
-     "What does a thermometer measure?"
+     80.58,
+     "Which one can you squash easily?"
     ],
     [
-     89.76,
+     83.11,
+     "A spoon, a rock, or a sponge?"
+    ],
+    [
+     85.4,
      "Pause the video and choose."
     ],
     [
-     93.0,
-     "How hot or cold it is!"
+     88.93,
+     "The sponge!"
     ],
     [
-     95.37,
-     "Kiko said: winter is usually the warmest season."
+     90.59,
+     "Kiko tried to bend a glass, to make it a new shape."
     ],
     [
-     99.11,
+     94.1,
      "Can you spot the mistake?"
     ],
     [
-     104.6,
-     "Winter is usually the coldest."
+     99.37,
+     "Glass does not bend."
     ],
     [
-     107.08,
-     "Summer is usually the warmest!"
+     100.98,
+     "If you push hard, it can break!"
     ],
     [
-     110.11,
-     "Farmers plant seeds in spring, and pick crops in autumn."
+     103.47,
+     "Be careful."
     ],
     [
-     114.27,
-     "Weather reporters use thermometers every day."
+     104.9,
+     "Bakers squash and stretch dough to make bread."
     ],
     [
-     118.16,
-     "So Ravi's tree has flowers in spring, green leaves in summer, falling leaves in autumn, and bare branches in winter!"
+     107.87,
+     "Hair bands stretch to hold our hair."
     ],
     [
-     127.02,
+     110.74,
+     "So Rosa squashed, rolled and stretched her play dough."
+    ],
+    [
+     114.89,
+     "It changes shape easily!"
+    ],
+    [
+     117.29,
      "Let's remember."
     ],
     [
-     128.19,
-     "The four seasons are spring, summer, autumn and winter."
+     118.5,
+     "We can squash, bend, twist and stretch some materials."
     ],
     [
-     133.02,
-     "We measure the weather with a thermometer and a rain gauge."
+     123.43,
+     "Some materials, like stone and glass, do not change shape."
     ],
     [
-     137.0,
-     "Well done, shining star! Now practice lesson 6.2 on Camday."
+     128.07,
+     "They may break."
+    ],
+    [
+     129.82,
+     "Well done, shining star! Now practice lesson 3.2 on Camday."
     ]
    ],
    "times": {
-    "6.2-k1": 84.58,
-    "6.2-k2": 91.95
+    "3.2-k1": 77.24,
+    "3.2-k2": 87.88
    },
    "chapters": [
     [
-     10.79,
-     "A year in the park"
+     9.19,
+     "Play dough day"
     ],
     [
-     21.32,
-     "Weather"
+     20.41,
+     "Materials do jobs"
     ],
     [
-     35.32,
-     "Four seasons"
+     34.12,
+     "Squash, bend, twist, stretch"
     ],
     [
-     50.4,
-     "Measuring the weather"
-    ],
-    [
-     57.48,
+     47.62,
      "Watch me"
     ],
     [
-     65.41,
+     56.81,
      "Together"
     ],
     [
-     77.78,
+     69.05,
      "Your turn"
     ],
     [
-     95.12,
+     90.34,
      "Spot the mistake"
     ],
     [
-     109.86,
+     104.65,
      "In real life"
     ],
     [
-     117.91,
-     "Back to the tree"
+     110.49,
+     "Back to Rosa"
     ],
     [
-     126.77,
+     117.04,
      "Remember"
     ]
    ],
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "3.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u03s5k01",
+      "type": "mcq",
+      "prompt": "You pull an elastic band so it gets longer. What are you doing?",
+      "diff": "M",
+      "obj": "O5",
+      "skill": "Reasoning",
+      "pic": "@rubberband",
+      "options": [
+       {
+        "t": "twisting",
+        "ok": false,
+        "fb": "Twisting turns it round."
+       },
+       {
+        "t": "squashing",
+        "ok": false,
+        "fb": "Squashing makes it flatter."
+       },
+       {
+        "t": "stretching",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "You pull an elastic band so it gets longer. What are you doing?"
+      }
+     }
+    },
+    {
+     "id": "3.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u03s5k02",
+      "type": "mcq",
+      "prompt": "Which one can you squash easily?",
+      "diff": "M",
+      "obj": "O5",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "spoon",
+        "ok": false,
+        "fb": "A metal spoon is hard.",
+        "e": "@spoon"
+       },
+       {
+        "t": "rock",
+        "ok": false,
+        "fb": "A rock is hard.",
+        "e": "@rock"
+       },
+       {
+        "t": "sponge",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@sponge"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which one can you squash easily?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 3.2: Changing shape"
+  },
+  "5.1": {
+   "src": "media/mv/sc2/4-1.mp4?v=8071753",
+   "poster": "media/mv/sc2/4-1_poster.jpg",
+   "srt": "media/mv/sc2/4-1.srt",
+   "dur": 128.88,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.96,
+     "I'm Captain Pearl."
+    ],
+    [
+     4.81,
+     "Stage 2 Science."
+    ],
+    [
+     6.45,
+     "Lesson 4.1: Light sources."
+    ],
+    [
+     9.92,
+     "One evening, the lights go out at Leila's house."
+    ],
+    [
+     13.68,
+     "It is very dark!"
+    ],
+    [
+     14.94,
+     "She cannot see her toys."
+    ],
+    [
+     17.37,
+     "What can she use to see?"
+    ],
+    [
+     19.23,
+     "Let's find out."
+    ],
+    [
+     20.95,
+     "Let's remember."
+    ],
+    [
+     22.07,
+     "In the day, the Sun gives us light."
+    ],
+    [
+     25.25,
+     "Quick question."
+    ],
+    [
+     26.33,
+     "Is it light or dark at night?"
+    ],
+    [
+     31.98,
+     "Dark!"
+    ],
+    [
+     33.26,
+     "A light source gives out its own light."
+    ],
+    [
+     36.2,
+     "The Sun, a candle and a lamp are light sources."
+    ],
+    [
+     40.11,
+     "Light from a light source helps our eyes to see things."
+    ],
+    [
+     44.0,
+     "Watch me test a shiny spoon in a dark box."
+    ],
+    [
+     47.2,
+     "It does not shine!"
+    ],
+    [
+     48.57,
+     "It only bounces light from somewhere else."
+    ],
+    [
+     51.78,
+     "So it is not a light source."
+    ],
+    [
+     54.46,
+     "Let's think together."
+    ],
+    [
+     55.97,
+     "A fire gives out light."
+    ],
+    [
+     57.62,
+     "Is it a light source?"
+    ],
+    [
+     59.13,
+     "Think with me."
+    ],
+    [
+     63.68,
+     "Yes!"
+    ],
+    [
+     65.04,
+     "Your turn."
+    ],
+    [
+     65.85,
+     "Which one is a light source?"
+    ],
+    [
+     68.12,
+     "A mirror, a torch, or a book?"
+    ],
+    [
+     70.47,
+     "Pause the video and choose."
+    ],
+    [
+     74.06,
+     "The torch!"
+    ],
+    [
+     75.62,
+     "One more."
+    ],
+    [
+     76.27,
+     "In a room with no light at all, what can you see?"
+    ],
+    [
+     79.78,
+     "Pause the video and choose."
+    ],
+    [
+     83.12,
+     "Nothing!"
+    ],
+    [
+     83.75,
+     "We need light to see."
+    ],
+    [
+     85.95,
+     "Kiko said: the Moon is a light source, because it is bright."
+    ],
+    [
+     90.2,
+     "Can you spot the mistake?"
+    ],
+    [
+     95.53,
+     "The Moon does not make its own light."
+    ],
+    [
+     98.03,
+     "It bounces back light from the Sun!"
+    ],
+    [
+     100.95,
+     "Lighthouses shine at night, so ships stay safe."
+    ],
+    [
+     104.3,
+     "Bike lights help drivers see you."
+    ],
+    [
+     107.2,
+     "So Leila switches on a torch."
+    ],
+    [
+     109.43,
+     "It is a light source."
+    ],
+    [
+     111.04,
+     "Now she can see!"
+    ],
+    [
+     112.82,
+     "Let's remember."
+    ],
+    [
+     113.94,
+     "A light source makes its own light."
+    ],
+    [
+     117.09,
+     "We need light to see."
+    ],
+    [
+     118.47,
+     "Shiny things only bounce light back."
+    ],
+    [
+     121.38,
+     "Well done, shining star! Now practice lesson 4.1 on Camday."
+    ]
+   ],
+   "times": {
+    "4.1-k1": 73.01,
+    "4.1-k2": 82.07
+   },
+   "chapters": [
+    [
+     9.67,
+     "Power cut"
+    ],
+    [
+     20.7,
+     "Day and night"
+    ],
+    [
+     33.01,
+     "Light sources make light"
+    ],
+    [
+     43.75,
+     "Watch me"
+    ],
+    [
+     54.21,
+     "Together"
+    ],
+    [
+     64.79,
+     "Your turn"
+    ],
+    [
+     85.7,
+     "Spot the mistake"
+    ],
+    [
+     100.7,
+     "In real life"
+    ],
+    [
+     106.95,
+     "Back to Leila"
+    ],
+    [
+     112.57,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "4.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u05s1k01",
+      "type": "mcq",
+      "prompt": "Which one is a light source?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "mirror",
+        "ok": false,
+        "fb": "A mirror only reflects light.",
+        "e": "@mirror"
+       },
+       {
+        "t": "torch",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@torch"
+       },
+       {
+        "t": "book",
+        "ok": false,
+        "fb": "A book does not make light.",
+        "e": "@book"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which one is a light source?"
+      }
+     }
+    },
+    {
+     "id": "4.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u05s1k02",
+      "type": "mcq",
+      "prompt": "In a room with no light at all, what can you see?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "pic": "@night",
+      "options": [
+       {
+        "t": "only bright colours",
+        "ok": false,
+        "fb": "Without light even bright colours cannot be seen."
+       },
+       {
+        "t": "nothing",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "everything",
+        "ok": false,
+        "fb": "We need light to see."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "In a room with no light at all, what can you see?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 4.1: Light sources"
+  },
+  "5.3": {
+   "src": "media/mv/sc2/4-2.mp4?v=7622703",
+   "poster": "media/mv/sc2/4-2_poster.jpg",
+   "srt": "media/mv/sc2/4-2.srt",
+   "dur": 131.96,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.11,
+     "I'm Captain Pearl."
+    ],
+    [
+     5.07,
+     "Stage 2 Science."
+    ],
+    [
+     6.81,
+     "Lesson 4.2: Shadows."
+    ],
+    [
+     9.79,
+     "At bedtime, Ben sees a big dark shape on the wall."
+    ],
+    [
+     13.63,
+     "Is it a monster?"
+    ],
+    [
+     15.41,
+     "What makes the dark shape?"
+    ],
+    [
+     17.18,
+     "Let's find out."
+    ],
+    [
+     18.76,
+     "Let's remember."
+    ],
+    [
+     19.87,
+     "A torch is a light source."
+    ],
+    [
+     21.8,
+     "It makes its own light."
+    ],
+    [
+     24.06,
+     "Quick question."
+    ],
+    [
+     25.25,
+     "Is a lamp a light source?"
+    ],
+    [
+     30.77,
+     "Yes!"
+    ],
+    [
+     32.02,
+     "Light travels from a light source."
+    ],
+    [
+     34.54,
+     "When something blocks the light, a dark shadow forms behind it."
+    ],
+    [
+     39.75,
+     "Your body makes a shadow on a sunny day."
+    ],
+    [
+     42.83,
+     "Watch me make a shadow puppet."
+    ],
+    [
+     44.91,
+     "I put my hands between the torch and the wall."
+    ],
+    [
+     48.11,
+     "A rabbit shadow!"
+    ],
+    [
+     49.78,
+     "Let's think together."
+    ],
+    [
+     51.34,
+     "On a sunny day, where is your shadow?"
+    ],
+    [
+     54.09,
+     "On the side away from the Sun, or towards it?"
+    ],
+    [
+     57.43,
+     "Think with me."
+    ],
+    [
+     62.02,
+     "Away from the Sun!"
+    ],
+    [
+     63.34,
+     "The shadow is behind you."
+    ],
+    [
+     65.72,
+     "Your turn."
+    ],
+    [
+     66.42,
+     "What do you need to make a shadow?"
+    ],
+    [
+     68.78,
+     "Pause the video and choose."
+    ],
+    [
+     72.06,
+     "Light, and an object to block it!"
+    ],
+    [
+     75.16,
+     "One more."
+    ],
+    [
+     75.83,
+     "Which object will make the darkest shadow?"
+    ],
+    [
+     78.92,
+     "A thin tissue, a wooden block, or clear glass?"
+    ],
+    [
+     82.31,
+     "Pause the video and choose."
+    ],
+    [
+     85.7,
+     "The wooden block!"
+    ],
+    [
+     86.88,
+     "It blocks all the light."
+    ],
+    [
+     89.08,
+     "Kiko said: clear glass makes a very dark shadow."
+    ],
+    [
+     92.55,
+     "Can you spot the mistake?"
+    ],
+    [
+     97.91,
+     "Light goes through clear glass."
+    ],
+    [
+     100.13,
+     "So it makes almost no shadow!"
+    ],
+    [
+     102.75,
+     "Trees give shade on hot days."
+    ],
+    [
+     104.91,
+     "People long ago used shadows from sticks to tell the time!"
+    ],
+    [
+     109.77,
+     "So the monster was a shadow of Ben's teddy, in front of the lamp."
+    ],
+    [
+     114.27,
+     "No monster after all!"
+    ],
+    [
+     116.27,
+     "Let's remember."
+    ],
+    [
+     117.31,
+     "A shadow forms when something blocks light."
+    ],
+    [
+     120.83,
+     "Things that block all the light make the darkest shadows."
+    ],
+    [
+     124.72,
+     "Well done, shining star! Now practice lesson 4.2 on Camday."
+    ]
+   ],
+   "times": {
+    "4.2-k1": 71.01,
+    "4.2-k2": 84.65
+   },
+   "chapters": [
+    [
+     9.54,
+     "Shadow monster"
+    ],
+    [
+     18.51,
+     "Light sources"
+    ],
+    [
+     31.77,
+     "Blocking the light"
+    ],
+    [
+     42.58,
+     "Watch me"
+    ],
+    [
+     49.53,
+     "Together"
+    ],
+    [
+     65.47,
+     "Your turn"
+    ],
+    [
+     88.83,
+     "Spot the mistake"
+    ],
+    [
+     102.5,
+     "In real life"
+    ],
+    [
+     109.52,
+     "Back to Ben"
+    ],
+    [
+     116.02,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "4.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u05s3k01",
+      "type": "mcq",
+      "prompt": "What do you need to make a shadow?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "only water",
+        "ok": false,
+        "fb": "Water does not make shadows on its own."
+       },
+       {
+        "t": "only darkness",
+        "ok": false,
+        "fb": "With no light there is no shadow."
+       },
+       {
+        "t": "light and an object to block it",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What do you need to make a shadow?"
+      }
+     }
+    },
+    {
+     "id": "4.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u05s3k02",
+      "type": "mcq",
+      "prompt": "Which object will make the darkest shadow?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "a thin tissue",
+        "ok": false,
+        "fb": "Some light passes through a tissue."
+       },
+       {
+        "t": "a wooden block",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "clear glass",
+        "ok": false,
+        "fb": "Light goes through clear glass."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which object will make the darkest shadow?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 4.2: Shadows"
+  },
+  "6.2": {
+   "src": "media/mv/sc2/5-1.mp4?v=8896086",
+   "poster": "media/mv/sc2/5-1_poster.jpg",
+   "srt": "media/mv/sc2/5-1.srt",
+   "dur": 150.84,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.07,
+     "I'm Captain Pearl."
+    ],
+    [
+     5.0,
+     "Stage 2 Science."
+    ],
+    [
+     6.72,
+     "Lesson 5.1: Using electricity safely."
+    ],
+    [
+     11.5,
+     "In Grandma's kitchen, the fridge hums, the kettle boils, and the radio plays music."
+    ],
+    [
+     17.77,
+     "What makes all these things work?"
+    ],
+    [
+     20.24,
+     "Let's find out."
+    ],
+    [
+     21.92,
+     "Let's remember."
+    ],
+    [
+     23.08,
+     "A lamp is a light source."
+    ],
+    [
+     25.02,
+     "It makes its own light."
+    ],
+    [
+     27.36,
+     "Quick question."
+    ],
+    [
+     28.54,
+     "Is a candle a light source?"
+    ],
+    [
+     34.21,
+     "Yes!"
+    ],
+    [
+     35.51,
+     "Electricity makes many things work: lights, fridges and computers."
+    ],
+    [
+     41.93,
+     "Some things get electricity from the mains: a plug in the wall."
+    ],
+    [
+     46.45,
+     "Some get it from a battery, like a toy car or a torch."
+    ],
+    [
+     50.97,
+     "Mains electricity is very strong."
+    ],
+    [
+     53.66,
+     "It can badly hurt you."
+    ],
+    [
+     56.01,
+     "Never put anything into a plug socket."
+    ],
+    [
+     58.73,
+     "Never touch plugs with wet hands."
+    ],
+    [
+     61.64,
+     "Watch me sort."
+    ],
+    [
+     62.91,
+     "A lamp uses electricity."
+    ],
+    [
+     65.07,
+     "A pencil does not."
+    ],
+    [
+     66.69,
+     "A fridge uses electricity!"
+    ],
+    [
+     69.59,
+     "Let's think together."
+    ],
+    [
+     71.08,
+     "Does a skipping rope need electricity?"
+    ],
+    [
+     73.78,
+     "Think with me."
+    ],
+    [
+     78.32,
+     "No!"
+    ],
+    [
+     78.63,
+     "We use our own muscles."
+    ],
+    [
+     81.52,
+     "Your turn."
+    ],
+    [
+     82.36,
+     "Which one uses electricity?"
+    ],
+    [
+     84.61,
+     "A TV, a book, or a bicycle?"
+    ],
+    [
+     86.86,
+     "Pause the video and choose."
+    ],
+    [
+     90.51,
+     "The TV!"
+    ],
+    [
+     92.03,
+     "One more."
+    ],
+    [
+     92.77,
+     "Which one is safe?"
+    ],
+    [
+     94.24,
+     "Pause the video, read the three answers, and choose."
+    ],
+    [
+     99.9,
+     "Asking an adult to plug things in!"
+    ],
+    [
+     102.74,
+     "Kiko came out of the bath, and reached for the hair dryer plug with wet hands."
+    ],
+    [
+     107.73,
+     "Can you spot the mistake?"
+    ],
+    [
+     112.88,
+     "Stop!"
+    ],
+    [
+     113.27,
+     "Never touch plugs with wet hands."
+    ],
+    [
+     115.82,
+     "Dry your hands, and ask an adult."
+    ],
+    [
+     118.92,
+     "Electricians are trained to work safely with mains electricity."
+    ],
+    [
+     122.91,
+     "Phones use batteries, so we can carry them anywhere."
+    ],
+    [
+     126.74,
+     "So the fridge, kettle and radio all use electricity from the mains."
+    ],
+    [
+     131.02,
+     "Grandma is careful with the plugs!"
+    ],
+    [
+     133.74,
+     "Let's remember."
+    ],
+    [
+     134.91,
+     "Electricity makes many things work."
+    ],
+    [
+     138.17,
+     "It comes from the mains, or a battery."
+    ],
+    [
+     140.89,
+     "Mains electricity is dangerous."
+    ],
+    [
+     143.65,
+     "Well done, shining star! Now practice lesson 5.1 on Camday."
+    ]
+   ],
+   "times": {
+    "5.1-k1": 89.46,
+    "5.1-k2": 98.85
+   },
+   "chapters": [
+    [
+     11.25,
+     "A busy kitchen"
+    ],
+    [
+     21.67,
+     "Light sources"
+    ],
+    [
+     35.27,
+     "Electricity makes things work"
+    ],
+    [
+     50.72,
+     "Mains electricity is dangerous"
+    ],
+    [
+     61.39,
+     "Watch me"
+    ],
+    [
+     69.34,
+     "Together"
+    ],
+    [
+     81.28,
+     "Your turn"
+    ],
+    [
+     102.49,
+     "Spot the mistake"
+    ],
+    [
+     118.67,
+     "In real life"
+    ],
+    [
+     126.49,
+     "Back to the kitchen"
+    ],
+    [
+     133.5,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "5.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u06s2k01",
+      "type": "mcq",
+      "prompt": "Which one uses electricity?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "TV",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@tv"
+       },
+       {
+        "t": "book",
+        "ok": false,
+        "fb": "A book needs no electricity.",
+        "e": "@book"
+       },
+       {
+        "t": "bicycle",
+        "ok": false,
+        "fb": "You power a bicycle with your legs.",
+        "e": "@bike"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which one uses electricity?"
+      }
+     }
+    },
+    {
+     "id": "5.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u06s2k02",
+      "type": "mcq",
+      "prompt": "Which is SAFE?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "asking an adult to plug things in",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "touching a plug with wet hands",
+        "ok": false,
+        "fb": "Water and electricity are dangerous together."
+       },
+       {
+        "t": "poking a socket with a pencil",
+        "ok": false,
+        "fb": "Never put anything into a socket."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which is SAFE?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 5.1: Using electricity safely"
+  },
+  "6.3": {
+   "src": "media/mv/sc2/5-2.mp4?v=7928726",
+   "poster": "media/mv/sc2/5-2_poster.jpg",
+   "srt": "media/mv/sc2/5-2.srt",
+   "dur": 136.28,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.92,
+     "I'm Captain Pearl."
+    ],
+    [
+     4.74,
+     "Stage 2 Science."
+    ],
+    [
+     6.36,
+     "Lesson 5.2: Making a circuit."
+    ],
+    [
+     10.09,
+     "Kai's torch will not light up."
+    ],
+    [
+     12.34,
+     "He opens it."
+    ],
+    [
+     13.24,
+     "The wire has come loose!"
+    ],
+    [
+     15.59,
+     "Why does the torch need the wire?"
+    ],
+    [
+     17.85,
+     "Let's find out."
+    ],
+    [
+     19.43,
+     "Let's remember."
+    ],
+    [
+     20.64,
+     "A torch gets electricity from a battery."
+    ],
+    [
+     24.42,
+     "Quick question."
+    ],
+    [
+     25.45,
+     "Is mains electricity safe to play with?"
+    ],
+    [
+     31.69,
+     "No!"
+    ],
+    [
+     32.03,
+     "It is dangerous."
+    ],
+    [
+     34.38,
+     "A circuit is a loop."
+    ],
+    [
+     35.84,
+     "Electricity flows from the battery, along a wire, through the bulb, and back to the battery."
+    ],
+    [
+     43.08,
+     "Electricity can only flow all the way round a complete loop."
+    ],
+    [
+     47.79,
+     "Watch me follow the loop."
+    ],
+    [
+     49.55,
+     "I put my finger on the battery, and follow the wires."
+    ],
+    [
+     53.28,
+     "I get back to the battery with no gap."
+    ],
+    [
+     55.96,
+     "It's complete!"
+    ],
+    [
+     57.49,
+     "Let's think together."
+    ],
+    [
+     59.01,
+     "The bulb is lit."
+    ],
+    [
+     60.17,
+     "Is the circuit complete?"
+    ],
+    [
+     61.91,
+     "Think with me."
+    ],
+    [
+     66.47,
+     "Yes!"
+    ],
+    [
+     66.89,
+     "The loop has no gaps."
+    ],
+    [
+     69.66,
+     "Your turn."
+    ],
+    [
+     70.37,
+     "Will the bulb light if there is a gap in the circuit?"
+    ],
+    [
+     74.13,
+     "Pause the video and choose."
+    ],
+    [
+     77.44,
+     "No!"
+    ],
+    [
+     78.8,
+     "One more."
+    ],
+    [
+     79.43,
+     "Which part pushes electricity round the circuit?"
+    ],
+    [
+     82.78,
+     "The wire, the bulb, or the battery?"
+    ],
+    [
+     85.22,
+     "Pause the video and choose."
+    ],
+    [
+     88.51,
+     "The battery!"
+    ],
+    [
+     89.94,
+     "Kiko joined a battery and a bulb with only one wire."
+    ],
+    [
+     93.62,
+     "The bulb did not light."
+    ],
+    [
+     95.24,
+     "He said the bulb is broken."
+    ],
+    [
+     97.15,
+     "Can you spot the mistake?"
+    ],
+    [
+     102.47,
+     "There is a gap!"
+    ],
+    [
+     103.65,
+     "He needs two wires, to make a complete loop."
+    ],
+    [
+     107.65,
+     "Every torch, toy and phone has a circuit inside."
+    ],
+    [
+     111.08,
+     "A switch makes a gap, to turn things off!"
+    ],
+    [
+     114.57,
+     "So Kai fixes the loose wire."
+    ],
+    [
+     116.65,
+     "The loop is complete, and the torch lights up!"
+    ],
+    [
+     120.61,
+     "Let's remember."
+    ],
+    [
+     121.7,
+     "A circuit is a complete loop."
+    ],
+    [
+     124.35,
+     "Battery, wires and bulb."
+    ],
+    [
+     126.55,
+     "A gap means no light."
+    ],
+    [
+     129.02,
+     "Well done, shining star! Now practice lesson 5.2 on Camday."
+    ]
+   ],
+   "times": {
+    "5.2-k1": 76.39,
+    "5.2-k2": 87.46
+   },
+   "chapters": [
+    [
+     9.84,
+     "The broken torch"
+    ],
+    [
+     19.18,
+     "Electricity"
+    ],
+    [
+     34.13,
+     "A complete loop"
+    ],
+    [
+     47.54,
+     "Watch me"
+    ],
+    [
+     57.24,
+     "Together"
+    ],
+    [
+     69.41,
+     "Your turn"
+    ],
+    [
+     89.69,
+     "Spot the mistake"
+    ],
+    [
+     107.4,
+     "In real life"
+    ],
+    [
+     114.32,
+     "Back to the torch"
+    ],
+    [
+     120.36,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "5.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u06s3k01",
+      "type": "mcq",
+      "prompt": "Will the bulb light if there is a gap in the circuit?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "No",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@symcross"
+       },
+       {
+        "t": "Yes",
+        "ok": false,
+        "fb": "Electricity cannot jump across a gap.",
+        "e": "@symtick"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Will the bulb light if there is a gap in the circuit?"
+      }
+     }
+    },
+    {
+     "id": "5.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u06s3k02",
+      "type": "mcq",
+      "prompt": "Which part pushes electricity round the circuit?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "wire",
+        "ok": false,
+        "fb": "The wire carries electricity.",
+        "e": "@wire"
+       },
+       {
+        "t": "bulb",
+        "ok": false,
+        "fb": "The bulb uses the electricity to make light.",
+        "e": "@bulb"
+       },
+       {
+        "t": "battery",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@battery"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which part pushes electricity round the circuit?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 5.2: Making a circuit"
+  },
+  "1.4": {
+   "src": "media/mv/sc2/6-1.mp4?v=7842422",
+   "poster": "media/mv/sc2/6-1_poster.jpg",
+   "srt": "media/mv/sc2/6-1.srt",
+   "dur": 136.96,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.81,
+     "I'm Captain Pearl."
+    ],
+    [
+     4.53,
+     "Stage 2 Science."
+    ],
+    [
+     6.07,
+     "Lesson 6.1: Rocks and soil."
+    ],
+    [
+     9.46,
+     "At the beach, Mei finds smooth pebbles, rough rocks and soft sand."
+    ],
+    [
+     15.78,
+     "Where do rocks and soil come from?"
+    ],
+    [
+     18.1,
+     "Let's find out."
+    ],
+    [
+     19.67,
+     "Let's remember."
+    ],
+    [
+     20.98,
+     "Materials can be hard or soft, rough or smooth."
+    ],
+    [
+     25.66,
+     "Quick question."
+    ],
+    [
+     26.94,
+     "Is a brick hard or soft?"
+    ],
+    [
+     32.55,
+     "Hard!"
+    ],
+    [
+     33.84,
+     "Rocks are hard, natural materials from the ground."
+    ],
+    [
+     37.56,
+     "Some are rough, some are smooth."
+    ],
+    [
+     40.49,
+     "We use rock to build houses and walls."
+    ],
+    [
+     43.77,
+     "Soil is made of tiny bits of rock, mixed with bits of dead plants."
+    ],
+    [
+     48.97,
+     "Worms help to mix the soil."
+    ],
+    [
+     51.66,
+     "Watch me look closely at soil with a magnifying glass."
+    ],
+    [
+     55.4,
+     "I see tiny grains of rock, and bits of old leaves!"
+    ],
+    [
+     59.42,
+     "Let's think together."
+    ],
+    [
+     60.94,
+     "Sand on a beach is made of tiny bits of what?"
+    ],
+    [
+     64.2,
+     "Think with me."
+    ],
+    [
+     68.76,
+     "Rock!"
+    ],
+    [
+     69.22,
+     "Sand is tiny bits of rock."
+    ],
+    [
+     72.15,
+     "Your turn."
+    ],
+    [
+     72.93,
+     "Which is made from rock?"
+    ],
+    [
+     74.78,
+     "A teddy, a T-shirt, or a statue?"
+    ],
+    [
+     77.25,
+     "Pause the video and choose."
+    ],
+    [
+     80.73,
+     "The statue!"
+    ],
+    [
+     82.41,
+     "One more."
+    ],
+    [
+     83.21,
+     "What do plants grow in?"
+    ],
+    [
+     85.27,
+     "Rock, soil, or glass?"
+    ],
+    [
+     87.15,
+     "Pause the video and choose."
+    ],
+    [
+     90.96,
+     "Soil!"
+    ],
+    [
+     92.39,
+     "Kiko said: soil is just dirt, with nothing in it."
+    ],
+    [
+     95.93,
+     "Can you spot the mistake?"
+    ],
+    [
+     101.29,
+     "Soil has tiny bits of rock, bits of dead plants, and tiny animals like worms!"
+    ],
+    [
+     107.99,
+     "Farmers need good soil to grow food."
+    ],
+    [
+     110.59,
+     "Builders use rock like granite and marble."
+    ],
+    [
+     114.17,
+     "So Mei's pebbles and rocks came from the ground."
+    ],
+    [
+     117.4,
+     "And the sand is tiny bits of rock!"
+    ],
+    [
+     120.24,
+     "Let's remember."
+    ],
+    [
+     121.56,
+     "Rocks are hard, natural materials."
+    ],
+    [
+     125.1,
+     "Soil is tiny bits of rock and dead plants."
+    ],
+    [
+     128.2,
+     "Plants grow in it."
+    ],
+    [
+     130.08,
+     "Well done, shining star! Now practice lesson 6.1 on Camday."
+    ]
+   ],
+   "times": {
+    "6.1-k1": 79.68,
+    "6.1-k2": 89.91
+   },
+   "chapters": [
+    [
+     9.21,
+     "Rock hunt"
+    ],
+    [
+     19.42,
+     "Materials"
+    ],
+    [
+     33.59,
+     "Rocks are everywhere"
+    ],
+    [
+     43.52,
+     "Soil"
+    ],
+    [
+     51.41,
+     "Watch me"
+    ],
+    [
+     59.17,
+     "Together"
+    ],
+    [
+     71.9,
+     "Your turn"
+    ],
+    [
+     92.14,
+     "Spot the mistake"
+    ],
+    [
+     107.74,
+     "In real life"
+    ],
+    [
+     113.92,
+     "Back to the beach"
+    ],
+    [
+     119.99,
+     "Remember"
+    ]
+   ],
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "6.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u01s4k01",
+      "type": "mcq",
+      "prompt": "Which is made from rock?",
+      "diff": "M",
+      "obj": "O4",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "teddy",
+        "ok": false,
+        "fb": "A teddy is fabric.",
+        "e": "@teddy"
+       },
+       {
+        "t": "T-shirt",
+        "ok": false,
+        "fb": "A T-shirt is fabric.",
+        "e": "@tshirt"
+       },
+       {
+        "t": "statue",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@rock"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which is made from rock?"
+      }
+     }
+    },
+    {
+     "id": "6.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "y2u01s4k02",
+      "type": "mcq",
+      "prompt": "What do plants grow in?",
+      "diff": "M",
+      "obj": "O4",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "rock",
+        "ok": false,
+        "fb": "Roots cannot grow into solid rock.",
+        "e": "@rock"
+       },
+       {
+        "t": "soil",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@soil"
+       },
+       {
+        "t": "glass",
+        "ok": false,
+        "fb": "Glass is not soil.",
+        "e": "@window"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What do plants grow in?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 6.1: Rocks and soil"
   }
  },
  "sc3": {

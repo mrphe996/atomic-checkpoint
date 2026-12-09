@@ -20,7 +20,13 @@ EMO = {"🐦": "@bird", "🎈": "@balloon", "🐸": "@frog", "🦋": "@butterfly
        "🔴": "@dotred", "🔵": "@dotblue", "⭐": "@star", "🌙": "@moon", "🍎": "@apple", "🍌": "@banana", "🐶": "@dog", "🐱": "@cat", "🐭": "@mouse", "🔺": "@trired", "🟢": "@dotgreen", "🟡": "@dotyellow", "🌸": "@flower",
        "🍃": "@leaf", "🟣": "@dotpurple", "🟠": "@dotorange", "⚫": "@dotblack", "🔟": "@tenrod", "🧦": "@socks", "🖐️": "@hands", "👜": "@bag", "👍": "@symtick", "👎": "@symcross",
        "🛏️": "@bed", "🛏": "@bed", "🪶": "@feather", "🍝": "@noodles", "🐰": "@rabbit", "🍒": "@cherry", "🟥": "@sqred", "⚽": "@ball", "🐟": "@fish", "⏰": "@clock", "🎲": "@dice", "🍅": "@tomato", "🍓": "@strawberry", "🐘": "@elephant", "📦": "@box", "🍇": "@grapes",
-       "🏊": "@swim", "🐕": "@dog", "👉": "@sympoint", "👟": "@shoes", "🚌": "@bus", "🥄": "@spoon", "🪥": "@teeth", "🫗": "@jug"}
+       "🏊": "@swim", "🐕": "@dog", "👉": "@sympoint", "👟": "@shoes", "🚌": "@bus", "🥄": "@spoon", "🪥": "@teeth", "🫗": "@jug",
+       # the older Science videos' pause questions
+       "🧤⚽": "@catch", "🗄️": "@desk", "🗄": "@desk", "☀️": "@sun", "☀": "@sun", "☁️": "@cloud", "☁": "@cloud", "⛈️": "@thunder", "⛈": "@thunder", "✋": "@hands", "➰": "@rubberband", "🌈": "@rainbow", "🌊": "@sea", "🌑": "@night",
+       "🌳": "@tree", "🌿": "@plant", "🍖": "@chicken", "🏜️": "@desert", "🏜": "@desert", "🐈": "@cat", "🐒": "@monkey", "🐔": "@hen", "🐧": "@penguin", "🐫": "@camel", "👀": "@eyes", "👂": "@ears", "👃": "@nose", "👅": "@tongue",
+       "👕": "@tshirt", "💡": "@bulb", "💧": "@water", "📄": "@paper", "📕": "@book", "📺": "@tv", "🔋": "@battery", "🔑": "@key", "🔔": "@bell", "🔦": "@torch", "🖼️": "@catdrawing", "🖼": "@catdrawing", "🗿": "@rock", "🙂": "@head",
+       "🚗": "@car", "🚲": "@bike", "🟫": "@soil", "🤫": "@quiet", "🥕": "@carrot", "🥛": "@milk", "🥤": "@cup", "🦜": "@bird", "🦵": "@leg", "🦶": "@feet", "🧥": "@coat", "🧱": "@brick", "🧶": "@wool", "🧸": "@teddy",
+       "🧽": "@sponge", "🪞": "@mirror", "🪟": "@window", "🪨": "@rock", "🪵": "@log", "🫷": "@rope", "🫸": "@trolley"}
 PICTO = re.compile("[\U0001F000-\U0001FAFF☀-➿⬅-⭕⌚⌛⏩-⏺️]")
 
 

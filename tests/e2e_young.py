@@ -34,7 +34,7 @@ with sync_playwright() as p:
           if ((s.vocab||[]).length>=3) out.vocab++; if (s.req.filter(q=>q.fig||q.pic||['grid','match','order'].includes(q.type)||(q.options||[]).some(o=>o.e)).length>=2) out.core++; }); }
       return out; })()""")
     ok(st['units'] == 43 and st['typing'] == 0, f"Y8 All 43 units ({st['units']}) are tap-only ({st['typing']} typed questions)")
-    ok(st['vocab'] == 85 and st['core'] == 85, f"Y9 Every lesson has a word bank ({st['vocab']}/85) and picture questions in Core ({st['core']}/85)")
+    ok(st['vocab'] == 110 and st['core'] == 110, f"Y9 Every lesson has a word bank ({st['vocab']}/110) and picture questions in Core ({st['core']}/110)")
     ok(st['keys'] == 0, 'Y10 Unit Test answers are not sent to the browser')
     # Mathematics Stage 1: the clock lesson
     pg.evaluate("(async()=>{ await Core.switchStage(11); await Core.switchUnit(8); location.hash='profile'; })()"); pg.wait_for_timeout(2500); pg.click('#simAll'); pg.wait_for_timeout(800)

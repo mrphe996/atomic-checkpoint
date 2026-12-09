@@ -84,7 +84,7 @@
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       } else if (t.part === 'look') {   // Maths and Science: the question in words, its figure or picture, then picture cards or word buttons
         const allPic = q.options.every(x => x.e);
-        const opts = q.options.map((x, i) => allPic ? `<button class="opt" type="button" data-i="${i}" aria-label="${x.t}">${pic(x.e)}</button>` : `<button class="opt word" type="button" data-i="${i}">${x.t}</button>`).join('');
+        const opts = q.options.map((x, i) => allPic ? `<button class="opt" type="button" data-i="${i}" aria-label="${x.t}">${pic(x.e)}</button>` : `<button class="opt word${q.options.some(y => y.t.length > 14) ? ' long' : ''}" type="button" data-i="${i}">${x.t}</button>`).join('');
         H(`<div class="tp-q look">${top}<p class="tp-words">${t.show}</p><div class="tp-fig"></div><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         const fb = host.querySelector('.tp-fig');
         if (q.fig && window.QE && QE.figure) { fb.append(QE.figure(q.fig)); fit(fb); } else if (q.pic) fb.innerHTML = `<div class="tp-big">${pic(q.pic, 180)}</div>`; else fb.remove();
