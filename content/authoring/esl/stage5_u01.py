@@ -9,10 +9,10 @@ W hardworking | always working with a lot of effort | @hardworking
 W sociable | enjoying being with other people | @sociable
 W honest | always telling the truth | @honest
 W curious | wanting to know about things | @curious
-G What is she like? / What does she look like? | Ask What is he like? about personality: He's kind and funny. Ask What does he look like? about the body and face: He's tall with short hair. Ask What does he like? about favourite things: He likes chess. | What is your sister like? She's shy but very clever. / What does she look like? She has long dark hair.
+G What is she like? / What does she look like? | To ask about personality, use be like: What is he like? To ask about the body and face, use look like: What does he look like? To ask about favourite things, use like: What does he like? | What is your sister like? She's shy but very clever. / What does she look like? She has long dark hair.
 g What is your new teacher ___? She's friendly and very patient. | like | look, likes | Personality: What is she like?
 g What does your cousin ___ like? He's tall and thin. | look | be, looks | Appearance: What does he look like?
-g What ___ your brother like? He likes football and maths. | does | is, do | Favourite things: What does he like?
+g She ___ like her mother. They both have curly hair. | looks | look, looking | looks like = has the same appearance.
 g My best friend is very ___. She shares everything. | generous | shy, curious | Sharing = generous.
 g What ___ your grandparents like? They're kind and funny. | are | is, do | They: What are they like?
 g Tom ___ like his dad. They both have red hair. | looks | is, likes | looks like = has the same appearance.
@@ -79,7 +79,7 @@ W habit | something you do often, almost without thinking | @habit
 W hobby | something you enjoy doing in your free time | @chessrook
 W practise | to do something again and again to get better | @practice
 W weekend | Saturday and Sunday | @calendar
-G Present simple: states, routines and habits | Use the present simple for states (I live in Hanoi. She knows three languages.), routines (He gets up at six.) and habits (She bites her nails.). Add -s or -es with he, she and it. Questions use do or does; negatives use don't or doesn't. | Where do you live? I live near the river. / She practises the violin every day. / He doesn't eat breakfast.
+G Present simple: states, routines and habits | Use the present simple for states: I live in Hanoi. Use it for routines: He gets up at six. Use it for habits: She bites her nails. Add -s or -es with he, she and it. Questions use do or does; negatives use don't or doesn't. | Where do you live? I live near the river. / She practises the violin every day. / He doesn't eat breakfast.
 g My friend Kim ___ in a flat near the river. | lives | live, living | She + lives (a state).
 g ___ you practise every day? | Do | Does, Are | Question with you: Do.
 g He ___ up at six o'clock on school days. | gets | get, getting | Routine with he: gets.
@@ -190,7 +190,7 @@ W achievement | something difficult that someone has done | @achievement
 W admire | to like and respect someone very much | @admire
 W poster | a big notice with words and pictures | @poster
 W teamwork | working well together | @teamwork
-G Unit 1 language | What is she like? and What does she look like? Adjective + preposition (good at, proud of). The present simple for states, routines and habits. Stronger synonyms. As … as for comparing. | What is your hero like? / She is good at solving problems. / He is as brave as a lion.
+G Unit 1 language | Questions with be like and look like. Adjective + preposition (good at, proud of). The present simple for states, routines and habits. Stronger synonyms. As … as for comparing. | What is your hero like? / She is good at solving problems. / He is as brave as a lion.
 g What is your hero ___? She's determined and kind. | like | look, likes | Personality: What is she like?
 g Our hero is very good ___ solving problems. | at | in, of | good at.
 g Every morning he ___ up at five to train. | gets | get, getting | Routine with he: gets.

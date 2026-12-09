@@ -191,7 +191,7 @@ W bird | an animal with feathers and wings | @bird
 W pond | a small area of still water | @pond
 W tally marks | short lines you draw in groups of five to count things | @tallymarks
 G Unit 9 language | Compound nouns and phrases like in danger. It and its. Verb + -ing or verb + to. To and so that for purpose. Let and make. | We saw a blackbird in its nest. / We decided to count the birds. / We kept watching for an hour. / We sat quietly so that the birds would come.
-g We saw a black + bird = ___ in the tree. | blackbird | birdblack, blackybird | A compound noun: blackbird.
+g We saw a ___ in its nest in the tree. | blackbird | birdblack, blackybird | A compound noun: blackbird.
 g The frog sat on a leaf. ___ skin was bright green. | Its | It, It's | Belonging: Its.
 g We decided ___ the birds for one hour. | to count | counting, count | decide + to + verb.
 g We kept ___ very quietly. | watching | to watch, watch | keep + -ing.

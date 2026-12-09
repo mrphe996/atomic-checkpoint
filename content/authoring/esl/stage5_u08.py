@@ -12,10 +12,10 @@ W ecosystem | all the plants and animals in a place and how they live together |
 G Quantifiers for facts: most, many, some, a few, half of | Use most (nearly all), many (a large number), some (not all), a few (a small number) and half of to say how much or how many without an exact number. Use of the before a particular group: most of the trees, half of the species. | Most rainforests are near the equator. / Half of the world's species live there. / A few trees are taller than a twenty-floor building.
 g ___ rainforests are near the equator. Nearly all of them! | Most | A few, None | Nearly all: Most.
 g About ___ of the world's plant and animal species live in rainforests. That's 50%. | half | few, most | 50% = half of.
-g ___ trees grow as tall as sixty metres, but not many. | A few | Most, All | A small number: A few.
+g Most ___ the rain falls in the afternoon. | of | from, in | most of the + noun.
 g ___ of the animals live high in the trees, and some live on the ground. | Some | Half, Any | Not all: Some.
 g ___ medicines come from rainforest plants. It is a large number. | Many | A few, No | A large number: Many.
-g Most ___ the rain falls in the afternoon. | of | from, in | most of the + noun.
+g ___ trees grow as tall as sixty metres, but not many. | A few | Most, All | A small number: A few.
 g Only ___ sunlight reaches the forest floor. It is quite dark there. | a little | many, a few | Uncountable sunlight: a little.
 T The green roof of the world | information text
 > Rainforests are thick, wet forests in the hottest parts of the world. Most of them are near the equator, in South America, Central Africa and South-East Asia. They cover only a small part of the Earth, but about half of the world's species live there.

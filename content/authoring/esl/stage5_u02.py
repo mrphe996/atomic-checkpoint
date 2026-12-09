@@ -82,9 +82,9 @@ W protect | to keep someone or something safe | @protect
 G should and must | Use should and shouldn't for advice: You should sleep under a net. Use must for a strong rule or something very important: You must see a doctor. Use mustn't when something is dangerous or not allowed: You mustn't leave water in old pots. After these verbs, use the verb without to. | You should wear long sleeves in the evening. / You must take all the medicine. / You mustn't ignore a high temperature.
 g In the evening, you ___ wear long sleeves. It's a good idea. | should | mustn't, shouldn't | Advice: should.
 g If you have a very high temperature, you ___ see a doctor quickly. | must | shouldn't, mustn't | Very important: must.
-g You ___ leave water in old pots. Mosquitoes lay eggs there. | mustn't | must, should | Dangerous: mustn't.
-g Children ___ play near the swamp at night. It isn't a good idea. | shouldn't | should, must | Advice not to: shouldn't.
 g You must ___ all the medicine, even when you feel better. | take | to take, taking | must + verb without to.
+g Children ___ play near the swamp at night. It isn't a good idea. | shouldn't | should, must | Advice not to: shouldn't.
+g You ___ leave water in old pots. Mosquitoes lay eggs there. | mustn't | must, should | Dangerous: mustn't.
 g Everyone ___ sleep under a net in the rainy season. It is the rule here. | must | mustn't, shouldn't | A strong rule: must.
 g We should ___ the windows before it gets dark. | close | to close, closing | should + verb without to.
 T A tiny, dangerous insect | information text

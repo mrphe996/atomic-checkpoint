@@ -119,14 +119,15 @@ def lesson_video(stage, unit, L):
     V += flow("idea", G["name"], [(s, s, None) for s in sentences(G["rule"])] + [(f"For example: {e}" if i == 0 else e, f"• {e}", BLUE) for i, e in enumerate(exs[:3])])
     # together: two gap sentences, the learner thinks before the answer
     gs = [g for g in L["g"] if g[0].count("___") == 1 and re.search("[A-Za-z]", g[1])]   # punctuation gaps cannot be read aloud
-    steps = []
-    y = TOP
+    steps, y = [], TOP
     for i, g in enumerate(gs[:2]):
-        say, show, full, fullb, _ = gap(g); y += 0 if i == 0 else 190
-        hb = lines(fullb, 46) * 62
+        say, show, full, fullb, _ = gap(g)
+        hq, hb = (lines(g[0]) - 1) * 40, lines(fullb, 46) * 62   # a long question wraps onto a second line
+        if steps and y + 56 + hq + hb + 36 > 600:   # no room above the caption bar: the second sentence gets its own screen
+            V.append(SC("wedo", "Together", *steps)); steps, y = [], TOP
         steps += [S(("Let's try together. " if i == 0 else "And this one. ") + say, T(show, x=X, y=y, w=W, id=f"g{i}"), wait=3),
-                  S(f"{g[1][0].upper() + g[1][1:]}! {full}", B(fullb, x=X, y=y + 52, color=GREEN, w=W), T(g[3], x=X, y=y + 56 + hb, w=W, color=GREY))]
-        y += hb - 62
+                  S(f"{g[1][0].upper() + g[1][1:]}! {full}", B(fullb, x=X, y=y + 52 + hq, color=GREEN, w=W), T(g[3], x=X, y=y + 56 + hq + hb, w=W, color=GREY))]
+        y += 128 + hq + hb
     if steps: V.append(SC("wedo", "Together", *steps))
     # spot the mistake: a wrong option in a full sentence
     g = next((g for g in gs[2:] if gap(g)[4]), None)
