@@ -223,4 +223,13 @@
       `<line x1="${o.move.dir === 'right' ? 160 : 320}" y1="${yEnd + 42}" x2="${o.move.dir === 'right' ? 320 : 160}" y2="${yEnd + 42}" stroke="#3B7DD8" stroke-width="3" marker-end="url(#pva)"/>`;
     return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${yEnd + (o.move ? (o.move.dir === 'none' ? 36 : 60) : 16)}"`), a: {} };
   };
+  // Population and sample: dots for people in a box (o.pop label), a ring around the sampled ones (o.sample label), o.n dots, o.k sampled
+  F.popsample = (o) => {
+    const n = o.n || 60, k = o.k || 8, cols = 12, dx = 30, dy = 30, x0 = 70, y0 = 70; let s = `<rect x="40" y="40" width="400" height="${Math.ceil(n / cols) * dy + 50}" rx="16" fill="#F6F9FD" stroke="${INK}" stroke-width="2"/>` + T(56, 26, o.pop || 'Population', { size: 15, bold: true, anchor: 'start' });
+    const pick = new Set(); let seed = 7; while (pick.size < Math.min(k, n)) { seed = (seed * 9301 + 49297) % 233280; pick.add(Math.floor(seed / 233280 * n)); }
+    for (let i = 0; i < n; i++) { const x = x0 + (i % cols) * dx, y = y0 + Math.floor(i / cols) * dy, on = pick.has(i);
+      s += `<circle cx="${x}" cy="${y}" r="9" fill="${on ? '#E0663A' : '#B8C7DC'}"/>` + (on ? `<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#E0663A" stroke-width="2"/>` : ''); }
+    const yb = y0 + Math.ceil(n / cols) * dy + 10; s += `<circle cx="60" cy="${yb + 16}" r="8" fill="#E0663A"/>` + T(76, yb + 17, o.sample || 'Sample', { size: 14, bold: true, anchor: 'start', fill: '#B4471F' });
+    return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${yb + 36}"`), a: {} };
+  };
 })();

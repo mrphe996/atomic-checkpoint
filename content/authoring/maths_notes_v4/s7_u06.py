@@ -220,3 +220,67 @@ NOTES[(6, "6.2")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): the data-handling cycle for planning questions, the types-of-data tree,
+# population and sample diagrams, frequency tables and bar models for proportional samples.
+# =====================================================================================================
+from maths_notes_v4.kit4 import add_figs, steps
+CYCLE = {"kind": "flow", "w": 150, "nodes": [{"x": 130, "y": 70, "t": "1 Ask a question"}, {"x": 350, "y": 70, "t": "2 Collect data"}, {"x": 350, "y": 220, "t": "3 Present the data"}, {"x": 130, "y": 220, "t": "4 Interpret, conclude"}],
+         "edges": [[0, 1], [1, 2], [2, 3], [3, 0]]}
+TYPES = {"kind": "flow", "w": 140, "nodes": [{"x": 240, "y": 40, "t": "Data"}, {"x": 110, "y": 130, "t": "Categorical (words)"}, {"x": 335, "y": 130, "t": "Numerical (numbers)"},
+                                             {"x": 252, "y": 230, "t": "Discrete (counted)"}, {"x": 406, "y": 230, "t": "Continuous (measured)"}], "edges": [[0, 1], [0, 2], [2, 3], [2, 4]]}
+POP = lambda pop, sample: {"kind": "popsample", "pop": pop, "sample": sample, "n": 60, "k": 8}
+TAB = lambda head, rows: {"head": head, "rows": rows}
+BAR = lambda *rows: {"kind": "bars", "rows": [dict({"segs": [{"t": t, "w": w, **({"c": c} if c is not None else {})} for t, w, c in segs]}, **({"total": tot} if tot else {}), **({"label": lab} if lab else {})) for segs, tot, lab in rows]}
+_figs = {k: CYCLE for k in ["m7u06s1r03", "m7u06s1r04", "m7u06s1r08", "m7u06s1p07", "m7u06s1a01", "m7u06s1m06"]}
+_figs.update({k: TYPES for k in ["m7u06s1r01", "m7u06s1r07", "m7u06s1p05", "m7u06s1m01", "m7u06s1m02", "m7u06s1m04"]})
+_figs.update({
+    "m7u06s1r05": None, "m7u06s1r06": None, "m7u06s1p01": None, "m7u06s1a02": None, "m7u06s1a03": None,
+    "m7u06s1p04": BAR(([("late", 1, 1)] * 4 + [("on time", 1, 0)] * 6, "10 rainy days", None)),
+    "m7u06s1m05": {"kind": "numline", "min": 20, "max": 30, "bare": True, "ticks": [[20, "20"], [25, "25"], [30, "30"]], "marks": [25]},
+    "m7u06s2r01": POP("Population", "Sample"),
+    "m7u06s2r02": POP("Population", "Sample"),
+    "m7u06s2r08": POP("Population: 3000 bottles", "30 bottles tested"),
+    "m7u06s2m01": POP("?", "Sample"),
+    "m7u06s2r05": {"kind": "waffle", "n": 10, "title": "10% of the population"},
+    "m7u06s2m02": {"kind": "waffle", "n": 10, "title": "10% of the population"},
+    "m7u06s2r07": BAR(([("sampled", 1, 1)] + [("", 1, 0)] * 4, "every 5 phones", None)),
+    "m7u06s2p01": BAR(([("Year 7: 120", 120, 0), ("Year 8: 80", 80, 1)], "200 students", None), ([("?", 120, 0), ("?", 80, 1)], "sample of 20", None)),
+    "m7u06s2a03": BAR(([("Y7: 150", 150, 0), ("Y8: 125", 125, 1), ("Y9: 125", 125, 2)], "400 students", None), ([("?", 150, 0), ("?", 125, 1), ("?", 125, 2)], "sample of 40", None)),
+    "m7u06s2m05": BAR(([("girls 300", 300, 0), ("boys 200", 200, 1)], "500", None), ([("?", 300, 0), ("?", 200, 1)], "sample of 50", None)),
+    "m7u06s2p07": BAR(([("cycle 24", 24, 1), ("do not cycle", 36, 0)], "sample of 60", None)),
+    "m7u06s2a01": BAR(([("trout 12", 12, 1), ("other fish", 68, 0)], "sample of 80", None)),
+})
+_tabs = {"m7u06s1r05": TAB(["Value", "Frequency"], [["A", "4"], ["B", "9"], ["C", "6"], ["D", "1"]]),
+         "m7u06s1r06": TAB(["Mass m (kg)", "Frequency"], [["20 ≤ m < 30", ""], ["30 ≤ m < 40", ""], ["40 ≤ m < 50", ""]]),
+         "m7u06s1p01": TAB(["Throw", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], [["Score", "3", "6", "1", "3", "2", "3", "5", "6", "3", "4"]]),
+         "m7u06s1a02": TAB(["Weather", "Days", "Bus late"], [["Rainy", "5", "3"], ["Dry", "15", "6"]]),
+         "m7u06s1a03": TAB(["Group", "Time t (min)"], [["1st", "0 ≤ t < 4"], ["2nd", "4 ≤ t < 8"], ["3rd", "8 ≤ t < 12"], ["4th", "…"], ["5th", "?"]]),
+         "m7u06s2p04": TAB(["Flips", "Heads"], [["10", "3"], ["500", "246"]])}
+for _les in NOTES.values():
+    for _lst in (_les.get("practice") or {}).values():
+        for _q in _lst:
+            if _q["id"] in _tabs: _q["data"] = _tabs[_q["id"]]
+add_figs(NOTES, {k: v for k, v in _figs.items() if v is not None})
+
+
+def test_pic(q):
+    import re
+    p = q["prompt"]
+    m = re.search(r"measured six seedlings \(in mm\): ([\d, ]+)\.", p)
+    if m: v = [int(x) for x in m[1].split(",")]; return {"kind": "barchart", "labels": list("ABCDEF"), "values": v, "ylabel": "Height (mm)", "ymax": (max(v) // 5 + 1) * 5, "step": 5}
+    m = re.search(r"one student out of every (\d+) on the register\. There are (\d+)", p) or re.search(r"Every (\d+)th name on a list of (\d+) names", p)
+    if m: return BAR(([("chosen", 1, 1)] + [("", 1, 0)] * (int(m[1]) - 1), f"every {m[1]}", None))
+    m = re.search(r"(\d+) people chose football and (\d+) chose tennis", p)
+    if m: return {"kind": "barchart", "labels": ["Football", "Tennis"], "values": [int(m[1]), int(m[2])], "ylabel": "People", "ymax": (max(int(m[1]), int(m[2])) // 5 + 1) * 5, "step": 5}
+    m = re.search(r"month of (\d+) days it rained on (\d+) days", p)
+    if m: return BAR(([("rain", int(m[2]), 1), ("?", int(m[1]) - int(m[2]), 0)], f"{m[1]} days", None))
+    m = re.search(r"others are (\d+), (\d+), (\d+)\. The total was (\d+)", p)
+    if m: return BAR(([(m[1], int(m[1]), 0), (m[2], int(m[2]), 1), (m[3], int(m[3]), 2), ("?", int(m[4]) - sum(map(int, m.groups()[:3])), 3)], m[4], None))
+    m = re.search(r"(\d+) students answered a survey\. (\d+)% said yes", p)
+    if m: return {"kind": "waffle", "n": int(m[2]), "title": f"{m[2]}% said yes"}
+    if re.search(r"\b(discrete|continuous|categorical|qualitative|quantitative)\b|type of data", p, re.I): return TYPES
+    if re.search(r"population|sample", p, re.I): return POP("Population", "Sample")
+    if re.search(r"investigation|plan|predict|hypothes|question", p, re.I): return CYCLE
+    return None
