@@ -1683,6 +1683,17 @@
   async function loadCatalog() { if (!CATALOG) { try { const r = await fetch('content/catalog.json'); CATALOG = r.ok ? await r.json() : null; } catch (e) { CATALOG = null; } } return CATALOG; }
   const subjTag = (S0) => el('span', { class: 'subjtag', style: `--sc:${S0.color}` }, S0.icon + ' ' + S0.name);
   const ageOf = n => `Ages ${n + 4}–${n + 5}`;   // Cambridge Stage n is the school year for ages n+4 to n+5
+  // the characters of the course pages: each stage's island guide (Stages 1–6), a library character for Stages 7–9 and a host for the page;
+  // no character appears twice, on one page or across the three subjects
+  const CAST = { science: { host: 'explorer', 7: 'inventor', 8: 'detective', 9: 'astronaut' }, maths: { host: 'instructor', 7: 'architect', 8: 'engineer', 9: 'accountant' },
+    esl: { host: 'teacher', 7: 'reporter', 8: 'author', 9: 'storyteller' } };
+  const CAST_NAME = { explorer: 'the explorer', inventor: 'the inventor', detective: 'the detective', astronaut: 'the astronaut', instructor: 'the maths teacher', architect: 'the architect',
+    engineer: 'the engineer', accountant: 'the accountant', teacher: 'the English teacher', reporter: 'the reporter', author: 'the author', storyteller: 'the storyteller' };
+  function stageChar(subject, key, n) {   // {svg, name}
+    const W = window.Islands && Islands.world(key);
+    if (W && n <= 6) { const T = Islands.theme(W); return { svg: `<svg viewBox="-50 -48 100 76" role="img" aria-label="${T.guide}">${Islands.turtle(1, W)}</svg>`, name: `${T.guide} the ${T.kind}` }; }
+    const a = (CAST[subject] || {})[n]; return a && window.Art && Art.has(a) ? { svg: Art.svg(a, 96, CAST_NAME[a] || a), name: CAST_NAME[a] || a } : null;
+  }
   function courseCard(c, S0) {
     const isStage = !!c.stage && c.status !== 'soon' && !Core.stageLocked(c.stage); const en = isStage && st && !isGuest() && Core.enrolled(c.stage), mine = en;
     const other = isStage && st && !isGuest() && !en && Core.myCourses().length && Core.levelOf(c.stage) !== Core.learnerStage();   // one stage per learner
@@ -1693,10 +1704,12 @@
       : state === 'locked' ? el('a', { class: 'btn small', href: '#stage-' + c.stage }, 'See the stage')
       : state === 'mine' || state === 'open' ? el('a', { class: 'btn small primary', href: '#stage-' + c.stage }, now ? 'Continue' : 'Open')
         : el('a', { class: 'btn small gold', href: '#checkout-' + c.stage }, `Enrol for ${PRICE}`);
+    const who = stageChar(S0.id, c.stage, n);
     return el('article', { class: 'ccard ' + state + (now ? ' now' : ''), id: 'stageCard' + c.stage, style: `--sc:${S0.color}` },
-      el('span', { class: 'cclv', 'aria-hidden': 'true' }, String(n)),
+      el('span', { class: 'cclv' }, el('b', { 'aria-hidden': 'true' }, String(n)), who ? el('span', { class: 'ccchar', html: who.svg }) : null),
       el('div', { class: 'ccbody' },
         el('h3', {}, `Stage ${n}`, el('span', { class: 'ccage' }, ageOf(n))),
+        who ? el('span', { class: 'ccguide' }, 'Your guide: ', el('b', {}, who.name)) : null,
         el('p', { class: 'ccabout' }, now ? `${Core.unitCount()} units, about ${estH(Core.INDEX.est || 0)} of learning, Unit Tests, the Checkpoint exam room, end-of-year exams and a certificate.` : c.about || ''),
         el('div', { class: 'ccfoot' }, tag ? el('span', { class: 'cctag' }, tag) : null, btn)));
   }
@@ -1720,7 +1733,10 @@
         el('h1', {}, `Cambridge ${name}`),
         el('p', { class: 'cfit' }, el('span', { class: 'cfit-ic', 'aria-hidden': 'true' }, '✓'), el('span', {}, el('b', {}, 'Supports the Cambridge curriculum your school teaches. '), `Every unit follows the ${codes.join(' and ')} curriculum framework, stage by stage, so it fits alongside lessons at school.`)),
         el('p', { class: 'chero-sub' }, `Stages ${lo} to ${hi}, for ages ${lo + 4} to ${hi + 5}. Each stage is one school year. You pay once per stage and study one stage at a time.`)),
-      art('chero-art', CourseArt.hero(S0.id)),
+      (() => { const h = (CAST[S0.id] || {}).host;   // the page's host greets the visitor, next to the subject's picture
+        if (!h || !window.Art || !Art.has(h)) return art('chero-art', CourseArt.hero(S0.id));
+        const hi = { science: 'Hello, explorer! Pick your stage and let’s find out how the world works.', maths: 'Hi! Every stage builds on the one before. Where shall we start?', esl: 'Hello! Read, listen, speak and write — one stage at a time.' }[S0.id] || 'Hello! Pick your stage.';
+        return el('div', { class: 'chero-art chost' }, el('div', { class: 'chost-bg', html: CourseArt.hero(S0.id) }), el('div', { class: 'chost-who', html: Art.svg(h, 96, CAST_NAME[h] || h) }), el('p', { class: 'chost-bub' }, hi)); })(),
       el('div', { class: 'ladder' },
         el('div', { class: 'lgrp' }, el('ol', {}, ...[1, 2, 3, 4, 5, 6].map(step)), el('span', { class: 'lname' }, 'Cambridge Primary')),
         el('div', { class: 'lgrp' }, el('ol', {}, ...[7, 8, 9].map(step)), el('span', { class: 'lname' }, 'Lower Secondary')),
@@ -2945,11 +2961,14 @@
       if (keys.length) { const box = el('section', { class: 'card ptreas', id: 'myTreasures' }, el('div', { class: 'pc-head' }, el('div', {}, el('span', { class: 'hl' }, 'Explorer\'s treasure chest'), el('h2', {}, 'My treasures and badges'))));
         const grid = el('div', { class: 'trgrid' }); box.append(grid); m.append(box);
         keys.forEach(async k => { const p = await Core.courseProgress(k).catch(() => ({ passed: 0, units: 6 })), won = p.units && p.passed >= p.units, W = Islands.world(k);
-          grid.append(el('a', { class: 'trcard' + (won ? ' won' : ''), href: '#stage-' + k }, el('span', { class: 'trpic', style: 'background:' + Islands.theme(W).bg, html: `<svg viewBox="-160 -120 320 220" width="120" aria-hidden="true">${Islands.treasure(won, k)}</svg>` }),
-            el('span', {}, el('b', {}, W.title.replace(/^\w+ Explorers: /, '')), el('br'), el('small', {}, `${W.subject === 'maths' ? 'Maths' : W.subject === 'esl' ? 'English' : 'Science'} Stage ${k % 10} · ${Islands.theme(W).guide}`), el('br'),
-              el('small', {}, `🏅 ${p.passed} of ${p.units} Unit Tests for the stage badge`), el('br'),
-              el('small', { class: won ? 'trok' : 'muted' }, won ? '💰 Treasure and stage badge · certificate earned' : 'Pass every Unit Test for the treasure')),
-            el('span', { class: 'trbadge', html: Islands.journeyBadge(W, won) }))); }); }
+          const T = Islands.theme(W), pct = p.units ? Math.round(p.passed / p.units * 100) : 0;
+          grid.append(el('a', { class: 'trcard' + (won ? ' won' : ''), href: '#stage-' + k, style: `--tbg:${T.bg}` },
+            el('span', { class: 'trpic', html: `<svg class="trchest" viewBox="-160 -120 320 220" aria-hidden="true">${Islands.treasure(won, k)}</svg><svg class="trguide" viewBox="-50 -48 100 76" aria-hidden="true">${Islands.turtle(1, W)}</svg>` },
+              el('span', { class: 'trbadge', html: Islands.journeyBadge(W, won) })),
+            el('span', { class: 'trtxt' }, el('span', { class: 'trsub' }, `${W.subject === 'maths' ? 'Maths' : W.subject === 'esl' ? 'English' : 'Science'} · Stage ${k % 10}`),
+              el('b', { class: 'trname' }, W.title.replace(/^\w+ Explorers: /, '')), el('small', { class: 'muted' }, `with ${T.guide}`),
+              el('span', { class: 'trbar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(p.units), 'aria-valuenow': String(p.passed), 'aria-label': 'Unit Tests passed' }, el('i', { style: `width:${pct}%` })),
+              el('small', { class: won ? 'trok' : 'trnext' }, won ? 'Treasure, stage badge and certificate earned' : `${p.passed} of ${p.units} Unit Tests passed · pass them all for the treasure`)))); }); }
     }
     const cell = (done, total) => el('span', { class: 'pt-cell' }, el('b', {}, `${done}/${total}`), el('span', { class: 'pbar mini' + (total && done >= total ? ' ok' : '') }, el('i', { style: `width:${total ? Math.round(done / total * 100) : 0}%` })));
     const rowsP = C.sections.map(s => { const vd = Core.videoDone(st, s), core = 8 - Core.reqLeft(st, s).length, pr = s.prac.filter(q => (st.items[q.id] || {}).done).length, ad = s.adv.filter(q => (st.items[q.id] || {}).done).length, done = Core.secDone(st, s), started = vd || core || pr || ad;
