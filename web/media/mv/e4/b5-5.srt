@@ -1,187 +1,187 @@
 1
-00:00:00,600 --> 00:00:02,830
+00:00:00,600 --> 00:00:02,870
 You are a shining star!
 
 2
-00:00:02,880 --> 00:00:03,820
+00:00:02,920 --> 00:00:03,880
 I'm Mango.
 
 3
-00:00:03,870 --> 00:00:05,410
+00:00:03,930 --> 00:00:05,500
 Stage 4 English.
 
 4
-00:00:05,460 --> 00:00:09,280
+00:00:05,550 --> 00:00:09,420
 Lesson 5.5: The rain seed.
 
 5
-00:00:09,330 --> 00:00:13,930
+00:00:09,470 --> 00:00:14,030
 Long ago, it stopped raining in the village of Lumo.
 
 6
-00:00:13,980 --> 00:00:19,190
+00:00:14,080 --> 00:00:19,250
 The rice fields turned brown and the well was almost empty.
 
 7
-00:00:19,240 --> 00:00:25,890
+00:00:19,300 --> 00:00:25,900
 An old woman told the children about a magic seed on top of Cloud Mountain.
 
 8
-00:00:25,940 --> 00:00:31,080
+00:00:25,950 --> 00:00:31,050
 'Plant it,' she said, 'and the rain will come back.'
 
 9
-00:00:31,130 --> 00:00:35,150
+00:00:31,100 --> 00:00:35,050
 Seed: a small thing that a plant grows from.
 
 10
-00:00:35,200 --> 00:00:38,200
+00:00:35,100 --> 00:00:38,050
 Mountain: a very high hill.
 
 11
-00:00:38,250 --> 00:00:41,630
+00:00:38,100 --> 00:00:41,540
 Valley: low land between two mountains.
 
 12
-00:00:41,680 --> 00:00:46,230
+00:00:41,590 --> 00:00:46,210
 Bridge: it goes over a river so you can cross.
 
 13
-00:00:46,280 --> 00:00:50,330
+00:00:46,260 --> 00:00:49,950
 Monkey: a clever animal that lives in trees.
 
 14
-00:00:50,380 --> 00:00:55,540
+00:00:50,000 --> 00:00:54,740
 Explorer: a person who travels to find new places.
 
 15
-00:00:55,590 --> 00:00:56,630
+00:00:54,790 --> 00:00:55,820
 Quick check.
 
 16
-00:00:56,680 --> 00:01:00,480
+00:00:55,870 --> 00:00:59,650
 Pause the video and choose.
 
 17
-00:01:00,530 --> 00:01:00,950
+00:00:59,700 --> 00:01:00,120
 Seed!
 
 18
-00:01:01,000 --> 00:01:06,110
+00:01:00,170 --> 00:01:05,260
 Seed means a small thing that a plant grows from.
 
 19
-00:01:06,160 --> 00:01:08,960
+00:01:05,310 --> 00:01:08,080
 Two children decided to go.
 
 20
-00:01:09,010 --> 00:01:14,440
+00:01:08,130 --> 00:01:13,570
 Kiri could climb anything, and Jun could read the stars.
 
 21
-00:01:14,490 --> 00:01:22,510
+00:01:13,620 --> 00:01:21,630
 A small monkey called Pip went with them, because Pip could smell water from far away.
 
 22
-00:01:22,560 --> 00:01:29,380
+00:01:21,680 --> 00:01:28,760
 Use could plus verb for ability in the past: She could climb very fast.
 
 23
-00:01:29,430 --> 00:01:31,920
+00:01:28,810 --> 00:01:31,300
 Negative: couldn't.
 
 24
-00:01:31,970 --> 00:01:34,960
+00:01:31,350 --> 00:01:34,140
 Question: Could you see it?
 
 25
-00:01:35,010 --> 00:01:38,400
+00:01:34,190 --> 00:01:37,680
 Could is the same for every person.
 
 26
-00:01:38,450 --> 00:01:42,350
+00:01:37,730 --> 00:01:41,620
 For example: Kiri could climb trees.
 
 27
-00:01:42,400 --> 00:01:46,160
+00:01:41,670 --> 00:01:45,490
 The villagers couldn't find any water.
 
 28
-00:01:46,210 --> 00:01:47,840
+00:01:45,540 --> 00:01:47,180
 Let's try together.
 
 29
-00:01:47,890 --> 00:01:55,380
+00:01:47,230 --> 00:01:54,740
 Long ago, Kiri blank climb the tallest trees.
 
 30
-00:01:55,430 --> 00:01:55,940
+00:01:54,790 --> 00:01:55,270
 Could!
 
 31
-00:01:55,990 --> 00:02:00,690
+00:01:55,320 --> 00:01:59,860
 Long ago, Kiri could climb the tallest trees.
 
 32
-00:02:00,740 --> 00:02:01,850
+00:01:59,910 --> 00:02:01,000
 And this one.
 
 33
-00:02:01,900 --> 00:02:09,400
+00:02:01,050 --> 00:02:08,510
 The farmers blank grow any rice without rain.
 
 34
-00:02:09,450 --> 00:02:10,210
+00:02:08,560 --> 00:02:09,300
 Couldn't!
 
 35
-00:02:10,260 --> 00:02:15,050
+00:02:09,350 --> 00:02:14,070
 The farmers couldn't grow any rice without rain.
 
 36
-00:02:15,100 --> 00:02:19,910
+00:02:14,120 --> 00:02:18,770
 Leo writes: Can't you see the mountain from the village?
 
 37
-00:02:19,960 --> 00:02:25,630
+00:02:18,820 --> 00:02:24,420
 Can you spot the mistake?
 
 38
-00:02:25,680 --> 00:02:26,740
+00:02:24,470 --> 00:02:25,630
 We need Could.
 
 39
-00:02:26,790 --> 00:02:30,760
+00:02:25,680 --> 00:02:29,990
 Could you see the mountain from the village?
 
 40
-00:02:30,810 --> 00:02:33,370
+00:02:30,040 --> 00:02:32,620
 Now think about The rain seed.
 
 41
-00:02:33,420 --> 00:02:37,120
+00:02:32,670 --> 00:02:36,390
 Pause the video and choose.
 
 42
-00:02:37,170 --> 00:02:38,840
+00:02:36,440 --> 00:02:38,070
 It stopped raining!
 
 43
-00:02:38,890 --> 00:02:43,200
+00:02:38,120 --> 00:02:42,340
 It stopped raining in the village of Lumo.
 
 44
-00:02:43,250 --> 00:02:44,540
+00:02:42,390 --> 00:02:43,670
 Let's remember.
 
 45
-00:02:44,590 --> 00:02:51,460
+00:02:43,720 --> 00:02:50,540
 Use could plus verb for ability in the past: She could climb very fast.
 
 46
-00:02:51,510 --> 00:02:55,400
+00:02:50,590 --> 00:02:54,430
 For example: Kiri could climb trees.
 
 47
-00:02:55,450 --> 00:03:02,990
+00:02:54,480 --> 00:03:01,590
 Well done, shining star! Now practice lesson 5.5 on Camday.

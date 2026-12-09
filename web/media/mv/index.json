@@ -202736,10 +202736,254 @@
    "burned": true
   },
   "3.2": {
-   "src": "media/mv/e4/b3-2.mp4?v=9280017",
+   "src": "media/mv/e4/b3-2.mp4?v=9356561",
    "poster": "media/mv/e4/b3-2_poster.jpg",
    "srt": "media/mv/e4/b3-2.srt",
-   "dur": 180.28,
+   "dur": 181.84,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     2.91,
+     "I'm Mango."
+    ],
+    [
+     3.92,
+     "Stage 4 English."
+    ],
+    [
+     5.53,
+     "Lesson 3.2: The eco-house."
+    ],
+    [
+     9.45,
+     "This house in Argentina looks like a normal house, but it is very special."
+    ],
+    [
+     16.12,
+     "It is made of rubbish!"
+    ],
+    [
+     18.11,
+     "The walls are made of thousands of old plastic bottles filled with sand."
+    ],
+    [
+     25.15,
+     "Recycle: to use old things again to make new things."
+    ],
+    [
+     29.82,
+     "Plastic: a light material used to make bottles and toys."
+    ],
+    [
+     35.39,
+     "Solar panel: it uses sunlight to make electricity."
+    ],
+    [
+     39.88,
+     "Wind turbine: a tall machine that uses wind to make electricity."
+    ],
+    [
+     46.16,
+     "Straw: the dry stems of plants like wheat."
+    ],
+    [
+     49.9,
+     "Window: a glass part of a wall that lets light in."
+    ],
+    [
+     54.91,
+     "Quick check."
+    ],
+    [
+     56.05,
+     "Pause the video and choose."
+    ],
+    [
+     60.03,
+     "Recycle!"
+    ],
+    [
+     60.74,
+     "Recycle means to use old things again to make new things."
+    ],
+    [
+     66.33,
+     "The family collected bottles for two years to build their home."
+    ],
+    [
+     72.18,
+     "Their friends and neighbours helped them too."
+    ],
+    [
+     76.72,
+     "Use to plus verb to say why: They used bottles to make the walls."
+    ],
+    [
+     82.95,
+     "Use made of when you can still see the material: The door is made of wood."
+    ],
+    [
+     89.97,
+     "Use made from when the material has changed: Paper is made from trees."
+    ],
+    [
+     96.77,
+     "For example: They put solar panels on the roof to make electricity."
+    ],
+    [
+     103.12,
+     "The walls are made of old bottles."
+    ],
+    [
+     106.54,
+     "Let's try together."
+    ],
+    [
+     108.22,
+     "They put a wind turbine on the hill blank electricity."
+    ],
+    [
+     116.57,
+     "To make!"
+    ],
+    [
+     117.26,
+     "They put a wind turbine on the hill to make electricity."
+    ],
+    [
+     122.58,
+     "And this one."
+    ],
+    [
+     123.7,
+     "The walls are made blank old plastic bottles."
+    ],
+    [
+     131.11,
+     "Of!"
+    ],
+    [
+     131.37,
+     "The walls are made of old plastic bottles."
+    ],
+    [
+     135.57,
+     "Leo writes: Paper is made of trees."
+    ],
+    [
+     138.63,
+     "Can you spot the mistake?"
+    ],
+    [
+     144.37,
+     "We need from."
+    ],
+    [
+     145.6,
+     "Paper is made from trees."
+    ],
+    [
+     148.52,
+     "Now think about A home made from rubbish."
+    ],
+    [
+     152.06,
+     "Pause the video and choose."
+    ],
+    [
+     155.8,
+     "In Argentina!"
+    ],
+    [
+     157.02,
+     "This house is in Argentina."
+    ],
+    [
+     160.11,
+     "Let's remember."
+    ],
+    [
+     161.47,
+     "Use to plus verb to say why: They used bottles to make the walls."
+    ],
+    [
+     167.91,
+     "For example: They put solar panels on the roof to make electricity."
+    ],
+    [
+     174.25,
+     "Well done, shining star! Now practice lesson 3.2 on Camday."
+    ]
+   ],
+   "times": {
+    "3.2-k1": 58.98,
+    "3.2-k2": 154.75
+   },
+   "chapters": [
+    [
+     9.2,
+     "A home made from rubbish"
+    ],
+    [
+     24.91,
+     "New words"
+    ],
+    [
+     45.91,
+     "More new words"
+    ],
+    [
+     54.66,
+     "Quick check"
+    ],
+    [
+     66.08,
+     "Read along: A home made from rubbish"
+    ],
+    [
+     76.47,
+     "Infinitive of purpose; made of / made from"
+    ],
+    [
+     102.87,
+     "Infinitive of purpose; made of / made from"
+    ],
+    [
+     106.28,
+     "Together"
+    ],
+    [
+     122.33,
+     "Together"
+    ],
+    [
+     135.32,
+     "Spot the mistake"
+    ],
+    [
+     148.26,
+     "Your turn"
+    ],
+    [
+     159.86,
+     "Remember"
+    ]
+   ],
+   "rev": {
+    "3.2-k1": 45.91,
+    "3.2-k2": 135.32
+   },
+   "up": true,
+   "burned": true
+  },
+  "3.3": {
+   "src": "media/mv/e4/b3-3.mp4?v=9123161",
+   "poster": "media/mv/e4/b3-3_poster.jpg",
+   "srt": "media/mv/e4/b3-3.srt",
+   "dur": 177.96,
    "captions": [
     [
      0.6,
@@ -202750,519 +202994,283 @@
      "I'm Mango."
     ],
     [
-     3.85,
+     3.86,
      "Stage 4 English."
     ],
     [
-     5.43,
-     "Lesson 3.2: The eco-house."
-    ],
-    [
-     9.29,
-     "This house in Argentina looks like a normal house, but it is very special."
-    ],
-    [
-     15.98,
-     "It is made of rubbish!"
-    ],
-    [
-     17.97,
-     "The walls are made of thousands of old plastic bottles filled with sand."
-    ],
-    [
-     25.03,
-     "Recycle: to use old things again to make new things."
-    ],
-    [
-     29.63,
-     "Plastic: a light material used to make bottles and toys."
-    ],
-    [
-     35.14,
-     "Solar panel: it uses sunlight to make electricity."
-    ],
-    [
-     39.61,
-     "Wind turbine: a tall machine that uses wind to make electricity."
-    ],
-    [
-     45.89,
-     "Straw: the dry stems of plants like wheat."
-    ],
-    [
-     49.63,
-     "Window: a glass part of a wall that lets light in."
-    ],
-    [
-     54.63,
-     "Quick check."
-    ],
-    [
-     55.72,
-     "Pause the video and choose."
-    ],
-    [
-     59.56,
-     "Recycle!"
-    ],
-    [
-     60.28,
-     "Recycle means to use old things again to make new things."
-    ],
-    [
-     65.94,
-     "The family collected bottles for two years to build their home."
-    ],
-    [
-     71.99,
-     "Their friends and neighbours helped them too."
-    ],
-    [
-     76.49,
-     "Use to plus verb to say why: They used bottles to make the walls."
-    ],
-    [
-     82.55,
-     "Use made of when you can still see the material: The door is made of wood."
-    ],
-    [
-     89.53,
-     "Use made from when the material has changed: Paper is made from trees."
-    ],
-    [
-     96.25,
-     "For example: They put solar panels on the roof to make electricity."
-    ],
-    [
-     102.91,
-     "The walls are made of old bottles."
-    ],
-    [
-     106.13,
-     "Let's try together."
-    ],
-    [
-     107.76,
-     "They put a wind turbine on the hill blank electricity."
-    ],
-    [
-     115.94,
-     "To make!"
-    ],
-    [
-     116.64,
-     "They put a wind turbine on the hill to make electricity."
-    ],
-    [
-     122.08,
-     "And this one."
-    ],
-    [
-     123.23,
-     "The walls are made blank old plastic bottles."
-    ],
-    [
-     130.74,
-     "Of!"
-    ],
-    [
-     131.0,
-     "The walls are made of old plastic bottles."
-    ],
-    [
-     135.26,
-     "Leo writes: Paper is made of trees."
-    ],
-    [
-     138.26,
-     "Can you spot the mistake?"
-    ],
-    [
-     143.96,
-     "We need from."
-    ],
-    [
-     145.19,
-     "Paper is made from trees."
-    ],
-    [
-     148.1,
-     "Now think about A home made from rubbish."
-    ],
-    [
-     151.65,
-     "Pause the video and choose."
-    ],
-    [
-     155.38,
-     "In Argentina!"
-    ],
-    [
-     156.51,
-     "This house is in Argentina."
-    ],
-    [
-     159.42,
-     "Let's remember."
-    ],
-    [
-     160.73,
-     "Use to plus verb to say why: They used bottles to make the walls."
-    ],
-    [
-     166.93,
-     "For example: They put solar panels on the roof to make electricity."
-    ],
-    [
-     172.93,
-     "Well done, shining star! Now practice lesson 3.2 on Camday."
-    ]
-   ],
-   "times": {
-    "3.2-k1": 58.51,
-    "3.2-k2": 154.33
-   },
-   "chapters": [
-    [
-     9.04,
-     "A home made from rubbish"
-    ],
-    [
-     24.78,
-     "New words"
-    ],
-    [
-     45.64,
-     "More new words"
-    ],
-    [
-     54.38,
-     "Quick check"
-    ],
-    [
-     65.69,
-     "Read along: A home made from rubbish"
-    ],
-    [
-     76.24,
-     "Infinitive of purpose; made of / made from"
-    ],
-    [
-     102.66,
-     "Infinitive of purpose; made of / made from"
-    ],
-    [
-     105.88,
-     "Together"
-    ],
-    [
-     135.01,
-     "Spot the mistake"
-    ],
-    [
-     147.85,
-     "Your turn"
-    ],
-    [
-     159.17,
-     "Remember"
-    ]
-   ],
-   "rev": {
-    "3.2-k1": 45.64,
-    "3.2-k2": 135.01
-   },
-   "up": true,
-   "burned": true
-  },
-  "3.3": {
-   "src": "media/mv/e4/b3-3.mp4?v=9227429",
-   "poster": "media/mv/e4/b3-3_poster.jpg",
-   "srt": "media/mv/e4/b3-3.srt",
-   "dur": 180.12,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     2.93,
-     "I'm Mango."
-    ],
-    [
-     3.95,
-     "Stage 4 English."
-    ],
-    [
-     5.57,
+     5.44,
      "Lesson 3.3: Strange buildings."
     ],
     [
-     9.92,
+     9.7,
      "Building A looks like a giant stack of books."
     ],
     [
-     13.86,
+     13.67,
      "Is it a shop?"
     ],
     [
-     15.0,
+     14.81,
      "It can't be a shop, because there are no shop windows."
     ],
     [
-     19.72,
+     19.57,
      "It must be a library!"
     ],
     [
-     22.11,
+     21.98,
      "Museum: a building where you can see old or special things."
     ],
     [
-     27.38,
+     27.14,
      "Library: a building full of books you can borrow."
     ],
     [
-     32.3,
+     31.98,
      "Stadium: a big place where people watch sport."
     ],
     [
-     36.52,
+     36.05,
      "Bridge: it goes over a river so you can cross."
     ],
     [
-     41.29,
+     40.66,
      "Tower: a tall, thin building."
     ],
     [
-     43.97,
+     43.21,
      "Temple: a building where people pray."
     ],
     [
-     47.95,
+     47.01,
      "Quick check."
     ],
     [
-     48.98,
+     48.08,
      "Pause the video and choose."
     ],
     [
-     52.72,
+     51.88,
      "Museum!"
     ],
     [
-     53.38,
+     52.5,
      "Museum means a building where you can see old or special things."
     ],
     [
-     59.97,
+     58.71,
      "Building B is upside down."
     ],
     [
-     62.98,
+     61.81,
      "The roof is on the ground and the door is at the top."
     ],
     [
-     67.63,
+     66.71,
      "It might be a museum, or it could be a fun house for children."
     ],
     [
-     73.43,
+     72.46,
      "Must means I'm sure it is."
     ],
     [
-     75.66,
+     74.77,
      "Might or could means maybe it is."
     ],
     [
-     78.49,
+     77.71,
      "Can't means I'm sure it isn't."
     ],
     [
-     81.61,
+     80.93,
      "Yes/no questions start with is, does or has: Is it tall?"
     ],
     [
-     87.27,
+     86.23,
      "Does it have windows?"
     ],
     [
-     89.58,
+     88.27,
      "For example: It must be a library, look at all the books!"
     ],
     [
-     95.25,
+     93.71,
      "It might be a museum."
     ],
     [
-     97.54,
+     95.97,
      "It can't be a house, it's too big."
     ],
     [
-     100.82,
+     99.17,
      "Let's try together."
     ],
     [
-     102.45,
+     100.88,
      "There are thousands of books."
     ],
     [
-     104.94,
+     103.5,
      "It blank be a library."
     ],
     [
-     110.38,
+     109.04,
      "Must!"
     ],
     [
-     110.86,
+     109.51,
      "There are thousands of books."
     ],
     [
-     113.6,
+     112.26,
      "It must be a library."
     ],
     [
-     116.14,
+     114.81,
      "And this one."
     ],
     [
-     117.25,
+     115.94,
      "It's too small for people."
     ],
     [
-     119.46,
+     118.2,
      "It blank be a stadium."
     ],
     [
-     124.88,
+     123.67,
      "Can't!"
     ],
     [
-     125.41,
+     124.17,
      "It's too small for people."
     ],
     [
-     127.72,
+     126.36,
      "It can't be a stadium."
     ],
     [
-     130.23,
+     128.76,
      "Leo writes: I'm not sure."
     ],
     [
-     132.31,
+     130.95,
      "It must be a museum or a school."
     ],
     [
-     134.98,
+     133.75,
      "Can you spot the mistake?"
     ],
     [
-     140.62,
+     139.48,
      "We need might."
     ],
     [
-     141.88,
+     140.68,
      "I'm not sure."
     ],
     [
-     143.05,
+     141.79,
      "It might be a museum or a school."
     ],
     [
-     146.56,
+     145.16,
      "Now think about Guess the building."
     ],
     [
-     149.66,
+     148.09,
      "Pause the video and choose."
     ],
     [
-     153.44,
+     151.75,
      "A stack of books!"
     ],
     [
-     155.01,
+     153.17,
      "A giant stack of books."
     ],
     [
-     157.68,
+     155.65,
      "Let's remember."
     ],
     [
-     158.99,
+     156.97,
      "Must means I'm sure it is."
     ],
     [
-     161.25,
+     159.26,
      "Might or could means maybe it is."
     ],
     [
-     164.12,
+     162.17,
      "Can't means I'm sure it isn't."
     ],
     [
-     167.28,
+     165.36,
      "For example: It must be a library, look at all the books!"
     ],
     [
-     172.57,
+     170.68,
      "Well done, shining star! Now practice lesson 3.3 on Camday."
     ]
    ],
    "times": {
-    "3.3-k1": 51.67,
-    "3.3-k2": 152.39
+    "3.3-k1": 50.83,
+    "3.3-k2": 150.7
    },
    "chapters": [
     [
-     9.67,
+     9.45,
      "Guess the building!"
     ],
     [
-     21.86,
+     21.73,
      "New words"
     ],
     [
-     41.03,
+     40.41,
      "More new words"
     ],
     [
-     47.7,
+     46.76,
      "Quick check"
     ],
     [
-     59.73,
+     58.46,
      "Read along: Guess the building!"
     ],
     [
-     73.17,
+     72.21,
      "Modals of possibility; yes/no questions"
     ],
     [
-     97.29,
+     95.72,
      "Modals of possibility; yes/no questions"
     ],
     [
-     100.57,
+     98.92,
      "Together"
     ],
     [
-     129.98,
+     114.56,
+     "Together"
+    ],
+    [
+     128.51,
      "Spot the mistake"
     ],
     [
-     146.31,
+     144.91,
      "Your turn"
     ],
     [
-     157.43,
+     155.4,
      "Remember"
     ]
    ],
    "rev": {
-    "3.3-k1": 41.03,
-    "3.3-k2": 129.98
+    "3.3-k1": 40.41,
+    "3.3-k2": 128.51
    },
    "up": true,
    "burned": true
@@ -203764,541 +203772,549 @@
    "burned": true
   },
   "3.5": {
-   "src": "media/mv/e4/b3-5.mp4?v=8840697",
+   "src": "media/mv/e4/b3-5.mp4?v=8757624",
    "poster": "media/mv/e4/b3-5_poster.jpg",
    "srt": "media/mv/e4/b3-5.srt",
-   "dur": 176.16,
+   "dur": 174.64,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.87,
+     2.85,
      "I'm Mango."
     ],
     [
-     3.86,
+     3.83,
      "Stage 4 English."
     ],
     [
-     5.44,
+     5.39,
      "Lesson 3.5: The house in the hill."
     ],
     [
-     10.1,
+     10.02,
      "Every summer, Pablo visits his grandmother, Abuela Rosa, in a small village in the south of Spain."
     ],
     [
-     18.88,
+     18.6,
      "Her house is very unusual: it is built inside a hill!"
     ],
     [
-     24.18,
+     23.8,
      "Cave: a big hole in the side of a hill or a mountain."
     ],
     [
-     28.57,
+     28.27,
      "Door: you open it to go into a room or a house."
     ],
     [
-     33.02,
+     32.79,
      "Window: a glass part of a wall that lets light in."
     ],
     [
-     37.36,
+     37.17,
      "Chimney: a pipe on a roof that takes smoke out of a house."
     ],
     [
-     42.94,
+     42.79,
      "Kitchen: the room where you cook."
     ],
     [
-     45.82,
+     45.69,
      "Village: a very small town."
     ],
     [
-     48.73,
+     48.61,
      "Quick check."
     ],
     [
-     49.79,
+     49.67,
      "Pause the video and choose."
     ],
     [
-     53.57,
+     53.43,
      "Cave!"
     ],
     [
-     54.0,
+     53.87,
      "Cave means a big hole in the side of a hill or a mountain."
     ],
     [
-     59.56,
+     59.43,
      "From the outside, you can only see a white wall, a blue door, two windows and a tall white chimney on top of the hill."
     ],
     [
-     70.26,
+     69.81,
      "'Is it dark inside?' Pablo asked on his first visit."
     ],
     [
-     75.13,
+     74.68,
      "'No, it isn't,' laughed Abuela."
     ],
     [
-     78.28,
+     77.98,
      "'Come and see.'"
     ],
     [
-     80.2,
+     79.73,
      "With be: Is it dark?"
     ],
     [
-     82.71,
+     82.17,
      "Are the rooms cold?"
     ],
     [
-     84.88,
+     84.23,
      "With other verbs: Does she live here?"
     ],
     [
-     88.51,
+     87.87,
      "Do they cook inside?"
     ],
     [
-     90.97,
+     90.2,
      "With have: Does it have windows?"
     ],
     [
-     94.51,
+     93.37,
      "Answer: Yes, it is."
     ],
     [
-     95.89,
+     94.88,
      "Or No, it doesn't."
     ],
     [
-     97.76,
+     96.87,
      "For example: Is the house warm?"
     ],
     [
-     100.52,
+     99.39,
      "Yes, it is."
     ],
     [
-     102.05,
+     100.83,
      "Does it have a garden?"
     ],
     [
-     103.77,
+     102.56,
      "No, it doesn't."
     ],
     [
-     105.49,
+     104.29,
      "Let's try together."
     ],
     [
-     107.18,
+     105.94,
      "Blank the house cool in summer?"
     ],
     [
-     109.94,
+     108.65,
      "Yes, it is."
     ],
     [
-     114.47,
+     113.16,
      "Is!"
     ],
     [
-     114.73,
+     113.41,
      "Is the house cool in summer?"
     ],
     [
-     117.08,
+     115.79,
      "Yes, it is."
     ],
     [
-     118.55,
+     117.27,
      "And this one."
     ],
     [
-     119.71,
+     118.4,
      "Blank Abuela live in a cave?"
     ],
     [
-     122.19,
+     120.85,
      "Yes, she does."
     ],
     [
-     126.98,
+     125.62,
      "Does!"
     ],
     [
-     127.43,
+     126.08,
      "Does Abuela live in a cave?"
     ],
     [
-     129.86,
+     128.56,
      "Yes, she does."
     ],
     [
-     131.67,
+     130.39,
      "Leo writes: Do the rooms dark?"
     ],
     [
-     134.25,
+     133.01,
      "No, they aren't."
     ],
     [
-     135.63,
+     134.4,
      "Can you spot the mistake?"
     ],
     [
-     141.33,
+     140.13,
      "We need Are."
     ],
     [
-     142.45,
+     141.24,
      "Are the rooms dark?"
     ],
     [
-     144.23,
+     142.99,
      "No, they aren't."
     ],
     [
-     146.27,
+     145.02,
      "Now think about Abuela's house in the hill."
     ],
     [
-     150.01,
+     148.79,
      "Pause the video and choose."
     ],
     [
-     153.75,
+     152.56,
      "In a village in the south of Spain!"
     ],
     [
-     156.7,
+     155.53,
      "In a small village in the south of Spain."
     ],
     [
-     160.71,
+     159.57,
      "Let's remember."
     ],
     [
-     162.08,
+     160.79,
      "With be: Is it dark?"
     ],
     [
-     164.45,
+     162.97,
      "For example: Is the house warm?"
     ],
     [
-     167.21,
+     165.63,
      "Yes, it is."
     ],
     [
-     168.74,
+     167.13,
      "Well done, shining star! Now practice lesson 3.5 on Camday."
     ]
    ],
    "times": {
-    "3.5-k1": 52.52,
-    "3.5-k2": 152.7
+    "3.5-k1": 52.38,
+    "3.5-k2": 151.51
    },
    "chapters": [
     [
-     9.85,
+     9.77,
      "Abuela's house in the hill"
     ],
     [
-     23.93,
+     23.55,
      "New words"
     ],
     [
-     42.69,
+     42.54,
      "More new words"
     ],
     [
-     48.48,
+     48.37,
      "Quick check"
     ],
     [
-     59.31,
+     59.18,
      "Read along: Abuela's house in the hill"
     ],
     [
-     79.95,
+     79.48,
      "Yes/no questions with be, do and have"
     ],
     [
-     97.51,
+     96.62,
      "Yes/no questions with be, do and have"
     ],
     [
-     105.24,
+     104.04,
      "Together"
     ],
     [
-     131.42,
+     117.02,
+     "Together"
+    ],
+    [
+     130.15,
      "Spot the mistake"
     ],
     [
-     146.02,
+     144.77,
      "Your turn"
     ],
     [
-     160.46,
+     159.32,
      "Remember"
     ]
    ],
    "rev": {
-    "3.5-k1": 42.69,
-    "3.5-k2": 131.42
+    "3.5-k1": 42.54,
+    "3.5-k2": 130.15
    },
    "up": true,
    "burned": true
   },
   "4.2": {
-   "src": "media/mv/e4/b4-2.mp4?v=8559045",
+   "src": "media/mv/e4/b4-2.mp4?v=8569731",
    "poster": "media/mv/e4/b4-2_poster.jpg",
    "srt": "media/mv/e4/b4-2.srt",
-   "dur": 169.16,
+   "dur": 170.08,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.9,
+     2.92,
      "I'm Mango."
     ],
     [
-     3.91,
+     3.94,
      "Stage 4 English."
     ],
     [
-     5.51,
+     5.55,
      "Lesson 4.2: All about chocolate."
     ],
     [
-     10.02,
+     10.09,
      "Chocolate is made from cacao beans."
     ],
     [
-     13.17,
+     13.26,
      "Cacao trees are grown in hot, wet countries near the equator, like Ghana and Nigeria."
     ],
     [
-     21.39,
+     21.51,
      "Bean: a seed that grows in a pod."
     ],
     [
-     24.36,
+     24.5,
      "Tree: a tall plant with a trunk and branches."
     ],
     [
-     28.97,
+     29.13,
      "Factory: a building where things are made by machines."
     ],
     [
-     33.71,
+     34.03,
      "Sugar: a sweet white powder."
     ],
     [
-     36.72,
+     37.12,
      "Milk: a white drink from cows."
     ],
     [
-     39.5,
+     39.92,
      "Farmer: a person who grows food or keeps animals."
     ],
     [
-     44.59,
+     45.04,
      "Quick check."
     ],
     [
-     45.6,
+     46.07,
      "Pause the video and choose."
     ],
     [
-     49.26,
+     49.79,
      "Bean!"
     ],
     [
-     49.73,
+     50.24,
      "Bean means a seed that grows in a pod."
     ],
     [
-     53.81,
+     54.23,
      "First, the big pods are cut from the trees."
     ],
     [
-     57.87,
+     58.54,
      "Then the beans are taken out and left for about a week."
     ],
     [
-     62.99,
+     63.63,
      "After that, the beans are dried in the sun."
     ],
     [
-     66.86,
+     67.82,
      "Use is or are plus past participle to say what happens to something in a process."
     ],
     [
-     74.42,
+     75.49,
      "We don't always say who does it."
     ],
     [
-     77.87,
+     78.54,
      "Regular verbs: picked, dried, mixed."
     ],
     [
-     81.91,
+     82.52,
      "Irregular: made, grown, sold."
     ],
     [
-     84.97,
+     85.54,
      "For example: Cacao beans are grown in hot countries."
     ],
     [
-     90.17,
+     90.72,
      "The chocolate is mixed with sugar."
     ],
     [
-     93.41,
+     94.07,
      "Let's try together."
     ],
     [
-     95.09,
+     95.79,
      "Cacao trees blank grown in hot, wet countries."
     ],
     [
-     102.7,
+     103.51,
      "Are!"
     ],
     [
-     103.05,
+     103.85,
      "Cacao trees are grown in hot, wet countries."
     ],
     [
-     107.48,
+     108.14,
      "And this one."
     ],
     [
-     108.62,
+     109.25,
      "The pods blank cut from the trees by hand."
     ],
     [
-     115.87,
+     116.4,
      "Are!"
     ],
     [
-     116.2,
+     116.74,
      "The pods are cut from the trees by hand."
     ],
     [
-     120.04,
+     120.76,
      "Noor writes: The beans are dry in the sun for a week."
     ],
     [
-     124.62,
+     125.57,
      "Can you spot the mistake?"
     ],
     [
-     130.33,
+     131.38,
      "We need dried."
     ],
     [
-     131.61,
+     132.52,
      "The beans are dried in the sun for a week."
     ],
     [
-     135.98,
+     136.47,
      "Now think about From bean to bar."
     ],
     [
-     138.81,
+     139.39,
      "Pause the video and choose."
     ],
     [
-     142.53,
+     143.18,
      "Cacao beans!"
     ],
     [
-     143.59,
+     144.28,
      "Chocolate is made from cacao beans."
     ],
     [
-     147.24,
+     148.06,
      "Let's remember."
     ],
     [
-     148.6,
+     149.44,
      "Use is or are plus past participle to say what happens to something in a process."
     ],
     [
-     156.46,
+     157.42,
      "For example: Cacao beans are grown in hot countries."
     ],
     [
-     161.62,
+     162.57,
      "Well done, shining star! Now practice lesson 4.2 on Camday."
     ]
    ],
    "times": {
-    "4.2-k1": 48.21,
-    "4.2-k2": 141.48
+    "4.2-k1": 48.74,
+    "4.2-k2": 142.13
    },
    "chapters": [
     [
-     9.77,
+     9.84,
      "From bean to bar"
     ],
     [
-     21.14,
+     21.26,
      "New words"
     ],
     [
-     36.47,
+     36.87,
      "More new words"
     ],
     [
-     44.34,
+     44.79,
      "Quick check"
     ],
     [
-     53.56,
+     53.98,
      "Read along: From bean to bar"
     ],
     [
-     66.61,
+     67.58,
      "Present passive"
     ],
     [
-     89.92,
+     90.47,
      "Present passive"
     ],
     [
-     93.16,
+     93.82,
      "Together"
     ],
     [
-     119.79,
+     107.89,
+     "Together"
+    ],
+    [
+     120.51,
      "Spot the mistake"
     ],
     [
-     135.73,
+     136.22,
      "Your turn"
     ],
     [
-     146.99,
+     147.81,
      "Remember"
     ]
    ],
    "rev": {
-    "4.2-k1": 36.47,
-    "4.2-k2": 119.79
+    "4.2-k1": 36.87,
+    "4.2-k2": 120.51
    },
    "up": true,
    "burned": true
@@ -205292,501 +205308,509 @@
    "burned": true
   },
   "5.3": {
-   "src": "media/mv/e4/b5-3.mp4?v=9050051",
+   "src": "media/mv/e4/b5-3.mp4?v=9046140",
    "poster": "media/mv/e4/b5-3_poster.jpg",
    "srt": "media/mv/e4/b5-3.srt",
-   "dur": 179.16,
+   "dur": 179.28,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.91,
+     2.89,
      "I'm Mango."
     ],
     [
-     3.91,
+     3.88,
      "Stage 4 English."
     ],
     [
-     5.51,
+     5.47,
      "Lesson 5.3: Telling a story."
     ],
     [
-     9.62,
+     9.56,
      "Last spring, my family camped on a farm near the hills."
     ],
     [
-     14.52,
+     14.35,
      "We cooked sausages on a campfire and told funny stories."
     ],
     [
-     19.52,
+     19.24,
      "Then we went to sleep in our tents."
     ],
     [
-     23.19,
+     22.84,
      "Campsite: a place where people stay in tents."
     ],
     [
-     27.25,
+     26.91,
      "Campfire: a fire outside that people sit around."
     ],
     [
-     32.14,
+     31.79,
      "Tent: a home made of cloth that you can carry."
     ],
     [
-     36.17,
+     35.79,
      "Torch: a small light you carry in your hand."
     ],
     [
-     40.58,
+     40.16,
      "Goat: a farm animal with horns that eats almost anything."
     ],
     [
-     45.29,
+     45.38,
      "Fox: a wild animal with red fur and a long tail."
     ],
     [
-     49.8,
+     50.32,
      "Quick check."
     ],
     [
-     50.84,
+     51.44,
      "Pause the video and choose."
     ],
     [
-     54.56,
+     55.36,
      "Campsite!"
     ],
     [
-     55.34,
+     56.17,
      "Campsite means a place where people stay in tents."
     ],
     [
-     60.2,
+     61.17,
      "At midnight, I heard a noise: crunch, crunch, crunch."
     ],
     [
-     65.31,
+     66.14,
      "I woke up my sister, Mia."
     ],
     [
-     67.63,
+     68.62,
      "She turned on her torch, and we looked out of the tent very slowly."
     ],
     [
-     73.9,
+     74.41,
      "Regular verbs add -ed: walk becomes walked, stop becomes stopped, hurry becomes hurried."
     ],
     [
-     82.61,
+     82.96,
      "Irregular verbs change: see becomes saw, run becomes ran, hear becomes heard, eat becomes ate, wake becomes woke."
     ],
     [
-     93.44,
+     93.64,
      "Negative: didn't plus verb."
     ],
     [
-     96.54,
+     96.67,
      "For example: We camped on a farm."
     ],
     [
-     99.75,
+     100.2,
      "In the night, I heard a noise."
     ],
     [
-     102.62,
+     103.18,
      "We didn't sleep much."
     ],
     [
-     105.1,
+     105.7,
      "Let's try together."
     ],
     [
-     106.74,
+     107.36,
      "Last spring we blank on a farm near the hills."
     ],
     [
-     114.26,
+     114.91,
      "Camped!"
     ],
     [
-     114.87,
+     115.51,
      "Last spring we camped on a farm near the hills."
     ],
     [
-     119.51,
+     120.04,
      "And this one."
     ],
     [
-     120.6,
+     121.1,
      "In the night, I blank a strange noise outside."
     ],
     [
-     128.0,
+     128.38,
      "Heard!"
     ],
     [
-     128.52,
+     128.89,
      "In the night, I heard a strange noise outside."
     ],
     [
-     133.08,
+     133.41,
      "Leo writes: I waked up my sister."
     ],
     [
-     135.94,
+     136.23,
      "Can you spot the mistake?"
     ],
     [
-     141.66,
+     141.92,
      "We need woke."
     ],
     [
-     142.85,
+     143.08,
      "I woke up my sister."
     ],
     [
-     145.24,
+     145.41,
      "Now think about The midnight visitor."
     ],
     [
-     148.53,
+     148.76,
      "Pause the video and choose."
     ],
     [
-     152.34,
+     152.6,
      "On a farm near the hills!"
     ],
     [
-     154.4,
+     154.76,
      "My family camped on a farm near the hills."
     ],
     [
-     158.4,
+     158.94,
      "Let's remember."
     ],
     [
-     159.78,
+     160.3,
      "Regular verbs add -ed: walk becomes walked, stop becomes stopped, hurry becomes hurried."
     ],
     [
-     168.39,
+     168.81,
      "For example: We camped on a farm."
     ],
     [
-     171.68,
+     172.05,
      "Well done, shining star! Now practice lesson 5.3 on Camday."
     ]
    ],
    "times": {
-    "5.3-k1": 53.51,
-    "5.3-k2": 151.29
+    "5.3-k1": 54.31,
+    "5.3-k2": 151.55
    },
    "chapters": [
     [
-     9.37,
+     9.31,
      "The midnight visitor"
     ],
     [
-     22.93,
+     22.59,
      "New words"
     ],
     [
-     40.33,
+     39.91,
      "More new words"
     ],
     [
-     49.55,
+     50.07,
      "Quick check"
     ],
     [
-     59.95,
+     60.92,
      "Read along: The midnight visitor"
     ],
     [
-     73.65,
+     74.16,
      "Past simple, regular and irregular"
     ],
     [
-     99.5,
+     99.95,
      "Past simple, regular and irregular"
     ],
     [
-     104.85,
+     105.45,
      "Together"
     ],
     [
-     132.83,
+     119.79,
+     "Together"
+    ],
+    [
+     133.16,
      "Spot the mistake"
     ],
     [
-     144.99,
+     145.16,
      "Your turn"
     ],
     [
-     158.15,
+     158.69,
      "Remember"
     ]
    ],
    "rev": {
-    "5.3-k1": 40.33,
-    "5.3-k2": 132.83
+    "5.3-k1": 39.91,
+    "5.3-k2": 133.16
    },
    "up": true,
    "burned": true
   },
   "5.5": {
-   "src": "media/mv/e4/b5-5.mp4?v=9076813",
+   "src": "media/mv/e4/b5-5.mp4?v=9023109",
    "poster": "media/mv/e4/b5-5_poster.jpg",
    "srt": "media/mv/e4/b5-5.srt",
-   "dur": 183.04,
+   "dur": 181.64,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.88,
+     2.92,
      "I'm Mango."
     ],
     [
-     3.87,
+     3.93,
      "Stage 4 English."
     ],
     [
-     5.46,
+     5.55,
      "Lesson 5.5: The rain seed."
     ],
     [
-     9.33,
+     9.47,
      "Long ago, it stopped raining in the village of Lumo."
     ],
     [
-     13.98,
+     14.08,
      "The rice fields turned brown and the well was almost empty."
     ],
     [
-     19.24,
+     19.3,
      "An old woman told the children about a magic seed on top of Cloud Mountain."
     ],
     [
-     25.94,
+     25.95,
      "'Plant it,' she said, 'and the rain will come back.'"
     ],
     [
-     31.13,
+     31.1,
      "Seed: a small thing that a plant grows from."
     ],
     [
-     35.2,
+     35.1,
      "Mountain: a very high hill."
     ],
     [
-     38.25,
+     38.1,
      "Valley: low land between two mountains."
     ],
     [
-     41.68,
+     41.59,
      "Bridge: it goes over a river so you can cross."
     ],
     [
-     46.28,
+     46.26,
      "Monkey: a clever animal that lives in trees."
     ],
     [
-     50.38,
+     50.0,
      "Explorer: a person who travels to find new places."
     ],
     [
-     55.59,
+     54.79,
      "Quick check."
     ],
     [
-     56.68,
+     55.87,
      "Pause the video and choose."
     ],
     [
-     60.53,
+     59.7,
      "Seed!"
     ],
     [
-     61.0,
+     60.17,
      "Seed means a small thing that a plant grows from."
     ],
     [
-     66.16,
+     65.31,
      "Two children decided to go."
     ],
     [
-     69.01,
+     68.13,
      "Kiri could climb anything, and Jun could read the stars."
     ],
     [
-     74.49,
+     73.62,
      "A small monkey called Pip went with them, because Pip could smell water from far away."
     ],
     [
-     82.56,
+     81.68,
      "Use could plus verb for ability in the past: She could climb very fast."
     ],
     [
-     89.43,
+     88.81,
      "Negative: couldn't."
     ],
     [
-     91.97,
+     91.35,
      "Question: Could you see it?"
     ],
     [
-     95.01,
+     94.19,
      "Could is the same for every person."
     ],
     [
-     98.45,
+     97.73,
      "For example: Kiri could climb trees."
     ],
     [
-     102.4,
+     101.67,
      "The villagers couldn't find any water."
     ],
     [
-     106.21,
+     105.54,
      "Let's try together."
     ],
     [
-     107.89,
+     107.23,
      "Long ago, Kiri blank climb the tallest trees."
     ],
     [
-     115.43,
+     114.79,
      "Could!"
     ],
     [
-     115.99,
+     115.32,
      "Long ago, Kiri could climb the tallest trees."
     ],
     [
-     120.74,
+     119.91,
      "And this one."
     ],
     [
-     121.9,
+     121.05,
      "The farmers blank grow any rice without rain."
     ],
     [
-     129.45,
+     128.56,
      "Couldn't!"
     ],
     [
-     130.26,
+     129.35,
      "The farmers couldn't grow any rice without rain."
     ],
     [
-     135.1,
+     134.12,
      "Leo writes: Can't you see the mountain from the village?"
     ],
     [
-     139.96,
+     138.82,
      "Can you spot the mistake?"
     ],
     [
-     145.68,
+     144.47,
      "We need Could."
     ],
     [
-     146.79,
+     145.68,
      "Could you see the mountain from the village?"
     ],
     [
-     150.81,
+     150.04,
      "Now think about The rain seed."
     ],
     [
-     153.42,
+     152.67,
      "Pause the video and choose."
     ],
     [
-     157.17,
+     156.44,
      "It stopped raining!"
     ],
     [
-     158.89,
+     158.12,
      "It stopped raining in the village of Lumo."
     ],
     [
-     163.25,
+     162.39,
      "Let's remember."
     ],
     [
-     164.59,
+     163.72,
      "Use could plus verb for ability in the past: She could climb very fast."
     ],
     [
-     171.51,
+     170.59,
      "For example: Kiri could climb trees."
     ],
     [
-     175.45,
+     174.48,
      "Well done, shining star! Now practice lesson 5.5 on Camday."
     ]
    ],
    "times": {
-    "5.5-k1": 59.48,
-    "5.5-k2": 156.12
+    "5.5-k1": 58.65,
+    "5.5-k2": 155.39
    },
    "chapters": [
     [
-     9.08,
+     9.22,
      "The rain seed"
     ],
     [
-     30.88,
+     30.85,
      "New words"
     ],
     [
-     46.03,
+     46.01,
      "More new words"
     ],
     [
-     55.34,
+     54.54,
      "Quick check"
     ],
     [
-     65.91,
+     65.06,
      "Read along: The rain seed"
     ],
     [
-     82.31,
+     81.43,
      "could / couldn't"
     ],
     [
-     102.15,
+     101.42,
      "could / couldn't"
     ],
     [
-     105.96,
+     105.29,
      "Together"
     ],
     [
-     134.85,
+     119.66,
+     "Together"
+    ],
+    [
+     133.87,
      "Spot the mistake"
     ],
     [
-     150.56,
+     149.79,
      "Your turn"
     ],
     [
-     163.0,
+     162.14,
      "Remember"
     ]
    ],
    "rev": {
-    "5.5-k1": 46.03,
-    "5.5-k2": 134.85
+    "5.5-k1": 46.01,
+    "5.5-k2": 133.87
    },
    "up": true,
    "burned": true
@@ -206040,10 +206064,10 @@
    "burned": true
   },
   "6.2": {
-   "src": "media/mv/e4/b6-2.mp4?v=8704318",
+   "src": "media/mv/e4/b6-2.mp4?v=8686097",
    "poster": "media/mv/e4/b6-2_poster.jpg",
    "srt": "media/mv/e4/b6-2.srt",
-   "dur": 173.52,
+   "dur": 172.36,
    "captions": [
     [
      0.6,
@@ -206066,165 +206090,165 @@
      "Every day, thousands of children walk or cycle to school."
     ],
     [
-     14.16,
+     14.24,
      "Most roads are busy, so you should always be careful."
     ],
     [
-     19.37,
+     19.53,
      "Traffic light: red, yellow and green lights for cars."
     ],
     [
-     24.05,
+     24.18,
      "Helmet: a hard hat that keeps your head safe."
     ],
     [
-     28.58,
+     28.67,
      "Road: cars, buses and bikes drive on it."
     ],
     [
-     32.08,
+     32.21,
      "Car: it has four wheels and you drive it."
     ],
     [
-     36.22,
+     36.38,
      "Bike: it has two wheels and you ride it."
     ],
     [
-     39.6,
+     39.98,
      "Motorbike: a bike with an engine."
     ],
     [
-     42.94,
+     43.49,
      "Quick check."
     ],
     [
-     44.08,
+     44.55,
      "Pause the video and choose."
     ],
     [
-     48.05,
+     48.35,
      "Traffic light!"
     ],
     [
-     49.36,
+     49.58,
      "Traffic light means red, yellow and green lights for cars."
     ],
     [
-     55.34,
+     55.23,
      "When you cross the road, you should stop, look left and right, and listen."
     ],
     [
-     62.14,
+     62.2,
      "You should use a crossing or the traffic lights."
     ],
     [
-     66.8,
+     66.93,
      "You shouldn't run between parked cars."
     ],
     [
-     70.58,
+     70.78,
      "Use should plus verb for good advice: You should wear a helmet."
     ],
     [
-     76.61,
+     77.06,
      "Use shouldn't plus verb for bad ideas: You shouldn't run across the road."
     ],
     [
-     83.56,
+     84.02,
      "Should is the same for every person."
     ],
     [
-     87.19,
+     87.55,
      "For example: You should look left and right."
     ],
     [
-     91.54,
+     91.85,
      "Children shouldn't play near the road."
     ],
     [
-     95.43,
+     95.52,
      "Let's try together."
     ],
     [
-     97.03,
+     97.18,
      "You blank always wear a helmet on your bike."
     ],
     [
-     104.29,
+     104.58,
      "Should!"
     ],
     [
-     104.89,
+     105.2,
      "You should always wear a helmet on your bike."
     ],
     [
-     109.31,
+     109.71,
      "And this one."
     ],
     [
-     110.4,
+     110.79,
      "You blank cross when the light is red."
     ],
     [
-     117.13,
+     117.5,
      "Shouldn't!"
     ],
     [
-     118.01,
+     118.38,
      "You shouldn't cross when the light is red."
     ],
     [
-     122.24,
+     122.63,
      "Noor writes: Children should wearing bright clothes at night."
     ],
     [
-     127.76,
+     127.99,
      "Can you spot the mistake?"
     ],
     [
-     133.57,
+     133.73,
      "We need wear."
     ],
     [
-     134.76,
+     134.85,
      "Children should wear bright clothes at night."
     ],
     [
-     139.4,
+     139.27,
      "Now think about Stay safe on the road."
     ],
     [
-     142.89,
+     142.63,
      "Pause the video and choose."
     ],
     [
-     146.77,
+     146.42,
      "Most roads are busy!"
     ],
     [
-     148.61,
+     148.17,
      "Most roads are busy, so you should always be careful."
     ],
     [
-     154.01,
+     153.35,
      "Let's remember."
     ],
     [
-     155.36,
+     154.69,
      "Use should plus verb for good advice: You should wear a helmet."
     ],
     [
-     161.56,
+     160.86,
      "For example: You should look left and right."
     ],
     [
-     166.2,
+     164.79,
      "Well done, shining star! Now practice lesson 6.2 on Camday."
     ]
    ],
    "times": {
-    "6.2-k1": 47.0,
-    "6.2-k2": 145.72
+    "6.2-k1": 47.3,
+    "6.2-k2": 145.37
    },
    "chapters": [
     [
@@ -206232,49 +206256,53 @@
      "Stay safe on the road"
     ],
     [
-     19.12,
+     19.28,
      "New words"
     ],
     [
-     35.97,
+     36.13,
      "More new words"
     ],
     [
-     42.69,
+     43.24,
      "Quick check"
     ],
     [
-     55.09,
+     54.98,
      "Read along: Stay safe on the road"
     ],
     [
-     70.33,
+     70.53,
      "should / shouldn't"
     ],
     [
-     91.29,
+     91.59,
      "should / shouldn't"
     ],
     [
-     95.18,
+     95.27,
      "Together"
     ],
     [
-     121.99,
+     109.46,
+     "Together"
+    ],
+    [
+     122.38,
      "Spot the mistake"
     ],
     [
-     139.15,
+     139.02,
      "Your turn"
     ],
     [
-     153.76,
+     153.1,
      "Remember"
     ]
    ],
    "rev": {
-    "6.2-k1": 35.97,
-    "6.2-k2": 121.99
+    "6.2-k1": 36.13,
+    "6.2-k2": 122.38
    },
    "up": true,
    "burned": true
@@ -206548,261 +206576,265 @@
    "burned": true
   },
   "6.3": {
-   "src": "media/mv/e4/b6-3.mp4?v=9178767",
+   "src": "media/mv/e4/b6-3.mp4?v=9183114",
    "poster": "media/mv/e4/b6-3_poster.jpg",
    "srt": "media/mv/e4/b6-3.srt",
-   "dur": 181.92,
+   "dur": 180.84,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.86,
+     2.89,
      "I'm Mango."
     ],
     [
-     3.84,
+     3.89,
      "Stage 4 English."
     ],
     [
-     5.41,
+     5.49,
      "Lesson 6.3: Finding your way."
     ],
     [
-     9.56,
+     9.68,
      "Tourist: Excuse me."
     ],
     [
-     11.28,
+     11.31,
      "How do I get to the science museum?"
     ],
     [
-     14.45,
+     14.31,
      "Mia: It's not far."
     ],
     [
-     16.08,
+     15.85,
      "You're in Market Square now."
     ],
     [
-     18.61,
+     18.25,
      "Go out of the square and walk along River Street."
     ],
     [
-     23.59,
+     22.99,
      "Map: a picture that shows where places are."
     ],
     [
-     27.59,
+     26.84,
      "Museum: a building where you can see old or special things."
     ],
     [
-     33.63,
+     32.67,
      "Park: a big green place with trees where people walk and play."
     ],
     [
-     39.22,
+     38.11,
      "Station: where trains stop."
     ],
     [
-     42.21,
+     41.03,
      "Bridge: it goes over a river so you can cross."
     ],
     [
-     46.26,
+     45.05,
      "Market: a place where people buy and sell things outside."
     ],
     [
-     51.84,
+     50.59,
      "Quick check."
     ],
     [
-     52.95,
+     51.63,
      "Pause the video and choose."
     ],
     [
-     56.86,
+     55.37,
      "Map!"
     ],
     [
-     57.24,
+     55.75,
      "Map means a picture that shows where places are."
     ],
     [
-     62.32,
+     60.84,
      "Mia: Walk past the station and go across the bridge."
     ],
     [
-     67.74,
+     66.22,
      "Then turn left."
     ],
     [
-     69.97,
+     68.37,
      "Go up the hill towards the big park."
     ],
     [
-     73.48,
+     71.7,
      "Use these words to give directions: go along or across or over or past or up or down or out of or towards."
     ],
     [
-     82.74,
+     81.06,
      "Turn left or turn right."
     ],
     [
-     85.38,
+     83.73,
      "It's on the left or on the right or opposite or next to."
     ],
     [
-     90.66,
+     88.84,
      "For example: Go along River Street and turn left."
     ],
     [
-     95.75,
+     93.86,
      "Walk across the bridge."
     ],
     [
-     98.26,
+     96.64,
      "The museum is on the right."
     ],
     [
-     100.98,
+     99.31,
      "Let's try together."
     ],
     [
-     102.61,
+     100.94,
      "Walk blank the bridge to the other side of the river."
     ],
     [
-     110.71,
+     109.04,
      "Across!"
     ],
     [
-     111.28,
+     109.64,
      "Walk across the bridge to the other side of the river."
     ],
     [
-     116.22,
+     114.84,
      "And this one."
     ],
     [
-     117.33,
+     115.96,
      "Go blank Main Street until you see the park."
     ],
     [
-     124.64,
+     123.31,
      "Along!"
     ],
     [
-     125.15,
+     123.82,
      "Go along Main Street until you see the park."
     ],
     [
-     129.45,
+     128.11,
      "Noor writes: Turn leftly at the traffic lights."
     ],
     [
-     133.65,
+     132.34,
      "Can you spot the mistake?"
     ],
     [
-     139.43,
+     138.15,
      "We need left."
     ],
     [
-     140.66,
+     139.38,
      "Turn left at the traffic lights."
     ],
     [
-     144.25,
+     142.96,
      "Now think about How do I get to the museum."
     ],
     [
-     148.03,
+     146.73,
      "Pause the video and choose."
     ],
     [
-     151.8,
+     150.5,
      "In Market Square!"
     ],
     [
-     153.3,
+     151.99,
      "You're in Market Square now."
     ],
     [
-     156.32,
+     155.0,
      "Let's remember."
     ],
     [
-     157.65,
+     156.34,
      "Use these words to give directions: go along or across or over or past or up or down or out of or towards."
     ],
     [
-     167.07,
+     165.78,
      "Turn left or turn right."
     ],
     [
-     169.75,
+     168.47,
      "For example: Go along River Street and turn left."
     ],
     [
-     174.47,
+     173.24,
      "Well done, shining star! Now practice lesson 6.3 on Camday."
     ]
    ],
    "times": {
-    "6.3-k1": 55.81,
-    "6.3-k2": 150.75
+    "6.3-k1": 54.32,
+    "6.3-k2": 149.45
    },
    "chapters": [
     [
-     9.31,
+     9.43,
      "How do I get to the museum?"
     ],
     [
-     23.34,
+     22.74,
      "New words"
     ],
     [
-     41.96,
+     40.78,
      "More new words"
     ],
     [
-     51.59,
+     50.34,
      "Quick check"
     ],
     [
-     62.07,
+     60.59,
      "Read along: How do I get to the museum?"
     ],
     [
-     73.23,
+     71.45,
      "Prepositions of direction"
     ],
     [
-     98.01,
+     96.39,
      "Prepositions of direction"
     ],
     [
-     100.73,
+     99.06,
      "Together"
     ],
     [
-     129.2,
+     114.59,
+     "Together"
+    ],
+    [
+     127.86,
      "Spot the mistake"
     ],
     [
-     144.0,
+     142.71,
      "Your turn"
     ],
     [
-     156.06,
+     154.75,
      "Remember"
     ]
    ],
    "rev": {
-    "6.3-k1": 41.96,
-    "6.3-k2": 129.2
+    "6.3-k1": 40.78,
+    "6.3-k2": 127.86
    },
    "up": true,
    "burned": true
@@ -207080,262 +207112,266 @@
    "burned": true
   },
   "7.1": {
-   "src": "media/mv/e4/b7-1.mp4?v=8784586",
+   "src": "media/mv/e4/b7-1.mp4?v=8870269",
    "poster": "media/mv/e4/b7-1_poster.jpg",
    "srt": "media/mv/e4/b7-1.srt",
-   "dur": 169.76,
+   "dur": 169.12,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.86,
+     2.91,
      "I'm Mango."
     ],
     [
-     3.85,
+     3.92,
      "Stage 4 English."
     ],
     [
-     5.42,
+     5.53,
      "Lesson 7.1: Weather around the world."
     ],
     [
-     10.37,
+     10.55,
      "Good morning!"
     ],
     [
-     11.53,
+     11.72,
      "Here is the weather for today."
     ],
     [
-     14.21,
+     14.43,
      "In the north, it will be very hot and sunny, with temperatures of up to forty degrees."
     ],
     [
-     21.9,
+     22.17,
      "Drink lots of water and stay in the shade."
     ],
     [
-     26.2,
+     26.51,
      "Sunny: when the sun is shining."
     ],
     [
-     29.03,
+     29.36,
      "Rainy: when it is raining."
     ],
     [
-     31.96,
+     32.3,
      "Windy: when there is a lot of wind."
     ],
     [
-     35.23,
+     35.43,
      "Thunderstorm: a storm with thunder, lightning and heavy rain."
     ],
     [
-     41.48,
+     41.43,
      "Flood: when a lot of water covers the land."
     ],
     [
-     45.41,
+     45.25,
      "Drought: a long time with no rain."
     ],
     [
-     49.06,
+     48.83,
      "Quick check."
     ],
     [
-     50.11,
+     49.95,
      "Pause the video and choose."
     ],
     [
-     53.87,
+     53.89,
      "Sunny!"
     ],
     [
-     54.44,
+     54.47,
      "Sunny means when the sun is shining."
     ],
     [
-     58.44,
+     58.46,
      "In the east, there will be heavy rain and thunderstorms this afternoon."
     ],
     [
-     65.07,
+     64.86,
      "Some rivers might flood, so don't drive near them."
     ],
     [
-     69.95,
+     69.82,
      "Use will plus verb to say what you think happens in the future: It will be sunny tomorrow."
     ],
     [
-     78.31,
+     78.16,
      "Negative: won't."
     ],
     [
-     80.62,
+     80.58,
      "Short form: it'll."
     ],
     [
-     82.95,
+     82.52,
      "Questions: Will it rain?"
     ],
     [
-     85.78,
+     85.27,
      "For example: There will be a thunderstorm tonight."
     ],
     [
-     90.51,
+     90.01,
      "It won't snow this week."
     ],
     [
-     92.96,
+     92.46,
      "Will it be windy?"
     ],
     [
-     94.8,
+     94.72,
      "Let's try together."
     ],
     [
-     96.46,
+     96.34,
      "Tomorrow it blank be very hot in the north."
     ],
     [
-     103.76,
+     103.57,
      "Will!"
     ],
     [
-     104.22,
+     104.03,
      "Tomorrow it will be very hot in the north."
     ],
     [
-     108.64,
+     108.46,
      "And this one."
     ],
     [
-     109.76,
+     109.55,
      "Don't worry, it blank rain at the picnic."
     ],
     [
-     116.85,
+     116.54,
      "Won't!"
     ],
     [
-     117.38,
+     117.08,
      "Don't worry, it won't rain at the picnic."
     ],
     [
-     121.58,
+     121.34,
      "Leo writes: Does it be windy at the beach?"
     ],
     [
-     125.22,
+     125.0,
      "Can you spot the mistake?"
     ],
     [
-     130.94,
+     130.73,
      "We need Will."
     ],
     [
-     132.13,
+     131.92,
      "Will it be windy at the beach?"
     ],
     [
-     135.44,
+     135.22,
      "Now think about The weather report."
     ],
     [
-     138.55,
+     138.31,
      "Pause the video and choose."
     ],
     [
-     142.36,
+     142.09,
      "Very hot and sunny!"
     ],
     [
-     144.05,
+     143.78,
      "It will be very hot and sunny."
     ],
     [
-     147.26,
+     146.98,
      "Let's remember."
     ],
     [
-     148.6,
+     148.32,
      "Use will plus verb to say what you think happens in the future: It will be sunny tomorrow."
     ],
     [
-     157.18,
+     156.9,
      "For example: There will be a thunderstorm tonight."
     ],
     [
-     162.11,
+     161.54,
      "Well done, shining star! Now practice lesson 7.1 on Camday."
     ]
    ],
    "times": {
-    "7.1-k1": 52.82,
-    "7.1-k2": 141.31
+    "7.1-k1": 52.84,
+    "7.1-k2": 141.04
    },
    "chapters": [
     [
-     10.12,
+     10.3,
      "The weather report"
     ],
     [
-     25.95,
+     26.26,
      "New words"
     ],
     [
-     41.23,
+     41.18,
      "More new words"
     ],
     [
-     48.81,
+     48.58,
      "Quick check"
     ],
     [
-     58.19,
+     58.21,
      "Read along: The weather report"
     ],
     [
-     69.7,
+     69.57,
      "will / won't for predictions"
     ],
     [
-     90.26,
+     89.76,
      "will / won't for predictions"
     ],
     [
-     94.55,
+     94.47,
      "Together"
     ],
     [
-     121.33,
+     108.21,
+     "Together"
+    ],
+    [
+     121.09,
      "Spot the mistake"
     ],
     [
-     135.19,
+     134.97,
      "Your turn"
     ],
     [
-     147.01,
+     146.73,
      "Remember"
     ]
    ],
    "rev": {
-    "7.1-k1": 41.23,
-    "7.1-k2": 121.33
+    "7.1-k1": 41.18,
+    "7.1-k2": 121.09
    },
    "up": true,
    "burned": true
   },
   "7.2": {
-   "src": "media/mv/e4/b7-2.mp4?v=9990090",
+   "src": "media/mv/e4/b7-2.mp4?v=10055486",
    "poster": "media/mv/e4/b7-2_poster.jpg",
    "srt": "media/mv/e4/b7-2.srt",
-   "dur": 194.12,
+   "dur": 195.16,
    "captions": [
     [
      0.6,
@@ -207358,165 +207394,165 @@
      "Australia is the sixth biggest country in the world, and it is also a continent."
     ],
     [
-     17.4,
+     17.39,
      "About 26 million people live there."
     ],
     [
-     20.7,
+     20.68,
      "Most of them live near the coast, in cities like Sydney and Melbourne."
     ],
     [
-     27.84,
+     27.8,
      "Kangaroo: an Australian animal that jumps and carries its baby in a pocket."
     ],
     [
-     34.63,
+     34.52,
      "Koala: an Australian animal that eats leaves and sleeps a lot."
     ],
     [
-     40.8,
+     40.62,
      "Desert: a very dry place with lots of sand."
     ],
     [
-     44.46,
+     44.53,
      "Island: land with water all around it."
     ],
     [
-     48.25,
+     48.54,
      "Sea: a big area of salty water."
     ],
     [
-     51.04,
+     51.34,
      "Rock: a large hard piece of stone."
     ],
     [
-     54.66,
+     54.96,
      "Quick check."
     ],
     [
-     55.68,
+     56.12,
      "Pause the video and choose."
     ],
     [
-     59.39,
+     60.13,
      "Kangaroo!"
     ],
     [
-     60.22,
+     60.96,
      "Kangaroo means an Australian animal that jumps and carries its baby in a pocket."
     ],
     [
-     68.13,
+     68.84,
      "The middle of Australia is called the Outback."
     ],
     [
-     72.71,
+     73.47,
      "It is hot and dry, and there are big deserts like the Great Sandy Desert."
     ],
     [
-     79.5,
+     80.3,
      "Uluru, a giant red rock, is in the Outback."
     ],
     [
-     83.54,
+     84.45,
      "Use the with oceans, seas, rivers, deserts and groups of islands: the Pacific Ocean, the Great Barrier Reef."
     ],
     [
-     93.7,
+     94.58,
      "Don't use the with most countries, cities, single mountains and lakes: Australia, Sydney, Mount Kosciuszko."
     ],
     [
-     104.14,
+     104.92,
      "For example: Sydney is on the coast of the Pacific Ocean."
     ],
     [
-     109.55,
+     110.41,
      "Uluru is in the middle of Australia."
     ],
     [
-     113.13,
+     113.89,
      "Let's try together."
     ],
     [
-     114.87,
+     115.59,
      "Blank Pacific Ocean is east of Australia."
     ],
     [
-     122.19,
+     122.83,
      "The!"
     ],
     [
-     122.57,
+     123.21,
      "The Pacific Ocean is east of Australia."
     ],
     [
-     126.87,
+     127.51,
      "And this one."
     ],
     [
-     128.04,
+     128.71,
      "Sydney is blank biggest city in Australia."
     ],
     [
-     135.35,
+     136.12,
      "The!"
     ],
     [
-     135.74,
+     136.51,
      "Sydney is the biggest city in Australia."
     ],
     [
-     140.12,
+     140.91,
      "Leo writes: The Murray is a longest river in Australia."
     ],
     [
-     144.94,
+     145.81,
      "Can you spot the mistake?"
     ],
     [
-     150.68,
+     151.59,
      "We need the."
     ],
     [
-     151.75,
+     152.65,
      "The Murray is the longest river in Australia."
     ],
     [
-     156.35,
+     157.15,
      "Now think about Fact file: Australia."
     ],
     [
-     159.73,
+     160.57,
      "Pause the video and choose."
     ],
     [
-     163.6,
+     164.46,
      "About 26 million!"
     ],
     [
-     165.52,
+     166.33,
      "About 26 million people live there."
     ],
     [
-     170.01,
+     170.73,
      "Let's remember."
     ],
     [
-     171.36,
+     172.07,
      "Use the with oceans, seas, rivers, deserts and groups of islands: the Pacific Ocean, the Great Barrier Reef."
     ],
     [
-     181.64,
+     182.26,
      "For example: Sydney is on the coast of the Pacific Ocean."
     ],
     [
-     186.97,
+     187.76,
      "Well done, shining star! Now practice lesson 7.2 on Camday."
     ]
    ],
    "times": {
-    "7.2-k1": 58.34,
-    "7.2-k2": 162.55
+    "7.2-k1": 59.08,
+    "7.2-k2": 163.41
    },
    "chapters": [
     [
@@ -207524,45 +207560,49 @@
      "Fact file: Australia"
     ],
     [
-     27.59,
+     27.55,
      "New words"
     ],
     [
-     48.0,
+     48.28,
      "More new words"
     ],
     [
-     54.41,
+     54.71,
      "Quick check"
     ],
     [
-     67.88,
+     68.59,
      "Read along: Fact file: Australia"
     ],
     [
-     83.29,
+     84.2,
      "the with names of places"
     ],
     [
-     112.88,
+     113.64,
      "Together"
     ],
     [
-     139.87,
+     127.27,
+     "Together"
+    ],
+    [
+     140.66,
      "Spot the mistake"
     ],
     [
-     156.1,
+     156.9,
      "Your turn"
     ],
     [
-     169.75,
+     170.48,
      "Remember"
     ]
    ],
    "rev": {
-    "7.2-k1": 48.0,
-    "7.2-k2": 139.87
+    "7.2-k1": 48.28,
+    "7.2-k2": 140.66
    },
    "up": true,
    "burned": true
@@ -208584,237 +208624,241 @@
    "burned": true
   },
   "8.1": {
-   "src": "media/mv/e4/b8-1.mp4?v=9872321",
+   "src": "media/mv/e4/b8-1.mp4?v=9646129",
    "poster": "media/mv/e4/b8-1_poster.jpg",
    "srt": "media/mv/e4/b8-1.srt",
-   "dur": 195.32,
+   "dur": 194.0,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.89,
+     2.87,
      "I'm Mango."
     ],
     [
-     3.89,
+     3.86,
      "Stage 4 English."
     ],
     [
-     5.48,
+     5.44,
      "Lesson 8.1: Nature alert!"
     ],
     [
-     9.28,
+     9.21,
      "Pollution is one of the biggest problems on Earth."
     ],
     [
-     13.78,
+     13.77,
      "Cars and factories which burn coal and oil make the air dirty."
     ],
     [
-     19.36,
+     19.42,
      "Dirty air is bad for people who have weak lungs."
     ],
     [
-     24.24,
+     24.34,
      "Pollution: dirty air, water or land that harms living things."
     ],
     [
-     29.75,
+     29.85,
      "Plastic: a light material used to make bottles and bags."
     ],
     [
-     35.37,
+     35.46,
      "Litter: rubbish that people drop on the ground."
     ],
     [
-     39.58,
+     39.57,
      "Factory: a building where things are made by machines."
     ],
     [
-     44.96,
+     44.84,
      "Deforestation: cutting down large areas of forest."
     ],
     [
-     49.54,
+     49.38,
      "Recycle: to use old things again to make new things."
     ],
     [
-     54.85,
+     54.65,
      "Quick check."
     ],
     [
-     55.96,
+     55.79,
      "Pause the video and choose."
     ],
     [
-     59.86,
+     59.77,
      "Pollution!"
     ],
     [
-     60.76,
+     60.67,
      "Pollution means dirty air, water or land that harms living things."
     ],
     [
-     67.28,
+     67.17,
      "Plastic is a material which lasts for hundreds of years."
     ],
     [
-     72.48,
+     72.61,
      "Every year, millions of tonnes of plastic go into the sea."
     ],
     [
-     77.95,
+     78.0,
      "Sea animals which eat plastic can become very ill."
     ],
     [
-     83.24,
+     83.09,
      "Use who or that for people: A scientist is a person who studies the world."
     ],
     [
-     90.36,
+     89.85,
      "Use which or that for things: Plastic is a material which lasts a very long time."
     ],
     [
-     98.07,
+     97.48,
      "For example: Factories which burn coal make the air dirty."
     ],
     [
-     103.72,
+     103.17,
      "People who drop litter harm animals."
     ],
     [
-     107.4,
+     106.83,
      "Let's try together."
     ],
     [
-     109.11,
+     108.53,
      "A litter picker is a person blank cleans the streets."
     ],
     [
-     117.42,
+     116.83,
      "Who!"
     ],
     [
-     117.77,
+     117.17,
      "A litter picker is a person who cleans the streets."
     ],
     [
-     122.76,
+     122.17,
      "And this one."
     ],
     [
-     123.93,
+     123.29,
      "Plastic is a material blank lasts for hundreds of years."
     ],
     [
-     132.51,
+     131.69,
      "Which!"
     ],
     [
-     133.05,
+     132.25,
      "Plastic is a material which lasts for hundreds of years."
     ],
     [
-     138.56,
+     138.03,
      "Noor writes: Trees who grow in rainforests give us clean air."
     ],
     [
-     144.04,
+     143.47,
      "Can you spot the mistake?"
     ],
     [
-     149.84,
+     149.26,
      "We need that."
     ],
     [
-     151.03,
+     150.46,
      "Trees that grow in rainforests give us clean air."
     ],
     [
-     156.08,
+     155.53,
      "Now think about Our planet needs help."
     ],
     [
-     159.6,
+     158.89,
      "Pause the video and choose."
     ],
     [
-     163.5,
+     162.68,
      "Cars and factories which burn coal and oil!"
     ],
     [
-     167.32,
+     166.56,
      "Cars and factories which burn coal and oil make the air dirty."
     ],
     [
-     173.39,
+     172.71,
      "Let's remember."
     ],
     [
-     174.72,
+     174.02,
      "Use who or that for people: A scientist is a person who studies the world."
     ],
     [
-     181.85,
+     181.03,
      "For example: Factories which burn coal make the air dirty."
     ],
     [
-     187.63,
+     186.65,
      "Well done, shining star! Now practice lesson 8.1 on Camday."
     ]
    ],
    "times": {
-    "8.1-k1": 58.81,
-    "8.1-k2": 162.45
+    "8.1-k1": 58.72,
+    "8.1-k2": 161.63
    },
    "chapters": [
     [
-     9.03,
+     8.96,
      "Our planet needs help"
     ],
     [
-     23.99,
+     24.09,
      "New words"
     ],
     [
-     44.71,
+     44.59,
      "More new words"
     ],
     [
-     54.6,
+     54.4,
      "Quick check"
     ],
     [
-     67.03,
+     66.92,
      "Read along: Our planet needs help"
     ],
     [
-     82.99,
+     82.84,
      "Defining relative clauses"
     ],
     [
-     107.15,
+     106.58,
      "Together"
     ],
     [
-     138.31,
+     121.92,
+     "Together"
+    ],
+    [
+     137.78,
      "Spot the mistake"
     ],
     [
-     155.83,
+     155.28,
      "Your turn"
     ],
     [
-     173.14,
+     172.46,
      "Remember"
     ]
    ],
    "rev": {
-    "8.1-k1": 44.71,
-    "8.1-k2": 138.31
+    "8.1-k1": 44.59,
+    "8.1-k2": 137.78
    },
    "up": true,
    "burned": true
@@ -217918,49 +217962,49 @@
    "burned": true
   },
   "5.3": {
-   "src": "media/mv/e3/b5-3.mp4?v=7387301",
+   "src": "media/mv/e3/b5-3.mp4?v=7347450",
    "poster": "media/mv/e3/b5-3_poster.jpg",
    "srt": "media/mv/e3/b5-3.srt",
-   "dur": 139.76,
+   "dur": 140.08,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.34,
+     2.36,
      "I'm Hop."
     ],
     [
-     2.94,
+     2.97,
      "Stage 3 English."
     ],
     [
-     4.15,
+     4.19,
      "Lesson 5.3: The plastic problem."
     ],
     [
-     7.88,
+     7.93,
      "People use a lot of plastic."
     ],
     [
-     9.81,
+     9.86,
      "We use plastic bottles, bags and straws every day."
     ],
     [
-     13.25,
+     13.31,
      "Many of them are used only once."
     ],
     [
-     16.01,
+     16.07,
      "Plastic: a light, strong material made in factories."
     ],
     [
-     19.67,
+     19.71,
      "Plastic bottle: a bottle made of plastic."
     ],
     [
-     23.11,
+     23.12,
      "Recycle: to make something new from old things."
     ],
     [
@@ -217972,169 +218016,169 @@
      "Turtle: a sea animal with a hard shell."
     ],
     [
-     31.64,
+     31.63,
      "Straw: a thin tube for drinking."
     ],
     [
-     34.34,
+     34.33,
      "Quick check."
     ],
     [
-     35.2,
+     35.17,
      "Pause the video and choose."
     ],
     [
-     38.54,
+     38.46,
      "Plastic!"
     ],
     [
-     39.12,
+     39.04,
      "Plastic means a light, strong material made in factories."
     ],
     [
-     43.76,
+     43.71,
      "Where does the plastic go?"
     ],
     [
-     46.08,
+     46.07,
      "Some plastic is recycled."
     ],
     [
-     48.4,
+     48.45,
      "But a lot of plastic becomes litter, and rain carries it to the sea."
     ],
     [
-     53.46,
+     53.55,
      "Use some for a small number or amount."
     ],
     [
-     56.65,
+     56.7,
      "Use many for a large number of things you can count."
     ],
     [
-     60.77,
+     60.82,
      "Use a lot of for a large number or amount of anything."
     ],
     [
-     64.78,
+     64.95,
      "Ask: How many…?"
     ],
     [
-     66.78,
+     66.83,
      "What…?"
     ],
     [
-     68.34,
+     68.36,
      "Where…?"
     ],
     [
-     70.04,
+     69.96,
      "Why…?"
     ],
     [
-     71.51,
+     71.53,
      "For example: Some bottles are glass."
     ],
     [
-     74.66,
+     74.64,
      "Many turtles eat plastic."
     ],
     [
-     77.06,
+     76.96,
      "There is a lot of litter."
     ],
     [
-     79.29,
+     79.27,
      "Let's try together."
     ],
     [
-     80.61,
+     80.57,
      "There is blank litter on the beach: bags and bottles everywhere!"
     ],
     [
-     88.61,
+     88.52,
      "A lot of!"
     ],
     [
-     89.21,
+     89.11,
      "There is a lot of litter on the beach: bags and bottles everywhere!"
     ],
     [
-     94.24,
+     94.1,
      "And this one."
     ],
     [
-     95.12,
+     94.99,
      "How blank bottles do you use in a week?"
     ],
     [
-     101.3,
+     101.19,
      "Many!"
     ],
     [
-     101.64,
+     101.53,
      "How many bottles do you use in a week?"
     ],
     [
-     104.7,
+     104.67,
      "Leo writes: A lot straws are made of paper, but not all."
     ],
     [
-     108.1,
+     108.4,
      "Can you spot the mistake?"
     ],
     [
-     113.17,
+     113.62,
      "We need Some."
     ],
     [
-     114.03,
+     114.47,
      "Some straws are made of paper, but not all."
     ],
     [
-     117.42,
+     117.83,
      "Now think about Too much plastic."
     ],
     [
-     119.7,
+     120.1,
      "Pause the video and choose."
     ],
     [
-     122.96,
+     123.36,
      "Only once!"
     ],
     [
-     123.66,
+     124.04,
      "Many of them are used only once."
     ],
     [
-     126.43,
+     126.79,
      "Let's remember."
     ],
     [
-     127.47,
+     127.82,
      "Use some for a small number or amount."
     ],
     [
-     130.66,
+     130.98,
      "For example: Some bottles are glass."
     ],
     [
-     133.72,
+     134.03,
      "Well done, shining star! Now practice lesson 5.3 on Camday."
     ]
    ],
    "times": {
-    "5.3-k1": 37.49,
-    "5.3-k2": 121.91
+    "5.3-k1": 37.41,
+    "5.3-k2": 122.31
    },
    "chapters": [
     [
-     7.62,
+     7.68,
      "Too much plastic"
     ],
     [
-     15.76,
+     15.82,
      "New words"
     ],
     [
@@ -218142,41 +218186,45 @@
      "More new words"
     ],
     [
-     34.09,
+     34.08,
      "Quick check"
     ],
     [
-     43.51,
+     43.46,
      "Read along: Too much plastic"
     ],
     [
-     53.22,
+     53.3,
      "some, many, a lot of"
     ],
     [
-     69.78,
+     69.71,
      "some, many, a lot of"
     ],
     [
-     79.04,
+     79.02,
      "Together"
     ],
     [
-     104.45,
+     93.85,
+     "Together"
+    ],
+    [
+     104.42,
      "Spot the mistake"
     ],
     [
-     117.17,
+     117.58,
      "Your turn"
     ],
     [
-     126.18,
+     126.54,
      "Remember"
     ]
    ],
    "rev": {
     "5.3-k1": 28.77,
-    "5.3-k2": 104.45
+    "5.3-k2": 104.42
    },
    "up": true,
    "burned": true
@@ -220830,273 +220878,277 @@
    "burned": true
   },
   "7.5": {
-   "src": "media/mv/e3/b7-5.mp4?v=7468344",
+   "src": "media/mv/e3/b7-5.mp4?v=7333007",
    "poster": "media/mv/e3/b7-5_poster.jpg",
    "srt": "media/mv/e3/b7-5.srt",
-   "dur": 136.72,
+   "dur": 136.16,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.34,
+     2.36,
      "I'm Hop."
     ],
     [
-     2.95,
+     2.97,
      "Stage 3 English."
     ],
     [
-     4.16,
+     4.19,
      "Lesson 7.5: A fair answer."
     ],
     [
-     7.44,
+     7.47,
      "First, a poor man walked past a bread shop every morning."
     ],
     [
-     11.24,
+     11.31,
      "He stopped to smell the warm bread."
     ],
     [
-     13.58,
+     13.66,
      "‘Lovely!’ he said."
     ],
     [
-     15.33,
+     15.42,
      "Fair: good and right for everybody."
     ],
     [
-     17.75,
+     17.79,
      "Judge: a person who decides who is right."
     ],
     [
-     21.13,
+     21.12,
      "Coin: a small round piece of money."
     ],
     [
-     23.55,
+     23.52,
      "Smell: to know something with your nose."
     ],
     [
-     26.87,
+     26.82,
      "Bread: a food made from flour and baked."
     ],
     [
-     29.64,
+     29.59,
      "Greedy: wanting more than you need."
     ],
     [
-     32.61,
+     32.57,
      "Quick check."
     ],
     [
-     33.48,
+     33.44,
      "Pause the video and choose."
     ],
     [
-     36.83,
+     36.79,
      "Fair!"
     ],
     [
-     37.18,
+     37.14,
      "Fair means good and right for everybody."
     ],
     [
-     40.51,
+     40.44,
      "Next, the greedy baker ran out."
     ],
     [
-     43.23,
+     43.06,
      "‘You smell my bread every day."
     ],
     [
-     45.75,
+     45.65,
      "You must pay me!’ he shouted."
     ],
     [
-     48.22,
+     48.03,
      "Use order words to tell the steps of a story or a puzzle."
     ],
     [
-     52.54,
+     52.33,
      "First is for the start."
     ],
     [
-     54.77,
+     54.61,
      "Next and then are for the middle."
     ],
     [
-     57.56,
+     57.3,
      "Finally is for the end."
     ],
     [
-     59.82,
+     59.58,
      "For example: First, the man smelled the bread."
     ],
     [
-     62.97,
+     62.73,
      "Finally, the judge gave a fair answer."
     ],
     [
-     66.12,
+     65.88,
      "Let's try together."
     ],
     [
-     67.45,
+     67.19,
      "Blank, a poor man walked past the bread shop."
     ],
     [
-     70.59,
+     70.28,
      "That is how the story starts."
     ],
     [
-     76.16,
+     75.82,
      "First!"
     ],
     [
-     76.57,
+     76.24,
      "First, a poor man walked past the bread shop."
     ],
     [
-     79.63,
+     79.34,
      "That is how the story starts."
     ],
     [
-     82.15,
+     81.89,
      "And this one."
     ],
     [
-     83.05,
+     82.79,
      "He smelled the bread."
     ],
     [
-     84.5,
+     84.25,
      "Blank, the baker ran out."
     ],
     [
-     89.78,
+     89.53,
      "Next!"
     ],
     [
-     90.13,
+     89.88,
      "He smelled the bread."
     ],
     [
-     91.59,
+     91.35,
      "Next, the baker ran out."
     ],
     [
-     93.82,
+     93.58,
      "Leo writes: The baker asked for money."
     ],
     [
-     96.48,
+     96.17,
      "First they went to the judge."
     ],
     [
-     98.5,
+     98.14,
      "Can you spot the mistake?"
     ],
     [
-     103.8,
+     103.39,
      "We need Then."
     ],
     [
-     104.69,
+     104.28,
      "The baker asked for money."
     ],
     [
-     106.47,
+     106.06,
      "Then they went to the judge."
     ],
     [
-     108.94,
+     108.53,
      "Now think about The smell of bread."
     ],
     [
-     111.36,
+     110.94,
      "Pause the video and choose."
     ],
     [
-     114.63,
+     114.21,
      "He smelled the bread!"
     ],
     [
-     116.09,
+     115.64,
      "He stopped to smell the warm bread."
     ],
     [
-     119.07,
+     118.59,
      "Let's remember."
     ],
     [
-     120.08,
+     119.57,
      "Use order words to tell the steps of a story or a puzzle."
     ],
     [
-     124.47,
+     123.88,
      "For example: First, the man smelled the bread."
     ],
     [
-     127.57,
+     127.02,
      "Finally, the judge gave a fair answer."
     ],
     [
-     130.69,
+     130.17,
      "Well done, shining star! Now practice lesson 7.5 on Camday."
     ]
    ],
    "times": {
-    "7.5-k1": 35.78,
-    "7.5-k2": 113.58
+    "7.5-k1": 35.74,
+    "7.5-k2": 113.16
    },
    "chapters": [
     [
-     7.18,
+     7.22,
      "The smell of bread"
     ],
     [
-     15.08,
+     15.17,
      "New words"
     ],
     [
-     26.62,
+     26.57,
      "More new words"
     ],
     [
-     32.36,
+     32.32,
      "Quick check"
     ],
     [
-     40.26,
+     40.19,
      "Read along: The smell of bread"
     ],
     [
-     47.97,
+     47.78,
      "first, next, then, finally"
     ],
     [
-     65.87,
+     65.63,
      "Together"
     ],
     [
-     93.57,
+     81.64,
+     "Together"
+    ],
+    [
+     93.33,
      "Spot the mistake"
     ],
     [
-     108.69,
+     108.28,
      "Your turn"
     ],
     [
-     118.82,
+     118.33,
      "Remember"
     ]
    ],
    "rev": {
-    "7.5-k1": 26.62,
-    "7.5-k2": 93.57
+    "7.5-k1": 26.57,
+    "7.5-k2": 93.33
    },
    "up": true,
    "burned": true
@@ -223934,261 +223986,265 @@
    "burned": true
   },
   "9.5": {
-   "src": "media/mv/e3/b9-5.mp4?v=7490123",
+   "src": "media/mv/e3/b9-5.mp4?v=7443747",
    "poster": "media/mv/e3/b9-5_poster.jpg",
    "srt": "media/mv/e3/b9-5.srt",
-   "dur": 138.64,
+   "dur": 138.36,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     2.34,
+     2.32,
      "I'm Hop."
     ],
     [
-     2.95,
+     2.91,
      "Stage 3 English."
     ],
     [
-     4.16,
+     4.11,
      "Lesson 9.5: Zip, the space robot."
     ],
     [
-     7.97,
+     7.87,
      "Three robots lived on a rocket far from Earth."
     ],
     [
-     11.16,
+     11.07,
      "Max was the biggest and the most expensive."
     ],
     [
-     14.14,
+     14.06,
      "Rex was the fastest."
     ],
     [
-     16.07,
+     16.01,
      "Planet: a very big round thing in space, like Earth."
     ],
     [
-     19.63,
+     19.55,
      "Rocket: it flies into space."
     ],
     [
-     22.1,
+     22.01,
      "Astronaut: a person who travels in space."
     ],
     [
-     24.9,
+     24.86,
      "Lonely: sad because you are alone."
     ],
     [
-     27.77,
+     27.78,
      "Malfunction: when a machine stops working well."
     ],
     [
-     31.14,
+     31.1,
      "Brave: not afraid to do something difficult."
     ],
     [
-     34.85,
+     34.76,
      "Quick check."
     ],
     [
-     35.71,
+     35.63,
      "Pause the video and choose."
     ],
     [
-     39.05,
+     38.98,
      "Planet!"
     ],
     [
-     39.53,
+     39.46,
      "Planet means a very big round thing in space, like Earth."
     ],
     [
-     44.07,
+     43.92,
      "Zip was the smallest and the least expensive."
     ],
     [
-     47.69,
+     47.35,
      "The astronauts gave Zip the least important jobs."
     ],
     [
-     51.74,
+     51.39,
      "Zip felt lonely."
     ],
     [
-     53.78,
+     53.5,
      "The most plus word means more than all the others."
     ],
     [
-     57.77,
+     57.5,
      "The least plus word means less than all the others."
     ],
     [
-     61.71,
+     61.4,
      "With short words, use the -est."
     ],
     [
-     64.3,
+     64.02,
      "For example: Zip was the most helpful robot on the ship."
     ],
     [
-     68.64,
+     68.29,
      "It was the least expensive robot."
     ],
     [
-     71.56,
+     71.15,
      "It was the smallest."
     ],
     [
-     73.79,
+     73.32,
      "Let's try together."
     ],
     [
-     75.13,
+     74.63,
      "Zip was the blank helpful robot on the ship."
     ],
     [
-     78.24,
+     77.65,
      "Nobody helped more."
     ],
     [
-     83.13,
+     82.51,
      "Most!"
     ],
     [
-     83.48,
+     82.86,
      "Zip was the most helpful robot on the ship."
     ],
     [
-     86.51,
+     85.89,
      "Nobody helped more."
     ],
     [
-     88.4,
+     87.78,
      "And this one."
     ],
     [
-     89.28,
+     88.67,
      "Robot Ten was the blank useful."
     ],
     [
-     91.4,
+     90.79,
      "It did nothing all day!"
     ],
     [
-     96.51,
+     95.91,
      "Least!"
     ],
     [
-     96.93,
+     96.33,
      "Robot Ten was the least useful."
     ],
     [
-     99.06,
+     98.5,
      "It did nothing all day!"
     ],
     [
-     101.19,
+     100.66,
      "Leo writes: Zip was a smallest robot of the three."
     ],
     [
-     104.56,
+     103.96,
      "Can you spot the mistake?"
     ],
     [
-     109.79,
+     109.16,
      "We need the."
     ],
     [
-     110.56,
+     110.0,
      "Zip was the smallest robot of the three."
     ],
     [
-     113.69,
+     113.33,
      "Now think about The smallest robot on the ship."
     ],
     [
-     116.84,
+     116.58,
      "Pause the video and choose."
     ],
     [
-     120.06,
+     119.84,
      "Three!"
     ],
     [
-     120.47,
+     120.27,
      "Three robots lived on a rocket."
     ],
     [
-     123.16,
+     123.04,
      "Let's remember."
     ],
     [
-     124.2,
+     124.06,
      "The most plus word means more than all the others."
     ],
     [
-     128.24,
+     128.03,
      "For example: Zip was the most helpful robot on the ship."
     ],
     [
-     132.54,
+     132.37,
      "Well done, shining star! Now practice lesson 9.5 on Camday."
     ]
    ],
    "times": {
-    "9.5-k1": 38.0,
-    "9.5-k2": 119.01
+    "9.5-k1": 37.93,
+    "9.5-k2": 118.79
    },
    "chapters": [
     [
-     7.72,
+     7.62,
      "The smallest robot on the ship"
     ],
     [
-     15.82,
+     15.76,
      "New words"
     ],
     [
-     27.52,
+     27.53,
      "More new words"
     ],
     [
-     34.6,
+     34.51,
      "Quick check"
     ],
     [
-     43.82,
+     43.67,
      "Read along: The smallest robot on the ship"
     ],
     [
-     53.53,
+     53.25,
      "the most and the least"
     ],
     [
-     73.55,
+     73.07,
      "Together"
     ],
     [
-     100.94,
+     87.53,
+     "Together"
+    ],
+    [
+     100.41,
      "Spot the mistake"
     ],
     [
-     113.44,
+     113.08,
      "Your turn"
     ],
     [
-     122.91,
+     122.79,
      "Remember"
     ]
    ],
    "rev": {
-    "9.5-k1": 27.52,
-    "9.5-k2": 100.94
+    "9.5-k1": 27.53,
+    "9.5-k2": 100.41
    },
    "up": true,
    "burned": true

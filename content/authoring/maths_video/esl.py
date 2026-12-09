@@ -122,7 +122,7 @@ def lesson_video(stage, unit, L):
     steps, y = [], TOP
     for i, g in enumerate(gs[:2]):
         say, show, full, fullb, _ = gap(g)
-        hq, hb = (lines(g[0]) - 1) * 40, lines(fullb, 46) * 62   # a long question wraps onto a second line
+        hq, hb = (lines(g[0]) - 1) * 40, lines(fullb, 56) * 62   # a long question wraps; 56 not 46: wide letters wrap the answer after about 32 characters
         if steps and y + 56 + hq + hb + 36 > 600:   # no room above the caption bar: the second sentence gets its own screen
             V.append(SC("wedo", "Together", *steps)); steps, y = [], TOP
         steps += [S(("Let's try together. " if i == 0 else "And this one. ") + say, T(show, x=X, y=y, w=W, id=f"g{i}"), wait=3),
@@ -135,7 +135,7 @@ def lesson_video(stage, unit, L):
         say, show, full, fullb, wrong = gap(g)
         V.append(SC("error", "Spot the mistake",
                     S(f"{who} writes: {wrong[0]} Can you spot the mistake?", EMO("@girl" if who == "Noor" else "@boy", X, TOP, 80), T(wrong[0], x=X + 110, y=TOP + 14, w=W - 110, id="bad"), wait=3),
-                    S(f"We need {g[1]}. {full}", CROSS("bad"), B(fullb, x=X, y=TOP + 130, color=GREEN, w=W), T(g[3], x=X, y=TOP + 136 + lines(fullb, 46) * 62, w=W, color=GREY))))
+                    S(f"We need {g[1]}. {full}", CROSS("bad"), B(fullb, x=X, y=TOP + 130, color=GREEN, w=W), T(g[3], x=X, y=TOP + 136 + lines(fullb, 56) * 62, w=W, color=GREY))))
     V.append(SC("youtry", "Your turn",
                 S(f"Now think about {L['T']['title'].rstrip('?!.')}. Pause the video and choose.", pause=f"{sec}-k2", do=[PAUSE(p2)]),
                 S(f"{a2[0].upper() + a2[1:].rstrip('.!')}! " + (q[3] if q else ""), B(f"✔ {a2}", x=X, y=TOP + 40, color=GREEN, w=W), *([T(f"“{q[3]}”", x=X, y=TOP + 140, w=W, color=GREY)] if q else []))))
@@ -370,7 +370,7 @@ def grammar_video(stage, unit, L, G):
     # 4 · worked examples: think first, then the answer, why, and what another choice would mean
     for j, (gs, ans, why, alt) in enumerate(G["examples"]):
         show = gs.replace("___", "&#95;&#95;&#95;&#95;"); bare = re.sub(r"\s*\(([^)]+)\)", "", gs)   # the verb in brackets is a hint on screen, not read in the answer
-        full = bare.replace("___", ans); fullb = bare.replace("___", f"**{ans}**"); hb = lines(fullb, 46) * 62
+        full = bare.replace("___", ans); fullb = bare.replace("___", f"**{ans}**"); hb = lines(fullb, 56) * 62
         hint = re.findall(r"\(([^)]+)\)", gs); ask = bare.replace("___", "blank"); ask += ("" if ask[-1] in ".?!”" else ".") + (f" Use: {hint[0]}." if hint else "")
         V.append(SC("example", f"Worked example {j + 1}",
                     S(f"Example {j + 1}. {ask} Think first.", T(show, x=X, y=TOP, w=W), wait=4),

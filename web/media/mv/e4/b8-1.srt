@@ -1,175 +1,175 @@
 1
-00:00:00,600 --> 00:00:02,840
+00:00:00,600 --> 00:00:02,820
 You are a shining star!
 
 2
-00:00:02,890 --> 00:00:03,840
+00:00:02,870 --> 00:00:03,810
 I'm Mango.
 
 3
-00:00:03,890 --> 00:00:05,430
+00:00:03,860 --> 00:00:05,390
 Stage 4 English.
 
 4
-00:00:05,480 --> 00:00:09,230
+00:00:05,440 --> 00:00:09,160
 Lesson 8.1: Nature alert!
 
 5
-00:00:09,280 --> 00:00:13,730
+00:00:09,210 --> 00:00:13,720
 Pollution is one of the biggest problems on Earth.
 
 6
-00:00:13,780 --> 00:00:19,310
+00:00:13,770 --> 00:00:19,370
 Cars and factories which burn coal and oil make the air dirty.
 
 7
-00:00:19,360 --> 00:00:24,190
+00:00:19,420 --> 00:00:24,290
 Dirty air is bad for people who have weak lungs.
 
 8
-00:00:24,240 --> 00:00:29,700
+00:00:24,340 --> 00:00:29,800
 Pollution: dirty air, water or land that harms living things.
 
 9
-00:00:29,750 --> 00:00:35,320
+00:00:29,850 --> 00:00:35,410
 Plastic: a light material used to make bottles and bags.
 
 10
-00:00:35,370 --> 00:00:39,530
+00:00:35,460 --> 00:00:39,520
 Litter: rubbish that people drop on the ground.
 
 11
-00:00:39,580 --> 00:00:44,910
+00:00:39,570 --> 00:00:44,790
 Factory: a building where things are made by machines.
 
 12
-00:00:44,960 --> 00:00:49,490
+00:00:44,840 --> 00:00:49,330
 Deforestation: cutting down large areas of forest.
 
 13
-00:00:49,540 --> 00:00:54,800
+00:00:49,380 --> 00:00:54,600
 Recycle: to use old things again to make new things.
 
 14
-00:00:54,850 --> 00:00:55,910
+00:00:54,650 --> 00:00:55,740
 Quick check.
 
 15
-00:00:55,960 --> 00:00:59,810
+00:00:55,790 --> 00:00:59,720
 Pause the video and choose.
 
 16
-00:00:59,860 --> 00:01:00,710
+00:00:59,770 --> 00:01:00,620
 Pollution!
 
 17
-00:01:00,760 --> 00:01:07,230
+00:01:00,670 --> 00:01:07,120
 Pollution means dirty air, water or land that harms living things.
 
 18
-00:01:07,280 --> 00:01:12,430
+00:01:07,170 --> 00:01:12,560
 Plastic is a material which lasts for hundreds of years.
 
 19
-00:01:12,480 --> 00:01:17,900
+00:01:12,610 --> 00:01:17,950
 Every year, millions of tonnes of plastic go into the sea.
 
 20
-00:01:17,950 --> 00:01:23,190
+00:01:18,000 --> 00:01:23,040
 Sea animals which eat plastic can become very ill.
 
 21
-00:01:23,240 --> 00:01:30,310
+00:01:23,090 --> 00:01:29,800
 Use who or that for people: A scientist is a person who studies the world.
 
 22
-00:01:30,360 --> 00:01:38,020
+00:01:29,850 --> 00:01:37,430
 Use which or that for things: Plastic is a material which lasts a very long time.
 
 23
-00:01:38,070 --> 00:01:43,670
+00:01:37,480 --> 00:01:43,120
 For example: Factories which burn coal make the air dirty.
 
 24
-00:01:43,720 --> 00:01:47,350
+00:01:43,170 --> 00:01:46,780
 People who drop litter harm animals.
 
 25
-00:01:47,400 --> 00:01:49,060
+00:01:46,830 --> 00:01:48,480
 Let's try together.
 
 26
-00:01:49,110 --> 00:01:57,370
+00:01:48,530 --> 00:01:56,780
 A litter picker is a person blank cleans the streets.
 
 27
-00:01:57,420 --> 00:01:57,720
+00:01:56,830 --> 00:01:57,120
 Who!
 
 28
-00:01:57,770 --> 00:02:02,710
+00:01:57,170 --> 00:02:02,120
 A litter picker is a person who cleans the streets.
 
 29
-00:02:02,760 --> 00:02:03,880
+00:02:02,170 --> 00:02:03,240
 And this one.
 
 30
-00:02:03,930 --> 00:02:12,460
+00:02:03,290 --> 00:02:11,640
 Plastic is a material blank lasts for hundreds of years.
 
 31
-00:02:12,510 --> 00:02:13,000
+00:02:11,690 --> 00:02:12,200
 Which!
 
 32
-00:02:13,050 --> 00:02:18,510
+00:02:12,250 --> 00:02:17,980
 Plastic is a material which lasts for hundreds of years.
 
 33
-00:02:18,560 --> 00:02:23,990
+00:02:18,030 --> 00:02:23,420
 Noor writes: Trees who grow in rainforests give us clean air.
 
 34
-00:02:24,040 --> 00:02:29,790
+00:02:23,470 --> 00:02:29,210
 Can you spot the mistake?
 
 35
-00:02:29,840 --> 00:02:30,980
+00:02:29,260 --> 00:02:30,410
 We need that.
 
 36
-00:02:31,030 --> 00:02:36,030
+00:02:30,460 --> 00:02:35,480
 Trees that grow in rainforests give us clean air.
 
 37
-00:02:36,080 --> 00:02:39,550
+00:02:35,530 --> 00:02:38,840
 Now think about Our planet needs help.
 
 38
-00:02:39,600 --> 00:02:43,450
+00:02:38,890 --> 00:02:42,630
 Pause the video and choose.
 
 39
-00:02:43,500 --> 00:02:47,270
+00:02:42,680 --> 00:02:46,510
 Cars and factories which burn coal and oil!
 
 40
-00:02:47,320 --> 00:02:53,340
+00:02:46,560 --> 00:02:52,660
 Cars and factories which burn coal and oil make the air dirty.
 
 41
-00:02:53,390 --> 00:02:54,670
+00:02:52,710 --> 00:02:53,970
 Let's remember.
 
 42
-00:02:54,720 --> 00:03:01,800
+00:02:54,020 --> 00:03:00,980
 Use who or that for people: A scientist is a person who studies the world.
 
 43
-00:03:01,850 --> 00:03:07,580
+00:03:01,030 --> 00:03:06,600
 For example: Factories which burn coal make the air dirty.
 
 44
-00:03:07,630 --> 00:03:15,270
+00:03:06,650 --> 00:03:13,950
 Well done, shining star! Now practice lesson 8.1 on Camday.

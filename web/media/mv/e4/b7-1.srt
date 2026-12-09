@@ -1,187 +1,187 @@
 1
-00:00:00,600 --> 00:00:02,810
+00:00:00,600 --> 00:00:02,860
 You are a shining star!
 
 2
-00:00:02,860 --> 00:00:03,800
+00:00:02,910 --> 00:00:03,870
 I'm Mango.
 
 3
-00:00:03,850 --> 00:00:05,370
+00:00:03,920 --> 00:00:05,480
 Stage 4 English.
 
 4
-00:00:05,420 --> 00:00:10,320
+00:00:05,530 --> 00:00:10,500
 Lesson 7.1: Weather around the world.
 
 5
-00:00:10,370 --> 00:00:11,480
+00:00:10,550 --> 00:00:11,670
 Good morning!
 
 6
-00:00:11,530 --> 00:00:14,160
+00:00:11,720 --> 00:00:14,380
 Here is the weather for today.
 
 7
-00:00:14,210 --> 00:00:21,850
+00:00:14,430 --> 00:00:22,120
 In the north, it will be very hot and sunny, with temperatures of up to forty degrees.
 
 8
-00:00:21,900 --> 00:00:26,150
+00:00:22,170 --> 00:00:26,460
 Drink lots of water and stay in the shade.
 
 9
-00:00:26,200 --> 00:00:28,980
+00:00:26,510 --> 00:00:29,310
 Sunny: when the sun is shining.
 
 10
-00:00:29,030 --> 00:00:31,910
+00:00:29,360 --> 00:00:32,250
 Rainy: when it is raining.
 
 11
-00:00:31,960 --> 00:00:35,180
+00:00:32,300 --> 00:00:35,380
 Windy: when there is a lot of wind.
 
 12
-00:00:35,230 --> 00:00:41,430
+00:00:35,430 --> 00:00:41,380
 Thunderstorm: a storm with thunder, lightning and heavy rain.
 
 13
-00:00:41,480 --> 00:00:45,360
+00:00:41,430 --> 00:00:45,200
 Flood: when a lot of water covers the land.
 
 14
-00:00:45,410 --> 00:00:49,010
+00:00:45,250 --> 00:00:48,780
 Drought: a long time with no rain.
 
 15
-00:00:49,060 --> 00:00:50,060
+00:00:48,830 --> 00:00:49,900
 Quick check.
 
 16
-00:00:50,110 --> 00:00:53,820
+00:00:49,950 --> 00:00:53,840
 Pause the video and choose.
 
 17
-00:00:53,870 --> 00:00:54,390
+00:00:53,890 --> 00:00:54,420
 Sunny!
 
 18
-00:00:54,440 --> 00:00:58,390
+00:00:54,470 --> 00:00:58,410
 Sunny means when the sun is shining.
 
 19
-00:00:58,440 --> 00:01:05,020
+00:00:58,460 --> 00:01:04,810
 In the east, there will be heavy rain and thunderstorms this afternoon.
 
 20
-00:01:05,070 --> 00:01:09,900
+00:01:04,860 --> 00:01:09,770
 Some rivers might flood, so don't drive near them.
 
 21
-00:01:09,950 --> 00:01:18,260
+00:01:09,820 --> 00:01:18,110
 Use will plus verb to say what you think happens in the future: It will be sunny tomorrow.
 
 22
-00:01:18,310 --> 00:01:20,570
+00:01:18,160 --> 00:01:20,530
 Negative: won't.
 
 23
-00:01:20,620 --> 00:01:22,900
+00:01:20,580 --> 00:01:22,470
 Short form: it'll.
 
 24
-00:01:22,950 --> 00:01:25,730
+00:01:22,520 --> 00:01:25,220
 Questions: Will it rain?
 
 25
-00:01:25,780 --> 00:01:30,460
+00:01:25,270 --> 00:01:29,960
 For example: There will be a thunderstorm tonight.
 
 26
-00:01:30,510 --> 00:01:32,910
+00:01:30,010 --> 00:01:32,410
 It won't snow this week.
 
 27
-00:01:32,960 --> 00:01:34,750
+00:01:32,460 --> 00:01:34,670
 Will it be windy?
 
 28
-00:01:34,800 --> 00:01:36,410
+00:01:34,720 --> 00:01:36,290
 Let's try together.
 
 29
-00:01:36,460 --> 00:01:43,710
+00:01:36,340 --> 00:01:43,520
 Tomorrow it blank be very hot in the north.
 
 30
-00:01:43,760 --> 00:01:44,170
+00:01:43,570 --> 00:01:43,980
 Will!
 
 31
-00:01:44,220 --> 00:01:48,590
+00:01:44,030 --> 00:01:48,410
 Tomorrow it will be very hot in the north.
 
 32
-00:01:48,640 --> 00:01:49,710
+00:01:48,460 --> 00:01:49,500
 And this one.
 
 33
-00:01:49,760 --> 00:01:56,800
+00:01:49,550 --> 00:01:56,490
 Don't worry, it blank rain at the picnic.
 
 34
-00:01:56,850 --> 00:01:57,330
+00:01:56,540 --> 00:01:57,030
 Won't!
 
 35
-00:01:57,380 --> 00:02:01,530
+00:01:57,080 --> 00:02:01,290
 Don't worry, it won't rain at the picnic.
 
 36
-00:02:01,580 --> 00:02:05,170
+00:02:01,340 --> 00:02:04,950
 Leo writes: Does it be windy at the beach?
 
 37
-00:02:05,220 --> 00:02:10,890
+00:02:05,000 --> 00:02:10,680
 Can you spot the mistake?
 
 38
-00:02:10,940 --> 00:02:12,080
+00:02:10,730 --> 00:02:11,870
 We need Will.
 
 39
-00:02:12,130 --> 00:02:15,390
+00:02:11,920 --> 00:02:15,170
 Will it be windy at the beach?
 
 40
-00:02:15,440 --> 00:02:18,500
+00:02:15,220 --> 00:02:18,260
 Now think about The weather report.
 
 41
-00:02:18,550 --> 00:02:22,310
+00:02:18,310 --> 00:02:22,040
 Pause the video and choose.
 
 42
-00:02:22,360 --> 00:02:24,000
+00:02:22,090 --> 00:02:23,730
 Very hot and sunny!
 
 43
-00:02:24,050 --> 00:02:27,210
+00:02:23,780 --> 00:02:26,930
 It will be very hot and sunny.
 
 44
-00:02:27,260 --> 00:02:28,550
+00:02:26,980 --> 00:02:28,270
 Let's remember.
 
 45
-00:02:28,600 --> 00:02:37,130
+00:02:28,320 --> 00:02:36,850
 Use will plus verb to say what you think happens in the future: It will be sunny tomorrow.
 
 46
-00:02:37,180 --> 00:02:42,060
+00:02:36,900 --> 00:02:41,490
 For example: There will be a thunderstorm tonight.
 
 47
-00:02:42,110 --> 00:02:49,710
+00:02:41,540 --> 00:02:49,070
 Well done, shining star! Now practice lesson 7.1 on Camday.

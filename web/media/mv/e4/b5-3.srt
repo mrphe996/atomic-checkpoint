@@ -1,183 +1,183 @@
 1
-00:00:00,600 --> 00:00:02,860
+00:00:00,600 --> 00:00:02,840
 You are a shining star!
 
 2
-00:00:02,910 --> 00:00:03,860
+00:00:02,890 --> 00:00:03,830
 I'm Mango.
 
 3
-00:00:03,910 --> 00:00:05,460
+00:00:03,880 --> 00:00:05,420
 Stage 4 English.
 
 4
-00:00:05,510 --> 00:00:09,570
+00:00:05,470 --> 00:00:09,510
 Lesson 5.3: Telling a story.
 
 5
-00:00:09,620 --> 00:00:14,470
+00:00:09,560 --> 00:00:14,300
 Last spring, my family camped on a farm near the hills.
 
 6
-00:00:14,520 --> 00:00:19,470
+00:00:14,350 --> 00:00:19,190
 We cooked sausages on a campfire and told funny stories.
 
 7
-00:00:19,520 --> 00:00:23,140
+00:00:19,240 --> 00:00:22,790
 Then we went to sleep in our tents.
 
 8
-00:00:23,190 --> 00:00:27,200
+00:00:22,840 --> 00:00:26,860
 Campsite: a place where people stay in tents.
 
 9
-00:00:27,250 --> 00:00:32,090
+00:00:26,910 --> 00:00:31,740
 Campfire: a fire outside that people sit around.
 
 10
-00:00:32,140 --> 00:00:36,120
+00:00:31,790 --> 00:00:35,740
 Tent: a home made of cloth that you can carry.
 
 11
-00:00:36,170 --> 00:00:40,530
+00:00:35,790 --> 00:00:40,110
 Torch: a small light you carry in your hand.
 
 12
-00:00:40,580 --> 00:00:45,240
+00:00:40,160 --> 00:00:45,330
 Goat: a farm animal with horns that eats almost anything.
 
 13
-00:00:45,290 --> 00:00:49,750
+00:00:45,380 --> 00:00:50,270
 Fox: a wild animal with red fur and a long tail.
 
 14
-00:00:49,800 --> 00:00:50,790
+00:00:50,320 --> 00:00:51,390
 Quick check.
 
 15
-00:00:50,840 --> 00:00:54,510
+00:00:51,440 --> 00:00:55,310
 Pause the video and choose.
 
 16
-00:00:54,560 --> 00:00:55,290
+00:00:55,360 --> 00:00:56,120
 Campsite!
 
 17
-00:00:55,340 --> 00:01:00,150
+00:00:56,170 --> 00:01:01,120
 Campsite means a place where people stay in tents.
 
 18
-00:01:00,200 --> 00:01:05,260
+00:01:01,170 --> 00:01:06,090
 At midnight, I heard a noise: crunch, crunch, crunch.
 
 19
-00:01:05,310 --> 00:01:07,580
+00:01:06,140 --> 00:01:08,570
 I woke up my sister, Mia.
 
 20
-00:01:07,630 --> 00:01:13,850
+00:01:08,620 --> 00:01:14,360
 She turned on her torch, and we looked out of the tent very slowly.
 
 21
-00:01:13,900 --> 00:01:22,560
+00:01:14,410 --> 00:01:22,910
 Regular verbs add -ed: walk becomes walked, stop becomes stopped, hurry becomes hurried.
 
 22
-00:01:22,610 --> 00:01:33,390
+00:01:22,960 --> 00:01:33,590
 Irregular verbs change: see becomes saw, run becomes ran, hear becomes heard, eat becomes ate, wake becomes woke.
 
 23
-00:01:33,440 --> 00:01:36,490
+00:01:33,640 --> 00:01:36,620
 Negative: didn't plus verb.
 
 24
-00:01:36,540 --> 00:01:39,700
+00:01:36,670 --> 00:01:40,150
 For example: We camped on a farm.
 
 25
-00:01:39,750 --> 00:01:42,570
+00:01:40,200 --> 00:01:43,130
 In the night, I heard a noise.
 
 26
-00:01:42,620 --> 00:01:45,050
+00:01:43,180 --> 00:01:45,650
 We didn't sleep much.
 
 27
-00:01:45,100 --> 00:01:46,690
+00:01:45,700 --> 00:01:47,310
 Let's try together.
 
 28
-00:01:46,740 --> 00:01:54,210
+00:01:47,360 --> 00:01:54,860
 Last spring we blank on a farm near the hills.
 
 29
-00:01:54,260 --> 00:01:54,820
+00:01:54,910 --> 00:01:55,460
 Camped!
 
 30
-00:01:54,870 --> 00:01:59,460
+00:01:55,510 --> 00:01:59,990
 Last spring we camped on a farm near the hills.
 
 31
-00:01:59,510 --> 00:02:00,550
+00:02:00,040 --> 00:02:01,050
 And this one.
 
 32
-00:02:00,600 --> 00:02:07,950
+00:02:01,100 --> 00:02:08,330
 In the night, I blank a strange noise outside.
 
 33
-00:02:08,000 --> 00:02:08,470
+00:02:08,380 --> 00:02:08,840
 Heard!
 
 34
-00:02:08,520 --> 00:02:13,030
+00:02:08,890 --> 00:02:13,360
 In the night, I heard a strange noise outside.
 
 35
-00:02:13,080 --> 00:02:15,890
+00:02:13,410 --> 00:02:16,180
 Leo writes: I waked up my sister.
 
 36
-00:02:15,940 --> 00:02:21,610
+00:02:16,230 --> 00:02:21,870
 Can you spot the mistake?
 
 37
-00:02:21,660 --> 00:02:22,800
+00:02:21,920 --> 00:02:23,030
 We need woke.
 
 38
-00:02:22,850 --> 00:02:25,190
+00:02:23,080 --> 00:02:25,360
 I woke up my sister.
 
 39
-00:02:25,240 --> 00:02:28,480
+00:02:25,410 --> 00:02:28,710
 Now think about The midnight visitor.
 
 40
-00:02:28,530 --> 00:02:32,290
+00:02:28,760 --> 00:02:32,550
 Pause the video and choose.
 
 41
-00:02:32,340 --> 00:02:34,350
+00:02:32,600 --> 00:02:34,710
 On a farm near the hills!
 
 42
-00:02:34,400 --> 00:02:38,350
+00:02:34,760 --> 00:02:38,890
 My family camped on a farm near the hills.
 
 43
-00:02:38,400 --> 00:02:39,730
+00:02:38,940 --> 00:02:40,250
 Let's remember.
 
 44
-00:02:39,780 --> 00:02:48,340
+00:02:40,300 --> 00:02:48,760
 Regular verbs add -ed: walk becomes walked, stop becomes stopped, hurry becomes hurried.
 
 45
-00:02:48,390 --> 00:02:51,630
+00:02:48,810 --> 00:02:52,000
 For example: We camped on a farm.
 
 46
-00:02:51,680 --> 00:02:59,110
+00:02:52,050 --> 00:02:59,230
 Well done, shining star! Now practice lesson 5.3 on Camday.
