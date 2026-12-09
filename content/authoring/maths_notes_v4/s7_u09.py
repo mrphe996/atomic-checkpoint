@@ -946,3 +946,115 @@ NOTES[(9, "9.4")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): function machines for 9.4, jumps on a number line for term-to-term rules,
+# tile patterns drawn as rows of tiles, square and triangular numbers as dot/tile patterns.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, hop_line
+MAC = lambda inp, ops, out="?": {"kind": "machine", "inp": inp, "ops": list(ops), "out": out}
+TILES = lambda counts, start=1: {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * c, "label": f"Pattern {i + start}"} for i, c in enumerate(counts)]}
+SQN = lambda ns: {"kind": "row", "items": [{"kind": "fracgrid", "c": n, "r": n, "a": n, "b": 0} for n in ns], "caps": [f"{n} × {n}" for n in ns]}
+
+
+def _pic(q):
+    p = q["prompt"]
+    m = _re.match(r"^Input → ([+−×÷] \d+) → output\. The output is (\d+)\. What was the input\?$", p)
+    if m: return MAC("?", [m[1]], m[2])
+    m = _re.match(r"^Input → ([+−×÷] \d+) → output\. The input is (\d+)\. What is the output\?$", p)
+    if m: return MAC(m[2], [m[1]])
+    m = _re.match(r"^Input → ([+−×÷] \d+) → output\.", p)
+    if m: return MAC("input", [m[1]], "output")
+    m = _re.match(r"^A sequence starts at (−?\d+)\. The rule is '(add|subtract) (\d+)'\. What is the (\d+)(?:st|nd|rd|th) term\?$", p)
+    if m:
+        a, d, n = int(m[1].replace("−", "-")), int(m[3]) * (1 if m[2] == "add" else -1), int(m[4])
+        if n <= 10: return hop_line(a, d, f"{n - 1} jumps of {'+' if d > 0 else '−'}{abs(d)}", n=n - 1), p
+    m = _re.match(r"^Pattern 1 has (\d+) tiles, Pattern 2 has (\d+) and Pattern 3 has (\d+)", p)
+    if m and int(m[3]) <= 16: return TILES([int(m[1]), int(m[2]), int(m[3])])
+    m = _re.match(r"^Pattern 1 has (\d+) (?:tiles|counters)\. Each new pattern adds (\d+)", p)
+    if m and int(m[1]) + 2 * int(m[2]) <= 16: a, d = int(m[1]), int(m[2]); return TILES([a, a + d, a + 2 * d])
+    m = _re.search(r"[Tt]he nth term is (\d+)n\. Find the (\d+)(?:st|nd|rd|th) term", p)
+    if m: return MAC(f"n = {m[2]}", [f"× {m[1]}"], "term")
+    m = _re.search(r"[Tt]he nth term is n \+ (\d+)\. Find the (\d+)(?:st|nd|rd|th) term", p)
+    if m: return MAC(f"n = {m[2]}", [f"+ {m[1]}"], "term")
+    m = _re.search(r"[Tt]he nth term is (\d+)n\. Which term is (?:equal to )?(\d+)", p)
+    if m: return MAC("n = ?", [f"× {m[1]}"], m[2])
+    m = _re.search(r"[Tt]he nth term is n \+ (\d+)\. Which term is (?:equal to )?(\d+)", p)
+    if m: return MAC("n = ?", [f"+ {m[1]}"], m[2])
+    m = _re.search(r"(?:term-to-term rule for|The sequence) (−?\d+), (−?\d+), (−?\d+)(?:, (−?\d+))?, …", p)
+    if m:
+        v = [int(x.replace("−", "-")) for x in m.groups() if x]
+        if max(v) - min(v) <= 60 and v[1] - v[0] == v[2] - v[1]: return {"kind": "numline", "min": min(v + [0]) - 2 if min(v) < 10 else min(v) - 2, "max": max(v) + 2, "step": 1 if max(v) - min(v) <= 22 else 5, "marks": v}
+    m = _re.search(r"What is the (\d+)(?:st|nd|rd|th) square number\?", p)
+    if m: return SQN([2, 3, 4])
+    m = _re.match(r"^A one-step machine maps (.+)\. What is the function\?$", p)
+    if m: pairs = _re.findall(r"(\d+) → (\d+)", m[1]); return {"kind": "mapping", "min": 0, "max": max(int(b) for a, b in pairs) + 1, "pairs": [[int(a), int(b)] for a, b in pairs]} if max(int(b) for a, b in pairs) <= 24 else None
+    return None
+
+
+add_figs(NOTES, {
+    "m7u09s1r02": hop_line(7, -4, "subtract 4"),
+    "m7u09s1p03": MAC("1st term", ["÷ 2"], "40"),
+    "m7u09s1m02": {"kind": "numline", "min": 20, "max": 55, "step": 5, "marks": [50], "hops": [{"from": 26, "by": 8, "n": 3, "label": "+8, +8, +8"}]},
+    "m7u09s1m03": MAC("1st term", ["× 4", "× 4"], "80"),
+    "m7u09s1m08": {"kind": "bars", "rows": [{"segs": [{"t": "$6", "w": 6}] + [{"t": "+$5", "w": 5, "c": 1}] * 4 + [{"t": "…", "w": 6, "fill": "#fff"}], "label": "weeks 1, 2, 3, …"}, {"segs": [{"t": "more than $50", "w": 32, "c": 2}]}]},
+    "m7u09s1a01": MAC("1st term", ["× 2", "+ 1", "× 2", "+ 1"], "23"),
+    "m7u09s1a02": {"kind": "numline", "min": 10, "max": 40, "step": 5, "marks": [37], "hops": [{"from": 12, "by": 5, "n": 5, "label": "5 jumps of +5"}]},
+    "m7u09s2r05": TILES([1, 2, 3]),
+    "m7u09s2p01": {"kind": "row", "items": [{"kind": "fracgrid", "c": k, "r": k, "a": 0, "b": 0} for k in (1, 2, 3, 4)], "caps": ["1", "3", "6", "10"]} if False else TILES([1, 2, 3, 4]),
+    "m7u09s2p08": {"kind": "row", "items": [{"kind": "fracgrid", "c": n + 1, "r": 2, "a": n + 1, "b": 0} for n in (1, 2, 3)], "caps": ["Pattern 1", "Pattern 2", "Pattern 3"]},
+    "m7u09s2a06": SQN([1, 2, 3, 4]),
+    "m7u09s2m02": SQN([2, 3, 4]),
+    "m7u09s3p05": MAC("n seats", ["× 12"], "$"),
+    "m7u09s3p08": MAC("brother's age", ["+ 3"], "Mia's age"),
+    "m7u09s3m08": MAC("16 pencils", ["× 25"], "cents"),
+    "m7u09s4r08": MAC("÷ 2", ["?"], "back to the start") if False else {"kind": "row", "items": [MAC("x", ["÷ 2"], "y"), MAC("y", ["?"], "x")]},
+    "m7u09s4p06": MAC("? kg", ["× 1000"], "3500 g"),
+    "m7u09s4p09": MAC("packs", ["× 6"], "84 eggs"),
+    "m7u09s4a01": MAC("?", ["× 2", "+ 3"], "23"),
+    "m7u09s4a04": MAC("?", ["− 4", "× 5"], "35"),
+    "m7u09s4a06": MAC("any input", ["?"], "0"),
+    "m7u09s4m08": MAC("km", ["× 3"], "$27"),
+    "m7u09s4p07": MAC("10", ["?"], "5"),
+    "m7u09s4a03": {"kind": "row", "items": [MAC("in", ["+ 5", "− 5"], "out"), MAC("in", ["× 3", "÷ 3"], "out")], "caps": ["A", "B"]},
+})
+auto_figs(NOTES, _pic)
+
+
+def test_pic(q):
+    r = _pic(q)
+    if r is not None: return r
+    p = q["prompt"]
+    m = _re.search(r"starts at (−?\d+)\. The rule is '(add|subtract) (\d+)'\. What is term (\d+)\?", p)
+    if m:
+        a, d, n = int(m[1].replace("−", "-")), int(m[3]) * (1 if m[2] == "add" else -1), int(m[4]); return hop_line(a, d, f"{n - 1} jumps", n=n - 1)
+    m = _re.search(r"nth term (\d+)n\. What is the difference", p)
+    if m: return MAC("n", [f"× {m[1]}"], "term")
+    m = _re.search(r"nth term of a sequence is (\d+)n \+ (\d+)\. Find the (\d+)(?:st|nd|rd|th) term", p)
+    if m: return MAC(f"n = {m[3]}", [f"× {m[1]}", f"+ {m[2]}"], "term")
+    m = _re.search(r"nth term of a sequence is (\d+)n \+ (\d+)\. Which is the first term bigger than (\d+)", p)
+    if m: return MAC("n", [f"× {m[1]}", f"+ {m[2]}"], f"> {m[3]}")
+    m = _re.search(r"Input (\d+) → ([×+−÷] \d+) → ([×+−÷] \d+) → output", p)
+    if m: return MAC(m[1], [m[2], m[3]])
+    m = _re.search(r"Input → ([×+−÷] \d+) → ([×+−÷] \d+) → output\. The output is (\d+)", p)
+    if m: return MAC("?", [m[1], m[2]], m[3])
+    m = _re.search(r"machine x → ([×+−÷] \d+) → ([×+−÷] \d+) → y", p)
+    if m: return MAC("x", [m[1], m[2]], "y")
+    m = _re.search(r"inverse of '(\w+) by (\d+), then (\w+) (\d+)'|inverse of '(add) (\d+), then (multiply) by (\d+)'", p)
+    if m: return MAC("x", ["× 2", "+ 3"] if "multiply by 2, then add 3" in p else ["+ 5", "× 2"], "y")
+    m = _re.search(r"Pattern 1 has (\d+) counters", p); n = _re.search(r"adds (\d+) counters", p)
+    if m and n: a, d = int(m[1]), int(n[1]); return TILES([a, a + d, a + 2 * d])
+    m = _re.search(r"Find the next term: (\d+), (\d+), (\d+), (\d+), …", p)
+    if m: return MAC(m[1], ["?"], m[2])
+    m = _re.search(r"triangular numbers are 1, 3, 6, 10", p)
+    if m: return TILES([1, 3, 6, 10])
+    m = _re.search(r"Is (\d+) a term of the sequence with nth term (\d+)n", p)
+    if m: return MAC("n", [f"× {m[2]}"], m[1])
+    m = _re.search(r"nth term (\d+)n \+ (\d+)\.", p) or _re.search(r"20th term of the sequence with nth term (\d+)n \+ (\d+)", p)
+    if m: return MAC("n", [f"× {m[1]}", f"+ {m[2]}"], "term")
+    m = _re.search(r"machine turns 1 into (\d+), 2 into (\d+)", p)
+    if m: return MAC("1, 2, 5", ["?"], f"{m[1]}, {m[2]}, …")
+    m = _re.search(r"sequence (\d+), (\d+), (\d+), … has nth term|sequence (\d+), (\d+), (\d+), (\d+), …\?|know (\d+), (\d+), (\d+), (\d+) is a linear", p)
+    if m: v = [int(x) for x in m.groups() if x]; return {"kind": "numline", "min": min(v) - 2, "max": max(v) + 2, "step": 1 if max(v) - min(v) <= 22 else 5, "marks": v}
+    return None
