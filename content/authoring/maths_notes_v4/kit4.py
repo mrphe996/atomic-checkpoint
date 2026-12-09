@@ -279,3 +279,20 @@ def round_line(x, step):
     t = [[sc(lo), f(lo)], [sc(mid), f(mid)], [sc(hi), f(hi)]]
     if X not in (lo, mid, hi): t.append([sc(X), f(X)])
     return {"kind": "numline", "min": sc(lo), "max": sc(hi), "bare": True, "ticks": t, "marks": [sc(X)]}
+
+
+# ---- fraction pictures ----
+def frac_rows(n, d, label=None, total=None):
+    """fraction strips: whole bars cut into d parts, n parts shaded (more than one bar for improper fractions)"""
+    rows, left = [], n
+    for k in range(max(1, -(-n // d))):
+        segs = [dict({"t": "", "w": 1 / d}, **({"c": 0} if i < left else {"fill": "#fff"})) for i in range(d)]   # every whole has length 1, so strips compare
+        rows.append(dict({"segs": segs}, **({"label": label} if label and k == 0 else {})))
+        left -= d
+    if total: rows[-1]["total"] = total
+    return rows
+
+
+def frac_of(a, b, N):
+    """a/b of N: N in b equal parts, a of them shaded"""
+    return {"kind": "bars", "rows": [{"segs": [dict({"t": "?" if i < a else "", "w": 1}, **({"c": 0} if i < a else {"fill": "#fff"})) for i in range(b)], "total": str(N)}]}

@@ -526,3 +526,116 @@ NOTES[(7, "7.5")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): fraction strips (same length) for comparing, mixed numbers and adding;
+# a fraction grid for fraction × fraction; a bar in equal parts for 'a/b of N' and for sharing.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, frac_rows, frac_of, steps
+_F = r"(\d+)/(\d+)"
+STRIPS = lambda fr: {"kind": "bars", "rows": [r for a, b in fr for r in frac_rows(a, b, f"{a}/{b}")]}
+
+
+def _pic(q, test=False):
+    p = q["prompt"]
+    if not test:
+        m = _re.match(rf"^(?:Which is larger|Which is smaller|Larger|Smaller): {_F} or {_F}\?$", p)
+        if m: a, b, c, d = map(int, m.groups()); return STRIPS([(a, b), (c, d)])
+        m = _re.match(rf"^Smallest first: {_F}, {_F}, {_F}$", p)
+        if m: g = list(map(int, m.groups())); return STRIPS([(g[0], g[1]), (g[2], g[3]), (g[4], g[5])])
+    m = _re.match(rf"^Write {_F} as a mixed number", p)
+    if m: a, b = int(m[1]), int(m[2]); return ({"kind": "bars", "rows": frac_rows(a, b, f"{a}/{b}")} if a // b <= 5 else None)
+    m = _re.match(rf"^Write (\d+) {_F} as an improper fraction", p)
+    if m: w, a, b = map(int, m.groups()); return ({"kind": "bars", "rows": frac_rows(w * b + a, b, f"{w} {a}/{b}")} if w <= 5 else None)
+    m = _re.match(rf"^Work out {_F} ([+−]) {_F}\.", p)
+    if m: a, b, op, c, d = int(m[1]), int(m[2]), m[3], int(m[4]), int(m[5]); return STRIPS([(a, b), (c, d)]), p
+    m = _re.match(r"^Work out (\d+ \d+/\d+|\d+) ([+−]) (\d+ \d+/\d+)(?: ([+−]) (\d+ \d+/\d+))?\.", p)
+    if m:
+        def MIX(t):
+            if "/" not in t: return {"segs": [{"t": "1", "w": 1}] * int(t), "label": t}
+            w, f = t.split(" "); a, b = map(int, f.split("/"))
+            return {"segs": [{"t": "1", "w": 1}] * int(w) + [{"t": f, "w": a / b, "c": 1}], "label": t}
+        nums = [m[1], m[3]] + ([m[5]] if m[5] else [])
+        if all(int(t.split(" ")[0]) <= 6 for t in nums): return {"kind": "bars", "rows": [MIX(t) for t in nums]}, p
+    m = _re.match(rf"^Work out (\d+) × {_F}\.", p)
+    if m and int(m[1]) <= 6: n, a, b = map(int, m.groups()); return {"kind": "bars", "rows": [{"segs": [{"t": f"{a}/{b}", "w": a / b}] * n, "label": f"{n} lots of {a}/{b}"}, {"segs": [{"t": "1", "w": 1, "fill": "#fff"}] * (-(-n * a // b)), "label": "wholes"}]}, p
+    m = _re.match(rf"^Work out \({_F}\)²\.", p)
+    if m: a, b = int(m[1]), int(m[2]); return {"kind": "fracgrid", "c": b, "a": a, "r": b, "b": a, "top": f"{a}/{b}", "side": f"{a}/{b}"}, p
+    m = _re.match(rf"^Work out {_F} × {_F}\.", p)
+    if m: a, b, c, d = map(int, m.groups()); return {"kind": "fracgrid", "c": b, "a": a, "r": d, "b": c, "top": f"{a}/{b}", "side": f"{c}/{d}"}, p
+    m = _re.match(rf"^(?:Find|Find) {_F} of (\d+)\.$", p)
+    if m and int(m[2]) <= 24: return frac_of(int(m[1]), int(m[2]), m[3])
+    m = _re.match(rf"^Work out {_F} ÷ (\d+)\.", p)
+    if m: a, b, n = map(int, m.groups()); return {"kind": "bars", "rows": frac_rows(a, b, f"{a}/{b}") + [{"segs": [{"t": "?", "w": a / b / n, "c": 1}] + [{"t": "", "w": a / b / n, "fill": "#fff"}] * (n - 1), "label": f"the shaded part shared into {n}"}]}, p
+    m = _re.match(rf"^Work out {_F} ÷ {_F}\.", p)
+    if m:
+        a, b, c, d = map(int, m.groups())
+        if b * d <= 24 and (b % d == 0 or d % b == 0):
+            L = max(b, d); return STRIPS([(a * L // b, L), (c * L // d, L)]), p.replace("Work out", "How many lots of the second fraction fit into the first? Work out", 1)
+    return None
+
+
+add_figs(NOTES, {
+    "m7u07s1p03": STRIPS([(3, 8), (1, 3)]),
+    "m7u07s1p05": STRIPS([(5, 9), (5, 7)]),
+    "m7u07s1p02": {"kind": "numline", "min": 0, "max": 8, "bare": True, "ticks": [[0, "0"], [2, "1/4"], [4, "1/2"], [8, "1"]], "marks": [2, 4]},
+    "m7u07s1a02": {"kind": "numline", "min": 0, "max": 12, "bare": True, "ticks": [[0, "0"], [4, "1/3"], [9, "3/4"], [12, "1"]], "marks": [4, 9]},
+    "m7u07s2r08": STRIPS([(3, 2), (3, 4)]),
+    "m7u07s2p03": {"kind": "bars", "rows": [{"segs": [{"t": "walked 4 2/3", "w": 4.667}, {"t": "?", "w": 2.833, "c": 1}], "total": "7 1/2 km"}]},
+    "m7u07s2p04": {"kind": "shape", "pts": [[0, 0], [3.25, 0], [1.6, 1.4]], "s": ["3 1/4 cm", "1 3/4 cm", "2 1/2 cm"]},
+    "m7u07s2p05": {"kind": "bars", "rows": [{"segs": [{"t": "1 3/8", "w": 1.375}, {"t": "☐", "w": 2.625, "c": 1}], "total": "4"}]},
+    "m7u07s2p07": STRIPS([(1, 2), (1, 3), (2, 5)]),
+    "m7u07s2a02": {"kind": "bars", "rows": [{"segs": [{"t": "2 1/3 m", "w": 2.333}, {"t": "1 3/4 m", "w": 1.75, "c": 2}, {"t": "x", "w": 1.917, "c": 1}], "total": "6 m"}]},
+    "m7u07s2a03": {"kind": "bars", "rows": [{"segs": [{"t": "1 2/5", "w": 1.4}, {"t": "2 1/2", "w": 2.5, "c": 2}, {"t": "?", "w": 1.1, "c": 1}], "total": "5"}]},
+    "m7u07s3r08": STRIPS([(3, 8)]),
+    "m7u07s3p02": {"kind": "fracgrid", "c": 5, "a": 4, "r": 8, "b": 3, "top": "4/5 full", "side": "3/8 used"},
+    "m7u07s3p03": {"kind": "fracgrid", "c": 4, "a": 3, "r": 3, "b": 2, "top": "3/4 m", "side": "2/3 m"},
+    "m7u07s3p04": frac_of(5, 12, "3 hours = 180 min"),
+    "m7u07s3p07": {"kind": "fracgrid", "c": 2, "a": 1, "r": 3, "b": 1, "top": "1/2", "side": "1/3"},
+    "m7u07s3a01": {"kind": "fracgrid", "c": 5, "a": 2, "r": 4, "b": 3, "top": "2/5 in Years 7–8", "side": "3/4 like science"},
+    "m7u07s4r08": {"kind": "bars", "rows": frac_rows(1, 2, "half a cake") + [{"segs": [{"t": "?", "w": 0.125, "c": 1}] + [{"t": "", "w": 0.125, "fill": "#fff"}] * 3, "label": "shared by 4"}]},
+    "m7u07s4p03": {"kind": "bars", "rows": [{"segs": [{"t": "3/8", "w": 1}] * 6 + [{"t": "…", "w": 2, "fill": "#fff"}], "total": "6 kg"}]},
+    "m7u07s4p04": {"kind": "shape", "pts": [[0, 0], [4.8, 0], [4.8, 3], [0, 3]], "s": ["4/5 m", "?", "", ""], "right": [0, 1, 2, 3], "note": "Area = 2/3 m²"},
+    "m7u07s4p07": {"kind": "bars", "rows": [{"segs": [{"t": "1/2", "w": 1}] * 8, "total": "4"}]},
+    "m7u07s4p08": {"kind": "bars", "rows": frac_rows(3, 4, "3/4 litre") + [{"segs": [{"t": "?", "w": 0.125, "c": 1}] + [{"t": "", "w": 0.125, "fill": "#fff"}] * 5, "label": "into 6 glasses"}]},
+    "m7u07s4a03": {"kind": "bars", "rows": [{"segs": [{"t": "3/8", "w": 1}] * 5 + [{"t": "…", "w": 2, "fill": "#fff"}], "total": "4 1/2 m"}]},
+    "m7u07s5r07": frac_of(1, 3, "$90"),
+    "m7u07s5p06": frac_of(11, 12, "2400 litres"),
+    "m7u07s5p07": frac_of(99, 100, "7000") if False else {"kind": "bars", "rows": [{"segs": [{"t": "99/100", "w": 9.9}, {"t": "1/100", "w": 0.6, "c": 1}], "total": "7000"}]},
+    "m7u07s2r05": steps("m7u07s2r05", "Work out 2 2/3 + 1 2/3. Give your answer as a mixed number. Show your working.", 13 / 3, [[3, 4 / 3], [8 / 3, 5 / 3]],
+                        ["2 + 1 = 3", "2/3 + 2/3 = 4/3 = 1 1/3", "3 + 1 1/3 = 4 1/3"], "Add the whole numbers, then the fractions.",
+                        "Wholes: 2 + 1 = 3. Fractions: 2/3 + 2/3 = 4/3 = 1 1/3. Total 4 1/3. Or: 8/3 + 5/3 = 13/3 = 4 1/3.",
+                        traps=[(3 + 4 / 9, "You multiplied the denominators. Thirds add to thirds: 2/3 + 2/3 = 4/3.")], unit="", diff="M", obj="O2", tol=0.01,
+                        fig={"kind": "bars", "rows": frac_rows(8, 3, "2 2/3") + frac_rows(5, 3, "1 2/3")}),
+})
+auto_figs(NOTES, _pic)
+
+
+def test_pic(q):
+    r = _pic(q, test=True)
+    if r is not None: return r
+    p = q["prompt"]; M = lambda t: (lambda w, f: {"segs": [{"t": "1", "w": 1}] * int(w) + [{"t": f, "w": int(f.split("/")[0]) / int(f.split("/")[1]), "c": 1}], "label": t})(*t.split(" "))
+    m = _re.search(r"is (\d+ \d+/\d+) m long\. A blue ribbon is (\d+ \d+/\d+) m", p) or _re.search(r"uses (\d+ \d+/\d+) cups of flour and (\d+ \d+/\d+) cups", p) or _re.search(r"Mai worked out (\d+ \d+/\d+) \+ (\d+ \d+/\d+)", p) or _re.search(r"how to add (\d+ \d+/\d+) and (\d+ \d+/\d+)", p)
+    if m: return {"kind": "bars", "rows": [M(m[1]), M(m[2])]}
+    m = _re.search(rf"(?:Work out )?{_F} (?:of|×) (\d+)\.", p)
+    if m and int(m[2]) <= 24: return frac_of(int(m[1]), int(m[2]), m[3])
+    m = _re.search(rf"Work out (\d+) ÷ {_F}\.", p)
+    if m: n, a, b = map(int, m.groups()); return {"kind": "bars", "rows": [{"segs": [{"t": "1", "w": 1}] * n, "label": f"{n} wholes"}, {"segs": [{"t": f"{a}/{b}", "w": a / b, "c": 1}] * 3 + [{"t": "…", "w": 1, "fill": "#fff"}], "label": f"how many lots of {a}/{b}?"}]}
+    m = _re.search(rf"{_F} of a (?:litre of juice|pizza) is (?:poured|shared) equally (?:into|by) (\d+)", p)
+    if m: a, b, n = map(int, m.groups()); return {"kind": "bars", "rows": frac_rows(a, b, f"{a}/{b}") + [{"segs": [{"t": "?", "w": a / b / n, "c": 1}] + [{"t": "", "w": a / b / n, "fill": "#fff"}] * (n - 1), "label": f"shared into {n}"}]}
+    m = _re.search(rf"jug holds {_F} litre of juice\. Each cup holds {_F}", p)
+    if m: return STRIPS([(int(m[1]), int(m[2])), (int(m[3]), int(m[4]))])
+    m = _re.search(rf"path is {_F} km long\. Mai has walked {_F} of the path", p) or _re.search(rf"Find {_F} of {_F}\.", p)
+    if m: a, b, c, d = map(int, m.groups()); f1, f2 = ((a, b), (c, d)) if "path" in p else ((c, d), (a, b)); return {"kind": "fracgrid", "c": f1[1], "a": f1[0], "r": f2[1], "b": f2[0], "top": f"{f1[0]}/{f1[1]}", "side": f"{f2[0]}/{f2[1]}"}
+    m = _re.search(rf"Explain why {_F} × {_F} = ", p)
+    if m: a, b, c, d = map(int, m.groups()); return {"kind": "fracgrid", "c": b, "a": a, "r": d, "b": c, "top": f"{a}/{b}", "side": f"{c}/{d}"}
+    m = _re.search(rf"Explain why dividing {_F} by (\d+)", p)
+    if m: a, b, n = map(int, m.groups()); return {"kind": "bars", "rows": frac_rows(a, b, f"{a}/{b}") + [{"segs": [{"t": "?", "w": a / b / n, "c": 1}] + [{"t": "", "w": a / b / n, "fill": "#fff"}] * (n - 1), "label": f"÷ {n}"}]}
+    m = _re.search(r"1/(\d+) of a number is (\d+)", p)
+    if m: n = int(m[1]); return {"kind": "bars", "rows": [{"segs": [{"t": m[2], "w": 1, "c": 1}] + [{"t": "", "w": 1, "fill": "#fff"}] * (n - 1), "total": "?"}]}
+    m = _re.search(rf"(\w+) receives {_F} of the money and (\w+) receives {_F}", p)
+    if m: a, b, c, d = int(m[2]), int(m[3]), int(m[5]), int(m[6]); return {"kind": "bars", "rows": [{"segs": [{"t": f"{m[1]} {a}/{b}", "w": a / b}, {"t": f"{m[4]} {c}/{d}", "w": c / d, "c": 2}, {"t": "the rest", "w": 1 - a / b - c / d, "c": 1}], "total": "all the money"}]}
+    m = _re.search(rf"Explain why {_F} and {_F} are equivalent", p)
+    if m: return STRIPS([(int(m[1]), int(m[2])), (int(m[3]), int(m[4]))])
+    return None

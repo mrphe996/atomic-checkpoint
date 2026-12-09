@@ -232,4 +232,13 @@
     const yb = y0 + Math.ceil(n / cols) * dy + 10; s += `<circle cx="60" cy="${yb + 16}" r="8" fill="#E0663A"/>` + T(76, yb + 17, o.sample || 'Sample', { size: 14, bold: true, anchor: 'start', fill: '#B4471F' });
     return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${yb + 36}"`), a: {} };
   };
+  // Fraction × fraction: a rectangle cut into o.c columns and o.r rows; o.a columns shaded blue (a/c), o.b rows hatched orange (b/r); the overlap shows the product
+  F.fracgrid = (o) => {
+    const C = o.c || 5, R = o.r || 3, A = o.a || 0, B = o.b || 0, w = 300, h = 200, x0 = 110, y0 = 40, cw = w / C, rh = h / R; let s = '';
+    for (let i = 0; i < R; i++) for (let j = 0; j < C; j++) { const inA = j < A, inB = i < B; s += `<rect x="${x0 + j * cw}" y="${y0 + i * rh}" width="${cw}" height="${rh}" fill="${inA && inB ? '#9BB9EC' : inA ? '#DCE8FB' : inB ? '#FDE2C8' : '#fff'}" stroke="${INK}" stroke-width="1.3"/>`; }
+    s += `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="${INK}" stroke-width="2.4"/>`;
+    if (o.top) s += T(x0 + A * cw / 2, y0 - 14, o.top, { size: 15, bold: true, fill: '#2B5FB3' });
+    if (o.side) s += T(x0 - 14, y0 + B * rh / 2, o.side, { size: 15, bold: true, fill: '#B4471F', anchor: 'end' });
+    return { svg: W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 260"'), a: {} };
+  };
 })();
