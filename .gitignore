@@ -21,3 +21,4 @@ web/media/mv/**/*.mp4
 # licensed CUP audio (Global English): never in the public repo, served from private storage only
 web/media/esl/cup/
 web/library/kho/hash/
+web/b/

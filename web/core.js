@@ -105,8 +105,7 @@
     await loadUnit(want && unitReady(want) ? want : (INDEX.units.find(u => u.ready) || { n: 3 }).n);
     S.me = await meP; S.profiles = {}; S.current = null; S.guest = false;
     if (!S.me) { if (guestSaved()) startGuest(); return S; }   // a returning visitor carries on where they stopped
-    S.learners = await Backend.learners();
-    S.sub = await getSub().catch(() => ({ active: false, status: 'none' }));
+    [S.learners, S.sub] = await Promise.all([Backend.learners(), getSub().catch(() => ({ active: false, status: 'none' }))]);
     const own = S.learners.find(l => l.user_id === S.me.user.id) || S.learners[0];
     let wantL = null; try { wantL = sessionStorage.getItem('atomic.learner'); } catch (e) { }
     const pick = (wantL && S.learners.find(l => l.id === wantL)) || own;
@@ -139,18 +138,22 @@
   const strip = st => { const c = {}; for (const k of Object.keys(st)) if (!META.includes(k)) c[k] = st[k]; c.test = { drafts: (st.test || {}).drafts || {} }; return c; };
   async function selectLearner(id) {
     const l = S.learners.find(x => x.id === id); if (!l) return null;
-    const saved = await Backend.loadProgress(id, UNIT());
+    // the learner's records load side by side (one round trip to the server, not ten one after the other)
+    const opt = (f, d) => Promise.resolve().then(f).catch(() => d);
+    const [saved, attempts, results, days, cert, states, enrol, tester] = await Promise.all([
+      Backend.loadProgress(id, UNIT()), Backend.attempts(id, UNIT()), Backend.unitResults(id),
+      opt(() => Backend.allDays ? Backend.allDays(id) : [], []), Backend.certificate(id, STAGE),
+      opt(() => (Backend.allStates ? Backend.allStates(id) : {}), {}),
+      opt(async () => { if (Backend.checkAccess) await Backend.checkAccess(id).catch(() => { }); return Backend.enrolments ? Backend.enrolments(id) : []; }, []),   // a year without study closes bought courses: check first, then read them
+      opt(() => (Backend.isTester ? Backend.isTester(id) : false), false)]);
     const st = Object.assign(fresh(l), saved || {});
     st.id = l.id; st.name = l.certificate_name || l.nickname; st.alias = l.nickname; st.learner = l;
     st.test = st.test || { drafts: {}, attempts: [] };
-    st.test.attempts = await Backend.attempts(id, UNIT());
-    st.results = await Backend.unitResults(id);
-    if (Backend.allDays) { try { st.days = Array.from(new Set([...(st.days || []), ...(await Backend.allDays(id))])); } catch (e) { } }  // the streak counts every unit
-    st.cert = await Backend.certificate(id, STAGE);
-    try { S.states = (Backend.allStates ? await Backend.allStates(id) : {}) || {}; } catch (e) { S.states = {}; }
-    try { if (Backend.checkAccess) await Backend.checkAccess(id); } catch (e) { }   // a year without study closes bought courses
-    try { S.enrolments = Backend.enrolments ? await Backend.enrolments(id) : []; } catch (e) { S.enrolments = []; }
-    try { S.tester = Backend.isTester ? await Backend.isTester(id) : false; } catch (e) { S.tester = false; }
+    st.test.attempts = attempts;
+    st.results = results;
+    st.days = Array.from(new Set([...(st.days || []), ...(days || [])]));   // the streak counts every unit
+    st.cert = cert;
+    S.states = states || {}; S.enrolments = enrol || []; S.tester = !!tester;
     S.multiStage = !!(Backend.isMultiStage && Backend.isMultiStage(id));   // preview only (automated tests)
     S.profiles = { [id]: st }; S.current = id; S.states[UNIT()] = strip(st); lastXp = xpNow();
     refreshView();   // free plan: hide what the learner has not bought
