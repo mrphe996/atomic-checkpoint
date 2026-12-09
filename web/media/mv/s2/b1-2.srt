@@ -1,0 +1,171 @@
+1
+00:00:00,600 --> 00:00:03,490
+You are a shining star!
+
+2
+00:00:03,540 --> 00:00:05,020
+I'm Clawdia.
+
+3
+00:00:05,070 --> 00:00:06,800
+Stage 2 Maths.
+
+4
+00:00:06,850 --> 00:00:13,080
+Lesson 1.2: Counting up to 100 objects.
+
+5
+00:00:13,130 --> 00:00:16,140
+Clawdia has a big pile of apples.
+
+6
+00:00:16,190 --> 00:00:20,310
+There are too many to count one by one!
+
+7
+00:00:20,360 --> 00:00:22,320
+Here is a clever way.
+
+8
+00:00:22,370 --> 00:00:25,550
+Put them into groups of ten.
+
+9
+00:00:25,600 --> 00:00:29,420
+Each bag holds 10 apples.
+
+10
+00:00:29,470 --> 00:00:36,010
+Count the bags in tens: 10, 20, 30, 40.
+
+11
+00:00:36,060 --> 00:00:43,630
+Then count on the ones that are left: 41, 42, 43.
+
+12
+00:00:43,680 --> 00:00:48,300
+4 tens and 3 ones make 43.
+
+13
+00:00:48,350 --> 00:00:49,320
+Your turn.
+
+14
+00:00:49,370 --> 00:00:55,750
+There are 4 bags with 10 apples in each bag, and 3 more apples.
+
+15
+00:00:55,800 --> 00:00:58,400
+How many apples are there?
+
+16
+00:00:58,450 --> 00:01:02,560
+Pause the video and choose.
+
+17
+00:01:02,610 --> 00:01:05,880
+Before we count, we can estimate.
+
+18
+00:01:05,930 --> 00:01:09,640
+An estimate is a sensible guess.
+
+19
+00:01:09,690 --> 00:01:13,780
+I can see nearly 3 full rows of ten.
+
+20
+00:01:13,830 --> 00:01:16,890
+So my estimate is about 30.
+
+21
+00:01:16,940 --> 00:01:20,080
+Now count to check: 28.
+
+22
+00:01:20,130 --> 00:01:24,410
+Let's count in tens together.
+
+23
+00:01:24,460 --> 00:01:26,650
+20, 30, 40, 50.
+
+24
+00:01:26,700 --> 00:01:31,590
+What comes next?
+
+25
+00:01:31,640 --> 00:01:35,550
+Each number is one more ten.
+
+26
+00:01:35,600 --> 00:01:39,240
+After 5 tens comes 6 tens.
+
+27
+00:01:39,290 --> 00:01:40,210
+60!
+
+28
+00:01:40,260 --> 00:01:41,830
+Your turn.
+
+29
+00:01:41,880 --> 00:01:44,430
+What comes next?
+
+30
+00:01:44,480 --> 00:01:46,860
+20, 30, 40, 50.
+
+31
+00:01:46,910 --> 00:01:52,640
+Pause the video and choose.
+
+32
+00:01:52,690 --> 00:01:53,250
+60.
+
+33
+00:01:53,300 --> 00:01:55,810
+Well done!
+
+34
+00:01:55,860 --> 00:01:59,110
+Kiko has 4 tens and 3 ones.
+
+35
+00:01:59,160 --> 00:02:00,690
+He writes 34.
+
+36
+00:02:00,740 --> 00:02:06,290
+Can you spot the mistake?
+
+37
+00:02:06,340 --> 00:02:09,300
+The tens come first.
+
+38
+00:02:09,350 --> 00:02:13,460
+4 tens and 3 ones is 43.
+
+39
+00:02:13,510 --> 00:02:14,780
+Let's remember.
+
+40
+00:02:14,830 --> 00:02:19,300
+To count a lot of things, make groups of ten.
+
+41
+00:02:19,350 --> 00:02:22,900
+Count the tens first, then the ones.
+
+42
+00:02:22,950 --> 00:02:27,050
+Estimate first, then count to check.
+
+43
+00:02:27,100 --> 00:02:38,883
+Well done, shining star! Now practice lesson 1.2 on Camday.

@@ -1,0 +1,151 @@
+1
+00:00:00,600 --> 00:00:04,330
+You are a shining star!
+
+2
+00:00:04,380 --> 00:00:06,310
+I'm Clawdia.
+
+3
+00:00:06,360 --> 00:00:08,610
+Stage 2 Maths.
+
+4
+00:00:08,660 --> 00:00:17,320
+Lesson 15.1: Symmetry, position and movement.
+
+5
+00:00:17,370 --> 00:00:20,030
+Clawdia looks in the mirror.
+
+6
+00:00:20,080 --> 00:00:21,880
+She lifts one claw.
+
+7
+00:00:21,930 --> 00:00:25,530
+Her reflection lifts a claw too!
+
+8
+00:00:25,580 --> 00:00:31,110
+The reflection is the same shape, but it is flipped over.
+
+9
+00:00:31,160 --> 00:00:33,210
+This is a mirror line.
+
+10
+00:00:33,260 --> 00:00:35,600
+The shape is on one side.
+
+11
+00:00:35,650 --> 00:00:39,580
+Its reflection is on the other side.
+
+12
+00:00:39,630 --> 00:00:43,340
+The shape is 3 squares from the mirror line.
+
+13
+00:00:43,390 --> 00:00:48,080
+So the reflection is 3 squares from the line too.
+
+14
+00:00:48,130 --> 00:00:48,950
+Your turn.
+
+15
+00:00:49,000 --> 00:00:53,060
+A shape is 3 squares away from the mirror line.
+
+16
+00:00:53,110 --> 00:00:58,390
+How many squares away from the mirror line is its reflection?
+
+17
+00:00:58,440 --> 00:01:02,150
+Pause the video and choose.
+
+18
+00:01:02,200 --> 00:01:04,210
+Shapes can turn too.
+
+19
+00:01:04,260 --> 00:01:06,910
+This arrow points up.
+
+20
+00:01:06,960 --> 00:01:11,910
+After a quarter turn clockwise, it points to the right.
+
+21
+00:01:11,960 --> 00:01:14,160
+Let's turn it together.
+
+22
+00:01:14,210 --> 00:01:16,120
+The arrow points up.
+
+23
+00:01:16,170 --> 00:01:18,170
+It makes a half turn.
+
+24
+00:01:18,220 --> 00:01:22,680
+Where does it point?
+
+25
+00:01:22,730 --> 00:01:26,950
+A half turn makes it point the opposite way.
+
+26
+00:01:27,000 --> 00:01:28,950
+It points down!
+
+27
+00:01:29,000 --> 00:01:30,000
+Your turn.
+
+28
+00:01:30,050 --> 00:01:31,990
+An arrow points up.
+
+29
+00:01:32,040 --> 00:01:34,200
+It makes a half turn.
+
+30
+00:01:34,250 --> 00:01:36,710
+Where does it point now?
+
+31
+00:01:36,760 --> 00:01:40,940
+Pause the video and choose.
+
+32
+00:01:40,990 --> 00:01:42,700
+It points down.
+
+33
+00:01:42,750 --> 00:01:44,430
+Well done!
+
+34
+00:01:44,480 --> 00:01:45,760
+Let's remember.
+
+35
+00:01:45,810 --> 00:01:54,530
+A reflection is the same size and shape, the same distance from the mirror line, but flipped.
+
+36
+00:01:54,580 --> 00:01:57,850
+A half turn points the opposite way.
+
+37
+00:01:57,900 --> 00:02:01,800
+A whole turn comes back to the start.
+
+38
+00:02:01,850 --> 00:02:11,750
+Well done, shining star! Now practice lesson 15.1 on Camday.

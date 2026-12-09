@@ -126,6 +126,7 @@ def q_jump(hi=20, back=False, both=False):
 
 
 COINS = [1, 2, 5, 10]
+COINFIG = lambda cs: {"kind": "ctable", "rows": [[["@coin%d" % c] for c in cs]], "rh": 84}   # each coin shows its own value
 def q_money(hi=20):
     def mk(o):
         def t(r):
@@ -133,7 +134,7 @@ def q_money(hi=20):
             if k == 0:
                 cs = [pick(r, COINS) for _ in range(r.choice([2, 2, 3]))]; s = sum(cs)
                 if s > hi: return None
-                return NUMS(f"{pick(r, NAMES)} has these coins: {' and '.join(f'{c}c' for c in cs)}. How much money is that?", s, near(r, s, 1, hi + 2), o=o, fig={"kind": "emojis", "groups": [["@coin", len(cs)]], "size": 44},
+                return NUMS(f"{pick(r, NAMES)} has these coins: {' and '.join(f'{c}c' for c in cs)}. How much money is that?", s, near(r, s, 1, hi + 2), o=o, fig=COINFIG(cs),
                             reason=f"{' + '.join(map(str, cs))} = {s}. That is {s}c.", hint="Start with the biggest coin and count on.")
             if k == 1:
                 a, b = r.sample(COINS, 2)

@@ -1,0 +1,139 @@
+1
+00:00:00,600 --> 00:00:05,200
+You are a shining star!
+
+2
+00:00:05,250 --> 00:00:07,220
+I'm Spike.
+
+3
+00:00:07,270 --> 00:00:10,060
+Stage 1 Maths.
+
+4
+00:00:10,110 --> 00:00:16,010
+Lesson 10.1: 3D shapes.
+
+5
+00:00:16,060 --> 00:00:22,380
+Spike finds a ball, a box and a drum in the toy shop.
+
+6
+00:00:22,430 --> 00:00:25,080
+They are solid shapes.
+
+7
+00:00:25,130 --> 00:00:28,460
+We call them 3D shapes.
+
+8
+00:00:28,510 --> 00:00:30,800
+A cube has flat sides.
+
+9
+00:00:30,850 --> 00:00:34,750
+Each flat side is called a face.
+
+10
+00:00:34,800 --> 00:00:36,730
+A cube has 6 faces.
+
+11
+00:00:36,780 --> 00:00:41,250
+Top, bottom, and four around the side.
+
+12
+00:00:41,300 --> 00:00:42,330
+Your turn.
+
+13
+00:00:42,380 --> 00:00:46,300
+How many flat faces does a cube have?
+
+14
+00:00:46,350 --> 00:00:50,600
+Pause the video and choose.
+
+15
+00:00:50,650 --> 00:00:53,810
+A sphere is round like a ball.
+
+16
+00:00:53,860 --> 00:00:56,060
+It has no flat faces.
+
+17
+00:00:56,110 --> 00:00:57,570
+It rolls.
+
+18
+00:00:57,620 --> 00:01:02,590
+A cylinder has 2 flat faces and a curved side.
+
+19
+00:01:02,640 --> 00:01:05,430
+A drum is a cylinder.
+
+20
+00:01:05,480 --> 00:01:09,330
+A cone has 1 flat face and a point.
+
+21
+00:01:09,380 --> 00:01:13,000
+An ice cream cone is a cone!
+
+22
+00:01:13,050 --> 00:01:15,200
+Let's sort together.
+
+23
+00:01:15,250 --> 00:01:22,820
+Which shape can we stack: the box or the ball?
+
+24
+00:01:22,870 --> 00:01:27,200
+The box has flat faces, so it stacks.
+
+25
+00:01:27,250 --> 00:01:32,120
+The ball is curved, so it rolls away.
+
+26
+00:01:32,170 --> 00:01:33,160
+Your turn.
+
+27
+00:01:33,210 --> 00:01:35,340
+What shape is a drum?
+
+28
+00:01:35,390 --> 00:01:39,540
+Pause the video and choose.
+
+29
+00:01:39,590 --> 00:01:41,720
+A drum is a cylinder.
+
+30
+00:01:41,770 --> 00:01:45,890
+Two flat circles and a curved side.
+
+31
+00:01:45,940 --> 00:01:47,740
+Let's remember.
+
+32
+00:01:47,790 --> 00:01:52,710
+Cubes and cuboids have 6 flat faces.
+
+33
+00:01:52,760 --> 00:01:54,330
+Spheres roll.
+
+34
+00:01:54,380 --> 00:02:00,970
+Cylinders and cones roll and have flat faces too.
+
+35
+00:02:01,020 --> 00:02:11,217
+Well done, shining star! Now practice lesson 10.1 on Camday.

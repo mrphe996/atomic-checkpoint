@@ -1,0 +1,167 @@
+1
+00:00:00,600 --> 00:00:04,210
+You are a shining star!
+
+2
+00:00:04,260 --> 00:00:06,120
+I'm Clawdia.
+
+3
+00:00:06,170 --> 00:00:08,350
+Stage 2 Maths.
+
+4
+00:00:08,400 --> 00:00:18,240
+Lesson 8.1: Numbers in words, rounding and regrouping.
+
+5
+00:00:18,290 --> 00:00:21,600
+Clawdia gets a party invitation.
+
+6
+00:00:21,650 --> 00:00:25,930
+It says: bring forty-seven balloons!
+
+7
+00:00:25,980 --> 00:00:27,940
+Which number is that?
+
+8
+00:00:27,990 --> 00:00:30,790
+Let's read number words.
+
+9
+00:00:30,840 --> 00:00:36,350
+Say the tens word first, then the ones word.
+
+10
+00:00:36,400 --> 00:00:38,370
+Forty is 4 tens.
+
+11
+00:00:38,420 --> 00:00:40,940
+Seven is 7 ones.
+
+12
+00:00:40,990 --> 00:00:44,560
+So forty-seven is 47.
+
+13
+00:00:44,610 --> 00:00:45,640
+Your turn.
+
+14
+00:00:45,690 --> 00:00:48,670
+Which number is sixty-three?
+
+15
+00:00:48,720 --> 00:00:52,980
+Pause the video and choose.
+
+16
+00:00:53,030 --> 00:00:58,570
+Rounding means finding the nearest tens number.
+
+17
+00:00:58,620 --> 00:01:01,970
+47 is between 40 and 50.
+
+18
+00:01:02,020 --> 00:01:05,260
+47 is nearer to 50.
+
+19
+00:01:05,310 --> 00:01:09,100
+So 47 rounds to 50.
+
+20
+00:01:09,150 --> 00:01:13,620
+If the ones digit is 5 or more, round up.
+
+21
+00:01:13,670 --> 00:01:17,800
+If it is less than 5, round down.
+
+22
+00:01:17,850 --> 00:01:19,620
+Watch this.
+
+23
+00:01:19,670 --> 00:01:24,140
+34 is 3 tens and 4 ones.
+
+24
+00:01:24,190 --> 00:01:27,960
+I swap one ten for ten ones.
+
+25
+00:01:28,010 --> 00:01:31,930
+Now it is 2 tens and 14 ones.
+
+26
+00:01:31,980 --> 00:01:34,530
+It is still 34!
+
+27
+00:01:34,580 --> 00:01:35,810
+Your turn.
+
+28
+00:01:35,860 --> 00:01:39,260
+Round 47 to the nearest 10.
+
+29
+00:01:39,310 --> 00:01:44,120
+Pause the video and choose.
+
+30
+00:01:44,170 --> 00:01:46,690
+47 rounds to 50.
+
+31
+00:01:46,740 --> 00:01:48,860
+Well done!
+
+32
+00:01:48,910 --> 00:01:52,660
+Kiko rounds 50 to the nearest 10.
+
+33
+00:01:52,710 --> 00:01:53,930
+He says 60.
+
+34
+00:01:53,980 --> 00:01:57,870
+Is he right?
+
+35
+00:01:57,920 --> 00:01:58,260
+No.
+
+36
+00:01:58,310 --> 00:02:01,930
+50 is already a tens number.
+
+37
+00:02:01,980 --> 00:02:04,060
+It stays 50.
+
+38
+00:02:04,110 --> 00:02:05,600
+Let's remember.
+
+39
+00:02:05,650 --> 00:02:10,160
+Read the tens word, then the ones word.
+
+40
+00:02:10,210 --> 00:02:14,000
+To round, find the nearest ten.
+
+41
+00:02:14,050 --> 00:02:17,020
+5 or more rounds up.
+
+42
+00:02:17,070 --> 00:02:28,150
+Well done, shining star! Now practice lesson 8.1 on Camday.

@@ -1,0 +1,135 @@
+1
+00:00:00,600 --> 00:00:04,920
+You are a shining star!
+
+2
+00:00:04,970 --> 00:00:06,820
+I'm Spike.
+
+3
+00:00:06,870 --> 00:00:09,470
+Stage 1 Maths.
+
+4
+00:00:09,520 --> 00:00:15,710
+Lesson 7.2: Venn diagrams.
+
+5
+00:00:15,760 --> 00:00:20,180
+Spike draws two big circles on the ground.
+
+6
+00:00:20,230 --> 00:00:24,560
+He wants to sort his animal friends.
+
+7
+00:00:24,610 --> 00:00:28,430
+This picture is called a Venn diagram.
+
+8
+00:00:28,480 --> 00:00:30,410
+Each circle is a set.
+
+9
+00:00:30,460 --> 00:00:35,020
+This circle is for animals that have wings.
+
+10
+00:00:35,070 --> 00:00:37,970
+The bird and the bee have wings.
+
+11
+00:00:38,020 --> 00:00:41,010
+They go inside this circle.
+
+12
+00:00:41,060 --> 00:00:42,020
+Your turn.
+
+13
+00:00:42,070 --> 00:00:44,530
+Look at the Venn diagram.
+
+14
+00:00:44,580 --> 00:00:47,240
+Which circle is the bee in?
+
+15
+00:00:47,290 --> 00:00:51,360
+Pause the video and choose.
+
+16
+00:00:51,410 --> 00:00:55,870
+The other circle is for animals that live in water.
+
+17
+00:00:55,920 --> 00:00:59,080
+The fish and the frog go here.
+
+18
+00:00:59,130 --> 00:01:05,260
+To find how many, count the names inside the circle.
+
+19
+00:01:05,310 --> 00:01:06,880
+One, two.
+
+20
+00:01:06,930 --> 00:01:09,250
+Let's do one together.
+
+21
+00:01:09,300 --> 00:01:11,720
+Where does the duck go?
+
+22
+00:01:11,770 --> 00:01:13,120
+It has wings.
+
+23
+00:01:13,170 --> 00:01:18,030
+And it lives in water!
+
+24
+00:01:18,080 --> 00:01:23,710
+The duck goes in the middle, where the circles cross.
+
+25
+00:01:23,760 --> 00:01:26,830
+It belongs to both sets.
+
+26
+00:01:26,880 --> 00:01:27,830
+Your turn.
+
+27
+00:01:27,880 --> 00:01:32,010
+How many are in the circle Lives in water?
+
+28
+00:01:32,060 --> 00:01:36,100
+Pause the video and choose.
+
+29
+00:01:36,150 --> 00:01:40,940
+There are 2: the fish and the frog.
+
+30
+00:01:40,990 --> 00:01:42,530
+Let's remember.
+
+31
+00:01:42,580 --> 00:01:47,430
+A Venn diagram uses circles to show sets.
+
+32
+00:01:47,480 --> 00:01:51,250
+Things inside a circle belong to that set.
+
+33
+00:01:51,300 --> 00:01:55,080
+Things in the middle belong to both.
+
+34
+00:01:55,130 --> 00:02:06,883
+Well done, shining star! Now practice lesson 7.2 on Camday.

@@ -1,0 +1,139 @@
+1
+00:00:00,600 --> 00:00:04,290
+You are a shining star!
+
+2
+00:00:04,340 --> 00:00:05,920
+I'm Spike.
+
+3
+00:00:05,970 --> 00:00:08,200
+Stage 1 Maths.
+
+4
+00:00:08,250 --> 00:00:16,670
+Lesson 14.2: Lists, tables and block graphs.
+
+5
+00:00:16,720 --> 00:00:21,840
+Spike asks his friends: which pet do you like best?
+
+6
+00:00:21,890 --> 00:00:24,330
+He writes the answers down.
+
+7
+00:00:24,380 --> 00:00:26,730
+Now let's read them.
+
+8
+00:00:26,780 --> 00:00:29,050
+A table has rows.
+
+9
+00:00:29,100 --> 00:00:33,950
+Each row tells us about one pet.
+
+10
+00:00:34,000 --> 00:00:36,320
+Find the row for cats.
+
+11
+00:00:36,370 --> 00:00:38,570
+Then read the number.
+
+12
+00:00:38,620 --> 00:00:41,270
+6 friends like cats.
+
+13
+00:00:41,320 --> 00:00:42,460
+Your turn.
+
+14
+00:00:42,510 --> 00:00:44,600
+Look at the table.
+
+15
+00:00:44,650 --> 00:00:46,270
+How many cats?
+
+16
+00:00:46,320 --> 00:00:50,870
+Pause the video and choose.
+
+17
+00:00:50,920 --> 00:00:55,260
+A block graph shows the same numbers with blocks.
+
+18
+00:00:55,310 --> 00:00:58,050
+Each block is one friend.
+
+19
+00:00:58,100 --> 00:01:00,840
+The tallest column has the most.
+
+20
+00:01:00,890 --> 00:01:03,830
+Cats has the tallest column.
+
+21
+00:01:03,880 --> 00:01:05,870
+Let's read it together.
+
+22
+00:01:05,920 --> 00:01:08,100
+Which pet has the fewest?
+
+23
+00:01:08,150 --> 00:01:13,220
+Look for the shortest column.
+
+24
+00:01:13,270 --> 00:01:16,100
+Fish has only 2 blocks.
+
+25
+00:01:16,150 --> 00:01:19,150
+Fish has the fewest.
+
+26
+00:01:19,200 --> 00:01:20,090
+Your turn.
+
+27
+00:01:20,140 --> 00:01:23,580
+The block graph shows favourite pets.
+
+28
+00:01:23,630 --> 00:01:26,410
+Which pet is the most popular?
+
+29
+00:01:26,460 --> 00:01:30,360
+Pause the video and choose.
+
+30
+00:01:30,410 --> 00:01:30,940
+Cats!
+
+31
+00:01:30,990 --> 00:01:36,230
+It has the tallest column, with 6 blocks.
+
+32
+00:01:36,280 --> 00:01:37,730
+Let's remember.
+
+33
+00:01:37,780 --> 00:01:42,970
+In a table, find the row, then read the number.
+
+34
+00:01:43,020 --> 00:01:48,780
+In a block graph, the tallest column has the most.
+
+35
+00:01:48,830 --> 00:02:00,883
+Well done, shining star! Now practice lesson 14.2 on Camday.

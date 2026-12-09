@@ -1,0 +1,139 @@
+1
+00:00:00,600 --> 00:00:04,710
+You are a shining star!
+
+2
+00:00:04,760 --> 00:00:06,870
+I'm Clawdia.
+
+3
+00:00:06,920 --> 00:00:09,400
+Stage 2 Maths.
+
+4
+00:00:09,450 --> 00:00:14,500
+Lesson 11.2: Circles.
+
+5
+00:00:14,550 --> 00:00:17,310
+Clawdia cuts out a paper circle.
+
+6
+00:00:17,360 --> 00:00:20,930
+She wants to find the exact middle.
+
+7
+00:00:20,980 --> 00:00:22,760
+She has no ruler.
+
+8
+00:00:22,810 --> 00:00:25,130
+But she can fold!
+
+9
+00:00:25,180 --> 00:00:27,650
+Fold the circle in half.
+
+10
+00:00:27,700 --> 00:00:28,490
+Open it.
+
+11
+00:00:28,540 --> 00:00:31,460
+There is one fold line.
+
+12
+00:00:31,510 --> 00:00:34,190
+Fold it in half another way.
+
+13
+00:00:34,240 --> 00:00:34,970
+Open it.
+
+14
+00:00:35,020 --> 00:00:39,330
+The two fold lines cross in the middle.
+
+15
+00:00:39,380 --> 00:00:43,800
+The point where they cross is the centre of the circle.
+
+16
+00:00:43,850 --> 00:00:44,680
+Your turn.
+
+17
+00:00:44,730 --> 00:00:49,290
+What do we call the point in the middle of a circle?
+
+18
+00:00:49,340 --> 00:00:53,090
+Pause the video and choose.
+
+19
+00:00:53,140 --> 00:00:56,940
+Measure across the circle, through the centre.
+
+20
+00:00:56,990 --> 00:01:00,090
+Now measure across another way.
+
+21
+00:01:00,140 --> 00:01:03,710
+It is the same length every time!
+
+22
+00:01:03,760 --> 00:01:07,740
+Let's look at the folded circle together.
+
+23
+00:01:07,790 --> 00:01:13,140
+Two folds make 4 equal parts.
+
+24
+00:01:13,190 --> 00:01:15,130
+Each part is a quarter.
+
+25
+00:01:15,180 --> 00:01:20,180
+The pointed corner of each quarter is a right angle.
+
+26
+00:01:20,230 --> 00:01:21,180
+Your turn.
+
+27
+00:01:21,230 --> 00:01:27,320
+Fold a paper circle in half, then in half again, and open it.
+
+28
+00:01:27,370 --> 00:01:30,640
+How many equal parts can you see?
+
+29
+00:01:30,690 --> 00:01:34,750
+Pause the video and choose.
+
+30
+00:01:34,800 --> 00:01:38,090
+There are 4 equal parts.
+
+31
+00:01:38,140 --> 00:01:39,680
+Let's remember.
+
+32
+00:01:39,730 --> 00:01:41,800
+Fold a circle twice.
+
+33
+00:01:41,850 --> 00:01:45,530
+The folds cross at the centre.
+
+34
+00:01:45,580 --> 00:01:51,010
+Every line across a circle through the centre is the same length.
+
+35
+00:01:51,060 --> 00:02:00,817
+Well done, shining star! Now practice lesson 11.2 on Camday.

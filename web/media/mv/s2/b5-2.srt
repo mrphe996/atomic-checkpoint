@@ -1,0 +1,171 @@
+1
+00:00:00,600 --> 00:00:04,600
+You are a shining star!
+
+2
+00:00:04,650 --> 00:00:06,710
+I'm Clawdia.
+
+3
+00:00:06,760 --> 00:00:09,180
+Stage 2 Maths.
+
+4
+00:00:09,230 --> 00:00:14,700
+Lesson 5.2: Subtraction.
+
+5
+00:00:14,750 --> 00:00:18,190
+There are 35 birds on a wall.
+
+6
+00:00:18,240 --> 00:00:21,510
+Then 10 birds fly away.
+
+7
+00:00:21,560 --> 00:00:25,910
+Are there more birds now, or fewer?
+
+8
+00:00:25,960 --> 00:00:26,670
+Fewer!
+
+9
+00:00:26,720 --> 00:00:29,100
+So we subtract.
+
+10
+00:00:29,150 --> 00:00:33,140
+48 is 4 tens and 8 ones.
+
+11
+00:00:33,190 --> 00:00:36,560
+Take away 2 tens.
+
+12
+00:00:36,610 --> 00:00:41,610
+4 tens take away 2 tens is 2 tens.
+
+13
+00:00:41,660 --> 00:00:45,030
+The ones stay the same.
+
+14
+00:00:45,080 --> 00:00:48,860
+48 take away 20 is 28.
+
+15
+00:00:48,910 --> 00:00:50,060
+Your turn.
+
+16
+00:00:50,110 --> 00:00:51,990
+48 take away 20.
+
+17
+00:00:52,040 --> 00:00:56,630
+Pause the video and choose.
+
+18
+00:00:56,680 --> 00:01:02,960
+To subtract ones, count back.
+
+19
+00:01:03,010 --> 00:01:11,150
+48 take away 5: 47, 46, 45, 44, 43.
+
+20
+00:01:11,200 --> 00:01:12,700
+Read the story.
+
+21
+00:01:12,750 --> 00:01:15,480
+Does the number get bigger?
+
+22
+00:01:15,530 --> 00:01:16,960
+Then add.
+
+23
+00:01:17,010 --> 00:01:19,730
+Does the number get smaller?
+
+24
+00:01:19,780 --> 00:01:21,660
+Then subtract.
+
+25
+00:01:21,710 --> 00:01:24,320
+Let's choose together.
+
+26
+00:01:24,370 --> 00:01:26,500
+Mia has 20 shells.
+
+27
+00:01:26,550 --> 00:01:28,550
+She finds 5 more.
+
+28
+00:01:28,600 --> 00:01:33,040
+Add or subtract?
+
+29
+00:01:33,090 --> 00:01:36,230
+She has more shells now.
+
+30
+00:01:36,280 --> 00:01:37,560
+So we add.
+
+31
+00:01:37,610 --> 00:01:40,110
+20 add 5 is 25.
+
+32
+00:01:40,160 --> 00:01:41,190
+Your turn.
+
+33
+00:01:41,240 --> 00:01:44,350
+There are 35 birds on a wall.
+
+34
+00:01:44,400 --> 00:01:45,650
+10 fly away.
+
+35
+00:01:45,700 --> 00:01:50,540
+Which calculation tells us how many are left?
+
+36
+00:01:50,590 --> 00:01:54,880
+Pause the video and choose.
+
+37
+00:01:54,930 --> 00:01:57,310
+35 take away 10.
+
+38
+00:01:57,360 --> 00:02:01,050
+That leaves 25 birds.
+
+39
+00:02:01,100 --> 00:02:02,890
+Let's remember.
+
+40
+00:02:02,940 --> 00:02:08,170
+Subtract tens: only the tens digit changes.
+
+41
+00:02:08,220 --> 00:02:11,910
+Subtract ones: count back.
+
+42
+00:02:11,960 --> 00:02:17,000
+If the number gets smaller in the story, subtract.
+
+43
+00:02:17,050 --> 00:02:26,083
+Well done, shining star! Now practice lesson 5.2 on Camday.

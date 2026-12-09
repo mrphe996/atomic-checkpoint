@@ -1,0 +1,155 @@
+1
+00:00:00,600 --> 00:00:04,040
+You are a shining star!
+
+2
+00:00:04,090 --> 00:00:05,870
+I'm Clawdia.
+
+3
+00:00:05,920 --> 00:00:08,000
+Stage 2 Maths.
+
+4
+00:00:08,050 --> 00:00:15,370
+Lesson 3.2: Drawing and measuring lines.
+
+5
+00:00:15,420 --> 00:00:18,140
+Clawdia draws a straight line.
+
+6
+00:00:18,190 --> 00:00:21,720
+She wants to know how long it is.
+
+7
+00:00:21,770 --> 00:00:23,420
+She uses a ruler.
+
+8
+00:00:23,470 --> 00:00:26,950
+A ruler is like a number line.
+
+9
+00:00:27,000 --> 00:00:29,670
+Put the start of the line at 0.
+
+10
+00:00:29,720 --> 00:00:33,100
+Read the number at the other end.
+
+11
+00:00:33,150 --> 00:00:35,400
+This line ends at 6.
+
+12
+00:00:35,450 --> 00:00:38,830
+It is 6 centimetres long.
+
+13
+00:00:38,880 --> 00:00:39,990
+Your turn.
+
+14
+00:00:40,040 --> 00:00:43,830
+A line starts at 0 and ends at 6.
+
+15
+00:00:43,880 --> 00:00:47,430
+How long is it, in centimetres?
+
+16
+00:00:47,480 --> 00:00:51,970
+Pause the video and choose.
+
+17
+00:00:52,020 --> 00:00:56,450
+This line starts at 2 and ends at 7.
+
+18
+00:00:56,500 --> 00:01:00,610
+It is not 7 centimetres long!
+
+19
+00:01:00,660 --> 00:01:04,930
+Count the spaces from 2 to 7.
+
+20
+00:01:04,980 --> 00:01:09,110
+One, two, three, four, five.
+
+21
+00:01:09,160 --> 00:01:13,380
+It is 5 centimetres long.
+
+22
+00:01:13,430 --> 00:01:15,910
+Let's measure together.
+
+23
+00:01:15,960 --> 00:01:18,560
+A line goes from 3 to 9.
+
+24
+00:01:18,610 --> 00:01:23,860
+Count the spaces with me.
+
+25
+00:01:23,910 --> 00:01:28,460
+One, two, three, four, five, six.
+
+26
+00:01:28,510 --> 00:01:33,330
+The line is 6 centimetres long!
+
+27
+00:01:33,380 --> 00:01:34,430
+Your turn.
+
+28
+00:01:34,480 --> 00:01:42,090
+A line starts at 2 centimetres on the ruler and ends at 7 centimetres.
+
+29
+00:01:42,140 --> 00:01:44,390
+How long is the line?
+
+30
+00:01:44,440 --> 00:01:48,750
+Pause the video and choose.
+
+31
+00:01:48,800 --> 00:01:53,150
+Count the spaces: 5 centimetres.
+
+32
+00:01:53,200 --> 00:01:58,690
+To draw a line 8 centimetres long, hold the ruler still.
+
+33
+00:01:58,740 --> 00:02:01,510
+Start your pencil at 0.
+
+34
+00:02:01,560 --> 00:02:03,550
+Stop at 8.
+
+35
+00:02:03,600 --> 00:02:05,260
+Let's remember.
+
+36
+00:02:05,310 --> 00:02:08,100
+A ruler is a number line.
+
+37
+00:02:08,150 --> 00:02:11,710
+Each space is 1 centimetre.
+
+38
+00:02:11,760 --> 00:02:17,130
+Start at 0, or count the spaces between the two ends.
+
+39
+00:02:17,180 --> 00:02:29,150
+Well done, shining star! Now practice lesson 3.2 on Camday.

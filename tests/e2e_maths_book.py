@@ -14,6 +14,7 @@ for K, NU, NLES, (TU, TS, TT), SECS in ((11, 16, 31, (12, 3, 'Money'), ('1-1', '
     qs = [q for u in units for s in u['sections'] for q in s['req'] + s['prac']] + [q for u in units for f in 'AB' for q in u['tests'][f]]
     ok(all(q['type'] == 'mcq' and q.get('tap', {}).get('part') == 'look' for q in qs), f'M4 every practice and test question is one tap ({len(qs)} questions)')
     ok(all(len(u['tests'][f]) == 15 and sum(q['pts'] for q in u['tests'][f]) == 30 for u in units for f in 'AB'), 'M5 every unit has two Unit Test papers of 15 questions, 30 marks')
+    ok(all(x.get('lv', {}).get('src') for u in units for x in u['sections']) and not re.search(r'[\U0001F000-\U0001FAFF]', json.dumps([x['stops'] for u in units for x in u['sections']], ensure_ascii=False)), 'M6 every lesson has its video, and no pause question has an emoji')
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); pg = b.new_page(viewport={'width': 1024, 'height': 720}); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))

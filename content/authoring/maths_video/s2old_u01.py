@@ -1,0 +1,66 @@
+# -*- coding: utf-8 -*-
+"""Stage 2 · Unit 1 lesson videos (Camday's own script, spoken by Clawdia). Helpers and layout rules: prim.py.
+Emoji layout: one emoji is about 1.25 × its size wide."""
+from maths_video.prim import *
+
+VIDEOS = {}
+
+VIDEOS["1.1"] = [
+    SC("story", "The sticker shop",
+       S("Ella buys stickers. They come in strips of 10, and some loose ones.", EMO("👧", 100, 190, 80), EMO("🔟🔟🔟", 260, 190, 64, on="strips", seq=0.3), EMO("🟡🟡🟡🟡", 560, 200, 52, on="loose", seq=0.2)),
+       S("She has 3 strips and 4 loose stickers. How many is that?", RING(x=250, y=180, w=260, h=90, on="3 strips", out=1.5), RING(x=550, y=190, w=280, h=80, on="4 loose", color=BLUE, out=1.5), T("How many stickers?", x=100, y=340, on="How many"))),
+    SC("idea", "Tens and ones",
+       S("In 34, the 3 means 3 tens. That is 30.", B("3", x=120, y=180, id="t"), B("4", x=170, y=180, id="o"), RING("t", on="the 3"), EMO("🔟🔟🔟", 320, 180, 60, on="3 tens", seq=0.3, count=True), T("= **30**", x=600, y=190, on="That is 30")),
+       S("The 4 means 4 ones. So 34 is 30 plus 4.", RING("o", on="The 4", color=BLUE), EMO("🟡🟡🟡🟡", 320, 300, 52, on="4 ones", seq=0.25, count=True), MATH("34 = 30 + 4", x=100, y=420, color=GREEN, on="So 34")),
+       S("Your turn. Each ten and each one is shown. What number is it? Pause the video and choose.", pause="1.1-k1", do=[PAUSE("Each 🔟 is ten and each 🟡 is one. What number is shown?")]),
+       S("34! 3 tens and 4 ones.", EMO("🔟🔟🔟", 640, 300, 48), EMO("🟡🟡🟡🟡", 640, 370, 36), T("**34**", x=900, y=320, color=GREEN, on="34!"))),
+    SC("error", "Spot the mistake",
+       S("Kiko wrote 4 tens and 3 ones as 34. Can you spot the mistake?", EMO("🔟🔟🔟🔟", 100, 180, 56, on="4 tens", seq=0.2), EMO("🟡🟡🟡", 460, 190, 48, on="3 ones", seq=0.2), T("Kiko: **34**", x=100, y=300, id="bad", on="as 34"), wait=3),
+       S("The tens digit comes first! 4 tens and 3 ones is 43.", CROSS("bad"), B("4", x=100, y=390, id="t2", on="tens digit"), B("3", x=150, y=390, on="3 ones", color=BLUE), RING("t2", on="first"), B("= 43", x=220, y=390, color=GREEN, on="is 43"))),
+    SC("idea", "10 more, 10 less",
+       S("Adding 10 changes the tens digit. 10 more than 46 is 56.", NL("n", 30, 70, every=10), DOT("n", 46, on="46"), JUMP("n", 46, 56, on="is 56"), MATH("46 → 56", x=100, y=200, on="is 56")),
+       S("10 less than 46 is 36. The ones digit stays the same.", JUMP("n", 46, 36, on="is 36"), MATH("46 → 36", x=100, y=280, on="is 36"), T("the **6** stays the same", x=480, y=240, on="ones digit"))),
+    SC("ido", "Watch me",
+       S("Watch me. 10 more than 52. I add one more ten.", EMO("🔟🔟🔟🔟🔟", 100, 190, 56, on="52"), EMO("🟡🟡", 540, 200, 48, on="52"), EMO("🔟", 900, 190, 56, id="nt", on="one more"), MOVE("nt", -450, 0, on="one more", dur=1)),
+       S("Now there are 6 tens and 2 ones. That is 62.", RING(x=90, y=180, w=440, h=80, on="6 tens", color=GREEN), MATH("52 + 10 = 62", x=100, y=400, color=GREEN, on="That is"))),
+    SC("youtry", "Your turn",
+       S("Your turn. What is 10 more than 52? Pause the video and choose.", pause="1.1-k2", do=[PAUSE("What is 10 more than 52?")]),
+       S("62! The tens go from 5 to 6.", B("5", x=100, y=190, id="a"), B("2", x=150, y=190), MOVE("a", 0, 0, rot=360, on="from 5", dur=0.6), B("62", x=300, y=190, color=GREEN, on="to 6"))),
+    SC("life", "In real life",
+       S("We use tens every day. Eggs come in boxes, and pencils come in packs of 10.", EMO("✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️", 100, 190, 44, on="pencils", seq=0.08)),
+       S("2 packs and 5 more pencils is 25 pencils!", EMO("📦📦", 100, 290, 64, on="2 packs", seq=0.3), EMO("✏️✏️✏️✏️✏️", 300, 300, 44, on="5 more", seq=0.15), MATH("20 + 5 = 25", x=600, y=300, on="is 25"))),
+    SC("story", "Back to Ella",
+       S("So how many stickers does Ella have? 3 tens and 4 ones. 34 stickers!", EMO("🔟🔟🔟", 100, 190, 64, id="t"), EMO("🟡🟡🟡🟡", 400, 200, 52, id="o"), COUNT("t", "3 tens", seq=0.3, count=False), COUNT("o", "4 ones", seq=0.2, count=False), B("34 stickers", x=100, y=330, color=GREEN, on="34 stickers"))),
+    SC("summary", "Remember",
+       S("Let's remember. In a two-digit number, the first digit is the tens and the second is the ones.", B("3", x=100, y=190, id="a"), B("4", x=150, y=190, id="b"), RING("a", on="first digit"), T("tens", x=80, y=270, on="the tens"), RING("b", on="second", color=BLUE), T("ones", x=160, y=270, on="the ones")),
+       S("10 more or 10 less changes only the tens digit.", T("**10 more / 10 less**: the tens digit changes.", x=100, y=360))),
+]
+
+VIDEOS["1.2"] = [
+    SC("story", "The frog jump",
+       S("Fred the frog jumps along a path of stones. He jumps 2 stones at a time!", EMO("🪨🪨🪨🪨🪨🪨🪨🪨", 100, 300, 56), EMO("🐸", 100, 220, 64, id="f", on="jumps"), MOVE("f", 140, 0, on="2 stones", dur=0.6), MOVE("f", 140, 0, on="at a time", dur=0.6)),
+       S("Let's learn to compare and count in steps.", T("Compare and count in steps", x=100, y=420))),
+    SC("idea", "Compare two-digit numbers",
+       S("Look at the tens first. 52 is bigger than 48, because 5 tens is more than 4 tens.", B("52", x=100, y=190, id="a"), B("48", x=300, y=190, id="b"), RING(x=100, y=186, w=34, h=60, on="tens first", pad=8), RING(x=300, y=186, w=34, h=60, on="tens first", pad=8), EMO("🔟🔟🔟🔟🔟", 100, 290, 44, on="5 tens", seq=0.15), EMO("🔟🔟🔟🔟", 100, 350, 44, on="4 tens", seq=0.15), MATH("52 > 48", x=600, y=200, color=GREEN, on="because")),
+       S("If the tens are the same, look at the ones.", MATH("37 ☐ 34", x=600, y=300, on="same"), MATH("37 > 34", x=600, y=380, color=GREEN, on="ones")),
+       S("Your turn. Which is larger, 48 or 52? Pause the video and choose.", pause="1.2-k1", do=[PAUSE("Which is larger: 48 or 52?")]),
+       S("52! 5 tens beats 4 tens.", RING("a", on="52!", color=GREEN))),
+    SC("idea", "Counting in steps",
+       S("We can count in 2s: 2, 4, 6, 8.", NL("n", 0, 20), *[JUMP("n", v - 2, v, on=f"{v}{',' if v < 8 else '.'}") for v in (2, 4, 6, 8)], T("2s", x=100, y=200, on="2s")),
+       S("In 5s: 5, 10, 15, 20. And in 10s: 10, 20, 30.", EMO("🖐️🖐️🖐️🖐️", 100, 270, 56, each=["5,", "10,", "15,", "20."], count=False), T("5, 10, 15, 20", x=440, y=280, on="5,"), T("10, 20, 30", x=440, y=350, on="And in 10s"))),
+    SC("wedo", "Together",
+       S("Let's count in 5s together. 5, 10, 15, 20… what comes next? Think with me.", EMO("🖐️🖐️🖐️🖐️", 100, 200, 64, each=["5,", "10,", "15,", "20…"]), wait=3),
+       S("25! Every step adds 5 more.", EMO("🖐️", 440, 200, 64, on="25"), MATH("20 + 5 = 25", x=100, y=320, color=GREEN, on="Every step"))),
+    SC("youtry", "Your turn",
+       S("Your turn. What comes next: 5, 10, 15, 20? Pause the video and choose.", pause="1.2-k2", do=[PAUSE("What comes next? 5, 10, 15, 20, ?")]),
+       S("25! Count on 5 from 20.", NL("n", 0, 30, every=5), DOT("n", 20, on="from 20"), JUMP("n", 20, 25, on="Count on"), B("25", x=100, y=200, color=GREEN))),
+    SC("error", "Spot the mistake",
+       S("Kiko says 39 is bigger than 41, because 9 is bigger than 1. Can you spot the mistake?", MATH("39 > 41", x=100, y=190, id="bad"), wait=3),
+       S("Look at the tens first! 4 tens is more than 3 tens. 41 is bigger.", CROSS("bad"), EMO("🔟🔟🔟🔟", 100, 290, 44, on="4 tens", seq=0.15), EMO("🔟🔟🔟", 100, 350, 44, on="3 tens.", seq=0.15), MATH("41 > 39", x=500, y=300, color=GREEN, on="41 is"))),
+    SC("life", "In real life",
+       S("We count in steps to be quick. Socks come in pairs, so we count in 2s.", EMO("🧦🧦", 100, 190, 56, on="pairs"), EMO("🧦🧦", 260, 190, 56, on="count in"), EMO("🧦🧦", 420, 190, 56, on="2s"), T("2, 4, 6", x=640, y=200, on="2s")),
+       S("Coins of 10 cents make 10, 20, 30 cents!", EMO("🪙🪙🪙", 100, 300, 64, each=["10,", "20,", "30"], count=False), T("10, 20, 30", x=400, y=310, on="10,"))),
+    SC("summary", "Remember",
+       S("Let's remember. To compare, look at the tens first, then the ones.", T("Compare: **tens** first, then **ones**.", x=100, y=190)),
+       S("We can count in 2s, 5s and 10s.", T("2, 4, 6…", x=100, y=270, on="2s"), T("5, 10, 15…", x=320, y=270, on="5s"), T("10, 20, 30…", x=560, y=270, on="10s"))),
+]

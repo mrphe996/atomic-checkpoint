@@ -1,0 +1,155 @@
+1
+00:00:00,600 --> 00:00:04,290
+You are a shining star!
+
+2
+00:00:04,340 --> 00:00:05,920
+I'm Spike.
+
+3
+00:00:05,970 --> 00:00:08,190
+Stage 1 Maths.
+
+4
+00:00:08,240 --> 00:00:16,970
+Lesson 16.1: Position, direction and patterns.
+
+5
+00:00:17,020 --> 00:00:19,710
+Spike has a toy robot.
+
+6
+00:00:19,760 --> 00:00:24,370
+It moves along a path of squares.
+
+7
+00:00:24,420 --> 00:00:27,210
+We tell it which way to go.
+
+8
+00:00:27,260 --> 00:00:30,110
+The robot is on square 4.
+
+9
+00:00:30,160 --> 00:00:33,360
+It moves 2 squares forwards.
+
+10
+00:00:33,410 --> 00:00:35,650
+It is now on 6.
+
+11
+00:00:35,700 --> 00:00:40,070
+Backwards takes it to smaller numbers.
+
+12
+00:00:40,120 --> 00:00:42,950
+From 6, back 1 is 5.
+
+13
+00:00:43,000 --> 00:00:44,070
+Your turn.
+
+14
+00:00:44,120 --> 00:00:46,870
+The robot is on square 4.
+
+15
+00:00:46,920 --> 00:00:50,000
+It moves 2 squares forwards.
+
+16
+00:00:50,050 --> 00:00:52,910
+Which square is it on now?
+
+17
+00:00:52,960 --> 00:00:57,330
+Pause the video and choose.
+
+18
+00:00:57,380 --> 00:00:59,710
+The robot can turn too.
+
+19
+00:00:59,760 --> 00:01:03,420
+A whole turn goes all the way round.
+
+20
+00:01:03,470 --> 00:01:06,850
+It faces the same way again.
+
+21
+00:01:06,900 --> 00:01:10,900
+A half turn makes it face the opposite way.
+
+22
+00:01:10,950 --> 00:01:14,840
+It can also turn left or turn right.
+
+23
+00:01:14,890 --> 00:01:17,350
+Look at these dots.
+
+24
+00:01:17,400 --> 00:01:20,120
+Red, blue, red, blue.
+
+25
+00:01:20,170 --> 00:01:25,420
+The same part comes again and again.
+
+26
+00:01:25,470 --> 00:01:27,930
+It is a repeating pattern.
+
+27
+00:01:27,980 --> 00:01:29,930
+Red comes next.
+
+28
+00:01:29,980 --> 00:01:31,160
+Your turn.
+
+29
+00:01:31,210 --> 00:01:34,960
+What comes next in the pattern?
+
+30
+00:01:35,010 --> 00:01:37,540
+Red, blue, red, blue.
+
+31
+00:01:37,590 --> 00:01:42,250
+Pause the video and choose.
+
+32
+00:01:42,300 --> 00:01:44,350
+Red comes next.
+
+33
+00:01:44,400 --> 00:01:46,300
+Well done!
+
+34
+00:01:46,350 --> 00:01:48,150
+Let's remember.
+
+35
+00:01:48,200 --> 00:01:50,980
+Forwards and backwards.
+
+36
+00:01:51,030 --> 00:01:53,380
+Left and right.
+
+37
+00:01:53,430 --> 00:01:56,460
+A whole turn and a half turn.
+
+38
+00:01:56,510 --> 00:01:59,350
+And a pattern repeats.
+
+39
+00:01:59,400 --> 00:02:08,550
+Well done, shining star! Now practice lesson 16.1 on Camday.

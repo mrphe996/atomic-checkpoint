@@ -287,7 +287,7 @@ def stage1():
         [q_jump(20), q_jump(20, back=True), q_story(20), q_jump(20, both=True), W(t_numline, 0, 20)],
         [q_jump(20, both=True), W(t_more_less, 0, 20, 2), W(t_missing, 0, 20)])
     b.lesson("13.4", "Money", "Know that coins have different values and add small amounts of money.", [
-        ("idea", "Coins", ["We use **coins** to buy things. Each coin has a **value**: 1c, 2c, 5c or 10c. A 10c coin is worth more than a 5c coin."], E("@coin", 3, size=44)),
+        ("idea", "Coins", ["We use **coins** to buy things. Each coin has a **value**: 1c, 2c, 5c or 10c. A 10c coin is worth more than a 5c coin."], COINFIG([1, 2, 5, 10])),
         CK(p_("Which coin is worth more?", "10c", ["5c"])),
         ("idea", "Add the coins", ["To find how much money you have, **add** the values. A 5c coin and a 2c coin make **7c**."], None),
         ("mistake", "Count the value, not the coins", ["Two coins are not always 2c. Look at the **number** on each coin."]),
@@ -672,18 +672,18 @@ def s2_muldiv(o, r):
 US = [("penny", 1), ("nickel", 5), ("dime", 10), ("quarter", 25)]
 def s2_coins(o, r):
     c = r.choice([5, 10]); n = r.randint(2, 9)
-    return N(o, f"Count in {'fives' if c == 5 else 'tens'}. What is the total value of {n} coins of {c}c each?", n * c, [n * c + c, n * c - c, n + c], fig={"kind": "emojis", "groups": [["@coin", n]], "per": 5, "size": 36}, reason=f"{n} × {c} = {n * c}. That is {n * c} cents.")
+    return N(o, f"Count in {'fives' if c == 5 else 'tens'}. What is the total value of {n} coins of {c}c each?", n * c, [n * c + c, n * c - c, n + c], fig={"kind": "emojis", "groups": [["@coin%d" % c, n]], "per": 5, "size": 40}, reason=f"{n} × {c} = {n * c}. That is {n * c} cents.")
 
 
 def s2_coinname(o, r):
     nm, v = pick(r, US)
-    if r.random() < 0.5: return N(o, f"In US money, how many cents is a {nm} worth?", v, [x for _, x in US if x != v][r.randrange(2):], pic="@coin", reason=f"A {nm} is worth {v} cent{'s' if v > 1 else ''}.")
-    return P(o, f"Which US coin is worth {v} cent{'s' if v > 1 else ''}?", nm, [x for x, _ in US if x != nm][r.randrange(2):], pic="@coin", reason=f"A {nm} is worth {v} cent{'s' if v > 1 else ''}.")
+    if r.random() < 0.5: return N(o, f"In US money, how many cents is a {nm} worth?", v, [x for _, x in US if x != v][r.randrange(2):], pic="@coin%d" % v, reason=f"A {nm} is worth {v} cent{'s' if v > 1 else ''}.")
+    return P(o, f"Which US coin is worth {v} cent{'s' if v > 1 else ''}?", nm, [x for x, _ in US if x != nm][r.randrange(2):], pic="@coin%d" % v, reason=f"A {nm} is worth {v} cent{'s' if v > 1 else ''}.")
 
 
 def s2_mix(o, r):
     cs = sorted([pick(r, [5, 10, 10, 25, 1]) for _ in range(r.choice([2, 3]))], reverse=True); s = sum(cs)
-    return N(o, f"{pick(r, NAMES)} has these coins: {' and '.join(f'{c}c' for c in cs)}. How much money is that, in cents?", s, [s + 5, s - 5, s + 10, s + 1], fig={"kind": "emojis", "groups": [["@coin", len(cs)]], "size": 40},
+    return N(o, f"{pick(r, NAMES)} has these coins: {' and '.join(f'{c}c' for c in cs)}. How much money is that, in cents?", s, [s + 5, s - 5, s + 10, s + 1], fig=COINFIG(cs),
              reason=f"{' + '.join(map(str, cs))} = {s} cents.", hint="Start with the coin that is worth the most.")
 
 
@@ -1249,11 +1249,11 @@ def stage2():
     # ------------------------------------------------------------------ 6 Money
     b = BUnit(6, "Money", "Number", "Coins and banknotes, dollars and cents, and making an amount in different ways.", 2)
     b.lesson("6.1", "Money", "Know that money has a value, use dollars and cents, and make an amount with coins and banknotes.", [
-        ("idea", "Every country has money", ["Coins and banknotes have their **value** written on them. Countries use different money: **dollars**, **euros**, **pounds**, **yen**, **dong**. We call a country's money its **currency**."], E("@coin", 3, size=44)),
-        ("idea", "Dollars and cents", ["In US money, **100 cents = 1 dollar**. A **penny** is 1 cent, a **nickel** is 5 cents, a **dime** is 10 cents and a **quarter** is 25 cents."], E("@coin", 4, size=44)),
+        ("idea", "Every country has money", ["Coins and banknotes have their **value** written on them. Countries use different money: **dollars**, **euros**, **pounds**, **yen**, **dong**. We call a country's money its **currency**."], COINFIG([1, 5, 10, 25])),
+        ("idea", "Dollars and cents", ["In US money, **100 cents = 1 dollar**. A **penny** is 1 cent, a **nickel** is 5 cents, a **dime** is 10 cents and a **quarter** is 25 cents."], COINFIG([1, 5, 10, 25])),
         CK(n_("In US money, how many cents is a dime worth?", 10, [5, 25])),
         ("tip", "Count the big coins first", ["Start with the coin that is worth the most. Then count on the smaller coins."]),
-        CK(n_("Count in tens. What is the total value of 4 coins of 10c each?", 40, [14, 30], fig=E("@coin", 4, size=40)))],
+        CK(n_("Count in tens. What is the total value of 4 coins of 10c each?", 40, [14, 30], fig=E("@coin10", 4, size=40)))],
         [("currency", "the money a country uses", "@currency"), ("value", "how much something is worth", "@value"), ("cent", "a small unit of money", "@coin"), ("price", "how much you pay", "@price")],
         [Q(s2_coins), Q(s2_coinname), Q(s2_mix), Q(s2_dollar), q_money(40)],
         [Q(s2_makeamount), Q(s2_spend), claim(lambda r: pick(r, [("A 1-dollar banknote is worth the same as 100 one-cent coins.", True, "100 cents = 1 dollar.", None), ("A big coin is always worth more than a small coin.", False, "Look at the number on the coin, not its size.", None),

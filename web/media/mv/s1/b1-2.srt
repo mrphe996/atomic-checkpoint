@@ -1,0 +1,163 @@
+1
+00:00:00,600 --> 00:00:03,660
+You are a shining star!
+
+2
+00:00:03,710 --> 00:00:05,020
+I'm Spike.
+
+3
+00:00:05,070 --> 00:00:06,910
+Stage 1 Maths.
+
+4
+00:00:06,960 --> 00:00:14,440
+Lesson 1.2: Say, read and write numbers to 10.
+
+5
+00:00:14,490 --> 00:00:17,730
+Spike hops along a path of stones.
+
+6
+00:00:17,780 --> 00:00:20,610
+Each stone has a number.
+
+7
+00:00:20,660 --> 00:00:24,540
+The numbers always come in the same order.
+
+8
+00:00:24,590 --> 00:00:26,490
+Let's say them.
+
+9
+00:00:26,540 --> 00:00:33,550
+Zero, one, two, three, four, five.
+
+10
+00:00:33,600 --> 00:00:37,120
+Six, seven, eight, nine, ten.
+
+11
+00:00:37,170 --> 00:00:43,160
+Each number is one more than the number before it.
+
+12
+00:00:43,210 --> 00:00:45,640
+After 6 comes 7.
+
+13
+00:00:45,690 --> 00:00:46,690
+Your turn.
+
+14
+00:00:46,740 --> 00:00:50,040
+Which number comes just after 6?
+
+15
+00:00:50,090 --> 00:00:54,270
+Pause the video and choose.
+
+16
+00:00:54,320 --> 00:00:56,090
+Look at this plate.
+
+17
+00:00:56,140 --> 00:00:59,030
+There are 3 apples on it.
+
+18
+00:00:59,080 --> 00:01:01,470
+Now the plate is empty.
+
+19
+00:01:01,520 --> 00:01:03,590
+There are no apples.
+
+20
+00:01:03,640 --> 00:01:05,620
+We write zero.
+
+21
+00:01:05,670 --> 00:01:09,650
+Let's find the missing number together.
+
+22
+00:01:09,700 --> 00:01:15,090
+Three, four, something, six.
+
+23
+00:01:15,140 --> 00:01:17,140
+Count with me.
+
+24
+00:01:17,190 --> 00:01:20,510
+Three, four, five, six.
+
+25
+00:01:20,560 --> 00:01:24,570
+The missing number is 5!
+
+26
+00:01:24,620 --> 00:01:25,720
+Your turn.
+
+27
+00:01:25,770 --> 00:01:28,460
+Which number is missing?
+
+28
+00:01:28,510 --> 00:01:31,660
+Three, four, something, six.
+
+29
+00:01:31,710 --> 00:01:36,140
+Pause the video and choose.
+
+30
+00:01:36,190 --> 00:01:37,220
+It is 5.
+
+31
+00:01:37,270 --> 00:01:39,120
+Well done!
+
+32
+00:01:39,170 --> 00:01:41,450
+My friend Kiko wrote six.
+
+33
+00:01:41,500 --> 00:01:44,070
+But he wrote it upside down!
+
+34
+00:01:44,120 --> 00:01:48,760
+Now it looks like nine.
+
+35
+00:01:48,810 --> 00:01:51,630
+Six has its circle at the bottom.
+
+36
+00:01:51,680 --> 00:01:54,880
+Nine has its circle at the top.
+
+37
+00:01:54,930 --> 00:01:56,290
+Let's remember.
+
+38
+00:01:56,340 --> 00:02:01,360
+We say the numbers in the same order every time.
+
+39
+00:02:01,410 --> 00:02:06,020
+Each number is one more than the one before.
+
+40
+00:02:06,070 --> 00:02:08,680
+And zero means none.
+
+41
+00:02:08,730 --> 00:02:20,150
+Well done, shining star! Now practice lesson 1.2 on Camday.

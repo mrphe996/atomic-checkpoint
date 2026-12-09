@@ -51,10 +51,10 @@ EGUIDE = {1: "Puddle", 2: "Wally", 3: "Hop", 4: "Mango", 5: "Comet", 6: "Bao"}  
 SGUIDE = {1: "Ranger Hoot", 2: "Captain Pearl", 3: "Kiko", 4: "Captain Shelly", 5: "Astro", 6: "Pip"}   # the Science guide of each primary world (web/islands.js THEMES)
 # the guide's voice = the voice of its island clips (web/media/isles/s<key>), key = Science stage or 10 + Maths stage;
 # speed: VoiceZuno speed that gives ~105 wpm (S1–2), ~115 (S3–4), ~125 (S5–6) over the whole recording, pauses included
-VOICE = {1: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 2: ("sd9c06~209533299589186", "minimax"), 3: ("mdzEgLpu0FjTwYs5oot0", "elevenlabs"),
-         4: ("ocZQ262SsZb9RIxcQBOj", "elevenlabs"), 5: ("2PcKQDwPdAJsnWVOpEhO", "elevenlabs"), 6: ("sd9c06~299389034430530", "minimax"),
-         11: ("sd9c06~273587280617673", "minimax"), 12: ("s757bb~minimax_253001138888768", "minimax"), 13: ("loY1uopAz31XyhAEhNSa", "elevenlabs"),
-         14: ("Nggzl2QAXh3OijoXD116", "elevenlabs"), 15: ("sd9c06~209533299589203", "minimax"), 16: ("Ke48uAiVVsH3M4p3eph9", "elevenlabs"),
+VOICE = {1: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 2: ("s757bb~minimax_209533299589186", "minimax"), 3: ("mdzEgLpu0FjTwYs5oot0", "elevenlabs"),
+         4: ("ocZQ262SsZb9RIxcQBOj", "elevenlabs"), 5: ("2PcKQDwPdAJsnWVOpEhO", "elevenlabs"), 6: ("s757bb~minimax_299389034430530", "minimax"),
+         11: ("s757bb~minimax_273587280617673", "minimax"), 12: ("s757bb~minimax_253001138888768", "minimax"), 13: ("loY1uopAz31XyhAEhNSa", "elevenlabs"),
+         14: ("Nggzl2QAXh3OijoXD116", "elevenlabs"), 15: ("s757bb~minimax_209533299589203", "minimax"), 16: ("Ke48uAiVVsH3M4p3eph9", "elevenlabs"),
          21: ("XjGYkUkzth8BPs29fmcV", "elevenlabs"), 22: ("K0bIiKPgMpdKDTcUCgjq", "elevenlabs"), 23: ("tapn1QwocNXk3viVSowa", "elevenlabs"), 24: ("H8BjWxFjrzNszTO74noq", "elevenlabs"),
          25: ("s757bb~minimax_253001138888768", "minimax"), 26: ("CqSwFbfWKBt9DQkSW9UV", "elevenlabs"),
          7: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 8: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"), 9: ("Xb7hH8MSUJpSbSDYk0k2", "elevenlabs"),   # Lower Secondary Science: Alice too (user choice, 5 Dec)
