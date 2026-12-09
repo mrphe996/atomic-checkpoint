@@ -108,13 +108,27 @@
     return { svg: W(s), a: {} };
   };
 
+  // a small table for young learners (lists, tally tables, Carroll diagrams): o.cols [heading…], o.rows [[cell…]…];
+  // a cell is text or a list of '@name' CamDay drawings; o.head false = no heading row
+  F.ctable = (o) => {
+    const rows = (o.cols ? [o.cols] : []).concat(o.rows || []), nc = Math.max(...rows.map(r => r.length)), cw = 440 / nc, rh = o.rh || 56; let s = '';
+    rows.forEach((r, ri) => r.forEach((c, ci) => { const x = 20 + ci * cw, y = 14 + ri * rh, hd = (o.cols && ri === 0) || (o.side && ci === 0);
+      s += `<rect x="${x.toFixed(1)}" y="${y}" width="${cw.toFixed(1)}" height="${rh}" fill="${hd ? '#FFF1B8' : '#fff'}" stroke="#1F2A37" stroke-width="2"/>`;
+      if (Array.isArray(c)) { const sz = Math.min(rh - 12, (cw - 10) / Math.max(1, c.length) - 4); c.forEach((e, i) => { const ex = x + cw / 2 - c.length * (sz + 4) / 2 + i * (sz + 4) + 2;
+        s += typeof Art !== 'undefined' && e[0] === '@' && Art.has(e.slice(1)) ? Art.svg(e.slice(1), sz).replace('<svg ', `<svg x="${ex.toFixed(1)}" y="${(y + (rh - sz) / 2).toFixed(1)}" `) : T(ex + sz / 2, y + rh / 2 + 1, e, { size: 18 }); }); }
+      else s += T(x + cw / 2, y + rh / 2 + 1, String(c), { size: String(c).length > 12 ? 14 : 18, bold: hd }); }));
+    const H = 28 + rows.length * rh;
+    return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${H}"`), a: {} };
+  };
+
   // picture counting for young learners: o.groups [[emoji, count], …] drawn in rows of up to o.per (default 5); o.ten → ten frames
   F.emojis = (o) => {
     const gs = o.groups || [], per = o.per || 5, sz = o.size || 40; let s = '', y = 20;
     gs.forEach(([e, n], gi) => {
       if (gi && o.plus) { s += T(240, y + 4, '+', { size: 28, bold: true }); y += 30; }
       for (let i = 0; i < n; i++) { const r = Math.floor(i / per), c = i % per, rowN = Math.min(per, n - r * per);
-        const x0 = 240 - rowN * (sz + 8) / 2 + (sz + 8) / 2; s += `<text x="${(x0 + c * (sz + 8)).toFixed(1)}" y="${(y + r * (sz + 8) + sz / 2).toFixed(1)}" font-size="${sz}" text-anchor="middle" dominant-baseline="middle">${esc(e)}</text>`; }
+        const x0 = 240 - rowN * (sz + 8) / 2 + (sz + 8) / 2; const cx = x0 + c * (sz + 8), cy = y + r * (sz + 8) + sz / 2, A = typeof Art !== 'undefined' && e[0] === '@' && Art.has(e.slice(1));   // '@name' = a CamDay drawing
+        s += A ? Art.svg(e.slice(1), sz).replace('<svg ', `<svg x="${(cx - sz / 2).toFixed(1)}" y="${(cy - sz / 2).toFixed(1)}" `) : `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${sz}" text-anchor="middle" dominant-baseline="middle">${esc(e)}</text>`; }
       y += Math.ceil(n / per) * (sz + 8) + 10;
     });
     const H = Math.max(80, y + 10);

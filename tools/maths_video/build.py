@@ -13,7 +13,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 WEB = os.path.join(ROOT, "web")
 sys.path.insert(0, os.path.join(ROOT, "content", "authoring"))
 RATE, FPS, GAP, PAUSE_GAP = 24000, int(os.environ.get("VID_FPS", 25)), 0.55, 1.4   # VID_FPS=15 for Stage 1: its drawings move in every frame, so fewer frames = a faster render
-FIGS = ["figures.js", "figures2.js", "figures3.js", "figures4.js", "figures5.js", "figures6.js", "art1.js", "art2.js", "art3.js", "art-terms1.js", "art-terms2.js", "art-terms3.js", "art-terms4.js", "art-terms5.js", "art-terms6.js", "art-terms7.js", "art-terms8.js", "art-terms9.js", "art-terms10.js", "art-terms11.js", "art-terms12.js", "art-terms13.js", "art-s1.js", "art-kho1.js", "art-s1b.js", "art-s1c.js", "art-s1d.js", "art-s2a.js", "art-s4a.js"]
+FIGS = ["figures.js", "figures2.js", "figures3.js", "figures4.js", "figures5.js", "figures6.js", "art1.js", "art2.js", "art3.js", "art-terms1.js", "art-terms2.js", "art-terms3.js", "art-terms4.js", "art-terms5.js", "art-terms6.js", "art-terms7.js", "art-terms8.js", "art-terms9.js", "art-terms10.js", "art-terms11.js", "art-terms12.js", "art-terms13.js", "art-s1.js", "art-kho1.js", "art-s1b.js", "art-s1c.js", "art-s1d.js", "art-s2a.js", "art-s4a.js", "art-y1.js"]
 
 
 ESL = lambda stage: stage > 200   # English (ESL) stage N is passed as 200 + N (scripts e{N}_uNN.py, content stage2N, videos media/mv/e{N})

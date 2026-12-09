@@ -76451,9 +76451,103 @@
     "1.1-k2": 81.74
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "1.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u01s1k01",
+      "type": "mcq",
+      "prompt": "How many apples are there?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@apple",
+         5
+        ]
+       ]
+      },
+      "options": [
+       {
+        "t": "4",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "5",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "6",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "How many apples are there?"
+      }
+     }
+    },
+    {
+     "id": "1.1-k2",
+     "t": 2,
+     "after": 2,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u01s1k02",
+      "type": "mcq",
+      "prompt": "How many dots are in the ten frame?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "tenframe",
+       "n": 7
+      },
+      "options": [
+       {
+        "t": "6",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "7",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "8",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "How many dots are in the ten frame?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 1.1: Counting to 10"
   },
-  "1.2": {
+  "1.3": {
    "src": "media/mv/s1/1-2.mp4",
    "poster": "media/mv/s1/1-2_poster.jpg",
    "srt": "media/mv/s1/1-2.srt",
@@ -76649,179 +76743,91 @@
     "1.2-k2": 73.86
    },
    "up": true,
-   "burned": true
-  },
-  "2.2": {
-   "src": "media/mv/s1/2-2.mp4",
-   "poster": "media/mv/s1/2-2_poster.jpg",
-   "srt": "media/mv/s1/2-2.srt",
-   "dur": 107.92,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     3.15,
-     "I'm Spike."
-    ],
-    [
-     4.26,
-     "Stage 1 Maths."
-    ],
-    [
-     5.82,
-     "Lesson 2.2: Order to 20 and positions."
-    ],
-    [
-     10.84,
-     "The animals are having a race!"
-    ],
-    [
-     13.12,
-     "Who will win?"
-    ],
-    [
-     14.65,
-     "Let's learn about order and positions."
-    ],
-    [
-     18.26,
-     "On a number line, the numbers get bigger as we go right."
-    ],
-    [
-     22.42,
-     "18 is bigger than 12, because it is further along."
-    ],
-    [
-     26.48,
-     "Your turn."
-    ],
-    [
-     27.64,
-     "Which is larger, 12 or 18?"
-    ],
-    [
-     30.65,
-     "Pause the video and choose."
-    ],
-    [
-     35.18,
-     "18!"
-    ],
-    [
-     35.44,
-     "It is further right on the number line."
-    ],
-    [
-     39.48,
-     "In a race, the winner is first."
-    ],
-    [
-     42.18,
-     "Next is second."
-    ],
-    [
-     43.48,
-     "Then third."
-    ],
-    [
-     44.99,
-     "After third come fourth and fifth."
-    ],
-    [
-     47.57,
-     "Watch me."
-    ],
-    [
-     48.41,
-     "The dog is first in the line."
-    ],
-    [
-     51.13,
-     "I point and count: first, second."
-    ],
-    [
-     54.76,
-     "Your turn."
-    ],
-    [
-     55.53,
-     "The dog is first."
-    ],
-    [
-     56.82,
-     "Which animal is third?"
-    ],
-    [
-     58.5,
-     "Pause the video and choose."
-    ],
-    [
-     61.96,
-     "The rabbit!"
-    ],
-    [
-     63.21,
-     "Dog first, cat second, rabbit third."
-    ],
-    [
-     67.85,
-     "Kiko says 9 is bigger than 15, because 9 is a big digit."
-    ],
-    [
-     72.68,
-     "Is he right?"
-    ],
-    [
-     77.27,
-     "No!"
-    ],
-    [
-     77.59,
-     "15 is further along the number line."
-    ],
-    [
-     81.41,
-     "15 is bigger."
-    ],
-    [
-     83.34,
-     "We use order every day."
-    ],
-    [
-     84.93,
-     "Who is first in the lunch line?"
-    ],
-    [
-     87.62,
-     "And on sports day, the winner gets a gold medal!"
-    ],
-    [
-     91.61,
-     "Let's remember."
-    ],
-    [
-     92.64,
-     "Numbers get bigger as we go right on the number line."
-    ],
-    [
-     96.82,
-     "First, second, third, fourth, fifth tell us the order."
-    ],
-    [
-     100.81,
-     "Well done, shining star! Now practice lesson 2.2 on Camday."
-    ]
+   "burned": true,
+   "stops": [
+    {
+     "id": "1.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u01s3k01",
+      "type": "mcq",
+      "prompt": "What is one more than 4?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Figure",
+      "fig": {
+       "kind": "numline",
+       "min": 0,
+       "max": 10,
+       "mark": 4
+      },
+      "options": [
+       {
+        "t": "3",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "5",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "6",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What is one more than 4?"
+      }
+     }
+    },
+    {
+     "id": "1.2-k2",
+     "t": 2,
+     "after": 2,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u01s3k02",
+      "type": "mcq",
+      "prompt": "Which number is larger: 3 or 8?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "8",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "3",
+        "ok": false,
+        "fb": "3 comes before 8 when we count."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which number is larger: 3 or 8?"
+      }
+     }
+    }
    ],
-   "times": {
-    "2.2-k1": 34.13,
-    "2.2-k2": 60.91
-   },
-   "up": true,
-   "burned": true
+   "from": "old Stage 1 lesson 1.2: More, less and order"
   },
-  "2.1": {
+  "9.1": {
    "src": "media/mv/s1/2-1.mp4",
    "poster": "media/mv/s1/2-1_poster.jpg",
    "srt": "media/mv/s1/2-1.srt",
@@ -77025,187 +77031,354 @@
     "2.1-k2": 75.83
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "2.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u09s1k01",
+      "type": "mcq",
+      "prompt": "How many dots? (One frame is full.)",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "tenframe",
+       "n": 13,
+       "of": 20
+      },
+      "options": [
+       {
+        "t": "3",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "12",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "13",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "14",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "How many dots? (One frame is full.)"
+      }
+     }
+    },
+    {
+     "id": "2.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u09s1k02",
+      "type": "mcq",
+      "prompt": "Ten and six more is…",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "15",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "16",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "17",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "61",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Ten and six more is…"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 2.1: Teen numbers"
   },
-  "3.2": {
-   "src": "media/mv/s1/3-2.mp4",
-   "poster": "media/mv/s1/3-2_poster.jpg",
-   "srt": "media/mv/s1/3-2.srt",
-   "dur": 112.08,
+  "9.2": {
+   "src": "media/mv/s1/2-2.mp4",
+   "poster": "media/mv/s1/2-2_poster.jpg",
+   "srt": "media/mv/s1/2-2.srt",
+   "dur": 107.92,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.05,
+     3.15,
      "I'm Spike."
     ],
     [
-     4.11,
+     4.26,
      "Stage 1 Maths."
     ],
     [
-     5.6,
-     "Lesson 3.2: Number bonds and doubles."
+     5.82,
+     "Lesson 2.2: Order to 20 and positions."
     ],
     [
-     10.34,
-     "Two leaves have ladybirds."
+     10.84,
+     "The animals are having a race!"
     ],
     [
-     12.46,
-     "Each leaf has 3 ladybirds!"
+     13.12,
+     "Who will win?"
     ],
     [
-     15.12,
-     "How many ladybirds are there altogether?"
+     14.65,
+     "Let's learn about order and positions."
     ],
     [
-     18.04,
-     "Pairs that make 10 are number bonds to 10."
+     18.26,
+     "On a number line, the numbers get bigger as we go right."
     ],
     [
-     21.38,
-     "Here are 6 dots on a ten frame."
+     22.42,
+     "18 is bigger than 12, because it is further along."
     ],
     [
-     24.39,
-     "4 boxes are empty."
-    ],
-    [
-     26.4,
-     "So 6 and 4 make 10."
-    ],
-    [
-     29.08,
+     26.48,
      "Your turn."
     ],
     [
-     30.04,
-     "6 plus what makes 10?"
+     27.64,
+     "Which is larger, 12 or 18?"
     ],
     [
-     32.05,
+     30.65,
      "Pause the video and choose."
     ],
     [
-     36.03,
-     "4!"
+     35.18,
+     "18!"
     ],
     [
-     36.21,
-     "The empty boxes show the other part."
+     35.44,
+     "It is further right on the number line."
     ],
     [
-     40.05,
-     "A double adds a number to itself."
+     39.48,
+     "In a race, the winner is first."
     ],
     [
-     43.29,
-     "Double 3 is 3 plus 3."
+     42.18,
+     "Next is second."
     ],
     [
-     45.9,
-     "3 plus 3 is 6."
+     43.48,
+     "Then third."
     ],
     [
-     47.63,
-     "So there are 6 ladybirds!"
+     44.99,
+     "After third come fourth and fifth."
     ],
     [
-     51.25,
-     "Let's do one together."
+     47.57,
+     "Watch me."
     ],
     [
-     53.14,
-     "Double 2."
+     48.41,
+     "The dog is first in the line."
     ],
     [
-     53.91,
-     "Hold up 2 fingers on each hand."
+     51.13,
+     "I point and count: first, second."
     ],
     [
-     60.11,
-     "2 plus 2 is 4."
-    ],
-    [
-     62.35,
-     "Double 2 is 4!"
-    ],
-    [
-     65.14,
+     54.76,
      "Your turn."
     ],
     [
-     66.06,
-     "Double 4 is… Pause the video and choose."
+     55.53,
+     "The dog is first."
     ],
     [
-     71.14,
-     "8!"
+     56.82,
+     "Which animal is third?"
     ],
     [
-     71.52,
-     "4 plus 4 is 8."
+     58.5,
+     "Pause the video and choose."
     ],
     [
-     74.73,
-     "Kiko says double 5 is 7."
+     61.96,
+     "The rabbit!"
     ],
     [
-     76.66,
-     "Can you spot the mistake?"
+     63.21,
+     "Dog first, cat second, rabbit third."
     ],
     [
-     82.22,
-     "Double 5 is 5 plus 5."
+     67.85,
+     "Kiko says 9 is bigger than 15, because 9 is a big digit."
     ],
     [
-     84.59,
-     "That is 10, like two hands!"
+     72.68,
+     "Is he right?"
     ],
     [
-     88.18,
-     "We see doubles all the time."
+     77.27,
+     "No!"
     ],
     [
-     90.46,
-     "A pair of shoes is double 1."
+     77.59,
+     "15 is further along the number line."
     ],
     [
-     93.28,
-     "And an egg box can hold double 6."
+     81.41,
+     "15 is bigger."
     ],
     [
-     95.85,
-     "That makes 12!"
+     83.34,
+     "We use order every day."
     ],
     [
-     97.49,
+     84.93,
+     "Who is first in the lunch line?"
+    ],
+    [
+     87.62,
+     "And on sports day, the winner gets a gold medal!"
+    ],
+    [
+     91.61,
      "Let's remember."
     ],
     [
-     98.68,
-     "Pairs that make 10 are number bonds to 10."
+     92.64,
+     "Numbers get bigger as we go right on the number line."
     ],
     [
-     102.58,
-     "A double adds a number to itself."
+     96.82,
+     "First, second, third, fourth, fifth tell us the order."
     ],
     [
-     105.07,
-     "Well done, shining star! Now practice lesson 3.2 on Camday."
+     100.81,
+     "Well done, shining star! Now practice lesson 2.2 on Camday."
     ]
    ],
    "times": {
-    "3.2-k1": 34.98,
-    "3.2-k2": 70.09
+    "2.2-k1": 34.13,
+    "2.2-k2": 60.91
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "2.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u09s2k01",
+      "type": "mcq",
+      "prompt": "Which is larger: 12 or 18?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "12",
+        "ok": false,
+        "fb": "12 comes before 18."
+       },
+       {
+        "t": "18",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which is larger: 12 or 18?"
+      }
+     }
+    },
+    {
+     "id": "2.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u09s2k02",
+      "type": "mcq",
+      "prompt": "@dog @cat @rabbit @frog are in a line, the dog first. Which animal is third?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "cat",
+        "ok": false,
+        "fb": "The cat is second.",
+        "e": "@cat"
+       },
+       {
+        "t": "frog",
+        "ok": false,
+        "fb": "The frog is fourth.",
+        "e": "@frog"
+       },
+       {
+        "t": "rabbit",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@rabbit"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "@dog @cat @rabbit @frog are in a line, the dog first. Which animal is third?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 2.2: Order to 20 and positions"
   },
-  "3.1": {
+  "5.1": {
    "src": "media/mv/s1/3-1.mp4",
    "poster": "media/mv/s1/3-1_poster.jpg",
    "srt": "media/mv/s1/3-1.srt",
@@ -77413,195 +77586,367 @@
     "3.1-k2": 76.69
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "3.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u05s1k01",
+      "type": "mcq",
+      "prompt": "4 + 2 = ?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@star",
+         4
+        ],
+        [
+         "@star",
+         2
+        ]
+       ],
+       "plus": true
+      },
+      "options": [
+       {
+        "t": "5",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "6",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "7",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "4 + 2 = ?"
+      }
+     }
+    },
+    {
+     "id": "3.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u05s1k02",
+      "type": "mcq",
+      "prompt": "Start at 7 and count on 2. Where do you land?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "8",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "9",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "10",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Start at 7 and count on 2. Where do you land?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 3.1: Adding groups"
   },
-  "4.2": {
-   "src": "media/mv/s1/4-2.mp4",
-   "poster": "media/mv/s1/4-2_poster.jpg",
-   "srt": "media/mv/s1/4-2.srt",
-   "dur": 129.0,
+  "13.1": {
+   "src": "media/mv/s1/3-2.mp4",
+   "poster": "media/mv/s1/3-2_poster.jpg",
+   "srt": "media/mv/s1/3-2.srt",
+   "dur": 112.08,
    "captions": [
     [
      0.6,
      "You are a shining star!"
     ],
     [
-     3.01,
+     3.05,
      "I'm Spike."
     ],
     [
-     4.06,
+     4.11,
      "Stage 1 Maths."
     ],
     [
-     5.52,
-     "Lesson 4.2: How many more?."
+     5.6,
+     "Lesson 3.2: Number bonds and doubles."
     ],
     [
-     9.15,
-     "Tom has a tank with 3 fish."
+     10.34,
+     "Two leaves have ladybirds."
     ],
     [
-     11.83,
-     "Ana has a tank with 7 fish."
+     12.46,
+     "Each leaf has 3 ladybirds!"
     ],
     [
-     15.06,
-     "How many more fish does Ana have?"
+     15.12,
+     "How many ladybirds are there altogether?"
     ],
     [
-     17.71,
-     "To find how many more, line up the two groups."
+     18.04,
+     "Pairs that make 10 are number bonds to 10."
     ],
     [
-     21.37,
-     "Count the fish with no partner: 1, 2, 3, 4."
+     21.38,
+     "Here are 6 dots on a ten frame."
     ],
     [
-     26.28,
-     "Ana has 4 more."
+     24.39,
+     "4 boxes are empty."
     ],
     [
-     27.99,
-     "That is the difference."
+     26.4,
+     "So 6 and 4 make 10."
     ],
     [
-     31.17,
+     29.08,
      "Your turn."
     ],
     [
-     32.16,
-     "3 fish and 7 fish."
+     30.04,
+     "6 plus what makes 10?"
     ],
     [
-     33.94,
-     "How many more in the second group?"
-    ],
-    [
-     37.3,
+     32.05,
      "Pause the video and choose."
     ],
     [
-     41.37,
-     "4 more."
+     36.03,
+     "4!"
     ],
     [
-     42.55,
-     "7 take away 3 is 4."
+     36.21,
+     "The empty boxes show the other part."
     ],
     [
-     46.29,
-     "Adding and taking away are partners."
+     40.05,
+     "A double adds a number to itself."
     ],
     [
-     50.03,
-     "If 4 plus 3 is 7…"
+     43.29,
+     "Double 3 is 3 plus 3."
     ],
     [
-     52.35,
-     "then 7 take away 3 is 4, and 7 take away 4 is 3."
+     45.9,
+     "3 plus 3 is 6."
     ],
     [
-     58.05,
+     47.63,
+     "So there are 6 ladybirds!"
+    ],
+    [
+     51.25,
      "Let's do one together."
     ],
     [
-     60.13,
-     "5 plus 1 is 6."
+     53.14,
+     "Double 2."
     ],
     [
-     61.45,
-     "So 6 take away 1 is… Think with me."
+     53.91,
+     "Hold up 2 fingers on each hand."
     ],
     [
-     68.31,
-     "5!"
+     60.11,
+     "2 plus 2 is 4."
     ],
     [
-     68.54,
-     "The partner fact helps us."
+     62.35,
+     "Double 2 is 4!"
     ],
     [
-     72.05,
+     65.14,
      "Your turn."
     ],
     [
-     72.99,
-     "4 plus 3 is 7."
+     66.06,
+     "Double 4 is… Pause the video and choose."
     ],
     [
-     74.3,
-     "Which subtraction is also true?"
+     71.14,
+     "8!"
     ],
     [
-     77.2,
-     "Pause the video and choose."
+     71.52,
+     "4 plus 4 is 8."
     ],
     [
-     81.13,
-     "7 take away 3 is 4."
+     74.73,
+     "Kiko says double 5 is 7."
     ],
     [
-     83.36,
-     "Start with the biggest number, 7."
-    ],
-    [
-     87.79,
-     "Kiko wrote 3 take away 7 is 4."
-    ],
-    [
-     90.69,
+     76.66,
      "Can you spot the mistake?"
     ],
     [
-     96.66,
-     "We cannot take 7 from 3!"
+     82.22,
+     "Double 5 is 5 plus 5."
     ],
     [
-     98.62,
-     "The biggest number comes first: 7 take away 3 is 4."
+     84.59,
+     "That is 10, like two hands!"
     ],
     [
-     103.32,
-     "We find the difference when we play."
+     88.18,
+     "We see doubles all the time."
     ],
     [
-     106.53,
-     "You scored 5 goals."
+     90.46,
+     "A pair of shoes is double 1."
     ],
     [
-     108.22,
-     "Your friend scored 3."
+     93.28,
+     "And an egg box can hold double 6."
     ],
     [
-     110.64,
-     "You scored 2 more goals!"
+     95.85,
+     "That makes 12!"
     ],
     [
-     112.9,
+     97.49,
      "Let's remember."
     ],
     [
-     113.92,
-     "Line up the groups and count the ones with no partner."
+     98.68,
+     "Pairs that make 10 are number bonds to 10."
     ],
     [
-     118.14,
-     "Adding and taking away are partners."
+     102.58,
+     "A double adds a number to itself."
     ],
     [
-     121.81,
-     "Well done, shining star! Now practice lesson 4.2 on Camday."
+     105.07,
+     "Well done, shining star! Now practice lesson 3.2 on Camday."
     ]
    ],
    "times": {
-    "4.2-k1": 40.32,
-    "4.2-k2": 80.08
+    "3.2-k1": 34.98,
+    "3.2-k2": 70.09
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "3.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u13s1k01",
+      "type": "mcq",
+      "prompt": "6 + ? = 10",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "tenframe",
+       "n": 6
+      },
+      "options": [
+       {
+        "t": "3",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "4",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "5",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "6 + ? = 10"
+      }
+     }
+    },
+    {
+     "id": "3.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u13s1k02",
+      "type": "mcq",
+      "prompt": "Double 4 is…",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "6",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "8",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "9",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Double 4 is…"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 3.2: Number bonds and doubles"
   },
-  "4.1": {
+  "5.2": {
    "src": "media/mv/s1/4-1.mp4",
    "poster": "media/mv/s1/4-1_poster.jpg",
    "srt": "media/mv/s1/4-1.srt",
@@ -77813,9 +78158,669 @@
     "4.1-k2": 78.18
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "4.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u05s2k01",
+      "type": "mcq",
+      "prompt": "There are 6 balloons. 2 pop. How many are left?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@balloon",
+         6
+        ]
+       ]
+      },
+      "options": [
+       {
+        "t": "3",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "4",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "8",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "There are 6 balloons. 2 pop. How many are left?"
+      }
+     }
+    },
+    {
+     "id": "4.1-k2",
+     "t": 2,
+     "after": 2,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u05s2k02",
+      "type": "mcq",
+      "prompt": "9 − 3 = ?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "5",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "6",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "7",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "9 − 3 = ?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 4.1: Taking away"
   },
-  "5.2": {
+  "13.2": {
+   "src": "media/mv/s1/4-2.mp4",
+   "poster": "media/mv/s1/4-2_poster.jpg",
+   "srt": "media/mv/s1/4-2.srt",
+   "dur": 129.0,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.01,
+     "I'm Spike."
+    ],
+    [
+     4.06,
+     "Stage 1 Maths."
+    ],
+    [
+     5.52,
+     "Lesson 4.2: How many more?."
+    ],
+    [
+     9.15,
+     "Tom has a tank with 3 fish."
+    ],
+    [
+     11.83,
+     "Ana has a tank with 7 fish."
+    ],
+    [
+     15.06,
+     "How many more fish does Ana have?"
+    ],
+    [
+     17.71,
+     "To find how many more, line up the two groups."
+    ],
+    [
+     21.37,
+     "Count the fish with no partner: 1, 2, 3, 4."
+    ],
+    [
+     26.28,
+     "Ana has 4 more."
+    ],
+    [
+     27.99,
+     "That is the difference."
+    ],
+    [
+     31.17,
+     "Your turn."
+    ],
+    [
+     32.16,
+     "3 fish and 7 fish."
+    ],
+    [
+     33.94,
+     "How many more in the second group?"
+    ],
+    [
+     37.3,
+     "Pause the video and choose."
+    ],
+    [
+     41.37,
+     "4 more."
+    ],
+    [
+     42.55,
+     "7 take away 3 is 4."
+    ],
+    [
+     46.29,
+     "Adding and taking away are partners."
+    ],
+    [
+     50.03,
+     "If 4 plus 3 is 7…"
+    ],
+    [
+     52.35,
+     "then 7 take away 3 is 4, and 7 take away 4 is 3."
+    ],
+    [
+     58.05,
+     "Let's do one together."
+    ],
+    [
+     60.13,
+     "5 plus 1 is 6."
+    ],
+    [
+     61.45,
+     "So 6 take away 1 is… Think with me."
+    ],
+    [
+     68.31,
+     "5!"
+    ],
+    [
+     68.54,
+     "The partner fact helps us."
+    ],
+    [
+     72.05,
+     "Your turn."
+    ],
+    [
+     72.99,
+     "4 plus 3 is 7."
+    ],
+    [
+     74.3,
+     "Which subtraction is also true?"
+    ],
+    [
+     77.2,
+     "Pause the video and choose."
+    ],
+    [
+     81.13,
+     "7 take away 3 is 4."
+    ],
+    [
+     83.36,
+     "Start with the biggest number, 7."
+    ],
+    [
+     87.79,
+     "Kiko wrote 3 take away 7 is 4."
+    ],
+    [
+     90.69,
+     "Can you spot the mistake?"
+    ],
+    [
+     96.66,
+     "We cannot take 7 from 3!"
+    ],
+    [
+     98.62,
+     "The biggest number comes first: 7 take away 3 is 4."
+    ],
+    [
+     103.32,
+     "We find the difference when we play."
+    ],
+    [
+     106.53,
+     "You scored 5 goals."
+    ],
+    [
+     108.22,
+     "Your friend scored 3."
+    ],
+    [
+     110.64,
+     "You scored 2 more goals!"
+    ],
+    [
+     112.9,
+     "Let's remember."
+    ],
+    [
+     113.92,
+     "Line up the groups and count the ones with no partner."
+    ],
+    [
+     118.14,
+     "Adding and taking away are partners."
+    ],
+    [
+     121.81,
+     "Well done, shining star! Now practice lesson 4.2 on Camday."
+    ]
+   ],
+   "times": {
+    "4.2-k1": 40.32,
+    "4.2-k2": 80.08
+   },
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "4.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u13s2k01",
+      "type": "mcq",
+      "prompt": "3 fish and 7 fish. How many more in the second group?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@fish",
+         3
+        ],
+        [
+         "@fish",
+         7
+        ]
+       ],
+       "per": 10
+      },
+      "options": [
+       {
+        "t": "3",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "4",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "10",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "3 fish and 7 fish. How many more in the second group?"
+      }
+     }
+    },
+    {
+     "id": "4.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u13s2k02",
+      "type": "mcq",
+      "prompt": "4 + 3 = 7. Which subtraction is also true?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "7 − 4 = 2",
+        "ok": false,
+        "fb": "7 − 4 = 3."
+       },
+       {
+        "t": "7 − 3 = 4",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "3 − 7 = 4",
+        "ok": false,
+        "fb": "Start with the biggest number."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "4 + 3 = 7. Which subtraction is also true?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 4.2: How many more?"
+  },
+  "2.2": {
+   "src": "media/mv/s1/5-1.mp4",
+   "poster": "media/mv/s1/5-1_poster.jpg",
+   "srt": "media/mv/s1/5-1.srt",
+   "dur": 115.12,
+   "captions": [
+    [
+     0.6,
+     "You are a shining star!"
+    ],
+    [
+     3.48,
+     "I'm Spike."
+    ],
+    [
+     4.73,
+     "Stage 1 Maths."
+    ],
+    [
+     6.48,
+     "Lesson 5.1: 2D shapes."
+    ],
+    [
+     10.03,
+     "Mia goes on a shape hunt in her house."
+    ],
+    [
+     12.8,
+     "She finds a clock, a window and a slice of cake."
+    ],
+    [
+     16.84,
+     "What shapes can she see?"
+    ],
+    [
+     19.06,
+     "Let's find out."
+    ],
+    [
+     21.0,
+     "A circle is round."
+    ],
+    [
+     22.4,
+     "A triangle has 3 straight sides."
+    ],
+    [
+     25.44,
+     "A square has 4 sides, all the same length."
+    ],
+    [
+     29.65,
+     "A rectangle has 4 sides: two long and two short."
+    ],
+    [
+     35.0,
+     "Your turn."
+    ],
+    [
+     36.0,
+     "What is this shape?"
+    ],
+    [
+     37.9,
+     "Pause the video and choose."
+    ],
+    [
+     42.0,
+     "A triangle!"
+    ],
+    [
+     43.09,
+     "It has 3 straight sides."
+    ],
+    [
+     46.03,
+     "Watch me count the sides of a square."
+    ],
+    [
+     50.21,
+     "I put my finger on one side and go round: 1, 2, 3, 4."
+    ],
+    [
+     56.76,
+     "A square has 4 sides."
+    ],
+    [
+     59.37,
+     "Your turn."
+    ],
+    [
+     60.13,
+     "How many sides does a square have?"
+    ],
+    [
+     62.68,
+     "Pause the video and choose."
+    ],
+    [
+     66.11,
+     "4 sides, all the same length."
+    ],
+    [
+     68.95,
+     "Kiko turned a triangle upside down."
+    ],
+    [
+     71.53,
+     "He says it is not a triangle any more."
+    ],
+    [
+     74.32,
+     "Is he right?"
+    ],
+    [
+     78.75,
+     "No!"
+    ],
+    [
+     79.05,
+     "It still has 3 straight sides."
+    ],
+    [
+     82.0,
+     "A turned shape keeps its name."
+    ],
+    [
+     85.5,
+     "Shapes are all around us."
+    ],
+    [
+     87.57,
+     "A wheel is a circle."
+    ],
+    [
+     89.23,
+     "A door is a rectangle."
+    ],
+    [
+     91.6,
+     "And a slice of pizza looks like a triangle!"
+    ],
+    [
+     95.06,
+     "Let's remember."
+    ],
+    [
+     96.58,
+     "A circle is round."
+    ],
+    [
+     98.39,
+     "A triangle has 3 sides."
+    ],
+    [
+     101.26,
+     "A square and a rectangle have 4 sides."
+    ],
+    [
+     105.5,
+     "Well done, shining star! Now practice lesson 5.1 on Camday."
+    ]
+   ],
+   "times": {
+    "5.1-k1": 40.95,
+    "5.1-k2": 65.06
+   },
+   "up": true,
+   "burned": true,
+   "stops": [
+    {
+     "id": "5.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u02s2k01",
+      "type": "mcq",
+      "prompt": "What is this shape?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Figure",
+      "fig": {
+       "kind": "shape",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         4,
+         0
+        ],
+        [
+         2,
+         3.4
+        ]
+       ]
+      },
+      "options": [
+       {
+        "t": "circle",
+        "ok": false,
+        "fb": "A circle is round."
+       },
+       {
+        "t": "triangle",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "square",
+        "ok": false,
+        "fb": "A square has 4 sides."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What is this shape?"
+      }
+     }
+    },
+    {
+     "id": "5.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u02s2k02",
+      "type": "mcq",
+      "prompt": "How many sides does a square have?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Figure",
+      "fig": {
+       "kind": "shape",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      "options": [
+       {
+        "t": "3",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "4",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "5",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "How many sides does a square have?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 5.1: 2D shapes"
+  },
+  "2.1": {
    "src": "media/mv/s1/5-2.mp4",
    "poster": "media/mv/s1/5-2_poster.jpg",
    "srt": "media/mv/s1/5-2.srt",
@@ -77987,179 +78992,94 @@
     "5.2-k2": 61.46
    },
    "up": true,
-   "burned": true
-  },
-  "5.1": {
-   "src": "media/mv/s1/5-1.mp4",
-   "poster": "media/mv/s1/5-1_poster.jpg",
-   "srt": "media/mv/s1/5-1.srt",
-   "dur": 115.12,
-   "captions": [
-    [
-     0.6,
-     "You are a shining star!"
-    ],
-    [
-     3.48,
-     "I'm Spike."
-    ],
-    [
-     4.73,
-     "Stage 1 Maths."
-    ],
-    [
-     6.48,
-     "Lesson 5.1: 2D shapes."
-    ],
-    [
-     10.03,
-     "Mia goes on a shape hunt in her house."
-    ],
-    [
-     12.8,
-     "She finds a clock, a window and a slice of cake."
-    ],
-    [
-     16.84,
-     "What shapes can she see?"
-    ],
-    [
-     19.06,
-     "Let's find out."
-    ],
-    [
-     21.0,
-     "A circle is round."
-    ],
-    [
-     22.4,
-     "A triangle has 3 straight sides."
-    ],
-    [
-     25.44,
-     "A square has 4 sides, all the same length."
-    ],
-    [
-     29.65,
-     "A rectangle has 4 sides: two long and two short."
-    ],
-    [
-     35.0,
-     "Your turn."
-    ],
-    [
-     36.0,
-     "What is this shape?"
-    ],
-    [
-     37.9,
-     "Pause the video and choose."
-    ],
-    [
-     42.0,
-     "A triangle!"
-    ],
-    [
-     43.09,
-     "It has 3 straight sides."
-    ],
-    [
-     46.03,
-     "Watch me count the sides of a square."
-    ],
-    [
-     50.21,
-     "I put my finger on one side and go round: 1, 2, 3, 4."
-    ],
-    [
-     56.76,
-     "A square has 4 sides."
-    ],
-    [
-     59.37,
-     "Your turn."
-    ],
-    [
-     60.13,
-     "How many sides does a square have?"
-    ],
-    [
-     62.68,
-     "Pause the video and choose."
-    ],
-    [
-     66.11,
-     "4 sides, all the same length."
-    ],
-    [
-     68.95,
-     "Kiko turned a triangle upside down."
-    ],
-    [
-     71.53,
-     "He says it is not a triangle any more."
-    ],
-    [
-     74.32,
-     "Is he right?"
-    ],
-    [
-     78.75,
-     "No!"
-    ],
-    [
-     79.05,
-     "It still has 3 straight sides."
-    ],
-    [
-     82.0,
-     "A turned shape keeps its name."
-    ],
-    [
-     85.5,
-     "Shapes are all around us."
-    ],
-    [
-     87.57,
-     "A wheel is a circle."
-    ],
-    [
-     89.23,
-     "A door is a rectangle."
-    ],
-    [
-     91.6,
-     "And a slice of pizza looks like a triangle!"
-    ],
-    [
-     95.06,
-     "Let's remember."
-    ],
-    [
-     96.58,
-     "A circle is round."
-    ],
-    [
-     98.39,
-     "A triangle has 3 sides."
-    ],
-    [
-     101.26,
-     "A square and a rectangle have 4 sides."
-    ],
-    [
-     105.5,
-     "Well done, shining star! Now practice lesson 5.1 on Camday."
-    ]
+   "burned": true,
+   "stops": [
+    {
+     "id": "5.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u02s1k01",
+      "type": "mcq",
+      "prompt": "What shape is a dice?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "pic": "@dice",
+      "options": [
+       {
+        "t": "cube",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "cone",
+        "ok": false,
+        "fb": "A cone has a point."
+       },
+       {
+        "t": "sphere",
+        "ok": false,
+        "fb": "A sphere is round like a ball."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What shape is a dice?"
+      }
+     }
+    },
+    {
+     "id": "5.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u02s1k02",
+      "type": "mcq",
+      "prompt": "Which shape rolls in every direction?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "cuboid",
+        "ok": false,
+        "fb": "A cuboid has flat faces.",
+        "e": "@box"
+       },
+       {
+        "t": "sphere",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@ball"
+       },
+       {
+        "t": "cube",
+        "ok": false,
+        "fb": "A cube has flat faces.",
+        "e": "@dice"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which shape rolls in every direction?"
+      }
+     }
+    }
    ],
-   "times": {
-    "5.1-k1": 40.95,
-    "5.1-k2": 65.06
-   },
-   "up": true,
-   "burned": true
+   "from": "old Stage 1 lesson 5.2: 3D shapes"
   },
-  "6.1": {
+  "4.1": {
    "src": "media/mv/s1/6-1.mp4",
    "poster": "media/mv/s1/6-1_poster.jpg",
    "srt": "media/mv/s1/6-1.srt",
@@ -78323,9 +79243,113 @@
     "6.1-k2": 62.41
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "6.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u04s1k01",
+      "type": "mcq",
+      "prompt": "The blue line is 7 cubes. The red line is 4 cubes. Which is longer?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@sqblue",
+         7
+        ],
+        [
+         "@sqred",
+         4
+        ]
+       ],
+       "per": 10,
+       "size": 30
+      },
+      "options": [
+       {
+        "t": "blue",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@sqblue"
+       },
+       {
+        "t": "red",
+        "ok": false,
+        "fb": "4 cubes is shorter than 7.",
+        "e": "@sqred"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "The blue line is 7 cubes. The red line is 4 cubes. Which is longer?"
+      }
+     }
+    },
+    {
+     "id": "6.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u04s1k02",
+      "type": "mcq",
+      "prompt": "How many cubes long is the line?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@sqblue",
+         6
+        ]
+       ],
+       "per": 10,
+       "size": 30
+      },
+      "options": [
+       {
+        "t": "5",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "6",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "7",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "How many cubes long is the line?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 6.1: Long, tall and short"
   },
-  "6.2": {
+  "12.1": {
    "src": "media/mv/s1/6-2.mp4",
    "poster": "media/mv/s1/6-2_poster.jpg",
    "srt": "media/mv/s1/6-2.srt",
@@ -78485,9 +79509,87 @@
     "6.2-k2": 55.94
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "6.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u12s1k01",
+      "type": "mcq",
+      "prompt": "Which is heavier?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "elephant",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@elephant"
+       },
+       {
+        "t": "feather",
+        "ok": false,
+        "fb": "A feather is very light.",
+        "e": "@feather"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which is heavier?"
+      }
+     }
+    },
+    {
+     "id": "6.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u12s1k02",
+      "type": "mcq",
+      "prompt": "A jug has nothing in it. It is…",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "half full",
+        "ok": false,
+        "fb": "Half full has some in it."
+       },
+       {
+        "t": "empty",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "full",
+        "ok": false,
+        "fb": "Full means no more fits in."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "A jug has nothing in it. It is…"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 6.2: Heavy, light, full and empty"
   },
-  "7.1": {
+  "8.1": {
    "src": "media/mv/s1/7-1.mp4",
    "poster": "media/mv/s1/7-1_poster.jpg",
    "srt": "media/mv/s1/7-1.srt",
@@ -78643,9 +79745,93 @@
     "7.1-k2": 55.06
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "7.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u08s1k01",
+      "type": "mcq",
+      "prompt": "Which day comes after Tuesday?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "Friday",
+        "ok": false,
+        "fb": "Friday is later."
+       },
+       {
+        "t": "Monday",
+        "ok": false,
+        "fb": "Monday is before Tuesday."
+       },
+       {
+        "t": "Wednesday",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which day comes after Tuesday?"
+      }
+     }
+    },
+    {
+     "id": "7.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u08s1k02",
+      "type": "mcq",
+      "prompt": "What do you usually do first in the day?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "eat dinner",
+        "ok": false,
+        "fb": "That is in the evening.",
+        "e": "@noodles"
+       },
+       {
+        "t": "go to bed",
+        "ok": false,
+        "fb": "That is at night.",
+        "e": "@bed"
+       },
+       {
+        "t": "wake up",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@clock"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What do you usually do first in the day?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 7.1: Days and order"
   },
-  "7.2": {
+  "15.1": {
    "src": "media/mv/s1/7-2.mp4",
    "poster": "media/mv/s1/7-2_poster.jpg",
    "srt": "media/mv/s1/7-2.srt",
@@ -78821,9 +80007,100 @@
     "7.2-k2": 59.06
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "7.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u15s1k01",
+      "type": "mcq",
+      "prompt": "What time is it?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "clock",
+       "h": 3,
+       "m": 0
+      },
+      "options": [
+       {
+        "t": "4 o'clock",
+        "ok": false,
+        "fb": "Look at the short hand again."
+       },
+       {
+        "t": "12 o'clock",
+        "ok": false,
+        "fb": "The short hand shows the hour: 3."
+       },
+       {
+        "t": "3 o'clock",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What time is it?"
+      }
+     }
+    },
+    {
+     "id": "7.2-k2",
+     "t": 2,
+     "after": 2,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u15s1k02",
+      "type": "mcq",
+      "prompt": "What time is it?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "clock",
+       "h": 7,
+       "m": 30
+      },
+      "options": [
+       {
+        "t": "half past 7",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "half past 6",
+        "ok": false,
+        "fb": "The short hand is past 7."
+       },
+       {
+        "t": "7 o'clock",
+        "ok": false,
+        "fb": "The long hand points to 6, not 12."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What time is it?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 7.2: O'clock and half past"
   },
-  "8.1": {
+  "3.1": {
    "src": "media/mv/s1/8-1.mp4",
    "poster": "media/mv/s1/8-1_poster.jpg",
    "srt": "media/mv/s1/8-1.srt",
@@ -79007,9 +80284,98 @@
     "8.1-k2": 80.47
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "8.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u03s1k01",
+      "type": "mcq",
+      "prompt": "Does the shaded part show a half?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "pie",
+       "values": [
+        1,
+        1
+       ],
+       "shade": [
+        0
+       ],
+       "labels": [
+        "",
+        ""
+       ]
+      },
+      "options": [
+       {
+        "t": "Yes",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@symtick"
+       },
+       {
+        "t": "No",
+        "ok": false,
+        "fb": "There are two equal parts and one is shaded.",
+        "e": "@symcross"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Does the shaded part show a half?"
+      }
+     }
+    },
+    {
+     "id": "8.1-k2",
+     "t": 2,
+     "after": 2,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u03s1k02",
+      "type": "mcq",
+      "prompt": "What comes next?  @dotred @dotblue @dotred @dotblue @dotred  ?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "@dotblue",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@dotblue"
+       },
+       {
+        "t": "@dotred",
+        "ok": false,
+        "fb": "The pattern goes red, blue, red, blue.",
+        "e": "@dotred"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What comes next?  @dotred @dotblue @dotred @dotblue @dotred  ?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 8.1: Halves and patterns"
   },
-  "8.2": {
+  "14.1": {
    "src": "media/mv/s1/8-2.mp4",
    "poster": "media/mv/s1/8-2_poster.jpg",
    "srt": "media/mv/s1/8-2.srt",
@@ -79189,7 +80555,105 @@
     "8.2-k2": 77.14
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "8.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u14s1k01",
+      "type": "mcq",
+      "prompt": "Which one does NOT belong with @apple @strawberry @cherry?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "reason": "The others are all red; the banana is yellow.",
+      "options": [
+       {
+        "t": "@tomato",
+        "ok": false,
+        "fb": "It is red like the others.",
+        "e": "@tomato"
+       },
+       {
+        "t": "@banana",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@banana"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which one does NOT belong with @apple @strawberry @cherry?"
+      }
+     }
+    },
+    {
+     "id": "8.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k1u14s1k02",
+      "type": "mcq",
+      "prompt": "@apple = apples. How many children chose apples?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@apple",
+         5
+        ],
+        [
+         "@banana",
+         3
+        ],
+        [
+         "@grapes",
+         6
+        ]
+       ],
+       "per": 10,
+       "size": 32
+      },
+      "options": [
+       {
+        "t": "4",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "5",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "6",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "@apple = apples. How many children chose apples?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 1 lesson 8.2: Sorting and pictograms"
   }
  },
  "2": {

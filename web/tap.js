@@ -3,11 +3,12 @@
    Prompts are spoken in the Stage 1 guide voice (recorded clips in media/practice/s21/, one per line); pictures are Art ids only. */
 (function () {
   const CLIPS = 'media/practice/s' + (window.Core && Core.STAGE === 22 ? 22 : 21) + '/';   // each stage's guide has its own voice
+  const silent = () => !!(window.Core && Core.STAGE < 20);   // shortcut: Maths and Science rooms have no recorded guide clips yet, so nothing is said by itself; record clips per prompt to upgrade
   let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const slug = t => t.toLowerCase().replace(/[‘’“”]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   let now = null;
   const hush = () => { if (now) { now.pause(); now.onended = null; now = null; } if (window.Primary) Primary.stop(); };
-  const say = t => new Promise(res => {
+  const say = t => silent() ? Promise.resolve() : new Promise(res => {
     hush(); let done = false; const fin = () => { if (!done) { done = true; res(); } };
     const a = now = new Audio(CLIPS + slug(t) + '.mp3'); a.onended = a.onerror = fin; a.addEventListener('pause', fin);
     setTimeout(fin, 3000 + t.length * 200);   // a clip that never loads must not stall the turn
@@ -47,7 +48,7 @@
     const mb = tools.querySelector('.tp-music');
     const drawMusic = () => { if (!mb) return; mb.innerHTML = o.music.on ? I.musicOn : I.musicOff; mb.setAttribute('aria-pressed', String(o.music.on)); mb.classList.toggle('on', o.music.on); };
     if (mb) { mb.onclick = () => { o.music.toggle(); drawMusic(); }; drawMusic(); }
-    const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.', spell: 'Listen, and spell the word.', gram: 'Look, and tap the word.' };
+    const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.', spell: 'Listen, and spell the word.', gram: 'Look, and tap the word.', look: 'Look, and tap.' };
     const Q = () => items[list[qi]];
     const dots = () => list.map((n, i) => `<i class="dot${i < qi ? ' done' : i === qi ? ' on' : ''}"></i>`).join('');
     H(`<div class="tp-start${o.gram ? ' gstart' : ''}">${o.gram ? `<div class="gvid"></div>${o.gram.rule ? `<div class="tp-rule"><b>${o.gram.rule}</b>${o.gram.ex ? `<span>${o.gram.ex}</span>` : ''}</div>` : ''}` : ''}<div class="tp-startbtns">${btn('tp-play', o.gram ? 'Play the grammar game' : 'Start', '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>')}${o.toGram ? btn('tp-gbtn', 'Grammar game', I.abc + '<span>Grammar</span>') : ''}</div></div>`);
@@ -81,12 +82,19 @@
         const opts = q.options.map((x, i) => `<button class="opt word" type="button" data-i="${i}">${x.t}</button>`).join('');
         H(`<div class="tp-q gram">${top}<div class="tp-rule"><b>${t.rule}</b>${t.ex ? `<span>${t.ex}</span>` : ''}</div><p class="tp-words">${gap(t.show)}</p><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
+      } else if (t.part === 'look') {   // Maths and Science: the question in words, its figure or picture, then picture cards or word buttons
+        const allPic = q.options.every(x => x.e);
+        const opts = q.options.map((x, i) => allPic ? `<button class="opt" type="button" data-i="${i}" aria-label="${x.t}">${pic(x.e)}</button>` : `<button class="opt word" type="button" data-i="${i}">${x.t}</button>`).join('');
+        H(`<div class="tp-q look">${top}<p class="tp-words">${t.show}</p><div class="tp-fig"></div><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
+        const fb = host.querySelector('.tp-fig');
+        if (q.fig && window.QE && QE.figure) fb.append(QE.figure(q.fig)); else if (q.pic) fb.innerHTML = `<div class="tp-big">${pic(q.pic, 180)}</div>`; else fb.remove();
+        host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       } else {
         const opts = q.options.map((x, i) => `<button class="opt" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`).join('');
         H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words">${t.show}</p>` : scene(t)}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       }
-      host.querySelector('.spk:not(.tv)').onclick = () => { if (!busy) prompt(); };
+      host.querySelector('.spk:not(.tv)').onclick = () => { if (busy) return; if (silent() && window.QE && QE.speak) QE.speak(String(t.show || '').replace(/@[a-z0-9]+/g, ' ')); else prompt(); };   // silent rooms: the device reads the question when asked, as the old Maths cards did
       const tv = host.querySelector('.spk.tv'); if (tv) tv.onclick = () => watch();
       const bk = host.querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };
       mine = null; prompt(first);
@@ -95,7 +103,7 @@
     async function prompt(first) {
       const my = ++turn, q = Q(), t = q.tap || {};
       if (first || qi === 0 || (items[list[qi - 1]].tap || {}).part !== t.part) { await say(intro[t.part] || intro.listen); if (my !== turn) return; }
-      if (t.part === 'read' || t.part === 'gram') return;   // reading: the child reads the word; it is said only as a hint
+      if (t.part === 'read' || t.part === 'gram' || t.part === 'look') return;   // reading: the child reads the word; it is said only as a hint
       await say(t.part === 'speak' ? t.show : t.say); if (my !== turn) return;
       if (q.audio && t.part === 'listen') Primary.play(q.audio);
       if (t.part === 'speak' && !navigator.mediaDevices) host.querySelector('.tp-star').hidden = false;
@@ -159,10 +167,10 @@
       if (busy) return; const q = Q();
       if (q.options[i].ok) return right(el);
       busy = true; const my = ++turn; hush(); tries++; rec(q).tries = tries; el.classList.remove('no'); void el.getBoundingClientRect(); el.classList.add('no');
-      await say(q.tap.part === 'read' || q.tap.part === 'gram' ? 'Try again.' : 'Listen again.'); if (my !== turn) return;
+      await say(['read', 'gram', 'look'].includes(q.tap.part) ? 'Try again.' : 'Listen again.'); if (my !== turn) return;
       if (tries >= 2 && !hinted) { hinted = true; const k = q.options.findIndex(x => x.ok); const g = host.querySelectorAll('.opt')[k]; g.classList.add('hint'); pointAt(g); }
       busy = false;
-      if (q.tap.part === 'gram') return;
+      if (q.tap.part === 'gram' || q.tap.part === 'look') return;
       if (q.tap.part === 'read') { if (hinted) say(q.tap.show); } else prompt();
     }
     function nextTile() { const q = Q(), need = [...q.tap.show.toLowerCase()].filter(c => c !== ' '), k = host.querySelectorAll('.tp-slots i.on').length;
@@ -216,11 +224,12 @@
   function testCard(q, resp, pick) {
     const t = q.tap || {}, box = document.createElement('div'); box.className = 'tp-room tp-test';
     const top = `<div class="bar">${btn('spk', 'Listen again', I.spk)}${q.audio ? btn('spk bk', 'Play the recording', I.book) : ''}</div>`;
-    const words = (t.part === 'read' || t.part === 'gram') && t.show ? `<p class="tp-words">${t.part === 'gram' ? gap(t.show) : t.show}</p>` : '';
+    const words = (t.part === 'read' || t.part === 'gram' || t.part === 'look') && t.show ? `<p class="tp-words">${t.part === 'gram' ? gap(t.show) : t.show}</p>` : '';
     const big = t.part === 'look' && q.pic ? `<div class="tp-big">${pic(q.pic, 220)}</div>` : '';
     const opts = q.options.map((x, i) => x.e ? `<button class="opt${resp === i ? ' sel' : ''}" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`
       : `<button class="opt word${resp === i ? ' sel' : ''}" type="button" data-i="${i}">${x.t}</button>`).join('');
     box.innerHTML = `${top}${words}${big}${t.part === 'listen' ? scene(t) : ''}<div class="opts" style="--n:${q.options.length}">${opts}</div>`;
+    if (q.fig && window.QE && QE.figure) { const fb = document.createElement('div'); fb.className = 'tp-fig'; fb.append(QE.figure(q.fig)); box.querySelector('.opts').before(fb); }
     const speak = async () => { await say(TEST_SAY[t.part] || TEST_SAY.hear); if (t.part === 'hear' && t.say) await say(t.say); if (t.part === 'listen' && t.say) { await say(t.say); if (q.audio) Primary.play(q.audio); } };
     box.querySelector('.spk').onclick = speak;
     const bk = box.querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };

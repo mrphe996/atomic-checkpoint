@@ -149,3 +149,13 @@
 @keyframes gFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.tp-room .opt.balloon,.tp-room .gtrain .gapcar,.tp-room .gtrain.go{animation:none}}
 .tp-room .gstart .tp-rule{margin:0;width:100%;max-width:760px;box-sizing:border-box}
+
+/* Maths and Science rooms (part look): the question in words, a figure, then the answers */
+.tp-room .tp-q.look .tp-words,.tp-room.tp-test .tp-words{font-size:clamp(22px,3.6vw,34px);line-height:1.3;padding:12px 18px}
+.tp-room .tp-fig{align-self:center;width:min(92%,560px);background:#fff;border:5px solid #E3D9C6;border-radius:26px;padding:8px;margin-top:12px}
+.tp-room .tp-fig svg{display:block;width:100%;height:auto;max-height:34vh}
+.tp-room .tp-q.look .opt.word{min-height:84px;font-size:clamp(24px,4.4vw,40px)}
+.tp-room .tp-fig{width:min(100%,640px);margin-left:auto;margin-right:auto}
+.tp-room .tp-fig>*{border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;background:transparent!important}
+.tp-room .tp-q.look .opt:not(.word){aspect-ratio:auto;height:clamp(104px,20vh,160px)}
+.tp-room .tp-q.look .opt:not(.word) svg{height:100%;width:auto;max-width:100%}
