@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Stage 7 · Unit 5 Angles and constructions – v4 lessons (Camday's own text, numbers and questions)."""
-from maths_notes_v4.kit4 import H, R, I, M, W, Y, ER, X, T, K, L, num, mcq, table, short, explain, grid, expr, BK, Ex
+from maths_notes_v4.kit4 import H, R, I, M, W, Y, ER, X, T, K, L, num, mcq, table, short, explain, grid, expr, BK, Ex, steps, add_figs, tri_pts, quad_pts
 
 NOTES = {}
 PT = lambda angles, labels=None, line=False, start=0: dict({"kind": "anglept", "angles": angles, "start": start}, **({"labels": labels} if labels else {}), **({"line": True} if line else {}))
@@ -327,3 +327,84 @@ NOTES[(5, "5.3")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): every angle question that has a diagram in real life gets one, drawn to scale
+# from its own numbers; four questions become show-your-working questions.
+# =====================================================================================================
+TRI = lambda A, B, ang, **k: SH(tri_pts(A, B), v=k.pop("v", None) or [], ang=ang, **k)
+QD = lambda a, b, c, d, ang=None, **k: SH(quad_pts(a, b, c, d), ang=ang or [], **k)
+X4 = lambda a, labels: PT([a, 180 - a, a, 180 - a], labels, start=15)   # two straight lines crossing
+RECT = lambda w, h, sw, sh: SH([[0, 0], [w, 0], [w, h], [0, h]], s=[sw, sh, "", ""], right=[0, 1, 2, 3])
+CLOCK = lambda h, m=0: {"kind": "clock", "h": h, "m": m}
+EXT = lambda A, B, ang, extlab, hl=None: dict(SH(tri_pts(A, B), v=["A", "B", "C"], ang=ang, ext={"side": [1, 2], "v": "D", "ang": extlab}), **({"hl": hl} if hl is not None else {}))
+D = "Find the angle {} in the diagram."
+add_figs(NOTES, {
+    # 5.1 angles around a point and in a quadrilateral
+    "m7u05s1r01": (PT([120, 150, 90], ["120°", "150°", "c"], start=30), "Three angles meet at a point. " + D.format("c")),
+    "m7u05s1r02": (PT([45, 100, 85, 130], ["45°", "100°", "85°", "d"], start=10), "Four angles meet at a point. " + D.format("d")),
+    "m7u05s1r03": (QD(80, 100, 70, 110, ["80°", "100°", "70°", "e"]), "The diagram shows a quadrilateral. " + D.format("e")),
+    "m7u05s1r04": (PT([45] * 8, ["a"] + [""] * 7, start=0), "Eight equal angles meet at a point. Find the angle a."),
+    "m7u05s1r05": (PT([250, 110], ["250°", "?"], start=40), "The reflex angle at the point is 250°. Find the angle marked ?."),
+    "m7u05s1r06": RECT(8, 5, "8 cm", "5 cm"),
+    "m7u05s1r07": (QD(62, 118, 95, 85, ["62°", "118°", "95°", "f"]), "The diagram shows a quadrilateral. " + D.format("f")),
+    "m7u05s1p01": steps("m7u05s1p01", "Four angles meet at a point: x, x, 2x and 160°. Find x. Show your working.", 50, [[200, 50]],
+                        ["x + x + 2x + 160 = 360", "4x = 200", "x = 50"], "The four angles add up to 360°. Collect the x's first.", "4x + 160 = 360, so 4x = 200 and x = 50°.",
+                        traps=[(100, "That is 2x. The question asks for x.")], obj="O1", fig=PT([50, 50, 100, 160], ["x", "x", "2x", "160°"], start=0)),
+    "m7u05s1p02": (QD(90, 60, 90, 120, ["3a", "2a", "90°", "120°"]), "The quadrilateral has angles 3a, 2a, 90° and 120°. Find a."),
+    "m7u05s1p03": (QD(70, 110, 70, 110, ["70°", "y", "", ""]), "The parallelogram has one angle of 70°. Its angles come in two equal pairs. Find the larger angle y."),
+    "m7u05s1p04": (CLOCK(5), "The clock shows 5 o'clock. What is the smaller angle between the hands?"),
+    "m7u05s1p05": (PT([40] * 9, ["?"] + [""] * 8, start=90), "A wheel has 9 equally spaced spokes. What angle is between two neighbouring spokes?"),
+    "m7u05s1p08": (QD(85, 80, 120, 75, ["85°", "2b", "3b", "75°"]), "The quadrilateral's angles are 85°, 2b, 3b and 75°. Find b."),
+    "m7u05s1a01": (QD(75, 85, 95, 105, ["x", "x + 10", "x + 20", "x + 30"]), "* Advanced. The angles of the quadrilateral are x, x + 10, x + 20 and x + 30. Find the largest angle."),
+    "m7u05s1a02": (CLOCK(3, 30), "* Advanced. The clock shows 3:30. What is the smaller angle between the hands?"),
+    "m7u05s1m01": (PT([90, 90, 180], ["90°", "90°", "g"], start=0), "Around a point: 90°, 90° and g. Find g."),
+    "m7u05s1m02": (PT([135, 105, 120], ["135°", "105°", "h"], start=20), "Around a point: 135°, 105° and h. Find h."),
+    "m7u05s1m03": QD(90, 90, 125, 55, ["90°", "90°", "125°", "k"]),
+    "m7u05s1m04": (PT([36] * 10, ["?"] + [""] * 9, start=0), "Ten equal angles meet at a point. Find the angle marked ?."),
+    "m7u05s1m05": QD(100, 65, 65, 130, ["100°", "65°", "65°", "m"]),
+    "m7u05s1m06": (CLOCK(2), "The clock shows 2 o'clock. What is the smaller angle between the hands?"),
+    # 5.2 intersecting and parallel lines, triangles
+    "m7u05s2r01": (X4(65, ["65°", "", "x", ""]), "Two straight lines cross. " + D.format("x")),
+    "m7u05s2r02": (X4(65, ["65°", "y", "", ""]), "Two straight lines cross. " + D.format("y")),
+    "m7u05s2r03": (TRI(40, 95, ["40°", "95°", "?"]), "The triangle has angles 40° and 95°. Find the third angle."),
+    "m7u05s2r04": (PT([45, 135], ["a", "3a"], line=True), "Two angles on a straight line are a and 3a. Find a."),
+    "m7u05s2r05": (PT([90, 90, 90, 90], ["?", "", "", ""], start=0), "Two perpendicular lines cross. What size is the angle marked ?"),
+    "m7u05s2r06": (PAR(a="110°", e="?"), "The two lines with arrows are parallel. Find the corresponding angle ?."),
+    "m7u05s2r07": (PAR(d="38°", f="?"), "The two lines with arrows are parallel. Find the alternate angle ?."),
+    "m7u05s2r08": TRI(90, 30, ["", "30°", "?"], right=[0]),
+    "m7u05s2p01": (X4(60, ["5x", "", "4x + 12", ""]), "Two straight lines cross. The vertically opposite angles are 5x and 4x + 12. Find x."),
+    "m7u05s2p02": (X4(100, ["2p", "p + 30", "", ""]), "Two straight lines cross. Two angles next to each other are 2p and p + 30. Find p."),
+    "m7u05s2p03": (TRI(70, 70, ["b", "b", "40°"], ticks=[0, 1, 1]), "The triangle is isosceles (the marked sides are equal) with a top angle of 40°. Find the base angle b."),
+    "m7u05s2p04": steps("m7u05s2p04", "The angles of the triangle are x, 2x and 3x. Find the largest angle. Show your working.", 90, [[30, 90]],
+                        ["x + 2x + 3x = 180", "6x = 180", "x = 30", "largest angle = 3x = 90"], "The three angles add up to 180°.", "6x = 180, so x = 30 and the largest angle is 3 × 30 = 90°.",
+                        traps=[(30, "That is x. Which angle is the largest: x, 2x or 3x?")], obj="O2", fig=TRI(30, 60, ["x", "2x", "3x"])),
+    "m7u05s2p06": (PAR(d="72°", e="?"), "The two lines with arrows are parallel. Find the angle marked ?."),
+    "m7u05s2p07": X4(70, ["a", "b", "c", ""]),
+    "m7u05s2p08": steps("m7u05s2p08", "In triangle ABC, the side BC is extended to D. The exterior angle ACD is 130° and angle A is 55°. Find angle B. Show your working.", 75, [[75], [50, 75]],
+                        ["angle ACB = 180 − 130 = 50", "angle B = 180 − 55 − 50 = 75"], "Use the straight line at C, or the exterior angle rule.",
+                        "Exterior angle ACD = A + B, so B = 130 − 55 = 75°. Or: angle ACB = 180 − 130 = 50°, then B = 180 − 55 − 50 = 75°.",
+                        traps=[(50, "That is the angle inside the triangle at C, next to the 130°. Which angle does the question ask for?", EXT(55, 75, ["55°", "?", "50°"], "130°", hl=2))],
+                        why=("Reason", ["The exterior angle equals the sum of the two opposite interior angles", "Vertically opposite angles are equal", "Angles around a point add up to 360°"], 0),
+                        obj="O2", fig=EXT(55, 75, ["55°", "?", ""], "130°")),
+    "m7u05s2a01": (PT([50, 70, 60, 50, 70, 60], ["50°", "70°", "?", "", "", ""], start=0), "* Advanced. Three straight lines meet at a point. Find the angle marked ?."),
+    "m7u05s2a02": PAR(d="p", e="q"),
+    "m7u05s2a03": (TRI(72, 36, ["2B", "B", "72°"]), "* Advanced. In triangle ABC, angle A = 2 × angle B and angle C = 72°. Find angle B."),
+    "m7u05s2m01": (X4(88, ["88°", "", "?", ""]), "Two lines cross. Find the vertically opposite angle ?."),
+    "m7u05s2m02": (X4(88, ["88°", "?", "", ""]), "Two lines cross. Find the angle ? next to the 88°."),
+    "m7u05s2m03": TRI(60, 60, ["60°", "60°", "?"]),
+    "m7u05s2m04": (PAR(a="125°", e="?"), "The two lines with arrows are parallel. Find the corresponding angle ?."),
+    "m7u05s2m05": PT([37, 143], ["37°", "q"], line=True),
+    "m7u05s2m06": X4(130, ["2x", "", "130°", ""]),
+    # 5.3 quadrilaterals drawn accurately
+    "m7u05s3r03": RECT(9, 5, "9 cm", "5 cm"),
+    "m7u05s3r04": (QD(58, 122, 58, 122, ["58°", "", "?", ""]), "The parallelogram has an angle of 58°. Find the opposite angle ?."),
+    "m7u05s3r05": (QD(58, 122, 58, 122, ["58°", "?", "", ""]), "The parallelogram has an angle of 58°. Find the neighbouring angle ?."),
+    "m7u05s3r08": (QD(100, 110, 100, 50, ["100°", "110°", "100°", "?"]), "The kite has angles 100°, 110° and 100°. Find the fourth angle ?."),
+    "m7u05s3p02": QD(65, 72, 108, 115, ["65°", "72°", "", "?"]),
+    "m7u05s3p03": QD(60, 120, 60, 120, ["60°", "", "", ""], s=["4 cm", "4 cm", "4 cm", "4 cm"]),
+    "m7u05s3p07": QD(108, 72, 108, 72, ["3x", "2x", "", ""]),
+    "m7u05s3m02": (QD(75, 105, 75, 105, ["75°", "?", "", ""]), "The parallelogram has an angle of 75°. Find the neighbouring angle ?."),
+    "m7u05s3m04": RECT(6, 2.5, "6 cm", "2.5 cm"),
+    "m7u05s3m06": (QD(80, 120, 80, 80, ["80°", "120°", "80°", "?"]), "The kite has angles 80°, 120° and 80°. Find the fourth angle ?."),
+})

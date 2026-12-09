@@ -39,10 +39,10 @@
     const ray = a => `<line x1="${cx}" y1="${cy}" x2="${(cx + R * Math.cos(a)).toFixed(1)}" y2="${(cy - R * Math.sin(a)).toFixed(1)}" stroke="#1F2A37" stroke-width="3"/>`;
     if (!o.line) s += ray(a0 * Math.PI / 180);
     A.forEach((d, i) => {
-      const a1 = a0 + d, r0 = 34 + (i % 3) * 14, m = (a0 + d / 2) * Math.PI / 180, p = x => x * Math.PI / 180;
-      s += `<path d="M${(cx + r0 * Math.cos(p(a0))).toFixed(1)} ${(cy - r0 * Math.sin(p(a0))).toFixed(1)} A${r0} ${r0} 0 ${d > 180 ? 1 : 0} 0 ${(cx + r0 * Math.cos(p(a1))).toFixed(1)} ${(cy - r0 * Math.sin(p(a1))).toFixed(1)}" fill="none" stroke="#3B7DD8" stroke-width="2.5"/>`;
+      const a1 = a0 + d, r0 = 34 + (i % 3) * 14, m = (a0 + d / 2) * Math.PI / 180, p = x => x * Math.PI / 180, blank = lb[i] === '';   // a label of '' draws the ray only
+      if (!blank) s += `<path d="M${(cx + r0 * Math.cos(p(a0))).toFixed(1)} ${(cy - r0 * Math.sin(p(a0))).toFixed(1)} A${r0} ${r0} 0 ${d > 180 ? 1 : 0} 0 ${(cx + r0 * Math.cos(p(a1))).toFixed(1)} ${(cy - r0 * Math.sin(p(a1))).toFixed(1)}" fill="none" stroke="#3B7DD8" stroke-width="2.5"/>`;
       if (i < A.length - 1 || !o.line) s += ray(p(a1));
-      s += T(cx + (r0 + 34) * Math.cos(m), cy - (r0 + 34) * Math.sin(m), lb[i] != null ? lb[i] : d + '°', { bold: true, size: 16, fill: '#3B7DD8' });
+      if (!blank) s += T(cx + (r0 + 34) * Math.cos(m), cy - (r0 + 34) * Math.sin(m), lb[i] != null ? lb[i] : d + '°', { bold: true, size: 16, fill: '#3B7DD8' });
       a0 = a1;
     });
     s += `<circle cx="${cx}" cy="${cy}" r="4" fill="#1F2A37"/>`;

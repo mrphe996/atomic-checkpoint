@@ -150,3 +150,57 @@ def BK(keys, intro, examples, exercise, check, look=(), note=None):
     check = 'I can …' lines; look = what to notice when reading (shown in the lesson); note = one line for the lesson"""
     return {"keys": [list(k) for k in keys], "intro": list(intro), "examples": [{"t": t, "q": q, "rows": [list(r) for r in rows]} for t, q, rows in examples],
             "exercise": list(exercise), "check": list(check), "look": list(look), "note": note}
+
+
+def steps(id, prompt, answer, methods, model, hint, reason, unit="°", traps=(), why=None, lines=3, diff="H", obj="O1", skill="Problem solving", **kw):
+    """Show your working: the learner writes one step per line, then the answer (and a reason, if why is given).
+    methods = the values a correct line of working reaches, one list per accepted method (any order);
+    traps = [(wrong answer, feedback, optional fig shown instead)] – e.g. the interior angle found instead of the exterior one;
+    why = (prompt, [reasons], index of the right one); model = the worked solution lines."""
+    q = {"id": id, "type": "steps", "prompt": prompt, "diff": diff, "obj": obj, "skill": skill, "answer": answer, "unit": unit, "tol": kw.pop("tol", 0),
+         "methods": [list(m) for m in methods], "model": list(model), "lines": lines, "hint": hint, "reason": reason, "pts": kw.pop("pts", 3)}
+    if traps: q["traps"] = [dict({"v": t[0], "fb": t[1]}, **({"fig": t[2]} if len(t) > 2 else {})) for t in traps]
+    if why: q["why"] = {"prompt": why[0], "options": list(why[1]), "ok": why[2]}
+    q.update(kw); return q
+
+
+def add_figs(notes, tab):
+    """Give questions a figure (and, if a pair is given, a prompt that sends the learner to it): tab = {id: fig | (fig, prompt) | question}.
+    A full question dict replaces the question with that id (used to turn a one-box question into a show-your-working one)."""
+    left = set(tab)
+    def fix(lst):
+        for i, q in enumerate(lst):
+            t = tab.get(q["id"])
+            if t is None: continue
+            left.discard(q["id"])
+            if isinstance(t, dict) and "type" in t: lst[i] = t
+            elif isinstance(t, tuple): q["fig"], q["prompt"] = t
+            else: q["fig"] = t
+    for les in notes.values():
+        for lst in (les.get("practice") or {}).values(): fix(lst)
+        for st in les.get("stops") or []: fix([st[1]])
+    assert not left, f"no such questions: {sorted(left)}"
+
+
+# ---- accurate angle figures (the drawing matches the numbers, so learners can check by eye) ----
+def tri_pts(A, B, base=8):
+    """triangle A(0,0), B(base,0), C above with the interior angles A and B (degrees)"""
+    from math import radians, sin, cos
+    C = 180 - A - B; b = base * sin(radians(B)) / sin(radians(C))
+    return [[0, 0], [base, 0], [round(b * cos(radians(A)), 3), round(b * sin(radians(A)), 3)]]
+
+
+def quad_pts(a, b, c, d):
+    """convex quadrilateral V0..V3 with interior angles a, b, c, d (sum 360), walked anticlockwise from V0 = (0, 0)"""
+    from math import radians, sin, cos
+    assert abs(a + b + c + d - 360) < 1e-6, (a, b, c, d)
+    h = [0, 180 - b, 360 - b - c, 540 - b - c - d]; u = [(cos(radians(t)), sin(radians(t))) for t in h]
+    for k in (1, 0.8, 1.2, 0.6, 1.5, 0.5, 2):   # side V1V2 = k; solve the last two sides so the shape closes
+        rx, ry = -(u[0][0] + k * u[1][0]), -(u[0][1] + k * u[1][1]); det = u[2][0] * u[3][1] - u[2][1] * u[3][0]
+        if abs(det) < 1e-9: continue
+        l2 = (rx * u[3][1] - ry * u[3][0]) / det; l3 = (u[2][0] * ry - u[2][1] * rx) / det
+        if l2 > 0.2 and l3 > 0.2:
+            L = [1, k, l2]; P = [[0, 0]]
+            for i in range(3): P.append([round(P[-1][0] + L[i] * u[i][0], 3), round(P[-1][1] + L[i] * u[i][1], 3)])
+            return P
+    raise ValueError((a, b, c, d))

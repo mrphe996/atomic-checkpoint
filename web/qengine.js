@@ -161,6 +161,26 @@
         if (q.width) inp.style.maxWidth = q.width + 'ch';
         inp.oninput = () => { resp = inp.value; changed(); }; W.append(el('div', { class: 'shortrow' }, inp)); break;
       }
+      case 'steps': {   // show your working: one step per line (maths box when available), then the answer and an optional reason
+        resp = resp || { w: [''], v: '' }; if (!Array.isArray(resp.w) || !resp.w.length) resp.w = [''];
+        const list = el('ol', { class: 'stepl' });
+        const line = i => { if (window.AtomicMath && window.katex) return (AtomicMath.field || AtomicMath.input)({ value: resp.w[i] || '', vars: q.vars || 'x', onInput: v => { resp.w[i] = v; changed(); } }).el;
+          const inp = el('input', { type: 'text', class: 'shortin mathin', 'aria-label': `Working, line ${i + 1}`, autocomplete: 'off', spellcheck: 'false', value: resp.w[i] || '', placeholder: i ? '' : 'e.g. 180 − 48 − 67 = 65' });
+          inp.oninput = () => { resp.w[i] = inp.value; changed(); }; return inp; };
+        const draw = () => { list.innerHTML = ''; resp.w.forEach((_, i) => list.append(el('li', {}, line(i)))); };
+        const more = el('button', { class: 'btn small stepadd', type: 'button', onclick: () => { if (resp.w.length >= 8) return; resp.w.push(''); draw(); changed(); } }, '+ Add a line');
+        const fin = el('input', { type: 'text', inputmode: 'decimal', class: 'numin stepfin', 'aria-label': 'Your final answer', value: resp.v || '', placeholder: 'answer' });
+        fin.oninput = () => { resp.v = fin.value; changed(); };
+        let why = null;
+        if (q.why) { why = el('select', { class: 'stepwhy', 'aria-label': q.why.prompt || 'Reason' }, el('option', { value: '' }, '– choose –'), ...q.why.options.map((t, i) => el('option', { value: String(i) }, t)));
+          why.value = resp.why != null ? String(resp.why) : ''; why.onchange = () => { resp.why = why.value === '' ? undefined : Number(why.value); changed(); }; }
+        draw();
+        W.append(el('div', { class: 'stepsbox' }, el('b', { class: 'stepsh' }, 'Show your working'), el('small', { class: 'muted' }, 'One step on each line: the calculation or equation you use. You may solve it your own way.'), list, more,
+          why ? el('label', { class: 'stepr' }, el('b', {}, (q.why.prompt || 'Reason') + ': '), why) : null,
+          el('label', { class: 'stepr' }, el('b', {}, 'Answer: '), fin, q.unit ? el('span', { class: 'unitlbl' }, q.unit) : null)));
+        const lk = api.lock; api.lock = () => { lk(); more.remove(); };
+        break;
+      }
       case 'expr': {
         // maths answer box: typed answer + live typeset preview + on-screen keypad (web/mathtype.js)
         if (window.AtomicMath && window.katex) {
@@ -406,6 +426,7 @@
       rec.tries++; rec.resp = api.get();
       o.onCheck && o.onCheck(g, rec);
       if (g.ok) { rec.ok = true; rec.done = true; rec.score = rec.tries === 1 ? 1 : rec.tries === 2 ? 0.5 : 0; showSolved(g); finish(); return; }
+      if (g.trap && g.trap.fig) { const fx = host.querySelector('.qbody > .fig'); if (fx) fx.innerHTML = Fig.get(g.trap.fig.kind, g.trap.fig).svg; }   // show the angle (or part) the learner actually found
       rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = api.get();
       if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); api.lock(); showReveal(g); o.save(rec); return; }
       fb.className = 'fb bad'; fb.innerHTML = '';

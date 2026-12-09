@@ -11,6 +11,13 @@ U = Unit(5, "Angles and Constructions", "Geometry and measure",
           "O2": {"code": "7Gg.02", "sec": "5.2", "codeNote": "", "t": "Recognise angles on a straight line, vertically opposite angles and the angles of a triangle, and find missing angles."},
           "O3": {"code": "7Gg.03", "sec": "5.3", "codeNote": "", "t": "Draw parallel and perpendicular lines and construct quadrilaterals accurately with a ruler and protractor."}})
 TRI = lambda a, b, c: {"kind": "shape", "pts": [[0, 0], [8, 0], [3, 5]], "ang": [a, b, c]}
+# Dec 2026: Unit Test pictures drawn to scale from each question's own numbers
+from maths_notes_v4.kit4 import tri_pts, quad_pts
+PT = lambda angles, labels, start=0, line=False: dict({"kind": "anglept", "angles": angles, "labels": labels, "start": start}, **({"line": True} if line else {}))
+TRIS = lambda A, B, ang, **k: dict({"kind": "shape", "pts": tri_pts(A, B), "ang": ang}, **k)
+QUAD = lambda a, b, c, d, ang: {"kind": "shape", "pts": quad_pts(a, b, c, d), "ang": ang}
+X4 = lambda a, labels: PT([a, 180 - a, a, 180 - a], labels, start=15)
+EXT = lambda A, B, ang, ext, hl=None: dict({"kind": "shape", "pts": tri_pts(A, B), "v": ["A", "B", "C"], "ang": ang, "ext": {"side": [1, 2], "v": "D", "ang": ext}}, **({"hl": hl} if hl is not None else {}))
 
 # ================================================================== 5.1
 s = U.section("5.1", "A sum of 360°", ["O1"])
@@ -29,19 +36,20 @@ s.mistake("180 or 360?", ["Angles on a straight line make 180°; angles all the 
 def p1(r):
     a, b = r.randint(40, 150), r.randint(40, 150)
     if a + b >= 340: return None
-    return N(f"Three angles meet at a point. Two are {a}° and {b}°. Find the third.", 360 - a - b, "°", units=["°"], o="O1")
+    return N(f"Three angles meet at a point. Two are {a}° and {b}°. Find the third angle, c.", 360 - a - b, "°", units=["°"], o="O1", fig=PT([a, b, 360 - a - b], [f"{a}°", f"{b}°", "c"], start=20))
 def p2(r):
     a, b, c = r.randint(60, 120), r.randint(60, 120), r.randint(60, 120); d = 360 - a - b - c
     if d <= 20: return None
-    return N("Find the missing angle x in the quadrilateral.", d, "°", units=["°"], o="O1", fig={"kind": "shape", "pts": [[0, 0], [7, 0], [8, 4], [1, 5]], "ang": [f"{a}°", f"{b}°", f"{c}°", "x"]})
+    if max(a, b, c, d) >= 175: return None
+    return N("Find the missing angle x in the quadrilateral.", d, "°", units=["°"], o="O1", fig=QUAD(a, b, c, d, [f"{a}°", f"{b}°", f"{c}°", "x"]))
 def p3(r):
     n = pick(r, [3, 4, 5, 6, 8, 9, 10, 12])
-    return N(f"{n} equal angles meet at a point. How big is each angle?", 360 / n, "°", units=["°"], o="O1")
+    return N(f"{n} equal angles meet at a point. How big is each angle?", 360 / n, "°", units=["°"], o="O1", fig=PT([360 / n] * n, ["?"] + [""] * (n - 1), start=90))
 def p4(r):
     x = r.randint(30, 80); k = r.randint(2, 3)
     rest = 360 - (k + 1) * x
     if rest <= 0: return None
-    return N(f"Angles at a point are x, {k}x and {rest}°. Find x.", x, "°", units=["°"], o="O1", d="H", reason=f"{k + 1}x + {rest} = 360 → x = {x}.")
+    return N(f"Angles at a point are x, {k}x and {rest}°. Find x.", x, "°", units=["°"], o="O1", d="H", reason=f"{k + 1}x + {rest} = 360 → x = {x}.", fig=PT([x, k * x, rest], ["x", f"{k}x", f"{rest}°"], start=10))
 def p5(r):
     a = r.randint(60, 120); b = r.randint(60, 120); c = 360 - a - b
     if not 40 < c < 200: return None
@@ -55,7 +63,7 @@ def p7(r):
     return GD("What do the angles add up to?", "Total", rows, o="O1", extra=["90°"])
 def p8(r):
     a = r.randint(70, 120)
-    return N(f"A quadrilateral has three equal angles of {a}°. Find the fourth angle.", 360 - 3 * a, "°", units=["°"], o="O1", d="H") if 360 - 3 * a > 0 else None
+    return N(f"A quadrilateral has three equal angles of {a}°. Find the fourth angle.", 360 - 3 * a, "°", units=["°"], o="O1", d="H", fig=QUAD(a, a, a, 360 - 3 * a, [f"{a}°", f"{a}°", f"{a}°", "?"])) if 360 - 3 * a > 25 and 360 - 3 * a < 175 else None
 
 
 def a1(r):   # could these be the angles of a quadrilateral?
@@ -66,16 +74,16 @@ def a1(r):   # could these be the angles of a quadrilateral?
 def a2(r):   # algebra at a point
     k = r.randint(2, 4); rest = r.randint(100, 200); x = (360 - rest) / (k + 1)
     if x != int(x): return None
-    return N(f"At a point there are angles of {rest}°, x and {k}x. Find x.", int(x), "°", units=["°"], o="O1", d="H", reason=f"x + {k}x = {k + 1}x = 360 − {rest} = {360 - rest}, so x = {int(x)}°.")
+    return N(f"At a point there are angles of {rest}°, x and {k}x. Find x.", int(x), "°", units=["°"], o="O1", d="H", reason=f"x + {k}x = {k + 1}x = 360 − {rest} = {360 - rest}, so x = {int(x)}°.", fig=PT([rest, int(x), k * int(x)], [f"{rest}°", "x", f"{k}x"], start=0))
 def a3(r):   # spot the error
     a, b, c = r.randint(60, 110), r.randint(60, 110), r.randint(60, 110)
     if a + b + c >= 350: return None
     return MC(f"A quadrilateral has angles {a}°, {b}° and {c}°. Nia takes {a + b + c}° away from 180° and says the fourth angle is {abs(180 - a - b - c)}°. What is the right answer?", f"{360 - a - b - c}°",
               [(f"{abs(180 - a - b - c)}°", "180° is the total for a triangle, not a quadrilateral."), (f"{a + b + c}°", "That is the total of the three angles.")], o="O1", d="H",
-              reason=f"{a} + {b} + {c} = {a + b + c}; 360 − {a + b + c} = {360 - a - b - c}°.")
+              reason=f"{a} + {b} + {c} = {a + b + c}; 360 − {a + b + c} = {360 - a - b - c}°.", fig=QUAD(a, b, c, 360 - a - b - c, [f"{a}°", f"{b}°", f"{c}°", "?"]) if 360 - a - b - c < 175 else None)
 def a4(r):   # reflex angle decision
     a = r.randint(40, 140)
-    return N(f"The smaller angle between two lines from a point is {a}°. What is the reflex angle on the other side?", 360 - a, "°", units=["°"], o="O1", d="H", reason=f"The two angles fill the full turn: 360 − {a} = {360 - a}°.")
+    return N(f"The smaller angle between two lines from a point is {a}°. What is the reflex angle on the other side?", 360 - a, "°", units=["°"], o="O1", d="H", reason=f"The two angles fill the full turn: 360 − {a} = {360 - a}°.", fig=PT([a, 360 - a], [f"{a}°", "?"], start=30))
 
 
 s.std([p2, p7, p1, p3, p4, p5, p6, p8], EX("Explain why the angles in a quadrilateral add up to 360°.", [("a diagonal splits it into two triangles", ["two triangles|2 triangles|diagonal"]), ("2 × 180° = 360°", ["2 ?× ?180|180 ?\\+ ?180|360"])], "A diagonal splits a quadrilateral into two triangles. The angles of each triangle add to 180°, so the total is 2 × 180° = 360°.", o="O1"),
@@ -96,7 +104,7 @@ s.mistake("Opposite, not next to", ["Vertically opposite angles are across the c
 
 def l1(r):
     a = r.randint(20, 160)
-    return N(f"Two angles on a straight line are {a}° and x. Find x.", 180 - a, "°", units=["°"], o="O2")
+    return N(f"Two angles on a straight line are {a}° and x. Find x.", 180 - a, "°", units=["°"], o="O2", fig=PT([a, 180 - a], [f"{a}°", "x"], line=True))
 def l2(r):
     a, b = r.randint(25, 90), r.randint(25, 90)
     return N("Find the missing angle in the triangle.", 180 - a - b, "°", units=["°"], o="O2", fig=TRI(f"{a}°", f"{b}°", "x"))
@@ -111,13 +119,13 @@ def l5(r):
     return N(f"An isosceles triangle has two equal angles of {a}°. Find the third angle.", 180 - 2 * a, "°", units=["°"], o="O2", fig=TRI(f"{a}°", f"{a}°", "x"))
 def l6(r):
     a = r.randint(20, 160); b = r.randint(10, 170 - a)
-    return N(f"Three angles on a straight line are {a}°, {b}° and x. Find x.", 180 - a - b, "°", units=["°"], o="O2") if 180 - a - b > 0 else None
+    return N(f"Three angles on a straight line are {a}°, {b}° and x. Find x.", 180 - a - b, "°", units=["°"], o="O2", fig=PT([a, b, 180 - a - b], [f"{a}°", f"{b}°", "x"], line=True)) if 180 - a - b >= 15 else None
 def l7(r):
     a = r.randint(30, 70)
     return N(f"A right-angled triangle has one angle of {a}°. Find the other acute angle.", 90 - a, "°", units=["°"], o="O2", fig={"kind": "shape", "pts": [[0, 0], [7, 0], [0, 5]], "ang": ["", f"{a}°", "x"], "right": [0]})
 def l8(r):
     x = r.randint(20, 50)
-    return N(f"The angles of a triangle are x, 2x and {180 - 3 * x}°. Find x.", x, "°", units=["°"], o="O2", d="H")
+    return N(f"The angles of a triangle are x, 2x and {180 - 3 * x}°. Find x.", x, "°", units=["°"], o="O2", d="H", fig=TRIS(x, 2 * x, ["x", "2x", f"{180 - 3 * x}°"]))
 def l9(r):
     a = r.randint(40, 80)
     return MC("Why are the angles in an equilateral triangle each 60°?", "they are equal and add to 180°", ["they are all right angles", "a full turn is 360°", "the sides are 60 cm"], o="O2")
@@ -137,14 +145,29 @@ def b3(r):   # always/sometimes/never
                      ("Vertically opposite angles add to 180°", "Sometimes true"), ("The angles of a triangle are all 60°", "Sometimes true")], 4)
     return GD("Is each statement always true, sometimes true or never true?", "Always / sometimes / never", rows, o="O2", d="VH", extra=["Always true", "Sometimes true", "Never true"],
               reason="Two obtuse angles already make more than 180°. Vertically opposite angles add to 180° only if both are 90°.")
+def x1(r):   # show your working: exterior angle of a triangle
+    A, B = r.randint(35, 75), r.randint(40, 80)
+    if A + B > 150 or A == B: return None
+    C = 180 - A - B
+    if r.random() < 0.5:   # find the exterior angle
+        return ST(f"In triangle ABC, angle A = {A}° and angle B = {B}°. The side BC is extended to D. Find the exterior angle x = angle ACD. Show your working.", A + B, [[A + B], [C, A + B]],
+                  [f"x = {A} + {B}", f"x = {A + B}"], o="O2", d="H", hint="An exterior angle and the interior angle next to it make a straight line.",
+                  reason=f"The exterior angle equals the two opposite interior angles added: {A} + {B} = {A + B}°. Or: angle ACB = 180 − {A} − {B} = {C}°, so x = 180 − {C} = {A + B}°.",
+                  traps=[(C, "That is the angle inside the triangle at C. Which angle have you found: the interior angle or the exterior angle?", EXT(A, B, [f"{A}°", f"{B}°", f"{C}°"], "x", hl=2))],
+                  fig=EXT(A, B, [f"{A}°", f"{B}°", ""], "x"))
+    return ST(f"In triangle ABC, the side BC is extended to D. The exterior angle ACD is {A + B}° and angle A = {A}°. Find angle B. Show your working.", B, [[B], [C, B]],
+              [f"angle B = {A + B} − {A}", f"angle B = {B}"], o="O2", d="H", hint="Use the exterior angle rule, or the straight line at C first.",
+              reason=f"Exterior angle = A + B, so B = {A + B} − {A} = {B}°. Or: angle ACB = 180 − {A + B} = {C}°, then B = 180 − {A} − {C} = {B}°.",
+              traps=[(C, "That is the angle inside the triangle at C, next to the exterior angle. The question asks for angle B.", EXT(A, B, [f"{A}°", "?", f"{C}°"], f"{A + B}°", hl=2))],
+              fig=EXT(A, B, [f"{A}°", "?", ""], f"{A + B}°"))
 def b4(r):   # algebra triangle
     k = r.randint(2, 3); x = r.randint(15, 35); t = 180 - (k + 1) * x
     if t <= 0: return None
-    return N(f"A triangle has angles x, {k}x and {t}°. Find x.", x, "°", units=["°"], o="O2", d="H", reason=f"x + {k}x + {t} = 180, so {k + 1}x = {180 - t} and x = {x}°.")
+    return N(f"A triangle has angles x, {k}x and {t}°. Find x.", x, "°", units=["°"], o="O2", d="H", reason=f"x + {k}x + {t} = 180, so {k + 1}x = {180 - t} and x = {x}°.", fig=TRIS(x, k * x, ["x", f"{k}x", f"{t}°"]))
 
 
 s.std([l2, l4, l1, l3, l5, l6, l7, l8, l9], EX("Explain why vertically opposite angles are equal.", [("each makes 180° with the same angle between them", ["180|straight line"]), ("so they must be the same size", ["same|equal"])], "Each of the two opposite angles lies on a straight line with the same angle between them, so each equals 180° minus that angle. So they are equal.", o="O2"),
-      deep=[b1, b2, b3, b4])
+      deep=[b1, b2, b3, b4, x1])
 
 # ================================================================== 5.3
 s = U.section("5.3", "Drawing lines and quadrilaterals", ["O3"])
@@ -179,7 +202,7 @@ def c7(r):
     return OD("Put the steps for drawing a quadrilateral in order.", steps, o="O3")
 def c8(r):
     a = r.randint(60, 120)
-    return N(f"A kite has angles of {a}°, {a}°, 70° and x. Find x.", 290 - 2 * a, "°", units=["°"], o="O3", d="H") if 290 - 2 * a > 0 else None
+    return N(f"A kite has angles of {a}°, {a}°, 70° and x. Find x.", 290 - 2 * a, "°", units=["°"], o="O3", d="H", fig=QUAD(70, a, 290 - 2 * a, a, ["70°", f"{a}°", "x", f"{a}°"])) if 25 < 290 - 2 * a < 175 else None
 
 
 def e1(r):   # which shape from description

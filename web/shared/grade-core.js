@@ -8,7 +8,7 @@
   const SCOPE_COUNT = { 4: 12, 10: 5, 40: 1.25 };
   function rng(seedStr) { let h = 2166136261; for (const ch of seedStr) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
   function shuffle(arr, seed) { const r = rng(seed), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  const TYPE_VI = { mcq: 'Diagnostic multiple choice', multi: 'Select all that apply', num: 'Calculation', scale: 'Instrument reading', label: 'Label the diagram', order: 'Put in order', match: 'Matching', explain: 'Explain (mark scheme)', grid: 'Classification table', table: 'Data table', graph: 'Plot & read a graph', sim: 'Virtual experiment', short: 'Short answer (typed)', expr: 'Algebra (typed)', cloze: 'Complete the sentences (typed)', say: 'Say the word', para: 'Paragraph answer' };
+  const TYPE_VI = { steps: 'Show your working', mcq: 'Diagnostic multiple choice', multi: 'Select all that apply', num: 'Calculation', scale: 'Instrument reading', label: 'Label the diagram', order: 'Put in order', match: 'Matching', explain: 'Explain (mark scheme)', grid: 'Classification table', table: 'Data table', graph: 'Plot & read a graph', sim: 'Virtual experiment', short: 'Short answer (typed)', expr: 'Algebra (typed)', cloze: 'Complete the sentences (typed)', say: 'Say the word', para: 'Paragraph answer' };
   const DIFF = { M: 'Medium', H: 'Hard', VH: 'Very hard' };
   const near = (a, b, tol) => Math.abs(a - b) <= Math.max(tol || 0, 1e-9 * Math.max(1, Math.abs(b)));
   // numbers: plain, decimal comma, fractions (3/4, -1 2/3), standard form (3.2 × 10^5, 3.2e5, 3.2×10⁵), and "x = 4" answers
@@ -188,6 +188,20 @@
         else if (!same) out.fb.push(q.hint || 'Not quite. Check each step: signs, brackets and like terms.');
         break;
       }
+      case 'steps': {   // show your working: r = { w: [lines], v: final answer, why: option index }
+        const lines = (Array.isArray(r.w) ? r.w : []).map(x => String(x == null ? '' : x)).filter(x => x.trim()), v = parseNum(String(r.v == null ? '' : r.v).replace(/[°%]|\s*[a-z]+\s*$/gi, ''));
+        if (v == null && !lines.length) { out.answered = false; out.fb.push('Write your working and your answer.'); break; }
+        const vals = []; lines.forEach(l => l.split('=').forEach(side => { const f = exprFn(side.replace(/[°%]/g, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }));
+        const has = x => vals.some(y => near(y, x, q.tol));
+        let best = 0, bm = -1; (q.methods || []).forEach((m, i) => { const f = m.filter(has).length / m.length; if (f > best) { best = f; bm = i; } });
+        const fin = v != null && near(v, q.answer, q.tol), whyOk = !q.why || r.why === q.why.ok;
+        out.work = { method: bm, frac: best, lines: lines.length };
+        if (fin) { out.ok = whyOk; out.frac = whyOk ? 1 : 0.75; if (!whyOk) out.fb.push('Your answer is right. Check the reason you chose.'); break; }
+        out.frac = Math.round(best * 50) / 100;   // a wrong answer still earns method marks for the right steps
+        const t = v != null && (q.traps || []).find(t => near(v, t.v, 1e-6)); if (t) { out.fb.push(t.fb); out.trap = t; }
+        else out.fb.push(best > 0 ? 'Part of your working is right. Check each line and your final answer.' : (q.hint || 'Not quite. Which fact or rule do you need first?'));
+        break;
+      }
       case 'cloze': {
         const a = Array.isArray(r) ? r : []; if (!a.some(x => String(x || '').trim())) { out.answered = false; out.fb.push('Type a word in each gap.'); break; }
         const hits = q.blanks.map((b, i) => typedOk(a[i], b, q.strict)); const good = hits.filter(Boolean).length;
@@ -239,6 +253,7 @@
       case 'short': return plainOf(q.accept);
       case 'say': return q.word;
       case 'expr': return (q.lhs ? q.lhs + ' = ' : '') + (q.show || q.expr);
+      case 'steps': return (q.model || []).concat(q.model && q.model.length ? [] : [String(q.answer)]).join('  →  ') + (q.model && q.model.length ? '' : (q.unit || ''));
       case 'cloze': { let i = 0; return String(q.text).replace(/\{\d+\}/g, () => '[' + plainOf(q.blanks[i++]) + ']'); }
       case 'sim': return '×4 ≈ 12 cells, ×10 ≈ 5 cells, ×40 ≈ 1 cell across the line → higher magnification: cells look bigger, fewer fit across the field of view.';
     }
@@ -281,6 +296,7 @@
       case 'sim': s.sim = q.sim; break;
       case 'short': if (q.width) s.width = q.width; if (q.lines) s.lines = q.lines; break;
       case 'expr': if (q.lhs) s.lhs = q.lhs; if (q.vars) s.vars = q.vars; break;
+      case 'steps': s.lines = q.lines || 3; if (q.unit) s.unit = q.unit; if (q.vars) s.vars = q.vars; if (q.why) s.why = { prompt: q.why.prompt, options: q.why.options }; break;
       case 'cloze': s.text = q.text; s.n = q.blanks.length; break;
     }
     return s;

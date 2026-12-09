@@ -1,0 +1,34 @@
+"""Show your working (steps questions), Maths Stage 7 Unit 5: practice feedback (trap message + the angle actually found drawn in red),
+either method marked right, the box fits a phone, and the Unit Test paper shows the figure and the working lines."""
+import json, os, sys
+from playwright.sync_api import sync_playwright
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
+d = json.load(open('web/content/stage17-unit05.json'))
+Q = {q['id']: q for s in d['sections'] for k in ('req', 'prac', 'adv', 'more') for q in s[k]}
+q = Q['m7u05s2p08']
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 360, 'height': 900}, reduced_motion='reduce'); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
+    pg.evaluate("""(q)=>{ const m=document.querySelector('main')||document.getElementById('main')||document.body; m.innerHTML='<section class="card"><div id=h class="qcard"></div></section>'; QE.practice(q, document.getElementById('h'), {rec:{tries:0}, seed:'s', save(){}, onDone(){}}); }""", q)
+    pg.wait_for_selector('.stepsbox')
+    ok(pg.query_selector('.qbody > .fig svg') is not None and 'Show your working' in pg.inner_text('.stepsbox'), 'S1 Figure and the working box are shown')
+    pg.click('.stepl li:first-child .mqf, .stepl li:first-child input'); pg.keyboard.type('180-130=50'); pg.fill('.stepfin', '50'); pg.click('button:has-text("Check")'); pg.wait_for_timeout(300)
+    ok('interior' not in pg.inner_text('.fb') and 'inside the triangle at C' in pg.inner_text('.fb'), 'S2 Wrong angle found: the feedback names it')
+    ok(pg.evaluate("document.querySelector('.qbody > .fig').innerHTML.includes('#C0392B')"), 'S3 The angle the learner found is drawn in red on the figure')
+    pg.click('.stepadd'); ok(len(pg.query_selector_all('.stepl li')) == 2, 'S4 A working line can be added')
+    over = pg.evaluate("[...document.querySelectorAll('.stepsbox, .stepsbox *:not(svg):not(svg *)')].some(e => e.getBoundingClientRect().right > innerWidth + 1)")
+    ok(not over, 'S5 Phone 360 px: nothing in the working box runs off the screen')
+    pg.fill('.stepfin', '75'); pg.select_option('.stepwhy', '0'); pg.click('button:has-text("Check again")'); pg.wait_for_timeout(300)
+    ok('Correct' in pg.inner_text('.fb'), 'S6 Right answer with the right reason is marked correct')
+    key = json.load(open('web/content/demo/stage17-unit05.tests.json'))['papers']
+    sq = [x for x in key['A'] if x['type'] == 'steps'][0]
+    r = pg.evaluate("""(q)=>{ const m = q.methods[q.methods.length-1]; return [GradeCore.grade(q,{w:[m.join(' + 0 = ')], v:String(q.answer)}).frac, GradeCore.grade(q,{w:[String(m[0])], v:'1'}).frac, GradeCore.grade(q,{w:[], v:String(q.answer)}).frac]; }""", sq)
+    ok(r[0] == 1 and 0 < r[1] < 1 and r[2] == 1, f'S7 Unit Test marking: other method right, method marks for a right first step, answer alone right {r}')
+    pub = [x for x in d['tests']['A'] if x['id'] == sq['id']][0]
+    ok(all(k not in pub for k in ('answer', 'methods', 'traps', 'model')), 'S8 The public paper has no answers, methods or traps')
+    pg.evaluate("""(q)=>{ const m=document.querySelector('main')||document.getElementById('main')||document.body; m.innerHTML='<div id=h class="qcard"></div>'; QE.renderBody(q, document.getElementById('h'), {seed:'x'}); }""", pub)
+    ok(pg.query_selector('#h .fig svg') is not None and pg.query_selector('#h .stepfin') is not None, 'S9 Unit Test question shows its figure, working lines and answer box')
+    ok(not errs, 'S10 No page errors ' + '; '.join(errs[:3])); b.close()
+f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

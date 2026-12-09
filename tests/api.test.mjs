@@ -345,3 +345,17 @@ test('every Maths stage (course keys 13–19) and the challenge papers are known
     assert.equal(s, 200, u + ' ' + JSON.stringify(r));
   }
 });
+
+test('show-your-working (steps): either method scores, method marks on a wrong answer, trap feedback, no keys in public content', () => {
+  const pub = JSON.parse(fs.readFileSync(new URL('../web/content/stage17-unit05.json', import.meta.url)));
+  const key = JSON.parse(fs.readFileSync(new URL('../server/private/stage17-unit05.tests.json', import.meta.url))).papers;
+  const q = key.A.find(x => x.type === 'steps'); assert.ok(q, 'Unit 5 paper A has a steps question');
+  const p = pub.tests.A.find(x => x.id === q.id);
+  for (const k of ['answer', 'methods', 'traps', 'model']) assert.equal(p[k], undefined, `public paper leaks ${k}`);
+  assert.equal(G.grade(q, { w: [], v: String(q.answer) }).frac, 1, 'right answer, no working: full marks');
+  const via = q.methods[q.methods.length - 1];   // the longer method: interior angle first
+  assert.equal(G.grade(q, { w: via.map(v => `${v}`), v: String(q.answer) }).ok, true);
+  const t = q.traps[0], g = G.grade(q, { w: [`180 - ${180 - t.v} = ${t.v}`], v: String(t.v) });
+  assert.equal(g.ok, false); assert.ok(g.frac > 0 && g.frac < 1, 'method marks for the right first step'); assert.equal(g.fb[0], t.fb);
+  assert.equal(G.scoreTest([q], { [q.id]: { w: [], v: '1' } }).auto, 0);
+});

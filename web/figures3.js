@@ -16,23 +16,28 @@
     const ox = box[0] + ((box[2] - box[0]) - (x1 - x0) * sc) / 2, oy = box[3] - ((box[3] - box[1]) - (y1 - y0) * sc) / 2;
     return p => [ox + (p[0] - x0) * sc, oy - (p[1] - y0) * sc];
   }
-  const angleArc = (P, A, B, r, lab, right) => { // arc at P between rays to A and B
+  const angleArc = (P, A, B, r, lab, right, col) => { // arc at P between rays to A and B
     const a1 = Math.atan2(A[1] - P[1], A[0] - P[0]), a2 = Math.atan2(B[1] - P[1], B[0] - P[0]);
     let d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
     if (right) { const u = [Math.cos(a1), Math.sin(a1)], v = [Math.cos(a2), Math.sin(a2)], k = 14;
       return `<path d="M${P[0] + u[0] * k} ${P[1] + u[1] * k} L${P[0] + (u[0] + v[0]) * k} ${P[1] + (u[1] + v[1]) * k} L${P[0] + v[0] * k} ${P[1] + v[1] * k}" fill="none" stroke="${INK}" stroke-width="1.5"/>`; }
     const s = [P[0] + r * Math.cos(a1), P[1] + r * Math.sin(a1)], e = [P[0] + r * Math.cos(a1 + d), P[1] + r * Math.sin(a1 + d)], mid = a1 + d / 2;
-    return `<path d="M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${e[0].toFixed(1)} ${e[1].toFixed(1)}" fill="none" stroke="${BLUE}" stroke-width="1.8"/>` + (lab ? (() => { const hw = String(lab).length * 4.1, dd = r + 9 + hw * Math.abs(Math.cos(mid)) + 8 * Math.abs(Math.sin(mid)); return T(P[0] + dd * Math.cos(mid), P[1] + dd * Math.sin(mid), lab, { size: 14, fill: BLUE, bold: true }); })() : '');
+    return `<path d="M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${e[0].toFixed(1)} ${e[1].toFixed(1)}" fill="none" stroke="${col || BLUE}" stroke-width="${col ? 3.2 : 1.8}"/>` + (lab ? (() => { const hw = String(lab).length * 4.1, dd = r + 9 + hw * Math.abs(Math.cos(mid)) + 8 * Math.abs(Math.sin(mid)); return T(P[0] + dd * Math.cos(mid), P[1] + dd * Math.sin(mid), lab, { size: 14, fill: col || BLUE, bold: true }); })() : '');
   };
 
   // polygon from points (y up); o.v vertex labels, o.s side labels (side i joins point i and i+1), o.ang angle labels, o.right [i…] right angles, o.fill
   F.shape = (o) => {
-    const pts = o.pts || [[0, 0], [4, 0], [0, 3]], n = pts.length, map = fit(pts, o.box || (o.note ? [70, 36, 410, 252] : [70, 40, 410, 280])), P = pts.map(map);
+    // o.ext = { side: [i, j], v: 'D', ang: 'x' }: side i→j carried on past j to a point D, with the exterior angle at j marked outside the shape
+    // o.hl = vertex index: that angle drawn thick in red (to show which angle a learner has found)
+    const pts = o.pts || [[0, 0], [4, 0], [0, 3]], n = pts.length;
+    const ex = o.ext && (() => { const [i, j] = o.ext.side, a = pts[i], b = pts[j], k = o.ext.k != null ? o.ext.k : [(j + 1) % n, (j + n - 1) % n].find(t => t !== i); return { j, k, d: [b[0] + (b[0] - a[0]) * 0.55, b[1] + (b[1] - a[1]) * 0.55] }; })();
+    const map = fit(ex ? pts.concat([ex.d]) : pts, o.box || (o.note ? [70, 36, 410, 252] : [70, 40, 410, 280])), P = pts.map(map);
     const cx = P.reduce((a, p) => a + p[0], 0) / n, cy = P.reduce((a, p) => a + p[1], 0) / n;
     const inside = q => { let c = false; for (let i = 0, j = n - 1; i < n; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > q[1]) !== (yj > q[1]) && q[0] < (xj - xi) * (q[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
     let s = `<polygon points="${P.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${o.fill || FILL}" stroke="${INK}" stroke-width="2.4"/>`;
     (o.s || []).forEach((lab, i) => { if (!lab) return; const a = P[i], b = P[(i + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl; if (inside([mx + nx * 6, my + ny * 6])) { nx = -nx; ny = -ny; } const hw = String(lab).length * 4.4, off = 10 + hw * Math.abs(nx) + 9 * Math.abs(ny); s += T(Math.min(476 - hw, Math.max(4 + hw, mx + nx * off)), Math.min(312, Math.max(10, my + ny * off)), lab, { size: 15, bold: true }); });
-    (o.ang || []).forEach((lab, i) => { if (!lab && !(o.right || []).includes(i)) return; s += angleArc(P[i], P[(i + n - 1) % n], P[(i + 1) % n], 26, lab, (o.right || []).includes(i)); });
+    if (ex) { const D = map(ex.d); s += L(P[ex.j][0], P[ex.j][1], D[0], D[1], { w: 2.4 }); s += angleArc(P[ex.j], D, P[ex.k], 30, o.ext.ang || ''); if (o.ext.v) { const dx = D[0] - P[ex.j][0], dy = D[1] - P[ex.j][1], dl = Math.hypot(dx, dy) || 1; s += T(D[0] + dx / dl * 16, D[1] + dy / dl * 16, o.ext.v, { bold: true, italic: true, size: 16 }); } }
+    (o.ang || []).forEach((lab, i) => { if (!lab && !(o.right || []).includes(i) && o.hl !== i) return; s += angleArc(P[i], P[(i + n - 1) % n], P[(i + 1) % n], 26, lab, (o.right || []).includes(i), o.hl === i ? RED : null); });
     (o.right || []).forEach(i => { if (!(o.ang || [])[i]) s += angleArc(P[i], P[(i + n - 1) % n], P[(i + 1) % n], 26, '', true); });
     (o.v || []).forEach((lab, i) => { if (!lab) return; const dx = P[i][0] - cx, dy = P[i][1] - cy, d = Math.hypot(dx, dy) || 1; s += T(P[i][0] + dx / d * 18, P[i][1] + dy / d * 18, lab, { bold: true, italic: true, size: 16 }); });
     (o.ticks || []).forEach((k, i) => { if (!k) return; const a = P[i], b = P[(i + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, ang = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2; for (let j = 0; j < k; j++) { const off = (j - (k - 1) / 2) * 6, ux = Math.cos(ang - Math.PI / 2) * off, uy = Math.sin(ang - Math.PI / 2) * off; s += L(mx + ux - Math.cos(ang) * 7, my + uy - Math.sin(ang) * 7, mx + ux + Math.cos(ang) * 7, my + uy + Math.sin(ang) * 7, { w: 1.6 }); } });

@@ -120,6 +120,14 @@ def X(prompt, expr, d="M", o="O1", vars="x", lhs=None, must=None, mustNot=None, 
     return Q.base("expr", prompt, d, o, skill, expr=model, chk=plain(expr) if show and plain(show) != plain(expr) else None, vars=vars, lhs=lhs, must=must, mustNot=mustNot, show=show or expr, reason=reason, hint=hint, formFb=formFb, **kw)
 
 
+def ST(prompt, ans, methods, model, d="H", o="O1", unit="°", traps=(), why=None, reason="", hint="", skill="Problem solving", **kw):
+    """Show your working (see maths_notes_v4.kit4.steps): methods = values a right line of working reaches, one list per method"""
+    q = Q.base("steps", prompt, d, o, skill, answer=ans, unit=unit, tol=kw.pop("tol", 0), methods=[list(m) for m in methods], model=list(model), lines=kw.pop("lines", 3), reason=reason, hint=hint, **kw)
+    if traps: q["traps"] = [dict({"v": t[0], "fb": t[1]}, **({"fig": t[2]} if len(t) > 2 else {})) for t in traps]
+    if why: q["why"] = {"prompt": why[0], "options": list(why[1]), "ok": why[2]}
+    return q
+
+
 def MC(prompt, right, wrongs, d="M", o="O1", reason="", hint="", skill="Reasoning", **kw):
     q = Q.base("mcq", prompt, d, o, skill, reason=reason, hint=hint, **kw)
     q["_mc"] = (right, [(w, "") if isinstance(w, str) else w for w in wrongs])

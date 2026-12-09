@@ -2486,6 +2486,19 @@ body:has(.isle-sea){overflow-x:hidden}
 .pl-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 6px;vertical-align:middle}
 .pl-q{margin:8px 0 16px}
 .pl-lowp{color:var(--t-B4471F,#B4471F)}
+/* show your working (steps questions) */
+.stepsbox{display:grid;gap:8px;margin-top:10px;padding:12px 14px;border:1.5px solid var(--l-E0E0E0,#E0E0E0);border-radius:6px;background:var(--b-FFFFFF,#FFFFFF)}
+.stepl{margin:0;padding-left:26px;display:grid;gap:8px}
+.stepl li::marker{color:var(--t-7E7E7E,#7E7E7E);font-weight:700}
+.stepadd{justify-self:start}
+.stepr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.stepr select{max-width:100%}
+.stepfin{max-width:160px}
+.stepl li{min-width:0}
+.stepl .mxbox,.stepl .mqbox{max-width:100%;box-sizing:border-box}
+.stepsbox{min-width:0;overflow-wrap:anywhere}
+.stepsbox>*{min-width:0}
+.stepr select{flex:1 1 200px;width:auto;min-width:0}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
