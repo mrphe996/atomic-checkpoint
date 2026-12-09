@@ -296,3 +296,15 @@ def frac_rows(n, d, label=None, total=None):
 def frac_of(a, b, N):
     """a/b of N: N in b equal parts, a of them shaded"""
     return {"kind": "bars", "rows": [{"segs": [dict({"t": "?" if i < a else "", "w": 1}, **({"c": 0} if i < a else {"fill": "#fff"})) for i in range(b)], "total": str(N)}]}
+
+
+def reg_pts(n, r=3, rot=90):
+    """regular n-gon corners (first corner at the top)"""
+    from math import cos, sin, radians
+    return [[round(r * cos(radians(rot + 360 * i / n)), 3), round(r * sin(radians(rot + 360 * i / n)), 3)] for i in range(n)]
+
+
+def tri_sides(ab, bc, ca):
+    """triangle A(0,0), B(ab,0), C with BC = bc and CA = ca"""
+    x = (ab * ab + ca * ca - bc * bc) / (2 * ab); y = max(0.0, ca * ca - x * x) ** 0.5
+    return [[0, 0], [ab, 0], [round(x, 3), round(y, 3)]]

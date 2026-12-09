@@ -425,3 +425,90 @@ NOTES[(8, "8.4")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): the shapes themselves (accurate regular polygons, no symmetry lines drawn –
+# finding them is the task), circles with radius or diameter, pairs of shapes for congruence, 3D solids with hidden edges dashed.
+# =====================================================================================================
+from maths_notes_v4.kit4 import add_figs, reg_pts, tri_pts, tri_sides
+SH = lambda pts, **k: dict({"kind": "shape", "pts": pts}, **k)
+REG = lambda n, **k: SH(reg_pts(n), **k)
+SQ = SH([[0, 0], [4, 0], [4, 4], [0, 4]], right=[0, 1, 2, 3])
+RECT = lambda w=6, h=3.5, **k: SH([[0, 0], [w, 0], [w, h], [0, h]], right=[0, 1, 2, 3], **k)
+ISO = SH([[0, 0], [6, 0], [3, 5]], ticks=[0, 1, 1])
+PARA = SH([[0, 0], [6, 0], [7.5, 3], [1.5, 3]])
+KITE = SH([[0, 0], [2.5, 2], [0, 6], [-2.5, 2]])
+STAR = SH([[round(c * (3 if i % 2 == 0 else 1.2), 3) for c in p] for i, p in enumerate(reg_pts(10, 1))])
+CIRC = lambda **k: dict({"kind": "circle"}, **k)
+ROW = lambda items, caps=None: dict({"kind": "row", "items": items}, **({"caps": caps} if caps else {}))
+TRIL = lambda v, s=None, ang=None, pts=None: SH(pts or [[0, 0], [6, 0], [2.2, 3.6]], v=v, **({"s": s} if s else {}), **({"ang": ang} if ang else {}))
+S3 = lambda shape, n=4, label=None: dict({"kind": "solid3", "shape": shape, "n": n}, **({"label": label} if label else {}))
+CUBOID = {"kind": "solid", "solid": "cuboid"}
+add_figs(NOTES, {
+    "m7u08s1r01": SQ, "m7u08s1r02": SQ, "m7u08s1r03": ISO, "m7u08s1r04": ISO, "m7u08s1r05": REG(8), "m7u08s1r06": PARA, "m7u08s1r08": REG(10),
+    "m7u08s1p03": REG(3), "m7u08s1p07": STAR, "m7u08s1p05": CIRC(),
+    "m7u08s1m01": RECT(), "m7u08s1m02": REG(3), "m7u08s1m03": KITE, "m7u08s1m04": PARA, "m7u08s1m05": REG(6),
+    "m7u08s2r01": CIRC(d="18 cm"), "m7u08s2r03": REG(8), "m7u08s2r04": REG(5), "m7u08s2r07": REG(5, s=["4.2 cm"] + [""] * 4), "m7u08s2r08": CIRC(),
+    "m7u08s2p04": SH(tri_pts(70, 70), ang=["70°", "70°", "40°"]), "m7u08s2p05": ROW([CIRC(r="3 cm"), CIRC(r="3 cm")]), "m7u08s2p06": CIRC(d="diameter"),
+    "m7u08s2p08": ROW([SQ, SH([[0, 0], [4, 0], [5.5, 3], [1.5, 3]])], ["square", "rhombus"]),
+    "m7u08s2m01": CIRC(r="4.5 cm"), "m7u08s2m02": REG(10), "m7u08s2m03": REG(6), "m7u08s2m05": REG(6, s=["3 cm"] + [""] * 5),
+    "m7u08s3r01": ROW([TRIL([]), TRIL([], pts=[[0, 3.6], [6, 3.6], [2.2, 0]])]), "m7u08s3r02": ROW([CIRC(r="3 cm"), CIRC(d="6 cm")]),
+    "m7u08s3r03": ROW([TRIL(["A", "B", "C"], ["8 cm", "", ""]), TRIL(["E", "F", "G"], ["?", "", ""])], ["ABCD", "EFGH"]) if False else ROW([SH([[0, 0], [6, 0], [7, 3], [1, 3.5]], v=["A", "B", "C", "D"], s=["8 cm", "", "", ""]), SH([[0, 0], [6, 0], [7, 3], [1, 3.5]], v=["E", "F", "G", "H"], s=["?", "", "", ""])], ["ABCD", "EFGH"]),
+    "m7u08s3r04": ROW([SH([[0, 0], [6, 0], [7, 3], [1, 3.5]], v=["A", "B", "C", "D"], ang=["", "", "110°", ""]), SH([[0, 0], [6, 0], [7, 3], [1, 3.5]], v=["E", "F", "G", "H"], ang=["", "", "?", ""])]),
+    "m7u08s3r05": ROW([SH([[0, 0], [2, 0], [2, 2], [0, 2]], s=["2 cm", "", "", ""]), SH([[0, 0], [3, 0], [3, 3], [0, 3]], s=["3 cm", "", "", ""])]),
+    "m7u08s3r06": ROW([TRIL(["J", "K", "L"], ["", "6.5 cm", ""]), TRIL(["U", "V", "W"], ["", "?", ""])]),
+    "m7u08s3r07": ROW([TRIL([]), TRIL([], pts=[[0, 0], [0, 6], [3.6, 2.2]])], ["shape", "after a rotation"]),
+    "m7u08s3r08": ROW([TRIL(["A", "B", "C"], ang=["40°", "85°", ""], pts=tri_pts(40, 85)), TRIL(["D", "E", "F"], ang=["", "", "?"], pts=tri_pts(40, 85))]),
+    "m7u08s3p01": ROW([TRIL([], ["5", "6", "7"], pts=tri_sides(5, 6, 7)), TRIL([], ["7", "5", "6"], pts=tri_sides(7, 5, 6)), TRIL([], ["5", "6", "8"], pts=tri_sides(5, 6, 8))], ["P", "Q", "R"]),
+    "m7u08s3p03": ROW([RECT(6, 4, s=["6 cm", "4 cm", "", ""]), RECT(8, 3, s=["8 cm", "3 cm", "", ""])]),
+    "m7u08s3p04": ROW([SH([[0, 0], [2.5, 2], [0, 7], [-2.5, 2]], v=["A", "B", "C", "D"], s=["3 cm", "7 cm", "", ""]), SH([[0, 0], [2.5, 2], [0, 7], [-2.5, 2]], v=["P", "Q", "R", "S"])]),
+    "m7u08s3p05": ROW([TRIL([], ang=["40°", "60°", "80°"], pts=tri_pts(40, 60, 4)), TRIL([], ang=["40°", "60°", "80°"], pts=tri_pts(40, 60, 8))]),
+    "m7u08s3p07": ROW([TRIL(["A", "B", "C"]), TRIL(["X", "Y", "Z"])]),
+    "m7u08s3p08": ROW([TRIL([]), TRIL([], pts=[[6, 0], [0, 0], [3.8, 3.6]])], ["shape", "its reflection"]),
+    "m7u08s3a01": RECT(6, 4, s=["6 cm", "4 cm", "", ""]), "m7u08s3a02": SQ,
+    "m7u08s3m01": ROW([TRIL([], pts=tri_pts(50, 60, 4)), TRIL([], pts=tri_pts(50, 60, 8))]),
+    "m7u08s3m02": ROW([TRIL(["P", "Q", "R"], ["4 cm", "", ""]), TRIL(["L", "M", "N"], ["?", "", ""])]),
+    "m7u08s3m03": ROW([TRIL(["P", "Q", "R"], ang=["", "", "35°"], pts=tri_pts(60, 85)), TRIL(["L", "M", "N"], ang=["", "", "?"], pts=tri_pts(60, 85))]),
+    "m7u08s3m04": ROW([TRIL([]), TRIL([], pts=[[0, 0], [0, 6], [3.6, 2.2]])]),
+    "m7u08s3m05": ROW([RECT(5, 2), RECT(2, 5)]),
+    "m7u08s3m06": ROW([TRIL(["A", "B", "C"], ang=["90°", "30°", ""], pts=tri_pts(90, 30)), TRIL(["D", "E", "F"], ang=["", "", "?"], pts=tri_pts(90, 30))]),
+    "m7u08s4r01": CUBOID, "m7u08s4r02": {"kind": "solid", "solid": "cuboid", "labels": {"a": "", "b": "", "c": ""}}, "m7u08s4r03": S3("prism", 3), "m7u08s4r04": S3("pyramid", 3),
+    "m7u08s4r06": {"kind": "solid", "solid": "cuboid"}, "m7u08s4p01": S3("prism", 6), "m7u08s4p02": S3("pyramid", 6), "m7u08s4p07": S3("prism", 5),
+    "m7u08s4p06": ROW([S3("prism", 5), S3("pyramid", 5)], ["prism", "pyramid"]), "m7u08s4a03": S3("cylinder"), "m7u08s4m01": CUBOID, "m7u08s4m02": S3("pyramid", 3),
+    "m7u08s4m03": S3("pyramid", 4), "m7u08s4m04": S3("sphere"), "m7u08s4m05": S3("pyramid", 4),
+})
+
+_NAMES = {3: "triangle", 4: "quadrilateral", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon", 10: "decagon"}
+
+
+def test_pic(q):
+    import re
+    p = q["prompt"]
+    m = re.search(r"Triangles ABC and (\w)(\w)(\w) are congruent\. AB = (\d+) cm and BC = (\d+) cm\. How long is (\w\w)", p)
+    if m: return ROW([TRIL(["A", "B", "C"], [f"{m[4]} cm", f"{m[5]} cm", ""]), TRIL([m[1], m[2], m[3]], ["?", "", ""])])
+    m = re.search(r"Triangles ABC and (\w)(\w)(\w) are congruent\. Angle B = (\d+)°", p)
+    if m: return ROW([TRIL(["A", "B", "C"], ang=["", f"{m[4]}°", ""]), TRIL([m[1], m[2], m[3]], ang=["", "?", ""])])
+    m = re.search(r"Triangle ABC is congruent to triangle PQR.*AB = (\d+) cm, BC = (\d+) cm, CA = (\d+) cm", p)
+    if m: a, b, c = map(int, m.groups()); return ROW([TRIL(["A", "B", "C"], [f"{a} cm", f"{b} cm", f"{c} cm"], pts=tri_sides(a, b, c)), TRIL(["P", "Q", "R"], pts=tri_sides(a, b, c))])
+    m = re.search(r"name of a polygon with (\d+) sides", p)
+    if m: return REG(int(m[1]))
+    m = re.search(r"Two squares are congruent\. One has a perimeter of (\d+) cm", p)
+    if m: return ROW([SH([[0, 0], [4, 0], [4, 4], [0, 4]], right=[0, 1, 2, 3], note=f"P = {m[1]} cm"), SH([[0, 0], [4, 0], [4, 4], [0, 4]], s=["?", "", "", ""], right=[0, 1, 2, 3])])
+    m = re.search(r"tetrahedron", p)
+    if m: return S3("pyramid", 3)
+    m = re.search(r"regular (\w+) has a perimeter of (\d+) cm", p)
+    if m:
+        n = {v: k for k, v in _NAMES.items()}.get(m[1])
+        if n: return REG(n, s=["?"] + [""] * (n - 1), note=f"Perimeter = {m[2]} cm")
+    m = re.search(r"pyramid has a base with (\d+) sides", p)
+    if m: return S3("pyramid", int(m[1]))
+    m = re.search(r"Two circles of radius (\d+) cm touch in a row inside a rectangle", p)
+    if m: return ROW([CIRC(r=f"{m[1]} cm"), CIRC(r=f"{m[1]} cm")], ["", ""])
+    m = re.search(r"round table has a diameter of (\d+) cm", p)
+    if m: return CIRC(d=f"table: {m[1]} cm")
+    if re.search(r"rectangle has 2 lines of symmetry", p): return RECT()
+    if re.search(r"regular and an irregular hexagon", p): return ROW([REG(6), SH([[0, 0], [4, 0], [6, 2], [5, 5], [1, 5], [-1, 2]])], ["regular", "irregular"])
+    if re.search(r"two squares are congruent only if", p): return ROW([SH([[0, 0], [2, 0], [2, 2], [0, 2]]), SH([[0, 0], [3, 0], [3, 3], [0, 3]])])
+    if re.search(r"edges does a cuboid", p): return CUBOID
+    if re.search(r"isosceles triangle", p): return ISO
+    return None

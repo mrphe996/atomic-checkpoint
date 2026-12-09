@@ -241,4 +241,29 @@
     if (o.side) s += T(x0 - 14, y0 + B * rh / 2, o.side, { size: 15, bold: true, fill: '#B4471F', anchor: 'end' });
     return { svg: W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 260"'), a: {} };
   };
+  // Several figures side by side: o.items [{ kind, ... }] (each drawn by its own kind and scaled into its slot), o.caps [captions]
+  F.row = (o) => {
+    const it = o.items || [], n = it.length || 1, w = 480 / n; let s = '';
+    it.forEach((f, i) => { const g = F[f.kind] ? F[f.kind](f) : { svg: '' }, vb = (g.svg.match(/viewBox="([^"]+)"/) || [, '0 0 480 320'])[1], inner = g.svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/font-size="([\d.]+)"/g, (m, v) => `font-size="${(v * Math.min(n, 2.2)).toFixed(1)}"`).replace(/stroke-width="([\d.]+)"/g, (m, v) => `stroke-width="${(v * Math.min(n, 2) * 0.8).toFixed(2)}"`);   // text and lines stay readable when the item is shrunk
+      s += `<svg x="${i * w}" y="0" width="${w}" height="${o.caps ? 290 : 320}" viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+      if (o.caps && o.caps[i]) s += T(i * w + w / 2, 306, o.caps[i], { size: 15, bold: true }); });
+    return { svg: W(s), a: {} };
+  };
+  // 3D solids in oblique view: o.shape 'prism' | 'pyramid' | 'cone' | 'sphere' | 'cylinder', o.n sides of the base; back edges dashed
+  F.solid3 = (o) => {
+    const k = o.shape || 'prism', n = o.n || 6, cx = 240, cy = 236, R = 120, sq = 0.34, H = 150; let s = '';
+    const base = Array.from({ length: n }, (_, i) => { const t = Math.PI / 2 + Math.PI / n + 0.35 + i * 2 * Math.PI / n; return [cx + R * Math.cos(t), cy + R * sq * Math.sin(t), Math.sin(t)]; });
+    const ln = (a, b, back) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${back ? '#8A94A6' : INK}" stroke-width="${back ? 1.5 : 2.4}"${back ? ' stroke-dasharray="5 4"' : ''}/>`;
+    const xs = base.map(p => p[0]), ext = new Set([xs.indexOf(Math.min(...xs)), xs.indexOf(Math.max(...xs))]), hidV = i => base[i][2] < -0.01 && !ext.has(i);   // the outline corners are always seen
+    const backEdge = (i) => base[i][2] < -0.01 && base[(i + 1) % n][2] < 0.01 || base[i][2] < 0.01 && base[(i + 1) % n][2] < -0.01;
+    if (k === 'sphere') s += `<circle cx="${cx}" cy="160" r="120" fill="#DCE8FB" stroke="${INK}" stroke-width="2.4"/><ellipse cx="${cx}" cy="160" rx="120" ry="36" fill="none" stroke="#8A94A6" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    else if (k === 'cone' || k === 'cylinder') { const top = k === 'cone' ? `<path d="M${cx - R} ${cy} L${cx} ${cy - H - 40} L${cx + R} ${cy}" fill="#DCE8FB" stroke="${INK}" stroke-width="2.4"/>` : `<rect x="${cx - R}" y="${cy - H}" width="${2 * R}" height="${H}" fill="#DCE8FB" stroke="none"/><line x1="${cx - R}" y1="${cy - H}" x2="${cx - R}" y2="${cy}" stroke="${INK}" stroke-width="2.4"/><line x1="${cx + R}" y1="${cy - H}" x2="${cx + R}" y2="${cy}" stroke="${INK}" stroke-width="2.4"/><ellipse cx="${cx}" cy="${cy - H}" rx="${R}" ry="${R * sq}" fill="#C7D9F5" stroke="${INK}" stroke-width="2.4"/>`;
+      s += top + `<path d="M${cx - R} ${cy} A${R} ${R * sq} 0 0 0 ${cx + R} ${cy}" fill="#DCE8FB" stroke="${INK}" stroke-width="2.4"/><path d="M${cx - R} ${cy} A${R} ${R * sq} 0 0 1 ${cx + R} ${cy}" fill="none" stroke="#8A94A6" stroke-width="1.5" stroke-dasharray="5 4"/>`; }
+    else if (k === 'pyramid') { const ap = [cx, cy - H - 30]; s += `<polygon points="${base.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')} " fill="#DCE8FB" stroke="none"/>`;
+      base.forEach((p, i) => { s += ln(p, base[(i + 1) % n], backEdge(i)) + ln(p, ap, hidV(i)); }); }
+    else { const top = base.map(p => [p[0], p[1] - H, p[2]]); s += `<polygon points="${top.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="#C7D9F5" stroke="none"/>`;
+      base.forEach((p, i) => { s += ln(p, base[(i + 1) % n], backEdge(i)) + ln(top[i], top[(i + 1) % n], false) + ln(p, top[i], hidV(i)); }); }
+    if (o.label) s += T(240, 306, o.label, { size: 15, bold: true });
+    return { svg: W(s), a: {} };
+  };
 })();
