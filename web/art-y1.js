@@ -19,4 +19,5 @@
   add('dice', () => `<rect x="18" y="18" width="84" height="84" rx="14" fill="#fff" ${O}/>` + [[40, 40], [80, 40], [60, 60], [40, 80], [80, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#2B2F38"/>`).join(''));
   add('grapes', () => `<path d="M60 14v18M60 20q14-10 22 0" fill="none" ${O}/>` + [[44, 44], [76, 44], [60, 48], [50, 66], [70, 66], [60, 86]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="14" fill="#8E5BD0" ${O}/>`).join(''));
   add('cherry', () => `<path d="M40 76q4-44 36-58M80 80q-2-34-4-62" fill="none" ${O}/><circle cx="38" cy="86" r="20" fill="#E5484D" ${O}/><circle cx="82" cy="90" r="20" fill="#E5484D" ${O}/>`);
+  add('jug', () => `<path d="M34 24h44l8 10v58q0 10-10 10H40q-10 0-10-10V34z" fill="#EAF4FB" ${O}/><path d="M32 52h52v38q0 10-10 10H42q-10 0-10-10z" fill="#7CC4EE"/><path d="M86 44q22 0 22 18t-22 18" fill="none" ${O}/><path d="M34 24h44l8 10v58q0 10-10 10H40q-10 0-10-10V34z" fill="none" ${O}/>`);
 })();

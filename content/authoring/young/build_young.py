@@ -3,7 +3,7 @@
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import science, maths, maths_book, bookkit
-BOOK = {11: 1}   # course key → stage: rebuilt on the Learner's Book (maths_book.py); the tap room plays its practice
+BOOK = {11: 1, 12: 2}   # course key → stage: rebuilt on the Learner's Book (maths_book.py); the tap room plays its practice
 NAMES = bookkit.art_names() if BOOK else set()
 SRC = os.path.join(HERE, "..", "..", "src")
 which = sys.argv[1:] or ["1", "2", "11", "12"]

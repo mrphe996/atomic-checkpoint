@@ -28,13 +28,13 @@ with sync_playwright() as p:
     ok(pg.query_selector('.readq') is not None and pg.query_selector('input[type=text], .mqf') is None, 'Y7 Practice questions can be read aloud and never need typing')
     # every new unit: tap-only, word bank, two picture questions in Core, 15-question tests on the server only
     st = pg.evaluate("""(async()=>{ const out={units:0,typing:0,vocab:0,core:0,keys:0}; const TAP=['mcq','multi','grid','match','order'];
-      for (const [k,n] of [[1,6],[2,6],[11,16],[12,8]]) for (let i=1;i<=n;i++) { const u = await fetch(`content/stage${k}-unit${String(i).padStart(2,'0')}.json`).then(r=>r.json()); out.units++;
+      for (const [k,n] of [[1,6],[2,6],[11,16],[12,15]]) for (let i=1;i<=n;i++) { const u = await fetch(`content/stage${k}-unit${String(i).padStart(2,'0')}.json`).then(r=>r.json()); out.units++;
         if (u.tests && (u.tests.A||[]).some(q=>q.options && q.options.some(o=>'ok' in o))) out.keys++;
         u.sections.forEach(s=>{ [...s.req,...s.prac,...s.adv,...(s.more||[]),...s.stops.map(x=>x.q)].forEach(q=>{ if(!TAP.includes(q.type)) out.typing++; });
           if ((s.vocab||[]).length>=3) out.vocab++; if (s.req.filter(q=>q.fig||q.pic||['grid','match','order'].includes(q.type)||(q.options||[]).some(o=>o.e)).length>=2) out.core++; }); }
       return out; })()""")
-    ok(st['units'] == 36 and st['typing'] == 0, f"Y8 All 36 units ({st['units']}) are tap-only ({st['typing']} typed questions)")
-    ok(st['vocab'] == 71 and st['core'] == 71, f"Y9 Every lesson has a word bank ({st['vocab']}/71) and picture questions in Core ({st['core']}/71)")
+    ok(st['units'] == 43 and st['typing'] == 0, f"Y8 All 43 units ({st['units']}) are tap-only ({st['typing']} typed questions)")
+    ok(st['vocab'] == 85 and st['core'] == 85, f"Y9 Every lesson has a word bank ({st['vocab']}/85) and picture questions in Core ({st['core']}/85)")
     ok(st['keys'] == 0, 'Y10 Unit Test answers are not sent to the browser')
     # Mathematics Stage 1: the clock lesson
     pg.evaluate("(async()=>{ await Core.switchStage(11); await Core.switchUnit(8); location.hash='profile'; })()"); pg.wait_for_timeout(2500); pg.click('#simAll'); pg.wait_for_timeout(800)
@@ -43,9 +43,9 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='ex-8-1'"); pg.wait_for_timeout(1800)
     ok(pg.query_selector('.qcard .opt, .tp-q') is not None and pg.query_selector('.mqf, input[type=text]') is None, 'Y12 Maths Stage 1 practice is tap-only (no keypad)')
     ok(pg.query_selector('#lv-more') is None and not any(s['more'] for s in pg.evaluate("Core.C.sections.map(s => ({more: (s.more||[]).length}))")), 'Y12b Stages 1–5 have no More practice (Extra) level')
-    pg.evaluate("(async()=>{ await Core.switchStage(12); await Core.switchUnit(3); location.hash='u-3'; })()"); pg.wait_for_timeout(2500)
-    ok('Multiplication' in pg.evaluate('document.body.innerText') and pg.query_selector('a[href="#gm-3-1"]') is not None, 'Y13 Maths Stage 2 unit page opens with its word games')
-    pg.set_viewport_size({'width': 390, 'height': 844}); pg.evaluate("location.hash='v-3-1'"); pg.wait_for_timeout(1800)
+    pg.evaluate("(async()=>{ await Core.switchStage(12); await Core.switchUnit(5); location.hash='u-5'; })()"); pg.wait_for_timeout(2500)
+    ok('Multiplication' in pg.evaluate('document.body.innerText') and pg.query_selector('a[href="#gm-5-1"]') is not None, 'Y13 Maths Stage 2 unit page opens with its word games')
+    pg.set_viewport_size({'width': 390, 'height': 844}); pg.evaluate("location.hash='v-5-1'"); pg.wait_for_timeout(1800)
     ok(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), 'Y14 Picture lessons fit a phone screen')
     pg.set_viewport_size({'width': 1280, 'height': 900}); pg.evaluate("location.hash='home'"); pg.wait_for_timeout(1500)
     ok(all(pg.query_selector(f'#stageSwitch [data-stage="{g}"]') is not None for g in (1, 2, 11, 12)), 'Y15 The course switcher lists Stage 1 and Stage 2 Science and Mathematics')

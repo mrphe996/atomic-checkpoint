@@ -19,7 +19,8 @@ M.PETS = PETS = [("dogs", "@dog"), ("cats", "@cat"), ("fish", "@fish"), ("rabbit
 EMO = {"🐦": "@bird", "🎈": "@balloon", "🐸": "@frog", "🦋": "@butterfly", "🍪": "@cookie", "🐞": "@ladybird", "✏️": "@pencil", "🪱": "@worm", "🐍": "@snake", "🎀": "@ribbon", "🟦": "@sqblue", "📅": "@calendar",
        "🔴": "@dotred", "🔵": "@dotblue", "⭐": "@star", "🌙": "@moon", "🍎": "@apple", "🍌": "@banana", "🐶": "@dog", "🐱": "@cat", "🐭": "@mouse", "🔺": "@trired", "🟢": "@dotgreen", "🟡": "@dotyellow", "🌸": "@flower",
        "🍃": "@leaf", "🟣": "@dotpurple", "🟠": "@dotorange", "⚫": "@dotblack", "🔟": "@tenrod", "🧦": "@socks", "🖐️": "@hands", "👜": "@bag", "👍": "@symtick", "👎": "@symcross",
-       "🛏️": "@bed", "🛏": "@bed", "🪶": "@feather", "🍝": "@noodles", "🐰": "@rabbit", "🍒": "@cherry", "🟥": "@sqred", "⚽": "@ball", "🐟": "@fish", "⏰": "@clock", "🎲": "@dice", "🍅": "@tomato", "🍓": "@strawberry", "🐘": "@elephant", "📦": "@box", "🍇": "@grapes"}
+       "🛏️": "@bed", "🛏": "@bed", "🪶": "@feather", "🍝": "@noodles", "🐰": "@rabbit", "🍒": "@cherry", "🟥": "@sqred", "⚽": "@ball", "🐟": "@fish", "⏰": "@clock", "🎲": "@dice", "🍅": "@tomato", "🍓": "@strawberry", "🐘": "@elephant", "📦": "@box", "🍇": "@grapes",
+       "🏊": "@swim", "🐕": "@dog", "👉": "@sympoint", "👟": "@shoes", "🚌": "@bus", "🥄": "@spoon", "🪥": "@teeth", "🫗": "@jug"}
 PICTO = re.compile("[\U0001F000-\U0001FAFF☀-➿⬅-⭕⌚⌛⏩-⏺️]")
 
 

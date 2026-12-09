@@ -80853,9 +80853,105 @@
     "1.1-k2": 83.06
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "1.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u01s1k01",
+      "type": "mcq",
+      "prompt": "Each @tenrod is ten and each @dotyellow is one. What number is shown?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@tenrod",
+         3
+        ],
+        [
+         "@dotyellow",
+         4
+        ]
+       ],
+       "per": 10,
+       "size": 30
+      },
+      "options": [
+       {
+        "t": "34",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "35",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "43",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Each @tenrod is ten and each @dotyellow is one. What number is shown?"
+      }
+     }
+    },
+    {
+     "id": "1.1-k2",
+     "t": 2,
+     "after": 2,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u01s1k02",
+      "type": "mcq",
+      "prompt": "What is 10 more than 52?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "42",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "53",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "62",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What is 10 more than 52?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 1.1: Tens and ones"
   },
-  "1.2": {
+  "1.3": {
    "src": "media/mv/s2/1-2.mp4",
    "poster": "media/mv/s2/1-2_poster.jpg",
    "srt": "media/mv/s2/1-2.srt",
@@ -81027,9 +81123,85 @@
     "1.2-k2": 79.01
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "1.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u01s3k01",
+      "type": "mcq",
+      "prompt": "Which is larger: 48 or 52?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "48",
+        "ok": false,
+        "fb": "4 tens is less than 5 tens."
+       },
+       {
+        "t": "52",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which is larger: 48 or 52?"
+      }
+     }
+    },
+    {
+     "id": "1.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u01s3k02",
+      "type": "mcq",
+      "prompt": "What comes next? 5, 10, 15, 20, ?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "21",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "25",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "30",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What comes next? 5, 10, 15, 20, ?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 1.2: Order and count in steps"
   },
-  "2.1": {
+  "10.1": {
    "src": "media/mv/s2/2-1.mp4",
    "poster": "media/mv/s2/2-1_poster.jpg",
    "srt": "media/mv/s2/2-1.srt",
@@ -81209,9 +81381,90 @@
     "2.1-k2": 78.31
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "2.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u10s1k01",
+      "type": "mcq",
+      "prompt": "23 + 14 = ?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "36",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "37",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "47",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "23 + 14 = ?"
+      }
+     }
+    },
+    {
+     "id": "2.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u10s1k02",
+      "type": "mcq",
+      "prompt": "60 + ? = 100",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "30",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "40",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "50",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "60 + ? = 100"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 2.1: Adding to 100"
   },
-  "2.2": {
+  "10.2": {
    "src": "media/mv/s2/2-2.mp4",
    "poster": "media/mv/s2/2-2_poster.jpg",
    "srt": "media/mv/s2/2-2.srt",
@@ -81379,9 +81632,90 @@
     "2.2-k2": 66.92
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "2.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u10s2k01",
+      "type": "mcq",
+      "prompt": "48 − 15 = ?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "32",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "33",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "63",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "48 − 15 = ?"
+      }
+     }
+    },
+    {
+     "id": "2.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u10s2k02",
+      "type": "mcq",
+      "prompt": "Which addition checks 65 − 21 = 44?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "44 + 65 = 21",
+        "ok": false,
+        "fb": "The answer plus what you took away gives the start."
+       },
+       {
+        "t": "44 + 21 = 65",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "21 − 44 = 65",
+        "ok": false,
+        "fb": "Use addition to check."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which addition checks 65 − 21 = 44?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 2.2: Subtracting to 100"
   },
-  "3.1": {
+  "5.3": {
    "src": "media/mv/s2/3-1.mp4",
    "poster": "media/mv/s2/3-1_poster.jpg",
    "srt": "media/mv/s2/3-1.srt",
@@ -81561,9 +81895,113 @@
     "3.1-k2": 74.52
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "3.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u05s3k01",
+      "type": "mcq",
+      "prompt": "4 groups of 2 is…",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@socks",
+         2
+        ],
+        [
+         "@socks",
+         2
+        ],
+        [
+         "@socks",
+         2
+        ],
+        [
+         "@socks",
+         2
+        ]
+       ],
+       "per": 2,
+       "size": 28
+      },
+      "options": [
+       {
+        "t": "6",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "8",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "10",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "4 groups of 2 is…"
+      }
+     }
+    },
+    {
+     "id": "3.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u05s3k02",
+      "type": "mcq",
+      "prompt": "7 × 10 = ?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "17",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "60",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "70",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "7 × 10 = ?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 3.1: Equal groups"
   },
-  "3.2": {
+  "5.4": {
    "src": "media/mv/s2/3-2.mp4",
    "poster": "media/mv/s2/3-2_poster.jpg",
    "srt": "media/mv/s2/3-2.srt",
@@ -81743,9 +82181,95 @@
     "3.2-k2": 62.59
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "3.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u05s4k01",
+      "type": "mcq",
+      "prompt": "Share 10 cookies equally between 2 plates. How many on each plate?",
+      "diff": "M",
+      "obj": "O4",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@cookie",
+         10
+        ]
+       ],
+       "per": 5
+      },
+      "options": [
+       {
+        "t": "4",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "5",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "8",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Share 10 cookies equally between 2 plates. How many on each plate?"
+      }
+     }
+    },
+    {
+     "id": "3.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u05s4k02",
+      "type": "mcq",
+      "prompt": "Is 7 odd or even?",
+      "diff": "M",
+      "obj": "O4",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "even",
+        "ok": false,
+        "fb": "7 cannot be split into 2 equal groups; one is left over."
+       },
+       {
+        "t": "odd",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Is 7 odd or even?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 3.2: Sharing, grouping, odd and even"
   },
-  "4.1": {
+  "2.3": {
    "src": "media/mv/s2/4-1.mp4",
    "poster": "media/mv/s2/4-1_poster.jpg",
    "srt": "media/mv/s2/4-1.srt",
@@ -81909,9 +82433,125 @@
     "4.1-k2": 53.0
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "4.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u02s3k01",
+      "type": "mcq",
+      "prompt": "What fraction is shaded?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Figure",
+      "fig": {
+       "kind": "pie",
+       "values": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "shade": [
+        0,
+        1,
+        2
+       ],
+       "labels": [
+        "",
+        "",
+        "",
+        ""
+       ]
+      },
+      "options": [
+       {
+        "t": "a half",
+        "ok": false,
+        "fb": "Count the shaded parts: 3 of 4."
+       },
+       {
+        "t": "a quarter",
+        "ok": false,
+        "fb": "Three parts are shaded, not one."
+       },
+       {
+        "t": "three quarters",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What fraction is shaded?"
+      }
+     }
+    },
+    {
+     "id": "4.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u02s3k02",
+      "type": "mcq",
+      "prompt": "Does the shaded part show a quarter?",
+      "diff": "M",
+      "obj": "O3",
+      "skill": "Figure",
+      "fig": {
+       "kind": "pie",
+       "values": [
+        3,
+        1,
+        1,
+        1
+       ],
+       "shade": [
+        1
+       ],
+       "labels": [
+        "",
+        "",
+        "",
+        ""
+       ]
+      },
+      "options": [
+       {
+        "t": "Yes",
+        "ok": false,
+        "fb": "The 4 parts are not equal.",
+        "e": "@symtick"
+       },
+       {
+        "t": "No",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@symcross"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Does the shaded part show a quarter?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 4.1: Fractions of shapes"
   },
-  "4.2": {
+  "8.2": {
    "src": "media/mv/s2/4-2.mp4",
    "poster": "media/mv/s2/4-2_poster.jpg",
    "srt": "media/mv/s2/4-2.srt",
@@ -82083,9 +82723,110 @@
     "4.2-k2": 69.67
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "4.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u08s2k01",
+      "type": "mcq",
+      "prompt": "What is half of 14?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@strawberry",
+         14
+        ]
+       ],
+       "per": 7
+      },
+      "options": [
+       {
+        "t": "6",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "7",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "12",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What is half of 14?"
+      }
+     }
+    },
+    {
+     "id": "4.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u08s2k02",
+      "type": "mcq",
+      "prompt": "What is a quarter of 8?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Figure",
+      "fig": {
+       "kind": "emojis",
+       "groups": [
+        [
+         "@strawberry",
+         8
+        ]
+       ],
+       "per": 2
+      },
+      "options": [
+       {
+        "t": "2",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "4",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "6",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What is a quarter of 8?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 4.2: Fractions of amounts"
   },
-  "5.1": {
+  "2.2": {
    "src": "media/mv/s2/5-1.mp4",
    "poster": "media/mv/s2/5-1_poster.jpg",
    "srt": "media/mv/s2/5-1.srt",
@@ -82253,9 +82994,144 @@
     "5.1-k2": 61.8
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "5.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u02s2k01",
+      "type": "mcq",
+      "prompt": "How many sides does this shape have?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Figure",
+      "fig": {
+       "kind": "shape",
+       "pts": [
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         4,
+         1.7
+        ],
+        [
+         3,
+         3.4
+        ],
+        [
+         1,
+         3.4
+        ],
+        [
+         0,
+         1.7
+        ]
+       ]
+      },
+      "options": [
+       {
+        "t": "5",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "6",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "8",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "How many sides does this shape have?"
+      }
+     }
+    },
+    {
+     "id": "5.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u02s2k02",
+      "type": "mcq",
+      "prompt": "What is this shape?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Figure",
+      "fig": {
+       "kind": "shape",
+       "pts": [
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         3.8,
+         2
+        ],
+        [
+         2,
+         3.4
+        ],
+        [
+         0.2,
+         2
+        ]
+       ]
+      },
+      "options": [
+       {
+        "t": "octagon",
+        "ok": false,
+        "fb": "An octagon has 8."
+       },
+       {
+        "t": "pentagon",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "hexagon",
+        "ok": false,
+        "fb": "A hexagon has 6 sides."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What is this shape?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 5.1: 2D shapes"
   },
-  "5.2": {
+  "2.1": {
    "src": "media/mv/s2/5-2.mp4",
    "poster": "media/mv/s2/5-2_poster.jpg",
    "srt": "media/mv/s2/5-2.srt",
@@ -82423,9 +83299,94 @@
     "5.2-k2": 68.77
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "5.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u02s1k01",
+      "type": "mcq",
+      "prompt": "How many faces does a cube have?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "pic": "@dice",
+      "options": [
+       {
+        "t": "4",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "6",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "8",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "How many faces does a cube have?"
+      }
+     }
+    },
+    {
+     "id": "5.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u02s1k02",
+      "type": "mcq",
+      "prompt": "Which picture is symmetrical?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "hand pointing",
+        "ok": false,
+        "fb": "It points one way.",
+        "e": "@sympoint"
+       },
+       {
+        "t": "shoe",
+        "ok": false,
+        "fb": "The two halves of a shoe do not match.",
+        "e": "@shoes"
+       },
+       {
+        "t": "butterfly",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@butterfly"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which picture is symmetrical?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 5.2: 3D shapes and symmetry"
   },
-  "6.1": {
+  "3.1": {
    "src": "media/mv/s2/6-1.mp4",
    "poster": "media/mv/s2/6-1_poster.jpg",
    "srt": "media/mv/s2/6-1.srt",
@@ -82593,9 +83554,99 @@
     "6.1-k2": 59.39
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "6.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u03s1k01",
+      "type": "mcq",
+      "prompt": "Which would you measure in METRES?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "ladybird",
+        "ok": false,
+        "fb": "A ladybird is tiny: use cm.",
+        "e": "@ladybird"
+       },
+       {
+        "t": "bus",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@bus"
+       },
+       {
+        "t": "pencil",
+        "ok": false,
+        "fb": "A pencil is short: use cm.",
+        "e": "@pencil"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which would you measure in METRES?"
+      }
+     }
+    },
+    {
+     "id": "6.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u03s1k02",
+      "type": "mcq",
+      "prompt": "A crayon starts at 0 and ends at the arrow. How long is it, in cm?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "numline",
+       "min": 0,
+       "max": 15,
+       "mark": 9
+      },
+      "options": [
+       {
+        "t": "8",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "9",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "10",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "A crayon starts at 0 and ends at the arrow. How long is it, in cm?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 6.1: Centimetres and metres"
   },
-  "6.2": {
+  "13.1": {
    "src": "media/mv/s2/6-2.mp4",
    "poster": "media/mv/s2/6-2_poster.jpg",
    "srt": "media/mv/s2/6-2.srt",
@@ -82759,9 +83810,94 @@
     "6.2-k2": 60.65
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "6.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u13s1k01",
+      "type": "mcq",
+      "prompt": "Which unit would you use for the mass of a dog?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "pic": "@dog",
+      "options": [
+       {
+        "t": "kg",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "g",
+        "ok": false,
+        "fb": "Grams are for light things."
+       },
+       {
+        "t": "cm",
+        "ok": false,
+        "fb": "cm measures length."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which unit would you use for the mass of a dog?"
+      }
+     }
+    },
+    {
+     "id": "6.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u13s1k02",
+      "type": "mcq",
+      "prompt": "Which holds about 1 litre?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "a swimming pool",
+        "ok": false,
+        "fb": "That holds thousands of litres.",
+        "e": "@swim"
+       },
+       {
+        "t": "a big jug",
+        "ok": true,
+        "fb": "Correct.",
+        "e": "@jug"
+       },
+       {
+        "t": "a teaspoon",
+        "ok": false,
+        "fb": "A teaspoon holds about 5 ml.",
+        "e": "@spoon"
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which holds about 1 litre?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 6.2: Mass and capacity"
   },
-  "7.1": {
+  "12.1": {
    "src": "media/mv/s2/7-1.mp4",
    "poster": "media/mv/s2/7-1_poster.jpg",
    "srt": "media/mv/s2/7-1.srt",
@@ -82913,9 +84049,100 @@
     "7.1-k2": 59.39
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "7.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u12s1k01",
+      "type": "mcq",
+      "prompt": "What time is it?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "clock",
+       "h": 4,
+       "m": 15
+      },
+      "options": [
+       {
+        "t": "quarter past 4",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "quarter to 4",
+        "ok": false,
+        "fb": "The long hand at 3 means quarter past."
+       },
+       {
+        "t": "half past 4",
+        "ok": false,
+        "fb": "Half past has the long hand at 6."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What time is it?"
+      }
+     }
+    },
+    {
+     "id": "7.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u12s1k02",
+      "type": "mcq",
+      "prompt": "What time is it?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Figure",
+      "fig": {
+       "kind": "clock",
+       "h": 5,
+       "m": 45
+      },
+      "options": [
+       {
+        "t": "quarter past 5",
+        "ok": false,
+        "fb": "The long hand is at 9, not 3."
+       },
+       {
+        "t": "quarter to 6",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "quarter to 5",
+        "ok": false,
+        "fb": "The short hand is nearly at 6."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "What time is it?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 7.1: Quarter past and quarter to"
   },
-  "7.2": {
+  "7.1": {
    "src": "media/mv/s2/7-2.mp4",
    "poster": "media/mv/s2/7-2_poster.jpg",
    "srt": "media/mv/s2/7-2.srt",
@@ -83075,9 +84302,91 @@
     "7.2-k2": 58.12
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "7.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u07s1k01",
+      "type": "mcq",
+      "prompt": "Which month comes after March?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "May",
+        "ok": false,
+        "fb": "May comes after April."
+       },
+       {
+        "t": "April",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "February",
+        "ok": false,
+        "fb": "February comes before March."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Which month comes after March?"
+      }
+     }
+    },
+    {
+     "id": "7.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u07s1k02",
+      "type": "mcq",
+      "prompt": "How long does it take to brush your teeth?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "pic": "@teeth",
+      "options": [
+       {
+        "t": "2 hours",
+        "ok": false,
+        "fb": "That is far too long!"
+       },
+       {
+        "t": "2 minutes",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "2 days",
+        "ok": false,
+        "fb": "Much too long."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "How long does it take to brush your teeth?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 7.2: Months and how long"
   },
-  "8.1": {
+  "4.1": {
    "src": "media/mv/s2/8-1.mp4",
    "poster": "media/mv/s2/8-1_poster.jpg",
    "srt": "media/mv/s2/8-1.srt",
@@ -83233,9 +84542,90 @@
     "8.1-k2": 65.56
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "8.1-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u04s1k01",
+      "type": "mcq",
+      "prompt": "How many does this tally show?  卌 |||",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "7",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "8",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "13",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "How many does this tally show?  卌 |||"
+      }
+     }
+    },
+    {
+     "id": "8.1-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u04s1k02",
+      "type": "mcq",
+      "prompt": "Key: @ball = 2 children. @ball@ball@ball shows how many children?",
+      "diff": "M",
+      "obj": "O1",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "3",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "5",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "6",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Key: @ball = 2 children. @ball@ball@ball shows how many children?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 8.1: Tallies and pictograms"
   },
-  "8.2": {
+  "9.2": {
    "src": "media/mv/s2/8-2.mp4",
    "poster": "media/mv/s2/8-2_poster.jpg",
    "srt": "media/mv/s2/8-2.srt",
@@ -83395,7 +84785,99 @@
     "8.2-k2": 58.34
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "stops": [
+    {
+     "id": "8.2-k1",
+     "t": 1,
+     "after": 0,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u09s2k01",
+      "type": "mcq",
+      "prompt": "How many children chose cats?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Figure",
+      "fig": {
+       "kind": "barchart",
+       "labels": [
+        "dogs",
+        "cats",
+        "fish"
+       ],
+       "values": [
+        6,
+        4,
+        2
+       ],
+       "ymax": 8,
+       "step": 1,
+       "ylabel": "Number of children"
+      },
+      "options": [
+       {
+        "t": "3",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       },
+       {
+        "t": "4",
+        "ok": true,
+        "fb": "Correct."
+       },
+       {
+        "t": "6",
+        "ok": false,
+        "fb": "Not quite – work through the method again."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "How many children chose cats?"
+      }
+     }
+    },
+    {
+     "id": "8.2-k2",
+     "t": 2,
+     "after": 1,
+     "review": [
+      0,
+      0
+     ],
+     "note": "",
+     "q": {
+      "id": "k2u09s2k02",
+      "type": "mcq",
+      "prompt": "Where does 14 go?",
+      "diff": "M",
+      "obj": "O2",
+      "skill": "Reasoning",
+      "options": [
+       {
+        "t": "not even",
+        "ok": false,
+        "fb": "14 ends in 4, so it is even."
+       },
+       {
+        "t": "even",
+        "ok": true,
+        "fb": "Correct."
+       }
+      ],
+      "tap": {
+       "part": "look",
+       "show": "Where does 14 go?"
+      }
+     }
+    }
+   ],
+   "from": "old Stage 2 lesson 8.2: Block graphs and sorting"
   }
  },
  "4": {

@@ -87,7 +87,7 @@
         const opts = q.options.map((x, i) => allPic ? `<button class="opt" type="button" data-i="${i}" aria-label="${x.t}">${pic(x.e)}</button>` : `<button class="opt word" type="button" data-i="${i}">${x.t}</button>`).join('');
         H(`<div class="tp-q look">${top}<p class="tp-words">${t.show}</p><div class="tp-fig"></div><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         const fb = host.querySelector('.tp-fig');
-        if (q.fig && window.QE && QE.figure) fb.append(QE.figure(q.fig)); else if (q.pic) fb.innerHTML = `<div class="tp-big">${pic(q.pic, 180)}</div>`; else fb.remove();
+        if (q.fig && window.QE && QE.figure) { fb.append(QE.figure(q.fig)); fit(fb); } else if (q.pic) fb.innerHTML = `<div class="tp-big">${pic(q.pic, 180)}</div>`; else fb.remove();
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       } else {
         const opts = q.options.map((x, i) => `<button class="opt" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`).join('');
@@ -218,6 +218,8 @@
     function stop() { turn++; hush(); dropHand(); if (recr && recr.state === 'recording') recr.stop(); }
     return { stop };
   }
+  // a figure drawn small on a wide canvas (a number line, a thermometer) is cropped to its drawing, so a young child can read it
+  const fit = fb => { const v = fb.querySelector('svg'); if (!v || !v.getBBox) return; const b = v.getBBox(); if (b.width && b.height) { v.setAttribute('viewBox', `${b.x - 12} ${b.y - 12} ${b.width + 24} ${b.height + 24}`); if (b.height > 1.5 * b.width) v.style.maxHeight = '46vh'; } };   // a tall figure (a thermometer) gets more height
   // One Unit Test question for Stage 1, in the same look as the practice room (no marking here: the choice is saved and the paper is marked on the server).
   // q.tap.part: listen (book recording), hear (the guide says a word), read (read the words, tap the picture), look (look at the picture, tap the word)
   const TEST_SAY = { listen: 'Listen, and tap the picture.', hear: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', look: 'Look, and tap the word.', gram: 'Look, and tap the word.' };
@@ -229,7 +231,7 @@
     const opts = q.options.map((x, i) => x.e ? `<button class="opt${resp === i ? ' sel' : ''}" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`
       : `<button class="opt word${resp === i ? ' sel' : ''}" type="button" data-i="${i}">${x.t}</button>`).join('');
     box.innerHTML = `${top}${words}${big}${t.part === 'listen' ? scene(t) : ''}<div class="opts" style="--n:${q.options.length}">${opts}</div>`;
-    if (q.fig && window.QE && QE.figure) { const fb = document.createElement('div'); fb.className = 'tp-fig'; fb.append(QE.figure(q.fig)); box.querySelector('.opts').before(fb); }
+    if (q.fig && window.QE && QE.figure) { const fb = document.createElement('div'); fb.className = 'tp-fig'; fb.append(QE.figure(q.fig)); box.querySelector('.opts').before(fb); fit(fb); }
     const speak = async () => { await say(TEST_SAY[t.part] || TEST_SAY.hear); if (t.part === 'hear' && t.say) await say(t.say); if (t.part === 'listen' && t.say) { await say(t.say); if (q.audio) Primary.play(q.audio); } };
     box.querySelector('.spk').onclick = speak;
     const bk = box.querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };
