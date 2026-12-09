@@ -3224,12 +3224,16 @@
       window.scrollTo(0, 0);
       const done = g => { F.pl = null; if (g !== F.stage) { F.stage = g; F.plan = null; F.pick = null; } next(); };
       const backBtn = () => el('button', { class: 'btn ghost', type: 'button', onclick: () => { F.pl = null; draw(); } }, '← Back');
+      const D = P.done = P.done || {}, any = Object.keys(D).length > 0, left = open(pv).filter(k => !D[k]);
       if (P.phase === 'offer') {
-        card.append(dots(), el('h1', {}, `Check your Stage ${pv} first?`),
-          el('p', { class: 'muted' }, `A short quiz (about 15–20 minutes) with questions from every Stage ${pv} unit. It shows which units you know well before you start Stage ${lv}. Choose one subject, or skip it.`),
-          el('div', { class: 'su-plans pl-subj', role: 'group', 'aria-label': 'Quiz subject' }, ...open(pv).map(k => el('button', { type: 'button', class: 'su-plan subj', 'data-pl': k, onclick: () => start(k) },
-            el('span', { class: 'su-pi', 'aria-hidden': 'true' }, SUBJ_ICON(k)), el('span', { class: 'su-pt' }, el('b', {}, `${SUBJ_NAME(k)} quiz`), el('small', {}, `Stage ${pv} units`))))),
-          e, el('div', { class: 'btnrow between' }, backBtn(), el('button', { class: 'btn primary', type: 'button', id: 'plSkip', onclick: () => done(lv) }, `Skip – go to Stage ${lv}`, el('span', { class: 'arr' }, ' →'))));
+        card.append(dots(), el('h1', {}, any ? 'Your quiz results' : `Check your Stage ${pv} first?`),
+          el('p', { class: 'muted' }, `A short quiz (about 15–20 minutes) for each subject, with questions from every Stage ${pv} unit. It shows which units you know well before you start Stage ${lv}. Take one, two or all three quizzes – or skip them.`),
+          el('div', { class: 'su-plans pl-subj', role: 'group', 'aria-label': 'Quiz subject' }, ...open(pv).map(k => el('button', { type: 'button', class: 'su-plan subj' + (D[k] ? ' on' : ''), 'data-pl': k, onclick: () => { if (D[k]) { P.k = k; P.res = D[k]; P.phase = 'result'; draw(); } else start(k); } },
+            el('span', { class: 'su-pi', 'aria-hidden': 'true' }, SUBJ_ICON(k)), el('span', { class: 'su-pt' }, el('b', {}, `${SUBJ_NAME(k)} quiz`), el('small', {}, D[k] ? `Done · ${D[k].pct}% · see the result` : `Stage ${pv} units`)),
+            D[k] ? el('b', { class: 'su-pp' + (D[k].pct < 50 ? ' pl-lowp' : '') }, D[k].pct + '%') : null))),
+          e, el('div', { class: 'btnrow between' }, backBtn(),
+            any ? el('button', { class: 'btn ghost', type: 'button', id: 'plRedo2', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`) : null,
+            el('button', { class: 'btn primary', type: 'button', id: 'plSkip', onclick: () => done(lv) }, any ? `Continue to Stage ${lv}` : `Skip – go to Stage ${lv}`, el('span', { class: 'arr' }, ' →'))));
       } else if (P.phase === 'load') {
         card.append(dots(), el('h1', {}, `${SUBJ_NAME(P.k)} quiz`), el('p', { class: 'muted', role: 'status' }, 'Getting your questions ready…'));
       } else if (P.phase === 'test') {
@@ -3246,12 +3250,13 @@
         const chart = el('div', { class: 'pl-chart', role: 'list', 'aria-label': `Your Stage ${pv} results by unit` }, ...R.units.map(u => el('div', { class: 'pl-row' + (u.pct < 60 ? ' low' : ''), role: 'listitem' },
           el('span', { class: 'pl-u' }, `Unit ${u.n}: ${u.t}`), el('span', { class: 'pl-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${Math.max(u.pct, 2)}%` })),
           el('b', {}, `${u.right}/${u.total}`), el('span', { class: 'sr-only' }, u.pct < 60 ? ' – not secure yet' : ' – secure'))));
-        card.append(dots(), el('p', { class: 'eyebrow' }, `${SUBJ_NAME(P.k).toUpperCase()} · STAGE ${pv} QUIZ`), el('h1', { id: 'plScore' }, `You scored ${R.pct}%`), chart,
+        card.append(dots(), el('p', { class: 'eyebrow' }, `${SUBJ_NAME(P.k).toUpperCase()} · STAGE ${pv} QUIZ`), el('h1', { id: 'plScore' }, `${SUBJ_NAME(P.k)}: you scored ${R.pct}%`), chart,
           el('p', { class: 'pl-key muted' }, el('span', { class: 'pl-dot' }), 'Green: secure · ', el('span', { class: 'pl-dot low' }), `Orange: below 60%, not secure yet`),
           el('div', { class: 'banner ' + (back ? 'adv' : 'info'), id: 'plAdvice' }, back
             ? [el('b', {}, `We suggest studying Stage ${pv} again first. `), `Your score is below 50%, so Stage ${lv} may feel hard. Stage ${pv} will build what you need.`]
             : weak.length ? [el('b', {}, `You can start Stage ${lv}. `), `Practise these Stage ${pv} units a little more: ${weak.map(u => 'Unit ' + u.n).join(', ')}. You can also choose to study Stage ${pv} again.`]
               : [el('b', {}, `Well done – you are ready for Stage ${lv}! `), `Every Stage ${pv} unit is secure.`]),
+          left.length ? el('p', {}, el('button', { class: 'btn', type: 'button', id: 'plMore', onclick: () => { P.phase = 'offer'; draw(); } }, `Take another quiz (${left.map(SUBJ_NAME).join(' or ')})`)) : null,
           el('div', { class: 'btnrow between' },
             el('button', { class: 'btn ' + (back ? 'primary' : 'ghost'), type: 'button', id: 'plRedo', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`),
             el('button', { class: 'btn ' + (back ? 'ghost' : 'primary'), type: 'button', id: 'plGo', onclick: () => done(lv) }, `Continue to Stage ${lv}`, el('span', { class: 'arr' }, ' →'))));
@@ -3276,7 +3281,7 @@
       function mark() {
         const by = {}; P.qs.forEach(({ q, n, t }) => { const u = by[n] = by[n] || { n, t, right: 0, total: 0 }; u.total++; let r = false; try { r = P.ans[q.id] != null && !!QE.grade(q, P.ans[q.id]).ok; } catch (x) { } if (r) u.right++; });
         const units = Object.values(by).sort((a, b) => a.n - b.n); units.forEach(u => { u.pct = Math.round(u.right / u.total * 100); });
-        const right = units.reduce((s, u) => s + u.right, 0); P.res = { units, pct: Math.round(right / P.qs.length * 100) }; P.phase = 'result';
+        const right = units.reduce((s, u) => s + u.right, 0); P.res = P.done[P.k] = { units, pct: Math.round(right / P.qs.length * 100) }; P.phase = 'result';
       }
     }
     function draw() {

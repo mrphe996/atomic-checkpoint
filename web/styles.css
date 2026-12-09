@@ -2484,3 +2484,4 @@ body:has(.isle-sea){overflow-x:hidden}
 .pl-row.low b{color:#B4471F}
 .pl-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 6px;vertical-align:middle}
 .pl-q{margin:8px 0 16px}
+.pl-lowp{color:#B4471F}

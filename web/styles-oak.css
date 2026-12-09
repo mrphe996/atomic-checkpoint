@@ -2485,6 +2485,7 @@ body:has(.isle-sea){overflow-x:hidden}
 .pl-row.low b{color:var(--t-B4471F,#B4471F)}
 .pl-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 6px;vertical-align:middle}
 .pl-q{margin:8px 0 16px}
+.pl-lowp{color:var(--t-B4471F,#B4471F)}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
