@@ -3,7 +3,7 @@
 (web/content/stage2N-unitNN.json stops), so the video always teaches the same words, grammar and text as the lesson.
 Shape: hook (the story setting) → new words → check 1 → read along (the part of the text check 2 is about) → grammar rule and
 examples → together (two gap sentences) → spot the mistake → check 2 → remember."""
-import importlib, json, math, os, re, sys
+import html, importlib, json, math, os, re, sys
 import regex   # shortcut: pip package for emoji graphemes (\X); vendor a splitter if the render machine lacks it
 from maths_video.prim import *
 
@@ -22,8 +22,26 @@ def pics_of(scene):
     return scene.split()[:3] if "@" in scene else regex.findall(r"\X", scene)[:3]
 
 
-def lines(s, size=30):
-    return max(1, math.ceil(len(re.sub(r"\*\*", "", s)) / (W / (size * 0.5))))
+_FONT = {}
+
+
+def width(t, size=30):
+    """pixels the video engine needs for t on one line: measured with the engine's own font (Inter; the heavy cut for big text)"""
+    try:
+        from PIL import ImageFont
+        f = _FONT.get(size) or _FONT.setdefault(size, ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{'ExtraBold' if size >= 40 else 'Regular'}.otf", size))
+        return f.getlength(t) * 1.03   # 3% spare: a bold word inside a normal line is a little wider
+    except OSError: return len(t) * size * 0.6   # shortcut: no Inter font on this machine, so a wide average letter; install fonts-inter for exact wrapping
+
+
+def lines(s, size=30, w=W):
+    """lines the video engine gives s at this font size in a column w pixels wide, so whatever is placed below is clear of it.
+    Check the result with tools/maths_video/layout_check.py."""
+    n, cur = 1, ""
+    for word in html.unescape(re.sub(r"<[^>]+>|\*\*", "", s)).split():
+        if cur and width(cur + " " + word, size) > w: n, cur = n + 1, word
+        else: cur = (cur + " " + word).strip()
+    return n
 
 
 def sentences(s):
@@ -95,12 +113,13 @@ def lesson_video(stage, unit, L):
                   T(text[0], x=X, y=330, w=W))))
     # new words, four to a scene
     for j in range(0, len(words), 4):
-        grp, steps = words[j:j + 4], []
+        grp, steps, y = words[j:j + 4], [], TOP
         for k in range(0, len(grp), 2):
             pair, do = grp[k:k + 2], []
+            if k: y += max(170, 70 + 41 * max(lines(w, w=330) + lines(mean, w=330) for w, mean, _ in grp[k - 2:k]))   # the row above is as tall as its longest word + meaning
             for i, (w, mean, emo) in enumerate(pair):
-                n = k + i; x, y = (X, 560)[n % 2], TOP + 170 * (n // 2)
-                do += [EMO(emo, x, y, 80), T(f"**{w}**", x=x + 110, y=y + 4, w=330), T(mean, x=x + 110, y=y + 50, w=330, color=GREY)]
+                x = (X, 560)[i]
+                do += [EMO(emo, x, y, 80), T(f"**{w}**", x=x + 110, y=y + 4, w=330), T(mean, x=x + 110, y=y + 9 + 41 * lines(w, w=330), w=330, color=GREY)]
             steps.append(S(" ".join(f"{w}: {mean}." for w, mean, _ in pair).replace("..", "."), *do))
         V.append(SC("idea", "New words" if j == 0 else "More new words", *steps))
     w1 = next((w for w in words if w[0] == a1), None)
@@ -122,7 +141,7 @@ def lesson_video(stage, unit, L):
     steps, y = [], TOP
     for i, g in enumerate(gs[:2]):
         say, show, full, fullb, _ = gap(g)
-        hq, hb = (lines(g[0]) - 1) * 40, lines(fullb, 56) * 62   # a long question wraps; 56 not 46: wide letters wrap the answer after about 32 characters
+        hq, hb = (lines(show) - 1) * 41, lines(fullb, 46) * 62   # a long question wraps onto a second line
         if steps and y + 56 + hq + hb + 36 > 600:   # no room above the caption bar: the second sentence gets its own screen
             V.append(SC("wedo", "Together", *steps)); steps, y = [], TOP
         steps += [S(("Let's try together. " if i == 0 else "And this one. ") + say, T(show, x=X, y=y, w=W, id=f"g{i}"), wait=3),
@@ -135,10 +154,10 @@ def lesson_video(stage, unit, L):
         say, show, full, fullb, wrong = gap(g)
         V.append(SC("error", "Spot the mistake",
                     S(f"{who} writes: {wrong[0]} Can you spot the mistake?", EMO("@girl" if who == "Noor" else "@boy", X, TOP, 80), T(wrong[0], x=X + 110, y=TOP + 14, w=W - 110, id="bad"), wait=3),
-                    S(f"We need {g[1]}. {full}", CROSS("bad"), B(fullb, x=X, y=TOP + 130, color=GREEN, w=W), T(g[3], x=X, y=TOP + 136 + lines(fullb, 56) * 62, w=W, color=GREY))))
+                    S(f"We need {g[1]}. {full}", CROSS("bad"), B(fullb, x=X, y=TOP + 89 + 41 * lines(wrong[0], w=W - 110), color=GREEN, w=W), T(g[3], x=X, y=TOP + 95 + 41 * lines(wrong[0], w=W - 110) + lines(fullb, 46) * 62, w=W, color=GREY))))
     V.append(SC("youtry", "Your turn",
                 S(f"Now think about {L['T']['title'].rstrip('?!.')}. Pause the video and choose.", pause=f"{sec}-k2", do=[PAUSE(p2)]),
-                S(f"{a2[0].upper() + a2[1:].rstrip('.!')}! " + (q[3] if q else ""), B(f"✔ {a2}", x=X, y=TOP + 40, color=GREEN, w=W), *([T(f"“{q[3]}”", x=X, y=TOP + 140, w=W, color=GREY)] if q else []))))
+                S(f"{a2[0].upper() + a2[1:].rstrip('.!')}! " + (q[3] if q else ""), B(f"✔ {a2}", x=X, y=TOP + 40, color=GREEN, w=W), *([T(f"“{q[3]}”", x=X, y=TOP + 78 + 62 * lines(f"✔ {a2}", 46), w=W, color=GREY)] if q else []))))
     r0 = sentences(G["rule"])[0]
     V.append(SC("summary", "Remember",
                 S(f"Let's remember. {r0}", T(f"**{G['name']}**", x=X, y=TOP, w=W), T(r0, x=X, y=TOP + 60, w=W)),
@@ -155,7 +174,7 @@ def young_video(stage, unit, L):
     pause questions, and all the words once more at the end."""
     sec = L["id"]; p1, a1 = stop(stage, unit, sec, 1); p2, a2 = stop(stage, unit, sec, 2)
     words = [(w, m, e[1:]) for w, m, e in L["W"]]; G = L["G"]; V = []
-    big = lambda w, y=250: T(f"<span style='font-size:110px;font-weight:800;letter-spacing:2px'>{w}</span>", x=560, y=y, w=480)
+    big = lambda w, y=250: T(f"<span style='font-size:{min(110, int(110 * 470 / (width(w, 110) + 2 * len(w))))}px;font-weight:800;letter-spacing:2px'>{w}</span>", x=560, y=y, w=480)   # a long word or two words: smaller letters, still one line
     bare = getattr(importlib.import_module(f"stage{stage}"), "BARE", set())
     an = lambda w: "an" if w[0] in "aeiou" and not w.startswith(("uni", "use", "eu")) else "a"   # a uniform, a useful …
     only = {"sun", "sky", "moon", "world", "Earth", "morning", "night", "sea", "ground"}   # one of a kind: "Look! The sun."
@@ -228,8 +247,8 @@ def young_grammar(stage, unit, L):
     patt = importlib.import_module(f"stage{stage}").PATTERN[sec]
     big = lambda s, size=50, y=230, x=480, w=600, col=None: T(f"<b style='font-size:{size}px'>{s}</b>", x=x, y=y, w=w, **({"color": col} if col else {}))
     a0, s0 = patt[0]
-    V.append(SC("hook", "Grammar time", S("Now it's grammar time! Let's learn how to say it.", PICT("talkbubble", 80, 170, 300, nopoint=True), big(G["name"], 56, 240)),
-                S(f"Look and listen. {s0}", PICT(a0, 80, 150, 360, nopoint=True), big(s0, 52, 240)), S(f"Listen again. {s0}", wait=0.6)))
+    V.append(SC("hook", "Grammar time", S("Now it's grammar time! Let's learn how to say it.", PICT("talkbubble", 80, 170, 300, nopoint=True), big(G["name"], 56, 240))))
+    V.append(SC("hook", "Grammar time", S(f"Look and listen. {s0}", PICT(a0, 80, 150, 360, nopoint=True), big(s0, 52, 240)), S(f"Listen again. {s0}", wait=0.6)))   # its own screen: the sentence and its picture take the place of the name and the bubble
     steps, y = [], 160
     rs = [r for r in sentences(G["rule"]) if not r.rstrip(".").endswith("…")] or sentences(G["rule"])[:1]   # 'His name… Her name…' is shown by the examples, not read as a sentence
     for r in rs:
@@ -258,11 +277,12 @@ def young_grammar(stage, unit, L):
         V.append(SC("youtry", "Which word?",
                     S(f"Which word goes here? {sent.replace('___', 'hmm')}", big(show, 50, 180, 80, 1000), *chips, wait=0.4),
                     S(f"{cap1(pair[0])}, or {pair[1]}? You choose!", wait=3),
-                    S(f"{cap1(ans)}! {full} {why}".strip(), RING(x=134 + 430 * pair.index(ans), y=344, w=332, h=128, color=GREEN), CROSS(f"c{i}{pair.index(wrong)}"), big(fullb, 46, 520, 80, 1000))))
+                    S(f"{cap1(ans)}! {full} {why}".strip(), RING(x=134 + 430 * pair.index(ans), y=344, w=332, h=128, color=GREEN), CROSS(f"c{i}{pair.index(wrong)}"), big(fullb, min(46, int(46 * 880 / width(full, 46))), 520, 80, 900))))   # a long sentence: smaller letters, still one line clear of the guide and the caption bar
     r0 = sentences(G["rule"])[0]
+    more = 73 * (lines(G["name"], 54, 1000) - 1)   # a name on two lines pushes the rest down
     V.append(SC("summary", "Remember",
-                S(f"Remember! {r0}", big(G["name"], 54, 170, 80, 1000), T(f"<span style='font-size:36px'>{r0}</span>", x=80, y=270, w=1000)),
-                S(s0, PICT(a0, 80, 360, 200, nopoint=True), big(s0, 44, 410, 320, 760, BLUE)),
+                S(f"Remember! {r0}", big(G["name"], 54, 170, 80, 1000), T(f"<span style='font-size:36px'>{r0}</span>", x=80, y=270 + more, w=1000)),
+                S(s0, PICT(a0, 80, 360 + more, 200, nopoint=True), big(s0, 44, 410 + more, 320, 760, BLUE)),
                 S("Now let's play the grammar game!", PICT("star", 900, 150, 140, nopoint=True), wait=0.4)))
     return V
 
@@ -330,12 +350,12 @@ def grammar_video(stage, unit, L, G):
         p, a, why = stopq(stage, unit, sec, k); a = a.rstrip(".!,")
         said = re.sub(r"[−-]s\b", "s", re.sub(r"\s*→\s*", ", so ", why)).replace(" …", "").replace("…", "")   # read aloud: no arrows, no −s
         V.append(SC("pause", "Pause question", S("Pause the video and answer.", pause=f"{sec}-k{k}", do=[PAUSE(p)]),
-                    S(f"The answer is: {a}{'' if a[-1] in '?' else '.'} {said}", B(f"✔ {a}", x=X, y=TOP + 40, w=W, color=GREEN), *([T(why, x=X, y=TOP + 140, w=W, color=GREY)] if why else []))))
+                    S(f"The answer is: {a}{'' if a[-1] in '?' else '.'} {said}", B(f"✔ {a}", x=X, y=TOP + 40, w=W, color=GREEN), *([T(why, x=X, y=TOP + 78 + 62 * lines(f"✔ {a}", 46), w=W, color=GREY)] if why else []))))
     # 0 · today's lesson: what we will learn and why it matters
     if G.get("today"):
         V.append(SC("hook", "Today's lesson",
                     S(f"In this lesson, you will learn to {G['today'][0]}.", T("🎯 Today you will:", x=X, y=TOP, w=W), T("1 · " + G["today"][0], x=X, y=TOP + 60, w=W)),
-                    *[S(f"You will also {t}." if i == 0 else f"And you will {t}.", T(f"{i + 2} · " + t, x=X, y=TOP + 60 + 70 * (i + 1), w=W)) for i, t in enumerate(G["today"][1:])]))
+                    *[S(f"You will also {t}." if i == 0 else f"And you will {t}.", T(f"{i + 2} · " + t, x=X, y=TOP + 60 + sum(29 + 41 * lines(f"{k + 1} · " + u) for k, u in enumerate(G["today"][:i + 1])), w=W)) for i, t in enumerate(G["today"][1:])]))
         V.append(SC("idea", "Why do we learn this?", S(G["why"], T("💡 " + G["why"], x=X, y=TOP, w=W))))
     # 1 · meet it in context
     V += flow("hook", G["context"]["title"], [(re.sub(r"\*\*", "", s), s, None) for s in G["context"]["lines"]])
@@ -344,12 +364,13 @@ def grammar_video(stage, unit, L, G):
     # new words of the lesson, four to a scene
     words = L["W"]
     for j in range(0, len(words), 4):
-        grp, steps = words[j:j + 4], []
+        grp, steps, y = words[j:j + 4], [], TOP
         for k in range(0, len(grp), 2):
             pair, do = grp[k:k + 2], []
+            if k: y += max(170, 70 + 41 * max(lines(w, w=330) + lines(mean, w=330) for w, mean, _ in grp[k - 2:k]))   # the row above is as tall as its longest word + meaning
             for i, (w, mean, emo) in enumerate(pair):
-                n = k + i; x, y = (X, 560)[n % 2], TOP + 170 * (n // 2)
-                do += [EMO(emo, x, y, 80), T(f"**{w}**", x=x + 110, y=y + 4, w=330), T(mean, x=x + 110, y=y + 50, w=330, color=GREY)]
+                x = (X, 560)[i]
+                do += [EMO(emo, x, y, 80), T(f"**{w}**", x=x + 110, y=y + 4, w=330), T(mean, x=x + 110, y=y + 9 + 41 * lines(w, w=330), w=330, color=GREY)]
             steps.append(S(" ".join(f"{w}: {mean}." for w, mean, _ in pair).replace("..", "."), *do))
         V.append(SC("idea", "New words" if j == 0 else "More new words", *steps))
     pause(2)
@@ -370,11 +391,11 @@ def grammar_video(stage, unit, L, G):
     # 4 · worked examples: think first, then the answer, why, and what another choice would mean
     for j, (gs, ans, why, alt) in enumerate(G["examples"]):
         show = gs.replace("___", "&#95;&#95;&#95;&#95;"); bare = re.sub(r"\s*\(([^)]+)\)", "", gs)   # the verb in brackets is a hint on screen, not read in the answer
-        full = bare.replace("___", ans); fullb = bare.replace("___", f"**{ans}**"); hb = lines(fullb, 56) * 62
+        full = bare.replace("___", ans); fullb = bare.replace("___", f"**{ans}**"); hb = lines(fullb, 46) * 62 + 41 * (lines(show) - 1)   # the answer, and a question that wraps
         hint = re.findall(r"\(([^)]+)\)", gs); ask = bare.replace("___", "blank"); ask += ("" if ask[-1] in ".?!”" else ".") + (f" Use: {hint[0]}." if hint else "")
         V.append(SC("example", f"Worked example {j + 1}",
                     S(f"Example {j + 1}. {ask} Think first.", T(show, x=X, y=TOP, w=W), wait=4),
-                    S(f"{full}{'' if full[-1] in '.?!”' else '.'} {why}", B(fullb, x=X, y=TOP + 70, w=W, color=GREEN), T(why, x=X, y=TOP + 80 + hb, w=W, color=GREY)),
+                    S(f"{full}{'' if full[-1] in '.?!”' else '.'} {why}", B(fullb, x=X, y=TOP + 70 + 41 * (lines(show) - 1), w=W, color=GREEN), T(why, x=X, y=TOP + 80 + hb, w=W, color=GREY)),
                     *([S(alt[0], T("↔ " + alt[1], x=X, y=TOP + 110 + hb + 41 * lines(why), w=W, color=BLUE))] if alt else [])))
         if j == len(G["examples"]) // 2 - 1: pause(5)
     pause(6)
