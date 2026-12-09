@@ -31,6 +31,16 @@ def main(st, ns):
                 secs = [x for x in U.sections if x.pools["m"] and tot(x) > 27]
                 if not secs: raise
                 for x in secs: x.pools["m"] = x.pools["m"][:max(len(x.pools["m"]) // 2, len(x.pools["m"]) - (tot(x) - 27))]
+        try: pm = importlib.import_module(f"maths_notes_v4.s{st}_u{n:02d}")   # Dec 2026: the unit's picture rules also give Unit Test questions a figure
+        except ModuleNotFoundError: pm = None
+        if pm is not None and hasattr(pm, "test_pic"):
+            for paper in tests:
+                for q in paper:
+                    if q.get("fig") or q.get("data"): continue
+                    r = pm.test_pic(q)
+                    if r is not None:
+                        if isinstance(r, tuple): q["fig"], q["prompt"] = r
+                        else: q["fig"] = r
         data = U.export(tests, TITLES)
         if st <= 6:   # Primary v2 blocks: why it works, worked example, method
             from maths_primary_v2.apply import apply as _v2p; data = _v2p(st, n, data)

@@ -729,3 +729,131 @@ NOTES[(1, "1.6")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): number lines with the jump drawn (not where it lands), prime factors in
+# Venn diagrams for LCM and HCF, squares and cubes for powers and roots. Divisibility (1.5) stays text: the digits are the evidence.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, hop_line, pf_venn, num_of, steps
+_N = r"\(?[−-]?\d+\)?"
+
+
+def _pic(q):
+    p = q["prompt"]
+    m = _re.match(rf"^Work out ({_N}) ([+−]) ({_N})\.$", p)
+    if m:
+        a, op, b = num_of(m[1]), m[2], num_of(m[3])
+        return hop_line(a, b if op == "+" else -b, f"{op} {m[3]}"), p.replace("Work out", "Use the number line. Work out", 1)
+    m = _re.match(rf"^Work out ({_N}) × ({_N})\.$", p)
+    if m:
+        a, b = num_of(m[1]), num_of(m[2])
+        if (a < 0) != (b < 0):
+            n, by = (a, b) if a > 0 else (b, a)
+            if n <= 12: return hop_line(0, by, f"{n} jumps of {by}".replace("-", "−"), n=n), p.replace("Work out", "The number line shows the jumps. Work out", 1)
+    m = _re.match(rf"^Work out ({_N}) ÷ ({_N})\.$", p)
+    if m:
+        a, b = num_of(m[1]), num_of(m[2])
+        if b > 0 and a < 0 and b <= 12 and a % b == 0: return hop_line(0, a // b, f"{a} in {b} equal jumps".replace("-", "−"), n=b), p.replace("Work out", "The number line shows the division as equal jumps. Work out", 1)
+    m = _re.search(rf"(?:Find the missing number|Find ☐): ({_N}|☐) × ({_N}|☐) = ({_N})\.$", p)
+    if m:
+        k = num_of(m[2] if m[1] == "☐" else m[1]); t = num_of(m[3])
+        if 0 < k <= 12 and t % k == 0: return hop_line(0, t // k, f"{k} equal jumps of ☐", n=k)
+    m = _re.match(rf"^Work out ({_N}) ([+−]) ({_N}) ([+−]) ({_N})\.$", p)
+    if m:
+        a, b, c = num_of(m[1]), num_of(m[3]), num_of(m[5]); b = b if m[2] == "+" else -b; c = c if m[4] == "+" else -c
+        f = hop_line(a, b, f"{m[2]} {m[3]}"); f["hops"].append({"from": a + b, "by": c, "label": f"{m[4]} {m[5]}"})
+        lo, hi = min(a, a + b, a + b + c, 0) - 2, max(a, a + b, a + b + c, 0) + 2; f.update({"min": lo, "max": hi, "step": 1 if hi - lo <= 24 else 5}); return f
+    m = _re.search(r"([√∛])(\d+) is between", p)
+    if m:
+        n, r = int(m[2]), (2 if m[1] == "√" else 3); k = int(round(n ** (1 / r), 9)); k = k if (k + 1) ** r > n else k + 1
+        while k ** r > n: k -= 1
+        lo, hi = k ** r, (k + 1) ** r; sup = "²" if r == 2 else "³"
+        return {"kind": "numline", "min": lo, "max": hi, "bare": True, "ticks": [[lo, f"{lo} = {k}{sup}"], [hi, f"{hi} = {k + 1}{sup}"], [n, str(n)]], "marks": [n]}
+    m = _re.search(r"(LCM|HCF|lowest common multiple|highest common factor) of (\d+) and (\d+)\.$", p)
+    if m and int(m[2]) > 1 and int(m[3]) > 1:
+        return pf_venn(int(m[2]), int(m[3])), f"The Venn diagram shows the prime factors of {m[2]} and {m[3]}. " + p
+    m = _re.match(r"^Work out (\d+)²\.$", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [f"{m[1]} cm", f"{m[1]} cm", "", ""], "right": [0, 1, 2, 3], "note": "Area = ?"}, f"The square has sides of {m[1]} cm. Work out {m[1]}² to find its area (cm²)."
+    m = _re.match(r"^Find √(\d+)\.$", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["?", "", "", ""], "right": [0, 1, 2, 3], "note": f"Area = {m[1]} cm²"}, f"The square has an area of {m[1]} cm². Find √{m[1]}, the length of its side (cm)."
+    m = _re.match(r"^Work out (\d)³\.$", p)
+    if m: return {"kind": "solid", "solid": "cuboid", "labels": {"a": f"{m[1]} cm", "b": f"{m[1]} cm", "c": f"{m[1]} cm"}}, f"The cube has edges of {m[1]} cm. Work out {m[1]}³ to find its volume (cm³)."
+    m = _re.match(r"^Find ∛(\d+)\.$", p)
+    if m and m[1] != "1": return {"kind": "solid", "solid": "cuboid", "labels": {"a": "?", "b": "?", "c": "?"}}, f"A cube has a volume of {m[1]} cm³. Find ∛{m[1]}, the length of its edges (cm)."
+    m = _re.match(r"^Which integer is closest to √(\d+)\?$", p)
+    if m:
+        n = int(m[1]); k = int(n ** 0.5); lo, hi = k * k, (k + 1) ** 2
+        return {"kind": "numline", "min": lo, "max": hi, "bare": True, "ticks": [[lo, f"{lo} = {k}²"], [hi, f"{hi} = {k + 1}²"], [n, str(n)]], "marks": [n]}, p
+    return None
+
+
+add_figs(NOTES, {   # word problems: the picture holds the numbers to work with
+    "m7u01s1r07": (hop_line(-14, 9, "rises 9 m"), "A diver is at −14 m. She rises 9 m (the jump on the number line). What is her new depth (in metres, use a negative number)?"),
+    "m7u01s1p04": {"kind": "numline", "min": -5, "max": 9, "marks": [-3, 7]},
+    "m7u01s1p07": {"kind": "numline", "min": -40, "max": 20, "step": 5, "hops": [{"from": -35, "by": 50, "label": "+50"}, {"from": 15, "by": -28, "label": "−28"}]},
+    "m7u01s1m05": hop_line(-120, -45, "dives 45 m"),
+    "m7u01s2p02": hop_line(0, -4, "9 jumps of −4", n=9),
+    "m7u01s2p06": {"kind": "thermometer", "min": -15, "max": 10, "value": 5, "minor": 1, "major": 5},
+    "m7u01s3r07": (pf_venn(12, 18), "The Venn diagram shows the prime factors of 12 and 18. Pencils come in boxes of 12 and erasers in boxes of 18. What is the smallest number of each so that there are the same number of pencils and erasers?"),
+    "m7u01s3p03": pf_venn(60, 90),
+    "m7u01s4r07": pf_venn(45, 60),
+    "m7u01s4p03": dict(pf_venn(48, 30), sets=["Prime factors of 48", "Prime factors of 30"]),
+    "m7u01s4p08": pf_venn(72, 90),
+    "m7u01s6p03": {"kind": "solid", "solid": "cuboid", "labels": {"a": "?", "b": "?", "c": "?"}},
+    "m7u01s6p04": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["?", "", "", ""], "right": [0, 1, 2, 3], "note": "Area = 289 cm²"},
+    "m7u01s6a05": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["?", "", "", ""], "right": [0, 1, 2, 3], "note": "Area = 0.64 m²"},
+    # show your working: two steps, either order
+    "m7u01s1p07": steps("m7u01s1p07", "A bank account has −$35. $50 is paid in, then $28 is taken out. What is the balance in dollars? Show your working.", -13, [[15, -13]],
+                        ["−35 + 50 = 15", "15 − 28 = −13"], "Paid in means add; taken out means subtract.", "−35 + 50 = 15, then 15 − 28 = −13. The balance is −$13.",
+                        traps=[(13, "Check the sign: is the account still in debt?")], unit="$", diff="M", obj="O1",
+                        fig={"kind": "numline", "min": -40, "max": 20, "step": 5, "hops": [{"from": -35, "by": 50, "label": "+50"}, {"from": 15, "by": -28, "label": "−28"}]}),
+    "m7u01s4p03": steps("m7u01s4p03", "A garden 48 m by 30 m is split into equal square plots, as large as possible, with nothing left over. How long is the side of each plot (m)? Show your working.", 6, [[6]],
+                        ["48 = 2 × 2 × 2 × 2 × 3", "30 = 2 × 3 × 5", "HCF = 2 × 3 = 6"], "The side must divide both 48 and 30: find their highest common factor.", "HCF(48, 30) = 2 × 3 = 6, so the plots are 6 m by 6 m.",
+                        traps=[(240, "240 is the LCM. Does a 240 m plot fit inside the garden?"), (2, "2 divides both, but is it the largest number that does?")], unit="m", diff="M", obj="O4",
+                        fig=pf_venn(48, 30)),
+})
+auto_figs(NOTES, _pic)
+
+
+def test_pic(q):
+    """the same pictures for Unit Test questions (build_maths.py calls this for each test question without a figure)"""
+    r = _pic(q)
+    if r is None:
+        m = _re.search(r"(\\d+) (?:\\w+ ){0,3}?(?:and|,) (\\d+) (\\w+)(?: and (\\d+) \\w+)?\\. (?:They are put|She puts)", q["prompt"])
+        m2 = _re.search(r"every (\\d+) minutes and the other every (\\d+) min", q["prompt"])
+        if m2: return pf_venn(int(m2[1]), int(m2[2]))
+        m3 = _re.search(r"between (−?\\d+) °C and (−?\\d+) °C", q["prompt"])
+        if m3: a, b = num_of(m3[1]), num_of(m3[2]); return {"kind": "thermometer", "min": min(a, b) - 5, "max": max(a, b) + 5, "value": max(a, b), "minor": 1, "major": 5}
+    return r
+
+
+def _pf_table(*ns):   # prime factorisations to work from (three or more numbers do not fit a Venn diagram)
+    from maths_notes_v4.kit4 import primes_of
+    return {"head": ["Number", "Product of primes"], "rows": [[str(n), " × ".join(map(str, primes_of(n)))] for n in ns]}
+
+
+for _qid, _ns in {"m7u01s3r05": (2, 3, 8), "m7u01s3p04": (4, 9, 12), "m7u01s3p06": (2, 3, 4, 5), "m7u01s3m04": (2, 5, 7), "m7u01s4r05": (16, 24, 40),
+                  "m7u01s4p05": (25, 50, 75), "m7u01s4a05": (84, 126, 210), "m7u01s4m06": (12, 18, 30)}.items():
+    for _les in NOTES.values():
+        for _lst in (_les.get("practice") or {}).values():
+            for _q in _lst:
+                if _q["id"] == _qid: _q["data"] = _pf_table(*_ns)
+add_figs(NOTES, {
+    "m7u01s1p08": hop_line(-8, 8, "− (−8)"),
+    "m7u01s1a03": {"kind": "thermometer", "min": -10, "max": 10, "value": 5, "minor": 1, "major": 5},
+    "m7u01s1m06": {"kind": "numline", "min": -1000, "max": 9000, "step": 1000, "marks": [-430, 8849]},
+    "m7u01s2p03": {"kind": "numline", "min": -32, "max": 2, "step": 5, "hops": [{"from": 0, "by": -3, "n": 10, "label": "10 × (−3)"}, {"from": -30, "by": 7, "label": "+7"}]},
+    "m7u01s2m07": hop_line(0, -3, "8 hours of −3", n=8),
+    "m7u01s1p03": ({"kind": "numline", "min": -2, "max": 12, "hops": [{"from": 4, "by": 6, "label": "− ☐"}]}, "The number line shows 4 − ☐ = 10: subtracting ☐ moved 6 to the RIGHT. Find the missing number ☐."),
+    "m7u01s6a01": {"kind": "numline", "min": 50, "max": 300, "bare": True, "ticks": [[50, "50"], [300, "300"]], "marks": [50, 300]},
+    "m7u01s2r06": {"kind": "numline", "min": -10, "max": 2, "hops": [{"from": 0, "by": -5, "label": "−5"}, {"from": -5, "by": -3, "label": "−3"}]},
+    "m7u01s1p09": hop_line(3, 4, "− (−4)"),
+    "m7u01s2p09": hop_line(0, -5, "4 equal jumps", n=4),
+    "m7u01s3r06": pf_venn(6, 10),
+    "m7u01s3r08": pf_venn(8, 20),
+    "m7u01s4r06": pf_venn(18, 30),
+    "m7u01s4r08": pf_venn(18, 24),
+    "m7u01s6p08": {"kind": "numline", "min": 196, "max": 225, "bare": True, "ticks": [[196, "196 = 14²"], [225, "225 = 15²"], [215, "215"]], "marks": [215]},
+    "m7u01s6a03": {"kind": "numline", "min": 484, "max": 529, "bare": True, "ticks": [[484, "22² = 484"], [500, "500"], [529, "23² = ?"]], "marks": [500]},
+})

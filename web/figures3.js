@@ -91,7 +91,15 @@
   // number line with an inequality: o.min,o.max; o.from {v, closed}, o.to {v, closed} (omit for an arrow to infinity)
   F.numline = (o) => {
     const mn = o.min != null ? o.min : -5, mx = o.max != null ? o.max : 5, x0 = 50, x1 = 430, y = 170, sx = v => x0 + (v - mn) / (mx - mn) * (x1 - x0), id = 'nl' + (++uid);
-    let s = arrow(id) + L(x0 - 20, y, x1 + 20, y, { w: 2 }); for (let v = mn; v <= mx; v++) s += L(sx(v), y - 7, sx(v), y + 7, { w: 1.5 }) + T(sx(v), y + 24, v < 0 ? '−' + (-v) : v, { size: 13 });
+    // o.bare: only the ticks given in o.ticks are numbered; o.step: number every step (long lines); o.hops: [{ from, by, n, label }] jumps drawn as arcs from a start dot – no dot where they end,
+    // so the picture shows the move but the learner still works out where it lands
+    const st = o.step || 1, minorT = (mx - mn) / st <= 40;
+    let s = arrow(id) + L(x0 - 20, y, x1 + 20, y, { w: 2 }); for (let v = mn; v <= mx; v++) { const lab = !o.bare && (v % st === 0 || (st === 1 && true)); if (lab || minorT && (mx - mn) <= 60) s += L(sx(v), y - (lab ? 7 : 4), sx(v), y + (lab ? 7 : 4), { w: lab ? 1.5 : 1 }) + (lab ? T(sx(v), y + 24, v < 0 ? '−' + (-v) : v, { size: 13 }) : ''); }
+    (o.hops || []).forEach((h, k) => { let p0 = h.from; const n = h.n || 1, hid = id + 'h' + k, x00 = sx(p0), x11 = sx(p0 + h.by * n); s += `<defs><marker id="${hid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${BLUE}"/></marker></defs>` + `<circle cx="${sx(p0)}" cy="${y}" r="6" fill="${BLUE}"/>`;
+      for (let i = 0; i < n; i++) { const p1 = p0 + h.by, xa = sx(p0), xb = sx(p1), hgt = Math.min(70, 18 + Math.abs(xb - xa) * 0.35);
+        s += `<path d="M${xa.toFixed(1)} ${y - 8} Q${((xa + xb) / 2).toFixed(1)} ${(y - 8 - hgt * 2).toFixed(1)} ${xb.toFixed(1)} ${y - 8}" fill="none" stroke="${BLUE}" stroke-width="2.6" marker-end="url(#${hid})"/>`;
+        if (h.label && n === 1) s += T((xa + xb) / 2, y - 16 - hgt, h.label, { size: 15, bold: true, fill: BLUE }); p0 = p1; }
+      if (h.label && n > 1) s += T((x00 + x11) / 2, y - 92, h.label, { size: 15, bold: true, fill: BLUE }); });
     // o.minor: equal divisions between whole numbers (10 = tenths); o.ticks: [[value, label]] extra labelled ticks; o.mark: value to point at
     const mi = o.minor || (mx - mn <= 2 && !o.ticks ? 10 : 0);
     if (mi > 1) for (let v = mn; v < mx; v++) for (let k = 1; k < mi; k++) s += L(sx(v + k / mi), y - 4, sx(v + k / mi), y + 4, { w: 1 });

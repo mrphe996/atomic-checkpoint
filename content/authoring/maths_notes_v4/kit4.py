@@ -204,3 +204,49 @@ def quad_pts(a, b, c, d):
             for i in range(3): P.append([round(P[-1][0] + L[i] * u[i][0], 3), round(P[-1][1] + L[i] * u[i][1], 3)])
             return P
     raise ValueError((a, b, c, d))
+
+
+def auto_figs(notes, rule, only=None):
+    """Give every question without a figure the picture rule(q) returns: fig | (fig, prompt) | None. Returns how many got one."""
+    n = 0
+    for (u, sid), les in notes.items():
+        if only and sid not in only: continue
+        for lst in (les.get("practice") or {}).values():
+            for q in lst:
+                if q.get("fig"): continue
+                r = rule(q)
+                if r is None: continue
+                if isinstance(r, tuple): q["fig"], q["prompt"] = r
+                else: q["fig"] = r
+                n += 1
+    return n
+
+
+# ---- number pictures ----
+def num_of(t):
+    """'−8' → -8 (the site prints a real minus sign)"""
+    return int(str(t).replace("−", "-").replace("(", "").replace(")", "").strip())
+
+
+def hop_line(start, by, label, n=1, pad=2):
+    """a number line with n jumps of size by from start (the landing point is left for the learner)"""
+    lo, hi = min(start, start + by * n, 0) - pad, max(start, start + by * n, 0) + pad
+    span = hi - lo; step = 1 if span <= 24 else 5 if span <= 120 else 10 if span <= 240 else 50
+    if step > 1: lo, hi = (lo // step) * step, -(-hi // step) * step
+    return {"kind": "numline", "min": lo, "max": hi, "step": step, "hops": [dict({"from": start, "by": by, "label": label}, **({"n": n} if n > 1 else {}))]}
+
+
+def primes_of(n):
+    out, p = [], 2
+    while n > 1:
+        while n % p == 0: out.append(p); n //= p
+        p += 1
+    return out
+
+
+def pf_venn(a, b):
+    """prime factors of a and b in a Venn diagram: shared factors in the middle (HCF = their product; LCM = product of everything)"""
+    A, B, both = primes_of(a), primes_of(b), []
+    for p in list(A):
+        if p in B: both.append(p); A.remove(p); B.remove(p)
+    return {"kind": "venn", "sets": [f"Prime factors of {a}", f"Prime factors of {b}"], "a": [str(x) for x in A], "ab": [str(x) for x in both], "b": [str(x) for x in B]}
