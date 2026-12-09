@@ -518,3 +518,127 @@ NOTES[(4, "4.5")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): place-value charts to line up decimals (compare, add, subtract), area models
+# that split a decimal into its whole and decimal parts for multiplying, bar models for sharing (dividing).
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, pv_fig, steps
+_D = r"(\d+(?:\.\d+)?)"
+BAR = lambda segs, total=None: {"kind": "bars", "rows": [dict({"segs": [{"t": t, "w": w} for t, w in segs]}, **({"total": total} if total else {}))]}
+
+
+def _rows(nums, labels, text):
+    """place-value chart with one row per number (decimal points lined up) and, if text says so, an empty answer row"""
+    from decimal import Decimal
+    big = max(nums, key=lambda v: (len(str(Decimal(v).normalize()).split(".")[0]), 0))
+    w = pv_fig(big, min(nums, key=lambda v: -len(v.partition(".")[2])), text, "none")
+    for v in nums:   # widen the chart until every number fits
+        g = pv_fig(v, v, text, "none")
+        if len(g["cols"]) > len(w["cols"]) or set(g["cols"]) - set(w["cols"]):
+            cols = [c for c in ["TTh", "Th", "H", "T", "O", ".", "t", "h", "th", "tth", "hth", "mth"] if c in set(w["cols"]) | set(g["cols"])]; w = dict(w, cols=cols)
+    def row(v):
+        if v is None: return ["." if c == "." else "" for c in w["cols"]]
+        h = pv_fig(v, v, text, "none"); m = dict(zip(h["cols"], h["rows"][0])); return ["." if c == "." else m.get(c, "") for c in w["cols"]]
+    return dict(w, rows=[row(v) for v in nums] + ([row(None)] if "answer" in labels else []), labels=labels)
+
+
+def _area(a, b):
+    """a × b with the decimal factor split into whole and decimal parts (area model)"""
+    from decimal import Decimal
+    A, B = Decimal(a), Decimal(b)
+    dec, other = (A, b) if A != A.to_integral() else (B, a)
+    if dec == dec.to_integral(): return None
+    whole, frac = int(dec), dec - int(dec)
+    top = [str(whole), format(frac.normalize(), "f")] if whole else [format(dec.normalize(), "f")]
+    return {"kind": "areamodel", "side": [other], "top": top, "tw": [max(1, whole) * 2, 1] if whole else [1]}
+
+
+def _pic(q):
+    p = q["prompt"]
+    m = _re.match(rf"^Work out {_D} ([+−]) {_D}\.$", p)
+    if m: return _rows([m[1], m[3]], [m[1], f"{m[2]} {m[3]}", "answer"], "Line up the decimal points"), p
+    m = _re.match(rf"^Work out {_D} × {_D}\.$", p)
+    if m:
+        f = _area(m[1], m[2])
+        if f: return f, p.replace("Work out", "Use the area model: find each part, then add. Work out", 1)
+    m = _re.match(rf"^Work out {_D} ÷ (\d+)\.$", p)
+    if m and int(m[2]) <= 12: return BAR([("?", 1)] * int(m[2]), m[1]), p.replace("Work out", "Share equally into the parts of the bar. Work out", 1)
+    m = _re.match(rf"^(?:Which sign\?|= or ≠\?) {_D} ☐ {_D}$", p)
+    if m: return _rows([m[1], m[2]], [m[1], m[2]], "Compare the digits column by column")
+    m = _re.match(rf"^(?:Smallest|Largest) of {_D}, {_D}, {_D}, {_D}\?$", p) or _re.match(rf"^Which is largest: {_D}, {_D}, {_D}, {_D}\?$", p)
+    if m: return _rows(list(m.groups()), list(m.groups()), "Compare the digits column by column")
+    return None
+
+
+add_figs(NOTES, {
+    "m7u04s1p01": _rows(["1.25", "1.2", "1.205", "1.52"], ["1.25 kg", "1.2 kg", "1.205 kg", "1.52 kg"], "Compare column by column"),
+    "m7u04s1p07": {"kind": "barchart", "labels": ["Mon", "Tue", "Wed", "Thu"], "values": [2.4, 2.04, 2.44, 2.404], "ylabel": "Rain (mm)", "ymax": 3, "step": 0.5},
+    "m7u04s1p05": _rows(["2.15", "2.5"], ["2.15", "2.5"], "Compare the tenths first"),
+    "m7u04s1p08": _rows(["6.200", "6.02"], ["6.200", "6.02"], "Compare column by column"),
+    "m7u04s2r08": BAR([("$1.35", 1.35), ("$3.90", 3.9)], "total"),
+    "m7u04s2p05": BAR([("0.65", 0.65), ("0.8", 0.8), ("left", 0.55)], "2 m"),
+    "m7u04s2p06": {"kind": "thermometer", "min": -5, "max": 5, "value": -1.8, "minor": 0.5, "major": 1},
+    "m7u04s2p07": BAR([("4.37", 4.37), ("☐", 5.63)], "10"),
+    "m7u04s2p08": _rows(["6.0", "1.4"], ["6", "− 1.4", "answer"], "Write 6 as 6.0 and line up the points"),
+    "m7u04s2a01": BAR([("3.47", 3.47), ("2.6", 2.6), ("?", 3.93)], "10"),
+    "m7u04s2a02": BAR([("1.25", 1.25), ("2.08", 2.08), ("?", 1.17)], "4.5"),
+    "m7u04s3r08": BAR([("$0.35", 1)] * 12, "12 apples"),
+    "m7u04s3p04": {"kind": "shape", "pts": [[0, 0], [4.2, 0], [4.2, 3.5], [0, 3.5]], "s": ["4.2 m", "3.5 m", "", ""], "right": [0, 1, 2, 3]},
+    "m7u04s3a02": {"kind": "machine", "inp": "2.5 hours", "ops": ["× 60", "× $0.08"], "out": "cost"},
+    "m7u04s4r08": BAR([("?", 1)] * 4, "$27.80 for 4 books"),
+    "m7u04s4p04": BAR([("?", 1)] * 6, "1.5 litres"),
+    "m7u04s4p05": {"kind": "shape", "pts": [[0, 0], [2, 0], [2.618, 1.902], [1, 3.078], [-0.618, 1.902]], "s": ["?"] * 5, "note": "Perimeter = 23.5 cm"},
+    "m7u04s4p07": BAR([("0.8", 1)] * 7, "☐"),
+    "m7u04s4a03": BAR([("2.1", 2.1), ("4.5", 4.5), ("3.8", 3.8), ("?", 4.2)], "4 × 3.65"),
+    "m7u04s5r05": {"kind": "areamodel", "side": ["4"], "top": ["2", "− 0.01"], "tw": [6, 1]},
+    "m7u04s5p05": {"kind": "areamodel", "side": ["21"], "top": ["$3", "− $0.05"], "tw": [6, 1]},
+    "m7u04s5p08": {"kind": "areamodel", "side": ["7"], "top": ["4", "− 0.02"], "tw": [6, 1]},
+    "m7u04s5a03": {"kind": "areamodel", "side": ["3.3"], "top": ["100", "1"], "tw": [6, 1]},
+    "m7u04s5m05": {"kind": "areamodel", "side": ["3"], "top": ["3", "− 0.01"], "tw": [6, 1]},
+    "m7u04s4a01": steps("m7u04s4a01", "* Advanced. 5 identical pens and a $2.40 ruler cost $9.15 altogether. How much is one pen ($)? Show your working.", 1.35, [[6.75, 1.35]],
+                        ["9.15 − 2.40 = 6.75", "6.75 ÷ 5 = 1.35"], "Take away the ruler first, then share between the pens.", "9.15 − 2.40 = 6.75 for 5 pens; 6.75 ÷ 5 = $1.35.",
+                        traps=[(1.83, "9.15 ÷ 5 shares the ruler's price too. Take the ruler away first.")], unit="$", diff="VH", obj="O4", tol=0.001,
+                        fig=BAR([("pen", 1.35)] * 5 + [("ruler $2.40", 2.4)], "$9.15")),
+})
+auto_figs(NOTES, _pic)
+
+
+def test_pic(q):
+    r = _pic(q)
+    if r is not None: return r
+    p = q["prompt"]
+    m = _re.search(rf"ribbon {_D} m long is cut into (\d+) equal", p)
+    if m: return BAR([("?", 1)] * int(m[2]), f"{m[1]} m")
+    m = _re.search(rf"between {_D} and {_D}\?\s+{_D} ☐", p)
+    if m: return _rows([m[1], m[2]], [m[1], m[2]], "Compare column by column")
+    m = _re.search(rf"costs \${_D}\. How much change from \$(\d+)", p)
+    if m: return BAR([(f"${m[1]}", float(m[1])), ("change", float(m[2]) - float(m[1]))], f"${m[2]}")
+    m = _re.search(rf"Work out {_D} \+ {_D} \+ {_D} mentally", p)
+    if m: return BAR([(m[1], float(m[1])), (m[2], float(m[2])), (m[3], float(m[3]))], "?")
+    m = _re.search(rf"difference between {_D} and {_D}", p)
+    if m: return _rows([m[1], m[2]], [m[1], f"− {m[2]}", "answer"], "Line up the decimal points")
+    m = _re.search(rf"costs \${_D}\. How much do (\d+) \w+ cost", p)
+    if m: return _area(m[2], m[1])
+    m = _re.search(rf"halfway between {_D} and {_D}", p)
+    if m: a, b = round(float(m[1]) * 100), round(float(m[2]) * 100); return {"kind": "numline", "min": a, "max": b, "bare": True, "ticks": [[a, m[1]], [b, m[2]]], "marks": [(a + b) // 2]}
+    m = _re.search(r"Ella buys (.+)\. She pays with a \$10 note", p)
+    if m: items = _re.findall(r"(\w+) for \$([\d.]+)", m[1]); return BAR([(f"{n} ${v}", float(v)) for n, v in items] + [("change", 10 - sum(float(v) for _, v in items))], "$10")
+    m = _re.search(rf"Find the missing number: {_D} ÷ ☐ = {_D}", p)
+    if m: return BAR([(m[2], 1)] * 4 + [("…", 1.5)], m[1])
+    m = _re.search(rf"Find the missing number: {_D} \+ ☐ = {_D}", p)
+    if m: return BAR([(m[1], float(m[1])), ("☐", float(m[2]) - float(m[1]))], m[2])
+    m = _re.search(rf"Work out {_D} × (\d+) mentally|easy way to work out {_D} × (\d+)|how you know {_D} × (\d+) must|works out (\d+) × {_D} as", p)
+    if m: g = [x for x in m.groups() if x]; return _area(g[0], g[1]) if "." in g[0] else _area(g[1], g[0])
+    m = _re.search(rf"Explain why {_D} ÷ (\d+) = ", p)
+    if m: return BAR([("?", 1)] * int(m[2]), m[1])
+    m = _re.search(rf"Sam says {_D} ÷ (\d+) = ", p)
+    if m: return BAR([("?", 1)] * int(m[2]), m[1])
+    m = _re.search(rf"writes {_D} \+ {_D} = ", p)
+    if m: return _rows([m[1], m[2]], [m[1], f"+ {m[2]}", "answer"], "Line up the decimal points")
+    m = _re.search(rf"put {_D}, {_D} and {_D} in order", p)
+    if m: return _rows(list(m.groups()), list(m.groups()), "Compare column by column")
+    m = _re.search(rf"Tom says {_D} is bigger than {_D}", p)
+    if m: return _rows([m[1], m[2]], [m[1], m[2]], "Compare the tenths first")
+    return None

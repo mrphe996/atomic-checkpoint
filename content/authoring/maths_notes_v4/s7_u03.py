@@ -220,3 +220,102 @@ NOTES[(3, "3.2")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): a place-value chart for × and ÷ by powers of 10 (the start number and the move;
+# the answer row is left empty), and a number line between the two possible roundings for rounding questions.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, pv_fig, round_line, steps
+_SUP = str.maketrans("⁰¹²³⁴⁵⁶", "0123456")
+
+
+def _pow(t):
+    t = t.strip()
+    return int(t[2:].translate(_SUP)) if t.startswith("10") and len(t) > 2 and t[2] in "⁰¹²³⁴⁵⁶" else {"10": 1, "100": 2, "1000": 3}.get(t)
+
+
+def _pv(x, op, n):
+    from decimal import Decimal
+    X = Decimal(x); r = X * (10 ** n) if op == "×" else X / (10 ** n)
+    word = "place" if n == 1 else "places"
+    return pv_fig(x, r.normalize(), f"{op} {10 ** n}: every digit moves {n} {word} {'left' if op == '×' else 'right'}", "left" if op == "×" else "right")
+
+
+def _pic(q, test=False):
+    p = q["prompt"]
+    m = _re.match(r"^Work out ([\d.]+) ([×÷]) (10[⁰¹²³⁴⁵⁶]?|100|1000)\.$", p)
+    if m and _pow(m[3]): return _pv(m[1], m[2], _pow(m[3])), p.replace("Work out", "Use the place-value chart. Work out", 1)
+    if test: return None   # a rounding line shows which end is nearer: Practice only
+    m = _re.match(r"^Round ([\d.]+) to (the nearest whole number|1 d\.p\.|2 d\.p\.|3 d\.p\.|the nearest 10)\.$", p)
+    if m:
+        step = {"the nearest whole number": 1, "1 d.p.": 0.1, "2 d.p.": 0.01, "3 d.p.": 0.001, "the nearest 10": 10}[m[2]]
+        return round_line(m[1], step), p + " The number line shows the two possible answers and the halfway point."
+    return None
+
+
+add_figs(NOTES, {
+    "m7u03s1r08": pv_fig("0.67", "67", "× ☐: the digits move 2 places left"),
+    "m7u03s1p03": pv_fig("48", "0.048", "÷ ☐: the digits move 3 places right", "right"),
+    "m7u03s1p04": pv_fig("2.4", "2400", "kg → g: × 1000", "left"),
+    "m7u03s1p05": steps("m7u03s1p05", "A coin is 1.85 mm thick. How tall is a stack of 100 coins, in cm? Show your working.", 18.5, [[185, 18.5]],
+                        ["1.85 × 100 = 185 mm", "185 ÷ 10 = 18.5 cm"], "Find the height in mm first, then change to cm (10 mm = 1 cm).", "1.85 × 100 = 185 mm = 18.5 cm.",
+                        traps=[(185, "That is the height in mm. The question asks for cm."), (1.85, "Multiply by 100 for 100 coins.")], unit="cm", diff="M", obj="O1",
+                        fig={"kind": "solid", "solid": "cylinder", "labels": {"r": "", "h": "100 coins"}}),
+    "m7u03s1p07": pv_fig("0.3", "30", "× 100: 2 places left"),
+    "m7u03s1p08": pv_fig("1000", "10", "÷ 100: 2 places right", "right"),
+    "m7u03s1a01": pv_fig("0.52", "520", "× 10³ then ÷ 10²"),
+    "m7u03s1m06": pv_fig("450", "4.5", "cm → m: ÷ 100", "right"),
+    "m7u03s2r07": round_line("9.45", 0.1),
+    "m7u03s2r08": round_line("3.29", 1),
+    "m7u03s2p03": round_line("5.098", 0.01),
+    "m7u03s2p04": {"kind": "numline", "min": 350, "max": 370, "bare": True, "ticks": [[350, "3.5"], [355, "3.55"], [360, "3.6"], [365, "3.65"], [370, "3.7"]]},
+    "m7u03s2p05": round_line("2.4867", 0.01),
+    "m7u03s2p06": round_line("4.349", 0.1),
+    "m7u03s2p07": {"kind": "numline", "min": 730, "max": 750, "bare": True, "ticks": [[730, "7.3"], [740, "7.4"], [750, "7.5"]], "marks": [740]},
+    "m7u03s2p08": round_line("52.708", 0.01),
+    "m7u03s2a01": {"kind": "numline", "min": 550, "max": 700, "bare": True, "ticks": [[550, "0.55"], [600, "0.6"], [650, "0.65"], [700, "0.7"]], "marks": [600]},
+    "m7u03s2a03": round_line("9.9951", 0.01),
+})
+auto_figs(NOTES, _pic)
+test_pic = lambda q: _pic(q, test=True)
+
+
+def _pv_rows(top, bottom, labels, text, dir="none"):
+    """chart with two given rows (either may be '' for the learner to find)"""
+    f = pv_fig(top or bottom, bottom or top, text, dir)
+    keys = f["cols"]; g = pv_fig(bottom or top, bottom or top, text, dir)
+    # rebuild on the wider of the two column sets
+    w = f if len(f["cols"]) >= len(g["cols"]) else g
+    def row(v):
+        if not v: return ["." if c == "." else "" for c in w["cols"]]
+        h = pv_fig(v, v, text, dir); cols = h["cols"]; r = h["rows"][0]; m = dict(zip(cols, r))
+        return [m.get(c, "") if c != "." else "." for c in w["cols"]]
+    return dict(w, rows=[row(top), row(bottom)], labels=labels)
+
+
+def test_pic(q):
+    r = _pic(q, test=True)
+    if r is not None: return r
+    p = q["prompt"]
+    m = _re.search(r"Round ([\d ]+(?:\.\d+)?) to (\d) decimal places|Round ([\d ]+(?:\.\d+)?) to the nearest (whole number|thousand|1000|100)", p)
+    if m:
+        x = (m[1] or m[3]).replace(" ", ""); col = f"{m[2]} decimal places" if m[1] else f"the nearest {m[4]}"
+        f = pv_fig(x, x, f"Round to {col}: which digit decides?", "none"); f["rows"] = f["rows"][:1]; f["labels"] = [""]; return f
+    m = _re.search(r"calculator shows the answer ([\d.]+)…", p)
+    if m: f = pv_fig(m[1][:9], m[1][:9], "Which digit decides the 5th decimal place?", "none"); f["rows"] = f["rows"][:1]; f["labels"] = [""]; return f
+    m = _re.search(r"([\d.]+) × 10ⁿ = ([\d.]+)\.", p)
+    if m: return _pv_rows(m[1], m[2], [m[1], m[2]], "How many places did the digits move?")
+    m = _re.search(r"^(1[0 ]+) = 10ⁿ", p)
+    if m: x = m[1].replace(" ", ""); f = pv_fig(x, x, "How many places is the 1 from the ones column?", "none"); f["rows"] = f["rows"][:1]; f["labels"] = [""]; return f
+    m = _re.search(r"☐ ÷ 10² = ([\d.]+)", p)
+    if m: return _pv_rows("", m[1], ["☐", m[1]], "÷ 10²: 2 places right – so go back 2 places left")
+    m = _re.search(r"One pen costs \$([\d.]+)\. How much do 1000 pens cost", p)
+    if m: return _pv(m[1], "×", 3)
+    m = _re.search(r"stack of (10|100) identical books is (\d+) cm", p)
+    if m: return _pv(m[2], "÷", len(m[1]) - 1)
+    m = _re.search(r"Explain why (\d+) ÷ 100 = ", p)
+    if m: return _pv(m[1], "÷", 2)
+    m = _re.search(r"Explain why ([\d.]+) × 10 is", p)
+    if m: return _pv(m[1], "×", 1)
+    return None

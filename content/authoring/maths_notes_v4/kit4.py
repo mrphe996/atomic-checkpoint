@@ -250,3 +250,32 @@ def pf_venn(a, b):
     for p in list(A):
         if p in B: both.append(p); A.remove(p); B.remove(p)
     return {"kind": "venn", "sets": [f"Prime factors of {a}", f"Prime factors of {b}"], "a": [str(x) for x in A], "ab": [str(x) for x in both], "b": [str(x) for x in B]}
+
+
+# ---- place value and rounding pictures ----
+_PV = {4: "TTh", 3: "Th", 2: "H", 1: "T", 0: "O", -1: "t", -2: "h", -3: "th", -4: "tth", -5: "hth", -6: "mth"}
+
+
+def pv_fig(x, result, move_text, dir="left"):
+    """place-value chart: the start number's digits, an empty row for the answer, and the move (digits do not reappear)"""
+    from decimal import Decimal
+    def digs(v):
+        t = format(Decimal(str(v)).normalize(), "f"); ip, _, fp = t.partition(".")
+        return {len(ip) - 1 - i: d for i, d in enumerate(ip) if not (d == "0" and i == 0 and len(ip) == 1 and fp)} | {-1 - i: d for i, d in enumerate(fp)}
+    a, b = digs(x), digs(result)
+    hi, lo = min(4, max([0] + list(a) + list(b))), max(-6, min([0] + list(a) + list(b)))
+    cols = [_PV[k] for k in range(hi, -1, -1)] + ["."] + [_PV[k] for k in range(-1, lo - 1, -1)]
+    keys = list(range(hi, -1, -1)) + [None] + list(range(-1, lo - 1, -1))
+    row = ["." if k is None else a.get(k, "") for k in keys]
+    return {"kind": "pvchart", "cols": cols, "rows": [row, ["." if k is None else "" for k in keys]], "labels": [str(x), "answer"], "move": {"text": move_text, "dir": dir}}
+
+
+def round_line(x, step):
+    """number line from the multiple of step below x to the one above, with the halfway point and x marked"""
+    from decimal import Decimal
+    X, S = Decimal(str(x)), Decimal(str(step)); lo = (X // S) * S; hi = lo + S; mid = lo + S / 2
+    k = Decimal(10) ** max(0, -min(X.as_tuple().exponent, S.as_tuple().exponent, mid.as_tuple().exponent)); sc = lambda v: int(v * k)
+    f = lambda v: format(v.normalize(), "f")
+    t = [[sc(lo), f(lo)], [sc(mid), f(mid)], [sc(hi), f(hi)]]
+    if X not in (lo, mid, hi): t.append([sc(X), f(X)])
+    return {"kind": "numline", "min": sc(lo), "max": sc(hi), "bare": True, "ticks": t, "marks": [sc(X)]}

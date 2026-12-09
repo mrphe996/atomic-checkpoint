@@ -208,4 +208,19 @@
     s += T(20 + bw / 2, y + h + 18, 'input', { size: 12, fill: '#6B7A90' }) + T(20 + (n - 1) * (bw + gap) + bw / 2, y + h + 18, 'output', { size: 12, fill: '#6B7A90' });
     return { svg: W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 130"'), a: {} };
   };
+  /* Place-value chart: o.cols column headings (a '.' column is the decimal point), o.rows [[digit per column]] (row labels in o.labels),
+     o.move = { from, to, text }: an arrow from row from to row to with the reason (e.g. '× 100: 2 places left') */
+  F.pvchart = (o) => {
+    const cols = o.cols || ['Th', 'H', 'T', 'O', '.', 't', 'h', 'th'], rows = o.rows || [], lab = o.labels || [], lw = lab.length ? 70 : 0;
+    const cw = (440 - lw) / cols.filter(c => c !== '.').length, x0 = 20 + lw, rh = 44, y0 = 40; let s = '', x = x0; const xs = [];
+    cols.forEach(c => { if (c === '.') { xs.push(x); return; } xs.push(x + cw / 2); s += `<rect x="${x}" y="${y0 - 30}" width="${cw}" height="30" fill="#E8EEF7" stroke="${INK}" stroke-width="1.5"/>` + T(x + cw / 2, y0 - 15, c, { size: 14, bold: true }); x += cw; });
+    rows.forEach((r, i) => { const y = y0 + i * rh; let xx = x0; cols.forEach((c, j) => { if (c === '.') { if (r.some((d, k) => k > j && d !== '' && d != null)) s += `<circle cx="${xx}" cy="${y + rh / 2 + 8}" r="4" fill="${INK}"/>`; return; }
+        s += `<rect x="${xx}" y="${y}" width="${cw}" height="${rh}" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`; if (r[j] !== '' && r[j] != null) s += T(xx + cw / 2, y + rh / 2, r[j], { size: 20, bold: true, fill: r[j] === '?' ? '#D62F4B' : INK }); xx += cw; });
+      if (lab[i]) s += T(20 + lw - 8, y + rh / 2, lab[i], { size: 13, bold: true, anchor: 'end' }); });
+    const yEnd = y0 + rows.length * rh;
+    if (o.move && o.move.dir === 'none') s += T(240, yEnd + 22, o.move.text, { size: 15, bold: true, fill: '#3B7DD8' });
+    else if (o.move) s += `<defs><marker id="pva" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3B7DD8"/></marker></defs>` + T(240, yEnd + 22, o.move.text, { size: 15, bold: true, fill: '#3B7DD8' }) +
+      `<line x1="${o.move.dir === 'right' ? 160 : 320}" y1="${yEnd + 42}" x2="${o.move.dir === 'right' ? 320 : 160}" y2="${yEnd + 42}" stroke="#3B7DD8" stroke-width="3" marker-end="url(#pva)"/>`;
+    return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${yEnd + (o.move ? (o.move.dir === 'none' ? 36 : 60) : 16)}"`), a: {} };
+  };
 })();
