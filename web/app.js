@@ -15,6 +15,7 @@
   const go = (r, opts) => { if (opts) Object.assign(UI, opts); if (location.hash.slice(1) === r) render(); else location.hash = r; };
   const svgI = (name, size = 16, color) => AtomicIcons.ic(name, { size, filled: /^player-/.test(name), color: color && color !== 'currentColor' && color !== '#1C2A3A' ? color : null });
   const I = { play: 'player-play', pause: 'player-pause', check: 'check', sheet: 'file-text', lock: 'lock', flag: 'flag', bulb: 'bulb', full: 'maximize' };
+  const fillTi = (box, c) => { const p = box.querySelector('svg.ti-i:not(.ti-art) path'); if (p) p.setAttribute('fill', c); };   // a Tabler play icon is drawn filled; a library drawing keeps its colours
   const FLAME = AtomicIcons.html('flame', { filled: true, size: 18, color: '#E8590C' });
   const STAR = AtomicIcons.html('star', { filled: true, size: 16, color: '#E0A800' });
   const unitIcon = n => { const name = AtomicIcons.unit(Core.STAGE, n); if (!name) return el('span', { class: 'ic mic', 'aria-hidden': 'true' }, String(n)); const sp = el('span', { class: 'ic tic c' + (n % 5), 'aria-hidden': 'true' }); sp.append(AtomicIcons.ic(name)); return sp; };
@@ -299,10 +300,8 @@
   // top menu: every stage, with Science, Mathematics and ESL listed separately under it
   function stagesMenu() {
     const panel = el('div', { class: 'stmenu', id: 'stagesMenu', hidden: true, role: 'menu' });
-    const ic = d => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-    const SUB = [[0, 'Science', 'sci', ic('<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>')],
-      [10, 'Mathematics', 'math', ic('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h0M16 12h0M8 16h2M12 16h0M16 16h0"/>')],
-      [20, 'English (ESL)', 'esl', ic('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')]];
+    const ic = n => (window.CamEmoji && CamEmoji.el(n, 30) || { outerHTML: '' }).outerHTML;   // the subject's CamDay library drawing
+    const SUB = [[0, 'Science', 'sci', ic('testtube')], [10, 'Mathematics', 'math', ic('calculator')], [20, 'English (ESL)', 'esl', ic('talkbubble')]];
     let sel = Core.levelOf ? Core.levelOf(Core.STAGE) : 7; if (!(sel >= 1 && sel <= 9)) sel = 7;
     const side = el('div', { class: 'stm-side', role: 'tablist', 'aria-label': 'Stage' }), pills = el('div', { class: 'stm-pills' }), head = el('div', { class: 'stm-head' });
     const pill = (n, [off, name, cls, svg]) => { const g = off + n;
@@ -650,9 +649,9 @@
     const player = el('div', { class: 'player' }, v);
     // the pause question is answered on the video itself (also in full screen), so young learners never have to leave the picture
     const qlayer = el('div', { class: 'qlayer', hidden: true, role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Pause question' });
-    const big = el('button', { class: 'bigplay', type: 'button', 'aria-label': 'Play lesson' }, svgI(I.play, 34, '#1C2A3A', 0)); big.querySelector('path').setAttribute('fill', '#1C2A3A'); player.append(big);
+    const big = el('button', { class: 'bigplay', type: 'button', 'aria-label': 'Play lesson' }, svgI(I.play, 34, '#1C2A3A', 0)); fillTi(big, '#1C2A3A'); player.append(big);
     const panel = el('div', { class: 'stoppanel', 'aria-live': 'polite' });
-    const ppBtn = el('button', { class: 'btn primary small pp', type: 'button', 'aria-label': 'Play' }, svgI(I.play, 16, '#fff', 0)); ppBtn.querySelector('path').setAttribute('fill', '#fff');
+    const ppBtn = el('button', { class: 'btn primary small pp', type: 'button', 'aria-label': 'Play' }, svgI(I.play, 16, '#fff', 0)); fillTi(ppBtn, '#fff');
     const fill = el('div', { class: 'fill' }); const track = el('div', { class: 'track', role: 'slider', tabindex: '0', 'aria-label': 'Video position', 'aria-valuemin': 0, 'aria-valuemax': Math.round(s.video.dur) }, fill);
     const time = el('span', { class: 'time' }, `0:00 / ${fmt(s.video.dur)}`);
     const spd = el('button', { class: 'chip', type: 'button', 'aria-label': 'Playback speed' }, UI.speed + '×');
@@ -706,7 +705,7 @@
     const drawMarks = () => { track.querySelectorAll('.mk').forEach(x => x.remove()); s.stops.forEach((x, i) => { const d = Core.stopDone(st, sid, x); track.append(el('button', { class: 'mk' + (x.kind === 'say' ? ' say' : '') + (d ? ' done' : ''), type: 'button', style: `left:${x.t / s.video.dur * 100}%`, title: `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} · ${fmt(x.t)}`, 'aria-label': `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} at ${fmt(x.t)}${d ? ' (answered)' : ''}`, onclick: e => { e.stopPropagation(); if (d || review()) { v.pause(); v.currentTime = x.t; showStop(x, true); } } }, String(i + 1))); }); };
     const next = () => s.stops.find(x => !Core.stopDone(st, sid, x));
     const syncUi = () => { const t = v.currentTime || 0; fill.style.width = (t / s.video.dur * 100) + '%'; time.textContent = `${fmt(t)} / ${fmt(s.video.dur)}`; track.setAttribute('aria-valuenow', Math.round(t));
-      const playing = !v.paused; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ic.querySelector('path').setAttribute('fill', '#fff'); ppBtn.append(ic); ppBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      const playing = !v.paused; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ppBtn.append(ic); fillTi(ppBtn, '#fff'); ppBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
       big.hidden = playing || !!openStop; player.classList.toggle('paused-q', !!openStop);
       const c = s.captions.filter(x => x[0] <= t + 0.05).pop(); capT.textContent = c ? c[1] : ''; };
     function showStop(x, again) {
@@ -1155,7 +1154,7 @@
     const chat = el('div', { class: 'spchat', id: 'spChat', 'aria-live': 'polite' });
     const input = el('input', { type: 'text', id: 'spInput', maxlength: 300, autocomplete: 'off', placeholder: SR ? 'Tap the microphone and speak, or type here' : 'Type your answer here', 'aria-label': 'Your answer' });
     const send = el('button', { class: 'btn primary', type: 'button', id: 'spSend' }, 'Send', el('span', { class: 'arr' }, ' →'));
-    const mic = SR ? el('button', { class: 'spmic', type: 'button', id: 'spMic', 'aria-label': 'Speak your answer', 'aria-pressed': 'false', html: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' }) : null;
+    const mic = SR ? el('button', { class: 'spmic', type: 'button', id: 'spMic', 'aria-label': 'Speak your answer', 'aria-pressed': 'false', html: (window.CamEmoji && CamEmoji.el('microphone', 30) || { outerHTML: '' }).outerHTML }) : null;
     const status = el('p', { class: 'spstatus muted', id: 'spStatus' }, SR ? 'Tap the microphone, speak, then stop. You can also type.' : 'This browser cannot listen. Type your answers, or open Camday in Chrome to speak.');
     const row = el('div', { class: 'sprow' }, mic, input, send);
     const room = el('section', { class: 'card sproom' }, chat, row, status,
@@ -2307,9 +2306,11 @@
     if (q.listen && q.listen.audio) {   // exam listening: one recording shared by a group of questions, played at most twice (counted per recording)
       const L = q.listen, plays = draft.plays = draft.plays || {}, grp = qs.map((x, k) => [x, k]).filter(([x]) => x.listen && x.listen.audio === L.audio).map(([, k]) => k + 1);
       const left = () => 2 - (plays[L.audio] || 0); const info = el('small', { class: 'muted' });
-      const pb = el('button', { type: 'button', class: 'btn small listen', onclick: () => { if (left() <= 0) return; plays[L.audio] = (plays[L.audio] || 0) + 1; X.save(); window.Primary && Primary.play(L.audio, 1); upd(); } }, '🔊 Play the recording');
-      const upd = () => { pb.disabled = left() <= 0; info.textContent = left() > 0 ? `Plays left: ${left()} of 2.` : 'You have heard the recording twice.'; }; upd();
-      card.append(QE.picStrip(L.pics) || '', el('div', { class: 'audiobar', role: 'group', 'aria-label': 'Listening' }, pb, info), el('p', { class: 'muted listenset' }, `${L.set || ''} Read questions ${grp[0]}–${grp[grp.length - 1]} before you play it.`));
+      const deck = QE.listenDeck({ key: L.audio, title: L.title, set: `${L.set || ''} Read questions ${grp[0]}–${grp[grp.length - 1]} before you play it.`, pics: L.pics, noSlow: true, label: 'Play the recording', extra: info,
+        allow: () => left() > 0, play: () => { plays[L.audio] = (plays[L.audio] || 0) + 1; X.save(); upd(); return window.Primary && Primary.play(L.audio, 1); } });
+      const pb = deck.querySelector('.lstn-play');
+      const upd = () => { pb.disabled = left() <= 0 && !deck.classList.contains('on'); info.textContent = left() > 0 ? `Plays left: ${left()} of 2.` : 'You have heard the recording twice.'; }; upd();
+      card.append(deck);
     }
     const onAns = r => { draft.answers[q.id] = r; draft.ts = Date.now(); X.save(); saved.textContent = 'Draft saved ' + new Date().toLocaleTimeString(); drawNav(); };
     if (Core.TAP && q.tap && window.CamTap) {   // ESL Stage 1: big pictures, the guide reads it, one tap; the next question follows by itself
@@ -3035,13 +3036,13 @@
         const stg = el('select', { id: 'pickStage', 'aria-label': 'Stage' }, ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => el('option', { value: n, selected: n === 7 ? '' : null }, `Stage ${n}`)));
         const view = () => { const g = Number(subj.value) + Number(stg.value); go(Core.subjectKeys(Number(stg.value)).includes(g) && !Core.stageLocked(g) ? 'stage-' + g : 'courses'); };
         const feat = (svg, t) => el('span', { class: 'lp-feat' }, el('i', { 'aria-hidden': 'true', html: svg }), el('b', {}, t));
-        const ic = d => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+        const ic = n => (window.CamEmoji && CamEmoji.el(n, 30) || { outerHTML: '' }).outerHTML;
         return el('div', { class: 'lp-levels' },
           el('b', { class: 'lp-picklab' }, 'Explore the courses for Cambridge Stages 1 to 9'),
           el('div', { class: 'lp-pick', id: 'coursePick' }, el('span', { class: 'lp-picktag' }, 'Choose a course'),
             el('label', { class: 'lp-pf' }, el('span', {}, 'Subject'), subj), el('label', { class: 'lp-pf' }, el('span', {}, 'Stage'), stg),
             el('button', { class: 'btn primary', type: 'button', id: 'pickView', onclick: view }, 'View ', el('span', { class: 'arr' }, '→'))),
-          el('div', { class: 'lp-feats' }, feat(ic('<path d="M8 5v14l11-7z"/>'), 'Lessons that ask questions'), feat(ic('<path d="M4 20h16M6 16l10-10 3 3-10 10H6z"/>'), 'Practice for every topic'), feat(ic('<circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/>'), 'Unit Tests and a certificate')));
+          el('div', { class: 'lp-feats' }, feat(ic('play'), 'Lessons that ask questions'), feat(ic('pencil'), 'Practice for every topic'), feat(ic('medal'), 'Unit Tests and a certificate')));
       })())));
 
     // ---- the four-box demo ----

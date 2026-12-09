@@ -7,9 +7,13 @@
   /* ---------------- audio ---------------- */
   // one recording at a time; stop() silences it (and the browser voice) when the learner leaves the page, the question or the tab
   let playing = null, want = 0;
-  function stop() { want++; if (playing) { try { playing.pause(); } catch (e) { } playing = null; } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } }
+  // 'cam-audio' events tell a listening panel when its recording plays, moves on or stops: {key, state: play|time|end, t, d}
+  const tell = (key, state, a) => document.dispatchEvent(new CustomEvent('cam-audio', { detail: { key, state, t: a ? a.currentTime : 0, d: a && isFinite(a.duration) ? a.duration : 0 } }));
+  function stop() { want++; if (playing) { const k = playing.key; try { playing.pause(); } catch (e) { } playing = null; tell(k, 'end'); } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } }
   function start(url, rate, key) {
-    try { if (playing) playing.pause(); const a = new Audio(url); a.playbackRate = rate; a.preservesPitch = true; a.key = key; playing = a; a.onended = () => { if (playing === a) playing = null; }; return a.play().catch(() => { }); } catch (e) { return Promise.resolve(); }
+    try { if (playing) playing.pause(); const a = new Audio(url); a.playbackRate = rate; a.preservesPitch = true; a.key = key; playing = a;
+      a.onplay = () => tell(key, 'play', a); a.ontimeupdate = () => tell(key, 'time', a); a.onpause = () => tell(key, 'end', a);
+      a.onended = () => { if (playing === a) playing = null; tell(key, 'end', a); }; return a.play().catch(() => tell(key, 'end')); } catch (e) { return Promise.resolve(); }
   }
   function play(src, rate = 1) {
     const t = ++want; if (playing) { try { playing.pause(); } catch (e) { } }
@@ -20,11 +24,7 @@
   A.current = () => (playing && !playing.paused ? playing.key : null);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
   window.addEventListener('pagehide', stop);
-  A.audioBar = function (src, slow) {
-    const b1 = el('button', { type: 'button', class: 'btn small listen', onclick: () => play(src, 1) }, '🔊 Listen');
-    const b2 = el('button', { type: 'button', class: 'btn small ghost', onclick: () => play(src, 0.75) }, '🐢 Slowly');
-    return el('div', { class: 'audiobar', role: 'group', 'aria-label': 'Listen' }, b1, b2, el('span', { class: 'muted' }, 'Listen as many times as you like.'));
-  };
+  A.audioBar = function (src, slow) { return window.QE.listenDeck({ key: src, play: r => play(src, r), note: 'Listen as many times as you like.' }); };
 
   /* ---------------- matching what was heard ---------------- */
   const norm = s => String(s || '').toLowerCase().replace(/iz(e|ed|ing|ation)/g, 'is$1').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();

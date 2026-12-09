@@ -1,5 +1,5 @@
 """Word games checks (preview build). Run after `node tools/write-config.mjs` with the range server on :8765."""
-import os, json
+import re, os, json
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
@@ -64,16 +64,16 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='game-balloon'"); pg.wait_for_timeout(1300)
     if SHOTS: pg.screenshot(path=SHOTS + '/balloon.png')
     wt = target(); wid = byw[wt]['id'] if wt in byw else None
-    s0 = int(pg.inner_text('#gScore').split()[1])
+    s0 = int(re.search(r'\d+', pg.inner_text('#gScore')).group())
     if wid: pg.dispatch_event(f'.gbal[data-w="{wid}"]', 'pointerdown')
     pg.wait_for_timeout(400)
-    ok(int(pg.inner_text('#gScore').split()[1]) > s0, 'G10 Balloon Pop: popping the right balloon scores')
+    ok(int(re.search(r'\d+', pg.inner_text('#gScore')).group()) > s0, 'G10 Balloon Pop: popping the right balloon scores')
     # wrong pop costs a heart
     pg.wait_for_timeout(800); wt = target(); wid = byw[wt]['id'] if wt in byw else None
     other = pg.evaluate(f"([...document.querySelectorAll('.gbal')].find(b => b.dataset.w !== '{wid}') || {{}}).dataset.w")
     if other: pg.dispatch_event(f'.gbal[data-w="{other}"]', 'pointerdown')
     pg.wait_for_timeout(300)
-    ok(pg.inner_text('#gHearts').count('❤️') == 2, 'G11 A wrong answer costs a heart')
+    ok(len(pg.query_selector_all('#gHearts [aria-label=heart]')) == 2, 'G11 A wrong answer costs a heart')
     # 5 whack
     pg.evaluate("location.hash='game-whack'"); pg.wait_for_timeout(2600)
     if SHOTS: pg.screenshot(path=SHOTS + '/whack.png')

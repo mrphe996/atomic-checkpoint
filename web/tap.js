@@ -32,6 +32,9 @@
     abc: '<svg viewBox="0 0 64 64" width="92" height="92"><rect x="4" y="18" width="24" height="24" rx="5" fill="#E5484D"/><rect x="20" y="30" width="24" height="24" rx="5" fill="#3E7BD6"/><rect x="36" y="10" width="24" height="24" rx="5" fill="#2EAD6B"/><path d="M11 36l5-12 5 12M13 32h6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 36v12h6a3 3 0 0 0 0-6h-6m0 0h5a3 3 0 0 0 0-6h-5" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M53 17a6 6 0 1 0 0 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
     star: '<svg viewBox="0 0 48 48" width="64" height="64"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z" fill="#FFC83D" stroke="#C79400" stroke-width="2"/></svg>',
   };
+  // the buttons show CamDay library drawings, at the size of the drawn button they replace
+  for (const [k, n] of Object.entries({ spk: 'volume', book: 'music', mic: 'microphone', ear: 'volume', home: 'house', again: 'repeat', x: 'symcross', hint: 'bulb', musicOn: 'music', musicOff: 'mute', tv: 'tv', abc: 'abcblocks', star: 'star' })) {
+    const a = window.CamEmoji && CamEmoji.el(n, (I[k].match(/width="(\d+)"/) || [0, 44])[1]); if (a) I[k] = a.outerHTML; }
   const gap = s => String(s).replace('___', '<b class="tp-gap">?</b>');
   const btn = (cls, label, svg) => `<button class="${cls}" type="button" aria-label="${label}">${svg}</button>`;
 
@@ -51,7 +54,7 @@
     const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.', spell: 'Listen, and spell the word.', gram: 'Look, and tap the word.', look: 'Look, and tap.' };
     const Q = () => items[list[qi]];
     const dots = () => list.map((n, i) => `<i class="dot${i < qi ? ' done' : i === qi ? ' on' : ''}"></i>`).join('');
-    H(`<div class="tp-start${o.gram ? ' gstart' : ''}">${o.gram ? `<div class="gvid"></div>${o.gram.rule ? `<div class="tp-rule"><b>${o.gram.rule}</b>${o.gram.ex ? `<span>${o.gram.ex}</span>` : ''}</div>` : ''}` : ''}<div class="tp-startbtns">${btn('tp-play', o.gram ? 'Play the grammar game' : 'Start', '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>')}${o.toGram ? btn('tp-gbtn', 'Grammar game', I.abc + '<span>Grammar</span>') : ''}</div></div>`);
+    H(`<div class="tp-start${o.gram ? ' gstart' : ''}">${o.gram ? `<div class="gvid"></div>${o.gram.rule ? `<div class="tp-rule"><b>${o.gram.rule}</b>${o.gram.ex ? `<span>${o.gram.ex}</span>` : ''}</div>` : ''}` : ''}<div class="tp-startbtns">${btn('tp-play', o.gram ? 'Play the grammar game' : 'Start', (window.CamEmoji && CamEmoji.el('play', 150) || { outerHTML: '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>' }).outerHTML)}${o.toGram ? btn('tp-gbtn', 'Grammar game', I.abc + '<span>Grammar</span>') : ''}</div></div>`);
     if (o.gram && o.gram.video) host.querySelector('.gvid').append(o.gram.video());
     host.querySelector('.tp-play').onclick = () => { if (o.music && o.music.auto) { o.music.auto(); drawMusic(); } show(true); };
     const gb = host.querySelector('.tp-gbtn'); if (gb) gb.onclick = () => { stop(); tools.remove(); o.toGram(); };

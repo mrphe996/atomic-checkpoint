@@ -9,6 +9,8 @@
   const RE = new RegExp("(🗑️|🔁|🌟|🔒|🔔|🔍|🎧|🎤|🔊|📖|👀|📒|📝|🧪|🖨|📄|🎓|🏆|🏁|🏛|🗂|📘|📚|🧠|✏️|💡|🎉|🔤|🤔|⚠️|🔑|🗑|🎯|🧭|🧩|👑|🙂|🙈|🚫|💬|🏠|🐞|🔥|🎵|🎮|📧|📐|🔬|☀️|🌙|👉|💪|📊|📈|🎲|👤|💓|🐢|🟢|🟡|🔴|→|←|↑|↓|⬇|↗|⇄|↺|▲|▼|▾|◀|▶|⏸|✓|✅|✗|✕|★|☆|⭐|✦|✨|☰|✎|⚠|⚑|◎|○|◯|☐|▣|⚫)️?", 'gu');
   // ic('flask') · ic('star', {filled:true, size:20, color:'#287C34', label:'Starred'})
   function ic(name, o) {
+    // the CamDay library drawing for this icon, when web/emoji-art.js has one
+    const A = typeof window !== 'undefined' && window.CamArtIcon && window.CamArtIcon(name, o); if (A) return A;
     o = o || {}; const fill = (o.filled && F[name]) || !O[name];
     const s = document.createElementNS(NS, 'svg');
     s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ti-i' + (fill ? ' ti-f' : '') + (o.cls ? ' ' + o.cls : ''));

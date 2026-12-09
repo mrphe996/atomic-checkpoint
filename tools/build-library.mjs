@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import vm from 'node:vm';
 const W = 'web/library/', read = f => fs.readFileSync(f, 'utf8');
 globalThis.window = globalThis;
-vm.runInThisContext(read(W + 'lib.js')); for (const a of ['art1', 'art2', 'art3', 'art-terms1', 'art-terms2', 'art-terms3', 'art-terms4', 'art-terms5', 'art-terms6', 'art-terms7', 'art-terms8', 'art-terms9', 'art-terms10', 'art-terms11', 'art-terms12', 'art-terms13', 'art-s1', 'art-kho1', 'art-s1b', 'art-s1c', 'art-s1d', 'art-s2a', 'art-s4a', 'art-y1']) vm.runInThisContext(read(`web/${a}.js`));
+vm.runInThisContext(read(W + 'lib.js')); for (const a of ['art1', 'art2', 'art3', 'art-terms1', 'art-terms2', 'art-terms3', 'art-terms4', 'art-terms5', 'art-terms6', 'art-terms7', 'art-terms8', 'art-terms9', 'art-terms10', 'art-terms11', 'art-terms12', 'art-terms13', 'art-s1', 'art-kho1', 'art-s1b', 'art-s1c', 'art-s1d', 'art-s2a', 'art-s4a', 'art-y1', 'art-icons']) vm.runInThisContext(read(`web/${a}.js`));
 const SCENES = fs.readdirSync(W + 'scenes').filter(f => f.endsWith('.js')).sort();
 SCENES.forEach(f => vm.runInThisContext(read(W + 'scenes/' + f), { filename: f }));
 

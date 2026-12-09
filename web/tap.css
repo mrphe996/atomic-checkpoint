@@ -161,3 +161,5 @@
 .tp-room .tp-q.look .opt:not(.word) svg{height:100%;width:auto;max-width:100%}
 .tp-room .tp-q.look .opt.word.long{font-size:clamp(17px,2.5vw,26px);line-height:1.2;padding:8px 10px}   /* a long answer (a group name, a sentence) stays inside its button */
 .tp-room .tp-q.look .tp-words+.opts .opt:not(.word){height:clamp(150px,32vh,260px)}   /* no figure above: the picture cards can be taller */
+/* library drawings on the coloured round buttons: on a white disc, so they read on blue, green and purple */
+.tp-room button > svg.artstill,.tp-start button > svg.artstill{background:#fff;border-radius:50%;padding:6px;box-sizing:content-box}

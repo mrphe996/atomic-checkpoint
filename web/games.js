@@ -277,7 +277,8 @@ window.Games = (function () {
       for (let y = -40 + (offset % 40); y < CH; y += 40) { c.fillStyle = (Math.round((y - offset) / 40) % 2) ? '#E53935' : '#fff'; c.fillRect(roadX - 10, y, 10, 40); c.fillRect(roadX + 240, y, 10, 40); }
       c.fillStyle = '#fff'; for (let i = 1; i < lanes; i++) for (let y = -60 + (offset % 60); y < CH; y += 60) c.fillRect(roadX + i * lw - 2, y, 4, 34);
       c.fillStyle = '#3E9447'; for (let y = -120 + (offset % 120); y < CH; y += 120) { c.beginPath(); c.arc(24, y + 30, 16, 0, 7); c.arc(CW - 24, y + 90, 18, 0, 7); c.fill(); }
-      c.font = '26px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; stars.forEach(s => c.fillText('⭐', roadX + lw * (s.lane + 0.5), s.y));
+      c.font = '26px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; const starImg = window.CamEmoji && CamEmoji.image('⭐');   // the library's star
+      stars.forEach(s => starImg && starImg.complete ? c.drawImage(starImg, roadX + lw * (s.lane + 0.5) - 15, s.y - 15, 30, 30) : c.fillText('⭐', roadX + lw * (s.lane + 0.5), s.y));
       if (R) R.opts.forEach((w, i) => { const x = roadX + lw * i + 6, ww = lw - 12;
         c.fillStyle = 'rgba(0,0,0,.2)'; rr(x, rowY + 4, ww, 46, 12); c.fill(); c.fillStyle = '#FFFFFF'; rr(x, rowY, ww, 46, 12); c.fill();
         c.fillStyle = '#0E2A52'; let fs = 17; c.font = `800 ${fs}px Outfit, sans-serif`; while (c.measureText(w.w).width > ww - 10 && fs > 10) { fs--; c.font = `800 ${fs}px Outfit, sans-serif`; } c.fillText(w.w, x + ww / 2, rowY + 24); });

@@ -283,6 +283,46 @@
     if (!P || !P.length) return null;
     return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures for the recording' }, ...P.map(p => el('figure', { class: 'lpic' }, Object.assign(artPic(p.e), { className: 'lpe' + (/^@/.test(p.e) ? ' drawn' : '') }), el('figcaption', {}, p.t))));
   }
+  // a listening panel (practice, tests, listen-and-repeat): the headphones, what the recording is about, the pictures it talks about, a big play button,
+  // a slow button and a sound wave that moves while it plays; after a first try the words can be shown as a conversation
+  const pic = (n, size) => (window.CamEmoji && CamEmoji.el(n, size || 34)) || document.createTextNode('');
+  function listenDeck(o) {
+    const root = el('section', { class: 'lstn', 'aria-label': 'Listening' });
+    const btnL = (n, t) => [pic(n, 30), el('span', {}, t)];
+    const on = v => { root.classList.toggle('on', v); pb.replaceChildren(...btnL(v ? 'sympause' : 'play', v ? 'Pause' : (o.label || 'Listen'))); pb.setAttribute('aria-pressed', String(v)); if (!v) time.textContent = ''; };
+    const fmt = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+    const time = el('span', { class: 'lstn-time', 'aria-hidden': 'true' });
+    const stopAll = () => { if (window.Primary) Primary.stop(); else if ('speechSynthesis' in window) speechSynthesis.cancel(); on(false); };
+    let heard = 0;   // a recording that never starts (no network, not signed in) must not leave the panel 'playing'
+    const go = rate => { if (root.classList.contains('on')) return stopAll(); if (o.allow && !o.allow()) return; on(true); const n = heard;
+      Promise.resolve(o.play(rate)).then(r => { if (r === 'spoken-end') on(false); }); if (o.key) setTimeout(() => { if (heard === n) on(false); }, 6000); };
+    const pb = el('button', { type: 'button', class: 'lstn-play listen', onclick: () => go(1) }, ...btnL('play', o.label || 'Listen'));
+    const slow = o.noSlow ? null : el('button', { type: 'button', class: 'lstn-slow', onclick: () => go(o.slowRate || 0.75) }, ...btnL('tortoise', 'Slowly'));
+    const wave = el('div', { class: 'lstn-wave', 'aria-hidden': 'true' }, ...Array.from({ length: 18 }, (_, i) => el('i', { style: `animation-delay:${(i * 0.07).toFixed(2)}s;height:${[30, 55, 80, 45, 95, 60, 35, 70, 100, 50, 75, 40, 90, 55, 30, 65, 85, 45][i]}%` })));
+    if (o.key) {   // the book recording: follow its playing state
+      const h = e => { const d = e.detail; if (d.key !== o.key) { if (d.state === 'play') on(false); return; } heard++; if (d.state === 'play') on(true); else if (d.state === 'end') on(false); else if (d.d) time.textContent = fmt(d.t) + ' / ' + fmt(d.d); };
+      document.addEventListener('cam-audio', h); new MutationObserver((_, ob) => { if (!root.isConnected) { document.removeEventListener('cam-audio', h); ob.disconnect(); } }).observe(document.body, { childList: true, subtree: true });
+    }
+    const head = el('div', { class: 'lstn-top' }, el('span', { class: 'lstn-art' }, pic('headphones', 72)),
+      el('div', { class: 'lstn-meta' }, el('span', { class: 'lstn-k' }, o.title ? 'Listening · ' + o.title : 'Listening'), o.set ? el('p', {}, o.set) : null,
+        el('ol', { class: 'lstn-steps' }, ...[['eyes', o.pics && o.pics.length ? 'Look at the pictures' : 'Read the question'], ['headphones', 'Listen'], ['pencil', 'Answer']].map(([n, t]) => el('li', {}, pic(n, 22), t)))));
+    root.append(head);
+    if (o.pics && o.pics.length) root.append(el('p', { class: 'lstn-cap' }, 'In the recording'), picStrip(o.pics));
+    const deckRow = el('div', { class: 'lstn-deck audiobar', role: 'group', 'aria-label': 'Listen' }, pb, slow, wave, time);
+    root.append(deckRow);
+    if (o.extra) deckRow.append(...[].concat(o.extra).filter(Boolean));
+    if (o.note) root.append(el('p', { class: 'lstn-note' }, o.note));
+    const words = el('div', { class: 'lstn-words listenwords', hidden: true }); root.words = words;
+    if (o.lines && o.lines.length) {   // the words, as a conversation (only after a first try)
+      const who = [...new Set(o.lines.map(x => x[0]))], face = ['girl', 'boy', 'adult', 'teacher'];
+      words.append(...o.lines.map(([w, t]) => el('div', { class: 'lstn-b s' + (who.indexOf(w) % 2) }, el('span', { class: 'lstn-who' }, pic(face[who.indexOf(w) % face.length], 40), el('b', {}, w)), el('p', {}, t))));
+      const show = el('button', { type: 'button', class: 'lstn-show', onclick: () => { if (o.canShow && !o.canShow()) { show.replaceChildren(...btnL('book', 'Answer first, then read the words')); return; } words.hidden = !words.hidden; show.replaceChildren(...btnL('book', words.hidden ? 'Show the words' : 'Hide the words')); } }, ...btnL('book', 'Show the words'));
+      deckRow.append(show);
+    }
+    root.append(words);
+    root.setPlaying = on;
+    return root;
+  }
   function fbHead(kind, title, sub) { return el('div', { class: 'fbh' }, el('span', { class: 'fbi ' + kind, 'aria-hidden': 'true' }, { ok: '✓', bad: '✗', guide: '💡', warn: '!' }[kind] || '•'), el('div', {}, el('b', {}, title), sub ? el('small', {}, sub) : null)); }
   function practice(q, host, o) {
     // o: {rec, save(rec), seed, onDone(rec), mode:'stop'|'ex'}
@@ -310,11 +350,9 @@
     // shortcut: browser voices (speechSynthesis), quality depends on the device; upgrade to recorded audio files when they exist
     if (q.listen && 'speechSynthesis' in window) {
       const L = q.listen, who = [...new Set(L.lines.map(x => x[0]))];
-      const say = rate => { if (L.audio && window.Primary) return window.Primary.play(L.audio, rate > 0.9 ? 1 : 0.8); speechSynthesis.cancel(); L.lines.forEach(([w, t]) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = rate; u.pitch = 0.8 + 0.45 * (who.indexOf(w) % 3); speechSynthesis.speak(u); }); };
-      const words = el('div', { class: 'ctx listenwords', hidden: true }, ...L.lines.map(([w, t]) => el('p', {}, el('b', {}, w + ': '), t)));
-      const show = !L.lines.length ? null : el('button', { type: 'button', class: 'btn small ghost', onclick: () => { if (!(rec.done || rec.tries)) { show.textContent = '📄 Answer first, then read the words'; return; } words.hidden = !words.hidden; } }, '📄 Show the words');
-      host.append(el('p', { class: 'muted listenset' }, L.set), picStrip(L.pics) || '', el('div', { class: 'audiobar', role: 'group', 'aria-label': 'Listen' },
-        el('button', { type: 'button', class: 'btn small listen', onclick: () => say(0.95) }, '🔊 Listen'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => say(0.7) }, '🐢 Slowly'), show), words);
+      const say = rate => { if (L.audio && window.Primary) return window.Primary.play(L.audio, rate > 0.9 ? 1 : 0.8); speechSynthesis.cancel();
+        return new Promise(res => L.lines.forEach(([w, t], i) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = rate; u.pitch = 0.8 + 0.45 * (who.indexOf(w) % 3); if (i === L.lines.length - 1) u.onend = u.onerror = () => res('spoken-end'); speechSynthesis.speak(u); })); };
+      host.append(listenDeck({ key: L.audio, title: L.title, set: L.set, pics: L.pics, lines: L.lines, play: r => say(r > 0.9 ? 0.95 : 0.7), canShow: () => rec.done || rec.tries }));
     }
     // reflection (q.reflect): the learner's own earlier wrong answer comes back to be fixed before they write what they will check next time
     if (q.reflect && !o.nested) {
@@ -381,7 +419,7 @@
      needed), then show you understood by typing a short answer. Speaking (rec.spoke) and understanding (rec.comp) are kept apart. */
   function repeat(q, host, o, rec) {
     const S = q.segs; rec.spoke = rec.spoke || []; rec.comp = rec.comp || []; rec.ans = rec.ans || []; rec.seg = rec.seg || 0;
-    const play = (src, txt, rate) => { if (src && window.Primary) return window.Primary.play(src, rate); speak(txt); };
+    const play = (src, txt, rate) => { if (src && window.Primary) return window.Primary.play(src, rate); return speak(txt); };
     const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
     host.append(el('div', { class: 'qhead2' }, el('div', { class: 'qnum' }, el('span', { class: 'qn' }, o.num ? String(o.num) : '🎧'), el('span', {}, el('b', {}, 'Listen and repeat'), el('small', {}, ` · ${S.length} parts`))),
       el('div', { class: 'qchips' }, el('span', { class: 'qkind' }, '🎧 Listen · 🎤 Repeat'))), el('p', { class: 'qp' }, q.prompt));
@@ -394,8 +432,7 @@
       let heard = !!rec.ans[i] || rec.comp[i] != null, tries = 0, url = null;
       const words = el('p', { class: 'lrt', hidden: !heard }, '“' + g.text + '”');
       const recArea = el('div', { class: 'btnrow', hidden: !heard });
-      const listen = el('div', { class: 'audiobar' }, el('button', { type: 'button', class: 'btn small listen', onclick: () => { play(g.audio, g.text, 1); if (!heard) { heard = true; words.hidden = false; recArea.hidden = false; } } }, '🔊 Listen'),
-        el('button', { type: 'button', class: 'btn small ghost', onclick: () => play(g.audio, g.text, 0.75) }, '🐢 Slowly'));
+      const listen = listenDeck({ key: g.audio, title: `Part ${i + 1} of ${S.length}`, pics: g.pics, play: r => { const p = play(g.audio, g.text, r); if (!heard) { heard = true; words.hidden = false; recArea.hidden = false; } return p; } });
       // recording: MediaRecorder when allowed; otherwise the learner says it aloud and taps "I said it"
       const mine = el('button', { type: 'button', class: 'btn small', hidden: true, onclick: () => { if (url) new Audio(url).play().catch(() => { }); } }, '▶ Hear yourself');
       const said = el('button', { type: 'button', class: 'btn small ghost', onclick: () => { rec.spoke[i] = rec.spoke[i] || 'said'; said.textContent = '✓ I said it'; o.save && o.save(rec); } }, '🗣 I said it aloud');
@@ -422,7 +459,7 @@
         o.save && o.save(rec);
       } }, 'Check');
       if (rec.comp[i] != null) { chk.remove(); inp.disabled = true; }
-      box.append(el('b', {}, `Part ${i + 1} of ${S.length}`), picStrip(g.pics) || '', listen, words, recArea, el('p', { class: 'qp', style: 'margin-top:8px' }, g.ask), el('div', { class: 'btnrow' }, inp, chk), fb, next);
+      box.append(listen, words, recArea, el('p', { class: 'qp', style: 'margin-top:8px' }, g.ask), el('div', { class: 'btnrow' }, inp, chk), fb, next);
       list.append(box);
     };
     for (let i = 0; i <= Math.min(rec.seg, S.length - 1); i++) part(i);
@@ -437,7 +474,12 @@
 
   // read text aloud (British English voice, a little slower for young children)
   // a picture card: '@name' is a Camday drawing (art1.js), anything else an emoji
-  function artPic(e) { const sp = el('span', { class: 'pe', 'aria-hidden': 'true' }); if (/^@/.test(e) && window.Art && Art.has(e.slice(1))) { sp.classList.add('drawn'); sp.innerHTML = Art.svg(e.slice(1), 120); } else sp.textContent = e; return sp; }
-  function speak(t) { try { const ss = window.speechSynthesis; if (!ss) return; ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; ss.speak(u); } catch (e) { } }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, speak, showIds: false, aiMark: null, lastWrong: null, picStrip, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  function artPic(e) { const sp = el('span', { class: 'pe', 'aria-hidden': 'true' }); if (/^@/.test(e) && window.Art && Art.has(e.slice(1))) { sp.classList.add('drawn'); sp.innerHTML = Art.svg(e.slice(1), 120); return sp; }
+    // an emoji picture (one or a few emoji): the library drawings instead, as large as a drawn picture
+    const CE = window.CamEmoji, m = CE && String(e).match(CE.RE), names = m && m.map(CE.name);
+    if (names && names.every(n => n && Art.has(n)) && !String(e).replace(CE.RE, '').trim()) { sp.classList.add('drawn'); if (names.length > 1) sp.classList.add('n' + Math.min(names.length, 3)); sp.innerHTML = names.map(n => Art.svg(n, names.length > 1 ? 80 : 120)).join(''); return sp; }
+    sp.textContent = e; return sp; }
+  // resolves 'spoken-end' when the browser voice has finished (a listening panel then stops its wave)
+  function speak(t) { return new Promise(res => { try { const ss = window.speechSynthesis; if (!ss) return res('spoken-end'); ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; u.onend = u.onerror = () => res('spoken-end'); ss.speak(u); } catch (e) { res('spoken-end'); } }); }
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, speak, showIds: false, aiMark: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();
