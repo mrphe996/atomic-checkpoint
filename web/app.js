@@ -412,6 +412,7 @@
           el('span', {}, el('b', {}, `${Core.levelInfo().xp} XP`), el('br'), el('small', {}, `${Core.levelInfo().pct}% · ${TestRules.xpForLevel(Core.levelInfo().level + 1) - Core.levelInfo().xp} XP to level ${Core.levelInfo().level + 1}`))),
         el('a', { class: 'card dstat', href: `#stage-${Core.STAGE}`, id: 'hoursCard' }, el('span', { class: 'bob', style: 'font-size:30px' }, '⏱'),
           el('span', {}, el('b', {}, hrs(Core.totalSeconds())), el('br'), el('small', {}, `studied of ≈ ${estH(Core.INDEX.est || 0)} course`)))))));
+    if (UI.arrived) { m.append(el('div', { class: 'banner info', id: 'arrivedBanner', role: 'status' }, el('b', {}, `🎉 Congratulations – you have reached the Stage ${UI.arrived} islands! `), 'Your journey starts here. Follow your learning path one step at a time.')); UI.arrived = null; }
     if (isGuest()) m.append(el('div', { class: 'banner info', id: 'guestBanner' }, el('b', {}, 'You are learning as a guest. '), 'Your progress is kept on this device only and topic 3.1 is open. Sign up free to save it and unlock every topic.', el('a', { class: 'btn small gold', href: '#signup' }, 'Sign up free')));
     else if (Core.freeMode()) m.append(el('div', { class: 'banner info', id: 'freeBanner' }, el('b', {}, Core.expiredCourses().length ? 'Your course has expired. ' : 'Free plan: '),
       Core.expiredCourses().length ? 'You did not study for a year, so the course closed. Buy it again to carry on – your free Unit 3 lessons stay open.'
@@ -3216,9 +3217,72 @@
     const dots = () => el('div', { class: 'steps', 'aria-label': `Step ${F.step} of 4` }, ...[1, 2, 3, 4].map(i => el('span', { class: i < F.step ? 'done' : i === F.step ? 'on' : '' }, String(i))));
     const next = () => { e.textContent = ''; F.step++; draw(); }, back = () => { e.textContent = ''; F.step--; draw(); };
     const open = lv => Core.subjectKeys(lv).filter(k => !Core.stageLocked(k));
+    // placement quiz after choosing a stage (2–9): questions from the previous stage's units, marked in the browser.
+    // shortcut: uses each unit's practice questions (their answers are already public), not the Unit Test papers – those keys stay on the server, and there is no account yet to mark them for
+    function placement() {
+      const P = F.pl, lv = P.from, pv = lv - 1;
+      window.scrollTo(0, 0);
+      const done = g => { F.pl = null; if (g !== F.stage) { F.stage = g; F.plan = null; F.pick = null; } next(); };
+      const backBtn = () => el('button', { class: 'btn ghost', type: 'button', onclick: () => { F.pl = null; draw(); } }, '← Back');
+      if (P.phase === 'offer') {
+        card.append(dots(), el('h1', {}, `Check your Stage ${pv} first?`),
+          el('p', { class: 'muted' }, `A short quiz (about 15–20 minutes) with questions from every Stage ${pv} unit. It shows which units you know well before you start Stage ${lv}. Choose one subject, or skip it.`),
+          el('div', { class: 'su-plans pl-subj', role: 'group', 'aria-label': 'Quiz subject' }, ...open(pv).map(k => el('button', { type: 'button', class: 'su-plan subj', 'data-pl': k, onclick: () => start(k) },
+            el('span', { class: 'su-pi', 'aria-hidden': 'true' }, SUBJ_ICON(k)), el('span', { class: 'su-pt' }, el('b', {}, `${SUBJ_NAME(k)} quiz`), el('small', {}, `Stage ${pv} units`))))),
+          e, el('div', { class: 'btnrow between' }, backBtn(), el('button', { class: 'btn primary', type: 'button', id: 'plSkip', onclick: () => done(lv) }, `Skip – go to Stage ${lv}`, el('span', { class: 'arr' }, ' →'))));
+      } else if (P.phase === 'load') {
+        card.append(dots(), el('h1', {}, `${SUBJ_NAME(P.k)} quiz`), el('p', { class: 'muted', role: 'status' }, 'Getting your questions ready…'));
+      } else if (P.phase === 'test') {
+        const i = P.i, it = P.qs[i], host = el('div', { class: 'qcard pl-q' });
+        card.append(dots(), el('p', { class: 'eyebrow' }, `${SUBJ_NAME(P.k).toUpperCase()} · STAGE ${pv} QUIZ`), el('h1', {}, `Question ${i + 1} of ${P.qs.length}`),
+          el('p', { class: 'muted' }, `Unit ${it.n}: ${it.t}`), el('p', { class: 'qp' }, it.q.prompt), host);
+        QE.renderBody(it.q, host, { seed: 'pl' + i, resp: P.ans[it.q.id], onChange: r => { P.ans[it.q.id] = r; } });
+        const last = i === P.qs.length - 1;
+        card.append(el('div', { class: 'btnrow between' },
+          el('button', { class: 'btn ghost', type: 'button', onclick: () => { if (i) { P.i--; } else P.phase = 'offer'; draw(); } }, '← Back'),
+          el('button', { class: 'btn primary', type: 'button', id: 'plNext', onclick: () => { if (last) mark(); else P.i++; draw(); } }, last ? 'See my results' : 'Next question', el('span', { class: 'arr' }, ' →'))));
+      } else if (P.phase === 'result') {
+        const R = P.res, back = R.pct < 50, weak = R.units.filter(u => u.pct < 60);
+        const chart = el('div', { class: 'pl-chart', role: 'list', 'aria-label': `Your Stage ${pv} results by unit` }, ...R.units.map(u => el('div', { class: 'pl-row' + (u.pct < 60 ? ' low' : ''), role: 'listitem' },
+          el('span', { class: 'pl-u' }, `Unit ${u.n}: ${u.t}`), el('span', { class: 'pl-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${Math.max(u.pct, 2)}%` })),
+          el('b', {}, `${u.right}/${u.total}`), el('span', { class: 'sr-only' }, u.pct < 60 ? ' – not secure yet' : ' – secure'))));
+        card.append(dots(), el('p', { class: 'eyebrow' }, `${SUBJ_NAME(P.k).toUpperCase()} · STAGE ${pv} QUIZ`), el('h1', { id: 'plScore' }, `You scored ${R.pct}%`), chart,
+          el('p', { class: 'pl-key muted' }, el('span', { class: 'pl-dot' }), 'Green: secure · ', el('span', { class: 'pl-dot low' }), `Orange: below 60%, not secure yet`),
+          el('div', { class: 'banner ' + (back ? 'adv' : 'info'), id: 'plAdvice' }, back
+            ? [el('b', {}, `We suggest studying Stage ${pv} again first. `), `Your score is below 50%, so Stage ${lv} may feel hard. Stage ${pv} will build what you need.`]
+            : weak.length ? [el('b', {}, `You can start Stage ${lv}. `), `Practise these Stage ${pv} units a little more: ${weak.map(u => 'Unit ' + u.n).join(', ')}. You can also choose to study Stage ${pv} again.`]
+              : [el('b', {}, `Well done – you are ready for Stage ${lv}! `), `Every Stage ${pv} unit is secure.`]),
+          el('div', { class: 'btnrow between' },
+            el('button', { class: 'btn ' + (back ? 'primary' : 'ghost'), type: 'button', id: 'plRedo', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`),
+            el('button', { class: 'btn ' + (back ? 'ghost' : 'primary'), type: 'button', id: 'plGo', onclick: () => done(lv) }, `Continue to Stage ${lv}`, el('span', { class: 'arr' }, ' →'))));
+      } else if (P.phase === 'confirm') {
+        card.append(dots(), el('h1', {}, `Sign up for Stage ${pv}?`), el('p', {}, `Are you sure you want to study Stage ${pv} instead of Stage ${lv}? All your subjects will be Stage ${pv}. When you finish it, you can move on to Stage ${lv}.`),
+          el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', id: 'plNo', onclick: () => done(lv) }, `No, keep Stage ${lv}`),
+            el('button', { class: 'btn primary', type: 'button', id: 'plYes', onclick: () => done(pv) }, `Yes, Stage ${pv}`)));
+      }
+      async function start(k) {
+        P.k = k; P.phase = 'load'; draw();
+        try {
+          const idx = await (await fetch(`content/stage${k}.json`)).json(), units = idx.units.filter(u => u.ready), per = units.length <= 9 ? 3 : 2;
+          const packs = await Promise.all(units.map(u => fetch(`content/${u.id}.json`).then(r => { if (!r.ok) throw new Error('content'); return r.json(); })));
+          const ok = q => !['say', 'explain', 'para'].includes(q.type) && !q.audio && !q.teacher;   // markable in the browser, no recording needed
+          P.qs = []; units.forEach((u, j) => { const secs = packs[j].sections, seed = String(Math.random()), core = QE.shuffle(secs.flatMap(s => (s.req || []).filter(ok)), seed), more = QE.shuffle(secs.flatMap(s => (s.prac || []).filter(ok)), seed + 'p');
+            core.concat(more).slice(0, per).forEach(q => P.qs.push({ q, n: u.n, t: u.t })); });
+          if (!P.qs.length) throw new Error('empty');
+          P.ans = {}; P.i = 0; P.phase = 'test';
+        } catch (x) { P.phase = 'offer'; e.textContent = 'The quiz could not load. Check your connection and try again, or skip it.'; }
+        draw();
+      }
+      function mark() {
+        const by = {}; P.qs.forEach(({ q, n, t }) => { const u = by[n] = by[n] || { n, t, right: 0, total: 0 }; u.total++; let r = false; try { r = P.ans[q.id] != null && !!QE.grade(q, P.ans[q.id]).ok; } catch (x) { } if (r) u.right++; });
+        const units = Object.values(by).sort((a, b) => a.n - b.n); units.forEach(u => { u.pct = Math.round(u.right / u.total * 100); });
+        const right = units.reduce((s, u) => s + u.right, 0); P.res = { units, pct: Math.round(right / P.qs.length * 100) }; P.phase = 'result';
+      }
+    }
     function draw() {
       card.innerHTML = '';
-      if (F.step === 1) {
+      if (F.step === 3 && F.pl) placement();
+      else if (F.step === 1) {
         const name = el('input', { type: 'text', id: 'suName', autocomplete: 'name', value: F.name || '', maxlength: 80 }), email = el('input', { type: 'email', id: 'suEmail', autocomplete: 'email', value: F.email || '' }), pw = el('input', { type: 'password', id: 'suPw', autocomplete: 'new-password', value: F.password || '' });
         card.append(dots(), el('h1', {}, 'Create your account'), el('p', { class: 'muted' }, 'It takes a minute. You can start learning straight after.'),
           el('div', { class: 'form' }, field('Your full name', name, 'Printed on your certificate. Only your first name is shown in the app.'), field('Email', email), field('Password', pw, 'At least 8 characters.'), e,
@@ -3262,7 +3326,8 @@
         }
         card.append(dots(), el('h1', {}, 'Choose your stage'), el('p', { class: 'muted' }, 'You study one stage at a time. When you have finished 80% of its lessons and Unit Tests, you get your certificate and can move on to the next stage.'),
           el('div', { class: 'form' }, grid, e, el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: back }, '← Back'),
-            el('button', { class: 'btn primary', type: 'button', id: 'suNext3', onclick: () => { if (!F.stage) { e.textContent = 'Please choose your stage.'; return; } next(); } }, 'Next', el('span', { class: 'arr' }, ' →')))));
+            el('button', { class: 'btn primary', type: 'button', id: 'suNext3', onclick: () => { if (!F.stage) { e.textContent = 'Please choose your stage.'; return; }
+              if (F.stage > 1 && open(F.stage - 1).length) { F.pl = { phase: 'offer', from: F.stage }; draw(); } else next(); } }, 'Next', el('span', { class: 'arr' }, ' →')))));
       } else {
         const lv = F.stage, keys = Core.subjectKeys(lv), avail = open(lv), bundleOk = avail.length >= 2;
         // parents drag the subjects their child will study into the plan (or tap them): 1 subject, 2 subjects or the whole stage
@@ -3311,7 +3376,7 @@
             if (paid) { try { await Core.ensureOwnStage(); } catch (x) { } C = Core.C; st = Core.cur(); }
             if (!paid) { try { await Core.ensureOwnStage(true); } catch (x) { } C = Core.C; st = Core.cur(); }
             toast(paid ? `Welcome to Camday! You are enrolled in ${all ? 'the whole of Stage ' + lv : courses.map(SUBJ_NAME).join(' and ') + ' Stage ' + lv}.` : (hadGuest ? 'Account created – your guest progress is saved! ' : 'Account created! ') + `You are on the free plan: Unit ${Core.FREE_UNIT} is open.`);
-            confetti(); go('home');
+            UI.arrived = F.stage; confetti(); go('home');
           } catch (x) { e.textContent = errText(x); b.disabled = false; if (x && x.code === 'email_taken') { F.step = 1; draw(); } }
         } }, 'Create my account and enrol');
         card.append(dots(), el('h1', {}, `Stage ${lv}: choose your plan`), el('p', { class: 'muted' }, 'Drag the subjects your child will study into the plan, or tap them. The more subjects, the lower the price per subject. You can add another subject later.'),

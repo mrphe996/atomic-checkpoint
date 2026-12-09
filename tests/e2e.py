@@ -50,7 +50,7 @@ def signup(pg, email, name='Mai Tran', country='SG', parent=None, school=True):
     pg.wait_for_selector('#suYear'); pg.select_option('#suYear', index=4); pg.select_option('#suGrade', 'Year 7 / Grade 6')
     pg.fill('#suSchool', 'Singapore International School' if school else 'Home learner')
     if parent: pg.fill('#suParent', parent)
-    pg.click('#suNext2'); pg.wait_for_selector('.su-stage'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]')
+    pg.click('#suNext2'); pg.wait_for_selector('.su-stage'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]')
     pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home' && !!document.getElementById('resumeBtn')"); pg.wait_for_timeout(300)
 
 with sync_playwright() as p:
@@ -102,7 +102,7 @@ with sync_playwright() as p:
     ok('different from your own' in pg.inner_text('.err'), '2d Parent email must differ from the student email')
     pg.fill('#suParent', 'mum@example.com'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
     ok(pg.eval_on_selector('.su-stage.on', 'e=>e.dataset.stage') == '7' and len(pg.query_selector_all('.su-stage')) == 9, '2c2 Step 3 offers Stages 1–9 and suggests Stage 7 for Year 7 / Grade 6')
-    pg.click('#suNext3'); pg.wait_for_selector('.su-plan')
+    pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan')
     ok(pg.query_selector('.su-plan[data-plan="7"]') is not None and pg.inner_text('#suTotal').strip() != '', '2c3 Step 4 shows the plans with a price and total')
     pg.click('.su-plan[data-plan="7"]'); pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home' && !!document.getElementById('resumeBtn')"); pg.wait_for_timeout(400)
     learner = pg.evaluate('Core.cur().learner')

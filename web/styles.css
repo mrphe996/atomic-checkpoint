@@ -2474,3 +2474,13 @@ body:has(.isle-sea){overflow-x:hidden}
   .lstn-steps{display:none}.lstn-top{align-items:flex-start}.lstn-meta p{margin-bottom:0}
 }
 @media (max-width:380px){.track .mk{width:10px;height:10px;margin-left:-5px;top:0}}
+/* sign-up placement quiz: score per unit */
+.pl-chart{display:grid;gap:8px;margin:14px 0}
+.pl-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(70px,1fr) auto;gap:10px;align-items:center;font-size:.92rem}
+.pl-u{overflow-wrap:anywhere}
+.pl-bar{height:14px;border-radius:7px;background:#E6EEF8;overflow:hidden}
+.pl-bar i,.pl-dot{display:block;height:100%;background:#1F9D5C}
+.pl-row.low .pl-bar i,.pl-dot.low{background:#E0663A}
+.pl-row.low b{color:#B4471F}
+.pl-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 6px;vertical-align:middle}
+.pl-q{margin:8px 0 16px}

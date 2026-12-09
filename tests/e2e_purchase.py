@@ -14,7 +14,7 @@ def txt(pg): return pg.inner_text('body')
 def signup(pg, email):
     go(pg, 'signup'); pg.fill('#suName', 'Mai Tran'); pg.fill('#suEmail', email); pg.fill('#suPw', 'password123'); pg.click('#suNext1')
     pg.wait_for_selector('#suYear'); pg.select_option('#suYear', index=4); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Home learner')
-    pg.click('#suNext2'); pg.wait_for_selector('.su-stage'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]')
+    pg.click('#suNext2'); pg.wait_for_selector('.su-stage'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]')
     pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home' && !!document.getElementById('resumeBtn')"); pg.wait_for_timeout(400)
 
 with sync_playwright() as p:
