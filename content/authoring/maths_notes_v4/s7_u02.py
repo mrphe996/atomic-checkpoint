@@ -667,3 +667,193 @@ NOTES[(2, "2.6")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): bar models and function machines for writing expressions and solving equations,
+# blocks for like terms, area models for expanding brackets, number lines for inequalities. Two equations become show-your-working.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, steps, tri_pts
+
+BAR = lambda *rows: {"kind": "bars", "rows": list(rows)}
+ROW = lambda segs, total=None, label=None: dict({"segs": [s if isinstance(s, dict) else {"t": s[0], "w": s[1], **({"c": s[2]} if len(s) > 2 else {})} for s in segs]}, **({"total": total} if total is not None else {}), **({"label": label} if label else {}))
+MAC = lambda inp, ops, out="?": {"kind": "machine", "inp": inp, "ops": list(ops), "out": out}
+AREA = lambda side, top, tw=None: dict({"kind": "areamodel", "side": list(side), "top": list(top)}, **({"tw": tw} if tw else {}))
+SQ = lambda lab: {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [lab] * 4, "right": [0, 1, 2, 3]}
+RECT = lambda w, h, lw, lh: {"kind": "shape", "pts": [[0, 0], [w, 0], [w, h], [0, h]], "s": [lw, lh, "", ""], "right": [0, 1, 2, 3]}
+INEQ = lambda a, b=None, lo=-6, hi=8, **k: dict({"kind": "ineq", "min": lo, "max": hi, "a": a}, **({"b": b} if b is not None else {}), **k)
+_T = r"(\d*)([a-z])"
+
+
+def _blocks(expr):
+    """'2x + 3y + 4x' → a row of blocks, one colour per letter (positive terms only)"""
+    terms = [t.strip() for t in expr.split("+")]
+    if any("−" in t or "-" in t for t in terms): return None
+    segs, col = [], {}
+    for t in terms:
+        m = _re.fullmatch(_T, t)
+        if m:
+            k = int(m[1] or 1); c = col.setdefault(m[2], len(col))
+            if k > 10: return None
+            segs += [(m[2], 1, c)] * k
+        elif t.isdigit() and int(t) <= 10: segs += [("1", 0.5, 4)] * int(t)
+        else: return None
+    return BAR(ROW(segs, label=expr)) if 2 <= len(segs) <= 14 else None
+
+
+def _pic(q):
+    p = q["prompt"]
+    m = _re.match(r"^Simplify (.+)\.$", p)
+    if m:
+        f = _blocks(m[1])
+        if f: return f, f"The blocks show {m[1]}. Simplify it."
+    m = _re.match(r"^Expand (\d+|[a-z])\((.+) ([+−]) (.+)\)\.$", p)
+    if m: return AREA([m[1]], [m[2], (m[3] if m[3] == "−" else "") + m[4]], [2, 1]), f"Use the area model: write the area of each part, then add them. Expand {m[1]}({m[2]} {m[3]} {m[4]})."
+    m = _re.match(r"^Solve (\d*)([a-z]) ([+−]) (\d+) = (\d+)\.$", p)
+    if m:
+        k, v, op, c, r = int(m[1] or 1), m[2], m[3], m[4], m[5]
+        if k <= 8:
+            if op == "+": return BAR(ROW([(v, 2)] * k + [(c, 1.5, 1)], r)), p
+            return BAR(ROW([(v, 2)] * k, label=f"{k if k > 1 else ''}{v}"), ROW([(r, 2 * k - 1.5, 2), (c, 1.5, 1)], label="the same length")), p
+    m = _re.match(r"^Solve (\d+)([a-z]) = (\d+)\.$", p)
+    if m and int(m[1]) <= 9: return BAR(ROW([(m[2], 1)] * int(m[1]), m[3])), p
+    m = _re.match(r"^Solve ([a-z])/(\d+) = (\d+)\.$", p)
+    if m and int(m[2]) <= 8: return BAR(ROW([(m[3], 1)] * int(m[2]), m[1])), p
+    m = _re.match(r"^Solve (\d+)\(([a-z]) ([+−]) (\d+)\) = (\d+)\.$", p)
+    if m and m[3] == "+" and int(m[1]) <= 6: return BAR(ROW([(m[2], 2), (m[4], 1, 1)] * int(m[1]), m[5])), p
+    m = _re.match(r"^Find (.+) when ([a-z]) = (−?\d+)\.$", p)
+    if m:
+        e, v, x = m[1], m[2], m[3]; ops = None
+        mm = _re.fullmatch(rf"(\d+){v} ([+−]) (\d+)", e)
+        if mm: ops = [f"× {mm[1]}", f"{mm[2]} {mm[3]}"]
+        mm = _re.fullmatch(rf"(\d+)\({v} ([+−]) (\d+)\)", e)
+        if mm: ops = [f"{mm[2]} {mm[3]}", f"× {mm[1]}"]
+        mm = _re.fullmatch(rf"{v}² ([+−]) (\d+)", e)
+        if mm: ops = ["square it", f"{mm[1]} {mm[2]}"]
+        if ops: return MAC(x, ops), f"The function machine shows {e}. Find {e} when {v} = {x}."
+    m = _re.match(r"^List the integers (?:that satisfy |with )(−?\d+) < x < (−?\d+)", p)
+    if m:
+        a, b = int(m[1].replace("−", "-")), int(m[2].replace("−", "-")); return INEQ(a, b, min(a, 0) - 2, max(b, 0) + 2)
+    m = _re.match(r"^How many integers satisfy (−?\d+) < x < (−?\d+)\?$", p)
+    if m:
+        a, b = int(m[1].replace("−", "-")), int(m[2].replace("−", "-")); return INEQ(a, b, min(a, 0) - 2, max(b, 0) + 2)
+    return None
+
+
+add_figs(NOTES, {
+    "m7u02s1r01": BAR(ROW([("n", 3), ("8", 1.5, 1)], "?")),
+    "m7u02s1r02": BAR(ROW([("m", 4)]), ROW([("?", 2.6, 2), ("5", 1.4, 1)])),
+    "m7u02s1r03": MAC("x", ["× 4", "− 1"]),
+    "m7u02s1r04": MAC("y", ["+ 2", "× 5"]),
+    "m7u02s1r06": BAR(ROW([("a", 1), ("a", 1), ("a", 1), ("p", 1.3, 1), ("p", 1.3, 1)], "cost of 3 apples and 2 pears")),
+    "m7u02s1r08": BAR(ROW([("n", 1)] * 5, label="n + n + n + n + n")),
+    "m7u02s1p01": SQ("s cm"),
+    "m7u02s1p03": BAR(ROW([("8", 1)] * 4 + [("…", 1, 4)], "p pizzas of 8 slices"), ROW([("left", 3.5, 2), ("3", 1.5, 1)], label="after 3 are eaten")),
+    "m7u02s1p05": MAC("k", ["− 3", "÷ 2"]),
+    "m7u02s1p08": MAC("d km", ["× 2", "+ 5"], "cost ($)"),
+    "m7u02s1a01": BAR(ROW([("n", 3)]), ROW([("n", 3), ("1", 0.6, 1)]), ROW([("n", 3), ("1", 0.6, 1), ("1", 0.6, 1)])),
+    "m7u02s1a03": RECT(7, 3, "w + 3", "w"),
+    "m7u02s1m01": MAC("n", ["÷ 5"]),
+    "m7u02s1m02": MAC("a", ["× 2", "− b"]),
+    "m7u02s1m03": MAC("x", ["+ 4", "× 7"]),
+    "m7u02s1m05": BAR(ROW([("500", 1)], label="500 cents"), ROW([("c", 0.15, 1)] * 4 + [("change", 0.4, 2)])),
+    "m7u02s1m06": MAC("m", ["square it", "+ m"]),
+    "m7u02s2r05": RECT(12, 7, "l = 12", "w = 7"),
+    "m7u02s2r06": MAC("4", ["× 3", "take it from 20"]),
+    "m7u02s2r07": BAR(ROW([("$3", 1)] * 5 + [("…", 1, 4)], "C for n cakes")),
+    "m7u02s2r08": MAC("C = 15", ["× 2", "+ 30"], "F"),
+    "m7u02s2p05": MAC("m months", ["× 15", "+ 20"], "T ($)"),
+    "m7u02s2p06": MAC("12", ["× 15", "+ 20"], "T"),
+    "m7u02s2m01": MAC("3", ["× 6", "− 4"]),
+    "m7u02s2m04": SQ("s = 13"),
+    "m7u02s2a01": MAC("m", ["× 15", "+ 20"], "185"),
+    "m7u02s3r07": RECT(6, 2.5, "3y", "y + 2"),
+    "m7u02s3p04": {"kind": "shape", "pts": [[0, 0], [2, 0], [2.618, 1.902], [1, 3.078], [-0.618, 1.902]], "s": ["2t + 1"] * 5},
+    "m7u02s3a01": {"kind": "shape", "pts": [[0, 0], [8, 0], [3, 5]], "s": ["4x − 3", "?", "2x + 1"], "note": "Perimeter = 9x + 4"},
+    "m7u02s4p04": AREA(["3"], ["x", "5"], [2, 1]),
+    "m7u02s4p06": AREA(["9"], ["100", "2"], [4, 1]),
+    "m7u02s4m06": AREA(["7"], ["50", "3"], [4, 1]),
+    "m7u02s4a04": SQ("a + 3"),
+    "m7u02s5r07": MAC("?", ["× 3", "− 5"], "16"),
+    "m7u02s5p03": SQ("s"),
+    "m7u02s5p05": {"kind": "shape", "pts": tri_pts(30, 60), "ang": ["x", "2x", "3x"]},
+    "m7u02s5a01": BAR(ROW([("n", 3)]), ROW([("n", 3), ("1", 0.6, 1)]), ROW([("n", 3), ("1", 0.6, 1), ("1", 0.6, 1)], "72 altogether")),
+    "m7u02s5a03": BAR(ROW([("x", 1)] * 5 + [("3", 0.6, 1)], label="5x + 3"), ROW([("x", 1)] * 2 + [("18", 3.6, 2)], label="2x + 18")),
+    "m7u02s6r03": INEQ(2, None, -4, 6, dir="left"),
+    "m7u02s6r05": INEQ(7, None, 0, 10, dir="left"),
+    "m7u02s6r06": INEQ(-4, None, -8, 3),
+    "m7u02s6p03": INEQ(-2, 3, -5, 6),
+    "m7u02s6p01": INEQ(-5, 0, -7, 3),
+    "m7u02s6m02": INEQ(-1, None, -7, 3, dir="left"),
+    "m7u02s6m03": {"kind": "numline", "min": 0, "max": 6, "minor": 2, "marks": [2.5]},
+    # show your working
+    "m7u02s5p04": steps("m7u02s5p04", "A gym charges $15 to join and $8 per visit. Lin paid $87. Write an equation and solve it to find how many visits she made. Show your working.", 9, [[72, 9]],
+                        ["15 + 8v = 87", "8v = 72", "v = 9"], "Take away the joining fee first.", "15 + 8v = 87, so 8v = 72 and v = 9 visits.",
+                        traps=[(10.875, "87 ÷ 8 forgets the $15 joining fee.")], unit="visits", vars="v", diff="M", obj="O5",
+                        fig=BAR(ROW([("15", 1.5, 1)] + [("8", 1)] * 9, "87"))),
+    "m7u02s5a02": steps("m7u02s5a02", "* Advanced. A rectangle has length 2w + 3 and width w. Its perimeter is 36. Find w. Show your working.", 5, [[6, 30, 5], [18, 15, 5]],
+                        ["2(2w + 3) + 2w = 36", "6w + 6 = 36", "6w = 30", "w = 5"], "Add all four sides, or use half the perimeter: length + width = 18.",
+                        "2(2w + 3) + 2w = 6w + 6 = 36, so 6w = 30 and w = 5. Or: 2w + 3 + w = 18, 3w = 15, w = 5.",
+                        traps=[(13, "That is the length 2w + 3. The question asks for w.")], unit="", vars="w", diff="VH", obj="O5", fig=RECT(7, 3, "2w + 3", "w")),
+})
+auto_figs(NOTES, _pic)
+
+
+def test_pic(q):
+    """Unit Test pictures: the practice rules plus the test-only wordings"""
+    r = _pic(q)
+    if r is not None: return r
+    p = q["prompt"]
+    m = _re.search(r"cost (\w+) cents and (\w+) cost (\w) cents\. Write an expression for the cost of (\d+) \w+ and (\d+)", p)
+    if m: return BAR(ROW([(m[3] if False else "p" if "pens" in p else m[3], 1)] * int(m[4]) + [("r", 1.3, 1)] * int(m[5])))
+    m = _re.search(r"value of xy when x = (\d+) and y = (\d+)", p)
+    if m: return RECT(int(m[1]), int(m[2]), f"x = {m[1]}", f"y = {m[2]}")
+    m = _re.search(r"between (−\d+) and (−\d+)", p)
+    if m: a, b = int(m[1].replace("−", "-")), int(m[2].replace("−", "-")); return {"kind": "numline", "min": min(a, b) - 2, "max": max(a, b, 0) + 1, "step": 1 if abs(a - b) < 20 else 5, "marks": [a, b]}
+    m = _re.search(r"Kim's expression is (\d+)n \+ (\d+)\. When she uses her number she gets (\d+)", p)
+    if m: return BAR(ROW([("n", 1)] * int(m[1]) + [(m[2], 1.5, 1)], m[3]))
+    m = _re.search(r"Fill the gap: (\d+)\(x \+ ☐\) = (\d+)x \+ (\d+)", p)
+    if m: return AREA([m[1]], ["x", "☐"], [2, 1])
+    m = _re.search(r"Explain why (\d+)\(x \+ (\d+)\) is not the same as", p)
+    if m: return AREA([m[1]], ["x", m[2]], [2, 1])
+    m = _re.search(r"Explain how to solve (\d+)x \+ (\d+) = (\d+)", p)
+    if m: return BAR(ROW([("x", 1)] * int(m[1]) + [(m[2], 1, 1)], m[3]))
+    m = _re.search(r"a square with side (\d)x, and a rectangle (\d)x by (\d)x", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [f"{m[1]}x"] * 4, "right": [0, 1, 2, 3]}
+    m = _re.search(r"angles of a triangle are x°, 2x° and (\d+)°", p)
+    if m: x = (180 - int(m[1])) / 3; return {"kind": "shape", "pts": tri_pts(x, 2 * x), "ang": ["x°", "2x°", f"{m[1]}°"]}
+    m = _re.search(r"Lily has (\d+) packs and (\d+) extra", p)
+    if m: return BAR(ROW([("c", 1)] * int(m[1]) + [(m[2], 1, 1)]))
+    m = _re.search(r"Write (\d+)x \+ (\d+) with a bracket", p)
+    if m: return AREA([m[1]], ["x", "☐"], [2, 1])
+    return None
+add_figs(NOTES, {   # second pass: more pictures that carry the numbers or the structure
+    "m7u02s1p02": {"kind": "numline", "min": 0, "max": 6, "bare": True, "ticks": [[1, "sister now"], [3, "Tom: t"], [5, "sister in 5 years"]], "hops": [{"from": 3, "by": -2, "label": "− 3"}, {"from": 1, "by": 4, "label": "+ 5"}]},
+    "m7u02s1p07": BAR(ROW([("n", 1)] * 4, label="4n"), ROW([("n", 1), ("4", 1.6, 1)], label="n + 4")),
+    "m7u02s1a02": AREA(["2"], ["x", "1"], [2, 1]),
+    "m7u02s2r04": MAC("a = 4, b = 6", ["2a + 3b"], "?"),
+    "m7u02s2p02": MAC("28", ["÷ 4", "+ 6"]),
+    "m7u02s2p04": MAC("−3", ["× 2", "add 8"]),
+    "m7u02s2p08": MAC("d = 150, t = 3", ["d ÷ t"], "s"),
+    "m7u02s2m05": MAC("−1", ["× 2", "take it from 5"]),
+    "m7u02s2m06": {"kind": "solid", "solid": "cuboid", "labels": {"a": "a = 2", "b": "b = 3", "c": "c = 5"}},
+    "m7u02s2a04": MAC("h hours", ["× 25", "+ 30"], "C ($)"),
+    "m7u02s3r02": BAR(ROW([("n", 1)] * 9, label="9n"), ROW([("n", 1, 1)] * 5 + [("?", 4, 2)], label="take away 5n")),
+    "m7u02s3r04": BAR(ROW([("p", 1)] * 5 + [("1", 0.5, 4)] * 7, label="5p + 7"), ROW([("p", 1, 1)] * 2 + [("1", 0.5, 4)] * 3, label="− 2p, + 3")),
+    "m7u02s3p05": BAR(ROW([("x", 1)] * 2 + [("x", 1, 1)] * 7 + [("x", 1, 2)] * 6, label="2x + 7x + 6x")),
+    "m7u02s3m03": BAR(ROW([("m", 1)] * 4, label="4m"), ROW([("m", 1, 1)] * 7, label="take away 7m")),
+    "m7u02s4r06": AREA(["2"], ["x", "3"], [2, 1]),
+    "m7u02s4r08": AREA(["4"], ["2t", "−5"], [2, 1]),
+    "m7u02s4p05": AREA(["☐"], ["2y", "3"], [2, 1]),
+    "m7u02s4p08": AREA(["5"], ["c", "1"], [2, 1]),
+    "m7u02s4a03": AREA(["4"], ["n", "7"], [2, 1]),
+    "m7u02s4m05": AREA(["2"], ["y", "4"], [2, 1]),
+    "m7u02s5r08": BAR(ROW([("x", 1)] * 7, label="7x"), ROW([("26", 5.5, 2), ("2", 1.5, 1)], label="the same length")),
+    "m7u02s5p02": BAR(ROW([("10", 1)], label="10"), ROW([("x", 0.6, 1), ("4", 0.4, 2)])),
+    "m7u02s5p06": BAR(ROW([("6", 1), ("6", 1)], "k − 4")),
+    "m7u02s5p07": BAR(ROW([("x", 1)] * 5 + [("4", 1, 1)], "39")),
+    "m7u02s5p08": BAR(ROW([("y − 2", 1)] * 3, "21")),
+    "m7u02s5m05": BAR(ROW([("t ÷ 6", 2), ("3", 1.4, 1)], "5")),
+    "m7u02s6r01": {"kind": "numline", "min": -9, "max": 1, "marks": [-7, -3]},
+    "m7u02s6m01": {"kind": "numline", "min": -8, "max": 2, "marks": [0, -6]},
+})

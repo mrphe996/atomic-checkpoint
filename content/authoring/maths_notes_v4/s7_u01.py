@@ -825,6 +825,19 @@ def test_pic(q):
         if m2: return pf_venn(int(m2[1]), int(m2[2]))
         m3 = _re.search(r"between (−?\\d+) °C and (−?\\d+) °C", q["prompt"])
         if m3: a, b = num_of(m3[1]), num_of(m3[2]); return {"kind": "thermometer", "min": min(a, b) - 5, "max": max(a, b) + 5, "value": max(a, b), "minor": 1, "major": 5}
+        p = q["prompt"]; B = lambda *rows: {"kind": "bars", "rows": list(rows)}
+        m4 = _re.match(r"^Work out (\d+) \+ (\d+) × (\d+)\.$", p)
+        if m4 and int(m4[2]) <= 9: return B({"segs": [{"t": m4[1], "w": 1.2, "c": 1}] + [{"t": m4[3], "w": 1}] * int(m4[2])})
+        m4 = _re.match(r"^Work out (\d+) ÷ \((\d+) \+ (\d+)\)\.$", p)
+        if m4 and int(m4[2]) + int(m4[3]) <= 9: return B({"segs": [{"t": "?", "w": 1}] * (int(m4[2]) + int(m4[3])), "total": m4[1]})
+        m4 = _re.search(r"has (\d+) \w+, (\d+) \w+ and (\d+) \w+\. They are put into identical", p)
+        if m4: return {"kind": "venn", "sets": [f"Prime factors of {m4[1]}", f"Prime factors of {m4[2]}"], **{k: v for k, v in pf_venn(int(m4[1]), int(m4[2])).items() if k in ("a", "ab", "b")}}, p + f" (The Venn diagram shows the first two numbers; {m4[3]} = " + " × ".join(map(str, __import__("maths_notes_v4.kit4", fromlist=["primes_of"]).primes_of(int(m4[3])))) + ".)"
+        m4 = _re.search(r"has (\d+) \w+ and (\d+) \w+\. She puts them into identical", p)
+        if m4: return pf_venn(int(m4[1]), int(m4[2]))
+        m4 = _re.search(r"How many groups of (\d+) are there in (\d+)", p)
+        if m4: return B({"segs": [{"t": m4[1], "w": 1}] * 6 + [{"t": "…", "w": 2, "c": 4}], "total": m4[2]})
+        m4 = _re.search(r"Find the LCM of (\d+), (\d+) and (\d+)", p)
+        if m4: return {"kind": "venn", "sets": [f"Prime factors of {m4[1]}", f"Prime factors of {m4[2]}"], **{k: v for k, v in pf_venn(int(m4[1]), int(m4[2])).items() if k in ("a", "ab", "b")}}, p + f" (The Venn diagram shows {m4[1]} and {m4[2]}; {m4[3]} = " + " × ".join(map(str, __import__("maths_notes_v4.kit4", fromlist=["primes_of"]).primes_of(int(m4[3])))) + ".)"
     return r
 
 

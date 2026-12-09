@@ -176,4 +176,36 @@
     [[a, o.ca], [b, o.cb]].filter(([v]) => v != null).forEach(([v, c]) => { s += `<circle cx="${sx(v)}" cy="${ya}" r="7" fill="${c ? '#D62F4B' : '#fff'}" stroke="#D62F4B" stroke-width="3"/>`; });
     return { svg: W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 110"'), a: {} };
   };
+  /* Dec 2026 – algebra pictures. Bar model: o.rows [{ segs: [{ t, w, fill }], total }] – each row is a bar of labelled parts
+     (lengths w, same scale on every row) with an optional brace and total underneath. */
+  F.bars = (o) => {
+    const R = o.rows || [], max = Math.max(1, ...R.map(r => (r.segs || []).reduce((a, g) => a + (g.w || 1), 0))), x0 = 40, wid = 400, h = 46, gap = R.length > 2 ? 30 : 46;
+    const top = Math.max(16, (300 - R.length * (h + gap)) / 2); const PAL = ['#DCE8FB', '#FDE2C8', '#DDF3E4', '#F3E3FA', '#FFF2C2'];
+    let s = '', y = top; const byT = {};   // parts with the same label share a colour unless c is given
+    R.forEach((r, ri) => { let x = x0; if (r.label) s += T(x0, y - 10, r.label, { size: 13, bold: true, anchor: 'start' });
+      (r.segs || []).forEach((g, gi) => { const w = (g.w || 1) / max * wid; s += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}" fill="${g.fill || PAL[(g.c != null ? g.c : (byT[g.t] = byT[g.t] != null ? byT[g.t] : Object.keys(byT).length)) % PAL.length]}" stroke="${INK}" stroke-width="2"/>` + T(x + w / 2, y + h / 2, g.t, { size: 16, bold: true }); x += w; });
+      if (r.total != null) { const yb = y + h + 6; s += `<path d="M${x0} ${yb} q0 8 8 8 L${(x0 + x) / 2 - 6} ${yb + 8} q6 0 6 8 q0 -8 6 -8 L${x - 8} ${yb + 8} q8 0 8 -8" fill="none" stroke="${INK}" stroke-width="1.6"/>` + T((x0 + x) / 2, yb + 26, r.total, { size: 15, bold: true }); }
+      y += h + gap + (r.total != null ? 18 : 0); });
+    return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${Math.max(120, Math.ceil(y + 4))}"`), a: {} };
+  };
+  // Area model for expanding brackets: o.top [labels across], o.side [labels down], o.cells [[text]] ('' = empty for the learner), o.tw / o.sw relative sizes
+  F.areamodel = (o) => {
+    const top = o.top || ['x', '4'], side = o.side || ['3'], tw = o.tw || top.map(() => 1), sw = o.sw || side.map(() => 1), cells = o.cells || [];
+    const W0 = 330, H0 = Math.min(200, 70 * side.length + 40), x0 = 110, y0 = 60, sT = tw.reduce((a, b) => a + b, 0), sS = sw.reduce((a, b) => a + b, 0);
+    let s = '', y = y0;
+    side.forEach((sl, i) => { const hh = sw[i] / sS * H0; let x = x0; s += T(x0 - 18, y + hh / 2, sl, { size: 18, bold: true, anchor: 'end' });
+      top.forEach((tl, j) => { const ww = tw[j] / sT * W0; s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${ww.toFixed(1)}" height="${hh.toFixed(1)}" fill="${['#DCE8FB', '#FDE2C8', '#DDF3E4'][j % 3]}" stroke="${INK}" stroke-width="2"/>`;
+        if (i === 0) s += T(x + ww / 2, y0 - 20, tl, { size: 18, bold: true }); const c = (cells[i] || [])[j]; if (c) s += T(x + ww / 2, y + hh / 2, c, { size: 17 }); x += ww; }); y += hh; });
+    return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${Math.ceil(y + 20)}"`), a: {} };
+  };
+  // Function machine: o.inp → boxes o.ops → o.out
+  F.machine = (o) => {
+    const ops = o.ops || ['× 2'], n = ops.length + 2, bw = Math.min(110, 440 / n - 14), gap = (440 - n * bw) / (n - 1), y = 40, h = 52; let s = `<defs><marker id="mca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker></defs>`;
+    [o.inp, ...ops, o.out].forEach((t, i) => { const x = 20 + i * (bw + gap), mid = i > 0 && i < n - 1;
+      s += mid ? `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="10" fill="#FFF2C2" stroke="${INK}" stroke-width="2.4"/>` : `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="26" fill="#fff" stroke="${INK}" stroke-width="2" stroke-dasharray="${t === '?' ? '5 4' : ''}"/>`;
+      s += T(x + bw / 2, y + h / 2, t, { size: 18, bold: true });
+      if (i < n - 1) s += `<line x1="${x + bw + 4}" y1="${y + h / 2}" x2="${x + bw + gap - 4}" y2="${y + h / 2}" stroke="${INK}" stroke-width="2.4" marker-end="url(#mca)"/>`; });
+    s += T(20 + bw / 2, y + h + 18, 'input', { size: 12, fill: '#6B7A90' }) + T(20 + (n - 1) * (bw + gap) + bw / 2, y + h + 18, 'output', { size: 12, fill: '#6B7A90' });
+    return { svg: W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 130"'), a: {} };
+  };
 })();
