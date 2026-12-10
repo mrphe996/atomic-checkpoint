@@ -423,7 +423,7 @@
     const left = el('div', { class: 'dmain' }), aside = el('aside', { class: 'daside' });
     m.append(el('div', { class: 'dgrid' }, left, aside));
     // continue card
-    const thumb = cur.lesson ? el('div', { class: 'dthumb lessonthumb', 'aria-hidden': 'true' }, el('span', { class: 'lp-play pulse' }, '📖')) : el('div', { class: 'dthumb', style: `background-image:url(${(cur.lv || {}).poster || ''})` }, el('span', { class: 'lp-play pulse', 'aria-hidden': 'true' }, svgI(I.play, 28, '#1C2A3A', 2.6)));
+    const thumb = cur.lesson && !cur.lv ? el('div', { class: 'dthumb lessonthumb', 'aria-hidden': 'true' }, el('span', { class: 'lp-play pulse' }, '📖')) : el('div', { class: 'dthumb', style: `background-image:url(${(cur.lv || {}).poster || ''})` }, el('span', { class: 'lp-play pulse', 'aria-hidden': 'true' }, svgI(I.play, 28, '#1C2A3A', 2.6)));
     left.append(el('section', { class: 'card lift dcont', 'aria-label': 'Continue learning', onclick: e => { if (e.target.closest('a,button')) return; resume(); } }, thumb,
       el('div', { class: 'dcont-txt' }, el('span', { class: 'eyebrow' }, `${started ? 'CONTINUE' : 'START'} · UNIT ${Core.UNO} › ${cur.id}`), el('h2', {}, cur.title),
         el('p', { class: 'muted', style: 'font-size:16px;margin:0' }, cur.objs.slice(0, 2).map(o => C.objectives[o].t).join(' ')),
@@ -434,7 +434,7 @@
     // unit table
     const stCls = s => Core.secLock(st, s) ? ['todo', 'Locked'] : Core.secDone(st, s) ? ['done', 'Completed'] : (Core.videoDone(st, s) || Core.reqLeft(st, s).length < 8 || Object.keys(Core.vstate(st, s.id).stops).length) ? ['cur', 'In progress'] : ['todo', 'Not started'];
     left.append(el('section', { class: 'card dtable' }, el('div', { class: 'dth' }, el('h2', {}, `Unit ${Core.UNO} · ${C.unit.title}`), el('a', { href: '#u-' + Core.UNO, class: 'ul' }, 'Open the course →')),
-      el('div', { class: 'tablewrap' }, el('div', { class: 'drows' }, el('div', { class: 'drow h' }, ...['Topic', 'Lesson', 'Core', 'Practice', 'Extension', 'Status'].map(t => el('span', {}, t))),
+      el('div', { class: 'tablewrap' }, el('div', { class: 'drows notex' }, el('div', { class: 'drow h' }, ...['Topic', 'Lesson', 'Core', 'Practice', 'Extension', 'Status'].map(t => el('span', {}, t))),
         ...C.sections.map(s => { const v = Core.vstate(st, s.id), core = 8 - Core.reqLeft(st, s).length, [c, t] = stCls(s), np = Object.values(v.stops).filter(x => x.done).length;
           return el('a', { class: 'drow', href: Core.secLock(st, s) ? '#u-' + Core.UNO : (Core.videoDone(st, s) ? '#ex-' : '#v-') + R(s.id) }, el('span', {}, el('b', { style: 'color:var(--blue)' }, s.id), ' ' + s.title),
             el('span', {}, Core.videoDone(st, s) ? (Core.isRead(s) ? 'Read' : 'Watched') : np ? `${np} of ${s.stops.length} ${Core.isRead(s) ? 'checks' : 'pauses'}` : '—'),
@@ -2830,7 +2830,7 @@
         el('p', {}, el('b', {}, `Review questions set: ${a.remed.length - left.length} of ${a.remed.length} done.`)),
         el('div', { class: 'btnrow' }, left.length ? el('a', { class: 'btn primary shine', href: '#remedial', id: 'goRemedial' }, 'Do the review questions', el('span', { class: 'arr' }, '→')) : el('a', { class: 'btn gold shine', href: '#test', id: 'goRetake' }, `Take the equivalent paper (Paper ${Core.nextForm(st)})`, el('span', { class: 'arr' }, '→')))));
     }
-    m.append(el('section', { class: 'card' }, el('h2', {}, 'Attempt history'), el('p', { class: 'muted', style: 'margin-top:-6px' }, 'Every attempt is kept.'), el('div', { class: 'tablewrap' }, el('table', { class: 'grid', id: 'history' }, el('tr', {}, ...['Attempt', 'Paper', 'Date', 'Score', '%', 'Result'].map(h => el('th', {}, h))), ...at.map(attemptRow)))));
+    m.append(el('section', { class: 'card' }, el('h2', {}, 'Attempt history'), el('p', { class: 'muted', style: 'margin-top:-6px' }, 'Every attempt is kept.'), el('div', { class: 'tablewrap notex' }, el('table', { class: 'grid', id: 'history' }, el('tr', {}, ...['Attempt', 'Paper', 'Date', 'Score', '%', 'Result'].map(h => el('th', {}, h))), ...at.map(attemptRow)))));
     at.slice().reverse().forEach(x => {
       const qs = C.tests[x.form]; const det = el('details', { class: 'card' }, el('summary', {}, `Solutions – attempt ${x.n} (Paper ${x.form})`));
       qs.forEach((q, i) => { const p = x.per[q.id]; det.append(el('div', { class: 'sol' }, el('p', {}, el('b', {}, `Question ${i + 1} (${q.obj}, ${q.pts} mark${q.pts > 1 ? 's' : ''}): `), q.prompt), el('p', {}, 'Mark: ', el('b', {}, p.pts == null ? 'awaiting marking' : `${p.pts}/${p.max}`)), el('p', { class: 'muted' }, 'Answer: ' + (((st.solutions || {})[q.id] || {}).answer || 'shown on the device that submitted this attempt')))); });
