@@ -320,6 +320,11 @@
           async setSetting(name, value) { guard(); if (name !== 'mock_payments' || !['on', 'off'].includes(value)) throw err('setting'); A().settings[name] = value; log('setting', name, { value }); save(); },
           async audit() { guard(); return A().audit.slice(); },
           async errors() { guard(); return (D.errors || []).slice().reverse(); },
+          async confirmPayment(id, stages, amount) { guard(); const acc = Object.values(D.accounts).find(x => x.reports.some(y => y.id === id)), r = acc && acc.reports.find(y => y.id === id);
+            if (!r || r.kind !== 'billing' || !r.learnerId) throw err('not_found'); if (r.status !== 'open') throw err('already_handled');
+            D.enrol = D.enrol || {}; const l = (D.enrol[r.learnerId] = D.enrol[r.learnerId] || []);
+            stages.forEach(g => { const e0 = l.find(x => x.stage === g); if (e0) Object.assign(e0, { status: 'active', method: 'bank', amount }); else l.push({ stage: g, method: 'bank', amount, status: 'active', created_at: new Date().toISOString() }); });
+            r.status = 'fixed'; log('confirm_payment', r.learnerId, { report: id, stages, amount }); save(); return { learner: r.learnerId, stages }; },
           async setReport(id, status) { guard(); for (const x of Object.values(D.accounts)) { const r = x.reports.find(y => y.id === id); if (r) r.status = status; } log('report_status', String(id), { status }); save(); }
         };
       })(),
@@ -505,6 +510,7 @@
         settings: () => rpc('admin_settings'),
         setSetting: (name, value) => rpc('admin_set_setting', { p_name: name, p_value: value }),
         audit: () => rpc('admin_audit_log', { p_limit: 300 }),
+        confirmPayment: (id, stages, amount) => rpc('admin_confirm_payment', { p_report: id, p_stages: stages, p_amount: amount }),
         setReport: (id, status) => rpc('admin_set_report', { p_id: id, p_status: status })
       },
       demo: null

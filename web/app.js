@@ -1678,6 +1678,8 @@
   /* ---------- Lower Secondary → Stage → Unit (every level of the breadcrumb is a page) ---------- */
   const PRICE = (window.ATOMIC_CONFIG || {}).stagePrice || 'US$49';
   const PAID = ((window.ATOMIC_CONFIG || {}).billing || 'off') === 'paddle';   // real Paddle checkout (one-time prices)
+  // no Paddle and real families (production): there is no test checkout (the server refuses it); families pay by bank transfer and an admin opens the course
+  const NOPAY = !PAID && (window.ATOMIC_CONFIG || {}).env === 'production';
   const buyErr = x => ({ payments_closed: 'Payments are not open yet.', checkout_closed: 'The payment window was closed – nothing was charged.', payment_pending: 'Payment received – your course opens in a minute. Reload the page if it does not.',
     stage_locked: 'You must finish 70% of the practice and Unit Tests of your current stage before you can open a new stage.', already_enrolled: 'You already have this course.', payments_unavailable: 'The payment page could not load. Check your connection and try again.' }[x && x.code] || errText(x));
   const crumbs = (...tail) => el('nav', { class: 'crumb', 'aria-label': 'Breadcrumb' }, el('a', { href: '#home' }, 'Dashboard'), ' › ', el('a', { href: '#level' }, Core.levelName(Core.STAGE)), ...tail.flatMap(t => [' › ', t]));
@@ -2087,23 +2089,27 @@
       try { await Core.buy(keys, amount); await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); confetti(); toast(`You are enrolled in Stage ${lv}.`); go('home'); }
       catch (x) { btn.disabled = false; btn.classList.remove('busy'); e.textContent = buyErr(x); } };
     const sec = el('section', { class: 'card narrow', id: 'plans' }, el('h2', {}, 'Choose your plan'));
-    if (todo.length >= 2) { const b = el('button', { class: 'btn gold', type: 'button', id: 'buyBundle', onclick: () => buy(todo, `Stage ${lv} · ${todo.length} subjects ${priceFor(todo.length)}`, b) }, `${todo.length === avail.length ? 'Whole Stage ' + lv : 'All ' + todo.length + ' subjects'} · ${priceFor(todo.length)}`);
+    if (todo.length >= 2) { const b = el('button', { class: 'btn gold', type: 'button', id: 'buyBundle', 'data-pick': todo.join(' '), onclick: () => NOPAY ? pick(todo) : buy(todo, `Stage ${lv} · ${todo.length} subjects ${priceFor(todo.length)}`, b) }, `${todo.length === avail.length ? 'Whole Stage ' + lv : 'All ' + todo.length + ' subjects'} · ${priceFor(todo.length)}`);
       sec.append(el('div', { class: 'ordrow' }, el('span', {}, `⭐ Every subject of Stage ${lv}: ${todo.map(SUBJ_NAME).join(', ')}`), b)); }
-    todo.forEach(k => { const b = el('button', { class: 'btn', type: 'button', 'data-course': k, onclick: () => buy([k], PRICE, b) }, `${PRICE}`);
+    const qrBox = el('div', { id: 'qrBox' }), pick = keys => { qrBox.replaceChildren(vietqrCard(keys)); sec.querySelectorAll('[data-pick]').forEach(x => x.classList.toggle('on', x.dataset.pick === keys.join(' '))); qrBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    todo.forEach(k => { const b = el('button', { class: 'btn', type: 'button', 'data-course': k, 'data-pick': String(k), onclick: () => NOPAY ? pick([k]) : buy([k], PRICE, b) }, `${PRICE}`);
       sec.append(el('div', { class: 'ordrow' }, el('span', {}, `${SUBJ_ICON(k)} ${SUBJ_NAME(k)} · Stage ${lv}`), b)); });
     sec.append(el('p', { class: 'muted', id: 'oneTimeNote' }, 'Pay once – no subscription. Your course stays open as long as you study at least once a year; after 365 days without study it closes and must be bought again.'),
-      PAID ? el('div', {}) : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'No money is taken on the test server.'), e);
-    m.append(sec, vietqrCard(todo));
+      PAID ? el('div', {}) : NOPAY ? noPayNote() : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'No money is taken on the test server.'), e);
+    const want = (UI.vqrKeys || []).filter(k => todo.includes(k)); UI.vqrKeys = null;
+    m.append(sec, qrBox); qrBox.append(vietqrCard(want.length ? want : todo));
   }
   // VietQR bank transfer: the QR carries the amount and a transfer note naming the learner and courses; "I have paid" files a billing report, and an admin enrols the learner (Admin › Learners)
   const VQR = (window.ATOMIC_CONFIG || {}).vietqr || {};
   const vnd = n => n.toLocaleString('vi-VN') + 'đ';
   const vndFor = n => (n >= 3 ? VQR.bundle : n * VQR.course);   // shortcut: 2 subjects = 2 × one subject (no pair discount), add VND_PAIR if a pair price is wanted
+  const noPayNote = () => el('div', { class: 'banner info', id: 'noPay' }, VQR.bank && VQR.account ? 'Thanh toán bằng chuyển khoản ngân hàng bên dưới. / Pay by bank transfer below.'
+    : el('span', {}, 'Online payment opens soon. To enrol now, write to ', el('a', { href: 'mailto:' + ((window.ATOMIC_CONFIG || {}).supportEmail || '') }, (window.ATOMIC_CONFIG || {}).supportEmail || 'us'), '.'));
   function vietqrCard(keys) {
-    if (!VQR.bank || !VQR.account || isGuest()) return el('div', {});
+    if (!VQR.bank || !VQR.account || isGuest() || !keys.length) return el('div', {});
     const amount = vndFor(keys.length), note = `CAMDAY ${String(st.id).replace(/-/g, '').slice(0, 8).toUpperCase()} ${keys.join(' ')}`, ok = el('p', { class: 'muted', role: 'status' }), e = errBox();
     const src = `https://img.vietqr.io/image/${encodeURIComponent(VQR.bank)}-${encodeURIComponent(VQR.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(VQR.name || '')}`;
-    return el('section', { class: 'card narrow', id: 'vietqr' }, el('h2', {}, 'Chuyển khoản ngân hàng (VietQR)'),
+    const card = el('section', { class: 'card narrow', id: 'vietqr' }, el('h2', {}, 'Chuyển khoản ngân hàng (VietQR)'),
       el('p', {}, `Quét mã bằng ứng dụng ngân hàng. Số tiền và nội dung đã điền sẵn: `, el('b', {}, vnd(amount)), '.'),
       el('img', { src, alt: `Mã VietQR chuyển ${vnd(amount)} đến ${VQR.name || VQR.account}, nội dung ${note}`, width: 300, style: 'display:block;max-width:100%;margin:8px auto' }),
       el('div', { class: 'ordrow' }, el('span', {}, 'Ngân hàng / Số tài khoản'), el('b', {}, `${VQR.bank} · ${VQR.account}`)), VQR.name ? el('div', { class: 'ordrow' }, el('span', {}, 'Chủ tài khoản'), el('b', {}, VQR.name)) : '',
@@ -2112,6 +2118,10 @@
       el('button', { class: 'btn primary', type: 'button', id: 'vqrPaid', onclick: async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
         try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${keys.map(k => Core.stageName(k)).join(', ')} · ${st.name}` }); ok.textContent = 'Đã nhận. Camday sẽ kiểm tra tiền về và mở khoá học.'; }
         catch (x) { b.disabled = false; e.textContent = errText(x); } } }, 'Tôi đã chuyển khoản'), ok);
+    // already reported and waiting for the admin: say so instead of asking again
+    Backend.reports().then(rs => { const r = (rs || []).find(x => x.kind === 'billing' && x.status === 'open' && String(x.message || '').includes(note)); if (!r) return;
+      const b = card.querySelector('#vqrPaid'); if (b) b.disabled = true; ok.textContent = `Đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Camday đang kiểm tra và sẽ mở khoá học.`; }).catch(() => { });
+    return card;
   }
   async function viewCheckout(g) {
     const m = $main();
@@ -2126,8 +2136,8 @@
       el('div', { class: 'ordrow' }, el('span', {}, `Cambridge ${Core.levelName(g)} ${Core.subjectOf(g)} · Cambridge ${Core.stageName(g)} (Camday course)`), el('b', {}, PRICE)),
       el('div', { class: 'ordrow' }, el('span', {}, 'Learner'), el('b', {}, st.name)),
       el('p', { class: 'muted' }, 'Pay once – no subscription. The course stays open as long as you study at least once a year.'),
-      PAID ? el('div', {}) : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'This is the test server: pressing Pay enrols you straight away and no money is taken.'),
-      msg, el('button', { class: 'btn gold big', type: 'button', id: 'payBtn', onclick: async ev => { const pb = ev.currentTarget; pb.disabled = true; pb.classList.add('busy'); msg.textContent = '';
+      PAID ? el('div', {}) : NOPAY ? noPayNote() : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'This is the test server: pressing Pay enrols you straight away and no money is taken.'),
+      msg, NOPAY ? null : el('button', { class: 'btn gold big', type: 'button', id: 'payBtn', onclick: async ev => { const pb = ev.currentTarget; pb.disabled = true; pb.classList.add('busy'); msg.textContent = '';
         try { await Core.buy([g], PRICE); pb.classList.remove('busy'); confetti(); toast(`You are enrolled in Cambridge ${Core.stageName(g)}.`); go('stage-' + g); } catch (x) { pb.disabled = false; pb.classList.remove('busy'); msg.textContent = buyErr(x); } } }, PAID ? `Pay ${PRICE}` : `Pay ${PRICE} (test)`)), vietqrCard([g]));
   }
 
@@ -3473,11 +3483,12 @@
             await Backend.signUp({ name: F.name, email: F.email, password: F.password, birthYear: F.birthYear, grade: F.grade, stage: lv, country: 'XX', schoolId: null,
               schoolOther: [F.school, F.town].filter(Boolean).join(', ').slice(0, 120), parentEmail: F.parentEmail || null });
             const hadGuest = isGuest(); UI.su = null; await Core.boot(C); st = Core.cur();
-            let paid = true; try { await Core.buy(courses, amount); } catch (x) { paid = false; }
+            let paid = !NOPAY; if (paid) { try { await Core.buy(courses, amount); } catch (x) { paid = false; } }
             if (paid) { try { await Core.ensureOwnStage(); } catch (x) { } C = Core.C; st = Core.cur(); }
             if (!paid) { try { await Core.ensureOwnStage(true); } catch (x) { } C = Core.C; st = Core.cur(); }
             if (F.plDone && st && st.id) Backend.saveProgress(st.id, 'placement', Object.assign({ chose_stage: lv }, F.plDone)).catch(() => { });   // placement quiz results, shown to staff in Admin › Users
             toast(paid ? `Welcome to Camday! You are enrolled in ${all ? 'the whole of Stage ' + lv : courses.map(SUBJ_NAME).join(' and ') + ' Stage ' + lv}.` : (hadGuest ? 'Account created – your guest progress is saved! ' : 'Account created! ') + `You are on the free plan: Unit ${Core.FREE_UNIT} is open.`);
+            if (NOPAY) { UI.vqrKeys = courses; go('plans'); return; }   // pay by bank transfer for the subjects just chosen
             UI.arrived = F.stage; confetti(); go('home');
           } catch (x) { e.textContent = errText(x); b.disabled = false; if (x && x.code === 'email_taken') { F.step = 1; draw(); } }
         } }, 'Create my account and enrol');

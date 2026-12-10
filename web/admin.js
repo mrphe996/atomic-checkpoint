@@ -296,7 +296,15 @@
         s.onchange = () => busy(() => B().setReport(x.id, s.value), 'Report updated');
         return el('tr', {}, el('td', {}, day(x.created_at)), el('td', {}, tag(String(x.kind).replace('_', ' '))), el('td', {}, x.unit ? unitLabel(x.unit) : '—'),
           el('td', {}, x.question_id ? el('button', { class: 'btn small ghost', type: 'button', onclick: () => { A.tab = 'content'; A.course = unitCourse(x.unit) || A.course; A.unit = x.unit || ''; A.qFilter = String(x.question_id).toLowerCase(); A.pool = 'all'; render(); } }, x.question_id) : '—'),
-          el('td', { class: 'adq' }, x.message), el('td', {}, s)); }));
+          el('td', { class: 'adq' }, x.message, payBtn(x)), el('td', {}, s)); }));
+    }
+    // a bank transfer reported by a family ("VietQR: CAMDAY <id> 17 18 · 2.500.000đ · …"): once the money is in the bank, open the courses in one step
+    function payBtn(x) {
+      const m = String(x.message || '').match(/^VietQR: CAMDAY \w+((?: \d{1,2})+) · ([\d.,]+đ)/); if (x.kind !== 'billing' || x.status !== 'open' || !m || !(x.learner_id || x.learnerId)) return null;
+      const stages = m[1].trim().split(' ').map(Number), amount = m[2];
+      return el('div', { class: 'btnrow' }, el('button', { class: 'btn small primary', type: 'button', 'data-pay': String(x.id), onclick: () => modal('Tiền đã về? Mở khoá học',
+        `Chỉ bấm khi tài khoản ngân hàng đã nhận ${amount} với nội dung ${m[0].split(' · ')[0].slice(8)}. Mở: ${stages.map(courseName).join(', ')}. Học viên nhận e-mail báo.`,
+        [{ t: 'Huỷ', cls: 'ghost' }, { t: 'Đã nhận tiền – mở khoá', cls: 'primary', on: () => busy(() => B().confirmPayment(x.id, stages, amount), 'Đã mở khoá học').then(() => render()) }]) }, 'Tiền đã về – mở khoá'));
     }
 
     /* ---------- announcements ---------- */
