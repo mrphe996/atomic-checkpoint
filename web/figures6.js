@@ -942,6 +942,30 @@
     return { svg: W(s), a: {} };
   };
 
+  // space scenes: o.mode 'galaxies' (four shapes lettered A–D, no names: spiral, elliptical, irregular, lenticular),
+  // 'comet' (Sun and a comet; o.tail false draws no tail), 'sky' (a night sky of stars), 'balloon' (dots on a balloon)
+  F.sciSpace = (o = {}) => {
+    let s = `<rect x="0" y="0" width="480" height="320" rx="10" fill="#0B1630"/>`;
+    const star = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFF6C8"/>`;
+    for (let i = 0; i < 40; i++) s += star((i * 97) % 470 + 5, (i * 53) % 310 + 5, i % 5 ? 1 : 1.8);
+    if (o.mode === 'galaxies') {
+      const L = (x, l) => T(x, 300, l, { size: 16, bold: true, fill: '#fff' });
+      let sp = ''; for (let a = 0; a < 2; a++) sp += `<path d="M60 150 ${[...Array(30)].map((_, k) => { const t = k / 4 + a * Math.PI, r = 4 + k * 1.4; return `L${(60 + r * Math.cos(t)).toFixed(1)} ${(150 + r * Math.sin(t) * 0.7).toFixed(1)}`; }).join(' ')}" fill="none" stroke="#C9D8FF" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+      s += sp + `<circle cx="60" cy="150" r="9" fill="#FFF1B8"/>` + L(60, 'A');
+      s += `<ellipse cx="180" cy="150" rx="46" ry="30" fill="#E9DDB8" opacity=".9"/><ellipse cx="180" cy="150" rx="24" ry="16" fill="#FFF3CF"/>` + L(180, 'B');
+      [[285, 130, 9], [300, 160, 12], [315, 140, 7], [292, 178, 6], [322, 170, 9], [276, 155, 5]].forEach(([x, y, r]) => { s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#CFE0FF" opacity=".8"/>`; });
+      s += L(300, 'C') + `<ellipse cx="420" cy="150" rx="50" ry="10" fill="#D9D2F2" opacity=".9"/><ellipse cx="420" cy="150" rx="16" ry="12" fill="#FFF3CF"/>` + L(420, 'D');
+    } else if (o.mode === 'comet') {
+      s += `<circle cx="70" cy="160" r="40" fill="#FFC93C"/>` + T(70, 225, 'Sun', { fill: '#fff', bold: true });
+      if (o.tail !== false) s += `<path d="M330 150 L470 110 L470 190 Z" fill="#BFE3FF" opacity=".55"/>`;
+      s += `<circle cx="330" cy="150" r="10" fill="#E8F1FF" stroke="#fff"/>` + T(330, 190, 'comet', { fill: '#fff', bold: true });
+    } else if (o.mode === 'balloon') {
+      s += `<ellipse cx="240" cy="140" rx="110" ry="120" fill="#E25B5B"/><path d="M232 258 l8 14 l8 -14z" fill="#B93E3E"/><path d="M240 272 q-10 20 6 40" fill="none" stroke="#ddd" stroke-width="2"/>`;
+      [[190, 90], [280, 80], [230, 140], [170, 170], [300, 160], [250, 210]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="7" fill="#fff"/>`; });
+    }
+    return { svg: W(s), a: {} };
+  };
+
   /* ---------------- Stage 7 Unit 13 Earth processes (Dec 2026) ---------------- */
   // the water cycle as a landscape: sea, Sun, cloud, mountain, rain, river; arrows carry o.labels (default letters A–D: evaporation, condensation, precipitation, run-off)
   F.sciWater = (o = {}) => {
