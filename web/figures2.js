@@ -307,7 +307,7 @@
     let s = ''; tr.forEach((t, k) => {
       const top = 20 + k * h, mid = top + h / 2 - 6, sq = (h - 30) / 6;
       for (let gx = 0; gx <= 20; gx++) s += L(60 + gx * 20, top, 60 + gx * 20, top + h - 20, { w: 0.6, c: '#C9D7EA' }); for (let gy = 0; gy <= 6; gy++) s += L(60, top + gy * sq, 460, top + gy * sq, { w: gy === 3 ? 1.2 : 0.6, c: gy === 3 ? '#7C93B8' : '#C9D7EA' });
-      let d = ''; for (let x = 0; x <= gw; x += 2) { const y = mid - (t.amp || 1) * sq * Math.sin((x / gw) * (t.cycles || 1) * Math.PI * 2) + (3 * sq - (h - 20) / 2 + 6); d += (x ? 'L' : 'M') + (60 + x) + ' ' + y.toFixed(1); }
+      let d = ''; for (let x = 0; x <= gw; x += 2) { const y = top + 3 * sq - (t.amp || 1) * sq * Math.sin((x / gw) * (t.cycles || 1) * Math.PI * 2); d += (x ? 'L' : 'M') + (60 + x) + ' ' + y.toFixed(1); }
       s += `<path d="${d}" fill="none" stroke="${C.blue}" stroke-width="2.6"/>` + (t.label ? T(30, top + (h - 20) / 2 + 4, t.label, { bold: true, size: 16 }) : '');
     });
     return { svg: W(s), a: {} };
