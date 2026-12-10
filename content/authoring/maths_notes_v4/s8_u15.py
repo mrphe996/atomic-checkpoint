@@ -413,3 +413,101 @@ NOTES[(15, "15.4")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): a double number line built on 5 miles ≈ 8 km; parallelograms and trapeziums with their given
+# sides and a dashed height ('?' for the asked measure); triangular prisms and square pyramids with the given lengths.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+
+
+def MK(v, unit):
+    """v in 'miles' or 'km' on a 5 miles ≈ 8 km double number line"""
+    mi = v if unit == "miles" else v * 5 / 8
+    mx = max(mi, 5) * 1.12
+    top = [[0, "0"], [5, "5 miles"]] + ([[mi, f"{v:g} miles" if unit == "miles" else "?"]] if abs(mi - 5) > 0.3 else [])
+    bot = [[0, "0"], [5, "8 km"]] + ([[mi, "?" if unit == "miles" else f"{v:g} km"]] if abs(mi - 5) > 0.3 else [])
+    return {"kind": "dnl", "max": mx, "top": top, "bot": bot, "names": ["miles", "km"]}
+
+
+def PARA(b, h, slant=None):
+    return {"kind": "shape", "pts": [[0, 0], [5, 0], [6.5, 3], [1.5, 3]], "s": [b, slant or "", "", ""], "alt": {"v": 3, "t": h}}
+
+
+def TRAP(a, b, h):
+    return {"kind": "shape", "pts": [[0, 0], [7, 0], [5, 3], [1.5, 3]], "s": [b, "", a, ""], "alt": {"v": 3, "t": h}}
+
+
+def PRISM(b, h, l):
+    return {"kind": "solid", "solid": "triprism", "labels": {"a": b, "h": h, "l": l}}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^(?:A |An )?(?:[\w ]+ of )?([\d.,  ]+) (miles|km)(?: run)? in (km|miles)\?$", p) or _re.match(r"^(?:A \d+ km run|A flight of ([\d  ]+) (km))\. Miles\?$", p)
+    if m and m[1]: return MK(float(m[1].replace(" ", "").replace(" ", "").replace(",", "")), m[2])
+    if p.startswith("A 10 km run in miles"): return MK(10, "km")
+    m = _re.match(r"^Parallelogram (?:b )?([\d.]+),? (?:h |× )([\d.]+)\?$", p)
+    if m: return PARA(m[1], m[2])
+    m = _re.match(r"^Parallelogram area (\d+), (?:h (\d+)\. Base|b (\d+)\. h)\?$", p)
+    if m: return PARA("?", m[2]) | {"note": f"area {m[1]}"} if m[2] else PARA(m[3], "?") | {"note": f"area {m[1]}"}
+    m = _re.match(r"^Trapezium ([\d.]+) and ([\d.]+), h ([\d.]+)\?$", p)
+    if m: return TRAP(m[1], m[2], m[3])
+    m = _re.match(r"^Trapezium area (\d+), parallel sides (\d+) and (\d+)\. Height\?$", p)
+    if m: return TRAP(m[2], m[3], "?") | {"note": f"area {m[1]}"}
+    m = _re.match(r"^Triangle (?:b )?([\d.]+ ?m?),? (?:h |× )([\d.]+ ?m?); length ([\d.]+ ?m?)\. V", p) or _re.match(r"^Triangle ([\d.]+) × ([\d.]+), length ([\d.]+)\?$", p)
+    if m: return PRISM(m[1], m[2], m[3])
+    m = _re.match(r"^Square pyramid base ([\d.]+), slant ([\d.]+)\?$", p)
+    if m: return {"kind": "row", "items": [{"kind": "solid3", "shape": "pyramid", "n": 4}], "caps": [f"square base {m[1]}, slant height {m[2]}"]}
+    return None
+
+
+add_figs(NOTES, {
+    "m8u15s1r08": MK(30, "miles") | {"names": ["mph", "km/h"]}, "m8u15s1p07": MK(90, "km") | {"names": ["mph", "km/h"]}, "m8u15s1a02": MK(26.2, "miles"),
+    "m8u15s1p04": MK(75, "miles"), "m8u15s1p05": MK(25, "miles"), "m8u15s1r07": MK(40, "miles"), "m8u15s1p03": MK(35, "miles"),
+    "m8u15s2p02": TRAP("4", "?", "5") | {"note": "area 30"}, "m8u15s2p03": PARA("15 m", "7 m", "9 m"), "m8u15s2p05": TRAP("12 m", "18 m", "10 m"),
+    "m8u15s2p06": PARA("8", "?"), "m8u15s2p07": TRAP("20 cm", "30 cm", "0.5 m"), "m8u15s2p04": TRAP("a", "b", "h"),
+    "m8u15s3p01": PRISM("6 cm", "?", "12 cm"), "m8u15s3p02": PRISM("4 cm", "3.5 cm", "20 cm"), "m8u15s3p03": PRISM("3 m", "1.2 m", "4 m"),
+    "m8u15s3p05": PRISM("50 cm", "40 cm", "2 m"), "m8u15s3p08": PRISM("5", "12", "10"), "m8u15s3a01": PRISM("2 m", "?", "4 m"),
+    "m8u15s4r01": PRISM("4", "3", "2"), "m8u15s4p02": PRISM("8", "6", "5"), "m8u15s4p01": PRISM("8", "3", "10"),
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.search(r"cuboid ([\d.]+) cm by ([\d.]+) cm by ([\d.]+) cm", p)
+    if m: return {"kind": "solid", "solid": "cuboid", "labels": {"a": f"{m[1]} cm", "b": f"{m[2]} cm", "c": f"{m[3]} cm"}}
+    m = _re.search(r"equilateral triangle cross-section with sides (\d+) cm\. It is (\d+) cm long", p)
+    if m: return PRISM(f"{m[1]} cm", "", f"{m[2]} cm")
+    m = _re.search(r"triangle end with base (\d+) cm and height (\d+) cm\. The prism is (\d+) cm long|triangle has base (\d+) cm and height (\d+) cm, and the tent is (\d+) cm long", p)
+    if m: a, h, l = [x for x in m.groups() if x]; return PRISM(f"{a} cm", f"{h} cm", f"{l} cm")
+    m = _re.search(r"volume (\d+) cm³\. Its triangular cross-section has base (\d+) cm and height (\d+) cm", p)
+    if m: return PRISM(f"{m[2]} cm", f"{m[3]} cm", "?") | {"note": f"volume {m[1]} cm³"}
+    m = _re.search(r"(?:rides|run|Change) ([\d.]+) (km|miles)", p) or _re.search(r"speed limit is (\d+) (miles) per hour", p) or _re.search(r"change (\d+) (miles) into", p)
+    if m: return MK(float(m[1]), m[2])
+    m = _re.search(r"further: (\d+) miles or (\d+) km", p)
+    if m: return MK(float(m[1]), "miles")
+    m = _re.search(r"parallelogram with base (\d+) cm and height (\d+) cm", p)
+    if m: return PARA(f"{m[1]} cm", f"{m[2]} cm")
+    m = _re.search(r"parallelogram has area (\d+) cm² and base (\d+) cm", p)
+    if m: return PARA(f"{m[2]} cm", "?") | {"note": f"area {m[1]} cm²"}
+    m = _re.search(r"trapezium has parallel sides (\d+) cm and (\d+) cm and area (\d+) cm²", p)
+    if m: return TRAP(f"{m[1]} cm", f"{m[2]} cm", "?") | {"note": f"area {m[3]} cm²"}
+    m = _re.search(r"trapezium with parallel sides (\d+) m and (\d+) m, (\d+) m apart", p)
+    if m: return TRAP(f"{m[1]} m", f"{m[2]} m", f"{m[3]} m")
+    if "area of a trapezium is ½(a + b)h" in p: return TRAP("a", "b", "h")
+    m = _re.search(r"square base (\d+) cm wide and triangular faces of height (\d+) cm", p)
+    if m: return {"kind": "row", "items": [{"kind": "solid3", "shape": "pyramid", "n": 4}], "caps": [f"square base {m[1]} cm, triangle height {m[2]} cm"]}
+    m = _re.search(r"cross-section area (\d+) cm² and length (\d+) cm", p)
+    if m: return {"kind": "row", "items": [{"kind": "solid3", "shape": "prism", "n": 5}], "caps": [f"cross-section {m[1]} cm², length {m[2]} cm"]}
+    m = _re.search(r"square-based pyramid has 5 faces|volume of a triangular prism", p)
+    if m: return {"kind": "solid3", "shape": "pyramid", "n": 4} if "pyramid" in p else PRISM("b", "h", "l")
+    return None
+
+
+test_pic = _tpic
