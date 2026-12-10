@@ -317,3 +317,99 @@ NOTES[(13, "13.3")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): dice, bags of counters, spinners, cards and letter tiles for the outcomes;
+# the probability scale; bars that add to 1 for 'the only outcomes'; double number lines for expected numbers.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+SCALE = {"kind": "numline", "min": 0, "max": 10, "bare": True, "ticks": [[0, "0"], [5, "0.5"], [10, "1"]]}
+DICE = lambda hl=None: dict({"kind": "dice", "faces": [1, 2, 3, 4, 5, 6]}, **({"hl": hl} if hl else {}))
+BAG = lambda **c: {"kind": "bag", "counts": c}
+SPIN = lambda labels: {"kind": "spinner", "labels": [str(x) for x in labels]}
+TILES = lambda items: {"kind": "bars", "rows": [{"segs": [{"t": str(t), "w": 1, "c": 0} for t in items[i:i + 10]]} for i in range(0, len(items), 10)]}
+ONE = lambda parts: {"kind": "bars", "rows": [{"segs": [{"t": t, "w": w, "c": i} for i, (t, w) in enumerate(parts)], "total": "1 (all the outcomes)"}]}
+DNL = lambda a, b, pa, names: {"kind": "dnl", "max": max(a, b) * 1.15, "top": [[0, "0"], [a, str(a)], [b, str(b)]], "bot": [[0, "0"], [a, str(pa)], [b, "?"]], "names": list(names)}
+
+
+def _pic(q):
+    p = q["prompt"]
+    if _re.search(r"\b(?:fair )?dice\b", p) and not _re.search(r"rolls|in \d+ rolls|Expected", p): return DICE()
+    m = _re.search(r"(?:Cards|cards numbered) 1–(\d+)|number 1–(\d+) is chosen", p)
+    if m: n = int(m[1] or m[2]); return TILES(list(range(1, n + 1))) if n <= 30 else None
+    m = _re.search(r"spinner has (\d+) equal sections numbered 1–\d+", p)
+    if m: return SPIN(range(1, int(m[1]) + 1))
+    m = _re.search(r"Expected (\w+) in (\d+) (?:tosses|rolls)", p)
+    if m: return DICE() if "rolls" in p else {"kind": "row", "items": [{"kind": "circle", "r": "H"}, {"kind": "circle", "r": "T"}], "caps": ["heads", "tails"]}
+    m = _re.search(r"(\d+) (?:times )?in (\d+) (?:spins|drops|picks|tosses)|(\d+) of (\d+) spins|(\d+) times in (\d+) (?:tosses|picks)", p)
+    if m: a, b = [int(x) for x in m.groups() if x][:2]; return {"kind": "bars", "rows": [{"segs": [{"t": str(a), "w": a, "c": 1}, {"t": str(b - a), "w": b - a, "c": 0}], "total": f"{b} trials"}]}
+    m = _re.search(r"P\(\w+\) ≈ ([\d.]+)\. (?:Expected|How many) .*?(\d+)", p)
+    if m: return {"kind": "dnl", "max": 1.15, "top": [[0, "0"], [float(m[1]), m[1]], [1, "1"]], "bot": [[0, "0"], [float(m[1]), "?"], [1, m[2]]], "names": ["probability", "number"]}
+    return None
+
+
+add_figs(NOTES, {
+    "m7u13s1r04": SCALE, "m7u13s1r05": SCALE, "m7u13s1r07": SCALE, "m7u13s1r08": SCALE, "m7u13s1p01": SCALE, "m7u13s1p04": SCALE, "m7u13s1p07": SCALE, "m7u13s1a03": SCALE,
+    "m7u13s1m02": SCALE, "m7u13s1m04": SCALE, "m7u13s1p03": SCALE,
+    "m7u13s1r01": DICE(), "m7u13s1r02": {"kind": "row", "items": [{"kind": "circle", "r": "H"}, {"kind": "circle", "r": "T"}], "caps": ["heads", "tails"]},
+    "m7u13s2r02": BAG(red=2, blue=7), "m7u13s2p01": BAG(red=4, blue=5, white=3), "m7u13s2m02": BAG(red=3, blue=1),
+    "m7u13s2r07": TILES(list("MATHS")), "m7u13s2p02": TILES(list("MISSISSIPPI")),
+    "m7u13s2p06": TILES(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]),
+    "m7u13s2r03": ONE([("rain 0.6", 0.6), ("no rain ?", 0.4)]), "m7u13s2m03": ONE([("A 0.35", 0.35), ("not A ?", 0.65)]),
+    "m7u13s2r06": ONE([("A 0.2", 0.2), ("B 0.5", 0.5), ("C ?", 0.3)]), "m7u13s2m06": ONE([("X 0.1", 0.1), ("Y 0.6", 0.6), ("Z ?", 0.3)]),
+    "m7u13s2p03": ONE([("red 0.25", 0.25), ("blue 0.45", 0.45), ("green ?", 0.3)]), "m7u13s2p05": SPIN(["red", "blue"]),
+    "m7u13s2p07": ONE([("0.3", 0.3), ("0.8", 0.8)]), "m7u13s2a02": ONE([("A: 2x", 0.2), ("B: 3x", 0.3), ("C: 0.5", 0.5)]),
+    "m7u13s2a01": {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 1}] * 3 + [{"t": "", "w": 1, "c": 0}] * 5, "label": "3 out of every 8 are red"}, {"segs": [{"t": "15 blue", "w": 5, "c": 0}]}]},
+    "m7u13s2a03": {"kind": "row", "items": [{"kind": "circle", "r": "H or T"}, {"kind": "circle", "r": "H or T"}], "caps": ["coin 1", "coin 2"]},
+    "m7u13s3p01": DNL(200, 1000, "130 heads", ("tosses", "heads")), "m7u13s3p06": DNL(75, 5000, "18 tea", ("people", "prefer tea")),
+    "m7u13s3p08": ONE([("red 0.3", 0.3), ("blue 0.5", 0.5), ("green ?", 0.2)]), "m7u13s3a03": SPIN(["?", "?", "?", "?", "?"]),
+    "m7u13s3p02": DICE([6]), "m7u13s3r08": DICE([3]), "m7u13s3p05": {"kind": "row", "items": [{"kind": "circle", "r": "H"}, {"kind": "circle", "r": "T"}]},
+    "m7u13s3p03": {"kind": "bars", "rows": [{"segs": [{"t": "23", "w": 23, "c": 1}, {"t": "27", "w": 27, "c": 0}], "total": "group 1: 50"}, {"segs": [{"t": "51", "w": 51, "c": 1}, {"t": "49", "w": 49, "c": 0}], "total": "group 2: 100"}]},
+    "m7u13s3a01": {"kind": "dnl", "max": 1.15, "top": [[0, "0"], [0.24, "0.24"], [1, "1"]], "bot": [[0, "0"], [0.24, "?"], [1, "250 rolls"]], "names": ["proportion", "number"]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _fr(t):
+    a, _, b = t.partition("/"); return float(a) / float(b) if b else float(a)
+
+
+def test_pic(q):
+    r = _pic(q)
+    if r is not None: return r
+    p = q["prompt"]
+    m = _re.search(r"bag contains (\d+) (\w+) balls and (\d+) (\w+) balls", p)
+    if m: return BAG(**{m[2]: int(m[1]), m[4]: int(m[3])}) if m[2] != m[4] else None
+    m = _re.search(r"spinner has (\d+) equal sections\. P\(red\) = (\d+)/\d+, P\(blue\) = (\d+)/\d+ and P\(green\) = (\d+)/\d+", p)
+    if m: return SPIN(["red"] * int(m[2]) + ["blue"] * int(m[3]) + ["green"] * int(m[4]))
+    m = _re.search(r"spinner has (\d+) equal sections coloured red, blue or green\. P\(red\) = (\d+)/\d+ and P\(blue\) = (\d+)/\d+", p)
+    if m: n, a, b = map(int, m.groups()); return SPIN(["red"] * a + ["blue"] * b + ["?"] * (n - a - b))
+    m = _re.search(r"These (\d+) cards are shuffled and one is taken at random: ([A-Z, ]+)\.", p)
+    if m: return TILES([c.strip() for c in m[2].split(",")])
+    m = _re.search(r"rolls a dice (\d+) times; Kofi rolls it (\d+) times", p)
+    if m: return DICE()
+    m = _re.search(r"dropped (\d+) times and lands point up (\d+) times", p)
+    if m: a, b = int(m[2]), int(m[1]); return {"kind": "bars", "rows": [{"segs": [{"t": f"point up {a}", "w": a, "c": 1}, {"t": str(b - a), "w": b - a, "c": 0}], "total": f"{b} drops"}]}
+    m = _re.search(r"There are (\d+) raffle tickets\. \w+ buys (\d+)", p)
+    if m: return {"kind": "bars", "rows": [{"segs": [{"t": f"Ravi {m[2]}", "w": int(m[2]), "c": 1}, {"t": "other tickets", "w": int(m[1]) - int(m[2]), "c": 0}], "total": f"{m[1]} tickets"}]}
+    m = _re.search(r"survey of (\d+) students, (\d+) said they own a bicycle", p)
+    if m: a, b = int(m[2]), int(m[1]); return {"kind": "bars", "rows": [{"segs": [{"t": f"own {a}", "w": a, "c": 1}, {"t": "do not ?", "w": b - a, "c": 0}], "total": f"{b} students"}]}
+    m = _re.search(r"probability that a seed grows is (\d+/\d+)\. About how many of (\d+)", p)
+    if m: v = _fr(m[1]); return {"kind": "dnl", "max": 1.15, "top": [[0, "0"], [v, m[1]], [1, "1"]], "bot": [[0, "0"], [v, "?"], [1, m[2]]], "names": ["probability", "seeds"]}
+    m = _re.search(r"bag has (\d+) counters\. You want P\(red\) = (\d+/\d+)", p)
+    if m: return {"kind": "bag", "counts": {"white": int(m[1])}}
+    m = _re.search(r"probability (?:it will rain|that a bus is late) is (\d*\.?\d+)", p)
+    if m: v = float(m[1]); return ONE([(m[1], v), ("not: ?", 1 - v)])
+    m = _re.search(r"P\(red\) = (\d+/\d+), P\(blue\) = (\d+/\d+), P\(green\) = (\d+/\d+)\. Find P\(yellow\)", p)
+    if m: a, b, c = (_fr(x) for x in m.groups()); return ONE([("red " + m[1], a), ("blue " + m[2], b), ("green " + m[3], c), ("yellow ?", 1 - a - b - c)])
+    m = _re.search(r"day of the week is chosen", p)
+    if m: return TILES(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
+    m = _re.search(r"heads in (\d+) tosses", p)
+    if m: return {"kind": "row", "items": [{"kind": "circle", "r": "H"}, {"kind": "circle", "r": "T"}], "caps": ["heads", "tails"]}
+    m = _re.search(r"In (\d+) trials a spinner landed on blue (\d+) times\. Estimate how many times it lands on blue in (\d+)", p)
+    if m: return DNL(int(m[1]), int(m[3]), m[2] + " blue", ("trials", "blue"))
+    if _re.search(r"'unlikely' and 'impossible'", p): return SCALE
+    m = _re.search(r"family has three children", p)
+    if m: return TILES(["BBB", "BBG", "BGB", "GBB", "BGG", "GBG", "GGB", "GGG"])
+    return None

@@ -274,4 +274,24 @@
     (o.names || []).forEach((n, k) => { s += T(x0 - 14, k ? yb : yt, n, { size: 13, anchor: 'end', fill: '#6B7A90' }); });
     return { svg: W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 200"'), a: {} };
   };
+  // A bag of counters: o.counts { colour name: number } (colour names red, blue, green, yellow, white, black, purple, orange); o.hide true shows '?' counters
+  F.bag = (o) => {
+    const PAL = { red: '#E0473E', blue: '#3B7DD8', green: '#2E9E5B', yellow: '#F2C230', white: '#FFFFFF', black: '#333A45', purple: '#8A5CD1', orange: '#F08A24' };
+    const list = []; Object.entries(o.counts || {}).forEach(([c, n]) => { for (let i = 0; i < n; i++) list.push(c); });
+    let seed = list.length * 7 + 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    let s = `<path d="M150 70 Q110 70 100 130 L86 250 Q84 290 130 292 L350 292 Q396 290 394 250 L380 130 Q370 70 330 70 Z" fill="#F3E7D3" stroke="${INK}" stroke-width="2.6"/><path d="M150 70 Q240 40 330 70" fill="none" stroke="${INK}" stroke-width="2.6"/>`;
+    const cols = Math.min(8, Math.ceil(Math.sqrt(list.length * 2))), r = Math.min(16, 120 / cols);
+    list.forEach((c, i) => { const x = 150 + (i % cols) * (180 / Math.max(1, cols - 1)), y = 120 + Math.floor(i / cols) * (r * 2.3); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${PAL[c] || '#ccc'}" stroke="${INK}" stroke-width="1.6"/>`; });
+    const keys = Object.keys(o.counts || {}); s += keys.map((c, i) => `<circle cx="${30}" cy="${28 + i * 0}" r="0"/>`).join('');
+    return { svg: W(s), a: {} };
+  };
+  // Dice faces: o.faces [1..6] drawn as dice with pips (o.hl: faces drawn highlighted)
+  F.dice = (o) => {
+    const F6 = o.faces || [1, 2, 3, 4, 5, 6], hl = new Set(o.hl || []), n = F6.length, sz = Math.min(64, 420 / n - 10), g = (440 - n * sz) / Math.max(1, n - 1);
+    const P = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+    let s = ''; F6.forEach((f, i) => { const x = 20 + i * (sz + g), y = 40; s += `<rect x="${x}" y="${y}" width="${sz}" height="${sz}" rx="10" fill="${hl.has(f) ? '#FDE2C8' : '#fff'}" stroke="${INK}" stroke-width="2.4"/>`;
+      (P[f] || []).forEach(([a, b]) => { s += `<circle cx="${(x + sz / 2 + a * sz * 0.26).toFixed(1)}" cy="${(y + sz / 2 + b * sz * 0.26).toFixed(1)}" r="${(sz * 0.08).toFixed(1)}" fill="${INK}"/>`; }); });
+    return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${60 + sz}"`), a: {} };
+  };
 })();
