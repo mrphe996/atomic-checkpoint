@@ -318,3 +318,89 @@ NOTES[(14, "14.3")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): the solid each question is about, with its given measurements (the asked one is '?' or
+# left off); symmetry questions show the solid only ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+S3 = lambda shape, label="", n=None: dict({"kind": "solid3", "shape": shape}, **({"label": label} if label else {}), **({"n": n} if n else {}))
+CUB = lambda a, b, c: {"kind": "solid", "solid": "cuboid", "labels": {"a": a, "b": b, "c": c}}
+TRI = lambda a, h, l, right=False: dict({"kind": "solid", "solid": "triprism", "labels": {"a": a, "h": h, "l": l}}, **({"right": True} if right else {}))
+_SOL = [(r"Cuboid|cuboid", lambda: CUB("", "", "")), (r"^Cube\?", lambda: CUB("", "", "")), (r"Equilateral triangular prism|Isosceles triangular prism", lambda: S3("prism", n=3)),
+        (r"Square-based pyramid|Square pyramid\?", lambda: S3("pyramid", n=4)), (r"^Cylinder\?", lambda: S3("cylinder")), (r"pentagonal prism", lambda: S3("prism", n=5)),
+        (r"octagonal prism", lambda: S3("prism", n=8)), (r"equilateral-triangle base", lambda: S3("pyramid", n=3)), (r"rectangular-based pyramid", lambda: S3("pyramid", n=4)),
+        (r"hexagonal pyramid", lambda: S3("pyramid", n=6)), (r"Hexagonal prism", lambda: S3("prism", n=6)), (r"^Cone", lambda: S3("cone"))]
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^(?:Cylinder|Open-top cylinder|Tube \(no ends\)|Curved surface|Total(?: surface)?|Total) ([rd]) = ([\d.]+)(?: m)?, h = ([\d.]+)", p)
+    if m: return S3("cylinder", f"{m[1]} = {m[2]}, h = {m[3]}")
+    m = _re.match(r"^Cylinder volume (\d+) cm³, ([rh]) = (\d+) cm", p)
+    if m: return S3("cylinder", f"volume {m[1]} cm³, {m[2]} = {m[3]} cm")
+    m = _re.match(r"^Tin d = ([\d.]+) cm, h = (\d+) cm", p)
+    if m: return S3("cylinder", f"d = {m[1]} cm, h = {m[2]} cm")
+    m = _re.match(r"^(?:Two circular ends|One end) r = (\d+)", p)
+    if m: return {"kind": "circle", "r": m[1]}
+    m = _re.match(r"^Triangular prism: triangle (\d+) × (\d+) \(b × h\), length (\d+)", p) or _re.match(r"^Triangle prism (\d+) × (\d+) \(b × h\), length (\d+)", p)
+    if m: return TRI(m[1], m[2], m[3], right=True)
+    m = _re.match(r"^Trapezium prism: sides (\d+) and (\d+), height (\d+), length (\d+)", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [6, 0], [5, 3], [1, 3]], "s": [m[2], "", m[1], ""], "alt": {"v": 2, "t": m[3]}, "note": f"cross-section of a prism {m[4]} long"}
+    m = _re.match(r"^Prism(?: area| cross-section) (\d+)(?: cm²)?,? (?:length (\d+)|volume (\d+) cm³)", p)
+    if m: return S3("prism", f"cross-section {m[1]}{' cm²' if 'cm' in p else ''}" + (f", length {m[2]}" if m[2] else f", volume {m[3]} cm³"), n=5)
+    m = _re.match(r"^Prism V = (\d+), length (\d+)", p)
+    if m: return S3("prism", f"volume {m[1]}, length {m[2]}", n=5)
+    m = _re.match(r"^Square pyramid base (\d+), slant (\d+)", p)
+    if m: return S3("pyramid", f"base {m[1]}, slant height {m[2]}", n=4)
+    m = _re.match(r"^Cuboid (\d+) × (\d+) × (\d+)\?$", p) or _re.match(r"^Square-based cuboid (\d+) × (\d+) × (\d+)\?$", p)
+    if m: return CUB(m[1], m[2], m[3])
+    for rx, f in _SOL:
+        if _re.search(rx, p) and p.endswith("?") and len(p) < 70: return f()
+    return None
+
+
+add_figs(NOTES, {
+    "m9u14s1p03": S3("prism", "hexagon area 26 cm², length 12 cm", n=6), "m9u14s1p06": {"kind": "row", "items": [{"kind": "circle", "r": "3", "label": "outer"}, {"kind": "circle", "r": "2.5", "label": "inner"}]},
+    "m9u14s1p08": {"kind": "shape", "pts": [[0, 0], [20, 0], [20, -3], [0, -1]], "s": ["20 m", "3 m", "", "1 m"], "note": "cross-section; the pool is 10 m wide"},
+    "m9u14s1a02": {"kind": "row", "items": [CUB("50 cm", "50 cm", "50 cm"), S3("cylinder", "radius 25 cm")]}, "m9u14s1a03": {"kind": "row", "items": [S3("cylinder", "r = 5, h = 10"), S3("cylinder", "r = 10, h = 5")]},
+    "m9u14s1a01": S3("cylinder", "h = 2r, volume 1000 cm³"), "m9u14s2r04": TRI("4", "3", "6", right=True), "m9u14s2p02": TRI("6", "5.2", "10"),
+    "m9u14s2p03": S3("cylinder", "curved surface 100 cm², r = 4"), "m9u14s2p05": {"kind": "row", "items": [S3("cylinder", "r = 4, h = 5"), S3("cylinder", "r = 5, h = 4")]},
+    "m9u14s2p06": S3("pyramid", "base 6 × 8", n=4), "m9u14s2p07": S3("cylinder", "r = 1 m, h = 2 m"), "m9u14s2a01": S3("cylinder", "r = 2, total surface 24π"),
+    "m9u14s2a02": {"kind": "row", "items": [CUB("10", "10", "10"), S3("cylinder", "r = 5, h = 10")]}, "m9u14s2m06": TRI("", "", ""), "m9u14s2p08": TRI("", "", ""),
+    "m9u14s2m04": S3("cylinder"), "m9u14s3p06": CUB("", "", ""), "m9u14s3m04": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["", "", "", ""], "right": [0, 1, 2, 3]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    m = _re.search(r"cylinder has (?:volume ([\d.]+) cm³ and )?radius (\d+) cm(?: and (height|total surface area) ([\d.]+) cm²?)?", p)
+    if m: return S3("cylinder", ", ".join(x for x in [f"volume {m[1]} cm³" if m[1] else "", f"r = {m[2]} cm", f"{'h' if m[3] == 'height' else 'total surface'} = {m[4]} cm{'²' if m[3] != 'height' else ''}" if m[3] else ""] if x))
+    m = _re.search(r"(?:tin|can of soup) (?:with diameter|has radius) (\d+) cm(?: and)? (?:height )?(\d+) cm", p) or _re.search(r"tin with diameter (\d+) cm and height (\d+) cm", p)
+    if m: return S3("cylinder", f"{'d' if 'diameter' in p else 'r'} = {m[1]} cm, h = {m[2]} cm")
+    m = _re.search(r"pipe is open at both ends, with radius (\d+) cm and length (\d+) cm", p)
+    if m: return S3("cylinder", f"r = {m[1]} cm, length {m[2]} cm, no ends")
+    m = _re.search(r"cuboid (\d+) cm by (\d+) cm by (\d+) cm|tank is (\d+) cm by (\d+) cm by (\d+) cm", p)
+    if m: a, b, c = [x for x in m.groups() if x]; return CUB(f"{a} cm", f"{b} cm", f"{c} cm")
+    m = _re.search(r"cube(?:-shaped dice)? has (?:surface area (\d+) cm²|edges of (\d+) cm)", p)
+    if m: return CUB("", "", "") if m[1] else CUB(f"{m[2]} cm", f"{m[2]} cm", f"{m[2]} cm")
+    m = _re.search(r"right-angled triangle with shorter sides (\d+) cm and (\d+) cm\. Its volume is (\d+) cm³", p)
+    if m: return TRI(f"{m[2]} cm", f"{m[1]} cm", "?", right=True)
+    m = _re.search(r"triangular end has base (\d+) m and height (\d+) m, and the tent is (\d+) m long", p)
+    if m: return TRI(f"{m[1]} m", f"{m[2]} m", f"{m[3]} m")
+    m = _re.search(r"prism has volume (\d+) cm³ and cross-sectional area (\d+) cm²", p) or _re.search(r"square cross-section with side (\d+) cm and volume (\d+) cm³", p)
+    if m: return S3("prism", f"{'cross-section' if 'area' in p else 'square side'} {m[2] if 'area' in p else m[1]} cm{'²' if 'area' in p else ''}, volume {m[1] if 'area' in p else m[2]} cm³", n=4)
+    m = _re.search(r"cylinder of radius (\d+) cm to a depth of (\d+) cm\. It is poured into a cylinder of radius (\d+) cm", p)
+    if m: return {"kind": "row", "items": [S3("cylinder", f"r = {m[1]} cm, water {m[2]} cm deep"), S3("cylinder", f"r = {m[3]} cm")]}
+    m = _re.search(r"regular prism with a (\d+)-sided cross-section", p)
+    if m: return S3("prism", n=int(m[1]))
+    m = _re.search(r"regular (\d+)-sided pyramid", p)
+    if m: return S3("pyramid", n=int(m[1]))
+    m = _re.search(r"L-shaped prism has a cross-section made of a (\d+) cm × (\d+) cm rectangle and a (\d+) cm × (\d+) cm rectangle\. The prism is (\d+) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [10, 0], [10, 2], [2, 2], [2, 8], [0, 8]], "s": [f"{m[1]} cm", f"{m[2]} cm", "", "", "", ""], "note": f"cross-section; the prism is {m[5]} cm long"}
+    m = _re.search(r"planes of symmetry does this solid have: cuboid", p)
+    if m: return CUB("", "", "")
+    return _pic(q)
+
+
+test_pic = _tpic
