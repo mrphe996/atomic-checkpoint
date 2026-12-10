@@ -41,6 +41,11 @@
     (o.right || []).forEach(i => { if (!(o.ang || [])[i]) s += angleArc(P[i], P[(i + n - 1) % n], P[(i + 1) % n], 26, '', true); });
     (o.v || []).forEach((lab, i) => { if (!lab) return; const dx = P[i][0] - cx, dy = P[i][1] - cy, d = Math.hypot(dx, dy) || 1; s += T(P[i][0] + dx / d * 18, P[i][1] + dy / d * 18, lab, { bold: true, italic: true, size: 16 }); });
     (o.ticks || []).forEach((k, i) => { if (!k) return; const a = P[i], b = P[(i + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, ang = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2; for (let j = 0; j < k; j++) { const off = (j - (k - 1) / 2) * 6, ux = Math.cos(ang - Math.PI / 2) * off, uy = Math.sin(ang - Math.PI / 2) * off; s += L(mx + ux - Math.cos(ang) * 7, my + uy - Math.sin(ang) * 7, mx + ux + Math.cos(ang) * 7, my + uy + Math.sin(ang) * 7, { w: 1.6 }); } });
+    // o.alt = { v: vertex index, t: label }: dashed height from that vertex square to side 0 (base extended when the foot falls outside)
+    if (o.alt) { const V = P[o.alt.v], A = P[0], B = P[1], dx = B[0] - A[0], dy = B[1] - A[1], u = ((V[0] - A[0]) * dx + (V[1] - A[1]) * dy) / (dx * dx + dy * dy), F2 = [A[0] + u * dx, A[1] + u * dy], dl = Math.hypot(dx, dy), ex = dx / dl, ey = dy / dl, hx = V[0] - F2[0], hy = V[1] - F2[1], hl = Math.hypot(hx, hy) || 1, nx = hx / hl * 10, ny = hy / hl * 10;
+      if (u < 0 || u > 1) s += L(u < 0 ? A[0] : B[0], u < 0 ? A[1] : B[1], F2[0], F2[1], { w: 1.6, dash: '5 4' });
+      s += L(V[0], V[1], F2[0], F2[1], { w: 2, dash: '6 4', c: RED }) + `<path d="M${F2[0] + ex * 10} ${F2[1] + ey * 10} l${nx} ${ny} l${-ex * 10} ${-ey * 10}" fill="none" stroke="${RED}" stroke-width="1.6"/>`;
+      if (o.alt.t) { const mx = (V[0] + F2[0]) / 2, sd = cx < mx ? -1 : 1; s += T(mx + sd * (12 + String(o.alt.t).length * 3.5), (V[1] + F2[1]) / 2, o.alt.t, { bold: true, fill: RED }); } }
     if (o.note) s += T(240, 306, o.note, { size: 13, fill: GREY });
     return { svg: W(s), a: {} };
   };

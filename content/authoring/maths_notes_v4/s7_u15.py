@@ -522,3 +522,138 @@ NOTES[(15, "15.5")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): a unit square with its sides in the smaller unit (the learner squares the
+# factor); rectangles and fields with their sides; triangles with a dashed red height; cuboids with their edges.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+_U = {"m": ("1 m", "100 cm"), "cm": ("1 cm", "10 mm"), "ha": ("1 ha", "100 m"), "km": ("1 km", "1000 m")}
+_n = lambda t: t.replace(" ", "").replace(" ", "")
+
+
+def USQ(big):
+    a, b = _U[big]
+    side = b if big != "ha" else "100 m"
+    return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [side, side, "", ""], "right": [0, 1, 2, 3], "note": "1 hectare" if big == "ha" else f"{a}²"}
+
+
+def RECT(a, b, ang=None):
+    return {"kind": "shape", "pts": [[0, 0], [5, 0], [5, 3.2], [0, 3.2]], "s": [a, b, "", ""], "right": [0, 1, 2, 3]}
+
+
+def TRI(b, h, off=0.3, right=False):
+    pts = [[0, 0], [4, 0], [0, 3]] if right else [[0, 0], [5, 0], [5 * off, 3.2]]
+    return {"kind": "shape", "pts": pts, "s": [b, "", h], "right": [0]} if right else {"kind": "shape", "pts": pts, "s": [b, "", ""], "alt": {"v": 2, "t": h}}
+
+
+def CUB(a, b, c):
+    return {"kind": "solid", "solid": "cuboid", "labels": {"a": a, "b": b, "c": c}}
+
+
+def _pic(q):
+    p = q["prompt"]
+    m = _re.match(r"^(?:Change )?([\d.,  ]+) (m|cm|mm|km|ha)²? (?:to|in) (m|cm|mm|ha|km)²?", p)
+    if m:
+        big = {"m": "m", "cm": "cm", "km": "km", "ha": "ha"}.get(m[2] if m[2] in ("m", "km", "ha") and m[3] != "km" else m[3] if m[3] in ("m", "cm", "ha") else m[2])
+        if m[2] == "cm" and m[3] == "m": big = "m"
+        if m[2] == "mm" and m[3] == "cm": big = "cm"
+        if m[2] == "cm" and m[3] == "mm": big = "cm"
+        if m[2] == "m" and m[3] == "ha": big = "ha"
+        if m[2] == "ha" and m[3] == "m": big = "ha"
+        if m[2] == "km" and m[3] == "ha": big = "km"
+        return USQ(big) if big in _U else None
+    m = _re.match(r"^How many hectares in ([\d.]+) km²", p)
+    if m: return USQ("km")
+    m = _re.match(r"^Base ([\d.]+)( ?c?m)?, height ([\d.]+)( ?c?m)?(?:, slanted side ([\d.]+) cm)?\.", p)
+    if m:
+        u = (m[2] or "").strip(); f = TRI(f"{m[1]} {u}".strip(), f"{m[3]} {u}".strip(), 0.75 if m[5] else 0.3)
+        if m[5]: f["s"][1] = f"{m[5]} cm"
+        return f
+    m = _re.match(r"^(?:Right-angled triangle, legs|Legs) ([\d.]+)(?: cm)? and ([\d.]+)( cm)?", p)
+    if m: return TRI(f"{m[2]}{m[3] or ''}", f"{m[1]}{m[3] or ''}", right=True)
+    m = _re.match(r"^Area ([\d.]+) ?(cm²|m²)?, base ([\d.]+) ?(cm|m)?\. Height", p)
+    if m: return TRI(f"{m[3]} {m[4] or ''}".strip(), "?")
+    m = _re.match(r"^Area ([\d.]+) ?(cm²|m²)?, height ([\d.]+) ?(cm|m)?\. Base", p)
+    if m: return TRI("?", f"{m[3]} {m[4] or ''}".strip())
+    m = _re.match(r"^Volume ([\d.]+)(?: cm³)?, base ([\d.]+)(?: cm)? × ([\d.]+)( cm)?\. Height", p)
+    if m: return CUB(f"{m[2]}{m[4] or ''}", f"{m[3]}{m[4] or ''}", "?")
+    m = _re.match(r"^(?:Cube of side|Cube side) ([\d.]+)( ?c?m)?", p)
+    if m: s = f"{m[1]}{m[2] or ''}"; return CUB(s, s, s)
+    m = _re.search(r"([\d.]+) ?(cm|m)? × ([\d.]+) ?(cm|m)? × ([\d.]+|h) ?(cm|m)?", p)
+    if m: u = lambda i: f"{m[i]} {m[i + 1] or ''}".strip(); return CUB(u(1), u(3), u(5))
+    m = _re.search(r"([\d.,  ]+) ?(mm|cm|m|km)? (?:×|by) ([\d.,  ]+) ?(mm|cm|m|km)", p)
+    if m: return RECT(f"{_n(m[1])} {m[2] or m[4]}", f"{_n(m[3])} {m[4]}")
+    return None
+
+
+add_figs(NOTES, {
+    "m7u15s1r08": USQ("m"),
+    "m7u15s1p04": {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [1, 0], [1, 1], [0, 1]]}, {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]]}], "caps": ["one tile: 20 cm × 20 cm", "1 m² = 100 cm × 100 cm"]},
+    "m7u15s1p06": USQ("cm"),
+    "m7u15s1a02": {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]]}, {"kind": "shape", "pts": [[0, 0], [1, 0], [1, 1], [0, 1]]}], "caps": ["1 m × 1 m", "5 mm × 5 mm"]},
+    "m7u15s1a03": RECT("1.5 m", "?"),
+    "m7u15s2r06": USQ("ha"),
+    "m7u15s2p01": RECT("240 m", "?"),
+    "m7u15s2p03": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["?", "", "", ""], "right": [0, 1, 2, 3], "note": "area 4 ha"},
+    "m7u15s2p05": USQ("ha"),
+    "m7u15s2p08": TRI("", "", 0.6) | {"note": "area 9000 m²"},
+    "m7u15s2a02": {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 4], [0, 4]], "s": ["1.5w", "w", "", ""], "right": [0, 1, 2, 3], "note": "area 2.4 ha"},
+    "m7u15s2a03": {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]]}, {"kind": "shape", "pts": [[0, 0], [1.25, 0], [1.25, 1], [0, 1]]}], "caps": ["1 ha: 100 m × 100 m", "one plot: 25 m × 20 m"]},
+    "m7u15s3r08": TRI("base", "height"),
+    "m7u15s3p03": {"kind": "row", "items": [TRI("40 cm", "15 cm", 0.5), TRI("40 cm", "30 cm", 0.5)], "caps": ["small triangle", "big triangle"]},
+    "m7u15s3p04": {"kind": "coord", "x": [-1, 7], "y": [-1, 6], "polys": [{"pts": [[0, 0], [6, 0], [2, 5]]}]},
+    "m7u15s3p05": {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 3], [4, 5.5], [0, 3]], "s": ["8 m", "3 m", "", "", ""], "right": [0, 1], "note": "triangle on top: height 2.5 m"},
+    "m7u15s3p06": TRI("b", "h", 0.35),
+    "m7u15s3p07": {"kind": "row", "items": [TRI("", "", 0.3), TRI("", "", 0.6)], "caps": ["base 10 cm, height 4 cm", "base 10 cm, height 6 cm"]},
+    "m7u15s3p08": TRI("2.4 m", "150 cm"),
+    "m7u15s3a01": {"kind": "coord", "x": [-3, 5], "y": [0, 8], "polys": [{"pts": [[-2, 1], [4, 1], [1, 7]]}]},
+    "m7u15s3a02": {"kind": "shape", "pts": [[0, 0], [10, 0], [10, 5], [5, 10], [0, 10]], "s": ["10 cm", "", "", "", "10 cm"], "right": [0, 1, 4]},
+    "m7u15s3a03": {"kind": "row", "items": [TRI("", "", 0.5), TRI("", "", 1.4)], "caps": ["base 6 cm, height 4 cm", "base 6 cm, height 4 cm"]},
+    "m7u15s4r05": CUB("", "", "") | {"note": "holds 15 000 cm³"},
+    "m7u15s4r07": CUB("10 cm", "10 cm", "10 cm"),
+    "m7u15s4p01": CUB("60 cm", "30 cm", "40 cm"),
+    "m7u15s4p02": {"kind": "row", "items": [CUB("12 cm", "9 cm", "6 cm"), CUB("3 cm", "3 cm", "3 cm")], "caps": ["box", "small cube"]},
+    "m7u15s4p03": CUB("?", "?", "?") | {"note": "volume 343 cm³"},
+    "m7u15s4p05": CUB("10 cm", "8 cm", "?") | {"note": "2 litres"},
+    "m7u15s4p06": {"kind": "row", "items": [CUB("6", "2", "2"), CUB("4", "3", "2")]},
+    "m7u15s4p07": CUB("25 m", "10 m", "2 m"),
+    "m7u15s4a02": {"kind": "solid", "solid": "cuboid", "labels": {"a": "8", "b": "4", "c": "3"}, "note": "a 3 × 4 × 2 block is cut away"},
+    "m7u15s5r08": CUB("?", "?", "?") | {"note": "surface area 54 cm²"},
+    "m7u15s5p01": CUB("10", "8", "5") | {"note": "no lid"},
+    "m7u15s5p03": CUB("3 m", "2 m", "1 m"),
+    "m7u15s5p04": {"kind": "row", "items": [CUB("1 cm", "1 cm", "1 cm"), CUB("1 cm", "1 cm", "1 cm")], "caps": ["joined face to face", ""]},
+    "m7u15s5p05": CUB("s", "s", "s"),
+    "m7u15s5p07": {"kind": "row", "items": [CUB("4", "4", "4"), CUB("8", "4", "2")]},
+    "m7u15s5p08": CUB("5 m", "4 m", "3 m") | {"note": "walls only"},
+    "m7u15s5a02": CUB("2 cm", "2 cm", "2 cm"),
+    "m7u15s5a03": CUB("8 cm", "1 cm", "1 cm"),
+})
+auto_figs(NOTES, _pic)
+test_pic = _pic
+
+
+def _tpic(q):
+    """Unit Test prompts: the solid or triangle with the given measures and the asked one as ? (unit conversions stay without a picture)"""
+    p = q["prompt"]
+    m = _re.search(r"cube with edges of (\d+) cm", p)
+    if m: return CUB(*[f"{m[1]} cm"] * 3)
+    m = _re.search(r"cube has a (surface area|volume) of (\d+) cm", p)
+    if m: return CUB("?", "?", "?") | {"note": f"{m[1]} {m[2]} cm{'²' if m[1][0] == 's' else '³'}"}
+    m = _re.search(r"volume (\d+) cm³, length (\d+) cm and width (\d+) cm", p)
+    if m: return CUB(f"{m[2]} cm", f"{m[3]} cm", "?")
+    m = _re.search(r"triangle has area (\d+) cm² and (base|height) (\d+) cm", p)
+    if m: return TRI(f"{m[3]} cm", "?") if m[2] == "base" else TRI("?", f"{m[3]} cm")
+    m = _re.search(r"base (\d+) cm, height (\d+) cm and a sloping side of (\d+) cm", p)
+    if m: f = TRI(f"{m[1]} cm", f"{m[2]} cm", 0.85); f["s"][1] = f"{m[3]} cm"; return f
+    m = _re.search(r"triangle with base (\d+) cm and height (\d+) cm", p)
+    if m: return TRI(f"{m[1]} cm", f"{m[2]} cm")
+    m = _re.search(r"two identical triangles, each with base (\d+) cm and height (\d+) cm", p)
+    if m: return {"kind": "row", "items": [TRI("", "", 0.5), TRI("", "", 0.5)], "caps": [f"base {m[1]} cm, height {m[2]} cm"] * 2}
+    if "volume and surface area of a box" in p: return CUB("length", "width", "height")
+    if "1 cm² = 100 mm²" in p: return USQ("cm")
+    return None if _re.search(r"hectare|Change ", p) else _pic(q)
+
+
+test_pic = _tpic
