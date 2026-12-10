@@ -2103,7 +2103,7 @@
     if (!VQR.bank || !VQR.account || isGuest()) return el('div', {});
     const amount = vndFor(keys.length), note = `CAMDAY ${String(st.id).replace(/-/g, '').slice(0, 8).toUpperCase()} ${keys.join(' ')}`, ok = el('p', { class: 'muted', role: 'status' }), e = errBox();
     const src = `https://img.vietqr.io/image/${encodeURIComponent(VQR.bank)}-${encodeURIComponent(VQR.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(VQR.name || '')}`;
-    return el('section', { class: 'card narrow', id: 'vietqr' }, el('h2', {}, '🇻🇳 Chuyển khoản ngân hàng (VietQR)'),
+    return el('section', { class: 'card narrow', id: 'vietqr' }, el('h2', {}, 'Chuyển khoản ngân hàng (VietQR)'),
       el('p', {}, `Quét mã bằng ứng dụng ngân hàng. Số tiền và nội dung đã điền sẵn: `, el('b', {}, vnd(amount)), '.'),
       el('img', { src, alt: `Mã VietQR chuyển ${vnd(amount)} đến ${VQR.name || VQR.account}, nội dung ${note}`, width: 300, style: 'display:block;max-width:100%;margin:8px auto' }),
       el('div', { class: 'ordrow' }, el('span', {}, 'Ngân hàng / Số tài khoản'), el('b', {}, `${VQR.bank} · ${VQR.account}`)), VQR.name ? el('div', { class: 'ordrow' }, el('span', {}, 'Chủ tài khoản'), el('b', {}, VQR.name)) : '',
