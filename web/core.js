@@ -243,8 +243,8 @@
   /* ---------- one stage per learner (B2C plans) ----------
      A learner studies ONE stage level (learners.stage = 1–9) and opens only the courses they bought for it:
      Science (key N), Mathematics (10 + N), ESL (20 + N), one by one or as the whole-stage bundle.
-     Another level opens only after MOVE_ON % of the lessons and Unit Tests of the current level are done (the server checks the tests). */
-  const MOVE_ON = 80;
+     Another level opens only after MOVE_ON % of the practice and Unit Tests of the current level are done (the server checks the tests). */
+  const MOVE_ON = 70;
   const levelOf = g => g % 10;
   const subjectKeys = lv => [lv, 10 + lv, 20 + lv].filter(k => STAGES.includes(k));
   const learnerStage = () => { const st = cur(); return (st && st.learner && st.learner.stage) || 7; };
@@ -265,13 +265,15 @@
   async function courseIndex(g) { if (g === STAGE && INDEX) return INDEX; if (!IDX[g]) { try { const r = await fetch(`content/stage${g}.json`); IDX[g] = r.ok ? await r.json() : { units: [] }; } catch (e) { IDX[g] = { units: [] }; } } return IDX[g]; }
   async function courseProgress(g, st0) {
     const st = st0 || cur(); const ix = await courseIndex(g); const units = (ix.units || []).filter(u => u.ready !== false);
-    let secs = 0, done = 0, passed = 0;
+    let secs = 0, done = 0, passed = 0, qs = 0, qd = 0;
     for (const u of units) {
       const key = `stage${g}-unit${String(u.n).padStart(2, '0')}`; const sv = (g === STAGE && u.n === UNO ? st.video : ((S.states[key] || {}).video)) || {};
       for (const s of u.sections || []) { secs++; if ((sv[s.id] || {}).completed) done++; }
+      const items = (g === STAGE && u.n === UNO ? st.items : ((S.states[key] || {}).items)) || {};   // practice: questions done of the unit's questions
+      qs += u.qs || 0; qd += Object.values(items).filter(x => x && x.done).length;
       if (st && st.results && st.results[key]) passed++;
     }
-    return { lessons: secs ? Math.round(done / secs * 100) : 0, tests: units.length ? Math.round(passed / units.length * 100) : 0, units: units.length, passed, secs, done };
+    return { lessons: secs ? Math.round(done / secs * 100) : 0, practice: qs ? Math.min(100, Math.round(qd / qs * 100)) : 0, qs, qd, tests: units.length ? Math.round(passed / units.length * 100) : 0, units: units.length, passed, secs, done };
   }
   // island stars (game map, Primary): 1 = every lesson of the unit finished, 2 = its Unit Test done, 3 = Unit Test 80 % or more
   function unitStars(n, st0) {
@@ -281,11 +283,11 @@
     return { stars: (lessons ? 1 : 0) + (r ? 1 : 0) + (r && r.pct >= 80 ? 1 : 0), lessons: !!lessons, test: r ? r.pct : null, done: (u.sections || []).filter(s => (sv[s.id] || {}).completed).map(s => s.id) };
   }
   async function levelProgress(lv) {
-    lv = lv || learnerStage(); const keys = myCourses().filter(k => levelOf(k) === lv); if (!keys.length) return { lessons: 0, tests: 0, ready: false, keys };
-    let secs = 0, done = 0, units = 0, passed = 0;
-    for (const k of keys) { const p = await courseProgress(k); secs += p.secs; done += p.done; units += p.units; passed += p.passed; }
-    const lessons = secs ? Math.round(done / secs * 100) : 0, tests = units ? Math.round(passed / units * 100) : 0;
-    return { lessons, tests, ready: lessons >= MOVE_ON && tests >= MOVE_ON, keys };
+    lv = lv || learnerStage(); const keys = myCourses().filter(k => levelOf(k) === lv); if (!keys.length) return { lessons: 0, practice: 0, tests: 0, ready: false, keys };
+    let secs = 0, done = 0, units = 0, passed = 0, qs = 0, qd = 0;
+    for (const k of keys) { const p = await courseProgress(k); secs += p.secs; done += p.done; units += p.units; passed += p.passed; qs += p.qs; qd += p.qd; }
+    const lessons = secs ? Math.round(done / secs * 100) : 0, practice = qs ? Math.min(100, Math.round(qd / qs * 100)) : 0, tests = units ? Math.round(passed / units * 100) : 0;
+    return { lessons, practice, tests, ready: practice >= MOVE_ON && tests >= MOVE_ON, keys };
   }
   // may the learner buy course g? the same level: always; another level: only when the current level is MOVE_ON % done
   async function canBuy(g) { if (S.guest) return false; if (S.tester || S.multiStage || isAdminMe(S.me)) return true; if (stageLocked(g)) return false; if (!myCourses().length) return true; if (levelOf(g) === learnerStage()) return true; return (await levelProgress()).ready; }

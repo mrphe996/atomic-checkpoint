@@ -508,7 +508,7 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
 </g>`; });
     const got = units.filter(u => u.testDone).length;
     s += `<g class="isle treasure${treasure.claimed ? ' claimed' : ''}" id="treasure" data-treasure="1" tabindex="0" role="button" aria-label="The treasure: ${treasure.claimed ? 'found' : 'pass every Unit Test to claim it'}" transform="translate(${G.tr.x} ${G.tr.y})">${treasureArt(treasure.claimed, T)}
-      <rect x="-150" y="70" width="300" height="56" rx="12" fill="#FFE555" ${I2}/><text x="0" y="94" text-anchor="middle" class="isle-name">${treasure.claimed ? 'Treasure found!' : 'Professor Lumen\'s Treasure'}</text>
+      <rect x="-150" y="70" width="300" height="56" rx="12" fill="#FFE555" ${I2}/><text x="0" y="94" text-anchor="middle" class="isle-name">${treasure.claimed ? 'Treasure found!' : profOf(world)[1] + '\'s Treasure'}</text>
       <text x="0" y="116" text-anchor="middle" class="isle-sub">${got} of ${units.length} expeditions done</text></g>`;
     return s + '</svg>';
   }
@@ -736,5 +736,5 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
       host.append(track, h('p', { class: 'mintro' }, M.intro), body); };
     draw(); return true;
   }
-  return { world, map, mission, reporter, voice, journeyBadge, subjName, review, finaleText, winText, placeName, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
+  return { prof: w => profOf(w)[1], world, map, mission, reporter, voice, journeyBadge, subjName, review, finaleText, winText, placeName, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
 })();

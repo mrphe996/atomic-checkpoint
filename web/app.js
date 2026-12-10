@@ -26,10 +26,10 @@
   function modal(title, body, buttons) {
     const bg = el('div', { class: 'modal-bg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
     const close = () => bg.remove();
-    const box = el('div', { class: 'modal' }, el('h3', {}, title), typeof body === 'string' ? el('p', {}, body) : body,
+    const box = el('div', { class: 'modal' }, el('button', { type: 'button', class: 'mclose', 'aria-label': 'Close', onclick: close }, AtomicIcons.ic('x', { plain: true, size: 18 })), el('h3', {}, title), typeof body === 'string' ? el('p', {}, body) : body,
       el('div', { class: 'btnrow end' }, ...buttons.map(b => el('button', { class: 'btn small ' + (b.cls || ''), type: 'button', onclick: async ev => { const btn = ev.currentTarget; btn.disabled = true; let keep; try { keep = b.on && await b.on(); } finally { btn.disabled = false; } if (keep !== true) close(); } }, b.t))));
     bg.append(box); document.body.append(bg); const f = box.querySelector('button.primary') || box.querySelector('button'); f && f.focus();
-    bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); bg.addEventListener('click', e => { if (e.target === bg) close(); });
     return close;
   }
   /* light / dark switch (new design only): the choice is remembered on this device */
@@ -232,12 +232,12 @@
     const mine = Core.STAGES.filter(g => g !== g0 && !Core.stageLocked(g) && Core.enrolled(g))
       .sort((a, b) => (subj(a) !== subj(g0)) - (subj(b) !== subj(g0)) || Math.abs(a - g0) - Math.abs(b - g0));
     const myItem = g => el('a', { class: 'it', href: '#stage-' + g, onclick: ev => { ev.preventDefault(); pickStage(g, ev.currentTarget); } }, cname(g), el('small', { class: 'sl' }, stagePct(g) + '%'));
-    // the next stage: suggested only when 80 % of this stage's lessons and Unit Tests are done (one stage per learner)
+    // the next stage: suggested only when 70 % of this stage's practice and Unit Tests are done (one stage per learner)
     const upnext = el('div', { class: 'tupnext' }); cmenu.append(upnext);
     if (st && !isGuest() && Core.myCourses().length) {
       const lv = Core.learnerStage(), nxt = Core.levelOf(g0) + 1 + (g0 - Core.levelOf(g0));
       Core.levelProgress(lv).then(p => { if (!p.ready || !Core.STAGES.includes(nxt) || Core.stageLocked(nxt) || Core.enrolled(nxt)) return;
-        upnext.append(el('span', { class: 'h' }, `🎉 STAGE ${lv} ${p.lessons}% DONE – UP NEXT`), el('a', { class: 'it tnext', href: '#checkout-' + nxt }, cname(nxt), el('small', { class: 'sl' }, 'Enrol →'))); }).catch(() => { });
+        upnext.append(el('span', { class: 'h' }, `🎉 STAGE ${lv} ${p.practice}% DONE – UP NEXT`), el('a', { class: 'it tnext', href: '#checkout-' + nxt }, cname(nxt), el('small', { class: 'sl' }, 'Enrol →'))); }).catch(() => { });
       const add = Core.subjectKeys(lv).filter(k => !Core.enrolled(k) && !Core.stageLocked(k));
       if (add.length) cmenu.append(el('span', { class: 'h' }, `ADD A SUBJECT TO STAGE ${lv}`), ...add.map(k => el('a', { class: 'it tadd', href: '#checkout-' + k }, cname(k), el('small', { class: 'sl' }, 'Add →'))));
     }
@@ -1595,7 +1595,7 @@
 
   /* ---------- profile ---------- */
   function viewTopic() {
-    const m = $main(); m.append(bar('Question Bank › Revise by topic'), el('h2', {}, 'Revise by topic (objective)'));
+    const m = $main(); if (bankLocked(m)) return; m.append(bar('Question Bank › Revise by topic'), el('h2', {}, 'Revise by topic (objective)'));
     Object.keys(C.objectives).forEach(o => {
       const qs = allQs().filter(q => q.obj === o); const tried = qs.filter(q => st.items[q.id] && st.items[q.id].done); const okc = tried.filter(q => st.items[q.id].ok).length;
       const sg = C.segments[o], s = Core.sec(sg[0]);
@@ -1678,7 +1678,7 @@
   const PRICE = (window.ATOMIC_CONFIG || {}).stagePrice || 'US$49';
   const PAID = ((window.ATOMIC_CONFIG || {}).billing || 'off') === 'paddle';   // real Paddle checkout (one-time prices)
   const buyErr = x => ({ payments_closed: 'Payments are not open yet.', checkout_closed: 'The payment window was closed – nothing was charged.', payment_pending: 'Payment received – your course opens in a minute. Reload the page if it does not.',
-    stage_locked: 'This stage opens after 80 % of your current stage.', already_enrolled: 'You already have this course.', payments_unavailable: 'The payment page could not load. Check your connection and try again.' }[x && x.code] || errText(x));
+    stage_locked: 'You must finish 70% of the practice and Unit Tests of your current stage before you can open a new stage.', already_enrolled: 'You already have this course.', payments_unavailable: 'The payment page could not load. Check your connection and try again.' }[x && x.code] || errText(x));
   const crumbs = (...tail) => el('nav', { class: 'crumb', 'aria-label': 'Breadcrumb' }, el('a', { href: '#home' }, 'Dashboard'), ' › ', el('a', { href: '#level' }, Core.levelName(Core.STAGE)), ...tail.flatMap(t => [' › ', t]));
   // ---- course catalogue: subjects × levels (the page shows Stages 1–9; IGCSE and A Level entries stay in the catalogue for later) ----
   let CATALOG = null;
@@ -1943,7 +1943,7 @@
       const close = () => { audio.pause(); Islands.music.duck(false); ov.remove(); };
       const replay = () => { audio.currentTime = 0; audio.play().catch(() => { }); };
       const ov = el('div', { class: 'storyov rpov', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
-        el('div', { class: 'rpbox' }, el('div', { class: 'rpstage', html: Islands.reporter(W) }),
+        el('div', { class: 'rpbox' }, el('button', { type: 'button', class: 'mclose', 'aria-label': 'Close', onclick: () => close() }, AtomicIcons.ic('x', { plain: true, size: 18 })), el('div', { class: 'rpstage', html: Islands.reporter(W) }),
           el('div', { class: 'rpnews' }, el('span', { class: 'rplive' }, '● LIVE'), el('b', {}, title)), line, extra || null,
           el('div', { class: 'mrow', style: 'justify-content:space-between' }, el('button', { type: 'button', class: 'btn small', onclick: close }, 'Close'),
             el('button', { type: 'button', class: 'btn small', onclick: replay }, '↺ Listen again'),
@@ -2013,7 +2013,7 @@
       const next = el('button', { type: 'button', class: 'btn gold', id: 'storyNext', onclick: () => { if (i < 0) { Islands.music.start('happy'); setMusicPref(true); drawMusic(); } if (i < S.length - 1) { i++; draw(); } else close(); } });
       const read = el('button', { type: 'button', class: 'btn small', 'aria-pressed': 'true', onclick: () => { speak = !speak; read.setAttribute('aria-pressed', String(speak)); read.textContent = speak ? '🔊 Voice on' : '🔇 Voice off'; say(); } }, '🔊 Voice on');
       const ov = el('div', { class: 'storyov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'The story of ' + W.title },
-        el('div', { class: 'storybox' }, pic, txt, dots, el('div', { class: 'mrow', style: 'justify-content:space-between' }, el('button', { type: 'button', class: 'btn small', id: 'storySkip', onclick: () => close() }, 'Skip'), read, next)));
+        el('div', { class: 'storybox' }, el('button', { type: 'button', class: 'mclose', 'aria-label': 'Close the story', onclick: () => close() }, AtomicIcons.ic('x', { plain: true, size: 18 })), pic, txt, dots, el('div', { class: 'mrow', style: 'justify-content:space-between' }, el('button', { type: 'button', class: 'btn small', id: 'storySkip', onclick: () => close() }, 'Skip'), read, next)));
       function draw() {
         if (i < 0) { pic.innerHTML = Islands.storyScene('sea', W, units); txt.textContent = `${W.title}. Tap “Start the adventure” – turn your sound on!`; dots.innerHTML = ''; next.textContent = '▶ Start the adventure'; next.focus(); return; }
         pic.innerHTML = Islands.storyScene(S[i][0], W, units); txt.textContent = S[i][1]; dots.innerHTML = S.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join(''); next.textContent = i < S.length - 1 ? 'Next ›' : `Let's ${T.letsGo}!`; say(); next.focus(); }
@@ -2026,10 +2026,10 @@
     if (seen && treasure.claimed && !cheered) setTimeout(celebrate, 500);   // the moment the last Unit Test is passed
     function openTreasure() {
       const done = units.filter(u => u.testDone).length;
-      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-q' }, treasure.claimed ? `You went through every group and finished the Unit ${last.n} expedition. Professor Lumen's treasure is yours!` : `The treasure is waiting at the end of the journey. Pass every Unit Test (all ${units.length} expeditions) to open the chest and earn your certificate.`),
+      const body = el('div', { class: 'isle-card' }, el('p', { class: 'isle-q' }, treasure.claimed ? `You went through every group and finished the Unit ${last.n} expedition. ${Islands.prof(W)}'s treasure is yours!` : `The treasure is waiting at the end of the journey. Pass every Unit Test (all ${units.length} expeditions) to open the chest and earn your certificate.`),
         el('ul', { class: 'isle-tasks' }, ...units.map(u => el('li', { class: u.testDone ? 'ok' : '' }, el('span', { class: 'isle-st', 'aria-hidden': 'true' }, u.testDone ? '★' : '☆'), el('span', {}, el('b', {}, `Unit ${u.n} expedition`), el('br'), el('small', {}, u.testDone ? `Done – ${Math.round(u.testPct)}%` : 'Not done yet'))))),
         el('p', { class: 'muted', style: 'margin:0' }, `${done} of ${units.length} expeditions done.`));
-      modal(treasure.claimed ? '💰 Treasure found!' : '💰 Professor Lumen\'s treasure', body, !treasure.claimed ? [{ t: 'Close' }, { t: `${T.vehEm} The last expedition`, cls: 'gold', on: () => { finale(); } }] : [{ t: 'Close' }]);
+      modal(treasure.claimed ? '💰 Treasure found!' : `💰 ${Islands.prof(W)}'s treasure`, body, !treasure.claimed ? [{ t: 'Close' }, { t: `${T.vehEm} The last expedition`, cls: 'gold', on: () => { finale(); } }] : [{ t: 'Close' }]);
     }
   }
   async function stageTable() {
@@ -2056,7 +2056,7 @@
         el('label', { class: 'homechk' }, el('input', { type: 'checkbox', checked: !!vs.home, onchange: ev => { vs.home = ev.target.checked || undefined; Core.persist(); if (ev.target.checked) toast('🏅 Home scientist! Great experimenting.'); } }), el('span', {}, 'We did it!'))))));
     Islands.mission(sid, host, vs.game, () => { Core.persist(); xpTick && xpTick(); }, () => go('stage-' + Core.STAGE));
   }
-  // one stage per learner: a course of the learner's own stage can be added; another stage opens after 80 % of the current one
+  // one stage per learner: a course of the learner's own stage can be added; another stage opens after 70 % of the current one's practice and Unit Tests
   async function buyOrLockCard(g) {
     const lv = Core.learnerStage(), same = Core.levelOf(g) === lv || !Core.myCourses().length;
     if (isGuest()) return guestWall('Create a free account first');
@@ -2064,11 +2064,11 @@
       el('p', {}, `You study Stage ${lv}. You can add ${Core.subjectOf(g)} Stage ${Core.levelOf(g)} to your plan at any time.`), el('a', { class: 'btn gold', href: '#checkout-' + g }, `Add · ${PRICE}`, el('span', { class: 'arr' }, ' →')));
     const p = await Core.levelProgress(lv);
     if (p.ready) return el('section', { class: 'card done', id: 'moveOn' }, el('h2', {}, `🎉 You can move on to Cambridge ${Core.stageName(g)}`),
-      el('p', {}, `You have finished ${p.lessons}% of the lessons and ${p.tests}% of the Unit Tests of Stage ${lv}.`), el('a', { class: 'btn gold', href: '#checkout-' + g }, `Enrol · ${PRICE}`, el('span', { class: 'arr' }, ' →')));
+      el('p', {}, `You have done ${p.practice}% of the practice and passed ${p.tests}% of the Unit Tests of Stage ${lv}.`), el('a', { class: 'btn gold', href: '#checkout-' + g }, `Enrol · ${PRICE}`, el('span', { class: 'arr' }, ' →')));
     const bar = (label, v) => el('div', { class: 'mvbar' }, el('span', {}, label), el('span', { class: 'pbar' }, el('i', { style: `width:${Math.min(100, v)}%` })), el('b', {}, `${v}% / ${Core.MOVE_ON}%`));
     return el('section', { class: 'card lockcard', id: 'stageLocked' }, el('h2', {}, `🔒 Cambridge ${Core.stageName(g)} is locked`),
-      el('p', {}, `You are studying Stage ${lv}. Each learner studies one stage at a time. Finish at least ${Core.MOVE_ON}% of the lessons and ${Core.MOVE_ON}% of the Unit Tests of Stage ${lv} to get your certificate and open the next stage.`),
-      bar('Lessons finished', p.lessons), bar('Unit Tests passed', p.tests),
+      el('p', {}, `You are studying Stage ${lv}. You must finish ${Core.MOVE_ON}% of the practice and ${Core.MOVE_ON}% of the Unit Tests of Stage ${lv} before you can open a new stage.`),
+      bar('Practice done', p.practice), bar('Unit Tests passed', p.tests),
       el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#stage-' + Core.STAGE }, `Back to my Stage ${lv}`, el('span', { class: 'arr' }, ' →'))));
   }
   // choose (or complete) a plan for the learner's stage: one subject, or every subject of the stage
@@ -2108,8 +2108,15 @@
   }
 
   /* ---------- question bank ---------- */
+  // the Question Bank and revise-by-topic need an account and this stage's course
+  function bankLocked(m) {
+    if (isGuest()) { m.append(el('section', { class: 'card lockcard', id: 'guestWall' }, el('h2', {}, '🔒 Log in to see the Question Bank'), el('p', {}, 'The Question Bank opens with an account and a plan for the course.'),
+      el('div', { class: 'btnrow' }, el('a', { class: 'btn gold', href: '#signin' }, 'Log in'), el('a', { class: 'btn ghost', href: '#signup' }, 'Create an account')))); return true; }
+    if (Core.enrolled(Core.STAGE) || Core.S.tester) return false;
+    buyOrLockCard(Core.STAGE).then(c => m.append(c)); return true;
+  }
   function viewBank() {
-    const m = $main();
+    const m = $main(); if (bankLocked(m)) return;
     const DEF = { sec: 'all', tier: 'all', diff: 'all', type: 'all', status: 'all', obj: 'all' };
     UI.bank = Object.assign({}, DEF, { q: '', sort: 'id', n: 40, sel: {} }, UI.bank || {}); const F = UI.bank;
     if (F.unit !== Core.UNIT) { F.sel = {}; F.n = 40; F.unit = Core.UNIT; if (F.sec !== 'all' && !C.sections.some(s => s.id === F.sec)) F.sec = 'all'; }
@@ -3221,7 +3228,7 @@
     const qa = [['Who is Camday for?', 'Learners aged about 5–14 following Cambridge Primary or Lower Secondary Science, Mathematics or English (Stages 1 to 9), at an international or bilingual school or studying at home.'],
       ['Do I need an account?', 'Not to look around: on this page you can open the first topic of any course – its lesson and practice. Every other lesson, the Unit Tests and the exam papers open when you create an account and choose a plan.'],
       ['Which stage should I choose?', 'The stage your school year is studying. When you sign up you can take a short quiz on the stage before, per subject, and see which units are not secure yet.'],
-      ['Can I study more than one stage?', 'One learner account studies one stage at a time, in one, two or all three subjects. When at least 80% of its lessons are done and 80% of its Unit Tests are passed, you can move on to another stage.'],
+      ['Can I study more than one stage?', 'One learner account studies one stage at a time, in one, two or all three subjects. When 70% of its practice is done and 70% of its Unit Tests are passed, you can move on to another stage.'],
       ['Is it a subscription?', 'No. You pay once for a subject or a whole stage. The course stays open as long as you study at least once a year. After 365 days without any study it closes, and you can buy it again.'],
       ['Will my parents know how I am doing?', 'If you add a parent’s email when you sign up (it is optional), we send them a short email when you finish a unit. You can add or remove it any time in Settings.'],
       ['How are Unit Tests marked?', 'Multiple-choice, diagram and data questions are marked automatically. Written answers are marked by the Camday teaching team; you get a notification when it is done.'],
@@ -3392,7 +3399,7 @@
             el('b', {}, `Stage ${lv}`), el('small', {}, lvName(lv).replace('Cambridge ', '')), el('small', { class: 'su-subj' }, ok ? ks.map(SUBJ_ICON).join(' ') : 'coming soon'),
             lv === sug ? el('span', { class: 'su-tag' }, 'Suggested') : null));
         }
-        card.append(dots(), el('h1', {}, 'Choose your stage'), el('p', { class: 'muted' }, 'You study one stage at a time. When you have finished 80% of its lessons and Unit Tests, you get your certificate and can move on to the next stage.'),
+        card.append(dots(), el('h1', {}, 'Choose your stage'), el('p', { class: 'muted' }, 'You study one stage at a time. When you have finished 70% of its practice and Unit Tests, you can move on to the next stage.'),
           el('div', { class: 'form' }, grid, e, el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: back }, '← Back'),
             el('button', { class: 'btn primary', type: 'button', id: 'suNext3', onclick: () => { if (!F.stage) { e.textContent = 'Please choose your stage.'; return; }
               if (F.stage > 1 && open(F.stage - 1).length) { F.pl = { phase: 'offer', from: F.stage }; draw(); } else next(); } }, 'Next', el('span', { class: 'arr' }, ' →')))));
@@ -3523,7 +3530,7 @@
       el('div', { class: 'plans' },
         plan('Free', '$0', [`Unit ${Core.FREE_UNIT} of your stage`, 'Every lesson video of that unit, with pause questions', '8 Core questions in each section', 'Learning streak and progress'], me ? el('a', { class: 'btn', href: '#home' }, 'Keep learning free') : el('a', { class: 'btn', href: '#signup' }, 'Start free')),
         plan('One subject', PRICE, ['One subject of your stage (Science, Mathematics or ESL)', 'Every unit, all practice and * Advanced questions', 'Unit Tests marked by Camday', 'Certificate'], cta('Choose a subject', 'primary')),
-        plan('Whole stage', BUNDLE(), ['Every subject of your stage', `Two subjects: ${PAIR()}`, 'Everything in One subject', 'Move on to the next stage at 80 %'], cta('Choose the whole stage', 'gold'), true)),
+        plan('Whole stage', BUNDLE(), ['Every subject of your stage', `Two subjects: ${PAIR()}`, 'Everything in One subject', 'Move on to the next stage at 70 %'], cta('Choose the whole stage', 'gold'), true)),
       el('p', { class: 'muted', style: 'text-align:center' }, 'Prices in US dollars. At checkout Paddle, our reseller, shows the price in your currency including VAT/GST where it applies.'), faq());
   }
 

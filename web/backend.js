@@ -36,7 +36,7 @@
         if (first && l.parent_email) (D.outbox = D.outbox || []).push({ to_email: l.parent_email, kind: 'unit_complete', subject: `${l.nickname} has finished ${uname} on Camday`, created_at: new Date().toISOString(), status: 'queued' });
       } else if (at.status === 'final') note(a, lid, 'test_marked', 'Your Unit Test has been marked', `Score ${at.pct.toFixed(1)}%`);
     }
-    const roadmapAll = () => { if (!D.roadmap) { D.roadmap = [['One stage per learner, with subject plans', 'Choose your stage when you sign up, then one subject or the whole stage. The next stage opens when 80% of your lessons and Unit Tests are done.', 'released', 'November 2026', 'Account'],
+    const roadmapAll = () => { if (!D.roadmap) { D.roadmap = [['One stage per learner, with subject plans', 'Choose your stage when you sign up, then one subject or the whole stage. The next stage opens when 70% of your practice and Unit Tests are done.', 'released', 'November 2026', 'Account'],
           ['Primary Mathematics: deeper lessons', 'Every Stage 3–6 lesson now explains why each method works, with a worked example, a method box and reasoning questions.', 'released', 'November 2026', 'Mathematics'],
           ['Online payment', 'Pay for a subject or a whole stage by card and other local methods.', 'building', 'December 2026', 'Account'],
           ['Sign in with Google and Apple', 'Log in with one tap, without a new password.', 'planned', 'December 2026', 'Account'],
@@ -97,7 +97,7 @@
         if (n) { note(need(), lid, 'billing', 'Your courses have expired', 'You did not study for a year, so your courses were closed. Buy a course again to continue.'); save(); } return n; },
       devIdle(lid, days) { (D.active = D.active || {})[lid] = new Date(Date.now() - days * 864e5).toISOString(); save(); },   // preview only: pretend the learner last studied `days` ago
       async enrol(lid, stage, amount) { const lr = mine(lid); D.enrol = D.enrol || {}; const l = (D.enrol[lid] = D.enrol[lid] || []);
-        // one stage per learner (same rule as enrol_stage): another level only after 80 % of the current level's Unit Tests are passed
+        // one stage per learner (same rule as enrol_stage): another level only after 70 % of the current level's Unit Tests are passed
         const lv = stage % 10, cur = lr.stage || 7, own = l.filter(e => e.status === 'active');
         if (own.length && lv !== cur && !((D.admin || {}).testers || {})[lid] && !(D.multiStage || {})[lid]) {   // testers (staff) may open any stage
           let need = 0, have = 0;
@@ -105,7 +105,7 @@
             const ix = await fetch(`content/stage${k}.json`).then(r => r.ok ? r.json() : { units: [] }).catch(() => ({ units: [] }));
             need += (ix.units || []).length; have += Object.keys(D.results[lid] || {}).filter(u => !u.includes(':') && u.startsWith(`stage${k}-unit`)).length;
           }
-          if (!need || have < Math.ceil(need * 0.8)) throw err('stage_locked', { have, need });
+          if (!need || have < Math.ceil(need * 0.7)) throw err('stage_locked', { have, need });
         }
         lr.stage = lv; (D.active = D.active || {})[lid] = new Date().toISOString();   // the year starts at the purchase
         const old = l.find(e => e.stage === stage);

@@ -42,7 +42,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("[...document.querySelectorAll('.ccard')].some(c => /Coming soon/.test(c.innerText) && (c.querySelector('.cclv b') || {}).innerText === '9')"), 'U10 The course list shows Mathematics Stage 9 as coming soon')
     # enrol Stage 8 and switch through the switcher
     pg.evaluate("location.hash='checkout-8'"); pg.wait_for_timeout(900)
-    ok(pg.query_selector('#stageLocked') is not None and pg.query_selector('#payBtn') is None and '80%' in pg.inner_text('#stageLocked'), 'U25 One stage per learner: Stage 8 is locked for a Stage 7 learner until 80% is done')
+    ok(pg.query_selector('#stageLocked') is not None and pg.query_selector('#payBtn') is None and '70% of the practice' in pg.inner_text('#stageLocked'), 'U25 One stage per learner: Stage 8 is locked for a Stage 7 learner until 70% of the practice and Unit Tests are done')
     pg.evaluate("location.hash='stage-9'"); pg.wait_for_timeout(900); ok(pg.query_selector('#stageLocked') is not None, 'U26 Another stage page shows the lock and the 80% progress')
     pg.evaluate("Backend.devMultiStage(Core.cur().id); Core.S.multiStage = true")   # the rest of this test studies several stages as a tester
     pg.evaluate("location.hash='checkout-8'"); pg.wait_for_timeout(600); pg.click('#payBtn'); pg.wait_for_function("Core.STAGE===8", timeout=8000)
