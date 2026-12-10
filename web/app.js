@@ -3250,7 +3250,24 @@
       const done = g => { F.pl = null; if (g !== F.stage) { F.stage = g; F.plan = null; F.pick = null; } next(); };
       const backBtn = () => el('button', { class: 'btn ghost', type: 'button', onclick: () => { F.pl = null; draw(); } }, '← Back');
       const D = P.done = P.done || {}, any = Object.keys(D).length > 0, left = open(pv).filter(k => !D[k]);
-      if (P.phase === 'offer') {
+      // the quiz runs in its own box over the page (X closes it at any time); the card behind keeps the subject list
+      const inBox = P.phase !== 'offer';
+      const quit = () => { P.phase = 'offer'; P.qs = null; draw(); };
+      let T = card, closeQuiz = quit;
+      if (inBox) {
+        const total = P.qs ? P.qs.length : 0, prog = P.phase === 'test' ? Math.round(P.i / total * 100) : P.phase === 'load' ? 0 : 100;
+        const close = el('button', { class: 'plbox-x', type: 'button', id: 'plClose', 'aria-label': 'Close the quiz', title: 'Close the quiz',
+          onclick: () => (P.phase === 'test' && Object.keys(P.ans || {}).length ? modal('Leave the quiz?', 'Your answers so far will not be kept. You can take this quiz again later, or skip it.', [{ t: 'Keep going', cls: 'ghost' }, { t: 'Leave the quiz', cls: 'primary', on: quit }]) : quit()) }, '✕');
+        T = el('div', { class: 'plbox-body' }); closeQuiz = () => close.click();
+        const box = el('div', { class: 'plbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': `${SUBJ_NAME(P.k)} quiz` },
+          el('div', { class: 'plbox-in' },
+            el('div', { class: 'plbox-top' }, el('span', { class: 'plbox-ic', 'aria-hidden': 'true' }, SUBJ_ICON(P.k)), el('b', {}, `${SUBJ_NAME(P.k)} · Stage ${pv} quiz`),
+              P.phase === 'test' ? el('span', { class: 'plbox-n' }, `${P.i + 1} / ${total}`) : null, close),
+            el('div', { class: 'plbox-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${prog}%` })), T));
+        box.addEventListener('keydown', ev => { if (ev.key === 'Escape') close.click(); });
+        m.append(box); setTimeout(() => { const f = box.querySelector('input,button.opt,[role=radio]') || close; try { f.focus({ preventScroll: true }); } catch (x) { } }, 0);
+      }
+      if (P.phase === 'offer' || inBox) {
         card.append(dots(), el('h1', {}, any ? 'Your quiz results' : `Check your Stage ${pv} first?`),
           el('p', { class: 'muted' }, `A short quiz (about 15–20 minutes) for each subject, with questions from every Stage ${pv} unit. It shows which units you know well before you start Stage ${lv}. Take one, two or all three quizzes – or skip them.`),
           el('div', { class: 'su-plans pl-subj', role: 'group', 'aria-label': 'Quiz subject' }, ...open(pv).map(k => el('button', { type: 'button', class: 'su-plan subj' + (D[k] ? ' on' : ''), 'data-pl': k, onclick: () => { if (D[k]) { P.k = k; P.res = D[k]; P.phase = 'result'; draw(); } else start(k); } },
@@ -3259,23 +3276,24 @@
           e, el('div', { class: 'btnrow between' }, backBtn(),
             any ? el('button', { class: 'btn ghost', type: 'button', id: 'plRedo2', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`) : null,
             el('button', { class: 'btn primary', type: 'button', id: 'plSkip', onclick: () => done(lv) }, any ? `Continue to Stage ${lv}` : `Skip – go to Stage ${lv}`, el('span', { class: 'arr' }, ' →'))));
-      } else if (P.phase === 'load') {
-        card.append(dots(), el('h1', {}, `${SUBJ_NAME(P.k)} quiz`), el('p', { class: 'muted', role: 'status' }, 'Getting your questions ready…'));
+      }
+      if (P.phase === 'load') {
+        T.append(el('h1', {}, `${SUBJ_NAME(P.k)} quiz`), el('p', { class: 'muted', role: 'status' }, 'Getting your questions ready…'));
       } else if (P.phase === 'test') {
         const i = P.i, it = P.qs[i], host = el('div', { class: 'qcard pl-q' });
-        card.append(dots(), el('p', { class: 'eyebrow' }, `${SUBJ_NAME(P.k).toUpperCase()} · STAGE ${pv} QUIZ`), el('h1', {}, `Question ${i + 1} of ${P.qs.length}`),
+        T.append(el('h1', {}, `Question ${i + 1} of ${P.qs.length}`),
           el('p', { class: 'muted' }, `Unit ${it.n}: ${it.t}`), el('p', { class: 'qp' }, it.q.prompt), host);
         QE.renderBody(it.q, host, { seed: 'pl' + i, resp: P.ans[it.q.id], onChange: r => { P.ans[it.q.id] = r; } });
         const last = i === P.qs.length - 1;
-        card.append(el('div', { class: 'btnrow between' },
-          el('button', { class: 'btn ghost', type: 'button', onclick: () => { if (i) { P.i--; } else P.phase = 'offer'; draw(); } }, '← Back'),
+        T.append(el('div', { class: 'btnrow between' },
+          el('button', { class: 'btn ghost', type: 'button', onclick: () => { if (i) { P.i--; draw(); } else closeQuiz(); } }, '← Back'),
           el('button', { class: 'btn primary', type: 'button', id: 'plNext', onclick: () => { if (last) mark(); else P.i++; draw(); } }, last ? 'See my results' : 'Next question', el('span', { class: 'arr' }, ' →'))));
       } else if (P.phase === 'result') {
         const R = P.res, back = R.pct < 50, weak = R.units.filter(u => u.pct < 60);
         const chart = el('div', { class: 'pl-chart', role: 'list', 'aria-label': `Your Stage ${pv} results by unit` }, ...R.units.map(u => el('div', { class: 'pl-row' + (u.pct < 60 ? ' low' : ''), role: 'listitem' },
           el('span', { class: 'pl-u' }, `Unit ${u.n}: ${u.t}`), el('span', { class: 'pl-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${Math.max(u.pct, 2)}%` })),
           el('b', {}, `${u.right}/${u.total}`), el('span', { class: 'sr-only' }, u.pct < 60 ? ' – not secure yet' : ' – secure'))));
-        card.append(dots(), el('p', { class: 'eyebrow' }, `${SUBJ_NAME(P.k).toUpperCase()} · STAGE ${pv} QUIZ`), el('h1', { id: 'plScore' }, `${SUBJ_NAME(P.k)}: you scored ${R.pct}%`), chart,
+        T.append(el('h1', { id: 'plScore' }, `${SUBJ_NAME(P.k)}: you scored ${R.pct}%`), chart,
           el('p', { class: 'pl-key muted' }, el('span', { class: 'pl-dot' }), 'Green: secure · ', el('span', { class: 'pl-dot low' }), `Orange: below 60%, not secure yet`),
           el('div', { class: 'banner ' + (back ? 'adv' : 'info'), id: 'plAdvice' }, back
             ? [el('b', {}, `We suggest studying Stage ${pv} again first. `), `Your score is below 50%, so Stage ${lv} may feel hard. Stage ${pv} will build what you need.`]
@@ -3284,9 +3302,9 @@
           left.length ? el('p', {}, el('button', { class: 'btn', type: 'button', id: 'plMore', onclick: () => { P.phase = 'offer'; draw(); } }, `Take another quiz (${left.map(SUBJ_NAME).join(' or ')})`)) : null,
           el('div', { class: 'btnrow between' },
             el('button', { class: 'btn ' + (back ? 'primary' : 'ghost'), type: 'button', id: 'plRedo', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`),
-            el('button', { class: 'btn ' + (back ? 'ghost' : 'primary'), type: 'button', id: 'plGo', onclick: () => done(lv) }, `Continue to Stage ${lv}`, el('span', { class: 'arr' }, ' →'))));
+            el('button', { class: 'btn ' + (back ? 'ghost' : 'primary'), type: 'button', id: 'plGo', onclick: () => done(lv) }, `Choose my Stage ${lv} plan`, el('span', { class: 'arr' }, ' →'))));
       } else if (P.phase === 'confirm') {
-        card.append(dots(), el('h1', {}, `Sign up for Stage ${pv}?`), el('p', {}, `Are you sure you want to study Stage ${pv} instead of Stage ${lv}? All your subjects will be Stage ${pv}. When you finish it, you can move on to Stage ${lv}.`),
+        T.append(el('h1', {}, `Sign up for Stage ${pv}?`), el('p', {}, `Are you sure you want to study Stage ${pv} instead of Stage ${lv}? All your subjects will be Stage ${pv}. When you finish it, you can move on to Stage ${lv}.`),
           el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', id: 'plNo', onclick: () => done(lv) }, `No, keep Stage ${lv}`),
             el('button', { class: 'btn primary', type: 'button', id: 'plYes', onclick: () => done(pv) }, `Yes, Stage ${pv}`)));
       }
@@ -3310,7 +3328,7 @@
       }
     }
     function draw() {
-      card.innerHTML = '';
+      card.innerHTML = ''; m.querySelectorAll('.plbox').forEach(b => b.remove());
       if (F.step === 3 && F.pl) placement();
       else if (F.step === 1) {
         const name = el('input', { type: 'text', id: 'suName', autocomplete: 'name', value: F.name || '', maxlength: 80 }), email = el('input', { type: 'email', id: 'suEmail', autocomplete: 'email', value: F.email || '' }), pw = el('input', { type: 'password', id: 'suPw', autocomplete: 'new-password', value: F.password || '' });

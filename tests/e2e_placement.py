@@ -12,7 +12,7 @@ def to_stage(pg, email, stage, w=1200):
     pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan')
 def run_quiz(pg, k):
     pg.click(f'[data-pl="{k}"]'); pg.wait_for_selector('#plNext', timeout=20000)
-    n = int(pg.inner_text('h1').split(' of ')[1])
+    n = int(pg.inner_text('.plbox h1').split(' of ')[1])
     for _ in range(n): pg.click('#plNext')
     pg.wait_for_selector('#plScore'); return n
 with sync_playwright() as p:
@@ -31,7 +31,7 @@ with sync_playwright() as p:
     run_quiz(pg, 4); ok(pg.inner_text('#plScore').startswith('Science'), 'P4b A second subject (Science) shows its own result straight away')
     pg.click('#plMore'); pg.wait_for_selector('#plSkip'); ok(len(pg.query_selector_all('[data-pl].on')) == 2, 'P4c Two quizzes done, both kept')
     pg.click('[data-pl="14"]'); pg.wait_for_selector('#plScore'); ok(pg.inner_text('#plScore').startswith('Mathematics'), 'P4d Tapping a done quiz shows its result again')
-    pg.click('#plRedo'); pg.wait_for_selector('#plYes'); ok('Are you sure' in pg.inner_text('.signup'), 'P5 Going back asks to confirm')
+    pg.click('#plRedo'); pg.wait_for_selector('#plYes'); ok('Are you sure' in pg.inner_text('.plbox'), 'P5 Going back asks to confirm')
     pg.click('#plYes'); pg.wait_for_selector('.su-plan')
     ok(pg.query_selector('.su-plan[data-plan="4"]') is not None and pg.query_selector('.su-plan[data-plan="5"]') is None, 'P6 Yes: the plan step is now Stage 4')
     pg.click('.su-plan[data-plan="14"]'); pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_selector('#arrivedBanner')
@@ -48,5 +48,11 @@ with sync_playwright() as p:
     ok(pg.query_selector('#plSkip') is None and pg.query_selector('.su-plan') is not None, 'P11 Stage 1: no quiz, straight to the plan')
     to_stage(pg, 'pl4@example.com', 6); pg.click('#plSkip'); pg.wait_for_selector('.su-plan')
     ok(pg.query_selector('.su-plan[data-plan="6"]') is not None, 'P12 Skip keeps the chosen stage')
+    to_stage(pg, 'pl5@example.com', 5); pg.click('[data-pl="4"]'); pg.wait_for_selector('.plbox #plNext', timeout=20000)
+    ok(pg.query_selector('.plbox #plClose') is not None, 'P14 The quiz opens in its own box with a close (X) button')
+    pg.click('#plClose'); pg.wait_for_timeout(200)
+    ok(pg.query_selector('.plbox') is None and pg.query_selector('#plSkip') is not None, 'P15 X closes the box at once and goes back to the subject list')
+    run_quiz(pg, 4); pg.click('#plGo'); pg.wait_for_selector('.su-plan')
+    ok(pg.query_selector('.plbox') is None and pg.query_selector('.su-plan[data-plan="5"]') is not None, 'P16 From the result in the box, the button goes straight to the plan and payment step')
     ok(not errs, 'P13 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)
