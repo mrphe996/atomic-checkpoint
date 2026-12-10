@@ -209,3 +209,87 @@ NOTES[(3, "3.2")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): a place-value chart with the move for × or ÷ by 0.1 / 0.01 (the answer row is empty);
+# a number line between the two possible rounded values, with the halfway point, for rounding to s.f. or d.p.
+# =====================================================================================================
+import re as _re
+from math import floor, log10
+from decimal import Decimal
+from maths_notes_v4.kit4 import auto_figs, add_figs, pv_fig, round_line
+_MOVE = {("×", "0.1"): (1, "right"), ("×", "0.01"): (2, "right"), ("÷", "0.1"): (1, "left"), ("÷", "0.01"): (2, "left")}
+
+
+def _pv(x, op, k):
+    places, d = _MOVE[(op, k)]
+    X = Decimal(x); res = X * Decimal(k) if op == "×" else X / Decimal(k)
+    return pv_fig(x, format(res.normalize(), "f"), f"{op} {k}: digits move {places} place{'s' if places > 1 else ''} to the {d}", d)
+
+
+def _step(x, sf=None, dp=None):
+    v = float(x)
+    if dp is not None: return format(Decimal(1).scaleb(-dp), "f")
+    e = floor(log10(abs(v))) - sf + 1
+    return format(Decimal(1).scaleb(e).normalize(), "f")
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^(?:Work out )?([\d.]+) ([×÷]) (0\.1|0\.01)(?:\.| = \?)$", p)
+    if m: return _pv(m[1], m[2], m[3])
+    m = _re.match(r"^Round ([\d  .]+?) to (\d) (s\.f\.|d\.p\.|significant figures?|decimal places?)", p)
+    if m:
+        x = m[1].replace(" ", "").replace(" ", "").strip(); n = int(m[2])
+        st = _step(x, sf=n) if m[3][0] == "s" else _step(x, dp=n)
+        if Decimal(x) % Decimal(st) == 0: return None
+        return round_line(x, Decimal(st))
+    m = _re.search(r"(?:crowd|stadium holds|population) (?:is )?([\d  ]+)(?: people)?\. A (?:reporter|newspaper) rounds (?:this )?to (\d) s", p)
+    if m: x = m[1].replace(" ", "").replace(" ", "").strip(); return round_line(x, Decimal(_step(x, sf=int(m[2]))))
+    m = _re.search(r"Estimate (\d+) × (\d+) by rounding", p)
+    if m: return {"kind": "row", "items": [round_line(m[1], Decimal(_step(m[1], sf=1))), round_line(m[2], Decimal(_step(m[2], sf=1)))]}
+    m = _re.match(r"^(?:Work out )?([\d.]+) ([×÷]) (0\.1|0\.01) ([×÷]) (0\.1|0\.01)\.$", p)
+    if m: return _pv(m[1], m[2], m[3])
+    m = _re.search(r"Explain why (\d+) ([×÷]) (0\.1|0\.01)", p) or _re.search(r"Change (\d+) cm to metres by (multiplying) by (0\.01)", p)
+    if m: return _pv(m[1], "×" if m[2] in ("×", "multiplying") else "÷", m[3])
+    m = _re.search(r"rounds to ([\d.]+) \((\d) s\.f\.\)", p)
+    if m: return {"kind": "numline", "min": int(Decimal(m[1]) * 100) - 10, "max": int(Decimal(m[1]) * 100) + 10, "bare": True, "ticks": [[int(Decimal(m[1]) * 100), m[1]]], "marks": [int(Decimal(m[1]) * 100)]}
+    m = _re.search(r"is ([\d  ]+) to (\d) s\.f\. What is the largest", p)
+    if m: x = int(m[1].replace(" ", "").replace(" ", "")); return {"kind": "numline", "min": x - 1000, "max": x + 1000, "bare": True, "ticks": [[x - 1000, f"{x - 1000:,}".replace(",", " ")], [x, f"{x:,}".replace(",", " ")], [x + 1000, f"{x + 1000:,}".replace(",", " ")]], "marks": [x]}
+    m = _re.search(r"Which is ([\d.]+) to (\d) s\.f\.", p)
+    if m: return round_line(m[1], Decimal(_step(m[1], sf=int(m[2]))))
+    return None
+
+
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"].replace("significant figures", "s.f.").replace("significant figure", "s.f.")
+    r = _pic(dict(q, prompt=p))
+    if r is not None: return r
+    m = _re.search(r"Which is ([\d.]+) rounded to (\d) s\.f\.", p)
+    if m: return round_line(m[1], Decimal(_step(m[1], sf=int(m[2]))))
+    m = _re.search(r"is ([\d.]+) m long\. How many pieces (0\.1|0\.01) m", p) or _re.search(r"has ([\d.]+) kg of \w+\. It is packed into \w+ that each hold (0\.1|0\.01) kg", p)
+    if m: return _pv(m[1], "÷", m[2])
+    m = _re.search(r"costs (\d+) cents\. 1 cent = \$0\.01", p)
+    if m: return _pv(m[1], "×", "0.01")
+    m = _re.search(r"([\d.]+) ([×÷]) (0\.1|0\.01)", p)
+    if m and _re.search(r"Select ALL|says|Without calculating", p): return _pv(m[1], m[2], m[3])
+    m = _re.search(r"multiplying (\d+) by (0\.1|0\.01)", p)
+    if m: return _pv(m[1], "×", m[2])
+    m = _re.search(r"estimate (\d+) × (\d+) using rounding", p)
+    if m: return {"kind": "row", "items": [round_line(m[1], Decimal(_step(m[1], sf=1))), round_line(m[2], Decimal(_step(m[2], sf=1)))]}
+    m = _re.search(r"round ([\d.]+) to (\d) decimal places", p)
+    if m: return round_line(m[1], Decimal(_step(m[1], dp=int(m[2]))))
+    m = _re.search(r"rounding ([\d.]+) to (\d) decimal places and to \d s\.f\.", p)
+    if m: return {"kind": "row", "items": [round_line(m[1], Decimal(_step(m[1], dp=int(m[2])))), round_line(m[1], Decimal(_step(m[1], sf=int(m[2]))))], "caps": ["to 2 d.p.", "to 2 s.f."]}
+    m = _re.search(r"is (\d+) when rounded to (\d) s\.f\.", p)
+    if m:
+        x = int(m[1]); h = int(Decimal(_step(m[1], sf=int(m[2]))))
+        return {"kind": "numline", "min": x - h, "max": x + h, "bare": True, "ticks": [[x - h, str(x - h)], [x, str(x)], [x + h, str(x + h)]], "marks": [x]}
+    return None
+
+
+test_pic = _tpic

@@ -278,6 +278,7 @@ def round_line(x, step):
     f = lambda v: format(v.normalize(), "f")
     t = [[sc(lo), f(lo)], [sc(mid), f(mid)], [sc(hi), f(hi)]]
     if X not in (lo, mid, hi): t.append([sc(X), f(X)])
+    if X != mid and abs(X - mid) < S * Decimal('0.12'): t[1][1] = ''   # keep the halfway tick, drop its label when it would overlap x
     return {"kind": "numline", "min": sc(lo), "max": sc(hi), "bare": True, "ticks": t, "marks": [sc(X)]}
 
 
