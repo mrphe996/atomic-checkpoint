@@ -121,7 +121,7 @@
         const menu = el('div', { class: 'usermenu', hidden: true, id: 'userMenu' }, el('b', {}, st.name), el('a', { href: '#profile' }, 'My progress'), el('a', { href: '#settings', id: 'settingsLink' }, 'Settings'),
           ['marker', 'admin'].includes(me.profile.role) ? el('a', { href: '#staff' }, 'Staff') : null,
           me.profile.role === 'admin' ? el('a', { href: '#admin', id: 'adminLink' }, 'Admin console') : null,
-          el('button', { type: 'button', id: 'signOut', onclick: async () => { Core.flush(); await Backend.signOut(); await Core.boot(C); st = null; go('home'); } }, 'Sign out'));
+          el('button', { type: 'button', id: 'signOut', onclick: async () => { Core.flush(); await Backend.signOut(); await Core.boot(C); st = null; go('welcome'); } }, 'Sign out'));
         const av = el('button', { class: 'namechip', type: 'button', id: 'whoBtn', 'aria-label': 'Account menu', 'aria-haspopup': 'true', onclick: ev => { ev.stopPropagation(); menu.hidden = !menu.hidden; } }, initialChip(34), el('span', {}, st.alias));
         document.addEventListener('click', () => { menu.hidden = true; }, { once: true });
         right.append(s, lv, bell(), el('span', { class: 'userwrap' }, av, menu));
@@ -129,7 +129,7 @@
       nav = [navLink('home', 'Dashboard', area === 'home'), navLink(window.Islands && Islands.world(Core.STAGE) ? 'stage-' + Core.STAGE : 'u-' + Core.UNO, 'Course', area === 'course'), navLink('bank', 'Question Bank', area === 'bank'), navLink('tests', 'Tests & exams', area === 'test'), LEADERBOARD ? navLink('board', 'Leaderboard', area === 'board') : null].filter(Boolean);
       if (Core.IS_PRIMARY) { nav.splice(2, 0, navLink('words', '📒 My words', area === 'words')); nav[3].textContent = 'Questions'; nav[4].textContent = 'Tests'; }
     } else if (me) {
-      right.append(modeBtn(), bell(), el('button', { class: 'btn small', type: 'button', id: 'signOut', onclick: async () => { await Backend.signOut(); await Core.boot(C); go('home'); } }, 'Sign out'));
+      right.append(modeBtn(), bell(), el('button', { class: 'btn small', type: 'button', id: 'signOut', onclick: async () => { await Backend.signOut(); await Core.boot(C); go('welcome'); } }, 'Sign out'));
       nav = [navLink('home', 'Home', area === 'home'), navLink('help', 'Help', area === 'help')];
       if (['marker', 'admin'].includes(me.profile.role)) nav.push(navLink('staff', 'Staff', area === 'staff'));
       if (me.profile.role === 'admin') nav.push(navLink('admin', 'Admin', area === 'admin'));
@@ -142,7 +142,7 @@
     nav.push(navMode());
     const header = el('header', { class: 'top' + (st && isGuest() || !st && !me ? ' guest' : '') }, el('div', { class: 'top-in' },
       el('button', { class: 'menu-btn', type: 'button', 'aria-label': 'Menu', onclick: () => document.body.classList.toggle('menu-open') }, '☰'),
-      el('a', { href: '#home', class: 'brand' }, el('img', { src: 'camday_logo.svg', width: 162, height: 38, alt: 'Camday — home' })),
+      el('a', { href: me && !isGuest() ? '#home' : '#welcome', class: 'brand' }, el('img', { src: 'camday_logo.svg', width: 162, height: 38, alt: 'Camday — home' })),   // signed out: the logo opens the introduction, not the dashboard
       el('nav', { class: 'mainnav', 'aria-label': 'Main' }, ...nav), right));
     const ENV = (window.ATOMIC_CONFIG || {}).env;
     const demoBar = Backend.mode === 'demo' ? el('div', { class: 'demobar', role: 'note' }, 'Preview mode: accounts, payments and marking are simulated and stored only in this browser.')
@@ -3022,6 +3022,24 @@
   const field = (label, input, hint) => el('label', { class: 'field' }, el('span', {}, label), input, hint ? el('small', { class: 'muted' }, hint) : null);
   const errBox = () => el('p', { class: 'err', role: 'alert' });
   const narrow = (...kids) => el('section', { class: 'card narrow' }, ...kids);
+  /* ---------- log in / sign up: the form on the left, a panel of library drawings on the right ---------- */
+  const artOf = (e, size) => (window.CamEmoji && CamEmoji.el(CamEmoji.name(e) || '', size)) || el('span', { class: 'artfb' }, e);
+  const authMark = () => el('a', { href: '#welcome', class: 'authmark', 'aria-label': 'Camday – introduction' }, el('img', { src: 'camday_logo.svg', width: 130, height: 30, alt: 'Camday' }));
+  const AUTH_ART = {
+    signin: { t: 'Welcome back!', d: 'Your lessons, questions and progress are waiting where you left them.',
+      pts: [['🎬', 'A short video lesson for every topic'], ['✅', 'Questions marked straight away'], ['🏆', 'Unit Tests, certificates and streaks']] },
+    signup: { t: 'Learn a little every day', d: 'Cambridge Science, Mathematics and English, Stages 1 to 9.',
+      pts: [['🎯', 'Start free: the first unit is open'], ['📈', 'See progress unit by unit'], ['👪', 'Easy for parents to follow']] },
+  };
+  function authArt(kind) {
+    const A = AUTH_ART[kind], ring = ['🔬', '📐', '📚', '🌍', '✏', '💡', '🧪', '⭐'];
+    return el('aside', { class: 'authart', 'aria-hidden': 'true' },
+      el('div', { class: 'aa-scene' }, el('div', { class: 'aa-big' }, artOf(kind === 'signin' ? '🎒' : '🚀', 150)),
+        ...ring.map((e, i) => el('span', { class: 'aa-chip c' + i }, artOf(e, 44)))),
+      el('h2', {}, A.t), el('p', {}, A.d),
+      el('ul', { class: 'aa-pts' }, ...A.pts.map(([e, t]) => el('li', {}, el('span', { class: 'aa-ic' }, artOf(e, 30)), el('span', {}, t)))));
+  }
+  const authShell = (kind, card) => el('div', { class: 'authwrap authsplit' }, card, authArt(kind));
 
   /* ---------- public landing (Design: "Main" – try the course in small boxes, no sign-up) ---------- */
   const DEMO_PQ = [['Its surface area', true], ['The thickness of its cell wall', false], ['The number of nuclei', false]];
@@ -3213,7 +3231,7 @@
   const lvName = lv => (lv <= 6 ? 'Cambridge Primary' : 'Cambridge Lower Secondary');
   function viewSignup() {
     const m = $main(); const e = errBox(); const F = UI.su = UI.su || { step: 1 };
-    const card = el('section', { class: 'card narrow signup' }); m.append(el('div', { class: 'authwrap dots' }, card)); document.getElementById('wrap').classList.add('authpage');
+    const card = el('section', { class: 'card narrow signup authcard' }); m.append(authShell('signup', card)); document.getElementById('wrap').classList.add('authpage');
     const dots = () => el('div', { class: 'steps', 'aria-label': `Step ${F.step} of 4` }, ...[1, 2, 3, 4].map(i => el('span', { class: i < F.step ? 'done' : i === F.step ? 'on' : '' }, String(i))));
     const next = () => { e.textContent = ''; F.step++; draw(); }, back = () => { e.textContent = ''; F.step--; draw(); };
     const open = lv => Core.subjectKeys(lv).filter(k => !Core.stageLocked(k));
@@ -3402,8 +3420,12 @@
     const b = el('button', { class: 'btn primary', type: 'button', id: 'siBtn', onclick: async () => { e.textContent = ''; b.disabled = true; b.classList.add('busy');
       try { await Backend.signIn({ email: email.value, password: pw.value }); await Core.boot(C); st = Core.cur(); go('home'); } catch (x) { e.textContent = errText(x); b.disabled = false; b.classList.remove('busy'); } } }, 'Log in');
     pw.addEventListener('keydown', ev => { if (ev.key === 'Enter') b.click(); });
-    document.getElementById('wrap').classList.add('authpage'); m.append(el('div', { class: 'authwrap dots' }, narrow(el('span', { class: 'eyebrow' }, 'WELCOME BACK'), el('h1', {}, 'Log in'), el('div', { class: 'form' }, field('Email', email), field('Password', pw), e, b),
-      el('p', { class: 'muted' }, el('a', { href: '#forgot' }, 'Forgotten your password?'), ' · New here? ', el('a', { href: '#signup' }, 'Sign up free')))));
+    document.getElementById('wrap').classList.add('authpage');
+    m.append(authShell('signin', el('section', { class: 'card authcard' }, authMark(), el('span', { class: 'eyebrow' }, 'WELCOME BACK'), el('h1', {}, 'Log in'),
+      el('p', { class: 'muted authlead' }, 'Use the email and password of your Camday account.'),
+      el('div', { class: 'form' }, field('Email', email), field('Password', pw), e, b),
+      el('p', { class: 'authalt' }, el('a', { href: '#forgot' }, 'Forgotten your password?')),
+      el('p', { class: 'authswap' }, 'New to Camday? ', el('a', { href: '#signup', class: 'btn small ghost' }, 'Sign up free')))));
   }
   function viewForgot() {
     const m = $main(); const e = errBox(); const email = el('input', { type: 'email', id: 'fpEmail' });
@@ -3567,7 +3589,7 @@
 
   /* ---------- router ---------- */
   const TOC_ROUTES = r => r.startsWith('v-') || r.startsWith('gr-') || r.startsWith('rd-') || r.startsWith('sp-') || r.startsWith('ex-') || r.startsWith('ws-') || r.startsWith('lab-') || /^u-\d+$/.test(r) || ['map', 'result', 'remedial', 'topic', 'drill', 'cert', 'unit', 'words'].includes(r);
-  const PUBLIC = { news: viewNews, home: () => viewHome(), signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: viewPrivacy, 'privacy-kids': viewKidsPrivacy, terms: viewTerms, cookies: viewCookies, verify: viewVerify, challenge: viewChallenge, games: viewGames };
+  const PUBLIC = { news: viewNews, home: () => viewHome(), welcome: () => viewLanding(), signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: viewPrivacy, 'privacy-kids': viewKidsPrivacy, terms: viewTerms, cookies: viewCookies, verify: viewVerify, challenge: viewChallenge, games: viewGames };
   const viewAdmin = window.AtomicAdmin ? window.AtomicAdmin({ modal, toast, errText: e => errText(e), $main, render: () => render() }) : null;
   const ACCOUNT = { staff: viewStaff, teacher: viewStaff, admin: () => viewAdmin && viewAdmin() };
   const LEARNER = { words: viewWords, home: viewHome, unit: viewUnit, test: viewTest, tests: viewTests, final: viewFinal, checkpoint: viewCheckpoint, level: viewLevel, result: viewResult, remedial: viewRemedial, map: viewMap, profile: viewProfile, topic: viewTopic, bank: viewBank, drill: viewDrill, board: viewBoard, cert: viewCert, settings: viewSettings, plans: viewPlans };
@@ -3588,7 +3610,7 @@
     if (activeVideo) { try { activeVideo.pause(); } catch (e) { } activeVideo = null; }
     if (window.Games) Games.stop();
     clearInterval(timer); const seq = ++renderSeq;
-    let r = location.hash.slice(1) || 'home';
+    let r = location.hash.slice(1) || (Core.S.me ? 'home' : 'welcome');   // a visitor who is not signed in starts on the introduction
     if (window.Primary && !(Guard.on && r === Guard.route)) Primary.stop();   // leaving a page silences its recording (the exam room decides per question)
     if (Guard.on && r !== Guard.route) { location.replace('#' + Guard.route); leave('navigate'); return; }   // Back / links are closed during an exam
     if (Focus.on && r !== Focus.route) {   // leaving an unfinished room (Back button, a link): stay, and ask first
