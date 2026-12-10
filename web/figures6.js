@@ -524,10 +524,10 @@
   };
 
   /* ---------------- Stage 7 Unit 14 Earth and beyond ---------------- */
-  // eclipses (not to scale): o.type 'solar' (Moon between Sun and Earth) or 'lunar' (Earth between Sun and Moon)
+  // eclipses (not to scale): o.type 'solar' (Moon between Sun and Earth) or 'lunar' (Earth between Sun and Moon); o.plain: no title
   F.sciEclipse = (o = {}) => {
     const solar = (o.type || 'solar') === 'solar', sy = 160;
-    let s = T(240, 26, solar ? 'Solar eclipse: the Moon blocks the Sun' : 'Lunar eclipse: the Moon is in the Earth’s shadow', { size: 15, bold: true });
+    let s = (o.plain ? '' : T(240, 26, solar ? 'Solar eclipse: the Moon blocks the Sun' : 'Lunar eclipse: the Moon is in the Earth’s shadow', { size: 15, bold: true }));
     s += `<circle cx="40" cy="${sy}" r="70" fill="${GOLD}"/>` + T(40, sy + 4, 'Sun', { size: 13, bold: true });
     const sm = solar ? [250, 28] : [260, 34], bg = solar ? [410, 40] : [420, 12];   // [x, r] of the small body in the middle and the body behind
     const [mx, mr] = sm, [ex, er] = bg;
