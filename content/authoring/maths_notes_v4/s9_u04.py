@@ -318,3 +318,87 @@ NOTES[(4, "4.3")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): both sides of an equation as equal bars split into their terms, each equation of a pair
+# as a bar with its total, bar models for the word problems, and number lines for the integer-counting inequalities
+# (no solution set is drawn) ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+from maths_notes_v4.s8_u02 import _terms, MACH
+
+
+def SIDES(*eqs):
+    """one bar per side (or per equation, with its total); each bar is split into its terms and all bars are the same length"""
+    rows = []
+    for lab, expr, tot in eqs:
+        t = _terms(expr) if "(" not in expr else [expr]
+        rows.append(dict({"label": lab, "segs": [{"t": x, "w": 8 / len(t), **({"c": 1} if _re.fullmatch(r"[+−]? ?[\d.]+", x) else {})} for x in t]}, **({"total": tot} if tot else {})))
+    return {"kind": "bars", "rows": rows}
+
+
+def ILINE(lo, hi, marks=()):
+    return {"kind": "numline", "min": lo, "max": hi, "step": 1, **({"marks": list(marks)} if marks else {})}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^Solve ([^=<>≤≥]+) = ([^=]+?)\.$", p)
+    if m: return SIDES(("left side", m[1].strip(), None), ("right side", m[2].strip(), None))
+    m = _re.match(r"^([^,=]+) = ([^,]+), ([^,=]+) = ([^.]+?)\. Write it like", p)
+    if m and not m[1].strip() == "y" and not m[3].strip() in ("x", "y"):
+        return SIDES(("equation 1", m[1].strip(), m[2].strip()), ("equation 2", m[3].strip(), m[4].strip()))
+    m = _re.match(r"^Smallest integer with (\d)x > (\d+)\?$", p)
+    if m: return ILINE(0, int(m[2]) // int(m[1]) + 3)
+    m = _re.match(r"^(?:Largest|Smallest) integer with x [<≥] (−?[\d.]+)\?$", p)
+    if m:
+        v = float(m[1].replace("−", "-")); return {"kind": "numline", "min": int(v) - 3, "max": int(v) + 3, "step": 1, "marks": [v]}
+    m = _re.match(r"^Number of integers with (−?\d+) < n ≤ (−?\d+)\?$", p)
+    if m: return ILINE(int(m[1].replace("−", "-")) - 1, int(m[2].replace("−", "-")) + 1)
+    return None
+
+
+S = lambda t, w=1.5, c=None: dict({"t": t, "w": w}, **({"c": c} if c is not None else {}))
+B = lambda *rows, note=None: dict({"kind": "bars", "rows": [dict({"label": l, "segs": s}, **({"total": t} if t else {})) for l, s, t in rows]}, **({"note": note} if note else {}))
+add_figs(NOTES, {
+    "m9u04s1r07": MACH("?", ["× 4", "− 9"], "31"),
+    "m9u04s1p03": {"kind": "shape", "pts": [[0, 0], [7, 0], [7, 3], [0, 3]], "s": ["2x + 1", "5", "", ""], "right": [0, 1, 2, 3], "note": "area 65"},
+    "m9u04s1p04": B(("Gym A", [S("$30", 2, 1), S("$4 × v", 4)], None), ("Gym B", [S("$12", 1, 1), S("$7 × v", 5)], None), note="v visits: when do they cost the same?"),
+    "m9u04s1p05": B(("Lea now", [S("L")], None), ("Sam now", [S("L")] * 3, None), ("in 6 years", [S("Sam + 6", 3), S("= 2 × (Lea + 6)", 4, 1)], None)),
+    "m9u04s1p07": B(("", [S("n", 2), S("n + 1", 2), S("n + 2", 2)], "93")),
+    "m9u04s2r08": B(("larger", [S("smaller", 4), S("8", 1.5, 1)], None), ("smaller", [S("smaller", 4)], None), note="together: 50"),
+    "m9u04s2m06": B(("larger", [S("smaller", 4), S("4", 1.5, 1)], None), ("smaller", [S("smaller", 4)], None), note="together: 20"),
+    "m9u04s2p04": B(("3 adults + 2 children", [S("a")] * 3 + [S("c", 1.2, 1)] * 2, "$46"), ("1 adult + 2 children", [S("a")] + [S("c", 1.2, 1)] * 2, "$26")),
+    "m9u04s2p06": B(("heads", [S("hens h", 3), S("goats g", 3, 1)], "30"), ("legs", [S("2 × h", 3), S("4 × g", 3, 1)], "84")),
+    "m9u04s2p08": B(("4 pens + 3 rulers", [S("p")] * 4 + [S("r", 1.2, 1)] * 3, "$5.30"), ("2 pens + 3 rulers", [S("p")] * 2 + [S("r", 1.2, 1)] * 3, "$3.70")),
+    "m9u04s3p05": B(("taxi", [S("$4", 1.5, 1), S("$2 for each km", 5)], "≤ $25")),
+    "m9u04s3a02": ILINE(-4, 5), "m9u04s3p03": ILINE(-4, 5), "m9u04s3p08": ILINE(0, 6),
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    m = _re.match(r"^Solve (?:the simultaneous equations )?([^,=]+) = ([^,]+?)(?:,| and) ([^,=]+) = ([^.]+?)\.", p)
+    if m: return _pic(dict(q, prompt=f"{m[1]} = {m[2]}, {m[3]} = {m[4]}. Write it like"))
+    m = _re.search(r"Two numbers (?:add to|have sum) (\d+) and (?:differ by|difference) (\d+)", p)
+    if m: return B(("larger", [S("smaller", 4), S(m[2], 1.5, 1)], None), ("smaller", [S("smaller", 4)], None), note=f"together: {m[1]}")
+    m = _re.search(r"thinks of a number, multiplies it by (\d+) and (adds|subtracts) (\d+)\. The answer is (\d+)", p)
+    if m: return MACH("?", [f"× {m[1]}", f"{'+' if m[2] == 'adds' else '−'} {m[3]}"], m[4])
+    m = _re.search(r"integers that satisfy (−?\d+) ≤ n < (−?\d+)", p)
+    if m: return ILINE(int(m[1].replace("−", "-")) - 1, int(m[2].replace("−", "-")) + 1)
+    m = _re.match(r"^(?:Solve the inequality|x is an integer and) ([^≤≥<>]+) ([≤≥<>]) ([^.]+)\.", p)
+    if m: return SIDES(("left side", m[1].strip(), None), ("right side", m[3].strip(), None))
+    m = _re.search(r"Adult tickets cost \$(\d+) and child tickets \$(\d+)\. (\d+) tickets were sold for \$(\d+)", p)
+    if m: return B(("tickets", [S("adults a", 3), S("children c", 3, 1)], m[3]), ("money", [S(f"${m[1]} × a", 3), S(f"${m[2]} × c", 3, 1)], f"${m[4]}"))
+    m = _re.search(r"rectangle is (\d+) cm longer than it is wide\. Its perimeter is (\d+) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [7, 0], [7, 3], [0, 3]], "s": [f"w + {m[1]}", "w", "", ""], "right": [0, 1, 2, 3], "note": f"perimeter {m[2]} cm"}
+    m = _re.search(r"at most (\d+) kg\. A trolley has mass (\d+) kg and each box has mass (\d+) kg", p)
+    if m: return B(("lift load", [S(f"trolley {m[2]} kg", 2, 1), S(f"{m[3]} kg", 1)] + [S(f"{m[3]} kg", 1)] * 2 + [S("…", 1)], f"≤ {m[1]} kg"))
+    m = _re.search(r"(?:A ticket costs|Tickets cost) \$?([\d.]+)(?: dollars)? each(?: plus a \$(\d+) booking fee| and there is a single booking fee of (\d+) dollars)?", p) or _re.search(r"A ticket costs ([\d.]+) dollars and there is a single booking fee of (\d+) dollars", p)
+    if m:
+        fee = m[2] if m.lastindex >= 2 and m[2] else (m[3] if m.lastindex >= 3 else None)
+        if fee: return B(("cost", [S(f"fee {fee}", 1.5, 1), S(f"{m[1]} for each ticket", 5)], None))
+    return _pic(q)
+
+
+test_pic = _tpic
