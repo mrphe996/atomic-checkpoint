@@ -42,7 +42,7 @@ def unit(st, u):
         for f, paper in d.get('tests', {}).items():
             if isinstance(paper, list):
                 for q in paper:
-                    if q['id'] in full and not (q.get('fig') and q['fig'].get('src') != 'sf'):
+                    if q['id'] in full and not (q.get('fig') and not (isinstance(q['fig'], dict) and q['fig'].get('src') == 'sf')):
                         g = pick(M, full[q['id']]); q.pop('fig', None)
                         if g: q['fig'] = dict(g, src='sf')
         json.dump(d, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
