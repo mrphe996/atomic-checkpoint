@@ -421,3 +421,125 @@ NOTES[(11, "11.4")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): the line on a coordinate grid (with the given x or y drawn as a dashed line),
+# plotted table values, horizontal and vertical lines, conversion graphs and distance–time graphs.
+# Unit Test questions that ask for a value get a function machine instead (a graph would show the answer).
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+N_ = lambda t: float(t.replace("−", "-"))
+
+
+def mc(e):
+    """'3x − 5' → (3, -5); handles x/2, 10 − x, 6 − 2x, −x + 2"""
+    e = e.replace(" ", "").replace("−", "-")
+    m = _re.fullmatch(r"(-?\d*\.?\d*)x(?:/(\d+))?([+-]\d+\.?\d*)?", e)
+    if m:
+        k = m[1]; a = -1.0 if k == "-" else 1.0 if k == "" else float(k)
+        if m[2]: a /= float(m[2])
+        return a, float(m[3] or 0)
+    m = _re.fullmatch(r"(-?\d+\.?\d*)([+-]\d*\.?\d*)x", e)
+    if m: k = m[2]; return (-1.0 if k == "-" else 1.0 if k == "+" else float(k)), float(m[1])
+    return None
+
+
+def LINE(a, c, xv=None, yv=None, pts=None):
+    xs = [0, 10] if xv is None or xv >= 0 else [xv - 2, 6]
+    lo = min(0, *(a * x + c for x in (xs[0] - 1, xs[1])), *(yv,) if yv is not None else (0,)); hi = max(0, *(a * x + c for x in (xs[0] - 1, xs[1])), *(yv,) if yv is not None else (0,))
+    f = {"kind": "coord", "x": [min(-1, xs[0]), xs[1]], "y": [int(lo) - 1, int(hi) + 2], "lines": [{"m": a, "c": c}]}
+    if xv is not None: f["lines"].append({"x": xv, "dash": True, "col": "#8A94A6"})
+    if yv is not None: f["lines"].append({"y": yv, "dash": True, "col": "#8A94A6"})
+    if pts: f["points"] = [{"x": x, "y": y} for x, y in pts]
+    return f
+
+
+def _pic(q, test=False):
+    p = q["prompt"]
+    m = _re.match(r"^(?:On )?y = ([^.,]+?)[.,]? (?:Find )?y when x = (−?\d+)\??\.?$", p)
+    if m and mc(m[1]):
+        a, c = mc(m[1]); x = N_(m[2])
+        return {"kind": "machine", "inp": m[2], "ops": [f"y = {m[1]}"], "out": "y"} if test else (LINE(a, c, xv=x), p)
+    m = _re.match(r"^y = ([^.]+?)\. (?:Which x gives y = |x when y = )(−?\d+)\??$", p)
+    if m and mc(m[1]):
+        a, c = mc(m[1]); return {"kind": "machine", "inp": "x = ?", "ops": [f"y = {m[1]}"], "out": m[2]} if test else (LINE(a, c, yv=N_(m[2])), p)
+    m = _re.match(r"^x: ([−\d, ]+); y: ([−\d, ]+)\. y = \?$", p)
+    if m:
+        xs = [N_(v) for v in m[1].split(",")]; ys = [N_(v) for v in m[2].split(",")]
+        return {"kind": "coord", "x": [min(-1, min(xs)), max(xs) + 2], "y": [min(-1, int(min(ys)) - 1), int(max(ys)) + 2], "points": [{"x": a, "y": b} for a, b in zip(xs, ys)]}
+    m = _re.search(r"(?:Is \(|Which point is NOT on )(?:(−?\d+), (−?\d+)\) on )?y = ([^?]+)\?", p)
+    if m and mc(m[3]) and not test: a, c = mc(m[3]); return LINE(a, c)
+    m = _re.search(r"Where does y = ([^ ]+(?: [+−] \d+)?) cross the (y|x)-axis", p) or _re.search(r"y = ([^ ]+(?: [+−] \d+)?) crosses the (y)-axis", p)
+    if m and mc(m[1]) and not test: a, c = mc(m[1]); return LINE(a, c)
+    m = _re.search(r"Distance between (?:the lines )?([xy]) = (−?\d+) and \1 = (−?\d+)|distance between the lines ([xy]) = (−?\d+) and \4 = (−?\d+)", p)
+    if m:
+        g = [x for x in m.groups() if x]; k, a, b = g[0], N_(g[1]), N_(g[2]); lo, hi = int(min(a, b, 0)) - 2, int(max(a, b, 0)) + 2
+        return {"kind": "coord", "x": [lo, hi] if k == "x" else [-3, 3], "y": [lo, hi] if k == "y" else [-3, 3], "lines": [{k: a}, {k: b}]}
+    return None
+
+
+add_figs(NOTES, {
+    "m7u11s3r06": {"kind": "coord", "x": [-1, 6], "y": [-1, 5], "lines": [{"x": 4}, {"y": 2}]},
+    "m7u11s3r02": {"kind": "coord", "x": [-3, 9], "y": [-7, 2], "points": [{"x": 2, "y": -5}, {"x": -1, "y": -5}, {"x": 8, "y": -5}]},
+    "m7u11s3r03": {"kind": "coord", "x": [-1, 8], "y": [-10, 4], "sy": 2, "points": [{"x": 6, "y": 0}, {"x": 6, "y": 3}, {"x": 6, "y": -9}]},
+    "m7u11s3r04": {"kind": "coord", "x": [-1, 5], "y": [-1, 9], "lines": [{"y": 3}], "points": [{"x": 3, "y": 8, "l": "(3, 8)"}]},
+    "m7u11s3p01": {"kind": "coord", "x": [-1, 8], "y": [-1, 5], "lines": [{"x": 0}, {"x": 6}, {"y": 0}, {"y": 3}]},
+    "m7u11s3p02": {"kind": "coord", "x": [-4, 5], "y": [-3, 6], "lines": [{"x": -2}, {"x": 3}, {"y": -1}, {"y": 4}]},
+    "m7u11s3p04": {"kind": "coord", "x": [-1, 6], "y": [-1, 6], "lines": [{"y": 3, "label": "y = 3"}, {"m": 1, "c": 0, "label": "y = x"}]},
+    "m7u11s3p06": {"kind": "coord", "x": [-1, 5], "y": [-4, 4], "lines": [{"x": 2}]},
+    "m7u11s3p08": {"kind": "coord", "x": [-1, 6], "y": [-1, 7], "lines": [{"x": 1}, {"x": 4}, {"y": 2}]},
+    "m7u11s3a01": {"kind": "coord", "x": [-1, 5], "y": [-1, 5], "lines": [{"y": 1}, {"x": 2}, {"m": 1, "c": 1}]},
+    "m7u11s3m04": {"kind": "coord", "x": [-1, 5], "y": [-4, 2], "lines": [{"y": -2}, {"x": 3}]},
+    "m7u11s3m05": {"kind": "coord", "x": [-2, 3], "y": [-1, 10], "lines": [{"y": 1}, {"y": 8}]},
+    "m7u11s2p02": {"kind": "coord", "x": [-1, 5], "y": [-2, 12], "sy": 2, "lines": [{"m": 2, "c": 1, "label": "A"}, {"m": 2, "c": -1, "label": "B"}, {"m": 3, "c": 1, "label": "C"}]},
+    "m7u11s2p03": {"kind": "coord", "x": [-1, 5], "y": [-1, 14], "sy": 2, "points": [{"x": 0, "y": 1, "l": "(0, 1)"}], "segs": [[0, 1, 1, 1], [1, 1, 1, 4]]},
+    "m7u11s2a02": {"kind": "coord", "x": [-1, 6], "y": [-3, 12], "sy": 2, "lines": [{"m": 1, "c": 6, "label": "y = x + 6"}, {"m": 3, "c": -2, "label": "y = 3x − 2"}]},
+    "m7u11s2m05": {"kind": "coord", "x": [-1, 3], "y": [-1, 14], "sy": 2, "lines": [{"m": 2, "c": 0, "label": "y = 2x"}, {"m": 6, "c": 0, "label": "y = 6x"}]},
+    "m7u11s4r01": {"kind": "linegraph", "x": {"min": 0, "max": 50, "step": 10, "label": "Dollars ($)"}, "y": {"min": 0, "max": 50, "step": 10, "label": "Euros (€)"}, "series": [{"pts": [[0, 0], [50, 45]], "dots": False}]},
+    "m7u11s4r02": {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Dollars ($)"}, "y": {"min": 0, "max": 60, "step": 10, "label": "Euros (€)"}, "series": [{"pts": [[0, 0], [60, 54]], "dots": False}]},
+    "m7u11s4r03": {"kind": "linegraph", "x": {"min": 0, "max": 10, "step": 1, "label": "Inches"}, "y": {"min": 0, "max": 25, "step": 5, "label": "cm"}, "series": [{"pts": [[0, 0], [10, 25]], "dots": False}]},
+    "m7u11s4r04": {"kind": "linegraph", "x": {"min": 0, "max": 16, "step": 2, "label": "Inches"}, "y": {"min": 0, "max": 40, "step": 5, "label": "cm"}, "series": [{"pts": [[0, 0], [16, 40]], "dots": False}]},
+    "m7u11s4r07": {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Time (min)"}, "y": {"min": 0, "max": 4, "step": 1, "label": "Distance from home (km)"}, "series": [{"pts": [[0, 0], [20, 3], [40, 3], [60, 0]], "dots": False}]},
+    "m7u11s4p01": {"kind": "linegraph", "x": {"min": 0, "max": 2, "step": 0.5, "label": "Time (hours)"}, "y": {"min": 0, "max": 8, "step": 1, "label": "Distance (km)"}, "series": [{"pts": [[0, 0], [1.5, 6]], "dots": False}]},
+    "m7u11s4p02": {"kind": "linegraph", "x": {"min": 0, "max": 48, "step": 8, "label": "km"}, "y": {"min": 0, "max": 30, "step": 5, "label": "miles"}, "series": [{"pts": [[0, 0], [48, 30]], "dots": False}]},
+    "m7u11s4p03": {"kind": "linegraph", "x": {"min": 0, "max": 40, "step": 5, "label": "miles"}, "y": {"min": 0, "max": 64, "step": 8, "label": "km"}, "series": [{"pts": [[0, 0], [40, 64]], "dots": False}]},
+    "m7u11s4p04": {"kind": "linegraph", "x": {"min": 12, "max": 18, "step": 1, "label": "Time (pm, hours)"}, "y": {"min": 0, "max": 30, "step": 5, "label": "Temperature (°C)"}, "series": [{"pts": [[12, 18], [14, 25], [16, 25], [18, 20]], "dots": False}]},
+    "m7u11s4p06": {"kind": "linegraph", "x": {"min": 0, "max": 5, "step": 1, "label": "Distance (km)"}, "y": {"min": 0, "max": 16, "step": 2, "label": "Cost ($)"}, "series": [{"pts": [[0, 2], [4, 14]]}]},
+    "m7u11s4p07": {"kind": "linegraph", "x": {"min": 0, "max": 5, "step": 1, "label": "Distance (km)"}, "y": {"min": 0, "max": 16, "step": 2, "label": "Cost ($)"}, "series": [{"pts": [[0, 2], [4, 14]], "dots": False}]},
+    "m7u11s4p08": {"kind": "linegraph", "x": {"min": 0, "max": 2, "step": 0.5, "label": "Time (hours)"}, "y": {"min": 0, "max": 160, "step": 20, "label": "Distance (km)"}, "series": [{"pts": [[0, 0], [1.5, 120]], "dots": False}]},
+    "m7u11s4a02": {"kind": "linegraph", "x": {"min": 0, "max": 100, "step": 10, "label": "°C"}, "y": {"min": 0, "max": 220, "step": 20, "label": "°F"}, "series": [{"pts": [[0, 32], [100, 212]]}]},
+    "m7u11s4m01": {"kind": "linegraph", "x": {"min": 0, "max": 50, "step": 10, "label": "Dollars ($)"}, "y": {"min": 0, "max": 50, "step": 10, "label": "Euros (€)"}, "series": [{"pts": [[0, 0], [50, 45]], "dots": False}]},
+    "m7u11s4m03": {"kind": "linegraph", "x": {"min": 0, "max": 10, "step": 1, "label": "kg"}, "y": {"min": 0, "max": 24, "step": 2, "label": "lb"}, "series": [{"pts": [[0, 0], [10, 22]], "dots": False}]},
+    "m7u11s4m04": {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Time (min)"}, "y": {"min": 0, "max": 4, "step": 1, "label": "Distance (km)"}, "series": [{"pts": [[0, 0], [20, 3], [40, 3], [60, 4]], "dots": False}]},
+    "m7u11s4m06": {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Time (min)"}, "y": {"min": 0, "max": 20, "step": 5, "label": "Distance (km)"}, "series": [{"pts": [[0, 0], [30, 15]], "dots": False}]},
+    "m7u11s1p04": {"kind": "linegraph", "x": {"min": 0, "max": 10, "step": 2, "label": "Data (GB)"}, "y": {"min": 0, "max": 16, "step": 2, "label": "Cost ($)"}, "series": [{"pts": [[0, 10], [10, 15]], "dots": False}]},
+    "m7u11s1a03": {"kind": "machine", "inp": "x visits", "ops": ["× 4", "+ 25"], "out": "y ($)"},
+    "m7u11s1r05": {"kind": "machine", "inp": "x", "ops": ["× 6", "− 4"], "out": "y"},
+    "m7u11s1m06": {"kind": "machine", "inp": "x", "ops": ["+ 1", "× 2"], "out": "y"},
+    "m7u11s1a02": {"kind": "coord", "x": [-1, 8], "y": [-4, 24], "sy": 4, "lines": [{"m": 4, "c": -3, "label": "y = 4x − 3"}, {"m": 2, "c": 9, "label": "y = 2x + 9"}]},
+})
+auto_figs(NOTES, _pic)
+
+
+def test_pic(q):
+    r = _pic(q, test=True)
+    if r is not None: return r
+    p = q["prompt"]; MAC = lambda i, ops, o: {"kind": "machine", "inp": i, "ops": ops, "out": o}
+    m = _re.search(r"point on y = ([^ ]+(?: [+−] \d+)?) where x = (−?\d+)", p)
+    if m: return MAC(m[2], [f"y = {m[1]}"], "y")
+    m = _re.search(r"rule '(\w+) by (\d+), then (add|subtract) (\d+)'", p)
+    if m: return MAC("x", [("× " if m[1] == "multiply" else "÷ ") + m[2], ("+ " if m[3] == "add" else "− ") + m[4]], "y")
+    m = _re.search(r"For (?:the function )?y = ([^,]+), (?:find y when x = (−?\d+)|find x when y = (−?\d+)|which input x gives the output y = (−?\d+))", p)
+    if m: return MAC(m[2], [f"y = {m[1]}"], "y") if m[2] else MAC("x = ?", [f"y = {m[1]}"], m[3] or m[4])
+    m = _re.search(r"pairs that fit y = ([^.]+)\.|points that lie on the line y = ([^.]+)\.|check whether \((\d+), (\d+)\) is on the line y = ([^.]+)\.|table of values for y = ([^ ]+(?: [+−] \d+)?) when", p)
+    if m: e = next(x for x in (m[1], m[2], m[5], m[6]) if x); return MAC("x", [f"y = {e}"], "y")
+    m = _re.search(r"difference between the lines x = (\d+) and y = (\d+)", p)
+    if m: return {"kind": "coord", "x": [-1, 5], "y": [-1, 5], "lines": [{"x": int(m[1]), "label": f"x = {m[1]}"}, {"y": int(m[2]), "label": f"y = {m[2]}"}]}
+    m = _re.search(r"lines x = (−?\d+), x = (−?\d+), y = (−?\d+) and y = (−?\d+) make a rectangle", p)
+    if m: a, b, c, d = (N_(v) for v in m.groups()); return {"kind": "coord", "x": [int(min(a, b)) - 2, int(max(a, b)) + 2], "y": [int(min(c, d, 0)) - 1, int(max(c, d)) + 2], "lines": [{"x": a}, {"x": b}, {"y": c}, {"y": d}]}
+    m = _re.search(r"table\? x: ([\d, ]+) → y: ([\d, ]+)", p)
+    if m: xs = [int(v) for v in m[1].split(",")]; ys = [int(v) for v in m[2].split(",")]; return {"kind": "coord", "x": [-1, max(xs) + 2], "y": [-1, max(ys) + 2], "points": [{"x": a, "y": b} for a, b in zip(xs, ys)]}
+    if _re.search(r"distance–time graph|distance from home", p):
+        return {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Time (min)"}, "y": {"min": 0, "max": 4, "step": 1, "label": "Distance from home (km)"}, "series": [{"pts": [[0, 0], [15, 2], [30, 2], [45, 4], [60, 0]], "dots": False}]}
+    return None
