@@ -176,7 +176,14 @@
         const anchor = t.getAttribute('text-anchor') || getComputedStyle(t).textAnchor, sz = fs * 1.15;
         tpl.innerHTML = Art.svg(a, 96, a); const s = tpl.content.firstChild; s.classList.add('artstill');
         s.setAttribute('width', sz); s.setAttribute('height', sz); s.setAttribute('x', anchor === 'middle' ? x - sz / 2 : anchor === 'end' ? x - sz : x); s.setAttribute('y', y - sz * .85);
-        if (only) t.replaceWith(s); else { n.nodeValue = n.nodeValue.replace(RE, '').trim(); t.before(s); }
+        if (only) t.replaceWith(s); else {   // emoji beside words ("★ 0/15", "Tap to listen 🔊"): the drawing goes next to the words, not over them
+          const lead = m.index === 0; n.nodeValue = n.nodeValue.replace(RE, '').trim(); t.before(s);
+          let len = 0; try { len = t.getComputedTextLength(); } catch (e) { } if (!len) len = n.nodeValue.length * fs * .55;
+          const g = fs * .25, x0 = anchor === 'middle' ? x - len / 2 : anchor === 'end' ? x - len : x;   // where the words start
+          if (lead) { s.setAttribute('x', x0 - sz - g); } else s.setAttribute('x', x0 + len + g);
+          if (anchor !== 'end' && lead) { t.setAttribute('x', x + sz + g); s.setAttribute('x', x0); }   // start-anchored: move the words right of the drawing
+          if (anchor === 'end' && !lead) { t.setAttribute('x', x - sz - g); s.setAttribute('x', x - sz); }   // end-anchored: keep the drawing at the edge
+        }
         continue;
       }
       let parts = has(n.nodeValue) ? swap(n.nodeValue) : null;

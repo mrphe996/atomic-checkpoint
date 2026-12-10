@@ -143,7 +143,7 @@
     nav.push(navMode());
     const header = el('header', { class: 'top' + (st && isGuest() || !st && !me ? ' guest' : '') }, el('div', { class: 'top-in' },
       el('button', { class: 'menu-btn', type: 'button', 'aria-label': 'Menu', onclick: () => document.body.classList.toggle('menu-open') }, '☰'),
-      el('a', { href: me && !isGuest() ? '#home' : '#welcome', class: 'brand' }, el('img', { src: 'camday_logo.svg', width: 162, height: 38, alt: 'Camday — home' })),   // signed out: the logo opens the introduction, not the dashboard
+      el('a', { href: me && !isGuest() ? '#home' : '#welcome', class: 'brand' }, el('picture', {}, el('source', { media: '(max-width: 480px)', srcset: 'camday_icon.svg' }), el('img', { src: 'camday_logo.svg', width: 162, height: 38, alt: 'Camday — home' }))),   // phones: the square icon (Safari squashes a cropped logo)   // signed out: the logo opens the introduction, not the dashboard
       el('nav', { class: 'mainnav', 'aria-label': 'Main' }, ...nav), right));
     const ENV = (window.ATOMIC_CONFIG || {}).env;
     const demoBar = Backend.mode === 'demo' ? el('div', { class: 'demobar', role: 'note' }, 'Preview mode: accounts, payments and marking are simulated and stored only in this browser.')
@@ -3284,7 +3284,7 @@
       if (inBox) {
         const total = P.qs ? P.qs.length : 0, prog = P.phase === 'test' ? Math.round(P.i / total * 100) : P.phase === 'load' ? 0 : 100;
         const close = el('button', { class: 'plbox-x', type: 'button', id: 'plClose', 'aria-label': 'Close the quiz', title: 'Close the quiz',
-          onclick: () => (P.phase === 'test' && Object.keys(P.ans || {}).length ? modal('Leave the quiz?', 'Your answers so far will not be kept. You can take this quiz again later, or skip it.', [{ t: 'Keep going', cls: 'ghost' }, { t: 'Leave the quiz', cls: 'primary', on: quit }]) : quit()) }, '✕');
+          onclick: () => (P.phase === 'test' && Object.keys(P.ans || {}).length ? modal('Leave the quiz?', 'Your answers so far will not be kept. You can take this quiz again later, or skip it.', [{ t: 'Keep going', cls: 'ghost' }, { t: 'Leave the quiz', cls: 'primary', on: quit }]) : quit()) }, AtomicIcons.ic('x', { plain: true, size: 18 }));
         T = el('div', { class: 'plbox-body' }); closeQuiz = () => close.click();
         const box = el('div', { class: 'plbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': `${SUBJ_NAME(P.k)} quiz` },
           el('div', { class: 'plbox-in' },
