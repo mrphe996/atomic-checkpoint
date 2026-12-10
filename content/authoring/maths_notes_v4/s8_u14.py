@@ -630,3 +630,108 @@ NOTES[(14, "14.6")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): the bearing drawn with its angle (the asked back bearing is not marked); the given points on a grid
+# for midpoints and translations; the point and the mirror line for reflections; the point and the centre for rotations and
+# enlargements. The image is never drawn.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+_P = r"\((−?[\d.]+), (−?[\d.]+)\)"
+_n = lambda t: float(t.replace("−", "-"))
+
+
+def GRID(pts, lines=(), extra=()):
+    xs = [x for x, y, _ in pts] + list(extra); ys = [y for x, y, _ in pts] + list(extra)
+    lo = int(min(xs + ys + [0])) - 3; hi = int(max(xs + ys + [0])) + 3
+    return {"kind": "coord", "x": [lo, hi], "y": [lo, hi], "points": [{"x": x, "y": y, "l": l} for x, y, l in pts], "lines": list(lines)}
+
+
+def _line(t):
+    t = t.strip()
+    if t == "y = x": return {"m": 1, "c": 0, "label": "y = x"}
+    if t == "y = −x": return {"m": -1, "c": 0, "label": "y = −x"}
+    m = _re.fullmatch(r"([xy]) = (−?[\d.]+)", t)
+    if m: return {m[1]: _n(m[2]), "label": t}
+    return None
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "").split(" Write three figures")[0]
+    m = _re.match(r"^Bearing (\d+)°\. Back bearing\?$|^Back bearing of (\d+)°\?$", p)
+    if m: b = int(m[1] or m[2]); return {"kind": "bearing", "from": "A", "to": "B", "bearing": b, "angleLabel": f"{b:03d}°"}
+    m = _re.match(r"^Angle (\d+)° (anticlockwise|clockwise) from north", p)
+    if m: a = int(m[1]); b = a if m[2] == "clockwise" else 360 - a; return {"kind": "bearing", "from": "A", "to": "B", "bearing": b, "angleLabel": f"{a}°" if m[2] == "clockwise" else ""}
+    m = _re.match(rf"^Midpoint of {_P} and {_P}\?$", p)
+    if m: return GRID([(_n(m[1]), _n(m[2]), "A"), (_n(m[3]), _n(m[4]), "B")])
+    m = _re.match(rf"^M{_P}, (A|B){_P}\. (B|A)\?$", p)
+    if m: return GRID([(_n(m[1]), _n(m[2]), "M"), (_n(m[4]), _n(m[5]), m[3])])
+    m = _re.match(rf"^{_P} by \((−?\d+) over (−?\d+)\)\?$", p)
+    if m: return GRID([(_n(m[1]), _n(m[2]), "P")]) | {"note": f"translate by ({m[3]} over {m[4]})"}
+    m = _re.match(rf"^{_P} → {_P}\. Vector\?$|^{_P} → {_P}\?$", p)
+    if m: v = [x for x in m.groups() if x]; return GRID([(_n(v[0]), _n(v[1]), "A"), (_n(v[2]), _n(v[3]), "A′")])
+    m = _re.match(rf"^{_P} in (y = −?x|[xy] = −?[\d.]+)\?$", p)
+    if m:
+        ln = _line(m[3])
+        if ln: return GRID([(_n(m[1]), _n(m[2]), "P")], [ln])
+    m = _re.match(rf"^{_P} (90° cw|90° acw|180°) about {_P}\?$", p)
+    if m: return GRID([(_n(m[1]), _n(m[2]), "P"), (_n(m[4]), _n(m[5]), "C")])
+    m = _re.match(rf"^{_P} by (\d+), centre {_P}\?$", p)
+    if m: return GRID([(_n(m[1]), _n(m[2]), "P"), (_n(m[4]), _n(m[5]), "C")])
+    m = _re.match(rf"^{_P} → {_P} and {_P} → {_P}\.", p)
+    if m: v = [_n(x) for x in m.groups()]; return GRID([(v[0], v[1], "A"), (v[2], v[3], "A′"), (v[4], v[5], "B"), (v[6], v[7], "B′")])
+    return None
+
+
+add_figs(NOTES, {
+    "m8u14s1p01": {"kind": "bearing", "from": "A", "to": "B", "bearing": 150, "angleLabel": "150°"},
+    "m8u14s1p02": {"kind": "bearing", "from": "S", "to": "", "bearing": 80, "angleLabel": "080°"},
+    "m8u14s1p03": {"kind": "bearing", "from": "P", "to": "", "bearing": 30, "angleLabel": "030°"},
+    "m8u14s1a01": {"kind": "bearing", "from": "L", "to": "A", "bearing": 35, "angleLabel": "035°"},
+    "m8u14s1p04": {"kind": "dnl", "max": 8.2, "top": [[0, "0 cm"], [1, "1 cm"], [3.75, "?"]], "bot": [[0, "0 km"], [1, "2 km"], [3.75, "7.5 km"]], "names": ["map", "real"]},
+    "m8u14s1a03": {"kind": "coord", "x": [-1, 5], "y": [-1, 5], "segs": [[0, 0, 0, 4], [0, 4, 3, 4]], "points": [{"x": 0, "y": 0, "l": "start"}]},
+    "m8u14s2p02": GRID([(-2, 1, ""), (6, 5, "")]) | {"polys": [{"pts": [[-2, 1], [6, 1], [6, 5], [-2, 5]]}]},
+    "m8u14s2p07": GRID([(2, 9, "A"), (8, 1, "B")]), "m8u14s2a01": GRID([(1, 1, "A"), (5, 2, "B"), (6, 6, "C")]),
+    "m8u14s3p03": GRID([(2, -3, "A"), (-1, 1, "A′"), (5, 0, "B")]), "m8u14s4p06": GRID([(3, 1, "P")], [{"x": 2, "label": "x = 2"}, {"y": 3, "label": "y = 3"}]),
+    "m8u14s4p07": GRID([(8, -2, "P′")], [{"x": 5, "label": "x = 5"}]), "m8u14s5p06": GRID([(2, -3, "P"), (0, 0, "O")]),
+    "m8u14s6p03": GRID([(6, -10, "P′"), (0, 0, "O")]), "m8u14s6p05": {"kind": "shape", "pts": [[0, 0], [3, 0], [3, 2], [0, 2]], "s": ["3 cm", "2 cm", "", ""], "right": [0, 1, 2, 3], "note": "scale factor 3"},
+    "m8u14s3a03": {"kind": "coord", "x": [0, 7], "y": [0, 5], "polys": [{"pts": [[1, 1], [5, 1], [5, 3], [1, 3]]}]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.search(rf"point {_P} is enlarged by scale factor (\d+) with centre (?:the origin|{_P})", p)
+    if m: c = (_n(m[4]), _n(m[5])) if m[4] else (0, 0); return GRID([(_n(m[1]), _n(m[2]), "P"), (c[0], c[1], "C")])
+    m = _re.search(rf"towns are at {_P} and {_P}", p)
+    if m: return GRID([(_n(m[1]), _n(m[2]), "A"), (_n(m[3]), _n(m[4]), "B")])
+    m = _re.search(rf"point {_P} is translated by the vector \((−?\d+) over (−?\d+)\)", p)
+    if m: return GRID([(_n(m[1]), _n(m[2]), "P")]) | {"note": f"translate by ({m[3]} over {m[4]})"}
+    m = _re.search(rf"reflection of {_P} in the x-axis|Reflect the point {_P} in the x-axis", p)
+    if m: v = [x for x in m.groups() if x]; return GRID([(_n(v[0]), _n(v[1]), "P")], [{"y": 0, "label": "x-axis"}])
+    m = _re.search(rf"point {_P} is reflected in the line (y = −?\d+)", p)
+    if m: return GRID([(_n(m[1]), _n(m[2]), "P")], [_line(m[3])])
+    m = _re.search(r"bearing of (\d+)°\. It turns (\d+)° clockwise|bearing of Q from P is (\d+)°", p)
+    if m:
+        b = int(m[1] or m[3]); return {"kind": "bearing", "from": "P", "to": "" if m[1] else "Q", "bearing": b, "angleLabel": f"{b:03d}°"}
+    m = _re.search(rf"M ?{_P} is the midpoint of AB\. A is {_P}|M{_P} is the midpoint of A{_P} and B", p)
+    if m: v = [x for x in m.groups() if x]; return GRID([(_n(v[0]), _n(v[1]), "M"), (_n(v[2]), _n(v[3]), "A")])
+    m = _re.search(rf"Rotate the point {_P} 90° (?:anti)?clockwise about the origin", p)
+    if m: return GRID([(_n(m[1]), _n(m[2]), "P"), (0, 0, "O")])
+    m = _re.search(r"rectangle (\d+) cm by (\d+) cm is enlarged|square of side (\d+) cm is enlarged", p)
+    if m:
+        a, b = (m[1], m[2]) if m[1] else (m[3], m[3])
+        return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4 * int(b) / int(a)], [0, 4 * int(b) / int(a)]], "s": [f"{a} cm", f"{b} cm", "", ""], "right": [0, 1, 2, 3]}
+    m = _re.search(r"translated by \((−?\d+) over (−?\d+)\) and then by \((−?\d+) over (−?\d+)\)", p)
+    if m: a, b, c, d = [_n(x) for x in m.groups()]; return {"kind": "coord", "x": [-2, 8], "y": [-4, 6], "points": [{"x": 0, "y": 0, "l": "start"}], "segs": [[0, 0, a, b], [a, b, a + c, b + d]]}
+    m = _re.search(r"what the vector \((−?\d+) over (−?\d+)\) does", p)
+    if m: return GRID([(1, 1, "")]) | {"segs": [[1, 1, 1 + _n(m[1]), 1 + _n(m[2])]]}
+    return None
+
+
+test_pic = _tpic
