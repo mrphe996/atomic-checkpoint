@@ -35,3 +35,9 @@ for ids, f in [
     ("s9u05v4k4q", CARBON), ("s9u05v4k7q", CARD("", "Sulfur melts at 115 °C")),
 ]:
     for i in ids.split(): FIGS[i] = f
+# top-up (Dec 2026): atoms whose shells the question already states or only asks to explain
+for ids, f in [("s9u05v1k1q", CARDS(("ring", "diamond"), ("", "coal"))), ("s9u05v1k2q", NA), ("v2_s9u05_5_2_02", PAIR(A(1, 0, [1], "hydrogen"), A(1, 0, [1], "hydrogen"))),
+               ("s9u05v2k5q s9u05s2r07", A(6, 6, [2, 4], "carbon")), ("s9u05s2a01 s9u05r21", A(7, 7, [2, 5], "nitrogen"))]:
+    for i in ids.split(): FIGS[i] = f
+FIGS["s9u05s2p12"] = PAIR(CL, CL)
+FIGS["s9u05s2r08"] = PAIR(A(1, 0, [1], "hydrogen"), CL)

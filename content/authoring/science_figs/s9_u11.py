@@ -20,7 +20,7 @@ for ids, f in [
     ("s1p12 v3Bq21", CARD("whale", "Whales underwater")), ("s1a03", CARD("", "A firework")), ("v3Aq25", CARD("", "Lightning and thunder")),
     ("xq02a xq02b xq02c v3Bq15 v3Bq16 v3Bq17 v3Bq18", ECHO), ("v3Aq01", CARD("guitar", "A guitar")), ("s1p22 v3Aq21", CARD("music", "A loudspeaker")),
     # 11.2 Sound waves and waveforms
-    ("s2r01 v2k1q v2k2q s2p09 s2p10 s2p11 v3Aq04 v3Aq05 s2p12 s2p13 v3Bq01 v2__11_2_02 v2__11_2_03 s2r08 s2a01 v2k3q", WAVE),
+    ("s2r01 v2k1q v2k2q s2p09 s2p10 s2p11 v3Aq04 v3Aq05 s2p12 s2p13 v3Bq01 v2__11_2_02 v2__11_2_03 s2r08 s2a01 v2k3q s2p06 s2p03 s2p04 s2r06", WAVE),
     ("v2k4q s2r04 s2p05", CARDS(("", "a violin"), ("guitar", "a bass guitar"))), ("s2a03 v3Bq25", CARD("hammer", "A worker using a jackhammer")),
     ("s2a05", CARD("factory", "A noisy workplace")), ("s2p15 v3Bq06", CARD("dog", "A dog listening")),
     ("s2p22 s2p23", CARD("music", "A tuning fork")), ("s2h01", CARD("music", "A loudspeaker cone")), ("v3Bq19 v3Bq20", CARD("", "A rubber band stretched over a box")),
