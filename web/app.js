@@ -1875,8 +1875,8 @@
     const say = before != null && got > before ? `Brilliant, explorer! You won ${got - before} new star${got - before > 1 ? 's' : ''}. ${here ? 'Next, why not try ' + tip : 'Head for the treasure!'}`
       : !got ? `${T.hi} Pick any ${T.place} you like. Tap its name to peek inside, or its picture to start. Not sure? Try the one with my little ${T.vehEm}!` : here ? `Where to next? I suggest ${tip}` : `You explored every ${T.place}. Go and open the treasure!`;
     const guide = el('section', { class: 'isle-guide', 'aria-live': 'polite' }, el('span', { class: 'gturtle', html: `<svg viewBox="-50 -45 100 70" width="86" aria-hidden="true">${Islands.turtle(1, W)}</svg>` }), el('p', {}, el('b', {}, T.guide + ': '), say));
-    const chips = el('nav', { class: 'isle-chips', 'aria-label': 'Unit groups' }, ...units.map(u => el('button', { type: 'button', class: 'chip' + (here && here.unit === u.n ? ' on' : ''), onclick: () => { centre('#clu-' + u.n); report(u); } }, `🔊 Unit ${u.n} · ${u.title}`)),
-      el('button', { type: 'button', class: 'chip', onclick: () => centre('#treasure') }, '💰 Treasure'));
+    const chips = el('nav', { class: 'isle-chips', 'aria-label': 'Unit groups' }, ...units.map(u => el('button', { type: 'button', class: 'chip' + (here && here.unit === u.n ? ' on' : ''), 'aria-label': `Unit ${u.n}: ${u.title}. Hear about it`, onclick: () => { centre('#clu-' + u.n); report(u); } }, el('span', { class: 'cu-n' }, String(u.n)), el('span', { class: 'cu-t' }, u.title))),
+      el('button', { type: 'button', class: 'chip', onclick: () => centre('#treasure') }, el('span', { class: 'cu-n' }, '★'), el('span', { class: 'cu-t' }, 'Treasure')));
     m.append(head, guide, chips, sea);
     const onKey = (g, fn) => { g.addEventListener('click', fn); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); };
     sea.querySelectorAll('.isle-pic').forEach(g => onKey(g, () => sail(all.find(l => l.id === g.dataset.sid))));
@@ -3137,6 +3137,39 @@
         unitIcon(n, g), el('span', { class: 'lp-ut' }, el('small', {}, 'UNIT ' + n), el('br'), el('b', {}, t)), ready ? el('span', { class: 'lp-free' }, 'Preview →') : el('span', { class: 'lp-tag' }, 'Soon')))); }).catch(() => { });
     return sec;
   }
+  // the chosen course's journey: its world and story, what a learner collects, and the map of its units (read-only here; the full map opens on the course page)
+  function lpWorld(g) {
+    const W = Islands.world(g), sec = el('section', { class: 'lp-world', id: 'lpWorld' }); if (!W) return sec;
+    const T = Islands.theme(W), open = () => go('stage-' + g);
+    fetch(`content/stage${g}.json`).then(r => r.json()).then(idx => {
+      let k = 0; const units = idx.units.filter(u => u.ready).map(u => ({ n: u.n, title: u.t, blurb: '', testDone: false, lessons: (u.sections || []).map(x => ({ id: x.id, title: x.t, unit: u.n, idx: k++, stars: 0, v: [], open: true })) })).filter(u => u.lessons.length);
+      if (!units.length) return;
+      const S = Islands.story(W, units), nLes = units.reduce((a, u) => a + u.lessons.length, 0), sub = W.subject || 'science';
+      let i = 0; const voice = new Audio(), pic = el('div', { class: 'lpw-pic' }), txt = el('p', { class: 'lpw-txt', 'aria-live': 'polite' }), dots = el('div', { class: 'stdots', 'aria-hidden': 'true' });
+      const back = el('button', { type: 'button', class: 'btn small', onclick: () => { if (i > 0) { i--; draw(); } } }, '←'), next = el('button', { type: 'button', class: 'btn small primary', id: 'lpwNext', onclick: () => { if (i < S.length - 1) { i++; draw(true); } } }, 'Next →');
+      const draw = say => { pic.innerHTML = Islands.storyScene(S[i][0], W, units); txt.textContent = S[i][1]; dots.innerHTML = S.map((x, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join(''); back.disabled = i === 0; next.disabled = i === S.length - 1;
+        voice.pause(); if (say) { voice.src = Islands.voice(W, 'story', i + 1); voice.play().catch(() => { }); } };
+      const listen = el('button', { type: 'button', class: 'btn small', onclick: () => draw(true) }, '🔊 Listen');   // worlds without recorded voices just stay quiet
+      const prize = (art, t, d) => el('div', { class: 'lpw-prize' }, el('span', { class: 'lpw-pa', 'aria-hidden': 'true' }, art), el('b', {}, t), el('small', {}, d));
+      const ic = n => AtomicIcons.ic(n, { size: 30 }), svg = h => el('span', { html: h });
+      const gem = { science: 'specimen', maths: 'number gem', esl: 'word gem' }[sub];
+      sec.append(el('div', { class: 'lp-head' }, el('small', { class: 'lp-eyebrow' }, 'THE JOURNEY'), el('h2', {}, W.title),
+          el('p', {}, `${T.go[0].toUpperCase() + T.go.slice(1)} through ${units.length} ${T.groups} with ${T.guide}, the ${T.kind}. Every lesson is ${T.a} ${T.place} on the map.`)),
+        el('div', { class: 'lpw-grid' },
+          el('div', { class: 'card lpw-story' }, el('div', { class: 'lpw-sh' }, el('span', { class: 'lpw-guide', html: `<svg viewBox="-50 -45 100 70" width="64" aria-hidden="true">${Islands.turtle(1, W)}</svg>` }), el('b', {}, 'The story')), pic, txt,
+            el('div', { class: 'btnrow between', style: 'margin:0' }, dots, el('div', { class: 'btnrow', style: 'margin:0' }, listen, back, next))),
+          el('div', { class: 'lpw-prizes' },
+            prize(ic('star'), `${nLes * 3} stars`, 'Up to 3 in every lesson: Discover, Investigate, Apply'),
+            prize(ic('notebook'), 'Explorer’s notebook', 'A rule or trick from every lesson, kept for revision'),
+            prize(ic('folders'), `${nLes} ${gem}s`, `One for the cabinet each time a lesson is finished`),
+            prize(svg(Islands.journeyBadge(W, true)), `${Islands.subjName(W)} Stage ${W.level || W.key} badge`, `Pass all ${units.length} Unit Tests to win it`),
+            prize(svg(`<svg viewBox="-160 -120 320 220" aria-hidden="true">${Islands.treasure(true, g)}</svg>`), 'The treasure and a certificate', `At the end of ${Islands.placeName(W)}`))),
+        el('div', { class: 'lpw-map' }, el('div', { class: 'lpw-sea', style: `background:${T.bg}`, html: Islands.map(W, units, window.innerWidth < 700, {}) }),
+          el('div', { class: 'lpw-fade' }, el('button', { type: 'button', class: 'btn gold', id: 'lpwOpen', onclick: open }, 'Open the whole map ', el('span', { class: 'arr' }, '→')))));
+      draw();
+    }).catch(e => console.error('lpWorld', e));
+    return sec;
+  }
   function viewLanding() {
     const m = $main(); document.getElementById('wrap').classList.add('landing');
     const level = (badge, t, d, tag, open, on) => el(open ? 'button' : 'div', { class: 'card lift lp-level' + (open ? '' : ' off'), type: open ? 'button' : null, onclick: on || null },
@@ -3170,6 +3203,7 @@
     const demoHost = el('div', { id: 'lpDemo' });
     m.append(el('section', { id: 'try', class: 'lp-try' }, el('div', { class: 'lp-head' }, el('h2', {}, 'Learn it, practice it, prove it'), sub0), coursePicker(SEL), demoHost));
     courseDemo(G, demoHost, sub0);
+    m.append(lpWorld(G));
     m.append(lpStats(G));
 
     // ---- the units of the chosen course ----
