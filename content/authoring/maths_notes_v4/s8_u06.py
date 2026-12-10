@@ -205,3 +205,83 @@ NOTES[(6, "6.2")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): a population with a ringed sample; bars for the group sizes in a stratified sample; a double
+# number line from the sample to the population; the thing being measured (thermometer, ruler, ball, plant) as a card.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+
+
+def POP(pop="population", sample="sample", n=40, k=8):
+    return {"kind": "popsample", "pop": pop, "sample": sample, "n": n, "k": k}
+
+
+def CARD(icon, t):
+    return {"kind": "sciCards", "cards": [{"icon": icon, "t": t}]}
+
+
+def GROUPS(pairs, note=None):
+    f = {"kind": "bars", "rows": [{"label": lab, "segs": [{"t": str(v), "w": v}]} for lab, v in pairs]}
+    if note: f["note"] = note
+    return f
+
+
+def SCALEUP(k, n, N, what):
+    z = "" if n / N < 0.15 else "0"   # the 0 label would sit on the sample's label
+    return {"kind": "dnl", "max": N * 1.08, "top": [[0, z], [n, str(n)], [N, str(N)]], "bot": [[0, z], [n, f"{k} {what}"], [N, "?"]], "names": ["people", what]}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.search(r"Stratified (\d+) from (\d+) (\w+) and (\d+) (\w+)", p)
+    if m: return GROUPS([(m[3], int(m[2])), (m[5], int(m[4]))], f"sample of {m[1]}")
+    m = _re.search(r"random sample of (\d+) (?:students|adults)[^.]*?, (\d+) (\w+)\. Estimate .*? (\d+)", p) or _re.search(r"random sample of (\d+) \w+ in a town of (\d+) adults found that (\d+) (\w+)", p)
+    if m and len(m.groups()) == 4 and m[4].isdigit(): return SCALEUP(int(m[2]), int(m[1]), int(m[4]), m[3])
+    if _re.search(r"(?:Names drawn|Random means|random sampling|larger sample|More reliable|sample is best|rather than the whole|sample of 100 from a town|random sample of 50 from 1200)", p): return POP()
+    return None
+
+
+add_figs(NOTES, {
+    "m8u06s1r01": CARD("thermo", "Temperatures from a weather website"), "m8u06s1r03": CARD("bus", "Travelling to school"), "m8u06s1r06": CARD("ice", "Ice melting"),
+    "m8u06s1p05": CARD("hands", "Reaction times"), "m8u06s1p06": CARD("ruler", "Heights from 140 cm to 180 cm"), "m8u06s1m01": CARD("school", "School records"),
+    "m8u06s1m04": CARD("football", "Goals in a match"), "m8u06s1m06": CARD("plant", "Plant growth"), "m8u06s1a02": CARD("phone", "Daily phone time"),
+    "m8u06s1a01": CARD("phone", "Phone use by age"), "m8u06s1p01": {"kind": "sciCards", "cards": [{"icon": "bed", "t": "hours of sleep"}, {"icon": "school", "t": "test results"}]},
+    "m8u06s1r08": CARD("scales", "Mass of a school bag"), "m8u06s1p08": CARD("book", "Survey questions"),
+    "m8u06s2r03": GROUPS([("Year 7", 240), ("Year 8", 200), ("Year 9", 160)]), "m8u06s2p01": GROUPS([("Y7", 240), ("Y8", 200), ("Y9", 160)], "sample of 45"),
+    "m8u06s2r05": GROUPS([("men", 300), ("women", 200)], "sample of 50"), "m8u06s2r06": CARD("bus", "People at a bus stop"), "m8u06s2p03": CARD("laptop", "A website poll"),
+    "m8u06s2p04": CARD("factory", "2400 phones a day; every 60th tested"), "m8u06s2p07": SCALEUP(28, 80, 1200, "walk"), "m8u06s2a01": GROUPS([("Year 7", 270)], "sample fraction 1/15"),
+    "m8u06s2m03": GROUPS([("boys", 60), ("girls", 40)], "sample of 10"), "m8u06s2m05": CARD("track", "Gym members"), "m8u06s2p02": POP(), "m8u06s2p05": GROUPS([("group A", 300), ("group B", 100)]),
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.search(r"has (\d+) boys and (\d+) girls\. A sample of (\d+)", p) or _re.search(r"has (\d+) junior and (\d+) senior members\. Complete the proportional sample of (\d+)", p)
+    if m: return GROUPS([("boys" if "boys" in p else "junior", int(m[1])), ("girls" if "girls" in p else "senior", int(m[2]))], f"sample of {m[3]}")
+    m = _re.search(r"random sample of (\d+) adults in a town of (\d+) adults found that (\d+) (\w+)", p)
+    if m: return SCALEUP(int(m[3]), int(m[1]), int(m[2]), m[4])
+    m = _re.search(r"random sample of (\d+) students, (\d+) (\w+ \w+)\. Estimate how many of the (\d+)", p)
+    if m: return SCALEUP(int(m[2]), int(m[1]), int(m[4]), m[3])
+    m = _re.search(r"A sample of (\d+) is taken from a population of (\d+)", p)
+    if m: return POP(f"{m[2]} people", f"{m[1]} sampled")
+    m = _re.search(r"A club has (\d+) members\. A (\d+)% sample", p)
+    if m: return {"kind": "dnl", "max": 108, "top": [[0, "0%"], [int(m[2]), f"{m[2]}%"], [100, "100%"]], "bot": [[0, "0"], [int(m[2]), "?"], [100, m[1]]], "names": ["percent", "members"]}
+    m = _re.search(r"(\d+) students were asked .*?(\d+)% walk", p)
+    if m: return {"kind": "dnl", "max": 108, "top": [[0, "0%"], [int(m[2]), f"{m[2]}%"], [100, "100%"]], "bot": [[0, "0"], [int(m[2]), "?"], [100, m[1]]], "names": ["percent", "students"]}
+    m = _re.search(r"A survey of (\d+) people found (\d+) like (\w+)\. What percentage", p)
+    if m: n, k = int(m[1]), int(m[2]); return {"kind": "dnl", "max": n * 1.08, "top": [[0, "0"], [k, f"{k} like {m[3]}"], [n, f"{n} people"]], "bot": [[0, "0%"], [k, "?"], [n, "100%"]], "names": ["people", "percent"]}
+    m = _re.search(r"(\d+) people chose (\w+) and (\d+) chose (\w+)", p)
+    if m: return GROUPS([(m[2], int(m[1])), (m[4], int(m[3]))])
+    if "only on a school bus" in p: return CARD("bus", "A survey on a school bus")
+    m = _re.search(r"Heights \(cm\) collected in a survey: ([\d, ]+)\.", p)
+    if m: return CARD("ruler", "Heights: " + m[1])
+    return None
+
+
+test_pic = _tpic
