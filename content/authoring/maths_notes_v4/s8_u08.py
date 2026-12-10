@@ -311,3 +311,84 @@ NOTES[(8, "8.3")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): the named quadrilateral or regular polygon (no symmetry lines drawn); the circle, semicircle or
+# quarter circle with its given radius or diameter; the named solid. Classification questions whose answer is a name stay plain.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, reg_pts
+_Q = {"rectangle": [[0, 0], [6, 0], [6, 3.5], [0, 3.5]], "kite": [[0, 0], [2, 1.8], [0, 5], [-2, 1.8]], "square": [[0, 0], [4, 0], [4, 4], [0, 4]],
+      "rhombus": [[0, 0], [4, 0], [6, 3], [2, 3]], "isosceles trapezium": [[0, 0], [7, 0], [5.5, 3], [1.5, 3]], "parallelogram": [[0, 0], [5, 0], [6.5, 3], [1.5, 3]]}
+_REG = {"pentagon": 5, "hexagon": 6, "octagon": 8, "decagon": 10}
+_SOL = {"pentagonal prism": ("prism", 5), "tetrahedron": ("pyramid", 3), "octagonal pyramid": ("pyramid", 8), "hexagonal pyramid": ("pyramid", 6), "triangular prism": ("prism", 3),
+        "cube": ("prism", 4), "sphere": ("sphere", 0), "cylinder": ("cylinder", 0)}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.search(r"(?:Lines of symmetry|Order of rotation) of (?:a |an )?(rectangle|kite|square|rhombus)\?", p) or _re.search(r"An (isosceles trapezium): lines", p)
+    if m: return {"kind": "shape", "pts": _Q[m[1]]}
+    m = _re.search(r"(?:Lines of symmetry|Order of rotation) of a regular (pentagon|hexagon|octagon|decagon)\?", p)
+    if m: return {"kind": "shape", "pts": reg_pts(_REG[m[1]])}
+    m = _re.match(r"^C for ([dr]) = ([\d.]+)( ?c?m)?", p) or _re.match(r"^Estimate C for (d) = ([\d.]+)( cm)?", p)
+    if m: return {"kind": "circle", m[1]: f"{m[2]}{m[3] or ''}"}
+    m = _re.match(r"^C = ([\d.]+)( cm)?\. (?:d|Radius)", p)
+    if m: return {"kind": "circle", ("d" if p.split(". ")[1].startswith("d") else "r"): "?", "label": f"C = {m[1]}{m[2] or ''}"}
+    m = _re.search(r"Perimeter of a (semicircle|quarter circle), ([dr]) = (\d+) cm", p)
+    if m: return {"kind": "circle", "part": "semi" if m[1][0] == "s" else "quarter", m[2]: f"{m[3]} cm"}
+    m = _re.search(r"(?:Faces|Vertices|Edges) of a (pentagonal prism|tetrahedron|triangular prism|cube|hexagonal pyramid)\?|An (octagonal pyramid): edges|Front view of a (sphere)", p)
+    if m:
+        k = next(x for x in m.groups() if x); sh, n = _SOL[k]
+        return {"kind": "solid3", "shape": sh, "n": n} if n else {"kind": "solid3", "shape": sh}
+    return None
+
+
+add_figs(NOTES, {
+    "m8u08s2p02": {"kind": "circle", "r": "40 m"}, "m8u08s2p05": {"kind": "circle", "d": "60 cm"}, "m8u08s2p08": {"kind": "circle", "d": "7.5 cm"},
+    "m8u08s2a01": {"kind": "circle", "r": "?", "label": "C = 18π cm"}, "m8u08s2a03": {"kind": "circle", "d": "?", "label": "C ≈ 40 000 km"},
+    "m8u08s2a02": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["10 cm", "10 cm", "", "10 cm"], "right": [0, 1, 2, 3], "note": "a semicircle on the top side"},
+    "m8u08s2p06": {"kind": "circle", "r": "r"}, "m8u08s2p07": {"kind": "circle", "d": "d"},
+    "m8u08s3p04": {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 6], [0, 6]], "s": ["8 cm", "6 cm", "", ""], "right": [0, 1, 2, 3], "note": "plan at 1 : 50"},
+    "m8u08s3p05": {"kind": "solid3", "shape": "cylinder"}, "m8u08s3p08": {"kind": "solid", "solid": "cuboid", "labels": {"a": "2", "b": "2", "c": "3"}},
+    "m8u08s3a02": {"kind": "solid3", "shape": "prism", "n": 6},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.search(r"circumference of a circle with a (diameter|radius) of ([\d.]+) (cm|m)", p) or _re.search(r"wheel has (diameter) (\d+) (cm)", p) or _re.search(r"circle with (radius) (\d+) (cm)", p)
+    if m: return {"kind": "circle", m[1][0]: f"{m[2]} {m[3]}"}
+    m = _re.search(r"circular flower bed has a circumference of ([\d.]+) m", p)
+    if m: return {"kind": "circle", "d": "?", "label": f"C = {m[1]} m"}
+    m = _re.search(r"semicircle with a diameter of (\d+) m", p)
+    if m: return {"kind": "circle", "part": "semi", "d": f"{m[1]} m"}
+    m = _re.search(r"symmetry does a (isosceles trapezium|rectangle|square|kite|rhombus) have|symmetry of a (equilateral triangle|square)|why a (rectangle) has only", p)
+    if m:
+        k = next(x for x in m.groups() if x)
+        return {"kind": "shape", "pts": reg_pts(3)} if k == "equilateral triangle" else {"kind": "shape", "pts": _Q[k]}
+    m = _re.search(r"regular (decagon|nonagon|hexagon) has (?:sides of|a perimeter of) (\d+) cm|symmetry of a regular (hexagon) is|about a regular (hexagon)", p)
+    if m:
+        k = next(x for x in m.groups() if x and not x.isdigit()); n = {"decagon": 10, "nonagon": 9, "hexagon": 6}[k]
+        f = {"kind": "shape", "pts": reg_pts(n)}
+        if "sides of" in p: f["s"] = [f"{m[2]} cm"] + [""] * (n - 1)
+        if "perimeter of" in p: f["note"] = f"perimeter {m[2]} cm"
+        return f
+    m = _re.search(r"pyramid has a base with (\d+) sides", p)
+    if m: return {"kind": "solid3", "shape": "pyramid", "n": int(m[1])}
+    m = _re.search(r"prism has a cross-section with (\d+) sides", p)
+    if m: return {"kind": "solid3", "shape": "prism", "n": int(m[1])}
+    m = _re.search(r"running track has two straight sections of (\d+) m and two semicircular ends\. The track is (\d+) m wide", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 3], [0, 3]], "s": [f"{m[1]} m", f"{m[2]} m", "", ""], "note": "a semicircle on each end"}
+    m = _re.search(r"rhombus has one angle of (\d+)°", p)
+    if m: return {"kind": "shape", "pts": _Q["rhombus"], "ang": [f"{m[1]}°", "", "", ""]}
+    m = _re.search(r"Explain why a cube and a cuboid", p)
+    if m: return {"kind": "row", "items": [{"kind": "solid", "solid": "cuboid", "labels": {"a": "", "b": "", "c": ""}}, {"kind": "solid3", "shape": "prism", "n": 4}]}
+    return None
+
+
+test_pic = _tpic
