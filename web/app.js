@@ -11,6 +11,7 @@
   const secFromRoute = r => r.split('-').slice(1).join('.');
   const CFG_VIDEO = (window.ATOMIC_CONFIG || {}).videoBase;
   const fmt = t => { t = Math.max(0, Math.round(t)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+  const lvSrc = V => CFG_VIDEO ? CFG_VIDEO + V.src.replace('media/mv/', '') : V.src;
   const fullT = (s, t) => fmt(s.video.offset + t);
   const go = (r, opts) => { if (opts) Object.assign(UI, opts); if (location.hash.slice(1) === r) render(); else location.hash = r; };
   const svgI = (name, size = 16, color) => AtomicIcons.ic(name, { size, filled: /^player-/.test(name), color: color && color !== 'currentColor' && color !== '#1C2A3A' ? color : null });
@@ -422,7 +423,7 @@
     const left = el('div', { class: 'dmain' }), aside = el('aside', { class: 'daside' });
     m.append(el('div', { class: 'dgrid' }, left, aside));
     // continue card
-    const thumb = cur.lesson ? el('div', { class: 'dthumb lessonthumb', 'aria-hidden': 'true' }, el('span', { class: 'lp-play pulse' }, '📖')) : el('div', { class: 'dthumb', style: `background-image:url(${(cur.video.poster || cur.video.src.replace('.mp4', '_poster.jpg'))})` }, el('span', { class: 'lp-play pulse', 'aria-hidden': 'true' }, svgI(I.play, 28, '#1C2A3A', 2.6)));
+    const thumb = cur.lesson ? el('div', { class: 'dthumb lessonthumb', 'aria-hidden': 'true' }, el('span', { class: 'lp-play pulse' }, '📖')) : el('div', { class: 'dthumb', style: `background-image:url(${(cur.lv || {}).poster || ''})` }, el('span', { class: 'lp-play pulse', 'aria-hidden': 'true' }, svgI(I.play, 28, '#1C2A3A', 2.6)));
     left.append(el('section', { class: 'card lift dcont', 'aria-label': 'Continue learning', onclick: e => { if (e.target.closest('a,button')) return; resume(); } }, thumb,
       el('div', { class: 'dcont-txt' }, el('span', { class: 'eyebrow' }, `${started ? 'CONTINUE' : 'START'} · UNIT ${Core.UNO} › ${cur.id}`), el('h2', {}, cur.title),
         el('p', { class: 'muted', style: 'font-size:16px;margin:0' }, cur.objs.slice(0, 2).map(o => C.objectives[o].t).join(' ')),
@@ -525,7 +526,7 @@
   }
   // the grammar part of the lesson video, played on the page from its start to its end; the place is remembered per lesson
   function gramVideo(s, g) {
-    const V = g.v || s.lv, src = CFG_VIDEO ? CFG_VIDEO + V.src.replace('media/mv/', '') : V.src; st.grpos = st.grpos || {};
+    const V = g.v || s.lv, src = lvSrc(V); st.grpos = st.grpos || {};
     const v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster: V.poster || null, 'aria-label': `Grammar video: ${g.name}`, style: 'width:100%;border-radius:12px;background:#000' });
     const cap = el('p', { class: 'cap', style: 'margin:6px 0 0' }); let last = 0;
     v.src = `${src}#t=${g.from},${g.to}`;
@@ -636,7 +637,7 @@
     let s = Core.sec(sid); const m = $main(); if (!s) return go('home');
     if (s.lesson && !s.lv) return viewLesson(sid);   // a Maths lesson with a video opens on the video, the lesson to read under it (like Science)
     // a Maths lesson's video: the same check questions, asked as pause questions at the video's own times
-    if (s.lv) s = Object.assign({}, s, { lesson: null, read: s.read || s.lesson, video: Object.assign({}, s.lv, { src: CFG_VIDEO ? CFG_VIDEO + s.lv.src.replace('media/mv/', '') : s.lv.src }), captions: s.lv.captions, chapters: s.lv.chapters || s.chapters, stops: s.stops.map(x => Object.assign({}, x, { t: s.lv.times[x.id], review: [(s.lv.rev || {})[x.id] || 0, s.lv.times[x.id]] })) });   // Science lessons with a new video use it too
+    if (s.lv) s = Object.assign({}, s, { lesson: null, read: s.read || s.lesson, video: Object.assign({}, s.lv, { src: lvSrc(s.lv) }), captions: s.lv.captions, chapters: s.lv.chapters || s.chapters, stops: s.stops.map(x => Object.assign({}, x, { t: s.lv.times[x.id], review: [(s.lv.rev || {})[x.id] || 0, s.lv.times[x.id]] })) });   // Science lessons with a new video use it too
     const lock = Core.secLock(st, s);
     subbar('', el('a', { class: 'back', href: '#u-' + Core.UNO }, `← Unit ${Core.UNO}: ${C.unit.title}`), el('span', { class: 'sep' }), el('span', { class: 'ttl' }, `Lesson ${s.id} · ${s.title}`));
     if (lock) { m.append(bar(`Section ${s.id} · Video`), lockScreen(`Section ${s.id} is locked`, lock.reason, [lock])); return; }
@@ -2927,7 +2928,7 @@
       if (lock && lock.paywall) { detail.append(el('p', { class: 'muted' }, '🔒 ' + lock.reason), el('a', { class: 'btn small gold', href: '#' + lock.route }, lock.guest ? 'Sign up free' : 'See plans')); return; }
       if (s.lesson) { const idea = (s.lesson || []).find(b => b.k === 'idea'); detail.append(...(idea ? [el('div', { class: 'lblock lb-idea', style: 'margin:8px 0' }, el('b', {}, idea.t), ...idea.p.slice(0, 2).map(t => el('p', { style: 'margin:4px 0' }, ...String(t).split(/(\*\*[^*]+\*\*)/).map(part => /^\*\*.*\*\*$/.test(part) ? el('b', {}, part.slice(2, -2)) : part))))] : []),
         el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, `📖 Lesson ${s.id} with check questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
-      else { const vid = el('video', { class: 'cmvideo', controls: true, preload: 'metadata', playsinline: true, src: s.video.src, poster: s.video.poster || s.video.src.replace('.mp4', '_poster.jpg') });
+      else { const vid = el('video', { class: 'cmvideo', controls: true, preload: 'metadata', playsinline: true, src: s.lv ? lvSrc(s.lv) : null, poster: (s.lv || {}).poster || null });
       detail.append(el('div', { class: 'cmvid' }, vid), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, svgI(I.play, 14, '#fff', 2.6), `Full lesson ${s.id} with pause questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
       if (!st) return;
       if (lock) { detail.append(el('p', { class: 'muted' }, '🔒 Questions for this topic open after: ' + lock.reason)); return; }
@@ -3052,19 +3053,6 @@
   const authShell = (kind, card) => el('div', { class: 'authwrap authsplit' }, card, authArt(kind));
 
   /* ---------- public landing (Design: "Main" – try the course in small boxes, no sign-up) ---------- */
-  const DEMO_PQ = [['Its surface area', true], ['The thickness of its cell wall', false], ['The number of nuclei', false]];
-  const DEMO_PRAC = [
-    { id: 'p1', diff: 'M', p: 'What is a microorganism?', o: [['Any organism with one organ', 'That is not the definition.'], ['An organism so small you need a microscope to see it', 'Correct!'], ['A part of a cell', 'Parts of cells are not organisms.'], ['Only bacteria', 'Yeast and amoebae are microorganisms too.']], ok: 1 },
-    { id: 'p2', diff: 'H', p: 'Which change would make a root hair cell absorb water more slowly?', o: [['A longer extension', 'That would speed absorption up.'], ['More root hairs', 'That would speed absorption up.'], ['A shorter extension (smaller surface area)', 'Correct! Less surface area, slower absorption.'], ['Wetter soil', 'Wetter soil means more water to absorb.']], ok: 2 },
-    { id: 'p3', diff: 'H', p: 'Palisade cells are near the upper surface of a leaf. Why is this useful?', o: [['It is where most light reaches, so chloroplasts absorb more light energy', 'Correct!'], ['It is closest to the soil water', 'Roots are closest to soil water.'], ['It protects the leaf from insects', 'That is the job of the epidermis.'], ['It is where oxygen is stored', 'Leaves do not store oxygen there.']], ok: 0 },
-    { id: 'p4', diff: 'VH', p: 'Algae are unicellular, live in water and contain chloroplasts. Which statement is correct?', o: [['They are animals because they move', 'Moving alone does not make them animals.'], ['They are plants because they have chloroplasts', 'Plants are multicellular; these algae are not.'], ['They cannot make food', 'Chloroplasts let them make food.'], ['They can photosynthesise, but they are not plants because plants are multicellular', 'Correct!']], ok: 3 }];
-  const DEMO_TEST = [{ q: 'Which organism is unicellular?', o: ['Elephant', 'Paramecium', 'Sunflower', 'Mushroom'], ok: 1 },
-    { q: 'Which part contains the instructions (DNA) passed from parents to offspring?', o: ['Cytoplasm', 'Vacuole', 'Nucleus', 'Cell wall'], ok: 2 },
-    { q: 'Which is a limitation of a 2D cell diagram?', o: ['Real cells are 3D', 'It has labels', 'It shows the nucleus', 'It is easy to learn from'], ok: 0 }];
-  const DIFF_L = { M: 'Standard', H: 'Challenging', VH: 'Stretch' };
-  const UNIT_NAMES = [[1, 'Introducing Science'], [2, 'Measurements'], [3, 'Cells'], [4, 'Classifying Living Things'], [5, 'Food Chains and Food Webs'], [6, 'Materials and Their Structure'], [7, 'Properties of Materials'], [8, 'Acids and Alkalis'], [9, 'Chemical Reactions'], [10, 'Forces'], [11, 'Energy'], [12, 'Electricity'], [13, 'Earth Processes'], [14, 'Earth and Beyond']];
-  const PQ_AT = 30; // seconds into the 3.3 video: the root hair cell has been explained
-  const demoInit = () => ({ step: 'watch', vt: 0, pqPick: -1, pqDone: false, vidDone: false, diff: 'all', open: 'p2', prac: {}, test: 'idle', ti: 0, tAns: [], tPick: -1, tLeft: 60 });
   /* ---------- home page: choose any course, preview one real lesson (watch + practice), counts, the course's units ---------- */
   const LP_SUBJ = [[0, 'Science', '🔬'], [10, 'Mathematics', '📐'], [20, 'English', '📖']];
   const lpOpen = g => Core.STAGES.includes(g) && !Core.stageLocked(g);
@@ -3092,8 +3080,8 @@
     const card = el('div', { class: 'card lp-demo', id: 'courseDemo' }, el('p', { class: 'muted', style: 'padding:28px', role: 'status' }, 'Loading the lesson…')); host.append(card);
     (async () => {
       const idx = await (await fetch(`content/stage${g}.json`)).json(), u = idx.units.find(x => x.ready); if (!u) throw new Error('none');
-      const d = await (await fetch(`content/${u.id}.json`)).json(), s = d.sections[0], V = s.video || {};
-      const qs = (s.req || []).concat(s.prac || []).filter(q => !['say', 'explain', 'para', 'steps'].includes(q.type) && !q.audio && !q.teacher).slice(0, 3);
+      const d = await (await fetch(`content/${u.id}.json`)).json(), s = d.sections[0], V = s.lv ? { src: lvSrc(s.lv), poster: s.lv.poster } : {};
+      const qs = (s.req || []).concat(s.prac || []).filter(q => !['say', 'explain', 'para', 'steps'].includes(q.type) && !q.teacher && !JSON.stringify(q).includes('"audio"')).slice(0, 3);
       sub.textContent = `A real lesson from Cambridge ${lpSubj(g)} Stage ${g % 10 || 10}, Unit ${u.n}: ${u.t}. Watch it and try the practice questions.`;
       const panel2 = el('div', { class: 'lp-panel' }), nav2 = el('nav', { class: 'lp-steps', 'aria-label': 'Preview steps' });
       card.innerHTML = '';
@@ -3151,7 +3139,6 @@
   }
   function viewLanding() {
     const m = $main(); document.getElementById('wrap').classList.add('landing');
-    const D = UI.demo = UI.demo || demoInit();
     const level = (badge, t, d, tag, open, on) => el(open ? 'button' : 'div', { class: 'card lift lp-level' + (open ? '' : ' off'), type: open ? 'button' : null, onclick: on || null },
       el('span', { class: 'pop lp-badge' + (open ? ' on' : '') }, badge), el('span', { class: 'lp-lt' }, el('b', {}, t), el('br'), el('small', {}, d)), el('span', { class: 'lp-tag' + (open ? ' open' : '') }, tag));
     const scrollTry = () => document.getElementById('try').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3160,9 +3147,9 @@
       el('div', { class: 'lp-hero-txt' },
         el('span', { class: 'lp-pill' }, el('span', { class: 'lp-ping' }, el('i'), el('i')), 'Science · Mathematics · English · Stages 1 to 9'),
         el('h1', {}, 'Try the whole course.', el('br'), el('span', {}, 'Right here, right now.')),
-        el('p', {}, 'No sign-up. Watch a lesson, answer questions, sit a mini test and see your progress — all on this page.'),
+        el('p', {}, 'No sign-up. Choose any subject and stage, watch a real lesson and try its practice questions — all on this page.'),
         el('div', { class: 'btnrow' }, el('button', { class: 'btn primary big shine', type: 'button', id: 'heroStart', onclick: scrollTry }, 'Start the tour ', el('span', { class: 'arr' }, '↓')),
-          el('button', { class: 'btn big', type: 'button', id: 'heroGuest', onclick: startGuest }, 'Open topic 3.1'))),
+          el('button', { class: 'btn big', type: 'button', id: 'heroGuest', onclick: startGuest }, 'Open a free lesson'))),
       (() => { // course picker: subject + stage → the course page
         const subj = el('select', { id: 'pickSubj', 'aria-label': 'Subject' }, el('option', { value: '0' }, 'Science'), el('option', { value: '10' }, 'Mathematics'), el('option', { value: '20' }, 'English (ESL)'));
         const stg = el('select', { id: 'pickStage', 'aria-label': 'Stage' }, ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => el('option', { value: n, selected: n === 7 ? '' : null }, `Stage ${n}`)));
@@ -3178,104 +3165,11 @@
       })())));
 
     // ---- the four-box demo ----
-    const panel = el('div', { class: 'lp-panel' }), nav = el('nav', { class: 'lp-steps', 'aria-label': 'Demo steps' }), badge = el('span', { class: 'lp-count' });
-    const SEL = UI.lpSel = UI.lpSel || { sub: 0, n: 7 }, G = SEL.sub + SEL.n, hand = G === 7;
-    const sub0 = el('p', { id: 'lpSub' }, hand ? 'A real lesson from Cambridge Science Stage 7, Unit 3: Cells. Go through the four steps — it takes about two minutes.' : 'Loading a real lesson…');
+    const SEL = UI.lpSel = UI.lpSel || { sub: 0, n: 7 }, G = SEL.sub + SEL.n;
+    const sub0 = el('p', { id: 'lpSub' }, 'Loading a real lesson…');
     const demoHost = el('div', { id: 'lpDemo' });
     m.append(el('section', { id: 'try', class: 'lp-try' }, el('div', { class: 'lp-head' }, el('h2', {}, 'Learn it, practice it, prove it'), sub0), coursePicker(SEL), demoHost));
-    if (hand) demoHost.append(el('div', { class: 'card lp-demo' }, el('div', { class: 'lp-bar' }, el('span', { class: 'lp-dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), el('span', {}, 'Cambridge Stage 7 · Unit 3: Cells · 3.3 Cells with special jobs'), badge),
-        el('div', { class: 'lp-body' }, nav, panel)));
-    else courseDemo(G, demoHost, sub0);
-    const set = p => { Object.assign(D, p); draw(); };
-    const optEl = (k, t, state, on) => el('button', { type: 'button', class: 'lp-opt ' + state, onclick: on }, el('span', { class: 'k' }, k), el('span', { class: 't' }, t));
-    let vid = null;
-    function draw() {
-      const watched = D.vidDone, practiced = Object.keys(D.prac).length >= 2, tested = D.test === 'done';
-      const done = { watch: watched, practice: practiced, test: tested, progress: tested && D.step === 'progress' };
-      badge.textContent = `Demo · ${Object.values(done).filter(Boolean).length} of 4 steps done`;
-      nav.innerHTML = '';
-      [['watch', 'Watch', 'A lesson that pauses to ask you'], ['practice', 'Practice', 'Questions with instant feedback'], ['test', 'Test', 'A timed mini Unit Test'], ['progress', 'Progress', 'See what you have mastered']].forEach(([k, t, d], i) => {
-        const cur = D.step === k; nav.append(el('button', { type: 'button', class: 'lp-step' + (cur ? ' cur' : ''), 'aria-current': cur ? 'step' : null, 'data-step': k, onclick: () => { if (vid && k !== 'watch') vid.pause(); set({ step: k }); } },
-          el('span', { class: 'lp-dot' + (done[k] ? ' done' : cur ? ' cur' : '') }, done[k] ? '✓' : String(i + 1)), el('span', {}, el('b', {}, t), el('br'), el('small', {}, d))));
-      });
-      if (D.step !== 'watch' || !vid) { panel.innerHTML = ''; vid = null; }
-      if (D.step === 'watch') drawWatch(); else if (D.step === 'practice') drawPractise(); else if (D.step === 'test') drawTest(); else drawProgress();
-    }
-    function drawWatch() {
-      if (!vid) {
-        vid = el('video', { src: 'media/demo_u3_s3.mp4', poster: 'media/demo_u3_s3_poster.jpg', playsinline: true, preload: 'metadata', 'aria-label': 'Lesson video: specialised plant cells', class: 'lp-video' }); activeVideo = vid;
-        const ov = el('div', { class: 'lp-ov', hidden: true }), playBig = el('button', { type: 'button', class: 'lp-play pulse', 'aria-label': 'Play lesson', onclick: () => vid.play() }, svgI(I.play, 32, '#1C2A3A', 2.6));
-        const pbar = el('i'), time = el('span', { class: 'lp-time' }, '0:00 / 1:28'), pp = el('button', { type: 'button', class: 'btn primary small lp-pp', 'aria-label': 'Play or pause' }, svgI(I.play, 16, '#fff', 2.6));
-        pp.onclick = () => { if (ov.hidden === false && !D.pqDone) return; vid.paused ? vid.play() : vid.pause(); };
-        const syncBtn = () => { pp.innerHTML = ''; pp.append(svgI(vid.paused ? I.play : I.pause, 16, '#fff', 2.6)); playBig.hidden = !vid.paused || !ov.hidden; };
-        vid.addEventListener('play', syncBtn); vid.addEventListener('pause', syncBtn);
-        vid.addEventListener('timeupdate', () => {
-          const t = vid.currentTime, dur = vid.duration || 88; D.vt = t; pbar.style.width = (t / dur * 100) + '%'; time.textContent = `${fmt(t)} / ${fmt(dur)}`;
-          if (!D.pqDone && t >= PQ_AT) { vid.pause(); showPQ(); }
-        });
-        vid.addEventListener('ended', () => { D.vidDone = true; ov.hidden = false; ov.innerHTML = ''; ov.append(el('div', { class: 'lp-done' }, el('span', { class: 'lp-tick' }, '✓'), el('b', {}, 'Lesson complete'), el('button', { type: 'button', class: 'btn gold', id: 'demoNext1', onclick: () => set({ step: 'practice' }) }, 'Next: practice ', el('span', { class: 'arr' }, '→')))); draw(); });
-        function showPQ() {
-          ov.hidden = false; ov.innerHTML = ''; syncBtn();
-          const ok = D.pqPick >= 0 && DEMO_PQ[D.pqPick][1];
-          const box = el('div', { class: 'lp-pq' }, el('span', { class: 'lp-eyebrow gold' }, 'PAUSE QUESTION'), el('b', {}, 'What does the long extension of a root hair cell increase?'),
-            ...DEMO_PQ.map((p, i) => optEl('ABC'[i], p[0], D.pqPick < 0 ? 'idle' : p[1] && D.pqPick === i ? 'ok' : D.pqPick === i ? 'bad' : 'idle', () => { if (D.pqPick < 0 || !ok) { D.pqPick = i; showPQ(); } })));
-          if (D.pqPick >= 0) box.append(el('div', { class: 'btnrow', style: 'margin:0' }, el('span', { class: 'lp-fb ' + (ok ? 'ok' : 'bad') }, ok ? 'Correct — a bigger surface area means faster absorption.' : 'Not quite — think about what the extension adds to the cell.'),
-            el('button', { type: 'button', class: 'btn primary small', id: 'pqGo', onclick: () => { if (ok) { D.pqDone = true; ov.hidden = true; vid.currentTime = PQ_AT + 0.3; vid.play(); } else { D.pqPick = -1; showPQ(); } } }, ok ? 'Keep watching →' : 'Try again')));
-          ov.append(box);
-        }
-        panel.append(el('div', { class: 'lp-watch' }, el('div', { class: 'lp-screen' }, vid, playBig, ov),
-          el('div', { class: 'lp-controls' }, pp, el('div', { class: 'lp-track' }, pbar, el('span', { class: 'lp-mark', title: 'Pause question', style: `left:${PQ_AT / 87.7 * 100}%` })), time),
-          el('p', { class: 'muted', style: 'margin:0' }, 'The video stops halfway to ask you a question — answer it to keep watching.')));
-        if (D.vidDone) vid.dispatchEvent(new Event('ended')); else if (D.vt) { vid.currentTime = D.vt; if (!D.pqDone && D.vt >= PQ_AT) showPQ(); }
-      }
-    }
-    function drawPractise() {
-      const box = el('div', { class: 'lp-prac' }); panel.append(box);
-      box.append(el('div', { class: 'btnrow between', style: 'margin:0' }, el('div', { class: 'lp-chips', role: 'group', 'aria-label': 'Difficulty' }, ...[['all', 'All'], ['M', 'Standard'], ['H', 'Challenging'], ['VH', 'Stretch']].map(([k, t]) => el('button', { type: 'button', class: 'lp-chip' + (D.diff === k ? ' on' : ''), 'aria-pressed': String(D.diff === k), onclick: () => set({ diff: k }) }, t))),
-        el('small', { class: 'muted' }, `${Object.keys(D.prac).length} of 4 answered`)));
-      DEMO_PRAC.filter(q => D.diff === 'all' || q.diff === D.diff).forEach(q => {
-        const a = D.prac[q.id], open = D.open === q.id, answered = a !== undefined;
-        const card = el('div', { class: 'card lp-q' }, el('button', { type: 'button', class: 'lp-qh', 'aria-expanded': String(open), onclick: () => set({ open: open ? '' : q.id }) },
-          el('span', { class: 'lp-qd' + (answered ? (a === q.ok ? ' ok' : ' bad') : '') }), el('span', { class: 'lp-qp' }, q.p), el('span', { class: 'lp-diff ' + q.diff }, DIFF_L[q.diff]), el('span', { class: 'lp-chev' + (open ? ' up' : '') }, '⌄')));
-        if (open) card.append(el('div', { class: 'lp-qb' }, ...q.o.map((o, i) => optEl('ABCD'[i], o[0], !answered ? 'idle' : i === q.ok ? 'ok' : i === a ? 'bad' : 'idle', () => { if (!answered) set({ prac: Object.assign({}, D.prac, { [q.id]: i }) }); })),
-          answered ? el('div', { class: 'lp-fbbox ' + (a === q.ok ? 'ok' : 'bad') }, q.o[a][1]) : null));
-        box.append(card);
-      });
-      box.append(el('button', { type: 'button', class: 'btn gold', id: 'demoNext2', style: 'align-self:flex-end', onclick: () => set({ step: 'test' }) }, 'Next: mini test ', el('span', { class: 'arr' }, '→')));
-    }
-    function drawTest() {
-      clearInterval(timer);
-      const box = el('div', { class: 'lp-test' }); panel.append(box);
-      const start = () => { set({ test: 'run', ti: 0, tAns: [], tPick: -1, tLeft: 60 }); };
-      if (D.test === 'idle') { box.append(el('div', { class: 'lp-center' }, el('span', { class: 'lp-clock floaty', 'aria-hidden': 'true' }, el('i')), el('h3', {}, 'Mini Unit Test'), el('p', { class: 'muted' }, '3 questions · 60 seconds · no hints. Score above 70% to “unlock” the next unit.'), el('button', { type: 'button', class: 'btn primary big shine', id: 'demoStartTest', onclick: start }, 'Start the test'))); return; }
-      if (D.test === 'run') {
-        const T = DEMO_TEST[D.ti]; const clock = el('span', { class: 'lp-timer' + (D.tLeft <= 10 ? ' low' : '') }, `⏱ ${fmt(D.tLeft)}`), tb = el('i', { style: `width:${D.tLeft / 60 * 100}%` });
-        box.append(el('div', { class: 'btnrow between', style: 'margin:0' }, el('b', { class: 'lex' }, `Question ${D.ti + 1} of 3`), clock), el('div', { class: 'lp-track t' }, tb), el('b', { class: 'lp-tq' }, T.q),
-          ...T.o.map((o, i) => optEl('ABCD'[i], o, D.tPick === i ? 'sel' : 'idle', () => set({ tPick: i }))),
-          el('button', { type: 'button', class: 'btn primary', id: 'demoTNext', disabled: D.tPick < 0, style: 'align-self:flex-end', onclick: () => { const ans = D.tAns.concat([D.tPick]); if (D.ti === 2) { clearInterval(timer); set({ test: 'done', tAns: ans }); } else set({ tAns: ans, ti: D.ti + 1, tPick: -1 }); } }, D.ti === 2 ? 'Submit →' : 'Next question →'));
-        timer = setInterval(() => { if (D.step !== 'test' || D.test !== 'run') return clearInterval(timer); D.tLeft--; if (D.tLeft <= 0) { clearInterval(timer); set({ test: 'done' }); return; } clock.textContent = `⏱ ${fmt(D.tLeft)}`; clock.classList.toggle('low', D.tLeft <= 10); tb.style.width = (D.tLeft / 60 * 100) + '%'; }, 1000);
-        return;
-      }
-      const score = D.tAns.filter((a, i) => a === DEMO_TEST[i].ok).length, pct = Math.round(score / 3 * 100), pass = pct > 70;
-      if (pass) confetti();
-      box.append(el('div', { class: 'lp-center' }, el('span', { class: 'lp-ring', style: `background:conic-gradient(${pass ? '#1E8E4E' : '#0149AF'} 0 ${pct}%, #DCE8FA 0)` }, el('b', { id: 'demoScore' }, pct + '%')),
-        el('h3', {}, pass ? 'Passed — next unit unlocked!' : 'Nearly there'), el('p', { class: 'muted' }, pass ? 'You scored above 70%. In the full course this opens the next unit straight away.' : 'Below 70% — in the full course we show you exactly which ideas to revise, then let you sit Paper B.'),
-        el('div', { class: 'btnrow', style: 'justify-content:center' }, el('button', { type: 'button', class: 'btn', onclick: start }, 'Try again'), el('button', { type: 'button', class: 'btn gold', id: 'demoNext3', onclick: () => set({ step: 'progress' }) }, 'See my progress →'))));
-    }
-    function drawProgress() {
-      const tested = D.test === 'done', pct = Math.round(D.tAns.filter((a, i) => a === DEMO_TEST[i].ok).length / 3 * 100);
-      const right = DEMO_PRAC.filter(q => D.prac[q.id] === q.ok).length, n = Object.keys(D.prac).length;
-      const b1 = (D.vidDone ? 40 : 10) + (D.prac.p2 === 2 ? 30 : 0) + (D.prac.p3 === 0 ? 30 : 0), b2 = (D.prac.p1 === 1 ? 50 : 0) + (D.tAns[0] === 1 ? 50 : 0), b3 = (D.tAns[1] === 2 ? 50 : 0) + (D.tAns[2] === 0 ? 50 : 0);
-      const col = v => v >= 80 ? '#1E8E4E' : v >= 50 ? '#0149AF' : '#F08A4B';
-      panel.append(el('div', { class: 'lp-progress' },
-        el('div', { class: 'lp-kpis' }, ...[['Lesson', D.vidDone ? 'Watched' : Math.round(D.vt / 87.7 * 100) + '%'], ['Practice', `${right} / ${n} correct`], ['Mini test', tested ? pct + '%' : 'Not taken']].map(([l, v]) => el('div', { class: 'card lp-kpi' }, el('small', {}, l), el('b', {}, v)))),
-        el('b', { class: 'lex' }, 'How secure is each idea?'),
-        ...[['Cells with special jobs', b1], ['Microorganisms', b2], ['Cell structure and models', b3]].map(([t, v]) => el('div', { class: 'lp-barrow' }, el('span', {}, t), el('div', { class: 'lp-track' }, el('i', { style: `width:${v}%;background:${col(v)}` })), el('b', {}, v + '%'))),
-        el('div', { class: 'lp-cta' }, el('span', {}, el('b', {}, 'That was one topic from Unit 3. Cambridge Stage 7 has 14 units.'), el('br'), el('span', {}, 'Carry on with topic 3.1 now – no sign-up – or create a free account to save your progress.')),
-          el('div', { class: 'btnrow', style: 'margin:0' }, el('button', { type: 'button', class: 'btn gold', id: 'demoGuest', onclick: startGuest }, 'Start learning now →'), el('a', { class: 'btn onblue', href: '#signup' }, 'Sign up free'))),
-        el('button', { type: 'button', class: 'lp-link', onclick: () => { Object.assign(D, demoInit()); vid = null; panel.innerHTML = ''; draw(); } }, 'Restart the demo')));
-    }
-    if (hand) draw();
+    courseDemo(G, demoHost, sub0);
     m.append(lpStats(G));
 
     // ---- the units of the chosen course ----
@@ -3283,15 +3177,17 @@
     // ---- how it works ----
     const step = (n, cls, t, d) => el('div', { class: 'card lift lp-how' }, el('span', { class: 'lp-num ' + cls }, String(n)), el('b', {}, t), el('p', { class: 'muted', style: 'margin:0' }, d));
     m.append(el('section', { class: 'lp-hows' }, el('div', { style: 'text-align:center' }, el('small', { class: 'lp-eyebrow gold' }, 'HOW IT WORKS'), el('h2', { style: 'margin:6px 0 0' }, 'Three steps to start')),
-      el('div', { class: 'lp-hgrid' }, step(1, 'b', 'Try it straight away', 'Open topic 3.1 – no account needed. Watch and practice; your progress is kept on this device.'),
-        step(2, 'g', 'Sign up free in a minute', 'Your name and email, your age and school year, then your country and school. A parent’s email is optional.'),
+      el('div', { class: 'lp-hgrid' }, step(1, 'b', 'Try it straight away', 'Choose a subject and stage above and open its first topic – no account needed. Watch and practice; your progress is kept on this device.'),
+        step(2, 'g', 'Create an account and choose a plan', 'Your name and email, your stage and subjects. A short placement quiz helps you pick the right stage. A parent’s email is optional.'),
         step(3, 'gr', 'Learn, keep your streak, pass the test', 'Lessons, practice and a Unit Test for every topic. Learn a little every day to grow your streak.')),
       el('div', { style: 'text-align:center' }, el('a', { class: 'btn gold', href: '#signup' }, 'Create a free account'))));
     m.append(faq());
   }
   function faq() {
-    const qa = [['Who is Camday for?', 'Learners aged about 7–14 following Cambridge Primary or Lower Secondary Science (Stages 3 to 9) or Mathematics (Stages 3 to 9), at an international or bilingual school or studying at home.'],
-      ['Do I need an account?', 'Not to try it: topic 3.1 is open to guests. A free account opens every lesson video of Unit 3 and its Core questions and saves your progress.'],
+    const qa = [['Who is Camday for?', 'Learners aged about 5–14 following Cambridge Primary or Lower Secondary Science, Mathematics or English (Stages 1 to 9), at an international or bilingual school or studying at home.'],
+      ['Do I need an account?', 'Not to look around: on this page you can open the first topic of any course – its lesson and practice. Every other lesson, the Unit Tests and the exam papers open when you create an account and choose a plan.'],
+      ['Which stage should I choose?', 'The stage your school year is studying. When you sign up you can take a short quiz on the stage before, per subject, and see which units are not secure yet.'],
+      ['Can I study more than one stage?', 'One learner account studies one stage at a time, in one, two or all three subjects. When at least 80% of its lessons are done and 80% of its Unit Tests are passed, you can move on to another stage.'],
       ['Is it a subscription?', 'No. You pay once for a subject or a whole stage. The course stays open as long as you study at least once a year. After 365 days without any study it closes, and you can buy it again.'],
       ['Will my parents know how I am doing?', 'If you add a parent’s email when you sign up (it is optional), we send them a short email when you finish a unit. You can add or remove it any time in Settings.'],
       ['How are Unit Tests marked?', 'Multiple-choice, diagram and data questions are marked automatically. Written answers are marked by the Camday teaching team; you get a notification when it is done.'],

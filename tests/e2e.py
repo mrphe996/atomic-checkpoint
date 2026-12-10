@@ -74,11 +74,10 @@ with sync_playwright() as p:
     go(pg, 'test'); ok(h(pg) == '#signin', '1f Unit Test needs an account when logged out')
 
     # ---------- 1g. guest mode ----------
-    go(pg, 'home'); pg.click('[data-step="practice"]'); pg.click('.lp-qb .lp-opt >> nth=2'); pg.wait_for_timeout(200)
-    ok('Correct' in pg.inner_text('.lp-fbbox'), '1f2 Visitors can answer demo questions on the home page without signing in')
-    pg.click('[data-step="test"]'); pg.click('#demoStartTest')
-    for i in [1, 2, 0]: pg.click(f'.lp-test .lp-opt >> nth={i}'); pg.click('#demoTNext'); pg.wait_for_timeout(150)
-    ok(pg.inner_text('#demoScore') == '100%', '1f3 Mini test in the demo box gives a score')
+    go(pg, 'home'); pg.wait_for_selector('#courseDemo video'); ok('media/mv/' in (pg.get_attribute('#courseDemo video', 'src') or ''), '1f1 The home demo plays the new lesson video')
+    pg.click('#courseDemo [data-step="practice"]'); pg.click('.lp-qopen .btn.primary >> nth=0'); pg.wait_for_timeout(200)
+    ok(pg.query_selector('.lp-fbbox') is not None, '1f2 Visitors can answer demo questions on the home page without signing in')
+    pg.click('#courseDemo [data-step="test"]'); ok(pg.query_selector('#courseDemo .lp-locked') is not None, '1f3 The Test step of the demo needs an account')
     pg.click('#heroGuest'); pg.wait_for_function("location.hash==='#v-3-1'"); pg.wait_for_timeout(400)
     ok(pg.evaluate('Core.S.guest') and pg.query_selector('#signUpLink') is not None, '1g Guest starts topic 3.1 straight away with a Sign-up button in the header')
     go(pg, 'ex-3-1'); ok(pg.query_selector('#guestWall') is None and 'part of the full' not in txt(pg), '1h Guest can practice 3.1')

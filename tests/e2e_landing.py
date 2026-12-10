@@ -8,7 +8,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1280, 'height': 900}, reduced_motion='reduce'); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1#welcome'); pg.wait_for_selector('#lpSel')
-    ok(pg.query_selector('#lpSel [data-sub="0"].on') and pg.query_selector('#lpSel [data-n="7"].on'), 'L1 Default: Science Stage 7 with the four-step demo')
+    ok(pg.query_selector('#lpSel [data-sub="0"].on') and pg.query_selector('#lpSel [data-n="7"].on'), 'L1 Default: Science Stage 7 with its real first lesson')
     pg.click('#lpSel [data-sub="10"]'); pg.wait_for_timeout(300); pg.click('#lpSel [data-n="5"]'); pg.wait_for_selector('#courseDemo .lp-body', timeout=15000)
     ok('Mathematics Stage 5' in pg.inner_text('#courseDemo .lp-bar'), 'L2 Choosing Mathematics + Stage 5 shows a real Stage 5 Maths lesson')
     pg.click('#courseDemo [data-step="practice"]'); pg.wait_for_selector('#courseDemo .lp-qopen')
