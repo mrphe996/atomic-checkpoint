@@ -36,6 +36,8 @@ with sync_playwright() as p:
     ok(pg.query_selector('.su-plan[data-plan="4"]') is not None and pg.query_selector('.su-plan[data-plan="5"]') is None, 'P6 Yes: the plan step is now Stage 4')
     pg.click('.su-plan[data-plan="14"]'); pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_selector('#arrivedBanner')
     ok('Stage 4 islands' in pg.inner_text('#arrivedBanner'), 'P7 First home page: congratulations on reaching the Stage 4 islands')
+    pg.wait_for_timeout(800); saved = pg.evaluate("(async()=>{const st=Core.cur(); const all=await Backend.loadAll ? null : null; const raw=Object.keys(localStorage).map(k=>localStorage.getItem(k)).find(v=>v&&v.includes('\"placement\"'));return raw?JSON.stringify(Object.values(JSON.parse(raw).progress||{}).map(p=>p.placement).filter(Boolean)[0]||null):null})()")
+    ok(saved and '"quiz_stage":4' in saved and '"14"' in saved and '"chose_stage":4' in saved, 'P17 The quiz results are kept with the new account (for staff in Admin)')
     pg.evaluate("location.hash='map'"); pg.wait_for_timeout(300); pg.evaluate("location.hash='home'"); pg.wait_for_timeout(500)
     ok(pg.query_selector('#arrivedBanner') is None, 'P8 The congratulations line shows once')
     to_stage(pg, 'pl2@example.com', 3, 360)

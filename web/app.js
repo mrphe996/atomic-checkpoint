@@ -3274,7 +3274,8 @@
     function placement() {
       const P = F.pl, lv = P.from, pv = lv - 1;
       window.scrollTo(0, 0);
-      const done = g => { F.pl = null; if (g !== F.stage) { F.stage = g; F.plan = null; F.pick = null; } next(); };
+      const done = g => { if (Object.keys(P.done || {}).length) F.plDone = { quiz_stage: pv, at: new Date().toISOString(), results: P.done };   // kept with the account once it exists
+        F.pl = null; if (g !== F.stage) { F.stage = g; F.plan = null; F.pick = null; } next(); };
       const backBtn = () => el('button', { class: 'btn ghost', type: 'button', onclick: () => { F.pl = null; draw(); } }, '← Back');
       const D = P.done = P.done || {}, any = Object.keys(D).length > 0, left = open(pv).filter(k => !D[k]);
       // the quiz runs in its own box over the page (X closes it at any time); the card behind keeps the subject list
@@ -3450,6 +3451,7 @@
             let paid = true; try { await Core.buy(courses, amount); } catch (x) { paid = false; }
             if (paid) { try { await Core.ensureOwnStage(); } catch (x) { } C = Core.C; st = Core.cur(); }
             if (!paid) { try { await Core.ensureOwnStage(true); } catch (x) { } C = Core.C; st = Core.cur(); }
+            if (F.plDone && st && st.id) Backend.saveProgress(st.id, 'placement', Object.assign({ chose_stage: lv }, F.plDone)).catch(() => { });   // placement quiz results, shown to staff in Admin › Users
             toast(paid ? `Welcome to Camday! You are enrolled in ${all ? 'the whole of Stage ' + lv : courses.map(SUBJ_NAME).join(' and ') + ' Stage ' + lv}.` : (hadGuest ? 'Account created – your guest progress is saved! ' : 'Account created! ') + `You are on the free plan: Unit ${Core.FREE_UNIT} is open.`);
             UI.arrived = F.stage; confetti(); go('home');
           } catch (x) { e.textContent = errText(x); b.disabled = false; if (x && x.code === 'email_taken') { F.step = 1; draw(); } }
