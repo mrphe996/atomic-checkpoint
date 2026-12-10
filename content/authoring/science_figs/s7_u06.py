@@ -1,0 +1,109 @@
+# -*- coding: utf-8 -*-
+"""Science Stage 7 Unit 6 Materials and Their Structure – question pictures (Dec 2026).
+Particle boxes carry letters (A, B, C) when the question asks which state it is; the Periodic Table is 'plain' (no metal colours,
+no key) when the question asks about metals, groups or periods; temperatures are a number line with the melting and boiling points."""
+from science_figs.s7_u01 import CARD, BARS
+
+
+def PART(*boxes):
+    return {"kind": "particles", "boxes": [dict({"state": st}, **({"label": lb} if lb else {})) for st, lb in boxes]}
+
+
+def MATTER(*boxes, title=None):
+    o = {"kind": "sciMatter", "boxes": [{"t": t, "kind": k} for k, t in boxes]}
+    if title: o["title"] = title
+    return o
+
+
+def PT(*mark, plain=True):
+    o = {"kind": "sciPeriodic", "plain": plain}
+    if mark: o["mark"] = list(mark)
+    return o
+
+
+def TEMPS(mp, bp, at=None, lo=None, hi=None):
+    lo = lo if lo is not None else min(mp, at if at is not None else mp) - 40
+    hi = hi if hi is not None else max(bp, at if at is not None else bp) + 40
+    marks = [[mp, f"melting point {mp} °C"], [bp, f"boiling point {bp} °C"]] + ([[at, f"the temperature: {at} °C", "#D64545"]] if at is not None else [])
+    raw = (hi - lo) / 8; step = next(m * 10 ** e for e in range(-1, 5) for m in (1, 2, 5) if m * 10 ** e >= raw)
+    lo, hi = step * (lo // step), -step * (-hi // step)
+    return {"kind": "sciTempScale", "min": lo, "max": hi, "step": step, "marks": marks}
+
+
+S3L = PART(("solid", "A"), ("liquid", "B"), ("gas", "C"))
+S3N = PART(("solid", "solid"), ("liquid", "liquid"), ("gas", "gas"))
+SYR = PART(("gas", "air in a syringe"), ("liquid", "water in a syringe"))
+HEAT = {"kind": "linegraph", "x": {"min": 0, "max": 18, "step": 2, "label": "Time (min)"}, "y": {"min": -20, "max": 120, "step": 20, "label": "Temperature (°C)"},
+        "series": [{"pts": [[0, -20], [2, 0], [6, 0], [10, 100], [16, 100], [18, 120]]}]}
+WAX = {"kind": "linegraph", "x": {"min": 0, "max": 12, "step": 2, "label": "Time (min)"}, "y": {"min": 0, "max": 100, "step": 20, "label": "Temperature (°C)"},
+       "series": [{"pts": [[0, 20], [3, 60], [8, 60], [12, 90]]}]}
+GLASS = {"kind": "sciGlass"}
+AM = MATTER(("atoms", "A"), ("mol", "B"))
+ELEM = MATTER(("atoms", "element (atoms)"), ("mol", "element (molecules)"), ("compound", "compound"))
+CMP = MATTER(("mol", "hydrogen (H₂)"), ("mol", "oxygen (O₂)"), ("compound", "water (H₂O)"))
+FES = {"kind": "sciMatter", "boxes": [{"t": "iron and sulfur mixed", "kind": "mixel", "a": "#8A97A8", "c": "#F3D34A"}, {"t": "iron sulfide", "kind": "compound1", "a": "#F3D34A", "b": "#8A97A8"}]}
+ALLOY = {"kind": "sciAlloy"}
+SEALED = {"kind": "flaskbalance", "bung": True, "reading": "?"}
+OPEN = {"kind": "flaskbalance", "cotton": False, "reading": "?"}
+AIR = {"kind": "pie", "labels": ["nitrogen 78%", "oxygen 21%", "other gases 1%"], "values": [78, 21, 1]}
+LETTERS4 = MATTER(("atoms", "A"), ("mol", "B"), ("compound", "C"), ("mixture", "D"))
+
+FIGS = {}
+for ids, f in [
+    # 6.1 Solids, liquids and gases
+    ("u6s1r1 u6s1r2 s7u06s1f1 s7u06s1f2 s7u06s1f3 u6s1p01 u6s1p02 u6s1p04 u6s1p05 u6s1p07 u6s1p13 u6s1p15 u6s1p16 u6s1p18 u6s1a2", S3L),
+    ("u6s1r3 v2_s7u06_6_1_01 u6s1p14 u6s1p23 u6s1a4 s7u06s1a1 u6s1r6 u6s1p11 u6s1a3 s7u06s1a3 s7u06s1m1", S3N),
+    ("u6s1a1", PART(("gas", "perfume particles in the air"))),
+    ("s7u06s1a2", PART(("gas", "warm room"), ("gas", "cold room"))),
+    ("u6s1a5", PART(("gas", "a gas in a box"))),
+    ("u6s1r8 s7u06s1f4", CARD("magnifier", "Pollen grains in water, seen through a microscope")),
+    ("u6s1p10", CARD("magnifier", "Tiny grains jiggling in water")),
+    ("s7u06s1h01", CARD("magnifier", "Dry sand poured into a jar")),
+    ("u6s1a2", PART(("liquid", "water"), ("gas", "steam"))),
+    # 6.2 Changes of state
+    ("u6s2r1 u6s2r2 u6s2r4 s7u06s2f1 s7u06s2f5 u6s2p07 u6s2p08 u6s2p14 u6s2p18 s7u06s2m2 u6s2p09 u6s2p17", S3L),
+    ("u6s2r8 s7u06s2m1 u6s2a4 u6s2p15", HEAT),
+    ("s7u06s2a2", WAX),
+    ("u6s2r7 s7u06s2a3 s7u06s2h02", GLASS),
+    ("u6s2r5 u6s2p10", {"kind": "heating", "thermometer": True}),
+    ("u6s2p11", TEMPS(-39, 357, 20, -100, 400)), ("u6s2p12", TEMPS(801, 1413, 20, 0, 1600)), ("u6s2p23", TEMPS(-7, 59, None, -40, 100)), ("u6s2a3", TEMPS(-218, -183, -200, -230, -170)),
+    ("s7u06s2a1 u6s2p06", CARD("sun", "Wet washing drying on a cool, windy day")),
+    ("u6s2a2", CARD("thermo", "Sweat drying on skin")),
+    # 6.3 Elements, atoms and molecules
+    ("u6s3r1 u6s3r6 s7u06s3m1 u6s3p24 u6s3p07 s7u06s3a3 u6s3a2", ELEM),
+    ("u6s3r8", CMP), ("s7u06s3f1", AM),
+    ("v2_s7u06_6_3_03", MATTER(("mol", "oxygen gas, O₂"))), ("s7u06s3a1 u6s3a1", MATTER(("mol", "oxygen, O₂"), ("atoms", "?"))),
+    ("u6s3p09", ALLOY), ("u6s3r3 u6s3p18 s7u06s3m2", PT(plain=False)),
+    ("u6s3a4", {"kind": "animalcell"}), ("u6s3p08", MATTER(("mol", "N₂"))),
+    # 6.4 The Periodic Table
+    ("u6s4r2 u6s4r3 u6s4p01 s7u06s4f1 s7u06s4f3 s7u06s4f5 u6s4p06 u6s4p09 u6s4p11 u6s4p15 u6s4p18 v2_s7u06_6_4_04 u6s4r6 s7u06s4a3 u6s4a4 s7u06s4m2 s7u06s4f2 u6s4p02 u6s4p14", PT()),
+    ("u6s4r4", PT("Mg", "Ca")), ("u6s4r8", PT("Ca")), ("s7u06s4f4", PT("Mg")), ("s7u06s4a1", PT("Li", "K")), ("u6s4a2", PT("Ca", "Sr")),
+    ("u6s4p07", CARD("plug", "Copper wires inside a cable")), ("u6s4p13", CARD("bolt", "Graphite (carbon) in a pencil")),
+    # 6.5 Compounds
+    ("u6s5r1 u6s5r6 u6s5p06 s7u06s5m1 u6s5p14", CMP), ("u6s5r3 v2_s7u06_6_5_05", MATTER(("atoms", "sodium (metal)"), ("mol", "chlorine (gas)"), ("compound1", "sodium chloride"))),
+    ("u6s5r5 u6s5p15", SEALED), ("u6s5p16", CARD("flame", "A burning candle")), ("s7u06s5a1 s7u06s5a2 u6s5a2 u6s5a5", OPEN),
+    ("u6s5r4 s7u06s5f4", MATTER(("atoms", "carbon"), ("mol", "oxygen"), ("compound", "carbon dioxide"))),
+    ("u6s5p08", MATTER(("atoms", "magnesium 12 g"), ("mol", "oxygen 8 g"), ("compound1", "magnesium oxide ?"))),
+    ("u6s5p09 u6s5p21 s7u06s5a3 u6s5p22 s7u06s5f5", FES),
+    ("u6s5a3", MATTER(("compound1", "CO"), ("compound", "CO₂"))),
+    ("u6s5p03", CARD("thermo", "Dry ice: solid carbon dioxide at −78 °C")),
+    # 6.6 Mixtures
+    ("u6s6r1 u6s6r5 u6s6p11 u6s6p18 s7u06s6a3 s7u06s6h01 u6s6p08", FES), ("s7u06s6a2", MATTER(("atoms", "helium"), ("atoms", "neon"), ("mixel", "helium + neon"))),
+    ("u6s6r4 u6s6r6 u6s6p01 u6s6p03 u6s6p14 s7u06s6a1 u6s6a1 u6s6a2 u6s6a3 s7u06s6f1 s7u06s6f2", ALLOY),
+    ("u6s6p17", AIR), ("u6s6p21", {"kind": "evaporation"}), ("u6s6p12", PART(("mixture", "sugar water"))),
+    ("u6s6r8 u6s6p23 u6s6a4 u6s6p07", TEMPS(0, 100, None, -20, 120)),
+]:
+    for i in ids.split(): FIGS[i] = f
+
+for ids, f in [   # Unit Tests A and B
+    ("s7u06v3Aq01 s7u06v3Aq02 s7u06v3Bq01 s7u06v3Bq02", S3L), ("s7u06v3Aq03", GLASS), ("s7u06v3Aq04", CARD("scales", "A bag of nails labelled 'Fe'")),
+    ("s7u06v3Aq06 s7u06v3Bq06", PT()), ("s7u06v3Aq08 s7u06v3Aq25", ALLOY),
+    ("s7u06v3Aq15 s7u06v3Aq16 s7u06v3Aq17", SEALED), ("s7u06v3Aq18 s7u06v3Aq19 s7u06v3Aq20 s7u06v3Bq23", FES),
+    ("s7u06v3Aq21", PART(("gas", "balloon before"), ("gas", "balloon after the freezer"))), ("s7u06v3Aq22 s7u06v3Bq25", S3N),
+    ("s7u06v3Aq23", CMP), ("s7u06v3Bq03", CARD("sun", "A puddle drying on a warm day")),
+    ("s7u06v3Bq08", PART(("mixture", "sea water"))),
+    ("s7u06v3Bq15 s7u06v3Bq16 s7u06v3Bq17", {"kind": "sciDiffuse", "stage": 0.5}),
+    ("s7u06v3Bq18 s7u06v3Bq19", CARD("scales", "Ice in a sealed bag on a balance")), ("s7u06v3Bq20", PART(("solid", "ice"), ("liquid", "water"))),
+    ("s7u06v3Bq21", PT()), ("s7u06v3Bq24", CARD("magnifier", "Smoke particles seen through a microscope")),
+]:
+    for i in ids.split(): FIGS[i] = f

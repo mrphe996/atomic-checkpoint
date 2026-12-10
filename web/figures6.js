@@ -407,17 +407,17 @@
     if (o.title) s += T(240, 34, o.title, { size: 15, bold: true });
     return { svg: W(s), a: {} };
   };
-  // a simplified Periodic Table: metals / non-metals, o.mark = [symbol] highlighted, o.group / o.period highlighted
+  // a simplified Periodic Table: metals / non-metals, o.mark = [symbol] highlighted, o.group / o.period highlighted; o.plain: one colour and no key (when the question asks about metals, groups or periods)
   const PT = ['H,,,,,,,,,,,,,,,,,He', 'Li,Be,,,,,,,,,,,B,C,N,O,F,Ne', 'Na,Mg,,,,,,,,,,,Al,Si,P,S,Cl,Ar', 'K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr', 'Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe'].map(r => r.split(','));
   const NONMETAL = 'H,He,B,C,N,O,F,Ne,Si,P,S,Cl,Ar,Ge,As,Se,Br,Kr,Sb,Te,I,Xe'.split(',');
   F.sciPeriodic = (o = {}) => {
     const cw = 25.5, ch = 38, x0 = 11, y0 = 52, mark = o.mark || [];
     let s = T(240, 26, o.title || 'The Periodic Table (first five periods)', { size: 15, bold: true });
     PT.forEach((row, p) => row.forEach((e, g) => { if (!e) return; const x = x0 + g * cw, y = y0 + p * ch, nm = NONMETAL.includes(e), hi = mark.includes(e) || o.group === g + 1 || o.period === p + 1;
-      s += `<rect x="${x}" y="${y}" width="${cw - 2}" height="${ch - 3}" rx="3" fill="${hi ? GOLD : nm ? '#E3F2E1' : '#DCE8FB'}" stroke="${hi ? ORANGE : '#9FB3CC'}" stroke-width="${hi ? 2 : 1}"/>` + T(x + cw / 2 - 1, y + ch / 2 + 3, e, { size: 11, bold: true }); }));
+      s += `<rect x="${x}" y="${y}" width="${cw - 2}" height="${ch - 3}" rx="3" fill="${hi ? GOLD : nm && !o.plain ? '#E3F2E1' : '#DCE8FB'}" stroke="${hi ? ORANGE : '#9FB3CC'}" stroke-width="${hi ? 2 : 1}"/>` + T(x + cw / 2 - 1, y + ch / 2 + 3, e, { size: 11, bold: true }); }));
     for (let g = 1; g <= 18; g++) s += T(x0 + (g - 0.5) * cw - 1, y0 - 6, g, { size: 8, fill: GREY });
     for (let p = 1; p <= 5; p++) s += T(x0 - 4, y0 + (p - 0.5) * ch + 3, p, { size: 8, fill: GREY, anchor: 'end' });
-    s += `<rect x="60" y="${y0 + 5 * ch + 14}" width="16" height="12" fill="#DCE8FB" stroke="#9FB3CC"/>` + T(82, y0 + 5 * ch + 24, 'metals', { size: 12, anchor: 'start' })
+    if (!o.plain) s += `<rect x="60" y="${y0 + 5 * ch + 14}" width="16" height="12" fill="#DCE8FB" stroke="#9FB3CC"/>` + T(82, y0 + 5 * ch + 24, 'metals', { size: 12, anchor: 'start' })
       + `<rect x="170" y="${y0 + 5 * ch + 14}" width="16" height="12" fill="#E3F2E1" stroke="#9FB3CC"/>` + T(192, y0 + 5 * ch + 24, 'non-metals', { size: 12, anchor: 'start' })
       + T(300, y0 + 5 * ch + 24, 'columns = groups · rows = periods', { size: 11, fill: GREY, anchor: 'start' });
     return { svg: W(s), a: {} };
@@ -732,6 +732,17 @@
       s += `<circle cx="${x}" cy="${y}" r="${R}" fill="#fff" stroke="#C9D4E3" stroke-width="1.5"/>` + (d ? `<g transform="translate(${x} ${y}) scale(${k.toFixed(2)})">${d()}</g>` : T(x, y + 8, n.t === '?' ? '?' : '', { size: 26, bold: true, fill: BLUE }));
       if (n.t && !(n.t === '?' && !d)) s += T(x, y + R + 14, n.t, { size: 12.5, bold: true }); });
     return { svg: W(s), a: {} };
+  };
+
+  // a temperature scale (vertical) with labelled marks: o.min, o.max, o.marks = [[°C, text, colour?]]; o.step for the numbers; no states are shown
+  F.sciTempScale = (o = {}) => {
+    const mn = o.min, mx = o.max, y0 = 290, y1 = 30, Y = v => y0 - (v - mn) / (mx - mn) * (y0 - y1), st = o.step || (mx - mn) / 10;
+    let s = `<rect x="150" y="${y1 - 10}" width="22" height="${y0 - y1 + 20}" rx="11" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+    for (let v = Math.ceil(mn / st) * st; v <= mx + 1e-9; v += st) s += `<path d="M150 ${Y(v)} h-10" stroke="${INK}" stroke-width="1.5"/>` + T(134, Y(v) + 4, String(Math.round(v)).replace('-', '−'), { size: 11, anchor: 'end', fill: GREY });
+    const M = (o.marks || []).map(([v, t, c]) => ({ v, t, c, y: Y(v) })).sort((a, b) => b.y - a.y);
+    M.forEach((m, i) => { if (i && m.y > M[i - 1].ty - 20) m.ty = M[i - 1].ty - 20; else m.ty = m.y; });
+    M.forEach(m => { s += `<path d="M172 ${m.y} H196 L214 ${m.ty} H226" fill="none" stroke="${m.c || BLUE}" stroke-width="2"/><circle cx="172" cy="${m.y}" r="4" fill="${m.c || BLUE}"/>` + T(232, m.ty + 4, m.t.replace('-', '−'), { size: 13, bold: true, anchor: 'start', fill: m.c || INK }); });
+    return { svg: W(s + T(161, 312, '°C', { size: 12, fill: GREY })), a: {} };
   };
 
 })();
