@@ -415,3 +415,104 @@ NOTES[(10, "10.4")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): bars and rectangles for the given value in a two-variable equation, function machines for
+# y = … at a given x, the two given points on a grid (no line through them, so nothing can be read off), and double number
+# lines for speeds and rates ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+from maths_notes_v4.s8_u02 import MACH
+from maths_notes_v4.s9_u09 import OPS
+
+
+def PTS(*pts):
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return {"kind": "coord", "x": [min(-1, min(xs) - 1), max(xs) + 2], "y": [min(-1, min(ys) - 1), max(ys) + 2], "points": [{"x": a, "y": b, "l": f"({a}, {b})".replace("-", "−")} for a, b in pts]}
+
+
+def DNL(top, bot, names, mx=None):
+    return {"kind": "dnl", "max": mx or max(v for v, _ in top) * 1.1, "top": top, "bot": bot, "names": names}
+
+
+num = lambda t: float(t.replace("−", "-"))
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^x \+ y = (\d+), x = (\d+)\. y\?$", p)
+    if m: return {"kind": "bars", "rows": [{"label": "", "segs": [{"t": f"x = {m[2]}", "w": int(m[2])}, {"t": "y = ?", "w": int(m[1]) - int(m[2]), "c": 1}], "total": m[1]}]}
+    m = _re.match(r"^xy = (\d+)(?:, x = |: the value of y when x = )([\d.]+)\.? ?y?\?$", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3], [0, 3]], "s": [f"x = {m[2]}", "y = ?", "", ""], "right": [0, 1, 2, 3], "note": f"area xy = {m[1]}"}
+    m = _re.match(r"^(\d)([a-z]) \+ (\d)([a-z]) = (\d+), \2 = (\d+)\. \4\?$", p) or _re.match(r"^(\d)([a-z]) \+ (\d)([a-z]) = (\d+), (\d+)\. ", p)
+    m2 = _re.match(r"^(\d)([a-z]) \+ (\d)([a-z]) = (\d+), ([a-z]) = (\d+)\. ([a-z])\?$", p)
+    if m2:
+        k1, v1, k2, v2, tot, gv, g = int(m2[1]), m2[2], int(m2[3]), m2[4], m2[5], m2[6], m2[7]
+        known, kk, other, ko = (v1, k1, v2, k2) if gv == v1 else (v2, k2, v1, k1)
+        return {"kind": "bars", "rows": [{"label": f"{kk}{known} + {ko}{other}", "segs": [{"t": g, "w": 1}] * kk + [{"t": other, "w": 1, "c": 1}] * ko, "total": tot}], "note": f"{known} = {g}"}
+    m = _re.match(r"^y = (.+) at x = (−?[\d.]+)\?$", p)
+    if m:
+        e = m[1].replace(" ", ""); ops = OPS(e) or {"5−x": ["× −1", "+ 5"], "x²−2x": None, "12/x": ["12 ÷ x"]}.get(e)
+        mm = _re.fullmatch(r"x\+(\d+)", e)
+        if mm: ops = [f"+ {mm[1]}"]
+        if ops: return MACH(m[2], ops, "y")
+    m = _re.match(r"^(?:Is )?\((−?\d+), (−?\d+)\) (?:a solution of|on|solves) ", p)
+    if m: return PTS((int(num(m[1])), int(num(m[2]))))
+    m = _re.match(r"^Gradient through \((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)\?$", p) or _re.match(r"^Line through \((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)\. y = \?$", p)
+    if m: return PTS((int(num(m[1])), int(num(m[2]))), (int(num(m[3])), int(num(m[4]))))
+    m = _re.match(r"^(\d+(?:\.\d+)?) (km|m) in (\d+) (min|s|h)\. Speed", p)
+    if m:
+        d, u, t, tu = float(m[1]), m[2], float(m[3]), m[4]
+        one = {"min": 60, "s": 1, "h": 1}[tu]; T = one if tu == "min" else 1
+        if tu == "min": return DNL([[0, "0"], [t, f"{m[1]} {u}"], [60, "?"]], [[0, "0"], [t, f"{m[3]} min"], [60, "60 min"]], ["distance", "time"], 66)
+        return DNL([[0, "0"], [1, "?"], [t, f"{m[1]} {u}"]], [[0, "0"], [1, f"1 {tu}"], [t, f"{m[3]} {tu}"]], ["distance", "time"])
+    m = _re.match(r"^Tank fills (\d+) L/min\. Time for (\d+) L", p)
+    if m: return DNL([[0, "0"], [1, f"{m[1]} L"], [int(m[2]) / int(m[1]), f"{m[2]} L"]], [[0, "0"], [1, "1 min"], [int(m[2]) / int(m[1]), "?"]], ["water", "time"])
+    m = _re.match(r"^d = (\d+)t(?: \(m, s\))?\.? (?:d )?at t = (\d+)\?$", p)
+    if m: return MACH(m[2], [f"× {m[1]}"], "d")
+    m = _re.match(r"^(?:Gradient|Intercept) of ([^=]+) = ([^?]+)\?$", p) or _re.match(r"^([^=:]+) = ([^:]+): [xy]-intercept\?$", p)
+    if m and m[1].strip() != "y":
+        from maths_notes_v4.s9_u04 import SIDES
+        return SIDES(("left side", m[1].strip(), None), ("right side", m[2].strip(), None))
+    return None
+
+
+AMARA = {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "time (minutes)"}, "y": {"min": 0, "max": 12, "step": 2, "label": "distance from home (km)"},
+         "series": [{"pts": [[0, 0], [20, 10], [30, 10], [60, 0]]}]}
+add_figs(NOTES, {
+    "m9u10s4p05": AMARA, "m9u10s4p06": AMARA, "m9u10s4r03": AMARA, "m9u10s4r07": AMARA, "m9u10s4m03": AMARA,
+    "m9u10s1p02": {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3], [0, 3]], "s": ["6 cm", "?", "", ""], "right": [0, 1, 2, 3], "note": "area 48 cm²"},
+    "m9u10s1p03": {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3], [0, 3]], "s": ["l", "w", "", ""], "right": [0, 1, 2, 3], "note": "perimeter 40"},
+    "m9u10s1p06": {"kind": "bars", "rows": [{"label": "spend $18", "segs": [{"t": "$3", "w": 1}] * 4 + [{"t": "apples at $1.50", "w": 3, "c": 1}], "total": "$18"}]},
+    "m9u10s1p05": PTS((1, 12), (2, 6), (3, 4)), "m9u10s3p06": {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 1.5]], "s": ["6 m", "0.5 m", ""], "right": [1]},
+    "m9u10s3a02": PTS((5, 9)), "m9u10s3p05": PTS((1, 8)), "m9u10s4r05": PTS((0, 0), (5, 12)), "m9u10s4p02": PTS((0, 5), (4, 25)), "m9u10s4p03": PTS((0, 5), (4, 25)),
+    "m9u10s4p08": DNL([[0, "0"], [1, "25 L"], [6, "150 L"]], [[0, "0"], [1, "1 min"], [6, "?"]], ["water let out", "time"]),
+    "m9u10s4m05": DNL([[0, "0"], [1, "10 L"], [3, "?"]], [[0, "0"], [1, "1 min"], [3, "3 min"]], ["volume", "time"]),
+    "m9u10s4a01": DNL([[0, "0"], [1, "72 km"]], [[0, "0"], [1, "1 hour"]], ["distance", "time"]),
+    "m9u10s4a03": DNL([[0, "20%"], [45, "80%"], [60, "100%"]], [[0, "0 min"], [45, "45 min"], [60, "?"]], ["charge", "time"], 66),
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    m = _re.search(r"gradient of the line ([^=]+) = ([^.]+?)\.$", p) or _re.search(r"line ([^=]+) = (\d+) crosses", p) or _re.search(r"Rearrange ([^=]+) = (\d+) into", p) or _re.search(r"where ([^=]+) = (\d+) crosses", p) or _re.search(r"made by the line ([^=]+) = (\d+) and", p)
+    if m and m[1].strip() != "y":
+        from maths_notes_v4.s9_u04 import SIDES
+        return SIDES(("left side", m[1].strip(), None), ("right side", m[2].strip(), None))
+    m = _re.search(r"line through \((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)", p)
+    if m: return PTS((int(num(m[1])), int(num(m[2]))), (int(num(m[3])), int(num(m[4]))))
+    m = _re.search(r"point \((−?\d+), (−?\d+)\) (?:lies )?on the line", p) or _re.search(r"Is the point \((−?\d+), (−?\d+)\) on", p)
+    if m: return PTS((int(num(m[1])), int(num(m[2]))))
+    m = _re.search(r"using the points \((−?\d+), (−?\d+)\), \((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)", p)
+    if m: return PTS(*[(int(num(m[i])), int(num(m[i + 1]))) for i in (1, 3, 5)])
+    m = _re.search(r"towns (\d+) km apart at (\d+) km/h and (\d+) km/h", p)
+    if m: return {"kind": "bars", "rows": [{"label": "each hour", "segs": [{"t": f"{m[2]} km", "w": int(m[2]) / 20}, {"t": f"{m[3]} km", "w": int(m[3]) / 20, "c": 1}]}, {"label": "gap", "segs": [{"t": f"{m[1]} km", "w": int(m[1]) / 20}]}]}
+    m = _re.search(r"travels (\d+) km in 1 hour then (\d+) km in the next (\d+) hours", p)
+    if m: return {"kind": "bars", "rows": [{"label": "distance", "segs": [{"t": f"{m[1]} km", "w": 3}, {"t": f"{m[2]} km", "w": 2, "c": 1}]}, {"label": "time", "segs": [{"t": "1 h", "w": 1.5}, {"t": f"{m[3]} h", "w": 3, "c": 1}]}]}
+    m = _re.search(r"A taxi charges \$(\d+) plus \$(\d+) per km", p)
+    if m: return {"kind": "bars", "rows": [{"label": "cost", "segs": [{"t": f"${m[1]}", "w": 1.5, "c": 1}, {"t": f"${m[2]} for each km", "w": 5}]}]}
+    if "distance–time graph has a horizontal section" in p: return AMARA
+    return _pic(q)
+
+
+test_pic = _tpic
