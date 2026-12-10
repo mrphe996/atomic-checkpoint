@@ -513,3 +513,90 @@ NOTES[(15, "15.5")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): the lesson's own data (the 9A/9B frequency polygons, the ice-cream scatter graph with its
+# line of best fit, the Hawks/Owls back-to-back stem-and-leaf diagram) for the questions about them, the class on a number
+# line for midpoints, and the grouped table a question gives ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+POLYS = LG({"min": 0, "max": 40, "step": 5, "label": "Time (minutes)"}, {"min": 0, "max": 14, "step": 2, "label": "Frequency"},
+           [{"pts": [[5, 4], [15, 12], [25, 9], [35, 3]], "label": "9A"}, {"pts": [[5, 9], [15, 11], [25, 6], [35, 2]], "dash": True, "label": "9B"}])
+ICE = LG({"min": 15, "max": 35, "step": 5, "label": "Temperature (°C)"}, {"min": 0, "max": 120, "step": 20, "label": "Ice creams sold"},
+         [{"pts": [[18, 22], [20, 30], [22, 41], [24, 45], [25, 58], [27, 62], [28, 75], [30, 80], [32, 95], [33, 101]], "line": False}, {"pts": [[16, 12], [34, 106]], "dots": False, "dash": True}])
+TEAMS = SL([3, 4, 5, 6], [[4, 8], [1, 3, 5, 6, 9], [0, 2, 7], [1, 4]], "Key: Hawks 5 | 0 = 50; Owls 2 | 4 = 42 (leaf | stem)", left=[[2, 6, 9], [0, 1, 2, 4, 7], [3, 5, 8], [0]], titles=["Owls", "Hawks"])
+CARDS = lambda *t: {"kind": "sciCards", "cards": [{"icon": i, "t": x} for i, x in t]}
+
+
+def CLASS(lo, hi):
+    k = 10 if any("." in str(v) for v in (lo, hi)) else 1; a, b = round(float(lo) * k), round(float(hi) * k)
+    return {"kind": "numline", "min": a, "max": b, "bare": True, "ticks": [[a, str(lo)], [(a + b) // 2 if (a + b) % 2 == 0 else (a + b) / 2, ""], [b, str(hi)]]}
+
+
+def TABLE(classes, freqs, head="class"):
+    return {"kind": "ctable", "cols": [head] + classes, "rows": [["frequency"] + [str(f) for f in freqs]]}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^(?:Midpoint of(?: the discrete class)?|Masses|Class) ([\d.]+) ?(?:≤ [a-z] < |–)([\d.]+)", p)
+    if m: return CLASS(m[1], m[2])
+    if _re.search(r"9A|9B|journey-time polygons|two bar charts", p): return POLYS
+    m = _re.match(r"^Polygon points (.+)\. Total frequency", p)
+    if m:
+        pts = [[int(a), int(b)] for a, b in _re.findall(r"\((\d+), (\d+)\)", m[1])]
+        return LG({"min": 0, "max": 40, "step": 5, "label": "x"}, {"min": 0, "max": 8, "step": 1, "label": "frequency"}, [{"pts": pts}])
+    if _re.search(r"Hawks|Owls|Left-side leaves|back-to-back diagram|both sets have 12", p): return TEAMS
+    if _re.search(r"ice-cream|°C\)|Line through \(16, 12\) and \(34, 106\)|at 5 °C gives a negative", p): return ICE
+    m = _re.match(r"^Midpoints ([\d, ]+); frequencies ([\d, ]+)\.", p) or _re.match(r"^Midpoints ([\d, ]+); f ([\d, ]+)\.", p)
+    if m: return TABLE(m[1].split(", "), m[2].split(", "), "midpoint")
+    m = _re.match(r"^Classes (0–10, 10–20, 20–30) with f ([\d, ]+)\.", p)
+    if m: return TABLE(m[1].split(", "), m[2].split(", "))
+    m = _re.match(r"^(?:Heights|Times) (.+?)\. Estimated", p)
+    if m:
+        cl = _re.findall(r"(\d+–\d+) \(f (\d+)\)", m[1])
+        if cl: return TABLE([c for c, _ in cl], [f for _, f in cl])
+    m = _re.match(r"^Frequencies ([\d, ]+)\.", p)
+    if m: fs = m[1].split(", "); return TABLE([f"class {i + 1}" for i in range(len(fs))], fs)
+    m = _re.match(r"^([A-Z][\w -]+) and ([\w -]+):$", p) or _re.match(r"^(Practice time|Speed|Eye colour) and ([\w ()]+):$", p)
+    if m: return CARDS(("", m[1]), ("", m[2]))
+    return None
+
+
+add_figs(NOTES, {
+    "m9u15s1p07": LG({"min": 0, "max": 60, "step": 10, "label": "x"}, {"min": 0, "max": 8, "step": 1, "label": "frequency"}, [{"pts": [[45, 6]], "line": False}]),
+    "m9u15s2r08": ICE, "m9u15s2p06": CARDS(("book", "hours of revision"), ("", "test mark")), "m9u15s2p07": CARDS(("book", "hours of revision"), ("", "test mark")),
+    "m9u15s2a01": {"kind": "coord", "x": [0, 12], "y": [0, 80], "sy": 10, "points": [{"x": 2, "y": 30, "l": "(2, 30)"}, {"x": 10, "y": 70, "l": "(10, 70)"}]},
+    "m9u15s3m01": TEAMS, "m9u15s3r06": TEAMS, "m9u15s3p03": TEAMS, "m9u15s3p04": TEAMS, "m9u15s3p08": TEAMS, "m9u15s3a02": TEAMS,
+    "m9u15s1p03": LG({"min": 0, "max": 40, "step": 5, "label": "x"}, {"min": 0, "max": 8, "step": 1, "label": "frequency"}, [{"pts": [[5, 3], [15, 7], [25, 6], [35, 4]]}]),
+    "m9u15s4r06": TABLE(["0–10", "10–20", "20–30"], [7, 8, 5]), "m9u15s4r07": TABLE(["0–10", "10–20", "20–30"], [7, 8, 5]),
+    "m9u15s4p02": TABLE(["150–160", "160–170", "170–180"], [3, 9, 8]), "m9u15s4p05": TABLE(["0–20", "20–40", "40–60"], [10, 15, 5]), "m9u15s4p06": TABLE(["0–20", "20–40", "40–60"], [10, 15, 5]),
+    "m9u15s3m02": CLASS(32, 60), "m9u15s3m03": {"kind": "bars", "rows": [{"label": "in order", "segs": [{"t": v, "w": 1} for v in ("41", "43", "45")]}]},
+    "m9u15s3m05": {"kind": "bars", "rows": [{"label": "in order", "segs": [{"t": v, "w": 1} for v in ("10", "20", "30", "40")]}]},
+    "m9u15s4r04": {"kind": "bars", "rows": [{"label": "25 values in order", "segs": [{"t": "", "w": 1}] * 25}]}, "m9u15s4m05": {"kind": "bars", "rows": [{"label": "40 values in order", "segs": [{"t": "", "w": 1}] * 40}]},
+    "m9u15s2m05": {"kind": "machine", "inp": "15", "ops": ["× 2", "+ 10"], "out": "y"}, "m9u15s4a01": TABLE(["0–10", "10–20"], ["x", "14"]), "m9u15s4p07": CARDS(("", "Group A: mean 25, range 60"), ("", "Group B: mean 28, range 30")),
+    "m9u15s4r08": CLASS(40, 90), "m9u15s4m06": CLASS(0, 50), "m9u15s4m01": CLASS(30, 40),
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    m = _re.search(r"midpoint of the class (\d+) ≤ x < (\d+)", p) or _re.search(r"for the class (\d+) ≤ [a-z] < (\d+)", p)
+    if m: return CLASS(m[1], m[2])
+    m = _re.search(r"(?:these times in seconds|test marks): ([\d, ]+)\.", p)
+    if m: return {"kind": "bars", "rows": [{"label": "values", "segs": [{"t": v, "w": 1} for v in m[1].split(", ")]}]}
+    m = _re.search(r"pie chart shows (\d+) people\. The sector for '(\w+)' is (\d+)°", p)
+    if m: return {"kind": "pie", "labels": [m[2], "others"], "values": [int(m[3]), 360 - int(m[3])]}
+    m = _re.search(r"equation y = (\d+)x \+ (\d+)\. Estimate y when x = (\d+)", p)
+    if m: return {"kind": "machine", "inp": m[3], "ops": [f"× {m[1]}", f"+ {m[2]}"], "out": "y"}
+    m = _re.search(r"passes through \((\d+), (\d+)\) and \((\d+), (\d+)\)", p)
+    if m:
+        a, b, c, d = map(int, m.groups())
+        return {"kind": "coord", "x": [0, c + 2], "y": [0, d + 10], "sy": 10, "points": [{"x": a, "y": b, "l": f"({a}, {b})"}, {"x": c, "y": d, "l": f"({c}, {d})"}]}
+    m = _re.search(r"vertical axis starting at (\d+)\. Bar A shows (\d+) and bar B shows (\d+)", p)
+    if m: return {"kind": "barchart", "labels": ["A", "B"], "values": [int(m[2]), int(m[3])], "ymin": int(m[1]), "ymax": int(m[3]) + 4, "step": 4}
+    if "back-to-back stem-and-leaf" in p: return TEAMS
+    return _pic(q)
+
+
+test_pic = _tpic
