@@ -58,7 +58,7 @@ for ids, f in [
     ("u6s1a5", PART(("gas", "a gas in a box"))),
     ("u6s1r8 s7u06s1f4", CARD("magnifier", "Pollen grains in water, seen through a microscope")),
     ("u6s1p10", CARD("magnifier", "Tiny grains jiggling in water")),
-    ("s7u06s1h01", CARD("magnifier", "Dry sand poured into a jar")),
+    ("s7u06s1h01", CARD("", "Dry sand poured into a jar")),
     ("u6s1a2", PART(("liquid", "water"), ("gas", "steam"))),
     # 6.2 Changes of state
     ("u6s2r1 u6s2r2 u6s2r4 s7u06s2f1 s7u06s2f5 u6s2p07 u6s2p08 u6s2p14 u6s2p18 s7u06s2m2 u6s2p09 u6s2p17", S3L),
@@ -78,15 +78,15 @@ for ids, f in [
     # 6.4 The Periodic Table
     ("u6s4r2 u6s4r3 u6s4p01 s7u06s4f1 s7u06s4f3 s7u06s4f5 u6s4p06 u6s4p09 u6s4p11 u6s4p15 u6s4p18 v2_s7u06_6_4_04 u6s4r6 s7u06s4a3 u6s4a4 s7u06s4m2 s7u06s4f2 u6s4p02 u6s4p14", PT()),
     ("u6s4r4", PT("Mg", "Ca")), ("u6s4r8", PT("Ca")), ("s7u06s4f4", PT("Mg")), ("s7u06s4a1", PT("Li", "K")), ("u6s4a2", PT("Ca", "Sr")),
-    ("u6s4p07", CARD("plug", "Copper wires inside a cable")), ("u6s4p13", CARD("bolt", "Graphite (carbon) in a pencil")),
+    ("u6s4p07", CARD("plug", "Copper wires inside a cable")), ("u6s4p13", CARD("pencil", "Graphite (carbon) in a pencil")),
     # 6.5 Compounds
     ("u6s5r1 u6s5r6 u6s5p06 s7u06s5m1 u6s5p14", CMP), ("u6s5r3 v2_s7u06_6_5_05", MATTER(("atoms", "sodium (metal)"), ("mol", "chlorine (gas)"), ("compound1", "sodium chloride"))),
-    ("u6s5r5 u6s5p15", SEALED), ("u6s5p16", CARD("flame", "A burning candle")), ("s7u06s5a1 s7u06s5a2 u6s5a2 u6s5a5", OPEN),
+    ("u6s5r5 u6s5p15", SEALED), ("u6s5p16", CARD("candle", "A burning candle")), ("s7u06s5a1 s7u06s5a2 u6s5a2 u6s5a5", OPEN),
     ("u6s5r4 s7u06s5f4", MATTER(("atoms", "carbon"), ("mol", "oxygen"), ("compound", "carbon dioxide"))),
     ("u6s5p08", MATTER(("atoms", "magnesium 12 g"), ("mol", "oxygen 8 g"), ("compound1", "magnesium oxide ?"))),
     ("u6s5p09 u6s5p21 s7u06s5a3 u6s5p22 s7u06s5f5", FES),
     ("u6s5a3", MATTER(("compound1", "CO"), ("compound", "CO₂"))),
-    ("u6s5p03", CARD("thermo", "Dry ice: solid carbon dioxide at −78 °C")),
+    ("u6s5p03", CARD("ice", "Dry ice: solid carbon dioxide at −78 °C")),
     # 6.6 Mixtures
     ("u6s6r1 u6s6r5 u6s6p11 u6s6p18 s7u06s6a3 s7u06s6h01 u6s6p08", FES), ("s7u06s6a2", MATTER(("atoms", "helium"), ("atoms", "neon"), ("mixel", "helium + neon"))),
     ("u6s6r4 u6s6r6 u6s6p01 u6s6p03 u6s6p14 s7u06s6a1 u6s6a1 u6s6a2 u6s6a3 s7u06s6f1 s7u06s6f2", ALLOY),
@@ -103,7 +103,7 @@ for ids, f in [   # Unit Tests A and B
     ("s7u06v3Aq23", CMP), ("s7u06v3Bq03", CARD("sun", "A puddle drying on a warm day")),
     ("s7u06v3Bq08", PART(("mixture", "sea water"))),
     ("s7u06v3Bq15 s7u06v3Bq16 s7u06v3Bq17", {"kind": "sciDiffuse", "stage": 0.5}),
-    ("s7u06v3Bq18 s7u06v3Bq19", CARD("scales", "Ice in a sealed bag on a balance")), ("s7u06v3Bq20", PART(("solid", "ice"), ("liquid", "water"))),
+    ("s7u06v3Bq18 s7u06v3Bq19", CARD("ice", "Ice in a sealed bag on a balance")), ("s7u06v3Bq20", PART(("solid", "ice"), ("liquid", "water"))),
     ("s7u06v3Bq21", PT()), ("s7u06v3Bq24", CARD("magnifier", "Smoke particles seen through a microscope")),
 ]:
     for i in ids.split(): FIGS[i] = f

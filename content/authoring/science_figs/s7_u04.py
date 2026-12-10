@@ -23,7 +23,7 @@ INSECTS = LIFE(("butterfly", "A"), ("beetle", "B"), ("insect", "C"), ("spider", 
 VERTS = LIFE(("fish", "A"), ("frog", "B"), ("lizard", "C"), ("bird", "D"), ("cat", "E"))
 PLANTS = LIFE(("moss", "moss"), ("fern", "fern"), ("conifer", "conifer"), ("flower", "flowering plant"))
 LEAVES = LIFE(("leafAsh", "A"), ("leafHolly", "B"), ("leafBeech", "C"), ("leafMaple", "D"))
-CATS = CARD("magnifier", "Panthera leo and Panthera tigris")
+CATS = CARD("cat", "Panthera leo and Panthera tigris")
 
 FIGS = {
     # 4.1 Characteristics of living things
@@ -38,7 +38,7 @@ FIGS = {
     "u4s1p17": CARD("plant", "A plant on a windowsill"),
     "u4s1p18": CARD("flame", "A fire"),
     "u4s1p23": {"kind": "balloons", "items": [{"label": "yeast + sugar, warm", "balloon": 0.1}, {"label": "sugar only, warm", "balloon": 0.1}]},
-    "u4s1a2": CARD("wheat", "Dry seeds in a packet"), "s7u04s1h01": CARD("wheat", "A dry bean seed in a packet"),
+    "u4s1a2": CARD("seeds", "Dry seeds in a packet"), "s7u04s1h01": CARD("seeds", "A dry bean seed in a packet"),
     "u4s1a4": LIFE(("cat", "a mammal"), ("lizard", "a reptile")),
     "u4s1a5": LIFE(("tree", "A"), ("mushroom", "B"), ("bacterium", "C"), ("virus", "D")),
     # 4.2 Viruses
@@ -88,7 +88,7 @@ FIGS.update({   # Unit Tests A and B
     "s7u04v3Aq01": ONE("flower", "a sunflower"), "s7u04v3Aq02": ONE("person"), "s7u04v3Aq03": VIRUS,
     "s7u04v3Aq05": CATS, "s7u04v3Aq06": PLANTS,
     "s7u04v3Aq08": LIFE(("crab", "A"), ("worm", "B"), ("snail", "C"), ("jellyfish", "D")),
-    "s7u04v3Aq15": CARD("wheat", "A small brown seed"), "s7u04v3Aq16": CARD("wheat", "Two identical seeds: one damp, one dry"), "s7u04v3Aq17": ONE("flower", "a seedling"),
+    "s7u04v3Aq15": CARD("seeds", "A small brown seed"), "s7u04v3Aq16": CARD("seeds", "Two identical seeds: one damp, one dry"), "s7u04v3Aq17": ONE("flower", "a seedling"),
     "s7u04v3Aq18": LIFE(("fish", "goldfish"), ("frog", "frog"), ("lizard", "lizard"), ("bird", "budgie"), ("rabbit", "hamster")),
     "s7u04v3Aq19": LIFE(("fish", "goldfish"), ("frog", "frog"), ("lizard", "lizard"), ("bird", "budgie"), ("rabbit", "hamster")),
     "s7u04v3Aq20": LIFE(("frog", "frog"), ("lizard", "lizard")),

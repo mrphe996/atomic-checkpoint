@@ -63,12 +63,12 @@ FIGS = {
 
 FIGS.update({   # Unit Tests A and B (letters, never names, where a part is asked for)
     "s7u03v3Aq03": AC_L, "s7u03v3Aq04": AC_L, "s7u03v3Aq05": AC_L, "s7u03v3Aq06": BOTH,
-    "s7u03v3Aq02": CARD("bug", "Bacteria"),
+    "s7u03v3Aq02": CARD("bacterium", "Bacteria"),
     "s7u03v3Aq08": CARD("magnifier", "Cork seen through a microscope, 1665"),
     "s7u03v3Aq11": {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "fill": "#FFF4D6"}] * 16, "total": "16 cells across the field of view, 1.6 mm"}]},
     "s7u03v3Aq15": STAIN, "s7u03v3Aq16": STAIN, "s7u03v3Aq17": MS_N, "s7u03v3Aq19": AC, "s7u03v3Aq20": AC,
     "s7u03v3Aq24": BODY, "s7u03v3Aq25": MS,
-    "s7u03v3Bq02": CARD("bug", "Microorganisms"), "s7u03v3Bq03": AC_L, "s7u03v3Bq04": PC_L, "s7u03v3Bq05": PC_L, "s7u03v3Bq06": BOTH,
+    "s7u03v3Bq02": CARD("bacterium", "Microorganisms"), "s7u03v3Bq03": AC_L, "s7u03v3Bq04": PC_L, "s7u03v3Bq05": PC_L, "s7u03v3Bq06": BOTH,
     "s7u03v3Bq07": BODY, "s7u03v3Bq09": MS, "s7u03v3Bq15": STAIN, "s7u03v3Bq16": STAIN, "s7u03v3Bq17": STAIN, "s7u03v3Bq18": MS_N,
     "s7u03v3Bq19": PC, "s7u03v3Bq20": AC, "s7u03v3Bq22": RBC, "s7u03v3Bq24": PLANT, "s7u03v3Bq25": BODY,
 })

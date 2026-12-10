@@ -189,6 +189,40 @@
   const lines = (x, y, t, n, o = {}) => wrap(t, n).map((l, i) => T(x, y + i * ((o.size || 12) + 3), l, o)).join('');
 
   // cards: o.title, o.cards = [{icon, t (title), d (short text), ok: true|false (tick or cross badge)}], o.cols (default: all in one row up to 4)
+
+  /* Everyday objects for cards (Dec 2026), drawn round (0, 0) about ±26 like ICON; sciCards uses ICON, then OBJ, then a living thing (LIFE). */
+  const OS = `stroke="${INK}" stroke-width="2" stroke-linejoin="round"`;
+  const OBJ = {
+    ice: () => `<path d="M-18 -6 L0 -16 L20 -8 L20 14 L2 24 L-18 14Z" fill="#D9F0FF" ${OS}/><path d="M-18 -6 L2 4 L20 -8 M2 4 V24" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="M-10 -4 l6 3" stroke="#fff" stroke-width="3"/>`,
+    nail: () => `<path d="M-4 -22 H4 V14 L0 26 L-4 14Z" fill="#9AA8B8" ${OS}/><rect x="-12" y="-26" width="24" height="6" rx="2" fill="#7A8796" ${OS}/>`,
+    rustynail: () => `<path d="M-4 -22 H4 V14 L0 26 L-4 14Z" fill="#B5651D" ${OS}/><rect x="-12" y="-26" width="24" height="6" rx="2" fill="#8D4A17" ${OS}/><circle cx="2" cy="-6" r="3" fill="#7A3A10"/><circle cx="-2" cy="8" r="2.5" fill="#7A3A10"/>`,
+    padlock: () => `<path d="M-12 -4 V-12 A12 12 0 0 1 12 -12 V-4" fill="none" stroke="${INK}" stroke-width="4"/><rect x="-18" y="-4" width="36" height="28" rx="4" fill="#B5651D" ${OS}/><circle cx="0" cy="8" r="3.5" fill="${INK}"/><path d="M0 8 v8" stroke="${INK}" stroke-width="3"/>`,
+    paper: () => `<path d="M-16 -24 H10 L18 -16 V24 H-16Z" fill="#fff" ${OS}/><path d="M10 -24 V-16 H18" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="M-10 -10 H10 M-10 -2 H12 M-10 6 H8 M-10 14 H12" stroke="#B0BEC5" stroke-width="2"/>`,
+    bridge: () => `<path d="M-28 6 H28" stroke="${INK}" stroke-width="4"/><path d="M-24 6 Q0 -30 24 6" fill="none" stroke="#B5651D" stroke-width="4"/>${[-16, -8, 0, 8, 16].map(x => `<path d="M${x} 6 V${-14 + Math.abs(x) * 0.9}" stroke="#B5651D" stroke-width="2"/>`).join('')}<path d="M-24 6 V20 M24 6 V20" stroke="${INK}" stroke-width="4"/><path d="M-30 20 h60" stroke="#7FB3E8" stroke-width="3"/>`,
+    ship: () => `<path d="M-28 4 H28 L20 18 H-22Z" fill="#5C7FA8" ${OS}/><rect x="-12" y="-10" width="22" height="14" fill="#fff" ${OS}/><rect x="0" y="-22" width="6" height="12" fill="#D64545" ${OS}/><path d="M-30 22 q8 -4 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#7FB3E8" stroke-width="2.4"/>`,
+    plane: () => `<path d="M-28 2 C-28 -4 20 -6 26 -2 C28 0 26 4 20 4 L-24 6Z" fill="#DCE8FB" ${OS}/><path d="M-6 -2 L-16 -22 H-8 L8 -2Z M-6 4 L-14 22 H-6 L8 4Z M-24 0 L-30 -12 H-24 L-16 -1Z" fill="#9AB3D6" ${OS}/>`,
+    battery: () => `<rect x="-14" y="-20" width="28" height="44" rx="4" fill="#F3BF69" ${OS}/><rect x="-6" y="-26" width="12" height="6" rx="1" fill="#9AA8B8" ${OS}/><path d="M-6 -6 h12 M0 -12 v12 M-6 12 h12" stroke="${INK}" stroke-width="2.4"/>`,
+    egg: () => `<path d="M0 -24 C16 -24 20 4 18 10 C16 22 -16 22 -18 10 C-20 4 -16 -24 0 -24Z" fill="#FFF4E0" ${OS}/>`,
+    statue: () => `<rect x="-18" y="14" width="36" height="12" fill="#D7D2C8" ${OS}/><circle cx="0" cy="-18" r="7" fill="#ECE8E0" ${OS}/><path d="M-8 -10 H8 L10 14 H-10Z" fill="#ECE8E0" ${OS}/><path d="M-8 -6 L-16 6 M8 -6 L16 -14" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`,
+    candle: () => `<rect x="-8" y="-8" width="16" height="32" rx="2" fill="#FFF4D6" ${OS}/><path d="M0 -8 v-4" stroke="${INK}" stroke-width="2"/><path d="M0 -28 C8 -18 6 -12 0 -12 C-6 -12 -8 -18 0 -28Z" fill="#F3BF69" stroke="#F08A4B" stroke-width="1.5"/>`,
+    match: () => `<path d="M-20 22 L14 -12" stroke="#C9A66B" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="-14" r="5" fill="#D64545"/><path d="M18 -18 C30 -30 22 -36 20 -40 C14 -32 10 -26 18 -18Z" fill="#F3BF69" stroke="#F08A4B" stroke-width="1.5"/>`,
+    pan: () => `<path d="M-26 -4 H14 V8 Q14 18 4 18 H-16 Q-26 18 -26 8Z" fill="#9AA8B8" ${OS}/><path d="M14 0 H30" stroke="#4A4A4A" stroke-width="6" stroke-linecap="round"/><path d="M-20 -10 q3 -6 0 -12 M-8 -10 q3 -6 0 -12 M4 -10 q3 -6 0 -12" fill="none" stroke="#B0BEC5" stroke-width="2"/>`,
+    coin: () => `<circle cx="0" cy="0" r="20" fill="#D9A066" ${OS}/><circle cx="0" cy="0" r="14" fill="none" stroke="#9E6B32" stroke-width="2"/><path d="M-4 -6 h8 M0 -6 v12" stroke="#9E6B32" stroke-width="2.4"/>`,
+    ring: () => `<circle cx="0" cy="6" r="18" fill="none" stroke="#F3BF69" stroke-width="6"/><circle cx="0" cy="6" r="18" fill="none" stroke="${INK}" stroke-width="1"/><path d="M-8 -14 L0 -24 L8 -14 L0 -8Z" fill="#BFE6FF" ${OS}/>`,
+    spoon: () => `<ellipse cx="-10" cy="-12" rx="7" ry="11" fill="#CFD8DC" ${OS}/><path d="M-10 -1 V26" stroke="#90A4AE" stroke-width="4" stroke-linecap="round"/><path d="M8 -24 V26 M4 -24 V-12 Q8 -6 12 -12 V-24" fill="none" stroke="#90A4AE" stroke-width="3" stroke-linecap="round"/>`,
+    can: () => `<rect x="-16" y="-20" width="32" height="42" fill="#CFD8DC" ${OS}/><ellipse cx="0" cy="-20" rx="16" ry="5" fill="#ECEFF1" ${OS}/><rect x="-16" y="-8" width="32" height="18" fill="#E57373"/><path d="M-6 -2 l10 10" stroke="#8D4A17" stroke-width="3"/>`,
+    bike: () => `<circle cx="-16" cy="10" r="12" fill="none" stroke="${INK}" stroke-width="2.4"/><circle cx="18" cy="10" r="12" fill="none" stroke="${INK}" stroke-width="2.4"/><path d="M-16 10 L-4 -10 H14 L18 10 M-4 -10 L2 10 L14 -10 M-6 -16 H2 M14 -10 L12 -18 H20" fill="none" stroke="#D64545" stroke-width="3" stroke-linejoin="round"/>`,
+    hammer: () => `<rect x="-22" y="-22" width="30" height="14" rx="2" fill="#9AA8B8" ${OS}/><path d="M-6 -8 L18 24" stroke="#8B5A2B" stroke-width="6" stroke-linecap="round"/>`,
+    pencil: () => `<path d="M-24 18 L14 -20 L22 -12 L-16 26Z" fill="#F3BF69" ${OS}/><path d="M-24 18 L-28 30 L-16 26Z" fill="#FFE0B2" ${OS}/><path d="M-27 27 l-1 3 l3 -1Z" fill="#4A4A4A"/>`,
+    bulb: () => `<path d="M0 -26 C16 -26 20 -8 10 2 C6 6 6 10 6 12 H-6 C-6 10 -6 6 -10 2 C-20 -8 -16 -26 0 -26Z" fill="#FFF3B0" ${OS}/><rect x="-7" y="12" width="14" height="12" fill="#9AA8B8" ${OS}/><path d="M-4 4 L-2 -8 L2 -2 L4 -12" fill="none" stroke="#F08A4B" stroke-width="1.8"/>`,
+    soap: () => `<rect x="-22" y="-6" width="44" height="24" rx="10" fill="#C5E1F5" ${OS}/><circle cx="-12" cy="-14" r="6" fill="#fff" ${OS}/><circle cx="2" cy="-18" r="4" fill="#fff" ${OS}/><circle cx="14" cy="-12" r="5" fill="#fff" ${OS}/>`,
+    lemon: () => `<path d="M-24 0 C-20 -18 20 -18 24 0 C20 18 -20 18 -24 0Z" fill="#F7E15A" ${OS}/><path d="M-24 0 l-5 0 M24 0 l5 0" stroke="${INK}" stroke-width="2"/><path d="M-10 -4 q10 -6 20 0" fill="none" stroke="#E3C93A" stroke-width="2"/>`,
+    jug: () => `<path d="M-14 -22 H14 L18 22 H-18Z" fill="#E6F4FF" ${OS}/><path d="M-16 0 H16 L18 22 H-18Z" fill="#9BC5F2"/><path d="M-18 22 H18 L14 -22 H-14 L-18 22" fill="none" stroke="${INK}" stroke-width="2"/><path d="M16 -14 Q30 -10 18 8" fill="none" stroke="${INK}" stroke-width="2.4"/><path d="M-14 -22 L-20 -28" stroke="${INK}" stroke-width="2"/>`,
+    track: () => `<rect x="-28" y="-16" width="56" height="32" rx="16" fill="#E57A5B" ${OS}/><rect x="-18" y="-7" width="36" height="14" rx="7" fill="#6CC070" ${OS}/><path d="M-26 0 a14 14 0 0 1 4 -10" fill="none" stroke="#fff" stroke-width="1.4"/>`,
+    stomach: () => `<path d="M-6 -26 V-14 C-26 -12 -28 16 -6 22 C12 26 26 14 20 -4 C16 -14 6 -12 4 -20 V-26" fill="#F7A8A8" ${OS}/><path d="M4 22 q4 6 0 8" fill="none" stroke="${INK}" stroke-width="2"/>`,
+    pylon: () => `<path d="M0 -28 L-14 26 M0 -28 L14 26 M-9 6 H9 M-6 -6 H6 M-12 -18 H12 M-14 26 L9 6 M14 26 L-9 6" fill="none" stroke="${INK}" stroke-width="2"/><path d="M-12 -18 Q-30 -10 -34 -12 M12 -18 Q30 -10 34 -12" fill="none" stroke="#7A8796" stroke-width="1.4"/>`,
+    tablet: () => `<circle cx="0" cy="0" r="20" fill="#fff" ${OS}/><path d="M-14 0 H14" stroke="#B0BEC5" stroke-width="3"/>${[[-8, -10], [6, -12], [10, 8], [-10, 10]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#9BC5F2"/>`).join('')}`,
+  };
   F.sciCards = (o = {}) => {
     const C = o.cards || [], n = C.length, cols = o.cols || Math.min(n, 4), rows = Math.ceil(n / cols), top = o.title ? 34 : 8;
     const cw = (464 - (cols - 1) * 8) / cols, ch0 = (312 - top - (rows - 1) * 8) / rows, ch = C.some(c => c.icon) ? ch0 : Math.min(ch0, 120), small = ch < 140;
@@ -198,7 +232,8 @@
     C.forEach((c, i) => { const x = 8 + (i % cols) * (cw + 8), y = top + off + Math.floor(i / cols) * (ch + 8), cx = x + cw / 2;
       const k = c.icon ? Math.max(1, Math.min(2.6, Math.min(cw, ch) / 110)) : 1, tall = (c.icon ? 60 * k : 0) + wrap(c.t, tw).length * 16 + (c.d ? wrap(c.d, dw).length * 14 + 4 : 0), iy = y + Math.max(small ? 30 : 34 * k, (ch - tall) / 2 + 28 * k);   // k: icons grow in big cards
       s += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="12" fill="${c.ok === false ? '#FFF4F4' : c.ok ? '#F0FAF3' : SOFT}" stroke="${c.ok === false ? '#F3B6B6' : c.ok ? '#A5D6A7' : '#C9D4E3'}" stroke-width="1.5"/>`;
-      if (c.icon && ICON[c.icon]) s += k > 1 ? `<g transform="translate(${cx} ${iy}) scale(${k.toFixed(2)}) translate(${-cx} ${-iy})">${ICON[c.icon](cx, iy)}</g>` : ICON[c.icon](cx, iy);
+      const ic = c.icon && (ICON[c.icon] ? ICON[c.icon](cx, iy) : OBJ[c.icon] ? `<g transform="translate(${cx} ${iy})">${OBJ[c.icon]()}</g>` : LIFE[c.icon] ? `<g transform="translate(${cx} ${iy}) scale(.5)">${LIFE[c.icon]()}</g>` : '');   // a library icon, an everyday object or a living thing
+      if (ic) s += k > 1 ? `<g transform="translate(${cx} ${iy}) scale(${k.toFixed(2)}) translate(${-cx} ${-iy})">${ic}</g>` : ic;
       if (c.ok != null) s += `<g transform="translate(${x + cw - 22} ${y + 22}) scale(.55) translate(${-(x + cw - 22)} ${-(y + 22)})">${ICON[c.ok ? 'tick' : 'cross'](x + cw - 22, y + 22)}</g>`;
       const ty = c.icon ? iy + 46 * k : iy - 12; s += lines(cx, ty, c.t, tw, { size: 13, bold: true });
       if (c.d) s += lines(cx, ty + 16 * wrap(c.t, tw).length + 2, c.d, dw, { size: 11, fill: GREY }); });

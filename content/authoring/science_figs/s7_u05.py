@@ -68,7 +68,7 @@ FIGS.update({   # Unit Tests A and B
     "s7u05v3Aq01": LIFE(("bread", "A"), ("bacterium", "B"), ("algae", "C"), ("virus", "D")),
     "s7u05v3Aq02": ONE("bacterium", "Salmonella"), "s7u05v3Aq03": DECAY,
     "s7u05v3Aq04": CHAIN(("leaf", "leaf"), ("caterpillar", "caterpillar")), "s7u05v3Aq05": CHAIN(("grass", "grass"), ("rabbit", "rabbit"), ("fox", "fox")),
-    "s7u05v3Aq06": CHAIN(("rabbit", "rabbit"), ("fox", "fox")), "s7u05v3Aq07": ONE("bread", "bread dough rising") if False else CARD("wheat", "Bread dough rising"),
+    "s7u05v3Aq06": CHAIN(("rabbit", "rabbit"), ("fox", "fox")), "s7u05v3Aq07": ONE("bread", "bread dough rising") if False else CARD("bread", "Bread dough rising"),
     "s7u05v3Aq08": CHAIN(("shrimp", "tiny sea animals"), ("fish", "fish")),
     "s7u05v3Aq19": LIFE(("bird", "seagulls"), ("crab", "crabs"), ("snail", "periwinkles"), ("seaweed", "seaweed")),
     "s7u05v3Aq20": DECAY,
