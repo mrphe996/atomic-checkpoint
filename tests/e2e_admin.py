@@ -14,12 +14,20 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='admin'"); pg.wait_for_timeout(900)
     ok(pg.query_selector('#adTab-overview') is None and pg.query_selector('#becomeAdmin') is not None, 'A2 A learner cannot open the admin console')
     pg.click('#becomeAdmin'); pg.wait_for_timeout(1200)
-    tabs = ['overview', 'users', 'content', 'exams', 'reports', 'news', 'settings', 'errors', 'audit']
+    tabs = ['overview', 'learners', 'users', 'content', 'exams', 'reports', 'news', 'settings', 'errors', 'audit']
     good = True
     for t in tabs:
         pg.click(f'#adTab-{t}'); pg.wait_for_timeout(900)
         if 'went wrong' in pg.inner_text('#adBody') or pg.query_selector('#adBody .banner.adv'): good = False
     ok(good, 'A3 Every admin tab opens without an error')
+    # learner tracking: practice done shows as % per course in Learners and in the account's detail
+    pg.evaluate("(async()=>{ const id = Core.S.learners[0].id; await Backend.saveProgress(id, 'stage19-unit01', { items: { a: { done: true }, b: { done: true } }, video: { s1: { completed: true } } }); await Backend.saveProgress(id, 'placement', { quiz_stage: 9, chose_stage: 9, at: new Date().toISOString(), results: { 19: { pct: 60, units: [] } } }); })()"); pg.wait_for_timeout(400)
+    pg.click('#adTab-learners'); pg.wait_for_timeout(1500)
+    row = pg.inner_text('#adBody')
+    ok('M9' in row and 'tests 0/15' in row and pg.query_selector('#adBody .adpct') is not None, 'A3b Learners tab shows each learner\'s practice and Unit Tests per course')
+    pg.click('#adBody tr:nth-child(2) button'); pg.wait_for_timeout(1800)
+    det = pg.inner_text('#adUserDetail')
+    ok('Learning by course' in det and 'Mathematics Stage 9' in det and '2/' in det and 'Placement quiz' in det and 'Maths 60%' in det, 'A3c The account shows lessons, practice, Unit Tests, next-stage readiness and the placement result')
     # edit a lesson check question → the learner sees the change
     pg.evaluate("""(async()=>{ await Backend.admin.saveQuestion('m9u01s1k01','stage19-unit01',false,false,{prompt:'EDITED CHECK'},{prompt:'EDITED CHECK'}); await Core.dropCache(); })()"""); pg.wait_for_timeout(600)
     pg.evaluate("location.hash='v-1-1'"); pg.wait_for_timeout(1500)

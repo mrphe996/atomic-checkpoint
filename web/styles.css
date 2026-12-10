@@ -1167,6 +1167,8 @@ code.mwork{font-family:inherit;font-size:1em;font-weight:600;background:#F1F5FB;
 .adlearner{border-top:1px solid #E3EAF3;margin-top:14px;padding-top:10px}
 .adlearner h4{margin:12px 0 6px}
 .adchips{display:flex;flex-wrap:wrap;gap:6px}
+.adpct{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.adpct i{display:block;width:64px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.adpct u{display:block;height:100%;background:var(--ok)}.adpct b{font-size:12px;min-width:34px}
+.adcourses{display:grid;gap:4px}.adcourses>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .adtoggle{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-weight:600}
 .tag.r-admin{background:#FBE3E3;color:#9B1C1C}.tag.r-marker{background:#FFF1CF;color:#7A5300}.tag.r-student{background:#DCE8FB;color:#0149AF}
 .modal.wide{max-width:min(1180px,96vw);width:96vw;max-height:92vh;overflow:auto}

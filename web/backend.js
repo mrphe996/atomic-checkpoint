@@ -229,6 +229,8 @@
         const guard = () => { const a = need(); if (a.profile.role !== 'admin') throw err('admin_only'); return a; };
         const log = (action, target, detail) => { A().audit.unshift({ id: A().audit.length + 1, at: new Date().toISOString(), actor_email: need().email, action, target, detail: detail || {} }); if (A().audit.length > 1000) A().audit.length = 1000; };
         const allLearners = () => Object.values(D.accounts).flatMap(acc => acc.learners.map(l => ({ acc, l })));
+        const progOf = lid => Object.entries(D.progress[lid] || {}).map(([unit, st]) => { const it = (st && st.items) || {}, v = (st && st.video) || {};
+          return { unit, updated_at: null, items: Object.keys(it).length, done: Object.values(it).filter(x => x && x.done).length, videos: Object.values(v).filter(x => x && x.completed).length, placement: unit === 'placement' ? st : null }; });
         const allAttempts = () => Object.entries(D.attempts).flatMap(([lid, units]) => Object.entries(units).flatMap(([unit, list]) => list.map(at => ({ lid, unit, at }))));
         const keysFor = async unit => { const k = await (await fetch(`content/demo/${unit}.tests.json`)).json(); const ov = {}; Object.entries(A().overrides).forEach(([id, o]) => { if (o.unit === unit) ov[id] = { hidden: o.hidden, patch: o.key_patch }; }); return { raw: k, keyed: GradeCore.applyOverrides(k, ov, { voidHidden: true }) }; };
         return {
@@ -248,11 +250,15 @@
             const rows = Object.values(D.accounts).filter(a => !q || a.email.includes(q) || (a.profile.display_name || '').toLowerCase().includes(q) || a.profile.role === q || a.learners.some(l => l.nickname.toLowerCase().includes(q)))
               .sort((x, y) => (y.profile.created_at || '').localeCompare(x.profile.created_at || ''));
             return rows.slice(offset, offset + limit).map(a => ({ id: a.id, email: a.email, role: a.profile.role, display_name: a.profile.display_name, country: a.profile.country, disabled: !!a.profile.disabled, created_at: a.profile.created_at, last_sign_in_at: null, learners: a.learners.length, total: rows.length })); },
+          async learners(q = '') { guard(); q = String(q || '').toLowerCase();
+            return allLearners().filter(({ acc, l }) => !q || acc.email.includes(q) || l.nickname.toLowerCase().includes(q)).map(({ acc, l }) => ({ id: l.id, nickname: l.nickname, stage: l.stage, created_at: l.created_at || null, last_active_at: (D.active || {})[l.id] || null, account_id: acc.id, email: acc.email,
+              tester: !!(A().testers || {})[l.id], enrolments: ((D.enrol || {})[l.id] || []).map(e => e.stage), results: Object.keys(D.results[l.id] || {}).filter(k => !k.includes(':')),
+              pending: allAttempts().filter(x => x.lid === l.id && x.at.status === 'pending').length, progress: progOf(l.id) })); },
           async user(id) { guard(); const a = Object.values(D.accounts).find(x => x.id === id); if (!a) throw err('not_found');
             return { profile: { ...a.profile, email: a.email }, subscription: a.subscription, learners: a.learners.map(l => ({ learner: l, tester: !!(A().testers || {})[l.id], enrolments: ((D.enrol || {})[l.id] || []).slice(),
               results: Object.entries(D.results[l.id] || {}).filter(([k]) => !k.includes(':')).map(([unit, r]) => ({ unit, pct: r.pct, at: r.at })),
               attempts: Object.entries(D.attempts[l.id] || {}).flatMap(([unit, list]) => list.map(at => ({ id: at.id, unit, n: at.n, form: at.form, status: at.status, score: at.score, pct: at.pct, passed: at.passed, created_at: new Date(at.ts).toISOString(), leaves: at.leaves || 0, overtime: !!at.overtime }))).reverse(),
-              progress: Object.entries(D.progress[l.id] || {}).map(([unit, st]) => ({ unit, updated_at: null, items: Object.keys((st && st.items) || {}).length })),
+              progress: progOf(l.id),
               certificates: Object.entries(D.certs).filter(([k]) => k.startsWith(l.id)).map(([, c]) => c) })) }; },
           async setRole(id, role) { const me = guard(); if (id === me.id && role !== 'admin') throw err('own_admin'); Object.values(D.accounts).find(x => x.id === id).profile.role = role; log('set_role', id, { role }); save(); },
           async setDisabled(id, on) { const me = guard(); if (id === me.id) throw err('own_account'); Object.values(D.accounts).find(x => x.id === id).profile.disabled = !!on; log(on ? 'disable_account' : 'enable_account', id); save(); },
@@ -434,6 +440,7 @@
         errors: () => rpc('admin_client_errors', { p_limit: 300 }),
         users: (q = '', limit = 50, offset = 0) => rpc('admin_users', { p_q: q, p_limit: limit, p_offset: offset }),
         user: id => rpc('admin_user', { p_id: id }),
+        learners: (q = '') => rpc('admin_learners', { p_q: q, p_limit: 300 }),
         setRole: (id, role) => rpc('admin_set_role', { p_user: id, p_role: role }),
         setDisabled: (id, on) => rpc('admin_set_disabled', { p_user: id, p_on: !!on }),
         setTester: (lid, on) => rpc('admin_set_tester', { p_learner: lid, p_on: !!on }),

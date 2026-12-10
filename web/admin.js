@@ -2,12 +2,27 @@
    Tabs: Overview · Users · Content · Exams · Reports · Announcements · Settings · Audit log. */
 (function () {
   const { el } = QE;
-  const COURSES = [[1, 'Science Stage 1 (Primary)'], [2, 'Science Stage 2 (Primary)'], [3, 'Science Stage 3 (Primary)'], [4, 'Science Stage 4 (Primary)'], [5, 'Science Stage 5 (Primary)'], [6, 'Science Stage 6 (Primary)'], [7, 'Science Stage 7'], [8, 'Science Stage 8'], [9, 'Science Stage 9'], [11, 'Mathematics Stage 1 (Primary)'], [12, 'Mathematics Stage 2 (Primary)'], [13, 'Mathematics Stage 3 (Primary)'], [14, 'Mathematics Stage 4 (Primary)'], [15, 'Mathematics Stage 5 (Primary)'], [16, 'Mathematics Stage 6 (Primary)'], [17, 'Mathematics Stage 7'], [18, 'Mathematics Stage 8'], [19, 'Mathematics Stage 9'], [21, 'English Stage 1 (Primary)'], [22, 'English Stage 2 (Primary)'], [23, 'English Stage 3 (Primary)'], [24, 'English Stage 4 (Primary)'], [25, 'English Stage 5 (Primary)'], [26, 'English Stage 6 (Primary)'], [27, 'English Stage 7'], [28, 'English Stage 8'], [29, 'English Stage 9'], ...[2, 3, 4, 5, 6, 7, 8, 9].map(n => [20 + n, `ESL Stage ${n}${n <= 6 ? ' (Primary)' : ''}`])];
+  const COURSES = [[1, 'Science Stage 1 (Primary)'], [2, 'Science Stage 2 (Primary)'], [3, 'Science Stage 3 (Primary)'], [4, 'Science Stage 4 (Primary)'], [5, 'Science Stage 5 (Primary)'], [6, 'Science Stage 6 (Primary)'], [7, 'Science Stage 7'], [8, 'Science Stage 8'], [9, 'Science Stage 9'], [11, 'Mathematics Stage 1 (Primary)'], [12, 'Mathematics Stage 2 (Primary)'], [13, 'Mathematics Stage 3 (Primary)'], [14, 'Mathematics Stage 4 (Primary)'], [15, 'Mathematics Stage 5 (Primary)'], [16, 'Mathematics Stage 6 (Primary)'], [17, 'Mathematics Stage 7'], [18, 'Mathematics Stage 8'], [19, 'Mathematics Stage 9'], [21, 'English Stage 1 (Primary)'], [22, 'English Stage 2 (Primary)'], [23, 'English Stage 3 (Primary)'], [24, 'English Stage 4 (Primary)'], [25, 'English Stage 5 (Primary)'], [26, 'English Stage 6 (Primary)'], [27, 'English Stage 7'], [28, 'English Stage 8'], [29, 'English Stage 9']];
   const courseName = g => (COURSES.find(c => c[0] === g) || [0, 'Stage ' + g])[1];
   const unitCourse = u => Number((String(u).match(/^stage(\d+)/) || [0, 0])[1]);
   const unitLabel = u => { const g = unitCourse(u), m = String(u).match(/-(unit(\d+)|final|cp)$/); return `${courseName(g)} · ${m ? (m[2] ? 'Unit ' + Number(m[2]) : m[1] === 'final' ? 'End-of-year exam' : 'Checkpoint') : u}`; };
   const day = t => (t ? new Date(t).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
   const num = v => (v == null ? '—' : String(+(+v).toFixed(2)));
+  const short = g => (g >= 20 ? 'E' + (g - 20) : g >= 10 ? 'M' + (g - 10) : 'S' + g);
+  const subj = k => (Number(k) >= 20 ? 'English' : Number(k) >= 10 ? 'Maths' : 'Science');
+  // a learner's progress in one course, the same sums as Core.courseProgress: lessons finished, practice questions done, Unit Tests passed; 70 % + 70 % = ready for a new stage
+  const IX = {};
+  async function courseStats(g, prog, passed) {
+    const ix = await (IX[g] = IX[g] || fetch(`content/stage${g}.json`).then(r => (r.ok ? r.json() : { units: [] })).catch(() => ({ units: [] })));
+    let secs = 0, vd = 0, qs = 0, qd = 0, pass = 0, last = null; const units = (ix.units || []).filter(u => u.ready !== false);
+    for (const u of units) { const key = `stage${g}-unit${String(u.n).padStart(2, '0')}`, p = prog.find(x => x.unit === key) || {};
+      secs += (u.sections || []).length; vd += Math.min(p.videos || 0, (u.sections || []).length); qs += u.qs || 0; qd += p.done || 0; if (passed.includes(key)) pass++; if (p.updated_at && (!last || p.updated_at > last)) last = p.updated_at; }
+    const pc = (a, b) => (b ? Math.min(100, Math.round(a / b * 100)) : 0), tests = pc(pass, units.length), practice = pc(qd, qs);
+    return { g, lessons: pc(vd, secs), practice, qd, qs, passed: pass, units: units.length, tests, ready: practice >= 70 && tests >= 70, last };
+  }
+  const bar = v => el('span', { class: 'adpct', title: v + '%' }, el('i', {}, el('u', { style: `width:${v}%` })), el('b', {}, v + '%'));
+  const placementLine = prog => { const p = (prog.find(x => x.unit === 'placement') || {}).placement; if (!p) return null;
+    return el('p', { class: 'muted' }, `Placement quiz ${day(p.at)}: Stage ${p.quiz_stage || '?'} — `, Object.entries(p.results || {}).map(([k, r]) => `${subj(k)} ${r.pct}%`).join(' · ') || 'no answers', p.chose_stage ? ` · chose Stage ${p.chose_stage}` : ''); };
   const A = { show: 60, tab: 'overview', userQ: '', userId: null, course: 19, unit: '', qFilter: '', pool: 'all', examCourse: 19, examUnit: '', examStatus: '' };
 
   window.AtomicAdmin = function (H) {
@@ -25,13 +40,13 @@
           Backend.demo ? el('button', { class: 'btn small', type: 'button', id: 'becomeAdmin', onclick: () => { Backend.demo.setRole('admin'); Core.S.me.profile.role = 'admin'; render(); } }, 'Make this preview account an administrator') : null));
         return;
       }
-      const tabs = [['overview', 'Overview'], ['users', 'Users'], ['content', 'Content'], ['exams', 'Exams'], ['reports', 'Reports'], ['news', 'News & roadmap'], ['settings', 'Settings'], ['errors', 'Page errors'], ['audit', 'Audit log']];
+      const tabs = [['overview', 'Overview'], ['learners', 'Learners'], ['users', 'Users'], ['content', 'Content'], ['exams', 'Exams'], ['reports', 'Reports'], ['news', 'News & roadmap'], ['settings', 'Settings'], ['errors', 'Page errors'], ['audit', 'Audit log']];
       m.append(el('div', { class: 'adhead' }, el('div', {}, el('span', { class: 'eyebrow' }, 'CAMDAY'), el('h1', { style: 'margin:0' }, 'Admin console')),
         el('a', { class: 'btn small', href: '#staff' }, 'Marking queue →')),
         el('div', { class: 'btnrow adtabs', role: 'tablist' }, ...tabs.map(([k, t]) => el('button', { class: 'chip' + (A.tab === k ? ' on' : ''), type: 'button', role: 'tab', id: 'adTab-' + k, 'aria-selected': String(A.tab === k), onclick: () => { A.tab = k; render(); } }, t))));
       const box = el('div', { class: 'adbody', id: 'adBody' }); m.append(box);
       box.append(el('p', { class: 'muted' }, 'Loading…'));
-      try { const f = { overview, users, content, exams, reports, news, settings, errors, audit }[A.tab]; const kids = await f(); box.innerHTML = ''; box.append(...[].concat(kids)); }
+      try { const f = { overview, learners, users, content, exams, reports, news, settings, errors, audit }[A.tab]; const kids = await f(); box.innerHTML = ''; box.append(...[].concat(kids)); }
       catch (e) { console.error(e); box.innerHTML = ''; box.append(el('div', { class: 'banner adv', role: 'alert' }, errText(e))); }
     }
 
@@ -53,6 +68,25 @@
           (o.units || []).length ? table(['Unit / exam', 'Finished attempts', 'Passed', 'Pass rate', 'Average'], o.units.map(u => el('tr', {}, el('td', {}, unitLabel(u.unit)), el('td', {}, String(u.attempts)), el('td', {}, String(u.passed)),
             el('td', {}, u.attempts ? Math.round(u.passed / u.attempts * 100) + '%' : '—'), el('td', {}, u.avg_pct == null ? '—' : u.avg_pct + '%')))) : el('p', { class: 'muted' }, 'No finished tests yet.'))
       ];
+    }
+
+    /* ---------- learners: every learner's progress at a glance ---------- */
+    async function learners() {
+      const q = el('input', { type: 'search', class: 'adsearch', placeholder: 'Search nickname or email', value: A.learnQ || '', id: 'adLearnQ' }); const out = el('div', {});
+      const load = async () => {
+        A.learnQ = q.value.trim(); const rows = await B().learners(A.learnQ); out.innerHTML = '';
+        const stats = await Promise.all(rows.map(l => Promise.all(l.enrolments.map(g => courseStats(g, l.progress, l.results)))));
+        out.append(el('p', { class: 'muted' }, `${rows.length} learner(s) · practice and Unit Tests both at 70% open the next stage`),
+          table(['Learner', 'Stage', 'Courses: practice · Unit Tests', 'Last active', 'To mark', ''], rows.map((l, i) => el('tr', {},
+            el('td', {}, l.nickname + ' ', l.tester ? tag('tester', 'd-H') : null, el('br'), el('small', { class: 'muted' }, l.email || '')),
+            el('td', {}, String(l.stage || '—')),
+            el('td', {}, stats[i].length ? el('div', { class: 'adcourses' }, ...stats[i].map(c => el('div', {}, el('b', {}, short(c.g) + ' '), bar(c.practice), el('small', {}, ` ${c.qd}/${c.qs} questions · tests ${c.passed}/${c.units}`), c.ready ? tag('ready for next stage', 'd-M') : null))) : el('small', { class: 'muted' }, 'no course')),
+            el('td', {}, day(l.last_active_at)), el('td', {}, l.pending ? tag(String(l.pending), 'd-H') : '—'),
+            el('td', {}, el('button', { class: 'btn small', type: 'button', onclick: () => { A.tab = 'users'; A.userQ = l.email || ''; A.userId = l.account_id; render(); } }, 'Open')))), 'notex'));
+      };
+      q.addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
+      await load();
+      return [el('div', { class: 'btnrow' }, q, el('button', { class: 'btn small primary', type: 'button', onclick: load }, 'Search')), out];
     }
 
     /* ---------- users ---------- */
@@ -79,25 +113,37 @@
           el('button', { class: 'btn small ' + (p.disabled ? 'primary' : 'ghost'), type: 'button', id: 'adDisable', onclick: () => modal(p.disabled ? 'Switch this account back on?' : 'Switch this account off?', p.disabled ? 'The person can sign in again.' : 'The person is signed out and cannot sign in until you switch the account back on. Nothing is deleted.',
             [{ t: 'Cancel', cls: 'ghost' }, { t: p.disabled ? 'Switch on' : 'Switch off', cls: 'primary', on: () => busy(() => B().setDisabled(p.id, !p.disabled), 'Saved').then(() => showUser(host)) }]) }, p.disabled ? 'Switch account on' : 'Switch account off')),
         d.subscription ? el('p', { class: 'muted' }, `Subscription: ${d.subscription.status}${d.subscription.plan ? ' · ' + d.subscription.plan : ''}`) : null);
-      (d.learners || []).forEach(x => {
+      for (const x of d.learners || []) {
         const l = x.learner; const enrolled = g => (x.enrolments || []).some(e => e.stage === g);
         const lc = el('div', { class: 'adlearner' }, el('h3', {}, `${l.nickname}`, el('small', { class: 'muted' }, ` · sign-up stage ${l.stage}${l.birth_year ? ' · born ' + l.birth_year : ''}${l.parent_email ? ' · parent ' + l.parent_email : ''}`)),
           el('div', { class: 'btnrow' }, el('label', { class: 'adtoggle' }, (() => { const c = el('input', { type: 'checkbox', checked: x.tester, id: 'adTester-' + l.id }); c.onchange = () => busy(() => B().setTester(l.id, c.checked), c.checked ? 'Tester on – locks skipped' : 'Tester off'); return c; })(), ' Tester (skips locks)'),
             (() => { const s = el('select', { id: 'adStage-' + l.id }, ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => el('option', { value: n, selected: n === (l.stage || 7) }, 'Stage ' + n)));
               return el('label', { class: 'adtoggle' }, 'Stage level ', s, el('button', { class: 'btn small', type: 'button', onclick: () => busy(() => B().setLearnerStage(l.id, Number(s.value)), 'Stage level saved') }, 'Save')); })(),
             ...COURSES.map(([g, n]) => el('label', { class: 'adtoggle' }, (() => { const c = el('input', { type: 'checkbox', checked: enrolled(g) }); c.onchange = () => busy(() => B().setEnrolment(l.id, g, c.checked), c.checked ? `Enrolled in ${n}` : `Removed from ${n}`); return c; })(), ' ' + n))),
+          el('h4', {}, 'Learning by course'), placementLine(x.progress || []), await learningTable(x),
           el('h4', {}, `Unit results (${(x.results || []).length})`),
           (x.results || []).length ? el('div', { class: 'adchips' }, ...x.results.map(r => tag(`${unitLabel(r.unit).replace(/^.*· /, unitCourse(r.unit) >= 20 ? 'E' + (unitCourse(r.unit) - 20) + ' ' : unitCourse(r.unit) >= 10 ? 'M' + (unitCourse(r.unit) - 10) + ' ' : 'S' + unitCourse(r.unit) + ' ')}: ${num(r.pct)}%`, 'd-M'))) : el('p', { class: 'muted' }, 'No unit passed yet.'),
           el('h4', {}, `Test attempts (${(x.attempts || []).length})`),
           (x.attempts || []).length ? attemptTable(x.attempts.map(a => ({ ...a, nickname: l.nickname })), () => showUser(host)) : el('p', { class: 'muted' }, 'No tests taken.'),
           el('h4', {}, 'Saved progress'),
-          (x.progress || []).length ? table(['Unit', 'Questions done', ''], x.progress.map(g => el('tr', {}, el('td', {}, unitLabel(g.unit)), el('td', {}, String(g.items)),
+          (x.progress || []).length ? table(['Unit', 'Questions done', ''], x.progress.map(g => el('tr', {}, el('td', {}, g.unit === 'placement' ? 'Placement quiz' : unitLabel(g.unit)), el('td', {}, String(g.items)),
             el('td', {}, el('button', { class: 'btn small ghost', type: 'button', onclick: () => modal('Reset this progress?', `All saved progress of ${l.nickname} in ${unitLabel(g.unit)} is deleted. Test attempts are kept.`, [{ t: 'Cancel', cls: 'ghost' }, { t: 'Reset', cls: 'primary', on: () => busy(() => B().resetProgress(l.id, g.unit), 'Progress reset').then(() => showUser(host)) }]) }, 'Reset'))))) : el('p', { class: 'muted' }, 'Nothing saved yet.'),
           (x.certificates || []).length ? el('p', {}, '🎓 Certificates: ', ...(x.certificates.map(c => tag(c.code, 'd-M')))) : null);
         card.append(lc);
-      });
+      }
       if (!(d.learners || []).length) card.append(el('p', { class: 'muted' }, 'This account has no learner profile.'));
       host.append(card);
+    }
+
+    async function learningTable(x) {
+      const passed = (x.results || []).map(r => r.unit), prog = x.progress || [];
+      const ks = [...new Set([...(x.enrolments || []).map(e => e.stage), ...prog.map(p => unitCourse(p.unit)).filter(Boolean)])].sort((a, b) => a - b);
+      if (!ks.length) return el('p', { class: 'muted' }, 'No course started.');
+      const rows = await Promise.all(ks.map(g => courseStats(g, prog, passed)));
+      const st = g => { const e = (x.enrolments || []).find(y => y.stage === g); return e ? e.status || 'active' : 'not enrolled'; };
+      return table(['Course', 'Access', 'Lessons', 'Practice', 'Unit Tests', 'Next stage', 'Last activity'], rows.map(c => el('tr', {}, el('td', {}, courseName(c.g)), el('td', {}, st(c.g)),
+        el('td', {}, bar(c.lessons)), el('td', {}, bar(c.practice), el('small', { class: 'muted' }, ` ${c.qd}/${c.qs}`)), el('td', {}, bar(c.tests), el('small', { class: 'muted' }, ` ${c.passed}/${c.units}`)),
+        el('td', {}, c.ready ? tag('ready', 'd-M') : tag('not yet', 'd-H')), el('td', {}, day(c.last)))), 'notex');
     }
 
     /* ---------- exams ---------- */
