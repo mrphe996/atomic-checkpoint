@@ -312,3 +312,118 @@ NOTES[(5, "5.3")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): parallel lines with the given angle and the asked one ('?') at the right positions (acute angles
+# at a, c, e, g of the figure); triangles drawn to their real angles with the exterior angle marked; angles to bisect.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, tri_pts
+_A = r"(\d+)°?"
+
+
+def _pair(kind, given, asked="?", acute=None):
+    """parallel-lines picture: kind corr/alt/co/vert; 'acute' says whether the GIVEN angle is acute"""
+    if acute is None:
+        try: acute = int(str(given).rstrip("°")) < 90
+        except ValueError: acute = True
+    pos = {("corr", True): ("a", "e"), ("corr", False): ("b", "f"), ("alt", True): ("c", "e"), ("alt", False): ("d", "f"),
+           ("co", True): ("e", "d"), ("co", False): ("d", "e"), ("vert", True): ("a", "c"), ("vert", False): ("b", "d")}[(kind, acute)]
+    return PAR(**{pos[0]: given, pos[1]: asked})
+
+
+def EXT(A, B, la, lb, lc, ext, at=2):
+    """triangle with interior angles A, B (C = 180 − A − B) drawn to size; exterior angle at vertex 'at' (2 = C, 0 = A)"""
+    side = [0, 2] if at == 2 else [2, 0]
+    return {"kind": "shape", "pts": tri_pts(A, B), "ang": [la, lb, lc], "ext": {"side": side, "v": "D", "ang": ext}}
+
+
+_KIND = {"Corresponding": "corr", "Alternate": "alt", "Co-interior": "co", "Vertically opposite": "vert"}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^(Corresponding|Alternate|Co-interior|Vertically opposite)(?: to)? (\d+)°\?$", p)
+    if m: return _pair(_KIND[m[1]], f"{m[2]}°")
+    m = _re.match(r"^(Corresponding|Alternate|Co-interior) angles ([^.]+?) and ([^.]+?)\. ", p)
+    if m:
+        g = m[3].strip(); g = g + "°" if g.isdigit() else g
+        return _pair(_KIND[m[1]], m[2].strip(), g, acute=(int(g[:-1]) < 90) if g[:-1].isdigit() else True)
+    m = _re.match(r"^Opposite(?: interior)? (\d+)°?,? (?:and )?(\d+)°?\. Exterior\?$", p)
+    if m:
+        a, b = int(m[1]), int(m[2])
+        if a + b < 175: return EXT(a, b, f"{a}°", f"{b}°", "", "?")
+    m = _re.match(r"^Exterior (\d+)°?, one opposite (\d+)°?\. Other\?$", p)
+    if m: e, a = int(m[1]), int(m[2]); return EXT(a, e - a, f"{a}°", "?", "", f"{e}°")
+    m = _re.match(r"^Exterior (\d+)°?\. Adjacent interior\?$", p)
+    if m: e = int(m[1]); return EXT(e / 2, e / 2, "", "", "?", f"{e}°")
+    m = _re.match(r"^Opposite(?: interior)? x(?: and|,) (\d?)x[,.] [Ee]xterior (\d+)°?\. x\?$", p)
+    if m: k, e = int(m[1] or 1), int(m[2]); x = e / (1 + k); return EXT(x, k * x, "x", f"{m[1]}x", "", f"{e}°")
+    m = _re.match(r"^Exterior (\d+)°?, opposite interior angles equal\. Each\?$", p)
+    if m: e = int(m[1]); return EXT(e / 2, e / 2, "?", "?", "", f"{e}°")
+    if p.startswith("Right-angled triangle with a 35° angle"): return EXT(35, 90, "35°", "90°", "", "?", at=0)
+    if p.startswith("Isosceles, base angles 52°"): return EXT(52, 52, "52°", "52°", "", "?")
+    m = _re.match(r"^Bisect (\d+)°\. (?:Each half|Half)\?$", p)
+    if m: a = int(m[1]); return {"kind": "anglept", "angles": [a / 2, a / 2], "labels": ["?", "?"]}
+    return None
+
+
+add_figs(NOTES, {
+    "m8u05s1r08": PAR(e="52°", h="?"), "m8u05s1p03": {"kind": "parallel", "labels": {"c": "52°", "g": "41°"}},
+    "m8u05s1p05": {"kind": "shape", "pts": [[0, 0], [5, 0], [6.5, 3], [1.5, 3]], "ang": ["63°", "?", "", ""]},
+    "m8u05s1p07": {"kind": "shape", "pts": [[0, 0], [7, 0], [5.6, 3], [1.1, 3]], "ang": ["70°", "55°", "?", "?"]},
+    "m8u05s2p01": EXT(50, 50, "50°", "3x", "", "4x + 10"), "m8u05s2p08": EXT(40, 50, "40°", "y + 10", "", "2y"),
+    "m8u05s2p03": {"kind": "shape", "pts": tri_pts(60, 70), "ang": ["", "", ""], "ext": {"side": [0, 2], "v": "D", "ang": "?"}},
+    "m8u05s3r07": {"kind": "shape", "pts": [[0, 0], [8, 0]], "s": ["12 cm"]},
+    "m8u05s1p04": PAR(c="x", f="?", b="y"), "m8u05s1m06": PAR(d="x + 20", e="x"), "m8u05s1p06": PAR(a="3y", e="2y + 30"), "m8u05s1a03": PAR(d="7k", e="2k"),
+    "m8u05s2p06": EXT(40, 60, "2k", "3k", "4k", "?", at=0), "m8u05s2a03": EXT(67.5, 67.5, "", "", "x", "3x"),
+    "m8u05s2a02": EXT(55, 65, "p", "q", "r", "?"), "m8u05s2p04": EXT(55, 65, "a", "b", "", "e"), "m8u05s2r07": EXT(55, 65, "", "", "", "?"),
+    "m8u05s3p04": {"kind": "anglept", "angles": [22.5, 22.5, 45], "labels": ["?", "", ""]},
+    "m8u05s3p06": {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 6]], "s": ["8 cm", "6 cm", "10 cm"]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.search(r"PQ = PR\. QRS is a straight line and angle PRS = (\d+)°", p)
+    if m: e = int(m[1]); c = 180 - e; return {"kind": "shape", "pts": tri_pts(c, c), "v": ["Q", "R", "P"], "ang": ["", "?", ""], "ext": {"side": [0, 1], "v": "S", "ang": f"{e}°"}}
+    m = _re.search(r"crosses PQ at an angle of (\d+)° and crosses RS at angle x, which is corresponding", p) or _re.search(r"corresponding to an angle of (\d+)° on parallel", p)
+    if m: return _pair("corr", f"{m[1]}°", "x")
+    m = _re.search(r"Each half measures (\d+)°", p)
+    if m: a = int(m[1]); return {"kind": "anglept", "angles": [a, a], "labels": [f"{a}°", f"{a}°"]}
+    m = _re.search(r"An angle of (\d+)° is bisected", p)
+    if m: a = int(m[1]); return {"kind": "anglept", "angles": [a / 2, a / 2], "labels": ["?", "?"]}
+    m = _re.search(r"exterior angle of a triangle is (\d+)°\. One interior opposite angle is (\d+)°", p)
+    if m: e, a = int(m[1]), int(m[2]); return EXT(a, e - a, f"{a}°", "?", "", f"{e}°")
+    m = _re.search(r"An exterior angle of a triangle is (\d+)°\. Find the interior angle next to it", p)
+    if m: e = int(m[1]); return EXT(e / 2, e / 2, "", "", "?", f"{e}°")
+    m = _re.search(r"exterior angle of (\d+)°\. Explain why the two interior opposite", p)
+    if m: e = int(m[1]); return EXT(e / 2 - 5, e / 2 + 5, "", "", "", f"{e}°")
+    m = _re.search(r"Two straight lines cross\. One of the angles is (\d+)°", p)
+    if m: a = int(m[1]); return {"kind": "anglept", "angles": [a, 180 - a, a, 180 - a], "labels": [f"{a}°", "b", "a", ""]}
+    m = _re.search(r"Four angles meet at a point\. They are (\d+)°, x°, (\d)x° and (\d+)°", p)
+    if m:
+        a, k, c = int(m[1]), int(m[2]), int(m[3]); x = (360 - a - c) / (1 + k)
+        return {"kind": "anglept", "angles": [a, x, k * x, c], "labels": [f"{a}°", "x°", f"{k}x°", f"{c}°"]}
+    m = _re.search(r"angles of a quadrilateral are (\d)x°, (\d)x°, (\d+)° and (\d+)°", p)
+    if m:
+        from maths_notes_v4.kit4 import quad_pts
+        k1, k2, c, d = int(m[1]), int(m[2]), int(m[3]), int(m[4]); x = (360 - c - d) / (k1 + k2)
+        try: return {"kind": "shape", "pts": quad_pts(k1 * x, k2 * x, c, d), "ang": [f"{k1}x°", f"{k2}x°", f"{c}°", f"{d}°"]}
+        except ValueError: return None
+    m = _re.search(r"perpendicular bisector meets it at M\. How far is M from each end|Line AB is (\d+) cm long\. You construct its perpendicular", p)
+    if m:
+        L = _re.search(r"(\d+) cm long", p)[1]
+        return {"kind": "shape", "pts": [[0, 0], [8, 0]], "s": [f"{L} cm"], "v": ["A", "B"]}
+    m = _re.search(r"Angle p = (\d+)°\. Angle t is corresponding to p", p)
+    if m: return PAR(b="p", f="t")
+    m = _re.search(r"A road crosses two parallel railway lines\. The angle between the road and the first line is (\d+)°", p)
+    if m: return PAR(a=f"{m[1]}°")
+    return None
+
+
+test_pic = _tpic
