@@ -21,6 +21,8 @@ d = tempfile.mkdtemp(); qp, ms = os.path.join(d, 'qp.pdf'), os.path.join(d, 'ms.
 open(qp, 'wb').write(pdf([['Test paper'], ['1 Work out 2 + 3', '(Total for Question 1 is 2 marks)'], ['2 Solve x + 1 = 4', '(Total for Question 2 is 3 marks)']]))
 open(ms, 'wb').write(pdf([['General marking guidance'], ['1 answer 5 B2', 'Total 2 marks'], ['2 answer 3 M1 A2', 'Total 3 marks']]))
 
+import re, sys
+if "PAPERS_ON = false" in open(os.path.join(os.path.dirname(__file__), "../web/app.js")).read(): print("skipped: past papers are paused (PAPERS_ON = false in web/app.js)"); sys.exit(0)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1360, 'height': 1000}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
