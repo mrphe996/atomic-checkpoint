@@ -618,3 +618,122 @@ NOTES[(14, "14.6")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): map scales as double number lines; points (and mirror lines or the centre of
+# turn) on a coordinate grid – the image is left for the learner; shapes and their enlargements side by side.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+_P = r"\((−?\d+), (−?\d+)\)"
+N_ = lambda t: int(t.replace("−", "-"))
+
+
+def GRID(points, lines=(), pad=2):
+    xs = [p[0] for p in points] + [l["x"] for l in lines if "x" in l]; ys = [p[1] for p in points] + [l["y"] for l in lines if "y" in l]
+    lo_x, hi_x, lo_y, hi_y = min(xs + [0]) - pad, max(xs + [0]) + pad, min(ys + [0]) - pad, max(ys + [0]) + pad
+    return {"kind": "coord", "x": [lo_x, hi_x], "y": [lo_y, hi_y], "points": [{"x": p[0], "y": p[1], "l": p[2]} for p in points], "lines": [dict(l, dash=True, col="#D62F4B") for l in lines]}
+
+
+def SCALE(a, b, ua, ub, ask="real"):
+    """map lengths a (given scale) and b (asked) against real lengths"""
+    mx = max(a, b) * 1.15
+    return {"kind": "dnl", "max": mx, "top": [[0, "0"], [a, f"{a:g} cm"], [b, f"{b:g} cm" if ask == "real" else "?"]], "bot": [[0, "0"], [a, ua], [b, "?" if ask == "real" else ub]], "names": ["map", "real"]}
+
+
+def _pic(q):
+    p = q["prompt"]
+    m = _re.match(rf"^Distance (?:from )?{_P} to {_P}\??$", p)
+    if m: a, b, c, d = map(N_, m.groups()); return GRID([(a, b, f"({m[1]}, {m[2]})"), (c, d, f"({m[3]}, {m[4]})")])
+    m = _re.match(rf"^{_P} (?:translated |→ |in )", p)
+    if m and "a" not in m.groups():
+        a, b = N_(m[1]), N_(m[2]); m2 = _re.search(rf"→ {_P}", p)
+        pts = [(a, b, f"({m[1]}, {m[2]})")] + ([(N_(m2[1]), N_(m2[2]), f"({m2[1]}, {m2[2]})")] if m2 else [])
+        lines = []
+        m3 = _re.search(r"in (x|y) = (−?\d+)|in the (x|y)-axis", p)
+        if m3: lines = [{"y": 0} if m3[3] == "x" else {"x": 0}] if m3[3] else [{m3[1]: N_(m3[2])}]
+        return GRID(pts, lines)
+    m = _re.match(rf"^Reflect {_P} in (?:the (x|y)-axis|(x|y) = (−?\d+))\.", p)
+    if m: a, b = N_(m[1]), N_(m[2]); line = ({"y": 0} if m[3] == "x" else {"x": 0}) if m[3] else {m[4]: N_(m[5])}; return GRID([(a, b, f"({m[1]}, {m[2]})")], [line])
+    m = _re.match(rf"^Rotate {_P} (\d+)° (?:(anti)?clockwise )?about {_P}\.", p)
+    if m: a, b, c, d = N_(m[1]), N_(m[2]), N_(m[5]), N_(m[6]); return GRID([(a, b, f"({m[1]}, {m[2]})"), (c, d, "centre")])
+    m = _re.match(r"^1 cm represents ([\d.]+) (km|m)\. ([\d.]+) (km|m) is \? cm", p) or _re.match(r"^1 cm represents ([\d.]+) (km|m)\. ([\d.]+) (km|m) = \? cm", p)
+    if m: return SCALE(1, float(m[3]) / float(m[1]), f"{m[1]} {m[2]}", f"{m[3]} {m[4]}", ask="map")
+    m = _re.match(r"^1 cm represents ([\d.]+) (km|m)\. ([\d.]+) cm (?:represents|=) \? (km|m)", p)
+    if m: return SCALE(1, float(m[3]), f"{m[1]} {m[2]}", "")
+    m = _re.match(r"^1 : ([\d  ]+)(?: plan)?\. ([\d.]+) cm (?:represents|=) \? (km|m)", p)
+    if m: n = int(m[1].replace(" ", "").replace(" ", "")); return SCALE(1, float(m[2]), f"{n:,} cm".replace(",", " "), "")
+    m = _re.match(r"^A ([\d.]+) cm (?:line|side) is enlarged by scale factor (\d+)|^([\d.]+) cm, scale factor (\d+)\?|^A ([\d.]+) cm side, scale factor (\d+)", p)
+    if m:
+        g = [x for x in m.groups() if x]; L = float(g[0]); k = int(g[1])
+        return {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [2, 0], [2, 2], [0, 2]], "s": [f"{g[0]} cm", "", "", ""]}, {"kind": "shape", "pts": [[0, 0], [2 * k, 0], [2 * k, 2 * k], [0, 2 * k]], "s": ["?", "", "", ""]}], "caps": ["shape", f"× {k}"]}
+    m = _re.match(r"^([\d.]+) (?:cm )?→ ([\d.]+)(?: cm)?\. Scale factor\?$", p)
+    if m: return {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [2, 0], [2, 1.2], [0, 1.2]], "s": [m[1], "", "", ""]}, {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3.6], [0, 3.6]], "s": [m[2], "", "", ""]}]}
+    return None
+
+
+add_figs(NOTES, {
+    "m7u14s1p02": {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 6], [0, 6]], "s": ["8 cm", "6 cm", "", ""], "right": [0, 1, 2, 3], "note": "plan 1 : 50"},
+    "m7u14s1p03": SCALE(9, 1, "450 m", "?", ask="map") if False else {"kind": "dnl", "max": 10.4, "top": [[0, "0"], [1, "1 cm"], [9, "9 cm"]], "bot": [[0, "0"], [1, "?"], [9, "450 m"]], "names": ["plan", "real"]},
+    "m7u14s1p07": {"kind": "dnl", "max": 13.8, "top": [[0, "0"], [1, "1 cm"], [12, "12 cm"]], "bot": [[0, "0"], [1, "?"], [12, "240 km"]], "names": ["map", "real"]},
+    "m7u14s1p06": {"kind": "row", "items": [{"kind": "solid", "solid": "cuboid", "labels": {"a": "4.5 m"}}, {"kind": "solid", "solid": "cuboid", "labels": {"a": "?"}}], "caps": ["real car", "model 1 : 18"]},
+    "m7u14s2p01": GRID([(-2, -2, "(−2, −2)"), (3, -2, "(3, −2)")]),
+    "m7u14s2p02": {"kind": "coord", "x": [-6, 4], "y": [-1, 7], "polys": [{"pts": [[-4, 1], [2, 1], [2, 5], [-4, 5]]}]},
+    "m7u14s2p03": GRID([(-6, 3, "(−6, 3)"), (2, 3, "(2, 3)")]),
+    "m7u14s2p04": {"kind": "coord", "x": [-5, 2], "y": [-4, 7], "segs": [[0, 0, 0, 5], [0, 5, -3, 5], [-3, 5, -3, -2]], "points": [{"x": 0, "y": 0, "l": "start"}, {"x": -3, "y": -2, "l": "end"}]},
+    "m7u14s2p07": GRID([(-1, 4, "(−1, 4)"), (-1, -2, "(−1, −2)")]),
+    "m7u14s2a01": GRID([(-3, -1, "(−3, −1)"), (5, 4, "(5, 4)")]),
+    "m7u14s2r07": GRID([(-1, 3, "A (−1, 3)")], pad=8) if False else {"kind": "coord", "x": [-9, 2], "y": [-1, 5], "points": [{"x": -1, "y": 3, "l": "A"}]},
+    "m7u14s2p08": {"kind": "coord", "x": [-1, 5], "y": [-5, 6], "points": [{"x": 2, "y": -3, "l": "A"}]},
+    "m7u14s3p01": {"kind": "coord", "x": [-5, 4], "y": [-4, 4], "polys": [{"pts": [[0, 0], [2, 0], [0, 3]]}]},
+    "m7u14s3p06": {"kind": "coord", "x": [-6, 3], "y": [-1, 8], "points": [{"x": 1, "y": 1, "l": "(1, 1)"}, {"x": -4, "y": 6, "l": "(−4, 6)"}]},
+    "m7u14s4p01": {"kind": "coord", "x": [-1, 5], "y": [-6, 6], "polys": [{"pts": [[1, 2], [3, 2], [1, 5]]}], "lines": [{"y": 0, "dash": True, "col": "#D62F4B"}]},
+    "m7u14s4p04": GRID([(2, 7, "(2, 7)")], [{"y": 4}]),
+    "m7u14s4p06": GRID([(-3, 2, "(−3, 2)")]),
+    "m7u14s4a01": {"kind": "coord", "x": [-1, 7], "y": [-1, 7], "points": [{"x": 2, "y": 5, "l": "(2, 5)"}], "lines": [{"m": 1, "c": 0, "dash": True, "col": "#D62F4B", "label": "y = x"}]},
+    "m7u14s4a03": GRID([(3, -5, "(3, −5)")], [{"y": 2}]),
+    "m7u14s5r06": {"kind": "row", "items": [{"kind": "flow", "nodes": [{"x": 240, "y": 160, "t": "→"}], "edges": []}, {"kind": "flow", "nodes": [{"x": 240, "y": 160, "t": "↓"}], "edges": []}], "caps": ["before", "after"]},
+    "m7u14s5p06": {"kind": "clock", "h": 12, "m": 20},
+    "m7u14s6p01": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 3], [0, 3]], "s": ["4", "3", "", ""], "right": [0, 1, 2, 3]},
+    "m7u14s6p02": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 3], [0, 3]], "s": ["4", "3", "", ""], "right": [0, 1, 2, 3]},
+    "m7u14s6p04": {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [5, 0], [2.6, 4.6]], "s": ["5", "6", "7"]}, {"kind": "shape", "pts": [[0, 0], [15, 0], [7.8, 13.8]], "s": ["15", "", "?"]}]},
+    "m7u14s6p05": {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [5, 0], [5, 2], [0, 2]], "s": ["5", "2", "", ""]}, {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 4], [0, 4]], "s": ["8", "4", "", ""]}]},
+    "m7u14s6p06": {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [10, 0], [10, 15], [0, 15]], "s": ["10 cm", "15 cm", "", ""]}, {"kind": "shape", "pts": [[0, 0], [25, 0], [25, 37.5], [0, 37.5]], "s": ["25 cm", "?", "", ""]}]},
+    "m7u14s6a01": {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [3, 0], [3, 3], [0, 3]], "note": "9 cm²"}, {"kind": "shape", "pts": [[0, 0], [9, 0], [9, 9], [0, 9]], "note": "81 cm²"}]},
+    "m7u14s6a02": {"kind": "solid", "solid": "cuboid", "labels": {"a": "2 cm", "b": "2 cm", "c": "2 cm"}},
+    "m7u14s6r08": {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [5, 0], [5, 1], [0, 1]], "s": ["5", "1", "", ""]}, {"kind": "shape", "pts": [[0, 0], [25, 0], [25, 5], [0, 5]], "s": ["25", "?", "", ""]}]},
+})
+auto_figs(NOTES, _pic)
+test_pic = _pic
+
+
+def _tpic(q):
+    """Unit Test prompts: the given points on a grid (never the image), map scales as double number lines, the shape and its enlargement with the asked side left as ?"""
+    p = q["prompt"]; pts = [(N_(a), N_(b), f"({a}, {b})") for a, b in _re.findall(_P, p)]
+    if "rectangle are" in p: return GRID(pts)
+    m = _re.search(r"in the line (x|y) = (−?\d+)|mirror line (x|y) = (−?\d+)", p)
+    if m and pts: return GRID(pts, [{m[1]: N_(m[2])}])
+    if m: return {"kind": "coord", "x": [-1, 9], "y": [-1, 5], "lines": [{m[3]: N_(m[4]), "dash": True, "col": "#D62F4B"}], "points": [{"x": N_(m[4]) + 5, "y": 2, "l": "P"}]}
+    if pts and _re.search(r"^(Reflect|Rotate|Translate|Find the distance|In which quadrant|Point B)", p):
+        lines = [{"y": 0}] if "x-axis" in p else [{"x": 0}] if "y-axis" in p else []
+        if "about the origin" in p: pts.append((0, 0, "O"))
+        return GRID(pts, lines)
+    m = _re.search(r"1 cm represents (\d+) (km|m)\..*? (\d+) cm (?:long )?on the (?:map|plan)|1 cm represents (\d+) (km|m)\. Two towns are (\d+) cm", p)
+    if m: g = [x for x in m.groups() if x]; return SCALE(1, float(g[2]), f"{g[0]} {g[1]}", "")
+    m = _re.search(r"1 cm represents (\d+) (m|km)\. A real wall is (\d+) m", p)
+    if m: return SCALE(1, int(m[3]) / int(m[1]), f"{m[1]} {m[2]}", f"{m[3]} {m[2]}", ask="map")
+    m = _re.search(r"scale 1 : (\d+)\. A garden is (\d+) cm", p)
+    if m: return SCALE(1, float(m[2]), f"{int(m[1])} cm", "")
+    m = _re.search(r"side of (\d+) cm becomes (\d+) cm", p)
+    if m:
+        m2 = _re.search(r"Another side was (\d+) cm", p)
+        if m2: return {"kind": "shape", "pts": [[0, 0], [int(m[1]), 0], [int(m[1]), int(m2[1])], [0, int(m2[1])]], "s": [f"{m[1]} cm", f"{m2[1]} cm", "", ""], "right": [0, 1, 2, 3], "note": f"{m[1]} cm → {m[2]} cm"}
+        return {"kind": "dnl", "max": int(m[2]) * 1.15, "top": [[0, "0"], [int(m[1]), f"{m[1]} cm"]], "bot": [[0, "0"], [int(m[2]), f"{m[2]} cm"]], "names": ["shape", "image"]}
+    m = _re.search(r"rectangle (\d+) cm by (\d+) cm is enlarged by scale factor (\d+)", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [int(m[2]), 0], [int(m[2]), int(m[1])], [0, int(m[1])]], "s": [f"{m[2]} cm", f"{m[1]} cm", "", ""], "right": [0, 1, 2, 3]}
+    m = _re.search(r"triangle with an angle of (\d+)°", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [5, 0], [1.6, 3.2]], "a": [f"{m[1]}°", "", ""]}
+    return _pic(q)
+
+
+test_pic = _tpic
