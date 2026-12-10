@@ -169,29 +169,33 @@
   .tp-room>.tp-in{overflow-y:auto;-webkit-overflow-scrolling:touch}
   .tp-room .pp-q,.tp-room .tp-q{min-height:auto}
   .tp-room .tp-tools{padding-bottom:4px}
-  .tp-room .tp-x,.tp-room .tp-hint,.tp-room .tp-music{width:48px;height:48px;border-width:3px;box-shadow:0 3px 0 #E3D9C6}
-  .tp-room .spk{width:56px;height:56px;box-shadow:0 4px 0 #2A5AA3}
-  .tp-room .tp-x>svg,.tp-room .tp-hint>svg,.tp-room .tp-music>svg,.tp-room .spk>svg{max-width:70%;max-height:70%}
-  .tp-room button>svg.artstill{padding:4px}
-  .tp-room .dot{width:12px;height:12px}.tp-room .dots{gap:7px}
   .tp-room .tp-fig{margin-top:8px;padding:4px}.tp-room .tp-fig svg{max-height:24vh}
   .tp-room .tp-q.look .opts{flex:none;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px;margin-top:10px}
   .tp-room .tp-q.look .opt.word{min-height:64px;border-width:4px;border-radius:20px}
   .tp-room .tp-q.look .opt:not(.word){height:clamp(96px,17vh,140px)}
 }
 
-/* the top row: X · ‹ dots › · read aloud · hint · music. Dots and arrows are buttons: go back to a question or ahead */
-.tp-room .tp-tools>.tp-slot{flex:1;min-width:0;display:flex;justify-content:center}
-.tp-room .tp-slot .bar{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
-.tp-room .tp-slot .dots{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
-.tp-room .tp-slot .dot{border:0;padding:0;cursor:pointer}
-.tp-room .tp-slot .dot:focus-visible,.tp-room .qnav:focus-visible{outline:3px solid #3E7BD6;outline-offset:2px}
-.tp-room .qnav{width:36px;height:36px;flex:none;border-radius:50%;border:3px solid #E3D9C6;background:#fff;color:#222;font:800 22px/1 Lexend,sans-serif;display:grid;place-items:center;padding:0 0 3px}
-.tp-room .qnav:disabled{opacity:.3;cursor:default}
-@media (max-width:600px){
-  .tp-room .tp-tools{gap:6px;padding-left:8px;padding-right:8px}
-  .tp-room .tp-slot .bar{gap:4px}.tp-room .tp-slot .dots{gap:5px}
-  .tp-room .tp-slot .dot{width:9px;height:9px}.tp-room .tp-slot .dot.on{transform:scale(1.3)}
-  .tp-room .qnav{width:28px;height:28px;font-size:18px;border-width:2px}
-  .tp-room .tp-x,.tp-room .tp-hint,.tp-room .tp-music,.tp-room .spk{width:44px;height:44px}
-}
+
+/* top row: X on the left; read aloud, hint and music on the right, all the same size and in one line */
+.tp-room .tp-tools>.tp-slot{display:contents}
+.tp-room .tp-tools .spk{width:64px;height:64px;box-shadow:0 5px 0 #2A5AA3}
+.tp-room .tp-tools .spk.bk{box-shadow:0 5px 0 #6B3AAE}
+/* bottom row: big ‹ and › buttons, and every question number to pick */
+.tp-room .tp-nav{display:flex;align-items:center;gap:10px;width:100%;max-width:1000px;margin:0 auto;box-sizing:border-box;padding:8px 14px max(10px,env(safe-area-inset-bottom));background:#FFF8EC;border-top:2px solid #EFE6D5}
+.tp-room .tp-nav[hidden]{display:none}
+.tp-room .qnav{width:64px;height:56px;flex:none;border-radius:20px;border:4px solid #E3D9C6;background:#fff;color:#222;font:800 34px/1 Lexend,sans-serif;display:grid;place-items:center;padding:0 0 5px;box-shadow:0 4px 0 #E3D9C6}
+.tp-room .qnav:active{transform:translateY(3px);box-shadow:0 1px 0 #E3D9C6}
+.tp-room .qnav:disabled{opacity:.35;cursor:default;transform:none}
+.tp-room .qnums{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;justify-content:safe center}
+.tp-room .qnums::-webkit-scrollbar{display:none}
+.tp-room .qn{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid #E3D9C6;background:#fff;color:#444;font:700 16px/1 Lexend,sans-serif;padding:0}
+.tp-room .qn.done{background:#2EAD6B;border-color:#2EAD6B;color:#fff}
+.tp-room .qn.on{background:#FFC83D;border-color:#E0A82E;color:#222;transform:scale(1.12)}
+.tp-room .qn:focus-visible,.tp-room .qnav:focus-visible{outline:3px solid #3E7BD6;outline-offset:2px}
+@media (max-width:600px){.tp-room .tp-nav{gap:6px;padding-left:8px;padding-right:8px}.tp-room .qnav{width:54px;height:52px}.tp-room .qn{width:36px;height:36px;font-size:15px}}
+/* A, B, C, D on the answers */
+.tp-room .opt{position:relative}
+.tp-room .optl{position:absolute;top:6px;left:8px;width:26px;height:26px;border-radius:50%;background:#F3ECDD;color:#5B4A2E;font:800 14px/26px Lexend,sans-serif;text-align:center;pointer-events:none}
+.tp-room .opt.word{padding-left:40px;padding-right:40px}
+.tp-room .opt.yes .optl{background:#2EAD6B;color:#fff}
+.tp-room .opt.word .optl{top:50%;left:10px;transform:translateY(-50%)}

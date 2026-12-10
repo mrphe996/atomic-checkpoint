@@ -36,21 +36,25 @@
   for (const [k, n] of Object.entries({ spk: 'volume', book: 'music', mic: 'microphone', ear: 'volume', home: 'house', again: 'repeat', x: 'symcross', hint: 'bulb', musicOn: 'music', musicOff: 'mute', tv: 'tv', abc: 'abcblocks', star: 'star' })) {
     const a = window.CamEmoji && CamEmoji.el(n, (I[k].match(/width="(\d+)"/) || [0, 44])[1]); if (a) I[k] = a.outerHTML; }
   const gap = s => String(s).replace('___', '<b class="tp-gap">?</b>');
+  // A, B, C, D on every answer (not on the grammar balloons)
+  const letters = root => root.querySelectorAll('.opts > .opt:not(.balloon)').forEach((b, i) => { if (!b.querySelector('.optl')) b.insertAdjacentHTML('afterbegin', `<span class="optl" aria-hidden="true">${String.fromCharCode(65 + i)}</span>`); });
   const btn = (cls, label, svg) => `<button class="${cls}" type="button" aria-label="${label}">${svg}</button>`;
 
   // host: element to fill; items: the lesson's questions; o: {rec(q), save(), back(), music?: {on, toggle()}}
   function run(host, items, o) {
     let qi = 0, tries = 0, hinted = false, busy = false, turn = 0, hand = null, list = items.map((_, i) => i), firstRound = true;
-    const H = s => { hush(); dropHand(); host.innerHTML = s; tools.querySelector('.tp-hint').hidden = !host.querySelector('.tp-q');
-      // the question's bar (‹ dots › and the read-aloud button) sits in the top row, next to X, hint and music
-      const slot = tools.querySelector('.tp-slot'), bar = host.querySelector('.bar'); slot.replaceChildren(); if (bar) slot.append(bar);
-      slot.querySelectorAll('[data-q]').forEach(b => b.onclick = () => goQ(+b.dataset.q)); };
+    const H = s => { hush(); dropHand(); host.innerHTML = s; letters(host); tools.querySelector('.tp-hint').hidden = !host.querySelector('.tp-q');
+      // the read-aloud button(s) sit in the top row beside hint and music; ‹ question numbers › go along the bottom
+      const slot = tools.querySelector('.tp-slot'), bar = host.querySelector('.bar'); slot.replaceChildren(); nav.replaceChildren();
+      if (bar) { slot.append(...bar.querySelectorAll('.spk')); const d = bar.querySelector('.dots'); if (d) { nav.innerHTML = d.innerHTML; nav.querySelectorAll('[data-q]').forEach(b => b.onclick = () => goQ(+b.dataset.q)); const on = nav.querySelector('.qn.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); } bar.remove(); }
+      nav.hidden = !nav.childElementCount; };
     const goQ = k => { if (k < 0 || k >= list.length || k === qi) return; turn++; qi = k; show(); };   // look back at a question, or skip ahead
     const room = () => host.parentNode;
     // the room's own buttons, always in the same place: X (leave), hint, music on/off
     const tools = document.createElement('div'); tools.className = 'tp-tools';
-    tools.innerHTML = btn('tp-x', 'Leave the lesson', I.x) + '<span class="tp-slot"></span>' + btn('tp-hint', 'Help me', I.hint) + (o.music ? btn('tp-music', 'Music on or off', '') : '');
+    tools.innerHTML = btn('tp-x', 'Leave the lesson', I.x) + '<span></span><span class="tp-slot"></span>' + btn('tp-hint', 'Help me', I.hint) + (o.music ? btn('tp-music', 'Music on or off', '') : '');
     host.before(tools);
+    const nav = document.createElement('nav'); nav.className = 'tp-nav'; nav.setAttribute('aria-label', 'Questions'); nav.hidden = true; host.after(nav);
     tools.querySelector('.tp-x').onclick = () => { stop(); o.back(); };
     tools.querySelector('.tp-hint').onclick = () => giveHint();
     const mb = tools.querySelector('.tp-music');
@@ -58,11 +62,11 @@
     if (mb) { mb.onclick = () => { o.music.toggle(); drawMusic(); }; drawMusic(); }
     const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.', spell: 'Listen, and spell the word.', gram: 'Look, and tap the word.', look: 'Look, and tap.' };
     const Q = () => items[list[qi]];
-    const dots = () => `<button type="button" class="qnav" data-q="${qi - 1}" aria-label="Previous question"${qi ? '' : ' disabled'}>‹</button>` + list.map((n, i) => `<button type="button" class="dot${((o.seen && o.seen(items[n])) || {}).done ? ' done' : ''}${i === qi ? ' on' : ''}" data-q="${i}" aria-label="Question ${i + 1}"${i === qi ? ' aria-current="step"' : ''}></button>`).join('') + `<button type="button" class="qnav" data-q="${qi + 1}" aria-label="Next question"${qi < list.length - 1 ? '' : ' disabled'}>›</button>`;
+    const dots = () => `<button type="button" class="qnav" data-q="${qi - 1}" aria-label="Previous question"${qi ? '' : ' disabled'}>‹</button><span class="qnums">` + list.map((n, i) => `<button type="button" class="qn${((o.seen && o.seen(items[n])) || {}).done ? ' done' : ''}${i === qi ? ' on' : ''}" data-q="${i}" aria-label="Question ${i + 1}"${i === qi ? ' aria-current="step"' : ''}>${i + 1}</button>`).join('') + `</span><button type="button" class="qnav" data-q="${qi + 1}" aria-label="Next question"${qi < list.length - 1 ? '' : ' disabled'}>›</button>`;
     H(`<div class="tp-start${o.gram ? ' gstart' : ''}">${o.gram ? `<div class="gvid"></div>${o.gram.rule ? `<div class="tp-rule"><b>${o.gram.rule}</b>${o.gram.ex ? `<span>${o.gram.ex}</span>` : ''}</div>` : ''}` : ''}<div class="tp-startbtns">${btn('tp-play', o.gram ? 'Play the grammar game' : 'Start', (window.CamEmoji && CamEmoji.el('play', 150) || { outerHTML: '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>' }).outerHTML)}${o.toGram ? btn('tp-gbtn', 'Grammar game', I.abc + '<span>Grammar</span>') : ''}</div></div>`);
     if (o.gram && o.gram.video) host.querySelector('.gvid').append(o.gram.video());
     host.querySelector('.tp-play').onclick = () => { if (o.music && o.music.auto) { o.music.auto(); drawMusic(); } show(true); };
-    const gb = host.querySelector('.tp-gbtn'); if (gb) gb.onclick = () => { stop(); tools.remove(); o.toGram(); };
+    const gb = host.querySelector('.tp-gbtn'); if (gb) gb.onclick = () => { stop(); tools.remove(); nav.remove(); o.toGram(); };
 
     function show(first) {
       const q = Q(), t = q.tap || {}; tries = 0; hinted = false; busy = false;
@@ -239,6 +243,7 @@
     const opts = q.options.map((x, i) => x.e ? `<button class="opt${resp === i ? ' sel' : ''}" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`
       : `<button class="opt word${resp === i ? ' sel' : ''}" type="button" data-i="${i}">${x.t}</button>`).join('');
     box.innerHTML = `${top}${words}${big}${t.part === 'listen' ? scene(t) : ''}<div class="opts" style="--n:${q.options.length}">${opts}</div>`;
+    letters(box);
     if (q.fig && window.QE && QE.figure) { const fb = document.createElement('div'); fb.className = 'tp-fig'; fb.append(QE.figure(q.fig)); box.querySelector('.opts').before(fb); fit(fb); }
     const speak = async () => { await say(TEST_SAY[t.part] || TEST_SAY.hear); if (t.part === 'hear' && t.say) await say(t.say); if (t.part === 'listen' && t.say) { await say(t.say); if (q.audio) Primary.play(q.audio); } };
     box.querySelector('.spk').onclick = speak;

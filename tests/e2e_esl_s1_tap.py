@@ -42,7 +42,7 @@ with sync_playwright() as p:
             pg.evaluate(f"window.__heard = {r['show']!r}"); pg.click('.tp-mic')
         else:
             pg.click(f'.opt[data-i="{r["ok"]}"]')
-        pg.wait_for_function(f"document.querySelectorAll('.tp-room .dot.done').length > {i} || !!document.querySelector('.tp-end')", timeout=20000)
+        pg.wait_for_function(f"document.querySelectorAll('.tp-room .qn.done').length > {i} || !!document.querySelector('.tp-end')", timeout=20000)
         pg.wait_for_timeout(300)
     left = pg.evaluate("Core.reqLeft(Core.cur(), Core.sec('1.0')).length")
     ok(left == 0 and pg.query_selector('.tp-end') is not None, f'S3 Every answer is saved and the round ends with stars ({left} left)')

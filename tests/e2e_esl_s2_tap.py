@@ -26,7 +26,7 @@ with sync_playwright() as p:
                 pg.click(f'.tile[data-c="{c}"]:not(.used)'); pg.wait_for_timeout(120)
         else:
             pg.click(f'.opt[data-i="{r["ok"]}"]')
-        pg.wait_for_function(f"document.querySelectorAll('.tp-room .dot.done').length > {i} || !!document.querySelector('.tp-end')", timeout=20000)
+        pg.wait_for_function(f"document.querySelectorAll('.tp-room .qn.done').length > {i} || !!document.querySelector('.tp-end')", timeout=20000)
     ok(pg.wait_for_selector('.tp-end', timeout=20000) is not None, 'T3 The whole round (with spelling) can be finished')
     has = pg.evaluate("(async()=>{ const ids=[]; for (const n of [1,3,6,9]) { const d = await (await fetch('content/stage22-unit0'+n+'.json')).json(); ids.push(...d.sections.map(s => s.id)); } return ids; })()")
     ok(all(x in has for x in ('1.0', '3.7', '6.7', '9.7')), 'T5 Starter (1.0) and Check your progress 1-3 (3.7, 6.7, 9.7) are lessons')

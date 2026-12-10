@@ -28,7 +28,7 @@ with sync_playwright() as p:
             ok(pg.evaluate("document.querySelectorAll('.gplay .opt.balloon').length >= 2 && !!document.querySelector('.gtrain .gapcar')"), f'{dev} stage {stg - 20}: the grammar game shows the sentence train and word balloons')
             k = pg.evaluate("Core.C.sections[1].grq[0].options.findIndex(o => o.ok)")
             pg.evaluate(f"document.querySelector('.gplay .opt[data-i=\"{k}\"]').click()"); pg.wait_for_timeout(500)
-            gs = pg.evaluate("!!document.querySelector('.gtrain .tp-gap.on') || !!document.querySelector('.gplay .dot.done')"); ok(gs, f'{dev} stage {stg - 20} unit {unit}: the right balloon fills the empty wagon and the game goes on')
+            gs = pg.evaluate("!!document.querySelector('.gtrain .tp-gap.on') || !!document.querySelector('.tp-nav .qn.done')"); ok(gs, f'{dev} stage {stg - 20} unit {unit}: the right balloon fills the empty wagon and the game goes on')
             w = pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"); ok(w, f'{dev} stage {stg - 20}: no sideways scrolling in the game')
             pg.evaluate(f"location.hash = 'u-{unit}'"); pg.wait_for_timeout(800); pg.evaluate(f"location.hash = 'ex-{r}'"); pg.wait_for_timeout(1200)
             ok(pg.evaluate("!!document.querySelector('.tp-gbtn')"), f'{dev} stage {stg - 20}: Practice offers the grammar game beside Play')
