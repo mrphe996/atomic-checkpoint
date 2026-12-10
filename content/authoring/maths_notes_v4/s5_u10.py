@@ -208,3 +208,20 @@ NOTES[(10, "10.2")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): the shared primary rule (pic_primary.py) ----
+from maths_notes_v4.kit4 import auto_figs
+from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
+auto_figs(NOTES, test_pic)
+lesson_data(NOTES)
+
+
+def _line(q):   # section 2: angles on a straight line
+    import re
+    m = re.match(r"^One angle (\d+)°\. Other\?$", q["prompt"])
+    if m and "s2" in q["id"]: a = int(m[1]); return {"kind": "anglept", "angles": [a, 180 - a], "labels": [f"{a}°", "?"]}
+    return None
+
+
+auto_figs(NOTES, _line)
+test_pic = lambda q: _line(q) or __import__("maths_notes_v4.pic_primary", fromlist=["pic"]).pic(q)

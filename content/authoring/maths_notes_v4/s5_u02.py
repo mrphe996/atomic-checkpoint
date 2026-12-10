@@ -208,3 +208,9 @@ NOTES[(2, "2.2")] = L(
     },
 )
 NOTES[(2, "2.2")]["practice"]["adv"][0] = explain("m5u02s2a01", "* Advanced. On a 3 × 3 grid, shade 3 squares so the pattern has exactly 1 line of symmetry. Describe your pattern.", [("description", ["row|column|diagonal|middle|corner|top|left"])], 1, "e.g. shade the top-left, top-middle and middle-left squares – it is symmetrical only about the diagonal from top-left to bottom-right.", "", diff="VH", obj="O2")
+
+# ---- question pictures (Dec 2026): the shared primary rule (pic_primary.py) ----
+from maths_notes_v4.kit4 import auto_figs
+from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
+auto_figs(NOTES, test_pic)
+lesson_data(NOTES)

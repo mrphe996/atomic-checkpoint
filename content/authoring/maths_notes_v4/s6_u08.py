@@ -209,3 +209,9 @@ NOTES[(8, "8.2")] = L(
     },
 )
 NOTES[(8, "8.2")]["practice"]["adv"][2] = explain("m6u08s2a03", "* Advanced. Find two different unit fractions that add to ½.", [("e.g. 1/3 + 1/6", ["1/3.*1/6|1/6.*1/3|⅓.*⅙|⅙.*⅓|1/4.*1/4"])], 1, "e.g. ⅓ + ⅙ = 2/6 + 1/6 = 3/6 = ½.", "", diff="H", obj="O2")
+
+# ---- question pictures (Dec 2026): the shared primary rule (pic_primary.py) ----
+from maths_notes_v4.kit4 import auto_figs
+from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
+auto_figs(NOTES, test_pic)
+lesson_data(NOTES)

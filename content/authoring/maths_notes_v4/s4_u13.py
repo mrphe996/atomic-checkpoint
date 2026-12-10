@@ -203,3 +203,9 @@ NOTES[(13, "13.2")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): the shared primary rule (pic_primary.py) ----
+from maths_notes_v4.kit4 import auto_figs
+from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
+auto_figs(NOTES, test_pic)
+lesson_data(NOTES)
