@@ -2093,7 +2093,25 @@
       sec.append(el('div', { class: 'ordrow' }, el('span', {}, `${SUBJ_ICON(k)} ${SUBJ_NAME(k)} · Stage ${lv}`), b)); });
     sec.append(el('p', { class: 'muted', id: 'oneTimeNote' }, 'Pay once – no subscription. Your course stays open as long as you study at least once a year; after 365 days without study it closes and must be bought again.'),
       PAID ? el('div', {}) : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'No money is taken on the test server.'), e);
-    m.append(sec);
+    m.append(sec, vietqrCard(todo));
+  }
+  // VietQR bank transfer: the QR carries the amount and a transfer note naming the learner and courses; "I have paid" files a billing report, and an admin enrols the learner (Admin › Learners)
+  const VQR = (window.ATOMIC_CONFIG || {}).vietqr || {};
+  const vnd = n => n.toLocaleString('vi-VN') + 'đ';
+  const vndFor = n => (n >= 3 ? VQR.bundle : n * VQR.course);   // shortcut: 2 subjects = 2 × one subject (no pair discount), add VND_PAIR if a pair price is wanted
+  function vietqrCard(keys) {
+    if (!VQR.bank || !VQR.account || isGuest()) return el('div', {});
+    const amount = vndFor(keys.length), note = `CAMDAY ${String(st.id).replace(/-/g, '').slice(0, 8).toUpperCase()} ${keys.join(' ')}`, ok = el('p', { class: 'muted', role: 'status' }), e = errBox();
+    const src = `https://img.vietqr.io/image/${encodeURIComponent(VQR.bank)}-${encodeURIComponent(VQR.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(VQR.name || '')}`;
+    return el('section', { class: 'card narrow', id: 'vietqr' }, el('h2', {}, '🇻🇳 Chuyển khoản ngân hàng (VietQR)'),
+      el('p', {}, `Quét mã bằng ứng dụng ngân hàng. Số tiền và nội dung đã điền sẵn: `, el('b', {}, vnd(amount)), '.'),
+      el('img', { src, alt: `Mã VietQR chuyển ${vnd(amount)} đến ${VQR.name || VQR.account}, nội dung ${note}`, width: 300, style: 'display:block;max-width:100%;margin:8px auto' }),
+      el('div', { class: 'ordrow' }, el('span', {}, 'Ngân hàng / Số tài khoản'), el('b', {}, `${VQR.bank} · ${VQR.account}`)), VQR.name ? el('div', { class: 'ordrow' }, el('span', {}, 'Chủ tài khoản'), el('b', {}, VQR.name)) : '',
+      el('div', { class: 'ordrow' }, el('span', {}, 'Nội dung chuyển khoản'), el('b', { id: 'vqrNote' }, note)),
+      el('p', { class: 'muted' }, 'Sau khi chuyển khoản, bấm nút bên dưới. Camday mở khoá học trong vòng 24 giờ (thường vài giờ) và báo cho bạn.'), e,
+      el('button', { class: 'btn primary', type: 'button', id: 'vqrPaid', onclick: async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
+        try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${keys.map(k => Core.stageName(k)).join(', ')} · ${st.name}` }); ok.textContent = 'Đã nhận. Camday sẽ kiểm tra tiền về và mở khoá học.'; }
+        catch (x) { b.disabled = false; e.textContent = errText(x); } } }, 'Tôi đã chuyển khoản'), ok);
   }
   async function viewCheckout(g) {
     const m = $main();
@@ -2110,7 +2128,7 @@
       el('p', { class: 'muted' }, 'Pay once – no subscription. The course stays open as long as you study at least once a year.'),
       PAID ? el('div', {}) : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'This is the test server: pressing Pay enrols you straight away and no money is taken.'),
       msg, el('button', { class: 'btn gold big', type: 'button', id: 'payBtn', onclick: async ev => { const pb = ev.currentTarget; pb.disabled = true; pb.classList.add('busy'); msg.textContent = '';
-        try { await Core.buy([g], PRICE); pb.classList.remove('busy'); confetti(); toast(`You are enrolled in Cambridge ${Core.stageName(g)}.`); go('stage-' + g); } catch (x) { pb.disabled = false; pb.classList.remove('busy'); msg.textContent = buyErr(x); } } }, PAID ? `Pay ${PRICE}` : `Pay ${PRICE} (test)`)));
+        try { await Core.buy([g], PRICE); pb.classList.remove('busy'); confetti(); toast(`You are enrolled in Cambridge ${Core.stageName(g)}.`); go('stage-' + g); } catch (x) { pb.disabled = false; pb.classList.remove('busy'); msg.textContent = buyErr(x); } } }, PAID ? `Pay ${PRICE}` : `Pay ${PRICE} (test)`)), vietqrCard([g]));
   }
 
   /* ---------- question bank ---------- */
