@@ -205,3 +205,102 @@ NOTES[(10, "10.2")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): percentage bars — the original amount as 100% and the change added on (or cut off, shown as an
+# empty part) — for increases, decreases and multipliers; two bars drawn to scale for 'percentage change from a to b'.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+_n = lambda t: float(t.replace(",", "").replace(" ", "").replace(" ", "").replace("$", ""))
+
+
+def PCT(amount, pct, up=True, unit=""):
+    base = {"label": f"original: {amount}{unit}" if amount else "original", "segs": [{"t": "100%", "w": 100}]}
+    if up: new = {"label": "after the increase", "segs": [{"t": "100%", "w": 100}, {"t": f"+{pct}%", "w": max(pct, 9), "c": 1}], "total": "?"}
+    else: new = {"label": "after the decrease", "segs": [{"t": f"{100 - pct}% = ?", "w": 100 - pct, "c": 1}, {"t": f"−{pct}%", "w": max(pct, 9), "fill": "#fff"}]}
+    return {"kind": "bars", "rows": [base, new]}
+
+
+def CHANGE(a, b, unit=""):
+    return {"kind": "bars", "rows": [{"label": "before = 100%", "segs": [{"t": f"{unit}{a:g}", "w": a}]}, {"label": "after = ?%", "segs": [{"t": f"{unit}{b:g}", "w": b, "c": 1}]}]}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^(Increase|Decrease) (\$?)([\d.,  ]+) ?(kg)? by ([\d.]+)%", p)
+    if m: return PCT(f"{m[2]}{m[3].strip()}", float(m[5]) if "." in m[5] else int(m[5]), m[1] == "Increase", f" {m[4]}" if m[4] else "")
+    m = _re.match(r"^(\$?)([\d.,  ]+) → (\$?)([\d.,  ]+)\. (?:Percentage|%) (?:increase|decrease)\?$", p)
+    if m: return CHANGE(_n(m[2]), _n(m[4]), m[1])
+    m = _re.match(r"^Multiplier for ([+−])([\d.]+)%\?$", p)
+    if m: v = float(m[2]); return PCT("", int(v) if v.is_integer() else v, m[1] == "+")
+    m = _re.search(r"(?:bought for|went from|from|fell from) \$?([\d  ,]+) (?:min )?(?:sold for|to) \$?([\d  ,]+)", p) or _re.search(r"(\d+) → (\d+)\. Percentage", p) or _re.search(r"Population (\d+) → (\d+)", p)
+    if m and "%" not in p.split("?")[0][:-1]: return CHANGE(_n(m[1]), _n(m[2]), "$" if "$" in p else "")
+    m = _re.search(r"buys a coat for \$(\d+) and sells it for \$(\d+)", p)
+    if m: return CHANGE(_n(m[1]), _n(m[2]), "$")
+    m = _re.search(r"Salary \$(\d+) rises (\d+)%", p)
+    if m: return PCT(f"${m[1]}", int(m[2]))
+    return None
+
+
+add_figs(NOTES, {
+    "m8u10s1a02": {"kind": "bars", "rows": [{"label": "original", "segs": [{"t": "100% = ?", "w": 100}]}, {"label": "after +20%", "segs": [{"t": "100%", "w": 100}, {"t": "+20%", "w": 20, "c": 1}], "total": "$360"}]},
+    "m8u10s2a01": {"kind": "bars", "rows": [{"label": "original", "segs": [{"t": "100% = ?", "w": 100}]}, {"label": "after +25%", "segs": [{"t": "100%", "w": 100}, {"t": "+25%", "w": 25, "c": 1}], "total": "$90"}]},
+    "m8u10s2a02": {"kind": "bars", "rows": [{"label": "original", "segs": [{"t": "100% = ?", "w": 100}]}, {"label": "after 15% off", "segs": [{"t": "85% = $68", "w": 85}, {"t": "−15%", "w": 15, "fill": "#fff"}]}]},
+    "m8u10s2p01": {"kind": "bars", "rows": [{"label": "start", "segs": [{"t": "$2000", "w": 100}]}, {"label": "after 1 year", "segs": [{"t": "", "w": 100}, {"t": "+5%", "w": 10, "c": 1}]}, {"label": "after 2 years", "segs": [{"t": "", "w": 105}, {"t": "+5%", "w": 10.5, "c": 1}], "total": "?"}]},
+    "m8u10s2p06": {"kind": "bars", "rows": [{"label": "now", "segs": [{"t": "$200 000", "w": 100}]}, {"label": "after 1 year", "segs": [{"t": "", "w": 94}, {"t": "−6%", "w": 10, "fill": "#fff"}]}, {"label": "after 2 years", "segs": [{"t": "?", "w": 88.36}, {"t": "−6%", "w": 9.4, "fill": "#fff"}]}]},
+    "m8u10s1p08": CHANGE(80, 68), "m8u10s1p07": CHANGE(25, 22), "m8u10s2p07": PCT("$350", 8), "m8u10s2r06": PCT("", 7, False), "m8u10s2m05": PCT("", 45),
+    "m8u10s1p05": {"kind": "row", "items": [CHANGE(2, 3, "$"), CHANGE(10, 12, "$")], "caps": ["rice", "meat"]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.search(r"[Dd]ecrease a value by (\d+)% you multiply|Multiplying a value by 0\.(\d+) decreases it", p)
+    if m: return PCT("", int(m[1]), False) if m[1] else PCT("", 100 - int(m[2].ljust(2, "0")), False)
+    m = _re.search(r"(?:costs|earns|Its value now is|price of|has a mass of|saved in a bank) \$?([\d  .,]+)(?: VND| kg)?\.? .*?(?:reduced by|rise of|pay rise|increases by|gains|rise by|adds|tax of) (\d+)%", p) or _re.search(r"[Ss]ales tax of (\d+)% is added to a price of \$(\d+)", p)
+    if m:
+        if "Sales tax" in p or "sales tax" in p: return PCT(f"${m[2]}", int(m[1]))
+        return PCT(m[1].strip(), int(m[2]), not _re.search(r"reduced|off|fell", p))
+    m = _re.search(r"[Mm]ultiplying by 0\.(\d+) is the same as|value is multiplied by 0\.(\d+)\. By what", p)
+    if m: return PCT("", 100 - int((m[1] or m[2]).ljust(2, "0")), False)
+    m = _re.search(r"value of a stamp collection increases by (\d+)% every year\. Its value now is \$(\d+)", p) or _re.search(r"costs \$(\d+)\. Its price rises by (\d+)% each year", p)
+    if m:
+        pct, v = (int(m[1]), m[2]) if "stamp" in p else (int(m[2]), m[1])
+        return {"kind": "bars", "rows": [{"label": "now", "segs": [{"t": f"${v}", "w": 100}]}, {"label": "after 1 year", "segs": [{"t": "", "w": 100}, {"t": f"+{pct}%", "w": max(pct, 10), "c": 1}]}, {"label": "after 2 years", "segs": [{"t": "", "w": 100 + pct}, {"t": f"+{pct}%", "w": max(pct, 10), "c": 1}], "total": "?"}]}
+    m = _re.search(r"A \$(\d+) jacket is on sale\. Shop A takes (\d+)% off", p) or _re.search(r"A phone costs \$(\d+)\. There is (\d+)% off", p)
+    if m: return PCT(f"${m[1]}", int(m[2]), False)
+    m = _re.search(r"meal costs \$(\d+) before a (\d+)% service charge", p)
+    if m: return PCT(f"${m[1]}", int(m[2]))
+    m = _re.search(r"After a change, a value is (\d+)\. The multiplier used was 1\.(\d)", p)
+    if m: return {"kind": "bars", "rows": [{"label": "original", "segs": [{"t": "100% = ?", "w": 100}]}, {"label": "after", "segs": [{"t": "100%", "w": 100}, {"t": f"+{m[2]}0%", "w": int(m[2]) * 10, "c": 1}], "total": m[1]}]}
+    m = _re.search(r"Write (\d+) (minutes|seconds) as a percentage of (\d+) (hours|minutes)", p)
+    if m:
+        a, b = int(m[1]), int(m[3]) * 60
+        return {"kind": "dnl", "max": b * 1.08, "top": [[0, "0"], [a, f"{a} {m[2]}"], [b, f"{m[3]} {m[4]}"]], "bot": [[0, "0%"], [a, "?"], [b, "100%"]], "names": ["time", "percent"]}
+    m = _re.search(r"square photo has sides of (\d+) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [f"{m[1]} cm", f"{m[1]} cm", "", ""], "right": [0, 1, 2, 3]}
+    m = _re.search(r"a (10)% increase followed by a 10% decrease|multiplier for a (\d+)% increase is", p)
+    if m: return PCT("", int(m[1] or m[2]))
+    m = _re.search(r"A price of \$(\d+) is increased by (\d+)%", p)
+    if m: return PCT(f"${m[1]}", int(m[2]))
+    m = _re.search(r"When (\d+) is increased by (\d+)%", p)
+    if m: return PCT(m[1], int(m[2]))
+    m = _re.search(r"fell from ([\d  ]+) to ([\d  ]+)|spends \$(\d+) making .*? sells the whole batch for \$(\d+)", p)
+    if m: a, b = [x for x in m.groups() if x]; return CHANGE(_n(a), _n(b), "$" if "$" in p else "")
+    m = _re.search(r"increased by (\d+)%\. The new bill is \$([\d.]+)", p)
+    if m: return {"kind": "bars", "rows": [{"label": "before", "segs": [{"t": "100% = ?", "w": 100}]}, {"label": f"after +{m[1]}%", "segs": [{"t": "100%", "w": 100}, {"t": f"+{m[1]}%", "w": int(m[1]), "c": 1}], "total": f"${m[2]}"}]}
+    m = _re.search(r"Explain how to increase \$(\d+) by (\d+)%", p)
+    if m: return PCT(f"${m[1]}", int(m[2]))
+    m = _re.search(r"from (\d+) to (\d+) is \d+% but from", p)
+    if m: return {"kind": "row", "items": [CHANGE(int(m[1]), int(m[2])), CHANGE(int(m[2]), int(m[1]))]}
+    m = _re.search(r"there are (\d+) trees\. (\d+) of them", p)
+    if m: return {"kind": "dnl", "max": int(m[1]) * 1.08, "top": [[0, "0"], [int(m[2]), m[2]], [int(m[1]), m[1]]], "bot": [[0, "0%"], [int(m[2]), "?"], [int(m[1]), "100%"]], "names": ["trees", "percent"]}
+    return None
+
+
+test_pic = _tpic
