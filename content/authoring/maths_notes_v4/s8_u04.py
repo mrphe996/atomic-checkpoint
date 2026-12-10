@@ -408,3 +408,124 @@ NOTES[(4, "4.4")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): a scaled number line (ends labelled, nothing marked) for ordering negative decimals; a grid
+# method split by place value for decimal products (cells empty); a double number line for division ('how many b in a');
+# area models for the distributive shortcuts; rectangles and cuboids for measures.
+# =====================================================================================================
+import re as _re
+from decimal import Decimal as _D
+from maths_notes_v4.kit4 import auto_figs, add_figs
+_NUM = r"−?\d+(?:\.\d+)?"
+_d = lambda t: _D(t.replace("−", "-"))
+_s = lambda v: format(v.normalize(), "f").replace("-", "−") if v != 0 else "0"
+
+
+def SCALE(nums):
+    """number line from the tenth below the smallest to the tenth above the largest, ticks every 0.01 or 0.1, ends labelled"""
+    lo, hi = min(nums), max(nums)
+    unit = _D("0.1") if hi - lo >= _D("0.5") else _D("0.01")
+    a = (lo / unit).to_integral_value(rounding="ROUND_FLOOR") - 1; b = (hi / unit).to_integral_value(rounding="ROUND_CEILING") + 1
+    if b - a > 40: return None
+    if unit == _D("0.01") and b - a > 12: unit = _D("0.1") if hi - lo >= _D("0.2") else unit
+    a = (lo / unit).to_integral_value(rounding="ROUND_FLOOR") - 1; b = (hi / unit).to_integral_value(rounding="ROUND_CEILING") + 1
+    every = 1 if b - a <= 8 else 5 if unit == _D("0.1") else 10
+    return {"kind": "numline", "min": int(a), "max": int(b), "bare": True, "ticks": [[int(k), _s(k * unit) if k in (a, b) or k % every == 0 else ""] for k in range(int(a), int(b) + 1)]}
+
+
+def _parts(x):
+    """2.35 -> ['2', '0.3', '0.05'] (non-zero place-value parts)"""
+    t = format(x.normalize(), "f"); ip, _, fp = t.partition("."); out = []
+    for i, d in enumerate(ip):
+        if d != "0": out.append(str(int(d) * 10 ** (len(ip) - 1 - i)))
+    for i, d in enumerate(fp):
+        if d != "0": out.append("0." + "0" * i + d)
+    return out or ["0"]
+
+
+def GRID(a, b):
+    A, B = _parts(_d(a)), _parts(_d(b))
+    if len(A) > 3 or len(B) > 2: return None
+    return {"kind": "areamodel", "side": B, "top": A, "cells": [[""] * len(A) for _ in B]}
+
+
+def HOW_MANY(a, b, unit=""):
+    A, B = _d(a), _d(b); n = A / B
+    if n > 400: return None
+    mx = float(A) * 1.08
+    z = "" if B / A < _D("0.12") else "0"   # the 0 label would sit on top of the first group's label
+    return {"kind": "dnl", "max": mx, "top": [[0, z], [float(B), f"{b}{unit}"], [float(A), f"{a}{unit}"]], "bot": [[0, z], [float(B), "1"], [float(A), "?"]], "names": ["amount", "how many"]}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    if _re.search(r"☐|Smallest|Largest|Colder|deeper|less than −1|largest first", p) and not _re.search(r"[×÷]", p):
+        nums = [_d(x) for x in _re.findall(_NUM, p)]
+        if len(nums) >= 2 and any(x < 0 for x in nums): return SCALE(nums)
+    m = _re.match(rf"^(?:Work out )?({_NUM}) × ({_NUM})(?: = \?|\.)$", p)
+    if m and "." in m[0][:-1]: return GRID(m[1], m[2])
+    m = _re.match(rf"^(?:Work out )?({_NUM}) ÷ ({_NUM})(?: = \?|\.)$", p)
+    if m and "." in m[2]: return HOW_MANY(m[1], m[2])
+    m = _re.match(rf"^(?:Work out )?({_NUM}) × ({_NUM}) ([+−]) \1 × ({_NUM})(?: = \?|\.)$", p)
+    if m: return {"kind": "areamodel", "side": [m[1]], "top": [m[2], f"{m[3]} {m[4]}"], "cells": [["", ""]]}
+    m = _re.match(r"^(?:Work out )?(\d+) × (\d+\.(?:99|95))(?: = \?|\.)$", p) or _re.match(r"^(?:Work out )?(\d+\.(?:99|95)) × (\d+)\.$", p)
+    if m:
+        n, d = (m[1], m[2]) if "." in m[2] else (m[2], m[1]); r = _d(d).to_integral_value(rounding="ROUND_CEILING")
+        return {"kind": "areamodel", "side": [n], "top": [_s(r), f"− {_s(r - _d(d))}"], "cells": [["", ""]]}
+    return None
+
+
+add_figs(NOTES, {
+    "m8u04s2p03": {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 4.5], [0, 4.5]], "s": ["4.2 m", "3.75 m", "", ""], "right": [0, 1, 2, 3]},
+    "m8u04s2a02": {"kind": "solid", "solid": "cuboid", "labels": {"a": "0.5 m", "b": "0.4 m", "c": "0.3 m"}},
+    "m8u04s2p04": {"kind": "dnl", "max": 1.1, "top": [[0, "$0"], [0.35, "?"], [1, "$12.80"]], "bot": [[0, "0 kg"], [0.35, "0.35 kg"], [1, "1 kg"]], "names": ["cost", "mass"]},
+    "m8u04s3p03": HOW_MANY("30", "0.08", " l"), "m8u04s3p04": HOW_MANY("4.5", "0.15", " kg"), "m8u04s3a01": HOW_MANY("0.75", "0.06", " m"),
+    "m8u04s3p05": {"kind": "dnl", "max": 2.6, "top": [[0, "$0"], [1, "?"], [2.4, "$15.36"]], "bot": [[0, "0 m"], [1, "1 m"], [2.4, "2.4 m"]], "names": ["cost", "fabric"]},
+    "m8u04s3a03": {"kind": "dnl", "max": 1.1, "top": [[0, "0 km"], [0.15, "2.4 km"], [1, "?"]], "bot": [[0, "0 h"], [0.15, "0.15 h"], [1, "1 h"]], "names": ["distance", "time"]},
+    "m8u04s1p05": SCALE([_D("-2.6"), _D("-2.4")]), "m8u04s1m06": SCALE([_D("-1"), _D("-2")]), "m8u04s1r08": SCALE([_D("-0.6"), _D("-0.7")]),
+    "m8u04s1p07": {"kind": "numline", "min": -15, "max": 10, "bare": True, "ticks": [[-15, "−1.5"], [-10, "−1"], [-5, "−0.5"], [0, "0"], [5, "0.5"], [10, "1"]]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    r = _pic(q)
+    if r is not None: return r
+    if q.get("type") == "order" and q.get("items"):
+        try: nums = [_d(str(x).replace(" m", "").replace(" cm", "").strip()) for x in q["items"]]
+        except Exception: nums = []
+        if len(nums) >= 2 and len({str(x) for x in q["items"]}) == len(nums) and all(_re.fullmatch(_NUM, str(x).strip()) for x in q["items"]): return SCALE(nums)
+    m = _re.search(rf"({_NUM}) < ☐ < ({_NUM})|between ({_NUM}) and ({_NUM})|({_NUM}) ☐ ({_NUM})$|put ({_NUM}), ({_NUM}) and ({_NUM}) in order", p)
+    if m: return SCALE([_d(x) for x in m.groups() if x])
+    m = _re.search(r"Round ([\d.]+) correct to (\d) significant", p)
+    if m:
+        from maths_notes_v4.kit4 import round_line
+        from math import floor, log10
+        return round_line(m[1], _D(1).scaleb(floor(log10(float(m[1]))) - int(m[2]) + 1))
+    m = _re.search(r"to work out ([\d.]+) ÷ ([\d.]+)\.", p)
+    if m: return HOW_MANY(m[1], m[2])
+    m = _re.search(r"travels (\d+) km in (\d+) hours", p)
+    if m: return {"kind": "dnl", "max": float(m[2]) * 1.1, "top": [[0, "0 km"], [1, "?"], [float(m[2]), f"{m[1]} km"]], "bot": [[0, "0 h"], [1, "1 h"], [float(m[2]), f"{m[2]} h"]], "names": ["distance", "time"]}
+    m = _re.search(r"you know ([\d.]+) × ([\d.]+) is about", p)
+    if m: return GRID(m[1], m[2])
+    m = _re.search(r"work out (\d\.99) × (\d+) mentally", p)
+    if m: return _pic(dict(q, prompt=f"Work out {m[2]} × {m[1]}."))
+    m = _re.search(r"One tile is ([\d.]+) m long\. How long is a row of (\d+) tiles", p)
+    if m: return {"kind": "bars", "rows": [{"label": f"{m[2]} tiles", "segs": [{"t": f"{m[1]} m", "w": 1}] * min(int(m[2]), 10) + ([{"t": "…", "w": 1, "c": 1}] if int(m[2]) > 10 else [])}]}
+    m = _re.search(r"Cheese costs \$([\d.]+) per kg\. How much does ([\d.]+) kg cost", p)
+    if m: return {"kind": "dnl", "max": float(m[2]) * 1.1, "top": [[0, "$0"], [1, f"${m[1]}"], [float(m[2]), "?"]], "bot": [[0, "0 kg"], [1, "1 kg"], [float(m[2]), f"{m[2]} kg"]], "names": ["cost", "mass"]}
+    m = _re.search(r"A ([\d.]+) kg bag of oranges costs ([\d  ]+) dong", p)
+    if m: return {"kind": "dnl", "max": 1.1, "top": [[0, "0"], [float(m[1]), f"{m[2].strip()} dong"], [1, "?"]], "bot": [[0, "0 kg"], [float(m[1]), f"{m[1]} kg"], [1, "1 kg"]], "names": ["cost", "mass"]}
+    m = _re.search(rf"Explain why ({_NUM}) ÷ ({_NUM}) =", p)
+    if m: return HOW_MANY(m[1], m[2])
+    m = _re.search(r"work out (\d+\.\d+) × (\d+) mentally", p)
+    if m: return _pic(dict(q, prompt=f"Work out {m[2]} × {m[1]}."))
+    m = _re.search(r"work out (\d+\.\d) × (99|101)\.", p)
+    if m: return {"kind": "areamodel", "side": [m[1]], "top": ["100", "− 1" if m[2] == "99" else "+ 1"], "cells": [["", ""]]}
+    return None
+
+
+test_pic = _tpic
