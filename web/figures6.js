@@ -842,4 +842,36 @@
     return { svg: W(s), a: {} };
   };
 
+  /* ---------------- Stage 7 Unit 11 Energy (Dec 2026) ---------------- */
+  // energy flow (Sankey) diagram: o.device, o.input {t, v}, o.useful {t, v}, o.waste {t, v}; v sets the width (text may be '?')
+  F.sciSankey = (o = {}) => {
+    const I = o.input || { t: 'energy in', v: 100 }, U = o.useful || { t: 'useful', v: 60 }, X = o.waste || { t: 'wasted', v: 40 }, tot = I.v || (U.v + X.v), k = 130 / tot;
+    const wi = Math.max(8, tot * k), wu = Math.max(6, U.v * k), wx = Math.max(6, X.v * k), y0 = 50, bx0 = 170, bx1 = 290, cx = (bx0 + bx1) / 2;
+    let s = `<rect x="20" y="${y0}" width="${bx0 - 20}" height="${wi}" fill="#DCE8FB" stroke="${INK}" stroke-width="1.6"/>`;
+    s += `<path d="M${bx1} ${y0} H440 L462 ${y0 + wu / 2} L440 ${y0 + wu} H${bx1}Z" fill="#C8EBCF" stroke="${INK}" stroke-width="1.6"/>`;
+    s += `<path d="M${cx - wx / 2} ${y0 + wi + 10} V270 L${cx} 294 L${cx + wx / 2} 270 V${y0 + wi + 10}Z" fill="#FCD9C8" stroke="${INK}" stroke-width="1.6"/>`;
+    s += `<rect x="${bx0}" y="${y0 - 14}" width="${bx1 - bx0}" height="${wi + 28}" rx="10" fill="#fff" stroke="${INK}" stroke-width="2"/>` + lines(cx, y0 + wi / 2, o.device || 'device', 13, { size: 14, bold: true });
+    s += lines(95, wi > 34 ? y0 + wi / 2 + 4 : y0 - 10, I.t, 16, { size: 13, bold: true });
+    s += lines(370, wu > 34 ? y0 + wu / 2 + 4 : y0 + wu + 18, U.t, 16, { size: 13, bold: true, fill: DGREEN });
+    s += lines(cx + wx / 2 + 12, 250, X.t, 16, { size: 13, bold: true, fill: RED, anchor: 'start' });
+    return { svg: W(s), a: {} };
+  };
+  // echo: a source (o.src 'person' | 'ship' | 'bat') sends a sound to a reflector (o.to 'cliff' | 'seabed' | 'moth') and it comes back; o.d distance text
+  F.sciEcho = (o = {}) => {
+    const down = o.src === 'ship';
+    let s = '';
+    if (down) {
+      s += `<rect x="0" y="80" width="480" height="240" fill="#D6ECFF"/><path d="M150 70 H330 L310 96 H170Z" fill="#5C7FA8" stroke="${INK}" stroke-width="2"/><rect x="200" y="46" width="60" height="24" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+      s += `<path d="M0 290 Q120 270 240 286 T480 284 V320 H0Z" fill="#C9A66B" stroke="${INK}" stroke-width="1.5"/>`;
+      for (let i = 0; i < 4; i++) s += `<path d="M${215 - i * 2} ${120 + i * 40} q10 8 20 0" fill="none" stroke="${BLUE}" stroke-width="2.4"/><path d="M${255 + i * 2} ${250 - i * 40} q10 -8 20 0" fill="none" stroke="${ORANGE}" stroke-width="2.4"/>`;
+      s += `<path d="M225 104 V270" stroke="${BLUE}" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M265 270 V104" stroke="${ORANGE}" stroke-width="1.5" stroke-dasharray="4 4"/>` + T(300, 190, o.d || 'depth ?', { size: 14, bold: true, anchor: 'start' }) + T(240, 312, 'seabed', { size: 12, bold: true });
+    } else {
+      s += `<path d="M400 40 L470 40 L470 300 L380 300 L392 220 L378 150 L396 90Z" fill="#A1887F" stroke="${INK}" stroke-width="2"/>` + T(430, 316, o.to || 'cliff', { size: 12, bold: true });
+      s += `<circle cx="60" cy="180" r="12" fill="#FFD8B5" stroke="${INK}" stroke-width="2"/><path d="M60 192 V250 M60 250 L48 290 M60 250 L72 290 M60 210 L82 196" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+      for (let i = 0; i < 4; i++) s += `<path d="M${110 + i * 60} 160 q8 12 0 24" fill="none" stroke="${BLUE}" stroke-width="2.4"/><path d="M${360 - i * 60} 210 q-8 12 0 24" fill="none" stroke="${ORANGE}" stroke-width="2.4"/>`;
+      s += `<path d="M96 172 H372" stroke="${BLUE}" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M372 222 H96" stroke="${ORANGE}" stroke-width="1.5" stroke-dasharray="4 4"/>` + T(234, 140, o.d || '', { size: 14, bold: true });
+    }
+    return { svg: W(s), a: {} };
+  };
+
 })();
