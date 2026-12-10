@@ -919,6 +919,29 @@
     return { svg: W(s), a: {} };
   };
 
+  // liquid pressure: o.mode 'bottle' (tall bottle of water, holes A top … C bottom, no jets drawn), 'tanks' (tall narrow and wide
+  // tank; water heights o.ha/o.hb px, default equal, depth texts o.da/o.db), or 'sea' (depth scale to o.max m, o.marks [{d, t}] at depths, o.dam draws a dam wall on the left)
+  F.sciDepth = (o = {}) => {
+    let s = '';
+    if (o.mode === 'bottle') {
+      s += `<path d="M200 60 h80 v20 q30 10 30 40 v170 h-140 v-170 q0 -30 30 -40z" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M172 120 h136 v170 h-136z" fill="#BFE3F7"/>`;
+      ['A', 'B', 'C'].forEach((l, i) => { const y = 150 + i * 50; s += `<circle cx="310" cy="${y}" r="4" fill="${INK}"/>` + T(330, y + 5, l, { size: 15, bold: true, anchor: 'start' }); });
+      s += `<rect x="20" y="290" width="440" height="10" fill="#E2C9A0"/>`;
+    } else if (o.mode === 'tanks') {
+      const ha = o.ha || 100, hb = o.hb || 100;
+      s += `<rect x="90" y="${290 - ha}" width="60" height="${ha}" fill="#BFE3F7"/><rect x="90" y="60" width="60" height="230" fill="none" stroke="${INK}" stroke-width="2.5"/><rect x="230" y="${290 - hb}" width="200" height="${hb}" fill="#BFE3F7"/><path d="M230 150 V290 H430 V150" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
+      s += T(120, 312, o.a || 'tank A', { bold: true }) + T(330, 312, o.b || 'tank B', { bold: true }) + (ha === hb ? `<path d="M60 190 H460" stroke="${BLUE}" stroke-width="1.5" stroke-dasharray="5 4"/>` + T(462, 184, 'same depth', { size: 11, anchor: 'end' }) : T(166, 290 - ha / 2, o.da || '', { size: 12, bold: true, anchor: 'start' }) + T(330, 280 - hb, o.db || '', { size: 12, bold: true }));
+    } else {
+      const max = o.max || 40, y0 = 60, y1 = 290, Y = d => y0 + (y1 - y0) * d / max;
+      s += `<rect x="0" y="${y0}" width="480" height="${y1 - y0}" fill="#D6ECFF"/><path d="M0 ${y0} q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="${BLUE}" stroke-width="2"/>` + T(420, y0 - 12, 'water surface', { size: 12 });
+      if (!o.dam) s += `<path d="M60 ${y0} V${y1}" stroke="${INK}" stroke-width="2"/>`;
+      for (let d = 0; !o.dam && d <= max; d += (o.step || max / 4)) s += `<path d="M54 ${Y(d)} h12" stroke="${INK}" stroke-width="2"/>` + T(48, Y(d) + 4, `${d} m`, { size: 11, anchor: 'end' });
+      if (o.dam) s += `<rect x="0" y="${y0 - 14}" width="120" height="${y1 - y0 + 14}" fill="#fff"/><path d="M90 ${y0 - 20} h30 L180 ${y1} H90Z" fill="#B0BEC5" stroke="${INK}" stroke-width="2"/>`;
+      (o.marks || []).forEach((m, i) => { const y = Y(m.d), x = 260 + (i % 2) * 90; s += `<circle cx="${x}" cy="${y}" r="9" fill="${ORANGE}" stroke="${INK}" stroke-width="2"/><path d="M${x - 40} ${y} H${x - 12}" stroke="${INK}" stroke-dasharray="3 3"/>` + T(x + 16, y + 5, m.t || '', { size: 13, bold: true, anchor: 'start' }); });
+    }
+    return { svg: W(s), a: {} };
+  };
+
   /* ---------------- Stage 7 Unit 13 Earth processes (Dec 2026) ---------------- */
   // the water cycle as a landscape: sea, Sun, cloud, mountain, rain, river; arrows carry o.labels (default letters A–D: evaporation, condensation, precipitation, run-off)
   F.sciWater = (o = {}) => {
