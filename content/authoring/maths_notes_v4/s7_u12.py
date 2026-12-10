@@ -312,3 +312,109 @@ NOTES[(12, "12.3")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): bar models (one box per ratio part) for sharing and for 'there are 21 cats',
+# double number lines for direct proportion.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+COLS = [0, 1, 2]
+
+
+def SHARE(parts, total=None, names=None, given=None):
+    """one bar of equal boxes: parts[i] boxes for person i; total under the bar; given = {i: text} writes a known share"""
+    segs = []
+    for i, k in enumerate(parts):
+        segs += [{"t": (names[i] if names and j == 0 else ""), "w": 1, "c": i} for j in range(k)]
+    if given is None: return {"kind": "bars", "rows": [dict({"segs": segs}, **({"total": total} if total else {}))]}
+    rows = [{"segs": [{"t": "", "w": 1, "c": i}] * k, "label": f"{names[i] if names else ''}" + (f": {given[i]}" if i in given else ": ?"), **({"total": given[i]} if i in given else {})} for i, k in enumerate(parts)]
+    return {"kind": "bars", "rows": rows}
+
+
+def DNL(a, b, pa, pb="?", names=("", "")):
+    mx = max(a, b) * 1.15
+    return {"kind": "dnl", "max": mx, "top": [[0, "0"], [a, str(a)], [b, str(b)]], "bot": [[0, "0"], [a, str(pa)], [b, str(pb)]], "names": list(names)}
+
+
+def _pic(q):
+    p = q["prompt"]
+    m = _re.match(r"^Share \$?([\d.]+) ?(m|kg)? in (?:the ratio )?(\d+) : (\d+)(?: : (\d+))?\.", p)
+    if m:
+        parts = [int(x) for x in m.groups()[2:] if x]
+        if sum(parts) <= 14: return SHARE(parts, (("$" if "$" in p[:8] else "") + m[1] + (" " + m[2] if m[2] else "")), names=["A", "B", "C"][:len(parts)])
+    m = _re.match(r"^(\w+) : (\w+) = (\d+) : (\d+)\.? (?:There are )?(\d+) (\w+)\.? (?:How many )?(\w+)\??", p) or _re.match(r"^(\w+) : (\w+) = (\d+) : (\d+); (\d+) (\w+)\. (\w+)\?$", p)
+    if m and int(m[3]) + int(m[4]) <= 14: return SHARE([int(m[3]), int(m[4])], names=[m[1], m[2]], given={0: m[5]})
+    m = _re.match(r"^(\d+) ([a-z ]+?) cost \$([\d.]+)\. (?:Cost of|How much do) (\d+)", p) or _re.match(r"^(\d+) ([a-z ]+?) cost \$([\d.]+)\. (\d+) [a-z ]+cost", p)
+    if m: return DNL(int(m[1]), int(m[4]), "$" + m[3], "?", (m[2], "cost"))
+    m = _re.match(r"^(?:A recipe for|Recipe for) (\d+)(?: uses|:) (\d+) g (\w+)\. (?:\w+ for|For) (\d+)", p)
+    if m: return DNL(int(m[1]), int(m[4]), m[2] + " g", "?", ("people", m[3]))
+    return None
+
+
+add_figs(NOTES, {
+    "m7u12s1r06": SHARE([12, 18][::-1], names=["girls 18", "boys 12"]) if False else {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * 18, "label": "girls: 18"}, {"segs": [{"t": "", "w": 1, "c": 1}] * 12, "label": "boys: 12"}]},
+    "m7u12s1p03": SHARE([2, 7], names=["red", "white"]),
+    "m7u12s1p04": {"kind": "bars", "rows": [{"segs": [{"t": "250 g", "w": 250, "c": 0}], "label": "flour"}, {"segs": [{"t": "0.5 kg", "w": 500, "c": 1}], "label": "sugar"}]},
+    "m7u12s1p06": {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * 3 + [{"t": "", "w": 1, "c": 1}] * 4, "label": "3 : 4"}, {"segs": [{"t": "", "w": 1, "c": 0}] * 4 + [{"t": "", "w": 1, "c": 1}] * 3, "label": "4 : 3"}]},
+    "m7u12s1p07": SHARE([2, 3], names=["first", "second"], given={0: "26"}),
+    "m7u12s1a03": {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * 5, "label": "boys"}, {"segs": [{"t": "", "w": 1, "c": 1}] * 4 + [{"t": "6 more", "w": 1, "c": 2}], "label": "girls"}]},
+    "m7u12s2r06": SHARE([1, 6], "350 ml", ["orange", "water"]),
+    "m7u12s2r07": SHARE([3, 5], "64", ["A", "B"]),
+    "m7u12s2r08": SHARE([2, 3], "1 m = 100 cm", ["A", "B"]),
+    "m7u12s2p02": SHARE([3, 1], names=["gold", "copper"], given={0: "4.5 g"}),
+    "m7u12s2p03": {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * 2, "label": "adults"}, {"segs": [{"t": "", "w": 1, "c": 1}] * 2 + [{"t": "35 more", "w": 5, "c": 2}], "label": "children"}]},
+    "m7u12s2p04": SHARE([1, 2, 3], "180°", ["", "", ""]),
+    "m7u12s2p05": SHARE([2, 5], "$35", ["", ""]),
+    "m7u12s2p06": SHARE([3, 4], "84", ["", ""]),
+    "m7u12s2p07": SHARE([5, 1], "3 kg", ["sand", "cement"]),
+    "m7u12s2p08": SHARE([4, 9], names=["Ali", "Ben"], given={1: "45"}),
+    "m7u12s2a01": {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * 2, "label": "smallest"}, {"segs": [{"t": "", "w": 1, "c": 1}] * 3}, {"segs": [{"t": "", "w": 1, "c": 2}] * 2 + [{"t": "$100 more", "w": 5, "c": 3}], "label": "largest"}]},
+    "m7u12s2a03": {"kind": "shape", "pts": [[0, 0], [5, 0], [5, 3], [0, 3]], "s": ["5 parts", "3 parts", "", ""], "right": [0, 1, 2, 3], "note": "Perimeter = 64 cm"},
+    "m7u12s3r02": DNL(8, 3, "$12", "?", ("rope (m)", "cost")),
+    "m7u12s3r04": DNL(3, 10, "45", "?", ("minutes", "pages")),
+    "m7u12s3r07": DNL(5, 1, "$4", "?", ("kg", "cost")),
+    "m7u12s3p02": DNL(8, 35, "$96", "?", ("hours", "pay")),
+    "m7u12s3p04": DNL(2, 7, "5 km", "?", ("map (cm)", "real")),
+    "m7u12s3p06": DNL(1, 45, "3.8", "?", ("$", "dirhams")),
+    "m7u12s3p07": DNL(18, 45, "4 min", "?", ("litres", "time")),
+    "m7u12s3p08": DNL(7, 11, "10.5 kg", "?", ("boxes", "mass")),
+    "m7u12s3a03": DNL(6, 10, "21", "?", ("x", "y")),
+    "m7u12s3m02": DNL(5, 1, "$20", "?", ("m", "cost")),
+    "m7u12s3m04": DNL(1, 2.5, "60 km", "?", ("hours", "distance")),
+    "m7u12s3p05": {"kind": "linegraph", "x": {"min": 0, "max": 6, "step": 1, "label": "Visits"}, "y": {"min": 0, "max": 50, "step": 10, "label": "Cost ($)"}, "series": [{"pts": [[0, 20], [6, 50]]}]},
+})
+auto_figs(NOTES, _pic)
+
+
+def test_pic(q):
+    r = _pic(q)
+    if r is not None: return r
+    p = q["prompt"]
+    m = _re.search(r"uses (\d+) litres of fuel to travel (\d+) km\. How much fuel does it use for (\d+) km", p)
+    if m: return DNL(int(m[2]), int(m[3]), m[1] + " l", "?", ("km", "fuel"))
+    m = _re.search(r"(\w+) and (\w+) share \$(\d+) in the ratio (\d+) : (\d+)", p)
+    if m and int(m[4]) + int(m[5]) <= 14: return SHARE([int(m[4]), int(m[5])], "$" + m[3], [m[1], m[2]])
+    m = _re.search(r"(\d+) identical boxes have a mass of (\d+) g", p)
+    if m: return DNL(int(m[1]), 1, m[2] + " g", "?", ("boxes", "mass"))
+    m = _re.search(r"boys and girls in the ratio (\d+) : (\d+)\. There are (\d+) students", p)
+    if m: return SHARE([int(m[1]), int(m[2])], m[3], ["boys", "girls"])
+    m = _re.search(r"\$(\d+) is shared in the ratio (\d+) : (\d+)", p) or _re.search(r"how to share \$(\d+) in the ratio (\d+) : (\d+)", p)
+    if m and int(m[2]) + int(m[3]) <= 14: return SHARE([int(m[2]), int(m[3])], "$" + m[1], ["", ""])
+    m = _re.search(r"recipe for (\d+) people uses (\d+) g of (\w+)\. How much \w+ is needed for (\d+)", p)
+    if m: return DNL(int(m[1]), int(m[4]), m[2] + " g", "?", ("people", m[3]))
+    m = _re.search(r"ratio (\d+) : (\d+)\. The bigger number is (\d+)", p)
+    if m: return SHARE([int(m[1]), int(m[2])], names=["smaller", "bigger"], given={1: m[3]})
+    m = _re.search(r"Juice and water are mixed in the ratio (\d+) : (\d+)\. How much water is needed for (\d+) ml", p)
+    if m: return SHARE([int(m[1]), int(m[2])], names=["juice", "water"], given={0: m[3] + " ml"})
+    m = _re.search(r"ratio (\d+) : (\d+)\. Their difference is (\d+)", p) or _re.search(r"ratio (\d+) : (\d+)\. The second person gets \$(\d+) more", p)
+    if m: a, b = int(m[1]), int(m[2]); return {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * a}, {"segs": [{"t": "", "w": 1, "c": 1}] * a + [{"t": m[3], "w": b - a, "c": 2}]}]}
+    m = _re.search(r"ratio (\d+) : (\d+)\. The first person gets \$(\d+)", p)
+    if m: return SHARE([int(m[1]), int(m[2])], names=["first", "second"], given={0: "$" + m[3]})
+    m = _re.search(r"has (\d+) boys and (\d+) girls\. Write the ratio girls : boys", p)
+    if m: return {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * int(m[2]), "label": f"girls: {m[2]}"}, {"segs": [{"t": "", "w": 1, "c": 1}] * int(m[1]), "label": f"boys: {m[1]}"}]}
+    m = _re.search(r"Explain why (\d+) : (\d+) and (\d+) : (\d+) are equivalent", p)
+    if m: a, b, c, d = map(int, m.groups()); return {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * a + [{"t": "", "w": 1, "c": 1}] * b, "label": f"{a} : {b}"}, {"segs": [{"t": "", "w": 1, "c": 0}] * c + [{"t": "", "w": 1, "c": 1}] * d, "label": f"{c} : {d}"}]}
+    m = _re.search(r"ratio (\d+) m : (\d+) cm", p)
+    if m: return {"kind": "bars", "rows": [{"segs": [{"t": m[1] + " m", "w": int(m[1]) * 100, "c": 0}]}, {"segs": [{"t": m[2] + " cm", "w": int(m[2]), "c": 1}]}]}
+    return None
