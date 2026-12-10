@@ -695,6 +695,17 @@
     leafBeech: () => `<path d="M0 -42 C26 -30 30 10 0 40 C-30 10 -26 -30 0 -42Z" fill="#6CC070" ${LO}/><path d="M0 40 V-38 M0 -24 l14 -6 M0 -12 l16 -6 M0 0 l16 -6 M0 12 l14 -6 M0 -24 l-14 -6 M0 -12 l-16 -6 M0 0 l-16 -6 M0 12 l-14 -6" fill="none" stroke="#2E7D32" stroke-width="1.5"/>`,
     leafMaple: () => `<path d="M0 40 V10 M0 10 L-6 -2 L-28 4 L-22 -10 L-40 -20 L-24 -22 L-28 -38 L-12 -30 L0 -46 L12 -30 L28 -38 L24 -22 L40 -20 L22 -10 L28 4 L6 -2Z" fill="#E8813A" ${LO}/>`,
     yeast: () => [[-16, 0, 16], [12, -6, 13], [26, 10, 7], [-2, 20, 9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#F4E3B5" ${LO}/><circle cx="${x}" cy="${y}" r="${r / 3}" fill="#C9A66B"/>`).join(''),
+    turtle: () => `<ellipse cx="0" cy="0" rx="36" ry="24" fill="#6B8E4E" ${LO}/><path d="M-20 -14 L0 -20 L20 -14 L22 6 L0 14 L-22 6Z" fill="none" stroke="#3E5A2A" stroke-width="2"/><ellipse cx="-46" cy="-2" rx="12" ry="9" fill="#9CCB6A" ${LO}/><path d="M-22 18 C-34 30 -46 32 -50 26 C-40 22 -34 16 -30 12Z M22 18 C34 30 46 32 50 26 C40 22 34 16 30 12Z M-20 -20 C-30 -32 -40 -34 -44 -28 C-36 -24 -30 -20 -28 -16Z M20 -20 C30 -32 40 -34 44 -28 C36 -24 30 -20 28 -16Z" fill="#9CCB6A" ${LO}/>${lEye(-50, -4, 2)}`,
+    shrimp: () => `<path d="M-40 6 C-36 -20 20 -26 40 -6 C30 -4 26 4 22 10 C8 4 -20 8 -40 6Z" fill="#F4A6A0" ${LO}/><path d="M40 -6 L54 -16 L52 0 L56 12 L40 4" fill="#F4A6A0" ${LO}/><path d="M-36 -2 q-14 -20 -20 -30 M-36 0 q-18 -10 -22 -14" fill="none" stroke="${INK}" stroke-width="1.4"/>${lLegs(['M-20 8 l-4 12', 'M-8 8 l-2 12', 'M4 8 l0 12', 'M-14 -12 v0'])}${lEye(-30, -6, 2.2)}`,
+    mouse: () => `<ellipse cx="6" cy="8" rx="30" ry="18" fill="#B0A39A" ${LO}/><path d="M-24 2 L-50 12 L-22 18Z" fill="#B0A39A" ${LO}/><circle cx="-22" cy="-8" r="9" fill="#D9C2B8" ${LO}/><path d="M36 12 C50 14 54 0 60 -6" fill="none" stroke="${INK}" stroke-width="2"/>${lLegs(['M-10 24 v8', 'M20 24 v8'])}${lEye(-34, 6, 2.2)}<circle cx="-50" cy="12" r="2" fill="${INK}"/>`,
+    caterpillar: () => [-40, -26, -12, 2, 16, 30].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 4 : 0}" r="11" fill="${i === 0 ? '#7CB342' : '#9CCC65'}" ${LO}/>`).join('') + `${lEye(-44, -3, 2)}<path d="M-44 -10 l-4 -10 M-38 -10 l2 -10" stroke="${INK}" stroke-width="1.8"/>` + lLegs(['M-26 12 v8', 'M-12 12 v8', 'M2 14 v8', 'M16 12 v8', 'M30 14 v8']),
+    ladybird: () => `<circle cx="-32" cy="0" r="11" fill="${INK}"/><path d="M-24 -26 C10 -34 40 -18 40 0 C40 18 10 34 -24 26 C-30 12 -30 -12 -24 -26Z" fill="#D64545" ${LO}/><path d="M-26 0 H40" stroke="${INK}" stroke-width="2"/><circle cx="0" cy="-14" r="6" fill="${INK}"/><circle cx="20" cy="-10" r="5" fill="${INK}"/><circle cx="0" cy="14" r="6" fill="${INK}"/><circle cx="20" cy="10" r="5" fill="${INK}"/>${lLegs(['M-12 24 l-4 10', 'M6 26 l0 10', 'M-12 -24 l-4 -10', 'M6 -26 l0 -10'])}`,
+    aphid: () => `<ellipse cx="4" cy="0" rx="30" ry="18" fill="#8BC34A" ${LO}/><circle cx="-30" cy="-2" r="10" fill="#8BC34A" ${LO}/>${lLegs(['M-10 14 l-8 14', 'M4 16 l0 14', 'M18 14 l8 14', 'M-10 -14 l-8 -14', 'M4 -16 l0 -14', 'M18 -14 l8 -14', 'M-36 -8 q-10 -16 -20 -20', 'M-36 -4 q-14 -6 -22 -4'])}${lEye(-34, -4, 2)}`,
+    seeds: () => [[-24, 6], [-4, -6], [16, 8], [30, -10], [-14, 22], [6, 24]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="6" transform="rotate(${i * 37} ${x} ${y})" fill="#C9A66B" ${LO}/>`).join(''),
+    leaf: () => `<path d="M-40 30 C-46 -20 0 -38 42 -34 C40 10 4 38 -40 30Z" fill="#6CC070" ${LO}/><path d="M-40 30 L30 -26 M-14 8 l-2 -18 M4 -6 l0 -18 M-14 8 l18 2 M4 -6 l18 2" fill="none" stroke="#2E7D32" stroke-width="2"/>`,
+    bread: () => `<path d="M-44 30 V-6 C-50 -36 50 -36 44 -6 V30Z" fill="#F2D49B" ${LO}/><path d="M-36 24 V-4 C-40 -26 40 -26 36 -4 V24Z" fill="#FBE8C4"/>` + [[-16, -6, 7], [8, 6, 9], [20, -12, 5], [-10, 14, 5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7CA36B" opacity=".9"/>`).join(''),
+    owl: () => `<ellipse cx="0" cy="6" rx="30" ry="36" fill="#A1887F" ${LO}/><path d="M-26 -22 L-30 -40 L-14 -30Z M26 -22 L30 -40 L14 -30Z" fill="#A1887F" ${LO}/><circle cx="-12" cy="-14" r="11" fill="#fff" ${LO}/><circle cx="12" cy="-14" r="11" fill="#fff" ${LO}/>${lEye(-12, -14, 5)}${lEye(12, -14, 5)}<path d="M-4 -4 L0 4 L4 -4Z" fill="#F3BF69" ${LO}/><path d="M-16 20 q16 8 32 0 M-14 30 q14 6 28 0" fill="none" stroke="#6D4C41" stroke-width="2"/>`,
+    phyto: () => [[-28, -8], [-6, 10], [18, -14], [32, 10], [-20, 22], [4, -26]].map(([x, y], i) => i % 2 ? `<rect x="${x - 14}" y="${y - 5}" width="28" height="10" rx="5" fill="#9ED6A2" ${LO}/>` : `<circle cx="${x}" cy="${y}" r="9" fill="#9ED6A2" ${LO}/><path d="M${x - 5} ${y} h10 M${x} ${y - 5} v10" stroke="#2E7D32" stroke-width="1.4"/>`).join(''),
     person: () => `<circle cx="0" cy="-28" r="12" fill="#FFD8B5" ${LO}/><path d="M-16 40 V0 C-16 -10 16 -10 16 0 V40" fill="#3B7DD8" ${LO}/><path d="M-16 -2 L-28 22 M16 -2 L28 22" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
   };
   F.sciLife = (o = {}) => {
@@ -704,6 +715,22 @@
     it.forEach((x, i) => { const cx = cw * (i % cols) + cw / 2, cy = top + ch * Math.floor(i / cols) + (ch - 22) / 2; const d = LIFE[x.a];
       s += d ? `<g transform="translate(${cx} ${cy}) scale(${k.toFixed(2)})">${d()}</g>` : T(cx, cy, '?', { size: 30, bold: true });
       if (x.t) s += lines(cx, cy + 46 * k + 12, x.t, Math.max(10, Math.floor(cw / 7.5)), { size: 13, bold: true }); });
+    return { svg: W(s), a: {} };
+  };
+
+  /* Food chains and webs with drawn organisms: o.nodes = [{a (LIFE name, optional), t (name), x, y}] with x, y from 0 to 1;
+     o.edges = [[i, j]] arrows from food i to eater j (the way energy flows). o.chain = [{a, t}] lays the nodes out in a row. */
+  F.sciWeb = (o = {}) => {
+    let N = (o.chain || o.nodes || []).map((n, i, A) => o.chain ? Object.assign({}, n, { x: (i + 0.5) / A.length, y: 0.5 }) : n);
+    const E = o.chain ? N.slice(1).map((_, i) => [i, i + 1]) : (o.edges || []), top = o.title ? 34 : 6, k = o.chain ? Math.min(0.62, 1.9 / N.length) : 0.5, R = o.chain ? k * 72 : 36;
+    const P = n => [R + 8 + n.x * (464 - 2 * R), top + R + 2 + n.y * (320 - top - 2 * R - 22)];
+    let s = o.title ? T(240, 24, o.title, { size: 15, bold: true }) : '', id = 'w' + Math.random().toString(36).slice(2, 7);
+    s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${INK}"/></marker></defs>`;
+    E.forEach(([a, b]) => { const [x1, y1] = P(N[a]), [x2, y2] = P(N[b]), d = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / d, uy = (y2 - y1) / d, r1 = R + 4, r2 = R + 10;
+      s += `<line x1="${(x1 + ux * r1).toFixed(1)}" y1="${(y1 + uy * r1).toFixed(1)}" x2="${(x2 - ux * r2).toFixed(1)}" y2="${(y2 - uy * r2).toFixed(1)}" stroke="${INK}" stroke-width="2.2" marker-end="url(#${id})"/>`; });
+    N.forEach(n => { const [x, y] = P(n), d = n.a && LIFE[n.a];
+      s += `<circle cx="${x}" cy="${y}" r="${R}" fill="#fff" stroke="#C9D4E3" stroke-width="1.5"/>` + (d ? `<g transform="translate(${x} ${y}) scale(${k.toFixed(2)})">${d()}</g>` : T(x, y + 8, n.t === '?' ? '?' : '', { size: 26, bold: true, fill: BLUE }));
+      if (n.t && !(n.t === '?' && !d)) s += T(x, y + R + 14, n.t, { size: 12.5, bold: true }); });
     return { svg: W(s), a: {} };
   };
 
