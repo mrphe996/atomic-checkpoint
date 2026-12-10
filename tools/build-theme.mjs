@@ -135,8 +135,6 @@ footer.foot::before{display:none}
 .mainnav .stmenu a.stm-pill.on,.stm-pill.on{background:#222;border-color:#222;color:#fff}
 html.theme-oak #splash{background:#fff}
 html.theme-oak #splash .sp-in{color:#222}
-html.theme-oak #splash .sp-bar{background:#F2F2F2}
-html.theme-oak #splash .sp-bar i{background:#222}
 `;
 // resolve the :root colour variables to literals, so each use can take the right light / dark role
 let all = css + extra;
