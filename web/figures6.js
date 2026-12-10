@@ -513,8 +513,9 @@
 
   /* ---------------- Stage 7 Unit 13 Earth ---------------- */
   // the layers of the Earth: a cut-away globe with labels
-  F.sciEarth = () => {
-    const cx = 170, cy = 165, R = [140, 120, 66, 30], col = ['#8D6E63', '#F4A259', '#E9573F', '#FDD835'], nm = ['crust (solid rock)', 'mantle (hot rock; upper part semi-molten)', 'outer core (liquid iron and nickel)', 'inner core (solid, hottest)'];
+  // o.letters: A–D instead of the labels; o.names: the four names only (no properties)
+  F.sciEarth = (o = {}) => {
+    const cx = 170, cy = 165, R = [140, 120, 66, 30], col = ['#8D6E63', '#F4A259', '#E9573F', '#FDD835'], nm = o.letters ? ['A', 'B', 'C', 'D'] : o.names ? ['crust', 'mantle', 'outer core', 'inner core'] : ['crust (solid rock)', 'mantle (hot rock; upper part semi-molten)', 'outer core (liquid iron and nickel)', 'inner core (solid, hottest)'];
     let s = `<circle cx="${cx}" cy="${cy}" r="${R[0] + 4}" fill="#3A7BD5"/>` + R.map((r, i) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col[i]}"/>`).join('');
     s += `<path d="M${cx} ${cy} L${cx + R[0] + 6} ${cy} A${R[0] + 6} ${R[0] + 6} 0 0 0 ${cx} ${cy - R[0] - 6}Z" fill="#fff" opacity="0"/>`;
     const ys = [42, 104, 186, 250], px = [cx + 100, cx + 96, cx + 42, cx + 10], py = [cy - 102, cy - 50, cy + 30, cy + 8];
@@ -872,6 +873,34 @@
       s += `<path d="M96 172 H372" stroke="${BLUE}" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M372 222 H96" stroke="${ORANGE}" stroke-width="1.5" stroke-dasharray="4 4"/>` + T(234, 140, o.d || '', { size: 14, bold: true });
     }
     return { svg: W(s), a: {} };
+  };
+
+  /* ---------------- Stage 7 Unit 13 Earth processes (Dec 2026) ---------------- */
+  // the water cycle as a landscape: sea, Sun, cloud, mountain, rain, river; arrows carry o.labels (default letters A–D: evaporation, condensation, precipitation, run-off)
+  F.sciWater = (o = {}) => {
+    const L = o.labels || ['A', 'B', 'C', 'D'];
+    let s = `<rect x="0" y="0" width="480" height="320" fill="#EAF6FF"/><circle cx="60" cy="50" r="26" fill="#F3BF69" stroke="#F08A4B" stroke-width="2"/>`;
+    s += `<path d="M0 250 Q80 240 200 252 V320 H0Z" fill="#4F8FD8"/><path d="M200 252 Q260 250 300 230 L380 110 L480 160 V320 H200Z" fill="#8DBF6A" stroke="#5E8A33" stroke-width="2"/><path d="M380 110 L398 140 L360 140Z" fill="#fff"/>`;
+    s += `<path d="M450 200 C400 230 330 240 300 262 C260 282 220 270 200 262" fill="none" stroke="#4F8FD8" stroke-width="6" stroke-linecap="round"/>`;
+    s += `<g fill="#fff" stroke="#9FB3CC" stroke-width="2"><circle cx="250" cy="70" r="24"/><circle cx="280" cy="58" r="28"/><circle cx="312" cy="72" r="22"/><rect x="240" y="70" width="84" height="24" rx="12" stroke="none"/></g>`;
+    for (let i = 0; i < 6; i++) s += `<path d="M${330 + i * 12} ${110 + (i % 2) * 8} l-4 12" stroke="#4F8FD8" stroke-width="2.4"/>`;
+    const id = 'wc' + Math.random().toString(36).slice(2, 6), A = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="2.6" marker-end="url(#${id})"/>`;
+    s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${INK}"/></marker></defs>`;
+    s += A(110, 236, 200, 110) + A(196, 76, 232, 74) + A(350, 150, 372, 196) + A(280, 262, 230, 262);
+    const tag = (x, y, t) => `<rect x="${x - 4 - t.length * 3.6}" y="${y - 12}" width="${8 + t.length * 7.2}" height="20" rx="6" fill="#fff" stroke="${INK}" stroke-width="1.4"/>` + T(x, y + 3, t, { size: 12, bold: true });
+    s += tag(150, 160, L[0]) + tag(214, 50, L[1]) + tag(396, 176, L[2]) + tag(254, 292, L[3]) + T(100, 290, 'sea', { size: 12, fill: '#fff', bold: true });
+    return { svg: W(s), a: {} };
+  };
+  // a plate boundary seen from above: two plates with arrows; o.type 'apart' | 'together' | 'past'; o.labels [left, right]
+  F.sciBoundary = (o = {}) => {
+    const t = o.type || 'apart', lb = o.labels || ['plate', 'plate'];
+    let s = `<rect x="30" y="80" width="200" height="160" fill="#C9A66B" stroke="${INK}" stroke-width="2"/><rect x="250" y="80" width="200" height="160" fill="#B79363" stroke="${INK}" stroke-width="2"/>` + T(130, 166, lb[0], { size: 14, bold: true }) + T(350, 166, lb[1], { size: 14, bold: true });
+    const id = 'pb' + Math.random().toString(36).slice(2, 6), A = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${RED}" stroke-width="5" marker-end="url(#${id})"/>`;
+    s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${RED}"/></marker></defs>`;
+    if (t === 'apart') s += A(190, 200, 90, 200) + A(290, 200, 390, 200);
+    else if (t === 'together') s += A(90, 200, 190, 200) + A(390, 200, 290, 200);
+    else s += A(140, 120, 140, 220) + A(340, 220, 340, 120);
+    return { svg: W(s + T(240, 280, 'the boundary', { size: 12, fill: GREY }) + `<path d="M240 74 V246" stroke="${INK}" stroke-width="2" stroke-dasharray="6 4"/>`), a: {} };
   };
 
 })();
