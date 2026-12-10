@@ -186,5 +186,32 @@ window.KhoUI = (function () {
       h('p', { class: 'muted' }, 'Biến thể: ', h('code', { id: 'tryid' }, '')));
     paint();
   }
-  return { store, variant, tryIt, assets, terms };
+  // Hình câu hỏi: every picture used by a Practice or Unit Test question, one library file per stage (tools/build_qfigs.py).
+  // Filter by subject, stage, unit, kind or words; each card shows the picture, its id and version, where it is used, and 'Sao chép' copies its drawing data.
+  const qst = { course: '17', unit: '', kind: '', q: '', page: 0 };
+  async function qfigs(H, course) {
+    U = H; const { h, M, fold } = U; M.innerHTML = ''; if (course) qst.course = course;
+    const IX = await (await fetch('qfigs/index.json', { cache: 'no-store' })).json();
+    const D = cache['qf' + qst.course] = cache['qf' + qst.course] || await (await fetch(`qfigs/stage${qst.course}.json`, { cache: 'no-store' })).json();
+    const P = D.pictures, kinds = [...new Set(P.map(p => p.kind))].sort(), units = [...new Set(P.map(p => p.unit))].sort((a, b) => a - b);
+    const draw = () => { const q = fold(qst.q), L = P.filter(p => (!qst.unit || p.unit === +qst.unit) && (!qst.kind || p.kind === qst.kind) && (!q || fold(p.description + ' ' + p.topic + ' ' + p.id + ' ' + p.usedBy.map(u => u.q).join(' ')).includes(q)));
+      const pages = Math.max(1, Math.ceil(L.length / 48)); qst.page = Math.min(qst.page, pages - 1); grid.innerHTML = '';
+      L.slice(qst.page * 48, qst.page * 48 + 48).forEach(p => { let svg = ''; try { svg = AtomicFig.get(p.kind, p.fig).svg; } catch (e) { svg = '<p>Không vẽ được</p>'; }
+        const card = h('div', { class: 'card qf' }), pic = h('div', { class: 'qfpic' }); pic.innerHTML = svg;
+        card.append(pic, h('b', {}, p.id), h('small', { class: 'muted' }, ` v${p.version} · ${p.kind} · Unit ${p.unit} · ${p.topic}`), h('p', {}, p.description),
+          h('details', {}, h('summary', {}, `Dùng ở ${p.usedBy.length} câu`), h('ul', {}, ...p.usedBy.map(u => h('li', {}, h('code', {}, u.q), ' · ', u.where)))),
+          h('button', { class: 'btn small', type: 'button', onclick: e => { navigator.clipboard && navigator.clipboard.writeText(JSON.stringify(p.fig)); e.target.textContent = 'Đã sao chép'; } }, 'Sao chép dữ liệu hình'));
+        grid.append(card); });
+      info.textContent = `${L.length.toLocaleString('vi-VN')} hình · trang ${qst.page + 1}/${pages}`; prev.disabled = qst.page === 0; next.disabled = qst.page >= pages - 1; };
+    const sel = (label, val, opts, on) => h('label', {}, label + ' ', h('select', { onchange: e => { on(e.target.value); qst.page = 0; draw(); } }, ...opts.map(([v, t]) => h('option', { value: v, selected: String(v) === String(val) }, t))));
+    const grid = h('div', { class: 'grid qfgrid' }), info = h('span', { class: 'muted' }), prev = h('button', { class: 'btn small', onclick: () => { qst.page--; draw(); } }, '← Trước'), next = h('button', { class: 'btn small', onclick: () => { qst.page++; draw(); } }, 'Sau →');
+    M.append(h('h1', {}, 'Hình câu hỏi'), h('p', { class: 'muted' }, 'Mọi hình dùng trong Practice và Unit Test, lưu theo từng stage. Mỗi hình có mã, phiên bản và danh sách câu hỏi dùng nó; cùng một hình chỉ lưu một lần.'),
+      h('div', { class: 'stats' }, ...IX.stages.filter(s => s.count).map(s => h('a', { class: 'stat' + (String(s.course) === qst.course ? ' on' : ''), href: '#/hinh/' + s.course }, h('b', {}, s.count.toLocaleString('vi-VN')), h('span', {}, `${s.subject} Stage ${s.stage}`)))),
+      h('div', { class: 'filters' }, sel('Stage', qst.course, IX.stages.map(s => [s.course, `${s.subject} Stage ${s.stage} (${s.count})`]), v => { location.hash = '#/hinh/' + v; }),
+        sel('Unit', qst.unit, [['', 'Tất cả']].concat(units.map(u => [u, 'Unit ' + u])), v => { qst.unit = v; }), sel('Loại hình', qst.kind, [['', 'Tất cả']].concat(kinds.map(k => [k, k])), v => { qst.kind = v; }),
+        h('input', { type: 'search', placeholder: 'Tìm: chữ trên hình, chủ đề, mã câu…', value: qst.q, oninput: e => { qst.q = e.target.value; qst.page = 0; draw(); } })),
+      h('p', {}, prev, ' ', info, ' ', next), grid);
+    draw();
+  }
+  return { store, variant, tryIt, assets, terms, qfigs };
 })();

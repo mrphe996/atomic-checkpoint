@@ -3,6 +3,7 @@
 // leaving the rest of each published file as it is (the practice and lessons are put in by other steps, e.g. tools/publish_maths_practice.sh).
 // Usage: node tools/publish_tests.mjs stage17-unit05 [...]
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 const G = createRequire(import.meta.url)('../shared/grade-core.js');
 for (const name of process.argv.slice(2)) {
@@ -17,3 +18,5 @@ for (const name of process.argv.slice(2)) {
   fs.writeFileSync(`web/content/demo/${name}.tests.json`, JSON.stringify({ unit: name, papers }));
   console.log(name, forms.map(f => `${f}: ${papers[f].length}`).join(' · '));
 }
+// keep each changed stage's picture library (Visual Library → Hình câu hỏi) in step
+for (const c of new Set(process.argv.slice(2).map(n => n.match(/^stage(\d+)-/)[1]))) execFileSync('python3', ['tools/build_qfigs.py', c], { stdio: 'ignore' });

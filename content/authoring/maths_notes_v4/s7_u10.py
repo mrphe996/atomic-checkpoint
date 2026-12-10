@@ -212,3 +212,75 @@ NOTES[(10, "10.2")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): a double number line (percentage above, amount below) for 'p% of N' and
+# percentages over 100%; a 0–1 line with fractions, decimals and percentages for comparing.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+
+
+def DNL(pct, amount, given="pct"):
+    """0% ↔ 0 and 100% ↔ amount, with the asked percentage marked; pct > 100 stretches the line"""
+    mx = max(100, pct) * 1.1
+    top = [[0, "0%"], [100, "100%"], [pct, f"{pct:g}%"]] if pct not in (0, 100) else [[0, "0%"], [100, "100%"]]
+    bot = [[0, "0"], [100, str(amount)], [pct, "?"]]
+    return {"kind": "dnl", "max": mx, "top": top, "bot": bot, "names": ["percent", "amount"]}
+
+
+def _pic(q):
+    p = q["prompt"]
+    m = _re.match(r"^Find ([\d.]+)% of ([\d.  ]+)\.$", p)
+    if m:
+        pct = float(m[1])
+        if pct >= 5: return DNL(pct, m[2].replace(" ", "").replace(" ", "")), p
+    m = _re.match(r"^Write ([\d.]+)% as a (?:decimal|fraction)", p)
+    if m and float(m[1]) >= 5: return {"kind": "dnl", "max": 110, "top": [[0, "0%"], [float(m[1]), m[1] + "%"], [100, "100%"]], "bot": [[0, "0"], [float(m[1]), "?"], [100, "1"]], "names": ["percent", "number"]}
+    m = _re.match(r"^Write ([\d.]+) as a percentage\.$", p)
+    if m and float(m[1]) <= 3: v = float(m[1]); return {"kind": "dnl", "max": max(1, v) * 110, "top": [[0, "0%"], [100, "100%"], [v * 100, "?"]], "bot": [[0, "0"], [100, "1"], [v * 100, m[1]]], "names": ["percent", "number"]}
+    m = _re.match(r"^Write (\d+)/(\d+) as a (?:percentage|decimal)", p)
+    if m: a, b = int(m[1]), int(m[2]); return {"kind": "dnl", "max": 110, "top": [[0, "0"], [100 * a / b, f"{a}/{b}"], [100, "1"]], "bot": [[0, "0%" if "percent" in p else "0"], [100 * a / b, "?"], [100, "100%" if "percent" in p else "1"]], "names": ["fraction", "percent" if "percent" in p else "decimal"]}
+    return None
+
+
+add_figs(NOTES, {
+    "m7u10s1p04": {"kind": "dnl", "max": 110, "top": [[0, "0"], [85, "17/20"], [100, "20/20"]], "bot": [[0, "0%"], [84, "84%"], [100, "100%"]], "names": ["Ana", "Ben"]},
+    "m7u10s1p07": {"kind": "dnl", "max": 110, "top": [[0, "0"], [70, "28"], [100, "40"]], "bot": [[0, "0%"], [70, "?"], [100, "100%"]], "names": ["students", "percent"]},
+    "m7u10s1p06": {"kind": "dnl", "max": 110, "top": [[0, "0"], [50, "1/2"], [100, "1"]], "bot": [[0, "0%"], [50, "50%"], [100, "100%"]], "names": ["fraction", "percent"]},
+    "m7u10s2p03": {"kind": "dnl", "max": 143, "top": [[0, "0%"], [100, "100%"], [130, "130%"]], "bot": [[0, "$0"], [100, "$250"], [130, "?"]], "names": ["percent", "price"]},
+    "m7u10s2p04": {"kind": "dnl", "max": 110, "top": [[0, "0%"], [100, "100%"]], "bot": [[0, "$0"], [100, "$1500"]], "names": ["percent", "money"]},
+    "m7u10s2p08": {"kind": "dnl", "max": 248, "top": [[0, "0%"], [100, "100%"], [225, "225%"]], "bot": [[0, "0 m"], [100, "1.2 m"], [225, "?"]], "names": ["percent", "height"]},
+    "m7u10s2a01": {"kind": "dnl", "max": 110, "top": [[0, "0%"], [100, "100%"]], "bot": [[0, "0"], [100, "?"]], "names": ["percent", "number"]},
+    "m7u10s2a02": {"kind": "dnl", "max": 154, "top": [[0, "0%"], [100, "100%"], [140, "140%"]], "bot": [[0, "0"], [100, "?"], [140, "84"]], "names": ["percent", "number"]},
+    "m7u10s2p07": {"kind": "dnl", "max": 230, "top": [[0, "0%"], [100, "100%"], [220, "220%"]], "bot": [[0, "0"], [100, "old price"], [220, "+120%"]], "names": ["percent", "price"]},
+})
+auto_figs(NOTES, _pic)
+
+
+def test_pic(q):   # conversions are not drawn in tests (the position on the line shows the answer)
+    p = q["prompt"]
+    m = _re.search(r"Find ([\d.]+)% of \$?([\d.]+)", p)
+    if m and float(m[1]) >= 5: return DNL(float(m[1]), m[2])
+    from maths_notes_v4.kit4 import pv_fig
+    m = _re.search(r"Write ([\d.]+) as a percentage", p)
+    if m: return pv_fig(m[1], str(round(float(m[1]) * 100, 6)).rstrip("0").rstrip("."), "percent: × 100, 2 places left")
+    m = _re.search(r"Write ([\d.]+)% as a decimal", p)
+    if m: return pv_fig(m[1], str(float(m[1]) / 100), "÷ 100: 2 places right", "right")
+    m = _re.search(r"Write (\d+)% as a fraction", p)
+    if m: return {"kind": "waffle", "n": int(m[1]), "title": f"{m[1]}% of the grid"}
+    m = _re.search(r"Write (\d)/(\d+) as a percentage", p)
+    if m and int(m[2]) <= 10: a, b = int(m[1]), int(m[2]); return {"kind": "fracgrid", "c": b, "a": a, "r": 1, "b": 0, "top": f"{a}/{b}"}
+    m = _re.search(r"costs \$(\d+)\. There is (\d+)% off", p)
+    if m: return DNL(float(m[2]), "$" + m[1])
+    m = _re.search(r"was (\d+) mm tall\. It grew to (\d+)% of its height", p)
+    if m: return DNL(float(m[2]), m[1] + " mm")
+    m = _re.search(r"how to find (\d+)% of (\d+)|why (\d+)% of (\d+) is bigger", p)
+    if m: g = [x for x in m.groups() if x]; return DNL(float(g[0]), g[1])
+    m = _re.search(r"Find ([\d.]+)% of (\d+) by building it from 10%, 5% and 1%", p)
+    if m: return {"kind": "dnl", "max": 110, "top": [[0, "0%"], [1, "1%"], [5, "5%"], [10, "10%"], [100, "100%"]], "bot": [[0, "0"], [100, m[2]]], "names": ["percent", "amount"]}
+    m = _re.search(r"why (\d)/(\d) = (\d+)%", p)
+    if m: a, b = int(m[1]), int(m[2]); return {"kind": "fracgrid", "c": b, "a": a, "r": 1, "b": 0, "top": f"{a}/{b}"}
+    m = _re.search(r"(\d+) out of (\d+) .*percentage", p)
+    if m: return {"kind": "dnl", "max": 110, "top": [[0, "0"], [100 * int(m[1]) / int(m[2]), m[1]], [100, m[2]]], "bot": [[0, "0%"], [100 * int(m[1]) / int(m[2]), "?"], [100, "100%"]], "names": ["number", "percent"]}
+    return None

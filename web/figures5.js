@@ -266,4 +266,12 @@
     if (o.label) s += T(240, 306, o.label, { size: 15, bold: true });
     return { svg: W(s), a: {} };
   };
+  // Double number line (percentages, ratios, conversions): o.max length in units; o.top / o.bot [[position, label]]; o.names [top name, bottom name]
+  F.dnl = (o) => {
+    const mx = o.max || 100, x0 = 70, x1 = 450, sx = v => x0 + v / mx * (x1 - x0), yt = 80, yb = 150; let s = '';
+    [[yt, o.top || []], [yb, o.bot || []]].forEach(([y, ls], k) => { s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${INK}" stroke-width="2.4"/>`;
+      ls.forEach(([v, t]) => { s += `<line x1="${sx(v)}" y1="${y - 9}" x2="${sx(v)}" y2="${y + 9}" stroke="${INK}" stroke-width="2"/>` + T(sx(v), k ? y + 26 : y - 22, t, { size: 15, bold: true, fill: t === '?' ? '#D62F4B' : INK }); }); });
+    (o.names || []).forEach((n, k) => { s += T(x0 - 14, k ? yb : yt, n, { size: 13, anchor: 'end', fill: '#6B7A90' }); });
+    return { svg: W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 200"'), a: {} };
+  };
 })();

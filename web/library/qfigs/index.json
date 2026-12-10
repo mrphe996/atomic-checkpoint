@@ -1,0 +1,193 @@
+{
+ "stages": [
+  {
+   "course": 1,
+   "subject": "Science",
+   "stage": 1,
+   "count": 0,
+   "uses": 0
+  },
+  {
+   "course": 2,
+   "subject": "Science",
+   "stage": 2,
+   "count": 0,
+   "uses": 0
+  },
+  {
+   "course": 3,
+   "subject": "Science",
+   "stage": 3,
+   "count": 14,
+   "uses": 37
+  },
+  {
+   "course": 4,
+   "subject": "Science",
+   "stage": 4,
+   "count": 15,
+   "uses": 44
+  },
+  {
+   "course": 5,
+   "subject": "Science",
+   "stage": 5,
+   "count": 13,
+   "uses": 39
+  },
+  {
+   "course": 6,
+   "subject": "Science",
+   "stage": 6,
+   "count": 14,
+   "uses": 31
+  },
+  {
+   "course": 7,
+   "subject": "Science",
+   "stage": 7,
+   "count": 73,
+   "uses": 144
+  },
+  {
+   "course": 8,
+   "subject": "Science",
+   "stage": 8,
+   "count": 66,
+   "uses": 148
+  },
+  {
+   "course": 9,
+   "subject": "Science",
+   "stage": 9,
+   "count": 70,
+   "uses": 169
+  },
+  {
+   "course": 11,
+   "subject": "Maths",
+   "stage": 1,
+   "count": 707,
+   "uses": 1041
+  },
+  {
+   "course": 12,
+   "subject": "Maths",
+   "stage": 2,
+   "count": 510,
+   "uses": 721
+  },
+  {
+   "course": 13,
+   "subject": "Maths",
+   "stage": 3,
+   "count": 57,
+   "uses": 68
+  },
+  {
+   "course": 14,
+   "subject": "Maths",
+   "stage": 4,
+   "count": 63,
+   "uses": 65
+  },
+  {
+   "course": 15,
+   "subject": "Maths",
+   "stage": 5,
+   "count": 82,
+   "uses": 88
+  },
+  {
+   "course": 16,
+   "subject": "Maths",
+   "stage": 6,
+   "count": 103,
+   "uses": 104
+  },
+  {
+   "course": 17,
+   "subject": "Maths",
+   "stage": 7,
+   "count": 938,
+   "uses": 1002
+  },
+  {
+   "course": 18,
+   "subject": "Maths",
+   "stage": 8,
+   "count": 91,
+   "uses": 92
+  },
+  {
+   "course": 19,
+   "subject": "Maths",
+   "stage": 9,
+   "count": 74,
+   "uses": 74
+  },
+  {
+   "course": 21,
+   "subject": "ESL",
+   "stage": 1,
+   "count": 0,
+   "uses": 0
+  },
+  {
+   "course": 22,
+   "subject": "ESL",
+   "stage": 2,
+   "count": 0,
+   "uses": 0
+  },
+  {
+   "course": 23,
+   "subject": "ESL",
+   "stage": 3,
+   "count": 0,
+   "uses": 0
+  },
+  {
+   "course": 24,
+   "subject": "ESL",
+   "stage": 4,
+   "count": 0,
+   "uses": 0
+  },
+  {
+   "course": 25,
+   "subject": "ESL",
+   "stage": 5,
+   "count": 0,
+   "uses": 0
+  },
+  {
+   "course": 26,
+   "subject": "ESL",
+   "stage": 6,
+   "count": 0,
+   "uses": 0
+  },
+  {
+   "course": 27,
+   "subject": "ESL",
+   "stage": 7,
+   "count": 0,
+   "uses": 0
+  },
+  {
+   "course": 28,
+   "subject": "ESL",
+   "stage": 8,
+   "count": 0,
+   "uses": 0
+  },
+  {
+   "course": 29,
+   "subject": "ESL",
+   "stage": 9,
+   "count": 0,
+   "uses": 0
+  }
+ ]
+}

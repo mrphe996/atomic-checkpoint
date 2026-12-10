@@ -67,3 +67,8 @@ table.inv { width: 100%; font-size: 13.5px; } table.inv th { text-align: left; b
 .kgrid.people { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
 .tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; } .tcard { display: grid; grid-template-columns: 120px 1fr; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; font-size: 13.5px; }
 .tcard.need { border-color: #F4B4B6; } .tpic svg { width: 120px; height: auto; } .req { width: 120px; height: 96px; display: grid; place-items: center; border: 2px dashed #E5484D; border-radius: 10px; color: #E5484D; font-weight: 700; } .small { font-size: 12px; color: var(--mut); }
+/* Hình câu hỏi */
+.qfgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card.qf{display:grid;gap:6px;align-content:start}
+.qfpic svg{width:100%;height:auto;background:#fff;border:1px solid #E3E8EF;border-radius:8px}
+.card.qf p{margin:0;font-size:.85rem;overflow-wrap:anywhere}

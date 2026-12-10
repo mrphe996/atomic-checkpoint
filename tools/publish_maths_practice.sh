@@ -14,3 +14,4 @@ for f in sorted(glob.glob(f"web/content/stage1{sys.argv[1]}-unit[0-9][0-9].json"
         if "book" in s and s.get("pdf"): s.pop("book"); hit = True
     if hit: json.dump(d, open(f, "w", encoding="utf-8"), ensure_ascii=False)
 P
+python3 tools/build_qfigs.py "1$1" > /dev/null   # keep the stage's picture library (Visual Library → Hình câu hỏi) in step
