@@ -319,3 +319,102 @@ NOTES[(9, "9.3")] = L(
     },
 )
 NOTES[(9, "9.3")]["practice"]["adv"][1] = mcq("m9u09s3a02", "* Advanced. The inverse of y = x³ + 2 is …", [("x = ∛(y − 2)", True, ""), ("x = ∛y − 2", False, ""), ("x = (y − 2)³", False, "")], "", "", diff="VH", obj="O3")
+
+# ---- question pictures (Dec 2026): the terms in a row with empty boxes for the differences (the learner finds them), n above
+# the terms for nth-term questions, and function machines for formulas (run forwards; reversed by the learner) ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+from maths_notes_v4.s8_u02 import MACH
+
+
+def DIFFS(terms, nrow=False, ask=True):
+    t = [x.strip() for x in terms]
+    rows = ([{"label": "n", "segs": [{"t": str(i + 1), "w": 1, "c": 2} for i in range(len(t))]}] if nrow else []) + [{"label": "term", "segs": [{"t": x, "w": 1} for x in t] + ([{"t": "?", "w": 1, "c": 1}] if ask else [])}]
+    rows.append({"label": "difference", "segs": [{"t": "", "w": 0.5, "fill": "#fff"}] + [{"t": "?", "w": 1, "fill": "#fff"} for _ in range(len(t) - 1)]})
+    return {"kind": "bars", "rows": rows}
+
+
+def OPS(e):
+    e = e.replace(" ", "")
+    m = _re.fullmatch(r"(\d*)x([²³])(?:([+−])(\d+))?", e)
+    if m: return ["square" if m[2] == "²" else "cube"] + ([f"× {m[1]}"] if m[1] else []) + ([f"{m[3]} {m[4]}"] if m[3] else [])
+    m = _re.fullmatch(r"\(x([+−])(\d+)\)([²³])", e)
+    if m: return [f"{m[1]} {m[2]}", "square" if m[3] == "²" else "cube"]
+    m = _re.fullmatch(r"x²/(\d+)", e)
+    if m: return ["square", f"÷ {m[1]}"]
+    m = _re.fullmatch(r"(\d+)n([+−])(\d+)", e)
+    if m: return [f"× {m[1]}", f"{m[2]} {m[3]}"]
+    return None
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^Next: ([−\d., ]+?)(?: \(add the two before\))?\?$", p)
+    if m: return DIFFS(m[1].split(", "))
+    m = _re.match(r"^nth term: ([−\d., ]+)\?$", p)
+    if m: return DIFFS(m[1].split(", "), nrow=True, ask=False)
+    m = _re.match(r"^Second differences of ([\d, ]+)\?$", p)
+    if m: return DIFFS(m[1].split(", "), ask=False)
+    m = _re.match(r"^y = (.+) at x = (−?[\d.]+)\?$", p)
+    if m and OPS(m[1]): return MACH(m[2], OPS(m[1]), "y")
+    m = _re.match(r"^y = (.+)\. Output (\d+)(?:, x positive)?\?$", p) or _re.match(r"^y = (.+)\. Output (\d+)\. x\?$", p)
+    if m and OPS(m[1]): return MACH("x", OPS(m[1]), m[2])
+    m = _re.match(r"^x → (.+?)\. (?:Equation )?y = \?$", p)
+    if m:
+        ops = [o.strip().replace("square", "square") for o in m[1].split("→")]
+        return MACH("x", ops, "y")
+    m = _re.match(r"^(\d+)(?:th)? term of (.+?)\?$", p) or _re.match(r"^(\d+)th term of (.+)\?$", p)
+    if m:
+        e = m[2].replace(" ", ""); ops = OPS(e) or ({"n²": ["square"], "10−n": ["× −1", "+ 10"]}.get(e))
+        if ops: return MACH(m[1], ops, "?")
+    m = _re.match(r"^Which term of (.+) is (\d+)\?$", p)
+    if m and OPS(m[1]): return MACH("n", OPS(m[1]), m[2])
+    m = _re.match(r"^First three terms of (n² \+ \d+)\?", p)
+    if m: return MACH("n = 1, 2, 3", ["square", "+ " + m[1].split("+ ")[1]], "?")
+    m = _re.match(r"^First term (\d+), '(.+)'\. First four terms\?", p)
+    if m:
+        ops = {"subtract 1.5": ["− 1.5"], "multiply by 3 then subtract 1": ["× 3", "− 1"], "square it then add 1": ["square", "+ 1"]}.get(m[2])
+        if ops: return MACH(m[1], ops, "next term")
+    return None
+
+
+add_figs(NOTES, {
+    "m9u09s2p06": {"kind": "bars", "rows": [{"label": f"pattern {i}", "segs": [{"t": "", "w": 0.5}] * k} for i, k in ((1, 5), (2, 9), (3, 13))]},
+    "m9u09s1a01": DIFFS(["1", "3", "6", "10"]), "m9u09s1p05": {"kind": "bars", "rows": [{"label": "", "segs": [{"t": "a", "w": 1.5}, {"t": "+ 6", "w": 1, "c": 1}, {"t": "+ 6", "w": 1, "c": 1}, {"t": "+ 6", "w": 1, "c": 1}], "total": "31"}]},
+    "m9u09s2p05": MACH("n", ["× 7", "+ 3"], "> 100"), "m9u09s2a02": MACH("n", ["× 4", "+ 14"], "< 200"), "m9u09s2p04": MACH("n", ["× 7", "+ 3"], "200?"),
+})
+auto_figs(NOTES, _pic)
+
+
+def _xops(e):
+    """'5x + 10' / '3(x − 8) + 1' → machine steps"""
+    e = e.replace(" ", "")
+    m = _re.fullmatch(r"(\d+)x([+−])(\d+)", e)
+    if m: return [f"× {m[1]}", f"{m[2]} {m[3]}"]
+    m = _re.fullmatch(r"(\d+)\(x([+−])(\d+)\)([+−])(\d+)", e)
+    if m: return [f"{m[2]} {m[3]}", f"× {m[1]}", f"{m[4]} {m[5]}"]
+    return None
+
+
+def _tpic(q):
+    p = q["prompt"]
+    m = _re.search(r"function is x → (.+?)\. Find the input that gives the output (\d+)", p)
+    if m and _xops(m[1]): return MACH("?", _xops(m[1]), m[2])
+    m = _re.search(r"function is x → (.+?)\. Find the output when the input is (\d+)", p)
+    if m and _xops(m[1]): return MACH(m[2], _xops(m[1]), "?")
+    m = _re.search(r"inverse of (?:the function )?x → (.+?)\.$", p) or _re.search(r"inverse of x → (.+?) in order", p)
+    if m and _xops(m[1]): return MACH("x", _xops(m[1]), "y")
+    m = _re.search(r"(?:nth term of|sequence starts|sequence) ([−\d]+(?:, [−\d]+){3,}), …", p)
+    if m: return DIFFS(m[1].split(", "), nrow="nth" in p, ask="next" in p.lower() or "Find the next" in p)
+    m = _re.search(r"machine does '(.+?)' then '(.+?)'", p)
+    if m: return MACH("x", [m[1], m[2]], "?")
+    m = _re.search(r"input of the function y = (.+?) when the output is (\d+)", p)
+    if m and _xops(m[1]): return MACH("x", _xops(m[1]), m[2])
+    m = _re.search(r"pattern n has n² \+ (\d+) squares\. How many squares are in pattern (\d+)", p)
+    if m: return MACH(m[2], ["square", f"+ {m[1]}"], "?")
+    m = _re.search(r"Is (\d+) a term of the sequence (\d+)n \+ (\d+)", p)
+    if m: return MACH("n", [f"× {m[2]}", f"+ {m[3]}"], f"{m[1]}?")
+    return _pic(q)
+
+
+test_pic = _tpic
