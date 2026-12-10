@@ -313,3 +313,119 @@ NOTES[(12, "12.3")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): bar models — one box per ratio part, the whole amount under the bar — for sharing; two rows of
+# boxes when one part is known; bars to scale for simplifying; double number lines for direct proportion and conversions.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+_f = lambda t: float(t.replace(",", "").replace("$", ""))
+
+
+def SHARE(parts, total, names=None):
+    segs = []
+    for i, k in enumerate(parts): segs += [{"t": "", "w": 1, "c": i % 3}] * k
+    return {"kind": "bars", "rows": [{"label": " : ".join(names) if names else " : ".join(str(k) for k in parts), "segs": segs, "total": total}]}
+
+
+def TWO(a, b, ta, tb, la="A", lb="B"):
+    row = lambda lab, k, c, t: dict({"label": lab, "segs": [{"t": "", "w": 1, "c": c}] * k}, **({"total": t} if t else {}))
+    return {"kind": "bars", "rows": [row(la, a, 0, ta), row(lb, b, 1, tb)]}
+
+
+def PROP(a, ua, b, ub, c, uc_top=True):
+    """a (top unit) ↔ b (bottom unit); the asked value at c on the top (uc_top) or bottom line"""
+    mx = max(a, c) * 1.1
+    fmt = lambda v, u: f"${v:g}" if u == "$" else f"{v:g} {u}"
+    if uc_top: return {"kind": "dnl", "max": mx, "top": [[0, "0"], [a, fmt(a, ua)], [c, fmt(c, ua)]], "bot": [[0, "0"], [a, fmt(b, ub)], [c, "?"]], "names": [ua, ub]}
+    return None
+
+
+_U = {"mL": 1, "L": 1000, "g": 1, "kg": 1000, "min": 1, "h": 60, "cm": 1, "m": 100}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^Simplify ([\d.]+) ?(mL|L|g|kg|min|h|cm|m)? : ([\d.]+) ?(mL|L|g|kg|min|h|cm|m)?(?: : ([\d.]+) ?(kg|g)?)?\.$", p)
+    if m:
+        vals = [(m[1], m[2]), (m[3], m[4])] + ([(m[5], m[6])] if m[5] else [])
+        rows = [{"label": f"{v}{(' ' + u) if u else ''}", "segs": [{"t": "", "w": float(v) * _U.get(u or "", 1), "c": i}]} for i, (v, u) in enumerate(vals)]
+        return {"kind": "bars", "rows": rows}
+    m = _re.match(r"^Share \$?([\d.]+ ?k?g?) in ([\d :]+)\.", p)
+    if m:
+        parts = [int(x) for x in m[2].split(" : ")]
+        if sum(parts) <= 24: return SHARE(parts, m[1].replace("1 kg", "1000 g") if "kg" in m[1] else ("$" + m[1] if "$" in p else m[1]))
+    m = _re.match(r"^A : B = (\d+) : (\d+)\. A = (\d+)\. B\?$|^(\d+) : (\d+); first = (\d+)\. Second\?$", p)
+    if m: a, b, ta = [int(x) for x in m.groups() if x]; return TWO(a, b, str(ta), "?")
+    m = _re.match(r"^A : B = (\d+) : (\d+)\. A is (\d+) more than B\. A\?$|^(\d+) : (\d+); difference (\d+)\. Total\?$", p)
+    if m: a, b, d = [int(x) for x in m.groups() if x]; return TWO(a, b, "?" if "A?" in p else "", "", "A" if "A :" in p else "first", "B" if "A :" in p else "second") | {"note": f"difference {d}"}
+    m = _re.match(r"^Angles ([\d :]+)\. (?:Largest|Smallest)\?$", p)
+    if m: return SHARE([int(x) for x in m[1].split(" : ")], "180°")
+    m = _re.match(r"^(\d+) : (\d+) as (1 : n|n : 1)\. n\?$", p)
+    if m: return {"kind": "bars", "rows": [{"label": m[1], "segs": [{"t": "", "w": int(m[1]), "c": 0}]}, {"label": m[2], "segs": [{"t": "", "w": int(m[2]), "c": 1}]}]}
+    m = _re.match(r"^(\d+) : (\d+) = (\d+) : \?$", p)
+    if m: a, b, c = int(m[1]), int(m[2]), int(m[3]); return {"kind": "dnl", "max": max(c, b * c / a) * 1.1, "top": [[0, "0"], [a, str(a)], [c, str(c)]], "bot": [[0, "0"], [a, str(b)], [c, "?"]], "names": ["first", "second"]}
+    m = _re.match(r"^([\d.]+) (m|kg) cost \$([\d.]+)\. Cost of ([\d.]+) m|^([\d.]+) (kg) for \$([\d.]+)\. ([\d.]+) kg\?$", p)
+    if m:
+        a, u, b, c = [x for x in m.groups() if x]; return PROP(_f(a), u, _f(b), "$", _f(c))
+    m = _re.match(r"^\$1 = ([\d.]+) (\w+)\. \$(\d+) = \? \w+$", p)
+    if m: return PROP(1, "$", _f(m[1]), m[2], _f(m[3]))
+    m = _re.search(r"uses (\d+) L per (\d+) km\. Fuel for (\d+) km", p)
+    if m: return {"kind": "dnl", "max": int(m[3]) * 1.1, "top": [[0, "0 km"], [int(m[2]), f"{m[2]} km"], [int(m[3]), f"{m[3]} km"]], "bot": [[0, "0 L"], [int(m[2]), f"{m[1]} L"], [int(m[3]), "?"]], "names": ["distance", "fuel"]}
+    m = _re.search(r"y = (\d+) when x = (\d+)\. y when x = (\d+)", p)
+    if m: a, b, c = int(m[2]), int(m[1]), int(m[3]); return {"kind": "dnl", "max": max(a, c) * 1.1, "top": [[0, "0"], [a, f"x = {a}"], [c, f"x = {c}"]], "bot": [[0, "0"], [a, f"y = {b}"], [c, "?"]], "names": ["x", "y"]}
+    m = _re.search(r"(?:Water|Oil) : (?:squash|vinegar) = (\d+) : 1\. (?:Water|Oil) for (\d+) mL", p)
+    if m: return TWO(int(m[1]), 1, "?", f"{m[2]} mL", "water" if "Water" in p else "oil", "squash" if "squash" in p else "vinegar")
+    return None
+
+
+add_figs(NOTES, {
+    "m8u12s1p04": {"kind": "dnl", "max": 4, "top": [[0, "0 cm"], [1, "1 cm"], [3.5, "3.5 cm"]], "bot": [[0, "0 m"], [1, "2 m"], [3.5, "?"]], "names": ["plan", "real"]},
+    "m8u12s1p07": {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 4.5], [0, 4.5]], "s": ["48 cm", "?", "", ""], "right": [0, 1, 2, 3], "note": "16 : 9"},
+    "m8u12s2r08": TWO(2, 3, "$40", "$60", "paid", "paid") | {"note": "won $250, shared in the same ratio"},
+    "m8u12s2p02": {"kind": "bars", "rows": [{"label": "cement : sand : gravel", "segs": [{"t": "", "w": 1, "c": 0}] + [{"t": "", "w": 1, "c": 1}] * 2 + [{"t": "", "w": 1, "c": 2}] * 4, "total": "?"}], "note": "gravel = 350 kg"},
+    "m8u12s2p07": {"kind": "shape", "pts": [[0, 0], [5, 0], [5, 3], [0, 3]], "s": ["5 parts", "3 parts", "", ""], "right": [0, 1, 2, 3], "note": "perimeter 48 cm"},
+    "m8u12s2p05": TWO(5, 6, "", "", "boys", "girls"), "m8u12s3p02": {"kind": "dnl", "max": 12, "top": [[0, "0 cm"], [3, "3 cm"], [11, "11 cm"]], "bot": [[0, "0 km"], [3, "7.5 km"], [11, "?"]], "names": ["map", "real"]},
+    "m8u12s3p06": TWO(13, 7, "91 kg", "", "copper", "zinc"), "m8u12s3p07": {"kind": "dnl", "max": 260, "top": [[0, "€0"], [0.92 * 100, "€92"], [230, "€230"]], "bot": [[0, "$0"], [92, "$100"], [230, "?"]], "names": ["euros", "dollars"]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.search(r"(?:Write|Simplify the ratio) ([\d.]+ ?(?:cm|m|g|kg|ml|litres)? : [\d.]+ ?(?:cm|m|g|kg|ml|litres)?(?: : [\d.]+)?) in its simplest form|Simplify the ratio ([\d. :]+)\. Type", p)
+    if m: return _pic(dict(q, prompt=f"Simplify {(m[1] or m[2]).replace('ml', 'mL').replace('litres', 'L')}."))
+    m = _re.search(r"(?:share|shared|Share|Divide) \$?([\d.]+ ?k?g?)(?: of \w+)? (?:is shared )?in the ratio ([\d :]+)", p) or _re.search(r"\$(\d+) is shared in the ratio ([\d :]+)", p)
+    if m: parts = [int(x) for x in m[2].strip().split(" : ")]; return SHARE(parts, ("$" if "$" in p else "") + m[1].strip())
+    m = _re.search(r"ratio of \w+ to \w+ (?:counters )?is (\d+) : (\d+)\. There are (\d+) (\w+)", p)
+    if m: return TWO(int(m[1]), int(m[2]), m[3], "?", "red", "blue")
+    m = _re.search(r"Write (\d+) : (\d+) in the form 1 : n", p)
+    if m: return _pic(dict(q, prompt=f"{m[1]} : {m[2]} as 1 : n. n?"))
+    m = _re.search(r"(\d+) [\w ]+? cost \$(\d+)\. How much do (\d+)", p) or _re.search(r"for (\d+) people uses (\d+) g of rice\. How much rice is needed for (\d+)", p)
+    if m: a, b, c = int(m[1]), int(m[2]), int(m[3]); return {"kind": "dnl", "max": max(a, c) * 1.1, "top": [[0, "0"], [a, str(a)], [c, str(c)]], "bot": [[0, "0"], [a, f"${b}" if "$" in p else f"{b} g"], [c, "?"]], "names": ["number", "cost" if "$" in p else "rice"]}
+    m = _re.search(r"\$1 = €([\d.]+)\. Change \$(\d+)", p)
+    if m: return PROP(1, "$", _f(m[1]), "€", _f(m[2]))
+    m = _re.search(r"angles in a triangle are in the ratio ([\d :]+)\.", p)
+    if m: return SHARE([int(x) for x in m[1].split(" : ")], "180°")
+    m = _re.search(r"scale of 1 : (\d+)\. The model is ([\d.]+) cm", p)
+    if m: return {"kind": "dnl", "max": float(m[2]) * 1.1, "top": [[0, "0"], [1, "1 cm"], [float(m[2]), f"{m[2]} cm"]], "bot": [[0, "0"], [1, f"{m[1]} cm"], [float(m[2]), "?"]], "names": ["model", "real"]}
+    m = _re.search(r"Cement and sand are mixed in the ratio (\d+) : (\d+)\. How much sand is needed with (\d+) kg", p)
+    if m: return TWO(int(m[1]), int(m[2]), f"{m[3]} kg", "?", "cement", "sand")
+    m = _re.search(r"ratio of drum players to trumpet players is (\d+) : (\d+)\. There are (\d+) more", p)
+    if m: return TWO(int(m[1]), int(m[2]), "", "", "drums", "trumpets") | {"note": f"{m[3]} more drum players"}
+    m = _re.search(r"ratio of (?:girls to boys|boys to girls) is (\d+) : (\d+)", p)
+    if m: return SHARE([int(m[1]), int(m[2])], _re.search(r"There are (\d+) students", p)[1] if "There are" in p else "class")
+    m = _re.search(r"When x = (\d+), y = (\d+)\. Find y when x = (\d+)", p)
+    if m: return _pic(dict(q, prompt=f"y = {m[2]} when x = {m[1]}. y when x = {m[3]}?"))
+    m = _re.search(r"shared in the ratio ([\d :]+)\. The biggest share is \$(\d+)", p)
+    if m: return SHARE([int(x) for x in m[1].split(" : ")], "?") | {"note": f"biggest share ${m[2]}"}
+    m = _re.search(r"paid \$(\d+) per hour", p)
+    if m: return {"kind": "dnl", "max": 5.5, "top": [[0, "0 h"], [1, "1 h"], [5, "5 h"]], "bot": [[0, "$0"], [1, f"${m[1]}"], [5, "?"]], "names": ["time", "pay"]}
+    return None
+
+
+test_pic = _tpic
