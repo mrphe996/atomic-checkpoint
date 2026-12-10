@@ -207,3 +207,45 @@ NOTES[(6, "6.2")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): a population with a ringed sample, bars for the groups of a stratified sample, the
+# graph or situation a bias question is about, and the thing being measured as a card (no picture marks the answer) ----
+from maths_notes_v4.kit4 import add_figs
+from maths_notes_v4.s8_u06 import POP, CARD
+STRATA = lambda *g, note=None: dict({"kind": "bars", "rows": [{"label": l, "segs": [{"t": str(n), "w": n / max(x[1] for x in g) * 6, **({"c": i} if i else {})}]} for i, (l, n) in enumerate(g)]}, **({"note": note} if note else {}))
+add_figs(NOTES, {
+    "m9u06s1r01": CARD("ruler", "Measuring heights"), "m9u06s1r02": POP(), "m9u06s1r03": POP("800 people", "every 16th", 48, 3),
+    "m9u06s1r04": STRATA(("Year 7", 200), ("Year 8", 250), ("Year 9", 150), note="sample of 60"), "m9u06s1r06": POP("population", "larger sample", 40, 16),
+    "m9u06s1r07": {"kind": "sciCards", "cards": [{"icon": "ruler", "t": "height"}, {"icon": "", "t": "foot length"}]}, "m9u06s1r08": STRATA(("group A", 120), ("group B", 80)),
+    "m9u06s1p01": STRATA(("day staff", 120), ("night staff", 80), note="sample of 25"), "m9u06s1p02": {"kind": "sciCards", "cards": [{"icon": "phone", "t": "screen time"}, {"icon": "bed", "t": "hours of sleep"}]},
+    "m9u06s1p03": CARD("house", "Every 10th house on a street"), "m9u06s1p04": STRATA(("girls", 300), ("boys", 200)), "m9u06s1p05": CARD("hands", "Reaction times"),
+    "m9u06s1p06": POP("population ?", "80 people (5%)", 40, 2), "m9u06s1p08": POP("1500 students", "sample", 50, 6), "m9u06s1a01": CARD("school", "Walking to school"),
+    "m9u06s1a02": STRATA(("Year 9 in the sample", 18), ("whole sample", 50), note="270 Year 9s in the school"), "m9u06s1a03": {"kind": "sciCards", "cards": [{"icon": "phone", "t": "screen time"}, {"icon": "bed", "t": "sleep"}]},
+    "m9u06s1m01": POP("everyone", "everyone", 30, 30), "m9u06s1m02": CARD("thermo", "Weather records online"), "m9u06s1m03": POP("500 people", "every 10th", 50, 5),
+    "m9u06s1m04": CARD("school", "Asking friends nearby"), "m9u06s1m05": {"kind": "bars", "rows": [{"label": "300", "segs": [{"t": "20%", "w": 1, "c": 1}] + [{"t": "", "w": 1, "fill": "#fff"}] * 4}]},
+    "m9u06s2r01": CARD("book", "A survey in a library"), "m9u06s2r04": CARD("bus", "Counting traffic on a Sunday"), "m9u06s2r06": POP("20 000 people", "5 people", 50, 1),
+    "m9u06s2r07": CARD("school", "The school canteen"), "m9u06s2p01": CARD("", "A survey outside a fast-food restaurant"), "m9u06s2p02": CARD("book", "Homework"),
+    "m9u06s2p03": {"kind": "barchart", "labels": ["2024", "2025"], "values": [940, 990], "ymin": 900, "ymax": 1000, "step": 20, "ylabel": "sales", "xlabel": "year"},
+    "m9u06s2p04": CARD("phone", "A radio phone-in poll"), "m9u06s2p06": {"kind": "pie", "labels": ["maths", "science", "art"], "values": [5, 4, 3]},
+    "m9u06s2p07": {"kind": "barchart", "labels": ["last year", "this year"], "values": [2, 4], "ymax": 5, "step": 1, "ylabel": "cases", "xlabel": ""},
+    "m9u06s2p08": POP("all students", "50 students", 50, 10), "m9u06s2a01": POP("900 students", "sample", 50, 8), "m9u06s2a02": POP("population", "1000 at random", 50, 12),
+    "m9u06s2m03": CARD("", "A children's park"), "m9u06s2m05": {"kind": "barchart", "labels": ["A", "B"], "values": [55, 60], "ymin": 50, "ymax": 62, "step": 2, "ylabel": "score", "xlabel": ""},
+})
+import re as _re
+
+
+def _tpic(q):
+    """Unit Test sampling questions: the population and its sample, or the groups of a proportional sample"""
+    p = q["prompt"]
+    m = _re.search(r"has (\d+) (boys|male) and (\d+) (girls|female)", p)
+    if m: return STRATA((m[2], int(m[1])), (m[4], int(m[3])))
+    m = _re.search(r"sample of (\d+) (?:[a-z ]+ )?from (?:a batch of |a population of |a list of )?(\d+)", p) or _re.search(r"sample of (\d+) students, .* school's (\d+)", p)
+    if m: return POP(f"{m[2]}", f"sample of {m[1]}", 50, max(1, min(25, round(50 * int(m[1]) / int(m[2])))))
+    m = _re.search(r"every (\d+)(?:th|st|nd|rd) (name|phone)", p)
+    if m: return POP("the list", f"every {m[1]}th {m[2]}", 48, 4)
+    m = _re.search(r"only (?:at a gym|people leaving a gym)|chosen at a youth club|live next to the road", p)
+    if m: return CARD("", "Where the survey was done")
+    return None
+
+
+test_pic = _tpic
