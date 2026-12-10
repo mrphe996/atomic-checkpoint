@@ -213,3 +213,97 @@ NOTES[(13, "13.2")] = L(
     },
 )
 NOTES[(13, "13.2")]["practice"]["adv"][2] = num("m8u13s2a03", "* Advanced. Group A had 18 successes in 50 trials; group B had 26 in 50. Combined relative frequency?", 0.44, "44/100.", "0.44.", diff="H", obj="O2")
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): an empty sample-space grid for two dice, coins or spinners (the learner fills and counts it);
+# a probability bar that adds to 1 for 'not' and 'the rest'; a double number line from trials to relative frequency;
+# 1/6 of the rolls as one part of six; bags, dice and spinners as described.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, frac_of
+
+
+def GRID(a, b, op="+"):
+    return {"kind": "ctable", "cols": [op] + [str(x) for x in b], "rows": [[str(x)] + [""] * len(b) for x in a]}
+
+
+def PBAR(known, asked="?"):
+    segs = [{"t": f"{lab} {v}", "w": float(v), "c": i} for i, (lab, v) in enumerate(known)]
+    rest = 1 - sum(float(v) for _, v in known)
+    return {"kind": "bars", "rows": [{"segs": segs + [{"t": asked, "w": max(rest, 0.12), "fill": "#fff"}], "total": "1"}]}
+
+
+def RF(k, n):
+    return {"kind": "dnl", "max": n * 1.08, "top": [[0, "0"], [k, str(k)], [n, f"{n} trials"]], "bot": [[0, "0"], [k, "?"], [n, "1"]], "names": ["count", "rel. freq."]}
+
+
+def EXP(p, n):
+    return {"kind": "dnl", "max": 1.08, "top": [[0, "0"], [p, str(p)], [1, "1"]], "bot": [[0, "0"], [p, "?"], [1, f"{n}"]], "names": ["probability", "trials"]}
+
+
+D6 = list(range(1, 7))
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "").split(" Give your answer")[0]
+    if p.startswith("Two dice:"): return GRID(D6, D6, "×" if "product" in p else "−" if "difference" in p else "+")
+    if _re.match(r"^Two coins", p): return GRID("HT", "HT", "")
+    if _re.match(r"^Coin (?:and|\+) dice", p): return GRID("HT", D6, "")
+    if p.startswith("Spinners 1–4 and 1–4"): return GRID(range(1, 5), range(1, 5), "×")
+    m = _re.match(r"^P\((\w+)\) = ([\d.]+)\. P\((?:no |not )?\w+\)\?$", p)
+    if m: return PBAR([(m[1], m[2])])
+    m = _re.match(r"^P\(A\) = ([\d.]+), P\(B\) = ([\d.]+), only A, B, C\. P\(C\)\?$", p)
+    if m: return PBAR([("A", m[1]), ("B", m[2])])
+    m = _re.match(r"^P\(red\) ([\d.]+), P\(blue\) ([\d.]+), rest green", p)
+    if m: return PBAR([("red", m[1]), ("blue", m[2])])
+    m = _re.match(r"^(?:Relative frequency: )?(\d+) out of (\d+)\?$", p)
+    if m: return RF(int(m[1]), int(m[2]))
+    m = _re.match(r"^Expected (?:3s|6s) in (\d+) rolls", p)
+    if m: return frac_of(1, 6, int(m[1]))
+    m = _re.match(r"^Expected (?:heads|tails) in (\d+) tosses\?$", p)
+    if m: return frac_of(1, 2, int(m[1]))
+    m = _re.match(r"^P = ([\d.]+)(?:\. Expected in|, ) ?(\d+) trials", p)
+    if m: return EXP(float(m[1]), int(m[2]))
+    return None
+
+
+add_figs(NOTES, {
+    "m8u13s1p07": {"kind": "tree", "a": [["H", ""], ["T", ""]], "b": [["H", ""], ["T", ""]]}, "m8u13s1a02": {"kind": "tree", "a": [["H", ""], ["T", ""]], "b": [["H", ""], ["T", ""]]},
+    "m8u13s1p06": PBAR([("green", "0.5")], "red 3x + blue 2x"), "m8u13s2r06": RF(0, 250) | {"bot": [[0, "0"], [70, "0.28"], [250, "1"]], "top": [[0, "0"], [70, "?"], [250, "250 trials"]]},
+    "m8u13s2p01": {"kind": "dice", "faces": D6}, "m8u13s2p03": EXP(0.36, 450), "m8u13s2p05": {"kind": "spinner", "labels": ["red", "blue", "green", "yellow"]},
+    "m8u13s2p07": RF(18, 24), "m8u13s2p08": EXP(0.75, 60), "m8u13s2a01": EXP(0.25, 400), "m8u13s2r07": {"kind": "sciCards", "cards": [{"icon": "pencil", "t": "Drop a drawing pin many times"}]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"].split(" Give your answer")[0]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.search(r"P\((\w+)\) = (\d+(?:\.\d+)?) and P\((\w+)\) = (\d+(?:\.\d+)?)\. Find P\(\w+\)", p)
+    if m: return PBAR([(m[1], m[2]), (m[3], m[4])])
+    m = _re.search(r"probability that it (?:is rainy|rains tomorrow) is (\d+(?:\.\d+)?)", p)
+    if m: return PBAR([("rain", m[1])])
+    m = _re.search(r"contains (\d+) yellow, (\d+) blue and (\d+) red balls", p)
+    if m: return {"kind": "bag", "counts": {"yellow": int(m[1]), "blue": int(m[2]), "red": int(m[3])}}
+    m = _re.search(r"tossed (\d+) times and lands heads (\d+) times|survey of (\d+) drivers, (\d+) were", p)
+    if m: n, k = [int(x) for x in m.groups() if x]; return RF(k, n)
+    m = _re.search(r"fair (?:six-sided )?dice is rolled (\d+) times", p) or _re.search(r"if a fair dice is rolled (\d+) times", p)
+    if m: return frac_of(1, 6, int(m[1]))
+    m = _re.search(r"fair coin is flipped and a fair six-sided die", p)
+    if m: return GRID("HT", D6, "")
+    m = _re.search(r"3-sided spinner labelled 1, 4 and 6 is spun and a fair 8-sided die", p)
+    if m: return GRID([1, 4, 6], range(1, 9), "")
+    m = _re.search(r"rock–paper–scissors", p)
+    if m: return GRID(["R", "P", "S"], ["R", "P", "S"], "")
+    m = _re.search(r"seed grows is (\d+(?:\.\d+)?)\. 1 packet has (\d+) seeds", p)
+    if m: return EXP(float(m[1]), int(m[2]))
+    m = _re.search(r"Find P\(a 6\)|rolling a 7 on a normal dice", p)
+    if m: return {"kind": "dice", "faces": D6}
+    m = _re.search(r"Lin tosses a coin (\d+) times; Max tosses it (\d+) times", p)
+    if m: return {"kind": "bars", "rows": [{"label": "Lin", "segs": [{"t": m[1], "w": int(m[1])}]}, {"label": "Max", "segs": [{"t": m[2], "w": int(m[2]), "c": 1}]}]}
+    return None
+
+
+test_pic = _tpic
