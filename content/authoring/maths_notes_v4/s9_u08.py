@@ -511,3 +511,111 @@ NOTES[(8, "8.5")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): fraction grids for products of fractions, fraction strips for division (how many of one
+# fit in the other), split area models for mixed numbers and for the mental-method decimals ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, frac_rows, frac_of
+_DEC = {"0.5": (1, 2), "0.25": (1, 4), "0.75": (3, 4), "0.2": (1, 5), "0.125": (1, 8), "0.375": (3, 8)}
+_U = {"½": (1, 2), "⅓": (1, 3), "⅔": (2, 3), "¼": (1, 4), "¾": (3, 4), "⅕": (1, 5), "⅖": (2, 5), "⅗": (3, 5), "⅘": (4, 5), "⅙": (1, 6), "⅛": (1, 8), "⅞": (7, 8), "⅒": (1, 10)}
+_FR = r"(\d+ \d+/\d+|\d*[½⅓⅔¼¾⅕⅖⅗⅘⅙⅛⅞⅒]|\d+/\d+|\d+)"
+
+
+def fr(t):
+    """'2 1/7' → (2, 1, 7); '1½' → (1, 1, 2); '3/4' → (0, 3, 4); '6' → (6, 0, 1)"""
+    t = t.strip()
+    if t[-1] in _U: return (int(t[:-1] or 0),) + _U[t[-1]]
+    m = _re.fullmatch(r"(?:(\d+) )?(\d+)/(\d+)", t)
+    if m: return (int(m[1] or 0), int(m[2]), int(m[3]))
+    return (int(t), 0, 1)
+
+
+def split(t):
+    w, n, d = fr(t)
+    return [str(w), f"{n}/{d}"] if w and n else [t]
+
+
+def _pic(q):
+    p = _re.sub(r" Give your answer as .*$", "", q["prompt"].replace("* Advanced. ", ""))
+    m = _re.match(rf"^{_FR} ([×÷]) {_FR}\?$", p)
+    if m:
+        (w1, n1, d1), (w2, n2, d2) = fr(m[1]), fr(m[3])
+        if m[2] == "×":
+            if not w1 and not w2 and d1 <= 10 and d2 <= 10: return {"kind": "fracgrid", "c": d1, "r": d2, "a": n1, "b": n2}
+            for (wa, na, da), (wb, nb, db) in (((w1, n1, d1), (w2, n2, d2)), ((w2, n2, d2), (w1, n1, d1))):
+                if na == 0 and wa and not wb and wa % db == 0 and db <= 20: return frac_of(nb, db, wa)   # a whole number times a fraction: that fraction of it
+            if (w1 and n1) or (w2 and n2): return {"kind": "areamodel", "side": split(m[1]), "top": split(m[3]), "cells": [[""] * len(split(m[3])) for _ in split(m[1])]}
+            return None
+        a, b = w1 * d1 + n1, w2 * d2 + n2   # numerators over d1 and d2
+        if not n1 and w1 <= 6 and d2 <= 8: return {"kind": "bars", "rows": frac_rows(w1 * d2, d2, m[1]) + frac_rows(b, d2, m[3]), "note": f"how many lots of {m[3]} fit into {m[1]}?"}
+        if not n2 and w2 <= 8 and d1 <= 12: return {"kind": "bars", "rows": frac_rows(a, d1, m[1]), "note": f"share it into {w2} equal parts"}
+        if d1 <= 12 and d2 <= 12 and a <= 5 * d1 and b <= 5 * d2 and a and b:
+            return {"kind": "bars", "rows": frac_rows(a, d1, m[1]) + frac_rows(b, d2, m[3]), "note": f"how many lots of {m[3]} fit into {m[1]}?"}
+        return None
+    m = _re.match(r"^(0\.\d+) × (\d+)\?$", p)
+    if m and m[1] in _DEC: return frac_of(*_DEC[m[1]], int(m[2]))
+    m = _re.match(r"^(\d+/\d+) × ([\d.]+) \+ (\d+/\d+) × \2\?$", p)
+    if m: return {"kind": "areamodel", "side": [m[2]], "top": [m[1], f"+ {m[3]}"], "cells": [["", ""]]}
+    m = _re.match(r"^([\d.]+) × (\d+) ([+−]) \1 × (\d+)\?$", p)
+    if m: return {"kind": "areamodel", "side": [m[1]], "top": [m[2], f"{m[3]} {m[4]}"], "cells": [["", ""]]}
+    m = _re.match(r"^(\d+) × ([\d.]+) \+ (\d+) × \2\?$", p)
+    if m: return {"kind": "areamodel", "side": [m[2]], "top": [m[1], f"+ {m[3]}"], "cells": [["", ""]]}
+    m = _re.match(r"^([\d.]+) × (\d+) − \1\?$", p)
+    if m: return {"kind": "areamodel", "side": [m[1]], "top": [m[2], "− 1"], "cells": [["", ""]]}
+    m = _re.match(r"^(\d+(?:\.\d+)?) × (\d+(?:\.\d+)?)\?$", p)
+    if m:
+        a, b = m[1], m[2]
+        for x, y in ((a, b), (b, a)):
+            v = float(x)
+            if "." in x and abs(round(v) - v) <= 0.05 and round(v) > 0: return {"kind": "areamodel", "side": [y], "top": [str(round(v)), f"− {round(round(v) - v, 2)}"], "cells": [["", ""]]}
+            if x.startswith("99"): return {"kind": "areamodel", "side": [y], "top": ["100", "− 1"], "cells": [["", ""]]}
+        if "." in b and float(b) > 1: return {"kind": "areamodel", "side": [a], "top": [b.split(".")[0], f"0.{b.split('.')[1]}"], "cells": [["", ""]]}
+    m = _re.match(r"^([\d.]+) ÷ (0\.\d+)\?$", p)
+    if m: return {"kind": "bars", "rows": [{"label": m[1], "segs": [{"t": m[2], "w": 1, "c": 1}] * 3 + [{"t": "…", "w": 1}, {"t": "how many?", "w": 3, "fill": "#fff"}]}]}
+    m = _re.match(rf"^\(({_FR.strip('()')})\)([²³])\?$", p)
+    if m:
+        w, n, d = fr(m[1]); k = 2 if m[2] == "²" else 3
+        return {"kind": "bars", "rows": [{"label": f"({m[1]}){m[2]}", "segs": [{"t": m[1], "w": 1}] * k}], "note": "multiply these together"}
+    return None
+
+
+add_figs(NOTES, {
+    "m9u08s3p05": {"kind": "bars", "rows": [{"label": "2⅔ hours", "segs": [{"t": "", "w": 1, "c": 0}] * 3 + [{"t": "", "w": 1, "fill": "#fff"}]}], "note": "3/4 of it"},
+    "m9u08s3p07": {"kind": "shape", "pts": [[0, 0], [7, 0], [7, 4.8], [0, 4.8]], "s": ["2⅖ m", "1¾ m", "", ""], "right": [0, 1, 2, 3]},
+    "m9u08s4p02": {"kind": "bars", "rows": [{"label": "12 L", "segs": [{"t": "2/5 L", "w": 1, "c": 1}] * 4 + [{"t": "… how many?", "w": 3, "fill": "#fff"}]}]},
+    "m9u08s4p05": {"kind": "bars", "rows": [{"label": "4½ m", "segs": [{"t": "¾ m", "w": 1, "c": 1}] * 3 + [{"t": "… how many?", "w": 3, "fill": "#fff"}]}]},
+    "m9u08s4p06": {"kind": "bars", "rows": [{"label": "¾ hour", "segs": [{"t": "", "w": 1, "c": 1}] * 3 + [{"t": "", "w": 1, "fill": "#fff"}], "total": "52½ km"}], "note": "a full hour: ?"},
+    "m9u08s2p06": {"kind": "bars", "rows": [{"label": "12 L tank", "segs": [{"t": "3 L", "w": 1, "c": 0}] * 3 + [{"t": "3 L", "w": 1, "fill": "#fff"}]}], "note": "then − 2½ L, then + 1/3 L"},
+})
+auto_figs(NOTES, _pic)
+
+
+def _wall(q):
+    """a calculation with several fractions: a strip for each different fraction in it (sizes only, the order of work is the learner's)"""
+    p = _re.sub(r" Give your answer as .*$", "", q["prompt"].replace("* Advanced. ", ""))
+    if not _re.fullmatch(r"[\d/½⅓⅔¼¾⅕⅖⅗⅘⅙⅛⅞⅒ ()+−×÷²?.]+", p) or p.count("/") + sum(p.count(c) for c in _U) < 2: return None
+    fs = []
+    for t in _re.findall(_FR, p):
+        w, n, d = fr(t)
+        if n and t not in fs and d <= 12 and w <= 2: fs.append(t)
+    if not 1 <= len(fs) <= 4: return None
+    rows = []
+    for t in fs:
+        w, n, d = fr(t); rows += frac_rows(w * d + n, d, t)
+    return {"kind": "bars", "rows": rows}
+
+
+auto_figs(NOTES, _wall)
+
+
+def _tpic(q):
+    p = _re.sub(r"\. Give your answer as .*$", ".", q["prompt"])
+    p = _re.sub(r"^Work out (.+?)(?: using a quick method)?\.$", r"\1?", p)
+    m = _re.match(r"^Find (\d+/\d+) of (\d+)\.$", p)
+    if m: return _pic(dict(q, prompt=f"{m[1]} × {m[2]}?"))
+    m = _re.search(r"How many pieces of length (\d+/\d+) m can be cut from (\d+) m", p)
+    if m: return _pic(dict(q, prompt=f"{m[2]} ÷ {m[1]}?"))
+    return _pic(dict(q, prompt=p)) or _wall(dict(q, prompt=p))
+
+
+test_pic = _tpic
