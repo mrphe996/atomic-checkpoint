@@ -170,11 +170,12 @@
   F.atom = (o) => {
     const sh = o.shells || [2, 8, 1], cx = 240, cy = 160, R = [52, 86, 120, 150];
     let s = `<circle cx="${cx}" cy="${cy}" r="30" fill="${C.gold}" stroke="${C.ink}" stroke-width="2"/>` + T(cx, cy - 2, o.p != null ? `${o.p}p` : '', { size: 13, bold: true }) + T(cx, cy + 14, o.n != null ? `${o.n}n` : '', { size: 12 });
-    sh.forEach((k, i) => { s += `<circle cx="${cx}" cy="${cy}" r="${R[i]}" fill="none" stroke="${C.grey}" stroke-width="1.5"/>`; for (let j = 0; j < k; j++) { const a = (j / k) * Math.PI * 2 - Math.PI / 2 + i * 0.3; s += `<circle cx="${cx + R[i] * Math.cos(a)}" cy="${cy + R[i] * Math.sin(a)}" r="6" fill="${C.blue}"/>` + T(cx + R[i] * Math.cos(a), cy + R[i] * Math.sin(a) + 4, '−', { size: 11, fill: '#fff', bold: true }); } });
+    sh.forEach((k, i) => { s += `<circle cx="${cx}" cy="${cy}" r="${R[i]}" fill="none" stroke="${C.grey}" stroke-width="1.5"/>`; for (let j = 0; j < k; j++) { const a = (j / k) * Math.PI * 2 - Math.PI / 2 + i * 0.3; s += `<circle cx="${cx + R[i] * Math.cos(a)}" cy="${cy + R[i] * Math.sin(a)}" r="6" fill="${C.blue}"/>` + (o.plain ? '' : T(cx + R[i] * Math.cos(a), cy + R[i] * Math.sin(a) + 4, '−', { size: 11, fill: '#fff', bold: true })); } });
     if (o.ion) s = `<path d="M${cx - 168} 10 h-10 v300 h10 M${cx + 168} 10 h10 v300 h-10" fill="none" stroke="${C.ink}" stroke-width="2.5"/>` + s + T(cx + 196, 26, o.ion, { size: 18, bold: true });
     if (o.title) s += T(60, 30, o.title, { bold: true, anchor: 'start' });
     return { svg: W(s), a: {} };
   };
+  // (atom: o.plain draws electrons without the − sign, for questions that ask for a charge)
   // dot-and-cross diagrams of simple molecules (outer shells only)
   F.dotcross = (o) => {
     const mol = o.mol || 'H2O';
