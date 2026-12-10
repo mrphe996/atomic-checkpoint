@@ -1144,7 +1144,7 @@
       return { reply: praise + ' ' + ask };
     };
     const ask = async end => { let r = null;
-      if (Backend.speak && me && !isGuest()) r = await Backend.speak({ stage: lv, topic: `${C.unit.title}: ${s.title}`, goal, words, history: T.hist, end: !!end });
+      if (Backend.speak && Core.S.me && !isGuest()) r = await Backend.speak({ stage: lv, topic: `${C.unit.title}: ${s.title}`, goal, words, history: T.hist, end: !!end });
       if (r && r.via === 'ai') { T.ai = true; return r; }
       return null; };
 
