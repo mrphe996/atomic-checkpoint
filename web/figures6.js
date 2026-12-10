@@ -643,4 +643,15 @@
     return { svg: W(s), a: {} };
   };
 
+  // red blood cells: a disc seen from above (pale centre, no nucleus) and its biconcave side view; o.sickle adds a sickle-shaped cell; o.letters puts A, B (C) under them
+  F.rbc = (o = {}) => {
+    const disc = (x, y) => `<circle cx="${x}" cy="${y}" r="52" fill="#D64545" stroke="#8E1F1F" stroke-width="3"/><circle cx="${x}" cy="${y}" r="24" fill="#EE8F8F"/>`;
+    const side = (x, y) => `<path d="M${x - 58} ${y} C${x - 58} ${y - 30} ${x - 34} ${y - 26} ${x} ${y - 12} C${x + 34} ${y - 26} ${x + 58} ${y - 30} ${x + 58} ${y} C${x + 58} ${y + 30} ${x + 34} ${y + 26} ${x} ${y + 12} C${x - 34} ${y + 26} ${x - 58} ${y + 30} ${x - 58} ${y}Z" fill="#D64545" stroke="#8E1F1F" stroke-width="3"/>`;
+    const sickle = (x, y) => `<path d="M${x - 60} ${y + 18} C${x - 40} ${y - 46} ${x + 40} ${y - 46} ${x + 60} ${y + 18} C${x + 30} ${y - 12} ${x - 30} ${y - 12} ${x - 60} ${y + 18}Z" fill="#C43C3C" stroke="#8E1F1F" stroke-width="3"/>`;
+    const xs = o.sickle ? [90, 240, 390] : [140, 340], lab = o.letters ? ['A', 'B', 'C'] : ['seen from above', 'seen from the side', 'sickle cell'];
+    let s = disc(xs[0], 150) + side(xs[1], 150) + (o.sickle ? sickle(xs[2], 150) : '');
+    xs.forEach((x, i) => { s += T(x, 250, lab[i], { size: 13, bold: true }); });
+    return { svg: W(s), a: { centre: [xs[0], 150], edge: [xs[0] + 52, 150] } };
+  };
+
 })();
