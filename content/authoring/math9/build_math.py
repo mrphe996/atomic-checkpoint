@@ -19,6 +19,14 @@ def build(n):
             secs = [x for x in U.sections if x.pools["m"] and tot(x) > 27]
             if not secs: raise
             for x in secs: x.pools["m"] = x.pools["m"][:max(len(x.pools["m"]) // 2, len(x.pools["m"]) - (tot(x) - 27))]
+    try: pm = importlib.import_module(f"maths_notes_v4.s9_u{n:02d}")   # Dec 2026: the unit's picture rules also give Unit Test questions a figure
+    except ModuleNotFoundError: pm = None
+    for q in [q for paper in tests for q in paper] if pm is not None and hasattr(pm, "test_pic") else []:
+        if q.get("fig") or q.get("data"): continue
+        r = pm.test_pic(q)
+        if r is not None:
+            if isinstance(r, tuple): q["fig"], q["prompt"] = r
+            else: q["fig"] = r
     data = U.export(tests, TITLES)
     out = os.path.join(HERE, "..", "..", "src", f"stage19-unit{n:02d}.json")
     json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False)

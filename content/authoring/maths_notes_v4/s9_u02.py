@@ -612,3 +612,116 @@ NOTES[(2, "2.6")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): substitution written out with the numbers in brackets (not worked out), bar models for
+# writing expressions, repeated factors for index laws, area grids for expanding brackets, fraction strips for algebraic
+# fractions and function machines for changing the subject (the machine is run forwards; the learner reverses it) ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, hop_line, frac_rows
+from maths_notes_v4.s8_u01 import POW
+from maths_notes_v4.s8_u02 import _terms, AREA, MACH
+_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
+_I = r"([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)"
+idx = lambda t: int(t.translate(_SUP)) if t else 1
+BAR = lambda *rows, note=None: dict({"kind": "bars", "rows": [{"label": l, "segs": [dict({"t": t, "w": w}, **({"c": c} if c is not None else {})) for t, w, c in s]} for l, s in rows]}, **({"note": note} if note else {}))
+RECT = lambda a, b, note=None: dict({"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3], [0, 3]], "s": [a, b, "", ""], "right": [0, 1, 2, 3]}, **({"note": note} if note else {}))
+
+
+def SUB(expr, vals):
+    """the expression with each letter replaced by its value in brackets; the arithmetic is left to the learner"""
+    e = expr.replace("½", "½ × ")
+    for v, x in vals.items():
+        e = _re.sub(rf"(?<=[\d)a-z²³]){v}", f" × ({x})", e)
+        e = _re.sub(rf"\b{v}\b|(?<=[(√−+ ]){v}|^{v}", f"({x})", e)
+    e = _re.sub(r"(?<=[\d)])\(", " × (", e).replace("  ", " ")
+    return {"kind": "bars", "rows": [{"label": ", ".join(f"{v} = {x}" for v, x in vals.items()), "segs": [{"t": e.strip(), "w": 8}]}]}
+
+
+def SUBJ(x, y, rhs):
+    """a function machine that builds y from x, read from the formula y = rhs"""
+    r = rhs.replace(" ", "")
+    for rx, ops in [(rf"^{x}([+−])(\w+)$", lambda m: [f"{m[1]} {m[2]}"]), (rf"^([\d.]*π?\w?){x}$", lambda m: [f"× {m[1]}"]), (rf"^{x}(\w)$", lambda m: [f"× {m[1]}"]),
+                    (rf"^([\d.]+){x}([+−])(\w+)$", lambda m: [f"× {m[1]}", f"{m[2]} {m[3]}"]), (rf"^{x}/(\w+)$", lambda m: [f"÷ {m[1]}"]),
+                    (rf"^{x}/(\d+)([+−])(\d+)$", lambda m: [f"÷ {m[1]}", f"{m[2]} {m[3]}"]), (rf"^\({x}([+−])(\d+)\)/(\d+)$", lambda m: [f"{m[1]} {m[2]}", f"÷ {m[3]}"]),
+                    (rf"^(\d+)\({x}([+−])(\d+)\)$", lambda m: [f"{m[2]} {m[3]}", f"× {m[1]}"]), (rf"^√{x}$", lambda m: ["√"]),
+                    (rf"^(\d+){x}\+(\d+\w)$", lambda m: [f"× {m[1]}", f"+ {m[2]}"]), (rf"^½{x}(\w²)$", lambda m: [f"× ½{m[1]}"])]:
+        m = _re.match(rx, r)
+        if m: return MACH(x, ops(m), y)
+    return None
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^(.+?) when ([a-z] = [^?]+)\?$", p)
+    if m:
+        vals = dict(_re.findall(r"([a-z]) = (−?[\d.]+)", m[2]))
+        expr = m[1].split(" = ")[-1]
+        if vals and not _re.search(r"[A-Za-z]{2,}", expr): return SUB(expr, vals)
+    m = _re.match(r"^Make ([a-zA-Z]) the subject(?: of|:) ([A-Za-z]) = ([^(.]+(?:\([^)]*\)[^.(]*)?)(?:\.| \()", p)
+    if m:
+        f = SUBJ(m[1], m[2], m[3].strip())
+        if f: return f
+    m = _re.match(r"^([a-z])" + _I + r" ([×÷]) \1" + _I + r"?$", p)
+    if m:
+        a, b = idx(m[2]), idx(m[4])
+        if m[3] == "×" and a > 0 and b > 0 and a + b <= 12: return POW((m[1], a, f"{m[1]}{m[2]}"), (m[1], b, f"{m[1]}{m[4] or ''}"))
+        by = b if m[3] == "×" else -b
+        return hop_line(a, by, f"index {a}, then {'add' if by >= 0 else 'take away'} {abs(by)}".replace("-", "−"))
+    m = _re.match(r"^\(([^()]+)\)" + _I + r"(?: × ([a-z]))?$", p)
+    if m and idx(m[2]) <= 5: return POW((m[1], idx(m[2]), f"({m[1]}){m[2]}"))
+    m = _re.match(r"^(\d*)([a-z]) × (\d*)\2$", p)
+    if m: return AREA(f"{m[1]}{m[2]}", [f"{m[3]}{m[2]}"])
+    m = _re.match(r"^(\d+)([a-z]³) \+ (\d+)\2$", p)
+    if m: return BAR((f"{m[1]}{m[2]} + {m[3]}{m[2]}", [(m[2], 1, None)] * int(m[1]) + [(m[2], 1, 1)] * int(m[3])))
+    m = _re.match(r"^(?:Area of a rectangle )?\(([^()]+)\)(?: by |\()([^()]+)\)?(?:, expanded\.)?$", p) or _re.match(r"^\(([^()]+)\)²$", p)
+    if m:
+        a = _terms(m[1]); b = _terms(m[2] if m.lastindex > 1 else m[1])
+        return {"kind": "areamodel", "side": a, "top": b, "cells": [[""] * len(b) for _ in a]}
+    m = _re.match(r"^\((x [+−] \d)\)² − \((x [+−] \d)\)²$", p)
+    if m: return {"kind": "row", "items": [{"kind": "areamodel", "side": _terms(t), "top": _terms(t), "cells": [["", ""], ["", ""]]} for t in (m[1], m[2])]}
+    m = _re.search(r"\((\d+) \+ (\d+)\)\((\1) − (\d+)\)", p)
+    if m: return {"kind": "areamodel", "side": [m[1], f"+ {m[2]}"], "top": [m[1], f"− {m[4]}"], "cells": [["", ""], ["", ""]]}
+    m = _re.search(r"squares: (\d+) × (\d+)\?", p)
+    if m:
+        a, b = int(m[1]), int(m[2]); c = (a + b) // 2; d = a - c
+        return {"kind": "areamodel", "side": [str(c), f"+ {d}"], "top": [str(c), f"− {d}"], "cells": [["", ""], ["", ""]]}
+    m = _re.match(r"^\(x \+ ([a-z\d])\)(\(x \+ \d\)|²) = ", p)
+    if m:
+        top = ["x", f"+ {m[1]}"] if m[2] == "²" else _terms(m[2][1:-1])
+        return {"kind": "areamodel", "side": ["x", f"+ {m[1]}"], "top": top, "cells": [["", ""], ["", ""]]}
+    m = _re.match(r"^(\d*)([a-z])/(\d+) ([+−]) (\d*)\2/(\d+)(?: = .*)?$", p)
+    if m:
+        k1, d1, k2, d2 = int(m[1] or 1), int(m[3]), int(m[5] or 1), int(m[6])
+        if d1 <= 12 and d2 <= 12: return {"kind": "bars", "rows": frac_rows(k1, d1, f"{m[1]}{m[2]}/{d1}") + frac_rows(k2, d2, f"{m[5]}{m[2]}/{d2}")}
+    return None
+
+
+S = lambda t, w=1.5: (t, w, None)
+add_figs(NOTES, {
+    "m9u02s2r01": BAR(("", [S("n"), S("n"), ("5", 1.2, 1)])), "m9u02s2r03": BAR(("4 apples", [S("a", 1)] * 4), ("2 pears", [("b", 1.2, 1)] * 2)),
+    "m9u02s2r04": BAR(("", [S("x", 2.5), ("y", 3, 1)]), note="shared into 2 equal parts"), "m9u02s2r05": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["3m", "", "", ""], "right": [0, 1, 2, 3]},
+    "m9u02s2r06": RECT("t + 2", "t"), "m9u02s2r07": BAR(("P", [S("100%", 5)]), ("new price", [S("100%", 5), ("30%", 1.5, 1)])),
+    "m9u02s2r08": BAR(("", [S("k", 3), ("9", 2, 1)]), note="halved"), "m9u02s2p01": BAR(("taxi fare", [("$3", 1.5, 1), S("$1.50 for each of d km", 5)])),
+    "m9u02s2p02": BAR(("Mia", [S("m")]), ("brother", [S("m"), S("m"), ("− 1", 0.8, 3)]), ("mother", [S("m"), ("30", 2.5, 1)])),
+    "m9u02s2p03": BAR(("three numbers", [S("2n", 2), S("3n + 1", 3), S("n + 5", 2)]), note="mean = total ÷ 3"),
+    "m9u02s2p05": {"kind": "shape", "pts": [[0, 0], [7, 0], [7, 3], [5, 3], [5, 5], [3, 5], [3, 3], [0, 3]], "s": ["2x", "5", "", "x", "", "", "", ""]},
+    "m9u02s2p06": BAR(("s seats", [S("full", 5), ("12 empty", 2, 3)])), "m9u02s2p08": {"kind": "shape", "pts": [[0, 0], [6, 0], [3, 5.2]], "s": ["?", "?", "?"], "note": "perimeter 6w + 9"},
+    "m9u02s2a01": BAR(("three odd numbers", [S("2n + 1", 2.5), S("2n + 3", 2.5), S("2n + 5", 2.5)])), "m9u02s2a03": {"kind": "solid", "solid": "cuboid", "labels": {"a": "2x", "b": "x", "c": "x + 1"}},
+    "m9u02s2m01": BAR(("y", [S("?", 4), ("7", 2, 3)])), "m9u02s2m02": BAR(("", [S("z")] * 3)), "m9u02s2m03": BAR(("", [S("a", 2), S("b", 2), S("c", 2)]), note="shared into 3 equal parts"),
+    "m9u02s2m05": RECT("x", "7"), "m9u02s2m06": BAR(("Q", [S("100%", 5)]), ("sale price", [S("95%", 4.75), ("5% off", 0.75, 3)])),
+    "m9u02s6r07": MACH("h", ["× 25", "+ 40"], "115"), "m9u02s6a03": MACH("t", ["× 2", "+ 5"], "21"), "m9u02s6p07": MACH("A = 50", ["÷ π", "√"], "r"),
+    "m9u02s6p08": MACH("C", ["× 1.8", "+ 32"], "F"), "m9u02s6p01": MACH("r", ["× 2π"], "C"), "m9u02s6m05": MACH("t = 4", ["× 3", "+ 0"], "v"),
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    """Unit Test wording: 'Find the value of … when a = 1 and b = 2.', 'Expand and simplify (…)(…). Type …', 'Simplify fully …'"""
+    p = _re.sub(r"\. (?:Type|Write|Give) .*$", ".", q["prompt"].replace("* Advanced. ", ""))
+    m = _re.match(r"^Find the value of (.+) when (.+)\.$", p)
+    if m: p = f"{m[1]} when {m[2].replace(' and ', ', ')}?"
+    p = _re.sub(r"^(?:Expand and simplify|Complete the grid to expand|Expand|Simplify fully|Simplify) (.+?)\.$", r"\1", p)
+    return _pic(dict(q, prompt=p))
+
+
+test_pic = _tpic

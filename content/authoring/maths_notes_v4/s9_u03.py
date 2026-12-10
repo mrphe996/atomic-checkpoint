@@ -410,3 +410,113 @@ NOTES[(3, "3.4")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): place-value charts for powers of ten (the answer row left empty), repeated groups and
+# hundredth grids for decimal products, year-by-year bars for compound change, and number lines around a rounded value
+# for bounds (the halfway points are ticked but not labelled) ----
+import re as _re
+from decimal import Decimal as _D
+from maths_notes_v4.kit4 import auto_figs, add_figs, pv_fig, round_line
+_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿ", "0123456789-n")
+_I = r"([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+)"
+_f = lambda v: format(_D(v).normalize(), "f")
+
+
+def PV10(x, op, e):
+    """x × or ÷ 10^e in a place-value chart (only when every digit fits the chart)"""
+    k = e if op == "×" else -e
+    res = _D(x) * _D(10) ** k
+    if not (res < 100000 and _D(x) < 100000 and -res.normalize().as_tuple().exponent <= 6 and -_D(x).normalize().as_tuple().exponent <= 6): return None
+    sup = str(e).translate(str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"))
+    return pv_fig(_f(x), _f(res), f"{op} 10{sup}: digits move {abs(k)} place{'s' if abs(k) != 1 else ''} to the {'left' if k > 0 else 'right'}" if k else f"{op} 10⁰: digits stay", "left" if k >= 0 else "right")
+
+
+def BOUND(v, step):
+    """a number line from v − step to v + step; the halfway ticks are there to find, not labelled"""
+    V, S = _D(v), _D(step); h = S / 2
+    k = _D(10) ** max(0, -min(V.as_tuple().exponent, h.normalize().as_tuple().exponent)); sc = lambda x: int(x * k)
+    return {"kind": "numline", "min": sc(V - S), "max": sc(V + S), "bare": True, "ticks": [[sc(V - S), _f(V - S)], [sc(V - h), ""], [sc(V), _f(V)], [sc(V + h), ""], [sc(V + S), _f(V + S)]], "marks": [sc(V)]}
+
+
+def YEARS(start, pct, n, sign="+"):
+    rows = [{"label": "start", "segs": [{"t": start, "w": 5}]}] + [{"label": f"after year {i}", "segs": [{"t": f"{sign}{pct}% of the year before", "w": 5, "c": 1}, {"t": "?", "w": 1.5}]} for i in range(1, n + 1)]
+    return {"kind": "bars", "rows": rows}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^(−?[\d.]+) ([×÷]) 10" + _I + r"(?:\?| = [\d.]+\. n\?)$", p)
+    if m:
+        if "ⁿ" in m[3]:
+            r = _re.search(r"= (\d+(?:\.\d+)?)", p)[1]
+            return pv_fig(m[1], r, f"{m[2]} 10ⁿ: how many places do the digits move?", "left" if _D(r) > _D(m[1]) else "right")
+        return PV10(m[1], m[2], int(m[3].translate(_SUP)))
+    m = _re.match(r"^\(([\d.]+) × 10" + _I + r"\) × 10" + _I + r"\?$", p)
+    if m: return PV10(m[1], "×", int(m[2].translate(_SUP)) + int(m[3].translate(_SUP)))
+    m = _re.match(r"^(0\.\d) × (0\.\d)\?$", p)
+    if m: return {"kind": "fracgrid", "c": 10, "r": 10, "a": int(m[1][2]), "b": int(m[2][2])}
+    m = _re.match(r"^(−?[\d.]+) × (\d)\?$", p) or _re.match(r"^(\d) × (−?[\d.]+)\?$", p)
+    if m:
+        a, b = (m[1], m[2]) if "." in m[1] else (m[2], m[1])
+        if int(b) <= 10: return {"kind": "bars", "rows": [{"label": f"{b} lots of {a}", "segs": [{"t": a, "w": 1}] * int(b)}]}
+    m = _re.match(r"^(−?[\d.]+) × (−?[\d.]+)\?$", p)
+    if m: return {"kind": "areamodel", "side": [m[1]], "top": [m[2]], "cells": [["?"]]}
+    m = _re.match(r"^(?:How many )?([\d.]+) ÷ ([\d.]+)\?$", p) 
+    if m: return {"kind": "bars", "rows": [{"label": m[1], "segs": [{"t": m[2], "w": 1, "c": 1}, {"t": m[2], "w": 1, "c": 1}, {"t": "…", "w": 1}, {"t": "how many?", "w": 3, "fill": "#fff"}]}]}
+    m = _re.search(r"Area of a rectangle ([\d.]+) m by ([\d.]+) m", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3], [0, 3]], "s": [f"{m[1]} m", f"{m[2]} m", "", ""], "right": [0, 1, 2, 3]}
+    m = _re.match(r"^\$([\d ]+) (?:at|loses) (\d+)% (?:a year )?for (\d) years", p) or _re.match(r"^\$(\d+) at (\d+)% for (\d) years", p)
+    if m: return YEARS(f"${m[1]}", m[2], int(m[3]), "−" if "loses" in p else "+")
+    m = _re.search(r"worth \$(\d+) loses (\d+)% a year\. After (\d) years", p) or _re.search(r"of ([\d ]+) trees shrinks by (\d+)% a year\. After (\d) years", p)
+    if m: return YEARS(m[1], m[2], int(m[3]), "−")
+    m = _re.search(r"\$(\d+) at (\d+)% a year\. Interest earned after (\d) years", p)
+    if m: return YEARS(f"${m[1]}", m[2], int(m[3]))
+    m = _re.match(r"^Multiplier ([+−])(\d+)%\?$", p) or _re.match(r"^Multiplier for an? (\d+)% (increase|decrease)\?$", p)
+    if m:
+        up = m[1] == "+" or m[2] == "increase"; pct = int(m[2] if m[1] in "+−" else m[1])
+        return {"kind": "bars", "rows": [{"label": "original", "segs": [{"t": "100%", "w": 5}]}, {"label": "new", "segs": ([{"t": "100%", "w": 5}, {"t": f"+{pct}%", "w": 5 * pct / 100 + .6, "c": 1}] if up else [{"t": f"{100 - pct}%", "w": 5 * (100 - pct) / 100}, {"t": f"−{pct}%", "w": 5 * pct / 100, "c": 3}])}]}
+    m = _re.match(r"^(\d[\d ]*(?:\.\d+)?) (?:m |kg |s )?to (?:the nearest (\d+|whole)|(\d) d\.p\.)(?: \(whole people\))?\.?", p)
+    if m:
+        v = m[1].replace(" ", ""); step = "1" if m[2] == "whole" else m[2] or f"0.{'0' * (int(m[3]) - 1)}1"
+        return BOUND(v, step)
+    m = _re.match(r"^([\d. ]+) to (\d) s\.f\.", p)
+    if m:
+        v = _D(m[1].replace(" ", "")); e = v.adjusted() - int(m[2]) + 1
+        return BOUND(m[1].replace(" ", ""), _f(_D(10) ** e))
+    m = _re.search(r"(?:time|is|Attendance) ([\d.]+)(?: s| cm| kg)? to (?:the nearest (\d+|whole|cm|kg)|(\d) d\.p\.)", p)
+    if m:
+        step = {"whole": "1", "cm": "1", "kg": "1"}.get(m[2], m[2]) or f"0.{'0' * (int(m[3]) - 1)}1"
+        return BOUND(m[1], step)
+    return None
+
+
+add_figs(NOTES, {
+"m9u03s2p01": {"kind": "areamodel", "side": ["0.75"], "top": ["12.40"], "cells": [["?"]]},
+    "m9u03s4a01": {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 5], [0, 5]], "s": ["8 cm", "5 cm", "", ""], "right": [0, 1, 2, 3], "note": "each to the nearest cm"},
+    "m9u03s4p05": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["6 cm", "", "", ""], "right": [0, 1, 2, 3], "note": "to the nearest cm"},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    """Unit Test wording, turned into the practice wording the rules above read"""
+    p = q["prompt"]
+    m = _re.search(r"recorded as ([\d.]+) (?:cm|kg|m) to the nearest ([\d.]+) (?:cm|kg|m)", p) or _re.search(r"is (\d+) m to the nearest (whole) number", p)
+    if m: return BOUND(m[1], "1" if m[2] == "whole" else m[2])
+    m = _re.search(r"rectangle is recorded as (\d+) cm by (\d+) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 4], [0, 4]], "s": [f"{m[1]} cm", f"{m[2]} cm", "", ""], "right": [0, 1, 2, 3], "note": "each to the nearest cm"}
+    m = _re.search(r"worth \$([\d ]+) loses (\d+)% of its value each year\. Find its value after (\d) years", p)
+    if m: return YEARS(f"${m[1]}", m[2], int(m[3]), "−")
+    m = _re.search(r"A value of (\d+) increases by (\d+)%, then decreases by (\d+)%", p)
+    if m: return {"kind": "bars", "rows": [{"label": "start", "segs": [{"t": m[1], "w": 5}]}, {"label": "step 1", "segs": [{"t": f"+{m[2]}%", "w": 5, "c": 1}, {"t": "?", "w": 1.5}]}, {"label": "step 2", "segs": [{"t": f"−{m[3]}% of step 1", "w": 5, "c": 3}, {"t": "?", "w": 1.5}]}]}
+    m = _re.search(r"Round ([\d.]+) to the nearest ([\d.]+)\.", p)
+    if m: return round_line(m[1], m[2])
+    m = _re.search(r"A ([\d.]+) m plank .*? pieces of ([\d.]+) m", p)
+    if m: return _pic(dict(q, prompt=f"How many {m[1]} ÷ {m[2]}?"))
+    p = _re.sub(r"^(?:Calculate|Work out) (.+)\.$", r"\1?", p)
+    p = _re.sub(r"^(.+ = [\d.]+)\. Find n\.$", r"\1. n?", p)
+    p = _re.sub(r"^Write the multiplier for an? (\d+)% (increase|decrease)\.$", r"Multiplier for an \1% \2?", p)
+    return _pic(dict(q, prompt=p))
+
+
+test_pic = _tpic

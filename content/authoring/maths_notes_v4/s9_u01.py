@@ -311,3 +311,76 @@ NOTES[(1, "1.3")] = L(
     },
 )
 NOTES[(1, "1.3")]["practice"]["adv"][0] = fr("m9u01s3a01", "* Advanced. Work out 2⁻³ ÷ 2⁻¹.", 1, 4, "Subtract the indices: 2⁻².", "1/4.", diff="H", obj="O4")
+
+# ---- question pictures (Dec 2026): roots on a number line between neighbouring powers (the root is not written), squares and
+# cubes from their area/volume, standard-form numbers in a place-value chart, and index laws as jumps along an index line ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, hop_line, pv_fig
+from maths_notes_v4.s8_u01 import SQ, CUBE, POW
+_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
+_I = r"([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)"
+idx = lambda t: int(t.translate(_SUP))
+
+
+def ROOTS(n, r):
+    """n marked between the powers either side of it (as plain numbers, so the root still has to be found)"""
+    k = int(round(n ** (1 / r)))
+    while k ** r > n: k -= 1
+    while (k + 1) ** r <= n: k += 1
+    lo, hi = k ** r, (k + 1) ** r
+    return {"kind": "numline", "min": lo, "max": hi, "bare": True, "ticks": [[lo, str(lo)], [hi, str(hi)]] + ([[n, str(n)]] if n not in (lo, hi) else []), "marks": [n]}
+
+
+def LADDER(b, e):
+    """powers of b from b² down to the asked index; each step down divides by b ('?' from b⁰ on)"""
+    sup = lambda k: str(k).translate(str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"))
+    rows = [{"label": f"{b}{sup(k)}", "segs": [{"t": str(b ** k) if k > 0 else "?", "w": 3, **({"c": 1} if k <= 0 else {})}]} for k in range(2, min(e, 0) - 1, -1)]
+    return {"kind": "bars", "rows": rows, "note": f"each step down: ÷ {b}"}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.search(r"([√∛])(\d+) lies", p) or _re.search(r"Estimate ([√∛])(\d+)", p) or _re.search(r"less than ([√∛])(\d+)", p)
+    if m: return ROOTS(int(m[2]), 2 if m[1] == "√" else 3)
+    if "√n lie between 6 and 7" in p: return {"kind": "numline", "min": 36, "max": 49, "ticks": [[36, "36"], [49, "49"]], "marks": [36, 49]}
+    m = _re.search(r"square has area (\d+) cm²", p)
+    if m: return SQ(f"{m[1]} cm²")
+    m = _re.search(r"cube has volume (\d+) cm³", p) or _re.match(r"^(?:Work out )?∛(\d+)[?.]$", p)
+    if m: return CUBE(f"{m[1]} cm³")
+    m = _re.match(r"^(\d+(?:\.\d+)?) × 10" + _I + r"(?: as an ordinary number)?\?$", p) or _re.match(r"^Write (\d+(?:\.\d+)?) × 10" + _I + r" as an ordinary number", p)
+    if m:
+        e = idx(m[2]); x = float(m[1]); res = x * 10 ** e
+        return pv_fig(m[1], f"{res:.10f}".rstrip("0").rstrip("."), f"× 10{m[2]}: digits move {abs(e)} place{'s' if abs(e) > 1 else ''} to the {'left' if e > 0 else 'right'}", "left" if e > 0 else "right")
+    m = _re.search(r"(?:Write |≈ )([\d ]+(?:\.[\d ]+)?)(?: km)?(?: in standard form|\. Standard form)", p)
+    if m and float(m[1].replace(" ", "")) < 100000 and len(m[1].replace(" ", "").partition(".")[2]) <= 6:   # pv_fig's chart runs from ten-thousands to millionths
+        x = m[1].replace(" ", ""); f = pv_fig(x, x, ""); f["rows"] = f["rows"][:1]; f["labels"] = [m[1].strip()]; f.pop("move"); return f
+    m = _re.match(r"^(?:Work out |Simplify )?(\d+|[a-z])" + _I + r" ([×÷]) \1" + _I + r"(?:[ ,.=?].*)?$", p) or _re.match(r"^(\d+)" + _I + r" ([×÷]) \1" + _I + r" = \1\^\?", p)
+    if m:
+        a, b = idx(m[2]), idx(m[4])
+        if m[3] == "×" and a > 0 and b > 0 and a + b <= 12: return POW((m[1], a, f"{m[1]}{m[2]}"), (m[1], b, f"{m[1]}{m[4]}"))
+        by = b if m[3] == "×" else -b
+        return hop_line(a, by, f"index {a}, then {'add' if by >= 0 else 'take away'} {abs(by)}".replace("-", "−"))
+    m = _re.match(r"^(?:Work out )?(\d+)" + _I + r"(?: = \?|\?|\.| as a fraction)", p)
+    if m and idx(m[2]) <= 0 and int(m[1]) <= 100: return LADDER(int(m[1]), idx(m[2]))
+    m = _re.search(r"(\d)ⁿ = 1/(\d+)", p)
+    if m:
+        b, d, e = int(m[1]), int(m[2]), 0
+        while b ** -e < d: e -= 1
+        return LADDER(b, e)
+    m = _re.search(r"why (\d+)⁰ = 1", p)
+    if m: return LADDER(int(m[1]), 0)
+    m = _re.search(r"√(0\.\d+)", p) or _re.search(r"(\d+)\^\(1/2\)", p)
+    if m: return SQ(f"{m[1]} cm²")
+    m = _re.search(r"mass of (\d+) × 10" + _I + r" g\. Find the total mass of (\d+) × 10" + _I, p)
+    if m: return hop_line(idx(m[2]), idx(m[4]), "powers of 10: add the indices")
+    m = _re.search(r"How many times bigger is \d+ × 10" + _I + r" than \d+ × 10" + _I, p)
+    if m: return hop_line(idx(m[2]), idx(m[1]) - idx(m[2]), f"from 10{m[2]} to 10{m[1]}")
+    m = _re.match(r"^(?:Work out|Calculate) \((\d+) × 10" + _I + r"\) ([×÷]) \((\d+) × 10" + _I + r"\)", p)
+    if m:
+        a, b = idx(m[2]), idx(m[5]); by = b if m[3] == "×" else -b
+        return hop_line(a, by, f"powers of 10: index {a}, then {'add' if by >= 0 else 'take away'} {abs(by)}".replace("-", "−"))
+    return None
+
+
+auto_figs(NOTES, _pic)
+test_pic = _pic
