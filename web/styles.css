@@ -2686,3 +2686,20 @@ body:has(.isle-sea){overflow-x:hidden}
 html.dark .loadover .lo-logo{content:url(camday_icon.svg);height:64px}
 @keyframes loPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.96)}}
 @media (prefers-reduced-motion:reduce){.loadover .lo-logo{animation:none}}
+/* past papers (#pp-, #ppm-) */
+.pp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pp-bar{position:sticky;top:64px;z-index:5;background:var(--bg,#fff);padding:4px 0}.pp-bar:empty{display:none}
+.pp-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:12px;margin:4px 0}
+.pp-clock{margin-left:auto;font-variant-numeric:tabular-nums;font-size:18px}.pp-clock.low{color:var(--bad)}
+.pp-qs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ppq{color:var(--ink);font-size:15px;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);font-weight:700;cursor:pointer}
+.pp-pages{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 40px}
+.pp-page{scroll-margin-top:190px;position:relative;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.18);max-width:100%}
+.pp-page canvas{position:absolute;inset:0;width:100%;height:100%}
+.pp-ink{pointer-events:none}.pp-w .pp-ink{pointer-events:auto;touch-action:none;cursor:crosshair}.pp-scroll .pp-w .pp-ink{pointer-events:none}
+.pp-no{position:absolute;right:-30px;top:4px;font-size:12px;color:var(--muted)}
+.pp-mark{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.pp-side{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;display:flex;flex-direction:column;gap:8px}
+.pp-mrows{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}.pp-in{width:64px;min-height:40px;font:inherit;text-align:center;border:1px solid var(--line);border-radius:8px}.pp-mrow{display:flex;align-items:center;gap:6px}
+.pp-msp{display:block;width:100%;height:auto;margin:6px 0;border:1px solid var(--line);background:#fff}
+.ppform{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0}.ppform label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+@media (max-width:900px){.pp-mark{grid-template-columns:1fr}.pp-side{position:static;max-height:none}.pp-no{display:none}}

@@ -224,6 +224,28 @@
       async announcements() { return ((D.admin || {}).ann || []).filter(x => x.active); },
       // news page: the roadmap of coming features (preview data is seeded once; admins edit it)
       async roadmap() { return roadmapAll().filter(x => x.published); },
+      // past papers (preview): the PDFs stay in this tab's memory, the rest in the preview store
+      papers: (() => {
+        const P = () => (D.papers = D.papers || { list: [], att: [] }), staff = () => { const a = need(); if (!['marker', 'admin'].includes(a.profile.role)) throw err('staff_only'); return a; };
+        const files = (window.__paperFiles = window.__paperFiles || {});
+        return {
+          async list() { staff(); return P().list.slice().reverse(); },
+          async get(id) { return P().list.find(p => p.id === id); },
+          async create(meta, qf, mf) { staff(); const id = crypto.randomUUID(); files[id + '/paper.pdf'] = await qf.arrayBuffer(); if (mf) files[id + '/ms.pdf'] = await mf.arrayBuffer();
+            P().list.push({ id, ...meta, file: id + '/paper.pdf', ms_file: mf ? id + '/ms.pdf' : null, visibility: 'staff', created_at: new Date().toISOString() }); save(); return id; },
+          async remove(p) { staff(); P().list = P().list.filter(x => x.id !== p.id); P().att = P().att.filter(a => a.paper_id !== p.id); save(); },
+          async pdf(path) { if (!files[path]) throw err('not_found'); return files[path].slice(0); },
+          async mine(pid) { const me = need(); let a = P().att.find(x => x.paper_id === pid && x.user_id === me.id);
+            if (!a) { a = { id: crypto.randomUUID(), paper_id: pid, user_id: me.id, strokes: {}, status: 'draft', started_at: new Date().toISOString() }; P().att.push(a); save(); } return a; },
+          async save(id, strokes) { const a = P().att.find(x => x.id === id); if (a.status !== 'draft') throw err('db'); a.strokes = strokes; save(); },
+          async submit(id, strokes) { const a = P().att.find(x => x.id === id); if (a.status !== 'draft') throw err('db'); Object.assign(a, { strokes, status: 'submitted', submitted_at: new Date().toISOString() }); save(); },
+          async answers(pid) { staff(); return P().att.filter(a => a.paper_id === pid && a.status !== 'draft').map(a => { const acc = Object.values(D.accounts).find(x => x.id === a.user_id) || {}; return { id: a.id, status: a.status, submitted_at: a.submitted_at, score: a.score, email: acc.email, name: (acc.profile || {}).display_name }; }); },
+          async attempt(id) { return P().att.find(x => x.id === id); },
+          async mark(id, marks, feedback) { staff(); const a = P().att.find(x => x.id === id), q = (P().list.find(p => p.id === a.paper_id) || {}).questions || [];
+            let t = 0; for (const [k, v] of Object.entries(marks)) { const mx = (q.find(x => String(x.n) === k) || {}).max; if (mx == null || v < 0 || v > mx) throw err('bad_mark'); t += v; }
+            Object.assign(a, { marks, score: t, feedback: feedback || null, status: 'marked', marked_at: new Date().toISOString() }); save(); }
+        };
+      })(),
       admin: (() => {
         const A = () => (D.admin = D.admin || { overrides: {}, units: {}, ann: [], audit: [], settings: { mock_payments: 'on' } });
         const guard = () => { const a = need(); if (a.profile.role !== 'admin') throw err('admin_only'); return a; };
@@ -435,6 +457,24 @@
       async unitSettings() { const r = await fetch(`${URL_}/rest/v1/unit_settings?select=unit,hidden,note`, { headers: { apikey: ANON } }); return r.ok ? r.json() : []; },
       async announcements() { const r = await fetch(`${URL_}/rest/v1/announcements?active=eq.true&order=created_at.desc&limit=5`, { headers: { apikey: ANON } }); return r.ok ? r.json() : []; },
       async roadmap() { const r = await fetch(`${URL_}/rest/v1/roadmap?published=eq.true&order=sort.asc`, { headers: { apikey: ANON } }); return r.ok ? r.json() : []; },
+      // past papers: PDFs in the private 'papers' bucket, writing in paper_attempts
+      papers: (() => {
+        const auth = async () => ({ apikey: ANON, Authorization: `Bearer ${await token()}` });
+        const up = async (id, f, name) => { const p = `${id}/${name}`; const r = await fetch(`${URL_}/storage/v1/object/papers/${p}`, { method: 'POST', headers: { ...(await auth()), 'Content-Type': 'application/pdf' }, body: f }); if (!r.ok) throw err('upload', { status: r.status }); return p; };
+        return {
+          list: () => rest('papers?select=id,title,code,minutes,total,questions,visibility,created_at&order=created_at.desc'),
+          get: async id => (await rest(`papers?id=eq.${id}`))[0],
+          async create(meta, qf, mf) { const id = crypto.randomUUID(); const file = await up(id, qf, 'paper.pdf'); const ms_file = mf ? await up(id, mf, 'ms.pdf') : null; await rest('papers', { method: 'POST', body: { id, ...meta, file, ms_file } }); return id; },
+          async remove(p) { await rest(`papers?id=eq.${p.id}`, { method: 'DELETE' }); await fetch(`${URL_}/storage/v1/object/papers`, { method: 'DELETE', headers: { ...(await auth()), 'Content-Type': 'application/json' }, body: JSON.stringify({ prefixes: [p.file, p.ms_file].filter(Boolean) }) }).catch(() => { }); },
+          async pdf(path) { const r = await fetch(`${URL_}/storage/v1/object/authenticated/papers/${path}`, { headers: await auth() }); if (!r.ok) throw err('db', { status: r.status }); return r.arrayBuffer(); },
+          async mine(pid) { return (await rest(`paper_attempts?paper_id=eq.${pid}&user_id=eq.${uid()}`))[0] || (await rest('paper_attempts', { method: 'POST', body: { paper_id: pid }, prefer: 'return=representation' }))[0]; },
+          save: (id, strokes) => rest(`paper_attempts?id=eq.${id}`, { method: 'PATCH', body: { strokes } }),
+          submit: (id, strokes) => rest(`paper_attempts?id=eq.${id}`, { method: 'PATCH', body: { strokes, status: 'submitted', submitted_at: new Date().toISOString() } }),
+          answers: pid => rpc('paper_answers', { p_paper: pid }),
+          attempt: async id => (await rest(`paper_attempts?id=eq.${id}`))[0],
+          mark: (id, marks, feedback) => rpc('paper_mark', { p_id: id, p_marks: marks, p_feedback: feedback })
+        };
+      })(),
       admin: {
         overview: () => rpc('admin_overview'),
         errors: () => rpc('admin_client_errors', { p_limit: 300 }),
