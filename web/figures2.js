@@ -388,6 +388,7 @@
     const cols = [C.blue, C.red, C.dgreen, C.orange];
     (o.series || []).forEach((sr, k) => { const c = sr.c || cols[k % 4]; if (sr.line !== false) s += `<path d="${sr.pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.5" ${sr.dash ? 'stroke-dasharray="7 5"' : ''}/>`;
       if (sr.dots !== false) sr.pts.forEach(p => { s += `<path d="M${sx(p[0]) - 5} ${sy(p[1]) - 5} l10 10 M${sx(p[0]) + 5} ${sy(p[1]) - 5} l-10 10" stroke="${c}" stroke-width="2"/>`; });
+      if (sr.names) sr.pts.forEach((p, i) => { if (sr.names[i]) s += T(sx(p[0]) - 10, sy(p[1]) - 10, sr.names[i], { size: 14, bold: true }); }); // point letters (A, B …)
       if (sr.label) { const p = sr.pts[sr.pts.length - 1]; s += T(sx(p[0]) - 6, sy(p[1]) - 10, sr.label, { size: 13, bold: true, fill: c, anchor: 'end' }); } });
     return { svg: W(s), a: {} };
   };
