@@ -2670,3 +2670,11 @@ body:has(.isle-sea){overflow-x:hidden}
 .lp-stgl{grid-column:1/-1;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;margin:0 0 -2px 2px}
 .lp-stgb{width:auto;height:44px;padding:0;font-size:16px}
 @media (max-width:560px){.lp-stg{gap:4px}.lp-stgb{height:38px;font-size:15px}}
+
+/* picture answers stay a grid of cards inside question cards too (.qcard .opts made them one long column) */
+.qcard .opts.pics{display:grid}
+.opt.pcard .pe svg{max-width:100%;max-height:120px;width:auto;height:auto}
+@media (max-width:560px){.qcard .opts.pics.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.opt.pcard{min-height:0;padding:8px 4px}.opt.pcard .pe svg{max-height:72px}.opt.pcard .pt{font-size:14px}}
+/* home preview: the question's figure as wide as its answers */
+#courseDemo .qbody .qfig,#courseDemo .qbody figure{max-width:100%}
+.lpw-story .btn:disabled{background:#fff;color:#222;opacity:.35}
