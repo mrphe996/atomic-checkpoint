@@ -419,3 +419,193 @@ NOTES[(1, "1.4")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): prime factors of two numbers in a Venn diagram for HCF/LCM; jumps on a number line when one
+# factor is negative; a square of the given area (or a cube of the given volume) for roots; repeated factors as bars for indices.
+# The asked value is never written in the picture.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, hop_line, pf_venn, num_of
+_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+_N = r"\(?−?\d+\)?"
+
+
+def SQ(area, side="?"):
+    return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [side, "", "", ""], "right": [0, 1, 2, 3], "note": f"area {area}"}
+
+
+def CUBE(vol, edge="?"):
+    return {"kind": "solid", "solid": "cuboid", "labels": {"a": edge, "b": edge, "c": edge}, "note": f"volume {vol}"}
+
+
+def POW(*groups):
+    """groups of repeated factors as bars: [(base, count, label)] — the learner counts the factors"""
+    return {"kind": "bars", "rows": [{"label": lab, "segs": [{"t": b, "w": 1} for _ in range(k)]} for b, k, lab in groups]}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.search(r"(HCF|LCM) of (\d+) and (\d+)\??", p)
+    if m and int(m[2]) > 1 and int(m[3]) > 1 and len(p) < 40:
+        return pf_venn(int(m[2]), int(m[3])), f"The Venn diagram shows the prime factors of {m[2]} and {m[3]}. " + p
+    m = _re.match(rf"^(?:Work out )?({_N}) × ({_N})(?: = \?|\.)$", p)
+    if m:
+        a, b = num_of(m[1]), num_of(m[2])
+        if (a < 0) != (b < 0):
+            n, by = (a, b) if a > 0 else (b, a)
+            if n <= 10 and abs(by) <= 12: return hop_line(0, by, f"{n} jumps of {by}".replace("-", "−"), n=n)
+    m = _re.match(rf"^({_N}) ÷ ({_N}) = \?$", p)
+    if m:
+        a, b = num_of(m[1]), num_of(m[2])
+        if 0 < b <= 10 and a < 0 and a % b == 0 and abs(a) <= 60: return hop_line(0, a // b, f"{a} in {b} equal jumps".replace("-", "−"), n=b)
+    m = _re.match(r"^√(\d+) = \?$", p)
+    if m: return SQ(f"{m[1]} cm²"), f"A square has an area of {m[1]} cm². √{m[1]} = ? (the length of its side in cm)"
+    m = _re.match(r"^∛(\d+) = \?$", p)
+    if m and m[1] != "1": return CUBE(f"{m[1]} cm³"), f"A cube has a volume of {m[1]} cm³. ∛{m[1]} = ? (the length of its edge in cm)"
+    m = _re.search(r"[√∛](\d+) (?:lies |is )?between", p)
+    if m:
+        n, r = int(m[1]), 2 if "√" in p else 3; k = int(round(n ** (1 / r)))
+        while k ** r > n: k -= 1
+        while (k + 1) ** r <= n: k += 1
+        lo, hi, sup = k ** r, (k + 1) ** r, "²" if r == 2 else "³"
+        return {"kind": "numline", "min": lo, "max": hi, "bare": True, "ticks": [[lo, f"{lo} = {k}{sup}"], [hi, f"{hi} = {k + 1}{sup}"], [n, str(n)]], "marks": [n]}
+    m = _re.search(r"A cube has volume (\d+) cm³", p)
+    if m: return CUBE(f"{m[1]} cm³")
+    m = _re.search(r"square field has area .*?= ([\d  ]+) m²", p)
+    if m: return SQ(f"{m[1].strip()} m²")
+    m = _re.match(r"^(?:Simplify |Work out )?(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+) ([×÷]) \1([⁰¹²³⁴⁵⁶⁷⁸⁹]+)[.]?(?: = \?)?$", p)
+    if m:
+        a, b = int(m[2].translate(_SUP)), int(m[4].translate(_SUP))
+        if m[3] == "×" and a + b <= 12 and min(a, b) > 0: return POW((m[1], a, f"{m[1]}{m[2]}"), (m[1], b, f"{m[1]}{m[4]}"))
+    m = _re.match(r"^(?:Simplify )?([a-z])([⁰¹²³⁴⁵⁶⁷⁸⁹]+) × \1([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\.$", p)
+    if m:
+        a, b = int(m[2].translate(_SUP)), int(m[3].translate(_SUP))
+        if a + b <= 12: return POW((m[1], a, f"{m[1]}{m[2]}"), (m[1], b, f"{m[1]}{m[3]}"))
+    m = _re.match(r"^Work out (\d)([⁰¹²³⁴⁵⁶⁷⁸⁹])\.$", p)
+    if m and 1 < int(m[2].translate(_SUP)) <= 8: return POW((m[1], int(m[2].translate(_SUP)), f"{m[1]}{m[2]}"))
+    return None
+
+
+
+def PAT(b, last):
+    """multiplication pattern down to a negative times b: the learner continues it ('last' is the asked product, shown as ?)"""
+    f = lambda k: f"({k})".replace("-", "−") if k < 0 else str(k)
+    rows = [{"label": f"{k} × {f(b)}", "segs": [{"t": str(k * b).replace("-", "−"), "w": 3}]} for k in (2, 1, 0)]
+    rows.append({"label": last, "segs": [{"t": "?", "w": 3, "c": 1}]})
+    return {"kind": "bars", "rows": rows}
+
+
+def ZERO(b):
+    rows = [{"label": f"{b}{e}", "segs": [{"t": str(b ** k), "w": 3}]} for k, e in ((3, "³"), (2, "²"), (1, "¹"))]
+    return {"kind": "bars", "rows": rows + [{"label": f"{b}⁰", "segs": [{"t": "?", "w": 3, "c": 1}]}]}
+
+
+def _factors(t):
+    out = []
+    for b, e in _re.findall(r"(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)", t): out += [b] * (int(e.translate(_SUP)) if e else 1)
+    return out
+
+
+def _pic2(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^(HCF|LCM) of ([\d⁰¹²³⁴⁵⁶⁷⁸⁹ ×]+) and ([\d⁰¹²³⁴⁵⁶⁷⁸⁹ ×]+)\?$", p)
+    if m:
+        A, B, both = _factors(m[2]), _factors(m[3]), []
+        for x in list(A):
+            if x in B: both.append(x); A.remove(x); B.remove(x)
+        return {"kind": "venn", "sets": [m[2], m[3]], "a": A, "ab": both, "b": B}
+    m = _re.match(r"^What number is ([\d⁰¹²³⁴⁵⁶⁷⁸⁹ ×]+)\?$", p)
+    if m: return {"kind": "bars", "rows": [{"label": m[1], "segs": [{"t": x, "w": 1} for x in _factors(m[1])]}]}
+    m = _re.match(r"^\(−(\d+)\) × \(−(\d+)\) = \?$", p) or _re.match(r"^\(−(\d+)\)(²) = \?$", p)
+    if m:
+        a = int(m[1]); b = a if m[2] == "²" else int(m[2])
+        return PAT(-b, p.replace(" = ?", ""))
+    m = _re.match(r"^\((−\d+)\) ÷ \((−\d+)\) = \?$", p)
+    if m: return PAT(num_of(m[2]), f"☐ × ({m[2]}) = {m[1]}")
+    m = _re.match(r"^\(−(\d+)\)³ = \?$", p)
+    if m: return POW((f"−{m[1]}", 3, f"(−{m[1]})³"))
+    if p == "−4² = ?": return {"kind": "bars", "rows": [{"label": "−4² = −(4²)", "segs": [{"t": "4", "w": 1}, {"t": "4", "w": 1}]}]}
+    m = _re.match(r"^(?:Solve )?x² = (\d+)", p) or _re.search(r"positive solution of x² − 10 = (54)", p)
+    if m: return SQ("x² = " + (m[1] if "−" not in p else "x² − 10 = 54"), "x")
+    if p.startswith("Solve 2x² = 98"): return SQ("x²", "x") | {"note": "two of these squares make 98"}
+    m = _re.match(r"^Estimate ([√∛])(\d+)", p)
+    if m:
+        n, r = int(m[2]), 2 if m[1] == "√" else 3; k = 1
+        while (k + 1) ** r <= n: k += 1
+        lo, hi, sup = k ** r, (k + 1) ** r, "²" if r == 2 else "³"
+        return {"kind": "numline", "min": lo, "max": hi, "bare": True, "ticks": [[lo, f"{lo} = {k}{sup}"], [hi, f"{hi} = {k + 1}{sup}"], [n, str(n)]], "marks": [n]}
+    if "surface area 150" in p: return CUBE("?") | {"note": "surface area 150 cm²"}
+    m = _re.match(r"^(?:Simplify |Work out )?(\d+|[a-z])([⁰¹²³⁴⁵⁶⁷⁸⁹]+) ÷ \1([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\.?(?: = \?)?$", p)
+    if m:
+        a, b = int(m[2].translate(_SUP)), int(m[3].translate(_SUP))
+        if a <= 12: return POW((m[1], a, f"{m[1]}{m[2]}"), (m[1], b, f"÷ {m[1]}{m[3]}"))
+    m = _re.match(r"^Work out (\d+)⁰\.$", p)
+    if m: return ZERO(int(m[1]))
+    m = _re.match(r"^2³ × 2² = 2\^☐", p)
+    if m: return POW(("2", 3, "2³"), ("2", 2, "2²"))
+    if p.startswith("2^☐ × 2⁴ = 2¹¹"): return POW(("2", 11, "2¹¹"), ("2", 4, "2⁴"))
+    if p.startswith("Simplify 7³ × 7⁵ ÷ 7²"): return POW(("7", 3, "7³"), ("7", 5, "× 7⁵"), ("7", 2, "÷ 7²"))
+    if p.startswith("Simplify x² × x × x⁴"): return POW(("x", 2, "x²"), ("x", 1, "× x"), ("x", 4, "× x⁴"))
+    if p.startswith("Simplify n⁶ × n"): return POW(("n", 6, "n⁶"), ("n", 1, "× n"))
+    if p.startswith("Simplify 6m³ × 2m⁴"): return {"kind": "bars", "rows": [{"label": "6m³", "segs": [{"t": "6", "w": 1.4, "c": 1}] + [{"t": "m", "w": 1}] * 3}, {"label": "2m⁴", "segs": [{"t": "2", "w": 1.4, "c": 1}] + [{"t": "m", "w": 1}] * 4}]}
+    if p.startswith("Simplify 20p⁸ ÷ 4p⁵"): return {"kind": "bars", "rows": [{"label": "20p⁸", "segs": [{"t": "20", "w": 1.4, "c": 1}] + [{"t": "p", "w": 1}] * 8}, {"label": "÷ 4p⁵", "segs": [{"t": "4", "w": 1.4, "c": 1}] + [{"t": "p", "w": 1}] * 5}]}
+    if p.startswith("9⁴ = 3^☐"): return {"kind": "bars", "rows": [{"label": "9⁴", "segs": [{"t": "9", "w": 2}] * 4}, {"label": "each 9", "segs": [{"t": "3", "w": 1}, {"t": "3", "w": 1}]}]}
+    if p.startswith("Write 8 × 2⁵"): return {"kind": "bars", "rows": [{"label": "8", "segs": [{"t": "2", "w": 1}] * 3}, {"label": "2⁵", "segs": [{"t": "2", "w": 1}] * 5}]}
+    if p.startswith("Use 4³ ÷ 4³"): return ZERO(4)
+    if p.startswith("Use a pattern to explain why (−3) × (−2)"): return PAT(-2, "(−3) × (−2)")
+    if p.startswith("(−3) × 4 − 5"): f = hop_line(0, -3, "4 jumps of −3", n=4); f["hops"].append({"from": -12, "by": -5, "label": "− 5"}); f.update({"min": -19, "max": 2}); return f
+    return None
+
+add_figs(NOTES, {
+    "m8u01s1p03": {"kind": "numline", "min": 0, "max": 50, "step": 7, "hops": [{"from": 0, "by": 14, "label": "every 14 min", "n": 3}]},
+    "m8u01s1p04": {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 6.4], [0, 6.4]], "s": ["450 cm", "360 cm", "", ""], "right": [0, 1, 2, 3]},
+})
+auto_figs(NOTES, _pic)
+auto_figs(NOTES, _pic2)
+
+
+def _tpic(q):
+    """Unit Test wording: try the Practice rules on a normalised prompt, then a few test-only phrasings"""
+    p = q["prompt"]
+    for t in (p, _re.sub(r"^(?:Work out|Find|Calculate|Simplify) (.*?)\.?$", r"\1 = ?", p)):
+        t = _re.sub(r"^−(\d+) ([×÷])", r"(−\1) \2", t)
+        for rule in (_pic, _pic2):
+            r = rule(dict(q, prompt=t))
+            if r is not None: return r[0] if isinstance(r, tuple) else r
+    m = _re.search(r"(?:HCF|LCM|highest common factor|lowest common multiple)(?: \((?:HCF|LCM)\))? of (\d+) and (\d+)", p) or _re.search(r"has (\d+) \w+ and (\d+) \w+\. She makes identical", p)
+    if m: return pf_venn(int(m[1]), int(m[2]))
+    m = _re.search(r"(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+) × \1([⁰¹²³⁴⁵⁶⁷⁸⁹]+)", p)
+    if m: return POW((m[1], int(m[2].translate(_SUP)), f"{m[1]}{m[2]}"), (m[1], int(m[3].translate(_SUP)), f"{m[1]}{m[3]}"))
+    m = _re.search(r"(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+) ÷ \1([⁰¹²³⁴⁵⁶⁷⁸⁹]+)", p)
+    if m and int(m[2].translate(_SUP)) <= 12: return POW((m[1], int(m[2].translate(_SUP)), f"{m[1]}{m[2]}"), (m[1], int(m[3].translate(_SUP)), f"÷ {m[1]}{m[3]}"))
+    m = _re.search(r"value of (\d+)⁰", p)
+    if m: return ZERO(int(m[1]))
+    m = _re.search(r"square (?:garden|field|tile|room) has an area of (\d+) (m²|cm²)", p)
+    if m: return SQ(f"{m[1]} {m[2]}")
+    m = _re.search(r"☐ × \((−\d+)\) = (\d+)", p)
+    if m: return PAT(num_of(m[1]), f"☐ × ({m[1]})")
+    m = _re.search(r"√(\d+) to 1 decimal place", p)
+    if m: return _pic2(dict(q, prompt=f"Estimate √{m[1]}"))
+    m = _re.search(r"(?:says )?\(?−(\d)\)?² and −\1²|says −(\d)² = ", p)
+    if m: d = m[1] or m[2]; return {"kind": "bars", "rows": [{"label": f"(−{d})²", "segs": [{"t": f"−{d}", "w": 1}] * 2}, {"label": f"−{d}² = −({d}²)", "segs": [{"t": d, "w": 1}] * 2}]}
+    m = _re.search(r"factor tree to write (\d+)", p) or _re.match(r"^(\d+) = 2ⁿ", p)
+    if m:
+        n = int(m[1]); k = next(d for d in range(2, n) if n % d == 0)
+        return {"kind": "bars", "rows": [{"label": f"first step: {n}", "segs": [{"t": str(k), "w": 1, "c": 1}, {"t": str(n // k), "w": 2}]}]}
+    m = _re.search(r"Solve x³ = (\d+)", p)
+    if m: return CUBE(f"{m[1]} cm³", "x")
+    m = _re.search(r"repeat every (\d+) and every (\d+) minutes", p)
+    if m: return pf_venn(int(m[1]), int(m[2]))
+    m = _re.search(r"\((−\d+)\) × \((−\d+)\) − ", p)
+    if m: return PAT(num_of(m[2]), f"({m[1]}) × ({m[2]})")
+    m = _re.search(r"Write (\d)([⁰¹²³⁴⁵⁶⁷⁸⁹]) as a power of (\d)", p)
+    if m:
+        b, k = int(m[1]), int(m[3]); e = 0
+        while k ** e < b: e += 1
+        if k ** e == b: return {"kind": "bars", "rows": [{"label": f"{m[1]}{m[2]}", "segs": [{"t": m[1], "w": 2}] * int(m[2].translate(_SUP))}, {"label": f"each {m[1]}", "segs": [{"t": str(k), "w": 1}] * e}]}
+    return None
+
+
+test_pic = _tpic
