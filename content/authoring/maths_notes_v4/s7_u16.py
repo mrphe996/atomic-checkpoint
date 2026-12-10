@@ -618,3 +618,150 @@ NOTES[(16, "16.6")] = L(
         ],
     },
 )
+
+# =====================================================================================================
+# Pictures for Practice (Dec 2026 review): the lunch table, rain chart and screen-time chart the questions refer to;
+# rows and columns with the missing cell as ?; compound bars as bar models; pie charts with the asked angle as ?;
+# waffles; icon keys as equal boxes; data sets as number cards.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+LUNCH = {"kind": "ctable", "cols": ["", "Pasta", "Rice", "Salad", "Total"], "rows": [["Year 7", "14", "10", "6", "30"], ["Year 8", "12", "13", "9", "34"], ["Total", "26", "23", "15", "64"]], "side": True, "rh": 60}
+RAIN = BAR(["Jan A", "Jan B", "Feb A", "Feb B"], [60, 80, 45, 30], 80, 10, "Rain (mm)", [B1, B2, B1, B2])
+SCREEN = BAR(["Sat boys", "Sat girls", "Sun boys", "Sun girls"], [4, 3, 5, 4], 6, 1, "Hours", [B1, B2, B1, B2])
+_v = lambda t: float(t.replace(",", "").replace(" ", "").replace("−", "-"))
+
+
+def CARDS(vals):
+    return {"kind": "bars", "rows": [{"segs": [{"t": v.strip(), "w": 1, "fill": "#fff"} for v in vals]}]}
+
+
+def STACK(parts, total):
+    """one compound bar: parts [(text, size)], total text"""
+    return {"kind": "bars", "rows": [{"segs": [dict({"t": t, "w": w}, c=i) for i, (t, w) in enumerate(parts)], "total": total}]}
+
+
+def ICONS(n, key):
+    whole, half = int(n), n - int(n)
+    return {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * whole + ([{"t": "", "w": half, "c": 0}] if half else []), "total": key}]}
+
+
+def _pic(q):
+    p = q["prompt"]
+    if _re.match(r"^(Lunch table|From the lunch table|Using the lunch table|Grand total of the lunch)", p): return LUNCH
+    if _re.match(r"^(Rain chart|Using the rain chart)", p): return RAIN
+    if p.startswith("Screen time:"): return SCREEN
+    m = _re.match(r"^Row: ([\d, ?]+), total (\d+)", p)
+    if m: c = [x.strip() for x in m[1].split(",")]; return {"kind": "ctable", "cols": [""] * len(c) + ["Total"], "rows": [c + [m[2]]]}
+    m = _re.match(r"^Column: ([\d, ?]+), total (\d+)", p)
+    if m: c = [x.strip() for x in m[1].split(",")]; return {"kind": "ctable", "rows": [[x] for x in c] + [[m[2]]], "rh": 50}
+    m = _re.match(r"^Compound(?: bar)? (\d+), (bottom|top)(?: section)? (\d+)", p)
+    if m: a, b = int(m[3]), int(m[1]) - int(m[3]); return STACK([(m[3], a), ("?", b)] if m[2] == "bottom" else [("?", b), (m[3], a)], m[1])
+    m = _re.match(r"^(?:A compound bar has sections|Sections) ([\d, and]+)\. Total", p)
+    if m: v = [int(x) for x in _re.findall(r"\d+", m[1])]; return STACK([(str(x), x) for x in v], "?")
+    m = _re.match(r"^Total (\d+); group (\d+)\. Angle", p)
+    if m: t, g = int(m[1]), int(m[2]); return PIE(["group", "the rest"], [g, t - g], angles=True, hide=[0, 1])
+    m = _re.match(r"^Total (\d+); sector (\d+)°\. Frequency", p)
+    if m: return PIE(["sector", "the rest"], [int(m[2]), 360 - int(m[2])], angles=True, hide=[1], title=f"total {m[1]}")
+    m = _re.match(r"^Total (\d+); groups ([\d, ]+)\.", p)
+    if m: v = [int(x) for x in m[2].split(",")]; return PIE([str(x) for x in v], v)
+    m = _re.match(r"^Angles ([\d°, ]+?),? and x|^Angles ([\d°, ]+), x", p)
+    if m: v = [int(x) for x in _re.findall(r"\d+", m[1] or m[2])]; return PIE([f"{x}°" for x in v] + ["x"], v + [360 - sum(v)], angles=True, hide=[len(v)])
+    m = _re.match(r"^Waffle(?::)? (\d+) (?:squares )?(?:shaded)?", p)
+    if m: return {"kind": "waffle", "n": int(m[1])}
+    m = _re.match(r"^1 icon = ([\d ]+)(?: [a-z]+)?\. ([\d.]+|Half an) icons?", p)
+    if m: return ICONS(0.5 if m[2] == "Half an" else float(m[2]), f"one box = {m[1]}")
+    m = _re.match(r"^(?:Mode|Median|Mean|Range) of ([−\d., ]+)(?: \(°C\))?\?", p) or _re.match(r"^Range of temperatures ([−\d, ]+)", p)
+    if m: return CARDS(m[1].rstrip(", ").split(","))
+    return None
+
+
+add_figs(NOTES, {
+    "m7u16s1p01": {"kind": "ctable", "cols": ["", "Bus", "Walk", "Total"], "rows": [["Y7", "12", "?", "30"], ["Y8", "?", "9", "?"], ["Total", "30", "?", "57"]], "side": True},
+    "m7u16s1p02": {"kind": "ctable", "cols": ["", "Coffee", "No coffee", "Total"], "rows": [["Tea", "20", "?", "45"], ["No tea", "", "", ""], ["Total", "", "", "80"]], "side": True},
+    "m7u16s1p06": {"kind": "ctable", "cols": ["", "Phone", "No phone", "Total"], "rows": [["Girls", "25", "", "40"], ["Boys", "21", "", "35"]], "side": True},
+    "m7u16s1p07": {"kind": "ctable", "cols": ["", "Phone", "No phone", "Total"], "rows": [["Girls", "25", "", "40"], ["Boys", "21", "", "35"]], "side": True},
+    "m7u16s1p04": LUNCH,
+    "m7u16s1a01": {"kind": "ctable", "cols": ["", "Glasses", "No glasses", "Total"], "rows": [["Adults", "25", "", "60"], ["Children", "?", "", ""], ["Total", "35", "", "100"]], "side": True},
+    "m7u16s1a02": {"kind": "ctable", "cols": ["", "Chess", "Total"], "rows": [["Boys", "20", "50"], ["Girls", "15", "30"]], "side": True},
+    "m7u16s2r05": {"kind": "row", "items": [STACK([("", 3), ("", 2)], ""), RAIN], "caps": ["A", "B"]},
+    "m7u16s2r06": RAIN,
+    "m7u16s2p02": {"kind": "bars", "rows": [{"segs": [{"t": "18", "w": 18, "c": 0}, {"t": "", "w": 12, "c": 1}], "total": "Mon 30"}, {"segs": [{"t": "10", "w": 10, "c": 0}, {"t": "", "w": 16, "c": 1}], "total": "Tue 26"}]},
+    "m7u16s2p03": STACK([("bus", 12), ("walk", 9), ("car", 6)], "27"),
+    "m7u16s2p04": RAIN,
+    "m7u16s2p06": STACK([("14", 14)], "14"),
+    "m7u16s2a01": BAR(["A", "B"], [95, 92], 100, 10, "Score"),
+    "m7u16s2a02": STACK([("1 part", 1), ("2 parts", 2), ("3 parts", 3)], "48"),
+    "m7u16s3r05": {"kind": "waffle", "n": 62},
+    "m7u16s3r07": {"kind": "waffle", "n": 15, "title": "400 people"},
+    "m7u16s3r08": PIE(["Walk", "Bus", "Car", "Bike"], [60, 30, 18, 12]),
+    "m7u16s3p01": PIE(["Bike", "Other"], [36, 324], angles=True, title="120 students"),
+    "m7u16s3p03": PIE(["sector", "the rest"], [54, 306], angles=True),
+    "m7u16s3p04": PIE(["Walk", "Bus", "Car", "Bike"], [60, 30, 18, 12]),
+    "m7u16s3p05": PIE(["Food", "Other"], [75, 285], angles=True, title="budget $2400"),
+    "m7u16s3p07": {"kind": "bars", "rows": [{"segs": [{"t": "yes", "w": 3, "c": 0}, {"t": "no", "w": 1, "c": 1}], "total": "100 squares"}]},
+    "m7u16s3a01": PIE(["A", "B", "C"], [150, 90, 120], angles=True, hide=[2]),
+    "m7u16s3a03": {"kind": "row", "items": [{"kind": "waffle", "n": 37}, PIE(["yes", "no"], [37, 63])]},
+    "m7u16s4r03": {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * 2 + [{"t": "", "w": 1, "fill": "#fff"}] * 3, "total": "2 in 5"}]},
+    "m7u16s4r06": {"kind": "waffle", "n": 75, "title": "480 households"},
+    "m7u16s4r07": {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [1, 0], [1, 1], [0, 1]]}, {"kind": "shape", "pts": [[0, 0], [3, 0], [3, 3], [0, 3]]}], "caps": ["shop A: 50", "shop B: 50"]},
+    "m7u16s4p03": ICONS(3.75, "one box = 8 cars"),
+    "m7u16s4p05": {"kind": "waffle", "n": 18, "title": "a town of 25 000"},
+    "m7u16s4p07": {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] + [{"t": "", "w": 1, "fill": "#fff"}] * 19, "total": "1 in 20"}]},
+    "m7u16s4p08": {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [2, 0], [2, 1], [0, 1]], "s": ["2", "1", "", ""]}, {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 2], [0, 2]], "s": ["4", "2", "", ""]}]},
+    "m7u16s4a01": BAR(["Brand A", "Brand B"], [95, 92], 100, 10, "Score"),
+    "m7u16s4a03": {"kind": "row", "items": [ICONS(2, ""), ICONS(4, "")], "caps": ["2015", "2025"]},
+    "m7u16s5r01": {"kind": "ctable", "cols": ["Colour", "Red", "Blue", "Green", "Yellow"], "rows": [["Students", "9", "11", "6", "4"]]},
+    "m7u16s5r02": {"kind": "ctable", "cols": ["Week", "1", "2", "3", "4", "5"], "rows": [["Height (cm)", "2", "5", "9", "12", "14"]]},
+    "m7u16s5r03": {"kind": "ctable", "cols": ["Rent", "Food", "Travel", "Other"], "rows": [["$600", "$300", "$150", "$150"]]},
+    "m7u16s5r04": {"kind": "ctable", "cols": ["", "Pens", "Books", "Bags"], "rows": [["Shop 1", "40", "25", "12"], ["Shop 2", "35", "30", "18"]], "side": True},
+    "m7u16s5r06": {"kind": "ctable", "cols": ["Month", "Jan", "Feb", "Mar"], "rows": [["Online", "20", "26", "30"], ["In shop", "35", "31", "28"]], "side": True},
+    "m7u16s5r07": {"kind": "dice", "faces": [3, 5, 1, 6, 2]},
+    "m7u16s5r08": {"kind": "waffle", "n": 43},
+    "m7u16s5p01": BAR(["Jan", "Apr", "Jul", "Oct"], [4, 13, 24, 15], 30, 5, "°C"),
+    "m7u16s5p03": BAR(["A", "B", "C"], [12, 12, 12], 15, 3, ""),
+    "m7u16s5p04": {"kind": "ctable", "cols": ["Goals", "0", "1", "2", "3", "4", "5"], "rows": [["Matches", "3", "6", "5", "3", "2", "1"]]},
+    "m7u16s5p05": PIE(["Coffee", "Other"], [120, 120]),
+    "m7u16s5p08": {"kind": "ctable", "cols": ["", "Jan", "Feb", "…", "Dec"], "rows": [["City A", "80", "65", "…", "90"], ["City B", "20", "15", "…", "30"]], "side": True},
+    "m7u16s5a02": PIE(["A", "B", "C"], [1, 1, 1]),
+    "m7u16s6p01": CARDS(["6", "9", "7", "10", "?"]),
+    "m7u16s6p03": CARDS("13, 7, 22, 9, 15, 18, 11".split(",")),
+    "m7u16s6p04": BAR(["A", "B", "C", "D", "E"], [90, 95, 100, 110, 900], 1000, 100, "Price ($k)"),
+    "m7u16s6p08": {"kind": "ctable", "rows": [["10 students", "mean 150 cm"], ["1 new student", "161 cm"]], "side": True},
+    "m7u16s6a01": CARDS(["3", "4", "4", "?", "?"]),
+    "m7u16s6a03": CARDS(["?"] * 6),
+})
+auto_figs(NOTES, _pic)
+test_pic = _pic
+
+
+def _tpic(q):
+    """Unit Test prompts: the data as number cards (the unknown as ?), compound bars and pies without the answer, icon keys"""
+    p = q["prompt"]
+    m = _re.search(r"(?:mode|range) of ([\d, ]+)\.", p)
+    if m: return CARDS(m[1].split(","))
+    m = _re.search(r"mean of five numbers is (\d+)\. Four of them are ([\d, ]+)\.|Five numbers have a mean of (\d+)\. Four of them are ([\d, ]+)\.", p)
+    if m: v = (m[2] or m[4]).split(","); return CARDS(v + ["?"])
+    m = _re.search(r"values ([\d, ]+) have mean", p)
+    if m: return CARDS(m[1].split(",") + ["100"])
+    m = _re.search(r"mean of (\d+), (\d+), (\d+) and (\d+)", p)
+    if m: return CARDS(list(m.groups()))
+    m = _re.search(r"bottom part \(boys\) reaches (\d+) and the whole bar reaches (\d+)", p)
+    if m: a, t = int(m[1]), int(m[2]); return STACK([(f"boys {a}", a), ("girls ?", t - a)], str(t))
+    m = _re.search(r"each apple symbol stands for (\d+) apples\. There are (\d+) symbols", p)
+    if m: return {"kind": "bars", "rows": [{"segs": [{"t": "", "w": 1, "c": 0}] * min(int(m[2]), 13), "total": "13 boxes"}, {"segs": [{"t": "", "w": 1, "c": 0}] * max(int(m[2]) - 13, 1), "total": f"{int(m[2]) - 13} boxes"}]} | {"top": f"one box = {m[1]} apples"}
+    m = _re.search(r"shows (\d+) out of every 100 people", p)
+    if m: return {"kind": "waffle", "n": int(m[1])}
+    m = _re.search(r"waffle diagram with (\d+) shaded", p)
+    if m: return {"kind": "waffle", "n": int(m[1])}
+    m = _re.search(r"School A's pie chart \((\d+) students\) 'Bus' is half the pie\. In School B's pie chart \((\d+) students\)", p)
+    if m: return {"kind": "row", "items": [PIE(["Bus", "Other"], [1, 1]), PIE(["Bus", "Other"], [1, 3])], "caps": [f"School A ({m[1]})", f"School B ({m[2]})"]}
+    m = _re.search(r"Team A: mean (\d+) points, range (\d+)\. Team B: mean (\d+) points, range (\d+)", p)
+    if m: return {"kind": "ctable", "cols": ["", "Mean", "Range"], "rows": [["Team A", m[1], m[2]], ["Team B", m[3], m[4]]], "side": True}
+    m = _re.search(r"class of (\d+) has (\d+) boys", p)
+    if m: return STACK([(f"boys {m[2]}", int(m[2])), ("girls ?", int(m[1]) - int(m[2]))], m[1])
+    if "two-way table is useful" in p: return LUNCH
+    return _pic(q)
+
+
+test_pic = _tpic

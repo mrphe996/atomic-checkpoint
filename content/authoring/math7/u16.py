@@ -181,7 +181,7 @@ def i2(r):
     return N(f"An infographic says '{pc}% of our {n} students cycle to school'. How many students is that?", n * pc / 100, "students", units=["students"], o="O4")
 def i3(r):
     k = r.randint(2, 6); v = k * r.randint(10, 50)
-    return N(f"In an infographic, each 🍎 symbol stands for {k} apples. There are {v // k} symbols. How many apples is that?", v, "apples", units=["apples"], o="O4")
+    return N(f"In an infographic, each apple symbol stands for {k} apples. There are {v // k} symbols. How many apples is that?", v, "apples", units=["apples"], o="O4")
 def i4(r):
     v = [r.randint(5, 20) for _ in range(3)]
     return N("The infographic table shows hours of screen time per week. What is the total?", sum(v), "hours", units=["hours"], o="O4", data={"head": ["Device", "Phone", "TV", "Computer"], "rows": [["Hours", *map(str, v)]]})
