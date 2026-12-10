@@ -16,7 +16,7 @@ def words(f, out):
     """the text shown in a picture, for search and the description"""
     if isinstance(f, dict):
         for k, v in f.items():
-            if k not in ("kind", "pts", "fill", "c", "w"): words(v, out)
+            if k not in ("kind", "pts", "fill", "c", "w", "src"): words(v, out)
     elif isinstance(f, list):
         for v in f: words(v, out)
     elif isinstance(f, str) and f.strip() and not re.fullmatch(r"[\d.\-]+|#[0-9A-Fa-f]{3,8}", f): out.append(f.strip())

@@ -196,11 +196,11 @@
     let s = o.title ? T(240, 24, o.title, { size: 16, bold: true }) : '';
     const tw = Math.max(10, Math.floor(cw / 8)), dw = Math.max(12, Math.floor(cw / 6.4));
     C.forEach((c, i) => { const x = 8 + (i % cols) * (cw + 8), y = top + off + Math.floor(i / cols) * (ch + 8), cx = x + cw / 2;
-      const tall = (c.icon ? 60 : 0) + wrap(c.t, tw).length * 16 + (c.d ? wrap(c.d, dw).length * 14 + 4 : 0), iy = y + Math.max(small ? 30 : 34, (ch - tall) / 2 + 28);
+      const k = c.icon ? Math.max(1, Math.min(2.6, Math.min(cw, ch) / 110)) : 1, tall = (c.icon ? 60 * k : 0) + wrap(c.t, tw).length * 16 + (c.d ? wrap(c.d, dw).length * 14 + 4 : 0), iy = y + Math.max(small ? 30 : 34 * k, (ch - tall) / 2 + 28 * k);   // k: icons grow in big cards
       s += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="12" fill="${c.ok === false ? '#FFF4F4' : c.ok ? '#F0FAF3' : SOFT}" stroke="${c.ok === false ? '#F3B6B6' : c.ok ? '#A5D6A7' : '#C9D4E3'}" stroke-width="1.5"/>`;
-      if (c.icon && ICON[c.icon]) s += ICON[c.icon](cx, iy);
+      if (c.icon && ICON[c.icon]) s += k > 1 ? `<g transform="translate(${cx} ${iy}) scale(${k.toFixed(2)}) translate(${-cx} ${-iy})">${ICON[c.icon](cx, iy)}</g>` : ICON[c.icon](cx, iy);
       if (c.ok != null) s += `<g transform="translate(${x + cw - 22} ${y + 22}) scale(.55) translate(${-(x + cw - 22)} ${-(y + 22)})">${ICON[c.ok ? 'tick' : 'cross'](x + cw - 22, y + 22)}</g>`;
-      const ty = c.icon ? iy + 46 : iy - 12; s += lines(cx, ty, c.t, tw, { size: 13, bold: true });
+      const ty = c.icon ? iy + 46 * k : iy - 12; s += lines(cx, ty, c.t, tw, { size: 13, bold: true });
       if (c.d) s += lines(cx, ty + 16 * wrap(c.t, tw).length + 2, c.d, dw, { size: 11, fill: GREY }); });
     return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${Hh}"`).replace('height="320" rx="10"', `height="${Hh}" rx="10"`), a: {} };
   };
@@ -249,11 +249,11 @@
     return { svg: W(s), a: {} };
   };
 
-  // hazard symbols (red diamonds); o.only = list of keys to show
+  // hazard symbols (red diamonds); o.only = list of keys to show; o.blank = letters A, B … instead of the names
   const HZ = {
     toxic: ['Acutely toxic', (x, y) => `<circle cx="${x}" cy="${y - 6}" r="12" fill="${INK}"/><rect x="${x - 7}" y="${y + 2}" width="14" height="8" fill="${INK}"/><circle cx="${x - 5}" cy="${y - 7}" r="3.5" fill="#fff"/><circle cx="${x + 5}" cy="${y - 7}" r="3.5" fill="#fff"/><path d="M${x - 16} ${y + 12} L${x + 16} ${y + 22} M${x + 16} ${y + 12} L${x - 16} ${y + 22}" stroke="${INK}" stroke-width="4"/>`],
     harmful: ['Moderate hazard', (x, y) => `<rect x="${x - 4}" y="${y - 18}" width="8" height="24" rx="3" fill="${INK}"/><circle cx="${x}" cy="${y + 14}" r="5" fill="${INK}"/>`],
-    flammable: ['Flammable', (x, y) => `<path d="M${x} ${y - 20} C${x + 16} ${y - 2} ${x + 12} ${y + 12} ${x} ${y + 14} C${x - 12} ${y + 12} ${x - 16} ${y - 2} ${x} ${y - 20}Z" fill="${INK}"/><rect x="${x - 16}" y="${y + 16}" width="32" height="5" fill="${INK}"/>`],
+    flammable: ['Flammable', (x, y) => `<path d="M${x - 2} ${y + 13} C${x - 18} ${y + 11} ${x - 19} ${y - 4} ${x - 9} ${y - 14} C${x - 9} ${y - 6} ${x - 6} ${y - 3} ${x - 3} ${y - 2} C${x - 4} ${y - 12} ${x + 1} ${y - 20} ${x + 7} ${y - 25} C${x + 6} ${y - 15} ${x + 17} ${y - 8} ${x + 16} ${y + 2} C${x + 16} ${y + 9} ${x + 10} ${y + 13} ${x - 2} ${y + 13}Z" fill="${INK}"/><path d="M${x + 1} ${y + 12} C${x - 7} ${y + 10} ${x - 6} ${y + 2} ${x + 1} ${y - 4} C${x + 3} ${y + 2} ${x + 8} ${y + 5} ${x + 6} ${y + 10}Z" fill="#fff"/><rect x="${x - 18}" y="${y + 16}" width="36" height="5" fill="${INK}"/>`],   // a flame with two tongues over a line (GHS02)
     corrosive: ['Corrosive', (x, y) => `<rect x="${x - 18}" y="${y - 20}" width="10" height="14" fill="${INK}" transform="rotate(30 ${x - 13} ${y - 13})"/><rect x="${x + 6}" y="${y - 20}" width="10" height="14" fill="${INK}" transform="rotate(-30 ${x + 11} ${y - 13})"/><circle cx="${x - 9}" cy="${y - 2}" r="2.5" fill="${INK}" class="sa a-rise" style="--dy:10px;--t:1.5s"/><circle cx="${x + 9}" cy="${y - 2}" r="2.5" fill="${INK}" class="sa a-rise" style="--dy:10px;--t:1.5s;animation-delay:.7s"/><path d="M${x - 20} ${y + 18} h14 l2 -6 l2 6 h22" stroke="${INK}" stroke-width="4" fill="none"/>`],
     environment: ['Hazard to the environment', (x, y) => `<path d="M${x - 10} ${y + 16} V${y - 8} M${x - 10} ${y - 4} l-8 -10 M${x - 10} ${y} l7 -12" stroke="${INK}" stroke-width="3" fill="none"/><path d="M${x + 2} ${y + 12} q8 -10 16 0 q-8 10 -16 0Z M${x + 18} ${y + 12} l5 -5 v10Z" fill="${INK}"/><path d="M${x - 20} ${y + 20} h40" stroke="${INK}" stroke-width="3"/>`],
     health: ['Health hazard', (x, y) => `<circle cx="${x}" cy="${y - 14}" r="6" fill="${INK}"/><path d="M${x - 10} ${y + 20} V${y - 2} q10 -8 20 0 V${y + 20}Z" fill="${INK}"/><path d="M${x} ${y} l3 6 l6 -2 l-3 6 l5 4 l-7 1 l0 6 l-4 -5 l-4 5 l0 -6 l-7 -1 l5 -4 l-3 -6 l6 2Z" fill="#fff"/>`]
@@ -262,7 +262,7 @@
     const keys = o.only || Object.keys(HZ), n = keys.length, cols = Math.min(n, 3), rows = Math.ceil(n / cols);
     let s = '';
     keys.forEach((k, i) => { const cw = 480 / cols, x = cw * (i % cols) + cw / 2, y = rows > 1 ? 78 + Math.floor(i / cols) * 150 : 140;
-      s += `<g class="${i === 0 ? '' : ''}"><path d="M${x} ${y - 46} L${x + 46} ${y} L${x} ${y + 46} L${x - 46} ${y}Z" fill="#fff" stroke="${RED}" stroke-width="6" stroke-linejoin="round"/></g>` + HZ[k][1](x, y) + T(x, y + 66, HZ[k][0], { size: 12.5, bold: true }); });
+      s += `<g class="${i === 0 ? '' : ''}"><path d="M${x} ${y - 46} L${x + 46} ${y} L${x} ${y + 46} L${x - 46} ${y}Z" fill="#fff" stroke="${RED}" stroke-width="6" stroke-linejoin="round"/></g>` + HZ[k][1](x, y) + T(x, y + 66, o.blank ? (n > 1 ? String.fromCharCode(65 + i) : "") : HZ[k][0], { size: 12.5, bold: true }); });   // o.blank: letters, not names
     return { svg: W(s), a: {} };
   };
 
