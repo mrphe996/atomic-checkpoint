@@ -870,3 +870,38 @@ add_figs(NOTES, {
     "m7u01s6p08": {"kind": "numline", "min": 196, "max": 225, "bare": True, "ticks": [[196, "196 = 14²"], [225, "225 = 15²"], [215, "215"]], "marks": [215]},
     "m7u01s6a03": {"kind": "numline", "min": 484, "max": 529, "bare": True, "ticks": [[484, "22² = 484"], [500, "500"], [529, "23² = ?"]], "marks": [500]},
 })
+
+
+def _tpic(q):
+    """Unit Test prompts: squares and cubes labelled by area or volume (sides left for the learner); a number's digits as cards
+    for divisibility; points on a number line or thermometer scale (no jumps drawn)"""
+    p = q["prompt"]
+    m = _re.match(r"^Work out ((?:[√∛]\d+ ?[+−]? ?)+)\.$", p)
+    if m:
+        terms = _re.findall(r"([√∛])(\d+)", m[1]); sq = [n for r, n in terms if r == "√"]; cu = [n for r, n in terms if r == "∛"]
+        rows = ([["Square: area"] + sq, ["side"] + ["?"] * len(sq)] if sq else []) + ([["Cube: volume"] + cu, ["edge"] + ["?"] * len(cu)] if cu else [])
+        return {"kind": "ctable", "rows": rows, "side": True}
+    m = _re.search(r"√(\d+) \+ ∛(\d+)", p)
+    if m: return {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [3, 0], [3, 3], [0, 3]], "s": ["?", "", "", ""], "note": f"area {m[1]}"}, {"kind": "solid", "solid": "cuboid", "labels": {"a": "?"}, "note": f"volume {m[2]}"}]}
+    m = _re.search(r"\b(\d{4,5}|\d\d☐) (?:is )?divisible|digit sum of (\d+)|divide exactly into (\d+)|shows that (\d+) is divisible|that (\d+) is divisible|you know (\d+) is divisible", p)
+    if m:
+        n = next(x for x in m.groups() if x)
+        return {"kind": "bars", "rows": [{"segs": [{"t": d if d != "☐" else "?", "w": 1, "fill": "#fff"} for d in n]}]}
+    m = _re.search(r"why (−\d+) is smaller than (−\d+)", p)
+    if m: a, b = num_of(m[1]), num_of(m[2]); return {"kind": "numline", "min": a - 2, "max": 2, "step": 1, "marks": [a, b]}
+    m = _re.search(r"difference between (−?\d+) °C and (−?\d+) °C", p)
+    if m: a, b = num_of(m[1]), num_of(m[2]); return {"kind": "numline", "min": min(a, b) - 5, "max": max(a, b) + 5, "step": 5, "marks": [a, b]}
+    m = _re.search(r"has (\d+) (\w+), (\d+) (\w+) and (\d+) (\w+)\. They are put into identical", p) or _re.search(r"has (\d+) (\w+) and (\d+) (\w+)\. She puts them into identical", p)
+    if m:
+        g = m.groups(); its = [(int(g[i]), g[i + 1]) for i in range(0, len(g), 2)]; mx = max(n for n, _ in its)
+        return {"kind": "bars", "rows": [{"segs": [{"t": f"{n} {w}", "w": n, "c": i}], "total": ""} for i, (n, w) in enumerate(its)], "note": "same packs, nothing left over"}
+    m = _re.search(r"groups of (\d+) are there in (\d+)", p)
+    if m: return {"kind": "bars", "rows": [{"segs": [{"t": m[1], "w": 1, "c": 0}] * 3 + [{"t": "…", "w": 3, "fill": "#fff"}], "total": m[2]}]}
+    m = _re.search(r"number between (\d+) and (\d+)\. The square root", p)
+    if m: return {"kind": "numline", "min": int(m[1]), "max": int(m[2]), "step": (int(m[2]) - int(m[1])) // 10, "bare": True, "ticks": [[int(m[1]), m[1]], [int(m[2]), m[2]]]}
+    m = _re.search(r"buses leave the station together at (\d+):00", p)
+    if m: return {"kind": "clock", "h": int(m[1]), "m": 0}
+    return _pic(q)
+
+
+test_pic = _tpic
