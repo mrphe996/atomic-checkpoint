@@ -528,6 +528,9 @@ def more5(p):
     return None
 
 
+DATA_HEAD = r"\b(?:tally|frequency|votes|number of|count|total|height|scores?|marks?|pupils|children|people|sales|temperature|rainfall|time|days?|months?|results?|start|end|activity|timetable|price|cost)\b"
+
+
 def lesson_data(notes):
     """a practice question about the lesson's own chart or table (it names a bar, a label or the topic) gets that chart"""
     import json as _j
@@ -539,10 +542,11 @@ def lesson_data(notes):
             if isinstance(o, dict):
                 t = o.get("table")
                 if isinstance(t, dict) and t.get("head") and t.get("rows"): t = [t["head"]] + t["rows"]
-                if isinstance(t, list) and t and not _re.search(r"tally|frequency|votes|number of|count|total|height|score|mark|pupils|children|people|sales|temperature|rainfall|time|day|month|result|start|end|activity|timetable|price|cost", " ".join(map(str, t[0])), _re.I): t = None   # reference tables (facts, rules) could show an answer: only data tables
+                if isinstance(t, list) and t and not _re.search(DATA_HEAD, " ".join(map(str, t[0])), _re.I): t = None   # reference tables (facts, rules) could show an answer: only data tables
                 if isinstance(t, list) and 2 <= len(t) <= 9 and all(isinstance(r, list) and len(r) == len(t[0]) for r in t) and len(t[0]) <= 6 and not _re.search(r"[\U0001F300-\U0001FAFF]", _j.dumps(t, ensure_ascii=False)):
                     figs.append({"kind": "ctable", "cols": [str(c) for c in t[0]], "rows": [[str(c) for c in r] for r in t[1:]], "labels": [str(r[0]) for r in t[1:]]})
-                if o.get("kind") in ("barchart", "linegraph", "pie", "stemleaf", "dotplot", "ctable", "venn", "tiles", "waffle") and len(_j.dumps(o)) > 40: figs.append(o)
+                ref = o.get("kind") == "ctable" and not _re.search(DATA_HEAD, " ".join(map(str, o.get("cols") or [])), _re.I)   # a fact table (e.g. angle benchmarks) would answer the question
+                if o.get("kind") in ("barchart", "linegraph", "pie", "stemleaf", "dotplot", "ctable", "venn", "tiles", "waffle") and len(_j.dumps(o)) > 40 and not ref: figs.append(o)
                 for v in o.values(): walk(v)
             elif isinstance(o, (list, tuple)):
                 for v in o: walk(v)
@@ -550,11 +554,16 @@ def lesson_data(notes):
         if not figs: continue
         for lst in (les.get("practice") or {}).values():
             for q in lst:
-                if q.get("fig"): continue
+                if q.get("fig") or len(_re.findall(r"\d+", q["prompt"])) >= 2 or _re.search(r"\babout\b|\bexpect", q["prompt"], _re.I): continue   # the question brings its own data: the lesson's chart would not match it
                 words = set(_re.findall(r"[a-z]{3,}", q["prompt"].lower())) - {"how", "many", "the", "and", "more", "than", "what", "which", "most", "least", "total", "difference", "together", "between", "with", "votes", "children", "people", "week"}
                 for f in figs:
-                    labs = set(_re.findall(r"[a-z]{3,}", _j.dumps(f.get("labels") or f.get("x") or f.get("cols") or f.get("sets") or "", ensure_ascii=False).lower()))
-                    if words & labs or (_re.search(r"\bvotes\b|\bpopular\b|\bchart\b|\bgraph\b", q["prompt"], _re.I) and len(figs) == 1):
+                    raw = _j.dumps([f.get("labels"), f.get("sets")] if f.get("labels") or f.get("sets") else [f.get("x"), f.get("cols")], ensure_ascii=False).lower()
+                    labs = set(_re.findall(r"[a-z]{3,}", raw))
+                    hit = words & labs or any(w.startswith(l) for w in words for l in labs)   # "Wednesday" finds the label "Wed"
+                    nums = set(_re.findall(r"\"(\d+)\"", raw))
+                    num_hit = len(figs) == 1 and nums and _re.search(r"\b(?:size|scored?|got|with) (\d+)\b", q["prompt"]) and _re.search(r"\b(?:size|scored?|got|with) (\d+)\b", q["prompt"])[1] in nums
+                    generic = len(figs) == 1 and "Advanced" not in q["prompt"] and _re.search(r"\bvotes\b|\bpopular\b|\bthe (?:bar )?chart\b|\bthe graph\b|\bthe dot plot\b|\bthe pictogram\b", q["prompt"], _re.I) and _re.search(r"\b(?:how many|total|difference|mode|most|least|fewer|more than)\b", q["prompt"], _re.I)
+                    if hit or num_hit or generic:
                         q["fig"] = f; n += 1; break
     return n
 
@@ -590,7 +599,7 @@ _P = r"\((\d+), (\d+)\)"
 
 def GRIDPTS(pts, lines=None):
     xs = [a for a, b, _ in pts]; ys = [b for a, b, _ in pts]
-    return dict({"kind": "coord", "x": [0, max(6, max(xs) + 3)], "y": [0, max(6, max(ys) + 3)], "points": [{"x": a, "y": b, **({"l": l} if l else {})} for a, b, l in pts]}, **({"lines": lines} if lines else {}))
+    return dict({"kind": "coord", "x": [min(xs) - 2 if min(xs) < 0 else 0, max(6, max(xs) + 3)], "y": [min(ys) - 2 if min(ys) < 0 else 0, max(6, max(ys) + 3)], "points": [{"x": a, "y": b, **({"l": l} if l else {})} for a, b, l in pts]}, **({"lines": lines} if lines else {}))
 
 
 def more7(p):
@@ -599,8 +608,6 @@ def more7(p):
     if m: return {"kind": "clock", "h": int(m[1]) % 12, "m": int(m[2])}
     m = _re.match(r"^Minutes in (\d+)(½)? hours?\?$", p) or _re.match(r"^Minutes in 1 hour (\d+) minutes\?$", p)
     if m and "½" in p: return BARS([{"label": "", "segs": [S("1 h", 2)] * int(m[1]) + [S("½ h", 1, 1)], "total": "? minutes"}])
-    m = _re.match(r"^(?:Perimeter|Area)(?: of)?:? (?:an? )?(\d+) × (\d+)(?: strip| square| rectangle)?(?: of squares)?\?$", p)
-    if m and int(m[1]) <= 10 and int(m[2]) <= 10: return {"kind": "fracgrid", "c": int(m[2]), "r": int(m[1]), "a": 0, "b": 0}
     m = _re.match(r"^(?:Area|Perimeter) of a square (?:of )?side (\d+)(?: cm)?\?$", p)
     if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [f"{m[1]}{' cm' if 'cm' in p else ''}", "", "", ""], "right": [0, 1, 2, 3]}
     m = _re.match(r"^Perimeter of a square with area (\d+) (cm²|m²)\?$", p)
@@ -772,7 +779,7 @@ _TEST = [
 
 
 def _test_pic(p):
-    m = _re.match(r"^It is (\d{1,2}):(\d\d)\b", p) or _re.search(r"(?:leaves|starts|begins|sets off) at (\d{1,2}):(\d\d)\b(?!.* ends at)", p)
+    m = _re.match(r"^It is (\d{1,2}):(\d\d)\b", p) or _re.search(r"(?:leaves|starts|begins|sets off)(?: \w+)? at (\d{1,2}):(\d\d)\b(?!.* ends at)", p) or _re.match(r"^What time is \d+ minutes (?:before|after) (\d{1,2}):(\d\d)\?", p)
     if m: return {"kind": "clock", "h": int(m[1]) % 12, "m": int(m[2])}
     m = _re.search(r"starts at (\d{1,2}):(\d\d) and (?:ends|finishes) at (\d{1,2}):(\d\d)", p)
     if m: return {"kind": "row", "items": [{"kind": "clock", "h": int(m[1]) % 12, "m": int(m[2])}, {"kind": "clock", "h": int(m[3]) % 12, "m": int(m[4])}]}
@@ -785,7 +792,7 @@ def _test_pic(p):
     m = _re.match(r"^(\d+)/(\d+) of a number is (\d+)\.", p)
     if m and int(m[2]) <= 12:
         a, b = int(m[1]), int(m[2]); return BARS([{"label": "", "segs": [S(m[3] if i == 0 else "", 1, 1 if i < a else 0) for i in range(b)], "total": "?"}]) if a == 1 else BARS([{"label": "", "segs": [S("", 1, 1 if i < a else 0) for i in range(b)], "total": "?", }], ) | {"note": f"{a} parts = {m[3]}"}
-    from maths_notes_v4.kit4 import frac_of, frac_rows, reg_pts, tri_sides
+    from maths_notes_v4.kit4 import frac_of, frac_rows, reg_pts, tri_sides, hop_line, tri_pts
     m = _re.search(r"(?:has|There are) (\d+) \w+\. (\d+)/(\d+) (?:are|of them) .*How many (?:are|do) NOT", p)
     if m and int(m[3]) <= 12: return frac_of(int(m[2]), int(m[3]), int(m[1]))
     m = _re.search(r"A coin was flipped (\d+) times\. It landed on (heads|tails) (\d+) times", p)
@@ -812,7 +819,7 @@ def _test_pic(p):
     m = _re.match(r"^Find the value of n: n ([+−]) (\d+) = (\d+)$", p)
     if m: a, b = int(m[2]), int(m[3]); return BARS([{"label": "", "segs": [S("n", 3), S(m[2], 2, 1)], "total": m[3]}]) if m[1] == "+" else BARS([{"label": "", "segs": [S(m[3], 3), S(m[2], 2, 1)], "total": "n"}])
     m = _re.match(r"^Work out (\d+) × (\d+) × (\d+)\.$", p)
-    if m and all(int(x) <= 20 for x in m.groups()): return {"kind": "solid", "solid": "cuboid", "labels": {"a": m[1], "b": m[2], "c": m[3]}}
+    if m: return {"kind": "solid", "solid": "cuboid", "labels": {"a": m[1], "b": m[2], "c": m[3]}}
     m = _re.match(r"^Find the missing number: (\d+) × ☐ = (\d+)$", p)
     if m: return {"kind": "areamodel", "side": [m[1]], "top": ["☐"], "cells": [[m[2]]]}
     m = _re.match(r"^(?:How many degrees bigger|How much bigger) is an angle of (\d+)° than an angle of (\d+)°", p)
@@ -826,6 +833,325 @@ def _test_pic(p):
         return {"kind": "bars", "rows": frac_rows(int(m[1]), int(m[2])) + frac_rows(int(m[3]), int(m[4]))}
     m = _re.match(r"^(?:What is the value of the digit (\d) in (\d+)|In (\d+), what is the value of the digit (\d))\?$", p)
     if m: d, n = (m[1], m[2]) if m[1] else (m[4], m[3]); return _pic0({"prompt": f"Value of the {d} in {n}?", "id": "t", "type": "num"})
+    I = r"(−?\d+)"; n = lambda t: int(t.replace("−", "-"))
+    m = _re.match(r"^Work out " + I + r" − (\d+)\.$", p)
+    if m and n(m[1]) < int(m[2]) and int(m[2]) <= 30: return hop_line(n(m[1]), -int(m[2]), f"−{m[2]}")
+    m = _re.match(r"^Work out " + I + r" \+ (\d+) − (\d+)\.$", p)
+    if m and max(abs(n(m[1])), int(m[2]), int(m[3])) <= 20: a = n(m[1]); f = hop_line(a, int(m[2]), f"+{m[2]}"); f2 = hop_line(a + int(m[2]), -int(m[3]), f"−{m[3]}"); lo = min(f["min"], f2["min"]); hi = max(f["max"], f2["max"]); return dict(f, min=lo, max=hi, step=1 if hi - lo <= 24 else 5, hops=f["hops"] + f2["hops"])
+    m = _re.match(r"^What (?:do|must) you add to " + I + r" to (?:make|get) " + I + r"\?$", p)
+    if m and n(m[1]) < n(m[2]):
+        a, b = n(m[1]), n(m[2])
+        if a >= 0 and b > 30: return BARS([{"label": "", "segs": [S(m[1], max(a, 1)), S("?", b - a, 1)], "total": m[2]}])
+        if b - a <= 40: f = hop_line(a, b - a, "?"); return dict(f, marks=[{"v": b, "label": m[2].replace("-", "−")}]) if False else f
+    m = _re.match(r"^What is the difference between " + I + r" and " + I + r"\?$", p)
+    if m and abs(n(m[1]) - n(m[2])) <= 40:
+        a, b = sorted([n(m[1]), n(m[2])]); return hop_line(a, b - a, "?")
+    m = _re.match(r"^It is " + I + r" ?°C\. It (?:gets|falls|drops) (\d+) degrees? colder", p) or _re.match(r"^It is " + I + r" ?°C\. It (?:gets|rises) (\d+) degrees? warmer", p)
+    if m and -20 <= n(m[1]) <= 40: return {"kind": "thermometer", "min": -20 if n(m[1]) - int(m[2]) >= -20 else -40, "max": 40, "value": n(m[1]), "major": 10, "minor": 2}
+    m = _re.match(r"^(?:Work out|What is the next number in the sequence|Continue the sequence:|Write the term-to-term rule for) ((?:\d+, ){3}\d+), …", p) or _re.match(r"^(?:What is the next number in the sequence|Continue the sequence:|Write the term-to-term rule for) ((?:\d+, ){3}\d+)", p)
+    if m:
+        v = [int(x) for x in m[1].split(", ")]; d = v[1] - v[0]
+        if d and all(v[i + 1] - v[i] == d for i in range(3)) and max(v) <= 200:
+            lo, hi = min(v) - abs(d), max(v) + abs(d); st = 1 if hi - lo <= 24 else 5 if hi - lo <= 120 else 10
+            lo, hi = lo // st * st, -(-hi // st) * st
+            return {"kind": "numline", "min": lo, "max": hi, "step": st, "hops": [{"from": v[i], "by": d, "label": ""} for i in range(3)]}
+    m = _re.match(r"^Write (\d+)/(\d+) in its simplest form\.$", p)
+    if m and int(m[2]) <= 24 and int(m[1]) < int(m[2]): return {"kind": "bars", "rows": frac_rows(int(m[1]), int(m[2]))}
+    m = _re.match(r"^Work out (\d+)/(\d+) [+−] (\d+)/(\d+)(?: [+−] (\d+)/(\d+))?\.", p)
+    if m:
+        fr = [(int(m[i]), int(m[i + 1])) for i in (1, 3, 5) if m[i]]
+        if all(a < b <= 12 for a, b in fr): return {"kind": "bars", "rows": sum((frac_rows(a, b) for a, b in fr), [])}
+    m = _re.match(r"^(\d+)/(\d+) of a shape is red and (\d+)/(\d+) is blue", p)
+    if m:
+        from math import lcm
+        a, b, c, d = map(int, m.groups()); L = lcm(b, d); ra, rb = a * L // b, c * L // d
+        if L <= 24 and ra + rb <= L: return BARS([{"label": "", "segs": [S("", 1, 1)] * ra + [S("", 1, 2)] * rb + [{"t": "", "w": 1, "fill": "#fff"}] * (L - ra - rb), "total": "1 shape"}])
+    m = _re.match(r"^A cake is cut into (\d+) equal slices\. (\w+) eats (\d+) slices? and (\w+) eats (\d+)", p)
+    if m and int(m[3]) + int(m[5]) < int(m[1]) <= 16: a, b, c = int(m[3]), int(m[5]), int(m[1]); return BARS([{"label": "", "segs": [S(m[2] if i == 0 else "", 1, 1) for i in range(a)] + [S(m[4] if i == 0 else "", 1, 2) for i in range(b)] + [{"t": "", "w": 1, "fill": "#fff"}] * (c - a - b), "total": "1 cake"}])
+    m = _re.match(r"^A (?:rope|plank|ribbon|piece of wood|pole|string) is (\d+(?:\.\d+)?) (m|cm)(?: long)?\. (?:Two pieces of (\d+(?:\.\d+)?) m and (\d+(?:\.\d+)?) m are|(\d+(?:\.\d+)?) (?:m|cm) is) cut off", p)
+    if m:
+        T = float(m[1]); cuts = [x for x in (m[3], m[4], m[5]) if x]; left = T - sum(map(float, cuts))
+        if left > 0: return BARS([{"label": "", "segs": [S(f"{c} {m[2]}", float(c), 1) for c in cuts] + [S("?", left)], "total": f"{m[1]} {m[2]}"}])
+    m = _re.match(r"^A square has sides of (\d+(?:\.\d+)?) (cm|m)\. What is its perimeter", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [f"{m[1]} {m[2]}"] * 4, "right": [0, 1, 2, 3]}
+    m = _re.match(r"^A rectangle has an area of (\d+) (cm|m)² and a (width|length) of (\d+) (?:cm|m)\.", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3], [0, 3]], "s": ["?", f"{m[4]} {m[2]}", "", ""], "right": [0, 1, 2, 3], "note": f"area {m[1]} {m[2]}²"}
+    m = _re.match(r"^A floor is (\d+) m by (\d+) m\.", p)
+    if m: return RECT(m[1], m[2], " m")
+    m = _re.match(r"^(?:Work out |Point )?\(" + I + r", " + I + r"\) is translated (\d+) (left|right) and (\d+) (up|down)", p)
+    if m: return GRIDPTS([(n(m[1]), n(m[2]), f"({m[1]}, {m[2]})")])
+    m = _re.match(r"^Point P moves from \(" + I + r", " + I + r"\) to \(" + I + r", " + I + r"\)", p)
+    if m: return GRIDPTS([(n(m[1]), n(m[2]), "P"), (n(m[3]), n(m[4]), "P′")])
+    m = _re.match(r"^How far is it from \(" + I + r", " + I + r"\) to \(" + I + r", " + I + r"\)\?", p)
+    if m: return GRIDPTS([(n(m[1]), n(m[2]), f"({m[1]}, {m[2]})"), (n(m[3]), n(m[4]), f"({m[3]}, {m[4]})")])
+    m = _re.match(r"^A square has corners \(" + I + r", " + I + r"\), \(" + I + r", " + I + r"\) and \(" + I + r", " + I + r"\)", p)
+    if m: return GRIDPTS([(n(m[1]), n(m[2]), ""), (n(m[3]), n(m[4]), ""), (n(m[5]), n(m[6]), "")])
+    m = _re.match(r"^Find ▲: (\d+) \+ ▲ = (\d+) \+ (\d+)$", p)
+    if m:
+        a, b, c = map(int, m.groups())
+        if b + c > a: return BARS([{"label": "", "segs": [S(m[1], a), S("▲", b + c - a, 1)], "total": ""}, {"label": "", "segs": [S(m[2], b), S(m[3], c, 2)], "total": ""}])
+    m = _re.match(r"^Find the value of n: (\d+)n \+ (\d+) = (\d+)$", p)
+    if m and 2 <= int(m[1]) <= 8 and int(m[3]) > int(m[2]): return BARS([{"label": "", "segs": [S("n", 2)] * int(m[1]) + [S(m[2], 2, 1)], "total": m[3]}])
+    m = _re.match(r"^(\d+) bags of \w+ weigh (\d+) (g|kg)\. What do (\d+) bags weigh", p)
+    if m and int(m[1]) <= 12 and int(m[4]) <= 12: return BARS([{"label": f"{m[1]} bags", "segs": [S("", 1)] * int(m[1]), "total": f"{m[2]} {m[3]}"}, {"label": f"{m[4]} bags", "segs": [S("", 1, 1)] * int(m[4]), "total": "?"}])
+    m = _re.match(r"^(?:Lea|\w+) pours (\d+) ml of \w+ and then (\d+) ml more", p)
+    if m: return PART(m[1], m[2], "+")
+    m = _re.match(r"^A class sorts (\d+) shapes\. (\d+) are (\w+)\. How many are not", p)
+    if m and int(m[2]) < int(m[1]): return BARS([{"label": "", "segs": [S(f"{m[2]} {m[3]}", int(m[2]), 1), S("?", int(m[1]) - int(m[2]))], "total": f"{m[1]} shapes"}])
+    m = _re.match(r"^(?:Red|\w+) and (\w+) counters are in the ratio (\d+) : (\d+)\. There are (\d+) counters", p)
+    if m and int(m[2]) + int(m[3]) <= 20: return BARS([{"label": "red", "segs": [S("", 1, 0)] * int(m[2]), "total": ""}, {"label": m[1], "segs": [S("", 1, 1)] * int(m[3]), "total": ""}], note=f"{m[4]} counters in total")
+    m = _re.match(r"^(\w+) and (\w+) are mixed in the ratio (\d+) : (\d+)\. \w+ uses (\d+) kg of \1", p, _re.I)
+    if m and int(m[3]) + int(m[4]) <= 20: return BARS([{"label": m[1].lower(), "segs": [S("", 1, 0)] * int(m[3]), "total": f"{m[5]} kg"}, {"label": m[2], "segs": [S("", 1, 1)] * int(m[4]), "total": "?"}])
+    PG = {"triangle": 3, "square": 4, "rectangle": 4, "pentagon": 5, "hexagon": 6, "heptagon": 7, "octagon": 8, "decagon": 10}
+    def poly(k, lab=None):
+        if k == "rectangle": return {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3.5], [0, 3.5]], "right": [0, 1, 2, 3]}
+        f = {"kind": "shape", "pts": reg_pts(PG[k])}
+        if lab: f["s"] = [lab] * PG[k]
+        return f
+    m = _re.match(r"^A pattern starts at (\d+) and (adds|takes away) (\d+) each time\. What is the (\d)(?:st|nd|rd|th) number", p)
+    if m and 2 <= int(m[4]) <= 6:
+        a, d = int(m[1]), int(m[3]) * (1 if m[2] == "adds" else -1); k = int(m[4]) - 1
+        if a + d * k >= 0: return hop_line(a, d, f"{'+' if d > 0 else '−'}{abs(d)}", k)
+    m = _re.search(r"(?:One wing has|Half of a symmetrical (?:shape|picture|pattern) has) (\d+) (\w+)", p)
+    if m: return BARS([{"label": "", "segs": [S(m[1], 1, 1), S(m[1], 1, 1)], "total": f"? {m[2]}"}])
+    m = _re.match(r"^How many (sides|lines of symmetry) do (?:(\d) (?:regular )?(triangle|square|rectangle|pentagon|hexagon|octagon)s|an? (?:regular )?(triangle|square|rectangle|pentagon|hexagon|octagon|equilateral triangle) and an? (?:regular )?(triangle|square|rectangle|pentagon|hexagon|octagon|equilateral triangle)) have altogether", p)
+    if m:
+        ks = [m[3]] * int(m[2]) if m[2] else [m[4].replace("equilateral ", ""), m[5].replace("equilateral ", "")]
+        if len(ks) <= 4: return {"kind": "row", "items": [poly(k) for k in ks]}
+    m = _re.match(r"^A regular (pentagon|hexagon|octagon|polygon with (\d+) sides) has sides of (\d+(?:\.\d+)?) cm", p)
+    if m:
+        n_s = int(m[2]) if m[2] else PG[m[1]]
+        if n_s <= 12: return {"kind": "shape", "pts": reg_pts(n_s), "s": [f"{m[3]} cm"] * n_s}
+    m = _re.match(r"^A regular (pentagon|hexagon|octagon) has a perimeter of (\d+) cm", p)
+    if m: f = poly(m[1], ""); f["s"] = ["?"] + [""] * (PG[m[1]] - 1); f["note"] = f"perimeter {m[2]} cm"; return f
+    m = _re.match(r"^How many lines of symmetry does an? (?:regular )?(pentagon|hexagon|octagon|square|rectangle)", p)
+    if m: return poly(m[1])
+    m = _re.match(r"^A (?:counter|robot) (?:is )?at \((\d+), (\d+)\)\.? (?:It )?moves", p)
+    if m: return GRIDPTS([(int(m[1]), int(m[2]), f"({m[1]}, {m[2]})")])
+    m = _re.match(r"^The minute hand points to (\d+)\. It turns", p)
+    if m: return {"kind": "clock", "h": 12, "m": int(m[1]) % 12 * 5}
+    m = _re.match(r"^Find the (mean|median|range) of ((?:\d+, )+\d+)\.$", p)
+    if m:
+        v = [int(x) for x in m[2].split(", ")]
+        if len(v) <= 8 and max(v) <= 100:
+            st = 1 if max(v) <= 12 else 2 if max(v) <= 24 else 5 if max(v) <= 60 else 10
+            return {"kind": "barchart", "labels": [str(i + 1) for i in range(len(v))], "values": v, "ymax": -(-max(v) // st) * st, "step": st}
+    m = _re.match(r"^The mean of (\d+|five|four|three|six) numbers is (\d+)\. (?:What is their total|Four of them are ((?:\d+, )+\d+)\. What is the fifth)", p)
+    if m:
+        k = {"three": 3, "four": 4, "five": 5, "six": 6}.get(m[1]) or int(m[1])
+        if k <= 10:
+            segs = [S(m[2], 1)] * k if not m[3] else [S(x, 1) for x in m[3].split(", ")] + [S("?", 1, 1)]
+            return BARS([{"label": "", "segs": segs, "total": "?" if not m[3] else f"{k} × {m[2]}"}], note=f"mean {m[2]}")
+    m = _re.match(r"^Find the missing number: (\d+) × (\d+) = \1 × (\d+) \+ \1 × ☐$", p)
+    if m: return {"kind": "areamodel", "side": [m[1]], "top": [m[3], "☐"], "cells": [["", ""]]}
+    m = _re.match(r"^Work out (\d+) × (\d+) by splitting \1\.$", p)
+    if m and int(m[1]) >= 10: t = int(m[1]) // 10 * 10; return {"kind": "areamodel", "side": [m[2]], "top": [str(t), str(int(m[1]) - t)], "cells": [["?", "?"]]}
+    m = _re.match(r"^Work out (\d+) × (\d+) \+ (\d+) × (\d+)\.$", p)
+    if m:
+        a, b, c, d = m.groups(); share = [(a, b, d) if a == c else (a, b, c) if a == d else (b, a, d) if b == c else (b, a, c) if b == d else None][0]
+        if share: return {"kind": "areamodel", "side": [share[0]], "top": [share[1], share[2]], "cells": [["?", "?"]]}
+    m = _re.match(r"^(?:Round|Which is) (\d+\.\d+) (?:rounded )?to one decimal place", p) or _re.match(r"^A \w+ is (\d+\.\d+) m tall\. Round", p)
+    if m: return _pic0({"prompt": f"{m[1]} to the nearest tenth?", "id": "t", "type": "num"})
+    m = _re.match(r"^(?:What is the value of the digit (\d) in (\d+\.\d+)|In (\d+\.\d+), what is the value of the digit (\d))\?$", p)
+    if m:
+        d, x = (m[1], m[2]) if m[1] else (m[4], m[3])
+        if len(x.replace(".", "")) <= 7 and x.count(d) == 1:
+            f = pv_fig(x, x, ""); f["rows"] = f["rows"][:1]; f["labels"] = [x]; f.pop("move", None); return f
+    m = _re.match(r"^Find [■▲]: (.+)$", p)
+    if m and ("■" in p or "▲" in p): return _test_pic("Find the missing number: " + m[1].replace("■", "☐").replace("▲", "☐"))
+    SOLW = {"cylinder": ("solid3", "cylinder"), "cone": ("solid3", "cone"), "cube": ("cube", None), "cuboid": ("cube", None), "die": ("cube", None), "dice": ("cube", None), "triangular prism": ("solid3", "prism"), "sphere": ("solid3", "sphere")}
+    def sol(k):
+        a, b = SOLW[k]
+        if a == "cube": return {"kind": "solid", "solid": "cuboid", "labels": {"a": "", "b": "", "c": ""}}
+        return dict({"kind": "solid3", "shape": b}, **({"n": 3} if b == "prism" else {}))
+    m = _re.search(r"(?:^|holds |are |of |There are )(\d) (wooden )?(cylinder|cone|cube|cuboid|triangular prism|dice)s?\b.*How many (?:flat (?:circle )?|square )?(?:faces|vertices|edges)", p)
+    if m and 2 <= int(m[1]) <= 5: return {"kind": "row", "items": [sol(m[3])] * int(m[1])}
+    m = _re.match(r"^An? (cone|cylinder|cube|cuboid|sphere|triangular prism) has how many", p)
+    if m: return sol(m[1])
+    m = _re.match(r"^In a Venn diagram, (\d+) (?:children )?are only in '([^']+)',? (\d+) (?:are )?only in '([^']+)' and (\d+) (?:are )?in the overlap", p)
+    if m: return {"kind": "venn", "sets": [m[2], m[4]], "a": [m[1]], "ab": [m[5]], "b": [m[3]]}
+    m = _re.match(r"^A bag has (\d+) (red|blue|green|yellow) and (\d+) (red|blue|green|yellow) counters", p)
+    if m and int(m[1]) + int(m[3]) <= 20: return {"kind": "bag", "counts": {m[2]: int(m[1]), m[4]: int(m[3])}}
+    m = _re.match(r"^A spinner has (\d+) equal sections and (\d+) of them are (\w+)", p)
+    if m and int(m[2]) < int(m[1]) <= 12: return {"kind": "spinner", "labels": [m[3][0].upper()] * int(m[2]) + [""] * (int(m[1]) - int(m[2]))}
+    m = _re.search(r"(\d+) (?:children )?chose (\w+) and (\d+) chose (\w+)", p) or _re.search(r"recorded (\d+) (\w+) days and (\d+) (\w+) days", p)
+    if m: v = [int(m[1]), int(m[3])]; st = 1 if max(v) <= 12 else 2 if max(v) <= 24 else 5; return {"kind": "barchart", "labels": [m[2], m[4]], "values": v, "ymax": -(-max(v) // st) * st, "step": st}
+    m = _re.match(r"^The frequency for (\w+) is (\d+)\. The frequency for (\w+) is (\d+) (less|more)", p)
+    if m: a, d = int(m[2]), int(m[4]); b = a - d if m[5] == "less" else a + d; return BARS([{"label": m[1], "segs": [S(m[2], a)], "total": ""}, {"label": m[3], "segs": [S("?", b, 1)], "total": ""}], note=f"{d} {m[5]}")
+    m = _re.match(r"^A net has a rectangle (\d+) cm by (\d+) cm", p)
+    if m: return RECT(m[1], m[2], " cm")
+    m = _re.match(r"^Three straws, each (\d+) cm long, make a triangle", p)
+    if m: return {"kind": "shape", "pts": tri_sides(1, 1, 1), "s": [f"{m[1]} cm"] * 3}
+    m = _re.match(r"^A rhombus has a side of (\d+) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [5.5, 3.7], [1.5, 3.7]], "s": [f"{m[1]} cm", "", "", ""]}
+    m = _re.match(r"^An isosceles triangle has two equal angles of (\d+)°\. Find the third", p) or _re.match(r"^A triangle has angles of (\d+)° and (\d+)°\. Find the third", p) or _re.match(r"^In a triangle two angles are (\d+)° and (\d+)°\. Find the third", p)
+    if m:
+        a = int(m[1]); b = int(m[2]) if m.lastindex and m.lastindex > 1 else a
+        if a + b < 170: return {"kind": "shape", "pts": tri_pts(a, b), "ang": [f"{a}°", f"{b}°", "?"]}
+    m = _re.match(r"^Two angles make a right angle\. One is (\d+)°", p)
+    if m and int(m[1]) < 90: return {"kind": "anglept", "angles": [int(m[1]), 90 - int(m[1])], "labels": [f"{m[1]}°", "?"]}
+    m = _re.match(r"^A reflex angle is (\d+)°\. What is the angle that makes it up to a full turn", p)
+    if m and 180 < int(m[1]) < 360: return {"kind": "anglept", "angles": [int(m[1]), 360 - int(m[1])], "labels": [f"{m[1]}°", "?"]}
+    m = _re.match(r"^A pen costs \$(\d+) and a pencil costs \$(\d+)\. \w+ buys (\d+) pens and \3 pencils", p)
+    if m: return {"kind": "areamodel", "side": [m[3]], "top": [f"${m[1]}", f"${m[2]}"], "cells": [["?", "?"]]}
+    m = _re.match(r"^Work out \((\d+) \+ (\d+)\) × (\d+)\.$", p)
+    if m: return {"kind": "areamodel", "side": [m[3]], "top": [m[1], m[2]], "cells": [["?", "?"]]}
+    m = _re.match(r"^A pencil is (\d+\.\d) cm long\. How long is it to the nearest centimetre", p)
+    if m: return _pic0({"prompt": f"{m[1]} to the nearest whole number?", "id": "t", "type": "num"})
+    m = _re.match(r"^(?:Put the data in order to find the median|Find the range of|Find the mean of): ?((?:\d+, )+\d+)\.?$", p)
+    if m: return _test_pic(f"Find the mean of {m[1]}.")
+    m = _re.match(r"^(?:Continue the sequence|What is the next number in the sequence):? ((?:−?\d+, ){3}−?\d+)", p)
+    if m:
+        v = [int(x.replace("−", "-")) for x in m[1].split(", ")]; d = v[1] - v[0]
+        if d and all(v[i + 1] - v[i] == d for i in range(3)) and max(map(abs, v)) <= 60:
+            lo, hi = min(v) - abs(d), max(v) + abs(d); st = 1 if hi - lo <= 24 else 5
+            return {"kind": "numline", "min": lo // st * st, "max": -(-hi // st) * st, "step": st, "hops": [{"from": v[i], "by": d, "label": ""} for i in range(3)]}
+    m = _re.match(r"^Triangle (\d+), (\d+), (\d+)(?: cm)?\?$", p)
+    if m:
+        a, b, c = sorted(map(int, m.groups()))[::-1]; u = " cm" if "cm" in p else ""
+        if a < b + c: return {"kind": "shape", "pts": tri_sides(a, b, c), "s": [f"{a}{u}", f"{b}{u}", f"{c}{u}"]}
+    m = _re.match(r"^Square side (\d+)( cm)?\?$", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [f"{m[1]}{m[2] or ''}", "", "", ""], "right": [0, 1, 2, 3]}
+    m = _re.match(r"^Rectangle (\d+) cm by \? cm, perimeter (\d+) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3], [0, 3]], "s": [f"{m[1]} cm", "?", "", ""], "right": [0, 1, 2, 3], "note": f"perimeter {m[2]} cm"}
+    m = _re.match(r"^A rectangle is twice as long as it is wide; width (\d+) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3], [0, 3]], "s": ["?", f"{m[1]} cm", "", ""], "right": [0, 1, 2, 3], "note": "length = 2 × width"}
+    m = _re.match(r"^Two (\d+) cm squares side by side make a rectangle", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [3, 0], [6, 0], [6, 3], [3, 3], [0, 3]], "s": [f"{m[1]} cm", f"{m[1]} cm", f"{m[1]} cm", "", "", ""], "note": "two squares"}
+    m = _re.match(r"^A (\d+) by \1 square with 1 corner square cut off", p)
+    if m: a = int(m[1]); return {"kind": "shape", "pts": [[0, 0], [a, 0], [a, a - 1], [a - 1, a - 1], [a - 1, a], [0, a]]}
+    m = _re.match(r"^A robot at \((\d+), (\d+)\):", p) or _re.match(r"^(?:Describe the route|Give two different routes) from \((\d+), (\d+)\) to \((\d+), (\d+)\)", p)
+    if m: return GRIDPTS([(int(m[1]), int(m[2]), f"({m[1]}, {m[2]})")] + ([(int(m[3]), int(m[4]), f"({m[3]}, {m[4]})")] if m.lastindex and m.lastindex > 2 else []))
+    m = _re.match(r"^Total sides: (\d) (triangle|square|pentagon|hexagon)s? and (\d) (triangle|square|pentagon|hexagon)s?\?$", p) or _re.match(r"^Total sides: an? (triangle|square|pentagon|hexagon), an? (triangle|square|pentagon|hexagon) and an? (triangle|square|pentagon|hexagon)\?$", p)
+    if m:
+        g = m.groups(); ks = [g[1]] * int(g[0]) + [g[3]] * int(g[2]) if g[0].isdigit() else list(g)
+        if len(ks) <= 4: return {"kind": "row", "items": [poly(k) for k in ks]}
+    m = _re.match(r"^Straws for (\d) separate cube models\?$", p)
+    if m and int(m[1]) <= 4: return {"kind": "row", "items": [sol("cube")] * int(m[1])}
+    m = _re.match(r"^(Quarter to|Quarter past|Half past) (\w+)(?: at night| in the (?:morning|evening|afternoon))?\?", p)
+    if m and m[2].lower() in _HOURS: h = _HOURS[m[2].lower()]; return {"kind": "clock", "h": (h - 1) % 12 or 12 if m[1] == "Quarter to" else h, "m": {"Quarter to": 45, "Quarter past": 15, "Half past": 30}[m[1]]}
+    m = _re.search(r"(?:starts|leaves|ends at) (\d\d):(\d\d)\b", p)
+    if m: return {"kind": "clock", "h": int(m[1]) % 12, "m": int(m[2])}
+    m = _re.match(r"^A (\d+) kg bag; (\d+) g used", p)
+    if m: return BARS([{"label": "", "segs": [S(f"{m[2]} g", int(m[2]), 1), S("?", int(m[1]) * 1000 - int(m[2]))], "total": f"{m[1]} kg"}])
+    m = _re.search(r"A spinner (?:has 4 equal colours|is half red, half blue)", p)
+    if m: return {"kind": "spinner", "labels": ["red", "blue", "green", "yellow"] if "4" in p else ["red", "blue"]}
+    m = _re.match(r"^Explain how to (?:work out|add|check|estimate|use the distributive law to work out) (.+?)\.$", p)
+    if m and not _re.search(r"[a-z]{4,}", m[1]): return _test_pic(f"Work out {m[1].split(' = ')[0]}.")
+    m = _re.match(r"^Explain how to find (\d+/\d+ of \d+|what to add to .+)\.$", p)
+    if m: return _test_pic(f"Find {m[1]}." if "/" in m[1] else f"What do you add to {m[1][15:].replace(' to make ', ' to make ')}?")
+    m = _re.match(r"^Explain how to round (\d+(?:\.\d+)?) to the nearest (\w+)\.$", p)
+    if m: return _pic0({"prompt": f"Round {m[1]} to the nearest {m[2]}", "id": "t", "type": "num"})
+    m = _re.match(r"^Explain how to find the (area|perimeter) of a (rectangle (\d+) cm by (\d+) cm|square with sides (\d+) cm)\.$", p)
+    if m: return RECT(m[3], m[4], " cm") if m[3] else _test_pic(f"A square has sides of {m[5]} cm. What is its perimeter?")
+    m = _re.match(r"^Explain why (\d+/\d+) is (?:bigger|smaller) than (\d+/\d+)\.$", p)
+    if m: return _test_pic(f"Which is bigger, {m[1]} or {m[2]}?")
+    m = _re.match(r"^Explain (?:how to describe the translation from|why) \((−?\d+), (−?\d+)\) (?:to|and) \((−?\d+), (−?\d+)\)", p)
+    if m: n2 = lambda t: int(t.replace("−", "-")); return GRIDPTS([(n2(m[1]), n2(m[2]), f"({m[1]}, {m[2]})"), (n2(m[3]), n2(m[4]), f"({m[3]}, {m[4]})")])
+    m = _re.match(r"^Explain how many (?:edges|faces|vertices) an? (cube|cuboid|cylinder|cone|triangular prism) has", p)
+    if m: return sol(m[1])
+    m = _re.match(r"^Explain how to write (\d{1,2}:\d\d [ap]\.m\.) in 24-hour time", p)
+    if m: return _test_pic(f"Write {m[1]} in 24-hour time.")
+    m = _re.match(r"^Explain why the film from (\d{1,2}):(\d\d) to (\d{1,2}):(\d\d) lasts", p)
+    if m: return _test_pic(f"A film starts at {m[1]}:{m[2]} and ends at {m[3]}:{m[4]}.")
+    def GROUPED(total, size, unit=""):
+        t, k = int(total), int(size)
+        if k * 2 >= t: return None
+        return BARS([{"label": f"groups of {k}", "segs": [S(str(k), k), S(str(k), k), S("…", t - 2 * k, 1)], "total": f"{t}{unit}"}])
+    m = _re.match(r"^(\d+) (?:sweets|apples|stickers|cards|pencils|biscuits|marbles|books|cakes|eggs)(?: are)? shared equally between (\d+) (?:children|friends|people|boxes|bags)", p)
+    if m and int(m[2]) <= 12: return SHARE(m[1], int(m[2]))
+    m = _re.match(r"^(\d+) (?:children|people|pupils|players) (?:get into|make) teams of (\d+)", p) or _re.match(r"^(\d+) \w+ (?:are put|are packed) into (?:pots|boxes|bags|packs) of (\d+)", p) or _re.match(r"^(\d+) people need tables\. Each table seats (\d+)", p)
+    if m: return GROUPED(m[1], m[2])
+    m = _re.match(r"^(?:Eggs|Muffins|Cakes|Pencils|Biscuits) are packed in (?:boxes|packs) of (\d+)\. How many full (?:boxes|packs) can be made from (\d+)", p)
+    if m: return GROUPED(m[2], m[1])
+    m = _re.match(r"^There are (\d+) (\w+) with (\d+) (\w+) (?:on|in) each", p)
+    if m and int(m[1]) <= 12: return GROUPS(int(m[1]), m[3])
+    m = _re.match(r"^A (?:shop|school|library|farm|baker) (?:had|has) (\d+) (\w+)\. (?:It|They) (?:sold|gave away|used|lent out) (\d+)", p)
+    if m: return PART(m[1], m[3], "−")
+    m = _re.match(r"^(\w+) takes (\d+) minutes and (\w+) takes (\d+) minutes\. How long", p)
+    if m: return BARS([{"label": "", "segs": [S(f"{m[1].lower()} {m[2]}", int(m[2])), S(f"{m[3]} {m[4]}", int(m[4]), 1)], "total": "? minutes"}])
+    m = _re.match(r"^A school buys (\d+) boxes of \w+\. Each box has (\d+)", p)
+    if m: return _pic0({"prompt": f"{m[1]} × {m[2]}?", "id": "t", "type": "num"})
+    m = _re.match(r"^(\d+) (\w+) cost (\d+) cents\. How much do (\d+) \2 cost", p)
+    if m and int(m[1]) <= 12 and int(m[4]) <= 12: return BARS([{"label": f"{m[1]} {m[2]}", "segs": [S("", 1)] * int(m[1]), "total": f"{m[3]} cents"}, {"label": f"{m[4]} {m[2]}", "segs": [S("", 1, 1)] * int(m[4]), "total": "?"}])
+    m = _re.match(r"^(\d+) children chose (\w+)\. (\d+) times as many chose (\w+)", p)
+    if m and int(m[3]) <= 6: return BARS([{"label": m[2], "segs": [S(m[1], 1)], "total": ""}, {"label": m[4], "segs": [S(m[1], 1, 1)] * int(m[3]), "total": "?"}])
+    m = _re.match(r"^An? (?:playground|garden|field|room|yard|pool|park) is (\d+) m by (\d+) m\.", p)
+    if m: return RECT(m[1], m[2], " m")
+    m = _re.match(r"^(\d) rectangles, each (\d+) cm by (\d+) cm", p)
+    if m and int(m[1]) <= 4: return {"kind": "row", "items": [RECT(m[2], m[3], " cm")] * int(m[1])}
+    m = _re.match(r"^(\d) circles, each of diameter (\d+) cm, are placed in a row", p)
+    if m and int(m[1]) <= 4: return {"kind": "row", "items": [{"kind": "circle", "d": m[2] + " cm"}] + [{"kind": "circle"}] * (int(m[1]) - 1)}
+    m = _re.match(r"^A round (?:table top|plate|clock|mat|pond) measures (\d+) (\w+) straight across", p)
+    if m: return {"kind": "circle", "d": f"{m[1]} {m[2]}"}
+    m = _re.match(r"^A door opens through (\d+)° and then another (\d+)°", p)
+    if m and int(m[1]) + int(m[2]) <= 180: return {"kind": "anglept", "angles": [int(m[1]), int(m[2])], "labels": [f"{m[1]}°", f"{m[2]}°"]}
+    m = _re.match(r"^A jug holds (\d+) ml\. How much is (\d)/(\d+) of the jug", p)
+    if m: return frac_of(int(m[2]), int(m[3]), m[1] + " ml")
+    m = _re.match(r"^A cube net is cut from card\. Each square has sides of (\d+) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [f"{m[1]} cm", "", "", ""], "right": [0, 1, 2, 3]}
+    m = _re.match(r"^A pyramid has a base with (\d) sides", p)
+    if m and 3 <= int(m[1]) <= 6: return {"kind": "solid3", "shape": "pyramid", "n": int(m[1])}
+    m = _re.match(r"^A (?:bag|box|jar) has (\d+) (red|blue|green|yellow) and (\d+) (red|blue|green|yellow) (?:counters|balls|cubes|pens|sweets|marbles)", p)
+    if m and int(m[1]) + int(m[3]) <= 20: return {"kind": "bag", "counts": {m[2]: int(m[1]), m[4]: int(m[3])}}
+    D = r"(\d+(?:\.\d+)?)"
+    m = _re.match(r"^Work out " + D + r" × " + D + r" × " + D + r"\.$", p)
+    if m: return {"kind": "solid", "solid": "cuboid", "labels": {"a": m[1], "b": m[2], "c": m[3]}}
+    m = _re.match(r"^Find the missing number: " + D + r" × ☐ = " + D + r"$", p)
+    if m: return {"kind": "areamodel", "side": [m[1]], "top": ["☐"], "cells": [[m[2]]]}
+    m = _re.match(r"^Find the missing number: (\d+)/(\d+) \+ ☐/\2 = 1$", p)
+    if m and int(m[1]) < int(m[2]) <= 12: return {"kind": "bars", "rows": frac_rows(int(m[1]), int(m[2]))}
+    m = _re.match(r"^A recipe uses (\d+) eggs? for every (\d+) g of flour\. How many grams of flour go with (\d+) eggs", p)
+    if m and int(m[3]) <= 10 and m[1] == "1": return BARS([{"label": "eggs", "segs": [S("1 egg", 1)] * int(m[3]), "total": ""}, {"label": "flour", "segs": [S(f"{m[2]} g", 1, 1)] + [S("", 1, 1)] * (int(m[3]) - 1), "total": "?"}])
+    m = _re.match(r"^(\d+) (\w+) cost \$(\d+(?:\.\d+)?)\. How (?:much do (\d+) \2 cost|many \2 can you buy with \$(\d+))", p)
+    if m and int(m[1]) <= 12:
+        if m[4] and int(m[4]) <= 12: return BARS([{"label": f"{m[1]} {m[2]}", "segs": [S("", 1)] * int(m[1]), "total": f"${m[3]}"}, {"label": f"{m[4]} {m[2]}", "segs": [S("", 1, 1)] * int(m[4]), "total": "?"}])
+        if m[5]: return BARS([{"label": f"{m[1]} {m[2]}", "segs": [S("", 1)] * int(m[1]), "total": f"${m[3]}"}], note=f"you have ${m[5]}")
+    m = _re.match(r"^Is (\d+)/(\d+) \+ (\d+)/(\d+) more or less than 1\?", p)
+    if m and int(m[2]) <= 12 and int(m[4]) <= 12: return {"kind": "bars", "rows": frac_rows(int(m[1]), int(m[2])) + frac_rows(int(m[3]), int(m[4]))}
+    m = _re.match(r"^After a translation of (\d+) (?:right|left|up|down), a point is at \((\d+), (\d+)\)", p)
+    if m: return GRIDPTS([(int(m[2]), int(m[3]), f"({m[2]}, {m[3]})")])
+    m = _re.match(r"^A jug holds (\d+) ml\. How many (\d+) ml glasses", p)
+    if m: return GROUPED(m[1], m[2], " ml")
+    m = _re.match(r"^A glass holds (\d+) ml\. How much do (\d+) glasses hold", p)
+    if m and int(m[2]) <= 12: return GROUPS(int(m[2]), m[1] + " ml")
+    m = _re.match(r"^A square has sides of (\d+(?:\.\d+)?) (cm|m)\. What is its area", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [f"{m[1]} {m[2]}", f"{m[1]} {m[2]}", "", ""], "right": [0, 1, 2, 3]}
+    m = _re.match(r"^A pattern has (\d+) (\w+) for every (\d+) (\w+)\. How many \4 are there when there are (\d+) \2", p)
+    if m and int(m[1]) + int(m[3]) <= 12: return BARS([{"label": m[2], "segs": [S("", 1, 0)] * int(m[1]), "total": ""}, {"label": m[4], "segs": [S("", 1, 1)] * int(m[3]), "total": ""}], note=f"{m[5]} {m[2]}")
+    m = _re.match(r"^Count in (\d+)s: (\d+), (\d+), (\d+), … What is the (\d+)(?:st|nd|rd|th) number", p)
+    if m and int(m[5]) <= 12: f = hop_line(int(m[2]), int(m[1]), f"+{m[1]}", 2); return f
+    m = _re.match(r"^(?:Garden|Field|Room|Rug|Playground|Lawn|Wall|Pool|Patio|Floor) (\d+(?:\.\d+)?) (m|cm) by (\d+(?:\.\d+)?)(?: m| cm)?\b", p)
+    if m: return RECT(m[1], m[3], " " + m[2])
+    m = _re.match(r"^Isosceles(?: triangle)?:? base angles (\d+)°", p)
+    if m and int(m[1]) < 90: a = int(m[1]); return {"kind": "shape", "pts": tri_pts(a, a), "ang": [f"{a}°", f"{a}°", "?"]}
+    m = _re.match(r"^Square \((−?\d+), (−?\d+)\), \((−?\d+), (−?\d+)\), \((−?\d+), (−?\d+)\)\. Fourth", p)
+    if m: v = [n(x) for x in m.groups()]; return GRIDPTS([(v[0], v[1], ""), (v[2], v[3], ""), (v[4], v[5], "")])
+    m = _re.match(r"^(?:Temperatures: |The number halfway between )(−?\d+)(?: °C)? and (−?\d+)", p)
+    if m and abs(n(m[2]) - n(m[1])) <= 40: a, b = sorted([n(m[1]), n(m[2])]); f = hop_line(a, b - a, ""); return f
+    m = _re.match(r"^Temperature (−?\d+) °C (falls|rises) (\d+) degrees", p)
+    if m: return {"kind": "thermometer", "min": -20, "max": 40, "value": n(m[1]), "major": 10, "minor": 2}
+    m = _re.match(r"^(\d+) (?:less|more) than (−\d+)\?$", p)
+    if m: return hop_line(n(m[2]), -int(m[1]) if "less" in p else int(m[1]), ("−" if "less" in p else "+") + m[1])
+    m = _re.search(r"(?:cubes fit in a box|A tank) (\d+) × (\d+) × (\d+)", p)
+    if m: return {"kind": "solid", "solid": "cuboid", "labels": {"a": m[1], "b": m[2], "c": m[3]}}
+    m = _re.match(r"^Two (\d+) (cm|m) planks end to end", p)
+    if m: return BARS([{"label": "", "segs": [S(f"{m[1]} {m[2]}", 1), S(f"{m[1]} {m[2]}", 1, 1)], "total": "?"}])
+    m = _re.match(r"^(\d+) (ml|g|kg|cm|m|l) \+ (\d+) \2(?: \(\w+\))?\?$", p)
+    if m: return BARS([{"label": "", "segs": [S(f"{m[1]} {m[2]}", int(m[1])), S(f"{m[3]} {m[2]}", int(m[3]), 1)], "total": "?"}])
+    m = _re.match(r"^A toy is \$(\d+(?:\.\d\d)?)\. \w+ has \$(\d+(?:\.\d\d)?)\. How much more", p)
+    if m and float(m[2]) < float(m[1]): return BARS([{"label": "", "segs": [S(f"${m[2]}", float(m[2]), 1), S("?", float(m[1]) - float(m[2]))], "total": f"${m[1]}"}])
+    m = _re.match(r"^(\d+) (\w+) : (\d+) (\w+), (\d+) \w+\.", p) or _re.match(r"^(\d+) (\w+) for every (\d+) (\w+)\.", p)
+    if m and int(m[1]) + int(m[3]) <= 12:
+        return BARS([{"label": m[2], "segs": [S("", 1, 0)] * int(m[1]), "total": ""}, {"label": m[4], "segs": [S("", 1, 1)] * int(m[3]), "total": ""}], note=(f"{m[5]} in total" if m.lastindex >= 5 and m[5] else None))
+    m = _re.search(r"(\d)/(\d) (?:km|litre|l|kg|m) then (\d)/(\d) (?:km|litre|l|kg|m)", p) or _re.search(r"holds (\d)/(\d) litre\. (\d)/(\d) litre is poured", p)
+    if m: return {"kind": "bars", "rows": frac_rows(int(m[1]), int(m[2])) + frac_rows(int(m[3]), int(m[4]))}
+    m = _re.match(r"^(Three|Four|Two|Five) equal angles (?:on a (?:straight )?line|around a point)\. Each\?", p)
+    if m:
+        k = {"Two": 2, "Three": 3, "Four": 4, "Five": 5}[m[1]]; tot = 180 if "line" in p else 360
+        return {"kind": "anglept", "angles": [tot / k] * k, "labels": ["?"] * k}
+    m = _re.match(r"^A battery is (\d+)% full", p)
+    if m: a = int(m[1]); return BARS([{"label": "", "segs": [S(f"{a}%", a, 1), S("?", 100 - a)], "total": "100%"}])
     for pat, rep in _TEST:
         if _re.match(pat, p):
             q2 = _re.sub(pat, rep, p).replace("  ", " ")
@@ -839,4 +1165,7 @@ def _test_pic(p):
 
 
 def pic(q):
-    return _pic0(q) or _test_pic(q["prompt"].strip())
+    p = q["prompt"].replace("* Advanced. ", "").strip()
+    r = _pic0(q) or _test_pic(p)
+    if not r and _re.match(r"^[\d−(][\d−+×÷ ().]*\?$", p): r = _test_pic("Work out " + p[:-1] + ".")   # practice "2 − 5?" = test "Work out 2 − 5."
+    return r
