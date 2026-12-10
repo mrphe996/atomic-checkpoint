@@ -816,4 +816,30 @@
     return { svg: W(s), a: {} };
   };
 
+  /* ---------------- Stage 7 Unit 10 Forces (Dec 2026) ---------------- */
+  // an orbit: o.centre {t, r, c}, o.body {t, r, c}; o.pull true draws the pull of gravity towards the centre; o.path 'circle' (default)
+  F.sciOrbit = (o = {}) => {
+    const C0 = Object.assign({ t: 'Earth', r: 42, c: '#3A7BD5' }, o.centre || {}), B = Object.assign({ t: 'Moon', r: 14, c: '#B0BEC5' }, o.body || {}), cx = 200, cy = 160, R = 120, a = -0.6, bx = cx + R * Math.cos(a), by = cy + R * Math.sin(a);
+    let s = `<ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${R}" fill="none" stroke="#9FB3CC" stroke-width="2" stroke-dasharray="6 6"/><circle cx="${cx}" cy="${cy}" r="${C0.r}" fill="${C0.c}" stroke="${INK}" stroke-width="2"/>` + T(cx, cy + C0.r + 18, C0.t, { size: 13, bold: true });
+    s += `<circle cx="${bx}" cy="${by}" r="${B.r}" fill="${B.c}" stroke="${INK}" stroke-width="2"/>` + T(bx + B.r + 8, by - B.r - 4, B.t, { size: 13, bold: true, anchor: 'start' });
+    const id = 'or' + Math.random().toString(36).slice(2, 6); s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${RED}"/></marker></defs>`;
+    if (o.pull) { const ux = (cx - bx) / R, uy = (cy - by) / R; s += `<line x1="${bx + ux * (B.r + 2)}" y1="${by + uy * (B.r + 2)}" x2="${bx + ux * 58}" y2="${by + uy * 58}" stroke="${RED}" stroke-width="3" marker-end="url(#${id})"/>` + T(bx + ux * 30 + uy * 16, by + uy * 30 - ux * 16 + 4, o.pull === true ? 'gravity' : o.pull, { size: 12, fill: RED, bold: true, anchor: uy > 0 ? 'start' : 'end' }); }
+    if (o.move) { const tx = -Math.sin(a), ty = Math.cos(a); s += `<line x1="${bx}" y1="${by}" x2="${bx - tx * 70}" y2="${by - ty * 70}" stroke="${DGREEN}" stroke-width="3" marker-end="url(#${id})"/>`; }
+    if (o.note) s += T(240, 306, o.note, { size: 12, fill: GREY });
+    return { svg: W(s), a: {} };
+  };
+  // a skydiver, parachute open or closed, with up and down force arrows: o.open, o.up {t, n}, o.down {t, n} (n: relative length 1–5)
+  F.sciChute = (o = {}) => {
+    const x = 240, y = o.open ? 190 : 150;
+    let s = '';
+    if (o.open) s += `<path d="M150 90 C150 20 330 20 330 90 Q300 80 285 90 Q262 80 240 90 Q218 80 195 90 Q180 80 150 90Z" fill="#F08A4B" stroke="${INK}" stroke-width="2"/><path d="M150 90 L232 170 M195 90 L236 170 M285 90 L244 170 M330 90 L248 170" stroke="${INK}" stroke-width="1.4"/>`;
+    s += `<circle cx="${x}" cy="${y - 22}" r="10" fill="#FFD8B5" stroke="${INK}" stroke-width="2"/><rect x="${x - 10}" y="${y - 12}" width="20" height="30" rx="6" fill="#3B7DD8" stroke="${INK}" stroke-width="2"/>`;
+    s += o.open ? `<path d="M${x - 6} ${y + 18} L${x - 10} ${y + 44} M${x + 6} ${y + 18} L${x + 10} ${y + 44} M${x - 10} ${y - 8} L${x - 22} ${y + 8} M${x + 10} ${y - 8} L${x + 22} ${y + 8}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`
+      : `<path d="M${x - 6} ${y + 18} L${x - 24} ${y + 36} M${x + 6} ${y + 18} L${x + 24} ${y + 36} M${x - 10} ${y - 8} L${x - 36} ${y - 20} M${x + 10} ${y - 8} L${x + 36} ${y - 20}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+    const id = 'ch' + Math.random().toString(36).slice(2, 6); s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="context-stroke"/></marker></defs>`;
+    if (o.down) { const L = 20 + (o.down.n || 3) * 16; s += `<line x1="${x + 60}" y1="${y}" x2="${x + 60}" y2="${y + L}" stroke="${RED}" stroke-width="4" marker-end="url(#${id})"/>` + T(x + 72, y + L / 2 + 4, o.down.t || '', { size: 13, bold: true, anchor: 'start', fill: RED }); }
+    if (o.up) { const L = 20 + (o.up.n || 3) * 16; s += `<line x1="${x - 60}" y1="${y}" x2="${x - 60}" y2="${y - L}" stroke="${BLUE}" stroke-width="4" marker-end="url(#${id})"/>` + T(x - 72, y - L / 2 + 4, o.up.t || '', { size: 13, bold: true, anchor: 'end', fill: BLUE }); }
+    return { svg: W(s), a: {} };
+  };
+
 })();
