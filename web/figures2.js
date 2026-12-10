@@ -196,9 +196,10 @@
     return { svg: W(s), a: {} };
   };
   // pH colour chart with an arrow at a value
+  // pH colour chart; o.marks [{ph, label}]; o.plain: no 'strong acid / neutral / strong alkali' words
   F.phchart = (o) => {
     const cols = ['#E52521', '#EE4B2B', '#F47C2C', '#F8A531', '#FBCB3A', '#F2E44A', '#A9D243', '#4CB848', '#2EA67A', '#2394B5', '#2B6CB0', '#3C4FA3', '#4B3A8F', '#5B2D82', '#4A1F6E'];
-    let s = cols.map((c, i) => `<rect x="${15 + i * 30}" y="120" width="30" height="60" fill="${c}"/>` + T(30 + i * 30, 200, i, { size: 12 })).join('') + T(60, 100, 'strong acid', { size: 12 }) + T(240, 100, 'neutral', { size: 12 }) + T(420, 100, 'strong alkali', { size: 12 });
+    let s = cols.map((c, i) => `<rect x="${15 + i * 30}" y="120" width="30" height="60" fill="${c}"/>` + T(30 + i * 30, 200, i, { size: 12 })).join('') + (o.plain ? '' : T(60, 100, 'strong acid', { size: 12 }) + T(240, 100, 'neutral', { size: 12 }) + T(420, 100, 'strong alkali', { size: 12 }));
     (o.marks || []).forEach(m => { const x = 30 + m.ph * 30; s += L(x, 270, x, 212, { w: 2.5, m: 'ph' + uid }) + T(x, 290, m.label, { bold: true }); });
     return { svg: W(arrowDef('ph' + (uid)) + s), a: {} };
   };

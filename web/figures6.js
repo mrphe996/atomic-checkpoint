@@ -745,4 +745,40 @@
     return { svg: W(s + T(161, 312, '°C', { size: 12, fill: GREY })), a: {} };
   };
 
+  /* ---------------- Stage 7 Unit 8 Acids and alkalis (Dec 2026) ---------------- */
+  // litmus papers dipped in a liquid: o.strips = [{from: 'red'|'blue', to: 'red'|'blue'|'?'}] (to omitted = unchanged); o.liquid caption
+  F.sciLitmus = (o = {}) => {
+    const col = { red: '#E0574F', blue: '#4F7FD9', '?': '#fff' }, S = o.strips || [{ from: 'blue', to: '?' }, { from: 'red', to: '?' }], n = S.length, gap = 300 / n;
+    let s = `<path d="M70 150 v100 q0 16 16 16 h188 q16 0 16 -16 v-100" fill="#EAF4FF" stroke="${GREY}" stroke-width="3"/><path d="M72 170 h216" stroke="#9BC5F2" stroke-width="2"/>` + T(180, 290, o.liquid || 'the liquid', { size: 13, bold: true });
+    S.forEach((p, i) => { const x = 90 + gap * i + gap / 2 - 18, to = p.to || p.from;
+      s += `<rect x="${x}" y="40" width="36" height="120" rx="3" fill="${col[p.from]}" stroke="${INK}" stroke-width="1.5"/><rect x="${x}" y="160" width="36" height="70" fill="${col[to]}" stroke="${INK}" stroke-width="1.5"/>` + (to === '?' ? T(x + 18, 200, '?', { size: 22, bold: true }) : '') + T(x + 18, 30, `${p.from} litmus`, { size: 12, bold: true }); });
+    s += T(400, 120, 'dry part:', { size: 12, fill: GREY }) + T(400, 136, 'the colour before', { size: 12, fill: GREY }) + T(400, 196, 'wet part:', { size: 12, fill: GREY }) + T(400, 212, 'the colour after', { size: 12, fill: GREY });
+    return { svg: W(s), a: {} };
+  };
+  // gas tests: o.test 'limewater' (gas bubbled through limewater; o.milky true/false/undefined = clear) | 'splint' (lighted splint at the mouth of a tube; o.pop shows 'pop!') | 'glowing' (glowing splint)
+  F.sciGasTest = (o = {}) => {
+    let s = `<path d="M60 70 v150 q0 18 18 18 q18 0 18 -18 v-150" fill="#fff" stroke="${GREY}" stroke-width="3"/><path d="M62 170 v50 q0 16 16 16 q16 0 16 -16 v-50Z" fill="#DCEBFA"/>` + [0, 1, 2].map(i => `<circle cx="${70 + i * 8}" cy="${190 + i * 12}" r="3" fill="#fff" stroke="${GREY}"/>`).join('');
+    if (o.test === 'limewater') {
+      s += `<path d="M78 60 V40 H300 V228" fill="none" stroke="${GREY}" stroke-width="5"/><rect x="66" y="56" width="24" height="16" fill="#8D6E63"/>`;
+      s += `<path d="M270 110 v120 q0 18 18 18 h24 q18 0 18 -18 v-120" fill="#fff" stroke="${GREY}" stroke-width="3"/><path d="M272 160 v70 q0 16 16 16 h24 q16 0 16 -16 v-70Z" fill="${o.milky ? '#F2F2EE' : '#EAF6FF'}" stroke="${o.milky ? '#BDBDBD' : 'none'}"/>`;
+      s += T(300, 280, 'limewater', { size: 13, bold: true }) + (o.milky == null ? '' : T(300, 300, o.milky ? 'turns milky' : 'stays clear', { size: 12, fill: GREY }));
+    } else {
+      const glow = o.test === 'glowing';
+      s += `<path d="M110 30 L210 70" stroke="#C9A66B" stroke-width="6" stroke-linecap="round"/>` + (glow ? `<circle cx="104" cy="28" r="6" fill="#F08A4B"/>` : `<path d="M100 26 C92 8 112 4 108 -6 C122 8 120 24 104 32Z" fill="#F3BF69" stroke="#F08A4B" stroke-width="1.5" transform="translate(0 14)"/>`);
+      s += T(250, 70, glow ? 'a glowing splint' : 'a lighted splint', { size: 13, bold: true, anchor: 'start' }) + (o.pop ? T(160, 120, 'pop!', { size: 20, bold: true, fill: RED }) : '');
+    }
+    s += T(78, 290, o.tube || 'gas from the reaction', { size: 12, bold: true });
+    return { svg: W(s), a: {} };
+  };
+  // a burette over a conical flask (titration): o.reading (cm³ text), o.colour of the flask liquid, o.flask caption
+  F.sciBurette = (o = {}) => {
+    let s = `<rect x="120" y="290" width="240" height="10" fill="${GREY}"/><rect x="146" y="20" width="10" height="270" fill="${GREY}"/><path d="M151 80 H222" stroke="${GREY}" stroke-width="6"/>`;
+    s += `<rect x="226" y="14" width="28" height="186" rx="3" fill="#F4FAFF" stroke="${INK}" stroke-width="2"/><rect x="228" y="40" width="24" height="158" fill="#DCEBFA"/>`;
+    for (let i = 0; i <= 10; i++) s += `<path d="M226 ${30 + i * 16} h${i % 5 ? 8 : 14}" stroke="${INK}" stroke-width="1.2"/>`;
+    s += `<path d="M234 200 h12 v14 h-12Z" fill="${GREY}"/><path d="M220 207 h40" stroke="${INK}" stroke-width="4"/><path d="M240 214 v22" stroke="${INK}" stroke-width="2"/>`;
+    s += `<path d="M228 236 v14 L190 286 h100 L252 250 v-14" fill="#fff" stroke="${GREY}" stroke-width="3"/><path d="M200 274 L192 286 h96 L280 274Z" fill="${o.colour || '#CFE3F7'}"/>`;
+    s += T(300, 60, 'burette', { size: 13, bold: true, anchor: 'start' }) + (o.reading ? T(300, 80, o.reading, { size: 12, anchor: 'start', fill: GREY }) : '') + T(300, 268, o.flask || 'conical flask', { size: 13, bold: true, anchor: 'start' });
+    return { svg: W(s), a: {} };
+  };
+
 })();
