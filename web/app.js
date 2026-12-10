@@ -381,6 +381,15 @@
     document.getElementById('wrap').classList.add('landing');
     Backend.announcements().then(list => { const mm = $main(); if (!mm) return; (list || []).filter(x => x.audience === 'all' || Number(x.audience) === Core.STAGE).slice(0, 3).reverse()
       .forEach(x => mm.prepend(el('div', { class: 'banner ' + (x.level === 'warn' ? 'adv' : 'info') + ' announce', role: 'status' }, el('b', {}, x.title + (x.body ? ' ' : '')), x.body || ''))); }).catch(() => { });
+    // a bank transfer reported and not yet confirmed: tell the family it is being checked
+    // and once it is confirmed, open the courses on this screen without signing in again (checked again every minute while waiting)
+    const payCheck = () => { if (isGuest() || !st) return; const me = st.id; Backend.reports().then(async rs => { const mine = (rs || []).filter(x => x.kind === 'billing' && /^VietQR: /.test(x.message || '') && (x.learner_id || x.learnerId) === me);
+      const keys = x => ((String(x.message).match(/^VietQR: CAMDAY \w+((?: \d{1,2})+)/) || [])[1] || '').trim().split(' ').map(Number).filter(Boolean);
+      if (mine.some(x => x.status === 'fixed' && keys(x).some(g => !Core.enrolled(g)))) { await Core.refreshEnrolments(); toast('Khoá học đã được mở! / Your course is open.'); confetti(); return; }
+      const r = mine.find(x => x.status === 'open'), mm = $main(); if (!r || !mm || location.hash !== '#home') return;
+      if (!mm.querySelector('#payWait')) mm.prepend(el('div', { class: 'banner info', id: 'payWait', role: 'status' }, el('b', {}, 'Đang kiểm tra chuyển khoản. '), `Bạn đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Camday sẽ mở khoá học khi tiền về (thường trong vài giờ). / We are checking your bank transfer.`));
+      setTimeout(() => { if (document.getElementById('payWait')) payCheck(); }, 60000); }).catch(() => { }); };
+    payCheck();
     const started = Object.keys(st.video).length || Object.keys(st.items).length;
     const nx = Core.nextActivity(st);
     const resume = () => {

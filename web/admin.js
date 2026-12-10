@@ -52,10 +52,12 @@
 
     /* ---------- overview ---------- */
     async function overview() {
-      const o = await B().overview();
-      const enr = o.enrolments || {}, roles = o.by_role || {};
+      const [o, reps] = await Promise.all([B().overview(), Backend.reports().catch(() => [])]);
+      const enr = o.enrolments || {}, roles = o.by_role || {}, waiting = (reps || []).filter(x => x.kind === 'billing' && x.status === 'open' && /^VietQR: /.test(x.message || '')).length;
       const maxD = Math.max(1, ...(o.signups_14d || []).map(d => d.n));
       return [
+        waiting ? el('div', { class: 'banner adv', id: 'adPayWait', role: 'status' }, el('b', {}, `${waiting} chuyển khoản đang chờ xác nhận. `), 'Đối chiếu với tài khoản ngân hàng rồi mở khoá học. ',
+          el('button', { class: 'btn small primary', type: 'button', onclick: () => { A.tab = 'reports'; render(); } }, 'Xem')) : null,
         el('div', { class: 'adstats' }, stat(o.accounts, `accounts · ${roles.student || 0} students · ${roles.parent || 0} parents · ${(roles.marker || 0) + (roles.admin || 0)} staff`, null),
           stat(o.learners, `learners · ${o.testers} testers`), stat(o.active_7d, `active learners (7 days) · ${o.active_30d} in 30 days`), stat(o.attempts_7d, `tests submitted (7 days) · ${o.attempts_total} total`),
           stat(o.pending_marking, 'waiting to be marked', '#staff'), stat(o.open_reports, 'open question reports'), stat(o.certificates, 'certificates issued'), stat(o.disabled, 'accounts switched off'),
@@ -290,7 +292,8 @@
 
     /* ---------- reports ---------- */
     async function reports() {
-      const r = await Backend.reports();
+      const pay = x => x.kind === 'billing' && x.status === 'open' ? 0 : 1;   // bank transfers waiting for the admin come first
+      const r = (await Backend.reports()).slice().sort((a, b) => pay(a) - pay(b));
       if (!r.length) return el('p', { class: 'muted' }, 'No reports from learners yet.');
       return table(['Date', 'Kind', 'Unit', 'Question', 'Message', 'Status'], r.map(x => { const s = el('select', {}, ...['open', 'fixed', 'closed'].map(v => el('option', { value: v, selected: x.status === v }, v)));
         s.onchange = () => busy(() => B().setReport(x.id, s.value), 'Report updated');
