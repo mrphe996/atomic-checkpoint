@@ -208,3 +208,115 @@ NOTES[(11, "11.2")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): ratio bar models (equal boxes for each part, the given amount noted, nothing filled in),
+# double number lines for direct proportion, and equal shares of the same total for inverse proportion ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+_NAMES = ["first", "second", "third", "fourth"]
+
+
+def RATIO(parts, note, names=None):
+    names = names or _NAMES
+    return {"kind": "bars", "rows": [{"label": f"{names[i]} ({k})", "segs": [{"t": "", "w": 1, **({"c": i} if i else {})}] * k} for i, k in enumerate(parts)], "note": note}
+
+
+def DNL(a, b, c, names, d="?"):
+    """a ↔ b, c ↔ d on a double number line"""
+    mx = max(float(a), float(c)) * 1.15
+    return {"kind": "dnl", "max": mx, "top": [[0, "0"], [float(a), str(b)], [float(c), d]], "bot": [[0, "0"], [float(a), f"{a} {names[1]}"], [float(c), f"{c} {names[1]}"]], "names": [names[0], ""]}
+
+
+def INV(n1, t1, n2, who, unit):
+    """n1 groups each doing t1 make the same total as n2 groups doing ?"""
+    if n1 > 10 or n2 > 10: return None
+    return {"kind": "bars", "rows": [{"label": f"{n1} {who}", "segs": [{"t": f"{t1} {unit}", "w": 1}] * n1}, {"label": f"{n2} {who}", "segs": [{"t": "?", "w": n1 / n2, "c": 1}] * n2}], "note": "the same total each time"}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^(?:Ratio|Share \d+ in) (\d+(?: : \d+)+)[,.]? ?(.*?)\. (\w+)(?: \(\$\))?\?$", p) or _re.match(r"^Share (\d+) in ([\d : ]+)\. (\w+)\?$", p)
+    if m:
+        if p.startswith("Share"):
+            mm = _re.match(r"^Share (\d+) in ([\d : ]+)\.", p); parts = [int(x) for x in mm[2].split(":")]; return RATIO(parts, f"total {mm[1]}")
+        parts = [int(x) for x in m[1].split(":")]
+        if sum(parts) <= 20: return RATIO(parts, m[2])
+    m = _re.match(r"^Ratio (\d+) : (\d+)\. The larger share is \$(\d+) more", p)
+    if m: return RATIO([int(m[1]), int(m[2])], f"difference ${m[3]}")
+    m = _re.match(r"^Angles of a quadrilateral in the ratio ([\d : ]+)\.", p)
+    if m: return RATIO([int(x) for x in m[1].split(":")], "total 360°")
+    m = _re.match(r"^Profit shared (\d+) : (\d+)\. The larger share is \$(\d+)", p)
+    if m: return RATIO([int(m[1]), int(m[2])], f"larger share ${m[3]}")
+    m = _re.match(r"^Squash : water = (\d+) : (\d+)\. Squash in ([\d.]+) L", p)
+    if m: return RATIO([int(m[1]), int(m[2])], f"total {m[3]} L", ["squash", "water"])
+    m = _re.match(r"^Map 1 : ([\d ]+)\. (\d+) cm = \? (k?m)$", p)
+    if m: return DNL(1, f"{m[1]} cm", int(m[2]), ["real", "cm on the map"])
+    m = _re.match(r"^(\d+) (pens|kg) cost \$([\d.]+)\. (?:Cost of )?(\d+)(?: kg)?(?: \(\$\))?\?$", p)
+    if m: return DNL(m[1], f"${m[3]}", m[4], ["cost", m[2]])
+    m = _re.match(r"^A car uses (\d+) L per (\d+) km\. Fuel for (\d+) km", p)
+    if m: return DNL(m[2], f"{m[1]} L", m[3], ["fuel", "km"])
+    m = _re.match(r"^y ∝ x; y = ([\d.]+) when x = ([\d.]+)\. y when x = ([\d.]+)\?$", p)
+    if m: return DNL(m[2], m[1], m[3], ["y", ""])
+    m = _re.match(r"^(\d+) (workers|people|machines|taps) (?:take|make an order in|fill a tank in) (\d+) (hours|days|h|min)\.(?: How many machines for \d+ h| Time with)? ?(\d+)?", p)
+    if m and m[5]: return INV(int(m[1]), m[3], int(m[5]), m[2], m[4])
+    m = _re.match(r"^(\d+) (workers|people) take (\d+) (hours|days)\. (\d+) \2\?$", p)
+    if m: return INV(int(m[1]), m[3], int(m[5]), m[2], m[4])
+    m = _re.match(r"^Food for (\d+) people lasts (\d+) days\. (\d+) people\?$", p)
+    if m: return {"kind": "bars", "rows": [{"label": f"{m[1]} people", "segs": [{"t": f"{m[2]} days", "w": int(m[2])}]}, {"label": f"{m[3]} people", "segs": [{"t": "? days", "w": int(m[2]), "c": 1}]}], "note": "the same amount of food"}
+    m = _re.match(r"^(?:At |A journey takes )?(\d+) (?:km/h a trip takes|min at|h at) (\d+) (h|km/h)\.? (?:At |Time at )?(\d+) km/h", p)
+    if m:
+        a, b = (m[1], m[2]) if "takes" in p and "At" in p else (m[2], m[1])
+        return {"kind": "bars", "rows": [{"label": f"{a} km/h", "segs": [{"t": f"{b} {'h' if 'h' in m[3] and 'min' not in p else 'min'}", "w": 4}]}, {"label": f"{m[4]} km/h", "segs": [{"t": "?", "w": 4, "c": 1}]}], "note": "the same distance"}
+    m = _re.match(r"^xy (?:is constant|= (\d+)); x = (\d+)(?:, y = (\d+))?\.", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3], [0, 3]], "s": [f"x = {m[2]}", f"y = {m[3]}" if m[3] else "y = ?", "", ""], "right": [0, 1, 2, 3], "note": f"area xy = {m[1] or 'the same'}"}
+    return None
+
+
+add_figs(NOTES, {
+    "m9u11s1p02": {"kind": "bars", "rows": [{"label": "red", "segs": [{"t": "", "w": 1}] * 2}, {"label": "blue", "segs": [{"t": "", "w": 1, "c": 1}] * 3}], "note": "30 counters; then 6 red are removed"},
+    "m9u11s1p05": DNL(1, "43 cm", 4.3, ["real", "m"]), "m9u11s1p06": {"kind": "bars", "rows": [{"label": "a : b", "segs": [{"t": "3", "w": 3}, {"t": "5", "w": 5, "c": 1}]}, {"label": "b : c", "segs": [{"t": "2", "w": 2, "c": 1}, {"t": "3", "w": 3, "c": 2}]}], "note": "a = 12"},
+    "m9u11s1p08": {"kind": "sciCards", "cards": [{"icon": "", "t": "gear A: 36 teeth"}, {"icon": "", "t": "gear B: 12 teeth"}]},
+    "m9u11s1a01": RATIO([4, 5], "after 6 girls leave: 1 : 1", ["boys", "girls"]), "m9u11s1a02": RATIO([3, 7], "total $x"),
+    "m9u11s1p04": RATIO([2, 5, 9], "middle share $75"), "m9u11s2p02": INV(4, "$150", 6, "people", ""), "m9u11s2r05": INV(2, "6 h", 3, "taps", ""),
+    "m9u11s2a01": INV(5, 12, 8, "workers", "days"), "m9u11s2m02": INV(3, 4, 6, "people", "days"), "m9u11s2m01": DNL(2, "$5", 6, ["cost", "kg"]),
+    "m9u11s2p03": {"kind": "coord", "x": [0, 6], "y": [0, 32], "points": [{"x": 2, "y": 30}, {"x": 4, "y": 15}, {"x": 5, "y": 12}]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    m = _re.search(r"(\d+) (tickets|notebooks|pens) cost \$([\d.]+)\.? (?:Find the cost of|How much do) (\d+)", p)
+    if m: return DNL(m[1], f"${m[3]}", m[4], ["cost", m[2]])
+    m = _re.search(r"recipe for (\d+) people uses (\d+) g of (\w+)\. How much .* for (\d+) people", p)
+    if m: return DNL(m[1], f"{m[2]} g", m[4], [m[3], "people"])
+    m = _re.search(r"y is directly proportional to x\. When x = (\d+), y = (\d+)\. Find y when x = (\d+)", p)
+    if m: return DNL(m[1], m[2], m[3], ["y", ""])
+    m = _re.search(r"(\d+) (builders|workers|machines) take (\d+) (days|hours) to .*?(\d+) \2", p)
+    if m: return INV(int(m[1]), m[3], int(m[5]), m[2], m[4])
+    m = _re.search(r"journey takes (\d+) hours at (\d+) km/h\. How many minutes .* at (\d+) km/h", p)
+    if m: return {"kind": "bars", "rows": [{"label": f"{m[2]} km/h", "segs": [{"t": f"{m[1]} h", "w": 4}]}, {"label": f"{m[3]} km/h", "segs": [{"t": "?", "w": 4, "c": 1}]}], "note": "the same distance"}
+    m = _re.search(r"scale 1 : ([\d ]+)\. Two towns are (\d+) cm apart", p)
+    if m: return DNL(1, f"{m[1]} cm", int(m[2]), ["real", "cm on the map"])
+    m = _re.search(r"([a-z]+) : ([a-z]+) = (\d+) : (\d+)\. How much \2 .* with (\d+) litres of \1", p)
+    if m: return RATIO([int(m[3]), int(m[4])], f"{m[1]}: {m[5]} litres", [m[1], m[2]])
+    m = _re.search(r"ratio of (\w+) to (\w+) is (\d+) : (\d+)\. There are (\d+) \1", p)
+    if m: return RATIO([int(m[3]), int(m[4])], f"{m[5]} {m[1]}", [m[1], m[2]])
+    m = _re.search(r"Share (\d+) m in the ratio (\d+) : (\d+)", p)
+    if m: return RATIO([int(m[2]), int(m[3])], f"total {m[1]} m")
+    m = _re.search(r"\$(\d+) is shared between (\w+) and (\w+) in the ratio (\d+) : (\d+)", p)
+    if m: return RATIO([int(m[4]), int(m[5])], f"total ${m[1]}", [m[2], m[3]])
+    m = _re.search(r"ratio (\d+) : (\d+)\. There is (\d+) ml more", p)
+    if m: return RATIO([int(m[1]), int(m[2])], f"difference {m[3]} ml", ["red", "white"])
+    m = _re.search(r"share \$(\d+) in the ratio (\d+) : (\d+) : (\d+)", p)
+    if m: return RATIO([int(m[2]), int(m[3]), int(m[4])], f"total ${m[1]}")
+    m = _re.search(r"ratio of x : y is (\d+) : (\d+)\. If y = (\d+)", p)
+    if m: return RATIO([int(m[1]), int(m[2])], f"y = {m[3]}", ["x", "y"])
+    m = _re.search(r"Mix A is juice : water = (\d+) : (\d+)\. Mix B is juice : water = (\d+) : (\d+)", p)
+    if m: return {"kind": "bars", "rows": [{"label": "mix A", "segs": [{"t": "juice", "w": int(m[1])}, {"t": "water", "w": int(m[2]), "c": 1}]}, {"label": "mix B", "segs": [{"t": "juice", "w": int(m[3])}, {"t": "water", "w": int(m[4]), "c": 1}]}]}
+    m = _re.search(r"(\d+) workers paint a fence in (\d+) hours\. Explain why (\d+) workers", p)
+    if m: return INV(int(m[1]), m[2], int(m[3]), "workers", "h")
+    return _pic(q)
+
+
+test_pic = _tpic

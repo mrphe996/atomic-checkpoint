@@ -186,6 +186,7 @@
       (r.segs || []).forEach((g, gi) => { const w = (g.w || 1) / max * wid; s += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}" fill="${g.fill || PAL[(g.c != null ? g.c : (byT[g.t] = byT[g.t] != null ? byT[g.t] : Object.keys(byT).length)) % PAL.length]}" stroke="${INK}" stroke-width="2"/>` + T(x + w / 2, y + h / 2, g.t, { size: 16, bold: true }); x += w; });
       if (r.total != null) { const yb = y + h + 6; s += `<path d="M${x0} ${yb} q0 8 8 8 L${(x0 + x) / 2 - 6} ${yb + 8} q6 0 6 8 q0 -8 6 -8 L${x - 8} ${yb + 8} q8 0 8 -8" fill="none" stroke="${INK}" stroke-width="1.6"/>` + T((x0 + x) / 2, yb + 26, r.total, { size: 15, bold: true }); }
       y += h + gap + (r.total != null ? 18 : 0); });
+    if (o.note) { s += T(240, y - gap + 14, o.note, { size: 13, fill: GREY }); y += 20; }   // a short given fact under the bars
     return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${Math.max(120, Math.ceil(y + 4))}"`), a: {} };
   };
   // Area model for expanding brackets: o.top [labels across], o.side [labels down], o.cells [[text]] ('' = empty for the learner), o.tw / o.sw relative sizes
