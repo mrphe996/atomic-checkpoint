@@ -418,3 +418,154 @@ NOTES[(11, "11.4")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): function machines for substituting into y = mx + c (forwards for y, backwards for x); the table's
+# points on a grid when finding a rule; the two given points when finding a gradient or line; both lines on one grid when asked
+# where they cross (read the crossing); double number lines for distance, time and speed.
+# =====================================================================================================
+import re as _re
+from fractions import Fraction as _F
+from maths_notes_v4.kit4 import auto_figs, add_figs
+_v = lambda t: float(_F(t.replace("−", "-").replace("½", "1/2"))) if "/" in t or "½" in t else float(t.replace("−", "-"))
+
+
+def MACH(inp, ops, out="?"):
+    return {"kind": "machine", "inp": inp, "ops": ops, "out": out}
+
+
+def _mc(rhs):
+    """'5x + 2' -> (5, 2);  '6 − x' -> (-1, 6);  '½x + 3' -> (0.5, 3)"""
+    t = rhs.replace(" ", "")
+    m = _re.fullmatch(r"(−?[\d.½]*)x([+−][\d.]+)?", t)
+    if m: k = m[1] if m[1] not in ("", "−") else m[1] + "1"; return _v(k), _v(m[2] or "0")
+    m = _re.fullmatch(r"([\d.]+)([+−])([\d.]*)x", t)
+    if m: return (-1 if m[2] == "−" else 1) * _v(m[3] or "1"), _v(m[1])
+    return None
+
+
+def PTS(xs, ys):
+    return {"kind": "coord", "x": [min(-1, int(min(xs)) - 1), int(max(xs)) + 2], "y": [min(-1, int(min(ys)) - 1), int(max(ys)) + 2], "points": [{"x": a, "y": b} for a, b in zip(xs, ys)]}
+
+
+def LINES(*mcs, x=(-4, 6)):
+    ys = [m * xx + c for m, c in mcs for xx in x]
+    return {"kind": "coord", "x": list(x), "y": [int(max(-8, min(ys))) - 1, int(min(12, max(ys))) + 1], "lines": [{"m": m, "c": c, "label": lab} for (m, c), lab in zip(mcs, ["A", "B"])]}
+
+
+def _ops(m, c):
+    out = []
+    if m == -1: out.append("× (−1)")
+    elif m != 1: out.append(f"× {m:g}")
+    if c: out.append(f"{'+' if c > 0 else '−'} {abs(c):g}")
+    return out
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^y = ([^,]+), ([xy]) = (−?\d+(?:\.\d+)?)[.?]? ?(?:y\?|x\?|\?)?$", p) or _re.match(r"^y = ([^.]+)\. ([xy]) when [xy] = (−?[\d.]+)\?$", p)
+    if m:
+        mc = _mc(m[1])
+        if mc:
+            ops = _ops(*mc)
+            if ops:
+                if m[2] == "x" and "x when" not in p: return MACH(m[3], ops)
+                return MACH("?", ops, m[3])
+    m = _re.match(r"^x: ([−\d, ]+); y: ([−\d, ]+)\. y = …$", p)
+    if m:
+        xs, ys = [_v(a) for a in m[1].split(", ")], [_v(a) for a in m[2].split(", ")]
+        return PTS(xs, ys)
+    m = _re.search(r"(?:through|Line through) \((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)", p)
+    if m: return PTS([_v(m[1]), _v(m[3])], [_v(m[2]), _v(m[4])])
+    m = _re.search(r"Where do y = ([^ ]+(?: [+−] \d+)?) and y = ([^ ]+(?: [+−] \d+)?) cross\?", p) or _re.search(r"Lines y = ([^ ]+(?: [+−] \d+)?) and y = ([^ ]+(?: [+−] \d+)?) meet", p)
+    if m:
+        a, b = _mc(m[1]), _mc(m[2])
+        if a and b: return LINES(a, b)
+    m = _re.match(r"^([\d.]+) km in ([\d.]+) h\. Speed\?$|^(\d+) km in (\d+) h\. Speed\?$|^Total (\d+) km in ([\d.]+) h\. Average speed\?$", p)
+    if m:
+        d, t = [_v(x) for x in m.groups() if x]
+        return {"kind": "dnl", "max": max(t, 1) * 1.1, "top": [[0, "0 km"], [t, f"{d:g} km"], [1, "?"]] if t != 1 else [[0, "0 km"], [1, f"{d:g} km"]], "bot": [[0, "0 h"], [t, f"{t:g} h"], [1, "1 h"]], "names": ["distance", "time"]}
+    m = _re.search(r"From \((\d+) h, (\d+) km\) to \((\d+) h, (\d+) km\)", p)
+    if m: return {"kind": "coord", "x": [0, int(m[3]) + 1], "y": [0, int(m[4]) + 20], "points": [{"x": int(m[1]), "y": int(m[2])}, {"x": int(m[3]), "y": int(m[4])}], "xl": "time (h)", "yl": "distance (km)"}
+    m = _re.match(r"^(?:Gradient|Intercept) of y = ([^?]+)\?$", p)
+    if m:
+        mc = _mc(m[1])
+        if mc: return LINES(mc)
+    m = _re.match(r"^Gradient (−?\d+), intercept (−?\d+)\. y = …$|^m = (−?\d+), c = (−?\d+)\. y = …$", p)
+    if m: a, b = [x for x in m.groups() if x]; return {"kind": "coord", "x": [-4, 4], "y": [-8, 8], "points": [{"x": 0, "y": _v(b)}], "lines": [{"m": _v(a), "c": _v(b)}]}
+    m = _re.match(r"^Complete for y = (.+)\.$", p)
+    if m:
+        mc = _mc(m[1])
+        if mc: return MACH("x", _ops(*mc), "y")
+    m = _re.match(r"^Where do x = (−?\d+) and y = (−?\d+) cross\?$", p)
+    if m: return {"kind": "coord", "x": [-4, 4], "y": [-4, 4], "lines": [{"x": _v(m[1])}, {"y": _v(m[2])}]}
+    m = _re.search(r"y = (\d+x [+−] \d+) and y = (x [+−] \d+) cross at x", p)
+    if m: return LINES(_mc(m[1]), _mc(m[2]), x=(-1, 7))
+    m = _re.match(r"^(?:Walked )?(\d+) km at (\d+) km/h\. Time(?: \(h\))?\?$", p)
+    if m: d, v = int(m[1]), int(m[2]); return {"kind": "dnl", "max": max(d, v) * 1.1, "top": [[0, "0 km"], [v, f"{v} km"], [d, f"{d} km"]], "bot": [[0, "0 h"], [v, "1 h"], [d, "?"]], "names": ["distance", "time"]}
+    m = _re.match(r"^(\d+) h at (\d+) km/h\. Distance\?$", p)
+    if m: t, v = int(m[1]), int(m[2]); return {"kind": "dnl", "max": t * 1.1, "top": [[0, "0 km"], [1, f"{v} km"], [t, "?"]], "bot": [[0, "0 h"], [1, "1 h"], [t, f"{t} h"]], "names": ["distance", "time"]}
+    m = _re.match(r"^(\d+) km in (\d+) min\. km/h\?$|^A train at (\d+) km/h for (\d+) min\. Distance", p)
+    if m:
+        if m[1]: d, t = int(m[1]), int(m[2]); return {"kind": "dnl", "max": 66, "top": [[0, "0 km"], [t, f"{d} km"], [60, "?"]], "bot": [[0, "0 min"], [t, f"{t} min"], [60, "60 min"]], "names": ["distance", "time"]}
+        v, t = int(m[3]), int(m[4]); return {"kind": "dnl", "max": 66, "top": [[0, "0 km"], [t, "?"], [60, f"{v} km"]], "bot": [[0, "0 min"], [t, f"{t} min"], [60, "60 min"]], "names": ["distance", "time"]}
+    return None
+
+
+add_figs(NOTES, {
+    "m8u11s1p01": MACH("15", ["× 1.80", "+ 4"]), "m8u11s1p02": MACH("?", ["× 1.80", "+ 4"], "22"), "m8u11s1r06": MACH("?", ["× 0.5", "+ 20"], "45"),
+    "m8u11s1r03": {"kind": "bars", "rows": [{"label": "cost", "segs": [{"t": "$12", "w": 2, "c": 1}] + [{"t": "$8", "w": 1}] * 4 + [{"t": "… x hours", "w": 2}]}]},
+    "m8u11s1m05": {"kind": "bars", "rows": [{"label": "cost", "segs": [{"t": "$5", "w": 1.5, "c": 1}] + [{"t": "$2", "w": 1}] * 4 + [{"t": "… x items", "w": 2}]}]},
+    "m8u11s1p07": {"kind": "bars", "rows": [{"label": "tank", "segs": [{"t": "50 litres at the start", "w": 8}]}, {"label": "each minute", "segs": [{"t": "−2", "w": 1, "fill": "#fff"}]}]},
+    "m8u11s1p05": LINES((5, 20), (8, 0), x=(0, 10)), "m8u11s1a02": LINES((0.1, 15), (0.25, 0), x=(0, 150)),
+    "m8u11s2p07": {"kind": "coord", "x": [-1, 8], "y": [-1, 8], "lines": [{"m": -1, "c": 6, "label": "x + y = 6"}]},
+    "m8u11s2p08": {"kind": "coord", "x": [-4, 3], "y": [-1, 5], "lines": [{"y": 3}, {"x": -2}]},
+    "m8u11s2a02": {"kind": "coord", "x": [-1, 7], "y": [-1, 5], "lines": [{"m": 1, "c": 0, "label": "y = x"}, {"m": -1, "c": 6, "label": "y = −x + 6"}]},
+    "m8u11s4p03": {"kind": "coord", "x": [0, 25], "y": [0, 6], "points": [{"x": 0, "y": 0}, {"x": 20, "y": 5}], "segs": [[0, 0, 20, 5]], "xl": "time (min)", "yl": "distance (km)"},
+    "m8u11s4r02": {"kind": "coord", "x": [0, 3], "y": [0, 90], "segs": [[0, 0, 1, 40], [1, 40, 1.5, 40], [1.5, 40, 2.5, 80]], "xl": "time (h)", "yl": "distance (km)"},
+    "m8u11s4p01": {"kind": "coord", "x": [0, 2.5], "y": [0, 50], "segs": [[0, 0, 0.75, 45], [0.75, 45, 1, 45], [1, 45, 2, 0]], "xl": "time (h)", "yl": "distance (km)"},
+    "m8u11s4a03": {"kind": "coord", "x": [0, 4], "y": [0, 160], "segs": [[0, 0, 2, 120], [2, 120, 3, 150]], "xl": "time (h)", "yl": "distance (km)"},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.search(r"For y = (.+?), find ([xy]) when ([xy]) = (−?\d+)", p)
+    if m:
+        mc = _mc(m[1])
+        if mc: return MACH(m[4], _ops(*mc)) if m[2] == "y" else MACH("?", _ops(*mc), m[4])
+    m = _re.search(r"(?:table of values for|For the line) y = (.+?)(?:, complete the table|\.)$", p)
+    if m:
+        mc = _mc(m[1])
+        if mc: return MACH("x", _ops(*mc), "y")
+    m = _re.search(r"gradient (−?\d+) and crosses the y-axis at \(0, (−?\d+)\)", p)
+    if m: return {"kind": "coord", "x": [-4, 6], "y": [-10, 6], "points": [{"x": 0, "y": _v(m[2])}], "lines": [{"m": _v(m[1]), "c": _v(m[2])}]}
+    m = _re.search(r"C = (\d+) \+ (\d+)d dollars for d km\. How much does a (\d+) km", p)
+    if m: return MACH(m[3], [f"× {m[2]}", f"+ {m[1]}"])
+    m = _re.search(r"(?:Jo )?cycles (\d+) km in (\d+) minutes", p)
+    if m: d, t = int(m[1]), int(m[2]); return {"kind": "dnl", "max": 66, "top": [[0, "0 km"], [t, f"{d} km"], [60, "?"]], "bot": [[0, "0 min"], [t, f"{t} min"], [60, "60 min"]], "names": ["distance", "time"]}
+    m = _re.search(r"straight line from \(0, 0\) to \((\d+) h, (\d+) km\)", p)
+    if m: return {"kind": "coord", "x": [0, int(m[1]) + 1], "y": [0, int(m[2]) + 50], "segs": [[0, 0, int(m[1]), int(m[2])]], "xl": "time (h)", "yl": "distance (km)"}
+    m = _re.search(r"(?:plots|plotted three points for) y = ([^ ]+(?: [+−] \d+)?)", p)
+    if m and "(" in p:
+        pts = [(_v(a), _v(b)) for a, b in _re.findall(r"\((−?\d+), (−?\d+)\)", p)]
+        if pts: return PTS([a for a, b in pts], [b for a, b in pts])
+    m = _re.search(r"lines y = (2x \+ 1) and y = (2x − 3) never cross", p)   # not for 'which is steeper': the drawing would answer it
+    if m:
+        a, b = [x for x in m.groups() if x]; A, B = _mc(a), _mc(b)
+        if A and B: return LINES(A, B)
+    m = _re.search(r"difference between the lines x = (\d) and y = \1", p)
+    if m: return {"kind": "coord", "x": [-1, 6], "y": [-1, 6], "lines": [{"x": _v(m[1]), "label": f"x = {m[1]}"}, {"y": _v(m[1]), "label": f"y = {m[1]}"}]}
+    m = _re.search(r"check whether the point \((\d+), (\d+)\) lies on the line y = (.+?)\.", p)
+    if m: return MACH(m[1], _ops(*_mc(m[3])), "y")
+    m = _re.search(r"cross the ([xy])-axis.*? y = (\d+x [+−] \d+)|line y = (\d+x [+−] \d+) cross the ([xy])-axis", p)
+    if m:
+        eq = m[2] or m[3]; return LINES(_mc(eq), x=(-3, 3))
+    return None
+
+
+test_pic = _tpic
