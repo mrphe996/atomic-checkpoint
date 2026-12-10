@@ -47,5 +47,7 @@ for ids, f in [
     ("s8u06v3Bq09 s8u06v3Bq10 s8u06v3Bq11 s8u06v3Bq12", TUBES("copper sulfate", "magnesium", "zinc", "iron", "silver")),
     ("s8u06v3Bq15 s8u06v3Bq17 s8u06v3Bq18", TUBES("acid", "zinc", "zinc", "zinc")), ("s8u06v3Bq19 s8u06v3Bq20", TUBES("water", "X", "Y", "Z")),
     ("s8u06v3Bq21", TUBES("hydrochloric acid", "magnesium", "silver")), ("s8u06v3Bq23", PIPES), ("s8u06v3Bq24", TUBES("iron chloride", "zinc")),
+    ("s8u06s1a03 s8u06s2a02 s8u06s4p06", SERIES), ("s8u06s2r01 s8u06s2p18 s8u06s2p21", WATER3), ("s8u06s2a03", CARD("goggles", "A safety screen")),
+    ("s8u06s3p10 s8u06s3a02", CARD("tablet", "A medicine")), ("s8u06s4p13", TWO_WAYS),
 ]:
     for i in ids.split(): FIGS[i] = f

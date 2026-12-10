@@ -36,5 +36,9 @@ for ids, f in [
     ("s8u05v3Aq24", CARD("pan", "Sugar in a pan of water")), ("s8u05v3Aq25", FILT), ("s8u05v3Bq02", CARD("cup", "A cup of tea")),
     ("s8u05v3Bq15 s8u05v3Bq16 s8u05v3Bq17 s8u05v3Bq18", CARDS(("beaker", "50 cm³ of water"), ("thermo", "different temperatures"))),
     ("s8u05v3Bq19 s8u05v3Bq20", CRIME), ("s8u05v3Bq21p", E_NUM), ("s8u05v3Bq23", TEA),
+    ("s8u05s1p01 s8u05s1p08 s8u05s1p09 s8u05s1p14 s8u05s1p15 s8u05s1r08 s8u05v3Aq01 s8u05v3Bq22", MATTER), ("s8u05s1p11 s8u05s1p13", CARD("scales", "Weighing a sample")),
+    ("s8u05s1a02", CARD("scales", "250 g of rock salt")), ("v2_s8u05_5_1_01", CARD("thermo", "Pure water and salty water heated")), ("s8u05s2p12", CHROM),
+    ("s8u05s2h01", {"kind": "chromatogram", "samples": [[0.0]], "labels": ["marker ink"]}), ("s8u05s3r05 s8u05s3p02 s8u05s3p13 s8u05s3a04 s8u05s3h02 s8u05v3Bq07", CARD("beaker", "A solution")),
+    ("s8u05s3r07 s8u05s3p18", CARDS(("beaker", "water"), ("thermo", "different temperatures"))),
 ]:
     for i in ids.split(): FIGS[i] = f

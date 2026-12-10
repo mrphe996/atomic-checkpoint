@@ -20,5 +20,6 @@ for ids, f in [
     ("s8u04s2r08 s8u04s2p05 s8u04s2p14 s8u04s2p15 v2_s8u04_4_2_04 s8u04s2a01 s8u04v3Aq23", GOLD),
     ("s8u04v3Bq25", CARD("football", "An atom the size of a football stadium")),
     ("s8u04v3Bq23", {"kind": "atom", "p": "?", "n": "?", "shells": [2, 8, 8]}),
+    ("s8u04s2p02 s8u04s2a03 s8u04s1p13", PLAIN), ("s8u04s1p08", CARD("hands", "A balloon rubbed on hair")),
 ]:
     for i in ids.split(): FIGS[i] = f
