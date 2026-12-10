@@ -315,3 +315,11 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps, tri_pts
+add_figs(NOTES, {"m6u06s1a01": steps("m6u06s1a01", "* Advanced. ¾ of a class are girls and 6 are boys. How many children are in the class? Show your working.", 24, [[24]],
+    ["boys = 1 − ¾ = ¼ of the class", "¼ of the class = 6", "4 × 6 = 24"], "Work out what fraction are boys, then scale up.", "The boys are ¼ of the class. ¼ is 6, so the class is 4 × 6 = 24.",
+    traps=[(8, "8 would make 6 boys three-quarters. The boys are only one quarter."), (18, "18 is the number of girls.")], unit="", diff="H", obj="O1",
+    fig={"kind": "bars", "rows": [{"label": "", "segs": [{"t": "girls", "w": 1, "c": 1}, {"t": "", "w": 1, "c": 1}, {"t": "", "w": 1, "c": 1}, {"t": "boys 6", "w": 1}], "total": "?"}]})})

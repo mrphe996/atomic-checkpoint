@@ -215,3 +215,27 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): cuboids labelled with the given edges ('?' for the one asked) ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+_cb = lambda a, b, c: {"kind": "solid", "solid": "cuboid", "labels": {"a": a, "b": b, "c": c}}
+hand(NOTES, {
+    "s1p02": _cb("2", "1", "1"), "s1m03": _cb("1", "1", "1"), "s1m06": _cb("3", "3", "3"), "s2r02": _cb("6 cm", "6 cm", "6 cm"),
+    "s2r07": _cb("5", "2", "?"), "s2p01": _cb("25 cm", "20 cm", "10 cm"), "s2p08": _cb("8", "5", "h"), "s2m02": _cb("2", "3", "4"),
+    "s2m06": _cb("10 cm", "10 cm", "10 cm"), "s2a01": _cb("?", "?", "?"), "s1a02": _cb("2", "2", "2"), "s1a01": _cb("?", "?", "?"),
+    "s2a02": _cb("50 cm", "30 cm", "40 cm"),
+    "s2p03": BARS([{"label": "groups of 250 mL", "segs": [S("250 mL", 1), S("250 mL", 1), S("…", 3, 1)], "total": "3 L"}]),
+    "s2r08": BARS([{"label": "", "segs": [S("?", 1, 1), S("", 1)], "total": "1.5 L"}]),
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps, tri_pts
+add_figs(NOTES, {"m6u11s2p08": steps("m6u11s2p08", "A cuboid measures 8 cm by 5 cm by h cm. Its volume is 120 cm³. Find h. Show your working.", 3, [[40, 3]],
+    ["8 × 5 = 40", "120 ÷ 40 = 3"], "Volume = length × width × height. Find the area of the base first.", "The base is 8 × 5 = 40 cm², so h = 120 ÷ 40 = 3 cm.",
+    traps=[(107, "Volume is found by multiplying, so undo it by dividing, not subtracting.")], unit="cm", diff="M", obj="O2",
+    fig={"kind": "solid", "solid": "cuboid", "labels": {"a": "8 cm", "b": "5 cm", "c": "h"}}),
+  "m6u11s2p01": steps("m6u11s2p01", "A box measures 25 cm by 20 cm by 10 cm. What is its capacity in litres? Show your working.", 5, [[500, 5000, 5], [250, 5000, 5], [200, 5000, 5]],
+    ["25 × 20 = 500", "500 × 10 = 5000 cm³", "5000 ÷ 1000 = 5 litres"], "Find the volume in cm³, then use 1000 cm³ = 1 litre.", "25 × 20 × 10 = 5000 cm³ = 5 litres.",
+    traps=[(5000, "That is the volume in cm³. Change it to litres (1000 cm³ = 1 litre)."), (50, "Check: 1 litre is 1000 cm³, not 100 cm³.")], unit="L", diff="M", obj="O2",
+    fig={"kind": "solid", "solid": "cuboid", "labels": {"a": "25 cm", "b": "20 cm", "c": "10 cm"}})})

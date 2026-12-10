@@ -313,3 +313,15 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): number lines for sequences and negative numbers ----
+from maths_notes_v4.pic_primary import hand
+from maths_notes_v4.kit4 import hop_line
+_seq = lambda v, lo, hi, st=1: {"kind": "numline", "min": lo, "max": hi, "step": st, "hops": [{"from": v[i], "by": v[i + 1] - v[i], "label": ""} for i in range(len(v) - 1)]}
+hand(NOTES, {
+    "s1p01": _seq([7, 16, 25], 0, 45, 5), "s1p06": _seq([5, 10, 15], 0, 35, 5), "s1p05": _seq([10, 6, 2], -6, 12),
+    "s1a01": _seq([4, 7, 10, 13], 0, 35, 5), "s1a03": _seq([40, 33, 26], -10, 45, 5),
+    "s1p08": {"kind": "numline", "min": -10, "max": 3, "step": 1, "marks": [-8, -5, 1]},
+    "s2p02": hop_line(-5, 8, "?"), "s2m06": hop_line(-2, 4, "?"), "s2p05": hop_line(-2, 5, "+5"), "s2p08": hop_line(2, -5, "−5"),
+    "s2r07": {"kind": "numline", "min": -4, "max": 4, "step": 1, "marks": [-2, 2]}, "s2a02": {"kind": "numline", "min": -10, "max": 4, "step": 1, "marks": [-8, 2]},
+})

@@ -216,3 +216,30 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): triangles drawn to the true angles, the asked angle marked '?' ----
+from maths_notes_v4.pic_primary import hand
+from maths_notes_v4.kit4 import tri_pts
+_ns = lambda f: dict(f, note="not drawn to scale")
+_tri = lambda A, B, la, lb, lc: {"kind": "shape", "pts": tri_pts(A, B), "ang": [la, lb, lc]}
+hand(NOTES, {
+    "s1r05": {"kind": "anglept", "angles": [330, 30], "labels": ["330°", "?"]},
+    "s1p08": {"kind": "anglept", "angles": [85, 275], "labels": ["85°", "?"]},
+    "s1m03": {"kind": "anglept", "angles": [90, 90], "labels": ["90°", "x"]},
+    "s1m06": {"kind": "anglept", "angles": [30, 150], "labels": ["30°", "x"]},
+    "s2r04": _tri(90, 52, "90°", "52°", "?"), "s2r05": _tri(75, 75, "?", "?", "30°"),
+    "s2p01": _ns(_tri(52, 63, "x", "2x", "3x")), "s2p02": _ns(_tri(52, 63, "x", "x", "2x")), "s2p08": _ns(_tri(52, 63, "3x", "4x", "5x")),
+    "s2p05": _tri(47, 68, "47°", "68°", "?"), "s2p06": _tri(45, 45, "?", "?", "90°"), "s2a01": _ns(_tri(52, 63, "1 part", "2 parts", "6 parts")),
+    "s2a03": _tri(40, 40, "?", "?", "100°"),
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps, tri_pts
+add_figs(NOTES, {"m6u13s2p05": steps("m6u13s2p05", "A triangle has angles of 47° and 68°. Find the third angle. Show your working.", 65, [[115, 65]],
+    ["47 + 68 = 115", "180 − 115 = 65"], "The angles in a triangle add up to 180°.", "47 + 68 = 115, so the third angle is 180 − 115 = 65°.",
+    traps=[(115, "That is the two given angles added. Take it away from 180°.")], diff="M", obj="O2", fig={"kind": "shape", "pts": tri_pts(47, 68), "ang": ["47°", "68°", "?"]}),
+  "m6u13s2a03": steps("m6u13s2a03", "* Advanced. An isosceles triangle has one angle of 100°. Find each of the other two angles. Show your working.", 40, [[80, 40]],
+    ["180 − 100 = 80", "80 ÷ 2 = 40"], "The other two angles are equal and share what is left of 180°.", "180 − 100 = 80 is shared equally: 80 ÷ 2 = 40°.",
+    traps=[(80, "80° is for both angles together. Share it between the two equal angles."), (100, "Two angles of 100° would already be more than 180°.")], diff="H", obj="O2",
+    fig={"kind": "shape", "pts": tri_pts(40, 40), "ang": ["?", "?", "100°"]})})

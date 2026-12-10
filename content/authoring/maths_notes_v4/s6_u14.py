@@ -315,3 +315,33 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): area models for decimal × whole; strips for fraction ÷ whole ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+from maths_notes_v4.kit4 import frac_rows
+def _am(dec, n):
+    w, f = dec.split(".") if "." in dec else (dec, "")
+    top = ([w] if w != "0" else []) + (["0." + f] if f else [])
+    return {"kind": "areamodel", "side": [n], "top": top, "cells": [["?"] * len(top)]}
+_fd = lambda a, b, k: dict({"kind": "bars", "rows": frac_rows(a, b)}, note=f"split into {k} equal parts")
+_sh = lambda tot, k: BARS([{"label": f"{k} equal parts", "segs": [S("?", 1), S("?", 1), S("…", 2, 1)], "total": tot}])
+hand(NOTES, {
+    "s1r04": _am("4.5", "12"), "s1r06": _am("1.7", "23"), "s1p01": _am("12.75", "14"), "s1p02": _am("2.35", "7"), "s1p05": _am("0.45", "18"),
+    "s1a01": _am("1.25", "48"), "s1m05": _am("1.1", "11"),
+    "s1p06": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["4.75 cm", "", "", ""], "right": [0, 1, 2, 3]},
+    "s1p08": BARS([{"label": "", "segs": [S("$8.50", 1)] * 5 + [S("?", 1, 1)], "total": "$50"}]),
+    "s2r04": _fd(1, 2, 2), "s2r05": _fd(1, 3, 3), "s2r06": _fd(4, 9, 2), "s2r08": _fd(3, 5, 3), "s2p03": _fd(9, 10, 3), "s2m03": _fd(1, 2, 4), "s2m05": _fd(2, 3, 2),
+    "s2p01": _fd(3, 4, 6), "s2p07": _fd(4, 5, 4),
+    "s3r06": _sh("14.4", 12), "s3r07": _sh("25.5", 15), "s3p02": _sh("22.4 m", 16), "s3p08": _sh("1.5 L", 6), "s3m06": _sh("2.4", 12),
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps, tri_pts
+add_figs(NOTES, {"m6u14s1p01": steps("m6u14s1p01", "A tin of paint costs $12.75. What do 14 tins cost, in dollars? Show your working.", 178.5, [[168, 10.5, 178.5]],
+    ["12 × 14 = 168", "0.75 × 14 = 10.5", "168 + 10.5 = 178.5"], "Multiply the dollars and the cents part separately, then add.", "12 × 14 = 168 and 0.75 × 14 = 10.5, so the tins cost $178.50.",
+    traps=[(168, "That is only the whole dollars. Add the cost of the 75 cents part too.")], unit="$", diff="M", obj="O1",
+    fig={"kind": "areamodel", "side": ["14"], "top": ["12", "0.75"], "cells": [["?", "?"]]}),
+  "m6u14s1p08": steps("m6u14s1p08", "Tickets cost $8.50. A family buys 5 and pays with $50. How much change do they get, in dollars? Show your working.", 7.5, [[42.5, 7.5]],
+    ["8.50 × 5 = 42.50", "50 − 42.50 = 7.50"], "First find the cost of 5 tickets, then subtract it from $50.", "5 tickets cost $42.50, so the change is 50 − 42.50 = $7.50.",
+    traps=[(42.5, "That is the cost of the tickets. The question asks for the change from $50.")], unit="$", diff="M", obj="O1")})

@@ -309,3 +309,22 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand, BARS, S, RECT
+from maths_notes_v4.kit4 import reg_pts
+_grp = lambda size, total: BARS([{"label": f"pieces of {size}", "segs": [S(size, 1), S(size, 1), S("…", 3, 1)], "total": total}])
+hand(NOTES, {
+    "s1p05": BARS([{"label": "", "segs": [S("35 cm", 35, 1), S("?", 45)], "total": "1 m"}]),
+    "s1p08": _grp("400 m", "2 km"), "s1a01": _grp("20 cm", "3 m"),
+    "s2p05": {"kind": "shape", "pts": reg_pts(5), "s": ["3 cm"] * 5}, "s2p08": {"kind": "shape", "pts": reg_pts(6), "s": ["2 cm"] * 6},
+    "s2p07": RECT("50", "30", " m"), "s3r08": {"kind": "row", "items": [RECT("4", "4"), RECT("3", "5")]},
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps
+_fig = lambda i: next(q.get("fig") for les in NOTES.values() for l in les["practice"].values() for q in l if q["id"] == i)
+add_figs(NOTES, {"m3u05s2p07": steps("m3u05s2p07", "Ana runs twice round a field 50 m by 30 m. How far does she run (m)? Show your working.", 320, [[160, 320], [80, 160, 320]],
+    ["50 + 30 + 50 + 30 = 160", "160 × 2 = 320"], "Find the distance round once (the perimeter), then double it.", "Once round is 160 m, so twice round is 320 m.",
+    traps=[(160, "That is once round. She runs round twice."), (80, "50 + 30 is only half of the way round.")], unit="m", diff="M", obj="O1", fig=_fig("m3u05s2p07"))})

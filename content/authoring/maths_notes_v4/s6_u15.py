@@ -216,3 +216,26 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): the lesson's sunflower graph; charts drawn from the numbers in the question ----
+from maths_notes_v4.pic_primary import hand
+_LG = (2, "linegraph")
+_bc = lambda labels, values, step=1: {"kind": "barchart", "labels": labels, "values": values, "ymax": -(-max(values) // step) * step + step, "step": step}
+hand(NOTES, {
+    "s2r01": _LG, "s2r02": _LG, "s2r03": _LG, "s2p01": _LG, "s2p02": _LG, "s2p07": _LG, "s2m03": _LG,
+    "s1p08": _bc(["A", "B", "C", "D"], [12, 9, 15, 4]),
+    "s1m01": _bc(["A", "B", "C"], [3, 6, 2]),
+    "s2r06": _bc(["A", "B", "C", "D"], [3, 7, 5, 1]),
+    "s2m04": _bc(["A", "B", "C"], [2, 4, 6]),
+    "s2p05": _bc(["130–140", "140–150"], [9, 6]),
+    "s1p03": {"kind": "barchart", "labels": ["A"], "values": [7], "ymax": 10, "step": 2},
+    "s1a02": {"kind": "pie", "labels": ["½", "¼", "⅛", "other: 6 people"], "values": [4, 2, 1, 1]},
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps, tri_pts
+add_figs(NOTES, {"m6u15s1a02": steps("m6u15s1a02", "* Advanced. A pie chart has slices of ½, ¼ and ⅛; the rest is 'other' with 6 people. How many people are there in total? Show your working.", 48, [[48]],
+    ["½ + ¼ + ⅛ = ⅞", "the rest is ⅛ = 6 people", "8 × 6 = 48"], "Find what fraction is left for 'other', then scale up to the whole.", "½ + ¼ + ⅛ = ⅞, so 'other' is ⅛. ⅛ is 6 people, so the whole is 8 × 6 = 48.",
+    traps=[(6, "6 people is only the 'other' slice."), (12, "'Other' is ⅛ of the chart, not ½.")], unit="", diff="H", obj="O1",
+    fig={"kind": "pie", "labels": ["½", "¼", "⅛", "other: 6 people"], "values": [4, 2, 1, 1]})})

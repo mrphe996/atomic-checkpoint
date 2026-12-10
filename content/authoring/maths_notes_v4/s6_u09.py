@@ -113,3 +113,12 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+_SP = (1, "spinner")
+hand(NOTES, {
+    "s1p08": _SP, "s1a01": _SP,
+    "s1p05": BARS([{"label": "", "segs": [S("25%", 1, 1), S("", 1), S("", 1), S("", 1)], "total": "20 counters"}]),
+    "s1p07": {"kind": "spinner", "labels": ["gold", "", "", "", "", "", "", ""]},
+})

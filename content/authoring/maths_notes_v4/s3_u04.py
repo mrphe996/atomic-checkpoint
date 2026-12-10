@@ -210,3 +210,12 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): the answer choices drawn as solids (named underneath) ----
+from maths_notes_v4.pic_primary import hand
+_S = {"cone": {"kind": "solid3", "shape": "cone"}, "cuboid": {"kind": "solid", "solid": "cuboid", "labels": {"a": "", "b": "", "c": ""}},
+      "cube": {"kind": "solid", "solid": "cuboid", "labels": {"a": "", "b": "", "c": ""}}, "sphere": {"kind": "solid3", "shape": "sphere"},
+      "cylinder": {"kind": "solid3", "shape": "cylinder"}, "pyramid": {"kind": "solid3", "shape": "pyramid", "n": 4}}
+_row = lambda *k: {"kind": "row", "items": [_S[x] for x in k]}
+hand(NOTES, {"s1p01": _row("cone", "cuboid"), "s1p02": _row("cube", "sphere"), "s1p05": _row("sphere", "cube", "cuboid"), "s1p08": _row("cone", "cube"),
+             "s1a03": _row("sphere", "cone"), "s2p07": _row("cone", "cylinder"), "s1p06": _S["pyramid"], "s2m05": _S["cube"], "s2r07": _S["cube"]})

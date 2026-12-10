@@ -211,3 +211,12 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): empty Venn diagrams with the two labels; a bar for the fraction of the class ----
+from maths_notes_v4.pic_primary import hand
+from maths_notes_v4.kit4 import frac_of
+hand(NOTES, {
+    "s1a03": frac_of(1, 3, 36),
+    "s2p01": {"kind": "venn", "sets": ["odd", "more than 5"]}, "s2p02": {"kind": "venn", "sets": ["odd", "more than 5"]},
+    "s2a02": {"kind": "venn", "sets": ["multiple of 2", "multiple of 5"]},
+})

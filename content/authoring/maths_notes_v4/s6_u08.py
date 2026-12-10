@@ -215,3 +215,11 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps, tri_pts
+add_figs(NOTES, {"m6u08s1a01": steps("m6u08s1a01", "* Advanced. Three numbers add to 10. Two of them are 3.25 and 4.375. What is the third? Show your working.", 2.375, [[7.625, 2.375]],
+    ["3.25 + 4.375 = 7.625", "10 − 7.625 = 2.375"], "Add the two you know, then take that from 10.", "3.25 + 4.375 = 7.625, so the third number is 10 − 7.625 = 2.375.",
+    traps=[(7.625, "That is the two numbers added. Take it away from 10.")], unit="", diff="H", obj="O1",
+    fig={"kind": "bars", "rows": [{"label": "", "segs": [{"t": "3.25", "w": 3.25}, {"t": "4.375", "w": 4.375, "c": 1}, {"t": "?", "w": 2.4, "c": 2}], "total": "10"}]})})

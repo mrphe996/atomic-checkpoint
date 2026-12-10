@@ -245,6 +245,17 @@ def _tpic(q):
     if m: return POP("the list", f"every {m[1]}th {m[2]}", 48, 4)
     m = _re.search(r"only (?:at a gym|people leaving a gym)|chosen at a youth club|live next to the road", p)
     if m: return CARD("", "Where the survey was done")
+    from maths_notes_v4.pic_primary import BARS, S
+    m = _re.search(r"has (\d+) households\. A researcher wants a (\d+)% sample", p)
+    if m and 100 % int(m[2]) == 0 and 100 // int(m[2]) <= 10: k = 100 // int(m[2]); return BARS([{"label": "", "segs": [S(f"{m[2]}%", 1, 1)] + [S("", 1)] * (k - 1), "total": f"{m[1]} households"}])
+    m = _re.search(r"posted to (\d+) homes and (\d+)% are returned", p)
+    if m: return BARS([{"label": "", "segs": [S(f"{m[2]}% returned", int(m[2]), 1), S("", 100 - int(m[2]))], "total": f"{m[1]} homes"}])
+    m = _re.search(r"makes (\d+) phones a day\. Every (\d+)(?:th|st|nd|rd) phone", p)
+    if m: return POP(f"{m[1]} phones", f"every {m[2]}th phone", 48, 4)
+    m = _re.search(r"Survey A asks (\d+) people and survey B asks (\d+) people", p)
+    if m: v = [int(m[1]), int(m[2])]; st = 10 if max(v) <= 100 else 20 if max(v) <= 200 else 50; return {"kind": "barchart", "labels": ["survey A", "survey B"], "values": v, "ymax": -(-max(v) // st) * st, "step": st, "ylabel": "people asked"}
+    m = _re.search(r"pilot survey asked (\d+) people; (\d+) gave unclear", p)
+    if m: return BARS([{"label": "", "segs": [S(f"unclear {m[2]}", 2, 1), S("", 3)], "total": f"{m[1]} people"}])
     return None
 
 

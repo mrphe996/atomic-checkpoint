@@ -96,6 +96,11 @@ def _pic0(q):
             ta, tb = [str(a // 10 * 10), str(a % 10)], [str(b // 10 * 10), str(b % 10)]
             ta, tb = [x for x in ta if x != "0"], [x for x in tb if x != "0"]
             return {"kind": "areamodel", "side": ta, "top": tb, "cells": [[""] * len(tb) for _ in ta]}
+        if 100 <= big < 10000 and 10 <= small < 100:   # long multiplication: split both numbers by place value
+            pv = lambda n: [str(int(d) * 10 ** i) for i, d in enumerate(reversed(str(n))) if d != "0"][::-1]
+            return {"kind": "areamodel", "side": pv(small), "top": pv(big), "cells": [[""] * len(pv(big)) for _ in pv(small)]}
+    m = _re.match(r"^(\d{3,4}) ÷ (\d{2})\?$", p)
+    if m and int(m[2]) * 2 < int(m[1]): return BARS([{"label": f"groups of {m[2]}", "segs": [S(m[2], 1), S(m[2], 1), S("…", 3, 1)], "total": m[1]}], note="how many groups?")
     m = _re.match(r"^\? × (\d+) = (\d+)$", p) or _re.match(r"^(\d+) × \? = (\d+)$", p)
     if m and int(m[2]) // int(m[1]) <= 12: return BARS([{"label": f"groups of {m[1]}", "segs": [S(m[1], 1)] * 3 + [S("…", 1, 3)], "total": m[2]}], note="how many groups?")
     m = _re.match(r"^(\d+) ÷ (\d+)(?:\?| = \?)$", p)
@@ -1152,6 +1157,8 @@ def _test_pic(p):
         return {"kind": "anglept", "angles": [tot / k] * k, "labels": ["?"] * k}
     m = _re.match(r"^A battery is (\d+)% full", p)
     if m: a = int(m[1]); return BARS([{"label": "", "segs": [S(f"{a}%", a, 1), S("?", 100 - a)], "total": "100%"}])
+    r = coord_moves(p)
+    if r: return r
     for pat, rep in _TEST:
         if _re.match(pat, p):
             q2 = _re.sub(pat, rep, p).replace("  ", " ")
@@ -1169,3 +1176,60 @@ def pic(q):
     r = _pic0(q) or _test_pic(p)
     if not r and _re.match(r"^[\d−(][\d−+×÷ ().]*\?$", p): r = _test_pic("Work out " + p[:-1] + ".")   # practice "2 − 5?" = test "Work out 2 − 5."
     return r
+
+
+# ---- coordinates and transformations by hand (Dec 2026): the starting point, the mirror line or the centre — never the image ----
+_PT = r"\((−?\d+(?:\.\d+)?), (−?\d+(?:\.\d+)?)\)"
+_num = lambda t: float(t.replace("−", "-")) if "." in t else int(t.replace("−", "-"))
+
+
+def GRID4(pts, lines=None, centre=None):
+    """four-quadrant grid around the given points"""
+    k = max([5] + [int(abs(v)) + 2 for x, y, _ in pts for v in (x, y)])
+    f = {"kind": "coord", "x": [-k, k], "y": [-k, k], "points": [dict({"x": x, "y": y}, **({"l": l} if l else {})) for x, y, l in pts]}
+    if lines: f["lines"] = lines
+    return f
+
+
+def coord_moves(p):
+    pts = [(_num(a), _num(b)) for a, b in _re.findall(_PT, p)]
+    lab = lambda x, y: f"({str(x).replace('-', '−')}, {str(y).replace('-', '−')})"
+    m = _re.search(r"in the (x|y)-axis|in the line ([xy]) = (−?\d+)|in the line y = x", p)
+    if m and len(pts) == 1 and not _re.search(r"[Ii]mage of", p):
+        if m[1]: ln = {"y" if m[1] == "x" else "x": 0, "label": f"{m[1]}-axis"}
+        elif m[2]: ln = {m[2]: _num(m[3]), "label": f"{m[2]} = {m[3]}"}
+        else: ln = {"m": 1, "c": 0, "label": "y = x"}
+        lines = [ln]
+        if _re.search(r"then in the (x|y)-axis", p): o = _re.search(r"then in the (x|y)-axis", p)[1]; lines.append({"y" if o == "x" else "x": 0, "label": f"{o}-axis"})
+        return GRID4([(pts[0][0], pts[0][1], lab(*pts[0]))], lines)
+    m = _re.match(r"^Image of P in the (x|y)-axis is " + _PT, p)
+    if m: x, y = _num(m[2]), _num(m[3]); return GRID4([(x, y, "P′")], [{"y" if m[1] == "x" else "x": 0, "label": f"{m[1]}-axis"}])
+    m = _re.match(r"^Centre " + _PT + r": " + _PT + r" rotated", p)
+    if m: return GRID4([(_num(m[1]), _num(m[2]), "centre"), (_num(m[3]), _num(m[4]), lab(_num(m[3]), _num(m[4])))])
+    if _re.match(r"^(?:Start at the origin|\d+ (?:left|right), \d+ (?:up|down) from (?:the )?origin|Origin\?)", p): return GRID4([(0, 0, "O")])
+    if _re.match(r"^(?:Move|Midpoint of|Distance from|Rectangle|Square|Triangle|A rhombus has vertices|\* Advanced\. A rhombus|Area of the rectangle|A point moved .* is now at)", p) or _re.match(r"^" + _PT + r" → " + _PT, p):
+        if 1 <= len(pts) <= 4 and not _re.search(r"Points .* lie on", p):
+            if _re.match(r"^Area of the rectangle", p): return None   # counting squares on the grid would give the area
+            return GRID4([(x, y, lab(x, y) if len(pts) <= 2 else "") for x, y in pts])
+    return None
+
+
+def lesson_fig(notes, sec, kind, nth=0):
+    """the nth figure of this kind drawn in lesson section sec (1-based) — for questions about the lesson's own chart"""
+    found = []
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get("kind") == kind: found.append(o)
+            for k, v in o.items():
+                if k not in ("practice", "book", "pdf"): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(list(notes.values())[sec - 1])
+    return found[nth]
+
+
+def hand(notes, tab):
+    """hand-drawn pictures by short id ('s2r01'); a tuple (sec, kind[, nth]) reuses the lesson's own figure"""
+    from maths_notes_v4.kit4 import add_figs
+    pre = next(q["id"][:-5] for les in notes.values() for l in les["practice"].values() for q in l)
+    add_figs(notes, {pre + k: (lesson_fig(notes, *v) if isinstance(v, tuple) and isinstance(v[0], int) else v) for k, v in tab.items()})

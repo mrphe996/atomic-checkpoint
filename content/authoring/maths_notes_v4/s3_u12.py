@@ -310,3 +310,23 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): bar models for mass and capacity; thermometers at the starting value ----
+from maths_notes_v4.pic_primary import hand, BARS, S, GROUPS
+_grp = lambda size, total: BARS([{"label": f"groups of {size}", "segs": [S(size, 1), S(size, 1), S("…", 2, 1)], "total": total}])
+_take = lambda whole, part: BARS([{"label": "", "segs": [S(part, 1, 1), S("?", 2)], "total": whole}])
+_th = lambda v: {"kind": "thermometer", "min": 0, "max": 40, "value": v, "major": 10, "minor": 2}
+hand(NOTES, {
+    "s1p02": _grp("250 g", "1 kg"), "s1a01": _grp("200 g", "1 kg"), "s2p03": _grp("200 ml", "1 l"), "s2a01": _grp("500 ml", "5 l"),
+    "s1p08": GROUPS(3, "150 g"), "s2p08": GROUPS(3, "250 ml"),
+    "s1a02": _take("2 kg", "350 g"), "s2p02": _take("2 l", "750 ml"), "s2a02": _take("3 l", "1 l 400 ml"),
+    "s3r02": _th(10), "s3m03": _th(15), "s3a01": _th(24), "s3a02": _th(3),
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps
+_fig = lambda i: next(q.get("fig") for les in NOTES.values() for l in les["practice"].values() for q in l if q["id"] == i)
+add_figs(NOTES, {"m3u12s1a02": steps("m3u12s1a02", "* Advanced. Work out 2 kg − 350 g. Give the answer in grams. Show your working.", 1650, [[2000, 1650]],
+    ["2 kg = 2000 g", "2000 − 350 = 1650"], "Change kilograms to grams first.", "2 kg = 2000 g, and 2000 − 350 = 1650 g.",
+    traps=[(348, "Change 2 kg into grams first: 2 kg = 2000 g.")], unit="g", diff="H", obj="O1", lines=2, fig=_fig("m3u12s1a02"))})

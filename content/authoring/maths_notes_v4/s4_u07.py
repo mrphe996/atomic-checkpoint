@@ -208,3 +208,23 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): bar models for fractions of amounts ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+from maths_notes_v4.kit4 import frac_of
+hand(NOTES, {
+    "s2p01": frac_of(5, 6, 36), "s2p03": frac_of(1, 4, "$80"), "s2p05": frac_of(3, 4, "60 minutes"), "s2p06": frac_of(5, 8, "32 pages"),
+    "s2p08": frac_of(1, 2, "100 cm"),
+    "s2a01": BARS([{"label": "", "segs": [S("9", 1, 1), S("", 1), S("", 1), S("", 1)], "total": "?"}]),
+    "s2a02": BARS([{"label": "", "segs": [S("", 1, 1), S("", 1, 1), S("", 1)], "total": "?"}], note="2 parts = 14"),
+    "s1a03": BARS([{"label": "", "segs": [S("walk 12", 12, 1), S("?", 18)], "total": "30 children"}]),
+    "s1p08": {"kind": "pie", "labels": ["", "", "", ""], "values": [1, 1, 1, 1]},
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps
+_fig = lambda i: next(q.get("fig") for les in NOTES.values() for l in les["practice"].values() for q in l if q["id"] == i)
+add_figs(NOTES, {"m4u07s2p06": steps("m4u07s2p06", "A book has 32 pages. Sam has read ⅝ of it. How many pages has he read? Show your working.", 20, [[4, 20]],
+    ["32 ÷ 8 = 4", "4 × 5 = 20"], "Divide by the denominator, then multiply by the numerator.", "⅛ of 32 is 4, so ⅝ is 5 × 4 = 20 pages.",
+    traps=[(4, "4 pages is ⅛. Sam read 5 eighths."), (12, "12 is what is left to read (⅜).")], unit="", diff="M", obj="O2", fig=_fig("m4u07s2p06"))})

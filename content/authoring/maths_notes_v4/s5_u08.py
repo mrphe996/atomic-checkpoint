@@ -218,3 +218,21 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+hand(NOTES, {
+    "s1p08": {"kind": "row", "items": [{"kind": "bag", "counts": {"red": 2, "blue": 8}}, {"kind": "bag", "counts": {"red": 2, "blue": 2}}]},
+    "s1p06": {"kind": "bag", "counts": {"red": 3}}, "s1a02": {"kind": "bag", "counts": {"red": 5, "blue": 3}},
+    "s2r04": {"kind": "spinner", "labels": ["blue", ""]}, "s2a03": {"kind": "spinner", "labels": ["red", "", ""]},
+    "s2p08": BARS([{"label": "", "segs": [S("point up 14", 14, 1), S("?", 20)], "total": "40 trials"}]),
+    "s2a01": BARS([{"label": "", "segs": [S("14", 14, 1), S("", 26)], "total": "40 trials"}], note="predict for 200 trials"),
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps
+_fig = lambda i: next(q.get("fig") for les in NOTES.values() for l in les["practice"].values() for q in l if q["id"] == i)
+add_figs(NOTES, {"m5u08s2a01": steps("m5u08s2a01", "* Advanced. A drawing pin lands point up 14 times in 40 trials. Predict how many times it lands point up in 200 trials. Show your working.", 70, [[5, 70]],
+    ["200 ÷ 40 = 5", "14 × 5 = 70"], "200 trials is how many lots of 40?", "200 trials is 5 lots of 40, so expect 14 × 5 = 70 point up.",
+    traps=[(14, "14 was for 40 trials. There are 5 times as many trials now.")], unit="", diff="H", obj="O2", fig=_fig("m5u08s2a01"))})

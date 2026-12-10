@@ -315,3 +315,14 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand
+hand(NOTES, {"s2r07": {"kind": "circle", "d": "16 cm"}, "s2p02": {"kind": "circle", "r": "5 cm"}, "s2a03": {"kind": "circle", "d": "20 cm"}})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps, tri_pts
+add_figs(NOTES, {"m6u05s2a01": steps("m6u05s2a01", "* Advanced. 6 circles of radius 1 cm fit exactly in a 2-by-3 grid inside a rectangle. Find the perimeter of the rectangle. Show your working.", 20, [[6, 4, 20]],
+    ["diameter = 2 × 1 = 2 cm", "length = 3 × 2 = 6 cm", "width = 2 × 2 = 4 cm", "perimeter = 2 × (6 + 4) = 20 cm"], "Each circle is as wide as its diameter.", "Each diameter is 2 cm, so the rectangle is 6 cm by 4 cm and its perimeter is 20 cm.",
+    traps=[(10, "That is half the perimeter: add all four sides."), (24, "That is the area. The question asks for the perimeter.")], unit="cm", diff="H", obj="O2")})

@@ -212,3 +212,13 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): the lesson's books chart and shoe-size dot plot; scale questions drawn as described ----
+from maths_notes_v4.pic_primary import hand
+_BK, _DP = (1, "barchart"), (2, "dotplot")
+hand(NOTES, {
+    "s1r07": _BK, "s1p06": _BK, "s2p02": _DP, "s2p06": _DP, "s2p08": _DP,
+    "s1r08": {"kind": "barchart", "labels": ["A"], "values": [70], "ymax": 100, "step": 10},
+    "s1p08": {"kind": "barchart", "labels": ["A"], "values": [15], "ymax": 20, "step": 2},
+    "s2r07": {"kind": "dotplot", "labels": ["1", "2", "3"], "counts": [2, 5, 3]},
+})

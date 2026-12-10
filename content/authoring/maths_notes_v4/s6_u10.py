@@ -312,3 +312,19 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): word problems drawn as their calculation (area model / groups) ----
+from maths_notes_v4.pic_primary import hand, pic
+_c = lambda t: pic({"prompt": t, "id": "x"})
+hand(NOTES, {k: _c(v) for k, v in {
+    "s1p01": "365 × 28?", "s1p02": "1275 × 18?", "s1p06": "1200 × 37?", "s1a02": "72 × 1440?",
+    "s2r07": "30 ÷ 4?", "s2p01": "650 ÷ 28?", "s2p05": "900 ÷ 36?", "s2m06": "32 ÷ 5?",
+}.items() if _c(v)})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps, tri_pts
+add_figs(NOTES, {"m6u10s1p01": steps("m6u10s1p01", "A cinema sells 365 tickets a day for 28 days. How many tickets is that? Show your working.", 10220, [[7300, 2920, 10220], [10950, 730, 10220]],
+    ["365 × 20 = 7300", "365 × 8 = 2920", "7300 + 2920 = 10 220"], "Split 28 into 20 and 8, multiply each part, then add.", "365 × 20 = 7300 and 365 × 8 = 2920, so 7300 + 2920 = 10 220 tickets.",
+    traps=[(10950, "That is 365 × 30. The cinema is open for 28 days, not 30."), (3285, "Check the place value: 365 × 20 is 7300, not 730.")], unit="", diff="M", obj="O1",
+    fig={"kind": "areamodel", "side": ["20", "8"], "top": ["300", "60", "5"], "cells": [["", "", ""], ["", "", ""]]})})

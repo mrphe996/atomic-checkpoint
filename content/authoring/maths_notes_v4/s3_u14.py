@@ -212,3 +212,7 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): the clock at the start of the turn ----
+from maths_notes_v4.pic_primary import hand
+hand(NOTES, {"s1r04": {"kind": "clock", "h": 12, "m": 0}, "s1p01": {"kind": "clock", "h": 12, "m": 15}, "s1p02": {"kind": "clock", "h": 12, "m": 30}})

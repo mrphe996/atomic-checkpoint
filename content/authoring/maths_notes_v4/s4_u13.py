@@ -209,3 +209,14 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+from maths_notes_v4.kit4 import frac_rows
+_cake = BARS([{"label": "", "segs": [S("Sam", 1, 1)] + [S("", 1, 1)] * 2 + [S("Mia", 1, 2)] + [S("", 1, 2)] + [{"t": "", "w": 1, "fill": "#fff"}] * 3, "total": "1 cake"}])
+hand(NOTES, {
+    "s1p06": BARS([{"label": "", "segs": [S("$199", 199), S("$49", 49, 1)], "total": "?"}]),
+    "s1p08": BARS([{"label": "", "segs": [S("lose 285", 2, 1), S("?", 4)], "total": "1000 points"}]),
+    "s2p03": _cake, "s2p05": _cake,
+    "s2p06": {"kind": "bars", "rows": frac_rows(7, 10)}, "s2a01": {"kind": "bars", "rows": frac_rows(9, 9)},
+})

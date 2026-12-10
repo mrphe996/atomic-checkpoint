@@ -46,6 +46,7 @@
       a0 = a1;
     });
     s += `<circle cx="${cx}" cy="${cy}" r="4" fill="#1F2A37"/>`;
+    if (o.note) s += T(240, 306, o.note, { size: 13, fill: GREY });
     return { svg: W(s), a: {} };
   };
   // squares on a grid (nets, patterns): o.cells [[col,row]...], o.cols, o.rows, o.grid (faint background grid), o.mirror {x|y: line position}

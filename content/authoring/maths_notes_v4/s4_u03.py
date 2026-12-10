@@ -309,3 +309,22 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): bar models for the missing-number word problems ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+hand(NOTES, {
+    "s1r08": BARS([{"label": "", "segs": [S("30", 3, 1), S("70", 7)], "total": "★"}]),
+    "s1p05": BARS([{"label": "", "segs": [S("sold 37", 37, 1), S("left 56", 56)], "total": "? at the start"}]),
+    "s1p06": BARS([{"label": "", "segs": [S("☐", 1), S("☐", 1)], "total": "46"}]),
+    "s1a03": BARS([{"label": "", "segs": [S("★", 2), S("★", 2), S("14", 1, 1)], "total": "50"}]),
+    "s2p07": BARS([{"label": "710", "segs": [S("365", 365), S("?", 250, 1)], "total": ""}, {"label": "365", "segs": [S("365", 365)], "total": ""}]),
+    "s2a02": BARS([{"label": "smaller", "segs": [S("?", 3)], "total": ""}, {"label": "larger", "segs": [S("?", 3), S("136", 1, 1)], "total": ""}], note="together 600"),
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps
+_fig = lambda i: next(q.get("fig") for les in NOTES.values() for l in les["practice"].values() for q in l if q["id"] == i)
+add_figs(NOTES, {"m4u03s1p05": steps("m4u03s1p05", "A shop had some apples. It sold 37 and has 56 left. How many apples did it have at the start? Show your working.", 93, [[93]],
+    ["start = sold + left", "37 + 56 = 93"], "The apples sold and the apples left together make the start.", "37 + 56 = 93 apples at the start.",
+    traps=[(19, "That is 56 − 37. The start is the sold and the left added together.")], unit="", diff="M", obj="O1", lines=2, fig=_fig("m4u03s1p05"))})

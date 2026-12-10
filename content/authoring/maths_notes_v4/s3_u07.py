@@ -207,3 +207,11 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+hand(NOTES, {
+    "s2p02": BARS([{"label": "", "segs": [S("cat 8", 8), S("dog 12", 12, 1), S("fish ?", 6, 2)], "total": "25 pets"}]),
+    "s2p03": {"kind": "barchart", "labels": ["cat", "dog"], "values": [8, 12], "ymax": 14, "step": 2},
+    "s2a02": BARS([{"label": "", "segs": [S("?", 4), S("?", 4), S("6", 6, 1), S("8", 8, 2)], "total": "24 votes"}]),
+})

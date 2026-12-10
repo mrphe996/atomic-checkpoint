@@ -214,3 +214,15 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): questions about the lesson's own charts get those charts ----
+from maths_notes_v4.pic_primary import hand
+_LG, _FD = (2, "linegraph"), (2, "barchart")
+hand(NOTES, {
+    "s2r01": _LG, "s2r02": _LG, "s2r03": _LG, "s2r08": _LG, "s2p02": _LG, "s2p03": _LG, "s2p08": _LG, "s2m01": _LG, "s2m02": _LG,
+    "s2r04": _FD, "s2r05": _FD, "s2p01": _FD, "s2a03": _FD, "s2m03": _FD, "s2m06": _FD,
+    "s1p04": {"kind": "barchart", "labels": ["A"], "values": [10], "ymax": 16, "step": 4},
+    "s1p06": {"kind": "barchart", "labels": ["cat", "dog", "fish", "other"], "values": [9, 11, 4, 6], "ymax": 12, "step": 1},
+    "s1m05": {"kind": "barchart", "labels": ["A", "B"], "values": [6, 9], "ymax": 10, "step": 1},
+    "s1p02": {"kind": "bars", "rows": [{"label": "", "segs": [{"t": "pasta 14", "w": 14}, {"t": "rice 10", "w": 10, "c": 1}, {"t": "soup 6", "w": 6, "c": 2}, {"t": "salad ?", "w": 7, "fill": "#fff"}], "total": "40 pupils"}]},
+})

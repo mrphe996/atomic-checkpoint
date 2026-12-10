@@ -211,3 +211,12 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand
+_cube = {"kind": "solid", "solid": "cuboid", "labels": {"a": "", "b": "", "c": ""}}
+hand(NOTES, {
+    "s1p07": {"kind": "row", "items": [_cube, _cube]},
+    "s2a02": {"kind": "cells", "cells": [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]], "cols": 4, "rows": 3, "note": "each square 3 cm by 3 cm"},
+    "s2p01": {"kind": "cells", "cells": [[0, 0], [0, 1], [1, 1], [2, 1], [3, 1], [3, 2]], "cols": 4, "rows": 3},
+})

@@ -223,3 +223,10 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): the lesson's time-difference table for the time-zone questions ----
+from maths_notes_v4.pic_primary import hand
+_t = list(NOTES.values())[1]
+_tab = next(b["table"] for b in _t["blocks"] if isinstance(b, dict) and isinstance(b.get("table"), dict) and b["table"].get("head", [""])[0] == "City")
+_TZ = {"kind": "ctable", "cols": _tab["head"], "rows": _tab["rows"]}
+hand(NOTES, {k: _TZ for k in ("s2r01", "s2r02", "s2r03", "s2r04", "s2r05", "s2r06", "s2r07", "s2r08", "s2p01", "s2p02", "s2p03", "s2p05", "s2p07", "s2p08", "s2a01", "s2a02", "s2m01", "s2m02", "s2m03", "s2m05", "s2m06")})

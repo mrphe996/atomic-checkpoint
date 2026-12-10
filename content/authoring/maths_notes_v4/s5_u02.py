@@ -214,3 +214,10 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand
+hand(NOTES, {
+    "s1p05": {"kind": "shape", "pts": [[0, 0], [4, 0], [2, 3.46]], "s": ["?", "", ""], "note": "perimeter 27 cm"},
+    "s2r06": {"kind": "cells", "cells": [[5, 0]], "cols": 6, "rows": 1, "grid": True, "mirror": {"x": 2}},
+})

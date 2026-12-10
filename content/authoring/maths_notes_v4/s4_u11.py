@@ -211,3 +211,12 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): 100-square grids and bar models for percentages ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+_pc = lambda total, parts, lab: BARS([{"label": "", "segs": [S(lab, 1, 1)] + [S("", 1)] * (parts - 1), "total": total}])
+hand(NOTES, {
+    "s2r01": {"kind": "waffle", "n": 60}, "s2r06": {"kind": "waffle", "n": 90}, "s2m01": {"kind": "waffle", "n": 20}, "s2m04": {"kind": "waffle", "n": 60},
+    "s2p06": _pc("$40", 2, "50% off"), "s2p07": _pc("$60", 10, "10%"), "s2a02": _pc("50", 5, "20%"),
+    "s2a01": BARS([{"label": "", "segs": [S("8", 1, 1), S("", 1), S("", 1), S("", 1)], "total": "?"}], note="25% = 8"),
+})

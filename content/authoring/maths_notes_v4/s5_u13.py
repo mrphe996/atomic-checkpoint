@@ -219,3 +219,22 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): ratio bars (one box per part) ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+_r = lambda a, b, na="first", nb="second", note=None: BARS([{"label": na, "segs": [S("", 1, 0)] * a, "total": ""}, {"label": nb, "segs": [S("", 1, 1)] * b, "total": ""}], note=note)
+hand(NOTES, {
+    "s1r04": _r(2, 1, "eggs", "cups of flour", "5 cups"), "s1r05": _r(1, 5, note="first part = 4"), "s1r06": _r(3, 2, note="first part = 9"),
+    "s1r08": _r(2, 5, "squares", "circles", "6 squares"), "s1p01": _r(3, 1, "blue", "white", "12 tins of blue"), "s1p02": _r(3, 1, "blue", "white", "12 tins of blue"),
+    "s1p03": _r(5, 2, note="second part = 14"), "s1p05": _r(4, 3, "boys", "girls", "21 girls"), "s1p07": _r(1, 3, "stars", "hearts", "32 shapes"),
+    "s1a01": _r(2, 3, "red", "white", "40 beads"), "s2a02": _r(2, 5, "green", "yellow", "70 counters"),
+    "s1m02": _r(1, 2, note="first = 3"), "s1m03": _r(1, 3, note="first = 5"), "s1m04": _r(2, 1, note="first = 10"), "s1m06": _r(1, 4, note="second = 20"),
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps
+_fig = lambda i: next(q.get("fig") for les in NOTES.values() for l in les["practice"].values() for q in l if q["id"] == i)
+add_figs(NOTES, {"m5u13s1a01": steps("m5u13s1a01", "* Advanced. Red and white beads are in the ratio 2 : 3. There are 40 beads in total. How many are red? Show your working.", 16, [[5, 8, 16]],
+    ["2 + 3 = 5 parts", "40 ÷ 5 = 8 in each part", "2 × 8 = 16"], "Add the parts, find one part, then take 2 parts.", "There are 5 parts; each part is 40 ÷ 5 = 8, so red is 2 × 8 = 16.",
+    traps=[(24, "24 is the white beads (3 parts)."), (20, "The beads are not split in half: share by 2 : 3.")], unit="", diff="H", obj="O1", fig=_fig("m5u13s1a01"))})

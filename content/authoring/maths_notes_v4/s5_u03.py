@@ -314,3 +314,18 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+hand(NOTES, {
+    "s1p05": BARS([{"label": "", "segs": [S("2.5 cm", 2.5), S("1.2", 1.2, 1), S("1.2", 1.2, 1), S("1.2", 1.2, 1)], "total": "?"}]),
+    "s1p07": BARS([{"label": "", "segs": [S("?", 3, 1), S("+6", 1), S("+6", 1), S("+6", 1), S("+6", 1)], "total": "30"}]),
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps
+_fig = lambda i: next(q.get("fig") for les in NOTES.values() for l in les["practice"].values() for q in l if q["id"] == i)
+add_figs(NOTES, {"m5u03s1p05": steps("m5u03s1p05", "A plant is 2.5 cm tall and grows 1.2 cm a week. How tall is it after 3 weeks (cm)? Show your working.", 6.1, [[3.6, 6.1], [3.7, 4.9, 6.1]],
+    ["1.2 × 3 = 3.6", "2.5 + 3.6 = 6.1"], "Find the total growth, then add the starting height.", "It grows 1.2 × 3 = 3.6 cm, so it is 2.5 + 3.6 = 6.1 cm tall.",
+    traps=[(3.6, "That is only the growth: add the 2.5 cm it started at."), (5.5, "Check 1.2 × 3: it is 3.6.")], unit="cm", diff="M", obj="O1", fig=_fig("m5u03s1p05"))})

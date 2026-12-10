@@ -214,3 +214,13 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): the arrangements of squares described in the questions ----
+from maths_notes_v4.pic_primary import hand
+_n = lambda cells, C, R: {"kind": "cells", "cells": cells, "cols": C, "rows": R}
+_cross = _n([[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]], 4, 3)
+hand(NOTES, {
+    "s1p01": _n([[0, 0], [0, 1], [1, 1], [2, 1], [3, 1], [3, 2]], 4, 3),
+    "s1p02": _n([[0, 1], [1, 1], [2, 1], [0, 0], [1, 0], [2, 0]], 3, 2),
+    "s1m03": _cross, "s1r03": _cross, "s1m04": _n([[i, 0] for i in range(6)], 6, 1), "s1p03": _cross,
+})

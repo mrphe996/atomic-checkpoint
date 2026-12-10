@@ -81,29 +81,29 @@
    "course": 13,
    "subject": "Maths",
    "stage": 3,
-   "count": 741,
-   "uses": 897
+   "count": 789,
+   "uses": 954
   },
   {
    "course": 14,
    "subject": "Maths",
    "stage": 4,
-   "count": 800,
-   "uses": 888
+   "count": 868,
+   "uses": 969
   },
   {
    "course": 15,
    "subject": "Maths",
    "stage": 5,
-   "count": 805,
-   "uses": 878
+   "count": 872,
+   "uses": 984
   },
   {
    "course": 16,
    "subject": "Maths",
    "stage": 6,
-   "count": 740,
-   "uses": 776
+   "count": 860,
+   "uses": 913
   },
   {
    "course": 17,
@@ -123,8 +123,8 @@
    "course": 19,
    "subject": "Maths",
    "stage": 9,
-   "count": 1238,
-   "uses": 1349
+   "count": 1249,
+   "uses": 1360
   },
   {
    "course": 21,

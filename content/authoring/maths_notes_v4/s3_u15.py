@@ -210,3 +210,11 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand
+hand(NOTES, {
+    "s1p07": (1, "barchart"), "s1p05": {"kind": "barchart", "labels": ["A"], "values": [7], "ymax": 10, "step": 2},
+    "s2p01": {"kind": "venn", "sets": ["even", "more than 5"]}, "s2p02": {"kind": "venn", "sets": ["even", "more than 5"]},
+    "s2a03": {"kind": "venn", "sets": ["multiple of 2", "multiple of 5"]},
+})

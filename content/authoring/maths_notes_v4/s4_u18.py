@@ -213,3 +213,15 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): the square and the mirror line, never the image ----
+from maths_notes_v4.pic_primary import hand
+def _sq(side, d):
+    C = 2 * d + 2
+    if side in "LR": return {"kind": "cells", "cells": [[0 if side == "L" else C - 1, 0]], "cols": C, "rows": 1, "grid": True, "mirror": {"x": d + 1}}
+    return {"kind": "cells", "cells": [[0, 0 if side == "U" else C - 1]], "cols": 1, "rows": C, "grid": True, "mirror": {"y": d + 1}}
+hand(NOTES, {
+    "s2r01": _sq("L", 2), "s2r02": _sq("R", 5), "s2r03": _sq("U", 1), "s2m01": _sq("L", 1), "s2m02": _sq("U", 3), "s2m06": _sq("R", 4),
+    "s2a01": {"kind": "coord", "x": [0, 10], "y": [0, 6], "points": [{"x": 8, "y": 2, "l": "image (8, 2)"}], "lines": [{"x": 5, "label": "x = 5"}]},
+    "s1a01": {"kind": "coord", "x": [0, 8], "y": [0, 6], "points": [{"x": 0, "y": 0, "l": "start"}]},
+})

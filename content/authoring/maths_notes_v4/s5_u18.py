@@ -211,3 +211,12 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): the given points only ----
+from maths_notes_v4.pic_primary import hand
+_g = lambda pts, X=8, Y=7, poly=None: dict({"kind": "coord", "x": [0, X], "y": [0, Y], "points": [{"x": x, "y": y, "l": l} for x, y, l in pts]}, **({"polys": [{"pts": poly}]} if poly else {}))
+hand(NOTES, {
+    "s1p08": _g([(2, 2, "A")]), "s2p02": _g([(2, 3, "(2, 3)")]), "s2p05": _g([(5, 6, "(5, 6)")]),
+    "s1a01": _g([(0, 0, ""), (4, 0, ""), (5, 2, "")]), "s1p07": _g([(0, 3, "(0, 3)"), (6, 3, "(6, 3)")]),
+    "s2a02": _g([(3, 4, "(3, 4)")], 8, 7, [[1, 1], [4, 1], [4, 3], [1, 3]]),
+})

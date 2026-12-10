@@ -211,3 +211,12 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+_hb = lambda a, b, tot: BARS([{"label": "", "segs": [S(f"heads {a}", 1), S(f"tails {b}", 1, 1)], "total": tot}])
+hand(NOTES, {
+    "s2p02": {"kind": "barchart", "labels": ["green", "yellow"], "values": [48, 12], "ymax": 50, "step": 10},
+    "s2p08": _hb(23, "?", "50 flips"), "s2r04": _hb(15, 15, "30 flips"), "s2p03": _hb(52, 48, "100 flips"),
+    "s2p05": {"kind": "bag", "counts": {"red": 1, "blue": 1}}, "s1p05": {"kind": "bag", "counts": {"red": 3}}, "s1m06": {"kind": "bag", "counts": {"blue": 6}},
+})

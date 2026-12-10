@@ -219,3 +219,11 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps, tri_pts
+add_figs(NOTES, {"m6u07s1p02": steps("m6u07s1p02", "A square of side 10 cm is cut along a diagonal. What is the area of one triangle (cm²)? Show your working.", 50, [[100, 50]],
+    ["10 × 10 = 100", "100 ÷ 2 = 50"], "Find the area of the square, then halve it.", "The square is 10 × 10 = 100 cm², so each triangle is 100 ÷ 2 = 50 cm².",
+    traps=[(100, "That is the whole square. The diagonal cuts it into two equal triangles."), (20, "That is half the perimeter, not the area.")], unit="cm²", diff="M", obj="O1",
+    fig={"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["10 cm", "", "", ""], "right": [0, 1, 2, 3]})})

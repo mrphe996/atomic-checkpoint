@@ -210,3 +210,10 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand, GROUPS, BARS, S
+hand(NOTES, {
+    "s2p03": GROUPS(6, 48), "s2p05": {"kind": "areamodel", "side": ["7"], "top": ["50", "2"], "cells": [["?", "?"]]},
+    "s1p06": BARS([{"label": "boxes of 6", "segs": [S("6", 1), S("6", 1), S("…", 3, 1)], "total": "40 eggs"}]),
+})

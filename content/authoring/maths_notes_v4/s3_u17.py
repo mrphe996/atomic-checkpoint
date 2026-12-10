@@ -211,3 +211,15 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): bead patterns shown up to the asked bead ----
+from maths_notes_v4.pic_primary import hand
+_C = {"R": "#F4A6A6", "B": "#9EC1F2", "Y": "#FCE39A", "G": "#A8DDB5", "?": "#FFFFFF"}
+_beads = lambda s: {"kind": "cells", "cells": [[i, 0, _C[c], c] for i, c in enumerate(s.split())]}
+hand(NOTES, {
+    "s2r05": _beads("R B R ?"),
+    "s2a01": _beads("R B B Y R B B Y"),
+    "s2p03": _beads("B R Y ? ?"),
+    "s2r04": {"kind": "row", "items": [_beads("R B R"), _beads("R B B")]},
+    "s2p04": _beads("R R B R R B"),
+})

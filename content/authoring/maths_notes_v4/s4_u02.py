@@ -209,3 +209,10 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): the lesson's bus timetable for the questions that read it ----
+from maths_notes_v4.pic_primary import hand
+_t = list(NOTES.values())[1]
+_tab = next(b["table"] for b in _t["blocks"] if isinstance(b, dict) and isinstance(b.get("table"), dict) and b["table"].get("head", [""])[0] == "Stop")
+_TT = {"kind": "ctable", "cols": _tab["head"], "rows": _tab["rows"]}
+hand(NOTES, {k: _TT for k in ("s2r03", "s2r04", "s2r08", "s2p03", "s2p05", "s2m06")})

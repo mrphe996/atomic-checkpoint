@@ -720,6 +720,9 @@ def _tpic(q):
     p = _re.sub(r"\. (?:Type|Write|Give) .*$", ".", q["prompt"].replace("* Advanced. ", ""))
     m = _re.match(r"^Find the value of (.+) when (.+)\.$", p)
     if m: p = f"{m[1]} when {m[2].replace(' and ', ', ')}?"
+    m = _re.search(r"V = LWh to find the volume V when L = (\d+) cm, W = (\d+) cm and h = (\d+) cm", p)
+    if m: return {"kind": "solid", "solid": "cuboid", "labels": {"a": f"L = {m[1]} cm", "b": f"W = {m[2]} cm", "c": f"h = {m[3]} cm"}}
+    if _re.search(r"subject of A = \(a \+ b\)h/2", p): return {"kind": "shape", "pts": [[0, 0], [8, 0], [6, 3.5], [2, 3.5]], "s": ["b", "", "a", ""], "alt": {"v": 3, "t": "h"}}
     p = _re.sub(r"^(?:Expand and simplify|Complete the grid to expand|Expand|Simplify fully|Simplify) (.+?)\.$", r"\1", p)
     return _pic(dict(q, prompt=p))
 

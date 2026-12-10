@@ -213,3 +213,8 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand
+from maths_notes_v4.kit4 import reg_pts
+hand(NOTES, {"s1r08": {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [4, 0], [1.5, 3]]}, {"kind": "shape", "pts": [[0, 0], [4, 0], [2.5, 3]]}]}})

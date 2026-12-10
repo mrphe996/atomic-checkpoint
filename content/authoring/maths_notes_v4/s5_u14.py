@@ -216,3 +216,32 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026): shapes with the given lengths, '?' for the asked one (no counting grid) ----
+from maths_notes_v4.pic_primary import hand, RECT
+from maths_notes_v4.kit4 import tri_sides, reg_pts
+_rc = lambda a, b, note=None: dict({"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3.5], [0, 3.5]], "s": [a, b, "", ""], "right": [0, 1, 2, 3]}, **({"note": note} if note else {}))
+_sqr = lambda lab, note=None: dict({"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [lab, "", "", ""], "right": [0, 1, 2, 3]}, **({"note": note} if note else {}))
+hand(NOTES, {
+    "s1r04": {"kind": "shape", "pts": tri_sides(7, 6, 5), "s": ["7 cm", "6 cm", "5 cm"]}, "s1m03": {"kind": "shape", "pts": tri_sides(5, 4, 3), "s": ["5", "4", "3"]},
+    "s1r08": {"kind": "shape", "pts": reg_pts(6), "s": ["3 cm"] * 6},
+    "s1p01": _rc("8 cm", "?", "perimeter 26 cm"), "s1p03": RECT("9", "6", " m"), "s1p05": _sqr("?", "perimeter 64 cm"),
+    "s1p08": {"kind": "shape", "pts": [[0, 0], [3, 0], [3, 1], [3, 2], [0, 2], [0, 1]], "s": ["3 cm", "1 cm", "1 cm", "3 cm", "1 cm", "1 cm"]},
+    "s1a01": _rc("2w", "w", "perimeter 24 cm"), "s1a03": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 3], [3, 3], [3, 4], [0, 4]], "s": ["4 cm", "", "", "1 cm", "", "4 cm"]},
+    "s1p02": {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 2], [2, 2], [2, 5], [0, 5]], "s": ["6", "2", "4", "3", "2", "5"]},
+    "s2r06": _sqr("10 m"), "s2p03": _sqr("?", "area 49 cm²"), "s2p06": RECT("7", "6", " cm"), "s2a01": _rc("6 cm", "?", "perimeter 20 cm"),
+    "s2a03": _sqr("?", "perimeter 32 cm"), "s2m04": _rc("?", "4", "area 20"),
+    "s2p01": {"kind": "shape", "pts": [[0, 0], [5, 0], [5, 2], [3, 2], [3, 5], [0, 5]], "s": ["5", "2", "", "3", "3", ""]},
+})
+
+
+# ---- show your working (Dec 2026): a multi-step practice question asks for the working ----
+from maths_notes_v4.kit4 import add_figs, steps
+_fig = lambda i: next(q.get("fig") for les in NOTES.values() for l in les["practice"].values() for q in l if q["id"] == i)
+add_figs(NOTES, {
+  "m5u14s1p03": steps("m5u14s1p03", "Fence costs $4 per metre. A garden is 9 m by 6 m. How much does it cost to fence all the way round, in dollars? Show your working.", 120, [[30, 120], [15, 30, 120]],
+    ["perimeter = 9 + 6 + 9 + 6 = 30 m", "30 × 4 = 120"], "Find the perimeter first, then multiply by the cost of 1 metre.", "The perimeter is 30 m, so the fence costs 30 × $4 = $120.",
+    traps=[(216, "That uses the area (54). A fence goes round the edge: use the perimeter."), (60, "That is only two sides. Add all four sides.")], unit="$", diff="M", obj="O1", fig=_fig("m5u14s1p03")),
+  "m5u14s2a01": steps("m5u14s2a01", "* Advanced. A rectangle has perimeter 20 cm and length 6 cm. What is its area (cm²)? Show your working.", 24, [[4, 24], [8, 4, 24]],
+    ["20 − 12 = 8", "8 ÷ 2 = 4 (width)", "6 × 4 = 24"], "Use the perimeter to find the width first.", "The two lengths make 12 cm, so the two widths make 8 cm and each is 4 cm. Area = 6 × 4 = 24 cm².",
+    traps=[(14, "14 is the length added to the width: multiply them for the area."), (84, "Find the width first: it is not 14 cm.")], unit="cm²", diff="H", obj="O2", fig=_fig("m5u14s2a01"))})

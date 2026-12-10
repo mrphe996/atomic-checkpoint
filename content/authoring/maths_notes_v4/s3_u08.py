@@ -216,3 +216,11 @@ from maths_notes_v4.kit4 import auto_figs
 from maths_notes_v4.pic_primary import pic as test_pic, lesson_data
 auto_figs(NOTES, test_pic)
 lesson_data(NOTES)
+
+# ---- hand-drawn pictures (Dec 2026) ----
+from maths_notes_v4.pic_primary import hand, BARS, S
+hand(NOTES, {
+    "s2p01": {"kind": "numline", "min": 8, "max": 26, "step": 1, "hops": [{"from": 10, "by": 14, "label": "?"}]},
+    "s2p06": BARS([{"label": "weeks of 7 days", "segs": [S("7", 1), S("7", 1), S("…", 2, 1)], "total": "35 days"}]),
+    "s2m06": BARS([{"label": "weeks of 7 days", "segs": [S("7", 1), S("…", 1, 1)], "total": "14 days"}]),
+})

@@ -225,3 +225,11 @@ def _line(q):   # section 2: angles on a straight line
 
 auto_figs(NOTES, _line)
 test_pic = lambda q: _line(q) or __import__("maths_notes_v4.pic_primary", fromlist=["pic"]).pic(q)
+
+# ---- hand-drawn pictures (Dec 2026): angles on a straight line (algebra ones not drawn to scale) ----
+from maths_notes_v4.pic_primary import hand
+_ln = lambda a, labs, ns=False: dict({"kind": "anglept", "angles": a, "labels": labs, "line": True}, **({"note": "not drawn to scale"} if ns else {}))
+hand(NOTES, {
+    "s2p05": _ln([75, 105], ["x", "2x"], True), "s2p08": _ln([35, 145], ["35°", "?"]),
+    "s2a01": _ln([60, 70, 50], ["x", "x", "40°"], True), "s2a02": _ln([80, 100], ["x", "x + 30°"], True),
+})
