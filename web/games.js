@@ -54,7 +54,9 @@ window.Games = (function () {
     star: () => { tone(1320, 0, 0.08, 'sine', 0.1); tone(1760, 0.06, 0.1, 'sine', 0.08); },
     level: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.11, 0.28, 'triangle', 0.16)),
     end: () => [784, 659, 523, 659, 784].forEach((f, i) => tone(f, i * 0.1, 0.2, 'triangle', 0.13)) };
-  function sfx(k) { try { SFX[k] && SFX[k](); } catch (e) { } }
+  // right/wrong/pairs come from the CamDay sound library; the arcade noises stay synthesised here; all obey the learner's Sound effects switch
+  const LIB = { right: 'dung', wrong: 'sai', pair: 'ghep', pairs: 'ghep-xong' };
+  function sfx(k) { try { if (window.Sfx && !Sfx.enabled()) return; if (window.Sfx && LIB[k]) return void Sfx.play(LIB[k]); SFX[k] && SFX[k](); } catch (e) { } }
   const TUNE = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1047, 988, 784, 659, 587];
   function musicOn(on) {
     Snd.music = on; clearInterval(Snd.timer); Snd.timer = null;
@@ -212,7 +214,7 @@ window.Games = (function () {
     }
     function float(text, x, y) { const f = h('div', { class: 'float', style: `left:${x}px;top:${y}px` }, text); arena.append(f); setTimeout(() => f.remove(), 950); }
     function mark(w, ok) { const m = (S.words = S.words || {}); const r = m[w.id] || [0, 0, 0]; r[0]++; if (ok) r[1]++; r[2] = Date.now(); m[w.id] = r; st.seen.push(w); if (!ok && !st.missed.some(x => x.id === w.id)) st.missed.push(w); }
-    function good(w, x, y) { st.combo++; st.right++; const p = 10 + Math.min(10, st.combo - 1) * 2 + Math.floor(L / 2); st.score += p; mark(w, true); sfx('right'); if (x != null) float('+' + p, x, y); hud(); }
+    function good(w, x, y, snd) { st.combo++; st.right++; const p = 10 + Math.min(10, st.combo - 1) * 2 + Math.floor(L / 2); st.score += p; mark(w, true); sfx(snd || 'right'); if (x != null) float('+' + p, x, y); hud(); }
     function bad(w, hit) { st.combo = 0; st.wrong++; if (hit !== false) st.hearts--; mark(w, false); sfx('wrong'); arena.classList.remove('shake'); void arena.offsetWidth; arena.classList.add('shake'); hud(); if (st.hearts <= 0) setTimeout(finish, 500); }
     const progress = (n, of) => { bar.style.width = Math.round(n / of * 100) + '%'; };
 
@@ -351,7 +353,7 @@ window.Games = (function () {
       if (lock || A.st.done || b.classList.contains('open') || b.classList.contains('done')) return;
       A.sfx('flip'); b.classList.add('open'); if (cd.side === 'word') A.say(cd.w.w, cd.w.audio); open.push({ b, cd });
       if (open.length === 2) { lock = true; const [x, y] = open; open = [];
-        if (x.cd.w.id === y.cd.w.id && x.cd.side !== y.cd.side) { setTimeout(() => { x.b.classList.add('done'); y.b.classList.add('done'); A.good(x.cd.w); found++; A.progress(found, pairs); lock = false; if (found === pairs) { A.st.score += left * 2; A.hud(); setTimeout(A.finish, 600); } }, 350); }
+        if (x.cd.w.id === y.cd.w.id && x.cd.side !== y.cd.side) { setTimeout(() => { x.b.classList.add('done'); y.b.classList.add('done'); A.good(x.cd.w, undefined, undefined, found + 1 === pairs ? 'pairs' : 'pair'); found++; A.progress(found, pairs); lock = false; if (found === pairs) { A.st.score += left * 2; A.hud(); setTimeout(A.finish, 600); } }, 350); }
         else { setTimeout(() => { x.b.classList.remove('open'); y.b.classList.remove('open'); A.st.combo = 0; A.st.wrong++; A.sfx('wrong'); const m = x.cd.w; const r = (A.S.words = A.S.words || {})[m.id] || [0, 0, 0]; r[0]++; A.S.words[m.id] = r; if (!A.st.missed.includes(m)) A.st.missed.push(m); A.hud(); lock = false; }, 900); } }
     }
     const tm = setInterval(() => { if (A.st.done) return clearInterval(tm); left--; prompt(); if (left <= 0) { clearInterval(tm); ws.filter(w => !grid.querySelector(`.gmc.done[data-w="${w.id}"]`)).forEach(w => { if (!A.st.missed.includes(w)) A.st.missed.push(w); }); A.finish(); } }, 1000);

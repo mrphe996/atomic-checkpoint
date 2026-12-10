@@ -1,0 +1,110 @@
+{
+"dung": {
+"dur": 0.43,
+"kb": 3.9
+},
+"dung-nho": {
+"dur": 0.47,
+"kb": 4.1
+},
+"dung-lon": {
+"dur": 0.3,
+"kb": 2.9
+},
+"sai": {
+"dur": 0.16,
+"kb": 1.9
+},
+"sai-nho": {
+"dur": 0.16,
+"kb": 1.9
+},
+"sai-lon": {
+"dur": 0.16,
+"kb": 1.9
+},
+"sua-dung": {
+"dur": 0.67,
+"kb": 5.8
+},
+"sua-dung-nho": {
+"dur": 0.72,
+"kb": 6.2
+},
+"sua-dung-lon": {
+"dur": 0.4,
+"kb": 3.7
+},
+"buoc-giai": {
+"dur": 0.07,
+"kb": 1.1
+},
+"ghep": {
+"dur": 0.17,
+"kb": 1.9
+},
+"ghep-xong": {
+"dur": 0.73,
+"kb": 6.2
+},
+"xong-practice": {
+"dur": 1.45,
+"kb": 11.9
+},
+"xong-practice-lon": {
+"dur": 1.06,
+"kb": 8.8
+},
+"da-nop": {
+"dur": 0.53,
+"kb": 4.7
+},
+"sao-1": {
+"dur": 0.5,
+"kb": 4.5
+},
+"sao-2": {
+"dur": 0.85,
+"kb": 7.2
+},
+"sao-3": {
+"dur": 1.2,
+"kb": 9.8
+},
+"xong-dao-1": {
+"dur": 1.5,
+"kb": 12.3
+},
+"xong-dao-2": {
+"dur": 1.95,
+"kb": 15.8
+},
+"xong-dao-3": {
+"dur": 1.84,
+"kb": 14.9
+},
+"xong-dao-4": {
+"dur": 1.6,
+"kb": 13.1
+},
+"xong-dao-5": {
+"dur": 2.32,
+"kb": 14.0
+},
+"xong-dao-6": {
+"dur": 1.5,
+"kb": 12.3
+},
+"xong-unit-lon": {
+"dur": 0.88,
+"kb": 7.4
+},
+"xong-hanh-trinh": {
+"dur": 3.7,
+"kb": 22.1
+},
+"sao-hanh-trinh": {
+"dur": 4.75,
+"kb": 28.2
+}
+}

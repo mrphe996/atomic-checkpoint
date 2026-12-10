@@ -40,13 +40,13 @@
           Backend.demo ? el('button', { class: 'btn small', type: 'button', id: 'becomeAdmin', onclick: () => { Backend.demo.setRole('admin'); Core.S.me.profile.role = 'admin'; render(); } }, 'Make this preview account an administrator') : null));
         return;
       }
-      const tabs = [['overview', 'Overview'], ['learners', 'Learners'], ['users', 'Users'], ['content', 'Content'], ['exams', 'Exams'], ['reports', 'Reports'], ['news', 'News & roadmap'], ['settings', 'Settings'], ['errors', 'Page errors'], ['audit', 'Audit log']];
+      const tabs = [['overview', 'Overview'], ['learners', 'Learners'], ['users', 'Users'], ['content', 'Content'], ['exams', 'Exams'], ['reports', 'Reports'], ['news', 'News & roadmap'], ['settings', 'Settings'], ['errors', 'Page errors'], ['sounds', 'Sounds'], ['audit', 'Audit log']];
       m.append(el('div', { class: 'adhead' }, el('div', {}, el('span', { class: 'eyebrow' }, 'CAMDAY'), el('h1', { style: 'margin:0' }, 'Admin console')),
         el('a', { class: 'btn small', href: '#staff' }, 'Marking queue →')),
         el('div', { class: 'btnrow adtabs', role: 'tablist' }, ...tabs.map(([k, t]) => el('button', { class: 'chip' + (A.tab === k ? ' on' : ''), type: 'button', role: 'tab', id: 'adTab-' + k, 'aria-selected': String(A.tab === k), onclick: () => { A.tab = k; render(); } }, t))));
       const box = el('div', { class: 'adbody', id: 'adBody' }); m.append(box);
       box.append(el('p', { class: 'muted' }, 'Loading…'));
-      try { const f = { overview, learners, users, content, exams, reports, news, settings, errors, audit }[A.tab]; const kids = await f(); box.innerHTML = ''; box.append(...[].concat(kids)); }
+      try { const f = { overview, learners, users, content, exams, reports, news, settings, errors, sounds, audit }[A.tab]; const kids = await f(); box.innerHTML = ''; box.append(...[].concat(kids)); }
       catch (e) { console.error(e); box.innerHTML = ''; box.append(el('div', { class: 'banner adv', role: 'alert' }, errText(e))); }
     }
 
@@ -349,6 +349,24 @@
     }
 
     /* ---------- audit log ---------- */
+    /* ---------- sounds: the CamDay sound library (media/sfx), with where each effect plays ---------- */
+    async function sounds() {
+      if (!window.Sfx) return el('p', { class: 'muted' }, 'The sound player is not loaded.');
+      const idx = await fetch('media/sfx/index.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+      const WHERE = { 'Right/Wrong': 'Every practice question (Check answer), the Stage 1–3 picture rooms, the word games', Steps: 'Maths “Show your working”: a working line that is right, when the learner leaves it', Matching: 'Practice: labelling a diagram, matching pairs; the pairs game',
+        Done: 'Practice summary · Unit Test / exam / Checkpoint saved · placement quiz result · Stage 7–9 Unit passed', Stars: 'Island map (Stages 1–6): new stars on a lesson island', Journey: 'Island map: a Unit expedition done, the whole journey (treasure); “Hear the cheer again” on the profile' };
+      const groups = ['All', ...new Set(Sfx.LIST.map(x => x.group))]; A.sndG = A.sndG || 'All';
+      const out = el('div', {});
+      const draw = () => { out.innerHTML = ''; const rows = Sfx.LIST.filter(x => A.sndG === 'All' || x.group === A.sndG);
+        out.append(el('p', { class: 'muted' }, `${rows.length} of ${Sfx.LIST.length} sounds · made for CamDay (tools/build-sfx.py) · learners can switch effects off in Settings; lessons, Listening and words always play`),
+          table(['Sound', 'When it plays', 'Group', 'Stages', 'Length', 'Size', 'Volume', ''], rows.map(x => { const f = idx[x.k] || {};
+            return el('tr', {}, el('td', {}, el('code', {}, x.k + '.mp3')), el('td', {}, x.use, el('br'), el('small', { class: 'muted' }, WHERE[x.group] || '')), el('td', {}, tag(x.group)), el('td', {}, x.stages),
+              el('td', {}, f.dur != null ? f.dur + ' s' : '—'), el('td', {}, f.kb != null ? f.kb + ' KB' : '—'), el('td', {}, Math.round(x.vol * 100) + '%'),
+              el('td', {}, el('button', { class: 'btn small', type: 'button', 'data-snd': x.k, onclick: () => Sfx.play(x.k, { exact: true, force: true, wait: 0 }) }, '▶ Play'))); }), 'notex')); };
+      draw();
+      return [el('div', { class: 'btnrow', role: 'group', 'aria-label': 'Filter sounds' }, ...groups.map(g => el('button', { class: 'chip' + (A.sndG === g ? ' on' : ''), type: 'button', 'aria-pressed': String(A.sndG === g), onclick: () => { A.sndG = g; render(); } }, g))), out];
+    }
+
     async function audit() {
       const rows = await B().audit();
       if (!rows.length) return el('p', { class: 'muted' }, 'No admin actions yet.');

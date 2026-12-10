@@ -2703,3 +2703,5 @@ html.dark .loadover .lo-logo{content:url(camday_icon.svg);height:64px}
 .pp-msp{display:block;width:100%;height:auto;margin:6px 0;border:1px solid var(--line);background:#fff}
 .ppform{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0}.ppform label{display:flex;flex-direction:column;gap:4px;font-weight:600}
 @media (max-width:900px){.pp-mark{grid-template-columns:1fr}.pp-side{position:static;max-height:none}.pp-no{display:none}}
+.stepl li.stepok{position:relative}.stepl li.stepok::after{content:"\2713";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--ok);font-weight:800}
+.trcell{display:flex;flex-direction:column;gap:6px}.trcell .trcard{flex:1}.trcheer{align-self:flex-start}

@@ -54,7 +54,10 @@
   }
   function renderBody(q, host, ctx) {
     const seed = (ctx.seed || 's') + q.id; let resp = ctx.resp != null ? JSON.parse(JSON.stringify(ctx.resp)) : null;
-    const changed = () => { ctx.onChange && ctx.onChange(resp); };
+    let pairFx = null; const changed = () => { ctx.onChange && ctx.onChange(resp); if (pairFx) pairFx(); };
+    // practice only: a click when a pair (label on a diagram, match) is put right, a longer one for the last pair
+    const pairSound = n => { let had = n(); return () => { const now = n(), all = now === pairAll(); if (now > had && window.Sfx) Sfx.play(all ? 'ghep-xong' : 'ghep'); had = now; }; };
+    let pairAll = () => 0;
     const api = { get: () => resp, lock() { host.classList.add('locked'); host.querySelectorAll('input,select,textarea,button.opt,button.chip,button.mv,button.cell').forEach(x => x.disabled = true); } };
     const W = el('div', { class: 'qbody' }); host.append(W);
     // shared context of a multi-part question (investigation text, diagram, results table) – shown above the question
@@ -109,6 +112,7 @@
       }
       case 'label': {
         resp = resp || {}; const keys = Object.keys(q.spots); const labels = shuffle(Object.values(q.spots), seed);
+        if (ctx.live) { pairAll = () => keys.length; pairFx = pairSound(() => keys.filter(k => resp[k] === q.spots[k]).length); }
         const { box, f } = figureBox(q.fig, {}); let picked = null;
         const svg = box.querySelector('svg'); const NS = 'http://www.w3.org/2000/svg';
         const pool = el('div', { class: 'chips', role: 'listbox', 'aria-label': 'Labels' });
@@ -147,6 +151,7 @@
       case 'match': {
         // Unit Test papers reach the browser without their keys: they carry lefts / rights instead of pairs
         resp = resp || {}; const lefts = q.pairs ? q.pairs.map(p => ({ l: p.l })) : (q.lefts || []).map(l => ({ l })); const rights = q.pairs ? shuffle(q.pairs.map(p => p.r), seed) : (q.rights || []).slice();
+        if (ctx.live && q.pairs) { pairAll = () => q.pairs.length; pairFx = pairSound(() => q.pairs.filter(p => resp[p.l] === p.r).length); }
         const tb = el('div', { class: 'match' });
         // two ways to match: choose from the list, or tap a left item and then its partner below (easier on a phone)
         let pick = null; const rows = []; const mark = () => rows.forEach(x => { x.b.classList.toggle('on', x.l === pick); x.b.setAttribute('aria-pressed', String(x.l === pick)); });
@@ -167,7 +172,12 @@
         const line = i => { if (window.AtomicMath && window.katex) return (AtomicMath.field || AtomicMath.input)({ value: resp.w[i] || '', vars: q.vars || 'x', onInput: v => { resp.w[i] = v; changed(); } }).el;
           const inp = el('input', { type: 'text', class: 'shortin mathin', 'aria-label': `Working, line ${i + 1}`, autocomplete: 'off', spellcheck: 'false', value: resp.w[i] || '', placeholder: i ? '' : 'e.g. 180 − 48 − 67 = 65' });
           inp.oninput = () => { resp.w[i] = inp.value; changed(); }; return inp; };
-        const draw = () => { list.innerHTML = ''; resp.w.forEach((_, i) => list.append(el('li', {}, line(i)))); };
+        // a working line that reaches a value of one of the methods is a right step: a tick and a short sound when the learner leaves the line (never while typing)
+        const GC = window.GradeCore, goal = ctx.live ? [].concat(...(q.methods || [])) : [], okLine = t => { if (!GC || !goal.length || !String(t || '').trim()) return false;
+          const vals = []; String(t).split('=').forEach(side => { const f = GC.exprFn(side.replace(/[°%]/g, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }); return vals.some(x => goal.some(y => GC.near(x, y, q.tol))); };
+        const heard = new Set(), mark = (li, i) => { const ok = okLine(resp.w[i]); li.classList.toggle('stepok', ok); li.title = ok ? 'This step is right' : '';
+          if (ok && !heard.has(resp.w[i])) { heard.add(resp.w[i]); window.Sfx && Sfx.play('buoc-giai'); } };
+        const draw = () => { list.innerHTML = ''; resp.w.forEach((_, i) => { const li = el('li', {}, line(i)); li.addEventListener('focusout', () => setTimeout(() => mark(li, i), 0)); if (okLine(resp.w[i])) { li.classList.add('stepok'); heard.add(resp.w[i]); } list.append(li); }); };
         const more = el('button', { class: 'btn small stepadd', type: 'button', onclick: () => { if (resp.w.length >= 8) return; resp.w.push(''); draw(); changed(); } }, '+ Add a line');
         const fin = el('input', { type: 'text', inputmode: 'decimal', class: 'numin stepfin', 'aria-label': 'Your final answer', value: resp.v || '', placeholder: 'answer' });
         fin.oninput = () => { resp.v = fin.value; changed(); };
@@ -345,6 +355,7 @@
   }
   function fbHead(kind, title, sub) { return el('div', { class: 'fbh' }, el('span', { class: 'fbi ' + kind, 'aria-hidden': 'true' }, { ok: '✓', bad: '✗', guide: '💡', warn: '!' }[kind] || '•'), el('div', {}, el('b', {}, title), sub ? el('small', {}, sub) : null)); }
   function practice(q, host, o) {
+    if (window.Sfx && !o.nested) Sfx.cancel();   // a new question: a sound still waiting from the last one is dropped
     // o: {rec, save(rec), seed, onDone(rec), mode:'stop'|'ex'}
     const rec = o.rec || {}; rec.tries = rec.tries || 0;
     const mine = (q.listen && q.listen.audio) || q.audio;   // a new question card silences another question's recording
@@ -384,7 +395,7 @@
     }
     if (q.src) host.append(el('p', { class: 'src' }, 'Source: ', el('a', { href: q.src.url, target: '_blank', rel: 'noopener' }, q.src.name)));
     const body = el('div'); host.append(body);
-    const api = renderBody(q, body, { seed: o.seed, resp: rec.resp, onChange: r => { rec.resp = r; } });
+    const api = renderBody(q, body, { seed: o.seed, resp: rec.resp, live: true, onChange: r => { rec.resp = r; } });   // live: practice, so right steps may be shown (never in tests)
     const fb = el('div', { class: 'fb', 'aria-live': 'polite' }); const add = (...k) => fb.append(...k.filter(x => x != null && x !== false)); const actions = el('div', { class: 'btnrow' });
     const checkBtn = el('button', { class: 'btn primary shine', type: 'button' }, 'Check answer');
     let hintShown = false; const hintBox = el('div', { class: 'hintbox', hidden: true });
@@ -425,9 +436,10 @@
       if (!g.answered) { fb.className = 'fb warn'; fb.textContent = g.fb[0] || 'Please answer first.'; return; }
       rec.tries++; rec.resp = api.get();
       o.onCheck && o.onCheck(g, rec);
-      if (g.ok) { rec.ok = true; rec.done = true; rec.score = rec.tries === 1 ? 1 : rec.tries === 2 ? 0.5 : 0; showSolved(g); finish(); return; }
+      const fx = k => window.Sfx && Sfx.play(k);
+      if (g.ok) { rec.ok = true; rec.done = true; rec.score = rec.tries === 1 ? 1 : rec.tries === 2 ? 0.5 : 0; fx(rec.wrong ? 'sua-dung' : 'dung'); showSolved(g); finish(); return; }
       if (g.trap && g.trap.fig) { const fx = host.querySelector('.qbody > .fig'); if (fx) fx.innerHTML = Fig.get(g.trap.fig.kind, g.trap.fig).svg; }   // show the angle (or part) the learner actually found
-      rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = api.get();
+      rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = api.get(); fx('sai');
       if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); api.lock(); showReveal(g); o.save(rec); return; }
       fb.className = 'fb bad'; fb.innerHTML = '';
       add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null);
@@ -475,6 +487,7 @@
         if (!heard) { fb.className = 'fb warn'; fb.textContent = 'Listen first.'; return; }
         const v = inp.value; if (!v.trim()) { fb.className = 'fb warn'; fb.textContent = 'Type your answer in the box.'; return; }
         tries++; rec.ans[i] = v; const ok = typedOk(v, g.accept, true);
+        if (window.Sfx) Sfx.play(ok ? (tries > 1 ? 'sua-dung' : 'dung') : 'sai');
         if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept[0]), g.why ? el('p', {}, g.why) : null); }
         else { fb.className = 'fb bad'; fb.replaceChildren(el('b', {}, 'Not quite – one more try.'), el('p', {}, g.hint || 'Listen again and look at the words.')); }
         o.save && o.save(rec);

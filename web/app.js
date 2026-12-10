@@ -1311,6 +1311,7 @@
       if (!coreLeft()) btns.push({ t: 'Exit task', id: 'finishRoom', on: exit('u-' + Core.UNO) });
       const name = (LV.find(x => x[0] === k) || [])[1];
       focusDone(F, `${name} questions finished!`, `⭐ ${right} of ${qs.length} right first time. ${k === 'req' && nxt ? `Lesson ${nxt.id} is now open.` : ''}`, btns);
+      if (window.Sfx) Sfx.play('xong-practice');
       drawTop(); xpTick(); refreshToc();
     };
     function gameBreak(after) {
@@ -1886,8 +1887,11 @@
     sea.querySelectorAll('.clu').forEach(g => onKey(g, () => report(units.find(u => u.n === +g.dataset.unit))));
     requestAnimationFrame(() => { if (treasure.claimed) centre('#treasure', 'auto'); else if (here && got) centre('#isle-' + here.id.replace('.', '-'), 'auto'); });
     // the journey moment: the guide hops to each island finished since the map last showed it and pins the new stars; a passed Unit Test sails on to the next unit's introduction
+    let finaleMix = false, mixPlayed = false;
     { const S = hopStore(); saveHop(hopSnap(units));
       const ev = []; if (S) units.forEach((u, ui) => { u.lessons.forEach(l => { if (!l.mission && l.stars > (S.l[l.id] || 0)) ev.push({ L: l, from: S.l[l.id] || 0 }); }); if (u.testDone && !S.t[u.n]) ev.push({ u, next: units[ui + 1] }); });
+      // new stars on the visit that finishes the journey: one mixed clip (stars + applause) plays with the finale instead of separate sounds
+      try { finaleMix = !!(ev.length && treasure.claimed && !localStorage.getItem(`camday.isleWin.${Core.STAGE}.${st.id}`)); } catch (e) { }
       if (ev.length) setTimeout(() => hopAlong(ev), 500); }
     async function hopAlong(ev) {
       while (document.querySelector('.storyov')) await new Promise(r => setTimeout(r, 400));   // after the world's story or a dialog
@@ -1907,9 +1911,10 @@
         pos = to; put(pos); hop.classList.remove('land'); void hop.getBBox(); hop.classList.add('land'); };
       for (const e of ev) {
         if (e.L) { centre(isl(e.L)); await wait(500); await jump(at(isl(e.L)));
-          for (const p of sea.querySelectorAll(`${isl(e.L)} .hopstar`)) { p.setAttribute('fill', '#FFE555'); p.classList.remove('hopstar'); p.classList.add('starpop'); chime(); await wait(380); }
+          const pops = [...sea.querySelectorAll(`${isl(e.L)} .hopstar`)]; if (pops.length && window.Sfx && !finaleMix) Sfx.play('sao-' + Math.min(3, pops.length), { wait: 0 });   // one clip, a note per star, in step with the stars
+          for (const p of pops) { p.setAttribute('fill', '#FFE555'); p.classList.remove('hopstar'); p.classList.add('starpop'); await wait(350); }
           await wait(400); }
-        else { centre('#exp-' + e.u.n); await wait(500); await jump(at('#exp-' + e.u.n)); sea.querySelector('#exp-' + e.u.n).classList.add('starpop'); chime(); await wait(900);
+        else { centre('#exp-' + e.u.n); await wait(500); await jump(at('#exp-' + e.u.n)); sea.querySelector('#exp-' + e.u.n).classList.add('starpop'); if (window.Sfx && !finaleMix) Sfx.play('xong-dao-' + Math.min(6, Math.max(1, Core.levelOf(Core.STAGE))), { wait: 0 }); await wait(900);
           if (e.next) { const L0 = e.next.lessons[0]; centre(isl(L0)); await wait(500); await jump(at(isl(L0))); await wait(500); report(e.next); } }
       }
       // then on to the next lesson, and the guide stays there (the map always shows it on the lesson to do next)
@@ -1917,8 +1922,6 @@
       if (nx && at(isl(nx)) && String(at(isl(nx))) !== String(pos)) { centre(isl(nx)); await wait(500); await jump(at(isl(nx))); }
       await wait(450); hop.remove(); if (stay) stay.style.visibility = '';
     }
-    function chime() { try { const AC = window.AudioContext || window.webkitAudioContext; const a = chime.ctx = chime.ctx || new AC(), t = a.currentTime;
-      [880, 1320].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(0.0001, t + i * .08); g.gain.exponentialRampToValueAtTime(0.18, t + i * .08 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * .08 + .45); o.connect(g); g.connect(a.destination); o.start(t + i * .08); o.stop(t + i * .08 + .5); }); } catch (e) { } }
     m.append(el('details', { class: 'card isle-list' }, el('summary', {}, 'Course details: every unit, time and Unit Test result'), await stageTable()));
     Core.loadFinal().then(F => { if (F) m.append(finalCard(F, Core.levelInfo())); });
     // tap a picture = start learning: a mission island opens its mission, any other island opens the lesson (or its practice once the lesson is done)
@@ -1937,7 +1940,7 @@
     }
     // Captain Shelly the reporter: a big turtle with a microphone reads the unit's introduction aloud (child's voice), words light up as she speaks
     // Captain Shelly the reporter: a big turtle with a microphone reads aloud (child's voice), words light up as she speaks
-    function announce(title, text, src, buttons, extra) {
+    function announce(title, text, src, buttons, extra, fx) {
       const words = text.split(/\s+/), audio = new Audio(src);
       const line = el('p', { class: 'rptext' }, ...words.map(w => el('span', {}, w + ' ')));
       const close = () => { audio.pause(); Islands.music.duck(false); ov.remove(); };
@@ -1953,7 +1956,8 @@
       audio.addEventListener('play', () => { Islands.music.duck(true); ov.classList.add('talking'); });
       audio.addEventListener('ended', () => { Islands.music.duck(false); ov.classList.remove('talking'); spans.forEach(sp => sp.classList.add('on')); });
       ov.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); ov.addEventListener('click', e => { if (e.target === ov) close(); });
-      document.body.append(ov); const f = ov.querySelector('.btn.gold') || ov.querySelector('.btn'); f && f.focus(); replay();
+      document.body.append(ov); const f = ov.querySelector('.btn.gold') || ov.querySelector('.btn'); f && f.focus();
+      if (fx && window.Sfx) Sfx.cue(fx, { keep: true, wait: 2500 }).then(() => { if (ov.isConnected) replay(); }); else replay();   // the cheer first, then the guide speaks
     }
     function report(u) {
       announce(`${T.guide} reports · Unit ${u.n}: ${u.title}`, Islands.talk(W, u), Islands.voice(W, 'talk', units.indexOf(u) + 1),
@@ -1982,7 +1986,9 @@
       try { localStorage.setItem(`camday.isleWin.${Core.STAGE}.${st.id}`, '1'); } catch (e) { }
       announce(`Treasure found · ${W.title.replace('Science Explorers: ', '')}`, Islands.winText(W), Islands.voice(W, 'win', 1),
         [{ t: '🎓 My certificate', cls: 'primary', on: () => go('cert') }, { t: '🗺 My treasures', cls: '', on: () => go('profile') }].concat(next ? [{ t: `${T.vehEm} Go to Stage ${k + 1}`, on: () => go('stage-' + next) }] : []),
-        el('div', { class: 'rpleft rpwin' }, el('span', { html: `<svg viewBox="-160 -120 320 220" width="200" aria-hidden="true">${Islands.treasure(true, Core.STAGE)}</svg>` }), el('span', { class: 'jbadge', html: Islands.journeyBadge(W, true) })));
+        el('div', { class: 'rpleft rpwin' }, el('span', { html: `<svg viewBox="-160 -120 320 220" width="200" aria-hidden="true">${Islands.treasure(true, Core.STAGE)}</svg>` }), el('span', { class: 'jbadge', html: Islands.journeyBadge(W, true) })),
+        finaleMix && !mixPlayed ? 'sao-hanh-trinh' : 'xong-hanh-trinh');
+      mixPlayed = true;   // tapping the treasure later replays the plain cheer; the map stays quiet for the rest of this visit
     }
     function openNotebook() {
       const body = el('div', { class: 'isle-card nb' }, el('p', { class: 'muted', style: 'margin:0' }, `Every ${T.place} you explore adds the rule you discovered. Read them before a Unit Test!`),
@@ -2354,7 +2360,7 @@
       if (UI.submitting) return true; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
       draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); X.save();
       const wait = modal('Marking…', 'Please keep this page open.', []);
-      try { clearInterval(timer); const meta = { leaves: draft.leaves || 0, auto: reason !== 'student', reason }; guardOff(); await X.onSubmit(draft.answers, draft.key, meta); UI.testOn = false; UI.testIdx = 0; UI.flags = {}; wait(); }
+      try { clearInterval(timer); const meta = { leaves: draft.leaves || 0, auto: reason !== 'student', reason }; guardOff(); await X.onSubmit(draft.answers, draft.key, meta); if (window.Sfx) Sfx.once('da-nop', 'sub:' + draft.key, { keep: true }); UI.testOn = false; UI.testIdx = 0; UI.flags = {}; wait(); }
       catch (x) { wait(); guardOn(route, draft, X.save); Guard.submit = r => send(r); modal('Could not submit', errText(x) + ' Your answers are saved as a draft – try again.', [{ t: 'OK', cls: 'primary' }]); }
       finally { UI.submitting = false; }
     }
@@ -2417,7 +2423,7 @@
       return;
     }
     examRoom({ title: `Unit Test ${Core.UNO} · ${C.unit.title} · Paper ${form}`, qs, max: TestRules.paperMax(qs), draft, save: () => Core.persist(), seed: st.id + form, deadline: draft.deadline,
-      onSubmit: async (answers, key, meta) => { const r = await Core.submitTest(st, form, answers, key, meta); delete st.test.drafts[form]; Core.persist(); Core.flush(); if (r.attempt.status === 'final' && r.attempt.passed) confetti(); go('result'); } });
+      onSubmit: async (answers, key, meta) => { const r = await Core.submitTest(st, form, answers, key, meta); delete st.test.drafts[form]; Core.persist(); Core.flush(); if (r.attempt.status === 'final' && r.attempt.passed) { confetti(); if (window.Sfx && Core.levelOf(Core.STAGE) >= 7) Sfx.once('xong-unit-lon', 'unit:' + st.id + ':' + Core.UNIT, { keep: true }); } go('result'); } });
   }
 
   /* ---------- Tests & exams hub: every Unit Test of the stage + the end-of-year exams ---------- */
@@ -2974,13 +2980,14 @@
         const grid = el('div', { class: 'trgrid' }); box.append(grid); m.append(box);
         keys.forEach(async k => { const p = await Core.courseProgress(k).catch(() => ({ passed: 0, units: 6 })), won = p.units && p.passed >= p.units, W = Islands.world(k);
           const T = Islands.theme(W), pct = p.units ? Math.round(p.passed / p.units * 100) : 0;
-          grid.append(el('a', { class: 'trcard' + (won ? ' won' : ''), href: '#stage-' + k, style: `--tbg:${T.bg}` },
+          const cheer = won && window.Sfx ? el('button', { type: 'button', class: 'btn small trcheer', onclick: () => Sfx.play('xong-hanh-trinh', { wait: 0 }).then(o => { if (o === 'off') toast('Sound effects are off – switch them on in Settings'); }) }, '▶ Hear the cheer again') : null;
+          grid.append(el('div', { class: 'trcell' }, el('a', { class: 'trcard' + (won ? ' won' : ''), href: '#stage-' + k, style: `--tbg:${T.bg}` },
             el('span', { class: 'trpic', html: `<svg class="trchest" viewBox="-160 -120 320 220" aria-hidden="true">${Islands.treasure(won, k)}</svg><svg class="trguide" viewBox="-50 -48 100 76" aria-hidden="true">${Islands.turtle(1, W)}</svg>` },
               el('span', { class: 'trbadge', html: Islands.journeyBadge(W, won) })),
             el('span', { class: 'trtxt' }, el('span', { class: 'trsub' }, `${W.subject === 'maths' ? 'Maths' : W.subject === 'esl' ? 'English' : 'Science'} · Stage ${k % 10}`),
               el('b', { class: 'trname' }, W.title.replace(/^\w+ Explorers: /, '')), el('small', { class: 'muted' }, `with ${T.guide}`),
               el('span', { class: 'trbar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(p.units), 'aria-valuenow': String(p.passed), 'aria-label': 'Unit Tests passed' }, el('i', { style: `width:${pct}%` })),
-              el('small', { class: won ? 'trok' : 'trnext' }, won ? 'Treasure, stage badge and certificate earned' : `${p.passed} of ${p.units} Unit Tests passed · pass them all for the treasure`)))); }); }
+              el('small', { class: won ? 'trok' : 'trnext' }, won ? 'Treasure, stage badge and certificate earned' : `${p.passed} of ${p.units} Unit Tests passed · pass them all for the treasure`))), cheer)); }); }
     }
     const cell = (done, total) => el('span', { class: 'pt-cell' }, el('b', {}, `${done}/${total}`), el('span', { class: 'pbar mini' + (total && done >= total ? ' ok' : '') }, el('i', { style: `width:${total ? Math.round(done / total * 100) : 0}%` })));
     const rowsP = C.sections.map(s => { const vd = Core.videoDone(st, s), core = 8 - Core.reqLeft(st, s).length, pr = s.prac.filter(q => (st.items[q.id] || {}).done).length, ad = s.adv.filter(q => (st.items[q.id] || {}).done).length, done = Core.secDone(st, s), started = vd || core || pr || ad;
@@ -3352,7 +3359,7 @@
       function mark() {
         const by = {}; P.qs.forEach(({ q, n, t }) => { const u = by[n] = by[n] || { n, t, right: 0, total: 0 }; u.total++; let r = false; try { r = P.ans[q.id] != null && !!QE.grade(q, P.ans[q.id]).ok; } catch (x) { } if (r) u.right++; });
         const units = Object.values(by).sort((a, b) => a.n - b.n); units.forEach(u => { u.pct = Math.round(u.right / u.total * 100); });
-        const right = units.reduce((s, u) => s + u.right, 0); P.res = P.done[P.k] = { units, pct: Math.round(right / P.qs.length * 100) }; P.phase = 'result';
+        const right = units.reduce((s, u) => s + u.right, 0); P.res = P.done[P.k] = { units, pct: Math.round(right / P.qs.length * 100) }; P.phase = 'result'; if (window.Sfx) Sfx.play('da-nop', { keep: true });
       }
     }
     function draw() {
@@ -3509,6 +3516,8 @@
       el('section', { class: 'card' }, el('h2', {}, 'Profile'), el('div', { class: 'form' }, field('Nickname', nick, LEADERBOARD ? 'Shown in the app and, if you switch it on, on the leaderboard.' : 'Shown in the app.'), field('Full name for the certificate', full), field('School year', gr), field('Your school', school))),
       el('section', { class: 'card' }, el('h2', {}, '📧 Parent or guardian'), el('div', { class: 'form' }, field('Parent or guardian’s email (optional)', parent, 'We send them one short email when you finish a unit. Leave empty to send nothing.'))),
       el('div', { class: 'btnrow' }, save, msg), e,
+      window.Sfx ? (() => { const c = el('input', { type: 'checkbox', id: 'setSfx' }); c.checked = Sfx.enabled(); c.onchange = () => { Sfx.set(c.checked); if (c.checked) Sfx.play('dung', { wait: 0 }); };
+        return el('section', { class: 'card' }, el('h2', {}, 'Sound'), el('label', { class: 'switch' }, c, el('span', {}, el('b', {}, 'Sound effects'), el('br'), el('small', { class: 'muted' }, 'Short sounds for right and wrong answers, stars and finished lessons. Listening tracks, videos, words read aloud and your recordings always play.')))); })() : null,
       !LEADERBOARD ? null : el('section', { class: 'card' }, el('h2', {}, 'Leaderboard'), el('label', { class: 'switch' }, lb, el('span', {}, el('b', {}, 'Show me on the leaderboard'), el('br'), el('small', { class: 'muted' }, 'Off by default. Only your nickname and ranking score are shown.')))),
       el('section', { class: 'card' }, el('h2', {}, 'Your data'), el('p', {}, 'Download a copy of everything we hold about you, or delete your account and all learning records.'),
         el('div', { class: 'btnrow' }, el('button', { class: 'btn small', type: 'button', id: 'exportBtn', onclick: async () => { const d = await Backend.exportData(); const r = await Core.saveFile('atomic-data-export.json', new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' })); msg3.textContent = r === 'saved' ? 'Downloaded.' : 'Could not download.'; } }, '⬇ Download my data (JSON)'),

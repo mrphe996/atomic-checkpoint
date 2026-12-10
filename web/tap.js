@@ -43,23 +43,29 @@
   // host: element to fill; items: the lesson's questions; o: {rec(q), save(), back(), music?: {on, toggle()}}
   function run(host, items, o) {
     let qi = 0, tries = 0, hinted = false, busy = false, turn = 0, hand = null, list = items.map((_, i) => i), firstRound = true;
+    if (window.Sfx) Sfx.warm(['dung', 'sai', 'sua-dung', 'xong-practice']);
     const H = s => { hush(); dropHand(); host.innerHTML = s; letters(host); tools.querySelector('.tp-hint').hidden = !host.querySelector('.tp-q');
       // the read-aloud button(s) sit in the top row beside hint and music; ‹ question numbers › go along the bottom
       const slot = tools.querySelector('.tp-slot'), bar = host.querySelector('.bar'); slot.replaceChildren(); nav.replaceChildren();
       if (bar) { slot.append(...bar.querySelectorAll('.spk')); const d = bar.querySelector('.dots'); if (d) { nav.innerHTML = d.innerHTML; nav.querySelectorAll('[data-q]').forEach(b => b.onclick = () => goQ(+b.dataset.q)); const on = nav.querySelector('.qn.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); } bar.remove(); }
       nav.hidden = !nav.childElementCount; };
-    const goQ = k => { if (k < 0 || k >= list.length || k === qi) return; turn++; qi = k; show(); };   // look back at a question, or skip ahead
+    const goQ = k => { if (k < 0 || k >= list.length || k === qi) return; turn++; if (window.Sfx) Sfx.cancel(); qi = k; show(); };   // look back at a question, or skip ahead
     const room = () => host.parentNode;
     // the room's own buttons, always in the same place: X (leave), hint, music on/off
     const tools = document.createElement('div'); tools.className = 'tp-tools';
-    tools.innerHTML = btn('tp-x', 'Leave the lesson', I.x) + '<span></span><span class="tp-slot"></span>' + btn('tp-hint', 'Help me', I.hint) + (o.music ? btn('tp-music', 'Music on or off', '') : '');
+    tools.innerHTML = btn('tp-x', 'Leave the lesson', I.x) + '<span></span><span class="tp-slot"></span>' + btn('tp-hint', 'Help me', I.hint) + (o.music ? btn('tp-music', window.Sfx ? 'Music and sound effects on or off' : 'Music on or off', '') : window.Sfx ? btn('tp-sfx', 'Sound effects on or off', '') : '');   // one sound button: the top row keeps its size on a phone
     host.before(tools);
     const nav = document.createElement('nav'); nav.className = 'tp-nav'; nav.setAttribute('aria-label', 'Questions'); nav.hidden = true; host.after(nav);
     tools.querySelector('.tp-x').onclick = () => { stop(); o.back(); };
     tools.querySelector('.tp-hint').onclick = () => giveHint();
     const mb = tools.querySelector('.tp-music');
     const drawMusic = () => { if (!mb) return; mb.innerHTML = o.music.on ? I.musicOn : I.musicOff; mb.setAttribute('aria-pressed', String(o.music.on)); mb.classList.toggle('on', o.music.on); };
-    if (mb) { mb.onclick = () => { o.music.toggle(); drawMusic(); }; drawMusic(); }
+    if (mb) { mb.onclick = () => { o.music.toggle(); if (window.Sfx) Sfx.set(o.music.on); drawMusic(); }; drawMusic(); }   // with music: the same button switches the effects (the words and the voice always play)
+    // sound effects (right/wrong/stars) on or off – the words and the voice always play
+    const sb = tools.querySelector('.tp-sfx'), SFX_ON = '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M20 6l4.4 9 9.9 1.4-7.2 7 1.7 9.9L20 28.6l-8.8 4.7 1.7-9.9-7.2-7 9.9-1.4z" fill="#F5B83D"/><path d="M37 18a8 8 0 0 1 0 12M41 14a14 14 0 0 1 0 20" stroke="#2EAD6B" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
+      SFX_OFF = '<svg viewBox="0 0 48 48" width="40" height="40"><path d="M20 6l4.4 9 9.9 1.4-7.2 7 1.7 9.9L20 28.6l-8.8 4.7 1.7-9.9-7.2-7 9.9-1.4z" fill="#D9D2C3"/><path d="M35 18l9 9M44 18l-9 9" stroke="#E5484D" stroke-width="3.5" stroke-linecap="round"/></svg>';
+    const drawSfx = () => { if (!sb) return; const on = Sfx.enabled(); sb.innerHTML = on ? SFX_ON : SFX_OFF; sb.setAttribute('aria-pressed', String(on)); sb.classList.toggle('on', on); };
+    if (sb) { sb.onclick = () => { Sfx.set(!Sfx.enabled()); drawSfx(); }; drawSfx(); }
     const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.', spell: 'Listen, and spell the word.', gram: 'Look, and tap the word.', look: 'Look, and tap.' };
     const Q = () => items[list[qi]];
     const dots = () => `<button type="button" class="qnav" data-q="${qi - 1}" aria-label="Previous question"${qi ? '' : ' disabled'}>‹</button><span class="qnums">` + list.map((n, i) => `<button type="button" class="qn${((o.seen && o.seen(items[n])) || {}).done ? ' done' : ''}${i === qi ? ' on' : ''}" data-q="${i}" aria-label="Question ${i + 1}"${i === qi ? ' aria-current="step"' : ''}>${i + 1}</button>`).join('') + `</span><button type="button" class="qnav" data-q="${qi + 1}" aria-label="Next question"${qi < list.length - 1 ? '' : ' disabled'}>›</button>`;
@@ -171,6 +177,7 @@
       if (busy) return; busy = true; const my = ++turn, q = Q(), t = q.tap || {}; hush(); dropHand(); el.classList.add('yes');
       if (t.part === 'gram') { const g = host.querySelector('.tp-gap'); if (g) { g.textContent = q.options.find(x => x.ok).t; g.classList.add('on'); } const tr = host.querySelector('.gtrain'); if (tr) tr.classList.add('go'); }
       const r = rec(q); if (!r.done) { r.tries = tries + 1; r.done = true; r.ok = true; r.score = tries === 0 && !hinted ? 1 : 0.5; r.hint = hinted; o.save(); }
+      if (window.Sfx) { await Sfx.cue(tries ? 'sua-dung' : 'dung'); if (my !== turn) return; }   // a different sound when the child put it right after a wrong try
       await say(t.part === 'speak' ? 'Well done!' : o.gram && t.full ? t.full : t.yes || 'Yes!'); if (my !== turn) return;
       await new Promise(x => setTimeout(x, 400)); if (my !== turn) return;
       if (qi < list.length - 1) { qi++; show(); } else end();
@@ -179,6 +186,7 @@
       if (busy) return; const q = Q();
       if (q.options[i].ok) return right(el);
       busy = true; const my = ++turn; hush(); tries++; rec(q).tries = tries; el.classList.remove('no'); void el.getBoundingClientRect(); el.classList.add('no');
+      if (window.Sfx) { await Sfx.cue('sai'); if (my !== turn) return; }
       await say(['read', 'gram', 'look'].includes(q.tap.part) ? 'Try again.' : 'Listen again.'); if (my !== turn) return;
       if (tries >= 2 && !hinted) { hinted = true; const k = q.options.findIndex(x => x.ok); const g = host.querySelectorAll('.opt')[k]; g.classList.add('hint'); pointAt(g); }
       busy = false;
@@ -193,6 +201,7 @@
         host.querySelectorAll('.tile.hint').forEach(x => x.classList.remove('hint'));
         if (k + 1 === need.length) { host.querySelector('.tp-slots').classList.add('yes'); return right(host.querySelector('.tp-slots')); } return; }
       busy = true; const my = ++turn; tries++; rec(q).tries = tries; b.classList.remove('no'); void b.getBoundingClientRect(); b.classList.add('no');
+      if (window.Sfx) await Sfx.cue('sai');
       await say('Try again.'); busy = false; if (my !== turn) return;
       if (tries >= 2) { hinted = true; const g = nextTile(); if (g) { g.classList.add('hint'); pointAt(g); } }
     }
@@ -224,6 +233,7 @@
         <div class="tp-endbtns">${help.length && firstRound ? btn('tp-again', 'Play the hard ones again', I.again + help.map(i => pic((items[i].tap || {}).pic, 56)).join('')) : ''}${btn('tp-home', 'Back to the lesson', I.home)}</div></div>`);
       const a = host.querySelector('.tp-again'); if (a) a.onclick = () => { firstRound = false; list = help; qi = 0; show(); };
       host.querySelector('.tp-home').onclick = () => { hush(); o.back(); };
+      if (window.Sfx) await Sfx.cue('xong-practice');
       await say(help.length && firstRound ? 'Well done! You did it! Let\'s play these again.' : 'Super! You found them all!');
       if (o.finished && host.querySelector('.tp-end')) setTimeout(() => host.querySelector('.tp-end') && o.finished(), 1200);   // a finished lesson: on to the map
     }
