@@ -90,6 +90,7 @@
     const H = document.documentElement; H.classList.add('theme-' + name); if (mode === 'dark') H.classList.add('dark');
     const rel = (self.ATOMIC_CONFIG || {}).release;   // a new file name each release, so phones never keep yesterday's stylesheet
     document.write('<link rel="stylesheet" href="' + (name === 'oak' ? 'styles-oak.css' : 'styles.css') + (rel ? '?v=' + rel : '') + '">');
+    document.write('<link rel="stylesheet" href="tap.css' + (rel ? '?v=' + rel : '') + '">');
     // colours first met in inline styles get their dark value here
     let tag = null; onDef = (n, d) => { if (!tag) { tag = document.createElement('style'); tag.id = 'atomic-dark-vars'; document.head.appendChild(tag); } tag.appendChild(document.createTextNode('html.dark{' + n + ':' + d + '}')); };
   }
