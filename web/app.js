@@ -3026,18 +3026,26 @@
   const artOf = (e, size) => (window.CamEmoji && CamEmoji.el(CamEmoji.name(e) || '', size)) || el('span', { class: 'artfb' }, e);
   const authMark = () => el('a', { href: '#welcome', class: 'authmark', 'aria-label': 'Camday – introduction' }, el('img', { src: 'camday_logo.svg', width: 130, height: 30, alt: 'Camday' }));
   const AUTH_ART = {
-    signin: { t: 'Welcome back!', d: 'Your lessons, questions and progress are waiting where you left them.',
-      pts: [['🎬', 'A short video lesson for every topic'], ['✅', 'Questions marked straight away'], ['🏆', 'Unit Tests, certificates and streaks']] },
-    signup: { t: 'Learn a little every day', d: 'Cambridge Science, Mathematics and English, Stages 1 to 9.',
-      pts: [['🎯', 'Start free: the first unit is open'], ['📈', 'See progress unit by unit'], ['👪', 'Easy for parents to follow']] },
+    signin: { t: 'Welcome back!', d: 'Your lessons, questions and progress in every subject are waiting for you.' },
+    signup: { t: 'Learn a little every day', d: 'Start free: the first unit of each subject is open.' },
   };
+  // three subjects take turns in the middle of the panel: each has its colour, a big drawing, three drawings on an orbit and a few floating words
+  const AUTH_SUBJ = [
+    { k: 'sci', name: 'Science', big: '🔬', orbit: ['🧪', '🌱', '🧲'], words: ['H₂O', 'cells', 'forces'] },
+    { k: 'math', name: 'Mathematics', big: '📐', orbit: ['🧮', '📊', '📏'], words: ['a² + b²', '½ + ¼', 'π'] },
+    { k: 'esl', name: 'English', big: '📖', orbit: ['💬', '🎧', '🔤'], words: ['Hello!', 'ABC', 'read'] },
+  ];
   function authArt(kind) {
-    const A = AUTH_ART[kind], ring = ['🔬', '📐', '📚', '🌍', '✏', '💡', '🧪', '⭐'];
+    const A = AUTH_ART[kind];
     return el('aside', { class: 'authart', 'aria-hidden': 'true' },
-      el('div', { class: 'aa-scene' }, el('div', { class: 'aa-big' }, artOf(kind === 'signin' ? '🎒' : '🚀', 150)),
-        ...ring.map((e, i) => el('span', { class: 'aa-chip c' + i }, artOf(e, 44)))),
+      el('div', { class: 'aa-pills' }, ...AUTH_SUBJ.map((S, i) => el('span', { class: 'aa-pill ' + S.k + ' p' + i }, S.name))),
+      el('div', { class: 'aa-scene' }, el('span', { class: 'aa-blob b1' }), el('span', { class: 'aa-blob b2' }),
+        ...AUTH_SUBJ.map((S, i) => el('div', { class: 'aa-subj ' + S.k + ' s' + i },
+          el('div', { class: 'aa-ring' }, ...S.orbit.map((e, j) => el('span', { class: 'aa-orb o' + j }, el('span', { class: 'aa-orb-in' }, artOf(e, 40))))),
+          el('div', { class: 'aa-big' }, artOf(S.big, 120)),
+          ...S.words.map((w, j) => el('span', { class: 'aa-word w' + j }, w))))),
       el('h2', {}, A.t), el('p', {}, A.d),
-      el('ul', { class: 'aa-pts' }, ...A.pts.map(([e, t]) => el('li', {}, el('span', { class: 'aa-ic' }, artOf(e, 30)), el('span', {}, t)))));
+      el('div', { class: 'aa-stats' }, el('span', {}, el('b', {}, '3'), ' subjects'), el('span', {}, el('b', {}, '9'), ' stages'), el('span', {}, el('b', {}, 'Video'), ' lessons + practice')));
   }
   const authShell = (kind, card) => el('div', { class: 'authwrap authsplit' }, card, authArt(kind));
 
