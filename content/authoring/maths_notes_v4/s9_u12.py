@@ -414,3 +414,101 @@ NOTES[(12, "12.4")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): the dice, cards, letters, bag or spinner the question uses (nothing highlighted), a
+# probability bar split into the outcomes (equal widths, so the unknown cannot be measured), sample-space grids, and
+# two-stage trees with only the given probabilities written on them ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+DICE = {"kind": "dice", "faces": [1, 2, 3, 4, 5, 6]}
+CARDS = lambda a, b: {"kind": "bars", "rows": [{"label": f"cards {a} to {b}", "segs": [{"t": str(i), "w": 1, "c": 2} for i in range(a, b + 1)]}]}
+LETTERS = lambda w: {"kind": "bars", "rows": [{"label": "cards", "segs": [{"t": c, "w": 1, "c": 2} for c in w]}]}
+BAG = lambda **c: {"kind": "bag", "counts": c}
+GRID = {"kind": "ctable", "cols": ["", "1", "2", "3", "4", "5", "6"], "rows": [[str(i)] + [""] * 6 for i in range(1, 7)]}
+TREE = lambda a, b=None: {"kind": "tree", "a": a, "b": b or a}
+
+
+def PBAR(parts):
+    return {"kind": "bars", "rows": [{"label": "all the outcomes", "segs": [{"t": f"{k}: {v}" if k else v, "w": 1, "c": i % 4} for i, (k, v) in enumerate(parts)], "total": "1"}]}
+
+
+def _pic(q):
+    p = _re.sub(r" Give your answer as .*$", "", q["prompt"].replace("* Advanced. ", ""))
+    if _re.match(r"^Dice(?: rolled twice)?: P|^Fair dice|^Dice (?:after|rolled 10)", p): return DICE
+    if _re.match(r"^Two dice|^Dice rolled twice|^Dice twice", p): return GRID
+    m = _re.match(r"^Cards (\d+)–(\d+)", p) or _re.match(r"^(\d+)–(\d+): P", p)
+    if m and int(m[2]) - int(m[1]) <= 19: return CARDS(int(m[1]), int(m[2]))
+    m = _re.search(r"Letters of '?([A-Z]+)'?", p)
+    if m: return LETTERS(m[1])
+    m = _re.match(r"^(?:A bag: )?(\d+) (red|white), (\d+) (blue|black)", p)
+    if m: return BAG(**{m[2]: int(m[1]), m[4]: int(m[3])})
+    m = _re.match(r"^P\(A\) = ([\d.x+ ]+), P\(B\) = ([\d.x+ ]+)(?:, P\(C\) = ([\d.x+ ]+))?(?:, P\(D\) = \?)?", p)
+    if m and ("mutually exclusive" in p or "exhaustive" in p or "C" in p):
+        parts = [("A", m[1]), ("B", m[2])] + ([("C", m[3])] if m[3] else [])
+        return PBAR(parts + ([("D", "?")] if "P(D)" in p else [("rest", "")]))
+    m = _re.match(r"^(Four|Two) outcomes: (.+)\. x\?$", p)
+    if m: return PBAR([("", t.strip()) for t in m[2].split(",") if t.strip()] if "," in m[2] else [("", t) for t in m[2].split(" and ")])
+    m = _re.match(r"^Two coins", p) or _re.match(r"^Coin: tails", p)
+    if m: return TREE([["H", ""], ["T", ""]]) if p.startswith("Two") else None
+    m = _re.match(r"^P\(rain\) ([\d.]+) each day", p)
+    if m: return TREE([["rain", m[1]], ["no rain", ""]])
+    m = _re.match(r"^Tree: routes", p) or _re.match(r"^Branches ([\d.]+) and \?", p)
+    if m: return TREE([["A", m[1] if m.lastindex else ""], ["B", "?" if m.lastindex else ""]])
+    m = _re.match(r"^Spinner with (\d+) equal sections", p)
+    if m: return {"kind": "spinner", "labels": [str(i) for i in range(1, int(m[1]) + 1)]}
+    m = _re.match(r"^Spinner \((\d+) equal parts\)", p)
+    if m: return {"kind": "spinner", "labels": ["red", "blue", "green", "yellow"][:int(m[1])]}
+    m = _re.search(r"P(?:\(win\))? = ([\d.]+)[.,] (?:Expected (?:wins )?in )?(\d+)(?: trials)?", p)
+    if m: return TRIALS(m[2], f"P = {m[1]}")
+    m = _re.match(r"^(\d+) out of (\d+)", p)
+    if m: return {"kind": "bars", "rows": [{"label": f"{m[2]} trials", "segs": [{"t": m[1], "w": int(m[1]), "c": 1}, {"t": "", "w": int(m[2]) - int(m[1]), "fill": "#fff"}]}]}
+    m = _re.match(r"^Relative frequency ([\d.]+) after (\d+) trials", p)
+    if m: return TRIALS(m[2], f"relative frequency {m[1]}")
+    return None
+
+
+TRIALS = lambda n, note: {"kind": "bars", "rows": [{"label": f"{n} trials", "segs": [{"t": "?", "w": 1, "c": 1}, {"t": "", "w": 4, "fill": "#fff"}]}], "note": note}
+add_figs(NOTES, {
+    "m9u12s3r05": TREE([["rain", "0.3"], ["no rain", ""]]), "m9u12s3r06": TREE([["rain", "0.3"], ["no rain", ""]]),
+    "m9u12s3p01": BAG(red=3, blue=2), "m9u12s3p02": BAG(red=3, blue=2), "m9u12s3a03": BAG(red=3, blue=2), "m9u12s3r02": DICE,
+    "m9u12s3p03": TREE([["pass A", "0.8"], ["fail A", ""]], [["pass B", "0.7"], ["fail B", ""]]), "m9u12s3p07": TREE([["works", "0.95"], ["fails", ""]]),
+    "m9u12s3a02": TREE([["green", "p"], ["not green", ""]]), "m9u12s3r01": TREE([["A", "0.5"], ["not A", ""]], [["B", "0.6"], ["not B", ""]]),
+    "m9u12s3m03": TREE([["A", "0.2"], ["not A", ""]], [["B", "0.5"], ["not B", ""]]), "m9u12s1p06": {"kind": "bars", "rows": [{"label": "counters", "segs": [{"t": "9 red", "w": 1, "c": 0}, {"t": "the rest", "w": 3, "c": 3}]}], "note": "P(red) = 0.25"},
+    "m9u12s1a02": PBAR([("red", "0.3"), ("blue", "0.5"), ("green", "40 counters")]), "m9u12s1p05": PBAR([("A", "2x"), ("B", "x + 0.1"), ("C", "0.3")]),
+    "m9u12s1r07": PBAR([("red", "3x"), ("blue", "2x")]), "m9u12s2p05": {"kind": "bars", "rows": [{"label": "class", "segs": [{"t": "12 boys", "w": 2}, {"t": "18 girls", "w": 3, "c": 1}]}], "note": "a girl has been chosen as captain"},
+    "m9u12s2m04": BAG(red=2, blue=2), "m9u12s2m03": BAG(red=2, blue=2), "m9u12s4p01": {"kind": "spinner", "labels": ["red", "blue", "green", "yellow"]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    m = _re.search(r"lands point up (\d+) times in (\d+) throws", p) or _re.search(r"In (\d+) trials an event happens (\d+) times", p)
+    if m:
+        k, n = (m[1], m[2]) if "throws" in p else (m[2], m[1])
+        return {"kind": "bars", "rows": [{"label": f"{n} trials", "segs": [{"t": k, "w": int(k), "c": 1}, {"t": "", "w": int(n) - int(k), "fill": "#fff"}]}]}
+    m = _re.search(r"P\(red\) = ([\d./]+)(?:,| and) P\((\w+)\) = ([\d.]+)(?: and P\((\w+)\) = ([\d.]+))?", p)
+    if m and ("bag" in p or "balls" in p):
+        parts = [("red", m[1]), (m[2], m[3])] + ([(m[4], m[5])] if m[4] else [])
+        return PBAR(parts + [("other", "?")])
+    m = _re.search(r"P\(A\) = ([\d.]+) and P\(B\) = ([\d.]+), independent", p)
+    if m: return TREE([["A", m[1]], ["not A", ""]], [["B", m[2]], ["not B", ""]])
+    m = _re.search(r"P\(([^)]+)\) = ([\d.]+) and P\(([^)]+)\) = ([\d.]+)\. The events are independent", p)
+    if m: return TREE([["rain" if "rain" in m[1] else "A", m[2]], ["not", ""]], [["late" if "late" in m[3] else "B", m[4]], ["not", ""]])
+    if _re.search(r"Two fair dice are rolled", p): return GRID
+    m = _re.search(r"box has (\d+) milk and (\d+) dark chocolates", p)
+    if m: return BAG(white=int(m[1]), black=int(m[2]))
+    m = _re.search(r"gets (\d+) reds\. Ben spins it (\d+) times and gets (\d+) reds", p)
+    if m: return {"kind": "bars", "rows": [{"label": "Ana: 60 spins", "segs": [{"t": m[1], "w": int(m[1]), "c": 1}, {"t": "", "w": 60 - int(m[1]), "fill": "#fff"}]}, {"label": f"Ben: {m[2]} spins", "segs": [{"t": m[3], "w": int(m[3]), "c": 1}, {"t": "", "w": int(m[2]) - int(m[3]), "fill": "#fff"}]}]}
+    m = _re.search(r"bag has (\d+) red, (\d+) blue and (\d+) white", p)
+    if m: return BAG(red=int(m[1]), blue=int(m[2]), white=int(m[3]))
+    m = _re.search(r"probability that a (\w+) (?:is late|arrives on time) is ([\d.]+)\. (?:Out of|In a random sample of) (\d+)", p)
+    if m: return TRIALS(m[3], f"P = {m[2]}")
+    m = _re.search(r"spinner has P\(red\) = (\d+)/(\d+)\. How many reds .* in (\d+) spins", p)
+    if m: return TRIALS(m[3], f"P(red) = {m[1]}/{m[2]}")
+    m = _re.search(r"(\d+) starters, (\d+) mains and (\d+) desserts", p)
+    if m: return {"kind": "bars", "rows": [{"label": "starters", "segs": [{"t": "S", "w": 1}] * int(m[1])}, {"label": "mains", "segs": [{"t": "M", "w": 1, "c": 1}] * int(m[2])}, {"label": "desserts", "segs": [{"t": "D", "w": 1, "c": 2}] * int(m[3])}]}
+    return _pic(q)
+
+
+test_pic = _tpic
