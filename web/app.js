@@ -3044,8 +3044,7 @@
           el('div', { class: 'aa-ring' }, ...S.orbit.map((e, j) => el('span', { class: 'aa-orb o' + j }, el('span', { class: 'aa-orb-in' }, artOf(e, 40))))),
           el('div', { class: 'aa-big' }, artOf(S.big, 120)),
           ...S.words.map((w, j) => el('span', { class: 'aa-word w' + j }, w))))),
-      el('h2', {}, A.t), el('p', {}, A.d),
-      el('div', { class: 'aa-stats' }, el('span', {}, el('b', {}, '3'), ' subjects'), el('span', {}, el('b', {}, '9'), ' stages'), el('span', {}, el('b', {}, 'Video'), ' lessons + practice')));
+      el('h2', {}, A.t), el('p', {}, A.d));
   }
   const authShell = (kind, card) => el('div', { class: 'authwrap authsplit' }, card, authArt(kind));
 
