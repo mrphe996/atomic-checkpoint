@@ -41,10 +41,15 @@
   // host: element to fill; items: the lesson's questions; o: {rec(q), save(), back(), music?: {on, toggle()}}
   function run(host, items, o) {
     let qi = 0, tries = 0, hinted = false, busy = false, turn = 0, hand = null, list = items.map((_, i) => i), firstRound = true;
-    const H = s => { hush(); dropHand(); host.innerHTML = s; tools.querySelector('.tp-hint').hidden = !host.querySelector('.tp-q'); };
+    const H = s => { hush(); dropHand(); host.innerHTML = s; tools.querySelector('.tp-hint').hidden = !host.querySelector('.tp-q');
+      // the question's bar (‹ dots › and the read-aloud button) sits in the top row, next to X, hint and music
+      const slot = tools.querySelector('.tp-slot'), bar = host.querySelector('.bar'); slot.replaceChildren(); if (bar) slot.append(bar);
+      slot.querySelectorAll('[data-q]').forEach(b => b.onclick = () => goQ(+b.dataset.q)); };
+    const goQ = k => { if (k < 0 || k >= list.length || k === qi) return; turn++; qi = k; show(); };   // look back at a question, or skip ahead
+    const room = () => host.parentNode;
     // the room's own buttons, always in the same place: X (leave), hint, music on/off
     const tools = document.createElement('div'); tools.className = 'tp-tools';
-    tools.innerHTML = btn('tp-x', 'Leave the lesson', I.x) + '<span></span>' + btn('tp-hint', 'Help me', I.hint) + (o.music ? btn('tp-music', 'Music on or off', '') : '');
+    tools.innerHTML = btn('tp-x', 'Leave the lesson', I.x) + '<span class="tp-slot"></span>' + btn('tp-hint', 'Help me', I.hint) + (o.music ? btn('tp-music', 'Music on or off', '') : '');
     host.before(tools);
     tools.querySelector('.tp-x').onclick = () => { stop(); o.back(); };
     tools.querySelector('.tp-hint').onclick = () => giveHint();
@@ -53,7 +58,7 @@
     if (mb) { mb.onclick = () => { o.music.toggle(); drawMusic(); }; drawMusic(); }
     const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.', spell: 'Listen, and spell the word.', gram: 'Look, and tap the word.', look: 'Look, and tap.' };
     const Q = () => items[list[qi]];
-    const dots = () => list.map((n, i) => `<i class="dot${i < qi ? ' done' : i === qi ? ' on' : ''}"></i>`).join('');
+    const dots = () => `<button type="button" class="qnav" data-q="${qi - 1}" aria-label="Previous question"${qi ? '' : ' disabled'}>‹</button>` + list.map((n, i) => `<button type="button" class="dot${((o.seen && o.seen(items[n])) || {}).done ? ' done' : ''}${i === qi ? ' on' : ''}" data-q="${i}" aria-label="Question ${i + 1}"${i === qi ? ' aria-current="step"' : ''}></button>`).join('') + `<button type="button" class="qnav" data-q="${qi + 1}" aria-label="Next question"${qi < list.length - 1 ? '' : ' disabled'}>›</button>`;
     H(`<div class="tp-start${o.gram ? ' gstart' : ''}">${o.gram ? `<div class="gvid"></div>${o.gram.rule ? `<div class="tp-rule"><b>${o.gram.rule}</b>${o.gram.ex ? `<span>${o.gram.ex}</span>` : ''}</div>` : ''}` : ''}<div class="tp-startbtns">${btn('tp-play', o.gram ? 'Play the grammar game' : 'Start', (window.CamEmoji && CamEmoji.el('play', 150) || { outerHTML: '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>' }).outerHTML)}${o.toGram ? btn('tp-gbtn', 'Grammar game', I.abc + '<span>Grammar</span>') : ''}</div></div>`);
     if (o.gram && o.gram.video) host.querySelector('.gvid').append(o.gram.video());
     host.querySelector('.tp-play').onclick = () => { if (o.music && o.music.auto) { o.music.auto(); drawMusic(); } show(true); };
@@ -97,9 +102,9 @@
         H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words">${t.show}</p>` : scene(t)}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       }
-      host.querySelector('.spk:not(.tv)').onclick = () => { if (busy) return; if (silent() && window.QE && QE.speak) QE.speak(String(t.show || '').replace(/@[a-z0-9]+/g, ' ')); else prompt(); };   // silent rooms: the device reads the question when asked, as the old Maths cards did
-      const tv = host.querySelector('.spk.tv'); if (tv) tv.onclick = () => watch();
-      const bk = host.querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };
+      room().querySelector('.spk:not(.tv)').onclick = () => { if (busy) return; if (silent() && window.QE && QE.speak) QE.speak(String(t.show || '').replace(/@[a-z0-9]+/g, ' ')); else prompt(); };   // silent rooms: the device reads the question when asked, as the old Maths cards did
+      const tv = room().querySelector('.spk.tv'); if (tv) tv.onclick = () => watch();
+      const bk = room().querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };
       mine = null; prompt(first);
     }
     let mine = null, recr = null;
@@ -203,7 +208,7 @@
       const vid = ov.querySelector('video'); if (vid) vid.play().catch(() => { });
     }
     function pointAt(el) {
-      dropHand(); const r = el.getBoundingClientRect(), s = host.querySelector('.spk').getBoundingClientRect();
+      dropHand(); const r = el.getBoundingClientRect(), s = room().querySelector('.spk').getBoundingClientRect();
       hand = document.createElement('div'); hand.className = 'tp-hand'; hand.innerHTML = pic('pointhand', 96); document.body.append(hand);
       const at = (x, y) => hand.style.transform = `translate(${x - 48 + scrollX}px,${y - 11 + scrollY}px)`;
       at(s.left + s.width / 2, s.bottom); requestAnimationFrame(() => requestAnimationFrame(() => { hand.classList.add('go'); at(r.left + r.width / 2, r.top + r.height / 2); }));

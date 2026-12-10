@@ -1258,7 +1258,7 @@
     // background music (the app's own generated music), kept quiet under Puddle and the book recordings; it stops when the room is left
     const M = window.Islands && Islands.music, music = M && { get on() { return M.on; },
       toggle() { if (M.on) M.stop(); else if (M.start()) M.duck(true); setMusicPref(M.on); }, auto() { if (musicPref() && !M.on && M.start()) M.duck(true); } };
-    T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), save: () => Core.persist(), back: leave, music, finished: () => { if (!gram && journeyDue('unit')) leave(); },
+    T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), seen: q => st.items[q.id], save: () => Core.persist(), back: leave, music, finished: () => { if (!gram && journeyDue('unit')) leave(); },
       gram: gram && g ? { video: g.from != null ? () => gramVideo(s, g) : null, rule: g.name, ex: g.ex[0] || '' } : null,
       toGram: !gram && g ? () => { T.stop(); focusOff(); document.querySelector('.tp-room') && document.querySelector('.tp-room').remove(); viewTapRoom(s, true); } : null });
   }
