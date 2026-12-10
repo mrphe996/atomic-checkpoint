@@ -419,3 +419,108 @@ NOTES[(13, "13.4")] = L(
     },
 )
 NOTES[(13, "13.4")]["practice"]["prac"][1] = pt("m9u13s4p02", "(1, 1) → (3, 3) and (2, 1) → (6, 3) under an enlargement. Find the centre.", 0, 0, "Gap 1 → 3, so k = 3; image = 3P − 2C.", "(0, 0).", obj="O4")
+
+# ---- question pictures (Dec 2026): double number lines for map scales, the given bearing drawn (the back bearing is the
+# learner's), the two end points of a segment on a grid (the dividing point is not drawn), the starting point and any centre
+# of a transformation (no image), and squares or rectangles before an enlargement ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+_FRU = {"½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅕": "1/5", "⅖": "2/5", "⅙": "1/6"}
+n_ = lambda t: int(t.replace("−", "-"))
+
+
+def GRID(pts, pad=1):
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    return {"kind": "coord", "x": [min(-1, min(xs) - pad), max(1, max(xs) + pad)], "y": [min(-1, min(ys) - pad), max(1, max(ys) + pad)],
+            "points": [{"x": x, "y": y, "l": l} for x, y, l in pts]}
+
+
+def SYM(pts, ext=0):
+    """a grid wide enough for the image of a reflection, rotation or translation (or an enlargement of reach ext)"""
+    r = max(max(abs(x), abs(y)) for x, y, _ in pts) + 2
+    r = max(r, ext)
+    return {"kind": "coord", "x": [-r, r], "y": [-r, r], "points": [{"x": x, "y": y, "l": l} for x, y, l in pts]}
+
+
+def MAP(scale, known, kunit, ask_real=True):
+    s = scale.replace(" ", "")
+    if ask_real: return {"kind": "dnl", "max": float(known) * 1.15, "top": [[0, "0"], [1, f"{scale} cm"], [float(known), "?"]], "bot": [[0, "0"], [1, "1 cm"], [float(known), f"{known} cm"]], "names": ["real", "map"]}
+    return {"kind": "dnl", "max": 1.6, "top": [[0, "0"], [0.5, f"{scale} cm"], [1.4, f"{known} {kunit}"]], "bot": [[0, "0"], [0.5, "1 cm"], [1.4, "?"]], "names": ["real", "map"]}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^1 : ([\d ]+)\. ([\d.]+) cm(?: on a plan)? = \? (k?m)$", p)
+    if m: return MAP(m[1], m[2], m[3])
+    m = _re.match(r"^1 : ([\d ]+)\. ([\d.]+) (k?m) = \? cm$", p) or _re.match(r"^1 : ([\d ]+)\. Real ([\d.]+) (k?m)\. Map length", p)
+    if m: return MAP(m[1], m[2], m[3], ask_real=False)
+    m = _re.match(r"^Back bearing of (\d+)°\?", p)
+    if m: return {"kind": "bearing", "from": "A", "to": "B", "bearing": int(m[1]), "angleLabel": f"{int(m[1]):03d}°"}
+    m = _re.match(r"^([⅓¼¾⅔⅕½⅖⅙]) of the way from \((−?\d+), (−?\d+)\) to \((−?\d+), (−?\d+)\)\?$", p) or _re.match(r"^Divide \((−?\d+), (−?\d+)\)(?:–| to )\((−?\d+), (−?\d+)\) in (\d+ : \d+)", p)
+    if m:
+        g = m.groups(); a, b, c, d = (g[1:5] if len(g) == 5 and not g[0].lstrip("−").isdigit() else g[0:4])
+        return GRID([(n_(a), n_(b), "A"), (n_(c), n_(d), "B")])
+    m = _re.match(r"^\((−?\d+), (−?\d+)\): (.+)", p)
+    if m:
+        pts = [(n_(m[1]), n_(m[2]), "P")]
+        c = _re.search(r"(?:about|centre) \((−?\d+), (−?\d+)\)", m[3])
+        if c and (c[1], c[2]) != ("0", "0"): pts.append((n_(c[1]), n_(c[2]), "centre"))
+        return SYM(pts)
+    m = _re.match(r"^Enlarge \((−?\d+), (−?\d+)\) by (\d+), centre \((−?\d+), (−?\d+)\)\.$", p)
+    if m:
+        P, k, C = (n_(m[1]), n_(m[2])), int(m[3]), (n_(m[4]), n_(m[5]))
+        reach = max(abs(C[0] + k * (P[0] - C[0])), abs(C[1] + k * (P[1] - C[1]))) + 1
+        return SYM([(P[0], P[1], "P"), (C[0], C[1], "centre")], reach)
+    m = _re.match(r"^Square side (\d+), k = (\d+)\.", p) or _re.match(r"^Side (\d+), k = (\d+)\.", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [3, 0], [3, 3], [0, 3]], "s": [m[1], "", "", ""], "right": [0, 1, 2, 3], "note": f"scale factor {m[2]}"}
+    m = _re.match(r"^Rectangle (\d+) × (\d+), k = (\d+)\.", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [5, 0], [5, 2], [0, 2]], "s": [m[2], m[1], "", ""], "right": [0, 1, 2, 3], "note": f"scale factor {m[3]}"}
+    return None
+
+
+add_figs(NOTES, {
+    "m9u13s1p02": {"kind": "bearing", "from": "start", "to": "ship", "bearing": 50, "angleLabel": "050°"},
+    "m9u13s1a01": {"kind": "shape", "pts": [[0, 0], [3, 0], [3, -4]], "s": ["3 km east", "4 km south", "?"], "right": [1]},
+    "m9u13s1p01": {"kind": "dnl", "max": 4.2, "top": [[0, "0"], [1, "40 cm"], [3.5, "?"]], "bot": [[0, "0"], [1, "1 cm"], [3.5, "3.5 cm"]], "names": ["real", "plan"]},
+    "m9u13s1p03": {"kind": "dnl", "max": 17, "top": [[0, "0"], [15, "7.5 km"]], "bot": [[0, "0"], [15, "15 cm"]], "names": ["real", "map"]},
+    "m9u13s2p02": GRID([(4, 1, "A"), (6, 3, "P")]), "m9u13s2p03": GRID([(0, 0, "A"), (9, 12, "B")]), "m9u13s2a01": GRID([(2, 3, "A"), (14, 11, "B")]),
+    "m9u13s2a02": GRID([(2, 1, "A"), (11, 13, "B")]), "m9u13s2a03": GRID([(0, 2, "A"), (12, 8, "B")]),
+    "m9u13s4p02": GRID([(1, 1, "A"), (3, 3, "A′"), (2, 1, "B"), (6, 3, "B′")]), "m9u13s4a01": GRID([(3, 2, "A"), (7, 4, "A′"), (5, 2, "B"), (11, 4, "B′")]),
+    "m9u13s4p06": GRID([(1, 1, ""), (2, 1, ""), (1, 2, ""), (3, 3, ""), (6, 3, ""), (3, 6, "")]),
+    "m9u13s4p07": {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 4], [0, 4]], "s": ["6", "4", "", ""], "right": [0, 1, 2, 3], "note": "enlarged area 216"},
+    "m9u13s4r03": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 2], [0, 2]], "s": ["", "", "", ""], "right": [0, 1, 2, 3], "note": "area 7 cm², scale factor 3"},
+})
+auto_figs(NOTES, _pic)
+_P = r"\((−?\d+), (−?\d+)\)"
+
+
+def _tpic(q):
+    p = q["prompt"]
+    m = _re.search(r"The point " + _P + r" is (?:rotated|translated|reflected)(?:.*?about the point " + _P + r")?", p)
+    if m:
+        pts = [(n_(m[1]), n_(m[2]), "P")] + ([(n_(m[3]), n_(m[4]), "centre")] if m[3] else [])
+        return SYM(pts)
+    m = _re.search(r"(?:line segment|line) from " + _P + r" to " + _P, p) or _re.search(r"midpoint of " + _P + r" and " + _P, p) or _re.search(r"maps " + _P + r" to " + _P, p)
+    if m: return GRID([(n_(m[1]), n_(m[2]), "A"), (n_(m[3]), n_(m[4]), "B")])
+    m = _re.search(r"M" + _P + r" is the midpoint of AB\. A is " + _P, p)
+    if m: return GRID([(n_(m[3]), n_(m[4]), "A"), (n_(m[1]), n_(m[2]), "M")])
+    m = _re.search(r"A" + _P + r", B" + _P, p)
+    if m: return GRID([(n_(m[1]), n_(m[2]), "A"), (n_(m[3]), n_(m[4]), "B")])
+    m = _re.search(r"Enlarge " + _P + r" by scale factor (\d+), centre " + _P, p)
+    if m: return _pic(dict(q, prompt=f"Enlarge ({m[1]}, {m[2]}) by {m[3]}, centre ({m[4]}, {m[5]})."))
+    m = _re.search(r"Town B is (\d+) km due east of A\. Town C is due north of B and on a bearing of 045°", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4]], "v": ["A", "B", "C"], "s": [f"{m[1]} km", "", "?"], "right": [1]}
+    m = _re.search(r"bearing of (\d+)°\. Which direction", p)
+    if m: return {"kind": "bearing", "from": "start", "to": "ship", "bearing": int(m[1]), "angleLabel": f"{int(m[1]):03d}°"}
+    m = _re.search(r"scale 1 cm : (\d+) (km|m)\. Two points are ([\d.]+) cm apart", p)
+    if m: return {"kind": "dnl", "max": float(m[3]) * 1.15, "top": [[0, "0"], [1, f"{m[1]} {m[2]}"], [float(m[3]), "?"]], "bot": [[0, "0"], [1, "1 cm"], [float(m[3]), f"{m[3]} cm"]], "names": ["real", "map"]}
+    m = _re.search(r"uses 1 cm : (\d+) m\. A field is ([\d.]+) m long", p)
+    if m: return {"kind": "dnl", "max": 1.6, "top": [[0, "0"], [0.5, f"{m[1]} m"], [1.4, f"{m[2]} m"]], "bot": [[0, "0"], [0.5, "1 cm"], [1.4, "?"]], "names": ["real", "drawing"]}
+    m = _re.search(r"rectangle (\d+) cm by (\d+) cm is enlarged to (\d+) cm by (\d+) cm", p)
+    if m: return {"kind": "row", "items": [{"kind": "shape", "pts": [[0, 0], [4, 0], [4, 2], [0, 2]], "s": [f"{m[1]} cm", f"{m[2]} cm", "", ""], "right": [0, 1, 2, 3]}, {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 4], [0, 4]], "s": [f"{m[3]} cm", f"{m[4]} cm", "", ""], "right": [0, 1, 2, 3]}]}
+    m = _re.search(r"(?:triangle|shape)(?: with)? (?:has )?(area|perimeter) (\d+) cm²?\.? (?:It )?is enlarged by scale factor (\d+)", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [5, 0], [2, 3]] if "triangle" in p else [[0, 0], [5, 0], [5, 3], [0, 3]], "s": ["", "", ""] if "triangle" in p else ["", "", "", ""], "note": f"{m[1]} {m[2]} cm{'²' if m[1] == 'area' else ''}, scale factor {m[3]}"}
+    return _pic(q)
+
+
+test_pic = _tpic
