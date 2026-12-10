@@ -125,8 +125,9 @@
       s += tube(x, 60, 170, fill, 0.6, 30);
       if (t.metal) s += `<rect x="${x + 11}" y="50" width="8" height="150" fill="${t.metalColour || '#9AA7B5'}"/>` + (t.coat ? `<rect x="${x + 10}" y="140" width="10" height="60" fill="${t.coat === true ? '#B5651D' : t.coat}" opacity=".9"/>` : '');
       if (t.gas) s += bubbles(x + 22, 190, 4, 11);
+      if (t.solid) s += [[9, 214], [17, 210], [13, 204]].map(([dx, y]) => `<rect x="${x + dx - 4}" y="${y - 4}" width="9" height="7" rx="2" fill="${t.solid === true ? '#E8E4DA' : t.solid}" stroke="#5B6478" stroke-width="1"/>`).join('');   // lumps of a solid (marble chips, a powder)
       s += T(x + 15, 252, t.label || String.fromCharCode(65 + i), { bold: true, size: 15 });
-      if (t.metal) s += T(x + 15, 272, t.metal, { size: 11 }); if (t.solution) s += T(x + 15, 288, t.solution, { size: 11 });
+      if (t.metal) s += T(x + 15, 272, t.metal, { size: 11 }); if (t.solution) s += T(x + 15, t.metal ? 288 : 272, t.solution, { size: 11 });
       if (t.note) s += T(x + 15, 304, t.note, { size: 11, fill: C.blue });
     });
     return { svg: W(s), a: {} };
