@@ -613,3 +613,127 @@ NOTES[(7, "7.6")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): fraction strips for a/b as a decimal; a number line with simple ticks (nothing marked) for
+# comparing and ordering; a jump back on a number line for subtracting mixed numbers; equal bars for integer × mixed number;
+# wholes cut into equal parts for integer ÷ fraction; a/b of N as N in b parts; area models for the distributive shortcuts.
+# =====================================================================================================
+import re as _re
+from fractions import Fraction as _F
+from maths_notes_v4.kit4 import auto_figs, add_figs, frac_rows, frac_of
+_MIX = r"−?\d+ \d+/\d+|−?\d+/\d+|−?\d+(?:\.\d+)?"
+
+
+def _val(t):
+    t = t.strip().replace("−", "-")
+    m = _re.fullmatch(r"(-?)(\d+) (\d+)/(\d+)", t)
+    if m: v = int(m[2]) + _F(int(m[3]), int(m[4])); return -v if m[1] else v
+    return _F(t)
+
+
+def STRIP(a, b, label=None):
+    return {"kind": "bars", "rows": frac_rows(a, b, label)}
+
+
+def LINE(vals):
+    lo, hi = min(vals), max(vals)
+    a, b = _F(int(lo * 2 - (1 if lo * 2 != int(lo * 2) or lo == hi else 0)), 2), _F(int(hi * 2) + 1, 2)
+    if lo >= 0 and hi <= 1: a, b = _F(0), _F(1)
+    k = 6   # 6 small steps in each half: twelfths of a whole
+    sc = lambda v: int(v * 2 * k)
+    ticks = []
+    t = a
+    while t <= b:
+        lab = str(t.numerator // t.denominator).replace("-", "−") if t.denominator == 1 else (f"{t.numerator}/{t.denominator}".replace("-", "−"))
+        ticks.append([sc(t), lab]); t += _F(1, 2)
+    return {"kind": "numline", "min": sc(a), "max": sc(b), "bare": True, "ticks": ticks}
+
+
+def JUMP_BACK(x, y, ytext):
+    lo, hi = int(min(0, float(x - y))) - 1 if x - y < 0 else int(x - y), int(x) + 1
+    return {"kind": "numline", "min": lo, "max": hi, "step": 1, "hops": [{"from": float(x), "by": -float(y), "label": f"− {ytext}"}]}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "").split(" Give your answer")[0]
+    m = _re.match(r"^(\d+)/(\d+) (?:as a decimal\?|= …|to \d d\.p\.\?)$", p)
+    if m and int(m[2]) <= 16: return STRIP(int(m[1]), int(m[2]), f"{m[1]}/{m[2]}")
+    if _re.match(r"^(?:Larger|Smaller|Smallest|Largest|Which is between|Which is closest)", p) and "whole number" not in p or _re.match(rf"^({_MIX}) ☐ ({_MIX})$", p):
+        vals = [_val(v) for v in _re.findall(_MIX, p.split(":", 1)[-1])]
+        if len(vals) >= 2: return LINE(vals)
+    m = _re.match(rf"^({_MIX}) − ({_MIX}) = \?$", p)
+    if m:
+        x, y = _val(m[1]), _val(m[2])
+        if x > 0 and y > 0: return JUMP_BACK(x, y, m[2])
+    m = _re.match(r"^(\d+) × (\d+ \d+/\d+) = \?$", p)
+    if m and int(m[1]) <= 12: return {"kind": "bars", "rows": [{"segs": [{"t": m[2], "w": 1}] * int(m[1]), "total": "?"}]}
+    m = _re.match(r"^(\d+) ÷ (\d+)/(\d+) = \?$", p)
+    if m and int(m[1]) * int(m[3]) <= 96 and int(m[1]) <= 12: n, a, d = int(m[1]), int(m[2]), int(m[3]); return {"kind": "bars", "rows": frac_rows(n * d, d), "note": f"How many {a}/{d}s?"}
+    m = _re.match(r"^(\d+)/(25|40|20|50) as a decimal\?$", p)
+    if m:
+        n, d = int(m[1]), int(m[2])
+        return {"kind": "dnl", "max": d * 1.08, "top": [[0, "0"], [n, str(n)], [d, str(d)]], "bot": [[0, "0"], [n, "?"], [d, "100"]], "names": [f"{d}ths", "hundredths"]}
+    if _re.search(r"halfway between|closest to −1|Which is true\?|are greater than", p):
+        vals = [_val(v) for v in _re.findall(_MIX, p.replace("a = ", "").replace("b = ", ""))]
+        if len(vals) >= 2: return LINE(vals)
+    m = _re.match(r"^Find (\d+)/(\d+) of (\d+)\.$", p)
+    if m and int(m[2]) <= 16: return frac_of(int(m[1]), int(m[2]), int(m[3]))
+    m = _re.match(r"^(\d+/\d+) × (\d+) ([+−]) \1 × (\d+) = \?$", p)
+    if m: return {"kind": "areamodel", "side": [m[1]], "top": [m[2], f"{m[3]} {m[4]}"], "cells": [["", ""]]}
+    return None
+
+
+add_figs(NOTES, {
+    "m8u07s3r07": JUMP_BACK(_F(7, 2), _F(7, 4), "1 3/4"), "m8u07s3p03": JUMP_BACK(_F(25, 4), _F(23, 6), "3 5/6"),
+    "m8u07s4r07": {"kind": "bars", "rows": [{"segs": [{"t": "2 1/4 kg", "w": 1}] * 8, "total": "?"}]},
+    "m8u07s4p02": {"kind": "bars", "rows": [{"segs": [{"t": "4 3/8 km", "w": 1}] * 6, "total": "?"}]},
+    "m8u07s4p04": {"kind": "bars", "rows": [{"segs": [{"t": "1 3/4 h", "w": 1}] * 3, "total": "? minutes"}]},
+    "m8u07s4a01": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["2 3/4 cm", "", "", ""], "right": [0, 1, 2, 3]},
+    "m8u07s5r07": {"kind": "bars", "rows": frac_rows(12, 3), "note": "4 hours cut into thirds"}, "m8u07s5p02": {"kind": "bars", "rows": frac_rows(40, 5), "note": "8 kg; how many 2/5 kg bags?"},
+    "m8u07s5p04": {"kind": "bars", "rows": frac_rows(8, 4), "note": "2 wholes cut into quarters"}, "m8u07s5p03": {"kind": "bars", "rows": frac_rows(40, 10), "note": "4 litres; how many 3/10 litre glasses?"},
+    "m8u07s3p06": JUMP_BACK(_F(21, 4), _F(19, 8), "2 3/8"), "m8u07s3p07": JUMP_BACK(_F(19, 5), _F(19, 10), "1 9/10"), "m8u07s3p05": JUMP_BACK(_F(25, 6), _F(5, 3), "1 2/3"),
+    "m8u07s3a01": {"kind": "numline", "min": 0, "max": 12, "step": 1, "hops": [{"from": 12, "by": -11 / 3, "label": "− 3 2/3"}, {"from": 12 - 11 / 3, "by": -4.75, "label": "− 4 3/4"}]},
+    "m8u07s3p02": {"kind": "numline", "min": 0, "max": 10, "step": 1, "hops": [{"from": 10, "by": -25 / 7, "label": "− 3 4/7"}, {"from": 10 - 25 / 7, "by": -2.5, "label": "− 2 1/2"}]},
+    "m8u07s4p05": {"kind": "bars", "rows": [{"segs": [{"t": "5 1/2", "w": 1}] * 4, "total": "?"}]},
+    "m8u07s4p06": {"kind": "bars", "rows": [{"segs": [{"t": "6 2/5", "w": 1}] * 5, "total": "total ?"}], "note": "if all five were the mean"},
+    "m8u07s4a02": {"kind": "bars", "rows": [{"segs": [{"t": "1 1/4", "w": 1}] * 5 + [{"t": "…", "w": 1, "c": 1}], "total": "15"}], "note": "n pieces of 1 1/4"},
+    "m8u07s5p07": {"kind": "dnl", "max": 16.2, "top": [[0, "0"], [5 / 6, "5/6 km"], [15, "15 km"]], "bot": [[0, ""], [5 / 6, "1 min"], [15, "?"]], "names": ["distance", "time"]},
+    "m8u07s6p05": {"kind": "areamodel", "side": ["3"], "top": ["2 2/7", "+ 4 5/7"], "cells": [["", ""]]}, "m8u07s6a02": {"kind": "areamodel", "side": ["7/12"], "top": ["25", "− 13", "+ 12"], "cells": [["", "", ""]]},
+    "m8u07s6r06": {"kind": "areamodel", "side": ["10"], "top": ["1/3", "+ 1/6"], "cells": [["", ""]]},
+    "m8u07s6r08": {"kind": "bars", "rows": frac_rows(3, 8, "3/8") + frac_rows(7, 16, "7/16")},
+    "m8u07s3a03": {"kind": "shape", "pts": [[0, 0], [6, 0], [2, 4]], "s": ["3 1/3 m", "2 7/8 m", "?"], "note": "perimeter 10 m"},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"].split(" Give your answer")[0].split(" (You will")[0]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.match(r"^Work out (.+?)\.$", p)
+    if m:
+        r = _pic(dict(q, prompt=m[1].replace(" mentally", "") + " = ?"))
+        if r is not None: return r
+    m = _re.search(rf"best estimate of ({_MIX}) ([×−]) ({_MIX})", p) or _re.search(rf"has the same answer as ({_MIX}) (÷) ({_MIX})", p) or _re.search(rf"gives the same answer as ({_MIX}) (÷) ({_MIX})", p) or _re.search(rf"dividing (\d+) (by) (\d+/\d+)", p)
+    if m: return _pic(dict(q, prompt=f"{m[1]} {'÷' if m[2] == 'by' else m[2]} {m[3]} = ?"))
+    m = _re.search(rf"({_MIX}) ☐ ({_MIX})$|bigger is ({_MIX}) than ({_MIX})|which is bigger, ({_MIX}) or ({_MIX})|halfway between ({_MIX}) and ({_MIX})", p)
+    if m: return LINE([_val(v) for v in m.groups() if v])
+    if q.get("type") == "order" and q.get("items"):
+        try: return LINE([_val(str(v)) for v in q["items"]])
+        except (ValueError, ZeroDivisionError): pass
+    m = _re.search(r"Write (\d+)/(\d+) as a recurring decimal|Explain why (\d+)/(\d+) gives a recurring|uses (\d+)/(\d+) of a kilogram", p)
+    if m: a, b = [int(x) for x in m.groups() if x]; return STRIP(a, b, f"{a}/{b}")
+    m = _re.search(r"mass of (\d+ \d+/\d+) kg\. Find the mass of (\d+) bags|needs (\d+ \d+/\d+) cups of flour for one cake\. How much flour is needed for (\d+) cakes", p)
+    if m: v, n = [x for x in m.groups() if x]; return {"kind": "bars", "rows": [{"segs": [{"t": v, "w": 1}] * int(n), "total": "?"}]}
+    m = _re.search(r"jug holds (\d+) litres\. (\d+ \d+/\d+) litres and then (\d+ \d+/\d+) litres are poured out", p)
+    if m:
+        a, b, c = int(m[1]), _val(m[2]), _val(m[3])
+        return {"kind": "numline", "min": 0, "max": a, "step": 1, "hops": [{"from": a, "by": -float(b), "label": f"− {m[2]}"}, {"from": float(a - b), "by": -float(c), "label": f"− {m[3]}"}]}
+    m = _re.search(r"jug holds (\d+) litres\. How many 1/2-litre", p)
+    if m: return {"kind": "bars", "rows": frac_rows(int(m[1]) * 2, 2)}
+    return None
+
+
+test_pic = _tpic
