@@ -3131,7 +3131,7 @@
   function lpStats(g) {
     const sec = el('section', { class: 'lp-stats', id: 'lpStats' }, el('div', { style: 'text-align:center' }, el('small', { class: 'lp-eyebrow gold' }, 'WHAT IS INSIDE'), el('h2', { style: 'margin:6px 0 0' }, 'A whole library for Cambridge Stages 1 to 9')));
     const grid = el('div', { class: 'lp-sgrid' }), line = el('p', { class: 'lp-sline' }); sec.append(grid, line);
-    const tile = (n, t, e) => { const b = el('b', { 'data-to': n }, '0'); grid.append(el('div', { class: 'lp-stat' }, el('span', { class: 'lp-sic', 'aria-hidden': 'true' }, (window.CamEmoji && CamEmoji.el(CamEmoji.name(e) || '', 34)) || e), b, el('span', {}, t))); };
+    const tile = (n, t, e) => { const b = el('b', { 'data-to': n }, '0'); grid.append(el('div', { class: 'lp-stat' }, el('span', { class: 'lp-sic', 'aria-hidden': 'true' }, (window.CamEmoji && CamEmoji.el(CamEmoji.name(e) || '', 26)) || e), b, el('span', {}, t))); };
     fetch('content/stats.json').then(r => r.json()).then(S => {
       const T = S.total; tile(T.lessons, 'video and picture lessons', '🎬'); tile(T.questions, 'practice questions with feedback', '✏'); tile(T.tests, 'Unit Tests', '📝');
       tile(T.final_primary, 'Primary end-of-stage test papers', '📚'); tile(T.cp_secondary + T.final_secondary, 'Lower Secondary Checkpoint and end-of-stage papers', '🏆');
@@ -3146,7 +3146,7 @@
       el('p', { class: 'muted lp-unote' }, 'The preview opens the first topic of a unit: its lesson and practice. Every other lesson, the Unit Tests and the exam papers open when you create an account and choose a plan.'));
     fetch(`content/stage${g}.json`).then(r => r.json()).then(idx => { UI.lpIdx = idx;
       idx.units.forEach(({ n, t, ready }) => grid.append(el(ready ? 'button' : 'div', ready ? { type: 'button', class: 'card lift lp-unit', onclick: () => openPreview(g, n) } : { class: 'card lp-unit off', title: 'Coming soon' },
-        unitIcon(n, g), el('span', { class: 'lp-ut' }, el('small', {}, 'UNIT ' + n), el('br'), el('b', {}, t)), ready ? el('span', { class: 'lp-free' }, 'Preview') : el('span', { class: 'lp-tag' }, 'Soon')))); }).catch(() => { });
+        unitIcon(n, g), el('span', { class: 'lp-ut' }, el('small', {}, 'UNIT ' + n), el('br'), el('b', {}, t)), ready ? el('span', { class: 'lp-free' }, 'Preview →') : el('span', { class: 'lp-tag' }, 'Soon')))); }).catch(() => { });
     return sec;
   }
   function viewLanding() {
