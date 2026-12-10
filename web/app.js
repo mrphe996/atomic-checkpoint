@@ -18,7 +18,7 @@
   const fillTi = (box, c) => { const p = box.querySelector('svg.ti-i:not(.ti-art) path'); if (p) p.setAttribute('fill', c); };   // a Tabler play icon is drawn filled; a library drawing keeps its colours
   const FLAME = AtomicIcons.html('flame', { filled: true, size: 18, color: '#E8590C' });
   const STAR = AtomicIcons.html('star', { filled: true, size: 16, color: '#E0A800' });
-  const unitIcon = n => { const name = AtomicIcons.unit(Core.STAGE, n); if (!name) return el('span', { class: 'ic mic', 'aria-hidden': 'true' }, String(n)); const sp = el('span', { class: 'ic tic c' + (n % 5), 'aria-hidden': 'true' }); sp.append(AtomicIcons.ic(name)); return sp; };
+  const unitIcon = (n, g) => { const name = AtomicIcons.unit(g || Core.STAGE, n); if (!name) return el('span', { class: 'ic mic', 'aria-hidden': 'true' }, String(n)); const sp = el('span', { class: 'ic tic c' + (n % 5), 'aria-hidden': 'true' }); sp.append(AtomicIcons.ic(name)); return sp; };
   const STRAND = { 1: 'Enquiry', 2: 'Enquiry', 3: 'Biology', 4: 'Biology', 5: 'Biology', 6: 'Chemistry', 7: 'Chemistry', 8: 'Chemistry', 9: 'Chemistry', 10: 'Physics', 11: 'Physics', 12: 'Physics', 13: 'Earth and Space', 14: 'Earth and Space' };
 
   /* ---------- small UI helpers ---------- */
@@ -84,9 +84,9 @@
   });
   function initialChip(size) { return el('span', { class: 'ini', style: `width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px` }, ((st && st.alias) || '?').slice(0, 1).toUpperCase()); }
   const isGuest = () => !!Core.S.guest;
-  function startGuest(n) { n = typeof n === 'number' ? n : 3; if (!Core.S.me && !Core.cur()) toast('Welcome! You are learning as a guest.'); go(`v-${n}-1`); }
+  function startGuest(n) { n = typeof n === 'number' ? n : 3; Core.setGuestSec(n + '.1'); if (!Core.S.me && !Core.cur()) toast('Welcome! You are previewing as a guest.'); go(`v-${n}-1`); }
   function guestWall(title) {
-    return el('section', { class: 'card lockcard', id: 'guestWall' }, el('h2', {}, '✨ ' + title), el('p', {}, 'Create a free account to unlock every topic and take the Unit Test. What you have done as a guest comes with you.'),
+    return el('section', { class: 'card lockcard', id: 'guestWall' }, el('h2', {}, '✨ ' + title), el('p', {}, 'This preview opens one lesson and its practice. Create an account and choose a plan to open every lesson, the Unit Tests and the exam papers.'),
       el('div', { class: 'btnrow' }, el('a', { class: 'btn gold', href: '#signup' }, 'Sign up free'), el('a', { class: 'btn ghost', href: '#signin' }, 'I already have an account')));
   }
   function burst(host) {
@@ -1773,6 +1773,9 @@
   async function viewStage(g) {
     const m = $main();
     if (g !== Core.STAGE && Core.stageLocked(g)) { stageSoon(g); return; }
+    if (g !== Core.STAGE && isGuest()) {   // a visitor browses any course freely: open it as a guest; one topic previews, the rest shows locked
+      try { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); Core.setGuestSec(((Core.INDEX.units.find(u => u.ready) || { n: 1 }).n) + '.1'); return render(); } catch (e) { }
+    }
     if (g !== Core.STAGE && (Core.enrolled(g) || Core.S.tester)) {   // an enrolled stage (or any stage for a tester account): open it
       try { const r = await fetch(`content/stage${g}.json`); if (r.ok && (await r.json()).units.some(u => u.ready)) { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); return render(); } } catch (e) { }
     }
@@ -3062,6 +3065,90 @@
   const UNIT_NAMES = [[1, 'Introducing Science'], [2, 'Measurements'], [3, 'Cells'], [4, 'Classifying Living Things'], [5, 'Food Chains and Food Webs'], [6, 'Materials and Their Structure'], [7, 'Properties of Materials'], [8, 'Acids and Alkalis'], [9, 'Chemical Reactions'], [10, 'Forces'], [11, 'Energy'], [12, 'Electricity'], [13, 'Earth Processes'], [14, 'Earth and Beyond']];
   const PQ_AT = 30; // seconds into the 3.3 video: the root hair cell has been explained
   const demoInit = () => ({ step: 'watch', vt: 0, pqPick: -1, pqDone: false, vidDone: false, diff: 'all', open: 'p2', prac: {}, test: 'idle', ti: 0, tAns: [], tPick: -1, tLeft: 60 });
+  /* ---------- home page: choose any course, preview one real lesson (watch + practice), counts, the course's units ---------- */
+  const LP_SUBJ = [[0, 'Science', '🔬'], [10, 'Mathematics', '📐'], [20, 'English', '📖']];
+  const lpOpen = g => Core.STAGES.includes(g) && !Core.stageLocked(g);
+  const lpSubj = g => (g >= 20 ? 'English' : g >= 10 ? 'Mathematics' : 'Science');
+  function lpPick(p) {
+    const S = UI.lpSel; Object.assign(S, p);
+    if (!lpOpen(S.sub + S.n)) { const n = [S.n, ...[1, 2, 3, 4, 5, 6, 7, 8, 9].sort((a, b) => Math.abs(a - S.n) - Math.abs(b - S.n))].find(k => lpOpen(S.sub + k)); if (n) S.n = n; }
+    render().then(() => { const t = document.getElementById('try'); if (t) t.scrollIntoView({ block: 'start' }); });
+  }
+  function coursePicker(S) {
+    const ic = e => (window.CamEmoji && CamEmoji.el(CamEmoji.name(e) || '', 26)) || el('span', {}, e);
+    return el('div', { class: 'lp-sel', id: 'lpSel' },
+      el('div', { class: 'lp-seg', role: 'group', 'aria-label': 'Subject' }, ...LP_SUBJ.map(([k, t, e]) => el('button', { type: 'button', class: 'lp-segb' + (S.sub === k ? ' on' : ''), 'aria-pressed': String(S.sub === k), 'data-sub': k, onclick: () => lpPick({ sub: k }) }, ic(e), t))),
+      el('div', { class: 'lp-stg', role: 'group', 'aria-label': 'Stage' }, el('span', { class: 'lp-stgl' }, 'Stage'), ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => { const ok = lpOpen(S.sub + n);
+        return el('button', { type: 'button', class: 'lp-stgb' + (S.n === n ? ' on' : ''), 'aria-pressed': String(S.n === n), 'data-n': n, disabled: !ok, title: ok ? `Stage ${n}` : 'Coming soon', onclick: () => lpPick({ n }) }, String(n)); })));
+  }
+  // a guest opens the chosen course at one topic: its lesson and practice; the menu shows everything else locked
+  async function openPreview(g, n) {
+    try { if (g !== Core.STAGE) await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; } catch (x) { toast('This course is coming soon.'); return; }
+    startGuest(n);
+  }
+  const lpMd = t => String(t || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  function courseDemo(g, host, sub) {
+    const D2 = UI.cd = UI.cd && UI.cd.g === g ? UI.cd : { g, step: 'watch', ans: {}, chk: {} };
+    const card = el('div', { class: 'card lp-demo', id: 'courseDemo' }, el('p', { class: 'muted', style: 'padding:28px', role: 'status' }, 'Loading the lesson…')); host.append(card);
+    (async () => {
+      const idx = await (await fetch(`content/stage${g}.json`)).json(), u = idx.units.find(x => x.ready); if (!u) throw new Error('none');
+      const d = await (await fetch(`content/${u.id}.json`)).json(), s = d.sections[0], V = s.video || {};
+      const qs = (s.req || []).concat(s.prac || []).filter(q => !['say', 'explain', 'para', 'steps'].includes(q.type) && !q.audio && !q.teacher).slice(0, 3);
+      sub.textContent = `A real lesson from Cambridge ${lpSubj(g)} Stage ${g % 10 || 10}, Unit ${u.n}: ${u.t}. Watch it and try the practice questions.`;
+      const panel2 = el('div', { class: 'lp-panel' }), nav2 = el('nav', { class: 'lp-steps', 'aria-label': 'Preview steps' });
+      card.innerHTML = '';
+      card.append(el('div', { class: 'lp-bar' }, el('span', { class: 'lp-dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), el('span', {}, `Cambridge ${lpSubj(g)} Stage ${g % 10 || 10} · Unit ${u.n}: ${u.t} · ${s.id} ${s.title}`), el('span', { class: 'lp-count' }, 'Free preview')),
+        el('div', { class: 'lp-body' }, nav2, panel2));
+      const steps = [['watch', 'Watch', 'The lesson for this topic'], ['practice', 'Practice', 'Questions with instant feedback'], ['test', 'Test', 'Unit Tests – with an account', true], ['progress', 'Progress', 'Your progress – with an account', true]];
+      const draw2 = () => {
+        nav2.innerHTML = ''; panel2.innerHTML = '';
+        steps.forEach(([k, t, dsc, lock], i) => { const cur = D2.step === k; nav2.append(el('button', { type: 'button', class: 'lp-step' + (cur ? ' cur' : '') + (lock ? ' locked' : ''), 'aria-current': cur ? 'step' : null, 'data-step': k, onclick: () => { D2.step = k; draw2(); } },
+          el('span', { class: 'lp-dot' + (cur ? ' cur' : '') }, lock ? '🔒' : String(i + 1)), el('span', {}, el('b', {}, t), el('br'), el('small', {}, dsc)))); });
+        if (D2.step === 'watch') {
+          const w = el('div', { class: 'lp-watch' });
+          if (V.src) w.append(el('div', { class: 'lp-screen' }, el('video', { src: V.src, poster: V.poster || null, controls: true, playsinline: true, preload: 'metadata', class: 'lp-video', 'aria-label': `Lesson video: ${s.title}` })));
+          else if (s.lesson) w.append(el('div', { class: 'lp-lesson' }, ...s.lesson.filter(b => ['hook', 'idea', 'recall', 'method'].includes(b.k)).slice(0, 3).map(b => el('div', { class: 'lp-lb' }, el('b', {}, b.t), ...(b.p || []).slice(0, 3).map(t => el('p', { html: lpMd(t) }))))));
+          else w.append(el('p', {}, s.title));
+          w.append(el('div', { class: 'btnrow between', style: 'margin:0' }, el('span', { class: 'muted' }, 'This is the first topic of the course.'),
+            el('button', { type: 'button', class: 'btn gold', id: 'cdOpen', onclick: () => openPreview(g, u.n) }, 'Open this lesson ', el('span', { class: 'arr' }, '→'))));
+          panel2.append(w);
+        } else if (D2.step === 'practice') {
+          const box = el('div', { class: 'lp-prac' }); panel2.append(box);
+          if (!qs.length) box.append(el('p', { class: 'muted' }, 'Open the lesson to try its practice questions.'));
+          qs.forEach((q, i) => { const host2 = el('div', { class: 'qcard' }), fb = el('div', { 'aria-live': 'polite' });
+            QE.renderBody(q, host2, { seed: 'lp' + i, resp: D2.ans[q.id], onChange: r => { D2.ans[q.id] = r; } });
+            const chk = () => { let ok = false; try { ok = D2.ans[q.id] != null && !!QE.grade(q, D2.ans[q.id]).ok; } catch (x) { } D2.chk[q.id] = ok; fb.innerHTML = ''; fb.append(el('div', { class: 'lp-fbbox ' + (ok ? 'ok' : 'bad') }, ok ? 'Correct! ' : 'Not quite. ', q.reason && ok ? q.reason : ok ? '' : 'Look again and try once more.')); };
+            box.append(el('div', { class: 'card lp-q lp-qopen' }, el('b', { class: 'lp-qp' }, `${i + 1}. ${q.prompt}`), host2, el('div', { class: 'btnrow', style: 'margin:0' }, el('button', { type: 'button', class: 'btn small primary', onclick: chk }, 'Check')), fb)); });
+          box.append(el('button', { type: 'button', class: 'btn gold', style: 'align-self:flex-end', onclick: () => openPreview(g, u.n) }, 'Practise more in the lesson ', el('span', { class: 'arr' }, '→')));
+        } else panel2.append(el('div', { class: 'lp-center lp-locked' }, el('span', { class: 'lp-lockic', 'aria-hidden': 'true' }, '🔒'), el('h3', {}, D2.step === 'test' ? 'Unit Tests open with an account' : 'Progress is saved in your account'),
+          el('p', { class: 'muted' }, 'Create an account and choose a plan to open every lesson, the Unit Tests, the exam papers and your progress page.'),
+          el('div', { class: 'btnrow', style: 'justify-content:center' }, el('a', { class: 'btn gold', href: '#signup' }, 'Sign up'), el('a', { class: 'btn ghost', href: '#signin' }, 'Log in'))));
+      };
+      draw2();
+    })().catch(() => { card.innerHTML = ''; card.append(el('p', { style: 'padding:24px' }, 'This lesson could not load. Try another course.')); });
+  }
+  // counts from content/stats.json (tools/build_stats.py): the whole library, then the chosen course
+  function lpStats(g) {
+    const sec = el('section', { class: 'lp-stats', id: 'lpStats' }, el('div', { style: 'text-align:center' }, el('small', { class: 'lp-eyebrow gold' }, 'WHAT IS INSIDE'), el('h2', { style: 'margin:6px 0 0' }, 'A whole library for Cambridge Stages 1 to 9')));
+    const grid = el('div', { class: 'lp-sgrid' }), line = el('p', { class: 'lp-sline' }); sec.append(grid, line);
+    const tile = (n, t, e) => { const b = el('b', { 'data-to': n }, '0'); grid.append(el('div', { class: 'lp-stat' }, el('span', { class: 'lp-sic', 'aria-hidden': 'true' }, (window.CamEmoji && CamEmoji.el(CamEmoji.name(e) || '', 34)) || e), b, el('span', {}, t))); };
+    fetch('content/stats.json').then(r => r.json()).then(S => {
+      const T = S.total; tile(T.lessons, 'video and picture lessons', '🎬'); tile(T.questions, 'practice questions with feedback', '✏'); tile(T.tests, 'Unit Tests', '📝');
+      tile(T.final_primary, 'Primary end-of-stage test papers', '📚'); tile(T.cp_secondary + T.final_secondary, 'Lower Secondary Checkpoint and end-of-stage papers', '🏆');
+      const c = S.courses[g]; if (c) line.textContent = `Cambridge ${lpSubj(g)} Stage ${g % 10 || 10}: ${c.units} units · ${c.lessons} lessons · ${c.questions.toLocaleString('en-GB')} practice questions · ${c.tests} Unit Tests`;
+      grid.querySelectorAll('[data-to]').forEach(b => { const to = +b.dataset.to, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('en-GB'); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+    }).catch(() => sec.remove());
+    return sec;
+  }
+  function lpUnits(g) {
+    const grid = el('div', { class: 'lp-ugrid' }), sec = el('section', { class: 'lp-units', id: 'lpUnits' }, el('div', { class: 'btnrow between', style: 'margin:0 0 18px' }, el('h2', { style: 'margin:0' }, `Everything in Cambridge ${lpSubj(g)} Stage ${g % 10 || 10}`),
+      el('button', { type: 'button', class: 'btn small', id: 'lpOpenCourse', onclick: () => openPreview(g, ((UI.lpIdx || {}).units || []).filter(u => u.ready).map(u => u.n)[0] || 1) }, 'Open the course ', el('span', { class: 'arr' }, '→'))), grid,
+      el('p', { class: 'muted lp-unote' }, 'The preview opens the first topic of a unit: its lesson and practice. Every other lesson, the Unit Tests and the exam papers open when you create an account and choose a plan.'));
+    fetch(`content/stage${g}.json`).then(r => r.json()).then(idx => { UI.lpIdx = idx;
+      idx.units.forEach(({ n, t, ready }) => grid.append(el(ready ? 'button' : 'div', ready ? { type: 'button', class: 'card lift lp-unit', onclick: () => openPreview(g, n) } : { class: 'card lp-unit off', title: 'Coming soon' },
+        unitIcon(n, g), el('span', { class: 'lp-ut' }, el('small', {}, 'UNIT ' + n), el('br'), el('b', {}, t)), ready ? el('span', { class: 'lp-free' }, 'Preview') : el('span', { class: 'lp-tag' }, 'Soon')))); }).catch(() => { });
+    return sec;
+  }
   function viewLanding() {
     const m = $main(); document.getElementById('wrap').classList.add('landing');
     const D = UI.demo = UI.demo || demoInit();
@@ -3092,9 +3179,13 @@
 
     // ---- the four-box demo ----
     const panel = el('div', { class: 'lp-panel' }), nav = el('nav', { class: 'lp-steps', 'aria-label': 'Demo steps' }), badge = el('span', { class: 'lp-count' });
-    m.append(el('section', { id: 'try', class: 'lp-try' }, el('div', { class: 'lp-head' }, el('h2', {}, 'Learn it, practice it, prove it'), el('p', {}, 'A real lesson from Cambridge Stage 7, Unit 3: Cells. Go through the four steps — it takes about two minutes.')),
-      el('div', { class: 'card lp-demo' }, el('div', { class: 'lp-bar' }, el('span', { class: 'lp-dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), el('span', {}, 'Cambridge Stage 7 · Unit 3: Cells · 3.3 Cells with special jobs'), badge),
-        el('div', { class: 'lp-body' }, nav, panel))));
+    const SEL = UI.lpSel = UI.lpSel || { sub: 0, n: 7 }, G = SEL.sub + SEL.n, hand = G === 7;
+    const sub0 = el('p', { id: 'lpSub' }, hand ? 'A real lesson from Cambridge Science Stage 7, Unit 3: Cells. Go through the four steps — it takes about two minutes.' : 'Loading a real lesson…');
+    const demoHost = el('div', { id: 'lpDemo' });
+    m.append(el('section', { id: 'try', class: 'lp-try' }, el('div', { class: 'lp-head' }, el('h2', {}, 'Learn it, practice it, prove it'), sub0), coursePicker(SEL), demoHost));
+    if (hand) demoHost.append(el('div', { class: 'card lp-demo' }, el('div', { class: 'lp-bar' }, el('span', { class: 'lp-dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), el('span', {}, 'Cambridge Stage 7 · Unit 3: Cells · 3.3 Cells with special jobs'), badge),
+        el('div', { class: 'lp-body' }, nav, panel)));
+    else courseDemo(G, demoHost, sub0);
     const set = p => { Object.assign(D, p); draw(); };
     const optEl = (k, t, state, on) => el('button', { type: 'button', class: 'lp-opt ' + state, onclick: on }, el('span', { class: 'k' }, k), el('span', { class: 't' }, t));
     let vid = null;
@@ -3184,12 +3275,11 @@
           el('div', { class: 'btnrow', style: 'margin:0' }, el('button', { type: 'button', class: 'btn gold', id: 'demoGuest', onclick: startGuest }, 'Start learning now →'), el('a', { class: 'btn onblue', href: '#signup' }, 'Sign up free'))),
         el('button', { type: 'button', class: 'lp-link', onclick: () => { Object.assign(D, demoInit()); vid = null; panel.innerHTML = ''; draw(); } }, 'Restart the demo')));
     }
-    draw();
+    if (hand) draw();
+    m.append(lpStats(G));
 
-    // ---- all 14 units as small boxes ----
-    m.append(el('section', { class: 'lp-units' }, el('div', { class: 'btnrow between', style: 'margin:0 0 18px' }, el('h2', { style: 'margin:0' }, 'Everything in Cambridge Stage 7'), el('button', { type: 'button', class: 'btn small', onclick: startGuest }, 'Open the course →')),
-      el('div', { class: 'lp-ugrid' }, ...Core.INDEX.units.map(({ n, t, ready }) => el(ready ? 'button' : 'div', ready ? { type: 'button', class: 'card lift lp-unit', onclick: () => startGuest(n) } : { class: 'card lp-unit off', title: 'Coming soon' },
-        unitIcon(n), el('span', { class: 'lp-ut' }, el('small', {}, 'UNIT ' + n), el('br'), el('b', {}, t)), ready ? el('span', { class: 'lp-free' }, 'Try free') : el('span', { class: 'lp-tag' }, 'Soon'))))));
+    // ---- the units of the chosen course ----
+    m.append(lpUnits(G));
     // ---- how it works ----
     const step = (n, cls, t, d) => el('div', { class: 'card lift lp-how' }, el('span', { class: 'lp-num ' + cls }, String(n)), el('b', {}, t), el('p', { class: 'muted', style: 'margin:0' }, d));
     m.append(el('section', { class: 'lp-hows' }, el('div', { style: 'text-align:center' }, el('small', { class: 'lp-eyebrow gold' }, 'HOW IT WORKS'), el('h2', { style: 'margin:6px 0 0' }, 'Three steps to start')),
@@ -3656,7 +3746,7 @@
     const me = Core.S.me; if (window.QE) QE.showIds = !!(me && me.profile && ['marker', 'admin'].includes(me.profile.role));
     if (me && me.profile && me.profile.disabled) { try { Core.flush && Core.flush(); } catch (e) { } await Backend.signOut(); await Core.boot(C); st = null; location.replace('#signin'); setTimeout(() => toast(ERR.account_disabled), 300); return; }
     const needsLearner = !!LEARNER[r] && r !== 'home' || /^(v|rd|ex|ws|lab|gm)-/.test(r) || /^(stage|checkout|fx|fres)-\d+$/.test(r) || /^(cpx|cpr)-[A-Z]{1,2}\d$/.test(r) || /^ch[xpr]-[a-z]+-\d{2}$/.test(r);
-    const freeTopic = /^(v|ex|ws|lab)-\d+-1$/.test(location.hash.slice(1)) || r === 'unit';
+    const freeTopic = /^(v|ex|ws|lab)-\d+-1$/.test(location.hash.slice(1)) || r === 'unit' || /^stage-\d+$/.test(r) || /^u-\d+$/.test(r);   // course pages are open to visitors (as a guest)
     if (['learners', 'add-learner', 'parent'].includes(r)) { location.replace('#home'); return; }
     if (r === 'board' && !LEADERBOARD) { location.replace('#home'); return; }   // old parent-area links
     if (!me && !st && (ACCOUNT[r] || needsLearner)) { if (freeTopic) { Core.startGuest(); st = Core.cur(); } else { location.replace('#signin'); return; } }  // a link into topic 3.1 starts a guest session
@@ -3674,7 +3764,8 @@
     const mo = new MutationObserver(recs => { if (skel && recs.some(x => [...x.addedNodes].some(n => n !== skel))) { skel.remove(); skel = null; mo.disconnect(); } }); mo.observe(m, { childList: true });
     try {
       const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const cpm = r.match(/^(cpx|cpr)-([A-Z]{1,2}\d)$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
-      if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('gr-')) viewGrammar(secFromRoute(r)); else if (r.startsWith('rd-')) { const x = secFromRoute(r); UI.rdTab = x; go('ex-' + r.slice(3)); }   // old Read links open the Reading round of Practice else if (r.startsWith('ws-')) { if (Core.TAP) return go('v-' + r.slice(3)); viewWorksheet(secFromRoute(r)); } else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
+      if (st && isGuest() && /^(rd|gr|ws|sp|lab|gm|vw)-/.test(r)) m.append(guestWall('Create an account and choose a plan to open this'));   // a guest preview is the lesson and its practice only
+      else if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('gr-')) viewGrammar(secFromRoute(r)); else if (r.startsWith('rd-')) { const x = secFromRoute(r); UI.rdTab = x; go('ex-' + r.slice(3)); }   // old Read links open the Reading round of Practice else if (r.startsWith('ws-')) { if (Core.TAP) return go('v-' + r.slice(3)); viewWorksheet(secFromRoute(r)); } else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);
       else if (/^course-[a-z0-9-]+$/.test(r)) await viewCourse(r.slice(7));
       else if (cpm && st) { if (cpm[1] === 'cpx') await viewCpExam(cpm[2]); else await viewCpResult(cpm[2]); }

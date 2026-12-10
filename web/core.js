@@ -26,7 +26,10 @@
   let UNO = 3;                       // the unit on screen
   let C = null, INDEX = null;        // C = that unit's content; INDEX = list of the stage's units
   const CACHE = {};
-  const FREE_SECTIONS = { includes: id => /\.1$/.test(id) };   // guests: the first topic of every unit
+  // guests preview ONE topic – the one chosen on the home page (default 3.1); everything else shows in the menu but is locked
+  const guestSec = () => { try { return localStorage.getItem('atomic.guest.sec') || '3.1'; } catch (e) { return '3.1'; } };
+  const setGuestSec = id => { try { localStorage.setItem('atomic.guest.sec', id); } catch (e) { } };
+  const FREE_SECTIONS = { includes: id => id === guestSec() };
   // free plan (signed-in learner who has not bought this course): Unit 3 only – every lesson video + the 8 Core questions of each section
   const FREE_UNIT = 3;
   const FREE_VIEW = new WeakMap();
@@ -209,7 +212,7 @@
   const secDone = (st, s) => videoDone(st, s) && reqLeft(st, s).length === 0;
   const secIndex = sid => C.sections.findIndex(s => s.id === sid);
   function secLock(st, s) {
-    if (!canOpen(s.id)) return S.guest ? { reason: `Guests can try the first topic of every unit. Create a free account to unlock topic ${s.id} and save your progress.`, what: 'a free account', route: 'signup', paywall: true, guest: true }
+    if (!canOpen(s.id)) return S.guest ? { reason: `This preview opens one topic (${guestSec()}): its lesson and practice. Create an account and choose a plan to open topic ${s.id} and every other lesson.`, what: 'an account and a plan', route: 'signup', paywall: true, guest: true }
       : freeMode() ? { reason: `The free plan opens Unit ${FREE_UNIT} only. Buy Cambridge ${stageName(STAGE)} once to open every unit.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true }
       : { reason: `This topic is part of the full Cambridge ${stageName(STAGE)} course.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true };
     return seqLock(C, st, s, UNIT());
@@ -442,7 +445,7 @@
   }
 
   window.Core = {
-    get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
+    get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
     STAGES, switchStage, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
     xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, freeMode, FREE_UNIT, expiredCourses, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
