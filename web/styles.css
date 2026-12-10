@@ -2678,3 +2678,9 @@ body:has(.isle-sea){overflow-x:hidden}
 /* home preview: the question's figure as wide as its answers */
 #courseDemo .qbody .qfig,#courseDemo .qbody figure{max-width:100%}
 .lpw-story .btn:disabled{background:#fff;color:#222;opacity:.35}
+
+/* switching course: only the Camday logo, gently pulsing */
+.loadover .lo-logo{height:46px;width:auto;animation:loPulse 1.2s ease-in-out infinite}
+html.dark .loadover .lo-logo{content:url(camday_icon.svg);height:64px}
+@keyframes loPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.96)}}
+@media (prefers-reduced-motion:reduce){.loadover .lo-logo{animation:none}}

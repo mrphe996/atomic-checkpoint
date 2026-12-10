@@ -34,9 +34,8 @@
 
   // a full-page panel for switches that replace the whole course on screen
   function overlay(text, p) {
-    const o = doc.createElement('div'); o.className = 'loadover'; o.setAttribute('role', 'status'); o.setAttribute('aria-live', 'polite');
-    o.innerHTML = `<div class="lo-box">${atom(64)}<b></b><span class="lo-dots"><i></i><i></i><i></i></span></div>`;
-    o.querySelector('b').textContent = text || 'Loading';
+    const o = doc.createElement('div'); o.className = 'loadover'; o.setAttribute('role', 'status'); o.setAttribute('aria-label', text || 'Loading');   // only the Camday logo shows; the words are for screen readers
+    o.innerHTML = '<img class="lo-logo" src="camday_logo.svg" alt="" width="196" height="46">';
     const t = setTimeout(() => { doc.body.appendChild(o); requestAnimationFrame(() => o.classList.add('in')); }, 120);
     return Promise.resolve(p).finally(() => { clearTimeout(t); o.classList.remove('in'); setTimeout(() => o.remove(), 220); });
   }
