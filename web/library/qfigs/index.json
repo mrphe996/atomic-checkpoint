@@ -144,50 +144,50 @@
    "course": 23,
    "subject": "ESL",
    "stage": 3,
-   "count": 0,
-   "uses": 0
+   "count": 63,
+   "uses": 858
   },
   {
    "course": 24,
    "subject": "ESL",
    "stage": 4,
-   "count": 0,
-   "uses": 0
+   "count": 69,
+   "uses": 840
   },
   {
    "course": 25,
    "subject": "ESL",
    "stage": 5,
-   "count": 0,
-   "uses": 0
+   "count": 76,
+   "uses": 857
   },
   {
    "course": 26,
    "subject": "ESL",
    "stage": 6,
-   "count": 0,
-   "uses": 0
+   "count": 82,
+   "uses": 976
   },
   {
    "course": 27,
    "subject": "ESL",
    "stage": 7,
-   "count": 64,
-   "uses": 1117
+   "count": 80,
+   "uses": 1189
   },
   {
    "course": 28,
    "subject": "ESL",
    "stage": 8,
-   "count": 60,
-   "uses": 991
+   "count": 80,
+   "uses": 1082
   },
   {
    "course": 29,
    "subject": "ESL",
    "stage": 9,
-   "count": 59,
-   "uses": 936
+   "count": 70,
+   "uses": 987
   }
  ]
 }

@@ -42,6 +42,20 @@ RULES = [
     (r"\bheart\b|\blove\b", "heart", "love"), (r"\bfilms?\b|\bmovies?\b|\bcinema\b", "camera", "films"), (r"\banimals?\b|\bzoo\b", "dog", "animals"),
     (r"\bfood\b|\beat\w*|\bdinner\b|\blunch\b|\bbreakfast\b|\bcook\w*|\bfruit\b", "bread", "food"), (r"\bwater\b", "jug", "water"),
     (r"\bfriends?\b|\bstudents?\b|\bteenagers?\b|\bchildren\b|\bgirls?\b|\bboys?\b|\bpeople\b", "family", "people"),
+    # primary topics (Stages 3–6), checked after the rules above
+    (r"\bgrandma\b|\bgrandpa\b|\bmum\b|\bdad\b|\bgranny\b", "family", "a family"), (r"\bdeserts?\b|\bsand\b|\bdriest\b", "camel", "the desert"),
+    (r"\bdinosaurs?\b|\breptiles?\b|\bfossils?\b", "lizard", "reptiles"), (r"\bbirds?\b|\bwings?\b|\bemus?\b|\bfeathers?\b|\bnests?\b", "bird", "birds"),
+    (r"\bfox(?:es)?\b", "fox", "a fox"), (r"\bcats?\b|\bkittens?\b", "cat", "a cat"), (r"\bdolphins?\b|\bwhales?\b", "whale", "sea animals"),
+    (r"\bsea\b|\bocean\b|\bfish\b|\bcoral\b|\bshells?\b", "fish", "the sea"), (r"\btortoises?\b|\bturtles?\b", "turtle", "a tortoise"),
+    (r"\bsnakes?\b", "snake", "a snake"), (r"\bfrogs?\b", "frog", "a frog"), (r"\brabbits?\b", "rabbit", "a rabbit"), (r"\bspiders?\b", "spider", "a spider"),
+    (r"\bbutterfl(?:y|ies)\b|\binsects?\b|\bbugs?\b", "butterfly", "insects"), (r"\bowls?\b", "owl", "an owl"), (r"\bmice\b|\bmouse\b", "mouse", "a mouse"),
+    (r"\bsnow\b|\bice\b|\bcold\b|\bwinter\b|\bfreez\w*", "ice", "cold weather"), (r"\bislands?\b|\bcaves?\b|\bvolcano\w*", "volcano", "an island"),
+    (r"\bpencils?\b|\bpens?\b|\berasers?\b|\brulers?\b|\bcrayons?\b", "pencil", "school things"), (r"\bpaper\b|\bdraw\w*|\bpictures?\b", "paper", "drawing"),
+    (r"\bsugar\b|\bbananas?\b|\bapples?\b|\bvegetables?\b|\bcarrots?\b|\bsnacks?\b", "apple", "food"), (r"\bhealthy\b|\bbody\b|\bbrains?\b|\bteeth\b|\bexercise\b", "heart", "health"),
+    (r"\bears?\b|\bhear\w*|\bsounds?\b|\bnois\w*", "ear", "hearing"), (r"\begypt\w*|\brome\b|\broman\w*|\bancient\b|\bpyramids?\b", "statue", "long ago"),
+    (r"\bweigh\w*|\bscales\b|\bheavy\b", "scales", "weighing"), (r"\bsecrets?\b|\bcodes?\b|\bdetectives?\b|\bclues?\b|\bmystery\b", "magnifier", "a mystery"),
+    (r"\bmorning\b|\bnight\b|\bbedtime\b|\bsleep\w*", "bed", "time of day"), (r"\bearth\b|\bplanets?\b|\bspace\b|\bstars?\b", "planet", "space"),
+    (r"\bmilk\b", "milk", "milk"), (r"\bkeys?\b|\blocks?\b", "padlock", "a lock"), (r"\bflags?\b|\bcountr(?:y|ies)\b", "flag", "countries"),
 ]
 SKIP = re.compile(r"^(\* Advanced\. )?(Type the|Choose the word|Which word|Find the mistake|Put the words|Order the words|Example:|Rewrite|Make a question|Short answer)|[‘'][^’']+[’'] means", re.I)
 
