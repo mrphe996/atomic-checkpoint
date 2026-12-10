@@ -618,3 +618,116 @@ NOTES[(16, "16.6")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): the stem-and-leaf diagram written in the prompt drawn as a diagram; a bar chart for listed
+# frequencies (not where the modal class is asked); a line graph for values over time; a pie with the given angle; a dot plot
+# of the listed values for averages and range.
+# =====================================================================================================
+import re as _re
+from collections import Counter
+from maths_notes_v4.kit4 import auto_figs, add_figs
+_V = lambda t: float(t.replace("−", "-"))
+
+
+def STEM(text, key=None):
+    stems, leaves = [], []
+    for st, lv in _re.findall(r"(\d+) \| ([\d ]+?)(?=,|\.|\s*\(|\s*$|\?)", text):
+        stems.append(int(st)); leaves.append([int(x) for x in lv.split()])
+    if not stems: return None
+    f = {"kind": "stemleaf", "stems": stems, "right": leaves}
+    if key: f["key"] = "Key: " + key
+    return f
+
+
+def DOTS(vals):
+    c = Counter(vals); xs = sorted(c)
+    lab = lambda v: f"{v:g}"
+    return {"kind": "dotplot", "labels": [lab(v) for v in xs], "counts": [c[v] for v in xs]}
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "").split(" Give as")[0]
+    if "|" in p:
+        m = _re.search(r"key ([\d.]+ \| [\d.]+ = [\d.]+(?: kg)?)", p)
+        f = STEM(p.split("(key")[0].split("Key")[0], m[1] if m else None)
+        if f and not _re.search(r"Leaf \d on stem", p): return f
+    m = _re.match(r"^Frequencies ([\d, ]+?)(?: for classes A–D)?\. Total\?$|^Frequencies ([\d, x]+) total \d+\. x\?$", p)
+    if m:
+        vals = (m[1] or m[2]).split(", ")
+        nums = [int(v) if v != "x" else 0 for v in vals]; top = -(-max(nums) // 5) * 5 + (5 if "x" in vals else 0)
+        return {"kind": "barchart", "labels": ["A", "B", "C", "D"][:len(vals)], "values": nums, "ymax": top, "step": 5 if top > 10 else 1, "ylabel": "frequency"}
+    m = _re.match(r"^Values ([\d, ]+)\.", p) or _re.match(r"^(\d+, \d+, \d+, \d+), next\?$", p)
+    if m:
+        ys = [int(v) for v in m[1].split(", ")]
+        return {"kind": "linegraph", "x": {"min": 0, "max": len(ys) + 1, "step": 1, "label": "time"}, "y": {"min": 0, "max": max(ys) * 1.3, "step": max(1, round(max(ys) / 5)), "label": "value"}, "series": [{"pts": [[i + 1, v] for i, v in enumerate(ys)]}]}
+    m = _re.match(r"^(\d+)° (?:of (\d+)|as (?:a percentage|%))\?$", p)
+    if m:
+        a = int(m[1]); pie = {"kind": "pie", "labels": [f"{a}°", ""], "values": [a, 360 - a]}
+        return {"kind": "row", "items": [pie], "caps": [f"{m[2]} in the whole pie"]} if m[2] else pie
+    m = _re.match(r"^(\d+)° (?:represents|=) (\d+) people\. Total\?$", p)
+    if m: a = int(m[1]); return {"kind": "pie", "labels": [f"{a}° = {m[2]}", ""], "values": [a, 360 - a]}
+    m = _re.match(r"^A sector is (\d+)°", p) or _re.match(r"^Sector (\d+)% of a pie chart", p)
+    if m: a = int(m[1]) if "°" in p else int(m[1]) * 3.6; return {"kind": "pie", "labels": [f"{m[1]}{'°' if '°' in p else '%'}", ""], "values": [a, 360 - a]}
+    m = _re.match(r"^(?:Mean|Median|Mode|Range) of ([−\d., ]+)\?$", p) or _re.match(r"^Times ([\d., ]+)\. Range\?$", p)
+    if m:
+        vals = [_V(v) for v in m[1].split(", ")]
+        if len(vals) >= 3: return DOTS(vals)
+    return None
+
+
+add_figs(NOTES, {
+    **{i: {"kind": "barchart", "labels": ["5–6", "6–7", "7–8", "8–9", "9–10", "10–11"], "values": [2, 5, 9, 8, 4, 2], "ymax": 10, "step": 2, "ylabel": "students", "xlabel": "sleep t (hours)"} for i in ("m8u16s1r08", "m8u16s1p01", "m8u16s1p07", "m8u16s1a01", "m8u16s1a02")},
+    **{i: {"kind": "linegraph", "x": {"min": 8, "max": 14, "step": 1, "label": "Time (hour)"}, "y": {"min": 0, "max": 100, "step": 20, "label": "Battery (%)"}, "series": [{"pts": [[8, 100], [9, 88], [10, 75], [11, 66], [12, 52], [13, 40], [14, 31]]}]} for i in ("m8u16s2r04", "m8u16s2r05", "m8u16s2m04", "m8u16s2p08", "m8u16s2a02")},
+    **{i: {"kind": "stemleaf", "stems": [1, 2, 3, 4], "right": [[8, 9], [2, 4, 5, 6, 7, 8, 9], [0, 1, 3, 5, 7], [1]], "key": "Key: 2 | 4 means 24"} for i in ("m8u16s3p01", "m8u16s3p02", "m8u16s3a03")},
+    "m8u16s5r01": {"kind": "sciCards", "cards": [{"icon": "coin", "t": "A budget"}]},
+    "m8u16s5r02": {"kind": "sciCards", "cards": [{"icon": "car", "t": "Cars in a car park"}]},
+    "m8u16s5r03": {"kind": "sciCards", "cards": [{"icon": "apple", "t": "Masses of 50 apples"}]},
+    "m8u16s5r04": {"kind": "sciCards", "cards": [{"icon": "thermo", "t": "Daily temperature"}]},
+    "m8u16s5r05": {"kind": "sciCards", "cards": [{"icon": "football", "t": "Football and basketball"}]},
+    "m8u16s5r06": {"kind": "sciCards", "cards": [{"icon": "book", "t": "Test scores"}]},
+    "m8u16s5r07": {"kind": "sciCards", "cards": [{"icon": "car", "t": "Engine size and fuel use"}]},
+    "m8u16s5r08": {"kind": "sciCards", "cards": [{"icon": "newspaper", "t": "Sales in two shops"}]},
+    "m8u16s5p01": {"kind": "sciCards", "cards": [{"icon": "ruler", "t": "Heights of 30 students"}]},
+    "m8u16s5p02": {"kind": "sciCards", "cards": [{"icon": "laptop", "t": "Online and in-store sales"}]},
+    "m8u16s5p03": {"kind": "sciCards", "cards": [{"icon": "book", "t": "Two classes' marks"}]},
+    "m8u16s5p06": {"kind": "sciCards", "cards": [{"icon": "flag", "t": "Votes for 4 candidates"}]},
+    "m8u16s5p07": {"kind": "sciCards", "cards": [{"icon": "family", "t": "Ages at a concert"}]},
+    "m8u16s5p08": {"kind": "sciCards", "cards": [{"icon": "dog", "t": "Pets"}]},
+    "m8u16s5p05": {"kind": "sciCards", "cards": [{"icon": "bed", "t": "Sleep and test scores"}]},
+    "m8u16s5m01": {"kind": "sciCards", "cards": [{"icon": "apple", "t": "Favourite fruits"}]},
+    "m8u16s5m02": {"kind": "sciCards", "cards": [{"icon": "shoe", "t": "Height and shoe size"}]},
+    "m8u16s5m03": {"kind": "sciCards", "cards": [{"icon": "coin", "t": "Weekly savings"}]},
+    "m8u16s5m04": {"kind": "sciCards", "cards": [{"icon": "clock", "t": "A day's activities"}]},
+    "m8u16s5m06": {"kind": "sciCards", "cards": [{"icon": "leaf", "t": "Lengths of 60 leaves"}]},
+    "m8u16s5a01": {"kind": "sciCards", "cards": [{"icon": "bus", "t": "Travel to school"}]},
+    **{i: {"kind": "stemleaf", "stems": [1, 2], "right": [[3, 5, 8], [1, 4]], "key": "Key: 1 | 3 means 13"} for i in ("m8u16s3r02", "m8u16s3r03", "m8u16s3r04")},
+    "m8u16s3p06": {"kind": "stemleaf", "stems": [6, 7, 8], "right": [[5, 8], [0, 2, 2, 9], [4]], "key": "Key: 6 | 5 means 65"},
+    "m8u16s2p05": {"kind": "linegraph", "x": {"min": 6, "max": 16, "step": 1, "label": "time (h)"}, "y": {"min": 0, "max": 30, "step": 5, "label": "°C"}, "series": [{"pts": [[6, 14], [9, 19], [12, 25], [15, 22]]}]},
+    "m8u16s4p02": {"kind": "row", "items": [{"kind": "pie", "labels": ["yes 200°", ""], "values": [200, 160]}, {"kind": "pie", "labels": ["yes 150°", ""], "values": [150, 210]}], "caps": ["A: 18 people", "B: 36 people"]},
+    "m8u16s4p06": {"kind": "pie", "labels": ["90°", "135°", "x"], "values": [90, 135, 135], "note": "total 240"},
+    "m8u16s2m03": {"kind": "linegraph", "x": {"min": 0, "max": 6, "step": 1, "label": "time"}, "y": {"min": 0, "max": 12, "step": 2, "label": "value"}, "series": [{"pts": [[1, 10], [2, 9], [3, 9], [4, 10], [5, 10]]}]},
+    "m8u16s1p03": {"kind": "barchart", "labels": ["5–6", "6–7", "7–8", "8–9", "9–10", "10–11"], "values": [2, 5, 9, 8, 4, 2], "ymax": 10, "step": 2, "ylabel": "students"},
+    "m8u16s3a01": {"kind": "stemleaf", "stems": [1, 2, 3], "left": [[9], [8, 5, 2], [4, 0]], "right": [[8], [4, 6, 7], [1, 3, 5]], "key": "girls | stem | boys"},
+    "m8u16s1p04": {"kind": "dotplot", "labels": ["12", "18", "25", "27", "31", "33", "34", "40"], "counts": [1] * 8},
+    "m8u16s2p01": {"kind": "barchart", "labels": ["Q1", "Q2", "Q3", "Q4"], "values": [120, 180, 240, 150], "ymax": 260, "step": 50, "ylabel": "sales"},
+    "m8u16s2p04": {"kind": "linegraph", "x": {"min": 6, "max": 16, "step": 1, "label": "time (h)"}, "y": {"min": 0, "max": 30, "step": 5, "label": "°C"}, "series": [{"pts": [[6, 14], [9, 19], [12, 25], [15, 22]]}]},
+    "m8u16s2p06": {"kind": "linegraph", "x": {"min": 2000, "max": 2030, "step": 10, "label": "year"}, "y": {"min": 7, "max": 10.5, "step": 0.5, "label": "population (millions)"}, "series": [{"pts": [[2000, 8.0], [2010, 8.6], [2020, 9.2]]}]},
+    "m8u16s2p02": {"kind": "linegraph", "x": {"min": 0, "max": 4, "step": 1, "label": "year"}, "y": {"min": 0, "max": 30000, "step": 5000, "label": "value ($)"}, "series": [{"pts": [[0, 25000], [1, 21000], [2, 18000], [3, 15500]]}]},
+    "m8u16s4p05": {"kind": "pie", "labels": ["90°", "135°", "x"], "values": [90, 135, 135], "note": "total 240"},
+    "m8u16s4p01": {"kind": "row", "items": [{"kind": "pie", "labels": ["yes 200°", ""], "values": [200, 160]}, {"kind": "pie", "labels": ["yes 150°", ""], "values": [150, 210]}], "caps": ["A: 18 people", "B: 36 people"]},
+    "m8u16s4p07": {"kind": "pie", "labels": ["20° = 7", "100°", ""], "values": [20, 100, 240]},
+    "m8u16s4r08": {"kind": "row", "items": [{"kind": "pie", "labels": ["90°", ""], "values": [90, 270]}, {"kind": "pie", "labels": ["90°", ""], "values": [90, 270]}], "caps": ["A: 40 people", "B: 80 people"]},
+    "m8u16s4a03": {"kind": "pie", "labels": ["13 people", "?"], "values": [13, 32], "note": "45 people"},
+    "m8u16s6p02": {"kind": "bars", "rows": [{"segs": [{"t": "10", "w": 1}, {"t": "11", "w": 1}, {"t": "13", "w": 1}, {"t": "15", "w": 1}, {"t": "?", "w": 1, "c": 1}], "total": "5 × 12"}]},
+    "m8u16s6p01": {"kind": "bars", "rows": [{"label": "Ali", "segs": [{"t": "mean 70, range 8", "w": 70}]}, {"label": "Bo", "segs": [{"t": "mean 74, range 25", "w": 74, "c": 1}]}]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    return _pic(q)
+
+
+test_pic = _tpic
