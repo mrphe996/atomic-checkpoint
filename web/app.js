@@ -17,7 +17,7 @@
   const svgI = (name, size = 16, color) => AtomicIcons.ic(name, { size, filled: /^player-/.test(name), color: color && color !== 'currentColor' && color !== '#1C2A3A' ? color : null });
   const I = { play: 'player-play', pause: 'player-pause', check: 'check', sheet: 'file-text', lock: 'lock', flag: 'flag', bulb: 'bulb', full: 'maximize' };
   const fillTi = (box, c) => { const p = box.querySelector('svg.ti-i:not(.ti-art) path'); if (p) p.setAttribute('fill', c); };   // a Tabler play icon is drawn filled; a library drawing keeps its colours
-  const FLAME = AtomicIcons.html('flame', { filled: true, size: 18, color: '#E8590C' });
+  const FLAME = AtomicIcons.html('flame', { filled: true, size: 18, color: '#E8590C', plain: true });
   const STAR = AtomicIcons.html('star', { filled: true, size: 16, color: '#E0A800' });
   const unitIcon = (n, g) => { const name = AtomicIcons.unit(g || Core.STAGE, n); if (!name) return el('span', { class: 'ic mic', 'aria-hidden': 'true' }, String(n)); const sp = el('span', { class: 'ic tic c' + (n % 5), 'aria-hidden': 'true' }); sp.append(AtomicIcons.ic(name)); return sp; };
   const STRAND = { 1: 'Enquiry', 2: 'Enquiry', 3: 'Biology', 4: 'Biology', 5: 'Biology', 6: 'Chemistry', 7: 'Chemistry', 8: 'Chemistry', 9: 'Chemistry', 10: 'Physics', 11: 'Physics', 12: 'Physics', 13: 'Earth and Space', 14: 'Earth and Space' };
@@ -36,7 +36,7 @@
   function modeBtn() {
     const T = window.AtomicTheme; if (!T || T.name !== 'oak') return '';
     const b = el('button', { class: 'modebtn', type: 'button', id: 'modeBtn' });
-    const draw = () => { const d = T.mode === 'dark'; QE.setTxt(b, d ? '☀️' : '🌙'); b.title = d ? 'Switch to light mode' : 'Switch to dark mode'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', String(d)); };
+    const draw = () => { const d = T.mode === 'dark'; b.replaceChildren(AtomicIcons.ic(d ? 'sun' : 'moon', { plain: true, size: 20 })); b.title = d ? 'Switch to light mode' : 'Switch to dark mode'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', String(d)); };
     b.onclick = () => { T.setMode(T.mode === 'dark' ? 'light' : 'dark'); draw(); };
     draw(); return b;
   }
