@@ -75,6 +75,7 @@ FIGS = {
     "u1s4p11": CARD("scanner", "A hospital scanner"),
     "u1s4p13": CARD("report", "A scientific report"),
     "u1s4p14": CARD("bottle", "Plastic bottles"),
+    "u1s4p12": CARD("pill", "Medicines for cancer"), "u1s4p15": CARD("phone", "A website selling a skin cream"),
     "u1s4a4": {"kind": "pie", "labels": ["Solar now", "Other sources"], "values": [20, 80]},
     "u1s4a5": CO2,
 }
