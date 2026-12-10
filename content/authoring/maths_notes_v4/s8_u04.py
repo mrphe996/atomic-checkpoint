@@ -456,7 +456,7 @@ def HOW_MANY(a, b, unit=""):
     if n > 400: return None
     mx = float(A) * 1.08
     z = "" if B / A < _D("0.12") else "0"   # the 0 label would sit on top of the first group's label
-    return {"kind": "dnl", "max": mx, "top": [[0, z], [float(B), f"{b}{unit}"], [float(A), f"{a}{unit}"]], "bot": [[0, z], [float(B), "1"], [float(A), "?"]], "names": ["amount", "how many"]}
+    return {"kind": "dnl", "max": mx, "top": [[0, z], [float(B), f"{b}{unit}"], [float(A), f"{a}{unit}"]], "bot": [[0, z], [float(B), "1"], [float(A), "?"]], "names": ["amount", "groups"]}
 
 
 def _pic(q):
