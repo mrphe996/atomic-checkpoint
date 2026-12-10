@@ -418,3 +418,117 @@ NOTES[(9, "9.4")] = L(
         ],
     },
 )
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): equal jumps on a number line for '+d' sequences; boxes with the rule for '×' sequences; the given
+# terms marked on a number line with jumps '?' for finding a rule; function machines for position-to-term rules and functions.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs, hop_line
+_ns = lambda t: int(t.replace("−", "-"))
+
+
+def MACH(inp, ops, out="?"):
+    return {"kind": "machine", "inp": inp, "ops": ops, "out": out}
+
+
+def TERMS(vals):
+    lo, hi = min(vals + [0]), max(vals)
+    span = hi - lo; step = 1 if span <= 24 else 5 if span <= 120 else 10
+    lo, hi = (lo // step) * step - step, -(-hi // step) * step + step
+    hops = [{"from": a, "by": b - a, "label": "?"} for a, b in zip(vals, vals[1:])]
+    return {"kind": "numline", "min": lo, "max": hi, "step": step, "marks": vals, "hops": hops}
+
+
+def _ops(rule):
+    """'× 6 − 1' -> ['× 6', '− 1'];  '+ 2 × 4' -> ['+ 2', '× 4']"""
+    return [m.strip() for m in _re.findall(r"[×÷+−] ?\d+", rule)]
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^Start (−?\d+), rule '?\+(\d+)'?\. (\d+)(?:st|nd|rd|th) term\?$", p)
+    if m:
+        a, d, k = _ns(m[1]), int(m[2]), int(m[3])
+        if k <= 8: return hop_line(a, d, f"+{d}", n=k - 1)
+    m = _re.match(r"^Start (−?\d+), rule '?(× \(?−?\d+\)?|÷ \d+|× \d+ − \d+)'?\. (\d+)(?:st|nd|rd|th) term\?$", p)
+    if m and int(m[3]) <= 6:
+        return {"kind": "bars", "rows": [{"label": f"rule: {m[2]}", "segs": [{"t": m[1], "w": 1.3}] + [{"t": "", "w": 1.3, "fill": "#fff"}] * (int(m[3]) - 2) + [{"t": "?", "w": 1.3, "c": 1}]}]}
+    m = _re.match(r"^Term = (\d*)n ([+−]) (\d+)\. (\d+)(?:st|nd|rd|th) term\?$", p)
+    if m: return MACH(m[4], ([f"× {m[1]}"] if m[1] else []) + [f"{m[2]} {m[3]}"])
+    m = _re.match(r"^Term = n² ([+−]) (\d+)\. (\d+)(?:st|nd|rd|th) term\?$", p)
+    if m: return MACH(m[3], ["square", f"{m[1]} {m[2]}"])
+    m = _re.match(r"^(?:Rule for|nth term of) ([−\d., ]+?)\.?\??$", p)
+    if m:
+        try: vals = [_ns(v) for v in m[1].split(", ")]
+        except ValueError: vals = []
+        if len(vals) >= 3 and len({b - a for a, b in zip(vals, vals[1:])}) == 1: return TERMS(vals)
+    m = _re.match(r"^(\d+)(?:st|nd|rd|th) term of (\d*)n ([+−]) (\d+)\?$", p)
+    if m: return MACH(m[1], ([f"× {m[2]}"] if m[2] else []) + [f"{m[3]} {m[4]}"])
+    m = _re.match(r"^(?:Rule|Which term of) (\d*)n ([+−]) (\d+)(?:\. Which term)? is (\d+)\?$", p) or _re.match(r"^Which term of (\d*)n ([+−]) (\d+) is (\d+)\?$", p)
+    if m: return MACH("?", ([f"× {m[1]}"] if m[1] else []) + [f"{m[2]} {m[3]}"], m[4])
+    m = _re.match(r"^(?:Machine )?([×÷+−] \d+ [×÷+−] \d+)[;.] (input|output) (\d+)\. (?:Output|Input)\?$", p)
+    if m: return MACH(m[3], _ops(m[1])) if m[2] == "input" else MACH("?", _ops(m[1]), m[3])
+    m = _re.match(r"^Machine ([×÷+−] \d+ [×÷+−] \d+)\. y = …$", p)
+    if m: return MACH("x", _ops(m[1]), "y")
+    m = _re.match(r"^y = (\d+)x ([+−]) (\d+)\. y when x = (\d+)\?$", p)
+    if m: return MACH(m[4], [f"× {m[1]}", f"{m[2]} {m[3]}"])
+    m = _re.match(r"^Term = (\d*)n\. (\d+)(?:st|nd|rd|th) term\?$", p)
+    if m: return MACH(m[2], [f"× {m[1]}"])
+    m = _re.match(r"^Term = n\(n \+ 1\)\. (\d+)(?:st|nd|rd|th) term\?$|^Term = n² \+ n\. (\d+)(?:st|nd|rd|th) term\?$", p)
+    if m: return MACH(m[1] or m[2], ["× (n + 1)"])
+    m = _re.match(r"^Term = (\d+)n ([+−]) (\d+)\. Which position gives (\d+)\?$", p)
+    if m: return MACH("?", [f"× {m[1]}", f"{m[2]} {m[3]}"], m[4])
+    m = _re.match(r"^Is (\d+) in (\d+)n ([+−]) (\d+)\?$", p)
+    if m: return MACH("n", [f"× {m[2]}", f"{m[3]} {m[4]}"], f"{m[1]}?")
+    m = _re.match(r"^x: [\d, ]+; y: ([−\d, ]+)\. y = …$", p)
+    if m: return TERMS([_ns(v) for v in m[1].split(", ")])
+    m = _re.match(r"^Inverse of y = (.+?): x = …$", p)
+    if m:
+        ops = {"3x − 5": ["× 3", "− 5"], "2(x + 1)": ["+ 1", "× 2"], "(2x − 1)/5": ["× 2", "− 1", "÷ 5"]}.get(m[1])
+        if ops: return MACH("x", ops, "y")
+    return None
+
+
+add_figs(NOTES, {
+    "m8u09s4r06": MACH("18", ["÷ 2", "− 3"]), "m8u09s4p05": MACH("x", ["÷ 3", "+ 2"], "y"), "m8u09s4p08": MACH("?", ["square", "− 1"], "48"),
+    "m8u09s4p06": MACH("?", ["× 1.8", "+ 32"], "212"), "m8u09s4a02": {"kind": "row", "items": [MACH("2", ["× 2", "+ 3"], "…"), MACH("…", ["− 1", "× 4"])], "caps": ["f", "g"]},
+    "m8u09s4r08": MACH("x", ["− 4", "× 2"], "y"), "m8u09s4p03": MACH("4", ["× 5", "− 8"], "…"),
+    "m8u09s1p02": {"kind": "numline", "min": 0, "max": 18, "step": 1, "hops": [{"from": 1, "by": 1, "label": "+1"}, {"from": 2, "by": 2, "label": "+2"}, {"from": 4, "by": 3, "label": "+3"}]},
+    "m8u09s1a02": {"kind": "bars", "rows": [{"label": "add the two before", "segs": [{"t": t, "w": 1} for t in ("1", "1", "2", "3", "5", "", "", "", "", "?")]}]},
+    "m8u09s3p06": {"kind": "bars", "rows": [{"label": "taxi", "segs": [{"t": "$4", "w": 1.5, "c": 1}] + [{"t": "$2", "w": 1}] * 5 + [{"t": "… 23 km", "w": 2}]}]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.search(r"(\d+)(?:st|nd|rd|th) term of the sequence with nth term n² \+ (\d+)", p)
+    if m: return MACH(m[1], ["square", f"+ {m[2]}"])
+    m = _re.search(r"(\d+)(?:st|nd|rd|th) term of the sequence with nth term (\d+)n ([+−]) (\d+)", p)
+    if m: return MACH(m[1], [f"× {m[2]}", f"{m[3]} {m[4]}"])
+    m = _re.search(r"x → ([×÷+−] \d+) → ([×÷+−] \d+) → y|function x → ([×÷+−] \d+) → ([×÷+−] \d+)\?", p)
+    if m: a, b = [x for x in m.groups() if x]; return MACH("x", [a, b], "y")
+    m = _re.search(r"input → (× \d+|square) → ([×+−] \d+) → output\. (?:Find the output when the input is (\d+)|The output is (\d+))", p)
+    if m: return MACH(m[3], [m[1], m[2]]) if m[3] else MACH("?", [m[1], m[2]], m[4])
+    m = _re.search(r"A function is x → (\d+)x \+ (\d+)\. Which input gives the output (\d+)", p)
+    if m: return MACH("?", [f"× {m[1]}", f"+ {m[2]}"], m[3])
+    m = _re.search(r"inverse of (?:the function )?y = (\d+)x \+ (\d+)", p)
+    if m: return MACH("x", [f"× {m[1]}", f"+ {m[2]}"], "y")
+    m = _re.search(r"nth term of ([−\d, ]+), …|sequence ([−\d, ]+), …|missing term: ([−\d, ]+), ☐|Which sequence has nth term", p)
+    if m and (m[1] or m[2] or m[3]):
+        vals = [_ns(v) for v in (m[1] or m[2] or m[3]).split(", ") if v.strip() and v.strip() != "☐"]
+        if len(vals) >= 3 and len({b - a for a, b in zip(vals, vals[1:])}) == 1: return TERMS(vals)
+    m = _re.search(r"starts at (−?\d+)\. The term-to-term rule is '(add|subtract) (\d+)'\. What is term (\d+)", p)
+    if m: d = int(m[3]) * (1 if m[2] == "add" else -1); return hop_line(_ns(m[1]), d, f"{'+' if d > 0 else '−'}{m[3]}", n=int(m[4]) - 1)
+    m = _re.search(r"starts (\d+) and the rule is 'add (\d+)'", p)
+    if m: return hop_line(int(m[1]), int(m[2]), f"+{m[2]}", n=3)
+    m = _re.search(r"nth term (\d+)n \+ (\d+)\. Complete the table|100th term of the sequence with nth term (\d+)n \+ (\d+)|nth term (\d+)n \+ (\d+)\. What is the largest", p)
+    if m: a, b = [x for x in m.groups() if x]; return MACH("n", [f"× {a}", f"+ {b}"])
+    return None
+
+
+test_pic = _tpic
