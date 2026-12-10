@@ -632,3 +632,180 @@ for (_u, _s), _L in NOTES.items():
     for _k in ("req", "prac", "adv", "more"):
         for _q in (_L.get("practice") or {}).get(_k, []):
             _q["obj"] = _o
+
+
+# =====================================================================================================
+# Pictures (Dec 2026 review): area models for expanding (empty cells) and factorising (sides '?'); bar models for equations;
+# function machines for 'make x the subject', substitution and written expressions; shapes with algebraic sides.
+# =====================================================================================================
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+
+
+def _terms(t):
+    """'x + 9' -> ['x', '+ 9'];  '3m − 4' -> ['3m', '− 4']"""
+    parts = _re.findall(r"([+−]?)\s*([^+−]+)", t.strip())
+    return [(f"{s} " if s and i else ("−" if s == "−" else "")) + v.strip() for i, (s, v) in enumerate(parts)]
+
+
+def AREA(side, top, cells=None):
+    return {"kind": "areamodel", "side": [side], "top": top, "cells": [cells or [""] * len(top)]}
+
+
+def MACH(inp, ops, out="?"):
+    return {"kind": "machine", "inp": inp, "ops": ops, "out": out}
+
+
+def _lin(t, v):
+    """bar segments for 'ax ± b' or 'k(ax ± b)' with positive numbers only; None otherwise"""
+    t = t.strip()
+    m = _re.fullmatch(rf"(\d*){v}(?: \+ (\d+))?", t)
+    if m:
+        a = int(m[1] or 1); b = int(m[2] or 0)
+        if a <= 8: return [{"t": v, "w": 1.4}] * a + ([{"t": str(b), "w": 1.2, "c": 1}] if b else [])
+    m = _re.fullmatch(rf"(\d+)\({v} \+ (\d+)\)", t)
+    if m and int(m[1]) <= 4: return [{"t": v, "w": 1.2}, {"t": m[2], "w": 1, "c": 1}] * int(m[1])
+    m = _re.fullmatch(rf"(\d*){v} − (\d+)", t)
+    if m and int(m[1] or 1) <= 8: return [{"t": v, "w": 1.4}] * int(m[1] or 1) + [{"t": f"− {m[2]}", "w": 1.2, "c": 3}]
+    m = _re.fullmatch(rf"(\d+)\({v} − (\d+)\)", t)
+    if m and int(m[1]) <= 4: return [{"t": v, "w": 1.2}, {"t": f"− {m[2]}", "w": 1, "c": 3}] * int(m[1])
+    m = _re.fullmatch(r"(\d+)", t)
+    if m: return [{"t": t, "w": 4, "c": 2}]
+    return None
+
+
+_OPS = [(r"^square(?: [a-z])?$|^multiplied by itself$", "square"), (r"^cube$", "cube"), (r"^subtract (\d+)(?: from \w+)?$", "− {0}"), (r"^add (\d+)(?: to \w+)?$", "+ {0}"),
+        (r"^multiply by (−?\d+)$", "× {0}"), (r"^divide (?:the result )?by (\d+)$", "÷ {0}"), (r"^take (\d+) from \w+$", "− {0}"), (r"^(\d+) less than half of \w$", "÷ 2|− {0}")]
+
+
+def _say(text):
+    ops = []
+    for part in _re.split(r",? then ", text):
+        part = _re.sub(r"^[a-z] ", "", part.strip()) if _re.match(r"^[a-z] (multiplied|squared)", part.strip()) else part.strip()
+        for rx, fmt in _OPS:
+            m = _re.match(rx, part)
+            if m: ops += fmt.format(*m.groups()).split("|"); break
+        else: return None
+    return ops
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^Expand (?:and simplify )?(.+?)\.$", p)
+    if m:
+        br = _re.findall(r"([+−]?\s*[\dA-Za-z²]*)\(([^)]+)\)", m[1])
+        items = []
+        for k, inside in br[:2]:
+            k = k.replace(" ", "") or "1"
+            k = {"−": "−1", "+": "1"}.get(k, k.lstrip("+"))
+            items.append(AREA(k, _terms(inside)))
+        if len(items) == 1 and len(br) == 1: return items[0]
+        if len(items) == 2 and len(br) == 2: return {"kind": "row", "items": items}
+    m = _re.match(r"^Factorise (.+?)(?: fully)?\.$", p)
+    if m and "(" not in m[1]:
+        cells = [t.replace("− ", "−").replace("+ ", "") for t in _terms(m[1])]
+        if len(cells) <= 3: return AREA("?", ["?"] * len(cells), cells)
+    m = _re.match(r"^Solve ([^=]+) = ([^.=]+)\.$", p)
+    if m:
+        v = (_re.findall(r"[a-z]", m[0][6:]) or ["x"])[0]
+        L, R = _lin(m[1], v), _lin(m[2], v)
+        if L and R:
+            L, R = [dict(x) for x in L], [dict(x) for x in R]
+            tl, tr = sum(x["w"] for x in L), sum(x["w"] for x in R)
+            short = R if tr < tl else L; gap = abs(tl - tr); last = [x for x in short if x.get("c")]
+            if last and gap: last[-1]["w"] = round(last[-1]["w"] + gap, 2)   # the two sides are equal, so the bars are the same length
+            return {"kind": "bars", "rows": [{"label": m[1].strip(), "segs": L}, {"label": m[2].strip(), "segs": R}]}
+    m = _re.match(r"^Make ([a-z]) the subject of ([A-Za-z]) = (.+?)\.?$", p)
+    if m:
+        x, y, rhs = m[1], m[2], m[3].replace(" ", "")
+        f = {f"{x}+7": ["+ 7"], f"5{x}+2": ["× 5", "+ 2"], f"({x}−3)/4": ["− 3", "÷ 4"], f"{x}−4": ["− 4"], f"2π{x}": ["× 2π"], f"{x}a": ["× a"], f"m{x}": ["× m"],
+             f"π{x}²": ["square", "× π"], f"u+a{x}": ["× a", "+ u"]}.get(rhs)
+        if f: return MACH(x, f, y)
+    m = _re.match(r"^y = (\d*)x(²?) ([+−]) (\d+)\. (?:x = (−?\d+)\. y\?|Find y when x = (−?\d+)\.)$", p)
+    if m:
+        ops = (["square"] if m[2] else []) + ([f"× {m[1]}"] if m[1] else []) + [f"{m[3]} {m[4]}"]
+        return MACH(m[5] or m[6], ops)
+    m = _re.match(r"^F = 1\.8C \+ 32\. Find F when C = (\d+)\.$", p) or _re.search(r"Work out F when C = (\d+)", p)
+    if m: return MACH(m[1], ["× 1.8", "+ 32"], "F")
+    m = _re.match(r"^Write: '(.+)'\.?$", p)
+    if m:
+        ops = _say(m[1]); v = (_re.findall(r"\b([a-z])\b", m[1]) or ["x"])[0]
+        if ops: return MACH(v, ops)
+    return None
+
+
+add_figs(NOTES, {
+    "m8u02s1r07": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["2y", "2y", "", ""], "right": [0, 1, 2, 3]},
+    "m8u02s1p03": {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3], [0, 3]], "s": ["x + 4", "3", "", ""], "right": [0, 1, 2, 3]},
+    "m8u02s1a03": {"kind": "solid", "solid": "cuboid", "labels": {"a": "2x", "b": "x", "c": "3"}},
+    "m8u02s1a01": {"kind": "bars", "rows": [{"label": "three consecutive integers", "segs": [{"t": "n", "w": 2}, {"t": "n + 1", "w": 2}, {"t": "n + 2", "w": 2}]}]},
+    "m8u02s1m05": {"kind": "bars", "rows": [{"label": "", "segs": [{"t": "6", "w": 1}] * 3 + [{"t": "… n bags", "w": 2}, {"t": "4 loose", "w": 1.5, "c": 1}]}]},
+    "m8u02s1r04": {"kind": "bars", "rows": [{"label": "7 boxes", "segs": [{"t": "n", "w": 1}] * 7}, {"label": "broken", "segs": [{"t": "3", "w": 1, "c": 1}]}]},
+    "m8u02s2r02": {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 3], [0, 3]], "s": ["l", "6", "", ""], "right": [0, 1, 2, 3], "note": "area 48"},
+    "m8u02s2m02": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["s", "", "", ""], "right": [0, 1, 2, 3], "note": "perimeter 30"},
+    "m8u02s2p04": MACH("h", ["× 20", "+ 35"], "135"), "m8u02s2m06": MACH("h", ["× 8", "+ 5"], "45"),
+    "m8u02s4p06": AREA("3", ["?"], ["6x + 9"]), "m8u02s4p08": AREA("37", ["23", "77"]), "m8u02s4a03": AREA("8.5", ["47", "53"]),
+    "m8u02s5p01": {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["3x − 1", "x + 3", "", ""], "right": [0, 1, 2, 3]},
+    "m8u02s5p04": {"kind": "shape", "pts": [[0, 0], [6, 0], [2, 4]], "s": ["2x − 1", "x + 4", "x"], "note": "perimeter 35"},
+    "m8u02s5p03": {"kind": "bars", "rows": [{"label": "Gym A", "segs": [{"t": "$30", "w": 3, "c": 1}, {"t": "$4 a visit", "w": 3}]}, {"label": "Gym B", "segs": [{"t": "$6 a visit", "w": 4}]}]},
+    "m8u02s5p05": MACH("x", ["+ 7", "÷ 2"], "x − 1"),
+    "m8u02s1p08": MACH("m", ["− 1", "cube"]), "m8u02s2p08": MACH("t", ["square", "× 5"], "125"), "m8u02s2p07": MACH("h", ["× b", "÷ 2"], "A"),
+    "m8u02s2p06": MACH("b", ["+ 10", "÷ 2"], "7"), "m8u02s3p04": {"kind": "row", "items": [AREA("x", ["x", "+ 5"]), AREA("−3", ["2x", "− 1"])]},
+    "m8u02s3a02": {"kind": "row", "items": [AREA("3", ["n", "+ 4"]), AREA("−3", ["n", "− 2"])]}, "m8u02s5a03": AREA("2", ["x", "+ 3"]),
+    "m8u02s3p05": AREA("−3", ["x", "− 2"]), "m8u02s4p05": AREA("6", ["4n", "+ 2"]), "m8u02s4a02": AREA("?", ["?", "?"], ["2πr²", "2πrh"]),
+    "m8u02s1p01": {"kind": "bars", "rows": [{"label": "taxi fare", "segs": [{"t": "$3", "w": 1.5, "c": 1}, {"t": "$1.50 for each of d km", "w": 5}]}]},
+    "m8u02s2p05": {"kind": "bars", "rows": [{"label": "cost C", "segs": [{"t": "$25 joining", "w": 2.5, "c": 1}, {"t": "$12 for each of m months", "w": 5}]}]},
+    "m8u02s5p07": {"kind": "bars", "rows": [{"label": "Leo now", "segs": [{"t": "x", "w": 1.5}]}, {"label": "Mia now", "segs": [{"t": "x", "w": 1.5}] * 3}]},
+    "m8u02s5a02": {"kind": "bars", "rows": [{"label": "three numbers", "segs": [{"t": "x", "w": 1.5}, {"t": "2x + 3", "w": 2.5}, {"t": "4x − 6", "w": 3}]}], "note": "mean 13"},
+    "m8u02s6r07": {"kind": "numline", "min": -8, "max": 2, "step": 1}, "m8u02s6m04": {"kind": "numline", "min": -6, "max": 1, "step": 1, "marks": [-2.5]},
+    "m8u02s6p06": {"kind": "numline", "min": 0, "max": 8, "step": 1}, "m8u02s6a01": {"kind": "numline", "min": -5, "max": 6, "step": 1},
+    "m8u02s6p03": {"kind": "numline", "min": 0, "max": 8, "step": 1}, "m8u02s6p02": {"kind": "numline", "min": 0, "max": 10, "step": 1},
+})
+for _lo, _hi, _id in ((1, 6, "m8u02s6r03"), (-2, 3, "m8u02s6r04"), (0, 4, "m8u02s6m02")):
+    add_figs(NOTES, {_id: {"kind": "numline", "min": _lo - 2, "max": _hi + 2, "step": 1}})
+auto_figs(NOTES, _pic)
+
+
+num_ = lambda t: int(t.replace('−', '-'))
+
+
+def _tpic(q):
+    p = q["prompt"]
+    r = _pic(q)
+    if r is not None: return r
+    m = _re.search(r"Solve \((\w) \+ (\d+)\) ÷ (\d+) = (\d+)", p)
+    if m: return MACH(m[1], [f"+ {m[2]}", f"÷ {m[3]}"], m[4])
+    m = _re.search(r"(\d+)(\w) \+ (\d+) = \1\(\2 \+ ☐\)", p)
+    if m: return AREA(m[1], [m[2], "?"], [f"{m[1]}{m[2]}", m[3]])
+    m = _re.search(r"Write an expression: (.+)\.$", p)
+    if m:
+        ops = _say(m[1]); v = (_re.findall(r"\b([a-z])\b", m[1]) or ["x"])[0]
+        if ops: return MACH(v, ops)
+    m = _re.search(r"sides of a square are \(([^)]+)\) cm and \(([^)]+)\) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [f"{m[1]} cm", f"{m[2]} cm", "", ""], "right": [0, 1, 2, 3]}
+    m = _re.search(r"Explain why (\d)\((\w) \+ (\d)\) = ", p) or _re.search(r"correct expansion of (\d+)\((\w) \+ (\d+)\)", p)
+    if m: return AREA(m[1], [m[2], f"+ {m[3]}"])
+    m = _re.search(r"why (\d+x) \+ (\d+) = \d\(", p)
+    if m: return AREA("?", ["?", "?"], [m[1], m[2]])
+    m = _re.search(r"highest common factor of (\d+\w) and (\d+)", p)
+    if m: return AREA("?", ["?", "?"], [m[1], m[2]])
+    m = _re.search(r"shortest side of a triangle is \(([^)]+)\) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [6, 0], [1.5, 3.5]], "s": ["longest", "middle", f"{m[1]} cm"]}
+    m = _re.search(r"isosceles triangle has two equal sides of length \(([^)]+)\) cm and a third side of length \(([^)]+)\) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [4, 0], [2, 4]], "s": [f"{m[2]} cm", f"{m[1]} cm", f"{m[1]} cm"]}
+    m = _re.search(r"integer and (−?\d+) ≤ x < (\d+)", p)
+    if m: return {"kind": "numline", "min": num_(m[1]) - 2, "max": int(m[2]) + 2, "step": 1}
+    m = _re.search(r"Her mother is (\d+) times as old as Sara, plus (\d+) years", p)
+    if m: return {"kind": "bars", "rows": [{"label": "Sara", "segs": [{"t": "n", "w": 1.5}]}, {"label": "mother", "segs": [{"t": "n", "w": 1.5}] * int(m[1]) + [{"t": m[2], "w": 1, "c": 1}]}]}
+    m = _re.search(r"Rearrange v = u \+ (\d+)a to make u", p)
+    if m: return MACH("u", [f"+ {m[1]}a"], "v")
+    m = _re.search(r"Explain how to solve (.+ = .+)\.$", p)
+    if m: return _pic(dict(q, prompt=f"Solve {m[1]}."))
+    m = _re.search(r"table of values for y = (\d+)x \+ (\d+)", p)
+    if m: return MACH("x", [f"× {m[1]}", f"+ {m[2]}"], "y")
+    m = _re.search(r"(Factorise(?: fully)? .+?|Expand(?: and simplify)? .+?)\.?$", p)
+    if m: return _pic(dict(q, prompt=m[1].replace("Factorise fully", "Factorise") + "."))
+    return None
+
+
+test_pic = _tpic
