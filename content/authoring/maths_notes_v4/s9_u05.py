@@ -512,3 +512,139 @@ NOTES[(5, "5.5")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): parallel lines with the given angle and a '?' where the asked one sits, triangles and
+# quadrilaterals drawn with their given angles, regular polygons with the asked angle marked, split angles for bisecting,
+# and right-angled triangles with the given sides for Pythagoras (the asked length is '?') ----
+import re as _re
+from math import sqrt
+from maths_notes_v4.kit4 import auto_figs, add_figs, tri_pts, quad_pts, reg_pts, tri_sides
+PAR = lambda **lab: {"kind": "parallel", "labels": lab}
+_N = {"triangle": 3, "quadrilateral": 4, "square": 4, "pentagon": 5, "hexagon": 6, "heptagon": 7, "octagon": 8, "nonagon": 9, "decagon": 10}
+
+
+def POLY(n, ang="", ext=False):
+    f = {"kind": "shape", "pts": reg_pts(n), "ang": [ang] + [""] * (n - 1)}
+    if ext: f["ang"] = [""] * n; f["ext"] = {"side": [n - 1, 0], "v": "", "ang": "?"}
+    return f
+
+
+def RIGHT(a, b, c=None, sa="", sb="", sc="?"):
+    """right angle at the origin, legs a (along the bottom) and b (up); labels sa, sb and the hypotenuse sc"""
+    return {"kind": "shape", "pts": [[0, 0], [a, 0], [0, b]], "s": [sa, sc, sb], "right": [0]}
+
+
+def _ngon(t):
+    m = _re.match(r"(\d+)-gon", t)
+    return int(m[1]) if m else _N.get(t.lower().split(" ")[0])
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^(Corresponding|Alternate|Co-interior|Vertically opposite)(?: angle)? (?:to |with )?(\d+)°\?$", p)
+    if m: return PAR(**{"Corresponding": {"b": f"{m[2]}°", "f": "?"}, "Alternate": {"c": f"{m[2]}°", "e": "?"}, "Co-interior": {"c": f"{m[2]}°", "f": "?"}, "Vertically opposite": {"a": f"{m[2]}°", "c": "?"}}[m[1]])
+    m = _re.match(r"^(Co-interior|Alternate) angles (.+) and (.+)\. ([a-z])\?$", p)
+    if m: return PAR(**({"c": m[2], "f": m[3]} if m[1] == "Co-interior" else {"c": m[2], "e": m[3]}))
+    m = _re.match(r"^Quadrilateral(?: angles)? (\d+)°?, (\d+)°?, (\d+)°?\. Fourth\?$", p)
+    if m:
+        a, b, c = int(m[1]), int(m[2]), int(m[3])
+        try: return {"kind": "shape", "pts": quad_pts(a, b, c, 360 - a - b - c), "ang": [f"{a}°", f"{b}°", f"{c}°", "?"]}
+        except Exception: return None
+    m = _re.match(r"^Isosceles triangle, apex (\d+)°\. Base angle\?$", p)
+    if m: b = (180 - int(m[1])) / 2; return {"kind": "shape", "pts": tri_pts(b, b), "ang": ["?", "", f"{m[1]}°"]}
+    m = _re.match(r"^Isosceles base (\d+)°\. Apex\?$", p) or _re.search(r"isosceles triangle has one angle (\d+)° at the base", p)
+    if m: b = int(m[1]); return {"kind": "shape", "pts": tri_pts(b, b), "ang": [f"{b}°", "", "?"]}
+    m = _re.match(r"^Parallelogram angle (\d+)°\. Neighbouring angle\?$", p)
+    if m: return {"kind": "shape", "pts": quad_pts(int(m[1]), 180 - int(m[1]), int(m[1]), 180 - int(m[1])), "ang": [f"{m[1]}°", "?", "", ""]}
+    m = _re.match(r"^Angles around a point: (.+)\. x\?$", p)
+    if m:
+        ts = [t.strip() for t in m[1].split(",")]; known = sum(int(t[:-1]) for t in ts if t.endswith("°")); xv = 360 - known
+        return {"kind": "anglept", "angles": [int(t[:-1]) if t.endswith("°") else xv for t in ts], "labels": ts}
+    m = _re.match(r"^Straight line: (\d+)° and x\. x\?$", p)
+    if m: return {"kind": "anglept", "angles": [int(m[1]), 180 - int(m[1])], "labels": [f"{m[1]}°", "x"]}
+    m = _re.match(r"^Triangle (\d+)°, (\d+)°\. Third\?$", p)
+    if m: return {"kind": "shape", "pts": tri_pts(int(m[1]), int(m[2])), "ang": [f"{m[1]}°", f"{m[2]}°", "?"]}
+    m = _re.match(r"^Triangle angles x, 2x, 3x\.", p)
+    if m: return {"kind": "shape", "pts": tri_pts(30, 60), "ang": ["x", "2x", "3x"]}
+    m = _re.match(r"^Bisect (\d+)°\?$", p)
+    if m: a = int(m[1]); return {"kind": "anglept", "angles": [a / 2, a / 2], "labels": ["?", "?"]}
+    m = _re.match(r"^Regular ([\w-]+) (interior )?(?:angle|exterior)\?$", p) or _re.match(r"^Regular ([\w-]+) (interior )?angle\?$", p)
+    if m and _ngon(m[1]) and _ngon(m[1]) <= 12: return POLY(_ngon(m[1]), "?", ext="exterior" in p)
+    m = _re.match(r"^(Pentagon|Hexagon|Quadrilateral|Nonagon \(9\)) sum\?$", p) or _re.match(r"^Exterior sum of a (pentagon)\?$", p)
+    if m: return POLY(_ngon(m[1]), "", ext="Exterior" in p)
+    m = _re.match(r"^Square (exterior|centre angle)\?$", p)
+    if m: return POLY(4, "", ext=m[1] == "exterior")
+    m = _re.match(r"^Hexagon angles (.+), x\. x\?$", p)
+    if m:
+        ts = [f"{t.strip()}°" for t in m[1].split(",")] + ["x"]; return {"kind": "shape", "pts": reg_pts(6), "ang": ts}
+    m = _re.match(r"^Sides (\d+(?:\.\d+)?) and (\d+(?:\.\d+)?)\. Hypotenuse", p)
+    if m: a, b = float(m[1]), float(m[2]); return RIGHT(b, a, sa=m[2], sb=m[1])
+    m = _re.match(r"^Hypotenuse (\d+), side (\d+)\. Other", p)
+    if m: h, a = int(m[1]), int(m[2]); b = sqrt(h * h - a * a); return RIGHT(max(a, b), min(a, b), sa=(m[2] if a >= b else "?"), sb=("?" if a >= b else m[2]), sc=m[1])
+    m = _re.search(r"Diagonal of a (\d+) cm by (\d+) cm rectangle|screen is (\d+) cm by (\d+) cm", p)
+    if m:
+        w, h = (m[1], m[2]) if m[1] else (m[3], m[4])
+        return {"kind": "shape", "pts": [[0, 0], [int(w), 0], [int(w), int(h)]], "s": [f"{w} cm", f"{h} cm", "? (diagonal)"], "right": [1]}
+    return None
+
+
+add_figs(NOTES, {
+    "m9u05s1p02": {"kind": "shape", "pts": [[0, 0], [3, -2.2], [6, 0], [3, 4]], "ang": ["110°", "4y", "110°", "2y"]},
+    "m9u05s1p06": {"kind": "shape", "pts": [[0, 0], [8, 0], [6.4, 2.8], [1.0, 2.8]], "ang": ["70°", "55°", "?", ""]},
+    "m9u05s1p07": {"kind": "shape", "pts": tri_pts(50, 48), "ang": ["", "48°", ""], "ext": {"side": [1, 0], "v": "D", "ang": "130°"}},
+    "m9u05s1p05": PAR(c="3a − 10", f="2a + 15"), "m9u05s1p08": PAR(c="4k + 6", e="6k − 20"),
+    "m9u05s1a01": {"kind": "shape", "pts": tri_pts(45, 45), "v": ["B", "C", "A"], "ang": ["", "", "?"]},
+    "m9u05s1a03": {"kind": "shape", "pts": tri_pts(55, 55), "ang": ["?", "?", ""]},
+    "m9u05s2p06": {"kind": "shape", "pts": reg_pts(6), "ang": ["130°", "130°", "130°", "130°", "?", "?"]},
+    "m9u05s2p03": {"kind": "shape", "pts": reg_pts(5), "ang": ["2x", "2x", "3x", "3x", "2x"]},
+    "m9u05s3p02": {"kind": "shape", "pts": reg_pts(6), "ang": [""] * 6, "note": "exterior angles x, 2x, x, 2x, x, 3x"},
+    "m9u05s3r05": {"kind": "shape", "pts": quad_pts(90, 95, 80, 95), "ang": [""] * 4, "note": "exterior angles 90°, 85°, 100°, x"},
+    "m9u05s2p05": {"kind": "anglept", "angles": [120, 120, 120], "labels": ["?", "?", "?"]}, "m9u05s2p07": {"kind": "row", "items": [POLY(6, "?"), POLY(8, "?")]},
+    "m9u05s3r04": {"kind": "anglept", "angles": [10, 170], "labels": ["10°", "?"]}, "m9u05s3m04": {"kind": "anglept", "angles": [30, 150], "labels": ["30°", "?"]},
+    "m9u05s4p02": {"kind": "anglept", "angles": [60, 120], "labels": ["60°", "?"]}, "m9u05s4r01": POLY(3, "?"), "m9u05s4a03": dict(POLY(6), note="radius drawn to a corner"),
+    "m9u05s4r07": POLY(6), "m9u05s4p01": POLY(8), "m9u05s4p07": POLY(12), "m9u05s4m04": POLY(4), "m9u05s4r04": dict(POLY(6), note="in a circle of radius 3 cm"),
+    "m9u05s4a02": dict(POLY(6), note="in a circle of radius 4 cm"), "m9u05s4p05": dict(POLY(4), note="in a circle of radius 5 cm"),
+    "m9u05s5p02": {"kind": "shape", "pts": [[0, 0], [0, 7], [4, 7]], "s": ["7 km north", "4 km east", "?"], "right": [1]},
+    "m9u05s5p03": {"kind": "shape", "pts": [[0, 0], [10, 0], [5, 12]], "s": ["10", "13", "13"], "alt": {"v": 2, "t": "?"}},
+    "m9u05s5p05": {"kind": "coord", "x": [0, 8], "y": [0, 11], "points": [{"x": 1, "y": 2, "l": "A"}, {"x": 7, "y": 10, "l": "B"}]},
+    "m9u05s5p06": {"kind": "shape", "pts": [[0, 0], [5, 0], [5, 5]], "s": ["?", "?", "10 cm (diagonal)"], "right": [1]},
+    "m9u05s5p07": {"kind": "shape", "pts": [[0, 0], [2.5, 0], [0, 6]], "s": ["?", "6.5 m", "6 m"], "right": [0]},
+    "m9u05s5a01": RIGHT(21, 20, sa="21", sb="20", sc=""), "m9u05s5a02": {"kind": "shape", "pts": tri_pts(60, 60, 6), "s": ["6", "6", "6"], "alt": {"v": 2, "t": "h"}},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    m = _re.search(r"angles of a (triangle|quadrilateral|pentagon) are (.+?)\. Find x", p)
+    if m:
+        ts = [t.strip().replace("°", "") for t in _re.split(r",| and ", m[2]) if t.strip()]
+        ts = [t if _re.search(r"[a-z]", t) else f"{t}°" for t in ts]
+        pts = {"triangle": tri_pts(60, 60), "quadrilateral": quad_pts(80, 100, 80, 100), "pentagon": reg_pts(5)}[m[1]]
+        if len(ts) == len(pts): return {"kind": "shape", "pts": pts, "ang": ts}
+    m = _re.search(r"hypotenuse (\d+) cm and one shorter side (\d+) cm", p) or _re.search(r"ladder (\d+) m long leans against a wall\. Its foot is (\d+) m", p)
+    if m: h, a = int(m[1]), int(m[2]); b = sqrt(h * h - a * a); return RIGHT(a, b, sa=m[2], sb="?", sc=m[1])
+    m = _re.search(r"diagonal of a rectangle (\d+) cm by (\d+) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 8 * int(m[1]) / int(m[2])]], "s": [f"{m[2]} cm", f"{m[1]} cm", "? (diagonal)"], "right": [1]}
+    m = _re.search(r"(?:exterior angles of an? |exterior angles of a )(hexagon|pentagon) are (.+?)\. Find", p)
+    if m: return dict(POLY(_N[m[1]]), note=f"exterior angles {m[2]}")
+    m = _re.search(r"interior angle of a regular polygon with (\d+) sides", p)
+    if m: return POLY(int(m[1]), "?")
+    m = _re.search(r"sum of the interior angles of an? (\w+)", p)
+    if m and _N.get(m[1]): return POLY(_N[m[1]])
+    m = _re.search(r"(?:Four|Three) angles around a point are (.+?)\. Find x", p)
+    if m: return _pic(dict(q, prompt=f"Angles around a point: {m[1].replace(' and ', ', ')}. x?"))
+    m = _re.search(r"Angles on a straight line are (.+?) and (\d+)°", p)
+    if m: return {"kind": "anglept", "angles": [180 - int(m[2]), int(m[2])], "labels": [m[1].strip(), f"{m[2]}°"]}
+    m = _re.search(r"An angle of (\d+)° is bisected", p)
+    if m: return _pic(dict(q, prompt=f"Bisect {m[1]}°?"))
+    m = _re.search(r"sides (\d+(?:\.\d+)?) cm, (\d+(?:\.\d+)?) cm and (\d+(?:\.\d+)?) cm", p) or _re.search(r"XY = ([\d.]+) cm, YZ = ([\d.]+) cm and XZ = ([\d.]+) cm", p)
+    if m:
+        a, b, c = (float(x) for x in m.groups())
+        return {"kind": "shape", "pts": tri_sides(a, b, c), "s": [f"{m[1]} cm", f"{m[2]} cm", f"{m[3]} cm"]}
+    m = _re.search(r"PQ = PR and angle QPR = (\d+)°", p)
+    if m: b = (180 - int(m[1])) / 2; return {"kind": "shape", "pts": tri_pts(b, b), "v": ["Q", "R", "P"], "ang": ["", "", f"{m[1]}°"], "ext": {"side": [0, 1], "v": "S", "ang": "?"}}
+    return _pic(q)
+
+
+test_pic = _tpic
