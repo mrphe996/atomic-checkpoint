@@ -729,8 +729,6 @@ def _tpic(q):
         return {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4 * int(b) / int(a)], [0, 4 * int(b) / int(a)]], "s": [f"{a} cm", f"{b} cm", "", ""], "right": [0, 1, 2, 3]}
     m = _re.search(r"translated by \((−?\d+) over (−?\d+)\) and then by \((−?\d+) over (−?\d+)\)", p)
     if m: a, b, c, d = [_n(x) for x in m.groups()]; return {"kind": "coord", "x": [-2, 8], "y": [-4, 6], "points": [{"x": 0, "y": 0, "l": "start"}], "segs": [[0, 0, a, b], [a, b, a + c, b + d]]}
-    m = _re.search(r"what the vector \((−?\d+) over (−?\d+)\) does", p)
-    if m: return GRID([(1, 1, "")]) | {"segs": [[1, 1, 1 + _n(m[1]), 1 + _n(m[2])]]}
     return None
 
 
