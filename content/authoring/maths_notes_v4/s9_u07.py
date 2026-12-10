@@ -317,3 +317,92 @@ NOTES[(7, "7.3")] = L(
         ],
     },
 )
+
+# ---- question pictures (Dec 2026): circles, semicircles and quarter circles with the given radius or diameter (the asked
+# length is '?'), composite shapes drawn from their parts, and a strip of hairs for the micrometre count ----
+import re as _re
+from maths_notes_v4.kit4 import auto_figs, add_figs
+CIR = lambda **k: dict({"kind": "circle"}, **k)
+ROW = lambda *items: {"kind": "row", "items": list(items)}
+RECT = lambda a, b, note=None: dict({"kind": "shape", "pts": [[0, 0], [a, 0], [a, b], [0, b]], "s": [str(a), str(b), "", ""], "right": [0, 1, 2, 3]}, **({"note": note} if note else {}))
+SQ = lambda a, note=None: dict({"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": [str(a), "", "", ""], "right": [0, 1, 2, 3]}, **({"note": note} if note else {}))
+
+
+def _pic(q):
+    p = q["prompt"].replace("* Advanced. ", "")
+    m = _re.match(r"^([CA]) for ([rd]) = ([\d.]+)(?: cm)?(?:\?|,)", p)
+    if m: return CIR(**{m[2]: f"{m[3]}{' cm' if 'cm' in p else ''}", "label": "circumference ?" if m[1] == "C" else "area ?"})
+    m = _re.match(r"^(Diameter|Radius) if ([CA]) = ([\d.]+) (cm²?)", p)
+    if m: return CIR(**{m[1][0].lower(): "?", "label": f"{'circumference' if m[2] == 'C' else 'area'} {m[3]} {m[4]}"})
+    m = _re.match(r"^d = (\d+)\. r\?$", p)
+    if m: return CIR(d=m[1], label="radius ?")
+    m = _re.match(r"^(Area|Perimeter) of a semicircle, ([rd]) = (\d+)", p) or _re.match(r"^Quarter-circle (area), (r) = (\d+)", p)
+    if m: return CIR(part="quarter" if "Quarter" in p else "semi", **{m[2]: m[3] + (" cm" if "cm" in p else "")}, label=f"{m[1].lower()} ?")
+    m = _re.match(r"^Two semicircles r = (\d+) together", p)
+    if m: return ROW(CIR(part="semi", r=m[1]), CIR(part="semi", r=m[1]))
+    m = _re.match(r"^Circle r = (\d+) minus nothing", p)
+    if m: return CIR(r=m[1])
+    m = _re.match(r"^Ring(?: between)? radii (\d+) and (\d+)", p)
+    if m:
+        a, b = sorted((m[1], m[2]), key=int, reverse=True)
+        return ROW(CIR(r=a, label="outer circle"), CIR(r=b, label="inner circle (cut out)"))
+    m = _re.match(r"^(\d+) × (\d+) (plus|minus) (\d+) × (\d+)\?$", p) or _re.match(r"^(\d+) × (\d+) rectangle with a (\d+) × (\d+) hole", p)
+    if m:
+        if m.lastindex == 4: return RECT(int(m[1]), int(m[2]), note=f"a {m[3]} × {m[4]} hole cut out")
+        return ROW(RECT(int(m[1]), int(m[2])), RECT(int(m[4]), int(m[5]), note="taken away" if m[3] == "minus" else "added"))
+    m = _re.match(r"^Square (\d+) minus (?:a circle of radius|square) (\d+)", p)
+    if m: return ROW(SQ(m[1]), CIR(r=m[2], label="cut out") if "circle" in p else SQ(m[2], note="cut out"))
+    return None
+
+
+add_figs(NOTES, {
+    "m9u07s1p02": CIR(d="0.7 m", label="turns 500 times"), "m9u07s1p05": CIR(r="?", label="circumference 22 m"), "m9u07s1p07": CIR(r="9 cm", label="tip of the minute hand"),
+    "m9u07s1p08": ROW(CIR(r="4"), SQ(4)), "m9u07s1a01": ROW(SQ("10 cm"), CIR(d="10 cm", label="cut from the square")), "m9u07s1a02": CIR(r="?"),
+    "m9u07s1a03": {"kind": "shape", "pts": [[0, 0], [10, 0], [10, 6], [0, 6]], "s": ["100 m", "", "100 m", ""], "note": "a semicircle on each end; total 400 m"},
+    "m9u07s1p03": CIR(part="quarter", r="10", label="area ?"), "m9u07s1p01": CIR(part="semi", d="20 cm", label="perimeter ?"),
+    "m9u07s2r01": {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 3], [4, 3], [4, 8], [0, 8]], "s": ["8", "3", "", "5", "4", ""]},
+    "m9u07s2r03": {"kind": "shape", "pts": [[0, 0], [6, 0], [6, 4], [3, 6], [0, 4]], "s": ["6", "4", "", "", ""], "note": "triangle on top: height 2"},
+    "m9u07s2r04": ROW(SQ(10), CIR(part="semi", d="10")), "m9u07s2r06": {"kind": "shape", "pts": [[0, 0], [3, -2], [6, 0], [3, 2]], "s": ["", "", "", ""], "note": "two triangles, base 6, height 4"},
+    "m9u07s2r08": RECT(20, 15, note="a 5 × 4 shed inside"), "m9u07s2p01": ROW({"kind": "shape", "pts": [[0, 0], [1.2, 0], [1.2, 1], [0, 1]], "s": ["1.2 m", "1 m", "", ""], "right": [0, 1, 2, 3]}, CIR(part="semi", d="1.2 m")),
+    "m9u07s2p02": {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 6], [0, 6]], "s": ["80 m", "60 m", "80 m", "60 m"], "note": "a semicircle on each 60 m end"},
+    "m9u07s2p03": {"kind": "shape", "pts": [[0, 0], [10, 0], [7, 6], [3, 6]], "s": ["10", "", "4", ""], "alt": {"v": 2, "t": "6"}, "note": "a 2 × 2 square hole"},
+    "m9u07s2p05": ROW(SQ(4), CIR(part="quarter", r="2", label="four of these cut from the corners")), "m9u07s2p07": ROW({"kind": "shape", "pts": [[0, 0], [10, 0], [5, 7]], "s": ["10", "", ""], "alt": {"v": 2, "t": "7"}}, CIR(part="semi", r="5")),
+    "m9u07s2p08": ROW(CIR(r="10"), SQ(10)), "m9u07s2a01": ROW(CIR(r="5"), {"kind": "shape", "pts": [[0, 0], [4, 0], [4, 4], [0, 4]], "s": ["", "", "", ""], "right": [0, 1, 2, 3], "note": "diagonal 10"}),
+    "m9u07s2a02": {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 4], [8, 10], [0, 10]], "s": ["8", "", "", "", "10"], "note": "an x × 6 corner removed; area 56"},
+    "m9u07s2m03": ROW(RECT(4, 3), {"kind": "shape", "pts": [[0, 0], [4, 0], [2, 3]], "s": ["4", "", ""], "alt": {"v": 2, "t": "3"}}), "m9u07s2p06": {"kind": "bars", "rows": [{"label": "lawn 280 m²", "segs": [{"t": "$0.50", "w": 1}] * 4 + [{"t": "… for each m²", "w": 3}]}]},
+    "m9u07s3p07": {"kind": "bars", "rows": [{"label": "1 cm", "segs": [{"t": "80 µm", "w": 1}] * 5 + [{"t": "… how many?", "w": 3, "fill": "#fff"}]}]},
+    "m9u07s3p03": {"kind": "bars", "rows": [{"label": "16 GB = 16 000 MB", "segs": [{"t": "250 MB", "w": 1}] * 4 + [{"t": "… how many?", "w": 3, "fill": "#fff"}]}]},
+})
+auto_figs(NOTES, _pic)
+
+
+def _tpic(q):
+    p = q["prompt"]
+    m = _re.search(r"parallelogram has base (\d+) cm and perpendicular height (\d+) cm", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [8, 0], [10, 4], [2, 4]], "s": [f"{m[1]} cm", "", "", ""], "alt": {"v": 3, "t": f"{m[2]} cm"}}
+    m = _re.search(r"circle of radius (\d+) cm in terms of π", p) or _re.search(r"circle with radius (\d+) cm has area", p)
+    if m: return CIR(r=f"{m[1]} cm", label="area ?")
+    m = _re.search(r"circle has area ([\d.]+) cm²\. Find its radius", p)
+    if m: return CIR(r="?", label=f"area {m[1]} cm²")
+    m = _re.search(r"rectangle (\d+) m long with a semicircle of diameter (\d+) m at each end", p)
+    if m: return {"kind": "shape", "pts": [[0, 0], [8, 0], [8, 5], [0, 5]], "s": [f"{m[1]} m", f"{m[2]} m", f"{m[1]} m", f"{m[2]} m"], "note": "a semicircle on each end"}
+    m = _re.search(r"square tile of side (\d+) cm has a circular hole of radius (\d+) cm", p)
+    if m: return ROW(SQ(f"{m[1]} cm"), CIR(r=f"{m[2]} cm", label="hole"))
+    m = _re.search(r"square of side (\d+) cm has a quarter circle of radius \1 cm", p)
+    if m: return ROW(SQ(f"{m[1]} cm"), CIR(part="quarter", r=f"{m[1]} cm"))
+    m = _re.search(r"tank has radius (\d+) cm and height (\d+) cm", p)
+    if m: return {"kind": "solid3", "shape": "cylinder", "label": f"radius {m[1]} cm, height {m[2]} cm"}
+    m = _re.search(r"cube has side (\d+) cm", p)
+    if m: return {"kind": "solid", "solid": "cuboid", "labels": {"a": f"{m[1]} cm", "b": f"{m[1]} cm", "c": f"{m[1]} cm"}}
+    m = _re.search(r"wheel has diameter (\d+) cm\. How far .* turns (\d+) times", p)
+    if m: return CIR(d=f"{m[1]} cm", label=f"turns {m[2]} times")
+    m = _re.search(r"circle of radius (\d+) cm with a circle of radius (\d+) cm removed", p)
+    if m: return _pic(dict(q, prompt=f"Ring radii {m[1]} and {m[2]}."))
+    m = _re.search(r"path of width (\d+) m runs around a circular pond of radius (\d+) m", p)
+    if m: return ROW(CIR(r="?", label="pond and path"), CIR(r=f"{m[2]} m", label="pond"))
+    m = _re.search(r"field is (\d+) m by (\d+) m", p)
+    if m: return RECT(int(m[1]), int(m[2]))
+    return _pic(q)
+
+
+test_pic = _tpic
