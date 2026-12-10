@@ -947,4 +947,27 @@
     return { svg: W(s + T(240, 280, 'the boundary', { size: 12, fill: GREY }) + `<path d="M240 74 V246" stroke="${INK}" stroke-width="2" stroke-dasharray="6 4"/>`), a: {} };
   };
 
+  /* ---------------- Stage 8 Unit 2 Human body systems (Dec 2026) ---------------- */
+  // the heart from the front (its right side on our left): chambers A–D (right atrium, right ventricle, left atrium, left ventricle) unless o.names; o.flow draws blood arrows
+  F.sciHeart = (o = {}) => {
+    const lab = o.names ? ['right atrium', 'right ventricle', 'left atrium', 'left ventricle'] : ['A', 'B', 'C', 'D'];
+    let s = `<path d="M240 300 C150 250 110 190 120 130 C128 80 170 70 200 92 C214 70 266 70 280 92 C310 70 352 80 360 130 C370 190 330 250 240 300Z" fill="#E57373" stroke="${INK}" stroke-width="2.4"/>`;
+    s += `<path d="M240 100 V296" stroke="${INK}" stroke-width="3"/><path d="M128 160 H236 M244 160 H352" stroke="${INK}" stroke-width="2.4"/>`;
+    s += `<path d="M150 160 h40 M290 160 h40" stroke="#fff" stroke-width="4"/>`;   // valves
+    s += `<path d="M206 92 V30 M222 92 V40 C222 20 270 20 270 40 V60" fill="none" stroke="#3B7DD8" stroke-width="12"/><path d="M262 92 V24 C262 6 330 6 330 30" fill="none" stroke="#D64545" stroke-width="14"/>`;
+    s += T(178, 130, lab[0], { size: 13, bold: true }) + T(180, 220, lab[1], { size: 13, bold: true }) + T(302, 130, lab[2], { size: 13, bold: true }) + T(300, 220, lab[3], { size: 13, bold: true });
+    s += T(70, 300, 'person’s right', { size: 11, fill: GREY }) + T(410, 300, 'person’s left', { size: 11, fill: GREY });
+    return { svg: W(s), a: {} };
+  };
+  // one alveolus with a capillary: oxygen in, carbon dioxide out; o.letters labels the two gases X and Y instead of naming them
+  F.sciAlveolus = (o = {}) => {
+    let s = `<circle cx="200" cy="150" r="96" fill="#FDECEA" stroke="${INK}" stroke-width="2.4"/>` + T(200, 150, o.letters ? 'air sac' : 'alveolus (air sac)', { size: 13, bold: true });
+    s += `<path d="M300 40 C330 90 330 210 300 270" fill="none" stroke="#D64545" stroke-width="26" stroke-linecap="round"/>` + T(392, 160, 'capillary', { size: 13, bold: true }) + T(392, 178, '(blood)', { size: 12, fill: GREY });
+    const id = 'av' + Math.random().toString(36).slice(2, 6);
+    s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${INK}"/></marker></defs>`;
+    s += `<line x1="240" y1="110" x2="306" y2="104" stroke="${BLUE}" stroke-width="3" marker-end="url(#${id})"/><line x1="306" y1="196" x2="240" y2="190" stroke="${ORANGE}" stroke-width="3" marker-end="url(#${id})"/>`;
+    s += T(266, 96, o.letters ? 'X' : 'oxygen', { size: 12, bold: true, fill: BLUE }) + T(266, 216, o.letters ? 'Y' : 'carbon dioxide', { size: 12, bold: true, fill: ORANGE });
+    return { svg: W(s), a: {} };
+  };
+
 })();
