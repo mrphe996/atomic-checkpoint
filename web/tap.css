@@ -163,3 +163,19 @@
 .tp-room .tp-q.look .tp-words+.opts .opt:not(.word){height:clamp(150px,32vh,260px)}   /* no figure above: the picture cards can be taller */
 /* library drawings on the coloured round buttons: on a white disc, so they read on blue, green and purple */
 .tp-room button > svg.artstill,.tp-start button > svg.artstill{background:#fff;border-radius:50%;padding:6px;box-sizing:content-box}
+
+/* phones (portrait): smaller round buttons, a smaller figure, answers two by two, and the room scrolls if it still does not fit */
+@media (max-width:600px){
+  .tp-room>.tp-in{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .tp-room .pp-q,.tp-room .tp-q{min-height:auto}
+  .tp-room .tp-tools{padding-bottom:4px}
+  .tp-room .tp-x,.tp-room .tp-hint,.tp-room .tp-music{width:48px;height:48px;border-width:3px;box-shadow:0 3px 0 #E3D9C6}
+  .tp-room .spk{width:56px;height:56px;box-shadow:0 4px 0 #2A5AA3}
+  .tp-room .tp-x>svg,.tp-room .tp-hint>svg,.tp-room .tp-music>svg,.tp-room .spk>svg{max-width:70%;max-height:70%}
+  .tp-room button>svg.artstill{padding:4px}
+  .tp-room .dot{width:12px;height:12px}.tp-room .dots{gap:7px}
+  .tp-room .tp-fig{margin-top:8px;padding:4px}.tp-room .tp-fig svg{max-height:24vh}
+  .tp-room .tp-q.look .opts{flex:none;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px;margin-top:10px}
+  .tp-room .tp-q.look .opt.word{min-height:64px;border-width:4px;border-radius:20px}
+  .tp-room .tp-q.look .opt:not(.word){height:clamp(96px,17vh,140px)}
+}
