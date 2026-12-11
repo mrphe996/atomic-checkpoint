@@ -1,127 +1,147 @@
 1
-00:00:07,800 --> 00:00:12,620
-Because mixtures aren't chemically joined, we can separate them physically.
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
 
 2
-00:00:12,670 --> 00:00:17,350
-Handpicking removes large pieces by hand or with forceps.
+00:00:01,690 --> 00:00:02,610
+Stage 8 Science.
 
 3
-00:00:17,400 --> 00:00:22,730
-Sieving separates large particles from small ones: the small ones fall through.
+00:00:02,660 --> 00:00:04,550
+Lesson 5.2: Separating mixtures.
 
 4
-00:00:22,780 --> 00:00:25,990
-Filtration separates an insoluble solid from a liquid.
+00:00:04,600 --> 00:00:12,920
+In this lesson, you will learn to choose a method to separate a mixture, and use paper chromatography to separate and identify substances.
 
 5
-00:00:26,040 --> 00:00:37,110
-The liquid passes through filter paper and is collected as the filtrate, while the solid stays behind as the residue.
+00:00:12,970 --> 00:00:23,500
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:37,160 --> 00:00:40,490
-Evaporation separates a dissolved solute from a solution.
+00:00:23,550 --> 00:00:28,380
+Because mixtures aren't chemically joined, we can separate them physically.
 
 7
-00:00:40,540 --> 00:00:46,820
-Heat it, the solvent evaporates, and the solute is left behind, like salt from salt water.
+00:00:28,430 --> 00:00:33,100
+Handpicking removes large pieces by hand or with forceps.
 
 8
-00:00:46,870 --> 00:00:48,860
-Distillation collects the solvent.
+00:00:33,150 --> 00:00:38,490
+Sieving separates large particles from small ones: the small ones fall through.
 
 9
-00:00:48,910 --> 00:00:57,970
-The mixture is heated; the substance with the lowest boiling point evaporates first, then cools and condenses back into a liquid, called the distillate.
+00:00:38,540 --> 00:00:41,750
+Filtration separates an insoluble solid from a liquid.
 
 10
-00:00:58,020 --> 00:01:08,380
-This can turn salt water into pure water.
+00:00:41,800 --> 00:00:52,870
+The liquid passes through filter paper and is collected as the filtrate, while the solid stays behind as the residue.
 
 11
-00:01:08,430 --> 00:01:13,180
-A dot of black felt-tip ink is put on a pencil line near the bottom of a strip of paper.
+00:00:52,920 --> 00:00:56,240
+Evaporation separates a dissolved solute from a solution.
 
 12
-00:01:13,230 --> 00:01:14,930
-The bottom edge stands in water.
+00:00:56,290 --> 00:01:02,570
+Heat it, the solvent evaporates, and the solute is left behind, like salt from salt water.
 
 13
-00:01:14,980 --> 00:01:20,120
-Predict: will the ink stay as one black spot as the water soaks up the paper?
+00:01:02,620 --> 00:01:04,610
+Distillation collects the solvent.
 
 14
-00:01:20,170 --> 00:01:25,530
-Pause and decide.
+00:01:04,660 --> 00:01:13,730
+The mixture is heated; the substance with the lowest boiling point evaporates first, then cools and condenses back into a liquid, called the distillate.
 
 15
-00:01:25,580 --> 00:01:25,880
-Watch.
+00:01:13,780 --> 00:01:24,140
+This can turn salt water into pure water.
 
 16
-00:01:25,930 --> 00:01:30,090
-The water soaks slowly up the paper, past the ink spot.
+00:01:24,190 --> 00:01:28,930
+A dot of black felt-tip ink is put on a pencil line near the bottom of a strip of paper.
 
 17
-00:01:30,140 --> 00:01:37,600
-The black ink separates into three coloured spots at different heights: yellow at the top, then red, then blue.
+00:01:28,980 --> 00:01:30,680
+The bottom edge stands in water.
 
 18
-00:01:37,650 --> 00:01:38,840
-Explain what you saw.
+00:01:30,730 --> 00:01:35,880
+Predict: will the ink stay as one black spot as the water soaks up the paper?
 
 19
-00:01:38,890 --> 00:01:40,670
-Black ink is a mixture of dyes.
+00:01:35,930 --> 00:01:41,280
+Pause and decide.
 
 20
-00:01:40,720 --> 00:01:46,630
-Each dye dissolves in the water, but travels up the paper at a different speed, so the dyes separate.
+00:01:41,330 --> 00:01:41,630
+Watch.
 
 21
-00:01:46,680 --> 00:01:48,400
-The yellow dye moved furthest.
+00:01:41,680 --> 00:01:45,840
+The water soaks slowly up the paper, past the ink spot.
 
 22
-00:01:48,450 --> 00:01:50,530
-This method is paper chromatography.
+00:01:45,890 --> 00:01:53,360
+The black ink separates into three coloured spots at different heights: yellow at the top, then red, then blue.
 
 23
-00:01:50,580 --> 00:01:53,000
-A pure substance would give only one spot.
+00:01:53,410 --> 00:01:54,600
+Explain what you saw.
 
 24
-00:01:53,050 --> 00:02:00,210
-Pause and explain it in your own words.
+00:01:54,650 --> 00:01:56,420
+Black ink is a mixture of dyes.
 
 25
-00:02:00,260 --> 00:02:05,580
-Chromatography separates substances that dissolve in the same solvent, like the dyes in ink.
+00:01:56,470 --> 00:02:02,380
+Each dye dissolves in the water, but travels up the paper at a different speed, so the dyes separate.
 
 26
-00:02:05,630 --> 00:02:15,990
-Draw a pencil line near the bottom of special paper, add a dot of ink, and dip the end in a solvent such as water or alcohol, keeping the line above the solvent.
+00:02:02,430 --> 00:02:04,150
+The yellow dye moved furthest.
 
 27
-00:02:16,040 --> 00:02:19,460
-As the solvent soaks up the paper, it carries the dyes with it.
+00:02:04,200 --> 00:02:06,280
+This method is paper chromatography.
 
 28
-00:02:19,510 --> 00:02:23,160
-Each dye travels at a different speed, so they separate into spots.
+00:02:06,330 --> 00:02:08,760
+A pure substance would give only one spot.
 
 29
-00:02:23,210 --> 00:02:29,190
-The result is called a chromatogram.
+00:02:08,810 --> 00:02:15,960
+Pause and explain it in your own words.
 
 30
-00:02:29,240 --> 00:02:33,250
-This brown ink contains three dyes: blue, red and yellow.
+00:02:16,010 --> 00:02:21,330
+Chromatography separates substances that dissolve in the same solvent, like the dyes in ink.
 
 31
-00:02:33,300 --> 00:02:41,290
-A pure substance gives just one spot, like this red ink.
+00:02:21,380 --> 00:02:31,740
+Draw a pencil line near the bottom of special paper, add a dot of ink, and dip the end in a solvent such as water or alcohol, keeping the line above the solvent.
 
 32
-00:02:41,340 --> 00:02:53,750
+00:02:31,790 --> 00:02:35,220
+As the solvent soaks up the paper, it carries the dyes with it.
+
+33
+00:02:35,270 --> 00:02:38,910
+Each dye travels at a different speed, so they separate into spots.
+
+34
+00:02:38,960 --> 00:02:44,950
+The result is called a chromatogram.
+
+35
+00:02:45,000 --> 00:02:49,010
+This brown ink contains three dyes: blue, red and yellow.
+
+36
+00:02:49,060 --> 00:02:57,040
+A pure substance gives just one spot, like this red ink.
+
+37
+00:02:57,090 --> 00:03:09,500
 Chromatography is used to check the nutritional value of food, measure blood glucose, and test water for pollution.
