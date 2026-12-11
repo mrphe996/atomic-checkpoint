@@ -123,5 +123,120 @@
   "name": "cattle",
   "file": "sc8/cattle.svg",
   "parts": "parts gas (CO₂ and methane clouds), t1–t4 (trees that go: CUT), burger"
+ },
+ {
+  "name": "skeleton",
+  "file": "sc8/skeleton.svg",
+  "parts": "parts skull, ribs (protect organs: GLOW), brain, heart, spine, pelvis, arm, leg"
+ },
+ {
+  "name": "joints",
+  "file": "sc8/joints.svg",
+  "parts": "parts ball (turns: SWING_BALL), door (swings: SWING_DOOR), lower (the forearm of the elbow: BEND)"
+ },
+ {
+  "name": "model_arm",
+  "file": "sc8/model_arm.svg",
+  "parts": "parts lower (the lower card, data-o at the elbow: BEND), band (the elastic, stretched or slack), push, pull (arrows)"
+ },
+ {
+  "name": "muscle_pair",
+  "file": "sc8/muscle_pair.svg",
+  "parts": "parts fore (forearm, data-o at the elbow: BEND), bi (biceps: BULGE), tri (triceps), lb, lt (labels: contracts/relaxes)"
+ },
+ {
+  "name": "airways",
+  "file": "sc8/airways.svg",
+  "parts": "parts trachea, bronchi, bronchioles (DRAW them), alveoli (SHOW), dia (the diaphragm), l1–l4 (labels)"
+ },
+ {
+  "name": "chest",
+  "file": "sc8/chest.svg",
+  "parts": "parts cage (ribs: data-o centre, BREATHE scales it), dia (diaphragm: DIA moves it down), air (arrows in / out), lin, lout (labels)"
+ },
+ {
+  "name": "limewater",
+  "file": "sc8/limewater.svg",
+  "parts": "parts p1, p2 (bubble paths: FLOW), milky (the breathed-out tube turns milky: SHOW), cloud (the room-air tube a little cloudy)"
+ },
+ {
+  "name": "gas_bars",
+  "file": "sc8/gas_bars.svg",
+  "parts": "parts o1 o2 c1 c2 (bars: GROW), v1–v4 (values)"
+ },
+ {
+  "name": "exchange",
+  "file": "sc8/exchange.svg",
+  "parts": "parts po, pc (paths: oxygen into the blood, carbon dioxide out; FLOW), lo, lc (labels)"
+ },
+ {
+  "name": "mito_cell",
+  "file": "sc8/mito_cell.svg",
+  "parts": "parts m1 m2 m3 (mitochondria: GLOW), glu (glucose in), o2 (oxygen in)"
+ },
+ {
+  "name": "blood_tube",
+  "file": "sc8/blood_tube.svg",
+  "parts": "parts plasma, wbc, rbc (layers: SHOW from the bottom), lp, lw, lr (labels)"
+ },
+ {
+  "name": "blood_cells",
+  "file": "sc8/blood_cells.svg",
+  "parts": "parts rbc (front and side view), wbc (the white cell, data-o centre: ENGULF), germ (a pathogen: fades), plt (platelets), clot (the scab)"
+ },
+ {
+  "name": "blood_groups",
+  "file": "sc8/blood_groups.svg",
+  "parts": "parts d1–d4 (A, B, AB, O drops), arrows (from O negative to every group: DRAW), tag"
+ },
+ {
+  "name": "levels",
+  "file": "sc8/levels.svg",
+  "parts": "parts pop, com, eco (population → community → ecosystem, nested: SHOW in turn), sun, rain"
+ },
+ {
+  "name": "habitats",
+  "file": "sc8/habitats.svg",
+  "parts": "parts f, g, d, w, s (forest, grassland, desert, freshwater, ocean panels: SHOW)"
+ },
+ {
+  "name": "choice_chamber",
+  "file": "sc8/choice_chamber.svg",
+  "parts": "parts w1–w12 (woodlice: the moving ones go with CRAWL), dark (the damp dark half)"
+ },
+ {
+  "name": "daisy_bars",
+  "file": "sc8/daisy_bars.svg",
+  "parts": "parts b1 b2 b3 (bars: GROW), v1 v2 v3"
+ },
+ {
+  "name": "adaptations",
+  "file": "sc8/adaptations.svg",
+  "parts": "parts mk (monkey), dl (dolphin), m1–m3, d1–d4 (labels)"
+ },
+ {
+  "name": "seed_vault",
+  "file": "sc8/seed_vault.svg",
+  "parts": "parts jars (SHOW), therm (the −20 °C tag), dark (lights go out)"
+ },
+ {
+  "name": "banyan",
+  "file": "sc8/banyan.svg",
+  "parts": "parts t (tree), b (bats), o (owl and hawk), x (the cross on the tree), a1 a2 (arrows); fade b and o with FADE"
+ },
+ {
+  "name": "fragments",
+  "file": "sc8/fragments.svg",
+  "parts": "parts road (DRAW), r2 (the second road), split (the gap), ani (animals stuck)"
+ },
+ {
+  "name": "two_jars",
+  "file": "sc8/two_jars.svg",
+  "parts": "parts green (the fertiliser jar turns green: SHOW), drops (fertiliser drops: FALL), sun"
+ },
+ {
+  "name": "mercury",
+  "file": "sc8/mercury.svg",
+  "parts": "parts c1–c4 (food chain steps: SHOW), m1–m4 (mercury dots, more each step: GROW)"
  }
 ]

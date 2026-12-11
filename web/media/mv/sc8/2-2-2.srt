@@ -1,0 +1,175 @@
+1
+00:00:07,800 --> 00:00:11,770
+We get oxygen from the air we breathe, using the respiratory system.
+
+2
+00:00:11,820 --> 00:00:14,960
+Air enters through the nose or mouth.
+
+3
+00:00:15,010 --> 00:00:20,610
+It travels down the trachea, which divides into two bronchi, one for each lung.
+
+4
+00:00:20,660 --> 00:00:26,010
+Inside the lungs, each bronchus branches into smaller tubes called bronchioles.
+
+5
+00:00:26,060 --> 00:00:33,630
+Each bronchiole ends in tiny air sacs called alveoli.
+
+6
+00:00:33,680 --> 00:00:39,150
+Below the lungs is a dome-shaped sheet of muscle called the diaphragm.
+
+7
+00:00:39,200 --> 00:00:44,300
+Breathing is the physical process of moving air into and out of the lungs.
+
+8
+00:00:44,350 --> 00:00:50,600
+Breathing in, or inhaling: the intercostal muscles between the ribs contract, pulling the ribs up and out.
+
+9
+00:00:50,650 --> 00:00:52,920
+The diaphragm contracts and moves down.
+
+10
+00:00:52,970 --> 00:00:57,370
+The chest gets bigger, the lungs expand, and the air pressure inside drops.
+
+11
+00:00:57,420 --> 00:01:04,270
+Air from outside, at higher pressure, rushes in.
+
+12
+00:01:04,320 --> 00:01:09,480
+Breathing out, or exhaling: the intercostal muscles relax and the ribs move down and in.
+
+13
+00:01:09,530 --> 00:01:11,850
+The diaphragm relaxes and domes upwards.
+
+14
+00:01:11,900 --> 00:01:18,370
+The chest gets smaller, the pressure in the lungs rises, and air is pushed out.
+
+15
+00:01:18,420 --> 00:01:21,700
+Room air is pumped through one tube of clear limewater.
+
+16
+00:01:21,750 --> 00:01:26,630
+A student gently breathes out through a straw into a second tube.
+
+17
+00:01:26,680 --> 00:01:29,090
+Predict: which limewater will turn milky first?
+
+18
+00:01:29,140 --> 00:01:34,030
+Pause and decide.
+
+19
+00:01:34,080 --> 00:01:34,400
+Watch.
+
+20
+00:01:34,450 --> 00:01:38,270
+Bubbles pass through both tubes for one minute.
+
+21
+00:01:38,320 --> 00:01:41,440
+The limewater with breathed-out air turns milky quickly.
+
+22
+00:01:41,490 --> 00:01:44,370
+The other is only slightly cloudy.
+
+23
+00:01:44,420 --> 00:01:45,640
+Explain what you saw.
+
+24
+00:01:45,690 --> 00:01:48,200
+Limewater turns milky with carbon dioxide.
+
+25
+00:01:48,250 --> 00:01:57,140
+Breathed-out air contains about 4 percent carbon dioxide, a hundred times more than room air, because our cells make carbon dioxide in respiration.
+
+26
+00:01:57,190 --> 00:02:04,410
+Pause and explain it in your own words.
+
+27
+00:02:04,460 --> 00:02:11,940
+These are typical percentages of oxygen and carbon dioxide in the air we breathe in and the air we breathe out.
+
+28
+00:02:11,990 --> 00:02:17,360
+The air we breathe out has less oxygen, 16 percent instead of 21,
+
+29
+00:02:17,410 --> 00:02:22,660
+and much more carbon dioxide: about 4 percent instead of 0.04.
+
+30
+00:02:22,710 --> 00:02:32,640
+Pause and decide: where did the missing oxygen go, and where did the extra carbon dioxide come from?
+
+31
+00:02:32,690 --> 00:02:36,510
+The air we breathe out is different from the air we breathe in.
+
+32
+00:02:36,560 --> 00:02:44,150
+It contains less oxygen, 16 percent instead of 21, and about a hundred times more carbon dioxide, 4 percent.
+
+33
+00:02:44,200 --> 00:02:50,060
+It also has more water vapour: breathe on a mirror and it mists up!
+
+34
+00:02:50,110 --> 00:02:56,540
+Gas exchange happens in the alveoli, which are surrounded by tiny blood vessels called capillaries.
+
+35
+00:02:56,590 --> 00:03:05,330
+Oxygen moves from the air in the alveoli into the blood, and carbon dioxide moves from the blood into the alveoli, to be breathed out.
+
+36
+00:03:05,380 --> 00:03:10,980
+The gases move by diffusion: from an area of high concentration to an area of low concentration.
+
+37
+00:03:11,030 --> 00:03:21,540
+The walls of the alveoli and capillaries are only one cell thick, so gases pass through quickly.
+
+38
+00:03:21,590 --> 00:03:23,820
+Breathing and respiration are different!
+
+39
+00:03:23,870 --> 00:03:25,580
+Breathing moves air in and out.
+
+40
+00:03:25,630 --> 00:03:31,020
+Respiration is a chemical process in our cells that releases energy from food.
+
+41
+00:03:31,070 --> 00:03:38,590
+When it uses oxygen, it's called aerobic respiration: glucose plus oxygen gives carbon dioxide plus water.
+
+42
+00:03:38,640 --> 00:03:42,210
+Starch from our food is digested into a sugar called glucose.
+
+43
+00:03:42,260 --> 00:03:52,640
+In the mitochondria of plant and animal cells, a series of reactions releases its energy in a controlled, steady way, powering life processes all the time, even while we sleep.
+
+44
+00:03:52,690 --> 00:04:06,710
+Germinating seeds respire too: the carbon dioxide they give off turns limewater milky.

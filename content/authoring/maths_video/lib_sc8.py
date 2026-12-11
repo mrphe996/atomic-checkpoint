@@ -132,9 +132,9 @@ def iodine():
             out += f'<g data-p="k{i + 1}"><ellipse cx="{x}" cy="196" rx="20" ry="12" fill="#1E2340" stroke="{INK}" stroke-width="2"/></g>'
         tag = ("starch", "#1E2340") if n in ("bread", "potato") else ("no starch", "#C8741A")
         out += f'<g data-p="t{i + 1}"><rect x="{x - 58}" y="312" width="116" height="36" rx="18" fill="{tag[1]}"/>{label(x, 337, tag[0], size=19, fill="#fff")}</g>'
-    out += (f'<g data-p="dropper"><g transform="translate({IOD_X[0]} 40)"><path d="M-8 0h16v62l-8 16-8-16Z" fill="#FBE3D0" {SW3}/>'
+    out += (f'<g data-p="dropper"><g transform="translate({IOD_X[0]} 6)"><path d="M-8 0h16v62l-8 16-8-16Z" fill="#FBE3D0" {SW3}/>'
             f'<rect x="-14" y="-26" width="28" height="30" rx="12" fill="{RED}" {SW3}/><path d="M-5 40h10v22l-5 10-5-10Z" fill="#C8741A"/></g></g>'
-            f'{label(300, 30, "iodine solution", size=20, fill=GREY)}')
+            '')
     return svg(600, 360, out)
 
 
@@ -383,9 +383,9 @@ def needs():
     out = ""
     for (p, fig, name, need), n in zip(who, (1, 2, 3)):
         x = 110 + (n - 1) * 210
-        out += (f'<g data-p="{p}">{fig}{label(x, 290, name, size=21)}</g>'
-                f'<g data-p="n{n}"><rect x="{x - 92}" y="306" width="184" height="40" rx="20" fill="{[ORANGE, "#8E6BD8", RED][n - 1]}"/>{label(x, 333, need, size=19, fill="#fff")}</g>')
-    return svg(640, 360, out)
+        out += (f'<g data-p="{p}">{fig}{label(x, 300, name, size=21)}</g>'
+                f'<g data-p="n{n}"><rect x="{x - 92}" y="314" width="184" height="40" rx="20" fill="{[ORANGE, "#8E6BD8", RED][n - 1]}"/>{label(x, 341, need, size=19, fill="#fff")}</g>')
+    return svg(640, 366, out)
 
 
 # ---------------------------------------------------------------- 17. the healthy eating plate: half fruit and vegetables, a quarter starch, a quarter protein
@@ -518,3 +518,343 @@ CUT = [{"transform": "rotate(0deg)", "opacity": 1}, {"transform": "rotate(80deg)
 
 LIBRARY.update({"balance": balance, "needs": needs, "eat_plate": eat_plate, "malnutrition": malnutrition, "lunchbox": lunchbox, "junk_lunch": junk_lunch,
                 "sleep": sleep, "exercise": exercise, "heart_rate": heart_rate, "smoking": smoking, "cattle": cattle})
+
+
+# ================================================================ Unit 2: body systems
+BONE = "#FFF7E8"
+
+
+def skeleton():
+    """parts skull, ribs (protect organs: GLOW), brain, heart, spine, pelvis, arm, leg"""
+    b = lambda d, w=16: f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{w + 6}" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{BONE}" stroke-width="{w}" stroke-linecap="round"/>'
+    out = (f'<g data-p="skull"><ellipse cx="200" cy="60" rx="42" ry="46" fill="{BONE}" {SW}/><circle cx="185" cy="58" r="8" fill="{INK}"/><circle cx="215" cy="58" r="8" fill="{INK}"/>'
+           f'<path d="M188 92h24" {SW3}/></g><g data-p="brain"><path d="M172 44C172 24 228 24 228 44" fill="#F6B8C0" {SW3}/></g>'
+           f'<g data-p="spine">{b("M200 108V300", 12)}</g>'
+           f'<g data-p="heart"><path d="M206 172C196 158 178 166 184 182L206 202L228 182C234 166 216 158 206 172Z" fill="{RED}" {SW3}/></g>'
+           f'<g data-p="ribs">' + "".join(f'<path d="M200 {130 + i * 22}C150 {124 + i * 22} 140 {160 + i * 22} 160 {170 + i * 22}M200 {130 + i * 22}C250 {124 + i * 22} 260 {160 + i * 22} 240 {170 + i * 22}" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>' for i in range(4)) + '</g>'
+           f'<g data-p="pelvis"><path d="M150 300C150 280 250 280 250 300L232 336H168Z" fill="{BONE}" {SW}/></g>'
+           f'<g data-p="arm">{b("M150 128L118 210L110 290")}{b("M250 128L282 210L290 290")}</g>'
+           f'<g data-p="leg">{b("M172 336L164 420L166 490")}{b("M228 336L236 420L234 490")}</g>')
+    tags = [("skull", "protects the brain", 60), ("ribs", "protect heart and lungs", 170), ("joints", "where bones meet", 290)]
+    for i, (n, t, y) in enumerate(tags, 1):
+        out += f'<g data-p="t{i}"><path d="M300 {y}H340" stroke="{GREY}" stroke-width="3" stroke-dasharray="6 5"/>{label(350, y - 2, n, size=30, anchor="start")}{label(350, y + 28, t, size=23, anchor="start", fill=GREY)}</g>'
+    return svg(640, 500, out)
+
+
+def joints():
+    """parts ball (turns: SWING_BALL), door (swings: SWING_DOOR), lower (the forearm of the elbow: BEND)"""
+    out = (f'{label(160, 34, "ball and socket", size=24)}{label(160, 60, "shoulder, hip: many directions", size=19, fill=GREY)}'
+           f'<path d="M80 160C80 100 130 90 160 110L160 210C130 230 80 220 80 160Z" fill="{BONE}" {SW}/>'
+           f'<g data-p="ball" data-o="0% 50%"><circle cx="150" cy="160" r="34" fill="{BONE}" {SW}/><path d="M180 160H290" stroke="{INK}" stroke-width="30" stroke-linecap="round"/><path d="M180 160H290" stroke="{BONE}" stroke-width="22" stroke-linecap="round"/></g>'
+           f'{label(470, 34, "hinge", size=24)}{label(470, 60, "elbow, knee: one direction", size=19, fill=GREY)}'
+           f'<rect x="380" y="90" width="16" height="190" fill="{GREY}" {SW3}/>'
+           f'<g data-p="door" data-o="0% 50%"><rect x="396" y="96" width="140" height="178" rx="6" fill="#C98B2B" {SW}/><circle cx="516" cy="186" r="8" fill="{YEL}" {SW3}/></g>'
+           f'<rect x="388" y="120" width="20" height="24" rx="4" fill="{INK}"/><rect x="388" y="226" width="20" height="24" rx="4" fill="{INK}"/>')
+    return svg(640, 300, out)
+
+
+SWING_BALL = [{"transform": "rotate(0deg)"}, {"transform": "rotate(-50deg)", "offset": 0.25}, {"transform": "rotate(40deg)", "offset": 0.6}, {"transform": "rotate(0deg)"}]
+SWING_DOOR = [{"transform": "perspective(600px) rotateY(0deg)"}, {"transform": "perspective(600px) rotateY(-60deg)", "offset": 0.5}, {"transform": "perspective(600px) rotateY(0deg)"}]
+
+
+def model_arm():
+    """parts lower (the lower card, data-o at the elbow: BEND), band (the elastic, stretched or slack), push, pull (arrows)"""
+    out = (f'<rect x="60" y="230" width="300" height="46" rx="10" fill="#9DC3F2" {SW}/>{label(160, 306, "upper arm (card)", size=19, fill=GREY)}'
+           f'<g data-p="lower" data-o="5% 50%"><rect x="340" y="230" width="260" height="46" rx="10" fill="#FFD9A6" {SW}/></g>'
+           f'<circle cx="352" cy="253" r="12" fill="{YEL}" {SW3}/>{label(352, 306, "paper fastener", size=19, fill=GREY)}'
+           f'<g data-p="band"><path d="M100 226C200 180 300 180 420 226" fill="none" stroke="{RED}" stroke-width="10" stroke-linecap="round"/></g>{label(250, 170, "elastic = biceps", size=21, fill=RED)}'
+           f'<g data-p="push"><path d="M60 150H140" stroke="{GREY}" stroke-width="8" stroke-linecap="round"/><path d="M130 136L150 150L130 164" fill="none" stroke="{GREY}" stroke-width="8"/>{label(100, 130, "push", size=21, fill=GREY)}</g>'
+           f'<g data-p="pull"><path d="M160 150H60" stroke="{GREEN}" stroke-width="8" stroke-linecap="round"/><path d="M70 136L50 150L70 164" fill="none" stroke="{GREEN}" stroke-width="8"/>{label(110, 130, "pull", size=21, fill=GREEN)}</g>')
+    return svg(640, 330, out)
+
+
+BEND = [{"transform": "rotate(0deg)"}, {"transform": "rotate(-55deg)"}]
+
+
+def muscle_pair():
+    """parts fore (forearm, data-o at the elbow: BEND), bi (biceps: BULGE), tri (triceps), lb, lt (labels: contracts/relaxes)"""
+    out = (f'<path d="M80 200H330" stroke="{INK}" stroke-width="30" stroke-linecap="round"/><path d="M80 200H330" stroke="{BONE}" stroke-width="22" stroke-linecap="round"/>'
+           f'<g data-p="fore" data-o="0% 50%"><path d="M330 200H560" stroke="{INK}" stroke-width="28" stroke-linecap="round"/><path d="M330 200H560" stroke="{BONE}" stroke-width="20" stroke-linecap="round"/>'
+           f'<circle cx="575" cy="200" r="22" fill="#F2C9A0" {SW}/></g>'
+           f'<g data-p="bi" data-o="50% 100%"><path d="M110 186C150 120 290 120 330 186Z" fill="#E0483E" {SW}/></g>'
+           f'<g data-p="tri"><path d="M110 214C150 270 300 270 345 214Z" fill="#F7B2AC" {SW}/></g>'
+           f'<circle cx="330" cy="200" r="16" fill="{BONE}" {SW3}/>'
+           f'{label(220, 104, "biceps", size=24, fill=RED)}{label(225, 296, "triceps", size=24)}'
+           f'<g data-p="lb"><rect x="20" y="30" width="170" height="40" rx="20" fill="{RED}"/>{label(105, 57, "contracts", size=21, fill="#fff")}</g>'
+           f'<g data-p="lt"><rect x="380" y="276" width="150" height="40" rx="20" fill="{GREY}"/>{label(455, 303, "relaxes", size=21, fill="#fff")}</g>')
+    return svg(640, 330, out)
+
+
+BULGE = [{"transform": "scale(1,1)"}, {"transform": "scale(.9,1.35)"}]
+
+
+def airways():
+    """parts trachea, bronchi, bronchioles (DRAW them), alveoli (SHOW), dia (the diaphragm), l1–l4 (labels)"""
+    tree = ""
+    for sx in (-1, 1):
+        x0 = 320 + sx * 70
+        for k, (dx, dy) in enumerate(((50, 40), (70, -10), (30, 90))):
+            ex, ey = x0 + sx * dx, 220 + dy
+            tree += f'<path d="M{x0} 220L{ex} {ey}" fill="none" stroke="#C0605A" stroke-width="6" stroke-linecap="round"/>'
+    alv = "".join(f'<circle cx="{320 + sx * (70 + dx)}" cy="{220 + dy}" r="12" fill="#F9D3CF" {SW3}/>' for sx in (-1, 1) for dx, dy in ((50, 40), (70, -10), (30, 90)))
+    out = (f'<path d="M180 120C110 130 100 300 140 360C190 380 260 340 280 300L290 160Z" fill="#FBE0E3" {SW}/>'
+           f'<path d="M460 120C530 130 540 300 500 360C450 380 380 340 360 300L350 160Z" fill="#FBE0E3" {SW}/>'
+           f'<path data-p="trachea" d="M320 30V150" stroke="#C0605A" stroke-width="16" stroke-linecap="round" fill="none"/>'
+           f'<path data-p="bronchi" d="M320 150L250 220M320 150L390 220" stroke="#C0605A" stroke-width="11" stroke-linecap="round" fill="none"/>'
+           f'<g data-p="bronchioles">{tree}</g><g data-p="alveoli">{alv}</g>'
+           f'<g data-p="dia"><path d="M100 400C200 340 440 340 540 400" fill="none" stroke="{RED}" stroke-width="12" stroke-linecap="round"/></g>')
+    for i, (t, y) in enumerate((("trachea", 60), ("two bronchi", 170), ("bronchioles", 250), ("alveoli (air sacs)", 320)), 1):
+        out += f'<g data-p="l{i}">{label(560, y, t, size=25, anchor="start")}</g>'
+    out += f'<g data-p="l5">{label(320, 444, "diaphragm", size=25, fill=RED)}</g>'
+    return svg(760, 460, out)
+
+
+def chest():
+    """parts cage (ribs: data-o centre, BREATHE scales it), dia (diaphragm: DIA moves it down), air (arrows in / out), lin, lout (labels)"""
+    out = (f'<g data-p="cage" data-o="50% 50%"><path d="M180 90C120 110 110 260 150 330H490C530 260 520 110 460 90Z" fill="#EEF2F8" {SW}/>'
+           + "".join(f'<path d="M180 {130 + i * 40}C240 {150 + i * 40} 400 {150 + i * 40} 460 {130 + i * 40}" fill="none" stroke="#C9A27E" stroke-width="10" stroke-linecap="round"/>' for i in range(5))
+           + f'<path d="M260 140C200 150 200 300 230 320H300V150Z M380 140C440 150 440 300 410 320H340V150Z" fill="#F7B2AC" {SW3}/></g>'
+           f'<g data-p="dia"><path d="M150 350C250 300 390 300 490 350" fill="none" stroke="{RED}" stroke-width="12" stroke-linecap="round"/></g>'
+           f'<path d="M320 20V140" stroke="#C0605A" stroke-width="14" stroke-linecap="round"/>'
+           f'<g data-p="air"><path d="M360 20V80" stroke="{BLUE}" stroke-width="8" stroke-linecap="round"/><path d="M346 66L360 86L374 66" fill="none" stroke="{BLUE}" stroke-width="8"/></g>'
+           f'{label(560, 130, "intercostal", size=20, anchor="start")}{label(560, 156, "muscles", size=20, anchor="start")}{label(560, 340, "diaphragm", size=20, anchor="start", fill=RED)}'
+           f'<g data-p="lin"><rect x="0" y="380" width="335" height="46" rx="23" fill="{BLUE}"/>{label(167, 410, "in: chest bigger, pressure falls", size=20, fill="#fff")}</g>'
+           f'<g data-p="lout"><rect x="345" y="380" width="350" height="46" rx="23" fill="{GREY}"/>{label(520, 410, "out: chest smaller, pressure rises", size=20, fill="#fff")}</g>')
+    return svg(700, 440, out)
+
+
+BREATHE = [{"transform": "scale(1)"}, {"transform": "scale(1.07)", "offset": 0.45}, {"transform": "scale(1.07)", "offset": 0.55}, {"transform": "scale(1)"}]
+DIA = [{"transform": "translateY(0)"}, {"transform": "translateY(30px)", "offset": 0.45}, {"transform": "translateY(30px)", "offset": 0.55}, {"transform": "translateY(0)"}]
+
+
+def limewater():
+    """parts p1, p2 (bubble paths: FLOW), milky (the breathed-out tube turns milky: SHOW), cloud (the room-air tube a little cloudy)"""
+    tube = lambda x: f'<path d="M{x - 40} 120V320C{x - 40} 350 {x + 40} 350 {x + 40} 320V120" fill="#CFEAF6" {SW}/>'
+    out = (tube(170) + tube(460) + f'<g data-p="cloud"><path d="M132 200V320C132 344 208 344 208 320V200Z" fill="#fff" opacity=".3"/>{label(216, 270, "slightly", size=19, anchor="start", fill=GREY)}{label(216, 294, "cloudy", size=19, anchor="start", fill=GREY)}</g>'
+           f'<g data-p="milky"><path d="M422 200V320C422 344 498 344 498 320V200Z" fill="#FAFAF7"/>{label(506, 280, "milky!", size=24, anchor="start")}</g>'
+           f'<path d="M150 40V300M440 40V300" stroke="{GREY}" stroke-width="6"/>'
+           f'<path data-p="p1" d="M150 300V200" fill="none" stroke="none"/><path data-p="p2" d="M440 300V200" fill="none" stroke="none"/>'
+           f''
+           f'{label(170, 380, "room air (pump)", size=21)}{label(460, 380, "breathed-out air", size=21)}{label(315, 30, "clear limewater", size=19, fill=GREY)}')
+    return svg(640, 400, out)
+
+
+def gas_bars():
+    """parts o1 o2 c1 c2 (bars: GROW), v1–v4 (values)"""
+    base, k = 300, 10   # 1 % = 10 px
+    out = f'<path d="M50 {base}H610" {SW}/>{label(180, 34, "oxygen", size=26)}{label(470, 34, "carbon dioxide", size=26)}'
+    data = [("o1", 80, 21, "in", "#9DC3F2", "21%"), ("o2", 190, 16, "out", "#5F8FD9", "16%"), ("c1", 370, 0.04, "in", "#C9CFDA", "0.04%"), ("c2", 480, 4, "out", "#8A94A6", "4%")]
+    for i, (p, x, v, w, col, txt) in enumerate(data, 1):
+        h = max(3, v * k)
+        out += (f'<g data-p="{p}" data-o="50% 100%"><rect x="{x}" y="{base - h:.0f}" width="80" height="{h:.0f}" rx="8" fill="{col}" {SW3}/></g>'
+                f'{label(x + 40, base + 32, w, size=22)}<g data-p="v{i}">{label(x + 40, base - h - 12, txt, size=26)}</g>')
+    return svg(640, 340, out)
+
+
+def exchange():
+    """parts po, pc (paths: oxygen into the blood, carbon dioxide out; FLOW), lo, lc (labels)"""
+    out = (f'<circle cx="190" cy="200" r="140" fill="#FBE0E3" {SW}/>{label(160, 120, "alveolus", size=24)}'
+           f'<path d="M420 20C380 120 380 260 420 380" fill="none" stroke="{INK}" stroke-width="64" stroke-linecap="round"/>'
+           f'<path d="M420 20C380 120 380 260 420 380" fill="none" stroke="#F7B2AC" stroke-width="56" stroke-linecap="round"/>{label(520, 200, "capillary", size=22)}'
+           f'<path data-p="po" d="M220 140C300 130 340 140 400 150" fill="none" stroke="none"/><path data-p="pc" d="M400 240C340 250 300 250 220 240" fill="none" stroke="none"/>'
+           f'<g data-p="lo">{label(230, 172, "oxygen", size=22, fill=RED)}</g><g data-p="lc">{label(200, 290, "carbon dioxide", size=22, fill=GREY)}</g>'
+           f'{label(190, 400, "walls one cell thick", size=20, fill=GREY)}')
+    return svg(640, 410, out)
+
+
+def mito_cell():
+    """parts m1 m2 m3 (mitochondria: GLOW), glu (glucose in), o2 (oxygen in)"""
+    m = lambda x, y, r, p: f'<g data-p="{p}"><g transform="translate({x} {y}) rotate({r})"><ellipse rx="44" ry="20" fill="#F7B2AC" {SW3}/><path d="M-30 0q8-12 16 0t16 0 16 0" fill="none" stroke="#C0605A" stroke-width="3"/></g></g>'
+    out = (f'<ellipse cx="300" cy="200" rx="250" ry="160" fill="#EEF7E8" {SW}/><circle cx="300" cy="200" r="46" fill="#B7CDF7" {SW3}/>'
+           + m(170, 130, 20, "m1") + m(420, 140, -25, "m2") + m(300, 310, 5, "m3")
+           + f'<g data-p="glu"><rect x="10" y="40" width="140" height="40" rx="20" fill="{YEL}" {SW3}/>{label(80, 67, "glucose", size=20)}</g>'
+           f'<g data-p="o2"><rect x="470" y="40" width="120" height="40" rx="20" fill="#CFE2FA" {SW3}/>{label(530, 67, "oxygen", size=20)}</g>'
+           f'{label(300, 395, "mitochondria release energy", size=22)}')
+    return svg(600, 410, out)
+
+
+def blood_tube():
+    """parts plasma, wbc, rbc (layers: SHOW from the bottom), lp, lw, lr (labels)"""
+    out = (f'<path d="M180 40V340C180 380 280 380 280 340V40" fill="#fff" {SW}/>'
+           f'<g data-p="rbc"><path d="M184 200V340C184 374 276 374 276 340V200Z" fill="#C8102E"/></g>'
+           f'<g data-p="wbc"><rect x="184" y="192" width="92" height="8" fill="#F4F1E8"/></g>'
+           f'<g data-p="plasma"><rect x="184" y="70" width="92" height="122" fill="#F6D776"/></g>'
+           f'<path d="M180 40V340C180 380 280 380 280 340V40" fill="none" {SW}/>'
+           f'<g data-p="lp"><path d="M290 130H330" stroke="{GREY}" stroke-width="3"/>{label(340, 124, "plasma: about 55%", size=22, anchor="start")}{label(340, 150, "a yellow liquid", size=18, anchor="start", fill=GREY)}</g>'
+           f'<g data-p="lw"><path d="M290 196H330" stroke="{GREY}" stroke-width="3"/>{label(340, 202, "white cells + platelets: about 1%", size=20, anchor="start")}</g>'
+           f'<g data-p="lr"><path d="M290 280H330" stroke="{GREY}" stroke-width="3"/>{label(340, 286, "red blood cells: the rest", size=22, anchor="start")}</g>')
+    return svg(720, 390, out)
+
+
+def blood_cells():
+    """parts rbc (front and side view), wbc (the white cell, data-o centre: ENGULF), germ (a pathogen: fades), plt (platelets), clot (the scab)"""
+    out = (f'<g data-p="rbc"><circle cx="110" cy="120" r="70" fill="#E0483E" {SW}/><circle cx="110" cy="120" r="30" fill="#F28B82"/>'
+           f'<path d="M60 260C60 236 80 230 110 244C140 230 160 236 160 260C160 284 140 290 110 276C80 290 60 284 60 260Z" fill="#E0483E" {SW3}/>'
+           f'{label(110, 320, "red cell: no nucleus,", size=19)}{label(110, 344, "biconcave disc", size=19)}</g>'
+           f'<g data-p="germ"><g transform="translate(380 120)"><ellipse rx="26" ry="14" fill="{GREEN}" {SW3}/><path d="M26 0l14-6M-26 0l-14 6" {SW3}/></g></g>'
+           f'<g data-p="wbc" data-o="50% 50%"><path d="M300 120C300 60 360 50 380 70C410 50 460 70 450 120C460 170 410 190 380 170C350 190 300 180 300 120Z" fill="#EDE7F6" fill-opacity=".85" {SW}/>'
+           f'<circle cx="345" cy="105" r="18" fill="#8E6BD8"/></g>{label(380, 250, "white cell:", size=19)}{label(380, 274, "phagocytosis", size=19)}'
+           f'<g data-p="plt">' + "".join(f'<ellipse cx="{560 + dx}" cy="{110 + dy}" rx="10" ry="6" fill="#B07AD8" {SW3}/>' for dx, dy in ((0, 0), (24, 18), (-18, 26), (10, 44))) + '</g>'
+           f'<g data-p="clot"><path d="M520 180H620" stroke="#8B3A2A" stroke-width="16" stroke-linecap="round"/></g>{label(590, 250, "platelets:", size=19)}{label(590, 274, "clots", size=19)}')
+    return svg(680, 360, out)
+
+
+ENGULF = [{"transform": "scale(1)"}, {"transform": "scale(1.25) translateX(20px)", "offset": 0.6}, {"transform": "scale(1.15) translateX(30px)"}]
+
+
+def blood_groups():
+    """parts d1–d4 (A, B, AB, O drops), arrows (from O negative to every group: DRAW), tag"""
+    drop = lambda x, t, col: f'<g transform="translate({x} 150)"><path d="M0-70C30-30 50 0 50 24C50 52 28 70 0 70C-28 70-50 52-50 24C-50 0-30-30 0-70Z" fill="{col}" {SW}/>{label(0, 40, t, size=30, fill="#fff")}</g>'
+    out = ""
+    for i, (x, t) in enumerate(((80, "A"), (230, "B"), (380, "AB"), (530, "O−")), 1):
+        out += f'<g data-p="d{i}">{drop(x, t, "#C8102E" if t != "O−" else "#8B0A1E")}</g>'
+    out += (f'<path data-p="arrows" d="M500 250C420 320 160 320 80 250M500 250C440 300 290 300 230 250M500 250C470 280 410 280 380 250" fill="none" stroke="{INK}" stroke-width="4" stroke-dasharray="10 7"/>'
+            f'<g data-p="tag"><rect x="120" y="300" width="400" height="44" rx="22" fill="#8B0A1E"/>{label(320, 329, "O negative: the universal donor", size=21, fill="#fff")}</g>')
+    return svg(640, 360, out)
+
+
+LIBRARY.update({"skeleton": skeleton, "joints": joints, "model_arm": model_arm, "muscle_pair": muscle_pair, "airways": airways, "chest": chest, "limewater": limewater,
+                "gas_bars": gas_bars, "exchange": exchange, "mito_cell": mito_cell, "blood_tube": blood_tube, "blood_cells": blood_cells, "blood_groups": blood_groups})
+
+
+# ================================================================ Unit 3: ecosystems
+def tree(x, y, k=1.0, col=GREEN):
+    return f'<g transform="translate({x} {y}) scale({k})"><path d="M-6 0V-40H6V0Z" fill="#8B5A3C" {SW3}/><circle cx="0" cy="-62" r="34" fill="{col}" {SW3}/></g>'
+
+
+def elephant(x, y, k=1.0):
+    return (f'<g transform="translate({x} {y}) scale({k})"><ellipse cx="0" cy="-30" rx="34" ry="24" fill="#B8BEC9" {SW3}/><circle cx="34" cy="-40" r="16" fill="#B8BEC9" {SW3}/>'
+            f'<path d="M46-34C56-20 52-4 46 0" fill="none" stroke="{INK}" stroke-width="7" stroke-linecap="round"/><path d="M-20-8V0M10-8V0" stroke="{INK}" stroke-width="8" stroke-linecap="round"/></g>')
+
+
+def zebra(x, y, k=1.0):
+    return (f'<g transform="translate({x} {y}) scale({k})"><ellipse cx="0" cy="-30" rx="30" ry="16" fill="#fff" {SW3}/><path d="M-14-44V-16M-2-46V-14M10-44V-16" stroke="{INK}" stroke-width="4"/>'
+            f'<path d="M24-38L40-58L48-52L34-30Z" fill="#fff" {SW3}/><path d="M-18-16V0M18-16V0" stroke="{INK}" stroke-width="5" stroke-linecap="round"/></g>')
+
+
+def levels():
+    """parts pop, com, eco (population → community → ecosystem, nested: SHOW in turn), sun, rain"""
+    out = (f'<g data-p="eco"><rect x="20" y="20" width="600" height="360" rx="30" fill="#EAF4FB" {SW}/>{label(320, 362, "ecosystem: community + light, water, temperature", size=21)}</g>'
+           f'<g data-p="sun"><circle cx="570" cy="70" r="26" fill="{YEL}" {SW3}/></g><g data-p="rain"><path d="M60 60l-8 16M80 60l-8 16M100 60l-8 16" stroke="{BLUE}" stroke-width="4" stroke-linecap="round"/></g>'
+           f'<g data-p="com"><rect x="60" y="90" width="520" height="230" rx="26" fill="#F2F8E8" {SW3}/>{tree(120, 300, 0.9)}{tree(530, 300, 0.8)}{zebra(440, 300, 1.1)}'
+           f'{label(320, 116, "community: all the populations", size=21)}</g>'
+           f'<g data-p="pop"><rect x="170" y="150" width="210" height="150" rx="22" fill="#FFF7E0" {SW3}/>{elephant(220, 280, 0.75)}{elephant(305, 280, 0.75)}{label(275, 176, "population", size=21)}</g>')
+    return svg(640, 400, out)
+
+
+def habitats():
+    """parts f, g, d, w, s (forest, grassland, desert, freshwater, ocean panels: SHOW)"""
+    kinds = [("f", "forest", "#CDEBB8", tree(0, 40, 0.8) + tree(36, 46, 0.6)), ("g", "grassland", "#EAF2C2", f'<path d="M-40 40q10-30 20 0q10-30 20 0q10-30 20 0q10-30 20 0" fill="none" stroke="{GREEN}" stroke-width="4"/><circle cx="34" cy="-30" r="14" fill="{YEL}" {SW3}/>'),
+             ("d", "desert", "#F8E2B0", f'<path d="M-40 40Q0 0 40 40Z" fill="#E8C27A" {SW3}/><path d="M0 30V-20M0 0H-14V-12M0 -6H12V-18" fill="none" stroke="{GREEN}" stroke-width="7" stroke-linecap="round"/>'),
+             ("w", "freshwater", "#D6ECF7", f'<ellipse cx="0" cy="20" rx="44" ry="16" fill="#7EC8F2" {SW3}/><path d="M-30 10q6-14 12 0" fill="none" stroke="{GREEN}" stroke-width="4"/>'),
+             ("s", "ocean, coral reef", "#BFE0F4", f'<path d="M-46 0q12-8 24 0t24 0 24 0 24 0" fill="none" stroke="{BLUE}" stroke-width="4"/>{fish(0, 24, 0.7)}')]
+    out = ""
+    for i, (p, n, col, art) in enumerate(kinds):
+        x = 20 + i * 124
+        out += f'<g data-p="{p}"><rect x="{x}" y="60" width="114" height="170" rx="16" fill="{col}" {SW3}/><g transform="translate({x + 57} 140)">{art}</g>{label(x + 57, 262, n.split(",")[0], size=19)}</g>'
+    return svg(640, 290, out)
+
+
+def choice_chamber():
+    """parts w1–w12 (woodlice: the moving ones go with CRAWL), dark (the damp dark half)"""
+    import random
+    out = (f'<rect x="40" y="60" width="560" height="260" rx="20" fill="#FFF7E0" {SW}/><g data-p="dark"><rect x="320" y="62" width="278" height="256" rx="18" fill="#5A4E46"/></g>'
+           f'<path d="M320 60V320" stroke="{INK}" stroke-width="4" stroke-dasharray="10 8"/>{label(180, 44, "dry, light", size=22)}{label(460, 44, "damp, dark", size=22)}')
+    rnd = random.Random(4)
+    for i in range(12):
+        x, y = 290 + rnd.randint(-30, 30), 120 + i * 15
+        out += f'<g data-p="w{i + 1}"><ellipse cx="{x}" cy="{y}" rx="13" ry="8" fill="#9AA3B2" stroke="{INK}" stroke-width="2"/></g>'
+    return svg(640, 340, out)
+
+
+def crawl(i, dark=True):
+    """keyframes for woodlouse i: wander, then end on the dark (or light) side"""
+    import random
+    r = random.Random(i); dx = r.randint(90, 230) * (1 if dark else -1); dy = r.randint(-40, 40)
+    return [{"transform": "translate(0,0)"}, {"transform": f"translate({dx // 3}px,{-dy}px)", "offset": 0.35}, {"transform": f"translate({dx}px,{dy}px)"}]
+
+
+def daisy_bars():
+    """parts b1 b2 b3 (bars: GROW), v1 v2 v3"""
+    base, k = 300, 15
+    out = f'<path d="M60 {base}H600" {SW}/>{label(330, 30, "daisies per quadrat", size=22, fill=GREY)}'
+    for i, (n, v, col) in enumerate((("full sun", 14, YEL), ("part shade", 8, "#C9D86B"), ("under trees", 2, GREEN)), 1):
+        x = 110 + (i - 1) * 170; h = v * k
+        out += (f'<g data-p="b{i}" data-o="50% 100%"><rect x="{x}" y="{base - h}" width="110" height="{h}" rx="10" fill="{col}" {SW3}/></g>'
+                f'{label(x + 55, base + 34, n, size=22)}<g data-p="v{i}">{label(x + 55, base - h - 12, v, size=30)}</g>')
+    return svg(640, 350, out)
+
+
+def adaptations():
+    """parts mk (monkey), dl (dolphin), m1–m3, d1–d4 (labels)"""
+    monkey = (f'<g transform="translate(150 190)"><path d="M0-20C60-20 70 60 40 90" fill="none" stroke="#8B5A3C" stroke-width="10" stroke-linecap="round"/>'
+              f'<ellipse cx="0" cy="0" rx="34" ry="44" fill="#A86B42" {SW}/><circle cx="0" cy="-62" r="28" fill="#A86B42" {SW}/><ellipse cx="0" cy="-56" rx="16" ry="14" fill="#E8C29A"/>'
+              f'<path d="M-30-14L-80-90M30-14L60-90" stroke="#A86B42" stroke-width="14" stroke-linecap="round"/><path d="M-90-96H60" stroke="#8B5A3C" stroke-width="10" stroke-linecap="round"/></g>')
+    dolphin = (f'<g transform="translate(470 190)"><path d="M-120 10C-80-40 40-50 100-10C120 0 130 10 140 14C110 20 60 40-60 40C-90 40-110 30-120 10Z" fill="#7FA6C9" {SW}/>'
+               f'<path d="M-120 10L-160-20L-150 20L-160 50Z" fill="#7FA6C9" {SW3}/><path d="M0-40L20-74L40-36" fill="#7FA6C9" {SW3}/><circle cx="90" cy="-8" r="5" fill="{INK}"/><circle cx="40" cy="-38" r="5" fill="#fff" {SW3}/></g>')
+    out = f'<g data-p="mk">{monkey}{label(150, 330, "forest monkey", size=24)}</g><g data-p="dl">{dolphin}{label(470, 330, "dolphin", size=24)}</g>'
+    return svg(640, 350, out)
+
+
+def seed_vault():
+    """parts jars (SHOW), therm (the −20 °C tag), dark (lights go out)"""
+    out = (f'<path d="M40 330V120L320 30L600 120V330Z" fill="#EEF2F8" {SW}/><rect x="270" y="230" width="100" height="100" rx="8" fill="#5A6478" {SW3}/>'
+           f'<g data-p="jars">' + "".join(f'<g transform="translate({90 + c * 70} {150 + r * 70})"><rect x="-22" y="-26" width="44" height="52" rx="8" fill="#fff" {SW3}/><circle cx="-6" cy="6" r="4" fill="#B9773C"/><circle cx="6" cy="10" r="4" fill="#B9773C"/><rect x="-16" y="-16" width="32" height="8" fill="{YEL}"/></g>' for r in range(2) for c in range(3) if not (c == 2 and r == 1)) + '</g>'
+           f'<g data-p="dark"><path d="M42 330V122L320 32L598 122V330Z" fill="#1B2433" opacity=".35"/></g>'
+           f'<g data-p="therm"><rect x="410" y="150" width="170" height="54" rx="27" fill="{BLUE}"/>{label(495, 186, "about −20 °C", size=24, fill="#fff")}</g>'
+           f'{label(495, 240, "dark, dry, cold", size=21)}')
+    return svg(640, 350, out)
+
+
+def banyan():
+    """parts t (tree), b (bats), o (owl and hawk), x (the cross on the tree), a1 a2 (arrows); fade b and o with FADE"""
+    out = (f'<g data-p="tr"><path d="M99 290V218H121V290Z" fill="#8B5A3C" {SW}/><circle cx="110" cy="178" r="61" fill="{GREEN}" {SW}/></g>{label(170, 300, "banyan tree", size=22, anchor="start")}'
+           f'<g data-p="b"><g transform="translate(320 170)"><path d="M-40 0C-30-20-10-14 0-4C10-14 30-20 40 0C24-2 10 8 0 10C-10 8-24-2-40 0Z" fill="#4A3A5C" {SW3}/></g>{label(320, 230, "bats", size=22)}</g>'
+           f'<g data-p="o"><g transform="translate(520 160)"><ellipse rx="30" ry="40" fill="#A86B42" {SW3}/><circle cx="-10" cy="-14" r="8" fill="#fff" {SW3}/><circle cx="10" cy="-14" r="8" fill="#fff" {SW3}/><path d="M-4 0l4 8 4-8" fill="{ORANGE}"/></g>{label(520, 230, "owls, hawks", size=22)}</g>'
+           f'<path data-p="a1" d="M180 170H270" stroke="{INK}" stroke-width="5" fill="none"/><path data-p="a2" d="M370 170H470" stroke="{INK}" stroke-width="5" fill="none"/>'
+           f'<g data-p="x"><path d="M50 140L170 280M170 140L50 280" stroke="{RED}" stroke-width="12" stroke-linecap="round"/></g>')
+    return svg(640, 370, out)
+
+
+FADE = [{"opacity": 1}, {"opacity": 0.2}]
+
+
+def fragments():
+    """parts road (DRAW), r2 (the second road), split (the gap), ani (animals stuck)"""
+    out = (f'<rect x="30" y="40" width="580" height="280" rx="24" fill="#CDEBB8" {SW}/>' + "".join(tree(x, y, 0.6) for x, y in ((90, 120), (200, 150), (420, 130), (540, 160), (130, 280), (480, 290), (300, 250)))
+           + f'<path data-p="road" d="M320 40V320" stroke="#5A6478" stroke-width="36" fill="none"/><path data-p="r2" d="M30 200H610" stroke="#5A6478" stroke-width="30" fill="none"/>'
+           f'<path d="M320 40V320M30 200H610" stroke="#fff" stroke-width="3" stroke-dasharray="14 12" opacity=".8"/>')
+    return svg(640, 340, out)
+
+
+def two_jars():
+    """parts green (the fertiliser jar turns green: SHOW), drops (fertiliser drops: FALL), sun"""
+    jar = lambda x: f'<path d="M{x - 80} 100V300C{x - 80} 330 {x + 80} 330 {x + 80} 300V100" fill="#DCEFF6" {SW}/>'
+    out = (jar(160) + jar(460) + f'<g data-p="green"><path d="M383 160V300C383 326 537 326 537 300V160Z" fill="#5FB84A" opacity=".9"/>' + "".join(f'<circle cx="{410 + i * 22}" cy="{176 + (i % 3) * 30}" r="9" fill="#3E8F33"/>' for i in range(6)) + '</g>'
+           f'<path d="M80 160H240M380 160H540" stroke="{BLUE}" stroke-width="3" opacity=".6"/>'
+           f'<g data-p="drops"><path d="M460 30C470 46 474 56 460 64C446 56 450 46 460 30Z" fill="{ORANGE}" {SW3}/></g>'
+           f'<g data-p="sun"><circle cx="310" cy="50" r="28" fill="{YEL}" {SW3}/></g>'
+           f'{label(160, 350, "pond water", size=22)}{label(460, 350, "+ fertiliser", size=22)}')
+    return svg(640, 370, out)
+
+
+FALL = [{"opacity": 0, "transform": "translateY(-30px)"}, {"opacity": 1, "transform": "translateY(0)", "offset": 0.3}, {"opacity": 1, "transform": "translateY(110px)", "offset": 0.9}, {"opacity": 0, "transform": "translateY(120px)"}]
+
+
+def mercury():
+    """parts c1–c4 (food chain steps: SHOW), m1–m4 (mercury dots, more each step: GROW)"""
+    out = ""
+    bird = lambda x, y: f'<g transform="translate({x} {y})"><ellipse rx="26" ry="16" fill="#fff" {SW3}/><circle cx="24" cy="-14" r="11" fill="#fff" {SW3}/><path d="M34-14l14 4-14 4Z" fill="{ORANGE}"/><path d="M-10-6l-24-18 30 8Z" fill="#D7DEEA" {SW3}/></g>'
+    pics = [f'<circle cx="0" cy="0" r="7" fill="{GREEN}"/><circle cx="18" cy="8" r="5" fill="{GREEN}"/><circle cx="-16" cy="10" r="6" fill="{GREEN}"/>', fish(0, 0, 0.6), fish(0, 0, 1.0), bird(0, 0)]
+    names = [("plankton", 1), ("small fish", 3), ("large fish", 7), ("fish-eating bird", 14)]
+    for i, (n, dots) in enumerate(names, 1):
+        x = 20 + (i - 1) * 155
+        out += (f'<g data-p="c{i}"><rect x="{x}" y="70" width="140" height="190" rx="18" fill="#fff" {SW3}/><g transform="translate({x + 70} 112)">{pics[i - 1]}</g>{label(x + 70, 290, n, size=20)}'
+                f'<g data-p="m{i}" data-o="50% 100%">' + "".join(f'<circle cx="{x + 24 + (d % 5) * 23}" cy="{240 - (d // 5) * 23}" r="9" fill="#8A94A6" stroke="{INK}" stroke-width="2"/>' for d in range(dots)) + '</g></g>')
+        if i < 4: out += f'<path d="M{x + 144} 160H{x + 151}" stroke="{INK}" stroke-width="5"/>'
+    out += label(320, 40, "mercury builds up along the food chain", size=22)
+    return svg(640, 310, out)
+
+
+LIBRARY.update({"levels": levels, "habitats": habitats, "choice_chamber": choice_chamber, "daisy_bars": daisy_bars, "adaptations": adaptations, "seed_vault": seed_vault,
+                "banyan": banyan, "fragments": fragments, "two_jars": two_jars, "mercury": mercury})
