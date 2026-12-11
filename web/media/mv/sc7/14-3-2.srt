@@ -1,0 +1,107 @@
+1
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
+
+2
+00:00:01,710 --> 00:00:02,640
+Stage 7 Science.
+
+3
+00:00:02,690 --> 00:00:03,990
+Lesson 14.3: Eclipses.
+
+4
+00:00:04,040 --> 00:00:09,960
+In this lesson, you will learn to explain solar and lunar eclipses, including umbra and penumbra.
+
+5
+00:00:10,010 --> 00:00:20,670
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:20,720 --> 00:00:23,720
+A torch shines like the Sun on a big ball, the Earth.
+
+7
+00:00:23,770 --> 00:00:27,240
+A small ball, the Moon, is moved into the space between them.
+
+8
+00:00:27,290 --> 00:00:29,840
+Predict: what will you see on the Earth ball?
+
+9
+00:00:29,890 --> 00:00:34,870
+Pause and decide.
+
+10
+00:00:34,920 --> 00:00:35,250
+Watch.
+
+11
+00:00:35,300 --> 00:00:39,980
+The Moon ball moves into a straight line between the torch and the Earth.
+
+12
+00:00:40,030 --> 00:00:43,660
+A small, dark shadow falls on one part of the Earth ball.
+
+13
+00:00:43,710 --> 00:00:46,090
+The rest is still lit.
+
+14
+00:00:46,140 --> 00:00:47,360
+Explain what you saw.
+
+15
+00:00:47,410 --> 00:00:57,350
+Light travels in straight lines, so the Moon blocks some of the light and casts a shadow on Earth.
+
+16
+00:00:57,400 --> 00:01:04,190
+People standing in the darkest part of the shadow would see a total solar eclipse; people nearby would see a partial one.
+
+17
+00:01:04,240 --> 00:01:08,200
+This is why a solar eclipse can only be seen from some places on Earth.
+
+18
+00:01:08,250 --> 00:01:15,310
+Pause and explain it in your own words.
+
+19
+00:01:15,360 --> 00:01:19,830
+Light travels in straight lines, so when an object blocks it, a shadow forms.
+
+20
+00:01:19,880 --> 00:01:29,750
+A solar eclipse happens when the Moon passes between the Sun and Earth, casting its shadow on Earth.
+
+21
+00:01:29,800 --> 00:01:34,840
+The darkest part of the shadow is the umbra; stand there, and you see a total eclipse.
+
+22
+00:01:34,890 --> 00:01:41,910
+In the lighter penumbra, you see a partial eclipse.
+
+23
+00:01:41,960 --> 00:01:47,180
+Never look directly at the Sun, even during an eclipse: it can permanently damage your eyes!
+
+24
+00:01:47,230 --> 00:01:56,390
+During a total eclipse, scientists can study the Sun's faint outer atmosphere, the corona.
+
+25
+00:01:56,440 --> 00:02:00,550
+A lunar eclipse happens when the Moon passes through Earth's shadow.
+
+26
+00:02:00,600 --> 00:02:03,560
+During a lunar eclipse, the Moon often looks red.
+
+27
+00:02:03,610 --> 00:02:19,590
+Earth's atmosphere bends some sunlight onto the Moon, and removes most of the blue light, leaving red light behind.

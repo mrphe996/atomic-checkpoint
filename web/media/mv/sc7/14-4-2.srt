@@ -1,0 +1,179 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:05,070
+Lesson 14.4: Developing models of space.
+
+4
+00:00:05,120 --> 00:00:12,510
+In this lesson, you will learn to describe how models of the Solar System and Universe developed as new evidence appeared.
+
+5
+00:00:12,560 --> 00:00:23,150
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,200 --> 00:00:27,750
+People once believed the Earth was flat, and at the centre of the Universe.
+
+7
+00:00:27,800 --> 00:00:33,940
+Around 100 CE, Ptolemy built a geocentric model, with Earth at the centre and everything orbiting it.
+
+8
+00:00:33,990 --> 00:00:37,330
+He also gave us longitude and latitude.
+
+9
+00:00:37,380 --> 00:00:42,280
+Ancient Chinese astronomers could predict solar eclipses around 2300 BCE.
+
+10
+00:00:42,330 --> 00:00:55,890
+Later, scientists in the Islamic world improved Ptolemy's ideas: in the 10th century, Al-Sijzi suggested that Earth rotates, and in 1261, al-Tusi listed 16 problems with Ptolemy's model.
+
+11
+00:00:55,940 --> 00:01:01,920
+Building on their work, Nicolaus Copernicus proposed a heliocentric model, with the Sun at the centre.
+
+12
+00:01:01,970 --> 00:01:06,890
+Earth's spin explains why the Sun and stars appear to rise and set.
+
+13
+00:01:06,940 --> 00:01:18,190
+Galileo's telescopes revealed moons orbiting Jupiter and phases of Venus: evidence that not everything orbits Earth.
+
+14
+00:01:18,240 --> 00:01:23,470
+But many people rejected the new model, choosing only the evidence that suited their opinion.
+
+15
+00:01:23,520 --> 00:01:28,590
+That's called bias.
+
+16
+00:01:28,640 --> 00:01:30,540
+Our understanding kept growing.
+
+17
+00:01:30,590 --> 00:01:34,730
+Isaac Newton's laws of gravity explained how planets stay in orbit.
+
+18
+00:01:34,780 --> 00:01:44,190
+William Herschel built better telescopes and found Uranus, while his sister Caroline discovered comets and created a catalogue system still used today.
+
+19
+00:01:44,240 --> 00:01:53,940
+In 1846, scientists used Newton's laws to predict a new planet, Neptune, and then found it!
+
+20
+00:01:53,990 --> 00:02:00,980
+Edwin Hubble showed that there are other galaxies beyond the Milky Way, and that the Universe is expanding.
+
+21
+00:02:01,030 --> 00:02:15,340
+Stephen Hawking showed that black holes give off radiation, and Jocelyn Bell Burnell discovered pulsars: spinning remains of stars that give off radio waves.
+
+22
+00:02:15,390 --> 00:02:19,160
+Old ideas are replaced or updated when new evidence comes along.
+
+23
+00:02:19,210 --> 00:02:24,890
+That's how science works: it's an ongoing adventure of discovery!
+
+24
+00:02:24,940 --> 00:02:28,530
+Scientists still test models of space with new evidence.
+
+25
+00:02:28,580 --> 00:02:30,420
+Here are four tools they use.
+
+26
+00:02:30,470 --> 00:02:40,200
+Space telescopes orbit above the atmosphere, so they can see very distant galaxies clearly and test ideas about how the Universe began.
+
+27
+00:02:40,250 --> 00:02:47,220
+Space probes travel to other planets and moons and send back close-up photographs and measurements.
+
+28
+00:02:47,270 --> 00:02:50,080
+Radio telescopes detect radio waves from space.
+
+29
+00:02:50,130 --> 00:02:54,130
+Jocelyn Bell Burnell used one to discover pulsars.
+
+30
+00:02:54,180 --> 00:03:01,800
+Satellites orbiting Earth measure the Sun, the Moon and our own planet, giving data that we can compare with our models.
+
+31
+00:03:01,850 --> 00:03:13,300
+Pause and decide: why did Galileo's view of moons orbiting Jupiter not fit the old Earth-centred model?
+
+32
+00:03:13,350 --> 00:03:14,970
+Now it is your turn to shine!
+
+33
+00:03:15,020 --> 00:03:19,590
+Pause the video after each question and try to answer it first.
+
+34
+00:03:19,640 --> 00:03:23,150
+Question 1: What keeps the planets in orbit around the Sun?
+
+35
+00:03:23,200 --> 00:03:28,400
+Pause the video now.
+
+36
+00:03:28,450 --> 00:03:32,840
+Answer: The Sun's gravity, balanced by each planet's speed.
+
+37
+00:03:32,890 --> 00:03:36,410
+Question 2: How long does Earth take to orbit the Sun once?
+
+38
+00:03:36,460 --> 00:03:41,670
+Pause the video now.
+
+39
+00:03:41,720 --> 00:03:45,610
+Answer: About 365.25 days, one year.
+
+40
+00:03:45,660 --> 00:03:48,100
+Question 3: When do spring tides happen?
+
+41
+00:03:48,150 --> 00:03:53,340
+Pause the video now.
+
+42
+00:03:53,390 --> 00:03:56,710
+Answer: When the Sun and Moon are in line.
+
+43
+00:03:56,760 --> 00:03:59,700
+Question 4: What happens during a lunar eclipse?
+
+44
+00:03:59,750 --> 00:04:04,950
+Pause the video now.
+
+45
+00:04:05,000 --> 00:04:13,670
+Answer: The Moon passes through Earth's shadow.

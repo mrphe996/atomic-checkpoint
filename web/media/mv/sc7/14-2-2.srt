@@ -1,0 +1,95 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:04,500
+Lesson 14.2: Gravity and tides.
+
+4
+00:00:04,550 --> 00:00:11,780
+In this lesson, you will learn to explain tides, including spring and neap tides, using the gravity of the Moon and Sun.
+
+5
+00:00:11,830 --> 00:00:22,380
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,430 --> 00:00:25,750
+At the beach, the sea level rises and falls during the day.
+
+7
+00:00:25,800 --> 00:00:26,660
+These are tides.
+
+8
+00:00:26,710 --> 00:00:33,240
+The Moon orbits Earth because of Earth's gravity, but the Moon's gravity also pulls on Earth, including its oceans.
+
+9
+00:00:33,290 --> 00:00:40,490
+The ocean on the side facing the Moon bulges towards it.
+
+10
+00:00:40,540 --> 00:00:48,230
+There's also a bulge on the opposite side, because Earth's rotation makes the ocean fly outwards, like water swinging in a glass.
+
+11
+00:00:48,280 --> 00:01:00,510
+As Earth turns once every 24 hours, each place passes through two bulges, giving two high tides and two low tides each day.
+
+12
+00:01:00,560 --> 00:01:05,800
+A tide gauge in a harbour records the height of the sea every few hours for one day.
+
+13
+00:01:05,850 --> 00:01:13,730
+The sea rises to a high tide just after 6 in the morning, falls to a low tide around midday, then rises again.
+
+14
+00:01:13,780 --> 00:01:21,930
+The time from one high tide to the next is about 12 and a half hours.
+
+15
+00:01:21,980 --> 00:01:27,490
+Pause and decide: what is the difference in height between high tide and low tide on this day?
+
+16
+00:01:27,540 --> 00:01:34,230
+This is called the tidal range.
+
+17
+00:01:34,280 --> 00:01:44,190
+The Sun's gravity affects tides too, but less than the Moon's, because the Sun is so much further away.
+
+18
+00:01:44,240 --> 00:01:50,860
+When the Sun and Moon are in line, their pulls combine, giving very high and very low tides called spring tides.
+
+19
+00:01:50,910 --> 00:01:56,140
+They happen twice every 28 days, the time the Moon takes to orbit Earth.
+
+20
+00:01:56,190 --> 00:02:03,660
+When the Moon is at right angles to the Sun, their pulls partly cancel out, so the difference between high and low tide is smaller.
+
+21
+00:02:03,710 --> 00:02:08,920
+These are neap tides.
+
+22
+00:02:08,970 --> 00:02:09,680
+Tides matter!
+
+23
+00:02:09,730 --> 00:02:14,480
+Huge ships can only enter some ports at high tide, so every port has a tide table.
+
+24
+00:02:14,530 --> 00:02:32,670
+And with sea levels rising due to climate change, people in coastal areas need to know when very high tides are coming, to protect their homes from flooding.

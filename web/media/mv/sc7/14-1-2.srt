@@ -1,0 +1,227 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 7 Science.
+
+3
+00:00:02,650 --> 00:00:04,410
+Lesson 14.1: The Solar System.
+
+4
+00:00:04,460 --> 00:00:14,180
+In this lesson, you will learn to describe the Solar System, how planets stay in orbit, days, years and seasons, and how stars and planets form from dust and gas.
+
+5
+00:00:14,230 --> 00:00:24,700
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,750 --> 00:00:27,320
+Welcome to Unit 14: Earth and Beyond.
+
+7
+00:00:27,370 --> 00:00:36,300
+Have you ever looked up at the night sky and wondered how far away the stars are, or how our Solar System formed?
+
+8
+00:00:36,350 --> 00:00:41,400
+Rockets carry satellites and probes into space to help astronomers answer these questions.
+
+9
+00:00:41,450 --> 00:00:45,970
+Let's explore the Earth and what lies beyond it.
+
+10
+00:00:46,020 --> 00:00:51,750
+Our Solar System is the Sun, the planets and their moons, and everything else that orbits the Sun.
+
+11
+00:00:51,800 --> 00:00:56,470
+The four inner planets, Mercury, Venus, Earth and Mars, are made mainly of rock.
+
+12
+00:00:56,520 --> 00:01:05,260
+They're separated from the outer planets by the asteroid belt: countless pieces of rock, from pebbles to rocks many kilometres wide.
+
+13
+00:01:05,310 --> 00:01:12,840
+The four outer planets, Jupiter, Saturn, Uranus and Neptune, are gas giants, made of substances like hydrogen, helium and methane.
+
+14
+00:01:12,890 --> 00:01:20,670
+The name 'solar system' comes from 'sol', the Latin word for Sun.
+
+15
+00:01:20,720 --> 00:01:24,310
+Our Sun is a star: a giant sphere of very hot, glowing gas.
+
+16
+00:01:24,360 --> 00:01:27,510
+Stars aren't star-shaped; they're round, like balls.
+
+17
+00:01:27,560 --> 00:01:31,150
+A planet is a large ball of rock or gas that orbits a star.
+
+18
+00:01:31,200 --> 00:01:36,710
+Planets move around the Sun in stretched circles called elliptical orbits.
+
+19
+00:01:36,760 --> 00:01:39,430
+Planets don't give off their own light or heat.
+
+20
+00:01:39,480 --> 00:01:42,330
+We see them shining because they reflect sunlight.
+
+21
+00:01:42,380 --> 00:01:51,520
+On a clear night, you can see Venus, Mars and Jupiter without a telescope!
+
+22
+00:01:51,570 --> 00:01:56,480
+These are the times the first five planets take to orbit the Sun once, in Earth days.
+
+23
+00:01:56,530 --> 00:02:00,330
+The values come from NASA's planetary fact sheet.
+
+24
+00:02:00,380 --> 00:02:03,430
+Mercury, closest to the Sun, takes only 88 days.
+
+25
+00:02:03,480 --> 00:02:05,790
+Earth takes 365 days.
+
+26
+00:02:05,840 --> 00:02:10,650
+Jupiter takes 4331 days: almost 12 Earth years!
+
+27
+00:02:10,700 --> 00:02:21,690
+Pause and decide: what is the pattern between a planet's distance from the Sun and the length of its year?
+
+28
+00:02:21,740 --> 00:02:26,760
+The Solar System is like a giant merry-go-round, with planets racing around the Sun.
+
+29
+00:02:26,810 --> 00:02:28,270
+What holds them in place?
+
+30
+00:02:28,320 --> 00:02:35,850
+The Sun has more than 99 percent of all the mass in the Solar System, so its gravitational force is enormous.
+
+31
+00:02:35,900 --> 00:02:40,140
+A planet stays in orbit because of a balance between gravity and its speed.
+
+32
+00:02:40,190 --> 00:02:43,060
+If it moved too slowly, it would fall into the Sun.
+
+33
+00:02:43,110 --> 00:02:45,400
+Too fast, and it would escape into space.
+
+34
+00:02:45,450 --> 00:02:55,510
+You can model this with marbles rolling on a cloth stretched over a hoop, with a heavy ball in the middle.
+
+35
+00:02:55,560 --> 00:02:58,610
+All the planets except Mercury and Venus have moons.
+
+36
+00:02:58,660 --> 00:03:06,230
+Anything that orbits a planet is a satellite: a moon is a natural satellite, and spacecraft we launch are artificial satellites.
+
+37
+00:03:06,280 --> 00:03:10,210
+Saturn has the most known moons, and astronomers keep finding more.
+
+38
+00:03:10,260 --> 00:03:14,430
+Its largest, Titan, is bigger than the planet Mercury!
+
+39
+00:03:14,480 --> 00:03:16,520
+Each planet spins on its own axis.
+
+40
+00:03:16,570 --> 00:03:20,100
+One complete spin, or rotation, is one day on that planet.
+
+41
+00:03:20,150 --> 00:03:23,670
+One complete orbit, or revolution, of the Sun is one year.
+
+42
+00:03:23,720 --> 00:03:32,470
+Earth rotates once in 24 hours, and orbits the Sun in 365 and a quarter days.
+
+43
+00:03:32,520 --> 00:03:33,790
+Earth's axis is tilted.
+
+44
+00:03:33,840 --> 00:03:40,840
+As we orbit the Sun, our part of the Earth points towards the Sun for part of the year, and away from it for another part.
+
+45
+00:03:40,890 --> 00:03:47,240
+This gives us the seasons.
+
+46
+00:03:47,290 --> 00:03:49,080
+How do stars and planets form?
+
+47
+00:03:49,130 --> 00:03:53,000
+It starts with a nebula: a giant cloud of gas and dust in space.
+
+48
+00:03:53,050 --> 00:03:57,900
+Gravity pulls the gas and dust towards the centre, and the cloud starts to spin.
+
+49
+00:03:57,950 --> 00:04:00,230
+It speeds up and flattens into a disk.
+
+50
+00:04:00,280 --> 00:04:07,970
+As more material falls to the centre, it gets denser and hotter, forming a ball of hot gas called a protostar.
+
+51
+00:04:08,020 --> 00:04:12,470
+If the temperature gets high enough, atoms fuse together into larger atoms.
+
+52
+00:04:12,520 --> 00:04:16,500
+This is nuclear fusion, and it releases enormous amounts of energy.
+
+53
+00:04:16,550 --> 00:04:18,400
+A star is born!
+
+54
+00:04:18,450 --> 00:04:22,480
+The leftover dust and gas orbiting the star cool and clump together.
+
+55
+00:04:22,530 --> 00:04:27,830
+The clumps collide, grow, and their gravity pulls in even more material, forming planets.
+
+56
+00:04:27,880 --> 00:04:32,940
+Rocky planets form close to the star, and gas giants further away, where it's colder.
+
+57
+00:04:32,990 --> 00:04:45,590
+Our Solar System formed this way about 4.6 billion years ago.
