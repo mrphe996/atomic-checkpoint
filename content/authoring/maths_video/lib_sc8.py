@@ -5,6 +5,7 @@ the parts that move or appear later carry data-p (data-o = turning point), anima
 A data-p element never carries its own transform attribute: it is wrapped in a <g> instead.
 tools/lib_preview.py renders every drawing in LIBRARY to web/library/anim/sc8/ for browsing."""
 from maths_video.art_body import svg, label, INK, RED, BLUE, YEL, GREEN, SW
+# web/art1.js gives every element in .art transform-box:fill-box: a transform attribute that rotates or scales needs style="transform-box:view-box"
 
 ORANGE, BROWN, CREAM, PINK, GREY, PALE = "#F28C28", "#B9773C", "#F6DFA6", "#F7B2AC", "#8A94A6", "#EEF2F8"
 SW3 = f'stroke="{INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"'
@@ -178,7 +179,7 @@ FUEL = [{"opacity": 0, "transform": "translate(-60px,-60px)"}, {"opacity": 1, "t
 def energy_curves():
     """parts sugar, starch (curves, DRAW them), ls, lt (their labels), fat (the 'extra → stored as fat' note)"""
     out = (f'<path d="M70 30V300H580" fill="none" {SW}/><path d="M62 42L70 26L78 42M568 292L584 300L568 308" fill="none" {SW3}/>'
-           f'<text x="34" y="165" font-size="22" text-anchor="middle" transform="rotate(-90 30 165)">energy in the blood</text>{label(576, 336, "time after eating", size=22, anchor="end")}'
+           f'<text x="34" y="165" font-size="22" text-anchor="middle" style="transform-box:view-box" transform="rotate(-90 30 165)">energy in the blood</text>{label(576, 336, "time after eating", size=22, anchor="end")}'
            f'<path data-p="sugar" d="M72 296C110 296 120 70 160 70C200 70 210 280 260 290C300 296 400 298 576 298" fill="none" stroke="{RED}" stroke-width="7" stroke-linecap="round"/>'
            f'<path data-p="starch" d="M72 296C140 296 180 170 260 160C340 152 420 160 470 200C510 232 540 262 576 270" fill="none" stroke="{BLUE}" stroke-width="7" stroke-linecap="round"/>'
            f'<g data-p="ls"><rect x="168" y="46" width="212" height="42" rx="21" fill="{RED}"/>{label(274, 75, "sugar: fast, short", size=22, fill="#fff")}</g>'
@@ -273,7 +274,7 @@ def vitamins():
             + "".join(f'<rect x="{-42 + i * 17}" y="-14" width="15" height="24" rx="5" fill="#fff" {SW3}/>' for i in range(5)) + '</g>')
     bone = (f'<g transform="translate(510 170)"><path d="M-40-6H40" stroke="{INK}" stroke-width="22" stroke-linecap="round"/><path d="M-40-6H40" stroke="#FFF7E8" stroke-width="15" stroke-linecap="round"/>'
             f'<circle cx="-44" cy="-14" r="10" fill="#FFF7E8" {SW3}/><circle cx="-44" cy="2" r="10" fill="#FFF7E8" {SW3}/><circle cx="44" cy="-14" r="10" fill="#FFF7E8" {SW3}/><circle cx="44" cy="2" r="10" fill="#FFF7E8" {SW3}/></g>')
-    sun = (f'<g data-p="sun"><g transform="translate(640 66)"><g data-p="rays">' + "".join(f'<path d="M0-34V-46" transform="rotate({a})" stroke="#E8B400" stroke-width="6" stroke-linecap="round"/>' for a in range(0, 360, 45))
+    sun = (f'<g data-p="sun"><g transform="translate(640 66)"><g data-p="rays">' + "".join(f'<path d="M0-34V-46" style="transform-box:view-box" transform="rotate({a})" stroke="#E8B400" stroke-width="6" stroke-linecap="round"/>' for a in range(0, 360, 45))
            + f'</g><circle r="24" fill="{YEL}" {SW3}/></g></g>')
     out = card("a", 0, "A", ORANGE, "carrots, spinach", "eyes and skin", eye)
     out += card("c", 210, "C", YEL, "oranges, papaya", "gums, healing", gums)
@@ -664,7 +665,7 @@ def exchange():
 
 def mito_cell():
     """parts m1 m2 m3 (mitochondria: GLOW), glu (glucose in), o2 (oxygen in)"""
-    m = lambda x, y, r, p: f'<g data-p="{p}"><g transform="translate({x} {y}) rotate({r})"><ellipse rx="44" ry="20" fill="#F7B2AC" {SW3}/><path d="M-30 0q8-12 16 0t16 0 16 0" fill="none" stroke="#C0605A" stroke-width="3"/></g></g>'
+    m = lambda x, y, r, p: f'<g data-p="{p}"><g style="transform-box:view-box" transform="translate({x} {y}) rotate({r})"><ellipse rx="44" ry="20" fill="#F7B2AC" {SW3}/><path d="M-30 0q8-12 16 0t16 0 16 0" fill="none" stroke="#C0605A" stroke-width="3"/></g></g>'
     out = (f'<ellipse cx="300" cy="200" rx="250" ry="160" fill="#EEF7E8" {SW}/><circle cx="300" cy="200" r="46" fill="#B7CDF7" {SW3}/>'
            + m(170, 130, 20, "m1") + m(420, 140, -25, "m2") + m(300, 310, 5, "m3")
            + f'<g data-p="glu"><rect x="10" y="40" width="140" height="40" rx="20" fill="{YEL}" {SW3}/>{label(80, 67, "glucose", size=20)}</g>'
@@ -1108,7 +1109,7 @@ def kno3_curve():
     Y = lambda m: 320 - m * 2.2   # 0–120 g
     out = (f'<path d="M80 30V320H620" fill="none" {SW}/>' + "".join(f'<path d="M{X(t)} 320v8" {SW3}/>{label(X(t), 350, t, size=18)}' for t in (0, 20, 40, 60))
            + "".join(f'<path d="M72 {Y(m)}h8" {SW3}/>{label(66, Y(m) + 6, m, size=18, anchor="end")}' for m in (0, 40, 80, 120))
-           + f'{label(350, 380, "temperature (°C)", size=20)}<text x="22" y="175" font-size="20" text-anchor="middle" transform="rotate(-90 22 175)">mass dissolved in 100 g water (g)</text>'
+           + f'{label(350, 380, "temperature (°C)", size=20)}<text x="22" y="175" font-size="20" text-anchor="middle" style="transform-box:view-box" transform="rotate(-90 22 175)">mass dissolved in 100 g water (g)</text>'
            f'<path data-p="curve" d="M{X(0)} {Y(13)}C{X(20)} {Y(26)} {X(40)} {Y(50)} {X(60)} {Y(110)}" fill="none" stroke="{RED}" stroke-width="6" stroke-linecap="round"/>'
            f'<g data-p="p20"><circle cx="{X(20)}" cy="{Y(32)}" r="9" fill="{BLUE}" {SW3}/>{label(X(20) + 16, Y(32) + 34, "20 °C: 32 g", size=21, anchor="start")}</g>'
            f'<g data-p="p60"><circle cx="{X(60)}" cy="{Y(110)}" r="9" fill="{BLUE}" {SW3}/>{label(X(60) - 14, Y(110) - 14, "60 °C: 110 g", size=21, anchor="end")}</g>')
@@ -1186,7 +1187,7 @@ def h2_graph():
     Y = lambda v: 320 - v * 3    # cm³ 0–90
     out = (f'<path d="M90 30V320H620" fill="none" {SW}/>' + "".join(f'<path d="M{X(t)} 320v8" {SW3}/>{label(X(t), 350, t, size=18)}' for t in range(6))
            + "".join(f'<path d="M82 {Y(v)}h8" {SW3}/>{label(76, Y(v) + 6, v, size=18, anchor="end")}' for v in (0, 20, 40, 60, 80))
-           + f'{label(355, 384, "time (minutes)", size=20)}<text x="24" y="175" font-size="20" text-anchor="middle" transform="rotate(-90 24 175)">hydrogen (cm³)</text>'
+           + f'{label(355, 384, "time (minutes)", size=20)}<text x="24" y="175" font-size="20" text-anchor="middle" style="transform-box:view-box" transform="rotate(-90 24 175)">hydrogen (cm³)</text>'
            f'<path data-p="ca" d="M{X(0)} {Y(0)}C{X(0.6)} {Y(60)} {X(1.5)} {Y(80)} {X(5)} {Y(80)}" fill="none" stroke="{ORANGE}" stroke-width="6" stroke-linecap="round"/>'
            f'<path data-p="mg" d="M{X(0)} {Y(0)}L{X(5)} {Y(0.8)}" fill="none" stroke="{BLUE}" stroke-width="6" stroke-linecap="round"/>'
            f'<g data-p="lca">{label(X(3.2), Y(80) - 16, "calcium: levels off at about 80 cm³", size=20)}</g><g data-p="lmg">{label(X(3.2), Y(0) - 18, "magnesium: less than 1 cm³", size=20, fill=BLUE)}</g>')
@@ -1260,7 +1261,7 @@ def energy_profile(kind="exo"):
     col = ORANGE if kind == "exo" else BLUE
     word = "energy released" if kind == "exo" else "energy taken in"
     tip = f'<path d="M290 {py - 16 if kind == "exo" else py + 16}l-14 {-16 if kind == "exo" else 16}h28Z" fill="{col}"/>' if False else ""
-    out = (f'<path d="M50 30V330H540" fill="none" {SW}/><text x="26" y="180" font-size="20" text-anchor="middle" transform="rotate(-90 26 180)">energy</text>'
+    out = (f'<path d="M50 30V330H540" fill="none" {SW}/><text x="26" y="180" font-size="20" text-anchor="middle" style="transform-box:view-box" transform="rotate(-90 26 180)">energy</text>'
            f'<g data-p="r"><path d="M80 {ry}H220" stroke="{INK}" stroke-width="8"/>{label(150, ry - 16, "reactants", size=21)}</g>'
            f'<g data-p="p"><path d="M360 {py}H500" stroke="{INK}" stroke-width="8"/>{label(430, py - 16, "products", size=21)}</g>'
            f'<g data-p="arr"><path d="M290 {ry}V{py - 22 if kind == "exo" else py + 22}" stroke="{col}" stroke-width="8"/>'
@@ -1330,7 +1331,7 @@ def dtg(xmax, ymax, xstep, ystep, xl, yl, lines, w=640, h=400, marks=()):
     d = 0
     while d <= ymax + 1e-9:
         out += f'<path d="M{x0 - 8} {Y(d)}h8" {SW3}/>{label(x0 - 12, Y(d) + 6, f"{d:g}", size=17, anchor="end")}'; d += ystep
-    out += f'{label((x0 + x1) / 2, h - 8, xl, size=19)}<text x="22" y="{(y0 + y1) / 2}" font-size="19" text-anchor="middle" transform="rotate(-90 22 {(y0 + y1) / 2})">{yl}</text>'
+    out += f'{label((x0 + x1) / 2, h - 8, xl, size=19)}<text x="22" y="{(y0 + y1) / 2}" font-size="19" text-anchor="middle" style="transform-box:view-box" transform="rotate(-90 22 {(y0 + y1) / 2})">{yl}</text>'
     for p, pts, c in lines:
         out += f'<path data-p="{p}" d="M' + " L".join(f"{X(a):.1f} {Y(b):.1f}" for a, b in pts) + f'" fill="none" stroke="{c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
     for p, a, b, txt in marks:
@@ -1490,7 +1491,7 @@ def clips_graph():
     X = lambda t: 90 + t * 8; Y = lambda c: 330 - c * 15
     out = (f'<path d="M90 20V330H600" fill="none" {SW}/>' + "".join(f'<path d="M{X(t)} 330v8" {SW3}/>{label(X(t), 360, t, size=17)}' for t in range(0, 61, 10))
            + "".join(f'<path d="M82 {Y(c)}h8" {SW3}/>{label(76, Y(c) + 6, c, size=17, anchor="end")}' for c in range(0, 21, 4))
-           + f'{label(345, 392, "number of turns", size=19)}<text x="26" y="175" font-size="19" text-anchor="middle" transform="rotate(-90 26 175)">paper clips</text>'
+           + f'{label(345, 392, "number of turns", size=19)}<text x="26" y="175" font-size="19" text-anchor="middle" style="transform-box:view-box" transform="rotate(-90 26 175)">paper clips</text>'
            f'<path data-p="ln" d="M{X(0)} {Y(0)}L{X(60)} {Y(18)}" stroke="{GREY}" stroke-width="4" stroke-dasharray="10 8"/>'
            + "".join(f'<circle data-p="p{i}" cx="{X(t)}" cy="{Y(c)}" r="10" fill="{BLUE}" {SW3}/>' for i, (t, c) in enumerate(((10, 3), (20, 6), (30, 9)), 1))
            + f'<g data-p="p6"><circle cx="{X(60)}" cy="{Y(18)}" r="12" fill="{YEL}" {SW3}/>{label(X(60) - 18, Y(18) + 6, "60 turns: ?", size=19, anchor="end")}</g>')
@@ -1578,7 +1579,7 @@ def climate_graph():
     X = lambda m: 90 + m * 44; Y = lambda t: 320 - t * 12
     out = (f'<path d="M80 30V320H620" fill="none" {SW}/>' + "".join(f'{label(X(m), 346, "JFMAMJJASOND"[m], size=18)}' for m in range(12))
            + "".join(f'<path d="M72 {Y(t)}h8" {SW3}/>{label(66, Y(t) + 6, t, size=17, anchor="end")}' for t in (0, 5, 10, 15, 20))
-           + f'<text x="24" y="175" font-size="19" text-anchor="middle" transform="rotate(-90 24 175)">average temperature (°C)</text>'
+           + f'<text x="24" y="175" font-size="19" text-anchor="middle" style="transform-box:view-box" transform="rotate(-90 24 175)">average temperature (°C)</text>'
            f'<path data-p="ln" d="M' + " L".join(f"{X(m)} {Y(t)}" for m, t in enumerate(T)) + f'" fill="none" stroke="{RED}" stroke-width="6" stroke-linejoin="round"/>'
            f'<g data-p="pts">' + "".join(f'<circle cx="{X(m)}" cy="{Y(t)}" r="7" fill="#fff" {SW3}/>' for m, t in enumerate(T)) + '</g>'
            f'<g data-p="jan">{label(X(0) + 14, Y(4) + 30, "4 °C", size=21, anchor="start", fill=BLUE)}</g><g data-p="jul">{label(X(7), Y(19) - 20, "19 °C", size=21, fill=RED)}</g>')
@@ -1590,7 +1591,7 @@ def torches():
     grid = "".join(f'<path d="M{x} 300V380" stroke="#D5DBE5" stroke-width="2"/>' for x in range(40, 621, 20)) + "".join(f'<path d="M40 {y}H620" stroke="#D5DBE5" stroke-width="2"/>' for y in range(300, 381, 20))
     out = (f'<rect x="40" y="300" width="580" height="80" fill="#fff"/>{grid}'
            f'<rect x="150" y="40" width="40" height="90" rx="8" fill="{GREY}" {SW3}/>'
-           f'<g transform="rotate(-38 450 90)"><rect x="430" y="40" width="40" height="90" rx="8" fill="{GREY}" {SW3}/></g>'
+           f'<path d="M403 63L435 38L490 109L459 134Z" fill="{GREY}" {SW3}/>'
            f'<g data-p="b1"><path d="M152 130L130 340H210L188 130Z" fill="{YEL}" opacity=".45"/><ellipse cx="170" cy="340" rx="42" ry="16" fill="{YEL}"/></g>'
            f'<g data-p="b2"><path d="M490 122L380 340H600L520 104Z" fill="{YEL}" opacity=".22"/><ellipse cx="490" cy="340" rx="112" ry="22" fill="{YEL}" opacity=".5"/></g>'
            f'<g data-p="l1">{label(170, 410, "small, bright", size=21)}</g><g data-p="l2">{label(490, 410, "large, dim", size=21)}</g>')
@@ -1613,7 +1614,7 @@ def co2_curve():
     pts = [(1958, 315), (1960, 317), (1970, 325), (1980, 339), (1990, 354), (2000, 369), (2010, 389), (2020, 414), (2024, 422)]
     out = (f'<path d="M90 30V330H620" fill="none" {SW}/>' + "".join(f'<path d="M{X(y)} 330v8" {SW3}/>{label(X(y), 358, y, size=17)}' for y in (1960, 1980, 2000, 2020))
            + "".join(f'<path d="M82 {Y(c)}h8" {SW3}/>{label(76, Y(c) + 6, c, size=17, anchor="end")}' for c in (300, 340, 380, 420))
-           + f'<text x="24" y="180" font-size="19" text-anchor="middle" transform="rotate(-90 24 180)">CO₂ (ppm)</text>'
+           + f'<text x="24" y="180" font-size="19" text-anchor="middle" style="transform-box:view-box" transform="rotate(-90 24 180)">CO₂ (ppm)</text>'
            f'<path data-p="ln" d="M' + " L".join(f"{X(a)} {Y(b):.0f}" for a, b in pts) + f'" fill="none" stroke="{RED}" stroke-width="6" stroke-linejoin="round"/>'
            + "".join(f'<g data-p="{p}"><circle cx="{X(a)}" cy="{Y(b):.0f}" r="9" fill="#fff" {SW3}/>{label(X(a) + (16 if a < 2020 else -16), Y(b) + (30 if a == 1990 else -14), b, size=20, anchor="start" if a < 2020 else "end")}</g>'
                      for p, a, b in (("d60", 1960, 317), ("d90", 1990, 354), ("d20", 2020, 414))))
@@ -1631,8 +1632,8 @@ def jars_lamp():
            f'<g data-p="glow"><path d="M270 80L60 150H540L330 80Z" fill="{YEL}" opacity=".35"/></g>'
            + jar(70, "co", False) + jar(370, "cl", True)
            + f'{label(150, 400, "open", size=21)}{label(450, 400, "clear lid", size=21)}'
-           f'<g data-p="vo">{label(150, 130, "26 °C", size=23, fill=BLUE)}</g><g data-p="vl">{label(450, 126, "33 °C", size=23, fill=RED)}</g>')
-    return svg(600, 420, out)
+           f'<g data-p="vo">{label(150, 438, "26 °C", size=23, fill=BLUE)}</g><g data-p="vl">{label(450, 438, "33 °C", size=23, fill=RED)}</g>')
+    return svg(600, 450, out)
 
 
 def greenhouse():

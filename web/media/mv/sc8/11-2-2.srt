@@ -1,0 +1,91 @@
+1
+00:00:07,800 --> 00:00:15,170
+The Danish scientist Hans Christian Ørsted noticed that a compass needle moved whenever he switched on an electric current.
+
+2
+00:00:15,220 --> 00:00:17,280
+Electricity and magnetism interact!
+
+3
+00:00:17,330 --> 00:00:24,890
+Any wire carrying a current has a magnetic field around it.
+
+4
+00:00:24,940 --> 00:00:30,690
+Wind insulated wire into a coil around an iron nail, and connect it to a cell and a switch.
+
+5
+00:00:30,740 --> 00:00:37,980
+Close the switch: current flows, the coil becomes a magnet, the iron core is magnetised, and it picks up steel paper clips.
+
+6
+00:00:38,030 --> 00:00:40,460
+This is an electromagnet.
+
+7
+00:00:40,510 --> 00:00:45,340
+Open the switch: the current stops, the magnetism disappears, and the clips drop.
+
+8
+00:00:45,390 --> 00:00:53,850
+That's what makes electromagnets so useful: we can switch them on and off.
+
+9
+00:00:53,900 --> 00:00:58,910
+But don't leave the current on too long, as the wire can get hot.
+
+10
+00:00:58,960 --> 00:01:01,430
+How can we make an electromagnet stronger?
+
+11
+00:01:01,480 --> 00:01:03,460
+First, add more turns to the coil.
+
+12
+00:01:03,510 --> 00:01:07,150
+Each turn adds to the overall magnetic field.
+
+13
+00:01:07,200 --> 00:01:12,390
+Second, increase the current flowing through the coil, for example by adding more cells.
+
+14
+00:01:12,440 --> 00:01:16,180
+The bigger the current, the stronger the field.
+
+15
+00:01:16,230 --> 00:01:21,190
+Third, use an iron or steel core, which concentrates the magnetic field lines.
+
+16
+00:01:21,240 --> 00:01:26,780
+To test a factor fairly,
+
+17
+00:01:26,830 --> 00:01:39,990
+change only one at a time: for example, count the paper clips picked up with 10, 20 and 30 turns, keeping the current and core the same.
+
+18
+00:01:40,040 --> 00:01:44,710
+A class makes an electromagnet with an iron nail, using the same cell each time.
+
+19
+00:01:44,760 --> 00:01:53,240
+They count how many paper clips it picks up with different numbers of turns.
+
+20
+00:01:53,290 --> 00:01:55,760
+With 10 turns it picks up 3 clips.
+
+21
+00:01:55,810 --> 00:02:00,450
+With 20 turns it picks up 6, and with 30 turns, 9.
+
+22
+00:02:00,500 --> 00:02:08,810
+The points rise in an almost straight line: more turns, more paper clips.
+
+23
+00:02:08,860 --> 00:02:24,190
+Pause and decide: what is the independent variable, and how many clips would you expect with 60 turns?

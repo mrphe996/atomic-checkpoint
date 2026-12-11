@@ -1,0 +1,147 @@
+1
+00:00:07,800 --> 00:00:09,850
+Welcome to Unit 11: Magnetism.
+
+2
+00:00:09,900 --> 00:00:17,500
+Maglev trains have no wheels: powerful magnets lift them above the track and push them forward.
+
+3
+00:00:17,550 --> 00:00:22,490
+They use less energy than electric trains and emit far less carbon than diesel ones.
+
+4
+00:00:22,540 --> 00:00:27,370
+How else can magnets help us live more sustainably?
+
+5
+00:00:27,420 --> 00:00:30,110
+Every magnet has a North pole and a South pole.
+
+6
+00:00:30,160 --> 00:00:38,310
+Bring two magnets together: unlike poles attract, and like poles repel.
+
+7
+00:00:38,360 --> 00:00:44,410
+Materials attracted to magnets are magnetic materials: iron, nickel, cobalt and steel.
+
+8
+00:00:44,460 --> 00:00:53,160
+Wood, plastic, glass, and even metals like copper and aluminium are non-magnetic.
+
+9
+00:00:53,210 --> 00:00:59,740
+Permanent magnets keep their magnetism, although heating, hammering or dropping them can destroy it.
+
+10
+00:00:59,790 --> 00:01:05,810
+Temporary magnets, made of soft iron, are magnetic only while in a magnetic field.
+
+11
+00:01:05,860 --> 00:01:13,350
+And electromagnets can be switched on and off.
+
+12
+00:01:13,400 --> 00:01:21,040
+A strong magnet is lowered over five objects: an iron nail, a steel paper clip, a copper coin, an aluminium can and a plastic spoon.
+
+13
+00:01:21,090 --> 00:01:23,950
+Predict: which objects will jump up to the magnet?
+
+14
+00:01:24,000 --> 00:01:28,990
+Pause and decide.
+
+15
+00:01:29,040 --> 00:01:29,390
+Watch.
+
+16
+00:01:29,440 --> 00:01:32,680
+The magnet moves slowly down towards the objects.
+
+17
+00:01:32,730 --> 00:01:37,180
+Only the iron nail and the steel paper clip jump up.
+
+18
+00:01:37,230 --> 00:01:42,210
+The copper coin, the aluminium can and the plastic spoon stay on the table.
+
+19
+00:01:42,260 --> 00:01:43,450
+Explain what you saw.
+
+20
+00:01:43,500 --> 00:01:47,570
+Only magnetic materials are attracted: iron, steel, nickel and cobalt.
+
+21
+00:01:47,620 --> 00:01:53,110
+Copper and aluminium are metals, but they are not magnetic, and plastic is not a metal at all.
+
+22
+00:01:53,160 --> 00:01:55,990
+So 'all metals are magnetic' is a common mistake.
+
+23
+00:01:56,040 --> 00:02:03,190
+Pause and explain it in your own words.
+
+24
+00:02:03,240 --> 00:02:08,400
+Around every magnet is an invisible region where its force acts: the magnetic field.
+
+25
+00:02:08,450 --> 00:02:14,500
+Sprinkle iron filings around a bar magnet, and they line up along the field lines.
+
+26
+00:02:14,550 --> 00:02:24,830
+The lines go from the North pole to the South pole, and they're closest together at the poles, where the field is strongest.
+
+27
+00:02:24,880 --> 00:02:27,530
+The field gets weaker further from the magnet.
+
+28
+00:02:27,580 --> 00:02:34,440
+Move a magnet towards a paper clip, and at a certain distance the force becomes strong enough to pull the clip across.
+
+29
+00:02:34,490 --> 00:02:37,430
+Magnetic force acts at a distance!
+
+30
+00:02:37,480 --> 00:02:40,450
+When two magnets come close, their fields interact.
+
+31
+00:02:40,500 --> 00:02:44,660
+Opposite poles: the field lines join up, and the magnets pull together.
+
+32
+00:02:44,710 --> 00:02:48,330
+Like poles: the field lines push apart, and the magnets repel.
+
+33
+00:02:48,380 --> 00:02:53,790
+Between them is a neutral point, where the forces cancel out.
+
+34
+00:02:53,840 --> 00:02:59,610
+Earth has a magnetic field too, shaped like a bar magnet's, although there's no real magnet inside!
+
+35
+00:02:59,660 --> 00:03:05,710
+Moving molten metal in the outer core creates electric currents that produce the field.
+
+36
+00:03:05,760 --> 00:03:14,470
+Earth's field makes compass needles point north, helps birds navigate, and protects us from fast charged particles from the Sun.
+
+37
+00:03:14,520 --> 00:03:28,230
+Its magnetic poles aren't quite at the geographic poles, so maps show the difference.
