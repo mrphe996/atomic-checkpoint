@@ -1,51 +1,71 @@
 1
-00:00:07,800 --> 00:00:12,680
-Look around your class: unless there are identical twins, everyone looks different.
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
 
 2
-00:00:12,730 --> 00:00:19,510
-Variation is the differences between members of the same species, like height, eye colour, earlobes or blood group.
+00:00:01,700 --> 00:00:02,630
+Stage 9 Science.
 
 3
-00:00:19,560 --> 00:00:26,710
-Some variation, like blood group, can't even be seen.
+00:00:02,680 --> 00:00:04,460
+Lesson 3.3: What is variation?
 
 4
-00:00:26,760 --> 00:00:32,520
-Individuals of a species share almost the same DNA, but small differences in DNA cause variation.
+00:00:04,510 --> 00:00:09,650
+In this lesson, you will learn to distinguish inherited from environmental variation.
 
 5
-00:00:32,570 --> 00:00:38,270
-Each gamete carries a different half set of DNA, so every fertilised egg gets a new combination.
+00:00:09,700 --> 00:00:20,300
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:38,320 --> 00:00:43,940
-That's inherited variation.
+00:00:20,350 --> 00:00:25,230
+Look around your class: unless there are identical twins, everyone looks different.
 
 7
-00:00:43,990 --> 00:00:45,690
-Not all variation is genetic.
+00:00:25,280 --> 00:00:32,060
+Variation is the differences between members of the same species, like height, eye colour, earlobes or blood group.
 
 8
-00:00:45,740 --> 00:00:54,980
-Climate, nutrition and soil also matter: hydrangeas are blue in acidic soil and pink in alkaline soil, exercise builds muscles, and sunshine darkens skin.
+00:00:32,110 --> 00:00:39,250
+Some variation, like blood group, can't even be seen.
 
 9
-00:00:55,030 --> 00:01:04,790
-That's environmental variation.
+00:00:39,300 --> 00:00:45,070
+Individuals of a species share almost the same DNA, but small differences in DNA cause variation.
 
 10
-00:01:04,840 --> 00:01:14,720
-A class of thirty students measured their heights and grouped them into ranges of five centimetres.
+00:00:45,120 --> 00:00:50,820
+Each gamete carries a different half set of DNA, so every fertilised egg gets a new combination.
 
 11
-00:01:14,770 --> 00:01:19,600
-Most students are in the middle groups, between 150 and 159 centimetres.
+00:00:50,870 --> 00:00:56,490
+That's inherited variation.
 
 12
-00:01:19,650 --> 00:01:26,290
-Only a few are very short or very tall.
+00:00:56,540 --> 00:00:58,240
+Not all variation is genetic.
 
 13
-00:01:26,340 --> 00:01:43,190
+00:00:58,290 --> 00:01:07,520
+Climate, nutrition and soil also matter: hydrangeas are blue in acidic soil and pink in alkaline soil, exercise builds muscles, and sunshine darkens skin.
+
+14
+00:01:07,570 --> 00:01:17,340
+That's environmental variation.
+
+15
+00:01:17,390 --> 00:01:27,270
+A class of thirty students measured their heights and grouped them into ranges of five centimetres.
+
+16
+00:01:27,320 --> 00:01:32,150
+Most students are in the middle groups, between 150 and 159 centimetres.
+
+17
+00:01:32,200 --> 00:01:38,840
+Only a few are very short or very tall.
+
+18
+00:01:38,890 --> 00:01:55,710
 Pause and decide: is height an example of continuous or discontinuous variation, and is it caused by genes, the environment, or both?
