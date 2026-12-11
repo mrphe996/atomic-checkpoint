@@ -1,0 +1,297 @@
+[
+ {
+  "name": "pondweed_lamp",
+  "file": "sc9/pondweed_lamp.svg",
+  "parts": "parts b1, b2 (bubble paths: FLOW), r1, r2 (rates)"
+ },
+ {
+  "name": "bubbles_graph",
+  "file": "sc9/bubbles_graph.svg",
+  "parts": "parts p1–p3 (points), ln (curve: DRAW)"
+ },
+ {
+  "name": "starch_leaf",
+  "file": "sc9/starch_leaf.svg",
+  "parts": "parts paper (black paper over half), brown (iodine on the leaf), bb (the uncovered half turning blue-black), lab"
+ },
+ {
+  "name": "celery",
+  "file": "sc9/celery.svg",
+  "parts": "parts red (dye climbing the stalk: GROW), veins (red veins in the leaves), cut (cross-section with a ring of red dots)"
+ },
+ {
+  "name": "turgid",
+  "file": "sc9/turgid.svg",
+  "parts": "parts t (turgid cell), f (flaccid cell), lt, lf"
+ },
+ {
+  "name": "plant_water",
+  "file": "sc9/plant_water.svg",
+  "parts": "parts up (water dots rising in the xylem: FLOW), vap (water vapour leaving the leaves: FLOAT), roots"
+ },
+ {
+  "name": "mirror_breath",
+  "file": "sc9/mirror_breath.svg",
+  "parts": "parts breath (breath path: FLOW), mist (misty patch), drops"
+ },
+ {
+  "name": "urine_bar",
+  "file": "sc9/urine_bar.svg",
+  "parts": "parts w, u, s (stacked bars: GROWX), lw, lu, ls"
+ },
+ {
+  "name": "water_loss",
+  "file": "sc9/water_loss.svg",
+  "parts": "parts b1–b3 (GROWX), v1–v3"
+ },
+ {
+  "name": "excretory",
+  "file": "sc9/excretory.svg",
+  "parts": "parts k (kidneys), ur (urine paths down the ureters: FLOW), bl (bladder fill: GROW), out (urethra flow path), labels l1–l4"
+ },
+ {
+  "name": "kidney_filter",
+  "file": "sc9/kidney_filter.svg",
+  "parts": "parts inb (blood in: FLOW), outb (clean blood out: FLOW), uri (urine out: FLOW), l1–l3"
+ },
+ {
+  "name": "dna_zoom",
+  "file": "sc9/dna_zoom.svg",
+  "parts": "parts cell, chrom (chromosome), helix (DNA double helix), z1 z2 (zoom lines)"
+ },
+ {
+  "name": "coin_bars",
+  "file": "sc9/coin_bars.svg",
+  "parts": "parts g20 b20 (after 20 tosses: GROW), g100 b100 (after 100), v1–v4"
+ },
+ {
+  "name": "sex_cells",
+  "file": "sc9/sex_cells.svg",
+  "parts": "parts egg, s1 (X sperm: SWIM), s2 (Y sperm: SWIM), xx, xy (results)"
+ },
+ {
+  "name": "height_hist",
+  "file": "sc9/height_hist.svg",
+  "parts": "parts b1–b6 (GROW)"
+ },
+ {
+  "name": "worms",
+  "file": "sc9/worms.svg",
+  "parts": "parts r1–r10 (red worms, eaten: GONE), g1–g10 (green worms)"
+ },
+ {
+  "name": "mice_gens",
+  "file": "sc9/mice_gens.svg",
+  "parts": "parts p1, p2, p3 (three generations: SHOW), owl"
+ },
+ {
+  "name": "rabbits",
+  "file": "sc9/rabbits.svg",
+  "parts": "parts ln (logistic curve: DRAW), cap (carrying capacity line)"
+ },
+ {
+  "name": "group1",
+  "file": "sc9/group1.svg",
+  "parts": "parts e1–e5 (Li, Na, K, Rb, Cs tiles: SHOW), arrow (reactivity increases)"
+ },
+ {
+  "name": "alkali_water",
+  "file": "sc9/alkali_water.svg",
+  "parts": "parts f1 (lithium fizz path: FLOW), na (sodium ball: SKATE), flame (potassium's lilac flame: FLICK), l1–l3"
+ },
+ {
+  "name": "melt_points",
+  "file": "sc9/melt_points.svg",
+  "parts": "parts b1–b5 (GROW), v1–v5"
+ },
+ {
+  "name": "neon_sodium_chlorine",
+  "file": "sc9/neon_sodium_chlorine.svg",
+  "parts": "parts ne, na, cl (three atoms: SHOW), l1–l3"
+ },
+ {
+  "name": "dot_cross",
+  "file": "sc9/dot_cross.svg",
+  "parts": "parts o (central atom), h1 h2 (outer atoms), pairs (shared pairs), lab — water (H₂O) or methane (CH₄)"
+ },
+ {
+  "name": "ion_transfer",
+  "file": "sc9/ion_transfer.svg",
+  "parts": "parts e (the electron moving from sodium to chlorine: HOP), na_p (Na⁺ tag), cl_m (Cl⁻ tag)"
+ },
+ {
+  "name": "conduct",
+  "file": "sc9/conduct.svg",
+  "parts": "parts glow (the bulb lights over the salt solution), l1–l3"
+ },
+ {
+  "name": "lattices",
+  "file": "sc9/lattices.svg",
+  "parts": "parts d (diamond: each carbon to four), g (graphite: sliding layers), slide (top layer: SLIDE_X)"
+ },
+ {
+  "name": "melt4",
+  "file": "sc9/melt4.svg",
+  "parts": "parts b1–b4 (GROW), v1–v4"
+ },
+ {
+  "name": "water_eq",
+  "file": "sc9/water_eq.svg",
+  "parts": "parts lhs (2 H₂ + O₂), arr, rhs (2 H₂O)"
+ },
+ {
+  "name": "crucible",
+  "file": "sc9/crucible.svg",
+  "parts": "parts glow (white glow), powder (white magnesium oxide), m1 (25.24 g), m2 (25.40 g)"
+ },
+ {
+  "name": "nail_copper",
+  "file": "sc9/nail_copper.svg",
+  "parts": "parts blue (copper sulfate colour: FADE_BLUE), green (iron sulfate colour), coat (brown copper), lab"
+ },
+ {
+  "name": "copper_silver",
+  "file": "sc9/copper_silver.svg",
+  "parts": "parts blue (solution turning blue: SHOW slowly), xtal (silver crystals), lab"
+ },
+ {
+  "name": "evaporate_dish",
+  "file": "sc9/evaporate_dish.svg",
+  "parts": "parts steam (FLOAT), xtal (white crystals: SHOW), liquid (the solution: GONE as it evaporates)"
+ },
+ {
+  "name": "gas_tests",
+  "file": "sc9/gas_tests.svg",
+  "parts": "parts b1 b2 (bubble paths: FLOW), pop (squeaky pop flash), milky (limewater turns milky), l1 l2"
+ },
+ {
+  "name": "salt_steps",
+  "file": "sc9/salt_steps.svg",
+  "parts": "parts s1–s4 (warm acid + excess carbonate, filter, evaporate, crystals: SHOW)"
+ },
+ {
+  "name": "bath_cup",
+  "file": "sc9/bath_cup.svg",
+  "parts": "parts pb (bath particles: JIGGLE), pc (cup particles: JIGGLE)"
+ },
+ {
+  "name": "pendulum",
+  "file": "sc9/pendulum.svg",
+  "parts": "parts bob (string and ball: SWING_BALL, origin at the pivot), lk (kinetic at the bottom), lp (potential at the ends)"
+ },
+ {
+  "name": "lamp_flow",
+  "file": "sc9/lamp_flow.svg",
+  "parts": "parts old, led (the two energy diagrams: SHOW)"
+ },
+ {
+  "name": "tea_curve",
+  "file": "sc9/tea_curve.svg",
+  "parts": "parts ln (cooling curve: DRAW), room (22 °C line)"
+ },
+ {
+  "name": "rods",
+  "file": "sc9/rods.svg",
+  "parts": "parts p1 p2 p3 (pins dropping: PIN_DROP), heat (flame glow)"
+ },
+ {
+  "name": "convection",
+  "file": "sc9/convection.svg",
+  "parts": "parts loop (current path: FLOW), hot (heater glow)"
+ },
+ {
+  "name": "evaporation",
+  "file": "sc9/evaporation.svg",
+  "parts": "parts esc (fast particles escaping: FLOAT), lab"
+ },
+ {
+  "name": "speaker_wave",
+  "file": "sc9/speaker_wave.svg",
+  "parts": "parts cone (VIBRATE), bands (compressions moving out: BANDS), lc, lr (labels)"
+ },
+ {
+  "name": "bell_jar",
+  "file": "sc9/bell_jar.svg",
+  "parts": "parts rings (sound rings: FADE out as air goes), air (air particles: GONE), arrow (air pumped out)"
+ },
+ {
+  "name": "sound_speed",
+  "file": "sc9/sound_speed.svg",
+  "parts": "parts b1–b3 (GROWX), v1–v3"
+ },
+ {
+  "name": "waveform",
+  "file": "sc9/waveform.svg",
+  "parts": "parts wave (DRAW), crest, trough, amp, wl (labels and markers)"
+ },
+ {
+  "name": "db_bars",
+  "file": "sc9/db_bars.svg",
+  "parts": "parts b1–b6 (GROW), v1–v6, line (danger level)"
+ },
+ {
+  "name": "interference",
+  "file": "sc9/interference.svg",
+  "parts": "parts a1 a2 sum (in phase), b1 b2 flat (out of phase)"
+ },
+ {
+  "name": "series_circuit",
+  "file": "sc9/series_circuit.svg",
+  "parts": "parts g1 g2 g3 (lamp glows), l3 (third lamp: SHOW), cur (current path: FLOW)"
+ },
+ {
+  "name": "parallel_circuit",
+  "file": "sc9/parallel_circuit.svg",
+  "parts": "parts g1 g2 (lamp glows), gap (lamp 2 removed: SHOW), cur1 cur2 (current paths: FLOW)"
+ },
+ {
+  "name": "ohm_graph",
+  "file": "sc9/ohm_graph.svg",
+  "parts": "parts ln (straight line through the origin: DRAW)"
+ },
+ {
+  "name": "conv_beaker",
+  "file": "sc9/conv_beaker.svg",
+  "parts": "parts loop (purple current path: FLOW), flame"
+ },
+ {
+  "name": "mantle",
+  "file": "sc9/mantle.svg",
+  "parts": "parts c1 c2 (convection loops: FLOW), pl, pr (plates: DRIFT_L / DRIFT_R)"
+ },
+ {
+  "name": "stripes",
+  "file": "sc9/stripes.svg",
+  "parts": "parts s1–s4 (matching stripe pairs: SHOW), magma"
+ },
+ {
+  "name": "carbon_cycle",
+  "file": "sc9/carbon_cycle.svg",
+  "parts": "parts a1–a5 (arrows: photosynthesis, feeding, respiration, decomposition, combustion), boxes"
+ },
+ {
+  "name": "anomaly",
+  "file": "sc9/anomaly.svg",
+  "parts": "parts b1–b8 (bars below/above the 1951–1980 average: GROW), v8"
+ },
+ {
+  "name": "crater_drop",
+  "file": "sc9/crater_drop.svg",
+  "parts": "parts m1 (marble from 20 cm: DROP_SHORT), m2 (from 80 cm: DROP_LONG), c1 (small crater), c2 (wide crater with rays)"
+ },
+ {
+  "name": "theia",
+  "file": "sc9/theia.svg",
+  "parts": "parts t (Theia: HIT), flash, ring (debris), moon"
+ },
+ {
+  "name": "density_bars",
+  "file": "sc9/density_bars.svg",
+  "parts": "parts b1 b2 (GROW), v1 v2"
+ },
+ {
+  "name": "nebula",
+  "file": "sc9/nebula.svg",
+  "parts": "parts clump (gas gathering: SHRINK), star (new star glow: SHOW)"
+ }
+]

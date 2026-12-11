@@ -3,7 +3,7 @@
 h2{margin:28px 0 12px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 figure{margin:0;background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 18px rgba(27,36,51,.08)}figure img{width:100%}
 figcaption b{display:block;margin:8px 0 4px}figcaption small{color:#556}</style></head><body><h1>Moving drawings for lesson videos</h1>
-<script>const S=["8"];(async()=>{for(const s of S){const L=await (await fetch('sc'+s+'/index.json')).json();
+<script>const S=["8", "9"];(async()=>{for(const s of S){const L=await (await fetch('sc'+s+'/index.json')).json();
 const h=document.createElement('h2');h.textContent='Science Stage '+s+' ('+L.length+')';document.body.append(h);const g=document.createElement('div');g.className='g';
 for(const x of L){const f=document.createElement('figure');f.innerHTML='<img alt=""><figcaption><b></b><small></small></figcaption>';f.querySelector('img').src=x.file;
 f.querySelector('b').textContent=x.name;f.querySelector('small').textContent=x.parts;g.append(f)}document.body.append(g)}})();</script></body></html>

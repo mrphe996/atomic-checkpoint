@@ -1,0 +1,171 @@
+1
+00:00:07,800 --> 00:00:12,700
+Welcome to Stage 9, Unit 1: Photosynthesis and Transport in Plants.
+
+2
+00:00:12,750 --> 00:00:17,310
+Deforestation is destroying forests full of life.
+
+3
+00:00:17,360 --> 00:00:22,770
+Plants are producers: they make their own food by photosynthesis, which uses carbon dioxide.
+
+4
+00:00:22,820 --> 00:00:29,080
+So how does cutting down trees affect us, besides reducing our food supply?
+
+5
+00:00:29,130 --> 00:00:31,730
+Plants make their own food by photosynthesis.
+
+6
+00:00:31,780 --> 00:00:39,870
+They use energy from light to turn carbon dioxide from the air and water from the soil into glucose, a sugar, and oxygen.
+
+7
+00:00:39,920 --> 00:00:51,950
+We can summarise it with a word equation: carbon dioxide plus water, in the presence of light and chlorophyll, makes glucose plus oxygen.
+
+8
+00:00:52,000 --> 00:00:55,790
+'Photo' means from light, and 'synthesis' means putting together.
+
+9
+00:00:55,840 --> 00:01:02,020
+The glucose lets plants form new cells and tissues, which we call biomass.
+
+10
+00:01:02,070 --> 00:01:04,560
+Two pieces of pondweed are placed in water.
+
+11
+00:01:04,610 --> 00:01:11,880
+One lamp is 10 centimetres away from the first beaker; another lamp is 50 centimetres away from the second.
+
+12
+00:01:11,930 --> 00:01:15,740
+Predict: which pondweed will give off more bubbles of gas?
+
+13
+00:01:15,790 --> 00:01:20,920
+Pause and decide.
+
+14
+00:01:20,970 --> 00:01:21,330
+Watch.
+
+15
+00:01:21,380 --> 00:01:24,760
+Bubbles start to rise from both pieces of pondweed.
+
+16
+00:01:24,810 --> 00:01:33,020
+The pondweed close to the lamp gives off about 40 bubbles a minute; the one far away gives off only about 6.
+
+17
+00:01:33,070 --> 00:01:34,260
+Explain what you saw.
+
+18
+00:01:34,310 --> 00:01:37,050
+The bubbles are oxygen, made by photosynthesis.
+
+19
+00:01:37,100 --> 00:01:43,320
+The closer lamp gives the pondweed more light energy, so it photosynthesises faster and makes more oxygen.
+
+20
+00:01:43,370 --> 00:01:49,410
+Light is needed for photosynthesis, and more light means a faster rate, up to a limit.
+
+21
+00:01:49,460 --> 00:01:56,340
+Pause and explain it in your own words.
+
+22
+00:01:56,390 --> 00:02:03,750
+A student counts the bubbles given off by pondweed in one minute, with the lamp at five different distances.
+
+23
+00:02:03,800 --> 00:02:07,470
+At 10 centimetres there are 40 bubbles a minute.
+
+24
+00:02:07,520 --> 00:02:12,970
+At 20 centimetres there are 26, and at 30 centimetres, 15.
+
+25
+00:02:13,020 --> 00:02:19,380
+The further away the lamp, the fewer the bubbles, but the line is a curve, not a straight line.
+
+26
+00:02:19,430 --> 00:02:31,160
+Pause and decide: what is the independent variable, and why should the student keep the water temperature the same?
+
+27
+00:02:31,210 --> 00:02:33,570
+Plants are well adapted for photosynthesis.
+
+28
+00:02:33,620 --> 00:02:40,610
+Leaves have a large surface area to capture sunlight, and they're thin, so gases diffuse in and out quickly.
+
+29
+00:02:40,660 --> 00:02:47,000
+Tiny openings called stomata, mostly on the underside of leaves, let gases in and out.
+
+30
+00:02:47,050 --> 00:02:53,970
+Photosynthesis happens in chloroplasts, which contain the green pigment chlorophyll that absorbs light.
+
+31
+00:02:54,020 --> 00:03:01,810
+Root hairs give roots a huge surface area for absorbing water.
+
+32
+00:03:01,860 --> 00:03:06,190
+Some oxygen is used for respiration; the rest escapes through the stomata.
+
+33
+00:03:06,240 --> 00:03:12,460
+Glucose gives the plant energy, and extra glucose is stored as starch, in leaves, roots, stems and fruits.
+
+34
+00:03:12,510 --> 00:03:20,500
+So the energy in every food chain comes from the Sun!
+
+35
+00:03:20,550 --> 00:03:23,510
+If a leaf has photosynthesised, it contains starch.
+
+36
+00:03:23,560 --> 00:03:31,070
+To test it, boil the leaf in water to stop all reactions, then in ethanol, heated in hot water, to remove the green chlorophyll.
+
+37
+00:03:31,120 --> 00:03:32,840
+Careful: ethanol is flammable!
+
+38
+00:03:32,890 --> 00:03:35,850
+Then soften the leaf in hot water.
+
+39
+00:03:35,900 --> 00:03:37,890
+Add a few drops of iodine solution.
+
+40
+00:03:37,940 --> 00:03:42,960
+Iodine is normally brown, but turns blue-black when starch is present.
+
+41
+00:03:43,010 --> 00:03:46,600
+Keep a plant in the dark for 48 hours so it uses up its starch.
+
+42
+00:03:46,650 --> 00:03:51,760
+Cover half a leaf with black paper and put the plant in bright sunlight.
+
+43
+00:03:51,810 --> 00:04:05,510
+Only the uncovered half turns blue-black, showing that photosynthesis needs light.
