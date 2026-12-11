@@ -1,0 +1,34 @@
+"""Tutor Camday dock (preview build, the server is stubbed). Run with the range server on :8765."""
+import os, sys
+from playwright.sync_api import sync_playwright
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
+STUB = """window.__asks = []; Backend.tutor = async b => { __asks.push(b); return b.question === 'limit' ? { via: 'none', reason: 'limit' } : { via: 'ai', reply: 'What do you\\nknow already?' }; };"""
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1360, 'height': 1000}, reduced_motion='reduce'); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(BASE + '?reset=1'); pg.wait_for_timeout(700)
+    pg.evaluate("""(async()=>{ await Backend.signUp({email:'tu@example.com',password:'password123',name:'Minh Anh',birthYear:2014,grade:'Year 7',country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); location.hash='home'; })()""")
+    pg.wait_for_timeout(1500)
+    ok(pg.query_selector('#tutorFab') is None, 'T1 No tutor without the server function (preview) or a course')
+    pg.evaluate(STUB + "(async()=>{ await Backend.enrol(Core.cur().id, 17); await Core.refreshEnrolments(); location.hash='stage-17'; })()"); pg.wait_for_timeout(1800)
+    pg.evaluate("location.hash='u-1'"); pg.wait_for_timeout(1500)
+    ok(pg.query_selector('#tutorFab') is not None and pg.is_hidden('#tutorPanel'), 'T2 An enrolled learner sees "Ask Tutor" on the course; the panel starts closed')
+    pg.click('#tutorFab'); pg.fill('#tdInput', 'How do I add 1/2 + 1/3?'); pg.click('#tdSend'); pg.wait_for_timeout(500)
+    chat = pg.inner_text('#tdChat'); a = pg.evaluate('__asks[0]')
+    ok('What do you' in chat and a['stage'] == 17 and a['learnerId'] and a['history'] == [], 'T3 Asking sends the course, the learner and the question; the reply shows')
+    pg.fill('#tdInput', 'I tried 2/5'); pg.press('#tdInput', 'Enter'); pg.wait_for_timeout(500)
+    ok(len(pg.evaluate('__asks[1].history')) == 2, 'T4 Enter sends; the next question carries the conversation so far')
+    pg.fill('#tdInput', 'limit'); pg.click('#tdSend'); pg.wait_for_timeout(400)
+    ok('today’s questions' in pg.inner_text('#tdChat'), 'T5 Over the daily limit: a clear message, no reply from the model')
+    pg.evaluate("location.hash='test'"); pg.wait_for_timeout(1500)
+    ok(pg.query_selector('#tutorFab') is None, 'T6 The tutor disappears on the Unit Test page')
+    pg.evaluate("location.hash='u-1'"); pg.wait_for_timeout(1500)
+    ok(pg.query_selector('#tutorFab') is not None, 'T7 It comes back after the test page')
+    pg.set_viewport_size({'width': 390, 'height': 800}); pg.wait_for_timeout(300)
+    if pg.is_hidden('#tutorPanel'): pg.click('#tutorFab')
+    bx = pg.eval_on_selector('#tutorPanel', 'e => e.getBoundingClientRect().toJSON()')
+    ok(bx['x'] >= 0 and bx['x'] + bx['width'] <= 390, f'T8 On a phone the panel fits the screen ({round(bx["width"])}px)')
+    ok(not errs, 'T9 No page errors ' + ' | '.join(errs[:3]))
+    b.close()
+fails = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG) - len(fails)}/{len(LOG)} passed'); sys.exit(1 if fails else 0)

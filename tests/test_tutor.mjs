@@ -1,0 +1,43 @@
+// node tests/test_tutor.mjs — Tutor Camday with a fake database and a fake model
+import assert from 'node:assert';
+import { handle } from '../supabase/functions/tutor/tutor.js';
+
+const L = '11111111-2222-3333-4444-555555555555';
+const mk = ({ enrolled = true, open = false, used = 0, model = true } = {}) => {
+  const calls = { model: [], marks: 0 };
+  const ok = (j, status = 200) => ({ ok: true, status, json: async () => j });
+  const f = async (url, o = {}) => {
+    if (url.endsWith('/auth/v1/user')) return o.headers.Authorization === 'Bearer good' ? ok({ id: 'u1' }) : { ok: false, status: 401 };
+    if (url.startsWith('https://api.anthropic.com')) { calls.model.push(JSON.parse(o.body)); return model ? ok({ content: [{ type: 'text', text: 'What do you\nknow already?' }] }) : { ok: false, status: 529 }; }
+    const p = url.split('/rest/v1/')[1];
+    if (p.startsWith('learners?')) return ok(p.includes(`id=eq.${L}`) ? [{ id: L }] : []);
+    if (p.startsWith('enrolments?')) return ok(enrolled ? [{ stage: 17 }] : []);
+    if (p.startsWith('testers?')) return ok([]);
+    if (p.startsWith('test_starts?')) return ok(open ? [{ unit: 'stage17-unit02', form: 'A', started_at: new Date().toISOString() }] : []);
+    if (p.startsWith('attempts?')) return ok([]);
+    if (p.startsWith('ai_marks?')) return ok(Array.from({ length: used }, (_, i) => ({ id: i })));
+    if (p === 'ai_marks') { calls.marks++; return ok(null, 201); }
+    throw new Error('unexpected ' + p);
+  };
+  return { f, calls };
+};
+const env = (v) => (k) => v[k] || '';
+const E = env({ ANTHROPIC_API_KEY: 'k', SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' });
+const q = { learnerId: L, stage: 17, topic: 'Fractions', goal: 'Add fractions', question: 'How do I add 1/2 + 1/3?', history: [] };
+
+assert.deepStrictEqual(await handle('Bearer good', q, env({}), mk().f), [200, { via: 'none', reason: 'off' }]);
+assert.strictEqual((await handle('Bearer bad', q, E, mk().f))[0], 401);
+assert.strictEqual((await handle('Bearer good', { ...q, learnerId: '99999999-2222-3333-4444-555555555555' }, E, mk().f))[0], 403);
+assert.strictEqual((await handle('Bearer good', { ...q, question: '' }, E, mk().f))[0], 400);
+assert.deepStrictEqual(await handle('Bearer good', q, E, mk({ enrolled: false }).f), [200, { via: 'none', reason: 'not_enrolled' }]);
+let m = mk({ open: true });
+assert.deepStrictEqual(await handle('Bearer good', q, E, m.f), [200, { via: 'none', reason: 'test' }]);   // a test is open: no help
+assert.strictEqual(m.calls.model.length, 0);
+assert.deepStrictEqual(await handle('Bearer good', q, E, mk({ used: 30 }).f), [200, { via: 'none', reason: 'limit' }]);
+assert.deepStrictEqual(await handle('Bearer good', q, E, mk({ model: false }).f), [200, { via: 'none', reason: 'model' }]);
+m = mk({ used: 3 });
+assert.deepStrictEqual(await handle('Bearer good', q, E, m.f), [200, { via: 'ai', reply: 'What do you\nknow already?', left: 26 }]);
+assert.strictEqual(m.calls.marks, 1);
+assert.match(m.calls.model[0].system, /Mathematics/); assert.match(m.calls.model[0].system, /never give the final answer straight away/);
+assert.match(m.calls.model[0].messages[0].content, /Learner's new message: How do I add 1\/2 \+ 1\/3\?/);
+console.log('tutor ok');

@@ -424,6 +424,8 @@
       async submitTest(b) { return api('submit-test', { method: 'POST', body: b }); },
       async aiMark(b) { return api('ai-mark', { method: 'POST', body: b }); },
       async speak(b) { try { return await api('speak', { method: 'POST', body: b }); } catch (e) { return { via: 'none' }; } },
+      async tutor(b) { try { const r = await fetch(`${CFG.supabaseUrl}/functions/v1/tutor`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: CFG.supabaseAnonKey || '', 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+        return r.ok ? await r.json() : { via: 'none', reason: r.status === 401 ? 'sign_in' : 'server' }; } catch (e) { return { via: 'none', reason: 'server' }; } },
       // licensed audio: only for signed-in users, fetched with the login token and played from memory (never a public URL)
       async audioUrl(f) { AUD[f] = AUD[f] || (async () => { const r = await fetch(`${CFG.apiBase || '/api'}/audio?f=${encodeURIComponent(f)}`, { headers: { Authorization: `Bearer ${await token()}` } });
         if (!r.ok) { delete AUD[f]; throw new Error('audio ' + r.status); } return URL.createObjectURL(await r.blob()); })(); return AUD[f]; },

@@ -467,8 +467,7 @@ footer.foot .tag2 b{color:var(--navy);letter-spacing:.06em}
 .podium{margin-top:44px}
 @media (max-width:980px){.subbar .ttl{font-size:14px;flex:1 1 100%;order:3}.subbar .sep{display:none}.podium{margin-top:36px}}
 
-/* =====================================================================
-   v2 – accounts, parent area, plans, help, legal, staff
+/* ==============================================================   v2 – accounts, parent area, plans, help, legal, staff
    (new screens: the design team will restyle these; tokens from DS v3)
    ===================================================================== */
 input[type=email]{border:1.5px solid #C9D6E6;border-radius:14px;padding:10px 14px;min-height:48px;background:#fff}
@@ -775,8 +774,7 @@ a.lbrow.srow2:hover{background:#F3F7FD}
 .xptoast{pointer-events:none}
 @media (max-width:640px){.pill.lvl .lvbar{display:none}.pill.lvl{padding:0 10px}.topright{gap:6px}.namechip>span:last-child{display:none}.dstats{flex-wrap:wrap}.lbrow.trow,.lbrow.srow2{grid-template-columns:40px 1fr;row-gap:4px}.lbrow.trow>span:nth-child(3),.lbrow.srow2>span:nth-child(3),.lbrow.srow2>span:nth-child(4){display:none}.stagecard{flex-wrap:wrap}}
 
-/* =====================================================================
-   Design system v4 — flat, airy, crisp boxes (inspired by modern edtech).
+/* ==============================================================   Design system v4 — flat, airy, crisp boxes (inspired by modern edtech).
    This layer overrides the v3 rules above.
    ===================================================================== */
 :root{--ink:#0E1B3D;--navy:#0E1B3D;--slate:#3E4558;--muted:#5B6478;--line:#D5DCE8;--line2:#E1E6EF;--band:#F6F7FB;
@@ -2805,3 +2803,14 @@ html.dark .loadover .lo-logo{content:url(camday_icon.svg);height:64px}
 @keyframes xpflow{to{stroke-dashoffset:-16}}
 .xp-dark text:not([style]){fill:#C9D3E0}
 .xp-spin{animation:xporbit 2s linear infinite}
+/* Tutor Camday: the help button and its panel, bottom right on every course page */
+.tddock{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.tdfab{box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.tdpanel{width:min(400px,calc(100vw - 36px));margin:0;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.tdpanel[hidden]{display:none}
+.tdhead{display:flex;align-items:center;gap:8px}.tdhead .muted{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdhead .x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
+.tdchat{min-height:180px;max-height:min(46vh,420px)}.tdchat .spb{max-width:88%}.tdchat .spb p{font-size:16px}
+.tdrow{display:flex;gap:8px;align-items:flex-end}.tdrow textarea{flex:1;min-width:0;font-size:16px;padding:8px 10px;resize:vertical}
+body.exam-mode .tddock{display:none}
+@media (max-width:560px){.tddock{right:10px;bottom:10px}.tdpanel{width:calc(100vw - 20px)}}
