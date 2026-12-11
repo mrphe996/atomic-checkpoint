@@ -8,7 +8,7 @@ The narration is voiced with VoiceZuno (one text_to_speech call per lesson, spli
   python3 tools/maths_video/build.py audio  7 1 1.1 URL1 URL2 …   (the audio_url of each paragraph, in order)
   python3 tools/maths_video/build.py render 7 1 1.1   → web/media/mv/s7/1-1.mp4 (+ poster) and web/media/mv/index.json
 Then tools/maths_video/apply.py 7 copies the index entry into each lesson's `lv` (rebuild_maths_v4.sh runs it)."""
-import fcntl, importlib, json, os, re, subprocess, sys, wave
+import fcntl, importlib, json, os, re, shutil, subprocess, sys, wave
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 WEB = os.path.join(ROOT, "web")
 sys.path.insert(0, os.path.join(ROOT, "content", "authoring"))
@@ -112,8 +112,14 @@ def paragraphs(stage, unit, sec):
     old = old_voice(stage, unit, sec)
     if old:   # the old recording: its opening words are the spoken introduction; no new voice is added, so the closing card is silent
         full, first = " ".join(c[1] for c in old[1]), next(x for x in says if x)
-        intro, outro = full[:_norm_find(full, first)].strip(), ""
+        if not os.path.exists(intro_file(stage, sec)): intro = full[:_norm_find(full, first)].strip()   # else: the Alice introduction the lesson had before (user, 11 Dec: the opening had no sound)
+        outro = ""
     return [intro] + says + [outro]
+
+
+def intro_file(stage, sec):
+    """the spoken introduction (Alice) of an old-voice lesson, if one was made: OLD_TTS/intro/<tag>_<sec>.mp3"""
+    return os.path.join(os.environ.get("OLD_TTS", "/tmp/old_tts"), "intro", f"{TAG(stage)}_{sec}.mp3")
 
 
 def _norm(x): return re.sub(r"[^a-z0-9]", "", x.lower())
@@ -205,6 +211,12 @@ def cmd_oldaudio(stage, unit, sec):
             if os.path.exists(f[:-4] + e): os.remove(f[:-4] + e)
         if not _norm(text):
             _wav(f, bytes(int(1.2 * RATE) * 2)); continue
+        if i == 0 and os.path.exists(intro_file(stage, sec)):   # the Alice introduction replaces the old opening words: skip their captions
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", intro_file(stage, sec), "-ac", "1", "-ar", str(RATE), f], check=True)
+            full = " ".join(c[1] for c in caps); n, acc = _norm(full[:_norm_find(full, p[1] if _norm(p[1]) else next(x for x in p[1:] if _norm(x)))]), ""
+            while len(acc) < len(n): acc += cn[k]; k += 1
+            assert acc == n, f"the old opening words end inside a caption: {n!r} vs {acc!r}"
+            continue
         n, acc, j = _norm(text), "", k
         while j < len(caps) and len(acc) < len(n): acc += cn[j]; j += 1
         assert acc == n, f"paragraph {i} does not match captions {k}–{j - 1}: {text[:70]!r} vs {' '.join(c[1] for c in caps[k:j])[:70]!r}"
@@ -455,6 +467,37 @@ def cmd_scene(stage, unit, sec, n):
     print(f"scene {n} ({spec['scenes'][n]['title']}) rendered again: frames {f0}–{f1}")
 
 
+def cmd_reintro(stage, unit, sec):
+    """a new spoken introduction on a finished video: only the opening card is photographed again; the lesson after it is copied
+    frame for frame from the published mp4, later by the change in the introduction's length (minutes, not a full render); only the
+    progress bar (engine.css .prog: 8 px yellow at the bottom) is drawn again, longer, as the lesson is now longer"""
+    from playwright.sync_api import sync_playwright
+    spec, pieces, caps, stops, s = timeline(stage, unit, sec); d = work(stage, sec)
+    e = json.load(open(os.path.join(WEB, "media", "mv", "index.json")))[TAG(stage)][sec]; old = os.path.join(WEB, e["src"].split("?")[0])
+    keys = [float(x.strip(",")) for x in subprocess.run(["ffprobe", "-v", "error", "-skip_frame", "nokey", "-select_streams", "v", "-show_entries", "frame=pts_time",
+                                             "-of", "csv=p=0", old], capture_output=True, text=True).stdout.split()]
+    f_old = round(min(keys, key=lambda k: abs(k - e["chapters"][0][0])) * FPS); f_new = scene_cuts(spec)[0]; shift = (f_new - f_old) / FPS
+    new = [[round(sc["start"], 2), sc["title"]] for sc in spec["scenes"]]
+    assert [c[1] for c in new] == [c[1] for c in e["chapters"]] and all(abs(n[0] - o[0] - shift) < 0.03 for n, o in zip(new, e["chapters"])), ("the lesson after the introduction changed: render it in full", shift, new[:3], e["chapters"][:3])
+    run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
+    hp = os.path.join(d, "page.html"); open(hp, "w").write(page(spec))
+    with sync_playwright() as p:
+        br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5)
+        errs = []; pg.on("pageerror", lambda x: errs.append(str(x))); pg.goto("file://" + hp); pg.wait_for_timeout(800)
+        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-", *ENC, os.path.join(d, "a.mp4")], stdin=subprocess.PIPE)
+        shoot(pg, pg.query_selector("#stage"), 0, f_new, ff.stdin); ff.stdin.close(); ff.wait(); br.close(); assert not errs, errs
+    run("-i", old, "-filter_complex", f"[0:v]trim=start_frame={f_old},setpts=PTS-STARTPTS[v];color=c=0xFFD84D:s=1920x12:r={FPS}[b];"
+        f"[v][b]overlay=x='-w+W*(t+{f_new / FPS})/{spec['total']}':y=H-12:eval=frame:shortest=1", "-an", *ENC, "-force_key_frames", ",".join(f"{(f - f_new) / FPS:.3f}" for f in scene_cuts(spec)[1:]), os.path.join(d, "c.mp4"))
+    open(os.path.join(d, "cat.txt"), "w").write("file 'a.mp4'\nfile 'c.mp4'\n"); write_audio(stage, spec, pieces, d)
+    mp4 = os.path.join(WEB, "media", "mv", TAG(stage), sec.replace(".", "-") + ".mp4"); tmp = mp4 + ".tmp.mp4"
+    run("-f", "concat", "-safe", "0", "-i", os.path.join(d, "cat.txt"), "-i", os.path.join(d, "audio.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+        "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", tmp)
+    real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", tmp], capture_output=True, text=True).stdout)
+    assert abs(real - spec["total"]) < 0.3, (real, spec["total"]); os.replace(tmp, mp4)
+    shutil.copy(os.path.join(WEB, e["poster"]), mp4[:-4] + "_poster.jpg")   # the poster is a frame of the lesson, which has not changed
+    publish(stage, unit, sec, spec, caps, stops, mp4); print(f"new introduction: {shift:+.2f}s")
+
+
 def cmd_render(stage, unit, sec, preview=None):
     from playwright.sync_api import sync_playwright
     spec, pieces, caps, stops, s = timeline(stage, unit, sec); d = work(stage, sec)
@@ -487,6 +530,12 @@ def cmd_render(stage, unit, sec, preview=None):
         ff.stdin.close(); ff.wait(); br.close()
         assert not errs, errs
     if preview: print("preview", mp4); return
+    publish(stage, unit, sec, spec, caps, stops, mp4)
+
+
+def publish(stage, unit, sec, spec, caps, stops, mp4):
+    """the .srt next to a finished mp4, and its entry in index.json"""
+    out_dir, base = os.path.dirname(mp4), sec.replace(".", "-")
     real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], capture_output=True, text=True).stdout)
     srt = os.path.join(out_dir, base + ".srt"); fmt = lambda x: "%02d:%02d:%02d,%03d" % (x // 3600, x % 3600 // 60, x % 60, round(x % 1 * 1000) % 1000)
     open(srt, "w").write("\n".join(f"{i + 1}\n{fmt(c[0])} --> {fmt((caps[i + 1][0] if i + 1 < len(caps) else real) - 0.05)}\n{c[1]}\n" for i, c in enumerate(caps)))
@@ -508,4 +557,5 @@ if __name__ == "__main__":
     elif c == "oldaudio": cmd_oldaudio(st, un, sec)
     elif c == "remix": cmd_remix(st, un, sec)
     elif c == "scene": cmd_scene(st, un, sec, int(sys.argv[5]))
+    elif c == "reintro": cmd_reintro(st, un, sec)
     elif c == "render": cmd_render(st, un, sec, float(sys.argv[5]) if len(sys.argv) > 5 else None)
