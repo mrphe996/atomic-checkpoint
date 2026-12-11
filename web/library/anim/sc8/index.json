@@ -68,5 +68,60 @@
   "name": "fuel_order",
   "file": "sc8/fuel_order.svg",
   "parts": "parts c1 c2 c3 (the three stores, SHOW in turn), a1 a2 (arrows, DRAW), bal (the 'balance' tag)"
+ },
+ {
+  "name": "balance",
+  "file": "sc8/balance.svg",
+  "parts": "parts beam (data-o at its middle: tip it with TIP), fat (the 'extra stored as fat' tag)"
+ },
+ {
+  "name": "needs",
+  "file": "sc8/needs.svg",
+  "parts": "parts p1 p2 p3 (child, older adult, athlete), n1 n2 n3 (their needs)"
+ },
+ {
+  "name": "eat_plate",
+  "file": "sc8/eat_plate.svg",
+  "parts": "parts h (the fruit-and-vegetable half), q1 (starchy quarter), q2 (protein quarter), tips (water, healthier oils, stay active)"
+ },
+ {
+  "name": "malnutrition",
+  "file": "sc8/malnutrition.svg",
+  "parts": "parts mark (slides along the scale: SLIDE), l (too little), m (just right), r (too much)"
+ },
+ {
+  "name": "lunchbox",
+  "file": "sc8/lunchbox.svg",
+  "parts": "parts i1–i5 (sandwich, egg, carrots, orange, water), t1–t5 (what each gives)"
+ },
+ {
+  "name": "junk_lunch",
+  "file": "sc8/junk_lunch.svg",
+  "parts": "parts q (question marks), miss (the 'missing: protein, fruit and vegetables' tag)"
+ },
+ {
+  "name": "sleep",
+  "file": "sc8/sleep.svg",
+  "parts": "parts moon, z (float them), clock hand (data-o at the centre: turn with SWEEP)"
+ },
+ {
+  "name": "exercise",
+  "file": "sc8/exercise.svg",
+  "parts": "parts e1 e2 e3 (runner, weight lifter, stretch), l1 l2 l3 (what each does)"
+ },
+ {
+  "name": "heart_rate",
+  "file": "sc8/heart_rate.svg",
+  "parts": "parts b1 b2 (bars, data-o at the bottom: GROW), v1 v2 (values), d (the 'fell by ?' arrow)"
+ },
+ {
+  "name": "smoking",
+  "file": "sc8/smoking.svg",
+  "parts": "parts smoke (puffs: FLOAT them), s1 s2 s3 (the three substances), lungs"
+ },
+ {
+  "name": "cattle",
+  "file": "sc8/cattle.svg",
+  "parts": "parts gas (CO₂ and methane clouds), t1–t4 (trees that go: CUT), burger"
  }
 ]

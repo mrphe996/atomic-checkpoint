@@ -338,3 +338,183 @@ def fuel_order():
 
 LIBRARY = {"blocks": blocks, "plate": plate, "iodine": iodine, "car": car, "energy_curves": energy_curves, "gut": gut, "repair": repair,
            "kj_bars": kj_bars, "bear": bear, "vitamins": vitamins, "blood": blood, "glasses": glasses, "calcium": calcium, "fuel_order": fuel_order}
+
+
+# ---------------------------------------------------------------- people from the Camday character rig (web/library/fam/rig.js)
+_RIG = {}
+
+
+def person(x, y, k=1.0, skin=0, **q):
+    """a Camday character (role, hair, hairc, face, act, top, extra) standing with its feet at x, y; drawn once by node and kept"""
+    import json, os, re, subprocess
+    q = dict(dict(role="girl", hair="long", hairc="black", face="happy", act="stand", top="blue", extra="none"), **q)
+    key = json.dumps([q, skin], sort_keys=True)
+    if key not in _RIG:
+        rig = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "web", "library", "fam", "rig.js")
+        out = subprocess.run(["node", "-e", f"global.window=global;require({json.dumps(os.path.abspath(rig))});process.stdout.write(CamRig.person({json.dumps(q)},0,0,1,{skin}))"],
+                             capture_output=True, text=True, check=True).stdout
+        _RIG[key] = re.sub(r"<animate[^>]*/>|<animateTransform[^>]*/>", "", out)   # still: the engine moves parts itself
+    return f'<g transform="translate({x} {y - 62 * k:.1f}) scale({k})">{_RIG[key]}</g>'   # the rig's origin is at the hips: its feet are 62 units lower
+
+
+# ---------------------------------------------------------------- 15. energy balance: energy in (food) against energy out (activity)
+def balance():
+    """parts beam (data-o at its middle: tip it with TIP), fat (the 'extra stored as fat' tag)"""
+    out = (f'<path d="M300 300V150" stroke="{INK}" stroke-width="10" stroke-linecap="round"/><path d="M240 312H360" stroke="{INK}" stroke-width="12" stroke-linecap="round"/>'
+           f'<g data-p="beam" data-o="50% 10%"><path d="M80 150H520" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>'
+           f'<path d="M100 150L60 230H180L140 150M500 150L460 230H580L540 150" fill="none" stroke="{GREY}" stroke-width="3"/>'
+           f'<path d="M50 230H190C186 252 170 262 120 262C70 262 54 252 50 230Z" fill="{PALE}" {SW3}/><path d="M450 230H590C586 252 570 262 520 262C470 262 454 252 450 230Z" fill="{PALE}" {SW3}/>'
+           f'{bread(92, 212, 0.6)}{rice(148, 214, 0.6)}{person(520, 230, 0.8, 1, role="girl", hair="ponytail", act="run", top="green")}'
+           f'{label(120, 292, "energy in: food", size=21)}{label(520, 292, "energy out: activity", size=21)}</g>'
+           f'<circle cx="300" cy="150" r="12" fill="{YEL}" {SW3}/>'
+           f'<g data-p="fat"><rect x="140" y="40" width="320" height="44" rx="22" fill="{YEL}" {SW3}/>{label(300, 69, "extra energy is stored as fat", size=20)}</g>')
+    return svg(640, 340, out)
+
+
+TIP = lambda deg: [{"transform": "rotate(0deg)"}, {"transform": f"rotate({deg}deg)"}]
+
+
+# ---------------------------------------------------------------- 16. different people, different needs
+def needs():
+    """parts p1 p2 p3 (child, older adult, athlete), n1 n2 n3 (their needs)"""
+    who = [("p1", person(110, 262, 1.15, 0, role="boy", hair="spiky", act="jump", top="orange"), "growing child", "calcium, protein"),
+           ("p2", person(320, 262, 1.15, 2, role="grandma", hair="bun", hairc="black", act="stand", top="purple", extra="glasses"), "older adult", "vitamin D, fibre"),
+           ("p3", person(530, 262, 1.15, 1, role="man", hair="short", act="run", top="red"), "active person", "more energy")]
+    out = ""
+    for (p, fig, name, need), n in zip(who, (1, 2, 3)):
+        x = 110 + (n - 1) * 210
+        out += (f'<g data-p="{p}">{fig}{label(x, 290, name, size=21)}</g>'
+                f'<g data-p="n{n}"><rect x="{x - 92}" y="306" width="184" height="40" rx="20" fill="{[ORANGE, "#8E6BD8", RED][n - 1]}"/>{label(x, 333, need, size=19, fill="#fff")}</g>')
+    return svg(640, 360, out)
+
+
+# ---------------------------------------------------------------- 17. the healthy eating plate: half fruit and vegetables, a quarter starch, a quarter protein
+def eat_plate():
+    """parts h (the fruit-and-vegetable half), q1 (starchy quarter), q2 (protein quarter), tips (water, healthier oils, stay active)"""
+    cx, cy, r = 230, 205, 190
+    out = (f'<circle cx="{cx}" cy="{cy}" r="{r + 14}" fill="#fff" {SW}/>'
+           f'<g data-p="h"><path d="M{cx} {cy - r}A{r} {r} 0 0 0 {cx} {cy + r}Z" fill="#CDEBB8" {SW3}/>{carrot(170, 110, 1)}{orange_fruit(110, 200, 0.95)}{broccoli(180, 205, 0.95)}'
+           f'{label(150, 295, "½ fruit", size=21)}{label(150, 322, "and veg", size=21)}</g>'
+           f'<g data-p="q1"><path d="M{cx} {cy - r}A{r} {r} 0 0 1 {cx + r} {cy}H{cx}Z" fill="#FBE3B2" {SW3}/>{bread(305, 110, 0.85)}{label(315, 175, "¼ starchy", size=21)}</g>'
+           f'<g data-p="q2"><path d="M{cx + r} {cy}A{r} {r} 0 0 1 {cx} {cy + r}V{cy}Z" fill="#CFE2FA" {SW3}/>{fish(290, 285, 0.8)}{egg(352, 285, 0.6)}{label(318, 242, "¼ protein", size=21)}</g>'
+           f'<g data-p="tips">{glass(500, 100, 1.0)}{label(560, 108, "water", size=20, anchor="start")}{oil(500, 200, 0.8)}{label(560, 208, "healthier oils", size=20, anchor="start")}'
+           f'{person(505, 380, 0.75, 0, role="girl", hair="long", act="run", top="blue")}{label(560, 330, "stay active", size=20, anchor="start")}</g>')
+    return svg(720, 425, out)
+
+
+# ---------------------------------------------------------------- 18. malnutrition: too little or too much
+def malnutrition():
+    """parts mark (slides along the scale: SLIDE), l (too little), m (just right), r (too much)"""
+    out = (f'<rect x="40" y="150" width="560" height="44" rx="22" fill="#fff" {SW}/>'
+           f'<rect x="44" y="154" width="180" height="36" rx="18" fill="#F7B2AC"/><rect x="230" y="154" width="180" height="36" fill="#CDEBB8"/><rect x="416" y="154" width="180" height="36" rx="18" fill="#F7B2AC"/>'
+           f'<g data-p="l">{label(134, 240, "too little", size=22)}{label(134, 270, "kwashiorkor,", size=20, fill=GREY)}{label(134, 296, "weak and tired", size=20, fill=GREY)}</g>'
+           f'<g data-p="m">{label(320, 240, "the right amounts", size=22, fill=GREEN)}</g>'
+           f'<g data-p="r">{label(506, 240, "too much", size=22)}{label(506, 270, "obesity,", size=20, fill=GREY)}{label(506, 296, "heart disease", size=20, fill=GREY)}</g>'
+           f'<g data-p="mark"><path d="M320 140L306 112H334Z" fill="{INK}"/></g>'
+           f'{label(320, 70, "malnutrition: the wrong amounts", size=26)}')
+    return svg(640, 320, out)
+
+
+SLIDE = [{"transform": "translateX(0)"}, {"transform": "translateX(-186px)", "offset": 0.3}, {"transform": "translateX(-186px)", "offset": 0.45},
+         {"transform": "translateX(186px)", "offset": 0.8}, {"transform": "translateX(186px)"}]
+
+
+# ---------------------------------------------------------------- 19. a balanced lunch box, item by item; and a friend's lunch
+def lunchbox():
+    """parts i1–i5 (sandwich, egg, carrots, orange, water), t1–t5 (what each gives)"""
+    out = f'<rect x="30" y="60" width="430" height="270" rx="26" fill="#9DC3F2" {SW}/><rect x="50" y="80" width="390" height="230" rx="18" fill="#fff" {SW3}/>'
+    sand = f'<g transform="translate(130 150) scale(1.3)"><path d="M-60 30L0-40L60 30Z" fill="#E7B46A" {SW3}/><path d="M-50 24L0-32L50 24Z" fill="#FBE3B2"/><path d="M-44 20H44" stroke="#7BC46B" stroke-width="6"/></g>'
+    items = [(sand, "wholegrain bread: starch, fibre"), (egg(245, 150, 1.4) + f'<ellipse cx="245" cy="153" rx="13" ry="16" fill="{YEL}"/>', "egg: protein"),
+             (carrot(335, 150, 1.4) + carrot(370, 150, 1.4), "carrots: vitamin A"), (orange_fruit(150, 250, 1.4), "orange: vitamin C, fibre"),
+             (f'<g transform="translate(310 250) scale(1.3)"><rect x="-16" y="-40" width="32" height="74" rx="10" fill="#BFE3F7" {SW3}/><rect x="-8" y="-52" width="16" height="14" rx="3" fill="{BLUE}" {SW3}/></g>', "water, not a sugary drink")]
+    for i, (art, text) in enumerate(items, 1):
+        out += f'<g data-p="i{i}">{art}</g><g data-p="t{i}"><rect x="476" y="{34 + i * 54}" width="300" height="44" rx="22" fill="{PALE}" {SW3}/>{label(626, 63 + i * 54, text, size=18)}</g>'
+    return svg(790, 360, out)
+
+
+def junk_lunch():
+    """parts q (question marks), miss (the 'missing: protein, fruit and vegetables' tag)"""
+    crisps = f'<g transform="translate(120 170)"><path d="M-50-70H50L40 70H-40Z" fill="{RED}" {SW}/><ellipse cx="0" cy="-4" rx="26" ry="18" fill="{YEL}" {SW3}/></g>'
+    choc = f'<g transform="translate(300 180)"><rect x="-70" y="-40" width="140" height="80" rx="8" fill="#6B3E26" {SW}/><path d="M-70-40H10V40H-70Z" fill="#8E5BD8" {SW3}/></g>'
+    can = f'<g transform="translate(480 170)"><rect x="-34" y="-70" width="68" height="140" rx="14" fill="{ORANGE}" {SW}/><path d="M-34-40H34M-34 40H34" {SW3}/></g>'
+    return svg(600, 330, crisps + choc + can + f'<g data-p="q">{label(120, 70, "?", size=44, fill=GREY)}{label(300, 70, "?", size=44, fill=GREY)}{label(480, 70, "?", size=44, fill=GREY)}</g>')
+
+
+# ---------------------------------------------------------------- 20. sleep: about 8 hours a night
+def sleep():
+    """parts moon, z (float them), clock hand (data-o at the centre: turn with SWEEP)"""
+    out = (f'<g data-p="moon"><path d="M120 60A60 60 0 1 0 190 150A48 48 0 1 1 120 60Z" fill="{YEL}" {SW}/></g>'
+           f'<rect x="230" y="200" width="330" height="70" rx="16" fill="#9DC3F2" {SW}/><rect x="230" y="170" width="90" height="40" rx="16" fill="#fff" {SW3}/>'
+           f'<path d="M230 270V300M560 270V300" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>'
+           f'<g data-p="z">{label(380, 150, "z", size=34)}{label(410, 115, "z", size=28)}{label(436, 86, "z", size=22)}</g>'
+           f'<circle cx="520" cy="90" r="56" fill="#fff" {SW}/>{label(520, 168, "about 8 hours", size=22)}'
+           f'<g data-p="hand" data-o="50% 100%"><path d="M520 90V48" stroke="{RED}" stroke-width="6" stroke-linecap="round"/></g><circle cx="520" cy="90" r="6" fill="{INK}"/>')
+    return svg(620, 320, out)
+
+
+SWEEP = [{"transform": "rotate(0deg)"}, {"transform": "rotate(240deg)"}]
+
+
+# ---------------------------------------------------------------- 21. exercise: heart, muscles, flexibility
+def exercise():
+    """parts e1 e2 e3 (runner, weight lifter, stretch), l1 l2 l3 (what each does)"""
+    lift = person(300, 238, 1.1, 1, role="man", hair="short", act="stand", top="green") + f'<g transform="translate(372 200)"><path d="M-22 0H22" stroke="{INK}" stroke-width="8" stroke-linecap="round"/><rect x="-32" y="-16" width="14" height="32" rx="4" fill="{INK}"/><rect x="18" y="-16" width="14" height="32" rx="4" fill="{INK}"/></g>'
+    who = [(person(110, 238, 1.1, 0, role="girl", hair="ponytail", act="run", top="red"), "running, jumping", "a stronger heart"),
+           (lift, "lifting weights", "stronger muscles"), (person(530, 238, 1.1, 2, role="woman", hair="bun", act="clap", top="purple"), "stretching, yoga", "flexible joints")]
+    out = ""
+    for n, (fig, name, gain) in enumerate(who, 1):
+        x = 110 + (n - 1) * 210
+        out += (f'<g data-p="e{n}">{fig}{label(x, 270, name, size=20)}</g>'
+                f'<g data-p="l{n}"><rect x="{x - 92}" y="286" width="184" height="40" rx="20" fill="{[RED, GREEN, "#8E6BD8"][n - 1]}"/>{label(x, 313, gain, size=19, fill="#fff")}</g>')
+    return svg(640, 340, out)
+
+
+# ---------------------------------------------------------------- 22. resting heart rate before and after eight weeks of exercise (78 → 69 bpm)
+def heart_rate():
+    """parts b1 b2 (bars, data-o at the bottom: GROW), v1 v2 (values), d (the 'fell by ?' arrow)"""
+    base, k = 300, 3.0   # 1 bpm = 3 px, axis from 0
+    out = f'<path d="M60 {base}H560" {SW}/>'
+    for v in (20, 40, 60, 80):
+        y = base - v * k; out += f'<path d="M60 {y:.0f}H560" stroke="#D7DEEA" stroke-width="2"/>{label(50, y + 7, v, size=18, anchor="end", fill=GREY)}'
+    for i, (name, v, col) in enumerate((("start", 78, "#F7B2AC"), ("after 8 weeks", 69, "#9DC3F2")), 1):
+        x = 130 + (i - 1) * 220; h = v * k
+        out += (f'<g data-p="b{i}" data-o="50% 100%"><rect x="{x}" y="{base - h:.0f}" width="120" height="{h:.0f}" rx="10" fill="{col}" {SW3}/></g>'
+                f'{label(x + 60, base + 32, name, size=21)}<g data-p="v{i}">{label(x + 60, base - h - 12, f"{v} bpm", size=26)}</g>')
+    out += f'{label(310, 26, "resting heart rate (beats per minute)", size=20, fill=GREY)}'
+    return svg(620, 340, out)
+
+
+# ---------------------------------------------------------------- 23. harmful habits: smoking (nicotine, carbon monoxide, tar)
+def smoking():
+    """parts smoke (puffs: FLOAT them), s1 s2 s3 (the three substances), lungs"""
+    out = (f'<rect x="40" y="230" width="260" height="34" rx="8" fill="#fff" {SW}/><rect x="40" y="230" width="70" height="34" rx="8" fill="{ORANGE}" {SW3}/>'
+           f'<rect x="292" y="232" width="18" height="30" rx="5" fill="{RED}"/>'
+           f'<g data-p="smoke"><circle cx="320" cy="200" r="16" fill="#C9CFDA"/><circle cx="340" cy="160" r="22" fill="#C9CFDA"/><circle cx="330" cy="110" r="28" fill="#D7DEEA"/></g>'
+           f'<g data-p="lungs"><path d="M470 70V120M470 120L430 140M470 120L510 140" fill="none" {SW3}/>'
+           f'<path d="M430 120C390 120 380 180 384 230C388 270 440 268 446 236L448 150Z" fill="#F7B2AC" {SW}/><path d="M510 120C550 120 560 180 556 230C552 270 500 268 494 236L492 150Z" fill="#F7B2AC" {SW}/>'
+           f'<g data-p="tar"><circle cx="412" cy="200" r="10" fill="#4A3A2A"/><circle cx="526" cy="214" r="12" fill="#4A3A2A"/><circle cx="420" cy="236" r="8" fill="#4A3A2A"/></g></g>')
+    tags = [("nicotine: addictive, raises heart rate", ORANGE), ("carbon monoxide: less oxygen in blood", RED), ("tar: coats the lungs, cancer risk", "#4A3A2A")]
+    for i, (t, c) in enumerate(tags, 1):
+        out += f'<g data-p="s{i}"><rect x="10" y="{262 + i * 54}" width="600" height="46" rx="23" fill="{c}"/>{label(310, 293 + i * 54, t, size=23, fill="#fff")}</g>'
+    return svg(620, 480, out)
+
+
+# ---------------------------------------------------------------- 24. food and the environment: cattle, forests and a plant-based burger
+def cattle():
+    """parts gas (CO₂ and methane clouds), t1–t4 (trees that go: CUT), burger"""
+    cow = (f'<g transform="translate(170 210)"><rect x="-80" y="-50" width="150" height="80" rx="30" fill="#fff" {SW}/><circle cx="-30" cy="-20" r="14" fill="{INK}"/><circle cx="30" cy="0" r="12" fill="{INK}"/>'
+           f'<path d="M-60 30V70M-30 30V70M30 30V70M55 30V70" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>'
+           f'<rect x="60" y="-70" width="60" height="56" rx="20" fill="#fff" {SW}/><ellipse cx="104" cy="-28" rx="18" ry="12" fill="{PINK}" {SW3}/><path d="M70-72L62-88M110-72L118-88" {SW3}/></g>')
+    out = cow + (f'<g data-p="gas"><rect x="210" y="40" width="96" height="40" rx="20" fill="#D7DEEA" {SW3}/>{label(258, 67, "CO₂", size=20)}'
+                 f'<rect x="320" y="70" width="130" height="40" rx="20" fill="#D7DEEA" {SW3}/>{label(385, 97, "methane", size=20)}</g>')
+    for i, x in enumerate((420, 470, 520, 570), 1):
+        out += f'<g data-p="t{i}" data-o="50% 100%"><path d="M{x} 280V250" stroke="#8B5A3C" stroke-width="10"/><path d="M{x} 170L{x - 28} 254H{x + 28}Z" fill="{GREEN}" {SW3}/></g>'
+    out += (f'<g data-p="burger"><g transform="translate(520 60)"><path d="M-50 0C-50-36 50-36 50 0Z" fill="#E7B46A" {SW3}/><rect x="-54" y="2" width="108" height="16" rx="8" fill="#7BC46B" {SW3}/>'
+            f'<rect x="-52" y="18" width="104" height="18" rx="9" fill="#B3473A" {SW3}/><path d="M-50 38H50C50 54-50 54-50 38Z" fill="#E7B46A" {SW3}/></g>{label(520, 135, "plant-based burger", size=19)}</g>')
+    return svg(620, 300, out)
+
+
+CUT = [{"transform": "rotate(0deg)", "opacity": 1}, {"transform": "rotate(80deg)", "opacity": 0}]
+
+LIBRARY.update({"balance": balance, "needs": needs, "eat_plate": eat_plate, "malnutrition": malnutrition, "lunchbox": lunchbox, "junk_lunch": junk_lunch,
+                "sleep": sleep, "exercise": exercise, "heart_rate": heart_rate, "smoking": smoking, "cattle": cattle})
