@@ -1,0 +1,191 @@
+1
+00:00:00,600 --> 00:00:07,750
+Welcome to Unit 3: Ecosystems.
+
+2
+00:00:07,800 --> 00:00:10,040
+Bees carry pollen from flower to flower.
+
+3
+00:00:10,090 --> 00:00:18,260
+Without pollinators, many plants couldn't make seeds and fruit, and whole ecosystems, including our food supply, would suffer.
+
+4
+00:00:18,310 --> 00:00:24,770
+Let's explore how living things depend on each other, and how humans affect them.
+
+5
+00:00:24,820 --> 00:00:31,330
+A population is a group of organisms of one species living in an area, like a herd of elephants.
+
+6
+00:00:31,380 --> 00:00:40,450
+A community is all the populations of different species living in the same area: elephants, giraffes, zebras, trees and grasses together.
+
+7
+00:00:40,500 --> 00:00:46,940
+An ecosystem is the community plus all its interactions with non-living factors, like light, water and temperature.
+
+8
+00:00:46,990 --> 00:00:50,870
+Organisms depend on each other for food and shelter.
+
+9
+00:00:50,920 --> 00:01:00,940
+An ecosystem can be as big as a mountain range, or as small as a sealed glass jar!
+
+10
+00:01:00,990 --> 00:01:02,920
+There are many types of ecosystem.
+
+11
+00:01:02,970 --> 00:01:05,890
+Forests get lots of rain and have very varied life.
+
+12
+00:01:05,940 --> 00:01:08,050
+Grasslands are open, sunny and windy.
+
+13
+00:01:08,100 --> 00:01:12,950
+Deserts get little rain and lots of sun, with only a few producers.
+
+14
+00:01:13,000 --> 00:01:18,540
+Freshwater ecosystems include ponds, rivers and lakes and the land around them.
+
+15
+00:01:18,590 --> 00:01:28,010
+Saltwater ecosystems, the oceans, cover most of Earth's surface and include coral reefs.
+
+16
+00:01:28,060 --> 00:01:30,590
+Within an ecosystem there are many habitats.
+
+17
+00:01:30,640 --> 00:01:34,630
+A habitat is the place where a particular organism lives and thrives.
+
+18
+00:01:34,680 --> 00:01:42,040
+A deer's habitat is the forest, but a tiny beetle's habitat might be the bark of a single tree.
+
+19
+00:01:42,090 --> 00:01:45,590
+Twelve woodlice are placed in the middle of a choice chamber.
+
+20
+00:01:45,640 --> 00:01:50,020
+One side is dry and light; the other side is damp and dark.
+
+21
+00:01:50,070 --> 00:01:53,730
+Predict: where will most of the woodlice be after ten minutes?
+
+22
+00:01:53,780 --> 00:01:58,790
+Pause and decide.
+
+23
+00:01:58,840 --> 00:01:59,190
+Watch.
+
+24
+00:01:59,240 --> 00:02:02,750
+The woodlice crawl around the chamber for ten minutes.
+
+25
+00:02:02,800 --> 00:02:09,350
+Ten woodlice are now on the damp, dark side, and only two are on the dry, light side.
+
+26
+00:02:09,400 --> 00:02:10,590
+Explain what you saw.
+
+27
+00:02:10,640 --> 00:02:17,700
+Woodlice lose water easily through their body covering, so they survive best in damp places, like under logs and stones.
+
+28
+00:02:17,750 --> 00:02:21,190
+Moving away from light also helps them hide from predators.
+
+29
+00:02:21,240 --> 00:02:24,100
+This behaviour is an adaptation to their habitat.
+
+30
+00:02:24,150 --> 00:02:31,310
+Pause and explain it in your own words.
+
+31
+00:02:31,360 --> 00:02:39,540
+A class places square frames called quadrats at random in three parts of the school field and counts the daisies in each one.
+
+32
+00:02:39,590 --> 00:02:42,810
+In full sun there are about 14 daisies per quadrat.
+
+33
+00:02:42,860 --> 00:02:47,280
+In part shade there are 8, and under the trees only 2.
+
+34
+00:02:47,330 --> 00:02:59,920
+Pause and decide: which non-living factor most likely affects where daisies grow, and why do we use many quadrats placed at random?
+
+35
+00:02:59,970 --> 00:03:03,720
+Each organism has features that help it survive in its habitat.
+
+36
+00:03:03,770 --> 00:03:06,050
+These are adaptations.
+
+37
+00:03:06,100 --> 00:03:17,080
+A forest monkey has physical adaptations: long, strong limbs for climbing, a tail for balance and gripping branches, feet that grip like hands, and teeth that grind leaves, seeds and fruit.
+
+38
+00:03:17,130 --> 00:03:25,150
+It also has a behavioural adaptation: living high in the treetops, where there's food and protection from most predators.
+
+39
+00:03:25,200 --> 00:03:27,110
+A dolphin is adapted to the ocean.
+
+40
+00:03:27,160 --> 00:03:37,150
+It has a streamlined body, a blowhole on top of its head for breathing, fins and flippers to steer, a strong tail, and a thick layer of blubber to keep warm.
+
+41
+00:03:37,200 --> 00:03:47,420
+Dolphins also have behavioural adaptations: they live in groups called pods and communicate with each other.
+
+42
+00:03:47,470 --> 00:03:49,080
+Plants have adaptations too.
+
+43
+00:03:49,130 --> 00:03:56,540
+The resurrection plant curls up into a ball to survive drought, then opens again when it rains!
+
+44
+00:03:56,590 --> 00:04:00,030
+Human activities and climate change threaten biodiversity.
+
+45
+00:04:00,080 --> 00:04:09,630
+Scientists estimate that two out of five plant species are endangered, and losing them could threaten many other organisms and our food supply.
+
+46
+00:04:09,680 --> 00:04:15,830
+So botanists and geneticists store seeds in more than 1500 seed banks around the world.
+
+47
+00:04:15,880 --> 00:04:24,670
+Seeds are kept in the dark, with low humidity, at about minus 20 degrees Celsius, so they won't start to grow.
+
+48
+00:04:24,720 --> 00:04:43,110
+Vaults like the Svalbard Global Seed Vault are protected from floods and earthquakes, and every container is clearly labelled with the plant variety and where it was collected.
