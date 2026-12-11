@@ -1,0 +1,27 @@
+1
+00:00:07,800 --> 00:00:15,090
+An atom that loses or gains electrons becomes a charged ion.
+
+2
+00:00:15,140 --> 00:00:23,810
+Metals lose electrons to form positive ions, or cations: sodium loses one.
+
+3
+00:00:23,860 --> 00:00:32,400
+Non-metals gain electrons to form negative ions, or anions: chlorine gains one.
+
+4
+00:00:32,450 --> 00:00:33,930
+Opposite charges attract.
+
+5
+00:00:33,980 --> 00:00:42,820
+This electrostatic attraction between oppositely charged ions is an ionic bond,
+
+6
+00:00:42,870 --> 00:00:49,050
+forming sodium chloride: table salt.
+
+7
+00:00:49,100 --> 00:01:06,550
+Magnesium loses two electrons, so it bonds with two chloride ions to make magnesium chloride.

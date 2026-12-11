@@ -1,0 +1,155 @@
+1
+00:00:07,800 --> 00:00:14,050
+Electrodes connected to a bulb are dipped into solid salt crystals, a salt solution, and a sugar solution.
+
+2
+00:00:14,100 --> 00:00:16,300
+Predict: in which will the bulb light?
+
+3
+00:00:16,350 --> 00:00:21,360
+Pause and decide.
+
+4
+00:00:21,410 --> 00:00:21,760
+Watch.
+
+5
+00:00:21,810 --> 00:00:24,920
+The circuit is completed in each beaker in turn.
+
+6
+00:00:24,970 --> 00:00:27,490
+Only the salt solution lights the bulb.
+
+7
+00:00:27,540 --> 00:00:31,190
+Solid salt and the sugar solution do not.
+
+8
+00:00:31,240 --> 00:00:32,450
+Explain what you saw.
+
+9
+00:00:32,500 --> 00:00:34,020
+Salt is an ionic compound.
+
+10
+00:00:34,070 --> 00:00:37,760
+In the solid, its ions are fixed in a lattice and cannot move.
+
+11
+00:00:37,810 --> 00:00:44,120
+Dissolved in water, the ions are free to move and carry charge, so the solution conducts.
+
+12
+00:00:44,170 --> 00:00:48,790
+Sugar is made of covalent molecules with no charge, so its solution does not conduct.
+
+13
+00:00:48,840 --> 00:00:55,830
+Pause and explain it in your own words.
+
+14
+00:00:55,880 --> 00:01:03,370
+Substances made of small, separate molecules, like bromine, oxygen, carbon dioxide and water, have a simple molecular structure.
+
+15
+00:01:03,420 --> 00:01:08,560
+They have low melting and boiling points and don't conduct electricity.
+
+16
+00:01:08,610 --> 00:01:15,470
+Bromine boils at just 59 degrees Celsius.
+
+17
+00:01:15,520 --> 00:01:19,240
+In giant covalent structures, atoms form a huge network of bonds.
+
+18
+00:01:19,290 --> 00:01:23,240
+In diamond, each carbon bonds to four others, so it's extremely hard.
+
+19
+00:01:23,290 --> 00:01:32,560
+In graphite, each bonds to three, in sliding layers, so it's soft and conducts electricity.
+
+20
+00:01:32,610 --> 00:01:40,630
+Ionic compounds like sodium chloride form a giant ionic lattice held by strong electrostatic forces, so they have high melting points.
+
+21
+00:01:40,680 --> 00:01:50,770
+They conduct electricity only when melted or dissolved, because then the ions can move.
+
+22
+00:01:50,820 --> 00:01:56,210
+Here are the melting points of four solids, from published chemistry data.
+
+23
+00:01:56,260 --> 00:02:01,680
+Sulfur, made of small molecules, melts at only 115 degrees Celsius.
+
+24
+00:02:01,730 --> 00:02:13,730
+Sodium chloride melts at 801, silicon dioxide, found in sand, at about 1713, and magnesium oxide at 2852.
+
+25
+00:02:13,780 --> 00:02:24,210
+Pause and decide: why does sulfur melt at such a low temperature compared with the other three?
+
+26
+00:02:24,260 --> 00:02:25,890
+Now it is your turn to shine!
+
+27
+00:02:25,940 --> 00:02:30,550
+Pause the video after each question and try to answer it first.
+
+28
+00:02:30,600 --> 00:02:32,760
+Question 1: Why is neon unreactive?
+
+29
+00:02:32,810 --> 00:02:38,010
+Pause the video now.
+
+30
+00:02:38,060 --> 00:02:41,770
+Answer: It has a full outer shell of electrons.
+
+31
+00:02:41,820 --> 00:02:43,930
+Question 2: What is a covalent bond?
+
+32
+00:02:43,980 --> 00:02:49,130
+Pause the video now.
+
+33
+00:02:49,180 --> 00:02:53,620
+Answer: A shared pair of electrons between non-metal atoms.
+
+34
+00:02:53,670 --> 00:02:56,240
+Question 3: What is a negative ion called?
+
+35
+00:02:56,290 --> 00:03:01,490
+Pause the video now.
+
+36
+00:03:01,540 --> 00:03:03,970
+Answer: An anion.
+
+37
+00:03:04,020 --> 00:03:07,060
+Question 4: Why is graphite soft but diamond hard?
+
+38
+00:03:07,110 --> 00:03:12,300
+Pause the video now.
+
+39
+00:03:12,350 --> 00:03:22,870
+Answer: Graphite's layers slide; diamond's atoms each have four strong bonds.
