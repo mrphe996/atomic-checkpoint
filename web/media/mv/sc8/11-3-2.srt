@@ -1,0 +1,127 @@
+1
+00:00:07,800 --> 00:00:09,550
+Electromagnets are everywhere.
+
+2
+00:00:09,600 --> 00:00:17,050
+A loudspeaker has a coil behind its cone: changing current makes a changing magnetic field that moves the cone, making sound.
+
+3
+00:00:17,100 --> 00:00:26,670
+Electric bells, motors in blenders and fans, and computer hard drives all use electromagnets.
+
+4
+00:00:26,720 --> 00:00:32,610
+In industry, giant electromagnets on cranes lift scrap iron and steel, then switch off to drop it.
+
+5
+00:00:32,660 --> 00:00:36,780
+Recycling plants use them to pull magnetic metals out of mixed waste.
+
+6
+00:00:36,830 --> 00:00:45,430
+Power station generators use spinning electromagnets to produce electricity.
+
+7
+00:00:45,480 --> 00:00:50,340
+In hospitals, MRI scanners use a huge magnet to line up hydrogen atoms in your body.
+
+8
+00:00:50,390 --> 00:01:03,240
+Radio waves knock them out of line; as they flip back, they release energy, which the scanner uses to build detailed pictures inside you.
+
+9
+00:01:03,290 --> 00:01:06,720
+Electromagnets are hidden inside many everyday things.
+
+10
+00:01:06,770 --> 00:01:08,140
+Here are four of them.
+
+11
+00:01:08,190 --> 00:01:12,910
+In an electric doorbell, pressing the button switches on an electromagnet.
+
+12
+00:01:12,960 --> 00:01:17,720
+It pulls a metal striker onto the bell, and the bell rings.
+
+13
+00:01:17,770 --> 00:01:20,940
+Some security doors are held shut by an electromagnet.
+
+14
+00:01:20,990 --> 00:01:26,230
+When a card is accepted, the current is switched off and the door opens.
+
+15
+00:01:26,280 --> 00:01:34,600
+In speakers and headphones, a changing current in a coil makes a changing magnetic field, which moves a cone and makes sound.
+
+16
+00:01:34,650 --> 00:01:45,370
+At recycling centres, an electromagnet lifts steel cans out of mixed rubbish, leaving the aluminium cans behind.
+
+17
+00:01:45,420 --> 00:01:51,570
+All of these work because an electromagnet can be switched on and off, and its strength can be controlled.
+
+18
+00:01:51,620 --> 00:01:59,630
+Pause and think of one more device that might use one.
+
+19
+00:01:59,680 --> 00:02:01,320
+Now it is your turn to shine!
+
+20
+00:02:01,370 --> 00:02:05,980
+Pause the video after each question and try to answer it first.
+
+21
+00:02:06,030 --> 00:02:10,060
+Question 1: What happens when two North poles are brought together?
+
+22
+00:02:10,110 --> 00:02:15,280
+Pause the video now.
+
+23
+00:02:15,330 --> 00:02:17,820
+Answer: They repel.
+
+24
+00:02:17,870 --> 00:02:20,500
+Question 2: Name three magnetic materials.
+
+25
+00:02:20,550 --> 00:02:25,770
+Pause the video now.
+
+26
+00:02:25,820 --> 00:02:29,390
+Answer: Iron, nickel and cobalt (also steel).
+
+27
+00:02:29,440 --> 00:02:33,010
+Question 3: Give two ways to make an electromagnet stronger.
+
+28
+00:02:33,060 --> 00:02:38,270
+Pause the video now.
+
+29
+00:02:38,320 --> 00:02:42,110
+Answer: More turns, more current, or an iron core.
+
+30
+00:02:42,160 --> 00:02:47,260
+Question 4: Why are electromagnets used in scrapyards instead of permanent magnets?
+
+31
+00:02:47,310 --> 00:02:52,550
+Pause the video now.
+
+32
+00:02:52,600 --> 00:03:01,430
+Answer: They can be switched off to drop the metal.
