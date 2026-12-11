@@ -1,0 +1,111 @@
+1
+00:00:07,800 --> 00:00:09,890
+Every egg carries an X chromosome.
+
+2
+00:00:09,940 --> 00:00:12,090
+A sperm carries either an X or a Y.
+
+3
+00:00:12,140 --> 00:00:18,450
+We model this by tossing a coin 100 times: heads for an X sperm, tails for a Y sperm.
+
+4
+00:00:18,500 --> 00:00:21,450
+Predict: how many of the 100 'babies' will be girls?
+
+5
+00:00:21,500 --> 00:00:26,490
+Pause and decide.
+
+6
+00:00:26,540 --> 00:00:26,940
+Watch.
+
+7
+00:00:26,990 --> 00:00:31,480
+After 20 tosses, there are 11 girls and 9 boys.
+
+8
+00:00:31,530 --> 00:00:37,860
+After 100 tosses, there are 48 girls and 52 boys: very close to half each.
+
+9
+00:00:37,910 --> 00:00:39,060
+Explain what you saw.
+
+10
+00:00:39,110 --> 00:00:45,720
+Half of all sperm carry an X and half carry a Y, so each baby has an equal chance of being XX, a girl, or XY, a boy.
+
+11
+00:00:45,770 --> 00:00:51,840
+Small samples can be uneven, but with many tosses the result gets close to half and half.
+
+12
+00:00:51,890 --> 00:00:53,800
+The father's sperm decides the sex.
+
+13
+00:00:53,850 --> 00:01:00,880
+Pause and explain it in your own words.
+
+14
+00:01:00,930 --> 00:01:04,660
+Inheritance is the passing of traits from parents to offspring.
+
+15
+00:01:04,710 --> 00:01:11,720
+Sperm and egg cells have only 23 chromosomes each.
+
+16
+00:01:11,770 --> 00:01:18,360
+At fertilisation their nuclei fuse, making a zygote with all 46 and a unique combination of DNA.
+
+17
+00:01:18,410 --> 00:01:24,130
+One pair of chromosomes decides sex: females are XX and males are XY.
+
+18
+00:01:24,180 --> 00:01:27,220
+Every egg carries an X, but a sperm can carry an X or a Y.
+
+19
+00:01:27,270 --> 00:01:35,540
+So the father's sperm decides: X makes a girl, Y makes a boy, about fifty-fifty.
+
+20
+00:01:35,590 --> 00:01:39,930
+The zygote divides into a ball of cells, which implants in the uterus wall.
+
+21
+00:01:39,980 --> 00:01:43,390
+It's called an embryo until about nine weeks, then a fetus.
+
+22
+00:01:43,440 --> 00:01:53,910
+If one zygote splits in two, we get identical twins; two separate eggs give non-identical twins.
+
+23
+00:01:53,960 --> 00:01:56,920
+The fetus grows in the uterus for about 40 weeks.
+
+24
+00:01:56,970 --> 00:02:02,500
+The placenta passes oxygen, nutrients and antibodies from the mother and takes away wastes.
+
+25
+00:02:02,550 --> 00:02:11,520
+The umbilical cord connects them, and the amnion and its fluid cushion the fetus.
+
+26
+00:02:11,570 --> 00:02:16,830
+Harmful substances also cross the placenta, especially in the first weeks, when organs form.
+
+27
+00:02:16,880 --> 00:02:21,240
+A balanced diet with folic acid, iron and calcium is vital.
+
+28
+00:02:21,290 --> 00:02:35,190
+Smoking, alcohol and drugs can cause birth defects, low birth weight or miscarriage.
