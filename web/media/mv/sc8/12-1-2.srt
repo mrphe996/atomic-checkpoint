@@ -1,0 +1,83 @@
+1
+00:00:07,800 --> 00:00:12,440
+Welcome to Unit 12: Renewable and Non-Renewable Energy Resources.
+
+2
+00:00:12,490 --> 00:00:20,810
+Solar panels use photovoltaic cells: particles of light, called photons, knock electrons out of atoms,
+
+3
+00:00:20,860 --> 00:00:22,390
+making an electric current.
+
+4
+00:00:22,440 --> 00:00:23,860
+It's clean and renewable.
+
+5
+00:00:23,910 --> 00:00:28,580
+But which energy resources are truly sustainable?
+
+6
+00:00:28,630 --> 00:00:35,550
+An energy resource is anything from which we can get energy.
+
+7
+00:00:35,600 --> 00:00:43,180
+Wood can be burnt to release its stored chemical energy as heat.
+
+8
+00:00:43,230 --> 00:00:55,070
+Others include fossil fuels like coal and oil, gases, nuclear fuels like uranium, biofuels, and electricity stored in cells.
+
+9
+00:00:55,120 --> 00:01:07,520
+Every part of society needs energy: homes for heating, lighting and cooking; transport; industry; computers and data centres; farming; and healthcare.
+
+10
+00:01:07,570 --> 00:01:15,310
+Most of the energy we use is in the form of electricity.
+
+11
+00:01:15,360 --> 00:01:21,280
+Imagine life without a reliable energy supply: homes go dark, factories stop and the economy suffers.
+
+12
+00:01:21,330 --> 00:01:27,080
+Today we use more technology, and so more energy, than ever before.
+
+13
+00:01:27,130 --> 00:01:29,900
+Energy is needed in every part of daily life.
+
+14
+00:01:29,950 --> 00:01:33,290
+Here are four places that depend on a reliable supply.
+
+15
+00:01:33,340 --> 00:01:41,010
+At home we use energy for cooking, lighting, heating or cooling rooms, and charging our phones and laptops.
+
+16
+00:01:41,060 --> 00:01:48,270
+Buses, cars, trains and planes all need a fuel, such as petrol or diesel, or electricity stored in batteries.
+
+17
+00:01:48,320 --> 00:01:50,640
+Hospitals need power all day and night.
+
+18
+00:01:50,690 --> 00:01:55,900
+Many have back-up generators so that life-support machines never stop.
+
+19
+00:01:55,950 --> 00:02:03,820
+Every message and photo you store on lai sits in a data centre, where thousands of computers run and are cooled non-stop.
+
+20
+00:02:03,870 --> 00:02:13,460
+If the energy supply fails, homes go dark, transport stops and hospitals rely on back-up power.
+
+21
+00:02:13,510 --> 00:02:25,830
+Pause and think: which energy resource does your home rely on?

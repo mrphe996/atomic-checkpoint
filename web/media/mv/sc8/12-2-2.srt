@@ -1,0 +1,107 @@
+1
+00:00:07,800 --> 00:00:20,120
+Fossil fuels formed from the remains of living things, buried and exposed to intense heat and pressure underground over millions of years.
+
+2
+00:00:20,170 --> 00:00:23,790
+Coal formed from layers of decayed plant matter and is mined.
+
+3
+00:00:23,840 --> 00:00:31,530
+Crude oil and natural gas formed mostly from marine microorganisms and are extracted by drilling deep into rock.
+
+4
+00:00:31,580 --> 00:00:34,060
+In a power station, fossil fuels are burnt.
+
+5
+00:00:34,110 --> 00:00:45,070
+The heat turns water into steam, the steam drives turbines, and the turbines turn generators that produce electricity.
+
+6
+00:00:45,120 --> 00:00:50,580
+Fossil fuels took millions of years to form, so they can't be replaced as fast as we use them.
+
+7
+00:00:50,630 --> 00:00:52,170
+They can only be used once.
+
+8
+00:00:52,220 --> 00:01:00,410
+That's why they're called non-renewable energy resources.
+
+9
+00:01:00,460 --> 00:01:11,100
+Burning fossil fuels releases carbon dioxide, a greenhouse gas responsible for global warming, and toxic pollutants such as sulfur dioxide and nitrogen oxides.
+
+10
+00:01:11,150 --> 00:01:18,880
+Global warming and climate change are linked to more extreme weather: heatwaves, floods, tropical storms, droughts and wildfires.
+
+11
+00:01:18,930 --> 00:01:24,580
+Scientists classify these events and map them with keys to plan future action.
+
+12
+00:01:24,630 --> 00:01:30,360
+Fracking pumps water, sand and chemicals at high pressure into shale rock to release trapped gas.
+
+13
+00:01:30,410 --> 00:01:35,970
+It can cause tremors, releases greenhouse and toxic gases, uses lots of water and makes noise.
+
+14
+00:01:36,020 --> 00:01:43,080
+And shale gas is still a fossil fuel.
+
+15
+00:01:43,130 --> 00:01:54,130
+Climate scientists compared the carbon dioxide released for each unit of electricity, a kilowatt hour, over the whole life of a power station, from building it to running it.
+
+16
+00:01:54,180 --> 00:02:01,250
+Coal releases about 820 grams for every kilowatt hour, and natural gas about 490.
+
+17
+00:02:01,300 --> 00:02:11,120
+Solar panels release about 48 grams, while nuclear and wind release only about 12 and 11.
+
+18
+00:02:11,170 --> 00:02:24,290
+Pause and decide: why do solar, wind and nuclear still release a little carbon dioxide, even though nothing is burnt to make the electricity?
+
+19
+00:02:24,340 --> 00:02:27,140
+Some atoms, like uranium, have a large nucleus.
+
+20
+00:02:27,190 --> 00:02:33,050
+Fire a neutron at it, and the nucleus splits, releasing energy and more neutrons.
+
+21
+00:02:33,100 --> 00:02:35,540
+These split more nuclei in a chain reaction.
+
+22
+00:02:35,590 --> 00:02:40,950
+This is nuclear fission.
+
+23
+00:02:41,000 --> 00:02:48,360
+In a nuclear power plant, the heat from fission boils water into steam, which turns turbines, just as in a coal power station.
+
+24
+00:02:48,410 --> 00:02:53,350
+Uranium is mined and limited, so nuclear fuel is also non-renewable.
+
+25
+00:02:53,400 --> 00:02:57,060
+Uranium mining clears land and its waste can pollute water.
+
+26
+00:02:57,110 --> 00:03:00,900
+Radioactive waste must be stored safely for a very long time.
+
+27
+00:03:00,950 --> 00:03:14,070
+Hot cooling water harms aquatic life, and accidents like Chernobyl in 1986 contaminate land for thousands of years.
