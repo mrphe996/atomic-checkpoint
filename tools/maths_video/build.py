@@ -487,14 +487,14 @@ def cmd_reintro(stage, unit, sec):
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-", *ENC, os.path.join(d, "a.mp4")], stdin=subprocess.PIPE)
         shoot(pg, pg.query_selector("#stage"), 0, f_new, ff.stdin); ff.stdin.close(); ff.wait(); br.close(); assert not errs, errs
     run("-i", old, "-filter_complex", f"[0:v]trim=start_frame={f_old},setpts=PTS-STARTPTS[v];color=c=0xFFD84D:s=1920x12:r={FPS}[b];"
-        f"[v][b]overlay=x='-w+W*(t+{f_new / FPS})/{spec['total']}':y=H-12:eval=frame:shortest=1", "-an", *ENC, "-force_key_frames", ",".join(f"{(f - f_new) / FPS:.3f}" for f in scene_cuts(spec)[1:]), os.path.join(d, "c.mp4"))
+        f"[v][b]overlay=x='-w+W*(t+{f_new / FPS})/{spec['total']}':y=H-12:eval=frame:shortest=1", "-an", *ENC, *(["-force_key_frames", ",".join(f"{(f - f_new) / FPS:.3f}" for f in scene_cuts(spec)[1:])] if len(spec["scenes"]) > 1 else []), os.path.join(d, "c.mp4"))
     open(os.path.join(d, "cat.txt"), "w").write("file 'a.mp4'\nfile 'c.mp4'\n"); write_audio(stage, spec, pieces, d)
     mp4 = os.path.join(WEB, "media", "mv", TAG(stage), sec.replace(".", "-") + ".mp4"); tmp = mp4 + ".tmp.mp4"
     run("-f", "concat", "-safe", "0", "-i", os.path.join(d, "cat.txt"), "-i", os.path.join(d, "audio.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
         "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", tmp)
     real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", tmp], capture_output=True, text=True).stdout)
     assert abs(real - spec["total"]) < 0.3, (real, spec["total"]); os.replace(tmp, mp4)
-    shutil.copy(os.path.join(WEB, e["poster"]), mp4[:-4] + "_poster.jpg")   # the poster is a frame of the lesson, which has not changed
+    if os.path.abspath(os.path.join(WEB, e["poster"])) != os.path.abspath(mp4[:-4] + "_poster.jpg"): shutil.copy(os.path.join(WEB, e["poster"]), mp4[:-4] + "_poster.jpg")   # the poster is a frame of the lesson, which has not changed
     publish(stage, unit, sec, spec, caps, stops, mp4); print(f"new introduction: {shift:+.2f}s")
 
 
