@@ -13,71 +13,71 @@ SW3 = f'stroke="{INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="
 
 # ---------------------------------------------------------------- small foods (drawn around 0,0, about 60 px wide)
 def bread(x, y, k=1):
-    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-30 18V-8C-38-12-38-30-22-32C-12-42 12-42 22-32C38-30 38-12 30-8V18Z" fill="#E7B46A" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><path d="M-30 18V-8C-38-12-38-30-22-32C-12-42 12-42 22-32C38-30 38-12 30-8V18Z" fill="#E7B46A" {SW3}/>'
             f'<path d="M-22 18V-4C-28-8-28-22-16-24C-8-32 8-32 16-24C28-22 28-8 22-4V18Z" fill="#FBE3B2"/></g>')
 
 
 def potato(x, y, k=1):
-    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-34 2C-34-18-12-26 6-22C26-20 36-8 32 8C28 24 4 26-12 22C-26 20-34 14-34 2Z" fill="{BROWN}" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><path d="M-34 2C-34-18-12-26 6-22C26-20 36-8 32 8C28 24 4 26-12 22C-26 20-34 14-34 2Z" fill="{BROWN}" {SW3}/>'
             f'<circle cx="-12" cy="-6" r="2.5" fill="{INK}"/><circle cx="10" cy="4" r="2.5" fill="{INK}"/><circle cx="18" cy="-10" r="2" fill="{INK}"/></g>')
 
 
 def sugar(x, y, k=1):
     cube = lambda dx, dy: f'<path d="M{dx} {dy}l14-7 14 7v16l-14 7-14-7Z" fill="#fff" {SW3}/><path d="M{dx} {dy}l14 7 14-7M{dx + 14} {dy + 7}v16" fill="none" {SW3}/>'
-    return f'<g transform="translate({x} {y}) scale({k})">{cube(-30, -2)}{cube(-2, -2)}{cube(-16, -22)}</g>'
+    return f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})">{cube(-30, -2)}{cube(-2, -2)}{cube(-16, -22)}</g>'
 
 
 def cheese(x, y, k=1):
-    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-34 20V-6L26-26 34-4V20Z" fill="{YEL}" {SW3}/><path d="M-34-6L34-4" fill="none" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><path d="M-34 20V-6L26-26 34-4V20Z" fill="{YEL}" {SW3}/><path d="M-34-6L34-4" fill="none" {SW3}/>'
             f'<circle cx="-12" cy="8" r="5" fill="#E8B400"/><circle cx="14" cy="6" r="4" fill="#E8B400"/></g>')
 
 
 def fish(x, y, k=1):
-    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-30 0C-16-18 14-18 24 0C14 18-16 18-30 0Z" fill="#9DC3F2" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><path d="M-30 0C-16-18 14-18 24 0C14 18-16 18-30 0Z" fill="#9DC3F2" {SW3}/>'
             f'<path d="M24 0L40-14V14Z" fill="#9DC3F2" {SW3}/><circle cx="-16" cy="-3" r="3" fill="{INK}"/></g>')
 
 
 def egg(x, y, k=1):
-    return f'<g transform="translate({x} {y}) scale({k})"><ellipse cx="0" cy="0" rx="22" ry="28" fill="#FFF7E8" {SW3}/></g>'
+    return f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><ellipse cx="0" cy="0" rx="22" ry="28" fill="#FFF7E8" {SW3}/></g>'
 
 
 def oil(x, y, k=1):
-    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-10-34h20v10l10 10v44h-40v-44l10-10Z" fill="#F7D046" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><path d="M-10-34h20v10l10 10v44h-40v-44l10-10Z" fill="#F7D046" {SW3}/>'
             f'<path d="M-14 4h28" stroke="#E0A800" stroke-width="10"/></g>')
 
 
 def orange_fruit(x, y, k=1):
-    return (f'<g transform="translate({x} {y}) scale({k})"><circle r="26" fill="{ORANGE}" {SW3}/><path d="M0-26C4-36 14-38 18-34C12-30 6-28 0-26Z" fill="{GREEN}" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><circle r="26" fill="{ORANGE}" {SW3}/><path d="M0-26C4-36 14-38 18-34C12-30 6-28 0-26Z" fill="{GREEN}" {SW3}/>'
             f'<circle cx="-8" cy="-8" r="3" fill="#FFB866"/></g>')
 
 
 def carrot(x, y, k=1):
-    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-8-24L8-24L2 30L-2 30Z" fill="{ORANGE}" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><path d="M-8-24L8-24L2 30L-2 30Z" fill="{ORANGE}" {SW3}/>'
             f'<path d="M0-24C-10-38-4-44 0-34C4-44 10-38 0-24Z" fill="{GREEN}" {SW3}/><path d="M-5-10h5M-3 6h5" {SW3}/></g>')
 
 
 def milk(x, y, k=1):
-    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-18-20L-10-34H10L18-20V32H-18Z" fill="#fff" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><path d="M-18-20L-10-34H10L18-20V32H-18Z" fill="#fff" {SW3}/>'
             f'<rect x="-14" y="-4" width="28" height="18" rx="3" fill="{BLUE}"/><path d="M-18-20H18" {SW3}/></g>')
 
 
 def broccoli(x, y, k=1):
-    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-6 6L-4 30H4L6 6Z" fill="#7BC46B" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><path d="M-6 6L-4 30H4L6 6Z" fill="#7BC46B" {SW3}/>'
             f'<circle cx="-14" cy="-4" r="13" fill="{GREEN}" {SW3}/><circle cx="14" cy="-4" r="13" fill="{GREEN}" {SW3}/><circle cx="0" cy="-16" r="15" fill="{GREEN}" {SW3}/></g>')
 
 
 def glass(x, y, k=1, p=None):
     fill = f'<g data-p="{p}" data-o="50% 100%"><path d="M-17 -10H17L14 30H-14Z" fill="#7EC8F2"/></g>' if p else '<path d="M-17 -10H17L14 30H-14Z" fill="#7EC8F2"/>'
-    return f'<g transform="translate({x} {y}) scale({k})">{fill}<path d="M-20-30H20L15 32H-15Z" fill="none" {SW3}/></g>'
+    return f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})">{fill}<path d="M-20-30H20L15 32H-15Z" fill="none" {SW3}/></g>'
 
 
 def rice(x, y, k=1):
-    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-28-4C-26-22 26-22 28-4Z" fill="#fff" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><path d="M-28-4C-26-22 26-22 28-4Z" fill="#fff" {SW3}/>'
             f'<path d="M-32-4H32C30 18 14 26 0 26C-14 26-30 18-32-4Z" fill="#E0483E" {SW3}/></g>')
 
 
 def bean(x, y, k=1):
-    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-30 6C-30-14 30-14 30 6C30 14-30 14-30 6Z" fill="#7BC46B" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><path d="M-30 6C-30-14 30-14 30 6C30 14-30 14-30 6Z" fill="#7BC46B" {SW3}/>'
             f'<circle cx="-14" cy="0" r="6" fill="#B7E39B"/><circle cx="0" cy="0" r="6" fill="#B7E39B"/><circle cx="14" cy="0" r="6" fill="#B7E39B"/></g>')
 
 
@@ -424,10 +424,10 @@ SLIDE = [{"transform": "translateX(0)"}, {"transform": "translateX(-186px)", "of
 def lunchbox():
     """parts i1–i5 (sandwich, egg, carrots, orange, water), t1–t5 (what each gives)"""
     out = f'<rect x="30" y="60" width="430" height="270" rx="26" fill="#9DC3F2" {SW}/><rect x="50" y="80" width="390" height="230" rx="18" fill="#fff" {SW3}/>'
-    sand = f'<g transform="translate(130 150) scale(1.3)"><path d="M-60 30L0-40L60 30Z" fill="#E7B46A" {SW3}/><path d="M-50 24L0-32L50 24Z" fill="#FBE3B2"/><path d="M-44 20H44" stroke="#7BC46B" stroke-width="6"/></g>'
+    sand = f'<g style="transform-box:view-box" transform="translate(130 150) scale(1.3)"><path d="M-60 30L0-40L60 30Z" fill="#E7B46A" {SW3}/><path d="M-50 24L0-32L50 24Z" fill="#FBE3B2"/><path d="M-44 20H44" stroke="#7BC46B" stroke-width="6"/></g>'
     items = [(sand, "wholegrain bread: starch, fibre"), (egg(245, 150, 1.4) + f'<ellipse cx="245" cy="153" rx="13" ry="16" fill="{YEL}"/>', "egg: protein"),
              (carrot(335, 150, 1.4) + carrot(370, 150, 1.4), "carrots: vitamin A"), (orange_fruit(150, 250, 1.4), "orange: vitamin C, fibre"),
-             (f'<g transform="translate(310 250) scale(1.3)"><rect x="-16" y="-40" width="32" height="74" rx="10" fill="#BFE3F7" {SW3}/><rect x="-8" y="-52" width="16" height="14" rx="3" fill="{BLUE}" {SW3}/></g>', "water, not a sugary drink")]
+             (f'<g style="transform-box:view-box" transform="translate(310 250) scale(1.3)"><rect x="-16" y="-40" width="32" height="74" rx="10" fill="#BFE3F7" {SW3}/><rect x="-8" y="-52" width="16" height="14" rx="3" fill="{BLUE}" {SW3}/></g>', "water, not a sugary drink")]
     for i, (art, text) in enumerate(items, 1):
         out += f'<g data-p="i{i}">{art}</g><g data-p="t{i}"><rect x="476" y="{34 + i * 54}" width="300" height="44" rx="22" fill="{PALE}" {SW3}/>{label(626, 63 + i * 54, text, size=18)}</g>'
     return svg(790, 360, out)
@@ -720,24 +720,24 @@ LIBRARY.update({"skeleton": skeleton, "joints": joints, "model_arm": model_arm, 
 
 # ================================================================ Unit 3: ecosystems
 def tree(x, y, k=1.0, col=GREEN):
-    return f'<g transform="translate({x} {y}) scale({k})"><path d="M-6 0V-40H6V0Z" fill="#8B5A3C" {SW3}/><circle cx="0" cy="-62" r="34" fill="{col}" {SW3}/></g>'
+    return f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><path d="M-6 0V-40H6V0Z" fill="#8B5A3C" {SW3}/><circle cx="0" cy="-62" r="34" fill="{col}" {SW3}/></g>'
 
 
 def elephant(x, y, k=1.0):
-    return (f'<g transform="translate({x} {y}) scale({k})"><ellipse cx="0" cy="-30" rx="34" ry="24" fill="#B8BEC9" {SW3}/><circle cx="34" cy="-40" r="16" fill="#B8BEC9" {SW3}/>'
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><ellipse cx="0" cy="-30" rx="34" ry="24" fill="#B8BEC9" {SW3}/><circle cx="34" cy="-40" r="16" fill="#B8BEC9" {SW3}/>'
             f'<path d="M46-34C56-20 52-4 46 0" fill="none" stroke="{INK}" stroke-width="7" stroke-linecap="round"/><path d="M-20-8V0M10-8V0" stroke="{INK}" stroke-width="8" stroke-linecap="round"/></g>')
 
 
 def zebra(x, y, k=1.0):
-    return (f'<g transform="translate({x} {y}) scale({k})"><ellipse cx="0" cy="-30" rx="30" ry="16" fill="#fff" {SW3}/><path d="M-14-44V-16M-2-46V-14M10-44V-16" stroke="{INK}" stroke-width="4"/>'
-            f'<path d="M24-38L40-58L48-52L34-30Z" fill="#fff" {SW3}/><path d="M-18-16V0M18-16V0" stroke="{INK}" stroke-width="5" stroke-linecap="round"/></g>')
+    return (f'<g style="transform-box:view-box" transform="translate({x} {y}) scale({k})"><ellipse cx="0" cy="-30" rx="30" ry="16" fill="#fff" {SW3}/><path d="M-14-44V-16M-2-46V-14M10-44V-16" stroke="{INK}" stroke-width="4"/>'
+            f'<path d="M24-38L40-58L48-52L34-30Z" fill="#fff" {SW3}/><path d="M38-62L46-52" stroke="{INK}" stroke-width="5"/><ellipse cx="50" cy="-58" rx="13" ry="8" fill="#fff" {SW3} style="transform-box:view-box" transform="rotate(35 50 -58)"/><circle cx="49" cy="-61" r="2" fill="{INK}"/><path d="M40-66L44-74L46-64" fill="#fff" {SW3}/><path d="M-18-16V0M18-16V0" stroke="{INK}" stroke-width="5" stroke-linecap="round"/></g>')
 
 
 def levels():
     """parts pop, com, eco (population → community → ecosystem, nested: SHOW in turn), sun, rain"""
     out = (f'<g data-p="eco"><rect x="20" y="20" width="600" height="360" rx="30" fill="#EAF4FB" {SW}/>{label(320, 362, "ecosystem: community + light, water, temperature", size=21)}</g>'
            f'<g data-p="sun"><circle cx="570" cy="70" r="26" fill="{YEL}" {SW3}/></g><g data-p="rain"><path d="M60 60l-8 16M80 60l-8 16M100 60l-8 16" stroke="{BLUE}" stroke-width="4" stroke-linecap="round"/></g>'
-           f'<g data-p="com"><rect x="60" y="90" width="520" height="230" rx="26" fill="#F2F8E8" {SW3}/>{tree(120, 300, 0.9)}{tree(530, 300, 0.8)}{zebra(440, 300, 1.1)}'
+           f'<g data-p="com"><rect x="60" y="90" width="520" height="230" rx="26" fill="#F2F8E8" {SW3}/>{tree(120, 300, 0.9)}{tree(530, 300, 0.8)}{zebra(422, 300, 1.1)}'
            f'{label(320, 116, "community: all the populations", size=21)}</g>'
            f'<g data-p="pop"><rect x="170" y="150" width="210" height="150" rx="22" fill="#FFF7E0" {SW3}/>{elephant(220, 280, 0.75)}{elephant(305, 280, 0.75)}{label(275, 176, "population", size=21)}</g>')
     return svg(640, 400, out)
