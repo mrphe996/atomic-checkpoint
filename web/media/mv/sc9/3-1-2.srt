@@ -1,83 +1,103 @@
 1
-00:00:07,800 --> 00:00:10,740
-Welcome to Unit 3: Variation and Inheritance.
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
 
 2
-00:00:10,790 --> 00:00:16,790
-Malaria, spread by mosquitoes, kills more than half a million people a year.
+00:00:01,690 --> 00:00:02,610
+Stage 9 Science.
 
 3
-00:00:16,840 --> 00:00:22,390
-Insecticide-treated bed nets protect sleepers, but they have become less effective over time.
+00:00:02,660 --> 00:00:04,970
+Lesson 3.1: Chromosomes, genes and DNA.
 
 4
-00:00:22,440 --> 00:00:22,630
-Why?
+00:00:05,020 --> 00:00:11,990
+In this lesson, you will learn to describe chromosomes, genes and DNA and how scientists worked out DNA's structure.
 
 5
-00:00:22,680 --> 00:00:26,710
-By the end of this unit, you'll know.
+00:00:12,040 --> 00:00:22,550
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:26,760 --> 00:00:35,090
-Inside the nucleus of every cell are chromosomes, carrying the genetic information that controls the cell.
+00:00:22,600 --> 00:00:25,540
+Welcome to Unit 3: Variation and Inheritance.
 
 7
-00:00:35,140 --> 00:00:40,860
-Each species has a set number: humans have 23 pairs, 46 in all, including one pair of sex chromosomes.
+00:00:25,590 --> 00:00:31,590
+Malaria, spread by mosquitoes, kills more than half a million people a year.
 
 8
-00:00:40,910 --> 00:00:47,120
-Camels have 74, and fruit flies just 8!
+00:00:31,640 --> 00:00:37,190
+Insecticide-treated bed nets protect sleepers, but they have become less effective over time.
 
 9
-00:00:47,170 --> 00:00:50,340
-Each chromosome carries hundreds or thousands of genes.
+00:00:37,240 --> 00:00:37,430
+Why?
 
 10
-00:00:50,390 --> 00:00:55,510
-A gene is a section of DNA that controls a characteristic, or trait, such as eye colour.
+00:00:37,480 --> 00:00:41,510
+By the end of this unit, you'll know.
 
 11
-00:00:55,560 --> 00:01:04,480
-Genes can have different forms: one form may give a cat long fur, another short fur.
+00:00:41,560 --> 00:00:49,900
+Inside the nucleus of every cell are chromosomes, carrying the genetic information that controls the cell.
 
 12
-00:01:04,530 --> 00:01:07,030
-Chromosomes are made of DNA and proteins.
+00:00:49,950 --> 00:00:55,670
+Each species has a set number: humans have 23 pairs, 46 in all, including one pair of sex chromosomes.
 
 13
-00:01:07,080 --> 00:01:15,370
-A DNA molecule has two strands twisted like a ladder: a double helix.
+00:00:55,720 --> 00:01:01,920
+Camels have 74, and fruit flies just 8!
 
 14
-00:01:15,420 --> 00:01:24,880
-When cells divide, the chromosomes are copied, so each new cell gets a complete set.
+00:01:01,970 --> 00:01:05,150
+Each chromosome carries hundreds or thousands of genes.
 
 15
-00:01:24,930 --> 00:01:28,190
-Scientists found DNA long before they understood it.
+00:01:05,200 --> 00:01:10,310
+A gene is a section of DNA that controls a characteristic, or trait, such as eye colour.
 
 16
-00:01:28,240 --> 00:01:33,260
-In 1869, Friedrich Miescher found a substance he called nuclein.
+00:01:10,360 --> 00:01:19,290
+Genes can have different forms: one form may give a cat long fur, another short fur.
 
 17
-00:01:33,310 --> 00:01:39,600
-Albrecht Kossel named DNA and RNA, and Phoebus Levene discovered DNA's building blocks.
+00:01:19,340 --> 00:01:21,840
+Chromosomes are made of DNA and proteins.
 
 18
-00:01:39,650 --> 00:01:47,400
-In 1944, Avery, MacLeod and McCarty showed that DNA, not protein, carries hereditary information.
+00:01:21,890 --> 00:01:30,180
+A DNA molecule has two strands twisted like a ladder: a double helix.
 
 19
-00:01:47,450 --> 00:01:56,480
-Then in 1953, James Watson and Francis Crick discovered the double helix structure.
+00:01:30,230 --> 00:01:39,690
+When cells divide, the chromosomes are copied, so each new cell gets a complete set.
 
 20
-00:01:56,530 --> 00:02:06,760
-Their model relied on Rosalind Franklin's X-ray images: science develops as people build on each other's work.
+00:01:39,740 --> 00:01:42,990
+Scientists found DNA long before they understood it.
 
 21
-00:02:06,810 --> 00:02:23,550
+00:01:43,040 --> 00:01:48,070
+In 1869, Friedrich Miescher found a substance he called nuclein.
+
+22
+00:01:48,120 --> 00:01:54,410
+Albrecht Kossel named DNA and RNA, and Phoebus Levene discovered DNA's building blocks.
+
+23
+00:01:54,460 --> 00:02:02,200
+In 1944, Avery, MacLeod and McCarty showed that DNA, not protein, carries hereditary information.
+
+24
+00:02:02,250 --> 00:02:11,290
+Then in 1953, James Watson and Francis Crick discovered the double helix structure.
+
+25
+00:02:11,340 --> 00:02:21,560
+Their model relied on Rosalind Franklin's X-ray images: science develops as people build on each other's work.
+
+26
+00:02:21,610 --> 00:02:38,350
 In 2003, the Human Genome Project mapped all human genes, helping to find genes behind disorders like cystic fibrosis.
