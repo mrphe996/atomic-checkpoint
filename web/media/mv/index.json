@@ -420532,125 +420532,109 @@
    "oldvoice": true
   },
   "12.1": {
-   "src": "media/mv/sc9/12-1.mp4?v=3277554",
-   "poster": "media/mv/sc9/12-1_poster.jpg",
-   "srt": "media/mv/sc9/12-1.srt",
-   "dur": 85.29,
+   "src": "media/mv/sc9/12-1-2.mp4?v=6820202",
+   "poster": "media/mv/sc9/12-1-2_poster.jpg",
+   "srt": "media/mv/sc9/12-1-2.srt",
+   "dur": 107.32,
    "captions": [
     [
      0.6,
      "Welcome to Camday."
     ],
     [
-     1.7,
+     1.68,
      "Stage 9 Science."
     ],
     [
-     2.67,
+     2.65,
      "Lesson 12.1: The flow of electric current."
     ],
     [
-     5.24,
+     5.17,
      "In this lesson, you will learn to describe current and voltage, how they are measured, and use standard circuit symbols."
     ],
     [
-     12.56,
+     12.39,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.89,
+     22.9,
      "Welcome to Unit 12: Electrical Circuits."
     ],
     [
-     26.81,
-     "Every electrical device has a circuit: a path for current,"
+     25.59,
+     "Every electrical device has a circuit: a path for current, from a power source, through wires and components, and back again."
     ],
     [
-     31.12,
-     "from a power source, through wires and components, and back again."
-    ],
-    [
-     35.18,
+     41.09,
      "Understanding circuits helps us stay safe at home and design devices that waste less energy."
     ],
     [
-     41.51,
+     47.37,
      "An electric current is a flow of electric charge: moving electrons."
     ],
     [
-     46.26,
+     55.99,
      "Think of it like water flowing through a pipe."
     ],
     [
-     49.11,
-     "Current is measured in amperes with an ammeter,"
+     58.59,
+     "Current is measured in amperes with an ammeter, and it only flows around a complete, closed circuit."
     ],
     [
-     52.03,
-     "and it only flows around a complete, closed circuit."
+     68.3,
+     "Voltage, or potential difference, is the push that drives the charge, like water pressure."
     ],
     [
-     55.91,
-     "Voltage, or potential difference, is the push that drives the charge,"
+     77.4,
+     "Cells, batteries and generators provide it."
     ],
     [
-     60.92,
-     "like water pressure. Cells, batteries and generators provide it."
-    ],
-    [
-     64.89,
+     80.06,
      "Voltage is measured in volts with a voltmeter."
     ],
     [
-     68.4,
-     "Circuit diagrams use standard symbols that engineers everywhere understand: cells, lamps, switches, resistors,"
+     86.95,
+     "Circuit diagrams use standard symbols that engineers everywhere understand: cells, lamps, switches, resistors, ammeters, voltmeters, buzzers and more."
     ],
     [
-     75.94,
-     "ammeters, voltmeters, buzzers and more."
-    ],
-    [
-     78.36,
+     96.08,
      "A switch opens or closes the circuit."
     ]
    ],
    "times": {
-    "s9u12v1k1": 34.96,
-    "s9u12v1k2": 41.16,
-    "s9u12v1k3": 48.96,
-    "s9u12v1k4": 55.56,
-    "s9u12v1k5": 64.76,
-    "s9u12v1k6": 68.06,
-    "s9u12v1k7": 80.76
+    "s9u12v1k1": 36.54,
+    "s9u12v1k2": 39.59,
+    "s9u12v1k3": 54.49,
+    "s9u12v1k4": 66.8,
+    "s9u12v1k5": 75.9,
+    "s9u12v1k6": 85.45,
+    "s9u12v1k7": 100.89
    },
    "chapters": [
     [
-     22.89,
-     "Electrical Circuits"
-    ],
-    [
-     41.51,
-     "Current and voltage"
+     22.65,
+     "Circuits, current and voltage"
     ]
    ],
    "rev": {
-    "s9u12v1k1": 22.89,
-    "s9u12v1k2": 22.89,
-    "s9u12v1k3": 41.51,
-    "s9u12v1k4": 41.51,
-    "s9u12v1k5": 41.51,
-    "s9u12v1k6": 41.51,
-    "s9u12v1k7": 41.51
+    "s9u12v1k1": 22.65,
+    "s9u12v1k2": 22.65,
+    "s9u12v1k3": 22.65,
+    "s9u12v1k4": 22.65,
+    "s9u12v1k5": 22.65,
+    "s9u12v1k6": 22.65,
+    "s9u12v1k7": 22.65
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "12.2": {
-   "src": "media/mv/sc9/12-2.mp4?v=2307142",
-   "poster": "media/mv/sc9/12-2_poster.jpg",
-   "srt": "media/mv/sc9/12-2.srt",
-   "dur": 66.1,
+   "src": "media/mv/sc9/12-2-2.mp4?v=5461609",
+   "poster": "media/mv/sc9/12-2-2_poster.jpg",
+   "srt": "media/mv/sc9/12-2-2.srt",
+   "dur": 90.2,
    "captions": [
     [
      0.6,
@@ -420673,95 +420657,71 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.53,
-     "In a series circuit,"
+     22.83,
+     "In a series circuit, components are connected end to end in a single loop, like a one-lane road."
     ],
     [
-     23.73,
-     "components are connected end to end in a single loop,"
+     32.59,
+     "The current is the same at every point, but the voltage from the cell is shared between the components."
     ],
     [
-     26.93,
-     "like a one-lane road."
-    ],
-    [
-     28.19,
-     "The current is the same at every point,"
-    ],
-    [
-     30.54,
-     "but the voltage from the cell is shared between the components."
-    ],
-    [
-     34.34,
+     41.75,
      "With two identical lamps, each gets half."
     ],
     [
-     37.46,
-     "Add a third lamp and the voltage is shared even more,"
+     48.73,
+     "Add a third lamp and the voltage is shared even more, so all the lamps get dimmer."
     ],
     [
-     41.4,
-     "so all the lamps get dimmer."
+     53.55,
+     "And if one lamp breaks,"
     ],
     [
-     43.1,
-     "And if one lamp breaks, the only path is broken,"
+     58.96,
+     "the only path is broken, so every lamp goes out, just like traffic stopping on a closed one-lane road."
     ],
     [
-     46.01,
-     "so every lamp goes out,"
+     71.87,
+     "To measure current, connect an ammeter in series, so the current flows through it."
     ],
     [
-     47.41,
-     "just like traffic stopping on a closed one-lane road."
-    ],
-    [
-     51.3,
-     "To measure current, connect an ammeter in series,"
-    ],
-    [
-     55.0,
-     "so the current flows through it."
-    ],
-    [
-     56.95,
+     76.78,
      "To measure voltage, connect a voltmeter in parallel, across the component."
     ]
    ],
    "times": {
-    "s9u12v2k1": 28.03,
-    "s9u12v2k2": 34.23,
-    "s9u12v2k3": 37.13,
-    "s9u12v2k4": 42.93,
-    "s9u12v2k5": 47.33,
-    "s9u12v2k6": 50.93,
-    "s9u12v2k7": 61.53
+    "s9u12v2k1": 31.09,
+    "s9u12v2k2": 40.25,
+    "s9u12v2k3": 47.23,
+    "s9u12v2k4": 57.46,
+    "s9u12v2k5": 67.32,
+    "s9u12v2k6": 70.37,
+    "s9u12v2k7": 83.77
    },
    "chapters": [
     [
-     22.53,
+     22.58,
      "Series circuits"
     ]
    ],
    "rev": {
-    "s9u12v2k1": 22.526,
-    "s9u12v2k2": 22.526,
-    "s9u12v2k3": 22.526,
-    "s9u12v2k4": 22.526,
-    "s9u12v2k5": 22.526,
-    "s9u12v2k6": 22.526,
-    "s9u12v2k7": 22.526
+    "s9u12v2k1": 22.58,
+    "s9u12v2k2": 22.58,
+    "s9u12v2k3": 22.58,
+    "s9u12v2k4": 22.58,
+    "s9u12v2k5": 22.58,
+    "s9u12v2k6": 22.58,
+    "s9u12v2k7": 22.58
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "12.3": {
-   "src": "media/mv/sc9/12-3.mp4?v=3924837",
-   "poster": "media/mv/sc9/12-3_poster.jpg",
-   "srt": "media/mv/sc9/12-3.srt",
-   "dur": 104.73,
+   "src": "media/mv/sc9/12-3-2.mp4?v=5848659",
+   "poster": "media/mv/sc9/12-3-2_poster.jpg",
+   "srt": "media/mv/sc9/12-3-2.srt",
+   "dur": 128.04,
    "captions": [
     [
      0.6,
@@ -420772,155 +420732,127 @@
      "Stage 9 Science."
     ],
     [
-     2.67,
+     2.68,
      "Lesson 12.3: Parallel circuits."
     ],
     [
-     4.55,
+     4.58,
      "In this lesson, you will learn to describe current and voltage in parallel circuits and the limits of circuit models."
     ],
     [
-     11.67,
+     11.75,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     21.98,
-     "Two identical lamps are connected in series in one circuit,"
+     22.43,
+     "Two identical lamps are connected in series in one circuit, and in parallel in another."
     ],
     [
-     25.56,
-     "and in parallel in another."
-    ],
-    [
-     27.2,
+     27.61,
      "In each circuit, one lamp is unscrewed."
     ],
     [
-     29.56,
+     29.93,
      "Predict: what will happen to the other lamp in each circuit?"
     ],
     [
-     33.2,
+     33.51,
      "Pause and decide."
     ],
     [
-     34.89,
-     "Watch. In the series circuit, removing one lamp makes the other go out."
+     38.57,
+     "Watch."
     ],
     [
-     40.71,
-     "In the parallel circuit,"
+     38.93,
+     "In the series circuit, removing one lamp makes the other go out."
     ],
     [
-     42.95,
-     "removing one lamp leaves the other shining just as brightly."
+     43.72,
+     "In the parallel circuit, removing one lamp leaves the other shining just as brightly."
     ],
     [
-     47.35,
+     49.78,
      "Explain what you saw."
     ],
     [
-     49.35,
-     "In series there is only one path,"
+     51.03,
+     "In series there is only one path, so a gap anywhere stops the current everywhere."
     ],
     [
-     51.35,
-     "so a gap anywhere stops the current everywhere."
+     55.84,
+     "In parallel, each lamp is on its own branch with the full voltage, so the other branch still forms a complete circuit."
     ],
     [
-     54.19,
-     "In parallel, each lamp is on its own branch with the full voltage,"
-    ],
-    [
-     58.18,
-     "so the other branch still forms a complete circuit."
-    ],
-    [
-     61.26,
+     66.91,
      "That is why the lights in a house can be switched on and off separately."
     ],
     [
-     65.62,
+     70.73,
      "Pause and explain it in your own words."
     ],
     [
-     68.65,
-     "In a parallel circuit, components sit on separate branches,"
+     77.7,
+     "In a parallel circuit, components sit on separate branches, like lanes on a highway."
     ],
     [
-     72.84,
-     "like lanes on a highway."
+     82.6,
+     "Each branch gets the full voltage, so adding identical lamps doesn't make them dimmer."
     ],
     [
-     74.3,
-     "Each branch gets the full voltage,"
+     88.62,
+     "If one lamp fails, the others stay on, which is why homes are wired in parallel."
     ],
     [
-     76.37,
-     "so adding identical lamps doesn't make them dimmer."
+     97.23,
+     "The total current is the sum of the branch currents: three 1-amp lamps draw 3 amps."
     ],
     [
-     79.47,
-     "If one lamp fails, the others stay on,"
-    ],
-    [
-     81.79,
-     "which is why homes are wired in parallel."
-    ],
-    [
-     84.95,
-     "The total current is the sum of the branch currents:"
-    ],
-    [
-     88.82,
-     "three 1-amp lamps draw 3 amps."
-    ],
-    [
-     90.64,
+     106.32,
      "Road analogies help us picture circuits, but every model has limitations."
     ],
     [
-     95.05,
+     114.48,
      "As scientific understanding grows, scientists develop better models and analogies."
     ]
    ],
    "times": {
-    "s9u12v3k1": 32.98,
-    "s9u12v3k2": 49.18,
-    "s9u12v3k3": 61.08,
-    "s9u12v3k4": 68.28,
-    "s9u12v3k5": 79.28,
-    "s9u12v3k6": 84.58,
-    "s9u12v3k7": 100.18
+    "s9u12v3k1": 37.07,
+    "s9u12v3k2": 65.41,
+    "s9u12v3k3": 75.35,
+    "s9u12v3k4": 95.73,
+    "s9u12v3k5": 104.82,
+    "s9u12v3k6": 112.98,
+    "s9u12v3k7": 121.63
    },
    "chapters": [
     [
-     21.98,
-     "Predict, watch, explain: removing one lamp"
+     22.18,
+     "Predict, watch, explain: unscrewing a lamp"
     ],
     [
-     68.65,
+     77.45,
      "Parallel circuits"
     ]
    ],
    "rev": {
-    "s9u12v3k1": 21.981,
-    "s9u12v3k2": 21.981,
-    "s9u12v3k3": 21.981,
-    "s9u12v3k4": 21.981,
-    "s9u12v3k5": 68.65100000000001,
-    "s9u12v3k6": 68.65100000000001,
-    "s9u12v3k7": 68.65100000000001
+    "s9u12v3k1": 22.18,
+    "s9u12v3k2": 22.18,
+    "s9u12v3k3": 22.18,
+    "s9u12v3k4": 77.45,
+    "s9u12v3k5": 77.45,
+    "s9u12v3k6": 77.45,
+    "s9u12v3k7": 77.45
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "12.4": {
-   "src": "media/mv/sc9/12-4.mp4?v=2138243",
-   "poster": "media/mv/sc9/12-4_poster.jpg",
-   "srt": "media/mv/sc9/12-4.srt",
-   "dur": 63.27,
+   "src": "media/mv/sc9/12-4-2.mp4?v=4211783",
+   "poster": "media/mv/sc9/12-4-2_poster.jpg",
+   "srt": "media/mv/sc9/12-4-2.srt",
+   "dur": 87.04,
    "captions": [
     [
      0.6,
@@ -420943,79 +420875,71 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     21.79,
+     22.09,
      "A cell stores energy in chemicals."
     ],
     [
-     23.87,
+     24.02,
      "In a closed circuit, they react and the energy is transferred by electricity."
     ],
     [
-     28.58,
+     32.43,
      "A battery is two or more cells joined."
     ],
     [
-     30.9,
+     34.69,
      "In the symbol, the longer line is the positive terminal."
     ],
     [
-     34.99,
-     "Connect cells in series, positive to negative, and their voltages add up:"
+     42.07,
+     "Connect cells in series, positive to negative, and their voltages add up: four 3-volt cells give 12 volts."
     ],
     [
-     40.25,
-     "four 3-volt cells give 12 volts."
-    ],
-    [
-     42.24,
+     52.77,
      "The current capacity stays the same."
     ],
     [
-     45.13,
-     "Connect cells in parallel, and the voltage stays the same as one cell,"
+     58.91,
+     "Connect cells in parallel, and the voltage stays the same as one cell, but the capacity increases, so the battery lasts longer."
     ],
     [
-     50.15,
-     "but the capacity increases, so the battery lasts longer."
-    ],
-    [
-     53.58,
+     73.54,
      "Rechargeable batteries cost more at first, but are cheaper and greener over time."
     ]
    ],
    "times": {
-    "s9u12v4k1": 28.39,
-    "s9u12v4k2": 34.69,
-    "s9u12v4k3": 40.09,
-    "s9u12v4k4": 44.79,
-    "s9u12v4k5": 50.09,
-    "s9u12v4k6": 53.39,
-    "s9u12v4k7": 58.69
+    "s9u12v4k1": 30.93,
+    "s9u12v4k2": 40.57,
+    "s9u12v4k3": 51.27,
+    "s9u12v4k4": 57.41,
+    "s9u12v4k5": 68.99,
+    "s9u12v4k6": 72.04,
+    "s9u12v4k7": 80.61
    },
    "chapters": [
     [
-     21.79,
+     21.84,
      "Cells and batteries"
     ]
    ],
    "rev": {
-    "s9u12v4k1": 21.788,
-    "s9u12v4k2": 21.788,
-    "s9u12v4k3": 21.788,
-    "s9u12v4k4": 21.788,
-    "s9u12v4k5": 21.788,
-    "s9u12v4k6": 21.788,
-    "s9u12v4k7": 21.788
+    "s9u12v4k1": 21.84,
+    "s9u12v4k2": 21.84,
+    "s9u12v4k3": 21.84,
+    "s9u12v4k4": 21.84,
+    "s9u12v4k5": 21.84,
+    "s9u12v4k6": 21.84,
+    "s9u12v4k7": 21.84
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "12.5": {
-   "src": "media/mv/sc9/12-5.mp4?v=3970318",
-   "poster": "media/mv/sc9/12-5_poster.jpg",
-   "srt": "media/mv/sc9/12-5.srt",
-   "dur": 133.27,
+   "src": "media/mv/sc9/12-5-2.mp4?v=6158452",
+   "poster": "media/mv/sc9/12-5-2_poster.jpg",
+   "srt": "media/mv/sc9/12-5-2.srt",
+   "dur": 153.64,
    "captions": [
     [
      0.6,
@@ -421034,161 +420958,149 @@
      "In this lesson, you will learn to calculate resistance using resistance equals voltage divided by current."
     ],
     [
-     10.73,
+     10.72,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     21.18,
+     21.46,
      "Resistance is how much a component opposes the current, measured in ohms."
     ],
     [
-     25.9,
+     29.57,
      "By Ohm's Law, more voltage gives more current, and more resistance gives less."
     ],
     [
-     30.95,
+     34.33,
      "Resistance equals voltage divided by current."
     ],
     [
-     34.52,
+     38.07,
      "Example: a light bulb runs on 230 volts with a current of 0.5 amps."
     ],
     [
-     39.62,
+     42.8,
      "Resistance equals 230 divided by 0.5, which is 460 ohms."
     ],
     [
-     43.27,
+     50.8,
      "Electric heaters use resistance to turn electrical energy into heat."
     ],
     [
-     48.36,
-     "A student connects a resistor to a variable power supply,"
+     57.41,
+     "A student connects a resistor to a variable power supply, with an ammeter in series and a voltmeter in parallel."
     ],
     [
-     52.72,
-     "with an ammeter in series and a voltmeter in parallel."
-    ],
-    [
-     56.95,
+     64.97,
      "At 1.5 volts the current is 0.1 amps."
     ],
     [
-     60.16,
+     67.71,
      "At 3 volts it is 0.2 amps, and at 6 volts, 0.4 amps."
     ],
     [
-     64.29,
-     "The points make a straight line through the origin:"
+     75.63,
+     "The points make a straight line through the origin: doubling the voltage doubles the current."
     ],
     [
-     68.42,
-     "doubling the voltage doubles the current."
+     82.21,
+     "Pause and decide: what is the resistance of the resistor, and does it stay the same?"
     ],
     [
-     71.81,
-     "Pause and decide: what is the resistance of the resistor,"
-    ],
-    [
-     76.37,
-     "and does it stay the same?"
-    ],
-    [
-     78.76,
+     92.01,
      "Now it is your turn to shine!"
     ],
     [
-     81.29,
+     93.68,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     86.15,
+     98.3,
      "Question 1: What instrument measures current, and how is it connected?"
     ],
     [
-     91.56,
+     102.64,
      "Pause the video now."
     ],
     [
-     93.56,
+     107.93,
      "Answer: An ammeter, connected in series."
     ],
     [
-     97.72,
+     111.29,
      "Question 2: What happens to the other lamps if one breaks in a series circuit?"
     ],
     [
-     103.64,
+     115.98,
      "Pause the video now."
     ],
     [
-     105.63,
+     121.23,
      "Answer: They all go out."
     ],
     [
-     108.79,
+     123.89,
      "Question 3: Four 3-volt cells are connected in series."
     ],
     [
-     113.14,
+     127.3,
      "What is the total voltage?"
     ],
     [
-     114.88,
+     128.95,
      "Pause the video now."
     ],
     [
-     116.89,
+     134.21,
      "Answer: 12 volts."
     ],
     [
-     119.63,
+     136.86,
      "Question 4: Calculate the resistance: 12 volts and 2 amps."
     ],
     [
-     124.26,
+     140.81,
      "Pause the video now."
     ],
     [
-     126.26,
+     146.22,
      "Answer: 6 ohms."
     ]
    ],
    "times": {
-    "s9u12v5k1": 34.08,
-    "s9u12v5k2": 47.98,
-    "s9u12v5k3": 68.28,
-    "s9u12v5k4": 78.38,
-    "s9u12v5k5": 93.18,
-    "s9u12v5k6": 105.38,
-    "s9u12v5k7": 126.08
+    "s9u12v5k1": 28.07,
+    "s9u12v5k2": 49.3,
+    "s9u12v5k3": 74.13,
+    "s9u12v5k4": 89.66,
+    "s9u12v5k5": 106.43,
+    "s9u12v5k6": 119.73,
+    "s9u12v5k7": 144.72
    },
    "chapters": [
     [
-     21.18,
-     "Resistance and Ohm's Law"
+     21.21,
+     "Resistance"
     ],
     [
-     48.36,
-     "Class data: current through a resistor at different voltages"
+     57.16,
+     "Real data: a resistor"
     ],
     [
-     78.76,
-     "Quick quiz"
+     91.76,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s9u12v5k1": 21.182,
-    "s9u12v5k2": 21.182,
-    "s9u12v5k3": 48.361999999999995,
-    "s9u12v5k4": 48.361999999999995,
-    "s9u12v5k5": 78.762,
-    "s9u12v5k6": 78.762,
-    "s9u12v5k7": 78.762
+    "s9u12v5k1": 21.21,
+    "s9u12v5k2": 21.21,
+    "s9u12v5k3": 57.16,
+    "s9u12v5k4": 57.16,
+    "s9u12v5k5": 91.76,
+    "s9u12v5k6": 91.76,
+    "s9u12v5k7": 91.76
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "13.1": {
    "src": "media/mv/sc9/13-1.mp4?v=5341716",
