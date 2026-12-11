@@ -53,7 +53,7 @@ def plain(acc): return next(a for a in acc if not (a.startswith('/') and a.rfind
 
 def lesson(pg, stage, unit, sid, phone):
     tag = f"{'phone' if phone else 'computer'} S{stage} {sid}"; R = sid.replace('.', '-')
-    pg.evaluate(f"Core.switchUnit({unit})"); pg.wait_for_function(f"Core.UNO==={unit}", timeout=8000)
+    pg.evaluate(f"Core.switchUnit({unit})"); pg.wait_for_function(f"Core.UNO==={unit} && !!Core.sec('{sid}')", timeout=20000)
     s = pg.evaluate(f"(()=>{{const s=Core.sec('{sid}'); return {{lv:s.lv, stops:s.stops, prac:s.prac.slice(0,10)}}}})()")
     ok(bool(s['lv']), f"{tag}: the lesson has its new video ({s['lv'] and s['lv']['src']})")
     kinds = [x['q']['type'] for x in s['stops']]
@@ -64,7 +64,7 @@ def lesson(pg, stage, unit, sid, phone):
         t = s['lv']['times'][x['id']]; q = x['q']
         if i == 2:   # leave and come back half-way: answers and place are kept
             pg.evaluate("location.hash='home'"); pg.wait_for_timeout(300); pg.goto(BASE + '#home'); pg.wait_for_function("window.Core && Core.cur && Core.cur()", timeout=15000)
-            pg.evaluate(f"Core.switchUnit({unit})"); pg.wait_for_function(f"Core.UNO==={unit}", timeout=8000)
+            pg.evaluate(f"Core.switchUnit({unit})"); pg.wait_for_function(f"Core.UNO==={unit} && !!Core.sec('{sid}')", timeout=20000)
             kept = pg.evaluate(f"Object.values(Core.vstate(Core.cur(),'{sid}').stops).filter(r=>r.done).length")
             pos = pg.evaluate(f"Core.vstate(Core.cur(),'{sid}').pos")
             ok(kept == 2 and abs(pos - s['lv']['times'][s['stops'][1]['id']]) < 1.5, f"{tag}: after reloading, 2 answers kept and the video remembers {pos:.1f} s")

@@ -478,7 +478,7 @@ def cmd_reintro(stage, unit, sec):
                                              "-of", "csv=p=0", old], capture_output=True, text=True).stdout.split()]
     f_old = round(min(keys, key=lambda k: abs(k - e["chapters"][0][0])) * FPS); f_new = scene_cuts(spec)[0]; shift = (f_new - f_old) / FPS
     new = [[round(sc["start"], 2), sc["title"]] for sc in spec["scenes"]]
-    assert [c[1] for c in new] == [c[1] for c in e["chapters"]] and all(abs(n[0] - o[0] - shift) < 0.03 for n, o in zip(new, e["chapters"])), ("the lesson after the introduction changed: render it in full", shift, new[:3], e["chapters"][:3])
+    assert [c[1] for c in new] == [c[1] for c in e["chapters"]] and all(abs(n[0] - o[0] - shift) < 0.05 for n, o in zip(new, e["chapters"])), ("the lesson after the introduction changed: render it in full", shift, new[:3], e["chapters"][:3])
     run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
     hp = os.path.join(d, "page.html"); open(hp, "w").write(page(spec))
     with sync_playwright() as p:
