@@ -1,67 +1,87 @@
 1
-00:00:07,800 --> 00:00:12,510
-In a covalent bond, two non-metal atoms share a pair of electrons, forming a molecule.
+00:00:00,600 --> 00:00:01,630
+Welcome to Camday.
 
 2
-00:00:12,560 --> 00:00:20,220
-Two hydrogen atoms share their electrons so both get a full shell.
+00:00:01,680 --> 00:00:02,590
+Stage 9 Science.
 
 3
-00:00:20,270 --> 00:00:29,080
-Dot-and-cross diagrams show one atom's electrons as dots, the other's as crosses.
+00:00:02,640 --> 00:00:04,330
+Lesson 5.2: Covalent bonding.
 
 4
-00:00:29,130 --> 00:00:32,380
-An oxygen atom has 6 outer electrons and needs 2 more.
+00:00:04,380 --> 00:00:12,800
+In this lesson, you will learn to describe a covalent bond as a shared pair of electrons and draw dot-and-cross diagrams of simple molecules.
 
 5
-00:00:32,430 --> 00:00:42,540
-It shares one pair with each of two hydrogen atoms, making a water molecule with two covalent bonds.
+00:00:12,850 --> 00:00:23,290
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:42,590 --> 00:00:44,980
-Hydrogen chloride has one covalent bond.
+00:00:23,340 --> 00:00:28,060
+In a covalent bond, two non-metal atoms share a pair of electrons, forming a molecule.
 
 7
-00:00:45,030 --> 00:00:53,110
-Methane has four, because carbon has four outer electrons to share.
+00:00:28,110 --> 00:00:35,760
+Two hydrogen atoms share their electrons so both get a full shell.
 
 8
-00:00:53,160 --> 00:01:01,100
-That's why carbon forms so many different molecules.
+00:00:35,810 --> 00:00:44,620
+Dot-and-cross diagrams show one atom's electrons as dots, the other's as crosses.
 
 9
-00:01:01,150 --> 00:01:05,700
-Many substances we meet every day are made of small covalent molecules.
+00:00:44,670 --> 00:00:47,920
+An oxygen atom has 6 outer electrons and needs 2 more.
 
 10
-00:01:05,750 --> 00:01:06,610
-Here are four.
+00:00:47,970 --> 00:00:58,080
+It shares one pair with each of two hydrogen atoms, making a water molecule with two covalent bonds.
 
 11
-00:01:06,660 --> 00:01:14,100
-Every water molecule has an oxygen atom sharing a pair of electrons with each of two hydrogen atoms.
+00:00:58,130 --> 00:01:00,520
+Hydrogen chloride has one covalent bond.
 
 12
-00:01:14,150 --> 00:01:21,380
-The bubbles in fizzy drinks are carbon dioxide: a carbon atom joined to two oxygen atoms by covalent bonds.
+00:01:00,570 --> 00:01:08,650
+Methane has four, because carbon has four outer electrons to share.
 
 13
-00:01:21,430 --> 00:01:23,800
-Natural gas for cooking is mostly methane.
+00:01:08,700 --> 00:01:16,640
+That's why carbon forms so many different molecules.
 
 14
-00:01:23,850 --> 00:01:28,490
-Carbon shares its four outer electrons with four hydrogen atoms.
+00:01:16,690 --> 00:01:21,250
+Many substances we meet every day are made of small covalent molecules.
 
 15
-00:01:28,540 --> 00:01:38,580
-The oxygen we breathe is made of O₂ molecules, where two oxygen atoms share two pairs of electrons.
+00:01:21,300 --> 00:01:22,160
+Here are four.
 
 16
-00:01:38,630 --> 00:01:45,580
-These small molecules are all gases or liquids at room temperature, because the forces between the molecules are weak.
+00:01:22,210 --> 00:01:29,650
+Every water molecule has an oxygen atom sharing a pair of electrons with each of two hydrogen atoms.
 
 17
-00:01:45,630 --> 00:01:57,350
+00:01:29,700 --> 00:01:36,920
+The bubbles in fizzy drinks are carbon dioxide: a carbon atom joined to two oxygen atoms by covalent bonds.
+
+18
+00:01:36,970 --> 00:01:39,340
+Natural gas for cooking is mostly methane.
+
+19
+00:01:39,390 --> 00:01:44,030
+Carbon shares its four outer electrons with four hydrogen atoms.
+
+20
+00:01:44,080 --> 00:01:54,120
+The oxygen we breathe is made of O₂ molecules, where two oxygen atoms share two pairs of electrons.
+
+21
+00:01:54,170 --> 00:02:01,120
+These small molecules are all gases or liquids at room temperature, because the forces between the molecules are weak.
+
+22
+00:02:01,170 --> 00:02:12,870
 Pause and think of one more covalent substance.

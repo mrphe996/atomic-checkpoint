@@ -1,155 +1,175 @@
 1
-00:00:07,800 --> 00:00:14,050
-Electrodes connected to a bulb are dipped into solid salt crystals, a salt solution, and a sugar solution.
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
 
 2
-00:00:14,100 --> 00:00:16,300
-Predict: in which will the bulb light?
+00:00:01,700 --> 00:00:02,620
+Stage 9 Science.
 
 3
-00:00:16,350 --> 00:00:21,360
-Pause and decide.
+00:00:02,670 --> 00:00:06,950
+Lesson 5.4: Structures and properties of covalent and ionic substances.
 
 4
-00:00:21,410 --> 00:00:21,760
-Watch.
+00:00:07,000 --> 00:00:14,330
+In this lesson, you will learn to relate simple molecular, giant covalent and giant ionic structures to their properties.
 
 5
-00:00:21,810 --> 00:00:24,920
-The circuit is completed in each beaker in turn.
+00:00:14,380 --> 00:00:24,960
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:24,970 --> 00:00:27,490
-Only the salt solution lights the bulb.
+00:00:25,010 --> 00:00:31,250
+Electrodes connected to a bulb are dipped into solid salt crystals, a salt solution, and a sugar solution.
 
 7
-00:00:27,540 --> 00:00:31,190
-Solid salt and the sugar solution do not.
+00:00:31,300 --> 00:00:33,510
+Predict: in which will the bulb light?
 
 8
-00:00:31,240 --> 00:00:32,450
-Explain what you saw.
+00:00:33,560 --> 00:00:38,570
+Pause and decide.
 
 9
-00:00:32,500 --> 00:00:34,020
-Salt is an ionic compound.
+00:00:38,620 --> 00:00:38,960
+Watch.
 
 10
-00:00:34,070 --> 00:00:37,760
-In the solid, its ions are fixed in a lattice and cannot move.
+00:00:39,010 --> 00:00:42,130
+The circuit is completed in each beaker in turn.
 
 11
-00:00:37,810 --> 00:00:44,120
-Dissolved in water, the ions are free to move and carry charge, so the solution conducts.
+00:00:42,180 --> 00:00:44,690
+Only the salt solution lights the bulb.
 
 12
-00:00:44,170 --> 00:00:48,790
-Sugar is made of covalent molecules with no charge, so its solution does not conduct.
+00:00:44,740 --> 00:00:48,390
+Solid salt and the sugar solution do not.
 
 13
-00:00:48,840 --> 00:00:55,830
-Pause and explain it in your own words.
+00:00:48,440 --> 00:00:49,660
+Explain what you saw.
 
 14
-00:00:55,880 --> 00:01:03,370
-Substances made of small, separate molecules, like bromine, oxygen, carbon dioxide and water, have a simple molecular structure.
+00:00:49,710 --> 00:00:51,230
+Salt is an ionic compound.
 
 15
-00:01:03,420 --> 00:01:08,560
-They have low melting and boiling points and don't conduct electricity.
+00:00:51,280 --> 00:00:54,960
+In the solid, its ions are fixed in a lattice and cannot move.
 
 16
-00:01:08,610 --> 00:01:15,470
-Bromine boils at just 59 degrees Celsius.
+00:00:55,010 --> 00:01:01,330
+Dissolved in water, the ions are free to move and carry charge, so the solution conducts.
 
 17
-00:01:15,520 --> 00:01:19,240
-In giant covalent structures, atoms form a huge network of bonds.
+00:01:01,380 --> 00:01:06,000
+Sugar is made of covalent molecules with no charge, so its solution does not conduct.
 
 18
-00:01:19,290 --> 00:01:23,240
-In diamond, each carbon bonds to four others, so it's extremely hard.
+00:01:06,050 --> 00:01:13,040
+Pause and explain it in your own words.
 
 19
-00:01:23,290 --> 00:01:32,560
-In graphite, each bonds to three, in sliding layers, so it's soft and conducts electricity.
+00:01:13,090 --> 00:01:20,580
+Substances made of small, separate molecules, like bromine, oxygen, carbon dioxide and water, have a simple molecular structure.
 
 20
-00:01:32,610 --> 00:01:40,630
-Ionic compounds like sodium chloride form a giant ionic lattice held by strong electrostatic forces, so they have high melting points.
+00:01:20,630 --> 00:01:25,770
+They have low melting and boiling points and don't conduct electricity.
 
 21
-00:01:40,680 --> 00:01:50,770
-They conduct electricity only when melted or dissolved, because then the ions can move.
+00:01:25,820 --> 00:01:32,680
+Bromine boils at just 59 degrees Celsius.
 
 22
-00:01:50,820 --> 00:01:56,210
-Here are the melting points of four solids, from published chemistry data.
+00:01:32,730 --> 00:01:36,450
+In giant covalent structures, atoms form a huge network of bonds.
 
 23
-00:01:56,260 --> 00:02:01,680
-Sulfur, made of small molecules, melts at only 115 degrees Celsius.
+00:01:36,500 --> 00:01:40,440
+In diamond, each carbon bonds to four others, so it's extremely hard.
 
 24
-00:02:01,730 --> 00:02:13,730
-Sodium chloride melts at 801, silicon dioxide, found in sand, at about 1713, and magnesium oxide at 2852.
+00:01:40,490 --> 00:01:49,760
+In graphite, each bonds to three, in sliding layers, so it's soft and conducts electricity.
 
 25
-00:02:13,780 --> 00:02:24,210
-Pause and decide: why does sulfur melt at such a low temperature compared with the other three?
+00:01:49,810 --> 00:01:57,840
+Ionic compounds like sodium chloride form a giant ionic lattice held by strong electrostatic forces, so they have high melting points.
 
 26
-00:02:24,260 --> 00:02:25,890
-Now it is your turn to shine!
+00:01:57,890 --> 00:02:07,980
+They conduct electricity only when melted or dissolved, because then the ions can move.
 
 27
-00:02:25,940 --> 00:02:30,550
-Pause the video after each question and try to answer it first.
+00:02:08,030 --> 00:02:13,420
+Here are the melting points of four solids, from published chemistry data.
 
 28
-00:02:30,600 --> 00:02:32,760
-Question 1: Why is neon unreactive?
+00:02:13,470 --> 00:02:18,890
+Sulfur, made of small molecules, melts at only 115 degrees Celsius.
 
 29
-00:02:32,810 --> 00:02:38,010
-Pause the video now.
+00:02:18,940 --> 00:02:30,940
+Sodium chloride melts at 801, silicon dioxide, found in sand, at about 1713, and magnesium oxide at 2852.
 
 30
-00:02:38,060 --> 00:02:41,770
-Answer: It has a full outer shell of electrons.
+00:02:30,990 --> 00:02:41,420
+Pause and decide: why does sulfur melt at such a low temperature compared with the other three?
 
 31
-00:02:41,820 --> 00:02:43,930
-Question 2: What is a covalent bond?
+00:02:41,470 --> 00:02:43,100
+Now it is your turn to shine!
 
 32
-00:02:43,980 --> 00:02:49,130
-Pause the video now.
+00:02:43,150 --> 00:02:47,760
+Pause the video after each question and try to answer it first.
 
 33
-00:02:49,180 --> 00:02:53,620
-Answer: A shared pair of electrons between non-metal atoms.
+00:02:47,810 --> 00:02:49,960
+Question 1: Why is neon unreactive?
 
 34
-00:02:53,670 --> 00:02:56,240
-Question 3: What is a negative ion called?
+00:02:50,010 --> 00:02:55,220
+Pause the video now.
 
 35
-00:02:56,290 --> 00:03:01,490
-Pause the video now.
+00:02:55,270 --> 00:02:58,980
+Answer: It has a full outer shell of electrons.
 
 36
-00:03:01,540 --> 00:03:03,970
-Answer: An anion.
+00:02:59,030 --> 00:03:01,140
+Question 2: What is a covalent bond?
 
 37
-00:03:04,020 --> 00:03:07,060
-Question 4: Why is graphite soft but diamond hard?
-
-38
-00:03:07,110 --> 00:03:12,300
+00:03:01,190 --> 00:03:06,340
 Pause the video now.
 
+38
+00:03:06,390 --> 00:03:10,830
+Answer: A shared pair of electrons between non-metal atoms.
+
 39
-00:03:12,350 --> 00:03:22,870
+00:03:10,880 --> 00:03:13,450
+Question 3: What is a negative ion called?
+
+40
+00:03:13,500 --> 00:03:18,700
+Pause the video now.
+
+41
+00:03:18,750 --> 00:03:21,180
+Answer: An anion.
+
+42
+00:03:21,230 --> 00:03:24,270
+Question 4: Why is graphite soft but diamond hard?
+
+43
+00:03:24,320 --> 00:03:29,500
+Pause the video now.
+
+44
+00:03:29,550 --> 00:03:40,070
 Answer: Graphite's layers slide; diamond's atoms each have four strong bonds.
