@@ -1,143 +1,163 @@
 1
-00:00:07,800 --> 00:00:08,970
-Do you see a pattern?
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
 
 2
-00:00:09,020 --> 00:00:15,190
-A metal that reacts strongly with oxygen also reacts strongly with water and dilute acids.
+00:00:01,700 --> 00:00:02,620
+Stage 8 Science.
 
 3
-00:00:15,240 --> 00:00:22,440
-So we can list metals from most reactive to least reactive: potassium, sodium, calcium, magnesium, zinc...
+00:00:02,670 --> 00:00:04,690
+Lesson 6.4: The reactivity series.
 
 4
-00:00:22,490 --> 00:00:25,850
-...then iron, copper, silver and gold.
+00:00:04,740 --> 00:00:13,510
+In this lesson, you will learn to use the reactivity series to predict reactions, and describe uses such as galvanising and catalytic converters.
 
 5
-00:00:25,900 --> 00:00:34,420
-This list is the reactivity series, and it helps us predict how a metal will react.
+00:00:13,560 --> 00:00:24,120
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:34,470 --> 00:00:35,570
-We use it every day.
+00:00:24,170 --> 00:00:25,340
+Do you see a pattern?
 
 7
-00:00:35,620 --> 00:00:43,760
-Steel is galvanised with a coating of zinc, which forms a protective oxide layer that keeps air and water away from the iron.
+00:00:25,390 --> 00:00:31,560
+A metal that reacts strongly with oxygen also reacts strongly with water and dilute acids.
 
 8
-00:00:43,810 --> 00:00:52,640
-Catalytic converters use platinum, palladium and rhodium as catalysts: substances that speed up a reaction without being changed themselves.
+00:00:31,610 --> 00:00:38,810
+So we can list metals from most reactive to least reactive: potassium, sodium, calcium, magnesium, zinc...
 
 9
-00:00:52,690 --> 00:01:05,110
-They turn harmful exhaust gases into less harmful ones, but these metals are rare, costly and mined in only a few places.
+00:00:38,860 --> 00:00:42,220
+...then iron, copper, silver and gold.
 
 10
-00:01:05,160 --> 00:01:08,700
-A strip of zinc is put into blue copper sulfate solution.
+00:00:42,270 --> 00:00:50,790
+This list is the reactivity series, and it helps us predict how a metal will react.
 
 11
-00:01:08,750 --> 00:01:13,660
-A strip of copper is put into colourless zinc sulfate solution.
+00:00:50,840 --> 00:00:51,940
+We use it every day.
 
 12
-00:01:13,710 --> 00:01:16,180
-Predict: in which beaker will a reaction happen?
+00:00:51,990 --> 00:01:00,130
+Steel is galvanised with a coating of zinc, which forms a protective oxide layer that keeps air and water away from the iron.
 
 13
-00:01:16,230 --> 00:01:21,120
-Pause and decide.
+00:01:00,180 --> 00:01:09,010
+Catalytic converters use platinum, palladium and rhodium as catalysts: substances that speed up a reaction without being changed themselves.
 
 14
-00:01:21,170 --> 00:01:21,500
-Watch.
+00:01:09,060 --> 00:01:21,490
+They turn harmful exhaust gases into less harmful ones, but these metals are rare, costly and mined in only a few places.
 
 15
-00:01:21,550 --> 00:01:24,070
-Both beakers are left for twenty minutes.
+00:01:21,540 --> 00:01:25,070
+A strip of zinc is put into blue copper sulfate solution.
 
 16
-00:01:24,120 --> 00:01:28,760
-In the first beaker, the blue colour fades and brown copper coats the zinc.
+00:01:25,120 --> 00:01:30,030
+A strip of copper is put into colourless zinc sulfate solution.
 
 17
-00:01:28,810 --> 00:01:32,080
-Nothing happens in the second beaker.
+00:01:30,080 --> 00:01:32,550
+Predict: in which beaker will a reaction happen?
 
 18
-00:01:32,130 --> 00:01:33,320
-Explain what you saw.
+00:01:32,600 --> 00:01:37,500
+Pause and decide.
 
 19
-00:01:33,370 --> 00:01:42,080
-Zinc is more reactive than copper, so it pushes copper out of its compound: zinc plus copper sulfate gives zinc sulfate plus copper.
+00:01:37,550 --> 00:01:37,870
+Watch.
 
 20
-00:01:42,130 --> 00:01:43,940
-This is a displacement reaction.
+00:01:37,920 --> 00:01:40,440
+Both beakers are left for twenty minutes.
 
 21
-00:01:43,990 --> 00:01:47,560
-Copper is less reactive than zinc, so it cannot displace zinc.
+00:01:40,490 --> 00:01:45,140
+In the first beaker, the blue colour fades and brown copper coats the zinc.
 
 22
-00:01:47,610 --> 00:01:54,740
-Pause and explain it in your own words.
+00:01:45,190 --> 00:01:48,450
+Nothing happens in the second beaker.
 
 23
-00:01:54,790 --> 00:01:55,110
-Now it is your turn to shine!
+00:01:48,500 --> 00:01:49,690
+Explain what you saw.
 
 24
-00:01:55,160 --> 00:01:56,940
-Pause the video after each question and try to answer it first.
+00:01:49,740 --> 00:01:58,450
+Zinc is more reactive than copper, so it pushes copper out of its compound: zinc plus copper sulfate gives zinc sulfate plus copper.
 
 25
-00:01:56,990 --> 00:02:01,090
-Question 1: Write the word equation for magnesium burning in oxygen.
+00:01:58,500 --> 00:02:00,320
+This is a displacement reaction.
 
 26
-00:02:01,140 --> 00:02:10,500
-Pause the video now.
+00:02:00,370 --> 00:02:03,930
+Copper is less reactive than zinc, so it cannot displace zinc.
 
 27
-00:02:10,550 --> 00:02:12,700
-Answer: magnesium plus oxygen leads to magnesium oxide.
+00:02:03,980 --> 00:02:11,110
+Pause and explain it in your own words.
 
 28
-00:02:12,750 --> 00:02:15,080
-Question 2: Why are sodium and potassium stored in oil?
+00:02:11,160 --> 00:02:12,800
+Now it is your turn to shine!
 
 29
-00:02:15,130 --> 00:02:19,940
-Pause the video now.
+00:02:12,850 --> 00:02:17,490
+Pause the video after each question and try to answer it first.
 
 30
-00:02:19,990 --> 00:02:30,290
-Answer: They react very quickly with oxygen in the air.
+00:02:17,540 --> 00:02:21,610
+Question 1: Write the word equation for magnesium burning in oxygen.
 
 31
-00:02:30,340 --> 00:02:34,990
-Question 3: What salt forms when zinc reacts with dilute hydrochloric acid?
+00:02:21,660 --> 00:02:26,880
+Pause the video now.
 
 32
-00:02:35,040 --> 00:02:40,290
-Pause the video now.
+00:02:26,930 --> 00:02:31,120
+Answer: magnesium plus oxygen leads to magnesium oxide.
 
 33
-00:02:40,340 --> 00:02:43,820
-Answer: Zinc chloride (plus hydrogen gas).
+00:02:31,170 --> 00:02:34,310
+Question 2: Why are sodium and potassium stored in oil?
 
 34
-00:02:43,870 --> 00:02:47,240
-Question 4: Which is more reactive: copper or magnesium?
-
-35
-00:02:47,290 --> 00:02:52,460
+00:02:34,360 --> 00:02:39,470
 Pause the video now.
 
+35
+00:02:39,520 --> 00:02:46,660
+Answer: They react very quickly with oxygen in the air.
+
 36
-00:02:52,510 --> 00:03:01,750
+00:02:46,710 --> 00:02:51,360
+Question 3: What salt forms when zinc reacts with dilute hydrochloric acid?
+
+37
+00:02:51,410 --> 00:02:56,660
+Pause the video now.
+
+38
+00:02:56,710 --> 00:03:00,190
+Answer: Zinc chloride (plus hydrogen gas).
+
+39
+00:03:00,240 --> 00:03:03,610
+Question 4: Which is more reactive: copper or magnesium?
+
+40
+00:03:03,660 --> 00:03:08,840
+Pause the video now.
+
+41
+00:03:08,890 --> 00:03:18,110
 Answer: Magnesium, it is higher in the reactivity series.
