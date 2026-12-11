@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 9 Science.
+
+3
+00:00:02,680 --> 00:00:04,820
+Lesson 13.4: What is climate change?
+
+4
+00:00:04,870 --> 00:00:11,050
+In this lesson, you will learn to describe the causes and impacts of climate change, past and present.
+
+5
+00:00:11,100 --> 00:00:21,690
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,740 --> 00:00:27,620
+Climate change is a change in Earth's long-term pattern of temperature, wind and rainfall.
+
+7
+00:00:27,670 --> 00:00:38,560
+In the past, asteroid impacts threw up dust that blocked sunlight, and there were ice ages and even a 'snowball Earth'.
+
+8
+00:00:38,610 --> 00:00:50,340
+Records since 1880 show the planet is warming, and the last 30 years have warmed much faster than the long-term rate.
+
+9
+00:00:50,390 --> 00:00:53,550
+Human activity is upsetting the carbon cycle.
+
+10
+00:00:53,600 --> 00:01:01,820
+Scientists predict more severe storms, droughts and floods.
+
+11
+00:01:01,870 --> 00:01:14,870
+Warmer oceans expand and ice sheets melt, so sea levels rise about 3.5 millimetres a year, threatening coastal cities like Jakarta.
+
+12
+00:01:14,920 --> 00:01:23,180
+NASA scientists compare each year's average global surface temperature with the average for 1951 to 1980.
+
+13
+00:01:23,230 --> 00:01:27,370
+Before 1940 most years were cooler than that average.
+
+14
+00:01:27,420 --> 00:01:31,460
+Since 1980 every value shown is warmer.
+
+15
+00:01:31,510 --> 00:01:44,150
+By 2024, the warmest year on record, the planet was 1.28 degrees Celsius above the 1951 to 1980 average.
+
+16
+00:01:44,200 --> 00:01:55,150
+Pause and decide: how has the rate of warming changed since 1980, and what is the main cause?
+
+17
+00:01:55,200 --> 00:01:56,850
+Now it is your turn to shine!
+
+18
+00:01:56,900 --> 00:02:01,550
+Pause the video after each question and try to answer it first.
+
+19
+00:02:01,600 --> 00:02:04,480
+Question 1: What causes tectonic plates to move?
+
+20
+00:02:04,530 --> 00:02:09,700
+Pause the video now.
+
+21
+00:02:09,750 --> 00:02:13,160
+Answer: Convection currents in the mantle.
+
+22
+00:02:13,210 --> 00:02:16,860
+Question 2: Give two pieces of evidence for tectonic plates.
+
+23
+00:02:16,910 --> 00:02:22,140
+Pause the video now.
+
+24
+00:02:22,190 --> 00:02:28,180
+Answer: Fitting coastlines, matching fossils, volcano locations or magnetic stripes.
+
+25
+00:02:28,230 --> 00:02:33,010
+Question 3: Name two processes in the carbon cycle that release carbon dioxide.
+
+26
+00:02:33,060 --> 00:02:38,290
+Pause the video now.
+
+27
+00:02:38,340 --> 00:02:42,720
+Answer: Respiration and combustion (also decomposition).
+
+28
+00:02:42,770 --> 00:02:44,930
+Question 4: Why is sea level rising?
+
+29
+00:02:44,980 --> 00:02:50,160
+Pause the video now.
+
+30
+00:02:50,210 --> 00:02:59,270
+Answer: Warmer seawater expands and ice sheets melt.

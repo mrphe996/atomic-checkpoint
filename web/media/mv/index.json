@@ -421103,10 +421103,10 @@
    "oldvoice": true
   },
   "13.1": {
-   "src": "media/mv/sc9/13-1.mp4?v=5341716",
-   "poster": "media/mv/sc9/13-1_poster.jpg",
-   "srt": "media/mv/sc9/13-1.srt",
-   "dur": 118.87,
+   "src": "media/mv/sc9/13-1-2.mp4?v=7850936",
+   "poster": "media/mv/sc9/13-1-2_poster.jpg",
+   "srt": "media/mv/sc9/13-1-2.srt",
+   "dur": 141.08,
    "captions": [
     [
      0.6,
@@ -421117,163 +421117,143 @@
      "Stage 9 Science."
     ],
     [
-     2.67,
+     2.68,
      "Lesson 13.1: Movement of tectonic plates."
     ],
     [
-     5.17,
+     5.19,
      "In this lesson, you will learn to explain how convection currents in the mantle move tectonic plates, and what happens at plate boundaries."
     ],
     [
-     13.64,
+     13.68,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     23.96,
+     24.34,
      "Welcome to Unit 13: Earth and Climate Change."
     ],
     [
-     28.11,
+     27.66,
      "Over millions of years, Earth's surface has changed as tectonic plates moved."
     ],
     [
-     33.54,
-     "Today, the climate is changing in ways never seen before,"
+     34.36,
+     "Today, the climate is changing in ways never seen before, and rising seas are eating away coastlines."
     ],
     [
-     37.0,
-     "and rising seas are eating away coastlines."
+     45.12,
+     "A purple crystal of potassium manganate(VII) is placed at the bottom of a large beaker of water, at one side."
     ],
     [
-     40.27,
-     "A purple crystal of potassium manganate(VII) is placed at"
+     51.54,
+     "The beaker is heated gently under that side only."
     ],
     [
-     44.35,
-     "the bottom of a large beaker of water,"
-    ],
-    [
-     46.67,
-     "at one side. The beaker is heated gently under that side only."
-    ],
-    [
-     50.45,
+     54.42,
      "Predict: where will the purple colour go?"
     ],
     [
-     52.95,
+     56.84,
      "Pause and decide."
     ],
     [
-     54.65,
-     "Watch. A purple stream rises straight up from the crystal, above the flame."
+     61.89,
+     "Watch."
     ],
     [
-     60.71,
-     "At the top it moves across,"
+     62.27,
+     "A purple stream rises straight up from the crystal, above the flame."
     ],
     [
-     63.12,
-     "sinks down the far side and flows back along the bottom: a loop."
+     66.67,
+     "At the top it moves across, sinks down the far side and flows back along the bottom: a loop."
     ],
     [
-     67.75,
+     73.63,
      "Explain what you saw."
     ],
     [
-     69.76,
+     74.91,
      "The heated water expands, becomes less dense and rises."
     ],
     [
-     73.1,
-     "At the top it cools, becomes denser and sinks,"
+     78.27,
+     "At the top it cools, becomes denser and sinks, so the water moves round in a loop: a convection current."
     ],
     [
-     75.89,
-     "so the water moves round in a loop: a convection current."
+     88.67,
+     "Hot rock in Earth's mantle moves in the same way, very slowly, carrying the tectonic plates with it."
     ],
     [
-     79.35,
-     "Hot rock in Earth's mantle moves in the same way, very slowly,"
-    ],
-    [
-     83.11,
-     "carrying the tectonic plates with it."
-    ],
-    [
-     85.35,
+     93.98,
      "Pause and explain it in your own words."
     ],
     [
-     88.38,
+     100.96,
      "Earth's crust is made of huge rigid tectonic plates."
     ],
     [
-     92.15,
-     "Below, in the mantle, hot magma rises, cools near the crust,"
+     104.02,
+     "Below, in the mantle, hot magma rises, cools near the crust, and sinks again: a convection current."
     ],
     [
-     95.81,
-     "and sinks again: a convection current."
-    ],
-    [
-     98.13,
+     109.84,
      "These currents drag the plates slowly along."
     ],
     [
-     101.46,
+     116.48,
      "Where plates push together, rocks fold upwards into fold mountains."
     ],
     [
-     106.26,
+     124.82,
      "Where they pull apart or slide under one another, volcanoes form."
     ],
     [
-     110.2,
+     128.46,
      "And where they suddenly slip past each other, we get earthquakes."
     ]
    ],
    "times": {
-    "s9u13v1k1": 39.92,
-    "s9u13v1k2": 52.92,
-    "s9u13v1k3": 75.52,
-    "s9u13v1k4": 87.92,
-    "s9u13v1k5": 101.12,
-    "s9u13v1k6": 110.02,
-    "s9u13v1k7": 114.32
+    "s9u13v1k1": 42.77,
+    "s9u13v1k2": 60.39,
+    "s9u13v1k3": 87.17,
+    "s9u13v1k4": 98.61,
+    "s9u13v1k5": 114.98,
+    "s9u13v1k6": 123.32,
+    "s9u13v1k7": 134.64
    },
    "chapters": [
     [
-     23.96,
-     "Earth and Climate Change"
+     24.09,
+     "A changing Earth"
     ],
     [
-     40.27,
-     "Predict, watch, explain: a convection current in water"
+     44.87,
+     "Predict, watch, explain: a purple loop"
     ],
     [
-     88.38,
-     "Moving tectonic plates"
+     100.71,
+     "Tectonic plates"
     ]
    ],
    "rev": {
-    "s9u13v1k1": 23.963,
-    "s9u13v1k2": 40.273,
-    "s9u13v1k3": 40.273,
-    "s9u13v1k4": 40.273,
-    "s9u13v1k5": 88.38300000000001,
-    "s9u13v1k6": 88.38300000000001,
-    "s9u13v1k7": 88.38300000000001
+    "s9u13v1k1": 24.09,
+    "s9u13v1k2": 44.87,
+    "s9u13v1k3": 44.87,
+    "s9u13v1k4": 44.87,
+    "s9u13v1k5": 100.71,
+    "s9u13v1k6": 100.71,
+    "s9u13v1k7": 100.71
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "13.2": {
-   "src": "media/mv/sc9/13-2.mp4?v=2833064",
-   "poster": "media/mv/sc9/13-2_poster.jpg",
-   "srt": "media/mv/sc9/13-2.srt",
-   "dur": 73.43,
+   "src": "media/mv/sc9/13-2-2.mp4?v=4884781",
+   "poster": "media/mv/sc9/13-2-2_poster.jpg",
+   "srt": "media/mv/sc9/13-2-2.srt",
+   "dur": 95.8,
    "captions": [
     [
      0.6,
@@ -421292,99 +421272,75 @@
      "In this lesson, you will learn to describe the evidence for tectonic plate movement."
     ],
     [
-     10.43,
+     10.44,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     20.83,
+     21.14,
      "For a long time, people didn't believe plates move."
     ],
     [
-     23.94,
+     24.25,
      "One clue: the coasts of South America and Africa fit together like jigsaw pieces."
     ],
     [
-     28.87,
+     33.22,
      "Scientists suggested there was once a single giant continent that broke apart."
     ],
     [
-     34.29,
-     "Volcanoes and earthquakes occur mainly along plate boundaries,"
+     41.57,
+     "Volcanoes and earthquakes occur mainly along plate boundaries, such as the Pacific Ring of Fire, where plates are moving."
     ],
     [
-     38.88,
-     "such as the Pacific Ring of Fire, where plates are moving."
+     52.89,
+     "Identical fossils of Mesosaurus, a freshwater reptile, are found in both South America and Africa."
     ],
     [
-     43.14,
-     "Identical fossils of Mesosaurus, a freshwater reptile,"
+     62.99,
+     "It couldn't have swum across an ocean, so the lands must once have been joined."
     ],
     [
-     47.22,
-     "are found in both South America and Africa."
+     71.24,
+     "At the Mid-Atlantic Ridge, rising magma cools into rock that records Earth's magnetic field, which has flipped many times."
     ],
     [
-     49.88,
-     "It couldn't have swum across an ocean,"
-    ],
-    [
-     52.24,
-     "so the lands must once have been joined."
-    ],
-    [
-     55.39,
-     "At the Mid-Atlantic Ridge,"
-    ],
-    [
-     57.74,
-     "rising magma cools into rock that records Earth's magnetic field,"
-    ],
-    [
-     61.77,
-     "which has flipped many times."
-    ],
-    [
-     63.56,
-     "Matching stripes on both sides show the plates moving apart,"
-    ],
-    [
-     67.28,
-     "2.5 centimetres a year."
+     78.66,
+     "Matching stripes on both sides show the plates moving apart, 2.5 centimetres a year."
     ]
    ],
    "times": {
-    "s9u13v2k1": 28.73,
-    "s9u13v2k2": 33.93,
-    "s9u13v2k3": 42.73,
-    "s9u13v2k4": 49.73,
-    "s9u13v2k5": 55.03,
-    "s9u13v2k6": 63.43,
-    "s9u13v2k7": 68.93
+    "s9u13v2k1": 31.72,
+    "s9u13v2k2": 40.07,
+    "s9u13v2k3": 51.39,
+    "s9u13v2k4": 61.49,
+    "s9u13v2k5": 69.74,
+    "s9u13v2k6": 86.32,
+    "s9u13v2k7": 89.37
    },
    "chapters": [
     [
-     20.83,
-     "Evidence for moving plates"
+     20.89,
+     "Evidence that plates move"
     ]
    ],
    "rev": {
-    "s9u13v2k1": 20.83,
-    "s9u13v2k2": 20.83,
-    "s9u13v2k3": 20.83,
-    "s9u13v2k4": 20.83,
-    "s9u13v2k5": 20.83,
-    "s9u13v2k6": 20.83,
-    "s9u13v2k7": 20.83
+    "s9u13v2k1": 20.89,
+    "s9u13v2k2": 20.89,
+    "s9u13v2k3": 20.89,
+    "s9u13v2k4": 20.89,
+    "s9u13v2k5": 20.89,
+    "s9u13v2k6": 20.89,
+    "s9u13v2k7": 20.89
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "13.3": {
-   "src": "media/mv/sc9/13-3.mp4?v=2099971",
-   "poster": "media/mv/sc9/13-3_poster.jpg",
-   "srt": "media/mv/sc9/13-3.srt",
-   "dur": 54.32,
+   "src": "media/mv/sc9/13-3-2.mp4?v=3908354",
+   "poster": "media/mv/sc9/13-3-2_poster.jpg",
+   "srt": "media/mv/sc9/13-3-2.srt",
+   "dur": 78.92,
    "captions": [
     [
      0.6,
@@ -421395,7 +421351,7 @@
      "Stage 9 Science."
     ],
     [
-     2.69,
+     2.7,
      "Lesson 13.3: The carbon cycle."
     ],
     [
@@ -421403,75 +421359,71 @@
      "In this lesson, you will learn to describe the carbon cycle, including photosynthesis, respiration, decomposition and combustion."
     ],
     [
-     12.48,
+     12.5,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.89,
+     23.23,
      "Carbon moves around the Earth in the carbon cycle."
     ],
     [
-     25.95,
+     26.11,
      "Plants take in carbon dioxide for photosynthesis."
     ],
     [
-     28.96,
+     36.04,
      "Animals get carbon by feeding."
     ],
     [
-     30.8,
-     "All living things release carbon dioxide by respiration,"
+     41.85,
+     "All living things release carbon dioxide by respiration, and decomposers release carbon from dead organisms."
     ],
     [
-     34.23,
-     "and decomposers release carbon from dead organisms."
-    ],
-    [
-     38.01,
+     55.4,
      "Some dead organisms weren't decomposed, and became fossil fuels."
     ],
     [
-     42.69,
+     59.36,
      "Burning them, called combustion, releases their carbon."
     ],
     [
-     46.08,
+     66.81,
      "Humans now add carbon faster than the cycle can remove it."
     ]
    ],
    "times": {
-    "s9u13v3k1": 25.89,
-    "s9u13v3k2": 28.89,
-    "s9u13v3k3": 30.69,
-    "s9u13v3k4": 34.09,
-    "s9u13v3k5": 37.89,
-    "s9u13v3k6": 45.79,
-    "s9u13v3k7": 49.79
+    "s9u13v3k1": 31.49,
+    "s9u13v3k2": 34.54,
+    "s9u13v3k3": 40.35,
+    "s9u13v3k4": 50.85,
+    "s9u13v3k5": 53.9,
+    "s9u13v3k6": 65.31,
+    "s9u13v3k7": 72.5
    },
    "chapters": [
     [
-     22.89,
+     22.98,
      "The carbon cycle"
     ]
    ],
    "rev": {
-    "s9u13v3k1": 22.89,
-    "s9u13v3k2": 22.89,
-    "s9u13v3k3": 22.89,
-    "s9u13v3k4": 22.89,
-    "s9u13v3k5": 22.89,
-    "s9u13v3k6": 22.89,
-    "s9u13v3k7": 22.89
+    "s9u13v3k1": 22.98,
+    "s9u13v3k2": 22.98,
+    "s9u13v3k3": 22.98,
+    "s9u13v3k4": 22.98,
+    "s9u13v3k5": 22.98,
+    "s9u13v3k6": 22.98,
+    "s9u13v3k7": 22.98
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "13.4": {
-   "src": "media/mv/sc9/13-4.mp4?v=5046110",
-   "poster": "media/mv/sc9/13-4_poster.jpg",
-   "srt": "media/mv/sc9/13-4.srt",
-   "dur": 152.44,
+   "src": "media/mv/sc9/13-4-2.mp4?v=7940969",
+   "poster": "media/mv/sc9/13-4-2_poster.jpg",
+   "srt": "media/mv/sc9/13-4-2.srt",
+   "dur": 179.32,
    "captions": [
     [
      0.6,
@@ -421494,171 +421446,143 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     21.44,
-     "Climate change is a change in Earth's long-term pattern of temperature,"
+     21.74,
+     "Climate change is a change in Earth's long-term pattern of temperature, wind and rainfall."
     ],
     [
-     26.08,
-     "wind and rainfall. In the past, asteroid impacts threw up dust that blocked sunlight,"
+     27.67,
+     "In the past, asteroid impacts threw up dust that blocked sunlight, and there were ice ages and even a 'snowball Earth'."
     ],
     [
-     31.63,
-     "and there were ice ages and even a 'snowball Earth'."
+     38.61,
+     "Records since 1880 show the planet is warming, and the last 30 years have warmed much faster than the long-term rate."
     ],
     [
-     35.67,
-     "Records since 1880 show the planet is warming,"
-    ],
-    [
-     39.46,
-     "and the last 30 years have warmed much faster than the long-term rate."
-    ],
-    [
-     44.09,
+     50.39,
      "Human activity is upsetting the carbon cycle."
     ],
     [
-     47.73,
+     53.6,
      "Scientists predict more severe storms, droughts and floods."
     ],
     [
-     52.38,
-     "Warmer oceans expand and ice sheets melt,"
+     61.87,
+     "Warmer oceans expand and ice sheets melt, so sea levels rise about 3.5 millimetres a year, threatening coastal cities like Jakarta."
     ],
     [
-     55.09,
-     "so sea levels rise about 3.5 millimetres a year,"
+     74.92,
+     "NASA scientists compare each year's average global surface temperature with the average for 1951 to 1980."
     ],
     [
-     58.27,
-     "threatening coastal cities like Jakarta."
-    ],
-    [
-     61.57,
-     "NASA scientists compare each year's average global surface"
-    ],
-    [
-     66.05,
-     "temperature with the average for 1951 to 1980."
-    ],
-    [
-     69.8,
+     83.23,
      "Before 1940 most years were cooler than that average."
     ],
     [
-     74.11,
+     87.42,
      "Since 1980 every value shown is warmer."
     ],
     [
-     77.4,
-     "By 2024, the warmest year on record,"
+     91.51,
+     "By 2024, the warmest year on record, the planet was 1.28 degrees Celsius above the 1951 to 1980 average."
     ],
     [
-     80.54,
-     "the planet was 1.28 degrees Celsius above the 1951 to 1980 average."
+     104.2,
+     "Pause and decide: how has the rate of warming changed since 1980, and what is the main cause?"
     ],
     [
-     85.69,
-     "Pause and decide: how has the rate of warming changed since 1980,"
-    ],
-    [
-     90.81,
-     "and what is the main cause?"
-    ],
-    [
-     93.29,
+     115.2,
      "Now it is your turn to shine!"
     ],
     [
-     95.84,
+     116.9,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     100.75,
+     121.6,
      "Question 1: What causes tectonic plates to move?"
     ],
     [
-     104.78,
+     124.53,
      "Pause the video now."
     ],
     [
-     106.82,
+     129.75,
      "Answer: Convection currents in the mantle."
     ],
     [
-     111.15,
+     133.21,
      "Question 2: Give two pieces of evidence for tectonic plates."
     ],
     [
-     115.95,
+     136.91,
      "Pause the video now."
     ],
     [
-     117.98,
+     142.19,
      "Answer: Fitting coastlines, matching fossils, volcano locations or magnetic stripes."
     ],
     [
-     125.0,
+     148.23,
      "Question 3: Name two processes in the carbon cycle that release carbon dioxide."
     ],
     [
-     131.03,
+     153.06,
      "Pause the video now."
     ],
     [
-     133.03,
+     158.34,
      "Answer: Respiration and combustion (also decomposition)."
     ],
     [
-     138.25,
+     162.77,
      "Question 4: Why is sea level rising?"
     ],
     [
-     141.49,
+     164.98,
      "Pause the video now."
     ],
     [
-     143.54,
+     170.21,
      "Answer: Warmer seawater expands and ice sheets melt."
     ]
    ],
    "times": {
-    "s9u13v4k1": 35.34,
-    "s9u13v4k2": 43.94,
-    "s9u13v4k3": 52.24,
-    "s9u13v4k4": 61.24,
-    "s9u13v4k5": 85.34,
-    "s9u13v4k6": 92.94,
-    "s9u13v4k7": 117.74,
-    "s9u13v4k8": 132.84
+    "s9u13v4k1": 37.11,
+    "s9u13v4k2": 48.89,
+    "s9u13v4k3": 60.37,
+    "s9u13v4k4": 72.57,
+    "s9u13v4k5": 102.7,
+    "s9u13v4k6": 112.85,
+    "s9u13v4k7": 140.69,
+    "s9u13v4k8": 156.84
    },
    "chapters": [
     [
-     21.44,
-     "Climate change: past and future"
+     21.49,
+     "Climate change"
     ],
     [
-     61.57,
-     "Real data: global temperature since 1880"
+     74.67,
+     "Real data: NASA temperatures"
     ],
     [
-     93.29,
-     "Quick quiz"
+     114.95,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s9u13v4k1": 21.437,
-    "s9u13v4k2": 21.437,
-    "s9u13v4k3": 21.437,
-    "s9u13v4k4": 21.437,
-    "s9u13v4k5": 61.56700000000001,
-    "s9u13v4k6": 61.56700000000001,
-    "s9u13v4k7": 93.28699999999999,
-    "s9u13v4k8": 93.28699999999999
+    "s9u13v4k1": 21.49,
+    "s9u13v4k2": 21.49,
+    "s9u13v4k3": 21.49,
+    "s9u13v4k4": 21.49,
+    "s9u13v4k5": 74.67,
+    "s9u13v4k6": 74.67,
+    "s9u13v4k7": 114.95,
+    "s9u13v4k8": 114.95
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "14.1": {
    "src": "media/mv/sc9/14-1.mp4?v=8497739",
