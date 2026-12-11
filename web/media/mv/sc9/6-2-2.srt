@@ -1,0 +1,187 @@
+1
+00:00:07,800 --> 00:00:11,600
+The reactivity series lists elements from most to least reactive.
+
+2
+00:00:11,650 --> 00:00:19,060
+Potassium reacts violently even with cold water, iron reacts slowly, and gold is so unreactive it won't even react with acids.
+
+3
+00:00:19,110 --> 00:00:26,010
+That's why gold and silver jewellery stays shiny.
+
+4
+00:00:26,060 --> 00:00:30,270
+A metal's reactivity depends on how easily it loses its outer electrons.
+
+5
+00:00:30,320 --> 00:00:43,200
+Potassium is more reactive than sodium because it has more shells, so its outer electron is further from the nucleus and easier to lose.
+
+6
+00:00:43,250 --> 00:00:50,090
+In a displacement reaction, a more reactive element displaces, or pushes out, a less reactive element from its compound.
+
+7
+00:00:50,140 --> 00:00:57,650
+If A is more reactive than B, then A plus BC gives AC plus B.
+
+8
+00:00:57,700 --> 00:01:00,090
+Drop copper into silver nitrate solution.
+
+9
+00:01:00,140 --> 00:01:09,010
+Copper is more reactive than silver, so it displaces it: the solution turns blue as copper nitrate forms, and silver crystals appear.
+
+10
+00:01:09,060 --> 00:01:15,000
+Put silver into copper nitrate, and nothing happens, because silver is less reactive.
+
+11
+00:01:15,050 --> 00:01:18,230
+Hang a clean iron nail in blue copper sulfate solution.
+
+12
+00:01:18,280 --> 00:01:23,880
+A brown coating of copper forms on the nail, and the solution turns green as iron sulfate forms.
+
+13
+00:01:23,930 --> 00:01:30,630
+Iron is above copper in the reactivity series.
+
+14
+00:01:30,680 --> 00:01:32,690
+Displacement reactions are useful.
+
+15
+00:01:32,740 --> 00:01:36,380
+In thermite welding, aluminium powder reacts with iron oxide.
+
+16
+00:01:36,430 --> 00:01:45,250
+Aluminium is more reactive, so it takes the oxygen, producing aluminium oxide and molten iron, which welds railway rails together.
+
+17
+00:01:45,300 --> 00:01:48,410
+We can predict reactions with the reactivity series.
+
+18
+00:01:48,460 --> 00:01:49,930
+Zinc in calcium chloride?
+
+19
+00:01:49,980 --> 00:01:52,240
+No reaction: calcium is more reactive.
+
+20
+00:01:52,290 --> 00:01:53,940
+Magnesium in copper sulfate?
+
+21
+00:01:53,990 --> 00:02:00,360
+Yes: magnesium is higher.
+
+22
+00:02:00,410 --> 00:02:05,220
+Displacement reactions are used in industry and to clean up the environment.
+
+23
+00:02:05,270 --> 00:02:06,690
+Here are four examples.
+
+24
+00:02:06,740 --> 00:02:10,650
+In thermite welding, aluminium displaces iron from iron oxide.
+
+25
+00:02:10,700 --> 00:02:16,960
+The reaction is so hot that the iron is molten and fills the gap between two rails.
+
+26
+00:02:17,010 --> 00:02:19,930
+Waste solutions from mines contain copper compounds.
+
+27
+00:02:19,980 --> 00:02:28,200
+Adding scrap iron displaces the copper, so it can be collected and reused.
+
+28
+00:02:28,250 --> 00:02:30,890
+Factory waste water can contain toxic metals.
+
+29
+00:02:30,940 --> 00:02:36,550
+A more reactive metal displaces them so they can be filtered out of the water.
+
+30
+00:02:36,600 --> 00:02:44,460
+Jewellers know that gold and silver are near the bottom of the reactivity series, so they are not attacked by most solutions.
+
+31
+00:02:44,510 --> 00:02:48,640
+In each case, a more reactive metal displaces a less reactive one.
+
+32
+00:02:48,690 --> 00:02:57,530
+Pause and predict: will copper displace iron from iron sulfate?
+
+33
+00:02:57,580 --> 00:02:59,190
+Now it is your turn to shine!
+
+34
+00:02:59,240 --> 00:03:03,800
+Pause the video after each question and try to answer it first.
+
+35
+00:03:03,850 --> 00:03:07,900
+Question 1: What are the substances at the start of a reaction called?
+
+36
+00:03:07,950 --> 00:03:13,070
+Pause the video now.
+
+37
+00:03:13,120 --> 00:03:15,620
+Answer: Reactants.
+
+38
+00:03:15,670 --> 00:03:18,300
+Question 2: What is a displacement reaction?
+
+39
+00:03:18,350 --> 00:03:23,530
+Pause the video now.
+
+40
+00:03:23,580 --> 00:03:29,060
+Answer: A more reactive element pushes a less reactive one out of its compound.
+
+41
+00:03:29,110 --> 00:03:32,560
+Question 3: Will silver react with copper nitrate solution?
+
+42
+00:03:32,610 --> 00:03:32,790
+Why?
+
+43
+00:03:32,840 --> 00:03:37,980
+Pause the video now.
+
+44
+00:03:38,030 --> 00:03:41,760
+Answer: No, silver is less reactive than copper.
+
+45
+00:03:41,810 --> 00:03:45,600
+Question 4: Why does an iron nail turn brown in copper sulfate?
+
+46
+00:03:45,650 --> 00:03:50,820
+Pause the video now.
+
+47
+00:03:50,870 --> 00:03:59,870
+Answer: Iron displaces copper, which coats the nail.
