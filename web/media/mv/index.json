@@ -407438,427 +407438,327 @@
    "burned": true
   },
   "1.1": {
-   "src": "media/mv/sc8/1-1.mp4?v=12709444",
-   "poster": "media/mv/sc8/1-1_poster.jpg",
-   "srt": "media/mv/sc8/1-1.srt",
-   "dur": 323.08,
+   "src": "media/mv/sc8/1-1-2.mp4?v=17533231",
+   "poster": "media/mv/sc8/1-1-2_poster.jpg",
+   "srt": "media/mv/sc8/1-1-2.srt",
+   "dur": 350.56,
    "captions": [
     [
      0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.68,
-     "Stage 8 Science."
-    ],
-    [
-     2.63,
-     "Lesson 1.1: Nutrients in food."
-    ],
-    [
-     4.42,
-     "In this lesson, you will learn to identify the nutrients in a balanced diet and the job of each, including vitamins A, C and D, calcium and iron, water and fibre."
-    ],
-    [
-     14.1,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     24.23,
      "Welcome to Stage 8, Unit 1: Diet and Growth."
     ],
     [
-     28.34,
+     7.8,
      "The nutrients in our food are like building blocks."
     ],
     [
-     32.19,
-     "They build strong bones and muscles, fuel our brains for learning,"
+     11.86,
+     "They build strong bones and muscles, fuel our brains for learning, and keep our bodies working."
     ],
     [
-     36.21,
-     "and keep our bodies working."
-    ],
-    [
-     37.92,
+     18.04,
      "What nutrients do we need, and which habits help us stay healthy?"
     ],
     [
-     41.89,
+     22.34,
      "Let's find out."
     ],
     [
-     43.48,
-     "Our bodies need nutrients for energy, as building materials,"
+     25.18,
+     "Our bodies need nutrients for energy, as building materials, and to control body processes."
     ],
     [
-     47.74,
-     "and to control body processes."
-    ],
-    [
-     49.59,
+     30.63,
      "We get them from food."
     ],
     [
-     50.92,
-     "Carbohydrates give us energy, proteins are needed for growth and repair,"
+     32.95,
+     "Carbohydrates give us energy, proteins are needed for growth and repair, and fats and oils store energy."
     ],
     [
-     55.32,
-     "and fats and oils store energy."
+     40.56,
+     "Vitamins help the body work correctly, and minerals help the body grow and work properly."
     ],
     [
-     57.88,
-     "Vitamins help the body work correctly,"
-    ],
-    [
-     60.97,
-     "and minerals help the body grow and work properly."
-    ],
-    [
-     64.78,
+     46.98,
      "We also need water and fibre."
     ],
     [
-     67.28,
+     48.74,
      "They aren't nutrients, but they're essential."
     ],
     [
-     70.03,
+     52.46,
      "Water is a major part of blood and is needed for the body's chemical reactions."
     ],
     [
-     74.86,
+     58.09,
      "Fibre keeps the digestive system healthy."
     ],
     [
-     78.02,
-     "A drop of orange-brown iodine solution is put on bread, sugar,"
+     65.51,
+     "A drop of orange-brown iodine solution is put on bread, sugar, potato and cheese."
     ],
     [
-     82.42,
-     "potato and cheese. Iodine turns blue-black if starch is present."
+     70.92,
+     "Iodine turns blue-black if starch is present."
     ],
     [
-     86.33,
+     73.63,
      "Predict: which foods will turn blue-black?"
     ],
     [
-     88.91,
+     76.15,
      "Pause and decide."
     ],
     [
-     90.59,
-     "Watch. One drop of iodine solution goes onto each food."
+     81.23,
+     "Watch."
     ],
     [
-     95.48,
+     81.59,
+     "One drop of iodine solution goes onto each food."
+    ],
+    [
+     85.49,
      "The bread and the potato turn blue-black."
     ],
     [
-     98.78,
+     87.95,
      "The sugar and the cheese stay orange-brown."
     ],
     [
-     102.14,
+     91.53,
      "Explain what you saw."
     ],
     [
-     104.15,
-     "Bread and potato are starchy foods:"
+     92.79,
+     "Bread and potato are starchy foods: starch is a complex carbohydrate that plants store."
     ],
     [
-     106.29,
-     "starch is a complex carbohydrate that plants store."
+     99.0,
+     "Sugar is a carbohydrate too, but it is not starch, so iodine stays orange."
     ],
     [
-     109.41,
-     "Sugar is a carbohydrate too, but it is not starch,"
-    ],
-    [
-     112.45,
-     "so iodine stays orange."
-    ],
-    [
-     113.87,
+     104.33,
      "Cheese is mostly protein and fat, so it has no starch."
     ],
     [
-     117.17,
+     108.16,
      "Pause and explain it in your own words."
     ],
     [
-     120.22,
-     "Carbohydrates are like fuel for a car: they give us energy for walking,"
+     115.82,
+     "Carbohydrates are like fuel for a car: they give us energy for walking, running and even thinking."
     ],
     [
-     125.14,
-     "running and even thinking."
-    ],
-    [
-     126.72,
+     122.65,
      "Starch is a complex carbohydrate and our main source of energy."
     ],
     [
-     130.56,
+     126.94,
      "It's found in bread, rice, pasta, oats, potatoes and corn."
     ],
     [
-     134.73,
-     "Sugars, found in sweets, sugary drinks, honey and syrup,"
+     131.89,
+     "Sugars, found in sweets, sugary drinks, honey and syrup, are absorbed into the blood quickly, giving fast energy."
     ],
     [
-     138.88,
-     "are absorbed into the blood quickly, giving fast energy."
+     139.1,
+     "But refined sugars contain no other nutrients, and extra carbohydrates are turned into fat and stored in the body."
     ],
     [
-     142.28,
-     "But refined sugars contain no other nutrients,"
+     147.37,
+     "Fibre is also a carbohydrate, found in fruit, vegetables, whole grains, nuts and seeds."
     ],
     [
-     145.09,
-     "and extra carbohydrates are turned into fat and stored in the body."
+     153.55,
+     "We can't digest it, so it's not a nutrient."
     ],
     [
-     149.8,
-     "Fibre is also a carbohydrate, found in fruit, vegetables, whole grains,"
+     156.34,
+     "But it helps us feel full, adds bulk to undigested food, moves waste through the gut, prevents constipation and slows down sugar absorption."
     ],
     [
-     154.83,
-     "nuts and seeds. We can't digest it, so it's not a nutrient."
-    ],
-    [
-     158.4,
-     "But it helps us feel full, adds bulk to undigested food,"
-    ],
-    [
-     161.78,
-     "moves waste through the gut, prevents constipation and slows down sugar absorption."
-    ],
-    [
-     167.46,
+     170.34,
      "Proteins help the body repair damaged cells and make new ones."
     ],
     [
-     171.81,
+     175.05,
      "They're also needed to make enzymes and hormones."
     ],
     [
-     174.78,
+     177.99,
      "Proteins come from meat, fish, eggs, cheese, nuts and milk."
     ],
     [
-     178.37,
+     182.52,
      "Vegetarians and vegans can get them from plants such as peas and beans."
     ],
     [
-     183.34,
-     "Fats and oils help us absorb some vitamins, build parts of cells,"
+     188.76,
+     "Fats and oils help us absorb some vitamins, build parts of cells, protect our organs and keep us warm."
     ],
     [
-     188.05,
-     "protect our organs and keep us warm."
-    ],
-    [
-     190.25,
+     195.82,
      "Plant fats, like nuts and olive oil, are healthier than animal fats."
     ],
     [
-     195.06,
-     "Fats and oils have more than double the energy value of carbohydrates,"
+     201.89,
+     "Fats and oils have more than double the energy value of carbohydrates, so most of our stored energy is fat."
     ],
     [
-     200.03,
-     "so most of our stored energy is fat."
-    ],
-    [
-     202.21,
+     209.24,
      "That's how a hibernating bear survives winter!"
     ],
     [
-     205.0,
+     212.0,
      "The liver also stores a little carbohydrate, called glycogen."
     ],
     [
-     208.69,
-     "Only when carbohydrates and fats run out does the body use protein,"
+     216.66,
+     "Only when carbohydrates and fats run out does the body use protein, breaking down muscle."
     ],
     [
-     212.74,
-     "breaking down muscle. So we need a balance of all nutrients."
+     222.96,
+     "So we need a balance of all nutrients."
     ],
     [
-     217.02,
+     231.15,
      "We need only small amounts of vitamins, but each has its own job."
     ],
     [
-     221.56,
-     "Vitamin A, from carrots, spinach and pumpkin,"
+     236.04,
+     "Vitamin A, from carrots, spinach and pumpkin, keeps eyes and skin healthy and helps fight infection."
     ],
     [
-     224.3,
-     "keeps eyes and skin healthy and helps fight infection."
-    ],
-    [
-     227.56,
+     242.56,
      "Without enough, you may struggle to see in dim light and get ill more often."
     ],
     [
-     232.84,
-     "Vitamin C, from oranges, strawberries and papayas, keeps gums healthy,"
+     248.52,
+     "Vitamin C, from oranges, strawberries and papayas, keeps gums healthy, helps cuts heal and helps us absorb iron."
     ],
     [
-     237.86,
-     "helps cuts heal and helps us absorb iron."
-    ],
-    [
-     240.37,
+     255.91,
      "A lack causes bleeding gums and slow healing."
     ],
     [
-     243.78,
+     259.87,
      "Vitamin D helps us absorb calcium for strong bones and teeth."
     ],
     [
-     248.24,
-     "Our skin makes it in sunlight, and we get it from eggs,"
+     263.8,
+     "Our skin makes it in sunlight, and we get it from eggs, mushrooms and sardines."
     ],
     [
-     251.58,
-     "mushrooms and sardines. A lack causes weak bones."
+     268.88,
+     "A lack causes weak bones."
     ],
     [
-     254.56,
+     270.49,
      "But be careful: too much of some vitamins can be harmful too."
     ],
     [
-     258.93,
+     276.26,
      "We need minerals in small amounts too."
     ],
     [
-     261.82,
-     "Calcium, from milk, yoghurt, cheese and green vegetables,"
+     278.52,
+     "Calcium, from milk, yoghurt, cheese and green vegetables, builds strong bones and teeth and helps muscles and nerves work."
     ],
     [
-     265.28,
-     "builds strong bones and teeth and helps muscles and nerves work."
+     285.78,
+     "Iron, from meat, liver, eggs and leafy greens, is needed to make haemoglobin, which carries oxygen in red blood cells."
     ],
     [
-     269.17,
-     "Iron, from meat, liver, eggs and leafy greens, is needed to make haemoglobin,"
-    ],
-    [
-     273.83,
-     "which carries oxygen in red blood cells."
-    ],
-    [
-     276.25,
+     293.8,
      "Too little iron makes us tired and weak."
     ],
     [
-     279.35,
-     "Our cells are mostly water,"
+     301.27,
+     "Our cells are mostly water, and every chemical reaction in the body needs it."
     ],
     [
-     281.73,
-     "and every chemical reaction in the body needs it."
+     306.14,
+     "We lose water when we sweat, urinate and breathe out, so we should drink about 1.5 to 2 litres, roughly six to eight glasses, every day, and more on hot days or when exercising."
     ],
     [
-     284.72,
-     "We lose water when we sweat, urinate and breathe out,"
-    ],
-    [
-     287.95,
-     "so we should drink about 1.5 to 2 litres,"
-    ],
-    [
-     290.45,
-     "roughly six to eight glasses, every day,"
-    ],
-    [
-     292.91,
-     "and more on hot days or when exercising."
-    ],
-    [
-     296.01,
+     319.19,
      "Food labels use these standard values for the energy in one gram of each nutrient."
     ],
     [
-     302.36,
+     326.07,
      "Carbohydrate and protein both give about 17 kilojoules per gram."
     ],
     [
-     307.06,
+     330.47,
      "Fat gives 37: more than double."
     ],
     [
-     308.98,
+     332.6,
      "Fibre gives only about 8."
     ],
     [
-     311.19,
-     "Pause and decide: which gives more energy,"
-    ],
-    [
-     314.54,
-     "10 grams of fat or 10 grams of carbohydrate, and how much more?"
+     335.31,
+     "Pause and decide: which gives more energy, 10 grams of fat or 10 grams of carbohydrate, and how much more?"
     ]
    ],
    "times": {
-    "s8u01v1k1": 77.84,
-    "s8u01v1k2": 90.23,
-    "s8u01v1k3": 119.86,
-    "s8u01v1k4": 167.1,
-    "s8u01v1k5": 216.74,
-    "s8u01v1k6": 278.99,
-    "s8u01v1k7": 318.56
+    "s8u01v1k1": 63.16,
+    "s8u01v1k2": 79.73,
+    "s8u01v1k3": 113.47,
+    "s8u01v1k4": 167.99,
+    "s8u01v1k5": 228.8,
+    "s8u01v1k6": 299.77,
+    "s8u01v1k7": 344.11
    },
    "chapters": [
     [
-     24.23,
+     7.55,
      "Diet and Growth"
     ],
     [
-     43.48,
+     24.93,
      "The five types of nutrients"
     ],
     [
-     78.01,
+     65.27,
      "Predict, watch, explain: which foods contain starch?"
     ],
     [
-     120.22,
+     115.57,
      "Carbohydrates: fuel for the body"
     ],
     [
-     167.45,
+     170.09,
      "Proteins, fats and oils"
     ],
     [
-     217.01,
+     230.9,
      "Vitamins A, C and D"
     ],
     [
-     258.93,
+     276.01,
      "Minerals and water"
     ],
     [
-     296.01,
+     318.94,
      "Real data: energy in one gram of each nutrient"
     ]
    ],
    "rev": {
-    "s8u01v1k1": 43.48,
-    "s8u01v1k2": 78.01,
-    "s8u01v1k3": 78.01,
-    "s8u01v1k4": 120.22,
-    "s8u01v1k5": 167.45,
-    "s8u01v1k6": 258.93,
-    "s8u01v1k7": 296.01
+    "s8u01v1k1": 24.93,
+    "s8u01v1k2": 65.27,
+    "s8u01v1k3": 65.27,
+    "s8u01v1k4": 115.57,
+    "s8u01v1k5": 170.09,
+    "s8u01v1k6": 276.01,
+    "s8u01v1k7": 318.94
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "1.2": {
    "src": "media/mv/sc8/1-2.mp4?v=5809409",

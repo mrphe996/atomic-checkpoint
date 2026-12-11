@@ -12,6 +12,7 @@ import fcntl, importlib, json, os, re, subprocess, sys, wave
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 WEB = os.path.join(ROOT, "web")
 sys.path.insert(0, os.path.join(ROOT, "content", "authoring"))
+REST = (0.45, 1.3)   # Science 7–9: extra breath after each sentence, and a longer one before the next scene (user, 11 Dec: scenes changed too fast)
 RATE, FPS, GAP, PAUSE_GAP = 24000, int(os.environ.get("VID_FPS", 25)), 0.55, 1.4   # VID_FPS=15 for Stage 1: its drawings move in every frame, so fewer frames = a faster render
 FIGS = ["figures.js", "figures2.js", "figures3.js", "figures4.js", "figures5.js", "figures6.js", "art1.js", "art2.js", "art3.js", "art-terms1.js", "art-terms2.js", "art-terms3.js", "art-terms4.js", "art-terms5.js", "art-terms6.js", "art-terms7.js", "art-terms8.js", "art-terms9.js", "art-terms10.js", "art-terms11.js", "art-terms12.js", "art-terms13.js", "art-s1.js", "art-kho1.js", "art-s1b.js", "art-s1c.js", "art-s1d.js", "art-s2a.js", "art-s4a.js", "art-y1.js", "art-icons.js"]
 
@@ -34,6 +35,10 @@ def old_voice(stage, unit, sec):
     m = importlib.import_module(f"maths_video.{TAG(stage)}_u{unit:02d}")
     src = getattr(m, "OLD", {}).get(sec)
     if not src: return None
+    if isinstance(src, tuple):   # (old voice file, its .srt): the original recording, read from OLD_TTS (default /tmp/old_tts)
+        d = os.environ.get("OLD_TTS", "/tmp/old_tts"); blocks = open(os.path.join(d, src[1])).read().strip().split("\n\n")
+        sec_of = lambda x: int(x[:2]) * 3600 + int(x[3:5]) * 60 + float(x[6:].replace(",", "."))
+        return os.path.join(d, src[0]), [[sec_of(b.split("\n")[1][:12]), " ".join(b.split("\n")[2:])] for b in blocks]
     meta = json.load(open(os.path.join(WEB, "content", f"stage{CKEY(stage)}-unit{unit:02d}.json")))
     return src, next(x for x in meta["sections"] if x["id"] == sec)["captions"]
 
@@ -245,7 +250,8 @@ def timeline(stage, unit, sec):
     for sc in scenes:
         steps = []
         for st in sc["steps"]:
-            start = put(k, (PAUSE_GAP if st.get("pause") else GAP) + st.get("wait", 0))   # wait: thinking time after a question
+            last = st is sc["steps"][-1]; rest = (REST[1] if last else REST[0]) if SCI(stage) and LV(stage) >= 7 else 0
+            start = put(k, (PAUSE_GAP if st.get("pause") else GAP) + st.get("wait", 0) + rest)   # wait: thinking time after a question
             caps += split_caption(st["say"], start, dur[k])
             if st.get("pause"): stops[st["pause"]] = round(start + dur[k] + 0.35, 2)
             vis = [a for a in st.get("do", []) if a.get("a") in ("text", "big", "math", "emoji", "fig", "table", "tf", "clk", "pie", "poly", "bal")]
@@ -257,7 +263,7 @@ def timeline(stage, unit, sec):
                 if "span" in a: a["dur"] = round(max(0.5, dur[k] * a.pop("span") - a.get("at", 0.15)), 2)   # span=1: lasts as long as the sentence
             steps.append(dict(st, start=round(start, 3), dur=dur[k])); k += 1
         for a, b in zip(steps, steps[1:]): a["next"] = b["start"]
-        out.append(dict(sc, steps=steps, start=steps[0]["start"] - 0.25, end=steps[-1]["start"] + steps[-1]["dur"] + (PAUSE_GAP if steps[-1].get("pause") else GAP)))   # a closing pause card stays until the video stops on it
+        out.append(dict(sc, steps=steps, start=steps[0]["start"] - 0.25, end=steps[-1]["start"] + steps[-1]["dur"] + (PAUSE_GAP if steps[-1].get("pause") else GAP) + (REST[1] if SCI(stage) and LV(stage) >= 7 else 0)))   # a closing pause card stays until the video stops on it
     for sc in out:   # thermometer moves are written as [step number in the scene, value]: turn them into seconds
         for st in sc["steps"]:
             for a in st.get("do", []):
@@ -472,7 +478,7 @@ def cmd_render(stage, unit, sec, preview=None):
         fcntl.flock(lk, fcntl.LOCK_EX); idx = json.load(open(idx_p)) if os.path.exists(idx_p) else {}
         idx.setdefault(TAG(stage) if stage > 100 else str(stage), {})[sec] = {"src": f"media/mv/{TAG(stage)}/{base}.mp4?v={os.path.getsize(mp4)}",   # a new render gets a new address, so no browser keeps playing a cached old one
                                              "poster": f"media/mv/{TAG(stage)}/{base}_poster.jpg", "srt": f"media/mv/{TAG(stage)}/{base}.srt",
-                                             "dur": round(real, 2), "captions": caps, "times": stops, "chapters": [[round(sc["start"], 2), sc["title"]] for sc in spec["scenes"]], "rev": review(spec), "up": False, "burned": True}   # set "up": true once the mp4 is in the video storage
+                                             "dur": round(real, 2), "captions": caps, "times": stops, "chapters": [[round(sc["start"], 2), sc["title"]] for sc in spec["scenes"]], "rev": review(spec), "up": False, "burned": True, **({"oldvoice": True} if old_voice(stage, unit, sec) else {})}   # set "up": true once the mp4 is in the video storage
         json.dump(idx, open(idx_p, "w"), ensure_ascii=False, indent=1)
     print(f"{mp4}: {real:.1f}s, {len(caps)} captions, pauses {stops}")
 

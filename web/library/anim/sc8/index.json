@@ -1,0 +1,72 @@
+[
+ {
+  "name": "blocks",
+  "file": "sc8/blocks.svg",
+  "parts": "parts b1 b2 b3 (blocks, show them one by one with DROP), l1 l2 l3 (their labels)"
+ },
+ {
+  "name": "plate",
+  "file": "sc8/plate.svg",
+  "parts": "parts s1–s5 (carbohydrates, proteins, fats and oils, vitamins, minerals), w (water), f (fibre), tag (the 'not nutrients' tag)"
+ },
+ {
+  "name": "iodine",
+  "file": "sc8/iodine.svg",
+  "parts": "parts dropper (move it with visit()), o1–o4 (the orange-brown drop on each food), k1 and k3 (bread and potato turn blue-black),\nq1–q4 (question marks), t1–t4 (result tags)"
+ },
+ {
+  "name": "car",
+  "file": "sc8/car.svg",
+  "parts": "parts w1 w2 (wheels, spin with SPIN), needle (data-o at its base), f1 f2 f3 (bread, rice, potato sliding into the tank), road"
+ },
+ {
+  "name": "energy_curves",
+  "file": "sc8/energy_curves.svg",
+  "parts": "parts sugar, starch (curves, DRAW them), ls, lt (their labels), fat (the 'extra → stored as fat' note)"
+ },
+ {
+  "name": "gut",
+  "file": "sc8/gut.svg",
+  "parts": "parts tube (DRAW it), path (FLOW food along it), fb (the fibre label)"
+ },
+ {
+  "name": "repair",
+  "file": "sc8/repair.svg",
+  "parts": "parts g1–g4 (new 'cells' that fill the gaps; SHOW one by one), tag"
+ },
+ {
+  "name": "kj_bars",
+  "file": "sc8/kj_bars.svg",
+  "parts": "parts bar1–bar4 (data-o at the bottom: grow with GROW), v1–v4 (their values)"
+ },
+ {
+  "name": "bear",
+  "file": "sc8/bear.svg",
+  "parts": "parts store (the fat bar inside the bear, data-o at its left: shrink with USE), z (sleep marks, float them), tag"
+ },
+ {
+  "name": "vitamins",
+  "file": "sc8/vitamins.svg",
+  "parts": "parts a, c, d (cards, SHOW them), rays (sun rays, turn with SPIN), warn (the 'too much' tag)"
+ },
+ {
+  "name": "blood",
+  "file": "sc8/blood.svg",
+  "parts": "parts lung (the oxygen source), path (FLOW shape='cell' along it), o2 (oxygen tags), tag"
+ },
+ {
+  "name": "glasses",
+  "file": "sc8/glasses.svg",
+  "parts": "parts g1–g8 (water in each glass, data-o at the bottom: fill with GROW), extra (the 'more on hot days' tag), out (ways we lose water)"
+ },
+ {
+  "name": "calcium",
+  "file": "sc8/calcium.svg",
+  "parts": "parts foods (milk, cheese, greens), bone (glows when built), tag"
+ },
+ {
+  "name": "fuel_order",
+  "file": "sc8/fuel_order.svg",
+  "parts": "parts c1 c2 c3 (the three stores, SHOW in turn), a1 a2 (arrows, DRAW), bal (the 'balance' tag)"
+ }
+]

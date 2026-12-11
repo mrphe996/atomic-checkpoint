@@ -100,7 +100,7 @@ def lesson(pg, stage, unit, sid, phone):
     # Practice: the new groups first
     pg.evaluate(f"location.hash='ex-{R}'"); pg.wait_for_timeout(800)
     first = [q['type'] for q in s['prac'][:8]]
-    if not s['lv'].get('reframed'):   # an old video in the new frame keeps its old Practice for now
+    if not (s['lv'].get('reframed') or s['lv'].get('oldvoice')):   # an old video in the new frame keeps its old Practice for now
         ok(sum(k in ('short', 'cloze') for k in first) >= 4 and 'match' in first, f"{tag}: Practice starts with fill-in and match questions {first}")
     return tag
 
