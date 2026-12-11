@@ -1,0 +1,167 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:04,400
+Lesson 13.4: The water cycle.
+
+4
+00:00:04,450 --> 00:00:08,860
+In this lesson, you will learn to describe the stages of the water cycle.
+
+5
+00:00:08,910 --> 00:00:19,500
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:19,550 --> 00:00:23,750
+The water cycle describes how water moves continuously around the Earth.
+
+7
+00:00:23,800 --> 00:00:32,180
+First, evaporation: the Sun heats water in oceans, lakes and rivers, and it turns into water vapour, which rises into the air.
+
+8
+00:00:32,230 --> 00:00:43,420
+Next, condensation: as water vapour rises, it cools and changes into tiny droplets of water, which collect to form clouds.
+
+9
+00:00:43,470 --> 00:00:48,810
+As droplets grow larger and heavier, they fall as precipitation, such as rain or snow.
+
+10
+00:00:48,860 --> 00:00:54,190
+Water then flows across the land as run-off, and collects in rivers, lakes and oceans.
+
+11
+00:00:54,240 --> 00:01:00,570
+Some soaks into the ground to become groundwater, which can also flow back to the sea.
+
+12
+00:01:00,620 --> 00:01:06,450
+And so the cycle goes on and on: the rain falling on you today could have been in the ocean yesterday!
+
+13
+00:01:06,500 --> 00:01:16,830
+You can model it with warm water in a glass, covered with cling film and topped with ice cubes.
+
+14
+00:01:16,880 --> 00:01:20,180
+A bowl of warm salty water has an empty cup in the middle.
+
+15
+00:01:20,230 --> 00:01:25,900
+The bowl is covered with cling film, with an ice cube on top, right above the cup.
+
+16
+00:01:25,950 --> 00:01:28,200
+Predict: will any water get into the cup?
+
+17
+00:01:28,250 --> 00:01:29,150
+Will it be salty?
+
+18
+00:01:29,200 --> 00:01:34,150
+Pause and decide.
+
+19
+00:01:34,200 --> 00:01:34,540
+Watch.
+
+20
+00:01:34,590 --> 00:01:37,090
+The bowl is left in the sun for an hour.
+
+21
+00:01:37,140 --> 00:01:39,580
+Tiny drops appear under the cling film.
+
+22
+00:01:39,630 --> 00:01:43,160
+The drops run to the lowest point and drip into the cup.
+
+23
+00:01:43,210 --> 00:01:46,840
+The water in the cup does not taste salty.
+
+24
+00:01:46,890 --> 00:01:48,070
+Explain what you saw.
+
+25
+00:01:48,120 --> 00:01:51,250
+The warm water evaporated, but the salt stayed behind.
+
+26
+00:01:51,300 --> 00:01:58,720
+The water vapour cooled under the cold cling film and condensed into drops, which fell like rain into the cup.
+
+27
+00:01:58,770 --> 00:02:03,160
+This models evaporation, condensation and precipitation in the water cycle.
+
+28
+00:02:03,210 --> 00:02:13,410
+Pause and explain it in your own words.
+
+29
+00:02:13,460 --> 00:02:15,120
+Now it is your turn to shine!
+
+30
+00:02:15,170 --> 00:02:19,840
+Pause the video after each question and try to answer it first.
+
+31
+00:02:19,890 --> 00:02:22,980
+Question 1: Which layer of the Earth is the hottest?
+
+32
+00:02:23,030 --> 00:02:28,230
+Pause the video now.
+
+33
+00:02:28,280 --> 00:02:30,910
+Answer: The inner core.
+
+34
+00:02:30,960 --> 00:02:34,600
+Question 2: What type of plate boundary forms fold mountains?
+
+35
+00:02:34,650 --> 00:02:39,810
+Pause the video now.
+
+36
+00:02:39,860 --> 00:02:43,580
+Answer: A convergent boundary, plates collide.
+
+37
+00:02:43,630 --> 00:02:46,400
+Question 3: Which gas makes up most of the air?
+
+38
+00:02:46,450 --> 00:02:51,650
+Pause the video now.
+
+39
+00:02:51,700 --> 00:02:55,070
+Answer: Nitrogen, about 78 percent.
+
+40
+00:02:55,120 --> 00:03:00,070
+Question 4: Name the process in which water vapour turns into droplets to form clouds.
+
+41
+00:03:00,120 --> 00:03:05,230
+Pause the video now.
+
+42
+00:03:05,280 --> 00:03:12,790
+Answer: Condensation.

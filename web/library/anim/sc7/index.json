@@ -1,0 +1,57 @@
+[
+ {
+  "name": "earth_layers",
+  "file": "sc7/earth_layers.svg",
+  "parts": "parts crust, mantle, outer, inner (layer labels: SHOW)"
+ },
+ {
+  "name": "layer_bars",
+  "file": "sc7/layer_bars.svg",
+  "parts": "parts b1–b4 (GROWX), v1–v4 — approximate thickness (inner core: radius)"
+ },
+ {
+  "name": "clay_fold",
+  "file": "sc7/clay_fold.svg",
+  "parts": "parts flat (four flat layers), fold (the same layers folded), hl, hr (pushing hands: PUSH_IN_L / PUSH_IN_R)"
+ },
+ {
+  "name": "volcano",
+  "file": "sc7/volcano.svg",
+  "parts": "parts magma (rising path: FLOW), lava (lava flows: SHOW), ash (ash cloud: FLOAT), chamber"
+ },
+ {
+  "name": "water_cycle",
+  "file": "sc7/water_cycle.svg",
+  "parts": "parts ev (evaporation arrows), cl (cloud), pr (rain), ro (run-off path: FLOW)"
+ },
+ {
+  "name": "solar_still",
+  "file": "sc7/solar_still.svg",
+  "parts": "parts drops (drops under the film), drip (path into the cup: FLOW), cup water"
+ },
+ {
+  "name": "orbit_days",
+  "file": "sc7/orbit_days.svg",
+  "parts": "parts b1–b5 (GROWX), v1–v5 — Earth days for one orbit"
+ },
+ {
+  "name": "seasons",
+  "file": "sc7/seasons.svg",
+  "parts": "parts e1 e2 (Earth on each side of the Sun: SHOW), l1 l2"
+ },
+ {
+  "name": "tides",
+  "file": "sc7/tides.svg",
+  "parts": "parts water (ocean bulges), moon, l1"
+ },
+ {
+  "name": "tide_graph",
+  "file": "sc7/tide_graph.svg",
+  "parts": "parts ln (sea height through one day: DRAW)"
+ },
+ {
+  "name": "eclipse",
+  "file": "sc7/eclipse.svg",
+  "parts": "parts moon (moon ball moving into line: SLIDE_IN), um (umbra), pen (penumbra)"
+ }
+]
