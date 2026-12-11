@@ -1,35 +1,55 @@
 1
-00:00:07,800 --> 00:00:16,050
-The Law of Conservation of Energy says energy can't be created or destroyed,
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
 
 2
-00:00:16,100 --> 00:00:24,380
-only transferred from one store to another, so the total stays the same.
+00:00:01,700 --> 00:00:02,630
+Stage 9 Science.
 
 3
-00:00:24,430 --> 00:00:31,970
-A pendulum swaps potential and kinetic energy as it swings.
+00:00:02,680 --> 00:00:04,660
+Lesson 10.2: Energy conservation.
 
 4
-00:00:32,020 --> 00:00:33,660
-Energy diagrams show this.
+00:00:04,710 --> 00:00:11,030
+In this lesson, you will learn to use the law of conservation of energy, energy diagrams and efficiency.
 
 5
-00:00:33,710 --> 00:00:44,730
-For every 100 joules supplied, an old incandescent lamp gives only 10 joules of light and 90 joules of heat.
+00:00:11,080 --> 00:00:21,710
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:44,780 --> 00:00:56,060
-An LED lamp gives 75 joules of light and only 25 of heat.
+00:00:21,760 --> 00:00:30,010
+The Law of Conservation of Energy says energy can't be created or destroyed,
 
 7
-00:00:56,110 --> 00:01:01,400
-The 'lost' energy hasn't vanished; it has gone to stores that aren't useful, mostly heat.
+00:00:30,060 --> 00:00:38,350
+only transferred from one store to another, so the total stays the same.
 
 8
-00:01:01,450 --> 00:01:05,650
-Efficiency measures how much of the input energy becomes useful output.
+00:00:38,400 --> 00:00:45,930
+A pendulum swaps potential and kinetic energy as it swings.
 
 9
-00:01:05,700 --> 00:01:18,590
+00:00:45,980 --> 00:00:47,620
+Energy diagrams show this.
+
+10
+00:00:47,670 --> 00:00:58,690
+For every 100 joules supplied, an old incandescent lamp gives only 10 joules of light and 90 joules of heat.
+
+11
+00:00:58,740 --> 00:01:10,030
+An LED lamp gives 75 joules of light and only 25 of heat.
+
+12
+00:01:10,080 --> 00:01:15,360
+The 'lost' energy hasn't vanished; it has gone to stores that aren't useful, mostly heat.
+
+13
+00:01:15,410 --> 00:01:19,610
+Efficiency measures how much of the input energy becomes useful output.
+
+14
+00:01:19,660 --> 00:01:32,550
 Efficient devices waste less, which helps protect the environment.
