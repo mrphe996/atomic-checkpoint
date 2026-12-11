@@ -421585,203 +421585,10 @@
    "oldvoice": true
   },
   "14.1": {
-   "src": "media/mv/sc9/14-1.mp4?v=8497739",
-   "poster": "media/mv/sc9/14-1_poster.jpg",
-   "srt": "media/mv/sc9/14-1.srt",
-   "dur": 143.6,
-   "captions": [
-    [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.71,
-     "Stage 9 Science."
-    ],
-    [
-     2.69,
-     "Lesson 14.1: Asteroid collision with Earth."
-    ],
-    [
-     5.33,
-     "In this lesson, you will learn to describe asteroids and explain how an asteroid collision caused a mass extinction."
-    ],
-    [
-     12.45,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.84,
-     "Welcome to our final unit, Unit 14: Astronomy."
-    ],
-    [
-     27.18,
-     "How did the Moon form?"
-    ],
-    [
-     29.32,
-     "How are stars born?"
-    ],
-    [
-     30.53,
-     "And what really happened when a huge asteroid struck Earth 66 million years ago?"
-    ],
-    [
-     35.63,
-     "Scientists even dream of mining asteroids for materials one day."
-    ],
-    [
-     40.35,
-     "Asteroids are rocky objects orbiting the Sun,"
-    ],
-    [
-     43.81,
-     "from about 2 metres to nearly 1000 kilometres across."
-    ],
-    [
-     47.17,
-     "Most are in the asteroid belt between Mars and Jupiter,"
-    ],
-    [
-     50.66,
-     "but gravity can pull some onto planets and moons."
-    ],
-    [
-     54.44,
-     "66 million years ago, a huge asteroid struck the Gulf of Mexico,"
-    ],
-    [
-     59.23,
-     "leaving a crater 200 kilometres wide."
-    ],
-    [
-     61.57,
-     "Dust blocked sunlight, so plants couldn't photosynthesise and temperatures dropped."
-    ],
-    [
-     67.48,
-     "Most dinosaurs became extinct in this mass extinction,"
-    ],
-    [
-     71.64,
-     "though small dinosaurs survived and evolved into today's birds."
-    ],
-    [
-     75.63,
-     "In 2021, scientists who had drilled into the crater found asteroid dust inside it,"
-    ],
-    [
-     80.82,
-     "confirming the idea."
-    ],
-    [
-     82.74,
-     "A tray is filled with flour and dusted with cocoa powder."
-    ],
-    [
-     86.96,
-     "The same marble is dropped from 20 centimetres, and then from 80 centimetres."
-    ],
-    [
-     91.85,
-     "Predict: which drop will make the bigger crater?"
-    ],
-    [
-     94.9,
-     "Pause and decide."
-    ],
-    [
-     96.63,
-     "Watch. From 20 centimetres, the marble makes a small, shallow crater."
-    ],
-    [
-     102.52,
-     "From 80 centimetres it hits much faster: the crater is wider,"
-    ],
-    [
-     107.16,
-     "and white flour is thrown out in long rays over the cocoa."
-    ],
-    [
-     111.54,
-     "Explain what you saw."
-    ],
-    [
-     113.59,
-     "A marble dropped from higher hits faster, so it carries more kinetic energy."
-    ],
-    [
-     118.39,
-     "More energy pushes more flour aside,"
-    ],
-    [
-     120.66,
-     "making a wider crater and throwing material further."
-    ],
-    [
-     123.94,
-     "A real asteroid travels at many kilometres per second,"
-    ],
-    [
-     127.34,
-     "so it carries a huge amount of energy:"
-    ],
-    [
-     129.74,
-     "enough to make the Chicxulub crater, about 200 kilometres wide,"
-    ],
-    [
-     133.71,
-     "and to throw dust high into the atmosphere."
-    ],
-    [
-     136.42,
-     "Pause and explain it in your own words."
-    ]
-   ],
-   "times": {
-    "s9u14v1k1": 39.99,
-    "s9u14v1k2": 54.09,
-    "s9u14v1k3": 61.39,
-    "s9u14v1k4": 67.09,
-    "s9u14v1k5": 75.39,
-    "s9u14v1k6": 94.79,
-    "s9u14v1k7": 111.49,
-    "s9u14v1k8": 138.99
-   },
-   "chapters": [
-    [
-     22.84,
-     "Astronomy"
-    ],
-    [
-     40.35,
-     "Asteroids and the end of the dinosaurs"
-    ],
-    [
-     82.74,
-     "Predict, watch, explain: making craters"
-    ]
-   ],
-   "rev": {
-    "s9u14v1k1": 22.844,
-    "s9u14v1k2": 40.354,
-    "s9u14v1k3": 40.354,
-    "s9u14v1k4": 40.354,
-    "s9u14v1k5": 40.354,
-    "s9u14v1k6": 82.744,
-    "s9u14v1k7": 82.744,
-    "s9u14v1k8": 82.744
-   },
-   "up": true,
-   "burned": true,
-   "reframed": true
-  },
-  "14.2": {
-   "src": "media/mv/sc9/14-2.mp4?v=3394086",
-   "poster": "media/mv/sc9/14-2_poster.jpg",
-   "srt": "media/mv/sc9/14-2.srt",
-   "dur": 83.17,
+   "src": "media/mv/sc9/14-1-2.mp4?v=7665515",
+   "poster": "media/mv/sc9/14-1-2_poster.jpg",
+   "srt": "media/mv/sc9/14-1-2.srt",
+   "dur": 168.96,
    "captions": [
     [
      0.6,
@@ -421789,6 +421596,163 @@
     ],
     [
      1.7,
+     "Stage 9 Science."
+    ],
+    [
+     2.69,
+     "Lesson 14.1: Asteroid collision with Earth."
+    ],
+    [
+     5.32,
+     "In this lesson, you will learn to describe asteroids and explain how an asteroid collision caused a mass extinction."
+    ],
+    [
+     12.44,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.13,
+     "Welcome to our final unit, Unit 14: Astronomy."
+    ],
+    [
+     26.56,
+     "How did the Moon form?"
+    ],
+    [
+     28.21,
+     "How are stars born?"
+    ],
+    [
+     30.63,
+     "And what really happened when a huge asteroid struck Earth 66 million years ago?"
+    ],
+    [
+     35.48,
+     "Scientists even dream of mining asteroids for materials one day."
+    ],
+    [
+     44.27,
+     "Asteroids are rocky objects orbiting the Sun, from about 2 metres to nearly 1000 kilometres across."
+    ],
+    [
+     50.38,
+     "Most are in the asteroid belt between Mars and Jupiter, but gravity can pull some onto planets and moons."
+    ],
+    [
+     60.91,
+     "66 million years ago, a huge asteroid struck the Gulf of Mexico, leaving a crater 200 kilometres wide."
+    ],
+    [
+     72.05,
+     "Dust blocked sunlight, so plants couldn't photosynthesise and temperatures dropped."
+    ],
+    [
+     80.91,
+     "Most dinosaurs became extinct in this mass extinction, though small dinosaurs survived and evolved into today's birds."
+    ],
+    [
+     88.3,
+     "In 2021, scientists who had drilled into the crater found asteroid dust inside it, confirming the idea."
+    ],
+    [
+     99.66,
+     "A tray is filled with flour and dusted with cocoa powder."
+    ],
+    [
+     103.11,
+     "The same marble is dropped from 20 centimetres, and then from 80 centimetres."
+    ],
+    [
+     108.77,
+     "Predict: which drop will make the bigger crater?"
+    ],
+    [
+     111.9,
+     "Pause and decide."
+    ],
+    [
+     117.06,
+     "Watch."
+    ],
+    [
+     117.45,
+     "From 20 centimetres, the marble makes a small, shallow crater."
+    ],
+    [
+     122.47,
+     "From 80 centimetres it hits much faster: the crater is wider, and white flour is thrown out in long rays over the cocoa."
+    ],
+    [
+     133.84,
+     "Explain what you saw."
+    ],
+    [
+     135.13,
+     "A marble dropped from higher hits faster, so it carries more kinetic energy."
+    ],
+    [
+     139.82,
+     "More energy pushes more flour aside, making a wider crater and throwing material further."
+    ],
+    [
+     146.31,
+     "A real asteroid travels at many kilometres per second, so it carries a huge amount of energy: enough to make the Chicxulub crater, about 200 kilometres wide, and to throw dust high into the atmosphere."
+    ],
+    [
+     157.76,
+     "Pause and explain it in your own words."
+    ]
+   ],
+   "times": {
+    "s9u14v1k1": 41.92,
+    "s9u14v1k2": 59.41,
+    "s9u14v1k3": 70.55,
+    "s9u14v1k4": 79.41,
+    "s9u14v1k5": 97.31,
+    "s9u14v1k6": 115.56,
+    "s9u14v1k7": 132.34,
+    "s9u14v1k8": 162.53
+   },
+   "chapters": [
+    [
+     22.88,
+     "Questions about space"
+    ],
+    [
+     44.02,
+     "Asteroids and the dinosaurs"
+    ],
+    [
+     99.41,
+     "Predict, watch, explain: flour craters"
+    ]
+   ],
+   "rev": {
+    "s9u14v1k1": 22.88,
+    "s9u14v1k2": 44.02,
+    "s9u14v1k3": 44.02,
+    "s9u14v1k4": 44.02,
+    "s9u14v1k5": 44.02,
+    "s9u14v1k6": 99.41,
+    "s9u14v1k7": 99.41,
+    "s9u14v1k8": 99.41
+   },
+   "up": true,
+   "burned": true,
+   "oldvoice": true
+  },
+  "14.2": {
+   "src": "media/mv/sc9/14-2-2.mp4?v=5363943",
+   "poster": "media/mv/sc9/14-2-2_poster.jpg",
+   "srt": "media/mv/sc9/14-2-2.srt",
+   "dur": 106.8,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
      "Stage 9 Science."
     ],
     [
@@ -421800,107 +421764,91 @@
      "In this lesson, you will learn to describe the collision theory of the Moon's formation and the evidence for it."
     ],
     [
-     11.86,
+     11.85,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.16,
+     22.45,
      "The collision theory explains how the Moon formed."
     ],
     [
-     25.2,
-     "About 4.5 billion years ago, soon after the Solar System formed,"
+     25.58,
+     "About 4.5 billion years ago,"
     ],
     [
-     29.1,
-     "a Mars-sized planet called Theia smashed into the young Earth,"
+     31.38,
+     "soon after the Solar System formed, a Mars-sized planet called Theia smashed into the young Earth, blasting rock and dust into space."
     ],
     [
-     32.88,
-     "blasting rock and dust into space."
-    ],
-    [
-     35.6,
+     43.22,
      "Over time, the debris clumped together into a satellite that cooled to become our Moon."
     ],
     [
-     41.64,
-     "The evidence: Apollo Moon rocks are very similar to Earth rocks,"
+     51.44,
+     "The evidence: Apollo Moon rocks are very similar to Earth rocks, the Moon has an iron core, it's less dense than Earth, and its surface was once molten."
     ],
     [
-     45.55,
-     "the Moon has an iron core, it's less dense than Earth,"
-    ],
-    [
-     48.84,
-     "and its surface was once molten."
-    ],
-    [
-     51.45,
+     65.44,
      "NASA's Moon Fact Sheet lists the mean density of each body."
     ],
     [
-     55.69,
+     68.94,
      "Density tells us how much mass is packed into each cubic centimetre."
     ],
     [
-     60.55,
+     77.03,
      "Earth's mean density is 5.51 grams per cubic centimetre."
     ],
     [
-     64.76,
+     81.79,
      "The Moon's is only 3.34, about six tenths of Earth's."
     ],
     [
-     68.72,
+     89.13,
      "Pause and decide: Earth has a large iron core."
     ],
     [
-     72.3,
-     "What does the Moon's lower density suggest about its core,"
-    ],
-    [
-     75.88,
-     "and how does this fit the collision theory?"
+     91.83,
+     "What does the Moon's lower density suggest about its core, and how does this fit the collision theory?"
     ]
    ],
    "times": {
-    "s9u14v2k1": 29.06,
-    "s9u14v2k2": 35.26,
-    "s9u14v2k3": 41.46,
-    "s9u14v2k4": 51.06,
-    "s9u14v2k5": 60.46,
-    "s9u14v2k6": 68.66,
-    "s9u14v2k7": 78.66
+    "s9u14v2k1": 29.88,
+    "s9u14v2k2": 41.72,
+    "s9u14v2k3": 49.94,
+    "s9u14v2k4": 63.09,
+    "s9u14v2k5": 75.53,
+    "s9u14v2k6": 87.63,
+    "s9u14v2k7": 100.38
    },
    "chapters": [
     [
-     22.16,
-     "How did the Moon form?"
+     22.2,
+     "How the Moon formed"
     ],
     [
-     51.45,
-     "Real data: how dense are Earth and the Moon?"
+     65.19,
+     "Real data: density"
     ]
    ],
    "rev": {
-    "s9u14v2k1": 22.164,
-    "s9u14v2k2": 22.164,
-    "s9u14v2k3": 22.164,
-    "s9u14v2k4": 22.164,
-    "s9u14v2k5": 51.454,
-    "s9u14v2k6": 51.454,
-    "s9u14v2k7": 51.454
+    "s9u14v2k1": 22.2,
+    "s9u14v2k2": 22.2,
+    "s9u14v2k3": 22.2,
+    "s9u14v2k4": 22.2,
+    "s9u14v2k5": 65.19,
+    "s9u14v2k6": 65.19,
+    "s9u14v2k7": 65.19
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "14.3": {
-   "src": "media/mv/sc9/14-3.mp4?v=5462034",
-   "poster": "media/mv/sc9/14-3_poster.jpg",
-   "srt": "media/mv/sc9/14-3.srt",
-   "dur": 158.59,
+   "src": "media/mv/sc9/14-3-2.mp4?v=8300104",
+   "poster": "media/mv/sc9/14-3-2_poster.jpg",
+   "srt": "media/mv/sc9/14-3-2.srt",
+   "dur": 184.16,
    "captions": [
     [
      0.6,
@@ -421915,203 +421863,175 @@
      "Lesson 14.3: Nebulae: where stars are born."
     ],
     [
-     5.31,
+     5.3,
      "In this lesson, you will learn to describe nebulae and how stars form in stellar nurseries."
     ],
     [
-     10.87,
+     10.86,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     21.22,
+     21.51,
      "A nebula is a giant cloud of dust and gas, mostly hydrogen."
     ],
     [
-     24.78,
-     "Some, like the Orion Nebula, are stellar nurseries where stars are born; others,"
+     25.26,
+     "Some, like the Orion Nebula,"
     ],
     [
-     29.62,
-     "like the Crab Nebula, are the remains of exploded stars."
+     31.09,
+     "are stellar nurseries where stars are born; others, like the Crab Nebula, are the remains of exploded stars."
     ],
     [
-     33.65,
-     "In a stellar nursery,"
+     40.93,
+     "In a stellar nursery, dust and gas form a clump whose gravity pulls in more matter."
     ],
     [
-     35.68,
-     "dust and gas form a clump whose gravity pulls in more matter."
+     45.84,
+     "It collapses and heats up, until particles in the core react and a new star begins to shine."
     ],
     [
-     39.41,
-     "It collapses and heats up,"
-    ],
-    [
-     41.0,
-     "until particles in the core react and a new star begins to shine."
-    ],
-    [
-     44.99,
+     55.33,
      "Stars can live for billions of years!"
     ],
     [
-     47.9,
+     59.29,
      "Nebulae are not just pictures in a book."
     ],
     [
-     51.0,
+     61.81,
      "Here are four real examples that astronomers study."
     ],
     [
-     54.83,
-     "On a dark night you can see the Orion Nebula without a telescope,"
+     65.02,
+     "On a dark night you can see the Orion Nebula without a telescope, as a fuzzy patch in the sword of Orion."
     ],
     [
-     59.56,
-     "as a fuzzy patch in the sword of Orion."
-    ],
-    [
-     61.96,
+     71.64,
      "Inside it, new stars are forming right now."
     ],
     [
-     65.26,
+     78.4,
      "The Pillars of Creation are huge columns of dust and gas in the Eagle Nebula."
     ],
     [
-     70.7,
+     83.03,
      "Space telescopes have photographed young stars forming inside them."
     ],
     [
-     75.45,
+     88.06,
      "The Crab Nebula is different."
     ],
     [
-     77.98,
-     "It is the remains of a star that exploded,"
+     89.9,
+     "It is the remains of a star that exploded, and the explosion was recorded by astronomers in the year 1054."
     ],
     [
-     80.57,
-     "and the explosion was recorded by astronomers in the year 1054."
+     100.69,
+     "Our own Sun formed in the same way, from a collapsing cloud of gas and dust, about 4.6 billion years ago."
     ],
     [
-     85.11,
-     "Our own Sun formed in the same way,"
+     107.19,
+     "So some nebulae are where stars are born, and some are what is left when stars die."
     ],
     [
-     88.02,
-     "from a collapsing cloud of gas and dust, about 4.6 billion years ago."
+     112.33,
+     "Pause and decide: what force makes a clump of gas in a nebula collapse to form a star?"
     ],
     [
-     92.95,
-     "So some nebulae are where stars are born,"
-    ],
-    [
-     96.2,
-     "and some are what is left when stars die."
-    ],
-    [
-     98.72,
-     "Pause and decide: what force makes a clump of"
-    ],
-    [
-     101.49,
-     "gas in a nebula collapse to form a star?"
-    ],
-    [
-     104.6,
+     122.55,
      "Now it is your turn to shine!"
     ],
     [
-     107.01,
+     124.26,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     111.59,
+     128.96,
      "Question 1: Where are most asteroids found?"
     ],
     [
-     115.07,
+     131.68,
      "Pause the video now."
     ],
     [
-     117.0,
+     136.94,
      "Answer: In the asteroid belt between Mars and Jupiter."
     ],
     [
-     121.84,
+     141.09,
      "Question 2: Why did an asteroid impact cause mass extinction?"
     ],
     [
-     126.4,
+     144.89,
      "Pause the video now."
     ],
     [
-     128.31,
+     150.18,
      "Answer: Dust blocked sunlight, so plants died and Earth cooled."
     ],
     [
-     133.67,
+     154.92,
      "Question 3: What is the collision theory?"
     ],
     [
-     137.04,
+     157.43,
      "Pause the video now."
     ],
     [
-     138.97,
+     162.65,
      "Answer: The Moon formed when a planet called Theia hit the young Earth."
     ],
     [
-     144.81,
+     167.83,
      "Question 4: What is a nebula?"
     ],
     [
-     147.45,
+     169.62,
      "Pause the video now."
     ],
     [
-     149.41,
+     174.9,
      "Answer: A giant cloud of dust and gas where stars can form."
     ]
    ],
    "times": {
-    "s9u14v3k1": 24.72,
-    "s9u14v3k2": 33.32,
-    "s9u14v3k3": 44.82,
-    "s9u14v3k4": 65.12,
-    "s9u14v3k5": 85.02,
-    "s9u14v3k6": 104.22,
-    "s9u14v3k7": 128.12,
-    "s9u14v3k8": 149.22
+    "s9u14v3k1": 29.59,
+    "s9u14v3k2": 39.43,
+    "s9u14v3k3": 53.83,
+    "s9u14v3k4": 76.9,
+    "s9u14v3k5": 99.19,
+    "s9u14v3k6": 120.2,
+    "s9u14v3k7": 148.68,
+    "s9u14v3k8": 173.4
    },
    "chapters": [
     [
-     21.22,
-     "Nebulae: where stars are born"
+     21.26,
+     "Nebulae and stars"
     ],
     [
-     47.9,
-     "Real life: nebulae in our sky"
+     59.04,
+     "Four real nebulae"
     ],
     [
-     104.6,
-     "Quick quiz"
+     122.3,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s9u14v3k1": 21.218,
-    "s9u14v3k2": 21.218,
-    "s9u14v3k3": 21.218,
-    "s9u14v3k4": 47.897999999999996,
-    "s9u14v3k5": 47.897999999999996,
-    "s9u14v3k6": 47.897999999999996,
-    "s9u14v3k7": 104.598,
-    "s9u14v3k8": 104.598
+    "s9u14v3k1": 21.26,
+    "s9u14v3k2": 21.26,
+    "s9u14v3k3": 21.26,
+    "s9u14v3k4": 59.04,
+    "s9u14v3k5": 59.04,
+    "s9u14v3k6": 59.04,
+    "s9u14v3k7": 122.3,
+    "s9u14v3k8": 122.3
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   }
  },
  "sc7": {

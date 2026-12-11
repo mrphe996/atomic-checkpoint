@@ -1,0 +1,111 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,640
+Stage 9 Science.
+
+3
+00:00:02,690 --> 00:00:05,270
+Lesson 14.1: Asteroid collision with Earth.
+
+4
+00:00:05,320 --> 00:00:12,390
+In this lesson, you will learn to describe asteroids and explain how an asteroid collision caused a mass extinction.
+
+5
+00:00:12,440 --> 00:00:23,080
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,130 --> 00:00:26,510
+Welcome to our final unit, Unit 14: Astronomy.
+
+7
+00:00:26,560 --> 00:00:28,160
+How did the Moon form?
+
+8
+00:00:28,210 --> 00:00:30,580
+How are stars born?
+
+9
+00:00:30,630 --> 00:00:35,430
+And what really happened when a huge asteroid struck Earth 66 million years ago?
+
+10
+00:00:35,480 --> 00:00:44,220
+Scientists even dream of mining asteroids for materials one day.
+
+11
+00:00:44,270 --> 00:00:50,330
+Asteroids are rocky objects orbiting the Sun, from about 2 metres to nearly 1000 kilometres across.
+
+12
+00:00:50,380 --> 00:01:00,860
+Most are in the asteroid belt between Mars and Jupiter, but gravity can pull some onto planets and moons.
+
+13
+00:01:00,910 --> 00:01:12,000
+66 million years ago, a huge asteroid struck the Gulf of Mexico, leaving a crater 200 kilometres wide.
+
+14
+00:01:12,050 --> 00:01:20,860
+Dust blocked sunlight, so plants couldn't photosynthesise and temperatures dropped.
+
+15
+00:01:20,910 --> 00:01:28,250
+Most dinosaurs became extinct in this mass extinction, though small dinosaurs survived and evolved into today's birds.
+
+16
+00:01:28,300 --> 00:01:39,610
+In 2021, scientists who had drilled into the crater found asteroid dust inside it, confirming the idea.
+
+17
+00:01:39,660 --> 00:01:43,060
+A tray is filled with flour and dusted with cocoa powder.
+
+18
+00:01:43,110 --> 00:01:48,720
+The same marble is dropped from 20 centimetres, and then from 80 centimetres.
+
+19
+00:01:48,770 --> 00:01:51,850
+Predict: which drop will make the bigger crater?
+
+20
+00:01:51,900 --> 00:01:57,010
+Pause and decide.
+
+21
+00:01:57,060 --> 00:01:57,400
+Watch.
+
+22
+00:01:57,450 --> 00:02:02,420
+From 20 centimetres, the marble makes a small, shallow crater.
+
+23
+00:02:02,470 --> 00:02:13,790
+From 80 centimetres it hits much faster: the crater is wider, and white flour is thrown out in long rays over the cocoa.
+
+24
+00:02:13,840 --> 00:02:15,080
+Explain what you saw.
+
+25
+00:02:15,130 --> 00:02:19,770
+A marble dropped from higher hits faster, so it carries more kinetic energy.
+
+26
+00:02:19,820 --> 00:02:26,260
+More energy pushes more flour aside, making a wider crater and throwing material further.
+
+27
+00:02:26,310 --> 00:02:37,710
+A real asteroid travels at many kilometres per second, so it carries a huge amount of energy: enough to make the Chicxulub crater, about 200 kilometres wide, and to throw dust high into the atmosphere.
+
+28
+00:02:37,760 --> 00:02:48,910
+Pause and explain it in your own words.
