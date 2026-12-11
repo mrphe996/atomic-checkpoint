@@ -407438,697 +407438,753 @@
    "burned": true
   },
   "1.1": {
-   "src": "media/mv/sc8/1-1-2.mp4?v=17246473",
+   "src": "media/mv/sc8/1-1-2.mp4?v=17919717",
    "poster": "media/mv/sc8/1-1-2_poster.jpg",
    "srt": "media/mv/sc8/1-1-2.srt",
-   "dur": 330.6,
+   "dur": 347.28,
    "captions": [
     [
      0.6,
-     "Welcome to Stage 8, Unit 1: Diet and Growth."
+     "Welcome to Camday."
     ],
     [
-     7.8,
+     1.67,
+     "Stage 8 Science."
+    ],
+    [
+     2.63,
+     "Lesson 1.1: Nutrients in food."
+    ],
+    [
+     4.41,
+     "In this lesson, you will learn to identify the nutrients in a balanced diet and the job of each, including vitamins A, C and D, calcium and iron, water and fibre."
+    ],
+    [
+     14.07,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.48,
      "The nutrients in our food are like building blocks."
     ],
     [
-     11.45,
+     28.13,
      "They build strong bones and muscles, fuel our brains for learning, and keep our bodies working."
     ],
     [
-     17.22,
+     33.9,
      "What nutrients do we need, and which habits help us stay healthy?"
     ],
     [
-     21.45,
+     38.13,
      "Let's find out."
     ],
     [
-     24.27,
+     40.96,
      "Our bodies need nutrients for energy, as building materials, and to control body processes."
     ],
     [
-     29.88,
+     46.56,
      "We get them from food."
     ],
     [
-     32.24,
+     48.92,
      "Carbohydrates give us energy, proteins are needed for growth and repair, and fats and oils store energy."
     ],
     [
-     39.05,
+     55.74,
      "Vitamins help the body work correctly, and minerals help the body grow and work properly."
     ],
     [
-     45.0,
+     61.68,
      "We also need water and fibre."
     ],
     [
-     46.69,
+     63.37,
      "They aren't nutrients, but they're essential."
     ],
     [
-     50.31,
+     66.99,
      "Water is a major part of blood and is needed for the body's chemical reactions."
     ],
     [
-     55.47,
+     72.15,
      "Fibre keeps the digestive system healthy."
     ],
     [
-     62.71,
+     79.4,
      "A drop of orange-brown iodine solution is put on bread, sugar, potato and cheese."
     ],
     [
-     68.02,
+     84.71,
      "Iodine turns blue-black if starch is present."
     ],
     [
-     70.74,
+     87.42,
      "Predict: which foods will turn blue-black?"
     ],
     [
-     73.27,
+     89.96,
      "Pause and decide."
     ],
     [
-     78.35,
+     95.03,
      "Watch."
     ],
     [
-     78.71,
+     95.4,
      "One drop of iodine solution goes onto each food."
     ],
     [
-     82.63,
+     99.31,
      "The bread and the potato turn blue-black."
     ],
     [
-     85.08,
+     101.77,
      "The sugar and the cheese stay orange-brown."
     ],
     [
-     88.66,
+     105.34,
      "Explain what you saw."
     ],
     [
-     89.86,
+     106.54,
      "Bread and potato are starchy foods: starch is a complex carbohydrate that plants store."
     ],
     [
-     95.82,
+     112.5,
      "Sugar is a carbohydrate too, but it is not starch, so iodine stays orange."
     ],
     [
-     101.26,
+     117.95,
      "Cheese is mostly protein and fat, so it has no starch."
     ],
     [
-     104.33,
+     121.01,
      "Pause and explain it in your own words."
     ],
     [
-     111.45,
+     128.13,
      "Carbohydrates are like fuel for a car: they give us energy for walking, running and even thinking."
     ],
     [
-     117.72,
+     134.4,
      "Starch is a complex carbohydrate and our main source of energy."
     ],
     [
-     121.55,
+     138.23,
      "It's found in bread, rice, pasta, oats, potatoes and corn."
     ],
     [
-     126.07,
+     142.75,
      "Sugars, found in sweets, sugary drinks, honey and syrup, are absorbed into the blood quickly, giving fast energy."
     ],
     [
-     132.78,
+     149.46,
      "But refined sugars contain no other nutrients, and extra carbohydrates are turned into fat and stored in the body."
     ],
     [
-     140.54,
+     157.22,
      "Fibre is also a carbohydrate, found in fruit, vegetables, whole grains, nuts and seeds."
     ],
     [
-     147.16,
+     163.84,
      "We can't digest it, so it's not a nutrient."
     ],
     [
-     149.56,
+     166.25,
      "But it helps us feel full, adds bulk to undigested food, moves waste through the gut, prevents constipation and slows down sugar absorption."
     ],
     [
-     162.3,
+     178.98,
      "Proteins help the body repair damaged cells and make new ones."
     ],
     [
-     166.67,
+     183.35,
      "They're also needed to make enzymes and hormones."
     ],
     [
-     169.6,
+     186.28,
      "Proteins come from meat, fish, eggs, cheese, nuts and milk."
     ],
     [
-     174.13,
+     190.81,
      "Vegetarians and vegans can get them from plants such as peas and beans."
     ],
     [
-     178.66,
+     195.35,
      "Fats and oils help us absorb some vitamins, build parts of cells, protect our organs and keep us warm."
     ],
     [
-     185.59,
+     202.28,
      "Plant fats, like nuts and olive oil, are healthier than animal fats."
     ],
     [
-     190.44,
+     207.13,
      "Fats and oils have more than double the energy value of carbohydrates, so most of our stored energy is fat."
     ],
     [
-     197.16,
+     213.85,
      "That's how a hibernating bear survives winter!"
     ],
     [
-     200.05,
+     216.73,
      "The liver also stores a little carbohydrate, called glycogen."
     ],
     [
-     204.87,
+     221.55,
      "Only when carbohydrates and fats run out does the body use protein, breaking down muscle."
     ],
     [
-     210.8,
+     227.48,
      "So we need a balance of all nutrients."
     ],
     [
-     217.85,
+     234.53,
      "We need only small amounts of vitamins, but each has its own job."
     ],
     [
-     222.66,
+     239.34,
      "Vitamin A, from carrots, spinach and pumpkin, keeps eyes and skin healthy and helps fight infection."
     ],
     [
-     228.42,
+     245.1,
      "Without enough, you may struggle to see in dim light and get ill more often."
     ],
     [
-     233.8,
+     250.48,
      "Vitamin C, from oranges, strawberries and papayas, keeps gums healthy, helps cuts heal and helps us absorb iron."
     ],
     [
-     240.42,
+     257.11,
      "A lack causes bleeding gums and slow healing."
     ],
     [
-     244.08,
+     260.77,
      "Vitamin D helps us absorb calcium for strong bones and teeth."
     ],
     [
-     247.67,
+     264.35,
      "Our skin makes it in sunlight, and we get it from eggs, mushrooms and sardines."
     ],
     [
-     252.31,
+     269.0,
      "A lack causes weak bones."
     ],
     [
-     253.78,
+     270.47,
      "But be careful: too much of some vitamins can be harmful too."
     ],
     [
-     259.22,
+     275.9,
      "We need minerals in small amounts too."
     ],
     [
-     261.44,
+     278.13,
      "Calcium, from milk, yoghurt, cheese and green vegetables, builds strong bones and teeth and helps muscles and nerves work."
     ],
     [
-     268.59,
+     285.28,
      "Iron, from meat, liver, eggs and leafy greens, is needed to make haemoglobin, which carries oxygen in red blood cells."
     ],
     [
-     276.51,
+     293.19,
      "Too little iron makes us tired and weak."
     ],
     [
-     282.78,
+     299.46,
      "Our cells are mostly water, and every chemical reaction in the body needs it."
     ],
     [
-     287.39,
+     304.07,
      "We lose water when we sweat, urinate and breathe out, so we should drink about 1.5 to 2 litres, roughly six to eight glasses, every day, and more on hot days or when exercising."
     ],
     [
-     299.82,
+     316.5,
      "Food labels use these standard values for the energy in one gram of each nutrient."
     ],
     [
-     305.74,
+     322.42,
      "Carbohydrate and protein both give about 17 kilojoules per gram."
     ],
     [
-     310.03,
+     326.72,
      "Fat gives 37: more than double."
     ],
     [
-     312.11,
+     328.8,
      "Fibre gives only about 8."
     ],
     [
-     314.79,
+     331.47,
      "Pause and decide: which gives more energy, 10 grams of fat or 10 grams of carbohydrate, and how much more?"
     ]
    ],
    "times": {
-    "s8u01v1k1": 60.36,
-    "s8u01v1k2": 76.85,
-    "s8u01v1k3": 109.1,
-    "s8u01v1k4": 159.95,
-    "s8u01v1k5": 215.5,
-    "s8u01v1k6": 281.28,
-    "s8u01v1k7": 324.16
+    "s8u01v1k1": 77.05,
+    "s8u01v1k2": 93.53,
+    "s8u01v1k3": 125.78,
+    "s8u01v1k4": 176.63,
+    "s8u01v1k5": 232.18,
+    "s8u01v1k6": 297.96,
+    "s8u01v1k7": 340.84
    },
    "chapters": [
     [
-     7.55,
+     24.23,
      "Diet and Growth"
     ],
     [
-     24.02,
+     40.71,
      "The five types of nutrients"
     ],
     [
-     62.47,
+     79.15,
      "Predict, watch, explain: which foods contain starch?"
     ],
     [
-     111.19,
+     127.88,
      "Carbohydrates: fuel for the body"
     ],
     [
-     162.05,
+     178.73,
      "Proteins, fats and oils"
     ],
     [
-     217.6,
+     234.28,
      "Vitamins A, C and D"
     ],
     [
-     258.97,
+     275.65,
      "Minerals and water"
     ],
     [
-     299.57,
+     316.25,
      "Real data: energy in one gram of each nutrient"
     ]
    ],
    "rev": {
-    "s8u01v1k1": 24.02,
-    "s8u01v1k2": 62.47,
-    "s8u01v1k3": 62.47,
-    "s8u01v1k4": 111.19,
-    "s8u01v1k5": 162.05,
-    "s8u01v1k6": 258.97,
-    "s8u01v1k7": 299.57
+    "s8u01v1k1": 40.71,
+    "s8u01v1k2": 79.15,
+    "s8u01v1k3": 79.15,
+    "s8u01v1k4": 127.88,
+    "s8u01v1k5": 178.73,
+    "s8u01v1k6": 275.65,
+    "s8u01v1k7": 316.25
    },
    "up": true,
    "burned": true,
    "oldvoice": true
   },
   "1.2": {
-   "src": "media/mv/sc8/1-2-2.mp4?v=7722308",
+   "src": "media/mv/sc8/1-2-2.mp4?v=8428683",
    "poster": "media/mv/sc8/1-2-2_poster.jpg",
    "srt": "media/mv/sc8/1-2-2.srt",
-   "dur": 156.56,
+   "dur": 171.68,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 1.2: A balanced diet."
+    ],
+    [
+     4.35,
+     "In this lesson, you will learn to balance energy in and energy out, describe a balanced diet and explain the effects of malnutrition."
+    ],
+    [
+     12.39,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.94,
      "The energy in food is measured in kilojoules or kilocalories, and it's shown on food labels."
     ],
     [
-     14.01,
+     29.14,
      "To keep a healthy body mass, we need to balance the energy we take in from food with the energy we use in activity and body processes."
     ],
     [
-     25.03,
+     40.17,
      "Take in more than you use, and the extra is stored as fat."
     ],
     [
-     33.27,
+     48.4,
      "But not everyone needs the same amount."
     ],
     [
-     35.69,
+     50.82,
      "Energy needs depend on age, sex, how active you are, and individual differences."
     ],
     [
-     41.65,
+     56.79,
      "Growing children need plenty of calcium and protein for bones and muscles, while older adults may need more vitamin D and fibre."
     ],
     [
-     53.32,
+     68.45,
      "A balanced diet contains a variety of foods, giving us all the nutrients we need."
     ],
     [
-     59.46,
+     74.6,
      "Healthy eating plates show that half of our plate should be fruit and vegetables."
     ],
     [
-     64.62,
+     79.76,
      "A quarter should be starchy foods, especially wholegrain ones, which also give us fibre, and a quarter should be protein."
     ],
     [
-     71.84,
+     86.97,
      "Choose healthier oils, drink water rather than sugary drinks, and stay active."
     ],
     [
-     81.38,
+     96.52,
      "Malnutrition means not getting the right amounts of nutrients, either too little or too much."
     ],
     [
-     86.93,
+     102.07,
      "A severe lack of protein causes a disease called kwashiorkor."
     ],
     [
-     91.19,
+     106.33,
      "Taking in much more energy than we use,"
     ],
     [
-     94.92,
+     110.05,
      "over a long time, can lead to obesity, which raises the risk of heart disease, high blood pressure and a type of diabetes."
     ],
     [
-     101.53,
+     116.66,
      "Eating too little leaves the body weak and tired."
     ],
     [
-     109.08,
+     124.22,
      "A balanced lunch gives a mix of nutrients."
     ],
     [
-     111.53,
+     126.67,
      "Here is one lunch box, item by item."
     ],
     [
-     114.63,
+     129.76,
      "A wholegrain sandwich gives starch for energy, and fibre to keep the gut healthy."
     ],
     [
-     119.93,
+     135.07,
      "The egg filling gives protein, which the body uses for growth and to repair cells."
     ],
     [
-     125.76,
+     140.9,
      "Carrot sticks give vitamin A, and an orange gives vitamin C, plus minerals and fibre."
     ],
     [
-     131.77,
+     146.91,
      "A bottle of water instead of a sugary drink keeps you hydrated without extra sugar."
     ],
     [
-     141.56,
+     156.69,
      "Pause and decide: a friend's lunch is crisps, chocolate and a fizzy drink."
     ],
     [
-     145.91,
+     161.05,
      "Which nutrients are missing?"
     ]
    ],
    "times": {
-    "s8u01v2k1": 23.53,
-    "s8u01v2k2": 30.92,
-    "s8u01v2k3": 50.97,
-    "s8u01v2k4": 79.03,
-    "s8u01v2k5": 106.73,
-    "s8u01v2k6": 139.21,
-    "s8u01v2k7": 150.11
+    "s8u01v2k1": 38.67,
+    "s8u01v2k2": 46.05,
+    "s8u01v2k3": 66.1,
+    "s8u01v2k4": 94.17,
+    "s8u01v2k5": 121.87,
+    "s8u01v2k6": 154.34,
+    "s8u01v2k7": 165.25
    },
    "chapters": [
     [
-     7.55,
+     22.68,
      "Energy in, energy out"
     ],
     [
-     33.02,
+     48.15,
      "Different people, different needs"
     ],
     [
-     53.07,
+     68.2,
      "A balanced diet"
     ],
     [
-     81.13,
+     96.27,
      "Malnutrition"
     ],
     [
-     108.83,
+     123.97,
      "A balanced lunch box"
     ],
     [
-     141.31,
+     156.44,
      "Your turn: a friend's lunch"
     ]
    ],
    "rev": {
-    "s8u01v2k1": 7.55,
-    "s8u01v2k2": 7.55,
-    "s8u01v2k3": 33.02,
-    "s8u01v2k4": 53.07,
-    "s8u01v2k5": 81.13,
-    "s8u01v2k6": 108.83,
-    "s8u01v2k7": 141.31
+    "s8u01v2k1": 22.68,
+    "s8u01v2k2": 22.68,
+    "s8u01v2k3": 48.15,
+    "s8u01v2k4": 68.2,
+    "s8u01v2k5": 96.27,
+    "s8u01v2k6": 123.97,
+    "s8u01v2k7": 156.44
    },
    "up": true,
    "burned": true,
    "oldvoice": true
   },
   "1.3": {
-   "src": "media/mv/sc8/1-3-2.mp4?v=11369834",
+   "src": "media/mv/sc8/1-3-2.mp4?v=11876395",
    "poster": "media/mv/sc8/1-3-2_poster.jpg",
    "srt": "media/mv/sc8/1-3-2.srt",
-   "dur": 250.92,
+   "dur": 268.48,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.65,
+     "Lesson 1.3: Healthy and unhealthy habits."
+    ],
+    [
+     5.12,
+     "In this lesson, you will learn to discuss how sleep, exercise, alcohol, smoking and vaping affect growth and health, and how food choices affect the environment."
+    ],
+    [
+     14.84,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     25.36,
      "Staying healthy isn't just about food."
     ],
     [
-     10.2,
+     27.76,
      "Our lifestyle matters too."
     ],
     [
-     12.83,
+     30.4,
      "Getting about 8 hours of good-quality sleep helps you feel rested and helps your brain work better."
     ],
     [
-     23.25,
+     40.81,
      "Regular exercise makes the heart, lungs, muscles and bones stronger."
     ],
     [
-     27.47,
+     45.03,
      "It reduces stress, lifts your mood, helps you sleep and stops you getting ill so easily."
     ],
     [
-     33.93,
+     51.49,
      "Running and jumping strengthen the heart, and lifting weights builds muscle strength."
     ],
     [
-     38.92,
+     56.48,
      "Always warm up, start slowly and cool down afterwards."
     ],
     [
-     43.47,
+     61.03,
      "Stretching and yoga make joints and muscles flexible."
     ],
     [
-     46.64,
+     64.2,
      "Together with a balanced diet, exercise helps the body keep a healthy balance of muscle, bone and fat."
     ],
     [
-     57.63,
+     75.2,
      "A student starts exercising for 30 minutes, five times a week, and measures her resting heart rate every two weeks."
     ],
     [
-     65.82,
+     83.39,
      "At the start her resting heart rate is 78 beats per minute."
     ],
     [
-     69.68,
+     87.24,
      "After eight weeks it has fallen to 69."
     ],
     [
-     76.21,
+     93.77,
      "Regular exercise makes the heart muscle stronger, so it pumps more blood with each beat."
     ],
     [
-     82.41,
+     99.98,
      "Pause and decide: why does a stronger heart need fewer beats per minute at rest?"
     ],
     [
-     91.93,
+     109.49,
      "Some habits harm our growth and health."
     ],
     [
-     94.17,
+     111.73,
      "Eating lots of foods high in sugar, salt and certain fats can cause tiredness, poor concentration, weight gain, diabetes and heart disease."
     ],
     [
-     103.17,
+     120.73,
      "A lack of protein, calcium and vitamin D can stunt growth and weaken bones."
     ],
     [
-     108.51,
+     126.07,
      "Alcohol can harm the brain and lead to addiction."
     ],
     [
-     111.4,
+     128.96,
      "If a pregnant woman drinks alcohol, it can damage her baby's brain and slow its growth."
     ],
     [
-     117.53,
+     135.09,
      "Smoking and vaping are very harmful."
     ],
     [
-     119.65,
+     137.21,
      "Tobacco smoke contains nicotine, which is addictive and raises heart rate and blood pressure; carbon monoxide, which stops the blood carrying oxygen; and tar, which coats the lungs and increases the risk of lung cancer."
     ],
     [
-     133.56,
+     151.12,
      "Smoke harms people nearby too, and can slow children's growth."
     ],
     [
-     142.25,
+     159.82,
      "Can our diet be more sustainable?"
     ],
     [
-     144.21,
+     161.77,
      "Cattle release carbon dioxide and methane, which are greenhouse gases."
     ],
     [
-     149.35,
+     166.92,
      "As demand for meat grows, more land is needed for grazing and animal feed, which can lead to deforestation."
     ],
     [
-     159.68,
+     177.25,
      "Food scientists now make plant-based burgers that look and taste like meat, using rice flour, beans, vegetables and beet juice for colour."
     ],
     [
-     167.91,
+     185.47,
      "Pea protein contains all the essential building blocks of proteins, and one company adds soy leghaemoglobin, which is similar to the iron compounds in meat."
     ],
     [
-     178.21,
+     195.77,
      "Eating more plant-based food can help the environment, as long as our diet still gives us all the nutrients we need."
     ],
     [
-     186.87,
+     204.43,
      "Now it is your turn to shine!"
     ],
     [
-     188.54,
+     206.1,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     193.16,
+     210.73,
      "Question 1: Which nutrient is needed for growth and repair of cells?"
     ],
     [
-     197.33,
+     214.89,
      "Pause the video now."
     ],
     [
-     202.61,
+     220.17,
      "Answer: Proteins."
     ],
     [
-     205.08,
+     222.64,
      "Question 2: Why do we need vitamin D?"
     ],
     [
-     207.36,
+     224.92,
      "Pause the video now."
     ],
     [
-     212.59,
+     230.15,
      "Answer: To absorb calcium for strong bones and teeth."
     ],
     [
-     216.8,
+     234.36,
      "Question 3: Is fibre a nutrient?"
     ],
     [
-     218.75,
+     236.31,
      "Why do we need it?"
     ],
     [
-     219.84,
+     237.41,
      "Pause the video now."
     ],
     [
-     225.06,
+     242.62,
      "Answer: No, it isn't digested, but it keeps the digestive system healthy."
     ],
     [
-     230.29,
+     247.85,
      "Question 4: Name one harmful substance in tobacco smoke and its effect."
     ],
     [
-     234.69,
+     252.25,
      "Pause the video now."
     ],
     [
-     239.93,
+     257.49,
      "Answer: for example tar coats the lungs; carbon monoxide reduces oxygen in the blood."
     ]
    ],
    "times": {
-    "s8u01v3k1": 20.9,
-    "s8u01v3k2": 55.28,
-    "s8u01v3k3": 74.71,
-    "s8u01v3k4": 89.58,
-    "s8u01v3k5": 139.9,
-    "s8u01v3k6": 158.18,
-    "s8u01v3k7": 201.11
+    "s8u01v3k1": 38.46,
+    "s8u01v3k2": 72.85,
+    "s8u01v3k3": 92.27,
+    "s8u01v3k4": 107.14,
+    "s8u01v3k5": 157.47,
+    "s8u01v3k6": 175.75,
+    "s8u01v3k7": 218.67
    },
    "chapters": [
     [
-     7.55,
+     25.11,
      "Healthy habits"
     ],
     [
-     23.0,
+     40.56,
      "Exercise"
     ],
     [
-     57.38,
+     74.95,
      "Real data: resting heart rate"
     ],
     [
-     91.68,
+     109.24,
      "Habits that harm"
     ],
     [
-     142.0,
+     159.57,
      "A more sustainable diet"
     ],
     [
-     186.62,
+     204.18,
      "Your turn to shine"
     ]
    ],
    "rev": {
-    "s8u01v3k1": 7.55,
-    "s8u01v3k2": 23.0,
-    "s8u01v3k3": 57.38,
-    "s8u01v3k4": 57.38,
-    "s8u01v3k5": 91.68,
-    "s8u01v3k6": 142.0,
-    "s8u01v3k7": 186.62
+    "s8u01v3k1": 25.11,
+    "s8u01v3k2": 40.56,
+    "s8u01v3k3": 74.95,
+    "s8u01v3k4": 74.95,
+    "s8u01v3k5": 109.24,
+    "s8u01v3k6": 159.57,
+    "s8u01v3k7": 204.18
    },
    "up": true,
    "burned": true,
