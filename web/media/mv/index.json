@@ -437659,10 +437659,10 @@
    "reframed": true
   },
   "13.1": {
-   "src": "media/mv/sc7/13-1.mp4?v=7834932",
-   "poster": "media/mv/sc7/13-1_poster.jpg",
-   "srt": "media/mv/sc7/13-1.srt",
-   "dur": 149.31,
+   "src": "media/mv/sc7/13-1-2.mp4?v=7469284",
+   "poster": "media/mv/sc7/13-1-2_poster.jpg",
+   "srt": "media/mv/sc7/13-1-2.srt",
+   "dur": 170.44,
    "captions": [
     [
      0.6,
@@ -437685,187 +437685,155 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     21.47,
+     21.77,
      "Welcome to Unit 13: Earth Processes."
     ],
     [
-     25.15,
+     24.16,
      "Volcanoes are found all over the world, from Iceland to Indonesia."
     ],
     [
-     29.94,
+     28.55,
      "They are openings where heat escapes from deep inside the Earth."
     ],
     [
-     33.88,
+     33.79,
      "That heat, called geothermal energy, can even generate electricity."
     ],
     [
-     38.01,
+     37.76,
      "Let's explore what's happening beneath our feet, and in the air above us."
     ],
     [
-     43.16,
+     46.99,
      "The Earth is made of layers."
     ],
     [
-     45.53,
-     "On the outside is the crust, a thin layer of solid rock,"
+     48.68,
+     "On the outside is the crust, a thin layer of solid rock, up to about 60 kilometres thick."
     ],
     [
-     49.07,
-     "up to about 60 kilometres thick."
-    ],
-    [
-     51.75,
+     55.07,
      "Below is the mantle."
     ],
     [
-     53.73,
+     56.26,
      "The upper mantle is semi-molten rock called magma."
     ],
     [
-     56.86,
+     59.23,
      "The lower mantle is extremely hot, but the huge pressure keeps it solid."
     ],
     [
-     62.04,
+     64.5,
      "At the centre is the core, made mainly of iron and nickel."
     ],
     [
-     66.4,
+     67.91,
      "The outer core is liquid metal."
     ],
     [
-     68.34,
-     "The inner core is the hottest layer,"
+     69.74,
+     "The inner core is the hottest layer, but the enormous pressure keeps it solid."
     ],
     [
-     70.59,
-     "but the enormous pressure keeps it solid."
+     79.23,
+     "Diagrams often show the crust as one solid piece, but it's actually broken into huge slabs of rock called tectonic plates."
     ],
     [
-     73.81,
-     "Diagrams often show the crust as one solid piece,"
-    ],
-    [
-     77.44,
-     "but it's actually broken into huge slabs of rock called tectonic plates."
-    ],
-    [
-     81.89,
+     86.37,
      "They fit together like the pieces of a jigsaw puzzle and rest on the mantle."
     ],
     [
-     86.59,
+     90.81,
      "This is the model of plate tectonics."
     ],
     [
-     89.53,
+     97.03,
      "Plates are made of two kinds of crust."
     ],
     [
-     92.63,
+     99.29,
      "Oceanic crust is heavy and dense, and forms the ocean floor."
     ],
     [
-     96.37,
+     102.86,
      "Continental crust is less dense, and forms the continents."
     ],
     [
-     100.65,
-     "The plates are about 100 kilometres thick, and they move very slowly,"
+     110.36,
+     "The plates are about 100 kilometres thick, and they move very slowly, between 1 and 10 centimetres a year."
     ],
     [
-     105.65,
-     "between 1 and 10 centimetres a year."
+     120.97,
+     "Scientists believe they move because the hot core heats magma in the mantle, making it rise, spread and sink, dragging the plates along."
     ],
     [
-     107.88,
-     "Scientists believe they move because the hot core heats magma in the mantle,"
-    ],
-    [
-     112.57,
-     "making it rise, spread and sink, dragging the plates along."
-    ],
-    [
-     116.87,
+     134.45,
      "These are approximate thicknesses of the Earth's layers."
     ],
     [
-     120.99,
-     "For the inner core, the bar shows its radius,"
+     137.74,
+     "For the inner core, the bar shows its radius, from the centre to its edge."
     ],
     [
-     123.82,
-     "from the centre to its edge."
+     143.09,
+     "The crust is so thin that its bar is almost invisible: on average about 35 kilometres under the continents."
     ],
     [
-     126.23,
-     "The crust is so thin that its bar is almost invisible:"
-    ],
-    [
-     130.33,
-     "on average about 35 kilometres under the continents."
-    ],
-    [
-     133.58,
+     151.09,
      "The mantle is nearly 3000 kilometres thick."
     ],
     [
-     136.92,
-     "Pause and decide: which layer is the thickest,"
-    ],
-    [
-     140.54,
-     "and why is the crust sometimes compared to the skin of an apple?"
+     154.98,
+     "Pause and decide: which layer is the thickest, and why is the crust sometimes compared to the skin of an apple?"
     ]
    ],
    "times": {
-    "s7u13v1k1": 42.94,
-    "s7u13v1k2": 73.44,
-    "s7u13v1k3": 86.44,
-    "s7u13v1k4": 100.24,
-    "s7u13v1k5": 107.74,
-    "s7u13v1k6": 116.54,
-    "s7u13v1k7": 144.74
+    "s7u13v1k1": 44.64,
+    "s7u13v1k2": 76.88,
+    "s7u13v1k3": 95.53,
+    "s7u13v1k4": 108.86,
+    "s7u13v1k5": 119.47,
+    "s7u13v1k6": 132.1,
+    "s7u13v1k7": 164.02
    },
    "chapters": [
     [
-     21.47,
-     "Earth Processes"
+     21.52,
+     "Beneath our feet"
     ],
     [
-     43.16,
-     "The layers of the Earth"
+     46.74,
+     "The Earth's layers"
     ],
     [
-     73.81,
+     78.98,
      "Tectonic plates"
     ],
     [
-     116.87,
-     "Real data: how thick are the Earth's layers?"
+     134.2,
+     "Real data: how thick is each layer?"
     ]
    ],
    "rev": {
-    "s7u13v1k1": 21.474,
-    "s7u13v1k2": 43.164,
-    "s7u13v1k3": 73.814,
-    "s7u13v1k4": 73.814,
-    "s7u13v1k5": 73.814,
-    "s7u13v1k6": 73.814,
-    "s7u13v1k7": 116.87400000000001
+    "s7u13v1k1": 21.52,
+    "s7u13v1k2": 46.74,
+    "s7u13v1k3": 78.98,
+    "s7u13v1k4": 78.98,
+    "s7u13v1k5": 78.98,
+    "s7u13v1k6": 78.98,
+    "s7u13v1k7": 134.2
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "13.2": {
-   "src": "media/mv/sc7/13-2.mp4?v=10124923",
-   "poster": "media/mv/sc7/13-2_poster.jpg",
-   "srt": "media/mv/sc7/13-2.srt",
-   "dur": 222.33,
+   "src": "media/mv/sc7/13-2-2.mp4?v=10378650",
+   "poster": "media/mv/sc7/13-2-2_poster.jpg",
+   "srt": "media/mv/sc7/13-2-2.srt",
+   "dur": 242.48,
    "captions": [
     [
      0.6,
@@ -437888,269 +437856,229 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.53,
+     22.83,
      "The place where two or more plates meet is a plate boundary."
     ],
     [
-     26.19,
-     "Over millions of years,"
+     26.42,
+     "Over millions of years, moving plates can create oceans and mountains and even move continents."
     ],
     [
-     27.59,
-     "moving plates can create oceans and mountains and even move continents."
-    ],
-    [
-     31.92,
+     33.11,
      "At a transform boundary, two plates slide past each other in opposite directions."
     ],
     [
-     36.86,
+     37.92,
      "This can cause earthquakes."
     ],
     [
-     39.16,
+     40.53,
      "At a divergent boundary, plates move away from each other."
     ],
     [
-     43.51,
+     43.92,
      "Magma rises into the gap, forming volcanoes and valleys."
     ],
     [
-     47.65,
+     48.2,
      "At a convergent boundary, plates collide, pushing the land up into fold mountains."
     ],
     [
-     54.16,
-     "Four flat layers of coloured modelling clay are stacked on a table,"
+     57.99,
+     "Four flat layers of coloured modelling clay are stacked on a table, like layers of rock."
     ],
     [
-     58.91,
-     "like layers of rock."
-    ],
-    [
-     60.15,
+     63.06,
      "Two hands push them slowly together from both ends."
     ],
     [
-     63.31,
+     66.0,
      "Predict: what will happen to the layers?"
     ],
     [
-     65.78,
+     69.31,
      "Pause and decide."
     ],
     [
-     67.51,
-     "Watch. The ends are pushed slowly towards each other."
+     74.47,
+     "Watch."
     ],
     [
-     72.3,
+     74.88,
+     "The ends are pushed slowly towards each other."
+    ],
+    [
+     77.99,
      "The layers bend and fold upwards into hills and valleys."
     ],
     [
-     76.57,
+     81.78,
      "They stay in the same order."
     ],
     [
-     79.01,
+     84.67,
      "Explain what you saw."
     ],
     [
-     81.03,
+     85.93,
      "The pushes model two continental plates moving towards each other at a convergent boundary."
     ],
     [
-     86.6,
-     "The rock layers have nowhere to go, so they fold upwards,"
+     91.38,
+     "The rock layers have nowhere to go, so they fold upwards, forming fold mountains."
     ],
     [
-     90.09,
-     "forming fold mountains. This is how the Himalayas formed."
+     96.22,
+     "This is how the Himalayas formed."
     ],
     [
-     93.58,
+     98.2,
      "Pause and explain it in your own words."
     ],
     [
-     96.64,
+     105.43,
      "The plates are always moving, so the ground is always moving too."
     ],
     [
-     101.29,
+     109.3,
      "Usually we can't feel it."
     ],
     [
-     102.84,
+     110.78,
      "But sometimes the ground shakes violently."
     ],
     [
-     105.46,
+     113.28,
      "That's an earthquake."
     ],
     [
-     107.41,
+     115.53,
      "Earthquakes often happen at transform boundaries."
     ],
     [
-     111.15,
+     118.43,
      "Friction can make the plates stick, so stress builds up."
     ],
     [
-     114.58,
-     "Eventually the stress is too great, and the plates move suddenly,"
+     121.75,
+     "Eventually the stress is too great, and the plates move suddenly, releasing a huge amount of energy as seismic waves, or shock waves, which make the ground shake."
     ],
     [
-     118.56,
-     "releasing a huge amount of energy as seismic waves, or shock waves,"
-    ],
-    [
-     122.67,
-     "which make the ground shake."
-    ],
-    [
-     125.04,
+     135.39,
      "The point underground where the earthquake starts is the focus."
     ],
     [
-     129.65,
+     139.19,
      "The point on the surface directly above it is the epicentre."
     ],
     [
-     133.33,
+     142.82,
      "Indonesia has many earthquakes, because three plates meet there."
     ],
     [
-     137.92,
+     148.54,
      "A volcano is a vent in the crust where magma and gases escape."
     ],
     [
-     142.32,
+     152.18,
      "Volcanoes form at weak points, often at divergent and convergent boundaries."
     ],
     [
-     146.98,
-     "Magma is less dense than the solid rock around it,"
+     156.64,
+     "Magma is less dense than the solid rock around it, so it rises and is trapped in a magma chamber, where pressure builds up."
     ],
     [
-     150.04,
-     "so it rises and is trapped in a magma chamber,"
+     164.86,
+     "When the pressure gets too high, magma pushes up through the vent, and the volcano erupts."
     ],
     [
-     152.86,
-     "where pressure builds up."
-    ],
-    [
-     155.06,
-     "When the pressure gets too high, magma pushes up through the vent,"
-    ],
-    [
-     159.83,
-     "and the volcano erupts."
-    ],
-    [
-     161.24,
+     170.15,
      "Magma that reaches the surface is called lava."
     ],
     [
-     164.05,
+     172.86,
      "Over time, layers of lava and ash build up into a cone."
     ],
     [
-     167.42,
+     180.14,
      "There are about 600 active volcanoes today."
     ],
     [
-     170.05,
+     182.94,
      "Mount Vesuvius destroyed the Roman city of Pompeii almost 2000 years ago."
     ],
     [
-     175.18,
+     188.69,
      "Magma also heats underground water, making hot water and steam."
     ],
     [
-     179.8,
+     192.55,
      "Geothermal power plants use this thermal energy to generate electricity."
     ],
     [
-     184.91,
-     "Fold mountains form at convergent boundaries,"
+     201.86,
+     "Fold mountains form at convergent boundaries, where two continental plates move towards each other."
     ],
     [
-     188.33,
-     "where two continental plates move towards each other."
+     208.3,
+     "The movement forces the rock layers to fold upwards, forming hills, mountains, or even whole mountain ranges."
     ],
     [
-     192.31,
-     "The movement forces the rock layers to fold upwards, forming hills, mountains,"
+     216.39,
+     "The Himalayas formed about 50 million years ago when the Indian Plate pushed into the Eurasian Plate."
     ],
     [
-     197.9,
-     "or even whole mountain ranges."
+     222.52,
+     "The plates are still colliding, so Mount Everest may still be growing by up to half a centimetre a year!"
     ],
     [
-     200.43,
-     "The Himalayas formed about 50 million years ago when"
-    ],
-    [
-     204.34,
-     "the Indian Plate pushed into the Eurasian Plate."
-    ],
-    [
-     207.28,
-     "The plates are still colliding,"
-    ],
-    [
-     209.18,
-     "so Mount Everest may still be growing by up to half a centimetre a year!"
-    ],
-    [
-     213.59,
+     229.83,
      "You can model this by gently pushing two sheets of paper together."
     ]
    ],
    "times": {
-    "s7u13v2k1": 53.83,
-    "s7u13v2k2": 67.13,
-    "s7u13v2k3": 96.33,
-    "s7u13v2k4": 137.53,
-    "s7u13v2k5": 161.13,
-    "s7u13v2k6": 184.53,
-    "s7u13v2k7": 213.53
+    "s7u13v2k1": 55.64,
+    "s7u13v2k2": 72.97,
+    "s7u13v2k3": 103.08,
+    "s7u13v2k4": 133.89,
+    "s7u13v2k5": 178.64,
+    "s7u13v2k6": 199.51,
+    "s7u13v2k7": 236.05
    },
    "chapters": [
     [
-     22.53,
-     "Where plates meet"
+     22.58,
+     "Plate boundaries"
     ],
     [
-     54.16,
-     "Predict, watch, explain: modelling fold mountains"
+     57.73,
+     "Predict, watch, explain: clay layers"
     ],
     [
-     96.64,
-     "What causes earthquakes?"
+     105.18,
+     "Earthquakes"
     ],
     [
-     137.92,
-     "How volcanoes form"
+     148.29,
+     "Volcanoes"
     ],
     [
-     184.91,
-     "How fold mountains form"
+     201.61,
+     "Fold mountains"
     ]
    ],
    "rev": {
-    "s7u13v2k1": 22.526,
-    "s7u13v2k2": 54.156,
-    "s7u13v2k3": 54.156,
-    "s7u13v2k4": 96.636,
-    "s7u13v2k5": 137.916,
-    "s7u13v2k6": 137.916,
-    "s7u13v2k7": 184.906
+    "s7u13v2k1": 22.58,
+    "s7u13v2k2": 57.73,
+    "s7u13v2k3": 57.73,
+    "s7u13v2k4": 105.18,
+    "s7u13v2k5": 148.29,
+    "s7u13v2k6": 148.29,
+    "s7u13v2k7": 201.61
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "13.3": {
    "src": "media/mv/sc7/13-3.mp4?v=6039586",
@@ -438372,10 +438300,10 @@
    "reframed": true
   },
   "13.4": {
-   "src": "media/mv/sc7/13-4.mp4?v=5289103",
-   "poster": "media/mv/sc7/13-4_poster.jpg",
-   "srt": "media/mv/sc7/13-4.srt",
-   "dur": 170.82,
+   "src": "media/mv/sc7/13-4-2.mp4?v=8016084",
+   "poster": "media/mv/sc7/13-4-2_poster.jpg",
+   "srt": "media/mv/sc7/13-4-2.srt",
+   "dur": 192.84,
    "captions": [
     [
      0.6,
@@ -438398,221 +438326,189 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     19.25,
+     19.55,
      "The water cycle describes how water moves continuously around the Earth."
     ],
     [
-     23.58,
-     "First, evaporation: the Sun heats water in oceans, lakes and rivers,"
+     23.8,
+     "First, evaporation: the Sun heats water in oceans, lakes and rivers, and it turns into water vapour, which rises into the air."
     ],
     [
-     27.67,
-     "and it turns into water vapour, which rises into the air."
+     32.23,
+     "Next, condensation: as water vapour rises, it cools and changes into tiny droplets of water, which collect to form clouds."
     ],
     [
-     31.75,
-     "Next, condensation: as water vapour rises,"
+     43.47,
+     "As droplets grow larger and heavier, they fall as precipitation, such as rain or snow."
     ],
     [
-     35.08,
-     "it cools and changes into tiny droplets of water,"
+     48.86,
+     "Water then flows across the land as run-off, and collects in rivers, lakes and oceans."
     ],
     [
-     38.11,
-     "which collect to form clouds."
+     54.24,
+     "Some soaks into the ground to become groundwater, which can also flow back to the sea."
     ],
     [
-     40.55,
-     "As droplets grow larger and heavier, they fall as precipitation,"
+     60.62,
+     "And so the cycle goes on and on: the rain falling on you today could have been in the ocean yesterday!"
     ],
     [
-     45.27,
-     "such as rain or snow."
+     66.5,
+     "You can model it with warm water in a glass, covered with cling film and topped with ice cubes."
     ],
     [
-     47.24,
-     "Water then flows across the land as run-off, and collects in rivers,"
-    ],
-    [
-     52.11,
-     "lakes and oceans. Some soaks into the ground to become groundwater,"
-    ],
-    [
-     56.18,
-     "which can also flow back to the sea."
-    ],
-    [
-     59.03,
-     "And so the cycle goes on and on:"
-    ],
-    [
-     61.72,
-     "the rain falling on you today could have been in the ocean yesterday!"
-    ],
-    [
-     65.92,
-     "You can model it with warm water in a glass,"
-    ],
-    [
-     68.6,
-     "covered with cling film and topped with ice cubes."
-    ],
-    [
-     72.3,
+     76.88,
      "A bowl of warm salty water has an empty cup in the middle."
     ],
     [
-     76.45,
-     "The bowl is covered with cling film, with an ice cube on top,"
+     80.23,
+     "The bowl is covered with cling film, with an ice cube on top, right above the cup."
     ],
     [
-     80.19,
-     "right above the cup."
-    ],
-    [
-     81.41,
+     85.95,
      "Predict: will any water get into the cup?"
     ],
     [
-     83.92,
+     88.25,
      "Will it be salty?"
     ],
     [
-     84.96,
+     89.2,
      "Pause and decide."
     ],
     [
-     86.65,
-     "Watch. The bowl is left in the sun for an hour."
+     94.2,
+     "Watch."
     ],
     [
-     90.31,
+     94.59,
+     "The bowl is left in the sun for an hour."
+    ],
+    [
+     97.14,
      "Tiny drops appear under the cling film."
     ],
     [
-     93.4,
+     99.63,
      "The drops run to the lowest point and drip into the cup."
     ],
     [
-     97.61,
+     103.21,
      "The water in the cup does not taste salty."
     ],
     [
-     100.86,
+     106.89,
      "Explain what you saw."
     ],
     [
-     102.86,
+     108.12,
      "The warm water evaporated, but the salt stayed behind."
     ],
     [
-     106.13,
-     "The water vapour cooled under the cold cling film and condensed into drops,"
+     111.3,
+     "The water vapour cooled under the cold cling film and condensed into drops, which fell like rain into the cup."
     ],
     [
-     110.66,
-     "which fell like rain into the cup."
-    ],
-    [
-     112.72,
+     118.77,
      "This models evaporation, condensation and precipitation in the water cycle."
     ],
     [
-     117.26,
+     123.21,
      "Pause and explain it in your own words."
     ],
     [
-     120.29,
+     133.46,
      "Now it is your turn to shine!"
     ],
     [
-     122.69,
+     135.17,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     127.27,
+     139.89,
      "Question 1: Which layer of the Earth is the hottest?"
     ],
     [
-     131.28,
+     143.03,
      "Pause the video now."
     ],
     [
-     133.21,
+     148.28,
      "Answer: The inner core."
     ],
     [
-     136.23,
+     150.96,
      "Question 2: What type of plate boundary forms fold mountains?"
     ],
     [
-     140.78,
+     154.65,
      "Pause the video now."
     ],
     [
-     142.7,
-     "Answer: A convergent boundary – plates collide."
+     159.86,
+     "Answer: A convergent boundary, plates collide."
     ],
     [
-     147.05,
+     163.63,
      "Question 3: Which gas makes up most of the air?"
     ],
     [
-     150.77,
+     166.45,
      "Pause the video now."
     ],
     [
-     152.68,
-     "Answer: Nitrogen – about 78%."
+     171.7,
+     "Answer: Nitrogen, about 78 percent."
     ],
     [
-     155.98,
+     175.12,
      "Question 4: Name the process in which water vapour turns into droplets to form clouds."
     ],
     [
-     162.02,
+     180.12,
      "Pause the video now."
     ],
     [
-     163.92,
+     185.28,
      "Answer: Condensation."
     ]
    ],
    "times": {
-    "s7u13v4k1": 40.35,
-    "s7u13v4k2": 58.65,
-    "s7u13v4k3": 86.35,
-    "s7u13v4k4": 117.15,
-    "s7u13v4k5": 120.05,
-    "s7u13v4k6": 131.15,
-    "s7u13v4k7": 150.65
+    "s7u13v4k1": 41.97,
+    "s7u13v4k2": 74.53,
+    "s7u13v4k3": 92.7,
+    "s7u13v4k4": 128.06,
+    "s7u13v4k5": 131.11,
+    "s7u13v4k6": 146.78,
+    "s7u13v4k7": 170.2
    },
    "chapters": [
     [
-     19.25,
+     19.3,
      "The water cycle"
     ],
     [
-     72.3,
-     "Predict, watch, explain: a water cycle in a bowl"
+     76.63,
+     "Predict, watch, explain: a solar still"
     ],
     [
-     120.29,
-     "Quick quiz"
+     133.21,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s7u13v4k1": 19.254,
-    "s7u13v4k2": 19.254,
-    "s7u13v4k3": 72.304,
-    "s7u13v4k4": 72.304,
-    "s7u13v4k5": 72.304,
-    "s7u13v4k6": 120.29400000000001,
-    "s7u13v4k7": 120.29400000000001
+    "s7u13v4k1": 19.3,
+    "s7u13v4k2": 19.3,
+    "s7u13v4k3": 76.63,
+    "s7u13v4k4": 76.63,
+    "s7u13v4k5": 76.63,
+    "s7u13v4k6": 133.21,
+    "s7u13v4k7": 133.21
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "14.1": {
    "src": "media/mv/sc7/14-1.mp4?v=12340311",

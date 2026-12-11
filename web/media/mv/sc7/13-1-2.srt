@@ -1,0 +1,123 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:04,820
+Lesson 13.1: Structure of the Earth.
+
+4
+00:00:04,870 --> 00:00:11,100
+In this lesson, you will learn to describe the structure of the Earth and the model of plate tectonics.
+
+5
+00:00:11,150 --> 00:00:21,720
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,770 --> 00:00:24,110
+Welcome to Unit 13: Earth Processes.
+
+7
+00:00:24,160 --> 00:00:28,500
+Volcanoes are found all over the world, from Iceland to Indonesia.
+
+8
+00:00:28,550 --> 00:00:33,740
+They are openings where heat escapes from deep inside the Earth.
+
+9
+00:00:33,790 --> 00:00:37,710
+That heat, called geothermal energy, can even generate electricity.
+
+10
+00:00:37,760 --> 00:00:46,940
+Let's explore what's happening beneath our feet, and in the air above us.
+
+11
+00:00:46,990 --> 00:00:48,630
+The Earth is made of layers.
+
+12
+00:00:48,680 --> 00:00:55,020
+On the outside is the crust, a thin layer of solid rock, up to about 60 kilometres thick.
+
+13
+00:00:55,070 --> 00:00:56,210
+Below is the mantle.
+
+14
+00:00:56,260 --> 00:00:59,180
+The upper mantle is semi-molten rock called magma.
+
+15
+00:00:59,230 --> 00:01:04,450
+The lower mantle is extremely hot, but the huge pressure keeps it solid.
+
+16
+00:01:04,500 --> 00:01:07,860
+At the centre is the core, made mainly of iron and nickel.
+
+17
+00:01:07,910 --> 00:01:09,690
+The outer core is liquid metal.
+
+18
+00:01:09,740 --> 00:01:19,180
+The inner core is the hottest layer, but the enormous pressure keeps it solid.
+
+19
+00:01:19,230 --> 00:01:26,320
+Diagrams often show the crust as one solid piece, but it's actually broken into huge slabs of rock called tectonic plates.
+
+20
+00:01:26,370 --> 00:01:30,760
+They fit together like the pieces of a jigsaw puzzle and rest on the mantle.
+
+21
+00:01:30,810 --> 00:01:36,980
+This is the model of plate tectonics.
+
+22
+00:01:37,030 --> 00:01:39,240
+Plates are made of two kinds of crust.
+
+23
+00:01:39,290 --> 00:01:42,810
+Oceanic crust is heavy and dense, and forms the ocean floor.
+
+24
+00:01:42,860 --> 00:01:50,310
+Continental crust is less dense, and forms the continents.
+
+25
+00:01:50,360 --> 00:02:00,920
+The plates are about 100 kilometres thick, and they move very slowly, between 1 and 10 centimetres a year.
+
+26
+00:02:00,970 --> 00:02:14,400
+Scientists believe they move because the hot core heats magma in the mantle, making it rise, spread and sink, dragging the plates along.
+
+27
+00:02:14,450 --> 00:02:17,690
+These are approximate thicknesses of the Earth's layers.
+
+28
+00:02:17,740 --> 00:02:23,040
+For the inner core, the bar shows its radius, from the centre to its edge.
+
+29
+00:02:23,090 --> 00:02:31,040
+The crust is so thin that its bar is almost invisible: on average about 35 kilometres under the continents.
+
+30
+00:02:31,090 --> 00:02:34,930
+The mantle is nearly 3000 kilometres thick.
+
+31
+00:02:34,980 --> 00:02:50,390
+Pause and decide: which layer is the thickest, and why is the crust sometimes compared to the skin of an apple?
