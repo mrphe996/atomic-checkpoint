@@ -1,91 +1,111 @@
 1
-00:00:07,800 --> 00:00:13,960
-The energy in food is measured in kilojoules or kilocalories, and it's shown on food labels.
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
 
 2
-00:00:14,010 --> 00:00:24,980
-To keep a healthy body mass, we need to balance the energy we take in from food with the energy we use in activity and body processes.
+00:00:01,690 --> 00:00:02,610
+Stage 8 Science.
 
 3
-00:00:25,030 --> 00:00:33,220
-Take in more than you use, and the extra is stored as fat.
+00:00:02,660 --> 00:00:04,300
+Lesson 1.2: A balanced diet.
 
 4
-00:00:33,270 --> 00:00:35,640
-But not everyone needs the same amount.
+00:00:04,350 --> 00:00:12,340
+In this lesson, you will learn to balance energy in and energy out, describe a balanced diet and explain the effects of malnutrition.
 
 5
-00:00:35,690 --> 00:00:41,600
-Energy needs depend on age, sex, how active you are, and individual differences.
+00:00:12,390 --> 00:00:22,890
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:41,650 --> 00:00:53,270
-Growing children need plenty of calcium and protein for bones and muscles, while older adults may need more vitamin D and fibre.
+00:00:22,940 --> 00:00:29,090
+The energy in food is measured in kilojoules or kilocalories, and it's shown on food labels.
 
 7
-00:00:53,320 --> 00:00:59,410
-A balanced diet contains a variety of foods, giving us all the nutrients we need.
+00:00:29,140 --> 00:00:40,120
+To keep a healthy body mass, we need to balance the energy we take in from food with the energy we use in activity and body processes.
 
 8
-00:00:59,460 --> 00:01:04,570
-Healthy eating plates show that half of our plate should be fruit and vegetables.
+00:00:40,170 --> 00:00:48,350
+Take in more than you use, and the extra is stored as fat.
 
 9
-00:01:04,620 --> 00:01:11,790
-A quarter should be starchy foods, especially wholegrain ones, which also give us fibre, and a quarter should be protein.
+00:00:48,400 --> 00:00:50,770
+But not everyone needs the same amount.
 
 10
-00:01:11,840 --> 00:01:21,330
-Choose healthier oils, drink water rather than sugary drinks, and stay active.
+00:00:50,820 --> 00:00:56,740
+Energy needs depend on age, sex, how active you are, and individual differences.
 
 11
-00:01:21,380 --> 00:01:26,880
-Malnutrition means not getting the right amounts of nutrients, either too little or too much.
+00:00:56,790 --> 00:01:08,400
+Growing children need plenty of calcium and protein for bones and muscles, while older adults may need more vitamin D and fibre.
 
 12
-00:01:26,930 --> 00:01:31,140
-A severe lack of protein causes a disease called kwashiorkor.
+00:01:08,450 --> 00:01:14,550
+A balanced diet contains a variety of foods, giving us all the nutrients we need.
 
 13
-00:01:31,190 --> 00:01:34,870
-Taking in much more energy than we use,
+00:01:14,600 --> 00:01:19,710
+Healthy eating plates show that half of our plate should be fruit and vegetables.
 
 14
-00:01:34,920 --> 00:01:41,480
-over a long time, can lead to obesity, which raises the risk of heart disease, high blood pressure and a type of diabetes.
+00:01:19,760 --> 00:01:26,920
+A quarter should be starchy foods, especially wholegrain ones, which also give us fibre, and a quarter should be protein.
 
 15
-00:01:41,530 --> 00:01:49,030
-Eating too little leaves the body weak and tired.
+00:01:26,970 --> 00:01:36,470
+Choose healthier oils, drink water rather than sugary drinks, and stay active.
 
 16
-00:01:49,080 --> 00:01:51,480
-A balanced lunch gives a mix of nutrients.
+00:01:36,520 --> 00:01:42,020
+Malnutrition means not getting the right amounts of nutrients, either too little or too much.
 
 17
-00:01:51,530 --> 00:01:54,580
-Here is one lunch box, item by item.
+00:01:42,070 --> 00:01:46,280
+A severe lack of protein causes a disease called kwashiorkor.
 
 18
-00:01:54,630 --> 00:01:59,880
-A wholegrain sandwich gives starch for energy, and fibre to keep the gut healthy.
+00:01:46,330 --> 00:01:50,000
+Taking in much more energy than we use,
 
 19
-00:01:59,930 --> 00:02:05,710
-The egg filling gives protein, which the body uses for growth and to repair cells.
+00:01:50,050 --> 00:01:56,610
+over a long time, can lead to obesity, which raises the risk of heart disease, high blood pressure and a type of diabetes.
 
 20
-00:02:05,760 --> 00:02:11,720
-Carrot sticks give vitamin A, and an orange gives vitamin C, plus minerals and fibre.
+00:01:56,660 --> 00:02:04,170
+Eating too little leaves the body weak and tired.
 
 21
-00:02:11,770 --> 00:02:21,510
-A bottle of water instead of a sugary drink keeps you hydrated without extra sugar.
+00:02:04,220 --> 00:02:06,620
+A balanced lunch gives a mix of nutrients.
 
 22
-00:02:21,560 --> 00:02:25,860
-Pause and decide: a friend's lunch is crisps, chocolate and a fizzy drink.
+00:02:06,670 --> 00:02:09,710
+Here is one lunch box, item by item.
 
 23
-00:02:25,910 --> 00:02:36,510
+00:02:09,760 --> 00:02:15,020
+A wholegrain sandwich gives starch for energy, and fibre to keep the gut healthy.
+
+24
+00:02:15,070 --> 00:02:20,850
+The egg filling gives protein, which the body uses for growth and to repair cells.
+
+25
+00:02:20,900 --> 00:02:26,860
+Carrot sticks give vitamin A, and an orange gives vitamin C, plus minerals and fibre.
+
+26
+00:02:26,910 --> 00:02:36,640
+A bottle of water instead of a sugary drink keeps you hydrated without extra sugar.
+
+27
+00:02:36,690 --> 00:02:41,000
+Pause and decide: a friend's lunch is crisps, chocolate and a fizzy drink.
+
+28
+00:02:41,050 --> 00:02:51,630
 Which nutrients are missing?
