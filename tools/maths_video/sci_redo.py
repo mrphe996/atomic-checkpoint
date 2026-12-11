@@ -43,7 +43,7 @@ def main_release(stage, unit, msg):
     unit's new media files; production's other files stay as they are"""
     env = dict(os.environ, GIT_INDEX_FILE="/tmp/main_release.idx")
     g = lambda *a: subprocess.run(["git", *a], cwd=ROOT, env=env, check=True, capture_output=True, text=True).stdout.strip()
-    run("git", "fetch", "-q", "origin", "main")
+    run("git", "fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")   # this clone has no fetch refspec
     g("read-tree", "origin/main")
     put = lambda path, data: g("update-index", "--add", "--cacheinfo", "100644," + subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=ROOT, input=data, capture_output=True, check=True).stdout.decode().strip() + "," + path)
     lesson = f"web/content/stage{stage}-unit{unit:02d}.json"
