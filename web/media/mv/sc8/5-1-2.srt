@@ -1,127 +1,143 @@
 1
-00:00:00,600 --> 00:00:07,750
-Welcome to Unit 5: Mixtures and Solubility.
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
 
 2
-00:00:07,800 --> 00:00:10,790
-Orange juice, oatmeal and smoothies are all mixtures.
+00:00:01,690 --> 00:00:02,610
+Stage 8 Science.
 
 3
-00:00:10,840 --> 00:00:15,980
-Stir sugar into tea, and it dissolves, until the tea can't hold any more.
+00:00:02,660 --> 00:00:05,100
+Lesson 5.1: Pure substances and mixtures.
 
 4
-00:00:16,030 --> 00:00:23,690
-In this unit, we'll explore pure substances, mixtures, how to separate them, and how things dissolve.
+00:00:05,150 --> 00:00:14,150
+In this lesson, you will learn to classify matter as elements, compounds and homogeneous or heterogeneous mixtures, and name the parts of a solution.
 
 5
-00:00:23,740 --> 00:00:29,870
-Everything around us is matter, and it can be sorted into pure substances and mixtures.
+00:00:14,200 --> 00:00:24,740
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:29,920 --> 00:00:32,800
-Pure substances are either elements or compounds.
+00:00:24,790 --> 00:00:27,780
+Orange juice, oatmeal and smoothies are all mixtures.
 
 7
-00:00:32,850 --> 00:00:37,240
-An element, like gold or neon, can't be broken down by chemical reactions.
+00:00:27,830 --> 00:00:32,970
+Stir sugar into tea, and it dissolves, until the tea can't hold any more.
 
 8
-00:00:37,290 --> 00:00:39,980
-There are 118 known elements.
+00:00:33,020 --> 00:00:40,680
+In this unit, we'll explore pure substances, mixtures, how to separate them, and how things dissolve.
 
 9
-00:00:40,030 --> 00:00:45,750
-A compound forms when elements join chemically in a fixed ratio, like water, H2O, or salt, NaCl.
+00:00:40,730 --> 00:00:46,860
+Everything around us is matter, and it can be sorted into pure substances and mixtures.
 
 10
-00:00:45,800 --> 00:00:55,630
-Its properties are different from its elements, and it can only be separated by chemical methods.
+00:00:46,910 --> 00:00:49,790
+Pure substances are either elements or compounds.
 
 11
-00:00:55,680 --> 00:01:03,290
-A mixture contains substances that are not chemically joined, in any proportions, so they can be separated by physical methods.
+00:00:49,840 --> 00:00:54,230
+An element, like gold or neon, can't be broken down by chemical reactions.
 
 12
-00:01:03,340 --> 00:01:08,100
-Mixtures are either homogeneous or heterogeneous.
+00:00:54,280 --> 00:00:56,970
+There are 118 known elements.
 
 13
-00:01:08,150 --> 00:01:14,430
-In a heterogeneous mixture, 'hetero' means different: the parts are not evenly spread, and you can see them.
+00:00:57,020 --> 00:01:02,740
+A compound forms when elements join chemically in a fixed ratio, like water, H2O, or salt, NaCl.
 
 14
-00:01:14,480 --> 00:01:18,830
-Soil, sand and water, and oil and water are heterogeneous.
+00:01:02,790 --> 00:01:12,620
+Its properties are different from its elements, and it can only be separated by chemical methods.
 
 15
-00:01:18,880 --> 00:01:25,860
-In a homogeneous mixture, 'homo' means the same: the parts are evenly spread, in one state, and you can't tell them apart.
+00:01:12,670 --> 00:01:20,280
+A mixture contains substances that are not chemically joined, in any proportions, so they can be separated by physical methods.
 
 16
-00:01:25,910 --> 00:01:32,330
-Salt water, air and steel are homogeneous.
+00:01:20,330 --> 00:01:25,090
+Mixtures are either homogeneous or heterogeneous.
 
 17
-00:01:32,380 --> 00:01:34,450
-A solution is a homogeneous mixture.
+00:01:25,140 --> 00:01:31,420
+In a heterogeneous mixture, 'hetero' means different: the parts are not evenly spread, and you can see them.
 
 18
-00:01:34,500 --> 00:01:37,750
-The substance that dissolves, like sugar, is the solute.
+00:01:31,470 --> 00:01:35,810
+Soil, sand and water, and oil and water are heterogeneous.
 
 19
-00:01:37,800 --> 00:01:46,600
-The substance that does the dissolving, like water, is the solvent.
+00:01:35,860 --> 00:01:42,850
+In a homogeneous mixture, 'homo' means the same: the parts are evenly spread, in one state, and you can't tell them apart.
 
 20
-00:01:46,650 --> 00:01:50,220
-A pure substance contains only one type of atom or molecule.
+00:01:42,900 --> 00:01:49,320
+Salt water, air and steel are homogeneous.
 
 21
-00:01:50,270 --> 00:01:58,480
-Mixtures aren't pure, but we can describe the purity of one part: how much of it there is compared to the whole mixture.
+00:01:49,370 --> 00:01:51,440
+A solution is a homogeneous mixture.
 
 22
-00:01:58,530 --> 00:02:05,760
-Bottled water often contains added minerals, so it isn't 100 percent pure water, but it's still safe to drink.
+00:01:51,490 --> 00:01:54,740
+The substance that dissolves, like sugar, is the solute.
 
 23
-00:02:05,810 --> 00:02:15,440
-We calculate percentage purity like this: the mass of the pure substance, divided by the total mass of the mixture, times 100.
+00:01:54,790 --> 00:02:03,580
+The substance that does the dissolving, like water, is the solvent.
 
 24
-00:02:15,490 --> 00:02:20,090
-A bronze coin has a mass of 75 grams, and 62 grams of it is copper.
+00:02:03,630 --> 00:02:07,210
+A pure substance contains only one type of atom or molecule.
 
 25
-00:02:20,140 --> 00:02:28,160
-62 divided by 75, times 100, is about 82.7 percent copper.
+00:02:07,260 --> 00:02:15,470
+Mixtures aren't pure, but we can describe the purity of one part: how much of it there is compared to the whole mixture.
 
 26
-00:02:28,210 --> 00:02:41,890
-Purity matters: medicines need exactly the right amount of active ingredient, and dental implants use very pure metals to avoid allergic reactions.
+00:02:15,520 --> 00:02:22,750
+Bottled water often contains added minerals, so it isn't 100 percent pure water, but it's still safe to drink.
 
 27
-00:02:41,940 --> 00:02:44,770
-Jewellers describe the purity of gold in carats.
+00:02:22,800 --> 00:02:32,430
+We calculate percentage purity like this: the mass of the pure substance, divided by the total mass of the mixture, times 100.
 
 28
-00:02:44,820 --> 00:02:48,890
-Here is the percentage of gold in four common types.
+00:02:32,480 --> 00:02:37,080
+A bronze coin has a mass of 75 grams, and 62 grams of it is copper.
 
 29
-00:02:48,940 --> 00:02:53,950
-24 carat gold is almost pure: 99.9 percent gold.
+00:02:37,130 --> 00:02:45,150
+62 divided by 75, times 100, is about 82.7 percent copper.
 
 30
-00:02:54,000 --> 00:03:03,210
-18 carat gold is only 75 percent gold; the rest is other metals such as copper or silver.
+00:02:45,200 --> 00:02:58,880
+Purity matters: medicines need exactly the right amount of active ingredient, and dental implants use very pure metals to avoid allergic reactions.
 
 31
-00:03:03,260 --> 00:03:07,200
-Pause and decide: a ring of 18 carat gold has a mass of 8 grams.
+00:02:58,930 --> 00:03:01,760
+Jewellers describe the purity of gold in carats.
 
 32
-00:03:07,250 --> 00:03:18,310
+00:03:01,810 --> 00:03:05,880
+Here is the percentage of gold in four common types.
+
+33
+00:03:05,930 --> 00:03:10,940
+24 carat gold is almost pure: 99.9 percent gold.
+
+34
+00:03:10,990 --> 00:03:20,200
+18 carat gold is only 75 percent gold; the rest is other metals such as copper or silver.
+
+35
+00:03:20,250 --> 00:03:24,190
+Pause and decide: a ring of 18 carat gold has a mass of 8 grams.
+
+36
+00:03:24,240 --> 00:03:35,310
 What mass of gold does it contain?

@@ -410052,549 +410052,605 @@
    "oldvoice": true
   },
   "5.1": {
-   "src": "media/mv/sc8/5-1-2.mp4?v=8711309",
+   "src": "media/mv/sc8/5-1-2.mp4?v=9165990",
    "poster": "media/mv/sc8/5-1-2_poster.jpg",
    "srt": "media/mv/sc8/5-1-2.srt",
-   "dur": 198.36,
+   "dur": 215.36,
    "captions": [
     [
      0.6,
-     "Welcome to Unit 5: Mixtures and Solubility."
+     "Welcome to Camday."
     ],
     [
-     7.8,
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 5.1: Pure substances and mixtures."
+    ],
+    [
+     5.15,
+     "In this lesson, you will learn to classify matter as elements, compounds and homogeneous or heterogeneous mixtures, and name the parts of a solution."
+    ],
+    [
+     14.2,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.79,
      "Orange juice, oatmeal and smoothies are all mixtures."
     ],
     [
-     10.84,
+     27.83,
      "Stir sugar into tea, and it dissolves, until the tea can't hold any more."
     ],
     [
-     16.03,
+     33.02,
      "In this unit, we'll explore pure substances, mixtures, how to separate them, and how things dissolve."
     ],
     [
-     23.74,
+     40.73,
      "Everything around us is matter, and it can be sorted into pure substances and mixtures."
     ],
     [
-     29.92,
+     46.91,
      "Pure substances are either elements or compounds."
     ],
     [
-     32.85,
+     49.84,
      "An element, like gold or neon, can't be broken down by chemical reactions."
     ],
     [
-     37.29,
+     54.28,
      "There are 118 known elements."
     ],
     [
-     40.03,
+     57.02,
      "A compound forms when elements join chemically in a fixed ratio, like water, H2O, or salt, NaCl."
     ],
     [
-     45.8,
+     62.79,
      "Its properties are different from its elements, and it can only be separated by chemical methods."
     ],
     [
-     55.68,
+     72.67,
      "A mixture contains substances that are not chemically joined, in any proportions, so they can be separated by physical methods."
     ],
     [
-     63.34,
+     80.33,
      "Mixtures are either homogeneous or heterogeneous."
     ],
     [
-     68.15,
+     85.14,
      "In a heterogeneous mixture, 'hetero' means different: the parts are not evenly spread, and you can see them."
     ],
     [
-     74.48,
+     91.47,
      "Soil, sand and water, and oil and water are heterogeneous."
     ],
     [
-     78.88,
+     95.86,
      "In a homogeneous mixture, 'homo' means the same: the parts are evenly spread, in one state, and you can't tell them apart."
     ],
     [
-     85.91,
+     102.9,
      "Salt water, air and steel are homogeneous."
     ],
     [
-     92.38,
+     109.37,
      "A solution is a homogeneous mixture."
     ],
     [
-     94.5,
+     111.49,
      "The substance that dissolves, like sugar, is the solute."
     ],
     [
-     97.8,
+     114.79,
      "The substance that does the dissolving, like water, is the solvent."
     ],
     [
-     106.65,
+     123.63,
      "A pure substance contains only one type of atom or molecule."
     ],
     [
-     110.27,
+     127.26,
      "Mixtures aren't pure, but we can describe the purity of one part: how much of it there is compared to the whole mixture."
     ],
     [
-     118.53,
+     135.52,
      "Bottled water often contains added minerals, so it isn't 100 percent pure water, but it's still safe to drink."
     ],
     [
-     125.81,
+     142.8,
      "We calculate percentage purity like this: the mass of the pure substance, divided by the total mass of the mixture, times 100."
     ],
     [
-     135.49,
+     152.48,
      "A bronze coin has a mass of 75 grams, and 62 grams of it is copper."
     ],
     [
-     140.14,
+     157.13,
      "62 divided by 75, times 100, is about 82.7 percent copper."
     ],
     [
-     148.21,
+     165.2,
      "Purity matters: medicines need exactly the right amount of active ingredient, and dental implants use very pure metals to avoid allergic reactions."
     ],
     [
-     161.94,
+     178.93,
      "Jewellers describe the purity of gold in carats."
     ],
     [
-     164.82,
+     181.81,
      "Here is the percentage of gold in four common types."
     ],
     [
-     168.94,
+     185.93,
      "24 carat gold is almost pure: 99.9 percent gold."
     ],
     [
-     174.0,
+     190.99,
      "18 carat gold is only 75 percent gold; the rest is other metals such as copper or silver."
     ],
     [
-     183.26,
+     200.25,
      "Pause and decide: a ring of 18 carat gold has a mass of 8 grams."
     ],
     [
-     187.25,
+     204.24,
      "What mass of gold does it contain?"
     ]
    ],
    "times": {
-    "s8u05v1k1": 54.18,
-    "s8u05v1k2": 90.88,
-    "s8u05v1k3": 104.3,
-    "s8u05v1k4": 146.71,
-    "s8u05v1k5": 159.59,
-    "s8u05v1k6": 181.76,
-    "s8u05v1k7": 191.92
+    "s8u05v1k1": 71.17,
+    "s8u05v1k2": 107.87,
+    "s8u05v1k3": 121.28,
+    "s8u05v1k4": 163.7,
+    "s8u05v1k5": 176.58,
+    "s8u05v1k6": 198.75,
+    "s8u05v1k7": 208.91
    },
    "chapters": [
     [
-     7.55,
+     24.54,
      "Mixtures all around us"
     ],
     [
-     23.49,
+     40.48,
      "Pure substances and mixtures"
     ],
     [
-     67.9,
+     84.89,
      "Homogeneous or heterogeneous?"
     ],
     [
-     106.39,
+     123.39,
      "Purity"
     ],
     [
-     161.69,
+     178.68,
      "Real data: gold carats"
     ]
    ],
    "rev": {
-    "s8u05v1k1": 23.49,
-    "s8u05v1k2": 67.9,
-    "s8u05v1k3": 67.9,
-    "s8u05v1k4": 106.39,
-    "s8u05v1k5": 106.39,
-    "s8u05v1k6": 161.69,
-    "s8u05v1k7": 161.69
+    "s8u05v1k1": 40.48,
+    "s8u05v1k2": 84.89,
+    "s8u05v1k3": 84.89,
+    "s8u05v1k4": 123.39,
+    "s8u05v1k5": 123.39,
+    "s8u05v1k6": 178.68,
+    "s8u05v1k7": 178.68
    },
    "up": true,
    "burned": true,
    "oldvoice": true
   },
   "5.2": {
-   "src": "media/mv/sc8/5-2-2.mp4?v=7693440",
+   "src": "media/mv/sc8/5-2-2.mp4?v=8264359",
    "poster": "media/mv/sc8/5-2-2_poster.jpg",
    "srt": "media/mv/sc8/5-2-2.srt",
-   "dur": 173.8,
+   "dur": 189.55,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 5.2: Separating mixtures."
+    ],
+    [
+     4.6,
+     "In this lesson, you will learn to choose a method to separate a mixture, and use paper chromatography to separate and identify substances."
+    ],
+    [
+     12.97,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.55,
      "Because mixtures aren't chemically joined, we can separate them physically."
     ],
     [
-     12.67,
+     28.43,
      "Handpicking removes large pieces by hand or with forceps."
     ],
     [
-     17.4,
+     33.15,
      "Sieving separates large particles from small ones: the small ones fall through."
     ],
     [
-     22.78,
+     38.54,
      "Filtration separates an insoluble solid from a liquid."
     ],
     [
-     26.04,
+     41.8,
      "The liquid passes through filter paper and is collected as the filtrate, while the solid stays behind as the residue."
     ],
     [
-     37.16,
+     52.92,
      "Evaporation separates a dissolved solute from a solution."
     ],
     [
-     40.54,
+     56.29,
      "Heat it, the solvent evaporates, and the solute is left behind, like salt from salt water."
     ],
     [
-     46.87,
+     62.62,
      "Distillation collects the solvent."
     ],
     [
-     48.91,
+     64.66,
      "The mixture is heated; the substance with the lowest boiling point evaporates first, then cools and condenses back into a liquid, called the distillate."
     ],
     [
-     58.02,
+     73.78,
      "This can turn salt water into pure water."
     ],
     [
-     68.43,
+     84.19,
      "A dot of black felt-tip ink is put on a pencil line near the bottom of a strip of paper."
     ],
     [
-     73.23,
+     88.98,
      "The bottom edge stands in water."
     ],
     [
-     74.98,
+     90.73,
      "Predict: will the ink stay as one black spot as the water soaks up the paper?"
     ],
     [
-     80.17,
+     95.93,
      "Pause and decide."
     ],
     [
-     85.58,
+     101.33,
      "Watch."
     ],
     [
-     85.93,
+     101.68,
      "The water soaks slowly up the paper, past the ink spot."
     ],
     [
-     90.14,
+     105.89,
      "The black ink separates into three coloured spots at different heights: yellow at the top, then red, then blue."
     ],
     [
-     97.65,
+     113.41,
      "Explain what you saw."
     ],
     [
-     98.89,
+     114.65,
      "Black ink is a mixture of dyes."
     ],
     [
-     100.72,
+     116.47,
      "Each dye dissolves in the water, but travels up the paper at a different speed, so the dyes separate."
     ],
     [
-     106.68,
+     122.43,
      "The yellow dye moved furthest."
     ],
     [
-     108.45,
+     124.2,
      "This method is paper chromatography."
     ],
     [
-     110.58,
+     126.33,
      "A pure substance would give only one spot."
     ],
     [
-     113.05,
+     128.81,
      "Pause and explain it in your own words."
     ],
     [
-     120.26,
+     136.01,
      "Chromatography separates substances that dissolve in the same solvent, like the dyes in ink."
     ],
     [
-     125.63,
+     141.38,
      "Draw a pencil line near the bottom of special paper, add a dot of ink, and dip the end in a solvent such as water or alcohol, keeping the line above the solvent."
     ],
     [
-     136.04,
+     151.79,
      "As the solvent soaks up the paper, it carries the dyes with it."
     ],
     [
-     139.51,
+     155.27,
      "Each dye travels at a different speed, so they separate into spots."
     ],
     [
-     143.21,
+     158.96,
      "The result is called a chromatogram."
     ],
     [
-     149.24,
+     165.0,
      "This brown ink contains three dyes: blue, red and yellow."
     ],
     [
-     153.3,
+     169.06,
      "A pure substance gives just one spot, like this red ink."
     ],
     [
-     161.34,
+     177.09,
      "Chromatography is used to check the nutritional value of food, measure blood glucose, and test water for pollution."
     ]
    ],
    "times": {
-    "s8u05v2k1": 35.66,
-    "s8u05v2k2": 63.03,
-    "s8u05v2k3": 66.08,
-    "s8u05v2k4": 84.08,
-    "s8u05v2k5": 117.91,
-    "s8u05v2k6": 147.74,
-    "s8u05v2k7": 159.84
+    "s8u05v2k1": 51.42,
+    "s8u05v2k2": 78.79,
+    "s8u05v2k3": 81.84,
+    "s8u05v2k4": 99.83,
+    "s8u05v2k5": 133.66,
+    "s8u05v2k6": 163.5,
+    "s8u05v2k7": 175.59
    },
    "chapters": [
     [
-     7.55,
+     23.3,
      "Separating mixtures"
     ],
     [
-     68.18,
+     83.94,
      "Predict, watch, explain: black ink"
     ],
     [
-     120.0,
+     135.76,
      "Chromatography"
     ]
    ],
    "rev": {
-    "s8u05v2k1": 7.55,
-    "s8u05v2k2": 7.55,
-    "s8u05v2k3": 7.55,
-    "s8u05v2k4": 68.18,
-    "s8u05v2k5": 68.18,
-    "s8u05v2k6": 120.0,
-    "s8u05v2k7": 120.0
+    "s8u05v2k1": 23.3,
+    "s8u05v2k2": 23.3,
+    "s8u05v2k3": 23.3,
+    "s8u05v2k4": 83.94,
+    "s8u05v2k5": 83.94,
+    "s8u05v2k6": 135.76,
+    "s8u05v2k7": 135.76
    },
    "up": true,
    "burned": true,
    "oldvoice": true
   },
   "5.3": {
-   "src": "media/mv/sc8/5-3-2.mp4?v=8597102",
+   "src": "media/mv/sc8/5-3-2.mp4?v=9053199",
    "poster": "media/mv/sc8/5-3-2_poster.jpg",
    "srt": "media/mv/sc8/5-3-2.srt",
-   "dur": 202.0,
+   "dur": 217.48,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 8 Science."
+    ],
+    [
+     2.68,
+     "Lesson 5.3: Solutions."
+    ],
+    [
+     4.03,
+     "In this lesson, you will learn to calculate concentration, describe saturated solutions and explain how solubility changes with temperature."
+    ],
+    [
+     12.61,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.28,
      "Solutions are everywhere: lemonade, rubbing alcohol and the saline used in hospitals."
     ],
     [
-     12.89,
+     28.37,
      "Concentration tells us how much solute is dissolved in a given amount of solvent."
     ],
     [
-     18.74,
+     34.22,
      "More solute particles in the same volume means a higher concentration."
     ],
     [
-     22.74,
+     38.22,
      "Add more sugar to lemonade, and it gets sweeter!"
     ],
     [
-     29.53,
+     45.01,
      "To calculate concentration, divide the mass of the solute by the volume of the solution."
     ],
     [
-     35.38,
+     50.87,
      "5 grams of sugar in 100 cubic centimetres gives 0.05 grams per cubic centimetre."
     ],
     [
-     45.6,
+     61.09,
      "Keep adding sugar to water, and eventually no more will dissolve."
     ],
     [
-     49.49,
+     64.97,
      "The solution is saturated."
     ],
     [
-     51.04,
+     66.52,
      "Before that point, it's unsaturated."
     ],
     [
-     54.19,
+     69.67,
      "A supersaturated solution holds more than it normally can, so it's unstable, and crystals form."
     ],
     [
-     63.83,
+     79.32,
      "Solubility is how much solute can dissolve in a solvent."
     ],
     [
-     67.29,
+     82.77,
      "For most solids, it increases with temperature."
     ],
     [
-     70.19,
+     85.68,
      "At 10 degrees Celsius, one sugar cube might saturate the water, but at 40 degrees, three cubes can dissolve."
     ],
     [
-     76.86,
+     92.34,
      "That's why it's easier to dissolve sugar in hot tea."
     ],
     [
-     84.97,
+     100.46,
      "Here's a graph of solubility against temperature."
     ],
     [
-     87.92,
+     103.4,
      "Different substances have different solubilities, but they all rise as the water gets hotter."
     ],
     [
-     93.52,
+     109.0,
      "When testing this, keep everything the same except the temperature, to make it a fair test."
     ],
     [
-     103.05,
+     118.53,
      "This graph shows the maximum mass of potassium nitrate, a salt used in fertilisers, that dissolves in 100 grams of water at different temperatures."
     ],
     [
-     113.3,
+     128.78,
      "At 20 degrees Celsius, only 32 grams dissolve."
     ],
     [
-     116.75,
+     132.23,
      "At 60 degrees, 110 grams dissolve."
     ],
     [
-     119.3,
+     134.78,
      "The curve gets steeper: solubility rises faster and faster as the water gets hotter."
     ],
     [
-     126.61,
+     142.09,
      "Pause and decide: a saturated solution in 100 grams of water at 60 degrees is cooled to 20 degrees."
     ],
     [
-     133.43,
+     148.91,
      "What mass of crystals forms?"
     ],
     [
-     140.26,
+     155.74,
      "Now it is your turn to shine!"
     ],
     [
-     141.95,
+     157.43,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     146.62,
+     162.1,
      "Question 1: Is salt water a homogeneous or heterogeneous mixture?"
     ],
     [
-     150.57,
+     166.05,
      "Pause the video now."
     ],
     [
-     155.84,
+     171.32,
      "Answer: Homogeneous, the salt is evenly spread."
     ],
     [
-     159.6,
+     175.08,
      "Question 2: Which method separates tea leaves from tea?"
     ],
     [
-     162.9,
+     178.39,
      "Pause the video now."
     ],
     [
-     168.11,
+     183.59,
      "Answer: Filtration."
     ],
     [
-     170.73,
+     186.21,
      "Question 3: A chromatogram of an ink shows one spot."
     ],
     [
-     173.89,
+     189.37,
      "What does this tell you?"
     ],
     [
-     175.34,
+     190.82,
      "Pause the video now."
     ],
     [
-     180.55,
+     196.04,
      "Answer: The ink is a pure substance."
     ],
     [
-     183.61,
+     199.09,
      "Question 4: Why does more sugar dissolve in hot water than in cold water?"
     ],
     [
-     188.04,
+     203.52,
      "Pause the video now."
     ],
     [
-     193.25,
+     208.73,
      "Answer: Solubility increases with temperature."
     ]
    ],
    "times": {
-    "s8u05v3k1": 28.03,
-    "s8u05v3k2": 43.25,
-    "s8u05v3k3": 62.33,
-    "s8u05v3k4": 82.62,
-    "s8u05v3k5": 101.55,
-    "s8u05v3k6": 137.91,
-    "s8u05v3k7": 154.34
+    "s8u05v3k1": 43.51,
+    "s8u05v3k2": 58.74,
+    "s8u05v3k3": 77.82,
+    "s8u05v3k4": 98.11,
+    "s8u05v3k5": 117.03,
+    "s8u05v3k6": 153.39,
+    "s8u05v3k7": 169.82
    },
    "chapters": [
     [
-     7.55,
+     23.03,
      "Concentration"
     ],
     [
-     45.35,
+     60.84,
      "Saturated solutions and solubility"
     ],
     [
-     84.72,
+     100.2,
      "Real data: potassium nitrate"
     ],
     [
-     140.01,
+     155.49,
      "Your turn to shine"
     ]
    ],
    "rev": {
-    "s8u05v3k1": 7.55,
-    "s8u05v3k2": 7.55,
-    "s8u05v3k3": 45.35,
-    "s8u05v3k4": 45.35,
-    "s8u05v3k5": 84.72,
-    "s8u05v3k6": 84.72,
-    "s8u05v3k7": 140.01
+    "s8u05v3k1": 23.03,
+    "s8u05v3k2": 23.03,
+    "s8u05v3k3": 60.84,
+    "s8u05v3k4": 60.84,
+    "s8u05v3k5": 100.2,
+    "s8u05v3k6": 100.2,
+    "s8u05v3k7": 155.49
    },
    "up": true,
    "burned": true,
