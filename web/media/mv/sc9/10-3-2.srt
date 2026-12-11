@@ -1,55 +1,75 @@
 1
-00:00:07,800 --> 00:00:12,540
-Heat dissipation is thermal energy spreading from a hotter region to a cooler one.
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
 
 2
-00:00:12,590 --> 00:00:20,340
-A freshly baked pie cools as its heat flows into the cooler air.
+00:00:01,700 --> 00:00:02,640
+Stage 9 Science.
 
 3
-00:00:20,390 --> 00:00:23,660
-An ice pack on an injury absorbs heat from the skin.
+00:00:02,690 --> 00:00:04,480
+Lesson 10.3: Heat dissipation.
 
 4
-00:00:23,710 --> 00:00:34,680
-An open system exchanges both energy and matter with its surroundings; a closed system exchanges only energy.
+00:00:04,530 --> 00:00:11,720
+In this lesson, you will learn to describe heat dissipation from hotter to cooler regions and how insulation slows it.
 
 5
-00:00:34,730 --> 00:00:44,020
-Insulation, as in a vacuum flask, slows the flow of heat, keeping drinks hot or cold for longer.
+00:00:11,770 --> 00:00:22,410
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:44,070 --> 00:00:45,670
-Nature uses dissipation too.
+00:00:22,460 --> 00:00:27,200
+Heat dissipation is thermal energy spreading from a hotter region to a cooler one.
 
 7
-00:00:45,720 --> 00:00:50,860
-An African elephant's huge, thin ears give a large surface area, so blood cools quickly.
+00:00:27,250 --> 00:00:34,990
+A freshly baked pie cools as its heat flows into the cooler air.
 
 8
-00:00:50,910 --> 00:01:00,300
-And phones and laptops are designed to dissipate heat so they don't overheat.
+00:00:35,040 --> 00:00:38,320
+An ice pack on an injury absorbs heat from the skin.
 
 9
-00:01:00,350 --> 00:01:04,980
-A cup of freshly made tea is left on a table in a room at 22 degrees Celsius.
+00:00:38,370 --> 00:00:49,340
+An open system exchanges both energy and matter with its surroundings; a closed system exchanges only energy.
 
 10
-00:01:05,030 --> 00:01:08,780
-Its temperature is measured every few minutes.
+00:00:49,390 --> 00:00:58,670
+Insulation, as in a vacuum flask, slows the flow of heat, keeping drinks hot or cold for longer.
 
 11
-00:01:08,830 --> 00:01:12,550
-In the first five minutes the tea cools by 16 degrees.
+00:00:58,720 --> 00:01:00,330
+Nature uses dissipation too.
 
 12
-00:01:12,600 --> 00:01:20,300
-Between 30 and 40 minutes it cools by only 5 degrees.
+00:01:00,380 --> 00:01:05,510
+An African elephant's huge, thin ears give a large surface area, so blood cools quickly.
 
 13
-00:01:20,350 --> 00:01:28,420
-The curve gets less steep as the tea gets closer to room temperature.
+00:01:05,560 --> 00:01:14,950
+And phones and laptops are designed to dissipate heat so they don't overheat.
 
 14
-00:01:28,470 --> 00:01:43,950
+00:01:15,000 --> 00:01:19,640
+A cup of freshly made tea is left on a table in a room at 22 degrees Celsius.
+
+15
+00:01:19,690 --> 00:01:23,430
+Its temperature is measured every few minutes.
+
+16
+00:01:23,480 --> 00:01:27,200
+In the first five minutes the tea cools by 16 degrees.
+
+17
+00:01:27,250 --> 00:01:34,960
+Between 30 and 40 minutes it cools by only 5 degrees.
+
+18
+00:01:35,010 --> 00:01:43,080
+The curve gets less steep as the tea gets closer to room temperature.
+
+19
+00:01:43,130 --> 00:01:58,590
 Pause and decide: why does the tea cool more slowly as time goes on, and what temperature will it finally reach?

@@ -1,75 +1,95 @@
 1
-00:00:07,800 --> 00:00:12,930
-Even below boiling point, the fastest particles near a liquid's surface escape as vapour.
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
 
 2
-00:00:12,980 --> 00:00:22,150
-The particles left behind have less energy on average, so the liquid's temperature drops.
+00:00:01,700 --> 00:00:02,630
+Stage 9 Science.
 
 3
-00:00:22,200 --> 00:00:28,140
-This is cooling by evaporation.
+00:00:02,680 --> 00:00:04,840
+Lesson 10.5: Cooling by evaporation.
 
 4
-00:00:28,190 --> 00:00:36,930
-That's why sweating cools you down: evaporating sweat carries heat away from your skin.
+00:00:04,890 --> 00:00:12,000
+In this lesson, you will learn to explain cooling by evaporation and the factors that affect the rate of evaporation.
 
 5
-00:00:36,980 --> 00:00:50,690
-Evaporation is faster at higher temperatures, in wind, in dry air, and with a larger surface area.
+00:00:12,050 --> 00:00:22,680
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:50,740 --> 00:00:52,370
-Now it is your turn to shine!
+00:00:22,730 --> 00:00:27,850
+Even below boiling point, the fastest particles near a liquid's surface escape as vapour.
 
 7
-00:00:52,420 --> 00:00:57,020
-Pause the video after each question and try to answer it first.
+00:00:27,900 --> 00:00:37,080
+The particles left behind have less energy on average, so the liquid's temperature drops.
 
 8
-00:00:57,070 --> 00:01:00,500
-Question 1: What is the difference between heat and temperature?
+00:00:37,130 --> 00:00:43,070
+This is cooling by evaporation.
 
 9
-00:01:00,550 --> 00:01:05,590
-Pause the video now.
+00:00:43,120 --> 00:00:51,850
+That's why sweating cools you down: evaporating sweat carries heat away from your skin.
 
 10
-00:01:05,640 --> 00:01:10,880
-Answer: Heat is energy transferred; temperature is average kinetic energy.
+00:00:51,900 --> 00:01:05,610
+Evaporation is faster at higher temperatures, in wind, in dry air, and with a larger surface area.
 
 11
-00:01:10,930 --> 00:01:13,770
-Question 2: Can energy be created or destroyed?
+00:01:05,660 --> 00:01:07,290
+Now it is your turn to shine!
 
 12
-00:01:13,820 --> 00:01:19,000
-Pause the video now.
+00:01:07,340 --> 00:01:11,950
+Pause the video after each question and try to answer it first.
 
 13
-00:01:19,050 --> 00:01:22,270
-Answer: No, it can only be transferred.
+00:01:12,000 --> 00:01:15,430
+Question 1: What is the difference between heat and temperature?
 
 14
-00:01:22,320 --> 00:01:25,780
-Question 3: How does heat travel from the Sun to the Earth?
+00:01:15,480 --> 00:01:20,510
+Pause the video now.
 
 15
-00:01:25,830 --> 00:01:31,020
-Pause the video now.
+00:01:20,560 --> 00:01:25,810
+Answer: Heat is energy transferred; temperature is average kinetic energy.
 
 16
-00:01:31,070 --> 00:01:33,650
-Answer: By radiation.
+00:01:25,860 --> 00:01:28,700
+Question 2: Can energy be created or destroyed?
 
 17
-00:01:33,700 --> 00:01:36,400
-Question 4: Why does sweating cool you down?
-
-18
-00:01:36,450 --> 00:01:41,700
+00:01:28,750 --> 00:01:33,930
 Pause the video now.
 
+18
+00:01:33,980 --> 00:01:37,190
+Answer: No, it can only be transferred.
+
 19
-00:01:41,750 --> 00:01:51,750
+00:01:37,240 --> 00:01:40,700
+Question 3: How does heat travel from the Sun to the Earth?
+
+20
+00:01:40,750 --> 00:01:45,940
+Pause the video now.
+
+21
+00:01:45,990 --> 00:01:48,580
+Answer: By radiation.
+
+22
+00:01:48,630 --> 00:01:51,320
+Question 4: Why does sweating cool you down?
+
+23
+00:01:51,370 --> 00:01:56,620
+Pause the video now.
+
+24
+00:01:56,670 --> 00:02:06,670
 Answer: The fastest particles evaporate, leaving cooler sweat behind.

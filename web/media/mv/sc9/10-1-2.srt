@@ -1,47 +1,67 @@
 1
-00:00:07,800 --> 00:00:11,080
-Welcome to Unit 10: Transfer of Thermal Energy.
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
 
 2
-00:00:11,130 --> 00:00:18,950
-The Sun is our planet's main source of thermal energy: the energy of moving, vibrating particles.
+00:00:01,710 --> 00:00:02,640
+Stage 9 Science.
 
 3
-00:00:19,000 --> 00:00:30,230
-Understanding how it moves explains why we feel hot or cold, how we keep homes comfortable, and how many gadgets work.
+00:00:02,690 --> 00:00:04,720
+Lesson 10.1: Heat and temperature.
 
 4
-00:00:30,280 --> 00:00:35,600
-Thermal energy is the total kinetic and potential energy of all the particles in something.
+00:00:04,770 --> 00:00:13,440
+In this lesson, you will learn to distinguish between heat (thermal energy transferred) and temperature (average kinetic energy of particles).
 
 5
-00:00:35,650 --> 00:00:47,740
-A bathtub and a cup of water at room temperature feel the same, but the bathtub holds far more thermal energy: it has far more particles.
+00:00:13,490 --> 00:00:24,140
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:47,790 --> 00:00:58,450
-Heat is thermal energy flowing from a hotter object to a cooler one, until both reach the same temperature.
+00:00:24,190 --> 00:00:27,470
+Welcome to Unit 10: Transfer of Thermal Energy.
 
 7
-00:00:58,500 --> 00:00:59,980
-It's measured in joules.
+00:00:27,520 --> 00:00:35,330
+The Sun is our planet's main source of thermal energy: the energy of moving, vibrating particles.
 
 8
-00:01:00,030 --> 00:01:08,560
-In the 1790s, Count Rumford noticed drilling cannons made endless heat,
+00:00:35,380 --> 00:00:46,620
+Understanding how it moves explains why we feel hot or cold, how we keep homes comfortable, and how many gadgets work.
 
 9
-00:01:08,610 --> 00:01:14,640
-showing that heat is a form of energy.
+00:00:46,670 --> 00:00:51,990
+Thermal energy is the total kinetic and potential energy of all the particles in something.
 
 10
-00:01:14,690 --> 00:01:24,380
-Temperature measures how hot or cold something is: the average kinetic energy of its particles.
+00:00:52,040 --> 00:01:04,130
+A bathtub and a cup of water at room temperature feel the same, but the bathtub holds far more thermal energy: it has far more particles.
 
 11
-00:01:24,430 --> 00:01:29,880
-Heat a kettle, and the particles move faster, so the temperature rises until the water boils.
+00:01:04,180 --> 00:01:14,840
+Heat is thermal energy flowing from a hotter object to a cooler one, until both reach the same temperature.
 
 12
-00:01:29,930 --> 00:01:41,950
+00:01:14,890 --> 00:01:16,370
+It's measured in joules.
+
+13
+00:01:16,420 --> 00:01:24,950
+In the 1790s, Count Rumford noticed drilling cannons made endless heat,
+
+14
+00:01:25,000 --> 00:01:31,030
+showing that heat is a form of energy.
+
+15
+00:01:31,080 --> 00:01:40,760
+Temperature measures how hot or cold something is: the average kinetic energy of its particles.
+
+16
+00:01:40,810 --> 00:01:46,260
+Heat a kettle, and the particles move faster, so the temperature rises until the water boils.
+
+17
+00:01:46,310 --> 00:01:58,310
 It's measured in degrees Celsius with a thermometer.
