@@ -3772,8 +3772,19 @@
     clearTimeout(skT); mo.disconnect(); if (skel) { skel.remove(); skel = null; }
     if (seq !== renderSeq) return;
     if (st && !isGuest() && (/^stage-\d+$/.test(r) || ['home', 'bank', 'tests', 'checkpoint', 'final', 'profile', 'board'].includes(r)) && !document.getElementById('stageSwitch') && !m.querySelector('.lockcard#stageSoon')) m.prepend(stageSwitcher());
-    if (r === 'admin') document.title = 'Camday – Admin'; else if (r === 'staff') document.title = 'Camday – Staff'; else document.title = `Camday – Cambridge ${Core.stageLabel()}`;
+    document.title = pageTitle(location.hash.slice(1) || r);
     m.focus({ preventScroll: true }); window.scrollTo(0, 0);
+  }
+  // the browser tab names the page itself; course pages name their own course, not the one last opened
+  const PAGE_TITLES = { welcome: 'Camday – Science, Mathematics and English for Cambridge Stages 1 to 9', pricing: 'Camday – Prices', help: 'Camday – Help',
+    signin: 'Camday – Log in', signup: 'Camday – Sign up', courses: 'Camday – Courses', terms: 'Camday – Terms', privacy: 'Camday – Privacy', 'privacy-kids': 'Camday – Privacy for children',
+    cookies: 'Camday – Cookies', news: 'Camday – News', verify: 'Camday – Check a certificate', admin: 'Camday – Admin', staff: 'Camday – Staff' };
+  function pageTitle(r) {
+    if (PAGE_TITLES[r]) return PAGE_TITLES[r];
+    const g = (r.match(/^(?:stage|checkout)-(\d+)$/) || [])[1];
+    if (g && Core.STAGES.includes(+g)) return `Camday – Cambridge ${Core.stageLabel(+g)}`;
+    if (/^courses-/.test(r)) return PAGE_TITLES.courses;
+    return `Camday – Cambridge ${Core.stageLabel()}`;
   }
   window.addEventListener('hashchange', render);
   if (window.Words) {
