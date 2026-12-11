@@ -1,187 +1,207 @@
 1
-00:00:07,800 --> 00:00:13,840
-Citric acid and baking soda, the ingredients of sherbet, are added to water at 20 degrees Celsius.
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
 
 2
-00:00:13,890 --> 00:00:16,630
-Predict: what will happen to the temperature?
+00:00:01,690 --> 00:00:02,610
+Stage 8 Science.
 
 3
-00:00:16,680 --> 00:00:21,740
-Pause and decide.
+00:00:02,660 --> 00:00:04,540
+Lesson 7.2: Endothermic changes.
 
 4
-00:00:21,790 --> 00:00:22,170
-Watch.
+00:00:04,590 --> 00:00:13,980
+In this lesson, you will learn to identify endothermic reactions from a temperature fall and give examples such as thermal decomposition and photosynthesis.
 
 5
-00:00:22,220 --> 00:00:25,650
-The mixture fizzes as carbon dioxide gas is made.
+00:00:14,030 --> 00:00:24,540
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:25,700 --> 00:00:28,770
-The thermometer falls to 14 degrees Celsius.
+00:00:24,590 --> 00:00:30,630
+Citric acid and baking soda, the ingredients of sherbet, are added to water at 20 degrees Celsius.
 
 7
-00:00:28,820 --> 00:00:31,340
-The beaker feels cold.
+00:00:30,680 --> 00:00:33,420
+Predict: what will happen to the temperature?
 
 8
-00:00:31,390 --> 00:00:32,580
-Explain what you saw.
+00:00:33,470 --> 00:00:38,530
+Pause and decide.
 
 9
-00:00:32,630 --> 00:00:39,160
-This reaction takes in heat from its surroundings, including the water and your hand, so the temperature falls.
+00:00:38,580 --> 00:00:38,960
+Watch.
 
 10
-00:00:39,210 --> 00:00:41,700
-A change that takes in heat is endothermic.
+00:00:39,010 --> 00:00:42,440
+The mixture fizzes as carbon dioxide gas is made.
 
 11
-00:00:41,750 --> 00:00:45,080
-That is why sherbet feels cool and tingly on your tongue.
+00:00:42,490 --> 00:00:45,560
+The thermometer falls to 14 degrees Celsius.
 
 12
-00:00:45,130 --> 00:00:52,290
-Pause and explain it in your own words.
+00:00:45,610 --> 00:00:48,130
+The beaker feels cold.
 
 13
-00:00:52,340 --> 00:00:53,850
-Some reactions take in heat.
+00:00:48,180 --> 00:00:49,370
+Explain what you saw.
 
 14
-00:00:53,900 --> 00:01:00,200
-'Endo' means in, so an endothermic reaction absorbs energy, usually heat, from its surroundings.
+00:00:49,420 --> 00:00:55,950
+This reaction takes in heat from its surroundings, including the water and your hand, so the temperature falls.
 
 15
-00:01:00,250 --> 00:01:03,420
-The temperature falls, and the mixture feels cold.
+00:00:56,000 --> 00:00:58,500
+A change that takes in heat is endothermic.
 
 16
-00:01:03,470 --> 00:01:11,070
-The products end up with more energy than the reactants.
+00:00:58,550 --> 00:01:01,870
+That is why sherbet feels cool and tingly on your tongue.
 
 17
-00:01:11,120 --> 00:01:14,180
-Sherbet powder contains citric acid and baking soda.
+00:01:01,920 --> 00:01:09,080
+Pause and explain it in your own words.
 
 18
-00:01:14,230 --> 00:01:18,770
-Add water, and they react, fizzing and feeling cold: an endothermic reaction!
+00:01:09,130 --> 00:01:10,640
+Some reactions take in heat.
 
 19
-00:01:18,820 --> 00:01:21,740
-You might feel it on your tongue.
+00:01:10,690 --> 00:01:16,990
+'Endo' means in, so an endothermic reaction absorbs energy, usually heat, from its surroundings.
 
 20
-00:01:21,790 --> 00:01:32,380
-Baking bread is endothermic too: the dough absorbs heat from the oven, and reactions change its sugars and proteins, giving bread its colour, texture and flavour.
+00:01:17,040 --> 00:01:20,210
+The temperature falls, and the mixture feels cold.
 
 21
-00:01:32,430 --> 00:01:40,890
-Thermal decomposition is endothermic: heat green copper carbonate, and it breaks down into black copper oxide and carbon dioxide.
+00:01:20,260 --> 00:01:27,870
+The products end up with more energy than the reactants.
 
 22
-00:01:40,940 --> 00:01:52,320
-Photosynthesis is endothermic too: plants take in light energy and store it as chemical energy in glucose.
+00:01:27,920 --> 00:01:30,970
+Sherbet powder contains citric acid and baking soda.
 
 23
-00:01:52,370 --> 00:01:54,500
-Physical changes can be endothermic.
+00:01:31,020 --> 00:01:35,570
+Add water, and they react, fizzing and feeling cold: an endothermic reaction!
 
 24
-00:01:54,550 --> 00:02:00,450
-When ice melts, its particles take in heat, vibrate faster and break free to flow.
+00:01:35,620 --> 00:01:38,540
+You might feel it on your tongue.
 
 25
-00:02:00,500 --> 00:02:05,770
-When a liquid evaporates, its particles gain enough energy to escape as a gas.
+00:01:38,590 --> 00:01:49,180
+Baking bread is endothermic too: the dough absorbs heat from the oven, and reactions change its sugars and proteins, giving bread its colour, texture and flavour.
 
 26
-00:02:05,820 --> 00:02:12,040
-Dissolving some salts, like ammonium chloride, takes in heat, so cold packs for injuries feel icy.
+00:01:49,230 --> 00:01:57,680
+Thermal decomposition is endothermic: heat green copper carbonate, and it breaks down into black copper oxide and carbon dioxide.
 
 27
-00:02:12,090 --> 00:02:22,700
-Hand sanitiser feels cold as it evaporates, and the Sun's heat evaporates seawater in salt ponds.
+00:01:57,730 --> 00:02:09,110
+Photosynthesis is endothermic too: plants take in light energy and store it as chemical energy in glucose.
 
 28
-00:02:22,750 --> 00:02:26,240
-A class measured the final temperature for four changes.
+00:02:09,160 --> 00:02:11,290
+Physical changes can be endothermic.
 
 29
-00:02:26,290 --> 00:02:29,780
-Every one started at 20 degrees Celsius.
+00:02:11,340 --> 00:02:17,240
+When ice melts, its particles take in heat, vibrate faster and break free to flow.
 
 30
-00:02:29,830 --> 00:02:37,460
-Dissolving calcium chloride ended at 38 degrees, and neutralising an acid with an alkali at 27.
+00:02:17,290 --> 00:02:22,560
+When a liquid evaporates, its particles gain enough energy to escape as a gas.
 
 31
-00:02:37,510 --> 00:02:46,980
-But the drink with melting ice fell to 8 degrees, and dissolving ammonium chloride fell to 12.
+00:02:22,610 --> 00:02:28,830
+Dissolving some salts, like ammonium chloride, takes in heat, so cold packs for injuries feel icy.
 
 32
-00:02:47,030 --> 00:02:54,150
-Pause and decide: which of these four changes are exothermic, and which are endothermic?
+00:02:28,880 --> 00:02:39,490
+Hand sanitiser feels cold as it evaporates, and the Sun's heat evaporates seawater in salt ponds.
 
 33
-00:02:54,200 --> 00:02:55,850
-Now it is your turn to shine!
+00:02:39,540 --> 00:02:43,040
+A class measured the final temperature for four changes.
 
 34
-00:02:55,900 --> 00:03:00,550
-Pause the video after each question and try to answer it first.
+00:02:43,090 --> 00:02:46,570
+Every one started at 20 degrees Celsius.
 
 35
-00:03:00,600 --> 00:03:03,650
-Question 1: A reaction makes a test tube feel warm.
+00:02:46,620 --> 00:02:54,250
+Dissolving calcium chloride ended at 38 degrees, and neutralising an acid with an alkali at 27.
 
 36
-00:03:03,700 --> 00:03:05,590
-Is it exothermic or endothermic?
+00:02:54,300 --> 00:03:03,780
+But the drink with melting ice fell to 8 degrees, and dissolving ammonium chloride fell to 12.
 
 37
-00:03:05,640 --> 00:03:10,810
-Pause the video now.
+00:03:03,830 --> 00:03:10,940
+Pause and decide: which of these four changes are exothermic, and which are endothermic?
 
 38
-00:03:10,860 --> 00:03:14,020
-Answer: Exothermic, it releases heat.
+00:03:10,990 --> 00:03:12,640
+Now it is your turn to shine!
 
 39
-00:03:14,070 --> 00:03:17,220
-Question 2: Is freezing exothermic or endothermic?
+00:03:12,690 --> 00:03:17,340
+Pause the video after each question and try to answer it first.
 
 40
-00:03:17,270 --> 00:03:22,500
-Pause the video now.
+00:03:17,390 --> 00:03:20,440
+Question 1: A reaction makes a test tube feel warm.
 
 41
-00:03:22,550 --> 00:03:26,960
-Answer: Exothermic, heat is released as water turns to ice.
+00:03:20,490 --> 00:03:22,380
+Is it exothermic or endothermic?
 
 42
-00:03:27,010 --> 00:03:30,470
-Question 3: Give one example of an endothermic reaction.
+00:03:22,430 --> 00:03:27,600
+Pause the video now.
 
 43
-00:03:30,520 --> 00:03:35,720
-Pause the video now.
+00:03:27,650 --> 00:03:30,810
+Answer: Exothermic, it releases heat.
 
 44
-00:03:35,770 --> 00:03:42,090
-Answer: for example photosynthesis, thermal decomposition, citric acid plus baking soda.
+00:03:30,860 --> 00:03:34,010
+Question 2: Is freezing exothermic or endothermic?
 
 45
-00:03:42,140 --> 00:03:45,870
-Question 4: Why does hand sanitiser make your hands feel cold?
-
-46
-00:03:45,920 --> 00:03:51,140
+00:03:34,060 --> 00:03:39,290
 Pause the video now.
 
+46
+00:03:39,340 --> 00:03:43,750
+Answer: Exothermic, heat is released as water turns to ice.
+
 47
-00:03:51,190 --> 00:04:00,190
+00:03:43,800 --> 00:03:47,260
+Question 3: Give one example of an endothermic reaction.
+
+48
+00:03:47,310 --> 00:03:52,510
+Pause the video now.
+
+49
+00:03:52,560 --> 00:03:58,880
+Answer: for example photosynthesis, thermal decomposition, citric acid plus baking soda.
+
+50
+00:03:58,930 --> 00:04:02,660
+Question 4: Why does hand sanitiser make your hands feel cold?
+
+51
+00:04:02,710 --> 00:04:07,930
+Pause the video now.
+
+52
+00:04:07,980 --> 00:04:16,990
 Answer: It evaporates, taking in heat from your skin.

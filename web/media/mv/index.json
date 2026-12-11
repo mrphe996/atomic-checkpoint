@@ -410657,446 +410657,486 @@
    "oldvoice": true
   },
   "7.1": {
-   "src": "media/mv/sc8/7-1-2.mp4?v=8835634",
+   "src": "media/mv/sc8/7-1-2.mp4?v=9302389",
    "poster": "media/mv/sc8/7-1-2_poster.jpg",
    "srt": "media/mv/sc8/7-1-2.srt",
-   "dur": 201.2,
+   "dur": 218.2,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 8 Science."
+    ],
+    [
+     2.68,
+     "Lesson 7.1: Exothermic changes."
+    ],
+    [
+     4.57,
+     "In this lesson, you will learn to identify exothermic reactions from a temperature rise and give examples such as combustion, neutralisation and respiration."
+    ],
+    [
+     14.17,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.82,
      "Welcome to Unit 7: Exothermic and Endothermic Changes."
     ],
     [
-     11.46,
+     28.47,
      "Nearly three billion people don't have clean fuel for cooking."
     ],
     [
-     16.66,
+     33.67,
      "Biogas digesters use bacteria to turn crop waste and animal manure into biogas, a cleaner fuel."
     ],
     [
-     22.37,
+     39.39,
      "Some changes release energy, and some take it in."
     ],
     [
-     25.32,
+     42.34,
      "Let's find out which is which."
     ],
     [
-     28.98,
+     46.0,
      "When wood burns, it reacts with oxygen and releases its stored chemical energy as heat, warming the air around it."
     ],
     [
-     36.08,
+     53.1,
      "'Exo' means out, and 'thermic' means heat."
     ],
     [
-     39.7,
+     56.71,
      "An exothermic reaction releases energy to the surroundings, so the temperature goes up."
     ],
     [
-     44.11,
+     61.13,
      "The products end up with less energy than the reactants."
     ],
     [
-     51.0,
+     68.02,
      "We can often notice the energy: a sparkler gives off heat and light."
     ],
     [
-     55.03,
+     72.04,
      "And when plaster of Paris is mixed with water, it reacts to form gypsum."
     ],
     [
-     59.29,
+     76.3,
      "A setting plaster cast feels warm, because the reaction releases heat."
     ],
     [
-     68.33,
+     85.34,
      "Water in a beaker is at 20 degrees Celsius."
     ],
     [
-     70.95,
+     87.96,
      "A spoonful of solid calcium chloride is stirred in."
     ],
     [
-     74.05,
+     91.07,
      "Predict: will the temperature go up, go down or stay the same?"
     ],
     [
-     77.83,
+     94.85,
      "Pause and decide."
     ],
     [
-     82.91,
+     99.93,
      "Watch."
     ],
     [
-     83.35,
+     100.37,
      "The calcium chloride dissolves as it is stirred."
     ],
     [
-     86.85,
+     103.87,
      "The thermometer rises to 38 degrees Celsius."
     ],
     [
-     90.05,
+     107.07,
      "The beaker feels warm."
     ],
     [
-     95.71,
+     112.72,
      "Explain what you saw."
     ],
     [
-     96.93,
+     113.95,
      "Dissolving calcium chloride releases heat to the surroundings, so the temperature of the water goes up."
     ],
     [
-     102.92,
+     119.93,
      "A change that releases heat is exothermic."
     ],
     [
-     105.36,
+     122.38,
      "This is how some self-heating packs and hand warmers work."
     ],
     [
-     109.73,
+     126.75,
      "Pause and explain it in your own words."
     ],
     [
-     116.89,
+     133.9,
      "There are many exothermic reactions."
     ],
     [
-     119.03,
+     136.05,
      "Combustion is burning fuel in oxygen."
     ],
     [
-     122.24,
+     139.26,
      "Neutralisation is an acid reacting with an alkali to make a salt and water."
     ],
     [
-     127.59,
+     144.61,
      "Hydration is a substance reacting with water, like cement setting."
     ],
     [
-     131.6,
+     148.61,
      "Reactive metals reacting with water, like sodium, are exothermic too."
     ],
     [
-     136.78,
+     153.8,
      "Rusting releases heat slowly."
     ],
     [
-     138.53,
+     155.55,
      "And aerobic respiration in your cells releases energy from glucose."
     ],
     [
-     146.61,
+     163.63,
      "Remember, a reaction doesn't always make one pure product: often it makes a mixture of substances."
     ],
     [
-     152.96,
+     169.98,
      "An exothermic process is any change that releases heat, including physical changes."
     ],
     [
-     159.33,
+     176.35,
      "When water freezes, its particles lose energy, slow down and lock into fixed positions, releasing heat."
     ],
     [
-     165.2,
+     182.22,
      "No new substance is formed, and the change can be reversed."
     ],
     [
-     172.61,
+     189.63,
      "Dissolving some substances, like calcium chloride or solid sodium hydroxide, releases heat too, so the solution feels warm."
     ],
     [
-     180.0,
+     197.02,
      "Instant heat packs for sports injuries work this way."
     ],
     [
-     184.19,
+     201.21,
      "Crystallisation, when crystals form from a supersaturated solution, is also exothermic."
     ],
     [
-     189.64,
+     206.66,
      "Press a reusable hand warmer, and it crystallises, heating up to about 54 degrees Celsius."
     ]
    ],
    "times": {
-    "s8u07v1k1": 49.5,
-    "s8u07v1k2": 65.98,
-    "s8u07v1k3": 81.41,
-    "s8u07v1k4": 94.21,
-    "s8u07v1k5": 114.54,
-    "s8u07v1k6": 145.11,
-    "s8u07v1k7": 171.11
+    "s8u07v1k1": 66.52,
+    "s8u07v1k2": 82.99,
+    "s8u07v1k3": 98.43,
+    "s8u07v1k4": 111.22,
+    "s8u07v1k5": 131.55,
+    "s8u07v1k6": 162.13,
+    "s8u07v1k7": 188.13
    },
    "chapters": [
     [
-     7.55,
+     24.57,
      "Changes that give out or take in energy"
     ],
     [
-     28.73,
+     45.75,
      "Exothermic reactions"
     ],
     [
-     68.08,
+     85.09,
      "Predict, watch, explain: calcium chloride"
     ],
     [
-     116.64,
+     133.66,
      "Many exothermic changes"
     ]
    ],
    "rev": {
-    "s8u07v1k1": 28.73,
-    "s8u07v1k2": 28.73,
-    "s8u07v1k3": 68.08,
-    "s8u07v1k4": 68.08,
-    "s8u07v1k5": 68.08,
-    "s8u07v1k6": 116.64,
-    "s8u07v1k7": 116.64
+    "s8u07v1k1": 45.75,
+    "s8u07v1k2": 45.75,
+    "s8u07v1k3": 85.09,
+    "s8u07v1k4": 85.09,
+    "s8u07v1k5": 85.09,
+    "s8u07v1k6": 133.66,
+    "s8u07v1k7": 133.66
    },
    "up": true,
    "burned": true,
    "oldvoice": true
   },
   "7.2": {
-   "src": "media/mv/sc8/7-2-2.mp4?v=10028004",
+   "src": "media/mv/sc8/7-2-2.mp4?v=10559647",
    "poster": "media/mv/sc8/7-2-2_poster.jpg",
    "srt": "media/mv/sc8/7-2-2.srt",
-   "dur": 240.24,
+   "dur": 257.04,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 7.2: Endothermic changes."
+    ],
+    [
+     4.59,
+     "In this lesson, you will learn to identify endothermic reactions from a temperature fall and give examples such as thermal decomposition and photosynthesis."
+    ],
+    [
+     14.03,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.59,
      "Citric acid and baking soda, the ingredients of sherbet, are added to water at 20 degrees Celsius."
     ],
     [
-     13.89,
+     30.68,
      "Predict: what will happen to the temperature?"
     ],
     [
-     16.68,
+     33.47,
      "Pause and decide."
     ],
     [
-     21.79,
+     38.58,
      "Watch."
     ],
     [
-     22.22,
+     39.01,
      "The mixture fizzes as carbon dioxide gas is made."
     ],
     [
-     25.7,
+     42.49,
      "The thermometer falls to 14 degrees Celsius."
     ],
     [
-     28.82,
+     45.61,
      "The beaker feels cold."
     ],
     [
-     31.39,
+     48.18,
      "Explain what you saw."
     ],
     [
-     32.63,
+     49.42,
      "This reaction takes in heat from its surroundings, including the water and your hand, so the temperature falls."
     ],
     [
-     39.21,
+     56.0,
      "A change that takes in heat is endothermic."
     ],
     [
-     41.75,
+     58.55,
      "That is why sherbet feels cool and tingly on your tongue."
     ],
     [
-     45.13,
+     61.92,
      "Pause and explain it in your own words."
     ],
     [
-     52.34,
+     69.13,
      "Some reactions take in heat."
     ],
     [
-     53.9,
+     70.69,
      "'Endo' means in, so an endothermic reaction absorbs energy, usually heat, from its surroundings."
     ],
     [
-     60.25,
+     77.04,
      "The temperature falls, and the mixture feels cold."
     ],
     [
-     63.47,
+     80.26,
      "The products end up with more energy than the reactants."
     ],
     [
-     71.12,
+     87.92,
      "Sherbet powder contains citric acid and baking soda."
     ],
     [
-     74.23,
+     91.02,
      "Add water, and they react, fizzing and feeling cold: an endothermic reaction!"
     ],
     [
-     78.82,
+     95.62,
      "You might feel it on your tongue."
     ],
     [
-     81.79,
+     98.59,
      "Baking bread is endothermic too: the dough absorbs heat from the oven, and reactions change its sugars and proteins, giving bread its colour, texture and flavour."
     ],
     [
-     92.43,
+     109.23,
      "Thermal decomposition is endothermic: heat green copper carbonate, and it breaks down into black copper oxide and carbon dioxide."
     ],
     [
-     100.94,
+     117.73,
      "Photosynthesis is endothermic too: plants take in light energy and store it as chemical energy in glucose."
     ],
     [
-     112.37,
+     129.16,
      "Physical changes can be endothermic."
     ],
     [
-     114.55,
+     131.34,
      "When ice melts, its particles take in heat, vibrate faster and break free to flow."
     ],
     [
-     120.5,
+     137.29,
      "When a liquid evaporates, its particles gain enough energy to escape as a gas."
     ],
     [
-     125.82,
+     142.61,
      "Dissolving some salts, like ammonium chloride, takes in heat, so cold packs for injuries feel icy."
     ],
     [
-     132.09,
+     148.88,
      "Hand sanitiser feels cold as it evaporates, and the Sun's heat evaporates seawater in salt ponds."
     ],
     [
-     142.75,
+     159.54,
      "A class measured the final temperature for four changes."
     ],
     [
-     146.29,
+     163.09,
      "Every one started at 20 degrees Celsius."
     ],
     [
-     149.83,
+     166.62,
      "Dissolving calcium chloride ended at 38 degrees, and neutralising an acid with an alkali at 27."
     ],
     [
-     157.51,
+     174.3,
      "But the drink with melting ice fell to 8 degrees, and dissolving ammonium chloride fell to 12."
     ],
     [
-     167.03,
+     183.83,
      "Pause and decide: which of these four changes are exothermic, and which are endothermic?"
     ],
     [
-     174.2,
+     190.99,
      "Now it is your turn to shine!"
     ],
     [
-     175.9,
+     192.69,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     180.6,
+     197.39,
      "Question 1: A reaction makes a test tube feel warm."
     ],
     [
-     183.7,
+     200.49,
      "Is it exothermic or endothermic?"
     ],
     [
-     185.64,
+     202.43,
      "Pause the video now."
     ],
     [
-     190.86,
+     207.65,
      "Answer: Exothermic, it releases heat."
     ],
     [
-     194.07,
+     210.86,
      "Question 2: Is freezing exothermic or endothermic?"
     ],
     [
-     197.27,
+     214.06,
      "Pause the video now."
     ],
     [
-     202.55,
+     219.34,
      "Answer: Exothermic, heat is released as water turns to ice."
     ],
     [
-     207.01,
+     223.8,
      "Question 3: Give one example of an endothermic reaction."
     ],
     [
-     210.52,
+     227.31,
      "Pause the video now."
     ],
     [
-     215.77,
+     232.56,
      "Answer: for example photosynthesis, thermal decomposition, citric acid plus baking soda."
     ],
     [
-     222.14,
+     238.93,
      "Question 4: Why does hand sanitiser make your hands feel cold?"
     ],
     [
-     225.92,
+     242.71,
      "Pause the video now."
     ],
     [
-     231.19,
+     247.98,
      "Answer: It evaporates, taking in heat from your skin."
     ]
    ],
    "times": {
-    "s8u07v2k1": 20.29,
-    "s8u07v2k2": 49.99,
-    "s8u07v2k3": 69.62,
-    "s8u07v2k4": 110.02,
-    "s8u07v2k5": 140.4,
-    "s8u07v2k6": 165.53,
-    "s8u07v2k7": 229.69
+    "s8u07v2k1": 37.08,
+    "s8u07v2k2": 66.78,
+    "s8u07v2k3": 86.42,
+    "s8u07v2k4": 126.81,
+    "s8u07v2k5": 157.19,
+    "s8u07v2k6": 182.32,
+    "s8u07v2k7": 246.48
    },
    "chapters": [
     [
-     7.55,
+     24.34,
      "Predict, watch, explain: sherbet"
     ],
     [
-     52.09,
+     68.88,
      "Endothermic reactions"
     ],
     [
-     112.12,
+     128.91,
      "Endothermic physical changes"
     ],
     [
-     142.5,
+     159.29,
      "Real data: four changes"
     ],
     [
-     173.95,
+     190.74,
      "Your turn to shine"
     ]
    ],
    "rev": {
-    "s8u07v2k1": 7.55,
-    "s8u07v2k2": 7.55,
-    "s8u07v2k3": 52.09,
-    "s8u07v2k4": 52.09,
-    "s8u07v2k5": 112.12,
-    "s8u07v2k6": 142.5,
-    "s8u07v2k7": 173.95
+    "s8u07v2k1": 24.34,
+    "s8u07v2k2": 24.34,
+    "s8u07v2k3": 68.88,
+    "s8u07v2k4": 68.88,
+    "s8u07v2k5": 128.91,
+    "s8u07v2k6": 159.29,
+    "s8u07v2k7": 190.74
    },
    "up": true,
    "burned": true,
