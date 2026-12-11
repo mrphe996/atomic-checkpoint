@@ -38,7 +38,7 @@ def old_voice(stage, unit, sec):
     if isinstance(src, tuple):   # (old voice file, its .srt): the original recording, read from OLD_TTS (default /tmp/old_tts)
         d = os.environ.get("OLD_TTS", "/tmp/old_tts"); blocks = open(os.path.join(d, src[1])).read().strip().split("\n\n")
         sec_of = lambda x: int(x[:2]) * 3600 + int(x[3:5]) * 60 + float(x[6:].replace(",", "."))
-        return os.path.join(d, src[0]), [[sec_of(b.split("\n")[1][:12]), " ".join(b.split("\n")[2:])] for b in blocks]
+        return os.path.join(d, src[0]), [[sec_of(b.split("\n")[1][:12]), " ".join(b.split("\n")[2:]), sec_of(b.split("\n")[1][17:29])] for b in blocks]   # [start, text, end]
     meta = json.load(open(os.path.join(WEB, "content", f"stage{CKEY(stage)}-unit{unit:02d}.json")))
     return src, next(x for x in meta["sections"] if x["id"] == sec)["captions"]
 
@@ -111,7 +111,7 @@ def paragraphs(stage, unit, sec):
     says = [st["say"] for sc in scenes for st in sc["steps"]]
     old = old_voice(stage, unit, sec)
     if old:   # the old recording: its opening words are the spoken introduction; no new voice is added, so the closing card is silent
-        full, first = " ".join(t for _, t in old[1]), next(x for x in says if x)
+        full, first = " ".join(c[1] for c in old[1]), next(x for x in says if x)
         intro, outro = full[:_norm_find(full, first)].strip(), ""
     return [intro] + says + [outro]
 
@@ -181,7 +181,24 @@ def cmd_oldaudio(stage, unit, sec):
     src, caps = old_voice(stage, unit, sec); p = paragraphs(stage, unit, sec); d = work(stage, sec)
     whole = os.path.join(d, "old.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(WEB, src), "-vn", "-ac", "1", "-ar", str(RATE), whole], check=True)
-    pc = pcm(whole); total = len(pc) / 2 / RATE; cn = [_norm(t) for _, t in caps]; k = 0
+    pc = pcm(whole); total = len(pc) / 2 / RATE; cn = [_norm(c[1]) for c in caps]; k = 0
+    # an old .srt drifts from its recording (S8 1.1: 1.5 s by the end). The recording has a long pause (~1.2 s) wherever the .srt has a gap
+    # between lines: those pauses pin the .srt to the sound, times in between are stretched to fit, and each cut then goes to the
+    # nearest real pause. A cut inside speech leaves a silence in the middle of a step (user, 11 Dec: "the sound drops").
+    log = subprocess.run(["ffmpeg", "-i", whole, "-af", "silencedetect=noise=-40dB:d=0.15", "-f", "null", "-"], capture_output=True, text=True).stderr
+    gaps = list(zip(map(float, re.findall(r"silence_start: ([\d.]+)", log)), map(float, re.findall(r"silence_end: ([\d.]+)", log))))
+    ends = [c[2] if len(c) > 2 else None for c in caps]; pins, drift = [(0.0, 0.0)], 0.0
+    for q in range(1, len(caps)):
+        if ends[q - 1] is None or caps[q][0] - ends[q - 1] < 0.5: continue   # the .srt has no gap here
+        near = [g for g in gaps if g[1] - g[0] > 0.8 and abs(g[1] - (caps[q][0] + drift)) < 3]
+        if near: g = min(near, key=lambda g: abs(g[1] - (caps[q][0] + drift))); drift = g[1] - caps[q][0]; pins.append((caps[q][0], g[1]))
+    def warp(t):
+        for (a0, b0), (a1, b1) in zip(pins, pins[1:]):
+            if a0 <= t <= a1: return b0 + (t - a0) * (b1 - b0) / (a1 - a0)
+        return t + pins[-1][1] - pins[-1][0]
+    def snap(t):
+        w = warp(t); near = [g for g in gaps if g[0] - 0.6 < w < g[1] + 0.6]
+        return min(near, key=lambda g: abs(g[1] - w))[1] - 0.05 if near else w
     for i, text in enumerate(p):
         f = os.path.join(d, f"p{i:03d}.wav")
         for e in (".mp3",):
@@ -190,8 +207,8 @@ def cmd_oldaudio(stage, unit, sec):
             _wav(f, bytes(int(1.2 * RATE) * 2)); continue
         n, acc, j = _norm(text), "", k
         while j < len(caps) and len(acc) < len(n): acc += cn[j]; j += 1
-        assert acc == n, f"paragraph {i} does not match captions {k}–{j - 1}: {text[:70]!r} vs {' '.join(t for _, t in caps[k:j])[:70]!r}"
-        a, b = max(0, caps[k][0] - 0.05), (caps[j][0] - 0.05 if j < len(caps) else total)
+        assert acc == n, f"paragraph {i} does not match captions {k}–{j - 1}: {text[:70]!r} vs {' '.join(c[1] for c in caps[k:j])[:70]!r}"
+        a, b = (max(0, snap(caps[k][0])) if k else max(0, caps[0][0] - 0.05)), (snap(caps[j][0]) if j < len(caps) else total)
         clip = pc[int(a * RATE) * 2:int(b * RATE) * 2]
         v = [abs(int.from_bytes(clip[q:q + 2], "little", signed=True)) for q in range(0, len(clip), 2)]
         end = next((q for q in range(len(v) - 1, -1, -1) if v[q] > 600), len(v) - 1)   # trim the silence after the words

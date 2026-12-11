@@ -47,7 +47,7 @@
  {
   "name": "vitamins",
   "file": "sc8/vitamins.svg",
-  "parts": "parts a, c, d (cards, SHOW them), rays (sun rays, turn with SPIN), warn (the 'too much' tag)"
+  "parts": "parts a, c, d (cards, SHOW them), sun, rays (sun rays, turn with SPIN), warn (the 'too much' tag)"
  },
  {
   "name": "blood",

@@ -101,16 +101,17 @@ def plate():
     import math
     cx, cy, r = 250, 230, 180
     out = f'<circle cx="{cx}" cy="{cy}" r="{r + 18}" fill="#fff" {SW}/><circle cx="{cx}" cy="{cy}" r="{r + 4}" fill="{PALE}"/>'
+    SPOT = [((300, 182), (318, 128)), ((352, 216), (372, 272)), ((250, 330), (250, 390)), ((148, 216), (128, 272)), ((188, 168), (178, 118))]   # (food, label): placed by hand so no word crosses a line
     names = [("carbohydrates", "#FBE3B2", bread), ("proteins", "#CFE2FA", fish), ("fats and oils", "#FFF1B8", oil), ("vitamins", "#FFD9B8", orange_fruit), ("minerals", "#E4ECF7", milk)]
     for i, (name, col, food) in enumerate(names):
         a0, a1 = math.radians(-90 + 72 * i), math.radians(-90 + 72 * (i + 1)); am = (a0 + a1) / 2
         p = lambda a, rr: (cx + rr * math.cos(a), cy + rr * math.sin(a))
-        (x0, y0), (x1, y1) = p(a0, r), p(a1, r); fx, fy = p(am, r * 0.52); lx, ly = p(am, r * 0.52)
+        (x0, y0), (x1, y1) = p(a0, r), p(a1, r); fx, fy = p(am, r * 0.42); lx, ly = p(am, r * 0.76)
         out += (f'<g data-p="s{i + 1}"><path d="M{cx} {cy}L{x0:.1f} {y0:.1f}A{r} {r} 0 0 1 {x1:.1f} {y1:.1f}Z" fill="{col}" {SW3}/>'
-                f'{food(round(fx), round(fy) - 14, 0.85)}{label(round(lx), round(ly) + 42, name, size=18)}</g>')
-    out += (f'<g data-p="w">{glass(520, 150, 1.25)}{label(520, 210, "water", size=22)}</g>'
-            f'<g data-p="f">{broccoli(520, 300, 1.15)}{label(520, 356, "fibre", size=22)}</g>'
-            f'<g data-p="tag"><rect x="456" y="380" width="128" height="34" rx="17" fill="{INK}"/>{label(520, 404, "not nutrients", size=17, fill="#fff")}</g>')
+                f'{food(*SPOT[i][0], 0.85)}{label(*SPOT[i][1], name, size=18)}</g>')
+    out += (f'<g data-p="w">{glass(520, 150, 1.25)}{label(520, 232, "water", size=22)}</g>'
+            f'<g data-p="f">{broccoli(520, 300, 1.15)}{label(520, 364, "fibre", size=22)}</g>'
+            f'<g data-p="tag"><rect x="450" y="384" width="140" height="36" rx="18" fill="{INK}"/>{label(520, 409, "not nutrients", size=18, fill="#fff")}</g>')
     return svg(600, 430, out)
 
 
@@ -261,7 +262,7 @@ FLOAT = [{"opacity": 0, "transform": "translate(0,10px)"}, {"opacity": 1, "trans
 
 # ---------------------------------------------------------------- 10. vitamins A, C and D: one card each, its food and its job
 def vitamins():
-    """parts a, c, d (cards, SHOW them), rays (sun rays, turn with SPIN), warn (the 'too much' tag)"""
+    """parts a, c, d (cards, SHOW them), sun, rays (sun rays, turn with SPIN), warn (the 'too much' tag)"""
     def card(p, x, letter, col, food, job, art):
         return (f'<g data-p="{p}"><rect x="{x}" y="40" width="180" height="270" rx="22" fill="#fff" {SW}/>'
                 f'<circle cx="{x + 90}" cy="84" r="30" fill="{col}" {SW3}/>{label(x + 90, 96, letter, size=32)}'
@@ -272,13 +273,13 @@ def vitamins():
             + "".join(f'<rect x="{-42 + i * 17}" y="-14" width="15" height="24" rx="5" fill="#fff" {SW3}/>' for i in range(5)) + '</g>')
     bone = (f'<g transform="translate(510 170)"><path d="M-40-6H40" stroke="{INK}" stroke-width="22" stroke-linecap="round"/><path d="M-40-6H40" stroke="#FFF7E8" stroke-width="15" stroke-linecap="round"/>'
             f'<circle cx="-44" cy="-14" r="10" fill="#FFF7E8" {SW3}/><circle cx="-44" cy="2" r="10" fill="#FFF7E8" {SW3}/><circle cx="44" cy="-14" r="10" fill="#FFF7E8" {SW3}/><circle cx="44" cy="2" r="10" fill="#FFF7E8" {SW3}/></g>')
-    sun = (f'<g transform="translate(586 34)"><g data-p="rays">' + "".join(f'<path d="M0-34V-46" transform="rotate({a})" stroke="#E8B400" stroke-width="6" stroke-linecap="round"/>' for a in range(0, 360, 45))
-           + f'</g><circle r="24" fill="{YEL}" {SW3}/></g>')
+    sun = (f'<g data-p="sun"><g transform="translate(640 66)"><g data-p="rays">' + "".join(f'<path d="M0-34V-46" transform="rotate({a})" stroke="#E8B400" stroke-width="6" stroke-linecap="round"/>' for a in range(0, 360, 45))
+           + f'</g><circle r="24" fill="{YEL}" {SW3}/></g></g>')
     out = card("a", 0, "A", ORANGE, "carrots, spinach", "eyes and skin", eye)
     out += card("c", 210, "C", YEL, "oranges, papaya", "gums, healing", gums)
     out += card("d", 420, "D", "#9DC3F2", "sunlight, eggs", "bones and teeth", bone) + sun
     out += f'<g data-p="warn"><rect x="160" y="330" width="300" height="40" rx="20" fill="{RED}"/>{label(310, 357, "too much can harm too", size=19, fill="#fff")}</g>'
-    return svg(640, 380, out)
+    return svg(700, 380, out)
 
 
 # ---------------------------------------------------------------- 11. iron in red blood cells carries oxygen
@@ -292,7 +293,7 @@ def blood():
            f'<path data-p="path" d="{VESSEL}" fill="none" stroke="none"/>'
            f'<g data-p="o2"><circle cx="120" cy="230" r="22" fill="#CFE2FA" {SW3}/>{label(120, 238, "O₂", size=20)}'
            f'<circle cx="300" cy="230" r="22" fill="#CFE2FA" {SW3}/>{label(300, 238, "O₂", size=20)}<circle cx="480" cy="230" r="22" fill="#CFE2FA" {SW3}/>{label(480, 238, "O₂", size=20)}</g>'
-           f'<g data-p="tag"><rect x="90" y="270" width="460" height="42" rx="21" fill="{RED}"/>{label(320, 298, "iron makes haemoglobin, which carries oxygen", size=20, fill="#fff")}</g>')
+           f'<g data-p="tag"><rect x="40" y="270" width="560" height="44" rx="22" fill="{RED}"/>{label(320, 299, "iron makes haemoglobin, which carries oxygen", size=21, fill="#fff")}</g>')
     return svg(640, 330, out)
 
 
