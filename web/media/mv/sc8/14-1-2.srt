@@ -1,127 +1,147 @@
 1
-00:00:07,800 --> 00:00:10,780
-Welcome to Unit 14: Planetary Systems.
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
 
 2
-00:00:10,830 --> 00:00:17,030
-The Universe is everything: all of space, time, matter and energy.
+00:00:01,700 --> 00:00:02,620
+Stage 8 Science.
 
 3
-00:00:17,080 --> 00:00:21,860
-Looking at the night sky, you see cosmic history, because starlight takes years to reach us.
+00:00:02,670 --> 00:00:03,960
+Lesson 14.1: Galaxies.
 
 4
-00:00:21,910 --> 00:00:28,860
-But light pollution is hiding the stars.
+00:00:04,010 --> 00:00:10,000
+In this lesson, you will learn to describe a galaxy, the Milky Way and the main shapes of galaxies.
 
 5
-00:00:28,910 --> 00:00:32,830
-On a truly dark night, you can see the Milky Way, our home galaxy.
+00:00:10,050 --> 00:00:20,630
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:32,880 --> 00:00:39,550
-It's a spiral galaxy, like a giant spinning pinwheel, containing hundreds of billions of stars.
+00:00:20,680 --> 00:00:23,660
+Welcome to Unit 14: Planetary Systems.
 
 7
-00:00:39,600 --> 00:00:48,120
-Our Sun is on one of its spiral arms, about 27 thousand light years from the centre.
+00:00:23,710 --> 00:00:29,920
+The Universe is everything: all of space, time, matter and energy.
 
 8
-00:00:48,170 --> 00:00:50,910
-The Milky Way is one of trillions of galaxies.
+00:00:29,970 --> 00:00:34,740
+Looking at the night sky, you see cosmic history, because starlight takes years to reach us.
 
 9
-00:00:50,960 --> 00:00:55,400
-It belongs to a Local Group of about 54 galaxies held together by gravity.
+00:00:34,790 --> 00:00:41,740
+But light pollution is hiding the stars.
 
 10
-00:00:55,450 --> 00:01:06,240
-Our closest major neighbour, Andromeda, is heading our way, but it will take about four billion years to arrive!
+00:00:41,790 --> 00:00:45,710
+On a truly dark night, you can see the Milky Way, our home galaxy.
 
 11
-00:01:06,290 --> 00:01:08,300
-Galaxies come in different shapes.
+00:00:45,760 --> 00:00:52,430
+It's a spiral galaxy, like a giant spinning pinwheel, containing hundreds of billions of stars.
 
 12
-00:01:08,350 --> 00:01:10,480
-Spiral galaxies like ours have arms.
+00:00:52,480 --> 00:01:01,000
+Our Sun is on one of its spiral arms, about 27 thousand light years from the centre.
 
 13
-00:01:10,530 --> 00:01:13,330
-Elliptical galaxies are oval, like rugby balls.
+00:01:01,050 --> 00:01:03,790
+The Milky Way is one of trillions of galaxies.
 
 14
-00:01:13,380 --> 00:01:17,150
-Lenticular galaxies are lens-shaped with a bulge in the middle.
+00:01:03,840 --> 00:01:08,280
+It belongs to a Local Group of about 54 galaxies held together by gravity.
 
 15
-00:01:17,200 --> 00:01:23,680
-Irregular galaxies have no defined shape.
+00:01:08,330 --> 00:01:19,120
+Our closest major neighbour, Andromeda, is heading our way, but it will take about four billion years to arrive!
 
 16
-00:01:23,730 --> 00:01:31,090
-A galaxy contains stars, planetary systems, gas and clouds of stellar dust: tiny specks of ice, carbon, silicon, oxygen and metals.
+00:01:19,170 --> 00:01:21,180
+Galaxies come in different shapes.
 
 17
-00:01:31,140 --> 00:01:33,460
-Unlike house dust, it isn't skin and hair!
+00:01:21,230 --> 00:01:23,360
+Spiral galaxies like ours have arms.
 
 18
-00:01:33,510 --> 00:01:42,490
-It blocks our view, but it's the building block of new planetary systems.
+00:01:23,410 --> 00:01:26,210
+Elliptical galaxies are oval, like rugby balls.
 
 19
-00:01:42,540 --> 00:01:44,460
-The Universe is also expanding.
+00:01:26,260 --> 00:01:30,030
+Lenticular galaxies are lens-shaped with a bulge in the middle.
 
 20
-00:01:44,510 --> 00:01:50,430
-Imagine galaxies as dots on a balloon being blown up: they all move further and further apart.
+00:01:30,080 --> 00:01:36,560
+Irregular galaxies have no defined shape.
 
 21
-00:01:50,480 --> 00:01:53,860
-Six dots are drawn on a balloon to stand for galaxies.
+00:01:36,610 --> 00:01:43,970
+A galaxy contains stars, planetary systems, gas and clouds of stellar dust: tiny specks of ice, carbon, silicon, oxygen and metals.
 
 22
-00:01:53,910 --> 00:01:56,710
-Then the balloon is blown up.
+00:01:44,020 --> 00:01:46,340
+Unlike house dust, it isn't skin and hair!
 
 23
-00:01:56,760 --> 00:02:00,140
-Predict: what will happen to the distances between the dots?
+00:01:46,390 --> 00:01:55,370
+It blocks our view, but it's the building block of new planetary systems.
 
 24
-00:02:00,190 --> 00:02:05,160
-Pause and decide.
+00:01:55,420 --> 00:01:57,340
+The Universe is also expanding.
 
 25
-00:02:05,210 --> 00:02:05,540
-Watch.
+00:01:57,390 --> 00:02:03,310
+Imagine galaxies as dots on a balloon being blown up: they all move further and further apart.
 
 26
-00:02:05,590 --> 00:02:09,160
-As the balloon is blown up, the dots start to move apart.
+00:02:03,360 --> 00:02:06,740
+Six dots are drawn on a balloon to stand for galaxies.
 
 27
-00:02:09,210 --> 00:02:16,970
-When the balloon is fully blown up, every dot is further from every other dot, and no dot is at the centre.
+00:02:06,790 --> 00:02:09,590
+Then the balloon is blown up.
 
 28
-00:02:17,020 --> 00:02:18,200
-Explain what you saw.
+00:02:09,640 --> 00:02:13,020
+Predict: what will happen to the distances between the dots?
 
 29
-00:02:18,250 --> 00:02:21,850
-The dots move apart because the rubber between them stretches.
+00:02:13,070 --> 00:02:18,040
+Pause and decide.
 
 30
-00:02:21,900 --> 00:02:28,260
-In the same way, space itself is stretching, so distant galaxies are moving away from us and from each other.
+00:02:18,090 --> 00:02:18,420
+Watch.
 
 31
-00:02:28,310 --> 00:02:31,090
-This is evidence that the Universe is expanding.
+00:02:18,470 --> 00:02:22,040
+As the balloon is blown up, the dots start to move apart.
 
 32
-00:02:31,140 --> 00:02:42,350
+00:02:22,090 --> 00:02:29,850
+When the balloon is fully blown up, every dot is further from every other dot, and no dot is at the centre.
+
+33
+00:02:29,900 --> 00:02:31,080
+Explain what you saw.
+
+34
+00:02:31,130 --> 00:02:34,730
+The dots move apart because the rubber between them stretches.
+
+35
+00:02:34,780 --> 00:02:41,140
+In the same way, space itself is stretching, so distant galaxies are moving away from us and from each other.
+
+36
+00:02:41,190 --> 00:02:43,970
+This is evidence that the Universe is expanding.
+
+37
+00:02:44,020 --> 00:02:55,230
 Pause and explain it in your own words.

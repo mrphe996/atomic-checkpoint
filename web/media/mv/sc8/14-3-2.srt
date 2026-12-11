@@ -1,83 +1,103 @@
 1
-00:00:07,800 --> 00:00:12,380
-Earth has a solid inner core and a liquid outer core of molten iron and nickel.
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
 
 2
-00:00:12,430 --> 00:00:17,820
-This molten metal is always moving, creating electric currents that produce a magnetic field.
+00:00:01,700 --> 00:00:02,620
+Stage 8 Science.
 
 3
-00:00:17,870 --> 00:00:26,500
-So Earth's core acts like a giant magnet, with a field reaching far into space.
+00:00:02,670 --> 00:00:05,070
+Lesson 14.3: The Earth's magnetic field.
 
 4
-00:00:26,550 --> 00:00:36,150
-The magnetic North pole isn't at the geographic pole, and it wanders by tens of kilometres a year.
+00:00:05,120 --> 00:00:11,590
+In this lesson, you will learn to describe how Earth's magnetic field is produced and how it protects life.
 
 5
-00:00:36,200 --> 00:00:46,890
-The field deflects the solar wind, charged particles from the Sun that could strip away our atmosphere and harm life.
+00:00:11,640 --> 00:00:22,230
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:46,940 --> 00:00:59,940
-The solar wind also creates beautiful auroras, the northern and southern lights, when its particles collide with atoms in the atmosphere and give out light.
+00:00:22,280 --> 00:00:26,860
+Earth has a solid inner core and a liquid outer core of molten iron and nickel.
 
 7
-00:00:59,990 --> 00:01:10,110
-And spacecraft can use solar sails, pushed by the solar wind, to travel through space.
+00:00:26,910 --> 00:00:32,300
+This molten metal is always moving, creating electric currents that produce a magnetic field.
 
 8
-00:01:10,160 --> 00:01:11,790
-Now it is your turn to shine!
+00:00:32,350 --> 00:00:40,980
+So Earth's core acts like a giant magnet, with a field reaching far into space.
 
 9
-00:01:11,840 --> 00:01:16,440
-Pause the video after each question and try to answer it first.
+00:00:41,030 --> 00:00:50,630
+The magnetic North pole isn't at the geographic pole, and it wanders by tens of kilometres a year.
 
 10
-00:01:16,490 --> 00:01:18,370
-Question 1: What is the Milky Way?
+00:00:50,680 --> 00:01:01,380
+The field deflects the solar wind, charged particles from the Sun that could strip away our atmosphere and harm life.
 
 11
-00:01:18,420 --> 00:01:23,500
-Pause the video now.
+00:01:01,430 --> 00:01:14,420
+The solar wind also creates beautiful auroras, the northern and southern lights, when its particles collide with atoms in the atmosphere and give out light.
 
 12
-00:01:23,550 --> 00:01:28,170
-Answer: A spiral galaxy of billions of stars, including the Sun.
+00:01:14,470 --> 00:01:24,590
+And spacecraft can use solar sails, pushed by the solar wind, to travel through space.
 
 13
-00:01:28,220 --> 00:01:30,990
-Question 2: Name the four shapes of galaxies.
+00:01:24,640 --> 00:01:26,270
+Now it is your turn to shine!
 
 14
-00:01:31,040 --> 00:01:36,240
-Pause the video now.
+00:01:26,320 --> 00:01:30,930
+Pause the video after each question and try to answer it first.
 
 15
-00:01:36,290 --> 00:01:40,450
-Answer: Spiral, elliptical, lenticular and irregular.
+00:01:30,980 --> 00:01:32,850
+Question 1: What is the Milky Way?
 
 16
-00:01:40,500 --> 00:01:44,060
-Question 3: Why does a comet's tail point away from the Sun?
+00:01:32,900 --> 00:01:37,980
+Pause the video now.
 
 17
-00:01:44,110 --> 00:01:49,320
-Pause the video now.
+00:01:38,030 --> 00:01:42,650
+Answer: A spiral galaxy of billions of stars, including the Sun.
 
 18
-00:01:49,370 --> 00:01:52,810
-Answer: The Sun's radiation pushes the dust away.
+00:01:42,700 --> 00:01:45,470
+Question 2: Name the four shapes of galaxies.
 
 19
-00:01:52,860 --> 00:01:55,730
-Question 4: What causes Earth's magnetic field?
-
-20
-00:01:55,780 --> 00:02:01,020
+00:01:45,520 --> 00:01:50,720
 Pause the video now.
 
+20
+00:01:50,770 --> 00:01:54,930
+Answer: Spiral, elliptical, lenticular and irregular.
+
 21
-00:02:01,070 --> 00:02:10,190
+00:01:54,980 --> 00:01:58,540
+Question 3: Why does a comet's tail point away from the Sun?
+
+22
+00:01:58,590 --> 00:02:03,800
+Pause the video now.
+
+23
+00:02:03,850 --> 00:02:07,300
+Answer: The Sun's radiation pushes the dust away.
+
+24
+00:02:07,350 --> 00:02:10,210
+Question 4: What causes Earth's magnetic field?
+
+25
+00:02:10,260 --> 00:02:15,500
+Pause the video now.
+
+26
+00:02:15,550 --> 00:02:24,670
 Answer: Moving molten iron and nickel in the outer core.

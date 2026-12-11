@@ -413216,171 +413216,191 @@
    "oldvoice": true
   },
   "14.1": {
-   "src": "media/mv/sc8/14-1-2.mp4?v=8026716",
+   "src": "media/mv/sc8/14-1-2.mp4?v=8253997",
    "poster": "media/mv/sc8/14-1-2_poster.jpg",
    "srt": "media/mv/sc8/14-1-2.srt",
-   "dur": 162.4,
+   "dur": 175.28,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 8 Science."
+    ],
+    [
+     2.67,
+     "Lesson 14.1: Galaxies."
+    ],
+    [
+     4.01,
+     "In this lesson, you will learn to describe a galaxy, the Milky Way and the main shapes of galaxies."
+    ],
+    [
+     10.05,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     20.68,
      "Welcome to Unit 14: Planetary Systems."
     ],
     [
-     10.83,
+     23.71,
      "The Universe is everything: all of space, time, matter and energy."
     ],
     [
-     17.08,
+     29.97,
      "Looking at the night sky, you see cosmic history, because starlight takes years to reach us."
     ],
     [
-     21.91,
+     34.79,
      "But light pollution is hiding the stars."
     ],
     [
-     28.91,
+     41.79,
      "On a truly dark night, you can see the Milky Way, our home galaxy."
     ],
     [
-     32.88,
+     45.76,
      "It's a spiral galaxy, like a giant spinning pinwheel, containing hundreds of billions of stars."
     ],
     [
-     39.6,
+     52.48,
      "Our Sun is on one of its spiral arms, about 27 thousand light years from the centre."
     ],
     [
-     48.17,
+     61.05,
      "The Milky Way is one of trillions of galaxies."
     ],
     [
-     50.96,
+     63.84,
      "It belongs to a Local Group of about 54 galaxies held together by gravity."
     ],
     [
-     55.45,
+     68.33,
      "Our closest major neighbour, Andromeda, is heading our way, but it will take about four billion years to arrive!"
     ],
     [
-     66.29,
+     79.17,
      "Galaxies come in different shapes."
     ],
     [
-     68.35,
+     81.23,
      "Spiral galaxies like ours have arms."
     ],
     [
-     70.53,
+     83.41,
      "Elliptical galaxies are oval, like rugby balls."
     ],
     [
-     73.38,
+     86.26,
      "Lenticular galaxies are lens-shaped with a bulge in the middle."
     ],
     [
-     77.2,
+     90.08,
      "Irregular galaxies have no defined shape."
     ],
     [
-     83.73,
+     96.61,
      "A galaxy contains stars, planetary systems, gas and clouds of stellar dust: tiny specks of ice, carbon, silicon, oxygen and metals."
     ],
     [
-     91.14,
+     104.02,
      "Unlike house dust, it isn't skin and hair!"
     ],
     [
-     93.51,
+     106.39,
      "It blocks our view, but it's the building block of new planetary systems."
     ],
     [
-     102.54,
+     115.42,
      "The Universe is also expanding."
     ],
     [
-     104.51,
+     117.39,
      "Imagine galaxies as dots on a balloon being blown up: they all move further and further apart."
     ],
     [
-     110.48,
+     123.36,
      "Six dots are drawn on a balloon to stand for galaxies."
     ],
     [
-     113.91,
+     126.79,
      "Then the balloon is blown up."
     ],
     [
-     116.76,
+     129.64,
      "Predict: what will happen to the distances between the dots?"
     ],
     [
-     120.19,
+     133.07,
      "Pause and decide."
     ],
     [
-     125.21,
+     138.09,
      "Watch."
     ],
     [
-     125.59,
+     138.47,
      "As the balloon is blown up, the dots start to move apart."
     ],
     [
-     129.21,
+     142.09,
      "When the balloon is fully blown up, every dot is further from every other dot, and no dot is at the centre."
     ],
     [
-     137.02,
+     149.9,
      "Explain what you saw."
     ],
     [
-     138.25,
+     151.13,
      "The dots move apart because the rubber between them stretches."
     ],
     [
-     141.9,
+     154.78,
      "In the same way, space itself is stretching, so distant galaxies are moving away from us and from each other."
     ],
     [
-     148.31,
+     161.19,
      "This is evidence that the Universe is expanding."
     ],
     [
-     151.14,
+     164.02,
      "Pause and explain it in your own words."
     ]
    ],
    "times": {
-    "s8u14v1k1": 26.56,
-    "s8u14v1k2": 46.67,
-    "s8u14v1k3": 64.79,
-    "s8u14v1k4": 82.23,
-    "s8u14v1k5": 100.19,
-    "s8u14v1k6": 123.71,
-    "s8u14v1k7": 155.98
+    "s8u14v1k1": 39.44,
+    "s8u14v1k2": 59.55,
+    "s8u14v1k3": 77.67,
+    "s8u14v1k4": 95.11,
+    "s8u14v1k5": 113.07,
+    "s8u14v1k6": 136.59,
+    "s8u14v1k7": 168.86
    },
    "chapters": [
     [
-     7.55,
+     20.43,
      "Looking back in time"
     ],
     [
-     28.66,
+     41.54,
      "Galaxies"
     ],
     [
-     102.29,
+     115.17,
      "Predict, watch, explain: the balloon"
     ]
    ],
    "rev": {
-    "s8u14v1k1": 7.55,
-    "s8u14v1k2": 28.66,
-    "s8u14v1k3": 28.66,
-    "s8u14v1k4": 28.66,
-    "s8u14v1k5": 28.66,
-    "s8u14v1k6": 102.29,
-    "s8u14v1k7": 102.29
+    "s8u14v1k1": 20.43,
+    "s8u14v1k2": 41.54,
+    "s8u14v1k3": 41.54,
+    "s8u14v1k4": 41.54,
+    "s8u14v1k5": 41.54,
+    "s8u14v1k6": 115.17,
+    "s8u14v1k7": 115.17
    },
    "up": true,
    "burned": true,
@@ -413618,258 +413638,298 @@
    "oldvoice": true
   },
   "14.2": {
-   "src": "media/mv/sc8/14-2-2.mp4?v=7798688",
+   "src": "media/mv/sc8/14-2-2.mp4?v=8276977",
    "poster": "media/mv/sc8/14-2-2_poster.jpg",
    "srt": "media/mv/sc8/14-2-2.srt",
-   "dur": 160.04,
+   "dur": 175.04,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.67,
+     "Lesson 14.2: Planetary systems."
+    ],
+    [
+     4.55,
+     "In this lesson, you will learn to describe the Solar System, how it formed, and the asteroids, dwarf planets and comets in it."
+    ],
+    [
+     12.22,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.83,
      "A planetary system is one star and all the objects held in orbit around it by gravity: planets, moons, comets, asteroids and tiny bits of ice and rock."
     ],
     [
-     16.56,
+     31.59,
      "Ours is the Solar System, with the Sun at its centre."
     ],
     [
-     23.69,
+     38.71,
      "Eight planets orbit the Sun in elliptical paths."
     ],
     [
-     26.55,
+     41.58,
      "Mercury, Venus, Earth and Mars are rocky planets; Jupiter, Saturn, Uranus and Neptune are gas planets."
     ],
     [
-     32.65,
+     47.67,
      "All except Mercury and Venus have moons."
     ],
     [
-     39.09,
+     54.11,
      "Planets and moons are non-luminous: we see them because they reflect sunlight."
     ],
     [
-     43.76,
+     58.78,
      "That's why stars twinkle but planets shine with a steady light."
     ],
     [
-     47.53,
+     62.56,
      "Astronomers have found over four thousand other stars with planets, called exoplanets."
     ],
     [
-     54.54,
+     69.56,
      "NASA's planetary fact sheet gives the time each planet takes to travel once around the Sun, measured in Earth years."
     ],
     [
-     61.76,
+     76.79,
      "Mercury takes less than a quarter of a year, Earth takes one year, and Mars almost two."
     ],
     [
-     67.84,
+     82.86,
      "But Jupiter takes about 12 years and Saturn nearly 30."
     ],
     [
-     72.54,
+     87.56,
      "Pause and decide: what is the pattern between a planet's distance from the Sun and the time it takes to complete one orbit?"
     ],
     [
-     84.62,
+     99.65,
      "About 4.6 billion years ago, the Solar System formed from a nebula: a giant cloud of gas and stellar dust."
     ],
     [
-     92.25,
+     107.27,
      "Gravity pulled it inwards and it began to spin, forming a hot protostar at the centre, which became the Sun."
     ],
     [
-     99.34,
+     114.37,
      "Around it, dust and rock stuck together into protoplanets, which grew into planets."
     ],
     [
-     108.49,
+     123.52,
      "Rocks left over became asteroids."
     ],
     [
-     110.38,
+     125.4,
      "Most orbit between Mars and Jupiter, in the asteroid belt, where Jupiter's strong gravity stopped them forming a planet."
     ],
     [
-     121.28,
+     136.3,
      "Dwarf planets are bigger than asteroids but smaller than planets, and gravity has rounded their shape."
     ],
     [
-     127.73,
+     142.76,
      "Pluto was reclassified as a dwarf planet in 2006."
     ],
     [
-     130.84,
+     145.86,
      "Beyond Neptune lies the Kuiper Belt, full of icy objects."
     ],
     [
-     138.49,
+     153.52,
      "Comets are made of ice, dust and rock and follow very long, thin orbits."
     ],
     [
-     142.66,
+     157.69,
      "Near the Sun, the ice turns to gas, releasing dust that the Sun's radiation pushes into a tail."
     ],
     [
-     148.16,
+     163.19,
      "So a comet's tail always points away from the Sun."
     ]
    ],
    "times": {
-    "s8u14v2k1": 22.19,
-    "s8u14v2k2": 37.59,
-    "s8u14v2k3": 82.27,
-    "s8u14v2k4": 106.99,
-    "s8u14v2k5": 119.78,
-    "s8u14v2k6": 136.99,
-    "s8u14v2k7": 153.61
+    "s8u14v2k1": 37.21,
+    "s8u14v2k2": 52.61,
+    "s8u14v2k3": 97.3,
+    "s8u14v2k4": 122.02,
+    "s8u14v2k5": 134.8,
+    "s8u14v2k6": 152.02,
+    "s8u14v2k7": 168.63
    },
    "chapters": [
     [
-     7.55,
+     22.58,
      "The Solar System"
     ],
     [
-     54.29,
+     69.31,
      "Real data: time for one orbit"
     ],
     [
-     84.37,
+     99.4,
      "How the Solar System formed"
     ]
    ],
    "rev": {
-    "s8u14v2k1": 7.55,
-    "s8u14v2k2": 7.55,
-    "s8u14v2k3": 54.29,
-    "s8u14v2k4": 84.37,
-    "s8u14v2k5": 84.37,
-    "s8u14v2k6": 84.37,
-    "s8u14v2k7": 84.37
+    "s8u14v2k1": 22.58,
+    "s8u14v2k2": 22.58,
+    "s8u14v2k3": 69.31,
+    "s8u14v2k4": 99.4,
+    "s8u14v2k5": 99.4,
+    "s8u14v2k6": 99.4,
+    "s8u14v2k7": 99.4
    },
    "up": true,
    "burned": true,
    "oldvoice": true
   },
   "14.3": {
-   "src": "media/mv/sc8/14-3-2.mp4?v=5907846",
+   "src": "media/mv/sc8/14-3-2.mp4?v=6404827",
    "poster": "media/mv/sc8/14-3-2_poster.jpg",
    "srt": "media/mv/sc8/14-3-2.srt",
-   "dur": 130.24,
+   "dur": 144.72,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 8 Science."
+    ],
+    [
+     2.67,
+     "Lesson 14.3: The Earth's magnetic field."
+    ],
+    [
+     5.12,
+     "In this lesson, you will learn to describe how Earth's magnetic field is produced and how it protects life."
+    ],
+    [
+     11.64,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.28,
      "Earth has a solid inner core and a liquid outer core of molten iron and nickel."
     ],
     [
-     12.43,
+     26.91,
      "This molten metal is always moving, creating electric currents that produce a magnetic field."
     ],
     [
-     17.87,
+     32.35,
      "So Earth's core acts like a giant magnet, with a field reaching far into space."
     ],
     [
-     26.55,
+     41.03,
      "The magnetic North pole isn't at the geographic pole, and it wanders by tens of kilometres a year."
     ],
     [
-     36.2,
+     50.68,
      "The field deflects the solar wind, charged particles from the Sun that could strip away our atmosphere and harm life."
     ],
     [
-     46.94,
+     61.43,
      "The solar wind also creates beautiful auroras, the northern and southern lights, when its particles collide with atoms in the atmosphere and give out light."
     ],
     [
-     59.99,
+     74.47,
      "And spacecraft can use solar sails, pushed by the solar wind, to travel through space."
     ],
     [
-     70.16,
+     84.64,
      "Now it is your turn to shine!"
     ],
     [
-     71.84,
+     86.32,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     76.49,
+     90.98,
      "Question 1: What is the Milky Way?"
     ],
     [
-     78.42,
+     92.9,
      "Pause the video now."
     ],
     [
-     83.55,
+     98.03,
      "Answer: A spiral galaxy of billions of stars, including the Sun."
     ],
     [
-     88.22,
+     102.7,
      "Question 2: Name the four shapes of galaxies."
     ],
     [
-     91.04,
+     105.52,
      "Pause the video now."
     ],
     [
-     96.29,
+     110.77,
      "Answer: Spiral, elliptical, lenticular and irregular."
     ],
     [
-     100.5,
+     114.98,
      "Question 3: Why does a comet's tail point away from the Sun?"
     ],
     [
-     104.11,
+     118.59,
      "Pause the video now."
     ],
     [
-     109.37,
+     123.85,
      "Answer: The Sun's radiation pushes the dust away."
     ],
     [
-     112.86,
+     127.35,
      "Question 4: What causes Earth's magnetic field?"
     ],
     [
-     115.78,
+     130.26,
      "Pause the video now."
     ],
     [
-     121.07,
+     135.55,
      "Answer: Moving molten iron and nickel in the outer core."
     ]
    ],
    "times": {
-    "s8u14v3k1": 25.05,
-    "s8u14v3k2": 34.7,
-    "s8u14v3k3": 45.44,
-    "s8u14v3k4": 58.49,
-    "s8u14v3k5": 67.81,
-    "s8u14v3k6": 107.87,
-    "s8u14v3k7": 119.57
+    "s8u14v3k1": 39.53,
+    "s8u14v3k2": 49.18,
+    "s8u14v3k3": 59.93,
+    "s8u14v3k4": 72.97,
+    "s8u14v3k5": 82.29,
+    "s8u14v3k6": 122.35,
+    "s8u14v3k7": 134.05
    },
    "chapters": [
     [
-     7.55,
+     22.03,
      "Earth's magnetic field"
     ],
     [
-     69.91,
+     84.39,
      "Your turn to shine"
     ]
    ],
    "rev": {
-    "s8u14v3k1": 7.55,
-    "s8u14v3k2": 7.55,
-    "s8u14v3k3": 7.55,
-    "s8u14v3k4": 7.55,
-    "s8u14v3k5": 7.55,
-    "s8u14v3k6": 69.91,
-    "s8u14v3k7": 69.91
+    "s8u14v3k1": 22.03,
+    "s8u14v3k2": 22.03,
+    "s8u14v3k3": 22.03,
+    "s8u14v3k4": 22.03,
+    "s8u14v3k5": 22.03,
+    "s8u14v3k6": 84.39,
+    "s8u14v3k7": 84.39
    },
    "up": true,
    "burned": true,
