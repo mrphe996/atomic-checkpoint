@@ -1,0 +1,159 @@
+1
+00:00:07,800 --> 00:00:11,410
+Welcome to Unit 7: Exothermic and Endothermic Changes.
+
+2
+00:00:11,460 --> 00:00:16,610
+Nearly three billion people don't have clean fuel for cooking.
+
+3
+00:00:16,660 --> 00:00:22,320
+Biogas digesters use bacteria to turn crop waste and animal manure into biogas, a cleaner fuel.
+
+4
+00:00:22,370 --> 00:00:25,270
+Some changes release energy, and some take it in.
+
+5
+00:00:25,320 --> 00:00:28,930
+Let's find out which is which.
+
+6
+00:00:28,980 --> 00:00:36,030
+When wood burns, it reacts with oxygen and releases its stored chemical energy as heat, warming the air around it.
+
+7
+00:00:36,080 --> 00:00:39,650
+'Exo' means out, and 'thermic' means heat.
+
+8
+00:00:39,700 --> 00:00:44,060
+An exothermic reaction releases energy to the surroundings, so the temperature goes up.
+
+9
+00:00:44,110 --> 00:00:50,950
+The products end up with less energy than the reactants.
+
+10
+00:00:51,000 --> 00:00:54,980
+We can often notice the energy: a sparkler gives off heat and light.
+
+11
+00:00:55,030 --> 00:00:59,240
+And when plaster of Paris is mixed with water, it reacts to form gypsum.
+
+12
+00:00:59,290 --> 00:01:08,280
+A setting plaster cast feels warm, because the reaction releases heat.
+
+13
+00:01:08,330 --> 00:01:10,900
+Water in a beaker is at 20 degrees Celsius.
+
+14
+00:01:10,950 --> 00:01:14,000
+A spoonful of solid calcium chloride is stirred in.
+
+15
+00:01:14,050 --> 00:01:17,780
+Predict: will the temperature go up, go down or stay the same?
+
+16
+00:01:17,830 --> 00:01:22,860
+Pause and decide.
+
+17
+00:01:22,910 --> 00:01:23,300
+Watch.
+
+18
+00:01:23,350 --> 00:01:26,800
+The calcium chloride dissolves as it is stirred.
+
+19
+00:01:26,850 --> 00:01:30,000
+The thermometer rises to 38 degrees Celsius.
+
+20
+00:01:30,050 --> 00:01:35,660
+The beaker feels warm.
+
+21
+00:01:35,710 --> 00:01:36,880
+Explain what you saw.
+
+22
+00:01:36,930 --> 00:01:42,870
+Dissolving calcium chloride releases heat to the surroundings, so the temperature of the water goes up.
+
+23
+00:01:42,920 --> 00:01:45,310
+A change that releases heat is exothermic.
+
+24
+00:01:45,360 --> 00:01:49,680
+This is how some self-heating packs and hand warmers work.
+
+25
+00:01:49,730 --> 00:01:56,840
+Pause and explain it in your own words.
+
+26
+00:01:56,890 --> 00:01:58,980
+There are many exothermic reactions.
+
+27
+00:01:59,030 --> 00:02:02,190
+Combustion is burning fuel in oxygen.
+
+28
+00:02:02,240 --> 00:02:07,540
+Neutralisation is an acid reacting with an alkali to make a salt and water.
+
+29
+00:02:07,590 --> 00:02:11,550
+Hydration is a substance reacting with water, like cement setting.
+
+30
+00:02:11,600 --> 00:02:16,730
+Reactive metals reacting with water, like sodium, are exothermic too.
+
+31
+00:02:16,780 --> 00:02:18,480
+Rusting releases heat slowly.
+
+32
+00:02:18,530 --> 00:02:26,560
+And aerobic respiration in your cells releases energy from glucose.
+
+33
+00:02:26,610 --> 00:02:32,910
+Remember, a reaction doesn't always make one pure product: often it makes a mixture of substances.
+
+34
+00:02:32,960 --> 00:02:39,280
+An exothermic process is any change that releases heat, including physical changes.
+
+35
+00:02:39,330 --> 00:02:45,150
+When water freezes, its particles lose energy, slow down and lock into fixed positions, releasing heat.
+
+36
+00:02:45,200 --> 00:02:52,560
+No new substance is formed, and the change can be reversed.
+
+37
+00:02:52,610 --> 00:02:59,950
+Dissolving some substances, like calcium chloride or solid sodium hydroxide, releases heat too, so the solution feels warm.
+
+38
+00:03:00,000 --> 00:03:04,140
+Instant heat packs for sports injuries work this way.
+
+39
+00:03:04,190 --> 00:03:09,590
+Crystallisation, when crystals form from a supersaturated solution, is also exothermic.
+
+40
+00:03:09,640 --> 00:03:21,150
+Press a reusable hand warmer, and it crystallises, heating up to about 54 degrees Celsius.
