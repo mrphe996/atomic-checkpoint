@@ -408191,669 +408191,725 @@
    "oldvoice": true
   },
   "2.1": {
-   "src": "media/mv/sc8/2-1-2.mp4?v=9359822",
+   "src": "media/mv/sc8/2-1-2.mp4?v=9847197",
    "poster": "media/mv/sc8/2-1-2_poster.jpg",
    "srt": "media/mv/sc8/2-1-2.srt",
-   "dur": 210.88,
+   "dur": 228.44,
    "captions": [
     [
      0.6,
-     "Welcome to Unit 2: Human Body Systems."
+     "Welcome to Camday."
     ],
     [
-     7.8,
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 2.1: The musculoskeletal system."
+    ],
+    [
+     5.03,
+     "In this lesson, you will learn to describe the jobs of the skeleton, identify ball-and-socket and hinge joints and explain how antagonistic muscles move a joint."
+    ],
+    [
+     14.79,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     25.37,
      "When you lift a weight, take a deep breath or feel your heart beating, your body systems are working together."
     ],
     [
-     15.11,
+     32.69,
      "In this unit, we'll explore the bones and muscles that move us, the lungs that bring in oxygen, and the blood that carries it everywhere."
     ],
     [
-     24.6,
+     42.18,
      "Our musculoskeletal system is made of bones, joints and muscles."
     ],
     [
-     28.47,
+     46.04,
      "The bones form the skeleton."
     ],
     [
-     31.16,
+     48.74,
      "The skeleton gives the body support and shape, allows it to move, and protects vital organs."
     ],
     [
-     37.48,
+     55.05,
      "The skull protects the brain, and the ribs protect the heart and lungs."
     ],
     [
-     42.46,
+     60.03,
      "A newborn baby's bones and muscles are soft and weak, but they grow harder and stronger with age."
     ],
     [
-     48.06,
+     65.63,
      "Human bone is almost five times as strong as a steel bar of the same mass!"
     ],
     [
-     52.33,
+     69.9,
      "In old age, bones and muscles may weaken again."
     ],
     [
-     59.94,
+     77.51,
      "Bones can't bend."
     ],
     [
-     60.93,
+     78.5,
      "A joint is a place where two or more bones meet, allowing movement."
     ],
     [
-     64.83,
+     82.4,
      "Some joints, like those in the skull and the pelvis, don't move at all."
     ],
     [
-     68.96,
+     86.53,
      "They are fixed joints."
     ],
     [
-     74.29,
+     91.86,
      "Moveable joints include ball-and-socket joints."
     ],
     [
-     77.08,
+     94.65,
      "A ball-shaped bone end fits into a cup-shaped socket, so the bone can move in many directions, even in a full circle."
     ],
     [
-     84.03,
+     101.6,
      "Your shoulder and hip are ball-and-socket joints."
     ],
     [
-     87.93,
+     105.51,
      "A hinge joint allows movement back and forth in one direction only, like a door hinge: the door just opens and closes."
     ],
     [
-     94.86,
+     112.43,
      "That comparison is called an analogy."
     ],
     [
-     97.03,
+     114.6,
      "Your elbow, knee, fingers and toes have hinge joints."
     ],
     [
-     105.04,
+     122.61,
      "This model arm has two card bones joined by a paper fastener at the elbow, and a strip of elastic as the biceps."
     ],
     [
-     112.45,
+     130.02,
      "Predict: will the arm bend if we push the elastic, or only if we pull it?"
     ],
     [
-     116.5,
+     134.08,
      "Pause and decide."
     ],
     [
-     121.5,
+     139.07,
      "Watch."
     ],
     [
-     121.86,
+     139.43,
      "First we push the elastic towards the elbow."
     ],
     [
-     124.53,
+     142.1,
      "It just bends and nothing moves."
     ],
     [
-     127.47,
+     145.04,
      "Then we pull the elastic, shortening it."
     ],
     [
-     129.84,
+     147.41,
      "The lower arm lifts and the elbow bends."
     ],
     [
-     133.21,
+     150.78,
      "Explain what you saw."
     ],
     [
-     134.45,
+     152.02,
      "Like the elastic, a muscle can only pull, by contracting and getting shorter."
     ],
     [
-     139.01,
+     156.58,
      "It cannot push."
     ],
     [
-     139.89,
+     157.47,
      "So muscles work in antagonistic pairs: the biceps pulls to bend the arm, and the triceps pulls to straighten it again."
     ],
     [
-     146.88,
+     164.45,
      "Pause and explain it in your own words."
     ],
     [
-     154.08,
+     171.65,
      "We have more than 600 muscles."
     ],
     [
-     155.96,
+     173.53,
      "Skeletal muscles are attached to bones by tough cords called tendons."
     ],
     [
-     164.32,
+     181.9,
      "When a muscle contracts, it gets shorter and fatter and pulls on the bone."
     ],
     [
-     168.43,
+     186.0,
      "When it relaxes, it returns to its original shape."
     ],
     [
-     171.21,
+     188.78,
      "Muscles can pull, but they can never push!"
     ],
     [
-     174.54,
+     192.11,
      "So they work in pairs that pull in opposite directions: antagonistic muscles."
     ],
     [
-     179.73,
+     197.3,
      "In your arm, the biceps and triceps are an antagonistic pair."
     ],
     [
-     184.84,
+     202.41,
      "To bend your arm, the biceps contracts and pulls the lower arm up, while the triceps relaxes."
     ],
     [
-     191.09,
+     208.67,
      "To straighten your arm, the triceps contracts and pulls the lower arm down, while the biceps relaxes."
     ],
     [
-     198.33,
+     215.9,
      "Your thigh muscles work the same way to bend and straighten your leg."
     ]
    ],
    "times": {
-    "s8u02v1k1": 57.59,
-    "s8u02v1k2": 72.79,
-    "s8u02v1k3": 102.69,
-    "s8u02v1k4": 120.0,
-    "s8u02v1k5": 151.73,
-    "s8u02v1k6": 162.82,
-    "s8u02v1k7": 204.43
+    "s8u02v1k1": 75.16,
+    "s8u02v1k2": 90.36,
+    "s8u02v1k3": 120.26,
+    "s8u02v1k4": 137.57,
+    "s8u02v1k5": 169.3,
+    "s8u02v1k6": 180.4,
+    "s8u02v1k7": 222.0
    },
    "chapters": [
     [
-     7.55,
+     25.12,
      "Body systems working together"
     ],
     [
-     24.36,
+     41.93,
      "The skeleton"
     ],
     [
-     59.69,
+     77.26,
      "Joints"
     ],
     [
-     104.79,
+     122.36,
      "Predict, watch, explain: the model arm"
     ],
     [
-     153.83,
+     171.4,
      "Muscles work in pairs"
     ]
    ],
    "rev": {
-    "s8u02v1k1": 24.36,
-    "s8u02v1k2": 59.69,
-    "s8u02v1k3": 59.69,
-    "s8u02v1k4": 104.79,
-    "s8u02v1k5": 104.79,
-    "s8u02v1k6": 153.83,
-    "s8u02v1k7": 153.83
+    "s8u02v1k1": 41.93,
+    "s8u02v1k2": 77.26,
+    "s8u02v1k3": 77.26,
+    "s8u02v1k4": 122.36,
+    "s8u02v1k5": 122.36,
+    "s8u02v1k6": 171.4,
+    "s8u02v1k7": 171.4
    },
    "up": true,
    "burned": true,
    "oldvoice": true
   },
   "2.2": {
-   "src": "media/mv/sc8/2-2-2.mp4?v=11345401",
+   "src": "media/mv/sc8/2-2-2.mp4?v=11724646",
    "poster": "media/mv/sc8/2-2-2_poster.jpg",
    "srt": "media/mv/sc8/2-2-2.srt",
-   "dur": 246.76,
+   "dur": 261.48,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 2.2: The respiratory system."
+    ],
+    [
+     4.79,
+     "In this lesson, you will learn to describe the structure of the respiratory system and how breathing in and out works."
+    ],
+    [
+     11.95,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.54,
      "We get oxygen from the air we breathe, using the respiratory system."
     ],
     [
-     11.82,
+     26.56,
      "Air enters through the nose or mouth."
     ],
     [
-     15.01,
+     29.74,
      "It travels down the trachea, which divides into two bronchi, one for each lung."
     ],
     [
-     20.66,
+     35.39,
      "Inside the lungs, each bronchus branches into smaller tubes called bronchioles."
     ],
     [
-     26.06,
+     40.79,
      "Each bronchiole ends in tiny air sacs called alveoli."
     ],
     [
-     33.68,
+     48.42,
      "Below the lungs is a dome-shaped sheet of muscle called the diaphragm."
     ],
     [
-     39.2,
+     53.94,
      "Breathing is the physical process of moving air into and out of the lungs."
     ],
     [
-     44.35,
+     59.08,
      "Breathing in, or inhaling: the intercostal muscles between the ribs contract, pulling the ribs up and out."
     ],
     [
-     50.65,
+     65.38,
      "The diaphragm contracts and moves down."
     ],
     [
-     52.97,
+     67.7,
      "The chest gets bigger, the lungs expand, and the air pressure inside drops."
     ],
     [
-     57.42,
+     72.16,
      "Air from outside, at higher pressure, rushes in."
     ],
     [
-     64.32,
+     79.06,
      "Breathing out, or exhaling: the intercostal muscles relax and the ribs move down and in."
     ],
     [
-     69.53,
+     84.27,
      "The diaphragm relaxes and domes upwards."
     ],
     [
-     71.9,
+     86.63,
      "The chest gets smaller, the pressure in the lungs rises, and air is pushed out."
     ],
     [
-     78.42,
+     93.15,
      "Room air is pumped through one tube of clear limewater."
     ],
     [
-     81.75,
+     96.48,
      "A student gently breathes out through a straw into a second tube."
     ],
     [
-     86.68,
+     101.42,
      "Predict: which limewater will turn milky first?"
     ],
     [
-     89.14,
+     103.88,
      "Pause and decide."
     ],
     [
-     94.08,
+     108.82,
      "Watch."
     ],
     [
-     94.45,
+     109.19,
      "Bubbles pass through both tubes for one minute."
     ],
     [
-     98.32,
+     113.06,
      "The limewater with breathed-out air turns milky quickly."
     ],
     [
-     101.49,
+     116.23,
      "The other is only slightly cloudy."
     ],
     [
-     104.42,
+     119.15,
      "Explain what you saw."
     ],
     [
-     105.69,
+     120.43,
      "Limewater turns milky with carbon dioxide."
     ],
     [
-     108.25,
+     122.98,
      "Breathed-out air contains about 4 percent carbon dioxide, a hundred times more than room air, because our cells make carbon dioxide in respiration."
     ],
     [
-     117.19,
+     131.92,
      "Pause and explain it in your own words."
     ],
     [
-     124.46,
+     139.19,
      "These are typical percentages of oxygen and carbon dioxide in the air we breathe in and the air we breathe out."
     ],
     [
-     131.99,
+     146.72,
      "The air we breathe out has less oxygen, 16 percent instead of 21,"
     ],
     [
-     137.41,
+     152.15,
      "and much more carbon dioxide: about 4 percent instead of 0.04."
     ],
     [
-     142.71,
+     157.44,
      "Pause and decide: where did the missing oxygen go, and where did the extra carbon dioxide come from?"
     ],
     [
-     152.69,
+     167.42,
      "The air we breathe out is different from the air we breathe in."
     ],
     [
-     156.56,
+     171.3,
      "It contains less oxygen, 16 percent instead of 21, and about a hundred times more carbon dioxide, 4 percent."
     ],
     [
-     164.2,
+     178.94,
      "It also has more water vapour: breathe on a mirror and it mists up!"
     ],
     [
-     170.11,
+     184.84,
      "Gas exchange happens in the alveoli, which are surrounded by tiny blood vessels called capillaries."
     ],
     [
-     176.59,
+     191.33,
      "Oxygen moves from the air in the alveoli into the blood, and carbon dioxide moves from the blood into the alveoli, to be breathed out."
     ],
     [
-     185.38,
+     200.11,
      "The gases move by diffusion: from an area of high concentration to an area of low concentration."
     ],
     [
-     191.03,
+     205.77,
      "The walls of the alveoli and capillaries are only one cell thick, so gases pass through quickly."
     ],
     [
-     201.59,
+     216.33,
      "Breathing and respiration are different!"
     ],
     [
-     203.87,
+     218.6,
      "Breathing moves air in and out."
     ],
     [
-     205.63,
+     220.36,
      "Respiration is a chemical process in our cells that releases energy from food."
     ],
     [
-     211.07,
+     225.8,
      "When it uses oxygen, it's called aerobic respiration: glucose plus oxygen gives carbon dioxide plus water."
     ],
     [
-     218.64,
+     233.38,
      "Starch from our food is digested into a sugar called glucose."
     ],
     [
-     222.26,
+     236.99,
      "In the mitochondria of plant and animal cells, a series of reactions releases its energy in a controlled, steady way, powering life processes all the time, even while we sleep."
     ],
     [
-     232.69,
+     247.42,
      "Germinating seeds respire too: the carbon dioxide they give off turns limewater milky."
     ]
    ],
    "times": {
-    "s8u02v2k1": 32.18,
-    "s8u02v2k2": 62.82,
-    "s8u02v2k3": 92.58,
-    "s8u02v2k4": 122.11,
-    "s8u02v2k5": 151.19,
-    "s8u02v2k6": 199.24,
-    "s8u02v2k7": 240.33
+    "s8u02v2k1": 46.92,
+    "s8u02v2k2": 77.56,
+    "s8u02v2k3": 107.32,
+    "s8u02v2k4": 136.84,
+    "s8u02v2k5": 165.92,
+    "s8u02v2k6": 213.98,
+    "s8u02v2k7": 255.07
    },
    "chapters": [
     [
-     7.55,
+     22.29,
      "The respiratory system"
     ],
     [
-     38.95,
+     53.69,
      "Breathing in and out"
     ],
     [
-     78.17,
+     92.9,
      "Predict, watch, explain: limewater"
     ],
     [
-     124.21,
+     138.94,
      "Real data: the air we breathe in and out"
     ],
     [
-     169.86,
+     184.59,
      "Gas exchange in the alveoli"
     ],
     [
-     201.34,
+     216.08,
      "Breathing is not respiration"
     ]
    ],
    "rev": {
-    "s8u02v2k1": 7.55,
-    "s8u02v2k2": 38.95,
-    "s8u02v2k3": 78.17,
-    "s8u02v2k4": 78.17,
-    "s8u02v2k5": 124.21,
-    "s8u02v2k6": 169.86,
-    "s8u02v2k7": 201.34
+    "s8u02v2k1": 22.29,
+    "s8u02v2k2": 53.69,
+    "s8u02v2k3": 92.9,
+    "s8u02v2k4": 92.9,
+    "s8u02v2k5": 138.94,
+    "s8u02v2k6": 184.59,
+    "s8u02v2k7": 216.08
    },
    "up": true,
    "burned": true,
    "oldvoice": true
   },
   "2.3": {
-   "src": "media/mv/sc8/2-3-2.mp4?v=13039414",
+   "src": "media/mv/sc8/2-3-2.mp4?v=13239070",
    "poster": "media/mv/sc8/2-3-2_poster.jpg",
    "srt": "media/mv/sc8/2-3-2.srt",
-   "dur": 239.84,
+   "dur": 253.72,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.65,
+     "Lesson 2.3: The circulatory system."
+    ],
+    [
+     4.76,
+     "In this lesson, you will learn to describe the heart, blood vessels and the parts of blood and their jobs."
+    ],
+    [
+     11.15,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     21.68,
      "Think of the circulatory system as a transport system, like roads and railways carrying goods around a country."
     ],
     [
-     14.33,
+     28.21,
      "It has three parts: the heart, the blood vessels and the blood."
     ],
     [
-     19.04,
+     32.92,
      "The heart is a double pump: the right side pumps deoxygenated blood to the lungs, and the left side pumps oxygenated blood to the rest of the body."
     ],
     [
-     31.5,
+     45.38,
      "Arteries carry oxygenated blood away from the heart."
     ],
     [
-     34.66,
+     48.54,
      "Veins carry deoxygenated blood back to the heart."
     ],
     [
-     37.63,
+     51.51,
      "Tiny capillaries connect them, delivering oxygen and nutrients to cells and taking away waste like carbon dioxide."
     ],
     [
-     49.45,
+     63.33,
      "When blood is spun in a centrifuge, it separates into layers."
     ],
     [
-     53.1,
+     66.98,
      "Here are the approximate percentages of each part."
     ],
     [
-     57.1,
+     70.98,
      "More than half of blood is plasma, a yellow liquid."
     ],
     [
-     60.26,
+     74.14,
      "Almost all the rest is red blood cells."
     ],
     [
-     63.68,
+     77.56,
      "White blood cells and platelets make up only about 1 percent."
     ],
     [
-     68.05,
+     81.93,
      "Pause and decide: which part of the blood transports glucose and carbon dioxide, and which part carries oxygen?"
     ],
     [
-     78.71,
+     92.59,
      "An adult has about five litres of blood."
     ],
     [
-     81.15,
+     95.03,
      "Spin it fast in a centrifuge, and it separates into layers: about 55 percent is pale yellow plasma, 41 percent is red blood cells, and a thin layer of white blood cells and platelets."
     ],
     [
-     97.18,
+     111.06,
      "Red blood cells carry oxygen."
     ],
     [
-     99.0,
+     112.88,
      "Their red pigment, haemoglobin, joins with oxygen in the lungs and releases it where oxygen is low."
     ],
     [
-     106.21,
+     120.1,
      "They have no nucleus, leaving more room for haemoglobin, and their biconcave disc shape gives them a large surface area to take in and release oxygen quickly."
     ],
     [
-     119.11,
+     132.99,
      "White blood cells defend the body."
     ],
     [
-     121.17,
+     135.05,
      "Some wrap around pathogens and destroy them, which is called phagocytosis."
     ],
     [
-     125.64,
+     139.52,
      "Others make antibodies that disable microorganisms."
     ],
     [
-     129.72,
+     143.6,
      "Platelets are bits of cells that help blood clot and form scabs over cuts, keeping pathogens out."
     ],
     [
-     136.33,
+     150.21,
      "And plasma transports blood cells, plus dissolved glucose, nutrients and carbon dioxide."
     ],
     [
-     146.68,
+     160.57,
      "Donating blood saves lives."
     ],
     [
-     148.27,
+     162.15,
      "We have different blood types, based partly on the antibodies in our blood."
     ],
     [
-     152.68,
+     166.56,
      "The main blood groups are A, B, AB and O, each either positive or negative."
     ],
     [
-     158.1,
+     171.98,
      "People with O negative blood are universal donors: their blood can be given safely to anyone, so it's in high demand for emergencies."
     ],
     [
-     170.07,
+     183.95,
      "People with AB positive blood are universal recipients: they can receive any blood type."
     ],
     [
-     177.12,
+     191.0,
      "Now it is your turn to shine!"
     ],
     [
-     178.82,
+     192.7,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     183.53,
+     197.41,
      "Question 1: What type of joint is the elbow, and what movement does it allow?"
     ],
     [
-     188.16,
+     202.05,
      "Pause the video now."
     ],
     [
-     193.37,
+     207.25,
      "Answer: A hinge joint, back and forth in one direction."
     ],
     [
-     197.57,
+     211.45,
      "Question 2: Why do muscles work in antagonistic pairs?"
     ],
     [
-     200.85,
+     214.73,
      "Pause the video now."
     ],
     [
-     206.06,
+     219.95,
      "Answer: Muscles can only pull, not push."
     ],
     [
-     209.42,
+     223.3,
      "Question 3: Write the word equation for aerobic respiration."
     ],
     [
-     213.18,
+     227.06,
      "Pause the video now."
     ],
     [
-     218.43,
+     232.32,
      "Answer: glucose plus oxygen leads to carbon dioxide plus water."
     ],
     [
-     223.17,
+     237.06,
      "Question 4: What is the function of red blood cells?"
     ],
     [
-     226.33,
+     240.21,
      "Pause the video now."
     ],
     [
-     231.54,
+     245.42,
      "Answer: To carry oxygen around the body."
     ]
    ],
    "times": {
-    "s8u02v3k1": 30.0,
-    "s8u02v3k2": 47.1,
-    "s8u02v3k3": 77.21,
-    "s8u02v3k4": 94.83,
-    "s8u02v3k5": 117.61,
-    "s8u02v3k6": 144.33,
-    "s8u02v3k7": 168.57
+    "s8u02v3k1": 43.88,
+    "s8u02v3k2": 60.98,
+    "s8u02v3k3": 91.09,
+    "s8u02v3k4": 108.71,
+    "s8u02v3k5": 131.49,
+    "s8u02v3k6": 158.22,
+    "s8u02v3k7": 182.45
    },
    "chapters": [
     [
-     7.55,
+     21.43,
      "The circulatory system"
     ],
     [
-     49.2,
+     63.08,
      "Real data: what is in blood?"
     ],
     [
-     96.93,
+     110.81,
      "Blood cells and plasma"
     ],
     [
-     146.43,
+     160.31,
      "Donating blood"
     ],
     [
-     176.87,
+     190.75,
      "Your turn to shine"
     ]
    ],
    "rev": {
-    "s8u02v3k1": 7.55,
-    "s8u02v3k2": 7.55,
-    "s8u02v3k3": 49.2,
-    "s8u02v3k4": 49.2,
-    "s8u02v3k5": 96.93,
-    "s8u02v3k6": 96.93,
-    "s8u02v3k7": 146.43
+    "s8u02v3k1": 21.43,
+    "s8u02v3k2": 21.43,
+    "s8u02v3k3": 63.08,
+    "s8u02v3k4": 63.08,
+    "s8u02v3k5": 110.81,
+    "s8u02v3k6": 110.81,
+    "s8u02v3k7": 160.31
    },
    "up": true,
    "burned": true,

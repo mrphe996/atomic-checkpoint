@@ -1,163 +1,183 @@
 1
-00:00:07,800 --> 00:00:14,280
-Think of the circulatory system as a transport system, like roads and railways carrying goods around a country.
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
 
 2
-00:00:14,330 --> 00:00:18,990
-It has three parts: the heart, the blood vessels and the blood.
+00:00:01,690 --> 00:00:02,600
+Stage 8 Science.
 
 3
-00:00:19,040 --> 00:00:31,450
-The heart is a double pump: the right side pumps deoxygenated blood to the lungs, and the left side pumps oxygenated blood to the rest of the body.
+00:00:02,650 --> 00:00:04,710
+Lesson 2.3: The circulatory system.
 
 4
-00:00:31,500 --> 00:00:34,610
-Arteries carry oxygenated blood away from the heart.
+00:00:04,760 --> 00:00:11,100
+In this lesson, you will learn to describe the heart, blood vessels and the parts of blood and their jobs.
 
 5
-00:00:34,660 --> 00:00:37,580
-Veins carry deoxygenated blood back to the heart.
+00:00:11,150 --> 00:00:21,630
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:37,630 --> 00:00:49,400
-Tiny capillaries connect them, delivering oxygen and nutrients to cells and taking away waste like carbon dioxide.
+00:00:21,680 --> 00:00:28,160
+Think of the circulatory system as a transport system, like roads and railways carrying goods around a country.
 
 7
-00:00:49,450 --> 00:00:53,050
-When blood is spun in a centrifuge, it separates into layers.
+00:00:28,210 --> 00:00:32,870
+It has three parts: the heart, the blood vessels and the blood.
 
 8
-00:00:53,100 --> 00:00:57,050
-Here are the approximate percentages of each part.
+00:00:32,920 --> 00:00:45,330
+The heart is a double pump: the right side pumps deoxygenated blood to the lungs, and the left side pumps oxygenated blood to the rest of the body.
 
 9
-00:00:57,100 --> 00:01:00,210
-More than half of blood is plasma, a yellow liquid.
+00:00:45,380 --> 00:00:48,490
+Arteries carry oxygenated blood away from the heart.
 
 10
-00:01:00,260 --> 00:01:03,630
-Almost all the rest is red blood cells.
+00:00:48,540 --> 00:00:51,460
+Veins carry deoxygenated blood back to the heart.
 
 11
-00:01:03,680 --> 00:01:08,000
-White blood cells and platelets make up only about 1 percent.
+00:00:51,510 --> 00:01:03,280
+Tiny capillaries connect them, delivering oxygen and nutrients to cells and taking away waste like carbon dioxide.
 
 12
-00:01:08,050 --> 00:01:18,660
-Pause and decide: which part of the blood transports glucose and carbon dioxide, and which part carries oxygen?
+00:01:03,330 --> 00:01:06,930
+When blood is spun in a centrifuge, it separates into layers.
 
 13
-00:01:18,710 --> 00:01:21,100
-An adult has about five litres of blood.
+00:01:06,980 --> 00:01:10,930
+Here are the approximate percentages of each part.
 
 14
-00:01:21,150 --> 00:01:37,130
-Spin it fast in a centrifuge, and it separates into layers: about 55 percent is pale yellow plasma, 41 percent is red blood cells, and a thin layer of white blood cells and platelets.
+00:01:10,980 --> 00:01:14,090
+More than half of blood is plasma, a yellow liquid.
 
 15
-00:01:37,180 --> 00:01:38,950
-Red blood cells carry oxygen.
+00:01:14,140 --> 00:01:17,510
+Almost all the rest is red blood cells.
 
 16
-00:01:39,000 --> 00:01:46,160
-Their red pigment, haemoglobin, joins with oxygen in the lungs and releases it where oxygen is low.
+00:01:17,560 --> 00:01:21,880
+White blood cells and platelets make up only about 1 percent.
 
 17
-00:01:46,210 --> 00:01:59,060
-They have no nucleus, leaving more room for haemoglobin, and their biconcave disc shape gives them a large surface area to take in and release oxygen quickly.
+00:01:21,930 --> 00:01:32,540
+Pause and decide: which part of the blood transports glucose and carbon dioxide, and which part carries oxygen?
 
 18
-00:01:59,110 --> 00:02:01,120
-White blood cells defend the body.
+00:01:32,590 --> 00:01:34,980
+An adult has about five litres of blood.
 
 19
-00:02:01,170 --> 00:02:05,590
-Some wrap around pathogens and destroy them, which is called phagocytosis.
+00:01:35,030 --> 00:01:51,010
+Spin it fast in a centrifuge, and it separates into layers: about 55 percent is pale yellow plasma, 41 percent is red blood cells, and a thin layer of white blood cells and platelets.
 
 20
-00:02:05,640 --> 00:02:09,670
-Others make antibodies that disable microorganisms.
+00:01:51,060 --> 00:01:52,830
+Red blood cells carry oxygen.
 
 21
-00:02:09,720 --> 00:02:16,280
-Platelets are bits of cells that help blood clot and form scabs over cuts, keeping pathogens out.
+00:01:52,880 --> 00:02:00,050
+Their red pigment, haemoglobin, joins with oxygen in the lungs and releases it where oxygen is low.
 
 22
-00:02:16,330 --> 00:02:26,630
-And plasma transports blood cells, plus dissolved glucose, nutrients and carbon dioxide.
+00:02:00,100 --> 00:02:12,940
+They have no nucleus, leaving more room for haemoglobin, and their biconcave disc shape gives them a large surface area to take in and release oxygen quickly.
 
 23
-00:02:26,680 --> 00:02:28,220
-Donating blood saves lives.
+00:02:12,990 --> 00:02:15,000
+White blood cells defend the body.
 
 24
-00:02:28,270 --> 00:02:32,630
-We have different blood types, based partly on the antibodies in our blood.
+00:02:15,050 --> 00:02:19,470
+Some wrap around pathogens and destroy them, which is called phagocytosis.
 
 25
-00:02:32,680 --> 00:02:38,050
-The main blood groups are A, B, AB and O, each either positive or negative.
+00:02:19,520 --> 00:02:23,550
+Others make antibodies that disable microorganisms.
 
 26
-00:02:38,100 --> 00:02:50,020
-People with O negative blood are universal donors: their blood can be given safely to anyone, so it's in high demand for emergencies.
+00:02:23,600 --> 00:02:30,160
+Platelets are bits of cells that help blood clot and form scabs over cuts, keeping pathogens out.
 
 27
-00:02:50,070 --> 00:02:57,070
-People with AB positive blood are universal recipients: they can receive any blood type.
+00:02:30,210 --> 00:02:40,520
+And plasma transports blood cells, plus dissolved glucose, nutrients and carbon dioxide.
 
 28
-00:02:57,120 --> 00:02:58,770
-Now it is your turn to shine!
+00:02:40,570 --> 00:02:42,100
+Donating blood saves lives.
 
 29
-00:02:58,820 --> 00:03:03,480
-Pause the video after each question and try to answer it first.
+00:02:42,150 --> 00:02:46,510
+We have different blood types, based partly on the antibodies in our blood.
 
 30
-00:03:03,530 --> 00:03:08,110
-Question 1: What type of joint is the elbow, and what movement does it allow?
+00:02:46,560 --> 00:02:51,930
+The main blood groups are A, B, AB and O, each either positive or negative.
 
 31
-00:03:08,160 --> 00:03:13,320
-Pause the video now.
+00:02:51,980 --> 00:03:03,900
+People with O negative blood are universal donors: their blood can be given safely to anyone, so it's in high demand for emergencies.
 
 32
-00:03:13,370 --> 00:03:17,520
-Answer: A hinge joint, back and forth in one direction.
+00:03:03,950 --> 00:03:10,950
+People with AB positive blood are universal recipients: they can receive any blood type.
 
 33
-00:03:17,570 --> 00:03:20,800
-Question 2: Why do muscles work in antagonistic pairs?
+00:03:11,000 --> 00:03:12,650
+Now it is your turn to shine!
 
 34
-00:03:20,850 --> 00:03:26,010
-Pause the video now.
+00:03:12,700 --> 00:03:17,360
+Pause the video after each question and try to answer it first.
 
 35
-00:03:26,060 --> 00:03:29,370
-Answer: Muscles can only pull, not push.
+00:03:17,410 --> 00:03:22,000
+Question 1: What type of joint is the elbow, and what movement does it allow?
 
 36
-00:03:29,420 --> 00:03:33,130
-Question 3: Write the word equation for aerobic respiration.
+00:03:22,050 --> 00:03:27,200
+Pause the video now.
 
 37
-00:03:33,180 --> 00:03:38,380
-Pause the video now.
+00:03:27,250 --> 00:03:31,400
+Answer: A hinge joint, back and forth in one direction.
 
 38
-00:03:38,430 --> 00:03:43,120
-Answer: glucose plus oxygen leads to carbon dioxide plus water.
+00:03:31,450 --> 00:03:34,680
+Question 2: Why do muscles work in antagonistic pairs?
 
 39
-00:03:43,170 --> 00:03:46,280
-Question 4: What is the function of red blood cells?
-
-40
-00:03:46,330 --> 00:03:51,490
+00:03:34,730 --> 00:03:39,900
 Pause the video now.
 
+40
+00:03:39,950 --> 00:03:43,250
+Answer: Muscles can only pull, not push.
+
 41
-00:03:51,540 --> 00:03:59,790
+00:03:43,300 --> 00:03:47,010
+Question 3: Write the word equation for aerobic respiration.
+
+42
+00:03:47,060 --> 00:03:52,270
+Pause the video now.
+
+43
+00:03:52,320 --> 00:03:57,010
+Answer: glucose plus oxygen leads to carbon dioxide plus water.
+
+44
+00:03:57,060 --> 00:04:00,160
+Question 4: What is the function of red blood cells?
+
+45
+00:04:00,210 --> 00:04:05,370
+Pause the video now.
+
+46
+00:04:05,420 --> 00:04:13,670
 Answer: To carry oxygen around the body.
