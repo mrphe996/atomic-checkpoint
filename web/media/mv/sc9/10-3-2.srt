@@ -1,0 +1,55 @@
+1
+00:00:07,800 --> 00:00:12,540
+Heat dissipation is thermal energy spreading from a hotter region to a cooler one.
+
+2
+00:00:12,590 --> 00:00:20,340
+A freshly baked pie cools as its heat flows into the cooler air.
+
+3
+00:00:20,390 --> 00:00:23,660
+An ice pack on an injury absorbs heat from the skin.
+
+4
+00:00:23,710 --> 00:00:34,680
+An open system exchanges both energy and matter with its surroundings; a closed system exchanges only energy.
+
+5
+00:00:34,730 --> 00:00:44,020
+Insulation, as in a vacuum flask, slows the flow of heat, keeping drinks hot or cold for longer.
+
+6
+00:00:44,070 --> 00:00:45,670
+Nature uses dissipation too.
+
+7
+00:00:45,720 --> 00:00:50,860
+An African elephant's huge, thin ears give a large surface area, so blood cools quickly.
+
+8
+00:00:50,910 --> 00:01:00,300
+And phones and laptops are designed to dissipate heat so they don't overheat.
+
+9
+00:01:00,350 --> 00:01:04,980
+A cup of freshly made tea is left on a table in a room at 22 degrees Celsius.
+
+10
+00:01:05,030 --> 00:01:08,780
+Its temperature is measured every few minutes.
+
+11
+00:01:08,830 --> 00:01:12,550
+In the first five minutes the tea cools by 16 degrees.
+
+12
+00:01:12,600 --> 00:01:20,300
+Between 30 and 40 minutes it cools by only 5 degrees.
+
+13
+00:01:20,350 --> 00:01:28,420
+The curve gets less steep as the tea gets closer to room temperature.
+
+14
+00:01:28,470 --> 00:01:43,950
+Pause and decide: why does the tea cool more slowly as time goes on, and what temperature will it finally reach?

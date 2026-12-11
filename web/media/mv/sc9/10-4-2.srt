@@ -1,0 +1,83 @@
+1
+00:00:07,800 --> 00:00:11,940
+Rods of copper, steel and glass, all the same size, are heated at one end.
+
+2
+00:00:11,990 --> 00:00:16,670
+A metal pin is stuck to the far end of each rod with a little wax.
+
+3
+00:00:16,720 --> 00:00:19,370
+Predict: on which rod will the pin fall off first?
+
+4
+00:00:19,420 --> 00:00:24,340
+Pause and decide.
+
+5
+00:00:24,390 --> 00:00:24,720
+Watch.
+
+6
+00:00:24,770 --> 00:00:30,300
+After about 40 seconds the wax on the copper rod melts and its pin falls.
+
+7
+00:00:30,350 --> 00:00:32,810
+The steel pin falls after about 3 minutes.
+
+8
+00:00:32,860 --> 00:00:36,380
+The pin on the glass rod is still in place.
+
+9
+00:00:36,430 --> 00:00:37,630
+Explain what you saw.
+
+10
+00:00:37,680 --> 00:00:40,130
+Heat travels along the rods by conduction.
+
+11
+00:00:40,180 --> 00:00:44,290
+Particles at the hot end vibrate faster and pass the vibrations along.
+
+12
+00:00:44,340 --> 00:00:50,420
+Metals like copper also have free electrons that carry energy quickly, so copper is the best conductor.
+
+13
+00:00:50,470 --> 00:00:54,530
+Glass has no free electrons, so it is a poor conductor: an insulator.
+
+14
+00:00:54,580 --> 00:01:01,750
+Pause and explain it in your own words.
+
+15
+00:01:01,800 --> 00:01:10,570
+Conduction transfers heat through direct contact, mainly in solids: particles at the hot end of a spoon vibrate faster and pass the vibrations along.
+
+16
+00:01:10,620 --> 00:01:18,410
+Metals conduct well; plastic, wood, wool and air are insulators.
+
+17
+00:01:18,460 --> 00:01:20,760
+Convection happens in liquids and gases.
+
+18
+00:01:20,810 --> 00:01:27,620
+Heated fluid becomes less dense and rises; cooler, denser fluid sinks to take its place, making a convection current.
+
+19
+00:01:27,670 --> 00:01:33,960
+That's how a heater warms a whole room.
+
+20
+00:01:34,010 --> 00:01:47,430
+Radiation transfers heat by infrared waves, with no medium needed: that's how the Sun's heat crosses space.
+
+21
+00:01:47,480 --> 00:02:01,590
+Dull black surfaces absorb and emit it best; shiny white or silver surfaces reflect it.
