@@ -2116,16 +2116,19 @@
     : el('span', {}, 'Online payment opens soon. To enrol now, write to ', el('a', { href: 'mailto:' + ((window.ATOMIC_CONFIG || {}).supportEmail || '') }, (window.ATOMIC_CONFIG || {}).supportEmail || 'us'), '.'));
   function vietqrCard(keys) {
     if (!VQR.bank || !VQR.account || isGuest() || !keys.length) return el('div', {});
-    const amount = vndFor(keys.length), note = `CAMDAY ${String(st.id).replace(/-/g, '').slice(0, 8).toUpperCase()} ${keys.join(' ')}`, ok = el('p', { class: 'muted', role: 'status' }), e = errBox();
+    const base = vndFor(keys.length), vat = Number.isFinite(VQR.vat) ? VQR.vat : 10, tax = Math.round(base * vat / 100), amount = base + tax, note = `CAMDAY ${String(st.id).replace(/-/g, '').slice(0, 8).toUpperCase()} ${keys.join(' ')}`, ok = el('p', { class: 'muted', role: 'status' }), e = errBox();
     const src = `https://img.vietqr.io/image/${encodeURIComponent(VQR.bank)}-${encodeURIComponent(VQR.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(VQR.name || '')}`;
     const card = el('section', { class: 'card narrow', id: 'vietqr' }, el('h2', {}, 'Chuyển khoản ngân hàng (VietQR)'),
-      el('p', {}, `Quét mã bằng ứng dụng ngân hàng. Số tiền và nội dung đã điền sẵn: `, el('b', {}, vnd(amount)), '.'),
+      el('p', {}, `Quét mã bằng ứng dụng ngân hàng. Số tiền (đã gồm thuế) và nội dung đã điền sẵn: `, el('b', {}, vnd(amount)), '.'),
+      el('div', { class: 'ordrow' }, el('span', {}, 'Học phí'), el('b', { id: 'vqrBase' }, vnd(base))),
+      tax ? el('div', { class: 'ordrow' }, el('span', {}, `Thuế VAT ${vat}%`), el('b', { id: 'vqrTax' }, vnd(tax))) : '',
+      el('div', { class: 'ordrow tot' }, el('span', {}, 'Tổng cộng'), el('b', { id: 'vqrTotal' }, vnd(amount))),
       el('img', { src, alt: `Mã VietQR chuyển ${vnd(amount)} đến ${VQR.name || VQR.account}, nội dung ${note}`, width: 300, style: 'display:block;max-width:100%;margin:8px auto' }),
       el('div', { class: 'ordrow' }, el('span', {}, 'Ngân hàng / Số tài khoản'), el('b', {}, `${VQR.bank} · ${VQR.account}`)), VQR.name ? el('div', { class: 'ordrow' }, el('span', {}, 'Chủ tài khoản'), el('b', {}, VQR.name)) : '',
       el('div', { class: 'ordrow' }, el('span', {}, 'Nội dung chuyển khoản'), el('b', { id: 'vqrNote' }, note)),
       el('p', { class: 'muted' }, 'Sau khi chuyển khoản, bấm nút bên dưới. Camday mở khoá học trong vòng 24 giờ (thường vài giờ) và báo cho bạn.'), e,
       el('button', { class: 'btn primary', type: 'button', id: 'vqrPaid', onclick: async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
-        try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${keys.map(k => Core.stageName(k)).join(', ')} · ${st.name}` }); ok.textContent = 'Đã nhận. Camday sẽ kiểm tra tiền về và mở khoá học.'; }
+        try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${tax ? `gồm VAT ${vat}% ${vnd(tax)} · ` : ''}${keys.map(k => Core.stageName(k)).join(', ')} · ${st.name}` }); ok.textContent = 'Đã nhận. Camday sẽ kiểm tra tiền về và mở khoá học.'; }
         catch (x) { b.disabled = false; e.textContent = errText(x); } } }, 'Tôi đã chuyển khoản'), ok);
     // already reported and waiting for the admin: say so instead of asking again
     Backend.reports().then(rs => { const r = (rs || []).find(x => x.kind === 'billing' && x.status === 'open' && String(x.message || '').includes(note)); if (!r) return;

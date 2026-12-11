@@ -17,7 +17,7 @@ const cfg = {
   // lesson videos live outside the repo: VIDEO_BASE=https://<ref>.supabase.co/storage/v1/object/public/lesson-videos/ (default on Vercel; empty elsewhere = the local web/media/mv files)
   videoBase: e('VIDEO_BASE', process.env.VERCEL ? 'https://camrubtiydncxqyjmkja.supabase.co/storage/v1/object/public/lesson-videos/' : ''),
   // Vietnamese families pay by bank transfer (VietQR); an admin opens the course after the money arrives. Shown only when the bank and account are set.
-  vietqr: { bank: e('VIETQR_BANK'), account: e('VIETQR_ACCOUNT'), name: e('VIETQR_NAME'), course: Number(e('VND_COURSE', '1250000')), bundle: Number(e('VND_BUNDLE', '2990000')) },
+  vietqr: { bank: e('VIETQR_BANK'), account: e('VIETQR_ACCOUNT'), name: e('VIETQR_NAME'), course: Number(e('VND_COURSE', '1250000')), bundle: Number(e('VND_BUNDLE', '2990000')), vat: Number(e('VAT_PCT', '10')) },   // VAT_PCT: tax added on top of the price (percent)
   supportEmail: e('SUPPORT_EMAIL', 'support@example.com'), legalVersion: '2026-11-draft',
   release: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7)
 };

@@ -739,6 +739,7 @@ a.lbrow.srow2:hover{background:var(--b-F9F9F9,#F9F9F9)}
 .stagecard.cur .lv{background:var(--b-222222,#222222);color:#FFFFFF}
 .stagecard>div{flex:1;min-width:0}
 .ordrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--l-E4E4E4,#E4E4E4)}
+.ordrow.tot{font-size:1.08em;border-bottom:0}.ordrow.tot b{color:var(--t-222222,#222222)}
 .bankunits{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
 .bunit{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;align-items:center;text-align:left;border:1.5px solid var(--l-CACACA,#CACACA);background:var(--b-FFFFFF,#FFFFFF);border-radius:6px;padding:10px 12px;cursor:pointer;line-height:1.25}
 .bunit small{color:var(--t-575757,#575757);font-size:12px}

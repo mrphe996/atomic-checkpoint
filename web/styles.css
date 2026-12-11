@@ -738,6 +738,7 @@ a.lbrow.srow2:hover{background:#F3F7FD}
 .stagecard.cur .lv{background:var(--blue);color:#fff}
 .stagecard>div{flex:1;min-width:0}
 .ordrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.ordrow.tot{font-size:1.08em;border-bottom:0}.ordrow.tot b{color:var(--ink)}
 .bankunits{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
 .bunit{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:10px 12px;cursor:pointer;line-height:1.25}
 .bunit small{color:var(--muted);font-size:12px}

@@ -14,10 +14,10 @@ with sync_playwright() as p:
     ok(pg.query_selector('#payBtn') is None and pg.query_selector('#noPay') is not None and pg.query_selector('#vietqr') is not None, 'P1 Production without Paddle: no test Pay button, the bank transfer instead')
     pg.evaluate("location.hash='plans'"); pg.wait_for_timeout(1500)
     pg.click('#plans [data-pick="17"]'); pg.wait_for_timeout(600)
-    ok(pg.inner_text('#vqrNote').endswith(' 17') and '1.250.000đ' in pg.inner_text('#vietqr'), 'P2 Plans: choosing one subject puts it in the transfer')
+    ok(pg.inner_text('#vqrNote').endswith(' 17') and '1.375.000đ' in pg.inner_text('#vqrTotal'), 'P2 Plans: choosing one subject puts it in the transfer')
     if pg.query_selector('#buyBundle'):
         pg.click('#buyBundle'); pg.wait_for_timeout(600)
-        ok(pg.inner_text('#vqrNote').endswith('7 17 27') and '2.990.000đ' in pg.inner_text('#vietqr'), 'P3 The whole stage: one transfer of 2.990.000đ for the three subjects')
+        ok(pg.inner_text('#vqrNote').endswith('7 17 27') and '3.289.000đ' in pg.inner_text('#vqrTotal'), 'P3 The whole stage: one transfer of 2.990.000đ + 10% VAT = 3.289.000đ for the three subjects')
     ok(not pg.evaluate("Core.enrolled(17)"), 'P4 Nothing opens before the money is confirmed')
     ok(not errs, 'P5 No page errors ' + ' | '.join(errs[:3]))
     b.close()
