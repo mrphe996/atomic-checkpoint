@@ -422,7 +422,8 @@
         const twRec = rec.twin || {}; rec.twin = twRec;
         practice(q.twin, tw, { rec: twRec, seed: o.seed, save: () => o.save(rec), onDone: () => { rec.done = true; o.save(rec); o.onDone && o.onDone(rec); }, nested: true });
       } else {
-        add(el('button', { class: 'btn', type: 'button', onclick: () => { rec.done = true; o.save(rec); o.onDone && o.onDone(rec); } }, 'I understand – continue'));
+        const goOn = el('button', { class: 'btn', type: 'button', onclick: () => { goOn.remove(); rec.done = true; o.save(rec); o.onDone && o.onDone(rec); } }, 'I understand – continue');   // once only: each click used to run onDone again
+        add(goOn);
       }
     }
     checkBtn.onclick = async () => {
