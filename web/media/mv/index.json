@@ -417828,482 +417828,374 @@
    "oldvoice": true
   },
   "6.1": {
-   "src": "media/mv/sc9/6-1.mp4?v=5123936",
-   "poster": "media/mv/sc9/6-1_poster.jpg",
-   "srt": "media/mv/sc9/6-1.srt",
-   "dur": 134.16,
+   "src": "media/mv/sc9/6-1-2.mp4?v=6545633",
+   "poster": "media/mv/sc9/6-1-2_poster.jpg",
+   "srt": "media/mv/sc9/6-1-2.srt",
+   "dur": 140.16,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.69,
-     "Stage 9 Science."
-    ],
-    [
-     2.67,
-     "Lesson 6.1: Describing chemical reactions."
-    ],
-    [
-     5.22,
-     "In this lesson, you will learn to describe a chemical reaction as a rearrangement of atoms and write word and symbol equations."
-    ],
-    [
-     12.95,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     23.25,
+     7.8,
      "Welcome to Unit 6: Displacement Reactions."
     ],
     [
-     27.26,
+     10.95,
      "Heavy metals like lead, cadmium and mercury are toxic even in tiny amounts."
     ],
     [
-     32.61,
-     "To clean polluted water,"
+     17.57,
+     "To clean polluted water, we can add a more reactive metal that pushes the toxic metal out of solution."
     ],
     [
-     34.08,
-     "we can add a more reactive metal that pushes the toxic metal out of solution."
-    ],
-    [
-     38.82,
+     23.15,
      "That's a displacement reaction!"
     ],
     [
-     41.38,
-     "In a chemical reaction,"
+     29.74,
+     "In a chemical reaction, the atoms of the reactants rearrange and bond in new ways to form products with different properties."
     ],
     [
-     43.39,
-     "the atoms of the reactants rearrange and bond in"
-    ],
-    [
-     46.35,
-     "new ways to form products with different properties."
-    ],
-    [
-     49.54,
+     37.17,
      "Here, two hydrogen molecules react with one oxygen molecule to form two water molecules."
     ],
     [
-     55.62,
+     43.4,
      "A word equation summarises this using names: hydrogen plus oxygen gives water."
     ],
     [
-     61.15,
-     "Reactants go on the left, products on the right,"
+     48.03,
+     "Reactants go on the left, products on the right, and the arrow shows the direction of the reaction."
     ],
     [
-     64.11,
-     "and the arrow shows the direction of the reaction."
+     61.01,
+     "A symbol equation uses chemical symbols and formulae: two H two, plus O two, gives two H two O."
     ],
     [
-     67.85,
-     "A symbol equation uses chemical symbols and formulae: two H two,"
+     66.57,
+     "Chemists all over the world understand it, and the formula of water shows two hydrogen atoms for every oxygen atom."
     ],
     [
-     72.52,
-     "plus O two, gives two H two O."
+     78.2,
+     "A coil of magnesium ribbon is put in a crucible with a lid and weighed: 25.24 grams."
     ],
     [
-     74.36,
-     "Chemists all over the world understand it,"
+     83.24,
+     "It is heated strongly, lifting the lid slightly now and then to let air in."
     ],
     [
-     76.95,
-     "and the formula of water shows two hydrogen atoms for every oxygen atom."
-    ],
-    [
-     82.04,
-     "A coil of magnesium ribbon is put in a crucible with a lid and weighed:"
-    ],
-    [
-     87.0,
-     "25.24 grams. It is heated strongly,"
-    ],
-    [
-     89.15,
-     "lifting the lid slightly now and then to let air in."
-    ],
-    [
-     92.35,
+     88.74,
      "Predict: after the reaction, will the mass be higher, lower or the same?"
     ],
     [
-     96.77,
+     93.18,
      "Pause and decide."
     ],
     [
-     98.48,
-     "Watch. The magnesium glows brilliant white inside the crucible."
+     98.27,
+     "Watch."
     ],
     [
-     103.87,
+     98.64,
+     "The magnesium glows brilliant white inside the crucible."
+    ],
+    [
+     103.07,
      "A white powder is left."
     ],
     [
-     106.07,
+     104.62,
      "The crucible and its contents now weigh 25.40 grams."
     ],
     [
-     110.03,
+     112.18,
      "Explain what you saw."
     ],
     [
-     112.05,
-     "Magnesium has reacted with oxygen from the air to form magnesium oxide:"
+     113.46,
+     "Magnesium has reacted with oxygen from the air to form magnesium oxide: two Mg plus O two gives two MgO."
     ],
     [
-     116.41,
-     "two Mg plus O two gives two MgO."
+     120.78,
+     "The oxygen atoms have joined the magnesium, so the solid product is heavier than the magnesium we started with."
     ],
     [
-     118.38,
-     "The oxygen atoms have joined the magnesium,"
-    ],
-    [
-     121.02,
-     "so the solid product is heavier than the magnesium we started with."
-    ],
-    [
-     125.14,
+     127.16,
      "No atoms are made or destroyed."
     ],
     [
-     127.04,
+     128.94,
      "Pause and explain it in your own words."
     ]
    ],
    "times": {
-    "s9u06v1k1": 40.99,
-    "s9u06v1k2": 55.29,
-    "s9u06v1k3": 67.49,
-    "s9u06v1k4": 81.79,
-    "s9u06v1k5": 98.09,
-    "s9u06v1k6": 109.89,
-    "s9u06v1k7": 129.59
+    "s9u06v1k1": 27.39,
+    "s9u06v1k2": 56.46,
+    "s9u06v1k3": 59.51,
+    "s9u06v1k4": 75.85,
+    "s9u06v1k5": 96.77,
+    "s9u06v1k6": 110.68,
+    "s9u06v1k7": 133.73
    },
    "chapters": [
     [
-     23.25,
-     "Displacement Reactions"
+     7.55,
+     "Cleaning polluted water"
     ],
     [
-     41.38,
-     "Word and symbol equations"
+     29.49,
+     "Equations"
     ],
     [
-     82.04,
-     "Predict, watch, explain: burning magnesium in a crucible"
+     77.94,
+     "Predict, watch, explain: heating magnesium"
     ]
    ],
    "rev": {
-    "s9u06v1k1": 23.253,
-    "s9u06v1k2": 41.383,
-    "s9u06v1k3": 41.383,
-    "s9u06v1k4": 41.383,
-    "s9u06v1k5": 82.04299999999999,
-    "s9u06v1k6": 82.04299999999999,
-    "s9u06v1k7": 82.04299999999999
+    "s9u06v1k1": 7.55,
+    "s9u06v1k2": 29.49,
+    "s9u06v1k3": 29.49,
+    "s9u06v1k4": 29.49,
+    "s9u06v1k5": 77.94,
+    "s9u06v1k6": 77.94,
+    "s9u06v1k7": 77.94
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "6.2": {
-   "src": "media/mv/sc9/6-2.mp4?v=8308367",
-   "poster": "media/mv/sc9/6-2_poster.jpg",
-   "srt": "media/mv/sc9/6-2.srt",
-   "dur": 229.3,
+   "src": "media/mv/sc9/6-2-2.mp4?v=9530421",
+   "poster": "media/mv/sc9/6-2-2_poster.jpg",
+   "srt": "media/mv/sc9/6-2-2.srt",
+   "dur": 239.92,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.7,
-     "Stage 9 Science."
-    ],
-    [
-     2.67,
-     "Lesson 6.2: Displacement reactions."
-    ],
-    [
-     4.81,
-     "In this lesson, you will learn to use the reactivity series and explain reactivity in terms of losing outer electrons."
-    ],
-    [
-     12.01,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.34,
+     7.8,
      "The reactivity series lists elements from most to least reactive."
     ],
     [
-     26.27,
-     "Potassium reacts violently even with cold water, iron reacts slowly,"
+     11.65,
+     "Potassium reacts violently even with cold water, iron reacts slowly, and gold is so unreactive it won't even react with acids."
     ],
     [
-     30.35,
-     "and gold is so unreactive it won't even react with acids."
-    ],
-    [
-     33.8,
+     19.11,
      "That's why gold and silver jewellery stays shiny."
     ],
     [
-     37.39,
+     26.06,
      "A metal's reactivity depends on how easily it loses its outer electrons."
     ],
     [
-     42.48,
-     "Potassium is more reactive than sodium because it has more shells,"
+     30.32,
+     "Potassium is more reactive than sodium because it has more shells, so its outer electron is further from the nucleus and easier to lose."
     ],
     [
-     46.48,
-     "so its outer electron is further from the nucleus and easier to lose."
+     43.25,
+     "In a displacement reaction, a more reactive element displaces, or pushes out, a less reactive element from its compound."
     ],
     [
-     51.33,
-     "In a displacement reaction, a more reactive element displaces, or pushes out,"
+     50.14,
+     "If A is more reactive than B, then A plus BC gives AC plus B."
     ],
     [
-     56.63,
-     "a less reactive element from its compound."
-    ],
-    [
-     59.2,
-     "If A is more reactive than B,"
-    ],
-    [
-     60.98,
-     "then A plus BC gives AC plus B."
-    ],
-    [
-     63.55,
+     57.7,
      "Drop copper into silver nitrate solution."
     ],
     [
-     66.75,
-     "Copper is more reactive than silver, so it displaces it:"
+     60.14,
+     "Copper is more reactive than silver, so it displaces it: the solution turns blue as copper nitrate forms, and silver crystals appear."
     ],
     [
-     70.13,
-     "the solution turns blue as copper nitrate forms, and silver crystals appear."
-    ],
-    [
-     74.73,
+     69.06,
      "Put silver into copper nitrate, and nothing happens, because silver is less reactive."
     ],
     [
-     80.53,
+     75.05,
      "Hang a clean iron nail in blue copper sulfate solution."
     ],
     [
-     84.6,
-     "A brown coating of copper forms on the nail,"
+     78.28,
+     "A brown coating of copper forms on the nail, and the solution turns green as iron sulfate forms."
     ],
     [
-     87.3,
-     "and the solution turns green as iron sulfate forms."
-    ],
-    [
-     90.41,
+     83.93,
      "Iron is above copper in the reactivity series."
     ],
     [
-     93.86,
+     90.68,
      "Displacement reactions are useful."
     ],
     [
-     96.52,
+     92.74,
      "In thermite welding, aluminium powder reacts with iron oxide."
     ],
     [
-     100.22,
-     "Aluminium is more reactive, so it takes the oxygen,"
+     96.43,
+     "Aluminium is more reactive, so it takes the oxygen, producing aluminium oxide and molten iron, which welds railway rails together."
     ],
     [
-     103.31,
-     "producing aluminium oxide and molten iron, which welds railway rails together."
-    ],
-    [
-     108.72,
+     105.3,
      "We can predict reactions with the reactivity series."
     ],
     [
-     112.66,
+     108.46,
      "Zinc in calcium chloride?"
     ],
     [
-     114.19,
+     109.98,
      "No reaction: calcium is more reactive."
     ],
     [
-     116.55,
+     112.29,
      "Magnesium in copper sulfate?"
     ],
     [
-     118.27,
+     113.99,
      "Yes: magnesium is higher."
     ],
     [
-     120.47,
+     120.41,
      "Displacement reactions are used in industry and to clean up the environment."
     ],
     [
-     125.78,
+     125.27,
      "Here are four examples."
     ],
     [
-     127.86,
+     126.74,
      "In thermite welding, aluminium displaces iron from iron oxide."
     ],
     [
-     132.39,
-     "The reaction is so hot that the iron is"
+     130.7,
+     "The reaction is so hot that the iron is molten and fills the gap between two rails."
     ],
     [
-     134.78,
-     "molten and fills the gap between two rails."
-    ],
-    [
-     138.09,
+     137.01,
      "Waste solutions from mines contain copper compounds."
     ],
     [
-     142.01,
+     139.98,
      "Adding scrap iron displaces the copper, so it can be collected and reused."
     ],
     [
-     147.2,
+     148.25,
      "Factory waste water can contain toxic metals."
     ],
     [
-     150.69,
+     150.94,
      "A more reactive metal displaces them so they can be filtered out of the water."
     ],
     [
-     156.15,
-     "Jewellers know that gold and silver are near the bottom of the reactivity series,"
+     156.6,
+     "Jewellers know that gold and silver are near the bottom of the reactivity series, so they are not attacked by most solutions."
     ],
     [
-     161.84,
-     "so they are not attacked by most solutions."
-    ],
-    [
-     165.13,
+     164.51,
      "In each case, a more reactive metal displaces a less reactive one."
     ],
     [
-     169.91,
+     168.69,
      "Pause and predict: will copper displace iron from iron sulfate?"
     ],
     [
-     174.44,
+     177.58,
      "Now it is your turn to shine!"
     ],
     [
-     176.84,
+     179.24,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     181.41,
+     183.85,
      "Question 1: What are the substances at the start of a reaction called?"
     ],
     [
-     186.51,
+     187.95,
      "Pause the video now."
     ],
     [
-     188.41,
+     193.12,
      "Answer: Reactants."
     ],
     [
-     191.15,
+     195.67,
      "Question 2: What is a displacement reaction?"
     ],
     [
-     194.69,
+     198.35,
      "Pause the video now."
     ],
     [
-     196.6,
+     203.58,
      "Answer: A more reactive element pushes a less reactive one out of its compound."
     ],
     [
-     202.91,
+     209.11,
      "Question 3: Will silver react with copper nitrate solution?"
     ],
     [
-     207.34,
-     "Why? Pause the video now."
+     212.61,
+     "Why?"
     ],
     [
-     209.54,
-     "Answer: No, silver is less reactive than copper."
-    ],
-    [
-     214.03,
-     "Question 4: Why does an iron nail turn brown in copper sulfate?"
-    ],
-    [
-     218.69,
+     212.84,
      "Pause the video now."
     ],
     [
-     220.62,
+     218.03,
+     "Answer: No, silver is less reactive than copper."
+    ],
+    [
+     221.81,
+     "Question 4: Why does an iron nail turn brown in copper sulfate?"
+    ],
+    [
+     225.65,
+     "Pause the video now."
+    ],
+    [
+     230.87,
      "Answer: Iron displaces copper, which coats the nail."
     ]
    ],
    "times": {
-    "s9u06v2k1": 37.05,
-    "s9u06v2k2": 50.95,
-    "s9u06v2k3": 80.14,
-    "s9u06v2k4": 93.55,
-    "s9u06v2k5": 120.25,
-    "s9u06v2k6": 169.75,
-    "s9u06v2k7": 174.04
+    "s9u06v2k1": 24.56,
+    "s9u06v2k2": 40.9,
+    "s9u06v2k3": 56.2,
+    "s9u06v2k4": 89.18,
+    "s9u06v2k5": 118.06,
+    "s9u06v2k6": 146.75,
+    "s9u06v2k7": 175.23
    },
    "chapters": [
     [
-     22.34,
+     7.55,
      "The reactivity series"
     ],
     [
-     51.33,
-     "What is a displacement reaction?"
+     43.0,
+     "Displacement reactions"
     ],
     [
-     93.86,
-     "Displacement reactions at work"
+     120.16,
+     "Displacement at work"
     ],
     [
-     120.47,
-     "Real life: displacement reactions at work"
-    ],
-    [
-     174.44,
-     "Quick quiz"
+     177.33,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s9u06v2k1": 22.345,
-    "s9u06v2k2": 22.345,
-    "s9u06v2k3": 51.325,
-    "s9u06v2k4": 51.325,
-    "s9u06v2k5": 93.855,
-    "s9u06v2k6": 120.465,
-    "s9u06v2k7": 120.465
+    "s9u06v2k1": 7.55,
+    "s9u06v2k2": 7.55,
+    "s9u06v2k3": 43.0,
+    "s9u06v2k4": 43.0,
+    "s9u06v2k5": 43.0,
+    "s9u06v2k6": 120.16,
+    "s9u06v2k7": 120.16
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "7.1": {
    "src": "media/mv/sc9/7-1.mp4?v=6274585",
