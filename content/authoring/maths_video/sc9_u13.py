@@ -5,6 +5,9 @@ from maths_video.sci import *
 from c_kit import ms
 
 VIDEOS, QS, PRAC, AT = {}, {}, {}, {}
+from maths_video.lib_sc9 import *   # the Stage 9 drawing library
+R = 690   # the explanation cards sit right of the drawings
+OLD = {}
 
 # ---------------------------------------------------------------- 13.1 Movement of tectonic plates
 O = "O1"
@@ -114,3 +117,170 @@ QS["13.4"] = {
                     [("respiration", "releases it"), ("combustion", "releases it"), ("photosynthesis", "removes it")],
                     hint="Only one takes carbon dioxide in.", reason="Respiration, combustion and decomposition release carbon dioxide."),
 }
+
+
+# ---------------------------------------------------------------- the videos, rebuilt on the old voice (user, 11 Dec)
+OLD_131 = [None] * 4 + [   # the old recording, line by line (index = the line number in the full .srt)
+          'Welcome to Unit 13: Earth and Climate Change.',
+          "Over millions of years, Earth's surface has changed as tectonic plates moved.",
+          'Today, the climate is changing in ways never seen before, and rising seas are eating away coastlines.',
+          'A purple crystal of potassium manganate(VII) is placed at the bottom of a large beaker of water, at one side.',
+          'The beaker is heated gently under that side only. Predict: where will the purple colour go? Pause and decide.',
+          'Watch. A purple stream rises straight up from the crystal, above the flame.',
+          'At the top it moves across, sinks down the far side and flows back along the bottom: a loop.',
+          'Explain what you saw. The heated water expands, becomes less dense and rises.',
+          'At the top it cools, becomes denser and sinks, so the water moves round in a loop: a convection current.',
+          "Hot rock in Earth's mantle moves in the same way, very slowly, carrying the tectonic plates with it.",
+          'Pause and explain it in your own words.',
+          "Earth's crust is made of huge rigid tectonic plates.",
+          'Below, in the mantle, hot magma rises, cools near the crust, and sinks again: a convection current.',
+          'These currents drag the plates slowly along.',
+          'Where plates push together, rocks fold upwards into fold mountains.',
+          'Where they pull apart or slide under one another, volcanoes form.',
+          'And where they suddenly slip past each other, we get earthquakes.',
+]
+
+L1 = lambda a, b=None: " ".join(OLD_131[a:(b or a) + 1])
+OLD["13.1"] = ("s9u13_13.1_body.mp3", "s9u13_13.1_body.srt")
+VIDEOS["13.1"] = [
+    SC("hook", "A changing Earth",
+       S(L1(4, 5), NOTE("Over millions of years, <b>plates</b> moved.", 200, 180, 880, on="tectonic")),
+       S(L1(6), NOTE("Today: a fast-changing <b>climate</b>, rising seas", 200, 330, 880, color=RED, on="climate")),
+       ASK("s9u13v1k1", "", "Match each time to what is happening to Earth.")),
+    SC("example", "Predict, watch, explain: a purple loop",
+       S(L1(7, 8), ART("cb", conv_beaker(), 40, 130, 580), PA("cb", "flame", FLICK, 0.6, rep="end", at=0.3), NOTE("Where will the purple go?", R, 170, 540, color=YEL, on="Predict", id="c0")),
+       ASK("s9u13v1k2", "", "PREDICT: the beaker is heated under one side only. Where will the purple colour go?"),
+       S(L1(9, 10), FLOW("cb", "loop", n=10, color="#7B3FC4", lap=6.0, rep="end", r=7, on="purple")),
+       S(L1(11, 12), OUT("c0", at=0.1), NOTE("Warm water rises; cool water sinks: a <b>convection current</b>", R, 170, 540, color=RED, at=0.6, id="c1")),
+       ASK("s9u13v1k3", "", "Complete the sentences."),
+       S(L1(13, 14), NOTE("The mantle moves the <b>same way</b>.", R, 360, 540, color=ORANGE, on="mantle", id="c2")),
+       ASK("s9u13v1k4", "", "Explain the loop you saw, and link it to the movement of tectonic plates.")),
+    SC("idea", "Tectonic plates",
+       S(L1(15, 17), ART("mt", mantle(), 40, 140, 600), FLOW("mt", "c1", n=6, color="#fff", lap=6.0, rep="end", r=6, on="mantle"), FLOW("mt", "c2", n=6, color="#fff", lap=6.0, rep="end", r=6, on="mantle"),
+         PA("mt", "pl", DRIFT_L, 3.0, on="drag", fill="forwards"), PA("mt", "pr", DRIFT_R, 3.0, on="drag", fill="forwards")),
+       ASK("s9u13v1k5", "", "Tectonic plates are moved by convection currents in which layer of the Earth?"),
+       S(L1(18), NOTE("Push together: <b>fold mountains</b>", R, 170, 540, color=GREEN, on="fold", id="t1")),
+       ASK("s9u13v1k6", "", "Where plates push together, rocks fold upwards into what?"),
+       S(L1(19, 20), NOTE("Apart or under: <b>volcanoes</b> · slip: <b>earthquakes</b>", R, 330, 540, color=RED, on="volcanoes", id="t2")),
+       ASK("s9u13v1k7", "", "Match each plate boundary to what forms there.")),
+]
+
+OLD_132 = [None] * 1 + [   # the old recording, line by line (index = the line number in the full .srt)
+          "For a long time, people didn't believe plates move.",
+          'One clue: the coasts of South America and Africa fit together like jigsaw pieces.',
+          'Scientists suggested there was once a single giant continent that broke apart.',
+          'Volcanoes and earthquakes occur mainly along plate boundaries, such as the Pacific Ring of Fire,',
+          'where plates are moving.',
+          'Identical fossils of Mesosaurus, a freshwater reptile, are found in both South America and Africa.',
+          "It couldn't have swum across an ocean, so the lands must once have been joined.",
+          "At the Mid-Atlantic Ridge, rising magma cools into rock that records Earth's magnetic field,",
+          'which has flipped many times.',
+          'Matching stripes on both sides show the plates moving apart, 2.5 centimetres a year.',
+]
+
+L2 = lambda a, b=None: " ".join(OLD_132[a:(b or a) + 1])
+OLD["13.2"] = ("s9u13_13.2.mp3", "s9u13_13.2.srt")
+VIDEOS["13.2"] = [
+    SC("idea", "Evidence that plates move",
+       S(L2(1, 2), NOTE("South America and Africa fit like <b>jigsaw pieces</b>.", 140, 150, 1000, color=ORANGE, id="e1")),
+       ASK("s9u13v2k1", "", "The coasts of South America and Africa fit together. What does this suggest?"),
+       S(L2(3), NOTE("Once a single <b>giant continent</b>", 140, 270, 1000, color=GREEN, on="giant", id="e2")),
+       ASK("s9u13v2k2", "", "Complete the sentence."),
+       S(L2(4, 5), NOTE("Volcanoes and earthquakes: along <b>plate boundaries</b>", 140, 390, 1000, color=RED, on="boundaries", id="e3")),
+       ASK("s9u13v2k3", "", "Where do volcanoes and earthquakes mainly occur?"),
+       S(L2(6), OUT("e1", at=0.1), OUT("e2", at=0.1), OUT("e3", at=0.1), NOTE("<b>Mesosaurus</b> fossils on both sides", 140, 150, 1000, color=GREY, at=0.6, id="e4")),
+       ASK("s9u13v2k4", "", "Identical Mesosaurus fossils are found in two continents. Which two?"),
+       S(L2(7), NOTE("It couldn't swim an ocean: the lands were <b>joined</b>.", 140, 270, 1000, color=BLUE, on="joined", id="e5")),
+       ASK("s9u13v2k5", "", "Explain how Mesosaurus fossils show that the continents were once joined."),
+       S(L2(8, 10), OUT("e4", at=0.1), OUT("e5", at=0.1), ART("st", stripes(), 40, 140, 600, at=0.5), *[HIDE("st", f"s{i}") for i in (1, 2, 3, 4)],
+         *[SHOW("st", f"s{i}", on="Matching") for i in (1, 2, 3, 4)], NOTE("Moving apart <b>2.5 cm</b> a year", R, 170, 540, color=RED, on="2.5")),
+       ASK("s9u13v2k6", "", "Match each part of the Mid-Atlantic Ridge evidence to what it shows."),
+       ASK("s9u13v2k7", "", "Match each piece of evidence to what it shows.")),
+]
+
+OLD_133 = [None] * 1 + [   # the old recording, line by line (index = the line number in the full .srt)
+          'Carbon moves around the Earth in the carbon cycle. Plants take in carbon dioxide for photosynthesis.',
+          'Animals get carbon by feeding.',
+          'All living things release carbon dioxide by respiration, and decomposers release carbon from dead organisms.',
+          "Some dead organisms weren't decomposed, and became fossil fuels.",
+          'Burning them, called combustion, releases their carbon.',
+          'Humans now add carbon faster than the cycle can remove it.',
+]
+
+L3 = lambda a, b=None: " ".join(OLD_133[a:(b or a) + 1])
+OLD["13.3"] = ("s9u13_13.3.mp3", "s9u13_13.3.srt")
+VIDEOS["13.3"] = [
+    SC("idea", "The carbon cycle",
+       S(L3(1), ART("cc", carbon_cycle(), 40, 130, 600), *[HIDE("cc", f"a{i}") for i in range(2, 6)]),
+       ASK("s9u13v3k1", "", "Carbon moves around the Earth in the carbon what?"),
+       ASK("s9u13v3k2", "", "Plants take in carbon dioxide for which process?"),
+       S(L3(2), SHOW("cc", "a2", on="feeding")),
+       ASK("s9u13v3k3", "", "How do animals get carbon?"),
+       S(L3(3), SHOW("cc", "a3", on="respiration")),
+       ASK("s9u13v3k4", "", "All living things release carbon dioxide by which process?"),
+       ASK("s9u13v3k5", "", "Match each process to what it does with carbon."),
+       S(L3(4, 5), SHOW("cc", "a4", on="fossil"), SHOW("cc", "a5", on="combustion")),
+       ASK("s9u13v3k6", "", "Burning fossil fuels is called…"),
+       S(L3(6), NOTE("Humans add carbon <b>faster</b> than the cycle removes it.", R, 170, 540, color=RED, on="faster")),
+       ASK("s9u13v3k7", "", "Match each term to its meaning.")),
+]
+
+OLD_134 = [None] * 1 + [   # the old recording, line by line (index = the line number in the full .srt)
+          "Climate change is a change in Earth's long-term pattern of temperature, wind and rainfall.",
+          'In the past, asteroid impacts threw up dust that blocked sunlight,',
+          "and there were ice ages and even a 'snowball Earth'.",
+          'Records since 1880 show the planet is warming,',
+          'and the last 30 years have warmed much faster than the long-term rate.',
+          'Human activity is upsetting the carbon cycle.',
+          'Scientists predict more severe storms, droughts and floods.',
+          'Warmer oceans expand and ice sheets melt, so sea levels rise about 3.5 millimetres a year,',
+          'threatening coastal cities like Jakarta.',
+          "NASA scientists compare each year's average global surface temperature with the average for 1951 to 1980.",
+          'Before 1940 most years were cooler than that average. Since 1980 every value shown is warmer.',
+          'By 2024, the warmest year on record,',
+          'the planet was 1.28 degrees Celsius above the 1951 to 1980 average.',
+          'Pause and decide: how has the rate of warming changed since 1980, and what is the main cause?',
+          'Now it is your turn to shine! Pause the video after each question and try to answer it first.',
+          'Question 1: What causes tectonic plates to move? Pause the video now.',
+          'Answer: Convection currents in the mantle.',
+          'Question 2: Give two pieces of evidence for tectonic plates. Pause the video now.',
+          'Answer: Fitting coastlines, matching fossils, volcano locations or magnetic stripes.',
+          'Question 3: Name two processes in the carbon cycle that release carbon dioxide. Pause the video now.',
+          'Answer: Respiration and combustion (also decomposition).',
+          'Question 4: Why is sea level rising? Pause the video now.',
+          'Answer: Warmer seawater expands and ice sheets melt.',
+]
+
+L4 = lambda a, b=None: " ".join(OLD_134[a:(b or a) + 1])
+OLD["13.4"] = ("s9u13_13.4.mp3", "s9u13_13.4.srt")
+VIDEOS["13.4"] = [
+    SC("idea", "Climate change",
+       S(L4(1), NOTE("A change in the long-term pattern of <b>temperature, wind, rain</b>", 140, 150, 1000, color=BLUE, id="k1")),
+       S(L4(2, 3), NOTE("Past: asteroid dust, ice ages, <b>'snowball Earth'</b>", 140, 270, 1000, color=GREY, on="asteroid", id="k2")),
+       ASK("s9u13v4k1", "", "In the past, how did asteroid impacts change the climate?"),
+       S(L4(4, 5), NOTE("Since 1880: warming – <b>much faster</b> in the last 30 years", 140, 390, 1000, color=RED, on="1880", id="k3")),
+       ASK("s9u13v4k2", "", "Complete the sentence."),
+       S(L4(6, 7), *[OUT(f"k{i}", at=0.1) for i in (1, 2, 3)], NOTE("More severe <b>storms, droughts, floods</b>", 140, 150, 1000, color=ORANGE, at=0.6, id="k4")),
+       ASK("s9u13v4k3", "", "Select ALL the changes scientists predict."),
+       S(L4(8, 9), NOTE("Seas rise about <b>3.5 mm</b> a year (Jakarta at risk)", 140, 270, 1000, color=BLUE, on="3.5", id="k5")),
+       ASK("s9u13v4k4", "", "Sea levels rise because warmer water expands and what else happens?")),
+    SC("life", "Real data: NASA temperatures",
+       S(L4(10, 11), ART("an", anomaly(), 40, 140, 640), *[HIDE("an", p) for p in ("b6", "b7", "b8", "v8")]),
+       S(L4(12, 13), *[SHOW("an", p, on="2024") for p in ("b6", "b7")], SHOW("an", "b8", on="1.28"), SHOW("an", "v8", on="1.28")),
+       ASK("s9u13v4k5", "", "In 2024, how many degrees Celsius above the 1951–1980 average was the planet?"),
+       S(L4(14), NOTE("Faster since 1980. Why?", 140, 490, 1000, color=YEL, on="decide")),
+       ASK("s9u13v4k6", "", "How has the rate of warming changed since 1980, and what is the main cause?")),
+    SC("summary", "Your turn to shine",
+       S(L4(15), NOTE("Answer each question <b>before</b> you hear the answer.", 200, 200, 880, on="Pause", id="q0")),
+       S(L4(16), OUT("q0", at=0.1), NOTE('1. What causes tectonic plates to move?', 200, 160, 880, color=YEL, id="q1", at=0.6), wait=3),
+       S(L4(17), NOTE('Convection currents in the mantle.', 200, 290, 880, color=GREEN, id="a1", on="Answer")),
+       S(L4(18), OUT("q1", at=0.1), OUT("a1", at=0.1), NOTE('2. Give two pieces of evidence for tectonic plates.', 200, 160, 880, color=YEL, id="q2", at=0.6)),
+       ASK('s9u13v4k7', "", 'Match each piece of evidence for moving plates to what it shows.'),
+       S(L4(19), NOTE('Fitting coastlines, matching fossils, volcano locations or magnetic stripes.', 200, 290, 880, color=GREEN, id="a2", on="Answer")),
+       S(L4(20), OUT("q2", at=0.1), OUT("a2", at=0.1), NOTE('3. Name two processes that release carbon dioxide.', 200, 160, 880, color=YEL, id="q3", at=0.6)),
+       ASK('s9u13v4k8', "", 'Match each process to what it does to carbon dioxide.'),
+       S(L4(21), NOTE('Respiration and combustion (also decomposition).', 200, 290, 880, color=GREEN, id="a3", on="Answer")),
+       S(L4(22), OUT("q3", at=0.1), OUT("a3", at=0.1), NOTE('4. Why is sea level rising?', 200, 160, 880, color=YEL, id="q4", at=0.6), wait=3),
+       S(L4(23), NOTE('Warmer seawater expands and ice sheets melt.', 200, 290, 880, color=GREEN, id="a4", on="Answer")),
+       ),
+]
