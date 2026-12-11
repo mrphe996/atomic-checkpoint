@@ -1,279 +1,299 @@
 1
-00:00:07,800 --> 00:00:09,720
-Welcome to Unit 2: Excretion.
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
 
 2
-00:00:09,770 --> 00:00:12,170
-Your body is about 60 percent water.
+00:00:01,690 --> 00:00:02,600
+Stage 9 Science.
 
 3
-00:00:12,220 --> 00:00:19,230
-You can survive around three weeks without food, but only about three days without water!
+00:00:02,650 --> 00:00:05,800
+Lesson 2.1: How does the human excretory system work?
 
 4
-00:00:19,280 --> 00:00:22,500
-We lose water when we sweat and when we use the toilet.
+00:00:05,850 --> 00:00:12,860
+In this lesson, you will learn to explain what excretion is and name the lungs, skin and kidneys as excretory organs.
 
 5
-00:00:22,550 --> 00:00:27,810
-Which organs keep the right amount of water in our bodies?
+00:00:12,910 --> 00:00:23,400
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:27,860 --> 00:00:29,660
-To excrete means to get rid of.
+00:00:23,450 --> 00:00:25,370
+Welcome to Unit 2: Excretion.
 
 7
-00:00:29,710 --> 00:00:35,770
-Excretion removes waste products made by metabolism, the chemical reactions that keep our cells alive.
+00:00:25,420 --> 00:00:27,820
+Your body is about 60 percent water.
 
 8
-00:00:35,820 --> 00:00:39,340
-It stops toxic substances from building up.
+00:00:27,870 --> 00:00:34,880
+You can survive around three weeks without food, but only about three days without water!
 
 9
-00:00:39,390 --> 00:00:40,790
-Three main organs excrete.
+00:00:34,930 --> 00:00:38,150
+We lose water when we sweat and when we use the toilet.
 
 10
-00:00:40,840 --> 00:00:45,620
-The lungs remove carbon dioxide and water vapour when we breathe out.
+00:00:38,200 --> 00:00:43,450
+Which organs keep the right amount of water in our bodies?
 
 11
-00:00:45,670 --> 00:00:50,020
-The skin removes water, salts and a little urea in sweat.
+00:00:43,500 --> 00:00:45,310
+To excrete means to get rid of.
 
 12
-00:00:50,070 --> 00:00:57,790
-And the kidneys remove excess water, salts and urea in urine.
+00:00:45,360 --> 00:00:51,410
+Excretion removes waste products made by metabolism, the chemical reactions that keep our cells alive.
 
 13
-00:00:57,840 --> 00:01:00,630
-Urea is made when our body breaks down proteins.
+00:00:51,460 --> 00:00:54,990
+It stops toxic substances from building up.
 
 14
-00:01:00,680 --> 00:01:10,140
-Eating more protein than we need increases the amount of urea we must excrete.
+00:00:55,040 --> 00:00:56,430
+Three main organs excrete.
 
 15
-00:01:10,190 --> 00:01:13,010
-A mirror has been kept in a fridge so it is cold.
+00:00:56,480 --> 00:01:01,270
+The lungs remove carbon dioxide and water vapour when we breathe out.
 
 16
-00:01:13,060 --> 00:01:15,230
-A student breathes out gently onto it.
+00:01:01,320 --> 00:01:05,660
+The skin removes water, salts and a little urea in sweat.
 
 17
-00:01:15,280 --> 00:01:17,570
-Predict: what will appear on the mirror?
+00:01:05,710 --> 00:01:13,430
+And the kidneys remove excess water, salts and urea in urine.
 
 18
-00:01:17,620 --> 00:01:22,620
-Pause and decide.
+00:01:13,480 --> 00:01:16,270
+Urea is made when our body breaks down proteins.
 
 19
-00:01:22,670 --> 00:01:23,020
-Watch.
+00:01:16,320 --> 00:01:25,780
+Eating more protein than we need increases the amount of urea we must excrete.
 
 20
-00:01:23,070 --> 00:01:26,470
-The student breathes out slowly onto the cold glass.
+00:01:25,830 --> 00:01:28,650
+A mirror has been kept in a fridge so it is cold.
 
 21
-00:01:26,520 --> 00:01:27,930
-A misty patch appears.
+00:01:28,700 --> 00:01:30,880
+A student breathes out gently onto it.
 
 22
-00:01:27,980 --> 00:01:33,650
-Up close, it is made of tiny droplets of water, which slowly disappear.
+00:01:30,930 --> 00:01:33,220
+Predict: what will appear on the mirror?
 
 23
-00:01:33,700 --> 00:01:34,900
-Explain what you saw.
+00:01:33,270 --> 00:01:38,260
+Pause and decide.
 
 24
-00:01:34,950 --> 00:01:39,240
-Breathed-out air contains water vapour, made in our cells by respiration.
+00:01:38,310 --> 00:01:38,660
+Watch.
 
 25
-00:01:39,290 --> 00:01:42,810
-When it touches the cold mirror, it condenses into droplets.
+00:01:38,710 --> 00:01:42,120
+The student breathes out slowly onto the cold glass.
 
 26
-00:01:42,860 --> 00:01:48,990
-So the lungs excrete water vapour as well as carbon dioxide: they are excretory organs.
+00:01:42,170 --> 00:01:43,580
+A misty patch appears.
 
 27
-00:01:49,040 --> 00:01:56,030
-Pause and explain it in your own words.
+00:01:43,630 --> 00:01:49,290
+Up close, it is made of tiny droplets of water, which slowly disappear.
 
 28
-00:01:56,080 --> 00:01:58,120
-Urine is about 95 percent water.
+00:01:49,340 --> 00:01:50,540
+Explain what you saw.
 
 29
-00:01:58,170 --> 00:02:03,340
-The other 5 percent is roughly 2 percent urea and 3 percent salts and uric acid.
+00:01:50,590 --> 00:01:54,890
+Breathed-out air contains water vapour, made in our cells by respiration.
 
 30
-00:02:03,390 --> 00:02:06,630
-These figures are only approximate.
+00:01:54,940 --> 00:01:58,460
+When it touches the cold mirror, it condenses into droplets.
 
 31
-00:02:06,680 --> 00:02:11,150
-Drink a lot of water and your urine becomes paler and you urinate more often.
+00:01:58,510 --> 00:02:04,640
+So the lungs excrete water vapour as well as carbon dioxide: they are excretory organs.
 
 32
-00:02:11,200 --> 00:02:17,780
-If you're dehydrated, your body conserves water, so you make less urine, and it's darker yellow.
+00:02:04,690 --> 00:02:11,680
+Pause and explain it in your own words.
 
 33
-00:02:17,830 --> 00:02:24,520
-These are typical amounts of water lost in one day by an adult in a cool climate, who is not exercising hard.
+00:02:11,730 --> 00:02:13,770
+Urine is about 95 percent water.
 
 34
-00:02:24,570 --> 00:02:28,040
-Most water, about one and a half litres, leaves in urine.
+00:02:13,820 --> 00:02:18,990
+The other 5 percent is roughly 2 percent urea and 3 percent salts and uric acid.
 
 35
-00:02:28,090 --> 00:02:34,420
-About half a litre is lost as sweat, and almost half a litre in the air we breathe out.
+00:02:19,040 --> 00:02:22,270
+These figures are only approximate.
 
 36
-00:02:34,470 --> 00:02:45,180
-Pause and decide: which of these amounts would rise on a hot day, and how would the kidneys respond?
+00:02:22,320 --> 00:02:26,790
+Drink a lot of water and your urine becomes paler and you urinate more often.
 
 37
-00:02:45,230 --> 00:02:51,460
-The excretory system is made up of two kidneys in the lower back, two ureters, the bladder and the urethra.
+00:02:26,840 --> 00:02:33,430
+If you're dehydrated, your body conserves water, so you make less urine, and it's darker yellow.
 
 38
-00:02:51,510 --> 00:02:56,690
-The renal artery and renal vein connect the kidneys to the blood supply.
+00:02:33,480 --> 00:02:40,160
+These are typical amounts of water lost in one day by an adult in a cool climate, who is not exercising hard.
 
 39
-00:02:56,740 --> 00:03:00,670
-Urine flows down the ureters and is stored in the bladder.
+00:02:40,210 --> 00:02:43,690
+Most water, about one and a half litres, leaves in urine.
 
 40
-00:03:00,720 --> 00:03:06,330
-When it's full, you feel the need to urinate: a muscle opens and urine leaves through the urethra.
+00:02:43,740 --> 00:02:50,060
+About half a litre is lost as sweat, and almost half a litre in the air we breathe out.
 
 41
-00:03:06,380 --> 00:03:14,020
-Fun fact: wetlands filter water just like kidneys filter blood!
+00:02:50,110 --> 00:03:00,820
+Pause and decide: which of these amounts would rise on a hot day, and how would the kidneys respond?
 
 42
-00:03:14,070 --> 00:03:17,010
-Blood enters each kidney through the renal artery.
+00:03:00,870 --> 00:03:07,110
+The excretory system is made up of two kidneys in the lower back, two ureters, the bladder and the urethra.
 
 43
-00:03:17,060 --> 00:03:21,380
-The kidney filters out urea, excess water and excess salts to form urine.
+00:03:07,160 --> 00:03:12,330
+The renal artery and renal vein connect the kidneys to the blood supply.
 
 44
-00:03:21,430 --> 00:03:29,620
-Clean blood, with its useful nutrients, leaves through the renal vein.
+00:03:12,380 --> 00:03:16,320
+Urine flows down the ureters and is stored in the bladder.
 
 45
-00:03:29,670 --> 00:03:33,150
-Healthy kidneys filter about 180 litres of fluid a day!
+00:03:16,370 --> 00:03:21,980
+When it's full, you feel the need to urinate: a muscle opens and urine leaves through the urethra.
 
 46
-00:03:33,200 --> 00:03:39,640
-If they fail, patients may need dialysis, where a machine cleans their blood, or a kidney transplant.
+00:03:22,030 --> 00:03:29,670
+Fun fact: wetlands filter water just like kidneys filter blood!
 
 47
-00:03:39,690 --> 00:03:46,380
-We can live with one kidney, and bioartificial kidneys may be ready by 2030.
+00:03:29,720 --> 00:03:32,660
+Blood enters each kidney through the renal artery.
 
 48
-00:03:46,430 --> 00:03:48,520
-Our excretory organs work all day.
+00:03:32,710 --> 00:03:37,030
+The kidney filters out urea, excess water and excess salts to form urine.
 
 49
-00:03:48,570 --> 00:03:51,370
-Here are four ways they affect everyday life.
+00:03:37,080 --> 00:03:45,260
+Clean blood, with its useful nutrients, leaves through the renal vein.
 
 50
-00:03:51,420 --> 00:03:53,510
-During a long run you sweat a lot.
+00:03:45,310 --> 00:03:48,800
+Healthy kidneys filter about 180 litres of fluid a day!
 
 51
-00:03:53,560 --> 00:03:58,620
-Your kidneys save water, so you make less urine and it is darker.
+00:03:48,850 --> 00:03:55,290
+If they fail, patients may need dialysis, where a machine cleans their blood, or a kidney transplant.
 
 52
-00:03:58,670 --> 00:04:04,290
-Pale, straw-coloured urine is a simple sign that you are drinking enough water.
+00:03:55,340 --> 00:04:02,020
+We can live with one kidney, and bioartificial kidneys may be ready by 2030.
 
 53
-00:04:04,340 --> 00:04:12,110
-If the kidneys fail, a dialysis machine filters urea and extra water out of the patient's blood, several times a week.
+00:04:02,070 --> 00:04:04,170
+Our excretory organs work all day.
 
 54
-00:04:12,160 --> 00:04:18,630
-A person can live a healthy life with only one kidney, so a living donor can give a kidney to a patient.
+00:04:04,220 --> 00:04:07,010
+Here are four ways they affect everyday life.
 
 55
-00:04:18,680 --> 00:04:22,080
-Healthy kidneys keep water, salts and waste in balance.
+00:04:07,060 --> 00:04:09,160
+During a long run you sweat a lot.
 
 56
-00:04:22,130 --> 00:04:28,760
-Pause and think: what colour should your urine be when you are well hydrated?
+00:04:09,210 --> 00:04:14,260
+Your kidneys save water, so you make less urine and it is darker.
 
 57
-00:04:28,810 --> 00:04:30,450
-Now it is your turn to shine!
+00:04:14,310 --> 00:04:19,930
+Pale, straw-coloured urine is a simple sign that you are drinking enough water.
 
 58
-00:04:30,500 --> 00:04:35,130
-Pause the video after each question and try to answer it first.
+00:04:19,980 --> 00:04:27,750
+If the kidneys fail, a dialysis machine filters urea and extra water out of the patient's blood, several times a week.
 
 59
-00:04:35,180 --> 00:04:38,370
-Question 1: Name the three main organs of excretion.
+00:04:27,800 --> 00:04:34,270
+A person can live a healthy life with only one kidney, so a living donor can give a kidney to a patient.
 
 60
-00:04:38,420 --> 00:04:43,610
-Pause the video now.
+00:04:34,320 --> 00:04:37,720
+Healthy kidneys keep water, salts and waste in balance.
 
 61
-00:04:43,660 --> 00:04:46,530
-Answer: Lungs, skin and kidneys.
+00:04:37,770 --> 00:04:44,400
+Pause and think: what colour should your urine be when you are well hydrated?
 
 62
-00:04:46,580 --> 00:04:49,040
-Question 2: What is urine mostly made of?
+00:04:44,450 --> 00:04:46,100
+Now it is your turn to shine!
 
 63
-00:04:49,090 --> 00:04:54,260
-Pause the video now.
+00:04:46,150 --> 00:04:50,770
+Pause the video after each question and try to answer it first.
 
 64
-00:04:54,310 --> 00:04:57,550
-Answer: Water, about 95 percent.
+00:04:50,820 --> 00:04:54,010
+Question 1: Name the three main organs of excretion.
 
 65
-00:04:57,600 --> 00:05:01,570
-Question 3: Which tube carries urine from the kidney to the bladder?
+00:04:54,060 --> 00:04:59,260
+Pause the video now.
 
 66
-00:05:01,620 --> 00:05:06,750
-Pause the video now.
+00:04:59,310 --> 00:05:02,180
+Answer: Lungs, skin and kidneys.
 
 67
-00:05:06,800 --> 00:05:09,260
-Answer: The ureter.
+00:05:02,230 --> 00:05:04,690
+Question 2: What is urine mostly made of?
 
 68
-00:05:09,310 --> 00:05:12,130
-Question 4: Why might your urine be dark yellow?
-
-69
-00:05:12,180 --> 00:05:17,330
+00:05:04,740 --> 00:05:09,910
 Pause the video now.
 
+69
+00:05:09,960 --> 00:05:13,200
+Answer: Water, about 95 percent.
+
 70
-00:05:17,380 --> 00:05:26,390
+00:05:13,250 --> 00:05:17,220
+Question 3: Which tube carries urine from the kidney to the bladder?
+
+71
+00:05:17,270 --> 00:05:22,400
+Pause the video now.
+
+72
+00:05:22,450 --> 00:05:24,900
+Answer: The ureter.
+
+73
+00:05:24,950 --> 00:05:27,770
+Question 4: Why might your urine be dark yellow?
+
+74
+00:05:27,820 --> 00:05:32,970
+Pause the video now.
+
+75
+00:05:33,020 --> 00:05:42,030
 Answer: You are dehydrated, so it contains less water.
