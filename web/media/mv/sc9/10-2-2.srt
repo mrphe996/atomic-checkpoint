@@ -1,0 +1,35 @@
+1
+00:00:07,800 --> 00:00:16,050
+The Law of Conservation of Energy says energy can't be created or destroyed,
+
+2
+00:00:16,100 --> 00:00:24,380
+only transferred from one store to another, so the total stays the same.
+
+3
+00:00:24,430 --> 00:00:31,970
+A pendulum swaps potential and kinetic energy as it swings.
+
+4
+00:00:32,020 --> 00:00:33,660
+Energy diagrams show this.
+
+5
+00:00:33,710 --> 00:00:44,730
+For every 100 joules supplied, an old incandescent lamp gives only 10 joules of light and 90 joules of heat.
+
+6
+00:00:44,780 --> 00:00:56,060
+An LED lamp gives 75 joules of light and only 25 of heat.
+
+7
+00:00:56,110 --> 00:01:01,400
+The 'lost' energy hasn't vanished; it has gone to stores that aren't useful, mostly heat.
+
+8
+00:01:01,450 --> 00:01:05,650
+Efficiency measures how much of the input energy becomes useful output.
+
+9
+00:01:05,700 --> 00:01:18,590
+Efficient devices waste less, which helps protect the environment.

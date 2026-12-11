@@ -1,0 +1,47 @@
+1
+00:00:07,800 --> 00:00:11,080
+Welcome to Unit 10: Transfer of Thermal Energy.
+
+2
+00:00:11,130 --> 00:00:18,950
+The Sun is our planet's main source of thermal energy: the energy of moving, vibrating particles.
+
+3
+00:00:19,000 --> 00:00:30,230
+Understanding how it moves explains why we feel hot or cold, how we keep homes comfortable, and how many gadgets work.
+
+4
+00:00:30,280 --> 00:00:35,600
+Thermal energy is the total kinetic and potential energy of all the particles in something.
+
+5
+00:00:35,650 --> 00:00:47,740
+A bathtub and a cup of water at room temperature feel the same, but the bathtub holds far more thermal energy: it has far more particles.
+
+6
+00:00:47,790 --> 00:00:58,450
+Heat is thermal energy flowing from a hotter object to a cooler one, until both reach the same temperature.
+
+7
+00:00:58,500 --> 00:00:59,980
+It's measured in joules.
+
+8
+00:01:00,030 --> 00:01:08,560
+In the 1790s, Count Rumford noticed drilling cannons made endless heat,
+
+9
+00:01:08,610 --> 00:01:14,640
+showing that heat is a form of energy.
+
+10
+00:01:14,690 --> 00:01:24,380
+Temperature measures how hot or cold something is: the average kinetic energy of its particles.
+
+11
+00:01:24,430 --> 00:01:29,880
+Heat a kettle, and the particles move faster, so the temperature rises until the water boils.
+
+12
+00:01:29,930 --> 00:01:41,950
+It's measured in degrees Celsius with a thermometer.
