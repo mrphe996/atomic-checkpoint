@@ -1,0 +1,63 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,620
+Stage 9 Science.
+
+3
+00:00:02,670 --> 00:00:04,990
+Lesson 14.2: The formation of the Moon.
+
+4
+00:00:05,040 --> 00:00:11,800
+In this lesson, you will learn to describe the collision theory of the Moon's formation and the evidence for it.
+
+5
+00:00:11,850 --> 00:00:22,400
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,450 --> 00:00:25,530
+The collision theory explains how the Moon formed.
+
+7
+00:00:25,580 --> 00:00:31,330
+About 4.5 billion years ago,
+
+8
+00:00:31,380 --> 00:00:43,170
+soon after the Solar System formed, a Mars-sized planet called Theia smashed into the young Earth, blasting rock and dust into space.
+
+9
+00:00:43,220 --> 00:00:51,390
+Over time, the debris clumped together into a satellite that cooled to become our Moon.
+
+10
+00:00:51,440 --> 00:01:05,390
+The evidence: Apollo Moon rocks are very similar to Earth rocks, the Moon has an iron core, it's less dense than Earth, and its surface was once molten.
+
+11
+00:01:05,440 --> 00:01:08,890
+NASA's Moon Fact Sheet lists the mean density of each body.
+
+12
+00:01:08,940 --> 00:01:16,980
+Density tells us how much mass is packed into each cubic centimetre.
+
+13
+00:01:17,030 --> 00:01:21,740
+Earth's mean density is 5.51 grams per cubic centimetre.
+
+14
+00:01:21,790 --> 00:01:29,080
+The Moon's is only 3.34, about six tenths of Earth's.
+
+15
+00:01:29,130 --> 00:01:31,780
+Pause and decide: Earth has a large iron core.
+
+16
+00:01:31,830 --> 00:01:46,750
+What does the Moon's lower density suggest about its core, and how does this fit the collision theory?
