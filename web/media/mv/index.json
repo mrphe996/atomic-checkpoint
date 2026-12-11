@@ -411924,761 +411924,541 @@
    "oldvoice": true
   },
   "12.1": {
-   "src": "media/mv/sc8/12-1.mp4?v=5989258",
-   "poster": "media/mv/sc8/12-1_poster.jpg",
-   "srt": "media/mv/sc8/12-1.srt",
-   "dur": 139.2,
+   "src": "media/mv/sc8/12-1-2.mp4?v=6802813",
+   "poster": "media/mv/sc8/12-1-2_poster.jpg",
+   "srt": "media/mv/sc8/12-1-2.srt",
+   "dur": 145.88,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.7,
-     "Stage 8 Science."
-    ],
-    [
-     2.68,
-     "Lesson 12.1: Energy needs and energy resources."
-    ],
-    [
-     5.54,
-     "In this lesson, you will learn to describe what an energy resource is and why every part of society needs energy."
-    ],
-    [
-     12.44,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.78,
+     7.8,
      "Welcome to Unit 12: Renewable and Non-Renewable Energy Resources."
     ],
     [
-     28.13,
-     "Solar panels use photovoltaic cells: particles of light, called photons,"
+     12.49,
+     "Solar panels use photovoltaic cells: particles of light, called photons, knock electrons out of atoms,"
     ],
     [
-     33.26,
-     "knock electrons out of atoms, making an electric current."
+     20.86,
+     "making an electric current."
     ],
     [
-     36.75,
+     22.44,
      "It's clean and renewable."
     ],
     [
-     38.28,
+     23.91,
      "But which energy resources are truly sustainable?"
     ],
     [
-     41.94,
+     28.63,
      "An energy resource is anything from which we can get energy."
     ],
     [
-     46.19,
+     35.6,
      "Wood can be burnt to release its stored chemical energy as heat."
     ],
     [
-     50.08,
-     "Others include fossil fuels like coal and oil, gases, nuclear fuels like uranium,"
+     43.23,
+     "Others include fossil fuels like coal and oil, gases, nuclear fuels like uranium, biofuels, and electricity stored in cells."
     ],
     [
-     55.0,
-     "biofuels, and electricity stored in cells."
+     55.12,
+     "Every part of society needs energy: homes for heating, lighting and cooking; transport; industry; computers and data centres; farming; and healthcare."
     ],
     [
-     58.22,
-     "Every part of society needs energy: homes for heating, lighting and cooking; transport;"
-    ],
-    [
-     64.24,
-     "industry; computers and data centres; farming; and healthcare."
-    ],
-    [
-     68.02,
+     67.57,
      "Most of the energy we use is in the form of electricity."
     ],
     [
-     72.08,
-     "Imagine life without a reliable energy supply: homes go dark,"
+     75.36,
+     "Imagine life without a reliable energy supply: homes go dark, factories stop and the economy suffers."
     ],
     [
-     76.55,
-     "factories stop and the economy suffers."
-    ],
-    [
-     78.94,
+     81.33,
      "Today we use more technology, and so more energy, than ever before."
     ],
     [
-     83.71,
+     87.13,
      "Energy is needed in every part of daily life."
     ],
     [
-     87.11,
+     89.95,
      "Here are four places that depend on a reliable supply."
     ],
     [
-     91.12,
-     "At home we use energy for cooking, lighting, heating or cooling rooms,"
+     93.34,
+     "At home we use energy for cooking, lighting, heating or cooling rooms, and charging our phones and laptops."
     ],
     [
-     96.2,
-     "and charging our phones and laptops."
+     101.06,
+     "Buses, cars, trains and planes all need a fuel, such as petrol or diesel, or electricity stored in batteries."
     ],
     [
-     99.08,
-     "Buses, cars, trains and planes all need a fuel,"
-    ],
-    [
-     102.72,
-     "such as petrol or diesel, or electricity stored in batteries."
-    ],
-    [
-     107.16,
+     108.32,
      "Hospitals need power all day and night."
     ],
     [
-     110.31,
+     110.69,
      "Many have back-up generators so that life-support machines never stop."
     ],
     [
-     115.31,
-     "Every message and photo you store online sits in a data centre,"
+     115.95,
+     "Every message and photo you store on lai sits in a data centre, where thousands of computers run and are cooled non-stop."
     ],
     [
-     119.93,
-     "where thousands of computers run and are cooled non-stop."
+     123.87,
+     "If the energy supply fails, homes go dark, transport stops and hospitals rely on back-up power."
     ],
     [
-     124.1,
-     "If the energy supply fails, homes go dark,"
-    ],
-    [
-     127.42,
-     "transport stops and hospitals rely on back-up power."
-    ],
-    [
-     130.61,
+     133.51,
      "Pause and think: which energy resource does your home rely on?"
     ]
    ],
    "times": {
-    "s8u12v1k1": 41.59,
-    "s8u12v1k2": 49.89,
-    "s8u12v1k3": 57.89,
-    "s8u12v1k4": 67.89,
-    "s8u12v1k5": 83.39,
-    "s8u12v1k6": 123.99,
-    "s8u12v1k7": 134.59
+    "s8u12v1k1": 34.1,
+    "s8u12v1k2": 41.73,
+    "s8u12v1k3": 53.62,
+    "s8u12v1k4": 66.07,
+    "s8u12v1k5": 73.86,
+    "s8u12v1k6": 132.01,
+    "s8u12v1k7": 139.43
    },
    "chapters": [
     [
-     22.78,
-     "Renewable and Non-Renewable Energy Resources"
+     7.55,
+     "Which energy is sustainable?"
     ],
     [
-     41.94,
-     "Why do we need energy?"
+     28.38,
+     "Energy resources"
     ],
     [
-     83.71,
-     "Real life: where does our energy go?"
+     86.88,
+     "Four places that need energy"
     ]
    ],
    "rev": {
-    "s8u12v1k1": 22.781,
-    "s8u12v1k2": 41.940999999999995,
-    "s8u12v1k3": 41.940999999999995,
-    "s8u12v1k4": 41.940999999999995,
-    "s8u12v1k5": 41.940999999999995,
-    "s8u12v1k6": 83.711,
-    "s8u12v1k7": 83.711
+    "s8u12v1k1": 28.38,
+    "s8u12v1k2": 28.38,
+    "s8u12v1k3": 28.38,
+    "s8u12v1k4": 28.38,
+    "s8u12v1k5": 28.38,
+    "s8u12v1k6": 86.88,
+    "s8u12v1k7": 86.88
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "12.2": {
-   "src": "media/mv/sc8/12-2.mp4?v=7154283",
-   "poster": "media/mv/sc8/12-2_poster.jpg",
-   "srt": "media/mv/sc8/12-2.srt",
-   "dur": 192.3,
+   "src": "media/mv/sc8/12-2-2.mp4?v=9345061",
+   "poster": "media/mv/sc8/12-2-2_poster.jpg",
+   "srt": "media/mv/sc8/12-2-2.srt",
+   "dur": 194.12,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
+     7.8,
+     "Fossil fuels formed from the remains of living things, buried and exposed to intense heat and pressure underground over millions of years."
     ],
     [
-     1.71,
-     "Stage 8 Science."
-    ],
-    [
-     2.69,
-     "Lesson 12.2: Non-renewable energy resources."
-    ],
-    [
-     5.39,
-     "In this lesson, you will learn to explain how fossil fuels and nuclear fuels generate electricity, why they are non-renewable, and their environmental impacts."
-    ],
-    [
-     15.15,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     25.55,
-     "Fossil fuels formed from the remains of living things,"
-    ],
-    [
-     28.89,
-     "buried and exposed to intense heat and pressure underground over millions of years."
-    ],
-    [
-     34.69,
+     20.17,
      "Coal formed from layers of decayed plant matter and is mined."
     ],
     [
-     39.23,
-     "Crude oil and natural gas formed mostly from marine"
+     23.84,
+     "Crude oil and natural gas formed mostly from marine microorganisms and are extracted by drilling deep into rock."
     ],
     [
-     42.41,
-     "microorganisms and are extracted by drilling deep into rock."
-    ],
-    [
-     46.8,
+     31.58,
      "In a power station, fossil fuels are burnt."
     ],
     [
-     50.23,
-     "The heat turns water into steam, the steam drives turbines,"
+     34.11,
+     "The heat turns water into steam, the steam drives turbines, and the turbines turn generators that produce electricity."
     ],
     [
-     53.92,
-     "and the turbines turn generators that produce electricity."
+     45.12,
+     "Fossil fuels took millions of years to form, so they can't be replaced as fast as we use them."
     ],
     [
-     58.19,
-     "Fossil fuels took millions of years to form,"
-    ],
-    [
-     61.69,
-     "so they can't be replaced as fast as we use them."
-    ],
-    [
-     64.75,
+     50.63,
      "They can only be used once."
     ],
     [
-     66.44,
+     52.22,
      "That's why they're called non-renewable energy resources."
     ],
     [
-     70.66,
-     "Burning fossil fuels releases carbon dioxide, a greenhouse gas responsible for global warming,"
+     60.46,
+     "Burning fossil fuels releases carbon dioxide, a greenhouse gas responsible for global warming, and toxic pollutants such as sulfur dioxide and nitrogen oxides."
     ],
     [
-     77.09,
-     "and toxic pollutants such as sulfur dioxide and nitrogen oxides."
+     71.15,
+     "Global warming and climate change are linked to more extreme weather: heatwaves, floods, tropical storms, droughts and wildfires."
     ],
     [
-     81.75,
-     "Global warming and climate change are linked to more extreme weather: heatwaves, floods,"
-    ],
-    [
-     87.93,
-     "tropical storms, droughts and wildfires."
-    ],
-    [
-     90.41,
+     78.93,
      "Scientists classify these events and map them with keys to plan future action."
     ],
     [
-     95.89,
-     "Fracking pumps water, sand and chemicals at high"
+     84.63,
+     "Fracking pumps water, sand and chemicals at high pressure into shale rock to release trapped gas."
     ],
     [
-     99.61,
-     "pressure into shale rock to release trapped gas."
+     90.41,
+     "It can cause tremors, releases greenhouse and toxic gases, uses lots of water and makes noise."
     ],
     [
-     102.61,
-     "It can cause tremors, releases greenhouse and toxic gases,"
-    ],
-    [
-     106.23,
-     "uses lots of water and makes noise."
-    ],
-    [
-     108.41,
+     96.02,
      "And shale gas is still a fossil fuel."
     ],
     [
-     111.39,
-     "Climate scientists compared the carbon dioxide released for each unit of electricity,"
+     103.13,
+     "Climate scientists compared the carbon dioxide released for each unit of electricity, a kilowatt hour, over the whole life of a power station, from building it to running it."
     ],
     [
-     117.28,
-     "a kilowatt hour, over the whole life of a power station,"
+     114.18,
+     "Coal releases about 820 grams for every kilowatt hour, and natural gas about 490."
     ],
     [
-     120.78,
-     "from building it to running it."
+     121.3,
+     "Solar panels release about 48 grams, while nuclear and wind release only about 12 and 11."
     ],
     [
-     123.36,
-     "Coal releases about 820 grams for every kilowatt hour,"
+     131.17,
+     "Pause and decide: why do solar, wind and nuclear still release a little carbon dioxide, even though nothing is burnt to make the electricity?"
     ],
     [
-     127.48,
-     "and natural gas about 490."
-    ],
-    [
-     129.12,
-     "Solar panels release about 48 grams,"
-    ],
-    [
-     131.38,
-     "while nuclear and wind release only about 12 and 11."
-    ],
-    [
-     135.31,
-     "Pause and decide: why do solar,"
-    ],
-    [
-     137.99,
-     "wind and nuclear still release a little carbon dioxide,"
-    ],
-    [
-     141.44,
-     "even though nothing is burnt to make the electricity?"
-    ],
-    [
-     145.44,
+     144.34,
      "Some atoms, like uranium, have a large nucleus."
     ],
     [
-     149.0,
-     "Fire a neutron at it, and the nucleus splits,"
+     147.19,
+     "Fire a neutron at it, and the nucleus splits, releasing energy and more neutrons."
     ],
     [
-     151.81,
-     "releasing energy and more neutrons."
-    ],
-    [
-     154.0,
+     153.1,
      "These split more nuclei in a chain reaction."
     ],
     [
-     156.76,
+     155.59,
      "This is nuclear fission."
     ],
     [
-     158.94,
-     "In a nuclear power plant, the heat from fission boils water into steam,"
+     161.0,
+     "In a nuclear power plant, the heat from fission boils water into steam, which turns turbines, just as in a coal power station."
     ],
     [
-     164.07,
-     "which turns turbines, just as in a coal power station."
-    ],
-    [
-     167.43,
+     168.41,
      "Uranium is mined and limited, so nuclear fuel is also non-renewable."
     ],
     [
-     172.31,
+     173.4,
      "Uranium mining clears land and its waste can pollute water."
     ],
     [
-     176.7,
+     177.11,
      "Radioactive waste must be stored safely for a very long time."
     ],
     [
-     180.49,
-     "Hot cooling water harms aquatic life,"
-    ],
-    [
-     182.79,
-     "and accidents like Chernobyl in 1986 contaminate land for thousands of years."
+     180.95,
+     "Hot cooling water harms aquatic life, and accidents like Chernobyl in 1986 contaminate land for thousands of years."
     ]
    ],
    "times": {
-    "s8u12v2k1": 34.34,
-    "s8u12v2k2": 58.05,
-    "s8u12v2k3": 70.34,
-    "s8u12v2k4": 111.05,
-    "s8u12v2k5": 135.14,
-    "s8u12v2k6": 145.14,
-    "s8u12v2k7": 167.25
+    "s8u12v2k1": 18.67,
+    "s8u12v2k2": 43.62,
+    "s8u12v2k3": 58.11,
+    "s8u12v2k4": 100.78,
+    "s8u12v2k5": 129.67,
+    "s8u12v2k6": 141.99,
+    "s8u12v2k7": 159.5
    },
    "chapters": [
     [
-     25.55,
+     7.55,
      "Fossil fuels"
     ],
     [
-     70.66,
-     "The cost of burning fossil fuels"
+     60.21,
+     "The cost to the planet"
     ],
     [
-     111.39,
-     "Real data: carbon dioxide per unit of electricity"
+     102.88,
+     "Real data: carbon per kilowatt hour"
     ],
     [
-     145.44,
-     "Nuclear energy"
+     144.09,
+     "Nuclear fission"
     ]
    ],
    "rev": {
-    "s8u12v2k1": 25.545,
-    "s8u12v2k2": 25.545,
-    "s8u12v2k3": 25.545,
-    "s8u12v2k4": 70.655,
-    "s8u12v2k5": 111.385,
-    "s8u12v2k6": 111.385,
-    "s8u12v2k7": 145.445
+    "s8u12v2k1": 7.55,
+    "s8u12v2k2": 7.55,
+    "s8u12v2k3": 7.55,
+    "s8u12v2k4": 60.21,
+    "s8u12v2k5": 102.88,
+    "s8u12v2k6": 102.88,
+    "s8u12v2k7": 144.09
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "12.3": {
-   "src": "media/mv/sc8/12-3.mp4?v=10917017",
-   "poster": "media/mv/sc8/12-3_poster.jpg",
-   "srt": "media/mv/sc8/12-3.srt",
-   "dur": 270.79,
+   "src": "media/mv/sc8/12-3-2.mp4?v=12371473",
+   "poster": "media/mv/sc8/12-3-2_poster.jpg",
+   "srt": "media/mv/sc8/12-3-2.srt",
+   "dur": 283.48,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
+     7.8,
+     "Renewable energy resources are either in constant supply, like the Sun, wind, moving water and Earth's heat, or can be replaced as fast as we use them, like plants."
     ],
     [
-     1.71,
-     "Stage 8 Science."
-    ],
-    [
-     2.69,
-     "Lesson 12.3: Renewable energy resources."
-    ],
-    [
-     5.16,
-     "In this lesson, you will learn to describe renewable energy resources and evaluate their advantages and disadvantages."
-    ],
-    [
-     12.43,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.86,
-     "Renewable energy resources are either in constant supply, like the Sun, wind,"
-    ],
-    [
-     27.56,
-     "moving water and Earth's heat,"
-    ],
-    [
-     29.39,
-     "or can be replaced as fast as we use them, like plants."
-    ],
-    [
-     32.75,
+     17.39,
      "That makes them sustainable."
     ],
     [
-     35.12,
+     23.08,
      "Solar energy is free and doesn't pollute when used."
     ],
     [
-     38.98,
+     26.25,
      "Photovoltaic panels turn light directly into electricity."
     ],
     [
-     42.47,
-     "Solar thermal plants and solar furnaces use mirrors to focus the Sun's heat,"
+     30.79,
+     "Solar thermal plants and solar furnaces use mirrors to focus the Sun's heat, boiling water to drive turbines."
     ],
     [
-     47.12,
-     "boiling water to drive turbines."
+     37.4,
+     "Molten salt can store the Sun's heat in insulated tanks, like a battery for solar energy, so electricity can still be generated after sunset or on a cloudy day."
     ],
     [
-     49.73,
-     "Molten salt can store the Sun's heat in insulated tanks,"
+     51.16,
+     "But solar panels are expensive, sunlight varies and stops at night, and panels need a lot of land."
     ],
     [
-     53.91,
-     "like a battery for solar energy,"
+     56.89,
+     "Some contain lead and cadmium that can leak, the metals must be mined, and birds can crash into panels they mistake for lakes."
     ],
     [
-     55.88,
-     "so electricity can still be generated after sunset or on a cloudy day."
-    ],
-    [
-     60.85,
-     "But solar panels are expensive, sunlight varies and stops at night,"
-    ],
-    [
-     65.69,
-     "and panels need a lot of land."
-    ],
-    [
-     67.52,
-     "Some contain lead and cadmium that can leak, the metals must be mined,"
-    ],
-    [
-     71.8,
-     "and birds can crash into panels they mistake for lakes."
-    ],
-    [
-     75.82,
+     66.1,
      "Two cans hold the same amount of water at 20 degrees Celsius."
     ],
     [
-     80.18,
+     69.69,
      "One is painted matt black; the other is shiny silver."
     ],
     [
-     83.45,
+     72.81,
      "Both stand in bright sunshine."
     ],
     [
-     85.3,
+     75.57,
      "Predict: which water will warm up faster?"
     ],
     [
-     87.82,
+     78.3,
      "Pause and decide."
     ],
     [
-     89.52,
-     "Watch. After 15 minutes the water in the black can is at 29 degrees,"
+     83.48,
+     "Watch."
     ],
     [
-     94.5,
-     "and in the shiny can it is at 23."
+     83.89,
+     "After 15 minutes the water in the black can is at 29 degrees, and in the shiny can it is at 23."
     ],
     [
-     97.22,
-     "After 30 minutes the black can has reached 38 degrees,"
+     91.28,
+     "After 30 minutes the black can has reached 38 degrees, but the shiny can is only at 26."
     ],
     [
-     101.35,
-     "but the shiny can is only at 26."
-    ],
-    [
-     104.02,
+     101.38,
      "Explain what you saw."
     ],
     [
-     106.04,
-     "The matt black surface absorbs most of the Sun's energy,"
+     102.58,
+     "The matt black surface absorbs most of the Sun's energy, while the shiny surface reflects much of it away."
     ],
     [
-     109.46,
-     "while the shiny surface reflects much of it away."
-    ],
-    [
-     112.46,
+     109.67,
      "That is why solar water heaters on roofs have black pipes and panels."
     ],
     [
-     116.67,
+     113.72,
      "The energy from the Sun is renewable: it will not run out."
     ],
     [
-     120.22,
+     117.13,
      "Pause and explain it in your own words."
     ],
     [
-     123.26,
+     124.31,
      "People have used windmills for centuries to pump water and grind grain."
     ],
     [
-     128.2,
-     "Today, wind turns giant turbine blades connected to generators,"
+     128.58,
+     "Today, wind turns giant turbine blades connected to generators, converting kinetic energy into electricity."
     ],
     [
-     132.05,
-     "converting kinetic energy into electricity."
-    ],
-    [
-     134.67,
+     135.0,
      "Groups of turbines on land or at sea form wind farms."
     ],
     [
-     138.57,
+     139.18,
      "Wind energy is clean, releasing nothing harmful into the air."
     ],
     [
-     143.06,
-     "But turbines are expensive, the wind isn't constant, spinning blades can kill birds,"
+     142.63,
+     "But turbines are expensive, the wind isn't constant, spinning blades can kill birds, and turbines can be noisy."
     ],
     [
-     148.21,
-     "and turbines can be noisy."
-    ],
-    [
-     150.47,
+     149.9,
      "Hydropower uses moving water."
     ],
     [
-     152.98,
-     "Water held behind a dam is released through turbines, and tides,"
+     151.62,
+     "Water held behind a dam is released through turbines, and tides, waves and ocean currents can turn turbines too."
     ],
     [
-     156.89,
-     "waves and ocean currents can turn turbines too."
+     158.26,
+     "It's clean, but dams are costly, only work in certain places, and flood large areas, destroying habitats."
     ],
     [
-     159.77,
-     "It's clean, but dams are costly, only work in certain places,"
-    ],
-    [
-     163.51,
-     "and flood large areas, destroying habitats."
-    ],
-    [
-     166.8,
+     165.49,
      "Geothermal energy uses heat from hot rock and magma below Earth's surface."
     ],
     [
-     171.91,
+     169.88,
      "It heats underground water into steam to turn turbines, or warms buildings directly."
     ],
     [
-     177.02,
+     174.85,
      "In Iceland, magma is close to the surface, so it's easy to use."
     ],
     [
-     181.51,
+     179.59,
      "Biomass comes from living things, like wood, crops and animal waste."
     ],
     [
-     186.39,
+     183.68,
      "It can be burnt, turned into biogas, or made into biofuels like ethanol."
     ],
     [
-     190.79,
-     "Burning it releases carbon dioxide,"
+     192.06,
+     "Burning it releases carbon dioxide, but replanted crops take it back in through photosynthesis."
     ],
     [
-     192.93,
-     "but replanted crops take it back in through photosynthesis."
-    ],
-    [
-     197.2,
+     197.88,
      "Biomass is only renewable if it's replaced as quickly as it's used."
     ],
     [
-     202.01,
-     "Plants can also replace oil in materials: bioplastics are made from corn starch,"
+     206.03,
+     "Plants can also replace oil in materials: bioplastics are made from corn starch, seaweed or wood chips."
     ],
     [
-     206.89,
-     "seaweed or wood chips."
-    ],
-    [
-     208.23,
+     212.23,
      "But some companies exaggerate how green they are, which is called greenwashing."
     ],
     [
-     213.7,
+     218.83,
      "Now it is your turn to shine!"
     ],
     [
-     216.12,
+     220.52,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     220.73,
+     225.19,
      "Question 1: Why are fossil fuels called non-renewable?"
     ],
     [
-     224.89,
+     228.57,
      "Pause the video now."
     ],
     [
-     226.81,
+     233.82,
      "Answer: They take millions of years to form and can only be used once."
     ],
     [
-     232.61,
+     238.88,
      "Question 2: What is nuclear fission?"
     ],
     [
-     235.69,
+     241.15,
      "Pause the video now."
     ],
     [
-     237.64,
+     246.4,
      "Answer: Splitting a large nucleus, like uranium, to release energy."
     ],
     [
-     243.27,
+     251.37,
      "Question 3: Name three renewable energy resources."
     ],
     [
-     247.19,
+     254.41,
      "Pause the video now."
     ],
     [
-     249.12,
+     259.62,
      "Answer: For example solar, wind, hydropower, geothermal or biomass."
     ],
     [
-     254.75,
+     264.57,
      "Question 4: Give one environmental drawback of wind turbines."
     ],
     [
-     259.33,
+     268.42,
      "Pause the video now."
     ],
     [
-     261.26,
+     273.68,
      "Answer: Blades can kill birds, or turbines cause noise pollution."
     ]
    ],
    "times": {
-    "s8u12v3k1": 34.76,
-    "s8u12v3k2": 60.46,
-    "s8u12v3k3": 89.16,
-    "s8u12v3k4": 103.86,
-    "s8u12v3k5": 122.96,
-    "s8u12v3k6": 197.06,
-    "s8u12v3k7": 213.36
+    "s8u12v3k1": 21.58,
+    "s8u12v3k2": 49.66,
+    "s8u12v3k3": 81.98,
+    "s8u12v3k4": 99.88,
+    "s8u12v3k5": 121.96,
+    "s8u12v3k6": 190.56,
+    "s8u12v3k7": 204.53
    },
    "chapters": [
     [
-     22.86,
+     7.55,
      "Renewable energy: the Sun"
     ],
     [
-     75.82,
-     "Predict, watch, explain: a model solar water heater"
+     65.85,
+     "Predict, watch, explain: black and silver cans"
     ],
     [
-     123.26,
-     "Wind and water"
+     124.06,
+     "Wind, water and Earth's heat"
     ],
     [
-     166.8,
-     "Earth's heat and energy from living things"
-    ],
-    [
-     213.7,
-     "Quick quiz"
+     218.58,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s8u12v3k1": 22.856,
-    "s8u12v3k2": 22.856,
-    "s8u12v3k3": 75.816,
-    "s8u12v3k4": 75.816,
-    "s8u12v3k5": 75.816,
-    "s8u12v3k6": 166.796,
-    "s8u12v3k7": 166.796
+    "s8u12v3k1": 7.55,
+    "s8u12v3k2": 7.55,
+    "s8u12v3k3": 65.85,
+    "s8u12v3k4": 65.85,
+    "s8u12v3k5": 65.85,
+    "s8u12v3k6": 124.06,
+    "s8u12v3k7": 124.06
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "13.2": {
    "src": "media/mv/sc8/13-2.mp4?v=9771376",
