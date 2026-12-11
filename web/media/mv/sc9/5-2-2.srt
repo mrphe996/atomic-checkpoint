@@ -1,0 +1,67 @@
+1
+00:00:07,800 --> 00:00:12,510
+In a covalent bond, two non-metal atoms share a pair of electrons, forming a molecule.
+
+2
+00:00:12,560 --> 00:00:20,220
+Two hydrogen atoms share their electrons so both get a full shell.
+
+3
+00:00:20,270 --> 00:00:29,080
+Dot-and-cross diagrams show one atom's electrons as dots, the other's as crosses.
+
+4
+00:00:29,130 --> 00:00:32,380
+An oxygen atom has 6 outer electrons and needs 2 more.
+
+5
+00:00:32,430 --> 00:00:42,540
+It shares one pair with each of two hydrogen atoms, making a water molecule with two covalent bonds.
+
+6
+00:00:42,590 --> 00:00:44,980
+Hydrogen chloride has one covalent bond.
+
+7
+00:00:45,030 --> 00:00:53,110
+Methane has four, because carbon has four outer electrons to share.
+
+8
+00:00:53,160 --> 00:01:01,100
+That's why carbon forms so many different molecules.
+
+9
+00:01:01,150 --> 00:01:05,700
+Many substances we meet every day are made of small covalent molecules.
+
+10
+00:01:05,750 --> 00:01:06,610
+Here are four.
+
+11
+00:01:06,660 --> 00:01:14,100
+Every water molecule has an oxygen atom sharing a pair of electrons with each of two hydrogen atoms.
+
+12
+00:01:14,150 --> 00:01:21,380
+The bubbles in fizzy drinks are carbon dioxide: a carbon atom joined to two oxygen atoms by covalent bonds.
+
+13
+00:01:21,430 --> 00:01:23,800
+Natural gas for cooking is mostly methane.
+
+14
+00:01:23,850 --> 00:01:28,490
+Carbon shares its four outer electrons with four hydrogen atoms.
+
+15
+00:01:28,540 --> 00:01:38,580
+The oxygen we breathe is made of O₂ molecules, where two oxygen atoms share two pairs of electrons.
+
+16
+00:01:38,630 --> 00:01:45,580
+These small molecules are all gases or liquids at room temperature, because the forces between the molecules are weak.
+
+17
+00:01:45,630 --> 00:01:57,350
+Pause and think of one more covalent substance.

@@ -1,0 +1,39 @@
+1
+00:00:07,800 --> 00:00:11,870
+Welcome to Unit 5: Chemical Bonding and Structure of Materials.
+
+2
+00:00:11,920 --> 00:00:18,960
+Diamond and coal are both made of carbon, yet one sparkles and the other is dull and crumbly.
+
+3
+00:00:19,010 --> 00:00:28,790
+The secret is chemical bonding: how atoms are joined changes how materials behave.
+
+4
+00:00:28,840 --> 00:00:32,190
+Electrons orbit the nucleus in shells, or energy levels.
+
+5
+00:00:32,240 --> 00:00:38,010
+The outer shell matters most.
+
+6
+00:00:38,060 --> 00:00:44,210
+Group 18 atoms, like neon, have a full outer shell of 8 electrons: a stable electronic configuration.
+
+7
+00:00:44,260 --> 00:00:50,040
+That's why they hardly react.
+
+8
+00:00:50,090 --> 00:01:03,200
+Other atoms, like sodium with one outer electron or chlorine with seven, are not stable, so they react.
+
+9
+00:01:03,250 --> 00:01:10,720
+To reach a full outer shell, atoms form chemical bonds.
+
+10
+00:01:10,770 --> 00:01:25,430
+They can share outer electrons, making covalent bonds, or lose or gain electrons, making ionic bonds.
