@@ -419098,358 +419098,398 @@
    "oldvoice": true
   },
   "7.1": {
-   "src": "media/mv/sc9/7-1-2.mp4?v=7007101",
+   "src": "media/mv/sc9/7-1-2.mp4?v=7575101",
    "poster": "media/mv/sc9/7-1-2_poster.jpg",
    "srt": "media/mv/sc9/7-1-2.srt",
-   "dur": 162.84,
+   "dur": 179.64,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.67,
+     "Stage 9 Science."
+    ],
+    [
+     2.63,
+     "Lesson 7.1: What are salts?"
+    ],
+    [
+     4.24,
+     "In this lesson, you will learn to describe a salt as an ionic compound in which the hydrogen of an acid is replaced by a metal or ammonium ion, and give uses of salts."
+    ],
+    [
+     14.19,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     24.61,
      "Welcome to Unit 7: Salts."
     ],
     [
-     9.6,
+     26.41,
      "Salt flavours our food, keeps our bodies working, preserves food and even melts ice on winter roads."
     ],
     [
-     17.81,
+     34.62,
      "It's made by mining, pumping water into underground salt beds, or evaporating seawater."
     ],
     [
-     22.89,
+     39.7,
      "But table salt is just one of many salts!"
     ],
     [
-     27.14,
+     43.95,
      "Table salt, sodium chloride, is just one salt."
     ],
     [
-     29.9,
+     46.71,
      "Ammonium nitrate is used in fertilisers, calcium sulfate in plaster casts for broken bones, and sodium hydrogen carbonate is baking soda."
     ],
     [
-     42.17,
+     58.98,
      "A salt is an ionic compound."
     ],
     [
-     43.83,
+     60.64,
      "Sodium chloride is made of positive sodium ions and negative chloride ions."
     ],
     [
-     48.29,
+     65.1,
      "Every acid contains hydrogen ions, and a salt forms when those hydrogen ions are replaced by metal ions or ammonium ions."
     ],
     [
-     59.53,
+     76.34,
      "A common way to make a salt is to react an acid with a base: acid plus base gives salt plus water."
     ],
     [
-     69.07,
+     85.88,
      "Common acids are hydrochloric, sulfuric and nitric acid."
     ],
     [
-     72.46,
+     89.27,
      "Bases are metal oxides and metal hydroxides."
     ],
     [
-     75.12,
+     91.93,
      "Bases that dissolve in water are called alkalis, like sodium hydroxide; others, like copper oxide, are insoluble but still react with acids."
     ],
     [
-     87.63,
+     104.44,
      "Hydrochloric acid plus potassium hydroxide gives potassium chloride and water."
     ],
     [
-     96.75,
+     113.56,
      "The metal comes from the base, the rest from the acid: hydrochloric acid makes chlorides, sulfuric makes sulfates, nitric makes nitrates."
     ],
     [
-     109.51,
+     126.32,
      "Hydrochloric acid is neutralised exactly with sodium hydroxide solution: the indicator shows green, pH 7."
     ],
     [
-     115.92,
+     132.73,
      "The solution is then heated gently in an evaporating dish."
     ],
     [
-     119.46,
+     136.26,
      "Predict: what will be left in the dish?"
     ],
     [
-     121.83,
+     138.64,
      "Pause and decide."
     ],
     [
-     123.87,
+     140.68,
      "Watch."
     ],
     [
-     124.28,
+     141.09,
      "As the solution is heated, the water evaporates."
     ],
     [
-     127.54,
+     144.35,
      "Small white crystals are left in the dish."
     ],
     [
-     130.4,
+     147.21,
      "They are sodium chloride: table salt."
     ],
     [
-     133.91,
+     150.72,
      "Explain what you saw."
     ],
     [
-     135.22,
+     152.02,
      "The acid and the alkali reacted to make a salt and water: hydrochloric acid plus sodium hydroxide gives sodium chloride plus water."
     ],
     [
-     143.33,
+     160.14,
      "The water evaporated, leaving the salt as crystals."
     ],
     [
-     147.5,
+     164.3,
      "The sodium came from the alkali, and the chloride came from the hydrochloric acid."
     ],
     [
-     151.81,
+     168.62,
      "Pause and explain it in your own words."
     ]
    ],
    "times": {
-    "s9u07v1k1": 40.67,
-    "s9u07v1k2": 58.03,
-    "s9u07v1k3": 67.57,
-    "s9u07v1k4": 86.13,
-    "s9u07v1k5": 95.25,
-    "s9u07v1k6": 107.16,
-    "s9u07v1k7": 156.41
+    "s9u07v1k1": 57.48,
+    "s9u07v1k2": 74.84,
+    "s9u07v1k3": 84.38,
+    "s9u07v1k4": 102.94,
+    "s9u07v1k5": 112.06,
+    "s9u07v1k6": 123.97,
+    "s9u07v1k7": 173.22
    },
    "chapters": [
     [
-     7.55,
+     24.36,
      "Salts everywhere"
     ],
     [
-     26.89,
+     43.7,
      "What is a salt?"
     ],
     [
-     109.26,
+     126.07,
      "Predict, watch, explain: evaporating"
     ]
    ],
    "rev": {
-    "s9u07v1k1": 26.89,
-    "s9u07v1k2": 26.89,
-    "s9u07v1k3": 26.89,
-    "s9u07v1k4": 26.89,
-    "s9u07v1k5": 26.89,
-    "s9u07v1k6": 26.89,
-    "s9u07v1k7": 109.26
+    "s9u07v1k1": 43.7,
+    "s9u07v1k2": 43.7,
+    "s9u07v1k3": 43.7,
+    "s9u07v1k4": 43.7,
+    "s9u07v1k5": 43.7,
+    "s9u07v1k6": 43.7,
+    "s9u07v1k7": 126.07
    },
    "up": true,
    "burned": true,
    "oldvoice": true
   },
   "7.2": {
-   "src": "media/mv/sc9/7-2-2.mp4?v=8196221",
+   "src": "media/mv/sc9/7-2-2.mp4?v=8682054",
    "poster": "media/mv/sc9/7-2-2_poster.jpg",
    "srt": "media/mv/sc9/7-2-2.srt",
-   "dur": 195.32,
+   "dur": 209.12,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 9 Science."
+    ],
+    [
+     2.66,
+     "Lesson 7.2: How are salts prepared?"
+    ],
+    [
+     4.78,
+     "In this lesson, you will learn to write word equations for acids with metal carbonates and with metals."
+    ],
+    [
+     11.02,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     21.59,
      "Magnesium ribbon is added to dilute hydrochloric acid in one tube, and marble chips, calcium carbonate, to the acid in another."
     ],
     [
-     15.28,
+     29.07,
      "Both fizz."
     ],
     [
-     15.87,
+     29.66,
      "Predict: is the same gas made in both tubes?"
     ],
     [
-     18.46,
+     32.25,
      "Pause and decide."
     ],
     [
-     23.51,
+     37.3,
      "Watch."
     ],
     [
-     23.86,
+     37.65,
      "A lit splint held at the mouth of the magnesium tube goes out with a squeaky pop."
     ],
     [
-     29.6,
+     43.39,
      "The gas from the marble chips is bubbled through limewater, which turns milky."
     ],
     [
-     35.17,
+     48.96,
      "Explain what you saw."
     ],
     [
-     36.43,
+     50.21,
      "The gases are different."
     ],
     [
-     37.86,
+     51.65,
      "Acid plus metal gives a salt plus hydrogen, which burns with a squeaky pop."
     ],
     [
-     42.33,
+     56.12,
      "Acid plus a metal carbonate gives a salt, water and carbon dioxide, which turns limewater milky."
     ],
     [
-     48.07,
+     61.86,
      "Both tubes make a salt: magnesium chloride and calcium chloride."
     ],
     [
-     51.89,
+     65.68,
      "Pause and explain it in your own words."
     ],
     [
-     59.11,
+     72.9,
      "Salts can also be made from metal carbonates."
     ],
     [
-     61.83,
+     75.62,
      "Drop a seashell, made of calcium carbonate, into vinegar and it fizzes."
     ],
     [
-     66.12,
+     79.91,
      "Acid plus metal carbonate gives salt, carbon dioxide and water."
     ],
     [
-     70.93,
+     84.72,
      "Sulfuric acid and copper carbonate make copper sulfate."
     ],
     [
-     78.2,
+     91.99,
      "Acid plus metal gives salt plus hydrogen: hydrochloric acid and zinc make zinc chloride."
     ],
     [
-     83.41,
+     97.2,
      "We use magnesium, iron or zinc, because copper, silver and gold don't react, and sodium and potassium are too violent."
     ],
     [
-     94.45,
+     108.24,
      "To prepare copper sulfate, warm dilute sulfuric acid gently, then add copper carbonate a little at a time, stirring, until some is left over and no longer reacts."
     ],
     [
-     103.93,
+     117.72,
      "Adding excess makes sure all the acid is used up."
     ],
     [
-     107.8,
+     121.59,
      "Filter the mixture to remove the unreacted copper carbonate."
     ],
     [
-     111.38,
+     125.17,
      "Collect the blue filtrate, then heat it gently in an evaporating dish to remove most of the water, making a saturated solution."
     ],
     [
-     119.98,
+     133.76,
      "Leave the saturated solution to cool, and blue copper sulfate crystals form."
     ],
     [
-     124.55,
+     138.34,
      "Filter them and dry them on filter paper."
     ],
     [
-     127.01,
+     140.8,
      "The same method makes zinc chloride from zinc and hydrochloric acid."
     ],
     [
-     136.0,
+     149.79,
      "Now it is your turn to shine!"
     ],
     [
-     137.7,
+     151.49,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     142.41,
+     156.2,
      "Question 1: Complete: acid plus base gives..."
     ],
     [
-     145.16,
+     158.95,
      "Pause the video now."
     ],
     [
-     150.38,
+     164.17,
      "Answer: Salt and water."
     ],
     [
-     153.05,
+     166.84,
      "Question 2: Which gas is given off when an acid reacts with a metal carbonate?"
     ],
     [
-     157.76,
+     171.55,
      "Pause the video now."
     ],
     [
-     163.02,
+     176.81,
      "Answer: Carbon dioxide."
     ],
     [
-     165.7,
+     179.49,
      "Question 3: Name the salt made from sulfuric acid and magnesium."
     ],
     [
-     169.64,
+     183.43,
      "Pause the video now."
     ],
     [
-     174.92,
+     188.71,
      "Answer: Magnesium sulfate."
     ],
     [
-     177.7,
+     191.49,
      "Question 4: Why is excess metal carbonate added when making a salt?"
     ],
     [
-     181.81,
+     195.6,
      "Pause the video now."
     ],
     [
-     187.04,
+     200.83,
      "Answer: To make sure all the acid reacts."
     ]
    ],
    "times": {
-    "s9u07v2k1": 22.01,
-    "s9u07v2k2": 56.76,
-    "s9u07v2k3": 76.7,
-    "s9u07v2k4": 92.95,
-    "s9u07v2k5": 133.65,
-    "s9u07v2k6": 161.52,
-    "s9u07v2k7": 173.42
+    "s9u07v2k1": 35.8,
+    "s9u07v2k2": 70.55,
+    "s9u07v2k3": 90.49,
+    "s9u07v2k4": 106.74,
+    "s9u07v2k5": 147.44,
+    "s9u07v2k6": 175.31,
+    "s9u07v2k7": 187.21
    },
    "chapters": [
     [
-     7.55,
+     21.34,
      "Predict, watch, explain: two gases"
     ],
     [
-     58.86,
+     72.65,
      "More ways to make salts"
     ],
     [
-     135.75,
+     149.54,
      "Your turn to shine"
     ]
    ],
    "rev": {
-    "s9u07v2k1": 7.55,
-    "s9u07v2k2": 7.55,
-    "s9u07v2k3": 58.86,
-    "s9u07v2k4": 58.86,
-    "s9u07v2k5": 58.86,
-    "s9u07v2k6": 135.75,
-    "s9u07v2k7": 135.75
+    "s9u07v2k1": 21.34,
+    "s9u07v2k2": 21.34,
+    "s9u07v2k3": 72.65,
+    "s9u07v2k4": 72.65,
+    "s9u07v2k5": 72.65,
+    "s9u07v2k6": 149.54,
+    "s9u07v2k7": 149.54
    },
    "up": true,
    "burned": true,
