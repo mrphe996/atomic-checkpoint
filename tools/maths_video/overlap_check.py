@@ -62,7 +62,9 @@ def check(stage, unit, sec):
     times = sorted({round(st["start"] + st["dur"] * f, 2) for sc in spec["scenes"] for st in sc["steps"] for f in (0.05, 0.5, 0.97)} | {round(sc["end"] - 0.5, 2) for sc in spec["scenes"]})
     found = {}
     with sync_playwright() as p:
-        br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1280, "height": 720}); pg.goto("file://" + hp); pg.wait_for_timeout(800)
+        br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1280, "height": 720}); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto("file://" + hp); pg.wait_for_timeout(800)
+        for e in errs: found.setdefault(("page error (render will fail)", e), 0.0)   # e.g. OUT of a card from an earlier scene
         for t in times:
             for kind, what in pg.evaluate(JS, t):
                 found.setdefault((kind, what), t)
