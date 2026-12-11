@@ -419047,509 +419047,389 @@
    "oldvoice": true
   },
   "11.1": {
-   "src": "media/mv/sc9/11-1.mp4?v=6258957",
-   "poster": "media/mv/sc9/11-1_poster.jpg",
-   "srt": "media/mv/sc9/11-1.srt",
-   "dur": 151.53,
+   "src": "media/mv/sc9/11-1-2.mp4?v=8775047",
+   "poster": "media/mv/sc9/11-1-2_poster.jpg",
+   "srt": "media/mv/sc9/11-1-2.srt",
+   "dur": 157.12,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.7,
-     "Stage 9 Science."
-    ],
-    [
-     2.69,
-     "Lesson 11.1: Sound production."
-    ],
-    [
-     4.53,
-     "In this lesson, you will learn to describe how vibrating objects produce sound as compressions and rarefactions that travel through a medium."
-    ],
-    [
-     13.18,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     23.57,
+     7.8,
      "Welcome to Unit 11: Sound."
     ],
     [
-     26.64,
+     9.67,
      "Close your eyes and listen."
     ],
     [
-     29.04,
-     "A car engine, a bird singing, people talking: some sounds are loud,"
+     11.62,
+     "A car engine, a bird singing, people talking: some sounds are loud, some soft, some high, some low."
     ],
     [
-     33.18,
-     "some soft, some high, some low."
-    ],
-    [
-     35.09,
+     19.75,
      "Where do sounds come from, and how do they reach your ears?"
     ],
     [
-     39.4,
+     24.37,
      "All sounds come from vibrating, or oscillating, objects."
     ],
     [
-     43.45,
-     "A plucked guitar string, a drum membrane, the reed of a saxophone,"
+     27.65,
+     "A plucked guitar string, a drum membrane, the reed of a saxophone, your vocal cords and a speaker cone all vibrate."
     ],
     [
-     47.52,
-     "your vocal cords and a speaker cone all vibrate."
-    ],
-    [
-     51.13,
+     38.45,
      "A speaker cone moving forward squeezes air particles together: a compression."
     ],
     [
-     56.6,
+     43.1,
      "Moving back, it spreads them apart: a rarefaction."
     ],
     [
-     59.67,
-     "These travel outwards as a sound wave,"
+     50.16,
+     "These travel outwards as a sound wave, passing energy from particle to particle to your ear."
     ],
     [
-     62.0,
-     "passing energy from particle to particle to your ear."
-    ],
-    [
-     65.91,
+     56.18,
      "Sound needs a medium to travel through."
     ],
     [
-     69.04,
-     "The closer the particles, the faster sound travels: fastest in solids, then liquids,"
+     59.73,
+     "The closer the particles, the faster sound travels: fastest in solids, then liquids, then gases."
     ],
     [
-     74.2,
-     "then gases. In a vacuum there are no particles, so sound can't travel at all."
+     65.37,
+     "In a vacuum there are no particles, so sound can't travel at all."
     ],
     [
-     78.93,
+     69.19,
      "Space is silent!"
     ],
     [
-     80.56,
+     75.03,
      "An electric bell rings inside a sealed glass jar."
     ],
     [
-     84.21,
+     77.91,
      "A pump slowly removes the air from the jar."
     ],
     [
-     86.88,
+     80.44,
      "Predict: what will happen to the sound we hear?"
     ],
     [
-     89.81,
+     83.2,
      "Pause and decide."
     ],
     [
-     91.53,
-     "Watch. As the air is pumped out, the ringing gets quieter and quieter."
+     88.25,
+     "Watch."
     ],
     [
-     97.35,
-     "With almost all the air removed, we can hardly hear anything,"
+     88.64,
+     "As the air is pumped out, the ringing gets quieter and quieter."
     ],
     [
-     101.87,
-     "although we can still see the hammer hitting the bell."
+     92.67,
+     "With almost all the air removed, we can hardly hear anything, although we can still see the hammer hitting the bell."
     ],
     [
-     105.88,
+     101.1,
      "Explain what you saw."
     ],
     [
-     107.91,
-     "The bell still vibrates,"
+     102.33,
+     "The bell still vibrates, but sound needs particles to carry the vibrations to the glass and then to our ears."
     ],
     [
-     109.39,
-     "but sound needs particles to carry the vibrations"
+     108.72,
+     "As the air is removed, there are fewer particles to pass on the vibrations, so the sound fades."
     ],
     [
-     112.41,
-     "to the glass and then to our ears."
-    ],
-    [
-     114.51,
-     "As the air is removed,"
-    ],
-    [
-     115.87,
-     "there are fewer particles to pass on the vibrations, so the sound fades."
-    ],
-    [
-     120.31,
+     114.28,
      "In a vacuum, sound cannot travel at all."
     ],
     [
-     122.77,
+     116.62,
      "Pause and explain it in your own words."
     ],
     [
-     125.84,
+     123.8,
      "The speed of sound depends on the material it travels through."
     ],
     [
-     130.35,
+     128.13,
      "These are typical values."
     ],
     [
-     132.58,
-     "In air at 20 degrees Celsius,"
+     129.88,
+     "In air at 20 degrees Celsius, sound travels at about 343 metres per second."
     ],
     [
-     135.13,
-     "sound travels at about 343 metres per second."
-    ],
-    [
-     137.94,
+     136.12,
      "In water it is about 1480, and in steel nearly 6000."
     ],
     [
-     141.84,
+     144.2,
      "Pause and decide: why is sound fastest in steel and slowest in air?"
     ]
    ],
    "times": {
-    "s9u11v1k1": 50.93,
-    "s9u11v1k2": 65.63,
-    "s9u11v1k3": 78.73,
-    "s9u11v1k4": 91.23,
-    "s9u11v1k5": 125.53,
-    "s9u11v1k6": 141.43,
-    "s9u11v1k7": 146.93
+    "s9u11v1k1": 36.95,
+    "s9u11v1k2": 48.66,
+    "s9u11v1k3": 72.68,
+    "s9u11v1k4": 86.75,
+    "s9u11v1k5": 121.45,
+    "s9u11v1k6": 142.7,
+    "s9u11v1k7": 150.68
    },
    "chapters": [
     [
-     23.57,
-     "Sound"
+     7.55,
+     "Listen"
     ],
     [
-     39.4,
-     "How is sound produced?"
+     24.12,
+     "Vibrations and waves"
     ],
     [
-     80.56,
-     "Predict, watch, explain: a bell in a jar"
+     74.78,
+     "Predict, watch, explain: the bell jar"
     ],
     [
-     125.84,
-     "Data: the speed of sound in different materials"
+     123.55,
+     "Real data: speed of sound"
     ]
    ],
    "rev": {
-    "s9u11v1k1": 39.401,
-    "s9u11v1k2": 39.401,
-    "s9u11v1k3": 39.401,
-    "s9u11v1k4": 80.561,
-    "s9u11v1k5": 80.561,
-    "s9u11v1k6": 125.84100000000001,
-    "s9u11v1k7": 125.84100000000001
+    "s9u11v1k1": 24.12,
+    "s9u11v1k2": 24.12,
+    "s9u11v1k3": 24.12,
+    "s9u11v1k4": 74.78,
+    "s9u11v1k5": 74.78,
+    "s9u11v1k6": 123.55,
+    "s9u11v1k7": 123.55
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "11.2": {
-   "src": "media/mv/sc9/11-2.mp4?v=4499366",
-   "poster": "media/mv/sc9/11-2_poster.jpg",
-   "srt": "media/mv/sc9/11-2.srt",
-   "dur": 109.7,
+   "src": "media/mv/sc9/11-2-2.mp4?v=5440160",
+   "poster": "media/mv/sc9/11-2-2_poster.jpg",
+   "srt": "media/mv/sc9/11-2-2.srt",
+   "dur": 117.64,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.7,
-     "Stage 9 Science."
-    ],
-    [
-     2.68,
-     "Lesson 11.2: Sound waves and waveforms."
-    ],
-    [
-     5.07,
-     "In this lesson, you will learn to identify crest, trough, amplitude and wavelength on a waveform and draw waveforms."
-    ],
-    [
-     12.16,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.53,
+     7.8,
      "An oscilloscope displays sound as a waveform."
     ],
     [
-     25.37,
+     10.57,
      "The highest point is the crest, the lowest the trough."
     ],
     [
-     28.77,
-     "The amplitude is the height from the equilibrium line to a crest,"
+     14.9,
+     "The amplitude is the height from the equilibrium line to a crest, and the wavelength is the length of one cycle."
     ],
     [
-     32.87,
-     "and the wavelength is the length of one cycle."
-    ],
-    [
-     36.43,
+     24.75,
      "To draw a waveform graph, label the axes and choose even scales."
     ],
     [
-     41.21,
-     "Mark the amplitude above and below the equilibrium line, mark one cycle's time,"
+     28.51,
+     "Mark the amplitude above and below the equilibrium line, mark one cycle's time, then draw a smooth curve through the crests and troughs."
     ],
     [
-     46.2,
-     "then draw a smooth curve through the crests and troughs."
+     40.54,
+     "The bigger the amplitude, the more energy a sound carries, and the louder it sounds."
     ],
     [
-     50.41,
-     "The bigger the amplitude, the more energy a sound carries,"
+     46.48,
+     "Loudness is measured on the decibel scale, from rustling leaves to a jet taking off."
     ],
     [
-     54.7,
-     "and the louder it sounds."
-    ],
-    [
-     56.3,
-     "Loudness is measured on the decibel scale,"
-    ],
-    [
-     58.97,
-     "from rustling leaves to a jet taking off."
-    ],
-    [
-     61.58,
+     51.27,
      "Too much noise can cause stress and hearing loss."
     ],
     [
-     65.36,
+     58.11,
      "Frequency is the number of waves per second, measured in hertz."
     ],
     [
-     70.08,
+     61.98,
      "Higher frequency means higher pitch: a violin sounds high, a bass guitar low."
     ],
     [
-     74.96,
+     70.76,
      "Humans hear from about 20 to 20 thousand hertz."
     ],
     [
-     78.6,
+     78.71,
      "US health agencies publish typical sound levels for everyday noises, measured in decibels."
     ],
     [
-     85.63,
+     84.95,
      "A whisper is about 30 decibels and normal conversation about 60."
     ],
     [
-     90.42,
-     "A lawnmower reaches about 90, a loud concert about 105,"
+     89.38,
+     "A lawnmower reaches about 90,"
     ],
     [
-     93.91,
-     "an emergency siren about 120, and a jet taking off about 140."
+     92.38,
+     "a loud concert about 105, an emergency siren about 120, and a jet taking off about 140."
     ],
     [
-     98.43,
-     "Pause and decide: which of these could damage your"
-    ],
-    [
-     102.41,
-     "hearing if you listened for a long time?"
+     103.34,
+     "Pause and decide: which of these could damage your hearing if you listened for a long time?"
     ]
    ],
    "times": {
-    "s9u11v2k1": 36.13,
-    "s9u11v2k2": 50.23,
-    "s9u11v2k3": 65.03,
-    "s9u11v2k4": 74.83,
-    "s9u11v2k5": 78.33,
-    "s9u11v2k6": 98.33,
-    "s9u11v2k7": 105.13
+    "s9u11v2k1": 23.25,
+    "s9u11v2k2": 39.04,
+    "s9u11v2k3": 56.61,
+    "s9u11v2k4": 69.26,
+    "s9u11v2k5": 76.36,
+    "s9u11v2k6": 101.84,
+    "s9u11v2k7": 111.22
    },
    "chapters": [
     [
-     22.53,
-     "Parts of a waveform"
+     7.55,
+     "Waveforms"
     ],
     [
-     50.41,
-     "Loudness and pitch"
-    ],
-    [
-     78.6,
-     "Data: how loud are everyday sounds?"
+     78.46,
+     "Real data: everyday sound levels"
     ]
    ],
    "rev": {
-    "s9u11v2k1": 22.526,
-    "s9u11v2k2": 22.526,
-    "s9u11v2k3": 50.406,
-    "s9u11v2k4": 50.406,
-    "s9u11v2k5": 50.406,
-    "s9u11v2k6": 78.596,
-    "s9u11v2k7": 78.596
+    "s9u11v2k1": 7.55,
+    "s9u11v2k2": 7.55,
+    "s9u11v2k3": 7.55,
+    "s9u11v2k4": 7.55,
+    "s9u11v2k5": 7.55,
+    "s9u11v2k6": 78.46,
+    "s9u11v2k7": 78.46
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "11.4": {
-   "src": "media/mv/sc9/11-4.mp4?v=3269636",
-   "poster": "media/mv/sc9/11-4_poster.jpg",
-   "srt": "media/mv/sc9/11-4.srt",
-   "dur": 99.79,
+   "src": "media/mv/sc9/11-4-2.mp4?v=5152110",
+   "poster": "media/mv/sc9/11-4-2_poster.jpg",
+   "srt": "media/mv/sc9/11-4-2.srt",
+   "dur": 109.4,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.71,
-     "Stage 9 Science."
-    ],
-    [
-     2.7,
-     "Lesson 11.4: Sound wave interference."
-    ],
-    [
-     4.98,
-     "In this lesson, you will learn to describe constructive and destructive interference of sound waves and their uses."
-    ],
-    [
-     12.06,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.49,
+     7.8,
      "When sound waves meet, they interfere."
     ],
     [
-     24.82,
-     "If they're in phase, crests line up with crests,"
+     9.99,
+     "If they're in phase, crests line up with crests, and their amplitudes add together, making a louder sound."
     ],
     [
-     27.77,
-     "and their amplitudes add together, making a louder sound."
-    ],
-    [
-     31.27,
+     20.16,
      "This is constructive interference, used in some hearing aids."
     ],
     [
-     35.69,
+     27.61,
      "If they're out of phase, crests meet troughs and cancel out: destructive interference."
     ],
     [
-     41.73,
-     "Noise-cancelling headphones record outside noise, reverse it,"
+     37.04,
+     "Noise-cancelling headphones record outside noise, reverse it, and play it back to cancel the noise."
     ],
     [
-     45.49,
-     "and play it back to cancel the noise."
-    ],
-    [
-     48.45,
+     50.4,
      "Now it is your turn to shine!"
     ],
     [
-     50.88,
+     52.1,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     55.53,
+     56.79,
      "Question 1: How is sound produced?"
     ],
     [
-     58.49,
+     58.93,
      "Pause the video now."
     ],
     [
-     60.46,
+     64.19,
      "Answer: By vibrating objects."
     ],
     [
-     63.83,
+     66.95,
      "Question 2: Why can't sound travel through space?"
     ],
     [
-     67.72,
+     70.0,
      "Pause the video now."
     ],
     [
-     69.66,
+     75.29,
      "Answer: There are no particles to carry it: it's a vacuum."
     ],
     [
-     74.76,
+     79.56,
      "Question 3: What property of a wave decides how loud it is?"
     ],
     [
-     79.25,
+     83.07,
      "Pause the video now."
     ],
     [
-     81.18,
+     88.31,
      "Answer: Its amplitude."
     ],
     [
-     84.14,
+     90.96,
      "Question 4: How do noise-cancelling headphones work?"
     ],
     [
-     88.21,
+     94.1,
      "Pause the video now."
     ],
     [
-     90.16,
+     99.3,
      "Answer: Destructive interference: out-of-phase sound cancels noise."
     ]
    ],
    "times": {
-    "s9u11v4k1": 31.09,
-    "s9u11v4k2": 35.49,
-    "s9u11v4k3": 41.59,
-    "s9u11v4k4": 48.09,
-    "s9u11v4k5": 58.39,
-    "s9u11v4k6": 67.59,
-    "s9u11v4k7": 79.09
+    "s9u11v4k1": 18.66,
+    "s9u11v4k2": 26.11,
+    "s9u11v4k3": 35.54,
+    "s9u11v4k4": 45.0,
+    "s9u11v4k5": 48.05,
+    "s9u11v4k6": 73.79,
+    "s9u11v4k7": 86.81
    },
    "chapters": [
     [
-     22.49,
-     "Sound wave interference"
+     7.55,
+     "Interference"
     ],
     [
-     48.45,
-     "Quick quiz"
+     50.15,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s9u11v4k1": 22.49,
-    "s9u11v4k2": 22.49,
-    "s9u11v4k3": 22.49,
-    "s9u11v4k4": 22.49,
-    "s9u11v4k5": 48.45,
-    "s9u11v4k6": 48.45,
-    "s9u11v4k7": 48.45
+    "s9u11v4k1": 7.55,
+    "s9u11v4k2": 7.55,
+    "s9u11v4k3": 7.55,
+    "s9u11v4k4": 7.55,
+    "s9u11v4k5": 7.55,
+    "s9u11v4k6": 50.15,
+    "s9u11v4k7": 50.15
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "12.1": {
    "src": "media/mv/sc9/12-1.mp4?v=3277554",

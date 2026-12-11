@@ -1,0 +1,75 @@
+1
+00:00:07,800 --> 00:00:09,940
+When sound waves meet, they interfere.
+
+2
+00:00:09,990 --> 00:00:20,110
+If they're in phase, crests line up with crests, and their amplitudes add together, making a louder sound.
+
+3
+00:00:20,160 --> 00:00:27,560
+This is constructive interference, used in some hearing aids.
+
+4
+00:00:27,610 --> 00:00:36,990
+If they're out of phase, crests meet troughs and cancel out: destructive interference.
+
+5
+00:00:37,040 --> 00:00:50,350
+Noise-cancelling headphones record outside noise, reverse it, and play it back to cancel the noise.
+
+6
+00:00:50,400 --> 00:00:52,050
+Now it is your turn to shine!
+
+7
+00:00:52,100 --> 00:00:56,740
+Pause the video after each question and try to answer it first.
+
+8
+00:00:56,790 --> 00:00:58,880
+Question 1: How is sound produced?
+
+9
+00:00:58,930 --> 00:01:04,140
+Pause the video now.
+
+10
+00:01:04,190 --> 00:01:06,900
+Answer: By vibrating objects.
+
+11
+00:01:06,950 --> 00:01:09,950
+Question 2: Why can't sound travel through space?
+
+12
+00:01:10,000 --> 00:01:15,240
+Pause the video now.
+
+13
+00:01:15,290 --> 00:01:19,510
+Answer: There are no particles to carry it: it's a vacuum.
+
+14
+00:01:19,560 --> 00:01:23,020
+Question 3: What property of a wave decides how loud it is?
+
+15
+00:01:23,070 --> 00:01:28,260
+Pause the video now.
+
+16
+00:01:28,310 --> 00:01:30,910
+Answer: Its amplitude.
+
+17
+00:01:30,960 --> 00:01:34,050
+Question 4: How do noise-cancelling headphones work?
+
+18
+00:01:34,100 --> 00:01:39,250
+Pause the video now.
+
+19
+00:01:39,300 --> 00:01:49,350
+Answer: Destructive interference: out-of-phase sound cancels noise.

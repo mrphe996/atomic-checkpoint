@@ -1,0 +1,63 @@
+1
+00:00:07,800 --> 00:00:10,520
+An oscilloscope displays sound as a waveform.
+
+2
+00:00:10,570 --> 00:00:14,850
+The highest point is the crest, the lowest the trough.
+
+3
+00:00:14,900 --> 00:00:24,700
+The amplitude is the height from the equilibrium line to a crest, and the wavelength is the length of one cycle.
+
+4
+00:00:24,750 --> 00:00:28,460
+To draw a waveform graph, label the axes and choose even scales.
+
+5
+00:00:28,510 --> 00:00:40,490
+Mark the amplitude above and below the equilibrium line, mark one cycle's time, then draw a smooth curve through the crests and troughs.
+
+6
+00:00:40,540 --> 00:00:46,430
+The bigger the amplitude, the more energy a sound carries, and the louder it sounds.
+
+7
+00:00:46,480 --> 00:00:51,220
+Loudness is measured on the decibel scale, from rustling leaves to a jet taking off.
+
+8
+00:00:51,270 --> 00:00:58,060
+Too much noise can cause stress and hearing loss.
+
+9
+00:00:58,110 --> 00:01:01,930
+Frequency is the number of waves per second, measured in hertz.
+
+10
+00:01:01,980 --> 00:01:10,710
+Higher frequency means higher pitch: a violin sounds high, a bass guitar low.
+
+11
+00:01:10,760 --> 00:01:18,660
+Humans hear from about 20 to 20 thousand hertz.
+
+12
+00:01:18,710 --> 00:01:24,900
+US health agencies publish typical sound levels for everyday noises, measured in decibels.
+
+13
+00:01:24,950 --> 00:01:29,330
+A whisper is about 30 decibels and normal conversation about 60.
+
+14
+00:01:29,380 --> 00:01:32,330
+A lawnmower reaches about 90,
+
+15
+00:01:32,380 --> 00:01:43,290
+a loud concert about 105, an emergency siren about 120, and a jet taking off about 140.
+
+16
+00:01:43,340 --> 00:01:57,590
+Pause and decide: which of these could damage your hearing if you listened for a long time?
