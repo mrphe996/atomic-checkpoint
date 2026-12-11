@@ -1,0 +1,243 @@
+1
+00:00:00,600 --> 00:00:07,750
+Welcome to Unit 4: The Structure of an Atom.
+
+2
+00:00:07,800 --> 00:00:10,340
+Everything in the Universe is made of particles.
+
+3
+00:00:10,390 --> 00:00:14,690
+Atoms are the smallest particles of an element that can exist.
+
+4
+00:00:14,740 --> 00:00:18,400
+The ancient Greeks called them 'atomos', meaning uncuttable.
+
+5
+00:00:18,450 --> 00:00:19,630
+But were they right?
+
+6
+00:00:19,680 --> 00:00:26,200
+Let's look inside the atom.
+
+7
+00:00:26,250 --> 00:00:28,640
+Think of atoms as plastic building blocks.
+
+8
+00:00:28,690 --> 00:00:33,070
+Each element is made of identical atoms of one type, like one kind of block.
+
+9
+00:00:33,120 --> 00:00:38,620
+A hydrogen atom is like a one-stud block, and helium is like a two-stud block.
+
+10
+00:00:38,670 --> 00:00:42,550
+Atoms of different elements have different sizes and masses.
+
+11
+00:00:42,600 --> 00:00:52,720
+And just as a few types of block can build houses, cars and whole cities, a small number of types of atom build everything in the Universe.
+
+12
+00:00:52,770 --> 00:01:00,070
+If we could open up a helium atom, we'd find it's mostly empty space, with just three types of particle inside.
+
+13
+00:01:00,120 --> 00:01:07,040
+At the centre is a tiny nucleus, containing protons, which have a positive charge, and neutrons, which have no charge.
+
+14
+00:01:07,090 --> 00:01:10,400
+Protons and neutrons have the same mass.
+
+15
+00:01:10,450 --> 00:01:14,270
+Orbiting the nucleus are electrons, with a negative charge.
+
+16
+00:01:14,320 --> 00:01:18,750
+They're tiny: about 1836 times lighter than a proton!
+
+17
+00:01:18,800 --> 00:01:29,380
+An atom has equal numbers of protons and electrons, so the charges balance and the atom is neutral.
+
+18
+00:01:29,430 --> 00:01:36,690
+A balloon is rubbed on dry hair, then held near a thin stream of water from a tap, without touching it.
+
+19
+00:01:36,740 --> 00:01:38,270
+Predict: what will the water do?
+
+20
+00:01:38,320 --> 00:01:43,160
+Pause and decide.
+
+21
+00:01:43,210 --> 00:01:43,550
+Watch.
+
+22
+00:01:43,600 --> 00:01:49,100
+Rubbing moves electrons from the hair onto the balloon, giving it a negative charge.
+
+23
+00:01:49,150 --> 00:01:54,530
+When the balloon comes close, the stream of water bends towards it.
+
+24
+00:01:54,580 --> 00:01:55,770
+Explain what you saw.
+
+25
+00:01:55,820 --> 00:01:59,390
+The balloon has extra electrons, so it is negatively charged.
+
+26
+00:01:59,440 --> 00:02:04,780
+The positive parts of the water are attracted towards it, because opposite charges attract.
+
+27
+00:02:04,830 --> 00:02:10,230
+This is the same force that holds negative electrons around the positive nucleus in an atom.
+
+28
+00:02:10,280 --> 00:02:17,450
+Pause and explain it in your own words.
+
+29
+00:02:17,500 --> 00:02:22,700
+Just like magnets, like charges repel and opposite charges attract.
+
+30
+00:02:22,750 --> 00:02:27,210
+In an atom, the positive protons in the nucleus pull on the negative electrons.
+
+31
+00:02:27,260 --> 00:02:29,330
+This pull is the electrostatic force.
+
+32
+00:02:29,380 --> 00:02:34,150
+It acts like an invisible rope, stopping the electrons flying away.
+
+33
+00:02:34,200 --> 00:02:39,430
+Another force, the nuclear force, holds the protons together in the nucleus.
+
+34
+00:02:39,480 --> 00:02:39,840
+Try it!
+
+35
+00:02:39,890 --> 00:02:46,420
+Rub a balloon on your hair, and some electrons move from your hair onto the balloon, giving it a negative charge.
+
+36
+00:02:46,470 --> 00:02:52,580
+Hold it near an empty can lying on its side, and the can rolls towards it!
+
+37
+00:02:52,630 --> 00:02:56,700
+The atomic number is the number of protons in the nucleus.
+
+38
+00:02:56,750 --> 00:02:59,110
+It is different for every element.
+
+39
+00:02:59,160 --> 00:03:05,650
+Hydrogen has 1 proton, helium 2, carbon 6, nitrogen 7, oxygen 8 and sodium 11.
+
+40
+00:03:05,700 --> 00:03:09,040
+Pause and decide: a neutral sodium atom has 11 protons.
+
+41
+00:03:09,090 --> 00:03:17,330
+How many electrons does it have, and how are they arranged in shells?
+
+42
+00:03:17,380 --> 00:03:23,450
+Atoms of different elements have different numbers of protons, neutrons and electrons.
+
+43
+00:03:23,500 --> 00:03:26,080
+Hydrogen has 1 proton and 1 electron.
+
+44
+00:03:26,130 --> 00:03:29,570
+Helium has 2 protons, 2 neutrons and 2 electrons.
+
+45
+00:03:29,620 --> 00:03:32,910
+Carbon has 6 of each, nitrogen 7, and oxygen 8.
+
+46
+00:03:32,960 --> 00:03:36,610
+Electrons move in paths called shells.
+
+47
+00:03:36,660 --> 00:03:40,370
+The first shell holds up to 2 electrons, and the next holds up to 8.
+
+48
+00:03:40,420 --> 00:03:45,230
+So carbon has 2 electrons in its inner shell and 4 in its outer shell.
+
+49
+00:03:45,280 --> 00:03:47,710
+The number of protons is the atomic number.
+
+50
+00:03:47,760 --> 00:03:52,440
+It decides which element an atom is, and it also tells us the number of electrons.
+
+51
+00:03:52,490 --> 00:04:02,410
+Each element also has its own symbol: carbon is C, but chlorine is Cl, and helium is He.
+
+52
+00:04:02,460 --> 00:04:09,690
+Atoms are most stable when their outer shell is full: 2 electrons in the first shell, or 8 in later shells.
+
+53
+00:04:09,740 --> 00:04:16,050
+A hydrogen atom has just 1 electron, so two hydrogen atoms share their electrons, and both get a full shell.
+
+54
+00:04:16,100 --> 00:04:19,990
+Together they form a stable hydrogen molecule, H2.
+
+55
+00:04:20,040 --> 00:04:23,930
+Two nitrogen atoms share electrons in the same way to make N2.
+
+56
+00:04:23,980 --> 00:04:30,840
+Carbon has 4 outer electrons and needs 4 more, so it bonds easily with other carbon atoms and other elements.
+
+57
+00:04:30,890 --> 00:04:35,460
+That's why carbon is the building block of living things.
+
+58
+00:04:35,510 --> 00:04:41,350
+Carbon atoms can have different numbers of neutrons: carbon-12 has 6, but carbon-14 has 8.
+
+59
+00:04:41,400 --> 00:04:52,080
+These are called isotopes, and carbon-14 helps scientists find the age of things that were once alive.
+
+60
+00:04:52,130 --> 00:04:55,610
+Sodium has 11 electrons, with just 1 in its outer shell.
+
+61
+00:04:55,660 --> 00:05:07,230
+That electron is held weakly, so sodium loses it easily, which makes sodium very reactive.
