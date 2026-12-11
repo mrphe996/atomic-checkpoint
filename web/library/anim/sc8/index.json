@@ -378,5 +378,185 @@
   "name": "displacement",
   "file": "sc8/displacement.svg",
   "parts": "parts blue (the blue copper sulfate: FADE_BLUE), coat (brown copper on the zinc: SHOW), l1, l2 (results)"
+ },
+ {
+  "name": "thermo_beaker",
+  "file": "sc8/thermo_beaker.svg",
+  "parts": "parts col (thermometer column: PA with TEMP(a, b)), out (heat arrows leaving), in (heat arrows coming in), fizz (bubble path)"
+ },
+ {
+  "name": "energy_profile",
+  "file": "sc8/energy_profile.svg",
+  "parts": "parts r (reactants), p (products), arr (energy change arrow), lab"
+ },
+ {
+  "name": "temp_chart",
+  "file": "sc8/temp_chart.svg",
+  "parts": "parts b1–b4 (bars from the 20 °C start line: GROW), v1–v4"
+ },
+ {
+  "name": "speeds",
+  "file": "sc8/speeds.svg",
+  "parts": "parts s1–s5 (each bar: GROWX); the plane's bar is broken because it is far longer"
+ },
+ {
+  "name": "speed_triangle",
+  "file": "sc8/speed_triangle.svg",
+  "parts": "parts cd, cs, ct (a hand covering d, s or t)"
+ },
+ {
+  "name": "track",
+  "file": "sc8/track.svg",
+  "parts": "parts m1–m4 (distance covered in seconds 1–4: SHOW), d1–d4 (their labels), runner"
+ },
+ {
+  "name": "lee_run",
+  "file": "sc8/lee_run.svg",
+  "parts": ""
+ },
+ {
+  "name": "chase",
+  "file": "sc8/chase.svg",
+  "parts": ""
+ },
+ {
+  "name": "cyclist",
+  "file": "sc8/cyclist.svg",
+  "parts": ""
+ },
+ {
+  "name": "tug",
+  "file": "sc8/tug.svg",
+  "parts": "parts al, ar (5 N arrows), res (resultant 0 N tag)"
+ },
+ {
+  "name": "cones",
+  "file": "sc8/cones.svg",
+  "parts": "parts c1 (narrow cone), c2 (wide cone) — PA with DROP_FAST / DROP_SLOW; a1, a2 air-resistance arrows"
+ },
+ {
+  "name": "box_forces",
+  "file": "sc8/box_forces.svg",
+  "parts": "parts r1 (100 N), r2 (50 N), l1 (180 N), res (resultant 30 N left)"
+ },
+ {
+  "name": "door",
+  "file": "sc8/door.svg",
+  "parts": "top view: parts far (push near the edge), near (push near the hinge), leaf (the door: SWING_OPEN)"
+ },
+ {
+  "name": "coins_ruler",
+  "file": "sc8/coins_ruler.svg",
+  "parts": "parts tilt (ruler tipping left, coin at 10 cm: TIP), flat (balanced, coin at 20 cm), lt, lf (labels)"
+ },
+ {
+  "name": "poles",
+  "file": "sc8/poles.svg",
+  "parts": "parts al, ar (attracting pair: NEAR_L / NEAR_R), rl, rr (repelling pair: APART_L / APART_R), la, lr (labels)"
+ },
+ {
+  "name": "magnet_pick",
+  "file": "sc8/magnet_pick.svg",
+  "parts": "parts mag (the magnet coming down: LOWER), nail, clip (jump up: JUMP), names"
+ },
+ {
+  "name": "field",
+  "file": "sc8/field.svg",
+  "parts": "parts f1–f4 (field lines above and below: DRAW), dots (filings near the poles)"
+ },
+ {
+  "name": "electromagnet",
+  "file": "sc8/electromagnet.svg",
+  "parts": "parts sw (switch lever: TIP), cur (current dots path), glow (core magnetised), clips (JUMP up to the nail), drop (clips fall)"
+ },
+ {
+  "name": "clips_graph",
+  "file": "sc8/clips_graph.svg",
+  "parts": "parts p1–p3 (points), ln (trend line: DRAW), p6 (prediction at 60 turns)"
+ },
+ {
+  "name": "power_station",
+  "file": "sc8/power_station.svg",
+  "parts": "parts fire (flames: FLICK), steam (steam path: FLOW), turb (turbine: SPIN), gen (generator glow), bolt (electricity out), labels"
+ },
+ {
+  "name": "co2_bars",
+  "file": "sc8/co2_bars.svg",
+  "parts": "parts b1–b5 (GROWX), v1–v5 — grams of CO₂ per kWh over a power station's life"
+ },
+ {
+  "name": "fission",
+  "file": "sc8/fission.svg",
+  "parts": "parts n (incoming neutron: SHOOT), nuc (big nucleus: FADE), h1 h2 (two halves: APART), o1 o2 o3 (new neutrons: OUTx), boom"
+ },
+ {
+  "name": "cans_sun",
+  "file": "sc8/cans_sun.svg",
+  "parts": "parts cb (black can's column: TEMP), cs (silver can's column), vb, vs (end readings), rays (SHOW)"
+ },
+ {
+  "name": "wind_turbine",
+  "file": "sc8/wind_turbine.svg",
+  "parts": "parts blades (SPIN)"
+ },
+ {
+  "name": "climate_graph",
+  "file": "sc8/climate_graph.svg",
+  "parts": "parts ln (monthly average line: DRAW), pts, jan (4 °C mark), jul (19 °C mark)"
+ },
+ {
+  "name": "torches",
+  "file": "sc8/torches.svg",
+  "parts": "parts b1 b2 (light beams + patches: SHOW), l1 l2"
+ },
+ {
+  "name": "sun_rays",
+  "file": "sc8/sun_rays.svg",
+  "parts": "parts r1 (equator rays), r2 (polar rays), p1 p2 (patches)"
+ },
+ {
+  "name": "co2_curve",
+  "file": "sc8/co2_curve.svg",
+  "parts": "parts ln (DRAW), d60, d90, d20 (readings)"
+ },
+ {
+  "name": "jars_lamp",
+  "file": "sc8/jars_lamp.svg",
+  "parts": "parts co (open jar's column: TEMP), cl (lidded jar's column), vo, vl, glow (lamp light)"
+ },
+ {
+  "name": "greenhouse",
+  "file": "sc8/greenhouse.svg",
+  "parts": "parts sun (rays in: SHOW), out (heat out), trap (heat bounced back), air (atmosphere layer)"
+ },
+ {
+  "name": "galaxy",
+  "file": "sc8/galaxy.svg",
+  "parts": "parts spin (the spiral: SPIN_SLOW), sun (our Sun marker)"
+ },
+ {
+  "name": "galaxy_shapes",
+  "file": "sc8/galaxy_shapes.svg",
+  "parts": "parts g1–g4 (SHOW) with names"
+ },
+ {
+  "name": "balloon",
+  "file": "sc8/balloon.svg",
+  "parts": "parts small (the balloon before), big (blown up: SHOW), arrows"
+ },
+ {
+  "name": "solar_system",
+  "file": "sc8/solar_system.svg",
+  "parts": "parts orbit (the planets: SPIN_SLOW)"
+ },
+ {
+  "name": "orbit_bars",
+  "file": "sc8/orbit_bars.svg",
+  "parts": "parts b1–b5 (GROWX), v1–v5 — years for one orbit"
+ },
+ {
+  "name": "comet",
+  "file": "sc8/comet.svg",
+  "parts": "parts c1 c2 c3 (the comet at three points of its orbit, tail always away from the Sun)"
  }
 ]

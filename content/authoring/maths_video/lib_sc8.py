@@ -1230,3 +1230,492 @@ FADE_BLUE = [{"opacity": 1}, {"opacity": 0.12}]
 
 LIBRARY.update({"flame_test": flame_test, "series": series, "extraction": extraction, "water_metals": water_metals, "h2_graph": h2_graph, "acid_tubes": acid_tubes,
                 "temp_bars": temp_bars, "displacement": displacement})
+
+
+# ================================================================ Unit 7: exothermic and endothermic changes
+def TEMP(a, b):
+    """keyframes for thermo_beaker's column: from a °C to b °C (scale 0–40 °C)"""
+    return [{"transform": f"scaleY({a / 40:.3f})"}, {"transform": f"scaleY({b / 40:.3f})"}]
+
+
+def thermo_beaker(liquid="#CFEAF6"):
+    """parts col (thermometer column: PA with TEMP(a, b)), out (heat arrows leaving), in (heat arrows coming in), fizz (bubble path)"""
+    wave = lambda x, y, d: f'<path d="M{x} {y}q{8 * d} -10 {16 * d} 0t{16 * d} 0t{16 * d} 0" fill="none" stroke-width="6" stroke-linecap="round"/>'
+    head = lambda x, y, d: f'<path d="M{x + 48 * d} {y - 10}l{14 * d} 10l{-14 * d} 10" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+    tail = lambda x, y, d: f'<path d="M{x} {y - 10}l{-14 * d} 10l{14 * d} 10" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+    out = (f'<path d="M170 150H430V350C430 366 170 366 170 350Z" fill="{liquid}"/><path d="M170 90V350C170 366 430 366 430 350V90" fill="none" {SW}/>'
+           f'<path data-p="fizz" d="M260 340V160" fill="none" stroke="none"/>'
+           f'<rect x="318" y="40" width="34" height="290" rx="17" fill="#fff" {SW3}/><circle cx="335" cy="330" r="26" fill="{RED}" {SW3}/>'
+           f'<g data-p="col" data-o="50% 100%"><rect x="326" y="70" width="18" height="260" fill="{RED}"/></g>'
+           + "".join(f'<path d="M352 {330 - t * 6.5}h14" {SW3}/>' for t in (0, 10, 20, 30, 40))
+           + "".join(label(372, 336 - t * 6.5, t, size=16, anchor="start") for t in (0, 20, 40)) +
+           f'<g data-p="out" stroke="{ORANGE}">' + "".join(wave(x, y, d) + head(x, y, d) for x, y, d in ((450, 200, 1), (450, 290, 1), (150, 200, -1), (150, 290, -1))) + '</g>'
+           f'<g data-p="in" stroke="{BLUE}">' + "".join(wave(x, y, d) + tail(x, y, d) for x, y, d in ((520, 200, -1), (520, 290, -1), (80, 200, 1), (80, 290, 1))) + '</g>')
+    return svg(600, 380, out)
+
+
+def energy_profile(kind="exo"):
+    """parts r (reactants), p (products), arr (energy change arrow), lab"""
+    ry, py = (110, 250) if kind == "exo" else (250, 110)
+    col = ORANGE if kind == "exo" else BLUE
+    word = "energy released" if kind == "exo" else "energy taken in"
+    tip = f'<path d="M290 {py - 16 if kind == "exo" else py + 16}l-14 {-16 if kind == "exo" else 16}h28Z" fill="{col}"/>' if False else ""
+    out = (f'<path d="M50 30V330H540" fill="none" {SW}/><text x="26" y="180" font-size="20" text-anchor="middle" transform="rotate(-90 26 180)">energy</text>'
+           f'<g data-p="r"><path d="M80 {ry}H220" stroke="{INK}" stroke-width="8"/>{label(150, ry - 16, "reactants", size=21)}</g>'
+           f'<g data-p="p"><path d="M360 {py}H500" stroke="{INK}" stroke-width="8"/>{label(430, py - 16, "products", size=21)}</g>'
+           f'<g data-p="arr"><path d="M290 {ry}V{py - 22 if kind == "exo" else py + 22}" stroke="{col}" stroke-width="8"/>'
+           f'<path d="M274 {py - 26 if kind == "exo" else py + 26}L290 {py}L306 {py - 26 if kind == "exo" else py + 26}Z" fill="{col}"/></g>'
+           f'<g data-p="lab">{label(300, 370, word, size=22, fill=col)}</g>')
+    return svg(560, 390, out)
+
+
+def temp_chart():
+    """parts b1–b4 (bars from the 20 °C start line: GROW), v1–v4"""
+    Y = lambda t: 330 - t * 7   # 0–40 °C
+    out = (f'<path d="M80 {Y(0)}V{Y(42)}" {SW}/><path d="M80 {Y(20)}H630" stroke="{GREY}" stroke-width="3" stroke-dasharray="10 8"/>'
+           f'{label(640, Y(20) + 7, "start", size=18, anchor="start", fill=GREY)}'
+           + "".join(f'<path d="M72 {Y(t)}h8" {SW3}/>{label(66, Y(t) + 6, t, size=17, anchor="end")}' for t in (0, 10, 20, 30, 40)))
+    for i, (name, t) in enumerate((("calcium chloride", 38), ("neutralisation", 27), ("melting ice", 8), ("ammonium chloride", 12)), 1):
+        x = 110 + (i - 1) * 128; top, bot = sorted((Y(20), Y(t))); col = ORANGE if t > 20 else BLUE
+        o = "50% 100%" if t > 20 else "50% 0%"
+        out += (f'<g data-p="b{i}" data-o="{o}"><rect x="{x}" y="{top}" width="88" height="{bot - top}" rx="6" fill="{col}" {SW3}/></g>'
+                f'<g data-p="v{i}">{label(x + 44, top - 10 if t > 20 else bot + 28, f"{t} °C", size=21)}</g>'
+                f'{label(x + 44, Y(0) + 26 + (i % 2) * 22, name, size=17)}')
+    return svg(700, 400, out)
+
+
+LIBRARY.update({"thermo_beaker": thermo_beaker, "energy_profile": energy_profile, "temp_chart": temp_chart})
+
+
+# ================================================================ Unit 8: forces and motion
+def speeds():
+    """parts s1–s5 (each bar: GROWX); the plane's bar is broken because it is far longer"""
+    out = ""
+    for i, (name, v, w) in enumerate((("walk", "1 m/s", 14), ("run", "3 m/s", 42), ("car", "15 m/s", 150), ("train", "30 m/s", 300), ("plane", "250 m/s", 440)), 1):
+        y = 30 + (i - 1) * 64
+        brk = f'<path d="M{150 + 300} {y - 4}l14 46M{150 + 316} {y - 4}l14 46" stroke="#FFFDF6" stroke-width="8"/>' if i == 5 else ""
+        out += (f'{label(130, y + 30, name, size=22, anchor="end")}<g data-p="s{i}" data-o="0% 50%"><rect x="150" y="{y}" width="{w}" height="40" rx="8" fill="{[GREEN, GREEN, ORANGE, BLUE, RED][i - 1]}" {SW3}/>{brk}</g>'
+                f'{label(150 + w + 14, y + 29, v, size=21, anchor="start")}')
+    return svg(720, 350, out)
+
+
+def speed_triangle():
+    """parts cd, cs, ct (a hand covering d, s or t)"""
+    out = (f'<path d="M200 30L360 300H40Z" fill="#FFF3D6" {SW}/><path d="M80 190H320M200 190V300" {SW}/>'
+           f'{label(200, 160, "d", size=56)}{label(120, 270, "s", size=56)}{label(280, 270, "t", size=56)}{label(200, 272, "×", size=40, fill=GREY)}')
+    cover = lambda p, x, y: f'<g data-p="{p}"><circle cx="{x}" cy="{y}" r="44" fill="{YEL}" opacity=".92" {SW3}/></g>'
+    return svg(400, 320, out + cover("cd", 200, 142) + cover("cs", 120, 252) + cover("ct", 280, 252))
+
+
+def track():
+    """parts m1–m4 (distance covered in seconds 1–4: SHOW), d1–d4 (their labels), runner"""
+    X = lambda d: 40 + d * 22   # metres 0–26
+    out = f'<path d="M30 150H640" stroke="{GREY}" stroke-width="6"/><path d="M40 120V180" {SW}/>'
+    pos = [0, 5, 11, 18, 26]
+    for i in range(1, 5):
+        a, b = X(pos[i - 1]), X(pos[i])
+        out += (f'<g data-p="m{i}"><path d="M{a} 150H{b}" stroke="{[GREEN, BLUE, ORANGE, RED][i - 1]}" stroke-width="16" stroke-linecap="round"/><path d="M{b} 128V172" {SW3}/>'
+                f'{label((a + b) / 2, 112, f"{pos[i] - pos[i - 1]} m", size=21)}{label(b, 205, f"{i} s", size=19, fill=GREY)}</g>')
+    return svg(680, 230, out)
+
+
+def dtg(xmax, ymax, xstep, ystep, xl, yl, lines, w=640, h=400, marks=()):
+    """distance–time graph; lines = [(part, [(t, d), …], colour)]; marks = [(part, t, d, text)] — DRAW each line"""
+    x0, y0, x1, y1 = 90, h - 70, w - 30, 30
+    X = lambda t: x0 + t / xmax * (x1 - x0); Y = lambda d: y0 - d / ymax * (y0 - y1)
+    out = f'<path d="M{x0} {y1}V{y0}H{x1}" fill="none" {SW}/>'
+    t = 0
+    while t <= xmax + 1e-9:
+        out += f'<path d="M{X(t)} {y0}v8" {SW3}/>{label(X(t), y0 + 30, f"{t:g}", size=17)}'; t += xstep
+    d = 0
+    while d <= ymax + 1e-9:
+        out += f'<path d="M{x0 - 8} {Y(d)}h8" {SW3}/>{label(x0 - 12, Y(d) + 6, f"{d:g}", size=17, anchor="end")}'; d += ystep
+    out += f'{label((x0 + x1) / 2, h - 8, xl, size=19)}<text x="22" y="{(y0 + y1) / 2}" font-size="19" text-anchor="middle" transform="rotate(-90 22 {(y0 + y1) / 2})">{yl}</text>'
+    for p, pts, c in lines:
+        out += f'<path data-p="{p}" d="M' + " L".join(f"{X(a):.1f} {Y(b):.1f}" for a, b in pts) + f'" fill="none" stroke="{c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+    for p, a, b, txt in marks:
+        out += f'<g data-p="{p}"><circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="8" fill="#fff" {SW3}/>{label(X(a) - 6, Y(b) - 16, txt, size=21, anchor="end")}</g>'
+    return svg(w, h, out)
+
+
+def lee_run():
+    return dtg(3, 16, 0.5, 4, "time (hours)", "distance (km)", [("l1", [(0, 0), (1, 8)], BLUE), ("l2", [(1, 8), (1.5, 8)], BLUE), ("l3", [(1.5, 8), (3, 16)], BLUE)],
+               marks=[("A", 0, 0, ""), ("B", 1, 8, "B"), ("C", 1.5, 8, "C"), ("D", 3, 16, "D")])
+
+
+def chase():
+    return dtg(160, 800, 20, 200, "time (s)", "distance (m)", [("ch", [(0, 0), (20, 400), (160, 400)], ORANGE), ("mn", [(0, 0), (160, 800)], BLUE)])
+
+
+def cyclist():
+    return dtg(100, 400, 20, 100, "time (s)", "distance (m)", [("c1", [(0, 0), (40, 200)], GREEN), ("c2", [(40, 200), (60, 200)], GREEN), ("c3", [(60, 200), (100, 300)], GREEN)])
+
+
+def arrow(x, y, n, col, txt, size=21, up=False):
+    """a force arrow from (x, y), n px long (negative = left / up when up=True), labelled"""
+    if up:
+        return (f'<path d="M{x} {y}V{y + n + (12 if n < 0 else -12)}" stroke="{col}" stroke-width="9"/><path d="M{x - 13} {y + n + (18 if n < 0 else -18)}L{x} {y + n}L{x + 13} {y + n + (18 if n < 0 else -18)}Z" fill="{col}"/>'
+                f'{label(x + 18, y + n / 2 + 7, txt, size=size, anchor="start")}')
+    s = 1 if n > 0 else -1
+    return (f'<path d="M{x} {y}H{x + n - 12 * s}" stroke="{col}" stroke-width="9"/><path d="M{x + n - 20 * s} {y - 14}L{x + n} {y}L{x + n - 20 * s} {y + 14}Z" fill="{col}"/>'
+            f'{label(x + n / 2, y - 18, txt, size=size)}')
+
+
+def tug():
+    """parts al, ar (5 N arrows), res (resultant 0 N tag)"""
+    out = (f'<path d="M120 170H520" stroke="#B5833C" stroke-width="10" stroke-linecap="round"/><rect x="312" y="150" width="16" height="40" fill="{RED}"/>'
+           f'{person(90, 230, 0.75) if False else ""}<circle cx="100" cy="170" r="26" fill="{BLUE}" {SW3}/><circle cx="540" cy="170" r="26" fill="{ORANGE}" {SW3}/>'
+           f'<g data-p="al">{arrow(250, 100, -170, BLUE, "5 N")}</g><g data-p="ar">{arrow(390, 100, 170, ORANGE, "5 N")}</g>'
+           f'<g data-p="res"><rect x="210" y="230" width="220" height="44" rx="22" fill="{INK}"/>{label(320, 260, "resultant 0 N", size=21, fill="#fff")}</g>')
+    return svg(640, 290, out)
+
+
+def cones():
+    """parts c1 (narrow cone), c2 (wide cone) — PA with DROP_FAST / DROP_SLOW; a1, a2 air-resistance arrows"""
+    out = (f'<path d="M40 420H600" {SW}/>'
+           f'<g data-p="c1"><path d="M150 40L190 110H110Z" fill="{BLUE}" {SW3}/><g data-p="a1">{arrow(150, 170, -40, RED, "", up=True)}</g></g>'
+           f'<g data-p="c2"><path d="M430 40L520 110H340Z" fill="{ORANGE}" {SW3}/><g data-p="a2">{arrow(430, 190, -75, RED, "", up=True)}</g></g>'
+           f'{label(150, 450, "narrow", size=21)}{label(430, 450, "wide", size=21)}')
+    return svg(640, 470, out)
+
+
+DROP_FAST = [{"transform": "translateY(0)"}, {"transform": "translateY(310px)", "easing": "ease-in"}]
+DROP_SLOW = [{"transform": "translateY(0)"}, {"transform": "translateY(310px)"}]
+
+
+def box_forces():
+    """parts r1 (100 N), r2 (50 N), l1 (180 N), res (resultant 30 N left)"""
+    out = (f'<path d="M40 300H600" {SW}/><rect x="250" y="170" width="140" height="130" rx="8" fill="#D9A066" {SW}/>'
+           f'<g data-p="r1">{arrow(390, 200, 150, BLUE, "100 N")}</g><g data-p="r2">{arrow(390, 270, 90, BLUE, "50 N")}</g>'
+           f'<g data-p="l1">{arrow(250, 235, -200, ORANGE, "180 N")}</g>'
+           f'<g data-p="res">{arrow(330, 90, -100, RED, "resultant 30 N left", size=22)}</g>')
+    return svg(640, 330, out)
+
+
+def door():
+    """top view: parts far (push near the edge), near (push near the hinge), leaf (the door: SWING_OPEN)"""
+    out = (f'<path d="M60 100H130M570 100H640" stroke="{INK}" stroke-width="14"/><circle cx="140" cy="100" r="12" fill="{INK}"/>{label(140, 60, "hinge", size=20)}'
+           f'<g data-p="leaf" data-o="0% 50%"><rect x="140" y="92" width="420" height="16" rx="4" fill="#B5833C" {SW3}/></g>'
+           f'<g data-p="far">{arrow(520, 260, -130, GREEN, "easy", up=True)}</g><g data-p="near">{arrow(200, 260, -130, RED, "hard", up=True)}</g>')
+    return svg(680, 290, out)
+
+
+GONE = [{"opacity": 1}, {"opacity": 0}]
+SWING_OPEN = [{"transform": "rotate(0deg)"}, {"transform": "rotate(28deg)"}]
+
+
+def coins_ruler():
+    """parts tilt (ruler tipping left, coin at 10 cm: TIP), flat (balanced, coin at 20 cm), lt, lf (labels)"""
+    coin = lambda x, y: f'<ellipse cx="{x}" cy="{y}" rx="20" ry="8" fill="{YEL}" {SW3}/>'
+    beam = lambda right: (f'<rect x="60" y="150" width="520" height="16" rx="4" fill="#E9D3A6" {SW3}/>'
+                          + "".join(f'<path d="M{320 + k * 12} 150v8" stroke="{INK}" stroke-width="2"/>' for k in range(-21, 22, 5))
+                          + coin(200, 142) + coin(200, 126) + coin(320 + right * 12, 142))
+    out = (f'<path d="M320 166L292 230H348Z" fill="{GREY}" {SW3}/>'
+           f'<g data-p="tilt" data-o="260px 40px">{beam(10)}</g><g data-p="flat">{beam(20)}</g>'
+           f'<g data-p="lt">{label(320, 280, "coin at 10 cm: tips left", size=21, fill=RED)}</g><g data-p="lf">{label(320, 280, "coin at 20 cm: balances", size=21, fill=GREEN)}</g>'
+           f'{label(200, 100, "2 coins at 10 cm", size=19)}')
+    return svg(640, 300, out)
+
+
+LIBRARY.update({"speeds": speeds, "speed_triangle": speed_triangle, "track": track, "lee_run": lee_run, "chase": chase, "cyclist": cyclist, "tug": tug, "cones": cones,
+                "box_forces": box_forces, "door": door, "coins_ruler": coins_ruler})
+
+
+# ================================================================ Unit 11: magnetism
+def bar(x, y, w=180, h=48, flip=False):
+    """a bar magnet, N red / S blue (absolute coordinates)"""
+    a, b = (("S", BLUE), ("N", RED)) if flip else (("N", RED), ("S", BLUE))
+    return (f'<rect x="{x}" y="{y}" width="{w / 2}" height="{h}" fill="{a[1]}" {SW3}/><rect x="{x + w / 2}" y="{y}" width="{w / 2}" height="{h}" fill="{b[1]}" {SW3}/>'
+            f'{label(x + w / 4, y + h / 2 + 10, a[0], size=28, fill="#fff")}{label(x + 3 * w / 4, y + h / 2 + 10, b[0], size=28, fill="#fff")}')
+
+
+def poles():
+    """parts al, ar (attracting pair: NEAR_L / NEAR_R), rl, rr (repelling pair: APART_L / APART_R), la, lr (labels)"""
+    out = (f'<g data-p="al">{bar(60, 60)}</g><g data-p="ar">{bar(330, 60)}</g><g data-p="la">{label(300, 150, "unlike poles attract", size=22, fill=GREEN)}</g>'
+           f'<g data-p="rl">{bar(60, 210)}</g><g data-p="rr">{bar(330, 210, flip=True)}</g><g data-p="lr">{label(300, 300, "like poles repel", size=22, fill=RED)}</g>')
+    return svg(600, 320, out)
+
+
+PULL_L = [{"transform": "translateX(0)"}, {"transform": "translateX(44px)"}]
+PULL_R = [{"transform": "translateX(0)"}, {"transform": "translateX(-44px)"}]
+PUSH_L = [{"transform": "translateX(0)"}, {"transform": "translateX(-40px)"}]
+PUSH_R = [{"transform": "translateX(0)"}, {"transform": "translateX(40px)"}]
+
+
+def magnet_pick():
+    """parts mag (the magnet coming down: LOWER), nail, clip (jump up: JUMP), names"""
+    out = (f'<path d="M30 330H610" {SW}/>'
+           f'<g data-p="mag"><path d="M200 20H440V70H390V50H250V70H200Z" fill="{RED}" {SW3}/></g>'
+           f'<g data-p="nail"><path d="M70 300H150l12 8-12 8H70Z" fill="#8F99A8" {SW3}/></g>'
+           f'<g data-p="clip"><path d="M190 300h60a10 10 0 0 1 0 20h-50a8 8 0 0 1 0-14h40" fill="none" stroke="#8F99A8" stroke-width="6"/></g>'
+           f'<circle cx="320" cy="316" r="16" fill="{METAL["Cu"]}" {SW3}/><rect x="392" y="270" width="36" height="60" rx="8" fill="#C9CFDA" {SW3}/>'
+           f'<path d="M480 318h70" stroke="{BLUE}" stroke-width="10" stroke-linecap="round"/><ellipse cx="560" cy="318" rx="14" ry="9" fill="{BLUE}"/>'
+           + "".join(label(x, 360 + 24 * (i % 2), t, size=17) for i, (x, t) in enumerate(((110, "iron nail"), (220, "steel clip"), (320, "copper coin"), (410, "aluminium can"), (530, "plastic spoon")))))
+    return svg(640, 400, out)
+
+
+LOWER = [{"transform": "translateY(-10px)"}, {"transform": "translateY(80px)"}]
+JUMP = lambda dx, dy: [{"transform": "translate(0,0)"}, {"transform": f"translate({dx}px,{dy}px)"}]
+
+
+def field():
+    """parts f1–f4 (field lines above and below: DRAW), dots (filings near the poles)"""
+    out = ""
+    for i, h in enumerate((60, 120, 180), 1):
+        out += (f'<path data-p="f{i}" d="M220 190C{220 - h * 1.0} {190 - h} {420 + h * 1.0} {190 - h} 420 190" fill="none" stroke="{GREY}" stroke-width="4"/>'
+                f'<path data-p="g{i}" d="M220 210C{220 - h * 1.0} {210 + h} {420 + h * 1.0} {210 + h} 420 210" fill="none" stroke="{GREY}" stroke-width="4"/>')
+    out += bar(220, 176, 200, 48)
+    out += (f'<g data-p="dots">' + "".join(f'<path d="M{x} {y}l8 3" stroke="{INK}" stroke-width="3"/>' for x, y in
+                                           ((200, 170), (196, 230), (186, 150), (182, 250), (440, 170), (444, 230), (454, 150), (458, 250), (170, 200), (470, 200), (178, 186), (462, 214))) + '</g>'
+            f'<g data-p="lab">{label(320, 390, "strongest at the poles", size=21, fill=RED)}</g>')
+    return svg(640, 410, out)
+
+
+def electromagnet():
+    """parts sw (switch lever: TIP), cur (current dots path), glow (core magnetised), clips (JUMP up to the nail), drop (clips fall)"""
+    out = (f'<path data-p="cur" d="M120 300H80V60H560V300H520" fill="none" stroke="{INK}" stroke-width="5"/>'
+           f'<rect x="270" y="40" width="40" height="40" fill="#fff" stroke="none"/><circle cx="270" cy="60" r="7" fill="{INK}"/><circle cx="320" cy="60" r="7" fill="{INK}"/>'
+           f'<g data-p="sw" data-o="0% 100%"><path d="M270 60L318 34" stroke="{INK}" stroke-width="6" stroke-linecap="round"/></g>'
+           f'<rect x="500" y="40" width="16" height="40" fill="{INK}"/><rect x="524" y="48" width="10" height="24" fill="{INK}"/>'
+           f'<g data-p="glow"><rect x="110" y="282" width="420" height="36" rx="10" fill="{YEL}" opacity=".55"/></g>'
+           f'<path d="M120 290H500l18 10-18 10H120Z" fill="#8F99A8" {SW3}/>'
+           + "".join(f'<ellipse cx="{x}" cy="300" rx="7" ry="22" fill="none" stroke="{ORANGE}" stroke-width="5"/>' for x in range(150, 480, 22)) +
+           f'<g data-p="clips">' + "".join(f'<path d="M{x} 400h40a8 8 0 0 1 0 16h-34a6 6 0 0 1 0-11h28" fill="none" stroke="#8F99A8" stroke-width="5"/>' for x in (220, 290, 360)) + '</g>'
+           f'<path d="M80 440H560" {SW}/>')
+    return svg(640, 460, out)
+
+
+def clips_graph():
+    """parts p1–p3 (points), ln (trend line: DRAW), p6 (prediction at 60 turns)"""
+    X = lambda t: 90 + t * 8; Y = lambda c: 330 - c * 15
+    out = (f'<path d="M90 20V330H600" fill="none" {SW}/>' + "".join(f'<path d="M{X(t)} 330v8" {SW3}/>{label(X(t), 360, t, size=17)}' for t in range(0, 61, 10))
+           + "".join(f'<path d="M82 {Y(c)}h8" {SW3}/>{label(76, Y(c) + 6, c, size=17, anchor="end")}' for c in range(0, 21, 4))
+           + f'{label(345, 392, "number of turns", size=19)}<text x="26" y="175" font-size="19" text-anchor="middle" transform="rotate(-90 26 175)">paper clips</text>'
+           f'<path data-p="ln" d="M{X(0)} {Y(0)}L{X(60)} {Y(18)}" stroke="{GREY}" stroke-width="4" stroke-dasharray="10 8"/>'
+           + "".join(f'<circle data-p="p{i}" cx="{X(t)}" cy="{Y(c)}" r="10" fill="{BLUE}" {SW3}/>' for i, (t, c) in enumerate(((10, 3), (20, 6), (30, 9)), 1))
+           + f'<g data-p="p6"><circle cx="{X(60)}" cy="{Y(18)}" r="12" fill="{YEL}" {SW3}/>{label(X(60) - 18, Y(18) + 6, "60 turns: ?", size=19, anchor="end")}</g>')
+    return svg(640, 400, out)
+
+
+LIBRARY.update({"poles": poles, "magnet_pick": magnet_pick, "field": field, "electromagnet": electromagnet, "clips_graph": clips_graph})
+
+
+# ================================================================ Unit 12: energy resources
+def power_station():
+    """parts fire (flames: FLICK), steam (steam path: FLOW), turb (turbine: SPIN), gen (generator glow), bolt (electricity out), labels"""
+    out = (f'<rect x="30" y="170" width="140" height="150" rx="10" fill="#D7DEEA" {SW}/>{label(100, 350, "boiler", size=20)}'
+           f'<g data-p="fire" data-o="50% 100%"><path d="M60 320C60 280 80 290 80 260C95 285 100 270 104 250C118 280 140 280 140 320Z" fill="{ORANGE}" {SW3}/></g>'
+           f'<rect x="60" y="190" width="80" height="50" rx="6" fill="{BLUE}" opacity=".5"/>'
+           f'<path d="M170 210H250" stroke="{GREY}" stroke-width="18"/><path data-p="steam" d="M150 210H262" fill="none" stroke="none"/>'
+           f'<circle cx="300" cy="210" r="52" fill="#fff" {SW}/><g data-p="turb" data-o="50% 50%">' + "".join(f'<path d="M300 210L{300 + 46 * c} {210 + 46 * s}" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>' for c, s in ((1, 0), (0, 1), (-1, 0), (0, -1), (.7, .7), (-.7, -.7), (.7, -.7), (-.7, .7))) + '</g>'
+           f'{label(300, 300, "turbine", size=20)}<path d="M352 210H400" stroke="{INK}" stroke-width="10"/>'
+           f'<rect x="400" y="160" width="110" height="100" rx="12" fill="{YEL}" {SW}/><g data-p="gen"><rect x="400" y="160" width="110" height="100" rx="12" fill="#fff" opacity=".6"/></g>{label(455, 300, "generator", size=20)}'
+           f'<g data-p="bolt"><path d="M540 170L520 216H548L528 262L586 200H556L576 170Z" fill="{YEL}" {SW3}/></g>')
+    return svg(620, 370, out)
+
+
+FLICK = [{"transform": "scaleY(1)"}, {"transform": "scaleY(1.18)"}, {"transform": "scaleY(.92)"}, {"transform": "scaleY(1)"}]
+
+
+def co2_bars():
+    """parts b1–b5 (GROWX), v1–v5 — grams of CO₂ per kWh over a power station's life"""
+    out = ""
+    for i, (name, v, c) in enumerate((("coal", 820, INK), ("natural gas", 490, GREY), ("solar", 48, YEL), ("nuclear", 12, GREEN), ("wind", 11, BLUE)), 1):
+        y = 30 + (i - 1) * 66; w = max(4, v * 0.5)
+        out += (f'{label(170, y + 30, name, size=21, anchor="end")}<g data-p="b{i}" data-o="0% 50%"><rect x="190" y="{y}" width="{w}" height="42" rx="6" fill="{c}" {SW3}/></g>'
+                f'<g data-p="v{i}">{label(190 + w + 12, y + 30, f"{v} g", size=21, anchor="start")}</g>')
+    return svg(680, 360, out + label(420, 355, "grams of CO₂ per kWh", size=19, fill=GREY))
+
+
+def fission():
+    """parts n (incoming neutron: SHOOT), nuc (big nucleus: FADE), h1 h2 (two halves: APART), o1 o2 o3 (new neutrons: OUTx), boom"""
+    ball = lambda x, y, r, c: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" {SW3}/>'
+    out = (f'<g data-p="n">{ball(40, 200, 14, GREY)}</g><g data-p="nuc">{ball(300, 200, 70, ORANGE)}{label(300, 210, "uranium", size=20, fill="#fff")}</g>'
+           f'<g data-p="boom"><path d="M300 110L318 170L380 150L334 194L392 226L326 228L338 290L300 240L262 290L274 228L208 226L266 194L220 150L282 170Z" fill="{YEL}" opacity=".9"/></g>'
+           f'<g data-p="h1">{ball(250, 200, 48, RED)}</g><g data-p="h2">{ball(350, 200, 48, RED)}</g>'
+           + "".join(f'<g data-p="o{i}">{ball(300, 200, 12, GREY)}</g>' for i in (1, 2, 3)))
+    return svg(600, 400, out)
+
+
+SHOOT = [{"transform": "translateX(0)"}, {"transform": "translateX(200px)"}]
+SPLIT_L = [{"transform": "translate(0,0)"}, {"transform": "translate(-150px,60px)"}]
+SPLIT_R = [{"transform": "translate(0,0)"}, {"transform": "translate(150px,-60px)"}]
+OUT1 = [{"transform": "translate(0,0)"}, {"transform": "translate(240px,-150px)"}]
+OUT2 = [{"transform": "translate(0,0)"}, {"transform": "translate(260px,40px)"}]
+OUT3 = [{"transform": "translate(0,0)"}, {"transform": "translate(220px,150px)"}]
+
+
+def cans_sun():
+    """parts cb (black can's column: TEMP), cs (silver can's column), vb, vs (end readings), rays (SHOW)"""
+    def can(x, fill, part):
+        return (f'<rect x="{x}" y="170" width="150" height="190" rx="14" fill="{fill}" {SW}/>'
+                f'<rect x="{x + 62}" y="70" width="26" height="250" rx="13" fill="#fff" {SW3}/><circle cx="{x + 75}" cy="320" r="20" fill="{RED}" {SW3}/>'
+                f'<g data-p="{part}" data-o="50% 100%"><rect x="{x + 68}" y="80" width="14" height="240" fill="{RED}"/></g>')
+    out = (f'<g data-p="rays"><circle cx="560" cy="50" r="34" fill="{YEL}" {SW3}/>'
+           + "".join(f'<path d="M{560 + 44 * c:.0f} {50 + 44 * s:.0f}L{560 + 62 * c:.0f} {50 + 62 * s:.0f}" stroke="{ORANGE}" stroke-width="5" stroke-linecap="round"/>' for c, s in ((1, 0), (-1, 0), (0, 1), (.7, .7), (-.7, .7), (-.7, -.7), (.7, -.7))) + '</g>'
+           + can(60, INK, "cb") + can(330, "#D9DEE6", "cs")
+           + f'{label(135, 395, "matt black", size=21)}{label(405, 395, "shiny silver", size=21)}'
+           f'<g data-p="vb">{label(135, 52, "38 °C", size=24, fill=RED)}</g><g data-p="vs">{label(405, 52, "26 °C", size=24, fill=BLUE)}</g>')
+    return svg(620, 410, out)
+
+
+def wind_turbine():
+    """parts blades (SPIN)"""
+    out = (f'<path d="M190 140L180 400H200Z" fill="#E6E9EF" {SW3}/><path d="M120 400H260" {SW}/>'
+           f'<g data-p="blades" data-o="104px 120px">' + "".join(f'<path d="M190 140L{190 + 120 * c} {140 + 120 * s}" stroke="#C9CFDA" stroke-width="16" stroke-linecap="round"/><path d="M190 140L{190 + 120 * c} {140 + 120 * s}" stroke="{INK}" stroke-width="3"/>'
+                                                                   for c, s in ((0, -1), (0.866, 0.5), (-0.866, 0.5))) + '</g>'
+           f'<circle cx="190" cy="140" r="14" fill="{INK}"/>')
+    return svg(380, 420, out)
+
+
+LIBRARY.update({"power_station": power_station, "co2_bars": co2_bars, "fission": fission, "cans_sun": cans_sun, "wind_turbine": wind_turbine})
+
+
+# ================================================================ Unit 13: weather and climate
+def climate_graph():
+    """parts ln (monthly average line: DRAW), pts, jan (4 °C mark), jul (19 °C mark)"""
+    T = [4, 5, 7, 10, 13, 16, 19, 19, 16, 12, 8, 5]
+    X = lambda m: 90 + m * 44; Y = lambda t: 320 - t * 12
+    out = (f'<path d="M80 30V320H620" fill="none" {SW}/>' + "".join(f'{label(X(m), 346, "JFMAMJJASOND"[m], size=18)}' for m in range(12))
+           + "".join(f'<path d="M72 {Y(t)}h8" {SW3}/>{label(66, Y(t) + 6, t, size=17, anchor="end")}' for t in (0, 5, 10, 15, 20))
+           + f'<text x="24" y="175" font-size="19" text-anchor="middle" transform="rotate(-90 24 175)">average temperature (°C)</text>'
+           f'<path data-p="ln" d="M' + " L".join(f"{X(m)} {Y(t)}" for m, t in enumerate(T)) + f'" fill="none" stroke="{RED}" stroke-width="6" stroke-linejoin="round"/>'
+           f'<g data-p="pts">' + "".join(f'<circle cx="{X(m)}" cy="{Y(t)}" r="7" fill="#fff" {SW3}/>' for m, t in enumerate(T)) + '</g>'
+           f'<g data-p="jan">{label(X(0) + 14, Y(4) + 30, "4 °C", size=21, anchor="start", fill=BLUE)}</g><g data-p="jul">{label(X(7), Y(19) - 20, "19 °C", size=21, fill=RED)}</g>')
+    return svg(640, 370, out)
+
+
+def torches():
+    """parts b1 b2 (light beams + patches: SHOW), l1 l2"""
+    grid = "".join(f'<path d="M{x} 300V380" stroke="#D5DBE5" stroke-width="2"/>' for x in range(40, 621, 20)) + "".join(f'<path d="M40 {y}H620" stroke="#D5DBE5" stroke-width="2"/>' for y in range(300, 381, 20))
+    out = (f'<rect x="40" y="300" width="580" height="80" fill="#fff"/>{grid}'
+           f'<rect x="150" y="40" width="40" height="90" rx="8" fill="{GREY}" {SW3}/>'
+           f'<g transform="rotate(-38 450 90)"><rect x="430" y="40" width="40" height="90" rx="8" fill="{GREY}" {SW3}/></g>'
+           f'<g data-p="b1"><path d="M152 130L130 340H210L188 130Z" fill="{YEL}" opacity=".45"/><ellipse cx="170" cy="340" rx="42" ry="16" fill="{YEL}"/></g>'
+           f'<g data-p="b2"><path d="M490 122L380 340H600L520 104Z" fill="{YEL}" opacity=".22"/><ellipse cx="490" cy="340" rx="112" ry="22" fill="{YEL}" opacity=".5"/></g>'
+           f'<g data-p="l1">{label(170, 410, "small, bright", size=21)}</g><g data-p="l2">{label(490, 410, "large, dim", size=21)}</g>')
+    return svg(660, 430, out)
+
+
+def sun_rays():
+    """parts r1 (equator rays), r2 (polar rays), p1 p2 (patches)"""
+    out = (f'<circle cx="330" cy="220" r="170" fill="#7EC8F2" {SW}/><path d="M160 220H500" stroke="{INK}" stroke-width="3" stroke-dasharray="10 8"/>{label(520, 228, "equator", size=19, anchor="start")}'
+           f'<g data-p="r1">' + "".join(f'<path d="M20 {y}H{330 - (170 ** 2 - (y - 220) ** 2) ** .5:.0f}" stroke="{ORANGE}" stroke-width="6"/>' for y in (200, 220, 240)) + '</g>'
+           f'<g data-p="p1"><path d="M161 196Q158 220 161 244" stroke="{RED}" stroke-width="14" fill="none"/></g>'
+           f'<g data-p="r2">' + "".join(f'<path d="M20 {y}H{330 - (170 ** 2 - (y - 220) ** 2) ** .5:.0f}" stroke="{ORANGE}" stroke-width="6"/>' for y in (70, 90, 110)) + '</g>'
+           f'<g data-p="p2"><path d="M248 71Q212 88 196 113" stroke="{BLUE}" stroke-width="14" fill="none"/></g>')
+    return svg(640, 410, out)
+
+
+def co2_curve():
+    """parts ln (DRAW), d60, d90, d20 (readings)"""
+    X = lambda y: 90 + (y - 1958) * 8; Y = lambda c: 330 - (c - 300) * 2.4
+    pts = [(1958, 315), (1960, 317), (1970, 325), (1980, 339), (1990, 354), (2000, 369), (2010, 389), (2020, 414), (2024, 422)]
+    out = (f'<path d="M90 30V330H620" fill="none" {SW}/>' + "".join(f'<path d="M{X(y)} 330v8" {SW3}/>{label(X(y), 358, y, size=17)}' for y in (1960, 1980, 2000, 2020))
+           + "".join(f'<path d="M82 {Y(c)}h8" {SW3}/>{label(76, Y(c) + 6, c, size=17, anchor="end")}' for c in (300, 340, 380, 420))
+           + f'<text x="24" y="180" font-size="19" text-anchor="middle" transform="rotate(-90 24 180)">CO₂ (ppm)</text>'
+           f'<path data-p="ln" d="M' + " L".join(f"{X(a)} {Y(b):.0f}" for a, b in pts) + f'" fill="none" stroke="{RED}" stroke-width="6" stroke-linejoin="round"/>'
+           + "".join(f'<g data-p="{p}"><circle cx="{X(a)}" cy="{Y(b):.0f}" r="9" fill="#fff" {SW3}/>{label(X(a) + (16 if a < 2020 else -16), Y(b) + (30 if a == 1990 else -14), b, size=20, anchor="start" if a < 2020 else "end")}</g>'
+                     for p, a, b in (("d60", 1960, 317), ("d90", 1990, 354), ("d20", 2020, 414))))
+    return svg(640, 380, out)
+
+
+def jars_lamp():
+    """parts co (open jar's column: TEMP), cl (lidded jar's column), vo, vl, glow (lamp light)"""
+    def jar(x, part, lid):
+        return ((f'<rect x="{x - 6}" y="150" width="172" height="16" rx="4" fill="#CFEAF6" {SW3}/>' if lid else "")
+                + f'<path d="M{x} 166V360C{x} 376 {x + 160} 376 {x + 160} 360V166" fill="#F4FAFD" {SW}/>'
+                f'<rect x="{x + 68}" y="196" width="24" height="150" rx="12" fill="#fff" {SW3}/><circle cx="{x + 80}" cy="346" r="16" fill="{RED}" {SW3}/>'
+                f'<g data-p="{part}" data-o="50% 100%"><rect x="{x + 74}" y="206" width="12" height="140" fill="{RED}"/></g>')
+    out = (f'<path d="M300 10V40" stroke="{INK}" stroke-width="6"/><path d="M250 40H350L330 80H270Z" fill="{GREY}" {SW3}/>'
+           f'<g data-p="glow"><path d="M270 80L60 150H540L330 80Z" fill="{YEL}" opacity=".35"/></g>'
+           + jar(70, "co", False) + jar(370, "cl", True)
+           + f'{label(150, 400, "open", size=21)}{label(450, 400, "clear lid", size=21)}'
+           f'<g data-p="vo">{label(150, 130, "26 °C", size=23, fill=BLUE)}</g><g data-p="vl">{label(450, 126, "33 °C", size=23, fill=RED)}</g>')
+    return svg(600, 420, out)
+
+
+def greenhouse():
+    """parts sun (rays in: SHOW), out (heat out), trap (heat bounced back), air (atmosphere layer)"""
+    out = (f'<path d="M0 340Q320 300 640 340V420H0Z" fill="#7FB069" {SW3}/>'
+           f'<g data-p="air"><path d="M0 120Q320 60 640 120" fill="none" stroke="#7EC8F2" stroke-width="22" opacity=".7"/>{label(500, 70, "greenhouse gases", size=19, fill=BLUE)}</g>'
+           f'<circle cx="70" cy="50" r="36" fill="{YEL}" {SW3}/>'
+           f'<g data-p="sun"><path d="M100 80L250 320" stroke="{YEL}" stroke-width="10"/><path d="M236 296L256 330L226 316Z" fill="{YEL}"/></g>'
+           f'<g data-p="out"><path d="M330 320L430 40" stroke="{RED}" stroke-width="8" stroke-dasharray="14 10"/><path d="M416 56L434 26L440 62Z" fill="{RED}"/></g>'
+           f'<g data-p="trap"><path d="M300 320L370 110L440 320" fill="none" stroke="{RED}" stroke-width="8"/><path d="M426 300L444 332L452 296Z" fill="{RED}"/></g>')
+    return svg(640, 420, out)
+
+
+# ================================================================ Unit 14: planetary systems
+def galaxy():
+    """parts spin (the spiral: SPIN_SLOW), sun (our Sun marker)"""
+    arm = lambda a: (f'<path d="M320 210' + "".join(f' L{320 + r * __import__("math").cos(a + r / 45):.0f} {210 + 0.55 * r * __import__("math").sin(a + r / 45):.0f}' for r in range(10, 200, 8))
+                     + f'" fill="none" stroke="#C9B7F2" stroke-width="{18}" stroke-linecap="round" opacity=".85"/>')
+    out = (f'<rect width="640" height="420" rx="16" fill="#1B2433"/><g data-p="spin">{arm(0)}{arm(3.1416)}<ellipse cx="320" cy="210" rx="44" ry="26" fill="#FFF3C4"/></g>'
+           + "".join(f'<circle cx="{x}" cy="{y}" r="2" fill="#fff"/>' for x, y in ((40, 40), (600, 60), (80, 380), (560, 370), (300, 30), (500, 200), (120, 220)))
+           + f'<g data-p="sun"><circle cx="430" cy="250" r="20" fill="none" stroke="{YEL}" stroke-width="4"/><circle cx="430" cy="250" r="8" fill="{YEL}"/></g>')
+    return svg(640, 420, out)
+
+
+def galaxy_shapes():
+    """parts g1–g4 (SHOW) with names"""
+    import math
+    sp = f'<path d="M110 110' + "".join(f' L{110 + r * math.cos(r / 14):.0f} {110 + 0.6 * r * math.sin(r / 14):.0f}' for r in range(4, 80, 4)) + f'" fill="none" stroke="#C9B7F2" stroke-width="8"/>'
+    sp2 = sp.replace("cos(", "cos(").replace(f'M110 110', 'M110 110')
+    shapes = [("spiral", sp + f'<path d="M110 110' + "".join(f' L{110 - r * math.cos(r / 14):.0f} {110 - 0.6 * r * math.sin(r / 14):.0f}' for r in range(4, 80, 4)) + f'" fill="none" stroke="#C9B7F2" stroke-width="8"/><circle cx="110" cy="110" r="14" fill="#FFF3C4"/>'),
+              ("elliptical", f'<ellipse cx="110" cy="110" rx="80" ry="50" fill="#F2D9B7"/><ellipse cx="110" cy="110" rx="40" ry="24" fill="#FFF3C4"/>'),
+              ("lenticular", f'<ellipse cx="110" cy="110" rx="86" ry="18" fill="#C9D7F2"/><ellipse cx="110" cy="110" rx="30" ry="26" fill="#FFF3C4"/>'),
+              ("irregular", f'<path d="M50 120C40 70 100 60 120 80C150 50 190 100 160 130C150 170 80 170 70 150Z" fill="#B7F2D0"/>')]
+    out = ""
+    for i, (name, g) in enumerate(shapes, 1):
+        x = (i - 1) % 2 * 300; y = (i - 1) // 2 * 230
+        out += f'<g data-p="g{i}"><g transform="translate({x} {y})"><rect x="10" y="10" width="200" height="200" rx="14" fill="#1B2433"/>{g}</g>{label(x + 110, y + 228 if False else y + 205, name, size=20, fill="#fff")}</g>'
+    return svg(520, 440, out)
+
+
+def balloon():
+    """parts small (the balloon before), big (blown up: SHOW), arrows"""
+    dots = [(-0.5, -0.4), (0.3, -0.55), (0.55, 0.05), (0.1, 0.45), (-0.45, 0.3), (-0.05, -0.05)]
+    def ball(cx, cy, r, part):
+        return (f'<g data-p="{part}"><ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="{r * 1.12}" fill="{PINK}" {SW}/><path d="M{cx - 8} {cy + r * 1.12}L{cx} {cy + r * 1.12 + 14}L{cx + 8} {cy + r * 1.12}Z" fill="{PINK}" {SW3}/>'
+                + "".join(f'<circle cx="{cx + dx * r:.0f}" cy="{cy + dy * r:.0f}" r="7" fill="{INK}"/>' for dx, dy in dots) + '</g>')
+    return svg(640, 420, ball(140, 190, 70, "small") + f'<path d="M240 190H320" stroke="{GREY}" stroke-width="8"/><path d="M314 176L340 190L314 204Z" fill="{GREY}"/>' + ball(470, 190, 150, "big"))
+
+
+def solar_system():
+    """parts orbit (the planets: SPIN_SLOW)"""
+    P = [("Mercury", 50, 6, "#A8A29E"), ("Venus", 75, 9, "#E9C46A"), ("Earth", 100, 10, "#3A8FD9"), ("Mars", 125, 8, "#D9603A"), ("Jupiter", 175, 20, "#D9A066"), ("Saturn", 220, 17, "#E9D3A6"), ("Uranus", 260, 13, "#8ED1DC"), ("Neptune", 295, 13, "#3A5FD9")]
+    out = f'<rect width="640" height="420" rx="16" fill="#1B2433"/>' + "".join(f'<ellipse cx="320" cy="210" rx="{r}" ry="{r * 0.6}" fill="none" stroke="#3E4A60" stroke-width="2"/>' for _, r, _, _ in P)
+    out += f'<circle cx="320" cy="210" r="26" fill="{YEL}"/>'
+    for i, (n, r, s, c) in enumerate(P):
+        import math
+        a = 0.6 + i * 0.75; x = 320 + r * math.cos(a); y = 210 + 0.6 * r * math.sin(a)
+        out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{s}" fill="{c}"/>'
+    return svg(640, 420, out)
+
+
+def orbit_bars():
+    """parts b1–b5 (GROWX), v1–v5 — years for one orbit"""
+    out = ""
+    for i, (n, v) in enumerate((("Mercury", 0.24), ("Earth", 1), ("Mars", 1.9), ("Jupiter", 12), ("Saturn", 29.5)), 1):
+        y = 30 + (i - 1) * 64; w = max(6, v * 12)
+        out += (f'{label(140, y + 30, n, size=21, anchor="end")}<g data-p="b{i}" data-o="0% 50%"><rect x="160" y="{y}" width="{w}" height="40" rx="6" fill="{["#A8A29E", "#3A8FD9", "#D9603A", "#D9A066", "#E9D3A6"][i - 1]}" {SW3}/></g>'
+                f'<g data-p="v{i}">{label(160 + w + 12, y + 29, f"{v:g} years" if v != 1 else "1 year", size=20, anchor="start")}</g>')
+    return svg(680, 370, out + label(400, 364, "time for one orbit (Earth years)", size=18, fill=GREY))
+
+
+def comet():
+    """parts c1 c2 c3 (the comet at three points of its orbit, tail always away from the Sun)"""
+    import math
+    out = f'<rect width="640" height="400" rx="16" fill="#1B2433"/><ellipse cx="330" cy="200" rx="280" ry="110" fill="none" stroke="#3E4A60" stroke-width="3" stroke-dasharray="10 8"/><circle cx="190" cy="200" r="34" fill="{YEL}"/>'
+    for i, a in enumerate((2.3, 3.14, 4.0), 1):
+        x = 330 + 280 * math.cos(a) + (0 if i != 2 else 0); y = 200 + 110 * math.sin(a)
+        dx, dy = x - 190, y - 200; d = math.hypot(dx, dy) or 1; ux, uy = dx / d, dy / d
+        L = 40 if i == 2 else 70
+        out += (f'<g data-p="c{i}"><path d="M{x:.0f} {y:.0f}L{x + ux * L - uy * 18:.0f} {y + uy * L + ux * 18:.0f}L{x + ux * L + uy * 18:.0f} {y + uy * L - ux * 18:.0f}Z" fill="#BFE3FF" opacity=".7"/>'
+                f'<circle cx="{x:.0f}" cy="{y:.0f}" r="9" fill="#fff"/></g>')
+    return svg(640, 400, out)
+
+
+LIBRARY.update({"climate_graph": climate_graph, "torches": torches, "sun_rays": sun_rays, "co2_curve": co2_curve, "jars_lamp": jars_lamp, "greenhouse": greenhouse,
+                "galaxy": galaxy, "galaxy_shapes": galaxy_shapes, "balloon": balloon, "solar_system": solar_system, "orbit_bars": orbit_bars, "comet": comet})
