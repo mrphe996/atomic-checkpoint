@@ -2556,6 +2556,7 @@ body:has(.isle-sea){overflow-x:hidden}
 .authart h2,.authart>p,.authart .aa-stats,.authart .aa-pills{width:100%;max-width:560px;margin-left:auto;margin-right:auto}
 .authart h2{font-size:34px}
 @media (max-width:980px){.authwrap.authsplit{grid-template-columns:minmax(0,1fr);min-height:0}.authsplit>.authcard{margin:24px 0}}
+.authwrap.authsplit:has(.su-form4){grid-template-columns:minmax(0,1fr)}.authsplit:has(.su-form4)>.authcard{width:min(900px,calc(100% - 48px))}   /* the plan step uses the whole width (the picture panel is hidden there) */
 @media (prefers-reduced-motion:reduce){.aa-subj,.aa-pill,.aa-ring,.aa-orb-in,.aa-big,.aa-word,.aa-blob{animation:none}.aa-subj.s0{opacity:1}}
 /* placement quiz box (Dec 2026): the quiz opens over the sign-up page; X (or Esc) closes it at any time */
 .plbox{position:fixed;inset:0;z-index:90;background:rgba(14,18,48,.62);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto;overscroll-behavior:contain;animation:plIn .2s ease-out}
