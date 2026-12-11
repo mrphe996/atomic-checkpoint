@@ -1,0 +1,139 @@
+1
+00:00:07,800 --> 00:00:10,680
+Welcome to Unit 6: Chemical Reactivity.
+
+2
+00:00:10,730 --> 00:00:15,880
+Car exhausts release harmful gases like carbon monoxide.
+
+3
+00:00:15,930 --> 00:00:20,930
+Catalytic converters use rare, expensive metals to turn them into less harmful ones.
+
+4
+00:00:20,980 --> 00:00:25,070
+Why do some metals react so easily, while others hardly react at all?
+
+5
+00:00:25,120 --> 00:00:27,820
+Let's find out.
+
+6
+00:00:27,870 --> 00:00:31,550
+Strips of magnesium, copper and gold are each held in a hot flame.
+
+7
+00:00:31,600 --> 00:00:38,530
+Predict: which metal will react most strongly with the oxygen in the air, and which will not react at all?
+
+8
+00:00:38,580 --> 00:00:43,660
+Pause and decide.
+
+9
+00:00:43,710 --> 00:00:44,060
+Watch.
+
+10
+00:00:44,110 --> 00:00:47,350
+Each metal is held in the flame for the same time.
+
+11
+00:00:47,400 --> 00:00:50,520
+The magnesium burns with a dazzling white flame.
+
+12
+00:00:50,570 --> 00:00:54,020
+The copper turns black on the surface.
+
+13
+00:00:54,070 --> 00:00:59,650
+The gold does not change.
+
+14
+00:00:59,700 --> 00:01:00,960
+Explain what you saw.
+
+15
+00:01:01,010 --> 00:01:05,170
+Magnesium is very reactive: it burns, forming white magnesium oxide.
+
+16
+00:01:05,220 --> 00:01:10,950
+Copper is less reactive: only its surface reacts, forming black copper oxide.
+
+17
+00:01:11,000 --> 00:01:14,830
+Gold is unreactive and does not react with oxygen, even when heated.
+
+18
+00:01:14,880 --> 00:01:16,890
+Metal plus oxygen gives metal oxide.
+
+19
+00:01:16,940 --> 00:01:24,010
+Pause and explain it in your own words.
+
+20
+00:01:24,060 --> 00:01:29,310
+Most metals react with oxygen to form a metal oxide: metal plus oxygen gives metal oxide.
+
+21
+00:01:29,360 --> 00:01:33,410
+But how fast they react depends on their reactivity.
+
+22
+00:01:33,460 --> 00:01:40,620
+Potassium and sodium react so violently with oxygen that they're stored in oil, to keep air away from them.
+
+23
+00:01:40,670 --> 00:01:44,370
+Calcium and magnesium are less reactive, but still react well.
+
+24
+00:01:44,420 --> 00:01:50,140
+Magnesium burns in oxygen with a dazzling white flame, forming magnesium oxide.
+
+25
+00:01:50,190 --> 00:01:52,370
+Iron and zinc react slowly with oxygen.
+
+26
+00:01:52,420 --> 00:01:58,250
+That's why rust forms over time.
+
+27
+00:01:58,300 --> 00:02:04,600
+Copper is even less reactive: it only reacts when heated, slowly forming black copper oxide.
+
+28
+00:02:04,650 --> 00:02:08,000
+Silver and gold don't react with oxygen, even when heated.
+
+29
+00:02:08,050 --> 00:02:18,340
+They keep their shine for a very long time, which makes them perfect for jewellery and coins.
+
+30
+00:02:18,390 --> 00:02:20,290
+Iron isn't found pure in nature.
+
+31
+00:02:20,340 --> 00:02:25,500
+It's in rocks called ores, like haematite, which contains iron oxide.
+
+32
+00:02:25,550 --> 00:02:33,820
+In a blast furnace, the ore reacts with carbon monoxide to produce iron, but this releases a lot of carbon dioxide, a greenhouse gas.
+
+33
+00:02:33,870 --> 00:02:41,830
+Another method is electrolysis: passing an electric current through molten iron oxide splits it into iron and oxygen.
+
+34
+00:02:41,880 --> 00:02:52,810
+It's more expensive and uses lots of electricity, so it's only more sustainable when that electricity comes from renewable sources.
+
+35
+00:02:52,860 --> 00:03:07,470
+Very reactive metals like sodium and potassium can only be extracted by electrolysis.

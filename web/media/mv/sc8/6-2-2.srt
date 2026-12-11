@@ -1,0 +1,47 @@
+1
+00:00:07,800 --> 00:00:16,380
+Many metals react with water to form a metal hydroxide and hydrogen gas.
+
+2
+00:00:16,430 --> 00:00:24,340
+Potassium reacts even more violently than sodium: it whizzes around on the water's surface, and the heat can make the hydrogen burn.
+
+3
+00:00:24,390 --> 00:00:25,910
+Calcium is less reactive.
+
+4
+00:00:25,960 --> 00:00:36,650
+It reacts steadily with water, forming hydrogen bubbles and a milky white precipitate of calcium hydroxide.
+
+5
+00:00:36,700 --> 00:00:45,110
+Test the solutions with Universal Indicator, and you'll find they're alkaline.
+
+6
+00:00:45,160 --> 00:00:47,780
+Magnesium reacts only slowly with cold water.
+
+7
+00:00:47,830 --> 00:00:59,840
+Heated, it reacts with hot water or steam, but forms magnesium oxide instead of the hydroxide, an unexpected result, called an anomaly.
+
+8
+00:00:59,890 --> 00:01:10,340
+Zinc and iron only react with hot water, and copper, silver and gold don't react with water at all.
+
+9
+00:01:10,390 --> 00:01:18,380
+A small piece of calcium is dropped into cold water, and the hydrogen it gives off is collected and measured every minute.
+
+10
+00:01:18,430 --> 00:01:29,050
+The volume rises quickly at first, then levels off at about 80 cubic centimetres when the calcium is used up.
+
+11
+00:01:29,100 --> 00:01:37,600
+When the same mass of magnesium ribbon is used instead, only a few bubbles form: less than 1 cubic centimetre in five minutes.
+
+12
+00:01:37,650 --> 00:01:53,270
+Pause and decide: which metal is more reactive with water, and what evidence from the data supports your answer?

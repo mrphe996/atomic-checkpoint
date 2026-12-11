@@ -1,0 +1,55 @@
+1
+00:00:07,800 --> 00:00:12,990
+Metals react with dilute acids to make a metal salt and hydrogen gas.
+
+2
+00:00:13,040 --> 00:00:20,390
+The salt depends on the acid: hydrochloric acid makes chlorides, sulfuric acid makes sulfates, and nitric acid makes nitrates.
+
+3
+00:00:20,440 --> 00:00:28,790
+Sodium and potassium react far too violently with acids to try in the lab!
+
+4
+00:00:28,840 --> 00:00:38,710
+Magnesium fizzes vigorously in dilute hydrochloric acid, making magnesium chloride and hydrogen.
+
+5
+00:00:38,760 --> 00:00:45,920
+Zinc reacts more slowly, and copper doesn't react at all.
+
+6
+00:00:45,970 --> 00:00:54,420
+Even fizzy drinks are acidic, so aluminium cans need a plastic lining inside.
+
+7
+00:00:54,470 --> 00:00:58,230
+Gold and silver don't react with dilute acids, water or oxygen.
+
+8
+00:00:58,280 --> 00:01:06,440
+A substance that doesn't react with other substances is called inert.
+
+9
+00:01:06,490 --> 00:01:10,560
+Sometimes reactions make a mixture of products, and only one is wanted.
+
+10
+00:01:10,610 --> 00:01:20,320
+The rest are impurities, which must be removed, for example from medicines and food.
+
+11
+00:01:20,370 --> 00:01:26,340
+The same mass of four metal powders is added, in turn, to the same volume of dilute hydrochloric acid.
+
+12
+00:01:26,390 --> 00:01:29,280
+The temperature rise is measured.
+
+13
+00:01:29,330 --> 00:01:37,250
+Magnesium makes the acid 18 degrees warmer, zinc 6, iron 3 and copper does not change the temperature at all.
+
+14
+00:01:37,300 --> 00:01:51,870
+Pause and decide: why can the temperature rise be used to put the metals in order of reactivity?
