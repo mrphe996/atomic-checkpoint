@@ -1,83 +1,103 @@
 1
-00:00:07,800 --> 00:00:12,440
-Welcome to Unit 12: Renewable and Non-Renewable Energy Resources.
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
 
 2
-00:00:12,490 --> 00:00:20,810
-Solar panels use photovoltaic cells: particles of light, called photons, knock electrons out of atoms,
+00:00:01,700 --> 00:00:02,630
+Stage 8 Science.
 
 3
-00:00:20,860 --> 00:00:22,390
-making an electric current.
+00:00:02,680 --> 00:00:05,490
+Lesson 12.1: Energy needs and energy resources.
 
 4
-00:00:22,440 --> 00:00:23,860
-It's clean and renewable.
+00:00:05,540 --> 00:00:12,390
+In this lesson, you will learn to describe what an energy resource is and why every part of society needs energy.
 
 5
-00:00:23,910 --> 00:00:28,580
-But which energy resources are truly sustainable?
+00:00:12,440 --> 00:00:23,030
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:28,630 --> 00:00:35,550
-An energy resource is anything from which we can get energy.
+00:00:23,080 --> 00:00:27,730
+Welcome to Unit 12: Renewable and Non-Renewable Energy Resources.
 
 7
-00:00:35,600 --> 00:00:43,180
-Wood can be burnt to release its stored chemical energy as heat.
+00:00:27,780 --> 00:00:36,090
+Solar panels use photovoltaic cells: particles of light, called photons, knock electrons out of atoms,
 
 8
-00:00:43,230 --> 00:00:55,070
-Others include fossil fuels like coal and oil, gases, nuclear fuels like uranium, biofuels, and electricity stored in cells.
+00:00:36,140 --> 00:00:37,670
+making an electric current.
 
 9
-00:00:55,120 --> 00:01:07,520
-Every part of society needs energy: homes for heating, lighting and cooking; transport; industry; computers and data centres; farming; and healthcare.
+00:00:37,720 --> 00:00:39,140
+It's clean and renewable.
 
 10
-00:01:07,570 --> 00:01:15,310
-Most of the energy we use is in the form of electricity.
+00:00:39,190 --> 00:00:43,860
+But which energy resources are truly sustainable?
 
 11
-00:01:15,360 --> 00:01:21,280
-Imagine life without a reliable energy supply: homes go dark, factories stop and the economy suffers.
+00:00:43,910 --> 00:00:50,830
+An energy resource is anything from which we can get energy.
 
 12
-00:01:21,330 --> 00:01:27,080
-Today we use more technology, and so more energy, than ever before.
+00:00:50,880 --> 00:00:58,460
+Wood can be burnt to release its stored chemical energy as heat.
 
 13
-00:01:27,130 --> 00:01:29,900
-Energy is needed in every part of daily life.
+00:00:58,510 --> 00:01:10,350
+Others include fossil fuels like coal and oil, gases, nuclear fuels like uranium, biofuels, and electricity stored in cells.
 
 14
-00:01:29,950 --> 00:01:33,290
-Here are four places that depend on a reliable supply.
+00:01:10,400 --> 00:01:22,800
+Every part of society needs energy: homes for heating, lighting and cooking; transport; industry; computers and data centres; farming; and healthcare.
 
 15
-00:01:33,340 --> 00:01:41,010
-At home we use energy for cooking, lighting, heating or cooling rooms, and charging our phones and laptops.
+00:01:22,850 --> 00:01:30,590
+Most of the energy we use is in the form of electricity.
 
 16
-00:01:41,060 --> 00:01:48,270
-Buses, cars, trains and planes all need a fuel, such as petrol or diesel, or electricity stored in batteries.
+00:01:30,640 --> 00:01:36,560
+Imagine life without a reliable energy supply: homes go dark, factories stop and the economy suffers.
 
 17
-00:01:48,320 --> 00:01:50,640
-Hospitals need power all day and night.
+00:01:36,610 --> 00:01:42,360
+Today we use more technology, and so more energy, than ever before.
 
 18
-00:01:50,690 --> 00:01:55,900
-Many have back-up generators so that life-support machines never stop.
+00:01:42,410 --> 00:01:45,180
+Energy is needed in every part of daily life.
 
 19
-00:01:55,950 --> 00:02:03,820
-Every message and photo you store on lai sits in a data centre, where thousands of computers run and are cooled non-stop.
+00:01:45,230 --> 00:01:48,570
+Here are four places that depend on a reliable supply.
 
 20
-00:02:03,870 --> 00:02:13,460
-If the energy supply fails, homes go dark, transport stops and hospitals rely on back-up power.
+00:01:48,620 --> 00:01:56,290
+At home we use energy for cooking, lighting, heating or cooling rooms, and charging our phones and laptops.
 
 21
-00:02:13,510 --> 00:02:25,830
+00:01:56,340 --> 00:02:03,550
+Buses, cars, trains and planes all need a fuel, such as petrol or diesel, or electricity stored in batteries.
+
+22
+00:02:03,600 --> 00:02:05,920
+Hospitals need power all day and night.
+
+23
+00:02:05,970 --> 00:02:11,180
+Many have back-up generators so that life-support machines never stop.
+
+24
+00:02:11,230 --> 00:02:19,100
+Every message and photo you store on lai sits in a data centre, where thousands of computers run and are cooled non-stop.
+
+25
+00:02:19,150 --> 00:02:28,740
+If the energy supply fails, homes go dark, transport stops and hospitals rely on back-up power.
+
+26
+00:02:28,790 --> 00:02:41,110
 Pause and think: which energy resource does your home rely on?
