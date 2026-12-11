@@ -1,119 +1,139 @@
 1
-00:00:07,800 --> 00:00:09,620
-Welcome to Unit 11: Sound.
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
 
 2
-00:00:09,670 --> 00:00:11,570
-Close your eyes and listen.
+00:00:01,700 --> 00:00:02,630
+Stage 9 Science.
 
 3
-00:00:11,620 --> 00:00:19,700
-A car engine, a bird singing, people talking: some sounds are loud, some soft, some high, some low.
+00:00:02,680 --> 00:00:04,470
+Lesson 11.1: Sound production.
 
 4
-00:00:19,750 --> 00:00:24,320
-Where do sounds come from, and how do they reach your ears?
+00:00:04,520 --> 00:00:13,100
+In this lesson, you will learn to describe how vibrating objects produce sound as compressions and rarefactions that travel through a medium.
 
 5
-00:00:24,370 --> 00:00:27,600
-All sounds come from vibrating, or oscillating, objects.
+00:00:13,150 --> 00:00:23,770
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:27,650 --> 00:00:38,400
-A plucked guitar string, a drum membrane, the reed of a saxophone, your vocal cords and a speaker cone all vibrate.
+00:00:23,820 --> 00:00:25,640
+Welcome to Unit 11: Sound.
 
 7
-00:00:38,450 --> 00:00:43,050
-A speaker cone moving forward squeezes air particles together: a compression.
+00:00:25,690 --> 00:00:27,590
+Close your eyes and listen.
 
 8
-00:00:43,100 --> 00:00:50,110
-Moving back, it spreads them apart: a rarefaction.
+00:00:27,640 --> 00:00:35,720
+A car engine, a bird singing, people talking: some sounds are loud, some soft, some high, some low.
 
 9
-00:00:50,160 --> 00:00:56,130
-These travel outwards as a sound wave, passing energy from particle to particle to your ear.
+00:00:35,770 --> 00:00:40,330
+Where do sounds come from, and how do they reach your ears?
 
 10
-00:00:56,180 --> 00:00:59,680
-Sound needs a medium to travel through.
+00:00:40,380 --> 00:00:43,620
+All sounds come from vibrating, or oscillating, objects.
 
 11
-00:00:59,730 --> 00:01:05,320
-The closer the particles, the faster sound travels: fastest in solids, then liquids, then gases.
+00:00:43,670 --> 00:00:54,420
+A plucked guitar string, a drum membrane, the reed of a saxophone, your vocal cords and a speaker cone all vibrate.
 
 12
-00:01:05,370 --> 00:01:09,140
-In a vacuum there are no particles, so sound can't travel at all.
+00:00:54,470 --> 00:00:59,060
+A speaker cone moving forward squeezes air particles together: a compression.
 
 13
-00:01:09,190 --> 00:01:14,980
-Space is silent!
+00:00:59,110 --> 00:01:06,130
+Moving back, it spreads them apart: a rarefaction.
 
 14
-00:01:15,030 --> 00:01:17,860
-An electric bell rings inside a sealed glass jar.
+00:01:06,180 --> 00:01:12,150
+These travel outwards as a sound wave, passing energy from particle to particle to your ear.
 
 15
-00:01:17,910 --> 00:01:20,390
-A pump slowly removes the air from the jar.
+00:01:12,200 --> 00:01:15,700
+Sound needs a medium to travel through.
 
 16
-00:01:20,440 --> 00:01:23,150
-Predict: what will happen to the sound we hear?
+00:01:15,750 --> 00:01:21,340
+The closer the particles, the faster sound travels: fastest in solids, then liquids, then gases.
 
 17
-00:01:23,200 --> 00:01:28,200
-Pause and decide.
+00:01:21,390 --> 00:01:25,150
+In a vacuum there are no particles, so sound can't travel at all.
 
 18
-00:01:28,250 --> 00:01:28,590
-Watch.
+00:01:25,200 --> 00:01:30,990
+Space is silent!
 
 19
-00:01:28,640 --> 00:01:32,620
-As the air is pumped out, the ringing gets quieter and quieter.
+00:01:31,040 --> 00:01:33,880
+An electric bell rings inside a sealed glass jar.
 
 20
-00:01:32,670 --> 00:01:41,050
-With almost all the air removed, we can hardly hear anything, although we can still see the hammer hitting the bell.
+00:01:33,930 --> 00:01:36,410
+A pump slowly removes the air from the jar.
 
 21
-00:01:41,100 --> 00:01:42,280
-Explain what you saw.
+00:01:36,460 --> 00:01:39,170
+Predict: what will happen to the sound we hear?
 
 22
-00:01:42,330 --> 00:01:48,670
-The bell still vibrates, but sound needs particles to carry the vibrations to the glass and then to our ears.
+00:01:39,220 --> 00:01:44,220
+Pause and decide.
 
 23
-00:01:48,720 --> 00:01:54,230
-As the air is removed, there are fewer particles to pass on the vibrations, so the sound fades.
+00:01:44,270 --> 00:01:44,610
+Watch.
 
 24
-00:01:54,280 --> 00:01:56,570
-In a vacuum, sound cannot travel at all.
+00:01:44,660 --> 00:01:48,640
+As the air is pumped out, the ringing gets quieter and quieter.
 
 25
-00:01:56,620 --> 00:02:03,750
-Pause and explain it in your own words.
+00:01:48,690 --> 00:01:57,070
+With almost all the air removed, we can hardly hear anything, although we can still see the hammer hitting the bell.
 
 26
-00:02:03,800 --> 00:02:08,080
-The speed of sound depends on the material it travels through.
+00:01:57,120 --> 00:01:58,300
+Explain what you saw.
 
 27
-00:02:08,130 --> 00:02:09,830
-These are typical values.
+00:01:58,350 --> 00:02:04,680
+The bell still vibrates, but sound needs particles to carry the vibrations to the glass and then to our ears.
 
 28
-00:02:09,880 --> 00:02:16,070
-In air at 20 degrees Celsius, sound travels at about 343 metres per second.
+00:02:04,730 --> 00:02:10,250
+As the air is removed, there are fewer particles to pass on the vibrations, so the sound fades.
 
 29
-00:02:16,120 --> 00:02:24,150
-In water it is about 1480, and in steel nearly 6000.
+00:02:10,300 --> 00:02:12,590
+In a vacuum, sound cannot travel at all.
 
 30
-00:02:24,200 --> 00:02:37,070
+00:02:12,640 --> 00:02:19,770
+Pause and explain it in your own words.
+
+31
+00:02:19,820 --> 00:02:24,100
+The speed of sound depends on the material it travels through.
+
+32
+00:02:24,150 --> 00:02:25,850
+These are typical values.
+
+33
+00:02:25,900 --> 00:02:32,080
+In air at 20 degrees Celsius, sound travels at about 343 metres per second.
+
+34
+00:02:32,130 --> 00:02:40,160
+In water it is about 1480, and in steel nearly 6000.
+
+35
+00:02:40,210 --> 00:02:53,070
 Pause and decide: why is sound fastest in steel and slowest in air?
