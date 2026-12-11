@@ -1,91 +1,111 @@
 1
-00:00:07,800 --> 00:00:10,900
-Welcome to Unit 6: Displacement Reactions.
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
 
 2
-00:00:10,950 --> 00:00:17,520
-Heavy metals like lead, cadmium and mercury are toxic even in tiny amounts.
+00:00:01,690 --> 00:00:02,620
+Stage 9 Science.
 
 3
-00:00:17,570 --> 00:00:23,100
-To clean polluted water, we can add a more reactive metal that pushes the toxic metal out of solution.
+00:00:02,670 --> 00:00:05,170
+Lesson 6.1: Describing chemical reactions.
 
 4
-00:00:23,150 --> 00:00:29,690
-That's a displacement reaction!
+00:00:05,220 --> 00:00:12,900
+In this lesson, you will learn to describe a chemical reaction as a rearrangement of atoms and write word and symbol equations.
 
 5
-00:00:29,740 --> 00:00:37,120
-In a chemical reaction, the atoms of the reactants rearrange and bond in new ways to form products with different properties.
+00:00:12,950 --> 00:00:23,500
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
 
 6
-00:00:37,170 --> 00:00:43,350
-Here, two hydrogen molecules react with one oxygen molecule to form two water molecules.
+00:00:23,550 --> 00:00:26,650
+Welcome to Unit 6: Displacement Reactions.
 
 7
-00:00:43,400 --> 00:00:47,980
-A word equation summarises this using names: hydrogen plus oxygen gives water.
+00:00:26,700 --> 00:00:33,280
+Heavy metals like lead, cadmium and mercury are toxic even in tiny amounts.
 
 8
-00:00:48,030 --> 00:01:00,960
-Reactants go on the left, products on the right, and the arrow shows the direction of the reaction.
+00:00:33,330 --> 00:00:38,850
+To clean polluted water, we can add a more reactive metal that pushes the toxic metal out of solution.
 
 9
-00:01:01,010 --> 00:01:06,520
-A symbol equation uses chemical symbols and formulae: two H two, plus O two, gives two H two O.
+00:00:38,900 --> 00:00:45,440
+That's a displacement reaction!
 
 10
-00:01:06,570 --> 00:01:18,150
-Chemists all over the world understand it, and the formula of water shows two hydrogen atoms for every oxygen atom.
+00:00:45,490 --> 00:00:52,870
+In a chemical reaction, the atoms of the reactants rearrange and bond in new ways to form products with different properties.
 
 11
-00:01:18,200 --> 00:01:23,190
-A coil of magnesium ribbon is put in a crucible with a lid and weighed: 25.24 grams.
+00:00:52,920 --> 00:00:59,110
+Here, two hydrogen molecules react with one oxygen molecule to form two water molecules.
 
 12
-00:01:23,240 --> 00:01:28,690
-It is heated strongly, lifting the lid slightly now and then to let air in.
+00:00:59,160 --> 00:01:03,730
+A word equation summarises this using names: hydrogen plus oxygen gives water.
 
 13
-00:01:28,740 --> 00:01:33,130
-Predict: after the reaction, will the mass be higher, lower or the same?
+00:01:03,780 --> 00:01:16,710
+Reactants go on the left, products on the right, and the arrow shows the direction of the reaction.
 
 14
-00:01:33,180 --> 00:01:38,220
-Pause and decide.
+00:01:16,760 --> 00:01:22,270
+A symbol equation uses chemical symbols and formulae: two H two, plus O two, gives two H two O.
 
 15
-00:01:38,270 --> 00:01:38,590
-Watch.
+00:01:22,320 --> 00:01:33,900
+Chemists all over the world understand it, and the formula of water shows two hydrogen atoms for every oxygen atom.
 
 16
-00:01:38,640 --> 00:01:43,020
-The magnesium glows brilliant white inside the crucible.
+00:01:33,950 --> 00:01:38,940
+A coil of magnesium ribbon is put in a crucible with a lid and weighed: 25.24 grams.
 
 17
-00:01:43,070 --> 00:01:44,570
-A white powder is left.
+00:01:38,990 --> 00:01:44,450
+It is heated strongly, lifting the lid slightly now and then to let air in.
 
 18
-00:01:44,620 --> 00:01:52,130
-The crucible and its contents now weigh 25.40 grams.
+00:01:44,500 --> 00:01:48,880
+Predict: after the reaction, will the mass be higher, lower or the same?
 
 19
-00:01:52,180 --> 00:01:53,410
-Explain what you saw.
+00:01:48,930 --> 00:01:53,980
+Pause and decide.
 
 20
-00:01:53,460 --> 00:02:00,730
-Magnesium has reacted with oxygen from the air to form magnesium oxide: two Mg plus O two gives two MgO.
+00:01:54,030 --> 00:01:54,340
+Watch.
 
 21
-00:02:00,780 --> 00:02:07,110
-The oxygen atoms have joined the magnesium, so the solid product is heavier than the magnesium we started with.
+00:01:54,390 --> 00:01:58,770
+The magnesium glows brilliant white inside the crucible.
 
 22
-00:02:07,160 --> 00:02:08,890
-No atoms are made or destroyed.
+00:01:58,820 --> 00:02:00,320
+A white powder is left.
 
 23
-00:02:08,940 --> 00:02:20,110
+00:02:00,370 --> 00:02:07,880
+The crucible and its contents now weigh 25.40 grams.
+
+24
+00:02:07,930 --> 00:02:09,160
+Explain what you saw.
+
+25
+00:02:09,210 --> 00:02:16,480
+Magnesium has reacted with oxygen from the air to form magnesium oxide: two Mg plus O two gives two MgO.
+
+26
+00:02:16,530 --> 00:02:22,860
+The oxygen atoms have joined the magnesium, so the solid product is heavier than the magnesium we started with.
+
+27
+00:02:22,910 --> 00:02:24,640
+No atoms are made or destroyed.
+
+28
+00:02:24,690 --> 00:02:35,870
 Pause and explain it in your own words.
