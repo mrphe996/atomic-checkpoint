@@ -2708,6 +2708,17 @@ html.dark .loadover .lo-logo{content:url(camday_icon.svg);height:64px}
 @media (max-width:900px){.pp-mark{grid-template-columns:1fr}.pp-side{position:static;max-height:none}.pp-no{display:none}}
 .stepl li.stepok{position:relative}.stepl li.stepok::after{content:"\2713";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--t-287C34,#287C34);font-weight:800}
 .trcell{display:flex;flex-direction:column;gap:6px}.trcell .trcard{flex:1}.trcheer{align-self:flex-start}
+/* Tutor Camday: the help button and its panel, bottom right on every course page */
+.tddock{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.tdfab{box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.tdpanel{width:min(400px,calc(100vw - 36px));margin:0;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.tdpanel[hidden]{display:none}
+.tdhead{display:flex;align-items:center;gap:8px}.tdhead .muted{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdhead .x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
+.tdchat{min-height:180px;max-height:min(46vh,420px)}.tdchat .spb{max-width:88%}.tdchat .spb p{font-size:16px}
+.tdrow{display:flex;gap:8px;align-items:flex-end}.tdrow textarea{flex:1;min-width:0;font-size:16px;padding:8px 10px;resize:vertical}
+body.exam-mode .tddock{display:none}
+@media (max-width:560px){.tddock{right:10px;bottom:10px}.tdpanel{width:calc(100vw - 20px)}}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}

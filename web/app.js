@@ -3773,7 +3773,48 @@
     if (seq !== renderSeq) return;
     if (st && !isGuest() && (/^stage-\d+$/.test(r) || ['home', 'bank', 'tests', 'checkpoint', 'final', 'profile', 'board'].includes(r)) && !document.getElementById('stageSwitch') && !m.querySelector('.lockcard#stageSoon')) m.prepend(stageSwitcher());
     if (r === 'admin') document.title = 'Camday – Admin'; else if (r === 'staff') document.title = 'Camday – Staff'; else document.title = `Camday – Cambridge ${Core.stageLabel()}`;
+    tutorDock(location.hash.slice(1) || r);
     m.focus({ preventScroll: true }); window.scrollTo(0, 0);
+  }
+  // Tutor Camday: a hint-first helper for the course being studied (server: supabase/functions/tutor). Enrolled learners only,
+  // never during a test or exam; the conversation lives in this tab only and restarts when the lesson changes.
+  function tutorDock(r) {
+    const me = Core.S.me, role = me && me.profile && me.profile.role;
+    const ok = me && st && !isGuest() && Backend.tutor && !Guard.on && !document.body.classList.contains('exam-mode')
+      && (Core.enrolled(Core.STAGE) || Core.S.tester || role === 'admin')
+      && !/^(test|tests|result|remedial|final|welcome|signin|signup|admin|staff|plans)$|^(fx|fres|cpx|cpr|chx|checkout)-/.test(r);
+    let dock = document.getElementById('tutorDock');
+    if (!ok) { if (dock) dock.remove(); return; }
+    const sid = /^(v|vw|ex|sp|gr|lab|ws)-\d+-\d+$/.test(r) ? secFromRoute(r) : null, s = sid && Core.sec(sid);
+    const topic = C && C.unit ? (s ? `${C.unit.title}: ${s.title}` : C.unit.title) : '', goal = s ? s.objs.map(o => (C.objectives[o] || {}).t || '').filter(Boolean).join(' ') : '';
+    const key = `${st.id}|${Core.STAGE}|${topic}`, T = UI.tutor = UI.tutor && UI.tutor.key === key ? UI.tutor : { key, hist: [], open: UI.tutor ? UI.tutor.open : false, busy: false };
+    if (dock) dock.remove();
+    const chat = el('div', { class: 'spchat tdchat', id: 'tdChat', 'aria-live': 'polite' });
+    const say = (who, text) => { chat.append(el('div', { class: 'spb ' + who }, el('small', {}, who === 'a' ? 'Tutor Camday' : st.alias || 'You'), el('p', { style: 'white-space:pre-line' }, text))); chat.scrollTop = chat.scrollHeight; };
+    const NONE = { test: 'Tutor Camday is closed while a test is open. Good luck!', limit: 'You have used today’s questions. Come back tomorrow, or ask your teacher.', not_enrolled: 'Tutor Camday is for learners on this course.', off: 'Tutor Camday is not switched on yet.' };
+    const input = el('textarea', { id: 'tdInput', rows: 2, maxlength: 600, placeholder: 'Ask about this lesson…', 'aria-label': 'Your question' });
+    const send = el('button', { class: 'btn primary', type: 'button', id: 'tdSend' }, 'Send');
+    const ask = async () => { const q = input.value.trim(); if (!q || T.busy) return;
+      T.busy = true; send.disabled = input.disabled = true; say('u', q); input.value = '';
+      const wait = el('div', { class: 'spb a wait' }, el('small', {}, 'Tutor Camday'), el('p', {}, '…')); chat.append(wait); chat.scrollTop = chat.scrollHeight;
+      const res = await Backend.tutor({ learnerId: st.id, stage: Core.STAGE, topic, goal, history: T.hist.slice(), question: q });
+      wait.remove(); T.busy = false; send.disabled = input.disabled = false;
+      if (res && res.via === 'ai') { T.hist.push({ r: 'u', t: q }, { r: 'a', t: res.reply }); say('a', res.reply); }
+      else say('a', NONE[res && res.reason] || 'Tutor Camday cannot answer right now. Please try again in a minute.');
+      input.focus(); };
+    send.onclick = ask; input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(); } };
+    const panel = el('section', { class: 'card tdpanel', id: 'tutorPanel', role: 'dialog', 'aria-label': 'Tutor Camday', hidden: !T.open },
+      el('div', { class: 'tdhead' }, el('b', {}, 'Tutor Camday'), el('span', { class: 'muted small' }, topic),
+        el('button', { type: 'button', class: 'btn small ghost', onclick: () => { T.hist = []; chat.textContent = ''; hello(); } }, 'New chat'),
+        el('button', { type: 'button', class: 'x', 'aria-label': 'Close', onclick: () => toggle(false) }, '×')),
+      chat, el('div', { class: 'tdrow' }, input, send),
+      el('p', { class: 'muted small', style: 'margin:6px 0 0' }, 'The tutor gives hints first, so you learn to solve it yourself. Do not share your full name, address or school.'));
+    const fab = el('button', { type: 'button', class: 'btn primary tdfab', id: 'tutorFab', 'aria-expanded': String(T.open), 'aria-controls': 'tutorPanel' }, 'Ask Tutor');
+    const toggle = on => { T.open = on; panel.hidden = !on; fab.setAttribute('aria-expanded', String(on)); if (on) input.focus(); };
+    fab.onclick = () => toggle(!T.open);
+    const hello = () => say('a', s ? `Hi! Stuck on “${s.title}”? Tell me the question and what you have tried.` : 'Hi! Tell me what you are stuck on and what you have tried.');
+    if (T.hist.length) T.hist.forEach(h => say(h.r, h.t)); else hello();
+    dock = el('div', { id: 'tutorDock', class: 'tddock' }, panel, fab); document.body.append(dock);
   }
   window.addEventListener('hashchange', render);
   if (window.Words) {
