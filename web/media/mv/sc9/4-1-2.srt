@@ -1,0 +1,135 @@
+1
+00:00:07,800 --> 00:00:12,160
+Welcome to Unit 4: The Structure of the Atom and the Periodic Table.
+
+2
+00:00:12,210 --> 00:00:19,970
+Hydrogen fuel burns cleanly, releasing only water vapour and heat, so it could help replace fossil fuels.
+
+3
+00:00:20,020 --> 00:00:22,890
+The uses of each element depend on its properties.
+
+4
+00:00:22,940 --> 00:00:27,720
+So how do scientists study elements systematically?
+
+5
+00:00:27,770 --> 00:00:33,330
+Scientists once thought atoms were like a plum pudding: positive and negative charges spread evenly.
+
+6
+00:00:33,380 --> 00:00:37,860
+Then Ernest Rutherford fired alpha particles at thin gold foil.
+
+7
+00:00:37,910 --> 00:00:40,690
+Most passed through, but some bounced back!
+
+8
+00:00:40,740 --> 00:00:47,250
+Atoms must have a tiny, dense nucleus.
+
+9
+00:00:47,300 --> 00:00:54,670
+Today's model: the nucleus contains positive protons and neutral neutrons, and negative electrons orbit around it in shells.
+
+10
+00:00:54,720 --> 00:00:56,580
+Most of the atom is empty space.
+
+11
+00:00:56,630 --> 00:01:06,330
+An atom has equal numbers of protons and electrons, so it's electrically neutral.
+
+12
+00:01:06,380 --> 00:01:12,070
+Every element's use depends on its properties, which come from the structure of its atoms.
+
+13
+00:01:12,120 --> 00:01:13,540
+Here are four examples.
+
+14
+00:01:13,590 --> 00:01:20,980
+Helium is much less dense than air and does not react, so it is used safely in balloons and airships.
+
+15
+00:01:21,030 --> 00:01:30,350
+Lithium is the lightest metal and gives up its one outer electron easily, which makes it ideal for rechargeable batteries in phones and cars.
+
+16
+00:01:30,400 --> 00:01:37,680
+Silicon conducts electricity only a little, so it is used to make the tiny switches inside computer chips.
+
+17
+00:01:37,730 --> 00:01:43,940
+Hydrogen burns with oxygen to make only water, so it can be used as a clean fuel for buses and cars.
+
+18
+00:01:43,990 --> 00:01:50,070
+In each case, the structure of the atom decides the properties, and the properties decide the use.
+
+19
+00:01:50,120 --> 00:01:57,910
+Pause and think of another element and its use.
+
+20
+00:01:57,960 --> 00:02:06,150
+There are over 100 elements, each shown on the Periodic Table with its symbol, name, atomic number and mass number.
+
+21
+00:02:06,200 --> 00:02:12,420
+The atomic number is the number of protons, which equals the number of electrons.
+
+22
+00:02:12,470 --> 00:02:16,710
+The mass number is protons plus neutrons, together called nucleons.
+
+23
+00:02:16,760 --> 00:02:27,820
+Carbon: atomic number 6, mass number 12, so it has 6 protons, 6 electrons and 12 minus 6, which is 6 neutrons.
+
+24
+00:02:27,870 --> 00:02:31,650
+Atoms are so tiny that we need electron microscopes to see them.
+
+25
+00:02:31,700 --> 00:02:43,670
+These scan a beam of electrons across a surface, and a transmission electron microscope can even show individual atoms.
+
+26
+00:02:43,720 --> 00:02:46,330
+Electrons move around the nucleus in shells.
+
+27
+00:02:46,380 --> 00:02:48,760
+The first shell holds up to 2 electrons.
+
+28
+00:02:48,810 --> 00:02:52,210
+The second holds up to 8, and the third is stable with 8.
+
+29
+00:02:52,260 --> 00:02:56,430
+We write the arrangement as the electronic structure.
+
+30
+00:02:56,480 --> 00:03:02,790
+Carbon has 6 electrons: 2 in the first shell and 4 in the second, so its structure is 2, 4.
+
+31
+00:03:02,840 --> 00:03:09,560
+Nitrogen, with 7 electrons, is 2, 5.
+
+32
+00:03:09,610 --> 00:03:12,050
+Magnesium has 12 electrons: 2, 8, 2.
+
+33
+00:03:12,100 --> 00:03:13,920
+Phosphorus has 15: 2, 8, 5.
+
+34
+00:03:13,970 --> 00:03:28,390
+Notice the last number: it tells you how many electrons are in the outer shell.
