@@ -1,0 +1,203 @@
+1
+00:00:07,800 --> 00:00:10,570
+Earth's climate has never stayed the same.
+
+2
+00:00:10,620 --> 00:00:18,960
+Over the last 500 thousand years, the average temperature has cycled between about 4.5 and 12 degrees Celsius.
+
+3
+00:00:19,010 --> 00:00:28,110
+Cold periods are called ice ages; there have been five major ones, and we're in the fifth.
+
+4
+00:00:28,160 --> 00:00:39,360
+Within an ice age, there are colder glacials, when glaciers spread, the climate is drier and sea levels fall, and warmer interglacials, when ice melts and sea levels rise.
+
+5
+00:00:39,410 --> 00:00:46,110
+Each can last tens of thousands of years.
+
+6
+00:00:46,160 --> 00:00:46,900
+How do we know?
+
+7
+00:00:46,950 --> 00:00:50,140
+Glacial erratics are rocks carried far from home by glaciers.
+
+8
+00:00:50,190 --> 00:00:52,900
+Moraines are piles of rock left by melting glaciers.
+
+9
+00:00:52,950 --> 00:01:02,780
+Ice cores, ocean sediments with microfossils, tree rings and fossils all record past climates.
+
+10
+00:01:02,830 --> 00:01:13,220
+Since 1958, scientists have measured carbon dioxide in the air at an observatory on the Mauna Loa volcano in Hawaii, far from cities and factories.
+
+11
+00:01:13,270 --> 00:01:17,480
+In 1960 there were about 317 parts per million.
+
+12
+00:01:17,530 --> 00:01:21,120
+By 1990 there were about 354.
+
+13
+00:01:21,170 --> 00:01:29,870
+By 2020 the level had reached about 414 parts per million, and it is rising faster than in the 1960s.
+
+14
+00:01:29,920 --> 00:01:42,220
+Pause and decide: by how much did carbon dioxide rise between 1960 and 2020, and what is the main cause?
+
+15
+00:01:42,270 --> 00:01:46,760
+Two identical jars stand under the same lamp, each with a thermometer inside.
+
+16
+00:01:46,810 --> 00:01:49,290
+One jar is open; the other has a clear lid.
+
+17
+00:01:49,340 --> 00:01:51,470
+Predict: which jar will warm up more?
+
+18
+00:01:51,520 --> 00:01:56,520
+Pause and decide.
+
+19
+00:01:56,570 --> 00:01:56,910
+Watch.
+
+20
+00:01:56,960 --> 00:02:03,680
+After ten minutes, the open jar is at 24 degrees Celsius and the jar with a lid is at 27.
+
+21
+00:02:03,730 --> 00:02:10,480
+After twenty minutes, the open jar is at 26 degrees, but the jar with a lid has reached 33.
+
+22
+00:02:10,530 --> 00:02:11,740
+Explain what you saw.
+
+23
+00:02:11,790 --> 00:02:15,750
+Light passes through the clear lid and warms the inside of the jar.
+
+24
+00:02:15,800 --> 00:02:20,030
+The lid stops the warm air escaping, so heat builds up.
+
+25
+00:02:20,080 --> 00:02:27,850
+Greenhouse gases in the atmosphere act in a similar way: they let sunlight in but trap some of the heat that Earth gives off, keeping it warmer.
+
+26
+00:02:27,900 --> 00:02:34,870
+Pause and explain it in your own words.
+
+27
+00:02:34,920 --> 00:02:39,350
+Earth's early atmosphere was mostly carbon dioxide, released by volcanoes.
+
+28
+00:02:39,400 --> 00:02:45,510
+Over time, carbon dioxide dissolved in the oceans and was used by photosynthesis, so oxygen increased.
+
+29
+00:02:45,560 --> 00:02:49,230
+Changes in the atmosphere change the climate.
+
+30
+00:02:49,280 --> 00:02:52,460
+A greenhouse traps the Sun's heat to keep plants warm.
+
+31
+00:02:52,510 --> 00:02:54,970
+Earth's atmosphere works in a similar way.
+
+32
+00:02:55,020 --> 00:03:06,900
+Greenhouse gases like carbon dioxide and methane trap heat that would otherwise escape to space, keeping Earth warm enough for life.
+
+33
+00:03:06,950 --> 00:03:13,610
+Since the industrial revolution, burning fossil fuels and cutting down forests have increased carbon dioxide.
+
+34
+00:03:13,660 --> 00:03:16,390
+Farm animals release methane.
+
+35
+00:03:16,440 --> 00:03:23,000
+More greenhouse gases trap more heat: this is global warming, causing melting ice, floods and droughts.
+
+36
+00:03:23,050 --> 00:03:26,210
+These long-term changes are called climate change.
+
+37
+00:03:26,260 --> 00:03:34,350
+Reducing the greenhouse gases we release can help protect the Earth from its most extreme effects.
+
+38
+00:03:34,400 --> 00:03:36,020
+Now it is your turn to shine!
+
+39
+00:03:36,070 --> 00:03:40,650
+Pause the video after each question and try to answer it first.
+
+40
+00:03:40,700 --> 00:03:44,550
+Question 1: What is the difference between weather and climate?
+
+41
+00:03:44,600 --> 00:03:49,790
+Pause the video now.
+
+42
+00:03:49,840 --> 00:03:54,700
+Answer: Weather is day to day; climate is the average over decades.
+
+43
+00:03:54,750 --> 00:03:58,330
+Question 2: Name the four main factors that affect climate.
+
+44
+00:03:58,380 --> 00:04:03,560
+Pause the video now.
+
+45
+00:04:03,610 --> 00:04:07,560
+Answer: Latitude, altitude, relief and water mass.
+
+46
+00:04:07,610 --> 00:04:11,480
+Question 3: Give one piece of evidence for Earth's climate cycles.
+
+47
+00:04:11,530 --> 00:04:16,670
+Pause the video now.
+
+48
+00:04:16,720 --> 00:04:21,870
+Answer: Glacial erratics, moraines, ice cores, sediments or tree rings.
+
+49
+00:04:21,920 --> 00:04:24,260
+Question 4: What causes global warming?
+
+50
+00:04:24,310 --> 00:04:29,490
+Pause the video now.
+
+51
+00:04:29,540 --> 00:04:38,310
+Answer: More greenhouse gases trapping more heat.
