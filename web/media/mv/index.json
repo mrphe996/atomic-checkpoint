@@ -411779,505 +411779,565 @@
    "oldvoice": true
   },
   "11.1": {
-   "src": "media/mv/sc8/11-1-2.mp4?v=8843821",
+   "src": "media/mv/sc8/11-1-2.mp4?v=9370647",
    "poster": "media/mv/sc8/11-1-2_poster.jpg",
    "srt": "media/mv/sc8/11-1-2.srt",
-   "dur": 208.28,
+   "dur": 224.16,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 8 Science."
+    ],
+    [
+     2.69,
+     "Lesson 11.1: Magnetic fields."
+    ],
+    [
+     4.47,
+     "In this lesson, you will learn to describe magnetic materials, magnetic fields and how fields interact, and explain Earth's magnetic field."
+    ],
+    [
+     12.99,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.68,
      "Welcome to Unit 11: Magnetism."
     ],
     [
-     9.9,
+     25.78,
      "Maglev trains have no wheels: powerful magnets lift them above the track and push them forward."
     ],
     [
-     17.55,
+     33.43,
      "They use less energy than electric trains and emit far less carbon than diesel ones."
     ],
     [
-     22.54,
+     38.42,
      "How else can magnets help us live more sustainably?"
     ],
     [
-     27.42,
+     43.3,
      "Every magnet has a North pole and a South pole."
     ],
     [
-     30.16,
+     46.04,
      "Bring two magnets together: unlike poles attract, and like poles repel."
     ],
     [
-     38.36,
+     54.24,
      "Materials attracted to magnets are magnetic materials: iron, nickel, cobalt and steel."
     ],
     [
-     44.46,
+     60.34,
      "Wood, plastic, glass, and even metals like copper and aluminium are non-magnetic."
     ],
     [
-     53.21,
+     69.09,
      "Permanent magnets keep their magnetism, although heating, hammering or dropping them can destroy it."
     ],
     [
-     59.79,
+     75.67,
      "Temporary magnets, made of soft iron, are magnetic only while in a magnetic field."
     ],
     [
-     65.86,
+     81.74,
      "And electromagnets can be switched on and off."
     ],
     [
-     73.4,
+     89.28,
      "A strong magnet is lowered over five objects: an iron nail, a steel paper clip, a copper coin, an aluminium can and a plastic spoon."
     ],
     [
-     81.09,
+     96.97,
      "Predict: which objects will jump up to the magnet?"
     ],
     [
-     84.0,
+     99.88,
      "Pause and decide."
     ],
     [
-     89.04,
+     104.92,
      "Watch."
     ],
     [
-     89.44,
+     105.32,
      "The magnet moves slowly down towards the objects."
     ],
     [
-     92.73,
+     108.61,
      "Only the iron nail and the steel paper clip jump up."
     ],
     [
-     97.23,
+     113.11,
      "The copper coin, the aluminium can and the plastic spoon stay on the table."
     ],
     [
-     102.26,
+     118.14,
      "Explain what you saw."
     ],
     [
-     103.5,
+     119.38,
      "Only magnetic materials are attracted: iron, steel, nickel and cobalt."
     ],
     [
-     107.62,
+     123.5,
      "Copper and aluminium are metals, but they are not magnetic, and plastic is not a metal at all."
     ],
     [
-     113.16,
+     129.04,
      "So 'all metals are magnetic' is a common mistake."
     ],
     [
-     116.04,
+     131.92,
      "Pause and explain it in your own words."
     ],
     [
-     123.24,
+     139.12,
      "Around every magnet is an invisible region where its force acts: the magnetic field."
     ],
     [
-     128.45,
+     144.34,
      "Sprinkle iron filings around a bar magnet, and they line up along the field lines."
     ],
     [
-     134.55,
+     150.43,
      "The lines go from the North pole to the South pole, and they're closest together at the poles, where the field is strongest."
     ],
     [
-     144.88,
+     160.77,
      "The field gets weaker further from the magnet."
     ],
     [
-     147.58,
+     163.46,
      "Move a magnet towards a paper clip, and at a certain distance the force becomes strong enough to pull the clip across."
     ],
     [
-     154.49,
+     170.37,
      "Magnetic force acts at a distance!"
     ],
     [
-     157.48,
+     173.36,
      "When two magnets come close, their fields interact."
     ],
     [
-     160.5,
+     176.38,
      "Opposite poles: the field lines join up, and the magnets pull together."
     ],
     [
-     164.71,
+     180.59,
      "Like poles: the field lines push apart, and the magnets repel."
     ],
     [
-     168.38,
+     184.26,
      "Between them is a neutral point, where the forces cancel out."
     ],
     [
-     173.84,
+     189.72,
      "Earth has a magnetic field too, shaped like a bar magnet's, although there's no real magnet inside!"
     ],
     [
-     179.66,
+     195.54,
      "Moving molten metal in the outer core creates electric currents that produce the field."
     ],
     [
-     185.76,
+     201.64,
      "Earth's field makes compass needles point north, helps birds navigate, and protects us from fast charged particles from the Sun."
     ],
     [
-     194.52,
+     210.4,
      "Its magnetic poles aren't quite at the geographic poles, so maps show the difference."
     ]
    ],
    "times": {
-    "s8u11v1k1": 36.86,
-    "s8u11v1k2": 51.71,
-    "s8u11v1k3": 71.05,
-    "s8u11v1k4": 87.54,
-    "s8u11v1k5": 120.89,
-    "s8u11v1k6": 143.38,
-    "s8u11v1k7": 201.86
+    "s8u11v1k1": 52.74,
+    "s8u11v1k2": 67.59,
+    "s8u11v1k3": 86.93,
+    "s8u11v1k4": 103.42,
+    "s8u11v1k5": 136.77,
+    "s8u11v1k6": 159.27,
+    "s8u11v1k7": 217.74
    },
    "chapters": [
     [
-     7.55,
+     23.43,
      "Magnets for a greener world"
     ],
     [
-     27.17,
+     43.05,
      "Poles and magnetic materials"
     ],
     [
-     73.15,
+     89.03,
      "Predict, watch, explain: what jumps up?"
     ],
     [
-     122.99,
+     138.87,
      "The magnetic field"
     ],
     [
-     173.59,
+     189.47,
      "Earth's magnetic field"
     ]
    ],
    "rev": {
-    "s8u11v1k1": 27.17,
-    "s8u11v1k2": 27.17,
-    "s8u11v1k3": 27.17,
-    "s8u11v1k4": 73.15,
-    "s8u11v1k5": 73.15,
-    "s8u11v1k6": 122.99,
-    "s8u11v1k7": 173.59
+    "s8u11v1k1": 43.05,
+    "s8u11v1k2": 43.05,
+    "s8u11v1k3": 43.05,
+    "s8u11v1k4": 89.03,
+    "s8u11v1k5": 89.03,
+    "s8u11v1k6": 138.87,
+    "s8u11v1k7": 189.47
    },
    "up": true,
    "burned": true,
    "oldvoice": true
   },
   "11.2": {
-   "src": "media/mv/sc8/11-2-2.mp4?v=7031833",
+   "src": "media/mv/sc8/11-2-2.mp4?v=7503444",
    "poster": "media/mv/sc8/11-2-2_poster.jpg",
    "srt": "media/mv/sc8/11-2-2.srt",
-   "dur": 144.24,
+   "dur": 159.24,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.71,
+     "Stage 8 Science."
+    ],
+    [
+     2.69,
+     "Lesson 11.2: Electromagnets."
+    ],
+    [
+     4.41,
+     "In this lesson, you will learn to describe how to make an electromagnet and investigate the factors that change its strength."
+    ],
+    [
+     12.09,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.79,
      "The Danish scientist Hans Christian Ørsted noticed that a compass needle moved whenever he switched on an electric current."
     ],
     [
-     15.22,
+     30.21,
      "Electricity and magnetism interact!"
     ],
     [
-     17.33,
+     32.32,
      "Any wire carrying a current has a magnetic field around it."
     ],
     [
-     24.94,
+     39.93,
      "Wind insulated wire into a coil around an iron nail, and connect it to a cell and a switch."
     ],
     [
-     30.74,
+     45.73,
      "Close the switch: current flows, the coil becomes a magnet, the iron core is magnetised, and it picks up steel paper clips."
     ],
     [
-     38.03,
+     53.02,
      "This is an electromagnet."
     ],
     [
-     40.51,
+     55.5,
      "Open the switch: the current stops, the magnetism disappears, and the clips drop."
     ],
     [
-     45.39,
+     60.38,
      "That's what makes electromagnets so useful: we can switch them on and off."
     ],
     [
-     53.9,
+     68.89,
      "But don't leave the current on too long, as the wire can get hot."
     ],
     [
-     58.96,
+     73.95,
      "How can we make an electromagnet stronger?"
     ],
     [
-     61.48,
+     76.47,
      "First, add more turns to the coil."
     ],
     [
-     63.51,
+     78.5,
      "Each turn adds to the overall magnetic field."
     ],
     [
-     67.2,
+     82.19,
      "Second, increase the current flowing through the coil, for example by adding more cells."
     ],
     [
-     72.44,
+     87.43,
      "The bigger the current, the stronger the field."
     ],
     [
-     76.23,
+     91.22,
      "Third, use an iron or steel core, which concentrates the magnetic field lines."
     ],
     [
-     81.24,
+     96.23,
      "To test a factor fairly,"
     ],
     [
-     86.83,
+     101.82,
      "change only one at a time: for example, count the paper clips picked up with 10, 20 and 30 turns, keeping the current and core the same."
     ],
     [
-     100.04,
+     115.03,
      "A class makes an electromagnet with an iron nail, using the same cell each time."
     ],
     [
-     104.76,
+     119.75,
      "They count how many paper clips it picks up with different numbers of turns."
     ],
     [
-     113.29,
+     128.28,
      "With 10 turns it picks up 3 clips."
     ],
     [
-     115.81,
+     130.8,
      "With 20 turns it picks up 6, and with 30 turns, 9."
     ],
     [
-     120.5,
+     135.49,
      "The points rise in an almost straight line: more turns, more paper clips."
     ],
     [
-     128.86,
+     143.85,
      "Pause and decide: what is the independent variable, and how many clips would you expect with 60 turns?"
     ]
    ],
    "times": {
-    "s8u11v2k1": 23.44,
-    "s8u11v2k2": 52.4,
-    "s8u11v2k3": 85.33,
-    "s8u11v2k4": 97.69,
-    "s8u11v2k5": 111.79,
-    "s8u11v2k6": 127.36,
-    "s8u11v2k7": 137.81
+    "s8u11v2k1": 38.43,
+    "s8u11v2k2": 67.39,
+    "s8u11v2k3": 100.32,
+    "s8u11v2k4": 112.68,
+    "s8u11v2k5": 126.78,
+    "s8u11v2k6": 142.35,
+    "s8u11v2k7": 152.8
    },
    "chapters": [
     [
-     7.55,
+     22.54,
      "Electromagnets"
     ],
     [
-     58.71,
+     73.7,
      "Making it stronger"
     ],
     [
-     99.79,
+     114.78,
      "Real data: turns and paper clips"
     ]
    ],
    "rev": {
-    "s8u11v2k1": 7.55,
-    "s8u11v2k2": 7.55,
-    "s8u11v2k3": 58.71,
-    "s8u11v2k4": 58.71,
-    "s8u11v2k5": 99.79,
-    "s8u11v2k6": 99.79,
-    "s8u11v2k7": 99.79
+    "s8u11v2k1": 22.54,
+    "s8u11v2k2": 22.54,
+    "s8u11v2k3": 73.7,
+    "s8u11v2k4": 73.7,
+    "s8u11v2k5": 114.78,
+    "s8u11v2k6": 114.78,
+    "s8u11v2k7": 114.78
    },
    "up": true,
    "burned": true,
    "oldvoice": true
   },
   "11.3": {
-   "src": "media/mv/sc8/11-3-2.mp4?v=7675759",
+   "src": "media/mv/sc8/11-3-2.mp4?v=8119959",
    "poster": "media/mv/sc8/11-3-2_poster.jpg",
    "srt": "media/mv/sc8/11-3-2.srt",
-   "dur": 181.48,
+   "dur": 195.28,
    "captions": [
     [
-     7.8,
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.71,
+     "Stage 8 Science."
+    ],
+    [
+     2.69,
+     "Lesson 11.3: Uses of electromagnets."
+    ],
+    [
+     4.9,
+     "In this lesson, you will learn to describe uses of electromagnets in homes, industry and medicine."
+    ],
+    [
+     10.92,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     21.63,
      "Electromagnets are everywhere."
     ],
     [
-     9.6,
+     23.43,
      "A loudspeaker has a coil behind its cone: changing current makes a changing magnetic field that moves the cone, making sound."
     ],
     [
-     17.1,
+     30.92,
      "Electric bells, motors in blenders and fans, and computer hard drives all use electromagnets."
     ],
     [
-     26.72,
+     40.55,
      "In industry, giant electromagnets on cranes lift scrap iron and steel, then switch off to drop it."
     ],
     [
-     32.66,
+     46.48,
      "Recycling plants use them to pull magnetic metals out of mixed waste."
     ],
     [
-     36.83,
+     50.66,
      "Power station generators use spinning electromagnets to produce electricity."
     ],
     [
-     45.48,
+     59.31,
      "In hospitals, MRI scanners use a huge magnet to line up hydrogen atoms in your body."
     ],
     [
-     50.39,
+     64.22,
      "Radio waves knock them out of line; as they flip back, they release energy, which the scanner uses to build detailed pictures inside you."
     ],
     [
-     63.29,
+     77.11,
      "Electromagnets are hidden inside many everyday things."
     ],
     [
-     66.77,
+     80.6,
      "Here are four of them."
     ],
     [
-     68.19,
+     82.02,
      "In an electric doorbell, pressing the button switches on an electromagnet."
     ],
     [
-     72.96,
+     86.79,
      "It pulls a metal striker onto the bell, and the bell rings."
     ],
     [
-     77.77,
+     91.59,
      "Some security doors are held shut by an electromagnet."
     ],
     [
-     80.99,
+     94.81,
      "When a card is accepted, the current is switched off and the door opens."
     ],
     [
-     86.28,
+     100.1,
      "In speakers and headphones, a changing current in a coil makes a changing magnetic field, which moves a cone and makes sound."
     ],
     [
-     94.65,
+     108.48,
      "At recycling centres, an electromagnet lifts steel cans out of mixed rubbish, leaving the aluminium cans behind."
     ],
     [
-     105.42,
+     119.25,
      "All of these work because an electromagnet can be switched on and off, and its strength can be controlled."
     ],
     [
-     111.62,
+     125.45,
      "Pause and think of one more device that might use one."
     ],
     [
-     119.68,
+     133.51,
      "Now it is your turn to shine!"
     ],
     [
-     121.37,
+     135.19,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     126.03,
+     139.85,
      "Question 1: What happens when two North poles are brought together?"
     ],
     [
-     130.11,
+     143.94,
      "Pause the video now."
     ],
     [
-     135.33,
+     149.16,
      "Answer: They repel."
     ],
     [
-     137.87,
+     151.7,
      "Question 2: Name three magnetic materials."
     ],
     [
-     140.55,
+     154.38,
      "Pause the video now."
     ],
     [
-     145.82,
+     159.65,
      "Answer: Iron, nickel and cobalt (also steel)."
     ],
     [
-     149.44,
+     163.26,
      "Question 3: Give two ways to make an electromagnet stronger."
     ],
     [
-     153.06,
+     166.89,
      "Pause the video now."
     ],
     [
-     158.32,
+     172.15,
      "Answer: More turns, more current, or an iron core."
     ],
     [
-     162.16,
+     175.98,
      "Question 4: Why are electromagnets used in scrapyards instead of permanent magnets?"
     ],
     [
-     167.31,
+     181.14,
      "Pause the video now."
     ],
     [
-     172.6,
+     186.43,
      "Answer: They can be switched off to drop the metal."
     ]
    ],
    "times": {
-    "s8u11v3k1": 25.22,
-    "s8u11v3k2": 43.99,
-    "s8u11v3k3": 60.94,
-    "s8u11v3k4": 103.92,
-    "s8u11v3k5": 117.33,
-    "s8u11v3k6": 156.82,
-    "s8u11v3k7": 171.1
+    "s8u11v3k1": 39.05,
+    "s8u11v3k2": 57.81,
+    "s8u11v3k3": 74.76,
+    "s8u11v3k4": 117.75,
+    "s8u11v3k5": 131.16,
+    "s8u11v3k6": 170.65,
+    "s8u11v3k7": 184.93
    },
    "chapters": [
     [
-     7.55,
+     21.38,
      "Electromagnets everywhere"
     ],
     [
-     63.04,
+     76.86,
      "Four everyday electromagnets"
     ],
     [
-     119.43,
+     133.26,
      "Your turn to shine"
     ]
    ],
    "rev": {
-    "s8u11v3k1": 7.55,
-    "s8u11v3k2": 7.55,
-    "s8u11v3k3": 7.55,
-    "s8u11v3k4": 63.04,
-    "s8u11v3k5": 63.04,
-    "s8u11v3k6": 119.43,
-    "s8u11v3k7": 119.43
+    "s8u11v3k1": 21.38,
+    "s8u11v3k2": 21.38,
+    "s8u11v3k3": 21.38,
+    "s8u11v3k4": 76.86,
+    "s8u11v3k5": 76.86,
+    "s8u11v3k6": 133.26,
+    "s8u11v3k7": 133.26
    },
    "up": true,
    "burned": true,
