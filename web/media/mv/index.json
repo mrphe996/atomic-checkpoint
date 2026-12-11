@@ -412461,343 +412461,259 @@
    "oldvoice": true
   },
   "13.2": {
-   "src": "media/mv/sc8/13-2.mp4?v=9771376",
-   "poster": "media/mv/sc8/13-2_poster.jpg",
-   "srt": "media/mv/sc8/13-2.srt",
-   "dur": 267.03,
+   "src": "media/mv/sc8/13-2-2.mp4?v=10940590",
+   "poster": "media/mv/sc8/13-2-2_poster.jpg",
+   "srt": "media/mv/sc8/13-2-2.srt",
+   "dur": 278.36,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.69,
-     "Stage 8 Science."
-    ],
-    [
-     2.67,
-     "Lesson 13.2: Earth's climate cycles and climate change."
-    ],
-    [
-     6.01,
-     "In this lesson, you will learn to describe the long-term cycle of ice ages and warm periods and the evidence for it."
-    ],
-    [
-     13.06,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     23.36,
+     7.8,
      "Earth's climate has never stayed the same."
     ],
     [
-     26.0,
-     "Over the last 500 thousand years,"
+     10.62,
+     "Over the last 500 thousand years, the average temperature has cycled between about 4.5 and 12 degrees Celsius."
     ],
     [
-     28.08,
-     "the average temperature has cycled between about 4.5 and 12 degrees Celsius."
+     19.01,
+     "Cold periods are called ice ages; there have been five major ones, and we're in the fifth."
     ],
     [
-     32.87,
-     "Cold periods are called ice ages; there have been five major ones,"
+     28.16,
+     "Within an ice age, there are colder glacials, when glaciers spread, the climate is drier and sea levels fall, and warmer interglacials, when ice melts and sea levels rise."
     ],
     [
-     37.02,
-     "and we're in the fifth."
-    ],
-    [
-     39.13,
-     "Within an ice age, there are colder glacials, when glaciers spread,"
-    ],
-    [
-     44.1,
-     "the climate is drier and sea levels fall, and warmer interglacials,"
-    ],
-    [
-     48.34,
-     "when ice melts and sea levels rise."
-    ],
-    [
-     50.56,
+     39.41,
      "Each can last tens of thousands of years."
     ],
     [
-     53.81,
+     46.16,
      "How do we know?"
     ],
     [
-     55.49,
+     46.95,
      "Glacial erratics are rocks carried far from home by glaciers."
     ],
     [
-     59.36,
+     50.19,
      "Moraines are piles of rock left by melting glaciers."
     ],
     [
-     62.66,
-     "Ice cores, ocean sediments with microfossils,"
+     52.95,
+     "Ice cores, ocean sediments with microfossils, tree rings and fossils all record past climates."
     ],
     [
-     65.52,
-     "tree rings and fossils all record past climates."
+     62.83,
+     "Since 1958, scientists have measured carbon dioxide in the air at an observatory on the Mauna Loa volcano in Hawaii, far from cities and factories."
     ],
     [
-     69.23,
-     "Since 1958, scientists have measured carbon dioxide in the air"
-    ],
-    [
-     73.79,
-     "at an observatory on the Mauna Loa volcano in Hawaii,"
-    ],
-    [
-     77.17,
-     "far from cities and factories."
-    ],
-    [
-     79.74,
+     73.27,
      "In 1960 there were about 317 parts per million."
     ],
     [
-     83.54,
+     77.53,
      "By 1990 there were about 354."
     ],
     [
-     86.11,
-     "By 2020 the level had reached about 414 parts per million,"
+     81.17,
+     "By 2020 the level had reached about 414 parts per million, and it is rising faster than in the 1960s."
     ],
     [
-     90.58,
-     "and it is rising faster than in the 1960s."
+     89.92,
+     "Pause and decide: by how much did carbon dioxide rise between 1960 and 2020, and what is the main cause?"
     ],
     [
-     93.95,
-     "Pause and decide: by how much did carbon dioxide rise between 1960 and 2020,"
-    ],
-    [
-     99.57,
-     "and what is the main cause?"
-    ],
-    [
-     101.95,
+     102.27,
      "Two identical jars stand under the same lamp, each with a thermometer inside."
     ],
     [
-     107.46,
+     106.81,
      "One jar is open; the other has a clear lid."
     ],
     [
-     110.2,
+     109.34,
      "Predict: which jar will warm up more?"
     ],
     [
-     112.56,
+     111.52,
      "Pause and decide."
     ],
     [
-     114.31,
-     "Watch. After ten minutes,"
+     116.57,
+     "Watch."
     ],
     [
-     116.68,
-     "the open jar is at 24 degrees Celsius and"
+     116.96,
+     "After ten minutes, the open jar is at 24 degrees Celsius and the jar with a lid is at 27."
     ],
     [
-     119.36,
-     "the jar with a lid is at 27."
+     123.73,
+     "After twenty minutes, the open jar is at 26 degrees, but the jar with a lid has reached 33."
     ],
     [
-     121.84,
-     "After twenty minutes, the open jar is at 26 degrees,"
-    ],
-    [
-     125.94,
-     "but the jar with a lid has reached 33."
-    ],
-    [
-     129.05,
+     130.53,
      "Explain what you saw."
     ],
     [
-     131.11,
+     131.79,
      "Light passes through the clear lid and warms the inside of the jar."
     ],
     [
-     135.33,
+     135.8,
      "The lid stops the warm air escaping, so heat builds up."
     ],
     [
-     138.79,
-     "Greenhouse gases in the atmosphere act in a similar way:"
+     140.08,
+     "Greenhouse gases in the atmosphere act in a similar way: they let sunlight in but trap some of the heat that Earth gives off, keeping it warmer."
     ],
     [
-     142.31,
-     "they let sunlight in but trap some of the heat that Earth gives off,"
+     147.9,
+     "Pause and explain it in your own words."
     ],
     [
-     146.59,
-     "keeping it warmer. Pause and explain it in your own words."
-    ],
-    [
-     150.91,
+     154.92,
      "Earth's early atmosphere was mostly carbon dioxide, released by volcanoes."
     ],
     [
-     156.17,
-     "Over time, carbon dioxide dissolved in the oceans and was used by photosynthesis,"
+     159.4,
+     "Over time, carbon dioxide dissolved in the oceans and was used by photosynthesis, so oxygen increased."
     ],
     [
-     161.26,
-     "so oxygen increased. Changes in the atmosphere change the climate."
+     165.56,
+     "Changes in the atmosphere change the climate."
     ],
     [
-     166.07,
+     169.28,
      "A greenhouse traps the Sun's heat to keep plants warm."
     ],
     [
-     170.22,
+     172.51,
      "Earth's atmosphere works in a similar way."
     ],
     [
-     172.87,
-     "Greenhouse gases like carbon dioxide and methane trap heat that would otherwise escape to space,"
+     175.02,
+     "Greenhouse gases like carbon dioxide and methane trap heat that would otherwise escape to space, keeping Earth warm enough for life."
     ],
     [
-     178.93,
-     "keeping Earth warm enough for life."
+     186.95,
+     "Since the industrial revolution, burning fossil fuels and cutting down forests have increased carbon dioxide."
     ],
     [
-     181.81,
-     "Since the industrial revolution,"
-    ],
-    [
-     184.57,
-     "burning fossil fuels and cutting down forests have increased carbon dioxide."
-    ],
-    [
-     189.38,
+     193.66,
      "Farm animals release methane."
     ],
     [
-     191.21,
-     "More greenhouse gases trap more heat: this is global warming, causing melting ice,"
+     196.44,
+     "More greenhouse gases trap more heat: this is global warming, causing melting ice, floods and droughts."
     ],
     [
-     196.4,
-     "floods and droughts."
-    ],
-    [
-     198.33,
+     203.05,
      "These long-term changes are called climate change."
     ],
     [
-     202.26,
-     "Reducing the greenhouse gases we release can help"
+     206.26,
+     "Reducing the greenhouse gases we release can help protect the Earth from its most extreme effects."
     ],
     [
-     205.38,
-     "protect the Earth from its most extreme effects."
-    ],
-    [
-     209.1,
+     214.4,
      "Now it is your turn to shine!"
     ],
     [
-     211.58,
+     216.07,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     216.3,
+     220.7,
      "Question 1: What is the difference between weather and climate?"
     ],
     [
-     221.13,
+     224.6,
      "Pause the video now."
     ],
     [
-     223.08,
+     229.84,
      "Answer: Weather is day to day; climate is the average over decades."
     ],
     [
-     228.83,
+     234.75,
      "Question 2: Name the four main factors that affect climate."
     ],
     [
-     233.41,
+     238.38,
      "Pause the video now."
     ],
     [
-     235.37,
+     243.61,
      "Answer: Latitude, altitude, relief and water mass."
     ],
     [
-     240.09,
+     247.61,
      "Question 3: Give one piece of evidence for Earth's climate cycles."
     ],
     [
-     245.1,
+     251.53,
      "Pause the video now."
     ],
     [
-     247.06,
+     256.72,
      "Answer: Glacial erratics, moraines, ice cores, sediments or tree rings."
     ],
     [
-     253.05,
+     261.92,
      "Question 4: What causes global warming?"
     ],
     [
-     256.38,
+     264.31,
      "Pause the video now."
     ],
     [
-     258.37,
+     269.54,
      "Answer: More greenhouse gases trapping more heat."
     ]
    ],
    "times": {
-    "s8u13v2k1": 38.76,
-    "s8u13v2k2": 53.66,
-    "s8u13v2k3": 68.86,
-    "s8u13v2k4": 101.56,
-    "s8u13v2k5": 113.96,
-    "s8u13v2k6": 150.56,
-    "s8u13v2k7": 181.46
+    "s8u13v2k1": 26.66,
+    "s8u13v2k2": 44.66,
+    "s8u13v2k3": 60.48,
+    "s8u13v2k4": 99.92,
+    "s8u13v2k5": 115.07,
+    "s8u13v2k6": 152.57,
+    "s8u13v2k7": 185.45
    },
    "chapters": [
     [
-     23.36,
-     "Ice ages and warm periods"
+     7.55,
+     "Climate cycles"
     ],
     [
-     69.23,
-     "Real data: carbon dioxide in the air at Mauna Loa, Hawaii"
+     62.58,
+     "Real data: Mauna Loa"
     ],
     [
-     101.95,
-     "Predict, watch, explain: a model greenhouse"
+     102.02,
+     "Predict, watch, explain: two jars"
     ],
     [
-     150.91,
+     154.67,
      "The greenhouse effect"
     ],
     [
-     209.1,
-     "Quick quiz"
+     214.15,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s8u13v2k1": 23.363,
-    "s8u13v2k2": 23.363,
-    "s8u13v2k3": 23.363,
-    "s8u13v2k4": 69.233,
-    "s8u13v2k5": 101.953,
-    "s8u13v2k6": 101.953,
-    "s8u13v2k7": 150.913
+    "s8u13v2k1": 7.55,
+    "s8u13v2k2": 7.55,
+    "s8u13v2k3": 7.55,
+    "s8u13v2k4": 62.58,
+    "s8u13v2k5": 102.02,
+    "s8u13v2k6": 102.02,
+    "s8u13v2k7": 154.67
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "14.1": {
    "src": "media/mv/sc8/14-1.mp4?v=15506648",
@@ -413027,303 +412943,215 @@
    "reframed": true
   },
   "13.1": {
-   "src": "media/mv/sc8/13-1.mp4?v=10033927",
-   "poster": "media/mv/sc8/13-1_poster.jpg",
-   "srt": "media/mv/sc8/13-1.srt",
-   "dur": 234.73,
+   "src": "media/mv/sc8/13-1-2.mp4?v=9902821",
+   "poster": "media/mv/sc8/13-1-2_poster.jpg",
+   "srt": "media/mv/sc8/13-1-2.srt",
+   "dur": 237.72,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.71,
-     "Stage 8 Science."
-    ],
-    [
-     2.69,
-     "Lesson 13.1: Climate and weather."
-    ],
-    [
-     4.72,
-     "In this lesson, you will learn to distinguish weather from climate and describe how weather is measured and forecast."
-    ],
-    [
-     11.91,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.31,
+     7.8,
      "Welcome to Unit 13: Weather and Climate."
     ],
     [
-     26.17,
+     10.53,
      "Twenty thousand years ago, ice covered about a quarter of the Earth."
     ],
     [
-     31.02,
+     16.18,
      "Ice cores drilled from ancient ice show that Earth has warmed and cooled naturally."
     ],
     [
-     36.06,
-     "But today it's warming very quickly,"
+     21.05,
+     "But today it's warming very quickly, and the evidence shows that humans are the cause."
     ],
     [
-     38.24,
-     "and the evidence shows that humans are the cause."
-    ],
-    [
-     41.88,
+     27.95,
      "Weather is the temporary state of the atmosphere in a specific area."
     ],
     [
-     46.61,
+     31.92,
      "It includes temperature, wind, cloud cover, and precipitation: rain, snow, sleet or hail."
     ],
     [
-     52.03,
+     37.12,
      "It can change from day to day."
     ],
     [
-     54.5,
+     42.93,
      "Meteorologists forecast the weather using data from satellites, weather stations, balloons and buoys."
     ],
     [
-     61.35,
-     "Their tools include a thermometer, a rain gauge, a hygrometer for humidity,"
+     48.98,
+     "Their tools include a thermometer, a rain gauge, a hygrometer for humidity, a wind vane and an anemometer for wind speed."
     ],
     [
-     65.89,
-     "a wind vane and an anemometer for wind speed."
-    ],
-    [
-     69.28,
+     61.14,
      "A very hot day in the cold season is just weather."
     ],
     [
-     72.93,
-     "Climate is the usual weather pattern of a region over a long time,"
+     64.08,
+     "Climate is the usual weather pattern of a region over a long time, based on averages of readings taken over several decades."
     ],
     [
-     76.95,
-     "based on averages of readings taken over several decades."
-    ],
-    [
-     81.08,
+     72.36,
      "Earth is divided into climate zones, areas with a similar climate."
     ],
     [
-     85.81,
-     "They're arranged in bands depending on how far they are from the equator:"
+     76.3,
+     "They're arranged in bands depending on how far they are from the equator: equatorial, sub-equatorial, tropical, sub-tropical, temperate, sub-polar and polar."
     ],
     [
-     90.23,
-     "equatorial, sub-equatorial, tropical, sub-tropical, temperate, sub-polar and polar."
-    ],
-    [
-     95.91,
+     86.66,
      "Equatorial regions are warm all year with lots of rain."
     ],
     [
-     99.98,
+     89.96,
      "Tropical regions are clear and warm."
     ],
     [
-     102.17,
+     92.12,
      "Temperate regions have four seasons, with rain all year and snow in winter."
     ],
     [
-     106.73,
+     96.62,
      "Polar regions are freezing, and their snow never melts."
     ],
     [
-     110.73,
-     "A climate graph shows the average temperature for each month,"
+     104.82,
+     "A climate graph shows the average temperature for each month, worked out from readings taken over thirty years."
     ],
     [
-     115.09,
-     "worked out from readings taken over thirty years."
+     111.94,
+     "In this temperate city, January averages 4 degrees Celsius, and July and August average 19."
     ],
     [
-     118.77,
-     "In this temperate city, January averages 4 degrees Celsius,"
+     118.88,
+     "The line rises through spring, peaks in summer and falls through autumn: four clear seasons."
     ],
     [
-     123.18,
-     "and July and August average 19."
+     125.36,
+     "Pause and decide: if one day in January reached 15 degrees, would that change the climate of this city?"
     ],
     [
-     125.76,
-     "The line rises through spring, peaks in summer and falls through autumn:"
-    ],
-    [
-     130.98,
-     "four clear seasons."
-    ],
-    [
-     132.83,
-     "Pause and decide: if one day in January reached 15 degrees,"
-    ],
-    [
-     137.22,
-     "would that change the climate of this city?"
-    ],
-    [
-     140.55,
+     136.56,
      "Two identical torches shine on squared paper from the same distance."
     ],
     [
-     145.3,
+     140.46,
      "One points straight down; the other is tilted at an angle."
     ],
     [
-     148.85,
+     143.79,
      "Predict: which patch of light will be brighter?"
     ],
     [
-     151.72,
+     147.48,
      "Pause and decide."
     ],
     [
-     153.41,
-     "Watch. Both torches are switched on."
+     149.83,
+     "Watch."
     ],
     [
-     157.17,
+     150.23,
+     "Both torches are switched on."
+    ],
+    [
+     152.15,
      "The straight-down torch makes a small, bright patch."
     ],
     [
-     161.1,
+     155.6,
      "The tilted torch spreads the same light over a much larger, dimmer patch."
     ],
     [
-     166.23,
+     161.45,
      "Explain what you saw."
     ],
     [
-     168.25,
-     "The same energy is spread over a bigger area when it arrives at an angle,"
+     162.68,
+     "The same energy is spread over a bigger area when it arrives at an angle, so each square gets less."
     ],
     [
-     172.69,
-     "so each square gets less."
+     169.51,
+     "Near the equator the Sun's rays arrive almost straight down, so places there are hot."
     ],
     [
-     174.21,
-     "Near the equator the Sun's rays arrive almost straight down,"
+     174.31,
+     "Near the poles they arrive at a low angle, so the energy is spread out and it is cold."
     ],
     [
-     177.86,
-     "so places there are hot."
-    ],
-    [
-     179.32,
-     "Near the poles they arrive at a low angle,"
-    ],
-    [
-     181.88,
-     "so the energy is spread out and it is cold."
-    ],
-    [
-     184.49,
+     179.16,
      "Pause and explain it in your own words."
     ],
     [
-     187.51,
-     "Earth is a sphere,"
+     185.41,
+     "Earth is a sphere, so near the equator the Sun's rays hit almost head-on and are concentrated."
     ],
     [
-     189.2,
-     "so near the equator the Sun's rays hit almost head-on and are concentrated."
+     190.89,
+     "Further from the equator, the same rays are spread over a larger area, so the ground heats up less."
     ],
     [
-     193.77,
-     "Further from the equator, the same rays are spread over a larger area,"
-    ],
-    [
-     198.02,
-     "so the ground heats up less."
-    ],
-    [
-     199.73,
+     196.65,
      "The further from the equator, the cooler the climate."
     ],
     [
-     203.61,
-     "Four main factors affect climate: latitude,"
+     203.78,
+     "Four main factors affect climate: latitude, how far a place is from the equator; altitude, how high it is; relief, how flat or mountainous it is; and water mass, whether it's near a large body of water."
     ],
     [
-     206.97,
-     "how far a place is from the equator; altitude, how high it is;"
+     216.4,
+     "Death Valley in the USA holds the record for the hottest temperature ever measured: 56.7 degrees Celsius."
     ],
     [
-     210.75,
-     "relief, how flat or mountainous it is; and water mass,"
-    ],
-    [
-     214.05,
-     "whether it's near a large body of water."
-    ],
-    [
-     217.14,
-     "Death Valley in the USA holds the record for the hottest temperature ever measured:"
-    ],
-    [
-     222.91,
-     "56.7 degrees Celsius. It lies below sea level,"
-    ],
-    [
-     225.7,
-     "surrounded by mountains that trap the hot air rising from the valley."
+     222.9,
+     "It lies below sea level, surrounded by mountains that trap the hot air rising from the valley."
     ]
    ],
    "times": {
-    "s8u13v1k1": 54.14,
-    "s8u13v1k2": 68.94,
-    "s8u13v1k3": 110.54,
-    "s8u13v1k4": 140.24,
-    "s8u13v1k5": 187.14,
-    "s8u13v1k6": 203.24,
-    "s8u13v1k7": 230.04
+    "s8u13v1k1": 41.43,
+    "s8u13v1k2": 58.79,
+    "s8u13v1k3": 102.47,
+    "s8u13v1k4": 134.21,
+    "s8u13v1k5": 183.91,
+    "s8u13v1k6": 202.28,
+    "s8u13v1k7": 231.27
    },
    "chapters": [
     [
-     22.31,
-     "Weather and Climate"
+     7.55,
+     "A warming world"
     ],
     [
-     41.88,
-     "What is weather?"
+     27.7,
+     "Weather"
     ],
     [
-     69.28,
+     60.89,
      "Climate and climate zones"
     ],
     [
-     110.73,
-     "Data: average monthly temperature in a temperate city"
+     104.57,
+     "Real data: a climate graph"
     ],
     [
-     140.55,
-     "Predict, watch, explain: torch beams and latitude"
-    ],
-    [
-     187.51,
-     "What affects climate?"
+     136.31,
+     "Predict, watch, explain: two torches"
     ]
    ],
    "rev": {
-    "s8u13v1k1": 41.879000000000005,
-    "s8u13v1k2": 41.879000000000005,
-    "s8u13v1k3": 69.279,
-    "s8u13v1k4": 110.729,
-    "s8u13v1k5": 140.549,
-    "s8u13v1k6": 187.509,
-    "s8u13v1k7": 187.509
+    "s8u13v1k1": 27.7,
+    "s8u13v1k2": 27.7,
+    "s8u13v1k3": 60.89,
+    "s8u13v1k4": 104.57,
+    "s8u13v1k5": 136.31,
+    "s8u13v1k6": 136.31,
+    "s8u13v1k7": 136.31
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "14.2": {
    "src": "media/mv/sc8/14-2.mp4?v=9382246",

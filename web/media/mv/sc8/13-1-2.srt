@@ -1,0 +1,159 @@
+1
+00:00:07,800 --> 00:00:10,480
+Welcome to Unit 13: Weather and Climate.
+
+2
+00:00:10,530 --> 00:00:16,130
+Twenty thousand years ago, ice covered about a quarter of the Earth.
+
+3
+00:00:16,180 --> 00:00:21,000
+Ice cores drilled from ancient ice show that Earth has warmed and cooled naturally.
+
+4
+00:00:21,050 --> 00:00:27,900
+But today it's warming very quickly, and the evidence shows that humans are the cause.
+
+5
+00:00:27,950 --> 00:00:31,870
+Weather is the temporary state of the atmosphere in a specific area.
+
+6
+00:00:31,920 --> 00:00:37,070
+It includes temperature, wind, cloud cover, and precipitation: rain, snow, sleet or hail.
+
+7
+00:00:37,120 --> 00:00:42,880
+It can change from day to day.
+
+8
+00:00:42,930 --> 00:00:48,930
+Meteorologists forecast the weather using data from satellites, weather stations, balloons and buoys.
+
+9
+00:00:48,980 --> 00:01:01,090
+Their tools include a thermometer, a rain gauge, a hygrometer for humidity, a wind vane and an anemometer for wind speed.
+
+10
+00:01:01,140 --> 00:01:04,030
+A very hot day in the cold season is just weather.
+
+11
+00:01:04,080 --> 00:01:12,310
+Climate is the usual weather pattern of a region over a long time, based on averages of readings taken over several decades.
+
+12
+00:01:12,360 --> 00:01:16,250
+Earth is divided into climate zones, areas with a similar climate.
+
+13
+00:01:16,300 --> 00:01:26,610
+They're arranged in bands depending on how far they are from the equator: equatorial, sub-equatorial, tropical, sub-tropical, temperate, sub-polar and polar.
+
+14
+00:01:26,660 --> 00:01:29,910
+Equatorial regions are warm all year with lots of rain.
+
+15
+00:01:29,960 --> 00:01:32,070
+Tropical regions are clear and warm.
+
+16
+00:01:32,120 --> 00:01:36,570
+Temperate regions have four seasons, with rain all year and snow in winter.
+
+17
+00:01:36,620 --> 00:01:44,770
+Polar regions are freezing, and their snow never melts.
+
+18
+00:01:44,820 --> 00:01:51,890
+A climate graph shows the average temperature for each month, worked out from readings taken over thirty years.
+
+19
+00:01:51,940 --> 00:01:58,830
+In this temperate city, January averages 4 degrees Celsius, and July and August average 19.
+
+20
+00:01:58,880 --> 00:02:05,310
+The line rises through spring, peaks in summer and falls through autumn: four clear seasons.
+
+21
+00:02:05,360 --> 00:02:16,510
+Pause and decide: if one day in January reached 15 degrees, would that change the climate of this city?
+
+22
+00:02:16,560 --> 00:02:20,410
+Two identical torches shine on squared paper from the same distance.
+
+23
+00:02:20,460 --> 00:02:23,740
+One points straight down; the other is tilted at an angle.
+
+24
+00:02:23,790 --> 00:02:27,430
+Predict: which patch of light will be brighter?
+
+25
+00:02:27,480 --> 00:02:29,780
+Pause and decide.
+
+26
+00:02:29,830 --> 00:02:30,180
+Watch.
+
+27
+00:02:30,230 --> 00:02:32,100
+Both torches are switched on.
+
+28
+00:02:32,150 --> 00:02:35,550
+The straight-down torch makes a small, bright patch.
+
+29
+00:02:35,600 --> 00:02:41,400
+The tilted torch spreads the same light over a much larger, dimmer patch.
+
+30
+00:02:41,450 --> 00:02:42,630
+Explain what you saw.
+
+31
+00:02:42,680 --> 00:02:49,460
+The same energy is spread over a bigger area when it arrives at an angle, so each square gets less.
+
+32
+00:02:49,510 --> 00:02:54,260
+Near the equator the Sun's rays arrive almost straight down, so places there are hot.
+
+33
+00:02:54,310 --> 00:02:59,110
+Near the poles they arrive at a low angle, so the energy is spread out and it is cold.
+
+34
+00:02:59,160 --> 00:03:05,360
+Pause and explain it in your own words.
+
+35
+00:03:05,410 --> 00:03:10,840
+Earth is a sphere, so near the equator the Sun's rays hit almost head-on and are concentrated.
+
+36
+00:03:10,890 --> 00:03:16,600
+Further from the equator, the same rays are spread over a larger area, so the ground heats up less.
+
+37
+00:03:16,650 --> 00:03:23,730
+The further from the equator, the cooler the climate.
+
+38
+00:03:23,780 --> 00:03:36,350
+Four main factors affect climate: latitude, how far a place is from the equator; altitude, how high it is; relief, how flat or mountainous it is; and water mass, whether it's near a large body of water.
+
+39
+00:03:36,400 --> 00:03:42,850
+Death Valley in the USA holds the record for the hottest temperature ever measured: 56.7 degrees Celsius.
+
+40
+00:03:42,900 --> 00:03:57,670
+It lies below sea level, surrounded by mountains that trap the hot air rising from the valley.
