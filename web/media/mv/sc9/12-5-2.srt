@@ -1,0 +1,123 @@
+1
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
+
+2
+00:00:01,710 --> 00:00:02,650
+Stage 9 Science.
+
+3
+00:00:02,700 --> 00:00:04,130
+Lesson 12.5: Resistance.
+
+4
+00:00:04,180 --> 00:00:10,670
+In this lesson, you will learn to calculate resistance using resistance equals voltage divided by current.
+
+5
+00:00:10,720 --> 00:00:21,410
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,460 --> 00:00:29,520
+Resistance is how much a component opposes the current, measured in ohms.
+
+7
+00:00:29,570 --> 00:00:34,280
+By Ohm's Law, more voltage gives more current, and more resistance gives less.
+
+8
+00:00:34,330 --> 00:00:38,020
+Resistance equals voltage divided by current.
+
+9
+00:00:38,070 --> 00:00:42,750
+Example: a light bulb runs on 230 volts with a current of 0.5 amps.
+
+10
+00:00:42,800 --> 00:00:50,750
+Resistance equals 230 divided by 0.5, which is 460 ohms.
+
+11
+00:00:50,800 --> 00:00:57,360
+Electric heaters use resistance to turn electrical energy into heat.
+
+12
+00:00:57,410 --> 00:01:04,920
+A student connects a resistor to a variable power supply, with an ammeter in series and a voltmeter in parallel.
+
+13
+00:01:04,970 --> 00:01:07,660
+At 1.5 volts the current is 0.1 amps.
+
+14
+00:01:07,710 --> 00:01:15,580
+At 3 volts it is 0.2 amps, and at 6 volts, 0.4 amps.
+
+15
+00:01:15,630 --> 00:01:22,160
+The points make a straight line through the origin: doubling the voltage doubles the current.
+
+16
+00:01:22,210 --> 00:01:31,960
+Pause and decide: what is the resistance of the resistor, and does it stay the same?
+
+17
+00:01:32,010 --> 00:01:33,630
+Now it is your turn to shine!
+
+18
+00:01:33,680 --> 00:01:38,250
+Pause the video after each question and try to answer it first.
+
+19
+00:01:38,300 --> 00:01:42,590
+Question 1: What instrument measures current, and how is it connected?
+
+20
+00:01:42,640 --> 00:01:47,880
+Pause the video now.
+
+21
+00:01:47,930 --> 00:01:51,240
+Answer: An ammeter, connected in series.
+
+22
+00:01:51,290 --> 00:01:55,930
+Question 2: What happens to the other lamps if one breaks in a series circuit?
+
+23
+00:01:55,980 --> 00:02:01,180
+Pause the video now.
+
+24
+00:02:01,230 --> 00:02:03,840
+Answer: They all go out.
+
+25
+00:02:03,890 --> 00:02:07,250
+Question 3: Four 3-volt cells are connected in series.
+
+26
+00:02:07,300 --> 00:02:08,900
+What is the total voltage?
+
+27
+00:02:08,950 --> 00:02:14,160
+Pause the video now.
+
+28
+00:02:14,210 --> 00:02:16,810
+Answer: 12 volts.
+
+29
+00:02:16,860 --> 00:02:20,760
+Question 4: Calculate the resistance: 12 volts and 2 amps.
+
+30
+00:02:20,810 --> 00:02:26,170
+Pause the video now.
+
+31
+00:02:26,220 --> 00:02:33,590
+Answer: 6 ohms.

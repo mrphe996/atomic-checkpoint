@@ -1,0 +1,51 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 9 Science.
+
+3
+00:00:02,680 --> 00:00:05,320
+Lesson 12.4: Electrical cells and batteries.
+
+4
+00:00:05,370 --> 00:00:11,380
+In this lesson, you will learn to explain the effect of connecting cells in series and in parallel.
+
+5
+00:00:11,430 --> 00:00:22,040
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,090 --> 00:00:23,970
+A cell stores energy in chemicals.
+
+7
+00:00:24,020 --> 00:00:32,380
+In a closed circuit, they react and the energy is transferred by electricity.
+
+8
+00:00:32,430 --> 00:00:34,640
+A battery is two or more cells joined.
+
+9
+00:00:34,690 --> 00:00:42,020
+In the symbol, the longer line is the positive terminal.
+
+10
+00:00:42,070 --> 00:00:52,720
+Connect cells in series, positive to negative, and their voltages add up: four 3-volt cells give 12 volts.
+
+11
+00:00:52,770 --> 00:00:58,860
+The current capacity stays the same.
+
+12
+00:00:58,910 --> 00:01:13,490
+Connect cells in parallel, and the voltage stays the same as one cell, but the capacity increases, so the battery lasts longer.
+
+13
+00:01:13,540 --> 00:01:26,990
+Rechargeable batteries cost more at first, but are cheaper and greener over time.
