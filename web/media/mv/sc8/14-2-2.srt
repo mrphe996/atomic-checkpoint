@@ -1,0 +1,91 @@
+1
+00:00:07,800 --> 00:00:16,510
+A planetary system is one star and all the objects held in orbit around it by gravity: planets, moons, comets, asteroids and tiny bits of ice and rock.
+
+2
+00:00:16,560 --> 00:00:23,640
+Ours is the Solar System, with the Sun at its centre.
+
+3
+00:00:23,690 --> 00:00:26,500
+Eight planets orbit the Sun in elliptical paths.
+
+4
+00:00:26,550 --> 00:00:32,600
+Mercury, Venus, Earth and Mars are rocky planets; Jupiter, Saturn, Uranus and Neptune are gas planets.
+
+5
+00:00:32,650 --> 00:00:39,040
+All except Mercury and Venus have moons.
+
+6
+00:00:39,090 --> 00:00:43,710
+Planets and moons are non-luminous: we see them because they reflect sunlight.
+
+7
+00:00:43,760 --> 00:00:47,480
+That's why stars twinkle but planets shine with a steady light.
+
+8
+00:00:47,530 --> 00:00:54,490
+Astronomers have found over four thousand other stars with planets, called exoplanets.
+
+9
+00:00:54,540 --> 00:01:01,710
+NASA's planetary fact sheet gives the time each planet takes to travel once around the Sun, measured in Earth years.
+
+10
+00:01:01,760 --> 00:01:07,790
+Mercury takes less than a quarter of a year, Earth takes one year, and Mars almost two.
+
+11
+00:01:07,840 --> 00:01:12,490
+But Jupiter takes about 12 years and Saturn nearly 30.
+
+12
+00:01:12,540 --> 00:01:24,570
+Pause and decide: what is the pattern between a planet's distance from the Sun and the time it takes to complete one orbit?
+
+13
+00:01:24,620 --> 00:01:32,200
+About 4.6 billion years ago, the Solar System formed from a nebula: a giant cloud of gas and stellar dust.
+
+14
+00:01:32,250 --> 00:01:39,290
+Gravity pulled it inwards and it began to spin, forming a hot protostar at the centre, which became the Sun.
+
+15
+00:01:39,340 --> 00:01:48,440
+Around it, dust and rock stuck together into protoplanets, which grew into planets.
+
+16
+00:01:48,490 --> 00:01:50,330
+Rocks left over became asteroids.
+
+17
+00:01:50,380 --> 00:02:01,230
+Most orbit between Mars and Jupiter, in the asteroid belt, where Jupiter's strong gravity stopped them forming a planet.
+
+18
+00:02:01,280 --> 00:02:07,680
+Dwarf planets are bigger than asteroids but smaller than planets, and gravity has rounded their shape.
+
+19
+00:02:07,730 --> 00:02:10,790
+Pluto was reclassified as a dwarf planet in 2006.
+
+20
+00:02:10,840 --> 00:02:18,440
+Beyond Neptune lies the Kuiper Belt, full of icy objects.
+
+21
+00:02:18,490 --> 00:02:22,610
+Comets are made of ice, dust and rock and follow very long, thin orbits.
+
+22
+00:02:22,660 --> 00:02:28,110
+Near the Sun, the ice turns to gas, releasing dust that the Sun's radiation pushes into a tail.
+
+23
+00:02:28,160 --> 00:02:39,990
+So a comet's tail always points away from the Sun.
