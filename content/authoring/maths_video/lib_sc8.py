@@ -858,3 +858,375 @@ def mercury():
 
 LIBRARY.update({"levels": levels, "habitats": habitats, "choice_chamber": choice_chamber, "daisy_bars": daisy_bars, "adaptations": adaptations, "seed_vault": seed_vault,
                 "banyan": banyan, "fragments": fragments, "two_jars": two_jars, "mercury": mercury})
+
+
+# ================================================================ Unit 4: atoms
+PROT, NEUT, ELEC = "#E0483E", "#B8BEC9", "#2F6FEB"
+
+
+def nucleus(cx, cy, p, n, r=9):
+    """protons and neutrons packed in a small cluster"""
+    import math
+    out, items = "", ["p"] * p + ["n"] * n
+    for i, kind in enumerate(items):
+        a, rr = i * 2.4, r * 0.9 * math.sqrt(i)
+        x, y = cx + rr * math.cos(a), cy + rr * math.sin(a)
+        out += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{PROT if kind == "p" else NEUT}" stroke="{INK}" stroke-width="2"/>'
+        if kind == "p": out += f'<path d="M{x - 4:.1f} {y:.1f}h8M{x:.1f} {y - 4:.1f}v8" stroke="#fff" stroke-width="2"/>'
+    return out
+
+
+def atom(p, n, shells, name="", cx=200, cy=200, R0=70, dR=55, nr=9):
+    """an atom: nucleus, shells (s1, s2, s3: turn with SPIN) with their electrons; parts nuc, s1…, lab"""
+    import math
+    out = ""
+    for k, ne in enumerate(shells, 1):
+        R = R0 + (k - 1) * dR
+        out += f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{GREY}" stroke-width="3" stroke-dasharray="8 7"/>'
+        out += f'<g data-p="s{k}" data-o="50% 50%"><circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="none"/>' + "".join(
+            f'<circle cx="{cx + R * math.cos(2 * math.pi * j / ne - math.pi / 2):.1f}" cy="{cy + R * math.sin(2 * math.pi * j / ne - math.pi / 2):.1f}" r="10" fill="{ELEC}" stroke="{INK}" stroke-width="2"/>'
+            f'<path d="M{cx + R * math.cos(2 * math.pi * j / ne - math.pi / 2) - 4:.1f} {cy + R * math.sin(2 * math.pi * j / ne - math.pi / 2):.1f}h8" stroke="#fff" stroke-width="2"/>'
+            for j in range(ne)) + '</g>'
+    out += f'<g data-p="nuc">{nucleus(cx, cy, p, n, r=nr)}</g>'
+    if name: out += f'<g data-p="lab">{label(cx, cy + R0 + (len(shells) - 1) * dR + 40, name, size=24)}</g>'
+    return out
+
+
+def helium():
+    """parts nuc, s1 (SPIN), lp, ln, le (labels for proton, neutron, electron)"""
+    out = atom(2, 2, [2], cx=200, cy=190, R0=150, nr=18)
+    out += (f'<g data-p="lp"><circle cx="440" cy="80" r="12" fill="{PROT}" {SW3}/>{label(466, 88, "proton: positive (+)", size=24, anchor="start")}</g>'
+            f'<g data-p="ln"><circle cx="440" cy="150" r="12" fill="{NEUT}" {SW3}/>{label(466, 158, "neutron: no charge", size=22, anchor="start")}</g>'
+            f'<g data-p="le"><circle cx="440" cy="220" r="12" fill="{ELEC}" {SW3}/>{label(466, 228, "electron: negative (−)", size=22, anchor="start")}</g>'
+            f'{label(200, 372, "helium: mostly empty space", size=22)}')
+    return svg(720, 380, out)
+
+
+SPIN_SLOW = [{"transform": "rotate(0deg)"}, {"transform": "rotate(360deg)"}]
+
+
+def bricks():
+    """parts h, he (one-stud and two-stud blocks), city (a small build of many blocks)"""
+    blk = lambda x, y, n, col: f'<g transform="translate({x} {y})"><rect x="0" y="0" width="{n * 40}" height="40" rx="5" fill="{col}" {SW3}/>' + "".join(f'<rect x="{8 + 40 * i}" y="-10" width="24" height="12" rx="3" fill="{col}" {SW3}/>' for i in range(n)) + '</g>'
+    out = (f'<g data-p="h">{blk(60, 120, 1, "#9DC3F2")}{label(80, 200, "hydrogen", size=22)}</g><g data-p="he">{blk(170, 120, 2, YEL)}{label(210, 200, "helium", size=22)}</g>'
+           f'<g data-p="city">' + blk(330, 240, 2, YEL) + blk(410, 240, 1, "#9DC3F2") + blk(450, 240, 3, "#F7B2AC") + blk(350, 190, 3, "#7BC46B") + blk(470, 190, 2, YEL) + blk(380, 140, 2, "#F7B2AC") + blk(460, 140, 1, "#9DC3F2") + blk(400, 90, 2, "#7BC46B")
+           + f'{label(470, 320, "a few kinds build everything", size=22)}</g>')
+    return svg(640, 340, out)
+
+
+def balloon_water():
+    """parts bal (balloon: comes close with NEAR), straight, bent (the water stream), minus"""
+    out = (f'<rect x="60" y="20" width="80" height="40" rx="8" fill="{GREY}" {SW3}/><rect x="88" y="56" width="24" height="20" fill="{GREY}" {SW3}/>'
+           f'<g data-p="straight"><path d="M100 80V330" stroke="#7EC8F2" stroke-width="10" stroke-linecap="round" fill="none"/></g>'
+           f'<g data-p="bent"><path d="M100 80C100 180 120 230 190 330" stroke="#7EC8F2" stroke-width="10" stroke-linecap="round" fill="none"/></g>'
+           f'<g data-p="bal"><g transform="translate(430 190)"><ellipse rx="70" ry="88" fill="{RED}" {SW}/><path d="M0 88l-10 18h20Z" fill="{RED}" {SW3}/><path d="M0 106C10 140-10 160 0 190" fill="none" {SW3}/>'
+           f'<g data-p="minus">' + "".join(f'<path d="M{dx - 9} {dy}h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' for dx, dy in ((-30, -30), (10, -40), (-20, 10), (25, 0), (-5, 40), (30, 40))) + '</g></g></g>'
+           f'{label(40, 362, "thin stream of water", size=21, anchor="start")}')
+    return svg(620, 380, out)
+
+
+NEAR = [{"transform": "translateX(0)"}, {"transform": "translateX(-120px)"}]
+
+
+def charges():
+    """parts r1 r2 (like charges: REPEL apart), a1 a2 (opposite: ATTRACT together)"""
+    ball = lambda x, y, s, col, p: f'<g data-p="{p}"><circle cx="{x}" cy="{y}" r="34" fill="{col}" {SW}/>{label(x, y + 12, s, size=34, fill="#fff")}</g>'
+    out = (label(170, 40, "like charges repel", size=24) + ball(120, 120, "−", ELEC, "r1") + ball(220, 120, "−", ELEC, "r2")
+           + label(470, 40, "opposite charges attract", size=24) + ball(390, 120, "+", PROT, "a1") + ball(550, 120, "−", ELEC, "a2"))
+    return svg(640, 190, out)
+
+
+APART_L, APART_R = [{"transform": "translateX(0)"}, {"transform": "translateX(-60px)"}], [{"transform": "translateX(0)"}, {"transform": "translateX(60px)"}]
+TOG_L, TOG_R = [{"transform": "translateX(0)"}, {"transform": "translateX(38px)"}], [{"transform": "translateX(0)"}, {"transform": "translateX(-38px)"}]
+
+
+def sodium():
+    """parts nuc, s1 s2 s3 (shells), out1 (the single outer electron, leaves with LEAVE), lab"""
+    return svg(640, 420, atom(11, 12, [2, 8, 1], cx=230, cy=210, R0=60, dR=60) + f'{label(520, 120, "sodium: 11 protons", size=24)}{label(520, 160, "2, 8, 1", size=30, fill=ELEC)}')
+
+
+def carbon():
+    """parts nuc, s1 s2"""
+    return svg(640, 380, atom(6, 6, [2, 4], cx=230, cy=190, R0=70, dR=70) + f'{label(520, 120, "carbon: 6 protons", size=24)}{label(520, 160, "2, 4", size=30, fill=ELEC)}{label(520, 200, "needs 4 more", size=22, fill=GREY)}')
+
+
+def hydrogen_pair():
+    """parts a, b (two hydrogen atoms: JOIN them), share (the shared pair), lab"""
+    import math
+    one = lambda cx, p: (f'<g data-p="{p}"><circle cx="{cx}" cy="170" r="80" fill="none" stroke="{GREY}" stroke-width="3" stroke-dasharray="8 7"/>'
+                         f'<circle cx="{cx}" cy="170" r="12" fill="{PROT}" {SW3}/><circle cx="{cx + (60 if p == "a" else -60)}" cy="170" r="10" fill="{ELEC}" stroke="{INK}" stroke-width="2"/></g>')
+    return svg(640, 330, one(170, "a") + one(470, "b") + f'<g data-p="lab">{label(320, 300, "H₂: both shells full", size=24)}</g>')
+
+
+JOIN_A, JOIN_B = [{"transform": "translateX(0)"}, {"transform": "translateX(105px)"}], [{"transform": "translateX(0)"}, {"transform": "translateX(-105px)"}]
+
+
+def isotopes():
+    """parts c12, c14"""
+    return svg(640, 300, f'<g data-p="c12">{nucleus(170, 140, 6, 6, r=14)}{label(170, 250, "carbon-12: 6 neutrons", size=22)}</g>'
+                         f'<g data-p="c14">{nucleus(470, 140, 6, 8, r=14)}{label(470, 250, "carbon-14: 8 neutrons", size=22)}</g>')
+
+
+def models():
+    """parts m1–m5 (Dalton 1803, Thomson 1904, Rutherford 1911, Bohr 1913, Schrödinger 1926)"""
+    import math, random
+    rnd = random.Random(2)
+    pics = [f'<circle r="40" fill="#9AA3B2" {SW}/>',
+            f'<circle r="40" fill="#F7B2AC" {SW}/>' + "".join(f'<circle cx="{rnd.randint(-26, 26)}" cy="{rnd.randint(-26, 26)}" r="7" fill="{ELEC}" stroke="{INK}" stroke-width="2"/>' for _ in range(7)),
+            f'<ellipse rx="44" ry="18" fill="none" stroke="{GREY}" stroke-width="3"/><ellipse rx="18" ry="44" fill="none" stroke="{GREY}" stroke-width="3"/><circle r="7" fill="{PROT}"/><circle cx="44" r="6" fill="{ELEC}"/><circle cy="-44" r="6" fill="{ELEC}"/>',
+            f'<circle r="24" fill="none" stroke="{GREY}" stroke-width="3"/><circle r="44" fill="none" stroke="{GREY}" stroke-width="3"/><circle r="7" fill="{PROT}"/><circle cx="24" r="6" fill="{ELEC}"/><circle cx="-44" r="6" fill="{ELEC}"/>',
+            f'<circle r="44" fill="{ELEC}" opacity=".18"/><circle r="28" fill="{ELEC}" opacity=".22"/><circle r="7" fill="{PROT}"/>']
+    names = [("Dalton", "1803", "solid ball"), ("Thomson", "1904", "plum pudding"), ("Rutherford", "1911", "nucleus"), ("Bohr", "1913", "shells"), ("Schrödinger", "1926", "electron cloud")]
+    out = f'<path d="M30 230H700" stroke="{INK}" stroke-width="4"/>'
+    for i, ((n, y, idea), pic) in enumerate(zip(names, pics), 1):
+        x = 75 + (i - 1) * 145
+        out += (f'<g data-p="m{i}"><g transform="translate({x} 120)">{pic}</g><circle cx="{x}" cy="230" r="9" fill="{YEL}" {SW3}/>'
+                f'{label(x, 268, y, size=22)}{label(x, 296, n, size=21)}{label(x, 322, idea, size=18, fill=GREY)}</g>')
+    return svg(730, 340, out)
+
+
+def gold_foil():
+    """parts beam (the alpha beam path), p1 (straight through), p2 p3 (deflected), p4 (bounced back), hits"""
+    out = (f'<rect x="30" y="170" width="70" height="60" rx="8" fill="#5A6478" {SW3}/>{label(10, 262, "alpha source", size=19, anchor="start")}'
+           f'<circle cx="360" cy="200" r="170" fill="none" stroke="{GREEN}" stroke-width="10" opacity=".5"/>{label(360, 395, "screen", size=19, fill=GREEN)}'
+           f'<rect x="352" y="120" width="16" height="160" fill="{YEL}" {SW3}/>{label(360, 108, "gold foil", size=19)}'
+           f'<path data-p="p1" d="M90 200H530" fill="none" stroke="none"/><path data-p="p2" d="M90 200H360L500 110" fill="none" stroke="none"/>'
+           f'<path data-p="p3" d="M90 200H360L470 330" fill="none" stroke="none"/><path data-p="p4" d="M90 210H352L200 140" fill="none" stroke="none"/>')
+    return svg(640, 410, out)
+
+
+LIBRARY.update({"helium": helium, "bricks": bricks, "balloon_water": balloon_water, "charges": charges, "sodium": sodium, "carbon": carbon,
+                "hydrogen_pair": hydrogen_pair, "isotopes": isotopes, "models": models, "gold_foil": gold_foil})
+
+
+# ================================================================ Unit 5: mixtures and solubility
+def matter_tree():
+    """parts n0 (matter), n1 (pure substances), n2 (mixtures), n3 n4 (element, compound), n5 n6 (homogeneous, heterogeneous), lines l1–l6 (DRAW)"""
+    box = lambda p, x, y, w, t, col: f'<g data-p="{p}"><rect x="{x - w / 2}" y="{y - 24}" width="{w}" height="48" rx="24" fill="{col}" {SW3}/>{label(x, y + 8, t, size=22)}</g>'
+    lines = [("l1", 380, 64, 170, 126), ("l2", 380, 64, 580, 126), ("l3", 170, 174, 85, 246), ("l4", 170, 174, 255, 246), ("l5", 580, 174, 485, 246), ("l6", 580, 174, 680, 246)]
+    out = "".join(f'<path data-p="{p}" d="M{a} {b}L{c} {d}" stroke="{GREY}" stroke-width="4" fill="none"/>' for p, a, b, c, d in lines)
+    out += (box("n0", 380, 40, 150, "matter", "#fff") + box("n1", 170, 150, 230, "pure substances", "#CFE2FA") + box("n2", 580, 150, 160, "mixtures", "#FFE2B8")
+            + box("n3", 85, 270, 160, "elements", "#E4ECF7") + box("n4", 255, 270, 170, "compounds", "#E4ECF7")
+            + box("n5", 485, 270, 180, "homogeneous", "#FFF1DD") + box("n6", 680, 270, 180, "heterogeneous", "#FFF1DD"))
+    return svg(780, 300, out)
+
+
+def two_beakers_mix():
+    """parts hetero (oil on water, layers you can see), homo (salt water, one even liquid), lh, lo (labels)"""
+    beaker = lambda x: f'<path d="M{x - 90} 60V300C{x - 90} 320 {x + 90} 320 {x + 90} 300V60" fill="none" {SW}/>'
+    out = (f'<g data-p="hetero"><path d="M72 170H248V300C248 316 72 316 72 300Z" fill="#9DD3F0"/><rect x="72" y="130" width="176" height="40" fill="#F7D046"/>'
+           + "".join(f'<circle cx="{90 + i * 30}" cy="{220 + (i % 2) * 40}" r="7" fill="#8B5A3C"/>' for i in range(5)) + f'{beaker(160)}{label(160, 350, "heterogeneous", size=24)}{label(160, 378, "oil, soil and water", size=19, fill=GREY)}</g>'
+           f'<g data-p="homo"><path d="M392 120H568V300C568 316 392 316 392 300Z" fill="#B9E0F2"/>{beaker(480)}{label(480, 350, "homogeneous", size=24)}{label(480, 378, "salt water, air, steel", size=19, fill=GREY)}</g>')
+    return svg(640, 400, out)
+
+
+def dissolve():
+    """parts cube (the sugar cube: MELT), dots (solute particles spread in the water: SHOW), ls, lv (solute, solvent labels)"""
+    import random
+    r = random.Random(7)
+    out = (f'<path d="M180 120H460V330C460 350 180 350 180 330Z" fill="#CFEAF6"/><path d="M180 60V330C180 350 460 350 460 330V60" fill="none" {SW}/>'
+           f'<g data-p="cube" data-o="50% 100%"><rect x="290" y="270" width="60" height="56" rx="6" fill="#fff" {SW3}/></g>'
+           f'<g data-p="dots">' + "".join(f'<circle cx="{r.randint(196, 444)}" cy="{r.randint(140, 320)}" r="6" fill="#fff" stroke="{INK}" stroke-width="2"/>' for _ in range(26)) + '</g>'
+           f'<g data-p="ls"><path d="M470 190H520" stroke="{GREY}" stroke-width="3"/>{label(530, 198, "solute: sugar", size=22, anchor="start")}</g>'
+           f'<g data-p="lv"><path d="M470 280H520" stroke="{GREY}" stroke-width="3"/>{label(530, 288, "solvent: water", size=22, anchor="start")}</g>')
+    return svg(760, 370, out)
+
+
+MELT = [{"transform": "scale(1)", "opacity": 1}, {"transform": "scale(.2)", "opacity": 0}]
+
+
+def purity_bar():
+    """parts cu (the copper part of the bar: GROW from the left), v (the answer)"""
+    out = (f'{label(320, 40, "bronze coin: 75 g", size=26)}<rect x="40" y="80" width="560" height="70" rx="14" fill="#E8D8B0" {SW}/>'
+           f'<g data-p="cu" data-o="0% 50%"><rect x="40" y="80" width="{560 * 62 / 75:.0f}" height="70" rx="14" fill="#C8763A" {SW3}/>{label(40 + 560 * 62 / 75 / 2, 124, "copper 62 g", size=24, fill="#fff")}</g>'
+           f'<g data-p="v"><rect x="120" y="190" width="400" height="56" rx="28" fill="{INK}"/>{label(320, 227, "62 ÷ 75 × 100 ≈ 82.7%", size=26, fill="#fff")}</g>')
+    return svg(640, 270, out)
+
+
+GROWX = [{"transform": "scaleX(0)"}, {"transform": "scaleX(1)"}]
+
+
+def carats():
+    """parts c24, c18 (bars: GROWX), v24, v18"""
+    out = f'{label(320, 36, "percentage of gold", size=24, fill=GREY)}'
+    for i, (k, pct) in enumerate(((24, 99.9), (18, 75))):
+        y = 80 + i * 110
+        out += (f'{label(140, y + 42, f"{k} carat", size=24, anchor="end")}<rect x="155" y="{y}" width="460" height="64" rx="12" fill="#fff" {SW3}/>'
+                f'<g data-p="c{k}" data-o="0% 50%"><rect x="155" y="{y}" width="{460 * pct / 100:.0f}" height="64" rx="12" fill="#F2C230" {SW3}/></g>'
+                f'<g data-p="v{k}">{label(155 + 460 * pct / 100 - 14, y + 42, f"{pct}%", size=26, anchor="end")}</g>')
+    return svg(640, 300, out)
+
+
+def separations():
+    """parts m1–m5 (handpicking, sieving, filtration, evaporation, distillation: SHOW), drip (filtrate path: FLOW), steam (FLOAT)"""
+    panel = lambda i, x, name, art: f'<g data-p="m{i}"><rect x="{x}" y="40" width="148" height="230" rx="16" fill="#fff" {SW3}/>{art}{label(x + 74, 302, name, size=21)}</g>'
+    hand = f'<path d="M30 220h88" {SW3}/>' + "".join(f'<circle cx="{40 + i * 18}" cy="212" r="{6 if i % 2 else 10}" fill="#B9773C"/>' for i in range(5)) + f'<path d="M70 100l14 90M86 100l-6 90" stroke="{GREY}" stroke-width="6" stroke-linecap="round"/>'
+    sieve = f'<path d="M20 130H128L110 170H38Z" fill="none" {SW3}/><path d="M38 150H110" stroke="{GREY}" stroke-dasharray="4 4" stroke-width="3"/>' + "".join(f'<circle cx="{50 + i * 14}" cy="{200 + (i % 3) * 10}" r="4" fill="#B9773C"/>' for i in range(5)) + f'<circle cx="60" cy="122" r="9" fill="#8B5A3C"/><circle cx="92" cy="122" r="9" fill="#8B5A3C"/>'
+    filt = (f'<path d="M24 80H124L80 150V180H68V150Z" fill="#fff" {SW3}/><path d="M34 86H114L74 140Z" fill="#B9773C" opacity=".6"/><path data-p="drip" d="M74 184V236" fill="none" stroke="none"/>'
+            f'<path d="M44 200V250H104V200" fill="#CFEAF6" {SW3}/>')
+    evap = f'<path d="M24 190C24 230 124 230 124 190Z" fill="#CFEAF6" {SW3}/><path d="M40 248h68M60 230v18M88 230v18" {SW3}/><path d="M64 262q10-14 20 0" fill="{ORANGE}"/><g data-p="steam"><path d="M54 170q-8-14 0-28q8-14 0-28M90 170q-8-14 0-28q8-14 0-28" fill="none" stroke="{GREY}" stroke-width="4"/></g>'
+    dist = f'<circle cx="34" cy="190" r="22" fill="#CFEAF6" {SW3}/><path d="M34 168V130L124 150" fill="none" {SW3}/><path d="M60 132L124 146" stroke="#9DC3F2" stroke-width="12"/><path d="M104 196V236H136V196" fill="#E8F6FB" {SW3}/><path d="M28 230q6-12 12 0" fill="{ORANGE}"/>'
+    out = "".join(panel(i, 10 + (i - 1) * 158, n, f'<g transform="translate({10 + (i - 1) * 158} 0)">{a}</g>') for i, (n, a) in enumerate((("handpicking", hand), ("sieving", sieve), ("filtration", filt), ("evaporation", evap), ("distillation", dist)), 1))
+    return svg(800, 320, out)
+
+
+def chromatography():
+    """parts water (soaks up: GROW from the bottom), ink (the black spot), y, r, b (dyes: RISE_Y/R/B), lab"""
+    out = (f'<rect x="180" y="20" width="200" height="330" rx="6" fill="#fff" {SW}/><path d="M180 290H380" stroke="{GREY}" stroke-width="3" stroke-dasharray="8 6"/>'
+           f'<path d="M140 320H420V360H140Z" fill="#9DD3F0" {SW3}/>'
+           f'<g data-p="water" data-o="50% 100%"><rect x="182" y="60" width="196" height="268" fill="#CFEAF6" opacity=".8"/></g>'
+           f'<g data-p="ink"><circle cx="280" cy="290" r="14" fill="#1B2433"/></g>'
+           f'<g data-p="b"><circle cx="280" cy="290" r="13" fill="{BLUE}"/></g><g data-p="r"><circle cx="280" cy="290" r="13" fill="{RED}"/></g><g data-p="y"><circle cx="280" cy="290" r="13" fill="#F2C230"/></g>'
+           f'{label(400, 296, "pencil line", size=19, anchor="start", fill=GREY)}{label(430, 346, "water", size=19, anchor="start", fill=BLUE)}'
+           f'<g data-p="lab">{label(400, 90, "yellow", size=21, anchor="start")}{label(400, 150, "red", size=21, anchor="start")}{label(400, 210, "blue", size=21, anchor="start")}</g>')
+    return svg(560, 380, out)
+
+
+RISE = lambda dy: [{"transform": "translateY(0)"}, {"transform": f"translateY(-{dy}px)"}]
+
+
+def concentration():
+    """parts low, high (beakers with few and many particles)"""
+    import random
+    r = random.Random(3)
+    beak = lambda x, n, p, t: (f'<g data-p="{p}"><path d="M{x - 100} 100H{x + 100}V300C{x + 100} 316 {x - 100} 316 {x - 100} 300Z" fill="#FFF3C4"/><path d="M{x - 100} 60V300C{x - 100} 316 {x + 100} 316 {x + 100} 300V60" fill="none" {SW}/>'
+                               + "".join(f'<circle cx="{r.randint(x - 86, x + 86)}" cy="{r.randint(116, 296)}" r="7" fill="{ORANGE}" stroke="{INK}" stroke-width="2"/>' for _ in range(n)) + f'{label(x, 350, t, size=24)}</g>')
+    return svg(640, 370, beak(160, 6, "low", "lower concentration") + beak(480, 30, "high", "higher concentration"))
+
+
+def saturated():
+    """parts pile (undissolved sugar at the bottom: SHOW), cubes (1 cube at 10 °C, 3 at 40 °C)"""
+    out = (f'<path d="M100 100H380V300C380 316 100 316 100 300Z" fill="#CFEAF6"/><path d="M100 60V300C100 316 380 316 380 300V60" fill="none" {SW}/>'
+           + "".join(f'<circle cx="{120 + (i * 37) % 240}" cy="{130 + (i * 53) % 160}" r="6" fill="#fff" stroke="{INK}" stroke-width="2"/>' for i in range(20))
+           + f'<g data-p="pile"><path d="M150 304C180 270 300 270 330 304Z" fill="#fff" {SW3}/>{label(240, 350, "no more will dissolve: saturated", size=21)}</g>')
+    return svg(480, 370, out)
+
+
+def kno3_curve():
+    """parts curve (DRAW), p20, p60 (the two data points), drop (the 78 g that crystallises: SHOW)"""
+    X = lambda t: 80 + t * 7.5   # 0–70 °C
+    Y = lambda m: 320 - m * 2.2   # 0–120 g
+    out = (f'<path d="M80 30V320H620" fill="none" {SW}/>' + "".join(f'<path d="M{X(t)} 320v8" {SW3}/>{label(X(t), 350, t, size=18)}' for t in (0, 20, 40, 60))
+           + "".join(f'<path d="M72 {Y(m)}h8" {SW3}/>{label(66, Y(m) + 6, m, size=18, anchor="end")}' for m in (0, 40, 80, 120))
+           + f'{label(350, 380, "temperature (°C)", size=20)}<text x="22" y="175" font-size="20" text-anchor="middle" transform="rotate(-90 22 175)">mass dissolved in 100 g water (g)</text>'
+           f'<path data-p="curve" d="M{X(0)} {Y(13)}C{X(20)} {Y(26)} {X(40)} {Y(50)} {X(60)} {Y(110)}" fill="none" stroke="{RED}" stroke-width="6" stroke-linecap="round"/>'
+           f'<g data-p="p20"><circle cx="{X(20)}" cy="{Y(32)}" r="9" fill="{BLUE}" {SW3}/>{label(X(20) + 16, Y(32) + 34, "20 °C: 32 g", size=21, anchor="start")}</g>'
+           f'<g data-p="p60"><circle cx="{X(60)}" cy="{Y(110)}" r="9" fill="{BLUE}" {SW3}/>{label(X(60) - 14, Y(110) - 14, "60 °C: 110 g", size=21, anchor="end")}</g>')
+    return svg(640, 400, out)
+
+
+LIBRARY.update({"matter_tree": matter_tree, "two_beakers_mix": two_beakers_mix, "dissolve": dissolve, "purity_bar": purity_bar, "carats": carats, "separations": separations,
+                "chromatography": chromatography, "concentration": concentration, "saturated": saturated, "kno3_curve": kno3_curve})
+
+
+# ================================================================ Unit 6: chemical reactivity
+METAL = {"K": "#B8BEC9", "Na": "#C9CFDA", "Ca": "#E4E4E4", "Mg": "#D7DEEA", "Zn": "#A9B4C2", "Fe": "#7F8794", "Cu": "#C8763A", "Ag": "#DADFE6", "Au": "#F2C230"}
+
+
+def burner(x, y):
+    return (f'<g transform="translate({x} {y})"><rect x="-18" y="0" width="36" height="70" rx="4" fill="#5A6478" {SW3}/><rect x="-40" y="70" width="80" height="14" rx="4" fill="#5A6478" {SW3}/>'
+            f'<path d="M0-70C18-40 16-10 0 0C-16-10-18-40 0-70Z" fill="#7EB6F2" opacity=".85"/><path d="M0-40C8-24 8-8 0 0C-8-8-8-24 0-40Z" fill="#2F6FEB" opacity=".7"/></g>')
+
+
+def flame_test():
+    """parts g (the dazzling white glow on magnesium), cu (copper's black surface), t1 t2 t3 (result tags)"""
+    out = ""
+    for i, (sym, name) in enumerate((("Mg", "magnesium"), ("Cu", "copper"), ("Au", "gold"))):
+        x = 110 + i * 210
+        out += (burner(x, 220) + f'<rect x="{x - 6}" y="60" width="12" height="110" rx="3" fill="{METAL[sym]}" {SW3}/>'
+                f'<path d="M{x} 60V30" stroke="{GREY}" stroke-width="8" stroke-linecap="round"/>{label(x, 336, name, size=22)}')
+    out += (f'<g data-p="g"><circle cx="110" cy="160" r="46" fill="#fff" opacity=".95"/><circle cx="110" cy="160" r="30" fill="#FFFBE0"/></g>'
+            f'<g data-p="cu"><rect x="314" y="120" width="12" height="50" rx="3" fill="#1B2433"/></g>'
+            f'<g data-p="t1"><rect x="40" y="358" width="140" height="36" rx="18" fill="{INK}"/>{label(110, 383, "burns white", size=18, fill="#fff")}</g>'
+            f'<g data-p="t2"><rect x="250" y="358" width="140" height="36" rx="18" fill="#6B3E26"/>{label(320, 383, "turns black", size=18, fill="#fff")}</g>'
+            f'<g data-p="t3"><rect x="460" y="358" width="140" height="36" rx="18" fill="#B08B00"/>{label(530, 383, "no change", size=18, fill="#fff")}</g>')
+    return svg(640, 410, out)
+
+
+SERIES = [("K", "potassium"), ("Na", "sodium"), ("Ca", "calcium"), ("Mg", "magnesium"), ("Zn", "zinc"), ("Fe", "iron"), ("Cu", "copper"), ("Ag", "silver"), ("Au", "gold")]
+
+
+def series():
+    """parts r1–r9 (each metal: SHOW top down), arrow, lt, lb (most / least reactive)"""
+    out = f'<g data-p="arrow"><path d="M60 40V430" stroke="{RED}" stroke-width="10" stroke-linecap="round"/><path d="M42 410L60 440L78 410" fill="{RED}"/></g>'
+    for i, (sym, name) in enumerate(SERIES, 1):
+        y = 46 + (i - 1) * 46; w = 520 - (i - 1) * 40
+        out += (f'<g data-p="r{i}"><rect x="100" y="{y}" width="{w}" height="38" rx="10" fill="{METAL[sym]}" {SW3}/>'
+                f'{label(120, y + 27, sym, size=22, anchor="start")}{label(170, y + 27, name, size=21, anchor="start")}</g>')
+    out += f'<g data-p="lt">{label(100, 30, "most reactive", size=20, anchor="start", fill=RED)}</g><g data-p="lb">{label(640, 440, "least reactive", size=20, anchor="end", fill=GREY)}</g>'
+    return svg(660, 460, out)
+
+
+def extraction():
+    """parts f (blast furnace), co2 (its carbon dioxide: FLOAT), e (electrolysis cell), bub (oxygen bubbles: FLOW on path po)"""
+    out = (f'<g data-p="f"><path d="M80 320L110 90H210L240 320Z" fill="#8B5A3C" {SW}/><path d="M120 280h80" stroke="{ORANGE}" stroke-width="16"/>{label(160, 350, "blast furnace", size=22)}</g>'
+           f'<g data-p="co2"><rect x="110" y="30" width="110" height="40" rx="20" fill="#D7DEEA" {SW3}/>{label(165, 57, "CO₂", size=22)}</g>'
+           f'<g data-p="e"><rect x="380" y="140" width="200" height="170" rx="10" fill="#FBE3B2" {SW}/><path d="M430 100V260M530 100V260" stroke="{INK}" stroke-width="12"/>'
+           f'<path d="M430 100V60H530V100" fill="none" {SW3}/><rect x="460" y="44" width="40" height="30" rx="6" fill="{YEL}" {SW3}/><path data-p="po" d="M530 250V150" fill="none" stroke="none"/>'
+           f'{label(480, 350, "electrolysis", size=22)}</g>')
+    return svg(640, 370, out)
+
+
+def water_metals():
+    """parts kpath (potassium skates: K_SKATE), k (the potassium lump), cab (calcium's bubbles path), milky (calcium hydroxide), mgb (a few bubbles on magnesium)"""
+    beak = lambda x: f'<path d="M{x - 90} 120H{x + 90}V320C{x + 90} 336 {x - 90} 336 {x - 90} 320Z" fill="#CFEAF6"/><path d="M{x - 90} 80V320C{x - 90} 336 {x + 90} 336 {x + 90} 320V80" fill="none" {SW}/>'
+    out = (beak(110) + f'<g data-p="k"><ellipse cx="60" cy="118" rx="16" ry="9" fill="{METAL["K"]}" {SW3}/><path d="M60 100q8-14 0-24" stroke="{ORANGE}" stroke-width="5" fill="none"/></g>{label(110, 370, "potassium", size=22)}'
+           + beak(320) + f'<g data-p="milky"><path d="M232 200H408V320C408 334 232 334 232 320Z" fill="#fff" opacity=".7"/></g><rect x="306" y="290" width="28" height="22" rx="4" fill="{METAL["Ca"]}" {SW3}/>'
+           f'<path data-p="cab" d="M320 290V124" fill="none" stroke="none"/>{label(320, 370, "calcium", size=22)}'
+           + beak(530) + f'<rect x="490" y="296" width="80" height="12" rx="4" fill="{METAL["Mg"]}" {SW3}/><path data-p="mgb" d="M530 296V124" fill="none" stroke="none"/>{label(530, 370, "magnesium", size=22)}')
+    return svg(640, 390, out)
+
+
+K_SKATE = [{"transform": "translate(0,0)"}, {"transform": "translate(60px,2px)", "offset": 0.25}, {"transform": "translate(20px,-2px)", "offset": 0.5}, {"transform": "translate(90px,1px)", "offset": 0.75}, {"transform": "translate(0,0)"}]
+
+
+def h2_graph():
+    """parts ca (calcium's curve: DRAW), mg (magnesium's line), lca, lmg (labels)"""
+    X = lambda t: 90 + t * 100   # minutes 0–5
+    Y = lambda v: 320 - v * 3    # cm³ 0–90
+    out = (f'<path d="M90 30V320H620" fill="none" {SW}/>' + "".join(f'<path d="M{X(t)} 320v8" {SW3}/>{label(X(t), 350, t, size=18)}' for t in range(6))
+           + "".join(f'<path d="M82 {Y(v)}h8" {SW3}/>{label(76, Y(v) + 6, v, size=18, anchor="end")}' for v in (0, 20, 40, 60, 80))
+           + f'{label(355, 384, "time (minutes)", size=20)}<text x="24" y="175" font-size="20" text-anchor="middle" transform="rotate(-90 24 175)">hydrogen (cm³)</text>'
+           f'<path data-p="ca" d="M{X(0)} {Y(0)}C{X(0.6)} {Y(60)} {X(1.5)} {Y(80)} {X(5)} {Y(80)}" fill="none" stroke="{ORANGE}" stroke-width="6" stroke-linecap="round"/>'
+           f'<path data-p="mg" d="M{X(0)} {Y(0)}L{X(5)} {Y(0.8)}" fill="none" stroke="{BLUE}" stroke-width="6" stroke-linecap="round"/>'
+           f'<g data-p="lca">{label(X(3.2), Y(80) - 16, "calcium: levels off at about 80 cm³", size=20)}</g><g data-p="lmg">{label(X(3.2), Y(0) - 18, "magnesium: less than 1 cm³", size=20, fill=BLUE)}</g>')
+    return svg(640, 400, out)
+
+
+def acid_tubes():
+    """parts b1 b2 (bubble paths for magnesium and zinc: FLOW), l1 l2 l3"""
+    tube = lambda x: f'<path d="M{x - 40} 80V300C{x - 40} 340 {x + 40} 340 {x + 40} 300V80" fill="none" {SW}/><path d="M{x - 38} 150V300C{x - 38} 336 {x + 38} 336 {x + 38} 300V150Z" fill="#E6F2D9"/>'
+    out = ""
+    for i, (x, sym, name, fizz) in enumerate(((140, "Mg", "magnesium", "vigorous fizzing"), (320, "Zn", "zinc", "slow fizzing"), (500, "Cu", "copper", "no reaction")), 1):
+        out += tube(x) + f'<rect x="{x - 20}" y="296" width="40" height="16" rx="4" fill="{METAL[sym]}" {SW3}/><path data-p="b{i}" d="M{x} 294V156" fill="none" stroke="none"/>{label(x, 370, name, size=22)}<g data-p="l{i}">{label(x, 400, fizz, size=18, fill=GREY)}</g>'
+    return svg(640, 420, out)
+
+
+def temp_bars():
+    """parts b1–b4 (GROW), v1–v4"""
+    base, k = 300, 13
+    out = f'<path d="M60 {base}H610" {SW}/>{label(335, 34, "temperature rise (°C)", size=22, fill=GREY)}'
+    for i, (sym, name, v) in enumerate((("Mg", "magnesium", 18), ("Zn", "zinc", 6), ("Fe", "iron", 3), ("Cu", "copper", 0)), 1):
+        x = 90 + (i - 1) * 130; h = max(2, v * k)
+        out += (f'<g data-p="b{i}" data-o="50% 100%"><rect x="{x}" y="{base - h}" width="90" height="{h}" rx="8" fill="{METAL[sym]}" {SW3}/></g>'
+                f'{label(x + 45, base + 32, name, size=21)}<g data-p="v{i}">{label(x + 45, base - h - 12, v, size=28)}</g>')
+    return svg(640, 350, out)
+
+
+def displacement():
+    """parts blue (the blue copper sulfate: FADE_BLUE), coat (brown copper on the zinc: SHOW), l1, l2 (results)"""
+    beak = lambda x: f'<path d="M{x - 100} 80V310C{x - 100} 326 {x + 100} 326 {x + 100} 310V80" fill="none" {SW}/>'
+    out = (f'<path d="M62 130H258V310C258 324 62 324 62 310Z" fill="#E8F2F8"/><g data-p="blue"><path d="M62 130H258V310C258 324 62 324 62 310Z" fill="#3A8FD9" opacity=".8"/></g>'
+           f'<rect x="148" y="50" width="24" height="230" rx="4" fill="{METAL["Zn"]}" {SW3}/><g data-p="coat"><rect x="146" y="140" width="28" height="140" rx="4" fill="#B5652E" stroke="{INK}" stroke-width="2"/></g>'
+           + beak(160) + f'{label(160, 360, "zinc in copper sulfate", size=20)}'
+           f'<path d="M382 130H578V310C578 324 382 324 382 310Z" fill="#F4F7FA"/><rect x="468" y="50" width="24" height="230" rx="4" fill="{METAL["Cu"]}" {SW3}/>'
+           + beak(480) + f'{label(480, 360, "copper in zinc sulfate", size=20)}'
+           f'<g data-p="l1"><rect x="80" y="380" width="160" height="36" rx="18" fill="{GREEN}"/>{label(160, 405, "reaction!", size=19, fill="#fff")}</g>'
+           f'<g data-p="l2"><rect x="380" y="380" width="200" height="36" rx="18" fill="{GREY}"/>{label(480, 405, "nothing happens", size=19, fill="#fff")}</g>')
+    return svg(640, 430, out)
+
+
+FADE_BLUE = [{"opacity": 1}, {"opacity": 0.12}]
+
+LIBRARY.update({"flame_test": flame_test, "series": series, "extraction": extraction, "water_metals": water_metals, "h2_graph": h2_graph, "acid_tubes": acid_tubes,
+                "temp_bars": temp_bars, "displacement": displacement})

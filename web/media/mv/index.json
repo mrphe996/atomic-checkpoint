@@ -409370,1407 +409370,1051 @@
    "oldvoice": true
   },
   "4.1": {
-   "src": "media/mv/sc8/4-1.mp4?v=14560133",
-   "poster": "media/mv/sc8/4-1_poster.jpg",
-   "srt": "media/mv/sc8/4-1.srt",
-   "dur": 303.98,
+   "src": "media/mv/sc8/4-1-2.mp4?v=13528809",
+   "poster": "media/mv/sc8/4-1-2_poster.jpg",
+   "srt": "media/mv/sc8/4-1-2.srt",
+   "dur": 307.28,
    "captions": [
     [
      0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.68,
-     "Stage 8 Science."
-    ],
-    [
-     2.65,
-     "Lesson 4.1: Structure of an atom."
-    ],
-    [
-     4.63,
-     "In this lesson, you will learn to describe the particles in an atom and state the charges of protons, neutrons and electrons."
-    ],
-    [
-     12.16,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.37,
      "Welcome to Unit 4: The Structure of an Atom."
     ],
     [
-     26.52,
+     7.8,
      "Everything in the Universe is made of particles."
     ],
     [
-     30.24,
+     10.39,
      "Atoms are the smallest particles of an element that can exist."
     ],
     [
-     34.1,
+     14.74,
      "The ancient Greeks called them 'atomos', meaning uncuttable."
     ],
     [
-     37.83,
+     18.45,
      "But were they right?"
     ],
     [
-     39.08,
+     19.68,
      "Let's look inside the atom."
     ],
     [
-     41.41,
+     26.25,
      "Think of atoms as plastic building blocks."
     ],
     [
-     44.64,
-     "Each element is made of identical atoms of one type,"
+     28.69,
+     "Each element is made of identical atoms of one type, like one kind of block."
     ],
     [
-     47.89,
-     "like one kind of block."
+     33.12,
+     "A hydrogen atom is like a one-stud block, and helium is like a two-stud block."
     ],
     [
-     49.33,
-     "A hydrogen atom is like a one-stud block,"
-    ],
-    [
-     51.89,
-     "and helium is like a two-stud block."
-    ],
-    [
-     54.8,
+     38.67,
      "Atoms of different elements have different sizes and masses."
     ],
     [
-     59.27,
-     "And just as a few types of block can build houses,"
+     42.6,
+     "And just as a few types of block can build houses, cars and whole cities, a small number of types of atom build everything in the Universe."
     ],
     [
-     62.38,
-     "cars and whole cities,"
+     52.77,
+     "If we could open up a helium atom, we'd find it's mostly empty space, with just three types of particle inside."
     ],
     [
-     63.75,
-     "a small number of types of atom build everything in the Universe."
+     60.12,
+     "At the centre is a tiny nucleus, containing protons, which have a positive charge, and neutrons, which have no charge."
     ],
     [
-     68.45,
-     "If we could open up a helium atom,"
-    ],
-    [
-     71.19,
-     "we'd find it's mostly empty space, with just three types of particle inside."
-    ],
-    [
-     76.63,
-     "At the centre is a tiny nucleus, containing protons,"
-    ],
-    [
-     80.61,
-     "which have a positive charge, and neutrons, which have no charge."
-    ],
-    [
-     84.67,
+     67.09,
      "Protons and neutrons have the same mass."
     ],
     [
-     87.83,
+     70.45,
      "Orbiting the nucleus are electrons, with a negative charge."
     ],
     [
-     92.22,
+     74.32,
      "They're tiny: about 1836 times lighter than a proton!"
     ],
     [
-     95.51,
-     "An atom has equal numbers of protons and electrons,"
+     78.8,
+     "An atom has equal numbers of protons and electrons, so the charges balance and the atom is neutral."
     ],
     [
-     98.67,
-     "so the charges balance and the atom is neutral."
+     89.43,
+     "A balloon is rubbed on dry hair, then held near a thin stream of water from a tap, without touching it."
     ],
     [
-     102.24,
-     "A balloon is rubbed on dry hair,"
+     96.74,
+     "Predict: what will the water do?"
     ],
     [
-     104.85,
-     "then held near a thin stream of water from a tap,"
-    ],
-    [
-     107.93,
-     "without touching it. Predict: what will the water do?"
-    ],
-    [
-     111.26,
+     98.32,
      "Pause and decide."
     ],
     [
-     113.0,
-     "Watch. Rubbing moves electrons from the hair onto the balloon,"
+     103.21,
+     "Watch."
     ],
     [
-     117.67,
-     "giving it a negative charge."
+     103.6,
+     "Rubbing moves electrons from the hair onto the balloon, giving it a negative charge."
     ],
     [
-     120.11,
+     109.15,
      "When the balloon comes close, the stream of water bends towards it."
     ],
     [
-     125.79,
+     114.58,
      "Explain what you saw."
     ],
     [
-     127.82,
+     115.82,
      "The balloon has extra electrons, so it is negatively charged."
     ],
     [
-     131.6,
-     "The positive parts of the water are attracted towards it,"
+     119.44,
+     "The positive parts of the water are attracted towards it, because opposite charges attract."
     ],
     [
-     135.14,
-     "because opposite charges attract."
+     124.83,
+     "This is the same force that holds negative electrons around the positive nucleus in an atom."
     ],
     [
-     137.18,
-     "This is the same force that holds negative"
-    ],
-    [
-     139.79,
-     "electrons around the positive nucleus in an atom."
-    ],
-    [
-     142.83,
+     130.28,
      "Pause and explain it in your own words."
     ],
     [
-     145.92,
+     137.5,
      "Just like magnets, like charges repel and opposite charges attract."
     ],
     [
-     150.64,
+     142.75,
      "In an atom, the positive protons in the nucleus pull on the negative electrons."
     ],
     [
-     155.5,
+     147.26,
      "This pull is the electrostatic force."
     ],
     [
-     157.77,
+     149.38,
      "It acts like an invisible rope, stopping the electrons flying away."
     ],
     [
-     161.89,
+     154.2,
      "Another force, the nuclear force, holds the protons together in the nucleus."
     ],
     [
-     167.23,
-     "Try it! Rub a balloon on your hair,"
+     159.48,
+     "Try it!"
     ],
     [
-     170.15,
-     "and some electrons move from your hair onto the balloon,"
+     159.89,
+     "Rub a balloon on your hair, and some electrons move from your hair onto the balloon, giving it a negative charge."
     ],
     [
-     173.65,
-     "giving it a negative charge."
+     166.47,
+     "Hold it near an empty can lying on its side, and the can rolls towards it!"
     ],
     [
-     175.4,
-     "Hold it near an empty can lying on its side,"
-    ],
-    [
-     178.16,
-     "and the can rolls towards it!"
-    ],
-    [
-     180.63,
+     172.63,
      "The atomic number is the number of protons in the nucleus."
     ],
     [
-     184.91,
+     176.75,
      "It is different for every element."
     ],
     [
-     187.74,
-     "Hydrogen has 1 proton, helium 2, carbon 6, nitrogen 7,"
+     179.16,
+     "Hydrogen has 1 proton, helium 2, carbon 6, nitrogen 7, oxygen 8 and sodium 11."
     ],
     [
-     191.93,
-     "oxygen 8 and sodium 11."
-    ],
-    [
-     194.06,
+     185.7,
      "Pause and decide: a neutral sodium atom has 11 protons."
     ],
     [
-     198.24,
+     189.09,
      "How many electrons does it have, and how are they arranged in shells?"
     ],
     [
-     203.22,
+     197.38,
      "Atoms of different elements have different numbers of protons, neutrons and electrons."
     ],
     [
-     209.17,
+     203.5,
      "Hydrogen has 1 proton and 1 electron."
     ],
     [
-     211.47,
+     206.13,
      "Helium has 2 protons, 2 neutrons and 2 electrons."
     ],
     [
-     215.17,
+     209.62,
      "Carbon has 6 of each, nitrogen 7, and oxygen 8."
     ],
     [
-     218.83,
+     212.96,
      "Electrons move in paths called shells."
     ],
     [
-     221.2,
-     "The first shell holds up to 2 electrons,"
+     216.66,
+     "The first shell holds up to 2 electrons, and the next holds up to 8."
     ],
     [
-     223.69,
-     "and the next holds up to 8."
-    ],
-    [
-     225.36,
+     220.42,
      "So carbon has 2 electrons in its inner shell and 4 in its outer shell."
     ],
     [
-     230.38,
+     225.28,
      "The number of protons is the atomic number."
     ],
     [
-     233.79,
-     "It decides which element an atom is,"
+     227.76,
+     "It decides which element an atom is, and it also tells us the number of electrons."
     ],
     [
-     236.03,
-     "and it also tells us the number of electrons."
+     232.49,
+     "Each element also has its own symbol: carbon is C, but chlorine is Cl, and helium is He."
     ],
     [
-     238.84,
-     "Each element also has its own symbol: carbon is C,"
+     242.46,
+     "Atoms are most stable when their outer shell is full: 2 electrons in the first shell, or 8 in later shells."
     ],
     [
-     241.95,
-     "but chlorine is Cl, and helium is He."
+     249.74,
+     "A hydrogen atom has just 1 electron, so two hydrogen atoms share their electrons, and both get a full shell."
     ],
     [
-     244.91,
-     "Atoms are most stable when their outer shell is full:"
-    ],
-    [
-     248.78,
-     "2 electrons in the first shell, or 8 in later shells."
-    ],
-    [
-     252.05,
-     "A hydrogen atom has just 1 electron,"
-    ],
-    [
-     254.27,
-     "so two hydrogen atoms share their electrons, and both get a full shell."
-    ],
-    [
-     258.65,
+     256.1,
      "Together they form a stable hydrogen molecule, H2."
     ],
     [
-     261.73,
+     260.04,
      "Two nitrogen atoms share electrons in the same way to make N2."
     ],
     [
-     266.22,
-     "Carbon has 4 outer electrons and needs 4 more,"
+     263.98,
+     "Carbon has 4 outer electrons and needs 4 more, so it bonds easily with other carbon atoms and other elements."
     ],
     [
-     269.8,
-     "so it bonds easily with other carbon atoms and other elements."
-    ],
-    [
-     273.62,
+     270.89,
      "That's why carbon is the building block of living things."
     ],
     [
-     277.14,
-     "Carbon atoms can have different numbers of neutrons: carbon-12 has 6,"
+     275.51,
+     "Carbon atoms can have different numbers of neutrons: carbon-12 has 6, but carbon-14 has 8."
     ],
     [
      281.4,
-     "but carbon-14 has 8."
+     "These are called isotopes, and carbon-14 helps scientists find the age of things that were once alive."
     ],
     [
-     282.63,
-     "These are called isotopes,"
-    ],
-    [
-     284.24,
-     "and carbon-14 helps scientists find the age of things that were once alive."
-    ],
-    [
-     289.52,
+     292.13,
      "Sodium has 11 electrons, with just 1 in its outer shell."
     ],
     [
-     293.75,
-     "That electron is held weakly, so sodium loses it easily,"
-    ],
-    [
-     297.26,
-     "which makes sodium very reactive."
+     295.66,
+     "That electron is held weakly, so sodium loses it easily, which makes sodium very reactive."
     ]
    ],
    "times": {
-    "s8u04v1k1": 41.11,
-    "s8u04v1k2": 101.91,
-    "s8u04v1k3": 112.61,
-    "s8u04v1k4": 145.61,
-    "s8u04v1k5": 202.91,
-    "s8u04v1k6": 244.61,
-    "s8u04v1k7": 299.51
+    "s8u04v1k1": 23.9,
+    "s8u04v1k2": 87.08,
+    "s8u04v1k3": 101.71,
+    "s8u04v1k4": 135.15,
+    "s8u04v1k5": 195.88,
+    "s8u04v1k6": 240.11,
+    "s8u04v1k7": 290.63
    },
    "chapters": [
     [
-     22.37,
-     "The Structure of an Atom"
+     7.55,
+     "What is everything made of?"
     ],
     [
-     41.41,
-     "Atoms: the building blocks"
+     26.0,
+     "Atoms are like building blocks"
     ],
     [
-     68.45,
-     "Inside an atom"
+     52.52,
+     "Inside the atom"
     ],
     [
-     102.24,
-     "Predict, watch, explain: a balloon and a stream of water"
+     89.18,
+     "Predict, watch, explain: a charged balloon"
     ],
     [
-     145.92,
-     "What holds electrons in the atom?"
+     137.25,
+     "Forces in the atom"
     ],
     [
-     180.63,
-     "Data: protons in the atoms of six elements"
+     172.38,
+     "Atomic numbers and shells"
     ],
     [
-     203.22,
-     "Atoms of different elements"
-    ],
-    [
-     244.91,
-     "Full outer shells: sharing and losing electrons"
+     242.21,
+     "Full shells, bonds and isotopes"
     ]
    ],
    "rev": {
-    "s8u04v1k1": 22.373,
-    "s8u04v1k2": 68.453,
-    "s8u04v1k3": 102.24300000000001,
-    "s8u04v1k4": 102.24300000000001,
-    "s8u04v1k5": 180.63299999999998,
-    "s8u04v1k6": 203.22299999999998,
-    "s8u04v1k7": 244.91299999999998
+    "s8u04v1k1": 7.55,
+    "s8u04v1k2": 52.52,
+    "s8u04v1k3": 89.18,
+    "s8u04v1k4": 89.18,
+    "s8u04v1k5": 172.38,
+    "s8u04v1k6": 172.38,
+    "s8u04v1k7": 242.21
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "4.2": {
-   "src": "media/mv/sc8/4-2.mp4?v=6424655",
-   "poster": "media/mv/sc8/4-2_poster.jpg",
-   "srt": "media/mv/sc8/4-2.srt",
-   "dur": 189.47,
+   "src": "media/mv/sc8/4-2-2.mp4?v=9582829",
+   "poster": "media/mv/sc8/4-2-2_poster.jpg",
+   "srt": "media/mv/sc8/4-2-2.srt",
+   "dur": 198.16,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
+     7.8,
+     "Atoms are far too small to see without special microscopes, so scientists built models: simplified pictures of how atoms work."
     ],
     [
-     1.68,
-     "Stage 8 Science."
+     16.2,
+     "In 1803, John Dalton imagined atoms as tiny, solid balls, a different one for each element."
     ],
     [
-     2.65,
-     "Lesson 4.2: Development of the atomic model."
+     22.03,
+     "In 1904, J."
     ],
     [
-     5.29,
-     "In this lesson, you will learn to describe how the model of the atom developed, including the Rutherford model and the gold foil experiment."
+     22.74,
+     "J."
     ],
     [
-     13.72,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+     22.87,
+     "Thomson, who had discovered electrons, suggested the 'plum pudding' model: negative electrons stuck in a positive 'soup'."
     ],
     [
-     23.93,
-     "Atoms are far too small to see without special microscopes,"
+     34.68,
+     "In 1911, Ernest Rutherford showed that an atom has a tiny, dense nucleus, with electrons moving around it, like planets around the Sun."
     ],
     [
-     27.6,
-     "so scientists built models: simplified pictures of how atoms work."
-    ],
-    [
-     31.71,
-     "In 1803, John Dalton imagined atoms as tiny, solid balls,"
-    ],
-    [
-     35.26,
-     "a different one for each element."
-    ],
-    [
-     37.31,
-     "In 1904, J. J."
-    ],
-    [
-     38.18,
-     "Thomson, who had discovered electrons, suggested the 'plum pudding' model:"
-    ],
-    [
-     42.79,
-     "negative electrons stuck in a positive 'soup'."
-    ],
-    [
-     46.3,
-     "In 1911, Ernest Rutherford showed that an atom has a tiny, dense nucleus,"
-    ],
-    [
-     51.6,
-     "with electrons moving around it, like planets around the Sun."
-    ],
-    [
-     55.42,
+     43.58,
      "In 1913, Niels Bohr improved this: electrons move in fixed shells."
     ],
     [
-     60.21,
-     "In 1926, Erwin Schrödinger used complex mathematics to"
+     48.93,
+     "In 1926, Erwin Schrödinger used complex mathematics to describe electrons as a cloud around the nucleus."
     ],
     [
-     64.33,
-     "describe electrons as a cloud around the nucleus."
+     55.95,
+     "And in 1932, James Chadwick discovered the neutron, explaining the mass of the atom."
     ],
     [
-     67.41,
-     "And in 1932, James Chadwick discovered the neutron,"
-    ],
-    [
-     70.61,
-     "explaining the mass of the atom."
-    ],
-    [
-     72.62,
+     62.62,
      "Each scientist built on the work of those before."
     ],
     [
-     76.37,
+     70.29,
      "Rutherford fired positively charged alpha particles at a very thin sheet of gold."
     ],
     [
-     82.04,
+     74.88,
      "In the plum pudding model, positive charge is spread thinly through the atom."
     ],
     [
-     86.87,
+     80.26,
      "Predict: what should happen to the alpha particles?"
     ],
     [
-     90.06,
+     83.59,
      "Pause and decide."
     ],
     [
-     91.78,
-     "Watch. The particles hit the gold foil,"
+     88.75,
+     "Watch."
     ],
     [
-     95.02,
-     "and a screen all around records where they go."
+     89.15,
+     "The particles hit the gold foil, and a screen all around records where they go."
     ],
     [
-     98.66,
+     94.38,
      "Most particles pass straight through."
     ],
     [
-     101.76,
-     "A few are deflected at large angles,"
+     97.83,
+     "A few are deflected at large angles, and a very few bounce straight back."
     ],
     [
-     104.07,
-     "and a very few bounce straight back."
-    ],
-    [
-     107.05,
+     103.03,
      "Explain what you saw."
     ],
     [
-     109.09,
+     104.26,
      "Most particles passed straight through, so the atom must be mostly empty space."
     ],
     [
-     114.04,
-     "The few that bounced back must have hit something tiny,"
+     108.86,
+     "The few that bounced back must have hit something tiny, dense and positively charged: the nucleus."
     ],
     [
-     117.48,
-     "dense and positively charged: the nucleus."
+     114.58,
+     "The plum pudding model could not explain this, so Rutherford replaced it with the nuclear model."
     ],
     [
-     120.1,
-     "The plum pudding model could not explain this,"
-    ],
-    [
-     122.98,
-     "so Rutherford replaced it with the nuclear model."
-    ],
-    [
-     126.05,
+     121.17,
      "Pause and explain it in your own words."
     ],
     [
-     129.14,
+     131.49,
      "Now it is your turn to shine!"
     ],
     [
-     131.6,
+     133.18,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     136.29,
+     137.87,
      "Question 1: Name the three particles in an atom and their charges."
     ],
     [
-     141.28,
+     141.93,
      "Pause the video now."
     ],
     [
-     143.22,
+     147.16,
      "Answer: Proton: positive · neutron: no charge · electron: negative."
     ],
     [
-     148.94,
+     152.03,
      "Question 2: Oxygen's atomic number is 8."
     ],
     [
-     152.25,
+     154.51,
      "How many electrons does an oxygen atom have?"
     ],
     [
-     155.08,
+     157.24,
      "Pause the video now."
     ],
     [
-     157.02,
+     162.52,
      "Answer: 8: two in the first shell and six in the second."
     ],
     [
-     162.07,
+     166.87,
      "Question 3: Which force holds electrons in an atom?"
     ],
     [
-     166.13,
+     169.97,
      "Pause the video now."
     ],
     [
-     168.09,
-     "Answer: The electrostatic force – opposite charges attract."
+     175.23,
+     "Answer: The electrostatic force, opposite charges attract."
     ],
     [
-     173.26,
+     179.79,
      "Question 4: What did the gold foil experiment show?"
     ],
     [
-     177.31,
+     182.76,
      "Pause the video now."
     ],
     [
-     179.27,
+     187.93,
      "Answer: Atoms are mostly empty space with a tiny, dense, positive nucleus."
     ]
    ],
    "times": {
-    "s8u04v2k1": 45.93,
-    "s8u04v2k2": 76.03,
-    "s8u04v2k3": 91.43,
-    "s8u04v2k4": 125.93,
-    "s8u04v2k5": 128.83,
-    "s8u04v2k6": 154.93,
-    "s8u04v2k7": 166.03
+    "s8u04v2k1": 33.18,
+    "s8u04v2k2": 67.94,
+    "s8u04v2k3": 87.25,
+    "s8u04v2k4": 126.09,
+    "s8u04v2k5": 129.14,
+    "s8u04v2k6": 161.02,
+    "s8u04v2k7": 173.73
    },
    "chapters": [
     [
-     23.93,
-     "How the atomic model developed"
+     7.55,
+     "Models of the atom"
     ],
     [
-     76.37,
-     "Predict, watch, explain: Rutherford's gold foil experiment"
+     70.04,
+     "Predict, watch, explain: the gold foil experiment"
     ],
     [
-     129.14,
-     "Quick quiz"
+     131.24,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s8u04v2k1": 23.927,
-    "s8u04v2k2": 23.927,
-    "s8u04v2k3": 76.36699999999999,
-    "s8u04v2k4": 76.36699999999999,
-    "s8u04v2k5": 76.36699999999999,
-    "s8u04v2k6": 129.137,
-    "s8u04v2k7": 129.137
+    "s8u04v2k1": 7.55,
+    "s8u04v2k2": 7.55,
+    "s8u04v2k3": 70.04,
+    "s8u04v2k4": 70.04,
+    "s8u04v2k5": 70.04,
+    "s8u04v2k6": 131.24,
+    "s8u04v2k7": 131.24
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "5.1": {
-   "src": "media/mv/sc8/5-1.mp4?v=7808521",
-   "poster": "media/mv/sc8/5-1_poster.jpg",
-   "srt": "media/mv/sc8/5-1.srt",
-   "dur": 195.74,
+   "src": "media/mv/sc8/5-1-2.mp4?v=8711309",
+   "poster": "media/mv/sc8/5-1-2_poster.jpg",
+   "srt": "media/mv/sc8/5-1-2.srt",
+   "dur": 198.36,
    "captions": [
     [
      0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.69,
-     "Stage 8 Science."
-    ],
-    [
-     2.66,
-     "Lesson 5.1: Pure substances and mixtures."
-    ],
-    [
-     5.15,
-     "In this lesson, you will learn to classify matter as elements, compounds and homogeneous or heterogeneous mixtures, and name the parts of a solution."
-    ],
-    [
-     14.2,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     24.49,
      "Welcome to Unit 5: Mixtures and Solubility."
     ],
     [
-     28.62,
+     7.8,
      "Orange juice, oatmeal and smoothies are all mixtures."
     ],
     [
-     32.69,
-     "Stir sugar into tea, and it dissolves,"
+     10.84,
+     "Stir sugar into tea, and it dissolves, until the tea can't hold any more."
     ],
     [
-     35.09,
-     "until the tea can't hold any more."
+     16.03,
+     "In this unit, we'll explore pure substances, mixtures, how to separate them, and how things dissolve."
     ],
     [
-     37.23,
-     "In this unit, we'll explore pure substances, mixtures, how to separate them,"
+     23.74,
+     "Everything around us is matter, and it can be sorted into pure substances and mixtures."
     ],
     [
-     42.02,
-     "and how things dissolve."
-    ],
-    [
-     44.18,
-     "Everything around us is matter,"
-    ],
-    [
-     46.72,
-     "and it can be sorted into pure substances and mixtures."
-    ],
-    [
-     50.16,
+     29.92,
      "Pure substances are either elements or compounds."
     ],
     [
-     53.22,
+     32.85,
      "An element, like gold or neon, can't be broken down by chemical reactions."
     ],
     [
-     57.85,
+     37.29,
      "There are 118 known elements."
     ],
     [
-     59.66,
-     "A compound forms when elements join chemically in a fixed ratio, like water,"
+     40.03,
+     "A compound forms when elements join chemically in a fixed ratio, like water, H2O, or salt, NaCl."
     ],
     [
-     64.42,
-     "H2O, or salt, NaCl."
+     45.8,
+     "Its properties are different from its elements, and it can only be separated by chemical methods."
     ],
     [
-     65.61,
-     "Its properties are different from its elements,"
+     55.68,
+     "A mixture contains substances that are not chemically joined, in any proportions, so they can be separated by physical methods."
     ],
     [
-     68.55,
-     "and it can only be separated by chemical methods."
-    ],
-    [
-     72.26,
-     "A mixture contains substances that are not chemically joined, in any proportions,"
-    ],
-    [
-     78.09,
-     "so they can be separated by physical methods."
-    ],
-    [
-     80.93,
+     63.34,
      "Mixtures are either homogeneous or heterogeneous."
     ],
     [
-     84.68,
-     "In a heterogeneous mixture, 'hetero' means different: the parts are not evenly spread,"
+     68.15,
+     "In a heterogeneous mixture, 'hetero' means different: the parts are not evenly spread, and you can see them."
     ],
     [
-     90.71,
-     "and you can see them."
-    ],
-    [
-     92.03,
+     74.48,
      "Soil, sand and water, and oil and water are heterogeneous."
     ],
     [
-     96.35,
-     "In a homogeneous mixture, 'homo' means the same: the parts are evenly spread,"
+     78.88,
+     "In a homogeneous mixture, 'homo' means the same: the parts are evenly spread, in one state, and you can't tell them apart."
     ],
     [
-     101.94,
-     "in one state, and you can't tell them apart."
-    ],
-    [
-     104.72,
+     85.91,
      "Salt water, air and steel are homogeneous."
     ],
     [
-     108.02,
+     92.38,
      "A solution is a homogeneous mixture."
     ],
     [
-     111.04,
+     94.5,
      "The substance that dissolves, like sugar, is the solute."
     ],
     [
-     114.57,
+     97.8,
      "The substance that does the dissolving, like water, is the solvent."
     ],
     [
-     119.46,
+     106.65,
      "A pure substance contains only one type of atom or molecule."
     ],
     [
-     123.81,
-     "Mixtures aren't pure, but we can describe the purity of one part:"
+     110.27,
+     "Mixtures aren't pure, but we can describe the purity of one part: how much of it there is compared to the whole mixture."
     ],
     [
-     127.88,
-     "how much of it there is compared to the whole mixture."
+     118.53,
+     "Bottled water often contains added minerals, so it isn't 100 percent pure water, but it's still safe to drink."
     ],
     [
-     131.26,
-     "Bottled water often contains added minerals, so it isn't 100 percent pure water,"
+     125.81,
+     "We calculate percentage purity like this: the mass of the pure substance, divided by the total mass of the mixture, times 100."
     ],
     [
-     136.26,
-     "but it's still safe to drink."
+     135.49,
+     "A bronze coin has a mass of 75 grams, and 62 grams of it is copper."
     ],
     [
-     138.73,
-     "We calculate percentage purity like this: the mass of the pure substance,"
-    ],
-    [
-     144.06,
-     "divided by the total mass of the mixture, times 100."
-    ],
-    [
-     147.32,
-     "A bronze coin has a mass of 75 grams,"
-    ],
-    [
-     149.65,
-     "and 62 grams of it is copper."
-    ],
-    [
-     151.47,
+     140.14,
      "62 divided by 75, times 100, is about 82.7 percent copper."
     ],
     [
-     155.76,
-     "Purity matters: medicines need exactly the right amount of active ingredient,"
+     148.21,
+     "Purity matters: medicines need exactly the right amount of active ingredient, and dental implants use very pure metals to avoid allergic reactions."
     ],
     [
-     161.35,
-     "and dental implants use very pure metals to avoid allergic reactions."
-    ],
-    [
-     166.36,
+     161.94,
      "Jewellers describe the purity of gold in carats."
     ],
     [
-     170.03,
+     164.82,
      "Here is the percentage of gold in four common types."
     ],
     [
-     174.02,
+     168.94,
      "24 carat gold is almost pure: 99.9 percent gold."
     ],
     [
-     177.8,
-     "18 carat gold is only 75 percent gold;"
+     174.0,
+     "18 carat gold is only 75 percent gold; the rest is other metals such as copper or silver."
     ],
     [
-     180.22,
-     "the rest is other metals such as copper or silver."
-    ],
-    [
-     184.06,
+     183.26,
      "Pause and decide: a ring of 18 carat gold has a mass of 8 grams."
     ],
     [
-     188.89,
+     187.25,
      "What mass of gold does it contain?"
     ]
    ],
    "times": {
-    "s8u05v1k1": 71.91,
-    "s8u05v1k2": 107.71,
-    "s8u05v1k3": 119.11,
-    "s8u05v1k4": 155.41,
-    "s8u05v1k5": 166.11,
-    "s8u05v1k6": 183.91,
-    "s8u05v1k7": 191.21
+    "s8u05v1k1": 54.18,
+    "s8u05v1k2": 90.88,
+    "s8u05v1k3": 104.3,
+    "s8u05v1k4": 146.71,
+    "s8u05v1k5": 159.59,
+    "s8u05v1k6": 181.76,
+    "s8u05v1k7": 191.92
    },
    "chapters": [
     [
-     24.49,
-     "Mixtures and Solubility"
+     7.55,
+     "Mixtures all around us"
     ],
     [
-     44.18,
-     "How matter is organised"
+     23.49,
+     "Pure substances and mixtures"
     ],
     [
-     84.68,
-     "Heterogeneous and homogeneous mixtures"
+     67.9,
+     "Homogeneous or heterogeneous?"
     ],
     [
-     119.46,
+     106.39,
      "Purity"
     ],
     [
-     166.36,
-     "Real data: how pure is gold jewellery?"
+     161.69,
+     "Real data: gold carats"
     ]
    ],
    "rev": {
-    "s8u05v1k1": 44.17999999999999,
-    "s8u05v1k2": 84.67999999999999,
-    "s8u05v1k3": 84.67999999999999,
-    "s8u05v1k4": 119.46,
-    "s8u05v1k5": 119.46,
-    "s8u05v1k6": 166.36,
-    "s8u05v1k7": 166.36
+    "s8u05v1k1": 23.49,
+    "s8u05v1k2": 67.9,
+    "s8u05v1k3": 67.9,
+    "s8u05v1k4": 106.39,
+    "s8u05v1k5": 106.39,
+    "s8u05v1k6": 161.69,
+    "s8u05v1k7": 161.69
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "5.2": {
-   "src": "media/mv/sc8/5-2.mp4?v=5816098",
-   "poster": "media/mv/sc8/5-2_poster.jpg",
-   "srt": "media/mv/sc8/5-2.srt",
-   "dur": 167.69,
+   "src": "media/mv/sc8/5-2-2.mp4?v=7693440",
+   "poster": "media/mv/sc8/5-2-2_poster.jpg",
+   "srt": "media/mv/sc8/5-2-2.srt",
+   "dur": 173.8,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.69,
-     "Stage 8 Science."
-    ],
-    [
-     2.67,
-     "Lesson 5.2: Separating mixtures."
-    ],
-    [
-     4.61,
-     "In this lesson, you will learn to choose a method to separate a mixture, and use paper chromatography to separate and identify substances."
-    ],
-    [
-     12.99,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     23.29,
+     7.8,
      "Because mixtures aren't chemically joined, we can separate them physically."
     ],
     [
-     27.78,
+     12.67,
      "Handpicking removes large pieces by hand or with forceps."
     ],
     [
-     31.19,
+     17.4,
      "Sieving separates large particles from small ones: the small ones fall through."
     ],
     [
-     36.59,
+     22.78,
      "Filtration separates an insoluble solid from a liquid."
     ],
     [
-     40.6,
-     "The liquid passes through filter paper and is collected as the filtrate,"
+     26.04,
+     "The liquid passes through filter paper and is collected as the filtrate, while the solid stays behind as the residue."
     ],
     [
-     44.97,
-     "while the solid stays behind as the residue."
-    ],
-    [
-     48.29,
+     37.16,
      "Evaporation separates a dissolved solute from a solution."
     ],
     [
-     52.5,
-     "Heat it, the solvent evaporates, and the solute is left behind,"
+     40.54,
+     "Heat it, the solvent evaporates, and the solute is left behind, like salt from salt water."
     ],
     [
-     56.35,
-     "like salt from salt water."
-    ],
-    [
-     58.6,
+     46.87,
      "Distillation collects the solvent."
     ],
     [
-     61.38,
-     "The mixture is heated; the substance with the lowest boiling point evaporates first,"
+     48.91,
+     "The mixture is heated; the substance with the lowest boiling point evaporates first, then cools and condenses back into a liquid, called the distillate."
     ],
     [
-     66.46,
-     "then cools and condenses back into a liquid, called the distillate."
-    ],
-    [
-     70.5,
+     58.02,
      "This can turn salt water into pure water."
     ],
     [
-     73.63,
-     "A dot of black felt-tip ink is put on a"
+     68.43,
+     "A dot of black felt-tip ink is put on a pencil line near the bottom of a strip of paper."
     ],
     [
-     76.61,
-     "pencil line near the bottom of a strip of paper."
-    ],
-    [
-     79.54,
+     73.23,
      "The bottom edge stands in water."
     ],
     [
-     81.5,
-     "Predict: will the ink stay as one black"
+     74.98,
+     "Predict: will the ink stay as one black spot as the water soaks up the paper?"
     ],
     [
-     83.88,
-     "spot as the water soaks up the paper?"
-    ],
-    [
-     86.14,
+     80.17,
      "Pause and decide."
     ],
     [
-     87.84,
-     "Watch. The water soaks slowly up the paper, past the ink spot."
+     85.58,
+     "Watch."
     ],
     [
-     93.11,
-     "The black ink separates into three coloured spots at different heights:"
+     85.93,
+     "The water soaks slowly up the paper, past the ink spot."
     ],
     [
-     98.2,
-     "yellow at the top, then red, then blue."
+     90.14,
+     "The black ink separates into three coloured spots at different heights: yellow at the top, then red, then blue."
     ],
     [
-     101.26,
+     97.65,
      "Explain what you saw."
     ],
     [
-     103.26,
+     98.89,
      "Black ink is a mixture of dyes."
     ],
     [
-     105.15,
-     "Each dye dissolves in the water,"
+     100.72,
+     "Each dye dissolves in the water, but travels up the paper at a different speed, so the dyes separate."
     ],
     [
-     107.09,
-     "but travels up the paper at a different speed, so the dyes separate."
-    ],
-    [
-     111.22,
+     106.68,
      "The yellow dye moved furthest."
     ],
     [
-     113.04,
+     108.45,
      "This method is paper chromatography."
     ],
     [
-     115.22,
+     110.58,
      "A pure substance would give only one spot."
     ],
     [
-     117.77,
+     113.05,
      "Pause and explain it in your own words."
     ],
     [
-     120.81,
-     "Chromatography separates substances that dissolve in the same solvent,"
+     120.26,
+     "Chromatography separates substances that dissolve in the same solvent, like the dyes in ink."
     ],
     [
-     125.66,
-     "like the dyes in ink."
+     125.63,
+     "Draw a pencil line near the bottom of special paper, add a dot of ink, and dip the end in a solvent such as water or alcohol, keeping the line above the solvent."
     ],
     [
-     126.93,
-     "Draw a pencil line near the bottom of special paper,"
-    ],
-    [
-     130.09,
-     "add a dot of ink,"
-    ],
-    [
-     131.12,
-     "and dip the end in a solvent such as water or alcohol,"
-    ],
-    [
-     134.4,
-     "keeping the line above the solvent."
-    ],
-    [
-     137.18,
+     136.04,
      "As the solvent soaks up the paper, it carries the dyes with it."
     ],
     [
-     141.72,
+     139.51,
      "Each dye travels at a different speed, so they separate into spots."
     ],
     [
-     145.76,
+     143.21,
      "The result is called a chromatogram."
     ],
     [
-     147.94,
+     149.24,
      "This brown ink contains three dyes: blue, red and yellow."
     ],
     [
-     152.05,
+     153.3,
      "A pure substance gives just one spot, like this red ink."
     ],
     [
-     156.18,
-     "Chromatography is used to check the nutritional value of food, measure blood glucose,"
-    ],
-    [
      161.34,
-     "and test water for pollution."
+     "Chromatography is used to check the nutritional value of food, measure blood glucose, and test water for pollution."
     ]
    ],
    "times": {
-    "s8u05v2k1": 48.09,
-    "s8u05v2k2": 70.39,
-    "s8u05v2k3": 73.29,
-    "s8u05v2k4": 87.49,
-    "s8u05v2k5": 120.49,
-    "s8u05v2k6": 147.79,
-    "s8u05v2k7": 151.69
+    "s8u05v2k1": 35.66,
+    "s8u05v2k2": 63.03,
+    "s8u05v2k3": 66.08,
+    "s8u05v2k4": 84.08,
+    "s8u05v2k5": 117.91,
+    "s8u05v2k6": 147.74,
+    "s8u05v2k7": 159.84
    },
    "chapters": [
     [
-     23.29,
+     7.55,
      "Separating mixtures"
     ],
     [
-     73.63,
-     "Predict, watch, explain: what is in black ink?"
+     68.18,
+     "Predict, watch, explain: black ink"
     ],
     [
-     120.81,
-     "Paper chromatography"
+     120.0,
+     "Chromatography"
     ]
    ],
    "rev": {
-    "s8u05v2k1": 23.291,
-    "s8u05v2k2": 23.291,
-    "s8u05v2k3": 23.291,
-    "s8u05v2k4": 73.631,
-    "s8u05v2k5": 73.631,
-    "s8u05v2k6": 120.81099999999999,
-    "s8u05v2k7": 120.81099999999999
+    "s8u05v2k1": 7.55,
+    "s8u05v2k2": 7.55,
+    "s8u05v2k3": 7.55,
+    "s8u05v2k4": 68.18,
+    "s8u05v2k5": 68.18,
+    "s8u05v2k6": 120.0,
+    "s8u05v2k7": 120.0
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "5.3": {
-   "src": "media/mv/sc8/5-3.mp4?v=6252445",
-   "poster": "media/mv/sc8/5-3_poster.jpg",
-   "srt": "media/mv/sc8/5-3.srt",
-   "dur": 192.03,
+   "src": "media/mv/sc8/5-3-2.mp4?v=8540362",
+   "poster": "media/mv/sc8/5-3-2_poster.jpg",
+   "srt": "media/mv/sc8/5-3-2.srt",
+   "dur": 202.0,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.7,
-     "Stage 8 Science."
-    ],
-    [
-     2.68,
-     "Lesson 5.3: Solutions."
-    ],
-    [
-     4.03,
-     "In this lesson, you will learn to calculate concentration, describe saturated solutions and explain how solubility changes with temperature."
-    ],
-    [
-     12.59,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.95,
+     7.8,
      "Solutions are everywhere: lemonade, rubbing alcohol and the saline used in hospitals."
     ],
     [
-     28.29,
+     12.89,
      "Concentration tells us how much solute is dissolved in a given amount of solvent."
     ],
     [
-     33.38,
+     18.74,
      "More solute particles in the same volume means a higher concentration."
     ],
     [
-     37.77,
+     22.74,
      "Add more sugar to lemonade, and it gets sweeter!"
     ],
     [
-     41.45,
+     29.53,
      "To calculate concentration, divide the mass of the solute by the volume of the solution."
     ],
     [
-     47.77,
+     35.38,
      "5 grams of sugar in 100 cubic centimetres gives 0.05 grams per cubic centimetre."
     ],
     [
-     53.52,
+     45.6,
      "Keep adding sugar to water, and eventually no more will dissolve."
     ],
     [
-     58.27,
+     49.49,
      "The solution is saturated."
     ],
     [
-     59.92,
+     51.04,
      "Before that point, it's unsaturated."
     ],
     [
-     62.23,
-     "A supersaturated solution holds more than it normally can, so it's unstable,"
+     54.19,
+     "A supersaturated solution holds more than it normally can, so it's unstable, and crystals form."
     ],
     [
-     67.08,
-     "and crystals form."
-    ],
-    [
-     68.88,
+     63.83,
      "Solubility is how much solute can dissolve in a solvent."
     ],
     [
-     73.16,
+     67.29,
      "For most solids, it increases with temperature."
     ],
     [
-     76.15,
-     "At 10 degrees Celsius, one sugar cube might saturate the water,"
+     70.19,
+     "At 10 degrees Celsius, one sugar cube might saturate the water, but at 40 degrees, three cubes can dissolve."
     ],
     [
-     80.15,
-     "but at 40 degrees, three cubes can dissolve."
-    ],
-    [
-     82.94,
+     76.86,
      "That's why it's easier to dissolve sugar in hot tea."
     ],
     [
-     86.88,
+     84.97,
      "Here's a graph of solubility against temperature."
     ],
     [
-     90.74,
-     "Different substances have different solubilities,"
+     87.92,
+     "Different substances have different solubilities, but they all rise as the water gets hotter."
     ],
     [
-     93.87,
-     "but they all rise as the water gets hotter."
+     93.52,
+     "When testing this, keep everything the same except the temperature, to make it a fair test."
     ],
     [
-     96.6,
-     "When testing this, keep everything the same except the temperature,"
+     103.05,
+     "This graph shows the maximum mass of potassium nitrate, a salt used in fertilisers, that dissolves in 100 grams of water at different temperatures."
     ],
     [
-     100.88,
-     "to make it a fair test."
-    ],
-    [
-     103.0,
-     "This graph shows the maximum mass of potassium nitrate,"
-    ],
-    [
-     107.13,
-     "a salt used in fertilisers,"
-    ],
-    [
-     108.87,
-     "that dissolves in 100 grams of water at different temperatures."
-    ],
-    [
-     113.56,
+     113.3,
      "At 20 degrees Celsius, only 32 grams dissolve."
     ],
     [
-     117.31,
+     116.75,
      "At 60 degrees, 110 grams dissolve."
     ],
     [
-     120.19,
-     "The curve gets steeper:"
+     119.3,
+     "The curve gets steeper: solubility rises faster and faster as the water gets hotter."
     ],
     [
-     122.44,
-     "solubility rises faster and faster as the water gets hotter."
+     126.61,
+     "Pause and decide: a saturated solution in 100 grams of water at 60 degrees is cooled to 20 degrees."
     ],
     [
-     127.03,
-     "Pause and decide: a saturated solution in 100 grams of"
-    ],
-    [
-     131.25,
-     "water at 60 degrees is cooled to 20 degrees."
-    ],
-    [
-     134.09,
+     133.43,
      "What mass of crystals forms?"
     ],
     [
-     136.56,
+     140.26,
      "Now it is your turn to shine!"
     ],
     [
-     139.06,
+     141.95,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     143.81,
+     146.62,
      "Question 1: Is salt water a homogeneous or heterogeneous mixture?"
     ],
     [
-     148.81,
+     150.57,
      "Pause the video now."
     ],
     [
-     150.76,
-     "Answer: Homogeneous – the salt is evenly spread."
+     155.84,
+     "Answer: Homogeneous, the salt is evenly spread."
     ],
     [
-     155.31,
+     159.6,
      "Question 2: Which method separates tea leaves from tea?"
     ],
     [
-     159.66,
+     162.9,
      "Pause the video now."
     ],
     [
-     161.64,
+     168.11,
      "Answer: Filtration."
     ],
     [
-     164.47,
+     170.73,
      "Question 3: A chromatogram of an ink shows one spot."
     ],
     [
-     168.6,
+     173.89,
      "What does this tell you?"
     ],
     [
-     170.17,
+     175.34,
      "Pause the video now."
     ],
     [
-     172.16,
+     180.55,
      "Answer: The ink is a pure substance."
     ],
     [
-     176.03,
+     183.61,
      "Question 4: Why does more sugar dissolve in hot water than in cold water?"
     ],
     [
-     181.51,
+     188.04,
      "Pause the video now."
     ],
     [
-     183.47,
+     193.25,
      "Answer: Solubility increases with temperature."
     ]
    ],
    "times": {
-    "s8u05v3k1": 41.14,
-    "s8u05v3k2": 53.34,
-    "s8u05v3k3": 68.55,
-    "s8u05v3k4": 82.75,
-    "s8u05v3k5": 102.65,
-    "s8u05v3k6": 136.25,
-    "s8u05v3k7": 148.65
+    "s8u05v3k1": 28.03,
+    "s8u05v3k2": 43.25,
+    "s8u05v3k3": 62.33,
+    "s8u05v3k4": 82.62,
+    "s8u05v3k5": 101.55,
+    "s8u05v3k6": 137.91,
+    "s8u05v3k7": 154.34
    },
    "chapters": [
     [
-     22.95,
+     7.55,
      "Concentration"
     ],
     [
-     53.52,
-     "Solubility and temperature"
+     45.35,
+     "Saturated solutions and solubility"
     ],
     [
-     103.0,
-     "Real data: solubility of potassium nitrate"
+     84.72,
+     "Real data: potassium nitrate"
     ],
     [
-     136.56,
-     "Quick quiz"
+     140.01,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s8u05v3k1": 22.945,
-    "s8u05v3k2": 22.945,
-    "s8u05v3k3": 53.515,
-    "s8u05v3k4": 53.515,
-    "s8u05v3k5": 53.515,
-    "s8u05v3k6": 103.005,
-    "s8u05v3k7": 136.565
+    "s8u05v3k1": 7.55,
+    "s8u05v3k2": 7.55,
+    "s8u05v3k3": 45.35,
+    "s8u05v3k4": 45.35,
+    "s8u05v3k5": 84.72,
+    "s8u05v3k6": 84.72,
+    "s8u05v3k7": 140.01
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "7.1": {
    "src": "media/mv/sc8/7-1.mp4?v=8268841",
@@ -411335,239 +410979,191 @@
    "reframed": true
   },
   "6.1": {
-   "src": "media/mv/sc8/6-1.mp4?v=7112943",
+   "src": "media/mv/sc8/6-1.mp4?v=9132034",
    "poster": "media/mv/sc8/6-1_poster.jpg",
    "srt": "media/mv/sc8/6-1.srt",
-   "dur": 176.88,
+   "dur": 187.52,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.69,
-     "Stage 8 Science."
-    ],
-    [
-     2.66,
-     "Lesson 6.1: Metals and oxygen."
-    ],
-    [
-     4.47,
-     "In this lesson, you will learn to describe how metals react with oxygen, write word equations and compare ways of extracting iron."
-    ],
-    [
-     12.34,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.6,
+     7.8,
      "Welcome to Unit 6: Chemical Reactivity."
     ],
     [
-     26.42,
+     10.73,
      "Car exhausts release harmful gases like carbon monoxide."
     ],
     [
-     30.56,
+     15.93,
      "Catalytic converters use rare, expensive metals to turn them into less harmful ones."
     ],
     [
-     35.68,
+     20.98,
      "Why do some metals react so easily, while others hardly react at all?"
     ],
     [
-     39.89,
+     25.12,
      "Let's find out."
     ],
     [
-     41.45,
+     27.87,
      "Strips of magnesium, copper and gold are each held in a hot flame."
     ],
     [
-     46.1,
-     "Predict: which metal will react most strongly with the oxygen in the air,"
+     31.6,
+     "Predict: which metal will react most strongly with the oxygen in the air, and which will not react at all?"
     ],
     [
-     50.58,
-     "and which will not react at all?"
-    ],
-    [
-     52.54,
+     38.58,
      "Pause and decide."
     ],
     [
-     54.24,
-     "Watch. Each metal is held in the flame for the same time."
+     43.71,
+     "Watch."
     ],
     [
-     59.25,
+     44.11,
+     "Each metal is held in the flame for the same time."
+    ],
+    [
+     47.4,
      "The magnesium burns with a dazzling white flame."
     ],
     [
-     62.98,
+     50.57,
      "The copper turns black on the surface."
     ],
     [
-     65.35,
+     54.07,
      "The gold does not change."
     ],
     [
-     67.57,
+     59.7,
      "Explain what you saw."
     ],
     [
-     69.58,
+     61.01,
      "Magnesium is very reactive: it burns, forming white magnesium oxide."
     ],
     [
-     73.71,
+     65.22,
      "Copper is less reactive: only its surface reacts, forming black copper oxide."
     ],
     [
-     78.39,
+     71.0,
      "Gold is unreactive and does not react with oxygen, even when heated."
     ],
     [
-     82.53,
+     74.88,
      "Metal plus oxygen gives metal oxide."
     ],
     [
-     84.72,
+     76.94,
      "Pause and explain it in your own words."
     ],
     [
-     87.74,
-     "Most metals react with oxygen to form a metal oxide:"
+     84.06,
+     "Most metals react with oxygen to form a metal oxide: metal plus oxygen gives metal oxide."
     ],
     [
-     91.51,
-     "metal plus oxygen gives metal oxide."
-    ],
-    [
-     93.71,
+     89.36,
      "But how fast they react depends on their reactivity."
     ],
     [
-     96.88,
-     "Potassium and sodium react so violently with oxygen that they're stored in oil,"
+     93.46,
+     "Potassium and sodium react so violently with oxygen that they're stored in oil, to keep air away from them."
     ],
     [
-     101.7,
-     "to keep air away from them."
-    ],
-    [
-     104.01,
+     100.67,
      "Calcium and magnesium are less reactive, but still react well."
     ],
     [
-     108.55,
+     104.42,
      "Magnesium burns in oxygen with a dazzling white flame, forming magnesium oxide."
     ],
     [
-     114.03,
+     110.19,
      "Iron and zinc react slowly with oxygen."
     ],
     [
-     117.18,
+     112.42,
      "That's why rust forms over time."
     ],
     [
-     119.15,
-     "Copper is even less reactive: it only reacts when heated,"
+     118.3,
+     "Copper is even less reactive: it only reacts when heated, slowly forming black copper oxide."
     ],
     [
-     122.67,
-     "slowly forming black copper oxide."
-    ],
-    [
-     125.42,
+     124.65,
      "Silver and gold don't react with oxygen, even when heated."
     ],
     [
-     129.73,
-     "They keep their shine for a very long time,"
+     128.05,
+     "They keep their shine for a very long time, which makes them perfect for jewellery and coins."
     ],
     [
-     132.37,
-     "which makes them perfect for jewellery and coins."
-    ],
-    [
-     136.04,
+     138.39,
      "Iron isn't found pure in nature."
     ],
     [
-     138.59,
+     140.34,
      "It's in rocks called ores, like haematite, which contains iron oxide."
     ],
     [
-     142.79,
-     "In a blast furnace, the ore reacts with carbon monoxide to produce iron,"
+     145.55,
+     "In a blast furnace, the ore reacts with carbon monoxide to produce iron, but this releases a lot of carbon dioxide, a greenhouse gas."
     ],
     [
-     147.17,
-     "but this releases a lot of carbon dioxide, a greenhouse gas."
+     153.87,
+     "Another method is electrolysis: passing an electric current through molten iron oxide splits it into iron and oxygen."
     ],
     [
-     151.5,
-     "Another method is electrolysis:"
+     161.88,
+     "It's more expensive and uses lots of electricity, so it's only more sustainable when that electricity comes from renewable sources."
     ],
     [
-     154.11,
-     "passing an electric current through molten iron oxide splits it into iron and oxygen."
-    ],
-    [
-     159.25,
-     "It's more expensive and uses lots of electricity,"
-    ],
-    [
-     162.21,
-     "so it's only more sustainable when that electricity comes from renewable sources."
-    ],
-    [
-     167.11,
+     172.86,
      "Very reactive metals like sodium and potassium can only be extracted by electrolysis."
     ]
    ],
    "times": {
-    "s8u06v1k1": 53.91,
-    "s8u06v1k2": 87.41,
-    "s8u06v1k3": 103.71,
-    "s8u06v1k4": 119.01,
-    "s8u06v1k5": 135.71,
-    "s8u06v1k6": 151.31,
-    "s8u06v1k7": 172.41
+    "s8u06v1k1": 42.21,
+    "s8u06v1k2": 58.2,
+    "s8u06v1k3": 81.71,
+    "s8u06v1k4": 116.8,
+    "s8u06v1k5": 136.04,
+    "s8u06v1k6": 171.36,
+    "s8u06v1k7": 181.1
    },
    "chapters": [
     [
-     22.6,
-     "Chemical Reactivity"
+     7.55,
+     "Why do some metals react so easily?"
     ],
     [
-     41.45,
-     "Predict, watch, explain: heating three metals"
+     27.62,
+     "Predict, watch, explain: metals in a flame"
     ],
     [
-     87.74,
-     "How do metals react with oxygen?"
+     83.81,
+     "How fast metals react with oxygen"
     ],
     [
-     136.04,
-     "Extracting iron"
+     138.14,
+     "Getting iron from its ore"
     ]
    ],
    "rev": {
-    "s8u06v1k1": 41.449,
-    "s8u06v1k2": 41.449,
-    "s8u06v1k3": 87.739,
-    "s8u06v1k4": 87.739,
-    "s8u06v1k5": 87.739,
-    "s8u06v1k6": 136.03900000000002,
-    "s8u06v1k7": 136.03900000000002
+    "s8u06v1k1": 27.62,
+    "s8u06v1k2": 27.62,
+    "s8u06v1k3": 27.62,
+    "s8u06v1k4": 83.81,
+    "s8u06v1k5": 83.81,
+    "s8u06v1k6": 138.14,
+    "s8u06v1k7": 138.14
    },
-   "up": true,
+   "up": false,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "6.3": {
    "src": "media/mv/sc8/6-3.mp4?v=4034619",

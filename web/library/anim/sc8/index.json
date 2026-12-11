@@ -238,5 +238,145 @@
   "name": "mercury",
   "file": "sc8/mercury.svg",
   "parts": "parts c1–c4 (food chain steps: SHOW), m1–m4 (mercury dots, more each step: GROW)"
+ },
+ {
+  "name": "helium",
+  "file": "sc8/helium.svg",
+  "parts": "parts nuc, s1 (SPIN), lp, ln, le (labels for proton, neutron, electron)"
+ },
+ {
+  "name": "bricks",
+  "file": "sc8/bricks.svg",
+  "parts": "parts h, he (one-stud and two-stud blocks), city (a small build of many blocks)"
+ },
+ {
+  "name": "balloon_water",
+  "file": "sc8/balloon_water.svg",
+  "parts": "parts bal (balloon: comes close with NEAR), straight, bent (the water stream), minus"
+ },
+ {
+  "name": "charges",
+  "file": "sc8/charges.svg",
+  "parts": "parts r1 r2 (like charges: REPEL apart), a1 a2 (opposite: ATTRACT together)"
+ },
+ {
+  "name": "sodium",
+  "file": "sc8/sodium.svg",
+  "parts": "parts nuc, s1 s2 s3 (shells), out1 (the single outer electron, leaves with LEAVE), lab"
+ },
+ {
+  "name": "carbon",
+  "file": "sc8/carbon.svg",
+  "parts": "parts nuc, s1 s2"
+ },
+ {
+  "name": "hydrogen_pair",
+  "file": "sc8/hydrogen_pair.svg",
+  "parts": "parts a, b (two hydrogen atoms: JOIN them), share (the shared pair), lab"
+ },
+ {
+  "name": "isotopes",
+  "file": "sc8/isotopes.svg",
+  "parts": "parts c12, c14"
+ },
+ {
+  "name": "models",
+  "file": "sc8/models.svg",
+  "parts": "parts m1–m5 (Dalton 1803, Thomson 1904, Rutherford 1911, Bohr 1913, Schrödinger 1926)"
+ },
+ {
+  "name": "gold_foil",
+  "file": "sc8/gold_foil.svg",
+  "parts": "parts beam (the alpha beam path), p1 (straight through), p2 p3 (deflected), p4 (bounced back), hits"
+ },
+ {
+  "name": "matter_tree",
+  "file": "sc8/matter_tree.svg",
+  "parts": "parts n0 (matter), n1 (pure substances), n2 (mixtures), n3 n4 (element, compound), n5 n6 (homogeneous, heterogeneous), lines l1–l6 (DRAW)"
+ },
+ {
+  "name": "two_beakers_mix",
+  "file": "sc8/two_beakers_mix.svg",
+  "parts": "parts hetero (oil on water, layers you can see), homo (salt water, one even liquid), lh, lo (labels)"
+ },
+ {
+  "name": "dissolve",
+  "file": "sc8/dissolve.svg",
+  "parts": "parts cube (the sugar cube: MELT), dots (solute particles spread in the water: SHOW), ls, lv (solute, solvent labels)"
+ },
+ {
+  "name": "purity_bar",
+  "file": "sc8/purity_bar.svg",
+  "parts": "parts cu (the copper part of the bar: GROW from the left), v (the answer)"
+ },
+ {
+  "name": "carats",
+  "file": "sc8/carats.svg",
+  "parts": "parts c24, c18 (bars: GROWX), v24, v18"
+ },
+ {
+  "name": "separations",
+  "file": "sc8/separations.svg",
+  "parts": "parts m1–m5 (handpicking, sieving, filtration, evaporation, distillation: SHOW), drip (filtrate path: FLOW), steam (FLOAT)"
+ },
+ {
+  "name": "chromatography",
+  "file": "sc8/chromatography.svg",
+  "parts": "parts water (soaks up: GROW from the bottom), ink (the black spot), y, r, b (dyes: RISE_Y/R/B), lab"
+ },
+ {
+  "name": "concentration",
+  "file": "sc8/concentration.svg",
+  "parts": "parts low, high (beakers with few and many particles)"
+ },
+ {
+  "name": "saturated",
+  "file": "sc8/saturated.svg",
+  "parts": "parts pile (undissolved sugar at the bottom: SHOW), cubes (1 cube at 10 °C, 3 at 40 °C)"
+ },
+ {
+  "name": "kno3_curve",
+  "file": "sc8/kno3_curve.svg",
+  "parts": "parts curve (DRAW), p20, p60 (the two data points), drop (the 78 g that crystallises: SHOW)"
+ },
+ {
+  "name": "flame_test",
+  "file": "sc8/flame_test.svg",
+  "parts": "parts g (the dazzling white glow on magnesium), cu (copper's black surface), t1 t2 t3 (result tags)"
+ },
+ {
+  "name": "series",
+  "file": "sc8/series.svg",
+  "parts": "parts r1–r9 (each metal: SHOW top down), arrow, lt, lb (most / least reactive)"
+ },
+ {
+  "name": "extraction",
+  "file": "sc8/extraction.svg",
+  "parts": "parts f (blast furnace), co2 (its carbon dioxide: FLOAT), e (electrolysis cell), bub (oxygen bubbles: FLOW on path po)"
+ },
+ {
+  "name": "water_metals",
+  "file": "sc8/water_metals.svg",
+  "parts": "parts kpath (potassium skates: K_SKATE), k (the potassium lump), cab (calcium's bubbles path), milky (calcium hydroxide), mgb (a few bubbles on magnesium)"
+ },
+ {
+  "name": "h2_graph",
+  "file": "sc8/h2_graph.svg",
+  "parts": "parts ca (calcium's curve: DRAW), mg (magnesium's line), lca, lmg (labels)"
+ },
+ {
+  "name": "acid_tubes",
+  "file": "sc8/acid_tubes.svg",
+  "parts": "parts b1 b2 (bubble paths for magnesium and zinc: FLOW), l1 l2 l3"
+ },
+ {
+  "name": "temp_bars",
+  "file": "sc8/temp_bars.svg",
+  "parts": "parts b1–b4 (GROW), v1–v4"
+ },
+ {
+  "name": "displacement",
+  "file": "sc8/displacement.svg",
+  "parts": "parts blue (the blue copper sulfate: FADE_BLUE), coat (brown copper on the zinc: SHOW), l1, l2 (results)"
  }
 ]
