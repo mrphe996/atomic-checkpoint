@@ -1,0 +1,107 @@
+1
+00:00:07,800 --> 00:00:10,980
+Ten red and ten green paper worms are scattered on grass.
+
+2
+00:00:11,030 --> 00:00:16,580
+Students act as hungry birds and pick up as many worms as they can in one minute.
+
+3
+00:00:16,630 --> 00:00:19,310
+Predict: which colour will survive better?
+
+4
+00:00:19,360 --> 00:00:24,470
+Pause and decide.
+
+5
+00:00:24,520 --> 00:00:24,840
+Watch.
+
+6
+00:00:24,890 --> 00:00:30,930
+After 30 seconds, most of the red worms have been found, but only one green worm.
+
+7
+00:00:30,980 --> 00:00:39,750
+After one minute, just one red worm is left, but eight green worms have survived.
+
+8
+00:00:39,800 --> 00:00:41,030
+Explain what you saw.
+
+9
+00:00:41,080 --> 00:00:47,390
+The green worms are camouflaged against the grass, so the 'birds' find them less easily.
+
+10
+00:00:47,440 --> 00:00:56,870
+In a real population, the better-camouflaged individuals survive, breed and pass on their genes, so over many generations more of the population has that variation.
+
+11
+00:00:56,920 --> 00:01:04,020
+Pause and explain it in your own words.
+
+12
+00:01:04,070 --> 00:01:07,130
+A population of mice has light grey and dark grey fur.
+
+13
+00:01:07,180 --> 00:01:10,290
+Owls hunt at night and spot the light mice more easily.
+
+14
+00:01:10,340 --> 00:01:14,280
+Dark mice survive, breed and pass on their dark fur.
+
+15
+00:01:14,330 --> 00:01:17,100
+Over generations, almost all the mice are dark.
+
+16
+00:01:17,150 --> 00:01:22,710
+This is natural selection.
+
+17
+00:01:22,760 --> 00:01:27,640
+Darwin based this theory on Galápagos finches, whose beaks suited different foods.
+
+18
+00:01:27,690 --> 00:01:30,820
+Individuals vary, and more are born than can survive.
+
+19
+00:01:30,870 --> 00:01:34,310
+Those with favourable variations survive and pass them on.
+
+20
+00:01:34,360 --> 00:01:40,280
+Over time, new species can form.
+
+21
+00:01:40,330 --> 00:01:44,090
+Natural selection can be fast in species that reproduce quickly.
+
+22
+00:01:44,140 --> 00:01:48,980
+In a population of bacteria, one may carry a variation that resists an antibiotic.
+
+23
+00:01:49,030 --> 00:01:57,860
+The antibiotic kills the rest, and the resistant ones multiply into 'super bugs'.
+
+24
+00:01:57,910 --> 00:01:59,730
+Insecticides work the same way.
+
+25
+00:01:59,780 --> 00:02:07,590
+A few mosquitoes have genes to resist them; they survive and breed, so over generations the insecticide on bed nets stops working.
+
+26
+00:02:07,640 --> 00:02:09,640
+That answers our malaria question!
+
+27
+00:02:09,690 --> 00:02:20,750
+New insecticides must be developed.

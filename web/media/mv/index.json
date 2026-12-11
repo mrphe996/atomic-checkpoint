@@ -416303,9 +416303,9 @@
    "oldvoice": true
   },
   "3.1": {
-   "src": "media/mv/sc9/3-1.mp4?v=7000978",
-   "poster": "media/mv/sc9/3-1_poster.jpg",
-   "srt": "media/mv/sc9/3-1.srt",
+   "src": "media/mv/sc9/3-1-2.mp4?v=7000978",
+   "poster": "media/mv/sc9/3-1-2_poster.jpg",
+   "srt": "media/mv/sc9/3-1-2.srt",
    "dur": 143.6,
    "captions": [
     [
@@ -416425,761 +416425,553 @@
     "s9u03v1k6": 84.68,
     "s9u03v1k7": 84.68
    },
-   "up": false,
+   "up": true,
    "burned": true,
    "oldvoice": true
   },
   "3.2": {
-   "src": "media/mv/sc9/3-2.mp4?v=5334684",
-   "poster": "media/mv/sc9/3-2_poster.jpg",
-   "srt": "media/mv/sc9/3-2.srt",
-   "dur": 146.47,
+   "src": "media/mv/sc9/3-2-2.mp4?v=6783410",
+   "poster": "media/mv/sc9/3-2-2_poster.jpg",
+   "srt": "media/mv/sc9/3-2-2.srt",
+   "dur": 155.24,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.69,
-     "Stage 9 Science."
-    ],
-    [
-     2.67,
-     "Lesson 3.2: Inheritance and fetal development."
-    ],
-    [
-     5.47,
-     "In this lesson, you will learn to describe fertilisation and explain how sex is determined by X and Y chromosomes."
-    ],
-    [
-     12.4,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     22.71,
+     7.8,
      "Every egg carries an X chromosome."
     ],
     [
-     24.81,
+     9.94,
      "A sperm carries either an X or a Y."
     ],
     [
-     26.98,
-     "We model this by tossing a coin 100 times:"
+     12.14,
+     "We model this by tossing a coin 100 times: heads for an X sperm, tails for a Y sperm."
     ],
     [
-     29.58,
-     "heads for an X sperm, tails for a Y sperm."
-    ],
-    [
-     32.18,
+     18.5,
      "Predict: how many of the 100 'babies' will be girls?"
     ],
     [
-     35.4,
+     21.5,
      "Pause and decide."
     ],
     [
-     37.11,
-     "Watch. After 20 tosses, there are 11 girls and 9 boys."
+     26.54,
+     "Watch."
     ],
     [
-     42.0,
-     "After 100 tosses, there are 48 girls and 52 boys:"
+     26.99,
+     "After 20 tosses, there are 11 girls and 9 boys."
     ],
     [
-     45.87,
-     "very close to half each."
+     31.53,
+     "After 100 tosses, there are 48 girls and 52 boys: very close to half each."
     ],
     [
-     48.08,
+     37.91,
      "Explain what you saw."
     ],
     [
-     50.11,
-     "Half of all sperm carry an X and half carry a Y,"
+     39.11,
+     "Half of all sperm carry an X and half carry a Y, so each baby has an equal chance of being XX, a girl, or XY, a boy."
     ],
     [
-     53.09,
-     "so each baby has an equal chance of being XX, a girl,"
+     45.77,
+     "Small samples can be uneven, but with many tosses the result gets close to half and half."
     ],
     [
-     56.38,
-     "or XY, a boy."
-    ],
-    [
-     57.19,
-     "Small samples can be uneven,"
-    ],
-    [
-     58.92,
-     "but with many tosses the result gets close to half and half."
-    ],
-    [
-     62.64,
+     51.89,
      "The father's sperm decides the sex."
     ],
     [
-     64.82,
+     53.85,
      "Pause and explain it in your own words."
     ],
     [
-     67.89,
+     60.93,
      "Inheritance is the passing of traits from parents to offspring."
     ],
     [
-     72.39,
+     64.71,
      "Sperm and egg cells have only 23 chromosomes each."
     ],
     [
-     75.48,
-     "At fertilisation their nuclei fuse,"
+     71.77,
+     "At fertilisation their nuclei fuse, making a zygote with all 46 and a unique combination of DNA."
     ],
     [
-     77.65,
-     "making a zygote with all 46 and a unique combination of DNA."
-    ],
-    [
-     82.03,
+     78.41,
      "One pair of chromosomes decides sex: females are XX and males are XY."
     ],
     [
-     87.05,
-     "Every egg carries an X,"
+     84.18,
+     "Every egg carries an X, but a sperm can carry an X or a Y."
     ],
     [
-     88.48,
-     "but a sperm can carry an X or a Y."
+     87.27,
+     "So the father's sperm decides: X makes a girl, Y makes a boy, about fifty-fifty."
     ],
     [
-     90.6,
-     "So the father's sperm decides: X makes a girl, Y makes a boy,"
+     95.59,
+     "The zygote divides into a ball of cells, which implants in the uterus wall."
     ],
     [
-     94.39,
-     "about fifty-fifty."
-    ],
-    [
-     96.18,
-     "The zygote divides into a ball of cells,"
-    ],
-    [
-     99.39,
-     "which implants in the uterus wall."
-    ],
-    [
-     101.49,
+     99.98,
      "It's called an embryo until about nine weeks, then a fetus."
     ],
     [
-     105.15,
-     "If one zygote splits in two, we get identical twins;"
+     103.44,
+     "If one zygote splits in two, we get identical twins; two separate eggs give non-identical twins."
     ],
     [
-     108.37,
-     "two separate eggs give non-identical twins."
-    ],
-    [
-     111.7,
+     113.96,
      "The fetus grows in the uterus for about 40 weeks."
     ],
     [
-     115.34,
-     "The placenta passes oxygen,"
+     116.97,
+     "The placenta passes oxygen, nutrients and antibodies from the mother and takes away wastes."
     ],
     [
-     117.01,
-     "nutrients and antibodies from the mother and takes away wastes."
+     122.55,
+     "The umbilical cord connects them, and the amnion and its fluid cushion the fetus."
     ],
     [
-     120.92,
-     "The umbilical cord connects them,"
+     131.57,
+     "Harmful substances also cross the placenta, especially in the first weeks, when organs form."
     ],
     [
-     122.97,
-     "and the amnion and its fluid cushion the fetus."
+     136.88,
+     "A balanced diet with folic acid, iron and calcium is vital."
     ],
     [
-     126.55,
-     "Harmful substances also cross the placenta, especially in the first weeks,"
-    ],
-    [
-     131.83,
-     "when organs form. A balanced diet with folic acid, iron and calcium is vital."
-    ],
-    [
-     136.56,
+     141.29,
      "Smoking, alcohol and drugs can cause birth defects, low birth weight or miscarriage."
     ]
    ],
    "times": {
-    "s9u03v2k1": 36.81,
-    "s9u03v2k2": 67.51,
-    "s9u03v2k3": 81.71,
-    "s9u03v2k4": 95.81,
-    "s9u03v2k5": 111.51,
-    "s9u03v2k6": 126.21,
-    "s9u03v2k7": 141.91
+    "s9u03v2k1": 25.04,
+    "s9u03v2k2": 58.58,
+    "s9u03v2k3": 70.27,
+    "s9u03v2k4": 94.09,
+    "s9u03v2k5": 111.61,
+    "s9u03v2k6": 130.07,
+    "s9u03v2k7": 148.82
    },
    "chapters": [
     [
-     22.71,
-     "Predict, watch, explain: a coin model of boy or girl"
+     7.55,
+     "Predict, watch, explain: tossing coins"
     ],
     [
-     67.89,
-     "Fertilisation and inheritance"
+     60.68,
+     "Fertilisation and sex"
     ],
     [
-     111.7,
-     "How does the fetus develop?"
+     113.71,
+     "Growing in the uterus"
     ]
    ],
    "rev": {
-    "s9u03v2k1": 22.709,
-    "s9u03v2k2": 22.709,
-    "s9u03v2k3": 67.889,
-    "s9u03v2k4": 67.889,
-    "s9u03v2k5": 67.889,
-    "s9u03v2k6": 111.699,
-    "s9u03v2k7": 111.699
+    "s9u03v2k1": 7.55,
+    "s9u03v2k2": 7.55,
+    "s9u03v2k3": 60.68,
+    "s9u03v2k4": 60.68,
+    "s9u03v2k5": 60.68,
+    "s9u03v2k6": 113.71,
+    "s9u03v2k7": 113.71
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "3.3": {
-   "src": "media/mv/sc9/3-3.mp4?v=3580038",
-   "poster": "media/mv/sc9/3-3_poster.jpg",
-   "srt": "media/mv/sc9/3-3.srt",
-   "dur": 95.26,
+   "src": "media/mv/sc9/3-3-2.mp4?v=4947642",
+   "poster": "media/mv/sc9/3-3-2_poster.jpg",
+   "srt": "media/mv/sc9/3-3-2.srt",
+   "dur": 103.24,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.7,
-     "Stage 9 Science."
-    ],
-    [
-     2.68,
-     "Lesson 3.3: What is variation?"
-    ],
-    [
-     4.52,
-     "In this lesson, you will learn to distinguish inherited from environmental variation."
-    ],
-    [
-     9.72,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     20.09,
+     7.8,
      "Look around your class: unless there are identical twins, everyone looks different."
     ],
     [
-     25.2,
-     "Variation is the differences between members of the same species, like height,"
+     12.73,
+     "Variation is the differences between members of the same species, like height, eye colour, earlobes or blood group."
     ],
     [
-     30.0,
-     "eye colour, earlobes or blood group."
-    ],
-    [
-     32.22,
+     19.56,
      "Some variation, like blood group, can't even be seen."
     ],
     [
-     36.15,
-     "Individuals of a species share almost the same DNA,"
+     26.76,
+     "Individuals of a species share almost the same DNA, but small differences in DNA cause variation."
     ],
     [
-     40.06,
-     "but small differences in DNA cause variation."
+     32.57,
+     "Each gamete carries a different half set of DNA, so every fertilised egg gets a new combination."
     ],
     [
-     42.87,
-     "Each gamete carries a different half set of DNA,"
-    ],
-    [
-     45.87,
-     "so every fertilised egg gets a new combination."
-    ],
-    [
-     48.8,
+     38.32,
      "That's inherited variation."
     ],
     [
-     51.14,
+     43.99,
      "Not all variation is genetic."
     ],
     [
-     53.68,
-     "Climate, nutrition and soil also matter:"
+     45.74,
+     "Climate, nutrition and soil also matter: hydrangeas are blue in acidic soil and pink in alkaline soil, exercise builds muscles, and sunshine darkens skin."
     ],
     [
-     56.18,
-     "hydrangeas are blue in acidic soil and pink in alkaline soil,"
-    ],
-    [
-     59.99,
-     "exercise builds muscles, and sunshine darkens skin."
-    ],
-    [
-     63.18,
+     55.03,
      "That's environmental variation."
     ],
     [
-     65.76,
-     "A class of thirty students measured their heights"
+     64.84,
+     "A class of thirty students measured their heights and grouped them into ranges of five centimetres."
     ],
     [
-     69.47,
-     "and grouped them into ranges of five centimetres."
-    ],
-    [
-     73.23,
+     74.77,
      "Most students are in the middle groups, between 150 and 159 centimetres."
     ],
     [
-     78.5,
+     79.65,
      "Only a few are very short or very tall."
     ],
     [
-     81.62,
-     "Pause and decide: is height an example of continuous or discontinuous variation,"
-    ],
-    [
-     87.35,
-     "and is it caused by genes, the environment, or both?"
+     86.34,
+     "Pause and decide: is height an example of continuous or discontinuous variation, and is it caused by genes, the environment, or both?"
     ]
    ],
    "times": {
-    "s9u03v3k1": 32.09,
-    "s9u03v3k2": 48.69,
-    "s9u03v3k3": 63.09,
-    "s9u03v3k4": 65.39,
-    "s9u03v3k5": 78.39,
-    "s9u03v3k6": 81.49,
-    "s9u03v3k7": 90.79
+    "s9u03v3k1": 25.26,
+    "s9u03v3k2": 42.49,
+    "s9u03v3k3": 59.44,
+    "s9u03v3k4": 62.49,
+    "s9u03v3k5": 73.27,
+    "s9u03v3k6": 84.84,
+    "s9u03v3k7": 96.81
    },
    "chapters": [
     [
-     20.09,
-     "What is variation?"
+     7.55,
+     "Variation"
     ],
     [
-     65.76,
-     "Class data: the heights of 30 students"
+     64.59,
+     "Real data: heights in a class"
     ]
    ],
    "rev": {
-    "s9u03v3k1": 20.091,
-    "s9u03v3k2": 20.091,
-    "s9u03v3k3": 20.091,
-    "s9u03v3k4": 20.091,
-    "s9u03v3k5": 65.761,
-    "s9u03v3k6": 65.761,
-    "s9u03v3k7": 65.761
+    "s9u03v3k1": 7.55,
+    "s9u03v3k2": 7.55,
+    "s9u03v3k3": 7.55,
+    "s9u03v3k4": 7.55,
+    "s9u03v3k5": 64.59,
+    "s9u03v3k6": 64.59,
+    "s9u03v3k7": 64.59
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "3.4": {
-   "src": "media/mv/sc9/3-4.mp4?v=5089381",
-   "poster": "media/mv/sc9/3-4_poster.jpg",
-   "srt": "media/mv/sc9/3-4.srt",
-   "dur": 132.85,
+   "src": "media/mv/sc9/3-4-2.mp4?v=6700096",
+   "poster": "media/mv/sc9/3-4-2_poster.jpg",
+   "srt": "media/mv/sc9/3-4-2.srt",
+   "dur": 140.8,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.71,
-     "Stage 9 Science."
-    ],
-    [
-     2.69,
-     "Lesson 3.4: Natural selection."
-    ],
-    [
-     4.53,
-     "In this lesson, you will learn to explain natural selection, including antibiotic and insecticide resistance."
-    ],
-    [
-     11.22,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     21.62,
+     7.8,
      "Ten red and ten green paper worms are scattered on grass."
     ],
     [
-     25.1,
-     "Students act as hungry birds and pick up as"
+     11.03,
+     "Students act as hungry birds and pick up as many worms as they can in one minute."
     ],
     [
-     27.73,
-     "many worms as they can in one minute."
-    ],
-    [
-     29.99,
+     16.63,
      "Predict: which colour will survive better?"
     ],
     [
-     32.56,
+     19.36,
      "Pause and decide."
     ],
     [
-     34.24,
-     "Watch. After 30 seconds, most of the red worms have been found,"
+     24.52,
+     "Watch."
     ],
     [
-     38.93,
-     "but only one green worm."
+     24.89,
+     "After 30 seconds, most of the red worms have been found, but only one green worm."
     ],
     [
-     41.1,
-     "After one minute, just one red worm is left,"
+     30.98,
+     "After one minute, just one red worm is left, but eight green worms have survived."
     ],
     [
-     44.6,
-     "but eight green worms have survived."
-    ],
-    [
-     47.52,
+     39.8,
      "Explain what you saw."
     ],
     [
-     49.53,
-     "The green worms are camouflaged against the grass,"
+     41.08,
+     "The green worms are camouflaged against the grass, so the 'birds' find them less easily."
     ],
     [
-     52.58,
-     "so the 'birds' find them less easily."
+     47.44,
+     "In a real population, the better-camouflaged individuals survive, breed and pass on their genes, so over many generations more of the population has that variation."
     ],
     [
-     54.83,
-     "In a real population, the better-camouflaged individuals survive,"
-    ],
-    [
-     58.8,
-     "breed and pass on their genes,"
-    ],
-    [
-     60.62,
-     "so over many generations more of the population has that variation."
-    ],
-    [
-     64.71,
+     56.92,
      "Pause and explain it in your own words."
     ],
     [
-     67.74,
+     64.07,
      "A population of mice has light grey and dark grey fur."
     ],
     [
-     71.64,
+     67.18,
      "Owls hunt at night and spot the light mice more easily."
     ],
     [
-     75.0,
+     70.34,
      "Dark mice survive, breed and pass on their dark fur."
     ],
     [
-     78.18,
+     74.33,
      "Over generations, almost all the mice are dark."
     ],
     [
-     81.05,
+     77.15,
      "This is natural selection."
     ],
     [
-     83.29,
+     82.76,
      "Darwin based this theory on Galápagos finches, whose beaks suited different foods."
     ],
     [
-     89.03,
+     87.69,
      "Individuals vary, and more are born than can survive."
     ],
     [
-     92.25,
+     90.87,
      "Those with favourable variations survive and pass them on."
     ],
     [
-     95.79,
+     94.36,
      "Over time, new species can form."
     ],
     [
-     98.4,
+     100.33,
      "Natural selection can be fast in species that reproduce quickly."
     ],
     [
-     102.9,
-     "In a population of bacteria,"
+     104.14,
+     "In a population of bacteria, one may carry a variation that resists an antibiotic."
     ],
     [
-     104.6,
-     "one may carry a variation that resists an antibiotic."
-    ],
-    [
-     107.83,
+     109.03,
      "The antibiotic kills the rest, and the resistant ones multiply into 'super bugs'."
     ],
     [
-     113.43,
+     117.91,
      "Insecticides work the same way."
     ],
     [
-     116.06,
-     "A few mosquitoes have genes to resist them; they survive and breed,"
+     119.78,
+     "A few mosquitoes have genes to resist them; they survive and breed, so over generations the insecticide on bed nets stops working."
     ],
     [
-     120.15,
-     "so over generations the insecticide on bed nets stops working."
-    ],
-    [
-     123.94,
+     127.64,
      "That answers our malaria question!"
     ],
     [
-     126.02,
+     129.69,
      "New insecticides must be developed."
     ]
    ],
    "times": {
-    "s9u03v4k1": 33.92,
-    "s9u03v4k2": 47.42,
-    "s9u03v4k3": 67.42,
-    "s9u03v4k4": 82.92,
-    "s9u03v4k5": 98.02,
-    "s9u03v4k6": 113.12,
-    "s9u03v4k7": 128.42
+    "s9u03v4k1": 23.02,
+    "s9u03v4k2": 38.3,
+    "s9u03v4k3": 61.72,
+    "s9u03v4k4": 81.26,
+    "s9u03v4k5": 98.83,
+    "s9u03v4k6": 116.41,
+    "s9u03v4k7": 134.36
    },
    "chapters": [
     [
-     21.62,
-     "Predict, watch, explain: hunting for camouflaged worms"
+     7.55,
+     "Predict, watch, explain: paper worms"
     ],
     [
-     67.74,
+     63.82,
      "Natural selection"
-    ],
-    [
-     98.4,
-     "Natural selection in action"
     ]
    ],
    "rev": {
-    "s9u03v4k1": 21.618,
-    "s9u03v4k2": 21.618,
-    "s9u03v4k3": 21.618,
-    "s9u03v4k4": 67.738,
-    "s9u03v4k5": 67.738,
-    "s9u03v4k6": 98.398,
-    "s9u03v4k7": 98.398
+    "s9u03v4k1": 7.55,
+    "s9u03v4k2": 7.55,
+    "s9u03v4k3": 7.55,
+    "s9u03v4k4": 63.82,
+    "s9u03v4k5": 63.82,
+    "s9u03v4k6": 63.82,
+    "s9u03v4k7": 63.82
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "3.5": {
-   "src": "media/mv/sc9/3-5.mp4?v=5320680",
-   "poster": "media/mv/sc9/3-5_poster.jpg",
-   "srt": "media/mv/sc9/3-5.srt",
-   "dur": 153.72,
+   "src": "media/mv/sc9/3-5-2.mp4?v=6907818",
+   "poster": "media/mv/sc9/3-5-2_poster.jpg",
+   "srt": "media/mv/sc9/3-5-2.srt",
+   "dur": 158.04,
    "captions": [
     [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.7,
-     "Stage 9 Science."
-    ],
-    [
-     2.68,
-     "Lesson 3.5: Populations and environment."
-    ],
-    [
-     5.13,
-     "In this lesson, you will learn to describe how environmental changes, including human activity, affect populations and can cause extinction."
-    ],
-    [
-     13.69,
-     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
-    ],
-    [
-     24.05,
+     7.8,
      "A population is a group of one species living in the same habitat."
     ],
     [
-     28.16,
+     11.71,
      "It needs food, water and shelter."
     ],
     [
-     30.21,
+     13.67,
      "The largest population a habitat can support is its carrying capacity."
     ],
     [
-     34.56,
+     17.82,
      "If a species dies out completely, it becomes extinct."
     ],
     [
-     38.52,
+     25.01,
      "Environmental changes affect population size."
     ],
     [
-     42.06,
+     27.74,
      "Diseases, like rinderpest in African buffalo, kill many animals."
     ],
     [
-     46.05,
-     "Natural disasters, such as the asteroid that wiped out the dinosaurs,"
+     31.63,
+     "Natural disasters, such as the asteroid that wiped out the dinosaurs, and weather hazards like droughts, fires and floods can all cause huge drops."
     ],
     [
-     50.35,
-     "and weather hazards like droughts, fires and floods can all cause huge drops."
+     44.6,
+     "Human activities do the most damage: deforestation and coral bleaching destroy habitats, overhunting and overfishing remove animals faster than they can reproduce, and pollution poisons land, water and air."
     ],
     [
-     55.82,
-     "Human activities do the most damage: deforestation and coral bleaching destroy habitats,"
-    ],
-    [
-     62.05,
-     "overhunting and overfishing remove animals faster than they can reproduce,"
-    ],
-    [
-     66.67,
-     "and pollution poisons land, water and air."
-    ],
-    [
-     69.94,
+     62.04,
      "Twenty rabbits are released on a small island with plenty of grass and no predators."
     ],
     [
-     75.85,
+     67.05,
      "Their numbers are counted each year."
     ],
     [
-     78.8,
-     "At first the population grows slowly, then very quickly,"
+     70.19,
+     "At first the population grows slowly, then very quickly, because there is plenty of food and space."
     ],
     [
-     83.11,
-     "because there is plenty of food and space."
+     80.18,
+     "After about five years, the numbers level off at around 460 to 470 rabbits."
     ],
     [
-     86.44,
-     "After about five years,"
+     85.53,
+     "Pause and decide: why does the population stop growing, and what is this maximum number called?"
     ],
     [
-     88.67,
-     "the numbers level off at around 460 to 470 rabbits."
-    ],
-    [
-     92.65,
-     "Pause and decide: why does the population stop growing,"
-    ],
-    [
-     96.9,
-     "and what is this maximum number called?"
-    ],
-    [
-     100.05,
+     97.21,
      "Now it is your turn to shine!"
     ],
     [
-     102.51,
+     98.91,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     107.2,
+     103.6,
      "Question 1: How many chromosomes are in a human egg cell?"
     ],
     [
-     111.63,
+     107.02,
      "Pause the video now."
     ],
     [
-     113.58,
+     112.22,
      "Answer: 23."
     ],
     [
-     116.31,
+     114.71,
      "Question 2: Which parent decides the sex of a baby, and why?"
     ],
     [
-     120.92,
+     118.31,
      "Pause the video now."
     ],
     [
-     122.88,
+     123.51,
      "Answer: The father: his sperm carries an X or a Y."
     ],
     [
-     127.57,
+     127.24,
      "Question 3: Give one example of environmental variation."
     ],
     [
-     131.93,
+     130.76,
      "Pause the video now."
     ],
     [
-     133.9,
+     136.07,
      "Answer: Hydrangea colour, muscle size or crop height."
     ],
     [
-     138.76,
+     140.19,
      "Question 4: Why did insecticide nets become less effective?"
     ],
     [
-     143.3,
+     143.9,
      "Pause the video now."
     ],
     [
-     145.25,
+     149.2,
      "Answer: Resistant mosquitoes survived and bred."
     ]
    ],
    "times": {
-    "s9u03v5k1": 34.45,
-    "s9u03v5k2": 55.45,
-    "s9u03v5k3": 69.55,
-    "s9u03v5k4": 86.25,
-    "s9u03v5k5": 99.75,
-    "s9u03v5k6": 131.85,
-    "s9u03v5k7": 143.15
+    "s9u03v5k1": 23.51,
+    "s9u03v5k2": 43.1,
+    "s9u03v5k3": 59.69,
+    "s9u03v5k4": 78.68,
+    "s9u03v5k5": 94.86,
+    "s9u03v5k6": 134.57,
+    "s9u03v5k7": 147.7
    },
    "chapters": [
     [
-     24.05,
-     "Populations and environmental change"
+     7.55,
+     "Populations"
     ],
     [
-     69.94,
-     "Data: rabbits released on a small island"
+     61.79,
+     "Real data: rabbits on an island"
     ],
     [
-     100.05,
-     "Quick quiz"
+     96.96,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s9u03v5k1": 24.054,
-    "s9u03v5k2": 24.054,
-    "s9u03v5k3": 24.054,
-    "s9u03v5k4": 69.944,
-    "s9u03v5k5": 69.944,
-    "s9u03v5k6": 100.054,
-    "s9u03v5k7": 100.054
+    "s9u03v5k1": 7.55,
+    "s9u03v5k2": 7.55,
+    "s9u03v5k3": 7.55,
+    "s9u03v5k4": 61.79,
+    "s9u03v5k5": 61.79,
+    "s9u03v5k6": 96.96,
+    "s9u03v5k7": 96.96
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "4.1": {
    "src": "media/mv/sc9/4-1.mp4?v=10112385",

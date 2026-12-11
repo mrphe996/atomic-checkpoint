@@ -1,0 +1,83 @@
+1
+00:00:07,800 --> 00:00:10,740
+Welcome to Unit 3: Variation and Inheritance.
+
+2
+00:00:10,790 --> 00:00:16,790
+Malaria, spread by mosquitoes, kills more than half a million people a year.
+
+3
+00:00:16,840 --> 00:00:22,390
+Insecticide-treated bed nets protect sleepers, but they have become less effective over time.
+
+4
+00:00:22,440 --> 00:00:22,630
+Why?
+
+5
+00:00:22,680 --> 00:00:26,710
+By the end of this unit, you'll know.
+
+6
+00:00:26,760 --> 00:00:35,090
+Inside the nucleus of every cell are chromosomes, carrying the genetic information that controls the cell.
+
+7
+00:00:35,140 --> 00:00:40,860
+Each species has a set number: humans have 23 pairs, 46 in all, including one pair of sex chromosomes.
+
+8
+00:00:40,910 --> 00:00:47,120
+Camels have 74, and fruit flies just 8!
+
+9
+00:00:47,170 --> 00:00:50,340
+Each chromosome carries hundreds or thousands of genes.
+
+10
+00:00:50,390 --> 00:00:55,510
+A gene is a section of DNA that controls a characteristic, or trait, such as eye colour.
+
+11
+00:00:55,560 --> 00:01:04,480
+Genes can have different forms: one form may give a cat long fur, another short fur.
+
+12
+00:01:04,530 --> 00:01:07,030
+Chromosomes are made of DNA and proteins.
+
+13
+00:01:07,080 --> 00:01:15,370
+A DNA molecule has two strands twisted like a ladder: a double helix.
+
+14
+00:01:15,420 --> 00:01:24,880
+When cells divide, the chromosomes are copied, so each new cell gets a complete set.
+
+15
+00:01:24,930 --> 00:01:28,190
+Scientists found DNA long before they understood it.
+
+16
+00:01:28,240 --> 00:01:33,260
+In 1869, Friedrich Miescher found a substance he called nuclein.
+
+17
+00:01:33,310 --> 00:01:39,600
+Albrecht Kossel named DNA and RNA, and Phoebus Levene discovered DNA's building blocks.
+
+18
+00:01:39,650 --> 00:01:47,400
+In 1944, Avery, MacLeod and McCarty showed that DNA, not protein, carries hereditary information.
+
+19
+00:01:47,450 --> 00:01:56,480
+Then in 1953, James Watson and Francis Crick discovered the double helix structure.
+
+20
+00:01:56,530 --> 00:02:06,760
+Their model relied on Rosalind Franklin's X-ray images: science develops as people build on each other's work.
+
+21
+00:02:06,810 --> 00:02:23,550
+In 2003, the Human Genome Project mapped all human genes, helping to find genes behind disorders like cystic fibrosis.
