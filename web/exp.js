@@ -272,6 +272,7 @@
   // every unit that has an experiment: its title (shown before the code loads) – the code is web/exp/<file>.js, fetched when opened
   const META = {
     'stage7-unit01': { title: 'A fair test: salt and ice', file: 's7u01' },
+    'stage7-unit02': { title: 'Measuring a leaf and a stone', file: 's7u02' },
     'stage7-unit06': { title: 'Heating ice to boiling', file: 's7u06' },
     'stage7-unit08': { title: 'Testing and neutralising', file: 's7u08' }
   };
