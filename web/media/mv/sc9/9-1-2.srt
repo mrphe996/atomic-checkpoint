@@ -1,0 +1,107 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 9 Science.
+
+3
+00:00:02,650 --> 00:00:04,290
+Lesson 9.1: What is density?
+
+4
+00:00:04,340 --> 00:00:11,590
+In this lesson, you will learn to measure the volume of regular and irregular objects and the mass of solids and liquids.
+
+5
+00:00:11,640 --> 00:00:22,120
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,170 --> 00:00:23,880
+Welcome to Unit 9: Density.
+
+7
+00:00:23,930 --> 00:00:31,390
+An iceberg is a floating mass of freshwater ice, sometimes 100 metres long, and most of it hides below the surface.
+
+8
+00:00:31,440 --> 00:00:35,760
+As the planet warms, more icebergs break off the polar ice shelves.
+
+9
+00:00:35,810 --> 00:00:38,790
+Why do they float?
+
+10
+00:00:38,840 --> 00:00:41,200
+To find density, we need volume and mass.
+
+11
+00:00:41,250 --> 00:00:46,970
+For a regular solid like a cuboid, volume equals length times width times height.
+
+12
+00:00:47,020 --> 00:00:50,850
+For an irregular object, use Archimedes' displacement method.
+
+13
+00:00:50,900 --> 00:00:54,420
+Read the water level, add the object, and read it again.
+
+14
+00:00:54,470 --> 00:01:04,390
+If the water rises from 50 to 60 cubic centimetres, the key's volume is 10 cubic centimetres.
+
+15
+00:01:04,440 --> 00:01:06,050
+Measure mass with a balance.
+
+16
+00:01:06,100 --> 00:01:13,000
+For a liquid, weigh the empty container, then the container with liquid, and subtract.
+
+17
+00:01:13,050 --> 00:01:16,600
+A box of stones is much heavier than the same box of feathers.
+
+18
+00:01:16,650 --> 00:01:21,610
+Stone has a higher density: more mass is packed into the same volume.
+
+19
+00:01:21,660 --> 00:01:31,570
+Density is mass per unit volume: density equals mass divided by volume, measured in grams per cubic centimetre or kilograms per cubic metre.
+
+20
+00:01:31,620 --> 00:01:45,630
+A metal cube of 1 cubic centimetre with a mass of 11.3 grams has a density of 11.3 grams per cubic centimetre.
+
+21
+00:01:45,680 --> 00:01:52,180
+Measurements must be accurate, close to the true value, and precise, consistent when repeated.
+
+22
+00:01:52,230 --> 00:02:01,750
+Industries use density to identify substances and check that products are pure.
+
+23
+00:02:01,800 --> 00:02:07,560
+A class measures the volume and mass of four aluminium blocks of different sizes.
+
+24
+00:02:07,610 --> 00:02:13,220
+The block with a volume of 10 cubic centimetres has a mass of 27 grams.
+
+25
+00:02:13,270 --> 00:02:18,030
+The 20 cubic centimetre block has a mass of 54 grams.
+
+26
+00:02:18,080 --> 00:02:24,360
+The points lie on a straight line through the origin: doubling the volume doubles the mass.
+
+27
+00:02:24,410 --> 00:02:46,310
+Pause and decide: what is the density of aluminium, and would a 50 cubic centimetre block have the same density?

@@ -1,0 +1,71 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 9 Science.
+
+3
+00:00:02,660 --> 00:00:05,690
+Lesson 9.2: Densities of solids, liquids and gases.
+
+4
+00:00:05,740 --> 00:00:15,380
+In this lesson, you will learn to explain differences in the density of solids, liquids and gases using the particle model, and how temperature changes density.
+
+5
+00:00:15,430 --> 00:00:25,940
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:25,990 --> 00:00:31,220
+Solids are usually the densest, because their particles are packed tightly.
+
+7
+00:00:31,270 --> 00:00:35,610
+Liquid particles can move, so liquids are usually less dense.
+
+8
+00:00:35,660 --> 00:00:43,430
+Gas particles are far apart, so gases have the lowest density.
+
+9
+00:00:43,480 --> 00:00:44,700
+Structure matters too.
+
+10
+00:00:44,750 --> 00:00:51,860
+Pumice and granite rocks can be the same size, but pumice is full of air holes, making it ten times less dense than granite.
+
+11
+00:00:51,910 --> 00:00:58,450
+Metals are generally denser than non-metals.
+
+12
+00:00:58,500 --> 00:01:00,120
+Temperature changes density.
+
+13
+00:01:00,170 --> 00:01:04,800
+Heated air expands and becomes less dense, so hot air rises and cold air sinks.
+
+14
+00:01:04,850 --> 00:01:19,190
+That's how hot-air balloons fly and how sea breezes form.
+
+15
+00:01:19,240 --> 00:01:25,870
+Here are typical densities of six materials at room temperature, in grams per cubic centimetre.
+
+16
+00:01:25,920 --> 00:01:29,860
+Cork is only 0.24, ice 0.92 and water exactly 1.
+
+17
+00:01:29,910 --> 00:01:34,350
+Aluminium is 2.7, iron 7.9, and lead 11.3.
+
+18
+00:01:34,400 --> 00:01:51,510
+Pause and decide: which of these materials would float in water, and which would sink?
