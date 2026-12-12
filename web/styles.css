@@ -2804,3 +2804,5 @@ body.exam-mode .tddock{display:none}
 .xp-pulse rect{animation:xppulse .6s ease}
 @keyframes xppulse{50%{fill:#FFF1A6;transform:scale(1.04);transform-box:fill-box;transform-origin:center}}
 .xp-ice{transition:opacity .6s}
+.xp-shrink{animation:xpshrink 25s linear forwards;transform-box:fill-box;transform-origin:center}
+@keyframes xpshrink{to{transform:scale(.35)}}
