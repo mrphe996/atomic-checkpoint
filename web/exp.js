@@ -303,7 +303,8 @@
     'stage8-unit05': { title: 'Separating mixtures', file: 's8u05' },
     'stage8-unit06': { title: 'Which metal is most reactive?', file: 's8u06' },
     'stage8-unit07': { title: 'Hotter or colder?', file: 's8u07' },
-    'stage8-unit08': { title: 'Speed and turning forces', file: 's8u08' }
+    'stage8-unit08': { title: 'Speed and turning forces', file: 's8u08' },
+    'stage8-unit09': { title: 'Pressure and particles', file: 's8u09' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
