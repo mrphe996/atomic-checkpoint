@@ -402150,1812 +402150,880 @@
  },
  "sc8": {
   "8.2": {
-   "src": "media/mv/sc8/8-2.mp4?v=16335171",
-   "poster": "media/mv/sc8/8-2_poster.jpg",
-   "srt": "media/mv/sc8/8-2.srt",
-   "dur": 362.64,
+   "src": "media/mv/sc8/8-2-2.mp4?v=7710050",
+   "poster": "media/mv/sc8/8-2-2_poster.jpg",
+   "srt": "media/mv/sc8/8-2-2.srt",
+   "dur": 170.08,
    "captions": [
     [
      0.6,
      "Welcome to Camday."
     ],
     [
-     1.85,
+     1.69,
      "Stage 8 Science."
     ],
     [
-     2.95,
+     2.67,
      "Lesson 8.2: Distance–time graphs."
     ],
     [
-     7.8,
-     "Here is a line on a graph."
+     4.67,
+     "In this lesson, you will learn to interpret and draw distance to time graphs."
     ],
     [
-     9.3,
-     "It tells the whole story of a car journey, without a single word."
+     9.35,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     13.61,
-     "Somewhere in this line, the car speeds along."
+     19.95,
+     "A distance, time graph shows how an object moves."
     ],
     [
-     16.34,
-     "Somewhere, it stops completely."
+     22.73,
+     "Time goes along the horizontal axis, and distance up the vertical axis."
     ],
     [
-     18.22,
-     "Can you tell where?"
+     30.8,
+     "A flat, horizontal line means the object isn't moving: its distance stays the same."
     ],
     [
-     21.93,
-     "By the end of this lesson, you will read the story from the line alone."
+     36.66,
+     "A straight line sloping upwards means a constant speed: the same distance is covered every second."
     ],
     [
-     26.62,
-     "A distance–time graph shows how far something is from its starting point at each moment."
+     43.54,
+     "A curved line means the speed is changing."
     ],
     [
-     31.95,
-     "Time always goes along the bottom, on the horizontal axis."
+     46.0,
+     "If it gets steeper, the object is speeding up."
     ],
     [
-     35.32,
-     "Distance goes up the side, on the vertical axis."
+     48.69,
+     "The steeper the line, the faster the object is moving."
     ],
     [
-     38.65,
-     "Your turn."
+     62.84,
+     "Let's plot Lee's run."
     ],
     [
-     39.24,
-     "Which variable do you choose, and which do you measure?"
+     65.09,
+     "First, he runs 8 kilometres in 1 hour at a constant speed: a straight line sloping upwards, from A to B."
     ],
     [
-     42.48,
-     "Pause the video and type your answers."
+     71.84,
+     "Then he rests for half an hour."
     ],
     [
-     46.12,
-     "Watch the car."
+     73.64,
+     "His distance doesn't change, so the line from B to C is horizontal."
     ],
     [
-     47.16,
-     "Every 10 seconds, it travels another 100 metres."
+     78.54,
+     "Finally, he runs another 8 kilometres, taking 1.5 hours."
     ],
     [
-     56.27,
-     "Here is what we observe: equal distances in equal times."
+     81.9,
+     "The line from C to D slopes upwards again, but it's less steep than A to B, because he's running more slowly."
     ],
     [
-     59.55,
-     "And here is what the graph shows: a straight line that goes up evenly."
+     90.3,
+     "Graphs help us compare."
     ],
     [
-     64.2,
-     "A straight sloping line means a constant speed."
+     91.66,
+     "A cheetah and a man start running from the same place."
     ],
     [
-     67.0,
-     "To find the speed, divide the distance by the time."
+     94.86,
+     "The cheetah's line is very steep at first: it's much faster."
     ],
     [
-     70.58,
-     "400 metres in 40 seconds."
+     99.42,
+     "But after about 20 seconds, its line goes flat."
     ],
     [
-     72.7,
-     "400 divided by 40 is 10."
+     102.48,
+     "The cheetah has stopped, after 400 metres."
     ],
     [
-     74.75,
-     "So the speed is 10 metres per second."
+     106.22,
+     "The man's line is less steep, but it keeps rising steadily."
     ],
     [
-     78.45,
-     "Now a red car joins the blue one."
+     109.93,
+     "He can't match the cheetah's speed, but he keeps going."
     ],
     [
-     80.45,
-     "The red car goes twice as fast: 20 metres every second."
+     113.4,
+     "Where the two lines cross, the man overtakes the cheetah, and he carries on to 800 metres."
     ],
     [
-     84.35,
-     "Predict."
+     120.06,
+     "Fast isn't everything: endurance matters too!"
     ],
     [
-     84.83,
-     "How will the red car's line look, compared with the blue car's line?"
-    ],
-    [
-     88.89,
-     "Pause the video and choose."
-    ],
-    [
-     91.9,
-     "Let's race them and see."
-    ],
-    [
-     100.6,
-     "Compare the two readings at 10 seconds."
-    ],
-    [
-     103.32,
-     "The blue car is 100 metres from the start."
-    ],
-    [
-     106.26,
-     "The red car is already 200 metres away."
-    ],
-    [
-     109.54,
-     "The red line is steeper."
-    ],
-    [
-     110.93,
-     "The steeper the line, the faster the car."
-    ],
-    [
-     113.3,
-     "The steepness of the line, its gradient, is the speed."
-    ],
-    [
-     116.97,
-     "This car drives for 20 seconds, then stops at a red traffic light."
-    ],
-    [
-     121.72,
-     "Watch the stopwatch."
-    ],
-    [
-     122.9,
-     "It keeps running while the car waits."
-    ],
-    [
-     125.08,
-     "The time goes up, but the car does not move."
-    ],
-    [
-     128.22,
-     "The line is flat from 20 to 40 seconds."
-    ],
-    [
-     130.71,
-     "Why does the time go up while the distance stays the same?"
-    ],
-    [
-     134.4,
-     "Pause the video and complete the sentence."
-    ],
-    [
-     138.48,
-     "Look at the distance reading at the start and end of this part: 200 metres, and still 200 metres."
-    ],
-    [
-     144.68,
-     "The time goes up, but the distance stays the same."
-    ],
-    [
-     147.88,
-     "The car is stationary."
-    ],
-    [
-     149.84,
-     "When the light turns green, the car moves off again, and the line slopes up once more."
-    ],
-    [
-     155.37,
-     "Your turn."
-    ],
-    [
-     155.96,
-     "Match each shape of line to what the object is doing."
-    ],
-    [
-     159.12,
-     "Pause the video and match them."
-    ],
-    [
-     162.36,
-     "Tom walks 3 kilometres in the first hour."
-    ],
-    [
-     164.86,
-     "He rests for half an hour."
-    ],
-    [
-     166.45,
-     "Then he walks 3 more kilometres in one and a half hours."
-    ],
-    [
-     169.86,
-     "Let's draw his journey."
-    ],
-    [
-     171.81,
-     "Point A is the start."
-    ],
-    [
-     173.12,
-     "After 1 hour he is 3 kilometres away: point B."
-    ],
-    [
-     175.98,
-     "We join them with a straight line."
-    ],
-    [
-     178.64,
-     "Speed from A to B: 3 kilometres divided by 1 hour is 3 kilometres per hour."
-    ],
-    [
-     184.07,
-     "He rests for half an hour."
-    ],
-    [
-     185.59,
-     "Time goes on, distance stays at 3 kilometres, so the line from B to C is flat."
-    ],
-    [
-     190.71,
-     "From C to D he walks 3 kilometres in one and a half hours."
-    ],
-    [
-     194.53,
-     "3 divided by 1.5 is 2 kilometres per hour."
-    ],
-    [
-     197.85,
-     "2 kilometres per hour is slower than 3, so the line from C to D is less steep."
-    ],
-    [
-     202.56,
-     "The numbers and the picture agree."
-    ],
-    [
-     205.16,
+     124.68,
      "A cyclist rides to school."
     ],
     [
-     206.84,
-     "This graph shows her distance from home every 20 seconds."
+     126.35,
+     "Her distance from home is recorded every 20 seconds."
     ],
     [
-     211.07,
-     "Use the graph."
+     130.7,
+     "For the first 40 seconds the line is straight and steep: she covers 100 metres every 20 seconds."
     ],
     [
-     211.96,
-     "What was her speed from 0 to 40 seconds, in metres per second?"
+     138.57,
+     "From 40 to 60 seconds the line is flat while she waits at traffic lights."
     ],
     [
-     215.87,
-     "Pause the video and type your answer."
+     144.04,
+     "Then she rides on, but the line is less steep."
     ],
     [
-     219.61,
-     "From 0 to 40 seconds she rides 200 metres."
-    ],
-    [
-     222.98,
-     "200 divided by 40 is 5."
-    ],
-    [
-     224.82,
-     "Her speed was 5 metres per second."
-    ],
-    [
-     228.1,
-     "Now match each part of her journey to what she was doing."
-    ],
-    [
-     231.44,
-     "Pause the video and match them."
-    ],
-    [
-     234.66,
-     "From 40 to 60 seconds the line is flat: she waited at the traffic lights."
-    ],
-    [
-     240.01,
-     "From 60 to 120 seconds she rode 180 metres in 60 seconds: 3 metres per second, slower than before."
-    ],
-    [
-     247.74,
-     "A cheetah and a runner start together."
-    ],
-    [
-     250.18,
-     "The cheetah sprints 400 metres in 20 seconds, then stops to rest."
-    ],
-    [
-     254.35,
-     "The runner keeps going at a steady 5 metres per second."
-    ],
-    [
-     258.44,
-     "Predict."
-    ],
-    [
-     258.98,
-     "After 160 seconds, who is further from the start?"
-    ],
-    [
-     262.27,
-     "Pause the video and choose."
-    ],
-    [
-     265.49,
-     "Let's run it."
-    ],
-    [
-     277.88,
-     "At first the cheetah's line is very steep."
-    ],
-    [
-     280.34,
-     "Then it is flat: the cheetah has stopped."
-    ],
-    [
-     282.74,
-     "The runner's line is less steep, but it keeps rising."
-    ],
-    [
-     286.4,
-     "Where the lines cross, at 80 seconds, the runner overtakes."
-    ],
-    [
-     290.65,
-     "After 160 seconds the runner is 800 metres from the start, and the cheetah only 400."
-    ],
-    [
-     297.24,
-     "Two students explain a flat part of a distance–time graph."
-    ],
-    [
-     300.63,
-     "Aisha says: the car is moving at a steady speed along a flat road."
-    ],
-    [
-     304.49,
-     "Ben says: the car is not moving."
-    ],
-    [
-     306.92,
-     "Which detail decides?"
-    ],
-    [
-     308.16,
-     "The distance readings at the start and the end of the flat part."
-    ],
-    [
-     313.99,
-     "Both are 200 metres."
-    ],
-    [
-     315.21,
-     "The distance did not change, so the car did not move."
-    ],
-    [
-     318.45,
-     "Ben is right."
-    ],
-    [
-     319.25,
-     "The graph is not a picture of the road: it shows distance against time."
-    ],
-    [
-     324.14,
-     "Now look again at the line from the start of the lesson."
-    ],
-    [
-     327.43,
-     "Tell yourself the story of the journey before I do."
-    ],
-    [
-     334.98,
-     "For 20 seconds the car moved at a steady 10 metres per second."
-    ],
-    [
-     339.08,
-     "Then the line is flat: it stopped for 20 seconds."
-    ],
-    [
-     342.33,
-     "Then the line is steeper: it went faster, 20 metres per second."
-    ],
-    [
-     347.05,
-     "Remember."
-    ],
-    [
-     347.6,
-     "A sloping straight line means a constant speed."
-    ],
-    [
-     350.49,
-     "Steeper means faster."
-    ],
-    [
-     351.78,
-     "A flat line means stationary."
-    ],
-    [
-     353.56,
-     "And speed equals distance divided by time."
-    ],
-    [
-     356.69,
-     "Great work! Now practice lesson 8.2 on Camday."
+     147.99,
+     "Pause and decide: what was her speed in the first 40 seconds, and was she faster or slower after the traffic lights?"
     ]
    ],
    "times": {
-    "s8u08v2k1": 45.07,
-    "s8u08v2k3": 90.85,
-    "s8u08v2k4": 137.43,
-    "s8u08v2k2": 161.31,
-    "s8u08v2k5": 218.56,
-    "s8u08v2k6": 233.61,
-    "s8u08v2k7": 264.44
+    "s8u08v2k1": 29.3,
+    "s8u08v2k3": 54.39,
+    "s8u08v2k4": 57.44,
+    "s8u08v2k2": 60.49,
+    "s8u08v2k5": 157.55,
+    "s8u08v2k6": 160.6,
+    "s8u08v2k7": 163.65
    },
    "chapters": [
     [
-     7.55,
-     "A line that tells a story"
+     19.7,
+     "Distance–time graphs"
     ],
     [
-     26.37,
-     "Distance and time"
+     62.59,
+     "Plotting Lee's run"
     ],
     [
-     45.87,
-     "A steady speed makes a straight line"
+     90.05,
+     "A cheetah and a runner"
     ],
     [
-     78.19,
-     "Faster means steeper"
-    ],
-    [
-     116.72,
-     "When the car stops"
-    ],
-    [
-     162.11,
-     "Worked example: Tom's walk"
-    ],
-    [
-     204.91,
-     "Your turn: the cyclist"
-    ],
-    [
-     247.49,
-     "New situation: the cheetah and the runner"
-    ],
-    [
-     296.99,
-     "Common mistake: a flat line"
-    ],
-    [
-     323.89,
-     "Back to the story"
+     124.43,
+     "A cyclist rides to school"
     ]
    ],
    "rev": {
-    "s8u08v2k1": 26.37,
-    "s8u08v2k3": 78.19,
-    "s8u08v2k4": 116.72,
-    "s8u08v2k2": 116.72,
-    "s8u08v2k5": 204.91,
-    "s8u08v2k6": 204.91,
-    "s8u08v2k7": 247.49
+    "s8u08v2k1": 19.7,
+    "s8u08v2k3": 19.7,
+    "s8u08v2k4": 19.7,
+    "s8u08v2k2": 19.7,
+    "s8u08v2k5": 124.43,
+    "s8u08v2k6": 124.43,
+    "s8u08v2k7": 124.43
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "oldvoice": true
   },
   "8.1": {
-   "src": "media/mv/sc8/8-1.mp4?v=13777574",
-   "poster": "media/mv/sc8/8-1_poster.jpg",
-   "srt": "media/mv/sc8/8-1.srt",
-   "dur": 319.0,
+   "src": "media/mv/sc8/8-1-2.mp4?v=10873286",
+   "poster": "media/mv/sc8/8-1-2_poster.jpg",
+   "srt": "media/mv/sc8/8-1-2.srt",
+   "dur": 266.68,
    "captions": [
     [
      0.6,
      "Welcome to Camday."
     ],
     [
-     1.87,
+     1.68,
      "Stage 8 Science."
     ],
     [
-     2.99,
+     2.65,
      "Lesson 8.1: Speed."
     ],
     [
-     7.8,
-     "Three friends travel to school."
+     3.73,
+     "In this lesson, you will learn to calculate speed, distance and time, find average speed and compare ways of measuring speed."
     ],
     [
-     9.98,
-     "Maya cycles 3 kilometres in 12 minutes."
+     11.27,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     12.71,
-     "Ravi takes the bus 6 kilometres in 15 minutes."
+     21.79,
+     "Welcome to Unit 8: Forces and Motion."
     ],
     [
-     15.94,
-     "Leo walks 1 kilometre in 14 minutes."
+     24.24,
+     "Kicking a football, swinging a cricket bat, a rocket taking off, a car braking at the lights: every action involves forces."
     ],
     [
-     19.02,
-     "Watch them set off together."
+     33.4,
+     "Transport produces about one-fifth of the world's carbon dioxide emissions."
     ],
     [
-     29.33,
-     "Predict."
+     37.79,
+     "Understanding forces and motion can help us design more fuel-efficient vehicles."
     ],
     [
-     29.82,
-     "Who travels fastest?"
+     44.32,
+     "Speed tells us how fast something is moving: the distance travelled in each unit of time."
     ],
     [
-     31.05,
-     "Pause the video and choose."
+     50.15,
+     "People walk at about 1 metre per second, run at about 3, a car might go 15, a train 30, and a plane about 250 metres per second!"
     ],
     [
-     34.11,
-     "To compare fairly, we work out how far each person goes in the same amount of time."
+     58.6,
+     "An object that isn't moving has zero speed."
     ],
     [
-     38.95,
-     "That is speed: the distance travelled in each unit of time."
+     62.44,
+     "To calculate speed, divide the distance travelled by the time taken."
     ],
     [
-     42.94,
-     "Scientists measure speed in metres per second."
+     66.47,
+     "The SI unit is metres per second."
     ],
     [
-     45.92,
-     "For long journeys we often use kilometres per hour."
+     68.42,
+     "For longer journeys, we often use kilometres per hour."
     ],
     [
-     49.23,
-     "Walking is about 1.4 metres per second, cycling about 5, and a passenger jet about 250."
+     78.72,
+     "Let's try it."
     ],
     [
-     55.42,
-     "Your turn."
+     79.69,
+     "An Olympic athlete runs 100 metres in 10 seconds."
     ],
     [
-     56.05,
-     "Ravi's bus goes 6 kilometres in 15 minutes."
+     83.36,
+     "Speed equals 100 metres divided by 10 seconds: 10 metres per second."
     ],
     [
-     58.75,
-     "How far does it go in each minute?"
+     93.35,
+     "Speed matters everywhere in daily life."
     ],
     [
-     60.89,
-     "Pause the video and type the answer."
+     95.94,
+     "Here are four places where people measure it."
     ],
     [
-     64.55,
-     "A sprinter runs 200 metres in 25 seconds."
+     98.92,
+     "Walking to school, most people move at about 1.4 metres every second, so one kilometre takes about twelve minutes."
     ],
     [
-     67.3,
-     "What is her speed?"
+     107.48,
+     "Near schools, speed limits are lower."
     ],
     [
-     68.5,
-     "Step one: write the equation."
+     109.64,
+     "A slower car travels less distance while the driver reacts, so it can stop in time."
     ],
     [
-     70.44,
-     "Speed equals distance divided by time."
+     115.49,
+     "On sports day, a 100 metre race can be timed electronically."
     ],
     [
-     73.54,
-     "Step two: put in the values, with distance in metres and time in seconds: 200 divided by 25."
+     119.25,
+     "Speed is the distance divided by the time on the clock."
     ],
     [
-     79.48,
-     "Step three: calculate."
+     123.71,
+     "Airline pilots work out how long a flight takes by dividing the distance by the average speed of the plane."
     ],
     [
-     80.9,
-     "8."
+     130.3,
+     "In every example, speed is the distance travelled divided by the time taken."
     ],
     [
-     81.03,
-     "The unit is metres per second, because we divided metres by seconds."
+     134.99,
+     "Pause and think of one more place where speed matters."
     ],
     [
-     85.97,
-     "Now compare the friends, in kilometres per minute."
+     140.17,
+     "We can rearrange the speed equation using a speed triangle."
     ],
     [
-     89.84,
-     "Maya: 3 divided by 12 is 0.25."
+     143.24,
+     "Cover the quantity you want to find."
     ],
     [
-     92.17,
-     "Ravi: 6 divided by 15 is 0.4."
-    ],
-    [
-     94.42,
-     "Leo: 1 divided by 14 is about 0.07."
-    ],
-    [
-     97.68,
-     "Ravi is the fastest."
-    ],
-    [
-     98.84,
-     "Look at the graph: his line is the steepest."
-    ],
-    [
-     101.4,
-     "Leo is the slowest, and his line is the least steep."
-    ],
-    [
-     104.98,
-     "Your turn."
-    ],
-    [
-     105.63,
-     "A cyclist rides 12 kilometres in 30 minutes."
-    ],
-    [
-     108.51,
-     "What is her speed in kilometres per minute?"
-    ],
-    [
-     111.32,
-     "Pause the video and type your answer."
-    ],
-    [
-     115.13,
-     "Sometimes we know the speed and need the distance or the time."
-    ],
-    [
-     118.93,
-     "Rearrange the equation."
-    ],
-    [
-     120.34,
-     "Distance equals speed times time."
-    ],
-    [
-     122.36,
-     "Time equals distance divided by speed."
-    ],
-    [
-     125.24,
-     "A bus travels 180 kilometres at 60 kilometres per hour."
-    ],
-    [
-     129.32,
-     "Time equals distance divided by speed: 180 divided by 60 is 3 hours."
-    ],
-    [
-     134.92,
-     "Your turn."
-    ],
-    [
-     135.52,
-     "Match each question to the calculation that answers it."
-    ],
-    [
-     138.85,
-     "Pause the video and match them."
-    ],
-    [
-     142.12,
-     "Units matter."
-    ],
-    [
-     142.95,
-     "In 1999 a spacecraft sent to Mars was lost, because one team used imperial units and another used metric units."
-    ],
-    [
-     150.03,
-     "Always check that your quantities use matching units before you calculate."
-    ],
-    [
-     155.3,
-     "Your turn."
-    ],
-    [
-     155.94,
-     "A car travels at 20 metres per second for 30 seconds."
-    ],
-    [
-     159.31,
-     "How far does it go, in metres?"
-    ],
-    [
-     161.22,
-     "Pause the video and type your answer."
-    ],
-    [
-     164.97,
-     "Distance equals speed times time: 20 times 30 is 600 metres."
-    ],
-    [
-     169.21,
-     "Metres per second times seconds gives metres."
-    ],
-    [
-     172.94,
-     "Real things rarely move at a steady speed."
-    ],
-    [
-     175.6,
-     "Watch this runner."
-    ],
-    [
-     176.73,
-     "In each second she covers 4 metres, then 6, then 7, then 7."
-    ],
-    [
-     180.46,
-     "She is speeding up: accelerating."
-    ],
-    [
-     183.09,
-     "The line curves upwards at first, then it is straight."
-    ],
-    [
-     186.49,
-     "So we use average speed: the total distance divided by the total time."
-    ],
-    [
-     190.89,
-     "24 metres in 4 seconds: 6 metres per second."
-    ],
-    [
-     194.21,
-     "Predict."
-    ],
-    [
-     194.69,
-     "A car goes 60 kilometres in the first hour, then sits in a traffic jam for a second hour."
-    ],
-    [
-     200.05,
-     "What is its average speed for the two hours?"
-    ],
-    [
-     202.7,
-     "Pause the video and choose."
-    ],
-    [
-     205.73,
-     "Total distance 60 kilometres, total time 2 hours: 30 kilometres per hour."
-    ],
-    [
-     210.61,
-     "The time spent standing still still counts."
-    ],
-    [
-     214.04,
-     "To measure a speed, measure a distance and a time."
-    ],
-    [
-     216.97,
-     "Here a trolley runs between two light gates, 1 metre apart."
-    ],
-    [
-     220.42,
-     "Each gate is a beam of light."
-    ],
-    [
-     222.66,
-     "When the trolley cuts the first beam, a computer starts timing."
-    ],
-    [
-     226.82,
-     "When it cuts the second, the timing stops: 0.8 seconds."
-    ],
-    [
-     230.45,
-     "Speed: 1 metre divided by 0.8 seconds, 1.25 metres per second."
-    ],
-    [
-     235.1,
-     "With a hand-held stopwatch, your reaction time adds error."
-    ],
-    [
-     238.55,
-     "You might press it late and read 1 second instead, which gives only 1 metre per second."
-    ],
-    [
-     243.74,
-     "Light gates are far more accurate for short times."
-    ],
-    [
-     247.27,
-     "Your turn."
-    ],
-    [
-     247.87,
-     "How does each mistake change the result?"
-    ],
-    [
-     250.28,
-     "Pause the video and match them."
-    ],
-    [
-     253.54,
-     "Sam works out Maya's speed: 3 divided by 12 is 0.25, and writes 0.25 metres per second."
-    ],
-    [
-     259.71,
-     "Can you spot the mistake?"
-    ],
-    [
-     264.53,
-     "The distance was in kilometres and the time in minutes, so the answer is 0.25 kilometres per minute."
-    ],
-    [
-     271.08,
-     "That is 250 metres per minute, or about 4.2 metres per second."
-    ],
-    [
-     275.14,
-     "Always carry the units through the calculation."
-    ],
-    [
-     278.76,
-     "Explain to yourself why Ravi was fastest, even though he travelled for the longest time."
-    ],
-    [
-     284.09,
-     "Then listen."
-    ],
-    [
-     289.37,
-     "Speed is distance divided by time."
-    ],
-    [
-     291.44,
-     "Ravi covered the most distance in each minute, 0.4 kilometres, so his speed was highest, and his line on the graph is the steepest."
-    ],
-    [
-     299.99,
-     "Remember."
-    ],
-    [
-     300.54,
-     "Speed equals distance divided by time."
-    ],
-    [
-     302.85,
+     146.12,
      "Distance equals speed times time, and time equals distance divided by speed."
     ],
     [
-     307.48,
-     "Average speed is total distance divided by total time."
+     151.88,
+     "A car travels 150 kilometres at 50 kilometres per hour."
     ],
     [
-     310.76,
-     "And always check your units."
+     155.83,
+     "How long is the journey?"
     ],
     [
-     313.02,
-     "Great work! Now practice lesson 8.1 on Camday."
-    ]
-   ],
-   "times": {
-    "s8u08v1k2": 33.06,
-    "s8u08v1k1": 63.5,
-    "s8u08v1k3": 114.08,
-    "s8u08v1k4": 141.07,
-    "s8u08v1k5": 163.92,
-    "s8u08v1k6": 204.68,
-    "s8u08v1k7": 252.49
-   },
-   "chapters": [
-    [
-     7.55,
-     "Who is fastest?"
-    ],
-    [
-     33.86,
-     "What is speed?"
-    ],
-    [
-     64.3,
-     "Worked example: the sprinter"
-    ],
-    [
-     85.72,
-     "Back to the race"
-    ],
-    [
-     114.88,
-     "The speed triangle"
-    ],
-    [
-     141.87,
-     "Units matter"
-    ],
-    [
-     172.69,
-     "Changing speed: average speed"
-    ],
-    [
-     213.79,
-     "Measuring speed"
-    ],
-    [
-     253.29,
-     "Common mistake: mixing units"
-    ],
-    [
-     278.51,
-     "Back to the three friends"
-    ]
-   ],
-   "rev": {
-    "s8u08v1k2": 7.55,
-    "s8u08v1k1": 33.86,
-    "s8u08v1k3": 85.72,
-    "s8u08v1k4": 114.88,
-    "s8u08v1k5": 141.87,
-    "s8u08v1k6": 172.69,
-    "s8u08v1k7": 213.79
-   },
-   "up": true,
-   "burned": true
-  },
-  "8.3": {
-   "src": "media/mv/sc8/8-3.mp4?v=13309018",
-   "poster": "media/mv/sc8/8-3_poster.jpg",
-   "srt": "media/mv/sc8/8-3.srt",
-   "dur": 300.8,
-   "captions": [
-    [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.82,
-     "Stage 8 Science."
-    ],
-    [
-     2.9,
-     "Lesson 8.3: Characteristics of forces."
-    ],
-    [
-     7.8,
-     "Two teams pull on a rope."
-    ],
-    [
-     9.28,
-     "For a whole minute, nobody moves."
-    ],
-    [
-     11.23,
-     "Both teams are pulling as hard as they can."
-    ],
-    [
-     14.32,
-     "Then suddenly the green team is dragged towards the middle, and the blue team wins."
-    ],
-    [
-     19.31,
-     "What changed?"
-    ],
-    [
-     20.09,
-     "Keep the question in mind."
-    ],
-    [
-     23.7,
-     "A lorry drives along a flat road."
-    ],
-    [
-     25.95,
-     "Its engine pushes it forwards with 4000 newtons."
-    ],
-    [
-     29.23,
-     "Air resistance and friction push back with 4000 newtons."
-    ],
-    [
-     33.61,
-     "The forces are equal in size and opposite in direction."
-    ],
-    [
-     36.89,
-     "They are balanced, and the resultant force, the overall force, is zero."
-    ],
-    [
-     41.68,
-     "Balanced forces do not change the motion."
-    ],
-    [
-     44.11,
-     "A still object stays still."
-    ],
-    [
-     45.71,
-     "A moving object keeps moving at the same speed, in the same direction."
-    ],
-    [
-     49.86,
-     "So this lorry carries on at a steady speed."
-    ],
-    [
-     52.96,
-     "Your turn."
-    ],
-    [
-     53.6,
-     "Another lorry moves at a steady speed."
-    ],
-    [
-     56.04,
-     "Friction and air resistance total 3,500 newtons."
-    ],
-    [
-     59.12,
-     "What is the forward force from its engine?"
-    ],
-    [
-     61.81,
-     "Pause the video and type the answer."
-    ],
-    [
-     65.52,
-     "Here are two paper cones with the same mass, so the same weight."
-    ],
-    [
-     69.26,
-     "One is narrow and one is much wider."
-    ],
-    [
-     71.37,
-     "We drop them together."
-    ],
-    [
-     73.2,
-     "Predict."
-    ],
-    [
-     73.7,
-     "Which cone reaches the floor first?"
-    ],
-    [
-     75.87,
-     "Pause the video and choose."
-    ],
-    [
-     78.95,
-     "Let's drop them."
-    ],
-    [
-     79.83,
-     "The narrow cone lands first."
-    ],
-    [
-     83.93,
-     "As each cone speeds up, air resistance pushes up on it more and more."
-    ],
-    [
-     87.95,
-     "The wide cone has a bigger surface area, so its air resistance grows faster."
-    ],
-    [
-     92.38,
-     "It balances the weight at a lower speed, so the wide cone falls more slowly."
-    ],
-    [
-     96.8,
-     "That steady speed is called terminal speed."
-    ],
-    [
-     99.86,
-     "If the forces do not cancel, they are unbalanced, and the motion changes."
-    ],
-    [
-     104.35,
-     "A crate is pushed with 15 newtons to the right, and friction pulls 6 newtons to the left."
-    ],
-    [
-     110.37,
-     "Forces in opposite directions subtract: 15 minus 6 is 9 newtons, to the right."
-    ],
-    [
-     115.31,
-     "Forces in the same direction add."
-    ],
-    [
-     117.4,
-     "The object speeds up in the direction of the resultant."
-    ],
-    [
-     121.44,
-     "A crate has 80 newtons and 45 newtons pushing right, and 150 newtons pushing left."
-    ],
-    [
-     127.43,
-     "Step one: add the forces in the same direction."
-    ],
-    [
-     130.86,
-     "80 plus 45 is 125 newtons to the right."
-    ],
-    [
-     134.26,
-     "Step two: subtract the smaller total from the larger."
-    ],
-    [
-     137.82,
-     "150 minus 125 is 25 newtons."
-    ],
-    [
-     139.69,
-     "Step three: the larger total is to the left, so the resultant is 25 newtons to the left."
-    ],
-    [
-     145.6,
-     "The crate speeds up to the left."
-    ],
-    [
-     148.29,
-     "Your turn."
-    ],
-    [
-     148.94,
-     "A box has 30 newtons pushing right and 12 newtons pushing left."
-    ],
-    [
-     152.98,
-     "What is the resultant force, in newtons?"
-    ],
-    [
-     155.55,
-     "Pause the video and type your answer."
-    ],
-    [
-     159.33,
-     "Now match each pair of forces to its resultant."
-    ],
-    [
-     162.13,
-     "Pause the video and match them."
-    ],
-    [
-     165.38,
-     "An unbalanced force can do three things."
-    ],
-    [
-     167.72,
-     "It can make an object speed up, like a car accelerating."
-    ],
-    [
-     170.99,
-     "It can slow it down, like friction stopping a sliding book."
-    ],
-    [
-     174.44,
-     "Or it can change its direction, like a bat hitting a ball."
-    ],
-    [
-     178.38,
-     "Your turn."
-    ],
-    [
-     178.99,
-     "Match each situation to what the unbalanced force does."
-    ],
-    [
-     182.34,
-     "Pause the video and match them."
-    ],
-    [
-     185.63,
-     "A skydiver weighs 700 newtons."
-    ],
-    [
-     187.52,
-     "When she jumps, there is almost no air resistance, so the forces are unbalanced and she speeds up."
-    ],
-    [
-     194.22,
-     "As she falls faster, air resistance grows, until it equals her weight: 700 newtons up, 700 newtons down."
-    ],
-    [
-     200.93,
-     "Now the forces are balanced, and she falls at a steady terminal speed."
-    ],
-    [
-     205.99,
-     "Your turn."
-    ],
-    [
-     206.58,
-     "What is the resultant force on her at terminal speed, in newtons?"
-    ],
-    [
-     210.44,
-     "Pause the video and type your answer."
-    ],
-    [
-     214.04,
-     "Predict."
-    ],
-    [
-     214.59,
-     "She opens her parachute."
-    ],
-    [
-     216.26,
-     "Air resistance jumps to 1500 newtons, while her weight is still 700."
-    ],
-    [
-     220.96,
-     "What happens next?"
-    ],
-    [
-     222.21,
-     "Pause the video and choose."
-    ],
-    [
-     225.47,
-     "The resultant is 800 newtons upwards, against her motion, so she slows down."
-    ],
-    [
-     230.13,
-     "As she slows, air resistance falls, until it balances her weight again, at a new, much lower terminal speed."
-    ],
-    [
-     236.76,
-     "A safe landing!"
-    ],
-    [
-     238.23,
-     "Two students talk about the lorry moving at a steady speed."
-    ],
-    [
-     241.65,
-     "Kai says: it must have a bigger force forwards, or it would stop."
-    ],
-    [
-     245.43,
-     "Lena says: the forces are balanced, so its speed does not change."
-    ],
-    [
-     249.75,
-     "The deciding detail: is the speed changing?"
-    ],
-    [
-     252.32,
-     "No."
-    ],
-    [
-     252.5,
-     "A bigger forwards force would make the lorry speed up."
-    ],
-    [
-     255.73,
-     "A steady speed means the resultant force is zero."
-    ],
-    [
-     258.65,
-     "Lena is right."
-    ],
-    [
-     260.04,
-     "Now explain the tug of war yourself."
-    ],
-    [
-     262.09,
-     "Why did nobody move at first, and why did one team suddenly win?"
-    ],
-    [
-     270.3,
-     "At first the two pulls were equal and opposite: balanced, so nothing moved."
-    ],
-    [
-     274.8,
-     "Then one team pulled harder."
-    ],
-    [
-     276.47,
-     "The forces were unbalanced, and the resultant force pulled everyone in that direction."
-    ],
-    [
-     282.18,
-     "Remember."
-    ],
-    [
-     282.72,
-     "Balanced forces give no change in motion."
-    ],
-    [
-     285.21,
-     "Unbalanced forces make an object speed up, slow down or change direction."
-    ],
-    [
-     289.63,
-     "Add forces in the same direction, and subtract forces in opposite directions."
-    ],
-    [
-     294.84,
-     "Great work! Now practice lesson 8.3 on Camday."
-    ]
-   ],
-   "times": {
-    "s8u08v3k1": 64.47,
-    "s8u08v3k2": 77.9,
-    "s8u08v3k3": 158.28,
-    "s8u08v3k7": 164.33,
-    "s8u08v3k4": 184.58,
-    "s8u08v3k6": 212.99,
-    "s8u08v3k5": 224.42
-   },
-   "chapters": [
-    [
-     7.55,
-     "Tug of war"
-    ],
-    [
-     23.45,
-     "Balanced forces"
-    ],
-    [
-     65.27,
-     "Predict: falling paper cones"
-    ],
-    [
-     99.61,
-     "Unbalanced forces and the resultant"
-    ],
-    [
-     121.19,
-     "Worked example: three forces"
-    ],
-    [
-     165.13,
-     "What unbalanced forces do"
-    ],
-    [
-     185.38,
-     "New situation: a skydiver"
-    ],
-    [
-     237.98,
-     "Common mistake: moving needs a force?"
-    ],
-    [
-     259.79,
-     "Back to the tug of war"
-    ]
-   ],
-   "rev": {
-    "s8u08v3k1": 23.45,
-    "s8u08v3k2": 65.27,
-    "s8u08v3k3": 121.19,
-    "s8u08v3k7": 121.19,
-    "s8u08v3k4": 165.13,
-    "s8u08v3k6": 185.38,
-    "s8u08v3k5": 185.38
-   },
-   "up": true,
-   "burned": true
-  },
-  "8.4": {
-   "src": "media/mv/sc8/8-4.mp4?v=12187950",
-   "poster": "media/mv/sc8/8-4_poster.jpg",
-   "srt": "media/mv/sc8/8-4.srt",
-   "dur": 266.24,
-   "captions": [
-    [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.81,
-     "Stage 8 Science."
-    ],
-    [
-     2.88,
-     "Lesson 8.4: Turning effect of a force."
-    ],
-    [
-     7.8,
-     "Here is a door, seen from above."
-    ],
-    [
-     9.68,
-     "First, push it close to the hinges."
-    ],
-    [
-     11.74,
-     "It hardly moves."
-    ],
-    [
-     12.68,
-     "Now push just as hard, near the handle."
-    ],
-    [
-     14.98,
-     "It swings open easily."
-    ],
-    [
-     16.82,
-     "Same push, very different result."
-    ],
-    [
-     18.78,
-     "Why are handles always put on the side far from the hinges?"
-    ],
-    [
-     24.33,
-     "A force can make an object turn about a fixed point, called the pivot."
-    ],
-    [
-     28.37,
-     "For a door, the pivot is the hinge."
-    ],
-    [
-     30.39,
-     "The turning effect of a force is called its moment."
-    ],
-    [
-     33.88,
-     "Moment equals force times the distance from the pivot."
-    ],
-    [
-     37.1,
-     "The unit is the newton metre."
-    ],
-    [
-     38.83,
-     "The distance is measured at right angles, from the pivot to the line of the force."
-    ],
-    [
-     44.28,
-     "So a bigger force, or a longer distance, gives a bigger moment."
-    ],
-    [
-     47.93,
-     "That is why a long spanner loosens a tight nut more easily, and why the handle is far from the hinge."
-    ],
-    [
-     54.32,
-     "Your turn."
-    ],
-    [
-     55.0,
-     "Which turns more: 30 newtons at 0.5 metres, or 50 newtons at 0.2 metres?"
-    ],
-    [
-     59.92,
-     "Type the bigger moment."
-    ],
-    [
-     61.49,
-     "Pause the video and type the answer."
-    ],
-    [
-     65.35,
-     "A mechanic pushes on a wheel wrench with 80 newtons, 0.35 metres from the nut."
-    ],
-    [
-     70.37,
-     "What is the moment?"
-    ],
-    [
-     71.59,
-     "Step one: write the equation, moment equals force times distance."
-    ],
-    [
-     76.31,
-     "Step two: put in the values, with the distance in metres: 80 times 0.35."
-    ],
-    [
-     81.31,
-     "Step three: calculate."
-    ],
-    [
-     82.84,
-     "28 newton metres."
-    ],
-    [
-     84.57,
-     "Your turn."
-    ],
-    [
-     85.21,
-     "A force of 50 newtons acts 0.4 metres from a pivot."
-    ],
-    [
-     88.47,
-     "What is its moment, in newton metres?"
-    ],
-    [
-     90.83,
-     "Pause the video and type your answer."
-    ],
-    [
-     94.6,
-     "A ruler balances on a pivot at its middle."
-    ],
-    [
-     97.24,
-     "Two coins sit 10 centimetres to the left of the pivot."
-    ],
-    [
-     100.64,
-     "We put one coin 10 centimetres to the right."
-    ],
-    [
-     103.96,
-     "Predict."
-    ],
-    [
-     104.45,
-     "What will the ruler do?"
-    ],
-    [
-     105.85,
-     "Pause the video and choose."
-    ],
-    [
-     108.9,
-     "It tips to the left, anticlockwise."
-    ],
-    [
-     111.17,
-     "One coin at 10 centimetres is not enough."
-    ],
-    [
-     115.39,
-     "Predict again."
-    ],
-    [
-     116.22,
-     "Where should the single coin go to balance the two coins?"
-    ],
-    [
-     119.6,
-     "Pause the video and choose."
-    ],
-    [
-     122.6,
-     "Move it to 20 centimetres."
-    ],
-    [
-     124.41,
-     "The ruler balances!"
-    ],
-    [
-     125.74,
-     "Two coins times 10 centimetres equals one coin times 20 centimetres."
-    ],
-    [
-     131.03,
-     "Moments have a direction."
-    ],
-    [
-     132.51,
-     "On the left, the coins try to turn the ruler anticlockwise."
-    ],
-    [
-     136.0,
-     "On the right, the coin tries to turn it clockwise."
-    ],
-    [
-     139.5,
-     "When the anticlockwise moment equals the clockwise moment, the object balances."
-    ],
-    [
-     144.32,
-     "This is the principle of moments."
-    ],
-    [
-     146.88,
-     "A child weighing 300 newtons sits 1.2 metres left of the pivot."
-    ],
-    [
-     151.57,
-     "Where must a 400 newton child sit on the right to balance?"
-    ],
-    [
-     155.88,
-     "Anticlockwise moment: 300 times 1.2 is 360 newton metres."
-    ],
-    [
-     160.68,
-     "Clockwise moment: 400 times d."
-    ],
-    [
-     163.0,
-     "For balance, 400 times d equals 360, so d is 360 divided by 400: 0.9 metres."
-    ],
-    [
-     168.87,
-     "The heavier child sits closer to the pivot."
-    ],
-    [
-     172.75,
-     "Your turn."
-    ],
-    [
-     173.41,
-     "A 500 newton child sits 2 metres left of the pivot."
-    ],
-    [
-     176.75,
-     "How far to the right must a 400 newton child sit, in metres?"
-    ],
-    [
-     180.69,
-     "Pause the video and type your answer."
+     157.56,
+     "Cover t: time equals 150 divided by 50, which is 3 hours."
     ],
     [
-     184.52,
-     "A lever is a simple machine that turns about a pivot."
+     169.6,
+     "Units really matter."
     ],
     [
-     187.63,
-     "Seesaws, scissors, wheelbarrows, spanners and bottle openers are all levers."
+     170.86,
+     "In 1999, NASA's Mars Climate Orbiter crashed because one team calculated thrust in imperial units, and another in metric units."
     ],
     [
-     192.1,
-     "Your forearm is a lever too, turning at the elbow."
+     178.86,
+     "The spacecraft flew too close to Mars and was destroyed."
     ],
     [
-     195.59,
-     "Your turn."
+     184.23,
+     "An athlete doesn't run at the same speed all race."
     ],
     [
-     196.18,
-     "Match each lever to its pivot."
+     187.35,
+     "At the start, she accelerates: she covers more distance each second, 5 metres, then 6, then 7, then 8."
     ],
     [
-     197.97,
-     "Pause the video and match them."
+     194.7,
+     "At the end, she decelerates: she covers less distance each second before stopping."
     ],
     [
-     201.22,
-     "And match each change to what happens to the moment."
+     200.21,
+     "So we use average speed: total distance divided by total time."
     ],
     [
      204.27,
-     "Pause the video and match them."
+     "In the first three seconds, she runs 5 plus 6 plus 7, which is 18 metres."
     ],
     [
-     207.49,
-     "Two students look at the seesaw."
+     209.04,
+     "18 metres divided by 3 seconds gives an average speed of 6 metres per second."
     ],
     [
-     209.44,
-     "Priya says: the 400 newton child is heavier, so that side must go down."
+     218.98,
+     "How do police know if a driver is speeding?"
     ],
     [
-     213.78,
-     "Tom says: it balances, because the moments are equal."
+     221.49,
+     "A radar speed camera sends out radio waves, which bounce off a moving vehicle."
     ],
     [
-     217.57,
-     "The deciding detail is distance, not just force."
+     226.05,
+     "The camera uses the returning waves to work out the vehicle's speed."
     ],
     [
-     221.21,
-     "300 times 1.2 is 360."
+     231.02,
+     "A two-point camera system photographs a vehicle at two places a known distance apart and records the times."
     ],
     [
-     222.8,
-     "400 times 0.9 is also 360."
+     237.41,
+     "Then it calculates the average speed between them."
     ],
     [
-     224.78,
-     "The moments are equal, so the seesaw balances."
+     241.39,
+     "In the lab, we can use timing gates."
     ],
     [
-     228.27,
-     "Tom is right."
+     243.63,
+     "A card on a toy car breaks an infrared beam, which starts and stops a timer very accurately."
     ],
     [
-     229.81,
-     "Now explain the door yourself."
-    ],
-    [
-     231.58,
-     "Why does a push near the handle open it so easily?"
-    ],
-    [
-     239.09,
-     "The handle is far from the hinge, the pivot."
-    ],
-    [
-     241.69,
-     "Moment equals force times distance, so the same push far from the pivot gives a much bigger turning effect."
-    ],
-    [
-     248.56,
-     "Remember."
-    ],
-    [
-     249.11,
-     "Moment equals force times distance from the pivot, in newton metres."
-    ],
-    [
-     253.26,
-     "Moments are clockwise or anticlockwise."
-    ],
-    [
-     255.65,
-     "When they are equal, the object balances: the principle of moments."
-    ],
-    [
-     260.29,
-     "Great work! Now practice lesson 8.4 on Camday."
+     250.34,
+     "Races are timed electronically to a thousandth of a second, much more accurately than a stopwatch, which depends on human reaction time."
     ]
    ],
    "times": {
-    "s8u08v4k1": 64.3,
-    "s8u08v4k2": 93.55,
-    "s8u08v4k3": 107.85,
-    "s8u08v4k4": 121.55,
-    "s8u08v4k5": 183.47,
-    "s8u08v4k6": 200.17,
-    "s8u08v4k7": 206.44
+    "s8u08v1k2": 74.17,
+    "s8u08v1k1": 77.22,
+    "s8u08v1k3": 91.0,
+    "s8u08v1k4": 164.2,
+    "s8u08v1k5": 167.25,
+    "s8u08v1k6": 216.63,
+    "s8u08v1k7": 260.26
    },
    "chapters": [
     [
-     7.55,
-     "Door handles"
+     21.54,
+     "Forces and motion"
     ],
     [
-     24.08,
-     "Moments: the turning effect of a force"
+     44.06,
+     "Speed"
     ],
     [
-     65.11,
-     "Worked example: a wheel wrench"
+     93.1,
+     "Speed in daily life"
     ],
     [
-     94.35,
-     "Predict, watch, explain: balancing a ruler"
+     139.92,
+     "The speed triangle"
     ],
     [
-     130.78,
-     "The principle of moments"
+     169.35,
+     "Units matter"
     ],
     [
-     146.63,
-     "Worked example: a seesaw"
+     183.98,
+     "Average speed"
     ],
     [
-     184.27,
-     "Levers everywhere"
-    ],
-    [
-     207.24,
-     "Common mistake: the heavier side always goes down?"
-    ],
-    [
-     229.56,
-     "Back to the door"
+     218.73,
+     "Measuring speed"
     ]
    ],
    "rev": {
-    "s8u08v4k1": 24.08,
-    "s8u08v4k2": 65.11,
-    "s8u08v4k3": 94.35,
-    "s8u08v4k4": 94.35,
-    "s8u08v4k5": 146.63,
-    "s8u08v4k6": 184.27,
-    "s8u08v4k7": 184.27
+    "s8u08v1k2": 44.06,
+    "s8u08v1k1": 44.06,
+    "s8u08v1k3": 44.06,
+    "s8u08v1k4": 139.92,
+    "s8u08v1k5": 139.92,
+    "s8u08v1k6": 183.98,
+    "s8u08v1k7": 218.73
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "oldvoice": true
+  },
+  "8.3": {
+   "src": "media/mv/sc8/8-3-2.mp4?v=8102196",
+   "poster": "media/mv/sc8/8-3-2_poster.jpg",
+   "srt": "media/mv/sc8/8-3-2.srt",
+   "dur": 182.0,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 8 Science."
+    ],
+    [
+     2.67,
+     "Lesson 8.3: Characteristics of forces."
+    ],
+    [
+     4.99,
+     "In this lesson, you will learn to work out resultant forces and describe how balanced and unbalanced forces affect motion."
+    ],
+    [
+     12.42,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.05,
+     "Forces have both size and direction, so we draw them as arrows."
+    ],
+    [
+     27.93,
+     "In a tug of war, if both sides pull with 5 newtons in opposite directions, the forces are balanced."
+    ],
+    [
+     33.76,
+     "Counting one direction as positive, the resultant force is 5 minus 5, which is zero, and the rope doesn't move."
+    ],
+    [
+     41.3,
+     "Balanced forces don't change an object's motion."
+    ],
+    [
+     44.14,
+     "A lorry at constant speed has its engine force balanced by friction."
+    ],
+    [
+     49.17,
+     "And when a skydiver's air resistance equals the pull of gravity, he falls at a steady speed called the terminal speed."
+    ],
+    [
+     60.82,
+     "Two paper cones have the same mass, but one is much wider than the other."
+    ],
+    [
+     65.76,
+     "They are dropped together from the same height."
+    ],
+    [
+     68.57,
+     "Predict: which will land first?"
+    ],
+    [
+     70.42,
+     "Pause and decide."
+    ],
+    [
+     75.49,
+     "Watch."
+    ],
+    [
+     75.84,
+     "Both cones start to fall, and air pushes up against each one."
+    ],
+    [
+     80.42,
+     "The small cone lands first."
+    ],
+    [
+     82.03,
+     "The large cone falls slowly and lands later."
+    ],
+    [
+     85.65,
+     "Explain what you saw."
+    ],
+    [
+     86.86,
+     "Both cones have the same weight pulling them down."
+    ],
+    [
+     89.74,
+     "The large cone has a bigger surface area, so there is more air resistance pushing up on it."
+    ],
+    [
+     94.97,
+     "The forces on it become balanced at a lower speed, so it falls more slowly."
+    ],
+    [
+     99.29,
+     "Parachutes use the same idea."
+    ],
+    [
+     101.96,
+     "Pause and explain it in your own words."
+    ],
+    [
+     106.27,
+     "If the forces don't cancel out, they're unbalanced, and the motion changes."
+    ],
+    [
+     111.36,
+     "Push a ball right with 12 newtons and left with 5 newtons: the resultant force is 12 minus 5, which is 7 newtons to the right."
+    ],
+    [
+     119.5,
+     "The ball accelerates to the right."
+    ],
+    [
+     125.75,
+     "Here's a worked example."
+    ],
+    [
+     127.46,
+     "A box has 100 newtons and 50 newtons pushing right, and 180 newtons pushing left."
+    ],
+    [
+     134.23,
+     "Counting right as positive: 100 plus 50 minus 180 is minus 30."
+    ],
+    [
+     138.7,
+     "So the resultant force is 30 newtons to the left, and the box moves left."
+    ],
+    [
+     148.88,
+     "Unbalanced forces can speed things up, like a car accelerating; slow them down, like friction stopping a sliding book; or change their direction, like a bat hitting a ball."
+    ],
+    [
+     162.95,
+     "Air resistance grows with speed and surface area, so streamlined shapes and lower speeds help vehicles use less fuel."
+    ]
+   ],
+   "times": {
+    "s8u08v3k1": 58.47,
+    "s8u08v3k2": 73.99,
+    "s8u08v3k3": 124.25,
+    "s8u08v3k7": 146.53,
+    "s8u08v3k4": 161.45,
+    "s8u08v3k6": 172.53,
+    "s8u08v3k5": 175.58
+   },
+   "chapters": [
+    [
+     22.8,
+     "Balanced forces"
+    ],
+    [
+     60.57,
+     "Predict, watch, explain: two paper cones"
+    ],
+    [
+     106.02,
+     "Unbalanced forces"
+    ],
+    [
+     148.62,
+     "Unbalanced forces at work"
+    ]
+   ],
+   "rev": {
+    "s8u08v3k1": 22.8,
+    "s8u08v3k2": 60.57,
+    "s8u08v3k3": 106.02,
+    "s8u08v3k7": 106.02,
+    "s8u08v3k4": 148.62,
+    "s8u08v3k6": 148.62,
+    "s8u08v3k5": 148.62
+   },
+   "up": true,
+   "burned": true,
+   "oldvoice": true
+  },
+  "8.4": {
+   "src": "media/mv/sc8/8-4-2.mp4?v=9430454",
+   "poster": "media/mv/sc8/8-4-2_poster.jpg",
+   "srt": "media/mv/sc8/8-4-2.srt",
+   "dur": 237.56,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.65,
+     "Lesson 8.4: Turning effect of a force."
+    ],
+    [
+     4.95,
+     "In this lesson, you will learn to calculate moments (moment equals force times distance) and identify levers and pivots."
+    ],
+    [
+     12.19,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     22.73,
+     "Opening a jar, pressing a light switch, cutting with scissors, lifting a wheelbarrow: each uses the turning effect of a force, called a moment."
+    ],
+    [
+     31.95,
+     "A moment makes an object rotate around a pivot point, called the fulcrum."
+    ],
+    [
+     38.15,
+     "A door turns about its hinges."
+    ],
+    [
+     39.88,
+     "Push near the edge, far from the hinges, and it opens easily."
+    ],
+    [
+     43.4,
+     "Push near the hinges, and it's very hard!"
+    ],
+    [
+     46.76,
+     "The moment depends on the size of the force and its distance from the fulcrum: moment equals force times distance, M equals F times d, measured in newton metres."
+    ],
+    [
+     60.25,
+     "A motorist pushes on a wheel wrench with 70 newtons, 0.4 metres from the nut."
+    ],
+    [
+     65.43,
+     "The moment is 70 times 0.4, which is 28 newton metres."
+    ],
+    [
+     69.06,
+     "That's why a long spanner makes nuts easier to loosen."
+    ],
+    [
+     77.6,
+     "Like forces, moments have direction."
+    ],
+    [
+     79.69,
+     "On a seesaw, the girl's weight turns it one way, anticlockwise, and the boy's weight turns it the other way, clockwise."
+    ],
+    [
+     87.62,
+     "A seesaw is a lever: a simple machine that turns around a fulcrum."
+    ],
+    [
+     92.06,
+     "Scissors, wheelbarrows, staplers and pliers are levers too."
+    ],
+    [
+     96.02,
+     "So are the bones and joints in our bodies."
+    ],
+    [
+     99.85,
+     "Galileo found that a lever's balance depends on both the weights and their distances from the pivot."
+    ],
+    [
+     106.98,
+     "A ruler balances on a pivot at its centre."
+    ],
+    [
+     109.43,
+     "Two coins sit 10 centimetres to the left of the pivot."
+    ],
+    [
+     113.57,
+     "Predict: where must one coin go on the right to balance the ruler?"
+    ],
+    [
+     117.59,
+     "Pause and decide."
+    ],
+    [
+     125.72,
+     "Watch."
+    ],
+    [
+     126.1,
+     "One coin placed 10 centimetres to the right is not enough."
+    ],
+    [
+     129.75,
+     "The ruler tips to the left."
+    ],
+    [
+     132.45,
+     "Moved to 20 centimetres from the pivot, the single coin balances the two coins."
+    ],
+    [
+     138.4,
+     "Explain what you saw."
+    ],
+    [
+     139.81,
+     "Two coins at 10 centimetres give the same turning effect as one coin at 20 centimetres, because force times distance is equal: 2 times 10 equals 1 times 20."
+    ],
+    [
+     151.32,
+     "When the anticlockwise moment equals the clockwise moment, the ruler balances."
+    ],
+    [
+     155.97,
+     "This is the principle of moments."
+    ],
+    [
+     157.93,
+     "Pause and explain it in your own words."
+    ],
+    [
+     171.26,
+     "Now it is your turn to shine!"
+    ],
+    [
+     172.95,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     177.64,
+     "Question 1: A cyclist rides 600 metres in 120 seconds."
+    ],
+    [
+     181.5,
+     "What is her average speed?"
+    ],
+    [
+     183.35,
+     "Pause the video now."
+    ],
+    [
+     188.78,
+     "Answer: 5 metres per second."
+    ],
+    [
+     191.65,
+     "Question 2: What does a horizontal line on a distance, time graph show?"
+    ],
+    [
+     195.95,
+     "Pause the video now."
+    ],
+    [
+     201.17,
+     "Answer: The object is not moving."
+    ],
+    [
+     204.14,
+     "Question 3: Forces of 20 newtons right and 8 newtons left act on a trolley."
+    ],
+    [
+     208.97,
+     "What is the resultant force?"
+    ],
+    [
+     210.77,
+     "Pause the video now."
+    ],
+    [
+     216.05,
+     "Answer: 12 newtons to the right."
+    ],
+    [
+     219.23,
+     "Question 4: A force of 50 newtons acts 0.2 metres from a pivot."
+    ],
+    [
+     223.44,
+     "What is the moment?"
+    ],
+    [
+     224.71,
+     "Pause the video now."
+    ],
+    [
+     230.04,
+     "Answer: 10 Nm."
+    ]
+   ],
+   "times": {
+    "s8u08v4k1": 58.75,
+    "s8u08v4k2": 75.25,
+    "s8u08v4k3": 121.17,
+    "s8u08v4k4": 124.22,
+    "s8u08v4k5": 162.81,
+    "s8u08v4k6": 165.86,
+    "s8u08v4k7": 168.91
+   },
+   "chapters": [
+    [
+     22.48,
+     "Turning forces"
+    ],
+    [
+     37.9,
+     "Force and distance"
+    ],
+    [
+     77.34,
+     "Levers"
+    ],
+    [
+     106.73,
+     "Predict, watch, explain: balancing coins"
+    ],
+    [
+     171.01,
+     "Your turn to shine"
+    ]
+   ],
+   "rev": {
+    "s8u08v4k1": 37.9,
+    "s8u08v4k2": 37.9,
+    "s8u08v4k3": 106.73,
+    "s8u08v4k4": 106.73,
+    "s8u08v4k5": 106.73,
+    "s8u08v4k6": 106.73,
+    "s8u08v4k7": 106.73
+   },
+   "up": true,
+   "burned": true,
+   "oldvoice": true
   },
   "9.1": {
    "src": "media/mv/sc8/9-1.mp4?v=10392422",

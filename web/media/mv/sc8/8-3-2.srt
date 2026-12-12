@@ -1,0 +1,135 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 8 Science.
+
+3
+00:00:02,670 --> 00:00:04,940
+Lesson 8.3: Characteristics of forces.
+
+4
+00:00:04,990 --> 00:00:12,370
+In this lesson, you will learn to work out resultant forces and describe how balanced and unbalanced forces affect motion.
+
+5
+00:00:12,420 --> 00:00:23,000
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,050 --> 00:00:27,880
+Forces have both size and direction, so we draw them as arrows.
+
+7
+00:00:27,930 --> 00:00:33,710
+In a tug of war, if both sides pull with 5 newtons in opposite directions, the forces are balanced.
+
+8
+00:00:33,760 --> 00:00:41,250
+Counting one direction as positive, the resultant force is 5 minus 5, which is zero, and the rope doesn't move.
+
+9
+00:00:41,300 --> 00:00:44,090
+Balanced forces don't change an object's motion.
+
+10
+00:00:44,140 --> 00:00:49,120
+A lorry at constant speed has its engine force balanced by friction.
+
+11
+00:00:49,170 --> 00:01:00,770
+And when a skydiver's air resistance equals the pull of gravity, he falls at a steady speed called the terminal speed.
+
+12
+00:01:00,820 --> 00:01:05,710
+Two paper cones have the same mass, but one is much wider than the other.
+
+13
+00:01:05,760 --> 00:01:08,520
+They are dropped together from the same height.
+
+14
+00:01:08,570 --> 00:01:10,370
+Predict: which will land first?
+
+15
+00:01:10,420 --> 00:01:15,440
+Pause and decide.
+
+16
+00:01:15,490 --> 00:01:15,790
+Watch.
+
+17
+00:01:15,840 --> 00:01:20,370
+Both cones start to fall, and air pushes up against each one.
+
+18
+00:01:20,420 --> 00:01:21,980
+The small cone lands first.
+
+19
+00:01:22,030 --> 00:01:25,600
+The large cone falls slowly and lands later.
+
+20
+00:01:25,650 --> 00:01:26,810
+Explain what you saw.
+
+21
+00:01:26,860 --> 00:01:29,690
+Both cones have the same weight pulling them down.
+
+22
+00:01:29,740 --> 00:01:34,920
+The large cone has a bigger surface area, so there is more air resistance pushing up on it.
+
+23
+00:01:34,970 --> 00:01:39,240
+The forces on it become balanced at a lower speed, so it falls more slowly.
+
+24
+00:01:39,290 --> 00:01:41,910
+Parachutes use the same idea.
+
+25
+00:01:41,960 --> 00:01:46,220
+Pause and explain it in your own words.
+
+26
+00:01:46,270 --> 00:01:51,310
+If the forces don't cancel out, they're unbalanced, and the motion changes.
+
+27
+00:01:51,360 --> 00:01:59,450
+Push a ball right with 12 newtons and left with 5 newtons: the resultant force is 12 minus 5, which is 7 newtons to the right.
+
+28
+00:01:59,500 --> 00:02:05,700
+The ball accelerates to the right.
+
+29
+00:02:05,750 --> 00:02:07,410
+Here's a worked example.
+
+30
+00:02:07,460 --> 00:02:14,180
+A box has 100 newtons and 50 newtons pushing right, and 180 newtons pushing left.
+
+31
+00:02:14,230 --> 00:02:18,650
+Counting right as positive: 100 plus 50 minus 180 is minus 30.
+
+32
+00:02:18,700 --> 00:02:28,830
+So the resultant force is 30 newtons to the left, and the box moves left.
+
+33
+00:02:28,880 --> 00:02:42,900
+Unbalanced forces can speed things up, like a car accelerating; slow them down, like friction stopping a sliding book; or change their direction, like a bat hitting a ball.
+
+34
+00:02:42,950 --> 00:03:01,950
+Air resistance grows with speed and surface area, so streamlined shapes and lower speeds help vehicles use less fuel.
