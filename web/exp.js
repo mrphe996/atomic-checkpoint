@@ -312,7 +312,8 @@
     'stage8-unit14': { title: 'Build a planetary system', file: 's8u14' },
     'stage9-unit01': { title: 'Pondweed in the light', file: 's9u01' },
     'stage9-unit02': { title: 'A model kidney', file: 's9u02' },
-    'stage9-unit03': { title: 'Peppered moths', file: 's9u03' }
+    'stage9-unit03': { title: 'Peppered moths', file: 's9u03' },
+    'stage9-unit04': { title: 'Group 1 metals in water', file: 's9u04' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
