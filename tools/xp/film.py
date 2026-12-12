@@ -1,10 +1,13 @@
-# Usage: python3 tools/xp/film.py  (dev server on :8765; narration clips l0–l10.mp3 in /tmp/s81/xpvo). Output: /tmp/s81/xpfilm2/s7u08-guide.mp4 → copy to web/media/xp/.
+# Usage: python3 tools/xp/film.py stage7-unit08 s7u08  (dev server on :8765; narration l0.mp3… in /tmp/s81/xpvo/<file>/, the shared outro in /tmp/s81/xpvo/outro.mp3)
+# Writes web/media/xp/<file>-guide.mp4 and .jpg.
 """Film the experiment guide in Full HD: CDP screencast frames (timestamped) + narration placed at each line's mark."""
-import json, subprocess, os, base64, shutil, time
+import json, subprocess, os, base64, shutil, time, sys, glob
+UID, FILE = sys.argv[1], sys.argv[2]; VO = f'/tmp/s81/xpvo/{FILE}'
+CLIPS = sorted(glob.glob(VO + '/l*.mp3'), key=lambda f: int(f.split('/l')[-1][:-4])) + ['/tmp/s81/xpvo/outro.mp3']
 from playwright.sync_api import sync_playwright
 WEB = '/home/claude/atomic-checkpoint/web'; OUT = '/tmp/s81/xpfilm2'
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/f')
-D = [float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'/tmp/s81/xpvo/l{i}.mp3']).decode()) for i in range(11)]
+D = [float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]).decode()) for f in CLIPS]; NL = len(CLIPS)
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'film_page.html'), WEB + '/_xpfilm.html')
 frames = []
 try:
@@ -17,7 +20,7 @@ try:
             try: cdp.send('Page.screencastFrameAck', {'sessionId': ev['sessionId']})
             except Exception: pass
         cdp.on('Page.screencastFrame', on_frame)
-        pg.goto('http://localhost:8765/_xpfilm.html'); pg.wait_for_function('document.fonts.ready.then(()=>true)')
+        pg.goto('http://localhost:8765/_xpfilm.html?u=' + UID); pg.wait_for_function('document.fonts.ready.then(()=>true)')
         cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 90, 'maxWidth': 1920, 'maxHeight': 1080, 'everyNthFrame': 1})
         pg.wait_for_function('window.__filmDone === true', timeout=240000, polling=500)
         marks = pg.evaluate('window.__xpMarks'); cdp.send('Page.stopScreencast'); end = time.time(); b.close()
@@ -31,12 +34,14 @@ with open(OUT + '/list.txt', 'w') as f:
     f.write(f"file 'f/{len(frames)-1:05d}.jpg'\n")
 total = end - t0
 inputs = ['-f', 'concat', '-safe', '0', '-i', OUT + '/list.txt']; filt = []; mix = []
-for i in range(11):
-    inputs += ['-i', f'/tmp/s81/xpvo/l{i}.mp3']; d = max(0, int((marks[str(i)] / 1000 - t0) * 1000))
+for i in range(NL):
+    inputs += ['-i', CLIPS[i]]; d = max(0, int((marks[str(i)] / 1000 - t0) * 1000))
     filt.append(f'[{i+1}:a]adelay={d}|{d}[a{i}]'); mix.append(f'[a{i}]')
-filt.append(f"{''.join(mix)}amix=inputs=11:normalize=0,apad[aout]")
+filt.append(f"{''.join(mix)}amix=inputs={NL}:normalize=0,apad[aout]")
 filt.append("[0:v]fps=30,scale=1920:1080,format=yuv420p[vout]")
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', ';'.join(filt), '-map', '[vout]', '-map', '[aout]', '-t', f'{total:.2f}',
                 '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT + '/guide.tmp.mp4'], check=True)
-os.rename(OUT + '/guide.tmp.mp4', OUT + '/s7u08-guide.mp4')
+MEDIA = os.path.join(os.path.dirname(WEB + '/'), 'media/xp'); os.makedirs(MEDIA, exist_ok=True)
+os.rename(OUT + '/guide.tmp.mp4', f'{MEDIA}/{FILE}-guide.mp4')
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '22', '-i', f'{MEDIA}/{FILE}-guide.mp4', '-frames:v', '1', '-q:v', '4', '-vf', 'scale=1280:-1', f'{MEDIA}/{FILE}-guide.jpg'], check=True)
 print(len(frames), 'frames', round(total, 1), 's')

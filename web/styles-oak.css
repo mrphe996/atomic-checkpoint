@@ -2794,6 +2794,17 @@ body.exam-mode .tddock{display:none}
 @keyframes xpbounce{from{transform:scale(.6);opacity:0}}
 @keyframes xpspin{from{transform:rotate(-180deg) scale(.4)}}
 @media (prefers-reduced-motion:reduce){.xp-confetti{display:none}.xp-cheercard,.xp-badge,.xp-cheer{animation:none}}
+.xp-clock{font:700 26px/1 ui-monospace,Menlo,monospace;fill:#7CF29B!important}
+.xp-burning .xp-flame{animation:xpflick .25s infinite alternate;transform-box:fill-box;transform-origin:bottom}
+@keyframes xpflick{to{transform:scaleY(.9) scaleX(1.05)}}
+.xp-sbtn:hover rect{filter:brightness(1.05)}
+.xp-bubble-up{animation:xpbub 1s ease-in infinite}
+@keyframes xpbub{to{transform:translateY(-110px);opacity:0}}
+.xp-steam{animation:xpsteam 1.6s ease-out infinite;opacity:.8}
+@keyframes xpsteam{from{transform:translateY(10px);opacity:0}50%{opacity:.9}to{transform:translateY(-30px);opacity:0}}
+.xp-pulse rect{animation:xppulse .6s ease}
+@keyframes xppulse{50%{fill:#FFF1A6;transform:scale(1.04);transform-box:fill-box;transform-origin:center}}
+.xp-ice{transition:opacity .6s}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
