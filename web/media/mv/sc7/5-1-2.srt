@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:05,170
+Lesson 5.1: Microorganisms as decomposers.
+
+4
+00:00:05,220 --> 00:00:13,510
+In this lesson, you will learn to describe microorganisms (bacteria, fungi, protists), where they live, and helpful and harmful examples.
+
+5
+00:00:13,560 --> 00:00:24,120
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,170 --> 00:00:27,060
+Welcome to Unit 5: Food Chains and Food Webs.
+
+7
+00:00:27,110 --> 00:00:37,330
+We will discover how energy passes from one living thing to another, and why tiny microorganisms that break down dead matter are so important.
+
+8
+00:00:37,380 --> 00:00:41,040
+Every food chain starts with something that makes its own food.
+
+9
+00:00:41,090 --> 00:00:44,160
+In the ocean, tiny producers make food from sunlight.
+
+10
+00:00:44,210 --> 00:00:51,340
+Small fish eat them, bigger fish eat the small fish, seals eat the bigger fish, and sharks eat the seals.
+
+11
+00:00:51,390 --> 00:00:56,010
+Sadly, tiny pieces of plastic called microplastics also travel up food chains.
+
+12
+00:00:56,060 --> 00:01:01,030
+Shrimp eat them by mistake, jellyfish eat the shrimp, and turtles eat the jellyfish.
+
+13
+00:01:01,080 --> 00:01:08,870
+Microplastics can even end up in the food we eat.
+
+14
+00:01:08,920 --> 00:01:11,450
+Why does food go mouldy when it is left out?
+
+15
+00:01:11,500 --> 00:01:12,970
+Because of microorganisms.
+
+16
+00:01:13,020 --> 00:01:16,370
+Micro means very small, and organism means a living thing.
+
+17
+00:01:16,420 --> 00:01:20,890
+Most are just one cell, so we need a microscope to see them.
+
+18
+00:01:20,940 --> 00:01:22,320
+There are different kinds.
+
+19
+00:01:22,370 --> 00:01:27,530
+Bacteria are single cells found almost everywhere, and moulds are tiny fungi.
+
+20
+00:01:27,580 --> 00:01:33,250
+Protists include algae, which can photosynthesise, and amoebae, which cannot.
+
+21
+00:01:33,300 --> 00:01:37,630
+When millions grow together they form a colony, like the mould on old bread.
+
+22
+00:01:37,680 --> 00:01:45,470
+A colony is big enough to see without a microscope.
+
+23
+00:01:45,520 --> 00:01:54,260
+Microorganisms live everywhere: in soil, in plants, in fresh, salty and brackish water, on and inside animals' bodies, and in waste.
+
+24
+00:01:54,310 --> 00:01:55,270
+Many are helpful.
+
+25
+00:01:55,320 --> 00:02:04,490
+Bacteria in your gut help break down food, bacteria in your nose stop harmful microbes getting in, and skin bacteria help fight infection.
+
+26
+00:02:04,540 --> 00:02:05,790
+Others are unhelpful.
+
+27
+00:02:05,840 --> 00:02:12,820
+Mouth bacteria cause tooth decay and bad breath, and fungi can cause athlete's foot and dandruff.
+
+28
+00:02:12,870 --> 00:02:20,880
+A microorganism that causes disease is called a pathogen.
+
+29
+00:02:20,930 --> 00:02:24,020
+Three slices of the same bread are kept for five days.
+
+30
+00:02:24,070 --> 00:02:25,130
+A is damp and warm.
+
+31
+00:02:25,180 --> 00:02:26,640
+B is damp but in a fridge.
+
+32
+00:02:26,690 --> 00:02:27,680
+C is dry and warm.
+
+33
+00:02:27,730 --> 00:02:30,350
+Predict: which slice will grow the most mould?
+
+34
+00:02:30,400 --> 00:02:35,390
+Pause and decide.
+
+35
+00:02:35,440 --> 00:02:35,730
+Watch.
+
+36
+00:02:35,780 --> 00:02:41,300
+Each slice is sealed in a bag so nothing else can get in, and left for five days.
+
+37
+00:02:41,350 --> 00:02:43,770
+Slice A, damp and warm, is covered in mould.
+
+38
+00:02:43,820 --> 00:02:46,130
+Slice B, in the fridge, has only a little.
+
+39
+00:02:46,180 --> 00:02:48,410
+Slice C, dry, has none.
+
+40
+00:02:48,460 --> 00:02:49,630
+Explain what you saw.
+
+41
+00:02:49,680 --> 00:02:53,610
+Mould is a fungus, a microorganism that feeds on the bread and grows.
+
+42
+00:02:53,660 --> 00:02:56,730
+Microorganisms grow fastest when it is warm and moist.
+
+43
+00:02:56,780 --> 00:03:01,020
+Cold slows them down, and without water they cannot grow.
+
+44
+00:03:01,070 --> 00:03:04,890
+That is why we keep food in a fridge, or dry it to make it last longer.
+
+45
+00:03:04,940 --> 00:03:11,910
+Pause and explain it in your own words.
+
+46
+00:03:11,960 --> 00:03:15,710
+Have you noticed how dead leaves under a tree slowly disappear?
+
+47
+00:03:15,760 --> 00:03:17,280
+Let's follow what happens.
+
+48
+00:03:17,330 --> 00:03:21,480
+Living plants grow using mineral salts from the soil.
+
+49
+00:03:21,530 --> 00:03:25,520
+When leaves and plants die, they fall to the ground.
+
+50
+00:03:25,570 --> 00:03:27,890
+Microorganisms feed on the dead matter.
+
+51
+00:03:27,940 --> 00:03:32,070
+As they feed and respire, they break it down into simpler substances.
+
+52
+00:03:32,120 --> 00:03:34,830
+This is called decomposition.
+
+53
+00:03:34,880 --> 00:03:40,430
+Decomposition releases mineral salts into the soil, which plants absorb through their roots.
+
+54
+00:03:40,480 --> 00:03:43,740
+It works just like a recycling system!
+
+55
+00:03:43,790 --> 00:03:52,920
+The microorganisms that break down dead matter are called decomposers.
+
+56
+00:03:52,970 --> 00:04:01,710
+Scientists put dead rainforest leaves into net bags and left them outside for nine months, measuring their mass from time to time.
+
+57
+00:04:01,760 --> 00:04:05,050
+After one month, the mass had fallen by 20 percent.
+
+58
+00:04:05,100 --> 00:04:09,200
+After three months, it had fallen by 45 percent.
+
+59
+00:04:09,250 --> 00:04:12,960
+After nine months, the leaves had lost 70 percent of their mass.
+
+60
+00:04:13,010 --> 00:04:16,070
+Decomposers were breaking them down.
+
+61
+00:04:16,120 --> 00:04:21,680
+Here, the independent variable is time, and the dependent variable is the mass of the leaves.
+
+62
+00:04:21,730 --> 00:04:27,740
+Control variables include the type of leaves, the bags and the place they were left.
+
+63
+00:04:27,790 --> 00:04:34,780
+Can you predict what would happen after a year?
+
+64
+00:04:34,830 --> 00:04:39,560
+An ecosystem is all the living and non-living parts of an area, like this forest.
+
+65
+00:04:39,610 --> 00:04:44,920
+Non-living parts include sunlight, rain, temperature, air, water and soil.
+
+66
+00:04:44,970 --> 00:04:46,280
+The organisms interact.
+
+67
+00:04:46,330 --> 00:04:53,130
+Animals rely on plants for food and shelter, and plants need light, carbon dioxide, water and soil.
+
+68
+00:04:53,180 --> 00:05:01,810
+Decomposers, such as bacteria and fungi, clear away animal wastes and dead organisms, stopping waste from building up and recycling nutrients.
+
+69
+00:05:01,860 --> 00:05:08,560
+Worms and many insects, called detritivores, help by breaking dead matter into smaller pieces.
+
+70
+00:05:08,610 --> 00:05:17,870
+Only energy needs to come from outside, as light from the Sun.

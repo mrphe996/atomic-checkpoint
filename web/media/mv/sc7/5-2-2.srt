@@ -1,0 +1,467 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:04,920
+Lesson 5.2: Food chains and food webs.
+
+4
+00:00:04,970 --> 00:00:12,920
+In this lesson, you will learn to construct and interpret food chains and food webs, including producers, consumers and decomposers.
+
+5
+00:00:12,970 --> 00:00:23,500
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,550 --> 00:00:27,130
+All living things need energy, which usually comes from food.
+
+7
+00:00:27,180 --> 00:00:33,050
+A food chain is a model that shows how energy passes from one organism to the next.
+
+8
+00:00:33,100 --> 00:00:35,830
+Here: seaweed, fish, seal, shark.
+
+9
+00:00:35,880 --> 00:00:38,310
+The arrows in a food chain mean is eaten by.
+
+10
+00:00:38,360 --> 00:00:43,540
+The seaweed is eaten by the fish, the fish is eaten by the seal, and so on.
+
+11
+00:00:43,590 --> 00:00:53,080
+So the arrows point in the direction that energy flows through the ecosystem.
+
+12
+00:00:53,130 --> 00:00:54,110
+Look at this leaf.
+
+13
+00:00:54,160 --> 00:01:00,670
+It takes in sunlight, carbon dioxide from the air, and water from the soil, and gives out oxygen.
+
+14
+00:01:00,720 --> 00:01:02,050
+This is photosynthesis.
+
+15
+00:01:02,100 --> 00:01:12,110
+Using light energy, trapped by green chlorophyll in chloroplasts, the plant turns carbon dioxide and water into glucose, its food, and releases oxygen.
+
+16
+00:01:12,160 --> 00:01:15,080
+An organism that makes its own food is a producer.
+
+17
+00:01:15,130 --> 00:01:19,180
+Plants and algae are producers, and every food chain starts with one.
+
+18
+00:01:19,230 --> 00:01:25,430
+All the other organisms depend on it.
+
+19
+00:01:25,480 --> 00:01:27,180
+Not all producers look green!
+
+20
+00:01:27,230 --> 00:01:35,690
+The copper beech tree has red leaves because red pigments hide its chlorophyll, but it still photosynthesises.
+
+21
+00:01:35,740 --> 00:01:37,810
+Animals cannot make their own food.
+
+22
+00:01:37,860 --> 00:01:42,450
+They must eat other organisms, so they are called consumers.
+
+23
+00:01:42,500 --> 00:01:45,090
+Consumers are grouped by what they eat.
+
+24
+00:01:45,140 --> 00:01:48,870
+Herbivores eat plants, and carnivores eat other animals.
+
+25
+00:01:48,920 --> 00:01:52,450
+Omnivores eat both plants and animals.
+
+26
+00:01:52,500 --> 00:01:56,520
+Consumers can also be predators, which hunt, or prey, which are hunted.
+
+27
+00:01:56,570 --> 00:01:59,100
+A lion is a predator and a zebra is its prey.
+
+28
+00:01:59,150 --> 00:02:06,930
+Humans eat plants and animals, so we are omnivores.
+
+29
+00:02:06,980 --> 00:02:09,630
+Let's follow the energy in a mangrove forest.
+
+30
+00:02:09,680 --> 00:02:11,910
+The mangrove plants are the producers.
+
+31
+00:02:11,960 --> 00:02:17,710
+They trap energy from sunlight and store some in the materials they are made of.
+
+32
+00:02:17,760 --> 00:02:19,620
+A crab eats the mangrove leaves.
+
+33
+00:02:19,670 --> 00:02:23,830
+Energy and nutrients pass from the plants to the crab.
+
+34
+00:02:23,880 --> 00:02:28,530
+A kingfisher eats the crab, so energy passes to the kingfisher.
+
+35
+00:02:28,580 --> 00:02:33,360
+Then a python eats the kingfisher, and the energy passes on again.
+
+36
+00:02:33,410 --> 00:02:37,600
+Energy and nutrients travel along food chains, and so do microplastics.
+
+37
+00:02:37,650 --> 00:02:42,560
+They have even been found in penguins in Antarctica!
+
+38
+00:02:42,610 --> 00:02:44,420
+Rice fields are full of life.
+
+39
+00:02:44,470 --> 00:02:49,100
+Let's build a real food chain, step by step, from the energy in sunlight.
+
+40
+00:02:49,150 --> 00:02:51,020
+Rice plants are the producers.
+
+41
+00:02:51,070 --> 00:02:55,800
+They trap the Sun's energy and make food by photosynthesis.
+
+42
+00:02:55,850 --> 00:02:57,830
+Grasshoppers eat the rice leaves.
+
+43
+00:02:57,880 --> 00:03:01,410
+They are herbivores and primary consumers.
+
+44
+00:03:01,460 --> 00:03:05,970
+Frogs eat the grasshoppers, so they are secondary consumers.
+
+45
+00:03:06,020 --> 00:03:07,470
+Herons eat the frogs.
+
+46
+00:03:07,520 --> 00:03:11,330
+They are tertiary consumers, at the top of this chain.
+
+47
+00:03:11,380 --> 00:03:15,760
+So the chain is: rice, grasshopper, frog, heron.
+
+48
+00:03:15,810 --> 00:03:25,690
+Pause and decide: what would happen to the rice if a farmer sprayed poison that killed all the frogs?
+
+49
+00:03:25,740 --> 00:03:28,970
+We can name each organism by its position in the chain.
+
+50
+00:03:29,020 --> 00:03:31,720
+In the ocean, phytoplankton are the producers.
+
+51
+00:03:31,770 --> 00:03:35,760
+They bring energy into the chain by photosynthesis.
+
+52
+00:03:35,810 --> 00:03:40,680
+Zooplankton eat the producer, so they are the primary consumers.
+
+53
+00:03:40,730 --> 00:03:45,260
+The fish eats the zooplankton, so it is a secondary consumer.
+
+54
+00:03:45,310 --> 00:03:48,770
+The shark eats the fish, so it is a tertiary consumer.
+
+55
+00:03:48,820 --> 00:03:54,010
+An animal that eats a tertiary consumer is a quaternary consumer.
+
+56
+00:03:54,060 --> 00:04:02,400
+And at every level, decomposers break down wastes and dead organisms.
+
+57
+00:04:02,450 --> 00:04:06,900
+Let's build a food chain from some forest organisms, using these clues.
+
+58
+00:04:06,950 --> 00:04:08,860
+Always start with the producer.
+
+59
+00:04:08,910 --> 00:04:13,350
+The Bengal bamboo makes its own food, so it goes first.
+
+60
+00:04:13,400 --> 00:04:14,600
+What eats the bamboo?
+
+61
+00:04:14,650 --> 00:04:18,680
+The giant squirrel is a herbivore, so it comes next.
+
+62
+00:04:18,730 --> 00:04:25,430
+The pit viper is both predator and prey, so it must eat the squirrel and be eaten by something else.
+
+63
+00:04:25,480 --> 00:04:33,250
+The crested serpent eagle is only a predator, so it goes at the end: bamboo, squirrel, pit viper, eagle.
+
+64
+00:04:33,300 --> 00:04:35,880
+Simple food chains are rare in nature.
+
+65
+00:04:35,930 --> 00:04:39,190
+A frog, for example, doesn't eat just one thing.
+
+66
+00:04:39,240 --> 00:04:43,130
+It eats flies, grasshoppers, spiders and even earthworms.
+
+67
+00:04:43,180 --> 00:04:44,930
+And spiders eat flies too!
+
+68
+00:04:44,980 --> 00:04:49,040
+So the food chains link together and overlap.
+
+69
+00:04:49,090 --> 00:04:53,000
+When we join all the food chains in an ecosystem, we get a food web.
+
+70
+00:04:53,050 --> 00:05:01,050
+It shows all the feeding relationships, and an animal can be a primary, secondary and tertiary consumer at the same time.
+
+71
+00:05:01,100 --> 00:05:03,460
+Here is a small food web.
+
+72
+00:05:03,510 --> 00:05:08,810
+Predict: if all the frogs died from a disease, what would happen to the number of grasshoppers?
+
+73
+00:05:08,860 --> 00:05:10,770
+Pause and decide.
+
+74
+00:05:10,820 --> 00:05:11,120
+Watch.
+
+75
+00:05:11,170 --> 00:05:12,880
+A disease kills all the frogs.
+
+76
+00:05:12,930 --> 00:05:15,640
+They are removed from the web.
+
+77
+00:05:15,690 --> 00:05:20,180
+With no frogs eating them, the number of grasshoppers increases.
+
+78
+00:05:20,230 --> 00:05:23,720
+The eagles have fewer frogs, so they eat more rabbits.
+
+79
+00:05:23,770 --> 00:05:30,100
+More grasshoppers eat more grass, so there is less grass for the rabbits and mice.
+
+80
+00:05:30,150 --> 00:05:31,350
+Explain what you saw.
+
+81
+00:05:31,400 --> 00:05:33,730
+In a food web, every organism is linked.
+
+82
+00:05:33,780 --> 00:05:38,190
+Removing one species changes the food supply of its predators and its prey.
+
+83
+00:05:38,240 --> 00:05:41,650
+Its prey increase, and its predators switch to other food.
+
+84
+00:05:41,700 --> 00:05:44,090
+One change ripples through the whole web.
+
+85
+00:05:44,140 --> 00:05:51,310
+Pause and explain it in your own words.
+
+86
+00:05:51,360 --> 00:05:53,280
+Food webs can be read like a map.
+
+87
+00:05:53,330 --> 00:05:55,910
+Ask yourself: which organisms are producers?
+
+88
+00:05:55,960 --> 00:05:57,170
+Which is an omnivore?
+
+89
+00:05:57,220 --> 00:06:01,090
+Which is both a primary and a secondary consumer?
+
+90
+00:06:01,140 --> 00:06:04,520
+Think about what would happen if one species disappeared.
+
+91
+00:06:04,570 --> 00:06:08,370
+Its predators would have less food, and its prey might increase.
+
+92
+00:06:08,420 --> 00:06:12,020
+One change can ripple through the whole web.
+
+93
+00:06:12,070 --> 00:06:14,170
+Decomposers belong in food webs too.
+
+94
+00:06:14,220 --> 00:06:22,360
+Bacteria and fungi break down dead organisms and wastes from every level, and some animals even feed on the decomposers.
+
+95
+00:06:22,410 --> 00:06:32,870
+Scientists are developing biodegradable plastics made from plants, such as PLA, which decomposers can break down into water and carbon dioxide.
+
+96
+00:06:32,920 --> 00:06:37,410
+In 2022, enormous swarms of jellyfish arrived on Mediterranean coasts.
+
+97
+00:06:37,460 --> 00:06:43,340
+Climate change has warmed the sea, so jellyfish breed and grow more quickly.
+
+98
+00:06:43,390 --> 00:06:45,060
+This changes ocean food webs.
+
+99
+00:06:45,110 --> 00:06:52,130
+More jellyfish eat more phytoplankton, leaving less food for small fish, and fewer fish for whales, seals and seabirds.
+
+100
+00:06:52,180 --> 00:06:56,700
+But turtles and sunfish, which eat jellyfish, get more food.
+
+101
+00:06:56,750 --> 00:07:02,910
+The swarms also cause problems for people: they scare tourists, clog fishing nets and block water pipes.
+
+102
+00:07:02,960 --> 00:07:11,100
+Scientists are testing solutions, but working together to limit climate change is the most important step.
+
+103
+00:07:11,150 --> 00:07:12,760
+Now it is your turn to shine!
+
+104
+00:07:12,810 --> 00:07:17,360
+Pause the video after each question and try to answer it first.
+
+105
+00:07:17,410 --> 00:07:20,430
+Question 1: What do the arrows in a food chain show?
+
+106
+00:07:20,480 --> 00:07:25,620
+Pause the video now.
+
+107
+00:07:25,670 --> 00:07:29,530
+Answer: The direction energy flows, “is eaten by”.
+
+108
+00:07:29,580 --> 00:07:34,920
+Question 2: Termites eat banana leaves, chameleons eat termites, pythons eat chameleons.
+
+109
+00:07:34,970 --> 00:07:36,210
+Write the food chain.
+
+110
+00:07:36,260 --> 00:07:41,480
+Pause the video now.
+
+111
+00:07:41,530 --> 00:07:47,030
+Answer: banana leaves leads to termites leads to chameleons leads to pythons.
+
+112
+00:07:47,080 --> 00:07:50,570
+Question 3: What is the main source of energy for a food chain?
+
+113
+00:07:50,620 --> 00:07:55,690
+Pause the video now.
+
+114
+00:07:55,740 --> 00:08:00,650
+Answer: Light from the Sun, trapped by producers in photosynthesis.
+
+115
+00:08:00,700 --> 00:08:03,290
+Question 4: Why are decomposers important?
+
+116
+00:08:03,340 --> 00:08:08,550
+Pause the video now.
+
+117
+00:08:08,600 --> 00:08:19,830
+Answer: They break down dead matter and wastes, recycling mineral salts back into the soil.
