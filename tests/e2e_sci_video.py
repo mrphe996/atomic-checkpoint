@@ -40,6 +40,9 @@ def answer(pg, box, q, right):
             # arrows (→) are drawn as icons, so compare the chip text without them
             n = lambda x: ' '.join(x.replace('→', ' ').split())
             next(c for c in pg.query_selector_all(f'{box} .mchip') if n(c.inner_text()) == n(p['r'])).click()
+    elif t == 'num':   # a far-off value is wrong; the right one is the answer with its unit
+        pg.fill(f'{box} .numin', str(q['answer'] if right else q['answer'] * 10 + 999))
+        if q.get('unit') != '×': pg.select_option(f'{box} .numrow select', q['units'][0])
     elif t == 'explain':
         pg.fill(f'{box} textarea', q['model'] if right else 'I am not sure about this one at all.')
     pg.click(f'{box} button:has-text("Check")')
