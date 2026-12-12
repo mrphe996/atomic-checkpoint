@@ -1,0 +1,67 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 9 Science.
+
+3
+00:00:02,670 --> 00:00:04,510
+Lesson 8.1: Chemical reactions.
+
+4
+00:00:04,560 --> 00:00:10,480
+In this lesson, you will learn to explain why mass and energy are conserved in chemical reactions.
+
+5
+00:00:10,530 --> 00:00:21,100
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,150 --> 00:00:23,470
+Welcome to Unit 8: Rate of Reaction.
+
+7
+00:00:23,520 --> 00:00:29,070
+Fireworks explode in a dazzling flash, while rust takes years to form on an old bike.
+
+8
+00:00:29,120 --> 00:00:32,890
+Both are chemical reactions, but at very different speeds.
+
+9
+00:00:32,940 --> 00:00:37,500
+What controls how fast a reaction happens?
+
+10
+00:00:37,550 --> 00:00:44,860
+In a physical change, like melting ice or dissolving sugar, no new substance forms and the change can be reversed.
+
+11
+00:00:44,910 --> 00:00:55,880
+In a chemical change, like burning, rusting or frying an egg, atoms rearrange to make new substances.
+
+12
+00:00:55,930 --> 00:01:03,430
+In a reaction, atoms are rearranged, never created or destroyed: four hydrogen and two oxygen atoms before,
+
+13
+00:01:03,480 --> 00:01:04,510
+and the same after.
+
+14
+00:01:04,560 --> 00:01:05,710
+So mass is conserved.
+
+15
+00:01:05,760 --> 00:01:19,630
+Burnt wood only seems lighter because gases escape.
+
+16
+00:01:19,680 --> 00:01:24,420
+Energy is conserved too: it's transferred, not created or destroyed.
+
+17
+00:01:24,470 --> 00:01:46,590
+Burning charcoal transfers chemical energy to heat and light, and photosynthesis stores the Sun's energy in glucose.
