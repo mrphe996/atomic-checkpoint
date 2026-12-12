@@ -1,0 +1,71 @@
+1
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
+
+2
+00:00:01,710 --> 00:00:02,640
+Stage 7 Science.
+
+3
+00:00:02,690 --> 00:00:04,120
+Lesson 11.3: Efficiency.
+
+4
+00:00:04,170 --> 00:00:11,690
+In this lesson, you will learn to explain that energy dissipates to the surroundings and compare the efficiency of devices.
+
+5
+00:00:11,740 --> 00:00:22,410
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,460 --> 00:00:25,530
+Hold your hand near a lamp, and you'll feel it's warm.
+
+7
+00:00:25,580 --> 00:00:34,300
+The lamp transfers energy as light, which is useful, and as heat, which is wasted.
+
+8
+00:00:34,350 --> 00:00:38,020
+Different lamps waste different amounts.
+
+9
+00:00:38,070 --> 00:00:48,260
+An old tungsten bulb turns only 15 percent of its energy into light, and 85 percent into heat.
+
+10
+00:00:48,310 --> 00:00:53,840
+A fluorescent lamp gives 80 percent light, and an LED gives 90 percent.
+
+11
+00:00:53,890 --> 00:01:02,420
+The LED is the most efficient: it wastes the least electricity.
+
+12
+00:01:02,470 --> 00:01:11,610
+Most energy transfers waste some energy to the surroundings, usually as heat or sound.
+
+13
+00:01:11,660 --> 00:01:16,430
+The energy spreads out, or dissipates, and becomes less useful.
+
+14
+00:01:16,480 --> 00:01:25,230
+Efficiency tells us how much of the energy we put in is transferred usefully.
+
+15
+00:01:25,280 --> 00:01:30,430
+Each of these four lamps gives about the same amount of light, enough for a bedroom lamp.
+
+16
+00:01:30,480 --> 00:01:34,700
+But they use very different amounts of electrical power.
+
+17
+00:01:34,750 --> 00:01:44,360
+A tungsten bulb uses 60 watts, but an LED gives the same light using only about 9 watts.
+
+18
+00:01:44,410 --> 00:01:58,510
+Pause and decide: why does the tungsten bulb need so much more power for the same light?

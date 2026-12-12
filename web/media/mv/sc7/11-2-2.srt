@@ -1,0 +1,135 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:04,650
+Lesson 11.2: Transferring energy.
+
+4
+00:00:04,700 --> 00:00:14,010
+In this lesson, you will learn to describe energy transfers (mechanical, electrical, heating, waves) and show them in flow diagrams; energy is conserved.
+
+5
+00:00:14,060 --> 00:00:24,670
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,720 --> 00:00:27,950
+Here's a key idea: energy can't be created or destroyed.
+
+7
+00:00:28,000 --> 00:00:31,050
+It can only be transferred from one store to another.
+
+8
+00:00:31,100 --> 00:00:36,570
+There are four main ways.
+
+9
+00:00:36,620 --> 00:00:40,710
+Energy can be transferred mechanically, when a force moves an object.
+
+10
+00:00:40,760 --> 00:00:52,610
+When you lift a box, energy is transferred from the chemical store in your muscles to the gravitational potential store of the box.
+
+11
+00:00:52,660 --> 00:00:56,180
+Energy can be transferred electrically, by a flow of charge.
+
+12
+00:00:56,230 --> 00:01:00,690
+Power stations burn fuels to generate electricity, which flows to our homes.
+
+13
+00:01:00,740 --> 00:01:05,690
+Switch on a fan, and the energy ends up in the kinetic store of the spinning blades.
+
+14
+00:01:05,740 --> 00:01:11,040
+Lightning is a giant electrical transfer from storm clouds!
+
+15
+00:01:11,090 --> 00:01:14,730
+A ball is dropped from 1 metre onto a hard floor.
+
+16
+00:01:14,780 --> 00:01:18,400
+Predict: will it bounce back up to 1 metre, higher, or lower?
+
+17
+00:01:18,450 --> 00:01:23,470
+Pause and decide.
+
+18
+00:01:23,520 --> 00:01:23,820
+Watch.
+
+19
+00:01:23,870 --> 00:01:27,530
+The ball falls and hits the floor with a thud.
+
+20
+00:01:27,580 --> 00:01:31,710
+It bounces back up to only about 70 centimetres.
+
+21
+00:01:31,760 --> 00:01:32,910
+Explain what you saw.
+
+22
+00:01:32,960 --> 00:01:41,430
+The ball's gravitational potential energy was transferred to kinetic energy, then to elastic energy as it squashed, and back again.
+
+23
+00:01:41,480 --> 00:01:46,610
+But some energy was transferred to the surroundings as sound and heat when it hit the floor.
+
+24
+00:01:46,660 --> 00:01:52,230
+Energy is not destroyed, but less is left in the ball, so it cannot reach 1 metre.
+
+25
+00:01:52,280 --> 00:01:59,190
+Pause and explain it in your own words.
+
+26
+00:01:59,240 --> 00:02:03,510
+Thermal energy is transferred by heat, from a hotter place to a colder one.
+
+27
+00:02:03,560 --> 00:02:12,970
+On a stove, energy moves from the flame to the pot, and then to the water inside to cook food.
+
+28
+00:02:13,020 --> 00:02:16,590
+Energy is also transferred by waves, such as light and sound.
+
+29
+00:02:16,640 --> 00:02:28,980
+Energy from the Sun reaches Earth as light, and plants transfer it into chemical energy when they make food by photosynthesis.
+
+30
+00:02:29,030 --> 00:02:31,160
+Energy is often transferred in stages.
+
+31
+00:02:31,210 --> 00:02:39,100
+In a rocket launch, burning fuel transfers energy from the chemical store of the fuel to the kinetic store of the rocket.
+
+32
+00:02:39,150 --> 00:02:43,960
+As it climbs, energy goes into its gravitational potential store.
+
+33
+00:02:44,010 --> 00:02:49,640
+Some energy from the fuel is also released to the surroundings as heat, light and sound.
+
+34
+00:02:49,690 --> 00:03:02,270
+A flow diagram shows all these stores and transfers clearly.
