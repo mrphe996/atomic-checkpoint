@@ -319,7 +319,8 @@
     'stage9-unit07': { title: 'Make blue crystals', file: 's9u07' },
     'stage9-unit08': { title: 'Speed up a reaction', file: 's9u08' },
     'stage9-unit09': { title: 'Will it float?', file: 's9u09' },
-    'stage9-unit10': { title: 'Keep it hot', file: 's9u10' }
+    'stage9-unit10': { title: 'Keep it hot', file: 's9u10' },
+    'stage9-unit11': { title: 'Seeing sound', file: 's9u11' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
