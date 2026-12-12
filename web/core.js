@@ -237,6 +237,8 @@
       if (!videoDone(st, s)) out.push({ what: `Section ${s.id} ${isRead(s) ? 'lesson' : 'video'} – ${s.title}` + (stopsLeft(st, s).length ? ` (${stopsLeft(st, s).length} ${isRead(s) ? 'check' : 'pause'} question(s) left)` : (isRead(s) ? ' (not marked as finished)' : ' (not watched to the end)')), route: 'v-' + s.id.replace('.', '-') });
       reqLeft(st, s).forEach(q => { const i = s.req.indexOf(q); out.push({ what: `Section ${s.id} · Core question ${i + 1}: ${QE.TYPE_VI[q.type]} – “${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? '…' : ''}”`, route: 'ex-' + s.id.replace('.', '-'), idx: i, tab: 'req' }); });
     }
+    const xp = window.CamExp && CamExp.get(UNIT());   // the unit experiment comes last: every goal reached before the Unit Test
+    if (xp && !(st.exp || {}).done) out.push({ what: `The unit experiment – ${xp.title}`, route: 'xp' });
     return out;
   }
 
