@@ -1,0 +1,155 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,620
+Stage 8 Science.
+
+3
+00:00:02,670 --> 00:00:04,620
+Lesson 10.1: Properties of light.
+
+4
+00:00:04,670 --> 00:00:13,490
+In this lesson, you will learn to describe light sources, beams and rays, the speed of light, and how materials transmit, reflect or absorb light.
+
+5
+00:00:13,540 --> 00:00:24,090
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,140 --> 00:00:25,830
+Welcome to Unit 10: Light.
+
+7
+00:00:25,880 --> 00:00:29,850
+We see things because of the light they give out or reflect.
+
+8
+00:00:29,900 --> 00:00:32,600
+Why do soap bubbles shimmer with colours?
+
+9
+00:00:32,650 --> 00:00:36,890
+Modern lamps use reflection and refraction to waste less energy.
+
+10
+00:00:36,940 --> 00:00:40,880
+Let's explore how light behaves.
+
+11
+00:00:40,930 --> 00:00:49,570
+Light is a small part of a huge family of waves, the electromagnetic spectrum, which also includes radio waves, microwaves and X-rays.
+
+12
+00:00:49,620 --> 00:00:54,120
+The colour of light depends on its frequency: red is lowest, violet is highest.
+
+13
+00:00:54,170 --> 00:00:59,070
+Mix all the colours together, and you get white light.
+
+14
+00:00:59,120 --> 00:01:01,510
+Objects that give out light are luminous.
+
+15
+00:01:01,560 --> 00:01:05,260
+The Sun is our main light source, powered by nuclear reactions.
+
+16
+00:01:05,310 --> 00:01:13,930
+Lamps and LEDs turn electricity into light, fireflies glow by bioluminescence, and lightning, flames and lasers are luminous too.
+
+17
+00:01:13,980 --> 00:01:17,610
+Most objects are non-luminous: they don't make their own light.
+
+18
+00:01:17,660 --> 00:01:21,630
+We see them only when they reflect light from a source into our eyes.
+
+19
+00:01:21,680 --> 00:01:31,800
+That's why you can't read in the dark!
+
+20
+00:01:31,850 --> 00:01:34,730
+Light comes in beams, made of many narrow rays.
+
+21
+00:01:34,780 --> 00:01:39,530
+In a parallel beam, like a laser, the rays stay side by side.
+
+22
+00:01:39,580 --> 00:01:42,120
+In a diverging beam, like a torch, they spread out.
+
+23
+00:01:42,170 --> 00:01:44,180
+In a converging beam,
+
+24
+00:01:44,230 --> 00:01:52,620
+like light through a magnifying glass, they meet at a point called the focus, which can be hot enough to start a fire!
+
+25
+00:01:52,670 --> 00:01:54,370
+Light travels in straight lines.
+
+26
+00:01:54,420 --> 00:02:02,620
+Look at a candle through three cards with holes in a row, and you can see it.
+
+27
+00:02:02,670 --> 00:02:06,860
+Move one card out of line, and the candle disappears.
+
+28
+00:02:06,910 --> 00:02:13,390
+Shadows form for the same reason: a solid object blocks light's straight path.
+
+29
+00:02:13,440 --> 00:02:19,150
+Light is incredibly fast: almost 300 million metres per second in a vacuum.
+
+30
+00:02:19,200 --> 00:02:25,300
+Light from the Moon reaches us in 1.28 seconds, and from the Sun in about 8 minutes.
+
+31
+00:02:25,350 --> 00:02:29,090
+That's why we see lightning before we hear thunder.
+
+32
+00:02:29,140 --> 00:02:37,070
+Distances to stars are measured in light years: a light year is about 9.5 trillion kilometres.
+
+33
+00:02:37,120 --> 00:02:39,180
+Materials affect light differently.
+
+34
+00:02:39,230 --> 00:02:45,790
+Transparent materials, like clear glass, let almost all light through, so we can see clearly.
+
+35
+00:02:45,840 --> 00:02:52,940
+Translucent materials, like frosted glass and sunglasses, let some light through, but we can't see clearly.
+
+36
+00:02:52,990 --> 00:03:00,610
+Opaque materials, like wood and metal, let no light through.
+
+37
+00:03:00,660 --> 00:03:08,860
+When light hits a material, it can be absorbed, turning into heat; reflected, bouncing off; or transmitted, passing through.
+
+38
+00:03:08,910 --> 00:03:13,850
+Dark colours absorb light well, which is why solar panels are dark.
+
+39
+00:03:13,900 --> 00:03:32,030
+And unlike sound, light can travel through the vacuum of space.

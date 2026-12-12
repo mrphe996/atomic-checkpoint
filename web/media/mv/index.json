@@ -404800,1710 +404800,851 @@
    "burned": true
   },
   "10.1": {
-   "src": "media/mv/sc8/10-1.mp4?v=10510582",
-   "poster": "media/mv/sc8/10-1_poster.jpg",
-   "srt": "media/mv/sc8/10-1.srt",
-   "dur": 232.76,
+   "src": "media/mv/sc8/10-1-2.mp4?v=9180136",
+   "poster": "media/mv/sc8/10-1-2_poster.jpg",
+   "srt": "media/mv/sc8/10-1-2.srt",
+   "dur": 212.08,
    "captions": [
     [
      0.6,
      "Welcome to Camday."
     ],
     [
-     1.89,
+     1.69,
      "Stage 8 Science."
     ],
     [
-     3.03,
+     2.67,
      "Lesson 10.1: Properties of light."
     ],
     [
-     7.8,
-     "In a storm, you see the flash of lightning first."
+     4.67,
+     "In this lesson, you will learn to describe light sources, beams and rays, the speed of light, and how materials transmit, reflect or absorb light."
     ],
     [
-     10.7,
-     "A few seconds later, you hear the thunder."
+     13.54,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     13.18,
-     "Yet both happen at exactly the same moment."
+     24.14,
+     "Welcome to Unit 10: Light."
     ],
     [
-     16.27,
-     "What does this tell you about light?"
+     25.88,
+     "We see things because of the light they give out or reflect."
     ],
     [
-     18.38,
-     "By the end of this lesson, you will know how fast light travels, and how materials let it through."
+     29.9,
+     "Why do soap bubbles shimmer with colours?"
     ],
     [
-     25.65,
-     "Luminous objects give out their own light: the Sun, lamps, flames and fireflies."
+     32.65,
+     "Modern lamps use reflection and refraction to waste less energy."
     ],
     [
-     30.19,
-     "Non-luminous objects make no light."
+     36.94,
+     "Let's explore how light behaves."
     ],
     [
-     32.18,
-     "We see them only because they reflect light into our eyes, like the Moon, this page, or your face."
+     40.93,
+     "Light is a small part of a huge family of waves, the electromagnetic spectrum, which also includes radio waves, microwaves and X-rays."
     ],
     [
-     38.29,
-     "A beam of light is made of many rays."
+     49.62,
+     "The colour of light depends on its frequency: red is lowest, violet is highest."
     ],
     [
-     40.47,
-     "A laser makes a parallel beam."
+     54.17,
+     "Mix all the colours together, and you get white light."
     ],
     [
-     42.24,
-     "A torch makes a diverging beam that spreads out."
+     59.12,
+     "Objects that give out light are luminous."
     ],
     [
-     45.07,
-     "A magnifying glass makes a converging beam that comes together at a focus."
-    ],
-    [
-     49.98,
-     "Your turn."
-    ],
-    [
-     50.58,
-     "Some bright things are not light sources."
-    ],
-    [
-     53.06,
-     "Match each object to the right kind."
-    ],
-    [
-     55.23,
-     "Pause the video and match them."
-    ],
-    [
-     58.5,
-     "Light travels in straight lines."
-    ],
-    [
-     60.52,
-     "That is why objects cast shadows: they block light's straight path."
-    ],
-    [
-     64.76,
-     "And light is fast: about 300,000 kilometres every second."
-    ],
-    [
-     68.36,
-     "That is nearly a million times faster than sound."
-    ],
-    [
-     72.01,
-     "Light from the Sun takes about 8 minutes to reach us."
-    ],
-    [
-     75.74,
-     "The Moon is much closer: about 384,000 kilometres away."
-    ],
-    [
-     80.16,
-     "Your turn."
-    ],
-    [
-     80.74,
-     "About how many seconds does moonlight take to reach us?"
-    ],
-    [
-     83.92,
-     "Pause the video and type the answer."
-    ],
-    [
-     87.41,
-     "A candle is lit at one end of a table."
-    ],
-    [
-     89.55,
-     "Three cards, each with a small hole, stand in a line in front of it, so you can see the flame through all three holes."
-    ],
-    [
-     96.19,
-     "Now one card is moved a little to the side."
-    ],
-    [
-     99.16,
-     "Predict."
-    ],
-    [
-     99.64,
-     "Can you still see the flame?"
-    ],
-    [
-     101.33,
-     "Pause the video and choose."
-    ],
-    [
-     104.36,
-     "No."
-    ],
-    [
-     104.54,
-     "The flame disappears."
-    ],
-    [
-     105.79,
-     "Light cannot bend around the card: it travels in straight lines, and the holes are no longer in one straight line."
-    ],
-    [
-     113.12,
-     "When light hits a material, it can pass through, which is transmitted."
-    ],
-    [
-     117.22,
-     "It can bounce off, which is reflected."
-    ],
-    [
-     119.45,
-     "Or it can be absorbed, turning into heat."
-    ],
-    [
-     122.4,
-     "Transparent materials, like clear glass, let almost all light through, so you see clearly."
-    ],
-    [
-     127.77,
-     "Translucent materials, like frosted glass, let some light through but scatter it."
-    ],
-    [
-     132.61,
-     "Opaque materials, like wood, let none through, so they make shadows."
-    ],
-    [
-     137.21,
-     "Your turn."
-    ],
-    [
-     137.82,
-     "Choose the right material for each job."
-    ],
-    [
-     140.2,
-     "Pause the video and match them."
-    ],
-    [
-     143.49,
-     "Light arrives almost at once."
-    ],
-    [
-     145.35,
-     "Sound travels about 340 metres every second."
-    ],
-    [
-     148.18,
-     "So count the seconds between the flash and the thunder."
-    ],
-    [
-     151.71,
-     "Here, you count 3 seconds."
-    ],
-    [
-     153.93,
-     "Predict."
-    ],
-    [
-     154.41,
-     "Which is the best estimate of the distance to the storm?"
-    ],
-    [
-     157.8,
-     "Pause the video and choose."
-    ],
-    [
-     160.83,
-     "About 1 kilometre."
-    ],
-    [
-     162.1,
-     "340 times 3 is 1020 metres."
-    ],
-    [
-     164.01,
-     "We can ignore light's travel time, because light is so fast it arrives almost instantly."
-    ],
-    [
-     170.77,
-     "Some people think our eyes send out light to see things."
-    ],
-    [
-     174.04,
-     "They do not."
-    ],
-    [
-     174.75,
-     "We see an object when light from a source, or light reflected off the object, enters our eyes."
-    ],
-    [
-     180.24,
-     "In a completely dark room, you see nothing at all."
-    ],
-    [
-     183.71,
-     "Your turn."
-    ],
-    [
-     184.31,
-     "Trace the light from the source to your eye."
-    ],
-    [
-     186.94,
-     "Pause the video and type the missing words."
-    ],
-    [
-     190.91,
-     "Go back to the start."
-    ],
-    [
-     192.18,
-     "Explain to yourself why the lightning comes first and the thunder later."
-    ],
-    [
-     196.57,
-     "Then listen."
-    ],
-    [
-     201.85,
-     "Light travels about a million times faster than sound."
-    ],
-    [
-     204.93,
-     "The flash reaches you almost instantly, while the sound takes a few seconds to arrive."
-    ],
-    [
-     210.4,
-     "Remember."
-    ],
-    [
-     210.95,
-     "Luminous objects give out light; we see others by reflected light."
-    ],
-    [
-     214.96,
-     "Light travels in straight lines, very fast."
-    ],
-    [
-     217.57,
-     "Materials are transparent, translucent or opaque."
-    ],
-    [
-     221.09,
-     "Your turn."
-    ],
-    [
-     221.68,
-     "Use the speed of sound."
-    ],
-    [
-     223.04,
-     "Pause the video and type the answer."
-    ],
-    [
-     226.57,
-     "Great work! Now practice lesson 10.1 on Camday."
-    ]
-   ],
-   "times": {
-    "s8u10v1k1": 57.45,
-    "s8u10v1k2": 86.36,
-    "s8u10v1k3": 103.31,
-    "s8u10v1k4": 142.44,
-    "s8u10v1k5": 159.78,
-    "s8u10v1k6": 189.86,
-    "s8u10v1k7": 225.52
-   },
-   "chapters": [
-    [
-     7.55,
-     "Lightning first, thunder later"
-    ],
-    [
-     25.4,
-     "Light and its sources"
-    ],
-    [
-     58.25,
-     "Straight and fast"
-    ],
-    [
-     87.16,
-     "Predict: the candle and three cards"
-    ],
-    [
-     112.87,
-     "Transparent, translucent, opaque"
-    ],
-    [
-     143.24,
-     "New situation: how far away is the storm?"
-    ],
-    [
-     170.52,
-     "Common mistake: we see because light leaves our eyes?"
-    ],
-    [
-     190.66,
-     "Back to the storm"
-    ]
-   ],
-   "rev": {
-    "s8u10v1k1": 25.4,
-    "s8u10v1k2": 58.25,
-    "s8u10v1k3": 87.16,
-    "s8u10v1k4": 112.87,
-    "s8u10v1k5": 143.24,
-    "s8u10v1k6": 170.52,
-    "s8u10v1k7": 190.66
-   },
-   "up": true,
-   "burned": true
-  },
-  "10.2": {
-   "src": "media/mv/sc8/10-2.mp4?v=9225831",
-   "poster": "media/mv/sc8/10-2_poster.jpg",
-   "srt": "media/mv/sc8/10-2.srt",
-   "dur": 210.84,
-   "captions": [
-    [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.91,
-     "Stage 8 Science."
-    ],
-    [
-     3.07,
-     "Lesson 10.2: Reflection."
-    ],
-    [
-     7.8,
-     "Many ambulances have their name written backwards on the front."
-    ],
-    [
-     11.55,
-     "Why would anyone do that?"
-    ],
-    [
-     13.04,
-     "Think about who is meant to read it, and how."
-    ],
-    [
-     16.27,
-     "By the end of this lesson, you will explain it, using the rule that every mirror obeys."
-    ],
-    [
-     22.81,
-     "To describe reflection, first draw a normal: a line at right angles to the mirror, where the ray hits it."
-    ],
-    [
-     28.91,
-     "We measure angles from the normal, not from the mirror."
-    ],
-    [
-     32.66,
-     "Here is a ray hitting the mirror at 35 degrees to the normal."
-    ],
-    [
-     36.38,
-     "That is the angle of incidence."
-    ],
-    [
-     38.27,
-     "The law of reflection says: the angle of reflection is equal to the angle of incidence."
-    ],
-    [
-     44.12,
-     "Your turn."
-    ],
-    [
-     44.74,
-     "The angle between the incoming ray and the reflected ray is 80 degrees."
-    ],
-    [
-     49.11,
-     "Find the angle of incidence."
-    ],
-    [
-     50.83,
-     "Pause the video and type the answer."
-    ],
-    [
-     54.44,
-     "Now a ray hits the same mirror at 50 degrees to the normal."
-    ],
-    [
-     58.75,
-     "Predict."
-    ],
-    [
-     59.24,
-     "What is the angle of reflection?"
-    ],
-    [
-     61.19,
-     "Pause the video and choose."
-    ],
-    [
-     64.23,
-     "50 degrees."
-    ],
-    [
-     64.91,
-     "Watch the ray leave the mirror, at the same angle on the other side of the normal."
-    ],
-    [
-     70.53,
-     "A smooth, shiny surface like a mirror gives specular reflection: all the rays bounce off the same way, so you see a sharp image."
-    ],
-    [
-     77.95,
-     "A rough surface like paper scatters the rays in all directions."
-    ],
-    [
-     81.61,
-     "That is diffuse reflection: no image, but you can see the paper from anywhere."
-    ],
-    [
-     86.68,
-     "Your turn."
-    ],
-    [
-     87.28,
-     "Explain what you see on a pond."
-    ],
-    [
-     89.12,
-     "Pause the video and match them."
-    ],
-    [
-     92.36,
-     "Light from you reflects off the mirror into your eyes."
-    ],
-    [
-     95.51,
-     "Your brain traces the rays back in straight lines, so the image seems to be behind the mirror."
-    ],
-    [
-     101.54,
-     "The image in a flat mirror is virtual: it cannot be caught on a screen."
-    ],
-    [
-     105.64,
-     "It is upright, the same size as you, the same distance behind the mirror as you are in front, and laterally inverted: left and right are swapped."
-    ],
-    [
-     114.57,
-     "Your turn."
-    ],
-    [
-     115.17,
-     "Use the rules for mirror images."
-    ],
-    [
-     117.11,
-     "Pause the video and type the answer."
-    ],
-    [
-     120.69,
-     "A student tests the law with a ray box and a protractor."
-    ],
-    [
-     124.84,
-     "Her results: 20 degrees in, 21 out."
-    ],
-    [
-     127.43,
-     "40 in, 40 out."
-    ],
-    [
-     128.47,
-     "60 in, 59 out."
-    ],
-    [
-     130.06,
-     "Predict."
-    ],
-    [
-     130.55,
-     "Do her results support the law of reflection?"
-    ],
-    [
-     133.32,
-     "Pause the video and choose."
-    ],
-    [
-     136.39,
-     "Yes."
-    ],
-    [
-     136.63,
-     "The angles are equal, to within 1 degree."
-    ],
-    [
-     139.11,
-     "Those small differences come from random errors: the width of the ray, and reading the protractor."
-    ],
-    [
-     145.03,
-     "They do not disprove the law."
-    ],
-    [
-     147.34,
-     "Ana measures the angle between the ray and the mirror surface: 55 degrees."
-    ],
-    [
-     152.29,
-     "She writes: angle of incidence, 55."
-    ],
-    [
-     154.63,
-     "But angles must be measured from the normal."
-    ],
-    [
-     157.57,
-     "The angle of incidence is 90 minus 55, which is 35 degrees."
-    ],
-    [
-     162.06,
-     "Your turn."
-    ],
-    [
-     162.67,
-     "Correct the angle."
-    ],
-    [
-     163.77,
-     "Pause the video and type the answer."
-    ],
-    [
-     167.37,
-     "Go back to the start."
-    ],
-    [
-     168.65,
-     "Explain to yourself why the word ambulance is printed backwards."
-    ],
-    [
-     172.56,
-     "Then listen."
-    ],
-    [
-     177.84,
-     "Drivers in front see the ambulance in their rear-view mirrors."
-    ],
-    [
-     181.25,
-     "A mirror image is laterally inverted, so the backwards word appears the right way round."
-    ],
-    [
-     186.64,
-     "Remember."
-    ],
-    [
-     187.18,
-     "The angle of incidence equals the angle of reflection, both measured from the normal."
-    ],
-    [
-     192.25,
-     "A plane mirror image is virtual, upright, the same size, and laterally inverted."
-    ],
-    [
-     197.58,
-     "Your turn."
-    ],
-    [
-     198.17,
-     "Match each observation to the image property it shows."
-    ],
-    [
-     201.37,
-     "Pause the video and match them."
-    ],
-    [
-     204.6,
-     "Great work! Now practice lesson 10.2 on Camday."
-    ]
-   ],
-   "times": {
-    "s8u10v2k1": 53.39,
-    "s8u10v2k2": 63.18,
-    "s8u10v2k3": 91.31,
-    "s8u10v2k4": 119.64,
-    "s8u10v2k5": 135.34,
-    "s8u10v2k6": 166.32,
-    "s8u10v2k7": 203.55
-   },
-   "chapters": [
-    [
-     7.55,
-     "Writing backwards"
-    ],
-    [
-     22.56,
-     "The law of reflection"
-    ],
-    [
-     54.2,
-     "Predict: the angle of reflection"
-    ],
-    [
-     70.28,
-     "Smooth and rough surfaces"
-    ],
-    [
-     92.11,
-     "Images in a plane mirror"
-    ],
-    [
-     120.44,
-     "New situation: data from a ray box"
-    ],
-    [
-     147.09,
-     "Common mistake: measuring from the mirror"
-    ],
-    [
-     167.12,
-     "Back to the ambulance"
-    ]
-   ],
-   "rev": {
-    "s8u10v2k1": 22.56,
-    "s8u10v2k2": 54.2,
-    "s8u10v2k3": 70.28,
-    "s8u10v2k4": 92.11,
-    "s8u10v2k5": 120.44,
-    "s8u10v2k6": 147.09,
-    "s8u10v2k7": 167.12
-   },
-   "up": true,
-   "burned": true
-  },
-  "10.3": {
-   "src": "media/mv/sc8/10-3.mp4?v=9180525",
-   "poster": "media/mv/sc8/10-3_poster.jpg",
-   "srt": "media/mv/sc8/10-3.srt",
-   "dur": 215.28,
-   "captions": [
-    [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.92,
-     "Stage 8 Science."
-    ],
-    [
-     3.09,
-     "Lesson 10.3: Refraction."
-    ],
-    [
-     7.8,
-     "Put a pencil in a glass of water and look from the side."
-    ],
-    [
-     11.12,
-     "It seems to bend sharply at the water surface."
-    ],
-    [
-     13.85,
-     "But the pencil is obviously straight."
-    ],
-    [
-     16.6,
-     "So what is bending?"
-    ],
-    [
-     17.68,
-     "By the end of this lesson, you will know: it is the light."
-    ],
-    [
-     22.54,
-     "Light travels at different speeds in different materials: fastest in air, slower in water, and slower still in glass."
-    ],
-    [
-     29.35,
-     "We say glass has a higher optical density."
-    ],
-    [
-     32.34,
-     "When light passes at an angle into a different material, it changes speed, and it bends."
-    ],
-    [
-     37.58,
-     "This is refraction."
-    ],
-    [
-     39.26,
-     "Your turn."
-    ],
-    [
-     39.85,
-     "Light goes at an angle from water into glass."
-    ],
-    [
-     42.54,
-     "Does it change direction?"
-    ],
-    [
-     44.03,
-     "Pause the video and type yes or no."
-    ],
-    [
-     47.52,
-     "A ray of light travels through air and hits a glass block at an angle."
-    ],
-    [
-     51.61,
-     "Here is the normal where it enters."
-    ],
-    [
-     54.21,
-     "Predict."
-    ],
-    [
-     54.68,
-     "Inside the glass, will the ray bend towards the normal or away from it?"
-    ],
-    [
-     58.86,
-     "Pause the video and choose."
-    ],
-    [
-     61.85,
-     "Watch."
-    ],
-    [
-     62.2,
-     "It slows down and bends towards the normal."
-    ],
-    [
-     64.73,
-     "When it leaves the glass, it speeds up again and bends away from the normal, coming out parallel to how it went in."
-    ],
-    [
-     72.03,
-     "Think of a go-kart driving at an angle from smooth tarmac onto grass."
-    ],
-    [
-     76.05,
-     "The wheel that reaches the grass first slows down first, so the kart turns."
-    ],
-    [
-     80.42,
-     "In the same way, one side of a light beam enters the glass first, slows first, and the beam changes direction."
-    ],
-    [
-     87.38,
-     "Your turn."
-    ],
-    [
-     87.98,
-     "Use the speed rule for new boundaries."
-    ],
-    [
-     90.25,
-     "Pause the video and match them."
-    ],
-    [
-     93.5,
-     "A coin lies at the bottom of an empty cup."
-    ],
-    [
-     95.95,
-     "You move your head back until the rim just hides it."
-    ],
-    [
-     98.98,
-     "Then, without moving your head, someone pours water gently into the cup."
-    ],
-    [
-     103.73,
-     "Predict."
-    ],
-    [
-     104.22,
-     "What happens to the coin?"
-    ],
-    [
-     105.72,
-     "Pause the video and choose."
-    ],
-    [
-     108.75,
-     "The coin comes back into view."
-    ],
-    [
-     110.49,
-     "Light from the coin leaves the water, speeds up and bends away from the normal, over the rim and into your eye."
-    ],
-    [
-     116.92,
-     "Your brain traces it back in a straight line, so the coin seems higher than it really is."
-    ],
-    [
-     122.63,
-     "Here is my thinking about swimming pools."
-    ],
-    [
-     125.06,
-     "Light from the bottom bends away from the normal as it leaves the water, so the bottom looks higher."
-    ],
-    [
-     130.98,
-     "Pools look shallower than they really are: take care before you jump in."
-    ],
-    [
-     135.8,
-     "Refraction is useful too."
-    ],
-    [
-     137.29,
-     "Lenses in glasses, cameras and microscopes use it to bend light and form images."
-    ],
-    [
-     142.62,
-     "Your turn."
-    ],
-    [
-     143.2,
-     "A spear fisher sees a fish in a pond."
-    ],
-    [
-     145.36,
-     "Should she aim above, at, or below where the fish appears?"
-    ],
-    [
-     148.73,
-     "Pause the video and type the answer."
-    ],
-    [
-     152.22,
-     "A student says light always bends when it enters glass."
-    ],
-    [
-     155.44,
-     "Not quite."
-    ],
-    [
-     156.03,
-     "If the ray hits the block straight on, along the normal, it slows down but does not change direction."
-    ],
-    [
-     161.95,
-     "Light bends only when it enters at an angle."
-    ],
-    [
-     165.08,
-     "Your turn."
-    ],
-    [
-     165.68,
-     "Use the rule."
-    ],
-    [
-     166.47,
-     "Pause the video and type the answer."
-    ],
-    [
-     170.03,
-     "Go back to the start."
-    ],
-    [
-     171.28,
-     "Explain to yourself why the pencil looks broken."
-    ],
-    [
-     174.12,
-     "Then listen."
-    ],
-    [
-     179.39,
-     "Light from the part of the pencil under water bends away from the normal as it leaves the water."
-    ],
-    [
-     185.02,
-     "Your brain traces the rays back in straight lines, so that part looks shifted."
-    ],
-    [
-     189.6,
-     "The pencil is straight; the light bends."
-    ],
-    [
-     192.5,
-     "Remember."
-    ],
-    [
-     193.04,
-     "Refraction is light changing direction when it changes speed."
-    ],
-    [
-     196.71,
-     "Into glass or water, it slows and bends towards the normal."
-    ],
-    [
-     200.25,
-     "Out into air, it speeds up and bends away."
-    ],
-    [
-     203.33,
-     "Your turn."
-    ],
-    [
-     203.93,
-     "Match each effect to its cause."
-    ],
-    [
-     205.81,
-     "Pause the video and match them."
-    ],
-    [
-     209.09,
-     "Great work! Now practice lesson 10.3 on Camday."
-    ]
-   ],
-   "times": {
-    "s8u10v3k1": 46.47,
-    "s8u10v3k2": 60.8,
-    "s8u10v3k3": 92.45,
-    "s8u10v3k4": 107.7,
-    "s8u10v3k5": 151.17,
-    "s8u10v3k6": 168.98,
-    "s8u10v3k7": 208.04
-   },
-   "chapters": [
-    [
-     7.55,
-     "The broken pencil"
-    ],
-    [
-     22.29,
-     "Light changes speed"
-    ],
-    [
-     47.27,
-     "Predict, watch, explain: into a glass block"
-    ],
-    [
-     71.78,
-     "Why does it bend?"
-    ],
-    [
-     93.25,
-     "New situation: the reappearing coin"
-    ],
-    [
-     122.38,
-     "Refraction tricks and uses"
-    ],
-    [
-     151.97,
-     "Common mistake: does light always bend?"
-    ],
-    [
-     169.78,
-     "Back to the broken pencil"
-    ]
-   ],
-   "rev": {
-    "s8u10v3k1": 22.29,
-    "s8u10v3k2": 47.27,
-    "s8u10v3k3": 71.78,
-    "s8u10v3k4": 93.25,
-    "s8u10v3k5": 122.38,
-    "s8u10v3k6": 151.97,
-    "s8u10v3k7": 169.78
-   },
-   "up": true,
-   "burned": true
-  },
-  "10.4": {
-   "src": "media/mv/sc8/10-4.mp4?v=8997102",
-   "poster": "media/mv/sc8/10-4_poster.jpg",
-   "srt": "media/mv/sc8/10-4.srt",
-   "dur": 191.2,
-   "captions": [
-    [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.86,
-     "Stage 8 Science."
-    ],
-    [
-     2.98,
-     "Lesson 10.4: Dispersion of white light."
-    ],
-    [
-     7.8,
-     "Sunlight shines through a glass of water on a windowsill and makes a little rainbow on the wall."
-    ],
-    [
-     13.01,
-     "But the sunlight looked white."
-    ],
-    [
-     15.19,
-     "Where do the colours come from?"
-    ],
-    [
-     16.98,
-     "By the end of this lesson, you will know, and explain real rainbows in the sky."
-    ],
-    [
-     23.09,
-     "A prism is a triangular block of glass."
-    ],
-    [
-     25.39,
-     "A narrow beam of white light shines into one side."
-    ],
-    [
-     28.89,
-     "Predict."
-    ],
-    [
-     29.37,
-     "What comes out of the other side?"
-    ],
-    [
-     31.35,
-     "Pause the video and choose."
-    ],
-    [
-     34.36,
-     "Watch."
-    ],
-    [
-     34.72,
-     "A band of colours spreads out: a spectrum."
-    ],
-    [
-     37.22,
-     "White light is not one colour."
-    ],
-    [
-     39.0,
-     "It is a mixture of all the colours, and the prism separates them."
-    ],
-    [
-     42.86,
-     "This is dispersion."
-    ],
-    [
-     44.54,
-     "The colours always come in the same order: red, orange, yellow, green, blue, indigo, violet."
-    ],
-    [
-     49.88,
-     "One way to remember it: Richard Of York Gave Battle In Vain."
-    ],
-    [
-     53.92,
-     "Each colour travels at a slightly different speed in glass, so each is refracted by a different amount."
-    ],
-    [
-     59.98,
-     "The slower a colour travels in glass, the more it bends."
-    ],
-    [
-     63.28,
-     "Violet is slowest, so it bends most."
-    ],
-    [
-     65.4,
-     "Red bends least."
-    ],
-    [
-     66.89,
-     "Your turn."
-    ],
-    [
-     67.49,
-     "Blue light travels more slowly in glass than red light."
-    ],
-    [
-     70.79,
-     "Which one bends more?"
-    ],
-    [
-     72.05,
-     "Pause the video and type the answer."
-    ],
-    [
-     75.62,
-     "A rainbow is dispersion by millions of raindrops."
-    ],
-    [
-     78.53,
-     "Sunlight enters a drop and is refracted."
-    ],
-    [
-     80.9,
-     "It reflects off the back of the drop."
-    ],
-    [
-     83.1,
-     "Then it is refracted again as it leaves, and the colours spread apart."
-    ],
-    [
-     87.8,
-     "So you see a rainbow only when the Sun is behind you and the rain is in front of you."
-    ],
-    [
-     93.24,
-     "Your turn."
-    ],
-    [
-     93.84,
-     "Match each step inside a raindrop to what happens."
-    ],
-    [
-     96.83,
-     "Pause the video and match them."
-    ],
-    [
-     100.09,
-     "It is late afternoon."
-    ],
-    [
-     101.29,
-     "The Sun is low in the west, and a shower of rain is falling in the east."
-    ],
-    [
-     105.94,
-     "Predict."
-    ],
-    [
-     106.43,
-     "Which way should you look to see a rainbow?"
-    ],
-    [
-     109.04,
-     "Pause the video and choose."
-    ],
-    [
-     112.08,
-     "Look east, towards the rain, with the Sun behind you."
-    ],
-    [
-     115.17,
-     "Sunlight from behind you is dispersed by the raindrops in front of you, and sent back towards your eyes."
-    ],
-    [
-     121.79,
-     "A student thinks the prism adds colour to white light, like a paint."
-    ],
-    [
-     125.75,
-     "But if you put a second prism, upside down, after the first, the colours join up again into white light."
-    ],
-    [
-     131.8,
-     "The colours were in the white light all along."
-    ],
-    [
-     135.03,
-     "Your turn."
-    ],
-    [
-     135.64,
-     "Complete the sentence about the evidence."
-    ],
-    [
-     138.16,
-     "Pause the video and type the missing words."
-    ],
-    [
-     142.19,
-     "Go back to the start."
-    ],
-    [
-     143.45,
-     "Explain to yourself where the colours on the wall came from."
-    ],
-    [
-     147.02,
-     "Then listen."
-    ],
-    [
-     152.29,
-     "Sunlight is a mixture of colours."
-    ],
-    [
-     154.25,
-     "The glass of water refracted each colour by a slightly different amount, so they spread out into a spectrum on the wall."
-    ],
-    [
-     161.93,
-     "Remember."
-    ],
-    [
-     162.47,
-     "A prism disperses white light into a spectrum: red, orange, yellow, green, blue, indigo, violet."
-    ],
-    [
-     168.15,
-     "Violet is refracted most, red least."
-    ],
-    [
-     170.83,
-     "Predict."
-    ],
-    [
-     171.3,
-     "Now only red light shines into the prism."
-    ],
-    [
-     173.72,
-     "What colour comes out?"
-    ],
-    [
-     175.02,
-     "Pause the video and type the answer."
-    ],
-    [
-     178.55,
-     "One more."
-    ],
-    [
-     179.09,
-     "Match each conclusion to the evidence for it."
-    ],
-    [
-     181.79,
-     "Pause the video and match them."
-    ],
-    [
-     185.06,
-     "Great work! Now practice lesson 10.4 on Camday."
-    ]
-   ],
-   "times": {
-    "s8u10v4k1": 33.31,
-    "s8u10v4k2": 74.57,
-    "s8u10v4k3": 99.04,
-    "s8u10v4k4": 111.03,
-    "s8u10v4k5": 141.14,
-    "s8u10v4k6": 177.5,
-    "s8u10v4k7": 184.01
-   },
-   "chapters": [
-    [
-     7.55,
-     "A rainbow on the wall"
-    ],
-    [
-     22.84,
-     "Predict, watch, explain: white light into a prism"
-    ],
-    [
-     44.29,
-     "The colours in order"
-    ],
-    [
-     75.37,
-     "Rainbows"
-    ],
-    [
-     99.84,
-     "New situation: the afternoon rainbow"
-    ],
-    [
-     121.54,
-     "Common mistake: does the prism add colour?"
-    ],
-    [
-     141.94,
-     "Back to the rainbow on the wall"
-    ]
-   ],
-   "rev": {
-    "s8u10v4k1": 22.84,
-    "s8u10v4k2": 44.29,
-    "s8u10v4k3": 75.37,
-    "s8u10v4k4": 99.84,
-    "s8u10v4k5": 121.54,
-    "s8u10v4k6": 141.94,
-    "s8u10v4k7": 141.94
-   },
-   "up": true,
-   "burned": true
-  },
-  "10.5": {
-   "src": "media/mv/sc8/10-5.mp4?v=9614148",
-   "poster": "media/mv/sc8/10-5_poster.jpg",
-   "srt": "media/mv/sc8/10-5.srt",
-   "dur": 212.28,
-   "captions": [
-    [
-     0.6,
-     "Welcome to Camday."
-    ],
-    [
-     1.88,
-     "Stage 8 Science."
-    ],
-    [
-     3.02,
-     "Lesson 10.5: Coloured lights."
-    ],
-    [
-     7.8,
-     "Under orange street lamps at night, a red car looks dark, and a blue car looks almost black."
-    ],
-    [
-     13.18,
-     "In daylight they are bright and clear."
-    ],
-    [
-     15.95,
-     "Why do colours change under coloured light?"
-    ],
-    [
-     18.52,
-     "By the end of this lesson, you will explain it."
-    ],
-    [
-     22.88,
-     "A non-luminous object's colour depends on which colours of light it reflects."
-    ],
-    [
-     27.45,
-     "A red apple reflects red light and absorbs all the other colours."
-    ],
-    [
-     31.31,
-     "A green leaf reflects green."
-    ],
-    [
-     32.98,
-     "White paper reflects all colours."
-    ],
-    [
-     34.93,
-     "Black cloth absorbs them all."
-    ],
-    [
-     37.21,
-     "Your turn."
-    ],
-    [
-     37.82,
-     "A cloth absorbs every colour except green."
-    ],
-    [
-     40.38,
-     "Explain its colour."
-    ],
-    [
-     41.55,
-     "Pause the video and type the missing words."
-    ],
-    [
-     45.57,
-     "Here is a white card, a red apple and a green leaf, in white light."
-    ],
-    [
-     49.41,
-     "Now we switch off the white light, and shine only red light on them."
-    ],
-    [
-     53.86,
-     "Predict."
-    ],
-    [
-     54.35,
-     "What colour will the green leaf look?"
-    ],
-    [
-     56.63,
-     "Pause the video and choose."
-    ],
-    [
-     59.69,
-     "Watch."
-    ],
-    [
-     60.04,
-     "The card looks red: it reflects all colours, but only red is arriving."
-    ],
-    [
-     64.14,
-     "The apple looks red."
+     61.56,
+     "The Sun is our main light source, powered by nuclear reactions."
     ],
     [
      65.31,
-     "The leaf looks black: it absorbs red, and there is no green light for it to reflect."
+     "Lamps and LEDs turn electricity into light, fireflies glow by bioluminescence, and lightning, flames and lasers are luminous too."
     ],
     [
-     70.77,
-     "The primary colours of light are red, green and blue."
+     73.98,
+     "Most objects are non-luminous: they don't make their own light."
     ],
     [
-     73.95,
-     "Mixing coloured lights is called additive mixing."
+     77.66,
+     "We see them only when they reflect light from a source into our eyes."
     ],
     [
-     76.89,
-     "Red and green make yellow."
+     81.68,
+     "That's why you can't read in the dark!"
     ],
     [
-     78.45,
-     "Red and blue make magenta."
+     91.85,
+     "Light comes in beams, made of many narrow rays."
     ],
     [
-     80.01,
-     "Green and blue make cyan."
+     94.78,
+     "In a parallel beam, like a laser, the rays stay side by side."
     ],
     [
-     81.51,
-     "All three together make white."
+     99.58,
+     "In a diverging beam, like a torch, they spread out."
     ],
     [
-     83.86,
-     "Every phone and TV screen uses tiny red, green and blue dots that mix to make every colour you see."
+     102.17,
+     "In a converging beam,"
     ],
     [
-     90.17,
-     "Your turn."
+     104.23,
+     "like light through a magnifying glass, they meet at a point called the focus, which can be hot enough to start a fire!"
     ],
     [
-     90.77,
-     "Use additive mixing on a screen."
+     112.67,
+     "Light travels in straight lines."
     ],
     [
-     92.71,
-     "Pause the video and match them."
+     114.42,
+     "Look at a candle through three cards with holes in a row, and you can see it."
     ],
     [
-     95.98,
-     "A coloured filter lets through only its own colour and absorbs the rest."
+     122.67,
+     "Move one card out of line, and the candle disappears."
     ],
     [
-     100.25,
-     "Here is my thinking for a red filter in white light."
+     126.91,
+     "Shadows form for the same reason: a solid object blocks light's straight path."
     ],
     [
-     103.32,
-     "Only red light comes through."
+     133.44,
+     "Light is incredibly fast: almost 300 million metres per second in a vacuum."
     ],
     [
-     105.04,
-     "Now look at a green object through that red filter."
+     139.2,
+     "Light from the Moon reaches us in 1.28 seconds, and from the Sun in about 8 minutes."
     ],
     [
-     108.06,
-     "The green object reflects only green, but no green gets through."
+     145.35,
+     "That's why we see lightning before we hear thunder."
     ],
     [
-     111.85,
-     "So it looks black."
+     149.14,
+     "Distances to stars are measured in light years: a light year is about 9.5 trillion kilometres."
     ],
     [
-     113.47,
-     "Your turn."
+     157.12,
+     "Materials affect light differently."
     ],
     [
-     114.07,
-     "White light passes through a blue filter onto a red apple."
+     159.23,
+     "Transparent materials, like clear glass, let almost all light through, so we can see clearly."
     ],
     [
-     117.55,
-     "What colour does the apple look?"
+     165.84,
+     "Translucent materials, like frosted glass and sunglasses, let some light through, but we can't see clearly."
     ],
     [
-     119.47,
-     "Pause the video and type the answer."
+     172.99,
+     "Opaque materials, like wood and metal, let no light through."
     ],
     [
-     123.03,
-     "Back to the street."
+     180.66,
+     "When light hits a material, it can be absorbed, turning into heat; reflected, bouncing off; or transmitted, passing through."
     ],
     [
-     124.18,
-     "Orange street lamps give out mostly orange and yellow light."
+     188.91,
+     "Dark colours absorb light well, which is why solar panels are dark."
     ],
     [
-     127.81,
-     "A blue car reflects only blue light."
-    ],
-    [
-     130.54,
-     "Predict."
-    ],
-    [
-     131.02,
-     "Why does the blue car look almost black?"
-    ],
-    [
-     133.41,
-     "Pause the video and choose."
-    ],
-    [
-     136.42,
-     "There is almost no blue light in the lamp's light for the car to reflect."
-    ],
-    [
-     140.6,
-     "The car absorbs the orange and yellow light, so very little light reaches your eyes from it."
-    ],
-    [
-     146.42,
-     "Mixing paints is different from mixing lights."
-    ],
-    [
-     149.2,
-     "Red and green paint make a muddy brown."
-    ],
-    [
-     151.56,
-     "But red and green light make yellow."
-    ],
-    [
-     153.73,
-     "Paints subtract colours; lights add them."
-    ],
-    [
-     156.76,
-     "Your turn."
-    ],
-    [
-     157.36,
-     "Red and blue spotlights shine on the same white wall."
-    ],
-    [
-     160.54,
-     "What colour does it look?"
-    ],
-    [
-     162.04,
-     "Pause the video and type the answer."
-    ],
-    [
-     165.61,
-     "Go back to the start."
-    ],
-    [
-     166.85,
-     "Explain to yourself why the cars look dark under orange street lamps."
-    ],
-    [
-     170.93,
-     "Then listen."
-    ],
-    [
-     176.19,
-     "An object can only reflect colours that arrive."
-    ],
-    [
-     178.96,
-     "Orange lamps give almost no blue, so the blue car has almost nothing to reflect."
-    ],
-    [
-     183.66,
-     "The red car reflects a little of the light, so it looks dark red."
-    ],
-    [
-     188.03,
-     "Remember."
-    ],
-    [
-     188.57,
-     "Objects reflect some colours and absorb others."
-    ],
-    [
-     191.4,
-     "The primary colours of light are red, green and blue."
-    ],
-    [
-     194.6,
-     "Filters absorb, or subtract, colours."
-    ],
-    [
-     197.37,
-     "Your turn."
-    ],
-    [
-     197.97,
-     "Now the same objects are lit only by green light."
-    ],
-    [
-     200.86,
-     "Match each object to how it looks."
-    ],
-    [
-     202.87,
-     "Pause the video and match them."
-    ],
-    [
-     206.1,
-     "Great work! Now practice lesson 10.5 on Camday."
+     193.9,
+     "And unlike sound, light can travel through the vacuum of space."
     ]
    ],
    "times": {
-    "s8u10v5k1": 44.52,
-    "s8u10v5k2": 58.64,
-    "s8u10v5k3": 94.93,
-    "s8u10v5k4": 121.98,
-    "s8u10v5k5": 135.37,
-    "s8u10v5k6": 164.56,
-    "s8u10v5k7": 205.05
+    "s8u10v1k1": 86.45,
+    "s8u10v1k2": 89.5,
+    "s8u10v1k3": 121.17,
+    "s8u10v1k4": 179.16,
+    "s8u10v1k5": 199.54,
+    "s8u10v1k6": 202.59,
+    "s8u10v1k7": 205.64
    },
    "chapters": [
     [
-     7.55,
-     "Strange colours at night"
+     23.89,
+     "How do we see?"
     ],
     [
-     22.63,
-     "Why objects have colours"
+     40.68,
+     "What is light?"
     ],
     [
-     45.32,
-     "Predict, watch, explain: under red light"
+     58.87,
+     "Luminous or non-luminous?"
     ],
     [
-     70.52,
-     "Adding colours of light"
+     91.6,
+     "Beams and rays"
     ],
     [
-     95.73,
-     "Filters subtract colours"
+     112.42,
+     "Light travels in straight lines"
     ],
     [
-     122.78,
-     "New situation: the blue car under orange lamps"
+     133.19,
+     "How fast is light?"
     ],
     [
-     146.17,
-     "Common mistake: mixing light like paint"
-    ],
-    [
-     165.36,
-     "Back to the street lamps"
+     156.87,
+     "Light and materials"
     ]
    ],
    "rev": {
-    "s8u10v5k1": 22.63,
-    "s8u10v5k2": 45.32,
-    "s8u10v5k3": 70.52,
-    "s8u10v5k4": 95.73,
-    "s8u10v5k5": 122.78,
-    "s8u10v5k6": 146.17,
-    "s8u10v5k7": 165.36
+    "s8u10v1k1": 58.87,
+    "s8u10v1k2": 58.87,
+    "s8u10v1k3": 112.42,
+    "s8u10v1k4": 156.87,
+    "s8u10v1k5": 156.87,
+    "s8u10v1k6": 156.87,
+    "s8u10v1k7": 156.87
    },
    "up": true,
-   "burned": true
+   "burned": true,
+   "oldvoice": true
+  },
+  "10.2": {
+   "src": "media/mv/sc8/10-2-2.mp4?v=7053863",
+   "poster": "media/mv/sc8/10-2-2_poster.jpg",
+   "srt": "media/mv/sc8/10-2-2.srt",
+   "dur": 161.08,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 8 Science."
+    ],
+    [
+     2.67,
+     "Lesson 10.2: Reflection."
+    ],
+    [
+     4.13,
+     "In this lesson, you will learn to describe reflection at a plane surface, use the law of reflection and describe images in a plane mirror."
+    ],
+    [
+     12.53,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.15,
+     "When light bounces off a surface, it's reflected, a bit like a ball bouncing off a wall."
+    ],
+    [
+     28.37,
+     "The ray hitting the mirror is the incident ray, and the ray bouncing off is the reflected ray."
+    ],
+    [
+     34.95,
+     "The normal is an imaginary line at right angles to the mirror."
+    ],
+    [
+     39.24,
+     "The law of reflection says the angle of incidence equals the angle of reflection, both measured from the normal."
+    ],
+    [
+     45.86,
+     "The incident ray, the reflected ray and the normal all lie in the same plane."
+    ],
+    [
+     51.41,
+     "So if a ray hits a mirror at 35 degrees to the normal, it's reflected at 35 degrees."
+    ],
+    [
+     64.87,
+     "Smooth, shiny surfaces like mirrors give specular reflection: all rays bounce the same way, making a sharp image."
+    ],
+    [
+     72.77,
+     "Rough surfaces like paper scatter the rays in different directions: this is diffuse reflection."
+    ],
+    [
+     82.71,
+     "When you look in a flat, or plane, mirror, light from you reflects off the mirror into your eyes."
+    ],
+    [
+     88.32,
+     "Your brain traces the rays back in straight lines, so the image seems to be behind the mirror, even though no light comes from there."
+    ],
+    [
+     97.02,
+     "So the image is virtual: it can't be caught on a screen."
+    ],
+    [
+     100.14,
+     "It's upright, the same size as the object, and the same distance behind the mirror as the object is in front."
+    ],
+    [
+     110.25,
+     "And it's laterally inverted: raise your right hand, and your image raises its left!"
+    ],
+    [
+     116.57,
+     "A student shines a ray box at a plane mirror and measures both angles from the normal with a protractor."
+    ],
+    [
+     123.62,
+     "At 10 degrees the reflected ray is also at 10 degrees."
+    ],
+    [
+     127.81,
+     "At 20 degrees she measures 21, and at 30 degrees she measures 29."
+    ],
+    [
+     133.7,
+     "The points lie very close to a straight line through the origin, where the two angles are equal."
+    ],
+    [
+     139.82,
+     "Pause and decide: do her results support the law of reflection, and why are some readings one degree out?"
+    ]
+   ],
+   "times": {
+    "s8u10v2k1": 59.47,
+    "s8u10v2k2": 62.52,
+    "s8u10v2k3": 80.36,
+    "s8u10v2k4": 108.75,
+    "s8u10v2k5": 148.53,
+    "s8u10v2k6": 151.58,
+    "s8u10v2k7": 154.63
+   },
+   "chapters": [
+    [
+     22.9,
+     "The law of reflection"
+    ],
+    [
+     64.62,
+     "Smooth and rough surfaces"
+    ],
+    [
+     82.46,
+     "Images in a plane mirror"
+    ],
+    [
+     116.32,
+     "Real data: testing the law"
+    ]
+   ],
+   "rev": {
+    "s8u10v2k1": 22.9,
+    "s8u10v2k2": 22.9,
+    "s8u10v2k3": 64.62,
+    "s8u10v2k4": 82.46,
+    "s8u10v2k5": 116.32,
+    "s8u10v2k6": 116.32,
+    "s8u10v2k7": 116.32
+   },
+   "up": true,
+   "burned": true,
+   "oldvoice": true
+  },
+  "10.3": {
+   "src": "media/mv/sc8/10-3-2.mp4?v=7443283",
+   "poster": "media/mv/sc8/10-3-2_poster.jpg",
+   "srt": "media/mv/sc8/10-3-2.srt",
+   "dur": 168.44,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.69,
+     "Stage 8 Science."
+    ],
+    [
+     2.66,
+     "Lesson 10.3: Refraction."
+    ],
+    [
+     4.12,
+     "In this lesson, you will learn to describe refraction at air to glass and air to water boundaries in terms of the change in speed of light."
+    ],
+    [
+     12.56,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.15,
+     "When light passes from one material into another, it bends."
+    ],
+    [
+     26.5,
+     "This is called refraction."
+    ],
+    [
+     27.97,
+     "A ray entering a glass block bends once on the way in, and again on the way out."
+    ],
+    [
+     33.5,
+     "Refraction happens because light travels at different speeds in different materials."
+    ],
+    [
+     38.5,
+     "It's fastest in air, slower in water and slowest in glass."
+    ],
+    [
+     41.95,
+     "We say glass has a higher optical density."
+    ],
+    [
+     45.45,
+     "When light slows down, it bends towards the normal."
+    ],
+    [
+     48.43,
+     "When it speeds up, it bends away."
+    ],
+    [
+     57.46,
+     "Think of a go-kart driving at an angle onto grass: the wheel that hits the grass first slows down, and the kart turns."
+    ],
+    [
+     64.24,
+     "If light hits the boundary straight on, along the normal, it doesn't bend at all."
+    ],
+    [
+     73.79,
+     "A coin lies at the bottom of an empty cup."
+    ],
+    [
+     76.32,
+     "You move your head back until the rim just hides the coin."
+    ],
+    [
+     80.83,
+     "Predict: what will you see if water is poured gently into the cup?"
+    ],
+    [
+     84.17,
+     "Pause and decide."
+    ],
+    [
+     89.08,
+     "Watch."
+    ],
+    [
+     89.44,
+     "Your head stays still, and nothing changes while the cup is empty."
+    ],
+    [
+     94.34,
+     "As the water is poured in, the coin comes back into view, although you have not moved."
+    ],
+    [
+     100.22,
+     "Explain what you saw."
+    ],
+    [
+     101.42,
+     "Light from the coin travels up through the water."
+    ],
+    [
+     104.23,
+     "At the surface it passes from water into air, speeds up and bends away from the normal, over the rim and into your eye."
+    ],
+    [
+     112.05,
+     "Your brain traces the ray back in a straight line, so the coin seems higher than it really is."
+    ],
+    [
+     117.6,
+     "This is refraction."
+    ],
+    [
+     118.72,
+     "Pause and explain it in your own words."
+    ],
+    [
+     122.87,
+     "Refraction can fool us."
+    ],
+    [
+     124.21,
+     "Light from underwater speeds up as it leaves the water, bending away from the normal."
+    ],
+    [
+     129.14,
+     "So a pencil in water looks bent or broken, and a fish looks closer to the surface than it really is, which makes it hard to catch!"
+    ],
+    [
+     143.8,
+     "Refraction is also useful."
+    ],
+    [
+     145.3,
+     "A camera lens is curved glass or plastic that bends light from each point of a scene so the rays meet on the sensor, forming a sharp image."
+    ],
+    [
+     154.31,
+     "And stars twinkle because their light is refracted again and again by the changing air."
+    ]
+   ],
+   "times": {
+    "s8u10v3k1": 52.91,
+    "s8u10v3k2": 55.96,
+    "s8u10v3k3": 71.44,
+    "s8u10v3k4": 87.58,
+    "s8u10v3k5": 139.25,
+    "s8u10v3k6": 142.3,
+    "s8u10v3k7": 162.02
+   },
+   "chapters": [
+    [
+     22.9,
+     "Refraction"
+    ],
+    [
+     73.54,
+     "Predict, watch, explain: the hidden coin"
+    ],
+    [
+     122.62,
+     "Refraction around us"
+    ]
+   ],
+   "rev": {
+    "s8u10v3k1": 22.9,
+    "s8u10v3k2": 22.9,
+    "s8u10v3k3": 22.9,
+    "s8u10v3k4": 73.54,
+    "s8u10v3k5": 122.62,
+    "s8u10v3k6": 122.62,
+    "s8u10v3k7": 122.62
+   },
+   "up": true,
+   "burned": true,
+   "oldvoice": true
+  },
+  "10.4": {
+   "src": "media/mv/sc8/10-4-2.mp4?v=4306823",
+   "poster": "media/mv/sc8/10-4-2_poster.jpg",
+   "srt": "media/mv/sc8/10-4-2.srt",
+   "dur": 83.24,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.68,
+     "Stage 8 Science."
+    ],
+    [
+     2.65,
+     "Lesson 10.4: Dispersion of white light."
+    ],
+    [
+     4.99,
+     "In this lesson, you will learn to show that white light is made of many colours by dispersing it with a prism, and explain rainbows."
+    ],
+    [
+     12.93,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.44,
+     "White light is a mixture of all colours."
+    ],
+    [
+     25.87,
+     "When it enters a glass prism, it slows down and bends."
+    ],
+    [
+     33.22,
+     "But each colour travels at a slightly different speed, so each bends by a different amount: violet and blue bend most, red least."
+    ],
+    [
+     44.64,
+     "The colours spread out into a spectrum."
+    ],
+    [
+     46.61,
+     "This is called dispersion."
+    ],
+    [
+     49.78,
+     "Rainbows form the same way."
+    ],
+    [
+     51.36,
+     "Sunlight is refracted as it enters a raindrop, reflected off the back of the drop,"
+    ],
+    [
+     57.18,
+     "and refracted again as it leaves, splitting white light into a spectrum of colours."
+    ]
+   ],
+   "times": {
+    "s8u10v4k1": 31.72,
+    "s8u10v4k2": 43.14,
+    "s8u10v4k3": 64.61,
+    "s8u10v4k4": 67.66,
+    "s8u10v4k5": 70.71,
+    "s8u10v4k6": 73.76,
+    "s8u10v4k7": 76.81
+   },
+   "chapters": [
+    [
+     23.18,
+     "Dispersion"
+    ],
+    [
+     49.53,
+     "Rainbows"
+    ]
+   ],
+   "rev": {
+    "s8u10v4k1": 23.18,
+    "s8u10v4k2": 23.18,
+    "s8u10v4k3": 49.53,
+    "s8u10v4k4": 49.53,
+    "s8u10v4k5": 49.53,
+    "s8u10v4k6": 49.53,
+    "s8u10v4k7": 49.53
+   },
+   "up": true,
+   "burned": true,
+   "oldvoice": true
+  },
+  "10.5": {
+   "src": "media/mv/sc8/10-5-2.mp4?v=8503592",
+   "poster": "media/mv/sc8/10-5-2_poster.jpg",
+   "srt": "media/mv/sc8/10-5-2.srt",
+   "dur": 198.44,
+   "captions": [
+    [
+     0.6,
+     "Welcome to Camday."
+    ],
+    [
+     1.7,
+     "Stage 8 Science."
+    ],
+    [
+     2.68,
+     "Lesson 10.5: Coloured lights."
+    ],
+    [
+     4.45,
+     "In this lesson, you will learn to explain the colours of objects, and how coloured light can be added, subtracted, absorbed and reflected."
+    ],
+    [
+     12.87,
+     "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
+    ],
+    [
+     23.52,
+     "A white card, a red apple and a green leaf are lit with white light."
+    ],
+    [
+     28.1,
+     "Then the room is darkened and only a red lamp is switched on."
+    ],
+    [
+     31.79,
+     "Predict: what colour will each object appear?"
+    ],
+    [
+     34.51,
+     "Pause and decide."
+    ],
+    [
+     42.64,
+     "Watch."
+    ],
+    [
+     43.03,
+     "The white light is switched off and the red lamp is switched on."
+    ],
+    [
+     47.23,
+     "The white card and the red apple both look red."
+    ],
+    [
+     50.32,
+     "The green leaf looks completely dark."
+    ],
+    [
+     53.74,
+     "Explain what you saw."
+    ],
+    [
+     54.94,
+     "The only light arriving is red."
+    ],
+    [
+     56.71,
+     "The white card reflects all colours, so it reflects the red."
+    ],
+    [
+     60.14,
+     "The red apple reflects red too."
+    ],
+    [
+     61.91,
+     "The green leaf reflects only green and absorbs red, so no light comes from it to your eye."
+    ],
+    [
+     68.05,
+     "Pause and explain it in your own words."
+    ],
+    [
+     71.96,
+     "A non-luminous object's colour depends on the light it reflects."
+    ],
+    [
+     75.78,
+     "A red apple reflects red light and absorbs all the other colours."
+    ],
+    [
+     79.66,
+     "White objects reflect all colours, and black objects absorb them all."
+    ],
+    [
+     84.78,
+     "Colour also depends on the light shining on it."
+    ],
+    [
+     87.48,
+     "Put a blue object under red light: it absorbs the red, and there's no blue light for it to reflect, so it looks black!"
+    ],
+    [
+     96.09,
+     "The three primary colours of light are red, green and blue."
+    ],
+    [
+     100.07,
+     "Adding them together is additive colour mixing: red and green make yellow, and all three make white."
+    ],
+    [
+     106.35,
+     "Every screen is made of tiny pixels that mix red, green and blue light."
+    ],
+    [
+     114.22,
+     "Filters do the opposite: they absorb, or subtract, colours."
+    ],
+    [
+     117.76,
+     "In subtractive colour mixing, the primary colours are cyan, magenta and yellow, used in printing and photography."
+    ],
+    [
+     138.57,
+     "Now it is your turn to shine!"
+    ],
+    [
+     140.24,
+     "Pause the video after each question and try to answer it first."
+    ],
+    [
+     144.87,
+     "Question 1: Is the Moon luminous or non-luminous?"
+    ],
+    [
+     147.89,
+     "Pause the video now."
+    ],
+    [
+     153.12,
+     "Answer: Non-luminous, it reflects sunlight."
+    ],
+    [
+     156.66,
+     "Question 2: A ray hits a mirror at 50° to the normal."
+    ],
+    [
+     159.98,
+     "What is the angle of reflection?"
+    ],
+    [
+     161.99,
+     "Pause the video now."
+    ],
+    [
+     167.24,
+     "Answer: 50°."
+    ],
+    [
+     169.83,
+     "Question 3: Why does a pencil look bent in water?"
+    ],
+    [
+     172.81,
+     "Pause the video now."
+    ],
+    [
+     178.03,
+     "Answer: Light refracts as it passes from water to air."
+    ],
+    [
+     182.15,
+     "Question 4: What colour do red and green light make when mixed?"
+    ],
+    [
+     185.93,
+     "Pause the video now."
+    ],
+    [
+     191.13,
+     "Answer: Yellow."
+    ]
+   ],
+   "times": {
+    "s8u10v5k1": 38.09,
+    "s8u10v5k2": 41.14,
+    "s8u10v5k3": 112.72,
+    "s8u10v5k4": 127.07,
+    "s8u10v5k5": 130.12,
+    "s8u10v5k6": 133.17,
+    "s8u10v5k7": 136.22
+   },
+   "chapters": [
+    [
+     23.27,
+     "Predict, watch, explain: colours in red light"
+    ],
+    [
+     71.71,
+     "Why objects have colour"
+    ],
+    [
+     95.84,
+     "Mixing light"
+    ],
+    [
+     138.32,
+     "Your turn to shine"
+    ]
+   ],
+   "rev": {
+    "s8u10v5k1": 23.27,
+    "s8u10v5k2": 23.27,
+    "s8u10v5k3": 95.84,
+    "s8u10v5k4": 95.84,
+    "s8u10v5k5": 95.84,
+    "s8u10v5k6": 95.84,
+    "s8u10v5k7": 95.84
+   },
+   "up": true,
+   "burned": true,
+   "oldvoice": true
   },
   "1.1": {
    "src": "media/mv/sc8/1-1-2.mp4?v=17919717",
