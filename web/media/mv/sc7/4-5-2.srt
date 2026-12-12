@@ -1,0 +1,251 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:04,010
+Lesson 4.5: Using keys.
+
+4
+00:00:04,060 --> 00:00:08,200
+In this lesson, you will learn to use and construct dichotomous keys.
+
+5
+00:00:08,250 --> 00:00:18,800
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:18,850 --> 00:00:22,030
+How can we identify a living thing we don't recognise?
+
+7
+00:00:22,080 --> 00:00:23,520
+We use a dichotomous key.
+
+8
+00:00:23,570 --> 00:00:25,670
+Dichotomous means dividing into two.
+
+9
+00:00:25,720 --> 00:00:28,770
+At each step there are two choices.
+
+10
+00:00:28,820 --> 00:00:29,800
+Start at the top.
+
+11
+00:00:29,850 --> 00:00:31,430
+Does the insect have wings?
+
+12
+00:00:31,480 --> 00:00:35,750
+If yes, does it have a protective cover over its wings?
+
+13
+00:00:35,800 --> 00:00:41,270
+If it does, a rounded body means a ladybird, and a long, flat body means a cockroach.
+
+14
+00:00:41,320 --> 00:00:43,140
+Wings with no protective cover?
+
+15
+00:00:43,190 --> 00:00:44,860
+It's a moth.
+
+16
+00:00:44,910 --> 00:00:45,860
+No wings at all?
+
+17
+00:00:45,910 --> 00:00:51,060
+Very long antennae means a silverfish; short antennae means a flea.
+
+18
+00:00:51,110 --> 00:01:01,110
+Follow the branches until you reach a name!
+
+19
+00:01:01,160 --> 00:01:03,810
+A key can also be a list of paired statements.
+
+20
+00:01:03,860 --> 00:01:08,680
+Let's identify this mystery plant, which has seeds but no flowers.
+
+21
+00:01:08,730 --> 00:01:16,230
+Step 1: the plant has cones, so choose 1a and go to 2.
+
+22
+00:01:16,280 --> 00:01:20,720
+Step 2: the cones are large, so choose 2a and go to 3.
+
+23
+00:01:20,770 --> 00:01:25,390
+Step 3: the leaves are narrow, so choose 3b and go to 4.
+
+24
+00:01:25,440 --> 00:01:28,340
+Step 4: the leaves are fern-like, so choose 4b.
+
+25
+00:01:28,390 --> 00:01:31,510
+The plant is a cycad!
+
+26
+00:01:31,560 --> 00:01:36,910
+Now try making your own dichotomous key, for example for six different mammals.
+
+27
+00:01:36,960 --> 00:01:42,430
+First, observe the characteristics of all the organisms carefully.
+
+28
+00:01:42,480 --> 00:01:47,420
+Then choose a feature that divides them into two groups: some have it, and some don't.
+
+29
+00:01:47,470 --> 00:01:51,040
+For example: has legs, or does not have legs.
+
+30
+00:01:51,090 --> 00:01:55,690
+Look at each smaller group and choose another feature to divide it again.
+
+31
+00:01:55,740 --> 00:02:01,020
+Repeat until every organism has its own name at the end of a branch.
+
+32
+00:02:01,070 --> 00:02:12,470
+Use visible features that don't vary, like the number of legs, and test your key by swapping it with a classmate!
+
+33
+00:02:12,520 --> 00:02:16,080
+Here are four animals: an eagle, a shark, a frog and a bee.
+
+34
+00:02:16,130 --> 00:02:19,460
+We want a key with yes or no questions.
+
+35
+00:02:19,510 --> 00:02:22,750
+Predict: which first question would split them into two groups?
+
+36
+00:02:22,800 --> 00:02:24,640
+Pause and decide.
+
+37
+00:02:24,690 --> 00:02:24,990
+Watch.
+
+38
+00:02:25,040 --> 00:02:27,750
+The first question is: does it have a backbone?
+
+39
+00:02:27,800 --> 00:02:31,980
+Only the bee has no backbone, so the bee is identified.
+
+40
+00:02:32,030 --> 00:02:33,610
+Next: does it have feathers?
+
+41
+00:02:33,660 --> 00:02:36,250
+Only the eagle has feathers.
+
+42
+00:02:36,300 --> 00:02:38,230
+Last: does it have gills and fins?
+
+43
+00:02:38,280 --> 00:02:40,270
+Yes for the shark, no for the frog.
+
+44
+00:02:40,320 --> 00:02:46,410
+Every animal now has its own branch.
+
+45
+00:02:46,460 --> 00:02:48,290
+Explain why these questions work.
+
+46
+00:02:48,340 --> 00:02:55,530
+Each one asks about a clear feature that we can see and that does not change, so it splits the group into two.
+
+47
+00:02:55,580 --> 00:03:01,320
+A question like is it big, or is it pretty, would not work, because people would answer differently.
+
+48
+00:03:01,370 --> 00:03:08,480
+Pause and explain it in your own words.
+
+49
+00:03:08,530 --> 00:03:10,170
+Now it is your turn to shine!
+
+50
+00:03:10,220 --> 00:03:14,850
+Pause the video after each question and try to answer it first.
+
+51
+00:03:14,900 --> 00:03:17,370
+Question 1: What does MRS GREN stand for?
+
+52
+00:03:17,420 --> 00:03:22,610
+Pause the video now.
+
+53
+00:03:22,660 --> 00:03:28,920
+Answer: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.
+
+54
+00:03:28,970 --> 00:03:32,970
+Question 2: Give one reason viruses are usually called non-living.
+
+55
+00:03:33,020 --> 00:03:38,200
+Pause the video now.
+
+56
+00:03:38,250 --> 00:03:44,340
+Answer: They are not made of cells (they cannot respire, feed or reproduce on their own).
+
+57
+00:03:44,390 --> 00:03:46,880
+Question 3: A mule cannot have offspring.
+
+58
+00:03:46,930 --> 00:03:48,910
+Are its parents the same species?
+
+59
+00:03:48,960 --> 00:03:54,150
+Pause the video now.
+
+60
+00:03:54,200 --> 00:03:59,990
+Answer: No, a horse and a donkey are different species, so the hybrid is infertile.
+
+61
+00:04:00,040 --> 00:04:02,630
+Question 4: Which vertebrate groups are there?
+
+62
+00:04:02,680 --> 00:04:07,820
+Pause the video now.
+
+63
+00:04:07,870 --> 00:04:16,910
+Answer: Fish, amphibians, reptiles, birds and mammals.

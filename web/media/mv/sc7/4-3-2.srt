@@ -1,0 +1,223 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 7 Science.
+
+3
+00:00:02,650 --> 00:00:04,480
+Lesson 4.3: How do we classify?
+
+4
+00:00:04,530 --> 00:00:12,450
+In this lesson, you will learn to understand that a species is a group of organisms that can reproduce to produce fertile offspring.
+
+5
+00:00:12,500 --> 00:00:23,000
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,050 --> 00:00:32,320
+Scientists have named about 1.5 million kinds of living things so far, but they think there may be 30 to 50 million on Earth!
+
+7
+00:00:32,370 --> 00:00:37,840
+Biodiversity measures how many different kinds of living things, or species, live in an area.
+
+8
+00:00:37,890 --> 00:00:41,450
+The more species, the more biodiverse it is.
+
+9
+00:00:41,500 --> 00:00:47,060
+In Singapore, forests have been cleared since 1819 for farms, buildings and roads.
+
+10
+00:00:47,110 --> 00:00:56,690
+A 2023 study found Singapore has lost about 37 percent of its biodiversity, and only 1 percent of the original forest remains.
+
+11
+00:00:56,740 --> 00:01:08,870
+Now nature reserves protect the remaining forest, and the oriental pied hornbill, once lost from Singapore, has returned.
+
+12
+00:01:08,920 --> 00:01:13,740
+Scientists have named and classified about one and a half million species so far.
+
+13
+00:01:13,790 --> 00:01:19,360
+This bar chart shows roughly how many are known in some groups, in thousands.
+
+14
+00:01:19,410 --> 00:01:24,880
+Insects are by far the largest group: about one million named species.
+
+15
+00:01:24,930 --> 00:01:30,810
+There are about three hundred and ninety thousand plants, and about six and a half thousand mammals.
+
+16
+00:01:30,860 --> 00:01:35,780
+Many more species are still waiting to be found, especially insects in rainforests.
+
+17
+00:01:35,830 --> 00:01:46,850
+Pause and use the chart: roughly how many times more named insect species are there than plant species?
+
+18
+00:01:46,900 --> 00:01:54,550
+Classification means sorting and grouping things according to their similarities, just like books in a library.
+
+19
+00:01:54,600 --> 00:02:04,980
+Classifying living things helps us to identify and name them, study them more easily, understand how they are related, and communicate accurately about them.
+
+20
+00:02:05,030 --> 00:02:15,640
+The most useful characteristics include body shape and skeleton, body parts like feathers or legs, the life cycle and how they reproduce, and their genetic makeup.
+
+21
+00:02:15,690 --> 00:02:17,340
+Some features are not useful.
+
+22
+00:02:17,390 --> 00:02:27,100
+A ladybird and a frog can both have spots, but they are not closely related at all!
+
+23
+00:02:27,150 --> 00:02:37,050
+Around 2400 years ago, Aristotle divided living things into just two groups: plants, which are green and don't move, and animals, which move.
+
+24
+00:02:37,100 --> 00:02:47,620
+In the 1700s, the Swedish scientist Carl Linnaeus grouped organisms by their observed features and invented the two-word scientific naming system.
+
+25
+00:02:47,670 --> 00:02:49,630
+Microscopes revealed much more.
+
+26
+00:02:49,680 --> 00:02:50,670
+In the 1960s, R.
+
+27
+00:02:50,720 --> 00:02:50,800
+H.
+
+28
+00:02:50,850 --> 00:02:59,270
+Whittaker sorted living things into five kingdoms, based on cell structure, cell walls, reproduction and nutrition.
+
+29
+00:02:59,320 --> 00:03:04,110
+Later, genetic studies showed that the Monera were really two different groups.
+
+30
+00:03:04,160 --> 00:03:06,690
+So today most scientists use six kingdoms.
+
+31
+00:03:06,740 --> 00:03:13,070
+Scientific knowledge keeps developing!
+
+32
+00:03:13,120 --> 00:03:16,540
+Kingdoms are divided into smaller and smaller groups.
+
+33
+00:03:16,590 --> 00:03:18,040
+Let's classify a human.
+
+34
+00:03:18,090 --> 00:03:25,790
+Humans are in the animal kingdom, the chordate phylum of animals with a backbone, and the mammal class.
+
+35
+00:03:25,840 --> 00:03:30,350
+Then the primate order, the hominid family and the genus Homo.
+
+36
+00:03:30,400 --> 00:03:38,490
+The smallest group is the species: Homo sapiens, which means wise man.
+
+37
+00:03:38,540 --> 00:03:41,930
+Today scientists can also identify a species from its DNA.
+
+38
+00:03:41,980 --> 00:03:46,210
+A section of DNA is analysed to give a pattern of bands, like a barcode.
+
+39
+00:03:46,260 --> 00:03:50,980
+Comparing barcodes shows how species are related.
+
+40
+00:03:51,030 --> 00:03:52,700
+So what exactly is a species?
+
+41
+00:03:52,750 --> 00:03:59,140
+It is a group of organisms that can reproduce with one another to produce offspring that can also reproduce.
+
+42
+00:03:59,190 --> 00:04:02,040
+We call these offspring fertile.
+
+43
+00:04:02,090 --> 00:04:04,400
+A rooster and a hen are the same species.
+
+44
+00:04:04,450 --> 00:04:08,510
+Their chicks grow up and can have chicks of their own.
+
+45
+00:04:08,560 --> 00:04:10,930
+Very rarely, two different species breed.
+
+46
+00:04:10,980 --> 00:04:15,840
+A yak and a cow can produce a dzo, a hybrid used as a pack animal in the Himalayas.
+
+47
+00:04:15,890 --> 00:04:24,330
+But hybrids like this are usually infertile: they cannot produce offspring.
+
+48
+00:04:24,380 --> 00:04:26,210
+Common names can be confusing.
+
+49
+00:04:26,260 --> 00:04:30,860
+The robin in America is a totally different bird from the robin in Europe!
+
+50
+00:04:30,910 --> 00:04:37,450
+So every known species has a scientific name with two parts in Latin, written in italics.
+
+51
+00:04:37,500 --> 00:04:40,420
+The first word is the genus, with a capital letter.
+
+52
+00:04:40,470 --> 00:04:42,820
+The second is the species, in lower case.
+
+53
+00:04:42,870 --> 00:04:45,220
+Humans are Homo sapiens.
+
+54
+00:04:45,270 --> 00:04:47,520
+Scientific names show relationships.
+
+55
+00:04:47,570 --> 00:04:53,470
+The leopard and the snow leopard are both in the genus Panthera, so they are closely related.
+
+56
+00:04:53,520 --> 00:05:12,230
+Each scientific name is unique, so scientists around the world know exactly which organism they mean, for example the bacterium that causes tuberculosis.
