@@ -264,7 +264,7 @@
   function graph(svg, x, y, w, h, xr, yr, o = {}) {
     const add = n => (svg.append(n), n);
     add(S('rect', { x, y, width: w, height: h, fill: '#fff', stroke: '#C9D3E0' }));
-    for (let k = 0; k <= 4; k++) { const gy = y + h - h * k / 4, v = yr[0] + (yr[1] - yr[0]) * k / 4; add(S('path', { d: `M${x} ${gy}h${w}`, stroke: '#EEF1F5' })); add(S('text', { x: x - 6, y: gy + 5, 'text-anchor': 'end', class: 'xp-sm2' }, String(Math.round(v)))); }
+    for (let k = 0; k <= 4; k++) { const gy = y + h - h * k / 4, v = yr[0] + (yr[1] - yr[0]) * k / 4; add(S('path', { d: `M${x} ${gy}h${w}`, stroke: '#EEF1F5' })); add(S('text', { x: x - 6, y: gy + 5, 'text-anchor': 'end', class: 'xp-sm2' }, String(Math.round(v * 10) / 10))); }
     for (let k = 0; k <= 4; k++) { const gx = x + w * k / 4, v = xr[0] + (xr[1] - xr[0]) * k / 4; add(S('text', { x: gx, y: y + h + 18, 'text-anchor': 'middle', class: 'xp-sm2' }, String(Math.round(v * 10) / 10))); }
     add(S('path', { d: `M${x} ${y}v${h}h${w}`, fill: 'none', stroke: '#2F3B57', 'stroke-width': 2 }));
     if (o.xl) add(S('text', { x: x + w / 2, y: y + h + 38, 'text-anchor': 'middle', class: 'xp-lbl2' }, o.xl)); if (o.yl) add(S('text', { x: x - 10, y: y - 10, class: 'xp-lbl2' }, o.yl));
@@ -307,7 +307,8 @@
     'stage8-unit09': { title: 'Pressure and particles', file: 's8u09' },
     'stage8-unit10': { title: 'Mirrors, glass and filters', file: 's8u10' },
     'stage8-unit11': { title: 'Make a stronger electromagnet', file: 's8u11' },
-    'stage8-unit12': { title: 'Power the town', file: 's8u12' }
+    'stage8-unit12': { title: 'Power the town', file: 's8u12' },
+    'stage8-unit13': { title: 'A greenhouse in a jar', file: 's8u13' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
