@@ -420717,10 +420717,10 @@
    "oldvoice": true
   },
   "1.2": {
-   "src": "media/mv/sc7/1-2.mp4?v=15832316",
-   "poster": "media/mv/sc7/1-2_poster.jpg",
-   "srt": "media/mv/sc7/1-2.srt",
-   "dur": 446.34,
+   "src": "media/mv/sc7/1-2-2.mp4?v=17018382",
+   "poster": "media/mv/sc7/1-2-2_poster.jpg",
+   "srt": "media/mv/sc7/1-2-2.srt",
+   "dur": 433.88,
    "captions": [
     [
      0.6,
@@ -420743,525 +420743,405 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     21.94,
+     22.24,
      "To practice science well, we need the right attitudes."
     ],
     [
-     25.25,
+     25.53,
      "Curiosity makes us want to find out how things work."
     ],
     [
-     28.43,
+     29.69,
      "Perseverance means we keep going when things get difficult."
     ],
     [
-     32.69,
-     "Open-mindedness means listening to other people's ideas,"
+     33.17,
+     "Open-mindedness means listening to other people's ideas, and being co-operative means working well in a team."
     ],
     [
-     36.99,
-     "and being co-operative means working well in a team."
-    ],
-    [
-     40.94,
+     40.58,
      "Flexibility lets us change our plans when there is a better way."
     ],
     [
-     45.55,
+     44.23,
      "Being objective and fair means accepting a result even if we don't like it."
     ],
     [
-     50.77,
+     49.51,
      "Healthy scepticism means asking questions instead of believing everything we hear."
     ],
     [
-     56.73,
+     54.23,
      "And integrity means always being truthful about our results."
     ],
     [
-     61.22,
+     59.53,
      "Scientists work in a special way called scientific enquiry."
     ],
     [
-     65.5,
+     63.47,
      "Let's follow an example about frozen ice pops."
     ],
     [
-     69.04,
-     "It starts with an observation:"
+     67.53,
+     "It starts with an observation: ice pops take longer to freeze than plain ice cubes."
     ],
     [
-     71.69,
-     "ice pops take longer to freeze than plain ice cubes."
+     73.26,
+     "This leads to a question: why do ice pops take longer to freeze than water?"
     ],
     [
-     75.66,
-     "This leads to a question:"
+     78.51,
+     "A hypothesis is an idea that might explain it: the speed of freezing depends on how much sugar is dissolved."
     ],
     [
-     77.97,
-     "why do ice pops take longer to freeze than water?"
+     85.9,
+     "From the hypothesis we make a prediction: solutions with more sugar will take longer to freeze."
     ],
     [
-     81.74,
-     "A hypothesis is an idea that might explain it:"
+     92.34,
+     "Then we test it with an investigation: five identical bags, the same volume of liquid, different amounts of sugar, all in the same freezer."
     ],
     [
-     85.32,
-     "the speed of freezing depends on how much sugar is dissolved."
-    ],
-    [
-     89.75,
-     "From the hypothesis we make a prediction:"
-    ],
-    [
-     93.11,
-     "solutions with more sugar will take longer to freeze."
-    ],
-    [
-     97.18,
-     "Then we test it with an investigation: five identical bags,"
-    ],
-    [
-     101.55,
-     "the same volume of liquid, different amounts of sugar,"
-    ],
-    [
-     104.89,
-     "all in the same freezer."
-    ],
-    [
-     107.03,
+     100.64,
      "The bags with more sugar took longer to freeze."
     ],
     [
-     110.69,
+     104.45,
      "The evidence supports the hypothesis, so we reach a conclusion."
     ],
     [
-     115.3,
-     "If the results had not been as expected,"
+     108.96,
+     "If the results had not been as expected, the hypothesis would need to change."
     ],
     [
-     118.53,
-     "the hypothesis would need to change."
-    ],
-    [
-     120.78,
+     113.21,
      "Science is a cycle!"
     ],
     [
-     122.63,
+     119.16,
      "A good hypothesis must be testable."
     ],
     [
-     125.42,
+     121.19,
      "That means an experiment can support it or show it is wrong."
     ],
     [
-     129.83,
+     125.67,
      "Plants grow faster under blue light than red light: this is testable."
     ],
     [
-     134.81,
+     129.58,
      "We can grow plants under each colour and measure their heights."
     ],
     [
-     139.35,
-     "Plants are happier under blue light: this is not testable,"
+     134.15,
+     "Plants are happier under blue light: this is not testable, because there is no way to measure a plant's happiness."
     ],
     [
-     143.66,
-     "because there is no way to measure a plant's happiness."
-    ],
-    [
-     147.72,
+     140.88,
      "Testable hypotheses often link two variables."
     ],
     [
-     151.33,
+     147.59,
      "A variable is anything that can change."
     ],
     [
-     154.5,
-     "The independent variable is the one we change on purpose,"
+     150.99,
+     "The independent variable is the one we change on purpose, for example how long we heat some water."
     ],
     [
-     158.51,
-     "for example how long we heat some water."
+     157.18,
+     "The dependent variable is the one that changes as a result, for example the temperature of the water."
     ],
     [
-     161.47,
-     "The dependent variable is the one that changes as a result,"
+     163.48,
+     "That's why hypotheses often use the words depends on: the temperature of the water depends on how long it is heated."
     ],
     [
-     165.9,
-     "for example the temperature of the water."
-    ],
-    [
-     169.14,
-     "That's why hypotheses often use the words depends on:"
-    ],
-    [
-     173.15,
-     "the temperature of the water depends on how long it is heated."
-    ],
-    [
-     177.65,
+     175.04,
      "Scientists often use models to explain their ideas."
     ],
     [
-     181.55,
+     178.09,
      "Models make difficult ideas easier to understand."
     ],
     [
-     185.38,
+     182.03,
      "The particle model pictures matter as tiny particles."
     ],
     [
-     189.34,
-     "In a solid they vibrate in place,"
+     185.15,
+     "In a solid they vibrate in place, in a liquid they slide past each other, and in a gas they move freely."
     ],
     [
-     191.35,
-     "in a liquid they slide past each other,"
+     192.28,
+     "Models can be ideas we imagine, physical models we can touch, or computer models."
     ],
     [
-     193.73,
-     "and in a gas they move freely."
+     196.77,
+     "Computer models of the atmosphere are used to forecast the weather."
     ],
     [
-     196.21,
-     "Models can be ideas we imagine, physical models we can touch,"
-    ],
-    [
-     200.69,
-     "or computer models. Computer models of the atmosphere are used to forecast the weather."
-    ],
-    [
-     206.67,
+     201.49,
      "But remember: every model has limitations."
     ],
     [
-     210.12,
+     204.02,
      "No model represents the real world completely."
     ],
     [
-     213.76,
-     "To test a hypothesis, we make a prediction,"
+     208.65,
+     "To test a hypothesis, we make a prediction, often using the words if and then."
     ],
     [
-     216.95,
-     "often using the words if and then."
-    ],
-    [
-     219.0,
+     213.23,
      "If we heat the water for longer, then it will get hotter."
     ],
     [
-     223.1,
+     217.58,
      "We must make sure only the independent variable can affect the result."
     ],
     [
-     228.11,
-     "All the other variables, called control variables, are kept the same:"
+     221.54,
+     "All the other variables, called control variables, are kept the same: the volume of water, the beaker, the burner."
     ],
     [
-     232.32,
-     "the volume of water, the beaker, the burner."
-    ],
-    [
-     235.66,
+     228.98,
      "When only the independent variable changes, we call it a fair test."
     ],
     [
-     241.24,
+     232.88,
      "Not every investigation is a fair test."
     ],
     [
-     244.36,
-     "Some questions, like how an animal burrows into the ground,"
+     239.19,
+     "Some questions, like how an animal burrows into the ground, are answered by careful observation."
     ],
     [
-     247.95,
-     "are answered by careful observation."
+     246.49,
+     "Here is a real question from winter roads: does salt make ice melt faster?"
     ],
     [
-     250.81,
-     "Here is a real question from winter roads:"
+     251.73,
+     "Predict: which beaker will have more water after ten minutes, A with plain ice or B with salted ice?"
     ],
     [
-     253.96,
-     "does salt make ice melt faster?"
-    ],
-    [
-     255.84,
-     "Predict: which beaker will have more water after ten minutes,"
-    ],
-    [
-     259.54,
-     "A with plain ice or B with salted ice?"
-    ],
-    [
-     261.85,
+     258.67,
      "Pause and decide."
     ],
     [
-     263.53,
-     "Watch. One spoon of salt is sprinkled on the ice in beaker B."
+     259.68,
+     "Watch."
     ],
     [
-     268.02,
+     260.04,
+     "One spoon of salt is sprinkled on the ice in beaker B."
+    ],
+    [
+     263.24,
      "Beaker A gets nothing."
     ],
     [
-     270.05,
-     "After ten minutes, beaker B holds mostly water,"
+     265.55,
+     "After ten minutes, beaker B holds mostly water, while beaker A is still mostly ice."
     ],
     [
-     273.7,
-     "while beaker A is still mostly ice."
+     271.71,
+     "To make it a fair test, we kept the number of ice cubes, the beakers, the room and the time the same."
     ],
     [
-     276.54,
-     "To make it a fair test, we kept the number of ice cubes,"
-    ],
-    [
-     280.59,
-     "the beakers, the room and the time the same."
-    ],
-    [
-     283.19,
+     279.05,
      "Only the salt changed."
     ],
     [
-     285.15,
+     280.33,
      "Explain what you saw."
     ],
     [
-     287.15,
+     281.55,
      "The independent variable was the salt."
     ],
     [
-     289.44,
+     283.77,
      "The dependent variable was how much ice melted."
     ],
     [
-     292.27,
-     "Salt dissolves in the thin layer of water"
+     287.5,
+     "Salt dissolves in the thin layer of water on the ice and lowers its freezing point, so the ice melts faster."
     ],
     [
-     294.74,
-     "on the ice and lowers its freezing point,"
-    ],
-    [
-     297.21,
-     "so the ice melts faster."
-    ],
-    [
-     298.66,
+     293.98,
      "That is why salt is spread on icy roads."
     ],
     [
-     301.07,
+     296.38,
      "Pause and explain it in your own words."
     ],
     [
-     304.07,
-     "Scientists use instruments to observe and measure: a thermometer for temperature,"
+     303.62,
+     "Scientists use instruments to observe and measure: a thermometer for temperature, a microscope or hand lens for tiny objects, a telescope for faraway objects and a stopwatch for time."
     ],
     [
-     309.72,
-     "a microscope or hand lens for tiny objects,"
-    ],
-    [
-     312.41,
-     "a telescope for faraway objects and a stopwatch for time."
-    ],
-    [
-     316.62,
+     315.49,
      "A measurement is accurate when it is very close to the true value."
     ],
     [
-     321.4,
+     320.73,
      "Scientists repeat measurements, and when the results are all close together they are precise."
     ],
     [
-     327.75,
-     "Results can be precise but not accurate: they agree with each other,"
+     327.08,
+     "Results can be precise but not accurate: they agree with each other, but they are all far from the true value."
     ],
     [
-     332.68,
-     "but they are all far from the true value."
-    ],
-    [
-     335.87,
+     334.8,
      "Accurate and precise results let us make conclusions we can be sure of."
     ],
     [
-     341.02,
+     338.85,
      "Precise, repeatable results are also called reliable."
     ],
     [
-     344.98,
-     "After collecting data, scientists analyse it by putting results"
+     346.77,
+     "After collecting data, scientists analyse it by putting results into a form that is easy to understand."
     ],
     [
-     349.59,
-     "into a form that is easy to understand."
-    ],
-    [
-     352.07,
+     352.86,
      "Huan is training for a 100 metre race and records his time for six races."
     ],
     [
-     356.71,
+     357.18,
      "A table lists the results clearly."
     ],
     [
-     359.53,
+     360.19,
      "A bar chart lets us compare the races at a glance."
     ],
     [
-     364.03,
+     362.86,
      "A line graph shows the pattern, or trend, over time."
     ],
     [
-     368.75,
+     366.64,
      "The pattern is clear: his time fell from 21 seconds to 15 seconds."
     ],
     [
-     374.1,
+     370.35,
      "Huan is getting faster!"
     ],
     [
-     376.37,
+     372.64,
      "The conclusion is the final result of an investigation."
     ],
     [
-     380.31,
+     375.95,
      "Huan's hypothesis was that race time depends on the amount of training."
     ],
     [
-     385.27,
+     380.22,
      "What did we observe?"
     ],
     [
-     387.47,
+     381.42,
      "His time improved from 21 seconds to 15 seconds."
     ],
     [
-     391.67,
+     384.31,
      "So the conclusion is: training leads to faster race times."
     ],
     [
-     396.77,
-     "A good conclusion must answer the scientific question, be based on the results,"
+     392.7,
+     "A good conclusion must answer the scientific question, be based on the results, and support or disprove the hypothesis."
     ],
     [
-     402.45,
-     "and support or disprove the hypothesis."
-    ],
-    [
-     405.54,
+     399.59,
      "Now you can plan your own investigations."
     ],
     [
-     408.83,
+     401.96,
      "Follow these five steps."
     ],
     [
-     411.06,
+     404.35,
      "First, ask a question and make a hypothesis."
     ],
     [
-     415.37,
-     "Second, identify the variables: which one will you change,"
+     408.16,
+     "Second, identify the variables: which one will you change, and which ones will you keep the same?"
     ],
     [
-     419.74,
-     "and which ones will you keep the same?"
+     414.52,
+     "Third, decide what you will observe or measure, and how you will record it."
     ],
     [
-     422.78,
-     "Third, decide what you will observe or measure,"
-    ],
-    [
-     426.48,
-     "and how you will record it."
-    ],
-    [
-     428.84,
+     419.15,
      "Fourth, choose the materials and equipment you need."
     ],
     [
-     433.68,
+     423.14,
      "Finally, decide how you will analyse your data to see if your hypothesis is correct."
     ]
    ],
    "times": {
-    "s7u01v2k1": 122.34,
-    "s7u01v2k2": 147.54,
-    "s7u01v2k3": 177.34,
-    "s7u01v2k4": 240.84,
-    "s7u01v2k5": 303.74,
-    "s7u01v2k6": 344.64,
-    "s7u01v2k7": 376.04
+    "s7u01v2k1": 116.81,
+    "s7u01v2k2": 146.09,
+    "s7u01v2k3": 172.69,
+    "s7u01v2k4": 237.69,
+    "s7u01v2k5": 301.27,
+    "s7u01v2k6": 344.42,
+    "s7u01v2k7": 390.35
    },
    "chapters": [
     [
-     21.94,
-     "Attitudes that help us think like scientists"
+     21.99,
+     "Scientific attitudes"
     ],
     [
-     61.22,
-     "The process of scientific enquiry"
+     59.28,
+     "Scientific enquiry: frozen ice pops"
     ],
     [
-     122.63,
-     "Making a testable hypothesis"
+     118.91,
+     "Testable hypotheses"
     ],
     [
-     177.65,
-     "Models help us explain ideas"
+     174.79,
+     "Models"
     ],
     [
-     213.76,
-     "Collecting data with a fair test"
+     208.4,
+     "A fair test"
     ],
     [
-     250.81,
-     "Predict, watch, explain: does salt make ice melt faster?"
+     246.25,
+     "Predict, watch, explain: salt on ice"
     ],
     [
-     304.07,
-     "Measuring: accurate and precise"
+     303.37,
+     "Measuring well"
     ],
     [
-     344.98,
-     "Presenting data: Huan's 100 m races"
+     346.52,
+     "Huan's races"
     ],
     [
-     376.37,
-     "Making a conclusion"
-    ],
-    [
-     405.54,
-     "Planning your own investigation"
+     392.45,
+     "Plan your own investigation"
     ]
    ],
    "rev": {
-    "s7u01v2k1": 61.218,
-    "s7u01v2k2": 122.628,
-    "s7u01v2k3": 122.628,
-    "s7u01v2k4": 213.75799999999998,
-    "s7u01v2k5": 250.808,
-    "s7u01v2k6": 304.068,
-    "s7u01v2k7": 344.978
+    "s7u01v2k1": 59.28,
+    "s7u01v2k2": 118.91,
+    "s7u01v2k3": 118.91,
+    "s7u01v2k4": 208.4,
+    "s7u01v2k5": 246.25,
+    "s7u01v2k6": 303.37,
+    "s7u01v2k7": 346.52
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "1.3": {
    "src": "media/mv/sc7/1-3-2.mp4?v=9073741",

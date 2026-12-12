@@ -558,5 +558,25 @@
   "name": "alloy_strength",
   "file": "sc7/alloy_strength.svg",
   "parts": "parts p1 a1 (aluminium, its alloy ×5), p2 a2 (copper, bronze), p3 a3 (iron, steel ×2): GROWX"
+ },
+ {
+  "name": "enquiry_cycle",
+  "file": "sc7/enquiry_cycle.svg",
+  "parts": "parts s1–s6 (observation, question, hypothesis, prediction, investigation, conclusion) round a cycle, ar (cycle arrows)"
+ },
+ {
+  "name": "salt_ice",
+  "file": "sc7/salt_ice.svg",
+  "parts": "parts salt (salt on B: SHOW), iceB (ice in B: GONE), waterB (water in B: SHOW), la, lb"
+ },
+ {
+  "name": "targets",
+  "file": "sc7/targets.svg",
+  "parts": "parts t1 (accurate and precise), t2 (precise but not accurate)"
+ },
+ {
+  "name": "huan_bars",
+  "file": "sc7/huan_bars.svg",
+  "parts": "parts b1–b6 (race times 21, 19, 18, 17, 16, 15 s: GROW), v1–v6, ln (trend line: DRAW)"
  }
 ]

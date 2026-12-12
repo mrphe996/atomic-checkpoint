@@ -1393,3 +1393,54 @@ def alloy_strength():
 LIBRARY.update({"syringes3": syringes3, "state_cycle": state_cycle, "cold_can": cold_can, "ice_curve": ice_curve, "element_cards": element_cards, "molecules4": molecules4,
                 "mp_bars": mp_bars, "ptable": ptable, "fe_s": fe_s, "kinds3": kinds3, "alloy_rows": alloy_rows, "spoons3": spoons3, "mohs": mohs, "dens6": dens6,
                 "nails3": nails3, "alloy_strength": alloy_strength})
+
+
+# ---------------------------------------------------------------- 1.2: how do we do science?
+def enquiry_cycle():
+    """parts s1–s6 (observation, question, hypothesis, prediction, investigation, conclusion) round a cycle, ar (cycle arrows)"""
+    import math
+    names = ("observation", "question", "hypothesis", "prediction", "investigation", "conclusion")
+    # arrows sit in the gaps between boxes, so no line crosses a word
+    out = '<g data-p="ar">' + "".join(
+        f'<path transform="translate({330 + 150 * math.cos(b):.0f} {200 + 150 * math.sin(b):.0f}) rotate({math.degrees(b) + 90:.0f})" d="M-14 -9L4 0L-14 9" fill="none" stroke="{GREY}" stroke-width="4"/>'
+        for b in (-math.pi / 2 + (i + 0.5) * math.pi / 3 for i in range(6))) + '</g>'
+    for i, n in enumerate(names):
+        a = -math.pi / 2 + i * math.pi / 3
+        x, y = 330 + 150 * math.cos(a), 200 + 150 * math.sin(a)
+        out += f'<g data-p="s{i + 1}"><rect x="{x - 85:.0f}" y="{y - 24:.0f}" width="170" height="48" rx="12" fill="{("#CFE3FF", "#FFE8B3", "#D6F0DC", "#F6D2E0", "#E6E0F6", "#FFD8C2")[i]}" {SW3}/>{label(x, y + 7, n, size=18)}</g>'
+    return svg(660, 400, out)
+
+
+def salt_ice():
+    """parts salt (salt on B: SHOW), iceB (ice in B: GONE), waterB (water in B: SHOW), la, lb"""
+    bk = lambda x: f'<path d="M{x} 80V300H{x + 200}V80" fill="none" {SW3}/>'
+    cubes = lambda x, y0: "".join(f'<rect x="{x + 20 + (k % 4) * 42}" y="{y0 - (k // 4) * 36}" width="34" height="30" rx="5" fill="#EAF6FB" {SW3}/>' for k in range(12))
+    out = (bk(60) + bk(380) + f'<rect x="62" y="270" width="196" height="28" fill="#9DC3F2"/>' + cubes(60, 236)
+           + f'<g data-p="iceB">{cubes(380, 236)}</g><g data-p="waterB"><rect x="382" y="180" width="196" height="118" fill="#9DC3F2"/><rect x="420" y="160" width="34" height="26" rx="5" fill="#EAF6FB" {SW3}/></g>'
+           + f'<g data-p="salt">' + "".join(f'<circle cx="{400 + k * 12}" cy="{150 + (k % 3) * 6}" r="3" fill="#fff" stroke="{GREY}" stroke-width="1.5"/>' for k in range(14)) + '</g>'
+           + f'<g data-p="la">{label(160, 340, "A: plain ice", size=19)}</g><g data-p="lb">{label(480, 340, "B: salted ice", size=19)}</g>')
+    return svg(640, 360, out)
+
+
+def targets():
+    """parts t1 (accurate and precise), t2 (precise but not accurate)"""
+    def tg(x, pts, name, p):
+        rings = "".join(f'<circle cx="{x}" cy="150" r="{r}" fill="{c}" {SW3}/>' for r, c in ((110, "#fff"), (75, "#F6D2E0"), (40, "#fff"), (12, RED)))
+        return f'<g data-p="{p}">{rings}' + "".join(f'<circle cx="{x + a}" cy="{150 + b}" r="7" fill="{BLUE}" stroke="#fff" stroke-width="2"/>' for a, b in pts) + f'{label(x, 300, name, size=18)}</g>'
+    return svg(660, 320, tg(170, ((-6, 4), (5, -5), (2, 7), (-3, -8)), "accurate and precise", "t1") + tg(490, ((52, -52), (60, -46), (56, -60), (64, -54)), "precise, not accurate", "t2"))
+
+
+def huan_bars():
+    """parts b1–b6 (race times 21, 19, 18, 17, 16, 15 s: GROW), v1–v6, ln (trend line: DRAW)"""
+    out = f'<path d="M60 30V300H620" fill="none" {SW3}/>{label(340, 340, "race (example data)", size=16, fill=GREY)}'
+    pts = []
+    for i, t in enumerate((21, 19, 18, 17, 16, 15)):
+        x = 100 + i * 90; h = t * 11
+        out += (f'<g data-p="b{i + 1}" data-o="50% 100%"><rect x="{x - 25}" y="{300 - h}" width="50" height="{h}" fill="{ORANGE}" {SW3}/></g>'
+                f'<g data-p="v{i + 1}">{label(x, 290 - h, f"{t} s", size=17)}</g>{label(x, 322, i + 1, size=16)}')
+        pts.append((x, 300 - h - 34))
+    out += f'<path data-p="ln" d="M' + " L".join(f"{a} {b}" for a, b in pts) + f'" fill="none" stroke="{BLUE}" stroke-width="4"/>'
+    return svg(660, 350, out)
+
+
+LIBRARY.update({"enquiry_cycle": enquiry_cycle, "salt_ice": salt_ice, "targets": targets, "huan_bars": huan_bars})
