@@ -1,0 +1,219 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 7 Science.
+
+3
+00:00:02,650 --> 00:00:04,350
+Lesson 6.2: Changes of state.
+
+4
+00:00:04,400 --> 00:00:11,120
+In this lesson, you will learn to explain changes of state with the particle model and interpret heating curves.
+
+5
+00:00:11,170 --> 00:00:21,660
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,710 --> 00:00:24,240
+Matter can change from one state to another.
+
+7
+00:00:24,290 --> 00:00:29,230
+These are called changes of state, like butter melting in a hot pan.
+
+8
+00:00:29,280 --> 00:00:34,100
+A solid turns into a liquid by melting, like chocolate in your hand.
+
+9
+00:00:34,150 --> 00:00:39,000
+A liquid turns into a solid by freezing, like rain freezing into ice.
+
+10
+00:00:39,050 --> 00:00:48,180
+A liquid turns into a gas by evaporation or boiling, and a gas turns back into a liquid by condensation, like water droplets on a cold glass.
+
+11
+00:00:48,230 --> 00:00:53,510
+In a change of state, only the arrangement, closeness and movement of the particles change.
+
+12
+00:00:53,560 --> 00:01:02,400
+The particles themselves stay the same, so no new substance is made.
+
+13
+00:01:02,450 --> 00:01:04,310
+Let's look closely at melting.
+
+14
+00:01:04,360 --> 00:01:07,230
+In a solid, particles vibrate in fixed places.
+
+15
+00:01:07,280 --> 00:01:11,170
+When the solid is heated, they gain energy and vibrate faster.
+
+16
+00:01:11,220 --> 00:01:17,980
+Eventually they have enough energy to overcome the forces holding them, and start moving around each other.
+
+17
+00:01:18,030 --> 00:01:19,310
+The solid has melted.
+
+18
+00:01:19,360 --> 00:01:24,060
+The temperature at which this happens is the melting point.
+
+19
+00:01:24,110 --> 00:01:33,920
+Pure aluminium melts at 660 degrees Celsius.
+
+20
+00:01:33,970 --> 00:01:35,500
+Freezing is the opposite.
+
+21
+00:01:35,550 --> 00:01:41,020
+When a liquid is cooled, its particles lose energy, slow down and move closer together.
+
+22
+00:01:41,070 --> 00:01:45,080
+They get locked into a regular arrangement and can only vibrate.
+
+23
+00:01:45,130 --> 00:01:46,980
+The liquid has become a solid.
+
+24
+00:01:47,030 --> 00:01:52,760
+A substance's freezing point is the same as its melting point.
+
+25
+00:01:52,810 --> 00:01:56,820
+When a liquid is heated, its particles move faster and further apart.
+
+26
+00:01:56,870 --> 00:01:59,050
+Some escape from the surface as a gas.
+
+27
+00:01:59,100 --> 00:02:02,470
+This is evaporation, and it can happen at any temperature.
+
+28
+00:02:02,520 --> 00:02:05,000
+That's why puddles dry up.
+
+29
+00:02:05,050 --> 00:02:10,460
+When a liquid turns into gas all the way through, forming bubbles inside, it is boiling.
+
+30
+00:02:10,510 --> 00:02:12,880
+This happens only at the boiling point.
+
+31
+00:02:12,930 --> 00:02:16,360
+Pure water boils at 100 degrees Celsius.
+
+32
+00:02:16,410 --> 00:02:18,690
+Condensation is the opposite of boiling.
+
+33
+00:02:18,740 --> 00:02:28,370
+When a gas cools, its particles lose energy, slow down and come together to form a liquid, like the droplets on a cold glass of water.
+
+34
+00:02:28,420 --> 00:02:32,760
+A can of drink is taken out of the fridge and left on a table.
+
+35
+00:02:32,810 --> 00:02:38,580
+Predict: what will appear on the outside of the can after a few minutes, and where will it come from?
+
+36
+00:02:38,630 --> 00:02:40,560
+Pause and decide.
+
+37
+00:02:40,610 --> 00:02:40,940
+Watch.
+
+38
+00:02:40,990 --> 00:02:44,280
+The ice-cold can stands on the table in a warm room.
+
+39
+00:02:44,330 --> 00:02:50,090
+After a few minutes, drops of water appear all over the outside of the can.
+
+40
+00:02:50,140 --> 00:02:53,990
+The can is sealed, so the water did not leak out.
+
+41
+00:02:54,040 --> 00:02:55,230
+Explain what you saw.
+
+42
+00:02:55,280 --> 00:02:57,420
+The air contains water vapour, a gas.
+
+43
+00:02:57,470 --> 00:03:05,950
+When the water vapour touches the cold can, it cools down, its particles slow down and come closer together, and it condenses into liquid water.
+
+44
+00:03:06,000 --> 00:03:08,910
+This is condensation, the opposite of evaporation.
+
+45
+00:03:08,960 --> 00:03:13,070
+Pause and explain it in your own words.
+
+46
+00:03:13,120 --> 00:03:14,240
+Let's investigate!
+
+47
+00:03:14,290 --> 00:03:21,950
+Heat crushed ice in a beaker over a Bunsen burner, and measure the temperature every two minutes until the water boils.
+
+48
+00:03:22,000 --> 00:03:24,020
+Remember to wear safety goggles.
+
+49
+00:03:24,070 --> 00:03:27,160
+Plot the results on a line graph.
+
+50
+00:03:27,210 --> 00:03:32,860
+The temperature rises, then levels off, then rises again, then levels off once more.
+
+51
+00:03:32,910 --> 00:03:37,260
+While the ice is melting, the temperature stays flat at 0 degrees Celsius.
+
+52
+00:03:37,310 --> 00:03:40,160
+That's the melting point of ice.
+
+53
+00:03:40,210 --> 00:03:47,570
+While the water is boiling, the temperature stays flat at 100 degrees Celsius, the boiling point of water.
+
+54
+00:03:47,620 --> 00:03:54,620
+During a change of state, the energy goes into overcoming the forces between particles, so the temperature doesn't rise.
+
+55
+00:03:54,670 --> 00:04:18,150
+With more ice, it would take longer, but the melting and boiling points would stay the same.

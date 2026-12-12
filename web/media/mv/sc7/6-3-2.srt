@@ -1,0 +1,167 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:05,150
+Lesson 6.3: Elements, atoms and molecules.
+
+4
+00:00:05,200 --> 00:00:11,870
+In this lesson, you will learn to describe elements, atoms and molecules and use chemical symbols and formulae.
+
+5
+00:00:11,920 --> 00:00:22,430
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,480 --> 00:00:28,120
+Here is a model of a water particle: one red oxygen part and two white hydrogen parts.
+
+7
+00:00:28,170 --> 00:00:33,690
+Using electricity, water can be broken down into oxygen and hydrogen.
+
+8
+00:00:33,740 --> 00:00:37,430
+But oxygen and hydrogen cannot be broken down any further.
+
+9
+00:00:37,480 --> 00:00:44,260
+A substance that cannot be broken down into simpler substances by chemical reactions is called an element.
+
+10
+00:00:44,310 --> 00:00:51,340
+Oxygen and hydrogen are elements; water is not.
+
+11
+00:00:51,390 --> 00:00:53,750
+Everything around us is made of elements.
+
+12
+00:00:53,800 --> 00:00:58,860
+Carbon is found in all living things, copper is used in wires, and neon glows in signs.
+
+13
+00:00:58,910 --> 00:01:07,650
+Hydrogen is the most common element in the universe, and oxygen is the most common in Earth's crust and in our bodies.
+
+14
+00:01:07,700 --> 00:01:09,800
+Every element has a chemical symbol.
+
+15
+00:01:09,850 --> 00:01:13,860
+Names change between languages, but symbols are the same everywhere.
+
+16
+00:01:13,910 --> 00:01:19,580
+The first letter is always a capital, and a second letter is always lower case.
+
+17
+00:01:19,630 --> 00:01:28,470
+Many symbols come from the English name: H for hydrogen, He for helium, C for carbon, O for oxygen, Mg for magnesium and Cl for chlorine.
+
+18
+00:01:28,520 --> 00:01:38,580
+Some come from Latin names: Na for sodium, from natrium; Fe for iron, from ferrum; Cu for copper, from cuprum; and Ag for silver, from argentum.
+
+19
+00:01:38,630 --> 00:01:40,940
+Elements are not only in the laboratory.
+
+20
+00:01:40,990 --> 00:01:45,480
+Here are four we use every day, with their chemical symbols.
+
+21
+00:01:45,530 --> 00:01:51,830
+Copper, symbol C u, is used in electrical wires because it conducts electricity very well.
+
+22
+00:01:51,880 --> 00:01:55,120
+Aluminium, symbol A l, makes drink cans and kitchen foil.
+
+23
+00:01:55,170 --> 00:01:57,850
+It is light and does not rust.
+
+24
+00:01:57,900 --> 00:02:03,270
+Oxygen, symbol O, is given to patients in hospital who have trouble breathing.
+
+25
+00:02:03,320 --> 00:02:05,670
+Helium, symbol H e, fills party balloons.
+
+26
+00:02:05,720 --> 00:02:09,830
+It is much less dense than air, so the balloons float.
+
+27
+00:02:09,880 --> 00:02:14,520
+Remember: a symbol starts with a capital letter, and any second letter is small.
+
+28
+00:02:14,570 --> 00:02:22,120
+Pause and decide: what is the symbol for iron?
+
+29
+00:02:22,170 --> 00:02:24,570
+What is a single piece of an element called?
+
+30
+00:02:24,620 --> 00:02:29,980
+An atom: the smallest part of an element that cannot be broken down chemically.
+
+31
+00:02:30,030 --> 00:02:33,460
+A bar of pure copper contains only copper atoms.
+
+32
+00:02:33,510 --> 00:02:39,060
+Atoms are incredibly small, much smaller than a virus, a bacterium or a cell.
+
+33
+00:02:39,110 --> 00:02:42,680
+Trillions of atoms make up one cell.
+
+34
+00:02:42,730 --> 00:02:48,600
+To see an image of atoms we need a special microscope called a scanning tunnelling microscope.
+
+35
+00:02:48,650 --> 00:02:52,070
+All atoms are tiny, but they are not all the same size.
+
+36
+00:02:52,120 --> 00:02:55,810
+The smallest atom is hydrogen.
+
+37
+00:02:55,860 --> 00:03:00,770
+Some elements, like argon, helium and neon, exist as single atoms.
+
+38
+00:03:00,820 --> 00:03:05,310
+But for most elements, atoms join together chemically to form molecules.
+
+39
+00:03:05,360 --> 00:03:10,360
+A molecule made of atoms of only one element is called a molecule of an element.
+
+40
+00:03:10,410 --> 00:03:21,030
+An oxygen molecule has two oxygen atoms, a phosphorus molecule has four, and a sulfur molecule has eight.
+
+41
+00:03:21,080 --> 00:03:23,700
+We write molecules using a chemical formula.
+
+42
+00:03:23,750 --> 00:03:49,110
+For nitrogen, N2: the symbol N shows the element, and the small number 2, called a subscript, shows there are two atoms.

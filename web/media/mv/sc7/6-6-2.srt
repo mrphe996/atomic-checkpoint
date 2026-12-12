@@ -1,0 +1,207 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:03,900
+Lesson 6.6: Mixtures.
+
+4
+00:00:03,950 --> 00:00:10,480
+In this lesson, you will learn to describe mixtures and alloys and compare elements, compounds and mixtures.
+
+5
+00:00:10,530 --> 00:00:21,100
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,150 --> 00:00:24,730
+When we stir sugar into water, there is no chemical reaction.
+
+7
+00:00:24,780 --> 00:00:27,760
+We can get the sugar back by evaporating the water.
+
+8
+00:00:27,810 --> 00:00:33,820
+Sugar solution is a mixture: two or more substances that are not chemically combined.
+
+9
+00:00:33,870 --> 00:00:38,890
+Soil is a mixture of sand and clay particles, organic matter, water and air.
+
+10
+00:00:38,940 --> 00:00:48,020
+Air is a mixture of gases: about 78 percent nitrogen, 21 percent oxygen and 1 percent other gases, plus some water vapour.
+
+11
+00:00:48,070 --> 00:00:50,140
+Mixtures have no fixed composition.
+
+12
+00:00:50,190 --> 00:00:52,440
+Soil is different in different places.
+
+13
+00:00:52,490 --> 00:00:58,950
+And, unlike pure substances, mixtures have no fixed melting or boiling point.
+
+14
+00:00:59,000 --> 00:01:01,390
+Most materials around us are mixtures.
+
+15
+00:01:01,440 --> 00:01:04,090
+Let's look at four, and what they contain.
+
+16
+00:01:04,140 --> 00:01:12,030
+Air is a mixture of gases: mostly nitrogen and oxygen, with a little argon, carbon dioxide and water vapour.
+
+17
+00:01:12,080 --> 00:01:14,730
+Sea water is water with salts dissolved in it.
+
+18
+00:01:14,780 --> 00:01:18,210
+If it evaporates, the salt is left behind.
+
+19
+00:01:18,260 --> 00:01:22,390
+Stainless steel is an alloy, a mixture of iron with chromium and nickel.
+
+20
+00:01:22,440 --> 00:01:25,940
+It does not rust, so it is used for cutlery.
+
+21
+00:01:25,990 --> 00:01:31,230
+Orange juice is a mixture of water, sugars, acids and small bits of fruit.
+
+22
+00:01:31,280 --> 00:01:35,580
+The parts of a mixture are not chemically joined, so they can be separated.
+
+23
+00:01:35,630 --> 00:01:47,300
+Pause and decide: how could you get the salt back from sea water?
+
+24
+00:01:47,350 --> 00:01:49,920
+Steel, brass and bronze are not pure metals.
+
+25
+00:01:49,970 --> 00:01:55,400
+They are alloys: mixtures of a metal with other metals, or with small amounts of non-metals.
+
+26
+00:01:55,450 --> 00:01:59,730
+Alloys are usually stronger and harder than pure metals.
+
+27
+00:01:59,780 --> 00:02:02,820
+Brass is shiny and is used for trumpets and trophies.
+
+28
+00:02:02,870 --> 00:02:10,310
+Steel is strong and is used for wires, buildings and nails.
+
+29
+00:02:10,360 --> 00:02:15,540
+Stainless steel is mostly iron, with about 11 percent chromium and 1 percent carbon.
+
+30
+00:02:15,590 --> 00:02:24,120
+It doesn't rust and it's hard, so it's perfect for cutlery.
+
+31
+00:02:24,170 --> 00:02:24,910
+Let's compare.
+
+32
+00:02:24,960 --> 00:02:35,500
+In models, an element has one type of atom, a compound has atoms of different elements joined in a fixed ratio, and a mixture has different particles that are not joined.
+
+33
+00:02:35,550 --> 00:02:40,280
+Elements and compounds are pure substances with fixed melting and boiling points.
+
+34
+00:02:40,330 --> 00:02:45,120
+Mixtures are not pure and have no fixed melting or boiling point.
+
+35
+00:02:45,170 --> 00:02:50,380
+A compound is formed by a chemical reaction and has different properties from its elements.
+
+36
+00:02:50,430 --> 00:02:56,190
+A mixture keeps the properties of its parts and can be separated by physical means.
+
+37
+00:02:56,240 --> 00:02:58,290
+Some mixtures can become compounds.
+
+38
+00:02:58,340 --> 00:03:15,060
+When a mixture of sodium and chlorine is heated, they react to form sodium chloride, table salt.
+
+39
+00:03:15,110 --> 00:03:16,770
+Now it is your turn to shine!
+
+40
+00:03:16,820 --> 00:03:21,490
+Pause the video after each question and try to answer it first.
+
+41
+00:03:21,540 --> 00:03:25,160
+Question 1: Which state of matter can be compressed, and why?
+
+42
+00:03:25,210 --> 00:03:30,370
+Pause the video now.
+
+43
+00:03:30,420 --> 00:03:35,220
+Answer: Gas, its particles have lots of empty space between them.
+
+44
+00:03:35,270 --> 00:03:38,920
+Question 2: What is the name of the change from gas to liquid?
+
+45
+00:03:38,970 --> 00:03:44,110
+Pause the video now.
+
+46
+00:03:44,160 --> 00:03:46,700
+Answer: Condensation.
+
+47
+00:03:46,750 --> 00:03:50,090
+Question 3: How many atoms of each element are in CH₄?
+
+48
+00:03:50,140 --> 00:03:55,350
+Pause the video now.
+
+49
+00:03:55,400 --> 00:03:59,170
+Answer: 1 carbon atom and 4 hydrogen atoms.
+
+50
+00:03:59,220 --> 00:04:02,590
+Question 4: Is brass an element, a compound or a mixture?
+
+51
+00:04:02,640 --> 00:04:07,790
+Pause the video now.
+
+52
+00:04:07,840 --> 00:04:15,670
+Answer: A mixture, it is an alloy.
