@@ -1,0 +1,183 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:04,600
+Lesson 2.1: Physical quantities.
+
+4
+00:00:04,650 --> 00:00:12,560
+In this lesson, you will learn to distinguish qualitative and quantitative observations and name SI units for physical quantities.
+
+5
+00:00:12,610 --> 00:00:23,240
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,290 --> 00:00:25,350
+Welcome to Unit 2: Measurements.
+
+7
+00:00:25,400 --> 00:00:35,510
+Today we will learn why scientists measure things, which units they use, and how to measure length, area, volume, mass and time accurately.
+
+8
+00:00:35,560 --> 00:00:40,090
+How can a running track be exactly the same length all around the world?
+
+9
+00:00:40,140 --> 00:00:47,970
+And how do we measure the tiny differences in time that decide a world record, or the height of a high jump?
+
+10
+00:00:48,020 --> 00:00:50,640
+Measurements must be made in standard units.
+
+11
+00:00:50,690 --> 00:00:57,940
+Otherwise we could never compare athletes from different countries, and there would be no world records.
+
+12
+00:00:57,990 --> 00:01:00,870
+Measurement also helps us look after our planet.
+
+13
+00:01:00,920 --> 00:01:11,750
+Scientists measure air quality, water pollution and animal populations to protect the environment.
+
+14
+00:01:11,800 --> 00:01:14,190
+Measurements are not just for scientists.
+
+15
+00:01:14,240 --> 00:01:19,220
+Let's see four people who measure every day, and the units they use.
+
+16
+00:01:19,270 --> 00:01:22,920
+A pharmacist measures five millilitres of medicine for a child.
+
+17
+00:01:22,970 --> 00:01:27,260
+Too much could be dangerous, so the volume must be exact.
+
+18
+00:01:27,310 --> 00:01:30,190
+A baker weighs two hundred and fifty grams of flour.
+
+19
+00:01:30,240 --> 00:01:33,440
+Mass is measured in grams and kilograms.
+
+20
+00:01:33,490 --> 00:01:37,850
+A nurse measures a temperature of thirty-eight point five degrees Celsius.
+
+21
+00:01:37,900 --> 00:01:41,410
+That is a fever, so the patient needs care.
+
+22
+00:01:41,460 --> 00:01:45,370
+A race official times a sprint at ten point five two seconds.
+
+23
+00:01:45,420 --> 00:01:47,180
+Time is measured in seconds.
+
+24
+00:01:47,230 --> 00:01:53,890
+Every measurement is a number and a unit.
+
+25
+00:01:53,940 --> 00:02:03,610
+Pause and decide: which of these four measurements is already given in an SI unit?
+
+26
+00:02:03,660 --> 00:02:04,770
+Look at this runner.
+
+27
+00:02:04,820 --> 00:02:06,570
+How fast is she really running?
+
+28
+00:02:06,620 --> 00:02:08,850
+How could we find out?
+
+29
+00:02:08,900 --> 00:02:12,800
+If we say “she runs fast”, we are making a qualitative observation.
+
+30
+00:02:12,850 --> 00:02:15,270
+It is described in words.
+
+31
+00:02:15,320 --> 00:02:21,950
+If we measure that she runs 100 metres in 14.2 seconds, we are making a quantitative observation.
+
+32
+00:02:22,000 --> 00:02:24,050
+It uses numbers.
+
+33
+00:02:24,100 --> 00:02:27,270
+We use instruments to make quantitative observations.
+
+34
+00:02:27,320 --> 00:02:35,580
+That makes them objective: based on facts, not opinions.
+
+35
+00:02:35,630 --> 00:02:38,560
+Long ago, people measured with parts of their bodies.
+
+36
+00:02:38,610 --> 00:02:43,550
+A cubit was the length from the elbow to the tip of the longest finger.
+
+37
+00:02:43,600 --> 00:02:49,980
+But people's arms are not all the same size!
+
+38
+00:02:50,030 --> 00:02:55,700
+So people began to use sticks and pieces of string marked with standard lengths.
+
+39
+00:02:55,750 --> 00:03:04,940
+In 1875, scientists agreed to define the metre using a special bar made of a hard platinum and iridium alloy, which does not rust or scratch easily.
+
+40
+00:03:04,990 --> 00:03:08,000
+It was kept locked away in Paris.
+
+41
+00:03:08,050 --> 00:03:17,990
+Today we use modern instruments, like tape measures, electronic balances, stopwatches and thermometers, to make accurate measurements.
+
+42
+00:03:18,040 --> 00:03:23,060
+Length is a physical quantity: something in the physical world that can be measured.
+
+43
+00:03:23,110 --> 00:03:30,420
+Mass, time and temperature are physical quantities too.
+
+44
+00:03:30,470 --> 00:03:36,840
+Scientists around the world have agreed on standard units for each quantity, called SI units.
+
+45
+00:03:36,890 --> 00:03:40,850
+Length is measured in metres and mass in kilograms.
+
+46
+00:03:40,900 --> 00:03:54,910
+Time is measured in seconds, temperature in kelvin, and electric current in amperes.

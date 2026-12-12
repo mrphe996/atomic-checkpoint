@@ -1,0 +1,135 @@
+1
+00:00:00,600 --> 00:00:01,630
+Welcome to Camday.
+
+2
+00:00:01,680 --> 00:00:02,590
+Stage 7 Science.
+
+3
+00:00:02,640 --> 00:00:03,620
+Lesson 2.5: Mass.
+
+4
+00:00:03,670 --> 00:00:09,690
+In this lesson, you will learn to measure mass with a balance, using tare, and convert units of mass.
+
+5
+00:00:09,740 --> 00:00:20,190
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:20,240 --> 00:00:23,170
+The mass of an object is the amount of matter in it.
+
+7
+00:00:23,220 --> 00:00:25,780
+The SI unit is the kilogram.
+
+8
+00:00:25,830 --> 00:00:29,480
+Smaller masses are measured in grams and milligrams.
+
+9
+00:00:29,530 --> 00:00:37,790
+One kilogram is 1000 grams, and one gram is 1000 milligrams.
+
+10
+00:00:37,840 --> 00:00:44,830
+A feather has a mass of only about 0.008 grams, while a cat has a mass of about 3 to 5 kilograms.
+
+11
+00:00:44,880 --> 00:00:47,170
+What about your suitcase at the airport?
+
+12
+00:00:47,220 --> 00:00:54,060
+Its mass is measured in kilograms.
+
+13
+00:00:54,110 --> 00:00:55,920
+We measure mass with a balance.
+
+14
+00:00:55,970 --> 00:00:58,800
+There are beam balances and electronic balances.
+
+15
+00:00:58,850 --> 00:01:02,440
+Always start by setting the reading to zero.
+
+16
+00:01:02,490 --> 00:01:05,830
+Often we don't want to include the mass of the container.
+
+17
+00:01:05,880 --> 00:01:09,330
+Put the empty beaker on the balance first.
+
+18
+00:01:09,380 --> 00:01:10,930
+Then press the tare button.
+
+19
+00:01:10,980 --> 00:01:13,710
+The reading goes back to zero.
+
+20
+00:01:13,760 --> 00:01:15,090
+Now add the substance.
+
+21
+00:01:15,140 --> 00:01:26,730
+The balance shows only the mass of the substance: 25 grams.
+
+22
+00:01:26,780 --> 00:01:29,720
+A dish of ice cubes sits on an electronic balance.
+
+23
+00:01:29,770 --> 00:01:32,930
+It reads one hundred and fifty grams.
+
+24
+00:01:32,980 --> 00:01:37,700
+Predict: when all the ice has melted, will the reading go up, go down, or stay the same?
+
+25
+00:01:37,750 --> 00:01:42,670
+Pause and decide.
+
+26
+00:01:42,720 --> 00:01:43,070
+Watch.
+
+27
+00:01:43,120 --> 00:01:45,600
+The ice slowly melts in the warm room.
+
+28
+00:01:45,650 --> 00:01:49,250
+After thirty minutes all the ice has turned into water.
+
+29
+00:01:49,300 --> 00:01:53,710
+The balance still reads one hundred and fifty grams.
+
+30
+00:01:53,760 --> 00:01:54,940
+Explain what you saw.
+
+31
+00:01:54,990 --> 00:01:59,390
+Melting changes ice into liquid water, but no matter is added or taken away.
+
+32
+00:01:59,440 --> 00:02:02,140
+The amount of matter, its mass, stays the same.
+
+33
+00:02:02,190 --> 00:02:08,120
+Only the volume and shape change.
+
+34
+00:02:08,170 --> 00:02:19,070
+Pause and explain it in your own words.

@@ -427280,10 +427280,10 @@
    "oldvoice": true
   },
   "2.1": {
-   "src": "media/mv/sc7/2-1.mp4?v=8451256",
-   "poster": "media/mv/sc7/2-1_poster.jpg",
-   "srt": "media/mv/sc7/2-1.srt",
-   "dur": 221.63,
+   "src": "media/mv/sc7/2-1-2.mp4?v=9580553",
+   "poster": "media/mv/sc7/2-1-2_poster.jpg",
+   "srt": "media/mv/sc7/2-1-2.srt",
+   "dur": 234.96,
    "captions": [
     [
      0.6,
@@ -427302,594 +427302,494 @@
      "In this lesson, you will learn to distinguish qualitative and quantitative observations and name SI units for physical quantities."
     ],
     [
-     12.62,
+     12.61,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     23.0,
+     23.29,
      "Welcome to Unit 2: Measurements."
     ],
     [
-     26.63,
-     "Today we will learn why scientists measure things, which units they use,"
+     25.4,
+     "Today we will learn why scientists measure things, which units they use, and how to measure length, area, volume, mass and time accurately."
     ],
     [
-     31.75,
-     "and how to measure length, area, volume, mass and time accurately."
-    ],
-    [
-     36.43,
+     35.56,
      "How can a running track be exactly the same length all around the world?"
     ],
     [
-     42.19,
-     "And how do we measure the tiny differences in time that decide a world record,"
+     40.14,
+     "And how do we measure the tiny differences in time that decide a world record, or the height of a high jump?"
     ],
     [
-     47.67,
-     "or the height of a high jump?"
-    ],
-    [
-     50.1,
+     48.02,
      "Measurements must be made in standard units."
     ],
     [
-     53.6,
-     "Otherwise we could never compare athletes from different countries,"
+     50.69,
+     "Otherwise we could never compare athletes from different countries, and there would be no world records."
     ],
     [
-     57.83,
-     "and there would be no world records."
-    ],
-    [
-     60.77,
+     57.99,
      "Measurement also helps us look after our planet."
     ],
     [
-     64.53,
+     60.92,
      "Scientists measure air quality, water pollution and animal populations to protect the environment."
     ],
     [
-     71.37,
+     71.8,
      "Measurements are not just for scientists."
     ],
     [
-     74.51,
+     74.24,
      "Let's see four people who measure every day, and the units they use."
     ],
     [
-     79.38,
+     79.27,
      "A pharmacist measures five millilitres of medicine for a child."
     ],
     [
-     83.97,
+     82.97,
      "Too much could be dangerous, so the volume must be exact."
     ],
     [
-     88.11,
+     87.31,
      "A baker weighs two hundred and fifty grams of flour."
     ],
     [
-     91.93,
+     90.24,
      "Mass is measured in grams and kilograms."
     ],
     [
-     94.96,
+     93.49,
      "A nurse measures a temperature of thirty-eight point five degrees Celsius."
     ],
     [
-     100.28,
+     97.9,
      "That is a fever, so the patient needs care."
     ],
     [
-     103.61,
+     101.46,
      "A race official times a sprint at ten point five two seconds."
     ],
     [
-     108.14,
+     105.42,
      "Time is measured in seconds."
     ],
     [
-     110.54,
+     107.23,
      "Every measurement is a number and a unit."
     ],
     [
-     113.78,
+     113.94,
      "Pause and decide: which of these four measurements is already given in an SI unit?"
     ],
     [
-     119.46,
+     123.66,
      "Look at this runner."
     ],
     [
-     121.31,
+     124.82,
      "How fast is she really running?"
     ],
     [
-     123.24,
+     126.62,
      "How could we find out?"
     ],
     [
-     125.27,
+     128.9,
      "If we say “she runs fast”, we are making a qualitative observation."
     ],
     [
-     130.16,
+     132.85,
      "It is described in words."
     ],
     [
-     132.36,
-     "If we measure that she runs 100 metres in 14.2 seconds,"
+     135.32,
+     "If we measure that she runs 100 metres in 14.2 seconds, we are making a quantitative observation."
     ],
     [
-     137.05,
-     "we are making a quantitative observation."
-    ],
-    [
-     140.01,
+     142.0,
      "It uses numbers."
     ],
     [
-     141.83,
+     144.1,
      "We use instruments to make quantitative observations."
     ],
     [
-     145.93,
+     147.32,
      "That makes them objective: based on facts, not opinions."
     ],
     [
-     150.15,
+     155.63,
      "Long ago, people measured with parts of their bodies."
     ],
     [
-     153.9,
+     158.61,
      "A cubit was the length from the elbow to the tip of the longest finger."
     ],
     [
-     158.12,
+     163.6,
      "But people's arms are not all the same size!"
     ],
     [
-     161.4,
+     170.03,
      "So people began to use sticks and pieces of string marked with standard lengths."
     ],
     [
-     167.8,
-     "In 1875, scientists agreed to define the metre using a"
+     175.75,
+     "In 1875, scientists agreed to define the metre using a special bar made of a hard platinum and iridium alloy, which does not rust or scratch easily."
     ],
     [
-     172.03,
-     "special bar made of a hard platinum and iridium alloy,"
-    ],
-    [
-     175.52,
-     "which does not rust or scratch easily."
-    ],
-    [
-     177.99,
+     184.99,
      "It was kept locked away in Paris."
     ],
     [
-     180.8,
-     "Today we use modern instruments, like tape measures, electronic balances, stopwatches and thermometers,"
+     188.05,
+     "Today we use modern instruments, like tape measures, electronic balances, stopwatches and thermometers, to make accurate measurements."
     ],
     [
-     188.07,
-     "to make accurate measurements."
+     198.04,
+     "Length is a physical quantity: something in the physical world that can be measured."
     ],
     [
-     190.63,
-     "Length is a physical quantity:"
-    ],
-    [
-     193.12,
-     "something in the physical world that can be measured."
-    ],
-    [
-     196.45,
+     203.11,
      "Mass, time and temperature are physical quantities too."
     ],
     [
-     200.56,
-     "Scientists around the world have agreed on standard units for each quantity,"
+     210.47,
+     "Scientists around the world have agreed on standard units for each quantity, called SI units."
     ],
     [
-     206.0,
-     "called SI units. Length is measured in metres and mass in kilograms."
+     216.89,
+     "Length is measured in metres and mass in kilograms."
     ],
     [
-     210.87,
+     220.9,
      "Time is measured in seconds, temperature in kelvin, and electric current in amperes."
     ]
    ],
    "times": {
-    "s7u02v1k1": 71.1,
-    "s7u02v1k2": 110.4,
-    "s7u02v1k3": 119.1,
-    "s7u02v1k4": 149.9,
-    "s7u02v1k5": 190.4,
-    "s7u02v1k6": 200.4,
-    "s7u02v1k7": 217.1
+    "s7u02v1k1": 69.45,
+    "s7u02v1k2": 112.44,
+    "s7u02v1k3": 121.31,
+    "s7u02v1k4": 153.28,
+    "s7u02v1k5": 168.53,
+    "s7u02v1k6": 208.97,
+    "s7u02v1k7": 228.51
    },
    "chapters": [
     [
-     23.0,
-     "Measurements"
+     23.04,
+     "Why measure?"
     ],
     [
-     36.43,
-     "Why do we need measurements?"
+     71.55,
+     "People who measure"
     ],
     [
-     71.37,
-     "Real life: measuring every day"
-    ],
-    [
-     119.46,
+     123.41,
      "Qualitative or quantitative?"
     ],
     [
-     150.15,
-     "From body parts to standard units"
+     155.38,
+     "From cubits to the metre"
     ],
     [
-     190.63,
+     197.79,
      "SI units"
     ]
    ],
    "rev": {
-    "s7u02v1k1": 36.429,
-    "s7u02v1k2": 71.369,
-    "s7u02v1k3": 71.369,
-    "s7u02v1k4": 119.459,
-    "s7u02v1k5": 150.149,
-    "s7u02v1k6": 190.629,
-    "s7u02v1k7": 190.629
+    "s7u02v1k1": 23.04,
+    "s7u02v1k2": 71.55,
+    "s7u02v1k3": 71.55,
+    "s7u02v1k4": 123.41,
+    "s7u02v1k5": 155.38,
+    "s7u02v1k6": 197.79,
+    "s7u02v1k7": 197.79
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "2.2": {
-   "src": "media/mv/sc7/2-2.mp4?v=9138606",
-   "poster": "media/mv/sc7/2-2_poster.jpg",
-   "srt": "media/mv/sc7/2-2.srt",
-   "dur": 256.91,
+   "src": "media/mv/sc7/2-2-2.mp4?v=10974514",
+   "poster": "media/mv/sc7/2-2-2_poster.jpg",
+   "srt": "media/mv/sc7/2-2-2.srt",
+   "dur": 269.28,
    "captions": [
     [
      0.6,
      "Welcome to Camday."
     ],
     [
-     1.7,
+     1.69,
      "Stage 7 Science."
     ],
     [
-     2.67,
+     2.66,
      "Lesson 2.2: Measuring length."
     ],
     [
-     4.44,
+     4.42,
      "In this lesson, you will learn to measure length with suitable instruments, convert units and avoid parallax error."
     ],
     [
-     11.45,
+     11.39,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     21.77,
+     21.96,
      "Length is the distance between two points."
     ],
     [
-     24.3,
+     24.41,
      "Height and diameter are lengths too."
     ],
     [
-     26.47,
+     26.51,
      "The SI unit of length is the metre."
     ],
     [
-     29.23,
+     29.56,
      "For very large or very small lengths we use prefixes."
     ],
     [
-     33.18,
+     32.68,
      "Kilo means a thousand, so a kilometre is a thousand metres."
     ],
     [
-     36.75,
+     36.15,
      "Milli means one thousandth, so a millimetre is a thousandth of a metre."
     ],
     [
-     41.7,
+     41.33,
      "To change a big unit into a smaller one, we multiply."
     ],
     [
-     45.63,
+     44.38,
      "To change a small unit into a bigger one, we divide."
     ],
     [
-     49.42,
-     "So: one kilometre is 1000 metres, one metre is 100 centimetres,"
+     48.36,
+     "So: one kilometre is 1000 metres, one metre is 100 centimetres, and one centimetre is 10 millimetres."
     ],
     [
-     55.08,
-     "and one centimetre is 10 millimetres."
-    ],
-    [
-     58.63,
+     60.8,
      "The instrument must match the job."
     ],
     [
-     61.35,
-     "We use a metre rule for longer lengths, like a piece of wood,"
+     62.84,
+     "We use a metre rule for longer lengths, like a piece of wood, and a 30 centimetre rule for small objects like a book or a pen."
     ],
     [
-     65.16,
-     "and a 30 centimetre rule for small objects like a book or a pen."
-    ],
-    [
-     69.81,
+     71.39,
      "A soft tape measure wraps around curved things like your waist."
     ],
     [
-     74.43,
+     75.12,
      "A hard tape measure is good for rooms and furniture."
     ],
     [
-     78.3,
-     "Vernier calipers measure very small lengths,"
+     79.19,
+     "Vernier calipers measure very small lengths, such as the width of a pin or the size of a bolt."
     ],
     [
-     81.74,
-     "such as the width of a pin or the size of a bolt."
+     85.61,
+     "For big distances we use a measuring wheel for a sports field, an odometer for the distance a car travels, and a theodolite, which surveyors use to measure distances and angles."
     ],
     [
-     85.41,
-     "For big distances we use a measuring wheel for a sports field,"
+     100.92,
+     "To measure length with a rule, first line up one end of the object with the zero mark."
     ],
     [
-     89.94,
-     "an odometer for the distance a car travels, and a theodolite,"
+     106.8,
+     "If you read the scale from an angle, from position A or C, you get the wrong reading: 19.8 or 20.2 centimetres."
     ],
     [
-     93.67,
-     "which surveyors use to measure distances and angles."
+     115.1,
+     "Put your eye directly above the mark, at position B, and you read the correct value: 20.0 centimetres."
     ],
     [
-     97.5,
-     "To measure length with a rule,"
-    ],
-    [
-     99.94,
-     "first line up one end of the object with the zero mark."
-    ],
-    [
-     103.95,
-     "If you read the scale from an angle, from position A or C,"
-    ],
-    [
-     108.7,
-     "you get the wrong reading: 19.8 or 20.2 centimetres."
-    ],
-    [
-     112.94,
-     "Put your eye directly above the mark, at position B,"
-    ],
-    [
-     117.14,
-     "and you read the correct value: 20.0 centimetres."
-    ],
-    [
-     121.07,
+     122.54,
      "Reading from the wrong angle is called a parallax error."
     ],
     [
-     125.32,
+     125.88,
      "Always look vertically down at the mark."
     ],
     [
-     128.5,
+     133.16,
      "A single sheet of paper is too thin to measure with a ruler."
     ],
     [
-     132.71,
+     137.51,
      "Predict: how could you find its thickness using a ruler?"
     ],
     [
-     136.08,
+     140.71,
      "Pause and think of a method."
     ],
     [
-     138.43,
-     "Watch. Instead of one sheet,"
+     146.36,
+     "Watch."
     ],
     [
-     140.89,
-     "we take one hundred identical sheets from the same book."
+     146.75,
+     "Instead of one sheet, we take one hundred identical sheets from the same book."
     ],
     [
-     145.0,
+     151.85,
      "We press them together and measure the whole stack with a ruler."
     ],
     [
-     149.83,
+     156.04,
      "It is 8 millimetres thick."
     ],
     [
-     152.16,
+     158.74,
      "Now we divide: 8 millimetres divided by 100 gives 0.08 millimetres for one sheet."
     ],
     [
-     159.86,
-     "Explain the method. Measuring many sheets makes the"
+     165.74,
+     "Explain the method."
     ],
     [
-     163.75,
-     "length big enough to read on the ruler,"
+     166.89,
+     "Measuring many sheets makes the length big enough to read on the ruler, and dividing shares it equally between the sheets."
     ],
     [
-     166.16,
-     "and dividing shares it equally between the sheets."
+     174.24,
+     "Any small reading error is also divided by 100, so the answer is more accurate."
     ],
     [
-     169.25,
-     "Any small reading error is also divided by 100,"
-    ],
-    [
-     172.16,
-     "so the answer is more accurate."
-    ],
-    [
-     174.08,
+     178.99,
      "Pause and explain it in your own words."
     ],
     [
-     177.15,
+     186.24,
      "How can you tell if a measurement is accurate?"
     ],
     [
-     180.71,
+     189.11,
      "First, ask if it is reasonable."
     ],
     [
-     182.7,
+     191.04,
      "A paper clip 26.8 centimetres long?"
     ],
     [
-     184.95,
+     193.22,
      "That can't be right, so measure again."
     ],
     [
-     188.05,
-     "Always repeat measurements. Three measurements are enough if"
+     196.59,
+     "Always repeat measurements."
     ],
     [
-     192.55,
-     "at least two of them are close together."
+     198.22,
+     "Three measurements are enough if at least two of them are close together."
     ],
     [
-     195.06,
+     202.63,
      "Close results are precise."
     ],
     [
-     197.35,
+     205.21,
      "Leave out any obviously wrong result, called an outlier, and calculate the average."
     ],
     [
-     203.73,
+     210.69,
      "For clip X, 3.2 plus 3.0, divided by 2, gives 3.1 centimetres."
     ],
     [
-     208.62,
-     "If other people repeat the measurement and get the same results,"
+     215.79,
+     "If other people repeat the measurement and get the same results, our results are reliable."
     ],
     [
-     213.43,
-     "our results are reliable."
-    ],
-    [
-     215.69,
+     226.07,
      "Accuracy and precision are not the same."
     ],
     [
-     218.77,
-     "Here, every dart is close to the centre and close together:"
+     229.19,
+     "Here, every dart is close to the centre and close together: high accuracy and high precision."
     ],
     [
-     222.43,
-     "high accuracy and high precision."
+     235.69,
+     "Here, the darts are close together but far from the centre: precise but not accurate."
     ],
     [
-     225.12,
-     "Here, the darts are close together but far from the centre:"
-    ],
-    [
-     229.59,
-     "precise but not accurate."
-    ],
-    [
-     231.83,
+     241.72,
      "These darts are spread out."
     ],
     [
-     234.21,
-     "On the left they average near the centre,"
+     243.3,
+     "On the left they average near the centre, but on the right they are neither accurate nor precise."
     ],
     [
-     236.73,
-     "but on the right they are neither accurate nor precise."
+     249.98,
+     "Remember: accurate means close to the true value, and precise means close to one another."
     ],
     [
-     240.77,
-     "Remember: accurate means close to the true value,"
-    ],
-    [
-     244.51,
-     "and precise means close to one another."
-    ],
-    [
-     246.9,
-     "Darts that land close together but away from the target are precise,"
-    ],
-    [
-     251.08,
-     "but not accurate."
+     255.23,
+     "Darts that land close together but away from the target are precise, but not accurate."
     ]
    ],
    "times": {
-    "s7u02v2k1": 58.27,
-    "s7u02v2k2": 97.27,
-    "s7u02v2k3": 128.17,
-    "s7u02v2k4": 138.07,
-    "s7u02v2k5": 176.77,
-    "s7u02v2k6": 215.37,
-    "s7u02v2k7": 252.27
+    "s7u02v2k1": 58.45,
+    "s7u02v2k2": 98.57,
+    "s7u02v2k3": 130.81,
+    "s7u02v2k4": 144.86,
+    "s7u02v2k5": 183.89,
+    "s7u02v2k6": 223.72,
+    "s7u02v2k7": 262.85
    },
    "chapters": [
     [
-     21.77,
-     "Units of length"
+     21.71,
+     "Length and its units"
     ],
     [
-     58.63,
-     "Choosing the right instrument"
+     60.55,
+     "The right instrument"
     ],
     [
-     97.5,
-     "Reading a rule accurately"
+     100.67,
+     "Parallax error"
     ],
     [
-     128.5,
-     "Predict, watch, explain: how thick is one sheet of paper?"
+     132.91,
+     "Predict, watch, explain: one sheet of paper"
     ],
     [
-     177.15,
-     "Repeat, check and average"
+     185.99,
+     "Good measurements"
     ],
     [
-     215.69,
-     "Accuracy is not the same as precision"
+     225.82,
+     "Accurate or precise?"
     ]
    ],
    "rev": {
-    "s7u02v2k1": 21.773,
-    "s7u02v2k2": 58.632999999999996,
-    "s7u02v2k3": 97.503,
-    "s7u02v2k4": 128.50300000000001,
-    "s7u02v2k5": 128.50300000000001,
-    "s7u02v2k6": 177.153,
-    "s7u02v2k7": 215.69299999999998
+    "s7u02v2k1": 21.71,
+    "s7u02v2k2": 60.55,
+    "s7u02v2k3": 100.67,
+    "s7u02v2k4": 132.91,
+    "s7u02v2k5": 132.91,
+    "s7u02v2k6": 185.99,
+    "s7u02v2k7": 225.82
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "2.3": {
-   "src": "media/mv/sc7/2-3.mp4?v=4081249",
-   "poster": "media/mv/sc7/2-3_poster.jpg",
-   "srt": "media/mv/sc7/2-3.srt",
-   "dur": 118.65,
+   "src": "media/mv/sc7/2-3-2.mp4?v=6712423",
+   "poster": "media/mv/sc7/2-3-2_poster.jpg",
+   "srt": "media/mv/sc7/2-3-2.srt",
+   "dur": 141.48,
    "captions": [
     [
      0.6,
@@ -427912,147 +427812,139 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     19.65,
+     19.95,
      "Area is the amount of space taken up by a flat, two-dimensional surface."
     ],
     [
-     24.32,
+     23.83,
      "The SI unit is the square metre."
     ],
     [
-     27.07,
-     "This mosaic is made of small tiles, each 1 centimetre by 1 centimetre,"
+     26.56,
+     "This mosaic is made of small tiles, each 1 centimetre by 1 centimetre, so each has an area of 1 square centimetre."
     ],
     [
-     32.35,
-     "so each has an area of 1 square centimetre."
+     34.07,
+     "Ten rows of ten tiles make 100 tiles, so the area is 100 square centimetres."
     ],
     [
-     35.14,
-     "Ten rows of ten tiles make 100 tiles,"
+     40.07,
+     "A tile 12 centimetres long and 7 centimetres high has 12 times 7, which is 84 square centimetres."
     ],
     [
-     37.54,
-     "so the area is 100 square centimetres."
-    ],
-    [
-     40.66,
-     "A tile 12 centimetres long and 7 centimetres high has 12 times 7,"
-    ],
-    [
-     45.64,
-     "which is 84 square centimetres."
-    ],
-    [
-     47.66,
+     47.56,
      "So for a rectangle, area equals base times height."
     ],
     [
-     51.57,
+     58.73,
      "To convert units of area, square the length factor."
     ],
     [
-     55.63,
-     "Since 1 metre is 100 centimetres, 1 square metre is 100 times 100,"
+     63.0,
+     "Since 1 metre is 100 centimetres, 1 square metre is 100 times 100, which is 10,000 square centimetres."
     ],
     [
-     59.93,
-     "which is 10,000 square centimetres."
-    ],
-    [
-     62.87,
+     76.07,
      "A leaf is not a rectangle, so we cannot use base times height."
     ],
     [
-     67.53,
+     80.31,
      "Predict: how could we find its area using squared paper?"
     ],
     [
-     71.19,
+     83.1,
      "Pause and decide."
     ],
     [
-     72.95,
-     "Watch. First we count the squares that are completely covered by the leaf."
+     88.0,
+     "Watch."
     ],
     [
-     78.58,
+     88.34,
+     "First we count the squares that are completely covered by the leaf."
+    ],
+    [
+     92.17,
      "There are 20."
     ],
     [
-     80.11,
+     93.91,
      "Next we count the squares that are more than half covered."
     ],
     [
-     84.63,
-     "There are 12. Squares less than half covered are ignored."
+     97.4,
+     "There are 12."
     ],
     [
-     89.03,
+     99.18,
+     "Squares less than half covered are ignored."
+    ],
+    [
+     102.84,
      "Add them together: 20 plus 12 gives about 32 square centimetres."
     ],
     [
-     94.68,
+     111.76,
      "Explain why this works."
     ],
     [
-     96.91,
+     113.12,
      "Each square has an area of one square centimetre."
     ],
     [
-     100.07,
-     "Counting a square when more than half of it is covered,"
+     116.02,
+     "Counting a square when more than half of it is covered, and ignoring it when less than half is covered, balances out the edges."
     ],
     [
-     103.62,
-     "and ignoring it when less than half is covered, balances out the edges."
-    ],
-    [
-     108.2,
+     127.59,
      "Smaller squares would give a more accurate answer."
     ],
     [
-     111.43,
+     130.34,
      "Pause and explain it in your own words."
     ]
    ],
    "times": {
-    "s7u02v3k1": 40.55,
-    "s7u02v3k2": 51.45,
-    "s7u02v3k3": 62.65,
-    "s7u02v3k4": 72.65,
-    "s7u02v3k5": 88.85,
-    "s7u02v3k6": 94.65,
-    "s7u02v3k7": 114.05
+    "s7u02v3k1": 53.33,
+    "s7u02v3k2": 56.38,
+    "s7u02v3k3": 73.72,
+    "s7u02v3k4": 86.5,
+    "s7u02v3k5": 110.26,
+    "s7u02v3k6": 126.09,
+    "s7u02v3k7": 135.05
    },
    "chapters": [
     [
-     19.65,
-     "Measuring area"
+     19.7,
+     "Area"
     ],
     [
-     62.87,
-     "Predict, watch, explain: what is the area of a leaf?"
+     58.48,
+     "Converting area"
+    ],
+    [
+     75.82,
+     "Predict, watch, explain: the area of a leaf"
     ]
    ],
    "rev": {
-    "s7u02v3k1": 19.654,
-    "s7u02v3k2": 19.654,
-    "s7u02v3k3": 19.654,
-    "s7u02v3k4": 62.873999999999995,
-    "s7u02v3k5": 62.873999999999995,
-    "s7u02v3k6": 62.873999999999995,
-    "s7u02v3k7": 62.873999999999995
+    "s7u02v3k1": 19.7,
+    "s7u02v3k2": 19.7,
+    "s7u02v3k3": 58.48,
+    "s7u02v3k4": 75.82,
+    "s7u02v3k5": 75.82,
+    "s7u02v3k6": 75.82,
+    "s7u02v3k7": 75.82
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "2.4": {
-   "src": "media/mv/sc7/2-4.mp4?v=5176637",
-   "poster": "media/mv/sc7/2-4_poster.jpg",
-   "srt": "media/mv/sc7/2-4.srt",
-   "dur": 157.98,
+   "src": "media/mv/sc7/2-4-2.mp4?v=7272148",
+   "poster": "media/mv/sc7/2-4-2_poster.jpg",
+   "srt": "media/mv/sc7/2-4-2.srt",
+   "dur": 173.6,
    "captions": [
     [
      0.6,
@@ -428071,199 +427963,163 @@
      "In this lesson, you will learn to measure volume with a measuring cylinder (meniscus) and by displacement; convert units of volume."
     ],
     [
-     11.75,
+     11.73,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.02,
+     22.28,
      "Volume is the amount of space taken up by an object or a substance."
     ],
     [
-     26.17,
-     "The SI unit is the cubic metre,"
+     26.11,
+     "The SI unit is the cubic metre, but a cubic metre is very big!"
     ],
     [
-     28.09,
-     "but a cubic metre is very big!"
+     30.66,
+     "So we often use smaller units: the cubic centimetre, the litre and the millilitre."
     ],
     [
-     30.61,
-     "So we often use smaller units: the cubic centimetre,"
+     36.51,
+     "One litre is a thousand millilitres, which is the same as a thousand cubic centimetres."
     ],
     [
-     34.65,
-     "the litre and the millilitre."
-    ],
-    [
-     37.15,
-     "One litre is a thousand millilitres,"
-    ],
-    [
-     40.14,
-     "which is the same as a thousand cubic centimetres."
-    ],
-    [
-     43.26,
+     41.64,
      "So one millilitre equals one cubic centimetre."
     ],
     [
-     46.79,
+     49.26,
      "Volumes in everyday life range from tiny to enormous."
     ],
     [
-     50.76,
+     52.73,
      "Let's compare four of them."
     ],
     [
-     53.13,
-     "A medicine spoon holds five millilitres,"
+     54.5,
+     "A medicine spoon holds five millilitres, which is the same as five cubic centimetres."
     ],
     [
-     56.39,
-     "which is the same as five cubic centimetres."
-    ],
-    [
-     59.84,
+     61.07,
      "A can of drink holds three hundred and thirty millilitres."
     ],
     [
-     64.94,
-     "A large water bottle holds one and a half litres,"
+     65.58,
+     "A large water bottle holds one and a half litres, which is fifteen hundred millilitres."
     ],
     [
-     68.77,
-     "which is fifteen hundred millilitres."
-    ],
-    [
-     71.77,
+     71.66,
      "An Olympic swimming pool holds about two and a half million litres."
     ],
     [
-     76.68,
+     75.67,
      "That is two thousand five hundred cubic metres!"
     ],
     [
-     80.28,
+     82.53,
      "Remember: one litre is a thousand millilitres."
     ],
     [
-     83.88,
-     "Pause and work out:"
+     85.29,
+     "Pause and work out: how many medicine spoons of five millilitres would fill the large bottle?"
     ],
     [
-     85.06,
-     "how many medicine spoons of five millilitres would fill the large bottle?"
-    ],
-    [
-     90.27,
+     95.77,
      "We measure the volume of a liquid with a measuring cylinder."
     ],
     [
-     94.58,
+     99.32,
      "Look closely: the surface of the water curves up where it touches the glass."
     ],
     [
-     99.95,
-     "If your eye is too high or too low,"
+     104.82,
+     "If your eye is too high or too low, you will make a parallax error and read the wrong volume."
     ],
     [
-     102.89,
-     "you will make a parallax error and read the wrong volume."
-    ],
-    [
-     107.13,
+     111.07,
      "Put your eye level with the surface of the liquid."
     ],
     [
-     111.76,
+     118.02,
      "The curved surface is called the meniscus."
     ],
     [
-     115.11,
+     120.52,
      "For an accurate reading, read the level at the bottom of the meniscus."
     ],
     [
-     120.15,
+     129.58,
      "How do we find the volume of an irregular object, like a stone?"
     ],
     [
-     124.67,
+     133.2,
      "We can't use a formula, so we use the displacement method."
     ],
     [
-     128.93,
-     "First, pour some water into a measuring cylinder and record the starting volume:"
+     137.54,
+     "First, pour some water into a measuring cylinder and record the starting volume: 38 cubic centimetres."
     ],
     [
-     134.68,
-     "38 cubic centimetres."
-    ],
-    [
-     136.65,
+     148.06,
      "Then carefully lower the stone into the water on a string."
     ],
     [
-     141.01,
+     151.73,
      "The water level rises to 49 cubic centimetres."
     ],
     [
-     144.56,
+     155.64,
      "Subtract: 49 minus 38 equals 11."
     ],
     [
-     147.29,
-     "The volume of the stone is 11 cubic centimetres,"
-    ],
-    [
-     150.29,
-     "because it pushed aside its own volume of water."
+     157.87,
+     "The volume of the stone is 11 cubic centimetres, because it pushed aside its own volume of water."
     ]
    ],
    "times": {
-    "s7u02v4k1": 46.42,
-    "s7u02v4k2": 80.12,
-    "s7u02v4k3": 89.92,
-    "s7u02v4k4": 107.02,
-    "s7u02v4k5": 119.82,
-    "s7u02v4k6": 136.52,
-    "s7u02v4k7": 153.42
+    "s7u02v4k1": 46.91,
+    "s7u02v4k2": 81.03,
+    "s7u02v4k3": 93.42,
+    "s7u02v4k4": 116.52,
+    "s7u02v4k5": 127.23,
+    "s7u02v4k6": 146.56,
+    "s7u02v4k7": 167.17
    },
    "chapters": [
     [
-     22.02,
-     "Units of volume"
+     22.03,
+     "Volume and its units"
     ],
     [
-     46.79,
-     "Real life: volumes around us"
+     49.01,
+     "Real volumes"
     ],
     [
-     90.27,
+     95.52,
      "Reading a measuring cylinder"
     ],
     [
-     120.15,
-     "Volume of an irregular object"
+     129.33,
+     "Displacement"
     ]
    ],
    "rev": {
-    "s7u02v4k1": 22.017,
-    "s7u02v4k2": 46.787,
-    "s7u02v4k3": 46.787,
-    "s7u02v4k4": 90.267,
-    "s7u02v4k5": 90.267,
-    "s7u02v4k6": 120.14699999999999,
-    "s7u02v4k7": 120.14699999999999
+    "s7u02v4k1": 22.03,
+    "s7u02v4k2": 49.01,
+    "s7u02v4k3": 49.01,
+    "s7u02v4k4": 95.52,
+    "s7u02v4k5": 95.52,
+    "s7u02v4k6": 129.33,
+    "s7u02v4k7": 129.33
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "2.5": {
-   "src": "media/mv/sc7/2-5.mp4?v=3966495",
-   "poster": "media/mv/sc7/2-5_poster.jpg",
-   "srt": "media/mv/sc7/2-5.srt",
-   "dur": 119.91,
+   "src": "media/mv/sc7/2-5-2.mp4?v=6090521",
+   "poster": "media/mv/sc7/2-5-2_poster.jpg",
+   "srt": "media/mv/sc7/2-5-2.srt",
+   "dur": 139.12,
    "captions": [
     [
      0.6,
@@ -428274,7 +428130,7 @@
      "Stage 7 Science."
     ],
     [
-     2.65,
+     2.64,
      "Lesson 2.5: Mass."
     ],
     [
@@ -428282,11 +428138,11 @@
      "In this lesson, you will learn to measure mass with a balance, using tare, and convert units of mass."
     ],
     [
-     9.76,
+     9.74,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     19.97,
+     20.24,
      "The mass of an object is the amount of matter in it."
     ],
     [
@@ -428294,163 +428150,155 @@
      "The SI unit is the kilogram."
     ],
     [
-     25.63,
+     25.83,
      "Smaller masses are measured in grams and milligrams."
     ],
     [
-     29.61,
+     29.53,
      "One kilogram is 1000 grams, and one gram is 1000 milligrams."
     ],
     [
-     34.0,
-     "A feather has a mass of only about 0.008 grams,"
+     37.84,
+     "A feather has a mass of only about 0.008 grams, while a cat has a mass of about 3 to 5 kilograms."
     ],
     [
-     37.68,
-     "while a cat has a mass of about 3 to 5 kilograms."
-    ],
-    [
-     41.4,
+     44.88,
      "What about your suitcase at the airport?"
     ],
     [
-     44.69,
+     47.22,
      "Its mass is measured in kilograms."
     ],
     [
-     47.51,
+     54.11,
      "We measure mass with a balance."
     ],
     [
-     50.05,
+     55.97,
      "There are beam balances and electronic balances."
     ],
     [
-     53.05,
+     58.85,
      "Always start by setting the reading to zero."
     ],
     [
-     56.47,
+     62.49,
      "Often we don't want to include the mass of the container."
     ],
     [
-     60.77,
+     65.88,
      "Put the empty beaker on the balance first."
     ],
     [
-     64.06,
+     69.38,
      "Then press the tare button."
     ],
     [
-     66.56,
+     70.98,
      "The reading goes back to zero."
     ],
     [
-     69.16,
+     73.76,
      "Now add the substance."
     ],
     [
-     71.29,
+     75.14,
      "The balance shows only the mass of the substance: 25 grams."
     ],
     [
-     75.68,
+     86.78,
      "A dish of ice cubes sits on an electronic balance."
     ],
     [
-     79.38,
+     89.77,
      "It reads one hundred and fifty grams."
     ],
     [
-     81.68,
-     "Predict: when all the ice has melted, will the reading go up,"
+     92.98,
+     "Predict: when all the ice has melted, will the reading go up, go down, or stay the same?"
     ],
     [
-     85.46,
-     "go down, or stay the same?"
-    ],
-    [
-     87.07,
+     97.75,
      "Pause and decide."
     ],
     [
-     88.79,
-     "Watch. The ice slowly melts in the warm room."
+     102.72,
+     "Watch."
     ],
     [
-     93.12,
+     103.12,
+     "The ice slowly melts in the warm room."
+    ],
+    [
+     105.65,
      "After thirty minutes all the ice has turned into water."
     ],
     [
-     97.28,
+     109.3,
      "The balance still reads one hundred and fifty grams."
     ],
     [
-     101.2,
+     113.76,
      "Explain what you saw."
     ],
     [
-     103.23,
-     "Melting changes ice into liquid water,"
+     114.99,
+     "Melting changes ice into liquid water, but no matter is added or taken away."
     ],
     [
-     105.59,
-     "but no matter is added or taken away."
-    ],
-    [
-     107.88,
+     119.44,
      "The amount of matter, its mass, stays the same."
     ],
     [
-     110.8,
+     122.19,
      "Only the volume and shape change."
     ],
     [
-     112.84,
+     128.17,
      "Pause and explain it in your own words."
     ]
    ],
    "times": {
-    "s7u02v5k1": 33.87,
-    "s7u02v5k2": 47.37,
-    "s7u02v5k3": 71.17,
-    "s7u02v5k4": 75.37,
-    "s7u02v5k5": 88.47,
-    "s7u02v5k6": 112.67,
-    "s7u02v5k7": 115.37
+    "s7u02v5k1": 36.34,
+    "s7u02v5k2": 51.76,
+    "s7u02v5k3": 81.38,
+    "s7u02v5k4": 84.43,
+    "s7u02v5k5": 101.22,
+    "s7u02v5k6": 126.67,
+    "s7u02v5k7": 132.67
    },
    "chapters": [
     [
-     19.97,
-     "Measuring mass"
+     19.99,
+     "Mass"
     ],
     [
-     47.51,
-     "Balances"
+     53.86,
+     "Using a balance: tare"
     ],
     [
-     75.68,
-     "Predict, watch, explain: does mass change when ice melts?"
+     86.53,
+     "Predict, watch, explain: melting ice"
     ]
    ],
    "rev": {
-    "s7u02v5k1": 19.972,
-    "s7u02v5k2": 19.972,
-    "s7u02v5k3": 47.512,
-    "s7u02v5k4": 47.512,
-    "s7u02v5k5": 75.682,
-    "s7u02v5k6": 75.682,
-    "s7u02v5k7": 75.682
+    "s7u02v5k1": 19.99,
+    "s7u02v5k2": 19.99,
+    "s7u02v5k3": 53.86,
+    "s7u02v5k4": 53.86,
+    "s7u02v5k5": 86.53,
+    "s7u02v5k6": 86.53,
+    "s7u02v5k7": 86.53
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "2.6": {
-   "src": "media/mv/sc7/2-6.mp4?v=4360832",
-   "poster": "media/mv/sc7/2-6_poster.jpg",
-   "srt": "media/mv/sc7/2-6.srt",
-   "dur": 139.13,
+   "src": "media/mv/sc7/2-6-2.mp4?v=6441525",
+   "poster": "media/mv/sc7/2-6-2_poster.jpg",
+   "srt": "media/mv/sc7/2-6-2.srt",
+   "dur": 158.24,
    "captions": [
     [
      0.6,
@@ -428473,173 +428321,157 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     18.99,
+     19.3,
      "The SI unit of time is the second."
     ],
     [
-     21.16,
-     "We also use minutes and hours: one hour is 60 minutes,"
+     21.47,
+     "We also use minutes and hours: one hour is 60 minutes, and one minute is 60 seconds."
     ],
     [
-     24.6,
-     "and one minute is 60 seconds."
+     30.87,
+     "Over the centuries people have measured time in many ways, for example with sundials and hourglasses."
     ],
     [
-     27.1,
-     "Over the centuries people have measured time in many ways,"
-    ],
-    [
-     31.57,
-     "for example with sundials and hourglasses."
-    ],
-    [
-     34.94,
+     37.22,
      "Today clocks, watches and smartphones keep track of the time of day."
     ],
     [
-     40.76,
-     "To measure a time interval,"
+     45.55,
+     "To measure a time interval, such as how long an object takes to travel a distance, we use a stopwatch or a laboratory timer."
     ],
     [
-     43.22,
-     "such as how long an object takes to travel a distance,"
-    ],
-    [
-     46.69,
-     "we use a stopwatch or a laboratory timer."
-    ],
-    [
-     49.99,
+     57.66,
      "A partner holds a ruler and drops it without warning."
     ],
     [
-     53.97,
+     60.76,
      "You catch it as fast as you can."
     ],
     [
-     56.01,
+     62.63,
      "The shorter the distance it falls, the faster your reaction."
     ],
     [
-     60.5,
+     67.14,
      "Here are five trials from one student, in centimetres."
     ],
     [
-     65.46,
+     71.39,
      "Trial 3 is much longer than the others."
     ],
     [
-     68.69,
+     73.83,
      "It is an outlier."
     ],
     [
-     69.78,
+     74.89,
      "Perhaps the student was not looking."
     ],
     [
-     72.09,
+     78.14,
      "Pause and work out the mean of the other four trials."
     ],
     [
-     76.15,
+     85.83,
      "Now it is your turn to shine!"
     ],
     [
-     78.62,
+     87.53,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     83.35,
-     "Question 1: Convert 2.5 km into metres."
+     92.22,
+     "Question 1: Convert 2.5 kilometres into metres."
     ],
     [
-     87.19,
+     95.3,
      "Pause the video now."
     ],
     [
-     89.15,
-     "Answer: 2.5 × 1000 = 2500 m."
+     100.66,
+     "Answer: 2.5 times 1000 equals 2500 metres."
     ],
     [
-     93.36,
-     "Question 2: What is the bottom of the curved liquid surface called,"
+     105.93,
+     "Question 2: What is the bottom of the curved liquid surface called, and why do we read it at eye level?"
     ],
     [
-     98.41,
-     "and why do we read it at eye level?"
-    ],
-    [
-     100.65,
+     112.0,
      "Pause the video now."
     ],
     [
-     102.59,
-     "Answer: The meniscus – reading at eye level avoids a parallax error."
+     117.23,
+     "Answer: The meniscus, reading at eye level avoids a parallax error."
     ],
     [
-     108.34,
-     "Question 3: Water rises from 30 cm³ to 42 cm³ when a stone is added."
+     122.08,
+     "Question 3: Water rises from 30 cubic centimetres to 42 cubic centimetres when a stone is added."
     ],
     [
-     115.2,
+     128.34,
      "What is the stone's volume?"
     ],
     [
-     116.93,
+     130.1,
      "Pause the video now."
     ],
     [
-     118.87,
-     "Answer: 42 − 30 = 12 cm³."
+     135.41,
+     "Answer: 42 minus 30 equals 12 cubic centimetres."
     ],
     [
-     123.46,
+     140.13,
      "Question 4: Darts land close together but far from the target."
     ],
     [
-     128.18,
-     "Accurate or precise? Pause the video now."
+     143.85,
+     "Accurate or precise?"
     ],
     [
-     131.47,
+     145.05,
+     "Pause the video now."
+    ],
+    [
+     150.3,
      "Answer: Precise but not accurate."
     ]
    ],
    "times": {
-    "s7u02v6k1": 26.99,
-    "s7u02v6k2": 40.59,
-    "s7u02v6k3": 49.79,
-    "s7u02v6k4": 75.89,
-    "s7u02v6k5": 87.09,
-    "s7u02v6k6": 100.49,
-    "s7u02v6k7": 128.09
+    "s7u02v6k1": 29.37,
+    "s7u02v6k2": 44.05,
+    "s7u02v6k3": 55.31,
+    "s7u02v6k4": 83.48,
+    "s7u02v6k5": 99.16,
+    "s7u02v6k6": 115.73,
+    "s7u02v6k7": 148.8
    },
    "chapters": [
     [
-     18.99,
-     "Measuring time"
+     19.05,
+     "Time"
     ],
     [
-     49.99,
-     "Real data: how fast are your reactions?"
+     57.41,
+     "Real data: a reaction test"
     ],
     [
-     76.15,
-     "Quick quiz"
+     85.58,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s7u02v6k1": 18.991,
-    "s7u02v6k2": 18.991,
-    "s7u02v6k3": 18.991,
-    "s7u02v6k4": 49.991,
-    "s7u02v6k5": 76.151,
-    "s7u02v6k6": 76.151,
-    "s7u02v6k7": 76.151
+    "s7u02v6k1": 19.05,
+    "s7u02v6k2": 19.05,
+    "s7u02v6k3": 19.05,
+    "s7u02v6k4": 57.41,
+    "s7u02v6k5": 85.58,
+    "s7u02v6k6": 85.58,
+    "s7u02v6k7": 85.58
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "3.1": {
    "src": "media/mv/sc7/3-1.mp4?v=17656736",
