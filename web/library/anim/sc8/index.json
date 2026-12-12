@@ -558,5 +558,105 @@
   "name": "comet",
   "file": "sc8/comet.svg",
   "parts": "parts c1 c2 c3 (the comet at three points of its orbit, tail always away from the Sun)"
+ },
+ {
+  "name": "pfa_triangle",
+  "file": "sc8/pfa_triangle.svg",
+  "parts": "parts cf, cp, ca (a disc covering F, p or A)"
+ },
+ {
+  "name": "pushpin",
+  "file": "sc8/pushpin.svg",
+  "parts": "parts th (thumb force arrow), lh (label: large area, low pressure), lp (label: small area, high pressure)"
+ },
+ {
+  "name": "press_tiles",
+  "file": "sc8/press_tiles.svg",
+  "parts": "parts k1 (knife: thin edge, high pressure), k2 (skis: large area, low pressure)"
+ },
+ {
+  "name": "brick_clay",
+  "file": "sc8/brick_clay.svg",
+  "parts": "parts b1 (brick lying flat), b2 (brick on its end): SINK with SINK_S / SINK_D; d1, d2 (dents)"
+ },
+ {
+  "name": "bottle_jets",
+  "file": "sc8/bottle_jets.svg",
+  "parts": "parts j1 j2 j3 (water jets from the top, middle and bottom holes: SHOW)"
+ },
+ {
+  "name": "depth_graph",
+  "file": "sc8/depth_graph.svg",
+  "parts": "parts ln (straight line through zero: DRAW), p10 (100 kN/m² at 10 m)"
+ },
+ {
+  "name": "gas_boxes",
+  "file": "sc8/gas_boxes.svg",
+  "parts": "parts g1 (a box of gas), g2 (more particles), g3 (heated: faster), g4 (squeezed: smaller box), each with its label"
+ },
+ {
+  "name": "mountain_air",
+  "file": "sc8/mountain_air.svg",
+  "parts": "parts lt (low pressure at the top), lb (high pressure at sea level)"
+ },
+ {
+  "name": "states3",
+  "file": "sc8/states3.svg",
+  "parts": "parts s1 (solid), s2 (liquid), s3 (gas), each with its label"
+ },
+ {
+  "name": "diffuse_beakers",
+  "file": "sc8/diffuse_beakers.svg",
+  "parts": "parts c0, h0 (the first drop in cold / hot water), c1, h1 (after a minute), c5, h5 (after five minutes: SHOW)"
+ },
+ {
+  "name": "perfume_room",
+  "file": "sc8/perfume_room.svg",
+  "parts": "parts p0 (perfume close to the bottle), p1 (spread through the room: SHOW)"
+ },
+ {
+  "name": "em_spectrum",
+  "file": "sc8/em_spectrum.svg",
+  "parts": "parts vis (the visible band, red to violet), lv (label)"
+ },
+ {
+  "name": "beams3",
+  "file": "sc8/beams3.svg",
+  "parts": "parts b1 (parallel), b2 (diverging), b3 (converging to a focus), each with its label"
+ },
+ {
+  "name": "cards_line",
+  "file": "sc8/cards_line.svg",
+  "parts": "parts ray (the straight ray through three holes: DRAW), c1 (middle card: MOVE_UP), stop (short ray ending at the moved card)"
+ },
+ {
+  "name": "materials3",
+  "file": "sc8/materials3.svg",
+  "parts": "parts m1 (transparent: beam goes on), m2 (translucent: faint beam), m3 (opaque: no beam), with labels"
+ },
+ {
+  "name": "specular_diffuse",
+  "file": "sc8/specular_diffuse.svg",
+  "parts": "parts sp (smooth mirror: rays leave together), df (rough surface: rays scatter)"
+ },
+ {
+  "name": "mirror_image",
+  "file": "sc8/mirror_image.svg",
+  "parts": "parts img (the virtual image behind the mirror, dashed), d1, d2 (equal distances), lab"
+ },
+ {
+  "name": "reflect_data",
+  "file": "sc8/reflect_data.svg",
+  "parts": "parts pts (the three results), ln (angle of reflection = angle of incidence: DRAW)"
+ },
+ {
+  "name": "cup_coin",
+  "file": "sc8/cup_coin.svg",
+  "parts": "parts water (SHOW), r1 (straight ray blocked by the rim), r2 (ray bending at the surface into the eye), seen (where the coin seems to be)"
+ },
+ {
+  "name": "raindrop",
+  "file": "sc8/raindrop.svg",
+  "parts": "parts r_in (sunlight refracted in), r_back (reflected off the back), r_out (refracted out as colours)"
  }
 ]

@@ -1302,7 +1302,7 @@ def speeds():
 
 def speed_triangle():
     """parts cd, cs, ct (a hand covering d, s or t)"""
-    out = (f'<path d="M200 30L360 300H40Z" fill="#FFF3D6" {SW}/><path d="M80 190H320M200 190V300" {SW}/>'
+    out = (f'<path d="M200 30L360 300H40Z" fill="#FFF3D6" {SW}/><path d="M80 190H320M200 190V242M200 284V300" {SW}/>'
            f'{label(200, 160, "d", size=56)}{label(120, 270, "s", size=56)}{label(280, 270, "t", size=56)}{label(200, 272, "×", size=40, fill=GREY)}')
     cover = lambda p, x, y: f'<g data-p="{p}"><circle cx="{x}" cy="{y}" r="44" fill="{YEL}" opacity=".92" {SW3}/></g>'
     return svg(400, 320, out + cover("cd", 200, 142) + cover("cs", 120, 252) + cover("ct", 280, 252))
@@ -1720,3 +1720,217 @@ def comet():
 
 LIBRARY.update({"climate_graph": climate_graph, "torches": torches, "sun_rays": sun_rays, "co2_curve": co2_curve, "jars_lamp": jars_lamp, "greenhouse": greenhouse,
                 "galaxy": galaxy, "galaxy_shapes": galaxy_shapes, "balloon": balloon, "solar_system": solar_system, "orbit_bars": orbit_bars, "comet": comet})
+
+
+# ================================================================ Unit 9: pressure and diffusion
+def _dots(x0, y0, w, h, n, r=7, c=BLUE, seed=1):
+    import random
+    g = random.Random(seed)
+    return "".join(f'<circle cx="{x0 + g.uniform(r, w - r):.0f}" cy="{y0 + g.uniform(r, h - r):.0f}" r="{r}" fill="{c}"/>' for _ in range(n))
+
+
+def pfa_triangle():
+    """parts cf, cp, ca (a disc covering F, p or A)"""
+    out = (f'<path d="M200 30L360 300H40Z" fill="#E6F0FF" {SW}/><path d="M80 190H320M200 190V242M200 284V300" {SW}/>'
+           f'{label(200, 160, "F", size=56)}{label(120, 270, "p", size=56)}{label(280, 270, "A", size=56)}{label(200, 272, "×", size=40, fill=GREY)}')
+    cover = lambda p, x, y: f'<g data-p="{p}"><circle cx="{x}" cy="{y}" r="44" fill="{YEL}" opacity=".92" {SW3}/></g>'
+    return svg(400, 320, out + cover("cf", 200, 142) + cover("cp", 120, 252) + cover("ca", 280, 252))
+
+
+def pushpin():
+    """parts th (thumb force arrow), lh (label: large area, low pressure), lp (label: small area, high pressure)"""
+    out = (f'<rect x="20" y="240" width="600" height="60" fill="#E7B46A" {SW3}/>'
+           f'<rect x="220" y="90" width="200" height="22" rx="8" fill="{RED}" {SW3}/><path d="M300 112H340L326 160H314Z" fill="{RED}" {SW3}/>'
+           f'<path d="M320 160V238" stroke="{GREY}" stroke-width="6"/><path d="M314 238L320 252L326 238Z" fill="{GREY}"/>'
+           f'<g data-p="th"><path d="M320 20V80" stroke="{BLUE}" stroke-width="8"/><path d="M306 66L320 88L334 66Z" fill="{BLUE}"/></g>'
+           f'<g data-p="lh">{label(440, 108, "large area: low pressure", size=19, fill=BLUE, anchor="start")}</g>'
+           f'<g data-p="lp">{label(340, 230, "tiny point: high pressure", size=19, fill=RED, anchor="start")}</g>')
+    return svg(760, 310, out)
+
+
+def press_tiles():
+    """parts k1 (knife: thin edge, high pressure), k2 (skis: large area, low pressure)"""
+    knife = (f'<path d="M40 110H200L240 90V130H40Z" fill="#C9CFD8" {SW3}/><rect x="200" y="96" width="70" height="28" rx="6" fill="{BROWN}" {SW3}/>'
+             f'<path d="M40 130H240" stroke="{RED}" stroke-width="5"/>{label(150, 180, "thin edge: high pressure", size=19, fill=RED)}')
+    ski = (f'<circle cx="150" cy="40" r="14" fill="#F2C9A0" {SW3}/><path d="M150 54V96M150 66L120 84M150 66L180 84M150 96L130 128M150 96L170 128" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
+           f'<path d="M30 134H280Q290 134 290 124" fill="none" stroke="{BLUE}" stroke-width="8"/>{label(150, 180, "large area: low pressure", size=19, fill=BLUE)}')
+    return svg(640, 200, f'<g data-p="k1">{knife}</g><g data-p="k2"><g transform="translate(320 0)">{ski}</g></g>')
+
+
+def brick_clay():
+    """parts b1 (brick lying flat), b2 (brick on its end): SINK with SINK_S / SINK_D; d1, d2 (dents)"""
+    out = (f'<rect x="20" y="230" width="600" height="110" fill="#B9D7A6" {SW3}/>{label(320, 320, "soft modelling clay", size=18)}'
+           f'<g data-p="b1"><rect x="60" y="180" width="200" height="50" fill="#C8553D" {SW3}/></g>'
+           f'<g data-p="b2"><rect x="420" y="80" width="60" height="150" fill="#C8553D" {SW3}/></g>')
+    return svg(640, 350, out)
+
+
+SINK_S = [{"transform": "translateY(0)"}, {"transform": "translateY(6px)"}]
+SINK_D = [{"transform": "translateY(0)"}, {"transform": "translateY(44px)"}]
+
+
+def bottle_jets():
+    """parts j1 j2 j3 (water jets from the top, middle and bottom holes: SHOW)"""
+    out = f'<rect x="80" y="40" width="140" height="300" rx="20" fill="#DFF3FF" {SW3}/><rect x="80" y="70" width="140" height="270" fill="#9DC3F2" opacity=".7"/>'
+    for i, (y, L) in enumerate(((140, 90), (210, 170), (280, 260)), 1):
+        out += (f'<circle cx="220" cy="{y}" r="6" fill="{INK}"/><g data-p="j{i}"><path d="M222 {y}Q{222 + L * 0.6} {y} {222 + L} 345" fill="none" stroke="{BLUE}" stroke-width="7" stroke-linecap="round"/></g>')
+    out += f'<path d="M20 345H620" stroke="{BROWN}" stroke-width="6"/>'
+    return svg(640, 360, out)
+
+
+def depth_graph():
+    """parts ln (straight line through zero: DRAW), p10 (100 kN/m² at 10 m)"""
+    return dtg(30, 300, 5, 50, "depth (m)", "extra pressure (kN/m²)", [("ln", [(0, 0), (30, 300)], BLUE)], marks=[("p10", 10, 100, "100")])
+
+
+def gas_boxes():
+    """parts g1 (a box of gas), g2 (more particles), g3 (heated: faster), g4 (squeezed: smaller box), each with its label"""
+    def box(x, w, n, hot, name, p, seed):
+        arr = "".join(f'<path d="M{x + 30 + k * 34} {150 + (k % 3) * 30}l{18 if hot else 9} -{12 if hot else 6}" stroke="{RED if hot else GREY}" stroke-width="3"/>' for k in range(int(w / 40)))
+        return (f'<g data-p="{p}"><rect x="{x}" y="60" width="{w}" height="200" fill="#fff" {SW3}/>{_dots(x, 60, w, 200, n, seed=seed)}'
+                + (arr if hot else "") + f'{label(x + w / 2, 300, name, size=18)}</g>')
+    return svg(860, 320, box(20, 180, 8, False, "a gas", "g1", 1) + box(230, 180, 16, False, "more particles", "g2", 2)
+               + box(440, 180, 8, True, "heated", "g3", 3) + box(670, 110, 8, False, "squeezed", "g4", 4))
+
+
+def mountain_air():
+    """parts lt (low pressure at the top), lb (high pressure at sea level)"""
+    import random
+    g = random.Random(7)
+    pts = "".join(f'<circle cx="{g.uniform(20, 620):.0f}" cy="{y:.0f}" r="5" fill="{BLUE}" opacity=".7"/>' for y in [g.triangular(20, 300, 300) for _ in range(90)])
+    out = pts + f'<path d="M80 330L330 70L560 330Z" fill="#A7A29A" {SW3}/><path d="M290 112L330 70L372 114L350 104L330 120L310 104Z" fill="#fff"/><path d="M20 330H620" {SW3}/>'
+    out += f'<g data-p="lt">{label(380, 36, "high up: low pressure", size=19, fill=BLUE, anchor="start")}</g><g data-p="lb">{label(20, 360, "sea level: high pressure", size=19, fill=RED, anchor="start")}</g>'
+    return svg(640, 370, out)
+
+
+def states3():
+    """parts s1 (solid), s2 (liquid), s3 (gas), each with its label"""
+    solid = "".join(f'<circle cx="{50 + c * 26}" cy="{110 + r * 26}" r="11" fill="{BLUE}" {SW3}/>' for r in range(5) for c in range(5))
+    liquid = "".join(f'<circle cx="{40 + c * 27 + (r % 2) * 8}" cy="{140 + r * 25}" r="11" fill="{BLUE}" {SW3}/>' for r in range(4) for c in range(5))
+    gas = _dots(20, 70, 160, 200, 7, r=11, seed=5)
+    out = ""
+    for i, (b, n) in enumerate(((solid, "solid"), (liquid, "liquid"), (gas, "gas"))):
+        out += f'<g data-p="s{i + 1}"><g transform="translate({i * 220} 0)"><rect x="20" y="70" width="160" height="200" fill="#fff" {SW3}/>{b}{label(100, 305, n, size=20)}</g></g>'
+    return svg(660, 320, out)
+
+
+def diffuse_beakers():
+    """parts c0, h0 (the first drop in cold / hot water), c1, h1 (after a minute), c5, h5 (after five minutes: SHOW)"""
+    def bk(x, name):
+        return f'<path d="M{x} 60V300H{x + 220}V60" fill="#EEF7FF" {SW3}/>{label(x + 110, 340, name, size=19)}'
+    blob = lambda p, x, r, o: f'<g data-p="{p}"><circle cx="{x}" cy="190" r="{r}" fill="#7B3FA0" opacity="{o}"/></g>'
+    out = (bk(40, "cold water") + bk(380, "hot water") + blob("c0", 150, 12, 0.9) + blob("h0", 490, 12, 0.9) + blob("c1", 150, 38, 0.5) + blob("h1", 490, 60, 0.4)
+           + blob("c5", 150, 60, 0.45) + f'<g data-p="h5"><rect x="382" y="62" width="216" height="236" fill="#7B3FA0" opacity=".3"/></g>')
+    return svg(640, 360, out)
+
+
+def perfume_room():
+    """parts p0 (perfume close to the bottle), p1 (spread through the room: SHOW)"""
+    out = (f'<rect x="20" y="20" width="600" height="320" fill="#FFFDF6" {SW3}/><rect x="40" y="260" width="34" height="60" rx="6" fill="#F2A6C8" {SW3}/><rect x="48" y="246" width="18" height="16" fill="{GREY}"/>'
+           f'<g data-p="p0">{_dots(70, 190, 130, 110, 22, r=6, c="#C2185B", seed=9)}</g><g data-p="p1">{_dots(40, 40, 560, 280, 22, r=6, c="#C2185B", seed=10)}</g>')
+    return svg(640, 360, out)
+
+
+LIBRARY.update({"pfa_triangle": pfa_triangle, "pushpin": pushpin, "press_tiles": press_tiles, "brick_clay": brick_clay, "bottle_jets": bottle_jets, "depth_graph": depth_graph,
+                "gas_boxes": gas_boxes, "mountain_air": mountain_air, "states3": states3, "diffuse_beakers": diffuse_beakers, "perfume_room": perfume_room})
+
+
+# ================================================================ Unit 10: light
+def _candle(x, y):
+    return (f'<rect x="{x - 12}" y="{y}" width="24" height="70" fill="#F7F1E3" {SW3}/><path d="M{x} {y - 6}V{y}" stroke="{INK}" stroke-width="3"/>'
+            f'<path d="M{x} {y - 38}C{x + 12} {y - 22} {x + 10} {y - 8} {x} {y - 6}C{x - 10} {y - 8} {x - 12} {y - 22} {x} {y - 38}Z" fill="{ORANGE}" {SW3}/>')
+
+
+def _eye(x, y):
+    return (f'<path d="M{x - 34} {y}Q{x} {y - 26} {x + 34} {y}Q{x} {y + 26} {x - 34} {y}Z" fill="#fff" {SW3}/><circle cx="{x}" cy="{y}" r="11" fill="#5B8DEF" {SW3}/><circle cx="{x}" cy="{y}" r="4" fill="{INK}"/>')
+
+
+def em_spectrum():
+    """parts vis (the visible band, red to violet), lv (label)"""
+    names = ("radio", "microwave", "infrared", "", "ultraviolet", "X-ray", "gamma")
+    out = "".join(f'<rect x="{20 + i * 88}" y="80" width="88" height="70" fill="{c}" {SW3}/>{label(64 + i * 88, 190, n, size=16)}'
+                  for i, (n, c) in enumerate(zip(names, ("#C9D6EA", "#B9C9E6", "#E9B9B0", "#fff", "#D7C6F0", "#C8C8D8", "#BDBDCB"))))
+    out += "<g data-p=\"vis\">" + "".join(f'<rect x="{284 + k * 12.6:.1f}" y="80" width="12.6" height="70" fill="{c}"/>' for k, c in enumerate(("#E53935", "#FB8C00", "#FDD835", "#43A047", "#1E88E5", "#3949AB", "#8E24AA"))) + "</g>"
+    out += f'<g data-p="lv">{label(328, 60, "visible light", size=18)}</g>{label(20, 240, "low frequency", size=16, anchor="start", fill=GREY)}{label(636, 240, "high frequency", size=16, anchor="end", fill=GREY)}'
+    return svg(660, 260, out)
+
+
+def beams3():
+    """parts b1 (parallel), b2 (diverging), b3 (converging to a focus), each with its label"""
+    rays = lambda pts: "".join(f'<path d="M{a} {b}L{c} {d}" stroke="{YEL}" stroke-width="5" stroke-linecap="round"/>' for a, b, c, d in pts)
+    b1 = rays([(30, 60 + k * 30, 180, 60 + k * 30) for k in range(4)]) + label(105, 210, "parallel", size=18)
+    b2 = rays([(250, 105, 400, 40 + k * 44) for k in range(4)]) + f'<circle cx="250" cy="105" r="10" fill="{ORANGE}"/>' + label(325, 210, "diverging", size=18)
+    b3 = rays([(470, 50 + k * 36, 600, 105) for k in range(4)]) + f'<circle cx="600" cy="105" r="7" fill="{RED}"/>{label(600, 140, "focus", size=15, fill=RED)}' + label(545, 210, "converging", size=18)
+    return svg(640, 230, f'<g data-p="b1">{b1}</g><g data-p="b2">{b2}</g><g data-p="b3">{b3}</g>')
+
+
+def cards_line():
+    """parts ray (the straight ray through three holes: DRAW), c1 (middle card: MOVE_UP), stop (short ray ending at the moved card)"""
+    card = lambda x, p=None: (f'<g data-p="{p}">' if p else "<g>") + f'<rect x="{x}" y="60" width="14" height="180" fill="#E7D9B8" {SW3}/><rect x="{x}" y="142" width="14" height="16" fill="#FFFDF6"/></g>'
+    out = (_candle(60, 140) + card(220) + card(360, "c1") + card(500) + _eye(640, 150)
+           + f'<path data-p="ray" d="M72 150H600" stroke="{YEL}" stroke-width="5" fill="none"/><path data-p="stop" d="M72 150H358" stroke="{YEL}" stroke-width="5" fill="none"/>')
+    return svg(700, 280, out)
+
+
+MOVE_UP = [{"transform": "translateY(0)"}, {"transform": "translateY(-60px)"}]
+
+
+def materials3():
+    """parts m1 (transparent: beam goes on), m2 (translucent: faint beam), m3 (opaque: no beam), with labels"""
+    def one(x, fill, o, name, p):
+        beam = f'<path d="M{x + 100} 120H{x + 190}" stroke="{YEL}" stroke-width="10" opacity="{o}"/>' if o else ""
+        return (f'<g data-p="{p}"><path d="M{x} 120H{x + 78}" stroke="{YEL}" stroke-width="10"/><rect x="{x + 78}" y="60" width="22" height="120" fill="{fill}" {SW3}/>{beam}'
+                f'{label(x + 90, 220, name, size=18)}</g>')
+    return svg(660, 240, one(10, "#DFF3FF", 1, "transparent", "m1") + one(230, "#EDEDED", 0.35, "translucent", "m2") + one(450, BROWN, 0, "opaque", "m3"))
+
+
+def specular_diffuse():
+    """parts sp (smooth mirror: rays leave together), df (rough surface: rays scatter)"""
+    sp = (f'<path d="M30 220H290" stroke="#9AA7B8" stroke-width="10"/>' + "".join(f'<path d="M{50 + k * 30} 90L{110 + k * 30} 214L{170 + k * 30} 90" fill="none" stroke="{YEL}" stroke-width="4"/>' for k in range(3))
+          + label(160, 260, "smooth: specular", size=18))
+    df = (f'<path d="M350 220l20 -10l20 12l20 -14l20 10l20 -8l20 12l20 -10l20 8l20 -10l20 12l20 -6" fill="none" stroke="{BROWN}" stroke-width="6"/>'
+          + "".join(f'<path d="M{370 + k * 50} 90L{410 + k * 50} 214L{a} {b}" fill="none" stroke="{YEL}" stroke-width="4"/>' for k, (a, b) in enumerate(((360, 120), (520, 80), (590, 150))))
+          + label(480, 260, "rough: diffuse", size=18))
+    return svg(640, 280, f'<g data-p="sp">{sp}</g><g data-p="df">{df}</g>')
+
+
+def mirror_image():
+    """parts img (the virtual image behind the mirror, dashed), d1, d2 (equal distances), lab"""
+    fig = lambda x, dash, f=1: (f'<g {"stroke-dasharray=\"6 5\"" if dash else ""}><circle cx="{x}" cy="90" r="18" fill="{"none" if dash else "#F2C9A0"}" stroke="{GREY if dash else INK}" stroke-width="3"/>'
+                           f'<path d="M{x} 108V180M{x} 128L{x - 26 * f} 156M{x} 128L{x + 26 * f} 112M{x} 180L{x - 18} 230M{x} 180L{x + 18} 230" fill="none" stroke="{GREY if dash else INK}" stroke-width="5" stroke-linecap="round"/></g>')
+    out = (f'<rect x="316" y="30" width="12" height="220" fill="#9DC3F2" {SW3}/>' + fig(160, False)
+           + f'<g data-p="img">{fig(484, True, -1)}</g>'
+           + f'<g data-p="d1"><path d="M160 262H316" stroke="{BLUE}" stroke-width="3"/>{label(238, 288, "2 m", size=18, fill=BLUE)}</g>'
+           + f'<g data-p="d2"><path d="M328 262H484" stroke="{BLUE}" stroke-width="3" stroke-dasharray="6 5"/>{label(406, 288, "2 m", size=18, fill=BLUE)}</g>'
+           + f'<g data-p="lab">{label(560, 70, "virtual image", size=18, fill=GREY, anchor="start")}</g>')
+    return svg(720, 300, out)
+
+
+def reflect_data():
+    """parts pts (the three results), ln (angle of reflection = angle of incidence: DRAW)"""
+    return dtg(40, 40, 10, 10, "angle of incidence (°)", "angle of reflection (°)", [("ln", [(0, 0), (40, 40)], GREY)],
+               marks=[("pts", 10, 10, ""), ("p2", 20, 21, ""), ("p3", 30, 29, "")])
+
+
+def cup_coin():
+    """parts water (SHOW), r1 (straight ray blocked by the rim), r2 (ray bending at the surface into the eye), seen (where the coin seems to be)"""
+    out = (f'<path d="M120 80L150 300H390L420 80" fill="none" {SW}/>'
+           f'<g data-p="water"><path d="M124 110L150 298H390L416 110Z" fill="#9DC3F2" opacity=".6"/></g>'
+           f'<ellipse cx="210" cy="292" rx="26" ry="7" fill="{YEL}" {SW3}/>' + _eye(560, 40)
+           + f'<path data-p="r1" d="M220 288L420 80" stroke="{YEL}" stroke-width="4" stroke-dasharray="8 6" fill="none"/>'
+           + f'<path data-p="r2" d="M214 288L300 110L527 46" stroke="{YEL}" stroke-width="5" fill="none"/>'
+           + f'<g data-p="seen"><ellipse cx="250" cy="230" rx="26" ry="7" fill="none" stroke="{GREY}" stroke-width="3" stroke-dasharray="5 4"/></g>')
+    return svg(640, 320, out)
+
+
+def raindrop():
+    """parts r_in (sunlight refracted in), r_back (reflected off the back), r_out (refracted out as colours)"""
+    out = (f'<circle cx="320" cy="170" r="130" fill="#DFF3FF" {SW3}/>'
+           f'<path data-p="r_in" d="M20 90L240 60L400 270" stroke="{YEL}" stroke-width="6" fill="none"/>'
+           f'<path data-p="r_back" d="M400 270L250 250" stroke="{YEL}" stroke-width="5" fill="none"/>'
+           + "<g data-p=\"r_out\">" + "".join(f'<path d="M250 250L{40 + k * 6} {330 + k * 10}" stroke="{c}" stroke-width="4"/>' for k, c in enumerate(("#E53935", "#FB8C00", "#FDD835", "#43A047", "#1E88E5", "#8E24AA"))) + "</g>")
+    return svg(640, 420, out)
+
+
+LIBRARY.update({"em_spectrum": em_spectrum, "beams3": beams3, "cards_line": cards_line, "materials3": materials3, "specular_diffuse": specular_diffuse,
+                "mirror_image": mirror_image, "reflect_data": reflect_data, "cup_coin": cup_coin, "raindrop": raindrop})

@@ -1,0 +1,131 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,620
+Stage 8 Science.
+
+3
+00:00:02,670 --> 00:00:04,620
+Lesson 8.2: Distance–time graphs.
+
+4
+00:00:04,670 --> 00:00:09,300
+In this lesson, you will learn to interpret and draw distance to time graphs.
+
+5
+00:00:09,350 --> 00:00:19,900
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:19,950 --> 00:00:22,680
+A distance, time graph shows how an object moves.
+
+7
+00:00:22,730 --> 00:00:30,750
+Time goes along the horizontal axis, and distance up the vertical axis.
+
+8
+00:00:30,800 --> 00:00:36,610
+A flat, horizontal line means the object isn't moving: its distance stays the same.
+
+9
+00:00:36,660 --> 00:00:43,490
+A straight line sloping upwards means a constant speed: the same distance is covered every second.
+
+10
+00:00:43,540 --> 00:00:45,950
+A curved line means the speed is changing.
+
+11
+00:00:46,000 --> 00:00:48,640
+If it gets steeper, the object is speeding up.
+
+12
+00:00:48,690 --> 00:01:02,790
+The steeper the line, the faster the object is moving.
+
+13
+00:01:02,840 --> 00:01:05,040
+Let's plot Lee's run.
+
+14
+00:01:05,090 --> 00:01:11,790
+First, he runs 8 kilometres in 1 hour at a constant speed: a straight line sloping upwards, from A to B.
+
+15
+00:01:11,840 --> 00:01:13,590
+Then he rests for half an hour.
+
+16
+00:01:13,640 --> 00:01:18,490
+His distance doesn't change, so the line from B to C is horizontal.
+
+17
+00:01:18,540 --> 00:01:21,850
+Finally, he runs another 8 kilometres, taking 1.5 hours.
+
+18
+00:01:21,900 --> 00:01:30,250
+The line from C to D slopes upwards again, but it's less steep than A to B, because he's running more slowly.
+
+19
+00:01:30,300 --> 00:01:31,610
+Graphs help us compare.
+
+20
+00:01:31,660 --> 00:01:34,810
+A cheetah and a man start running from the same place.
+
+21
+00:01:34,860 --> 00:01:39,370
+The cheetah's line is very steep at first: it's much faster.
+
+22
+00:01:39,420 --> 00:01:42,430
+But after about 20 seconds, its line goes flat.
+
+23
+00:01:42,480 --> 00:01:46,170
+The cheetah has stopped, after 400 metres.
+
+24
+00:01:46,220 --> 00:01:49,880
+The man's line is less steep, but it keeps rising steadily.
+
+25
+00:01:49,930 --> 00:01:53,350
+He can't match the cheetah's speed, but he keeps going.
+
+26
+00:01:53,400 --> 00:02:00,010
+Where the two lines cross, the man overtakes the cheetah, and he carries on to 800 metres.
+
+27
+00:02:00,060 --> 00:02:04,630
+Fast isn't everything: endurance matters too!
+
+28
+00:02:04,680 --> 00:02:06,300
+A cyclist rides to school.
+
+29
+00:02:06,350 --> 00:02:10,650
+Her distance from home is recorded every 20 seconds.
+
+30
+00:02:10,700 --> 00:02:18,520
+For the first 40 seconds the line is straight and steep: she covers 100 metres every 20 seconds.
+
+31
+00:02:18,570 --> 00:02:23,990
+From 40 to 60 seconds the line is flat while she waits at traffic lights.
+
+32
+00:02:24,040 --> 00:02:27,940
+Then she rides on, but the line is less steep.
+
+33
+00:02:27,990 --> 00:02:50,030
+Pause and decide: what was her speed in the first 40 seconds, and was she faster or slower after the traffic lights?

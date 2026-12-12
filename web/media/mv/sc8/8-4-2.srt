@@ -1,0 +1,199 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 8 Science.
+
+3
+00:00:02,650 --> 00:00:04,900
+Lesson 8.4: Turning effect of a force.
+
+4
+00:00:04,950 --> 00:00:12,140
+In this lesson, you will learn to calculate moments (moment equals force times distance) and identify levers and pivots.
+
+5
+00:00:12,190 --> 00:00:22,680
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,730 --> 00:00:31,900
+Opening a jar, pressing a light switch, cutting with scissors, lifting a wheelbarrow: each uses the turning effect of a force, called a moment.
+
+7
+00:00:31,950 --> 00:00:38,100
+A moment makes an object rotate around a pivot point, called the fulcrum.
+
+8
+00:00:38,150 --> 00:00:39,830
+A door turns about its hinges.
+
+9
+00:00:39,880 --> 00:00:43,350
+Push near the edge, far from the hinges, and it opens easily.
+
+10
+00:00:43,400 --> 00:00:46,710
+Push near the hinges, and it's very hard!
+
+11
+00:00:46,760 --> 00:01:00,200
+The moment depends on the size of the force and its distance from the fulcrum: moment equals force times distance, M equals F times d, measured in newton metres.
+
+12
+00:01:00,250 --> 00:01:05,380
+A motorist pushes on a wheel wrench with 70 newtons, 0.4 metres from the nut.
+
+13
+00:01:05,430 --> 00:01:09,010
+The moment is 70 times 0.4, which is 28 newton metres.
+
+14
+00:01:09,060 --> 00:01:17,550
+That's why a long spanner makes nuts easier to loosen.
+
+15
+00:01:17,600 --> 00:01:19,640
+Like forces, moments have direction.
+
+16
+00:01:19,690 --> 00:01:27,570
+On a seesaw, the girl's weight turns it one way, anticlockwise, and the boy's weight turns it the other way, clockwise.
+
+17
+00:01:27,620 --> 00:01:32,010
+A seesaw is a lever: a simple machine that turns around a fulcrum.
+
+18
+00:01:32,060 --> 00:01:35,970
+Scissors, wheelbarrows, staplers and pliers are levers too.
+
+19
+00:01:36,020 --> 00:01:39,800
+So are the bones and joints in our bodies.
+
+20
+00:01:39,850 --> 00:01:46,930
+Galileo found that a lever's balance depends on both the weights and their distances from the pivot.
+
+21
+00:01:46,980 --> 00:01:49,380
+A ruler balances on a pivot at its centre.
+
+22
+00:01:49,430 --> 00:01:53,520
+Two coins sit 10 centimetres to the left of the pivot.
+
+23
+00:01:53,570 --> 00:01:57,540
+Predict: where must one coin go on the right to balance the ruler?
+
+24
+00:01:57,590 --> 00:02:05,670
+Pause and decide.
+
+25
+00:02:05,720 --> 00:02:06,050
+Watch.
+
+26
+00:02:06,100 --> 00:02:09,700
+One coin placed 10 centimetres to the right is not enough.
+
+27
+00:02:09,750 --> 00:02:12,400
+The ruler tips to the left.
+
+28
+00:02:12,450 --> 00:02:18,350
+Moved to 20 centimetres from the pivot, the single coin balances the two coins.
+
+29
+00:02:18,400 --> 00:02:19,760
+Explain what you saw.
+
+30
+00:02:19,810 --> 00:02:31,270
+Two coins at 10 centimetres give the same turning effect as one coin at 20 centimetres, because force times distance is equal: 2 times 10 equals 1 times 20.
+
+31
+00:02:31,320 --> 00:02:35,920
+When the anticlockwise moment equals the clockwise moment, the ruler balances.
+
+32
+00:02:35,970 --> 00:02:37,880
+This is the principle of moments.
+
+33
+00:02:37,930 --> 00:02:51,210
+Pause and explain it in your own words.
+
+34
+00:02:51,260 --> 00:02:52,900
+Now it is your turn to shine!
+
+35
+00:02:52,950 --> 00:02:57,590
+Pause the video after each question and try to answer it first.
+
+36
+00:02:57,640 --> 00:03:01,450
+Question 1: A cyclist rides 600 metres in 120 seconds.
+
+37
+00:03:01,500 --> 00:03:03,300
+What is her average speed?
+
+38
+00:03:03,350 --> 00:03:08,730
+Pause the video now.
+
+39
+00:03:08,780 --> 00:03:11,600
+Answer: 5 metres per second.
+
+40
+00:03:11,650 --> 00:03:15,900
+Question 2: What does a horizontal line on a distance, time graph show?
+
+41
+00:03:15,950 --> 00:03:21,120
+Pause the video now.
+
+42
+00:03:21,170 --> 00:03:24,090
+Answer: The object is not moving.
+
+43
+00:03:24,140 --> 00:03:28,920
+Question 3: Forces of 20 newtons right and 8 newtons left act on a trolley.
+
+44
+00:03:28,970 --> 00:03:30,720
+What is the resultant force?
+
+45
+00:03:30,770 --> 00:03:36,000
+Pause the video now.
+
+46
+00:03:36,050 --> 00:03:39,180
+Answer: 12 newtons to the right.
+
+47
+00:03:39,230 --> 00:03:43,390
+Question 4: A force of 50 newtons acts 0.2 metres from a pivot.
+
+48
+00:03:43,440 --> 00:03:44,660
+What is the moment?
+
+49
+00:03:44,710 --> 00:03:49,990
+Pause the video now.
+
+50
+00:03:50,040 --> 00:03:57,510
+Answer: 10 Nm.

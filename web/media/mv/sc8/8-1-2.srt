@@ -1,0 +1,203 @@
+1
+00:00:00,600 --> 00:00:01,630
+Welcome to Camday.
+
+2
+00:00:01,680 --> 00:00:02,600
+Stage 8 Science.
+
+3
+00:00:02,650 --> 00:00:03,680
+Lesson 8.1: Speed.
+
+4
+00:00:03,730 --> 00:00:11,220
+In this lesson, you will learn to calculate speed, distance and time, find average speed and compare ways of measuring speed.
+
+5
+00:00:11,270 --> 00:00:21,740
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,790 --> 00:00:24,190
+Welcome to Unit 8: Forces and Motion.
+
+7
+00:00:24,240 --> 00:00:33,350
+Kicking a football, swinging a cricket bat, a rocket taking off, a car braking at the lights: every action involves forces.
+
+8
+00:00:33,400 --> 00:00:37,740
+Transport produces about one-fifth of the world's carbon dioxide emissions.
+
+9
+00:00:37,790 --> 00:00:44,270
+Understanding forces and motion can help us design more fuel-efficient vehicles.
+
+10
+00:00:44,320 --> 00:00:50,100
+Speed tells us how fast something is moving: the distance travelled in each unit of time.
+
+11
+00:00:50,150 --> 00:00:58,550
+People walk at about 1 metre per second, run at about 3, a car might go 15, a train 30, and a plane about 250 metres per second!
+
+12
+00:00:58,600 --> 00:01:02,390
+An object that isn't moving has zero speed.
+
+13
+00:01:02,440 --> 00:01:06,420
+To calculate speed, divide the distance travelled by the time taken.
+
+14
+00:01:06,470 --> 00:01:08,370
+The SI unit is metres per second.
+
+15
+00:01:08,420 --> 00:01:18,670
+For longer journeys, we often use kilometres per hour.
+
+16
+00:01:18,720 --> 00:01:19,640
+Let's try it.
+
+17
+00:01:19,690 --> 00:01:23,310
+An Olympic athlete runs 100 metres in 10 seconds.
+
+18
+00:01:23,360 --> 00:01:33,300
+Speed equals 100 metres divided by 10 seconds: 10 metres per second.
+
+19
+00:01:33,350 --> 00:01:35,890
+Speed matters everywhere in daily life.
+
+20
+00:01:35,940 --> 00:01:38,870
+Here are four places where people measure it.
+
+21
+00:01:38,920 --> 00:01:47,430
+Walking to school, most people move at about 1.4 metres every second, so one kilometre takes about twelve minutes.
+
+22
+00:01:47,480 --> 00:01:49,590
+Near schools, speed limits are lower.
+
+23
+00:01:49,640 --> 00:01:55,440
+A slower car travels less distance while the driver reacts, so it can stop in time.
+
+24
+00:01:55,490 --> 00:01:59,200
+On sports day, a 100 metre race can be timed electronically.
+
+25
+00:01:59,250 --> 00:02:03,660
+Speed is the distance divided by the time on the clock.
+
+26
+00:02:03,710 --> 00:02:10,250
+Airline pilots work out how long a flight takes by dividing the distance by the average speed of the plane.
+
+27
+00:02:10,300 --> 00:02:14,940
+In every example, speed is the distance travelled divided by the time taken.
+
+28
+00:02:14,990 --> 00:02:20,120
+Pause and think of one more place where speed matters.
+
+29
+00:02:20,170 --> 00:02:23,190
+We can rearrange the speed equation using a speed triangle.
+
+30
+00:02:23,240 --> 00:02:26,070
+Cover the quantity you want to find.
+
+31
+00:02:26,120 --> 00:02:31,830
+Distance equals speed times time, and time equals distance divided by speed.
+
+32
+00:02:31,880 --> 00:02:35,780
+A car travels 150 kilometres at 50 kilometres per hour.
+
+33
+00:02:35,830 --> 00:02:37,510
+How long is the journey?
+
+34
+00:02:37,560 --> 00:02:49,550
+Cover t: time equals 150 divided by 50, which is 3 hours.
+
+35
+00:02:49,600 --> 00:02:50,810
+Units really matter.
+
+36
+00:02:50,860 --> 00:02:58,810
+In 1999, NASA's Mars Climate Orbiter crashed because one team calculated thrust in imperial units, and another in metric units.
+
+37
+00:02:58,860 --> 00:03:04,180
+The spacecraft flew too close to Mars and was destroyed.
+
+38
+00:03:04,230 --> 00:03:07,300
+An athlete doesn't run at the same speed all race.
+
+39
+00:03:07,350 --> 00:03:14,650
+At the start, she accelerates: she covers more distance each second, 5 metres, then 6, then 7, then 8.
+
+40
+00:03:14,700 --> 00:03:20,160
+At the end, she decelerates: she covers less distance each second before stopping.
+
+41
+00:03:20,210 --> 00:03:24,220
+So we use average speed: total distance divided by total time.
+
+42
+00:03:24,270 --> 00:03:28,990
+In the first three seconds, she runs 5 plus 6 plus 7, which is 18 metres.
+
+43
+00:03:29,040 --> 00:03:38,930
+18 metres divided by 3 seconds gives an average speed of 6 metres per second.
+
+44
+00:03:38,980 --> 00:03:41,440
+How do police know if a driver is speeding?
+
+45
+00:03:41,490 --> 00:03:46,000
+A radar speed camera sends out radio waves, which bounce off a moving vehicle.
+
+46
+00:03:46,050 --> 00:03:50,970
+The camera uses the returning waves to work out the vehicle's speed.
+
+47
+00:03:51,020 --> 00:03:57,360
+A two-point camera system photographs a vehicle at two places a known distance apart and records the times.
+
+48
+00:03:57,410 --> 00:04:01,340
+Then it calculates the average speed between them.
+
+49
+00:04:01,390 --> 00:04:03,580
+In the lab, we can use timing gates.
+
+50
+00:04:03,630 --> 00:04:10,290
+A card on a toy car breaks an infrared beam, which starts and stops a timer very accurately.
+
+51
+00:04:10,340 --> 00:04:26,630
+Races are timed electronically to a thousandth of a second, much more accurately than a stopwatch, which depends on human reaction time.
