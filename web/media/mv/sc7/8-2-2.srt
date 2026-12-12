@@ -1,0 +1,83 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:04,380
+Lesson 8.2: What are alkalis?
+
+4
+00:00:04,430 --> 00:00:09,120
+In this lesson, you will learn to describe alkalis, their uses and properties.
+
+5
+00:00:09,170 --> 00:00:19,720
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:19,770 --> 00:00:22,310
+Alkalis are the chemical opposites of acids.
+
+7
+00:00:22,360 --> 00:00:31,170
+You use them every day: toothpaste, soap and some antacid tablets contain alkalis.
+
+8
+00:00:31,220 --> 00:00:43,830
+Strong alkalis clean tough dirt: ammonia solution is used in floor cleaners, and sodium hydroxide, also called caustic soda, is in oven cleaners.
+
+9
+00:00:43,880 --> 00:00:55,730
+Alkalis taste bitter and feel soapy, they conduct electricity, and strong alkalis are corrosive, so handle them with the same care as acids.
+
+10
+00:00:55,780 --> 00:01:05,380
+Alkalis turn red litmus blue, and they react with acids to make a salt and water.
+
+11
+00:01:05,430 --> 00:01:07,560
+Alkalis are all around your home.
+
+12
+00:01:07,610 --> 00:01:09,420
+Look at these four products.
+
+13
+00:01:09,470 --> 00:01:11,400
+Toothpaste is mildly alkaline.
+
+14
+00:01:11,450 --> 00:01:21,350
+It neutralises the acid that bacteria make in your mouth, which helps protect your teeth.
+
+15
+00:01:21,400 --> 00:01:22,340
+Soap is alkaline.
+
+16
+00:01:22,390 --> 00:01:27,450
+That is why it feels slippery, and it helps lift grease off your skin.
+
+17
+00:01:27,500 --> 00:01:30,740
+Oven cleaner contains sodium hydroxide, a strong alkali.
+
+18
+00:01:30,790 --> 00:01:38,780
+It breaks down burnt-on grease, but it is corrosive, so wear gloves.
+
+19
+00:01:38,830 --> 00:01:42,130
+Antacid tablets contain weak alkalis or carbonates.
+
+20
+00:01:42,180 --> 00:01:45,820
+They neutralise extra stomach acid and ease indigestion.
+
+21
+00:01:45,870 --> 00:02:00,070
+Pause and decide: which of these four products would turn red litmus paper blue?
