@@ -1,0 +1,399 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 7 Science.
+
+3
+00:00:02,650 --> 00:00:05,440
+Lesson 3.1: Cells: the building blocks of life.
+
+4
+00:00:05,490 --> 00:00:10,560
+In this lesson, you will learn to understand that living things are made up of cells.
+
+5
+00:00:10,610 --> 00:00:21,090
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,140 --> 00:00:22,650
+Welcome to Unit 3: Cells.
+
+7
+00:00:22,700 --> 00:00:25,830
+Have you ever wondered what you are really made of?
+
+8
+00:00:25,880 --> 00:00:35,360
+Today we will discover what cells are, what is inside them, how they do special jobs, and how they work together to build a living thing.
+
+9
+00:00:35,410 --> 00:00:36,520
+How big is a cell?
+
+10
+00:00:36,570 --> 00:00:40,070
+Let's compare some real things, from big to very small.
+
+11
+00:00:40,120 --> 00:00:44,070
+The point of a pin is about one and a half millimetres across.
+
+12
+00:00:44,120 --> 00:00:46,490
+You can easily see it.
+
+13
+00:00:46,540 --> 00:00:48,980
+A grain of salt is about 0.3 millimetres.
+
+14
+00:00:49,030 --> 00:00:52,230
+It is tiny, but you can still see it.
+
+15
+00:00:52,280 --> 00:00:54,920
+A human hair is about 0.1 millimetres wide.
+
+16
+00:00:54,970 --> 00:00:59,290
+This is close to the smallest thing your eyes can see.
+
+17
+00:00:59,340 --> 00:01:02,920
+One of your cheek cells is about 0.06 millimetres across.
+
+18
+00:01:02,970 --> 00:01:06,850
+That is too small to see without a microscope.
+
+19
+00:01:06,900 --> 00:01:11,940
+A red blood cell is even smaller: about 0.008 millimetres.
+
+20
+00:01:11,990 --> 00:01:15,750
+And a bacterium can be just 0.002 millimetres long.
+
+21
+00:01:15,800 --> 00:01:20,340
+Most cells are between 0.01 and 0.1 millimetres.
+
+22
+00:01:20,390 --> 00:01:25,060
+Predict: how many cheek cells, side by side, would be as wide as one grain of salt?
+
+23
+00:01:25,110 --> 00:01:31,210
+Pause and work it out.
+
+24
+00:01:31,260 --> 00:01:37,200
+Every living thing, from the smallest bacterium to the largest whale, is built from cells.
+
+25
+00:01:37,250 --> 00:01:38,670
+Think of a brick wall.
+
+26
+00:01:38,720 --> 00:01:42,270
+Each brick is a small part that builds the whole wall.
+
+27
+00:01:42,320 --> 00:01:49,070
+In the same way, your body is built from millions of tiny building blocks called cells.
+
+28
+00:01:49,120 --> 00:01:52,930
+All living things, called organisms, are made up of cells.
+
+29
+00:01:52,980 --> 00:01:55,720
+Plants and animals are made of many cells.
+
+30
+00:01:55,770 --> 00:01:57,920
+They are multicellular organisms.
+
+31
+00:01:57,970 --> 00:02:00,580
+We are multicellular too.
+
+32
+00:02:00,630 --> 00:02:03,000
+Some organisms are only one single cell.
+
+33
+00:02:03,050 --> 00:02:07,580
+They are unicellular organisms, such as bacteria and yeast.
+
+34
+00:02:07,630 --> 00:02:12,650
+Organisms so small that we need a microscope to see them are called microorganisms.
+
+35
+00:02:12,700 --> 00:02:19,460
+All unicellular organisms are microorganisms.
+
+36
+00:02:19,510 --> 00:02:22,110
+Unicellular organisms are all around us.
+
+37
+00:02:22,160 --> 00:02:24,290
+Here are three everyday examples.
+
+38
+00:02:24,340 --> 00:02:28,270
+When bread dough rises, millions of yeast cells are at work.
+
+39
+00:02:28,320 --> 00:02:31,660
+Each yeast cell is a whole organism.
+
+40
+00:02:31,710 --> 00:02:33,310
+Yoghurt is made by bacteria.
+
+41
+00:02:33,360 --> 00:02:38,260
+They change milk into yoghurt, and each bacterium is just one cell.
+
+42
+00:02:38,310 --> 00:02:41,170
+A single drop of pond water can contain an Amoeba.
+
+43
+00:02:41,220 --> 00:02:48,800
+It moves, feeds and grows, all inside one cell.
+
+44
+00:02:48,850 --> 00:02:51,510
+How did scientists find out about cells?
+
+45
+00:02:51,560 --> 00:02:54,820
+Our ideas developed step by step over many years.
+
+46
+00:02:54,870 --> 00:02:59,760
+Around 1021, the Muslim scholar Ibn al-Haytham explained how lenses work.
+
+47
+00:02:59,810 --> 00:03:02,720
+Microscopes depend on lenses.
+
+48
+00:03:02,770 --> 00:03:06,120
+Robert Hooke looked at cork through a compound microscope.
+
+49
+00:03:06,170 --> 00:03:11,230
+He saw tiny boxes that looked like small rooms, and called them cells.
+
+50
+00:03:11,280 --> 00:03:16,200
+Antonie van Leeuwenhoek made very good lenses that magnified about 200 times.
+
+51
+00:03:16,250 --> 00:03:19,840
+He was able to see unicellular organisms.
+
+52
+00:03:19,890 --> 00:03:28,730
+In 1839, Schleiden (who studied plants) and Schwann (who studied animals) shared their findings and developed cell theory.
+
+53
+00:03:28,780 --> 00:03:38,880
+About 15 years later, Rudolf Virchow added a new idea: all cells come from cells that already exist.
+
+54
+00:03:38,930 --> 00:03:41,560
+Cell theory has three main statements.
+
+55
+00:03:41,610 --> 00:03:46,500
+One: all living things are made up of one or more cells.
+
+56
+00:03:46,550 --> 00:03:49,860
+Two: cells are the basic units of life.
+
+57
+00:03:49,910 --> 00:03:56,430
+Three, added by Virchow: all cells come from pre-existing cells, cells that were already there.
+
+58
+00:03:56,480 --> 00:04:06,550
+This shows that scientific theories can change and grow when new discoveries are made.
+
+59
+00:04:06,600 --> 00:04:08,790
+We use a light microscope to see cells.
+
+60
+00:04:08,840 --> 00:04:11,340
+Let's learn its main parts.
+
+61
+00:04:11,390 --> 00:04:14,650
+The eyepiece is the lens we look through.
+
+62
+00:04:14,700 --> 00:04:19,250
+The objective lens is close to the specimen and magnifies it.
+
+63
+00:04:19,300 --> 00:04:21,340
+The specimen slide sits on the stage.
+
+64
+00:04:21,390 --> 00:04:24,200
+Stage clips hold the slide still.
+
+65
+00:04:24,250 --> 00:04:29,520
+We turn the coarse and fine adjustment wheels to get a sharp, clear image.
+
+66
+00:04:29,570 --> 00:04:36,600
+The light source shines light through the specimen, and the diaphragm controls how much light reaches it.
+
+67
+00:04:36,650 --> 00:04:40,230
+We carry the microscope by holding the arm and the base.
+
+68
+00:04:40,280 --> 00:04:41,850
+The base keeps it stable.
+
+69
+00:04:41,900 --> 00:04:48,670
+It is called a light microscope because light passes through the object we are looking at.
+
+70
+00:04:48,720 --> 00:04:52,390
+To look at cells, we first prepare a specimen slide.
+
+71
+00:04:52,440 --> 00:04:58,400
+Place a thin piece of the specimen, the object we want to observe, on a glass slide.
+
+72
+00:04:58,450 --> 00:05:01,330
+Add a tiny drop of liquid, such as water.
+
+73
+00:05:01,380 --> 00:05:05,980
+Carefully lower a thin coverslip over the specimen.
+
+74
+00:05:06,030 --> 00:05:09,040
+Then place the slide on the microscope stage.
+
+75
+00:05:09,090 --> 00:05:16,810
+Stay safe: never point a microscope mirror at the Sun, and handle coverslips carefully.
+
+76
+00:05:16,860 --> 00:05:22,930
+A student looks down a microscope at an onion slide, but sees only a dark, blurry circle.
+
+77
+00:05:22,980 --> 00:05:25,480
+Predict: which part should she change first?
+
+78
+00:05:25,530 --> 00:05:30,510
+Pause and choose.
+
+79
+00:05:30,560 --> 00:05:30,870
+Watch.
+
+80
+00:05:30,920 --> 00:05:32,300
+She opens the diaphragm.
+
+81
+00:05:32,350 --> 00:05:37,350
+More light passes through the specimen, and the view becomes bright.
+
+82
+00:05:37,400 --> 00:05:39,550
+The view is bright now, but blurry.
+
+83
+00:05:39,600 --> 00:05:43,940
+With the lowest-power lens, she slowly turns the coarse focusing knob.
+
+84
+00:05:43,990 --> 00:05:45,950
+The onion cells come into focus!
+
+85
+00:05:46,000 --> 00:05:52,610
+To see more detail she can change to a higher-power lens, and then use only the fine knob.
+
+86
+00:05:52,660 --> 00:05:59,380
+Explain what happened: the diaphragm controls how much light reaches the specimen, and focusing makes the image sharp.
+
+87
+00:05:59,430 --> 00:06:05,650
+If you still see nothing, check that the slide is over the hole in the stage.
+
+88
+00:06:05,700 --> 00:06:08,490
+Now let's use the microscope correctly.
+
+89
+00:06:08,540 --> 00:06:12,140
+Always start with the lowest-power objective lens.
+
+90
+00:06:12,190 --> 00:06:17,580
+Bring the image into focus using the coarse adjustment wheel.
+
+91
+00:06:17,630 --> 00:06:21,850
+When you change to a higher-power lens, use only the fine adjustment wheel.
+
+92
+00:06:21,900 --> 00:06:26,600
+The coarse wheel could push the lens into the slide and damage it.
+
+93
+00:06:26,650 --> 00:06:32,550
+Remember: cells look flat under the microscope, but they are really three-dimensional.
+
+94
+00:06:32,600 --> 00:06:39,880
+Total magnification equals magnification of the eyepiece lens times magnification of the objective lens.
+
+95
+00:06:39,930 --> 00:06:48,420
+Example: an eyepiece of times 10 and an objective lens of times 15 give a total magnification of times 150.
+
+96
+00:06:48,470 --> 00:06:51,960
+Try this: van Leeuwenhoek's lens magnified times 200.
+
+97
+00:06:52,010 --> 00:06:55,030
+How long would a 0.1 millimetre object appear?
+
+98
+00:06:55,080 --> 00:07:00,550
+Pause and work it out.
+
+99
+00:07:00,600 --> 00:07:04,290
+0.1 millimetres times 200 equals 20 millimetres.
+
+100
+00:07:04,340 --> 00:07:13,510
+The object would look 20 millimetres long.

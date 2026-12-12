@@ -428474,10 +428474,10 @@
    "oldvoice": true
   },
   "3.1": {
-   "src": "media/mv/sc7/3-1.mp4?v=17656736",
-   "poster": "media/mv/sc7/3-1_poster.jpg",
-   "srt": "media/mv/sc7/3-1.srt",
-   "dur": 447.1,
+   "src": "media/mv/sc7/3-1-2.mp4?v=16594762",
+   "poster": "media/mv/sc7/3-1-2_poster.jpg",
+   "srt": "media/mv/sc7/3-1-2.srt",
+   "dur": 433.56,
    "captions": [
     [
      0.6,
@@ -428496,531 +428496,443 @@
      "In this lesson, you will learn to understand that living things are made up of cells."
     ],
     [
-     10.62,
+     10.61,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     20.85,
+     21.14,
      "Welcome to Unit 3: Cells."
     ],
     [
-     23.04,
+     22.7,
      "Have you ever wondered what you are really made of?"
     ],
     [
-     26.95,
-     "Today we will discover what cells are, what is inside them,"
+     25.88,
+     "Today we will discover what cells are, what is inside them, how they do special jobs, and how they work together to build a living thing."
     ],
     [
-     31.15,
-     "how they do special jobs,"
-    ],
-    [
-     32.62,
-     "and how they work together to build a living thing."
-    ],
-    [
-     36.27,
+     35.41,
      "How big is a cell?"
     ],
     [
-     37.98,
+     36.57,
      "Let's compare some real things, from big to very small."
     ],
     [
-     42.06,
+     40.12,
      "The point of a pin is about one and a half millimetres across."
     ],
     [
-     46.61,
+     44.12,
      "You can easily see it."
     ],
     [
-     48.62,
+     46.54,
      "A grain of salt is about 0.3 millimetres."
     ],
     [
-     52.01,
+     49.03,
      "It is tiny, but you can still see it."
     ],
     [
-     55.04,
+     52.28,
      "A human hair is about 0.1 millimetres wide."
     ],
     [
-     58.6,
+     54.97,
      "This is close to the smallest thing your eyes can see."
     ],
     [
-     62.81,
+     59.34,
      "One of your cheek cells is about 0.06 millimetres across."
     ],
     [
-     67.34,
+     62.97,
      "That is too small to see without a microscope."
     ],
     [
-     71.05,
+     66.9,
      "A red blood cell is even smaller: about 0.008 millimetres."
     ],
     [
-     76.83,
+     71.99,
      "And a bacterium can be just 0.002 millimetres long."
     ],
     [
-     81.52,
+     75.8,
      "Most cells are between 0.01 and 0.1 millimetres."
     ],
     [
-     85.91,
-     "Predict: how many cheek cells, side by side,"
+     80.39,
+     "Predict: how many cheek cells, side by side, would be as wide as one grain of salt?"
     ],
     [
-     89.31,
-     "would be as wide as one grain of salt?"
-    ],
-    [
-     91.6,
+     85.11,
      "Pause and work it out."
     ],
     [
-     93.58,
-     "Every living thing – from the smallest bacterium to the largest whale –"
+     91.26,
+     "Every living thing, from the smallest bacterium to the largest whale, is built from cells."
     ],
     [
-     98.52,
-     "is built from cells."
-    ],
-    [
-     100.45,
+     97.25,
      "Think of a brick wall."
     ],
     [
-     102.55,
+     98.72,
      "Each brick is a small part that builds the whole wall."
     ],
     [
-     106.58,
-     "In the same way,"
+     102.32,
+     "In the same way, your body is built from millions of tiny building blocks called cells."
     ],
     [
-     108.3,
-     "your body is built from millions of tiny building blocks called cells."
+     109.12,
+     "All living things, called organisms, are made up of cells."
     ],
     [
-     113.29,
-     "All living things – called organisms – are made up of cells."
-    ],
-    [
-     118.21,
+     112.98,
      "Plants and animals are made of many cells."
     ],
     [
-     121.63,
+     115.77,
      "They are multicellular organisms."
     ],
     [
-     123.75,
+     117.97,
      "We are multicellular too."
     ],
     [
-     126.02,
+     120.63,
      "Some organisms are only one single cell."
     ],
     [
-     129.3,
+     123.05,
      "They are unicellular organisms, such as bacteria and yeast."
     ],
     [
-     133.69,
+     127.63,
      "Organisms so small that we need a microscope to see them are called microorganisms."
     ],
     [
-     139.69,
+     132.7,
      "All unicellular organisms are microorganisms."
     ],
     [
-     143.21,
+     139.51,
      "Unicellular organisms are all around us."
     ],
     [
-     146.46,
+     142.16,
      "Here are three everyday examples."
     ],
     [
-     149.3,
+     144.34,
      "When bread dough rises, millions of yeast cells are at work."
     ],
     [
-     153.75,
+     148.32,
      "Each yeast cell is a whole organism."
     ],
     [
-     156.64,
+     151.71,
      "Yoghurt is made by bacteria."
     ],
     [
-     159.11,
+     153.36,
      "They change milk into yoghurt, and each bacterium is just one cell."
     ],
     [
-     163.95,
+     158.31,
      "A single drop of pond water can contain an Amoeba."
     ],
     [
-     167.74,
+     161.22,
      "It moves, feeds and grows, all inside one cell."
     ],
     [
-     171.28,
+     168.85,
      "How did scientists find out about cells?"
     ],
     [
-     174.32,
+     171.56,
      "Our ideas developed step by step over many years."
     ],
     [
-     177.98,
+     174.87,
      "Around 1021, the Muslim scholar Ibn al-Haytham explained how lenses work."
     ],
     [
-     183.75,
+     179.81,
      "Microscopes depend on lenses."
     ],
     [
-     186.41,
+     182.77,
      "Robert Hooke looked at cork through a compound microscope."
     ],
     [
-     190.69,
+     186.17,
      "He saw tiny boxes that looked like small rooms, and called them cells."
     ],
     [
-     195.62,
+     191.28,
      "Antonie van Leeuwenhoek made very good lenses that magnified about 200 times."
     ],
     [
-     201.51,
+     196.25,
      "He was able to see unicellular organisms."
     ],
     [
-     204.92,
-     "In 1839, Schleiden (who studied plants) and Schwann (who"
+     199.89,
+     "In 1839, Schleiden (who studied plants) and Schwann (who studied animals) shared their findings and developed cell theory."
     ],
     [
-     209.44,
-     "studied animals) shared their findings and developed cell theory."
+     208.78,
+     "About 15 years later, Rudolf Virchow added a new idea: all cells come from cells that already exist."
     ],
     [
-     214.51,
-     "About 15 years later, Rudolf Virchow added a new idea:"
-    ],
-    [
-     218.72,
-     "all cells come from cells that already exist."
-    ],
-    [
-     222.3,
+     218.93,
      "Cell theory has three main statements."
     ],
     [
-     226.19,
+     221.61,
      "One: all living things are made up of one or more cells."
     ],
     [
-     231.1,
+     226.55,
      "Two: cells are the basic units of life."
     ],
     [
-     235.12,
-     "Three, added by Virchow: all cells come from pre-existing cells –"
+     229.91,
+     "Three, added by Virchow: all cells come from pre-existing cells, cells that were already there."
     ],
     [
-     239.85,
-     "cells that were already there."
-    ],
-    [
-     242.38,
+     236.48,
      "This shows that scientific theories can change and grow when new discoveries are made."
     ],
     [
-     249.28,
+     246.6,
      "We use a light microscope to see cells."
     ],
     [
-     252.3,
+     248.84,
      "Let's learn its main parts."
     ],
     [
-     254.63,
+     251.39,
      "The eyepiece is the lens we look through."
     ],
     [
-     258.63,
+     254.7,
      "The objective lens is close to the specimen and magnifies it."
     ],
     [
-     263.92,
+     259.3,
      "The specimen slide sits on the stage."
     ],
     [
-     266.9,
+     261.39,
      "Stage clips hold the slide still."
     ],
     [
-     269.55,
-     "We turn the coarse and fine adjustment wheels to get a sharp,"
+     264.25,
+     "We turn the coarse and fine adjustment wheels to get a sharp, clear image."
     ],
     [
-     274.14,
-     "clear image."
+     269.57,
+     "The light source shines light through the specimen, and the diaphragm controls how much light reaches it."
     ],
     [
-     275.57,
-     "The light source shines light through the specimen,"
-    ],
-    [
-     279.43,
-     "and the diaphragm controls how much light reaches it."
-    ],
-    [
-     283.36,
+     276.65,
      "We carry the microscope by holding the arm and the base."
     ],
     [
-     287.56,
+     280.28,
      "The base keeps it stable."
     ],
     [
-     289.75,
-     "It is called a light microscope because light"
+     281.9,
+     "It is called a light microscope because light passes through the object we are looking at."
     ],
     [
-     293.33,
-     "passes through the object we are looking at."
-    ],
-    [
-     296.77,
+     288.72,
      "To look at cells, we first prepare a specimen slide."
     ],
     [
-     301.38,
-     "Place a thin piece of the specimen –"
+     292.44,
+     "Place a thin piece of the specimen, the object we want to observe, on a glass slide."
     ],
     [
-     304.28,
-     "the object we want to observe – on a glass slide."
-    ],
-    [
-     307.9,
+     298.45,
      "Add a tiny drop of liquid, such as water."
     ],
     [
-     311.82,
+     301.38,
      "Carefully lower a thin coverslip over the specimen."
     ],
     [
-     316.61,
+     306.03,
      "Then place the slide on the microscope stage."
     ],
     [
-     321.02,
-     "Stay safe: never point a microscope mirror at the Sun,"
+     309.09,
+     "Stay safe: never point a microscope mirror at the Sun, and handle coverslips carefully."
     ],
     [
-     325.22,
-     "and handle coverslips carefully."
+     316.86,
+     "A student looks down a microscope at an onion slide, but sees only a dark, blurry circle."
     ],
     [
-     327.94,
-     "A student looks down a microscope at an onion slide,"
-    ],
-    [
-     331.7,
-     "but sees only a dark, blurry circle."
-    ],
-    [
-     333.89,
+     322.98,
      "Predict: which part should she change first?"
     ],
     [
-     336.57,
+     325.53,
      "Pause and choose."
     ],
     [
-     338.26,
-     "Watch. She opens the diaphragm."
+     330.56,
+     "Watch."
     ],
     [
-     340.92,
+     330.92,
+     "She opens the diaphragm."
+    ],
+    [
+     332.35,
      "More light passes through the specimen, and the view becomes bright."
     ],
     [
-     345.79,
+     337.4,
      "The view is bright now, but blurry."
     ],
     [
-     348.69,
+     339.6,
      "With the lowest-power lens, she slowly turns the coarse focusing knob."
     ],
     [
-     353.7,
+     343.99,
      "The onion cells come into focus!"
     ],
     [
-     356.37,
-     "To see more detail she can change to a higher-power lens,"
+     346.0,
+     "To see more detail she can change to a higher-power lens, and then use only the fine knob."
     ],
     [
-     359.82,
-     "and then use only the fine knob."
+     352.66,
+     "Explain what happened: the diaphragm controls how much light reaches the specimen, and focusing makes the image sharp."
     ],
     [
-     362.42,
-     "Explain what happened: the diaphragm controls how much light reaches the specimen,"
+     359.43,
+     "If you still see nothing, check that the slide is over the hole in the stage."
     ],
     [
-     368.04,
-     "and focusing makes the image sharp."
-    ],
-    [
-     370.12,
-     "If you still see nothing,"
-    ],
-    [
-     371.61,
-     "check that the slide is over the hole in the stage."
-    ],
-    [
-     375.3,
+     365.7,
      "Now let's use the microscope correctly."
     ],
     [
-     379.21,
+     368.54,
      "Always start with the lowest-power objective lens."
     ],
     [
-     383.79,
+     372.19,
      "Bring the image into focus using the coarse adjustment wheel."
     ],
     [
-     389.1,
+     377.63,
      "When you change to a higher-power lens, use only the fine adjustment wheel."
     ],
     [
-     394.26,
+     381.9,
      "The coarse wheel could push the lens into the slide and damage it."
     ],
     [
-     398.81,
+     386.65,
      "Remember: cells look flat under the microscope, but they are really three-dimensional."
     ],
     [
-     405.45,
-     "Total magnification = magnification of the eyepiece lens × magnification of the objective lens."
+     392.6,
+     "Total magnification equals magnification of the eyepiece lens times magnification of the objective lens."
     ],
     [
-     413.53,
-     "Example: an eyepiece of ×10 and an objective lens"
+     399.93,
+     "Example: an eyepiece of times 10 and an objective lens of times 15 give a total magnification of times 150."
     ],
     [
-     418.21,
-     "of ×15 give a total magnification of ×150."
+     408.47,
+     "Try this: van Leeuwenhoek's lens magnified times 200."
     ],
     [
-     422.66,
-     "Try this: van Leeuwenhoek's lens magnified ×200."
+     412.01,
+     "How long would a 0.1 millimetre object appear?"
     ],
     [
-     427.07,
-     "How long would a 0.1 mm object appear?"
-    ],
-    [
-     430.26,
+     415.08,
      "Pause and work it out."
     ],
     [
-     432.44,
-     "0.1 mm × 200 = 20 mm."
+     420.6,
+     "0.1 millimetres times 200 equals 20 millimetres."
     ],
     [
-     437.07,
+     424.34,
      "The object would look 20 millimetres long."
     ]
    ],
    "times": {
-    "s7u03v1k1": 93.23,
-    "s7u03v1k2": 139.43,
-    "s7u03v1k3": 170.93,
-    "s7u03v1k4": 222.03,
-    "s7u03v1k5": 248.93,
-    "s7u03v1k6": 337.93,
-    "s7u03v1k7": 432.13
+    "s7u03v1k1": 88.91,
+    "s7u03v1k2": 138.01,
+    "s7u03v1k3": 166.5,
+    "s7u03v1k4": 217.43,
+    "s7u03v1k5": 244.25,
+    "s7u03v1k6": 329.06,
+    "s7u03v1k7": 419.1
    },
    "chapters": [
     [
-     20.85,
-     "Cells"
-    ],
-    [
-     36.27,
+     20.89,
      "How big is a cell?"
     ],
     [
-     93.58,
-     "Cells – the basic units of life"
+     91.01,
+     "Living things are made of cells"
     ],
     [
-     113.29,
-     "One cell or many cells?"
+     168.6,
+     "Cell theory, step by step"
     ],
     [
-     143.21,
-     "Unicellular organisms in everyday life"
+     246.35,
+     "The light microscope"
     ],
     [
-     171.28,
-     "How was cell theory developed?"
+     316.61,
+     "Predict, watch, explain: a dark, blurry view"
     ],
     [
-     222.3,
-     "Cell theory"
-    ],
-    [
-     249.28,
-     "Parts of a light microscope"
-    ],
-    [
-     296.77,
-     "Preparing a slide"
-    ],
-    [
-     327.94,
-     "Predict, watch, explain: “I can’t see anything!”"
-    ],
-    [
-     375.3,
-     "Focusing and magnification"
+     365.45,
+     "Using it well: magnification"
     ]
    ],
    "rev": {
-    "s7u03v1k1": 36.274,
-    "s7u03v1k2": 113.294,
-    "s7u03v1k3": 143.214,
-    "s7u03v1k4": 171.284,
-    "s7u03v1k5": 222.30400000000003,
-    "s7u03v1k6": 327.94399999999996,
-    "s7u03v1k7": 375.304
+    "s7u03v1k1": 20.89,
+    "s7u03v1k2": 91.01,
+    "s7u03v1k3": 91.01,
+    "s7u03v1k4": 168.6,
+    "s7u03v1k5": 168.6,
+    "s7u03v1k6": 316.61,
+    "s7u03v1k7": 365.45
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "3.2": {
-   "src": "media/mv/sc7/3-2.mp4?v=10286087",
-   "poster": "media/mv/sc7/3-2_poster.jpg",
-   "srt": "media/mv/sc7/3-2.srt",
-   "dur": 302.87,
+   "src": "media/mv/sc7/3-2-2.mp4?v=12495568",
+   "poster": "media/mv/sc7/3-2-2_poster.jpg",
+   "srt": "media/mv/sc7/3-2-2.srt",
+   "dur": 307.8,
    "captions": [
     [
      0.6,
@@ -429035,375 +428947,311 @@
      "Lesson 3.2: Inside plant and animal cells."
     ],
     [
-     5.2,
+     5.21,
      "In this lesson, you will learn to identify the parts of typical plant and animal cells and describe their functions."
     ],
     [
-     12.21,
+     12.25,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.47,
+     22.83,
      "This diagram is a model of a typical plant cell."
     ],
     [
-     25.44,
+     25.65,
      "Let's look at each part."
     ],
     [
-     27.58,
+     28.06,
      "The nucleus controls all the cell's activities."
     ],
     [
-     31.3,
+     30.84,
      "It contains strands of DNA."
     ],
     [
-     33.67,
+     33.44,
      "The cytoplasm is a jelly-like material."
     ],
     [
-     36.66,
+     35.56,
      "Materials are made and broken down in it."
     ],
     [
-     39.7,
+     38.78,
      "The cell membrane is a thin layer around the cell."
     ],
     [
-     43.5,
+     41.66,
      "It controls what goes in and out."
     ],
     [
-     46.17,
+     44.57,
      "Mitochondria release energy from food by chemical reactions called aerobic respiration."
     ],
     [
-     53.24,
+     50.92,
      "The cell wall is strong and stiff, made of cellulose."
     ],
     [
-     57.25,
+     54.03,
      "It supports the cell and gives it a regular shape."
     ],
     [
-     60.98,
-     "Chloroplasts contain green chlorophyll,"
+     57.97,
+     "Chloroplasts contain green chlorophyll, which captures light energy so the plant can make food by photosynthesis."
     ],
     [
-     64.2,
-     "which captures light energy so the plant can make food by photosynthesis."
-    ],
-    [
-     69.49,
+     65.79,
      "The large sap vacuole is filled with cell sap."
     ],
     [
-     73.09,
+     68.8,
      "It takes in water to keep the cell firm."
     ],
     [
-     76.23,
+     71.42,
      "You can see these parts yourself by looking at onion cells under a microscope."
     ],
     [
-     82.6,
+     81.43,
      "Why is a fresh lettuce leaf crisp, but an old one floppy?"
     ],
     [
-     86.69,
+     84.74,
      "The answer is inside its cells."
     ],
     [
-     89.25,
+     87.53,
      "In a fresh leaf, each sap vacuole is full of water."
     ],
     [
-     93.08,
+     90.5,
      "It pushes outwards against the strong cell wall, so the cell is firm."
     ],
     [
-     97.95,
+     95.52,
      "When the leaf loses water, the vacuoles shrink."
     ],
     [
-     101.52,
+     98.25,
      "The cells are no longer pushed firm, so the leaf goes floppy."
     ],
     [
-     105.88,
+     102.78,
      "Try it at home: put a floppy leaf in cold water."
     ],
     [
-     109.56,
+     105.57,
      "The vacuoles fill up again and the leaf becomes crisp."
     ],
     [
-     113.5,
-     "Now an animal cell,"
+     113.62,
+     "Now an animal cell, for example a cell from the inside of your cheek."
     ],
     [
-     115.27,
-     "for example a cell from the inside of your cheek."
+     118.51,
+     "Like a plant cell, it has a nucleus that controls the cell and contains DNA."
     ],
     [
-     118.95,
-     "Like a plant cell,"
-    ],
-    [
-     120.8,
-     "it has a nucleus that controls the cell and contains DNA."
-    ],
-    [
-     124.97,
+     123.83,
      "The cytoplasm fills most of the animal cell."
     ],
     [
-     129.25,
+     127.43,
      "A thin cell membrane surrounds the cell and controls what goes in and out."
     ],
     [
-     135.26,
+     132.74,
      "Mitochondria release energy from food by aerobic respiration."
     ],
     [
-     140.8,
-     "You can observe cheek cells safely using a sterile cotton bud –"
+     137.59,
+     "You can observe cheek cells safely using a sterile cotton bud, only use cells from your own body."
     ],
     [
-     145.39,
-     "only use cells from your own body."
-    ],
-    [
-     148.16,
+     145.1,
      "Cheek cells are almost colourless, so they are very hard to see."
     ],
     [
-     152.67,
-     "Predict: what will happen when we add one"
+     149.69,
+     "Predict: what will happen when we add one drop of a blue stain called methylene blue?"
     ],
     [
-     155.18,
-     "drop of a blue stain called methylene blue?"
-    ],
-    [
-     157.81,
+     154.6,
      "Pause and choose."
     ],
     [
-     159.51,
+     159.63,
      "Watch carefully as the drop lands on the cells and spreads under the coverslip."
     ],
     [
-     165.45,
+     164.87,
      "Now the cells are pale blue, and each nucleus is dark blue."
     ],
     [
-     169.75,
+     168.28,
      "The cell membrane shows the edge of each cell."
     ],
     [
-     173.19,
-     "Explain what you saw: the stain colours the parts of the cell,"
+     171.94,
+     "Explain what you saw: the stain colours the parts of the cell, especially the nucleus, so the cells stand out from the clear background."
     ],
     [
-     177.67,
-     "especially the nucleus, so the cells stand out from the clear background."
-    ],
-    [
-     182.08,
+     179.96,
      "For onion cells, scientists often use iodine solution instead."
     ],
     [
-     185.83,
+     183.61,
      "Pause and explain it in your own words."
     ],
     [
-     188.85,
-     "Predict: if you look at the thin layer from inside an onion bulb,"
+     190.81,
+     "Predict: if you look at the thin layer from inside an onion bulb, will you see green chloroplasts?"
     ],
     [
-     193.51,
-     "will you see green chloroplasts?"
-    ],
-    [
-     195.5,
+     196.61,
      "Pause and decide."
     ],
     [
-     197.23,
+     201.67,
      "Here is a leaf cell next to an onion bulb cell."
     ],
     [
-     200.84,
+     204.43,
      "The leaf cell is packed with chloroplasts."
     ],
     [
-     203.41,
+     206.89,
      "The onion cell has none."
     ],
     [
-     205.54,
+     209.3,
      "The onion bulb grows underground, where there is no light."
     ],
     [
-     209.83,
+     212.66,
      "Its cells cannot photosynthesise, so they do not need chloroplasts."
     ],
     [
-     213.93,
-     "Remember: every plant cell has a cell wall,"
+     217.54,
+     "Remember: every plant cell has a cell wall, but not every plant cell has chloroplasts."
     ],
     [
-     216.56,
-     "but not every plant cell has chloroplasts."
-    ],
-    [
-     219.79,
+     224.68,
      "Let's compare plant cells and animal cells."
     ],
     [
-     223.87,
+     227.63,
      "Both have a nucleus, cytoplasm, a cell membrane and mitochondria."
     ],
     [
-     229.4,
+     233.1,
      "Only plant cells have a cell wall, chloroplasts and a large sap vacuole."
     ],
     [
-     235.32,
+     238.31,
      "In an animal cell, the cytoplasm fills almost the whole cell."
     ],
     [
-     239.78,
-     "In a plant cell,"
+     241.88,
+     "In a plant cell, the large sap vacuole takes up most of the space."
     ],
     [
-     240.76,
-     "the large sap vacuole takes up most of the space."
+     246.74,
+     "Animal cells usually have more mitochondria, because animals move much more and need more energy."
     ],
     [
-     244.43,
-     "Animal cells usually have more mitochondria,"
+     252.92,
+     "Think about it: why do plant cells need cell walls, but animal cells do not?"
     ],
     [
-     247.92,
-     "because animals move much more and need more energy."
-    ],
-    [
-     251.86,
-     "Think about it: why do plant cells need cell walls,"
-    ],
-    [
-     255.72,
-     "but animal cells do not?"
-    ],
-    [
-     257.19,
+     257.76,
      "Hint: think of tall trees."
     ],
     [
-     259.43,
+     264.32,
      "Scientists use models to explain things that are hard to see."
     ],
     [
-     263.78,
+     267.9,
      "Here is a model plant cell made from everyday objects."
     ],
     [
-     267.76,
-     "The box is the cell wall, food wrap is the cell membrane,"
+     272.08,
+     "The box is the cell wall, food wrap is the cell membrane, a bag of water is the sap vacuole, a grape is the nucleus and green peas are chloroplasts."
     ],
     [
-     271.89,
-     "a bag of water is the sap vacuole,"
+     281.51,
+     "A strength of this model: it shows the parts and where they are, and it is three-dimensional, like a real cell."
     ],
     [
-     273.92,
-     "a grape is the nucleus and green peas are chloroplasts."
+     288.91,
+     "A limitation: it is far too big, the food wrap cannot control what goes in and out, and there are no mitochondria or cytoplasm."
     ],
     [
-     277.88,
-     "A strength of this model: it shows the parts and where they are,"
-    ],
-    [
-     282.51,
-     "and it is three-dimensional, like a real cell."
-    ],
-    [
-     285.98,
-     "A limitation: it is far too big,"
-    ],
-    [
-     288.66,
-     "the food wrap cannot control what goes in and out,"
-    ],
-    [
-     291.71,
-     "and there are no mitochondria or cytoplasm."
-    ],
-    [
-     294.33,
+     296.35,
      "Every model has strengths and limitations."
     ]
    ],
    "times": {
-    "s7u03v2k1": 76.07,
-    "s7u03v2k2": 113.27,
-    "s7u03v2k3": 159.17,
-    "s7u03v2k4": 188.47,
-    "s7u03v2k5": 196.87,
-    "s7u03v2k6": 259.07,
-    "s7u03v2k7": 298.47
+    "s7u03v2k1": 79.08,
+    "s7u03v2k2": 111.27,
+    "s7u03v2k3": 158.13,
+    "s7u03v2k4": 188.46,
+    "s7u03v2k5": 200.17,
+    "s7u03v2k6": 261.97,
+    "s7u03v2k7": 301.35
    },
    "chapters": [
     [
-     22.47,
-     "Parts of a plant cell"
+     22.58,
+     "A plant cell"
     ],
     [
-     82.6,
-     "Real life: why is fresh lettuce crisp?"
+     81.18,
+     "Crisp or floppy lettuce?"
     ],
     [
-     113.5,
-     "Parts of an animal cell"
+     113.37,
+     "An animal cell"
     ],
     [
-     148.16,
-     "Predict, watch, explain: staining cheek cells"
+     144.85,
+     "Predict, watch, explain: staining"
     ],
     [
-     188.85,
-     "Predict: do all plant cells have chloroplasts?"
+     190.56,
+     "Predict, watch, explain: onion cells"
     ],
     [
-     219.79,
-     "Plant cells vs animal cells"
+     224.43,
+     "Plant and animal cells compared"
     ],
     [
-     259.43,
-     "Thinking about models"
+     264.06,
+     "A model plant cell"
     ]
    ],
    "rev": {
-    "s7u03v2k1": 22.47,
-    "s7u03v2k2": 82.6,
-    "s7u03v2k3": 148.16,
-    "s7u03v2k4": 148.16,
-    "s7u03v2k5": 188.85,
-    "s7u03v2k6": 219.79,
-    "s7u03v2k7": 259.43
+    "s7u03v2k1": 22.58,
+    "s7u03v2k2": 81.18,
+    "s7u03v2k3": 144.85,
+    "s7u03v2k4": 144.85,
+    "s7u03v2k5": 190.56,
+    "s7u03v2k6": 224.43,
+    "s7u03v2k7": 264.06
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "3.3": {
-   "src": "media/mv/sc7/3-3.mp4?v=7729884",
-   "poster": "media/mv/sc7/3-3_poster.jpg",
-   "srt": "media/mv/sc7/3-3.srt",
-   "dur": 209.23,
+   "src": "media/mv/sc7/3-3-2.mp4?v=10431203",
+   "poster": "media/mv/sc7/3-3-2_poster.jpg",
+   "srt": "media/mv/sc7/3-3-2.srt",
+   "dur": 222.04,
    "captions": [
     [
      0.6,
@@ -429418,271 +429266,239 @@
      "Lesson 3.3: Cells with special jobs."
     ],
     [
-     4.86,
+     4.85,
      "In this lesson, you will learn to relate the structures of specialised cells to their functions."
     ],
     [
-     10.7,
+     10.68,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     21.0,
+     21.28,
      "A multicellular organism has different types of cells."
     ],
     [
-     24.18,
+     24.37,
      "Their shapes and structures let them do specific jobs."
     ],
     [
-     27.35,
+     27.46,
      "We say they are specialised."
     ],
     [
-     29.66,
+     30.07,
      "A root hair cell has a long extension that pushes out into the soil."
     ],
     [
-     35.17,
-     "This extension increases the surface area of the cell,"
+     34.41,
+     "This extension increases the surface area of the cell, so it can absorb water and mineral salts quickly."
     ],
     [
-     39.27,
-     "so it can absorb water and mineral salts quickly."
-    ],
-    [
-     42.99,
+     45.1,
      "A palisade cell is found near the upper surface of a leaf."
     ],
     [
-     48.11,
+     48.88,
      "It is tall and column-shaped, with many chloroplasts."
     ],
     [
-     52.12,
+     52.34,
      "This lets it absorb a lot of light energy for photosynthesis."
     ],
     [
-     56.53,
-     "Water moves from the soil into a root hair cell,"
+     61.22,
+     "Water moves from the soil into a root hair cell, and then into its sap vacuole."
     ],
     [
-     60.02,
-     "and then into its sap vacuole."
-    ],
-    [
-     61.82,
+     66.95,
      "Predict: in which order does it pass through the parts of the cell?"
     ],
     [
-     65.85,
+     70.47,
      "Pause and put them in order."
     ],
     [
-     68.19,
+     75.98,
      "First, water passes through the cell wall."
     ],
     [
-     71.58,
+     78.49,
      "The wall is strong but lets water through."
     ],
     [
-     74.9,
+     81.99,
      "Next it crosses the cell membrane, which controls what goes in and out."
     ],
     [
-     80.74,
+     87.13,
      "Then it moves through the cytoplasm…"
     ],
     [
-     84.62,
+     90.3,
      "…and finally into the sap vacuole."
     ],
     [
-     87.42,
+     92.27,
      "So the order is: cell wall, cell membrane, cytoplasm, sap vacuole."
     ],
     [
-     92.1,
-     "Because the root hair is long and thin,"
+     97.1,
+     "Because the root hair is long and thin, it has a large surface touching the soil water, so lots of water can enter quickly."
     ],
     [
-     95.22,
-     "it has a large surface touching the soil water,"
-    ],
-    [
-     98.1,
-     "so lots of water can enter quickly."
-    ],
-    [
-     100.92,
+     106.06,
      "Animals have specialised cells too."
     ],
     [
-     104.59,
+     108.41,
      "Ciliated cells line our air passages."
     ],
     [
-     107.65,
+     110.9,
      "Their cilia beat together to move mucus and trapped dust away from the lungs."
     ],
     [
-     113.13,
+     117.08,
      "Red blood cells contain haemoglobin to carry oxygen."
     ],
     [
-     117.06,
-     "They have no nucleus,"
+     120.16,
+     "They have no nucleus, and their dimpled disc shape gives a large surface area to take up oxygen quickly."
     ],
     [
-     118.36,
-     "and their dimpled disc shape gives a large surface area to take up oxygen quickly."
-    ],
-    [
-     124.06,
+     127.31,
      "Nerve cells, or neurones, carry electrical impulses."
     ],
     [
-     128.06,
+     130.45,
      "Branched endings receive messages and a long fibre carries them quickly."
     ],
     [
-     133.24,
-     "Amazing fact: some nerve cells are as thin as"
+     135.81,
+     "Amazing fact: some nerve cells are as thin as a hair but up to a metre long!"
     ],
     [
-     136.66,
-     "a hair but up to a metre long!"
-    ],
-    [
-     138.45,
+     144.59,
      "When cells share out different jobs, we call it division of labour."
     ],
     [
-     143.12,
+     152.52,
      "In a healthy airway, the cilia beat together."
     ],
     [
-     146.48,
-     "They sweep sticky mucus, with trapped dust and bacteria, up to the throat,"
+     155.16,
+     "They sweep sticky mucus, with trapped dust and bacteria, up to the throat, where it is swallowed."
     ],
     [
-     151.01,
-     "where it is swallowed."
-    ],
-    [
-     153.03,
+     161.87,
      "Chemicals in cigarette smoke stop the cilia from beating."
     ],
     [
-     157.33,
+     165.29,
      "Predict: what will happen to the mucus?"
     ],
     [
-     159.77,
+     167.64,
      "Pause and choose."
     ],
     [
-     161.49,
+     172.71,
      "Watch: the cilia are still, so the mucus is not swept away."
     ],
     [
-     165.87,
+     176.47,
      "It builds up in the airways."
     ],
     [
-     168.27,
+     178.25,
      "Dust and bacteria stay in the airways."
     ],
     [
-     171.33,
+     180.67,
      "That is why smokers often have a cough, and get more chest infections."
     ],
     [
-     175.61,
+     186.13,
      "Pause and explain this using the words cilia and mucus."
     ],
     [
-     179.64,
+     194.19,
      "Some athletes train high in the mountains."
     ],
     [
-     183.09,
+     197.08,
      "Why?"
     ],
     [
-     184.01,
+     197.35,
      "High up, the air is thinner."
     ],
     [
-     186.51,
+     199.28,
      "Each breath brings in fewer oxygen particles."
     ],
     [
-     190.02,
+     203.37,
      "After a few weeks, the body makes more red blood cells."
     ],
     [
-     194.11,
-     "More red blood cells means more haemoglobin,"
+     206.7,
+     "More red blood cells means more haemoglobin, so more oxygen can be carried to the muscles."
     ],
     [
-     197.56,
-     "so more oxygen can be carried to the muscles."
-    ],
-    [
-     200.33,
+     213.15,
      "This is a real example of structure linked to function."
     ]
    ],
    "times": {
-    "s7u03v3k1": 42.8,
-    "s7u03v3k2": 56.3,
-    "s7u03v3k3": 67.8,
-    "s7u03v3k4": 138.3,
-    "s7u03v3k5": 142.9,
-    "s7u03v3k6": 161.1,
-    "s7u03v3k7": 179.3
+    "s7u03v3k1": 43.6,
+    "s7u03v3k2": 58.87,
+    "s7u03v3k3": 74.48,
+    "s7u03v3k4": 143.09,
+    "s7u03v3k5": 150.17,
+    "s7u03v3k6": 171.21,
+    "s7u03v3k7": 191.84
    },
    "chapters": [
     [
-     21.0,
+     21.03,
      "Specialised plant cells"
     ],
     [
-     56.53,
-     "Predict, watch: water entering a root hair cell"
+     60.97,
+     "Predict, watch, explain: water into a root hair"
     ],
     [
-     100.92,
+     105.81,
      "Specialised animal cells"
     ],
     [
-     143.12,
-     "Real life: what does smoking do to ciliated cells?"
+     152.27,
+     "Predict, watch, explain: smoking and cilia"
     ],
     [
-     179.64,
-     "Real life: training in the mountains"
+     193.94,
+     "Training in the mountains"
     ]
    ],
    "rev": {
-    "s7u03v3k1": 20.999,
-    "s7u03v3k2": 20.999,
-    "s7u03v3k3": 56.528999999999996,
-    "s7u03v3k4": 100.919,
-    "s7u03v3k5": 100.919,
-    "s7u03v3k6": 143.119,
-    "s7u03v3k7": 143.119
+    "s7u03v3k1": 21.03,
+    "s7u03v3k2": 21.03,
+    "s7u03v3k3": 60.97,
+    "s7u03v3k4": 105.81,
+    "s7u03v3k5": 105.81,
+    "s7u03v3k6": 152.27,
+    "s7u03v3k7": 152.27
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "3.4": {
-   "src": "media/mv/sc7/3-4.mp4?v=11081431",
-   "poster": "media/mv/sc7/3-4_poster.jpg",
-   "srt": "media/mv/sc7/3-4.srt",
-   "dur": 283.84,
+   "src": "media/mv/sc7/3-4-2.mp4?v=11548010",
+   "poster": "media/mv/sc7/3-4-2_poster.jpg",
+   "srt": "media/mv/sc7/3-4-2.srt",
+   "dur": 295.96,
    "captions": [
     [
      0.6,
@@ -429705,329 +429521,289 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     21.54,
+     21.85,
      "Next, how are cells organised in a multicellular organism?"
     ],
     [
-     25.86,
+     25.71,
      "A tissue is a group of similar cells that work together to perform a function."
     ],
     [
-     32.14,
-     "Plant tissues include epidermal tissue, which protects the plant, xylem, which carries water,"
+     31.91,
+     "Plant tissues include epidermal tissue, which protects the plant, xylem, which carries water, and phloem, which carries food."
     ],
     [
-     38.77,
-     "and phloem, which carries food."
-    ],
-    [
-     41.39,
+     40.48,
      "Animal tissues include muscle, nerve, fat, epithelial and bone tissue."
     ],
     [
-     46.44,
+     44.57,
      "Each one has its own job."
     ],
     [
-     48.65,
+     50.94,
      "Let's cut a leaf open and look at its tissues."
     ],
     [
-     52.05,
+     54.47,
      "Predict: why is the palisade layer found just below the top surface of the leaf?"
     ],
     [
-     56.91,
+     59.11,
      "Pause and choose."
     ],
     [
-     58.61,
+     64.14,
      "The top layer is the upper epidermis."
     ],
     [
-     61.64,
+     66.32,
      "Its cells are thin and clear, so light passes straight through."
     ],
     [
-     66.19,
+     71.03,
      "Just below is the palisade layer."
     ],
     [
-     68.95,
-     "Its tall cells are packed with chloroplasts,"
+     72.98,
+     "Its tall cells are packed with chloroplasts, so they absorb most of the light."
     ],
     [
-     71.65,
-     "so they absorb most of the light."
-    ],
-    [
-     73.68,
+     77.6,
      "Being near the top means they get the most light."
     ],
     [
-     77.36,
+     81.5,
      "Next comes the spongy layer."
     ],
     [
-     79.85,
-     "It has air spaces,"
+     83.16,
+     "It has air spaces, so gases such as carbon dioxide can move around the leaf."
     ],
     [
-     80.98,
-     "so gases such as carbon dioxide can move around the leaf."
+     88.68,
+     "At the bottom is the lower epidermis, with tiny pores that let gases in and out."
     ],
     [
-     85.22,
-     "At the bottom is the lower epidermis,"
-    ],
-    [
-     88.24,
-     "with tiny pores that let gases in and out."
-    ],
-    [
-     91.5,
+     94.27,
      "A leaf is an organ."
     ],
     [
-     93.39,
+     95.37,
      "Each layer is a tissue, and the tissues work together to make food."
     ],
     [
-     98.13,
+     104.14,
      "Watch out: some science words have an everyday meaning too."
     ],
     [
-     103.2,
+     108.13,
      "In everyday life, a tissue is a soft paper handkerchief."
     ],
     [
-     108.11,
-     "In science, a tissue is a group of similar cells working together,"
+     111.91,
+     "In science, a tissue is a group of similar cells working together, like the ciliated epithelium that lines your airways."
     ],
     [
-     112.94,
-     "like the ciliated epithelium that lines your airways."
-    ],
-    [
-     116.88,
+     121.03,
      "Different tissues group together to form organs."
     ],
     [
-     121.42,
+     124.23,
      "An organ is made of different tissues that work together."
     ],
     [
-     125.65,
+     128.04,
      "Organs carry out important functions."
     ],
     [
-     128.58,
-     "Plant organs: flowers help the plant reproduce,"
+     131.51,
+     "Plant organs: flowers help the plant reproduce, the stem supports it and moves water, leaves make food, and roots absorb water and anchor the plant."
     ],
     [
-     132.24,
-     "the stem supports it and moves water, leaves make food,"
-    ],
-    [
-     135.65,
-     "and roots absorb water and anchor the plant."
-    ],
-    [
-     139.04,
+     144.31,
      "Human organs include the brain, eyes, lungs, heart and stomach."
     ],
     [
-     143.7,
+     148.04,
      "Each has its own function."
     ],
     [
-     145.99,
+     151.42,
      "Organs work together in organ systems."
     ],
     [
-     149.83,
+     154.04,
      "Several organs working together form an organ system."
     ],
     [
-     153.96,
+     157.69,
      "Each system has a different job."
     ],
     [
-     156.65,
+     160.9,
      "In plants, the roots, stem and leaves form the water transport system."
     ],
     [
-     161.72,
-     "The root system anchors the plant,"
+     165.06,
+     "The root system anchors the plant, and flowers are part of the reproductive system."
     ],
     [
-     163.82,
-     "and flowers are part of the reproductive system."
-    ],
-    [
-     167.44,
+     171.0,
      "Humans have 11 organ systems."
     ],
     [
-     170.11,
+     172.85,
      "Here are six: skeletal, respiratory, muscular, circulatory, digestive and excretory."
     ],
     [
-     176.34,
+     183.11,
      "Let's put it all together."
     ],
     [
-     179.51,
+     184.99,
      "It starts with a cell, for example a muscle cell."
     ],
     [
-     183.98,
-     "Similar cells form a tissue – muscle tissue."
+     189.55,
+     "Similar cells form a tissue, muscle tissue."
     ],
     [
-     188.2,
+     193.09,
      "Different tissues form an organ, such as the heart."
     ],
     [
-     192.91,
-     "Organs work together in an organ system –"
+     197.14,
+     "Organs work together in an organ system, the heart and blood vessels form the circulatory system."
     ],
     [
-     196.18,
-     "the heart and blood vessels form the circulatory system."
+     203.89,
+     "All the organ systems together make the whole organism, a human being."
     ],
     [
-     200.37,
-     "All the organ systems together make the whole organism – a human being."
-    ],
-    [
-     206.19,
+     209.0,
      "Cell, tissue, organ, organ system, organism."
     ],
     [
-     209.63,
+     211.63,
      "Every level works together so the organism functions efficiently."
     ],
     [
-     213.63,
+     215.52,
      "Isn't it amazing that it all starts with a tiny cell?"
     ],
     [
-     217.55,
+     223.59,
      "Now it is your turn to shine!"
     ],
     [
-     219.93,
+     225.27,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     224.44,
+     229.92,
      "Question 1: Which type of organism has only one cell?"
     ],
     [
-     228.6,
-     "Give an example. Pause the video now."
+     233.22,
+     "Give an example."
     ],
     [
-     231.65,
-     "Answer: Unicellular – e.g."
+     234.21,
+     "Pause the video now."
     ],
     [
-     234.53,
-     "bacterium, yeast, Amoeba."
+     239.46,
+     "Answer: Unicellular, for example bacterium, yeast, Amoeba."
     ],
     [
-     236.85,
+     243.97,
      "Question 2: Name three parts found in plant cells but not in animal cells."
     ],
     [
-     242.37,
+     248.51,
      "Pause the video now."
     ],
     [
-     244.31,
+     253.74,
      "Answer: Cell wall, chloroplasts, large sap vacuole."
     ],
     [
-     248.95,
-     "Question 3: An eyepiece is ×10 and the objective lens is ×40."
+     257.7,
+     "Question 3: An eyepiece is times 10 and the objective lens is times 40."
     ],
     [
-     254.57,
+     262.42,
      "What is the total magnification?"
     ],
     [
-     256.77,
+     264.54,
      "Pause the video now."
     ],
     [
-     258.8,
-     "Answer: 10 × 40 = 400, so the total magnification is ×400."
+     269.92,
+     "Answer: 10 times 40 equals 400, so the total magnification is times 400."
     ],
     [
-     266.43,
+     276.85,
      "Question 4: Why does a root hair cell have a long extension?"
     ],
     [
-     270.91,
+     280.38,
      "Pause the video now."
     ],
     [
-     272.82,
+     285.55,
      "Answer: A larger surface area, so it absorbs water and mineral salts quickly."
     ]
    ],
    "times": {
-    "s7u03v4k1": 48.34,
-    "s7u03v4k2": 58.24,
-    "s7u03v4k3": 97.94,
-    "s7u03v4k4": 145.84,
-    "s7u03v4k5": 176.04,
-    "s7u03v4k6": 217.34,
-    "s7u03v4k7": 256.64
+    "s7u03v4k1": 48.59,
+    "s7u03v4k2": 62.64,
+    "s7u03v4k3": 101.79,
+    "s7u03v4k4": 142.81,
+    "s7u03v4k5": 180.76,
+    "s7u03v4k6": 221.24,
+    "s7u03v4k7": 268.42
    },
    "chapters": [
     [
-     21.54,
+     21.6,
      "Tissues"
     ],
     [
-     48.65,
-     "Tissues in a leaf"
+     50.69,
+     "Inside a leaf"
     ],
     [
-     98.13,
-     "One word, two meanings: ‘tissue’"
-    ],
-    [
-     116.88,
+     103.89,
      "Organs"
     ],
     [
-     145.99,
+     151.17,
      "Organ systems"
     ],
     [
-     176.34,
-     "From cells to organisms"
+     182.86,
+     "Cell to organism"
     ],
     [
-     217.55,
-     "Quick quiz"
+     223.34,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s7u03v4k1": 21.54,
-    "s7u03v4k2": 48.65,
-    "s7u03v4k3": 48.65,
-    "s7u03v4k4": 116.88,
-    "s7u03v4k5": 145.99,
-    "s7u03v4k6": 176.34,
-    "s7u03v4k7": 217.54999999999998
+    "s7u03v4k1": 21.6,
+    "s7u03v4k2": 50.69,
+    "s7u03v4k3": 50.69,
+    "s7u03v4k4": 103.89,
+    "s7u03v4k5": 151.17,
+    "s7u03v4k6": 182.86,
+    "s7u03v4k7": 223.34
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "4.1": {
    "src": "media/mv/sc7/4-1.mp4?v=11754011",
